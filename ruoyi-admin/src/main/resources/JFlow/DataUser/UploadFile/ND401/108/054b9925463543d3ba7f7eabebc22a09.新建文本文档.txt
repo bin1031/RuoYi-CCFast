@@ -1,0 +1,56 @@
+iSp@3560wa!
+
+iSp@3560wa
+https://211.137.243.165:12581/
+
+
+
+Waf  主 https://172.16.0.211/index.htm      webadmin  / iSp@3560wa
+Waf  备 https://172.16.0.212/index.htm      webadmin  / iSp@3560wa
+IPS        https://172.16.0.213                        webadmin/  Webadmin@88888!
+0AS       https://172.16.10.214 12345678! 
+https://211.137.243.165:12581   
+admin/iSp@3560wa!
+SAS       https://172.16.0.215                       admin/Webadmin6789!@
+DBA      https://172.16.0.216                       sysadmin/Admin@12345678
+发布172.16.10.217
+JYY@2020
+zclqjh770629
+192.168.137.200  blj
+blj2015BLJ
+
+cent os 7.6
+https://211.137.243.165:12581/
+211.137.243.165:28389，JYY@2020
+1qwertyui
+
+产品型号:
+Yxlink IPS-3685-W
+产品序列号:
+IPS0HW12C408
+Webadmin@88888!
+
+iSp@3560wa
+pxe/JYJ@12#$
+
+
+1qwertyui
+
+1qwertyui
+iSp@3560wa!
+
+
+备 eth0   https://192.168.100.1/index.htm webadmin  / iSp@3560wa   
+主 eth5   https://192.168.100.1/index.htm webadmin  / iSp@3560wa
+211.137.243.163:4096	
+211.137.243.165:16386
+211.137.243.165:16387
+211.137.243.163:5096
+
+1，登录系统
+2，选择操作审计
+3，选择目标IP
+4，输入设备IP地址
+5，点击查询按钮
+6，查看查询结果
+
