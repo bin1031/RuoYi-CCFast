@@ -2,10 +2,43 @@
 branches: {
   }
 fileChange:
-  /README.md:
-    newFile: !uuid '500dc185c272c2565f43d999df4e21d0431f4e4a'
-    oldFile: !uuid '6e7e3a1eef30458369665035d067155e4b171e38'
-gitCommitId: !uuid '754833ee3164e24a3da5b62cf50e0b810cb536a6'
+  /sql:
+    newFile: !uuid 'ade693abcd02e12a3f73d34feceba5595fc7bbf7'
+    oldFile: !uuid '9d2a35c3acf06e0738deff818ab20bb3284be54c'
+  /sql/all.sql:
+    newFile: null
+    oldFile: !uuid 'bc92ca3c1d30cc59bf655e4e07ac012d160ab0b8'
+  /sql/quartz.sql:
+    newFile: null
+    oldFile: !uuid '5f99bfb5961a3e9e791ee4ab9cf13c5d1204245a'
+  /sql/ruoyi.html:
+    newFile: null
+    oldFile: !uuid '915fa1fbc066be95ce17fa78ff55d9adb74172e0'
+  /sql/ruoyi.pdm:
+    newFile: null
+    oldFile: !uuid '9dbddc69d13c58be2e20336b0b614626aa176171'
+  /sql/ry_20210924.sql:
+    newFile: null
+    oldFile: !uuid '1fa768be3c0b8748b0b641ef08ac5ec8372a36f7'
+  /sql/基本库.sql:
+    newFile: !uuid '13bd58885dbd9cd2a5700c65a796f444dbd8f65c'
+    oldFile: null
+  /sql/基础数据.sql:
+    newFile: null
+    oldFile: !uuid '30a1d1f6f853375b6f1653e4e9c60c83a4bbc780'
+  /sql/定时任务.sql:
+    newFile: null
+    oldFile: !uuid 'db72db9771205ba75e085a13919db99149e3b963'
+  /sql/视图1.sql:
+    newFile: !uuid '4fc52bf45742f223599fa333ff07b435b72e006d'
+    oldFile: null
+  /sql/视图2.sql:
+    newFile: !uuid '164e22c6ef2221aa5684ad0c2606bd12f54f406d'
+    oldFile: null
+  /sql/配套视图.sql:
+    newFile: null
+    oldFile: !uuid 'a119c884b252aa10cef635ea7643b229492219e5'
+gitCommitId: !uuid '54fd8be39c67bf27c54badc783e6ffb5355bf3aa'
 renames: {
   }
-revisionId: 2
+revisionId: 3
