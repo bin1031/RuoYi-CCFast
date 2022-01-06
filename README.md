@@ -1,3 +1,9 @@
+JFlow与ruoyi已经完成集成。Jflow使用的是JFlowspringboot最新版本，ruoyi是使用的4.7.
+1、数据库sql安装  基本库.sql , 视图1.sql,视图2.sql的顺序进行导入。
+2、程序需要修改application-druid.yml 和 jflow.properties中的数据库连接。
+欢迎大家来使用！！！
+
+
 ﻿### JFlow开源工作流引擎BPM系统介绍 (在右上角点:watch,star,fork支持我们,谢谢!!!)   
 1. 驰骋工作流引擎研发于2003年，具有.net与java两个版本，这两个版本代码结构，数据库结构，设计思想，功能组成， 操作手册，完全相同。 导入导出的流程模版，表单模版两个版本完全通用。
 2. CCFlow是.net版本的简称，由济南驰骋团队负责研发，JFlow是java版本的简称，在CCFlow的基础上升级改造而来，公司联合易科德软件共同研发。两款产品向社会100%开源，
