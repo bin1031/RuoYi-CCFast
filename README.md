@@ -4,6 +4,7 @@
 1. 数据库sql安装  基本库.sql , 视图1.sql,视图2.sql的顺序进行导入。
 1. 程序需要修改application-druid.yml 和 jflow.properties 中的数据库连接。
 1. QQ交流群：578842383
+1. 安装步骤 https://gitee.com/opencc/JFlow-RuoYi/wikis/pages
 
 #### 相关连接
 - JFlow官网: http://ccflow.org
