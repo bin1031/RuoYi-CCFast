@@ -9,7 +9,7 @@ import bp.en.Map;
 public class Dept extends EntityNoName
 {
 	private static final long serialVersionUID = 1L;
-	///属性
+	///属性列
 	/** 
 	 父节点的ID
 	*/
