@@ -3,6 +3,10 @@
 1. 程序需要修改application-druid.yml 和 jflow.properties中的数据库连接。
 1. QQ交流群：578842383
 
+#### 相关连接
+- JFlow官网: http://ccflow.org
+- 若依官网: http://ruoyi.vip
+
 #### JFlow开源工作流引擎BPM系统介绍 (在右上角点:watch,star,fork支持我们,谢谢!!!)   
 1. 驰骋工作流引擎研发于2003年，具有.net与java两个版本，这两个版本代码结构，数据库结构，设计思想，功能组成， 操作手册，完全相同。 导入导出的流程模版，表单模版两个版本完全通用。
 2. CCFlow是.net版本的简称，由济南驰骋团队负责研发，JFlow是java版本的简称，在CCFlow的基础上升级改造而来，公司联合易科德软件共同研发。两款产品向社会100%开源，
