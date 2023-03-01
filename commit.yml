@@ -2,10 +2,34 @@
 branches: {
   }
 fileChange:
-  /README.md:
-    newFile: !uuid 'b7f951d01e7ad909dabdbb147f5ee21dc4d6acd8'
-    oldFile: !uuid '0923ae1642690bf2b0fa602b184d75d6e396c025'
-gitCommitId: !uuid 'bc7da2481b5b81f39b716d6f16feedf34399961e'
+  /ruoyi-admin:
+    newFile: !uuid 'cbc18ce0f6f570251d3a0f95b82d020aa617ff1b'
+    oldFile: !uuid '994fd28139217ddd60e8e81352bf076de110421c'
+  /ruoyi-admin/src:
+    newFile: !uuid '963003791640116b5e5c33a56c2b6bb7ed9456df'
+    oldFile: !uuid '0cd42dc9967d3cd49da34a7a89d1431ed5c7c704'
+  /ruoyi-admin/src/main:
+    newFile: !uuid 'dad9313cad9717c1c890f5101f1d6e40f98c9b4d'
+    oldFile: !uuid '627e13845a98d03febfb4a21a1202a7a627a4bbe'
+  /ruoyi-admin/src/main/resources:
+    newFile: !uuid 'c8e5deb776846b7e5d4489a308e12d826acc5e0a'
+    oldFile: !uuid '73d5cae58f4b0fda54d4bb46c349c37010d5bc65'
+  /ruoyi-admin/src/main/resources/JFlow:
+    newFile: !uuid '7a0bed8f89985cde3e1594c651a6beb7c5f43117'
+    oldFile: !uuid 'd5c7b8948f168f7f543c53c4b5c12e8b0ec64406'
+  /ruoyi-admin/src/main/resources/JFlow/DataUser:
+    newFile: !uuid 'e7e53ae6bafc7fd9f958bf14553eb71d5936dc78'
+    oldFile: !uuid '12afa7e4dbed93ca2cbf6c1206c8a4b76b212cf2'
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/ThirdpartySoftware:
+    newFile: !uuid '385dba12fe2783043d189c6d940e51c4728bbdb5'
+    oldFile: !uuid '60428870b9e10859d289265f5d01dd69ea74fc8a'
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/ThirdpartySoftware/wkhtmltox:
+    newFile: null
+    oldFile: !uuid '553fa2170b08891a771f47b010cc15536f77d9fe'
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/ThirdpartySoftware/wkhtmltox/wkhtmltopdf.exe:
+    newFile: null
+    oldFile: !uuid 'af5283bbf0cdbd4bca4f3d81bd3afb2ccc1b5df1'
+gitCommitId: !uuid 'ccda67a7fc4628ffb0b4bbb2f0de8da631dec332'
 renames: {
   }
-revisionId: 13
+revisionId: 14
