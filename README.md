@@ -1,10 +1,10 @@
-JFlow与ruoyi已经完成集成。Jflow使用的是JFlowspringboot最新版本，ruoyi是使用的4.7.
+#### JFlow与ruoyi已经完成集成。Jflow使用的是JFlowspringboot最新版本，ruoyi是使用的4.7.
 1、数据库sql安装  基本库.sql , 视图1.sql,视图2.sql的顺序进行导入。
 2、程序需要修改application-druid.yml 和 jflow.properties中的数据库连接。
 欢迎大家来使用！！！
 
 
-﻿### JFlow开源工作流引擎BPM系统介绍 (在右上角点:watch,star,fork支持我们,谢谢!!!)   
+﻿#### JFlow开源工作流引擎BPM系统介绍 (在右上角点:watch,star,fork支持我们,谢谢!!!)   
 1. 驰骋工作流引擎研发于2003年，具有.net与java两个版本，这两个版本代码结构，数据库结构，设计思想，功能组成， 操作手册，完全相同。 导入导出的流程模版，表单模版两个版本完全通用。
 2. CCFlow是.net版本的简称，由济南驰骋团队负责研发，JFlow是java版本的简称，在CCFlow的基础上升级改造而来，公司联合易科德软件共同研发。两款产品向社会100%开源，
 3. 十多年来，我们一直践行自己的诺言，真心服务中国IT产业，努力提高产品质量，成为了国内知名的老牌工作流引擎。
@@ -20,7 +20,7 @@ JFlow与ruoyi已经完成集成。Jflow使用的是JFlowspringboot最新版本�
 12. 流程模式简洁，只有4种容易理解：线性流程、同表单分合流、异表单分合流、父子流程，没有复杂的概念。
 13. 配置参数丰富，支持流程的基础功能：前进、后退、转向、转发、撤销、抄送、挂起、草稿、任务池共享，也支持高级功能取回审批、项目组、外部用户等等。
 
-### 驰骋工作流程引擎资源 - 多版本
+#### 驰骋工作流程引擎资源 - 多版本
 0. 驰骋低代码开发平台：https://ccfast.cc
 1. 在线文档: http://ccbpm.mydoc.io
 2. 视频教程：http://ccflow.org/ke.htm
@@ -29,21 +29,7 @@ JFlow与ruoyi已经完成集成。Jflow使用的是JFlowspringboot最新版本�
 5. 在线演示: http://demo.ccflow.org
 6. ccbpm提供了Spring mvc, 与jeesite集成版本，与jfinal集成版本, 与spring boot 集成版本,更多版本请下载 http://ccflow.org/Down.htm
  
-
-### 组成部分
-1. 驰骋工作流程引擎， JFlow
-2. 驰骋表单引擎. CCForm
-3. 组织结构管理, 菜单权限管理. GPM
-
-### 驰骋工作流程引擎下载资源 
-1. 在线演示: http://demo.ccflow.org
-2. 流程引擎在线说明手册：http://ccflow.org/CCBPMFile/default.htm
-3. 表单引擎在线说明手册：http://ccflow.org/CCFormFile/default.htm
-4. 在线视频: http://ccflow.org/ke.htm 
-5. 资料下载：http://ccflow.org/docs
-6. 官方网站: http://ccflow.org 
-7. 集成jeesite开发架构版本, 请下载: https://gitee.com/thinkgem/jeesite4-jflow
-
+ 
 ## JFlow开源工作流
  
 ## 快速运行安装
