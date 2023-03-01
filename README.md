@@ -1,8 +1,8 @@
 #### 说明
-1. ruoyi是一款开源的后台管理admin框架,jflow是一款经典的纯国产工作流引擎,该版本是两者的完美结合.
-1. JFlow使用的是JFlowspringboot最新版本，ruoyi是使用的4.7.
+1. ruoyi是一款开源的后台管理admin框架,jflow是一款经典的纯国产开源的工作流引擎,该版本是两者的完美结合.
+1. 改版本的代码100%的开源.
 1. 数据库sql安装  基本库.sql , 视图1.sql,视图2.sql的顺序进行导入。
-1. 程序需要修改application-druid.yml 和 jflow.properties中的数据库连接。
+1. 程序需要修改application-druid.yml 和 jflow.properties 中的数据库连接。
 1. QQ交流群：578842383
 
 #### 相关连接
