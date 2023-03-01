@@ -42,10 +42,8 @@ spring.datasource.hikari.minimum-idle=3
 spring.datasource.hikari.maximum-pool-size=20
 spring.datasource.hikari.idle-timeout=180000
 ```
-
 5. 启动项目。 访问地址：http://127.0.0.1:8080/jflow-web/ 	管理员账号：admin  密码：123 其他用户密码：123
 6. 更多的帮助下载信息，请参考. https://gitee.com/opencc/JFlow/wikis/Home
-
 
 ### 2.注意事项.
 1. 第一次运行相对比较慢，请等待一会，因为需要下载jar类库，等待时间和本机网络速度有关。
@@ -53,92 +51,3 @@ spring.datasource.hikari.idle-timeout=180000
 3. 如果你本机没有安装maven和jdk，你可以使用jflow自带的，也可以解压 bin 文件夹下的 win_bin.part1.rar 文件包即可获得。
 4. 如果你是用SVN检出的项目，bat文件会丢失换行符，还请解压 win_bin.part1.rar 文件覆盖当前文件，即可。 
 5. 启动成功后，即可通过浏览器进行访问：
-
-## 驰骋工作流引擎的集成方法
-
-### 1. 组织机构集成.
-1. 组织机构权限整合. 请参考: http://ccflow.org/CCBPMFile/?page=doc1.3.2.htm
-2. 如果您使用了知名开发框架jeesite 请直接下载. https://gitee.com/thinkgem/jeesite4-jflow 版本.
-
-### 2. 代码集成(让JFlow以中间件的模式植入到您的开发架构里).
-
-0.  基于Maven项目管理，Spring MVC 4.1 以上，Apache CXF 3.1 以上。
-1.  pom.xml中添加如下依赖： 若有jar包冲突，请自行解决冲突。
-```
-<dependency>
-    <groupId>jflow-core</groupId>
-    <artifactId>jflow-core</artifactId>
-    <version>1.1.0-SNAPSHOT</version>
-</dependency>
-```
- 
-2. 拷贝文件：
-
-拷贝 jflow-web 项目下的 WF 和 DataUser 文件夹，到你的项目发布目录下。
-拷贝 jflow-web 项目下的 jflow.properties、spring-context-jflow.xml和spring-mvc-jflow.xml文件，到你的项目的资源根目录下。
-
-3. 在您的 spring context 配置文件中加入：
-
-```
-<import resource="classpath*:/spring-context-jflow.xml"/>
-```
-
-打开这个文件，修改JFlow使用的数据源，为您的数据源名称：
-```
-<property name="dataSource" ref="dataSource" /> 
-```
-集成您的登录登出（JFlow在获取当前登录信息的时候自动从该Key中获取用户信息，不使用时请注释掉此句）：
-```
-<property name="userNoSessionKey" value="你的当前用户登录的UserNo的SessionKey名称" />
-```
-
-4. 在您的spring mvc 配置文件中加入：
-```
-<import resource="classpath*:/spring-mvc-jflow.xml"/>
-```
-
-5. 在您的 web.xml 配置文件中加入：
-
-```
-<!-- Request Context Filter-->
-<filter>
-	<filter-name>requestContextFilter</filter-name>
-	<filter-class>org.springframework.web.filter.RequestContextFilter</filter-class>
-</filter>
-<filter-mapping>
-	<filter-name>requestContextFilter</filter-name>
-	<url-pattern>/*</url-pattern>
-</filter-mapping>
-
-<!-- Apache CXF Servlet -->
-<servlet>
-	<servlet-name>CXFServlet</servlet-name>
-	<servlet-class>org.apache.cxf.transport.servlet.CXFServlet</servlet-class>
-</servlet>
-<servlet-mapping>
-	<servlet-name>CXFServlet</servlet-name>
-	<url-pattern>/service/*</url-pattern>
-</servlet-mapping>
-```
-
-6.JFlowSpringBoot使用War包发布的时候，请修改jflow-web下pom.xml下的配置
-
-① <dependency>
-	<groupId>org.springframework.boot</groupId>
-	<artifactId>spring-boot-starter-web</artifactId>
-	<!-- 打war包的时候请使用这段代码，如果在开发工作中运行的时候请注释exclusions这段代码 -->
-	<exclusions>
-		<exclusion>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-tomcat</artifactId>
-		</exclusion>
-	</exclusions>
-</dependency>
-
-@增加依赖
-<dependency>
-	<groupId>javax.servlet</groupId>
-	<artifactId>javax.servlet-api</artifactId>
-	<version>3.1.0</version>
-	<scope>provided</scope>
-</dependency>
