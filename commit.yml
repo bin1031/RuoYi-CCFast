@@ -3,30 +3,30 @@ branches: {
   }
 fileChange:
   /ruoyi-admin:
-    newFile: !uuid 'cd2268a4dd36ff0cbda754842347c8c00d258900'
-    oldFile: !uuid '90d56bf55f1c951ccb46476c597de9b43b2c3f9a'
+    newFile: !uuid 'cbf750f3202969f118fa050bd10a757d12854af2'
+    oldFile: !uuid 'cd2268a4dd36ff0cbda754842347c8c00d258900'
   /ruoyi-admin/src:
-    newFile: !uuid '42e54772fc245f07d49f62940553a94d37be3edf'
-    oldFile: !uuid '11641bdf6d7bd127a0385bf8a59a626d03cb2190'
+    newFile: !uuid '13eb3a5cc496bf1baf5afec2558b768fa0c55a30'
+    oldFile: !uuid '42e54772fc245f07d49f62940553a94d37be3edf'
   /ruoyi-admin/src/main:
-    newFile: !uuid 'a67007b932bb9a3c74e61b9b58477b4a7ae695cc'
-    oldFile: !uuid 'fce31f42fa09190ac8c1be444a81da65233de91b'
+    newFile: !uuid '12889f2a48c04ff6f6973e29f41a0778c5fb1499'
+    oldFile: !uuid 'a67007b932bb9a3c74e61b9b58477b4a7ae695cc'
   /ruoyi-admin/src/main/resources:
-    newFile: !uuid '1731a1031746d14b1c34f6ed499954cf46053c64'
-    oldFile: !uuid 'e8dc280dc627c8a80b5ad36448312864aa5678c4'
+    newFile: !uuid '35588da0b15c35207f8251ba4e0aea62ed898aa2'
+    oldFile: !uuid '1731a1031746d14b1c34f6ed499954cf46053c64'
   /ruoyi-admin/src/main/resources/JFlow:
-    newFile: !uuid '094e78ce697cfd342c6ed85fd656960a951283d5'
-    oldFile: !uuid 'e6a0c2c6906fa962d0ce0a28484a9a41033474ef'
+    newFile: !uuid 'a168cbbe56ee87b5a13bb5db0bea482b7a6f001e'
+    oldFile: !uuid '094e78ce697cfd342c6ed85fd656960a951283d5'
   /ruoyi-admin/src/main/resources/JFlow/DataUser:
-    newFile: !uuid 'e4bfbcdeee2fb2f8781f91069ec794455861e367'
-    oldFile: !uuid 'ed3af4a5c47cdbeb221dc9839c9cd278062e04ef'
-  /ruoyi-admin/src/main/resources/JFlow/DataUser/AthTemplete:
-    newFile: !uuid 'a108332a41a7acc6915ad1839a636bf18934421c'
+    newFile: !uuid 'cf361e9c350278707890842a144341bc156a85bf'
+    oldFile: !uuid 'e4bfbcdeee2fb2f8781f91069ec794455861e367'
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/BatchStartFlowTemplete:
+    newFile: !uuid 'f9a9bcf5f99b1416af0e0aa0fd06ce565ae3198f'
     oldFile: null
-  /ruoyi-admin/src/main/resources/JFlow/DataUser/AthTemplete/readme.txt:
-    newFile: !uuid 'f560ae51b08e06c17c873768bd5df0a1c522adc6'
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/BatchStartFlowTemplete/readme.txt:
+    newFile: !uuid 'f596da2efa8de1caf7582958f97602f3d0504c85'
     oldFile: null
-gitCommitId: !uuid 'a1487f99722eb597c80eb69b4fcdd4da321670f9'
+gitCommitId: !uuid '3c6b9cadeaa99a877fb8306452ca755d6a68410d'
 renames: {
   }
-revisionId: 37
+revisionId: 38
