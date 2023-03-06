@@ -3,30 +3,171 @@ branches: {
   }
 fileChange:
   /ruoyi-admin:
-    newFile: !uuid 'cbf750f3202969f118fa050bd10a757d12854af2'
-    oldFile: !uuid 'cd2268a4dd36ff0cbda754842347c8c00d258900'
+    newFile: !uuid '9e2be54289dbab36d1c441de134bee111f6e8fb6'
+    oldFile: !uuid 'cbf750f3202969f118fa050bd10a757d12854af2'
   /ruoyi-admin/src:
-    newFile: !uuid '13eb3a5cc496bf1baf5afec2558b768fa0c55a30'
-    oldFile: !uuid '42e54772fc245f07d49f62940553a94d37be3edf'
+    newFile: !uuid 'e7be1d8bdade267302c658352c2a9c9401f0c1d2'
+    oldFile: !uuid '13eb3a5cc496bf1baf5afec2558b768fa0c55a30'
   /ruoyi-admin/src/main:
-    newFile: !uuid '12889f2a48c04ff6f6973e29f41a0778c5fb1499'
-    oldFile: !uuid 'a67007b932bb9a3c74e61b9b58477b4a7ae695cc'
+    newFile: !uuid '546edc9dbce3b688f4bae549c89f185977e7e3e0'
+    oldFile: !uuid '12889f2a48c04ff6f6973e29f41a0778c5fb1499'
   /ruoyi-admin/src/main/resources:
-    newFile: !uuid '35588da0b15c35207f8251ba4e0aea62ed898aa2'
-    oldFile: !uuid '1731a1031746d14b1c34f6ed499954cf46053c64'
+    newFile: !uuid '8f0a8338b40a608f8e2edc6f4481989718c95fee'
+    oldFile: !uuid '35588da0b15c35207f8251ba4e0aea62ed898aa2'
   /ruoyi-admin/src/main/resources/JFlow:
-    newFile: !uuid 'a168cbbe56ee87b5a13bb5db0bea482b7a6f001e'
-    oldFile: !uuid '094e78ce697cfd342c6ed85fd656960a951283d5'
+    newFile: !uuid '967c396a9f6534ed5b03e87ab3986895b63a4d42'
+    oldFile: !uuid 'a168cbbe56ee87b5a13bb5db0bea482b7a6f001e'
   /ruoyi-admin/src/main/resources/JFlow/DataUser:
-    newFile: !uuid 'cf361e9c350278707890842a144341bc156a85bf'
-    oldFile: !uuid 'e4bfbcdeee2fb2f8781f91069ec794455861e367'
-  /ruoyi-admin/src/main/resources/JFlow/DataUser/BatchStartFlowTemplete:
+    newFile: !uuid '0f5273cd2a32822322f9b37edb89a09fd9835992'
+    oldFile: !uuid 'cf361e9c350278707890842a144341bc156a85bf'
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/BitmapCut:
     newFile: !uuid 'f9a9bcf5f99b1416af0e0aa0fd06ce565ae3198f'
     oldFile: null
-  /ruoyi-admin/src/main/resources/JFlow/DataUser/BatchStartFlowTemplete/readme.txt:
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/BitmapCut/readme.txt:
     newFile: !uuid 'f596da2efa8de1caf7582958f97602f3d0504c85'
     oldFile: null
-gitCommitId: !uuid '3c6b9cadeaa99a877fb8306452ca755d6a68410d'
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CCFastSystem:
+    newFile: !uuid 'f3ce28a2d5cbee112dbfbd1bd2d3bac8d1b25581'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CCFastSystem/学生管理系统:
+    newFile: !uuid '8dd37792290629cb470057855bc5788ece01f426'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CCFastSystem/学生管理系统/002_Flow:
+    newFile: !uuid 'ee0f4f09d2955856a2072964449be32f8801a9ba'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CCFastSystem/学生管理系统/002_Flow/三好学生评定.xml:
+    newFile: !uuid '3c4dcc50f42426715095c416e938cd0d229f6c6b'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CCFastSystem/学生管理系统/003_Flow:
+    newFile: !uuid '434f8d3c4e8e8fdf04ba46038fced7bee51cd636'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CCFastSystem/学生管理系统/003_Flow/资料变更审批.xml:
+    newFile: !uuid '5a871b93f96a029bb48f832d3f9683a8ddcffbfe'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CCFastSystem/学生管理系统/004_Flow:
+    newFile: !uuid 'ad923ba1d34c8077b80d3ab8f0cfa7d6ec13913b'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CCFastSystem/学生管理系统/004_Flow/入校申请.xml:
+    newFile: !uuid '60d8f639b90d1222879c7d25c8baec3e63fdca25'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CCFastSystem/学生管理系统/005_Flow:
+    newFile: !uuid '18b3865664ce45397f256553791683cdb46e6adf'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CCFastSystem/学生管理系统/005_Flow/批量转校.xml:
+    newFile: !uuid '3fc39bcf36c1624fe5059dc7646ae7f7a13411f9'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CCFastSystem/学生管理系统/Dict_XSGL_Collections.xml:
+    newFile: !uuid '4a4c77424e9eaf30996a76df0ca1058e359c6868'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CCFastSystem/学生管理系统/Dict_XSGL_GroupMethods.xml:
+    newFile: !uuid 'd4ea7369963449d8ea866d82e7d88a67997b5d1a'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CCFastSystem/学生管理系统/KeMu.xml:
+    newFile: !uuid '34364bdc8b0d314691cab5adc4b491097885eb3f'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CCFastSystem/学生管理系统/Menus.xml:
+    newFile: !uuid '31a717eeae341add288e0ce7b84b677cf1fceb67'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CCFastSystem/学生系统:
+    newFile: !uuid 'c09abdf4246e4a3b2372125288f76a0da7d592a4'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CCFastSystem/学生系统/003_Flow:
+    newFile: !uuid '220af4150f105e110176652399310ee2eb651421'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CCFastSystem/学生系统/003_Flow/入校申请流程.xml:
+    newFile: !uuid '92ddbf3e8c33209c0c84a478109df742237b9d09'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CCFastSystem/学生系统/004_Flow:
+    newFile: !uuid '9d2c12550a0f7602b8d50dd1e80e69f4314b9eb4'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CCFastSystem/学生系统/004_Flow/资料变更审批.xml:
+    newFile: !uuid 'c93de0196cab62ca0b63fdc3cde6112d5e6f70bc'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CCFastSystem/学生系统/005_Flow:
+    newFile: !uuid '559c4b9be05a1a9304c1a1005b0e7606e7aef192'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CCFastSystem/学生系统/005_Flow/贫困生认定.xml:
+    newFile: !uuid '4b58aaf750839046993cc716e75e09a76df70b56'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CCFastSystem/学生系统/BanJi3.xml:
+    newFile: !uuid '46c139a3d30ee0782ffcb0d35301a5543ffe3a2c'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CCFastSystem/学生系统/Dict_XueJiGuanLi_Collections.xml:
+    newFile: !uuid '3bb73eac33b90c469ca3a37ad4f34c5002ae2c52'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CCFastSystem/学生系统/Dict_XueJiGuanLi_GroupMethods.xml:
+    newFile: !uuid '169cdf05d1aa60329dc75094372390d3de89580f'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CCFastSystem/学生系统/KeMu1.xml:
+    newFile: !uuid 'a34c87ee79802e569ff311be18838bf3599ac918'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CCFastSystem/学生系统/Menus.xml:
+    newFile: !uuid '87716c99e8230e0280135190cd85dce3814fb0db'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CCForm:
+    newFile: !uuid 'd687b88db6b2fd003b8ab8031c4f4eae3e474525'
+    oldFile: !uuid '4c8685a7ea68c7eece72261fb5efe5ab7939c021'
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CCForm/BigNoteHtmlText:
+    newFile: !uuid 'c14c0456ce2cd663832e5393a0430dbeba3866c5'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CCForm/BigNoteHtmlText/readme.txt:
+    newFile: !uuid 'd44b65e1b22fb0b569a2d2ff9d47e3cd20608f8d'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CCForm/HelpAlert:
+    newFile: !uuid '0f730629e2f6b05e8b08ca0ebd34e3e4907eb101'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CCForm/HelpAlert/readme.txt:
+    newFile: !uuid '568c352d57f47b89c0aaa056ba7abafa7cea36d6'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CCForm/WordFileTemplate:
+    newFile: !uuid '01315b7e606dbe3a87b802d5ca6dd67f1a3c03ab'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CCForm/WordFileTemplate/readme.txt:
+    newFile: !uuid '673f8d6b059778b253b9fe300cd90563ed79680f'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CloundFlow:
+    newFile: !uuid '4af6d0c93e92df71c7a9416114595d3780392854'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CloundFlow/Public:
+    newFile: !uuid 'f9a9bcf5f99b1416af0e0aa0fd06ce565ae3198f'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CloundFlow/Public/readme.txt:
+    newFile: !uuid 'f596da2efa8de1caf7582958f97602f3d0504c85'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CloundFlow/private:
+    newFile: !uuid 'f9a9bcf5f99b1416af0e0aa0fd06ce565ae3198f'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CloundFlow/private/readme.txt:
+    newFile: !uuid 'f596da2efa8de1caf7582958f97602f3d0504c85'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CloundFlow/readme.txt:
+    newFile: !uuid 'f596da2efa8de1caf7582958f97602f3d0504c85'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/DocFlow:
+    newFile: !uuid '6f7d095f13ea09727ea98ec061bfda22ec99149b'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/DocFlow/001:
+    newFile: !uuid 'fa36f963264c940493ce6721948e51e0fbf5c948'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/DocFlow/001/01.新闻.docx:
+    newFile: !uuid 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/DocFlow/001/02.公告.docx:
+    newFile: !uuid 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/DocFlow/001/03.人事.docx:
+    newFile: !uuid 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/DocFlow/readme.txt:
+    newFile: !uuid 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/DocFlowTemplete:
+    newFile: !uuid '7737016481fd9dbdf0ec0d9145d56358fd71feb2'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/DocFlowTemplete/readme.txt:
+    newFile: !uuid 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391'
+    oldFile: null
+gitCommitId: !uuid 'd02587b53e6ab0d008f3543e7ab545c0b0de72d8'
 renames: {
   }
-revisionId: 38
+revisionId: 39
