@@ -3,30 +3,117 @@ branches: {
   }
 fileChange:
   /ruoyi-admin:
-    newFile: !uuid '9689c680ef33de55bfc50bdb067a2641e1d0a723'
-    oldFile: !uuid '492ca6822dc009454d9b7d5d50a405bfecbbdd18'
+    newFile: !uuid '74ac682a994df2743d7ffd4090d8835220f97c3b'
+    oldFile: !uuid '9689c680ef33de55bfc50bdb067a2641e1d0a723'
   /ruoyi-admin/src:
-    newFile: !uuid '16e1bc6dd1e742ef334c32cc6292186863593f78'
-    oldFile: !uuid '7b20bf292c45af793ccd3270257bd76c14193cc9'
+    newFile: !uuid '140704847fb9ff709e8741dac9ccdc4bc0cde69e'
+    oldFile: !uuid '16e1bc6dd1e742ef334c32cc6292186863593f78'
   /ruoyi-admin/src/main:
-    newFile: !uuid '20a426feb207583f4a0190d026f53af4fe121474'
-    oldFile: !uuid '0a7e3569e8fe973a0bb5dd757e29fb393b6d89f5'
+    newFile: !uuid 'edbe3ef6839fd86961045fd584b8e6af173ec1a0'
+    oldFile: !uuid '20a426feb207583f4a0190d026f53af4fe121474'
   /ruoyi-admin/src/main/resources:
-    newFile: !uuid 'fa2142b5b2d4e2cbf4e32a6b6a439ec7881bf0e3'
-    oldFile: !uuid 'ff4e9206f4d28518e017ba4b256459549758b9cd'
+    newFile: !uuid 'e1ffeca98e860c755d19dcfdd806a8d096611627'
+    oldFile: !uuid 'fa2142b5b2d4e2cbf4e32a6b6a439ec7881bf0e3'
   /ruoyi-admin/src/main/resources/JFlow:
-    newFile: !uuid '8433c557da13554323d607ca7c04d2a6f5186c8d'
-    oldFile: !uuid '41e7345ff659e9a9bb48a45e1b6e69dafcb9227b'
+    newFile: !uuid '0a2007c01a538a2d09cc0922756058d5398a9f02'
+    oldFile: !uuid '8433c557da13554323d607ca7c04d2a6f5186c8d'
   /ruoyi-admin/src/main/resources/JFlow/DataUser:
-    newFile: !uuid 'c853e19d0badc208f831e9dfd99298be45324601'
-    oldFile: !uuid 'a69012f5d968cd85b85e21a030dc218336cc163d'
-  /ruoyi-admin/src/main/resources/JFlow/DataUser/CyclostyleFile:
-    newFile: !uuid '251b4930fd24019dd2a5d21bba5b87f9e76f97e8'
-    oldFile: !uuid '16e2488c041bd598a2d66ef2e68a1ece19213ba7'
-  /ruoyi-admin/src/main/resources/JFlow/DataUser/CyclostyleFile/ShiFang.rtf:
+    newFile: !uuid '42cb3194550d023c32bd363de5632363a7c00983'
+    oldFile: !uuid 'c853e19d0badc208f831e9dfd99298be45324601'
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/DocTemplete:
+    newFile: !uuid '7737016481fd9dbdf0ec0d9145d56358fd71feb2'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/DocTemplete/readme.txt:
+    newFile: !uuid 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/FastEnter:
+    newFile: !uuid '50ab8ce1f4ef4ea182a38d903888640727959a10'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/FastEnter/readme.txt:
+    newFile: !uuid '7fed0d28d0c250cefca06b7d8638b09425272355'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/FlowDesc:
+    newFile: !uuid 'd1217163ba682ab3b61d064b9cbd382f47725422'
+    oldFile: !uuid 'bebd753598bae2be31cc6de59e65567a3108debd'
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/FlowDesc/079.测试会签2:
+    newFile: !uuid 'ffcb9156251c32a69955091b8e1dd6275f8fd393'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/FlowDesc/079.测试会签2/测试会签2.xml:
+    newFile: !uuid '0013bd56afcadd4772da8648a2eeb1fbe6e6bd8a'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/FlowDesc/readme.txt:
+    newFile: !uuid 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/FlowFile:
+    newFile: !uuid '7737016481fd9dbdf0ec0d9145d56358fd71feb2'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/FlowFile/readme.txt:
+    newFile: !uuid 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/FrmImgUpload:
+    newFile: !uuid '7737016481fd9dbdf0ec0d9145d56358fd71feb2'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/FrmImgUpload/readme.txt:
+    newFile: !uuid 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/FrmVSTOTemplate:
+    newFile: !uuid '1ab40455d3d652f678b8e7b609ee31700de1c5a9'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/FrmVSTOTemplate/Excel表单插件安装程序.zip:
+    newFile: !uuid '88d68c4b9fdbdd3686af162ef4a4802b4faabb75'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/FrmVSTOTemplate/Frm_ShiFangGaoZhi.wps:
     newFile: !uuid '572267f76dfca46541bc5e6c71c79300c7d3911b'
     oldFile: null
-gitCommitId: !uuid '569a0dba77ad4ab9e1d1a07334a91116c4b2869a'
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/FrmVSTOTemplate/ND101_DYZJ.rtf:
+    newFile: !uuid 'bbb06b7cb11dc95ea7a2f521e7a395e8b6aa82d6'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/FrmVSTOTemplate/ND101_GWZJ.docx:
+    newFile: !uuid '822c7b0b3309924fc6626a7af5aae09dbac42b60'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/FrmVSTOTemplate/NDxxxRpt.docx:
+    newFile: !uuid '782e4600a2384c7302bd1984e06fbbb57a46d6dd'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/FrmVSTOTemplate/Readme.txt:
+    newFile: !uuid '3398ae15ed6e670eac4b3bac195dd5bf1d84e74f'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/HandWritingImg:
+    newFile: !uuid '7737016481fd9dbdf0ec0d9145d56358fd71feb2'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/HandWritingImg/readme.txt:
+    newFile: !uuid 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/ICON:
+    newFile: !uuid '944edff1a9a16190f39ad3161dc062606c212c12'
+    oldFile: !uuid 'fcb9ddb7c2cba4bb62db405dc2c9cfe484848cf2'
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/ICON/cclogo.png:
+    newFile: !uuid '3fc4154ddcb4b98f6fc4d19932406380287c3c8f'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/ImgAth:
+    newFile: !uuid '6cfcc83e41df895ef45656190ce19377304929f2'
+    oldFile: !uuid '34e458b497f58a598b8e68867a3aed571d611e11'
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/ImgAth/Data:
+    newFile: !uuid 'ab649975de02da3485a44296b4c925be0b0080be'
+    oldFile: !uuid 'c53e74c440eba90e01cb476fed7d4c4b374f829a'
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/ImgAth/Data/ND101_ImgAth_001_0_134.png:
+    newFile: !uuid '757c2a628dd03b1cbe4b3ef07c153897a702b57a'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/ImgAth/Temp:
+    newFile: !uuid 'e23cf4d845c0db91f145679e520145b53d324789'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/ImgAth/Temp/default.png:
+    newFile: !uuid '1a6c71cd8efa06418ad67e5ade448be197fa3ac6'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/ImgAth/Upload:
+    newFile: !uuid '82999dd72dfc96c417926d12c3bfeec121909f4c'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/ImgAth/Upload/dbline.png:
+    newFile: !uuid '127d90ceb3fbaecafaca889fe411c65452fdb1ad'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/ImgAth/readme.txt:
+    newFile: !uuid 'f728dcf6dad16e9abc08c327cc64bb7cb2285bda'
+    oldFile: null
+gitCommitId: !uuid 'c2bbbd33e4e7bbd47a3b77a7a31902e8da28a3f3'
 renames: {
   }
-revisionId: 32
+revisionId: 33
