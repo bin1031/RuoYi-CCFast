@@ -61,12 +61,6 @@ public class SysLoginController extends BaseController
         try
         {
             subject.login(token);
-            try {
-				bp.wf.Dev2Interface.Port_Login(username);
-			} catch (Exception e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
             return success();
         }
         catch (AuthenticationException e)

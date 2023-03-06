@@ -31,7 +31,7 @@ import bp.difference.SystemConfig;
  * @author Bryce Han
  */
 @Configuration
-@ComponentScan(basePackages = {"bp.difference", "Controller", "cn.jflow.boot"})
+@ComponentScan(basePackages = {"bp.difference"})
 public class JFlowConfig {
 
     private static final Logger logger = LoggerFactory.getLogger(JFlowConfig.class);
