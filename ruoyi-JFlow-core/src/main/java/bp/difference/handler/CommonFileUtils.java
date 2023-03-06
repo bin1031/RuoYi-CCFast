@@ -14,7 +14,7 @@ import org.springframework.web.multipart.support.StandardMultipartHttpServletReq
 public class CommonFileUtils {
 	/**
 	 * 上传
-	 * @param request
+	 * param request
 	 */
 	public static void upload(HttpServletRequest request,String fileName,File targetFile) throws Exception{
 		String contentType = request.getContentType();
@@ -37,7 +37,7 @@ public class CommonFileUtils {
 	
 	/**
 	 * 获取原始的文件名
-	 * @param request
+	 * param request
 	 * @return
 	 */
 	public static String getOriginalFilename(HttpServletRequest request,String fileName){
@@ -53,7 +53,7 @@ public class CommonFileUtils {
 	
 	/**
 	 * 获取上传的文件
-	 * @param request
+	 * param request
 	 * @return
 	 */
 	public static long getFilesSize(HttpServletRequest request,String fileName){
@@ -69,8 +69,8 @@ public class CommonFileUtils {
 	
 	/**
 	 * 获取文件对于的输入流
-	 * @param request
-	 * @param fileName
+	 * param request
+	 * param fileName
 	 * @return
 	 * @throws IOException 
 	 */
@@ -87,7 +87,7 @@ public class CommonFileUtils {
 	
 	/**
 	 * 根据httpServletRequest获取MultipartHttpServletRequest
-	 * @param request
+	 * param request
 	 * @return 
 	 */
 	public static MultipartHttpServletRequest getMultipartHttpServletRequest(HttpServletRequest request) {

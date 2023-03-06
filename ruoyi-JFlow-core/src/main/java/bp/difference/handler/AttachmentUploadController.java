@@ -13,7 +13,12 @@ import java.util.List;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import bp.da.LogType;
+import bp.tools.OSSUploadFileUtils;
+import bp.pub.PubClass;
+import bp.sys.*;
 import bp.wf.ExecEvent;
+import org.springframework.boot.system.ApplicationHome;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -28,15 +33,6 @@ import bp.difference.SystemConfig;
 import bp.en.ClassFactory;
 import bp.en.Entities;
 import bp.en.Entity;
-import bp.sys.AthCtrlWay;
-import bp.sys.AthSaveWay;
-import bp.sys.AthUploadWay;
-import bp.sys.FrmAttachment;
-import bp.sys.FrmAttachmentDB;
-import bp.sys.EventListFrm;
-import bp.sys.GEEntity;
-import bp.sys.MapData;
-import bp.sys.PubClass;
 import bp.tools.AesEncodeUtil;
 import bp.tools.FileAccess;
 import bp.tools.FtpUtil;
@@ -56,12 +52,12 @@ public class AttachmentUploadController extends BaseController {
 		return ContextHolderUtils.getRequest().getParameter("FK_FrmAttachment");
 	}
 
-	
+
 	private String getDelPKVal() {
 		return ContextHolderUtils.getRequest().getParameter("DelPKVal");
 	}
 
-	
+
 	private String getPKVal() {
 		return ContextHolderUtils.getRequest().getParameter("PKVal");
 	}
@@ -75,15 +71,15 @@ public class AttachmentUploadController extends BaseController {
 			sort ="";
 		return sort;
 	}
-	
+
 	private String getPWorkID() {
 		return ContextHolderUtils.getRequest().getParameter("PWorkID");
 	}
 
 	@RequestMapping(value = "/AttachmentUpload.do")
 	public void AttachmentUpload(@RequestParam("Filedata") MultipartFile multiFile, HttpServletRequest request,
-			HttpServletResponse response, BindException errors) throws Exception {
-	
+								 HttpServletResponse response, BindException errors) throws Exception {
+
 		MultipartHttpServletRequest multipartRequest = CommonFileUtils.getMultipartHttpServletRequest(request);
 		String parasData = multipartRequest.getParameter("parasData");
 		MultipartFile item = multipartRequest.getFile("file");
@@ -98,11 +94,11 @@ public class AttachmentUploadController extends BaseController {
 		en.RetrieveFromDBSources();
 		MapData mapData = new MapData(athDesc.getFK_MapData());
 		String msg = null;
-		
+
 		uploadFile(item, athDesc, en, msg, mapData, this.getFK_FrmAttachment(), parasData);
 
 		return;
- 
+
 	}
 
 	@RequestMapping(value = "/AttachmentUploadS.do", method = RequestMethod.POST)
@@ -111,8 +107,6 @@ public class AttachmentUploadController extends BaseController {
 		String error = "";
 		MultipartHttpServletRequest multipartRequest = CommonFileUtils.getMultipartHttpServletRequest(request);
 		List<MultipartFile> items = multipartRequest.getFiles("file");
-		if(items.size()==0)
-			items =  multipartRequest.getFiles("file_"+this.getFK_FrmAttachment());
 		int maxSize = 50 * 1024 * 1024; // 单个上传文件大小的上限
 
 		// 获取初始化信息
@@ -125,38 +119,38 @@ public class AttachmentUploadController extends BaseController {
 		for(MultipartFile item : items)
 			uploadFile(item, athDesc, en, msg, mapData, this.getFK_FrmAttachment(), getParasData());
 		return;
-		 
+
 	}
 
 	@RequestMapping(value = "/downLoad.do", method = RequestMethod.GET)
 	public void downLoad(HttpServletRequest request, HttpServletResponse response) {
-		FrmAttachmentDB downDB = new FrmAttachmentDB();
+
 
 		try {
-			
+			FrmAttachmentDB downDB = new FrmAttachmentDB();
 			downDB.setMyPK(this.getDelPKVal() == null ? this.getMyPK() : this.getDelPKVal());
 			downDB.Retrieve();
 			FrmAttachment dbAtt = new FrmAttachment();
 			dbAtt.setMyPK(downDB.getFK_FrmAttachment());
 			dbAtt.Retrieve();
 			//获取文件是否加密
-            boolean fileEncrypt = SystemConfig.getIsEnableAthEncrypt();
-            boolean isEncrypt = downDB.GetParaBoolen("IsEncrypt");
-            
+			boolean fileEncrypt = SystemConfig.getIsEnableAthEncrypt();
+			boolean isEncrypt = downDB.GetParaBoolen("IsEncrypt");
+
 			if (dbAtt.getAthSaveWay() == AthSaveWay.IISServer) {
-				
+
 				String filepath = downDB.getFileFullName();
-				
-				 if (fileEncrypt == true && isEncrypt == true)
-                 {
-					 filepath = downDB.getFileFullName() + ".tmp";
-                     if (new File(filepath).exists() == true)
-                    	 new File(filepath).delete();
-                     
-                     AesEncodeUtil.decryptFile(downDB.getFileFullName(), filepath);
-                    
-                 } 
-				 
+
+				if (fileEncrypt == true && isEncrypt == true)
+				{
+					filepath = downDB.getFileFullName() + ".tmp";
+					if (new File(filepath).exists() == true)
+						new File(filepath).delete();
+
+					AesEncodeUtil.decryptFile(downDB.getFileFullName(), filepath);
+
+				}
+
 				PubClass.DownloadFile(filepath, downDB.getFileName());
 
 			}
@@ -177,8 +171,8 @@ public class AttachmentUploadController extends BaseController {
 					SftpUtil ftpUtil =bp.wf.Glo.getSftpUtil();
 					ftpUtil.downloadFile(downDB.getFileFullName(), temp);
 				}
-				
-				
+
+
 				if (SystemConfig.getFTPServerType().equals("FTP") ) {
 
 					// 连接FTP服务器并下载文件到本地
@@ -218,64 +212,136 @@ public class AttachmentUploadController extends BaseController {
 			}
 
 			if (dbAtt.getAthSaveWay() == AthSaveWay.DB) {
-
 				PubClass.DownloadFile(downDB.getFileFullName(), downDB.getFileName());
 			}
 
+			//OSS下载
+			if (dbAtt.getAthSaveWay() == AthSaveWay.OSS) {
+				OSSUploadFileUtils ossUploadFileUtils = new OSSUploadFileUtils();
+				String guid = bp.da.DBAccess.GenerGUID();
+				// 文件保存的路径
+				String tempFile = SystemConfig.getPathOfTemp() +"/" + "" + guid + downDB.getFileExts();
+
+				// 下载文件到本地
+				ossUploadFileUtils.downloadFile( downDB.getFileName(), tempFile);
+
+				// #region 文件下载
+				tempFile = PubClass.toUtf8String(request, tempFile);
+
+				response.setContentType("application/octet-stream;charset=utf8");
+				response.setHeader("Content-Disposition",
+						"attachment;filename=" + PubClass.toUtf8String(request, downDB.getFileName()));
+				response.setHeader("Connection", "close");
+				// 读取目标文件，通过response将目标文件写到客户端
+				// 读取文件
+				InputStream in = new FileInputStream(new File(tempFile));
+				OutputStream out = response.getOutputStream();
+				// 写文件
+				int b;
+				while ((b = in.read()) != -1) {
+					out.write(b);
+				}
+				in.close();
+				out.close();
+
+				// 删除临时文件
+				new File(tempFile).delete();
+			}
 			return;
 
 		} catch (Exception e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 
 	}
 
-	
+
 	@RequestMapping(value = "/EntityFileLoad.do", method = RequestMethod.GET)
 	public void EntityFileLoad(HttpServletRequest request, HttpServletResponse response) throws Exception {
-		
-		 //根据EnsName获取Entity
-        Entities ens = ClassFactory.GetEns(this.getEnsName());
-        Entity en = ens.getGetNewEntity();
-        en.setPKVal(this.getDelPKVal());
-        int i = en.RetrieveFromDBSources();
-        if (i == 0)
-            return ;
-        
-        String filePath = (String)en.GetValByKey("MyFilePath");
-        String fileName = (String)en.GetValByKey("MyFileName");
-        //获取使用的客户 TianYe集团保存在FTP服务器上
-        if (SystemConfig.getCustomerNo().equals("TianYe"))
-        {
-           
-            //临时存储位置
-            String guid = bp.da.DBAccess.GenerGUID();
-            String tempFile = SystemConfig.getPathOfTemp() + guid + "." + en.GetValByKey("MyFileExt");
 
-            if (new File(tempFile).exists() == true)
-            	new File(tempFile).delete();
-            
-            // 连接FTP服务器并下载文件到本地
+		//根据EnsName获取Entity
+		Entities ens = ClassFactory.GetEns(this.getEnsName());
+		Entity en = ens.getGetNewEntity();
+		en.setPKVal(this.getDelPKVal());
+		int i = en.RetrieveFromDBSources();
+		if (i == 0)
+			return ;
+
+		String filePath = (String)en.GetValByKey("MyFilePath");
+		String fileName = (String)en.GetValByKey("MyFileName");
+		//获取使用的客户 TianYe集团保存在FTP服务器上
+		if (SystemConfig.getCustomerNo().equals("TianYe"))
+		{
+
+			//临时存储位置
+			String guid = bp.da.DBAccess.GenerGUID();
+			String tempFile = SystemConfig.getPathOfTemp() + guid + "." + en.GetValByKey("MyFileExt");
+
+			if (new File(tempFile).exists() == true)
+				new File(tempFile).delete();
+
+			// 连接FTP服务器并下载文件到本地
 			FtpUtil ftpUtil =bp.wf.Glo.getFtpUtil();
 			ftpUtil.downloadFile(filePath, tempFile);
 
-     
-            PubClass.DownloadFile(tempFile, fileName);
-            //删除临时文件
-            new File(tempFile);
-        }
-        else
-        {
-        	PubClass.DownloadFile(filePath, fileName);
-           
-        }
-        
-		
 
+			PubClass.DownloadFile(tempFile, fileName);
+			//删除临时文件
+			new File(tempFile);
+		}
+		else
+		{
+			if(filePath.startsWith("/DataUser")==true)
+				filePath = SystemConfig.getPathOfWebApp()+filePath.substring(1);
+			PubClass.DownloadFile(filePath, fileName+"."+ en.GetValByKey("MyFileExt"));
+
+		}
+	}
+	@RequestMapping(value = "/EntityMutliFile_Load.do", method = RequestMethod.GET)
+	public void EntityMutliFile_Load(HttpServletRequest request, HttpServletResponse response) throws Exception {
+		String oid = ContextHolderUtils.getRequest().getParameter("OID");;
+		//根据SysFileManager的OID获取对应的实体
+		SysFileManager fileManager = new SysFileManager();
+		fileManager.setPKVal(oid);
+		int i = fileManager.RetrieveFromDBSources();
+		if (i == 0)
+			throw new Exception("没有找到OID=" + oid + "的文件管理数据，请联系管理员");
+		String filePath = fileManager.getMyFilePath();
+		String fileName = fileManager.getMyFileName();
+		//获取使用的客户 TianYe集团保存在FTP服务器上
+		if (bp.difference.SystemConfig.getCustomerNo().equals("TianYe") || bp.difference.SystemConfig.getIsUploadFileToFTP() == true)
+		{
+
+			//临时存储位置
+			String tempFile = bp.difference.SystemConfig.getPathOfTemp() + bp.da.DBAccess.GenerGUID() + "." + fileManager.getMyFileExt();
+			try
+			{
+				if (new File(tempFile).exists() == true)
+					new File(tempFile).delete();
+			}
+			catch(Exception e)
+			{
+			}
+
+			// 连接FTP服务器并下载文件到本地
+			FtpUtil ftpUtil =bp.wf.Glo.getFtpUtil();
+			ftpUtil.downloadFile(filePath, tempFile);
+
+
+			PubClass.DownloadFile(tempFile, fileName);
+			//删除临时文件
+			new File(tempFile);
+		}
+		else
+		{
+			if(filePath.startsWith("/DataUser")==true)
+				filePath = SystemConfig.getPathOfWebApp()+filePath.substring(1);
+			PubClass.DownloadFile(filePath, fileName+"."+fileManager.getMyFileExt());
+		}
 	}
 
-	
+
+
 	private String GetRealPath(String fileFullName) throws Exception {
 		boolean isFile = false;
 		String downpath = "";
@@ -299,29 +365,29 @@ public class AttachmentUploadController extends BaseController {
 	}
 
 	private void uploadFile(MultipartFile item, FrmAttachment athDesc, GEEntity en, String msg, MapData mapData,
-			String attachPk, String parasData) throws Exception {
+							String attachPk, String parasData) throws Exception {
 		String pkVal = this.getPKVal();
 		//获取sort\
 		String sort = this.getSort();
-        if (DataType.IsNullOrEmpty(sort))
-        {
-            if (parasData != null && parasData.length() > 0)
-            {
-                for (String para : parasData.split("@"))
-                {
-                    if (para.indexOf("Sort") != -1)
-                        sort = para.split("=")[1];
-                }
-            }
-        }
-        
-      //求主键. 如果该表单挂接到流程上.
-        if (this.getFK_Node() != 0 && this.getFK_Node()!=999999)
-        {
-            //判断表单方案。
-            FrmNode fn = new FrmNode(this.getFK_Node(), athDesc.getFK_MapData());
-            if (fn.getFrmSln() == FrmSln.Readonly)
-                throw new Exception("err@不允许上传附件.");
+		if (DataType.IsNullOrEmpty(sort))
+		{
+			if (parasData != null && parasData.length() > 0)
+			{
+				for (String para : parasData.split("@"))
+				{
+					if (para.indexOf("Sort") != -1)
+						sort = para.split("=")[1];
+				}
+			}
+		}
+
+		//求主键. 如果该表单挂接到流程上.
+		if (this.getFK_Node() != 0 && this.getFK_Node()!=999999)
+		{
+			//判断表单方案。
+			FrmNode fn = new FrmNode(this.getFK_Node(), athDesc.getFK_MapData());
+			if (fn.getFrmSln() == FrmSln.Readonly)
+				throw new Exception("err@不允许上传附件.");
 
 			//是默认的方案的时候.
 			if (fn.getFrmSln() == FrmSln.Default)
@@ -390,10 +456,10 @@ public class AttachmentUploadController extends BaseController {
 				}
 
 			}
-        }
-        //获取上传文件是否需要加密
-        boolean fileEncrypt = SystemConfig.getIsEnableAthEncrypt();
-        
+		}
+		//获取上传文件是否需要加密
+		boolean fileEncrypt = SystemConfig.getIsEnableAthEncrypt();
+
 		// 获取文件名
 		String fileName = item.getOriginalFilename();
 		if(fileName.indexOf("\\")>-1){
@@ -432,8 +498,9 @@ public class AttachmentUploadController extends BaseController {
 			// 替换关键的字串.
 			savePath = savePath.replace("\\\\", "/");
 			try {
-				if (savePath.indexOf(":") == -1)
+				if (savePath.indexOf(":") == -1 && SystemConfig.getIsJarRun() == false)
 					savePath = ContextHolderUtils.getRequest().getSession().getServletContext().getRealPath(savePath);
+
 
 				File fileInfo = new File(savePath);
 
@@ -455,12 +522,12 @@ public class AttachmentUploadController extends BaseController {
 			realSaveTo = realSaveTo.replace("~", "-");
 			realSaveTo = realSaveTo.replace("'", "-");
 			realSaveTo = realSaveTo.replace("*", "-");
-			
+
 			String saveTo = realSaveTo;
 			if (fileEncrypt == true)
 				saveTo = realSaveTo + ".tmp";
 			File file = new File(saveTo); // 获取根目录对应的真实物理路径
-			
+
 			try {
 				// 构造临时对象
 				InputStream is = item.getInputStream();
@@ -474,22 +541,22 @@ public class AttachmentUploadController extends BaseController {
 				}
 				fos.close();
 			} catch (RuntimeException ex) {
-				
+
 				throw new RuntimeException("@文件存储失败,有可能是路径的表达式出问题,导致是非法的路径名称:" + ex.getMessage());
 			}
-			
-			 if (fileEncrypt == true)
-             {
-                 File fileT = new File(saveTo);
-                 AesEncodeUtil.encryptFile(saveTo, realSaveTo);
-                 fileT.delete();//删除临时文件
-             }
-            
+
+			if (fileEncrypt == true)
+			{
+				File fileT = new File(saveTo);
+				AesEncodeUtil.encryptFile(saveTo, realSaveTo);
+				fileT.delete();//删除临时文件
+			}
+
 			// 执行附件上传前事件，added by liuxc,2017-7-15
 			msg = ExecEvent.DoFrm(mapData,EventListFrm.AthUploadeBefore, en, "@FK_FrmAttachment=" + athDesc.getMyPK()+ "@FileFullName=" + realSaveTo);
 
 			if (!DataType.IsNullOrEmpty(msg)) {
-				bp.sys.Glo.WriteLineError("@AthUploadeBefore事件返回信息，文件：" + file.getName() + "，" + msg);
+				bp.sys.base.Glo.WriteLineError("@AthUploadeBefore事件返回信息，文件：" + file.getName() + "，" + msg);
 				file.delete();
 				return;
 			}
@@ -498,7 +565,7 @@ public class AttachmentUploadController extends BaseController {
 			File info = new File(realSaveTo);
 
 			FrmAttachmentDB dbUpload = new FrmAttachmentDB();
-			dbUpload.setMyPK(guid); // athDesc.FK_MapData + oid.ToString();
+			dbUpload.setMyPK(guid); // athDesc.getFK_MapData() + oid.ToString();
 			dbUpload.setFK_MapData(athDesc.getFK_MapData());
 			dbUpload.setFK_FrmAttachment(attachPk);
 			dbUpload.setSort(this.getSort());
@@ -507,9 +574,9 @@ public class AttachmentUploadController extends BaseController {
 			dbUpload.setFileExts(exts);
 			dbUpload.setFID(this.getFID());
 			dbUpload.setNodeID( this.getFK_Node());
-			 if (fileEncrypt == true)
-                 dbUpload.SetPara("IsEncrypt", 1);
-			 
+			if (fileEncrypt == true)
+				dbUpload.SetPara("IsEncrypt", 1);
+
 			if (athDesc.getIsExpCol() == true) {
 				if (parasData != null && parasData.length() > 0) {
 					for (String para : parasData.split("@")) {
@@ -533,13 +600,13 @@ public class AttachmentUploadController extends BaseController {
 
 			dbUpload.setFileName(fileName + "." + ext);
 			dbUpload.setFileSize((float) info.length());
-			dbUpload.setRDT(DataType.getCurrentDataTimess());
+			dbUpload.setRDT(DataType.getCurrentDataTime());
 			dbUpload.setRec(WebUser.getNo());
 			dbUpload.setRecName(WebUser.getName());
 			dbUpload.setFID(this.getFID());
 			dbUpload.setUploadGUID(guid);
 			dbUpload.setRefPKVal(pkVal);
-			
+
 			dbUpload.Insert();
 
 			if (athDesc.getAthSaveWay() == AthSaveWay.DB) {
@@ -553,17 +620,18 @@ public class AttachmentUploadController extends BaseController {
 					+ "@FileFullName=" + dbUpload.getFileFullName());
 
 			if (!DataType.IsNullOrEmpty(msg))
-				bp.sys.Glo.WriteLineError("@AthUploadeAfter事件返回信息，文件：" + dbUpload.getFileName() + "，" + msg);
+				bp.sys.base.Glo.WriteLineError("@AthUploadeAfter事件返回信息，文件：" + dbUpload.getFileName() + "，" + msg);
 		}
 		/// #endregion 文件上传的iis服务器上 or db数据库里.
 
-		/// #region 保存到数据库 / FTP服务器上.
-		if (athDesc.getAthSaveWay() == AthSaveWay.DB || athDesc.getAthSaveWay() == AthSaveWay.FTPServer) {
+		/// #region 保存到数据库 / FTP服务器上./Oss服务器上
+		if (athDesc.getAthSaveWay() == AthSaveWay.DB || athDesc.getAthSaveWay() == AthSaveWay.FTPServer
+		|| athDesc.getAthSaveWay() == AthSaveWay.OSS ) {
 			String guid = bp.da.DBAccess.GenerGUID();
 
 			// 把文件临时保存到一个位置.
 			String temp = SystemConfig.getPathOfTemp() +"/"+ "" + guid + ".tmp";
-			
+
 			String tempD = temp;
 			if (fileEncrypt == true)
 				tempD = SystemConfig.getPathOfTemp()+"/"+ "" + guid + "_Desc" + ".tmp";
@@ -586,18 +654,18 @@ public class AttachmentUploadController extends BaseController {
 				throw new RuntimeException("@文件存储失败,有可能是路径的表达式出问题,导致是非法的路径名称:" + ex.getMessage());
 
 			}
-			 if (fileEncrypt == true)
-             {
-                 File fileTD =  new File(tempD);
-                 AesEncodeUtil.encryptFile(tempD, temp);//加密
-                 fileTD.delete();//删除临时文件
-             }
+			if (fileEncrypt == true)
+			{
+				File fileTD =  new File(tempD);
+				AesEncodeUtil.encryptFile(tempD, temp);//加密
+				fileTD.delete();//删除临时文件
+			}
 
 			// 执行附件上传前事件，added by liuxc,2017-7-15
 			msg = ExecEvent.DoFrm(mapData,EventListFrm.AthUploadeBefore, en, "@FK_FrmAttachment=" + athDesc.getMyPK() + "@FileFullName=" + temp);
 
 			if (DataType.IsNullOrEmpty(msg) == false) {
-				bp.sys.Glo.WriteLineError("@AthUploadeBefore事件返回信息，文件：" + fileName + "，" + msg);
+				bp.sys.base.Glo.WriteLineError("@AthUploadeBefore事件返回信息，文件：" + fileName + "，" + msg);
 
 				tempFile.delete();
 
@@ -618,11 +686,11 @@ public class AttachmentUploadController extends BaseController {
 			dbUpload.setFileName(fileName + "." + exts);
 			dbUpload.setFileExts(exts);
 			dbUpload.setFileSize((float) info.length());
-			dbUpload.setRDT(DataType.getCurrentDataTimess());
+			dbUpload.setRDT(DataType.getCurrentDataTime());
 			dbUpload.setRec(WebUser.getNo());
 			dbUpload.setRecName(WebUser.getName());
 			if (fileEncrypt == true)
-                  dbUpload.SetPara("IsEncrypt", 1);
+				dbUpload.SetPara("IsEncrypt", 1);
 			if (athDesc.getIsExpCol() == true) {
 				if (parasData != null && parasData.length() > 0) {
 					for (String para : parasData.split("@")) {
@@ -639,33 +707,33 @@ public class AttachmentUploadController extends BaseController {
 				// 把文件保存到指定的字段里.
 				dbUpload.SaveFileToDB("FileDB", temp);
 			}
-			
 
-			if (athDesc.getAthSaveWay() == AthSaveWay.FTPServer) {
-				
+
+			if (athDesc.getAthSaveWay() == AthSaveWay.FTPServer || athDesc.getAthSaveWay() == AthSaveWay.OSS) {
+
 				SimpleDateFormat sdf = new SimpleDateFormat("yyyy_MM");
 				String ny = sdf.format(new Date());
 
 				String workDir = ny + "/" + athDesc.getFK_MapData() + "/";
-  
+
 				//特殊处理文件路径.
-				if (SystemConfig.getCustomerNo().equals( "BWDA") ) {
-					
+				if (SystemConfig.getCustomerNo().equals("BWDA") ) {
+
 					sdf = new SimpleDateFormat("yyyy_MM_dd");
 					ny = sdf.format(new Date());
 
 					ny = ny.replace("_", "/");
 					ny = ny.replace("_", "/");
-					
+
 					workDir =  ny+ "/" + WebUser.getNo()+"/";
 				}
-				
+
 				boolean  isOK=false;
-				
+
 				if (SystemConfig.getFTPServerType().equals("FTP") ) {
 
 					FtpUtil ftpUtil = bp.wf.Glo.getFtpUtil();
-					
+
 					ftpUtil.changeWorkingDirectory(workDir,true);
 
 					// 把文件放在FTP服务器上去.
@@ -677,35 +745,54 @@ public class AttachmentUploadController extends BaseController {
 				if (SystemConfig.getFTPServerType().equals("SFTP") ) {
 
 					SftpUtil ftpUtil = bp.wf.Glo.getSftpUtil();
-					 
+
 					ftpUtil.changeWorkingDirectory(workDir,true);
 					// 把文件放在FTP服务器上去.
 					isOK=ftpUtil.uploadFile(guid + "." + dbUpload.getFileExts(),temp);
 					ftpUtil.releaseConnection();
 				}
+				// 设置路径.
+				dbUpload.setFileFullName( workDir  + guid + "." + dbUpload.getFileExts());
+				//start 保存到OSS
+				if (athDesc.getAthSaveWay() == AthSaveWay.OSS ) {
+					try {
+						// 构造临时对象
+						InputStream inputStream = item.getInputStream();
 
+						OSSUploadFileUtils ossUploadFileUtils = new OSSUploadFileUtils();
+
+						String fileNameU = guid+fileName;
+
+						String filepath = ossUploadFileUtils.uploadFile(workDir+fileNameU, inputStream);
+
+						dbUpload.setFileFullName(filepath);
+
+					}catch(Exception ex){
+						System.out.println("err@上传附件错误:" + ex.getMessage());
+						throw new Exception("err@上传附件错误：" + ex.getMessage());
+					}
+				}
+				//end 保存到OSS
 				// 删除临时文件
 				tempFile.delete();
 				new File(SystemConfig.getPathOfTemp() + "" + guid + "_Desc" + ".tmp").delete();
 
-				// 设置路径.
-				dbUpload.setFileFullName( workDir  + guid + "." + dbUpload.getFileExts());
-				
 				if (isOK==false)
-					throw new com.sun.star.uno.Exception("err文件上传失败，请检查ftp服务器配置信息");
-					
+					throw new RuntimeException("err文件上传失败，请检查ftp服务器配置信息");
+
 				dbUpload.Insert();
-				
+
 			}
 
 			// 执行附件上传后事件，added by liuxc,2017-7-15
 			msg = ExecEvent.DoFrm(mapData,EventListFrm.AthUploadeAfter, en, "@FK_FrmAttachment=" + dbUpload.getFK_FrmAttachment() + "@FK_FrmAttachmentDB=" + dbUpload.getMyPK()
 					+ "@FileFullName=" + temp);
-			
+
 			if (DataType.IsNullOrEmpty(msg)==false)
-				bp.sys.Glo.WriteLineError("@AthUploadeAfter事件返回信息，文件：" + dbUpload.getFileName() + "，" + msg);
+				bp.sys.base.Glo.WriteLineError("@AthUploadeAfter事件返回信息，文件：" + dbUpload.getFileName() + "，" + msg);
 		}
 		/// #endregion 保存到数据库.
+
 		return;
 	}
 

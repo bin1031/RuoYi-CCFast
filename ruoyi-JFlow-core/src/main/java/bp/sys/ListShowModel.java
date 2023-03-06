@@ -1,7 +1,6 @@
 package bp.sys;
 
 
-
 /** 
  从表显示模式
 */
@@ -23,7 +22,7 @@ public enum ListShowModel
 		return this.ordinal();
 	}
 
-	public static ListShowModel forValue(int value) throws Exception
+	public static ListShowModel forValue(int value) 
 	{
 		return values()[value];
 	}

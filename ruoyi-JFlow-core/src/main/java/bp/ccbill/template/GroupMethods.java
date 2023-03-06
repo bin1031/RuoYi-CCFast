@@ -1,55 +1,56 @@
 package bp.ccbill.template;
 
-import bp.en.EntitiesNoName;
-import bp.en.Entity;
+import bp.da.*;
+import bp.en.*;
+import bp.*;
+import bp.ccbill.*;
+import java.util.*;
 
-import java.util.ArrayList;
-import java.util.List;
+/** 
+ 分组-集合
+*/
+public class GroupMethods extends EntitiesNoName
+{
 
-public class GroupMethods extends EntitiesNoName {
-    ///构造
-    /**
-     单据属性s
-     */
-    public GroupMethods()
-    {
-    }
-    /**
-     得到它的 Entity
-     */
-    @Override
-    public Entity getGetNewEntity()
-    {
-        return new GroupMethod();
-    }
+		///#region 构造
+	/** 
+	 分组s
+	*/
+	public GroupMethods()  {
+	}
+	/** 
+	 得到它的 Entity
+	*/
+	@Override
+	public Entity getGetNewEntity() {
+		return new GroupMethod();
+	}
 
-    ///
+		///#endregion
 
 
-    ///为了适应自动翻译成java的需要,把实体转换成List.
-    /**
-     转化成 java list,C#不能调用.
+		///#region 为了适应自动翻译成java的需要,把实体转换成List.
+	/** 
+	 转化成 java list,C#不能调用.
+	 
+	 @return List
+	*/
+	public final java.util.List<GroupMethod> ToJavaList()  {
+		return (java.util.List<GroupMethod>)(Object)this;
+	}
+	/** 
+	 转化成list
+	 
+	 @return List
+	*/
+	public final ArrayList<GroupMethod> Tolist()  {
+		ArrayList<GroupMethod> list = new ArrayList<GroupMethod>();
+		for (int i = 0; i < this.size(); i++)
+		{
+			list.add((GroupMethod)this.get(i));
+		}
+		return list;
+	}
 
-     @return List
-     */
-    public final List<GroupMethod> ToJavaList()
-    {
-        return (List<GroupMethod>)(Object)this;
-    }
-    /**
-     转化成list
-
-     @return List
-     */
-    public final ArrayList<GroupMethod> Tolist()
-    {
-        ArrayList<GroupMethod> list = new ArrayList<GroupMethod>();
-        for (int i = 0; i < this.size(); i++)
-        {
-            list.add((GroupMethod)this.get(i));
-        }
-        return list;
-    }
-
-    /// 为了适应自动翻译成java的需要,把实体转换成List.
+		///#endregion 为了适应自动翻译成java的需要,把实体转换成List.
 }

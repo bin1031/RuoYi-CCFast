@@ -27,7 +27,7 @@ public enum FieldCaseModel
 		return this.ordinal();
 	}
 
-	public static FieldCaseModel forValue(int value) throws Exception
+	public static FieldCaseModel forValue(int value) 
 	{
 		return values()[value];
 	}

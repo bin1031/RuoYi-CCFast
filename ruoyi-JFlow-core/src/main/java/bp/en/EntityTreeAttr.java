@@ -1,8 +1,4 @@
 package bp.en;
-
-import bp.da.*;
-
-
 /** 
  属性列表
 */

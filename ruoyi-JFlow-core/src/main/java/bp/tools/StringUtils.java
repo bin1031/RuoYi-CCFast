@@ -13,7 +13,7 @@ public class StringUtils {
 	/**
 	 * 判断是否为空
 	 * 
-	 * @param str
+	 * param str
 	 * @return
 	 */
 	public static boolean isEmpty(String str) {

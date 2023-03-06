@@ -1,7 +1,6 @@
 package bp.sys;
 
 
-
 /** 
  文件保存方式
 */
@@ -18,7 +17,11 @@ public enum AthSaveWay
 	/** 
 	 ftp
 	*/
-	FTPServer;
+	FTPServer,
+	/**
+	 阿里云OSS
+	 */
+	OSS;
 
 	public static final int SIZE = java.lang.Integer.SIZE;
 
@@ -27,7 +30,7 @@ public enum AthSaveWay
 		return this.ordinal();
 	}
 
-	public static AthSaveWay forValue(int value) throws Exception
+	public static AthSaveWay forValue(int value)
 	{
 		return values()[value];
 	}

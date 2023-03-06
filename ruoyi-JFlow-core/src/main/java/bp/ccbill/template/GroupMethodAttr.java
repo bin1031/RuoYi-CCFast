@@ -1,26 +1,38 @@
 package bp.ccbill.template;
 
-import bp.en.EntityNoNameAttr;
+import bp.da.*;
+import bp.en.*;
+import bp.*;
+import bp.ccbill.*;
+import java.util.*;
 
-public class GroupMethodAttr extends EntityNoNameAttr {
-    /// <summary>
-    /// 表单ID
-    /// </summary>
-    public static final String FrmID = "FrmID";
-    /// <summary>
-    /// 顺序
-    /// </summary>
-    public static final String Idx = "Idx";
-    /// <summary>
-    /// 方法类型
-    /// </summary>
-    public static final String MethodType = "MethodType";
-    /// <summary>
-    /// 方法ID
-    /// </summary>
-    public static final String MethodID = "MethodID";
-    /// <summary>
-    /// Icon
-    /// </summary>
-    public static final String Icon = "Icon";
+/** 
+ 分组 - 属性
+*/
+public class GroupMethodAttr extends EntityNoNameAttr
+{
+	/** 
+	 表单ID
+	*/
+	public static final String FrmID = "FrmID";
+	/** 
+	 顺序
+	*/
+	public static final String Idx = "Idx";
+	/** 
+	 方法类型
+	*/
+	public static final String MethodType = "MethodType";
+	/** 
+	 方法ID
+	*/
+	public static final String MethodID = "MethodID";
+	/** 
+	 Icon
+	*/
+	public static final String Icon = "Icon";
+	/** 
+	 组织编号
+	*/
+	public static final String OrgNo = "OrgNo";
 }

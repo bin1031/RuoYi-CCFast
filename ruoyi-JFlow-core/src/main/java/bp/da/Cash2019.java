@@ -1,37 +1,37 @@
 package bp.da;
-import java.util.Hashtable;
+
+import bp.difference.ContextHolderUtils;
+import bp.difference.SystemConfig;
 import bp.en.Entities;
 import bp.en.Row;
+import bp.tools.StringUtils;
 
-/** 
+import java.util.Hashtable;
+
+/**
+ *  hashtable
+ *  	--  entity
+ *  		--  row
+ */
+
+/**
  实体缓存
 */
 public class Cash2019
 {
-	/** 
+
+	 public static String redisKey = SystemConfig.getRedisCacheKey("Case2019");
+	/**
 	 清除所有的实体缓存.
 	*/
 	public static void ClearCash()
 	{
 		_hts = null;
-	}
-	/** 
-	 清除指定的缓存数据.
-	 
-	 @param enName 实体名称
-	*/
-	public static void ClearCashSpecEnName(String enName)
-	{
-		Object tempVar = getHts().get(enName);
-		Hashtable ht = tempVar instanceof Hashtable ? (Hashtable)tempVar : null;
-		if (ht != null)
-		{
-			getHts().remove(enName);
-		}
+		if(SystemConfig.getRedisIsEnable())
+			ContextHolderUtils.getRedisUtils().del(false,redisKey);
 	}
 
-
-		///缓存ht
+	//缓存ht
 	private static Hashtable _hts;
 	public static Hashtable getHts()
 	{
@@ -41,20 +41,20 @@ public class Cash2019
 		}
 		return _hts;
 	}
-
-		///
-
-
-		///对实体的操作.
+	///对实体的操作.
 	/** 
 	 把实体放入缓存里面
 	 
-	 @param enName
-	 @param ens
-	 @param enPK
+	 param enName
+	 param pkVal
+	 param row
 	*/
-	public static void PutRow(String enName, String pkVal, Row row)
-	{
+	public static void PutRow(String enName, String pkVal, Row row)  {
+		if(SystemConfig.getRedisIsEnable()){
+			if(StringUtils.isBlank(pkVal)) return;
+			ContextHolderUtils.getRedisUtils().set(false, SystemConfig.getRedisCacheKey(enName + "_"+pkVal), row);
+			return;
+		}
 		synchronized (lockObj)
 		{
 			Object tempVar = getHts().get(enName);
@@ -64,18 +64,17 @@ public class Cash2019
 				ht = new Hashtable();
 				getHts().put(enName, ht);
 			}
-			if (ht.containsKey(pkVal) == true)
-			{
-				ht.put(pkVal, row);
-			}
-			else
-			{
-				ht.put(pkVal, row);
-			}
+			ht.put(pkVal, row);
+
 		}
+
 	}
-	public static void UpdateRow(String enName, String pkVal, Row row)
-	{
+	public static void UpdateRow(String enName, String pkVal, Row row)  {
+		if(SystemConfig.getRedisIsEnable()){
+			if(StringUtils.isBlank(pkVal)) return;
+			ContextHolderUtils.getRedisUtils().set(false, SystemConfig.getRedisCacheKey(enName + "_"+pkVal), row);
+			return;
+		}
 		synchronized (lockObj)
 		{
 			Object tempVar = getHts().get(enName);
@@ -87,9 +86,13 @@ public class Cash2019
 			}
 			ht.put(pkVal, row);
 		}
+
 	}
-	public static void DeleteRow(String enName, String pkVal)
-	{
+	public static void DeleteRow(String enName, String pkVal)  {
+		if(SystemConfig.getRedisIsEnable()){
+			ContextHolderUtils.getRedisUtils().del(false, SystemConfig.getRedisCacheKey(enName + "_"+pkVal));
+			return;
+		}
 		synchronized (lockObj)
 		{
 			Object tempVar = getHts().get(enName);
@@ -102,58 +105,29 @@ public class Cash2019
 			ht.remove(pkVal.toString());
 		}
 	}
-	private static Object lockObj = new Object();
+	private static final Object lockObj = new Object();
 	/** 
 	 获得实体类
 	 
-	 @param enName 实体名字
-	 @param pkVal 键
+	 param enName 实体名字
+	 param pkVal 键
 	 @return row
 	*/
-	public static Row GetRow(String enName, String pkVal)
-	{
+	public static Row GetRow(String enName, String pkVal)  {
+		if(SystemConfig.getRedisIsEnable()){
+			Object obj = ContextHolderUtils.getRedisUtils().get(false,SystemConfig.getRedisCacheKey(enName + "_"+pkVal));
+			return obj==null ? null : (Row) obj;
+		}
 		synchronized (lockObj)
 		{
 			Object tempVar = getHts().get(enName);
 			Hashtable ht = tempVar instanceof Hashtable ? (Hashtable)tempVar : null;
 			if (ht == null)
-			{
 				return null;
-			}
 			if (ht.containsKey(pkVal) == true)
-			{
 				return ht.get(pkVal) instanceof Row ? (Row)ht.get(pkVal) : null;
-			}
 			return null;
 		}
 	}
-
-		/// 对实体的操作.
-
-
-		///对实体的集合操作.
-	/** 
-	 把集合放入缓存.
-	 
-	 @param ensName 集合实体类名
-	 @param ens 实体集合
-	*/
-	public static void PutEns(String ensName, Entities ens)
-	{
-
-	}
-	/** 
-	 获取实体集合类
-	 
-	 @param ensName 集合类名
-	 @param pkVal 主键
-	 @return 实体集合
-	*/
-	public static Entities GetEns(String ensName, Object pkVal)
-	{
-		return null;
-	}
-
-		/// 对实体的集合操作.
-
+	/// 对实体的操作.
 }

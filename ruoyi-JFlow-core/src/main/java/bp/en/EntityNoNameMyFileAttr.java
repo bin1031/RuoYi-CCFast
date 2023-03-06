@@ -1,7 +1,5 @@
 package bp.en;
 
-import bp.da.*;
-
 
 public class EntityNoNameMyFileAttr extends EntityNoMyFileAttr
 {

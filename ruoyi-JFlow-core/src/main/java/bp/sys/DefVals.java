@@ -1,6 +1,5 @@
 package bp.sys;
 
-import bp.da.*;
 import bp.en.*;
 
 
@@ -12,7 +11,7 @@ public class DefVals extends EntitiesMyPK
 	/** 
 	 默认值
 	*/
-	public DefVals()
+	public DefVals()throws Exception
 	{
 	}
 	/** 

@@ -15,11 +15,11 @@ public abstract class HttpHandlerBase
 {
 	/** 
 	 * 获取 "Handler业务处理类"的Type
-	 * 注意： "Handler业务处理类"必须继承自BP.WF.HttpHandler.WebContralBase</p>
+	 * 注意： "Handler业务处理类"必须继承自bp.wf.httphandler.WebContralBase</p>
 	*/
 	public abstract java.lang.Class getCtrlType();
 
-	public final boolean getIsReusable()
+	public final boolean getIsReusable()throws Exception
 	{
 		return false;
 	}
@@ -48,7 +48,8 @@ public abstract class HttpHandlerBase
 		{
 			//执行方法返回json.
 			String data = ctrl.DoMethod(ctrl, ctrl.getDoType());
-
+            if(DataType.IsNullOrEmpty(data)==true)
+                data="";
 			//返回执行的结果.
 			//ctrl.context.Response.Write(data);
 			this.getResponse().setHeader("content-type", "text/html;charset=UTF-8");
@@ -57,6 +58,7 @@ public abstract class HttpHandlerBase
             if(SystemConfig.getIsDebug()==false && data.toUpperCase().indexOf("@SQL:")!=-1 && data.toUpperCase().indexOf("@SQL_")==-1){
                 data = data.substring(0,data.toUpperCase().indexOf("@SQL"));
             }
+
 			out.write(data);
 			
 		
@@ -309,8 +311,8 @@ public abstract class HttpHandlerBase
 
     /**
      * 输出Alert
-     * @param response
-     * @param msg
+     * param response
+     * param msg
      * @throws IOException
      */
     protected void printAlert(HttpServletResponse response, String msg) throws IOException{

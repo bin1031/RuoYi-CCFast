@@ -7,14 +7,10 @@ import java.util.Properties;
 import bp.da.*;
 import bp.difference.handler.CommonUtils;
 import bp.sys.CCBPMRunModel;
-import bp.sys.Glo;
 import bp.sys.OSModel;
-import bp.sys.Plant;
-import bp.tools.StringHelper;
 import org.slf4j.LoggerFactory;
 import org.apache.commons.io.IOUtils;
 import org.springframework.boot.system.ApplicationHome;
-import org.springframework.util.ResourceUtils;
 
 import javax.servlet.http.HttpServletRequest;
 
@@ -25,6 +21,7 @@ import javax.servlet.http.HttpServletRequest;
  * 
  */
 public class SystemConfig {
+	public static String AppCenterDBFieldCaseModel;
 	private static org.slf4j.Logger logger = LoggerFactory.getLogger(SystemConfig.class);
 
 	private static boolean _IsBSsystem = true;
@@ -38,11 +35,11 @@ public class SystemConfig {
 		return SystemConfig.getAppSettings().get("FTPServerIP").toString();
 	}
 
-	public static String getFTPServerPort(){
-		return SystemConfig.getAppSettings().get("FTPServerPort").toString();
+	public static int getFTPServerPort(){
+		return SystemConfig.GetValByKeyInt("FTPServerPort",0);
 	}
 
-	public static String getFTPUserNo() throws Exception {
+	public static String getFTPUserNo()  {
 
 		String str = SystemConfig.getAppSettings().get("FTPUserNo").toString();
 		return str;
@@ -54,7 +51,7 @@ public class SystemConfig {
 			return "";
 		return getAppSettings().get("admins").toString();
 	}
-	public static String getFTPUserPassword() throws Exception {
+	public static String getFTPUserPassword() {
 		String str = SystemConfig.getAppSettings().get("FTPUserPassword").toString();
 		return str;
 	}
@@ -101,11 +98,11 @@ public class SystemConfig {
 	/**
 	 * OS结构
 	 */
-	public static OSModel getOSModel() throws Exception {
+	public static OSModel getOSModel()  {
 		return OSModel.forValue(SystemConfig.GetValByKeyInt("OSModel", 0));
 	}
 
-	public static int getGroupStationModel() throws Exception {
+	public static int getGroupStationModel()  {
 		return  SystemConfig.GetValByKeyInt("GroupStationModel", 0);
 	}
 
@@ -114,7 +111,7 @@ public class SystemConfig {
 	/**
 	 * 读取配置文件
 	 * 
-	 * @param
+	 * param
 	 * @throws Exception
 	 */
 	public static void ReadConfigFile(InputStream fis) throws Exception {
@@ -151,11 +148,36 @@ public class SystemConfig {
 
 		return CCBPMRunModel.Single;
 	}
+
+	/// <summary>
+	/// token验证模式
+	/// 0=宽泛模式, 一个账号可以在多个设备登录.
+	/// 1=唯一模式. 一个账号仅仅在一台设备登录，另外的设备就会失效.
+	/// </summary>
+	public static int getTokenModel()
+	{
+		return SystemConfig.GetValByKeyInt("TokenModel",1);
+	}
+	/**
+	 传入的参数，是否需要类型
+	 */
+	public static boolean getAppCenterDBFieldIsParaDBType()
+	{
+		switch (getAppCenterDBType())
+		{
+			case UX:
+			case PostgreSQL:
+				return true;
+			default:
+				return false;
+		}
+	}
+
 	/**
 	 * 获取xml中的配置信息 GroupTitle, ShowTextLen, DefaultSelectedAttrs, TimeSpan
 	 * 
-	 * @param key
-	 * @param ensName
+	 * param key
+	 * param ensName
 	 * @return
 	 */
 	public static String GetConfigXmlEns(String key, String ensName) {
@@ -212,7 +234,7 @@ public class SystemConfig {
 
 	public static String getCompanyID() {
 		String s = getAppSettings().get("CompanyID").toString();
-		if (StringHelper.isNullOrEmpty(s)) {
+		if (DataType.IsNullOrEmpty(s)) {
 			return "CCFlow";
 		}
 		return s;
@@ -306,86 +328,39 @@ public class SystemConfig {
 		CS_DBConnctionDic = new Hashtable<String, Object>();
 	}
 
+	/*****************************************项目中使用到的路径*******************************************************/
 	/**
-	 * 应用程序路径
-	 * 
+	 * WebApp Path
+	 *
 	 * @return
 	 */
-	public static String getPhysicalApplicationPath() {
-		return "D:\\JJFlow\\trunk\\JJFlow\\";
+	public static String getPathOfWebApp(){
+		HttpServletRequest request = bp.sys.base.Glo.getRequest();
+		if (SystemConfig.getIsBSsystem()) {
+			if (request == null || request.getSession() == null) {
+				return bp.wf.Glo.getHostURL() + "/";
+			} else {
+				if(getIsJarRun() == true )
+					return "resources/";
+				String path = bp.sys.base.Glo.getRequest().getSession().getServletContext().getRealPath("") + "/";
+				return path;
+			}
+		} else {
+			return "";
+		}
 	}
-
 	/**
-	 * 文件放置的路径
-	 * 
+	 * ccflow网站目录
+	 *
 	 * @return
 	 */
-	public static String getPathOfUsersFiles() {
-		return "/Data/Files/";
+	public static String getCCFlowWebPath() {
+		return bp.wf.Glo.getCCFlowAppPath();
 	}
 
 	/**
-	 * 临时文件路径
-	 * 
-	 * @return
-	 */
-	public static String getPathOfTemp() {
-		return getPathOfDataUser() + "Temp";
-	}
-
-	public static String getPathOfWorkDir() {
-		return "D:/JFlow/trunk/";
-	}
-
-	public static String getPathOfFDB() {
-		return getPathOfWebApp() + "/DataUser/FDB/";
-	}
-
-	/**
-	 * 数据文件
-	 * 
-	 * @return
-	 */
-	public static String getPathOfData() {
-
-		bp.da.Log.DebugWriteInfo(getPathOfWebApp() + SystemConfig.getAppSettings().get("DataDirPath").toString()
-				+"/Data/");
-		return getPathOfWebApp() + SystemConfig.getAppSettings().get("DataDirPath").toString()  + "/Data/";
-	}
-
-	public static String getPathOfDataUser() {
-		return getPathOfWebApp() + SystemConfig.getAppSettings().get("DataUserDirPath").toString() + "DataUser/";
-	}
-
-	/**
-	 * XmlFilePath
-	 * 
-	 * @return
-	 */
-	public static String getPathOfXML() {
-		return getPathOfWebApp() + SystemConfig.getAppSettings().get("DataDirPath").toString() + "/Data/XML/";
-	}
-
-	public static String getPathOfAppUpdate() {
-		return getPathOfWebApp() + SystemConfig.getAppSettings().get("DataDirPath").toString() + "/Data/AppUpdate/";
-	}
-
-	public static String getPathOfCyclostyleFile() {
-		return getPathOfWebApp() + "DataUser/CyclostyleFile/";
-	}
-
-	/**
-	 * 应用程序名称
-	 * 
-	 * @return
-	 */
-	public static String getAppName() {
-		return "JJFlow";
-	}
-
-	/**
-	 * ccflow物理目录
-	 * 
+	 * 本机运行或者war包发布的物理地址
+	 *
 	 * @return
 	 */
 	public static String getCCFlowAppPath() {
@@ -395,76 +370,124 @@ public class SystemConfig {
 		return getPathOfWebApp();
 	}
 
+	/**
+	 * 打包后的物理地址
+	 * @return
+	 */
+	public static String getPhysicalPath(){
+		ApplicationHome home = new ApplicationHome(SystemConfig.class);
+		File jarFile = home.getSource();
+		//项目部署的目录
+		if(jarFile != null){
+			String path = jarFile.getParentFile().getPath()+"/";
+			return path;
+		}
+		return "";
+	}
+	/**
+	 * 数据文件
+	 * 路径：WF/Data/
+	 * @return
+	 */
+	public static String getPathOfData() {
+
+		bp.da.Log.DebugWriteInfo(getPathOfWebApp() + SystemConfig.getAppSettings().get("DataDirPath").toString()
+				+"/Data/");
+		return getPathOfWebApp() + SystemConfig.getAppSettings().get("DataDirPath").toString()  + "/Data/";
+	}
+	/**
+	 * XmlFilePath
+	 * 路径：WF/Data/XML
+	 * @return
+	 */
+	public static String getPathOfXML()throws Exception {
+		return getPathOfWebApp() + SystemConfig.getAppSettings().get("DataDirPath").toString() + "/Data/XML/";
+	}
+
+	/**
+	 * 自定义的文件
+	 * 路径 DataUser/
+	 * 部分文件由于读取，部分文件路径需要上传
+	 * @return
+	 */
+	public static String getPathOfDataUser(){
+		return getPathOfWebApp() + SystemConfig.getAppSettings().get("DataUserDirPath").toString() + "DataUser/";
+	}
+
+	/**
+	 * 存储打印模板的路径
+	 * 路径 DataUser/CyclostyleFile/
+	 * 区分jar包发布
+	 * @return
+	 * @throws Exception
+	 */
+	public static String getPathOfCyclostyleFile()throws Exception {
+		if(SystemConfig.getIsJarRun() == false)
+			return getPathOfDataUser() + "CyclostyleFile/";
+		return getPhysicalPath() + "DataUser/CyclostyleFile/";
+	}
+
+	/**
+	 * 临时文件路径
+	 *  路径 DataUser/Temp/
+	 *  多用于临时存储上传的文件 区分 jar
+	 * @return
+	 */
+	public static String getPathOfTemp() {
+		if(SystemConfig.getIsJarRun() == false)
+			return getPathOfDataUser() + "Temp/";
+		return getPhysicalPath()+"DataUser/Temp/";
+	}
+
+	/**
+	 * 临时文件路径
+	 *  路径 DataUser/Temp/
+	 *  多用于临时存储上传的文件 区分 jar
+	 * @return
+	 */
+	public static String getPathOfInstancePacketOfData() {
+		if(SystemConfig.getIsJarRun() == false)
+			return getPathOfDataUser() + "InstancePacketOfData/";
+		return getPhysicalPath()+"DataUser/InstancePacketOfData/";
+	}
+
+
+	public static String getPathOfFDB() {
+		return getPathOfWebApp() + "/DataUser/FDB/";
+	}
+	/**
+	 * 应用程序名称
+	 * 
+	 * @return
+	 */
+	public static String getAppName() {
+		return "JJFlow";
+	}
+
+
 	/*
 	 * 集成的框架.
 	 */
 	public static String getRunOnPlant() {
-
 		String str = (String) SystemConfig.getAppSettings().get("RunOnPlant");
 		if (str == null) {
-			return "BP";
+			return "bp";
 		}
-
 		return str;
 
 	}
-
-	/**
-	 * ccflow网站目录
-	 * 
-	 * @return
-	 */
-	public static String getCCFlowWebPath() {
-		return bp.wf.Glo.getCCFlowAppPath();
-	}
-
-
-
 	public static boolean getIsJarRun(){
         Object str =  SystemConfig.getAppSettings().get("IsStartJarPackage");
         if(str == null || str.toString().equals("0"))
             return false;
         return true;
     }
-	/**
-	 * WebApp Path
-	 * 
-	 * @return
-	 */
-	public static String getPathOfWebApp(){
-		HttpServletRequest request = Glo.getRequest();
-		if (SystemConfig.getIsBSsystem()) {
-			if (request == null || request.getSession() == null) {
-				return bp.wf.Glo.getHostURL() + "/";
-			} else {
-			    if(getIsJarRun() == true ){
-			        return "resources/";
-                    /*ApplicationHome home = new ApplicationHome(SystemConfig.class.getClass());
-                    //File jarFile = home.getSource();
-                    File jarFile = null;
-                    try {
-                        jarFile = new File(ResourceUtils.getURL("classpath:").getPath()).getParentFile().getParentFile();
-                    } catch (FileNotFoundException e) {
-
-                    }
-
-                    return jarFile.getPath()+"/META-INF/resources/";*/
-                }
-
-
-				String path = Glo.getRequest().getSession().getServletContext().getRealPath("") + "/";
-				return path;
-			}
-		} else {
-			return "";
-		}
-	}
-
 	public static boolean getIsBSsystem() {
-		return SystemConfig.GetValByKeyBoolen("IsBSsystem", true);
+		return SystemConfig._IsBSsystem;
+		//return SystemConfig.GetValByKeyBoolen("IsBSsystem", true);
 	}
-
 	public static void setIsBSsystem(boolean value) {
+
 		SystemConfig._IsBSsystem = value;
 	}
 
@@ -489,12 +512,6 @@ public class SystemConfig {
 	 */
 	 public static String getSysName() {
 		String s = getAppSettings().get("SysName").toString();
-//		 String s = null;
-//		 try {
-//			 s = new String(s1.getBytes("iso-8859-1"),"utf-8");
-//		 } catch (UnsupportedEncodingException e) {
-//			 e.printStackTrace();
-//		 }
 
 		 if (s == null) {
 			s = "请在web.propertoes中配置SysName名称";
@@ -530,18 +547,6 @@ public class SystemConfig {
 		}
 	}
 
-	/**
-	 * 到的路径.PageOfAfterAuthorizeLogin
-	 * @return
-	 */
-	public static String getPageOfAfterAuthorizeLogin() {
-		/*
-		 * warning return BP.Glo.getHttpContextCurrent().Request.ApplicationPath
-		 * + "" + getAppSettings().get("PageOfAfterAuthorizeLogin").toString();
-		 */
-		return Glo.class.getClass().getResource("/").getPath() + ""
-				+ getAppSettings().get("PageOfAfterAuthorizeLogin").toString();
-	}
 
 	/**
 	 * 丢失session 到的路径
@@ -549,11 +554,7 @@ public class SystemConfig {
 	 * @return
 	 */
 	public static String getPageOfLostSession() {
-		/*
-		 * warning return BP.Glo.getHttpContextCurrent().Request.ApplicationPath
-		 * + "" + getAppSettings().get("PageOfLostSession").toString();
-		 */
-		return Glo.class.getClass().getResource("/").getPath() + ""
+		return bp.sys.base.Glo.class.getClass().getResource("/").getPath() + ""
 				+ getAppSettings().get("PageOfLostSession").toString();
 	}
 
@@ -562,7 +563,7 @@ public class SystemConfig {
 	 * 
 	 * @return
 	 */
-	public static String getPathOfLog() {
+	public static String getPathOfLog() throws Exception{
 		return getPathOfWebApp() + "/DataUser/Log/";
 	}
 
@@ -626,15 +627,6 @@ public class SystemConfig {
 			return false;
 		}
 	}
-
-	public static boolean getIsOpenSQLCheck() {
-		if (getAppSettings().get("IsOpenSQLCheck").toString().equals("0")) {
-			return false;
-		} else {
-			return true;
-		}
-	}
-
 	/**
 	 * 是不是多系统工作
 	 * 
@@ -674,20 +666,6 @@ public class SystemConfig {
 		}
 	}
 
-	// 处理临时缓存
-	/**
-	 * 放在 Temp 中的cash 多少时间失效。0, 表示永久不失效
-	 * 
-	 * @return
-	 */
-	private static int getCashFail() {
-		try {
-			return Integer.parseInt(getAppSettings().get("CashFail").toString());
-		} catch (java.lang.Exception e) {
-			return 0;
-		}
-	}
-
 	/**
 	 * 当前的 TempCash 是否失效了
 	 * 
@@ -698,7 +676,6 @@ public class SystemConfig {
 		return true;
 	}
 
-	public static Date _CashFailDateTime = new Date(0);
 
 	// 客户配置信息
 	/**
@@ -929,7 +906,7 @@ public class SystemConfig {
 
 		if (SystemConfig.getCustomerNo().equals("BWDA")) {
 			String user = getAppSettings().get("JflowUser.encryption").toString();
-			user = Glo.String_JieMi(user);
+			user = bp.sys.base.Glo.String_JieMi(user);
 			return user;
 		}
 
@@ -940,7 +917,7 @@ public class SystemConfig {
 
 		if (SystemConfig.getCustomerNo().equals("BWDA")) {
 			String user = getAppSettings().get("JflowPassword.encryption").toString();
-			user = Glo.String_JieMi(user);
+			user =  bp.sys.base.Glo.String_JieMi(user);
 			return user;
 		}
 
@@ -1079,14 +1056,14 @@ public class SystemConfig {
 
 	public static Hashtable<String, Object> CS_DBConnctionDic;
 
-	public static void DoClearCash_del() {
+	public static void DoClearCash_del()throws Exception {
 		DoClearCash();
 	}
 
 	/**
 	 * 执行清空
 	 */
-	public static void DoClearCash() {
+	public static void DoClearCash() throws Exception{
 		bp.da.Cash.getMap_Cash().clear();
 		bp.da.Cash.getSQL_Cash().clear();
 		bp.da.Cash.getEnsData_Cash().clear();
@@ -1220,12 +1197,47 @@ public class SystemConfig {
 		return obj.toString();
 
 	}
-	
+
+	/**
+	 组织结构集成模式
+	 */
+	public static boolean getOrganizationIsView()throws Exception
+	{
+		String val = SystemConfig.GetValByKey("OrganizationIsView","0");
+		if (val.equals("0"))
+		{
+			return false;
+		}
+		else
+		{
+			return true;
+		}
+	}
+
+	public static String getDateType()throws Exception
+	{
+		return SystemConfig.GetValByKey("DateType", "varchar");
+	}
+	public static String getAppID()throws Exception
+	{
+		return SystemConfig.GetValByKey("AppID", "");
+	}
+
+	public static String getSaasHost()throws Exception
+	{
+		String str = bp.difference.SystemConfig.getAppSettings().get("SaasHost").toString();
+		if (DataType.IsNullOrEmpty(str) == true)
+		{
+			return "ccbpm.cn";
+		}
+		return str;
+	}
+
+
 	/**
 	 * 数据库大小写模式
 	 */
-	public static FieldCaseModel AppCenterDBFieldCaseModel()
-	{
+	public static FieldCaseModel AppCenterDBFieldCaseModel()  {
 		switch (getAppCenterDBType())
 		{
 			case Oracle:
@@ -1233,11 +1245,24 @@ public class SystemConfig {
 			case KingBaseR3:
 				// R3时，查询敏感设置
 				String sql ="show case_sensitive;";
-				String caseSen = DBAccess.RunSQLReturnString(sql);
+				String caseSen="";
+				try{
+					caseSen = DBAccess.RunSQLReturnString(sql);
+				}catch(Exception ex){
+					sql="show enable_ci;";
+					caseSen = DBAccess.RunSQLReturnString(sql);
+					if("on".equals(caseSen))
+						return FieldCaseModel.None;
+					else
+						return FieldCaseModel.UpperCase;
+				}
 				if("on".equals(caseSen))
 					return FieldCaseModel.UpperCase;
-				else 
+				else
 					return FieldCaseModel.None;
+
+
+
 			case KingBaseR6:
 				return FieldCaseModel.Lowercase;
 			case PostgreSQL:
@@ -1246,4 +1271,30 @@ public class SystemConfig {
 				return FieldCaseModel.None;
 		}
 	}
+
+	/**
+	 * session 存储redis的ID
+	 */
+	public static final String DEFAULT_SESSION_KEY_PREFIX = "ccflow:redisCache:sessionId:";
+	public static String getRedisSessionKey(String SessionId)
+	{
+		return DEFAULT_SESSION_KEY_PREFIX + SessionId;
+
+	}
+	public static  String DEFAULT_CACHE_KEY_PREFIX = "";
+	public static String getRedisCacheKey(String key){
+		if(DataType.IsNullOrEmpty(DEFAULT_CACHE_KEY_PREFIX))
+			DEFAULT_CACHE_KEY_PREFIX = SystemConfig.GetValByKey("RedisCacheKeyPrefix","ccflow:redisCache:");
+		return DEFAULT_CACHE_KEY_PREFIX+key;
+	}
+
+	/**
+	 * 是否启用redis
+	 * @return
+	 */
+	public static boolean getRedisIsEnable(){
+		return SystemConfig.GetValByKeyBoolen("RedisIsEnable", true);
+	}
+
+
 }

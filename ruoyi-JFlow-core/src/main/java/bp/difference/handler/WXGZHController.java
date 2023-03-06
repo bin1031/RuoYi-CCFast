@@ -54,9 +54,9 @@ public class WXGZHController {
 	
 	/**
      * 排序方法
-     * @param token
-     * @param timestamp
-     * @param nonce
+     * param token
+     * param timestamp
+     * param nonce
      * @return
      */
     public static String sort(String token, String timestamp, String nonce) {
@@ -72,7 +72,7 @@ public class WXGZHController {
     }
     /**
      * 
-     * @param decript待加密字段
+     * param decript待加密字段
      * @return
      */
     public static String SHA1(String decript) {

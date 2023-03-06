@@ -1,8 +1,10 @@
 package bp.tools;
 
 import bp.da.DBAccess;
+import bp.da.DataType;
 import bp.da.Depositary;
 import bp.en.*;
+import bp.en.Map;
 
 /**
  * 表单签名信息
@@ -79,7 +81,7 @@ public class WFSealData extends EntityMyPK
 	 * 
 	 * @return
 	 */
-	public final void UpdateColumn()
+	public final void UpdateColumn()throws Exception
 	{
 		
 		String sql = "";
@@ -87,8 +89,6 @@ public class WFSealData extends EntityMyPK
 		switch (DBAccess.getAppCenterDBType())
 		{
 			case Oracle:
-			case KingBaseR3:
-			case KingBaseR6:
 			case DM:
 				sql = String.format("ALTER TABLE %1$s modify(%2$s %3$s)",
 						"Sys_WFSealData", WFSealDataAttr.SealData, "CLOB");
@@ -97,6 +97,8 @@ public class WFSealData extends EntityMyPK
 				// DBAccess.RunSQL(SqlBuilder.GenerCreateTableSQLOfInfoMix(this));
 				break;
 			case MSSQL:
+			case KingBaseR3:
+			case KingBaseR6:
 				sql = String.format("alter table %1$s alter column %2$s  %3$s",
 						"Sys_WFSealData", WFSealDataAttr.SealData, "text");
 				break;
@@ -110,7 +112,7 @@ public class WFSealData extends EntityMyPK
 			default:
 				throw new RuntimeException("@未判断的数据库类型。");
 		}
-		if (!StringHelper.isNullOrEmpty(sql))
+		if (!DataType.IsNullOrEmpty(sql))
 		{
 			DBAccess.RunSQL(sql);
 		}
@@ -120,7 +122,7 @@ public class WFSealData extends EntityMyPK
 	 * EnMap
 	 */
 	@Override
-	public Map getEnMap() throws Exception
+	public bp.en.Map getEnMap()
 	{
 		if (this.get_enMap() != null)
 		{
@@ -151,7 +153,7 @@ public class WFSealData extends EntityMyPK
 	@Override
 	public Entities getGetNewEntities()
 	{
-		return new WFSealDatas();
+		return new bp.tools.WFSealDatas();
 	}
 	// 重写
 }

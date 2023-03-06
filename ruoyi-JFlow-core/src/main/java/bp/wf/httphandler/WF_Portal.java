@@ -181,6 +181,15 @@ public class WF_Portal extends WebContralBase
 	public final String Login_Submit() throws Exception {
 		try
 		{
+			String gotoSystem = this.GetRequestVal("DDL_System");
+
+			String val = this.GetRequestVal("IsZZJ");
+			if (DataType.IsNullOrEmpty(val) == true)
+				val = "0";
+			if (val.equals("1") == true)
+				gotoSystem = "CCFlow";
+			if(DataType.IsNullOrEmpty(gotoSystem))
+				gotoSystem ="";
 
 			String verifyCode = this.GetRequestVal("VerifyCode");
 			Cookie verifyCookie = ContextHolderUtils.getCookie(this.getClass().getName() + "_VerifyCode");
@@ -314,6 +323,8 @@ public class WF_Portal extends WebContralBase
 						return "err@该用户已经被禁用.";
 					}
 				}
+				if (gotoSystem.equals("CCFlow") == true)
+					return "url@/WF/AppClassic/Home.htm?Token=" +token+ "&UserNo=" + emp.getUserID();
 				return "url@Default.htm?Token=" + token + "&UserNo=" + emp.getUserID();
 			}
 

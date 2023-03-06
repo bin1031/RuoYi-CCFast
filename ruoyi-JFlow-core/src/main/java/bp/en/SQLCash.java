@@ -1,5 +1,6 @@
 package bp.en;
 
+import java.io.Serializable;
 import java.util.*;
 
 /** 
@@ -12,22 +13,23 @@ public class SQLCash
 	public String Update = null;
 	public String Delete = null;
 	public String Select = null;
-	public SQLCash()
+	public SQLCash() throws Exception
 	{
 
 	}
 	public SQLCash(Entity en) throws Exception
 	{
-		this.EnName = en.toString();
+		this.EnName=en.toString();
 		this.Insert = SqlBuilder.InsertForPara(en);
 		this.Update = SqlBuilder.UpdateForPara(en, null);
 		this.Delete = SqlBuilder.DeleteForPara(en);
 		this.Select = SqlBuilder.RetrieveForPara(en);
+		this._UpdateSQLs=new Hashtable();
 	}
 	/** 
 	 获取指定的key, 返回更新的语句。
 	 
-	 @param keys
+	 param keys
 	 @return 
 	 * @throws Exception 
 	*/
@@ -65,13 +67,16 @@ public class SQLCash
 
 		///UpdateSQLs
 	private Hashtable _UpdateSQLs;
-	public final Hashtable getUpdateSQLs()
+	public final Hashtable getUpdateSQLs()throws Exception
 	{
 		if (_UpdateSQLs == null)
 		{
 			_UpdateSQLs = new Hashtable();
 		}
 		return _UpdateSQLs;
+	}
+	public final void setUpdateSQLs(Hashtable updateSQLs){
+		this._UpdateSQLs = updateSQLs;
 	}
 
 		///

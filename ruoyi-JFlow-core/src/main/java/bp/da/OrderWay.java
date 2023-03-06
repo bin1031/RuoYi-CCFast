@@ -23,7 +23,7 @@ public enum OrderWay
 		return this.ordinal();
 	}
 
-	public static OrderWay forValue(int value) throws Exception
+	public static OrderWay forValue(int value) 
 	{
 		return values()[value];
 	}

@@ -1,7 +1,6 @@
 package bp.sys;
 
 
-
 public enum DtlOpenType
 {
 	/** 
@@ -24,10 +23,10 @@ public enum DtlOpenType
 	ForP2WorkID,
 
 	ForP3WorkID,
-	/// <summary>
-    /// 根流程的WorkID
-    /// </summary>
-    RootFlowWorkID;
+	/** 
+	 根流程的WorkID
+	*/
+	RootFlowWorkID;
 
 	public static final int SIZE = java.lang.Integer.SIZE;
 
@@ -36,7 +35,7 @@ public enum DtlOpenType
 		return this.ordinal();
 	}
 
-	public static DtlOpenType forValue(int value) throws Exception
+	public static DtlOpenType forValue(int value)
 	{
 		return values()[value];
 	}

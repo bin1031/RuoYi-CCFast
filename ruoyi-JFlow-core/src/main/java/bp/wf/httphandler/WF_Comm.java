@@ -554,7 +554,7 @@ public class WF_Comm extends WebContralBase
 			//遍历属性，循环赋值.
 			for (Attr attr : en.getEnMap().getAttrs())
 			{
-				en.SetValByKey(attr.getKey(), this.GetRequestVal(attr.getKey()));
+				en.SetValByKey(attr.getKey(),  URLDecoder.decode(this.GetRequestVal(attr.getKey())));
 			}
 
 			//返回数据.
@@ -686,7 +686,7 @@ public class WF_Comm extends WebContralBase
 			//遍历属性，循环赋值.
 			for (Attr attr : en.getEnMap().getAttrs())
 			{
-				en.SetValByKey(attr.getKey(), this.GetValFromFrmByKey(attr.getKey()));
+				en.SetValByKey(attr.getKey(), URLDecoder.decode(this.GetValFromFrmByKey(attr.getKey())));
 			}
 
 			//保存参数属性.
@@ -720,7 +720,7 @@ public class WF_Comm extends WebContralBase
 			//遍历属性，循环赋值.
 			for (Attr attr : en.getEnMap().getAttrs())
 			{
-				en.SetValByKey(attr.getKey(), this.GetRequestVal(attr.getKey()));
+				en.SetValByKey(attr.getKey(), URLDecoder.decode(this.GetRequestVal(attr.getKey())));
 			}
 
 			//插入数据库.
@@ -755,7 +755,7 @@ public class WF_Comm extends WebContralBase
 			//遍历属性，循环赋值.
 			for (Attr attr : en.getEnMap().getAttrs())
 			{
-				en.SetValByKey(attr.getKey(), this.GetRequestVal(attr.getKey()));
+				en.SetValByKey(attr.getKey(), URLDecoder.decode(this.GetRequestVal(attr.getKey())));
 			}
 
 			//插入数据库.
