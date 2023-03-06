@@ -2,25 +2,1966 @@
 branches: {
   }
 fileChange:
-  /ruoyi-admin:
-    newFile: !uuid 'afab0775bb32b59938bb64561b12573380722c4f'
-    oldFile: !uuid '098b41f964d6238dc14e5f5836c3ccbd0f72ad86'
-  /ruoyi-admin/src:
-    newFile: !uuid 'ef43a1a85be995312c7ed86bbaa52f53a4e43e05'
-    oldFile: !uuid '000aeeb55681ee9f9f8efab3d46e7fed7b3ff303'
-  /ruoyi-admin/src/main:
-    newFile: !uuid '1e4e8e5758016c10c61866b7916c2244101336e6'
-    oldFile: !uuid '208891e867c401a5c6746cd544872ec8ed912cf2'
-  /ruoyi-admin/src/main/resources:
-    newFile: !uuid '8ba888b36e15b228669113ca48abae9b58f22254'
-    oldFile: !uuid 'c2e3972f11eb61da5ff48461fb98f6ea6f20d66a'
-  /ruoyi-admin/src/main/resources/application-druid.yml:
-    newFile: !uuid 'd897b30178ce93f2a5eb56a37fbda8d8efe09d5a'
-    oldFile: !uuid 'b48fdec8a0ae67e47997a4ba41b6915e5f16cabb'
-  /ruoyi-admin/src/main/resources/jflow.properties:
-    newFile: !uuid 'ede61c6ab9d493018a2874379b0d5444d6be3a92'
-    oldFile: !uuid 'b9d2d8528454a4a14f27250ba124523b4afede6b'
-gitCommitId: !uuid '7bba1e13262f39d2c0e8e708d1b525eaefb0aa1e'
+  /ruoyi-JFlow-core:
+    newFile: !uuid '0a4b42b3556e1fb11f4f5f0ebd7cc60cab0c5669'
+    oldFile: !uuid '7e614412bef71c52d87c9573a8ea7cdf7cf6a771'
+  /ruoyi-JFlow-core/src:
+    newFile: !uuid '4512401662ae3f1072d8d859d39c46e42979d21d'
+    oldFile: !uuid 'c539edbc8bb67c430a9c3690deaccdb296f0da9b'
+  /ruoyi-JFlow-core/src/main:
+    newFile: !uuid 'dce96e4be9a73ebe7b23514092188efa271d66d6'
+    oldFile: !uuid '2810482f0dce3b7712f2a806fb22e28d065be7d7'
+  /ruoyi-JFlow-core/src/main/java:
+    newFile: !uuid 'd07f9468d92c2e18062bf91b38c27bb1c6ef207b'
+    oldFile: !uuid '05429e330da436bded816659a2ac25e72bf6f6e5'
+  /ruoyi-JFlow-core/src/main/java/bp:
+    newFile: !uuid '9e23fdba4d80310e12a46264f50a95c9791821c0'
+    oldFile: !uuid '47cc29d78c07108489e282507737f687f34816e2'
+  /ruoyi-JFlow-core/src/main/java/bp/wf:
+    newFile: !uuid '70f15eb4bf30b8df9918d86b37628bafcc89b781'
+    oldFile: !uuid '8bc1fdf77544d87c73de03768a6403a3578c6215'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/ActionType.java:
+    newFile: !uuid '25cbb86ce682d5814ae6ed415c2e6fc827a3a5c9'
+    oldFile: !uuid '3c50af584804ff8053a07a87a389a1dd55b75e39'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/AskforHelpSta.java:
+    newFile: !uuid '25b12ee6ac73a966b5b3a2db5bf9b402ba3dec18'
+    oldFile: !uuid '995c9751e91f72601247153c7c5f2693a826cba8'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/AthUnReadLog.java:
+    newFile: null
+    oldFile: !uuid 'c1f6778c14351eb2ed2b07d6a9286eeb2dff4391'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/AthUnReadLogAttr.java:
+    newFile: null
+    oldFile: !uuid '3b07eb7bfb861c0aff9dcbebdfbe513c3466c9bb'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/AthUnReadLogs.java:
+    newFile: null
+    oldFile: !uuid 'd10c86ede51a73fb800dc6da074c7ecd67f8383f'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/Auth.java:
+    newFile: !uuid '207b737bf6e5a65ee948c12c3650e8c058857517'
+    oldFile: !uuid '9c37f5fb26184a3611892f9c062d6fb03778250f'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/AuthAttr.java:
+    newFile: !uuid '0acf97c86a879318fdf7850a86604a6eddd40060'
+    oldFile: !uuid 'af18344cea0dc6ec32cf12daf82c2d3a5bbe7ea7'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/AuthorWay.java:
+    newFile: !uuid '51eef899e2cf48ac852d042598904ee2bf466976'
+    oldFile: !uuid '2286b05893a769588030b6153597197c4496c386'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/Auths.java:
+    newFile: !uuid 'e030d7310835aa224c28b62c7fe60a7ad85b5c9e'
+    oldFile: !uuid 'aa8beeec3d6c6fe36b68ccdf2773989cd2a2326d'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/AutoJumpRole.java:
+    newFile: !uuid '308c0814a1e932e43416483c765e22f030b18f1e'
+    oldFile: !uuid '1767784b192711c7d71f454db6aae15afadc4e12'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/BatchRole.java:
+    newFile: !uuid '9c19dfebad4971fc40378c3343cc3ebedfe3c36c'
+    oldFile: !uuid '9875ba055dda52a1673558d5478d4d40b90e3d0f'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/Bill.java:
+    newFile: null
+    oldFile: !uuid '4349657097117b6d57ce7ee0765c534e3bbba0f3'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/BillAttr.java:
+    newFile: null
+    oldFile: !uuid 'b3a89e088bc2fc1af3c09a559f31e56f6f9433ab'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/Bills.java:
+    newFile: null
+    oldFile: !uuid '646cac0524d151e095692f806dfc0013bbb1571b'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/BlockModel.java:
+    newFile: !uuid '015e095f4342cc16cb683a0355ec5c3293c381fd'
+    oldFile: !uuid '9a7fd01110e977c21549ee49b401962b530ba634'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/CCFlowAPI.java:
+    newFile: !uuid 'a11db2f56e12040f9b0df7d21b7acbc1a585031d'
+    oldFile: !uuid 'f9db5d7b8893944be33fe547a24568cd4fca13b7'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/CCFormAPI.java:
+    newFile: !uuid 'a2a93d4a63b46d11c09b5b6763b9e8a834a83564'
+    oldFile: !uuid '1609223b4ecff327e447bd338690b036de858e17'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/CCList.java:
+    newFile: !uuid 'efb00ac4c0ebc7b32e3054693317c72186a8865b'
+    oldFile: !uuid '48ec0a41abb5f22a4ddaa7ef12882603a026b6fd'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/CCListAttr.java:
+    newFile: !uuid '0d48ffbb45c1cd0c57c67ed80cbfda52a986e2c6'
+    oldFile: !uuid '0bd25e8b56f4d89afc37ab7c391915570f5a7e3f'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/CCLists.java:
+    newFile: !uuid 'acc01a098aa1803b96a6fee5103e39156fe76e8e'
+    oldFile: !uuid 'eb8e43885c0362a738457f5932f6089dcf6e0991'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/CCRole.java:
+    newFile: !uuid 'eb4da9bac3ca6e14576f86d5a9b6682626d0a5a7'
+    oldFile: !uuid 'c9dce52521bcdedf8ec66b3a5792a6f1841f75e0'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/CCSta.java:
+    newFile: !uuid '88eddc66be71eda21f869421070d1c557bc4b2c2'
+    oldFile: !uuid '7e82d575b4a9f522e57d7e80423cadb13cf274ce'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/CCStaWay.java:
+    newFile: !uuid '55f4331d5541c614c281ee7c2e77e75cf2fb42b6'
+    oldFile: !uuid 'd9bd1cce2364d4e0f4edd6a21132e684254953e8'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/CCType.java:
+    newFile: !uuid 'fc5a3a0220feaa1daf72723c6659b7cd79bfbdab'
+    oldFile: !uuid '0c4e4d26a682d15416b3a8c09fda24aa78db9d50'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/CCWay.java:
+    newFile: !uuid 'b8d07ccf6ab3fcf39a7e1324cac3a3cd982ac3e4'
+    oldFile: !uuid '3d65d8c3557fc9268dde65fbc6956e8ef4b1543c'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/CCWriteTo.java:
+    newFile: !uuid 'cfe47e4d0fd9da0d50af53a86d0787425458c5ed'
+    oldFile: !uuid 'bfd5134cd2d3542e669edd8256e5a4bb0d380ba9'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/CHAlertRole.java:
+    newFile: !uuid '76342fb29b2aaa1c1cdeae255fdf35d6b073d4f9'
+    oldFile: !uuid 'b2f69e67a017116a7f9ac038a180bc5e6f998574'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/CHAlertWay.java:
+    newFile: !uuid '651ab3772ffbb00d543efc72d44a7f159ae11f11'
+    oldFile: !uuid 'eb72ee807d89936fb67cf1d2c51f229fd629c207'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/CHWay.java:
+    newFile: !uuid '5b8b0c8d991b2fb025441453ea7aa458dd89c29e'
+    oldFile: !uuid 'c489e8165a94cd766ef9e106e2dd465c39c0579d'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/CancelRole.java:
+    newFile: !uuid '734256e9cfd6bacf6469866dae94ea7b6a770047'
+    oldFile: !uuid 'a18d242e8464f01e6772d2f0d39499997d536acd'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/DelWorkFlowRole.java:
+    newFile: !uuid '7469ea4c706652dc407c7da8f5e81cdafc453524'
+    oldFile: !uuid '07b4b33b539b074eecf176344b63d0504d47ad44'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/DeliveryWay.java:
+    newFile: !uuid '6a1005b33d5b93f14eb8db76e4acd5d03053e411'
+    oldFile: !uuid 'b82f8da842b5f2b393a2b897681a5e355835e6ed'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/Dev2Interface.java:
+    newFile: !uuid '2e05a3923ebf10d7a02f25ad0543172107b7ba79'
+    oldFile: !uuid '95407c45eb9d62d87a2c52035038c79e439fed47'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/Dev2InterfaceAnonymous.java:
+    newFile: !uuid '5e4b9f575d361911cf46d1cff2b103cb5872561b'
+    oldFile: !uuid 'af3023d0171b48a73cef159a8a03839e27375c10'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/Dev2InterfaceGuest.java:
+    newFile: !uuid '33f4b6fcba6028486ca927941575cd6d328363c6'
+    oldFile: !uuid '66c24867ab045e4f9e341b901d8b4f3d79d90e8f'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/Dev2InterfaceHtml.java:
+    newFile: null
+    oldFile: !uuid '0059dd8b3c7e1e78466cdab5dda39976fff5405c'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/DirCondModel.java:
+    newFile: !uuid 'b7bfa0ab35e2ed8860febbe0936ffe2bfdf2a0cb'
+    oldFile: !uuid 'bdbe3adbe579f618c8883f144198d450d50e5d48'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/DoWhatList.java:
+    newFile: !uuid '4d9ec536b1a8b7ec7857864962fa9115c181c49b'
+    oldFile: !uuid '6e949a17325929eab1cf9d7811ff7416b7967e10'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/ExecEvent.java:
+    newFile: !uuid 'a1c7eec39d64c112ec9774cf36fcadf0bccb5199'
+    oldFile: !uuid 'c1d8ee63b88a0ea99c97118a4dfd725582732e23'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/FJOpen.java:
+    newFile: !uuid 'ca4ab400e3c68f55ee3de3ffa13fd7cd58fcd9d9'
+    oldFile: !uuid 'b42439e48213a2809f764088daa255a247a82001'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/FLRole.java:
+    newFile: !uuid '8ede4a9c33296aa1c67a42b62ca8726c323d1f22'
+    oldFile: !uuid '69c2b60722e32024c07873455d1b1b6adbf7db26'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/FixFieldNames.java:
+    newFile: !uuid 'feb8b1c0b0d6ed75594f0c21817ece5d570db090'
+    oldFile: !uuid '4c8fb2f1c80eb801b8e3348bb188d228a1a4c251'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/Flow.java:
+    newFile: !uuid '15ab2b3c05f7dc92333d77ee31bc2e17c2237627'
+    oldFile: !uuid '0526170f2c5a43f7e1bf4dedc35b631e2bb03efe'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/FlowAppType.java:
+    newFile: !uuid '0921f0286898f2e50b17f5127e074eab77a828dc'
+    oldFile: !uuid '63844d3c62efb58d8d00ea0aa9e5af49c42eb683'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/FlowCheckError.java:
+    newFile: !uuid '139a0b070b8e914e79e1c26637fee9ee098153c7'
+    oldFile: !uuid 'd9a52008005cc7e2e561f9d11c2c72971a0faf7c'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/FlowDeleteRole.java:
+    newFile: !uuid '2eb09b6e74355abdcdc1d7233c5f774043bcfbe9'
+    oldFile: !uuid 'f73983972779db2db4ef09c96bc1634644ef0df9'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/FlowEventBase.java:
+    newFile: !uuid '9e7aef430a1fb375ddf0bc0b4382906cb3097f6c'
+    oldFile: !uuid 'c4f272578a0f1caae3e177398c4fe9293dd9b265'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/FlowFrmModel.java:
+    newFile: !uuid '239841319e0278ad53c9eac2691b2a05eada9b91'
+    oldFile: !uuid '52f5156832f1e1aee1757d7a5556d44b7256bae1'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/FlowFrmType.java:
+    newFile: null
+    oldFile: !uuid '1aa425faef131fba55fe3c12e1a39f3a3c32e48f'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/FlowOpList.java:
+    newFile: null
+    oldFile: !uuid 'd60d5e23f8ba263ebc56dd29ede1eab6de5dcef3'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/FlowRunWay.java:
+    newFile: !uuid '2620a828c0ce2ce38e98008bb37da2193701d991'
+    oldFile: !uuid '9e95d25bdfa78e111351c68432a63dd9aae3ceae'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/FlowShowType.java:
+    newFile: null
+    oldFile: !uuid '1caf8fa5c511f4f68fbb6bc6087b2f90de85a561'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/FlowType_del.java:
+    newFile: !uuid 'b415ed850f1dfd5ac2acf820e580a28a43a19422'
+    oldFile: !uuid '705bfe1a5c90e0f658350f5d125ca3f4916fe149'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/Flows.java:
+    newFile: !uuid 'b66cb52990226da58e224a7c66993d4a26c42694'
+    oldFile: !uuid '470b6b97dfd5d5f9d84797e3a25ec8a657bf7d76'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/FullSA.java:
+    newFile: !uuid '26789a9288b70c4332c0903c736f4687ecbd3411'
+    oldFile: !uuid '3d9345db3599c13d0be27c39151c7319d069d9c0'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/GEWork.java:
+    newFile: !uuid '619883ef3cae53b6ab57676ac805c692c6a1caa8'
+    oldFile: !uuid '6e7e9abfe2fb7a2017cbfd3a781ae30336987ee7'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/GEWorkAttr.java:
+    newFile: !uuid '10103fd0ac80b5bf549c9d105fdac366aba1accf'
+    oldFile: !uuid 'f35544dcb51af264eef6beb0033f679e1bdbb2b2'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/GEWorks.java:
+    newFile: !uuid '7c118a6d9df09bee36cbcaf34aedfe54c459ba36'
+    oldFile: !uuid '4eef2b41a57b693eadd1c8e5c683a375b15e9214'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/GenerWorkFlow.java:
+    newFile: !uuid '69b02acf49c109117069b52c4d1bc8d1e6cf8020'
+    oldFile: !uuid '87fb2f31328fd9df1c1c44aec1a71db4b48e5d13'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/GenerWorkFlowAttr.java:
+    newFile: !uuid 'c0e08edecf22f6cc56600abdb038c8fc0d3e8b30'
+    oldFile: !uuid '61e175087d52a53f46222b302fdc5caf0c26cc48'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/GenerWorkFlows.java:
+    newFile: !uuid '46ad846503afdccfbd60390ca167f5f5eada122a'
+    oldFile: !uuid '75e671181a50799fc145e68f9bbb0e3e997dad37'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/GenerWorkerList.java:
+    newFile: !uuid 'bf24e85a3eed016c35b8db95de0b808d3c12f906'
+    oldFile: !uuid '6022da2d16a7e835046f611db3e0ac4e3b5887c8'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/GenerWorkerListAttr.java:
+    newFile: !uuid '3c1f1bde376cfcc8ee7dd027df8a254579bde99c'
+    oldFile: !uuid 'cee463daed5fed0b28e48cb12bc4af1eb6a79ea6'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/GenerWorkerLists.java:
+    newFile: !uuid '9f3badc31d821de6b02804cfd870309ffd7aab81'
+    oldFile: !uuid '73e4209bf9eb429753ae8e829811355074ce4a3f'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/GetTask.java:
+    newFile: null
+    oldFile: !uuid '3376c27c786b3fe22636b20f575e7866f7caf54b'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/GetTaskAttr.java:
+    newFile: null
+    oldFile: !uuid '0e9e1192b6a22f68105aa225fab8d5e80b3362e1'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/GetTasks.java:
+    newFile: null
+    oldFile: !uuid 'bc43646500688f31988672de3e28ab691643d9e9'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/Glo.java:
+    newFile: !uuid 'd056f056ffb35568a80e2f604849c3b22de28f89'
+    oldFile: !uuid '6bc928ed6c02bf0893a8fb07d8b92a2b6a39af55'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/GloSQL.java:
+    newFile: null
+    oldFile: !uuid 'd9e9c5d8b430b7158b14ad1a31677ea1f6572e14'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/GuestFlowRole.java:
+    newFile: !uuid '93fc607080b8c323169f7de4effe91de005f9655'
+    oldFile: !uuid '17f28d38a62dcd9371f105b90c3572f28ac732e6'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/HuiQianLeaderRole.java:
+    newFile: !uuid '3d8202264522229d16801ae48df99fccc533464b'
+    oldFile: !uuid '9dbc0257d499ff433aa213454f82a8f3323f5be8'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/HuiQianRole.java:
+    newFile: !uuid '3dc3fc64df1284d619b093c12013f67acedea98f'
+    oldFile: !uuid '1e01a19aad42e29477fd0190b3bdf5481e19e154'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/HuiQianTaskSta.java:
+    newFile: !uuid 'b6a515785d841c04422f513093fa7f4c878dd1a5'
+    oldFile: !uuid '6a6a21236f17deb859db7af6019d9f04678ddb09'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/HungUpWay.java:
+    newFile: null
+    oldFile: !uuid '8bc180b2c720c65cf5f2359b34d49bb3a00d4624'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/ImpFlowTempleteModel.java:
+    newFile: !uuid '774a9acbc877a742310bd31d5fe59e9e9d9b0c87'
+    oldFile: !uuid '9a33308320c5f44ed2e9233d5d591b3ff1c0d7b7'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/JumpWay.java:
+    newFile: !uuid 'ad63f9fd4b2e1ae5160a7eeb171e29215f916d9d'
+    oldFile: !uuid '49bc4f0861ef63ed850775192ac8f2c73e6951cf'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/MakeForm2Html.java:
+    newFile: !uuid 'f9246890e39f73997d82d56c7a1183d3226d1c2b'
+    oldFile: !uuid '554f421839a43541ad0e2d0c111bd2ed43f16db4'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/MsgSta.java:
+    newFile: !uuid 'b93411868851eb0e682bbaeeef23e558de2d172d'
+    oldFile: !uuid '01ede891e43086005a5bdd7462ed413e2841a65c'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/Node.java:
+    newFile: !uuid '8de67b278bb8c05bb668a0c63359a1006e86c98b'
+    oldFile: !uuid '0fd10148771336c412f07f27bb781514bdfec8be'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/NodeFormType.java:
+    newFile: !uuid 'f66ae74b9cb94b8564a96895600ac2405773d193'
+    oldFile: !uuid '1cad517569cb97f4203266bae9b25c94d63c27fa'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/NodePosType.java:
+    newFile: !uuid '682a6e900198784e0782eb37f967049c11901c1c'
+    oldFile: !uuid '9c334cad3a4970bab83481d3aa9cb2caff194b6a'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/NodeWorkType.java:
+    newFile: !uuid 'ce8497319bed62c9faf95ca08a1d108c689f98db'
+    oldFile: !uuid '63414844a0d14d9f9cc3888edd8acd1f3577380d'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/Nodes.java:
+    newFile: !uuid 'b61ce4b6c807acedce48e2bad48b2a4118960071'
+    oldFile: !uuid 'e1824331051ddc49d6b855d375ba57cb686b2e65'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/OutTimeDeal.java:
+    newFile: !uuid '15f388fe1125a8272f152aa8fd4090df0dc17b8a'
+    oldFile: !uuid 'a7b8f17e365f3506e437a2996796785a2a8c5329'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/OverrideFile.java:
+    newFile: null
+    oldFile: !uuid '94d18a13e6933ba81baa91cf29d27b4df5e88e8a'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/Plant.java:
+    newFile: !uuid '2dd0efb2b0da85c6e67eb76a8f0e3f5b9b3fb4e6'
+    oldFile: !uuid '243106684b7afd12ce69cc9116a4368751f818a3'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/Platform.java:
+    newFile: !uuid '0f28f28ae106d8d3c2b08b7a1b9fb39df0e04505'
+    oldFile: !uuid '0d232ed400b59ee51483f2737ad4be8814a4309e'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/PortalInterface.java:
+    newFile: null
+    oldFile: !uuid 'fbbc1ff762b9899788c374f1b7c02d61ae0e6a74'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/PrintDocEnable.java:
+    newFile: !uuid '2b3ff07f0514356f6520cb5cf93d0622d7e67044'
+    oldFile: !uuid '9ddc2012267dfb7101527aaba2f9c96aa73a32cd'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/ReadReceipts.java:
+    newFile: !uuid 'd86417a44fada4b87e3c0859735919f2695df621'
+    oldFile: !uuid '301a7237103adce06e54efd751306c5a8426a0aa'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/RefObject.java:
+    newFile: !uuid '0670bd2d74bfd5feb38db6a8cd6691d9f4e80ab1'
+    oldFile: !uuid 'a180a5f57d7b07cd9a94afcfdc79273094e73c7c'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/RememberMe.java:
+    newFile: !uuid '57b3fe14bcfe4190253e600af560f59b44a73cb2'
+    oldFile: !uuid 'f5ae0d05ebba0e7cd7cdc832acdec859b952d74c'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/RememberMeAttr.java:
+    newFile: !uuid 'cc7f59bbccad14a484a3959acb33c1b24ff44274'
+    oldFile: !uuid '793e57dd1e2d3ef616ad92ae54243d3766a8c49c'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/RememberMes.java:
+    newFile: !uuid 'dca53c6da6ce8dffab3d3f1873f421c6c1fbf554'
+    oldFile: !uuid 'ab915e26a744de0ca0a3521e821c51e1325d06ea'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/ReturnRole.java:
+    newFile: !uuid '1bf3a94e295f5548935acdd42ffcad9ead5c01ee'
+    oldFile: !uuid 'baca84d6e3273be46a69bb8cf87a95369fc7bfc5'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/ReturnWork.java:
+    newFile: !uuid 'b3252318829b787eb95aa6a116a109c7c2fef7aa'
+    oldFile: !uuid '1ea696a123d7ab3a75acec5cbb4873f9f46859e2'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/ReturnWorkAttr.java:
+    newFile: !uuid '061346450460abe41429977340848ffcda820bad'
+    oldFile: !uuid '242347a66c23cd679ee1bbca5a475b09bfb763e3'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/ReturnWorks.java:
+    newFile: !uuid 'de45d844fda1073761663eb58a6670d101d04cd9'
+    oldFile: !uuid '15a487485fcd4975cf2b093944dd6bd1a5ce87d8'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/RunModel.java:
+    newFile: !uuid '43c91a90e390c08ff7661642ec243bebb604cbc6'
+    oldFile: !uuid 'a954103ca900297974bceff77b383f8320279693'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/SMS.java:
+    newFile: !uuid '0173625924c4548c5b564bd37deaa1647a7f105c'
+    oldFile: !uuid '5bdaa6e8312ad8929bc3381c0a6f1fb8861069f3'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/SMSAttr.java:
+    newFile: !uuid '2ecef6f1aa21d630dea173e89fc0275d18d24c3c'
+    oldFile: !uuid 'aff3e7e3d3cbb9e5d381e7a5e07b2338c09ad7fe'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/SMSMsgType.java:
+    newFile: !uuid '57b2473426737884b1e6fa55e3f777bd3ae570a4'
+    oldFile: !uuid 'e5fec4c106ee414dc67e1c9e182ea086b0d7a7b3'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/SMSs.java:
+    newFile: !uuid '4694e5e48cd8f5767ede0cd60af7831711fce5bc'
+    oldFile: !uuid '4cc3ea728510941ab05e49880726f426ade1bb2b'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/SaveModel.java:
+    newFile: !uuid '5f79effbacd561d6b40e9f0109a80068911e8488'
+    oldFile: !uuid '91b520cf3b63a9d77afab09bbe19d3ff17cc89c1'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/SelectorModel.java:
+    newFile: !uuid 'a78b4bbe234df6db2da04e47af7a030e3b31d589'
+    oldFile: !uuid '61527fda1fa319ddc78219365de972dd187aed2d'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/SendReturnMsgFlag.java:
+    newFile: !uuid '887a2c6ad538667a7e76f7026a955f7f4394cc5e'
+    oldFile: !uuid 'af2b1f03aa75a1fdd5f48559fcdb316580e4f8e9'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/SendReturnMsgType.java:
+    newFile: !uuid '592ea8484b3af321a4e006052f742fb4442fff3a'
+    oldFile: !uuid '25a3173927d4fc7bb3d8edd9b0606a9d08fd62b8'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/SendReturnObj.java:
+    newFile: !uuid '21f215e0cac0aa49f477cbbeee29655b4f8332bc'
+    oldFile: !uuid '309ff0e043a83632012fe42e806402a2b36c2a77'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/SendReturnObjs.java:
+    newFile: !uuid 'fe1e7cdeac69cf5870e0c6728bc7cb4620d1d294'
+    oldFile: !uuid '0fe4643b87c3847a6f85e6440e4fcb9dde55d43f'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/ShortMessageWriteTo.java:
+    newFile: !uuid '8503f24999c202371a116d08de14b01ae8d85235'
+    oldFile: !uuid '51f1626d4cd710a7e6e0b5f43bc99927be5081f6'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/StartFlowParaNameList.java:
+    newFile: !uuid '4f831079a2d9f6c689e49f2ecd18705fa792cd03'
+    oldFile: !uuid 'baa677a0fd4ac676fa444f08c1601beab21fbb24'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/StartLimitRole.java:
+    newFile: !uuid '7e4b357e2bc2594aacb850686a37b92cf345234c'
+    oldFile: !uuid '790bbb875a0523870d546e18c69f58b37e32fad3'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/StartLimitWhen.java:
+    newFile: !uuid '4578ae27bd94ffa1586cb0fbe384b7fa14ea564d'
+    oldFile: !uuid '16963ed81560940d59cca20618f4ded30104a023'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/SubFlowOver.java:
+    newFile: null
+    oldFile: !uuid '4ae4f13a6e3ddfe5216aaf190ca1fa450dd3f44a'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/SubFlowStartWay.java:
+    newFile: !uuid 'c83ac8663996cf3262ee1156d6a11ddb6c1fb9fc'
+    oldFile: !uuid '723bf1cc25fbda0f191a12bbc60d27ddc9845023'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/SubThreadType.java:
+    newFile: !uuid 'f2d521308dce90d855b415ba03afbf5d1538e370'
+    oldFile: !uuid 'cf9cf621a3226f67feb908d557095b962a77bd6b'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/SubThreadWorkAttr.java:
+    newFile: null
+    oldFile: !uuid '29b32f7fc68196833d6e2b35f0a0731597e8c2e2'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/TSpan.java:
+    newFile: !uuid '094c58bc88da25ee800634afd12ccb974ab2f60f'
+    oldFile: !uuid 'f0b90d6778e8693a9d3b27958eb1d86b15cbfa45'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/TaskSta.java:
+    newFile: !uuid 'dfedf082ec666d44b62aadf94d091eabbb9bfae5'
+    oldFile: !uuid '0cd98aea1c51629abf0a4eba97112483e892e979'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/TeamLeaderConfirmRole.java:
+    newFile: !uuid '2a06a089d9770b7a6d477cc18bba5f0916910594'
+    oldFile: !uuid '3b1f6207f5e88856138e70d963fc8795f53940c3'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/ThreadKillRole.java:
+    newFile: !uuid '3386cd39b7984f3cbe4b112881e90779aa55c79e'
+    oldFile: !uuid 'a17a7f3a7ee4af38de0337dc450a4d0556f307ac'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/TodolistModel.java:
+    newFile: !uuid 'eee8ac14d1430ba18c85dfe2e05ca4545d7f2737'
+    oldFile: !uuid '76165c1eb44ed04a8aec47fa381d36328e282956'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/Track.java:
+    newFile: !uuid '7226e18522e58ca811bad20f5adad94b492d47f4'
+    oldFile: !uuid 'ded1cab21cbadd6c2bbd557d89fe3745db7a0002'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/TrackAttr.java:
+    newFile: !uuid 'f3e364b65991b4ece07491a4feade5f4ff79017c'
+    oldFile: !uuid '29d038e5567ac43add68df7eaee6ad49fc53f11d'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/Tracks.java:
+    newFile: !uuid '332b9abb7ab01f43bab5ee7dfde72b0cc898189b'
+    oldFile: !uuid '2a0a8955ab385d282c74a99496ecd9e585d95451'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/TransferCustom.java:
+    newFile: !uuid '645e16c350764248a36c43efac1eb1e0f1fe6fd2'
+    oldFile: !uuid 'fa2ecfa6481e3c75a5b78739af320c36e4c8739f'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/TransferCustomAttr.java:
+    newFile: !uuid '8e2cf9b2df9fb66ff280635226f8b754fa0a6d95'
+    oldFile: !uuid '2d85a6b484cd90f1354d847d1a30cbe9778e4f48'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/TransferCustomType.java:
+    newFile: !uuid '065b5cfcda7bafb1d87eda0e878b5174c644eb18'
+    oldFile: !uuid '2f87a8bcc57ff65c6f4626b88ec96c63a2907229'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/TransferCustoms.java:
+    newFile: !uuid '626e189e6c61618df17a2f2f008c913b99af867b'
+    oldFile: !uuid 'ed9449e80d9fc55116dc42536b972e20f970efe2'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/TurnToDeal.java:
+    newFile: !uuid 'c1632d049022ac79b379d8b37fccd3bc2ed52000'
+    oldFile: !uuid '7ee228ccac01b96f82dd745aadd8f110e3d241e6'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/UserInfoShowModel.java:
+    newFile: !uuid 'f678289bd13805b056c033c05d185c7731c09953'
+    oldFile: !uuid '0147dcf75111fcae7173ff9ce4563c09beaa3cdb'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/WFSta.java:
+    newFile: !uuid 'fba27a2417dfc79d2c32ee1f37fbd3d79e75da65'
+    oldFile: !uuid '6cd277e19bebb158bdac5b4a6531623d5f3b0983'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/WFState.java:
+    newFile: !uuid 'f3cbea8a3f171a5ce9cbf45272febdf597257d4a'
+    oldFile: !uuid '2e134023744fe03a890c705555f2643a9623f774'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/WeekResetType.java:
+    newFile: !uuid '675ceaf37c43b0bad46d2ca56d362799bffb6613'
+    oldFile: !uuid 'fc3144eed82df077811fd402ba721e0bcecab5d4'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/WhoDoIt.java:
+    newFile: !uuid '5bee1e86d5b6f3711bda76bb6bc07ff3cb542a98'
+    oldFile: !uuid '54345cb08eb180bc34c8eade4b1bd4d7ec7725d5'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/Work.java:
+    newFile: !uuid '428a5e6b40bf4cde39afc648a54d49bd4f9bdc8b'
+    oldFile: !uuid 'ace57f67d5908e4ba89c10ae0a20b06cf7fa4cd9'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/WorkAttr.java:
+    newFile: !uuid '785ed929c772c393bd19860346985e9b46cab9d7'
+    oldFile: !uuid '83023dad44ad205b71499c99ed8c15b9144898e9'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/WorkCheck.java:
+    newFile: !uuid 'a1ac2b75316cc05b1f8f2069dcb210aaa2897a68'
+    oldFile: !uuid '651ace75cde1fb59c6bfcbcc8e5b23451b26b797'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/WorkFlow.java:
+    newFile: !uuid 'd57bc6c3de2a8adc065c391c2cf780a7ff72b7d2'
+    oldFile: !uuid 'adb382eb4011511a6487e6d9f2c62f9c35786bbf'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/WorkFlowBuessRole.java:
+    newFile: !uuid '6f45b15e10cca78a42d5ce354c0631a86cd59ae2'
+    oldFile: !uuid '6157ed90c1f3dfbb38aced327b338b7f316f6ecf'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/WorkFlowDeleteLog.java:
+    newFile: !uuid 'cf8c789e14b36eee78138d588a793e9e5d8b7f8c'
+    oldFile: !uuid '797fafcd364716ce85010eefc6ebe768465da7ac'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/WorkFlowDeleteLogAttr.java:
+    newFile: !uuid '7012d5aa2a122810d0002ec3bccd131d9dedc97c'
+    oldFile: !uuid '1706659431797491b4822206b7c3a2a19c3571d9'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/WorkFlowDeleteLogs.java:
+    newFile: !uuid '70745e57096d2a2be772a52ae8036efaffe99939'
+    oldFile: !uuid '99e4b580e63a13a91a504e27e890ea1f9ac27931'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/WorkFlows.java:
+    newFile: !uuid '722c0fd7a6440d846f053d761b5daa635d2cfe31'
+    oldFile: !uuid 'abeaa5e449479df2a261f44dc8014d4e2b1b7385'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/WorkNode.java:
+    newFile: !uuid '6e2d51779cb60a96034ed7ae6e95c344cae7c9bb'
+    oldFile: !uuid 'a529695e753d6f847ffa875db10d5d8c14eaa010'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/WorkNodePlus.java:
+    newFile: !uuid '27e24290e3357efdc55df0e547aaaf6d8e8e2c4d'
+    oldFile: !uuid '8b92111f1061f93c938478d02f8c7e7c04f4a0a1'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/WorkNodes.java:
+    newFile: !uuid '572919b82f473f51a0e7be65abe6705288d5771c'
+    oldFile: !uuid '055cc427a226ddaa2a1a3dc28c212480e2d6b531'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/WorkProgress.java:
+    newFile: null
+    oldFile: !uuid 'fda85b4f133800d2eabb61a9d9f872b09271151d'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/WorkReturn.java:
+    newFile: !uuid '2ed7dfd8bc65c1aebbcbf7e5c67e9e53ba316380'
+    oldFile: !uuid '50e8cd2dd2805bd162d432254d99599801c201b0'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/WorkSysFieldAttr.java:
+    newFile: !uuid 'e1b9a7d6fd23ba761919cd063657199f545d2fe8'
+    oldFile: !uuid '6dd15bee36c4d007899bd24d476527d2ca631dd4'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/WorkType.java:
+    newFile: !uuid '0bb3f37530c92f52b073d890f0e87ff7b89d8329'
+    oldFile: !uuid 'cfec7df3b0340f324f5a3c4016db373434830507'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/WorkUnSend.java:
+    newFile: !uuid 'cef420815ce940bdb458ebf2d3206a27b6ff451f'
+    oldFile: !uuid 'e16ba8464e33219fcaa729deaf8f07b7cb0c89fd'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/Works.java:
+    newFile: !uuid 'b2099faadcaa0816a80e16c57071a9a66ef006fa'
+    oldFile: !uuid '9a0a83ea3d9c155f75571a3d671445e3d8d164a6'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data:
+    newFile: !uuid '5ade3f35638b48e1f3e6edf69330f39a53c36ce1'
+    oldFile: !uuid '5aaf25b37e5474c76a3a8cbff7c185606e4efddd'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/AutoRpt.java:
+    newFile: !uuid '5eab7917df928589e2c936a2f858039fb4c906a6'
+    oldFile: !uuid '09a58ce87de081b23014d0d3123c780dfca25d0c'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/AutoRptAttr.java:
+    newFile: !uuid '11e38826d1675992f0e4767f77aacb18dfa32cc0'
+    oldFile: !uuid '8dd2f660779087873403f5e83137394d87f7349f'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/AutoRptDtl.java:
+    newFile: !uuid 'cb1a7031acafe1461638044b39d584063c1ce1bf'
+    oldFile: !uuid '1ace432cd1d29b96ce2fa2fcea3dac440164c2da'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/AutoRptDtlAttr.java:
+    newFile: !uuid '0c5320c3b95cb4ee6e70304c6ae7919df15e2cd1'
+    oldFile: !uuid '081a44f97975e173d28bc2bde5b961aef6227c83'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/AutoRptDtls.java:
+    newFile: !uuid '0c7126985be0c038c3008c504a335ba5852fb9da'
+    oldFile: !uuid '6db5eda5b1a24ec4341caeb00f1e027d7e1b8eaf'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/AutoRpts.java:
+    newFile: !uuid '0644ab6bd7d32707ec137902262f32f053417ef1'
+    oldFile: !uuid '537ea7a97c87198b136b3443479a82f345ddc770'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/CH.java:
+    newFile: !uuid '748cbe980c2b98bf786ffa5b40b33d723b165f73'
+    oldFile: !uuid '5a96ae0d8e61fefb963332ec4f389a1a7c6edd6d'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/CHAttr.java:
+    newFile: !uuid 'd9ee4bd91ab9127ffd0688c827efc75346400b52'
+    oldFile: !uuid '726e498126cd308a88967b90dbb2877eac74ca1a'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/CHExt.java:
+    newFile: !uuid '9166fb45cbd4e906af83593d4d5495b495d09970'
+    oldFile: !uuid 'cc16f5d2eedb3de97f0aaf9aaf6878c433dc045b'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/CHExts.java:
+    newFile: !uuid '85907c1b2fa197ca3c508aecfef1d10771bee575'
+    oldFile: !uuid '18505e81ac933ef90e99fe64e0b5708e3f24f220'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/CHNode.java:
+    newFile: !uuid '3ad010f813a2c239b1651f5dec9a42969e1b3058'
+    oldFile: !uuid '109c9b4a0ec8c54d404ab62d4ab7988b73022731'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/CHNodeAttr.java:
+    newFile: !uuid 'eebc9c58cb96515d94f562610ba688f8f534b286'
+    oldFile: !uuid '58b78574f50ec803012e9639aeda56da0dece09d'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/CHNodes.java:
+    newFile: !uuid 'dd15d7d0dccea665a28c62bdc445df58babeb355'
+    oldFile: !uuid '01b8871e71e5bb0b5995ba56229af04c11e0a3be'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/CHSta.java:
+    newFile: !uuid '857876319eb1b561265a03947bc18303ac36ed30'
+    oldFile: !uuid '4d84c62025f270584ca2f31881677ba73eee6a49'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/CHs.java:
+    newFile: !uuid 'a95b18e91e3ca02a212eb100656b3e192c3a2db9'
+    oldFile: !uuid 'ba85be80676c1b6cb23c7f39817ca28e83c7220e'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/Delay.java:
+    newFile: !uuid '214c44e650b0ee6d70e5ad0fea4263748130b53d'
+    oldFile: !uuid '770c6399ef2704f5669b6e8e06c73342d3a0dc0b'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/DelayAttr.java:
+    newFile: !uuid '4eb6250d92b0315e217e5843640dfd2b2a476a11'
+    oldFile: !uuid '668275c678a2f25450f0e716b3107aa99b83c8f1'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/Delays.java:
+    newFile: !uuid '3ad9eced13b934c00352d0776f4302e29f674a40'
+    oldFile: !uuid 'ae131a4e6d0c66065460d9a811325d401f30468e'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/Eval.java:
+    newFile: !uuid 'afd02facfa3dff95ef5aacb857f4a12006d5cb69'
+    oldFile: !uuid '3c1710b764c8c0ba94b4f297546d8ccc54b10a50'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/EvalAttr.java:
+    newFile: !uuid 'f35c866c1d67f6c21b05505c56f687666b1c7f83'
+    oldFile: !uuid 'd140ac8d79ba842f4c79074ef11cbf20ccd00705'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/Evals.java:
+    newFile: !uuid '322e502419f3b6da86b16b49cd62060eb60e2f26'
+    oldFile: !uuid '6db9ef83cbd7d6837f004418aa79377a04103f3c'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/FastInput.java:
+    newFile: null
+    oldFile: !uuid '03bd20c90f78ce77b6719cd5538f7d752f7220e5'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/FastInputAttr.java:
+    newFile: null
+    oldFile: !uuid '996b2f8ae6a8ea65d471151db5bd16fec040970c'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/FastInputs.java:
+    newFile: null
+    oldFile: !uuid 'd92b8240bae133e969e97be28694d7f8577143c5'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/GERpt.java:
+    newFile: !uuid '3c06265f1039c9dd4b1ac0a1b0038ff29e7cd403'
+    oldFile: !uuid 'a87bbf385dab67a5979a772d44f981a0f3237455'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/GERptAttr.java:
+    newFile: !uuid 'b309edd997b3fb7ced41370e5c1d64e9c6f279fd'
+    oldFile: !uuid 'd0032900e8f62856a6a8d41cbf58807509fef391'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/GERpts.java:
+    newFile: !uuid 'a76665ecf58ff9bc64209e8435d8ab0a59ed6052'
+    oldFile: !uuid 'b457c0ddc460ed49ce77e73c2cffa1dddb61a822'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/GenerWorkFlowView.java:
+    newFile: !uuid 'ad008c0e4df309529ab61110f1169eb9a9bbc4fe'
+    oldFile: !uuid 'b384a0721c7d6d3a115877b240b0d227cff316af'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/GenerWorkFlowViewAttr.java:
+    newFile: !uuid 'bae0813d8664e29a320851096b453692cb69c21b'
+    oldFile: !uuid 'e500426fcfae43bb9f5a69ae9707e6decf727a21'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/GenerWorkFlowViewNY.java:
+    newFile: !uuid 'cdf54699d9c0c4304207d01739b741c2ccb18f4b'
+    oldFile: !uuid '2cd4cf06bcf7f91bccd46243b7f08f745cbf4bc4'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/GenerWorkFlowViewNYAttr.java:
+    newFile: !uuid '34dfe71f05cc5d42dc4c718b6401b095ee6c3940'
+    oldFile: !uuid 'ed4b70b755f37076b677eb03a2eb3ff342cf9c61'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/GenerWorkFlowViewNYs.java:
+    newFile: !uuid 'ccd3d706c0528ee0366df19bd65158d4a0542006'
+    oldFile: !uuid 'fcc56f76cb22ae1ad48c98a095347af5a9057711'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/GenerWorkFlowViews.java:
+    newFile: !uuid 'dada1259f6c8b4a3dedfa225163cc710262e12d3'
+    oldFile: !uuid 'aac8417ad7714dd5f255b2800739dea9031fe4ff'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/Monitor.java:
+    newFile: !uuid '276770f45cb17ad6ed14852304229464c1394936'
+    oldFile: !uuid '68e6376ad111ed81644b121dcb8d6060019208d2'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/MonitorAttr.java:
+    newFile: !uuid 'a880d0c8175a6e4a07210aec7f2056dbc8adc441'
+    oldFile: !uuid '585841a69230f5500bf25e283ca9a99ea4aef5c1'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/Monitors.java:
+    newFile: !uuid 'c2c9bcaa426d3765163100bb84c51e8d9537aea0'
+    oldFile: !uuid '09221c990dd29343d6dea06c15c69faecb1950e3'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/MyAuthto.java:
+    newFile: !uuid '5011a2878cdbe6d1aeaacd47adffdf3e1bfe7346'
+    oldFile: !uuid '4369ab09249dea356fa5829832d537922ce657df'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/MyAuthtoAttr.java:
+    newFile: !uuid 'aabe125864f27c7f315af78b0a85ea245ea656c8'
+    oldFile: !uuid 'f57a9433e837effba9127b663f5243eb341ebe81'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/MyAuthtos.java:
+    newFile: !uuid 'c2a2ffa9d8e3b7f016f636b27abdd388a1ced87e'
+    oldFile: !uuid '8ef01de8c196134e2119f8af4cb7d0b3edc11c18'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/MyDeptEmp.java:
+    newFile: !uuid 'cee37de04a360b5c2771590d3582b09158a496cc'
+    oldFile: !uuid 'abe36afb83e6e90a84aad54c6a4be2211aae0eca'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/MyDeptEmpAttr.java:
+    newFile: !uuid 'f7a72ac7b3fed792d6a30bb115f3af815e9a7774'
+    oldFile: !uuid 'a015396e1cf62366b2fe160d991b141f13fa3195'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/MyDeptEmps.java:
+    newFile: !uuid '4765ed532a4af0774367484c763d020c4882cb3d'
+    oldFile: !uuid '6616a2b3800a6015d952d11caab0aed8cffed71d'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/MyDeptFlow.java:
+    newFile: !uuid '1fd4623fce7cd639d99868acecdce3eb1834acf5'
+    oldFile: !uuid '7b0ba101de655a2e5f2ede983ac3ed8b014863a3'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/MyDeptFlowAttr.java:
+    newFile: !uuid '2b54a8c59f9fb47b6fd86681ca2ab9267a958153'
+    oldFile: !uuid 'a2ea71670f73cedfa1bde8e49e4cc5165282a163'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/MyDeptFlows.java:
+    newFile: !uuid 'cc594487e5e325b77f7528cc2fea8288dcc9ad12'
+    oldFile: !uuid '3a3fd93aff8fc1b2832dc54db2c59b9fbd523e81'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/MyDeptTodolist.java:
+    newFile: !uuid '584d9e9937d2eb5f2a2a12929b47ce616deacf77'
+    oldFile: !uuid 'fb03f8736e39bdd858055320846f4508d0bb80f9'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/MyDeptTodolistAttr.java:
+    newFile: !uuid 'cd2433271f23e65b5a9e1938b84ac19e73e7f45d'
+    oldFile: !uuid '74b8f592d9564689bedbfb6e7b97c92a5fe5825b'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/MyDeptTodolists.java:
+    newFile: !uuid '1c3b02360a2c3565150b0004d3ce8f88230e03dc'
+    oldFile: !uuid '08f2a292ed2f084877d06eb236c24d80a177a752'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/MyFlowAttr.java:
+    newFile: !uuid '31da8190ac018d10fb7039c5bedbae0f3ede880b'
+    oldFile: !uuid 'db8393d9475b830d94e3b09ef1c1949a69c2486c'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/MyJoinFlow.java:
+    newFile: !uuid 'e683406af428e7c6f89bc41560a307e373556c73'
+    oldFile: !uuid 'c71ba68e79bf95cc85f770309d8b9ef823bd3c34'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/MyJoinFlows.java:
+    newFile: !uuid 'c1d1e48feab5607e6108838211a4aed62eb7632a'
+    oldFile: !uuid '943f495ed3f21c70ad294dca31371742df68b3d5'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/MyStartFlow.java:
+    newFile: !uuid '742d37a342335e2b0b3d0010ae20784fd04ad43b'
+    oldFile: !uuid '769472cb8c6118eb8ef0b69d38e67d4911945522'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/MyStartFlowAttr.java:
+    newFile: !uuid '9e32cdc9732596d2b0fb33bde89d3f5c705732b0'
+    oldFile: !uuid '9b2087d35cd42deceaefa99ddab3ed417a91ec5e'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/MyStartFlows.java:
+    newFile: !uuid '578f61e32d24f223e93479071afbc1ccf89e3ee6'
+    oldFile: !uuid '3d1edd458e42956d25dc34492135dcc99bb95b03'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/NDXRptBase.java:
+    newFile: !uuid '2001607305824f667f3051aea58240ff0a66fbf0'
+    oldFile: !uuid '5e86980fb19d8cf3b9c01e81bbf8c08cc34891a5'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/NDXRptBaseAttr.java:
+    newFile: !uuid 'f44384dafa175f5247ded6d108f68c03a287191e'
+    oldFile: !uuid '0203f1a0966df2ba2e44b818baac4c350b3d95ce'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/data/NDXRptBases.java:
+    newFile: !uuid '6eeb9a86e6a16531e00b9035a347c10226c56f44'
+    oldFile: !uuid '4af790418c7447f517a0e8c4a0d8f7e91b61477a'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts:
+    newFile: !uuid '7dff77670cdcbe48fb9554d257f0ba4aa59a9357'
+    oldFile: !uuid '76bdf464ebe7fd4ed6fd23ed333dfd20c2d3cda4'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/AddIdxColForMapDtl.java:
+    newFile: !uuid '179f9d7f0c131d5ddf039088384a761fbdfbf3cd'
+    oldFile: !uuid 'fe928d86bda2fb0f25f8a9efc83a26e207da18b4'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/AutoRunOverTimeFlow.java:
+    newFile: !uuid 'b067c6b72c2aca942ae9debb53bbae5f3e900dd6'
+    oldFile: !uuid '1f991c85eca1b994a9e28f116cc530f7d7367049'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/AutoRunStratFlows.java:
+    newFile: !uuid '1e314f9ce08ebe39602687527be5fdc492e6f179'
+    oldFile: !uuid '46c6df67d6e58d659fc0ba1c5cd14f5bf9257de7'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/AutoRunWF_Task.java:
+    newFile: !uuid '0f7ecd0d24b3705f9742db84788b714d5a792013'
+    oldFile: !uuid 'eacda7085202cb27125aba8b900284e141f7a21d'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/AutoRun_WhoExeIt.java:
+    newFile: !uuid 'd56edadfce019a19e8dd4be5723a7020b8d8e77b'
+    oldFile: !uuid '09c9bd3b4a9c1ede8a8a296861bc0aab91d78787'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/ChangeUserNo.java:
+    newFile: !uuid 'cfbaf125aab54fb43e27a4cede1847b9437ba632'
+    oldFile: !uuid '9de4b492b723fd67a14268aa5a50fd26ffe13e99'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/ClearDB.java:
+    newFile: !uuid '5d625c4a0e2bfc3f328f1956d657d499b92d4226'
+    oldFile: !uuid '8fb6f1ffd7da94baab9d15bafb88e24587a4957e'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/ClearRepLineLab.java:
+    newFile: null
+    oldFile: !uuid '57f52f170677b5081d366c5639c21b44330faa2b'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/CreateIndex.java:
+    newFile: !uuid 'bb1b9bb083e3bd7dbf2547b310b6bd8f8015096c'
+    oldFile: !uuid 'e6c44a75f39fb0ced42e1370163b4adeba32103f'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/DTSCheckFlowAll.java:
+    newFile: !uuid '8ea71276bba9a66f1e93ff135084645ce6dfb2a4'
+    oldFile: !uuid '845df8acf2343bada13bd76c59e442c67c2c1f28'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/DTSDominInfo.java:
+    newFile: !uuid '01c8c63f1ec620914cf3709e01f2f44efd5ad7f2'
+    oldFile: !uuid 'c1e9d2e640a4dbe096ae15dcad31d2b0912afffb'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/DTS_DealDeferredWork.java:
+    newFile: !uuid '97086110d59eb7ff2c0a0e324c4d4d35cb65fcde'
+    oldFile: !uuid '9cfc67f416f6b9edfe9ffb4eea33ed1742473397'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/DTS_GenerWorkFlowTimeSpan.java:
+    newFile: !uuid '667f127a93cf103831864194062db2ae89636f16'
+    oldFile: !uuid '1ba8376fbb36ff74d501e814d60b0874573cf08a'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/DTS_GenerWorkFlowTodoSta.java:
+    newFile: !uuid '09519d9bc0b563b863a93e8ccfdc396a6bb34f3e'
+    oldFile: !uuid '52afa1be2a582c313f83579db13e43baf908df91'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/DTS_SendMsgToWarningWorker.java:
+    newFile: !uuid '8b77b88523a76735f2f4834468108447b0aec25e'
+    oldFile: !uuid '1364fb463cd2b2543cf763d3fdb13915c9b14422'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/DelWorkFlowData.java:
+    newFile: !uuid '9e6ff325275d71a53751ce2399f907a8caeded7c'
+    oldFile: !uuid 'f4e6ff7e9583611d3807355b33f85f199b2e661b'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/DeletTempFiles.java:
+    newFile: !uuid 'd617f2e4acc41ffd262edc2b34cafc9dc79a2e94'
+    oldFile: !uuid '2ad2c3458d0d3b9d9faa9caaf673443c42e90ed9'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/DeleteBlankGroupField.java:
+    newFile: !uuid '383a3a91348d7d925a1d96665859c938edfd4b0c'
+    oldFile: !uuid '56d6b8007ced27417372dc8262aabfba2a910da0'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/DocFieldAddLengthTo1000.java:
+    newFile: !uuid 'b8d731c30214ff828385a43f1124681712e522a0'
+    oldFile: !uuid 'd2bb741282179532d1181c95ae1660987fab5d70'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/GenerCH.java:
+    newFile: !uuid '63bc48933fc142ee940d2d3a25d23dc202184e87'
+    oldFile: !uuid 'c5d0ab173b747e49e484b7ebff57ea068d6ec204'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/GenerDeptTree.java:
+    newFile: !uuid '31e542125398345c54d3f0030bf2f9bceacdba44'
+    oldFile: !uuid 'acb2d14e1a53f25c4165c7199f3a28e70437004e'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/GenerPinYinForEmp.java:
+    newFile: !uuid 'f666adac0c3c14887ffb902e843d3ab187522439'
+    oldFile: !uuid 'bb532bf4e6ba010bab463da169523ad7eca37395'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/GenerSiganture.java:
+    newFile: !uuid 'b5d8049fe7c8f408c8223740d21a19b757b557ed'
+    oldFile: !uuid 'ca4d3f46e5c983b5d16d3e4f497cdf8be14dc534'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/GenerSubInc.java:
+    newFile: !uuid '5de5a7afb234c7641c99eb0699eb29efaa6becbe'
+    oldFile: !uuid '49971a9be2861585aabe43d73c4b27b6b3a33cca'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/GenerTemplate.java:
+    newFile: !uuid '67f1a7f89a7b1e1d56c1e0268dc6470eed7af88f'
+    oldFile: !uuid 'e783552d888eb217889f0bf4d37382a6d3d00dc2'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/GenerTitle.java:
+    newFile: !uuid '2a4975f6eab690e8d1ccb82dcae7b1b61ba4d380'
+    oldFile: !uuid '821c2242748500a6226e2776b98f4c94c84912a3'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/InitBillDir.java:
+    newFile: !uuid '2baef3d6e62650969a2a74958ebfd02b51edf88c'
+    oldFile: !uuid 'd3353937436d77706ff8874ea21b768d97cb64ad'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/LoadNDxxRpt2GernerWorkFlow.java:
+    newFile: !uuid 'c4a18200a66905e92e287ad40e95d1b46abf4580'
+    oldFile: !uuid '226dd9dd63dcbf892d1d21f1c94ee35838228084'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/LoadTemplete.java:
+    newFile: !uuid 'd923091e0ad4fd5232fe92a41489cec5514b61d1'
+    oldFile: !uuid '865e6e7d61594f7e6632e69e420517097202ba74'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/OneKeyBackCCFlow.java:
+    newFile: !uuid 'eac901a0e136ee223033906a27bd4aec565e8444'
+    oldFile: !uuid 'ec6dda095de2b0656e8ecd323f0c670b0af62fed'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/OneKeyLoadTemplete.java:
+    newFile: !uuid 'ad45d18cd666af9c33075abf94e9726a37cdc652'
+    oldFile: !uuid 'd8ec7df819203576b91fa91190504f5281399b87'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/OrgInit_NameOfPath.java:
+    newFile: !uuid 'd0b1b4e81bd1a5f4b6abc0bd5c43573176253faf'
+    oldFile: !uuid '49d5c3d7235f455c40f8d97aaa2bd1f3bd7ace6e'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/OutputSQLOfDeleteWork.java:
+    newFile: !uuid 'c9e9006a4083607177cfb6f78e9e48b4492cc706'
+    oldFile: !uuid 'd06d54f5e790018f46e16bd576af7a246f842587'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/OutputSQLs.java:
+    newFile: !uuid '40348027f2a90b2fdb6b259346b1c20096fe2a65'
+    oldFile: !uuid '54b7fca32636f3dd4c8528ce4ab5b207d15eed9d'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/PackAutoErrFormatFieldTable.java:
+    newFile: !uuid '5a4709b5ac341e00d63cd8da79bdec1fcf031760'
+    oldFile: !uuid 'cc56e60b8fb75af7789e5cc6677538e7870a04f4'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/ReLoadNDxxxxxxRpt.java:
+    newFile: !uuid 'd5d4aff0e7682e03b90c1cca64db0db70fef7bac'
+    oldFile: !uuid '49940c976b57c7ff8a7262a1366971cef5ba4f73'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/RelFlowTemplateToSubInc.java:
+    newFile: !uuid '03bc800eecb5ea0f96c9e67d0a4d04334af8c51b'
+    oldFile: !uuid '80bfb2eee6d88041e32698818f2f5ec7eec8050c'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/RepariDB.java:
+    newFile: !uuid 'd0f50428b76ec2f3702047650cb38e8062a62293'
+    oldFile: !uuid 'af0fbabd9183ef8a56917f6363ef40d373328fdd'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/RepariNodeFrmMap.java:
+    newFile: !uuid '369313a934ca3e9d7cd7178955b595b172f88095'
+    oldFile: !uuid '5f7f8de590d71f5fafac7174c2d29f09135b2c2d'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/ResetSortMapAttr.java:
+    newFile: !uuid 'f796acbba4d4cc5f694bcf4c59c03c56d98dd5b8'
+    oldFile: !uuid 'de97ae92146e18d8cafbc8dc1ca25c5b48ae5bd7'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/Tool_Repair.java:
+    newFile: !uuid '6bcd19097ee45ec8796588b38f4fc597546c97d2'
+    oldFile: !uuid '21db1cb945c465e1a19962da7f7a1d21b3c4337c'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/Tool_RepairCHAtPara.java:
+    newFile: !uuid '3ef1925d114c29d4eab5f6c47140ce80a6b64434'
+    oldFile: !uuid 'fd1749ee29633788b92ad26080955dd51ee6e4fe'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/Tool_RepairTodoList.java:
+    newFile: !uuid '1c1ea5e0532da268063297ad13db2fe422459c0a'
+    oldFile: !uuid '0c6b2dd2cfd48eaefa56f26eeb33c9f980fb89bf'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/UpTrack.java:
+    newFile: !uuid '17c9b9d3bfdea51170aabf4c22a5fdf16ed6751c'
+    oldFile: !uuid 'e501de009013f8ee08b6db333754d26555591c1e'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/UpdateCCFlow.java:
+    newFile: !uuid 'e25991eb0efd7fb4a0da650781194fbb450b4d99'
+    oldFile: !uuid '46f9219debe518af94eae2a64efe34fcddbf0969'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/UpdatePort_EmpSigantureSta.java:
+    newFile: !uuid 'b5eacbafa563200501b8fcd554d45912d89cccbe'
+    oldFile: !uuid '9bb0d13186a198af44df51151b5436e826aea74a'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/UserPort.java:
+    newFile: !uuid '1d209aee0aecbca2d9727dc070786979a5f2a0fc'
+    oldFile: !uuid '6d301bf6b6599b236e4b30c35754c9a46a8de569'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/dts/ccbpmServices.java:
+    newFile: !uuid '9074bc684b3a1f5f1366242ca00c5b04e38b35cf'
+    oldFile: !uuid '15b2ce7536363f8541938a3b1b51f477a398f42a'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler:
+    newFile: !uuid '195dd35fe3a09ec09bc6ec932a0a778ee3b171f9'
+    oldFile: !uuid '621ebb6241446f3ff78f238eaad9c9eec9ce68ea'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/CCMobile.java:
+    newFile: !uuid 'b9e6966a8192f20489b38986bf0ed72384f33380'
+    oldFile: !uuid 'b6dd207384e9760caa3ea76588d304d3754c49f6'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/CCMobile_CCForm.java:
+    newFile: !uuid '25fc28377639ce531bebe4fb0f2051d6232a6fe7'
+    oldFile: !uuid 'c8947c9162836c2721bccac848bdaada3b00eaec'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/CCMobile_MyFlow.java:
+    newFile: !uuid 'a256cacd0c71dd85ac9cdc7c53b8c6d62fe7f1fd'
+    oldFile: !uuid '23ca40f56cdb186ec96458f70fe1f20dfbdf0c12'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/CCMobile_RptSearch.java:
+    newFile: !uuid '6c59a2b60a38af614fbbe7c279c22f0c6f23b7c3'
+    oldFile: !uuid '9cb4d8d32868ec3ef53cddacb5ebe8e25064ceca'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/CCMobile_WorkOpt.java:
+    newFile: !uuid 'b972307daa48918d42f25613c0617287e03dd6a5'
+    oldFile: !uuid 'c54faa45da699f73952195fa51069f6c99246173'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/CCMobile_WorkOpt_OneWork.java:
+    newFile: !uuid '1a2f16550da49ba41096cbf905f11321628d85fb'
+    oldFile: !uuid '29ed04b55c8e17557d2da824799f08702a0ea57e'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/DataUser_AppCoder.java:
+    newFile: !uuid '148f7a0c80c2ce665a29228ad63686aba91a316b'
+    oldFile: !uuid '93f32c96231b9c8b28bc135b4be69fcd62f90559'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/GPMPage.java:
+    newFile: !uuid '8b42f5c019527fea999d5daf2f3110ab890c1c06'
+    oldFile: !uuid '12e30cab79ffc0760c7db8381ba94c04e02d4e9c'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/JsonResultInnerData.java:
+    newFile: !uuid 'e1b5470fcc03727428474666c12fc801bccf127e'
+    oldFile: !uuid '43acaf62f9fc5232bf32ed604aec6146858a4617'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF.java:
+    newFile: !uuid '5d1f5f2c37ba115777416012b67e95b3d7af8f70'
+    oldFile: !uuid '63af3fc5c990e063d7f4cf1b96ebc3b9dca6144b'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Admin.java:
+    newFile: !uuid '63847893d0175e837d20eb5f788d973189f83863'
+    oldFile: !uuid '9d1e087aa6c7fe3e9da0f7891e6173938189d366'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Admin_AttrFlow.java:
+    newFile: !uuid '721e8ac7e6228ac04227aaea7e06a5cc6370ca01'
+    oldFile: !uuid '84e949347f88feda02b2419e17949debdb721892'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Admin_AttrNode.java:
+    newFile: !uuid 'c95b531f77d89625363f37f8d0bf6288f7ecc7a4'
+    oldFile: !uuid 'e68fc34b37defb338886cb0ac0e2409db6149a79'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Admin_AttrNode_AccepterRole.java:
+    newFile: !uuid 'd7a1dc0eeb16a7975bc80c4be2757cbae1382fe5'
+    oldFile: !uuid '469608d6d783ce72401d9b30afe35d9e1d6ca966'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Admin_AttrNode_FrmSln.java:
+    newFile: !uuid '3623051b9944032231b3fc6ec218fd6e96d2aa16'
+    oldFile: !uuid '422893a9a768d8bbe2c240639afd5ca26c7e0b77'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Admin_CCBPMDesigner.java:
+    newFile: !uuid 'c87707836eacc0a5f2d012eadaac6f5835c721ad'
+    oldFile: !uuid '2a5390ed74c7583b83d88fbf197035907a42792c'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Admin_CCBPMDesigner2018.java:
+    newFile: !uuid '34d6d2d5b54b8a391c2b90a272b7332982b7a711'
+    oldFile: !uuid 'bf30598673fef03b9dfc0f49b02652c165ef64b8'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Admin_CCBPMDesigner_App_CH.java:
+    newFile: !uuid '6c58f34868bc1e68b61c0650b6950090e85b821c'
+    oldFile: !uuid '14f29ffa14adb491ac59fa00aae903961abfcc55'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Admin_CCBPMDesigner_App_OneFlow.java:
+    newFile: !uuid '11928e8302647099050f7ea453a0d15ca81084bf'
+    oldFile: !uuid 'b7cb335e2038e993d4bfcc62eefa1d6633b16801'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Admin_CCBPMDesigner_FlowDevModel.java:
+    newFile: !uuid '1245e69597e1943bb7bd4390b415e9ba525dc179'
+    oldFile: !uuid 'ea707bc0990cefbd24cb03f2c7be7d3c88d2a2bc'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Admin_CCFormDesigner.java:
+    newFile: !uuid '8d3970fb12d7ec677241da02e2f0931f1a256551'
+    oldFile: !uuid '19683d738fed28bcbc6ece8b5fc50bd2b9977eb7'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Admin_CCFormDesigner_DialogCtr.java:
+    newFile: !uuid '020db686fc3e1db52a6b787a33e4b4385bb2ba47'
+    oldFile: !uuid 'cf8d51cc24a081d90cd87a5efd58c90d322a8d67'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Admin_CCFormDesigner_FrmEvent.java:
+    newFile: !uuid '109f439151f46ca3c68a0f6c29efd69b1edb7a2d'
+    oldFile: !uuid '3d92b3212ca490c07dc2794fcc036000fda163dd'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Admin_Cond.java:
+    newFile: !uuid '1c2b4b60f0b5c0a368e08a324cf025d5d00fe3d9'
+    oldFile: !uuid '6777e19a714cc753cfa6e567f8226f413876d63a'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Admin_Cond2020.java:
+    newFile: !uuid '10f525e0fed9800fc773f39c795133ce74f9b6d5'
+    oldFile: !uuid 'a1276f7c6dd4ac60d8bfba7485ba861e0f1406eb'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Admin_DevelopDesigner.java:
+    newFile: !uuid 'd0ee8b78b9c1257e242313535b7fc4e2a2e49576'
+    oldFile: !uuid '21e73dca32738b5412158b396ab4cc2f8179e436'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Admin_FoolFormDesigner.java:
+    newFile: !uuid '7b9e1dfbb50b6332200976a119fd35ec1709769d'
+    oldFile: !uuid '8cf31a3b0838ed7a8b95f646e9a2f23fabfa586b'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Admin_FoolFormDesigner_Components.java:
+    newFile: !uuid '70042474e1f3e21940a72981723e2f169a687b08'
+    oldFile: !uuid 'fb9dd4aa3c9fbb4e326fa7e910bc93d8cd4dbc99'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Admin_FoolFormDesigner_ImpExp.java:
+    newFile: !uuid 'b27e517580819741b8b1955b90aa2bc1d4391a5f'
+    oldFile: !uuid '5ed69dd2f78526502d72cc0ef4510113bc0291b4'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Admin_FoolFormDesigner_MapExt.java:
+    newFile: !uuid 'f7c15659b4991c48f99f73e258e261150ace8299'
+    oldFile: !uuid '238322e7c061f4e93ec770ece9a8773a5224ef91'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Admin_FoolFormDesigner_SFTable.java:
+    newFile: !uuid '03b458980e0a7b5dfbd28200568e73f75eaa99dc'
+    oldFile: !uuid 'eac582d81c5ca9905ff691ae182f56acc03ab2ef'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Admin_FoolFormDesigner_StyletDfine.java:
+    newFile: !uuid 'ebd9c0da9eeeb79e38b06995fb8a9f6d8d695ac2'
+    oldFile: !uuid 'bd5de313876a8f9b8aa01285f627faa033566a09'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Admin_MobileFrmDesigner.java:
+    newFile: !uuid 'e18c5f5bc42194932820c6b626ce30659b9bc960'
+    oldFile: !uuid '1e5aa6c3d4ea6ab07cccf2fd9088b2e55e5487df'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Admin_Multilingual.java:
+    newFile: !uuid 'c73ecbabbe66eeda5c67d07538ce775a1444d888'
+    oldFile: !uuid '2c5f0d4d4a2aab3c120606999b83d2acf6616b05'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Admin_Port.java:
+    newFile: !uuid 'f6fb5f76c24246b95320d5c72c3978d015fb46e4'
+    oldFile: !uuid '7d96cdc09402ac6e0de4c015b84f62dc6db35c2d'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Admin_RptDfine.java:
+    newFile: !uuid '87573229ac9d4b65eb66cccc0d9c1b2518921460'
+    oldFile: !uuid '638f1faf024b6e235d990c0663fa3175a429b458'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Admin_Sln.java:
+    newFile: !uuid '18b0e1b6e25850b17d6412237a1ea4788de46439'
+    oldFile: !uuid 'b86822889b7c3c04e34a058de634508fd6278f0f'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Admin_Template.java:
+    newFile: !uuid 'a32b86bc8fa90789bf0e8694cfd678c697eebc1c'
+    oldFile: !uuid '3a52d794793b4f5aa41801fdd6e7e26c72cd80d0'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Admin_TestingContainer.java:
+    newFile: !uuid 'c7358af9d199f810ae36e245e320828e7d20bfd4'
+    oldFile: !uuid '0dfd401ea8e6eb9f5d967692668d555f274dade3'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_AppClassic.java:
+    newFile: !uuid 'e29d9a46ad7f16fc1cb147ecbe69a4a0f877b849'
+    oldFile: !uuid '80ad07e5810e64e273977392a2eb0a77cfa1efb8'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_CCForm.java:
+    newFile: !uuid 'f357230344e58987228577152649e678325e513d'
+    oldFile: !uuid 'b547eb2c9b108361bebfa7b4113cbe29dfe11ac4'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_CCFormr_Components.java:
+    newFile: !uuid 'c1c856d2d356142ebda08e3d618111385363010f'
+    oldFile: !uuid '016e3a93549f7d3b0c4e95fc4ba4bf80aac5c8c3'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Comm.java:
+    newFile: !uuid 'efeb74bfddb75736c0b2fc6318d06014c0ae4add'
+    oldFile: !uuid '48c78d812a3c4f2f44fcea5828dfe836fa0c0213'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_CommEntity.java:
+    newFile: !uuid 'a478520234d16ebaff088ad72d587c8af85f5d5a'
+    oldFile: !uuid 'ed0a84fb95de866669473b0ca2bb78dafb15a803'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Comm_RefFunc.java:
+    newFile: !uuid 'f4f02bdc7fb055f401dee368e9834e65beb5ecb9'
+    oldFile: !uuid 'd1f226ddeae8b4302912389d28b418224312da75'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Comm_Sys.java:
+    newFile: !uuid '2379ef8e9f3923643d326ddfce37ea1b5c53cff5'
+    oldFile: !uuid '42cd83479b99f4d73cdb09b2d9cf2e0e68a664db'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_FlowFormTree.java:
+    newFile: null
+    oldFile: !uuid '3d79e80a9838ce918ebf8a33a8840f083283d76c'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_GPM.java:
+    newFile: !uuid '2a3060723f921dd2ee0ad2043de9cfbaa7b1d705'
+    oldFile: !uuid 'c37dc4f12c729dedcc3c061d4475601935ff02b0'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_GPM_CreateMenu.java:
+    newFile: !uuid 'c1993f33e4fd80d703de8ba5685f4a3190e8ff76'
+    oldFile: !uuid '0f9c150e4b1ef3b439ed16e04beb8acc7553321e'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_GPM_Window.java:
+    newFile: !uuid 'b4f6d20bf637b887700a6fbdc0b064c5dccd83ac'
+    oldFile: !uuid 'cea59d3e070f94b4eddea646840d4ab0706c7a5e'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_MyCC.java:
+    newFile: !uuid 'f7aed21067950139efca0c30534a33ce1a46bd49'
+    oldFile: !uuid '831f18aea8e7edec574ee6487e60b97febb4ece2'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_MyFlow.java:
+    newFile: !uuid '19ba4d08d1308cb57e48e4db56c6e873ecf379d5'
+    oldFile: !uuid 'bb0124709edbf62a04f2e31a15ef86971274330f'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_MyView.java:
+    newFile: !uuid '39904ade24a66f2f30f67f1faabe92d815575b67'
+    oldFile: !uuid 'fd627ed0ca72b68a00a79c046aec4d89119054bd'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Portal.java:
+    newFile: !uuid '54505b5cc4f310903228e5f9626fccb012b5fc02'
+    oldFile: !uuid '7cfa5eb0c805ce9825e90cb698f092aaf623593a'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_RptDfine.java:
+    newFile: !uuid 'f647a664812244e26cb45171ca65b8e3086c2867'
+    oldFile: !uuid 'c113d7c92a36c72f9098c0dfa77f00420f814180'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_RptSearch.java:
+    newFile: !uuid '578a47b950d0160b8838881ccdce6a3c664481aa'
+    oldFile: !uuid '37b3ecc8b890094b7b99c33b6a29e0a64505dbdc'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Setting.java:
+    newFile: !uuid '3544bce1571d34b7ffe0568b5fc0c224ac18dfa6'
+    oldFile: !uuid '7aab372ddfc324dc72296ba311791a88621f93d0'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Template.java:
+    newFile: !uuid '249081069295c637cab67dfc6f4343305770b81e'
+    oldFile: !uuid '0d05b54d7e7d5f11232f4e8edbf3f2271b08746e'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_WorkOpt.java:
+    newFile: !uuid '7a6ada6b46c10e2f629f31d9e8ddacf9a8107856'
+    oldFile: !uuid 'be730fc2135d316d532d3730d009660c08456c2d'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_WorkOpt_OneWork.java:
+    newFile: !uuid 'bdb472ea4499760d1f36e5b92740e5e2ca857fd1'
+    oldFile: !uuid '9d6440d1a69bfd4328560597612d6d7a3ae4afb6'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_WorkOpt_Selecter.java:
+    newFile: !uuid '34455af399fbef178f2f9986499ec2dcf5a2d6e7'
+    oldFile: !uuid '56a2f4f4a06e49b5485ae7146166ecf83e7fcd79'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WSMethod.java:
+    newFile: !uuid 'b8a3cef749fcdbf06885dd49451181990ac24a69'
+    oldFile: !uuid '32dca46b5dd3b1b10cf058994256cec026adb148'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/port:
+    newFile: !uuid '75aec6900e81f44c56f07791f74352f5e3eb36fe'
+    oldFile: !uuid '59f8905c0212e8e92cf59035b07aac58f593e82e'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/port/AlertWay.java:
+    newFile: null
+    oldFile: !uuid '3b389903e09ed7381f986004e541879c0cd3722e'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/port/AuthorWay.java:
+    newFile: null
+    oldFile: !uuid '6e3748e6e8a6e348d27a75f82181049f1adc16f8'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/port/Dept.java:
+    newFile: !uuid '974d71518b65cc31375021ca59b0e86aa4c807b5'
+    oldFile: !uuid 'fd76c58a21c685288f55fa7e902b7d090cbe659a'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/port/DeptAttr.java:
+    newFile: !uuid '696d177481c267c7773c4cd9cd140133c33956bb'
+    oldFile: !uuid 'a1ed2971271742dd4113cc368789b582b6babb28'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/port/DeptFlowSearch.java:
+    newFile: !uuid '8fefd34896b6d283c0a5bb1deb5d53f97479725f'
+    oldFile: !uuid '470372077549d159c30071f635a1deceb227c13c'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/port/DeptFlowSearchAttr.java:
+    newFile: !uuid '89a2904f3b4d5edef58d2c316b8096dcd95757e2'
+    oldFile: !uuid '2c8ded0fe4080e14341c83597ddc6cab1ebbd7a3'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/port/DeptFlowSearchs.java:
+    newFile: !uuid '84b5b7bb052ff8f7b1f28d41fe6dc566cbc7721d'
+    oldFile: !uuid 'f566c61b7226b921bc9f08efafe0ae105e581f6b'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/port/Depts.java:
+    newFile: !uuid '28de11fd716229a5a5aca88aed497482eb852135'
+    oldFile: !uuid 'e8c61817672a63eb7fe690d4a0f63ed57ada28d0'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/port/Emp.java:
+    newFile: null
+    oldFile: !uuid 'dcd0d2de4827a22011a3379e32ebf3a2f672ab3b'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/port/EmpAttr.java:
+    newFile: null
+    oldFile: !uuid '924b239c67c5e93e02de052ee6bb29813f5ed0c1'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/port/Emps.java:
+    newFile: null
+    oldFile: !uuid 'e05330aeff93f2730d1846f8171d33196dbbf3c4'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/port/WFEmp.java:
+    newFile: !uuid 'da5362eef28efbf45b3cd4c762b65765d6014366'
+    oldFile: !uuid '9e164caef1df4152baad7e1f8204e3baf2921a6d'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/port/WFEmpAttr.java:
+    newFile: !uuid '3c3e74c730343ae9b5598d0118c7d2563be288ca'
+    oldFile: !uuid 'be2c4e265ffa4d0b69228ecfb18f8bc356522ede'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/port/WFEmps.java:
+    newFile: !uuid '7e1f0317a1f592511972f3731d3a320da4083206'
+    oldFile: !uuid 'b0b8ca3f83edfb296bb83dc450e8e32861c4dc67'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/port/admin2:
+    newFile: null
+    oldFile: !uuid '2709594172dcaf65892b8f8c72c659fabd02b92d'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/port/admin2/Dept.java:
+    newFile: null
+    oldFile: !uuid '08f87417423f125fc8e89e057f1f3c1f6ca0497b'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/port/admin2/DeptAttr.java:
+    newFile: null
+    oldFile: !uuid '9fedd6c5f14a8298ec2409429dd8fda963972568'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/port/admin2/Depts.java:
+    newFile: null
+    oldFile: !uuid 'e31e4382f3eaafe116b1eb53a6a8d4be51548e37'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/port/admin2/Org.java:
+    newFile: null
+    oldFile: !uuid '24131d335b53193594b5311406f841dc9bfb2f41'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/port/admin2/OrgAdminer.java:
+    newFile: null
+    oldFile: !uuid '3254bf508a1f9c18a0511d943ddc56263fbbe127'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/port/admin2/OrgAdminerAttr.java:
+    newFile: null
+    oldFile: !uuid 'c2d440c28db51ce3d297171c2799974adb1e4055'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/port/admin2/OrgAdminers.java:
+    newFile: null
+    oldFile: !uuid '5faab74149a06f5c86db9cda99b9529c9ac0d58f'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/port/admin2/OrgAttr.java:
+    newFile: null
+    oldFile: !uuid '2b88508962601662a32c4f6a03912342f55bab13'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/port/admin2/Orgs.java:
+    newFile: null
+    oldFile: !uuid '63fe9630e33cd4ae0c22183e19f4cf927c268127'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/rpt:
+    newFile: !uuid 'e27e363bf97fd1e533579dc0ad639122e897fb50'
+    oldFile: !uuid '1078e3ec52aa877505a9ae98a7b57b01e5d86805'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/rpt/FillDirection.java:
+    newFile: !uuid 'dd9a29fa98f2694cf6951dc657becb5847d78446'
+    oldFile: !uuid 'ce0ebb5c4ea2998fef3d789119bcdd2149afbe77'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/rpt/ImagePosition.java:
+    newFile: !uuid 'bccd84f4a264784f1a3e8f6a229022ccf2b168b6'
+    oldFile: !uuid '1693dc0c09ab4029fbb8336ee7b542256fe8df11'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/rpt/MapRpt.java:
+    newFile: !uuid 'fd218d3f6070353a1259669d4a28f4bf972511ee'
+    oldFile: !uuid '9fdfd1a0dc656324150fac1b352418bed542ba37'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/rpt/MapRptAttr.java:
+    newFile: !uuid 'b3fb60a21098941b52f258a72f67915e9de18d3d'
+    oldFile: !uuid '79aef80171e20f449c3247c14b1fd41551a0a6d9'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/rpt/MapRpts.java:
+    newFile: !uuid '200797755b484769baac76ef01b8292cad8de319'
+    oldFile: !uuid '58b551b7e6d6f364d7f1ecadaaf3795e21be8929'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/rpt/RightDeptWay.java:
+    newFile: !uuid 'f0a25c22819874986fd928e8db3a8bacb4eae859'
+    oldFile: !uuid '487c4974c2bbbadb7df10aa5aab36e8819130801'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/rpt/RightViewWay.java:
+    newFile: !uuid '05c1d6d92f648876ac9321616fdf14750036f2ae'
+    oldFile: !uuid 'acdf9169fbcdb526b3625f67b4da1a235ea2e96b'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/rpt/RptDept.java:
+    newFile: !uuid '083c3bd937f910047c41223e182bd3811737b85e'
+    oldFile: !uuid 'd3ad2fbe36a65a1ab335d50e16f62a36ef964ae6'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/rpt/RptDeptAttr.java:
+    newFile: !uuid '545bc59cdf34b9a13ae8f282adbcefd5d647f081'
+    oldFile: !uuid '26f048ca478c6959f1f84a1d2c13074f854bd147'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/rpt/RptDepts.java:
+    newFile: !uuid 'c26a6ea2f9627b35b826bea627dac77125ae1e20'
+    oldFile: !uuid '9cf462e161e9ec05e531bbdc79b76de1108be4fd'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/rpt/RptDfine.java:
+    newFile: !uuid '60ea723bba9839ea295038b4e5e73f9ee999f321'
+    oldFile: !uuid '1ba4e0c972bf0bda1014624854c79144b8981692'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/rpt/RptDfineAttr.java:
+    newFile: !uuid '4431755f81f44bb1ad8c06bc9d95cac42dc660fd'
+    oldFile: !uuid '592c4012320f37c48d7480c17da98b63cab62a5a'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/rpt/RptDfines.java:
+    newFile: !uuid '018457e53c2f740fd1a9fb434eee30acce2bc664'
+    oldFile: !uuid 'ea111f45e7e27d4d7bfbdc2a92c7e029010f5b3d'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/rpt/RptEmp.java:
+    newFile: !uuid '948ccadf7c18ba8fbacb5e10ffe9b22af10b329e'
+    oldFile: !uuid '61f9f412aee1d1827232aa3bcd9864536ea4c88a'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/rpt/RptEmpAttr.java:
+    newFile: !uuid '1904780b361484b3fdbf35074cf391337c1ef087'
+    oldFile: !uuid '4879d009e2eeeeba11e921cc5335fa7c95ff8717'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/rpt/RptEmps.java:
+    newFile: !uuid '0b38c1a1c4c5907446d2e44efbfc8d66e1626f92'
+    oldFile: !uuid 'e693af098706626ceb42075b62d2999ff3296eb3'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/rpt/RptExportTemplate.java:
+    newFile: !uuid '191cc26ec2e1838390aa36713618334b4799fcfd'
+    oldFile: !uuid 'e1256ed372546f2f81d59a25f5c438abc3ca3dce'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/rpt/RptExportTemplateCell.java:
+    newFile: !uuid '4b08d766261aa2fcccb78269ec1e132a6c53aba8'
+    oldFile: !uuid 'd9675fdd27dd076acbd18cf5949d9004a75851fd'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/rpt/RptStation.java:
+    newFile: !uuid '676920f6fbbe7fd13e29351a7036151e1e30823f'
+    oldFile: !uuid 'cbd96382bed32e5c2f7deba797cb5e8da7e85b3a'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/rpt/RptStationAttr.java:
+    newFile: !uuid 'b04a1942c2a9a6465eabd2d9103a2d81052dd742'
+    oldFile: !uuid 'fa6bc7e16552d0421accfd2378b9de5b4e8538bc'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/rpt/RptStations.java:
+    newFile: !uuid '3167e67dc92b79aaea9abca1b67a320600e44a96'
+    oldFile: !uuid '586671e2ad2cd9ceea85fffd9a79654b4545e77f'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/rpt/WaterImage.java:
+    newFile: !uuid 'e64111930f9c03969db51f01544b4e61490c7950'
+    oldFile: !uuid 'ce9d6d0c04c9c3352bb38c54196fcce5b2e89351'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template:
+    newFile: !uuid '456fe6c3c0370687c1a40ccbd3f51529d59ca00e'
+    oldFile: !uuid '016a592937f12bd33ed2c5c49deda676f93263bc'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/AccepterRole.java:
+    newFile: !uuid '8b2b255b1a41e17a98fd62b782214942e925b417'
+    oldFile: !uuid '47a5f73450bd37fd9a7b7ed76ed6384043be5349'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/AccepterRoleAttr.java:
+    newFile: !uuid 'a921d552047b58b186ca225076bf4b7acf1a3485'
+    oldFile: !uuid '05f0afb15f530f3333c873096204fde4f8d9e8dd'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/AccepterRoles.java:
+    newFile: !uuid 'd87d41183b5bf5bd788e8ea5b22dfdca97205f02'
+    oldFile: !uuid '699fe93e4cfaaa7c6596a081bb37c83bc5568f9e'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/BillOpenModel.java:
+    newFile: !uuid '03aa2b6075a8c86cafca480342b55552c612be49'
+    oldFile: !uuid '2f7ba6715713488e49c94305fde57e45b04d8207'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/BillTemplate.java:
+    newFile: !uuid '9d04fecf1a9a11c3c95e97c1bf7b0615d91bf355'
+    oldFile: !uuid '11597c13a595418df08cfa64059963077cce236a'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/BillTemplate2019.java:
+    newFile: null
+    oldFile: !uuid 'cc83a4f478d535eb69f2aed6926e94bf7d0e6ffa'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/BillTemplate2019Attr.java:
+    newFile: null
+    oldFile: !uuid '2a03086b1e8e9a0d55c09b64aedf2fc7e095f0a6'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/BillTemplate2019s.java:
+    newFile: null
+    oldFile: !uuid 'a5ebbc371c7e4da3f5b54537bd149e344943079a'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/BillTemplates.java:
+    newFile: !uuid 'c7937964ef5c5997976eaa634ee1f91b3fd5ed78'
+    oldFile: !uuid 'cd2d9e6f3abf51f22846f6ff59d8fac1520a8c92'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/BtnAttr.java:
+    newFile: !uuid 'd1fbbc89b9f5a7e7603184b16c7df357cb1e7eae'
+    oldFile: !uuid 'a772af870e5ab936849b24254c393223b5dd37fe'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/BtnLab.java:
+    newFile: !uuid '5a7b4ee0a32dc7cd425a52ed76e28f9f622e21f6'
+    oldFile: !uuid 'd5d6a7c044e42f8961e710ee01495f9fdc0cbb86'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/BtnLabs.java:
+    newFile: !uuid '0046b5a99f194f5f206782cea673f266ac487744'
+    oldFile: !uuid '69c41b41baa54d2fd807a5cb8af0cbb549dc395c'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/ButtonList.java:
+    newFile: null
+    oldFile: !uuid '4347c6cc527a15b1f29705cc4e05d08dacc9aed7'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/ButtonState.java:
+    newFile: null
+    oldFile: !uuid 'ac818ebcc1c35ff9348127b6663d26fad328b7f0'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/CC.java:
+    newFile: null
+    oldFile: !uuid '39927f7d40a105ac10994ba74925e069058b6b4b'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/CCAttr.java:
+    newFile: null
+    oldFile: !uuid 'b8297c16bf2427a8049ff92a4d32c3e824767174'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/CCDept.java:
+    newFile: null
+    oldFile: !uuid '2bb30291720df26938775c5c62d06a250a12e7db'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/CCDeptAttr.java:
+    newFile: null
+    oldFile: !uuid '30aca718d14fc138986ca67e2757b2b7b2f30e70'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/CCDepts.java:
+    newFile: null
+    oldFile: !uuid '8a23c9004ed3b683e6508f68e53fbe5a4beac640'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/CCEmp.java:
+    newFile: null
+    oldFile: !uuid 'af7ececbab8c2bb2a654acc37f1d6c0fdc58953f'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/CCEmpAttr.java:
+    newFile: null
+    oldFile: !uuid '210656508a52f788dee33e223ab4a601563606b5'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/CCEmps.java:
+    newFile: null
+    oldFile: !uuid 'f6624cd3b99cc750ce0dff31ad3de77d4cac217c'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/CCStation.java:
+    newFile: null
+    oldFile: !uuid '62f8c65d67012319f48e06d13989eaa004752e25'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/CCStationAttr.java:
+    newFile: null
+    oldFile: !uuid 'ad469a5eb0d0493d281967bab7869a7e16f464dc'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/CCStations.java:
+    newFile: null
+    oldFile: !uuid '306b791a8f5d3757a008067ae27bb0353a003f2e'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/CCs.java:
+    newFile: null
+    oldFile: !uuid '43cb28d372e2bcee54845b79297d135d6350cbc8'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/Cond.java:
+    newFile: !uuid '5ab57124bb30694b37c8eaa54747f11bd95013eb'
+    oldFile: !uuid '2906702e55dac75641ee752441f3106d0d5a2f09'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/CondAttr.java:
+    newFile: !uuid 'd934eb192ff19548cb1bb8a505ba6cfff8ca33a5'
+    oldFile: !uuid '1885d1332e0a1aaef665f2d97401d54d9db63727'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/CondType.java:
+    newFile: !uuid 'd8b1acefb41f3adb93d2464034321d3b470851f7'
+    oldFile: !uuid 'b6898b53a40cad7d70fffc5f770cd96ccfca7212'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/Conds.java:
+    newFile: !uuid '332d2cd0abbd0f3b124c2ac06027ac13b603bea7'
+    oldFile: !uuid 'a438598e3b123a2cf96e46707bd15d7c673cac92'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/ConnDataFrom.java:
+    newFile: !uuid '53456730bd747d9d872c2fb690465c83955c723d'
+    oldFile: !uuid '7280c0f1c95a67785ee5bd54dd5bd1ede950cf65'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/DataDTSWay.java:
+    newFile: !uuid 'dea6d596283bcf887e4e61e6a5fbe7915d1a6c2a'
+    oldFile: !uuid 'd25fba4a8f405773c50e8420c5aea32b481ac5f6'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/DataStoreModel.java:
+    newFile: !uuid '044dea3dd6a9268785a799f42c077b3984adeb78'
+    oldFile: !uuid '4393f039424af0fdbf05ff9c73a575488c2250fb'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/Direction.java:
+    newFile: !uuid 'baa58aaf43ccd3d8810f9f66e47f46d682efb773'
+    oldFile: !uuid 'c8960c6fed90c8c1b65bc4db897e005f2d07e2e0'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/DirectionAttr.java:
+    newFile: !uuid '6c185b43984ba7868b664e19b434f221399ab84c'
+    oldFile: !uuid 'e07c76eb5cacef6731aaf9021b82a33d3b36470b'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/DirectionStation.java:
+    newFile: !uuid 'e1316334fbc5d888e7cd8110391604e80a529470'
+    oldFile: !uuid 'f6da238a10a449875ac58e55599294ab0a03962e'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/DirectionStationAttr.java:
+    newFile: !uuid 'ed3302c73cb00d52ec5ebfc615ae7cc227cd47ae'
+    oldFile: !uuid 'c924c21b81e98186a0c7bc884e665f160910ee75'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/DirectionStations.java:
+    newFile: !uuid '2e05656ed24066f20da2b0e7063eb43386512b34'
+    oldFile: !uuid '060ab4b4fd789353f900dfa5d6de130d9136b8d2'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/Directions.java:
+    newFile: !uuid 'cfdb62c4d9edd7d87d017023ed3d9d75ad0eb318'
+    oldFile: !uuid '9c1f95e941463746f8e61052bd153e19ba9f0cd5'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/DocTemplate.java:
+    newFile: !uuid '3a30c202dc8602d312403487e05d16703a30b8be'
+    oldFile: !uuid '4f8cefdf97caeccb07b89da3a67c1da5f8dfb2d2'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/DocTemplateAttr.java:
+    newFile: !uuid '1c777d87ab000098bec4383325d959cd8a3efcd3'
+    oldFile: !uuid 'd793d1ec400095880900a33361fbd8d83ffd2a78'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/DocTemplates.java:
+    newFile: !uuid 'ffc7af3869db7a26326057dfb9b7e64533a7fdee'
+    oldFile: !uuid 'f17d02b6cdb99992ca148af25acff100e55d70ed'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/DraftRole.java:
+    newFile: !uuid '9c169cfd99000c37ac8cfc07c45519410830c02e'
+    oldFile: !uuid '34e48adfdc8a2309b117cfd31fa3bdec80731123'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/ExtJobSchedule.java:
+    newFile: !uuid '825cf90c932d12b10cf28478ef7bb7444ca58179'
+    oldFile: !uuid '37542870fda07db59826e3e3fd32387a27726a85'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/ExtJobSchedules.java:
+    newFile: !uuid '8dff0751818ce1cbe04c5d6b28f51b5bca314684'
+    oldFile: !uuid 'f0c3a55885078fb50b7f5d2772ace8068a144c83'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FTCAttr.java:
+    newFile: !uuid 'e9aad838f7abdf1001f3c246bf3e990c82148735'
+    oldFile: !uuid '6100da72805f1dac38d8c9904e77bb194ded349b'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FTCSta.java:
+    newFile: !uuid 'e75d0f2c56b066a62d58e315f3182fda63deb6df'
+    oldFile: !uuid 'b7de055ea02fd3f6d47cc094caa6943e50bf83f0'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FWCAth.java:
+    newFile: !uuid 'e13d954514ca7c562df5d47f24f5f027a1791c84'
+    oldFile: !uuid '0e733ca0937298dba0517a097cbfc11cc0175fa4'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FWCOrderModel.java:
+    newFile: !uuid '5113f78a513d63ffb2c200d8bd9cb708fc936c34'
+    oldFile: !uuid '31ab0e7d19ddfe65d0bb0a5160e782fd6f37a4cb'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FWCType.java:
+    newFile: !uuid 'd11fad8a95c45af83b40ad7307976900ea8c1983'
+    oldFile: !uuid '5f3312008130b831429a225d02432f08bbc14c15'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FindColleague.java:
+    newFile: !uuid '701a3061b9c9c6ffac1e78f1716c0bd78ddf37b3'
+    oldFile: !uuid '67ec63ab436e75be84925aeeb38df9128a9f0680'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FindLeaderModel.java:
+    newFile: !uuid '6fd82a86dbc040818a05ce72047b76d90100b9c5'
+    oldFile: !uuid '6d61072125fb042e96579b7702e8c70f8522f3e7'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FindLeaderType.java:
+    newFile: !uuid '98b2a6e3c83bf47f6e0accaf4ad33d37f6599249'
+    oldFile: !uuid 'a532c44ef007acf88b4e8cd58291effefbdc758a'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FindWorker.java:
+    newFile: !uuid '95c294bd1ddb031eefeb6e5dbff88fed6579c1db'
+    oldFile: !uuid '802800a92046ae9f7de969f8b4e70b5853080c0f'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FindWorkerRole.java:
+    newFile: !uuid '8cd855f6446fe4507a4b38f5da6918be46cdcea0'
+    oldFile: !uuid '5be9512a274c2e4ae051d3573af0e3bf831c4e33'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FindWorkerRoleAttr.java:
+    newFile: !uuid 'a07e9b1283d8e18e08685dc30c265f656b6e78f5'
+    oldFile: !uuid '141f2c9c2de0409f3031b51f41022f1f88d46479'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FindWorkerRoles.java:
+    newFile: !uuid '4f5e8b0974620541fb7c617a1a6c9ec3e446f0ed'
+    oldFile: !uuid 'ea0a11aaec132c99696df56ad676cc9973dff896'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FlowAttr.java:
+    newFile: !uuid '300e4eeb721acfe06dd8638886a9466574fa3367'
+    oldFile: !uuid '4edf731df363c759d503372fe06ccc6cfa7d5108'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FlowChartType.java:
+    newFile: !uuid '37a640ad7fa3668abbc82fd90309f1d69d34b200'
+    oldFile: !uuid 'c436eaec91a6ab6537cb51b11cb81b481984ed89'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FlowDTSTime.java:
+    newFile: !uuid 'd56394bb0edf4d1f5233df7016143a3451958b28'
+    oldFile: !uuid '7a256a1fe88e6ebf1903e5d98ee107986172ed65'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FlowDeptDataRightCtrlType.java:
+    newFile: !uuid '916824036d0b9b21fcdbc745b6e0437d9b666726'
+    oldFile: !uuid '223294e40b1efeb07bffe18407f648f008696210'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FlowDevModel.java:
+    newFile: !uuid '89c646149bc600008cbd9bfab0d91b1cef0c122a'
+    oldFile: !uuid '038ec36e194f74f1420ba8e5bbb63129b37beae7'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FlowExt.java:
+    newFile: !uuid 'c185961bee52f288e4227a252c19974602121d9a'
+    oldFile: !uuid '23785be2d8cba7b8e2b00b371cb2ffce8ed69093'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FlowExts.java:
+    newFile: !uuid '35cfc849aa4438d88760f366ebccfd4e4492320e'
+    oldFile: !uuid 'c237e8fb0fa2aefe70a7fcf588a1ebeb97fed4ca'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FlowFormTree.java:
+    newFile: !uuid '7af527774273c51d9fc67c00db4ae6d18c07a2a3'
+    oldFile: !uuid '1bd892f15ceb287b9178886210ddcb02a975dad4'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FlowFormTreeAttr.java:
+    newFile: !uuid '815547bc238d85842deddbcec3927aa8f3d6c780'
+    oldFile: !uuid '0653e9a8380750fb0f32eeab1e20080eac41a1f4'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FlowFormTrees.java:
+    newFile: !uuid 'db013482a8fa0424aae393788f1d2234c19e0358'
+    oldFile: !uuid '27d7b2b825832a3a180281f86b43178d373c25c0'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FlowOrg.java:
+    newFile: !uuid '43a6516e1406524f9baaa27f1c931a84435d3477'
+    oldFile: !uuid '5f462bd3f60c217c43622c87de626f8590de0c1c'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FlowOrgAttr.java:
+    newFile: !uuid '1a57218d2d9423264e1c0e82c035755f14cdb385'
+    oldFile: !uuid 'a25d91859bfc9de29dbc7e051c8044a07042de64'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FlowOrgs.java:
+    newFile: !uuid '19811cc6744c0e65138b2946e84652c916fc375b'
+    oldFile: !uuid '6ef190e46a41a1532834f0389574801bbe775ad6'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FlowRefEmp.java:
+    newFile: null
+    oldFile: !uuid 'a330f2ba3e437a387707cffd98a3d101964d7c41'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FlowRefEmpAttr.java:
+    newFile: null
+    oldFile: !uuid 'ccad44da252f1a6b942517fb9eeb38d92a279b5a'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FlowRefEmps.java:
+    newFile: null
+    oldFile: !uuid '0635ccc1dc5b950bd3c034cae9a400e8f55bb0b5'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FlowSheet.java:
+    newFile: !uuid 'dfc12d522cbba76ac0376c369a8d15f4999e4482'
+    oldFile: !uuid '05e434452c9f9e1856ded7bc542b7352b8460b30'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FlowSheets.java:
+    newFile: !uuid 'c2e882433ace8b9c5e2526952e90086ca08de1bd'
+    oldFile: !uuid '0d65478879c6f362e8e63c8aa01230c172c046f5'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FlowSort.java:
+    newFile: !uuid 'd4c46e44b28ae029a39e973ccd80f69c79af93f0'
+    oldFile: !uuid 'a5323b07e290e9050410db272d7048797fab7e17'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FlowSortAttr.java:
+    newFile: !uuid 'c7638d543dd4b840fc99bb900c92685bfbf633a9'
+    oldFile: !uuid '5c595c0cfc8ab100a5b9e0e31fd4fa286e7b5446'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FlowSorts.java:
+    newFile: !uuid '1153ff3e28f7c6b2bc2862cdbdd0f6feb367b487'
+    oldFile: !uuid 'c26f8fc37e39d4c267af4b38d9374fc1a6614cdc'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FoolTruckNodeFrm.java:
+    newFile: !uuid '8431125d943582eba848f0294ce20af5924e623c'
+    oldFile: !uuid '671d17bf46c7818268ce1d66557e685b26c25896'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FoolTruckNodeFrms.java:
+    newFile: !uuid '77eb27ab0a92a822a6f6c39e17fd244becfc6510'
+    oldFile: !uuid '71dde82d51acdcb9607e4f5c4cab8c96c54b84b1'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/Frm.java:
+    newFile: null
+    oldFile: !uuid 'b5ceaa9bb4c159a8ea597679a5cec641d56657b5'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmAttr.java:
+    newFile: null
+    oldFile: !uuid '7027075d566bd02b78fa3f6c9c96a17082fe2003'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmEleType.java:
+    newFile: null
+    oldFile: !uuid '1e813b74b00eaa4f6c82f1b2430be288a66de16d'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmEnableRole.java:
+    newFile: !uuid '8cf6c820f2d647f5d70b185e93563c548a31693f'
+    oldFile: !uuid 'b9d150306674486392af305479550fac0821fdc7'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmField.java:
+    newFile: !uuid 'e7aaf61d81b24e00f11379e6cc1c55d64f992675'
+    oldFile: !uuid 'e078f8cb75483a6c60c422eceb18dcc700a8a08c'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmFieldAttr.java:
+    newFile: !uuid '7d48343987a5b4235aea9364de2ef14f68dfec15'
+    oldFile: !uuid 'cde15528108fb322a7789115fce7903be5c82451'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmFields.java:
+    newFile: !uuid '151f995b042a2ece541867d5babc2efd1dde5f74'
+    oldFile: !uuid '623bd4a9ae11579d711ceffbd10938a91173d113'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmNode.java:
+    newFile: !uuid 'e0014fdb33fc67cd96166a6d974ff3fa50d64f62'
+    oldFile: !uuid '80ca71a8695e48424c6d5a0c5988176dda4d6bae'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmNodeAttr.java:
+    newFile: !uuid '4b620ba6888cb78116ac776fe054a68acf7f4844'
+    oldFile: !uuid '86cc92da93c99327fe95255997527899a2d569c3'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmNodeComponent.java:
+    newFile: !uuid '2b23ee596cc0ec9ef9ba9ca0a9889e711dd797f1'
+    oldFile: !uuid '8514112ed5fa32b567897de8eb92473937815421'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmNodeComponents.java:
+    newFile: !uuid 'bb64ebd2babf02eb694d8da6f1f197584e7e7f42'
+    oldFile: !uuid 'edcfe03665056622c3e92eda94253ad38bd20055'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmNodeExt.java:
+    newFile: !uuid 'c4758028ffe0bd22ec44d40389b3ab583e0d3a32'
+    oldFile: !uuid '501a3cc86fa362041027bc8e653a12b9df7697d4'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmNodeExts.java:
+    newFile: !uuid 'c15d3af44e473fad2f976ed9b1427b2392a9af15'
+    oldFile: !uuid '6eb81193b314e3b1d312ba1f2146d5135862818d'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmNodeJiJian.java:
+    newFile: !uuid 'c3ca66ce2081b42b310136cbb9437c1e34407337'
+    oldFile: !uuid '7cc7c842802a9e788612f62cb45a2cc964115116'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmNodeJiJians.java:
+    newFile: !uuid 'f6678c3893a1a134df6660815d409d90bc0179e6'
+    oldFile: !uuid '5f0b3e8b2a6940252c70f1b6145a3cb3f0d4d0e3'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmNodes.java:
+    newFile: !uuid '81387248aa36802e8911eb61d499fe232e8624f7'
+    oldFile: !uuid '2b90a68e938ac212fd90e323ce27ee8bbecbd04c'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmOrg.java:
+    newFile: !uuid '1ead2475cc9455c8ef8847ea39c7ca4e68ad6ba6'
+    oldFile: !uuid '52d79e79264224667dc7d1af4cbf4b57bca38d7b'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmOrgAttr.java:
+    newFile: !uuid 'b7101e460e0afe815774fad3ccf43c72567d708c'
+    oldFile: !uuid 'caf0044af20f6be37901b0e045afec5a3decb1ef'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmOrgs.java:
+    newFile: !uuid '497258fbdeeaee6f511e526ea76e15e367c56605'
+    oldFile: !uuid '0b7d0778a1d2782eb0d32ef8ba8b53d3cfe629df'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmSln.java:
+    newFile: !uuid '4b94a2115a9421dbd55f1065e224d1baf4deee79'
+    oldFile: !uuid '2fe625797a8698df5b0c68220cfe3cd278e68a9b'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmSubFlow.java:
+    newFile: null
+    oldFile: !uuid '9c55b7a25b1ff642131f7ba0653728a004140955'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmSubFlowAttr.java:
+    newFile: null
+    oldFile: !uuid 'eb1f53bc7c583469c6edb96953674ad9c38f1a51'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmSubFlowSta.java:
+    newFile: null
+    oldFile: !uuid '06ae15acbed3ed9955f52f51f0533aabfe2adf38'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmSubFlows.java:
+    newFile: null
+    oldFile: !uuid 'ccdbfe5b05ae4ca1707431e52a3c4a21626453e4'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmThread.java:
+    newFile: null
+    oldFile: !uuid 'c923e9c41740b70dbfc90d52f226459c35ac1f16'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmThreadAttr.java:
+    newFile: null
+    oldFile: !uuid 'f50c73a4bf01175af851d0baa92ff91c73e61327'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmThreadSta.java:
+    newFile: null
+    oldFile: !uuid '4618a0af0665253c7f2211330290a2b596b7690f'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmThreads.java:
+    newFile: null
+    oldFile: !uuid 'de2d4439ec67c471b13c8117cd46ba6746f438bc'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmTrack.java:
+    newFile: !uuid 'f48f1980c5d139deb28963abe4e4731ecbd0f013'
+    oldFile: !uuid 'd5a8e50cc271b95e5cada81330b87e3bf3a5783a'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmTrackAttr.java:
+    newFile: !uuid '711c6d806dd2450f837755c0aba6121a93010f5f'
+    oldFile: !uuid 'f07c1e6714e28838459d9455fc5a7514dea6ffd0'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmTrackSta.java:
+    newFile: !uuid '59189d0b8f70adb136d9954755126fe9accfd879'
+    oldFile: !uuid '77438aa9bc5f9a40c64c37f9b853af9d716da603'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmTracks.java:
+    newFile: !uuid 'db9e7a24ded678b723a626424944bc5ebb68d0b6'
+    oldFile: !uuid '1022e6dddb8b8e03948779e6636d7cf55a42fb92'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmTransferCustom.java:
+    newFile: !uuid '84a982a94d4b01368497657e92368e009aaa6c58'
+    oldFile: !uuid '4cd789142e8832edbc6d93bfae5904f0c4c3fd67'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmTransferCustoms.java:
+    newFile: !uuid '727ed27f41cda7c584e830d411e84e4c85815f28'
+    oldFile: !uuid 'e98b6ee1d848db5b68b1dbd7af163f1af589cc3e'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmWorkCheck.java:
+    newFile: !uuid '30f93445aaa57ae85c47ca31d24e197578d45790'
+    oldFile: !uuid '1b449896e3029f9abfaf34865cef504c9d8ecd0c'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmWorkCheckSta.java:
+    newFile: !uuid 'f85fc8c4f92121b86479a035ed9516298c561393'
+    oldFile: !uuid 'ea42f535a76ee36deac56c50df0199dbbd5f8925'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmWorkChecks.java:
+    newFile: !uuid 'd6f85b62fcfc067dbbb789d934a8bb4bef5adad4'
+    oldFile: !uuid 'eabaa5018c6e4efce259456fdbc7cba9b645bb01'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/FrmWorkShowModel.java:
+    newFile: !uuid '1a3dbacb849d930598b7e6dd1e3a9b83dfb73fa8'
+    oldFile: !uuid '5a24eda57d0285dc54f9204c6f26764b385b175c'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/Frms.java:
+    newFile: null
+    oldFile: !uuid '2b977a4246d6f06166bc45b9fd9a89b2d89ad3a9'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/HungUp.java:
+    newFile: null
+    oldFile: !uuid 'f7f855f5cd69499367f492b50e16f9bec3f0d468'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/HungUpAttr.java:
+    newFile: null
+    oldFile: !uuid 'c5df3141bb6af6ee6eed3c99b976ff406215b177'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/HungUps.java:
+    newFile: null
+    oldFile: !uuid 'dd1786a2b34761c22053eb1836062043784aa0e3'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/LabNote.java:
+    newFile: !uuid 'e8ce540e397343a608ee89461c107115c2558b70'
+    oldFile: !uuid '4b3167dd22c1b6e50fbc48ea6ce59aff627301de'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/LabNoteAttr.java:
+    newFile: !uuid 'e5a1ecafdc931c3fe444ef58f3f61862393406fa'
+    oldFile: !uuid '6ff38e971bec51b4116289982ecd176fc09806c1'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/LabNotes.java:
+    newFile: !uuid '7ada711520497f34a9e57886c08d0b366817dc44'
+    oldFile: !uuid '8d06a6c648b7b182e7aba1b748fc44f17a341a06'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/MapDataExt.java:
+    newFile: null
+    oldFile: !uuid '3518d406485a8e609f61ed1580cebec716f89b6a'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/MapDataExts.java:
+    newFile: null
+    oldFile: !uuid '547ead0b3d035a23c2912d9748f3fc15828d4077'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/MapDataURL.java:
+    newFile: null
+    oldFile: !uuid 'e45e0a7add82d43db4cc0013364ccfb2710d776d'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/MapDataURLs.java:
+    newFile: null
+    oldFile: !uuid 'ba2f0270bf3c79c68c762349af8d6691992b708a'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/MapDtlExt.java:
+    newFile: null
+    oldFile: !uuid '09269732d45d25debdad26dcfbdf0ef4e1f85819'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/MapDtlExts.java:
+    newFile: null
+    oldFile: !uuid '982bfaa5249244fa5e99c543ebb77506b8d04063'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/MapFrmExcel.java:
+    newFile: null
+    oldFile: !uuid 'bcca4bf6a0db7e4c4e68e3e29ec73c4439ce078a'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/MapFrmExcelAttr.java:
+    newFile: null
+    oldFile: !uuid 'f1d6be12ca6d91370dd6b0096440acfbfa4a61bb'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/MapFrmExcels.java:
+    newFile: null
+    oldFile: !uuid '60833da1cdd800c668e285d3c06fa6f423df9823'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/MapFrmFool.java:
+    newFile: null
+    oldFile: !uuid 'ae1ef21a75d8c443d8011d4c540562a34f4af785'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/MapFrmFools.java:
+    newFile: null
+    oldFile: !uuid 'd49982f6879f27aaf02abe5302732834bc4f7b17'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/MapFrmFree.java:
+    newFile: null
+    oldFile: !uuid '398395f576d8fb9b98b2e22c669b7341668fc8e7'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/MapFrmFreeAttr.java:
+    newFile: null
+    oldFile: !uuid '5a95c1501eb09e614905dccf124c97045b08f2f1'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/MapFrmFrees.java:
+    newFile: null
+    oldFile: !uuid 'c33aa4f1b241dcef5e31aa6b9bbf6563ceed880a'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/MapFrmNode.java:
+    newFile: null
+    oldFile: !uuid '30e04db9f5fb964a7bbdb29b515d4b6a02b5e0d4'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/MapFrmNodeAttr.java:
+    newFile: null
+    oldFile: !uuid 'b6fd64e5581163f59b5087d03ab6cbe5c77ee302'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/MapFrmNodes.java:
+    newFile: null
+    oldFile: !uuid 'ee2ada9c6aaa7b492ae180577176442b53d7299b'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/MapFrmWord.java:
+    newFile: null
+    oldFile: !uuid 'd54492f0ce07c8a3baa9318b2d4fdf062271e66f'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/MapFrmWordAttr.java:
+    newFile: null
+    oldFile: !uuid '0c6f6b6bc8b4b5511d0541ad39a32d1b355c6a88'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/MapFrmWords.java:
+    newFile: null
+    oldFile: !uuid '529e8a983d2a86af8a971a2a28d6a45fd268ab3d'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/NodeAttr.java:
+    newFile: !uuid '638692db5ea2b06fe10cf0a41fdc828fcd43d121'
+    oldFile: !uuid '8fb89a5ee4ec59a9b4eee5e6179607d3d964ebea'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/NodeCancel.java:
+    newFile: !uuid '4b6c44267608db2820ece5861425cca39f3ef47e'
+    oldFile: !uuid 'cf63e1ab4f0157dd88b542d12160af88c108f964'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/NodeCancelAttr.java:
+    newFile: !uuid '47b318dcec5c3f1441222fbba49c486b068b4b11'
+    oldFile: !uuid '56b90ea2283cd199f2d35b7de253035367529b0e'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/NodeCancels.java:
+    newFile: !uuid 'e56b3a97bb093521596d2f437aa6c5346e7c556e'
+    oldFile: !uuid '39fa072414f47e547e1e91ef11011434ed622116'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/NodeDept.java:
+    newFile: !uuid '8385c4b569d5061f87b439001925cb94b0fc6c8c'
+    oldFile: !uuid '25dae44744bbe0a269e95ec44e604b0594125683'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/NodeDeptAttr.java:
+    newFile: !uuid 'd1c9cf75c34f35595669b898c05ad8acb18de9e2'
+    oldFile: !uuid '93e05f9b8a9385bd46d4257eb0a17dfd87ad7ffd'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/NodeDepts.java:
+    newFile: !uuid '5b91e6da8737cf88a61d459a95d73c90488b1df6'
+    oldFile: !uuid 'e26fa4517eb13063f5cc3ab0ef2a8a6b825c80f0'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/NodeEmp.java:
+    newFile: !uuid 'bb5451860526bbb8421fd5da0be489143ccd158a'
+    oldFile: !uuid 'd9c29b6850aea8c108e53ab34a2eff3f15d1b670'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/NodeEmpAttr.java:
+    newFile: !uuid '7c48ab28f6c9c7f0378bf7a274cb8d7612391394'
+    oldFile: !uuid 'ee97e6292afc30bd2e965e012cd68d1c350c1d65'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/NodeEmps.java:
+    newFile: !uuid '57a92cb2ded214ad51457c08cb3e5f8599970bf0'
+    oldFile: !uuid 'e483d56d3789cd0c09ec52875fad52ab53913e2b'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/NodeExt.java:
+    newFile: !uuid 'be88a2c51df954cdb868869d9deb77492a936741'
+    oldFile: !uuid '9131cef3ce08cc2506d83347b0b072fd15023ad2'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/NodeExts.java:
+    newFile: !uuid '97258607f6a914c9aa5d6ad4f9eb200a8de3182a'
+    oldFile: !uuid '80329a3ceab19fca465955a8925c3e4f57d7e9f7'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/NodeReturn.java:
+    newFile: !uuid '21b6753c3fc1905bb2783e7cc6d92dc30a5464e4'
+    oldFile: !uuid 'd9b65ea7efa460c8bef5652aa2f0dd686b64c26a'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/NodeReturnAttr.java:
+    newFile: !uuid '47fab769d56c7497b968fac0276a06d985c3a67c'
+    oldFile: !uuid '09be02ded0bca35b9bb1095af5e76cdac114fee1'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/NodeReturns.java:
+    newFile: !uuid '56b089d107df555ff7424eba5c1632fb3c173c19'
+    oldFile: !uuid '95f8737bac5c0a3ba2252aa153ee1edcdf6809d9'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/NodeSheet.java:
+    newFile: !uuid '7abe195372d32fe23f28ba8575bffc888c2667fd'
+    oldFile: !uuid 'f028ff2f2bd306a92aa6c093d409daa2f1d4d8c4'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/NodeSheets.java:
+    newFile: !uuid '3bc7337bea9ef521223dc87b52440129d6561cf6'
+    oldFile: !uuid '0d5b0a366fdf3b32f1681846be3fca6bf59b455b'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/NodeSimple.java:
+    newFile: !uuid '14f438159dcd2e7e1843c0cc9537058cca63a6d1'
+    oldFile: !uuid '91f0814bcea5fd85d27fcd1348a088cc52bcf6ba'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/NodeSimples.java:
+    newFile: !uuid '1b861cf781f8dd720999508fcb14f0eb91884576'
+    oldFile: !uuid 'c39d193ae3d2c7160fa35ad39caece7e18b60344'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/NodeStation.java:
+    newFile: !uuid '01c69cc37d39b8562b9adb65928fc2cca7f6bfb9'
+    oldFile: !uuid 'a3f09b2ebb558bde1d8fba3e79479a27900c9f93'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/NodeStationAttr.java:
+    newFile: !uuid 'dda5bc0611f4be42ec613066e2388b8de39812c3'
+    oldFile: !uuid 'a208320b8bafa7153c432a952e73adc2c195cb28'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/NodeStations.java:
+    newFile: !uuid '669287f1b9da60b8d932f557584fa13005aad2d2'
+    oldFile: !uuid 'b52281e8248689cd256a50e2cf44ea5ff7e04fdb'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/NodeTeam.java:
+    newFile: !uuid 'e5de35c5035ed646c80238dd8cb3697e5581c467'
+    oldFile: !uuid 'edb99ba8c131f879fbe349ef360351b9e95501cd'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/NodeTeamAttr.java:
+    newFile: !uuid '136d5a0b9a28a9f72d948d3a7f4877230ecf9081'
+    oldFile: !uuid 'a983264ea13ed6686604ab8fc11f5cdb8eb33a84'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/NodeTeams.java:
+    newFile: !uuid 'bc0330f28cb996dc9a43c725eaaa0e824e7638a7'
+    oldFile: !uuid 'c4dbabe6d0d4b636fad8414822d46f0d66ad8744'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/NodeToolbar.java:
+    newFile: !uuid '19437439b309a5df9fcf8c1062a61a4edc901182'
+    oldFile: !uuid '3082bb4d01cfa9b5513af330143380ddb93620a3'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/NodeToolbarAttr.java:
+    newFile: !uuid 'fbefacb4ba2849447ada912dc458c3968abd0e0e'
+    oldFile: !uuid 'ced953a096c3c4832c22a1dd0b48bfbd1fbc6b4f'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/NodeToolbars.java:
+    newFile: !uuid 'cf064ceec25ad7e7d20da2853d20fe39e00e753b'
+    oldFile: !uuid 'defd318fc2485f51fa83e0f544d3feb38f290ddf'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/NodeWorkCheck.java:
+    newFile: !uuid 'dfbb09a355fe28c55ba2b13359b2bcdcee4f4a1b'
+    oldFile: !uuid '8880e50eb1d2548bf0e6cac938d517bbb6cb9858'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/NodeWorkCheckAttr.java:
+    newFile: !uuid '40ead28373f40cc680036f5de4ee75d16002cf28'
+    oldFile: !uuid 'd0eb3586228a78542b04fcb8c5fdc94532453282'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/NodeWorkChecks.java:
+    newFile: !uuid 'f9e3de767b4bb7620be404304332462ddd31fb7a'
+    oldFile: !uuid 'ea2a90618413d0e0dff1ae3444f3529e5d092be2'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/Part.java:
+    newFile: !uuid '68c4410f71ac3db6c50d8682c7e90dfb7442b500'
+    oldFile: !uuid '1232508fff2bce1cb07bd66af98cb94075140359'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/PartParentSubGuide.java:
+    newFile: null
+    oldFile: !uuid 'a9ef2bc5edb69c74ee8a2eecbff9bada6fe5e570'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/PartParentSubGuides.java:
+    newFile: null
+    oldFile: !uuid '35189cb2fb46a15f85d81ac8549edaab42ab5ae0'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/PartType.java:
+    newFile: null
+    oldFile: !uuid 'f49feafff297cd70cbb6c552309df35a9681671c'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/Parts.java:
+    newFile: !uuid '6e27c97236d22142d5227457f6fc046c8cd37054'
+    oldFile: !uuid 'd4f3f905c18171b95dcce5c84bf978666fbaaede'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/PowerModel.java:
+    newFile: !uuid 'e332cb510b8c69b53ad96f9a8c026fffe00196f3'
+    oldFile: !uuid '79733f9d9a3aeb0c292f90936f0f4ce958aa56cb'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/PowerModelAttr.java:
+    newFile: !uuid '277de7da7ad1c71776977aa3bee7d817e2462945'
+    oldFile: !uuid '809424cde9f3a495d5d362b2828dc0b7b82e063f'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/PowerModels.java:
+    newFile: !uuid 'dc3ff12923fc4f4109435efa280053ec500cd55b'
+    oldFile: !uuid 'a059ce49169e76afe46fb3c72fa83cfa85c18932'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/PushMsg.java:
+    newFile: !uuid '453e3be11c6e471f6ba7a5506391f8019add2fd6'
+    oldFile: !uuid '52c93c4916881f77ce6a4314361fadef643cc46d'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/PushMsgAttr.java:
+    newFile: !uuid '337d57be35d483540c2baeb039c8387cf6e614e7'
+    oldFile: !uuid '0477dca8d70f331dea18bfb2362bf1f7aa841f82'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/PushMsgs.java:
+    newFile: !uuid 'cb2a756ad70cd0b9212ada54713c3673780dea64'
+    oldFile: !uuid 'c4ebe0704c4cfb6acf6911077b4d9f016b839c76'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/PushWay.java:
+    newFile: !uuid 'c97c8b201095c6edd1203cc8f022e6e7d6ea1144'
+    oldFile: !uuid 'e8844489a20ab222ccb0b6cd46a57658c839ed4d'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/QRModel.java:
+    newFile: null
+    oldFile: !uuid 'f3ddeee42f589b04fc8f778136603c1090d8dad3'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/SDTOfFlowRole.java:
+    newFile: !uuid '59871ccd2947857e6b3ebaa637c28a52c4c29692'
+    oldFile: !uuid '96591a2701c2ba34b8faf5be92d110d97c68cd2c'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/SFShowCtrl.java:
+    newFile: !uuid '88e332df828402e262fd0e180aefdb05d0d50173'
+    oldFile: !uuid '9acde94efd26dbb187f5c2e5747ae8cbba0b3c17'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/SQLTemplate.java:
+    newFile: !uuid '6989ef93a3b4bdaf4aec148a0db6da5aa722e721'
+    oldFile: !uuid 'ee27e0f08b71eac326f31e9725a00a472c37fffc'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/SQLTemplateAttr.java:
+    newFile: !uuid '3d319084719c9f4198906f409e9c41666c6435ef'
+    oldFile: !uuid 'c51027deac9962023e81e1efb241c531fb35e9f3'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/SQLTemplates.java:
+    newFile: !uuid '33ed502ee9a4497c709d30036a01713fea0fa0ad'
+    oldFile: !uuid '229feb70df5b77fab0a11de9d596207e07f68b77'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/SelectAccper.java:
+    newFile: !uuid 'bc8e0e0cbc3a637b0a7ed8c1078ca9a64bd09146'
+    oldFile: !uuid 'f2a159f7239203dc7f13141b33b1413942bc61a5'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/SelectAccperAttr.java:
+    newFile: !uuid 'c34d0d6f228d31b87e5ca382aa371eaa018afc2e'
+    oldFile: !uuid '486602dc79e11eeb3df4449a894cc21b76fe6330'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/SelectAccpers.java:
+    newFile: !uuid '1b33dfa02f272abc6820319e602ed3402943332d'
+    oldFile: !uuid 'a652c8293ce0f796dcfb4fc3f94f370ef83bf8fb'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/Selector.java:
+    newFile: !uuid '8f8bed8002ce8572f996f807f83d01214818ab93'
+    oldFile: !uuid '8b485f98db02cfc5c5e7c79e60e967b00caf8730'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/SelectorAttr.java:
+    newFile: !uuid '727d9af28ccdc1ac08790f17df19c214083c5a4d'
+    oldFile: !uuid 'abe90e0eb5402efd14e69cdd1446d986f5b54b94'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/Selectors.java:
+    newFile: !uuid '7c3453b8948d2c6e775d95ce020f6bc95064c812'
+    oldFile: !uuid 'e35bdd98de4c1ab5f4ef754460c55327f4ac7d71'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/ShowWhere.java:
+    newFile: !uuid 'f1b8024af9fa69508b1701df0c2b0858195a86a7'
+    oldFile: !uuid '5e0ac529eff852c2590a290bd5fee7d03ddb81e9'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/SpecOperWay.java:
+    newFile: !uuid '49f710999a7a9515f4000c2c5910f050c650e35c'
+    oldFile: !uuid 'd9468c811cb808d1259fc9edd8a441478924111b'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/StartGuideWay.java:
+    newFile: !uuid '26651d542d763d3210740619360bd8eee76ff824'
+    oldFile: !uuid '56cb5548c77f60f1019cb0eaf1e564e800f577f0'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/SubFlow.java:
+    newFile: null
+    oldFile: !uuid '58e05915a05ba11238f35a12a2c9c0e994ead8c8'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/SubFlowAttr.java:
+    newFile: null
+    oldFile: !uuid '29065c79d95049a92bb47f95e3f0a62a52ab7511'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/SubFlowAuto.java:
+    newFile: null
+    oldFile: !uuid '8d51eb0d0333b261d759ef2ab6f0aedfd917b4c8'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/SubFlowAutoAttr.java:
+    newFile: null
+    oldFile: !uuid 'b5e110dbd47f887816286473b40f413956c67f90'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/SubFlowAutos.java:
+    newFile: null
+    oldFile: !uuid 'ed3a422e0922b5f58b11dbc9338ed1a7083376cc'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/SubFlowHand.java:
+    newFile: null
+    oldFile: !uuid 'b5b8b62721c34bf3e2f326478b74a9bff14929e9'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/SubFlowHandAttr.java:
+    newFile: null
+    oldFile: !uuid 'ae95e165d9f3791f92ca9d07569f1ec9f4dd5051'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/SubFlowHandGuide.java:
+    newFile: null
+    oldFile: !uuid '5787e1cc54104968c60c9a4ada9c6d8e601dbed7'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/SubFlowHandGuideAttr.java:
+    newFile: null
+    oldFile: !uuid '3d85a7175bf7627f7ca1dbe5926d4dfe2eca8716'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/SubFlowHandGuides.java:
+    newFile: null
+    oldFile: !uuid '09e6decd222eedc98f825e57ee65a72d61fec054'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/SubFlowHands.java:
+    newFile: null
+    oldFile: !uuid '038763a186a9ec5394919ca210826aa5a0963990'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/SubFlowModel.java:
+    newFile: null
+    oldFile: !uuid 'cf4df770b160dbd33fe8e1e0f37e4bb1ddee9045'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/SubFlowType.java:
+    newFile: null
+    oldFile: !uuid 'a62a4077b9c31e12141b68845e79a911f5e4e837'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/SubFlowYanXu.java:
+    newFile: null
+    oldFile: !uuid '4cd96c90c1795e7c05d66b4fa0e4f0fffd43d1bd'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/SubFlowYanXuAttr.java:
+    newFile: null
+    oldFile: !uuid '55b90c5606ed13bbeb27cb850f4ac167bca57def'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/SubFlowYanXus.java:
+    newFile: null
+    oldFile: !uuid '678ded24de6b72ec270fa74ab41f2b21d64fdbd7'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/SubFlows.java:
+    newFile: null
+    oldFile: !uuid '3b8d82d1b28a976f0130e22ee6b94334c1d5198a'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/SysForm.java:
+    newFile: null
+    oldFile: !uuid '71d2c67d754210d3916cbcb5c54b607e1b5dc57d'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/SysFormAttr.java:
+    newFile: null
+    oldFile: !uuid '01831871ca11ed1cd2f6a3c3429e6778b8790a6b'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/SysFormTree.java:
+    newFile: !uuid 'e7adbf98199c93e61b324de701c836645a31fc15'
+    oldFile: !uuid '632762ae59f03c03ab767fea849113e176bc7572'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/SysFormTreeAttr.java:
+    newFile: !uuid 'e0ce622bde2dc7e6d99c4fba1439bcbf770d2242'
+    oldFile: !uuid '5572a91a728fb492a24c980a0766135200a66cba'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/SysFormTrees.java:
+    newFile: !uuid 'ecd7020297a499c1ab6bae9c009de79188a8aa8f'
+    oldFile: !uuid '263eb7c930fe173a94cba5659b8a1f537579f9ee'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/SysForms.java:
+    newFile: null
+    oldFile: !uuid 'ae15831a0bcb59eca435ae91518736fbc4a6a72c'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/Task.java:
+    newFile: !uuid '3d6ab429b95a7361ecb6817ce4256ed99b14ca39'
+    oldFile: !uuid '2502fc55fa4faccd200528336ae589afadd78a5a'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/TaskAttr.java:
+    newFile: !uuid 'dff207e14a3a0210e4ab5e06613109260a804d50'
+    oldFile: !uuid '82da732600e3c809040c4b18e5fd90725f852f9d'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/Tasks.java:
+    newFile: !uuid '27fb570023377b55aca38c3b81a9d4f8396b44a9'
+    oldFile: !uuid 'f57ce5b5ea4f9a432aa0680dc8d2ec6380a1325f'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/TemplateFileModel.java:
+    newFile: null
+    oldFile: !uuid '3902a288ca087bcc8d39e29416259db867875bda'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/TemplateGlo.java:
+    newFile: !uuid '4c5fd0b881f1f0360d67fb48f7e0369fa2be0f37'
+    oldFile: !uuid '066398d27818be721eb67e2e3b0e6c46381325ee'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/TestCase.java:
+    newFile: null
+    oldFile: !uuid '3c7e2b2099847527a6ac365819cd8e2f16b4b597'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/TestCaseDtlAttr.java:
+    newFile: null
+    oldFile: !uuid '4c56a0fc7086abda6b2641fd05e85b79e66def45'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/TestCases.java:
+    newFile: null
+    oldFile: !uuid '904a2a01ce434a8d3d454f857cf459680b770436'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/TruckViewPower.java:
+    newFile: !uuid '7304f16009c1011384c6a6eca6541afc09a53641'
+    oldFile: !uuid 'cec1a75044c4f43a918677e08bc123c9d819984b'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/TruckViewPowerAttr.java:
+    newFile: !uuid '8b71628ca25099f172f557d522f96df685d44b45'
+    oldFile: !uuid '6c688aeb65295d07c28d06fea9da4372cac74baa'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/TruckViewPowers.java:
+    newFile: !uuid '54747a7688b01fef2feb41b0fa389b7dd0dacec2'
+    oldFile: !uuid '10c5fe6be3fae88e8903c5a8425522d47c71169f'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/WebOfficeWorkModel.java:
+    newFile: null
+    oldFile: !uuid '203f31e5e020b33c2059123ae92632335174b048'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/WhoIsPK.java:
+    newFile: !uuid '1114484477b5f395b017f5a271ef5fdc50b7afa7'
+    oldFile: !uuid '2ba3cfffdc691c7a4aa1aaeea8534c78a6d84c1c'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/template/WorkflowDefintionManager.java:
+    newFile: null
+    oldFile: !uuid 'adbe90a4e8748838ded6db37698d5e0994f22801'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/unittesting:
+    newFile: null
+    oldFile: !uuid 'd680da242aa2cea09a65c2e5afd13564d7bd8f43'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/unittesting/TestAPI.java:
+    newFile: null
+    oldFile: !uuid 'c3ae95a6579b3e078f1427025b48201a6c7413cc'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/unittesting/TestAPIAttr.java:
+    newFile: null
+    oldFile: !uuid '1a92ae8711eea600e2acfb7ebaf984e66c249bd3'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/unittesting/TestAPIs.java:
+    newFile: null
+    oldFile: !uuid '46e21d7cae942113caf3141775caaea91f95238a'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/unittesting/TestSample.java:
+    newFile: null
+    oldFile: !uuid '8b3d833930ae320ae303e772a9dd8b7933ea6c32'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/unittesting/TestSampleAttr.java:
+    newFile: null
+    oldFile: !uuid '774a441da24a149be14ad5451b57cc28d79d14d4'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/unittesting/TestSamples.java:
+    newFile: null
+    oldFile: !uuid '13b366d73d90a21d1b425f89743721c9840c97d6'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/unittesting/TestVer.java:
+    newFile: null
+    oldFile: !uuid '96e1c395f640b822b9656725463f50036fb246d6'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/unittesting/TestVerAttr.java:
+    newFile: null
+    oldFile: !uuid '4e197d96935aec4f9a0745bf3101067b39875a7a'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/unittesting/TestVers.java:
+    newFile: null
+    oldFile: !uuid 'fbfffac514b545a689d562fc51358f0f0461e95b'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/weixin:
+    newFile: !uuid '195819a977b1c0a5657a050a459187e9aa18e9aa'
+    oldFile: !uuid '8d2a0d9305d10676a9daa1154b69727b4c7dc88b'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/weixin/DingDing.java:
+    newFile: !uuid 'fffe41b74f1166c30d367ee80a5f6b13146992b6'
+    oldFile: !uuid 'c5a31b1c643252f1e0ecd6cf1b43a6c7ff751e75'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/weixin/WeiXin.java:
+    newFile: !uuid 'faec3e4ebcc0c367855e8daa9a4310f921a61ff4'
+    oldFile: !uuid '09d03cd560bf2196ec5b2bff6b1cfdfab7ea30f1'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/weixin/util:
+    newFile: !uuid 'e294f0185ccf904ecdfe66c28b8ac3c8a657f16d'
+    oldFile: !uuid '8a65e2d237f072086a8e46a05b6c2de846c6f222'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/weixin/util/crypto:
+    newFile: !uuid '0bef9a5b0a753beafa552a0d6c868b503321aa18'
+    oldFile: !uuid '35806276cd16b90891363694c60ce19301dca643'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/weixin/util/crypto/PKCS7Encoder.java:
+    newFile: !uuid 'c8f5e17b722b34b05e14990ddf474b00b0977c22'
+    oldFile: !uuid 'f1c9d864e3a7eaf49e019721addde13fb7c604b8'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/weixin/util/crypto/SHA1.java:
+    newFile: !uuid 'cf1ca49285fe5d6ab96f98ca7ee26f1b8a8cec85'
+    oldFile: !uuid '7adbd95e46d13aff78cc9b4bfef9d75f8586b64f'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/weixin/util/crypto/WXBizMsgCrypt.java:
+    newFile: !uuid '4abf24d9bfb27db92fb7cadf2f01327e57ce2929'
+    oldFile: !uuid '67464ad48e01624935afc9318c5bec21f15243fc'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/weixin/util/crypto/XMLParse.java:
+    newFile: !uuid '28daad079fc5409081f5241f8c9814d52fec8379'
+    oldFile: !uuid '0607b31b1456fe94a24d1ea6efe4dbe730a6404a'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/xml:
+    newFile: !uuid '01962712e8c9b5b03188528d3e734a9f9f740306'
+    oldFile: !uuid '7e39cf2f9ee6292f0c78ce792b491c1f19e1c641'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/xml/Admin2Menu.java:
+    newFile: null
+    oldFile: !uuid '3bd58cdc682e8e3e451e0f2214f1603ebaeeb5e0'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/xml/Admin2MenuGroup.java:
+    newFile: null
+    oldFile: !uuid 'd379bd1010be59739810841795075b9c6ef70134'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/xml/Admin2MenuGroups.java:
+    newFile: null
+    oldFile: !uuid '6a26cedea8fe98d30653fb8cb20739c70e88da36'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/xml/Admin2Menus.java:
+    newFile: null
+    oldFile: !uuid '7b4598d2695d8c42155e6d7c232e2eb82e1d3d27'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/xml/AdminMenu.java:
+    newFile: !uuid '71751d8c433bcfc14a05eb1fb46fbfa9d1f6851a'
+    oldFile: !uuid '4be3403075a3edf408aca87e175902e64484b2ec'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/xml/AdminMenuGroup.java:
+    newFile: null
+    oldFile: !uuid '9bd09773f9c630e42e916922a5e56fed1866b2a9'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/xml/AdminMenuGroups.java:
+    newFile: null
+    oldFile: !uuid '829f45cb13b363a8221abe933a560a8cb4717d82'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/xml/AdminMenus.java:
+    newFile: !uuid '3155bd9543ee294f006dc6b3f53bbb5647d841f9'
+    oldFile: !uuid 'b599d755713542a9945bf145ff2309f3e915764d'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/xml/EventList.java:
+    newFile: null
+    oldFile: !uuid '013bf7939d74bc0492d8fa380d2860116844adb4'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/xml/EventListDtl.java:
+    newFile: null
+    oldFile: !uuid '41a83d963a5bcb9f55d7fd56c6fd1ba5da4a1b65'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/xml/EventListDtlList.java:
+    newFile: null
+    oldFile: !uuid '7b91f713818cc3e2863c1a767d75d97f954aa749'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/xml/EventListDtls.java:
+    newFile: null
+    oldFile: !uuid '43ef50bdf2c25948c6ee8b3ffd98103f7f896877'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/xml/EventLists.java:
+    newFile: null
+    oldFile: !uuid '02d4b4bf37619195f6a7c885fd79bf8b72c9f575'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/xml/OneWorkXml.java:
+    newFile: null
+    oldFile: !uuid 'e0d11dfff33e1c942ba2ac3d60d1248b43dda633'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/xml/OneWorkXmls.java:
+    newFile: null
+    oldFile: !uuid 'd1b103c1b6d236d5612561cea8f48ca3ca68c056'
+gitCommitId: !uuid 'e809b28a10cb7188a6b0cfe4ce9232f54fd181d5'
 renames: {
   }
-revisionId: 22
+revisionId: 23
