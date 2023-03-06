@@ -31,7 +31,7 @@ public class Parts extends EntitiesMyPK
 	/** 
 	 配件集合.
 	 
-	 @param FlowNo
+	 @param fk_flow
 	 * @throws Exception 
 	*/
 	public Parts(String fk_flow) throws Exception

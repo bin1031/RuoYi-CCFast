@@ -13,7 +13,7 @@ public class Part extends EntityMyPK
 	 UI界面上的访问控制
 	*/
 	@Override
-	public UAC getHisUAC() throws Exception
+	public UAC getHisUAC()
 	{
 		UAC uac = new UAC();
 		uac.IsUpdate = true;
@@ -177,7 +177,7 @@ public class Part extends EntityMyPK
 	/** 
 	 配件
 	 
-	 @param _oid 配件ID	
+	 @param mypk 配件ID
 	*/
 	public Part(String mypk)throws Exception
 	{
@@ -188,7 +188,7 @@ public class Part extends EntityMyPK
 	 重写基类方法
 	*/
 	@Override
-	public Map getEnMap() throws Exception
+	public Map getEnMap()
 	{
 		if (this.get_enMap() != null)
 		{

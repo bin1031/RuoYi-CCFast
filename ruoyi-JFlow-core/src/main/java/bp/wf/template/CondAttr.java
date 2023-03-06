@@ -1,10 +1,15 @@
 package bp.wf.template;
 
+
 /** 
  条件属性
 */
 public class CondAttr
 {
+	/// <summary>
+	/// 关联的从表-vue版本的数据格式.
+	/// </summary>
+	public static final String RefPKVal = "RefPKVal";
 	/** 
 	 关联的流程编号
 	*/
@@ -13,6 +18,7 @@ public class CondAttr
 	 数据来源
 	*/
 	public static final String DataFrom = "DataFrom";
+	public static final String DataFromText = "DataFromText";
 	/** 
 	 属性Key
 	*/
@@ -65,9 +71,13 @@ public class CondAttr
 	 顺序号
 	*/
 	public static final String Idx = "Idx";
+	/** 
+	 数据源
+	*/
+	public static final String FK_DBSrc = "FK_DBSrc";
 
 
-		///属性。
+		///#region 属性。
 	/** 
 	 指定人员方式
 	*/
@@ -77,5 +87,5 @@ public class CondAttr
 	*/
 	public static final String SpecOperPara = "SpecOperPara";
 
-		/// 属性。
+		///#endregion 属性。
 }
