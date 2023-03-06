@@ -2,58 +2,1024 @@
 branches: {
   }
 fileChange:
+  /pom.xml:
+    newFile: !uuid '6eac0153b0c37dac543aeb7ccf14f164f321e5ae'
+    oldFile: !uuid '16895cdbbc758c0b395f083d7455be1176bbb4f1'
+  /ruoyi-JFlow-core:
+    newFile: !uuid '7e614412bef71c52d87c9573a8ea7cdf7cf6a771'
+    oldFile: !uuid '11de410a81ad6864cc86fab273051ce78928195b'
+  /ruoyi-JFlow-core/pom.xml:
+    newFile: !uuid '3b032160d6545221d6a08e1c3794619df0fb25a7'
+    oldFile: !uuid 'd6ebfafd7094c9890f5f3559418265da70eb8391'
   /ruoyi-admin:
-    newFile: !uuid '738e99dbac82d4a5df3151f7fee4071d6993b01f'
-    oldFile: !uuid '1fe904d47ea57688a40f2d853e19954f769e1241'
+    newFile: !uuid 'efc23f7967bd5aa2d54b4010e7c10a6094d8b0a8'
+    oldFile: !uuid '738e99dbac82d4a5df3151f7fee4071d6993b01f'
+  /ruoyi-admin/pom.xml:
+    newFile: !uuid '7047172a97b367d7cb83abf599696caa5290e946'
+    oldFile: !uuid '6193e577b081218d21ec5962cf3bdc1e14a259bb'
   /ruoyi-admin/src:
-    newFile: !uuid '6ce99ed3d107d7e5697f66a20f30db11636f9e1f'
-    oldFile: !uuid '9b28e422d5acb356bf950a88da9ca8b94942bd82'
+    newFile: !uuid '820c38802322da6cf79eaf1d32bebe055acf901a'
+    oldFile: !uuid '6ce99ed3d107d7e5697f66a20f30db11636f9e1f'
   /ruoyi-admin/src/main:
-    newFile: !uuid 'ce478bc47d66847a5eae987c421cdfb45f133c82'
-    oldFile: !uuid '81f20229f4e85ba31bca9f33123d7ca6ca309fa8'
+    newFile: !uuid '8a83d67c4ef18a26f65defac6d31d5ab72fa6e7b'
+    oldFile: !uuid 'ce478bc47d66847a5eae987c421cdfb45f133c82'
+  /ruoyi-admin/src/main/java:
+    newFile: !uuid '1f6c622beeedf39bd9c11d8fe0bfebac10917871'
+    oldFile: !uuid '7242b4cf066cc3002c316837ce79b84c4e54b4de'
+  /ruoyi-admin/src/main/java/com:
+    newFile: !uuid '59e7bc92c0086595342167777bc1ad83786ba487'
+    oldFile: !uuid 'ccdb653cf38f2ed315df769d1c98be8522ccfb13'
+  /ruoyi-admin/src/main/java/com/ruoyi:
+    newFile: !uuid '9b1c7f41fc17f713b937a9d9d93b927af3ffd487'
+    oldFile: !uuid '4539dd43dfe00fdde387b31b966112a058fac112'
+  /ruoyi-admin/src/main/java/com/ruoyi/web:
+    newFile: !uuid 'ec94288c951c3a2c3770c899c83e55567d1f3656'
+    oldFile: !uuid '9c5036222110e96adee9b8bd037e7b7fed6279fd'
+  /ruoyi-admin/src/main/java/com/ruoyi/web/controller:
+    newFile: !uuid '5371a9f3ff39f7b00e40e3701324f1c6c311cb05'
+    oldFile: !uuid 'fff05d1bd097924f4d958c5fea4077b55722e5a9'
+  /ruoyi-admin/src/main/java/com/ruoyi/web/controller/common:
+    newFile: !uuid 'a30fa5d8ac3ae363112ad4f62a228ed365f0fa1f'
+    oldFile: !uuid 'ea759b7fb3fe83a5a8f94d8ff6a08a0a022e843c'
+  /ruoyi-admin/src/main/java/com/ruoyi/web/controller/common/CommonController.java:
+    newFile: !uuid 'c2db93ac93815f3f94b9ac2e7d6b89ef94948e96'
+    oldFile: !uuid '9f8d1fef84460ed1cd6d9ef4af52a207a4dc1725'
+  /ruoyi-admin/src/main/java/com/ruoyi/web/controller/demo:
+    newFile: !uuid 'c6c19c2d16b982b7b5f6297f89dac7ddcb471702'
+    oldFile: !uuid '668a0fa82f68e92a958c365fa4987d2b5d2644fd'
+  /ruoyi-admin/src/main/java/com/ruoyi/web/controller/demo/controller:
+    newFile: !uuid 'c39b0717b5870a062e853183d9c6b38974732c21'
+    oldFile: !uuid '73e691947b3be7a4e919a0e826bb13b590f884ba'
+  /ruoyi-admin/src/main/java/com/ruoyi/web/controller/demo/controller/DemoFormController.java:
+    newFile: !uuid '0f72816fc1fc1e62b376d816f5f52c3957da798f'
+    oldFile: !uuid 'e523dd6fc733e662adb461f083eaee13cf18e9f9'
+  /ruoyi-admin/src/main/java/com/ruoyi/web/controller/demo/controller/DemoTableController.java:
+    newFile: !uuid 'ed1ab0308485a0565f7867a1dd72bb33eff3f822'
+    oldFile: !uuid '06fb5480c17bfbcd1dd1610658d988d055972330'
+  /ruoyi-admin/src/main/java/com/ruoyi/web/controller/monitor:
+    newFile: !uuid '6fb25e4481a17caac242aa050a24981409b1bc57'
+    oldFile: !uuid '00a6a84b5e3447df584809eba37b59b50f4d93e4'
+  /ruoyi-admin/src/main/java/com/ruoyi/web/controller/monitor/CacheController.java:
+    newFile: !uuid '995ce8af2ff4b5b0dd174ab13a3c2266585debca'
+    oldFile: !uuid '30ce47816502ccead8416acbf01beb361efed973'
+  /ruoyi-admin/src/main/java/com/ruoyi/web/controller/system:
+    newFile: !uuid '81eebd29e088f644003882ba058d5b34ede03197'
+    oldFile: !uuid '5becdd74100e6566621f96fa655714c8fa136f90'
+  /ruoyi-admin/src/main/java/com/ruoyi/web/controller/system/SysConfigController.java:
+    newFile: !uuid '9c0bdbe2282a4d778db783e5c4b43134359501c8'
+    oldFile: !uuid '0b1f96aaecb3c3ae46f69bde9eff73ed62730806'
+  /ruoyi-admin/src/main/java/com/ruoyi/web/controller/system/SysDeptController.java:
+    newFile: !uuid 'fad2736e84940c25c70db4c26898c7fa0ea6aada'
+    oldFile: !uuid 'c90c7d8743bb0ea54eb87206cca1ae13644735e5'
+  /ruoyi-admin/src/main/java/com/ruoyi/web/controller/system/SysDictTypeController.java:
+    newFile: !uuid '136b00f3733fbefaa0ccd78615aff52ea816f55d'
+    oldFile: !uuid 'c76a88c12ee7a49e776106793f59029b5421bdf8'
+  /ruoyi-admin/src/main/java/com/ruoyi/web/controller/system/SysLoginController.java:
+    newFile: !uuid '55aecae62cb526bbfed22fdc8c91a2b95cca7fa9'
+    oldFile: !uuid '0ca2c1ca50dfb3f53b8e037c20e63ae6e740f709'
+  /ruoyi-admin/src/main/java/com/ruoyi/web/controller/system/SysMenuController.java:
+    newFile: !uuid '30ab7955fdd5707e59bc01e869dd071865eaa787'
+    oldFile: !uuid '964870f5df2e7a14e80f5021d55892393a4b5554'
+  /ruoyi-admin/src/main/java/com/ruoyi/web/controller/system/SysPostController.java:
+    newFile: !uuid '22aea2e0f8c35c856b768f0a41759af44d81394a'
+    oldFile: !uuid '6958d6448ab3d0714c536c39645137aece6b0e95'
+  /ruoyi-admin/src/main/java/com/ruoyi/web/controller/system/SysProfileController.java:
+    newFile: !uuid 'e82c1da4a265696ab1715738ca2d35ab9b4e9f3e'
+    oldFile: !uuid '60e9dd9b1b796c85b297fa65f864f5c965fa51aa'
+  /ruoyi-admin/src/main/java/com/ruoyi/web/controller/system/SysRoleController.java:
+    newFile: !uuid '2cdf080551932c118740347be54373897d18ca28'
+    oldFile: !uuid 'edf515e7e84f030c0782b07c67d5a27cb1d9375d'
+  /ruoyi-admin/src/main/java/com/ruoyi/web/controller/system/SysUserController.java:
+    newFile: !uuid '89f4857cbebe25d0dd3984842225700b9be51931'
+    oldFile: !uuid '2ef746df32a185ebffba63db860a4e8b9d192c64'
+  /ruoyi-admin/src/main/java/com/ruoyi/web/controller/tool:
+    newFile: !uuid '9d74a0af5c554b038890c3e9f347bd7ef644cde7'
+    oldFile: !uuid 'f0de79a282b5828993735a1ab90ce4abf01e7c5c'
+  /ruoyi-admin/src/main/java/com/ruoyi/web/controller/tool/TestController.java:
+    newFile: !uuid 'c55f97496a7747a8672c28d9fc3aae4d13318b0f'
+    oldFile: !uuid 'f1afe51cfca384cf9ea95304e426f182fe6360af'
+  /ruoyi-admin/src/main/java/com/ruoyi/web/core:
+    newFile: !uuid '4cd3da3365611c6bf3c339fe23eb5c8718a75715'
+    oldFile: !uuid '36044907cf9ad565aa212071ac74433679afed01'
+  /ruoyi-admin/src/main/java/com/ruoyi/web/core/config:
+    newFile: !uuid '2e659f8ca81850636be937964c3657c14c19fab5'
+    oldFile: !uuid 'f6e3b253b92ddad659740bdeaf6c6cd1fa39b97e'
+  /ruoyi-admin/src/main/java/com/ruoyi/web/core/config/JFlowConfig.java:
+    newFile: !uuid 'fd9efcb9851f92fe3430f85daa457682ccdd49ec'
+    oldFile: !uuid '84b03051f39c6c5d5330b2d969eb3603902edac3'
   /ruoyi-admin/src/main/resources:
-    newFile: !uuid '77b3a1e71be8facb949f5f1023911b7be98e222d'
-    oldFile: !uuid 'c85480cc82005e6d7b59c7b547607d66c1769b39'
-  /ruoyi-admin/src/main/resources/JFlow:
-    newFile: !uuid 'e196daf2c9f0bc73f3cf9b68548790b0d12a70d6'
-    oldFile: !uuid 'ab2fce0c77fb25fc327adec4f39a1646af29a99e'
-  /ruoyi-admin/src/main/resources/JFlow/DataUser:
-    newFile: !uuid 'd8ae15ef9fce2b58e17b0264d414c71a892b1b07'
-    oldFile: !uuid 'b1b01ddf43a92695d66fab7ce85ce2c7199b2184'
-  /ruoyi-admin/src/main/resources/JFlow/DataUser/CyclostyleFile:
-    newFile: !uuid 'ea27fad9e28ec9ea657a6be20e7673ace781ccac'
-    oldFile: !uuid 'dddbc3afa01c0e94c5dc800f3d50b2f03aafb54d'
-  /ruoyi-admin/src/main/resources/JFlow/DataUser/CyclostyleFile/511.rtf:
-    newFile: null
-    oldFile: !uuid 'ae434f8369845e25806071aef3f56fecf98f3071'
-  /ruoyi-admin/src/main/resources/JFlow/DataUser/CyclostyleFile/Temp.rtf:
-    newFile: null
-    oldFile: !uuid '5c46e774a3ed229e9c037e579e9aa8804bbe12d9'
-  /ruoyi-admin/src/main/resources/JFlow/DataUser/CyclostyleFile/chichengfeiyongbaoxiaodan.rtf:
-    newFile: null
-    oldFile: !uuid '3f2cbf8c898c497cb5e9bf384d54b3ba8b151af8'
-  /ruoyi-admin/src/main/resources/JFlow/DataUser/FlowDesc:
-    newFile: !uuid 'bebd753598bae2be31cc6de59e65567a3108debd'
-    oldFile: !uuid 'f66ac0813c3efc4570ae3551a83c1751e212fc19'
-  /ruoyi-admin/src/main/resources/JFlow/DataUser/FlowDesc/008.月提报计划:
-    newFile: null
-    oldFile: !uuid 'cbf140976f42f47a614af6f55bb7eb5fa4aebd5c'
-  /ruoyi-admin/src/main/resources/JFlow/DataUser/FlowDesc/008.月提报计划/月提报计划.xml:
-    newFile: null
-    oldFile: !uuid '5d8e65a41f12c14fed2aa6e6339c6cb9d938cce6'
-  /ruoyi-admin/src/main/resources/JFlow/DataUser/PrintTools:
-    newFile: null
-    oldFile: !uuid '5b3ed92ca2e0eadd27fe47c7fcb1918c159e4d25'
-  /ruoyi-admin/src/main/resources/JFlow/DataUser/PrintTools/LodopFuncs.js:
-    newFile: null
-    oldFile: !uuid '559836f2b4ff1298d6caeda01cd9e941588d779e'
-  /ruoyi-admin/src/main/resources/JFlow/DataUser/PrintTools/install_lodop32.exe:
-    newFile: null
-    oldFile: !uuid '3339100185bc1b581baec6e09bf64e29cad9c4c3'
-  /ruoyi-admin/src/main/resources/JFlow/DataUser/PrintTools/install_lodop64.exe:
-    newFile: null
-    oldFile: !uuid '139a861165ecef2bef756381e8157725b650a23f'
-gitCommitId: !uuid '6b07493586d57300efa2052261377108f0f25324'
+    newFile: !uuid 'c67fb461a92129eb59a02cb3f90046cf89dfa99c'
+    oldFile: !uuid '77b3a1e71be8facb949f5f1023911b7be98e222d'
+  /ruoyi-admin/src/main/resources/application-druid.yml:
+    newFile: !uuid 'b48fdec8a0ae67e47997a4ba41b6915e5f16cabb'
+    oldFile: !uuid '99c28dfef62826ce3da6af1965f7a14c03683f49'
+  /ruoyi-admin/src/main/resources/application.yml:
+    newFile: !uuid 'b46b5c9377aa23ec138e979bc52fc57677ab8a71'
+    oldFile: !uuid 'f21ea69f5f00d27515d6b0a327ce8d5d3ec62c70'
+  /ruoyi-admin/src/main/resources/jflow.properties:
+    newFile: !uuid 'b9d2d8528454a4a14f27250ba124523b4afede6b'
+    oldFile: !uuid '572f0c4b7007a66acc45fd0532e16d2b8f108483'
+  /ruoyi-admin/src/main/resources/static:
+    newFile: !uuid 'e1062f2a9d5912a1a710b232a20a72fb0e827a55'
+    oldFile: !uuid 'b5ca92a68278c5fc6575e6e3342ba081dad9f3ff'
+  /ruoyi-admin/src/main/resources/static/ajax:
+    newFile: !uuid '0210167936ebf0525dcb8581e316686d53e6e5a0'
+    oldFile: !uuid '37bf025c385d8d142adad9abf83b417cecd387db'
+  /ruoyi-admin/src/main/resources/static/ajax/libs:
+    newFile: !uuid '4bdc6de87bbb30feaadc4e9bcc8936f5185fdec4'
+    oldFile: !uuid '4bc653ed80d79ab71e3cd6018074a3c8cfb1bfaf'
+  /ruoyi-admin/src/main/resources/static/ajax/libs/bootstrap-fileinput:
+    newFile: !uuid '5a4b7a6622e3f923ea2d06d5ad83406fd73d833d'
+    oldFile: !uuid '50ce4b420f484129a6eaf671e8baf7aaa16ac5ab'
+  /ruoyi-admin/src/main/resources/static/ajax/libs/bootstrap-fileinput/fileinput.css:
+    newFile: !uuid 'b6c0062b0c453c2e76df3b3aaaf97af97029c762'
+    oldFile: !uuid 'db414e55b10830d4e1d772a1982b9a82a8d34d8d'
+  /ruoyi-admin/src/main/resources/static/ajax/libs/bootstrap-fileinput/fileinput.js:
+    newFile: !uuid '75466c06fcc8418411e4248a9c37488675349551'
+    oldFile: !uuid 'f52cf3d791b3cad64a5943bc1e7e8d09b01f024d'
+  /ruoyi-admin/src/main/resources/static/ajax/libs/bootstrap-fileinput/fileinput.min.css:
+    newFile: !uuid '33a8330472e4915733227350a1ddb1466b23a070'
+    oldFile: !uuid '0c66acc96a82d7a6a8c18f2760d5d8edd41a3e2b'
+  /ruoyi-admin/src/main/resources/static/ajax/libs/bootstrap-fileinput/fileinput.min.js:
+    newFile: !uuid 'd6e0ccfe39f633825abd2b2e894bba35bdba4765'
+    oldFile: !uuid 'c24bf264df9db8ab20cf96e4a6834b9fa3214338'
+  /ruoyi-admin/src/main/resources/static/ajax/libs/bootstrap-table:
+    newFile: !uuid '86679a411fefcb03365a719cb27029a1f23341d0'
+    oldFile: !uuid '8e4d6487e9629f4e72d40dc13b63489dcccbbe5c'
+  /ruoyi-admin/src/main/resources/static/ajax/libs/bootstrap-table/bootstrap-table.min.css:
+    newFile: !uuid '7e150cf593655710fe9bbffd7e200516d88421c8'
+    oldFile: !uuid 'e6ff6bf6e72254855664f6f360b2aa2457b056b1'
+  /ruoyi-admin/src/main/resources/static/ajax/libs/bootstrap-table/bootstrap-table.min.js:
+    newFile: !uuid 'f7e0b862af616e82c79e963ec51550b9496560b5'
+    oldFile: !uuid '91fc7a002f545ab0a8f1a1ca7bd92d6d46dc9bb4'
+  /ruoyi-admin/src/main/resources/static/ajax/libs/bootstrap-table/extensions:
+    newFile: !uuid '2f43f22fab10db1d73a052940407d1f6cb5f8892'
+    oldFile: !uuid '6fe7df411b79171b60826d3aa4610ba7a6208ca6'
+  /ruoyi-admin/src/main/resources/static/ajax/libs/bootstrap-table/extensions/auto-refresh:
+    newFile: !uuid '1d7b1d9b498412d5e4a421238bb4d4b97d69ae94'
+    oldFile: !uuid 'f97ac79e12950db094ba879098fe015754112454'
+  /ruoyi-admin/src/main/resources/static/ajax/libs/bootstrap-table/extensions/auto-refresh/bootstrap-table-auto-refresh.js:
+    newFile: !uuid '56ec11b3e69355468ff620e9a8b7537473dd2325'
+    oldFile: !uuid '71a275c87cc34783c7243623cff1581f03148d74'
+  /ruoyi-admin/src/main/resources/static/ajax/libs/bootstrap-table/extensions/columns:
+    newFile: !uuid '494490d3e00b26269ce9c559a8427644e80eb5e5'
+    oldFile: !uuid 'f855594ae0dd52bf65ee2af09af20ab303ddf256'
+  /ruoyi-admin/src/main/resources/static/ajax/libs/bootstrap-table/extensions/columns/bootstrap-table-fixed-columns.js:
+    newFile: !uuid 'e35b89f93c805700517efa54f4c064e86067f49e'
+    oldFile: !uuid 'ab4779499951981b6a6c08c2c49f19f955c83cc3'
+  /ruoyi-admin/src/main/resources/static/ajax/libs/bootstrap-table/extensions/custom-view:
+    newFile: !uuid 'd38af2291e44b599ae792752b747b87f17ded306'
+    oldFile: !uuid '0668461444f9875a64a4d49f690482acbf5d9e09'
+  /ruoyi-admin/src/main/resources/static/ajax/libs/bootstrap-table/extensions/custom-view/bootstrap-table-custom-view.js:
+    newFile: !uuid 'e9c978e8f998955ff7d28636b0c9fec2da909c09'
+    oldFile: !uuid '83e4648cd551b16ef2c08541b647639880cc6ab4'
+  /ruoyi-admin/src/main/resources/static/ajax/libs/bootstrap-table/extensions/export:
+    newFile: !uuid '4c62028f2632672bd1e28e0a05b8569702fbe066'
+    oldFile: !uuid '630f9c7b7f96bf99c4732e8163b0a62facc5c245'
+  /ruoyi-admin/src/main/resources/static/ajax/libs/bootstrap-table/extensions/export/bootstrap-table-export.js:
+    newFile: !uuid 'aeb5a6f1400a150353914125179e74189857567a'
+    oldFile: !uuid '4536e05cae3abe0c0dca80173bb52566182229b7'
+  /ruoyi-admin/src/main/resources/static/ajax/libs/bootstrap-table/extensions/print:
+    newFile: !uuid '0298fae6a227ae096496b54e4208d391d467eb96'
+    oldFile: !uuid 'c8a580c88868691143b9e5b732f36a6024e036a6'
+  /ruoyi-admin/src/main/resources/static/ajax/libs/bootstrap-table/extensions/print/bootstrap-table-print.js:
+    newFile: !uuid '5578662fa6945d706b7204863cdfb05aa385897c'
+    oldFile: !uuid 'e4aa8cb5159b69424fb99ae4f7b89ce21dc0563f'
+  /ruoyi-admin/src/main/resources/static/ajax/libs/bootstrap-table/extensions/reorder-rows:
+    newFile: !uuid 'e2d9e32e7edfe7ac214bcdc04fc3aef38f55e260'
+    oldFile: !uuid 'fdf2d099ac1c2e2a8d4c80f0f897642d16f09764'
+  /ruoyi-admin/src/main/resources/static/ajax/libs/bootstrap-table/extensions/reorder-rows/bootstrap-table-reorder-rows.js:
+    newFile: !uuid '6d3006b890952907b9659aeecd7c4c1f9b8a482c'
+    oldFile: !uuid 'f4abfe1546dc43783c854f1f62df8c85e52ad7c4'
+  /ruoyi-admin/src/main/resources/static/ajax/libs/bootstrap-table/extensions/resizable:
+    newFile: !uuid '9dca9d62099191d1034d252ac981604edc376802'
+    oldFile: !uuid '30fe43b16208f2e473a1c18b8fef110e77364cca'
+  /ruoyi-admin/src/main/resources/static/ajax/libs/bootstrap-table/extensions/resizable/bootstrap-table-resizable.js:
+    newFile: !uuid '7d2ad31bc762dcd5b4c0df7ee92543915cf35f6c'
+    oldFile: !uuid '2f531abba32e5dbe31e3f49746b9404a7936a024'
+  /ruoyi-admin/src/main/resources/static/ajax/libs/bootstrap-table/extensions/tree:
+    newFile: !uuid '9d6fb3d238daf6385a48f15456cad7544495bf94'
+    oldFile: !uuid '5f3f0ddf738ccbddb7e6418a2e12c81111112b26'
+  /ruoyi-admin/src/main/resources/static/ajax/libs/bootstrap-table/extensions/tree/bootstrap-table-tree.js:
+    newFile: !uuid 'c234ad6bdc4472cecdb518c281c0486238f78144'
+    oldFile: !uuid 'bb3002d1c096910aee4ac32b34eb730a62322efc'
+  /ruoyi-admin/src/main/resources/static/ajax/libs/bootstrap-table/extensions/tree/bootstrap-table-tree.min.js:
+    newFile: !uuid '17624b9b2957673fefeb3d2bee33f8ebf985e774'
+    oldFile: !uuid '6055c243a73d16ba96836340318fa42972a8e983'
+  /ruoyi-admin/src/main/resources/static/ajax/libs/layui:
+    newFile: !uuid 'ec5f7dc93e67dbdc25419e67bccd9ccbc8dfcd6f'
+    oldFile: !uuid '2d89b423f1a59689265a52c4c273709dc3d61851'
+  /ruoyi-admin/src/main/resources/static/ajax/libs/layui/css:
+    newFile: !uuid '538bf360f7e0a684a1beb756b6529ccce3396962'
+    oldFile: !uuid '244160f13b58ba6a56fdff6ae2975561ac46550b'
+  /ruoyi-admin/src/main/resources/static/ajax/libs/layui/css/modules:
+    newFile: !uuid 'bc41f9c51695cdf2e6467b1af0755d031f46f599'
+    oldFile: !uuid 'd691634db72ca514a780903393a0002d39fdcde2'
+  /ruoyi-admin/src/main/resources/static/ajax/libs/layui/css/modules/laydate:
+    newFile: !uuid 'bf142696a86aaf71e3bdda9499f13945455f520f'
+    oldFile: !uuid '5269b3a7c3e707919fd7926856dc10132dbadd87'
+  /ruoyi-admin/src/main/resources/static/ajax/libs/layui/css/modules/laydate/default:
+    newFile: !uuid 'f4ecac95e2e9a365a5f20992e98569e2cd41ac72'
+    oldFile: !uuid '8f05a884d3a06c430056dcf8c68a9ecd77357131'
+  /ruoyi-admin/src/main/resources/static/ajax/libs/layui/css/modules/laydate/default/laydate.css:
+    newFile: !uuid '1e90e92d3ee3e19340799ed44ae248b31e2b335f'
+    oldFile: !uuid 'fd9026acc0d137d17c27a8661c95186a929e9728'
+  /ruoyi-admin/src/main/resources/static/ajax/libs/layui/layui.min.js:
+    newFile: !uuid '4b9705416df489f616cf7a56b2c9590416e02459'
+    oldFile: !uuid '6cc941b5f61ef7cddf029988349beebdf344c60d'
+  /ruoyi-admin/src/main/resources/static/ajax/libs/layui/modules:
+    newFile: !uuid '5062943c6cf66ebbe51fcb01ee4f5b0957628be0'
+    oldFile: !uuid '6dae0b3034b19f443e013887a4371aa706248d9b'
+  /ruoyi-admin/src/main/resources/static/ajax/libs/layui/modules/laydate.js:
+    newFile: !uuid '6b8fc088c6016ac2c885830bfa181606128a529a'
+    oldFile: !uuid 'ee6fc7ec693936da1b6fdcafe24c843d4b07e3a8'
+  /ruoyi-admin/src/main/resources/static/css:
+    newFile: !uuid '617d5c3075d517150328ba73110c4ca80e5fcb7d'
+    oldFile: !uuid 'ae242d25dca6e3924e135f4088bf9ed9b475c01d'
+  /ruoyi-admin/src/main/resources/static/css/style.css:
+    newFile: !uuid '64d9f15aa68c9656a3eb7b8183a8aef3be368184'
+    oldFile: !uuid '871b7bd3a50633d17c6f35e2409366adb58d7b7c'
+  /ruoyi-admin/src/main/resources/static/i18n:
+    newFile: !uuid 'ab7cc3b0b1415d292b78798f2a4e344787981006'
+    oldFile: !uuid 'ba0db47652d7f57153a32db67894d402157c8ade'
+  /ruoyi-admin/src/main/resources/static/i18n/messages.properties:
+    newFile: !uuid '02cb2fda61f6ac436c13e61d00b80d4020155fc0'
+    oldFile: !uuid '5e03cdf033ecc4b5f808d6bc70a3441f63be16aa'
+  /ruoyi-admin/src/main/resources/static/js:
+    newFile: !uuid '31303d0987a6f47ca3031fe1e81fd265e4193512'
+    oldFile: !uuid '6fae5660483cadb9f53dfe864fdb064be6569bb2'
+  /ruoyi-admin/src/main/resources/static/js/jquery.i18n.properties.min.js:
+    newFile: !uuid 'b6cf3452adf1e5ff96c1cd11f33153b07851db52'
+    oldFile: !uuid '69ed8bfcf5e054da851ea7d57187e260aa00f57d'
+  /ruoyi-admin/src/main/resources/static/js/jquery.min.js:
+    newFile: !uuid '794ab4eb2a26226f840e8f3de4c8b5aa2dbc0dd7'
+    oldFile: !uuid 'dd5c3cc1614c777a369e5d116c9755b2e248299e'
+  /ruoyi-admin/src/main/resources/static/js/plugins:
+    newFile: !uuid 'f988ba2316dd84cc868f8570eeb312f42b6b0ca2'
+    oldFile: !uuid 'c1412c00596da6fd9f9e4ee43ad179e576b65f45'
+  /ruoyi-admin/src/main/resources/static/js/plugins/metisMenu:
+    newFile: !uuid '5a7045c1eaff3228d302b5c0330eaab4adca5585'
+    oldFile: !uuid '93f74e1d6553026f6b91a650c84c4df581f47e9d'
+  /ruoyi-admin/src/main/resources/static/js/plugins/metisMenu/jquery.metisMenu.js:
+    newFile: !uuid '6436d02cadc0784b857b0e1d8ef687dcc2f5e8bc'
+    oldFile: !uuid 'ce73cb83f1c12dac314b6cdd2f8ad3f26b75e1db'
+  /ruoyi-admin/src/main/resources/static/js/plugins/slimscroll:
+    newFile: !uuid '4b6c46c81fb9e53776d95e33f4f07655435144fa'
+    oldFile: !uuid 'fd83e40ba9010736321af2afee3c6d4b6422edb5'
+  /ruoyi-admin/src/main/resources/static/js/plugins/slimscroll/jquery.slimscroll.min.js:
+    newFile: !uuid '1e684fbd86795661a9a7fcb2569f9230f4e4c40c'
+    oldFile: !uuid '374e7698221694939491189821cdb55d56641ceb'
+  /ruoyi-admin/src/main/resources/static/ruoyi:
+    newFile: !uuid '1e376154e07deccef55b7fe025bc1b6425f0a440'
+    oldFile: !uuid 'be6473325f8d363d6710b48ec95ab5cb3e3755d7'
+  /ruoyi-admin/src/main/resources/static/ruoyi/css:
+    newFile: !uuid 'c58761cb8d18335a57788d2adeb948b0b29b1abc'
+    oldFile: !uuid '80d0e2fbecea18d49b7cf20c6c44d82ba955ef1a'
+  /ruoyi-admin/src/main/resources/static/ruoyi/css/ry-ui.css:
+    newFile: !uuid '15a136dfb37b60e701900f58c2ab6e96ccc56aa0'
+    oldFile: !uuid '1a1a05f53ee20e87e93704fa83a6598764e62ecf'
+  /ruoyi-admin/src/main/resources/static/ruoyi/index.js:
+    newFile: !uuid '5a60670cf19a1bd1ce107c6f52891b47cbafadfd'
+    oldFile: !uuid 'aecd55d5afe9bd5443fa44a1414598bd6bb26491'
+  /ruoyi-admin/src/main/resources/static/ruoyi/js:
+    newFile: !uuid 'd5000886a2f1a413fb02ea62fe4ea12a726dd2a1'
+    oldFile: !uuid '8cf5d1f5e0783d4950e5d59cdf02912e62510fc8'
+  /ruoyi-admin/src/main/resources/static/ruoyi/js/common.js:
+    newFile: !uuid 'c00317e2b8e80db866318fba342cc953ae0dce19'
+    oldFile: !uuid '0680847245bcc0c35e1d15a8844064969cd1e42b'
+  /ruoyi-admin/src/main/resources/static/ruoyi/js/ry-ui.js:
+    newFile: !uuid '2a306cb4ae5c10e48b96f10c23822221e2d51187'
+    oldFile: !uuid '50ce20d6f739af18cfa3e74ef3ca29420cf79068'
+  /ruoyi-admin/src/main/resources/static/ruoyi/login.js:
+    newFile: !uuid '19a6f0df3487d722381666c6a3edc611939de568'
+    oldFile: !uuid '262d7946b5bf2647dac59e104d60cafd507073a1'
+  /ruoyi-admin/src/main/resources/templates:
+    newFile: !uuid '81de42ea5b93cc1038eee66f399a34c1ff2e5278'
+    oldFile: !uuid '3d3370ffea47a2a25913b579b8516fa9567c117c'
+  /ruoyi-admin/src/main/resources/templates/demo:
+    newFile: !uuid '45bc01fbdf2bdc3ba34b9bda77b2dda24c9d0929'
+    oldFile: !uuid '065349e0d22c130eef8fca70ca2236d96bdc3175'
+  /ruoyi-admin/src/main/resources/templates/demo/form:
+    newFile: !uuid 'f215184f6e83e0292e7dbc3d6edd9c2c32772c05'
+    oldFile: !uuid 'a00ead63ed56b3c922c7677122d8993e1c210291'
+  /ruoyi-admin/src/main/resources/templates/demo/form/summernote.html:
+    newFile: !uuid 'fbf3208bdc28d2299edae6710702ed5c06d35a6d'
+    oldFile: !uuid '79d7b0205e88c40f23230059831ede7d541cb6ec'
+  /ruoyi-admin/src/main/resources/templates/demo/form/upload.html:
+    newFile: !uuid '0a7b9d9590afd7c670c4863649b192015534d61a'
+    oldFile: !uuid '92bc710794a649f4e6a71729f3de44402aee2cfd'
+  /ruoyi-admin/src/main/resources/templates/demo/form/wizard.html:
+    newFile: !uuid '696870d2d25f12a22c40479f465baf32129380af'
+    oldFile: !uuid 'b56f28342dc8fa8764a437cd025360b168bcc4bd'
+  /ruoyi-admin/src/main/resources/templates/demo/icon:
+    newFile: !uuid '0ae2e179239c635a66e16065b1ef9782c7e917b7'
+    oldFile: !uuid '9c326c0147d8085cf7de2c070754843a39b86b09'
+  /ruoyi-admin/src/main/resources/templates/demo/icon/fontawesome.html:
+    newFile: !uuid '51c310b4920dcafcc21cb0e57bb95cd33bcb0501'
+    oldFile: !uuid '804d056eeb8dc8413ca191fcd5aea215345e7b94'
+  /ruoyi-admin/src/main/resources/templates/demo/report:
+    newFile: !uuid '5a0b270dfaa37c7669f048d4f809a0c66d9a2859'
+    oldFile: !uuid 'd4eda604e1c069dbc1672f8d773de5106afde2ab'
+  /ruoyi-admin/src/main/resources/templates/demo/report/echarts.html:
+    newFile: !uuid 'bec991211fdf9300a0a7461a7ec983facb213172'
+    oldFile: !uuid '668aa2ce672f26ecd15f2e0eb3d6387a4a9e5845'
+  /ruoyi-admin/src/main/resources/templates/demo/table:
+    newFile: !uuid 'a27abd113b562294b6fb9fa18f65a495efe10778'
+    oldFile: !uuid '0a2d762c9449dd0a5a3f7328340516fb816028b6'
+  /ruoyi-admin/src/main/resources/templates/demo/table/child.html:
+    newFile: !uuid '53578f9724ca79b6cb70c1b9020eac8db56644b7'
+    oldFile: !uuid '8a50491f8a50cd1f78e7d9b825316be8a1a7f42c'
+  /ruoyi-admin/src/main/resources/templates/demo/table/reorderRows.html:
+    newFile: !uuid 'ded9ecec9c6cf15253793bac75f348422c3cd365'
+    oldFile: !uuid 'e788ccbd2b01400c8283b1d3d72ba14deb06a173'
+  /ruoyi-admin/src/main/resources/templates/demo/table/subdata.html:
+    newFile: !uuid '99330d7625f9372b677d14e92bd08b6ff7f4455b'
+    oldFile: !uuid '936d4186937fef78976772bc23cbe1b6f4a0852e'
+  /ruoyi-admin/src/main/resources/templates/include.html:
+    newFile: !uuid '16ac36935f0ddd5be0a4f820bc7d41b998fe8463'
+    oldFile: !uuid '4b5d3432ab5a01fa53ce9935db78b14000e691e5'
+  /ruoyi-admin/src/main/resources/templates/index-topnav.html:
+    newFile: !uuid 'b858c5366c416737835dced913537ed55cd6a668'
+    oldFile: !uuid '4ed15254a0aba1ab63f9478ce8c20338e1b454b5'
+  /ruoyi-admin/src/main/resources/templates/index.html:
+    newFile: !uuid 'e645370ef4614c327b61f5b86257ebf809d63999'
+    oldFile: !uuid 'f8433c61d9b89b27f081b92857c9614ecab5b516'
+  /ruoyi-admin/src/main/resources/templates/lock.html:
+    newFile: !uuid '9706e48595eb73eb7e8261770a2ff418b5b7600a'
+    oldFile: !uuid '84fc3a6c96bb8ba58826cf7c9e8f785fa02c7f5d'
+  /ruoyi-admin/src/main/resources/templates/login.html:
+    newFile: !uuid 'ca6cf6edbd6b9eda85fd01d38630b143eaa7fc2c'
+    oldFile: !uuid '5d6a29fb33687a42d16aae6563e1535e8f1f9286'
+  /ruoyi-admin/src/main/resources/templates/main.html:
+    newFile: !uuid '7b94b71cd394e6b0b691385036527134fb408562'
+    oldFile: !uuid 'c9fea51f61a848800f80589455619ceb2cf4b2e5'
+  /ruoyi-admin/src/main/resources/templates/monitor:
+    newFile: !uuid '3d84af7f65f3c0a0d05bc1d6705362246e7c0da8'
+    oldFile: !uuid '4031c4940f626d46c9b64547be96738f2f083339'
+  /ruoyi-admin/src/main/resources/templates/monitor/cache:
+    newFile: !uuid '56e4d5ffde735e4cd5f6dafa1e6f90cd59ef407a'
+    oldFile: !uuid '40ccca335cc23f8ee52c5a1f22bdf2d54a9eb300'
+  /ruoyi-admin/src/main/resources/templates/monitor/cache/cache.html:
+    newFile: !uuid '94fa24e696d7adf0e9907e68808df70e0d45aee4'
+    oldFile: !uuid 'ae3749b0878f98fb477fbea1fe403d884353fffb'
+  /ruoyi-admin/src/main/resources/templates/monitor/logininfor:
+    newFile: !uuid '5cf7ae5da3060a4263a6720cdc556d653f94e80b'
+    oldFile: !uuid '3055351fa6863937726f68d21d7da083a9372f5d'
+  /ruoyi-admin/src/main/resources/templates/monitor/logininfor/logininfor.html:
+    newFile: !uuid '7b2df062fe8d3034ac21664434e5109d2b0fde46'
+    oldFile: !uuid '5e5b0a4c650f0377d465adf59b0f1213b5a7e910'
+  /ruoyi-admin/src/main/resources/templates/monitor/operlog:
+    newFile: !uuid '145a014cdaf4ebc99aea047851ac47846bd016f0'
+    oldFile: !uuid '06e03c487e1ba99a2a5173fdf7331c0a020f25ff'
+  /ruoyi-admin/src/main/resources/templates/monitor/operlog/detail.html:
+    newFile: !uuid '3ef3dd4d02c5c7db4a81dd97d0d4c519b531c9bd'
+    oldFile: !uuid 'b6411e4ee36755ef8d987b3af50bab5fdc71ac27'
+  /ruoyi-admin/src/main/resources/templates/monitor/operlog/operlog.html:
+    newFile: !uuid '9a0a76f33f5e8c55dcd83c26f0ed78cafcf1161f'
+    oldFile: !uuid 'a8b932a244f2fa6123213d8f1433045744de8c4b'
+  /ruoyi-admin/src/main/resources/templates/monitor/server:
+    newFile: !uuid '4ab4e2b3dd3a3d423e5e8840d65fbf766707a4a9'
+    oldFile: !uuid '0966d0f0ce680e9aa5293f4ae0a716051e328f87'
+  /ruoyi-admin/src/main/resources/templates/monitor/server/server.html:
+    newFile: !uuid '18c3315b1bbb6ea9ed2027edcc5f9b6f696b4bf2'
+    oldFile: !uuid 'dae4c4b049e3815d06615cddc747961585cc2fd9'
+  /ruoyi-admin/src/main/resources/templates/register.html:
+    newFile: !uuid '604c0701de79357ff80f4fd3726d68da83b21133'
+    oldFile: !uuid '6221457c3977a88d94f4c9a9fb8b99d387da29e7'
+  /ruoyi-admin/src/main/resources/templates/skin.html:
+    newFile: !uuid '3b20e4fddedf730a0281163fac4b67c1478c62b5'
+    oldFile: !uuid '482a308a4a49cfdc4cd7e1703912d11860de857c'
+  /ruoyi-admin/src/main/resources/templates/system:
+    newFile: !uuid '384f2aa2dfb194ff524d96986d660df5db09769f'
+    oldFile: !uuid '9bf8bac84ebf67846ed6e65a3bd595b839dbc9da'
+  /ruoyi-admin/src/main/resources/templates/system/config:
+    newFile: !uuid 'cd75ead1e961db8c5077d8d26fe1f02c8e7068a4'
+    oldFile: !uuid '73e3dca5addf14eb17e63a75ac7f4376b367def2'
+  /ruoyi-admin/src/main/resources/templates/system/config/add.html:
+    newFile: !uuid '03fdbc699a0fa0b21fc854623562650818c7ff06'
+    oldFile: !uuid 'd93aacb6afdf8603ec06b4b0ab8ee4b40e61c6e7'
+  /ruoyi-admin/src/main/resources/templates/system/config/edit.html:
+    newFile: !uuid '778a8907ebf61c1ede9c49c22ec9436c2a6e37c0'
+    oldFile: !uuid '471e9e1eea9978f4d6d6a7d85dd85f71f9b632df'
+  /ruoyi-admin/src/main/resources/templates/system/dept:
+    newFile: !uuid '353cf402ca4d20a2be2e74583197b1691ae4d832'
+    oldFile: !uuid 'c5246fe7268045a63701e400e49ce71cdccf7d08'
+  /ruoyi-admin/src/main/resources/templates/system/dept/add.html:
+    newFile: !uuid 'bc3739ee81e684f161c47856041b0454023687bc'
+    oldFile: !uuid 'b4bf7c0424b10f8874f3f901a17f36257dd590e7'
+  /ruoyi-admin/src/main/resources/templates/system/dept/edit.html:
+    newFile: !uuid '46bfcb867d06dc7d5e488eba7731b31eb8ecebd3'
+    oldFile: !uuid 'b74a8952121b05669d38e5d87f990b9ae5ba19c4'
+  /ruoyi-admin/src/main/resources/templates/system/dept/tree.html:
+    newFile: !uuid 'dc50fbfa06cf0396e86930c7c56792f1ee792d21'
+    oldFile: !uuid '977f7f58d1d212f79631549ae837f2971ef3955e'
+  /ruoyi-admin/src/main/resources/templates/system/dict:
+    newFile: !uuid '3090ed4eb3447a891f8d7948e195a03796481f10'
+    oldFile: !uuid 'e6053b85a606193d75aba82b94afa7c10fcd5461'
+  /ruoyi-admin/src/main/resources/templates/system/dict/type:
+    newFile: !uuid 'd6752ef59991060301ae2a42530fb207a721ef11'
+    oldFile: !uuid '79f5273f50aed9dec19ed32f40bd7fc6ba7f5b66'
+  /ruoyi-admin/src/main/resources/templates/system/dict/type/add.html:
+    newFile: !uuid 'fe9fd807122bb9938ddd4fda64c228cd29eef2ea'
+    oldFile: !uuid '2ae428f02e2148c0d9988d732927d0ddc442e070'
+  /ruoyi-admin/src/main/resources/templates/system/dict/type/edit.html:
+    newFile: !uuid '82c33808cf0d5ff7bc38cc4b781667e2eea5dbcc'
+    oldFile: !uuid 'abb35330d98fe705ae403afc6a612a00b6d266ba'
+  /ruoyi-admin/src/main/resources/templates/system/menu:
+    newFile: !uuid 'cd4fc86a73f38a2a65e5055ff5cd94ba9947373a'
+    oldFile: !uuid '00e81098bbbbee02ede66b80e260b36671f1e07b'
+  /ruoyi-admin/src/main/resources/templates/system/menu/add.html:
+    newFile: !uuid '5ba46f73043165796e65cc8b1180b683de640766'
+    oldFile: !uuid '90255c5c05cab8bdefd6eccb7b80ab6523bc783d'
+  /ruoyi-admin/src/main/resources/templates/system/menu/edit.html:
+    newFile: !uuid 'bf918b92a37fe2ed75026eae9b4df9ea2231ca26'
+    oldFile: !uuid '70530b4f1f21084c7ae58912b74ffb197c15c332'
+  /ruoyi-admin/src/main/resources/templates/system/post:
+    newFile: !uuid '68a9b0ef5eeefa87ae01c8239a2eb9c92ad1537d'
+    oldFile: !uuid '7675406c8f556f5bfc3318e28f428b22bcae70bd'
+  /ruoyi-admin/src/main/resources/templates/system/post/add.html:
+    newFile: !uuid 'ac2d554f88cacdc0561f4bb1e21a49d616fe99ae'
+    oldFile: !uuid 'd76f4a1b86ae560ecc44ab9390bec8ab3ed26391'
+  /ruoyi-admin/src/main/resources/templates/system/post/edit.html:
+    newFile: !uuid 'd3e84be287d22a3eb3b645e9d0442c8d07f0159e'
+    oldFile: !uuid '50c5ef0d41984193deb937a527e354e1a6e25633'
+  /ruoyi-admin/src/main/resources/templates/system/role:
+    newFile: !uuid '27a9c0d4c63a7758d519d29ad2ad0040ca69cc1d'
+    oldFile: !uuid 'bf72dcffbb84daa888d2e1d115e4154f044cc3f1'
+  /ruoyi-admin/src/main/resources/templates/system/role/add.html:
+    newFile: !uuid '216c13c4e37f2b34ec51032b44ceead4a62f237a'
+    oldFile: !uuid '82d3f439b645b5567e5d674acf48b82b32c224f2'
+  /ruoyi-admin/src/main/resources/templates/system/role/dataScope.html:
+    newFile: !uuid '8b253e80ea36f4b526f2bb21c247520cdb0be930'
+    oldFile: !uuid 'd3b5513a922263025e6ea922820e3df8e236894e'
+  /ruoyi-admin/src/main/resources/templates/system/role/edit.html:
+    newFile: !uuid 'd85f8ebbb6a81e4bb25aff1e134d64aaec832639'
+    oldFile: !uuid '354380d16b768b98853ddbd4b5c3eb789f97693d'
+  /ruoyi-admin/src/main/resources/templates/system/user:
+    newFile: !uuid '7a70d3e0810298f29c67b75d4e60b0e2dceb30b5'
+    oldFile: !uuid 'bee2e7995100027934820184837f131e6b75f6d9'
+  /ruoyi-admin/src/main/resources/templates/system/user/add.html:
+    newFile: !uuid '51affa894f0299d4b01fae8b0240abee7d5ce9ab'
+    oldFile: !uuid '4b70ff0fe9183e0debd26547d00054a2c01bab52'
+  /ruoyi-admin/src/main/resources/templates/system/user/authRole.html:
+    newFile: !uuid 'feaee5094f1d17b0db7b86ab4fc51c44466c9a21'
+    oldFile: !uuid '0e31bb61dfd0492163741f4a9107a16f7176fe44'
+  /ruoyi-admin/src/main/resources/templates/system/user/edit.html:
+    newFile: !uuid '74cc8d4f0a6d133b2d0c536c8e8c5081890bb74e'
+    oldFile: !uuid 'bb23e69dbbdfc49e1c1059ef9c1fb267e56f7016'
+  /ruoyi-admin/src/main/resources/templates/system/user/profile:
+    newFile: !uuid 'ff80d82bb33a046d02080b3abe9f857ef1e7813b'
+    oldFile: !uuid 'd72ac21ecb525b5a3d3bc34ac8868aa0490a4bab'
+  /ruoyi-admin/src/main/resources/templates/system/user/profile/profile.html:
+    newFile: !uuid '46e136e9113162947d16b4da6cad2305fde2859e'
+    oldFile: !uuid '6b8906bf8fd639303e800a72587ac5d609f598cf'
+  /ruoyi-admin/src/main/resources/templates/system/user/user.html:
+    newFile: !uuid 'd91db5de91a66f281b8cd4fb1b805c8214c61180'
+    oldFile: !uuid '94930329a3222513eb43cc06227ae23dc8f3009f'
+  /ruoyi-common:
+    newFile: !uuid '3271976e63a4df82680e2a023e5b2fef3b9bdd02'
+    oldFile: !uuid 'da814fca152d5dc30d6d077202bdeb56fc250a93'
+  /ruoyi-common/pom.xml:
+    newFile: !uuid 'e7f87f61a4a28391b86c2f016f773e18b5b5ef24'
+    oldFile: !uuid '7aaac64ca31c84d3ecb85b7e2cc365feec15aaec'
+  /ruoyi-common/src:
+    newFile: !uuid 'bf5e2ec1758f8134eb0faaf0a1e67d1bf0e7f481'
+    oldFile: !uuid 'f9e3085064ce43d8ef2afac616cb366ac602f207'
+  /ruoyi-common/src/main:
+    newFile: !uuid '05c01bcb3ba021cb66a28ce1ff7c92fae0dca19c'
+    oldFile: !uuid '53bf7f99902c91f4af696e2963345a9883a4874a'
+  /ruoyi-common/src/main/java:
+    newFile: !uuid '5a99521c85e0148e855e764a97591b121b2fc800'
+    oldFile: !uuid 'a4bc1de7ede7f43e4a44672a426f98906d82fae5'
+  /ruoyi-common/src/main/java/com:
+    newFile: !uuid '9bcae6d1866e630fe42c4e109e7d7373da04a29f'
+    oldFile: !uuid 'c1f04e1a8e955e96ae3d26bd163066b1fce0436c'
+  /ruoyi-common/src/main/java/com/ruoyi:
+    newFile: !uuid 'b05a51fa56b845c26263dffc2371dc0a1059f6e8'
+    oldFile: !uuid '1774d6f795acadc695cef9fc4590c9f94a27c172'
+  /ruoyi-common/src/main/java/com/ruoyi/common:
+    newFile: !uuid '2b46dadb08a1dc07c0c7bb37fce71e7579518d82'
+    oldFile: !uuid '3bf068da3b6e1cc1f1e07a3f2f4f4b32baa7c3ab'
+  /ruoyi-common/src/main/java/com/ruoyi/common/annotation:
+    newFile: !uuid '495a806e485484a9635d9f25b9a7f4576a315dd1'
+    oldFile: !uuid '0522dd92dd5421f6450bceb5cddc28b5ec4cef02'
+  /ruoyi-common/src/main/java/com/ruoyi/common/annotation/DataScope.java:
+    newFile: !uuid 'd3115328e6602c4cb3bd2a596890d73b708c16fe'
+    oldFile: !uuid 'fe5a01f55f185a050dc0f262e4d0ff9ebc2a9145'
+  /ruoyi-common/src/main/java/com/ruoyi/common/annotation/Excel.java:
+    newFile: !uuid 'c6c8bc5943961a2acead823ab86e32c04c5cd173'
+    oldFile: !uuid '9fb64da1afb917d7f76d5c6bd018d38bc1913ddf'
+  /ruoyi-common/src/main/java/com/ruoyi/common/annotation/Log.java:
+    newFile: !uuid '18fd2313d56226ef6775168f48e098754c07232f'
+    oldFile: !uuid '3e6a0821b348c8a241e60a5439593fb431d12fea'
+  /ruoyi-common/src/main/java/com/ruoyi/common/config:
+    newFile: !uuid 'be80475acc1267de84dec816691d54e77377a9c2'
+    oldFile: !uuid '54a67e006f3671866a53f77d9d060f5d772bc968'
+  /ruoyi-common/src/main/java/com/ruoyi/common/config/thread:
+    newFile: !uuid '3df10178a2b47e98e28919266ca277b3f5ee2ce7'
+    oldFile: !uuid 'c2229758ad3234ebff2a7399e94158ed0cab6162'
+  /ruoyi-common/src/main/java/com/ruoyi/common/config/thread/ThreadPoolConfig.java:
+    newFile: !uuid '8a4c7ce2aac437d925bf7b4e7e1ef109edac7bae'
+    oldFile: !uuid '1ff20755275929e9bdf2d8c586d5cc738b05ff6b'
+  /ruoyi-common/src/main/java/com/ruoyi/common/constant:
+    newFile: !uuid '3495a3f20dde5f57b62900eb732385a525eab11d'
+    oldFile: !uuid 'da046c826a3afcbec95c87901fe744d21de465c9'
+  /ruoyi-common/src/main/java/com/ruoyi/common/constant/Constants.java:
+    newFile: !uuid '95091679602390fb548a4431062f6c8b71a9e42f'
+    oldFile: !uuid '0103d8e4f4027ce4346877dbdffd4567a308fe15'
+  /ruoyi-common/src/main/java/com/ruoyi/common/constant/GenConstants.java:
+    newFile: !uuid 'd5fa65e14860d46b2ad0b57ccd0058d7e1e46d00'
+    oldFile: !uuid '3d9632747f1021f1b52394add9d9c558a63daa14'
+  /ruoyi-common/src/main/java/com/ruoyi/common/constant/UserConstants.java:
+    newFile: !uuid '90779ca2ef9ba098548409eae4747dd75bb83f51'
+    oldFile: !uuid '336652481079968aa4147c0740ff7faef1951d23'
+  /ruoyi-common/src/main/java/com/ruoyi/common/core:
+    newFile: !uuid '1bf2009d719a34c7e9e84148f41ab5f56c5a98cc'
+    oldFile: !uuid '275bb4ceb9218d4ab01cb0365309f12e0ded094d'
+  /ruoyi-common/src/main/java/com/ruoyi/common/core/controller:
+    newFile: !uuid '23788acb7b405ad7c8ecdb20a79637055b8754b9'
+    oldFile: !uuid '2f9735a958c4faeb29d3521c6575e6a7ab243df8'
+  /ruoyi-common/src/main/java/com/ruoyi/common/core/controller/BaseController.java:
+    newFile: !uuid 'c2985040a4a6610698bcb3ee76fb51f5b27e0b41'
+    oldFile: !uuid 'aa08bd2e915c8e436613efd8e2eee661811593a3'
+  /ruoyi-common/src/main/java/com/ruoyi/common/core/domain:
+    newFile: !uuid '959e975b662396fac0d0f03cd956c8ee6ff51740'
+    oldFile: !uuid '4b3ad37a279324201bae07f408498cc55e9bc225'
+  /ruoyi-common/src/main/java/com/ruoyi/common/core/domain/AjaxResult.java:
+    newFile: !uuid 'fc9eaf2eae83e89b48a1b1d03d86b2cc92e1d886'
+    oldFile: !uuid 'ebd301ea524d8795ea218df37db1050222804733'
+  /ruoyi-common/src/main/java/com/ruoyi/common/core/domain/BaseEntity.java:
+    newFile: !uuid '67269ff6b3d05f4bd9a0bd8dafc1f81d8838bbda'
+    oldFile: !uuid '0fc68beb5b04c4aa1f7dff778a0d3ffb9e90acd3'
+  /ruoyi-common/src/main/java/com/ruoyi/common/core/domain/entity:
+    newFile: !uuid '5c51d24ddc9c20c64c03011fe9f549463c5315aa'
+    oldFile: !uuid 'b7d45f058f280ed08a5acf4e6dcf3880cefdfcfb'
+  /ruoyi-common/src/main/java/com/ruoyi/common/core/domain/entity/SysDept.java:
+    newFile: !uuid 'a3a25d09da987fc8d1ea5e1b4d50a105f85ebc6b'
+    oldFile: !uuid '89f64e4a6aa1d94e463883b5d703ef26a57551a0'
+  /ruoyi-common/src/main/java/com/ruoyi/common/core/domain/entity/SysDictData.java:
+    newFile: !uuid '404c14bb10bdc87c6a6903b41697158111ff2553'
+    oldFile: !uuid 'c1d357400c87cbdb8029a0f3ff195a8a7b6c0bfd'
+  /ruoyi-common/src/main/java/com/ruoyi/common/core/domain/entity/SysDictType.java:
+    newFile: !uuid '1ce61a824326f85de71f64602b8a4bd40416ee1f'
+    oldFile: !uuid 'ad7c5320a8aff1d6f2b7219857a1ad5af8df2ad7'
+  /ruoyi-common/src/main/java/com/ruoyi/common/core/domain/entity/SysRole.java:
+    newFile: !uuid '03aa3b0ac08040397b6d0f65b271ef14cdeb5c39'
+    oldFile: !uuid 'af2f46aad14282708a6f3cd3984571e7d913a40c'
+  /ruoyi-common/src/main/java/com/ruoyi/common/core/domain/entity/SysUser.java:
+    newFile: !uuid 'fadd3ab59b9d33f60ecdc2637702557d014394a2'
+    oldFile: !uuid '4daf3261cdda5ba6fd5e9f2e169a3e2b1cf7816a'
+  /ruoyi-common/src/main/java/com/ruoyi/common/core/page:
+    newFile: !uuid '6f14b6d3a4e6f67b3efbcb870c0696355e67a596'
+    oldFile: !uuid 'a5d48cc81aa0f0732f918f9f52fce7fee7cabd74'
+  /ruoyi-common/src/main/java/com/ruoyi/common/core/page/PageDomain.java:
+    newFile: !uuid '975c465b39938bb71ae5ef6d053e4c68f154d787'
+    oldFile: !uuid '23f1f8bd51d500464b0352a5d47292d5f717bbdf'
+  /ruoyi-common/src/main/java/com/ruoyi/common/core/page/TableSupport.java:
+    newFile: !uuid '62ac4f9684fdfd2bd67d0fd73512004ff6f7065d'
+    oldFile: !uuid '0efd82b3207d368484cab0518ee822ba36bda3c3'
+  /ruoyi-common/src/main/java/com/ruoyi/common/core/text:
+    newFile: !uuid '7d17e4dc5131d48628c6b4056dbc1320ceea3676'
+    oldFile: !uuid '79cce7c969f49de25024c11ead490e80859583b5'
+  /ruoyi-common/src/main/java/com/ruoyi/common/core/text/Convert.java:
+    newFile: !uuid '2d01965b7442847a0a3e74e6a8525ecc0c06fb74'
+    oldFile: !uuid '5f623c977245aada9eb047f6ca788fd35710ab74'
+  /ruoyi-common/src/main/java/com/ruoyi/common/exception:
+    newFile: !uuid '9214a7553c3c5b2f9105860111fe32903a90c4f8'
+    oldFile: !uuid '88d6d3f7a43938d458e1acd94801bef3f7feb72d'
+  /ruoyi-common/src/main/java/com/ruoyi/common/exception/GlobalException.java:
+    newFile: !uuid '9f0dec4aee176956fd795f628de580fe662a6c63'
+    oldFile: !uuid '318b9aecc0736eee8131ed7e7b06dff9bc1b8373'
+  /ruoyi-common/src/main/java/com/ruoyi/common/exception/ServiceException.java:
+    newFile: !uuid 'e04facca18ec6d8603e2ebf32bd8b8b027ce0924'
+    oldFile: !uuid 'bd259221239b33a5a272ce498b79517184d62782'
+  /ruoyi-common/src/main/java/com/ruoyi/common/exception/file:
+    newFile: !uuid '4ffd0d3c286a27d848efdd0bd96c839b04b39a01'
+    oldFile: !uuid '3219054d2086692cadc4f96c6cf2fb7f0b7315c8'
+  /ruoyi-common/src/main/java/com/ruoyi/common/exception/file/InvalidExtensionException.java:
+    newFile: !uuid 'f24d744acb811129fdc5dfcdfbc4e815b4c400ce'
+    oldFile: !uuid '8954bbb109371fface4e161f8f10bf570aac2d20'
+  /ruoyi-common/src/main/java/com/ruoyi/common/utils:
+    newFile: !uuid '2927d3ab0dec2033550acff0d3d130ca17e8a31d'
+    oldFile: !uuid '336d18c3b060920f9c2110f90fd84f9c777eb2eb'
+  /ruoyi-common/src/main/java/com/ruoyi/common/utils/AddressUtils.java:
+    newFile: !uuid 'a259975ba1b1219b336b87ae13abfa103b9e911c'
+    oldFile: !uuid '913ebb17689c5822f24cf73629303c1d4aa37844'
+  /ruoyi-common/src/main/java/com/ruoyi/common/utils/DateUtils.java:
+    newFile: !uuid '04c87d8a93067680d38e070e41d9e4dba841129d'
+    oldFile: !uuid '4b45f35bda5bdd24bc398dd0ad2e4d6d13de0788'
+  /ruoyi-common/src/main/java/com/ruoyi/common/utils/DictUtils.java:
+    newFile: !uuid '5d5dedf1e3e04bdd7886f7a111a1ce7968b05764'
+    oldFile: !uuid '4ba08dc15046f55a3663762719801c6fa85044ef'
+  /ruoyi-common/src/main/java/com/ruoyi/common/utils/ExceptionUtil.java:
+    newFile: !uuid '50b10fe890a0c1c800db8caa6c5d9c071c31b532'
+    oldFile: !uuid 'f35aa0468d4bf0e488a66af8cc3df37a0b41f0c5'
+  /ruoyi-common/src/main/java/com/ruoyi/common/utils/IpUtils.java:
+    newFile: !uuid '1a3f210cdd68afaea141d811e8d10babd2c69cb3'
+    oldFile: !uuid 'd699215a2e46e440eafda296f6b83373118931e4'
+  /ruoyi-common/src/main/java/com/ruoyi/common/utils/PageUtils.java:
+    newFile: !uuid '70e9b08f481f8bc21a209c9002772218f658d5ef'
+    oldFile: !uuid '62a76327778555d1678f8a8cbcc2c69f6ffdcbca'
+  /ruoyi-common/src/main/java/com/ruoyi/common/utils/ServletUtils.java:
+    newFile: !uuid '6214f5643b59449e9cf56f711d9271cc87594bed'
+    oldFile: !uuid 'a5a190cdda2c25dcfe3ec73a7c4cbedacb4a7ffb'
+  /ruoyi-common/src/main/java/com/ruoyi/common/utils/ShiroUtils.java:
+    newFile: !uuid '1c7ab4ddb4110e11fe682a8a61d3404d788c3d53'
+    oldFile: !uuid 'f0c89432208e5e3d0186a03fc2348b65595b02bd'
+  /ruoyi-common/src/main/java/com/ruoyi/common/utils/StringUtils.java:
+    newFile: !uuid 'a155e1aa6a74226f0c734e09a9e3afdf02f717c9'
+    oldFile: !uuid '9465b752a41859294957d4360088b00ac55f14e4'
+  /ruoyi-common/src/main/java/com/ruoyi/common/utils/file:
+    newFile: !uuid 'f6adbd55985ae531ad0dcac907bf784b37d1c80b'
+    oldFile: !uuid '37c5bc8a1f00ef4056cbe16f5d79c2623c980201'
+  /ruoyi-common/src/main/java/com/ruoyi/common/utils/file/FileUploadUtils.java:
+    newFile: !uuid '51fa59c84e8139afcc53b327ed60ba91f4401545'
+    oldFile: !uuid '41111ebfb7102ed72bf5010f00c5661260f5f2a9'
+  /ruoyi-common/src/main/java/com/ruoyi/common/utils/file/FileUtils.java:
+    newFile: !uuid '7d5aa6f893d524b9135963413bea210d342c86db'
+    oldFile: !uuid '04ae9b1db4ab301d360ad3bae84d6425516cd35d'
+  /ruoyi-common/src/main/java/com/ruoyi/common/utils/file/ImageUtils.java:
+    newFile: !uuid '9687bf3b780524f4ea1a85d3ee817d143ca1d33f'
+    oldFile: !uuid '3dfc9bbce9f05ee452ca0bc1db26d7ef42c3fe03'
+  /ruoyi-common/src/main/java/com/ruoyi/common/utils/http:
+    newFile: !uuid '0e9c50cdf9d8dc73420e49ad5cedc1c6ea5900b1'
+    oldFile: !uuid '4236ce5647510aa8a1b8360fdd9316c25aa35663'
+  /ruoyi-common/src/main/java/com/ruoyi/common/utils/http/HttpUtils.java:
+    newFile: !uuid '1fdb68c678e11789711fe12b2c6c28750755864b'
+    oldFile: !uuid '9cc166c3aea003605a8d74df79848331cdc0f1dc'
+  /ruoyi-common/src/main/java/com/ruoyi/common/utils/poi:
+    newFile: !uuid '8cc83592044c5eb082338b3c7385d2f031723ab3'
+    oldFile: !uuid '1ad589cd0406b83eaa2a31523ac069c4f833f317'
+  /ruoyi-common/src/main/java/com/ruoyi/common/utils/poi/ExcelUtil.java:
+    newFile: !uuid '755292b18242873edb84995cebfd17e3437a1179'
+    oldFile: !uuid 'a7d6a65dc50fec01fc040a31704f084a0e2853b8'
+  /ruoyi-common/src/main/java/com/ruoyi/common/utils/security:
+    newFile: !uuid '6753ad8f0b119061cbc647703957cee6973af87a'
+    oldFile: !uuid 'f1e1db9c35bb0b6ccaa011efed139683d567ed77'
+  /ruoyi-common/src/main/java/com/ruoyi/common/utils/security/Md5Utils.java:
+    newFile: !uuid '502eb0fd9e366386b7e7abc43c72cf793e6eecc9'
+    oldFile: !uuid '40e80304a945788e912747e83cbe565465961865'
+  /ruoyi-common/src/main/java/com/ruoyi/common/utils/spring:
+    newFile: !uuid '5c15630b073a2ab8293763c501884a31a73fdff6'
+    oldFile: !uuid '07065450b861961cf0530299a4dec32d94ecfbe2'
+  /ruoyi-common/src/main/java/com/ruoyi/common/utils/spring/SpringUtils.java:
+    newFile: !uuid 'c5699ad4994e0337a89fdd5eedc3b4222e869c36'
+    oldFile: !uuid '99293ee41acdad3527b9b6825227ea9152110c69'
+  /ruoyi-common/src/main/java/com/ruoyi/common/utils/sql:
+    newFile: !uuid 'a853f5a754d2e6ae13a29784bfc5a764ca3498b0'
+    oldFile: !uuid '9d90caa15145882d5496dc80480b92496ccb27ca'
+  /ruoyi-common/src/main/java/com/ruoyi/common/utils/sql/SqlUtil.java:
+    newFile: !uuid '51e1f9285680691f171a1a3cfb7b7705a5a32d6c'
+    oldFile: !uuid '1591c46d319b3d91111eca0dc3cd997049fb9488'
+  /ruoyi-common/src/main/java/com/ruoyi/common/xss:
+    newFile: !uuid '96ddfcaeda3e75154f9e760768c90618629d002d'
+    oldFile: !uuid '2d8d59d226f126378b344aeb2ae106e650878de5'
+  /ruoyi-common/src/main/java/com/ruoyi/common/xss/XssValidator.java:
+    newFile: !uuid '34d07004e6c9893c6512ee3888d6ee97561d2b6d'
+    oldFile: !uuid '43163721dd74e4f3ce2d3b8e436c0de30e204173'
+  /ruoyi-framework:
+    newFile: !uuid '27b18f4c8a59dbbe1e1a4b8a0de2c39346744bfc'
+    oldFile: !uuid '4486ef68176174b5ce37d992fbded38c3326a531'
+  /ruoyi-framework/pom.xml:
+    newFile: !uuid '2c23f611f99f9ae7914d3a6de23440baf461e71f'
+    oldFile: !uuid 'd80196ff5171e802a4b83b7e1a8944df93343893'
+  /ruoyi-framework/src:
+    newFile: !uuid '0b26fcf3780a693601f103ec40a450bf9327b924'
+    oldFile: !uuid 'bc2af7d985de05706157e45f8cec30d05d84e294'
+  /ruoyi-framework/src/main:
+    newFile: !uuid 'fc6a6d5f1e9a807ac3e9d4f19a1887b0ba228d8d'
+    oldFile: !uuid 'b91aca68b473425c99035c5834b56f927f6073fd'
+  /ruoyi-framework/src/main/java:
+    newFile: !uuid 'd24361e4b5e4ace16eb2fd7faa4e81943cb89dbf'
+    oldFile: !uuid '538e3dcf01551e28c5dea58a72c1c6b681dcc57b'
+  /ruoyi-framework/src/main/java/com:
+    newFile: !uuid '65737a6a2e9fb34c773d6fa1b07a954f88dfa407'
+    oldFile: !uuid '787ef7d1eeb4408576931106a1b57cbe7e0574f3'
+  /ruoyi-framework/src/main/java/com/ruoyi:
+    newFile: !uuid '62529584c6cd0c823e7edaaf681ef58819b57d76'
+    oldFile: !uuid 'dcbfdc6728e7d84f1d0c328d901011c490cbf6f9'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework:
+    newFile: !uuid '6a49c8b31dc8a2c336f9158c39f8d87737bfd659'
+    oldFile: !uuid '4e7d2e5b5a30d993c60e4c0be9f3401f5e3979b6'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/aspectj:
+    newFile: !uuid '41fb4705d804eb1961fddc69211aa68166f9a87e'
+    oldFile: !uuid '228311a36a69272bace12a7b5b9d4de7a325d114'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/aspectj/DataScopeAspect.java:
+    newFile: !uuid '9fbc549a963f072b67f2fff794a6c2f29bb38207'
+    oldFile: !uuid 'ba9304f7b858ca90e53216d8fd2a34ae18f7c05f'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/aspectj/LogAspect.java:
+    newFile: !uuid 'd40b0f8ed876f6db5c90b92ef074650cf0009314'
+    oldFile: !uuid 'dce4b29a83f5e97b95d4d94560877c10b077c200'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/config:
+    newFile: !uuid '6cc7ec73fe9ab9508bebf3a88dd246e9e30a3717'
+    oldFile: !uuid '21112760b5d21b5de51454a63d15d5c8f10723dd'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/config/ShiroConfig.java:
+    newFile: !uuid 'e14a3b47733f6ef2ebeedee1f24eac99f45e0e6b'
+    oldFile: !uuid 'dac3b872e5c6d0fd9f13c79f8268e7e37e0409b6'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/config/properties:
+    newFile: !uuid '8b705d1f543c2e7957db36385d1635a7a95b5f29'
+    oldFile: !uuid 'f48cd80bac37b75342fd78dc25a0b4718836b9b4'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/config/properties/DruidProperties.java:
+    newFile: !uuid 'c8a5c8a7041311b6f95c9dd9a6818b7e81a1c12c'
+    oldFile: !uuid '84f7e0090bb65861abd685eb77c3fb7159b10ed3'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro:
+    newFile: !uuid '5e9f0d9e7551ae0f94eda7bc857ec819939c62e4'
+    oldFile: !uuid 'a5fa965771cbc5632dd068712c34137cb926c916'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/service:
+    newFile: !uuid '81d71c3a6ad46fdb12c36a519714206c6ed789b3'
+    oldFile: !uuid '41e72a761f12a2fc06fb970bca5dc181ff8fe290'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/service/SysLoginService.java:
+    newFile: !uuid 'ffcf9d71a463830e9fb311dfcc380f51a1da3240'
+    oldFile: !uuid 'd1afc3d400d24ba28bc640757170dfb9238edb5c'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/service/SysRegisterService.java:
+    newFile: !uuid '92c3a712d0fc33f75f9af36d75c9569ad154ea6e'
+    oldFile: !uuid '350338aa405cd1a96a0416843fcc3db63b25fffc'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/session:
+    newFile: !uuid '33cb604b029485f11a279265318f31d69299d762'
+    oldFile: !uuid 'c8c3c47564a2abca17249037acf24ef7ad92d03f'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/session/OnlineSessionFactory.java:
+    newFile: !uuid 'f1e5a3ee7a3622810475a27b565678927921af67'
+    oldFile: !uuid 'bb6c0aaf2f7e8a58bf535aa2dfb889db6298eb5d'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/web:
+    newFile: !uuid '67cdc61301a86576aa9851ba27f023d45ff54688'
+    oldFile: !uuid '66cf82aa498f78cdff80c184c59b1d7576447cf4'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/web/domain:
+    newFile: !uuid '20fb1ff18baf994ebd32a176bee0b0292da425e8'
+    oldFile: !uuid 'f15ad6237c63446680dae7811ead1df65a15b5b0'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/web/domain/server:
+    newFile: !uuid '30692ec5010e2a613813a3f9b93ce6e289c396a5'
+    oldFile: !uuid 'e96ca038bd9c3e07b498d7ca43ee599f5d7eb659'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/web/domain/server/Jvm.java:
+    newFile: !uuid '8e142ac514bf27c0d6bcd84192b2c970e6b7b0a3'
+    oldFile: !uuid 'f29d2cbe6a0de484b387dcbfaf240e43655b6afa'
+  /ruoyi-generator:
+    newFile: !uuid '176e20e9faa4a9615e52b82bcc34aa3fe0573aee'
+    oldFile: !uuid '43e4a6447ad0b2812325cf49ffd7eaca1ded5e8c'
+  /ruoyi-generator/pom.xml:
+    newFile: !uuid '5e319c42d6585c751c4861c821919988164f79d7'
+    oldFile: !uuid '76d3e2077fe2b0ac5426ec8d5330e15237e97071'
+  /ruoyi-generator/src:
+    newFile: !uuid '51281f8a93259cd4ddd91b5731d73d7d9b2b8539'
+    oldFile: !uuid 'eb6f0e9dc1c6f4537df9abeca1b6264e1df10e61'
+  /ruoyi-generator/src/main:
+    newFile: !uuid '148255ff6fd196cd14a65cb6c5c59bf9b21cf51c'
+    oldFile: !uuid 'a9e13b0f36b3b6f85baa752bb4f8314597a724b2'
+  /ruoyi-generator/src/main/java:
+    newFile: !uuid '4450cb1a4ce0c667a9d2093ff91f5ffb775c8a17'
+    oldFile: !uuid '3e2cadfcca42e84287f6c013bdc99c783416637b'
+  /ruoyi-generator/src/main/java/com:
+    newFile: !uuid '66ac10ca68e2805731f382934ec28d30b7cfea72'
+    oldFile: !uuid '5b23b40a3a75ce2e7f4b22bd1fac9c5c4026634d'
+  /ruoyi-generator/src/main/java/com/ruoyi:
+    newFile: !uuid 'bc50b061eff4d94a8ea17d61a213d20d74a628e2'
+    oldFile: !uuid 'bd486cb3c53376517d0e474da363d3fe2daf7e84'
+  /ruoyi-generator/src/main/java/com/ruoyi/generator:
+    newFile: !uuid 'fa34cbdf63687b43e3dc65f88edc4a03fd3f0e90'
+    oldFile: !uuid 'ba5a01f69620ffa18321ae95577bfdc63b1c630f'
+  /ruoyi-generator/src/main/java/com/ruoyi/generator/controller:
+    newFile: !uuid 'bb59ce98009653bec84f90a870d1823818032fbc'
+    oldFile: !uuid 'df0fb4c1e3161e2cbf093f88f6123b7dee389622'
+  /ruoyi-generator/src/main/java/com/ruoyi/generator/controller/GenController.java:
+    newFile: !uuid '49b02bae1d8f30963df53c731ce5cdb5ba2896b7'
+    oldFile: !uuid 'd482c2255dfb9a953854d4bae4e70582efac15cd'
+  /ruoyi-generator/src/main/java/com/ruoyi/generator/domain:
+    newFile: !uuid '9da49c6c06c105b997c78ba1a3edea85a8485bce'
+    oldFile: !uuid 'b72d6b7c37d7b7fe747aa8e18c23c02944d551c0'
+  /ruoyi-generator/src/main/java/com/ruoyi/generator/domain/GenTableColumn.java:
+    newFile: !uuid '4b1268c753e9ca7a53630c987444c274548a3cda'
+    oldFile: !uuid '0fe7baaaf80d79ee430b0b542c5fbc906fb66599'
+  /ruoyi-generator/src/main/java/com/ruoyi/generator/service:
+    newFile: !uuid '04eee9a1b028cdc75ec7f5d19249db0fcc672b17'
+    oldFile: !uuid '5f7e368930dcf3252b4d40d3a6a9f37fc7eead6f'
+  /ruoyi-generator/src/main/java/com/ruoyi/generator/service/impl:
+    newFile: !uuid '592f5cbfaea4ac88ed4a5a259216b3cef09f762b'
+    oldFile: !uuid '87469b90d045274050858d2e01263c0ad485b7d4'
+  /ruoyi-generator/src/main/java/com/ruoyi/generator/service/impl/GenTableServiceImpl.java:
+    newFile: !uuid '1f25c534fb8a495887eaef3a364e40ecb302d73a'
+    oldFile: !uuid '5d0c095a8a3c0ef7a549603d1b4f18983083cc0b'
+  /ruoyi-generator/src/main/java/com/ruoyi/generator/util:
+    newFile: !uuid '41f779c80045b48b85e58165dce4df87f1285f56'
+    oldFile: !uuid '4f750b1c55e641df229d31c422cf3a1f9b042de1'
+  /ruoyi-generator/src/main/java/com/ruoyi/generator/util/GenUtils.java:
+    newFile: !uuid '727dd2259d1c5a6647795b9807948fcd11e09440'
+    oldFile: !uuid '10774ec8a5953622e583e5fce0dbc9591751938f'
+  /ruoyi-generator/src/main/java/com/ruoyi/generator/util/VelocityUtils.java:
+    newFile: !uuid '2698e0b9f4d06b6e3cab54105b168f43c48f700f'
+    oldFile: !uuid '55a31f2754e35a3044647c8d43d52c3c8923e532'
+  /ruoyi-quartz:
+    newFile: !uuid '28bf38af227680fa2c20bc2a8bc5c6e455341bfa'
+    oldFile: !uuid '2a90d49ad4a7460366fa3fe86666156150073136'
+  /ruoyi-quartz/pom.xml:
+    newFile: !uuid '3c8aff138e6d7408c38c918737e71802f316b294'
+    oldFile: !uuid 'f95d4be814591da184d61067c19669db9eb4ace7'
+  /ruoyi-quartz/src:
+    newFile: !uuid '4087d0e987dbe0e75d96cfd10337575e67e0d69c'
+    oldFile: !uuid '9e3de00dd08efe1d84107a0f776a338cb3db536b'
+  /ruoyi-quartz/src/main:
+    newFile: !uuid 'cdc110808ff94d773148b4e8e6363f71f9e64657'
+    oldFile: !uuid '9272490d387d9480901a332a197f636641bf5544'
+  /ruoyi-quartz/src/main/java:
+    newFile: !uuid 'a033aea1130d986448a7d58c80bc4f6a35946b48'
+    oldFile: !uuid '55535e2b5b88bad43f2df2471b5b5daaad5426ef'
+  /ruoyi-quartz/src/main/java/com:
+    newFile: !uuid '21c0435d225b88c832c13bea1adadad9373f4032'
+    oldFile: !uuid 'e50d967bbb80324af173ed39b7dacb58e0068be5'
+  /ruoyi-quartz/src/main/java/com/ruoyi:
+    newFile: !uuid '9b49a6082a2b79017f0baf4f43e81ae4ff7474dd'
+    oldFile: !uuid '32c919a81431588e39ad16b1532cf011fc3ba0b6'
+  /ruoyi-quartz/src/main/java/com/ruoyi/quartz:
+    newFile: !uuid 'd8dd0c44aec6452c731d3887568348d87d2b9130'
+    oldFile: !uuid '907795a7dc67c3f616b549910cc837ce502f96d1'
+  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/config:
+    newFile: !uuid '66875b00766d1191a719691c57c7969c62e8ebe9'
+    oldFile: !uuid 'e9447864455e5c1d54c01eea9ad9d4e68f9c9a90'
+  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/config/ScheduleConfig.java:
+    newFile: !uuid '28b28818f5827ee4bbc39516b2e6cc964c0fe1a0'
+    oldFile: !uuid 'e35eb26e44f3952ac787cb1f9e0b7a6fae6efec4'
+  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/controller:
+    newFile: !uuid '59ac7c3b02a778e56a2b4c70333df3c1074c3428'
+    oldFile: !uuid '17665ec2dc181b030b222130353fd68b29c24695'
+  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/controller/SysJobController.java:
+    newFile: !uuid '6cbe3114b719bf367d8097f6b4380e0859b41e7d'
+    oldFile: !uuid 'cddc821888c3732aae0f53a876e94d3503809910'
+  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/service:
+    newFile: !uuid 'f490bd940241e6dc1db94552e25af16302c55451'
+    oldFile: !uuid '5a6e101af984120f5eca17619e097ebdeaf24f38'
+  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/service/ISysJobService.java:
+    newFile: !uuid '619fadc242e4012b8e3ab715e8f1681a62979123'
+    oldFile: !uuid 'ce49532906d5de82074588deb20629c04fb53380'
+  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/service/impl:
+    newFile: !uuid '42b6cdb553af961706dfa2d0338e83fe547b8e07'
+    oldFile: !uuid '0355cf1b24eee748eb2fbc385f70d30f36c717e7'
+  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/service/impl/SysJobServiceImpl.java:
+    newFile: !uuid 'a43e434ac968ec6a1c1a84d8c474f4bafb792ac3'
+    oldFile: !uuid '1b3e33f91a9daa82ac0944591963d1c5b707f0d8'
+  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/util:
+    newFile: !uuid '4adb6748b9ac2cc63ceda82b695c4e17dc0ab083'
+    oldFile: !uuid '0ecf07de39a9fb90ec659d1c4443782fca822914'
+  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/util/AbstractQuartzJob.java:
+    newFile: !uuid '9f5c1ea2e8f57497d33fbdd8cc23e65978d3580c'
+    oldFile: !uuid 'a6f3dc4eece8ef89128765feefbaf8d85911b9fb'
+  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/util/JobInvokeUtil.java:
+    newFile: !uuid '57808fa236058b84e230becad1bb884bf0447a76'
+    oldFile: !uuid '663b4a1f16298b6020140d2ffec9f2809937dce8'
+  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/util/ScheduleUtils.java:
+    newFile: !uuid '598a05b44e989bc5cb5be72744744555c93a67a2'
+    oldFile: !uuid 'b7c2f5365c8cd95a51589db73730d7478336f48b'
+  /ruoyi-quartz/src/main/resources:
+    newFile: !uuid '18d03c00c1c38e3da82311f725f3904b1293c0c4'
+    oldFile: !uuid '82102ae86b267b9e0b42abcfd2f66296ef16529c'
+  /ruoyi-quartz/src/main/resources/templates:
+    newFile: !uuid 'b9c31d2dee82a8bed35cfdbe34037cd95993d2fa'
+    oldFile: !uuid '60a10c4b7cae6a37bd68b3c4f318f84a591a58ff'
+  /ruoyi-quartz/src/main/resources/templates/monitor:
+    newFile: !uuid '3e1e278487eb94a838ca277bfe93e2a7da61a404'
+    oldFile: !uuid '04eed59e364af4a31305f92d759734f60e6f1cd1'
+  /ruoyi-quartz/src/main/resources/templates/monitor/job:
+    newFile: !uuid '846478d34949c3de74005651f0e29205ab184d94'
+    oldFile: !uuid '1f5e82dae17dbb22d7bbf9ca3dcf2295d744e4e9'
+  /ruoyi-quartz/src/main/resources/templates/monitor/job/cron.html:
+    newFile: !uuid '9e0abc1bb7433ce0be83b9974524bccb2d657f9e'
+    oldFile: !uuid '5aff3ca604b6a0b9094c533f4c7868a757c15816'
+  /ruoyi-system:
+    newFile: !uuid '20a9ebef6a621d76830f038da68a21bdaf867839'
+    oldFile: !uuid 'b29846c374fa17cf4b6d67856359f7f4a343db9d'
+  /ruoyi-system/pom.xml:
+    newFile: !uuid '3fb97ffdadc16741620d5ac8474f845777e190ca'
+    oldFile: !uuid '0e431b6f63601ad0d243b8ec334c626a1aca01de'
+  /ruoyi-system/src:
+    newFile: !uuid '7a4eb69a8e8b022dcc1f0df9eabd75a3e4a46a09'
+    oldFile: !uuid 'b386671f57bb96d12d24090774e0fc6a4482817a'
+  /ruoyi-system/src/main:
+    newFile: !uuid '4969381260c352f4c87a165f14747332ce34e81d'
+    oldFile: !uuid '16d27c5b4d792b8f58368d83e2b29587a47a5707'
+  /ruoyi-system/src/main/java:
+    newFile: !uuid 'eac8beff932b915209f81bc3e7c78d7261262173'
+    oldFile: !uuid '6933252b6a45abb68dc2fd8d4b35d1a5caabdfda'
+  /ruoyi-system/src/main/java/com:
+    newFile: !uuid '8683081cad971af2b152943611de2946fc686a1d'
+    oldFile: !uuid '7d03e3aac240f358f32a6eca5627ade9d9c8db3c'
+  /ruoyi-system/src/main/java/com/ruoyi:
+    newFile: !uuid '9556ce492e91313c1364252a23849897991abbc3'
+    oldFile: !uuid '7d035ebaf0215c19a2af77f3264b2f0de09c1980'
+  /ruoyi-system/src/main/java/com/ruoyi/system:
+    newFile: !uuid '6f3724e45c522d5c205802a4da34e8acb9b69161'
+    oldFile: !uuid 'c1a145db6a6910091318e9472a5bfcbbce72ffbc'
+  /ruoyi-system/src/main/java/com/ruoyi/system/domain:
+    newFile: !uuid '791a3adc0b27c4500fab2de759990b3f0009e2e3'
+    oldFile: !uuid 'e1682892f7c88a4a44751e6b1ee15a504c970b73'
+  /ruoyi-system/src/main/java/com/ruoyi/system/domain/SysOperLog.java:
+    newFile: !uuid '7896152cffc2089bfe908282d73425c8f114f16b'
+    oldFile: !uuid 'a3a98438ef48230d22038f4a3b8522b9100e4988'
+  /ruoyi-system/src/main/java/com/ruoyi/system/mapper:
+    newFile: !uuid '0cd68b5193783d42b15ab47698dced2b20110633'
+    oldFile: !uuid '5104abd86a6078ec455646e08de1a6d622f664e8'
+  /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysConfigMapper.java:
+    newFile: !uuid 'b50c1a3ed7036ee4ebfda13cfc1b35f8bc90ffa0'
+    oldFile: !uuid '2622c481daf01b52ee38e23a7d310ed22e7040c7'
+  /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysDeptMapper.java:
+    newFile: !uuid '92514f27fab7e5027651d9dfb6b280f63b809e98'
+    oldFile: !uuid 'b8158b359b4932c8e5d279a1a53e88f20618b4e9'
+  /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysMenuMapper.java:
+    newFile: !uuid '1b7d4bff636e1fd99fa4122105063fa8fcd31652'
+    oldFile: !uuid '867ffe48208583fc8d1d190e726fbf570d93e97d'
+  /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysUserMapper.java:
+    newFile: !uuid 'ed57abb47e8fa7e0c5cd07f29a9d1a004236015a'
+    oldFile: !uuid '177d04263fd75dca2915628de846f9ae4ba48152'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service:
+    newFile: !uuid 'd7c8a132de0cda2e9c538d0772184c953c144915'
+    oldFile: !uuid '62018bed04243a8386b7abd9627fae4aa393b9f8'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/ISysConfigService.java:
+    newFile: !uuid 'ba9a27075a0257cd0642a396ec295f2d2532a20e'
+    oldFile: !uuid '625e976a262981654d9f5cbbceb77bbf20d863e8'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/ISysDeptService.java:
+    newFile: !uuid '0998732ab8c6d310b9453434142bf54e9b644847'
+    oldFile: !uuid 'c03f9cdf19def62b73d868b76d840e513c60847c'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/ISysDictDataService.java:
+    newFile: !uuid 'b2575a0c8f12dc5e84e95806747021953969af4e'
+    oldFile: !uuid '38941c26c28be91d2d86ddc21757516abe2a3654'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/ISysDictTypeService.java:
+    newFile: !uuid '50e7e283fbb9159c044f0c11ea24fec5bbadca2a'
+    oldFile: !uuid '8915973de7811c8159ced9859108d9a5d36c3ef6'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/ISysLogininforService.java:
+    newFile: !uuid '501551573db72bd352918d229af8bf2daacc7251'
+    oldFile: !uuid '8e292c25b550906c7b3e101a7d7015bd67a56541'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/ISysMenuService.java:
+    newFile: !uuid '58dfd689b06d0a78cc5f9e9c7184c055eb8fef75'
+    oldFile: !uuid 'f661229af01a5a6b9776ee8bab956dd183bb925a'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/ISysPostService.java:
+    newFile: !uuid '5e3dbc8d517b2a5719d883a5e67c95c49282e318'
+    oldFile: !uuid 'bbf7b784f9a60207022863a4c4b230b22107e52a'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/ISysRoleService.java:
+    newFile: !uuid 'f7448ee78e1b738a3ec78da8c6bd6671e6789493'
+    oldFile: !uuid '4ab19d9bdcedba811d64f3b64bf963b3d52691bf'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/ISysUserService.java:
+    newFile: !uuid '58869cd1a336e1c23f3634784f4d00e5ed692811'
+    oldFile: !uuid 'c9ee1a2658ea2afabb3313124926ebc957a21b98'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/impl:
+    newFile: !uuid '0dff236330535ba68812d5081bb70c66bdb32398'
+    oldFile: !uuid '78082cc88f6009f63b9c745270879e2bf4e78928'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysConfigServiceImpl.java:
+    newFile: !uuid '960c5020c0a3fb0d2cf7b295cca39579f48870ac'
+    oldFile: !uuid '5a0df39d49ce7e4ab11f826046bef0a5172427c4'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysDeptServiceImpl.java:
+    newFile: !uuid 'adca04c6aabf27b865d69dcc4a7dd6d2d31e3239'
+    oldFile: !uuid '932ed4692574a770f34d7dea744ebb8ff3ffc08e'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysDictDataServiceImpl.java:
+    newFile: !uuid '9c3325fb75b4573b4307156f15b54b13495591a8'
+    oldFile: !uuid '9239be405494fa838375e3eae90d9b7cfac001c1'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysDictTypeServiceImpl.java:
+    newFile: !uuid 'b7b2cf10f0b8e6ec2ecd8ad8f174545a28b845fb'
+    oldFile: !uuid 'a4a1e36c272efbecf4760ecd8e217c7b519cf99b'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysLogininforServiceImpl.java:
+    newFile: !uuid '2ffb6135577bd458ec9eaf9a81a36d317d290348'
+    oldFile: !uuid '3f183d62cfb23008b9d16e4843eb49ad9898d9eb'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysMenuServiceImpl.java:
+    newFile: !uuid '26020c2cd14c7d3397e7f2b74992a5344638f6f0'
+    oldFile: !uuid '37d6438686713feefb72a60de3b67e1efceb6cda'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysPostServiceImpl.java:
+    newFile: !uuid 'b005f29f76b5e30e2b56d3e02f6ef2e77c5cb014'
+    oldFile: !uuid 'a68e9ce4c9a9f2aa041891ec515b1fa1b234e0d4'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysRoleServiceImpl.java:
+    newFile: !uuid '5c55b93d45b28e0efd34b199c5963c409575f3c9'
+    oldFile: !uuid '7d83f27655fcf534bfa4f392e4a8a83f0ca90354'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysUserOnlineServiceImpl.java:
+    newFile: !uuid 'a71dc17add6627e437126c3b72705dd1151fe73f'
+    oldFile: !uuid '73703b978010063cc579581e47883ed80d1444e1'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysUserServiceImpl.java:
+    newFile: !uuid 'b625efe56d955939b6841478c6f06c6a46a5be18'
+    oldFile: !uuid 'a28c7a4b7f19f671ff16bf64d23e7080a3c04c47'
+  /ruoyi-system/src/main/resources:
+    newFile: !uuid '5e210c1a6cad0f93c9298213b5619d13624bee78'
+    oldFile: !uuid 'e83db404cf854d5e647d26c2d4ba2fd0604f11d1'
+  /ruoyi-system/src/main/resources/mapper:
+    newFile: !uuid 'ac6dc707437986178316ca7048b49d2d9739131b'
+    oldFile: !uuid '93f2d4f3a0dfa0f50da63a4e8f46e40cfa6820c9'
+  /ruoyi-system/src/main/resources/mapper/system:
+    newFile: !uuid '57a3aac2c45e0cc24eba5e7d598af055b9b23b2e'
+    oldFile: !uuid '15c029830fbaf1061fe9aa7cefdc9c344784e5d2'
+  /ruoyi-system/src/main/resources/mapper/system/SysConfigMapper.xml:
+    newFile: !uuid '5ea755a69511715761177fc72e8c3494bd27e77c'
+    oldFile: !uuid 'b4e4cbff4d1de189eb1899cf29a8a057f9932a44'
+  /ruoyi-system/src/main/resources/mapper/system/SysDeptMapper.xml:
+    newFile: !uuid 'fd3e64eec21bec9a184e4a6ac031fcb258b1aa7a'
+    oldFile: !uuid 'fc784961794f39c7c38b7edb0a1bc0f204f5bf15'
+  /ruoyi-system/src/main/resources/mapper/system/SysLogininforMapper.xml:
+    newFile: !uuid '76ef71f3830af0b33e0a6c1d4f102bef9c5fc1dd'
+    oldFile: !uuid 'a2ac5b4e551b483d4a0034396208e55892f84cb3'
+  /ruoyi-system/src/main/resources/mapper/system/SysMenuMapper.xml:
+    newFile: !uuid 'be4ef1a4389ed1ead89aca63cc12ae96ffd721f4'
+    oldFile: !uuid 'fd58edb328888c53586767835c90d566393198bb'
+  /ruoyi-system/src/main/resources/mapper/system/SysOperLogMapper.xml:
+    newFile: !uuid '1006a43f5a79dc986137bd80a6e99cee32d5adf8'
+    oldFile: !uuid '9658e873a7022617689e097f47e3937f53faa0e7'
+  /ruoyi-system/src/main/resources/mapper/system/SysRoleMapper.xml:
+    newFile: !uuid '7d2565042965dc5194e61b74fcda2574111056a2'
+    oldFile: !uuid '3c9c7745be552241ea3963ceac25b5a1b5c7b52e'
+  /ruoyi-system/src/main/resources/mapper/system/SysUserMapper.xml:
+    newFile: !uuid '5c5a441cc7a879c7be09afd1b06b15f6b82a1814'
+    oldFile: !uuid '3df50dd864678663ae33d538af90617243af2f92'
+gitCommitId: !uuid 'de0a08fb3d81599d62f33a064099ed334f64be64'
 renames: {
   }
-revisionId: 19
+revisionId: 20
