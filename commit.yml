@@ -3,36 +3,30 @@ branches: {
   }
 fileChange:
   /ruoyi-admin:
-    newFile: !uuid '492ca6822dc009454d9b7d5d50a405bfecbbdd18'
-    oldFile: !uuid 'b071a07e83e8e0f601b53494dd50e15fed05fd52'
+    newFile: !uuid '9689c680ef33de55bfc50bdb067a2641e1d0a723'
+    oldFile: !uuid '492ca6822dc009454d9b7d5d50a405bfecbbdd18'
   /ruoyi-admin/src:
-    newFile: !uuid '7b20bf292c45af793ccd3270257bd76c14193cc9'
-    oldFile: !uuid '6bb32f094d51cea20fae955cf7ab529487e806b6'
+    newFile: !uuid '16e1bc6dd1e742ef334c32cc6292186863593f78'
+    oldFile: !uuid '7b20bf292c45af793ccd3270257bd76c14193cc9'
   /ruoyi-admin/src/main:
-    newFile: !uuid '0a7e3569e8fe973a0bb5dd757e29fb393b6d89f5'
-    oldFile: !uuid 'a3f27dc2c12af20c38aa8244db8d531526dd2f2e'
+    newFile: !uuid '20a426feb207583f4a0190d026f53af4fe121474'
+    oldFile: !uuid '0a7e3569e8fe973a0bb5dd757e29fb393b6d89f5'
   /ruoyi-admin/src/main/resources:
-    newFile: !uuid 'ff4e9206f4d28518e017ba4b256459549758b9cd'
-    oldFile: !uuid '6a511086669b61cfdbc51ba2c6c893084205ccad'
+    newFile: !uuid 'fa2142b5b2d4e2cbf4e32a6b6a439ec7881bf0e3'
+    oldFile: !uuid 'ff4e9206f4d28518e017ba4b256459549758b9cd'
   /ruoyi-admin/src/main/resources/JFlow:
-    newFile: !uuid '41e7345ff659e9a9bb48a45e1b6e69dafcb9227b'
-    oldFile: !uuid 'd1ff3fc30fab9770c68ebc2f65728da29a6604ec'
+    newFile: !uuid '8433c557da13554323d607ca7c04d2a6f5186c8d'
+    oldFile: !uuid '41e7345ff659e9a9bb48a45e1b6e69dafcb9227b'
   /ruoyi-admin/src/main/resources/JFlow/DataUser:
-    newFile: !uuid 'a69012f5d968cd85b85e21a030dc218336cc163d'
-    oldFile: !uuid '154ddc68a38f20a31d43548e7c252d38e13bad15'
+    newFile: !uuid 'c853e19d0badc208f831e9dfd99298be45324601'
+    oldFile: !uuid 'a69012f5d968cd85b85e21a030dc218336cc163d'
   /ruoyi-admin/src/main/resources/JFlow/DataUser/CyclostyleFile:
-    newFile: !uuid '16e2488c041bd598a2d66ef2e68a1ece19213ba7'
-    oldFile: !uuid 'e4dc98dca5a71fa24e95ba492cc5786f9aa5e1e7'
-  /ruoyi-admin/src/main/resources/JFlow/DataUser/CyclostyleFile/ShiFang.wps:
-    newFile: !uuid '127e917e898d18beb271ed386c8d3b4e52959514'
+    newFile: !uuid '251b4930fd24019dd2a5d21bba5b87f9e76f97e8'
+    oldFile: !uuid '16e2488c041bd598a2d66ef2e68a1ece19213ba7'
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/CyclostyleFile/ShiFang.rtf:
+    newFile: !uuid '572267f76dfca46541bc5e6c71c79300c7d3911b'
     oldFile: null
-  /ruoyi-admin/src/main/resources/JFlow/DataUser/CyclostyleFile/报请减刑建议书.docx:
-    newFile: !uuid 'cd42d2acfe3a235c82e632ffde3f05454074a236'
-    oldFile: null
-  /ruoyi-admin/src/main/resources/JFlow/DataUser/CyclostyleFile/报请减刑建议书.wps:
-    newFile: !uuid '62b1fe416feadec06af735710959cb692d1c26c4'
-    oldFile: null
-gitCommitId: !uuid '60d2c5e74b6e292db992fef41ff0c883e48d0ae4'
+gitCommitId: !uuid '569a0dba77ad4ab9e1d1a07334a91116c4b2869a'
 renames: {
   }
-revisionId: 31
+revisionId: 32
