@@ -4,10 +4,28 @@
  * @param {any} dbType 请求数据的集合了类型 SQL,函数,URL
  * @param {any} dbSource 如果是SQL的时，SQL的查询来源，本地，外部数据源
  * @param {any} keyVal 选择替换的值
+ * @param {any} mapExt mapExt的扩展属性
+ * @param {any} field mapExt对应的字段值
  */
-function GetDataTableByDB(dbSrc, dbType, dbSource, keyVal) {
+function GetDataTableByDB(dbSrc, dbType, dbSource, keyVal,mapExt,field) {
+   
     if (dbSrc == null || dbSrc == undefined || dbSrc == "")
         return null;
+    if (dbType == 0) {
+        var mypk = mapExt.MyPK;
+        mapExt = new Entity("BP.Sys.MapExt", mapExt);
+        mapExt.MyPK = mypk;
+        //增加表单上的
+        var paras = getPageData() + "@Key=" + keyVal;
+        var pkval = GetQueryString("WorkID") || GetQueryString("OID");
+        var data = mapExt.DoMethodReturnString("GetDataTableByField", field, paras, null, pkval);
+        if (data.indexOf("err@") != -1) {
+            alert(data);
+            return null;
+        }
+        var dataObj = JSON.parse(data);
+        return dataObj;
+    }
     //处理sql，url参数.
     dbSrc = dbSrc.replace(/~/g, "'");
     if (keyVal != null) {
@@ -19,16 +37,17 @@ function GetDataTableByDB(dbSrc, dbType, dbSource, keyVal) {
         dbSrc = dbSrc.replace(/@KEY/g, keyVal);
     }
     dbSrc = DealExp(dbSrc, null, false);
-    //获取数据源.
-    dataObj = DBAccess.RunDBSrc(dbSrc, dbType, dbSource);
+    
+    var dataObj = DBAccess.RunDBSrc(dbSrc, dbType, dbSource);
     return dataObj;
 }
 /**
 * 文本自动完成表格展示
 */
 function showDataGrid(tbid, selectVal, mapExtMyPK) {
+    //debugger
     var mapExt = new Entity("BP.Sys.MapExt", mapExtMyPK);
-    var dataObj = GetDataTableByDB(mapExt.Tag4, mapExt.DBType, mapExt.FK_DBSrc, selectVal );
+    var dataObj = GetDataTableByDB(mapExt.Tag4, mapExt.DBType, mapExt.FK_DBSrc, selectVal,mapExt,"Tag4" );
     var columns = mapExt.Tag3;
     $("#divInfo").remove();
     $("#" + tbid).after("<div style='position:absolute;z-index:999;box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);width:100%' id='divInfo'><table class='layui-hide' id='autoTable' lay-filter='autoTable'></table></div>");
@@ -76,7 +95,7 @@ function showDataGrid(tbid, selectVal, mapExtMyPK) {
 
         });
     }
-    debugger
+    //debugger
         var ispagination = dataObj.length > 20 ? true : false;
         layui.use('table', function () {
             var table = layui.table;
@@ -126,14 +145,21 @@ function GetDataTableOfTBChoice(mapExt, frmData, defVal) {
                 if (data == undefined)
                     data = frmData[mapExt.Tag2];
                 if (data == undefined) {
-                    var enums = flowData.Sys_Enum;
+                    var enums = frmData.Sys_Enum;
                     enums = $.grep(enums, function (value) {
                         return value.EnumKey == mapExt.Tag2;
                     });
+                    if (enums.length == 0) {
+                        enums = new Entities("BP.Sys.SysEnums");
+                        enums.Retrieve("EnumKey", mapExt.Tag2);
+                        frmData[mapExt.Tag2] = enums;
+                    }
+                  //  debugger
+                    data = [];
                     $.each(enums, function (i, o) {
                         data.push({
                             value: o.IntKey,
-                            no: o.Lab,
+                            name: o.Lab,
                             selected: defVal.indexOf("," + o.IntKey + ",") != -1 ? true : false
                         })
                     });
@@ -145,7 +171,7 @@ function GetDataTableOfTBChoice(mapExt, frmData, defVal) {
                 $.each(enums, function (i, o) {
                     data.push({
                         value: o.IntKey,
-                        no: o.Lab,
+                        name: o.Lab,
                         selected: defVal.indexOf("," + o.IntKey + ",") != -1 ? true : false
 
                     })
@@ -205,7 +231,7 @@ function GetDataTableOfTBChoice(mapExt, frmData, defVal) {
             }
             tag4SQL = tag4SQL.replace(/~/g, "'");
 
-            var dt = DBAccess.RunSQLReturnTable(tag4SQL);
+            var dt = GetDataTableByDB(ta4SQL,mapExt.DBType,mapExt.FK_DBSrc,null,mapExt,"Tag4");
             if (dt.length > 400) {
                 layer.alert("数据量太大，请检查配置是否有逻辑问题，或者您可以使用搜索多选或者pop弹出窗选择:" + mapExt.Tag3);
                 return null;
@@ -219,6 +245,30 @@ function GetDataTableOfTBChoice(mapExt, frmData, defVal) {
 
                 })
             })
+            break;
+        case 5:
+            debugger
+            var tag1 = mapExt.Tag1||"";
+            if (tag1 == "") {
+                layer.alert("未指定岗位");
+                return null;
+            }
+            try {
+                var dt = JSON.parse(replaceAll(tag1, '\\\\\"', '"'));
+                data = [];
+                dt.forEach(function (item) {
+                    data.push({
+                        value: item.No,
+                        name: item.Name,
+                        selected: defVal.indexOf("," + item.No + ",") != -1 ? true : false
+
+                    })
+                })
+            } catch {
+                layer.alert("存储的岗位信息有误:" + tag1);
+                return null;
+            }
+
             break;
         default:
            layer. alert("未判断的模式");
@@ -256,7 +306,7 @@ function DDLAnsc(selectVal, ddlChild, mapExt, showWay) {
         return;
     }  
    //获得数据源.
-    var dataObj = GetDataTableByDB(mapExt.Doc, mapExt.DBType, mapExt.FK_DBSrc, selectVal);
+    var dataObj = GetDataTableByDB(mapExt.Doc, mapExt.DBType, mapExt.FK_DBSrc, selectVal,mapExt,"Doc");
 
     var oldVal = $("#" + ddlChild).val();
    
@@ -347,8 +397,13 @@ function FullIt(selectVal, refPK, elementId) {
         oid = 0;
         return;
     }
-
+    if (selectVal == null || selectVal == undefined)
+        return;
     //执行确定后执行的JS
+    var mapExt = new Entity("BP.Sys.MapExt");
+    mapExt.SetPKVal(refPK);
+    var i = mapExt.RetrieveFromDBSources();
+
     var backFunc = mapExt.Tag5;
     if (backFunc != null && backFunc != "" && backFunc != undefined)
         DBAccess.RunFunctionReturnStr(DealSQL(backFunc, selectVal));
@@ -356,14 +411,14 @@ function FullIt(selectVal, refPK, elementId) {
     var mypk = "";
     if (refPK.indexOf("FullData") != -1)
         mypk = refPK;
-    else
+    else {
         mypk = refPK + "_FullData";
+        mapExt.SetPKVal(mypk);
+        i = mapExt.RetrieveFromDBSources();
+    }
+        
 
     //获得对象.
-    var mapExt = new Entity("BP.Sys.MapExt");
-    mapExt.SetPKVal(mypk);
-    var i = mapExt.RetrieveFromDBSources();
-
     //没有填充其他控件
     if (i == 0)
         return;
@@ -376,6 +431,7 @@ function FullIt(selectVal, refPK, elementId) {
     //执行填充从表.
     FullDtl(selectVal, mapExt,oid);
 
+    layui.form.render();
     //执行确定后执行的JS
     var backFunc = mapExt.Tag2;
     if (backFunc != null && backFunc != "" && backFunc != undefined)
@@ -406,7 +462,7 @@ function FullCtrl(selectVal, ctrlIdBefore, mapExt) {
     }
     var isDtlField = endId !== "" ? true : false;
 
-    var dataObj = GetDataTableByDB(dbSrc, mapExt.DBType, mapExt.FK_DBSrc, selectVal);
+    var dataObj = GetDataTableByDB(dbSrc, mapExt.DBType, mapExt.FK_DBSrc, selectVal,mapExt,"Doc");
 
     TableFullCtrl(dataObj, ctrlIdBefore, beforeID, endId);
 
@@ -417,8 +473,7 @@ function FullCtrl(selectVal, ctrlIdBefore, mapExt) {
         var item = mapExts[i];
         var dbSrc = item.Doc;
         if (dbSrc != null && dbSrc != "") {
-            var dataObj = GenerDB(dbSrc, selectVal, item.DBType, item.FK_DBSrc, isDtlField);
-
+            var dataObj = GetDataTableByDB(dbSrc, item.DBType, item.FK_DBSrc, selectVal,item,"Doc");
             TableFullCtrl(dataObj, ctrlIdBefore, beforeID, endId);
         }
 
@@ -541,6 +596,15 @@ function FullCtrlDDL(selectVal, ctrlID, mapExt) {
     if (doc == "" || doc == null)
         return;
 
+    if (mapExt.DBType == 0) {
+        debugger
+        //按照SQL
+        var dbs = GetDataTableByDB(doc, mapExt.DBType, mapExt.FK_DBSrc, selectVal, mapExt, "Tag");
+        for(var key in dbs)
+            GenerBindDDL("DDL_" + key, dbs[key]);
+        layui.form.render("select");
+        return;
+    }
     var dbSrcs = doc.split('$'); //获得集合.
     if(selectVal.indexOf(",")!=-1)
             selectVal = "'"+selectVal.replace(/,/g,"','")+"'";
@@ -556,6 +620,7 @@ function FullCtrlDDL(selectVal, ctrlID, mapExt) {
         //重新绑定下拉框.
         GenerBindDDL("DDL_" + ctrlID, db);
     }
+	layui.form.render("select");
 }
 //填充明细.
 function FullDtl(selectVal, mapExt,oid) {
@@ -585,6 +650,7 @@ function FullDtl(selectVal, mapExt,oid) {
         handler.AddPara("FK_MapExt", mapExt.MyPK);
         handler.AddPara("KVs", kvs);
         handler.AddPara("DoTypeExt", "ReqDtlFullList");
+        handler.AddPara("DtlKey", selectVal);
         handler.AddPara("OID", oid);
         var data = handler.DoMethodReturnString("HandlerMapExt");
         if (data == "")
@@ -594,7 +660,7 @@ function FullDtl(selectVal, mapExt,oid) {
             alert(data);
             return;
         }
-        dataObj = eval("(" + data + ")"); //转换为json对象 	
+        dataObj = cceval("(" + data + ")"); //转换为json对象 	
     }
 
     for (var i in dataObj.Head) {
@@ -651,10 +717,121 @@ function DealSQL(dbSrc, key, kvs) {
     return dbSrc;
 }
 
+/**
+ * 保存EleDB
+ * @param {any} rows
+ */
+function SaveFrmEleDBs(rows, keyOfEn, mapExt, pkval) {
+   // debugger
+    pkval = pkval == null || pkval == undefined || pkval == 0 ? pageData.WorkID : pkval;
+    //删除
+    var ens = new Entities("BP.Sys.FrmEleDBs");
+    ens.Delete("FK_MapData", mapExt.FK_MapData, "EleID", keyOfEn, "RefPKVal", pkval);
+    //保存
+    $.each(rows, function (i, row) {
+        var frmEleDB = new Entity("BP.Sys.FrmEleDB");
+        frmEleDB.MyPK = keyOfEn + "_" + pkval + "_" + row.No;
+        frmEleDB.FK_MapData = mapExt.FK_MapData;
+        frmEleDB.EleID = keyOfEn;
+        frmEleDB.RefPKVal = pkval;
+        frmEleDB.Tag1 = row.No;
+        frmEleDB.Tag2 = row.Name;
+        frmEleDB.Insert();
+    })
+}
+/**
+ * 删除保存的数据
+ * @param {any} keyOfEn
+ * @param {any} oid
+ * @param {any} No
+ */
+function Delete_FrmEleDB(keyOfEn, oid, No) {
+    var frmEleDB = new Entity("BP.Sys.FrmEleDB");
+    frmEleDB.MyPK = keyOfEn + "_" + oid + "_" + No;
+    frmEleDB.Delete();
+}
 function isLegalName(name) {
     if (!name) {
         return false;
     }
     return name.match(/^[a-zA-Z\$_][a-zA-Z\d\$_]*$/);
+}
+
+/**
+ * 获取页面数据
+ * */
+function getPageData() {
+    var formss = $('#divCCForm').serialize() || "";
+    var params = "";
+    var formArr = formss.split('&');
+    var formArrResult = [];
+    $.each(formArr, function (i, ele) {
+        if (ele.split('=')[0].indexOf('CB_') == 0) {
+            //如果ID获取不到值，Name获取到值为复选框多选
+            var targetId = ele.split('=')[0];
+            if ($('#' + targetId).length == 1) {
+                if ($('#' + targetId + ':checked').length == 1) {
+                    ele = targetId.replace("CB_", "") + '=1';
+                } else {
+                    ele = targetId.replace("CB_", "") + '=0';
+                }
+                params += "@" + ele;
+            }
+        } else if (ele.split('=')[0].indexOf('DDL_') == 0) {
+            var ctrlID = ele.split('=')[0];
+            var item = $("#" + ctrlID).children('option:checked').text();
+            var mystr = ctrlID.replace("DDL_", "") + 'T=' + item;
+            params += "@" + mystr;
+            params += "@" + ele.replace("DDL_", "");
+        } else {
+            params += "@" + ele.replace("TB_", "");
+        }
+
+    });
+
+
+
+    //获取表单中禁用的表单元素的值
+    var disabledEles = $('#divCCForm :disabled');
+    $.each(disabledEles, function (i, disabledEle) {
+
+        var name = $(disabledEle).attr('id');
+
+        switch (disabledEle.tagName.toUpperCase()) {
+
+            case "INPUT":
+                switch (disabledEle.type.toUpperCase()) {
+                    case "CHECKBOX": //复选框
+                        params += "@" + name.replace("CB_", "") + '=' + $(disabledEle).is(':checked') ? 1 : 0;
+
+                        break;
+                    case "TEXT": //文本框
+                    case "HIDDEN":
+                        params += "@" + name.replace("TB_", "") + '=' + $(disabledEle).val();
+                        break;
+                    case "RADIO": //单选钮
+                        name = $(disabledEle).attr('name');
+                        var eleResult = name + '=' + $('[name="' + name + '"]:checked').val();
+                        params += "@" + eleResult.replace("RB_", "");
+                        break;
+                }
+                break;
+            //下拉框            
+            case "SELECT":
+                var tbID = name.replace("DDL_", "TB_") + 'T';
+                if ($("#" + tbID).length == 1)
+                    params += "@" + tbID.replace("DDL_", "") + '=' + $(disabledEle).children('option:checked').text();
+
+                break;
+
+            //文本区域                    
+            case "TEXTAREA":
+                params += "@" + name.replace("TB_", "") + '=' + $(disabledEle).val()
+                break;
+        }
+    });
+
+    return params;
+
 }
 

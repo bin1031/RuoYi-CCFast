@@ -37,9 +37,6 @@ new Vue({
                         var obj = $(this.elem)[0].dataset;
                         console.log(obj);
 
-                        //    var obj = $(this.elem)[0].dataset;
-                        //    debugger;
-
                         _this.topNodeOption(data.id, obj.no, obj.name, obj.idx);
                     }
                 }, {
@@ -50,8 +47,6 @@ new Vue({
 
                         var obj = $(this.elem)[0].dataset;
                         console.log(obj);
-                        //  debugger;
-
                         _this.topNodeOption(data.id, obj.no, obj.name, obj.idx);
                     }
                 }]
@@ -61,7 +56,7 @@ new Vue({
 
                 var childNodeMenuItems = [
                     { title: '<i class=icon-star></i> 方法属性', id: "Attr" },
-                    { title: '<i class=icon-plus ></i> 新建方法', id: "NewmapAttr" },
+                 //   { title: '<i class=icon-plus ></i> 新建方法', id: "NewmapAttr" },
                     /*    { title: '<i class=icon-settings></i> 设计方法', id: "Designer" },*/
                     /*    { title: '<i class=icon-docs></i> 复制方法', id: "Copy" },*/
                     { title: '<i class=icon-pencil></i> 修改名称', id: "EditmapAttrName" },
@@ -72,12 +67,6 @@ new Vue({
                     trigger: 'contextmenu',
                     data: childNodeMenuItems,
                     click: function (data, othis) {
-                        debugger;
-                        //_this.childNodeOption(data.id, $(this.elem)[0].dataset.No, $(this.elem)[0].dataset.name, $(this.elem)[0].dataset.pidx, $(this.elem)[0].dataset.idx)
-
-                        // var obj = $(this.elem)[0].dataset;
-                        // console.log(obj);
-
                         var obj = $(this.elem)[0].dataset;
                         console.log(obj);
 
@@ -90,8 +79,6 @@ new Vue({
                     trigger: 'click',
                     data: childNodeMenuItems,
                     click: function (data, othis) {
-
-                        debugger;
 
                         var obj = $(this.elem)[0].dataset;
                         var no = obj.No;
@@ -139,6 +126,11 @@ new Vue({
                 return;
             var en = new Entity("BP.CCBill.Template.Collection", no);
             var data = en.Delete();
+            if (en.MethodModel === 'FlowEntityBatchStart') {
+                //删除对应的方法
+                var method = new Entity("BP.CCBill.Template.Method",en.FrmID+"_"+en.FlowNo);
+                method.Delete();
+            }
             layer.msg(data);
 
             //如果有错误.
@@ -152,8 +144,6 @@ new Vue({
             // todo 需要重新实现接口
 
             var frmID = GetQueryString("No");
-
-            // debugger;
             // 方法排序..
             var handler = new HttpHandler("BP.CCBill.WF_CCBill_Admin");
             handler.AddPara("FrmID", frmID);
@@ -227,13 +217,15 @@ new Vue({
             event.stopPropagation();
         }
 
-        var frmID = GetQueryString("FrmID");
-        var ens = new Entities("BP.CCBill.Template.Collections");
-        ens.Retrieve("FrmID", frmID, "Idx");
+        var handler = new HttpHandler("BP.CCBill.WF_CCBill_Admin");
+        handler.AddPara("FrmID", GetQueryString("FrmID"));
+        var ds = handler.DoMethodReturnString("Collection_Init");
+        if (ds.indexOf("err@") != -1) {
+            layer.alert(data);
+            return;
+        }
 
-       // debugger;
-
-        ens = obj2arr(ens);
+        var ens = JSON.parse(ds);
         var btnStyle = "class='layui-btn layui-btn-primary layui-border-blue layui-btn-xs'";
         ens.forEach(function (en) {
 
@@ -244,9 +236,11 @@ new Vue({
             var url = "./PowerCenter.htm?CtrlObj=Menu&CtrlPKVal=" + en.No + "&CtrlGroup=Menu";
 
             en.enCtrlWayText = "<a " + btnStyle + "  href =\"javascript:OpenLayuiDialog('" + url + "','" + en.No + "','700',0,null,false);\" >权限</a>";
-            //   if (en.Mark==="")
-            //if (mapAttr.LGType == 2)
-            //     mapAttr.Name = "<a " + btnStyle + " href=\"javascript:EditTable('" + mapAttr.FK_MapData + "','" + mapAttr.MyPK + "','" + mapAttr.KeyOfEn + "');\" > " + mapAttr.Name + "</a>";
+            if (en.MethodID == "Delete" || en.MethodID == "New" || en.MethodID == "Search"
+                || en.MethodID == "Group" || en.MethodID == "ExpExcel" || en.MethodID == "ImpExcel")
+                en.IsDelete = false;
+            else
+                en.IsDelete = true;
         })
 
         this.mapAttrs = ens;
@@ -290,9 +284,9 @@ function AttrFrm(enName, title, pkVal) {
 
 
 function DesignerFlow(no, name) {
-    var sid = GetQueryString("SID");
+    var sid = GetQueryString("Token");
     var webUser = new WebUser();
-    var url = "../Admin/CCBPMDesigner/Designer.htm?FK_Flow=" + no + "&UserNo=" + webUser.No + "&SID=" + sid + "&OrgNo=" + webUser.OrgNo + "&From=Ver2021";
+    var url = basePath+"/WF/Admin/CCBPMDesigner/Designer.htm?FK_Flow=" + no + "&UserNo=" + webUser.No + "&Token=" + sid + "&OrgNo=" + webUser.OrgNo + "&From=Ver2021";
     window.top.vm.openTab(name, url);
 }
 

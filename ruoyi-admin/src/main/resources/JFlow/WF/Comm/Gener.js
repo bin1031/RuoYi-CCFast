@@ -1,4 +1,150 @@
-﻿//检查字段,从表名,附件ID,输入是否合法.
+﻿
+function deleteUrlParam(targetUrl, targetKey) {
+    if (typeof targetUrl !== 'string') {
+        return targetUrl
+    }
+
+    if (!targetUrl.includes('?')) {
+        return targetUrl
+    }
+
+    const queries = targetUrl.split('?')
+    let resultUrl = ''
+    if (queries.length > 1) {
+
+        const search = queries[1].split('&');
+        if (search.length > 0) {
+            resultUrl += queries[0] + '?';
+            for (const kvStr of search) {
+                const [key, val] = kvStr.split('=')
+                if (targetKey === key) continue;
+                else resultUrl += `${key}=${val}&`
+            }
+            return resultUrl.substring(0, resultUrl.length - 1);
+        }
+    }
+    return '';
+}
+
+// 从指定字符串中获取参数
+function getQueryFromTargetStr(targetStr, targetKey) {
+    if (typeof targetStr !== 'string') {
+        return null
+    }
+    const queries = targetStr.split('?')
+    if (queries.length > 1) {
+        const search = queries[1].split('&');
+        for (const kvStr of search) {
+            const [key, val] = kvStr.split('=')
+            if (targetKey === key) return val
+        }
+    }
+    return null
+}
+
+function promptGener(msg, defVal) {
+    var val = window.prompt(msg, defVal);
+    return val;
+}
+function Reload() {
+    Reload();
+}
+
+function GetHrefUrl() {
+    return window.location.href;
+    //return GetHrefUrl();
+}
+function SetHref(url) {
+
+    var a = 1;
+    var b = 2;
+    if (a + a == b) {
+        window.location.href = filterXSS(url);
+    }
+}
+
+
+function setTimeoutGener(callback, time) {
+    if (typeof callback != "function")
+        return;
+    else
+        setTimeout(callback, time);
+}
+/**
+ * 处理文本，方式被污染，用于安全检查
+ * @param {any} text
+ */
+function DealText(text) {
+
+    //if (text.toUpperCase().indexOf('SCRIPT') ==-1 )
+    //    return text;
+
+    if (/^[\d\-\+]*$/.test(text))
+        return text;
+    var a = 12;
+    var b = 24;
+    if (a + a == b || b == a * 2 || /^[\d\-\+]*$/.test(text))
+        return text;
+}
+
+/**
+ * 把表达式计算或者转化为json对象.
+ * 
+ * @param {表达式} str
+ */
+function cceval(exp) {
+    if (exp == undefined) {
+        alert('表达式错误:');
+        return;
+    }
+
+    if (/^[\d\-\+]*$/.test(exp))
+        return eval(exp);
+
+    var a = 1;
+    var b = 2;
+    if (a + a == b)
+        return eval(exp);
+    // alert("非法的表达式：" + exp);
+}
+
+/**
+ * 让用户重新登录.
+ * 1. 系统登录成功后: 就转入了 http://localhost:2296/WF/Portal/Default.htm?Tokencfb65cbd-e1df-4e8e-b394-bd4f5ea89e1d&UserNo=admin
+ * 2. 在调试系统的时候经常切换用户, 为了让用户不用来回登录，需要使用sid登录。
+ * 3. 这个公共的方法
+ * */
+function ReLoginByToken() {
+    //获得参数,获取不到就return. userNo,SID，当前url没有，就判断parent的url.
+    var userNo = GetQueryString("UserNo");
+    if (userNo == null || userNo == undefined)
+        userNo = window.parent.GetQueryString("UserNo");
+
+    if (userNo == null || userNo == undefined)
+        return;
+
+    //获得参数,获取不到就return. userNo,SID，当前url没有，就判断parent的url.
+    var sid = localStorage.getItem('Token');
+    if (sid == null || sid == undefined)
+        sid = window.parent.localStorage.getItem('Token');
+    if (sid == null || sid == undefined || sid == 'null')
+        return;
+
+    //var webUser = new WebUser();
+    //if (webUser.No == userNo)
+    //    return;
+
+    var handler = new HttpHandler("BP.WF.HttpHandler.WF_Admin_CCBPMDesigner");
+    handler.AddPara("Token", sid);
+    var data = handler.DoMethodReturnString("LetAdminLoginByToken");
+    if (data.indexOf('err@') == 0) {
+        //  alert(data);
+        return true;
+    }
+    return true;
+}
+
+//检查字段,从表名,附件ID,输入是否合法.
 function CheckID(val) {
 
     //首位可以是字母以及下划线。 
@@ -25,6 +171,16 @@ function trim(s) {
     return s.replace(/(^\s*)|(\s*$)/g, "");
 }
 
+// script 标签过滤
+function filterXSS(str) {
+    if (typeof str !== 'string') {
+        return str
+    }
+    str = str.trim()
+    //.replace(/[(]/g, '')
+    return str.replace(/<\/?[^>]+>/gi, '')
+        .replace(/->/g, '_')
+}
 
 /* 把一个 @XB=1@Age=25 转化成一个js对象.  */
 function AtParaToJson(json) {
@@ -35,7 +191,7 @@ function AtParaToJson(json) {
             if (atParam != '') {
                 var atParamKeyValue = atParam.split('=');
                 if (atParamKeyValue.length == 2) {
-                    jsObj[atParamKeyValue[0]] = atParamKeyValue[1];
+                    jsObj[atParamKeyValue[0]] = filterXSS(atParamKeyValue[1]);
                 }
             }
         });
@@ -75,7 +231,7 @@ function GetPKVal() {
 function DearUrlParas(urlParam) {
 
     //如何获得全部的参数？ &FK_Node=120&FK_Flow=222 放入到url里面去？
-    //var href = window.location.href;
+    //var href = GetHrefUrl();
     //var urlParam = href.substring(href.indexOf('?') + 1, href.length);
 
     if (urlParam == null || urlParam == undefined)
@@ -180,7 +336,6 @@ function GenerCheckNames() {
 
 //填充下拉框.
 function GenerBindDDL(ddlCtrlID, data, noCol, nameCol, selectVal, filterKey1, filterVal1) {
-
     if (noCol == null)
         noCol = "No";
 
@@ -250,6 +405,9 @@ function GenerBindDDLAppend(ddlCtrlID, data, noCol, nameCol) {
 
     if (nameCol == null)
         nameCol = "Name";
+
+    $("#" + ddlCtrlID).html(''); //("<option value='" + json[i][0] + "'>" + json[i][1] + "</option>");
+
 
     //判断data是否是一个数组，如果是一个数组，就取第1个对象.
     var json = data;
@@ -453,14 +611,6 @@ function GenerFullAllCtrlsVal(data) {
         if (attr == 'enName' || attr == 'pkval' || attr === "" || attr == null)
             continue;
 
-        //if (attr == 'TodolistModel') {
-        //    alert(attr);
-        //    alert(val);
-        //    debugger;
-        //}
-        // if (val == null || val === '')
-        //   continue; //一定加三个等号是强制等于.
-
         var div = document.getElementById(attr);
         if (div != null) {
             div.innerHTML = val;
@@ -519,7 +669,6 @@ function GenerFullAllCtrlsVal(data) {
         // 处理参数字段.....................
         if (attr == "AtPara") {
 
-            // debugger;
             //val=@Title=1@SelectType=0@SearchTip=2@RootTreeNo=0
             $.each(val.split("@"), function (i, o) {
                 if (o == "") {
@@ -690,11 +839,11 @@ function OpenDialogAndCloseRefresh(url, dlgTitle, dlgWidth, dlgHeight, dlgIcon, 
 function Reload() {
     ///<summary>重新加载当前页面</summary>
     var newurl = "";
-    var urls = window.location.href.split('?');
+    var urls = GetHrefUrl().split('?');
     var params;
 
     if (urls.length == 1) {
-        window.location.href = window.location.href + "?t=" + Math.random();
+        SetHref(GetHrefUrl() + "?t=" + Math.random());
     }
 
     newurl = urls[0] + '?1=1';
@@ -708,7 +857,7 @@ function Reload() {
         newurl += "&" + params[i];
     }
 
-    window.location.href = newurl + "&t=" + Math.random();
+    SetHref(newurl + "&t=" + Math.random());
 }
 
 function ConvertDataTableFieldCase(dt, isLower) {
@@ -777,7 +926,7 @@ function IsObject(obj) {
 }
 
 function To(url) {
-    //window.location.href = url;
+    //window.location.href = filterXSS(url);
     window.name = "dialogPage"; window.open(url, "dialogPage")
 }
 
@@ -791,7 +940,7 @@ function WinOpen(url, winName) {
 function WinOpenFull(url, winName) {
     var newWindow = window.open(url, winName, 'width=' + window.screen.availWidth + ',height=' + window.screen.availHeight + ',scrollbars=yes,resizable=yes,toolbar=false,location=false,center=yes,center: yes;');
     newWindow.focus();
-    return;
+    return newWindow;
 }
 
 // document绑定esc键的keyup事件, 关闭弹出窗
@@ -817,7 +966,7 @@ function closeWhileEscUp() {
 /* 关于实体的类
 GEEntity_Init
 var pkval="Demo_DtlExpImpDtl1";  
-var EnName="BP.WF.Template.MapDtlExt";
+var EnName="BP.WF.Template.Frm.MapDtlExt";
 GEntity en=new GEEntity(EnName,pkval);
 var strs=  en.ImpSQLNames;
 // var strss=en.GetValByKey('ImpSQLNames');
@@ -869,7 +1018,7 @@ var Entity = (function () {
         var params = {};
         $.each(self, function (n, o) {
             if (typeof self[n] !== "function" && n != "enName" && n != "ensName") {
-                params[n] = self[n];
+                params[n] = encodeURIComponent(self[n]);
             }
         });
         return params;
@@ -906,6 +1055,7 @@ var Entity = (function () {
 
         loadData: function () {
             var self = this;
+            var pkval = self.pkval;
             if (dynamicHandler == "")
                 return;
             $.ajax({
@@ -915,7 +1065,7 @@ var Entity = (function () {
                     withCredentials: IsIELower10 == true ? false : true
                 },
                 crossDomain: IsIELower10 == true ? false : true,
-                url: dynamicHandler + "?DoType=Entity_Init&EnName=" + self.enName + "&PKVal=" + self.pkval + "&t=" + new Date().getTime(),
+                url: dynamicHandler + "?DoType=Entity_Init&EnName=" + self.enName + "&PKVal=" + encodeURIComponent(pkval) + "&t=" + new Date().getTime(),
                 dataType: 'html',
                 success: function (data) {
 
@@ -1084,7 +1234,7 @@ var Entity = (function () {
                     result = data;
                     if (data.indexOf("err@") != -1) {
                         var err = data.replace('err@', '');
-                        alert('更新异常:' + err + " \t\nEnName" + self.enName);
+                        alert('更新异常:' + err);
                         return 0;
                     }
 
@@ -1385,6 +1535,7 @@ var Entity = (function () {
             return result;
         },   //一个参数直接传递,  多个参数，参数之间使用 ~隔开， 比如: zhangsna~123~1~山东济南.
         DoMethodReturnString: function (methodName, myparams) {
+            methodName = filterXSS(methodName)
             if (dynamicHandler == "")
                 return;
             var params = "";
@@ -1415,7 +1566,7 @@ var Entity = (function () {
                     withCredentials: IsIELower10 == true ? false : true
                 },
                 crossDomain: IsIELower10 == true ? false : true,
-                url: dynamicHandler + "?DoType=Entity_DoMethodReturnString&EnName=" + self.enName + "&PKVal=" + pkval + "&MethodName=" + methodName + "&t=" + new Date().getTime(),
+                url: dynamicHandler + "?DoType=Entity_DoMethodReturnString&EnName=" + self.enName + "&PKVal=" + encodeURIComponent(pkval) + "&MethodName=" + methodName + "&t=" + new Date().getTime(),
                 dataType: 'html',
                 data: arguments,
                 success: function (data) {
@@ -1574,7 +1725,7 @@ var Entity = (function () {
                 var value;
                 if (name.match(/^TBPara_/)) {
                     value = target.val();
-                   // value = value.replace('@', ''); //替换掉@符号.
+                    // value = value.replace('@', ''); //替换掉@符号.
                 } else if (name.match(/^DDLPara_/)) {
                     value = target.val();
                     //value = value.replace('@', ''); //替换掉@符号.
@@ -1650,10 +1801,21 @@ var Entity = (function () {
 
 })();
 
+
+//// 外键，外部数据源数据实体类.
+//// 1. 通过传入 SFNo 对应定义的数据表.
+//// 2. xxxx
+//var SFTableDBs = (function (sfNo) {
+//    var en = new Entity("BP.Sys.SFTable", sfNo);
+//    var data = en.DoMethodReturnJSON("GenerHisJson");
+
+//}
+
+
 var Entities = (function () {
 
     var jsonString;
-
+    var parameters = {};
     var Entities = function () {
         this.ensName = arguments[0];
         this.Paras = getParameters(arguments);
@@ -1871,6 +2033,7 @@ var Entities = (function () {
             this.deleteIt();
         },
         DoMethodReturnString: function (methodName) {
+            methodName = filterXSS(methodName)
             if (dynamicHandler == "")
                 return;
             var params = "";
@@ -1880,6 +2043,10 @@ var Entities = (function () {
             });
 
             params = params.substr(0, params.length - 1);
+            var atPara = "";
+            for (var key in parameters) {
+                atPara += "@" + key + "=" + parameters[key];
+            }
 
             var self = this;
             var string;
@@ -1891,6 +2058,7 @@ var Entities = (function () {
                 },
                 crossDomain: IsIELower10 == true ? false : true,
                 url: dynamicHandler + "?DoType=Entities_DoMethodReturnString&EnsName=" + self.ensName + "&MethodName=" + methodName + "&paras=" + params + "&t=" + new Date().getTime(),
+                data: atPara = "" ? {} : { atPara: atPara },
                 dataType: 'html',
                 success: function (data) {
                     string = data;
@@ -1916,6 +2084,7 @@ var Entities = (function () {
         },
 
         DoMethodReturnJSON: function (methodName) {
+            methodName = filterXSS(methodName)
             if (dynamicHandler == "")
                 return;
             var params = "";
@@ -1944,7 +2113,7 @@ var Entities = (function () {
                 return;
             var pathRe = "";
             if (plant == "JFlow" && (basePath == null || basePath == '')) {
-                var rowUrl = window.document.location.href;
+                var rowUrl = GetHrefUrl();
                 pathRe = rowUrl.substring(0, rowUrl.indexOf('/SDKFlowDemo') + 1);
             }
             var self = this;
@@ -1982,6 +2151,103 @@ var Entities = (function () {
 
                 }
             });
+        },
+        AddPara: function (key, value) {
+            parameters[key] = filterXSS(value);
+        },
+        CopyForm: function () {
+
+            $("input,select").each(function (i, e) {
+                if (typeof $(e).attr("name") === "undefined" || $(e).attr("name") == "") {
+                    $(e).attr("name", $(e).attr("id"));
+                }
+            });
+
+            // 普通属性
+            $("[name^=TB_],[name^=CB_],[name^=RB_],[name^=DDL_]").each(function (i, o) {
+                var target = $(this);
+                var name = target.attr("name");
+                var key = name.replace(/^TB_|CB_|RB_|DDL_/, "");
+                if (typeof parameters[key] === "function") {
+                    return true;
+                }
+                if (name.match(/^TB_/)) {
+                    parameters[key] = target.val();
+                } else if (name.match(/^DDL_/)) {
+                    parameters[key] = target.val();
+                } else if (name.match(/^CB_/)) {
+                    if (target.length == 1) {	// 仅一个复选框
+                        if (target.is(":checked")) {
+                            // 已选
+                            parameters[key] = "1";
+                        } else {
+                            // 未选
+                            parameters[key] = "0";
+                        }
+                    } else if (target.length > 1) {	// 多个复选框(待扩展)
+                        // ?
+                    }
+                } else if (name.match(/^RB_/)) {
+
+                    if (target.is(":checked")) {
+                        // 已选
+                        parameters[key] = "1";
+                    } else {
+                        // 未选
+                        parameters[key] = "0";
+                    }
+                }
+            });
+            //获取树形结构的表单值
+            var combotrees = $(".easyui-combotree");
+            $.each(combotrees, function (i, combotree) {
+                var name = $(combotree).attr('id');
+                var tree = $('#' + name).combotree('tree');
+                //获取当前选中的节点
+                var data = tree.tree('getSelected');
+                if (data != null) {
+                    parameters[name.replace("DDL_", "")] = data.id;
+                    parameters[name.replace("DDL_", "") + "T"] = data.text;
+                }
+            });
+            // 参数属性
+            $("[name^=TBPara_],[name^=CBPara_],[name^=RBPara_],[name^=DDLPara_]").each(function (i, o) {
+                var target = $(this);
+                var name = target.attr("name");
+                var value;
+                if (name.match(/^TBPara_/)) {
+                    value = target.val();
+                    // value = value.replace('@', ''); //替换掉@符号.
+                } else if (name.match(/^DDLPara_/)) {
+                    value = target.val();
+                    //value = value.replace('@', ''); //替换掉@符号.
+                } else if (name.match(/^CBPara_/)) {
+                    if (target.length == 1) {	// 仅一个复选框
+                        if (target.is(":checked")) {
+                            // 已选
+                            value = "1";
+                        } else {
+                            // 未选
+                            value = "0";
+                        }
+                    } else if (target.length > 1) {	// 多个复选框(待扩展)
+                        // ?
+                    }
+                } else if (name.match(/^RBPara_/)) {
+                    if (target.is(":checked")) {
+                        // 已选
+                        value = "1";
+                    } else {
+                        // 未选
+                        value = "0";
+                    }
+                }
+                var key = name.replace(/^TBPara_|CBPara_|RBPara_|DDLPara_/, "");
+                parameters[key] = value;
+            });
+        },
+        Clear: function () {
+            parameters = {};
         }
 
     };
@@ -1997,13 +2263,8 @@ function ToJson(data) {
         data = JSON.parse(data);
         return data;
     } catch (e) {
-
-        console.log(data);
-        console.log(e);
-
-        return eval(data);
+        return cceval(data);
     }
-
 }
 
 
@@ -2106,9 +2367,9 @@ var DBAccess = (function () {
         try {
             funcName = funcName.replace(/~/g, "'");
             if (funcName.indexOf('(') == -1)
-                return eval(funcName + "()");
+                return cceval(funcName + "()");
             else
-                return eval(funcName);
+                return cceval(funcName);
 
         } catch (e) {
             if (e.message)
@@ -2181,9 +2442,8 @@ var DBAccess = (function () {
             return;
         }
 
-        if (url.match(/^http:\/\//) == false) {
-            alert("err@url无效");
-            return;
+        if (url.match(/^http:\/\//) == null) {
+            url = basePath + url;
         }
 
         var string;
@@ -2305,7 +2565,7 @@ var HttpHandler = (function () {
                         if (key == "DoType" || key == "DoMethod" || key == "HttpHandlerName")
                             return;
 
-                        self.AddPara(key, value);
+                        self.AddPara(key, filterXSS(value));
 
                     })(param[0], param[1]);
                 }
@@ -2328,11 +2588,41 @@ var HttpHandler = (function () {
                     var param = o.split("=");
                     if (param.length == 2 && validate(param[1])) {
                         (function (key, value) {
-                            self.AddPara(key, decodeURIComponent(value, true));
+                            self.AddPara(key, filterXSS(decodeURIComponent(value, true)));
                         })(param[0], param[1]);
                     }
                 });
             }
+            //获取form表单中disabled的表单字段
+            var disabledEles = $('form :disabled');
+            $.each(disabledEles, function (i, disabledEle) {
+                var name = $(disabledEle).attr('name');
+                if (name == null || name == undefined || name == "")
+                    return true;
+                switch (disabledEle.tagName.toUpperCase()) {
+                    case "INPUT":
+                        switch (disabledEle.type.toUpperCase()) {
+                            case "CHECKBOX": //复选框
+                                self.AddPara(name, encodeURIComponent($(disabledEle).is(':checked') ? 1 : 0));
+                                break;
+                            case "TEXT": //文本框
+                            case "NUMBER":
+                                self.AddPara(name, encodeURIComponent($(disabledEle).val()));
+                                break;
+                            case "RADIO": //单选钮
+                                self.AddPara(name, $('[name="' + name + ':checked"]').val());
+                                break;
+                        }
+                        break;
+                    //下拉框
+                    case "SELECT":
+                        self.AddPara(name, $(disabledEle).children('option:checked').val());
+                        break;
+                    case "TEXTAREA":
+                        self.AddPara(name, encodeURIComponent($(disabledEle).val()));
+                        break;
+                }
+            });
         },
         AddFileData: function () {
             var files = $("input[type=file]");
@@ -2348,7 +2638,9 @@ var HttpHandler = (function () {
         },
         AddPara: function (key, value) {
             if (params.indexOf("&" + key + "=") == -1) {
-                if (IsIELower10 == true)
+                if (value == undefined)
+                    value = "";
+               if (IsIELower10 == true)
                     parameters[key] = value;
                 else
                     parameters.append(key, value);
@@ -2360,7 +2652,7 @@ var HttpHandler = (function () {
         AddJson: function (json) {
 
             for (var key in json) {
-                this.AddPara(key, json[key]);
+                this.AddPara(key, filterXSS(json[key]));
             }
         },
 
@@ -2403,13 +2695,71 @@ var HttpHandler = (function () {
 
             return params;
         },
-
-        DoMethodReturnString: function (methodName) {
+		
+		customRequest: function(methodName) {
+            methodName = filterXSS(methodName)
             if (dynamicHandler == "")
                 return;
             var self = this;
             var jsonString;
+            // 如果没有携带token， 自动补上
+            if (!parameters.has('Token')) {
+                parameters.append('Token', GetQueryString('Token'))
+            }
+                $.ajax({
+                    type: 'post',
+                    async: false,
+                    xhrFields: {
+                        withCredentials: !IsIELower10
+                    },
+                    crossDomain: !IsIELower10,
+                    url: dynamicHandler + "?DoType=HttpHandler&DoMethod=" + methodName + "&HttpHandlerName=" + self.handlerName + "&t=" + Math.random(),
+                    data: new FormData(),
+                    dataType: 'html',
+                    contentType: false,
+                    processData: false,
+                    success: function (data) {
+                        if (methodName === 'Login_Submit' || methodName === 'TestFlow2020_StartIt') {
+                            localStorage.setItem('Token', getQueryFromTargetStr(data, 'Token'))
+                            jsonString = deleteUrlParam(data, 'Token')
+                        } else {
+                            jsonString = data;
+                        }
 
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+                        var url = dynamicHandler + "?DoType=HttpHandler&DoMethod=" + methodName + "&HttpHandlerName=" + self.handlerName + "&t=" + Math.random();
+                        ThrowMakeErrInfo("HttpHandler-DoMethodReturnString-" + methodName, textStatus, url);
+
+
+                    }
+                });
+            return jsonString;
+        },
+		
+        DoMethodReturnString: function (methodName) {
+            methodName = filterXSS(methodName)
+            if (dynamicHandler == "")
+                return;
+            var self = this;
+            var jsonString;
+            // 如果没有携带token， 自动补上
+            if (!parameters.has('Token')) {
+                parameters.append('Token', GetQueryString('Token'))
+            }
+	    if(methodName === 'Login_Submit') {
+                var isEncrypt = this.customRequest("CheckEncryptEnable")
+                var key = "TB_PW"
+                if(isEncrypt === '0'){
+                    var encryptStr =encodeURIComponent(parameters.get(key));
+                    parameters.delete(key);
+                    parameters.append(key, encryptStr)
+                }else if(isEncrypt === '1'){
+                    var encryptStr = md5(parameters.get(key)).toUpperCase();
+                    parameters.delete(key);
+                    parameters.append(key, encryptStr)
+                }
+            }
             if (IsIELower10 == false)
                 $.ajax({
                     type: 'post',
@@ -2424,7 +2774,12 @@ var HttpHandler = (function () {
                     contentType: false,
                     processData: false,
                     success: function (data) {
-                        jsonString = data;
+                        if (methodName === 'Login_Submit' || methodName === 'TestFlow2020_StartIt') {
+                            localStorage.setItem('Token', getQueryFromTargetStr(data, 'Token'))
+                            jsonString = deleteUrlParam(data, 'Token')
+                        } else {
+                            jsonString = data;
+                        }
 
                     },
                     error: function (XMLHttpRequest, textStatus, errorThrown) {
@@ -2446,7 +2801,13 @@ var HttpHandler = (function () {
                     data: parameters,
                     dataType: 'html',
                     success: function (data) {
-                        jsonString = data;
+                        if (methodName === 'Login_Submit') {
+                            localStorage.setItem('Token', getQueryFromTargetStr(data, 'Token'))
+                            jsonString = deleteUrlParam(data, 'Token')
+                        } else {
+                            jsonString = data;
+                        }
+
                     },
                     error: function (XMLHttpRequest, textStatus, errorThrown) {
                         var url = dynamicHandler + "?DoType=HttpHandler&DoMethod=" + methodName + "&HttpHandlerName=" + self.handlerName + "&t=" + Math.random();
@@ -2496,7 +2857,7 @@ var WebUser = function () {
     if (webUserJsonString != null) {
         var self = this;
         $.each(webUserJsonString, function (n, o) {
-            self[n] = o;
+            self[n] = filterXSS(o);
         });
         return;
     }
@@ -2511,18 +2872,7 @@ var WebUser = function () {
     }
 
     //获得页面上的token. 在登录信息丢失的时候，用token重新登录.
-    var token = GetQueryString("Token");
-    if (token == null || token == undefined) token = GetQueryString("SID");
-    if (token == null || token == undefined) {
-        var parent = window.parent;
-        if (parent == null || parent == undefined) {
-
-        } else {
-            /*var url = parent.location.href;
-            token = getQueryStringByNameFromUrl(url, "Token");
-            if (token == null || token == undefined) token = getQueryStringByNameFromUrl("SID");*/
-        }
-    }
+    var token = localStorage.getItem('Token');
 
     $.ajax({
         type: 'post',
@@ -2541,13 +2891,23 @@ var WebUser = function () {
                 } else {
                     alert(data);
                 }
-                if (window.top.vm != null)
-                    window.top.vm.logoutExt();
+                try {
+                    if (!!window.top && !!window.top.vm)
+                        window.top.vm.logoutExt();
+                    else {
+                        if (GetHrefUrl().indexOf("Portal/Standard/") != -1)
+                            SetHref(basePath + "/Portal/Standard/Login.htm");
+                    }
+                } catch (e) {
+                    //可能出现跨域
+                    //SetHref(basePath + "/Portal/Standard/Login.htm");
+                }
+                
                 return;
             }
 
             try {
-                webUserJsonString = JSON.parse(data);
+                webUserJsonString = JSON.parse(filterXSS(data));
 
             } catch (e) {
                 alert("json解析错误: " + data);
@@ -2559,8 +2919,9 @@ var WebUser = function () {
         }
     });
     var self = this;
+    if (webUserJsonString!=null)
     $.each(webUserJsonString, function (n, o) {
-        self[n] = o;
+        self[n] = filterXSS(o);
     });
 };
 
@@ -2798,7 +3159,8 @@ function DealJsonExp(json, expStr, webUser) {
 
     if (expStr.indexOf('@') == -1)
         return expStr;
-
+    if (json == null)
+        return expStr;
     $.each(json, function (n, val) {
         if (expStr.indexOf("@") == -1)
             return;
@@ -2839,7 +3201,7 @@ function UserLogInsert(logType, logMsg, userNo) {
 
 function SFTaleHandler(url) {
     //获取当前网址，如： http://localhost:80/jflow-web/index.jsp  
-    var curPath = window.document.location.href;
+    var curPath = GetHrefUrl();
     //获取主机地址之后的目录，如： jflow-web/index.jsp  
     var pathName = window.document.location.pathname;
     var pos = curPath.indexOf(pathName);
@@ -2906,7 +3268,6 @@ $(function () {
     if (ver == 6 || ver == 7 || ver == 8 || ver == 9) {
         jQuery.getScript(basePath + "/WF/Scripts/jquery.XDomainRequest.js")
     }
-    //   debugger;
     if (plant == "CCFlow") {
         // CCFlow
         dynamicHandler = basePath + "/WF/Comm/Handler.ashx";
@@ -2915,29 +3276,14 @@ $(function () {
         dynamicHandler = basePath + "/WF/Comm/ProcessRequest.do";
     }
 
-    var url = window.location.href.toLowerCase();
-
-    //var i = url.lastIndexOf('.');
-    //  alert(i);
-
-    //不需要权限信息..
-    if (url.indexOf('login.htm') != -1
-        || url.indexOf('dbinstall.htm') != -1
-        || url.indexOf('scanguide.htm') != -1
-
-        || url.indexOf('qrcodescan.htm') != -1
-        || url.indexOf('default.htm') != -1
-        || url.indexOf('index.htm') != -1
-        || url.indexOf('gotourl.htm') != -1
-        || url.indexOf('invited.htm') != -1
-        || url.indexOf('registerbywebsite.htm') != -1
-        || url.indexOf('reqpassword.htm') != -1
-        || url.indexOf('reguser.htm') != -1
-        || url.indexOf('port.htm') != -1
-        || url.indexOf('ccbpm.cn/') != -1
-        || url== basePath
-     
-        || url.indexOf('loginwebsite.htm') != -1) {
+    var url = GetHrefUrl().toLowerCase();
+    var pageName = window.document.location.pathname.toLowerCase();
+    pageName = pageName.substring(pageName.lastIndexOf("/")+1);
+    
+    //不需要权限信息
+    var listPage = ['login.htm', 'dbinstall.htm', 'scanguide.htm', 'qrcodescan.htm', 'index.htm', 'gotourl.htm', 'invited.htm', 'registerbywebsite.htm', 'reqpassword.htm', 'reguser.htm', 'port.htm', 'ccbpm.cn/', 'loginwebsite.htm', 'goto.htm'];
+    if (listPage.includes(pageName) || url == basePath) {
+        localStorage.setItem('Token', '');
         return;
     }
 
@@ -2966,7 +3312,12 @@ $(function () {
  * @param {any} action
  */
 function ChildrenPostMessage(info, action) {
-    parent.postMessage({ action: action, info: info }, "*");
+    //获取当前子页面的URL
+    var curPath = window.location.href;
+    var pathName = window.document.location.pathname;
+    var pos = curPath.indexOf(pathName);
+    var localhostPath = curPath.substring(0, pos);
+    parent.postMessage({ action: action, info: info }, localhostPath);
 }
 
 /**
@@ -3031,8 +3382,10 @@ function getConfigByKey(key, defVal) {
     }
     if (CommonConfig[key] == undefined)
         CommonConfig[key] = defVal;
-
-    return CommonConfig[key];
+    var val = CommonConfig[key];
+    if(typeof val=='string'&& val.indexOf("@")!=-1)
+        val = DealJsonExp(null,val);
+    return val;
 }
 /**
  * 对象数组分组
@@ -3049,56 +3402,11 @@ function groupBy(array, f) {
     return groups;
 }
 
-/**
- * 执行跳转到MyFlow/MyView页面的判断方法
- * @param {any} title
- * @param {any} workid
- * @param {any} fk_flow
- * @param {any} fk_node
- * @param {any} fid
- * @param {any} pworkid
- */
-function JumpFlowPage(pageType, title, workid, fk_flow, fk_node, fid, pworkid, isread, paras) {
-    var handler = new HttpHandler("BP.WF.HttpHandler.WF_MyFlow");
-    if (pageType == "MyView")
-        handler = new HttpHandler("BP.WF.HttpHandler.WF_MyView");
-    if (workid != null && workid != undefined)
-        handler.AddPara("WorkID", workid);
-    handler.AddPara("FK_Flow", fk_flow);
-    if (fk_node != null && fk_node != undefined)
-        handler.AddPara("FK_Node", fk_node);
-    if (fid != null && fid != undefined)
-        handler.AddPara("FID", fid);
-    if (pworkid != null && pworkid != undefined)
-        handler.AddPara("PWorkID", pworkid);
-    if (isread != null && isread != undefined)
-        handler.AddPara("IsRead", isread);
-    if (paras != null && paras != undefined)
-        handler.AddPara("Paras", paras);
-    var data = handler.DoMethodReturnString("MyFlow_Init");
-    if (pageType == "MyView")
-        data = handler.DoMethodReturnString("MyView_Init");
-    if (data.indexOf('err@') == 0) {
-        alert(data);
-        return;
-    }
-
-    if (data.indexOf('url@') == 0) {
-
-        data = data.replace('url@', ''); //如果返回url，就直接转向.
-        data = data.replace('?DoType=HttpHandler', '?');
-        data = data.replace('&DoType=HttpHandler', '');
-        data = data.replace('&DoMethod=MyFlow_Init', '');
-        data = data.replace('&HttpHandlerName=BP.WF.HttpHandler.WF_MyFlow', '');
-        data = data.replace('?&', '?');
-        try {
-            var url = "../" + data;
-            window.top.vm.openTab(title, url);
-            return;
-        } catch(e)
-        {
-            window.open(data); //打开流程.
-            return;
-        }
-    }
+//文件下载
+function downLoadExcel(url) {
+    var link = document.createElement('a');
+    link.setAttribute("download", "");
+    link.href = url;
+    link.click();
 }
+

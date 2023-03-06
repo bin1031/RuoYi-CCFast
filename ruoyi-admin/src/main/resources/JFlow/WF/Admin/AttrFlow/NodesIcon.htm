@@ -41,7 +41,7 @@
                 newRow = "<tr ><td class=Idx>" + i + "</td>";
                 newRow += "<td>" + node.NodeID + "</td>";
                 newRow += "<td>" + node.Name + "</td>";
-                newRow += "<td><img src='../ClientBin/NodeIcon/" + node.ICON + ".png' style='width:24px'  onerror=\"src='../ClientBin/NodeIcon/Default.jpg' \" />" + node.ICON + "</td>";
+                newRow += "<td><img src='/" + node.ICON + ".png' style='width:24px'  onerror=\"src='../ClientBin/NodeIcon/Default.jpg' \" />" + node.ICON + "</td>";
                 newRow += "<td><a class='cc-btn-tab' href=\"javascript:Chenge('" + node.NodeID + "');\" >更换</a></td>";
                 newRow += "</tr>";
 
@@ -53,7 +53,7 @@
         function Chenge(nodeID) {
 
             var url = 'NodesIconSelect.htm?FK_Flow=' + GetQueryString("FK_Flow") + '&FK_Node=' + nodeID;
-            window.location.href = url;
+            SetHref(url);
         }
     </script>
     <style type="text/css">

@@ -32,7 +32,7 @@
         </fieldset>
 
         <fieldset>
-            <legend id="help">说明</legend>
+            <legend id="help"></legend>
             <ul>
                 <li>目前只支持WebAPI接口，调用方式为POST.</li>
                 <li>接口返回值类型为json类型,且必须有No,Name,具体返回值格式如下：</li>
@@ -63,7 +63,7 @@
             }
         });
         function Save() {
-            var node = new Entity("BP.WF.Node", Baseinfo.nodeId);
+            var node = new Entity("BP.WF.Template.NodeExt", Baseinfo.nodeId);
             node.DeliveryWay = Baseinfo.deliverWay;
             if (Baseinfo.urlExt == "") {
                 alert("请输入的URL.");

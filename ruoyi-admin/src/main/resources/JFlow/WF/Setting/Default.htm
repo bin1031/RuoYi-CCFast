@@ -52,6 +52,9 @@
                                     <button type="button" class="btn btn-success" id="btn_Startup" onclick="Save()">保存修改</button>
 
                                     <a href="Author.htm">设置委托</a>
+
+                                    <a href="javascript:ClearCash()">清除缓存</a>
+
                                 </div>
                             </div>
                         </div>
@@ -68,7 +71,7 @@
             <div class="row">
                 <div class="col-sm-3">
                     <div class="userbox">
-                        <div class="box1"><img id="QianMing" border=1 src="../../DataUser/Siganture/UnName.jpg" ; onerror="this.src='../../DataUser/Siganture/UnName.JPG'" /></div>
+                        <div class="box1"><img id="QianMing" border=1 src=""  /></div>
                         <div class="box2">电子签字</div>
                         <div class="box3"><a href='Siganture.htm'>设置/修改</a></div>
                     </div>
@@ -117,7 +120,7 @@
 
             if (webUser.CCBPMRunModel == 2)
             {
-                window.location.href = "../../App/Setting/Default.htm";
+                SetHref( "../../App/Setting/Default.htm");
                 return;
             }
 
@@ -143,7 +146,7 @@
             //签名.
             var qmImg = document.getElementById("QianMing");
             qmImg.src = qmUrl;
-
+            qmImg.onerror="this.style.display='none'";
             var txUrl = "../../DataUser/UserIcon/" + data.UserNo + ".png";
 
             //头像.
@@ -153,6 +156,13 @@
             $("#Author").html(data.Author);
             return;
         });
+
+        function ClearCash()
+        {
+            var handler = new HttpHandler("BP.WF.HttpHandler.WF_Setting");
+            var data = handler.DoMethodReturnString("Default_ClearCash");
+            alert(data);
+        }
         function Save() {
             var UserName = $("#UserName").val();
             var Tel = $("#Tel").val();

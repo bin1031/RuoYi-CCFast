@@ -65,7 +65,7 @@
 
         function loadTree(rootNo, global, orgNo, nodeID) {
 
-            var ens = new Entities("BP.WF.Port.Depts");
+            var ens = new Entities("BP.Port.Depts");
 
             if (orgNo != null && orgNo != "undefined" && orgNo != "")
                 ens.Retrieve("OrgNo", orgNo);
@@ -99,7 +99,7 @@
         function createJsonToTree(jsonArray, parentNo) {
             if (parentNo != "0") {
                 //增加当前用户所在的部门
-                var en = new Entity("BP.WF.Port.Dept", parentNo);
+                var en = new Entity("BP.Port.Dept", parentNo);
                 var checked = false;
                 var selectedNodes = window.selectedNodes;
                 var sel = $.grep(selectedNodes, function (obj) {
@@ -190,8 +190,11 @@
             var orgNo = GetQueryString("OrgNo");
 
             //删除,该组织下已经保存的岗位.
-            var sql = "DELETE FROM WF_NodeDept WHERE FK_Node=" + nodeID;
-            DBAccess.RunSQL(sql);
+            //var sql = "DELETE FROM WF_NodeDept WHERE FK_Node=" + nodeID;
+            //DBAccess.RunSQL(sql);
+            var handler = new HttpHandler("BP.WF.HttpHandler.WF_Admin_AttrNode");
+            handler.AddPara("nodeID", nodeID);
+            handler.DoMethodReturnString("NodeDept_Dele");
 
             //获取复选框选中的节点
             var nodes = $('#tree').tree('getChecked');

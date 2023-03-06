@@ -4,29 +4,29 @@ var uiPlant = 'BS'; //风格文件.
 //当前项目路径
 var basePath = basePath();
 
-function basePath()
-{
-                 //jflow下常用目录
-     var dirs=['/WF','/DataUser','GPM','App','Portal','CCMobile'];
-	 //获取当前网址，如： http://localhost:80/jflow-web/index.jsp
+function basePath() {
+    //jflow下常用目录
+    var dirs = ['/WF', '/DataUser', '/GPM', '/App', '/Portal', '/CCMobile', '/CCFast'];
+    //获取当前网址，如： http://localhost:80/jflow-web/index.jsp
 
-	var curPath=window.document.location.href;  
-	 //获取主机地址之后的目录，如： jflow-web/index.jsp  
-	 var pathName=window.document.location.pathname;  
-	 var pos=curPath.indexOf(pathName);  
-	 //获取主机地址，如： http://localhost:80  
-	 var localhostPaht=curPath.substring(0,pos);  
-	//获取带"/"的项目名，如：/jflow-web
-	var projectName=pathName.substring(0,pathName.substr(1).indexOf('/')+1);
-
-	$.each(dirs,function(i,dir){
-	    if(projectName==dir){
-            projectName="";
-            return false;
+    var curPath = window.document.location.href;
+    //获取主机地址之后的目录，如： jflow-web/index.jsp  
+    var pathName = window.document.location.pathname;
+    if(pathName=="/") //说明不存在项目名
+        return curPath;
+    var pos = curPath.indexOf(pathName);
+    //获取主机地址，如： http://localhost:80  
+    var localhostPath = curPath.substring(0, pos);
+    //获取带"/"的项目名，如：/jflow-web
+    var projectName = pathName.substring(0, pathName.substr(1).indexOf('/') + 1);
+    for (var i = 0; i < dirs.length; i++) {
+        if (projectName == dirs[i]) {
+            projectName = "";
+            break;
         }
-    })
+    }
 
-	var path = localhostPaht+projectName;
+    var path = localhostPath + projectName;
     if ("undefined" != typeof ccbpmPath && ccbpmPath != null && ccbpmPath != "") {
         if (ccbpmPath != path)
             return ccbpmPath;
@@ -38,15 +38,15 @@ function basePath()
  * 获取项目路径
  * @returns
  */
-function getContextPath(){
-	return basePath.substring(basePath.lastIndexOf("/"));
+function getContextPath() {
+    return basePath.substring(basePath.lastIndexOf("/"));
 }
 
 //For .net 后台的调用的url ,  java的与.net的不同.
 var plant = "JFlow";
 var url = window.location.href;
-var Handler =  url.substring(0,url.lastIndexOf('/')+1)+"ProcessRequest.do";
-var MyFlow = url.substring(0,url.lastIndexOf('/')+1)+"MyFlow/ProcessRequest.do";
+var Handler = url.substring(0, url.lastIndexOf('/') + 1) + "ProcessRequest.do";
+var MyFlow = url.substring(0, url.lastIndexOf('/') + 1) + "MyFlow/ProcessRequest.do";
 var webUser = null; //定义通用变量用户信息
 var IsIELower10 = false;
 var ver = IEVersion();
@@ -89,28 +89,32 @@ function Handler_AjaxPostData(param, callback, scope) {
 * @param {any} callback 加载完成后的回调函数
 */
 function loadScript(url, callback, scriptID) {
-    var script = document.createElement("script");
-    script.type = "text/javascript";
-    if (typeof (callback) != "undefined") {
-        if (script.readyState) {
-            script.onreadystatechange = function () {
-                if (script.readyState == "loaded" || script.readyState == "complete") {
-                    script.onreadystatechange = null;
+    try {
+        var script = document.createElement("script");
+        script.type = "text/javascript";
+        if (typeof (callback) != "undefined") {
+            if (script.readyState) {
+                script.onreadystatechange = function () {
+                    if (script.readyState == "loaded" || script.readyState == "complete") {
+                        script.onreadystatechange = null;
+                        callback();
+                    }
+                };
+            } else {
+                script.onload = function () {
                     callback();
-                }
-            };
-        } else {
-            script.onload = function () {
-                callback();
-            };
+                };
+            }
         }
+        script.src = url;
+        if (scriptID != null && scriptID != undefined)
+            script.id = scriptID;
+        var tmp = document.getElementsByTagName('script')[0];
+        tmp.parentNode.insertBefore(script, tmp);
+    } catch (e) {
+        alert(url + "文件不存在");
     }
-    script.src = url;
-    if (scriptID != null && scriptID != undefined)
-        script.id = scriptID;
-    // document.head.appendChild(script);
-    var tmp = document.getElementsByTagName('script')[0];
-    tmp.parentNode.insertBefore(script, tmp);
+
 }
 
 var Skip = {};
@@ -127,7 +131,7 @@ Skip.getXmlHttpRequest = function () {
             var oScript = document.createElement("script");
             oScript.type = "text/javascript";
             oScript.text = jsText;
-            rootObject.appendChild(oScript);
+            rootObject.append(oScript);
         }
     },
     //导入文件
@@ -140,23 +144,21 @@ Skip.getXmlHttpRequest = function () {
         }
     },
     //同步加载
-    Skip.addJs = function (url) {
-        var oXmlHttp = Skip.getXmlHttpRequest();
-        oXmlHttp.onreadystatechange = function () {//其实当在第二次调用导入js时,因为在浏览器当中存在这个*.js文件了,它就不在访问服务器,也就不在执行这个方法了,这个方法也只有设置成异步时才用到
-            if (oXmlHttp.readyState == 4) { //当执行完成以后(返回了响应)所要执行的
-                if (oXmlHttp.status == 200 || oXmlHttp.status == 304) { //200有读取对应的url文件,404表示不存在这个文件
-                    Skip.includeJsSrc(rootObject, url);
-                } else {
-                    alert('XML request error: ' + oXmlHttp.statusText + ' (' + oXmlHttp.status + ')');
-                }
-            }
-        }
-        //1.True 表示脚本会在 send() 方法之后继续执行，而不等待来自服务器的响应,并且在open()方法当中有调用到onreadystatechange()这个方法。通过把该参数设置为 "false"，可以省去额外的 onreadystatechange 代码,它表示服务器返回响应后才执行send()后面的方法.
-        //2.同步执行oXmlHttp.send()方法后oXmlHttp.responseText有返回对应的内容,而异步还是为空,只有在oXmlHttp.readyState == 4时才有内容,反正同步的在oXmlHttp.send()后的操作就相当于oXmlHttp.readyState == 4下的操作,它相当于只有了这一种状态.
-        oXmlHttp.open('GET', url, false); //url为js文件时,ie会自动生成 '<script src="*.js" type="text/javascript"> </scr ipt>',ff不会  
-        oXmlHttp.send(null);
-        var rootObject = document.getElementsByTagName('script')[0];
-        Skip.includeJsText(rootObject, oXmlHttp.responseText);
+    Skip.addJs = function (url, rootObject) {
+        $.ajax({
+            url: url,
+            method: 'GET',
+            async: false
+        }).success(function (result) {
+            if (rootObject == null || rootObject == undefined)
+                rootObject = document.getElementsByTagName('script')[0];
+            Skip.includeJsText(rootObject, result.responseText);
+        }).error(function (result) {
+            if (rootObject == null || rootObject == undefined)
+                rootObject = document.getElementsByTagName('script')[0];
+            Skip.includeJsText(rootObject, result.responseText);
+        });
+
     }
 
 /**
@@ -184,4 +186,45 @@ function IEVersion() {
     } else {
         return -1;//不是ie浏览器
     }
+}
+function Exists(url) {
+    var isExists;
+    $.ajax({
+        url: url,
+        type: 'HEAD',
+        async: false,
+        error: function () {
+            isExists = 0;
+        },
+        success: function () {
+            isExists = 1;
+        }
+    });
+    if (isExists == 1) {
+        return true;
+    }
+    else {
+        return false;
+    }
+}
+/**
+ * 在主菜单框架上打开Tab标签
+ * @param title
+ * @param url
+ * @constructor
+ */
+function OpenTopWindowTab(title,url){
+    if(typeof window.top.vm!="undefined" && typeof window.top.vm.openTab=="function"){
+        window.top.vm.openTab(title, url);
+        return;
+    }
+    window.open(url);
+    //下面是自定义
+    //若依的实例
+    //Skip.addJs("/ruoyi/js/common.js?v=4.7.4");
+    // Skip.addJs("/ruoyi/js/ry-ui.js?v=4.7.4");
+    // if(typeof $.modal!="undefined" && typeof $.modal.openTab=="function"){
+    //     $.modal.openTab(title, url);
+    //     return;
+    // }
 }

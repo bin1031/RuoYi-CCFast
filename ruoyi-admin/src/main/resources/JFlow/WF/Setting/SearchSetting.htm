@@ -88,24 +88,24 @@
             myen.GroupTitle = en.GroupTitle;
             myen.Save();
 
-            window.location.href = window.location.href;
+            Reload();
         }
 
         function ShowCols() {
             var url = "SearchSettingCols.htm?EnsName=" + GetQueryString("EnsName");
-            window.location.href = url;
+            SetHref(url);
         }
 
         function StartFoolFormDesigner() {
             var url = "../../Admin/FoolFormDesigner/Designer.htm?FK_MapData=" + GetQueryString("EnsName") + "&IsFirst=1";
             WinOpen(url, "dd");
-            //window.location.href = url;
+            //window.location.href = filterXSS(url);
         }
 
         //导入设置.
         function Imp() {
             var url = "ImpData.htm?EnsName=" + GetQueryString("EnsName");
-            window.location.href = url;
+            SetHref(url);
         }
 
         //清除傻瓜表达设计内容

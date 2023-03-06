@@ -3,7 +3,7 @@
 <head>
     <title>驰骋工作流</title>
     <!-- 引用通用的js文件. -->
-    <script language="JavaScript" src="/WF/Comm/JS/Calendar/WdatePicker.js" defer="defer"
+    <script language="JavaScript" src="../Comm/JS/Calendar/WdatePicker.js" defer="defer"
             type="text/javascript"></script>
     <link href="../../DataUser/Style/ccbpm.css" rel="stylesheet" type="text/css" />
     <link rel="shortcut icon" href="../Img/ccbpm.ico" type="image/x-icon" />
@@ -31,6 +31,8 @@
             node = new Entity("BP.WF.Node", nodeID);
 
             //子线程流程引擎注册表.
+            if (workID == null || workID == undefined)
+                workID = 0;
             var gwfs = new Entities("BP.WF.GenerWorkFlows");
             gwfs.Retrieve("FID", workID);
 
@@ -82,7 +84,7 @@
                 var en = new Entity("BP.WF.GenerWorkFlow", workid);
                 var data = en.DoMethodReturnString("DoSubFlowAddEmps", empNo);
                 alert(data);
-                window.location.href = window.location.href;
+                Reload();
                 return;
             }
 
@@ -279,7 +281,7 @@
                 if (data.indexOf('FromWorkOpt') == -1)
                     data = data + "&FromWorkOpt=1";
 
-                //window.location.href = data;
+                //window.location.href = filterXSS(data);
                 window.open(data);
                 return;
             }
@@ -297,8 +299,8 @@
             handler.AddPara("FK_Flow", flowNo);
             handler.AddPara("WorkID", workID);
 
-            var data = handler.DoMethodReturnString("ThreadDtl_DelSubFlow");
-            window.location.href = window.location.href;
+            var data = handler.DoMethodReturnString("ThreadDtl_DelSubThread");
+            Reload();
         }
 
     </script>

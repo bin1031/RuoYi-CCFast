@@ -562,6 +562,8 @@ function DDLAnsc(selectVal, ddlChild, fk_mapExt, param) {
     // 获取原来选择值.
     var oldVal = null;
     var ddl = document.getElementById(ddlChild);
+    if (ddl == null) return;
+
 
     if (ddl == null) {
         alert(ddlChild + "丢失,或者该字段被删除.");
@@ -680,7 +682,7 @@ function FullDtl(selectVal, fk_mapExt, mapExt) {
             alert(data);
             return;
         }
-        dataObj = eval("(" + data + ")"); //转换为json对象 	
+        dataObj = cceval("(" + data + ")"); //转换为json对象 	
     }
 
     for (var i in dataObj.Head) {
@@ -899,14 +901,6 @@ function hiddiv() {
     $("#divinfo").css("display", "none");
 }
 
-// 获取参数.
-function GetQueryString(name) {
-    var reg = new RegExp("(^|&)" + name + "=([^&]*)(&|$)", "i");
-    var r = window.location.search.substr(1).match(reg);
-    if (r != null)
-        return decodeURI(r[2]);
-    return null;
-}
 //通过正则表达式检测
 function CheckInput(oInput, filter) {
     var re = filter;
@@ -1046,7 +1040,7 @@ function TB_ClickNum(ele, defVal) {
 
 //获取WF之前路径
 function GetLocalWFPreHref() {
-    var url = window.location.href;
+    var url = GetHrefUrl();
     if (url.indexOf('/WF/') >= 0) {
         var index = url.indexOf('/WF/');
         url = url.substring(0, index);

@@ -37,7 +37,7 @@
     <div id="App">
         <div id="bar"> </div>
         <fieldset>
-            <legend id="help">说明</legend>
+            <legend id="help"></legend>
             <ul>
                 <li>用流程事件，通过调用设置接受的接口，来设置当前节点的接收人，实现的把接受人信息写入接收人列表里。</li>
             </ul>
@@ -55,7 +55,7 @@
             }
         });
         function Save() {
-            var node = new Entity("BP.WF.Node", Baseinfo.nodeId);
+            var node = new Entity("BP.WF.Template.NodeExt", Baseinfo.nodeId);
             node.DeliveryWay = Baseinfo.deliverWay;
             node.Update();
         }

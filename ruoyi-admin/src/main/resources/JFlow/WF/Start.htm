@@ -47,12 +47,51 @@
                 window.open(url);
                 return;
             }
+            JumpFlowPage("MyFlow", title, null, flowNo);
+        }
 
-            JumpFlowPage("MyFlow",title,null,flowNo);
+        function JumpFlowPage(pageType, title, workid, fk_flow, fk_node, fid, pworkid, isread, paras) {
 
-          
-            return;
+            var handler = new HttpHandler("BP.WF.HttpHandler.WF_" + pageType);
+            handler.AddPara("WorkID", workid);
+            handler.AddPara("FK_Flow", fk_flow);
+            handler.AddPara("FK_Node", fk_node);
 
+            var data = null;
+            data = handler.DoMethodReturnString(pageType + "_Init");
+            if (data.indexOf('err@') == 0) {
+                alert(data);
+                return;
+            }
+            if (data.indexOf('url@') == 0) {
+
+                data = data.replace('url@', ''); //如果返回url，就直接转向.
+                data = data.replace('?DoType=HttpHandler', '?');
+                data = data.replace('&DoType=HttpHandler', '');
+                data = data.replace('&DoMethod=MyFlow_Init', '');
+                data = data.replace('&HttpHandlerName=BP.WF.HttpHandler.WF_MyFlow', '');
+                data = data.replace('?&', '?');
+                try {
+                    var url = data;
+                    if (window.top.vm != undefined) {
+                        if (window.top.location.href.indexOf("WF/") != -1)
+                            url = "../" + url;
+                        else if (url.indexOf("http") != -1)
+                            url = url;
+                        else
+                            url = basePath +"/WF/" + url;
+
+                        url = url.replace('/WF//WF/', '/WF/');
+                        window.top.vm.openTab(title, url);
+                        return;
+                    }
+                    window.open(data); //打开流程.
+                } catch (e) {
+                    data = data.replace('/WF/WF/', '/WF/');
+                    window.open(data); //打开流程.
+                    return;
+                }
+            }
         }
 
         //查询
@@ -62,13 +101,13 @@
             window.open(url);
             return;
 
-            layer.open({
-                skin: 'layer-class',
-                type: 2,
-                title: title + ' : 查询主页',
-                area: ['96%', '90%'],
-                content: url
-            });
+            //layer.open({
+            //    skin: 'layer-class',
+            //    type: 2,
+            //    title: title + ' : 查询主页',
+            //    area: ['96%', '90%'],
+            //    content: url
+            //});
         }
 
         //我的流程
@@ -135,7 +174,7 @@
             var url = "List.htm?RptNo=ND" + Number(flowNo) + "RptMy&FK_Flow=" + flowNo + "&SearchType=My";
             window.open(url);
             return;
-     
+
         }
 
 
@@ -145,7 +184,7 @@
             var url = "./RptDfine/Search.htm?RptNo=ND" + Number(flowNo) + "RptMyJoin&FK_Flow=" + flowNo + "&SearchType=MyJoin";
             window.open(url);
             return;
-     
+
         }
 
         //批量发起.
@@ -268,8 +307,9 @@
 
                     listbox += "<li><a href=\"javascript:WinOpenStart('" + flow.No + "','" + sortName + " - " + flow.Name + "');\" >我发起的流程</a></li>";
                     listbox += "<li><a href=\"javascript:WinOpenJoin('" + flow.No + "','" + sortName + " - " + flow.Name + "');\" >我审批的流程</a></li>";
-                    listbox += "<li><a href=\"javascript:WinOpenMyFlow('" + flow.No + "','" + sortName + " - " + flow.Name + "');\" ><font color=red>*</font>我的流程</a></a></li>";
-                    listbox += "<li><a href=\"javascript:WinOpenSearch('" + flow.No + "','" + sortName + " - " + flow.Name + "');\" >查询主页</a></li></ul></td></tr>";
+                    listbox += "<li><a href=\"javascript:WinOpenMyFlow('" + flow.No + "','" + sortName + " - " + flow.Name + "');\" >我的流程</a></li>";
+                    //listbox += "<li><a href=\"javascript:WinOpenSearch('" + flow.No + "','" + sortName + " - " + flow.Name + "');\" >查询主页</a></li>;
+					listbox +="</ul></td></tr>";
 
                 }
                 listbox += '</tbody></table></div></div></div>';
@@ -279,7 +319,7 @@
         }
 
         function Ref() {
-            window.location.href = 'Start.htm?IsRef=1';
+            SetHref('Start.htm?IsRef=1');
         }
     </script>
 </body>

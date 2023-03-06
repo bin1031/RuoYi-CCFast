@@ -1,125 +1,49 @@
 	
-/* 标题表头:FoolFrmTitle */	
+/* 标题:FoolFrmTitle */	
 .FoolFrmTitle	
 { 	
- font-height:px !important;	
- font-style:normal !important;	
- font-family:MicrosoftYaHei !important;	
- selfbody-width:200px !important;	
- selfbody-hight:px !important;	
- background-color: !important;	
- font-size:18px !important;	
- border-which:all !important;	
- color: !important;	
- border-width:px !important;	
- border-color: !important;	
- border-style:none !important;	
- font-weight:normal !important;	
+ font-size:24 !important;	
+ font-color:red !important;	
  }	
-/* 标题图标:FoolFrmIcon */	
+/* 图标:FoolFrmTitleIcon */	
 .FoolFrmTitleIcon	
 { 	
- font-height:px !important;	
- font-style:normal !important;	
- font-family:MicrosoftYaHei !important;	
- selfbody-width:px !important;	
- selfbody-hight:px !important;	
- background-color:#FFFFFF !important;	
- font-size:px !important;	
- border-which:all !important;	
- color: !important;	
- border-width:0px !important;	
- border-color:#666666 !important;	
- border-style:solid !important;	
- font-weight:normal !important;	
+ font-size:24 !important;	
+ font-color:red !important;	
  }	
-/* 标题:FoolFrmTitleLable */	
+/* 标签:FoolFrmTitleLable */	
 .FoolFrmTitleLable	
 { 	
- font-height:35px !important;	
- font-style:normal !important;	
- font-family:MicrosoftYaHei !important;	
- selfbody-width:px !important;	
- selfbody-hight:px !important;	
- background-color:none !important;	
- font-size:18px !important;	
- border-which:bottom !important;	
- color:#414141 !important;	
- border-width:5px !important;	
- border-color:#FFFF00 !important;	
- border-style:none !important;	
- font-weight:bold !important;	
+ font-size:24 !important;	
+ font-color:red !important;	
  }	
-/* 分组字段:FoolFrmGroupBar */	
+/* 分组:FoolFrmGroupBar */	
 .FoolFrmGroupBar	
 { 	
- font-height:px !important;	
- font-style:normal !important;	
- line-height:35px !important;	
- font-family:MicrosoftYaHei !important;	
- selfbody-width:200px !important;	
- selfbody-hight:px !important;	
- background-color:#f7f7f7 !important;	
- margin-bottom:0px !important;	
- font-size:14px !important;	
- border-which:bottom !important;	
- color:#636363 !important;	
- border-width:1px !important;	
- padding-left:15px !important;	
- border-color:#d4d6d9 !important;	
- border-style:solid !important;	
- font-weight:bold !important;	
+ font-size:24 !important;	
+ font-color:red !important;	
  }	
 /* 字段行:FoolFrmFieldRow */	
 .FoolFrmFieldRow	
 { 	
- font-height:px !important;	
- font-style:normal !important;	
- font-family:MicrosoftYaHei !important;	
- selfbody-width:px !important;	
- selfbody-hight:px !important;	
- background-color: !important;	
- margin-bottom:0px !important;	
- font-size:px !important;	
- border-which:bottom !important;	
- border-width:1px !important;	
- border-color:#d4d6d9 !important;	
- border-style:solid !important;	
- font-weight:normal !important;	
+ font-size:24 !important;	
  font-color:red !important;	
  }	
-/* 字段名:FoolFrmFieldLabel */	
+/* 标签:FoolFrmFieldLabel */	
 .FoolFrmFieldLabel	
 { 	
- font-height:px !important;	
- font-style:normal !important;	
- line-height:36px !important;	
- font-family:MicrosoftYaHei !important;	
- selfbody-width:200in !important;	
- selfbody-hight:23pt !important;	
- background-color:#f7f7f7 !important;	
- font-size:14px !important;	
- border-which:all !important;	
- color:#666666 !important;	
- border-width:1px !important;	
- border-color:#d4d6d9 !important;	
- border-style:none !important;	
- font-weight:normal !important;	
+ font-size:24 !important;	
+ font-color:red !important;	
  }	
 /* 控件:FoolFrmFieldInput */	
 .FoolFrmFieldInput	
 { 	
- font-height:px !important;	
- font-style:normal !important;	
- font-family:MicrosoftYaHei !important;	
- selfbody-width:200em !important;	
- selfbody-hight:px !important;	
- background-color:#FFFFFF !important;	
- font-size:14px !important;	
- border-which:bottom !important;	
- color:#333333 !important;	
- border-width:0px !important;	
- border-color:#FFFFFF !important;	
- border-style:solid !important;	
- font-weight:normal !important;	
+ font-size:24 !important;	
+ font-color:red !important;	
+ }	
+/* 控件:input-icon */	
+.input-icon	
+{ 	
+ font-size:24 !important;	
+ font-color:red !important;	
  }

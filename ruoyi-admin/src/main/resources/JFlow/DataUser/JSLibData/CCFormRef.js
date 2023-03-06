@@ -1,4 +1,33 @@
 ﻿
+function GenerNextStepEmp() {
+    var qingjiaren = $("TB_QingJiaRen").val();
+
+    var url = "xxx.aspx?QingJiaRen=" + qingjiaren;
+
+    $("TB_DiYiJiShenPiRen").val("zhangsna");
+
+    return "";
+}
+
+
+//表单结束之后执行的方法., 该方法放在了 AfterBindEn_DealMapExt 里面.
+function frmLoadEnd() {
+
+
+    var flowNo = GetQueryString("FK_Flow");
+    if (flowNo == '008') {
+
+        var webUser = new WebUser();
+
+        var jxs = $("#TB_JingXiaoShang").val();
+        if (jxs == null || jxs == '')
+            jxs = "xxx";
+
+        var title = "<b>[" + webUser.FK_DeptName + "]事业部[" + jxs + "]经销商-月核销单.</b>";
+        $("#FrmTitle").html(title);
+    }
+}
+
 /*
 1. 该页面,是被引用到 /WF/MyFlowGener.htm, /WF/CCForm/FrmGener.htm 里面的.
 2. 这里方法大多是执行后，返回json ,可以被页面控件调用. 
@@ -133,8 +162,6 @@ function HeJi() {
     var jthj = $("#JTHJ").val();
     var bzhj = $("#BZHJ").val();
     $("#HeJj").val(bmhj + jthj + bzhj);
-
-
 }
 
 function GetShiJian(keyOfEn) {

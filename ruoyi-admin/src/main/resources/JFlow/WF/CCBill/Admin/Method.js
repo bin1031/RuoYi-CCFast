@@ -37,9 +37,6 @@ new Vue({
                         var obj = $(this.elem)[0].dataset;
                         console.log(obj);
 
-                        //    var obj = $(this.elem)[0].dataset;
-                        //    debugger;
-
                         _this.topNodeOption(data.id, obj.no, obj.name, obj.idx);
                     }
                 }, {
@@ -50,7 +47,6 @@ new Vue({
 
                         var obj = $(this.elem)[0].dataset;
                         console.log(obj);
-                        //  debugger;
 
                         _this.topNodeOption(data.id, obj.no, obj.name, obj.idx);
                     }
@@ -61,7 +57,7 @@ new Vue({
 
                 var childNodeMenuItems = [
                     { title: '<i class=icon-star></i> 方法属性', id: "Attr" },
-                    { title: '<i class=icon-plus ></i> 新建方法', id: "NewMethod" },
+                  //  { title: '<i class=icon-plus ></i> 新建方法', id: "NewMethod" },
                     /*    { title: '<i class=icon-settings></i> 设计方法', id: "Designer" },*/
                     /*    { title: '<i class=icon-docs></i> 复制方法', id: "Copy" },*/
                     { title: '<i class=icon-pencil></i> 修改名称', id: "EditMethodName" },
@@ -72,8 +68,6 @@ new Vue({
                     trigger: 'contextmenu',
                     data: childNodeMenuItems,
                     click: function (data, othis) {
-                        debugger;
-
                         var obj = $(this.elem)[0].dataset;
                         console.log(obj);
 
@@ -85,9 +79,6 @@ new Vue({
                     trigger: 'click',
                     data: childNodeMenuItems,
                     click: function (data, othis) {
-
-                        debugger;
-
                         var obj = $(this.elem)[0].dataset;
                         var no = obj.No;
                         if (no == undefined)
@@ -377,8 +368,6 @@ new Vue({
                 alert("没有获得当前分组的ID");
                 return;
             }
-
-            // debugger;
             // 方法排序..
             var handler = new HttpHandler("BP.CCBill.WF_CCBill_Admin");
             handler.AddPara("GroupID", currentNodeId);
@@ -637,9 +626,9 @@ function AttrFrm(enName, title, pkVal) {
 
 
 function DesignerFlow(no, name) {
-    var sid = GetQueryString("SID");
+    var sid = GetQueryString("Token");
     var webUser = new WebUser();
-    var url = "../Admin/CCBPMDesigner/Designer.htm?FK_Flow=" + no + "&UserNo=" + webUser.No + "&SID=" + sid + "&OrgNo=" + webUser.OrgNo + "&From=Ver2021";
+    var url = basePath +"/WF/Admin/CCBPMDesigner/Designer.htm?FK_Flow=" + no + "&UserNo=" + webUser.No + "&Token=" + sid + "&OrgNo=" + webUser.OrgNo + "&From=Ver2021";
     window.top.vm.openTab(name, url);
 }
 
@@ -655,7 +644,7 @@ function addTab(no, name, url) {
 
 //新建:分组.
 function NewGroup() {
-    var val = window.prompt("请输入分组名", "基本信息");
+    var val = promptGener("请输入分组名", "基本信息");
     if (!val)
         return null;
 
@@ -671,7 +660,7 @@ function NewGroup() {
 function EditGroupName(groupID) {
 
     var en = new Entity("BP.CCBill.Template.GroupMethod", groupID);
-    var val = window.prompt("请输入分组名", en.Name);
+    var val = promptGener("请输入分组名", en.Name);
     if (!val)
         return null;
 
@@ -695,7 +684,7 @@ function NewMethod(groupID) {
 function EditMethodName(methodID) {
 
     var en = new Entity("BP.CCBill.Template.Method", groupID);
-    var val = window.prompt("请输入方法名", en.Name);
+    var val = promptGener("请输入方法名", en.Name);
     if (!val)
         return null;
     en.Name = val;

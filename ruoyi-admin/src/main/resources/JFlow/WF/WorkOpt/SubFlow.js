@@ -25,14 +25,19 @@ if (typeof SFShowCtrl == "undefined") {
 function SubFlow_Init(node) {
      
     var workID = GetQueryString("WorkID");
+    if (workID == null || workID == undefined)
+        workID = 0;
+
     var flowNo = GetQueryString("FK_Flow");
     var nodeID = node.NodeID; // GetQueryString("FK_Node");
     var currNodeID = GetQueryString("FK_Node");
 
     var pworkID = GetQueryString("WorkID");
+    if (pworkID == null || pworkID == undefined)
+        pworkID = 0;
 
     var _Html = "";
-    var subFlows = new Entities("BP.WF.Template.SubFlowHands");
+    var subFlows = new Entities("BP.WF.Template.SFlow.SubFlowHands");
     subFlows.Retrieve("FK_Node", nodeID, "SubFlowType", 0, "Idx");
 
     //处理累加表单问题，如果当前节点与，绑定子流程的节点不一致，就把他设置为只读.
@@ -45,7 +50,7 @@ function SubFlow_Init(node) {
     }
 
     //查询出来所有子流程的数据.
-    var fsf = new Entity("BP.WF.Template.FrmSubFlow", nodeID);
+    var fsf = new Entity("BP.WF.Template.SFlow.FrmSubFlow", nodeID);
 
     var subFlowGuids = $.grep(subFlows, function (subFlow) {
 
@@ -63,7 +68,7 @@ function SubFlow_Init(node) {
 function ShowBtnListSubFlow(subFlows, fsf, node, workID, pworkID, flowNo, nodeID) {
     var _Html = "";
     var basePath = "./";
-    var currUrl = window.location.href;
+    var currUrl = GetHrefUrl();
 
     if (currUrl.indexOf("Admin/FoolFormDesigner/Designer.htm") != -1)
         basePath = "../../";
@@ -173,7 +178,7 @@ function ShowTableSubFlow(subFlows, sf, node, workID, pworkID, flowNo, nodeID) {
             if (flowNo == null || flowNo == "")
                 continue;
 
-            var en = new Entity("BP.WF.Template.SubFlowHand");
+            var en = new Entity("BP.WF.Template.SFlow.SubFlowHand");
             en.FK_Node = nodeID;
             en.SubFlowNo = flowNo;
 
@@ -183,10 +188,12 @@ function ShowTableSubFlow(subFlows, sf, node, workID, pworkID, flowNo, nodeID) {
     }
     var tdHtml = "";
     var imgbasePath = "./";
-    var currUrl = window.location.href;
+    var currUrl = GetHrefUrl();
 
     if (currUrl.indexOf("Admin/FoolFormDesigner/Designer.htm") != -1)
         imgbasePath = "../../";
+    if (currUrl.indexOf("FrmGener.htm") != -1)
+        imgbasePath = "../";
     for (var i = 0; i < subFlows.length; i++) {
 
         var subFlow = subFlows[i];
@@ -295,10 +302,10 @@ function ShowTableSubFlow(subFlows, sf, node, workID, pworkID, flowNo, nodeID) {
                 _Html += "<td nowrap>" + item.RDT + "</td>";
 
             //流程备注.
-            if (item.FlowNote == null)
-                _Html += "<td title='" + item.FlowNote + "'></td>";
-            else
-                _Html += "<td title='" + item.FlowNote + "'>" + item.FlowNote + "</td>";
+            //if (item.FlowNote == null)
+            //    _Html += "<td title='" + item.FlowNote + "'></td>";
+            //else
+            //    _Html += "<td title='" + item.FlowNote + "'>" + item.FlowNote + "</td>";
 
             _Html += "</tr>";
 
@@ -336,7 +343,7 @@ function InsertSubFlows(flowNo, fid, workid, layer, html) {
     if (gwfs.Count == 0)
         return;
 
-    var currUrl = window.location.href;
+    var currUrl = GetHrefUrl();
 
     if (currUrl.indexOf("Admin/FoolFormDesigner/Designer.htm") != -1)
         imgbasePath = "../../";
@@ -385,7 +392,7 @@ function InsertSubFlows(flowNo, fid, workid, layer, html) {
             html += "<td nowrap>" + item.RDT + "</td>";
 
         //流程备注.
-        htm += "<td title='" + item.FlowNote + "'>" + item.FlowNote + "</td>";
+       // htm += "<td title='" + item.FlowNote + "'>" + item.FlowNote + "</td>";
 
         html += "</tr>";
         //加载他下面的子流程.

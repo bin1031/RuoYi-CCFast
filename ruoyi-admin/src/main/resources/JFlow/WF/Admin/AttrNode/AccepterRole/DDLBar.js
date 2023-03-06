@@ -64,15 +64,14 @@ function InitBar(optionKey) {
 
         html += "<option value=" + DeliveryWay.ByBindEmp + " >&nbsp;&nbsp;&nbsp;&nbsp;按绑定的人员计算</option>";
         html += "<option value=" + DeliveryWay.ByDeptAndStation + " >&nbsp;&nbsp;&nbsp;&nbsp;按绑定的岗位与部门交集计算</option>";
-        html += "<option value=" + DeliveryWay.ByStationAndEmpDept + " >&nbsp;&nbsp;&nbsp;&nbsp;按绑定的岗位计算并且以绑定的部门集合为纬度</option>";
+       // html += "<option value=" + DeliveryWay.ByStationAndEmpDept + " >&nbsp;&nbsp;&nbsp;&nbsp;按绑定的岗位计算并且以绑定的部门集合为纬度</option>";
         html += "<option value=" + DeliveryWay.BySpecNodeEmpStation + " >&nbsp;&nbsp;&nbsp;&nbsp;按指定节点的人员岗位计算</option>";
         html += "<option value=" + DeliveryWay.BySetDeptAsSubthread + " >&nbsp;&nbsp;&nbsp;&nbsp;按绑定部门计算，该部门一人处理标识该工作结束(子线程)</option>";
 
         html += "<option value=" + DeliveryWay.FindSpecDeptEmps + ">&nbsp;&nbsp;&nbsp;&nbsp;找本部门范围内的岗位集合里面的人员.</option>";
         html += "<option value=" + DeliveryWay.ByDeptLeader + ">&nbsp;&nbsp;&nbsp;&nbsp;找本部门的领导(主管,负责人).</option>";
         html += "<option value=" + DeliveryWay.ByEmpLeader + ">&nbsp;&nbsp;&nbsp;&nbsp;找指定节点的人员直属领导.</option>";
-        html += "<option value=" + DeliveryWay.ByDeptShipLeader + ">&nbsp;&nbsp;&nbsp;&nbsp;找本部门的分管领导.</option>";
-
+        //  html += "<option value=" + DeliveryWay.ByDeptShipLeader + ">&nbsp;&nbsp;&nbsp;&nbsp;找本部门的分管领导.</option>";
         // 与按照岗位智能计算不同的是，仅仅找本部门的人员.
     }
 
@@ -81,11 +80,18 @@ function InitBar(optionKey) {
     html += "<option value=" + DeliveryWay.ByDeptAndEmpField + " >&nbsp;&nbsp;&nbsp;&nbsp;按绑定的部门人员选择器计算</option>";
 
     if (isSatrtNode == false) {
+        html += "<option value=null disabled='disabled' >+按上一个节点的处理人身份</option>";
+        html += "<option value=" + DeliveryWay.BySenderParentDeptLeader + ">&nbsp;&nbsp;&nbsp;&nbsp;发送人上级部门的负责人.</option>";
+        html += "<option value=" + DeliveryWay.BySenderParentDeptStations + ">&nbsp;&nbsp;&nbsp;&nbsp;发送人上级部门岗位下的人员(需绑定岗位).</option>";
+    }
+
+    if (isSatrtNode == false) {
         html += "<option value=null disabled='disabled' >+按指定节点处理人</option>";
         html += "<option value=" + DeliveryWay.ByStarter + " >&nbsp;&nbsp;&nbsp;&nbsp;与开始节点处理人相同</option>";
         html += "<option value=" + DeliveryWay.ByPreviousNodeEmp + ">&nbsp;&nbsp;&nbsp;&nbsp;与上一节点处理人相同</option>";
         html += "<option value=" + DeliveryWay.BySpecNodeEmp + " >&nbsp;&nbsp;&nbsp;&nbsp;与指定节点处理人相同</option>";
     }
+
 
     if (isSatrtNode == false) {
         html += "<option value=null disabled='disabled' >+按自定义SQL查询</option>";
@@ -107,7 +113,15 @@ function InitBar(optionKey) {
             html += "<option value=" + DeliveryWay.BySelectedForPrj + " >&nbsp;&nbsp;&nbsp;&nbsp;由上一节点发送人通过“项目组人员选择器”选择接受人</option>";
         }
     }
-    //debugger
+
+    if (isSatrtNode == false) {
+        html += "<option value=null disabled='disabled' >+按节点表单的数据计算</option>";
+        html += "<option value=" + DeliveryWay.ByPreviousNodeFormEmpsField + " >&nbsp;&nbsp;&nbsp;&nbsp;字段是人员编号</option>";
+        html += "<option value=" + DeliveryWay.ByPreviousNodeFormDepts + " >&nbsp;&nbsp;&nbsp;&nbsp;字段是部门编号</option>";
+        html += "<option value=" + DeliveryWay.ByPreviousNodeFormStationsAI + " >&nbsp;&nbsp;&nbsp;&nbsp;字段是岗位编号(按岗位智能计算)</option>";
+        html += "<option value=" + DeliveryWay.ByPreviousNodeFormStationsOnly + " >&nbsp;&nbsp;&nbsp;&nbsp;字段是岗位编号(仅按岗位计算)</option>";
+        html += "<option value=" + DeliveryWay.ByDtlAsSubThreadEmps + " >&nbsp;&nbsp;&nbsp;&nbsp;由上一节点的明细表来决定子线程的接受人</option>";
+    }
 
     html += "<option value=null disabled='disabled' >+其他方式</option>";
 
@@ -128,17 +142,17 @@ function InitBar(optionKey) {
             html += "<option value=" + DeliveryWay.BySelectedEmpsOrgModel + " >&nbsp;&nbsp;&nbsp;&nbsp;由上一节点发送人通过“人员选择器”选择接受人(集团模式)</option>";
         }
 
-
         html += "<option value=" + DeliveryWay.BySelfUrl + " >&nbsp;&nbsp;&nbsp;&nbsp;自定义人员选择器</option>";
         html += "<option value=" + DeliveryWay.ByAPIUrl + " >&nbsp;&nbsp;&nbsp;&nbsp;按照设置的WebAPI接口获取的数据计算</option>";
-        html += "<option value=" + DeliveryWay.ByPreviousNodeFormEmpsField + " >&nbsp;&nbsp;&nbsp;&nbsp;按上一节点表单指定的字段值作为本步骤的接受人</option>";
-
-        html += "<option value=" + DeliveryWay.ByDtlAsSubThreadEmps + " >&nbsp;&nbsp;&nbsp;&nbsp;由上一节点的明细表来决定子线程的接受人</option>";
+     
         html += "<option value=" + DeliveryWay.ByFEE + " >&nbsp;&nbsp;&nbsp;&nbsp;由FEE来决定</option>";
         html += "<option value=" + DeliveryWay.ByFromEmpToEmp + ">&nbsp;&nbsp;&nbsp;&nbsp;按照配置的人员路由列表计算</option>";
         html += "<option value=" + DeliveryWay.ByCCFlowBPM + " >&nbsp;&nbsp;&nbsp;&nbsp;按ccBPM的BPM模式处理</option>";
 
     }
+
+
+
     html += "</select >";
     html += "<button  id='Btn_Save'type=button  onclick='SaveRole()' value='保存' />保存</button>";
     if (GetQueryString("FK_Node").substr(GetQueryString("FK_Node").length - 2) != "01")
@@ -155,7 +169,7 @@ function InitBar(optionKey) {
 //批处理.
 function Batch() {
     var url = "Batch.htm?NodeID=" + GetQueryString("FK_Node") + "&FK_Flow=" + GetQueryString("FK_Flow");
-    window.location.href = url;
+    SetHref(url);
 }
 
 function SaveRole() {
@@ -193,7 +207,7 @@ function OldVer() {
     var flowNo = GetQueryString("FK_Flow");
 
     var url = '../NodeAccepterRole.aspx?FK_Flow=' + flowNo + '&FK_Node=' + nodeID;
-    window.location.href = url;
+    SetHref(url);
 }
 function Help() {
 
@@ -228,11 +242,10 @@ function OpenBranchesAndLeafStations() {
 
     var nodeID = GetQueryString("FK_Node");
     var url = "../../../Comm/RefFunc/BranchesAndLeaf.htm?EnName=BP.WF.Template.NodeSheet&Dot2DotEnsName=BP.WF.Template.NodeStations&Dot2DotEnName=BP.WF.Template.NodeStation&AttrOfOneInMM=FK_Node&AttrOfMInMM=FK_Station&EnsOfM=BP.Port.Stations&DefaultGroupAttrKey=FK_StationType&NodeID=" + nodeID + "&PKVal=" + nodeID;
-    OpenEasyUiDialogExtCloseFunc(url, '设置岗位', w, h, function () {
+    OpenEasyUiDialogExtCloseFunc(url, '设置岗位', w * 1.5, h, function () {
         Baseinfo.stas = getStas();
     });
 }
-
 
 /*
  * 获取节点绑定的岗位
@@ -256,7 +269,7 @@ function BindDeptTree() {
     if (webUser.CCBPMRunModel != 0)
         rootNo = webUser.OrgNo;
 
-    var url = "../../../Comm/RefFunc/Branches.htm?EnName=BP.WF.Template.NodeSheet&Dot2DotEnsName=BP.WF.Template.NodeDepts&Dot2DotEnName=BP.WF.Template.NodeDept&AttrOfOneInMM=FK_Node&AttrOfMInMM=FK_Dept&EnsOfM=BP.WF.Port.Depts&DefaultGroupAttrKey=&RootNo=" + rootNo + "&NodeID=" + nodeID + "&PKVal=" + nodeID;
+    var url = "../../../Comm/RefFunc/Branches.htm?EnName=BP.WF.Template.NodeSheet&Dot2DotEnsName=BP.WF.Template.NodeDepts&Dot2DotEnName=BP.WF.Template.NodeDept&AttrOfOneInMM=FK_Node&AttrOfMInMM=FK_Dept&EnsOfM=BP.Port.Depts&DefaultGroupAttrKey=&RootNo=" + rootNo + "&NodeID=" + nodeID + "&PKVal=" + nodeID;
 
     OpenEasyUiDialogExtCloseFunc(url, '绑定部门', w, h, function () {
         Baseinfo.depts = getDepts();
@@ -271,7 +284,7 @@ function BindDeptTreeGroup() {
     if (webUser.CCBPMRunModel == 0 || webUser.CCBPMRunModel == 2)
         rootNo = webUser.OrgNo;
     if (webUser.CCBPMRunModel == 1) {
-        var orgs = new Entities("BP.WF.Port.Admin2.Orgs");
+        var orgs = new Entities("BP.WF.Port.Admin2Group.Orgs");
         orgs.RetrieveCond("No", "=", "ParentNo");
         if (orgs.length != 0) {
             rootNo = orgs[0].No;
@@ -279,7 +292,7 @@ function BindDeptTreeGroup() {
 
     }
 
-    var url = "../../../Comm/RefFunc/Branches.htm?EnName=BP.WF.Template.NodeSheet&Dot2DotEnsName=BP.WF.Template.NodeDepts&Dot2DotEnName=BP.WF.Template.NodeDept&AttrOfOneInMM=FK_Node&AttrOfMInMM=FK_Dept&EnsOfM=BP.WF.Port.Depts&DefaultGroupAttrKey=&RootNo=" + rootNo + "&NodeID=" + nodeID + "&PKVal=" + nodeID;
+    var url = "../../../Comm/RefFunc/Branches.htm?EnName=BP.WF.Template.NodeSheet&Dot2DotEnsName=BP.WF.Template.NodeDepts&Dot2DotEnName=BP.WF.Template.NodeDept&AttrOfOneInMM=FK_Node&AttrOfMInMM=FK_Dept&EnsOfM=BP.Port.Depts&DefaultGroupAttrKey=&RootNo=" + rootNo + "&NodeID=" + nodeID + "&PKVal=" + nodeID;
 
     OpenEasyUiDialogExtCloseFunc(url, '绑定部门', w, h, function () {
         Baseinfo.depts = getDepts();
@@ -342,7 +355,7 @@ function getGroups() {
  */
 function getDeptLeader() {
     var ens = getDepts();
-    var depts = new Entities("BP.WF.Port.Depts");
+    var depts = new Entities("BP.Port.Depts");
 
     for (var i = 0; i < ens.length; i++) {
         var en = ens[i];
@@ -407,6 +420,7 @@ function changeOption() {
     if (index > 1) {
         optionKey = sele[index].value
     }
+
     var roleName = "";
     switch (parseInt(optionKey)) {
         case DeliveryWay.ByStation:
@@ -429,6 +443,15 @@ function changeOption() {
             break;
         case DeliveryWay.ByPreviousNodeFormEmpsField:
             roleName = "5.ByPreviousNodeFormEmpsField.htm";
+            break;
+        case DeliveryWay.ByPreviousNodeFormDepts:
+            roleName = "52.ByPreviousNodeFormDepts.htm";
+            break;
+        case DeliveryWay.ByPreviousNodeFormStationsAI:
+            roleName = "53.ByPreviousNodeFormStationsAI.htm";
+            break;
+        case DeliveryWay.ByPreviousNodeFormStationsOnly:
+            roleName = "54.ByPreviousNodeFormStationsOnly.htm";
             break;
         case DeliveryWay.ByPreviousNodeEmp:
             roleName = "6.ByPreviousNodeEmp.htm";
@@ -511,13 +534,16 @@ function changeOption() {
         case DeliveryWay.ByAPIUrl:
             roleName = "45.ByAPIUrl.htm";
             break;
-        case DeliveryWay.ByDeptAndEmpField:
-            roleName = "46.ByDeptAndEmpField.htm";
+        case DeliveryWay.BySenderParentDeptLeader:
+            roleName = "46.BySenderParentDeptLeader.htm";
+            break;
+        case DeliveryWay.BySenderParentDeptStations:
+            roleName = "47.BySenderParentDeptStations.htm";
             break;
         case DeliveryWay.ByCCFlowBPM:
             roleName = "100.ByCCFlowBPM.htm";
             break;
-        case DeliveryWay.ByGuest: 
+        case DeliveryWay.ByGuest:
             roleName = "51.ByGuest.htm";
             break;
         default:
@@ -527,7 +553,7 @@ function changeOption() {
 
     // alert(roleName);
 
-    window.location.href = roleName + "?FK_Node=" + nodeID + "&FK_Flow=" + flowNo;
+    SetHref( roleName + "?FK_Node=" + nodeID + "&FK_Flow=" + flowNo);
 }
 function SaveAndClose() {
     Save();
@@ -552,7 +578,7 @@ function SaveIt() {
 // 保存之后要做的事情.
 function AfterSave() {
     //清除.
-    DBAccess.RunSQL("UPDATE WF_Emp SET StartFlows=''");
+    AccepterRole_ClearAllOrgStartFlowsCash();
 }
 
 //打开窗体.
@@ -560,7 +586,7 @@ function OpenEasyUiDialogExt(url, title, w, h, isReload) {
 
     OpenEasyUiDialog(url, "eudlgframe", title, w, h, "icon-property", true, null, null, null, function () {
         if (isReload == true) {
-            window.location.href = window.location.href;
+            Reload();
         }
     });
 }

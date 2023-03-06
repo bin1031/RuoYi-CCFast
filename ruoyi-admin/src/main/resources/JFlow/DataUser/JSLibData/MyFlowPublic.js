@@ -1,123 +1,177 @@
-ï»¿/*
-
-1. è¯¥JSæ–‡ä»¶è¢«åµŒå…¥åˆ°äº†MyFlowGener.htm çš„å·¥ä½œå¤„ç†å™¨ä¸­.
-2. å¼€å‘è€…å¯ä»¥é‡å†™è¯¥æ–‡ä»¶å¤„ç†é€šç”¨çš„åº”ç”¨,æ¯”å¦‚é€šç”¨çš„å‡½æ•°.
-
+/*
+1. ¸ÃJSÎÄ¼ş±»Ç¶Èëµ½ÁËMyFlowGener.htm µÄ¹¤×÷´¦ÀíÆ÷ÖĞ. 
+2. ¿ª·¢Õß¿ÉÒÔÖØĞ´¸ÃÎÄ¼ş´¦ÀíÍ¨ÓÃµÄÓ¦ÓÃ,±ÈÈçÍ¨ÓÃµÄº¯Êı.
 */
 
-function GuiDang() {
+function GenerNextStepEmp() {
+    var qingjiaren = $("TB_QingJiaRen").val();
 
-    if (window.confirm('æ‚¨ç¡®å®šè¦å½’æ¡£å—?') == true)
-        return true;
+    var url = "xxx.aspx?QingJiaRen=" + qingjiaren;
 
-    return false;
+    $("TB_DiYiJiShenPiRen").val("zhangsna");
+
+    return "";
 }
 
-function Node108() {
+//Ò³ÃæÆô¶¯º¯Êı.
+$(document).ready(function () {
+    //±íµ¥¼ÓÔØÉ¸Ñ¡·¢ËÍÏÂÀ­¿ò£¨´Ë·½·¨ÔÚ±íµ¥¼ÓÔØÇ°Ö´ĞĞµÄ£¬È¡²»µ½¶ÔÓ¦µÄ±íµ¥ÔªËØ£¬ÎŞ·¨Íê³ÉÉ¸Ñ¡£©
+    LoaclOperation();
 
-    if (window.confirm('æ‚¨ç¡®å®šå®Œæˆå—? å®Œæˆåå°±ä¼šå‘é€åˆ°å½’æ¡£èŠ‚ç‚¹ã€‚') == true)
-        return true;
+});
 
-    return false;
+/*
+ * ´Ëº¯ÊıÎª·¢ËÍÇ°×öJSĞ§Ñé¼ì²édemoËùÓÃ.
+ * 1. º¯ÊıÀïÃæ¿ÉÒÔÊ¹ÓÃjqueryÓï·¨.
+ * 2. ÅäÖÃµ½·¢ËÍJS°´Å¥Àï if (CheckBlank()==false) return true; ¼´¿É±»µ÷ÓÃ.
+ * 3. ´Ë·½·¨Ò²¿ÉÒÔĞ´Èëµ½ xxxx_Self.jsÀïÃæ.
+ * 4. return trueÖ´ĞĞ·¢ËÍ¶¯×÷£¬return false ×èÖ¹Ö´ĞĞ.
+ **/
+function CheckBlank() {
+    if ($("#TB_Email").val() == null) {
+        alert('ÓÊ¼ş²»ÄÜÎª¿Õ.');
+        return false;
+    }
+    if ($("#TB_Tel").val() == null) {
+        alert('µç»°²»ÄÜÎª¿Õ.');
+        return false;
+    }
+    return true;
 }
-
-
-
 
 function DZ() {
 
     alert('sss');
     var url = 'pop.htm';
-
     window.open(url);
 }
+function LoaclOperation() {
 
-//è¡Œé¢†å¯¼å‘é€çš„æ—¶å€™æç¤ºå‘é€åˆ°
-function BankLeaderAlert() {
+    if (GetQueryString("NodeID") != "202")
+        return;
+    var val = $("#DDL_SFBJBL option:selected").val();
 
-    return false;
+    if (val == 0) {
+
+        //Æô¶¯×ÓÁ÷³ÌµÄÑ¡ÏîÉèÖÃÎª²»¿É¼û
+        $("#DDL_ToNode option").eq(0).hide();
+        $("#DDL_ToNode option").eq(1).hide();
+        $("#DDL_ToNode option").eq(2).show();
+
+        //½«BarÉÏµÄ·¢ËÍ½ÚµãÉèÖÃÎª½á°ì½Úµã
+        $("#DDL_ToNode").val("203");
+
+    }
+    else {
+
+        //ÏÔÊ¾ÆôÓÃÆô¶¯×ÓÁ÷³ÌµÄÑ¡Ïî
+        $("#DDL_ToNode option").eq(0).show();
+        $("#DDL_ToNode option").eq(1).show();
+        $("#DDL_ToNode option").eq(2).hide();
+
+        //½«BarÉÏµÄ·¢ËÍ½ÚµãÉèÖÃÎª½á°ì½Úµã
+        $("#DDL_ToNode").val("302");
+
+    }
 }
+/*
 
-//001æµç¨‹çš„106èŠ‚ç‚¹ åˆ†è¡Œé¢†å¯¼å‘ä¸‹å‘é€çš„æ—¶å€™ï¼Œæ£€æŸ¥æ˜¯å¦æœªå®Œæˆçš„å­æµç¨‹ï¼Ÿ
-function CheckSub003Flows() {
+1. beforeSave¡¢beforeSend¡¢ beforeReturn¡¢ beforeDelete 
+2 .MyFlowGener¡¢MyFlowTreeµÄ¹Ì¶¨·½·¨£¬½ûÖ¹É¾³ı
+3.Ö÷ÒªĞ´±£´æÇ°¡¢·¢ËÍÇ°¡¢ÍË»ØÇ°¡¢É¾³ıÇ°ÊÂ¼ş
+4.·µ»ØÖµÎª true¡¢false
 
-    //   alert('æ£€æŸ¥æäº¤.');
+*/
 
-    //æ£€æŸ¥å½“å‰äººå‘˜æ˜¯å¦æ˜¯ä¸»åŠå•ä½äººå‘˜.
-    var workID = GetQueryString("WorkID");
-
-    //æ±‚å‡ºå½“å‰å•ä½çš„ä¸»åŠäºº.
-    var dbs = DBAccess.RunSQLReturnTable("SELECT BLDWName FROM ND2Rpt WHERE PWorkID=" + workID + " AND WFState!=3 ");
-    if (dbs.length == 0)
-        return true;
-
-    var info = "";
-    for (var i = 0; i < dbs.length; i++) {
-
-        var db = dbs[i];
-        info += "@" + db.BLDWName + "\t\n";
-    }
-
-    var msg=info + "\t\nè¿˜æœ‰ä»¥ä¸Š[" + dbs.length + "]ä¸ªå•ä½æ²¡æœ‰å®Œæˆå·¥ä½œï¼Œåˆ†è¡ŒåŠå…¬å®¤äººå‘˜ä¸èƒ½æäº¤ã€‚";
-
-    if (window.confirm(msg) == true)
-        return true;
-
-    return false;
-}
-
-
-//æ£€æŸ¥å­æµç¨‹æ˜¯å¦å­˜åœ¨ï¼Ÿ
-function CheckSubFlows() {
-
-    //   alert('æ£€æŸ¥æäº¤.');
-
-    //æ£€æŸ¥å½“å‰äººå‘˜æ˜¯å¦æ˜¯ä¸»åŠå•ä½äººå‘˜.
-    var workID = GetQueryString("WorkID");
-
-    //æ±‚å‡ºå½“å‰å•ä½çš„ä¸»åŠäºº.
-    var todoEmps = DBAccess.RunSQLReturnVal("SELECT TodoEmps FROM WF_GenerWorkFlow WHERE WorkID = ( SELECT PWorkID FROM WF_GenerWorkFlow WHERE WorkID='" + workID + "')");
-
-    //è·å¾—å½“å‰ç”¨æˆ·ä¿¡æ¯.
-    var webUser = new WebUser();
-    if (todoEmps.indexOf(webUser.No) == -1) {
-        /*è¯´æ˜:å½“å‰äººå‘˜ä¸æ˜¯ä¸»åŠå•ä½çš„å¤„ç†äºº. */
-        return true;
-    }
-
-    var returnType = DBAccess.RunSQLReturnVal("SELECT ReturnType  FROM nd2rpt  WHERE OID='" + workID + "'");
-    if (returnType == 1)
-        return true;  //å¦‚æœæ˜¯åŠå…¬å®¤è¿”å›,å°±ä¸æç¤º.
-
-    //æ£€æŸ¥æ˜¯å¦æœ‰å½“å‰æœªå®Œæˆçš„å­æµç¨‹ï¼Ÿ
-    //æ±‚å‡ºå½“å‰å•ä½çš„ä¸»åŠäºº.
-    var dbs = DBAccess.RunSQLReturnTable("SELECT BLDWName FROM ND2Rpt WHERE FlowEndNode!=305 AND PWorkID = ( SELECT PWorkID FROM WF_GenerWorkFlow WHERE WorkID='" + workID + "') AND  (WFState <> 3)  AND BLDWName not like '%ä¸»åŠ%' ");
-
-
-    var num = DBAccess.RunSQLReturnVal("SELECT COUNT(WorkID) AS Num  FROM WF_GenerWorkFlow  WHERE FK_Node!=305 AND PWorkID = ( SELECT PWorkID FROM WF_GenerWorkFlow WHERE WorkID='" + workID + "') AND  (WFState=2 or WFState=5)");
-    if (num == 1)
-        return true;  //è‡ªå·±å°±æ˜¯æœ€åä¸€ä¸ªäºº.
-
-    //    if (dbs.length == 1)
-    //        return true;  //è‡ªå·±å°±æ˜¯æœ€åä¸€ä¸ªäºº.
-
-    var info = "";
-    for (var i = 0; i < dbs.length; i++) {
-        info += dbs[i].BLDWName + "\t\n";
-    }
-
-  //æé—®æ“ä½œè€…æ˜¯å¦éœ€è¦æäº¤.
-    var msg = "\t\næ‚¨æ˜¯è¯¥äº‹é¡¹çš„ä¸»åŠå•ä½ï¼Œå¦‚ä¸‹:\t\n " + info + " å…±: " + (num - 1) + "ä¸ªè¾…åŠå•ä½æ²¡æœ‰å®Œæˆï¼Œæ‚¨ç¡®å®šè¦æäº¤å—ï¼Ÿ";
-    // msg += "å¦‚æœæ‚¨è¦æäº¤ï¼Œä»–ä»¬çš„å·¥ä½œå°†ä¼šè®¾ç½®æœªå®ŒæˆçŠ¶æ€ã€‚";
-    //æé—®æ“ä½œè€…æ˜¯å¦éœ€è¦æäº¤.
-   // var msg = "\t\næ‚¨æ˜¯è¯¥äº‹é¡¹çš„ä¸»åŠå•ä½ï¼Œæ‚¨æœ‰[" + info + "] "+(num - 1) + "ä¸ªååŠæ²¡æœ‰å®Œæˆï¼Œæ‚¨ç¡®å®šè¦æäº¤å—ï¼Ÿ";
-    // msg += "å¦‚æœæ‚¨è¦æäº¤ï¼Œä»–ä»¬çš„å·¥ä½œå°†ä¼šè®¾ç½®æœªå®ŒæˆçŠ¶æ€ã€‚";
-
-    if (window.confirm(msg) == false)
-        return false;
-
-    // alert("å°†è¦æäº¤.");
+//±£´æÇ°ÊÂ¼ş
+function beforeSave() {
     return true;
 }
 
- 
+//·¢ÉúÇ°ÊÂ¼ş
+function beforeSend() {
+    return true;
+}
+
+//ÍË»ØÇ°ÊÂ¼ş
+function beforeReturn() {
+    return true;
+}
+
+//É¾³ıÇ°ÊÂ¼ş
+function beforeDelete() {
+    return true;
+}
+
+
+/**
+ * ·¢ËÍ×ßÖ®ºó£¬µ¯³öÀ´µÄÏûÏ¢.
+ * @param {html¸ñÊ½µÄĞÅÏ¢} msg
+ */
+function WindowCloseReloadPage(msg) {
+    return;
+
+    if ($('#returnWorkModal:hidden').length == 0 && $('#returnWorkModal').length > 0) {
+        $('#returnWorkModal').modal('hide');
+    }
+
+    //Ôö¼ÓmsgµÄÄ£Ì¬´°¿Ú
+    //³õÊ¼»¯ÍË»Ø´°¿ÚµÄSRC.
+    var html = '<div class="modal fade" id="msgModal" data-backdrop="static">'
+        + '<div class="modal-dialog">'
+        + '<div class="modal-content" style="border-radius: 0px;">'
+        + '<div class="modal-header" style="background:#f2f2f2;">'
+        + '<button type="button" class="close" id="btnMsgModalOK1" aria-hidden="true" style="color: #0000007a;display: none;">&times;</button>'
+        + '<h4 class="modal-title" style="color:#000;">ÌáÊ¾ĞÅÏ¢</h4>'
+        + '</div>'
+        + '<div class="modal-body" style="text-align: left; word-wrap: break-word;">'
+        + '<div style="width:100%; border: 0px; height: 200px;overflow-y:auto" id="msgModalContent" name="iframePopModalForm"></div>'
+        + '<div style="text-align: right;">'
+        + ' <button type="button" id="btnMsgModalOK" class="btn" data-dismiss="modal">È·¶¨(30Ãë)</button >'
+        + '</div>'
+        + '</div>'
+        + '</div><!-- /.modal-content -->'
+        + '</div><!-- /.modal-dialog -->'
+        + '</div>';
+
+    $('body').append($(html));
+    if (msg == null || msg == undefined)
+        msg = "";
+    msg = msg.replace("@²é¿´<img src='/WF/Img/Btn/PrintWorkRpt.gif' >", '')
+
+    $("#msgModalContent").html(msg.replace(/@/g, '<br/>').replace(/null/g, ''));
+    var trackA = $('#msgModalContent a:contains("¹¤×÷¹ì¼£")');
+    var trackImg = $('#msgModalContent img[src*="PrintWorkRpt.gif"]');
+    trackA.remove();
+    trackImg.remove();
+
+    $('#btnMsgModalOK').bind('click', function () {
+        var id = window.parent.nthTabs.getActiveId();
+        var idlist = id.split("TLJ");
+        //console.log("==="+idlist);
+        if (idlist.length > 0) {
+            $('#' + idlist[1], parent.document).attr('src', $('#' + idlist[1], parent.document).attr('src'));
+        }
+        window.parent.nthTabs.delTab(id);
+    });
+    $('#btnMsgModalOK1').bind('click', function () {
+        //ÌáÊ¾ÏûÏ¢ÓĞ´íÎó£¬Ò³Ãæ²»Ìø×ª
+        var msg = $("#msgModalContent").html();
+        if (msg.indexOf("err@") == -1) {
+            window.close();
+        }
+        else {
+            setToobarEnable();
+            $("#msgModal").modal("hidden");
+        }
+
+        if (window.parent != null && window.parent != undefined)
+            window.parent.close();
+        opener.window.focus();
+    });
+
+    $("#msgModal").modal().show();
+    interval = setInterval("clock()", 1000);
+}
+
+
