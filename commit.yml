@@ -3,51 +3,30 @@ branches: {
   }
 fileChange:
   /ruoyi-admin:
-    newFile: !uuid '90d56bf55f1c951ccb46476c597de9b43b2c3f9a'
-    oldFile: !uuid 'a2f521cb0fff41fe1863e5debb289e42dd9d61f8'
+    newFile: !uuid 'cd2268a4dd36ff0cbda754842347c8c00d258900'
+    oldFile: !uuid '90d56bf55f1c951ccb46476c597de9b43b2c3f9a'
   /ruoyi-admin/src:
-    newFile: !uuid '11641bdf6d7bd127a0385bf8a59a626d03cb2190'
-    oldFile: !uuid '0cb140f32ecac84611837318f028f165a49ba6b7'
+    newFile: !uuid '42e54772fc245f07d49f62940553a94d37be3edf'
+    oldFile: !uuid '11641bdf6d7bd127a0385bf8a59a626d03cb2190'
   /ruoyi-admin/src/main:
-    newFile: !uuid 'fce31f42fa09190ac8c1be444a81da65233de91b'
-    oldFile: !uuid '662752e686c9eae8a5b3a0d8701fa285c150b9ad'
+    newFile: !uuid 'a67007b932bb9a3c74e61b9b58477b4a7ae695cc'
+    oldFile: !uuid 'fce31f42fa09190ac8c1be444a81da65233de91b'
   /ruoyi-admin/src/main/resources:
-    newFile: !uuid 'e8dc280dc627c8a80b5ad36448312864aa5678c4'
-    oldFile: !uuid 'b17b6c5cab4e5366a26e3e643a0ba50ab30b9388'
+    newFile: !uuid '1731a1031746d14b1c34f6ed499954cf46053c64'
+    oldFile: !uuid 'e8dc280dc627c8a80b5ad36448312864aa5678c4'
   /ruoyi-admin/src/main/resources/JFlow:
-    newFile: !uuid 'e6a0c2c6906fa962d0ce0a28484a9a41033474ef'
-    oldFile: !uuid 'f9595ab58215a421f2ad2a7d4b9c5170339862ed'
+    newFile: !uuid '094e78ce697cfd342c6ed85fd656960a951283d5'
+    oldFile: !uuid 'e6a0c2c6906fa962d0ce0a28484a9a41033474ef'
   /ruoyi-admin/src/main/resources/JFlow/DataUser:
-    newFile: !uuid 'ed3af4a5c47cdbeb221dc9839c9cd278062e04ef'
-    oldFile: !uuid '3941ba3c89a82a93937e7fcd0b700e9aa137101b'
-  /ruoyi-admin/src/main/resources/JFlow/DataUser/Portal.htm:
-    newFile: !uuid 'f1d13a7f698b951101112460e0afc815b614526c'
+    newFile: !uuid 'e4bfbcdeee2fb2f8781f91069ec794455861e367'
+    oldFile: !uuid 'ed3af4a5c47cdbeb221dc9839c9cd278062e04ef'
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/AthTemplete:
+    newFile: !uuid 'a108332a41a7acc6915ad1839a636bf18934421c'
     oldFile: null
-  /ruoyi-admin/src/main/resources/JFlow/DataUser/PortalFunc.htm:
-    newFile: !uuid 'ee656d8c99bf79f2a7a05f174437a7eabdd3211c'
+  /ruoyi-admin/src/main/resources/JFlow/DataUser/AthTemplete/readme.txt:
+    newFile: !uuid 'f560ae51b08e06c17c873768bd5df0a1c522adc6'
     oldFile: null
-  /ruoyi-admin/src/main/resources/JFlow/DataUser/QingJiaFlowDemoInit.xml:
-    newFile: !uuid '1c3e98b813af6b8df438f349ae559c1294ccfe3f'
-    oldFile: null
-  /ruoyi-admin/src/main/resources/JFlow/DataUser/XML:
-    newFile: !uuid '6d9170a96f871c8e8729a3e33aa71ef1e391c938'
-    oldFile: !uuid 'a5ac4d88ffabb3fdd8e481ea8bf7965c820ca9fb'
-  /ruoyi-admin/src/main/resources/JFlow/DataUser/XML/Admin2MenuGroup.xml:
-    newFile: !uuid 'a373d28af3223edbd034035c76843b110ca421d1'
-    oldFile: null
-  /ruoyi-admin/src/main/resources/JFlow/DataUser/XML/Admin2MenuSAAS.xml:
-    newFile: !uuid 'e245262995a1fde09a417cfc6d4fba748b52475e'
-    oldFile: null
-  /ruoyi-admin/src/main/resources/JFlow/DataUser/XML/AdminMenuGroup.xml:
-    newFile: !uuid 'a4ae03e0e0def6e62d8860c82f0de4fc6f1b1d61'
-    oldFile: null
-  /ruoyi-admin/src/main/resources/JFlow/DataUser/XML/AdminMenuSAAS.xml:
-    newFile: !uuid '3928ff009bddb20d57cb29b21485abf8bf4c74c9'
-    oldFile: null
-  /ruoyi-admin/src/main/resources/JFlow/DataUser/XML/AdminMenuSingle.xml:
-    newFile: !uuid 'e27e0564b85601f43a586397cb5164190a7fca6c'
-    oldFile: null
-gitCommitId: !uuid 'e58997c12497a37059a8f1c8ca875d6a4bb28df8'
+gitCommitId: !uuid 'a1487f99722eb597c80eb69b4fcdd4da321670f9'
 renames: {
   }
-revisionId: 36
+revisionId: 37
