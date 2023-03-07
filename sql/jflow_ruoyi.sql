@@ -2955,72 +2955,6 @@ CREATE TABLE `sys_logininfor`  (
 ) ENGINE = InnoDB AUTO_INCREMENT = 139 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '系统访问记录' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
--- Records of sys_logininfor
--- ----------------------------
-INSERT INTO `sys_logininfor` VALUES (100, 'admin', '127.0.0.1', '内网IP', 'Chrome 9', 'Windows 10', '0', '登录成功', '2022-01-03 21:03:26');
-INSERT INTO `sys_logininfor` VALUES (101, 'admin', '127.0.0.1', '内网IP', 'Chrome 9', 'Windows 10', '0', '退出成功', '2022-01-03 21:05:32');
-INSERT INTO `sys_logininfor` VALUES (102, 'admin', '127.0.0.1', '内网IP', 'Chrome 9', 'Windows 10', '0', '登录成功', '2022-01-03 21:05:43');
-INSERT INTO `sys_logininfor` VALUES (103, 'admin', '127.0.0.1', '内网IP', 'Chrome 9', 'Windows 10', '0', '退出成功', '2022-01-03 21:10:36');
-INSERT INTO `sys_logininfor` VALUES (104, 'admin', '127.0.0.1', '内网IP', 'Chrome 9', 'Windows 10', '0', '登录成功', '2022-01-03 21:10:40');
-INSERT INTO `sys_logininfor` VALUES (105, 'admin', '127.0.0.1', '内网IP', 'Chrome 9', 'Windows 10', '0', '登录成功', '2022-01-04 22:49:22');
-INSERT INTO `sys_logininfor` VALUES (106, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-01 10:28:18');
-INSERT INTO `sys_logininfor` VALUES (107, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '1', '验证码错误', '2023-03-01 10:40:29');
-INSERT INTO `sys_logininfor` VALUES (108, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '1', '验证码错误', '2023-03-01 10:40:35');
-INSERT INTO `sys_logininfor` VALUES (109, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-01 10:40:42');
-INSERT INTO `sys_logininfor` VALUES (110, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-01 10:43:14');
-INSERT INTO `sys_logininfor` VALUES (111, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-03 10:22:40');
-INSERT INTO `sys_logininfor` VALUES (112, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-04 10:02:41');
-INSERT INTO `sys_logininfor` VALUES (113, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '1', '验证码错误', '2023-03-04 10:03:50');
-INSERT INTO `sys_logininfor` VALUES (114, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-04 10:03:54');
-INSERT INTO `sys_logininfor` VALUES (115, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-06 15:14:35');
-INSERT INTO `sys_logininfor` VALUES (116, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-06 16:02:51');
-INSERT INTO `sys_logininfor` VALUES (117, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-06 16:07:32');
-INSERT INTO `sys_logininfor` VALUES (118, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-06 16:09:27');
-INSERT INTO `sys_logininfor` VALUES (119, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-06 16:11:51');
-INSERT INTO `sys_logininfor` VALUES (120, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-06 16:17:30');
-INSERT INTO `sys_logininfor` VALUES (121, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-06 16:34:09');
-INSERT INTO `sys_logininfor` VALUES (122, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '1', '验证码错误', '2023-03-06 16:39:07');
-INSERT INTO `sys_logininfor` VALUES (123, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-06 16:39:09');
-INSERT INTO `sys_logininfor` VALUES (124, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '退出成功', '2023-03-06 16:44:52');
-INSERT INTO `sys_logininfor` VALUES (125, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-06 16:44:56');
-INSERT INTO `sys_logininfor` VALUES (126, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '退出成功', '2023-03-06 16:52:28');
-INSERT INTO `sys_logininfor` VALUES (127, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-06 16:52:34');
-INSERT INTO `sys_logininfor` VALUES (128, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-06 17:57:38');
-INSERT INTO `sys_logininfor` VALUES (129, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '退出成功', '2023-03-06 18:04:35');
-INSERT INTO `sys_logininfor` VALUES (130, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '1', '验证码错误', '2023-03-06 18:13:43');
-INSERT INTO `sys_logininfor` VALUES (131, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-06 18:13:49');
-INSERT INTO `sys_logininfor` VALUES (132, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-06 18:13:55');
-INSERT INTO `sys_logininfor` VALUES (133, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-06 18:16:24');
-INSERT INTO `sys_logininfor` VALUES (134, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-06 18:37:25');
-INSERT INTO `sys_logininfor` VALUES (135, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-06 18:38:33');
-INSERT INTO `sys_logininfor` VALUES (136, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-07 11:03:16');
-INSERT INTO `sys_logininfor` VALUES (137, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-07 11:17:09');
-INSERT INTO `sys_logininfor` VALUES (138, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-07 11:17:21');
-INSERT INTO `sys_logininfor` VALUES (139, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-07 11:26:46');
-INSERT INTO `sys_logininfor` VALUES (140, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-07 11:28:24');
-INSERT INTO `sys_logininfor` VALUES (141, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-07 11:30:51');
-INSERT INTO `sys_logininfor` VALUES (142, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-07 14:10:19');
-INSERT INTO `sys_logininfor` VALUES (143, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-07 14:11:35');
-INSERT INTO `sys_logininfor` VALUES (144, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-07 14:36:06');
-INSERT INTO `sys_logininfor` VALUES (145, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-07 14:37:29');
-INSERT INTO `sys_logininfor` VALUES (146, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-07 15:06:44');
-INSERT INTO `sys_logininfor` VALUES (147, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-07 15:08:38');
-INSERT INTO `sys_logininfor` VALUES (148, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-07 15:30:11');
-INSERT INTO `sys_logininfor` VALUES (149, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-07 15:46:33');
-INSERT INTO `sys_logininfor` VALUES (150, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-07 15:57:24');
-INSERT INTO `sys_logininfor` VALUES (151, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-07 16:20:39');
-INSERT INTO `sys_logininfor` VALUES (152, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '1', '验证码错误', '2023-03-07 16:21:42');
-INSERT INTO `sys_logininfor` VALUES (153, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '1', '验证码错误', '2023-03-07 16:21:47');
-INSERT INTO `sys_logininfor` VALUES (154, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-07 16:21:50');
-INSERT INTO `sys_logininfor` VALUES (155, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-07 16:29:28');
-INSERT INTO `sys_logininfor` VALUES (156, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-07 16:35:42');
-INSERT INTO `sys_logininfor` VALUES (157, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-07 16:38:26');
-INSERT INTO `sys_logininfor` VALUES (158, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '1', '验证码错误', '2023-03-07 17:30:28');
-INSERT INTO `sys_logininfor` VALUES (159, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-07 17:30:32');
-INSERT INTO `sys_logininfor` VALUES (160, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '1', '验证码错误', '2023-03-07 17:32:36');
-INSERT INTO `sys_logininfor` VALUES (161, 'admin', '127.0.0.1', '内网IP', 'Firefox 11', 'Windows 10', '0', '登录成功', '2023-03-07 17:32:43');
-
--- ----------------------------
 -- Table structure for sys_mapattr
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_mapattr`;
@@ -4147,12 +4081,6 @@ CREATE TABLE `sys_userlogt`  (
   PRIMARY KEY (`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '用户日志' ROW_FORMAT = Dynamic;
 
--- ----------------------------
--- Records of sys_userlogt
--- ----------------------------
-INSERT INTO `sys_userlogt` VALUES ('4b556add17a64b20a84bdbd2ea19258b', 'admin', '', 'MenuClick', '请假流程-经典表单-演示@icon-heart@../Admin/CCBPMDesigner/Designer.htm?FK_Flow=001&OrgNo=&SID=9e8d9ecb1ac244ea899ada71e5011c00&UserNo=admin&From=Ver2021', '2022-01-03 20:08');
-INSERT INTO `sys_userlogt` VALUES ('82c05b67cd4a4d50923a8eb86e2df81a', 'admin', '', 'MenuClick', '请假流程-经典表单-演示@icon-heart@../Admin/CCBPMDesigner/Designer.htm?FK_Flow=001&OrgNo=&SID=9e8d9ecb1ac244ea899ada71e5011c00&UserNo=admin&From=Ver2021', '2022-01-03 20:08');
-INSERT INTO `sys_userlogt` VALUES ('d4bea3f44444454b9644f90921cd1e05', 'admin', '', 'MenuClick', '请假流程-经典表单-演示@icon-heart@../Admin/CCBPMDesigner/Designer.htm?FK_Flow=001&OrgNo=&SID=9e8d9ecb1ac244ea899ada71e5011c00&UserNo=admin&From=Ver2021', '2022-01-03 20:08');
 
 -- ----------------------------
 -- Table structure for sys_userregedit
@@ -4184,12 +4112,6 @@ CREATE TABLE `sys_userregedit`  (
   PRIMARY KEY (`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '常用语' ROW_FORMAT = Dynamic;
 
--- ----------------------------
--- Records of sys_userregedit
--- ----------------------------
-INSERT INTO `sys_userregedit` VALUES ('adminbp.wf.data.MyStartFlow_SearchAttrs', NULL, 'admin', NULL, NULL, NULL, NULL, NULL, 'bp.wf.data.MyStartFlow_SearchAttrs', '', '', '', '', '', '', '', '', 0, '', '', '', '');
-INSERT INTO `sys_userregedit` VALUES ('admin_BP.WF.Data.MyJoinFlows_SearchAttrs', NULL, '', NULL, NULL, NULL, NULL, NULL, '', '', '', '', '', '', '', '', '', 0, '', '', '@RecCount=0', '');
-INSERT INTO `sys_userregedit` VALUES ('admin_BP.WF.Data.MyStartFlows_SearchAttrs', NULL, '', NULL, NULL, NULL, NULL, NULL, '', '', '', '', '', '', '', '', '', 0, '', '', '@RecCount=0', '');
 
 -- ----------------------------
 -- Table structure for sys_wfsealdata
@@ -5012,10 +4934,6 @@ CREATE TABLE `wf_generworkflow`  (
   PRIMARY KEY (`WorkID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '流程查询' ROW_FORMAT = Dynamic;
 
--- ----------------------------
--- Records of wf_generworkflow
--- ----------------------------
-INSERT INTO `wf_generworkflow` VALUES (100, 0, '100', '', '001', '请假流程-经典表单-演示', '', 2, 0, 'admin', '管理员', '', '2023-03-07 16:00', '2022-01-04 22:59', 101, '填写请假申请单', '103', '集团研发部门', 1, '2022-01-04 22:59', '', '', '', 0, 0, 0, '', '', '', '', '', '', 0, 0, '', '', '', '2023-03', 0, 0, 0, '', '', '', '', '');
 
 -- ----------------------------
 -- Table structure for wf_hungup
@@ -5841,6 +5759,28 @@ CREATE TABLE `wf_workflowdeletelog`  (
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '流程删除日志' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
+-- Table structure for sys_frmprinttemplate
+-- ----------------------------
+DROP TABLE IF EXISTS `sys_frmprinttemplate`;
+CREATE TABLE `sys_frmprinttemplate`  (
+  `MyPK` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
+  `Name` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
+  `TempFilePath` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '模板路径',
+  `NodeID` int(0) NULL DEFAULT 0 COMMENT '节点ID',
+  `FlowNo` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程编号',
+  `FrmID` varchar(60) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单ID',
+  `TemplateFileModel` int(0) NULL DEFAULT 0 COMMENT '模版模式',
+  `PrintFileType` int(0) NULL DEFAULT 0 COMMENT '生成的文件类型',
+  `PrintOpenModel` int(0) NULL DEFAULT 0 COMMENT '生成的文件打开方式',
+  `AthSaveWay` int(0) NULL DEFAULT 0 COMMENT '实例的保存方式',
+  `QRModel` int(0) NULL DEFAULT 0 COMMENT '二维码生成方式',
+  `Idx` int(0) NULL DEFAULT 0 COMMENT 'Idx',
+  `TempalteFile` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '上传模板',
+  PRIMARY KEY (`MyPK`) USING BTREE,
+  INDEX `Sys_FrmPrintTemplate_MyPK`(`MyPK`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '打印模板' ROW_FORMAT = Dynamic;
+
+-- ----------------------------
 -- Records of wf_workflowdeletelog
 -- ----------------------------
 
@@ -5850,20 +5790,6 @@ CREATE TABLE `wf_workflowdeletelog`  (
 DROP VIEW IF EXISTS `port_dept`;
 CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_dept` AS select `d`.`dept_id` AS `No`,`d`.`dept_name` AS `Name`,'' AS `NameOfPath`,`d`.`parent_id` AS `ParentNo`,'' AS `Idx`,'' AS `OrgNo`,`d`.`leader` AS `Leader`,'' AS `DeptType` from `sys_dept` `d`;
 
--- ----------------------------
--- Records of wf_workflowdeletelog
--- ----------------------------
-INSERT INTO `wf_workflowdeletelog` VALUES (100, '集团总部', '', 0, '', '', '若依', '');
-INSERT INTO `wf_workflowdeletelog` VALUES (101, '南方分公司', '', 100, '', '', 'admin', '');
-INSERT INTO `wf_workflowdeletelog` VALUES (102, '北方分公司', '', 100, '', '', 'admin', '');
-INSERT INTO `wf_workflowdeletelog` VALUES (103, '集团研发部门', '', 101, '', '', 'admin', '');
-INSERT INTO `wf_workflowdeletelog` VALUES (104, '集团市场部门', '', 101, '', '', 'admin', '');
-INSERT INTO `wf_workflowdeletelog` VALUES (105, '集团服务部', '', 101, '', '', 'admin', '');
-INSERT INTO `wf_workflowdeletelog` VALUES (106, '集团财务部', '', 101, '', '', 'admin', '');
-INSERT INTO `wf_workflowdeletelog` VALUES (107, '集团人力资源部', '', 101, '', '', 'admin', '');
-INSERT INTO `wf_workflowdeletelog` VALUES (108, '市场部门', '', 102, '', '', 'admin', '');
-INSERT INTO `wf_workflowdeletelog` VALUES (109, '财务部门', '', 102, '', '', 'admin', '');
-INSERT INTO `wf_workflowdeletelog` VALUES (200, '外来单位', '', 100, '', '', '', '');
 
 -- ----------------------------
 -- View structure for port_deptemp
@@ -5872,45 +5798,10 @@ DROP VIEW IF EXISTS `port_deptemp`;
 CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_deptemp` AS select concat(`sd`.`dept_id`,'_',`uu`.`login_name`) AS `MyPK`,`sd`.`dept_id` AS `FK_Dept`,`uu`.`login_name` AS `FK_Emp`,'' AS `OrgNo` from (`sys_user` `uu` join `sys_dept` `sd`) where (`uu`.`dept_id` = `sd`.`dept_id`);
 
 -- ----------------------------
--- Records of wf_workflowdeletelog
--- ----------------------------
-INSERT INTO `wf_workflowdeletelog` VALUES ('103_admin', 103, 'admin', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('105_ry', 105, 'ry', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('105_fuhui', 105, 'fuhui', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('105_guoxiangbin', 105, 'guoxiangbin', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('106_guobaogeng', 106, 'guobaogeng', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('100_zhoupeng', 100, 'zhoupeng', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('104_zhanghaicheng', 104, 'zhanghaicheng', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('106_zhangyifan', 106, 'zhangyifan', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('106_zhoushengyu', 106, 'zhoushengyu', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('105_qifenglin', 105, 'qifenglin', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('103_zhoutianjiao', 103, 'zhoutianjiao', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('106_yangyilei', 106, 'yangyilei', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('107_liping', 107, 'liping', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('107_liyan', 107, 'liyan', '');
-
--- ----------------------------
 -- View structure for port_deptempstation
 -- ----------------------------
 DROP VIEW IF EXISTS `port_deptempstation`;
 CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_deptempstation` AS select concat(`sd`.`dept_id`,'_',`uu`.`login_name`,'_',`sp`.`post_id`) AS `MyPK`,`sd`.`dept_id` AS `FK_Dept`,`sp`.`post_id` AS `FK_Station`,`uu`.`login_name` AS `FK_Emp`,'' AS `OrgNo` from ((`sys_user` `uu` join `sys_dept` `sd`) join `sys_user_post` `sp`) where ((`uu`.`user_id` = `sp`.`user_id`) and (`uu`.`dept_id` = `sd`.`dept_id`));
-
--- ----------------------------
--- Records of wf_workflowdeletelog
--- ----------------------------
-INSERT INTO `wf_workflowdeletelog` VALUES ('103_admin_1', 103, 1, 'admin', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('105_fuhui_10', 105, 10, 'fuhui', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('105_guoxiangbin_4', 105, 4, 'guoxiangbin', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('106_guobaogeng_11', 106, 11, 'guobaogeng', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('100_zhoupeng_1', 100, 1, 'zhoupeng', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('104_zhanghaicheng_2', 104, 2, 'zhanghaicheng', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('106_zhangyifan_5', 106, 5, 'zhangyifan', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('106_zhoushengyu_10', 106, 10, 'zhoushengyu', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('105_qifenglin_5', 105, 5, 'qifenglin', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('103_zhoutianjiao_3', 103, 3, 'zhoutianjiao', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('106_yangyilei_6', 106, 6, 'yangyilei', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('107_liping_5', 107, 5, 'liping', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('107_liyan_10', 107, 10, 'liyan', '');
 
 -- ----------------------------
 -- View structure for port_deptstation
@@ -5919,45 +5810,10 @@ DROP VIEW IF EXISTS `port_deptstation`;
 CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_deptstation` AS select `sd`.`dept_id` AS `FK_Dept`,`sp`.`post_id` AS `FK_Station` from ((`sys_user` `uu` join `sys_dept` `sd`) join `sys_user_post` `sp`) where ((`uu`.`user_id` = `sp`.`user_id`) and (`uu`.`dept_id` = `sd`.`dept_id`));
 
 -- ----------------------------
--- Records of wf_workflowdeletelog
--- ----------------------------
-INSERT INTO `wf_workflowdeletelog` VALUES (103, 1);
-INSERT INTO `wf_workflowdeletelog` VALUES (105, 10);
-INSERT INTO `wf_workflowdeletelog` VALUES (105, 4);
-INSERT INTO `wf_workflowdeletelog` VALUES (106, 11);
-INSERT INTO `wf_workflowdeletelog` VALUES (100, 1);
-INSERT INTO `wf_workflowdeletelog` VALUES (104, 2);
-INSERT INTO `wf_workflowdeletelog` VALUES (106, 5);
-INSERT INTO `wf_workflowdeletelog` VALUES (106, 10);
-INSERT INTO `wf_workflowdeletelog` VALUES (105, 5);
-INSERT INTO `wf_workflowdeletelog` VALUES (103, 3);
-INSERT INTO `wf_workflowdeletelog` VALUES (106, 6);
-INSERT INTO `wf_workflowdeletelog` VALUES (107, 5);
-INSERT INTO `wf_workflowdeletelog` VALUES (107, 10);
-
--- ----------------------------
 -- View structure for port_emp
 -- ----------------------------
 DROP VIEW IF EXISTS `port_emp`;
 CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_emp` AS select `u`.`login_name` AS `NO`,`u`.`user_name` AS `Name`,`u`.`password` AS `Pass`,concat(`u`.`dept_id`,'') AS `FK_Dept`,'' AS `SID`,`u`.`phonenumber` AS `Tel`,`u`.`email` AS `Email`,'' AS `PinYin`,'' AS `SignType`,'' AS `Idx`,'' AS `UserType`,'' AS `OrgNo`,'' AS `Token`,'' AS `Leader`,'' AS `LeaderName`,'0' AS `EmpSta` from `sys_user` `u`;
-
--- ----------------------------
--- Records of wf_workflowdeletelog
--- ----------------------------
-INSERT INTO `wf_workflowdeletelog` VALUES ('admin', '管理员', '29c67a30398638269fe600f73a054934', '103', '', '15888888888', 'ry@163.com', '', '', '', '', '', '', '', '', '0');
-INSERT INTO `wf_workflowdeletelog` VALUES ('ry', '若依', '8e6d98b90472783cc73c17047ddccf36', '105', '', '15666666666', 'ry@qq.com', '', '', '', '', '', '', '', '', '0');
-INSERT INTO `wf_workflowdeletelog` VALUES ('fuhui', '福惠', '8a10c2ca8448db53fae13fdcca7c7a29', '105', '', '', '', '', '', '', '', '', '', '', '', '0');
-INSERT INTO `wf_workflowdeletelog` VALUES ('guoxiangbin', '郭祥斌', 'bc3959d8ad579b05896d354c307ac5b0', '105', '', '', '', '', '', '', '', '', '', '', '', '0');
-INSERT INTO `wf_workflowdeletelog` VALUES ('guobaogeng', '郭宝庚', 'abcfc75bd8319f727ede524432934652', '106', '', '', '', '', '', '', '', '', '', '', '', '0');
-INSERT INTO `wf_workflowdeletelog` VALUES ('zhoupeng', '周朋', '49a2f9316e72eccf31fe39373bdb0ec3', '100', '', '', '', '', '', '', '', '', '', '', '', '0');
-INSERT INTO `wf_workflowdeletelog` VALUES ('zhanghaicheng', '张海成', 'f02279bacf07d9f47862fdb87da3c0d7', '104', '', '', '', '', '', '', '', '', '', '', '', '0');
-INSERT INTO `wf_workflowdeletelog` VALUES ('zhangyifan', '张一帆', '6430678ff4fbf8c3a7a229e704976057', '106', '', '', '', '', '', '', '', '', '', '', '', '0');
-INSERT INTO `wf_workflowdeletelog` VALUES ('zhoushengyu', '周升雨', 'fdf9046ef2839d06a7f39be184d088f0', '106', '', '', '', '', '', '', '', '', '', '', '', '0');
-INSERT INTO `wf_workflowdeletelog` VALUES ('qifenglin', '祁凤林', '50ef4b3be4bfdc29d56fbbb4c5784761', '105', '', '', '', '', '', '', '', '', '', '', '', '0');
-INSERT INTO `wf_workflowdeletelog` VALUES ('zhoutianjiao', '周天娇', 'c8aa8063ffc2cd7a0acccf49f2f30848', '103', '', '', '', '', '', '', '', '', '', '', '', '0');
-INSERT INTO `wf_workflowdeletelog` VALUES ('yangyilei', '杨依雷', 'a989baef48ab1c68f79449411c5711a7', '106', '', '', '', '', '', '', '', '', '', '', '', '0');
-INSERT INTO `wf_workflowdeletelog` VALUES ('liping', '李萍', '48006dc998997b94d6c969d9f8f18779', '107', '', '', '', '', '', '', '', '', '', '', '', '0');
-INSERT INTO `wf_workflowdeletelog` VALUES ('liyan', '李言', '3b314c4e79e00b4f7a2326ee2f29e6f6', '107', '', '', '', '', '', '', '', '', '', '', '', '0');
 
 -- ----------------------------
 -- View structure for port_station
@@ -5966,45 +5822,10 @@ DROP VIEW IF EXISTS `port_station`;
 CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_station` AS select concat(`p`.`post_id`,'') AS `No`,`p`.`post_name` AS `Name`,'1' AS `FK_StationType`,'' AS `OrgNo` from `sys_post` `p`;
 
 -- ----------------------------
--- Records of wf_workflowdeletelog
--- ----------------------------
-INSERT INTO `wf_workflowdeletelog` VALUES ('1', '总经理', '1', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('2', '市场部经理', '1', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('3', '研发部经理', '1', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('4', '普通员工', '1', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('5', '客服部经理', '1', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('6', '财务部经理', '1', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('7', '人力资源部经理', '1', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('8', '销售人员岗', '1', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('9', '程序员岗', '1', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('10', '技术服务岗', '1', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('11', '出纳岗', '1', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('12', '人力资源助理岗', '1', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('13', '外来人员岗', '1', '');
-
--- ----------------------------
 -- View structure for v_flowstarterbpm
 -- ----------------------------
 DROP VIEW IF EXISTS `v_flowstarterbpm`;
 CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `v_flowstarterbpm` AS select `a`.`FK_Flow` AS `FK_Flow`,`a`.`FlowName` AS `FlowName`,`c`.`FK_Emp` AS `FK_Emp`,`c`.`OrgNo` AS `OrgNo` from ((`wf_node` `a` join `wf_nodestation` `b`) join `port_deptempstation` `c`) where ((`a`.`NodePosType` = 0) and ((`a`.`WhoExeIt` = 0) or (`a`.`WhoExeIt` = 2)) and (`a`.`NodeID` = `b`.`FK_Node`) and (`b`.`FK_Station` = `c`.`FK_Station`) and ((`a`.`DeliveryWay` = 0) or (`a`.`DeliveryWay` = 14))) union select `a`.`FK_Flow` AS `FK_Flow`,`a`.`FlowName` AS `FlowName`,`c`.`FK_Emp` AS `FK_Emp`,`c`.`OrgNo` AS `OrgNo` from ((`wf_node` `a` join `wf_nodedept` `b`) join `port_deptemp` `c`) where ((`a`.`NodePosType` = 0) and ((`a`.`WhoExeIt` = 0) or (`a`.`WhoExeIt` = 2)) and (`a`.`NodeID` = `b`.`FK_Node`) and (`b`.`FK_Dept` = `c`.`FK_Dept`) and (`a`.`DeliveryWay` = 1)) union select `a`.`FK_Flow` AS `FK_Flow`,`a`.`FlowName` AS `FlowName`,`b`.`FK_Emp` AS `FK_Emp`,'' AS `OrgNo` from (`wf_node` `a` join `wf_nodeemp` `b`) where ((`a`.`NodePosType` = 0) and ((`a`.`WhoExeIt` = 0) or (`a`.`WhoExeIt` = 2)) and (`a`.`NodeID` = `b`.`FK_Node`) and (`a`.`DeliveryWay` = 3)) union select `a`.`FK_Flow` AS `FK_Flow`,`a`.`FlowName` AS `FlowName`,`b`.`NO` AS `FK_Emp`,`b`.`OrgNo` AS `OrgNo` from (`wf_node` `a` join `port_emp` `b`) where ((`a`.`NodePosType` = 0) and ((`a`.`WhoExeIt` = 0) or (`a`.`WhoExeIt` = 2)) and (`a`.`DeliveryWay` = 4)) union select `a`.`FK_Flow` AS `FK_Flow`,`a`.`FlowName` AS `FlowName`,`e`.`FK_Emp` AS `FK_Emp`,`e`.`OrgNo` AS `OrgNo` from (((`wf_node` `a` join `wf_nodedept` `b`) join `wf_nodestation` `c`) join `port_deptempstation` `e`) where ((`a`.`NodePosType` = 0) and ((`a`.`WhoExeIt` = 0) or (`a`.`WhoExeIt` = 2)) and (`a`.`NodeID` = `b`.`FK_Node`) and (`a`.`NodeID` = `c`.`FK_Node`) and (`b`.`FK_Dept` = `e`.`FK_Dept`) and (`c`.`FK_Station` = `e`.`FK_Station`) and (`a`.`DeliveryWay` = 9)) union select `a`.`FK_Flow` AS `FK_Flow`,`a`.`FlowName` AS `FlowName`,`c`.`NO` AS `FK_Emp`,`b`.`OrgNo` AS `OrgNo` from ((`wf_node` `a` join `wf_floworg` `b`) join `port_emp` `c`) where ((`a`.`FK_Flow` = `b`.`FlowNo`) and (`b`.`OrgNo` = `c`.`OrgNo`) and (`a`.`DeliveryWay` = 22));
-
--- ----------------------------
--- Records of wf_workflowdeletelog
--- ----------------------------
-INSERT INTO `wf_workflowdeletelog` VALUES ('001', '请假流程-经典表单-演示', 'admin', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('001', '请假流程-经典表单-演示', 'ry', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('001', '请假流程-经典表单-演示', 'fuhui', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('001', '请假流程-经典表单-演示', 'guoxiangbin', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('001', '请假流程-经典表单-演示', 'guobaogeng', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('001', '请假流程-经典表单-演示', 'zhoupeng', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('001', '请假流程-经典表单-演示', 'zhanghaicheng', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('001', '请假流程-经典表单-演示', 'zhangyifan', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('001', '请假流程-经典表单-演示', 'zhoushengyu', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('001', '请假流程-经典表单-演示', 'qifenglin', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('001', '请假流程-经典表单-演示', 'zhoutianjiao', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('001', '请假流程-经典表单-演示', 'yangyilei', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('001', '请假流程-经典表单-演示', 'liping', '');
-INSERT INTO `wf_workflowdeletelog` VALUES ('001', '请假流程-经典表单-演示', 'liyan', '');
 
 -- ----------------------------
 -- View structure for v_gpm_empgroup
