@@ -3,21 +3,33 @@ branches: {
   }
 fileChange:
   /ruoyi-admin:
-    newFile: !uuid '70d16d985463d2aed4f1fccc73af904c221cedcf'
-    oldFile: !uuid 'e5a8ee89d150f7f087e4254b0ad26c77253aede5'
+    newFile: !uuid '69b42e887dcb5126acbb1731f37d2f2d1a801381'
+    oldFile: !uuid '70d16d985463d2aed4f1fccc73af904c221cedcf'
   /ruoyi-admin/src:
-    newFile: !uuid 'b68142021b55418f1be069959b8e7e35ce7ea46d'
-    oldFile: !uuid '159f27f61b2f7f95b429e1d0553405fa02220d0a'
+    newFile: !uuid 'e661c8c525d74102301a29f965ae04b4bd9f64b7'
+    oldFile: !uuid 'b68142021b55418f1be069959b8e7e35ce7ea46d'
   /ruoyi-admin/src/main:
-    newFile: !uuid 'dd2e70e74b308d6cc30915939c1f1f4883f2fe00'
-    oldFile: !uuid 'd9cf983245af980a65e5001449cf7c9063e1feb5'
+    newFile: !uuid 'dbf0e5876218bef5718fee35fdb0e13c4fb06cd0'
+    oldFile: !uuid 'dd2e70e74b308d6cc30915939c1f1f4883f2fe00'
   /ruoyi-admin/src/main/resources:
-    newFile: !uuid 'b472edc43d8dbd4b37cbdc834f8240bb33978f37'
-    oldFile: !uuid 'b445f345a7b4026ecedbf8534d758882462788dd'
-  /ruoyi-admin/src/main/resources/application.yml:
-    newFile: !uuid '28adc78dacae490da04c7f2de7253a197ed65d2d'
-    oldFile: !uuid 'e37529bfc0858be2612f7500e54184a4f390399e'
-gitCommitId: !uuid 'f20b47aaf48ef529acb11ce57a4b4b5bc86e38ae'
+    newFile: !uuid '1e90f6d044d65037bf9cc5eb930d9a1ed140853b'
+    oldFile: !uuid 'b472edc43d8dbd4b37cbdc834f8240bb33978f37'
+  /ruoyi-admin/src/main/resources/JFlow:
+    newFile: !uuid '3306fc2f61f113bb11c15e9e3e33f36369e56acd'
+    oldFile: !uuid '88881a60362c9b0af4146fe3955cc7976431de2e'
+  /ruoyi-admin/src/main/resources/JFlow/WF:
+    newFile: !uuid '90bddc3f97c07adf1277d5bec58645d2fee74ded'
+    oldFile: !uuid 'f948b573a3232562d83ea96ca98dbfa96b5dcc2c'
+  /ruoyi-admin/src/main/resources/JFlow/WF/Portal:
+    newFile: !uuid '12ade3a5062830046c78be27955e36df8f522f2b'
+    oldFile: !uuid '64464eb88a22dfb1273e2612287a0768234e3d00'
+  /ruoyi-admin/src/main/resources/JFlow/WF/Portal/Frms.htm:
+    newFile: !uuid '17b409191cc15755bf2a04758e461e5a3a55c454'
+    oldFile: !uuid 'f41a252a806a41e1890fc945f7c43d17b6802fd6'
+  /ruoyi-admin/src/main/resources/JFlow/WF/Portal/Frms.js:
+    newFile: !uuid 'a4766475f9b01d81263469de32271a24cd6832ea'
+    oldFile: !uuid 'e9cef443f6261691cc9a29af95bcc35aef977cd5'
+gitCommitId: !uuid '690eec03908d62844873f3b7864a5f6429f832ed'
 renames: {
   }
-revisionId: 51
+revisionId: 52
