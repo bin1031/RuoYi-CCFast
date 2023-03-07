@@ -247,7 +247,6 @@
 
             url = basePath + "/WF/Admin/FoolFormDesigner/NewFrmGuide.htm?SortNo=" + data + "&From=Frms.htm&RunModel=1&s=" + Math.random();
             addTab("NewFlow", "新建表单", url);
-
         },
         ImpFlowTemplate: function(data) {
 
@@ -446,6 +445,6 @@
 })
 
 function addTab(no, name, url) {
-
-    window.top.vm.openTab(name, url);
+    $.modal.openTab(name, url);
+    //window.top.vm.openTab(name, url);
 }
