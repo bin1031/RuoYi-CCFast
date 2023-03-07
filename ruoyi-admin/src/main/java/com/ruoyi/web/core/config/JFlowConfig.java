@@ -47,14 +47,14 @@ public class JFlowConfig {
      * 属性文件jflow.properties配置
      * @return
      */
-    @Bean
+  /*  @Bean
     public static GvtvPropertyPlaceholderConfigurer propertyConfigurer() {
         GvtvPropertyPlaceholderConfigurer propertyConfigurer = new GvtvPropertyPlaceholderConfigurer();
         ResourceLoader resourceLoader = new DefaultResourceLoader();
         Resource resource = resourceLoader.getResource("classpath:jflow.properties");
         propertyConfigurer.setLocation(resource);
         return propertyConfigurer;
-    }
+    }*/
 
     /**
      * 配置JFlow数据库属性
@@ -64,8 +64,6 @@ public class JFlowConfig {
         Hashtable<String, Object> props = SystemConfig.getCS_AppSettings();
 
         String url = env.getProperty("spring.datasource.druid.master.url");
-		/*Hashtable<String, Object> dbProps = configDatabaseParams(url);
-		props.putAll(dbProps);*/
 
         String platform = "MySQL";
         String schema = env.getProperty("spring.datasource.druid.master.datasource");
@@ -81,80 +79,7 @@ public class JFlowConfig {
         props.put("RedisIsEnable",env.getProperty("Jflow.spring.data.redis.repositories.enabled").equals("true")?1:0);
     }
 
-    /**
-     * 根据url解析数据库类型和数据库名, 并配置JFlow系统设置
-     * @param url 数据源url
-     */
-    private Hashtable<String, Object> configDatabaseParams(String url) {
-        Hashtable<String, Object> props = new Hashtable<>();
-        if(StringUtils.isNotBlank(url)) {
-            String dbType = null;
-            String dbDatabase = null;
-            if(url.startsWith("jdbc:mysql")) {
-                //mysql
-                dbType = "mysql";
-                String tmpUrl = url;
-                if(url.contains("?")) {
-                    tmpUrl = url.substring(0, url.indexOf("?"));
-                }
-                if(tmpUrl.contains("/")) {
-                    dbDatabase = tmpUrl.substring(tmpUrl.lastIndexOf("/") + 1);
-                }else {
-                    logger.error("mysql url配置错误，请检查配置。url: {}", JFlowConfig.class.getName(), url);
-                }
 
-            }else if(url.startsWith("jdbc:jtds:sqlserver") || url.startsWith("jdbc:microsoft:sqlserver")) {
-                //sqlserver
-                dbType = "mssql";
-                if(url.contains("DatabaseName=")) {
-                    String[] params = url.split(";");
-                    for (String param : params) {
-                        if(param.startsWith("DatabaseName=")) {
-                            dbDatabase = param.substring(param.lastIndexOf("="));
-                        }
-                    }
-                }else {
-                    String[] params = url.split(";");
-                    for (String param : params) {
-                        Pattern pattern = Pattern.compile("jdbc:(jtds|microsoft):sqlserver://.+:\\d/(.+)");
-                        Matcher matcher = pattern.matcher(param);
-                        if(matcher.find()) {
-                            dbDatabase = matcher.group(2);
-                        }
-                    }
-                }
-            }else if(url.startsWith("jdbc:oracle:thin")) {
-                //oracle
-                dbType = "oracle";
-                Pattern pattern = Pattern.compile("jdbc:oracle:thin:@.+:\\d+/(.+)");
-                Matcher matcher = pattern.matcher(url);
-                if(matcher.find()) {
-                    dbDatabase = matcher.group(1);
-                }
-            }
-            else if(url.startsWith("jdbc:kingbase8")) {
-                //oracle
-                dbType = env.getProperty("KingBaseVer");
-                if(DataType.IsNullOrEmpty(dbType))
-                    dbType="KingBaseR3";
-                //dbType = "kingbase";
-                Pattern pattern = Pattern.compile("jdbc:kingbase8://.+:\\d+/(.+)");
-                Matcher matcher = pattern.matcher(url);
-                if(matcher.find()) {
-                    dbDatabase = matcher.group(1);
-                }
-            }
-            if(StringUtils.isNotBlank(dbType) && StringUtils.isNotBlank(dbDatabase)) {
-                props.put("AppCenterDBType", dbType);
-                props.put("AppCenterDBDatabase", dbDatabase);
-            }else {
-                logger.error("从url解析数据库类型和数据库名出错. url: {}, dbType: {}, dbDatabase: {}", url, dbType, dbDatabase);
-            }
-
-            props.put("AppCenterDSN", url);
-        }
-        return props;
-    }
 
     /**
      * JFlow集成上下文工具类

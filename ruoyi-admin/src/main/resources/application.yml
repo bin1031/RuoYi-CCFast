@@ -16,7 +16,7 @@ ruoyi:
 # 开发环境配置
 server:
   # 服务器的HTTP端口，默认为80
-  port: 80
+  port: 8089
   servlet:
     # 应用的访问路径
     context-path: /ry-jflow
@@ -51,8 +51,7 @@ spring:
       use-suffix-pattern: true
       #      静态文件
       static-path-pattern: /static/**,/JFlow/**
-  resources:
-    static-locations: classpath:/static/,classpath:/JFlow/
+
   # 模板引擎
   thymeleaf:
     mode: HTML
@@ -80,6 +79,28 @@ spring:
     restart:
       # 热部署开关
       enabled: true
+
+  #redis  禁用
+  autoconfigure:
+    exclude: org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+  data:
+    redis:
+      repositories:
+        enabled: false
+  # Redis 连接参数 （RedisProperties）
+  redis:
+    host: 127.0.0.1
+    port: 6379
+    ssl: false
+    database: 0
+    password: ccflow
+    timeout: 20000
+    lettuce:
+      pool:
+        # 最大空闲连接数
+        maxIdle: 3
+        # 最大活动连接数
+        maxActive: 20
 
 # MyBatis
 mybatis:

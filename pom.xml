@@ -31,6 +31,35 @@
         <velocity.version>2.3</velocity.version>
         <log4j2.version>2.17.0</log4j2.version>
         <pinyin4j.version>2.5.0</pinyin4j.version>
+
+        <!-- XML文件的读取 -->
+        <dom4j.version>1.6.1</dom4j.version>
+        <!-- 拼音 -->
+        <pinyin4j.version>2.5.1</pinyin4j.version>
+        <!-- Apache Commons -->
+        <commons-pool2.version>2.6.2</commons-pool2.version>
+        <commons-codec.version>1.10</commons-codec.version>
+        <commons-lang3.version>3.7</commons-lang3.version>
+        <commons-net.version>3.5</commons-net.version>
+        <!-- 文件写入,上传-->
+        <commons-fileupload.version>1.2.1</commons-fileupload.version>
+
+        <!-- JSON -->
+        <json-lib.version>2.4</json-lib.version>
+        <!-- api的依赖 生成Excel文件-->
+        <org.apache.poi.version>4.1.2</org.apache.poi.version>
+        <!-- 文件打成压缩包 -->
+        <org.apache.ant.version>1.9.7</org.apache.ant.version>
+        <!-- 上传文件到FTP/SFTP -->
+        <com.jcraft.version>0.1.54</com.jcraft.version>
+        <!-- Qrcode 二维码需要的jar包 -->
+        <com.google.zxing.version>2.2</com.google.zxing.version>
+        <!-- 多个PDF文件合并 -->
+        <pdfbox.version>2.0.8</pdfbox.version>
+        <!-- 开发者表单后台打印 -->
+        <jsoup.version>1.13.1</jsoup.version>
+        <!-- 上传文件到阿里云 -->
+        <aliyun.sdk.version>3.15.0</aliyun.sdk.version>
     </properties>
 
     <!-- 依赖声明 -->
