@@ -51,7 +51,8 @@ spring:
       use-suffix-pattern: true
       #      静态文件
       static-path-pattern: /static/**,/JFlow/**
-
+  resources:
+    static-locations: classpath:/static/,classpath:/JFlow/
   # 模板引擎
   thymeleaf:
     mode: HTML
