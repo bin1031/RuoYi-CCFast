@@ -3281,7 +3281,9 @@ $(function () {
     pageName = pageName.substring(pageName.lastIndexOf("/")+1);
     
     //不需要权限信息
-    var listPage = ['login.htm', 'dbinstall.htm', 'scanguide.htm', 'qrcodescan.htm', 'index.htm', 'gotourl.htm', 'invited.htm', 'registerbywebsite.htm', 'reqpassword.htm', 'reguser.htm', 'port.htm', 'ccbpm.cn/', 'loginwebsite.htm', 'goto.htm'];
+    var listPage = ['login.htm', 'dbinstall.htm', 'scanguide.htm', 'qrcodescan.htm', 'index.htm',
+        'gotourl.htm', 'invited.htm', 'registerbywebsite.htm', 'reqpassword.htm', 'reguser.htm',
+        'port.htm', 'ccbpm.cn/', 'loginwebsite.htm', 'goto.htm'];
     if (listPage.includes(pageName) || url == basePath) {
         localStorage.setItem('Token', '');
         return;

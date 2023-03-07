@@ -61,6 +61,8 @@ public class SysLoginController extends BaseController
         try
         {
             subject.login(token);
+            //Jflow登录
+            bp.wf.Dev2Interface.Port_Login(username);
             return success();
         }
         catch (AuthenticationException e)
@@ -71,6 +73,8 @@ public class SysLoginController extends BaseController
                 msg = e.getMessage();
             }
             return error(msg);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
         }
     }
 

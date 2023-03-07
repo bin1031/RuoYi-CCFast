@@ -6,16 +6,18 @@ spring:
         druid:
             # 主库数据源
             master:
-                url: jdbc:mysql://localhost:3306/jflow_ruoyi?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=Asia/Shanghai&allowMultiQueries=true
-                username:
-                password:
+                url: jdbc:mysql://81.69.38.157:3306/jflow_ruoyi?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=Asia/Shanghai&allowMultiQueries=true
+                username: root
+                password: ccflow@2022
+                datasource: jflow_ruoyi
+                connection-test-query: select 'a'
             # 从库数据源
             slave:
                 # 从数据源开关/默认关闭
                 enabled: false
-                url: 
-                username: 
-                password: 
+                url:
+                username:
+                password:
             # 初始连接数
             initialSize: 5
             # 最小连接池数量
@@ -39,7 +41,7 @@ spring:
             testWhileIdle: true
             testOnBorrow: false
             testOnReturn: false
-            webStatFilter: 
+            webStatFilter:
                 enabled: true
             statViewServlet:
                 enabled: true
@@ -59,3 +61,9 @@ spring:
                 wall:
                     config:
                         multi-statement-allow: true
+Jflow:
+    spring:
+        data:
+            redis:
+                repositories:
+                    enabled: false

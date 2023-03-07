@@ -17,7 +17,7 @@
 	http://www.springframework.org/schema/tx/spring-tx-3.1.xsd">
 
     <bean id="propertyConfigurer"
-          class="BP.Difference.GvtvPropertyPlaceholderConfigurer">
+          class="bp.difference.GvtvPropertyPlaceholderConfigurer">
         <property name="locations">
             <list>
                 <value>classpath:jflow.properties</value>
