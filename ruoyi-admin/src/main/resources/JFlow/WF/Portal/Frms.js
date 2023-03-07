@@ -99,7 +99,8 @@
             var sid = GetQueryString("Token");
             var webUser = new WebUser();
             var url = basePath + "/WF/Admin/FoolFormDesigner/GoToFrmDesigner.htm?FK_MapData=" + no + "&FrmID=" + no + "&UserNo=" + webUser.No + "&Token=" + sid + "&OrgNo=" + webUser.OrgNo + "&From=Ver2021";
-            window.top.vm.openTab(name, url);
+            window.open(url);
+           // window.top.vm.openTab(name, url);
         },
         EditSort: function(no, name) {
 
@@ -445,6 +446,7 @@
 })
 
 function addTab(no, name, url) {
-    $.modal.openTab(name, url);
+
+    window.open(url);
     //window.top.vm.openTab(name, url);
 }
