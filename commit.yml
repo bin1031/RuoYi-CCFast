@@ -2,49 +2,37 @@
 branches: {
   }
 fileChange:
-  /ruoyi-admin:
-    newFile: !uuid '8853c29cb1b75e9945799e8dac0996101497efa8'
-    oldFile: !uuid '0865a9cbe001d7c336e6aab1e489b33a915e99ec'
-  /ruoyi-admin/src:
-    newFile: !uuid '746cdfbea94f81797048a35026735c3c7845d380'
-    oldFile: !uuid '1b4d39a82150da0435bf5d95c88d9141692010b2'
-  /ruoyi-admin/src/main:
-    newFile: !uuid '4f64ec008d6974a90304020cfd7644e09bd1f740'
-    oldFile: !uuid 'dd0dfb174980e2cd10fbd33a42f93aa6d14547ab'
-  /ruoyi-admin/src/main/resources:
-    newFile: !uuid 'eb9faab9ac339f88dddd5f9ab9474468096e66e9'
-    oldFile: !uuid 'c592e5a4698272be9f1ef7859f8c47a399f80dd2'
-  /ruoyi-admin/src/main/resources/application.yml:
-    newFile: !uuid '982d3dc9a398f492f7ec074491cb2418d5f07a09'
-    oldFile: !uuid 'b46b5c9377aa23ec138e979bc52fc57677ab8a71'
-  /ruoyi-admin/src/main/resources/templates:
-    newFile: !uuid '91992d72d73630e1ef3e84432a969c330ecd6e77'
-    oldFile: !uuid '81de42ea5b93cc1038eee66f399a34c1ff2e5278'
-  /ruoyi-admin/src/main/resources/templates/demo:
-    newFile: !uuid '313362efd1cbda23aeca66a9e956940dee2c8ae5'
-    oldFile: !uuid '45bc01fbdf2bdc3ba34b9bda77b2dda24c9d0929'
-  /ruoyi-admin/src/main/resources/templates/demo/form:
-    newFile: !uuid 'e8d7c5bc57c50d3be170f111f65eeef9c4e75560'
-    oldFile: !uuid 'f215184f6e83e0292e7dbc3d6edd9c2c32772c05'
-  /ruoyi-admin/src/main/resources/templates/demo/form/progress_bars.html:
-    newFile: !uuid '6588d3f31dafa501089972bc8340db538f270aa9'
+  /ruoyi-common:
+    newFile: !uuid 'b0048e92e72d426e818dcbae9243ded76a27aa0a'
+    oldFile: !uuid '3271976e63a4df82680e2a023e5b2fef3b9bdd02'
+  /ruoyi-common/src:
+    newFile: !uuid '73c9114ff3ca859cd1dcda67dbd3bd2d3c97659e'
+    oldFile: !uuid 'bf5e2ec1758f8134eb0faaf0a1e67d1bf0e7f481'
+  /ruoyi-common/src/main:
+    newFile: !uuid '978f5e26508331edc5a0c6980b509d4e84e52158'
+    oldFile: !uuid '05c01bcb3ba021cb66a28ce1ff7c92fae0dca19c'
+  /ruoyi-common/src/main/java:
+    newFile: !uuid '39d19da1906e9ad833fb0ff8640042a2f57103c8'
+    oldFile: !uuid '5a99521c85e0148e855e764a97591b121b2fc800'
+  /ruoyi-common/src/main/java/com:
+    newFile: !uuid '12399fbe1a8a5779c9b33a9d5069707b7cd7aa45'
+    oldFile: !uuid '9bcae6d1866e630fe42c4e109e7d7373da04a29f'
+  /ruoyi-common/src/main/java/com/ruoyi:
+    newFile: !uuid '9b13b304df9fd577d3cc8862ac472028f8a45645'
+    oldFile: !uuid 'b05a51fa56b845c26263dffc2371dc0a1059f6e8'
+  /ruoyi-common/src/main/java/com/ruoyi/common:
+    newFile: !uuid '677c529558f1acb14e11751454dd393962348b14'
+    oldFile: !uuid '2b46dadb08a1dc07c0c7bb37fce71e7579518d82'
+  /ruoyi-common/src/main/java/com/ruoyi/common/utils:
+    newFile: !uuid '51587df0f44b63a386b53234b7505b6bbf052bff'
+    oldFile: !uuid '2927d3ab0dec2033550acff0d3d130ca17e8a31d'
+  /ruoyi-common/src/main/java/com/ruoyi/common/utils/uuid:
+    newFile: !uuid '7245f02d426cd6d722223be63bcfdd3000ade541'
+    oldFile: !uuid '67bcd7940a38c0e0e32defad88bfb982e77c9904'
+  /ruoyi-common/src/main/java/com/ruoyi/common/utils/uuid/Seq.java:
+    newFile: !uuid '3f621d5dbfc95573ef75975e1ec3ec7804df0bbc'
     oldFile: null
-  /ruoyi-admin/src/main/resources/templates/demo/table:
-    newFile: !uuid '76defcee13e7ff6c84ecbbd05f0a850c86d75f42'
-    oldFile: !uuid 'a27abd113b562294b6fb9fa18f65a495efe10778'
-  /ruoyi-admin/src/main/resources/templates/demo/table/asynTree.html:
-    newFile: !uuid '90e71f8e699fa1dedb9d8998164a98100eb02d4f'
-    oldFile: null
-  /ruoyi-admin/src/main/resources/templates/system:
-    newFile: !uuid '389593ebac427f3015e0a2851be0cabf0bf3c707'
-    oldFile: !uuid '384f2aa2dfb194ff524d96986d660df5db09769f'
-  /ruoyi-admin/src/main/resources/templates/system/user:
-    newFile: !uuid 'f21354d851dcf95beb3c82b0616b47f43f54ef69'
-    oldFile: !uuid '7a70d3e0810298f29c67b75d4e60b0e2dceb30b5'
-  /ruoyi-admin/src/main/resources/templates/system/user/deptTree.html:
-    newFile: !uuid '2caeddfb1483d943354d98a45fdccae991f6cfe6'
-    oldFile: null
-gitCommitId: !uuid 'cdca7e8f7a411cb49b2c706ac57b0712daa7f387'
+gitCommitId: !uuid '2b97d0fc824938420d17146088e055ae26526fda'
 renames: {
   }
-revisionId: 41
+revisionId: 42
