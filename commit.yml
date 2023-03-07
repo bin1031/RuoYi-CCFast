@@ -2,22 +2,31 @@
 branches: {
   }
 fileChange:
-  /ruoyi-admin:
-    newFile: !uuid '2c7fa6e50b64fccff31bfcf594a5f2bc76f5b504'
-    oldFile: !uuid '63270137c414d71ac737f9e8e9dbfd630be359a0'
-  /ruoyi-admin/src:
-    newFile: !uuid '416f3e6d8b840b4d400d94e6ee8055547109c8da'
-    oldFile: !uuid '6fd8f2fb2e8849ff65e7eb512187b1ca8bbee5ca'
-  /ruoyi-admin/src/main:
-    newFile: !uuid '70db45beec8cdf8ca72ccd95abac27245befe61c'
-    oldFile: !uuid '0b0c3276b5561104be19932b63ef84f01982f4e7'
-  /ruoyi-admin/src/main/resources:
-    newFile: !uuid 'd841a0ef69af832d0c1bce89cb637ffc8aada9e4'
-    oldFile: !uuid 'abe598d18e540302458a9ca950826386b9c443ac'
-  /ruoyi-admin/src/main/resources/application-druid.yml:
-    newFile: !uuid '007042844ef1acb8f89ca74526e8a5f7f2c216db'
-    oldFile: null
-gitCommitId: !uuid '65437e63f43aa2ece1206f7c11dfc682d0d307a9'
+  /ruoyi-JFlow-core:
+    newFile: !uuid '69fee81f68cc30e7dc78fef96727e3e26461fbe4'
+    oldFile: !uuid 'a5050c6e7609a82a05ae2ea4ecfa17b4231569c8'
+  /ruoyi-JFlow-core/src:
+    newFile: !uuid '92ee468e43a370a33a3690240819dffa90b73683'
+    oldFile: !uuid 'f0a4abfe8715517bbfb7710aca28a3cada833b72'
+  /ruoyi-JFlow-core/src/main:
+    newFile: !uuid '7062f1b985dec3b074d567ab07af968793c7463b'
+    oldFile: !uuid 'b2edc040f51378414154faec0c7d03f271c0d6fa'
+  /ruoyi-JFlow-core/src/main/java:
+    newFile: !uuid 'ce673961754a244e1e80694972a3ccac39704eb8'
+    oldFile: !uuid '405c3ba19bfb6351f609bc0d6b699f36f788e4b1'
+  /ruoyi-JFlow-core/src/main/java/bp:
+    newFile: !uuid '3a0eee7fadebef8f48904ef7ed9d79c827faa7a9'
+    oldFile: !uuid '4e1701e4d9291ec48bf2a2118e92d19d1595b9cc'
+  /ruoyi-JFlow-core/src/main/java/bp/wf:
+    newFile: !uuid 'bc30a2b7ca48a08cc372d7f5e58256f3ddab941f'
+    oldFile: !uuid '4f453847c798ea1dd4ee9e69afeae9375da9b10a'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler:
+    newFile: !uuid 'ea063f18267864dc7182f210c9f8b9dd5ef1bebe'
+    oldFile: !uuid '5fed4e2bf63814e0eaeb60d5753cc470568bc9d7'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Comm.java:
+    newFile: !uuid '9a178a321f93ac4f5ebc4d4bb49e92a70da8e135'
+    oldFile: !uuid 'febc39355c533589f271b0684065112b7995b31e'
+gitCommitId: !uuid '2d004cc793d1a0dace84c889f4bab8395634b5e9'
 renames: {
   }
-revisionId: 55
+revisionId: 56
