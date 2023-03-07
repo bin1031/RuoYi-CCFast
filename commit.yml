@@ -2,13 +2,22 @@
 branches: {
   }
 fileChange:
-  /sql:
-    newFile: !uuid 'a2baa7a5dfd2f5c8af7063801af45ac9f059332e'
-    oldFile: !uuid 'ade693abcd02e12a3f73d34feceba5595fc7bbf7'
-  /sql/jflow_ruoyi.sql:
-    newFile: !uuid '6eeb98569cb87ebed17686989ea5ffb9574120c3'
-    oldFile: null
-gitCommitId: !uuid '24fb218684731a9b0a5bd11a1520749a7bb36b65'
+  /ruoyi-admin:
+    newFile: !uuid '63270137c414d71ac737f9e8e9dbfd630be359a0'
+    oldFile: !uuid '69b42e887dcb5126acbb1731f37d2f2d1a801381'
+  /ruoyi-admin/src:
+    newFile: !uuid '6fd8f2fb2e8849ff65e7eb512187b1ca8bbee5ca'
+    oldFile: !uuid 'e661c8c525d74102301a29f965ae04b4bd9f64b7'
+  /ruoyi-admin/src/main:
+    newFile: !uuid '0b0c3276b5561104be19932b63ef84f01982f4e7'
+    oldFile: !uuid 'dbf0e5876218bef5718fee35fdb0e13c4fb06cd0'
+  /ruoyi-admin/src/main/resources:
+    newFile: !uuid 'abe598d18e540302458a9ca950826386b9c443ac'
+    oldFile: !uuid '1e90f6d044d65037bf9cc5eb930d9a1ed140853b'
+  /ruoyi-admin/src/main/resources/application-druid.yml:
+    newFile: null
+    oldFile: !uuid '59382193781c6c82df1b61d652756dc0f522e2e1'
+gitCommitId: !uuid '2cfc8727565950b479350845f8e72398ba97f2be'
 renames: {
   }
-revisionId: 53
+revisionId: 54
