@@ -2,34 +2,13 @@
 branches: {
   }
 fileChange:
-  /ruoyi-admin:
-    newFile: !uuid '69b42e887dcb5126acbb1731f37d2f2d1a801381'
-    oldFile: !uuid '70d16d985463d2aed4f1fccc73af904c221cedcf'
-  /ruoyi-admin/src:
-    newFile: !uuid 'e661c8c525d74102301a29f965ae04b4bd9f64b7'
-    oldFile: !uuid 'b68142021b55418f1be069959b8e7e35ce7ea46d'
-  /ruoyi-admin/src/main:
-    newFile: !uuid 'dbf0e5876218bef5718fee35fdb0e13c4fb06cd0'
-    oldFile: !uuid 'dd2e70e74b308d6cc30915939c1f1f4883f2fe00'
-  /ruoyi-admin/src/main/resources:
-    newFile: !uuid '1e90f6d044d65037bf9cc5eb930d9a1ed140853b'
-    oldFile: !uuid 'b472edc43d8dbd4b37cbdc834f8240bb33978f37'
-  /ruoyi-admin/src/main/resources/JFlow:
-    newFile: !uuid '3306fc2f61f113bb11c15e9e3e33f36369e56acd'
-    oldFile: !uuid '88881a60362c9b0af4146fe3955cc7976431de2e'
-  /ruoyi-admin/src/main/resources/JFlow/WF:
-    newFile: !uuid '90bddc3f97c07adf1277d5bec58645d2fee74ded'
-    oldFile: !uuid 'f948b573a3232562d83ea96ca98dbfa96b5dcc2c'
-  /ruoyi-admin/src/main/resources/JFlow/WF/Portal:
-    newFile: !uuid '12ade3a5062830046c78be27955e36df8f522f2b'
-    oldFile: !uuid '64464eb88a22dfb1273e2612287a0768234e3d00'
-  /ruoyi-admin/src/main/resources/JFlow/WF/Portal/Frms.htm:
-    newFile: !uuid '17b409191cc15755bf2a04758e461e5a3a55c454'
-    oldFile: !uuid 'f41a252a806a41e1890fc945f7c43d17b6802fd6'
-  /ruoyi-admin/src/main/resources/JFlow/WF/Portal/Frms.js:
-    newFile: !uuid 'a4766475f9b01d81263469de32271a24cd6832ea'
-    oldFile: !uuid 'e9cef443f6261691cc9a29af95bcc35aef977cd5'
-gitCommitId: !uuid '690eec03908d62844873f3b7864a5f6429f832ed'
+  /sql:
+    newFile: !uuid 'a2baa7a5dfd2f5c8af7063801af45ac9f059332e'
+    oldFile: !uuid 'ade693abcd02e12a3f73d34feceba5595fc7bbf7'
+  /sql/jflow_ruoyi.sql:
+    newFile: !uuid '6eeb98569cb87ebed17686989ea5ffb9574120c3'
+    oldFile: null
+gitCommitId: !uuid '24fb218684731a9b0a5bd11a1520749a7bb36b65'
 renames: {
   }
-revisionId: 52
+revisionId: 53
