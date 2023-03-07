@@ -3,36 +3,33 @@ branches: {
   }
 fileChange:
   /ruoyi-framework:
-    newFile: !uuid '77780fde4cc93221b172a722570d0cd0ae673556'
-    oldFile: !uuid '27b18f4c8a59dbbe1e1a4b8a0de2c39346744bfc'
+    newFile: !uuid '0606b38dfa6edf43b0621f498cc17d526c444361'
+    oldFile: !uuid '77780fde4cc93221b172a722570d0cd0ae673556'
   /ruoyi-framework/src:
-    newFile: !uuid 'cb3edb4f4549dc6f95da44421b2230e1232dc3d8'
-    oldFile: !uuid '0b26fcf3780a693601f103ec40a450bf9327b924'
+    newFile: !uuid '52ebfc88fb330d5db6f992287f6355488f5ce33a'
+    oldFile: !uuid 'cb3edb4f4549dc6f95da44421b2230e1232dc3d8'
   /ruoyi-framework/src/main:
-    newFile: !uuid '7f07645c726c2d31493f58ae02d394dfef546e5f'
-    oldFile: !uuid 'fc6a6d5f1e9a807ac3e9d4f19a1887b0ba228d8d'
+    newFile: !uuid '064f1933e08bf1ae34f422680ca7073a4a19dff0'
+    oldFile: !uuid '7f07645c726c2d31493f58ae02d394dfef546e5f'
   /ruoyi-framework/src/main/java:
-    newFile: !uuid '19f94074e4576c21201c50552d49025a31d1397a'
-    oldFile: !uuid 'd24361e4b5e4ace16eb2fd7faa4e81943cb89dbf'
+    newFile: !uuid 'f444790f540e6dc38c31b536a0edfa80f2e66145'
+    oldFile: !uuid '19f94074e4576c21201c50552d49025a31d1397a'
   /ruoyi-framework/src/main/java/com:
-    newFile: !uuid 'fb12548b2e5832cbadb2b4f657396c37c3b0ca1c'
-    oldFile: !uuid '65737a6a2e9fb34c773d6fa1b07a954f88dfa407'
+    newFile: !uuid '33416b8d5a00d29bbe09a2aa3295dc287cb5f511'
+    oldFile: !uuid 'fb12548b2e5832cbadb2b4f657396c37c3b0ca1c'
   /ruoyi-framework/src/main/java/com/ruoyi:
-    newFile: !uuid '3a81e5c6a60ac3412458a4bae6042fddfe8f0e85'
-    oldFile: !uuid '62529584c6cd0c823e7edaaf681ef58819b57d76'
+    newFile: !uuid '903068951315d396c52d51fe90f5169f0161f355'
+    oldFile: !uuid '3a81e5c6a60ac3412458a4bae6042fddfe8f0e85'
   /ruoyi-framework/src/main/java/com/ruoyi/framework:
-    newFile: !uuid 'bc9ff2955b14e9e0ac4aef717c3464f099eef81d'
-    oldFile: !uuid '6a49c8b31dc8a2c336f9158c39f8d87737bfd659'
-  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro:
-    newFile: !uuid '013e8d49e1bb4b923c27f02b9f09b776ebf43778'
-    oldFile: !uuid '5e9f0d9e7551ae0f94eda7bc857ec819939c62e4'
-  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web:
-    newFile: !uuid '36d6f6909ab3c25d328b43fc0fb660f7b98c126b'
-    oldFile: !uuid '2bedc52ac22e813f803f9d540884608e397c5c91'
-  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/CustomShiroFilterFactoryBean.java:
-    newFile: !uuid '1d42bdf750726ecfa447599c9f5ddb1258132ea0'
+    newFile: !uuid 'f472d8b88625a60b322db4ee9aaa71412e171481'
+    oldFile: !uuid 'bc9ff2955b14e9e0ac4aef717c3464f099eef81d'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/aspectj:
+    newFile: !uuid '7c2143f6a67f099d090669c9793139b941115139'
+    oldFile: !uuid '41fb4705d804eb1961fddc69211aa68166f9a87e'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/aspectj/PermissionsAspect.java:
+    newFile: !uuid '9d9831f82a9faf5cd16e73806cb6f63d0bcdfebd'
     oldFile: null
-gitCommitId: !uuid 'b38dca05e89c823bfdea038caa644752771e0e14'
+gitCommitId: !uuid '435fbcea162919e6d3cfe7f0c4cfd4f76d00dce6'
 renames: {
   }
-revisionId: 43
+revisionId: 44
