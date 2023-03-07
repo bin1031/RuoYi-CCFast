@@ -4421,17 +4421,17 @@ public class WF_Comm extends WebContralBase
 		Hashtable ht = new Hashtable();
 
 		String token = this.GetRequestVal("Token");
-		if(DataType.IsNullOrEmpty(token)==false &&(token.equals("undefined")==true ||  token.equals("null")==true))
+		/*if(DataType.IsNullOrEmpty(token)==false &&(token.equals("undefined")==true ||  token.equals("null")==true))
 			token="";
 		if(DataType.IsNullOrEmpty(token) == false)
 			bp.wf.Dev2Interface.Port_LoginByToken(token);
 
 		if (DataType.IsNullOrEmpty(token)==true)
-		{
+		{*/
 			String userNo = WebUser.getNo();
 			if (DataType.IsNullOrEmpty(userNo) == true)
 					throw new Exception("err@ 登录已过期，请重新登录!");
-		}
+		//}
 
 		ht.put("No", WebUser.getNo());
 		ht.put("Name", WebUser.getName());
