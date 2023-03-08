@@ -4441,7 +4441,7 @@ public class WF_Comm extends WebContralBase
 		ht.put("CustomerNo", SystemConfig.getCustomerNo());
 		ht.put("CustomerName", SystemConfig.getCustomerName());
 		ht.put("IsAdmin", WebUser.getIsAdmin() == true ? 1 : 0);
-		ht.put("Token", WebUser.getToken()); //token.
+		//ht.put("Token", WebUser.getToken()); //token.
 
 		ht.put("Tel", WebUser.getTel());
 		ht.put("OrgNo", WebUser.getOrgNo());
