@@ -2,22 +2,31 @@
 branches: {
   }
 fileChange:
-  /ruoyi-admin:
-    newFile: !uuid '5d917d95ddf73b88cbaa29f2844700ea8ca26dd8'
-    oldFile: !uuid '59a19a2796581bbe1c4f84ee14fa1d7cbe7ed3b5'
-  /ruoyi-admin/src:
-    newFile: !uuid '20fbf8fb05c7416b501b86ee4250de35f186553c'
-    oldFile: !uuid '5f42df906fead742538c78099276c60c826b0fe0'
-  /ruoyi-admin/src/main:
-    newFile: !uuid 'bea5786fcd9e2205d9f00e4d775a4317bc2c3071'
-    oldFile: !uuid '4afa798eba731cd70b78fc4caa742ac5b2cda2ac'
-  /ruoyi-admin/src/main/resources:
-    newFile: !uuid '9bfee8928a891a4b69183a59663113a2505dd06b'
-    oldFile: !uuid '55fdc4f8994def2ea2759e973551d768f971cc58'
-  /ruoyi-admin/src/main/resources/application.yml:
-    newFile: !uuid 'cf7cc07b34eecbb1850aa3df9ef6c6824af0c08f'
-    oldFile: !uuid '28adc78dacae490da04c7f2de7253a197ed65d2d'
-gitCommitId: !uuid 'd5b0f5c2a11461f85b72c2d8135aa675e179e410'
+  /ruoyi-JFlow-core:
+    newFile: !uuid '60ff4e71a27e838bbdf920c855213af6a72447dc'
+    oldFile: !uuid '69fee81f68cc30e7dc78fef96727e3e26461fbe4'
+  /ruoyi-JFlow-core/src:
+    newFile: !uuid 'd5118f9ffbd67b046edfe86eab2870dbb579242b'
+    oldFile: !uuid '92ee468e43a370a33a3690240819dffa90b73683'
+  /ruoyi-JFlow-core/src/main:
+    newFile: !uuid '12345ca04334ba74c64cc537e98427034078a723'
+    oldFile: !uuid '7062f1b985dec3b074d567ab07af968793c7463b'
+  /ruoyi-JFlow-core/src/main/java:
+    newFile: !uuid 'f740e1ecf1edc42b1fdeb763424a72c64188ed59'
+    oldFile: !uuid 'ce673961754a244e1e80694972a3ccac39704eb8'
+  /ruoyi-JFlow-core/src/main/java/bp:
+    newFile: !uuid '6b437e517dec4be095572d0295ab4070a28151da'
+    oldFile: !uuid '3a0eee7fadebef8f48904ef7ed9d79c827faa7a9'
+  /ruoyi-JFlow-core/src/main/java/bp/wf:
+    newFile: !uuid '0fc2f70d64fe0fa3005190081b2694610a4475ec'
+    oldFile: !uuid 'bc30a2b7ca48a08cc372d7f5e58256f3ddab941f'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler:
+    newFile: !uuid '98aa06d6efb112aa9e0421426f98583c92a14999'
+    oldFile: !uuid 'ea063f18267864dc7182f210c9f8b9dd5ef1bebe'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Comm.java:
+    newFile: !uuid '334d154edc93d102a959ef598d7587abde1c4fec'
+    oldFile: !uuid '9a178a321f93ac4f5ebc4d4bb49e92a70da8e135'
+gitCommitId: !uuid 'c1a6a49db871a543ee0d50e423cc14f93de4eedb'
 renames: {
   }
-revisionId: 60
+revisionId: 61
