@@ -2,31 +2,13 @@
 branches: {
   }
 fileChange:
-  /ruoyi-JFlow-core:
-    newFile: !uuid '60ff4e71a27e838bbdf920c855213af6a72447dc'
-    oldFile: !uuid '69fee81f68cc30e7dc78fef96727e3e26461fbe4'
-  /ruoyi-JFlow-core/src:
-    newFile: !uuid 'd5118f9ffbd67b046edfe86eab2870dbb579242b'
-    oldFile: !uuid '92ee468e43a370a33a3690240819dffa90b73683'
-  /ruoyi-JFlow-core/src/main:
-    newFile: !uuid '12345ca04334ba74c64cc537e98427034078a723'
-    oldFile: !uuid '7062f1b985dec3b074d567ab07af968793c7463b'
-  /ruoyi-JFlow-core/src/main/java:
-    newFile: !uuid 'f740e1ecf1edc42b1fdeb763424a72c64188ed59'
-    oldFile: !uuid 'ce673961754a244e1e80694972a3ccac39704eb8'
-  /ruoyi-JFlow-core/src/main/java/bp:
-    newFile: !uuid '6b437e517dec4be095572d0295ab4070a28151da'
-    oldFile: !uuid '3a0eee7fadebef8f48904ef7ed9d79c827faa7a9'
-  /ruoyi-JFlow-core/src/main/java/bp/wf:
-    newFile: !uuid '0fc2f70d64fe0fa3005190081b2694610a4475ec'
-    oldFile: !uuid 'bc30a2b7ca48a08cc372d7f5e58256f3ddab941f'
-  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler:
-    newFile: !uuid '98aa06d6efb112aa9e0421426f98583c92a14999'
-    oldFile: !uuid 'ea063f18267864dc7182f210c9f8b9dd5ef1bebe'
-  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Comm.java:
-    newFile: !uuid '334d154edc93d102a959ef598d7587abde1c4fec'
-    oldFile: !uuid '9a178a321f93ac4f5ebc4d4bb49e92a70da8e135'
-gitCommitId: !uuid 'c1a6a49db871a543ee0d50e423cc14f93de4eedb'
+  /sql:
+    newFile: !uuid 'f93cbfb7c874fe546a2cc1efb8dcd69db1a3c9c5'
+    oldFile: !uuid '4020926134064b1e0e4e8bc5041044eff79ee91e'
+  /sql/jflow_ruoyi.sql:
+    newFile: !uuid '41fbca9e710b11c7e79f88b6606c5bcd266e6def'
+    oldFile: !uuid 'b7a470a1b704ebc0094a86a4f598d53e5a6ee2c6'
+gitCommitId: !uuid 'c180c752d027a37390a71e4655e73f09c165e24d'
 renames: {
   }
-revisionId: 61
+revisionId: 62
