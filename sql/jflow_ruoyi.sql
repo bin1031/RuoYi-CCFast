@@ -5816,17 +5816,13 @@ DROP VIEW IF EXISTS `v_gpm_empgroup`;
 CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `v_gpm_empgroup` AS select `gpm_groupemp`.`FK_Group` AS `FK_Group`,`gpm_groupemp`.`FK_Emp` AS `FK_Emp` from `gpm_groupemp` union select `a`.`FK_Group` AS `FK_Group`,`b`.`FK_Emp` AS `FK_Emp` from (`gpm_groupstation` `a` join `port_deptempstation` `b`) where (`a`.`FK_Station` = `b`.`FK_Station`);
 
 -- ----------------------------
--- Records of wf_workflowdeletelog
--- ----------------------------
-
--- ----------------------------
 -- View structure for v_gpm_empgroupmenu
 -- ----------------------------
 DROP VIEW IF EXISTS `v_gpm_empgroupmenu`;
 CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `v_gpm_empgroupmenu` AS select `a`.`FK_Group` AS `FK_Group`,`a`.`FK_Emp` AS `FK_Emp`,`b`.`FK_Menu` AS `FK_Menu`,`b`.`IsChecked` AS `IsChecked` from (`v_gpm_empgroup` `a` join `gpm_groupmenu` `b`) where (`a`.`FK_Group` = `b`.`FK_Group`);
 
--- ----------------------------
--- Records of wf_workflowdeletelog
--- ----------------------------
+DROP VIEW IF EXISTS `wf_empworks`;
+CREATE ALGORITHM = UNDEFINED  SQL SECURITY DEFINER VIEW `wf_empworks` AS SELECT  `a`.`PRI` AS `PRI`,  `a`.`WorkID` AS `WorkID`,  `b`.`IsRead` AS `IsRead`,  `a`.`Starter` AS `Starter`,  `a`.`StarterName` AS `StarterName`,  `a`.`WFState` AS `WFState`,  `a`.`FK_Dept` AS `FK_Dept`,  `a`.`DeptName` AS `DeptName`,  `a`.`FK_Flow` AS `FK_Flow`,  `a`.`FlowName` AS `FlowName`,  `a`.`PWorkID` AS `PWorkID`,  `a`.`PFlowNo` AS `PFlowNo`,  `b`.`FK_Node` AS `FK_Node`,  `b`.`FK_NodeText` AS `NodeName`,  `a`.`Title` AS `Title`,  `a`.`RDT` AS `RDT`,  `b`.`RDT` AS `ADT`,  `b`.`SDT` AS `SDT`,  `b`.`FK_Emp` AS `FK_Emp`,  `b`.`FID` AS `FID`,  `a`.`FK_FlowSort` AS `FK_FlowSort`,  `a`.`SysType` AS `SysType`,  `a`.`SDTOfNode` AS `SDTOfNode`,  `b`.`PressTimes` AS `PressTimes`,  `a`.`GuestNo` AS `GuestNo`,  `a`.`GuestName` AS `GuestName`,  `a`.`BillNo` AS `BillNo`,  `a`.`FlowNote` AS `FlowNote`,  `a`.`TodoEmps` AS `TodoEmps`,  `a`.`TodoEmpsNum` AS `TodoEmpsNum`,  `a`.`TodoSta` AS `TodoSta`,  `a`.`TaskSta` AS `TaskSta`,  0 AS `ListType`,  `a`.`Sender` AS `Sender`,  `a`.`AtPara` AS `AtPara`,  `a`.`Domain` AS `Domain`,  `a`.`OrgNo` AS `OrgNo` FROM  ( `wf_generworkflow` `a` JOIN `wf_generworkerlist` `b` ) WHERE  ((      `b`.`IsEnable` = 1       )     AND ( `b`.`IsPass` = 0 )     AND ( `a`.`WorkID` = `b`.`WorkID` )     AND ( `a`.`FK_Node` = `b`.`FK_Node` )     AND ( `a`.`WFState` <> 0 )   AND ( `b`.`WhoExeIt` <> 1 )) UNION SELECT  `a`.`PRI` AS `PRI`,  `a`.`WorkID` AS `WorkID`,  `b`.`Sta` AS `IsRead`,  `a`.`Starter` AS `Starter`,  `a`.`StarterName` AS `StarterName`,  2 AS `WFState`,  `a`.`FK_Dept` AS `FK_Dept`,  `a`.`DeptName` AS `DeptName`,  `a`.`FK_Flow` AS `FK_Flow`,  `a`.`FlowName` AS `FlowName`,  `a`.`PWorkID` AS `PWorkID`,  `a`.`PFlowNo` AS `PFlowNo`,  `b`.`FK_Node` AS `FK_Node`,  `b`.`NodeName` AS `NodeName`,  `a`.`Title` AS `Title`,  `a`.`RDT` AS `RDT`,  `b`.`RDT` AS `ADT`,  `b`.`RDT` AS `SDT`,  `b`.`CCTo` AS `FK_Emp`,  `b`.`FID` AS `FID`,  `a`.`FK_FlowSort` AS `FK_FlowSort`,  `a`.`SysType` AS `SysType`,  `a`.`SDTOfNode` AS `SDTOfNode`,  0 AS `PressTimes`,  `a`.`GuestNo` AS `GuestNo`,  `a`.`GuestName` AS `GuestName`,  `a`.`BillNo` AS `BillNo`,  `a`.`FlowNote` AS `FlowNote`,  `a`.`TodoEmps` AS `TodoEmps`,  `a`.`TodoEmpsNum` AS `TodoEmpsNum`, 0 AS `TodoSta`,  0 AS `TaskSta`,  1 AS `ListType`,  `b`.`Rec` AS `Sender`,((      0 <> '@IsCC=1'       )   OR ( 0 <> `a`.`AtPara` )) AS `AtPara`,  `a`.`Domain` AS `Domain`,  `a`.`OrgNo` AS `OrgNo` FROM  ( `wf_generworkflow` `a` JOIN `wf_cclist` `b` ) WHERE  ((      `a`.`WorkID` = `b`.`WorkID`       )     AND ( `b`.`Sta` <= 1 )   AND ( `b`.`InEmpWorks` = 1 )   AND ( `a`.`WFState` <> 0 ));
+
 
 SET FOREIGN_KEY_CHECKS = 1;
