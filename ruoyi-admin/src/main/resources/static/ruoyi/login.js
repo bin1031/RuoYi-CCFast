@@ -1,5 +1,6 @@
 
 $(function() {
+    localStorage.setItem("Token","");
     validateKickout();
     validateRule();
     $('.imgcode').click(function() {
