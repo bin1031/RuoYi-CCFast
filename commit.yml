@@ -2,73 +2,13 @@
 branches: {
   }
 fileChange:
-  /ruoyi-JFlow-core:
-    newFile: !uuid 'e8cfea80c27eb95667e7fa63db98ea86d2c2035f'
-    oldFile: !uuid 'e94158a495c76391c96577cfc676cb9aecedb1c3'
-  /ruoyi-JFlow-core/src:
-    newFile: !uuid '25587984d13a91c3d6664569e489022b5fd64a98'
-    oldFile: !uuid 'b2fe60f11dfe9008d541ef9d49ab1f46f4347ded'
-  /ruoyi-JFlow-core/src/main:
-    newFile: !uuid '7ab582e5e6762772a94660d0796d5fef7130bd67'
-    oldFile: !uuid '30a5031666cbe333d7ec16fa760c69ab1332e331'
-  /ruoyi-JFlow-core/src/main/java:
-    newFile: !uuid '72920cb611b50211c64bf584606d7a3b6aaa898a'
-    oldFile: !uuid '783c8ba5b4ed073c845b040469dcfc438fbd7b51'
-  /ruoyi-JFlow-core/src/main/java/bp:
-    newFile: !uuid '9acd8cd73bb2cef3e39b4968d0a6b32399b7741f'
-    oldFile: !uuid 'ed9d0e2aaf603dda0f9d5963da830ca835bdf449'
-  /ruoyi-JFlow-core/src/main/java/bp/wf:
-    newFile: !uuid 'e86e11435f55c212d68044808ba55c6462816dcc'
-    oldFile: !uuid 'a1d58896e311d850aaec7acc49e4d90e43a12a23'
-  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler:
-    newFile: !uuid '20f000610720555aed1e8361e287bf5b85c5a50f'
-    oldFile: !uuid '2e3d069c3f151a88a049f28b696a85517816fc14'
-  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Comm.java:
-    newFile: !uuid '09dc1483cf8feb188c3ce21971284aa9ac971b73'
-    oldFile: !uuid '334d154edc93d102a959ef598d7587abde1c4fec'
-  /ruoyi-admin:
-    newFile: !uuid '28b17ac2d7490eb74f6aa586c802ef6d6080e72e'
-    oldFile: !uuid '0153526855a0b3f8222766b4fe54fc00e2ce1cae'
-  /ruoyi-admin/src:
-    newFile: !uuid '9290c113befe230c45d8f0c50a0d8e7fbcad22ee'
-    oldFile: !uuid '18de69dcfa9a3cb48e85bb4d4433120e16e9bf4a'
-  /ruoyi-admin/src/main:
-    newFile: !uuid '2662f1888945ae73dbc40fdb12adaeadf2507319'
-    oldFile: !uuid 'd251247e5cf5605dcbcfcdc1c8193d9e50f09171'
-  /ruoyi-admin/src/main/java:
-    newFile: !uuid '9c1b8038f5acea4b3def608e675c2eea7e7623f2'
-    oldFile: !uuid '8b3374ed2684c99cd2921f1d91fd3616c1a5e916'
-  /ruoyi-admin/src/main/java/com:
-    newFile: !uuid 'ac635fbea981e2ab118b8ccf8d69559f6ad2eab7'
-    oldFile: !uuid 'a8016d201300d3edb7a4516360b537017e56418c'
-  /ruoyi-admin/src/main/java/com/ruoyi:
-    newFile: !uuid 'f3bd1627e283bdd87555fe26d5c9c3bd33ad5f8e'
-    oldFile: !uuid '94361f3f3a0937f2bf67e8743c3815685482f218'
-  /ruoyi-admin/src/main/java/com/ruoyi/web:
-    newFile: !uuid '09356032b4cef8899ff3ad035a69df0b9ecd467d'
-    oldFile: !uuid 'f9d36acbd93bd5d767f9c4487217c3c9bc4ce1c3'
-  /ruoyi-admin/src/main/java/com/ruoyi/web/controller:
-    newFile: !uuid 'e6c43b9c38f6f8e8cdb986ca49987af2bc782313'
-    oldFile: !uuid 'd46bad41b3a1336b5d86056f3d627f9e75754096'
-  /ruoyi-admin/src/main/java/com/ruoyi/web/controller/system:
-    newFile: !uuid 'd8aa124723c7bb783c8b7be7f9e5c7933af132e0'
-    oldFile: !uuid '29cc2164833f87f852943c0431654f0b25ed89ab'
-  /ruoyi-admin/src/main/java/com/ruoyi/web/controller/system/SysLoginController.java:
-    newFile: !uuid '2ae03f4a34ac999e64ed4dd78b070fe01aa4b08b'
-    oldFile: !uuid 'e8a3c7ec0b47a2a8d7e77421af1566bf6b1cb8ac'
-  /ruoyi-admin/src/main/resources:
-    newFile: !uuid '6b258de268c0bb98c994984db956325c6e8d1428'
-    oldFile: !uuid '9bfee8928a891a4b69183a59663113a2505dd06b'
-  /ruoyi-admin/src/main/resources/static:
-    newFile: !uuid '5a157c25822dc5a514ffeb1ff732d08bd7de658c'
-    oldFile: !uuid 'e1062f2a9d5912a1a710b232a20a72fb0e827a55'
-  /ruoyi-admin/src/main/resources/static/ruoyi:
-    newFile: !uuid '443f5bd73d7ec513424a370ba7b5c4d908be6eae'
-    oldFile: !uuid '1e376154e07deccef55b7fe025bc1b6425f0a440'
-  /ruoyi-admin/src/main/resources/static/ruoyi/login.js:
-    newFile: !uuid '8f8907d64351f169b7e818952f8cb073ed5a3930'
-    oldFile: !uuid '19a6f0df3487d722381666c6a3edc611939de568'
-gitCommitId: !uuid 'ad6965cda668952d2ae351af26def69f4f48263c'
+  /doc:
+    newFile: !uuid 'cbef5bf193a37b0fffd167a1f512c6cc7eab884b'
+    oldFile: !uuid 'b76db90fffae2df14c92db670b60bc3cfe0ceb11'
+  /doc/JFlow若依集成环境使用手册.docx:
+    newFile: !uuid '639fd8f6729c27f7b1731bfdd89ecb1f00041057'
+    oldFile: null
+gitCommitId: !uuid 'd2cdd7bc0ae3159a589053ba08abe9eed0f29dcf'
 renames: {
   }
-revisionId: 67
+revisionId: 68
