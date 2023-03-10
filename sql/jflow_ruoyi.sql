@@ -4575,14 +4575,14 @@ CREATE TABLE `wf_emp`  (
 -- ----------------------------
 -- Records of wf_emp
 -- ----------------------------
-INSERT INTO `wf_emp` VALUES ('admin', 'admin', 1, '', '', 'zhoupeng@ccflow.org', 3, '', '', '', 0, '', '', '', '', '', '', '', '', 0, '@SID_PC_DT=2022-01-05 03:59:50@SID_PC=2f9394661dae4a7cab25d608567cf77e', '{\"Start\":[{\"No\":\"001\",\"Name\":\"请假流程-经典表单-演示\",\"IsBatchStart\":0,\"FK_FlowSort\":\"100\",\"FK_FlowSortText\":\"日常办公类\",\"Domain\":\"\",\"IsStartInMobile\":1,\"Idx\":0}],\"Sort\":[{\"No\":\"100\",\"Name\":\"日常办公类\",\"Domain\":\"\"}]}');
+INSERT INTO `wf_emp` VALUES ('admin', 'admin', 1, '', '', 'zhoupeng@ccflow.org', 3, '', '', '', 0, '', '', '', '', '', '', '', '', 0, '', '{\"Start\":[{\"No\":\"001\",\"Name\":\"请假流程-经典表单-演示\",\"IsBatchStart\":0,\"FK_FlowSort\":\"100\",\"FK_FlowSortText\":\"日常办公类\",\"Domain\":\"\",\"IsStartInMobile\":1,\"Idx\":0}],\"Sort\":[{\"No\":\"100\",\"Name\":\"日常办公类\",\"Domain\":\"\"}]}');
 INSERT INTO `wf_emp` VALUES ('fuhui', '福惠', 1, NULL, NULL, 'fuhui@ccflow.org', 3, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, '');
 INSERT INTO `wf_emp` VALUES ('guobaogeng', '郭宝庚', 1, NULL, NULL, 'guobaogeng@ccflow.org', 3, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, '');
 INSERT INTO `wf_emp` VALUES ('guoxiangbin', '郭祥斌', 1, NULL, NULL, 'guoxiangbin@ccflow.org', 3, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, '');
 INSERT INTO `wf_emp` VALUES ('liping', '李萍', 1, NULL, NULL, 'liping@ccflow.org', 3, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, '');
 INSERT INTO `wf_emp` VALUES ('liyan', '李言', 1, NULL, NULL, 'liyan@ccflow.org', 3, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, '');
 INSERT INTO `wf_emp` VALUES ('qifenglin', '祁凤林', 1, NULL, NULL, 'qifenglin@ccflow.org', 3, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, '');
-INSERT INTO `wf_emp` VALUES ('ry', '若依', 1, '15666666666', '105', '', 3, '', '', '', 0, '', '', '', '', '', '', '', '', 0, '@SID_PC=951a701c23c544c5ba7054fa24e6d9b5@SID_PC_DT=2022-01-04 01:11:07', '');
+INSERT INTO `wf_emp` VALUES ('ry', '若依', 1, '15666666666', '105', '', 3, '', '', '', 0, '', '', '', '', '', '', '', '', 0, '', '');
 INSERT INTO `wf_emp` VALUES ('yangyilei', '杨依雷', 1, NULL, NULL, 'yangyilei@ccflow.org', 3, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, '');
 INSERT INTO `wf_emp` VALUES ('zhanghaicheng', '张海成', 1, NULL, NULL, 'zhanghaicheng@ccflow.org', 3, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, '');
 INSERT INTO `wf_emp` VALUES ('zhangyifan', '张一帆', 1, NULL, NULL, 'zhangyifan@ccflow.org', 3, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, '');
