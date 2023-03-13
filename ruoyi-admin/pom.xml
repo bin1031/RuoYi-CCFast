@@ -74,6 +74,28 @@
     </dependencies>
 
     <build>
+        <!--这个是打jar包增加的配置-->
+        <resources>
+            <resource>
+                <directory>src/main/webapp</directory>
+                <!--注意此次必须要放在此目录下才能被访问到-->
+                <targetPath>BOOT-INF/classes/resources</targetPath>
+                <!--<targetPath>META-INF/resources</targetPath>-->
+                <includes>
+                    <include>**/**</include>
+                </includes>
+            </resource>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>false</filtering>
+                <excludes>
+                    <exclude>/ehcache</exclude>
+                    <exclude>/mybatis</exclude>
+                    <exclude>/static</exclude>
+                    <exclude>/templates</exclude>
+                </excludes>
+            </resource>
+        </resources>
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
