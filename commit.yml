@@ -2,13 +2,13 @@
 branches: {
   }
 fileChange:
-  /doc:
-    newFile: !uuid '0ab9fd1eb7da236b2d37f60b0b7b1a92e01b2eb2'
-    oldFile: !uuid 'cbef5bf193a37b0fffd167a1f512c6cc7eab884b'
-  /doc/JFlow若依集成环境使用手册.docx:
-    newFile: !uuid '6af910839d7340ce387af8f4d76c537c1fae9a20'
-    oldFile: !uuid '639fd8f6729c27f7b1731bfdd89ecb1f00041057'
-gitCommitId: !uuid '3159b02ffdf683e2b2972078b68bb7c7575db4e0'
+  /ruoyi-admin:
+    newFile: !uuid '06bfde2cef443f8e1c429c4d167e87e637020bc3'
+    oldFile: !uuid '98c8f86ac6ce6d9bcc5cdfd9f0eb46a6ce810265'
+  /ruoyi-admin/pom.xml:
+    newFile: !uuid '81060c5803c9069297bc835d10c5cdc848d3112d'
+    oldFile: !uuid '7047172a97b367d7cb83abf599696caa5290e946'
+gitCommitId: !uuid '98ddcd821aebc52e9cccb7b564da8737213ca813'
 renames: {
   }
-revisionId: 72
+revisionId: 73
