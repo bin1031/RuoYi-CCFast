@@ -57,4 +57,4 @@ spring.datasource.hikari.idle-timeout=180000
 2. 如果你想减少等待时间，jflow已自带repository，你只需解压 bin 文件夹下的 win_bin.part1.rar 文件包即可获得。
 3. 如果你本机没有安装maven和jdk，你可以使用jflow自带的，也可以解压 bin 文件夹下的 win_bin.part1.rar 文件包即可获得。
 4. 如果你是用SVN检出的项目，bat文件会丢失换行符，还请解压 win_bin.part1.rar 文件覆盖当前文件，即可。 
-5. 启动成功后，即可通过浏览器进行访问：
+5. 启动成功后，即可通过浏览器进行访问
