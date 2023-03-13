@@ -2,13 +2,10 @@
 branches: {
   }
 fileChange:
-  /doc:
-    newFile: !uuid 'cbef5bf193a37b0fffd167a1f512c6cc7eab884b'
-    oldFile: !uuid 'b76db90fffae2df14c92db670b60bc3cfe0ceb11'
-  /doc/JFlow若依集成环境使用手册.docx:
-    newFile: !uuid '639fd8f6729c27f7b1731bfdd89ecb1f00041057'
-    oldFile: null
-gitCommitId: !uuid 'd2cdd7bc0ae3159a589053ba08abe9eed0f29dcf'
+  /README.md:
+    newFile: !uuid 'ea4c210b6ed8d64daa0fe95f0781816ceb4e26c8'
+    oldFile: !uuid 'd3fd7ddfbfd75715eead3fa39b8d68a12c7377b6'
+gitCommitId: !uuid 'e10654e26bdce7908b452699025788b1f395a687'
 renames: {
   }
-revisionId: 68
+revisionId: 69
