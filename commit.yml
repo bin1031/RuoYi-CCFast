@@ -2,13 +2,25 @@
 branches: {
   }
 fileChange:
-  /doc:
-    newFile: !uuid 'be5cbc119392afc1b02179ba44ab1c7a60b86aa0'
-    oldFile: !uuid '0ab9fd1eb7da236b2d37f60b0b7b1a92e01b2eb2'
-  /doc/JFlow若依集成环境使用手册.docx:
-    newFile: !uuid '71d027e0df0ec83b7d2e96e47b5d0a3aa3d09966'
-    oldFile: !uuid '6af910839d7340ce387af8f4d76c537c1fae9a20'
-gitCommitId: !uuid '79c5f6d49c3ad7de78da2d20777cf9ec640919b7'
+  /ruoyi-admin:
+    newFile: !uuid '0b7e2b47dd826e9b2b3f4cee063209e7e36c4c8a'
+    oldFile: !uuid 'fdbe3a20b87dfa8c319858b0e9e6a7304f763e62'
+  /ruoyi-admin/src:
+    newFile: !uuid 'df7122ab5f82004249891404be85fd68897e5534'
+    oldFile: !uuid '7f6e1f98feb38b7cef26bd4b5df7c3024db691e0'
+  /ruoyi-admin/src/main:
+    newFile: !uuid '6dfb0df733477ce7b7497ef44c9ddfcbabd3a42d'
+    oldFile: !uuid '69012d20f3d969b53f67b7278634b13132cb3db3'
+  /ruoyi-admin/src/main/webapp:
+    newFile: !uuid '1dbfc65b9d3cff9315933cef99bfaf75dcf6f586'
+    oldFile: !uuid '5e00fbfd9d28a27967d9b06f5213b5e65e32ec80'
+  /ruoyi-admin/src/main/webapp/WF:
+    newFile: !uuid '1fd376d9c469db542522ea1c6a11bcb963b05403'
+    oldFile: !uuid 'e397b39513b130d97faf40f874f1ef6e92389668'
+  /ruoyi-admin/src/main/webapp/WF/Timeout.htm:
+    newFile: !uuid 'bce9f6f5f6065b873990d1b178cb4b195c5cb4af'
+    oldFile: !uuid '972a6413ff7f483e22b93bf10b246b43a31d7963'
+gitCommitId: !uuid 'f7d742dc0c49eb37f2ad382f5d3d231082b634ee'
 renames: {
   }
-revisionId: 75
+revisionId: 76
