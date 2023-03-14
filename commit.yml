@@ -2,37 +2,13 @@
 branches: {
   }
 fileChange:
-  /ruoyi-admin:
-    newFile: !uuid 'fdbe3a20b87dfa8c319858b0e9e6a7304f763e62'
-    oldFile: !uuid '06bfde2cef443f8e1c429c4d167e87e637020bc3'
-  /ruoyi-admin/src:
-    newFile: !uuid '7f6e1f98feb38b7cef26bd4b5df7c3024db691e0'
-    oldFile: !uuid 'e4d92d8504bfde639a019fe02724bade823278d3'
-  /ruoyi-admin/src/main:
-    newFile: !uuid '69012d20f3d969b53f67b7278634b13132cb3db3'
-    oldFile: !uuid 'ef62a1cdd617ca246707ea1cf5995aa3d51fc086'
-  /ruoyi-admin/src/main/java:
-    newFile: !uuid '5eeed14759acc2c1d8bc76a6cfe41696148823f6'
-    oldFile: !uuid '9c1b8038f5acea4b3def608e675c2eea7e7623f2'
-  /ruoyi-admin/src/main/java/com:
-    newFile: !uuid '28888ffbbc2530248f6cc024266de80cff80ef5d'
-    oldFile: !uuid 'ac635fbea981e2ab118b8ccf8d69559f6ad2eab7'
-  /ruoyi-admin/src/main/java/com/ruoyi:
-    newFile: !uuid '53ba10f188f4877536478773872f2287621142a3'
-    oldFile: !uuid 'f3bd1627e283bdd87555fe26d5c9c3bd33ad5f8e'
-  /ruoyi-admin/src/main/java/com/ruoyi/web:
-    newFile: !uuid 'f7687859dc05fbcf0de07b8522abc3ebbe7a16ba'
-    oldFile: !uuid '09356032b4cef8899ff3ad035a69df0b9ecd467d'
-  /ruoyi-admin/src/main/java/com/ruoyi/web/core:
-    newFile: !uuid '432c6d661aa75ba6e806a692820268e63a0efb48'
-    oldFile: !uuid 'b82bff64c9cb6f91c3804aa98c1bba9a4ebd7f93'
-  /ruoyi-admin/src/main/java/com/ruoyi/web/core/config:
-    newFile: !uuid '0679f934525b2d5b25ea80ba2bd5e73b00b7ed3e'
-    oldFile: !uuid '3877734ad6d00955e191e913cd40574eb6415b02'
-  /ruoyi-admin/src/main/java/com/ruoyi/web/core/config/MvcConfig.java:
-    newFile: !uuid 'f3cebbc951e737c9b752f2050f2f445714e5e84e'
-    oldFile: null
-gitCommitId: !uuid 'a36b402dceb40094d498892ae99edad830d1d6b8'
+  /doc:
+    newFile: !uuid 'be5cbc119392afc1b02179ba44ab1c7a60b86aa0'
+    oldFile: !uuid '0ab9fd1eb7da236b2d37f60b0b7b1a92e01b2eb2'
+  /doc/JFlow若依集成环境使用手册.docx:
+    newFile: !uuid '71d027e0df0ec83b7d2e96e47b5d0a3aa3d09966'
+    oldFile: !uuid '6af910839d7340ce387af8f4d76c537c1fae9a20'
+gitCommitId: !uuid '79c5f6d49c3ad7de78da2d20777cf9ec640919b7'
 renames: {
   }
-revisionId: 74
+revisionId: 75
