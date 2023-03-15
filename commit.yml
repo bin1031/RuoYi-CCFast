@@ -2,25 +2,13 @@
 branches: {
   }
 fileChange:
-  /ruoyi-admin:
-    newFile: !uuid '0b7e2b47dd826e9b2b3f4cee063209e7e36c4c8a'
-    oldFile: !uuid 'fdbe3a20b87dfa8c319858b0e9e6a7304f763e62'
-  /ruoyi-admin/src:
-    newFile: !uuid 'df7122ab5f82004249891404be85fd68897e5534'
-    oldFile: !uuid '7f6e1f98feb38b7cef26bd4b5df7c3024db691e0'
-  /ruoyi-admin/src/main:
-    newFile: !uuid '6dfb0df733477ce7b7497ef44c9ddfcbabd3a42d'
-    oldFile: !uuid '69012d20f3d969b53f67b7278634b13132cb3db3'
-  /ruoyi-admin/src/main/webapp:
-    newFile: !uuid '1dbfc65b9d3cff9315933cef99bfaf75dcf6f586'
-    oldFile: !uuid '5e00fbfd9d28a27967d9b06f5213b5e65e32ec80'
-  /ruoyi-admin/src/main/webapp/WF:
-    newFile: !uuid '1fd376d9c469db542522ea1c6a11bcb963b05403'
-    oldFile: !uuid 'e397b39513b130d97faf40f874f1ef6e92389668'
-  /ruoyi-admin/src/main/webapp/WF/Timeout.htm:
-    newFile: !uuid 'bce9f6f5f6065b873990d1b178cb4b195c5cb4af'
-    oldFile: !uuid '972a6413ff7f483e22b93bf10b246b43a31d7963'
-gitCommitId: !uuid 'f7d742dc0c49eb37f2ad382f5d3d231082b634ee'
+  /sql:
+    newFile: !uuid '5b0282b67d8a194341b5a803c0dbfaca84de133c'
+    oldFile: !uuid '9ba0266abfe31c8c6a09627dfe7e1e4adc374b22'
+  /sql/jflow_ruoyi.sql:
+    newFile: !uuid '41aa8afdfae64fa4bf5d7d993f67dc77834e30be'
+    oldFile: !uuid 'eaf8d361268e7a079a48a1bacf337d60690a772a'
+gitCommitId: !uuid 'f8ed2205547ec8569bb4d03bccd19b3d10f28b9c'
 renames: {
   }
-revisionId: 76
+revisionId: 77
