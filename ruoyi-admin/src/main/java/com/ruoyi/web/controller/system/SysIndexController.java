@@ -49,6 +49,13 @@ public class SysIndexController extends BaseController
     {
         // 取身份信息
         SysUser user = getSysUser();
+        try{
+            //登录用户
+            bp.wf.Dev2Interface.Port_GenerToken(user.getLoginName(),"PC");
+            bp.wf.Dev2Interface.Port_Login(user.getLoginName());
+        }catch(Exception ex){
+            throw new RuntimeException("对用户[" + user.getLoginName() + "]进行JFlow登录验证..验证未通过");
+        }
         // 根据用户id取出菜单
         List<SysMenu> menus = menuService.selectMenusByUser(user);
         mmap.put("menus", menus);
