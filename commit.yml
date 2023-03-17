@@ -3,24 +3,24 @@ branches: {
   }
 fileChange:
   /ruoyi-admin:
-    newFile: !uuid 'c38a5f05a96807f13a9fd5a6400e501eec97000c'
-    oldFile: !uuid '0b7e2b47dd826e9b2b3f4cee063209e7e36c4c8a'
+    newFile: !uuid '202a9dd01f8075f19a1df8dcda439f965e742199'
+    oldFile: !uuid 'c38a5f05a96807f13a9fd5a6400e501eec97000c'
   /ruoyi-admin/src:
-    newFile: !uuid '243b37ca4bb31c83fdf3baf085fab972533b926b'
-    oldFile: !uuid 'df7122ab5f82004249891404be85fd68897e5534'
+    newFile: !uuid '3fb30b3b1141b1068cdc28299e946d531550a695'
+    oldFile: !uuid '243b37ca4bb31c83fdf3baf085fab972533b926b'
   /ruoyi-admin/src/main:
-    newFile: !uuid 'ba33756e17b9b54141db316d8ee9467156d93f57'
-    oldFile: !uuid '6dfb0df733477ce7b7497ef44c9ddfcbabd3a42d'
+    newFile: !uuid 'a931887f9af912743d2cc08fc2cdceb40bacb735'
+    oldFile: !uuid 'ba33756e17b9b54141db316d8ee9467156d93f57'
   /ruoyi-admin/src/main/resources:
-    newFile: !uuid 'bb7b2ffc74f5b25ff5e102b81e02717e767e499c'
-    oldFile: !uuid '6b258de268c0bb98c994984db956325c6e8d1428'
+    newFile: !uuid '69d144e48629dc5f16b1a21e1d8bd5a8a12358d1'
+    oldFile: !uuid 'bb7b2ffc74f5b25ff5e102b81e02717e767e499c'
   /ruoyi-admin/src/main/resources/templates:
-    newFile: !uuid '5bf4220eebe2f0091e3ed5671f8208b3acf70f69'
-    oldFile: !uuid '0a0fa267d00b5e9afbd9de6e615c685def77fda3'
-  /ruoyi-admin/src/main/resources/templates/index.html:
-    newFile: !uuid 'f1a299731d45c49dfb1c2e443c87c9b78e6283b7'
-    oldFile: !uuid '506eee574cf1d962b5f8a66c8d0b5abbd7891ec1'
-gitCommitId: !uuid '412071400a5362948042fc567188e66d3642036d'
+    newFile: !uuid 'bfe61923cba0299804867ca37ecd9e01993f90d9'
+    oldFile: !uuid '5bf4220eebe2f0091e3ed5671f8208b3acf70f69'
+  /ruoyi-admin/src/main/resources/templates/main.html:
+    newFile: !uuid '87352b52d2a4c1205a501eee75539bf4d126812f'
+    oldFile: !uuid '900645d8b34a096ea84ba0a127669ae0976f1477'
+gitCommitId: !uuid '41158e54291f88b2d4d340191f3af13ae1b8d72c'
 renames: {
   }
-revisionId: 78
+revisionId: 79
