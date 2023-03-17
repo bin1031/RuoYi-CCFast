@@ -10,8 +10,26 @@
     <link href="../static/css/font-awesome.min.css" th:href="@{/css/font-awesome.min.css}" rel="stylesheet"/>
     <link href="../static/css/style.min.css" th:href="@{/css/style.min.css}" rel="stylesheet"/>
 </head>
-
-<body class="gray-bg">
+<script type="text/javascript">
+    $(function () {
+        window.location.href="WF/Todolist.htm";
+    })
+    function tiaozhuan(){
+        window.location.href="../WF/Todolist.htm";
+    }
+    $('#pay-qrcode').click(function(){
+        var html=$(this).html();
+        parent.layer.open({
+            title: false,
+            type: 1,
+            closeBtn:false,
+            shadeClose:true,
+            area: ['600px', '360px'],
+            content: html
+        });
+    });
+</script>
+<body class="gray-bg" onload="javascript:tiaozhuan()">
     <div class="row border-bottom white-bg dashboard-header">
         <div class="col-sm-12">
             <blockquote class="text-warning" style="font-size:14px">
@@ -139,18 +157,6 @@
      <script th:src="@{/js/jquery.min.js}"></script>
      <script th:src="@{/js/bootstrap.min.js}"></script>
      <script th:src="@{/ajax/libs/layer/layer.min.js}"></script>
-     <script type="text/javascript">
-         $('#pay-qrcode').click(function(){
-             var html=$(this).html();
-             parent.layer.open({
-                 title: false,
-                 type: 1,
-                 closeBtn:false,
-                 shadeClose:true,
-                 area: ['600px', '360px'],
-                 content: html
-             });
-         });
-     </script>
+
  </body>
  </html>
