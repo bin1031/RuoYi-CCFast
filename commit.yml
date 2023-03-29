@@ -2,25 +2,13 @@
 branches: {
   }
 fileChange:
-  /ruoyi-admin:
-    newFile: !uuid '451757e46de144907a94840c3fb7c288e45619d7'
-    oldFile: !uuid '6309cc8bf6f2276e3f1abdefd7dd2457002fde06'
-  /ruoyi-admin/src:
-    newFile: !uuid '6aed84236fd30a70b9b69d7fc2fd7ce4bbcd30d4'
-    oldFile: !uuid '848cc7cd06265b50655cd4ff1b0a7f511abaa330'
-  /ruoyi-admin/src/main:
-    newFile: !uuid '7b23fe93036020f440f213ca6d3f150f0d522098'
-    oldFile: !uuid '5ff0a85abe458f02aca52153efa6051274c09b5e'
-  /ruoyi-admin/src/main/resources:
-    newFile: !uuid 'ecffc0fb139471a0271c7e7f6423fc06fd941cc0'
-    oldFile: !uuid '69d144e48629dc5f16b1a21e1d8bd5a8a12358d1'
-  /ruoyi-admin/src/main/resources/templates:
-    newFile: !uuid '4e70c758cd8ccc59f892a39d6b275fabfce76bba'
-    oldFile: !uuid 'bfe61923cba0299804867ca37ecd9e01993f90d9'
-  /ruoyi-admin/src/main/resources/templates/main.html:
-    newFile: !uuid 'cb6370dfead8941a0b8d3bbf38ba2acbcd60c0db'
-    oldFile: !uuid '87352b52d2a4c1205a501eee75539bf4d126812f'
-gitCommitId: !uuid 'a7cf55094017e362774ef9798f13a2c58e8505ca'
+  /doc:
+    newFile: !uuid '9069c5ae300c71fa0e972354693f3342db560cae'
+    oldFile: !uuid 'be5cbc119392afc1b02179ba44ab1c7a60b86aa0'
+  /doc/JFlow若依集成环境使用手册.docx:
+    newFile: !uuid '25e9e7b7f967832903762670e356954bc62b01d7'
+    oldFile: !uuid '71d027e0df0ec83b7d2e96e47b5d0a3aa3d09966'
+gitCommitId: !uuid '8656a30d2b31fad279b3b47216fcc0bd9d78f6df'
 renames: {
   }
-revisionId: 83
+revisionId: 84
