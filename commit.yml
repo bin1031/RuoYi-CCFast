@@ -2,19 +2,10 @@
 branches: {
   }
 fileChange:
-  /sql:
-    newFile: !uuid '12cc4452baa8b301e1ce099f717d62860be9c087'
-    oldFile: !uuid '5b0282b67d8a194341b5a803c0dbfaca84de133c'
-  /sql/基本库.sql:
-    newFile: null
-    oldFile: !uuid '13bd58885dbd9cd2a5700c65a796f444dbd8f65c'
-  /sql/视图1.sql:
-    newFile: null
-    oldFile: !uuid '4fc52bf45742f223599fa333ff07b435b72e006d'
-  /sql/视图2.sql:
-    newFile: null
-    oldFile: !uuid '164e22c6ef2221aa5684ad0c2606bd12f54f406d'
-gitCommitId: !uuid '44628d2eaafa772ea947939950850d707d22dfa4'
+  /README.md:
+    newFile: !uuid 'a5c8a2e3af8bc3eeeb818bb571efe9491fca8a4f'
+    oldFile: !uuid '0a7eeb4277e317addef945c712c820e3b4731d66'
+gitCommitId: !uuid '8accb74254140c084b1c1bad84097907be0e47d9'
 renames: {
   }
-revisionId: 87
+revisionId: 88
