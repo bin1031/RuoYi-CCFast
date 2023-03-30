@@ -1,8 +1,8 @@
 #### 说明
 1. ruoyi是一款开源的后台管理admin框架,jflow是一款经典的纯国产开源的工作流引擎,该版本是两者的完美结合.
 1. 该版本的代码100%的开源.
-1. 数据库sql安装  基本库.sql , 视图1.sql,视图2.sql的顺序进行导入。
-1. 程序需要修改application-druid.yml 和 jflow.properties 中的数据库连接。
+1. 数据库sql安装  sql/jflow_ruoyi.sql导入。
+1. 程序需要修改application-druid.yml 中的数据库连接。
 1. QQ交流群：578842383
 1. 安装步骤 https://gitee.com/opencc/JFlow-RuoYi/wikis/pages
 1. 在线演示: http://101.42.243.212:7060/ry-jflow/login
