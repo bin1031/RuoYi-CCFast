@@ -48,7 +48,7 @@ spring.datasource.hikari.minimum-idle=3
 spring.datasource.hikari.maximum-pool-size=20
 spring.datasource.hikari.idle-timeout=180000
 ```
-5. 启动项目。 访问地址：http://localhost:8089/ry-jflow/login 	管理员账号：admin  密码：admin123 其他用户密码：admin123
+5. 启动项目。 访问地址：http://localhost:8089/ry-jflow/login 	管理员账号：admin  密码：admin123 其他用户密码：123456
 6. 更多的帮助下载信息，请参考. https://gitee.com/opencc/JFlow/wikis/Home
 
 ### 2.注意事项.
