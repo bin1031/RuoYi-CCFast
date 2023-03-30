@@ -2,25 +2,19 @@
 branches: {
   }
 fileChange:
-  /ruoyi-admin:
-    newFile: !uuid '451757e46de144907a94840c3fb7c288e45619d7'
-    oldFile: !uuid '5c1d991f50e04537189f1e24b17de671acb4e6b2'
-  /ruoyi-admin/src:
-    newFile: !uuid '6aed84236fd30a70b9b69d7fc2fd7ce4bbcd30d4'
-    oldFile: !uuid '2e35d2312113f2f9f76887ca399dd2a36df6b25e'
-  /ruoyi-admin/src/main:
-    newFile: !uuid '7b23fe93036020f440f213ca6d3f150f0d522098'
-    oldFile: !uuid '6b909649983d8b94b802e0b52ca02aeb8700a052'
-  /ruoyi-admin/src/main/webapp:
-    newFile: !uuid 'a1ec30a3632583cad4202a2ba8776167872a4809'
-    oldFile: !uuid '1cb6f638865a3aa7817d71d4e5871e8c8323e28e'
-  /ruoyi-admin/src/main/webapp/WF:
-    newFile: !uuid 'af2516f799eaea6d39172804c68676ae219e3743'
-    oldFile: !uuid 'de1a14d75ab30db7ea1fb5cfde409a684b647910'
-  /ruoyi-admin/src/main/webapp/WF/HungupList.htm:
-    newFile: !uuid 'b1d6451bcecb913a3dcd17e18bafda02c1919ed7'
-    oldFile: null
-gitCommitId: !uuid '0dbf13b862b5dffece494f1bfa092afd01c39b22'
+  /sql:
+    newFile: !uuid '12cc4452baa8b301e1ce099f717d62860be9c087'
+    oldFile: !uuid '5b0282b67d8a194341b5a803c0dbfaca84de133c'
+  /sql/基本库.sql:
+    newFile: null
+    oldFile: !uuid '13bd58885dbd9cd2a5700c65a796f444dbd8f65c'
+  /sql/视图1.sql:
+    newFile: null
+    oldFile: !uuid '4fc52bf45742f223599fa333ff07b435b72e006d'
+  /sql/视图2.sql:
+    newFile: null
+    oldFile: !uuid '164e22c6ef2221aa5684ad0c2606bd12f54f406d'
+gitCommitId: !uuid '44628d2eaafa772ea947939950850d707d22dfa4'
 renames: {
   }
-revisionId: 86
+revisionId: 87
