@@ -2,22 +2,28 @@
 branches: {
   }
 fileChange:
-  /ruoyi-admin:
-    newFile: !uuid 'bb0076017ee3c7c36d6825f5425b58b187258891'
-    oldFile: !uuid '9d8d7f351cf5f11a53a638d0bb23f0b46f7040aa'
-  /ruoyi-admin/src:
-    newFile: !uuid '8987b95e279ee675ada491b787d126c008ebc807'
-    oldFile: !uuid '20f8dd579fb1afdd2fe4e7ec78e6308cbcb39c3b'
-  /ruoyi-admin/src/main:
-    newFile: !uuid '736c4578236d0bfb76a96c4a247679a95b8496d8'
-    oldFile: !uuid 'b304692b1462a149cf15525d1ad05fa4775f2da4'
-  /ruoyi-admin/src/main/resources:
-    newFile: !uuid '37393e8708635d19ec85ba5955274512b3a59d05'
-    oldFile: !uuid '12dceecd52b6e8210b9495cd736cd6a954070884'
-  /ruoyi-admin/src/main/resources/application-druid.yml:
-    newFile: !uuid '007042844ef1acb8f89ca74526e8a5f7f2c216db'
-    oldFile: !uuid '395c541dc6eba9c64280a60dd9172a2ea009828a'
-gitCommitId: !uuid 'e3f46f8e8e76fdfceba0dd27c4f8b45cea0f45b0'
+  /ruoyi-JFlow-core:
+    newFile: !uuid 'de08b96b5604d6049a05882a33c285b584dc89c8'
+    oldFile: !uuid '8dd0c19e71865c8a0419e4e1c3db30751d48c01d'
+  /ruoyi-JFlow-core/src:
+    newFile: !uuid '40cc9696571564cd680c84520c09308f8e9b4702'
+    oldFile: !uuid 'bf3ac34c4ed47c47bc2b40d5c632c1d947c83539'
+  /ruoyi-JFlow-core/src/main:
+    newFile: !uuid '42a5846aed59b4c76b04d2407fcf8ca15070fdf6'
+    oldFile: !uuid '1bf019c9c616910125794dc22921863e078a2a21'
+  /ruoyi-JFlow-core/src/main/java:
+    newFile: !uuid '984073ac289947f5de7eef65be9e0a8a046b08d8'
+    oldFile: !uuid 'cfac3f3d5071219f7b85a9925153087c90a618eb'
+  /ruoyi-JFlow-core/src/main/java/bp:
+    newFile: !uuid '76bf57c4c294fed394daf6dc98a1009d97319696'
+    oldFile: !uuid 'db4adeeef028fdadaaa8df8cc28401027b7adcad'
+  /ruoyi-JFlow-core/src/main/java/bp/sys:
+    newFile: !uuid '30eca4a0fe2877ba8e5b900488bff11de9718ac8'
+    oldFile: !uuid '26ca24dc70ff5b21c580680cfc9c96cf2e6cb512'
+  /ruoyi-JFlow-core/src/main/java/bp/sys/SFTableDict.java:
+    newFile: !uuid '48a302f500d5ce9df2a985f4ce59d0c79f013fa4'
+    oldFile: !uuid '5f271924e22c3e16abc60c63f03a29367d20f627'
+gitCommitId: !uuid 'b91cd5bc369976fcc42568ac559c45decb296b54'
 renames: {
   }
-revisionId: 97
+revisionId: 98
