@@ -353,6 +353,8 @@ function BindFrm() {
 
     //星级评分事件
     setScore(isReadonly);
+    if (flowData.Sys_MapData[0].IsEnableJs == 1)
+        Skip.addJs("../DataUser/JSLibData/" + enName + "_Self.js?t=" + Math.random());
 
     //4.解析表单的扩展功能
     AfterBindEn_DealMapExt(flowData);

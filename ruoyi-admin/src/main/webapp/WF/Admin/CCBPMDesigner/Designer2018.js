@@ -993,10 +993,8 @@ function SaveNodeName(activeId) {
     $("#span_" + activeId).text(text);
 
     //执行数据库保存.
-    var handler = new HttpHandler("BP.WF.HttpHandler.WF_Admin_CCBPMDesigner");
-    handler.AddPara("NodeID", activeId);
-    handler.AddPara("Name", text);
-    var data = handler.DoMethodReturnString("Designer_SaveNodeName");
+    var node = new Entity("BP.WF.Template.NodeExt", activeId);
+    node.DoMethodReturnString("Do_SaveNodeName", text);
     $("#span_" + activeId).text(text); //更新节点名称与显示
     return;
 }
@@ -1006,10 +1004,6 @@ function SaveAndUpdateNodeName(activeId) {
     ReLoginByToken();
 
     var text = document.getElementById("TB_" + activeId).value; //新修改的值.
-    //$("#span_" + activeId).text(text);
-    //return;
-    //alert(text);
-
     var node = new Entity("BP.WF.Template.NodeExt", activeId);
     node.DoMethodReturnString("Do_SaveAndUpdateNodeName", text);
 

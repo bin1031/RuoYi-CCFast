@@ -577,6 +577,12 @@ function initModal(modalType, toNode, url) {
                 modalIframeSrc = ccbpmPath + "/WF/WorkOpt/Accepter.htm?FK_Node=" + paramData.FK_Node + "&FID=" + paramData.FID + "&WorkID=" + paramData.WorkID + "&FK_Flow=" + paramData.FK_Flow + "&PWorkID=" + GetQueryString("PWorkID") + "&ToNode=" + toNode + "&s=" + Math.random() + "&isFrameCross=" + isFrameCross;
                 isShowColseBtn = 0;
                 break;
+            case "AccepterOfOfficer":
+                title = "选择联络员";
+                width = window.innerWidth * 3 / 5;
+                height = 80;
+                modalIframeSrc = ccbpmPath + "/WF/WorkOpt/AccepterOfOfficer.htm?FK_Node=" + paramData.FK_Node + "&FID=" + paramData.FID + "&WorkID=" + paramData.WorkID + "&FK_Flow=" + paramData.FK_Flow + "&PWorkID=" + GetQueryString("PWorkID") + "&ToNode=" + toNode + "&s=" + Math.random() + "&isFrameCross=" + isFrameCross;
+                break;
             case "SelectNodeUrl":
                 title = "请选择到达的节点";
                // width = 700;// window.innerWidth * 1 / 2;
@@ -1013,6 +1019,19 @@ function Send(isHuiQian, formType) {
             }
             return false;
         }
+        if (selectToNode.IsSelectEmps == "5") {
+            isSaveOnly = true;
+            $('[name=SaveBtn]').trigger("click");
+            if (isSaveOnly == false)
+                return;
+
+            if (isHuiQian == true) {
+                initModal("HuiQian", toNodeID);
+            } else {
+                initModal("AccepterOfOfficer", toNodeID);
+            }
+            return false;
+        }
         if (isHuiQian == true) {
             isSaveOnly = true;
             $('[name=SaveBtn]').trigger("click");
@@ -1111,6 +1130,19 @@ function execSend(toNodeID, formType, isReturnNode) {
                 initModal("AccepterOfDept", toNodeID);
                 return false;
             }
+            if (data.indexOf("AccepterOfOfficer") != -1) {
+                var params = data.split("&");
+
+                for (var i = 0; i < params.length; i++) {
+                    if (params[i].indexOf("ToNode") == -1)
+                        continue;
+
+                    toNodeID = params[i].split("=")[1];
+                    break;
+                }
+                initModal("AccepterOfOfficer", toNodeID);
+                return false;
+            }
 
             if (data.indexOf('Accepter') != 0 && data.indexOf('AccepterGener') == -1) {
 
@@ -1144,7 +1176,6 @@ function execSend(toNodeID, formType, isReturnNode) {
 
 //调用后，就关闭刷新按钮.
 function returnWorkWindowClose(data) {
-
     if (data == "" || data == "取消") {
         layer.close(layer.index);
         setToobarEnable();
@@ -1164,7 +1195,7 @@ function returnWorkWindowClose(data) {
             }
             window.close();
         }
-
+        return;
     }
     //通过下发送按钮旁的下拉框选择下一个节点
     if (data != null && data != undefined && data.indexOf('SaveOK@') == 0) {

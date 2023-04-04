@@ -131,8 +131,10 @@ function InitBar(optionKey) {
         html += "<option value=" + DeliveryWay.ByGuest + ">&nbsp;&nbsp;&nbsp;&nbsp;仅外部用户可以发起.</option>";
 
 
-        if (webUser.CCBPMRunModel == 1)
+        if (webUser.CCBPMRunModel == 1){
             html += "<option value=" + DeliveryWay.BySelectedOrgs + ">&nbsp;&nbsp;&nbsp;&nbsp;指定的组织可以发起(对集团版有效).</option>";
+        }
+
 
 
     } else {
@@ -140,6 +142,7 @@ function InitBar(optionKey) {
 
         if (webUser.CCBPMRunModel == 1) {
             html += "<option value=" + DeliveryWay.BySelectedEmpsOrgModel + " >&nbsp;&nbsp;&nbsp;&nbsp;由上一节点发送人通过“人员选择器”选择接受人(集团模式)</option>";
+            html += "<option value=" + DeliveryWay.BySelectEmpByOfficer + " >&nbsp;&nbsp;&nbsp;&nbsp;由上一节点发送人选择其他组织的联络.</option>";
         }
 
         html += "<option value=" + DeliveryWay.BySelfUrl + " >&nbsp;&nbsp;&nbsp;&nbsp;自定义人员选择器</option>";
@@ -452,6 +455,9 @@ function changeOption() {
             break;
         case DeliveryWay.ByPreviousNodeFormStationsOnly:
             roleName = "54.ByPreviousNodeFormStationsOnly.htm";
+            break;
+        case DeliveryWay.BySelectEmpByOfficer:
+            roleName = "55.BySelectEmpByOfficer.htm";
             break;
         case DeliveryWay.ByPreviousNodeEmp:
             roleName = "6.ByPreviousNodeEmp.htm";

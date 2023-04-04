@@ -1375,6 +1375,8 @@ function SetDateExt(mapExts, mapAttr) {
  * @param {any} mapExts
  * @param {any} mapAttr
  */
+var statisticColumnsSet = new Set();
+var statisticColumnsArr = [];
 function SetNumberMapExt(mapExts, mapAttr) {
     // 主表扩展(统计从表)
     var detailExt = {};
@@ -1498,11 +1500,20 @@ function SetNumberMapExt(mapExts, mapAttr) {
         }
     })
     $.each(detailExt, function (idx, obj) {
-        var iframeDtl = $("#Frame_" + obj[0].DtlNo);
+        var iframeKey = "#Frame_" + obj[0].DtlNo
+        var iframeDtl = $(iframeKey);
+        var statisticColumn = detailExt[obj[0].DtlNo]
+
+        if (!statisticColumnsSet.has(statisticColumn)) {
+            statisticColumnsSet.add(statisticColumn)
+            statisticColumnsArr.push(...statisticColumn)
+            console.log(statisticColumnsArr)
+        }
+
         iframeDtl.load(function () {
-            $(this).contents().find(":input[id=formExt]").val(JSON.stringify(detailExt[obj[0].DtlNo]));
+            $(this).contents().find(":input[id=formExt]").val(JSON.stringify(statisticColumnsArr));
             if (this.contentWindow && typeof this.contentWindow.parentStatistics === "function") {
-                this.contentWindow.parentStatistics(detailExt[obj[0].DtlNo]);
+                this.contentWindow.parentStatistics(statisticColumnsArr);
             }
         });
 

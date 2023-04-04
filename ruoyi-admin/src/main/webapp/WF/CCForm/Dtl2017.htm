@@ -515,11 +515,11 @@
         }
         function setIframeHeight() {
             var h = $("body").height();
-            if ($("body").height() < 260) {
-                h = 260;
+            if ($("body").height() < 230) {
+                h = 230;
             }
             if (window.frameElement != null)
-                $("#" + window.frameElement.getAttribute("id"), parent.document).height(h + 40);
+                $("#" + window.frameElement.getAttribute("id"), parent.document).height(h);
         }
 
         //行最后的保存按钮
@@ -1351,10 +1351,11 @@
             if ($.isArray(extArr)) {
                 $.each(extArr, function (i, extObj) {
                     var columnsName = getColumnElementsName(extObj.DtlColumn);
-                    if ($(":input[name=" + columnsName + "]").length == 0)
+                    var targetElement = $(":input[name=" + columnsName + "]")
+                    if (targetElement.length == 0)
                         doStatistics(extObj.exp, columnsName, $("#TB_" + extObj.AttrOfOper, parent.document), $("#TB_" + extObj.DaXieAttrOfOper, parent.document));
-
-                    $(":input[name=" + columnsName + "]").each(function (i, e) {
+                    targetElement.each(function (i, e) {
+                        console.log("selector:" + ":input[name=" + columnsName + "]" + " - bindchange:", i, e)
                         $(e).bind("change", function (o) {
                             doStatistics(extObj.exp, columnsName, $("#TB_" + extObj.AttrOfOper, parent.document), $("#TB_" + extObj.DaXieAttrOfOper, parent.document));
                             //是否使用合计计算其他值
@@ -1362,7 +1363,6 @@
                             if (extObj.Tag == "1" && funcName != "") {
                                 DBAccess.RunFunctionReturnStr(extObj.Tag1);
                             }
-
                         });
                         if (i == 0) {
                             $(e).trigger("change");
