@@ -484,7 +484,7 @@ public class MyDeptFlow extends Entity
 
 			//隐藏字段.
 		map.AddTBInt(MyDeptFlowAttr.FID, 0, "FID", false, false);
-		map.AddTBString(MyDeptFlowAttr.FK_Dept, null, "部门", false, false, 0, 30, 10);
+		map.AddTBString(MyDeptFlowAttr.FK_Dept, null, "部门", false, false, 0, 50, 10);
 
 
 

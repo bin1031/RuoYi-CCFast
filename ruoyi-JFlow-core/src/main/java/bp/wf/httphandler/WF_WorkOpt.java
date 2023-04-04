@@ -121,6 +121,15 @@ public class WF_WorkOpt extends WebContralBase
 				return "info@" + bp.tools.Json.ToJson(mds.ToDataTableField("dt"));
 			}
 			frmID = "ND" + this.getFK_Node();
+			if (nd.getHisFormType() == NodeFormType.FoolForm  && DataType.IsNullOrEmpty(frmID)==false){
+				FrmPrintTemplates templetes = new FrmPrintTemplates();
+				templetes.Retrieve(FrmPrintTemplateAttr.FrmID, frmID);
+				if(templetes.size()==0)
+					return "err@当前节点上没有绑定单据模板。";
+				if(templetes.size()>1)
+					return templetes.ToJson("dt");
+				templete = (FrmPrintTemplate)templetes.get(0);
+			}
 			if (nd.getHisFormType() == NodeFormType.RefOneFrmTree  || nd.getHisFlow().getFlowDevModel() == FlowDevModel.JiJian)
 			{
 				frmID = nd.getNodeFrmID();
@@ -211,10 +220,6 @@ public class WF_WorkOpt extends WebContralBase
 		String billInfo = "";
 
 		String ccformId = this.GetRequestVal("CCFormID");
-
-		if(ccformId.equals("undefined") ||ccformId.equals("") || ccformId.equals(null)){
-			ccformId = func.getFrmID();
-		}
 		if (DataType.IsNullOrEmpty(ccformId) == false)
 		{
 			return PrintDoc_FormDoneIt(nd, this.getWorkID(), this.getFID(), ccformId, func);
@@ -1128,7 +1133,7 @@ public class WF_WorkOpt extends WebContralBase
 		{
 			if (ex.getMessage().contains("INSERT") == true)
 			{
-				return "err@人员名称重复,导致部分人员插入失败.";
+				return "err@人员名称重复,导致部分人员插入失败."+ex.getMessage();
 			}
 
 			return "err@" + ex.getMessage();
@@ -1410,7 +1415,35 @@ public class WF_WorkOpt extends WebContralBase
 		return bp.tools.Json.ToJson(dt);
 	}
 
+	/// <summary>
+	/// 获取本组织之外的联络人员
+	/// </summary>
+	/// <returns></returns>
+	public String AccepterOfOfficer_Init()
+	{
+		Paras paras = new Paras();
+		paras.SQL = "SELECT A.No,A.Name,FK_Dept, B.NameOfPath As DeptName,A.OrgNo From Port_Emp A,Port_Dept B WHERE A.FK_Dept = B.No AND IsOfficer=1 AND A.OrgNo!=" + SystemConfig.getAppCenterDBVarStr() + "OrgNo";
+		paras.Add("OrgNo", WebUser.getOrgNo());
+		DataTable dt = DBAccess.RunSQLReturnTable(paras);
+		for(DataRow dr : dt.Rows)
+		{
+			String deptNo = dr.getValue(2)!=null?dr.getValue(2).toString():"";
+			String deptName = dr.getValue(3)!=null?dr.getValue(3).toString():"";
+			String orgNo = dr.getValue(4)!=null?dr.getValue(4).toString():"";
+			if(DataType.IsNullOrEmpty(deptNo) == false && deptName.contains("/") == false)
+			{
+				String name = bp.wf.Dev2Interface.GetParentNameByCurrNo(deptNo, "Port_Dept", orgNo );
+				if (deptName.equals(name) == false)
+				{
+					DBAccess.RunSQL("UPDATE Port_Dept SET NameOfPath='" + name + "' WHERE No='" + deptNo + "'");
+					dr.setValue(3,name);
+				}
 
+			}
+		}
+
+		return bp.tools.Json.ToJson(dt);
+	}
 		///#region 会签.
 	/** 
 	 会签

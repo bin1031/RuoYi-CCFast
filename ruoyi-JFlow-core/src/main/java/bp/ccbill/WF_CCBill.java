@@ -1838,9 +1838,7 @@ public class WF_CCBill extends WebContralBase
 				qo.AddWhere((String) key, this.GetRequestVal(key.toString()));
 				continue;
 			}
-
 		}
-
 		//获得行数.
 		ur.SetPara("RecCount", qo.GetCount());
 		ur.Save();
@@ -2850,8 +2848,8 @@ public class WF_CCBill extends WebContralBase
 			//默认查询本部门的单据
 			if (SearchDataRole.forValue(md.GetParaInt("SearchDataRole", 0)) == SearchDataRole.ByOnlySelf && DataType.IsNullOrEmpty(hidenField) == true || (md.GetParaInt("SearchDataRoleByDeptStation", 0) == 0 && DataType.IsNullOrEmpty(ap.GetValStrByKey("FK_Dept")) == true))
 			{
-				qo.addAnd();
-				qo.AddWhere("Starter", "=", WebUser.getNo());
+				//qo.addAnd();
+				//qo.AddWhere("Starter", "=", WebUser.getNo());
 			}
 
 		}

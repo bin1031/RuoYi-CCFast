@@ -83,7 +83,7 @@ public class Org extends EntityNoName
 		Map map = new Map("Port_Org", "独立组织");
 			// map.EnType = EnType.View; //独立组织是一个视图.
 
-		map.AddTBStringPK(OrgAttr.No, null, "编号(与部门编号相同)", true, false, 1, 30, 40);
+		map.AddTBStringPK(OrgAttr.No, null, "编号(与部门编号相同)", true, false, 1, 50, 40);
 		map.AddTBString(OrgAttr.Name, null, "组织名称", true, false, 0, 60, 200, true);
 
 		map.AddTBString(OrgAttr.Adminer, null, "主要管理员(创始人)", true, true,

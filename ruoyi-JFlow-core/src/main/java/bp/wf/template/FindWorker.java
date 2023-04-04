@@ -1199,6 +1199,36 @@ public class FindWorker
 			}
 			return dt;
 		}
+		//#region 选择其他组织的联络员
+		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.BySelectEmpByOfficer)
+		{
+			ps = new Paras();
+			ps.Add("FK_Node", this.town.getHisNode().getNodeID());
+			ps.Add("WorkID", this.currWn.getHisWork().getOID());
+			ps.SQL = "SELECT FK_Emp FROM WF_SelectAccper WHERE FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "WorkID AND AccType=0 ORDER BY IDX";
+			dt = DBAccess.RunSQLReturnTable(ps);
+			if (dt.Rows.size() == 0)
+			{
+				/**从上次发送设置的地方查询. */
+				SelectAccpers sas = new SelectAccpers();
+				int i = sas.QueryAccepterPriSetting(this.town.getHisNode().getNodeID());
+				if (i == 0)
+				{
+					throw new RuntimeException("url@./WorkOpt/AccepterOfOfficer.htm?FK_Flow=" + toNode.getFK_Flow() + "&FK_Node=" + this.currWn.getHisNode().getNodeID() + "&ToNode=" + toNode.getNodeID() + "&WorkID=" + this.WorkID);
+				}
+
+				//插入里面.
+				for (SelectAccper item : sas.ToJavaList())
+				{
+					DataRow dr = dt.NewRow();
+					dr.setValue(0, item.getFK_Emp());
+					dt.Rows.add(dr);
+				}
+				return dt;
+			}
+			return dt;
+		}
+        //#endregion 选择其他组织的联络员
 
 			///#endregion 按照自定义的URL来计算
 

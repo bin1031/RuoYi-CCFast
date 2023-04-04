@@ -117,7 +117,7 @@ public class WF_CCForm extends  WebContralBase
 		DataTable dt = null;
 		String sql = "";
 		String key = this.GetRequestVal("Key");
-		key = URLDecoder.decode(key, "GB2312");
+		key = URLDecoder.decode(key, "UTF-8");
 		key = key.trim();
 		key = key.replace("'", ""); // 去掉单引号.
 		String dbsrc = me.getFK_DBSrc();
@@ -2479,7 +2479,7 @@ public class WF_CCForm extends  WebContralBase
 				continue;
 			}
 
-			dtl.SetValByKey(attr.getKey(), this.GetRequestVal(attr.getKey()));
+			dtl.SetValByKey(attr.getKey(),URLDecoder.decode(this.GetRequestVal(attr.getKey()),"UTF-8"));
 		}
 
 

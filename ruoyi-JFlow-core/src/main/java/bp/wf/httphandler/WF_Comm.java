@@ -554,7 +554,11 @@ public class WF_Comm extends WebContralBase
 			//遍历属性，循环赋值.
 			for (Attr attr : en.getEnMap().getAttrs())
 			{
-				en.SetValByKey(attr.getKey(),  URLDecoder.decode(this.GetRequestVal(attr.getKey())));
+				String val = this.GetRequestVal(attr.getKey());
+				if(DataType.IsNullOrEmpty(val))
+					en.SetValByKey(attr.getKey(),"");
+				else
+					en.SetValByKey(attr.getKey(),  URLDecoder.decode(val,"UTF-8"));
 			}
 
 			//返回数据.
@@ -686,7 +690,11 @@ public class WF_Comm extends WebContralBase
 			//遍历属性，循环赋值.
 			for (Attr attr : en.getEnMap().getAttrs())
 			{
-				en.SetValByKey(attr.getKey(), URLDecoder.decode(this.GetValFromFrmByKey(attr.getKey())));
+				String val = this.GetValFromFrmByKey(attr.getKey());
+				if(DataType.IsNullOrEmpty(val))
+					en.SetValByKey(attr.getKey(),"");
+				else
+					en.SetValByKey(attr.getKey(), URLDecoder.decode(val,"UTF-8"));
 			}
 
 			//保存参数属性.
@@ -720,7 +728,11 @@ public class WF_Comm extends WebContralBase
 			//遍历属性，循环赋值.
 			for (Attr attr : en.getEnMap().getAttrs())
 			{
-				en.SetValByKey(attr.getKey(), URLDecoder.decode(this.GetRequestVal(attr.getKey())));
+				String val = this.GetRequestVal(attr.getKey());
+				if(DataType.IsNullOrEmpty(val))
+					en.SetValByKey(attr.getKey(),"");
+				else
+					en.SetValByKey(attr.getKey(), URLDecoder.decode(val,"UTF-8"));
 			}
 
 			//插入数据库.
@@ -755,7 +767,10 @@ public class WF_Comm extends WebContralBase
 			//遍历属性，循环赋值.
 			for (Attr attr : en.getEnMap().getAttrs())
 			{
-				en.SetValByKey(attr.getKey(), URLDecoder.decode(this.GetRequestVal(attr.getKey())));
+				String val = this.GetRequestVal(attr.getKey());
+				if(DataType.IsNullOrEmpty(val))
+					en.SetValByKey(attr.getKey(),"");
+				en.SetValByKey(attr.getKey(), URLDecoder.decode(val,"UTF-8"));
 			}
 
 			//插入数据库.
@@ -1893,7 +1908,7 @@ public class WF_Comm extends WebContralBase
 
 					if (SystemConfig.getAppCenterDBVarStr().equals("@") || SystemConfig.getAppCenterDBType( ) == DBType.MySQL || SystemConfig.getAppCenterDBType( ) == DBType.MSSQL)
 					{
-						qo.AddWhere(field, " LIKE ", SystemConfig.getAppCenterDBType( ) == DBType.MySQL ? ("CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + field + ",'%')") : ("'%'+" + SystemConfig.getAppCenterDBVarStr() + field + valIdx + "+'%'"));
+						qo.AddWhere(field, " LIKE ", SystemConfig.getAppCenterDBType( ) == DBType.MySQL ? ("CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + field + valIdx  + ",'%')") : ("'%'+" + SystemConfig.getAppCenterDBVarStr() + field + valIdx + "+'%'"));
 					}
 					else
 					{
@@ -4227,6 +4242,8 @@ public class WF_Comm extends WebContralBase
 	 */
 	public final String DBAccess_RunSQL() throws Exception {
 		String sql = this.GetRequestVal("SQL");
+		if(DataType.IsNullOrEmpty(sql))
+			throw new RuntimeException("err@SQL语句不能为空");
 		sql = URLDecoder.decode(sql,"UTF8");
 
 		String dbSrc = this.GetRequestVal("DBSrc");
@@ -4247,6 +4264,8 @@ public class WF_Comm extends WebContralBase
 	 */
 	public final String DBAccess_RunSQLReturnTable() throws Exception {
 		String sql = this.GetRequestVal("SQL");
+		if(DataType.IsNullOrEmpty(sql))
+			throw new RuntimeException("err@SQL语句不能为空");
 		sql = URLDecoder.decode(sql, "UTF8");
 		String dbSrc = this.GetRequestVal("DBSrc");
 		sql = sql.replace("~", "'");
@@ -4441,7 +4460,7 @@ public class WF_Comm extends WebContralBase
 		ht.put("CustomerNo", SystemConfig.getCustomerNo());
 		ht.put("CustomerName", SystemConfig.getCustomerName());
 		ht.put("IsAdmin", WebUser.getIsAdmin() == true ? 1 : 0);
-		//ht.put("Token", WebUser.getToken()); //token.
+		ht.put("Token", WebUser.getToken()); //token.
 
 		ht.put("Tel", WebUser.getTel());
 		ht.put("OrgNo", WebUser.getOrgNo());

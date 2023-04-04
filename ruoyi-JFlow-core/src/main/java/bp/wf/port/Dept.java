@@ -89,7 +89,7 @@ public class Dept extends EntityNoName
 
 		Map map = new Map("Port_Dept", "部门");
 		map.setAdjunctType(AdjunctType.None);
-		map.AddTBStringPK(DeptAttr.No, null, "编号", true, false, 1, 30, 40);
+		map.AddTBStringPK(DeptAttr.No, null, "编号", true, false, 1, 50, 40);
 		map.AddTBString(DeptAttr.Name, null,"名称", true, false, 0, 60, 200);
 		map.AddTBString(DeptAttr.ParentNo, null, "父节点编号", true, true, 0, 30, 40);
 		map.AddTBString(DeptAttr.OrgNo, null, "隶属组织", true, true, 0, 50, 250);

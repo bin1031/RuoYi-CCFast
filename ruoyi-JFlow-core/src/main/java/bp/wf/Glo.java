@@ -5788,7 +5788,7 @@ public class Glo {
 			_AttrsOfRpt.AddTBInt(GERptAttr.FID, 0, "FlowID", false, false);
 
 			_AttrsOfRpt.AddTBString(GERptAttr.Title, null, "标题", true, false, 0, 10, 10);
-			_AttrsOfRpt.AddTBString(GERptAttr.FlowStarter, null, "发起人", true, false, 0, 10, 10);
+			_AttrsOfRpt.AddTBString(GERptAttr.FlowStarter, null, "发起人", true, false, 0, 50, 10);
 			_AttrsOfRpt.AddTBString(GERptAttr.FlowStartRDT, null, "发起时间", true, false, 0, 10, 10);
 			_AttrsOfRpt.AddTBString(GERptAttr.WFState, null, "状态", true, false, 0, 10, 10);
 
@@ -6661,7 +6661,8 @@ public class Glo {
 
 
 			///#endregion 求计算属性.
-
+		if(SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
+			ch.SetValByKey(CHAttr.OrgNo, WebUser.getOrgNo());
 		//执行保存.
 		try
 		{

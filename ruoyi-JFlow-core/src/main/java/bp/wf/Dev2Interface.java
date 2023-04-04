@@ -3948,7 +3948,7 @@ public class Dev2Interface
 				Token tk = new Token();
 				tk.setMyPK(token);
 				if (tk.RetrieveFromDBSources()==0)
-					throw new Exception("err@ token 过期或失效.");
+					throw new Exception("err@ token过期或失效.");
 
  				bp.web.WebUser.setNo(tk.getEmpNo());
 				bp.web.WebUser.setName(tk.getEmpName());
@@ -3956,13 +3956,22 @@ public class Dev2Interface
 				bp.web.WebUser.setFK_DeptName(tk.getDeptName());
 				bp.web.WebUser.setOrgNo(tk.getOrgNo());
 				bp.web.WebUser.setOrgName(tk.getOrgName());
-
-
 				return tk.ToJson();
 
 			}
-			String sql = "SELECT No FROM WF_Emp WHERE AtPara LIKE '%" + token + "%'";
-			DataTable dt = DBAccess.RunSQLReturnTable(sql);
+			Paras paras = new Paras();
+			if (SystemConfig.getAppCenterDBVarStr().equals("@") || SystemConfig.getAppCenterDBType( ) == DBType.MySQL || SystemConfig.getAppCenterDBType( ) == DBType.MSSQL)
+			{
+				if(SystemConfig.getAppCenterDBType( ) == DBType.MySQL)
+					paras.SQL="SELECT No FROM WF_Emp WHERE AtPara LIKE  CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() +  "token,'%')";
+				else
+					paras.SQL="SELECT No FROM WF_Emp WHERE AtPara LIKE  '%'+" + SystemConfig.getAppCenterDBVarStr() + "token+'%'";
+			}
+			else
+				paras.SQL="SELECT No FROM WF_Emp WHERE AtPara LIKE  '%'||" + SystemConfig.getAppCenterDBVarStr() + "token||'%'";
+			paras.Add("token",token);
+			//String sql = "SELECT No FROM WF_Emp WHERE AtPara LIKE '%" + token + "%'";
+			DataTable dt = DBAccess.RunSQLReturnTable(paras);
 			if (dt.Rows.size() != 1)
 			{
 				throw new RuntimeException("err@token失效." + token);
@@ -4130,6 +4139,7 @@ public class Dev2Interface
 			tk.setSheBei("0");
 		else
 			tk.setSheBei("1");
+		tk.Insert();
 		WebUser.setToken(tk.getMyPK());
 
 		return tk.getMyPK();
@@ -4180,6 +4190,13 @@ public class Dev2Interface
 			emp.SetPara(key, myGuid);
 			emp.Update();
 			WebUser.setToken(myGuid);
+		}else
+		{
+			//重新登录，需要重新计算超时时间
+			Date dtUpdate = new Date();
+			dtUpdate = DateUtils.addMinutes(dtUpdate,activeMinutes);
+			emp.SetPara(key + "_DT",DateUtils.format(dtUpdate, "yyyy-MM-dd HH:mm:ss"));
+			emp.Update();
 		}
 		WebUser.setToken(myGuid);
 		return myGuid;
@@ -13284,5 +13301,51 @@ public class Dev2Interface
 				throw new Exception(SystemConfig.getAppCenterDBType() + "的数据库还没有解析根据父节点获取子级的SQL");
 
 		}
+	}
+	public static String GetParentNameByCurrNo(String no, String ptable,String orgNo)
+	{
+		String sql = "";
+
+		switch (SystemConfig.getAppCenterDBType())
+		{
+			case MySQL:
+				sql = "SELECT GROUP_CONCAT(t.Name separator'/') FROM ("
+						+ " SELECT @No idlist,"
+						+ " (SELECT @No:= GROUP_CONCAT(ParentNo separator ',') FROM " + ptable + " WHERE FIND_IN_SET(No, @No)) sub"
+						+ " FROM " + ptable + ",(SELECT @No:='" + no + "') vars"
+						+ " WHERE @No is not null ) tl," + ptable + " t";
+				if(SystemConfig.getCCBPMRunModel() ==CCBPMRunModel.Single)
+					sql += " WHERE FIND_IN_SET(t.No, tl.idlist)";
+				else
+					sql += " WHERE FIND_IN_SET(t.No, tl.idlist) AND t.OrgNo ='"+ orgNo + "'";
+				break;
+			case MSSQL:
+				if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+					sql = "WITH allsub(No,Name,ParentNo) as ("
+							+ " SELECT No, Name, ParentNo FROM " + ptable + " WHERE No='" + no + "'"
+							+ "  UNION ALL SELECT a.No,a.Name,a.ParentNo FROM " + ptable + " a, allsub b WHERE a.No = b.ParentNo)"
+							+ " SELECT name +'/' FROM allsub FOR XML PATH(''); ";
+				else
+					sql = "WITH allsub(No,Name,ParentNo,OrgNo) as ("
+							+ " SELECT No, Name, ParentNo,OrgNo FROM " + ptable + " WHERE No='" + no + "'"
+							+ "  UNION ALL SELECT a.No,a.Name,a.ParentNo,a.OrgNo FROM " + ptable + " a, allsub b WHERE a.No = b.ParentNo)"
+							+ " SELECT name +'/' FROM allsub WHERE OrgNo!='"+ orgNo + "'  FOR XML PATH(''); ";
+				break;
+			case Oracle:
+			case KingBaseR3:
+			case KingBaseR6:
+				if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+					sql = "SELECT  replace(wm_concat(D.Name),',','/') FROM " +ptable+" D START WITH D.No='"+no+"' connect by prior D.ParentNo = D.No;";
+				else
+					sql = "SELECT  replace(wm_concat(D.Name),',','/') FROM " + ptable + " D START WITH D.No='" + no + "' connect by prior D.ParentNo = D.No AND D.OrgNo='"+ orgNo + "';";
+				break;
+			case UX:
+			case DM:
+			case PostgreSQL:
+			default:
+				throw new RuntimeException(SystemConfig.getAppCenterDBType() + "的数据库还没有解析根据父节点获取子级的SQL");
+		}
+
+		return DBAccess.RunSQLReturnStringIsNull(sql, "");
 	}
 }

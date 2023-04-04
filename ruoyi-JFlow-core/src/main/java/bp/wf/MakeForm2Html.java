@@ -273,6 +273,13 @@ public class MakeForm2Html
 									text = en.GetValStrByKey(attr.getKeyOfEn());
 								if (attr.getTextModel() == 3)
 									text = text.replace("white-space: nowrap;", "");
+
+								if (attr.getUIContralType() == UIContralType.AthShow)
+								{
+									FrmAttachmentDBs athDBsFrom = new FrmAttachmentDBs();
+									int i=athDBsFrom.Retrieve(FrmAttachmentDBAttr.FK_FrmAttachment, attr.getMyPK(), FrmAttachmentDBAttr.RefPKVal, workid);
+									text = "附件("+i+"个)";
+								}
 							}
 
 							break;

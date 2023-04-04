@@ -1951,6 +1951,8 @@ public class WF_MyFlow extends WebContralBase
 				{
 					dr.setValue("IsSelectEmps", "3");
 				}
+				else if(item.getHisDeliveryWay() == DeliveryWay.BySelectEmpByOfficer)
+					dr.setValue("IsSelectEmps","5");
 				else
 				{
 					dr.setValue("IsSelectEmps", "0"); //是不是，可以选择接受人.
