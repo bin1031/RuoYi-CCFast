@@ -1116,7 +1116,7 @@ public class SystemConfig {
 	public static String getHostURLOfBS() {
 
 		String url = "http://" + CommonUtils.getRequest().getServerName() + ":"
-				+ CommonUtils.getRequest().getServerPort() + "/" + CommonUtils.getRequest().getContextPath();
+				+ CommonUtils.getRequest().getServerPort() +  CommonUtils.getRequest().getContextPath();
 		return url;
 
 	}
