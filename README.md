@@ -31,22 +31,22 @@
 ### 1.安装步骤.
 1. 下载JFlow，可以使用svn，Git下载.
 2. 创建空白的数据库. 
-3. 设置数据库参数：/jflow-web/src/main/resources/application.properties
+3. 设置数据库连接参数：ruoyi-admin/src/main/resources/application-druid.yml
     
 ```
-### 导入属性配置
-spring.profiles.active=mysql
-```
-4. 然后设置数据库连接：/jflow-web/src/main/resources/application-mysql.properties文件中的数据库连接
-
-```
-spring.datasource.url=jdbc:mysql://127.0.0.1:3307/testjflowboot?useUnicode=true&characterEncoding=utf-8&useOldAliasMetadataBehavior=true&serverTimezone=Asia/Shanghai&allowMultiQueries=true
-spring.datasource.username=test
-spring.datasource.password=test
-spring.datasource.hikari.connection-test-query=select 'a'
-spring.datasource.hikari.minimum-idle=3
-spring.datasource.hikari.maximum-pool-size=20
-spring.datasource.hikari.idle-timeout=180000
+# 数据源配置
+spring:
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    driverClassName: com.mysql.cj.jdbc.Driver
+    druid:
+      # 主库数据源
+      master:
+        url: jdbc:mysql://数据库服务器地址:数据库服务端口/数据库名称?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=Asia/Shanghai&allowMultiQueries=true
+        username: 用户名
+        password: 密码
+        datasource: 数据库名称
+        connection-test-query: select 'a'
 ```
 5. 启动项目。 访问地址：http://localhost:8089/ry-jflow/login 	管理员账号：admin  密码：admin123 其他用户密码：123456
 6. 更多的帮助下载信息，请参考. https://gitee.com/opencc/JFlow/wikis/Home
