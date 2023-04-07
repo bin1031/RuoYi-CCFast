@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>在途</title>
+    <title>超时</title>
     <link href="Scripts/bootstrap/css/bootstrap.css" rel="stylesheet" type="text/css" />
     <link href="Scripts/bootstrap/css/font-awesome.css" rel="stylesheet">
     <link href="Style/skin/css/style.css" rel="stylesheet" type="text/css" />
@@ -258,13 +258,7 @@
                     listbox += "<td>" + num + "</td>";
 
 
-                    var currNodeId = work.CurrNode;
-                    var currNodeName = work.CurrNodeName;
-                    if (currNodeName == "")
-                        currNodeName = work.NodeName
-
-
-                    listbox += "<td><a href=\"javascript:OpenFrm('" + work.WorkID + "','" + work.CurrNode + "','" + work.FK_Flow + "','" + work.FID + "','" + work.FlowName + "')\" >" + work.Title + "</a></td>";
+                    listbox += "<td><a href=\"javascript:OpenFrm('" + work.WorkID + "','" + work.NodeID + "','" + work.FlowNo + "','" + 0 + "','" + work.FlowName + "')\" >" + work.Title + "</a></td>";
                     listbox += "<td>" + work.StarterName + "</td>";
                     listbox += "<td>" + work.NodeName + "</td>";
                     listbox += "<td>" + work.RDT + "</td>";
