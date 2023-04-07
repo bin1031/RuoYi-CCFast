@@ -2,31 +2,25 @@
 branches: {
   }
 fileChange:
-  /ruoyi-JFlow-core:
-    newFile: !uuid 'fcfb1e3acc545aa553404d2707095b6cad7c6f8c'
-    oldFile: !uuid '2fd60ad59c34b5545a1211bd0e044f9ff858c305'
-  /ruoyi-JFlow-core/src:
-    newFile: !uuid '1104b9fb7ff42ed4edcaab935711eaa4e1ce0f88'
-    oldFile: !uuid '68f0ee57df3d827257122d7abbe7b6986cc17348'
-  /ruoyi-JFlow-core/src/main:
-    newFile: !uuid '657b9b7585d1d5ba20ff47d9f4ad6dc7a0ffc5ad'
-    oldFile: !uuid 'ba773b9c9cb2bfadba297e5a09d9cfd2fc1bebc0'
-  /ruoyi-JFlow-core/src/main/java:
-    newFile: !uuid '735be078400ef58ba160f7d654cb51870a73ff0e'
-    oldFile: !uuid '8042e096143156f876673f5ec2b357a341dd4708'
-  /ruoyi-JFlow-core/src/main/java/bp:
-    newFile: !uuid 'f1fbe8ed479150e2d7305b6a4c605e4cb762ae89'
-    oldFile: !uuid '020cc34cf6d5a53a7e0877359f108501d017ab50'
-  /ruoyi-JFlow-core/src/main/java/bp/sys:
-    newFile: !uuid '48b0102663a2f95723d93c7f0c94272be78f634a'
-    oldFile: !uuid '30eca4a0fe2877ba8e5b900488bff11de9718ac8'
-  /ruoyi-JFlow-core/src/main/java/bp/sys/frmui:
-    newFile: !uuid '2e04c8811e574c2016e319fd6f53c8e320d76217'
-    oldFile: !uuid '9627144e66848f5ca3093eea67f418617db2d188'
-  /ruoyi-JFlow-core/src/main/java/bp/sys/frmui/FrmImgAth.java:
-    newFile: !uuid 'c14de587c0e3a57581174182e4696eb218d8428e'
-    oldFile: !uuid '862cfbd53a139069251b5ffd05badfa66c39ea76'
-gitCommitId: !uuid 'c4f10c431f38144e965046da183365ce31beff2a'
+  /ruoyi-admin:
+    newFile: !uuid '885afd68e32402a4ac77f24280da42eed57b4bff'
+    oldFile: !uuid 'ef5892498df5c29013464b0861b681d920e0868f'
+  /ruoyi-admin/src:
+    newFile: !uuid '46a32f2538e79acdd9c92bb91c230aff70d5fa4e'
+    oldFile: !uuid 'ef55f5c3f15580a279017d51a777c1214671ec95'
+  /ruoyi-admin/src/main:
+    newFile: !uuid '6d32d197e5a38fd41bddd30a6035c17f15b42895'
+    oldFile: !uuid '7d2f06adcbb5b21a11575e05b4472989db8d7cd1'
+  /ruoyi-admin/src/main/webapp:
+    newFile: !uuid '0ef10cc754d06c0b31ef70081515801f89f89462'
+    oldFile: !uuid '2bbc931d9a06d23763b5ad0550ca98df339e4636'
+  /ruoyi-admin/src/main/webapp/WF:
+    newFile: !uuid '00b9c8d79d952fd51808ff3681def667bfb267dc'
+    oldFile: !uuid '09ceb77f3c73836f23355a01f10c648006199909'
+  /ruoyi-admin/src/main/webapp/WF/Timeout.htm:
+    newFile: !uuid 'eee5545b59ec0a0b35ec5e7307048f2229187436'
+    oldFile: !uuid 'bce9f6f5f6065b873990d1b178cb4b195c5cb4af'
+gitCommitId: !uuid 'e4f5f212a6d8c80235a7255da16a243878831101'
 renames: {
   }
-revisionId: 101
+revisionId: 102
