@@ -3,24 +3,27 @@ branches: {
   }
 fileChange:
   /ruoyi-admin:
-    newFile: !uuid '57a645036fab8f4d411bb6ac879715cf2286914f'
-    oldFile: !uuid '885afd68e32402a4ac77f24280da42eed57b4bff'
+    newFile: !uuid '11b18b279fa37a665220bee28524e3696d3287e0'
+    oldFile: !uuid '57a645036fab8f4d411bb6ac879715cf2286914f'
   /ruoyi-admin/src:
-    newFile: !uuid '033c709fda262cbf6d77e33db62c7dfb32f8ce41'
-    oldFile: !uuid '46a32f2538e79acdd9c92bb91c230aff70d5fa4e'
+    newFile: !uuid '7b50c4146ee32d283a3257cb8355ebfde199da22'
+    oldFile: !uuid '033c709fda262cbf6d77e33db62c7dfb32f8ce41'
   /ruoyi-admin/src/main:
-    newFile: !uuid '4d35787a3a20f5b8856986dab9d57ae52490ba50'
-    oldFile: !uuid '6d32d197e5a38fd41bddd30a6035c17f15b42895'
-  /ruoyi-admin/src/main/webapp:
-    newFile: !uuid 'b2151543e94350d5198606e42735a05a0f4f7899'
-    oldFile: !uuid '0ef10cc754d06c0b31ef70081515801f89f89462'
-  /ruoyi-admin/src/main/webapp/WF:
-    newFile: !uuid 'b70efc7f9598d037976c7232bdbb813bd7c20bb6'
-    oldFile: !uuid '00b9c8d79d952fd51808ff3681def667bfb267dc'
-  /ruoyi-admin/src/main/webapp/WF/RecentWork.htm:
-    newFile: !uuid 'a5014a5d753da1356b94f90fc5c7c81554551a68'
-    oldFile: !uuid '6fea61a80762f67cb9059fe8a1b9c1fca2cdc506'
-gitCommitId: !uuid '17a53ca1096a637d9aafd5594f0c361fbd7efea9'
+    newFile: !uuid 'bef2f3a9f01a1d364cc07e0d8569f9a2affd586c'
+    oldFile: !uuid '4d35787a3a20f5b8856986dab9d57ae52490ba50'
+  /ruoyi-admin/src/main/resources:
+    newFile: !uuid 'e9546eb220b4baeed7dc9382a39bb249ca4875ce'
+    oldFile: !uuid '37393e8708635d19ec85ba5955274512b3a59d05'
+  /ruoyi-admin/src/main/resources/static:
+    newFile: !uuid '8ae3ca399f783f2dfed31f84a25b1670f85cb046'
+    oldFile: !uuid '5a157c25822dc5a514ffeb1ff732d08bd7de658c'
+  /ruoyi-admin/src/main/resources/static/LogBiger.png:
+    newFile: !uuid 'd84cd857f9c82e7b7c00a74b0b2f7a1fc9af4678'
+    oldFile: null
+  /ruoyi-admin/src/main/resources/static/cclogo.png:
+    newFile: !uuid '3fc4154ddcb4b98f6fc4d19932406380287c3c8f'
+    oldFile: null
+gitCommitId: !uuid '07b0c9e45869f2c4f4424ce0d6ac26245231a9d3'
 renames: {
   }
-revisionId: 103
+revisionId: 104
