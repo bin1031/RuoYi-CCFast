@@ -3,27 +3,24 @@ branches: {
   }
 fileChange:
   /ruoyi-admin:
-    newFile: !uuid '022ed35dc2c8dad1dfd9a2a8dd9914d022e45527'
-    oldFile: !uuid '3f1b983da6d1e3ece3341e67eac88e3d7eee5526'
+    newFile: !uuid '4f6b349f85397812edf832442586fddffda857b6'
+    oldFile: !uuid '022ed35dc2c8dad1dfd9a2a8dd9914d022e45527'
   /ruoyi-admin/src:
-    newFile: !uuid 'fcf47dca4bb7b9548b851b64ad14c92c908ee39e'
-    oldFile: !uuid '38c895f88453899577f314e3b95913e230dd4ea3'
+    newFile: !uuid '82d22cb5d8dd91c30214a01bec5df257a63076b8'
+    oldFile: !uuid 'fcf47dca4bb7b9548b851b64ad14c92c908ee39e'
   /ruoyi-admin/src/main:
-    newFile: !uuid 'd118c7a2aac47cc3226048714496d0ebb0d77f11'
-    oldFile: !uuid 'b8f6d83313bdcd9382643fb2b35ba76ef6cef492'
-  /ruoyi-admin/src/main/webapp:
-    newFile: !uuid '85ffbc1d9c0b3f8beca830b8eaeac79e5ed81587'
-    oldFile: !uuid 'c7d65d3ed52fb4db699490eac75110fd25f5e271'
-  /ruoyi-admin/src/main/webapp/WF:
-    newFile: !uuid '6b553dcb329c884d10b5d405d3b29a4f538b1df1'
-    oldFile: !uuid '905fd26cd28875b53b4a4a7c48ede17e1eeb8eab'
-  /ruoyi-admin/src/main/webapp/WF/Portal:
-    newFile: !uuid '8d81ed154aa02ecf5e5a123b954e1f1a1adb72fa'
-    oldFile: !uuid '2323bae75fec95273ead6612f2ddcd08050fea94'
-  /ruoyi-admin/src/main/webapp/WF/Portal/Frms.js:
-    newFile: !uuid '131c267d38dd58b2e00641360bdae290dfa21372'
-    oldFile: !uuid 'a4766475f9b01d81263469de32271a24cd6832ea'
-gitCommitId: !uuid '54ed6a25337d44c2334d2bb1870a83e87989818b'
+    newFile: !uuid '86b3dbb98930f48d5514baae76d0b40b345e4eea'
+    oldFile: !uuid 'd118c7a2aac47cc3226048714496d0ebb0d77f11'
+  /ruoyi-admin/src/main/resources:
+    newFile: !uuid '9ef230ba9c1dd510e86bf29e007a1c8ca1c5134d'
+    oldFile: !uuid 'c35206bd12a64cf080243dc7af6a6779e968ea44'
+  /ruoyi-admin/src/main/resources/templates:
+    newFile: !uuid 'b08e5e47a0c25f2de277db5e816ca72d6d2432fc'
+    oldFile: !uuid '6c466c4a33681c229471f21997845411b889be38'
+  /ruoyi-admin/src/main/resources/templates/index.html:
+    newFile: !uuid 'e06e272bd721c09949f2207c702549033ec2c028'
+    oldFile: !uuid '625d3770a84bc3bf71de87bfee2fb90b8c927bfb'
+gitCommitId: !uuid 'b97af06ace80ad8fa5bbfdbf8a5b1ef04f27c666'
 renames: {
   }
-revisionId: 109
+revisionId: 110
