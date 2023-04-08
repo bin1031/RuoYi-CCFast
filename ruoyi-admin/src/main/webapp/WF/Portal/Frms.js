@@ -99,8 +99,8 @@
             var sid = GetQueryString("Token");
             var webUser = new WebUser();
             var url = basePath + "/WF/Admin/FoolFormDesigner/GoToFrmDesigner.htm?FK_MapData=" + no + "&FrmID=" + no + "&UserNo=" + webUser.No + "&Token=" + sid + "&OrgNo=" + webUser.OrgNo + "&From=Ver2021";
-            window.open(url);
-           // window.top.vm.openTab(name, url);
+           // window.open(url);
+           window.top.vm.openTab(name, url);
         },
         EditSort: function(no, name) {
 
@@ -150,7 +150,7 @@
             var webUser = new WebUser();
             //var url = basePath + "/WF/Admin/FoolFormDesigner/GoToFrmAttr.htm?FK_MapData=" + no + "&FrmID=" + no + "&UserNo=" + webUser.No + "&Token=" + sid + "&OrgNo=" + webUser.OrgNo + "&From=Ver2021";
             //var url = "../Comm/En.htm?EnName=BP.WF.Template.FlowExt&No=" + no;
-            var url = "/WF/Comm/RefFunc/En.htm?EnName=BP.WF.Template.Frm.MapFrmFool&PKVal=" + no + "&s=" + Math.random();
+            var url = basePath + "/WF/Comm/RefFunc/En.htm?EnName=BP.WF.Template.Frm.MapFrmFool&PKVal=" + no + "&s=" + Math.random();
             window.top.vm.openTab(name, url);
             //this.openLayer(url, name,900);
         },
