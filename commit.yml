@@ -3,30 +3,27 @@ branches: {
   }
 fileChange:
   /ruoyi-JFlow-core:
-    newFile: !uuid 'f9d256db7cbdd148ebc1cf68b43b38911f11406f'
-    oldFile: !uuid '248d55b17bc0df159fc549c959b1f1730455786c'
+    newFile: !uuid '3d43a4912eba6b4d0b54aefbfddc324deb241c5f'
+    oldFile: !uuid 'f9d256db7cbdd148ebc1cf68b43b38911f11406f'
   /ruoyi-JFlow-core/src:
-    newFile: !uuid 'd6793703b87e719068ba82aece663ac2b0f71774'
-    oldFile: !uuid 'ad3ba1dbd5c5b967cb6f72462037c8ebcec0b431'
+    newFile: !uuid 'abb9d3e2f3f1aeab51311e89175254880d2bbf7b'
+    oldFile: !uuid 'd6793703b87e719068ba82aece663ac2b0f71774'
   /ruoyi-JFlow-core/src/main:
-    newFile: !uuid 'cb6066d1e297404e55d34e24bff7ffd3e6023f44'
-    oldFile: !uuid '38779b3638f3ed61dbdc4665d0467e74d9934eff'
+    newFile: !uuid '35d44ee9750c90bc9a363b53e6e9938cb3ef2d14'
+    oldFile: !uuid 'cb6066d1e297404e55d34e24bff7ffd3e6023f44'
   /ruoyi-JFlow-core/src/main/java:
-    newFile: !uuid 'ed3b568f85b8ce292024a32bcc85214a15d510e1'
-    oldFile: !uuid '31d0c8e2c86d41a8e62a510979d6de45bdca136a'
+    newFile: !uuid '6ea08617522cd1a6ec310c088d39f80b4fed5fa7'
+    oldFile: !uuid 'ed3b568f85b8ce292024a32bcc85214a15d510e1'
   /ruoyi-JFlow-core/src/main/java/bp:
-    newFile: !uuid 'a8a50df32dc81fa47e9074583f43390d3f976d3b'
-    oldFile: !uuid '440fe83c6c89ae8d8b945af5c0a8784dd4a13036'
-  /ruoyi-JFlow-core/src/main/java/bp/wf:
-    newFile: !uuid '2a29aaf2e3b43b90e4c56d0f4940c690931cd487'
-    oldFile: !uuid 'edd10fda5c9af358a0c409d18694eb38e8c84537'
-  /ruoyi-JFlow-core/src/main/java/bp/wf/data:
-    newFile: !uuid '0fd2390cf7097b64474d2f9a9fb587d1b5a132e8'
-    oldFile: !uuid '31c5aacc60fa4a5ec7711d5c8360b3aec4fad487'
-  /ruoyi-JFlow-core/src/main/java/bp/wf/data/MyStartFlow.java:
-    newFile: !uuid '4851b6fac8fd83960db9a618534a678efd05c7be'
-    oldFile: !uuid '742d37a342335e2b0b3d0010ae20784fd04ad43b'
-gitCommitId: !uuid 'c635d1fd222612f63018afbcdc75c1cef4a84328'
+    newFile: !uuid 'fc85c418bf1d39b88f28c9dba5d559137d19f29c'
+    oldFile: !uuid 'a8a50df32dc81fa47e9074583f43390d3f976d3b'
+  /ruoyi-JFlow-core/src/main/java/bp/sys:
+    newFile: !uuid 'aba9e4b19a5820ce780125192c1f534ea05be31f'
+    oldFile: !uuid '48b0102663a2f95723d93c7f0c94272be78f634a'
+  /ruoyi-JFlow-core/src/main/java/bp/sys/SFTableSQL.java:
+    newFile: !uuid '311c50e4894fc61eb7da27b7f57f15f190555ad8'
+    oldFile: !uuid '7699dda8c76435309bbd9dce7d046b85ea29249c'
+gitCommitId: !uuid '8a5d703f330604f9ad13ccb0d80560fdaf167cc2'
 renames: {
   }
-revisionId: 112
+revisionId: 113
