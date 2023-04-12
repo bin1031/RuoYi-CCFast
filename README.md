@@ -5,7 +5,7 @@
 1. 程序需要修改application-druid.yml 中的数据库连接。
 1. QQ交流群：578842383
 1. 安装步骤 https://gitee.com/opencc/JFlow-RuoYi/wikis/pages
-1. 在线演示: http://101.42.243.212:7060/ry-jflow/login
+1. 在线演示: http://ruoyi.jflow.cn
 
 #### 相关连接
 - JFlow官网: http://ccflow.org
