@@ -77,7 +77,7 @@ public class SFTableSQL extends EntityNoName
 	 @return 
 	*/
 	public final String DoEdit() throws Exception {
-		return SystemConfig.getHostURLOfBS()  + "WF/Admin/FoolFormDesigner/SFTableEditData.htm?FK_SFTable=" + this.getNo() + "&&QueryType=Sql";
+		return SystemConfig.getHostURLOfBS()  + "/WF/Admin/FoolFormDesigner/SFTableEditData.htm?FK_SFTable=" + this.getNo() + "&&QueryType=Sql";
 	}
 	/** 
 	 删除之前要做的工作
