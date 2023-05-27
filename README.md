@@ -3,7 +3,7 @@
 1. 该版本的代码100%开源。
 1. 数据库sql安装：sql/jflow_ruoyi.sql 导入。
 1. 程序需要修改 application-druid.yml 中的数据库连接。
-1. QQ交流群：578842383
+1. 点starred记住序号,加群：578285417
 1. 安装步骤：https://gitee.com/opencc/JFlow-RuoYi/wikis/pages
 1. 在线演示：http://ruoyi.jflow.cn
 
