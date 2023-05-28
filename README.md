@@ -10,6 +10,8 @@
 #### 相关连接
 - JFlow官网： http://ccflow.org
 - 若依官网： http://ruoyi.vip
+- JFlow(java): https://gitee.com/opencc/JFlow
+- CCFlow(.net): https://gitee.com/opencc/JFlow
 
 #### 效果图
 
