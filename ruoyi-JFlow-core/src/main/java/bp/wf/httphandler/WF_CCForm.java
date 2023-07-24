@@ -2479,7 +2479,11 @@ public class WF_CCForm extends  WebContralBase
 				continue;
 			}
 
-			dtl.SetValByKey(attr.getKey(),URLDecoder.decode(this.GetRequestVal(attr.getKey()),"UTF-8"));
+			String val = this.GetRequestVal(attr.getKey());
+			if(DataType.IsNullOrEmpty(val)==true)
+				dtl.SetValByKey(attr.getKey(),"");
+			else
+				dtl.SetValByKey(attr.getKey(),URLDecoder.decode(val,"UTF-8"));
 		}
 
 
