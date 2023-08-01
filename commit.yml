@@ -2,31 +2,25 @@
 branches: {
   }
 fileChange:
-  /ruoyi-JFlow-core:
-    newFile: !uuid 'dfffdcb4628b2e749fce5b12539b4f6368922e99'
-    oldFile: !uuid '7061a537cced1a5eff1fdde0e4349454aeb37616'
-  /ruoyi-JFlow-core/src:
-    newFile: !uuid '2b5592bf62972cf40541d94a95e7fafc50de2775'
-    oldFile: !uuid 'c4eccbc01648ba7dcf1670b124d3151ca379590e'
-  /ruoyi-JFlow-core/src/main:
-    newFile: !uuid '65364d3157d7d5c6d295cfb0fff2c8626964cda1'
-    oldFile: !uuid '2d4c5131aab2a58091c7339ec08aaed46b7bd103'
-  /ruoyi-JFlow-core/src/main/java:
-    newFile: !uuid 'fda17602bc4e7708a12d3ee52d7f2bd363c57bfd'
-    oldFile: !uuid '06c6fe443d0739f65e34e7792eff05d8b11bdddc'
-  /ruoyi-JFlow-core/src/main/java/bp:
-    newFile: !uuid '530e6d5cc1cb26ba910c3031b986bc26670c36f2'
-    oldFile: !uuid '81d4c540fcc4c6cdbc507e2560b5c806821f0877'
-  /ruoyi-JFlow-core/src/main/java/bp/wf:
-    newFile: !uuid '757249208f90a00c9eb93faace8585b4f827fa06'
-    oldFile: !uuid '62be6fcdb4f689f4a95a1cf943ec9a72513d6f2d'
-  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler:
-    newFile: !uuid '57496ed209c6059974f36252f956af4c4786382b'
-    oldFile: !uuid '30e6bfddc7ce239d1c2af3f11751a80f870ae947'
-  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_CCForm.java:
-    newFile: !uuid '7d4c31583e14e132ef919be4c5acf8917ab18abb'
-    oldFile: !uuid 'afba973e4712929c0713697ce64a9fecb39e93bf'
-gitCommitId: !uuid 'd0ed27cde62147030e511bd056342309d910d3ac'
-renames: {
-  }
-revisionId: 123
+  /ruoyi-admin:
+    newFile: !uuid '8bc001170524af37802daff63a002af826a855fe'
+    oldFile: !uuid '339f1ba7e874eb612842a020f904cc5a52980541'
+  /ruoyi-admin/src:
+    newFile: !uuid '6a23d5021a5992dcd0e57342be2dee738e0778bc'
+    oldFile: !uuid 'f5ab08583986ab94eae5bd6db2cfbc7875c9a352'
+  /ruoyi-admin/src/main:
+    newFile: !uuid '906e8fcb9c312b264787580b802b28c74bef547f'
+    oldFile: !uuid 'd3b3c2d593c19f9bddffe6b3f589fce7b8d599d9'
+  /ruoyi-admin/src/main/resources:
+    newFile: !uuid 'c423bd66dbf693b34e6f4ae6ce453e77d26e4041'
+    oldFile: !uuid '8ca7f3b320a356cea2f1c8a6efd719989b48e026'
+  /ruoyi-admin/src/main/resources/application-druid.yml:
+    newFile: null
+    oldFile: !uuid '007042844ef1acb8f89ca74526e8a5f7f2c216db'
+  /ruoyi-admin/src/main/resources/application-druid2.yml:
+    newFile: !uuid '007042844ef1acb8f89ca74526e8a5f7f2c216db'
+    oldFile: null
+gitCommitId: !uuid '847572aa63d3d0537ef9c72b71d2f77855fb6477'
+renames:
+  /ruoyi-admin/src/main/resources/application-druid2.yml: /ruoyi-admin/src/main/resources/application-druid.yml
+revisionId: 124
