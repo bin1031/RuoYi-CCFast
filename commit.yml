@@ -2,25 +2,10 @@
 branches: {
   }
 fileChange:
-  /ruoyi-admin:
-    newFile: !uuid '8bc001170524af37802daff63a002af826a855fe'
-    oldFile: !uuid '339f1ba7e874eb612842a020f904cc5a52980541'
-  /ruoyi-admin/src:
-    newFile: !uuid '6a23d5021a5992dcd0e57342be2dee738e0778bc'
-    oldFile: !uuid 'f5ab08583986ab94eae5bd6db2cfbc7875c9a352'
-  /ruoyi-admin/src/main:
-    newFile: !uuid '906e8fcb9c312b264787580b802b28c74bef547f'
-    oldFile: !uuid 'd3b3c2d593c19f9bddffe6b3f589fce7b8d599d9'
-  /ruoyi-admin/src/main/resources:
-    newFile: !uuid 'c423bd66dbf693b34e6f4ae6ce453e77d26e4041'
-    oldFile: !uuid '8ca7f3b320a356cea2f1c8a6efd719989b48e026'
-  /ruoyi-admin/src/main/resources/application-druid.yml:
-    newFile: null
-    oldFile: !uuid '007042844ef1acb8f89ca74526e8a5f7f2c216db'
-  /ruoyi-admin/src/main/resources/application-druid2.yml:
-    newFile: !uuid '007042844ef1acb8f89ca74526e8a5f7f2c216db'
-    oldFile: null
-gitCommitId: !uuid '847572aa63d3d0537ef9c72b71d2f77855fb6477'
-renames:
-  /ruoyi-admin/src/main/resources/application-druid2.yml: /ruoyi-admin/src/main/resources/application-druid.yml
-revisionId: 124
+  /README.md:
+    newFile: !uuid '00b667921daacdfae1bd7945b431e08d192fe0cb'
+    oldFile: !uuid '801553d772a276d4c32720c0fb518a5517b5ee73'
+gitCommitId: !uuid '8fc425befef81489a3f7107a42b84949f917fd8a'
+renames: {
+  }
+revisionId: 125
