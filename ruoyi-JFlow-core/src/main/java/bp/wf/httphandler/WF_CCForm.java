@@ -21,6 +21,7 @@ import bp.wf.*;
 
 import java.awt.image.BufferedImage;
 import java.net.URLDecoder;
+import java.nio.channels.FileChannel;
 import java.util.*;
 import java.io.*;
 
@@ -690,98 +691,84 @@ public class WF_CCForm extends  WebContralBase
 		dt.TableName = "FrmImgAthDB";
 		return Json.ToJson(dt);
 	}
-	/** 
+	/**
 	 上传编辑图片
-	 
-	 @return 
-	*/
-//	public final String FrmImgAthDB_Upload() throws Exception {
-//		String CtrlID = this.GetRequestVal("CtrlID");
-//		int zoomW = this.GetRequestValInt("zoomW");
-//		int zoomH = this.GetRequestValInt("zoomH");
-//
-//		//HttpFileCollection files = this.context.Request.Files;
-//		if (HttpContextHelper.RequestFilesCount > 0)
-//		{
-//			String myName = "";
-//			String fk_mapData = this.getFK_MapData();
-//			if (fk_mapData.contains("ND") == true)
-//			{
-//				myName = CtrlID + "_" + this.getRefPKVal();
-//			}
-//			else
-//			{
-//				myName = fk_mapData + "_" + CtrlID + "_" + this.getRefPKVal();
-//			}
-//
-//			//生成新路径，解决返回相同src后图片不切换问题
-//			//string newName = ImgAthPK + "_" + this.MyPK + "_" + DateTime.Now.ToString("yyyyMMddHHmmss");
-//			String webPath = Glo.getCCFlowAppPath() + "DataUser/ImgAth/Data/" + myName + ".png";
-//			//string saveToPath = this.context.Server.MapPath(BP.WF.Glo.CCFlowAppPath + "DataUser/ImgAth/Data");
-//			String saveToPath = SystemConfig.getPathOfWebApp() + (Glo.getCCFlowAppPath() + "DataUser/ImgAth/Data");
-//			String fileUPloadPath = SystemConfig.getPathOfWebApp() + (Glo.getCCFlowAppPath() + "DataUser/ImgAth/Upload");
-//			//创建路径
-//			if (!(new File(saveToPath)).isDirectory())
-//			{
-//				(new File(saveToPath)).mkdirs();
-//			}
-//			if (!(new File(fileUPloadPath)).isDirectory())
-//			{
-//				(new File(fileUPloadPath)).mkdirs();
-//			}
-//
-//			saveToPath = saveToPath + "/" + myName + ".png";
-//			fileUPloadPath = fileUPloadPath + "/" + myName + ".png";
-//			//files[0].SaveAs(saveToPath);
-//			HttpContextHelper.UploadFile(HttpContextHelper.RequestFiles(0), saveToPath);
-//
-//			//源图像
-//			System.Drawing.Bitmap oldBmp = new System.Drawing.Bitmap(saveToPath);
-//
-//			if (zoomW == 0 && zoomH == 0)
-//			{
-//				zoomW = oldBmp.Width;
-//				zoomH = oldBmp.Height;
-//			}
-//
-//			//新图像,并设置新图像的宽高
-//			System.Drawing.Bitmap newBmp = new System.Drawing.Bitmap(zoomW, zoomH);
-//			System.Drawing.Graphics draw = System.Drawing.Graphics.FromImage(newBmp); //从新图像获取对应的Graphics
-//			System.Drawing.Rectangle rect = new System.Drawing.Rectangle(0, 0, zoomW, zoomH); //指定绘制新图像的位置和大小
-//			draw.DrawImage(oldBmp, rect); //把源图像的全部完整的内容，绘制到新图像rect这个区域内，
-//
-//			draw.Dispose();
-//			oldBmp.Dispose(); //一定要把源图Dispose调，因为保存的是相同路径，需要把之前的图顶替调，如果不释放的话会报错：（GDI+ 中发生一般性错误。）
-//			newBmp.Save(saveToPath); //保存替换到同一个路径
-//
-//			//复制一份
-//			Files.copy(Paths.get(saveToPath), Paths.get(fileUPloadPath), StandardCopyOption.COPY_ATTRIBUTES, StandardCopyOption.REPLACE_EXISTING);
-//			//获取文件大小
-//			File fileInfo = new File(saveToPath);
-//			float fileSize = 0;
-//			if (fileInfo.exists())
-//			{
-//				fileSize = Float.parseFloat(String.valueOf(fileInfo.length()));
-//			}
-//
-//			////更新数据表
-//			FrmImgAthDB imgAthDB = new FrmImgAthDB();
-//			imgAthDB.setMyPK(myName);
-//			imgAthDB.setFK_MapData(this.getFK_MapData());
-//			imgAthDB.FK_FrmImgAth = CtrlID;
-//			imgAthDB.RefPKVal = this.getRefPKVal();
-//			imgAthDB.FileFullName = webPath;
-//			imgAthDB.FileName = fileInfo.getName();
-//			imgAthDB.FileExts = "png";
-//			imgAthDB.FileSize = fileSize;
-//			imgAthDB.RDT = Date.now().toString("yyyy-MM-dd mm:HH");
-//			imgAthDB.Rec = WebUser.getNo();
-//			imgAthDB.RecName = WebUser.getName();
-//			imgAthDB.Save();
-//			return "{\"SourceImage\":\"" + webPath + "\"}";
-//		}
-//		return "{\"err\":\"没有选择文件\"}";
-//	}
+
+	 @return
+	 */
+	public final String FrmImgAthDB_Upload() throws Exception {
+		String CtrlID = this.GetRequestVal("CtrlID");
+		int zoomW = this.GetRequestValInt("zoomW");
+		int zoomH = this.GetRequestValInt("zoomH");
+		String myName = "";
+		String fk_mapData = this.getFK_MapData();
+		if (fk_mapData.contains("ND") == true)
+			myName = CtrlID + "_" + this.getRefPKVal();
+		else
+			myName = fk_mapData + "_" + CtrlID + "_" + this.getRefPKVal();
+
+		// 生成新路径，解决返回相同src后图片不切换问题
+		String webPath = "/DataUser/ImgAth/Data/" + myName + ".png";
+		String saveToPath = SystemConfig.getPathOfDataUser() + "ImgAth/Data/";
+		saveToPath = saveToPath.replace("\\", "/");
+		String fileUPloadPath = SystemConfig.getPathOfDataUser() + "ImgAth/Upload/";
+		fileUPloadPath = fileUPloadPath.replace("\\", "/");
+
+		// 如果路径不存在就创建,否则拷贝文件报异常
+		File sPath = new File(saveToPath);
+		File uPath = new File(fileUPloadPath);
+		if (!sPath.isDirectory()) {
+			sPath.mkdirs();
+		}
+		if (!uPath.isDirectory()) {
+			uPath.mkdirs();
+		}
+
+		saveToPath = saveToPath + myName + ".png";
+		fileUPloadPath = fileUPloadPath + myName + ".png";
+		File sFile = new File(saveToPath);
+		File uFile = new File(fileUPloadPath);
+
+		HttpServletRequest request = getRequest();
+		String contentType = request.getContentType();
+		if (contentType != null && contentType.indexOf("multipart/form-data") != -1) {
+
+			String fileName = CommonFileUtils.getOriginalFilename(request, "file");
+			String prefix = fileName.substring(fileName.lastIndexOf(".") + 1);
+			try {
+				CommonFileUtils.upload(request, "file", sFile);
+			} catch (Exception e) {
+				e.printStackTrace();
+				return "err@上传图片保存失败";
+			}
+		}
+		// 复制一份到uFile
+		try {
+			copyFileUsingFileChannels(sFile, uFile);
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		// 获取文件大小;
+		long fileSize = uFile.length();
+		if (fileSize > 0) {
+			return "{SourceImage:\"" + webPath + "\"}";
+		}
+		return "@err没有选择文件";
+	}
+	public static void copyFileUsingFileChannels(File source, File dest) throws IOException {
+		FileChannel inputChannel = null;
+		FileChannel outputChannel = null;
+		try {
+			inputChannel = new FileInputStream(source).getChannel();
+			outputChannel = new FileOutputStream(dest).getChannel();
+			outputChannel.transferFrom(inputChannel, 0, inputChannel.size());
+
+		} finally {
+			inputChannel.close();
+			outputChannel.close();
+		}
+	}
 	public final String ImgUpload_Del() throws Exception {
 		//执行删除.
 		String delPK = this.GetRequestVal("DelPKVal");
