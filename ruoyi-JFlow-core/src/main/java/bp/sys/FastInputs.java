@@ -1,6 +1,7 @@
 package bp.sys;
 
 import bp.da.*;
+import bp.difference.SystemConfig;
 import bp.en.*;
 import bp.web.*;
 import bp.*;
@@ -23,7 +24,71 @@ public class FastInputs extends EntitiesMyPK
 	public Entity getGetNewEntity() {
 		return new FastInput();
 	}
+	/**
+	 获得已经有的数据.
 
+	 @return
+	 */
+	public final String InitData_Flow() throws Exception {
+		String userNo = WebUser.getNo();
+		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+		{
+			userNo = WebUser.getOrgNo() + "_" + userNo;
+		}
+
+		int i = this.Retrieve("CfgKey", "Flow", "FK_Emp", userNo);
+		if (i == 0)
+		{
+			FastInput en = new FastInput();
+			en.setMyPK("Flow" + userNo + "_1");
+			en.SetValByKey("CfgKey", "Flow");
+
+			en.SetValByKey("FK_Emp", userNo);
+			en.SetValByKey("Vals", "同意");
+			en.Insert();
+
+			en = new FastInput();
+			en.setMyPK("Flow" + userNo + "_2");
+			en.SetValByKey("CfgKey", "Flow");
+
+			en.SetValByKey("FK_Emp", userNo);
+			en.SetValByKey("Vals", "不同意");
+			en.Insert();
+
+			en = new FastInput();
+			en.setMyPK("Flow" + userNo + "_3");
+			en.SetValByKey("CfgKey", "Flow");
+
+			en.SetValByKey("FK_Emp", userNo);
+			en.SetValByKey("Vals", "请领导斟酌");
+			en.Insert();
+
+			this.Retrieve("CfgKey", "Flow", "FK_Emp", userNo);
+		}
+
+		if (i < 6)
+		{
+			int count = 6 - this.size();
+			for (int idx = 0; idx < count; idx++)
+			{
+				int index = idx + 1 + count;
+				String mypk = "Flow" + userNo + "_" + index;
+				FastInput en = new FastInput();
+				if (en.IsExit("MyPK", mypk))
+				{
+					continue;
+				}
+				en.setMyPK(mypk);
+				en.SetValByKey("CfgKey", "Flow");
+				en.SetValByKey("FK_Emp", userNo);
+				en.SetValByKey("Vals", "");
+				en.Insert();
+			}
+		}
+
+		this.Retrieve("CfgKey", "Flow", "FK_Emp", userNo);
+		return this.ToJson();
+	}
 	/** 
 	 查询全部
 	 
