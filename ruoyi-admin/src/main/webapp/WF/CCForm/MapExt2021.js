@@ -400,28 +400,26 @@ function FullIt(selectVal, refPK, elementId) {
     if (selectVal == null || selectVal == undefined)
         return;
     //执行确定后执行的JS
-    var mapExt = new Entity("BP.Sys.MapExt");
-    mapExt.SetPKVal(refPK);
-    var i = mapExt.RetrieveFromDBSources();
-
-    var backFunc = mapExt.Tag2;
-    if (backFunc != null && backFunc != "" && backFunc != undefined)
-        DBAccess.RunFunctionReturnStr(DealSQL(backFunc, selectVal));
-
+   
     var mypk = "";
     if (refPK.indexOf("FullData") != -1)
         mypk = refPK;
     else {
         mypk = refPK + "_FullData";
-        mapExt.SetPKVal(mypk);
-        i = mapExt.RetrieveFromDBSources();
     }
-
-
-    //获得对象.
+    var mapExt = new Entity("BP.Sys.MapExt");
+    mapExt.SetPKVal(mypk);
+    var i = mapExt.RetrieveFromDBSources();
     //没有填充其他控件
     if (i == 0)
         return;
+
+    var backFunc = mapExt.Tag2;
+    if (backFunc != null && backFunc != "" && backFunc != undefined)
+        DBAccess.RunFunctionReturnStr(DealSQL(backFunc, selectVal));
+
+    //获得对象.
+    
     //执行填充主表的控件.
     FullCtrl(selectVal, elementId, mapExt, oid);
 
@@ -531,12 +529,18 @@ function TableFullCtrl(dataObj, ctrlIdBefore, beforeID, endId, mapExt) {
         valID = $("#" + beforeID + "DDL_" + key)
         if (valID.length == 1) {
             valID.val(val);
+            layui.form.render("select");
+            var select = 'dd[lay-value=' + val + ']';
+            valID.siblings("div.layui-form-select").find('dl').find(select).click();//触发
             isHaveKey = true;
             continue;
         }
         valID = $("#" + beforeID + "DDL_" + key + endId);
         if (valID.length == 1) {
             valID.val(val);
+            layui.form.render("select");
+            var select = 'dd[lay-value=' + val + ']';
+            valID.siblings("div.layui-form-select").find('dl').find(select).click();//触发
             isHaveKey = true;
             continue;
         }
