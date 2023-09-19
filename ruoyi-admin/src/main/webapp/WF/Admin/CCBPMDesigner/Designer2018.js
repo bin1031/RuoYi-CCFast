@@ -78,7 +78,7 @@ $(function () {
     //节点类型--异表单子线程
     $('#Node_SubThread1').on('click', function () {
         var nodeID = document.getElementById("leipi_active_id");
-        SetNodeRunModel(nodeID.value, 4, 1);
+        SetNodeRunModel(nodeID.value, 5, 1);
     });
 
     //begin 审核组件状态的设置
@@ -120,6 +120,7 @@ $(function () {
     });
 
 });
+
 
 
 //设计表单
@@ -265,7 +266,11 @@ function SetNodeFWCSta(nodeID, fwcSta) {
         var frmNode = new Entity("BP.WF.Template.FrmNode");
         frmNode.SetPKVal(mypk);
         if (frmNode.RetrieveFromDBSources() == 1) {
-            frmNode.IsEnableFWC = fwcSta;
+
+            if (fwcSta==0)
+                frmNode.IsEnableFWC = 0;
+            else
+                frmNode.IsEnableFWC = 1;
             frmNode.Update();
         }
     }
@@ -591,6 +596,46 @@ $(function () {
                 }
                 $(".mymask").hide();
             },
+            "cmNewCond": function (t) {
+                $(".mymaskContainer").offset({ left: ($(document).innerWidth() - 120) / 2, top: ($(document).innerHeight() - 50) / 2 });
+                $(".mymask").show();
+
+                //获取坐标
+                var mLeft = $("#jqContextMenu").css("left").replace('px', '');
+                var mTop = $("#jqContextMenu").css("top").replace('px', '');
+
+
+                //创建一个节点
+                var hander = new HttpHandler("BP.WF.HttpHandler.WF_Admin_CCBPMDesigner2018");
+                hander.AddPara("X", mLeft);
+                hander.AddPara("Y", mTop);
+                hander.AddPara("FK_Flow", flowNo);
+
+                var data = hander.DoMethodReturnString("CreateCond");
+                if (data.indexOf('err@') == 0) {
+                    alert(data);
+                    return;
+                }
+
+                //添加节点样式与坐标
+                data = JSON.parse(data);
+                var strs = "";
+                strs += "{'id':'" + data.NodeID + "',";
+                strs += "'flow_id':'" + flowNo + "',";
+                strs += "'process_name':'" + data.Name + "',";
+                strs += "'process_to':0,";
+                strs += "'icon':'icon-ok',";
+                strs += "'style':'width:auto;color:#0e76a8;left:" + mLeft + "px;top:" + mTop + "px;'";
+                strs += "}";
+                strs = cceval("(" + strs + ")");
+
+                if (_canvas.addProcess(strs) == false) //添加
+                {
+                    alert("添加失败");
+                    return;
+                }
+                $(".mymask").hide();
+            },
             "cmSave": function (t) {
 
                 var processInfo = _canvas.getProcessInfo(); //连接信息
@@ -722,9 +767,7 @@ $(function () {
                 NodeFrmFree(activeId); 
             },
             "pmNodeAccepterRole": function (t) {
-
                 var activeId = _canvas.getActiveId(); //右键当前的ID
-
                 NodeAccepterRole(activeId);
             }
         },
@@ -743,7 +786,7 @@ $(function () {
             "clmNewName": function (t) {
                 //修改标签名称.
                 var activeId = _canvas.getActiveId(); //右键当前的ID
-                console.log('activeId', activeId);
+   				console.log('activeId', activeId);
                 var windowtext = $("#lab" + activeId).text();
 
                 windowtext = windowtext.replace(/(^\s*)|(\s*$)/g, ""); //去掉左右空格.
@@ -986,7 +1029,6 @@ function SaveFlow(_canvas) {
 
 //修改节点名称
 function SaveNodeName(activeId) {
-    debugger
     ReLoginByToken();
 
     var text = document.getElementById("TB_" + activeId).value; //新修改的值.
@@ -1004,6 +1046,10 @@ function SaveAndUpdateNodeName(activeId) {
     ReLoginByToken();
 
     var text = document.getElementById("TB_" + activeId).value; //新修改的值.
+    //$("#span_" + activeId).text(text);
+    //return;
+    //alert(text);
+
     var node = new Entity("BP.WF.Template.NodeExt", activeId);
     node.DoMethodReturnString("Do_SaveAndUpdateNodeName", text);
 
@@ -1032,7 +1078,7 @@ function GenerDrowFlowData() {
 
     //节点. 取出来显示
     var nodes = new Entities("BP.WF.Nodes");
-    nodes.Retrieve("FK_Flow", flowNo);
+    nodes.Retrieve("FK_Flow", flowNo, "Step");
 
     //方向. 取出来显示
     var dirs = new Entities("BP.WF.Template.Directions");
@@ -1165,8 +1211,6 @@ function GetLabNoteData() {
     for (var i = 0; i < labs.length; i++) {
 
         var lab = labs[i];
-
-        //console.log(lab.Name);
 
         lab.Name = DealSpecStr(lab.Name);
 
@@ -1389,9 +1433,9 @@ function FrmPower(nodeID) {
 
 //接受人规则.
 function NodeAccepterRole(nodeID) {
-
+    var fromNode = new Entity("BP.WF.Template.NodeSimple", nodeID);
     var url = basePath + "/WF/Admin/AttrNode/AccepterRole/Default.htm?FK_MapData=ND" + nodeID + "&FK_Flow=" + flowNo + "&FK_Node=" + nodeID;
-    OpenLayuiDialog(url, "接受人规则" + nodeID, window.innerWidth * 0.8);
+    OpenLayuiDialog(url, "接受人规则" +'&nbsp;'+ fromNode.Name +','+ nodeID, window.innerWidth * 0.8);
     return;
 }
 

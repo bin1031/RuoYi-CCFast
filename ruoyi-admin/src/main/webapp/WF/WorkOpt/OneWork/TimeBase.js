@@ -34,7 +34,7 @@ function InitPage() {
     var fwc = data["FrmWorkCheck"][0];
 
     //获得工作人员列表.
-    var gwls = data["WF_GenerWorkerList"];
+    var gwls = data["WF_GenerWorkerlist"];
 
     //该流程启动的子流程数据
     subFlows = data["WF_SubFlow"];
@@ -262,7 +262,7 @@ function InitPage() {
                 }
 
                 doc += "<p><span>审批人:</span><strong>";
-                doc += gwl.FK_EmpText;
+                doc += gwl.EmpName;
                 doc += "</strong></p>";
                 //判断是否隐藏
                
@@ -320,7 +320,7 @@ function InitPage() {
 
                 var left = "<div class='usernameInfo'>";
                 left += "<span class='uimg'><img src='../../../DataUser/UserIcon/" + gwl.FK_Emp + ".png'  onerror=\"src='../../../DataUser/UserIcon/Default.png'\" style='width:60px;' /></span><div class='ut'><span class='uname'>";
-                left += "" + gwl.FK_EmpText;      
+                left += "" + gwl.EmpName;      
                 left += "</span></div></div>";
                
 
@@ -348,7 +348,7 @@ function InitPage() {
 //子线程，子流程的时间轴轨迹
 function OpenSubThreadTime(workID, mypks) {
 
-    OpenBootStrapModal("./TimeSubThread.htm?MyPks=" + mypks + "&FK_Flow=" + GetQueryString("FK_Flow") + "&FK_Node=" + GetQueryString("FK_Node"), "SubThread", "子线程", 500, 600);
+    OpenBootStrapModal("./TimeSubThread.htm?MyPKs=" + mypks + "&FK_Flow=" + GetQueryString("FK_Flow") + "&FK_Node=" + GetQueryString("FK_Node"), "SubThread", "子线程", 500, 600);
 }
 
 /**
@@ -384,7 +384,7 @@ function OpenSubFlowTable(obj,workid,fk_node) {
 
 /* 打开子流程表单. */
 function OpenSubFlow(workid, flowNo, nodeID, pworkid) {
-    var url = "../../MyView.htm?WorkID=" + workid + "&FK_Flow=" + flowNo + "&FK_Node=" + nodeID+ "&PWorkID=" + pworkid;
+    var url = "../../MyView.htm?WorkID=" + workid + "&FK_Flow=" + flowNo + "&FK_Node=" + nodeID+ "&PWorkID=" + pworkid+"&IsReadonly=1";
     window.open(url);
     //window.location.url = url;
     return;

@@ -39,7 +39,7 @@ function InitPage() {
     var fwc = data["FrmWorkCheck"][0];
 
     //获得工作人员列表.
-    var gwls = data["WF_GenerWorkerList"];
+    var gwls = data["WF_GenerWorkerlist"];
 
     //前进的 track. 用于获取当前节点的上一个节点的track.
     var trackDotOfForward = null;
@@ -211,7 +211,7 @@ function InitPage() {
                 var newRow = "";
                 newRow = "<tr>";
                 newRow += "<td >" + idx + "</td>";
-                newRow += "<td >" + gwl.FK_NodeText + "</td>";
+                newRow += "<td >" + gwl.NodeName + "</td>";
                 //newRow += "<td >" + '' + "</td>";
 
                 if (gwl.IsRead == "1") {

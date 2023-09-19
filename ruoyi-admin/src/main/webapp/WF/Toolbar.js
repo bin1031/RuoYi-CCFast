@@ -1,4 +1,4 @@
-﻿
+﻿/***toolbar的图标颜色81C4FF，大小20 */
 var wf_node = null;
 var webUser = new WebUser();
 var toolbarPos = getConfigByKey("ToolbarPos", '0');  //签名图片的默认后缀
@@ -58,11 +58,15 @@ $(function () {
                 Oper = "onclick=\"" + toolBar.Oper + "\"";
             else
                 Oper = "data-info=\"" + toolBar.Oper + "\"";
+                //Oper = "onclick=\"" + toolBar.Oper + "\"";
+
             if (toolBar.No == "Send")
                 sendBtnOper = Oper;
         }
 
         if (toolBar.No == "Save") {
+            //_html += "<button  class='layui-btn layui-btn-sm layui-btn-primary' lay-submit lay-filter='Save' name='" + toolBar.No + "Btn' enable=true " + Oper + "><img src='" + basePath + "/WF/Img/Btn/" + toolBar.No + ".png' width='20px' height='20px'>&nbsp;" + toolBar.Name + "</button>";
+
             _html += "<button type='button' class='layui-btn layui-btn-sm layui-btn-primary' lay-submit lay-filter='Save' name='" + toolBar.No + "Btn' enable=true " + Oper + "><img src='" + basePath + "/WF/Img/Btn/" + toolBar.No + ".png' width='20px' height='20px'>&nbsp;" + toolBar.Name + "</button>";
             return true;
         }
@@ -86,8 +90,12 @@ $(function () {
         }
         else {
             if (toolBar.No == "Send")
-                _html += "<button type='button' class='layui-btn layui-btn-sm layui-btn-primary' name='" + toolBar.No + "Btn' enable=true " + Oper + " lay-submit lay-filter='Send'><img src='" + basePath + "/WF/Img/Btn/" + toolBar.No + ".png' width='20px' height='20px'>&nbsp;" + toolBar.Name + "</button>";
+                //_html += "<button   class='layui-btn layui-btn-sm layui-btn-primary' name='" + toolBar.No + "Btn' enable=true " + Oper + " lay-submit lay-filter='Send'><img src='" + basePath + "/WF/Img/Btn/" + toolBar.No + ".png' width='20px' height='20px'>&nbsp;" + toolBar.Name + "</button>";
+
+                _html += "<button  type='button' class='layui-btn layui-btn-sm layui-btn-primary' name='" + toolBar.No + "Btn' enable=true " + Oper + " lay-submit lay-filter='Send'><img src='" + basePath + "/WF/Img/Btn/" + toolBar.No + ".png' width='20px' height='20px'>&nbsp;" + toolBar.Name + "</button>";
             else {
+
+                //_html += "<button  class='layui-bar layui-btn-sm layui-btn layui-btn-primary' name='" + toolBar.No + "' enable=true " + Oper + " ><img src='" + basePath + "/WF/Img/Btn/" + toolBar.No + ".png' width='20px' height='20px'>&nbsp;" + toolBar.Name + "</button>";
 
                 _html += "<button type='button' class='layui-bar layui-btn-sm layui-btn layui-btn-primary' name='" + toolBar.No + "' enable=true " + Oper + " ><img src='" + basePath + "/WF/Img/Btn/" + toolBar.No + ".png' width='20px' height='20px'>&nbsp;" + toolBar.Name + "</button>";
 
@@ -126,52 +134,6 @@ $(function () {
     if (wf_node != null && wf_node.IsBackTrack == 0)
         InitToNodeDDL(data, wf_node);
 
-    //增加父流程的最后节点
-    if(data["WF_ParentNode"]!=undefined){//@ZKR
-        var parentNode = data["WF_ParentNode"][0];
-        _html = "<button type='button' class='layui-bar layui-btn layui-btn-sm layui-btn-primary' name='" + parentNode.FK_Node + "' enable=true ><img src='/WF/Img/Btn/ParentForm.png'>流程:"+parentNode.FK_Flow+"-"+ parentNode.FK_NodeText + "</button>";
-        //判断SendBtn是否隐藏
-        if($('[name=SendBtn]').is(":hidden")==true){
-            $('[name=SendBtn]').before(_html);
-        }else{
-            if($('[name=SaveBtn]').length!=0)
-                $('[name=SaveBtn]').after(_html);
-            else if($("#DDL_ToNode").length!=0)
-                $("#DDL_ToNode").after(_html);
-            else if($('[name=SendBtn]').length!=0)
-                $('[name=SendBtn]').after(_html);
-        }
-        $('[name='+parentNode.FK_Node+']').bind('click', function () {
-            //增加退回前的事件
-            if (typeof beforeReturn != 'undefined' && beforeReturn instanceof Function)
-                if (beforeReturn() == false)
-                    return false;
-
-            if (typeof Save != 'undefined' && Save instanceof Function)
-                Save(0);
-            //处理退回
-            var handler = new HttpHandler("BP.WF.HttpHandler.WF_WorkOpt");
-            handler.AddPara("ReturnToNode",parentNode.FK_Node+"@"+parentNode.FK_Emp);
-            handler.AddPara("WorkID",GetQueryString("WorkID"));
-            var returnInfo="";
-            if (wf_node.ReturnField != "" && $("#" + wf_node.ReturnField).length == 1) {
-                returnInfo =$("#" + wf_node.ReturnField).val();
-            }
-            if(returnInfo=="")
-                returnInfo="退回到父流程节点";
-            handler.AddPara("ReturnInfo",returnInfo);
-            handler.AddPara("IsBack",0);
-            var data =handler.DoMethodReturnString("DoReturnWork");
-            if(data.indexOf("err@")!=-1){
-                layer.alert(data);
-                return;
-            }
-            layer.alert(data);
-            closeWindow();
-        });
-
-    }
-
     //如果启用的按钮操作太多时，自适应高度
    
     if (toolbarPos == "0") {
@@ -188,7 +150,7 @@ $(function () {
             $("#ContentDiv").parent().css("padding-bottom", btnH + "px");
         }
     }
-    
+    $('[name=SaveBtn]').attr("saveType", 0);
 
     $('.layui-bar').on('click', function () {
         var oper = $(this).data("info");
@@ -209,7 +171,7 @@ $(function () {
                     return false;
 
             if (typeof Save != 'undefined' && Save instanceof Function)
-                Save(0);
+                Save(1);
             initModal("returnBack");
         });
     }
@@ -323,7 +285,7 @@ $(function () {
                 var gwf = new Entity("BP.WF.GenerWorkFlow", GetQueryString("WorkID"));
                 myPFlow = gwf.PFlowNo;
             }
-            var url = "MyView.htm?WorkID=" + myPWorkID + "&FK_Flow=" + myPFlow;
+            var url = "MyView.htm?WorkID=" + myPWorkID + "&FK_Flow=" + myPFlow+"&IsReadonly=1";
             window.open(url);
         });
     }
@@ -385,18 +347,155 @@ $(function () {
     if ($('[name=OpenFrm]').length > 0) {
         $('[name=OpenFrm]').bind('click', function () { initModal("OpenFrm"); });
     }
+    //切换组织
+    if ($('[name=ChangeOrg]').length > 0) {
+        $('[name=ChangeOrg]').bind('click', function () {
+            //获取所有的部门
+            var handler = new HttpHandler("BP.WF.HttpHandler.WF_Setting");
+            var depts = handler.DoMethodReturnString("ChangeDept_Init");
+            if (depts.indexOf('err@') == 0) {
+                layer.alert(depts);
+                return;
+            }
 
+            depts = JSON.parse(depts);
+            if (depts.length == 1) {
+                layer.alert("您只有一个部门[" + depts[0].Name + "],不需要切换部门");
+                return;
+            }
+            var _html = "";
+            depts.forEach(function (dept) {
+                if(webUser.FK_Dept === dept.No)
+                    _html += '<a href="javascript:void(0)" onclick="ChangeDept(\'' + dept.No + '\')"><span style="color:green">' + dept.Name + '(当前部门)</span></a></br>';
+                else
+                    _html += '<a href="javascript:void(0)" onclick="ChangeDept(\'' + dept.No + '\')">' + dept.Name + '</a></br>';
+            })
+            layer.open({
+                title: '切换部门'
+                , content: _html
+            });
+
+        });
+    }
+    //延期发送
+    if ($('[name=DelayedSend]').length > 0) {
+        $('[name=DelayedSend]').bind('click', function () {
+            DelayedSend();
+        });
+    }
     HelpAlter();
     if (typeof AfterToolbarLoad == "function")
         AfterToolbarLoad();
 });
+
+function DelayedSend(formType) {
+    //设置延期发送，需要验证表单填写内容是否全面
+    if (beforeSendCheck(formType) == false)
+        return false;
+    //需要先保存，当前表单的数据
+    isSaveOnly = true;
+    $('[name=SaveBtn]').attr("saveType", 1);
+    $('[name=SaveBtn]').trigger("click");
+    $('[name=SaveBtn]').attr("saveType", 0);
+    if (isSaveOnly == false)
+        return;
+    var toNodeID = 0;
+    var selectToNode;
+    var isSelectEmps = false;
+    if ($('#DDL_ToNode').length > 0) {
+        selectToNode = $('#TB_ToNode').data();
+        toNodeID = selectToNode.id;
+        if (["1", "2", "3", "4", "5"].includes(selectToNode.IsSelectEmps))
+            isSelectEmps = true;
+    }
+
+    if (isSelectEmps == true) {
+        debugger;
+        Send(false, formType,1);
+        return;
+    }
+    var _html = `<form class="layui-form" action="">
+                    <div class="layui-form-item">
+                         <div class="layui-input-inline">
+                          <input type="text" name="TB_Day" id="TB_Day"  class="layui-input" value="0">
+                        </div>
+                        <label class="layui-form-label">天</label>
+                        <div class="layui-input-inline">
+                            <input type="text" name="TB_Hour" id="TB_Hour"  class="layui-input"value="0">
+                        </div>
+                        <label class="layui-form-label">小时</label>
+                       <div class="layui-input-inline">
+                              <select name="DDL_Minute" id="DDL_Minute">
+                                <option value="0">0</option>
+                                <option value="15">15</option>
+                                <option value="30">30</option>
+                                <option value="45">45</option>
+                              </select>
+                        </div>
+                        <label class="layui-form-label">分</label>
+                    </div>
+                </form>
+                `;
+    layui.use(['form', 'layer'], function () {
+        var form = layui.form;
+        var layer = layui.layer;
+        layer.open({
+            title: '设置延期发送'
+            , content: _html,
+            area: ['auto', '350px'],
+            yes: function (index, layero) {
+               
+                var handler = new HttpHandler("BP.WF.HttpHandler.WF_MyFlow");
+                handler.AddUrlData();
+                var day = $("#TB_Day").val() || 0;
+                var hour = $("#TB_Hour").val() || 0;
+                var minute = $("#DDL_Minute").val() || 0;
+                if (day == 0 && hour == 0 && minute == 0) {
+                    layer.alert("请设置延期发送的时间");
+                    return;
+                }
+                    
+                handler.AddPara("TB_Day", day);
+                handler.AddPara("TB_Hour", hour);
+                handler.AddPara("DDL_Minute", minute);
+                handler.AddPara("ToNodeID", toNodeID);
+                var data = handler.DoMethodReturnString("DelayedSend");
+                if (data.indexOf("err@") != -1) {
+                    layer.alert(data);
+                    return;
+                }
+                layer.alert("延期发送设置成功");
+                layer.close(index); //如果设定了yes回调，需进行手工关闭
+                closeWindow();
+            }
+        });
+        form.render();
+    });
+}
+function SelectEmps(selectEmpType,toNodeID) {
+    if (selectEmpType == "1")
+        initModal("sendAccepter", toNodeID, 0);
+
+}
+function ChangeDept(deptNo) {
+    if (deptNo == WebUser.FK_Dept)
+        return;
+    var handler = new HttpHandler("BP.WF.HttpHandler.WF_Setting");
+    handler.AddPara("DeptNo", deptNo);
+    var data = handler.DoMethodReturnString("ChangeDept_Submit");
+
+    if (data.indexOf('err@') == 0) {
+        layer.alert(data);
+        return;
+    }
+    SetHref(GetHrefUrl());
+}
 //添加保存动态
 function SaveOnly() {
 
     $("button[name=Save]").html("<img src='./Img/Btn/Save.png' width='22px' height='22px'>&nbsp;正在保存...");
-
     try {
-        Save(0);
+        Save($('[name=SaveBtn]').attr("saveType"));
     } catch (e) {
         alert(e);
         return;
@@ -411,12 +510,11 @@ function setModalMax() {
 }
 
 //初始化退回、移交、加签窗口
-function initModal(modalType, toNode, url) {
+function initModal(modalType, toNode, url, isDelayedSend) {
 
     $("#returnWorkModal").on('hide.bs.modal', function () {
         setToobarEnable();
     });
-
     var isFrameCross = GetHrefUrl().indexOf(basePath) == -1 ? 1 : 0;
     var modalIframeSrc = '';
     var width = window.innerWidth / 2;
@@ -512,7 +610,7 @@ function initModal(modalType, toNode, url) {
                 if (toNode != null)
                     title = "先会签，后发送。";
                 else
-                    title = "会签";
+                    title = "加签";
                 modalIframeSrc = ccbpmPath + "/WF/WorkOpt/HuiQian.htm?FK_Node=" + paramData.FK_Node + "&FID=" + paramData.FID + "&WorkID=" + paramData.WorkID + "&FK_Flow=" + paramData.FK_Flow + "&ToNode=" + toNode + "&Info=&s=" + Math.random() + "&isFrameCross=" + isFrameCross;
                 isShowColseBtn = 0;
                 break;
@@ -563,7 +661,7 @@ function initModal(modalType, toNode, url) {
             case "Accepter":
             case "accepter":
                 title = "选择下一个节点及下一个节点接受人";
-                modalIframeSrc = ccbpmPath + "/WF/WorkOpt/Accepter.htm?FK_Node=" + paramData.FK_Node + "&FID=" + paramData.FID + "&WorkID=" + paramData.WorkID + "&FK_Flow=" + paramData.FK_Flow + "&s=" + Math.random() + "&isFrameCross=" + isFrameCross;
+                modalIframeSrc = ccbpmPath + "/WF/WorkOpt/Accepter.htm?FK_Node=" + paramData.FK_Node + "&FID=" + paramData.FID + "&WorkID=" + paramData.WorkID + "&FK_Flow=" + paramData.FK_Flow + "&s=" + Math.random() + "&isFrameCross=" + isFrameCross + "&IsDelayedSend=" + isDelayedSend;
                 isShowColseBtn = 0;
                 break;
 
@@ -574,14 +672,8 @@ function initModal(modalType, toNode, url) {
                 title = "选择接受人(到达节点:" + nodeOne.Name + ")";
                 width = window.innerWidth * 4 / 5;
                 height = 80;
-                modalIframeSrc = ccbpmPath + "/WF/WorkOpt/Accepter.htm?FK_Node=" + paramData.FK_Node + "&FID=" + paramData.FID + "&WorkID=" + paramData.WorkID + "&FK_Flow=" + paramData.FK_Flow + "&PWorkID=" + GetQueryString("PWorkID") + "&ToNode=" + toNode + "&s=" + Math.random() + "&isFrameCross=" + isFrameCross;
+                modalIframeSrc = ccbpmPath + "/WF/WorkOpt/Accepter.htm?FK_Node=" + paramData.FK_Node + "&FID=" + paramData.FID + "&WorkID=" + paramData.WorkID + "&FK_Flow=" + paramData.FK_Flow + "&PWorkID=" + GetQueryString("PWorkID") + "&ToNode=" + toNode + "&s=" + Math.random() + "&isFrameCross=" + isFrameCross + "&IsDelayedSend=" + isDelayedSend;
                 isShowColseBtn = 0;
-                break;
-            case "AccepterOfOfficer":
-                title = "选择联络员";
-                width = window.innerWidth * 3 / 5;
-                height = 80;
-                modalIframeSrc = ccbpmPath + "/WF/WorkOpt/AccepterOfOfficer.htm?FK_Node=" + paramData.FK_Node + "&FID=" + paramData.FID + "&WorkID=" + paramData.WorkID + "&FK_Flow=" + paramData.FK_Flow + "&PWorkID=" + GetQueryString("PWorkID") + "&ToNode=" + toNode + "&s=" + Math.random() + "&isFrameCross=" + isFrameCross;
                 break;
             case "SelectNodeUrl":
                 title = "请选择到达的节点";
@@ -632,13 +724,19 @@ function initModal(modalType, toNode, url) {
                 title = "选择接受人";
                 width = window.innerWidth * 4 / 5;
                 height = 80;
-                modalIframeSrc = ccbpmPath + "/WF/WorkOpt/AccepterOfOrg.htm?FK_Node=" + paramData.FK_Node + "&FID=" + paramData.FID + "&WorkID=" + paramData.WorkID + "&FK_Flow=" + paramData.FK_Flow + "&PWorkID=" + GetQueryString("PWorkID") + "&ToNode=" + toNode + "&s=" + Math.random() + "&isFrameCross=" + isFrameCross;
+                modalIframeSrc = ccbpmPath + "/WF/WorkOpt/AccepterOfOrg.htm?FK_Node=" + paramData.FK_Node + "&FID=" + paramData.FID + "&WorkID=" + paramData.WorkID + "&FK_Flow=" + paramData.FK_Flow + "&PWorkID=" + GetQueryString("PWorkID") + "&ToNode=" + toNode + "&s=" + Math.random() + "&isFrameCross=" + isFrameCross + "&IsDelayedSend=" + isDelayedSend;
                 break;
             case "AccepterOfDept":
                 title = "选择接受人";
                 width = window.innerWidth * 4 / 5;
                 height = 80;
-                modalIframeSrc = ccbpmPath + "/WF/WorkOpt/AccepterOfDept.htm?FK_Node=" + paramData.FK_Node + "&FID=" + paramData.FID + "&WorkID=" + paramData.WorkID + "&FK_Flow=" + paramData.FK_Flow + "&PWorkID=" + GetQueryString("PWorkID") + "&ToNode=" + toNode + "&s=" + Math.random() + "&isFrameCross=" + isFrameCross;
+                modalIframeSrc = ccbpmPath + "/WF/WorkOpt/AccepterOfDept.htm?FK_Node=" + paramData.FK_Node + "&FID=" + paramData.FID + "&WorkID=" + paramData.WorkID + "&FK_Flow=" + paramData.FK_Flow + "&PWorkID=" + GetQueryString("PWorkID") + "&ToNode=" + toNode + "&s=" + Math.random() + "&isFrameCross=" + isFrameCross + "&IsDelayedSend=" + isDelayedSend;
+                break;
+            case "AccepterOfOfficer":
+                title = "选择联络员";
+                width = window.innerWidth * 3 / 5;
+                height = 80;
+                modalIframeSrc = ccbpmPath + "/WF/WorkOpt/AccepterOfOfficer.htm?FK_Node=" + paramData.FK_Node + "&FID=" + paramData.FID + "&WorkID=" + paramData.WorkID + "&FK_Flow=" + paramData.FK_Flow + "&PWorkID=" + GetQueryString("PWorkID") + "&ToNode=" + toNode + "&s=" + Math.random() + "&isFrameCross=" + isFrameCross + "&IsDelayedSend=" + isDelayedSend;
                 break;
             case "DBTemplate":
                 title = "历史发起记录&模版";
@@ -710,10 +808,11 @@ function initModal(modalType, toNode, url) {
                 break;
         }
     }
+    height = 100;
     if (isShowColseBtn == 0)
-        OpenLayuiDialog(modalIframeSrc, title, width, height, "auto", false, false, false, null, null, null, 0);
+        OpenLayuiDialog(modalIframeSrc, title, width, height, "r", false, false, false, null, null, null, 0);
     else
-        OpenLayuiDialog(modalIframeSrc, title, width, height, "auto");
+        OpenLayuiDialog(modalIframeSrc, title, width, height, "r");
     return false;
 }
 
@@ -780,10 +879,10 @@ function InitToNodeDDL(JSonData, wf_node) {
         if (dataType != null && dataType != undefined && dataType == "isAskFor")
             return;
     }
-    var _html = '<button class="layui-btn layui-btn-primary layui-btn-sm" id="Btn_ToNode">';
+    var _html = '<button  type="button" class="layui-bar layui-btn layui-btn-sm layui-btn-primary " id="Btn_ToNode">';
     _html += '<span id="DDL_ToNode"></span>';
     _html += '<input type="hidden" id="TB_ToNode"/>';
-    _html += '<i class="layui-icon layui-icon-down layui-font-12"></i>';
+   _html += '<i class="layui-icon layui-icon-down layui-font-12"></i>';
     _html += '</button>';
     $('[name=SendBtn]').after(_html);
     var data = [];
@@ -837,14 +936,7 @@ function InitToNodeDDL(JSonData, wf_node) {
 
 }
 
-/**
- * 流程发送的方法,这个是通用的方法
- * @param {isHuiQian} isHuiQian 是否是会签模式
- * @param {formType} formType 表单方案模式
- */
-var IsRecordUserLog = getConfigByKey("IsRecordUserLog", false);
-var isSaveOnly = true;
-function Send(isHuiQian, formType) {
+function beforeSendCheck(formType) {
     if (wf_node != null && wf_node.ScripRole == 2) {
         var gwf = new Entity("BP.WF.GenerWorkFlow", GetQueryString("WorkID"));
         var ScripNodeID = gwf.GetPara("ScripNodeID");
@@ -863,7 +955,7 @@ function Send(isHuiQian, formType) {
     //如果启用了流程流转自定义，必须设置选择的游离态节点
     if ($('[name=TransferCustom]').length > 0) {
         var ens = new Entities("BP.WF.TransferCustoms");
-        ens.Retrieve("WorkID", pageData.WorkID, "IsEnable", 1);
+        ens.Retrieve("WorkID", paramData.WorkID, "IsEnable", 1);
         if (ens.length == 0) {
             alert("该节点启用了流程流转自定义，但是没有设置流程流转的方向，请点击流转自定义按钮进行设置");
             return false;
@@ -909,13 +1001,24 @@ function Send(isHuiQian, formType) {
             return false;
 
     if (IsRecordUserLog == true) {
-        if (pageData.FK_Node == parseInt(pageData.FK_Flow) + "01")
+        if (paramData.FK_Node == parseInt(paramData.FK_Flow) + "01")
             UserLogInsert("StartFlow", "发起流程");
         else
             UserLogInsert("TodoList", "处理待办");
     }
-
-
+    return true;
+}
+/**
+ * 流程发送的方法,这个是通用的方法
+ * @param {isHuiQian} isHuiQian 是否是会签模式
+ * @param {formType} formType 表单方案模式
+ */
+var IsRecordUserLog = getConfigByKey("IsRecordUserLog", false);
+var isSaveOnly = true;
+function Send(isHuiQian, formType, isDelayedSend) {
+    isDelayedSend = isDelayedSend || 0;
+    if (beforeSendCheck(formType) == false)
+        return false;
 
     /**发送前处理的信息 End**/
     var isShowToNode = true;
@@ -930,12 +1033,14 @@ function Send(isHuiQian, formType) {
         }
         if (isShowToNode == true) {
             isSaveOnly = true;
+            $('[name=SaveBtn]').attr("saveType", 1);
             $('[name=SaveBtn]').trigger("click");
+            $('[name=SaveBtn]').attr("saveType",0);
             if (isSaveOnly == false)
                 return;
             var url = ccbpmPath + "/WF/WorkOpt/ToNodes.htm?FK_Node=" + paramData.FK_Node + "&FID=" + paramData.FID + "&WorkID=" + paramData.WorkID + "&FK_Flow=" + paramData.FK_Flow + "&PWorkID=" + GetQueryString("PWorkID") + "&IsSend=0" + "&s=" + Math.random();
 
-            initModal("SelectNodeUrl", null, url);
+            initModal("SelectNodeUrl", null, url, isDelayedSend);
             return false;
         }
 
@@ -966,19 +1071,23 @@ function Send(isHuiQian, formType) {
             isReturnNode = 1;
         if (selectToNode.IsSelectEmps == "1" && isLastHuiQian == true) { //跳到选择接收人窗口
             isSaveOnly = true;
+            $('[name=SaveBtn]').attr("saveType", 1);
             $('[name=SaveBtn]').trigger("click");
+            $('[name=SaveBtn]').attr("saveType", 0);
             if (isSaveOnly == false)
                 return;
             if (isHuiQian == true) {
                 initModal("HuiQian", toNodeID);
             } else {
-                initModal("sendAccepter", toNodeID);
+                initModal("sendAccepter", toNodeID, null, isDelayedSend);
             }
             return false;
         }
         if (selectToNode.IsSelectEmps == "2") {
             isSaveOnly = true;
+            $('[name=SaveBtn]').attr("saveType", 1);
             $('[name=SaveBtn]').trigger("click");
+            $('[name=SaveBtn]').attr("saveType", 0);
             if (isSaveOnly == false)
                 return;
             if (isHuiQian == true) {
@@ -987,54 +1096,62 @@ function Send(isHuiQian, formType) {
                 var url = selectToNode.DeliveryParas;
                 if (url != null && url != undefined && url != "") {
                     url = url + "?FK_Node=" + paramData.FK_Node + "&FID=" + paramData.FID + "&WorkID=" + paramData.WorkID + "&FK_Flow=" + paramData.FK_Flow + "&ToNode=" + toNodeID + "&s=" + Math.random();
-                    initModal("BySelfUrl", toNodeID, url);
+                    initModal("BySelfUrl", toNodeID, url, isDelayedSend);
                     return false;
                 }
             }
         }
         if (selectToNode.IsSelectEmps == "3") {
             isSaveOnly = true;
+            $('[name=SaveBtn]').attr("saveType", 1);
             $('[name=SaveBtn]').trigger("click");
+            $('[name=SaveBtn]').attr("saveType", 0);
             if (isSaveOnly == false)
                 return;
             //Save(1); //执行保存.
             if (isHuiQian == true) {
                 initModal("HuiQian", toNodeID);
             } else {
-                initModal("sendAccepterOfOrg", toNodeID);
+                initModal("sendAccepterOfOrg", toNodeID, null, isDelayedSend);
             }
             return false;
         }
 
         if (selectToNode.IsSelectEmps == "4") {
             isSaveOnly = true;
+            $('[name=SaveBtn]').attr("saveType", 1);
             $('[name=SaveBtn]').trigger("click");
+            $('[name=SaveBtn]').attr("saveType", 0);
             if (isSaveOnly == false)
                 return;
 
             if (isHuiQian == true) {
                 initModal("HuiQian", toNodeID);
             } else {
-                initModal("AccepterOfDept", toNodeID);
+                initModal("AccepterOfDept", toNodeID, null, isDelayedSend);
             }
             return false;
         }
         if (selectToNode.IsSelectEmps == "5") {
             isSaveOnly = true;
+            $('[name=SaveBtn]').attr("saveType", 1);
             $('[name=SaveBtn]').trigger("click");
+            $('[name=SaveBtn]').attr("saveType", 0);
             if (isSaveOnly == false)
                 return;
 
             if (isHuiQian == true) {
                 initModal("HuiQian", toNodeID);
             } else {
-                initModal("AccepterOfOfficer", toNodeID);
+                initModal("AccepterOfOfficer", toNodeID, null, isDelayedSend);
             }
             return false;
         }
         if (isHuiQian == true) {
             isSaveOnly = true;
+            $('[name=SaveBtn]').attr("saveType", 1);
             $('[name=SaveBtn]').trigger("click");
+            $('[name=SaveBtn]').attr("saveType", 0);
             if (isSaveOnly == false)
                 return;
             initModal("HuiQian", toNodeID);
@@ -1046,17 +1163,32 @@ function Send(isHuiQian, formType) {
     execSend(toNodeID, formType, isReturnNode);
 }
 
+//const asyncLoad = () => new Promise((resolve, _) => {
+//    const index = layer.open( {
+//        content: '正在发送...',
+//        shade: [0.2, '#000'],
+//        title: '',
+//        btn: [],
+//        closeBtn: 0,
+//        icon:16,
+//    })
+//    setTimeout(() => {
+//        resolve(index);
+//    },16)
+
+//})
 
 function execSend(toNodeID, formType, isReturnNode) {
     //正在发送弹出层
-    var index = layer.msg('正在发送，请稍后..', {
-        icon: 16
-        , shade: 0.01
-    });
+    //var index = layer.msg('正在发送，请稍后..', {
+    //    icon: 16
+    //    , shade: 0.01,
+    //});
+    //var index = layer.load();//此处用layui加载动画
     //先设置按钮等不可用.
     setToobarDisiable();
-
-    layui.form.on('submit(Send)', function (data) {
+    
+    layui.form.on('submit(Send)', async function (data) {
         //提交信息的校验
         var handler = new HttpHandler("BP.WF.HttpHandler.WF_MyFlow");
         handler.AddUrlData();
@@ -1069,106 +1201,111 @@ function execSend(toNodeID, formType, isReturnNode) {
 
         handler.AddPara("ToNode", toNodeID);
         handler.AddPara("IsReturnNode", isReturnNode);
-        var data = handler.DoMethodReturnString("Send"); //执行保存方法.
-        layer.close(index);//关闭正在发送
-        if (data.indexOf('err@') == 0) { //发送时发生错误
-
-            var reg = new RegExp('err@', "g")
-            var data = data.replace(reg, '');
-            layer.alert(data);
-            setToobarEnable();
-            return false;
-        }
-
-        if (data.indexOf('TurnUrl@') == 0) {  //发送成功时转到指定的URL 
-            var url = data;
-            url = url.replace('TurnUrl@', '');
-            SetHref(url);
-            return false;
-        }
-        if (data.indexOf('SelectNodeUrl@') == 0) {
-            var url = data;
-            url = url.replace('SelectNodeUrl@', '');
-            initModal("SelectNodeUrl", null, url);
-            return false;
-        }
-
-        if (data.indexOf('BySelfUrl@') == 0) {  //发送成功时转到自定义的URL 
-            var url = data;
-            url = url.replace('BySelfUrl@', '');
-            initModal("BySelfUrl", null, url);
-            return false;
-        }
-
-
-        if (data.indexOf('url@') == 0) {  //发送成功时转到指定的URL 
-
-            if (data.indexOf("AccepterOfOrg") != -1) {
-                var params = data.split("&");
-
-                for (var i = 0; i < params.length; i++) {
-                    if (params[i].indexOf("ToNode") == -1)
-                        continue;
-
-                    toNodeID = params[i].split("=")[1];
-                    break;
-                }
-                initModal("sendAccepterOfOrg", toNodeID);
+        const idx = await asyncLoad("正在发送，请稍后..");
+        try {
+            var data = handler.DoMethodReturnString("Send"); //执行保存方法.
+            layer.close(idx);//关闭正在发送
+            if (data.indexOf('err@') == 0) { //发送时发生错误
+                var reg = new RegExp('err@', "g")
+                var data = data.replace(reg, '');
+                layer.alert(data);
+                setToobarEnable();
                 return false;
             }
 
-            if (data.indexOf("AccepterOfDept") != -1) {
-                var params = data.split("&");
-
-                for (var i = 0; i < params.length; i++) {
-                    if (params[i].indexOf("ToNode") == -1)
-                        continue;
-
-                    toNodeID = params[i].split("=")[1];
-                    break;
-                }
-                initModal("AccepterOfDept", toNodeID);
+            if (data.indexOf('TurnUrl@') == 0) {  //发送成功时转到指定的URL 
+                var url = data;
+                url = url.replace('TurnUrl@', '');
+                SetHref(url);
                 return false;
             }
-            if (data.indexOf("AccepterOfOfficer") != -1) {
-                var params = data.split("&");
-
-                for (var i = 0; i < params.length; i++) {
-                    if (params[i].indexOf("ToNode") == -1)
-                        continue;
-
-                    toNodeID = params[i].split("=")[1];
-                    break;
-                }
-                initModal("AccepterOfOfficer", toNodeID);
+            if (data.indexOf('SelectNodeUrl@') == 0) {
+                var url = data;
+                url = url.replace('SelectNodeUrl@', '');
+                initModal("SelectNodeUrl", null, url);
                 return false;
             }
 
-            if (data.indexOf('Accepter') != 0 && data.indexOf('AccepterGener') == -1) {
-
-                //求出来 url里面的FK_Node=xxxx 
-                var params = data.split("&");
-
-                for (var i = 0; i < params.length; i++) {
-                    if (params[i].indexOf("ToNode") == -1)
-                        continue;
-
-                    toNodeID = params[i].split("=")[1];
-                    break;
-                }
-                initModal("sendAccepter", toNodeID);
+            if (data.indexOf('BySelfUrl@') == 0) {  //发送成功时转到自定义的URL 
+                var url = data;
+                url = url.replace('BySelfUrl@', '');
+                initModal("BySelfUrl", null, url);
                 return false;
             }
 
 
-            var url = data;
-            url = url.replace('url@', '');
+            if (data.indexOf('url@') == 0) {  //发送成功时转到指定的URL 
 
-            SetHref(url);
+                if (data.indexOf("AccepterOfOrg") != -1) {
+                    var params = data.split("&");
+
+                    for (var i = 0; i < params.length; i++) {
+                        if (params[i].indexOf("ToNode") == -1)
+                            continue;
+
+                        toNodeID = params[i].split("=")[1];
+                        break;
+                    }
+                    initModal("sendAccepterOfOrg", toNodeID);
+                    return false;
+                }
+
+                if (data.indexOf("AccepterOfDept") != -1) {
+                    var params = data.split("&");
+
+                    for (var i = 0; i < params.length; i++) {
+                        if (params[i].indexOf("ToNode") == -1)
+                            continue;
+
+                        toNodeID = params[i].split("=")[1];
+                        break;
+                    }
+                    initModal("AccepterOfDept", toNodeID);
+                    return false;
+                }
+                if (data.indexOf("AccepterOfOfficer") != -1) {
+                    var params = data.split("&");
+
+                    for (var i = 0; i < params.length; i++) {
+                        if (params[i].indexOf("ToNode") == -1)
+                            continue;
+
+                        toNodeID = params[i].split("=")[1];
+                        break;
+                    }
+                    initModal("AccepterOfOfficer", toNodeID);
+                    return false;
+                }
+
+                if (data.indexOf('Accepter') != 0 && data.indexOf('AccepterGener') == -1) {
+
+                    //求出来 url里面的FK_Node=xxxx 
+                    var params = data.split("&");
+
+                    for (var i = 0; i < params.length; i++) {
+                        if (params[i].indexOf("ToNode") == -1)
+                            continue;
+
+                        toNodeID = params[i].split("=")[1];
+                        break;
+                    }
+                    initModal("sendAccepter", toNodeID);
+                    return false;
+                }
+
+
+                var url = data;
+                url = url.replace('url@', '');
+
+                SetHref(url);
+                return false;
+            }
+            OptSuc(data);
+
             return false;
+        } catch {
+            layer.close(idx);
         }
-        OptSuc(data);
-        return false;
     });
 
 
@@ -1176,6 +1313,7 @@ function execSend(toNodeID, formType, isReturnNode) {
 
 //调用后，就关闭刷新按钮.
 function returnWorkWindowClose(data) {
+
     if (data == "" || data == "取消") {
         layer.close(layer.index);
         setToobarEnable();
@@ -1331,9 +1469,9 @@ function NodeFormSend() {
         return true;
     }
     //检查，保存从表
-    if ($("[name=Dtl]").length > 0) {
+    if ($("iframe[name=Dtl]").length > 0) {
         var formCheckResult = true;
-        $("[name=Dtl]").each(function (i, obj) {
+        $("iframe[name=Dtl]").each(function (i, obj) {
             var contentWidow = obj.contentWindow;
             if (contentWidow != null) {
                 if (contentWidow.SaveAll != undefined && typeof (contentWidow.SaveAll) == "function") {
@@ -1436,17 +1574,20 @@ function SaveEnd(formType) {
 
 //关注 按钮.
 function FocusBtn(btn, workid) {
+    btn = $('[name=Focus]');
+    if (btn.length == 1) {
+        if (btn[0].innerText.trim() == "关注") {
+            btn[0].innerHTML = "<img src='Img/Btn/Focus.png' width='22px' height='22px'>&nbsp;取消关注";
+        }
+        else {
+            btn[0].innerHTML = "<img src='Img/Btn/Focus.png' width='22px' height='22px'>&nbsp;关注";
+        }
 
-    if (btn.innerText.trim() == "关注") {
-        btn.innerHTML = "<img src='Img/Btn/Focus.png' width='22px' height='22px'>&nbsp;取消关注";
+        var handler = new HttpHandler("BP.WF.HttpHandler.WF_MyFlow");
+        handler.AddPara("WorkID", workid);
+        handler.DoMethodReturnString("Focus"); //执行保存方法.
     }
-    else {
-        btn.innerHTML = "<img src='Img/Btn/Focus.png' width='22px' height='22px'>&nbsp;关注";
-    }
-
-    var handler = new HttpHandler("BP.WF.HttpHandler.WF_MyFlow");
-    handler.AddPara("WorkID", workid);
-    handler.DoMethodReturnString("Focus"); //执行保存方法.
+   
 }
 
 //确认 按钮.
@@ -1657,13 +1798,14 @@ function Press() {
  * 
  * 撤销
  */
-function UnSend() {
-
+function UnSend(type) {
+    type = type || 0;
     if (window.confirm('您确定要撤销本次发送吗？') == false)
         return;
-
+    
     var handler = new HttpHandler("BP.WF.HttpHandler.WF_MyView");
     handler.AddUrlData();
+    handler.AddPara("IsUnDelayedSend", type);
     var data = handler.DoMethodReturnString("MyView_UnSend");
     if (data.indexOf('err@') == 0) {
         data = data.replace('err@', '');

@@ -140,7 +140,7 @@ function GenerWorkNode() {
 function BindFrm() {
     var node = flowData.WF_Node[0];
     var flow = flowData.WF_Flow[0];
-    var flowDevModel = flow.FlowDevModel;
+    var flowDevModel = GetPara(flow.AtPara, "FlowDevModel") || flow.FlowDevModel;
     flowDevModel = flowDevModel == null || flowDevModel == undefined || flowDevModel == "" ? 0 : parseInt(flowDevModel);
     var isFool = true;
     var isChartFrm = false;
@@ -184,7 +184,7 @@ function BindFrm() {
                         }
                         if (mapData.FrmType == 10) {//章节表单
                             var url = GetHrefUrl();
-                            url = url.replace("MyFlowGener.htm", "CCForm/Frm.htm") + "&FK_MapData=" + mapData.No +"&Readonly=1";
+                            url = url.replace("MyViewGener.htm", "CCForm/Frm.htm") + "&FK_MapData=" + mapData.No +"&Readonly=1";
                             $("#CCForm").append("<iframe src='" + url + "' frameborder='0' style='width:100%;height:100%' scroll=no></iframe>");
                             $("#CCForm").css("height", " calc(100vh - 70px)")
                             isChartFrm = true;
@@ -220,6 +220,7 @@ function BindFrm() {
             if (frmNode != null && frmNode != undefined) {
                 frmNode = frmNode[0];
                 if (frmNode.FrmType == 0) { //傻瓜表单
+                    $('head').append('<link href="../DataUser/Style/FoolFrmStyle/Default.css" rel="stylesheet" type="text/css" />');
                     Skip.addJs("./CCForm/FrmFool.js?ver=" + Math.random());
                     GenerFoolFrm(flowData);
                 }
@@ -231,7 +232,7 @@ function BindFrm() {
                 }
                 if (frmNode.FrmType == 10) {//章节表单
                     var url = GetHrefUrl();
-                    url = url.replace("MyFlowGener.htm", "CCForm/Frm.htm") + "&FK_MapData=" + mapData.No + "&Readonly=1";;
+                    url = url.replace("MyViewGener.htm", "CCForm/Frm.htm") + "&FK_MapData=" + mapData.No + "&Readonly=1";;
                     $("#CCForm").append("<iframe src='" + url + "' frameborder='0' style='width:100%;height:100%' scroll=no></iframe>");
                     $("#CCForm").css("height", " calc(100vh - 70px)")
                     isChartFrm = true;

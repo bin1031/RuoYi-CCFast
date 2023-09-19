@@ -63,6 +63,14 @@ function GenerWorkNode() {
     }
 
     if (data.indexOf("url@") == 0) {
+        handler = new HttpHandler("BP.WF.HttpHandler.WF_MyFlow");
+        handler.AddUrlData(urlParam);
+        var result = handler.DoMethodReturnString("GetFlowAlertMsg");
+        if (result.indexOf('err@') != 0) {
+            flowData = JSON.parse(result);
+            //增加提示信息
+            ShowWorkReturnTip();
+        }
         isChartFrm = true;
          flow = new Entity("BP.WF.Data.FlowSimple", pageData.FK_Flow);
         document.title = flow.Name;
@@ -130,11 +138,7 @@ function GenerWorkNode() {
     ShowWorkReturnTip();
     //解析表单
     BindFrm();
-    //加载JS文件 改变JS文件的加载方式 解决JS在资源中不显示的问题.
-    var enName = flowData.Sys_MapData[0].No;
-    if (flowData.Sys_MapData[0].IsEnableJs == 1)
-        loadScript("../DataUser/JSLibData/" + enName + "_Self.js?t=" + Math.random());
-
+   
     layer.close(index);
 }
 
@@ -144,7 +148,7 @@ function GenerWorkNode() {
 function BindFrm() {
     var node = flowData.WF_Node[0];
     var flow = flowData.WF_Flow[0];
-    var flowDevModel = GetPara(flow.AtPara, "FlowDevModel");
+    var flowDevModel = GetPara(flow.AtPara, "FlowDevModel") || flow.FlowDevModel;
     flowDevModel = flowDevModel == null || flowDevModel == undefined || flowDevModel == "" ? 0 : parseInt(flowDevModel);
     var frmNode = flowData["WF_FrmNode"];
     var flow = flowData["WF_Flow"];
@@ -233,6 +237,7 @@ function BindFrm() {
             if (frmNode != null && frmNode != undefined) {
                 // frmNode = frmNode[0];
                 if (frmNode.FrmType == 0) { //傻瓜表单
+                    $('head').append('<link href="../DataUser/Style/FoolFrmStyle/Default.css" rel="stylesheet" type="text/css" />');
                     Skip.addJs("./CCForm/FrmFool.js?ver=" + Math.random());
                     GenerFoolFrm(flowData);
                 }
@@ -353,8 +358,12 @@ function BindFrm() {
 
     //星级评分事件
     setScore(isReadonly);
+
+    //加载JS文件 改变JS文件的加载方式 解决JS在资源中不显示的问题.
+    var enName = flowData.Sys_MapData[0].No;
     if (flowData.Sys_MapData[0].IsEnableJs == 1)
         Skip.addJs("../DataUser/JSLibData/" + enName + "_Self.js?t=" + Math.random());
+
 
     //4.解析表单的扩展功能
     AfterBindEn_DealMapExt(flowData);
@@ -440,7 +449,7 @@ function Save(saveType) {
         if (flow.Draft != 0) {
             var handler = new HttpHandler("BP.WF.HttpHandler.WF_MyFlow");
             handler.AddUrlData();
-            var data = handler.DoMethodReturnString("Save");
+            var data = handler.DoMethodReturnString("SaveFlow_ToDraftRole");
             if (data.indexOf("err@") != -1) {
                 layer.alert(data);
                 isSaveOnly = false;
@@ -456,7 +465,7 @@ function Save(saveType) {
     }
 
     //保存从表数据
-    $("[name=Dtl]").each(function (i, obj) {
+    $("iframe[name=Dtl]").each(function (i, obj) {
         var contentWidow = obj.contentWindow;
         if (contentWidow != null && contentWidow.SaveAll != undefined && typeof (contentWidow.SaveAll) == "function") {
             contentWidow.SaveAll();
@@ -495,7 +504,8 @@ function Save(saveType) {
             layer.alert(data);
             isSaveOnly = false;
         }
-
+        if (saveType == 0)
+            layer.msg('保存成功',{ icon: 1 });
         return true;
     });
 

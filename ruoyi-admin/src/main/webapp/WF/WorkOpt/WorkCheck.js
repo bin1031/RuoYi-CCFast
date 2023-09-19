@@ -7,6 +7,7 @@ var isCanSend = true; //是否可以发送？
 var isChange = false;
 var frmWorkCheck;
 
+
 var checkParam = {
     FK_Flow: GetQueryString("FK_Flow"),
     FK_Node: GetQueryString("FK_Node"),
@@ -27,11 +28,11 @@ function IsReadOnly() {
     var val = GetQueryString("IsReadOnly") != null && GetQueryString("IsReadOnly") != undefined && GetQueryString("IsReadOnly") == "1" ? true : false;
     return val;
 }
- 
+
 
 //审核组件页面初始化
 function NodeWorkCheck_Init() {
-    if ($("#WorkCheck_Doc").length == 1) {
+    if ($("#WorkCheck").length == 0) {
         $("#Group_FWC").hide();
         return;
     }
@@ -48,27 +49,30 @@ function NodeWorkCheck_Init() {
 
     //当前节点审核组件信息
     frmWorkCheck = checkData.WF_FrmWorkCheck[0];
-    
+
     var tracks = checkData.Tracks;
-    var aths = checkData.Aths;
     var SignType = checkData.SignType; //签名的人员 No,SignType 列, SignType=0 不签名, 1=图片签名, 2=电子签名。
 
     var _Html = '';
 
-    if (tracks.length == 0)
+    if (tracks.length == 0) {
+        $("#Group_FWC").hide();
         $("#WorkCheck_Group").hide();
+    }
+
     //轨迹数据
     if (tracks.length != 0) {
         _Html += '<table style="width:100%">';
         $.each(tracks, function (idx, item) {
             if (frmWorkCheck.SigantureEnabel == 3 || frmWorkCheck.SigantureEnabel == 4 || frmWorkCheck.SigantureEnabel == 5)
-                _Html += WorkCheck_Stamp_Parse(item, aths, frmWorkCheck, 1, true, FWCVer,idx);
+                _Html += WorkCheck_Stamp_Parse(item, frmWorkCheck, 1, true, FWCVer, idx);
             else
-                _Html += WorkCheck_Parse(item, aths, frmWorkCheck, SignType, 1, true, FWCVer);
+                _Html += WorkCheck_Parse(item, frmWorkCheck, SignType, 1, true, FWCVer);
 
         });
         _Html += "</table>";
     }
+
 
 
     $("#WorkCheck").html(_Html);
@@ -78,11 +82,11 @@ function NodeWorkCheck_Init() {
         }
     }
     if ($("#uploaddiv").length > 0) {
-        var explorer = window.navigator.userAgent;
+        /*var explorer = window.navigator.userAgent;
         if (((explorer.indexOf('MSIE') >= 0) && (explorer.indexOf('Opera') < 0) || (explorer.indexOf('Trident') >= 0)))
             AddUploadify("uploaddiv", frmWorkCheck.FWCShowModel);
-        else
-            AddUploafFileHtm("uploaddiv", frmWorkCheck.FWCShowModel);
+        else*/
+        AddUploafFileHtm("uploaddiv", frmWorkCheck.FWCShowModel);
     }
 };
 
@@ -104,16 +108,17 @@ function WorkCheck_Init(FWCVer) {
     //审核组件的数据集合
     var data = JSON.parse(data);
     frmWorkCheck = data.WF_FrmWorkCheck[0];
-    Skip.addJs("/DataUser/OverrideFiles/WorkCheck/WorkCheck.js?t=" + Math.random());
+    if (typeof ccbpmPath == "undefined")
+        ccbpmPath = basePath;
+    loadScript(ccbpmPath + "/DataUser/OverrideFiles/WorkCheck/WorkCheck.js?t=" + Math.random());
     return data;
 
 }
 var map = {}; //求出来要输出的1 人1意见的最后数据.
 //签批组件专用方法.
 function GetWorkCheck_Node(checkData, keyOfEn, checkField, FWCVer) {
-    //debugger
     //当前节点审核组件信息
-     frmWorkCheck = checkData.WF_FrmWorkCheck[0];
+    frmWorkCheck = checkData.WF_FrmWorkCheck[0];
     var isShowCheck = false;
     if (checkField == keyOfEn && checkParam.IsReadonly != "1") {
         if ($("#TB_" + keyOfEn).length != 0 && $("#TB_" + keyOfEn).val().indexOf("," + checkParam.FK_Node) == -1)
@@ -122,7 +127,6 @@ function GetWorkCheck_Node(checkData, keyOfEn, checkField, FWCVer) {
     }
 
     var tracks = checkData.Tracks;
-    var aths = checkData.Aths;
     var SignType = checkData.SignType; //签名的人员 No,SignType 列, SignType=0 不签名, 1=图片签名, 2=电子签名。
     if (tracks.length == 0)
         return "";
@@ -135,39 +139,37 @@ function GetWorkCheck_Node(checkData, keyOfEn, checkField, FWCVer) {
  *  第一遍遍历，获取到这个 ht 
  * 
  */
-
     var tracksArr = unique(tracks);
     for (var i = 0; i < tracksArr.length; i++) {
         var track = tracksArr[i];
         if ($("#TB_" + keyOfEn).length != 0 && $("#TB_" + keyOfEn).val().indexOf("," + track.NodeID) == -1)
             continue;
         if (frmWorkCheck.SigantureEnabel == 3 || frmWorkCheck.SigantureEnabel == 4 || frmWorkCheck.SigantureEnabel == 5)
-
-            _Html += WorkCheck_Stamp_Parse(track, aths, frmWorkCheck, 0, isShowCheck, FWCVer, i);
+            _Html += WorkCheck_Stamp_Parse(track, frmWorkCheck, 0, isShowCheck, FWCVer, i);
         else
-            _Html += WorkCheck_Parse(track, aths, frmWorkCheck, SignType, 0, isShowCheck, FWCVer);
+            _Html += WorkCheck_Parse(track, frmWorkCheck, SignType, 0, isShowCheck, FWCVer);
     }
 
     _Html += "</table>";
     return _Html;
 
 }
-function WorkCheck_Parse(track, aths, frmWorkCheck, SignType, showNodeName, isShowCheck, FWCVer) {
+function WorkCheck_Parse(track, frmWorkCheck, SignType, showNodeName, isShowCheck, FWCVer) {
 
     //解析节点上传的附件
-    var subaths = GetSubAths(track.NodeID, aths);
+    var subaths = GetSubAths(track.NodeID, frmWorkCheck);
 
     //仅显示自己的审核意见
     if (frmWorkCheck.FWCMsgShow == "1" && track.NodeID == checkParam.FK_Node && track.IsDoc == false) {
         return true;
     }
-    
+
     var isEditWorkCheck = false;
     if (track.IsDoc == "1" && (checkParam.IsReadonly == null || checkParam.IsReadonly == false) && isShowCheck == true)
         isEditWorkCheck = true;
 
     var _Html = "<tr>";
-    if (isEditWorkCheck==false  && getConfigByKey("IsShowComplteCheckIcon", false)==true)
+    if (isEditWorkCheck == false && getConfigByKey("IsShowComplteCheckIcon", false) == true)
         _Html += "<td  style='border: 1px solid #D6DDE6;background-image: url(Img/banjie.png);background-repeat: no-repeat;background-position:center;background-size:75px'>";
     else
         _Html += "<td  style='border: 1px solid #D6DDE6;'>";
@@ -182,6 +184,9 @@ function WorkCheck_Parse(track, aths, frmWorkCheck, SignType, showNodeName, isSh
     }
     //_Html += "<div style='border: 1px solid #D6DDE6;border-bottom: none;border-top: none;'>";
 
+
+
+
     //可编辑的审核意见
     if (isEditWorkCheck == true) {
 
@@ -191,8 +196,8 @@ function WorkCheck_Parse(track, aths, frmWorkCheck, SignType, showNodeName, isSh
         if (frmWorkCheck.FWCAth == 1) {
             _Html += "<div style='float:right' id='uploaddiv' data-info='" + frmWorkCheck.FWCShowModel + "' onmouseover='UploadFileChange(this)'></div>";
         }
-      
-      
+
+
         _Html += "<div style='width:100%;'>";
         var msg = track.Msg;
         if (msg == null || msg == undefined || msg == "")
@@ -244,13 +249,13 @@ function WorkCheck_Parse(track, aths, frmWorkCheck, SignType, showNodeName, isSh
 
         _Html += '<div style="word-wrap: break-word;line-height:20px;padding:5px;padding-left:50px;" >';
         //显示退回原因
-        var returnMsg = track.ActionType == 2 ? "退回原因：" : "";
+        var returnMsg = (track.ActionType == 2 || track.ActionType == 201) ? "退回原因：" : "";
         if (FWCVer == 1) {
             var val = track.Msg.split("WorkCheck@");
             if (val.length == 2)
                 track.Msg = val[1];
         }
-        _Html += "<font color='#999'>" + returnMsg + track.Msg +"</font>";
+        _Html += "<font color='#999'>" + returnMsg + track.Msg + "</font>";
         //加入立场判断
         if (track.FWCView != null && track.FWCView != "" && track.FWCView != undefined) {
             var fwcView = "";
@@ -287,16 +292,7 @@ function WorkCheck_Parse(track, aths, frmWorkCheck, SignType, showNodeName, isSh
     //_Html += '</td>';
     //_Html += '</tr>';
 
-    //附件
-    if (subaths.length > 0) {
-        var tdid = track.IsDoc ? ("id='aths_" + track.NodeID + "'") : "";
 
-        _Html += "<tr style='" + (subaths.length > 0 ? "" : "display:none;") + "'>";
-        _Html += "<td " + tdid + " style='word-wrap: break-word;' colspan=2>";
-        _Html += "<b>附件：</b>&nbsp;" + subaths;
-        _Html += "</td>";
-        _Html += "</tr>";
-    }
 
     //输出签名,没有签名的要求.
     if (SignType == null || SignType == undefined) {
@@ -308,7 +304,7 @@ function WorkCheck_Parse(track, aths, frmWorkCheck, SignType, showNodeName, isSh
         else
             _Html += "<div style='text-align:right;padding-right:5px'>";
         if (isEditWorkCheck == true && getConfigByKey("IsShowWorkCheckUsefulExpres", true) == true)
-              _Html += "<div style='float:left'><a onmouseover = 'UsefulExpresFlow(\"WorkCheck\",\"WorkCheck_Doc\");' ><span style='font-size:15px;'>常用短语</span>  <img alt='编辑常用审批语言.' src='../WF/Img/Btn/Edit.gif' /></a></div>";
+            _Html += "<div style='float:left'><a onclick = 'UsefulExpresFlow(\"WorkCheck\",\"WorkCheck_Doc\");' ><span style='font-size:15px;'>常用短语</span>  <img alt='编辑常用审批语言.' src='" + basePath + "/WF/Img/Btn/Edit.gif' /></a></div>";
 
         if (frmWorkCheck.SigantureEnabel == "0")
             _Html += track.EmpFromT;
@@ -339,7 +335,7 @@ function WorkCheck_Parse(track, aths, frmWorkCheck, SignType, showNodeName, isSh
 
             if (st.SignType == 0 || st.SignType == 2 || st.SignType == null) {
 
-               // _Html += "<tr style='border: 1px solid #D6DDE6;border-top: none;'>";
+                // _Html += "<tr style='border: 1px solid #D6DDE6;border-top: none;'>";
                 _Html += "<div style='text-align:left;height:35px;line-height:35px;'>" + track.DeptName + "<div style='float:right'>签名:"
                     + track.EmpFromT
                     + "日期:" + (track.IsDoc ? "<span id='rdt'>" : "") + rdt + (track.IsDoc ? "</span>" : "") + "</div></div>";
@@ -352,14 +348,14 @@ function WorkCheck_Parse(track, aths, frmWorkCheck, SignType, showNodeName, isSh
                 _Html += "<div style='text-align:left;height:35px;line-height:35px;'>" + track.DeptName + "<div style='float:right'>签名:"
                     + GetUserSiganture(track.EmpFrom, track.EmpFromT)
                     + "日期:" + (track.IsDoc ? "<span id='rdt'>" : "") + rdt + (track.IsDoc ? "</span>" : "") + "</div></div>";
-               // _Html += "</tr>";
+                // _Html += "</tr>";
                 break;
             }
 
 
             if (st.SignType == 2) {
 
-               // _Html += "<tr>";
+                // _Html += "<tr>";
                 _Html += "<div style='text-align:left;height:35px;line-height:35px;'>" + track.DeptName + "<div style='float:right'>签名:"
                     + GetUserHandWriting(track, isEditWorkCheck, track.EmpFromT, track.EmpFrom);
                 + "日期:" + (track.IsDoc ? "<span id='rdt'>" : "") + rdt + (track.IsDoc ? "</span>" : "") + "</div></div>";
@@ -380,21 +376,32 @@ function WorkCheck_Parse(track, aths, frmWorkCheck, SignType, showNodeName, isSh
                 //_Html += "</div>";
 
                 _Html += +"日期:" + (track.IsDoc ? "<span id='rdt'>" : "") + rdt + (track.IsDoc ? "</span>" : "") + "</div></div>";
-               // _Html += "</tr>";
+                // _Html += "</tr>";
                 break;
             }
         }
     }
     _Html += "</td>";
     _Html += "</tr>";
+
+    //附件
+    if (subaths.length > 0) {
+        var tdid = track.IsDoc ? ("id='aths_" + track.NodeID + "'") : "";
+
+        _Html += "<tr style='" + (subaths.length > 0 ? "" : "display:none;") + "'>";
+        _Html += "<td " + tdid + " style='word-wrap: break-word;' colspan=2>";
+        _Html += "<b>附件：</b>&nbsp;" + subaths;
+        _Html += "</td>";
+        _Html += "</tr>";
+    }
     return _Html;
 }
-function WorkCheck_Stamp_Parse(track, aths, frmWorkCheck, showNodeName, isShowCheck, FWCVer, idx) {
+function WorkCheck_Stamp_Parse(track, frmWorkCheck, showNodeName, isShowCheck, FWCVer, idx) {
 
     idx = parseInt(idx) + 1;
     //解析节点上传的附件
-    var subaths = GetSubAths(track.NodeID, aths);
-    //debugger
+    var subaths = GetSubAths(track.NodeID, frmWorkCheck);
+
     //仅显示自己的审核意见
     if (frmWorkCheck.FWCMsgShow == "1" && track.NodeID == checkParam.FK_Node && track.IsDoc == false) {
         return true;
@@ -405,7 +412,7 @@ function WorkCheck_Stamp_Parse(track, aths, frmWorkCheck, showNodeName, isShowCh
         isEditWorkCheck = true;
 
     var _Html = "<tr>";
-    if (isEditWorkCheck == false && getConfigByKey("IsShowComplteCheckIcon", false)==true)
+    if (isEditWorkCheck == false && getConfigByKey("IsShowComplteCheckIcon", false) == true)
         _Html += "<td  style='border: 1px solid #D6DDE6;background-image: url(Img/banjie.png);background-repeat: no-repeat;background-position:center;background-size:75px'>";
     else
         _Html += "<td  style='border: 1px solid #D6DDE6;'>";
@@ -467,19 +474,10 @@ function WorkCheck_Stamp_Parse(track, aths, frmWorkCheck, showNodeName, isShowCh
     //_Html += '</td>';
     //_Html += '</tr>';
 
-    //附件
-    if (subaths.length > 0) {
-        var tdid = track.IsDoc ? ("id='aths_" + track.NodeID + "'") : "";
 
-        _Html += "<tr style='" + (subaths.length > 0 ? "" : "display:none;") + "'>";
-        _Html += "<td " + tdid + " style='word-wrap: break-word;' colspan=2>";
-        _Html += "<b>附件：</b>&nbsp;" + subaths;
-        _Html += "</td>";
-        _Html += "</tr>";
-    }
 
     //输出签名,没有签名的要求.
-    //debugger
+
     //签名，日期.
     //_Html += "<tr style='border: 1px solid #D6DDE6;border-top: none;'>";
     if (track.RDT == "")
@@ -488,15 +486,16 @@ function WorkCheck_Stamp_Parse(track, aths, frmWorkCheck, showNodeName, isShowCh
         _Html += "<div style='text-align:right;padding-right:5px'>";
     if (isEditWorkCheck == true && getConfigByKey("IsShowWorkCheckUsefulExpres", true) == true)
         _Html += "<div style='float:left'><a onmouseover = 'UsefulExpresFlow(\"WorkCheck\",\"WorkCheck_Doc\");' ><span style='font-size:15px;'>常用短语</span>  <img alt='编辑常用审批语言.' src='../WF/Img/Btn/Edit.gif' /></a></div>";
+    //debugger
 
     //电子签名
-    if (frmWorkCheck.SigantureEnabel == 3)
+    if (frmWorkCheck.SigantureEnabel == "3")
         _Html += GetSiganture(idx);
     //盖章
-    else if (frmWorkCheck.SigantureEnabel == 4)
+    else if (frmWorkCheck.SigantureEnabel == "4")
         _Html += GetStamp(idx);
     //电子签名+盖章
-    else if (frmWorkCheck.SigantureEnabel == 5)
+    else if (frmWorkCheck.SigantureEnabel == "5")
         _Html += GetSigantureStamp(track, isEditWorkCheck, idx);
     var rdt = track.RDT.substring(0, 16);
     if (rdt == "") {
@@ -511,6 +510,16 @@ function WorkCheck_Stamp_Parse(track, aths, frmWorkCheck, showNodeName, isShowCh
 
     _Html += "</td>";
     _Html += "</tr>";
+    //附件
+    if (subaths.length > 0) {
+        var tdid = track.IsDoc ? ("id='aths_" + track.NodeID + "'") : "";
+
+        _Html += "<tr style='" + (subaths.length > 0 ? "" : "display:none;") + "'>";
+        _Html += "<td " + tdid + " style='word-wrap: break-word;' colspan=2>";
+        _Html += "<b>附件：</b>&nbsp;" + subaths;
+        _Html += "</td>";
+        _Html += "</tr>";
+    }
     return _Html;
 }
 
@@ -550,7 +559,6 @@ function SetDocVal() {
  * @param {any} type
  */
 function SaveWorkCheck(type) {
-    //debugger
     if ($("#WorkCheck_Doc").length == 0) {
         if ($("#WorkCheck_Doc0").length == 0) {
             isCanSend = true;
@@ -569,7 +577,7 @@ function SaveWorkCheck(type) {
         return;
     }
     var signatureData1 = "";
-    if (frmWorkCheck.SigantureEnabel == "4" ) {
+    if (frmWorkCheck.SigantureEnabel == "4" || frmWorkCheck.SigantureEnabel == "5") {
         signatureData1 = $("#signatureData10").val();
         if (signatureData1 == "" && type != 0) {
             alert("请点击盖章按钮进行盖章");
@@ -578,19 +586,10 @@ function SaveWorkCheck(type) {
         }
     }
     var signatureData2 = "";
-    if (frmWorkCheck.SigantureEnabel == "3" ) {
+    if (frmWorkCheck.SigantureEnabel == "3" || frmWorkCheck.SigantureEnabel == "5") {
         signatureData2 = $("#signatureData20").val();
         if (signatureData2 == "" && type != 0) {
             alert("请点击签名按钮进行签名");
-            isCanSend = false;
-            return;
-        }
-    }
-    if (frmWorkCheck.SigantureEnabel == "5") {
-        signatureData1 = $("#signatureData10").val();
-        signatureData2 = $("#signatureData20").val();
-        if (signatureData1 == "" && signatureData2 == ""  && type != 0) {
-            alert("请先盖章");
             isCanSend = false;
             return;
         }
@@ -616,8 +615,8 @@ function SaveWorkCheck(type) {
     handler.AddPara("Doc", doc);
     if (signatureData1 == null && signatureData1 == undefined)
         signatureData1 = "";
-
-    signatureData1 = encodeURIComponent(signatureData1);//signatureData1.replace(/[+]/g, "~");
+    else
+        signatureData1 = encodeURIComponent(signatureData1);//signatureData1.replace(/[+]/g, "~");
     handler.AddPara("WriteStamp", signatureData1);
     if (frmWorkCheck.SigantureEnabel == "2") {
         writeImg = writeImg || "";
@@ -629,7 +628,7 @@ function SaveWorkCheck(type) {
 
         handler.AddPara("WriteImg", signatureData2);
     }
-    
+
     if ($("input[name='RB_FWCView']").length != 0) {
         handler.AddPara("FWCView", $("input[name='RB_FWCView']:checked")[0].nextSibling.nodeValue);
     }
@@ -668,7 +667,9 @@ function DelWorkCheckAth(athPK) {
 
 function AthDown(fk_ath, pkVal, delPKVal, fk_mapData, fk_flow, ath) {
     if (plant == "CCFlow") {
-        SetHref(basePath + '/WF/CCForm/DownFile.aspx?DoType=Down&DelPKVal=' + delPKVal + '&FK_FrmAttachment=' + fk_ath + '&PKVal=' + pkVal + '&FK_MapData=' + fk_mapData + '&Ath=' + ath);
+        SetHref(basePath + "/WF/Comm/ProcessRequest?DoType=HttpHandler&DoMethod=AttachmentUpload_Down&HttpHandlerName=BP.WF.HttpHandler.WF_CCForm&WorkID=" + pkVal + "&FK_Node=" + fk_ath.replace("_FrmWorkCheck", "") + "&MyPK=" + delPKVal);
+
+
         return;
     }
 
@@ -694,7 +695,6 @@ function GetStamp() {
 function GetSigantureStamp() {
     return "<a href='javascirpt:Siganture()'>签字</a>   <a href='javascirpt:Stamp()'>盖章</a>";
 }
-
 function GetUserSiganture(userNo, userName) {
     var func = " oncontextmenu='return false;' ondragstart='return false;'  onselectstart='return false;' onselect='document.selection.empty();'";
     //先判断，是否存在签名图片
@@ -711,7 +711,7 @@ function GetUserSiganture(userNo, userName) {
 
 
     if (webUser && webUser.CCBPMRunModel == 2)
-        return "<img src='../../DataUser/Siganture/"+webUser.OrgNo+"/" + userNo + ".jpg?m=" + Math.random() + "' title='" + userName + "' " + func + " style='height:40px;' border=0 alt='" + userNo + "' />";
+        return "<img src='../../DataUser/Siganture/" + webUser.OrgNo + "/" + userNo + ".jpg?m=" + Math.random() + "' title='" + userName + "' " + func + " style='height:40px;' border=0 alt='" + userNo + "' />";
     else
         return "<img src='../../DataUser/Siganture/" + userNo + ".jpg?m=" + Math.random() + "' title='" + userName + "' " + func + " style='height:40px;' border=0 alt='" + userNo + "' />";
 
@@ -797,7 +797,7 @@ function GetSigantureStamp(track, isEditWorkCheck, idx) {
 
 function openHandWriting() {
     var url = "CCForm/HandWriting.htm?WorkID=" + checkParam.WorkID + "&FK_Flow=" + checkParam.FK_Flow + "&FK_Node=" + checkParam.FK_Node + "&WritType=WorkCheck";
-    OpenLayuiDialog(url, '签字板', 400, 60,"auto", false);
+    OpenLayuiDialog(url, '签字板', 400, 60, "auto", false);
 }
 
 /**
@@ -805,20 +805,30 @@ function openHandWriting() {
  * @param {any} nodeID 当前节点ID
  * @param {any} aths 审核组件上传的附件
  */
-function GetSubAths(nodeID, aths) {
-    var subAths = [];
+function GetSubAths(nodeID, frmWorkCheck) {
 
     //1.获取节点上传的附件
-    $.each(aths, function() {
-        if (this.NodeID == nodeID) {
-            subAths.push(this);
-        }
-    });
+    var handler = new HttpHandler("BP.WF.HttpHandler.WF_WorkOpt");
+    handler.AddPara("WorkID", checkParam.WorkID);
+    handler.AddPara("FK_Node", nodeID);
+    var data = handler.DoMethodReturnString("WorkCheck_GetNewUploadedAths");
+    if (data.indexOf('err@') != -1) {
+        alert(data);
+        console.log(data);
+        return;
+    }
+    var naths = cceval('(' + data + ')');
 
     //2.解析上传的附件
     var _Html = '';
-    $.each(subAths, function() {
-        _Html += GetAthHtml(this);
+    debugger
+    $.each(naths, function () {
+        if (frmWorkCheck.FWCMsgShow == "1") {
+            if (this.Rec === webUser.No)
+                _Html += GetAthHtml(this);
+        }
+        else
+            _Html += GetAthHtml(this);
     });
 
     return _Html;
@@ -841,7 +851,7 @@ function GetAthHtml(ath) {
 }
 
 
-function AddUploadify(divid, fwcShowModel) {
+/*function AddUploadify(divid, fwcShowModel) {
     if ($("#file_upload").length == 0) {
         var html = "<div id='file_upload-queue' class='uploadify-queue'></div>"
             + "<div id='s' style='float:right;margin-right:10px;' >"
@@ -881,12 +891,12 @@ function AddUploadify(divid, fwcShowModel) {
             'removeCompleted': true
         });
     }
-}
+}*/
 
 function AddUploafFileHtm(divid, fwcShowModel) {
     if ($("#file_upload").length == 0) {
         var html = "<div id='s' style='float:right;margin-right:10px;margin-top:5px;' >"
-            + "<label id='realBtn' class='btn btn-info' style=''><input type='file' name='file' id='file' style='display:inline;left:-9999px;position:absolute;' onchange='UploadChange(" + fwcShowModel + ");' ><span>文件上传</span></label>"
+            + "<label id='realBtn' class='btn btn-info' style=''><input type='file' name='file' id='file' style='display:inline;left:-9999px;position:absolute;' onchange='UploadChange(" + fwcShowModel + ");' ><span><i class='layui-icon'>&#xe67c;</i>文件上传</span></label>"
             + "</div>";
 
         $("#" + divid).append(html);
@@ -923,11 +933,11 @@ function UploadChange(fwcShowModel) {
     var httpHandlerName = "BP.WF.HttpHandler.WF_CCForm";
 
     if (plant == 'CCFlow')
-        Url = dynamicHandler + "?DoType=HttpHandler&DoMethod=" + doMethod + "&HttpHandlerName=" + httpHandlerName + "&FK_FrmAttachment=" + AttachPK + "&WorkID=" + checkParam.WorkID + "&PKVal=" + checkParam.WorkID + "&AttachPK=" + AttachPK + "&FK_Node=" + GetQueryString("FK_Node") + "&parasData=" + parasData + "&t=" + new Date().getTime();
+        Url = dynamicHandler + "?DoType=HttpHandler&DoMethod=" + doMethod + "&HttpHandlerName=" + httpHandlerName + "&FK_FrmAttachment=" + AttachPK + "&WorkID=" + checkParam.WorkID + "&PKVal=" + checkParam.WorkID + "&AttachPK=" + AttachPK + "&FK_Node=" + GetQueryString("FK_Node") + "&t=" + new Date().getTime();
     else {
         var currentPath = GetHrefUrl();
         var path = currentPath.substring(0, currentPath.indexOf('/WF') + 1);
-        Url = path + "WF/Ath/AttachmentUploadS.do/?FK_FrmAttachment=" + AttachPK + "&PKVal=" + checkParam.WorkID + "&AttachPK=" + AttachPK + "&parasData=" + parasData;
+        Url = path + "WF/Ath/AttachmentUploadS.do/?FK_FrmAttachment=" + AttachPK + "&PKVal=" + checkParam.WorkID + "&AttachPK=" + AttachPK;
     }
 
     Url += "&FID=" + GetQueryString("FID");
@@ -953,13 +963,14 @@ function UploadChange(fwcShowModel) {
         processData: false,
         // 告诉jQuery不要去设置Content-Type请求头
         contentType: false,
-        beforeSend: function() {
+        dataType: 'html',
+        beforeSend: function () {
             console.log("正在进行，请稍候");
         },
-        success: function(responseStr) {
+        success: function (responseStr) {
             GetNewUploadedAths(fileObj, fwcShowModel)
         },
-        error: function(responseStr) {
+        error: function (responseStr) {
             if (responseStr.indexOf('err@') != -1)
                 alert(responseStr);
         }
@@ -994,7 +1005,7 @@ function GetNewUploadedAths(files, fwcShowModel) {
             html += "<b>附件：</b>&nbsp;";
             html += "</td></tr>";
 
-            $("#WorkCheck_Doc").parent().parent().parent().after(html)
+            $("#WorkCheck_Doc").parent().parent().parent().parent().after(html)
         }
     }
 
@@ -1004,7 +1015,9 @@ function GetNewUploadedAths(files, fwcShowModel) {
 
     $("#aths_" + checkParam.FK_Node).parent().removeAttr("style");
 
-    $.each(naths, function() {
+    $.each(naths, function () {
+        if (Names.toLowerCase().indexOf("|" + this.FileName.toLowerCase() + "|") == -1)
+            return true;
         $("#aths_" + checkParam.FK_Node).append(GetAthHtml(this));
     });
 
@@ -1051,9 +1064,7 @@ function unique(arr) {
 
 /**加载完后的事件 */
 window.onload = function () {
-
-    if (frmWorkCheck.SigantureEnabel == 3 || frmWorkCheck.SigantureEnabel == 4 || frmWorkCheck.SigantureEnabel == 5) {
-
+    if (frmWorkCheck && (frmWorkCheck.SigantureEnabel == 3 || frmWorkCheck.SigantureEnabel == 4 || frmWorkCheck.SigantureEnabel == 5)) {
         if (typeof loadStamp_Init == "function")
             loadStamp_Init();
     }

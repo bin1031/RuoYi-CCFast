@@ -682,6 +682,9 @@ function GetColoums(data, thrMultiTitle, secMultiTitle, colorSet, sortColumns, f
            		templet: function (row) {
                     var formatter = "";
                     var val = row[this.field];
+                    if (typeof val == 'undefined') {
+                        val = row[this.field.substring(0, this.field.length-4)];
+                    }
                     var field = this.field.substring(0, this.field.length - 4);
                     if (foramtFunc != "" && foramtFunc.indexOf(field + "@") != -1) {
                         formatter = foramtFunc.substring(foramtFunc.indexOf(field + "@"));
@@ -793,11 +796,13 @@ function GetColoums(data, thrMultiTitle, secMultiTitle, colorSet, sortColumns, f
             align: field.toLowerCase() == "icon" ? "center" : "left",
             rowspan: keyRowSpan,
             templet: function (row) {
-                //如果这个字段是Icon
+            	//如果这个字段是Icon
                 if (this.field.toLowerCase() == "icon" && row[this.field] != "") {
                     return "<i  class='" + row[this.field] + "'></i>";
                 }
                 var val = row[this.field];
+                if (val == null)
+                    val = "";
                 var formatter = "";
 
                 if (foramtFunc != "" && foramtFunc.indexOf(this.field + "@") != -1) {
@@ -1348,7 +1353,7 @@ function SearchData(pageType, orderBy, orderWay) {
     return data;
 }
 
-
+var searchTableData = [];
 function transferHtmlData(tableData) {
     tableData = JSON.parse(filterXSS(JSON.stringify(tableData)))
     var val = "";
@@ -1366,6 +1371,7 @@ function transferHtmlData(tableData) {
             })
         });
     }
+    searchTableData = tableData;
     return tableData;
 }
 function htmlEncodeByRegExp(str) {
@@ -1401,9 +1407,7 @@ function htmlDecodeByRegExp(str) {
 }
 
 
-
-function OpenEn(pk, paras, flag, row) {
-
+function OpenEn(pk, paras, flag, row, obj, openType) {
     if (row != null && row != undefined && row != "")
         row = JSON.parse(decodeURIComponent(row));
 
@@ -1470,10 +1474,24 @@ function OpenEn(pk, paras, flag, row) {
     var openModel = cfg.OpenModel;
 
     if (openModel == 0) {
-        if (cfg.IsRefreshParentPage == 1)
-            OpenLayuiDialog(url, mapBase.EnDesc + ' : 详细', windowW, 100, "r", true);
+		var tName = "详细";
+        if(openType == 'New'){
+            tName = "新建";
+        }
+        if(openType == 'Edit'){
+            tName = "编辑";
+        }
+        var isRefresh = cfg.IsRefreshParentPage == 1 ? true : false;
+        if (isRefresh) 
+            OpenLayuiDialog(url, mapBase.EnDesc + ' : ' + tName, windowW, 100, "r", false, false, false, null, function () {
+                if(pk== null || pk == undefined || pk=="" ){
+                    SearchData();
+                    return;
+                }
+				ChangeTableData(pk,enName,obj);
+            });
         else
-            OpenLayuiDialog(url, mapBase.EnDesc + ' : 详细', windowW, 100, "r", false);
+            OpenLayuiDialog(url, mapBase.EnDesc + ' : ' + tName, windowW, 100, "r", false);
     } else {
         var windowObj = window.open(url);
         if (flag == 0 || cfg.IsRefreshParentPage == 1) {
@@ -1491,9 +1509,46 @@ function OpenEn(pk, paras, flag, row) {
 
 }
 
+function ChangeTableData(pkVal, enName, obj) {
+    if (typeof obj != "undefined") {
+        //根据PK获取到改行的最新信息
+        var en = new Entity(enName);
+        en.SetPKVal(pkVal);
+        en.RetrieveFromDBSources();
+
+        searchTableData.forEach(item => {
+            if (item[enPK] == pkVal) {
+                if (richAttrs.length != 0) {
+                    richAttrs.forEach(key => {
+                        var val = item[key];
+                        if (val != "") {
+                            en[key] = filterXSS(val);
+                            console.log(item[key])
+                        }
+                    });
+                }
+                for (var key in item)
+                    item[key] = en[key];
+                if (typeof obj != "undefined") {
+                    obj.update(item);
+                }
+                return;
+            }
+        });
+    }
+    
+    if (typeof obj === "undefined") {
+        pageIdx = 1;
+        var data = SearchData("search");
+        //获取列
+        var tableData = transferHtmlData(data["DT"]);
+        layui.table.reload('tableSearch', { data: tableData });
+    }
+        
+}
 
 function New() {
-    OpenEn("", "", 0, null);
+    OpenEn("", "", 0, null, "New");
 }
 
 function Exp(type, pageType) {
@@ -1585,7 +1640,7 @@ function openFun(warning, url, title) {
 
 function downLoadFile(PKVal) {
     if (plant == "CCFlow")
-        SetHref('../CCForm/DownFile.aspx?DoType=EntityFile_Load&DelPKVal=' + PKVal + '&EnsName=' + GetQueryString("EnsName"));
+        SetHref(basePath + '/WF/Comm/ProcessRequest?DoType=HttpHandler&HttpHandlerName=BP.WF.HttpHandler.WF_CommEntity&DoMethod=EntityFile_Load&DelPKVal=' + PKVal + '&EnsName=' + GetQueryString("EnsName"));
     else {
         var currentPath = GetHrefUrl();
         var path = currentPath.substring(0, currentPath.indexOf('/WF') + 1);
