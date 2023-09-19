@@ -2,28 +2,28 @@
 branches: {
   }
 fileChange:
-  /ruoyi-admin:
-    newFile: !uuid '6fab2493549e053a9b4666fb9dbaa110eebe285a'
-    oldFile: !uuid '3c2068ed9d090cf60bdde78dc4c34c41f6f426c0'
-  /ruoyi-admin/src:
-    newFile: !uuid '62f2d59f418c8f36a8b4f53549a37c945f21b89a'
-    oldFile: !uuid '5b80c5c3f81fd81c393ff7eda1fb69239b145fb2'
-  /ruoyi-admin/src/main:
-    newFile: !uuid 'a3baed504314c127c0444a1d56f85a41b7b40acf'
-    oldFile: !uuid '0b72bba42826109bc99112c6902d24c117c0de6c'
-  /ruoyi-admin/src/main/webapp:
-    newFile: !uuid 'b47cb5b7f4adcc476486976bf2f6f4fcb26cfa46'
-    oldFile: !uuid '2349f9d92d659673d7a3400991425e608a23a061'
-  /ruoyi-admin/src/main/webapp/WF:
-    newFile: !uuid 'bec49ca95a0035f29291f12320f57d8ac769bc28'
-    oldFile: !uuid 'd6e29660854c9351d9b121083f15974cf8b5cb6c'
-  /ruoyi-admin/src/main/webapp/WF/CCForm:
-    newFile: !uuid '973318d9b17e84fd44797e4b226e03d143626569'
-    oldFile: !uuid 'c0f2e77a004836afd3a37b22cdd6926f6b79ec70'
-  /ruoyi-admin/src/main/webapp/WF/CCForm/MapExt2021.js:
-    newFile: !uuid 'af05503244d2460bf3fd3f8f3e8e935d96b989c4'
-    oldFile: !uuid 'b50bccf2a779df6bbb5b873259c05c990eb859d9'
-gitCommitId: !uuid '17e55dd0885bc4402fe49f077e0cd94b0a8e89bd'
+  /ruoyi-JFlow-core:
+    newFile: !uuid '5b7792b437e2e5ed6e79d746581aa1c127ac1a03'
+    oldFile: !uuid '233c842bada2e794cd68d3fdb753cc21c3023606'
+  /ruoyi-JFlow-core/src:
+    newFile: !uuid 'e45106b9e8a1d9780d20fe1ffc06eb44db058eb9'
+    oldFile: !uuid '115de4ba690d65f85e03358a42c2edfd2697f843'
+  /ruoyi-JFlow-core/src/main:
+    newFile: !uuid '954d65725c153274f7e765c31e7885846b5b86b4'
+    oldFile: !uuid 'd53105cfc3d1ef421fdbf6d5bea8f36c05ad1aa6'
+  /ruoyi-JFlow-core/src/main/java:
+    newFile: !uuid '3a0add798057dbac0282bbf41c9740348d3f11e7'
+    oldFile: !uuid 'bc0afb77bdf680e0f42d9b9f00555f2db0751e3b'
+  /ruoyi-JFlow-core/src/main/java/bp:
+    newFile: !uuid '5a254baa51cbd4cc599e57eb955fe019757d1341'
+    oldFile: !uuid 'd113587d72a101345623d65073ccb0ed3c73f235'
+  /ruoyi-JFlow-core/src/main/java/bp/sys:
+    newFile: !uuid 'c354049fcdb148aadf3124e4265c8277b515e164'
+    oldFile: !uuid '9758c98d630e5f86617e3fb55742748d075c12db'
+  /ruoyi-JFlow-core/src/main/java/bp/sys/FastInputs.java:
+    newFile: !uuid '09a199eb3d916ef97dd1dcee560502196244e558'
+    oldFile: !uuid 'e0aaa0e4c49163ac877c57dc7ff980c6f96dfe51'
+gitCommitId: !uuid 'aa0ba4b8ad70bef42c54ba4fffb7777bed0f8d86'
 renames: {
   }
-revisionId: 128
+revisionId: 129
