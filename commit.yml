@@ -3,27 +3,30 @@ branches: {
   }
 fileChange:
   /ruoyi-JFlow-core:
-    newFile: !uuid '5b7792b437e2e5ed6e79d746581aa1c127ac1a03'
-    oldFile: !uuid '233c842bada2e794cd68d3fdb753cc21c3023606'
+    newFile: !uuid '3f6ea16b181a39f3cf73773b896cde51b2a7b3c3'
+    oldFile: !uuid '5b7792b437e2e5ed6e79d746581aa1c127ac1a03'
   /ruoyi-JFlow-core/src:
-    newFile: !uuid 'e45106b9e8a1d9780d20fe1ffc06eb44db058eb9'
-    oldFile: !uuid '115de4ba690d65f85e03358a42c2edfd2697f843'
+    newFile: !uuid 'b6a2deb3d7fdd185ab4cab468d2cc47c2a3b69cf'
+    oldFile: !uuid 'e45106b9e8a1d9780d20fe1ffc06eb44db058eb9'
   /ruoyi-JFlow-core/src/main:
-    newFile: !uuid '954d65725c153274f7e765c31e7885846b5b86b4'
-    oldFile: !uuid 'd53105cfc3d1ef421fdbf6d5bea8f36c05ad1aa6'
+    newFile: !uuid '3254600eeda25660825cac7f7da85a9817b44beb'
+    oldFile: !uuid '954d65725c153274f7e765c31e7885846b5b86b4'
   /ruoyi-JFlow-core/src/main/java:
-    newFile: !uuid '3a0add798057dbac0282bbf41c9740348d3f11e7'
-    oldFile: !uuid 'bc0afb77bdf680e0f42d9b9f00555f2db0751e3b'
+    newFile: !uuid '1a633766d39309f53027023fc41bc89ace71ca3a'
+    oldFile: !uuid '3a0add798057dbac0282bbf41c9740348d3f11e7'
   /ruoyi-JFlow-core/src/main/java/bp:
-    newFile: !uuid '5a254baa51cbd4cc599e57eb955fe019757d1341'
-    oldFile: !uuid 'd113587d72a101345623d65073ccb0ed3c73f235'
-  /ruoyi-JFlow-core/src/main/java/bp/sys:
-    newFile: !uuid 'c354049fcdb148aadf3124e4265c8277b515e164'
-    oldFile: !uuid '9758c98d630e5f86617e3fb55742748d075c12db'
-  /ruoyi-JFlow-core/src/main/java/bp/sys/FastInputs.java:
-    newFile: !uuid '09a199eb3d916ef97dd1dcee560502196244e558'
-    oldFile: !uuid 'e0aaa0e4c49163ac877c57dc7ff980c6f96dfe51'
-gitCommitId: !uuid 'aa0ba4b8ad70bef42c54ba4fffb7777bed0f8d86'
+    newFile: !uuid '3fdad9baf1cbc31ec0450511c9affca3fc70adce'
+    oldFile: !uuid '5a254baa51cbd4cc599e57eb955fe019757d1341'
+  /ruoyi-JFlow-core/src/main/java/bp/wf:
+    newFile: !uuid 'd67d3c05bfac0d0492fcf519e5da8be9324a3b2a'
+    oldFile: !uuid '83f5fe99ae5e96cd50bbd475d3b0068efdf6d256'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler:
+    newFile: !uuid '7e51517eec35f9eb93640bb2adf402acd1a0b392'
+    oldFile: !uuid '912077cf63d9e512b088212a80793c71354ed611'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Admin_FoolFormDesigner_MapExt.java:
+    newFile: !uuid '383dfe1b11ce53c7b3fe1cdaf71824303accdfc5'
+    oldFile: !uuid 'f7c15659b4991c48f99f73e258e261150ace8299'
+gitCommitId: !uuid '41138aa624182798aea19f78045a377bc36e2011'
 renames: {
   }
-revisionId: 129
+revisionId: 130
