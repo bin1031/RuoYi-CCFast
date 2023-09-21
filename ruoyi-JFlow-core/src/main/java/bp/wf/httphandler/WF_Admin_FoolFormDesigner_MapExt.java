@@ -837,7 +837,7 @@ public class WF_Admin_FoolFormDesigner_MapExt extends WebContralBase
 
 		//字段值.
 		FrmRBs rbs = new FrmRBs();
-		rbs.Retrieve(FrmRBAttr.FK_MapData, this.getFK_MapData(), FrmRBAttr.KeyOfEn, this.getKeyOfEn(), null);
+		rbs.Retrieve(FrmRBAttr.FK_MapData, this.getFK_MapData(), FrmRBAttr.KeyOfEn, this.getKeyOfEn(), FrmRBAttr.IntKey);
 		if (rbs.isEmpty())
 		{
 			//如果是枚举类型
