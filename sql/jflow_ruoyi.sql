@@ -14212,7 +14212,7 @@ CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_deptstation` AS sel
 -- View structure for port_emp
 -- ----------------------------
 DROP VIEW IF EXISTS `port_emp`;
-CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_emp` AS select `u`.`login_name` AS `NO`,`u`.`user_name` AS `Name`,`u`.`password` AS `Pass`,concat(`u`.`dept_id`,'') AS `FK_Dept`,'' AS `SID`,`u`.`phonenumber` AS `Tel`,`u`.`email` AS `Email`,'' AS `PinYin`,'' AS `SignType`,'' AS `Idx`,'' AS `UserType`,'' AS `OrgNo`,'' AS `Token`,'' AS `Leader`,'' AS `LeaderName`,'0' AS `EmpSta` from `sys_user` `u`;
+CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_emp` AS select `u`.`login_name` AS `No`,`u`.`user_name` AS `Name`,`u`.`password` AS `Pass`,concat(`u`.`dept_id`,'') AS `FK_Dept`,'' AS `SID`,`u`.`phonenumber` AS `Tel`,`u`.`email` AS `Email`,'' AS `PinYin`,'' AS `SignType`,'' AS `Idx`,'' AS `UserType`,'' AS `OrgNo`,'' AS `Token`,'' AS `Leader`,'' AS `LeaderName`,'0' AS `EmpSta` from `sys_user` `u`;
 
 
 -- ----------------------------
