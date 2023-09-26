@@ -2355,8 +2355,19 @@ public class Flow extends bp.en.EntityNoName
 
 		ds.Tables.add(dt);
 
+		// Sys_MapDtl
+		sql = "SELECT No FROM Sys_MapDtl WHERE " + Glo.MapDataLikeKey(this.getNo(), "FK_MapData");
+		MapDtls mdtls = new MapDtls();
+		mdtls.RetrieveInSQL(sql);
+		ds.Tables.add(mdtls.ToDataTableField("Sys_MapDtl"));
+		String frmIDs= "";
+		for(MapDtl mapDtl :mdtls.ToJavaList()){
+			frmIDs+="'"+mapDtl.getNo()+"',";
+		}
+		if(DataType.IsNullOrEmpty(frmIDs) == false)
+			frmIDs = frmIDs.substring(0,frmIDs.length()-1);
 		// Sys_MapAttr.
-		sql = "SELECT MyPK FROM Sys_MapAttr WHERE " + Glo.MapDataLikeKey(this.getNo(), "FK_MapData");
+		sql = "SELECT MyPK FROM Sys_MapAttr WHERE " + Glo.MapDataLikeKey(this.getNo(), "FK_MapData")+"OR FK_MapData IN("+frmIDs+")";
 		sql += " UNION "; //增加多附件的扩展列.
 		sql += "SELECT MyPK FROM Sys_MapAttr WHERE FK_MapData IN ( SELECT MyPK FROM Sys_FrmAttachment WHERE FK_Node=0 AND " + Glo.MapDataLikeKey(this.getNo(), "FK_MapData") + " ) ";
 
@@ -2366,7 +2377,7 @@ public class Flow extends bp.en.EntityNoName
 
 
 		// Sys_EnumMain
-		sql = "SELECT No FROM Sys_EnumMain WHERE No IN (SELECT UIBindKey from Sys_MapAttr WHERE " + Glo.MapDataLikeKey(this.getNo(), "FK_MapData") + ")";
+		sql = "SELECT No FROM Sys_EnumMain WHERE No IN (SELECT UIBindKey from Sys_MapAttr WHERE " + Glo.MapDataLikeKey(this.getNo(), "FK_MapData")+"OR FK_MapData IN("+frmIDs+")" + ")";
 		SysEnumMains ses = new SysEnumMains();
 		ses.RetrieveInSQL(SysEnumMainAttr.No, sql);
 		ds.Tables.add(ses.ToDataTableField("Sys_EnumMain"));
@@ -2386,11 +2397,7 @@ public class Flow extends bp.en.EntityNoName
 		ds.Tables.add(sesDtl.ToDataTableField("Sys_Enum"));
 
 
-		// Sys_MapDtl
-		sql = "SELECT No FROM Sys_MapDtl WHERE " + Glo.MapDataLikeKey(this.getNo(), "FK_MapData");
-		MapDtls mdtls = new MapDtls();
-		mdtls.RetrieveInSQL(sql);
-		ds.Tables.add(mdtls.ToDataTableField("Sys_MapDtl"));
+
 
 		// Sys_MapExt
 		sql = "SELECT MyPK FROM Sys_MapExt WHERE  " + Glo.MapDataLikeKey(this.getNo(), "FK_MapData");
