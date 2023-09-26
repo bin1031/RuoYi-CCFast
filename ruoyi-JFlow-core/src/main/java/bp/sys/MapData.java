@@ -1262,7 +1262,7 @@ public class MapData extends EntityNoName
 						{
 							if (dc.ColumnName.equals("HtmlTemplateFile"))
 							{
-								htmlCode = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+								htmlCode = dr.getValue(dc.ColumnName)==null ? null: dr.getValue(dc.ColumnName).toString();
 								continue;
 							}
 							Object val = dr.getValue(dc.ColumnName) instanceof Object ? (Object)dr.getValue(dc.ColumnName) : null;
@@ -1595,7 +1595,7 @@ public class MapData extends EntityNoName
 						SysEnum se = new bp.sys.SysEnum();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName)==null ?null: dr.getValue(dc.ColumnName).toString();
 							se.SetValByKey(dc.ColumnName, val);
 						}
 						if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
@@ -1625,7 +1625,7 @@ public class MapData extends EntityNoName
 						SysEnumMain sem = new bp.sys.SysEnumMain();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) ==null ?null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;

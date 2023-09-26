@@ -322,6 +322,7 @@ public class WebUser {
             return;
         }
         SetSessionByKey(item, value.trim());
+
     }
 
     public static void setAuth(String value) throws Exception {

@@ -122,7 +122,7 @@ public class TemplateGlo
 			///#region 处理流程表数据
 		for (DataColumn dc : dtFlow.Columns)
 		{
-			String val = dtFlow.Rows.get(0).getValue(dc.ColumnName) instanceof String ? (String)dtFlow.Rows.get(0).getValue(dc.ColumnName) : null;
+			String val = dtFlow.Rows.get(0).getValue(dc.ColumnName)==null ?null: dtFlow.Rows.get(0).getValue(dc.ColumnName).toString();
 			switch (dc.ColumnName.toLowerCase())
 			{
 				case "no":
@@ -279,7 +279,7 @@ public class TemplateGlo
 						SubFlow yg = new SubFlow();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -337,7 +337,7 @@ public class TemplateGlo
 						NodeToolbar cd = new NodeToolbar();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -372,7 +372,7 @@ public class TemplateGlo
 						FrmField cd = new FrmField();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -407,7 +407,7 @@ public class TemplateGlo
 						NodeToolbar cd = new NodeToolbar();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -443,7 +443,7 @@ public class TemplateGlo
 						FrmPrintTemplate bt = new FrmPrintTemplate();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -489,7 +489,7 @@ public class TemplateGlo
 						fn.setFK_Flow(fl.getNo());
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -523,7 +523,7 @@ public class TemplateGlo
 						FindWorkerRole en = new FindWorkerRole();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -560,7 +560,7 @@ public class TemplateGlo
 						cd.setFK_Flow(fl.getNo());
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -599,7 +599,7 @@ public class TemplateGlo
 						CCDept cd = new CCDept();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -638,7 +638,7 @@ public class TemplateGlo
 						NodeReturn cd = new NodeReturn();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -677,7 +677,7 @@ public class TemplateGlo
 						Direction dir = new Direction();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -709,7 +709,7 @@ public class TemplateGlo
 						LabNote ln = new LabNote();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val =dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -728,7 +728,7 @@ public class TemplateGlo
 						NodeDept dp = new NodeDept();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -775,7 +775,7 @@ public class TemplateGlo
 
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -868,7 +868,7 @@ public class TemplateGlo
 						String formType = dr.getValue(NodeAttr.FormType).toString();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -936,7 +936,7 @@ public class TemplateGlo
 						nd.RetrieveFromDBSources();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							switch (dc.ColumnName.toLowerCase())
 							{
 								case "nodeid":
@@ -983,7 +983,7 @@ public class TemplateGlo
 						for (DataColumn dc : dt.Columns)
 						{
 
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -1011,7 +1011,7 @@ public class TemplateGlo
 						NodeStation ns = new NodeStation();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -1042,7 +1042,7 @@ public class TemplateGlo
 						SysEnum se = new SysEnum();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							switch (dc.ColumnName.toLowerCase())
 							{
 								case "fk_node":
@@ -1071,7 +1071,7 @@ public class TemplateGlo
 						SysEnumMain sem = new SysEnumMain();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -1091,7 +1091,7 @@ public class TemplateGlo
 						MapAttr ma = new MapAttr();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							switch (dc.ColumnName.toLowerCase())
 							{
 								case "fk_mapdata":
@@ -1130,11 +1130,11 @@ public class TemplateGlo
 						{
 							if (dc.ColumnName.equals("HtmlTemplateFile"))
 							{
-								htmlCode = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+								htmlCode = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 								continue;
 							}
 
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -1185,7 +1185,7 @@ public class TemplateGlo
 						MapDtl md = new MapDtl();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -1204,7 +1204,7 @@ public class TemplateGlo
 						MapExt md = new MapExt();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -1228,7 +1228,7 @@ public class TemplateGlo
 						FrmImg en = new FrmImg();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -1251,7 +1251,7 @@ public class TemplateGlo
 						FrmImgAth en = new FrmImgAth();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -1272,7 +1272,7 @@ public class TemplateGlo
 						FrmAttachment en = new FrmAttachment();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -1294,7 +1294,7 @@ public class TemplateGlo
 						FrmEvent en = new FrmEvent();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -1337,7 +1337,7 @@ public class TemplateGlo
 						FrmRB en = new FrmRB();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val =dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -1375,7 +1375,7 @@ public class TemplateGlo
 						NodeEmp ne = new NodeEmp();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -1435,7 +1435,7 @@ public class TemplateGlo
 						for (DataColumn dc : dt.Columns)
 						{
 
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -1463,7 +1463,7 @@ public class TemplateGlo
 						CCEmp ne = new CCEmp();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -1495,7 +1495,7 @@ public class TemplateGlo
 						CCStation ne = new CCStation();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
