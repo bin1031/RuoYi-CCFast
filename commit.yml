@@ -3,42 +3,27 @@ branches: {
   }
 fileChange:
   /ruoyi-JFlow-core:
-    newFile: !uuid '65d0c2941953d31cba528d1b2016215076335d7f'
-    oldFile: !uuid '5a7ccae4828b34fd5e5a1eadbdad99c00dfca330'
+    newFile: !uuid 'fa18ebe830e4ce40f08e5791798bc7f0f5988ca6'
+    oldFile: !uuid '65d0c2941953d31cba528d1b2016215076335d7f'
   /ruoyi-JFlow-core/src:
-    newFile: !uuid '5adeeb24b6ce47f0f0e35dec754f7d90e8ccf312'
-    oldFile: !uuid 'd0ce79ce2ba930f5ba04412d15c6b7103b7e7c7b'
+    newFile: !uuid '6e605cc6c37fbb112f81c481efd07eea072fcdca'
+    oldFile: !uuid '5adeeb24b6ce47f0f0e35dec754f7d90e8ccf312'
   /ruoyi-JFlow-core/src/main:
-    newFile: !uuid '6e05c715d052671e262f4be3507f1a62d46d0dfc'
-    oldFile: !uuid 'a3ad623556d910efa4e1d85da779dfc9478e2933'
+    newFile: !uuid 'c719123a46fdf07151a6dc9796a39c7e0a102e41'
+    oldFile: !uuid '6e05c715d052671e262f4be3507f1a62d46d0dfc'
   /ruoyi-JFlow-core/src/main/java:
-    newFile: !uuid '300dfd7abdd4dec556382961705dee57a0ea6639'
-    oldFile: !uuid 'f9800d6d6f2261f899e1e67e7905244c4ac544d0'
+    newFile: !uuid '74944ed3541782b871cccd50af3d78fa576f98f2'
+    oldFile: !uuid '300dfd7abdd4dec556382961705dee57a0ea6639'
   /ruoyi-JFlow-core/src/main/java/bp:
-    newFile: !uuid '0d759f4c111446c5f3200aa9ef0e4b34ca1ec640'
-    oldFile: !uuid '0fe38a6ef3fa40492574aca583c7d39fb1bf8d55'
-  /ruoyi-JFlow-core/src/main/java/bp/sys:
-    newFile: !uuid '45524ac88a0c7fa7e1e2d7687d833ab52b629415'
-    oldFile: !uuid 'c354049fcdb148aadf3124e4265c8277b515e164'
-  /ruoyi-JFlow-core/src/main/java/bp/sys/MapData.java:
-    newFile: !uuid 'b51e268279512b0965d12fbbcb9a6ffe8f4d775e'
-    oldFile: !uuid '68a683fef5af785929a03848221947fd9b299a30'
-  /ruoyi-JFlow-core/src/main/java/bp/web:
-    newFile: !uuid 'bf0d33e2c58c80568dccccee2eacab6cf0059b49'
-    oldFile: !uuid 'b007b354a561c7bdea4f673448a58855d13defe5'
-  /ruoyi-JFlow-core/src/main/java/bp/web/WebUser.java:
-    newFile: !uuid 'd9371314d52b1eb786dabea09a48bc19d8ac1272'
-    oldFile: !uuid 'a234e4d7d36060b4e490243dbfc3776926b91320'
+    newFile: !uuid '6f6430791980995bcedc66f3ea64f5f27c8bdfe3'
+    oldFile: !uuid '0d759f4c111446c5f3200aa9ef0e4b34ca1ec640'
   /ruoyi-JFlow-core/src/main/java/bp/wf:
-    newFile: !uuid '73a0c8c51235e02b1adcfe102727a26f3b6aeda6'
-    oldFile: !uuid '0f5d30d3bbe9aae44ad3c4a13a46d94385abd6f0'
-  /ruoyi-JFlow-core/src/main/java/bp/wf/template:
-    newFile: !uuid 'fafc491b4ce17aac48d6e453a4d02daa01f08225'
-    oldFile: !uuid '31be754d512d8d7528cb83081d174f81aef9eb3d'
-  /ruoyi-JFlow-core/src/main/java/bp/wf/template/TemplateGlo.java:
-    newFile: !uuid 'c4df148599f24bf90575cbb4b56a14c7da9b8eb3'
-    oldFile: !uuid '4c5fd0b881f1f0360d67fb48f7e0369fa2be0f37'
-gitCommitId: !uuid '198d5e4869b37e438d0f7dd747073ae165e167ad'
+    newFile: !uuid '653fe7292019ee202ad08629804f563caeec7edd'
+    oldFile: !uuid '73a0c8c51235e02b1adcfe102727a26f3b6aeda6'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/Flow.java:
+    newFile: !uuid 'f8ff2810613bce6591124c993cd223cef49afaaf'
+    oldFile: !uuid 'b0f2a3487292e23ef96600de1018ab25eedabeb0'
+gitCommitId: !uuid '453f0e0190c98f42c7194b282b5b344d07ef4467'
 renames: {
   }
-revisionId: 134
+revisionId: 135
