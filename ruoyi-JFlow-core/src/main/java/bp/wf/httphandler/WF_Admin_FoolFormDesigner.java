@@ -953,7 +953,7 @@ public class WF_Admin_FoolFormDesigner extends WebContralBase
 				se.Retrieve(SysEnumAttr.EnumKey, ma.getUIBindKey());
 				if (se.size() > 0)
 				{
-					ma.setMyDataType(bp.da.DataType.AppInt);
+					ma.setMyDataType(DataType.AppInt);
 					ma.setLGType( FieldTypeS.Enum);
 					ma.setUIContralType(UIContralType.DDL);
 				}

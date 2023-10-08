@@ -6007,7 +6007,7 @@ public class WF_CCForm extends  WebContralBase
 
 
 	public String ChapterFrm_InitOneField() throws Exception {
-		if (bp.da.DataType.IsNullOrEmpty(this.getKeyOfEn()) == true)
+		if (DataType.IsNullOrEmpty(this.getKeyOfEn()) == true)
 			return "err@没有传来字段KeyOfEn的值.";
 
 		String ptable = DBAccess.RunSQLReturnString("SELECT PTable FROM Sys_MapData WHERE No='" + this.getFrmID() + "'", null);
