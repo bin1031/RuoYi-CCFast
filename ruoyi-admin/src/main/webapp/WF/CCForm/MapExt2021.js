@@ -8,10 +8,10 @@
  * @param {any} field mapExt对应的字段值
  */
 function GetDataTableByDB(dbSrc, dbType, dbSource, keyVal, mapExt, field) {
-
     if (dbSrc == null || dbSrc == undefined || dbSrc == "")
         return null;
-    if (dbType == 0) {
+    var requestMethod = GetPara(mapExt.AtPara, "RequestMethod") || "Get";
+    if (dbType == 0 ||  requestMethod == "Post") {
         var mypk = mapExt.MyPK;
         mapExt = new Entity("BP.Sys.MapExt", mapExt);
         mapExt.MyPK = mypk;
@@ -45,7 +45,6 @@ function GetDataTableByDB(dbSrc, dbType, dbSource, keyVal, mapExt, field) {
 * 文本自动完成表格展示
 */
 function showDataGrid(tbid, selectVal, mapExtMyPK) {
-    //debugger
     var mapExt = new Entity("BP.Sys.MapExt", mapExtMyPK);
     var dataObj = GetDataTableByDB(mapExt.Tag4, mapExt.DBType, mapExt.FK_DBSrc, selectVal, mapExt, "Tag4");
     var columns = mapExt.Tag3;
@@ -461,7 +460,9 @@ function FullCtrl(selectVal, ctrlIdBefore, mapExt, oid) {
     var isDtlField = endId !== "" ? true : false;
     var dataObj;
     //如果是URL 的POST请求
-    if (mapExt.DBType == 1 && mapExt.Tag3 == "Post") {
+    //如果是URL 的POST请求
+    var requestMethod = GetPara(mapExt.AtPara, "RequestMethod") || "Get";
+    if (mapExt.DBType == 1 && requestMethod == "Post") {
         var kvs = GenerPageKVs();
         var handler = new HttpHandler("BP.WF.HttpHandler.WF_CCForm");
         handler.AddPara("Key", selectVal);
@@ -636,7 +637,8 @@ function FullCtrlDDL(selectVal, ctrlID, mapExt) {
     var doc = mapExt.Tag;
     if (doc == "" || doc == null)
         return;
-    if (mapExt.DBType == 1 && mapExt.Tag3 == "Post") {
+    var requestMethod = GetPara(mapExt.AtPara, "RequestMethod") || "Get";
+    if (mapExt.DBType == 1 && requestMethod == "Post") {
         var kvs = GenerPageKVs();
         var handler = new HttpHandler("BP.WF.HttpHandler.WF_CCForm");
         handler.AddPara("Key", selectVal);

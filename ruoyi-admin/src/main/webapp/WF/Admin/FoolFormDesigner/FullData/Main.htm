@@ -67,10 +67,11 @@
 
 
             DBTypeChange();
-            $("#DDL_RequestMethod").val(en.Tag3);
-            var tag4 = en.Tag4;
-            tag4 = tag4.replace(/~/g, "'").replace(/'/g, "\"");
-            $("#TB_Post").val(tag4)
+            var requestMethod = en.GetPara("RequestMethod", "Get");
+            $("#DDL_RequestMethod").val(requestMethod);
+            var postContent = en.GetPara("PostContent", "");
+            postContent = postContent.replace(/~/g, "'").replace(/'/g, "\"");
+            $("#TB_Post").val(postContent)
         });
 
         function Save() {
@@ -87,7 +88,7 @@
             en.MyPK = thisPK;
             en.SetPKVal(en.MyPK);
             var i = en.RetrieveFromDBSources();
-            en.Tag3 = $("#DDL_RequestMethod").val();
+            en.SetPara("RequestMethod",$("#DDL_RequestMethod").val());
 
             en.FK_MapData = frmID;
             if (extType != "PageLoadFull") {
@@ -124,9 +125,9 @@
             en.Tag2 = tag2; //设置主表的SQL.
 
 
-            var tag4 = $("#TB_Post").val();
-            tag4 = tag4.replace(/"/g, "'").replace(/'/g, "~");
-            en.Tag4 = tag4;
+            var postContent = $("#TB_Post").val();
+            postContent = postContent.replace(/"/g, "'").replace(/'/g, "~");
+            en.SetPara("PostContent", postContent);
 
             if (i == 0)
                 en.Insert();
@@ -143,101 +144,101 @@
     </script>
 </head>
 <body>
-    <form id="cc">
-        <div id="bar">
-        </div>
-        <table style="width: 99%;">
-            <tr>
-                <td>数据源类型</td>
-                <td>
-                    <select id="DDL_DBType" name="DDL_DBType" onchange="DBTypeChange(this)">
-                        <option value="0">执行SQL</option>
-                        <option value="1">执行url返回JSON</option>
-                        <option value="2">执行CCFromRef.js返回JSON</option>
-                    </select>
-                </td>
-            </tr>
-            <tr id="DBSrc">
-                <td> 数据源</td>
-                <td>
-                    <select id="DDL_FK_DBSrc" name="DDL_FK_DBSrc">
-                    </select>
-                </td>
-            </tr>
-            <tr id="RequestMethod">
-                <td> 请求模式</td>
-                <td>
-                    <select id="DDL_RequestMethod" name="DDL_RequestMethod">
-                        <option value="Get">GET</option>
-                        <option value="Post">POST</option>
-                    </select>
-                </td>
-            </tr>
-            <tr>
-                <td colspan="2">
-                    填充主表数据数据源表达式(SQL/URL)
-                </td>
-            </tr>
-            <tr>
-                <td colspan="2">
-                    <textarea rows="4" name="TB_SQL" id="TB_SQL" style="width: 98%;"> </textarea>
-                </td>
-            </tr>
-            <tr class="Post">
-                <td colspan="2">
-                    POST请求参数
-                </td>
-            </tr>
-            <tr class="Post">
-                <td colspan="2">
-                    <textarea rows="4" name="TB_Post" id="TB_Post" style="width: 98%;"> </textarea>
-                </td>
-            </tr>
+<form id="cc">
+    <div id="bar">
+    </div>
+    <table style="width: 99%;">
+        <tr>
+            <td>数据源类型</td>
+            <td>
+                <select id="DDL_DBType" name="DDL_DBType" onchange="DBTypeChange(this)">
+                    <option value="0">执行SQL</option>
+                    <option value="1">执行url返回JSON</option>
+                    <option value="2">执行CCFromRef.js返回JSON</option>
+                </select>
+            </td>
+        </tr>
+        <tr id="DBSrc">
+            <td> 数据源</td>
+            <td>
+                <select id="DDL_FK_DBSrc" name="DDL_FK_DBSrc">
+                </select>
+            </td>
+        </tr>
+        <tr id="RequestMethod">
+            <td> 请求模式</td>
+            <td>
+                <select id="DDL_RequestMethod" name="DDL_RequestMethod">
+                    <option value="Get">GET</option>
+                    <option value="Post">POST</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                填充主表数据数据源表达式(SQL/URL)
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <textarea rows="4" name="TB_SQL" id="TB_SQL" style="width: 98%;"> </textarea>
+            </td>
+        </tr>
+        <tr class="Post">
+            <td colspan="2">
+                POST请求参数
+            </td>
+        </tr>
+        <tr class="Post">
+            <td colspan="2">
+                <textarea rows="4" name="TB_Post" id="TB_Post" style="width: 98%;"> </textarea>
+            </td>
+        </tr>
 
-            <tr id="okBack1">
-                <td colspan="4">
-                    <a href="javascript:ShowHidden('backFunction')">确定后执行的JS</a>,可以为空.
-                    <div id="backFunction" style="color: Gray; display: none">
-                        <ul>
-                            <li>该选项可以为空,弹出框确定后执行的JS，可以直接写方法名或者方法().</li>
-                        </ul>
-                    </div>
-                </td>
-            </tr>
-            <tr id="okBack2">
-                <td colspan="4">
-                    <input type="text" id="TB_Tag2" name="TB_Tag2" style="width: 99%;" />
-                </td>
-            </tr>
-        </table>
+        <tr id="okBack1">
+            <td colspan="4">
+                <a href="javascript:ShowHidden('backFunction')">确定后执行的JS</a>,可以为空.
+                <div id="backFunction" style="color: Gray; display: none">
+                    <ul>
+                        <li>该选项可以为空,弹出框确定后执行的JS，可以直接写方法名或者方法().</li>
+                    </ul>
+                </div>
+            </td>
+        </tr>
+        <tr id="okBack2">
+            <td colspan="4">
+                <input type="text" id="TB_Tag2" name="TB_Tag2" style="width: 99%;" />
+            </td>
+        </tr>
+    </table>
 
-        <br />
+    <br />
 
-        <fieldset>
-            <legend>SQL填写帮助.</legend>
-            <ul>
-                <li>必须返回一行数据的 SQL或者数据源. </li>
-                <li>返回的列名要与字段名进行对应，如果匹配的不管控件类型系统就会自动赋值.</li>
-                <li>
-                    实例： <font color="green">
-                        SELECT  Name as MingCheng, Tel as DianHua, Email FROM WF_EMP WHERE No='@Key'
-                    </font>
-                </li>
-                <li> @Key 就是指选择的主键. 是系统约定的标记. </li>
-            </ul>
+    <fieldset>
+        <legend>SQL填写帮助.</legend>
+        <ul>
+            <li>必须返回一行数据的 SQL或者数据源. </li>
+            <li>返回的列名要与字段名进行对应，如果匹配的不管控件类型系统就会自动赋值.</li>
+            <li>
+                实例： <font color="green">
+                SELECT  Name as MingCheng, Tel as DianHua, Email FROM WF_EMP WHERE No='@Key'
+            </font>
+            </li>
+            <li> @Key 就是指选择的主键. 是系统约定的标记. </li>
+        </ul>
 
-            <legend>URL填写帮助.</legend>
-            <ul>
-                <li>必须返回一行数据的的json格式的数据源. </li>
-                <li>返回的列名要与字段名进行对应，如果匹配的不管控件类型系统就会自动赋值.</li>
-                <li>实例：  <font color="green"> /App/Handler.ashx?DoType=EmpFull&Key=@Key </font></li>
-                <li> @Key 就是指选择的主键. 是系统约定的标记. </li>
-            </ul>
-            <legend> 该表单的字段 </legend>
+        <legend>URL填写帮助.</legend>
+        <ul>
+            <li>必须返回一行数据的的json格式的数据源. </li>
+            <li>返回的列名要与字段名进行对应，如果匹配的不管控件类型系统就会自动赋值.</li>
+            <li>实例：  <font color="green"> /App/Handler.ashx?DoType=EmpFull&Key=@Key </font></li>
+            <li> @Key 就是指选择的主键. 是系统约定的标记. </li>
+        </ul>
+        <legend> 该表单的字段 </legend>
 
-            <div id="FrmFileds"></div>
-        </fieldset>
+        <div id="FrmFileds"></div>
+    </fieldset>
 
-    </form>
+</form>
 </body>
 </html>
