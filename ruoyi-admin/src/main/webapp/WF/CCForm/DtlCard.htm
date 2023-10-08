@@ -386,8 +386,8 @@
                 hand.AddPara("EnsName", ensName);
                 hand.AddPara("RefOID", OID);
                 hand.AddPara("FK_Node", GetQueryString("FK_Node"));
-                var dtlData = hand.DoMethodReturnJSON("Dtl_DeleteRow");
-
+                var dtlData = hand.DoMethodReturnString("Dtl_DeleteRow");
+                debugger
                 if (dtlData.indexOf('err@') != -1) {
                     alert(dtlData);
                     return;
