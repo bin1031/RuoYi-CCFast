@@ -1033,4 +1033,40 @@ public class Json
 		ht.putAll(data);
 		return ht;
 	}
+	public static DataTable ConvertToDataTable(JSONArray dataArr) throws Exception {
+		if (dataArr == null || dataArr.size() <= 0)
+			return null;
+		DataTable dt = new DataTable();
+		DataRow row = null;
+		DataColumn dc = null;
+		int idx=0;
+		String key ="";
+		Object value=null;
+		for(int i = 0;i < dataArr.size();i++) {
+			JSONObject pjson = (JSONObject)dataArr.get(i);
+			@SuppressWarnings("unchecked")
+			Iterator<String> iterator = pjson.keys();
+			row = dt.NewRow();
+			dc = new DataColumn();
+			if(idx == 0){
+				while(iterator.hasNext())
+				{
+					key = (String) iterator.next();
+					dc.ColumnName = key;
+					value = pjson.get(key);
+					dt.Columns.Add(dc.ColumnName,value.getClass());
+					row.setValue(key, value);
+				}
+			}
+			idx++;
+			while(iterator.hasNext())
+			{
+				key = (String) iterator.next();
+				value = pjson.get(key);
+				row.setValue(key, value);
+			}
+			dt.Rows.add(i, row);
+		}
+		return dt;
+	}
 }

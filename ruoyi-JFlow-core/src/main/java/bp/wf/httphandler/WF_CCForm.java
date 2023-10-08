@@ -27,6 +27,11 @@ import java.io.*;
 
 import bp.wf.template.frm.MapFrmWps;
 import bp.wf.template.sflow.FrmSubFlowAttr;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.JsonNodeType;
+import net.sf.json.JSONArray;
+import net.sf.json.JSONObject;
 
 import javax.imageio.ImageIO;
 import javax.servlet.http.HttpServletRequest;
@@ -125,6 +130,11 @@ public class WF_CCForm extends  WebContralBase
 		SFDBSrc sfdb = null;
 		if (DataType.IsNullOrEmpty(dbsrc) == false && dbsrc.equals("local") == false)
 			sfdb = new SFDBSrc(dbsrc);
+		String dbType = me.getDBType(); //0 执行SQL 1 执行URL
+		String requestMesthod = me.GetParaString("RequestMethod"); // Get ,Post
+		String questbody = me.GetParaString("PostContent",""); //body
+		String type = "";
+
 		// key = "周";
 		switch (me.getExtType()) {
 			case MapExtXmlList.ActiveDDL: // 动态填充ddl.
@@ -147,64 +157,212 @@ public class WF_CCForm extends  WebContralBase
 			case MapExtXmlList.FullData: // 填充其他控件.
 				switch (this.GetRequestVal("DoTypeExt")) {
 					case "ReqCtrl":
-						// 获取填充 ctrl 值的信息.
-						sql = this.DealSQL(me.getDocOfSQLDeal(), key);
-						WebUser.SetSessionByKey("DtlKey", key);
-						if (sfdb != null)
-							dt = sfdb.RunSQLReturnTable(sql);
-						else
-							dt = DBAccess.RunSQLReturnTable(sql);
-
-						return JSONTODT(dt);
+						questbody = questbody.replace("'", "\"");
+						questbody = DealSQL(questbody, key);
+						questbody = questbody.replace("@fulltype", "0");
+						String urlCtrl = DealSQL(me.getDoc(), key);
+						String strCtrl = bp.tools.HttpClientUtil.doPost(urlCtrl, questbody,null);
+						JSONObject jsonCtrl = JSONObject.fromObject(strCtrl);
+						//code=0，表示请求成功，否则失败
+						if (jsonCtrl.get("code") == null)
+						{
+							return "err@执行URL返回结果失败";
+						}
+						if (jsonCtrl.get("code").toString().equals("0") == false)
+						{
+							return "err@执行URL返回结果失败";
+						}
+						String ctrlData = jsonCtrl.get("data").toString();
+						return ctrlData;
 					case "ReqDtlFullList":
 						/* 获取填充的从表集合. */
 						DataTable dtDtl = new DataTable("Head");
 						dtDtl.Columns.Add("Dtl", String.class);
+						type = me.GetValStringByKey("Tag6");
+						if (type.equals("1") && dbType.equals("1"))
+						{
+							String url = DealSQL(me.getTag1(), key);
+							String result = "";
+							if (requestMesthod.toLowerCase().equals("get"))
+							{
+								result = DataType.ReadURLContext(url, 9000);
+							}
+							else
+							{
+								questbody = questbody.replace("'", "\"");
+								questbody = DealSQL(questbody, key);
+								questbody = questbody.replace("@fulltype", "1");
+								result = bp.tools.HttpClientUtil.doPost(url, questbody,null);
+							}
+							if (DataType.IsNullOrEmpty(result) == true)
+							{
+								return "err@请求失败";
+							}
+							//数据序列化
+							JSONObject jsonData = JSONObject.fromObject(result);
+							//code=0，表示请求成功，否则失败
+							if (jsonData.get("code").toString().equals("0") == false)
+							{
+								return "err@执行URL返回结果失败";
+							}
+							String data = jsonData.get("data").toString();
+							ObjectMapper objectMapper = new ObjectMapper();
+
+							// 解析JSON数据
+							JsonNode jToken = objectMapper.readTree(data);
+
+
+							//JToken jToken = JToken.Parse(postData);
+							if (jToken.getNodeType() == JsonNodeType.OBJECT)
+							{
+								JSONObject jsonItem =JSONObject.fromObject(data);
+								for (Object item : jsonItem.keySet()) {
+									String value = jsonItem.getString(item.toString());
+									jToken = objectMapper.readTree(value);
+									//判断值是不是集合
+									if(jToken.getNodeType() != JsonNodeType.ARRAY)
+										continue;
+									JSONArray arr = JSONArray.fromObject(value);
+									if(arr.size() == 0)
+										continue;
+									dt = Json.ConvertToDataTable(arr);
+									MapDtl dtl = new MapDtl();
+									dtl.setNo(item.toString());
+									int i = dtl.RetrieveFromDBSources();
+									if (i == 0)
+									{
+										continue;
+									}
+
+									try
+									{
+										DBAccess.RunSQL("DELETE FROM " + dtl.getPTable() + " WHERE RefPK=" + oid);
+									}
+									catch (RuntimeException ex)
+									{
+										GEDtl mydtl = new GEDtl(dtl.getNo());
+										mydtl.CheckPhysicsTable();
+									}
+
+									for (DataRow dr : dt.Rows)
+									{
+										GEDtl mydtl = new GEDtl(dtl.getNo());
+										for (DataColumn dc : dt.Columns)
+										{
+											mydtl.SetValByKey(dc.ColumnName, dr.get(dc.ColumnName).toString());
+										}
+										mydtl.setRefPKInt(Integer.parseInt(oid));
+										if (mydtl.getOID() > 100)
+										{
+											mydtl.InsertAsOID(mydtl.getOID());
+										}
+										else
+										{
+											mydtl.setOID(0);
+											mydtl.Insert();
+										}
+
+									}
+									DataRow drRe = dtDtl.NewRow();
+									drRe.setValue(0, dtl.getNo());
+									dtDtl.Rows.add(drRe);
+								}
+							}
+							return Json.ToJson(dtDtl);
+						}
 						String[] strsDtl = me.getTag1().split("[$]", -1);
-						for (String str : strsDtl) {
-							if (DataType.IsNullOrEmpty(str)) {
+						for (String str : strsDtl)
+						{
+							if (DataType.IsNullOrEmpty(str))
+							{
 								continue;
 							}
 
 							String[] ss = str.split("[:]", -1);
 							String fk_dtl = ss[0];
-							if (ss[1] == null || ss[1].equals("")) {
+							MapDtl dtl = new MapDtl(fk_dtl);
+							String mysql = str.replace(dtl.getNo() + ":", "");
+							if (Objects.equals(mysql, "") || mysql == null)
+							{
 								continue;
 							}
-							Object tempVar = WebUser.GetSessionByKey("DtlKey", null);
-							String dtlKey = tempVar instanceof String ? (String) tempVar : null;
-							if (dtlKey == null) {
+							String dtlKey = this.GetRequestVal("DtlKey");
+							if (dtlKey == null)
+							{
 								dtlKey = key;
 							}
-							String mysql = DealSQL(ss[1], dtlKey);
+							if (dtlKey.indexOf(",") != -1)
+							{
+								dtlKey = "'" + dtlKey.replace(",", "','") + "'";
+							}
+							mysql = DealSQL(mysql, dtlKey);
+							if (mysql.length() <= 10)
+							{
+								continue;
+							}
+							if (mysql.contains("@"))
+							{
+								return "请求的语句" + mysql + "还有未替换的@符号";
+							}
 
 							GEDtls dtls = new GEDtls(fk_dtl);
-							MapDtl dtl = new MapDtl(fk_dtl);
 
 							DataTable dtDtlFull = null;
+							if (me.getDBType().equals("0"))
+							{
+								try
+								{
+									if (sfdb != null)
+									{
+										dtDtlFull = sfdb.RunSQLReturnTable(mysql);
+									}
+									else
+									{
+										dtDtlFull = DBAccess.RunSQLReturnTable(mysql);
+									}
+								}
+								catch (RuntimeException ex)
+								{
+									throw new RuntimeException("err@执行填充从表出现错误,[" + dtl.getNo() + " - " + dtl.getName() + "]设置的SQL" + mysql);
+								}
+							}
+							if (me.getDBType().equals("1"))
+							{
+								String json = DataType.ReadURLContext(mysql, 8000);
+								if (DataType.IsNullOrEmpty(json) == true)
+								{
+									return "err@执行URL没有返回结果值";
+								}
+
+								dtDtlFull = Json.ToDataTable(json);
+							}
 
 							try
 							{
-								if (sfdb != null)
-									dtDtlFull = sfdb.RunSQLReturnTable(mysql);
-								else
-									dtDtlFull = DBAccess.RunSQLReturnTable(mysql);
+								DBAccess.RunSQL("DELETE FROM " + dtl.getPTable() + " WHERE RefPK=" + oid);
 							}
-							catch (Exception ex)
+							catch (RuntimeException ex)
 							{
-								throw new Exception("err@执行填充从表出现错误,[" + dtl.getNo() + " - " + dtl.getName() + "]设置的SQL" + mysql);
-							}
-							DBAccess.RunSQL("DELETE FROM " + dtl.getPTable() + " WHERE RefPK=" + oid);
-							for (DataRow dr : dtDtlFull.Rows) {
 								GEDtl mydtl = new GEDtl(fk_dtl);
+								mydtl.CheckPhysicsTable();
+							}
+
+							for (DataRow dr : dtDtlFull.Rows)
+							{
+								GEDtl mydtl = new GEDtl(fk_dtl);
+								//  mydtl.OID = dtls.Count + 1;
 								dtls.AddEntity(mydtl);
-								for (DataColumn dc : dtDtlFull.Columns) {
-									mydtl.SetValByKey(dc.ColumnName, dr.getValue(dc.ColumnName).toString());
+								for (DataColumn dc : dtDtlFull.Columns)
+								{
+									mydtl.SetValByKey(dc.ColumnName, dr.get(dc.ColumnName).toString());
 								}
 								mydtl.setRefPKInt(Integer.parseInt(oid));
-								if (mydtl.getOID() > 100) {
+								if (mydtl.getOID() > 100)
+								{
 									mydtl.InsertAsOID(mydtl.getOID());
-								} else {
+								}
+								else
+								{
 									mydtl.setOID(0);
 									mydtl.Insert();
 								}
@@ -214,7 +372,7 @@ public class WF_CCForm extends  WebContralBase
 							drRe.setValue(0, fk_dtl);
 							dtDtl.Rows.add(drRe);
 						}
-						return JSONTODT(dtDtl);
+						return Json.ToJson(dtDtl);
 					case "ReqDDLFullList":
 						/* 获取要个性化填充的下拉框. */
 						DataTable dt1 = new DataTable("Head");

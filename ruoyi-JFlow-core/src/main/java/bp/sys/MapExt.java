@@ -5,6 +5,7 @@ import bp.web.*;
 import bp.en.*;
 import bp.difference.*;
 import bp.wf.template.SQLTemplateAttr;
+import net.sf.json.JSONObject;
 
 import java.util.Hashtable;
 
@@ -782,18 +783,41 @@ public class MapExt extends EntityMyPK
 	 @return 
 	*/
 	public final String GetDataTableByField(String field, String paras, String sqlWhere, String oid) throws Exception {
-		//执行SQL获取
-		if (this.getDBType().equals("0") == false)
-			return "err@数据源类型不是按照SQL查询,DBType="+this.getDBType();
+
+
 		if(DBAccess.IsExitsTableCol("Sys_MapExt",field)==false)
 			return "err@传的参数不正确,Field=" + field+"在Sys_MapExt表中不存在";
 
 		String sql = this.GetValStringByKey(field);
 		if (DataType.IsNullOrEmpty(sql) == true)
-			return "err@字段" + field + "执行的SQL为空";
+			return "err@字段" + field + "执行的内容为空";
 		GEEntity en = null;
 		if (DataType.IsNullOrEmpty(oid) == false && oid.contains("_") == false)
 			en = new GEEntity(this.getFK_MapData(), Long.parseLong(oid));
+
+		String requestMesthod = this.GetParaString("RequestMethod","Get"); // Get ,Post
+		if(this.getDBType().equals("1") && requestMesthod.toLowerCase().equals("post")){
+			String questbody = this.GetParaString("PostContent",""); //body
+			questbody = questbody.replace("'", "\"");
+			questbody = DealExp(questbody, paras,en);
+			String urlCtrl = DealExp(sql, paras,en);
+			String strCtrl = bp.tools.HttpClientUtil.doPost(urlCtrl, questbody,null);
+			JSONObject jsonCtrl = JSONObject.fromObject(strCtrl);
+			//code=0，表示请求成功，否则失败
+			if (jsonCtrl.get("code") == null)
+			{
+				return "err@执行URL返回结果失败";
+			}
+			if (jsonCtrl.get("code").toString().equals("0") == false)
+			{
+				return "err@执行URL返回结果失败";
+			}
+			String ctrlData = jsonCtrl.get("data").toString();
+			return ctrlData;
+		}
+		//执行SQL获取
+		if (this.getDBType().equals("0") == false)
+			return "err@数据源类型不是按照SQL查询,DBType="+this.getDBType();
 		if (this.getExtType() == MapExtXmlList.FullData && field.equals("Tag")==true)
 		{
 			String[] strs = sql.split("$");
