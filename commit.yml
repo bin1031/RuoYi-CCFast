@@ -3,39 +3,27 @@ branches: {
   }
 fileChange:
   /ruoyi-admin:
-    newFile: !uuid '943c14990b7ccbb726827b6c029bc80902b7a7df'
-    oldFile: !uuid 'fc8a519dbb62c41c58bcc64b0abdf389d22cfdd2'
+    newFile: !uuid 'dc8c7b00fb7ff5634c8a6c2b3745a29216cf9aa1'
+    oldFile: !uuid '943c14990b7ccbb726827b6c029bc80902b7a7df'
   /ruoyi-admin/src:
-    newFile: !uuid 'c42b2467d8d29e1a38022762d85f82428a5e4677'
-    oldFile: !uuid '2c429f8f58d3c3fb565356f95bdc08eea10a0f62'
+    newFile: !uuid 'da312e4b8ff65249976f8bc82bcda560c456532d'
+    oldFile: !uuid 'c42b2467d8d29e1a38022762d85f82428a5e4677'
   /ruoyi-admin/src/main:
-    newFile: !uuid '29d7f88b7cc14431b4fd51360922557d12574b20'
-    oldFile: !uuid '3736e26c655479b640f6e57c70ef306918108ac6'
+    newFile: !uuid '063e0d393961f044297186631395032937531870'
+    oldFile: !uuid '29d7f88b7cc14431b4fd51360922557d12574b20'
   /ruoyi-admin/src/main/webapp:
-    newFile: !uuid '9d5466f86171cba8cf845f98a8f50b8da87e1344'
-    oldFile: !uuid '57f76e864b4d3c1015ee3666559877a57eb565f5'
+    newFile: !uuid 'f38d3362f297461ec91dc6ae7b8a1e689be99bd6'
+    oldFile: !uuid '9d5466f86171cba8cf845f98a8f50b8da87e1344'
   /ruoyi-admin/src/main/webapp/WF:
-    newFile: !uuid '16e91cca106c59f071492df2ea5f4bc0c3c54ba3'
-    oldFile: !uuid 'cbfcc3a436c0b1ff3825778fa3fdc02aba857193'
-  /ruoyi-admin/src/main/webapp/WF/Admin:
-    newFile: !uuid 'b363996a180485557a9fcc71b603c06c394bf966'
-    oldFile: !uuid '845d825d9974738d1eb99c4ac4810be54b17c412'
-  /ruoyi-admin/src/main/webapp/WF/Admin/FoolFormDesigner:
-    newFile: !uuid 'b56ddf61f77de523dedc9f676ac2ed027845879d'
-    oldFile: !uuid 'b103541e2451959c7a8bbb6401a3bc3098d1b667'
-  /ruoyi-admin/src/main/webapp/WF/Admin/FoolFormDesigner/FullData:
-    newFile: !uuid '1d9e1da7b7eb7a1f2dc4f4947dc1ba828ad3daab'
-    oldFile: !uuid 'cea09e11eab3eb3489f363ed39b70d4837a9689c'
-  /ruoyi-admin/src/main/webapp/WF/Admin/FoolFormDesigner/FullData/Main.htm:
-    newFile: !uuid '059e2d8b0137159585e307437cd87fb3e4f34f74'
-    oldFile: !uuid '2b60fa6423ca48eff573b31a5a0ac8f7842f2426'
+    newFile: !uuid '780d1fb363c20e46ab64a0c60e2733ba3b9b0051'
+    oldFile: !uuid '16e91cca106c59f071492df2ea5f4bc0c3c54ba3'
   /ruoyi-admin/src/main/webapp/WF/CCForm:
-    newFile: !uuid 'aaf31c089c16f1d741782d1949ec66107768fed3'
-    oldFile: !uuid '633360db70229c7dfefb882b3bb82e4333334b81'
-  /ruoyi-admin/src/main/webapp/WF/CCForm/MapExt2021.js:
-    newFile: !uuid '5e008cba43800f3f6f4a19de17f94e6774ddedac'
-    oldFile: !uuid 'af05503244d2460bf3fd3f8f3e8e935d96b989c4'
-gitCommitId: !uuid '2d2907bffd1c8a34f5fb388d9397d2b3c649a909'
+    newFile: !uuid '41dfafad29a7247a4fe3ef0cebab2daeb306fdb6'
+    oldFile: !uuid 'aaf31c089c16f1d741782d1949ec66107768fed3'
+  /ruoyi-admin/src/main/webapp/WF/CCForm/DtlCard.htm:
+    newFile: !uuid '91a0c5c6f34f0727b4c88df40ba47e45bcc80cdb'
+    oldFile: !uuid 'b708f7bfe59666bbbdd3b1038fbdc96d98a59146'
+gitCommitId: !uuid '89b3f9aa92fab2a2cf9cb01132c8bbd8b6e30d5c'
 renames: {
   }
-revisionId: 137
+revisionId: 138
