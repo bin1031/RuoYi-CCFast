@@ -3,33 +3,27 @@ branches: {
   }
 fileChange:
   /ruoyi-JFlow-core:
-    newFile: !uuid 'e212776b7111a6b7355e538e6220979ed5c5fd4a'
-    oldFile: !uuid 'a1cb7747388b5660751f1559430484719582227a'
+    newFile: !uuid '4a909becebde556cf212751558b48c6a257b36e3'
+    oldFile: !uuid 'e212776b7111a6b7355e538e6220979ed5c5fd4a'
   /ruoyi-JFlow-core/src:
-    newFile: !uuid 'bf67013208345865a1bd49e935ca7df5ee137c49'
-    oldFile: !uuid '63e6ba589ac9a76675d8e8545e232f425afe9c82'
+    newFile: !uuid '102d8c8e16726cca2fc41085751bd423a4968f02'
+    oldFile: !uuid 'bf67013208345865a1bd49e935ca7df5ee137c49'
   /ruoyi-JFlow-core/src/main:
-    newFile: !uuid 'b4bd154489b52dc6f0ac3b559205f7290a2546b6'
-    oldFile: !uuid 'f44db657b2e64a5f127c682d44319878d83e280c'
+    newFile: !uuid 'd96b51da38daba3aa5968e6e4a1a842661630cec'
+    oldFile: !uuid 'b4bd154489b52dc6f0ac3b559205f7290a2546b6'
   /ruoyi-JFlow-core/src/main/java:
-    newFile: !uuid '40f4d847aa0e28a89732b1804c4806784acafd70'
-    oldFile: !uuid '0faa281df841d2d1612194aa42bcfeec6100ecab'
+    newFile: !uuid 'aa95031043eabee892b2d4791d6ca3e1de6e2312'
+    oldFile: !uuid '40f4d847aa0e28a89732b1804c4806784acafd70'
   /ruoyi-JFlow-core/src/main/java/bp:
-    newFile: !uuid '788c13704bff767816733a268ad27de3950bd688'
-    oldFile: !uuid '7176d1104609b2f585e30d7f8051e3952f6712ce'
+    newFile: !uuid '27044ac484037cd821d3797941c04de540ae8301'
+    oldFile: !uuid '788c13704bff767816733a268ad27de3950bd688'
   /ruoyi-JFlow-core/src/main/java/bp/wf:
-    newFile: !uuid 'a8f245c96bc0862adfcb89c95ddba61f0c0f92b6'
-    oldFile: !uuid '3ceaf9d6247f882d574989f3dda85b8104aeaabe'
-  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler:
-    newFile: !uuid '0c97c8273902d8455671d5dc7b4fa2e9a5ab594c'
-    oldFile: !uuid 'fa6143ef50058cf52d9147aea74cab6d7ba68f3d'
-  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_Admin_FoolFormDesigner.java:
-    newFile: !uuid 'c847491f8712ad9e81c9b6b0e47993ee8efcbb32'
-    oldFile: !uuid '7b9e1dfbb50b6332200976a119fd35ec1709769d'
-  /ruoyi-JFlow-core/src/main/java/bp/wf/httphandler/WF_CCForm.java:
-    newFile: !uuid 'f9c31bcd93a2d19daa4d75965bc2b80c4f14653e'
-    oldFile: !uuid '45155da0cdf2b8474f247a799aa0b57eee61799c'
-gitCommitId: !uuid 'dbf7c6e1002e05c424037d56d899d048841cc3bf'
+    newFile: !uuid '73e109e8dcc9ab1b34b36c9d90984e79d7bf34f5'
+    oldFile: !uuid 'a8f245c96bc0862adfcb89c95ddba61f0c0f92b6'
+  /ruoyi-JFlow-core/src/main/java/bp/wf/WorkNode.java:
+    newFile: !uuid '527acb9407a8afb0c13a138fce4f79db3d553cdd'
+    oldFile: !uuid '6e2d51779cb60a96034ed7ae6e95c344cae7c9bb'
+gitCommitId: !uuid '6f1d1ed46ce6b537a858d23642e93cb51a738aeb'
 renames: {
   }
-revisionId: 139
+revisionId: 140
