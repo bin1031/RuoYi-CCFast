@@ -3,27 +3,75 @@ branches: {
   }
 fileChange:
   /ruoyi-admin:
-    newFile: !uuid '9e59c075a52834bc16371f5e00b68a1f8b34f7ea'
-    oldFile: !uuid '23f57a5c24eda15d731bd82b7d0e2127cb85421d'
+    newFile: !uuid '53f8250a01ec305cf46f6e58fb97d903f162dca7'
+    oldFile: !uuid '9e59c075a52834bc16371f5e00b68a1f8b34f7ea'
   /ruoyi-admin/src:
-    newFile: !uuid 'cc4887d6664e9fc54284a6a03562f7863e8ad713'
-    oldFile: !uuid '787086e8eba76781fd7842631af911c366f970e2'
+    newFile: !uuid '34b73bf7b1651c25e742b417918df9fdaa70c8ce'
+    oldFile: !uuid 'cc4887d6664e9fc54284a6a03562f7863e8ad713'
   /ruoyi-admin/src/main:
-    newFile: !uuid 'df482a451b1288619f7d265348e2471c8b064c5a'
-    oldFile: !uuid '742855fb5bd05db185fad22a3625389cb08d4eff'
+    newFile: !uuid '2748260c7126ebc8fe9b3c063f4377d2839f7014'
+    oldFile: !uuid 'df482a451b1288619f7d265348e2471c8b064c5a'
   /ruoyi-admin/src/main/webapp:
-    newFile: !uuid 'b2a030c78526e22d4c7d8524faa22540c638621c'
-    oldFile: !uuid 'f0c35ee78a6ff20c9d86e68d4cef748a61f567f6'
+    newFile: !uuid 'd537b23b1773036acab27d8af7ab154f256790f4'
+    oldFile: !uuid 'b2a030c78526e22d4c7d8524faa22540c638621c'
   /ruoyi-admin/src/main/webapp/WF:
-    newFile: !uuid 'bf32d6bee8f4b3e3e181e09a207f5165830f73c7'
-    oldFile: !uuid 'dc5c17d56d55828d35189e047275217f3ea375d6'
+    newFile: !uuid 'eea82637f00414fd7a1e27d067b9053cd38d9017'
+    oldFile: !uuid 'bf32d6bee8f4b3e3e181e09a207f5165830f73c7'
+  /ruoyi-admin/src/main/webapp/WF/Admin:
+    newFile: !uuid '0c8a9eec74b1d6d66b5b8aa5bb4486a98f0ae982'
+    oldFile: !uuid '4553edf34d9af8f0347a94352d06ee2b738d69ee'
+  /ruoyi-admin/src/main/webapp/WF/Admin/CCBPMDesigner:
+    newFile: !uuid '51c09af0c30202c56119b418b7eeaab57698c94f'
+    oldFile: !uuid 'b36dd36a5a251bb3237ca30c1b57911d44cbf8b1'
+  /ruoyi-admin/src/main/webapp/WF/Admin/CCBPMDesigner/Designer.htm:
+    newFile: !uuid '8e33e23e424243a7e78af3a22016a7ae36bd6cc2'
+    oldFile: !uuid '3a3584aba5754b3228ad89050a112f0446b8b3e8'
+  /ruoyi-admin/src/main/webapp/WF/CC.htm:
+    newFile: !uuid 'a5e363576b5c9525d5a38c2560a530aebf51f252'
+    oldFile: !uuid 'fd00aff134a53ba012639272c1c092d3bc00f1a2'
+  /ruoyi-admin/src/main/webapp/WF/CCBill:
+    newFile: !uuid '95fc3f43091064083f76d48ed2899504c21399fb'
+    oldFile: !uuid 'a2276d84373996e182fd62f31f3daabd03519301'
+  /ruoyi-admin/src/main/webapp/WF/CCBill/MyDictFrameWork.js:
+    newFile: !uuid 'a9868d93e5388f6018da9d3b7bff19b873bbbefd'
+    oldFile: !uuid '3b012626d22346b11f0d5b849ac858f17583a76d'
+  /ruoyi-admin/src/main/webapp/WF/CCBill/Opt:
+    newFile: !uuid '7ab761bb2068452e96a012b5e5da5eb833ba735c'
+    oldFile: !uuid 'f9e767f41209b134e14684d8c112760176840da0'
+  /ruoyi-admin/src/main/webapp/WF/CCBill/Opt/Bill.htm:
+    newFile: !uuid '54ba1e79d5a61bb449b65e7d0e3fed173a49e7bc'
+    oldFile: !uuid '38c84af24bba5c375727000268ca1cf75969343c'
+  /ruoyi-admin/src/main/webapp/WF/CCBill/OptOneFlow:
+    newFile: !uuid 'ae9323d435c2dc253fd4d6d1f87b486cba0ba22d'
+    oldFile: !uuid '9e37404606e0a4d2d0e7576c73ec064ff5c5a5d1'
+  /ruoyi-admin/src/main/webapp/WF/CCBill/OptOneFlow/FlowBaseData.htm:
+    newFile: !uuid '263d51fdea0245a468e30286abc966793be7c201'
+    oldFile: !uuid '78ac11909c3c93ba72860a36fda50fc1fcc518ab'
+  /ruoyi-admin/src/main/webapp/WF/CCBill/OptOneFlow/FlowEtc.htm:
+    newFile: !uuid '7ef2cbc581849383cecd76c00c71fd7f3debaa5f'
+    oldFile: !uuid '93343b9a530306fa62561f520b56d63fcdfcfd02'
+  /ruoyi-admin/src/main/webapp/WF/CCBill/SearchTree.htm:
+    newFile: !uuid '7f7f584600a4624a44911a5252def28301ae276b'
+    oldFile: !uuid 'a77a490a20cc24e5f875718ee13c9cd5c963dc42'
+  /ruoyi-admin/src/main/webapp/WF/CCForm:
+    newFile: !uuid 'd82f4ba36e06134b981bf426f6cc2d181b8cff1d'
+    oldFile: !uuid '41dfafad29a7247a4fe3ef0cebab2daeb306fdb6'
+  /ruoyi-admin/src/main/webapp/WF/CCForm/DtlCard.htm:
+    newFile: !uuid '64962c87008eaa804287ed4ec8f4caffdadff8ec'
+    oldFile: !uuid '91a0c5c6f34f0727b4c88df40ba47e45bcc80cdb'
+  /ruoyi-admin/src/main/webapp/WF/MyFrm.htm:
+    newFile: !uuid '95adfec3c90574b5ae6bb82428fa9be60717cb3f'
+    oldFile: !uuid '53e13a1f9cbac7765e6b637489dfd087b0b426df'
   /ruoyi-admin/src/main/webapp/WF/WorkOpt:
-    newFile: !uuid '0dbed3707a4457d293d02ba19212f4fc1bc28f8b'
-    oldFile: !uuid 'e37a59ed7b9946c9a8dd0dd371d3099d1d5845e7'
-  /ruoyi-admin/src/main/webapp/WF/WorkOpt/Accepter.htm:
-    newFile: !uuid '687c5585b895759389c344fc0a0e09a8227c50c3'
-    oldFile: !uuid '088d4904fbfa5b665fa84ca449d7bd6aac80f22d'
-gitCommitId: !uuid '1edfd75adac4c9c6d1a4fe93f48c85fc3aa0e528'
+    newFile: !uuid '92b80c00bd52c80ab9b65845535c4cc5622a7a5f'
+    oldFile: !uuid '0dbed3707a4457d293d02ba19212f4fc1bc28f8b'
+  /ruoyi-admin/src/main/webapp/WF/WorkOpt/AccepterOfGener.htm:
+    newFile: !uuid '20fb95142df4f7a6100348ff3fa24e456e89031f'
+    oldFile: !uuid 'b045111fb2bd9f4517ef44532e30780f81b4953a'
+  /ruoyi-admin/src/main/webapp/WF/WorkOpt/SelectEmps.htm:
+    newFile: !uuid '3b29a30c909bc4ad241c3c0595b93760e6f13233'
+    oldFile: !uuid '8fe8c7b51c9f156393c4dc3af44eb8abea07665d'
+gitCommitId: !uuid 'a759a585ac9dc73d029fcede606ac7bc50a763e2'
 renames: {
   }
-revisionId: 142
+revisionId: 143
