@@ -703,7 +703,7 @@ public class WorkNode
 				// 判断是否有审核组件，把审核信息存储在Msg中 @yuan
 				if (this.getHisNode().getFrmWorkCheckSta() == FrmWorkCheckSta.Enable) {
 					// 获取审核组件信息
-					String sql = "SELECT Msg,WriteDB From ND" + Integer.parseInt(this.getHisNode().getFK_Flow())
+					String sql = "SELECT Msg,MyPK From ND" + Integer.parseInt(this.getHisNode().getFK_Flow())
 							+ "Track Where WorkID=" + t.getWorkID() + " AND FID=" + t.getFID() + " AND ActionType="
 							+ ActionType.WorkCheck.getValue() + " AND NDFrom=" + this.getHisNode().getNodeID()
 							+ " AND EmpFrom='" + WebUser.getNo() + "' Order By RDT DESC";
@@ -865,7 +865,7 @@ public class WorkNode
 				// 判断是否有审核组件，把审核信息存储在Msg中 @yuan
 				if (this.getHisNode().getFrmWorkCheckSta() == FrmWorkCheckSta.Enable) {
 					// 获取审核组件信息
-					String sql = "SELECT Msg,WriteDB From ND" + Integer.parseInt(this.getHisNode().getFK_Flow())
+					String sql = "SELECT Msg,MyPK From ND" + Integer.parseInt(this.getHisNode().getFK_Flow())
 							+ "Track Where WorkID=" + t.getWorkID() + " AND FID=" + t.getFID() + " AND ActionType="
 							+ ActionType.WorkCheck.getValue() + " AND NDFrom=" + this.getHisNode().getNodeID()
 							+ " AND EmpFrom='" + WebUser.getNo() + "' Order By RDT DESC";
@@ -9678,7 +9678,7 @@ public class WorkNode
 				// 判断是否有审核组件，把审核信息存储在Msg中 @yuan
 				if (this.getHisNode().getFrmWorkCheckSta() == FrmWorkCheckSta.Enable) {
 					// 获取审核组件信息
-					String sql = "SELECT Msg,WriteDB From ND" + Integer.parseInt(this.getHisNode().getFK_Flow())
+					String sql = "SELECT Msg,MyPK From ND" + Integer.parseInt(this.getHisNode().getFK_Flow())
 							+ "Track Where WorkID=" + t.getWorkID() + " AND FID=" + t.getFID() + " AND ActionType="
 							+ ActionType.WorkCheck.getValue() + " AND NDFrom=" + this.getHisNode().getNodeID()
 							+ " AND EmpFrom='" + WebUser.getNo() + "' Order By RDT DESC";

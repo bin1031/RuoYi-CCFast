@@ -606,8 +606,8 @@ public class Track extends bp.en.Entity
 			else
 			{
 				if(DBAccess.IsExitsTableCol(ptable,"WriteDB")==true){
-					sql = "SELECT WriteDB From " + ptable + " WHERE MyPK='" + this.getMyPK() + "'";
-					DBAccess.SaveBigTextToDB(this.WriteDB, ptable, "MyPK", this.getMyPK(), "WriteDB");
+					sql = "SELECT WriteDB From " + ptable + " WHERE MyPK='" + this.WriteDB + "'";
+					DBAccess.SaveBigTextToDB(DBAccess.RunSQLReturnStringIsNull(sql, ""), ptable, "MyPK", this.getMyPK(), "WriteDB");
 				}
 			}
 
