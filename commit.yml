@@ -2,31 +2,28 @@
 branches: {
   }
 fileChange:
-  /ruoyi-JFlow-core:
-    newFile: !uuid '49d70978bc5a0381000dd39877885426c74c2b7c'
-    oldFile: !uuid '4a909becebde556cf212751558b48c6a257b36e3'
-  /ruoyi-JFlow-core/src:
-    newFile: !uuid '0115b47b95c31bd80f58185d10453a4f89631a55'
-    oldFile: !uuid '102d8c8e16726cca2fc41085751bd423a4968f02'
-  /ruoyi-JFlow-core/src/main:
-    newFile: !uuid 'c65c8cc63783be763af67cd7a74f3ca08d3b954f'
-    oldFile: !uuid 'd96b51da38daba3aa5968e6e4a1a842661630cec'
-  /ruoyi-JFlow-core/src/main/java:
-    newFile: !uuid '07c81f37b23299ea558e3de851a92ac5096a4ccd'
-    oldFile: !uuid 'aa95031043eabee892b2d4791d6ca3e1de6e2312'
-  /ruoyi-JFlow-core/src/main/java/bp:
-    newFile: !uuid '7be04420159e494c5c50b51e517347c36913debe'
-    oldFile: !uuid '27044ac484037cd821d3797941c04de540ae8301'
-  /ruoyi-JFlow-core/src/main/java/bp/wf:
-    newFile: !uuid '3f83aec910721f0bfc21d25347056877f87caf51'
-    oldFile: !uuid '73e109e8dcc9ab1b34b36c9d90984e79d7bf34f5'
-  /ruoyi-JFlow-core/src/main/java/bp/wf/Track.java:
-    newFile: !uuid 'efdc42a52c6a1bceadc140b01187aafabf0e69c2'
-    oldFile: !uuid '7226e18522e58ca811bad20f5adad94b492d47f4'
-  /ruoyi-JFlow-core/src/main/java/bp/wf/WorkNode.java:
-    newFile: !uuid '6e2d51779cb60a96034ed7ae6e95c344cae7c9bb'
-    oldFile: !uuid '527acb9407a8afb0c13a138fce4f79db3d553cdd'
-gitCommitId: !uuid '114ef9e81288865975fd131aa5a89d7fc6517445'
+  /ruoyi-admin:
+    newFile: !uuid '46ea5360eb599ab14c27e3affe19fa317158059f'
+    oldFile: !uuid '53f8250a01ec305cf46f6e58fb97d903f162dca7'
+  /ruoyi-admin/src:
+    newFile: !uuid '75f14d921afd398c1a150b0847804cc432d70bc2'
+    oldFile: !uuid '34b73bf7b1651c25e742b417918df9fdaa70c8ce'
+  /ruoyi-admin/src/main:
+    newFile: !uuid '8b0dda29c411222d6cdf3b46f3f00d2909f03cd6'
+    oldFile: !uuid '2748260c7126ebc8fe9b3c063f4377d2839f7014'
+  /ruoyi-admin/src/main/webapp:
+    newFile: !uuid '6699bad1ac7214f6a2bb68ba63e7df5688588e63'
+    oldFile: !uuid 'd537b23b1773036acab27d8af7ab154f256790f4'
+  /ruoyi-admin/src/main/webapp/WF:
+    newFile: !uuid '6850b0c44640d1eea36cfdfba1b1505a50eaf1de'
+    oldFile: !uuid 'eea82637f00414fd7a1e27d067b9053cd38d9017'
+  /ruoyi-admin/src/main/webapp/WF/CCForm:
+    newFile: !uuid '58d040ff6ed6810921835f8ac6ed7d4a80ce7d4c'
+    oldFile: !uuid 'd82f4ba36e06134b981bf426f6cc2d181b8cff1d'
+  /ruoyi-admin/src/main/webapp/WF/CCForm/Dtl2017.htm:
+    newFile: !uuid 'dcb3ddf29153123759998f2bba148d158941a88b'
+    oldFile: !uuid 'ba6aa665ccf9d47258b0b45a5f2ed1b217a59df2'
+gitCommitId: !uuid '7dd4f99ac35404471165e730bd6fb629953e7c29'
 renames: {
   }
-revisionId: 144
+revisionId: 145
