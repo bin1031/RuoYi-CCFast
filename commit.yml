@@ -2,28 +2,10 @@
 branches: {
   }
 fileChange:
-  /ruoyi-admin:
-    newFile: !uuid '46ea5360eb599ab14c27e3affe19fa317158059f'
-    oldFile: !uuid '53f8250a01ec305cf46f6e58fb97d903f162dca7'
-  /ruoyi-admin/src:
-    newFile: !uuid '75f14d921afd398c1a150b0847804cc432d70bc2'
-    oldFile: !uuid '34b73bf7b1651c25e742b417918df9fdaa70c8ce'
-  /ruoyi-admin/src/main:
-    newFile: !uuid '8b0dda29c411222d6cdf3b46f3f00d2909f03cd6'
-    oldFile: !uuid '2748260c7126ebc8fe9b3c063f4377d2839f7014'
-  /ruoyi-admin/src/main/webapp:
-    newFile: !uuid '6699bad1ac7214f6a2bb68ba63e7df5688588e63'
-    oldFile: !uuid 'd537b23b1773036acab27d8af7ab154f256790f4'
-  /ruoyi-admin/src/main/webapp/WF:
-    newFile: !uuid '6850b0c44640d1eea36cfdfba1b1505a50eaf1de'
-    oldFile: !uuid 'eea82637f00414fd7a1e27d067b9053cd38d9017'
-  /ruoyi-admin/src/main/webapp/WF/CCForm:
-    newFile: !uuid '58d040ff6ed6810921835f8ac6ed7d4a80ce7d4c'
-    oldFile: !uuid 'd82f4ba36e06134b981bf426f6cc2d181b8cff1d'
-  /ruoyi-admin/src/main/webapp/WF/CCForm/Dtl2017.htm:
-    newFile: !uuid 'dcb3ddf29153123759998f2bba148d158941a88b'
-    oldFile: !uuid 'ba6aa665ccf9d47258b0b45a5f2ed1b217a59df2'
-gitCommitId: !uuid '7dd4f99ac35404471165e730bd6fb629953e7c29'
+  /README.md:
+    newFile: !uuid '0cc60673cae012c9262a7123f6c82049688f000b'
+    oldFile: !uuid '00b667921daacdfae1bd7945b431e08d192fe0cb'
+gitCommitId: !uuid 'c3864eb0bc65cd54e839cfbb3f900954f446f509'
 renames: {
   }
-revisionId: 145
+revisionId: 146
