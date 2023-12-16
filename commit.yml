@@ -3,992 +3,543 @@ branches: {
   }
 fileChange:
   /H5:
-    newFile: !uuid '42f3cbbc2da17b204fabf0938564d507ecb30a8e'
-    oldFile: !uuid '25f8a589769cde9590e51d8d9bfbf1112dc0a824'
-  /H5/ruoyi-common:
-    newFile: !uuid 'cef52a86aaa41e510117e6a72f5eed0c8cb9dae1'
+    newFile: !uuid 'a86817868e17dd8c4c8bd8c4107d7e8590686698'
+    oldFile: !uuid '42f3cbbc2da17b204fabf0938564d507ecb30a8e'
+  /H5/ruoyi-framework:
+    newFile: !uuid 'f93351f1424f161062a9d0f2a852bac78ad3333b'
     oldFile: null
-  /H5/ruoyi-common/pom.xml:
-    newFile: !uuid 'e7f87f61a4a28391b86c2f016f773e18b5b5ef24'
+  /H5/ruoyi-framework/pom.xml:
+    newFile: !uuid '2c23f611f99f9ae7914d3a6de23440baf461e71f'
     oldFile: null
-  /H5/ruoyi-common/src:
-    newFile: !uuid '55ea25e0632fbfb81bf3fc7ae719ba5cceea443d'
+  /H5/ruoyi-framework/src:
+    newFile: !uuid 'c22189e9e54a97ab1d7af595c5fc9fee13afc765'
     oldFile: null
-  /H5/ruoyi-common/src/main:
-    newFile: !uuid 'b9dcd748afb393e66f9a02a3727e4cb48507b60e'
+  /H5/ruoyi-framework/src/main:
+    newFile: !uuid 'af8bbda3fa8051a1f945ff4a6da3a862fb08d2cd'
     oldFile: null
-  /H5/ruoyi-common/src/main/java:
-    newFile: !uuid '7d838609a44a1f7e61bf960b45d760bdf7e9f772'
+  /H5/ruoyi-framework/src/main/java:
+    newFile: !uuid '4e3f90ebeceb1b0f415779b96237cb41d252b987'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com:
-    newFile: !uuid 'ea8834a493b3c5077157bd215ae99624c0ef11e3'
+  /H5/ruoyi-framework/src/main/java/com:
+    newFile: !uuid '0e5ea121a3bd590706c70304dd45369b9bcc6ab3'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi:
-    newFile: !uuid '7e2bf553a5544361d219e6323185c642f5ef1f1e'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi:
+    newFile: !uuid 'f35cf9ef8a452af42240b9d02e2fda6b1b1faff0'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common:
-    newFile: !uuid '4eaa98d32fd05eeff1a9a3466b8cd84b2bbdfcb6'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework:
+    newFile: !uuid '006d56230ce9c72d136dcef29e6cf75ac41bf5ca'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/annotation:
-    newFile: !uuid '495a806e485484a9635d9f25b9a7f4576a315dd1'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/aspectj:
+    newFile: !uuid '7c2143f6a67f099d090669c9793139b941115139'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/annotation/DataScope.java:
-    newFile: !uuid 'd3115328e6602c4cb3bd2a596890d73b708c16fe'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/aspectj/DataScopeAspect.java:
+    newFile: !uuid '9fbc549a963f072b67f2fff794a6c2f29bb38207'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/annotation/DataSource.java:
-    newFile: !uuid '6b41ee7399904e7c58d91a1ade4b88d63baaecc4'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/aspectj/DataSourceAspect.java:
+    newFile: !uuid 'f72b8051b0ea7d73d4633feabb5b0c6c18aa4e21'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/annotation/Excel.java:
-    newFile: !uuid 'c6c8bc5943961a2acead823ab86e32c04c5cd173'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/aspectj/LogAspect.java:
+    newFile: !uuid 'd40b0f8ed876f6db5c90b92ef074650cf0009314'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/annotation/Excels.java:
-    newFile: !uuid '8c6870c20b9b3c8bb525ddf13922475f3f7b0c92'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/aspectj/PermissionsAspect.java:
+    newFile: !uuid '9d9831f82a9faf5cd16e73806cb6f63d0bcdfebd'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/annotation/Log.java:
-    newFile: !uuid '18fd2313d56226ef6775168f48e098754c07232f'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/config:
+    newFile: !uuid 'eeedd7ea9e262c31e38c75d7f2b89281cb0edc03'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/annotation/RepeatSubmit.java:
-    newFile: !uuid '3e06e95843dbc04f02ac22952ca9b85a58c9de5a'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/config/ApplicationConfig.java:
+    newFile: !uuid 'b6b0e88c69d25a027ba1080ebc9de7e687b485c0'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/config:
-    newFile: !uuid 'be80475acc1267de84dec816691d54e77377a9c2'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/config/CaptchaConfig.java:
+    newFile: !uuid 'b6f80bf2770b51fff5c45949f7d48aee43b2c12a'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/config/RuoYiConfig.java:
-    newFile: !uuid 'cee48bcac8399e572cdaedc3fac5ebf0c954aa68'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/config/DruidConfig.java:
+    newFile: !uuid 'b4c356bb0db4529fcf5cc1b4e37ea212d61edded'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/config/ServerConfig.java:
-    newFile: !uuid 'ddb873097db2dfe31d798040de9e0988f4302416'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/config/FilterConfig.java:
+    newFile: !uuid 'b7d10b8f99bf9304a33501e2e7d8b325d08045d1'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/config/datasource:
-    newFile: !uuid '29fb793aca9aaefb4e7936c2afe15ee48afc62e3'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/config/I18nConfig.java:
+    newFile: !uuid 'c572e1c5c1d7526b48715984622c35669fe7869b'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/config/datasource/DynamicDataSourceContextHolder.java:
-    newFile: !uuid '6bc9e6178b33e33fb174cd486e1c8f5b1bcd5864'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/config/KaptchaTextCreator.java:
+    newFile: !uuid 'bd0dabb01daf8f1cc9cc095f0a4b56551cf23432'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/config/thread:
-    newFile: !uuid '3df10178a2b47e98e28919266ca277b3f5ee2ce7'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/config/MyBatisConfig.java:
+    newFile: !uuid '057c9419aecb3efe8515dd3ad8543a403fe80a39'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/config/thread/ThreadPoolConfig.java:
-    newFile: !uuid '8a4c7ce2aac437d925bf7b4e7e1ef109edac7bae'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/config/ResourcesConfig.java:
+    newFile: !uuid '98c36c6a80a0500e00dc5e7ab34a951bbb7dda16'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/constant:
-    newFile: !uuid '3495a3f20dde5f57b62900eb732385a525eab11d'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/config/ShiroConfig.java:
+    newFile: !uuid '61bc263719095f625a4645148ab097bb3db87747'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/constant/Constants.java:
-    newFile: !uuid '95091679602390fb548a4431062f6c8b71a9e42f'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/config/properties:
+    newFile: !uuid '8b705d1f543c2e7957db36385d1635a7a95b5f29'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/constant/GenConstants.java:
-    newFile: !uuid 'd5fa65e14860d46b2ad0b57ccd0058d7e1e46d00'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/config/properties/DruidProperties.java:
+    newFile: !uuid 'c8a5c8a7041311b6f95c9dd9a6818b7e81a1c12c'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/constant/PermissionConstants.java:
-    newFile: !uuid '7caf18542bca0d8e248a2ce9a597ab33bd27d668'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/datasource:
+    newFile: !uuid '10dffbadcd63d914a9ead07512535f87d22ea9fa'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/constant/ScheduleConstants.java:
-    newFile: !uuid '8318b8f5f99ce7a046be29c57fc653a907e315f7'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/datasource/DynamicDataSource.java:
+    newFile: !uuid 'a5f76407277099da44133c7057fc5491fa33af93'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/constant/ShiroConstants.java:
-    newFile: !uuid 'dfa57dbfb3fdb7a0cfbb2f295eae676dac139888'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/interceptor:
+    newFile: !uuid '32a798c14b38b57be29cb4d4febbe2fe066ce3e8'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/constant/UserConstants.java:
-    newFile: !uuid '90779ca2ef9ba098548409eae4747dd75bb83f51'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/interceptor/RepeatSubmitInterceptor.java:
+    newFile: !uuid '6df2e5edddf8d5b35b5c26ce05d15c98e5896e72'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core:
-    newFile: !uuid 'afb43aa6f65cddd1ac090b514f0e9c10c1c68588'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/interceptor/impl:
+    newFile: !uuid '20f33ff1883fc0aebf84610291380044c97766be'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/context:
-    newFile: !uuid '510c015a5deb1b7a04ecbc374b494a4b8363ae04'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/interceptor/impl/SameUrlDataInterceptor.java:
+    newFile: !uuid 'fc0e1e9980a82a87ed7a89a91f964e2119a0984b'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/context/PermissionContextHolder.java:
-    newFile: !uuid 'f06b8fab2fd5ca738c211cd4bb6b792d8ea88e67'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/manager:
+    newFile: !uuid 'b1f0a57bfadb77ab0d20ed3e49c693b8f3cf7385'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/controller:
-    newFile: !uuid '23788acb7b405ad7c8ecdb20a79637055b8754b9'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/manager/AsyncManager.java:
+    newFile: !uuid 'a30067dd92945799a820c8628a52bf39628d0528'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/controller/BaseController.java:
-    newFile: !uuid 'c2985040a4a6610698bcb3ee76fb51f5b27e0b41'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/manager/ShutdownManager.java:
+    newFile: !uuid '78a4af37220ac049752478e388994ba0d2da139e'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/domain:
-    newFile: !uuid '32d2c982219257f02811dd05f43a2d8a72dd4363'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/manager/factory:
+    newFile: !uuid '9179b3a554058cd5ba9f8d42f7693d0c12059d11'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/domain/AjaxResult.java:
-    newFile: !uuid 'fc9eaf2eae83e89b48a1b1d03d86b2cc92e1d886'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/manager/factory/AsyncFactory.java:
+    newFile: !uuid 'f125664c6e507d9e2c3248be59271c921ba8537d'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/domain/BaseEntity.java:
-    newFile: !uuid '67269ff6b3d05f4bd9a0bd8dafc1f81d8838bbda'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro:
+    newFile: !uuid '013e8d49e1bb4b923c27f02b9f09b776ebf43778'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/domain/CxSelect.java:
-    newFile: !uuid '28c12352060583a0795dcfe9eb01fe31b85112e6'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/realm:
+    newFile: !uuid '4c92fbc1e2b5a2791371d4e7ff3ffdd04fa85ef7'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/domain/R.java:
-    newFile: !uuid '835f68b86b276d4cd9bf47ee7d031950685dc930'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/realm/UserRealm.java:
+    newFile: !uuid '8cda35e2d5cfb8d5530df2ae36843d35853624d0'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/domain/TreeEntity.java:
-    newFile: !uuid '7a0efe62a5bcdb10df54960d6dd91f556d85cb4b'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/service:
+    newFile: !uuid '81d71c3a6ad46fdb12c36a519714206c6ed789b3'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/domain/Ztree.java:
-    newFile: !uuid 'e7fe780e499f1229753bca5d15e80d59f2acc7db'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/service/SysLoginService.java:
+    newFile: !uuid 'ffcf9d71a463830e9fb311dfcc380f51a1da3240'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/domain/entity:
-    newFile: !uuid '5c51d24ddc9c20c64c03011fe9f549463c5315aa'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/service/SysPasswordService.java:
+    newFile: !uuid '7eff195fa9125303f14d610aace3a4e8a6193e6d'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/domain/entity/SysDept.java:
-    newFile: !uuid 'a3a25d09da987fc8d1ea5e1b4d50a105f85ebc6b'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/service/SysRegisterService.java:
+    newFile: !uuid '92c3a712d0fc33f75f9af36d75c9569ad154ea6e'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/domain/entity/SysDictData.java:
-    newFile: !uuid '404c14bb10bdc87c6a6903b41697158111ff2553'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/service/SysShiroService.java:
+    newFile: !uuid '1fb9c7e465a5dd8da594e5e2b0702b7b061af2fd'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/domain/entity/SysDictType.java:
-    newFile: !uuid '1ce61a824326f85de71f64602b8a4bd40416ee1f'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/session:
+    newFile: !uuid '33cb604b029485f11a279265318f31d69299d762'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/domain/entity/SysMenu.java:
-    newFile: !uuid 'da1869a5c64ff4d63c1f7e8516bf40a8da5cb701'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/session/OnlineSession.java:
+    newFile: !uuid '95d9b4c7e589b5fe172daf979064b437d254ba71'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/domain/entity/SysRole.java:
-    newFile: !uuid '03aa3b0ac08040397b6d0f65b271ef14cdeb5c39'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/session/OnlineSessionDAO.java:
+    newFile: !uuid 'bbcf1e342eddd06b94d8b3e846d59b578605d11c'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/domain/entity/SysUser.java:
-    newFile: !uuid 'fadd3ab59b9d33f60ecdc2637702557d014394a2'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/session/OnlineSessionFactory.java:
+    newFile: !uuid 'f1e5a3ee7a3622810475a27b565678927921af67'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/page:
-    newFile: !uuid '6f14b6d3a4e6f67b3efbcb870c0696355e67a596'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/util:
+    newFile: !uuid '06f38c8f0b1def33d6677043cef70a32ec0ef87c'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/page/PageDomain.java:
-    newFile: !uuid '975c465b39938bb71ae5ef6d053e4c68f154d787'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/util/AuthorizationUtils.java:
+    newFile: !uuid '3334ec79252b19e088d6e141f8e18fb4672b6b46'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/page/TableDataInfo.java:
-    newFile: !uuid '29f60e7fc46d139f2fcd8c591efb4af03b5dd078'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web:
+    newFile: !uuid '36d6f6909ab3c25d328b43fc0fb660f7b98c126b'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/page/TableSupport.java:
-    newFile: !uuid '62ac4f9684fdfd2bd67d0fd73512004ff6f7065d'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/CustomShiroFilterFactoryBean.java:
+    newFile: !uuid '1d42bdf750726ecfa447599c9f5ddb1258132ea0'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/text:
-    newFile: !uuid '7d17e4dc5131d48628c6b4056dbc1320ceea3676'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/filter:
+    newFile: !uuid '973baf004e7bda00ef5bae9bd7c54039ff205163'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/text/CharsetKit.java:
-    newFile: !uuid '4fa575ce138c2ffa5c83c1ab672f25a5e169253b'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/filter/LogoutFilter.java:
+    newFile: !uuid 'f8861b649f50a7bd39fbda75dfb262e4d3a47927'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/text/Convert.java:
-    newFile: !uuid '2d01965b7442847a0a3e74e6a8525ecc0c06fb74'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/filter/captcha:
+    newFile: !uuid '441a61b9867c6a451867782bd0d975f10c1db85c'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/text/StrFormatter.java:
-    newFile: !uuid 'dbf3e23758a33eeec81a9e3d8e3113cdcb7db0a1'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/filter/captcha/CaptchaValidateFilter.java:
+    newFile: !uuid '40939e91cc51d0d6a342ee5120d54a25534fa1ff'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/enums:
-    newFile: !uuid 'fbb29ea2586f522fbd5dc7c45b99c05b88f38546'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/filter/kickout:
+    newFile: !uuid 'cf0cb9fe194cb15932d83bb4999c6d1426fa93aa'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/enums/BusinessStatus.java:
-    newFile: !uuid '43612e5d796db33040b7bc625b805a5914dc573b'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/filter/kickout/KickoutSessionFilter.java:
+    newFile: !uuid 'd92db340189578011b0d0b25ee5b55971ec7c65a'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/enums/BusinessType.java:
-    newFile: !uuid 'd22bccbd3459d32605a8b2f1e1430f04bd10c918'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/filter/online:
+    newFile: !uuid 'e97f0632fc0d9c965e7f836dd6bb45413939deb1'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/enums/DataSourceType.java:
-    newFile: !uuid '4b5341d198b4f8b54cdc273a7ef40968b861e726'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/filter/online/OnlineSessionFilter.java:
+    newFile: !uuid 'bbbe6d66e4b594d6c89c9c4d0f93fedd11426d86'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/enums/OnlineStatus.java:
-    newFile: !uuid 'b0bdd1003770539954338f7a00aa83b3b2c8aee9'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/filter/sync:
+    newFile: !uuid '12c6688874b96dbc4cd4a76b265b28f953a4f5f4'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/enums/OperatorType.java:
-    newFile: !uuid '06532af8f190f1e7fa7a71c342d731504288fa27'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/filter/sync/SyncOnlineSessionFilter.java:
+    newFile: !uuid 'f8e51422c0f172e778c34ae286931102eeb5624b'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/enums/UserStatus.java:
-    newFile: !uuid 'a4613ff9c55a5f4f6aa22bcbc2d3b7502c2bb6fc'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/session:
+    newFile: !uuid '6eacf84f31f5a3bdf95874ee28abfb154a4b69c5'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception:
-    newFile: !uuid 'a305c5b96c3992d0d373266d8401da3d7ce2c1b8'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/session/OnlineWebSessionManager.java:
+    newFile: !uuid '695824243e386049f92a4995e01162051effba4a'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/DemoModeException.java:
-    newFile: !uuid '57bffc47b77245bb238aa25cb6522ef3b8944aa0'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/session/SpringSessionValidationScheduler.java:
+    newFile: !uuid 'f5c9d1e6af8377397f70f66e3304f63a9447ee4a'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/GlobalException.java:
-    newFile: !uuid '9f0dec4aee176956fd795f628de580fe662a6c63'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/web:
+    newFile: !uuid '67cdc61301a86576aa9851ba27f023d45ff54688'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/ServiceException.java:
-    newFile: !uuid 'e04facca18ec6d8603e2ebf32bd8b8b027ce0924'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/web/domain:
+    newFile: !uuid '20fb1ff18baf994ebd32a176bee0b0292da425e8'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/UtilException.java:
-    newFile: !uuid 'a544fb64514fa716914ad2e8e555ed069e34d524'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/web/domain/Server.java:
+    newFile: !uuid 'e7312f05b15667183274f500a680665289dca7e5'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/base:
-    newFile: !uuid '2ef335658b1dad2a006d85a2b6fe14bc3c663be6'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/web/domain/server:
+    newFile: !uuid '30692ec5010e2a613813a3f9b93ce6e289c396a5'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/base/BaseException.java:
-    newFile: !uuid '3dd2c1ee70733035cda3b638084b1c96476d5492'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/web/domain/server/Cpu.java:
+    newFile: !uuid 'cf7b46e1ec8acac772f20644f56a55a07c0cf08e'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/file:
-    newFile: !uuid '748b8ce3c4863ac0ecc4088e382eaae9ed072a3b'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/web/domain/server/Jvm.java:
+    newFile: !uuid '8e142ac514bf27c0d6bcd84192b2c970e6b7b0a3'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/file/FileException.java:
-    newFile: !uuid '871f09b528b423650aa807a8e8e0ae9656933d44'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/web/domain/server/Mem.java:
+    newFile: !uuid 'ac715049ad917b03e53227c3055f2f5884dfaa52'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/file/FileNameLengthLimitExceededException.java:
-    newFile: !uuid '44941b8bc939b7f653f90d9fcf0715518b7f4375'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/web/domain/server/Sys.java:
+    newFile: !uuid 'a5f65e46e493defc56f243e03b397b35940b832f'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/file/FileSizeLimitExceededException.java:
-    newFile: !uuid 'ec6ab054d656146c1498fac8d91123958794c326'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/web/domain/server/SysFile.java:
+    newFile: !uuid '47ecf3f3e854af2cbb204075ce0d2f328e1659ea'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/file/FileUploadException.java:
-    newFile: !uuid 'f45e7ef4087343a90fcfc926969ab87cb7db1111'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/web/exception:
+    newFile: !uuid '29e6cdbe87219ad01fd005d624dc1bb5612e0211'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/file/InvalidExtensionException.java:
-    newFile: !uuid 'f24d744acb811129fdc5dfcdfbc4e815b4c400ce'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/web/exception/GlobalExceptionHandler.java:
+    newFile: !uuid 'e31590690157f3b273acf2f7e6798c61f345fb17'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/job:
-    newFile: !uuid 'b726ff2d09f47c1f82e865fbf3fafd986795df8a'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/web/service:
+    newFile: !uuid 'fbdb70bc2bcb0cd96963061026f97b2aff005d49'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/job/TaskException.java:
-    newFile: !uuid '14b2361d063c9cf3f167e4cc57bf23fd73a18cf7'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/web/service/CacheService.java:
+    newFile: !uuid '33d17ac4629a0225700292c206ab6963dbf190e7'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/user:
-    newFile: !uuid 'a816792b770c99397a29a4e1bbebc1492c4d5a58'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/web/service/ConfigService.java:
+    newFile: !uuid '3b2d0566bd955af60d84ae5723ecf7c31f95d4a5'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/user/BlackListException.java:
-    newFile: !uuid '2bf503865852e63ee0246abe6f29e555f2f5d6b3'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/web/service/DictService.java:
+    newFile: !uuid 'ced0e787efb9b9c7bdcce2c667e1c6365d66758f'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/user/CaptchaException.java:
-    newFile: !uuid 'e3334ae375972039168f8d69fa13898048e9ab97'
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/web/service/PermissionService.java:
+    newFile: !uuid '405e0325c4c6fb32ecc60e087eb408e92094fda8'
     oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/user/RoleBlockedException.java:
-    newFile: !uuid 'e1162442648278558b4f2cd47b78761c04130e3d'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/user/UserBlockedException.java:
-    newFile: !uuid '8feb8493e06252692acf46dfa00980d8c933ea9b'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/user/UserDeleteException.java:
-    newFile: !uuid 'cf0724228e9f27dab75f92f90f93ba0dcfb0288d'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/user/UserException.java:
-    newFile: !uuid '79160d861ca0e97514eaf38b392e06ea80aa6a96'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/user/UserNotExistsException.java:
-    newFile: !uuid 'ed4bea3ac11b248d7f644697907998c5117796c6'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/user/UserPasswordNotMatchException.java:
-    newFile: !uuid '71449e293f5fe7254e31bc52caeab07b08093dd9'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/user/UserPasswordRetryLimitCountException.java:
-    newFile: !uuid '4222135f55e7c1d5e8b5baa54e2bd06efa7623e2'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/user/UserPasswordRetryLimitExceedException.java:
-    newFile: !uuid 'b48c40657c59249678152a66a17a262f3fe5a055'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/json:
-    newFile: !uuid 'd2c190a4063f766f49a50a1264744d73ed40efb3'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/json/JSON.java:
-    newFile: !uuid '119147b6ab69e330c433dfedc6fdd5ae92f9c514'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/json/JSONObject.java:
-    newFile: !uuid '24ef6ccb7e4ccdcf079af98ad942789d0d98ef3a'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils:
-    newFile: !uuid '51587df0f44b63a386b53234b7505b6bbf052bff'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/AddressUtils.java:
-    newFile: !uuid 'a259975ba1b1219b336b87ae13abfa103b9e911c'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/Arith.java:
-    newFile: !uuid '5e53912240ea56f450b7ef60abe317003db05996'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/CacheUtils.java:
-    newFile: !uuid 'ae27682dec21dd400199e511aa62d6c5d668f306'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/CookieUtils.java:
-    newFile: !uuid '13c1d5ed0eaf9da505cf7843d2228b9bc7239fa8'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/DateUtils.java:
-    newFile: !uuid '04c87d8a93067680d38e070e41d9e4dba841129d'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/DictUtils.java:
-    newFile: !uuid '5d5dedf1e3e04bdd7886f7a111a1ce7968b05764'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/ExceptionUtil.java:
-    newFile: !uuid '50b10fe890a0c1c800db8caa6c5d9c071c31b532'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/IpUtils.java:
-    newFile: !uuid '1a3f210cdd68afaea141d811e8d10babd2c69cb3'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/LogUtils.java:
-    newFile: !uuid 'd5a357c53af5953eef0975a570133d2c1f779b5f'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/MapDataUtil.java:
-    newFile: !uuid '327e54fd19a7cbb8aa65cb83ce1e3d1dac15e5e0'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/MessageUtils.java:
-    newFile: !uuid '5f2d9ea2452dd3b990bb5893b4d4adfd96227186'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/PageUtils.java:
-    newFile: !uuid '70e9b08f481f8bc21a209c9002772218f658d5ef'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/ServletUtils.java:
-    newFile: !uuid '6214f5643b59449e9cf56f711d9271cc87594bed'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/ShiroUtils.java:
-    newFile: !uuid '1c7ab4ddb4110e11fe682a8a61d3404d788c3d53'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/StringUtils.java:
-    newFile: !uuid 'a155e1aa6a74226f0c734e09a9e3afdf02f717c9'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/Threads.java:
-    newFile: !uuid '193419506a2a6964c66063e9b3d292eb90e7d4b0'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/YamlUtil.java:
-    newFile: !uuid 'bb8a4ed689d0c1397ab87b89f08fff67652a9b31'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/bean:
-    newFile: !uuid '34bb2cdba210bbcdd1a1668c9a8e868bf5b3dbdd'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/bean/BeanUtils.java:
-    newFile: !uuid '51cdc2fb169c3a58ef5445ca64390b2bf79270bb'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/bean/BeanValidators.java:
-    newFile: !uuid 'd9821e0ec8c65a8ffc36a9036e77c3a3613edc16'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/file:
-    newFile: !uuid 'f6adbd55985ae531ad0dcac907bf784b37d1c80b'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/file/FileTypeUtils.java:
-    newFile: !uuid '25f53066672a251bdf8be4e5ca9e32f80f41435a'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/file/FileUploadUtils.java:
-    newFile: !uuid '51fa59c84e8139afcc53b327ed60ba91f4401545'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/file/FileUtils.java:
-    newFile: !uuid '7d5aa6f893d524b9135963413bea210d342c86db'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/file/ImageUtils.java:
-    newFile: !uuid '9687bf3b780524f4ea1a85d3ee817d143ca1d33f'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/file/MimeTypeUtils.java:
-    newFile: !uuid '371e823235c57d1887df9e688b3d200939486d8c'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/html:
-    newFile: !uuid 'ef926ba6aedb0a37873e1b67f0ad6d837a88d894'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/html/EscapeUtil.java:
-    newFile: !uuid 'f52e83e51f67535498ed914e93ebb034591c2cd7'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/html/HTMLFilter.java:
-    newFile: !uuid 'cd8cd4ff83e952aed45aa6ee64988057f43cc1ff'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/http:
-    newFile: !uuid '0e9c50cdf9d8dc73420e49ad5cedc1c6ea5900b1'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/http/HttpUtils.java:
-    newFile: !uuid '1fdb68c678e11789711fe12b2c6c28750755864b'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/poi:
-    newFile: !uuid '8cc83592044c5eb082338b3c7385d2f031723ab3'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/poi/ExcelHandlerAdapter.java:
-    newFile: !uuid '5ea74c11ef678115cd8661a279221a09574d9182'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/poi/ExcelUtil.java:
-    newFile: !uuid '755292b18242873edb84995cebfd17e3437a1179'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/reflect:
-    newFile: !uuid 'c7cc635612990e60112175879fa7b968b0d4100f'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/reflect/ReflectUtils.java:
-    newFile: !uuid 'b19953e06fa8886b6bd3d625dccd9b86693b9789'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/security:
-    newFile: !uuid '6753ad8f0b119061cbc647703957cee6973af87a'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/security/CipherUtils.java:
-    newFile: !uuid '34c1a79de427252307f8b8ef306bf0edcdc8d26d'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/security/Md5Utils.java:
-    newFile: !uuid '502eb0fd9e366386b7e7abc43c72cf793e6eecc9'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/security/PermissionUtils.java:
-    newFile: !uuid '3b6f098cad15e751139e8af00428546afad8e459'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/spring:
-    newFile: !uuid '5c15630b073a2ab8293763c501884a31a73fdff6'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/spring/SpringUtils.java:
-    newFile: !uuid 'c5699ad4994e0337a89fdd5eedc3b4222e869c36'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/sql:
-    newFile: !uuid 'a853f5a754d2e6ae13a29784bfc5a764ca3498b0'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/sql/SqlUtil.java:
-    newFile: !uuid '51e1f9285680691f171a1a3cfb7b7705a5a32d6c'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/uuid:
-    newFile: !uuid '7245f02d426cd6d722223be63bcfdd3000ade541'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/uuid/IdUtils.java:
-    newFile: !uuid '0256511f150b4355d9da4d5ff986876d0fcab6a6'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/uuid/Seq.java:
-    newFile: !uuid '3f621d5dbfc95573ef75975e1ec3ec7804df0bbc'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/uuid/UUID.java:
-    newFile: !uuid 'eef72ee0b22b6a18e621335afad9e6af630056ff'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/xss:
-    newFile: !uuid '96ddfcaeda3e75154f9e760768c90618629d002d'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/xss/Xss.java:
-    newFile: !uuid '14e43dc556c576b3790d3ed9acecb8b03c9fb79f'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/xss/XssFilter.java:
-    newFile: !uuid '30fd69ce8080a7bd533228e6f61c90c53587733e'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/xss/XssHttpServletRequestWrapper.java:
-    newFile: !uuid '516db0a907667ea08a52d691cfc88584a8e4a094'
-    oldFile: null
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/xss/XssValidator.java:
-    newFile: !uuid '34d07004e6c9893c6512ee3888d6ee97561d2b6d'
-    oldFile: null
-  /ruoyi-common:
-    newFile: null
-    oldFile: !uuid 'cef52a86aaa41e510117e6a72f5eed0c8cb9dae1'
-  /ruoyi-common/pom.xml:
-    newFile: null
-    oldFile: !uuid 'e7f87f61a4a28391b86c2f016f773e18b5b5ef24'
-  /ruoyi-common/src:
-    newFile: null
-    oldFile: !uuid '55ea25e0632fbfb81bf3fc7ae719ba5cceea443d'
-  /ruoyi-common/src/main:
-    newFile: null
-    oldFile: !uuid 'b9dcd748afb393e66f9a02a3727e4cb48507b60e'
-  /ruoyi-common/src/main/java:
-    newFile: null
-    oldFile: !uuid '7d838609a44a1f7e61bf960b45d760bdf7e9f772'
-  /ruoyi-common/src/main/java/com:
-    newFile: null
-    oldFile: !uuid 'ea8834a493b3c5077157bd215ae99624c0ef11e3'
-  /ruoyi-common/src/main/java/com/ruoyi:
-    newFile: null
-    oldFile: !uuid '7e2bf553a5544361d219e6323185c642f5ef1f1e'
-  /ruoyi-common/src/main/java/com/ruoyi/common:
-    newFile: null
-    oldFile: !uuid '4eaa98d32fd05eeff1a9a3466b8cd84b2bbdfcb6'
-  /ruoyi-common/src/main/java/com/ruoyi/common/annotation:
-    newFile: null
-    oldFile: !uuid '495a806e485484a9635d9f25b9a7f4576a315dd1'
-  /ruoyi-common/src/main/java/com/ruoyi/common/annotation/DataScope.java:
-    newFile: null
-    oldFile: !uuid 'd3115328e6602c4cb3bd2a596890d73b708c16fe'
-  /ruoyi-common/src/main/java/com/ruoyi/common/annotation/DataSource.java:
-    newFile: null
-    oldFile: !uuid '6b41ee7399904e7c58d91a1ade4b88d63baaecc4'
-  /ruoyi-common/src/main/java/com/ruoyi/common/annotation/Excel.java:
-    newFile: null
-    oldFile: !uuid 'c6c8bc5943961a2acead823ab86e32c04c5cd173'
-  /ruoyi-common/src/main/java/com/ruoyi/common/annotation/Excels.java:
-    newFile: null
-    oldFile: !uuid '8c6870c20b9b3c8bb525ddf13922475f3f7b0c92'
-  /ruoyi-common/src/main/java/com/ruoyi/common/annotation/Log.java:
-    newFile: null
-    oldFile: !uuid '18fd2313d56226ef6775168f48e098754c07232f'
-  /ruoyi-common/src/main/java/com/ruoyi/common/annotation/RepeatSubmit.java:
-    newFile: null
-    oldFile: !uuid '3e06e95843dbc04f02ac22952ca9b85a58c9de5a'
-  /ruoyi-common/src/main/java/com/ruoyi/common/config:
-    newFile: null
-    oldFile: !uuid 'be80475acc1267de84dec816691d54e77377a9c2'
-  /ruoyi-common/src/main/java/com/ruoyi/common/config/RuoYiConfig.java:
-    newFile: null
-    oldFile: !uuid 'cee48bcac8399e572cdaedc3fac5ebf0c954aa68'
-  /ruoyi-common/src/main/java/com/ruoyi/common/config/ServerConfig.java:
-    newFile: null
-    oldFile: !uuid 'ddb873097db2dfe31d798040de9e0988f4302416'
-  /ruoyi-common/src/main/java/com/ruoyi/common/config/datasource:
-    newFile: null
-    oldFile: !uuid '29fb793aca9aaefb4e7936c2afe15ee48afc62e3'
-  /ruoyi-common/src/main/java/com/ruoyi/common/config/datasource/DynamicDataSourceContextHolder.java:
-    newFile: null
-    oldFile: !uuid '6bc9e6178b33e33fb174cd486e1c8f5b1bcd5864'
-  /ruoyi-common/src/main/java/com/ruoyi/common/config/thread:
-    newFile: null
-    oldFile: !uuid '3df10178a2b47e98e28919266ca277b3f5ee2ce7'
-  /ruoyi-common/src/main/java/com/ruoyi/common/config/thread/ThreadPoolConfig.java:
-    newFile: null
-    oldFile: !uuid '8a4c7ce2aac437d925bf7b4e7e1ef109edac7bae'
-  /ruoyi-common/src/main/java/com/ruoyi/common/constant:
-    newFile: null
-    oldFile: !uuid '3495a3f20dde5f57b62900eb732385a525eab11d'
-  /ruoyi-common/src/main/java/com/ruoyi/common/constant/Constants.java:
-    newFile: null
-    oldFile: !uuid '95091679602390fb548a4431062f6c8b71a9e42f'
-  /ruoyi-common/src/main/java/com/ruoyi/common/constant/GenConstants.java:
-    newFile: null
-    oldFile: !uuid 'd5fa65e14860d46b2ad0b57ccd0058d7e1e46d00'
-  /ruoyi-common/src/main/java/com/ruoyi/common/constant/PermissionConstants.java:
-    newFile: null
-    oldFile: !uuid '7caf18542bca0d8e248a2ce9a597ab33bd27d668'
-  /ruoyi-common/src/main/java/com/ruoyi/common/constant/ScheduleConstants.java:
-    newFile: null
-    oldFile: !uuid '8318b8f5f99ce7a046be29c57fc653a907e315f7'
-  /ruoyi-common/src/main/java/com/ruoyi/common/constant/ShiroConstants.java:
-    newFile: null
-    oldFile: !uuid 'dfa57dbfb3fdb7a0cfbb2f295eae676dac139888'
-  /ruoyi-common/src/main/java/com/ruoyi/common/constant/UserConstants.java:
-    newFile: null
-    oldFile: !uuid '90779ca2ef9ba098548409eae4747dd75bb83f51'
-  /ruoyi-common/src/main/java/com/ruoyi/common/core:
-    newFile: null
-    oldFile: !uuid 'afb43aa6f65cddd1ac090b514f0e9c10c1c68588'
-  /ruoyi-common/src/main/java/com/ruoyi/common/core/context:
-    newFile: null
-    oldFile: !uuid '510c015a5deb1b7a04ecbc374b494a4b8363ae04'
-  /ruoyi-common/src/main/java/com/ruoyi/common/core/context/PermissionContextHolder.java:
-    newFile: null
-    oldFile: !uuid 'f06b8fab2fd5ca738c211cd4bb6b792d8ea88e67'
-  /ruoyi-common/src/main/java/com/ruoyi/common/core/controller:
-    newFile: null
-    oldFile: !uuid '23788acb7b405ad7c8ecdb20a79637055b8754b9'
-  /ruoyi-common/src/main/java/com/ruoyi/common/core/controller/BaseController.java:
-    newFile: null
-    oldFile: !uuid 'c2985040a4a6610698bcb3ee76fb51f5b27e0b41'
-  /ruoyi-common/src/main/java/com/ruoyi/common/core/domain:
-    newFile: null
-    oldFile: !uuid '32d2c982219257f02811dd05f43a2d8a72dd4363'
-  /ruoyi-common/src/main/java/com/ruoyi/common/core/domain/AjaxResult.java:
-    newFile: null
-    oldFile: !uuid 'fc9eaf2eae83e89b48a1b1d03d86b2cc92e1d886'
-  /ruoyi-common/src/main/java/com/ruoyi/common/core/domain/BaseEntity.java:
-    newFile: null
-    oldFile: !uuid '67269ff6b3d05f4bd9a0bd8dafc1f81d8838bbda'
-  /ruoyi-common/src/main/java/com/ruoyi/common/core/domain/CxSelect.java:
-    newFile: null
-    oldFile: !uuid '28c12352060583a0795dcfe9eb01fe31b85112e6'
-  /ruoyi-common/src/main/java/com/ruoyi/common/core/domain/R.java:
-    newFile: null
-    oldFile: !uuid '835f68b86b276d4cd9bf47ee7d031950685dc930'
-  /ruoyi-common/src/main/java/com/ruoyi/common/core/domain/TreeEntity.java:
-    newFile: null
-    oldFile: !uuid '7a0efe62a5bcdb10df54960d6dd91f556d85cb4b'
-  /ruoyi-common/src/main/java/com/ruoyi/common/core/domain/Ztree.java:
-    newFile: null
-    oldFile: !uuid 'e7fe780e499f1229753bca5d15e80d59f2acc7db'
-  /ruoyi-common/src/main/java/com/ruoyi/common/core/domain/entity:
-    newFile: null
-    oldFile: !uuid '5c51d24ddc9c20c64c03011fe9f549463c5315aa'
-  /ruoyi-common/src/main/java/com/ruoyi/common/core/domain/entity/SysDept.java:
-    newFile: null
-    oldFile: !uuid 'a3a25d09da987fc8d1ea5e1b4d50a105f85ebc6b'
-  /ruoyi-common/src/main/java/com/ruoyi/common/core/domain/entity/SysDictData.java:
-    newFile: null
-    oldFile: !uuid '404c14bb10bdc87c6a6903b41697158111ff2553'
-  /ruoyi-common/src/main/java/com/ruoyi/common/core/domain/entity/SysDictType.java:
-    newFile: null
-    oldFile: !uuid '1ce61a824326f85de71f64602b8a4bd40416ee1f'
-  /ruoyi-common/src/main/java/com/ruoyi/common/core/domain/entity/SysMenu.java:
-    newFile: null
-    oldFile: !uuid 'da1869a5c64ff4d63c1f7e8516bf40a8da5cb701'
-  /ruoyi-common/src/main/java/com/ruoyi/common/core/domain/entity/SysRole.java:
-    newFile: null
-    oldFile: !uuid '03aa3b0ac08040397b6d0f65b271ef14cdeb5c39'
-  /ruoyi-common/src/main/java/com/ruoyi/common/core/domain/entity/SysUser.java:
-    newFile: null
-    oldFile: !uuid 'fadd3ab59b9d33f60ecdc2637702557d014394a2'
-  /ruoyi-common/src/main/java/com/ruoyi/common/core/page:
-    newFile: null
-    oldFile: !uuid '6f14b6d3a4e6f67b3efbcb870c0696355e67a596'
-  /ruoyi-common/src/main/java/com/ruoyi/common/core/page/PageDomain.java:
-    newFile: null
-    oldFile: !uuid '975c465b39938bb71ae5ef6d053e4c68f154d787'
-  /ruoyi-common/src/main/java/com/ruoyi/common/core/page/TableDataInfo.java:
-    newFile: null
-    oldFile: !uuid '29f60e7fc46d139f2fcd8c591efb4af03b5dd078'
-  /ruoyi-common/src/main/java/com/ruoyi/common/core/page/TableSupport.java:
-    newFile: null
-    oldFile: !uuid '62ac4f9684fdfd2bd67d0fd73512004ff6f7065d'
-  /ruoyi-common/src/main/java/com/ruoyi/common/core/text:
-    newFile: null
-    oldFile: !uuid '7d17e4dc5131d48628c6b4056dbc1320ceea3676'
-  /ruoyi-common/src/main/java/com/ruoyi/common/core/text/CharsetKit.java:
-    newFile: null
-    oldFile: !uuid '4fa575ce138c2ffa5c83c1ab672f25a5e169253b'
-  /ruoyi-common/src/main/java/com/ruoyi/common/core/text/Convert.java:
-    newFile: null
-    oldFile: !uuid '2d01965b7442847a0a3e74e6a8525ecc0c06fb74'
-  /ruoyi-common/src/main/java/com/ruoyi/common/core/text/StrFormatter.java:
-    newFile: null
-    oldFile: !uuid 'dbf3e23758a33eeec81a9e3d8e3113cdcb7db0a1'
-  /ruoyi-common/src/main/java/com/ruoyi/common/enums:
-    newFile: null
-    oldFile: !uuid 'fbb29ea2586f522fbd5dc7c45b99c05b88f38546'
-  /ruoyi-common/src/main/java/com/ruoyi/common/enums/BusinessStatus.java:
-    newFile: null
-    oldFile: !uuid '43612e5d796db33040b7bc625b805a5914dc573b'
-  /ruoyi-common/src/main/java/com/ruoyi/common/enums/BusinessType.java:
-    newFile: null
-    oldFile: !uuid 'd22bccbd3459d32605a8b2f1e1430f04bd10c918'
-  /ruoyi-common/src/main/java/com/ruoyi/common/enums/DataSourceType.java:
-    newFile: null
-    oldFile: !uuid '4b5341d198b4f8b54cdc273a7ef40968b861e726'
-  /ruoyi-common/src/main/java/com/ruoyi/common/enums/OnlineStatus.java:
-    newFile: null
-    oldFile: !uuid 'b0bdd1003770539954338f7a00aa83b3b2c8aee9'
-  /ruoyi-common/src/main/java/com/ruoyi/common/enums/OperatorType.java:
-    newFile: null
-    oldFile: !uuid '06532af8f190f1e7fa7a71c342d731504288fa27'
-  /ruoyi-common/src/main/java/com/ruoyi/common/enums/UserStatus.java:
-    newFile: null
-    oldFile: !uuid 'a4613ff9c55a5f4f6aa22bcbc2d3b7502c2bb6fc'
-  /ruoyi-common/src/main/java/com/ruoyi/common/exception:
-    newFile: null
-    oldFile: !uuid 'a305c5b96c3992d0d373266d8401da3d7ce2c1b8'
-  /ruoyi-common/src/main/java/com/ruoyi/common/exception/DemoModeException.java:
-    newFile: null
-    oldFile: !uuid '57bffc47b77245bb238aa25cb6522ef3b8944aa0'
-  /ruoyi-common/src/main/java/com/ruoyi/common/exception/GlobalException.java:
+  /ruoyi-framework:
     newFile: null
-    oldFile: !uuid '9f0dec4aee176956fd795f628de580fe662a6c63'
-  /ruoyi-common/src/main/java/com/ruoyi/common/exception/ServiceException.java:
+    oldFile: !uuid 'f93351f1424f161062a9d0f2a852bac78ad3333b'
+  /ruoyi-framework/pom.xml:
     newFile: null
-    oldFile: !uuid 'e04facca18ec6d8603e2ebf32bd8b8b027ce0924'
-  /ruoyi-common/src/main/java/com/ruoyi/common/exception/UtilException.java:
+    oldFile: !uuid '2c23f611f99f9ae7914d3a6de23440baf461e71f'
+  /ruoyi-framework/src:
     newFile: null
-    oldFile: !uuid 'a544fb64514fa716914ad2e8e555ed069e34d524'
-  /ruoyi-common/src/main/java/com/ruoyi/common/exception/base:
+    oldFile: !uuid 'c22189e9e54a97ab1d7af595c5fc9fee13afc765'
+  /ruoyi-framework/src/main:
     newFile: null
-    oldFile: !uuid '2ef335658b1dad2a006d85a2b6fe14bc3c663be6'
-  /ruoyi-common/src/main/java/com/ruoyi/common/exception/base/BaseException.java:
+    oldFile: !uuid 'af8bbda3fa8051a1f945ff4a6da3a862fb08d2cd'
+  /ruoyi-framework/src/main/java:
     newFile: null
-    oldFile: !uuid '3dd2c1ee70733035cda3b638084b1c96476d5492'
-  /ruoyi-common/src/main/java/com/ruoyi/common/exception/file:
+    oldFile: !uuid '4e3f90ebeceb1b0f415779b96237cb41d252b987'
+  /ruoyi-framework/src/main/java/com:
     newFile: null
-    oldFile: !uuid '748b8ce3c4863ac0ecc4088e382eaae9ed072a3b'
-  /ruoyi-common/src/main/java/com/ruoyi/common/exception/file/FileException.java:
+    oldFile: !uuid '0e5ea121a3bd590706c70304dd45369b9bcc6ab3'
+  /ruoyi-framework/src/main/java/com/ruoyi:
     newFile: null
-    oldFile: !uuid '871f09b528b423650aa807a8e8e0ae9656933d44'
-  /ruoyi-common/src/main/java/com/ruoyi/common/exception/file/FileNameLengthLimitExceededException.java:
+    oldFile: !uuid 'f35cf9ef8a452af42240b9d02e2fda6b1b1faff0'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework:
     newFile: null
-    oldFile: !uuid '44941b8bc939b7f653f90d9fcf0715518b7f4375'
-  /ruoyi-common/src/main/java/com/ruoyi/common/exception/file/FileSizeLimitExceededException.java:
+    oldFile: !uuid '006d56230ce9c72d136dcef29e6cf75ac41bf5ca'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/aspectj:
     newFile: null
-    oldFile: !uuid 'ec6ab054d656146c1498fac8d91123958794c326'
-  /ruoyi-common/src/main/java/com/ruoyi/common/exception/file/FileUploadException.java:
+    oldFile: !uuid '7c2143f6a67f099d090669c9793139b941115139'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/aspectj/DataScopeAspect.java:
     newFile: null
-    oldFile: !uuid 'f45e7ef4087343a90fcfc926969ab87cb7db1111'
-  /ruoyi-common/src/main/java/com/ruoyi/common/exception/file/InvalidExtensionException.java:
+    oldFile: !uuid '9fbc549a963f072b67f2fff794a6c2f29bb38207'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/aspectj/DataSourceAspect.java:
     newFile: null
-    oldFile: !uuid 'f24d744acb811129fdc5dfcdfbc4e815b4c400ce'
-  /ruoyi-common/src/main/java/com/ruoyi/common/exception/job:
+    oldFile: !uuid 'f72b8051b0ea7d73d4633feabb5b0c6c18aa4e21'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/aspectj/LogAspect.java:
     newFile: null
-    oldFile: !uuid 'b726ff2d09f47c1f82e865fbf3fafd986795df8a'
-  /ruoyi-common/src/main/java/com/ruoyi/common/exception/job/TaskException.java:
+    oldFile: !uuid 'd40b0f8ed876f6db5c90b92ef074650cf0009314'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/aspectj/PermissionsAspect.java:
     newFile: null
-    oldFile: !uuid '14b2361d063c9cf3f167e4cc57bf23fd73a18cf7'
-  /ruoyi-common/src/main/java/com/ruoyi/common/exception/user:
+    oldFile: !uuid '9d9831f82a9faf5cd16e73806cb6f63d0bcdfebd'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/config:
     newFile: null
-    oldFile: !uuid 'a816792b770c99397a29a4e1bbebc1492c4d5a58'
-  /ruoyi-common/src/main/java/com/ruoyi/common/exception/user/BlackListException.java:
+    oldFile: !uuid 'eeedd7ea9e262c31e38c75d7f2b89281cb0edc03'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/config/ApplicationConfig.java:
     newFile: null
-    oldFile: !uuid '2bf503865852e63ee0246abe6f29e555f2f5d6b3'
-  /ruoyi-common/src/main/java/com/ruoyi/common/exception/user/CaptchaException.java:
+    oldFile: !uuid 'b6b0e88c69d25a027ba1080ebc9de7e687b485c0'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/config/CaptchaConfig.java:
     newFile: null
-    oldFile: !uuid 'e3334ae375972039168f8d69fa13898048e9ab97'
-  /ruoyi-common/src/main/java/com/ruoyi/common/exception/user/RoleBlockedException.java:
+    oldFile: !uuid 'b6f80bf2770b51fff5c45949f7d48aee43b2c12a'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/config/DruidConfig.java:
     newFile: null
-    oldFile: !uuid 'e1162442648278558b4f2cd47b78761c04130e3d'
-  /ruoyi-common/src/main/java/com/ruoyi/common/exception/user/UserBlockedException.java:
+    oldFile: !uuid 'b4c356bb0db4529fcf5cc1b4e37ea212d61edded'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/config/FilterConfig.java:
     newFile: null
-    oldFile: !uuid '8feb8493e06252692acf46dfa00980d8c933ea9b'
-  /ruoyi-common/src/main/java/com/ruoyi/common/exception/user/UserDeleteException.java:
+    oldFile: !uuid 'b7d10b8f99bf9304a33501e2e7d8b325d08045d1'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/config/I18nConfig.java:
     newFile: null
-    oldFile: !uuid 'cf0724228e9f27dab75f92f90f93ba0dcfb0288d'
-  /ruoyi-common/src/main/java/com/ruoyi/common/exception/user/UserException.java:
+    oldFile: !uuid 'c572e1c5c1d7526b48715984622c35669fe7869b'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/config/KaptchaTextCreator.java:
     newFile: null
-    oldFile: !uuid '79160d861ca0e97514eaf38b392e06ea80aa6a96'
-  /ruoyi-common/src/main/java/com/ruoyi/common/exception/user/UserNotExistsException.java:
+    oldFile: !uuid 'bd0dabb01daf8f1cc9cc095f0a4b56551cf23432'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/config/MyBatisConfig.java:
     newFile: null
-    oldFile: !uuid 'ed4bea3ac11b248d7f644697907998c5117796c6'
-  /ruoyi-common/src/main/java/com/ruoyi/common/exception/user/UserPasswordNotMatchException.java:
+    oldFile: !uuid '057c9419aecb3efe8515dd3ad8543a403fe80a39'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/config/ResourcesConfig.java:
     newFile: null
-    oldFile: !uuid '71449e293f5fe7254e31bc52caeab07b08093dd9'
-  /ruoyi-common/src/main/java/com/ruoyi/common/exception/user/UserPasswordRetryLimitCountException.java:
+    oldFile: !uuid '98c36c6a80a0500e00dc5e7ab34a951bbb7dda16'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/config/ShiroConfig.java:
     newFile: null
-    oldFile: !uuid '4222135f55e7c1d5e8b5baa54e2bd06efa7623e2'
-  /ruoyi-common/src/main/java/com/ruoyi/common/exception/user/UserPasswordRetryLimitExceedException.java:
+    oldFile: !uuid '61bc263719095f625a4645148ab097bb3db87747'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/config/properties:
     newFile: null
-    oldFile: !uuid 'b48c40657c59249678152a66a17a262f3fe5a055'
-  /ruoyi-common/src/main/java/com/ruoyi/common/json:
+    oldFile: !uuid '8b705d1f543c2e7957db36385d1635a7a95b5f29'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/config/properties/DruidProperties.java:
     newFile: null
-    oldFile: !uuid 'd2c190a4063f766f49a50a1264744d73ed40efb3'
-  /ruoyi-common/src/main/java/com/ruoyi/common/json/JSON.java:
+    oldFile: !uuid 'c8a5c8a7041311b6f95c9dd9a6818b7e81a1c12c'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/datasource:
     newFile: null
-    oldFile: !uuid '119147b6ab69e330c433dfedc6fdd5ae92f9c514'
-  /ruoyi-common/src/main/java/com/ruoyi/common/json/JSONObject.java:
+    oldFile: !uuid '10dffbadcd63d914a9ead07512535f87d22ea9fa'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/datasource/DynamicDataSource.java:
     newFile: null
-    oldFile: !uuid '24ef6ccb7e4ccdcf079af98ad942789d0d98ef3a'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils:
+    oldFile: !uuid 'a5f76407277099da44133c7057fc5491fa33af93'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/interceptor:
     newFile: null
-    oldFile: !uuid '51587df0f44b63a386b53234b7505b6bbf052bff'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/AddressUtils.java:
+    oldFile: !uuid '32a798c14b38b57be29cb4d4febbe2fe066ce3e8'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/interceptor/RepeatSubmitInterceptor.java:
     newFile: null
-    oldFile: !uuid 'a259975ba1b1219b336b87ae13abfa103b9e911c'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/Arith.java:
+    oldFile: !uuid '6df2e5edddf8d5b35b5c26ce05d15c98e5896e72'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/interceptor/impl:
     newFile: null
-    oldFile: !uuid '5e53912240ea56f450b7ef60abe317003db05996'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/CacheUtils.java:
+    oldFile: !uuid '20f33ff1883fc0aebf84610291380044c97766be'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/interceptor/impl/SameUrlDataInterceptor.java:
     newFile: null
-    oldFile: !uuid 'ae27682dec21dd400199e511aa62d6c5d668f306'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/CookieUtils.java:
+    oldFile: !uuid 'fc0e1e9980a82a87ed7a89a91f964e2119a0984b'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/manager:
     newFile: null
-    oldFile: !uuid '13c1d5ed0eaf9da505cf7843d2228b9bc7239fa8'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/DateUtils.java:
+    oldFile: !uuid 'b1f0a57bfadb77ab0d20ed3e49c693b8f3cf7385'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/manager/AsyncManager.java:
     newFile: null
-    oldFile: !uuid '04c87d8a93067680d38e070e41d9e4dba841129d'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/DictUtils.java:
+    oldFile: !uuid 'a30067dd92945799a820c8628a52bf39628d0528'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/manager/ShutdownManager.java:
     newFile: null
-    oldFile: !uuid '5d5dedf1e3e04bdd7886f7a111a1ce7968b05764'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/ExceptionUtil.java:
+    oldFile: !uuid '78a4af37220ac049752478e388994ba0d2da139e'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/manager/factory:
     newFile: null
-    oldFile: !uuid '50b10fe890a0c1c800db8caa6c5d9c071c31b532'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/IpUtils.java:
+    oldFile: !uuid '9179b3a554058cd5ba9f8d42f7693d0c12059d11'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/manager/factory/AsyncFactory.java:
     newFile: null
-    oldFile: !uuid '1a3f210cdd68afaea141d811e8d10babd2c69cb3'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/LogUtils.java:
+    oldFile: !uuid 'f125664c6e507d9e2c3248be59271c921ba8537d'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro:
     newFile: null
-    oldFile: !uuid 'd5a357c53af5953eef0975a570133d2c1f779b5f'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/MapDataUtil.java:
+    oldFile: !uuid '013e8d49e1bb4b923c27f02b9f09b776ebf43778'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/realm:
     newFile: null
-    oldFile: !uuid '327e54fd19a7cbb8aa65cb83ce1e3d1dac15e5e0'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/MessageUtils.java:
+    oldFile: !uuid '4c92fbc1e2b5a2791371d4e7ff3ffdd04fa85ef7'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/realm/UserRealm.java:
     newFile: null
-    oldFile: !uuid '5f2d9ea2452dd3b990bb5893b4d4adfd96227186'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/PageUtils.java:
+    oldFile: !uuid '8cda35e2d5cfb8d5530df2ae36843d35853624d0'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/service:
     newFile: null
-    oldFile: !uuid '70e9b08f481f8bc21a209c9002772218f658d5ef'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/ServletUtils.java:
+    oldFile: !uuid '81d71c3a6ad46fdb12c36a519714206c6ed789b3'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/service/SysLoginService.java:
     newFile: null
-    oldFile: !uuid '6214f5643b59449e9cf56f711d9271cc87594bed'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/ShiroUtils.java:
+    oldFile: !uuid 'ffcf9d71a463830e9fb311dfcc380f51a1da3240'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/service/SysPasswordService.java:
     newFile: null
-    oldFile: !uuid '1c7ab4ddb4110e11fe682a8a61d3404d788c3d53'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/StringUtils.java:
+    oldFile: !uuid '7eff195fa9125303f14d610aace3a4e8a6193e6d'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/service/SysRegisterService.java:
     newFile: null
-    oldFile: !uuid 'a155e1aa6a74226f0c734e09a9e3afdf02f717c9'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/Threads.java:
+    oldFile: !uuid '92c3a712d0fc33f75f9af36d75c9569ad154ea6e'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/service/SysShiroService.java:
     newFile: null
-    oldFile: !uuid '193419506a2a6964c66063e9b3d292eb90e7d4b0'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/YamlUtil.java:
+    oldFile: !uuid '1fb9c7e465a5dd8da594e5e2b0702b7b061af2fd'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/session:
     newFile: null
-    oldFile: !uuid 'bb8a4ed689d0c1397ab87b89f08fff67652a9b31'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/bean:
+    oldFile: !uuid '33cb604b029485f11a279265318f31d69299d762'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/session/OnlineSession.java:
     newFile: null
-    oldFile: !uuid '34bb2cdba210bbcdd1a1668c9a8e868bf5b3dbdd'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/bean/BeanUtils.java:
+    oldFile: !uuid '95d9b4c7e589b5fe172daf979064b437d254ba71'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/session/OnlineSessionDAO.java:
     newFile: null
-    oldFile: !uuid '51cdc2fb169c3a58ef5445ca64390b2bf79270bb'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/bean/BeanValidators.java:
+    oldFile: !uuid 'bbcf1e342eddd06b94d8b3e846d59b578605d11c'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/session/OnlineSessionFactory.java:
     newFile: null
-    oldFile: !uuid 'd9821e0ec8c65a8ffc36a9036e77c3a3613edc16'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/file:
+    oldFile: !uuid 'f1e5a3ee7a3622810475a27b565678927921af67'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/util:
     newFile: null
-    oldFile: !uuid 'f6adbd55985ae531ad0dcac907bf784b37d1c80b'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/file/FileTypeUtils.java:
+    oldFile: !uuid '06f38c8f0b1def33d6677043cef70a32ec0ef87c'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/util/AuthorizationUtils.java:
     newFile: null
-    oldFile: !uuid '25f53066672a251bdf8be4e5ca9e32f80f41435a'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/file/FileUploadUtils.java:
+    oldFile: !uuid '3334ec79252b19e088d6e141f8e18fb4672b6b46'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web:
     newFile: null
-    oldFile: !uuid '51fa59c84e8139afcc53b327ed60ba91f4401545'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/file/FileUtils.java:
+    oldFile: !uuid '36d6f6909ab3c25d328b43fc0fb660f7b98c126b'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/CustomShiroFilterFactoryBean.java:
     newFile: null
-    oldFile: !uuid '7d5aa6f893d524b9135963413bea210d342c86db'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/file/ImageUtils.java:
+    oldFile: !uuid '1d42bdf750726ecfa447599c9f5ddb1258132ea0'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/filter:
     newFile: null
-    oldFile: !uuid '9687bf3b780524f4ea1a85d3ee817d143ca1d33f'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/file/MimeTypeUtils.java:
+    oldFile: !uuid '973baf004e7bda00ef5bae9bd7c54039ff205163'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/filter/LogoutFilter.java:
     newFile: null
-    oldFile: !uuid '371e823235c57d1887df9e688b3d200939486d8c'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/html:
+    oldFile: !uuid 'f8861b649f50a7bd39fbda75dfb262e4d3a47927'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/filter/captcha:
     newFile: null
-    oldFile: !uuid 'ef926ba6aedb0a37873e1b67f0ad6d837a88d894'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/html/EscapeUtil.java:
+    oldFile: !uuid '441a61b9867c6a451867782bd0d975f10c1db85c'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/filter/captcha/CaptchaValidateFilter.java:
     newFile: null
-    oldFile: !uuid 'f52e83e51f67535498ed914e93ebb034591c2cd7'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/html/HTMLFilter.java:
+    oldFile: !uuid '40939e91cc51d0d6a342ee5120d54a25534fa1ff'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/filter/kickout:
     newFile: null
-    oldFile: !uuid 'cd8cd4ff83e952aed45aa6ee64988057f43cc1ff'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/http:
+    oldFile: !uuid 'cf0cb9fe194cb15932d83bb4999c6d1426fa93aa'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/filter/kickout/KickoutSessionFilter.java:
     newFile: null
-    oldFile: !uuid '0e9c50cdf9d8dc73420e49ad5cedc1c6ea5900b1'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/http/HttpUtils.java:
+    oldFile: !uuid 'd92db340189578011b0d0b25ee5b55971ec7c65a'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/filter/online:
     newFile: null
-    oldFile: !uuid '1fdb68c678e11789711fe12b2c6c28750755864b'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/poi:
+    oldFile: !uuid 'e97f0632fc0d9c965e7f836dd6bb45413939deb1'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/filter/online/OnlineSessionFilter.java:
     newFile: null
-    oldFile: !uuid '8cc83592044c5eb082338b3c7385d2f031723ab3'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/poi/ExcelHandlerAdapter.java:
+    oldFile: !uuid 'bbbe6d66e4b594d6c89c9c4d0f93fedd11426d86'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/filter/sync:
     newFile: null
-    oldFile: !uuid '5ea74c11ef678115cd8661a279221a09574d9182'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/poi/ExcelUtil.java:
+    oldFile: !uuid '12c6688874b96dbc4cd4a76b265b28f953a4f5f4'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/filter/sync/SyncOnlineSessionFilter.java:
     newFile: null
-    oldFile: !uuid '755292b18242873edb84995cebfd17e3437a1179'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/reflect:
+    oldFile: !uuid 'f8e51422c0f172e778c34ae286931102eeb5624b'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/session:
     newFile: null
-    oldFile: !uuid 'c7cc635612990e60112175879fa7b968b0d4100f'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/reflect/ReflectUtils.java:
+    oldFile: !uuid '6eacf84f31f5a3bdf95874ee28abfb154a4b69c5'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/session/OnlineWebSessionManager.java:
     newFile: null
-    oldFile: !uuid 'b19953e06fa8886b6bd3d625dccd9b86693b9789'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/security:
+    oldFile: !uuid '695824243e386049f92a4995e01162051effba4a'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/session/SpringSessionValidationScheduler.java:
     newFile: null
-    oldFile: !uuid '6753ad8f0b119061cbc647703957cee6973af87a'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/security/CipherUtils.java:
+    oldFile: !uuid 'f5c9d1e6af8377397f70f66e3304f63a9447ee4a'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/web:
     newFile: null
-    oldFile: !uuid '34c1a79de427252307f8b8ef306bf0edcdc8d26d'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/security/Md5Utils.java:
+    oldFile: !uuid '67cdc61301a86576aa9851ba27f023d45ff54688'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/web/domain:
     newFile: null
-    oldFile: !uuid '502eb0fd9e366386b7e7abc43c72cf793e6eecc9'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/security/PermissionUtils.java:
+    oldFile: !uuid '20fb1ff18baf994ebd32a176bee0b0292da425e8'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/web/domain/Server.java:
     newFile: null
-    oldFile: !uuid '3b6f098cad15e751139e8af00428546afad8e459'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/spring:
+    oldFile: !uuid 'e7312f05b15667183274f500a680665289dca7e5'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/web/domain/server:
     newFile: null
-    oldFile: !uuid '5c15630b073a2ab8293763c501884a31a73fdff6'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/spring/SpringUtils.java:
+    oldFile: !uuid '30692ec5010e2a613813a3f9b93ce6e289c396a5'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/web/domain/server/Cpu.java:
     newFile: null
-    oldFile: !uuid 'c5699ad4994e0337a89fdd5eedc3b4222e869c36'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/sql:
+    oldFile: !uuid 'cf7b46e1ec8acac772f20644f56a55a07c0cf08e'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/web/domain/server/Jvm.java:
     newFile: null
-    oldFile: !uuid 'a853f5a754d2e6ae13a29784bfc5a764ca3498b0'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/sql/SqlUtil.java:
+    oldFile: !uuid '8e142ac514bf27c0d6bcd84192b2c970e6b7b0a3'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/web/domain/server/Mem.java:
     newFile: null
-    oldFile: !uuid '51e1f9285680691f171a1a3cfb7b7705a5a32d6c'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/uuid:
+    oldFile: !uuid 'ac715049ad917b03e53227c3055f2f5884dfaa52'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/web/domain/server/Sys.java:
     newFile: null
-    oldFile: !uuid '7245f02d426cd6d722223be63bcfdd3000ade541'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/uuid/IdUtils.java:
+    oldFile: !uuid 'a5f65e46e493defc56f243e03b397b35940b832f'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/web/domain/server/SysFile.java:
     newFile: null
-    oldFile: !uuid '0256511f150b4355d9da4d5ff986876d0fcab6a6'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/uuid/Seq.java:
+    oldFile: !uuid '47ecf3f3e854af2cbb204075ce0d2f328e1659ea'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/web/exception:
     newFile: null
-    oldFile: !uuid '3f621d5dbfc95573ef75975e1ec3ec7804df0bbc'
-  /ruoyi-common/src/main/java/com/ruoyi/common/utils/uuid/UUID.java:
+    oldFile: !uuid '29e6cdbe87219ad01fd005d624dc1bb5612e0211'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/web/exception/GlobalExceptionHandler.java:
     newFile: null
-    oldFile: !uuid 'eef72ee0b22b6a18e621335afad9e6af630056ff'
-  /ruoyi-common/src/main/java/com/ruoyi/common/xss:
+    oldFile: !uuid 'e31590690157f3b273acf2f7e6798c61f345fb17'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/web/service:
     newFile: null
-    oldFile: !uuid '96ddfcaeda3e75154f9e760768c90618629d002d'
-  /ruoyi-common/src/main/java/com/ruoyi/common/xss/Xss.java:
+    oldFile: !uuid 'fbdb70bc2bcb0cd96963061026f97b2aff005d49'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/web/service/CacheService.java:
     newFile: null
-    oldFile: !uuid '14e43dc556c576b3790d3ed9acecb8b03c9fb79f'
-  /ruoyi-common/src/main/java/com/ruoyi/common/xss/XssFilter.java:
+    oldFile: !uuid '33d17ac4629a0225700292c206ab6963dbf190e7'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/web/service/ConfigService.java:
     newFile: null
-    oldFile: !uuid '30fd69ce8080a7bd533228e6f61c90c53587733e'
-  /ruoyi-common/src/main/java/com/ruoyi/common/xss/XssHttpServletRequestWrapper.java:
+    oldFile: !uuid '3b2d0566bd955af60d84ae5723ecf7c31f95d4a5'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/web/service/DictService.java:
     newFile: null
-    oldFile: !uuid '516db0a907667ea08a52d691cfc88584a8e4a094'
-  /ruoyi-common/src/main/java/com/ruoyi/common/xss/XssValidator.java:
+    oldFile: !uuid 'ced0e787efb9b9c7bdcce2c667e1c6365d66758f'
+  /ruoyi-framework/src/main/java/com/ruoyi/framework/web/service/PermissionService.java:
     newFile: null
-    oldFile: !uuid '34d07004e6c9893c6512ee3888d6ee97561d2b6d'
-gitCommitId: !uuid '2482c823a163f63d89a3abd42fd15bba23ad976a'
+    oldFile: !uuid '405e0325c4c6fb32ecc60e087eb408e92094fda8'
+gitCommitId: !uuid 'abbe13d073b1e92e1fc5c8827f4fd767fcc8e157'
 renames:
-  /H5/ruoyi-common/pom.xml: /ruoyi-common/pom.xml
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/annotation/DataScope.java: /ruoyi-common/src/main/java/com/ruoyi/common/annotation/DataScope.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/annotation/DataSource.java: /ruoyi-common/src/main/java/com/ruoyi/common/annotation/DataSource.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/annotation/Excel.java: /ruoyi-common/src/main/java/com/ruoyi/common/annotation/Excel.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/annotation/Excels.java: /ruoyi-common/src/main/java/com/ruoyi/common/annotation/Excels.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/annotation/Log.java: /ruoyi-common/src/main/java/com/ruoyi/common/annotation/Log.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/annotation/RepeatSubmit.java: /ruoyi-common/src/main/java/com/ruoyi/common/annotation/RepeatSubmit.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/config/RuoYiConfig.java: /ruoyi-common/src/main/java/com/ruoyi/common/config/RuoYiConfig.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/config/ServerConfig.java: /ruoyi-common/src/main/java/com/ruoyi/common/config/ServerConfig.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/config/datasource/DynamicDataSourceContextHolder.java: /ruoyi-common/src/main/java/com/ruoyi/common/config/datasource/DynamicDataSourceContextHolder.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/config/thread/ThreadPoolConfig.java: /ruoyi-common/src/main/java/com/ruoyi/common/config/thread/ThreadPoolConfig.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/constant/Constants.java: /ruoyi-common/src/main/java/com/ruoyi/common/constant/Constants.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/constant/GenConstants.java: /ruoyi-common/src/main/java/com/ruoyi/common/constant/GenConstants.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/constant/PermissionConstants.java: /ruoyi-common/src/main/java/com/ruoyi/common/constant/PermissionConstants.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/constant/ScheduleConstants.java: /ruoyi-common/src/main/java/com/ruoyi/common/constant/ScheduleConstants.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/constant/ShiroConstants.java: /ruoyi-common/src/main/java/com/ruoyi/common/constant/ShiroConstants.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/constant/UserConstants.java: /ruoyi-common/src/main/java/com/ruoyi/common/constant/UserConstants.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/context/PermissionContextHolder.java: /ruoyi-common/src/main/java/com/ruoyi/common/core/context/PermissionContextHolder.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/controller/BaseController.java: /ruoyi-common/src/main/java/com/ruoyi/common/core/controller/BaseController.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/domain/AjaxResult.java: /ruoyi-common/src/main/java/com/ruoyi/common/core/domain/AjaxResult.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/domain/BaseEntity.java: /ruoyi-common/src/main/java/com/ruoyi/common/core/domain/BaseEntity.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/domain/CxSelect.java: /ruoyi-common/src/main/java/com/ruoyi/common/core/domain/CxSelect.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/domain/R.java: /ruoyi-common/src/main/java/com/ruoyi/common/core/domain/R.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/domain/TreeEntity.java: /ruoyi-common/src/main/java/com/ruoyi/common/core/domain/TreeEntity.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/domain/Ztree.java: /ruoyi-common/src/main/java/com/ruoyi/common/core/domain/Ztree.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/domain/entity/SysDept.java: /ruoyi-common/src/main/java/com/ruoyi/common/core/domain/entity/SysDept.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/domain/entity/SysDictData.java: /ruoyi-common/src/main/java/com/ruoyi/common/core/domain/entity/SysDictData.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/domain/entity/SysDictType.java: /ruoyi-common/src/main/java/com/ruoyi/common/core/domain/entity/SysDictType.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/domain/entity/SysMenu.java: /ruoyi-common/src/main/java/com/ruoyi/common/core/domain/entity/SysMenu.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/domain/entity/SysRole.java: /ruoyi-common/src/main/java/com/ruoyi/common/core/domain/entity/SysRole.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/domain/entity/SysUser.java: /ruoyi-common/src/main/java/com/ruoyi/common/core/domain/entity/SysUser.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/page/PageDomain.java: /ruoyi-common/src/main/java/com/ruoyi/common/core/page/PageDomain.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/page/TableDataInfo.java: /ruoyi-common/src/main/java/com/ruoyi/common/core/page/TableDataInfo.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/page/TableSupport.java: /ruoyi-common/src/main/java/com/ruoyi/common/core/page/TableSupport.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/text/CharsetKit.java: /ruoyi-common/src/main/java/com/ruoyi/common/core/text/CharsetKit.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/text/Convert.java: /ruoyi-common/src/main/java/com/ruoyi/common/core/text/Convert.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/core/text/StrFormatter.java: /ruoyi-common/src/main/java/com/ruoyi/common/core/text/StrFormatter.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/enums/BusinessStatus.java: /ruoyi-common/src/main/java/com/ruoyi/common/enums/BusinessStatus.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/enums/BusinessType.java: /ruoyi-common/src/main/java/com/ruoyi/common/enums/BusinessType.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/enums/DataSourceType.java: /ruoyi-common/src/main/java/com/ruoyi/common/enums/DataSourceType.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/enums/OnlineStatus.java: /ruoyi-common/src/main/java/com/ruoyi/common/enums/OnlineStatus.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/enums/OperatorType.java: /ruoyi-common/src/main/java/com/ruoyi/common/enums/OperatorType.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/enums/UserStatus.java: /ruoyi-common/src/main/java/com/ruoyi/common/enums/UserStatus.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/DemoModeException.java: /ruoyi-common/src/main/java/com/ruoyi/common/exception/DemoModeException.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/GlobalException.java: /ruoyi-common/src/main/java/com/ruoyi/common/exception/GlobalException.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/ServiceException.java: /ruoyi-common/src/main/java/com/ruoyi/common/exception/ServiceException.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/UtilException.java: /ruoyi-common/src/main/java/com/ruoyi/common/exception/UtilException.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/base/BaseException.java: /ruoyi-common/src/main/java/com/ruoyi/common/exception/base/BaseException.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/file/FileException.java: /ruoyi-common/src/main/java/com/ruoyi/common/exception/file/FileException.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/file/FileNameLengthLimitExceededException.java: /ruoyi-common/src/main/java/com/ruoyi/common/exception/file/FileNameLengthLimitExceededException.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/file/FileSizeLimitExceededException.java: /ruoyi-common/src/main/java/com/ruoyi/common/exception/file/FileSizeLimitExceededException.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/file/FileUploadException.java: /ruoyi-common/src/main/java/com/ruoyi/common/exception/file/FileUploadException.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/file/InvalidExtensionException.java: /ruoyi-common/src/main/java/com/ruoyi/common/exception/file/InvalidExtensionException.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/job/TaskException.java: /ruoyi-common/src/main/java/com/ruoyi/common/exception/job/TaskException.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/user/BlackListException.java: /ruoyi-common/src/main/java/com/ruoyi/common/exception/user/BlackListException.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/user/CaptchaException.java: /ruoyi-common/src/main/java/com/ruoyi/common/exception/user/CaptchaException.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/user/RoleBlockedException.java: /ruoyi-common/src/main/java/com/ruoyi/common/exception/user/RoleBlockedException.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/user/UserBlockedException.java: /ruoyi-common/src/main/java/com/ruoyi/common/exception/user/UserBlockedException.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/user/UserDeleteException.java: /ruoyi-common/src/main/java/com/ruoyi/common/exception/user/UserDeleteException.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/user/UserException.java: /ruoyi-common/src/main/java/com/ruoyi/common/exception/user/UserException.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/user/UserNotExistsException.java: /ruoyi-common/src/main/java/com/ruoyi/common/exception/user/UserNotExistsException.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/user/UserPasswordNotMatchException.java: /ruoyi-common/src/main/java/com/ruoyi/common/exception/user/UserPasswordNotMatchException.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/user/UserPasswordRetryLimitCountException.java: /ruoyi-common/src/main/java/com/ruoyi/common/exception/user/UserPasswordRetryLimitCountException.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/exception/user/UserPasswordRetryLimitExceedException.java: /ruoyi-common/src/main/java/com/ruoyi/common/exception/user/UserPasswordRetryLimitExceedException.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/json/JSON.java: /ruoyi-common/src/main/java/com/ruoyi/common/json/JSON.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/json/JSONObject.java: /ruoyi-common/src/main/java/com/ruoyi/common/json/JSONObject.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/AddressUtils.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/AddressUtils.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/Arith.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/Arith.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/CacheUtils.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/CacheUtils.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/CookieUtils.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/CookieUtils.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/DateUtils.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/DateUtils.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/DictUtils.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/DictUtils.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/ExceptionUtil.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/ExceptionUtil.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/IpUtils.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/IpUtils.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/LogUtils.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/LogUtils.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/MapDataUtil.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/MapDataUtil.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/MessageUtils.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/MessageUtils.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/PageUtils.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/PageUtils.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/ServletUtils.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/ServletUtils.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/ShiroUtils.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/ShiroUtils.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/StringUtils.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/StringUtils.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/Threads.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/Threads.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/YamlUtil.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/YamlUtil.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/bean/BeanUtils.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/bean/BeanUtils.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/bean/BeanValidators.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/bean/BeanValidators.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/file/FileTypeUtils.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/file/FileTypeUtils.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/file/FileUploadUtils.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/file/FileUploadUtils.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/file/FileUtils.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/file/FileUtils.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/file/ImageUtils.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/file/ImageUtils.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/file/MimeTypeUtils.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/file/MimeTypeUtils.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/html/EscapeUtil.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/html/EscapeUtil.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/html/HTMLFilter.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/html/HTMLFilter.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/http/HttpUtils.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/http/HttpUtils.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/poi/ExcelHandlerAdapter.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/poi/ExcelHandlerAdapter.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/poi/ExcelUtil.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/poi/ExcelUtil.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/reflect/ReflectUtils.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/reflect/ReflectUtils.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/security/CipherUtils.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/security/CipherUtils.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/security/Md5Utils.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/security/Md5Utils.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/security/PermissionUtils.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/security/PermissionUtils.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/spring/SpringUtils.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/spring/SpringUtils.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/sql/SqlUtil.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/sql/SqlUtil.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/uuid/IdUtils.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/uuid/IdUtils.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/uuid/Seq.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/uuid/Seq.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/utils/uuid/UUID.java: /ruoyi-common/src/main/java/com/ruoyi/common/utils/uuid/UUID.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/xss/Xss.java: /ruoyi-common/src/main/java/com/ruoyi/common/xss/Xss.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/xss/XssFilter.java: /ruoyi-common/src/main/java/com/ruoyi/common/xss/XssFilter.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/xss/XssHttpServletRequestWrapper.java: /ruoyi-common/src/main/java/com/ruoyi/common/xss/XssHttpServletRequestWrapper.java
-  /H5/ruoyi-common/src/main/java/com/ruoyi/common/xss/XssValidator.java: /ruoyi-common/src/main/java/com/ruoyi/common/xss/XssValidator.java
-revisionId: 151
+  /H5/ruoyi-framework/pom.xml: /ruoyi-framework/pom.xml
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/aspectj/DataScopeAspect.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/aspectj/DataScopeAspect.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/aspectj/DataSourceAspect.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/aspectj/DataSourceAspect.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/aspectj/LogAspect.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/aspectj/LogAspect.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/aspectj/PermissionsAspect.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/aspectj/PermissionsAspect.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/config/ApplicationConfig.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/config/ApplicationConfig.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/config/CaptchaConfig.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/config/CaptchaConfig.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/config/DruidConfig.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/config/DruidConfig.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/config/FilterConfig.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/config/FilterConfig.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/config/I18nConfig.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/config/I18nConfig.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/config/KaptchaTextCreator.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/config/KaptchaTextCreator.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/config/MyBatisConfig.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/config/MyBatisConfig.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/config/ResourcesConfig.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/config/ResourcesConfig.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/config/ShiroConfig.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/config/ShiroConfig.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/config/properties/DruidProperties.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/config/properties/DruidProperties.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/datasource/DynamicDataSource.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/datasource/DynamicDataSource.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/interceptor/RepeatSubmitInterceptor.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/interceptor/RepeatSubmitInterceptor.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/interceptor/impl/SameUrlDataInterceptor.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/interceptor/impl/SameUrlDataInterceptor.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/manager/AsyncManager.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/manager/AsyncManager.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/manager/ShutdownManager.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/manager/ShutdownManager.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/manager/factory/AsyncFactory.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/manager/factory/AsyncFactory.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/realm/UserRealm.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/realm/UserRealm.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/service/SysLoginService.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/service/SysLoginService.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/service/SysPasswordService.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/service/SysPasswordService.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/service/SysRegisterService.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/service/SysRegisterService.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/service/SysShiroService.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/service/SysShiroService.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/session/OnlineSession.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/session/OnlineSession.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/session/OnlineSessionDAO.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/session/OnlineSessionDAO.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/session/OnlineSessionFactory.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/session/OnlineSessionFactory.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/util/AuthorizationUtils.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/util/AuthorizationUtils.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/CustomShiroFilterFactoryBean.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/CustomShiroFilterFactoryBean.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/filter/LogoutFilter.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/filter/LogoutFilter.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/filter/captcha/CaptchaValidateFilter.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/filter/captcha/CaptchaValidateFilter.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/filter/kickout/KickoutSessionFilter.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/filter/kickout/KickoutSessionFilter.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/filter/online/OnlineSessionFilter.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/filter/online/OnlineSessionFilter.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/filter/sync/SyncOnlineSessionFilter.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/filter/sync/SyncOnlineSessionFilter.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/session/OnlineWebSessionManager.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/session/OnlineWebSessionManager.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/session/SpringSessionValidationScheduler.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/shiro/web/session/SpringSessionValidationScheduler.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/web/domain/Server.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/web/domain/Server.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/web/domain/server/Cpu.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/web/domain/server/Cpu.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/web/domain/server/Jvm.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/web/domain/server/Jvm.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/web/domain/server/Mem.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/web/domain/server/Mem.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/web/domain/server/Sys.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/web/domain/server/Sys.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/web/domain/server/SysFile.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/web/domain/server/SysFile.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/web/exception/GlobalExceptionHandler.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/web/exception/GlobalExceptionHandler.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/web/service/CacheService.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/web/service/CacheService.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/web/service/ConfigService.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/web/service/ConfigService.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/web/service/DictService.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/web/service/DictService.java
+  /H5/ruoyi-framework/src/main/java/com/ruoyi/framework/web/service/PermissionService.java: /ruoyi-framework/src/main/java/com/ruoyi/framework/web/service/PermissionService.java
+revisionId: 152
