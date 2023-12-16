@@ -2,92 +2,19 @@
 branches: {
   }
 fileChange:
-  /H5:
-    newFile: !uuid '4b53c763bcf6be8af72277e4faafd16ae5746753'
-    oldFile: !uuid 'a61852682f3a87d0e3a02dc0b025705b98f08a61'
-  /H5/doc:
-    newFile: !uuid 'e088f40c8c665cffd3fa8aa8ed7b4f0eb419ab24'
-    oldFile: null
-  /H5/doc/FlowD.png:
-    newFile: !uuid 'cba5a08b865cf517df32cc7de0622924f4a8d307'
-    oldFile: null
-  /H5/doc/FrmD.png:
-    newFile: !uuid '7f334f26d25a57fea3908007e4f59ba3571a2dbf'
-    oldFile: null
-  /H5/doc/JFlow若依集成环境使用手册.docx:
-    newFile: !uuid '25e9e7b7f967832903762670e356954bc62b01d7'
-    oldFile: null
-  /H5/doc/MyFlow.png:
-    newFile: !uuid '65f64d2b4427faa92b705861a25fc2f5e63a50ed'
-    oldFile: null
-  /H5/doc/Runing.png:
-    newFile: !uuid '0e87675af25ce14904ad65a3eac22539826aad74'
-    oldFile: null
-  /H5/doc/Start.png:
-    newFile: !uuid 'e36cf4ec9c87633dd3d9ca9948c2c2ee702dd7a0'
-    oldFile: null
-  /H5/doc/Timeline.png:
-    newFile: !uuid '365378d248faf97a6a8323291619ee5feeab8ed7'
-    oldFile: null
-  /H5/doc/Todolist.png:
-    newFile: !uuid 'b1147bd5883fcefefe07f68d8f48d21687d96ede'
-    oldFile: null
-  /H5/doc/图片.png:
-    newFile: !uuid 'a87c8936806f6df8c8d590d25c5ad84fa8254874'
-    oldFile: null
-  /H5/doc/流程设计器.png:
-    newFile: !uuid 'cba5a08b865cf517df32cc7de0622924f4a8d307'
-    oldFile: null
-  /H5/doc/若依环境使用手册.docx:
-    newFile: !uuid 'fa5b62d7dcc9b9a31cc58db611ecac7b00cc385a'
-    oldFile: null
-  /doc:
+  /bin:
     newFile: null
-    oldFile: !uuid 'e088f40c8c665cffd3fa8aa8ed7b4f0eb419ab24'
-  /doc/FlowD.png:
+    oldFile: !uuid '1299a964e035a91faa5dbb525189f3622cc03e14'
+  /bin/clean.bat:
     newFile: null
-    oldFile: !uuid 'cba5a08b865cf517df32cc7de0622924f4a8d307'
-  /doc/FrmD.png:
+    oldFile: !uuid '24c09741e10963dd8c7068f9ff21c952b22b7fc5'
+  /bin/package.bat:
     newFile: null
-    oldFile: !uuid '7f334f26d25a57fea3908007e4f59ba3571a2dbf'
-  /doc/JFlow若依集成环境使用手册.docx:
+    oldFile: !uuid 'c693ec067499702689d496f74c089888d7840be4'
+  /bin/run.bat:
     newFile: null
-    oldFile: !uuid '25e9e7b7f967832903762670e356954bc62b01d7'
-  /doc/MyFlow.png:
-    newFile: null
-    oldFile: !uuid '65f64d2b4427faa92b705861a25fc2f5e63a50ed'
-  /doc/Runing.png:
-    newFile: null
-    oldFile: !uuid '0e87675af25ce14904ad65a3eac22539826aad74'
-  /doc/Start.png:
-    newFile: null
-    oldFile: !uuid 'e36cf4ec9c87633dd3d9ca9948c2c2ee702dd7a0'
-  /doc/Timeline.png:
-    newFile: null
-    oldFile: !uuid '365378d248faf97a6a8323291619ee5feeab8ed7'
-  /doc/Todolist.png:
-    newFile: null
-    oldFile: !uuid 'b1147bd5883fcefefe07f68d8f48d21687d96ede'
-  /doc/图片.png:
-    newFile: null
-    oldFile: !uuid 'a87c8936806f6df8c8d590d25c5ad84fa8254874'
-  /doc/流程设计器.png:
-    newFile: null
-    oldFile: !uuid 'cba5a08b865cf517df32cc7de0622924f4a8d307'
-  /doc/若依环境使用手册.docx:
-    newFile: null
-    oldFile: !uuid 'fa5b62d7dcc9b9a31cc58db611ecac7b00cc385a'
-gitCommitId: !uuid '20c5b9bd5c5a8db272a0fc67611fee62e1cf7589'
-renames:
-  /H5/doc/FlowD.png: /doc/FlowD.png
-  /H5/doc/FrmD.png: /doc/FrmD.png
-  /H5/doc/JFlow若依集成环境使用手册.docx: /doc/JFlow若依集成环境使用手册.docx
-  /H5/doc/MyFlow.png: /doc/MyFlow.png
-  /H5/doc/Runing.png: /doc/Runing.png
-  /H5/doc/Start.png: /doc/Start.png
-  /H5/doc/Timeline.png: /doc/Timeline.png
-  /H5/doc/Todolist.png: /doc/Todolist.png
-  /H5/doc/图片.png: /doc/图片.png
-  /H5/doc/流程设计器.png: /doc/流程设计器.png
-  /H5/doc/若依环境使用手册.docx: /doc/若依环境使用手册.docx
-revisionId: 158
+    oldFile: !uuid '41efbd0f3eb46221fb2c9f2f4f156ca311ae5f66'
+gitCommitId: !uuid '8fdd7278195885cfca6661a3c0f59587c401269c'
+renames: {
+  }
+revisionId: 159
