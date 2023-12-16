@@ -2,51 +2,10 @@
 branches: {
   }
 fileChange:
-  /FlowD1.png:
-    newFile: null
-    oldFile: !uuid '4fd7de4cc8f41877ebf8634dfa5ce051ed674c1d'
-  /H5:
-    newFile: !uuid '36c715ed61786959c1b69aa8048536ebde0dae2f'
-    oldFile: !uuid '4b53c763bcf6be8af72277e4faafd16ae5746753'
-  /H5/FlowD1.png:
-    newFile: !uuid '4fd7de4cc8f41877ebf8634dfa5ce051ed674c1d'
-    oldFile: null
-  /H5/LICENSE:
+  /LICENSE:
     newFile: !uuid 'bc23291c0537fe63a0b88ab3e64cfff4ee315603'
     oldFile: null
-  /H5/pom.xml:
-    newFile: !uuid '665bc6de169f2b4467dbefb834b6da137c593559'
-    oldFile: null
-  /H5/ry.bat:
-    newFile: !uuid '9f16232b218e7be55054b41391ebb818020a21b0'
-    oldFile: null
-  /H5/ry.sh:
-    newFile: !uuid 'd6a9cf33ac732f9744f573139e8502ef049c0745'
-    oldFile: null
-  /H5/重新覆盖注意点.txt:
-    newFile: !uuid '646059f705b2ac08f9edf3a22cc1b6eb76dc03d1'
-    oldFile: null
-  /LICENSE:
-    newFile: null
-    oldFile: !uuid 'bc23291c0537fe63a0b88ab3e64cfff4ee315603'
-  /pom.xml:
-    newFile: null
-    oldFile: !uuid '665bc6de169f2b4467dbefb834b6da137c593559'
-  /ry.bat:
-    newFile: null
-    oldFile: !uuid '9f16232b218e7be55054b41391ebb818020a21b0'
-  /ry.sh:
-    newFile: null
-    oldFile: !uuid 'd6a9cf33ac732f9744f573139e8502ef049c0745'
-  /重新覆盖注意点.txt:
-    newFile: null
-    oldFile: !uuid '646059f705b2ac08f9edf3a22cc1b6eb76dc03d1'
-gitCommitId: !uuid 'e13f4e78f0c6ed13e956fe32bddba13f20a4ea36'
-renames:
-  /H5/FlowD1.png: /FlowD1.png
-  /H5/LICENSE: /LICENSE
-  /H5/pom.xml: /pom.xml
-  /H5/ry.bat: /ry.bat
-  /H5/ry.sh: /ry.sh
-  /H5/重新覆盖注意点.txt: /重新覆盖注意点.txt
-revisionId: 160
+gitCommitId: !uuid '06b8866b6e1b4960e63f659ba02b4ac78ff227c1'
+renames: {
+  }
+revisionId: 161
