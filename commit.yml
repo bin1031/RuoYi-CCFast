@@ -2,13 +2,19 @@
 branches: {
   }
 fileChange:
-  /H5Ver:
+  /H5:
     newFile: !uuid 'd76c504e9bef6026cf99093bf38dfcdaa0ec2235'
     oldFile: null
-  /H5Ver/README.md:
+  /H5/README.md:
     newFile: !uuid '0cc60673cae012c9262a7123f6c82049688f000b'
     oldFile: null
-gitCommitId: !uuid '12a2dbdf8a0ad1f0aedd4945dcf60b7050b00542'
-renames: {
-  }
-revisionId: 147
+  /H5Ver:
+    newFile: null
+    oldFile: !uuid 'd76c504e9bef6026cf99093bf38dfcdaa0ec2235'
+  /H5Ver/README.md:
+    newFile: null
+    oldFile: !uuid '0cc60673cae012c9262a7123f6c82049688f000b'
+gitCommitId: !uuid '7aafa102fa63eadbd011e49d19a635eb4dd97c96'
+renames:
+  /H5/README.md: /H5Ver/README.md
+revisionId: 148
