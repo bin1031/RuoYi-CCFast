@@ -3,18 +3,21 @@ branches: {
   }
 fileChange:
   /H5:
-    newFile: !uuid 'd76c504e9bef6026cf99093bf38dfcdaa0ec2235'
-    oldFile: null
-  /H5/README.md:
-    newFile: !uuid '0cc60673cae012c9262a7123f6c82049688f000b'
-    oldFile: null
-  /H5Ver:
-    newFile: null
+    newFile: !uuid '0ba2c9d526bce9ef0e37ef42505f601b078364b2'
     oldFile: !uuid 'd76c504e9bef6026cf99093bf38dfcdaa0ec2235'
-  /H5Ver/README.md:
-    newFile: null
-    oldFile: !uuid '0cc60673cae012c9262a7123f6c82049688f000b'
-gitCommitId: !uuid '7aafa102fa63eadbd011e49d19a635eb4dd97c96'
-renames:
-  /H5/README.md: /H5Ver/README.md
-revisionId: 148
+  /H5/bin:
+    newFile: !uuid '1299a964e035a91faa5dbb525189f3622cc03e14'
+    oldFile: null
+  /H5/bin/clean.bat:
+    newFile: !uuid '24c09741e10963dd8c7068f9ff21c952b22b7fc5'
+    oldFile: null
+  /H5/bin/package.bat:
+    newFile: !uuid 'c693ec067499702689d496f74c089888d7840be4'
+    oldFile: null
+  /H5/bin/run.bat:
+    newFile: !uuid '41efbd0f3eb46221fb2c9f2f4f156ca311ae5f66'
+    oldFile: null
+gitCommitId: !uuid 'e54767532de2ff8a7e17eb14d82e9637e208189a'
+renames: {
+  }
+revisionId: 149
