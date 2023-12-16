@@ -3,323 +3,561 @@ branches: {
   }
 fileChange:
   /H5:
-    newFile: !uuid '8fcc260ecbb5d1d4409dd17552c928d7d699a235'
-    oldFile: !uuid 'ff890b08afa9b1d8a44f55da6816d8095ebec1c7'
-  /H5/ruoyi-quartz:
-    newFile: !uuid '28bf38af227680fa2c20bc2a8bc5c6e455341bfa'
+    newFile: !uuid '980bdbad34ee4bd095767321658b7d2ed1812235'
+    oldFile: !uuid '8fcc260ecbb5d1d4409dd17552c928d7d699a235'
+  /H5/ruoyi-system:
+    newFile: !uuid '20a9ebef6a621d76830f038da68a21bdaf867839'
     oldFile: null
-  /H5/ruoyi-quartz/pom.xml:
-    newFile: !uuid '3c8aff138e6d7408c38c918737e71802f316b294'
+  /H5/ruoyi-system/pom.xml:
+    newFile: !uuid '3fb97ffdadc16741620d5ac8474f845777e190ca'
     oldFile: null
-  /H5/ruoyi-quartz/src:
-    newFile: !uuid '4087d0e987dbe0e75d96cfd10337575e67e0d69c'
+  /H5/ruoyi-system/src:
+    newFile: !uuid '7a4eb69a8e8b022dcc1f0df9eabd75a3e4a46a09'
     oldFile: null
-  /H5/ruoyi-quartz/src/main:
-    newFile: !uuid 'cdc110808ff94d773148b4e8e6363f71f9e64657'
+  /H5/ruoyi-system/src/main:
+    newFile: !uuid '4969381260c352f4c87a165f14747332ce34e81d'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/java:
-    newFile: !uuid 'a033aea1130d986448a7d58c80bc4f6a35946b48'
+  /H5/ruoyi-system/src/main/java:
+    newFile: !uuid 'eac8beff932b915209f81bc3e7c78d7261262173'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/java/com:
-    newFile: !uuid '21c0435d225b88c832c13bea1adadad9373f4032'
+  /H5/ruoyi-system/src/main/java/com:
+    newFile: !uuid '8683081cad971af2b152943611de2946fc686a1d'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi:
-    newFile: !uuid '9b49a6082a2b79017f0baf4f43e81ae4ff7474dd'
+  /H5/ruoyi-system/src/main/java/com/ruoyi:
+    newFile: !uuid '9556ce492e91313c1364252a23849897991abbc3'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz:
-    newFile: !uuid 'd8dd0c44aec6452c731d3887568348d87d2b9130'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system:
+    newFile: !uuid '6f3724e45c522d5c205802a4da34e8acb9b69161'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/config:
-    newFile: !uuid '66875b00766d1191a719691c57c7969c62e8ebe9'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/domain:
+    newFile: !uuid '791a3adc0b27c4500fab2de759990b3f0009e2e3'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/config/ScheduleConfig.java:
-    newFile: !uuid '28b28818f5827ee4bbc39516b2e6cc964c0fe1a0'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/domain/SysConfig.java:
+    newFile: !uuid 'da884de812a3658740fd734f01bf94bc66201510'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/controller:
-    newFile: !uuid '59ac7c3b02a778e56a2b4c70333df3c1074c3428'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/domain/SysLogininfor.java:
+    newFile: !uuid 'cf79d99d2ef3a738ff8e08b41b6b499269592f4b'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/controller/SysJobController.java:
-    newFile: !uuid '6cbe3114b719bf367d8097f6b4380e0859b41e7d'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/domain/SysNotice.java:
+    newFile: !uuid 'b5c6187babc99620a2e48ee9b878717d096a7a3a'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/controller/SysJobLogController.java:
-    newFile: !uuid 'e6d950a96236f31b2fee0c270b9c0aef6b3604b7'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/domain/SysOperLog.java:
+    newFile: !uuid '7896152cffc2089bfe908282d73425c8f114f16b'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/domain:
-    newFile: !uuid '99c46733415f0320aac5e292cced920d3f348591'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/domain/SysPost.java:
+    newFile: !uuid '7a2cb2bada8e0c69fedeaddc11e911363116c2fd'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/domain/SysJob.java:
-    newFile: !uuid '286555a2c946bf2fa8c6200f686720bb1d01d842'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/domain/SysRoleDept.java:
+    newFile: !uuid '8ed8e473e91bb6712a366f4d7cbbee85f5993162'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/domain/SysJobLog.java:
-    newFile: !uuid 'f044aea7f63b9f386808b4e167ad42e4e6a214d9'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/domain/SysRoleMenu.java:
+    newFile: !uuid '59d2869999ca3f25f15667b574f1fad6872fc8f4'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/mapper:
-    newFile: !uuid 'bad032c42fa10eabe7f140b2bfacd99de21390ee'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/domain/SysUserOnline.java:
+    newFile: !uuid 'c5467bb66c181893f642f6b1ca05c01a3a032238'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/mapper/SysJobLogMapper.java:
-    newFile: !uuid 'ee0710cea70b1f4c8c87da59c1c7ccd8bafcf056'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/domain/SysUserPost.java:
+    newFile: !uuid '07ceb85cc4c90ea8a6be99fd22a0600b98251e5a'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/mapper/SysJobMapper.java:
-    newFile: !uuid '1e030a3d547301c716ce140d33fe9b526e8b2c76'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/domain/SysUserRole.java:
+    newFile: !uuid 'ce2af2bda563023df57ca0106a0e6c8158642c1a'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/service:
-    newFile: !uuid 'f490bd940241e6dc1db94552e25af16302c55451'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/mapper:
+    newFile: !uuid '0cd68b5193783d42b15ab47698dced2b20110633'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/service/ISysJobLogService.java:
-    newFile: !uuid '93ae0f77b4009d669ed94fc1ace16228ed1f8595'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysConfigMapper.java:
+    newFile: !uuid 'b50c1a3ed7036ee4ebfda13cfc1b35f8bc90ffa0'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/service/ISysJobService.java:
-    newFile: !uuid '619fadc242e4012b8e3ab715e8f1681a62979123'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysDeptMapper.java:
+    newFile: !uuid '92514f27fab7e5027651d9dfb6b280f63b809e98'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/service/impl:
-    newFile: !uuid '42b6cdb553af961706dfa2d0338e83fe547b8e07'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysDictDataMapper.java:
+    newFile: !uuid 'e9653a25ca47628a379fdcf0f522c6374a9a71d6'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/service/impl/SysJobLogServiceImpl.java:
-    newFile: !uuid 'ccd7379b98a6dccfcae1962a9562b65e2de864ef'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysDictTypeMapper.java:
+    newFile: !uuid 'f8c07b72607d3f1a90daab3312d3742c12f67a88'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/service/impl/SysJobServiceImpl.java:
-    newFile: !uuid 'a43e434ac968ec6a1c1a84d8c474f4bafb792ac3'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysLogininforMapper.java:
+    newFile: !uuid '0efe3d7e850e63f762a18c7528e29511f6a0a86a'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/task:
-    newFile: !uuid 'd04deb658c0144e6bd6960fc253c757d31b18b9a'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysMenuMapper.java:
+    newFile: !uuid '1b7d4bff636e1fd99fa4122105063fa8fcd31652'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/task/RyTask.java:
-    newFile: !uuid '25d1ddd029ca91c53e64c5d0b4dfa8ba4f1bdcbc'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysNoticeMapper.java:
+    newFile: !uuid '1ce1d8cdea6cbfd9eaa1045780bf308917655f78'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/util:
-    newFile: !uuid '4adb6748b9ac2cc63ceda82b695c4e17dc0ab083'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysOperLogMapper.java:
+    newFile: !uuid '98ca5d1300fdb89d8dd3d74e6d3de8ccbdcda6a1'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/util/AbstractQuartzJob.java:
-    newFile: !uuid '9f5c1ea2e8f57497d33fbdd8cc23e65978d3580c'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysPostMapper.java:
+    newFile: !uuid 'a4aab595bcbaa16cffd483acd8a41d335554bb6a'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/util/CronUtils.java:
-    newFile: !uuid '01a84cbc65f06b6108354fc5580b383834195c9a'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysRoleDeptMapper.java:
+    newFile: !uuid 'a4ad4de243cb5609d078c08e9179ad50ef52e167'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/util/JobInvokeUtil.java:
-    newFile: !uuid '57808fa236058b84e230becad1bb884bf0447a76'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysRoleMapper.java:
+    newFile: !uuid 'cf7f086143bf85fbfb36843cdebaf81c2ec125a9'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/util/QuartzDisallowConcurrentExecution.java:
-    newFile: !uuid '96a6dcf8e5afc98b1c6574054aed6711bb4f98d8'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysRoleMenuMapper.java:
+    newFile: !uuid '5ed98f2941c64a20016d9843361de36e0539cf37'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/util/QuartzJobExecution.java:
-    newFile: !uuid '87a06bc13becda6a44d67d7ad7d787d193d205f5'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysUserMapper.java:
+    newFile: !uuid 'ed57abb47e8fa7e0c5cd07f29a9d1a004236015a'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/util/ScheduleUtils.java:
-    newFile: !uuid '598a05b44e989bc5cb5be72744744555c93a67a2'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysUserOnlineMapper.java:
+    newFile: !uuid 'c6bf94cd213ddc694450d24273dea5eccad5d8d6'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/resources:
-    newFile: !uuid '18d03c00c1c38e3da82311f725f3904b1293c0c4'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysUserPostMapper.java:
+    newFile: !uuid '1f7a1fcbd4ebe4419e7463a72f60f3c0198111e9'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/resources/mapper:
-    newFile: !uuid 'dd42a6aedea2ddb6b8ca7ac8dd23775e1c86c217'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysUserRoleMapper.java:
+    newFile: !uuid '17fa5c8279a8d0ad00d4610e87e5ad6dbe0a4065'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/resources/mapper/quartz:
-    newFile: !uuid '79938d6ef0fc6d96c3598368bb892cc689f32c6d'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service:
+    newFile: !uuid 'd7c8a132de0cda2e9c538d0772184c953c144915'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/resources/mapper/quartz/SysJobLogMapper.xml:
-    newFile: !uuid '745bed364e1709483d5d880387b4ff4da317d208'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/ISysConfigService.java:
+    newFile: !uuid 'ba9a27075a0257cd0642a396ec295f2d2532a20e'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/resources/mapper/quartz/SysJobMapper.xml:
-    newFile: !uuid '69233bdf7804245e91910d95c168ea5024752197'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/ISysDeptService.java:
+    newFile: !uuid '0998732ab8c6d310b9453434142bf54e9b644847'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/resources/templates:
-    newFile: !uuid 'b9c31d2dee82a8bed35cfdbe34037cd95993d2fa'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/ISysDictDataService.java:
+    newFile: !uuid 'b2575a0c8f12dc5e84e95806747021953969af4e'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/resources/templates/monitor:
-    newFile: !uuid '3e1e278487eb94a838ca277bfe93e2a7da61a404'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/ISysDictTypeService.java:
+    newFile: !uuid '50e7e283fbb9159c044f0c11ea24fec5bbadca2a'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/resources/templates/monitor/job:
-    newFile: !uuid '846478d34949c3de74005651f0e29205ab184d94'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/ISysLogininforService.java:
+    newFile: !uuid '501551573db72bd352918d229af8bf2daacc7251'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/resources/templates/monitor/job/add.html:
-    newFile: !uuid 'f4b4af8e60726dc23dac8502105ccd575ca0d1a3'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/ISysMenuService.java:
+    newFile: !uuid '58dfd689b06d0a78cc5f9e9c7184c055eb8fef75'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/resources/templates/monitor/job/cron.html:
-    newFile: !uuid '9e0abc1bb7433ce0be83b9974524bccb2d657f9e'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/ISysNoticeService.java:
+    newFile: !uuid 'abd6d7afcb817a1771d46d7a6de83a5084427d11'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/resources/templates/monitor/job/detail.html:
-    newFile: !uuid '7fd3f94139476bc4cedd8f49454a576a46f50fe0'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/ISysOperLogService.java:
+    newFile: !uuid '61efe6020cadbb1d06822be5703efa8cd5dac421'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/resources/templates/monitor/job/edit.html:
-    newFile: !uuid '208cbf678c94fe1219d5e54f93a53eaa55f925bf'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/ISysPostService.java:
+    newFile: !uuid '5e3dbc8d517b2a5719d883a5e67c95c49282e318'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/resources/templates/monitor/job/job.html:
-    newFile: !uuid 'dad68ba89548c9c2a82949120c077f8068b6f7a9'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/ISysRoleService.java:
+    newFile: !uuid 'f7448ee78e1b738a3ec78da8c6bd6671e6789493'
     oldFile: null
-  /H5/ruoyi-quartz/src/main/resources/templates/monitor/job/jobLog.html:
-    newFile: !uuid '7f953b2b635704feebf458d9007f067c586e981b'
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/ISysUserOnlineService.java:
+    newFile: !uuid '9c62537f2f99c6523b93a372ddf1a782862139bf'
     oldFile: null
-  /ruoyi-quartz:
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/ISysUserService.java:
+    newFile: !uuid '58869cd1a336e1c23f3634784f4d00e5ed692811'
+    oldFile: null
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/impl:
+    newFile: !uuid '0dff236330535ba68812d5081bb70c66bdb32398'
+    oldFile: null
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysConfigServiceImpl.java:
+    newFile: !uuid '960c5020c0a3fb0d2cf7b295cca39579f48870ac'
+    oldFile: null
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysDeptServiceImpl.java:
+    newFile: !uuid 'adca04c6aabf27b865d69dcc4a7dd6d2d31e3239'
+    oldFile: null
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysDictDataServiceImpl.java:
+    newFile: !uuid '9c3325fb75b4573b4307156f15b54b13495591a8'
+    oldFile: null
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysDictTypeServiceImpl.java:
+    newFile: !uuid 'b7b2cf10f0b8e6ec2ecd8ad8f174545a28b845fb'
+    oldFile: null
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysLogininforServiceImpl.java:
+    newFile: !uuid '2ffb6135577bd458ec9eaf9a81a36d317d290348'
+    oldFile: null
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysMenuServiceImpl.java:
+    newFile: !uuid '26020c2cd14c7d3397e7f2b74992a5344638f6f0'
+    oldFile: null
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysNoticeServiceImpl.java:
+    newFile: !uuid '0f4814d0ae3955128d506a51bcf882ff50b5e9a7'
+    oldFile: null
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysOperLogServiceImpl.java:
+    newFile: !uuid 'c79668b2e5e8edbee3b0c77fabd0b1b7e7519245'
+    oldFile: null
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysPostServiceImpl.java:
+    newFile: !uuid 'b005f29f76b5e30e2b56d3e02f6ef2e77c5cb014'
+    oldFile: null
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysRoleServiceImpl.java:
+    newFile: !uuid '5c55b93d45b28e0efd34b199c5963c409575f3c9'
+    oldFile: null
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysUserOnlineServiceImpl.java:
+    newFile: !uuid 'a71dc17add6627e437126c3b72705dd1151fe73f'
+    oldFile: null
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysUserServiceImpl.java:
+    newFile: !uuid 'b625efe56d955939b6841478c6f06c6a46a5be18'
+    oldFile: null
+  /H5/ruoyi-system/src/main/resources:
+    newFile: !uuid '5e210c1a6cad0f93c9298213b5619d13624bee78'
+    oldFile: null
+  /H5/ruoyi-system/src/main/resources/mapper:
+    newFile: !uuid 'ac6dc707437986178316ca7048b49d2d9739131b'
+    oldFile: null
+  /H5/ruoyi-system/src/main/resources/mapper/system:
+    newFile: !uuid '57a3aac2c45e0cc24eba5e7d598af055b9b23b2e'
+    oldFile: null
+  /H5/ruoyi-system/src/main/resources/mapper/system/SysConfigMapper.xml:
+    newFile: !uuid '5ea755a69511715761177fc72e8c3494bd27e77c'
+    oldFile: null
+  /H5/ruoyi-system/src/main/resources/mapper/system/SysDeptMapper.xml:
+    newFile: !uuid 'fd3e64eec21bec9a184e4a6ac031fcb258b1aa7a'
+    oldFile: null
+  /H5/ruoyi-system/src/main/resources/mapper/system/SysDictDataMapper.xml:
+    newFile: !uuid 'aebd9b4f61787815355f5c38d22845e01be60fa2'
+    oldFile: null
+  /H5/ruoyi-system/src/main/resources/mapper/system/SysDictTypeMapper.xml:
+    newFile: !uuid '15774940cd83816e053031565cef9cb0910c270f'
+    oldFile: null
+  /H5/ruoyi-system/src/main/resources/mapper/system/SysLogininforMapper.xml:
+    newFile: !uuid '76ef71f3830af0b33e0a6c1d4f102bef9c5fc1dd'
+    oldFile: null
+  /H5/ruoyi-system/src/main/resources/mapper/system/SysMenuMapper.xml:
+    newFile: !uuid 'be4ef1a4389ed1ead89aca63cc12ae96ffd721f4'
+    oldFile: null
+  /H5/ruoyi-system/src/main/resources/mapper/system/SysNoticeMapper.xml:
+    newFile: !uuid 'dfca13c042e0da60d2df5e99919f1146539007cd'
+    oldFile: null
+  /H5/ruoyi-system/src/main/resources/mapper/system/SysOperLogMapper.xml:
+    newFile: !uuid '1006a43f5a79dc986137bd80a6e99cee32d5adf8'
+    oldFile: null
+  /H5/ruoyi-system/src/main/resources/mapper/system/SysPostMapper.xml:
+    newFile: !uuid '7aaa5a6a0ea817235ac896cbb560cfd5ab941bb7'
+    oldFile: null
+  /H5/ruoyi-system/src/main/resources/mapper/system/SysRoleDeptMapper.xml:
+    newFile: !uuid '700671e154c5ff1b6830b77cf2622000ee64ebe1'
+    oldFile: null
+  /H5/ruoyi-system/src/main/resources/mapper/system/SysRoleMapper.xml:
+    newFile: !uuid '7d2565042965dc5194e61b74fcda2574111056a2'
+    oldFile: null
+  /H5/ruoyi-system/src/main/resources/mapper/system/SysRoleMenuMapper.xml:
+    newFile: !uuid 'f509d207ed7a1dcfad1d22854221c53dc87fe395'
+    oldFile: null
+  /H5/ruoyi-system/src/main/resources/mapper/system/SysUserMapper.xml:
+    newFile: !uuid '5c5a441cc7a879c7be09afd1b06b15f6b82a1814'
+    oldFile: null
+  /H5/ruoyi-system/src/main/resources/mapper/system/SysUserOnlineMapper.xml:
+    newFile: !uuid '92f684358ee02b02aadb7b03b778cbe5787816a6'
+    oldFile: null
+  /H5/ruoyi-system/src/main/resources/mapper/system/SysUserPostMapper.xml:
+    newFile: !uuid '21c40981b1af4c82e1222aa71e19b63cfa42d7dd'
+    oldFile: null
+  /H5/ruoyi-system/src/main/resources/mapper/system/SysUserRoleMapper.xml:
+    newFile: !uuid 'b091ba757bbc43cff95faf001efdde791898f1a4'
+    oldFile: null
+  /ruoyi-system:
     newFile: null
-    oldFile: !uuid '28bf38af227680fa2c20bc2a8bc5c6e455341bfa'
-  /ruoyi-quartz/pom.xml:
+    oldFile: !uuid '20a9ebef6a621d76830f038da68a21bdaf867839'
+  /ruoyi-system/pom.xml:
     newFile: null
-    oldFile: !uuid '3c8aff138e6d7408c38c918737e71802f316b294'
-  /ruoyi-quartz/src:
+    oldFile: !uuid '3fb97ffdadc16741620d5ac8474f845777e190ca'
+  /ruoyi-system/src:
     newFile: null
-    oldFile: !uuid '4087d0e987dbe0e75d96cfd10337575e67e0d69c'
-  /ruoyi-quartz/src/main:
+    oldFile: !uuid '7a4eb69a8e8b022dcc1f0df9eabd75a3e4a46a09'
+  /ruoyi-system/src/main:
     newFile: null
-    oldFile: !uuid 'cdc110808ff94d773148b4e8e6363f71f9e64657'
-  /ruoyi-quartz/src/main/java:
+    oldFile: !uuid '4969381260c352f4c87a165f14747332ce34e81d'
+  /ruoyi-system/src/main/java:
     newFile: null
-    oldFile: !uuid 'a033aea1130d986448a7d58c80bc4f6a35946b48'
-  /ruoyi-quartz/src/main/java/com:
+    oldFile: !uuid 'eac8beff932b915209f81bc3e7c78d7261262173'
+  /ruoyi-system/src/main/java/com:
     newFile: null
-    oldFile: !uuid '21c0435d225b88c832c13bea1adadad9373f4032'
-  /ruoyi-quartz/src/main/java/com/ruoyi:
+    oldFile: !uuid '8683081cad971af2b152943611de2946fc686a1d'
+  /ruoyi-system/src/main/java/com/ruoyi:
     newFile: null
-    oldFile: !uuid '9b49a6082a2b79017f0baf4f43e81ae4ff7474dd'
-  /ruoyi-quartz/src/main/java/com/ruoyi/quartz:
+    oldFile: !uuid '9556ce492e91313c1364252a23849897991abbc3'
+  /ruoyi-system/src/main/java/com/ruoyi/system:
     newFile: null
-    oldFile: !uuid 'd8dd0c44aec6452c731d3887568348d87d2b9130'
-  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/config:
+    oldFile: !uuid '6f3724e45c522d5c205802a4da34e8acb9b69161'
+  /ruoyi-system/src/main/java/com/ruoyi/system/domain:
     newFile: null
-    oldFile: !uuid '66875b00766d1191a719691c57c7969c62e8ebe9'
-  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/config/ScheduleConfig.java:
+    oldFile: !uuid '791a3adc0b27c4500fab2de759990b3f0009e2e3'
+  /ruoyi-system/src/main/java/com/ruoyi/system/domain/SysConfig.java:
     newFile: null
-    oldFile: !uuid '28b28818f5827ee4bbc39516b2e6cc964c0fe1a0'
-  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/controller:
+    oldFile: !uuid 'da884de812a3658740fd734f01bf94bc66201510'
+  /ruoyi-system/src/main/java/com/ruoyi/system/domain/SysLogininfor.java:
     newFile: null
-    oldFile: !uuid '59ac7c3b02a778e56a2b4c70333df3c1074c3428'
-  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/controller/SysJobController.java:
+    oldFile: !uuid 'cf79d99d2ef3a738ff8e08b41b6b499269592f4b'
+  /ruoyi-system/src/main/java/com/ruoyi/system/domain/SysNotice.java:
     newFile: null
-    oldFile: !uuid '6cbe3114b719bf367d8097f6b4380e0859b41e7d'
-  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/controller/SysJobLogController.java:
+    oldFile: !uuid 'b5c6187babc99620a2e48ee9b878717d096a7a3a'
+  /ruoyi-system/src/main/java/com/ruoyi/system/domain/SysOperLog.java:
     newFile: null
-    oldFile: !uuid 'e6d950a96236f31b2fee0c270b9c0aef6b3604b7'
-  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/domain:
+    oldFile: !uuid '7896152cffc2089bfe908282d73425c8f114f16b'
+  /ruoyi-system/src/main/java/com/ruoyi/system/domain/SysPost.java:
     newFile: null
-    oldFile: !uuid '99c46733415f0320aac5e292cced920d3f348591'
-  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/domain/SysJob.java:
+    oldFile: !uuid '7a2cb2bada8e0c69fedeaddc11e911363116c2fd'
+  /ruoyi-system/src/main/java/com/ruoyi/system/domain/SysRoleDept.java:
     newFile: null
-    oldFile: !uuid '286555a2c946bf2fa8c6200f686720bb1d01d842'
-  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/domain/SysJobLog.java:
+    oldFile: !uuid '8ed8e473e91bb6712a366f4d7cbbee85f5993162'
+  /ruoyi-system/src/main/java/com/ruoyi/system/domain/SysRoleMenu.java:
     newFile: null
-    oldFile: !uuid 'f044aea7f63b9f386808b4e167ad42e4e6a214d9'
-  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/mapper:
+    oldFile: !uuid '59d2869999ca3f25f15667b574f1fad6872fc8f4'
+  /ruoyi-system/src/main/java/com/ruoyi/system/domain/SysUserOnline.java:
     newFile: null
-    oldFile: !uuid 'bad032c42fa10eabe7f140b2bfacd99de21390ee'
-  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/mapper/SysJobLogMapper.java:
+    oldFile: !uuid 'c5467bb66c181893f642f6b1ca05c01a3a032238'
+  /ruoyi-system/src/main/java/com/ruoyi/system/domain/SysUserPost.java:
     newFile: null
-    oldFile: !uuid 'ee0710cea70b1f4c8c87da59c1c7ccd8bafcf056'
-  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/mapper/SysJobMapper.java:
+    oldFile: !uuid '07ceb85cc4c90ea8a6be99fd22a0600b98251e5a'
+  /ruoyi-system/src/main/java/com/ruoyi/system/domain/SysUserRole.java:
     newFile: null
-    oldFile: !uuid '1e030a3d547301c716ce140d33fe9b526e8b2c76'
-  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/service:
+    oldFile: !uuid 'ce2af2bda563023df57ca0106a0e6c8158642c1a'
+  /ruoyi-system/src/main/java/com/ruoyi/system/mapper:
     newFile: null
-    oldFile: !uuid 'f490bd940241e6dc1db94552e25af16302c55451'
-  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/service/ISysJobLogService.java:
+    oldFile: !uuid '0cd68b5193783d42b15ab47698dced2b20110633'
+  /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysConfigMapper.java:
     newFile: null
-    oldFile: !uuid '93ae0f77b4009d669ed94fc1ace16228ed1f8595'
-  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/service/ISysJobService.java:
+    oldFile: !uuid 'b50c1a3ed7036ee4ebfda13cfc1b35f8bc90ffa0'
+  /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysDeptMapper.java:
     newFile: null
-    oldFile: !uuid '619fadc242e4012b8e3ab715e8f1681a62979123'
-  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/service/impl:
+    oldFile: !uuid '92514f27fab7e5027651d9dfb6b280f63b809e98'
+  /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysDictDataMapper.java:
     newFile: null
-    oldFile: !uuid '42b6cdb553af961706dfa2d0338e83fe547b8e07'
-  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/service/impl/SysJobLogServiceImpl.java:
+    oldFile: !uuid 'e9653a25ca47628a379fdcf0f522c6374a9a71d6'
+  /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysDictTypeMapper.java:
     newFile: null
-    oldFile: !uuid 'ccd7379b98a6dccfcae1962a9562b65e2de864ef'
-  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/service/impl/SysJobServiceImpl.java:
+    oldFile: !uuid 'f8c07b72607d3f1a90daab3312d3742c12f67a88'
+  /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysLogininforMapper.java:
     newFile: null
-    oldFile: !uuid 'a43e434ac968ec6a1c1a84d8c474f4bafb792ac3'
-  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/task:
+    oldFile: !uuid '0efe3d7e850e63f762a18c7528e29511f6a0a86a'
+  /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysMenuMapper.java:
     newFile: null
-    oldFile: !uuid 'd04deb658c0144e6bd6960fc253c757d31b18b9a'
-  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/task/RyTask.java:
+    oldFile: !uuid '1b7d4bff636e1fd99fa4122105063fa8fcd31652'
+  /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysNoticeMapper.java:
     newFile: null
-    oldFile: !uuid '25d1ddd029ca91c53e64c5d0b4dfa8ba4f1bdcbc'
-  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/util:
+    oldFile: !uuid '1ce1d8cdea6cbfd9eaa1045780bf308917655f78'
+  /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysOperLogMapper.java:
     newFile: null
-    oldFile: !uuid '4adb6748b9ac2cc63ceda82b695c4e17dc0ab083'
-  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/util/AbstractQuartzJob.java:
+    oldFile: !uuid '98ca5d1300fdb89d8dd3d74e6d3de8ccbdcda6a1'
+  /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysPostMapper.java:
     newFile: null
-    oldFile: !uuid '9f5c1ea2e8f57497d33fbdd8cc23e65978d3580c'
-  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/util/CronUtils.java:
+    oldFile: !uuid 'a4aab595bcbaa16cffd483acd8a41d335554bb6a'
+  /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysRoleDeptMapper.java:
     newFile: null
-    oldFile: !uuid '01a84cbc65f06b6108354fc5580b383834195c9a'
-  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/util/JobInvokeUtil.java:
+    oldFile: !uuid 'a4ad4de243cb5609d078c08e9179ad50ef52e167'
+  /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysRoleMapper.java:
     newFile: null
-    oldFile: !uuid '57808fa236058b84e230becad1bb884bf0447a76'
-  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/util/QuartzDisallowConcurrentExecution.java:
+    oldFile: !uuid 'cf7f086143bf85fbfb36843cdebaf81c2ec125a9'
+  /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysRoleMenuMapper.java:
     newFile: null
-    oldFile: !uuid '96a6dcf8e5afc98b1c6574054aed6711bb4f98d8'
-  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/util/QuartzJobExecution.java:
+    oldFile: !uuid '5ed98f2941c64a20016d9843361de36e0539cf37'
+  /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysUserMapper.java:
     newFile: null
-    oldFile: !uuid '87a06bc13becda6a44d67d7ad7d787d193d205f5'
-  /ruoyi-quartz/src/main/java/com/ruoyi/quartz/util/ScheduleUtils.java:
+    oldFile: !uuid 'ed57abb47e8fa7e0c5cd07f29a9d1a004236015a'
+  /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysUserOnlineMapper.java:
     newFile: null
-    oldFile: !uuid '598a05b44e989bc5cb5be72744744555c93a67a2'
-  /ruoyi-quartz/src/main/resources:
+    oldFile: !uuid 'c6bf94cd213ddc694450d24273dea5eccad5d8d6'
+  /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysUserPostMapper.java:
     newFile: null
-    oldFile: !uuid '18d03c00c1c38e3da82311f725f3904b1293c0c4'
-  /ruoyi-quartz/src/main/resources/mapper:
+    oldFile: !uuid '1f7a1fcbd4ebe4419e7463a72f60f3c0198111e9'
+  /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysUserRoleMapper.java:
     newFile: null
-    oldFile: !uuid 'dd42a6aedea2ddb6b8ca7ac8dd23775e1c86c217'
-  /ruoyi-quartz/src/main/resources/mapper/quartz:
+    oldFile: !uuid '17fa5c8279a8d0ad00d4610e87e5ad6dbe0a4065'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service:
     newFile: null
-    oldFile: !uuid '79938d6ef0fc6d96c3598368bb892cc689f32c6d'
-  /ruoyi-quartz/src/main/resources/mapper/quartz/SysJobLogMapper.xml:
+    oldFile: !uuid 'd7c8a132de0cda2e9c538d0772184c953c144915'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/ISysConfigService.java:
     newFile: null
-    oldFile: !uuid '745bed364e1709483d5d880387b4ff4da317d208'
-  /ruoyi-quartz/src/main/resources/mapper/quartz/SysJobMapper.xml:
+    oldFile: !uuid 'ba9a27075a0257cd0642a396ec295f2d2532a20e'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/ISysDeptService.java:
     newFile: null
-    oldFile: !uuid '69233bdf7804245e91910d95c168ea5024752197'
-  /ruoyi-quartz/src/main/resources/templates:
+    oldFile: !uuid '0998732ab8c6d310b9453434142bf54e9b644847'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/ISysDictDataService.java:
     newFile: null
-    oldFile: !uuid 'b9c31d2dee82a8bed35cfdbe34037cd95993d2fa'
-  /ruoyi-quartz/src/main/resources/templates/monitor:
+    oldFile: !uuid 'b2575a0c8f12dc5e84e95806747021953969af4e'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/ISysDictTypeService.java:
     newFile: null
-    oldFile: !uuid '3e1e278487eb94a838ca277bfe93e2a7da61a404'
-  /ruoyi-quartz/src/main/resources/templates/monitor/job:
+    oldFile: !uuid '50e7e283fbb9159c044f0c11ea24fec5bbadca2a'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/ISysLogininforService.java:
     newFile: null
-    oldFile: !uuid '846478d34949c3de74005651f0e29205ab184d94'
-  /ruoyi-quartz/src/main/resources/templates/monitor/job/add.html:
+    oldFile: !uuid '501551573db72bd352918d229af8bf2daacc7251'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/ISysMenuService.java:
     newFile: null
-    oldFile: !uuid 'f4b4af8e60726dc23dac8502105ccd575ca0d1a3'
-  /ruoyi-quartz/src/main/resources/templates/monitor/job/cron.html:
+    oldFile: !uuid '58dfd689b06d0a78cc5f9e9c7184c055eb8fef75'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/ISysNoticeService.java:
     newFile: null
-    oldFile: !uuid '9e0abc1bb7433ce0be83b9974524bccb2d657f9e'
-  /ruoyi-quartz/src/main/resources/templates/monitor/job/detail.html:
+    oldFile: !uuid 'abd6d7afcb817a1771d46d7a6de83a5084427d11'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/ISysOperLogService.java:
     newFile: null
-    oldFile: !uuid '7fd3f94139476bc4cedd8f49454a576a46f50fe0'
-  /ruoyi-quartz/src/main/resources/templates/monitor/job/edit.html:
+    oldFile: !uuid '61efe6020cadbb1d06822be5703efa8cd5dac421'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/ISysPostService.java:
     newFile: null
-    oldFile: !uuid '208cbf678c94fe1219d5e54f93a53eaa55f925bf'
-  /ruoyi-quartz/src/main/resources/templates/monitor/job/job.html:
+    oldFile: !uuid '5e3dbc8d517b2a5719d883a5e67c95c49282e318'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/ISysRoleService.java:
     newFile: null
-    oldFile: !uuid 'dad68ba89548c9c2a82949120c077f8068b6f7a9'
-  /ruoyi-quartz/src/main/resources/templates/monitor/job/jobLog.html:
+    oldFile: !uuid 'f7448ee78e1b738a3ec78da8c6bd6671e6789493'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/ISysUserOnlineService.java:
     newFile: null
-    oldFile: !uuid '7f953b2b635704feebf458d9007f067c586e981b'
-gitCommitId: !uuid '3543acbca95cd0603bceb4f7888f0b8779105da4'
+    oldFile: !uuid '9c62537f2f99c6523b93a372ddf1a782862139bf'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/ISysUserService.java:
+    newFile: null
+    oldFile: !uuid '58869cd1a336e1c23f3634784f4d00e5ed692811'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/impl:
+    newFile: null
+    oldFile: !uuid '0dff236330535ba68812d5081bb70c66bdb32398'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysConfigServiceImpl.java:
+    newFile: null
+    oldFile: !uuid '960c5020c0a3fb0d2cf7b295cca39579f48870ac'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysDeptServiceImpl.java:
+    newFile: null
+    oldFile: !uuid 'adca04c6aabf27b865d69dcc4a7dd6d2d31e3239'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysDictDataServiceImpl.java:
+    newFile: null
+    oldFile: !uuid '9c3325fb75b4573b4307156f15b54b13495591a8'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysDictTypeServiceImpl.java:
+    newFile: null
+    oldFile: !uuid 'b7b2cf10f0b8e6ec2ecd8ad8f174545a28b845fb'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysLogininforServiceImpl.java:
+    newFile: null
+    oldFile: !uuid '2ffb6135577bd458ec9eaf9a81a36d317d290348'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysMenuServiceImpl.java:
+    newFile: null
+    oldFile: !uuid '26020c2cd14c7d3397e7f2b74992a5344638f6f0'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysNoticeServiceImpl.java:
+    newFile: null
+    oldFile: !uuid '0f4814d0ae3955128d506a51bcf882ff50b5e9a7'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysOperLogServiceImpl.java:
+    newFile: null
+    oldFile: !uuid 'c79668b2e5e8edbee3b0c77fabd0b1b7e7519245'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysPostServiceImpl.java:
+    newFile: null
+    oldFile: !uuid 'b005f29f76b5e30e2b56d3e02f6ef2e77c5cb014'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysRoleServiceImpl.java:
+    newFile: null
+    oldFile: !uuid '5c55b93d45b28e0efd34b199c5963c409575f3c9'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysUserOnlineServiceImpl.java:
+    newFile: null
+    oldFile: !uuid 'a71dc17add6627e437126c3b72705dd1151fe73f'
+  /ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysUserServiceImpl.java:
+    newFile: null
+    oldFile: !uuid 'b625efe56d955939b6841478c6f06c6a46a5be18'
+  /ruoyi-system/src/main/resources:
+    newFile: null
+    oldFile: !uuid '5e210c1a6cad0f93c9298213b5619d13624bee78'
+  /ruoyi-system/src/main/resources/mapper:
+    newFile: null
+    oldFile: !uuid 'ac6dc707437986178316ca7048b49d2d9739131b'
+  /ruoyi-system/src/main/resources/mapper/system:
+    newFile: null
+    oldFile: !uuid '57a3aac2c45e0cc24eba5e7d598af055b9b23b2e'
+  /ruoyi-system/src/main/resources/mapper/system/SysConfigMapper.xml:
+    newFile: null
+    oldFile: !uuid '5ea755a69511715761177fc72e8c3494bd27e77c'
+  /ruoyi-system/src/main/resources/mapper/system/SysDeptMapper.xml:
+    newFile: null
+    oldFile: !uuid 'fd3e64eec21bec9a184e4a6ac031fcb258b1aa7a'
+  /ruoyi-system/src/main/resources/mapper/system/SysDictDataMapper.xml:
+    newFile: null
+    oldFile: !uuid 'aebd9b4f61787815355f5c38d22845e01be60fa2'
+  /ruoyi-system/src/main/resources/mapper/system/SysDictTypeMapper.xml:
+    newFile: null
+    oldFile: !uuid '15774940cd83816e053031565cef9cb0910c270f'
+  /ruoyi-system/src/main/resources/mapper/system/SysLogininforMapper.xml:
+    newFile: null
+    oldFile: !uuid '76ef71f3830af0b33e0a6c1d4f102bef9c5fc1dd'
+  /ruoyi-system/src/main/resources/mapper/system/SysMenuMapper.xml:
+    newFile: null
+    oldFile: !uuid 'be4ef1a4389ed1ead89aca63cc12ae96ffd721f4'
+  /ruoyi-system/src/main/resources/mapper/system/SysNoticeMapper.xml:
+    newFile: null
+    oldFile: !uuid 'dfca13c042e0da60d2df5e99919f1146539007cd'
+  /ruoyi-system/src/main/resources/mapper/system/SysOperLogMapper.xml:
+    newFile: null
+    oldFile: !uuid '1006a43f5a79dc986137bd80a6e99cee32d5adf8'
+  /ruoyi-system/src/main/resources/mapper/system/SysPostMapper.xml:
+    newFile: null
+    oldFile: !uuid '7aaa5a6a0ea817235ac896cbb560cfd5ab941bb7'
+  /ruoyi-system/src/main/resources/mapper/system/SysRoleDeptMapper.xml:
+    newFile: null
+    oldFile: !uuid '700671e154c5ff1b6830b77cf2622000ee64ebe1'
+  /ruoyi-system/src/main/resources/mapper/system/SysRoleMapper.xml:
+    newFile: null
+    oldFile: !uuid '7d2565042965dc5194e61b74fcda2574111056a2'
+  /ruoyi-system/src/main/resources/mapper/system/SysRoleMenuMapper.xml:
+    newFile: null
+    oldFile: !uuid 'f509d207ed7a1dcfad1d22854221c53dc87fe395'
+  /ruoyi-system/src/main/resources/mapper/system/SysUserMapper.xml:
+    newFile: null
+    oldFile: !uuid '5c5a441cc7a879c7be09afd1b06b15f6b82a1814'
+  /ruoyi-system/src/main/resources/mapper/system/SysUserOnlineMapper.xml:
+    newFile: null
+    oldFile: !uuid '92f684358ee02b02aadb7b03b778cbe5787816a6'
+  /ruoyi-system/src/main/resources/mapper/system/SysUserPostMapper.xml:
+    newFile: null
+    oldFile: !uuid '21c40981b1af4c82e1222aa71e19b63cfa42d7dd'
+  /ruoyi-system/src/main/resources/mapper/system/SysUserRoleMapper.xml:
+    newFile: null
+    oldFile: !uuid 'b091ba757bbc43cff95faf001efdde791898f1a4'
+gitCommitId: !uuid '70021c6b1f3a53ce4fe18fa75c6a187ac0a56ef2'
 renames:
-  /H5/ruoyi-quartz/pom.xml: /ruoyi-quartz/pom.xml
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/config/ScheduleConfig.java: /ruoyi-quartz/src/main/java/com/ruoyi/quartz/config/ScheduleConfig.java
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/controller/SysJobController.java: /ruoyi-quartz/src/main/java/com/ruoyi/quartz/controller/SysJobController.java
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/controller/SysJobLogController.java: /ruoyi-quartz/src/main/java/com/ruoyi/quartz/controller/SysJobLogController.java
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/domain/SysJob.java: /ruoyi-quartz/src/main/java/com/ruoyi/quartz/domain/SysJob.java
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/domain/SysJobLog.java: /ruoyi-quartz/src/main/java/com/ruoyi/quartz/domain/SysJobLog.java
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/mapper/SysJobLogMapper.java: /ruoyi-quartz/src/main/java/com/ruoyi/quartz/mapper/SysJobLogMapper.java
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/mapper/SysJobMapper.java: /ruoyi-quartz/src/main/java/com/ruoyi/quartz/mapper/SysJobMapper.java
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/service/ISysJobLogService.java: /ruoyi-quartz/src/main/java/com/ruoyi/quartz/service/ISysJobLogService.java
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/service/ISysJobService.java: /ruoyi-quartz/src/main/java/com/ruoyi/quartz/service/ISysJobService.java
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/service/impl/SysJobLogServiceImpl.java: /ruoyi-quartz/src/main/java/com/ruoyi/quartz/service/impl/SysJobLogServiceImpl.java
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/service/impl/SysJobServiceImpl.java: /ruoyi-quartz/src/main/java/com/ruoyi/quartz/service/impl/SysJobServiceImpl.java
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/task/RyTask.java: /ruoyi-quartz/src/main/java/com/ruoyi/quartz/task/RyTask.java
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/util/AbstractQuartzJob.java: /ruoyi-quartz/src/main/java/com/ruoyi/quartz/util/AbstractQuartzJob.java
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/util/CronUtils.java: /ruoyi-quartz/src/main/java/com/ruoyi/quartz/util/CronUtils.java
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/util/JobInvokeUtil.java: /ruoyi-quartz/src/main/java/com/ruoyi/quartz/util/JobInvokeUtil.java
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/util/QuartzDisallowConcurrentExecution.java: /ruoyi-quartz/src/main/java/com/ruoyi/quartz/util/QuartzDisallowConcurrentExecution.java
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/util/QuartzJobExecution.java: /ruoyi-quartz/src/main/java/com/ruoyi/quartz/util/QuartzJobExecution.java
-  /H5/ruoyi-quartz/src/main/java/com/ruoyi/quartz/util/ScheduleUtils.java: /ruoyi-quartz/src/main/java/com/ruoyi/quartz/util/ScheduleUtils.java
-  /H5/ruoyi-quartz/src/main/resources/mapper/quartz/SysJobLogMapper.xml: /ruoyi-quartz/src/main/resources/mapper/quartz/SysJobLogMapper.xml
-  /H5/ruoyi-quartz/src/main/resources/mapper/quartz/SysJobMapper.xml: /ruoyi-quartz/src/main/resources/mapper/quartz/SysJobMapper.xml
-  /H5/ruoyi-quartz/src/main/resources/templates/monitor/job/add.html: /ruoyi-quartz/src/main/resources/templates/monitor/job/add.html
-  /H5/ruoyi-quartz/src/main/resources/templates/monitor/job/cron.html: /ruoyi-quartz/src/main/resources/templates/monitor/job/cron.html
-  /H5/ruoyi-quartz/src/main/resources/templates/monitor/job/detail.html: /ruoyi-quartz/src/main/resources/templates/monitor/job/detail.html
-  /H5/ruoyi-quartz/src/main/resources/templates/monitor/job/edit.html: /ruoyi-quartz/src/main/resources/templates/monitor/job/edit.html
-  /H5/ruoyi-quartz/src/main/resources/templates/monitor/job/job.html: /ruoyi-quartz/src/main/resources/templates/monitor/job/job.html
-  /H5/ruoyi-quartz/src/main/resources/templates/monitor/job/jobLog.html: /ruoyi-quartz/src/main/resources/templates/monitor/job/jobLog.html
-revisionId: 154
+  /H5/ruoyi-system/pom.xml: /ruoyi-system/pom.xml
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/domain/SysConfig.java: /ruoyi-system/src/main/java/com/ruoyi/system/domain/SysConfig.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/domain/SysLogininfor.java: /ruoyi-system/src/main/java/com/ruoyi/system/domain/SysLogininfor.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/domain/SysNotice.java: /ruoyi-system/src/main/java/com/ruoyi/system/domain/SysNotice.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/domain/SysOperLog.java: /ruoyi-system/src/main/java/com/ruoyi/system/domain/SysOperLog.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/domain/SysPost.java: /ruoyi-system/src/main/java/com/ruoyi/system/domain/SysPost.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/domain/SysRoleDept.java: /ruoyi-system/src/main/java/com/ruoyi/system/domain/SysRoleDept.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/domain/SysRoleMenu.java: /ruoyi-system/src/main/java/com/ruoyi/system/domain/SysRoleMenu.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/domain/SysUserOnline.java: /ruoyi-system/src/main/java/com/ruoyi/system/domain/SysUserOnline.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/domain/SysUserPost.java: /ruoyi-system/src/main/java/com/ruoyi/system/domain/SysUserPost.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/domain/SysUserRole.java: /ruoyi-system/src/main/java/com/ruoyi/system/domain/SysUserRole.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysConfigMapper.java: /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysConfigMapper.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysDeptMapper.java: /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysDeptMapper.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysDictDataMapper.java: /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysDictDataMapper.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysDictTypeMapper.java: /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysDictTypeMapper.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysLogininforMapper.java: /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysLogininforMapper.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysMenuMapper.java: /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysMenuMapper.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysNoticeMapper.java: /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysNoticeMapper.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysOperLogMapper.java: /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysOperLogMapper.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysPostMapper.java: /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysPostMapper.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysRoleDeptMapper.java: /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysRoleDeptMapper.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysRoleMapper.java: /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysRoleMapper.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysRoleMenuMapper.java: /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysRoleMenuMapper.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysUserMapper.java: /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysUserMapper.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysUserOnlineMapper.java: /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysUserOnlineMapper.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysUserPostMapper.java: /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysUserPostMapper.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysUserRoleMapper.java: /ruoyi-system/src/main/java/com/ruoyi/system/mapper/SysUserRoleMapper.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/ISysConfigService.java: /ruoyi-system/src/main/java/com/ruoyi/system/service/ISysConfigService.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/ISysDeptService.java: /ruoyi-system/src/main/java/com/ruoyi/system/service/ISysDeptService.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/ISysDictDataService.java: /ruoyi-system/src/main/java/com/ruoyi/system/service/ISysDictDataService.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/ISysDictTypeService.java: /ruoyi-system/src/main/java/com/ruoyi/system/service/ISysDictTypeService.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/ISysLogininforService.java: /ruoyi-system/src/main/java/com/ruoyi/system/service/ISysLogininforService.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/ISysMenuService.java: /ruoyi-system/src/main/java/com/ruoyi/system/service/ISysMenuService.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/ISysNoticeService.java: /ruoyi-system/src/main/java/com/ruoyi/system/service/ISysNoticeService.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/ISysOperLogService.java: /ruoyi-system/src/main/java/com/ruoyi/system/service/ISysOperLogService.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/ISysPostService.java: /ruoyi-system/src/main/java/com/ruoyi/system/service/ISysPostService.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/ISysRoleService.java: /ruoyi-system/src/main/java/com/ruoyi/system/service/ISysRoleService.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/ISysUserOnlineService.java: /ruoyi-system/src/main/java/com/ruoyi/system/service/ISysUserOnlineService.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/ISysUserService.java: /ruoyi-system/src/main/java/com/ruoyi/system/service/ISysUserService.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysConfigServiceImpl.java: /ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysConfigServiceImpl.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysDeptServiceImpl.java: /ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysDeptServiceImpl.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysDictDataServiceImpl.java: /ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysDictDataServiceImpl.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysDictTypeServiceImpl.java: /ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysDictTypeServiceImpl.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysLogininforServiceImpl.java: /ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysLogininforServiceImpl.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysMenuServiceImpl.java: /ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysMenuServiceImpl.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysNoticeServiceImpl.java: /ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysNoticeServiceImpl.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysOperLogServiceImpl.java: /ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysOperLogServiceImpl.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysPostServiceImpl.java: /ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysPostServiceImpl.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysRoleServiceImpl.java: /ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysRoleServiceImpl.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysUserOnlineServiceImpl.java: /ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysUserOnlineServiceImpl.java
+  /H5/ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysUserServiceImpl.java: /ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysUserServiceImpl.java
+  /H5/ruoyi-system/src/main/resources/mapper/system/SysConfigMapper.xml: /ruoyi-system/src/main/resources/mapper/system/SysConfigMapper.xml
+  /H5/ruoyi-system/src/main/resources/mapper/system/SysDeptMapper.xml: /ruoyi-system/src/main/resources/mapper/system/SysDeptMapper.xml
+  /H5/ruoyi-system/src/main/resources/mapper/system/SysDictDataMapper.xml: /ruoyi-system/src/main/resources/mapper/system/SysDictDataMapper.xml
+  /H5/ruoyi-system/src/main/resources/mapper/system/SysDictTypeMapper.xml: /ruoyi-system/src/main/resources/mapper/system/SysDictTypeMapper.xml
+  /H5/ruoyi-system/src/main/resources/mapper/system/SysLogininforMapper.xml: /ruoyi-system/src/main/resources/mapper/system/SysLogininforMapper.xml
+  /H5/ruoyi-system/src/main/resources/mapper/system/SysMenuMapper.xml: /ruoyi-system/src/main/resources/mapper/system/SysMenuMapper.xml
+  /H5/ruoyi-system/src/main/resources/mapper/system/SysNoticeMapper.xml: /ruoyi-system/src/main/resources/mapper/system/SysNoticeMapper.xml
+  /H5/ruoyi-system/src/main/resources/mapper/system/SysOperLogMapper.xml: /ruoyi-system/src/main/resources/mapper/system/SysOperLogMapper.xml
+  /H5/ruoyi-system/src/main/resources/mapper/system/SysPostMapper.xml: /ruoyi-system/src/main/resources/mapper/system/SysPostMapper.xml
+  /H5/ruoyi-system/src/main/resources/mapper/system/SysRoleDeptMapper.xml: /ruoyi-system/src/main/resources/mapper/system/SysRoleDeptMapper.xml
+  /H5/ruoyi-system/src/main/resources/mapper/system/SysRoleMapper.xml: /ruoyi-system/src/main/resources/mapper/system/SysRoleMapper.xml
+  /H5/ruoyi-system/src/main/resources/mapper/system/SysRoleMenuMapper.xml: /ruoyi-system/src/main/resources/mapper/system/SysRoleMenuMapper.xml
+  /H5/ruoyi-system/src/main/resources/mapper/system/SysUserMapper.xml: /ruoyi-system/src/main/resources/mapper/system/SysUserMapper.xml
+  /H5/ruoyi-system/src/main/resources/mapper/system/SysUserOnlineMapper.xml: /ruoyi-system/src/main/resources/mapper/system/SysUserOnlineMapper.xml
+  /H5/ruoyi-system/src/main/resources/mapper/system/SysUserPostMapper.xml: /ruoyi-system/src/main/resources/mapper/system/SysUserPostMapper.xml
+  /H5/ruoyi-system/src/main/resources/mapper/system/SysUserRoleMapper.xml: /ruoyi-system/src/main/resources/mapper/system/SysUserRoleMapper.xml
+revisionId: 155
