@@ -49,7 +49,7 @@ public class RefMethod
 	/**
 	 * 是否显示在Ens中?
 	 */
-	public boolean IsForEns = false;
+	public boolean ItIsForEns = false;
 	
 	/**
 	 * 相关功能
@@ -90,7 +90,7 @@ public class RefMethod
 	/**
 	 * 是否可以批处理
 	 */
-	public boolean IsCanBatch = false;
+	public boolean ItIsCanBatch = false;
 	/**
 	 * 标题
 	 */
@@ -163,8 +163,14 @@ public class RefMethod
 		
 		String str = StringHelper.trim(this.ClassMethodName, ' ', ';', '.');
 		int pos = str.lastIndexOf(".");
-		String clas = str.substring(0, pos);
-		String meth = str.substring(pos + 1, str.length());
+		String clas = this.HisEn.toString();
+		String meth = str;
+		if (pos > 0)
+		{
+			clas = str.substring(0, pos);
+			meth = str.substring(pos + 1, str.length()).trim();
+		}
+
 		if (meth.contains("()"))
 		{
 			meth = meth.replace("()", "");

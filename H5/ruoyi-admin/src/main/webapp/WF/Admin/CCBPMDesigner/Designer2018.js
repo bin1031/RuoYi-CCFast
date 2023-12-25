@@ -439,6 +439,7 @@ $(function () {
     var alertModal2 = $('#alertModal2'), attributeModal = $("#attributeModal");
     var alertModal3 = $('#alertModal3'), attributeModal = $("#attributeModal");
     var alertModal4 = $('#alertModal4'), attributeModal = $("#attributeModal");
+    var alertModal5 = $('#alertModal5'), attributeModal = $("#attributeModal");
     //消息提示
     mAlert = function (messages, s) {
         if (!messages) messages = "";
@@ -446,6 +447,14 @@ $(function () {
         alertModal.find(".modal-body").html(messages);
         alertModal.modal('toggle');
         setTimeout(function () { alertModal.modal("hide") }, s);
+    }
+    //新建节点消息提示
+    newNodeAlert = function (messages, s) {
+        if (!messages) messages = "";
+        if (!s) s = 2000;
+        alertModal5.find(".modal-body").html(messages);
+        alertModal5.modal('toggle');
+        setTimeout(function () { alertModal5.modal("hide") }, s);
     }
     //消息弹出（节点）
     cAlert = function (messages, s) {
@@ -1308,7 +1317,7 @@ function FlowCheck() {
     var flowId = Number(flowNo);
     flowId = String(flowId);
     url = "../AttrFlow/CheckFlow.htm?FK_Flow=" + flowNo + "&FK_MapData=ND" + flowId + "MyRpt";
-    OpenLayuiDialog(url, "检查流程", window.innerWidth * 0.40);
+    OpenLayuiDialog(url, "检查流程", window.innerWidth * 0.50);
     return;
 }
 
@@ -1350,6 +1359,18 @@ function Help() {
     var url = "http://ccflow.org/ke.htm";
     OpenLayuiDialog(url, "帮助" + flowNo, window.innerWidth * 0.7);
 }
+
+//新建节点提示
+function NewNodeHelp() {
+    var msg = "<ul>";
+    msg += "<li> <img src='../../Img/newNodeMsg.png' /></li>";
+    msg += "<li>对画布进行右击即可进行新节点创建.</li>";
+    msg += "</ul>";
+    newNodeAlert(msg, 20000);
+    return;
+}
+
+
 
 /***********************  节点信息. ******************************************/
 

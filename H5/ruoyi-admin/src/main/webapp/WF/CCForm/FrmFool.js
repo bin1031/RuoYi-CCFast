@@ -766,7 +766,7 @@ function InitMapAttrOfCtrlFool(frmData, mapAttr) {
                             eleHtml += "</div>";
                             return eleHtml;
                         }
-                        return "<div id='DIV_" + mapAttr.KeyOfEn + "' class='ccbpm-input-group'> <input class='" + ccsCtrl + " layui-input'  maxlength=" + mapAttr.MaxLen + "  value='" + mapAttr.DefVal + "' name='TB_" + mapAttr.KeyOfEn + "' id='TB_" + mapAttr.KeyOfEn + "'placeholder='" + (mapAttr.Tip || '') + "' type='text' " + (mapAttr.UIIsEnable == 1 ? '' : ' disabled="disabled"') + " /></div>";
+                        return "<div id='DIV_" + mapAttr.KeyOfEn + "' class='ccbpm-input-group'> <input autocomplete='off' class='" + ccsCtrl + " layui-input'  maxlength=" + mapAttr.MaxLen + "  value='" + mapAttr.DefVal + "' name='TB_" + mapAttr.KeyOfEn + "' id='TB_" + mapAttr.KeyOfEn + "'placeholder='" + (mapAttr.Tip || '') + "' type='text' " + (mapAttr.UIIsEnable == 1 ? '' : ' disabled="disabled"') + " /></div>";
                         break;
                     case 16://系统定位
                         eleHtml = "<div style='text-align:left;padding-left:0px' >";
@@ -867,7 +867,7 @@ function InitMapAttrOfCtrlFool(frmData, mapAttr) {
                             eleHtml += "<img src='" + baseUrl + "DataUser/Siganture/" + val + UserIConExt + "' alt='" + val + "'onerror=\"this.src='/DataUser/Siganture/UnSiganture.jpg'\" style='border:0px;width:100px;height:30px;' id='Img" + mapAttr.KeyOfEn + "' />" + html;
                             return eleHtml;
                         }
-                        return "<div id='DIV_" + mapAttr.KeyOfEn + "' class='ccbpm-input-group'> <input class='" + ccsCtrl + " layui-input'  maxlength=" + mapAttr.MaxLen + "  value='" + `${mapAttr.DefVal == null ? `` : mapAttr.DefVal}` + "' name='TB_" + mapAttr.KeyOfEn + "' id='TB_" + mapAttr.KeyOfEn + "'placeholder='" + (mapAttr.Tip || '') + "' type='text' " + (mapAttr.UIIsEnable == 1 && pageData.IsReadonly!=1 ? '' : ' disabled="disabled"') + "  maxLength='" + mapAttr.MaxLen + "'/></div>";
+                        return "<div id='DIV_" + mapAttr.KeyOfEn + "' class='ccbpm-input-group'> <input autocomplete='off' class='" + ccsCtrl + " layui-input'  maxlength=" + mapAttr.MaxLen + "  value='" + `${mapAttr.DefVal == null ? `` : mapAttr.DefVal}` + "' name='TB_" + mapAttr.KeyOfEn + "' id='TB_" + mapAttr.KeyOfEn + "'placeholder='" + (mapAttr.Tip || '') + "' type='text' " + (mapAttr.UIIsEnable == 1 && pageData.IsReadonly!=1 ? '' : ' disabled="disabled"') + "  maxLength='" + mapAttr.MaxLen + "'/></div>";
                 }
                 break;
             case 2://整数
@@ -880,10 +880,10 @@ function InitMapAttrOfCtrlFool(frmData, mapAttr) {
                 if (maxNum != "")
                     dataInfo += " data-max='" + maxNum + "'";
                 if (suffix != "") {
-                    _html += "<input class='" + ccsCtrl + " layui-input' style='text-align:right;padding-right:10px;width:calc(100% - 60px)!important;display:inline'  value='0' " + dataInfo + " style='text-align:right;'  onkeyup=" + '"' + "valitationAfter(this, 'int');if(isNaN(value) || (value%1 !== 0))execCommand('undo')" + '"' + " onafterpaste=" + '"' + "valitationAfter(this, 'int');if(isNaN(value) || (value%1 !== 0))execCommand('undo')" + '"' + " maxlength=" + mapAttr.MaxLen / 2 + "   type='text'" + enableAttr + " id='TB_" + mapAttr.KeyOfEn + "'placeholder='" + (mapAttr.Tip || '') + "'" + disabled + "/>";
+                    _html += "<input autocomplete='off' class='" + ccsCtrl + " layui-input' style='text-align:right;padding-right:10px;width:calc(100% - 60px)!important;display:inline'  value='0' " + dataInfo + " style='text-align:right;'  onkeyup=" + '"' + "valitationAfter(this, 'int');if(isNaN(value) || (value%1 !== 0))execCommand('undo')" + '"' + " onafterpaste=" + '"' + "valitationAfter(this, 'int');if(isNaN(value) || (value%1 !== 0))execCommand('undo')" + '"' + " maxlength=" + mapAttr.MaxLen / 2 + "   type='text'" + enableAttr + " id='TB_" + mapAttr.KeyOfEn + "'placeholder='" + (mapAttr.Tip || '') + "'" + disabled + "/>";
                     _html += "<label class='layui-input-suffix'>" + suffix + "</label>";
                 } else {
-                    _html += "<input class='" + ccsCtrl + " layui-input'  value='0' " + dataInfo + " style='text-align:right;padding-right:10px;'  onkeyup=" + '"' + "valitationAfter(this, 'int');if(isNaN(value) || (value%1 !== 0))execCommand('undo')" + '"' + " onafterpaste=" + '"' + "valitationAfter(this, 'int');if(isNaN(value) || (value%1 !== 0))execCommand('undo')" + '"' + " maxlength=" + mapAttr.MaxLen / 2 + "   type='text'" + enableAttr + " id='TB_" + mapAttr.KeyOfEn + "'placeholder='" + (mapAttr.Tip || '') + "'" + disabled + "/>";
+                    _html += "<input autocomplete='off' class='" + ccsCtrl + " layui-input'  value='0' " + dataInfo + " style='text-align:right;padding-right:10px;'  onkeyup=" + '"' + "valitationAfter(this, 'int');if(isNaN(value) || (value%1 !== 0))execCommand('undo')" + '"' + " onafterpaste=" + '"' + "valitationAfter(this, 'int');if(isNaN(value) || (value%1 !== 0))execCommand('undo')" + '"' + " maxlength=" + mapAttr.MaxLen / 2 + "   type='text'" + enableAttr + " id='TB_" + mapAttr.KeyOfEn + "'placeholder='" + (mapAttr.Tip || '') + "'" + disabled + "/>";
 
                 }
                 _html += "</div>";
@@ -913,10 +913,10 @@ function InitMapAttrOfCtrlFool(frmData, mapAttr) {
                     dataInfo += " data-max='" + maxNum + "'";
 
                 if (suffix != "") {
-                    _html += "<input class='" + ccsCtrl + " layui-input' style='text-align:right;padding-right:10px;width:calc(100% - 60px)!important;display:inline'  value='0.00' " + dataInfo + "  onkeyup=" + '"' + "valitationAfter(this, 'float');if(isNaN(value)) execCommand('undo');limitLength(this," + bit + ");" + '"' + " onafterpaste=" + '"' + " valitationAfter(this, 'float');if(isNaN(value))execCommand('undo')" + '"' + " maxlength=" + mapAttr.MaxLen / 2 + "   type='text' id='TB_" + mapAttr.KeyOfEn + "' placeholder='" + (mapAttr.Tip || '') + "'/>";
+                    _html += "<input autocomplete='off' class='" + ccsCtrl + " layui-input' style='text-align:right;padding-right:10px;width:calc(100% - 60px)!important;display:inline'  value='0.00' " + dataInfo + "  onkeyup=" + '"' + "valitationAfter(this, 'float');if(isNaN(value)) execCommand('undo');limitLength(this," + bit + ");" + '"' + " onafterpaste=" + '"' + " valitationAfter(this, 'float');if(isNaN(value))execCommand('undo')" + '"' + " maxlength=" + mapAttr.MaxLen / 2 + "   type='text' id='TB_" + mapAttr.KeyOfEn + "' placeholder='" + (mapAttr.Tip || '') + "'/>";
                     _html += "<label class='layui-input-suffix'>" + suffix + "</label>";
                 } else {
-                    _html += "<input class='" + ccsCtrl + " layui-input'  value='0.00'  " + dataInfo + "  style='text-align:right;padding-right:10px' onkeyup=" + '"' + "valitationAfter(this, 'float');if(isNaN(value)) execCommand('undo');limitLength(this," + bit + ");" + '"' + " onafterpaste=" + '"' + " valitationAfter(this, 'float');if(isNaN(value))execCommand('undo')" + '"' + " maxlength=" + mapAttr.MaxLen / 2 + "   type='text' id='TB_" + mapAttr.KeyOfEn + "' placeholder='" + (mapAttr.Tip || '') + "'/>";
+                    _html += "<input autocomplete='off' class='" + ccsCtrl + " layui-input'  value='0.00'  " + dataInfo + "  style='text-align:right;padding-right:10px' onkeyup=" + '"' + "valitationAfter(this, 'float');if(isNaN(value)) execCommand('undo');limitLength(this," + bit + ");" + '"' + " onafterpaste=" + '"' + " valitationAfter(this, 'float');if(isNaN(value))execCommand('undo')" + '"' + " maxlength=" + mapAttr.MaxLen / 2 + "   type='text' id='TB_" + mapAttr.KeyOfEn + "' placeholder='" + (mapAttr.Tip || '') + "'/>";
 
                 }
                 _html += "</div>";
@@ -959,7 +959,7 @@ function InitMapAttrOfCtrlFool(frmData, mapAttr) {
 
 
 
-                return "<div id='DIV_" + mapAttr.KeyOfEn + "' class='ccbpm-input-group'> <input class='" + ccsCtrl + " ccdate layui-input'  data-info='" + dateFmt + "' data-type='" + dateType + "' maxlength=" + mapAttr.MaxLen + " value='" + `${mapAttr.DefVal == null ? `` : mapAttr.DefVal}` + "'  type='text' " + enableAttr + " name='TB_" + mapAttr.KeyOfEn + "' id='TB_" + mapAttr.KeyOfEn + "'/><i class='input-icon layui-icon layui-icon-date'></i></div>";
+                return "<div id='DIV_" + mapAttr.KeyOfEn + "' class='ccbpm-input-group'> <input autocomplete='off' class='" + ccsCtrl + " ccdate layui-input'  data-info='" + dateFmt + "' data-type='" + dateType + "' maxlength=" + mapAttr.MaxLen + " value='" + `${mapAttr.DefVal == null ? `` : mapAttr.DefVal}` + "'  type='text' " + enableAttr + " name='TB_" + mapAttr.KeyOfEn + "' id='TB_" + mapAttr.KeyOfEn + "'/><i class='input-icon layui-icon layui-icon-date'></i></div>";
             case 8://金额
                 //获取DefVal,根据默认的小数点位数来限制能输入的最多小数位数
                 var _html = "<div id = 'DIV_" + mapAttr.KeyOfEn + "' class='ccbpm-input-group' >";
@@ -979,10 +979,10 @@ function InitMapAttrOfCtrlFool(frmData, mapAttr) {
                     dataInfo += " data-max='" + maxNum + "'";
 
                 if (suffix != "") {
-                    _html += "<input class='" + ccsCtrl + " layui-input' style='text-align:right;padding-right:10px;width:calc(100% - 60px)!important;display:inline'" + dataInfo + "  onkeyup=" + '"' + "valitationAfter(this, 'money');limitLength(this," + bit + "); FormatMoney(this, " + bit + ", ',',0)" + '"' + " onafterpaste=" + '"' + "valitationAfter(this, 'money');if(isNaN(value))execCommand('undo');" + '"' + " onblur=" + '"' + "FormatMoney(this, " + bit + ", ',',1)" + '"' + " maxlength=" + mapAttr.MaxLen / 2 + "   type='text' id='TB_" + mapAttr.KeyOfEn + "' value='0.00' placeholder='" + (mapAttr.Tip || '') + "'" + disabled + "/>";
+                    _html += "<input autocomplete='off' class='" + ccsCtrl + " layui-input' style='text-align:right;padding-right:10px;width:calc(100% - 60px)!important;display:inline'" + dataInfo + "  onkeyup=" + '"' + "valitationAfter(this, 'money');limitLength(this," + bit + "); FormatMoney(this, " + bit + ", ',',0)" + '"' + " onafterpaste=" + '"' + "valitationAfter(this, 'money');if(isNaN(value))execCommand('undo');" + '"' + " onblur=" + '"' + "FormatMoney(this, " + bit + ", ',',1)" + '"' + " maxlength=" + mapAttr.MaxLen / 2 + "   type='text' id='TB_" + mapAttr.KeyOfEn + "' value='0.00' placeholder='" + (mapAttr.Tip || '') + "'" + disabled + "/>";
                     _html += "<label class='layui-input-suffix'>" + suffix + "</label>";
                 } else {
-                    _html += "<input class='" + ccsCtrl + " layui-input' style='text-align:right;padding-right:10px;' " + dataInfo + "  onkeyup=" + '"' + "valitationAfter(this, 'money');limitLength(this," + bit + "); FormatMoney(this, " + bit + ", ',',0)" + '"' + " onafterpaste=" + '"' + "valitationAfter(this, 'money');if(isNaN(value))execCommand('undo');" + '"' + " onblur=" + '"' + "FormatMoney(this, " + bit + ", ',',1)" + '"' + " maxlength=" + mapAttr.MaxLen / 2 + "   type='text' id='TB_" + mapAttr.KeyOfEn + "' value='0.00' placeholder='" + (mapAttr.Tip || '') + "'" + disabled + "/>";
+                    _html += "<input autocomplete='off' class='" + ccsCtrl + " layui-input' style='text-align:right;padding-right:10px;' " + dataInfo + "  onkeyup=" + '"' + "valitationAfter(this, 'money');limitLength(this," + bit + "); FormatMoney(this, " + bit + ", ',',0)" + '"' + " onafterpaste=" + '"' + "valitationAfter(this, 'money');if(isNaN(value))execCommand('undo');" + '"' + " onblur=" + '"' + "FormatMoney(this, " + bit + ", ',',1)" + '"' + " maxlength=" + mapAttr.MaxLen / 2 + "   type='text' id='TB_" + mapAttr.KeyOfEn + "' value='0.00' placeholder='" + (mapAttr.Tip || '') + "'" + disabled + "/>";
 
                 }
                 _html += "</div>";
@@ -1134,18 +1134,20 @@ function GetLab(attr, frmData) {
             var _html = "";
             if (frmImg.IsEdit == "1" && pageData.IsReadonly != "1") {
                 var url = dynamicHandler + "?DoType=HttpHandler&DoMethod=FrmImgAthDB_Upload&HttpHandlerName=BP.WF.HttpHandler.WF_CCForm&FK_MapData=" + frmData.Sys_MapData[0].No + "&CtrlID=" + frmImg.CtrlID + "&RefPKVal=" + pageData.WorkID
+                frmImg.W = 115;
+                frmImg.H = 115;
                 _html += "<div>";
-                _html += "<fieldset>";
+                _html += "<fieldset style='text-align: center;'>";
                 _html += "<legend style='margin-bottom:0px'>";
                 _html += ' <div class="layui-btn layui-btn-primary editimg" id="' + frmImg.MyPK+'Img"  data-ref="' + frmImg.MyPK + '" data-info="' + url + '">修改图片</div >';
                 _html += "</legend>";
-                _html += "<img  id='Img" + frmImg.MyPK + "' name='Img" + frmImg.MyPK + "' src='" + imgSrc + "' onerror=\"this.src='" + basePath + "/DataUser/ICON/CCFlow/LogBig.png'\" style='width:" + frmImg.W + "px;height:" + frmImg.H + "px;' onclick='imgShow(this)'/>";
+                _html += "<img  id='Img" + frmImg.MyPK + "' name='Img" + frmImg.MyPK + "' src='" + imgSrc + "'   onerror=\'imgOnError(this)\'  style='width:" + frmImg.W + "px;height:" + frmImg.H + "px;' onclick='imgShow(this)'/>";
                 _html += "</fieldset>";
                 _html += "</div>";
                 return _html;
             } else {
                 _html += "<div>";
-                _html += "<img id='Img" + frmImg.MyPK + "' name='Img" + frmImg.MyPK + "' src='" + imgSrc + "' \"this.src='" + basePath + "/DataUser/ICON/CCFlow/LogBig.png'\" style='width:" + frmImg.W + "px;height:" + frmImg.H + "px;' onclick='imgShow(this)'/>";
+                _html += "<img id='Img" + frmImg.MyPK + "' name='Img" + frmImg.MyPK + "' src='" + imgSrc + "' \"this.src='" + basePath + "/DataUser/ICON/CCFlow/Null.png'\" style='width:" + frmImg.W + "px;height:" + frmImg.H + "px;' onclick='imgShow(this)'/>";
                 _html += "</div>";
                 return _html;
             }
@@ -1246,6 +1248,10 @@ function Ele_Frame(frmData, gf) {
 
     eleHtml += "<iframe style='width:100%;height:" + frame.H + "px;' ID='" + frame.MyPK + "'    src='" + url + "' frameborder=0  leftMargin='0'  topMargin='0' scrolling=auto></iframe>" + '</div>';
     return eleHtml;
+}
+function imgOnError(e){
+    e.src = basePath + "/DataUser/ICON/CCFlow/Null.png";
+    e.onerror = null;
 }
 //初始化从表
 function Ele_Dtl(frmDtl, isComPare) {

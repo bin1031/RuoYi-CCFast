@@ -16,7 +16,7 @@ public class QueryObject
 	private Entity getEn() throws Exception {
 		if (this._en == null)
 		{
-			return this.getEns().getGetNewEntity();
+			return this.getEns().getNewEntity();
 		}
 		else
 		{
@@ -127,8 +127,7 @@ public class QueryObject
 	}
 	/** DictBase
 	*/
-	public QueryObject(Entity en)
-	{
+	public QueryObject(Entity en) throws Exception {
 		this.getMyParas().clear();
 		this._en = en;
 
@@ -140,7 +139,7 @@ public class QueryObject
 		ens.clear();
 		this._ens = ens;
 
-		Entity en = this._ens.getGetNewEntity();
+		Entity en = this._ens.getNewEntity();
 
 		this.HisDBType = en.getEnMap().getEnDBUrl().getDBType();
 		this.HisDBUrlType = en.getEnMap().getEnDBUrl().getDBUrlType();
@@ -669,7 +668,7 @@ public class QueryObject
 	*/
 	private String attr2Field(String attrKey) throws Exception {
 		Attr attr = this.getHisMap().GetAttrByKey(attrKey);
-		if (attr.getIsRefAttr() == true)
+		if (attr.getItIsRefAttr()  == true)
 		{
 			//  Entity en = attr.getHisFKEn();
 			if (this.HisDBType == DBType.Oracle ||this.HisDBType == DBType.KingBaseR3 
@@ -686,7 +685,7 @@ public class QueryObject
 		}
 
 		return this.getHisMap().getPhysicsTable() + "." + attr.getField();
-		// return this.HisMap.PhysicsTable + "."+attr;
+		// return this.HisMap.getPhysicsTable() + "."+attr;
 	}
 	public final DataTable DoGroupReturnTable(Entity en, Attrs attrsOfGroupKey, Attr attrGroup, GroupWay gw, OrderWay ow) throws Exception
 	{
@@ -758,7 +757,7 @@ public class QueryObject
 			by += str;
 		}
 		by = by.substring(1);
-		//string sql 
+		//String sql 
 		String sql = "SELECT " + fields.substring(1) + " FROM " + this.getEn().getEnMap().getPhysicsTable() + " WHERE " + this._sql + " Group BY " + by;
 
 			///
@@ -849,7 +848,7 @@ public class QueryObject
 			by += str;
 		}
 		by = by.substring(1);
-		//string sql 
+		//String sql 
 		String sql = "SELECT " + fields.substring(1) + " FROM " + this.getEn().getEnMap().getPhysicsTable() + " WHERE " + this._sql + " Group BY " + by;
 
 			///
@@ -862,7 +861,7 @@ public class QueryObject
 		map.getAttrs().Add(attrGroup);
 
 			/// .
-		//string sql1=SqlBuilder.SelectSQLOfMS( map )+" "+SqlBuilder.GenerFormWhereOfMS( en,map) + "   AND (" + this._sql+" ) "+_endSql;
+		//String sql1=SqlBuilder.SelectSQLOfMS( map )+" "+SqlBuilder.GenerFormWhereOfMS( en,map) + "   AND (" + this._sql+" ) "+_endSql;
 
 		String sql1 = SqlBuilder.SelectSQLOfMS(map) + " " + SqlBuilder.GenerFormWhereOfMS(en, map);
 
@@ -948,7 +947,7 @@ public class QueryObject
 			by += str;
 		}
 		by = by.substring(1);
-		//string sql 
+		//String sql 
 		String sql = "SELECT " + fields.substring(1) + " FROM " + this.getEn().getEnMap().getPhysicsTable() + " WHERE " + this._sql + " Group BY " + by;
 
 			///
@@ -962,7 +961,7 @@ public class QueryObject
 
 			/// .
 
-		//string sql1=SqlBuilder.SelectSQLOfMS( map )+" "+SqlBuilder.GenerFormWhereOfMS( en,map) + "   AND (" + this._sql+" ) "+_endSql;
+		//String sql1=SqlBuilder.SelectSQLOfMS( map )+" "+SqlBuilder.GenerFormWhereOfMS( en,map) + "   AND (" + this._sql+" ) "+_endSql;
 
 		String sql1 = SqlBuilder.SelectSQLOfMS(map) + " " + SqlBuilder.GenerFormWhereOfMS(en, map);
 
@@ -1004,7 +1003,7 @@ public class QueryObject
 		{
 			if (this._en == null)
 			{
-				this._ens.getGetNewEntity().CheckPhysicsTable();
+				this._ens.getNewEntity().CheckPhysicsTable();
 			}
 			else
 			{
@@ -1032,7 +1031,7 @@ public class QueryObject
 			{
 				if (this._en == null)
 				{
-					this.getEns().getGetNewEntity().CheckPhysicsTable();
+					this.getEns().getNewEntity().CheckPhysicsTable();
 				}
 				else
 				{
@@ -1055,9 +1054,43 @@ public class QueryObject
 		}
 		return strs.substring(1);
 	}
+
+	public final String GenerPKsByTableWithParaMySQL(String pk, String sql, int from, int to)throws Exception
+	{
+		DataTable dt = DBAccess.RunSQLReturnTable(sql, this.getMyParas());
+		String pks = "";
+		int paraI = 0;
+
+		String dbStr = SystemConfig.getAppCenterDBVarStr();
+		for (DataRow dr : dt.Rows)
+		{
+			paraI++;
+			if (dbStr.equals("?"))
+			{
+				pks += "?,";
+			}
+			else
+			{
+				pks += SystemConfig.getAppCenterDBVarStr() + "R" + paraI + ",";
+			}
+
+			if (pk.equals("OID") || pk.equals("WorkID") || pk.equals("NodeID"))
+			{
+				this.getMyParasR().Add("R" + paraI, Integer.parseInt(dr.getValue(0).toString()));
+			}
+			else
+			{
+				this.getMyParasR().Add("R" + paraI, dr.getValue(0).toString());
+			}
+		}
+
+		if (pks.equals(""))
+			return null;
+		return pks.substring(0, pks.length() - 1);
+
+	}
 	public final String GenerPKsByTableWithPara(String pk, String sql, int from, int to)throws Exception
 	{
-		//Log.DefaultLogWriteLineWarning(" ***************************** From= " + from + "  T0" + to);
 		DataTable dt = DBAccess.RunSQLReturnTable(sql, this.getMyParas());
 		String pks = "";
 		int i = 0;
@@ -1070,7 +1103,7 @@ public class QueryObject
 			if (i > from)
 			{
 				paraI++;
-				//pks += "'" + dr[0].ToString() + "'";
+				//pks += "'" + dr[0).toString() + "'";
 				if (dbStr.equals("?"))
 				{
 					pks += "?,";
@@ -1257,7 +1290,7 @@ public class QueryObject
 				pageNum++;
 
 				String sql = "";
-				Entity en = this._ens.getGetNewEntity();
+				Entity en = this._ens.getNewEntity();
 				Map map = en.getEnMap();
 				int toIdx = 0;
 				String pks = "";
@@ -1355,6 +1388,7 @@ public class QueryObject
 						this.Top= pageSize;
 						return this.doEntitiesQuery();
 					case MySQL:
+					case HGDB:
 						toIdx = top + pageSize;
 						if (DataType.IsNullOrEmpty(this._sql)==true)
 						{
@@ -1364,7 +1398,7 @@ public class QueryObject
 							}
 							else
 							{
-								sql = " SELECT  " + this.getEn().getPK_Field() + " FROM " + map.getPhysicsTable() + " " + this._orderBy;
+								sql = " SELECT  " + this.getEn().getPK_Field() + " FROM " + map.getPhysicsTable() + " " + this._orderBy +" LIMIT "+top+", "+pageSize;
 							}
 						}
 						else
@@ -1378,13 +1412,13 @@ public class QueryObject
 							}
 							else
 							{
-								sql = "SELECT " + map.getPhysicsTable() + "." + this.getEn().getPK_Field() + " " + mysql;
+								sql = "SELECT " + map.getPhysicsTable() + "." + this.getEn().getPK_Field() + " " + mysql +" LIMIT "+top+", "+pageSize;
 							}
 						}
 
 						sql = sql.replace("AND ( ( 1=1 ) )", " ");
 
-						pks = this.GenerPKsByTableWithPara(pk, sql, top, toIdx);
+						pks = this.GenerPKsByTableWithParaMySQL(pk, sql, top, toIdx);
 						this.clear();
 						this.setMyParas(this.getMyParasR());
 
@@ -1396,7 +1430,6 @@ public class QueryObject
 						{
 							this.AddWhereIn(pk, "(" + pks + ")");
 						}
-
 						this.Top=pageSize;
 						return this.doEntitiesQuery();
 					case PostgreSQL:
@@ -1409,7 +1442,7 @@ public class QueryObject
 							}
 							else
 							{
-								sql = " SELECT  " + this.getEn().getPK_Field() + " FROM " + map.getPhysicsTable() + " " + this._orderBy;
+								sql = " SELECT  " + this.getEn().getPK_Field() + " FROM " + map.getPhysicsTable() + " " + this._orderBy +" LIMIT "+pageSize+" offset "+top;
 							}
 						}
 						else
@@ -1423,13 +1456,13 @@ public class QueryObject
 							}
 							else
 							{
-								sql = "SELECT " + map.getPhysicsTable() + "." + this.getEn().getPK_Field() + " " + mysql;
+								sql = "SELECT " + map.getPhysicsTable() + "." + this.getEn().getPK_Field() + " " + mysql +" LIMIT "+ pageSize +" offset "+top;
 							}
 						}
 
 						sql = sql.replace("AND ( ( 1=1 ) )", " ");
 
-						pks = this.GenerPKsByTableWithPara(pk, sql, top, toIdx);
+						pks = this.GenerPKsByTableWithParaMySQL(pk, sql, top, toIdx);
 						this.clear();
 						this.setMyParas(this.getMyParasR());
 
@@ -1441,7 +1474,6 @@ public class QueryObject
 						{
 							this.AddWhereIn(pk, "(" + pks + ")");
 						}
-
 						this.Top=pageSize;
 						return this.doEntitiesQuery();
 					case MSSQL:
@@ -1490,7 +1522,7 @@ public class QueryObject
 			{
 				if (this._en == null)
 				{
-					this.getEns().getGetNewEntity().CheckPhysicsTable();
+					this.getEns().getNewEntity().CheckPhysicsTable();
 				}
 				else
 				{
@@ -1522,7 +1554,7 @@ public class QueryObject
 		{
 			if (this._en == null)
 			{
-				this.getEns().getGetNewEntity().CheckPhysicsTable();
+				this.getEns().getNewEntity().CheckPhysicsTable();
 			}
 			else
 			{
@@ -1572,7 +1604,7 @@ public class QueryObject
 					sql = "SELECT COUNT(" + ptable + "." + pk + ") as C " + sql;
 				}
 				//sql="SELECT COUNT(*) as C "+this._endSql  +sql.Substring(  sql.IndexOf("FROM ") ) ;
-				//sql="SELECT COUNT(*) as C FROM "+ this._ens.getGetNewEntity().getEnMap().getPhysicsTable()+ "  " +sql.Substring(sql.IndexOf("WHERE") ) ;
+				//sql="SELECT COUNT(*) as C FROM "+ this._ens.getNewEntity().getEnMap().getPhysicsTable()+ "  " +sql.Substring(sql.IndexOf("WHERE") ) ;
 				//int i = sql.IndexOf("ORDER BY") ;
 				//if (i!=-1)
 				//	sql=sql.Substring(0,i);
@@ -1687,7 +1719,7 @@ public class QueryObject
 					sql = selectSQl + sql + groupBy + orderBy;
 				}
 				//sql="SELECT COUNT(*) as C "+this._endSql  +sql.Substring(  sql.IndexOf("FROM ") ) ;
-				//sql="SELECT COUNT(*) as C FROM "+ this._ens.getGetNewEntity().getEnMap().getPhysicsTable()+ "  " +sql.Substring(sql.IndexOf("WHERE") ) ;
+				//sql="SELECT COUNT(*) as C FROM "+ this._ens.getNewEntity().getEnMap().getPhysicsTable()+ "  " +sql.Substring(sql.IndexOf("WHERE") ) ;
 				//int i = sql.IndexOf("ORDER BY") ;
 				//if (i!=-1)
 				//	sql=sql.Substring(0,i);
@@ -1743,27 +1775,31 @@ public class QueryObject
 	*/
 	public static Entities InitEntitiesByDataTable(Entities ens, DataTable dt, String[] fullAttrs) throws Exception
 	{
-		FieldCaseModel caseModel =SystemConfig.AppCenterDBFieldCaseModel();
+		FieldCaseModel caseModel =SystemConfig.getAppCenterDBFieldCaseModel();
 		if (fullAttrs == null) {
-			Map enMap = ens.getGetNewEntity().getEnMap();
+			Map enMap = ens.getNewEntity().getEnMap();
 			Attrs attrs = enMap.getAttrs();
 			try {
-
+				Row row = null;
 				for (DataRow dr : dt.Rows) {
-					Entity en = ens.getGetNewEntity();
-					for (Attr attr : attrs.ToJavaList()) {
+					Entity en = ens.getNewEntity();
+					row = new Row();
+					for (Attr attr : attrs) {
 						if (caseModel == FieldCaseModel.UpperCase){
-							if(SystemConfig.getAppCenterDBType() == DBType.KingBaseR3
-									&& attr.getMyFieldType() == FieldType.RefText)
-									en.SetValByKey(attr.getKey(), dr.getValue(attr.getKey()));
-								else
-									en.SetValByKey(attr.getKey(), dr.getValue(attr.getKey().toUpperCase()));
+							if(attr.getMyFieldType() == FieldType.RefText && dt.Columns.containsMatchCase(attr.getKey()))
+								en.SetValByKey(attr.getKey(), dr.getValue(attr.getKey()));
+							else
+								en.SetValByKey(attr.getKey(), dr.getValue(attr.getKey().toUpperCase()));
 						}else if(caseModel == FieldCaseModel.Lowercase) {
-							en.SetValByKey(attr.getKey(), dr.getValue(attr.getKey().toLowerCase()));
+							if(attr.getMyFieldType() == FieldType.RefText && dt.Columns.containsMatchCase(attr.getKey()))
+								row.SetValByKey(attr.getKey(), dr.getValue(attr.getKey()));
+							else
+								row.SetValByKey(attr.getKey(), dr.getValue(attr.getKey().toLowerCase()));
 						}
 						else
-							en.SetValByKey(attr.getKey(), dr.getValue(attr.getKey()));
+							row.SetValByKey(attr.getKey(), dr.getValue(attr.getKey()));
 					}
+					en.setRow(row);
 					ens.AddEntity(en);
 				}
 			} catch (RuntimeException ex) {
@@ -1777,23 +1813,28 @@ public class QueryObject
 
 			return ens;
 		}
-
+		Row row = null;
 		for (DataRow dr : dt.Rows) {
-			Entity en = ens.getGetNewEntity();
+			Entity en = ens.getNewEntity();
+			row = new Row();
 			for (String str : fullAttrs) {
 				if (caseModel== FieldCaseModel.UpperCase){
 					if(SystemConfig.getAppCenterDBType() == DBType.KingBaseR3
-						&& dt.Columns.contains(str)==true)
-						en.SetValByKey(str, dr.getValue(str));
+						&& dt.Columns.containsMatchCase(str)==true)
+						row.SetValByKey(str, dr.getValue(str));
 					else
-						en.SetValByKey(str, dr.getValue(str.toUpperCase()));
+						row.SetValByKey(str, dr.getValue(str.toUpperCase()));
 				}else if(caseModel == FieldCaseModel.Lowercase) {
-					en.SetValByKey(str, dr.getValue(str.toLowerCase()));
+					if(dt.Columns.containsMatchCase(str)==true)
+						row.SetValByKey(str, dr.getValue(str));
+					else
+						row.SetValByKey(str, dr.getValue(str.toLowerCase()));
 				}
 				else
-					en.SetValByKey(str, dr.getValue(str));
+					row.SetValByKey(str, dr.getValue(str));
 
 			}
+			en.setRow(row);
 			ens.AddEntity(en);
 		}
 

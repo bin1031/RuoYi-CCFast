@@ -263,7 +263,54 @@
         function Search() {
 			$('#Table1 tbody').empty();
 			$('#Table1 tr').empty();
-            InitPage();
+
+            var SFName = $('#TB_Key').val();
+            var ens = new Entities("BP.Sys.SFTables");
+            ens.RetrieveCond('Name',"like","%"+SFName+"%");
+            console.log("获得的数据：",ens);
+            var frmID = GetQueryString("FK_MapData");
+            //增加处理.
+            for (var i = 0; i < ens.length; i++) {
+
+                var en = ens[i];
+
+                var newRow = "";
+                var nameLink = "";
+
+                if (frmID != null) {
+                    if (GetQueryString('From') != null)
+                        nameLink = "<label for='RB" + en.No + "'> <input type=radio id='RB" + en.No + "' name='RB' value='" + en.No + "@" + en.Name + "@" + en.FK_Val + "' /> " + en.No + " </label>";
+                    else
+                        nameLink = "<a href=\"javascript:Adden('" + en.FK_Val + "','" + en.SrcType + "','" + en.No + "')\" class='cc-btn-tab btn-edit'> " + en.No + "</a>";
+                }
+                else
+                    nameLink = en.No;
+
+                newRow = "<tr ><td class=Idx>" + i + "</td>";
+                newRow += "<td>" + nameLink + "</td>";
+                newRow += "<td>" + en.Name + "</td>";
+                newRow += "<td>" + en.FK_SFDBSrcText + "</td>";
+                newRow += "<td>" + (en.SrcTypeText || en.DBSrcType) + "</td>";
+
+                if (en.CodeStruct == 1)
+                    newRow += "<td>树结构</td>";
+                else
+                    newRow += "<td>编号名称</td>";
+
+                newRow += "<td>";
+
+                newRow += "<a href=\"javascript:Edit('" + en.No + "','" + en.SrcType + "')\"  class='cc-btn-tab btn-edit'>编辑</a>";
+
+                newRow += " - <a href=\"javascript:Del('" + en.No + "','" + en.Name + "','" + en.DBSrcType + "')\"  class='cc-btn-tab btn-del'>删除</a>";
+                newRow += "</td>";
+                newRow += "</tr>";
+
+                if ($("#Table1 tr").length==0) {
+                    $("#Table1 tbody").after(newRow);
+                } else {
+                    $("#Table1 tr:last").after(newRow);
+                }
+            }
         }
     </script>
 </head>

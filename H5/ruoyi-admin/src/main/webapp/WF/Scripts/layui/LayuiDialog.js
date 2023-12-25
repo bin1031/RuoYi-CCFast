@@ -11,7 +11,7 @@
  * @param {any} okBtnFunc 确定执行的方法
  * @param {any} dlgClosedFunc 关闭执行的方法
  */
-function OpenLayuiDialog(url, title, dlgWidth, dlgHeight, offset, isRefresh, isShowOkBtn, IsShowCloseBtn, okBtnFunc, dlgClosedFunc,reloadUrl,showCloseBtn) {
+function OpenLayuiDialog(url, title, dlgWidth, dlgHeight, offset, isRefresh, isShowOkBtn, IsShowCloseBtn, okBtnFunc, dlgClosedFunc,reloadUrl,showCloseBtn,shadeClose) {
 
     title = title == null || title == undefined ? "" : title;
     var btn = [];
@@ -37,13 +37,14 @@ function OpenLayuiDialog(url, title, dlgWidth, dlgHeight, offset, isRefresh, isS
     var w = window;
 
     showCloseBtn = showCloseBtn == null || showCloseBtn == undefined || showCloseBtn === "" ? 1 : showCloseBtn;
+    debugger
     w.layer.open({
         type: 2 //此处以iframe举例
         , title: title
         , id:"dlg"
         , area: [dlgWidth + 'px', dlgHeight+'%']
         , maxmin: showCloseBtn==0?false:offset=="r"?false:true
-        , shadeClose: true
+        , shadeClose: typeof shadeClose =='undefined' ?true:shadeClose
         , closeBtn: showCloseBtn
         , offset: offset
         , content: url

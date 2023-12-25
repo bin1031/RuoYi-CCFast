@@ -15,7 +15,7 @@ function CommPop(popType, mapAttr, mapExt, frmData, mapExts, targetID) {
     //单选还是多选
     var selectType = mapExt.GetPara("SelectType");
     selectType = selectType == null || selectType == undefined || selectType == "" ? 1 : selectType;
-    var pkVal = GetQueryString("WorkID");
+    var pkVal = GetQueryString("WorkID") || GetQueryString("OID");
     pkVal = pkVal == null || pkVal == undefined || pkVal == 0 ? GetQueryString("OID") : pkVal;
 
     //选中的值
@@ -178,7 +178,7 @@ function CommPopDialog(poptype, mapAttr, mapExt, pkval, frmData, baseUrl, mapExt
         "RefPKVal": pkval,
         "elemId": mtagsId,
         "onUnselect": function (target) {
-            Delete_FrmEleDB(mapExt.AttrOfOper, pkval, target.No);
+            Delete_FrmEleDB(mapExt.AttrOfOper,mapExt.FK_MapData, pkval, target.No);
             var elemId = mapExt.AttrOfOper + "_mtags";
             $("#TB_" + mapExt.AttrOfOper).val($("#" + elemId).mtags("getText"));
         }

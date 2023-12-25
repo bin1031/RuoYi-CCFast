@@ -48,6 +48,10 @@
 
             $("#TB_BatchCheckListCount").val(listCount);
 
+            var batchCheckModel = node.GetPara("BatchCheckModel") || "0";
+            $("#DDL_BatchCheckModel").val(batchCheckModel);
+            IsShowListCout();
+
             //查询该流程的所有字段.
             var frmID = "ND" + parseInt(node.NodeID);
             var mapAttrs = new Entities("BP.Sys.MapAttrs");
@@ -118,12 +122,19 @@
             if (listCount == "")
                 listCount = 0;
             node.SetPara("BatchCheckListCount", listCount);
+            node.SetPara("BatchCheckModel", $("#DDL_BatchCheckModel").val());
+
             node.Update();
 
             Reload();
 
         }
-
+        function IsShowListCout(){
+            if($("#DDL_BatchCheckModel").val() == 0)
+                $("#TR_IsShow").show();
+            if($("#DDL_BatchCheckModel").val() == 1)
+                $("#TR_IsShow").hide();
+        }
     </script>
 </head>
 <body>
@@ -150,6 +161,15 @@
                     </td>
                 </tr>
                 <tr>
+                    <td>审批方式</td>
+                    <td>
+                        <select id="DDL_BatchCheckModel" onchange="IsShowListCout()">
+                            <option value="0">选择审批条数. </option>
+                            <option value="1">全部审批 </option>
+                        </select>
+                    </td>
+                </tr>
+                <tr id="TR_IsShow">
                     <td>批处理列显示行数 </td>
                     <td> <input type="text" id="TB_BatchCheckListCount" /></td>
                 </tr>

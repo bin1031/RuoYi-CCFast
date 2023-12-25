@@ -69,7 +69,13 @@
         }
 
         .item-other {
-            width: 17%;
+            width: 15%;
+        }
+        .item-flow-title {
+            width: 29%;
+        }
+        .item-flow-other{
+            width:12%;
         }
         .item-control {
             width: 50px;
@@ -168,6 +174,7 @@
             background-color: #fff;
             padding: 0 1% 0 10px;
             height: calc(93%);
+            overflow-y:auto;
         }
 
         .top-newflow {
@@ -569,9 +576,9 @@
             <div class="flow-main">
                 <div class="row fixed">
                     <div class="item item-name item-title">编号</div>
-                    <div class="item item-other item-title">名称</div>
-                    <div class="item item-other item-title">存储表</div>
-                    <div class="item item-other item-title">设计类型</div>
+                    <div class="item item-flow-title item-title">名称</div>
+                    <div class="item item-flow-other item-title">存储表</div>
+                    <div class="item item-flow-other item-title">设计类型</div>
                     <div class="item item-other item-title">创建日期</div>
                     <div class="item item-other item-title">创建人</div>
                     <div class="item-control item-title">操作</div>
@@ -584,9 +591,9 @@
                                 <i class="icon-heart" style="margin-right: 8px"></i>
                                 <span>{{flow.No}}</span>
                             </div>
-                            <div class="item item-other item-omit item-finger" @click.stop="Designer(flow.No,flow.Name)">{{flow.Name}}</div>
-                            <div class="item item-other item-omit">{{flow.PTable}}</div>
-                            <div class="item item-other item-omit">{{flow.FlowDevModel}}</div>
+                            <div class="item item-flow-title item-omit item-finger" @click.stop="Designer(flow.No,flow.Name)">{{flow.Name}}</div>
+                            <div class="item item-flow-other item-omit">{{flow.PTable==""?"ND"+flow.No*1+"Rpt":flow.PTable}}</div>
+                            <div class="item item-flow-other item-omit">{{flow.FlowDevModel}}</div>
                             <div class="item item-other item-omit">{{flow.Ver}}</div>
                             <div class="item item-other item-omit">{{flow.Creater}}</div>
                             <div class="item-control item-omit" @click.stop="childNodeOption('Delete',flow.No,flow.Name,idx)"><i class=icon-close></i></div>

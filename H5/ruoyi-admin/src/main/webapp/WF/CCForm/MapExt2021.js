@@ -8,6 +8,7 @@
  * @param {any} field mapExt对应的字段值
  */
 function GetDataTableByDB(dbSrc, dbType, dbSource, keyVal, mapExt, field) {
+
     if (dbSrc == null || dbSrc == undefined || dbSrc == "")
         return null;
     var requestMethod = GetPara(mapExt.AtPara, "RequestMethod") || "Get";
@@ -45,15 +46,17 @@ function GetDataTableByDB(dbSrc, dbType, dbSource, keyVal, mapExt, field) {
 * 文本自动完成表格展示
 */
 function showDataGrid(tbid, selectVal, mapExtMyPK) {
+    //debugger
     var mapExt = new Entity("BP.Sys.MapExt", mapExtMyPK);
     var dataObj = GetDataTableByDB(mapExt.Tag4, mapExt.DBType, mapExt.FK_DBSrc, selectVal, mapExt, "Tag4");
     var columns = mapExt.Tag3;
     $("#divInfo").remove();
-    $("#" + tbid).after("<div style='position:absolute;z-index:999;box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);width:100%' id='divInfo'><table class='layui-hide' id='autoTable' lay-filter='autoTable'></table></div>");
+    $("#" + tbid).after("<div style='position:absolute;z-index:999;box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);width:160%' id='divInfo'><table class='layui-hide' id='autoTable' lay-filter='autoTable'></table></div>");
 
     var searchTableColumns = [{
         field: "",
         title: "序号",
+        width: 70,
         templet: function (d) {
             return d.LAY_TABLE_INDEX + 1;    // 返回每条的序号： 每页条数 *（当前页 - 1 ）+ 序号
 
@@ -76,30 +79,38 @@ function showDataGrid(tbid, selectVal, mapExtMyPK) {
             if (!isLegalName(field)) {
                 return true;
             }
-            searchTableColumns.push({
-                field: field,
-                title: title
+            if(field == "No"){
+                searchTableColumns.push({
+                    field: field,
+                    title: title,
+                    width: 70
+                });
+            }else {
+                searchTableColumns.push({
+                    field: field,
+                    title: title
 
-            });
+                });
+            }
+
         });
     } else {
         searchTableColumns.push({
             field: "No",
-            title: "编号"
-
+            title: "编号",
         });
         searchTableColumns.push({
             field: "Name",
-            title: "名称"
-
+            title: "名称",
         });
     }
-    //debugger
+    //debugger;
     var ispagination = dataObj.length > 20 ? true : false;
     layui.use('table', function () {
         var table = layui.table;
         table.render({
             elem: "#autoTable",
+            width: window.innerWidth - 300,
             id: "autoTable",
             cols: [searchTableColumns],
             data: dataObj
@@ -113,6 +124,17 @@ function showDataGrid(tbid, selectVal, mapExtMyPK) {
 
         });
     })
+    /*document.body.addEventListener('click', function() {
+        debugger
+        outside=true
+    },true)*/
+    window.onclick=function(e){
+        if(!!e &&(e.target.localName=='input')){
+
+        }else{
+            $("#divInfo").remove();
+        }
+    }
 
 }
 
@@ -230,7 +252,7 @@ function GetDataTableOfTBChoice(mapExt, frmData, defVal) {
             }
             tag4SQL = tag4SQL.replace(/~/g, "'");
 
-            var dt = GetDataTableByDB(ta4SQL, mapExt.DBType, mapExt.FK_DBSrc, null, mapExt, "Tag4");
+            var dt = GetDataTableByDB(tag4SQL, mapExt.DBType, mapExt.FK_DBSrc, null, mapExt, "Tag4");
             if (dt.length > 400) {
                 layer.alert("数据量太大，请检查配置是否有逻辑问题，或者您可以使用搜索多选或者pop弹出窗选择:" + mapExt.Tag3);
                 return null;
@@ -460,7 +482,6 @@ function FullCtrl(selectVal, ctrlIdBefore, mapExt, oid) {
     var isDtlField = endId !== "" ? true : false;
     var dataObj;
     //如果是URL 的POST请求
-    //如果是URL 的POST请求
     var requestMethod = GetPara(mapExt.AtPara, "RequestMethod") || "Get";
     if (mapExt.DBType == 1 && requestMethod == "Post") {
         var kvs = GenerPageKVs();
@@ -496,12 +517,15 @@ function FullCtrl(selectVal, ctrlIdBefore, mapExt, oid) {
 }
 
 function TableFullCtrl(dataObj, ctrlIdBefore, beforeID, endId, mapExt) {
-
+debugger;
     if ($.isEmptyObject(dataObj)) {
         return;
     }
+    var data = null;
+    if(Array.isArray(dataObj))
+      data = dataObj[0]; //获得这一行数据.
+    else data = dataObj;
 
-    var data = dataObj[0]; //获得这一行数据.
     if (typeof frmMapAttrs != "undefined" && frmMapAttrs != null && frmMapAttrs.length != 0)
         data = DealDataTableColName(data, frmMapAttrs);
     else
@@ -568,7 +592,32 @@ function TableFullCtrl(dataObj, ctrlIdBefore, beforeID, endId, mapExt) {
             isHaveKey = true;
             continue;
         }
+        valID = $("#" + beforeID + 'RB_' + key+"_"+val);
+        if (valID.length == 1) {
+                valID.attr("checked", true);
+            isHaveKey = true;
+            continue;
+        }
+        valID = $("#" + beforeID + 'RB_' + key + endId+"_"+val);
+        if (valID.length == 1) {
+                valID.attr("checked", true);
+            isHaveKey = true;
+            continue;
+        }
+        valID =  $('[name="CB_' + key + '"]');
+debugger;
+        if (valID.length >= 1) {
+            $.each(valID, function (i, valtem) {
+                $("#" + beforeID + 'CB_' + key+"_"+valtem.id).attr("checked", false);
+            });
 
+            var valarr =val.split(',');
+            $.each(valarr, function (i, valitem) {
+                $("#" + beforeID + 'CB_' + key+"_"+valitem).attr("checked", true);
+            });
+            isHaveKey = true;
+            continue;
+        }
         //获取表单中所有的字段
         if (valID.length == 0) {
             if (tbs == undefined || tbs == "") {
@@ -816,15 +865,16 @@ function DealSQL(dbSrc, key, kvs) {
  * @param {any} rows
  */
 function SaveFrmEleDBs(rows, keyOfEn, mapExt, pkval) {
-    // debugger
+     debugger
     pkval = pkval == null || pkval == undefined || pkval == 0 ? pageData.WorkID : pkval;
+    pkval = pkval == null || pkval == undefined || pkval == 0 ? pageData.OID : pkval;
     //删除
     var ens = new Entities("BP.Sys.FrmEleDBs");
     ens.Delete("FK_MapData", mapExt.FK_MapData, "EleID", keyOfEn, "RefPKVal", pkval);
     //保存
     $.each(rows, function (i, row) {
         var frmEleDB = new Entity("BP.Sys.FrmEleDB");
-        frmEleDB.MyPK = keyOfEn + "_" + pkval + "_" + row.No;
+        frmEleDB.MyPK = keyOfEn+"_"+mapExt.FK_MapData + "_" + pkval + "_" + row.No;
         frmEleDB.FK_MapData = mapExt.FK_MapData;
         frmEleDB.EleID = keyOfEn;
         frmEleDB.RefPKVal = pkval;
@@ -839,9 +889,9 @@ function SaveFrmEleDBs(rows, keyOfEn, mapExt, pkval) {
  * @param {any} oid
  * @param {any} No
  */
-function Delete_FrmEleDB(keyOfEn, oid, No) {
+function Delete_FrmEleDB(keyOfEn,frmID, oid, No) {
     var frmEleDB = new Entity("BP.Sys.FrmEleDB");
-    frmEleDB.MyPK = keyOfEn + "_" + oid + "_" + No;
+    frmEleDB.MyPK = keyOfEn+"_"+frmID + "_" + oid + "_" + No;
     frmEleDB.Delete();
 }
 function isLegalName(name) {

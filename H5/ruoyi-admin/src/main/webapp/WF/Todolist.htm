@@ -459,15 +459,15 @@
                 return;
             }
             var url = "";
-            url = "./WorkOpt/Batch/BatchList.htm?FK_Node=" + fk_node;
+            url = "./WorkOpt/Batch/BatchList.htm?FK_Node=" + fk_node+"&PageName=Todolist";
 
             //审核组件模式.
             if (node.BatchRole == 1)
-                url = "./WorkOpt/Batch/WorkCheckModel.htm?FK_Node=" + fk_node;
+                url = "./WorkOpt/Batch/WorkCheckModel.htm?FK_Node=" + fk_node+"&PageName=Todolist";
 
             //审核分组模式.
             if (node.BatchRole == 2)
-                url = "./WorkOpt/Batch/GroupFieldModel.htm?FK_Node=" + fk_node;
+                url = "./WorkOpt/Batch/GroupFieldModel.htm?FK_Node=" + fk_node+"&PageName=Todolist";
 
             //自定义url模式.
             if (node.BatchRole == 3)

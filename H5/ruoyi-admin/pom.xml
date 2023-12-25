@@ -22,7 +22,12 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-thymeleaf</artifactId>
         </dependency>
-
+        <!-- 钉钉服务API -->
+        <dependency>
+            <groupId>com.aliyun</groupId>
+            <artifactId>alibaba-dingtalk-service-sdk</artifactId>
+            <version>2.0.0</version>
+        </dependency>
         <!-- spring-boot-devtools -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -69,6 +74,11 @@
         <dependency>
             <groupId>com.ruoyi</groupId>
             <artifactId>ruoyi-JFlow-core</artifactId>
+        </dependency>
+		<!-- 不良事件-->
+		<dependency>
+            <groupId>com.ruoyi</groupId>
+            <artifactId>ruoyi-blsj</artifactId>
         </dependency>
 
     </dependencies>

@@ -43,6 +43,14 @@
             sys_MapDtl = mainData["Main"][0]; //从表描述.
             var sys_mapAttrs = mainData["MapAttrs"]; //从表字段.
             var mapDtls = mainData["MapDtls"]; //从表的从表集合.
+            var mapExts = mainData["MapExts"] ||[]; //从表的扩展集合.
+            var keyOfEns="";
+            mapExts.forEach(mapExt=>{
+                if(mapExt.ExtType =='MultipleChoiceSearch' || mapExt.ExtType.indexOf('Pop')==0){
+                    if(keyOfEns.indexOf(mapExt.AttrOfOper+",")==-1)
+                        keyOfEns+=mapExt.AttrOfOper+",";
+                }
+            })
             dtlCount = mainTable.length;
             $('#dt_CardPanel').html(''); //清空表格数据
             //表头
@@ -86,10 +94,33 @@
                 $.each(headTHs, function (i, th) {
                     var data = $(th).data();
                     var columName = data.colname;
-                    if (data.LGType == "1" || data.LGType == "2") {
+                    /*if (data.LGType == "1" || data.LGType == "2") {
                         columName = columName + "Text";
+                    }*/
+                    var text = dataObj[columName+'Text'] || dataObj[columName+'T'] || dataObj[columName];
+                    if ((data.LGType == "1" || data.LGType == "2") && text==-1)
+                        text ="";
+                    if(data.LGType == '1' && data.UIContralType=='2'){
+                        text="";
+                       var ens = mainData[data.UIBindKey];
+                       if(!!ens){
+                           ens.forEach(item=>{
+                               if((dataObj[columName]+',').indexOf(item.No+',')!=-1){
+                                   text+=item.Name+",";
+                               }
+                           });
+                       }
                     }
-                    var text = dataObj[columName];
+                    if(keyOfEns.indexOf(columName+",")!=-1){
+                        var frmEleDBs = new Entities("BP.Sys.FrmEleDBs");
+                        frmEleDBs.Retrieve('AttrOfOper',columName,'RefPKVal',dataObj.OID);
+                        const vals=[];
+                        frmEleDBs.GetEns().data.forEach(eleDB=>{
+                            if(text.indexOf(eleDB.Tag1)!=-1 && vals.includes(eleDB.Tag2)==false)
+                                vals.push(eleDB.Tag2);
+                        });
+                        text = vals.join(",");
+                    }
                     var td = $('<td></td>');
                     td.data(dataObj);
                     td.text(text);
@@ -203,6 +234,7 @@
                                 if (data.LGType == "1" || data.LGType == "2") {
                                     columName = columName + "Text";
                                 }
+
                                 var text = dataObj[columName];
                                 var td = $('<td></td>');
                                 td.data(dataObj);
@@ -387,6 +419,7 @@
                 hand.AddPara("RefOID", OID);
                 hand.AddPara("FK_Node", GetQueryString("FK_Node"));
                 var dtlData = hand.DoMethodReturnString("Dtl_DeleteRow");
+
                 if (dtlData.indexOf('err@') != -1) {
                     alert(dtlData);
                     return;

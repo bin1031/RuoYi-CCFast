@@ -359,12 +359,7 @@ function BindFrm() {
     //星级评分事件
     setScore(isReadonly);
 
-    //加载JS文件 改变JS文件的加载方式 解决JS在资源中不显示的问题.
-    var enName = flowData.Sys_MapData[0].No;
-    if (flowData.Sys_MapData[0].IsEnableJs == 1)
-        Skip.addJs("../DataUser/JSLibData/" + enName + "_Self.js?t=" + Math.random());
-
-
+   
     //4.解析表单的扩展功能
     AfterBindEn_DealMapExt(flowData);
 
@@ -420,6 +415,11 @@ function BindFrm() {
         }
 
     })
+    loadScript("../DataUser/JSLibData/CCFormRef.js");
+  //加载JS文件 改变JS文件的加载方式 解决JS在资源中不显示的问题.
+    var enName = flowData.Sys_MapData[0].No;
+    if (flowData.Sys_MapData[0].IsEnableJs == 1)
+        Skip.addJs("../DataUser/JSLibData/" + enName + "_Self.js?t=" + Math.random());
 
 }
 
@@ -626,7 +626,7 @@ function SaveDtlAll() {
 }
 
 //必填项检查   名称最后是*号的必填  如果是选择框，值为'' 或者 显示值为 【*请选择】都算为未填 返回FALSE 检查必填项失败
-function checkBlanks() {
+/*function checkBlanks() {
     var checkBlankResult = true;
     //获取所有的列名 找到带* 的LABEL mustInput
 
@@ -669,7 +669,7 @@ function checkBlanks() {
     });
 
     return checkBlankResult;
-}
+}*/
 
 //正则表达式检查
 function checkReg() {

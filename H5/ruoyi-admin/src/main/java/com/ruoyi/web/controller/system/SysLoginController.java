@@ -64,8 +64,8 @@ public class SysLoginController extends BaseController
         {
             subject.login(token);
             //Jflow登录
-            Dev2Interface.Port_GenerToken(username,"PC");
             bp.wf.Dev2Interface.Port_Login(username);
+            Dev2Interface.Port_GenerToken(username,"PC");
             return success();
         }
         catch (AuthenticationException e)

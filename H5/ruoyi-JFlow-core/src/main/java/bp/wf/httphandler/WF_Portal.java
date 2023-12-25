@@ -1,11 +1,8 @@
 package bp.wf.httphandler;
 
 import bp.da.*;
-import bp.difference.handler.WebContralBase;
-import bp.en.EntityTree;
-import bp.port.Emp;
+import bp.en.Entity;
 import bp.sys.*;
-import bp.tools.StringHelper;
 import bp.web.*;
 import bp.ccfast.ccmenu.*;
 import bp.wf.Glo;
@@ -13,26 +10,25 @@ import bp.wf.port.admin2group.*;
 import bp.tools.*;
 import bp.ccfast.portal.*;
 import bp.difference.*;
-import bp.wf.template.FlowSort;
-import bp.wf.template.SysFormTree;
 import bp.wf.xml.*;
+import bp.port.*;
+import bp.wf.port.*;
+import bp.wf.template.*;
+import bp.*;
 import bp.wf.*;
-import org.apache.tomcat.jni.Directory;
-import org.springframework.boot.system.ApplicationHome;
 
 import javax.servlet.http.Cookie;
-import javax.servlet.http.HttpSession;
-import java.net.URLDecoder;
 import java.util.*;
 import java.io.*;
-import java.util.concurrent.ConcurrentHashMap;
-import bp.tools.AesEncryptUtil;
+import java.time.*;
+
 /** 
  页面功能实体
 */
-public class WF_Portal extends WebContralBase
+public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 {
-	public final String getPageID()  {
+	public final String getPageID()
+	{
 		String pageID = this.GetRequestVal("PageID");
 		if (DataType.IsNullOrEmpty(pageID) == true)
 		{
@@ -63,12 +59,15 @@ public class WF_Portal extends WebContralBase
 
 		return Json.ToJson(dt);
 	}
-	public final String Home_DoMove() throws Exception {
+
+
+	public final String Home_DoMove()
+	{
 		String[] mypks = this.getMyPK().split("[,]", -1);
 		for (int i = 0; i < mypks.length; i++)
 		{
 			String str = mypks[i];
-			if (str == null || str.equals(""))
+			if (str == null || Objects.equals(str, ""))
 			{
 				continue;
 			}
@@ -81,17 +80,31 @@ public class WF_Portal extends WebContralBase
 	/** 
 	 构造函数
 	*/
-	public WF_Portal() throws Exception {
+	public WF_Portal()
+	{
+	}
+	public final String CheckEncryptEnable()
+	{
+		if (SystemConfig.getIsEnablePasswordEncryption() == true)
+		{
+			return "1";
+		}
+		return "0";
 	}
 	/** 
 	 系统信息
 	 
 	 @return 
 	*/
-	public final String Login_InitInfo() throws Exception {
+	public final String Login_InitInfo()
+	{
 		Hashtable ht = new Hashtable();
 		ht.put("SysNo", SystemConfig.getSysNo());
 		ht.put("SysName", SystemConfig.getSysName());
+		ht.put("OSModel", SystemConfig.getCCBPMRunModel().getValue());
+
+		// 0=内网模式, 1=运营模式.
+		ht.put("SaaSModel", SystemConfig.GetValByKey("SaaSModel", "0"));
 
 		return Json.ToJson(ht);
 	}
@@ -101,28 +114,48 @@ public class WF_Portal extends WebContralBase
 	 @return 
 	*/
 	public final String Login_Init() throws Exception {
+		/*DTS.GenerSKeyWords gsw = new DTS.GenerSKeyWords();
+		gsw.Do();*/
 		//判断是否已经安装数据库，是否需要更新
 		if (CheckIsDBInstall() == true)
 		{
-			return "url@../../WF/Admin/DBInstall.htm";
+			return "url@/WF/Admin/DBInstall.htm";
 		}
+
+
+			///#region 如果是saas模式.
+		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+		{
+			if (DataType.IsNullOrEmpty(this.GetRequestVal("OrgNo")) == true)
+			{
+				return "url@/Portal/SaaS/SelectOneOrg.htm";
+			}
+			else
+			{
+				return "url@/Portal/SaaS/Login.htm?OrgNo=" + this.getOrgNo();
+			}
+		}
+
+			///#endregion 如果是saas模式.
+
 
 		String doType = GetRequestVal("LoginType");
 		if (DataType.IsNullOrEmpty(doType) == false && doType.equals("Out") == true)
 		{
 			//清空cookie
 			WebUser.Exit();
+			return "成功退出.";
 		}
 
 		//是否需要自动登录。 这里都把cookeis的数据获取来了.
 		String userNo = this.GetRequestVal("UserNo");
-		String sid = this.GetRequestVal("SID");
+		String sid = this.GetRequestVal("Token");
 
-		if (StringHelper.isNullOrEmpty(sid) == false && StringHelper.isNullOrEmpty(userNo) == false)
+		if (DataType.IsNullOrEmpty(sid) == false && DataType.IsNullOrEmpty(userNo) == false)
 		{
 			//调用登录方法.
-			bp.wf.Dev2Interface.Port_Login(this.getUserNo(), this.getSID());
-			return "url@Apps.htm?UserNo=" + this.getUserNo() + "&SID=" + sid;
+			Dev2Interface.Port_Login(this.getUserNo(), this.getSID());
+			return "url@Apps.htm?UserNo=" + this.getUserNo() + "&Token=" + getSID();
 
 		}
 
@@ -152,13 +185,13 @@ public class WF_Portal extends WebContralBase
 			}
 		}
 
-		return bp.tools.Json.ToJsonEntityModel(ht);
+		return Json.ToJsonEntityModel(ht);
 	}
 	public final String Login_VerifyState() throws Exception {
 		Cookie cookie = ContextHolderUtils.getCookie(this.getClass().getName() + "_Login_Error");
-		if(cookie ==null)
+		if(cookie == null)
 			return "无需验证";
-		if (DataType.IsNullOrEmpty(cookie.getValue())==false)
+		if (DataType.IsNullOrEmpty(cookie.getValue()) == false)
 		{
 			return "err@" + Login_VerifyCode();
 		}
@@ -167,52 +200,291 @@ public class WF_Portal extends WebContralBase
 	}
 
 	public final String Login_VerifyCode() throws Exception {
-		return bp.tools.Verify.DrawImage(5, this.getClass().getName() + "_VerifyCode");
+		String userNo = this.GetRequestVal("TB_No");
+
+		return Verify.DrawImage(5, this.toString(), "Login_Error", "VerifyCode", userNo);
+	}
+	private boolean IsCheckCode = true;
+
+	// 记录失败次数
+	private static Hashtable failRecord = new Hashtable();
+	// 记录锁定用户
+	private static Hashtable lockTable = new Hashtable();
+
+	private long getTimeStamp()
+	{
+		long ts = new Date().getTime() - new Date("1970-01-00 00:00:00").getTime();
+		return ts;
 	}
 
-	public final String CheckEncryptEnable() {
-		return bp.difference.SystemConfig.getIsEnablePasswordEncryption() ? "1":"0";
+	// 判断用户是否被锁定
+	private boolean isBeenLock(String userNo)
+	{
+		// 如果包含此用户，判断是否到锁定结束时间。
+		if (lockTable.containsKey(userNo))
+		{
+			// 如果正被锁定
+			if (this.getTimeStamp() < (Long)lockTable.get(userNo))
+			{
+				return true;
+			}
+			else
+			{
+				// 超时解锁用户
+				lockTable.remove(userNo);
+				failRecord.remove(userNo);
+				return false;
+			}
+		}
+		return false;
 	}
-	/**
-	 登录.
-	 
-	 @return 
-	*/
+
+	private void handleLoginFail(String userNo)
+	{
+		// 没有记录则新增
+		if (!failRecord.containsKey(userNo))
+		{
+			int failCount = 1;
+			failRecord.put(userNo, failCount);
+
+		}
+		else
+		{
+			try
+			{
+				int failCount = (Integer)failRecord.get(userNo);
+				failCount++;
+				failRecord.put(userNo, failCount);
+				if (failCount >= 3 && !lockTable.containsKey(userNo))
+				{
+					lockTable.put(userNo, this.getTimeStamp() + Long.parseLong(SystemConfig.getUserLockTimeSeconds()));
+				}
+			}
+			catch (java.lang.Exception e)
+			{
+				failRecord.put(userNo, 1);
+			}
+		}
+	}
+
 	public final String Login_Submit() throws Exception {
 		try
 		{
 			String gotoSystem = this.GetRequestVal("DDL_System");
+			if (DataType.IsNullOrEmpty(gotoSystem) == true)
+			{
+				gotoSystem = "";
+			}
 
+			//@hongyan. 是不是中间件.
 			String val = this.GetRequestVal("IsZZJ");
 			if (DataType.IsNullOrEmpty(val) == true)
+			{
 				val = "0";
+			}
 			if (val.equals("1") == true)
+			{
 				gotoSystem = "CCFlow";
-			if(DataType.IsNullOrEmpty(gotoSystem))
-				gotoSystem ="";
+			}
 
-			String verifyCode = this.GetRequestVal("VerifyCode");
-			Cookie verifyCookie = ContextHolderUtils.getCookie(this.getClass().getName() + "_VerifyCode");
-			String checkVerifyCode = "";
-			if(verifyCookie==null)
-				checkVerifyCode ="";
-			else
-				checkVerifyCode = URLDecoder.decode(verifyCookie.getValue());
-			String strMd5 = DataType.IsNullOrEmpty(verifyCode) ? "" :bp.tools.Rand.GetMd5Str(verifyCode);
+			String userNo = this.GetRequestVal("TB_No");
+			WebUser.setCurrentUser(userNo);
+			if (this.isBeenLock(userNo))
+			{
+				return "err@账号已被锁定";
+			}
+			if (userNo == null)
+			{
+				userNo = this.GetRequestVal("TB_UserNo");
+			}
 
-			String login_Error = ContextHolderUtils.getCookie(this.getClass().getName() + "_Login_Error")==null?"":ContextHolderUtils.getCookie(this.getClass().getName() + "_Login_Error").getValue();
+			userNo = userNo.trim();
 
 
-//			if (DataType.IsNullOrEmpty(login_Error) == true && DataType.IsNullOrEmpty(verifyCode) == false)
-//				return "err@错误的验证状态.";
+				///#region 先校验用户名也密码.
 
-			if (DataType.IsNullOrEmpty(login_Error) == false && checkVerifyCode.equals(strMd5)==false)
-				return "err@验证码错误.";
+			String pass = this.GetRequestVal("TB_PW");
+			if (pass == null)
+			{
+				pass = this.GetRequestVal("TB_Pass");
+			}
 
-			ContextHolderUtils.clearCookie();
-			ContextHolderUtils.addCookie(this.getClass().getName() + "_VerifyCode", "");
-			ContextHolderUtils.addCookie(this.getClass().getName() + "_Login_Error", "");
+			pass = pass.trim();
+			Emp emp = new Emp();
+			emp.setUserID(userNo);
+			//是否存在用户
+			boolean isExist = emp.RetrieveFromDBSources() == 0 ? false : true;
+			if (isExist == false && DBAccess.IsExitsTableCol("Port_Emp", "NikeName") == true)
+			{
+				/*如果包含昵称列,就检查昵称是否存在.*/
+				Paras ps = new Paras();
+				ps.SQL = "SELECT No FROM Port_Emp WHERE NikeName=" + SystemConfig.getAppCenterDBVarStr() + "NikeName";
+				ps.Add("NikeName", userNo, false);
+				String no = DBAccess.RunSQLReturnStringIsNull(ps, null);
+				if (DataType.IsNullOrEmpty(no) == false)
+				{
+					emp.setNo(no);
+					if (emp.RetrieveFromDBSources() != 0)
+					{
+						isExist = true;
+					}
+				}
+			}
+			if (isExist == false && DBAccess.IsExitsTableCol("Port_Emp", "Tel") == true)
+			{
+				/*如果包含Name列,就检查Name是否存在.*/
+				Paras ps = new Paras();
+				ps.SQL = "SELECT No FROM Port_Emp WHERE Tel=" + SystemConfig.getAppCenterDBVarStr() + "Tel";
+				ps.Add("Tel", userNo, false);
+				String no = DBAccess.RunSQLReturnStringIsNull(ps, null);
+				if (DataType.IsNullOrEmpty(no) == false)
+				{
+					emp.setNo(no);
+					if (emp.RetrieveFromDBSources() != 0)
+					{
+						isExist = true;
+					}
+				}
+			}
+			if (isExist == false && DBAccess.IsExitsTableCol("Port_Emp", "Email") == true)
+			{
+				/*如果包含Name列,就检查Name是否存在.*/
+				Paras ps = new Paras();
+				ps.SQL = "SELECT No FROM Port_Emp WHERE Email=" + SystemConfig.getAppCenterDBVarStr() + "Email";
+				ps.Add("Email", userNo, false);
+				String no = DBAccess.RunSQLReturnStringIsNull(ps, null);
+				if (DataType.IsNullOrEmpty(no) == false)
+				{
+					emp.setNo(no);
+					if (emp.RetrieveFromDBSources() != 0)
+					{
+						isExist = true;
+					}
+				}
+			}
+			if (isExist == false)
+			{
+				this.handleLoginFail(userNo);
+				return "err@用户名不存在.";
+			}
 
+
+				///#region 校验验证码.
+			//WFEmp wfEmp = new WFEmp();
+			//wfEmp.setNo(emp.getUserID());
+			//if (wfEmp.RetrieveFromDBSources() == 0)
+			//{
+			//    wfEmp.setName(emp.getName();
+			//    wfEmp.setDeptNo(emp.getDeptNo();
+			//    wfEmp.Insert();
+			//}
+			//String code = wfEmp.GetParaString("VerifyCode");
+
+			//if (DataType.IsNullOrEmpty(code) == false)
+			//{
+			//    String strMd5 = this.GetRequestVal("VerifyCode");
+			//    if (DataType.IsNullOrEmpty(strMd5)==true)
+			//        strMd5 = "";
+			//    else
+			//        strMd5 = Convert.ToBase64String(MD5.Create().ComputeHash(Encoding.UTF8.GetBytes(strMd5))).replace("+", "%2B");
+
+			//    if (code.equals(strMd5) == false)
+			//        return "err@验证码错误.";
+
+			//    //清空验证信息
+			//    wfEmp.SetPara("VerifyCode", "");
+			//    wfEmp.Update();
+
+			//    //var ccsCks = HttpContext.Current.Request.Cookies["CCS");
+			//    //if (ccsCks != null)
+			//    //{
+			//    //    ccsCks.Expires = DateTime.Today.AddDays(-1);
+			//    //    HttpContextHelper.Response.Cookies.Add(ccsCks);
+			//    //    HttpContextHelper.Request.Cookies.Remove("CCS");
+			//    //}
+
+			//}
+
+
+				///#endregion 校验验证码.
+
+			if (emp.CheckPass(pass) == false)
+			{
+				this.handleLoginFail(userNo);
+				return "err@用户名或者密码错误.";
+			}
+
+
+
+				///#endregion 先校验用户名也密码.
+
+			if (DataType.IsNullOrEmpty(userNo) == false && userNo.equals("admin"))
+			{
+				try
+				{
+					// 执行升级
+					Glo.UpdataCCFlowVer();
+				}
+				catch (RuntimeException ex)
+				{
+					Glo.UpdataCCFlowVer();
+					String msg = "err@升级失败(ccbpm有自动修复功能,您可以刷新一下系统会自动创建字段,刷新多次扔解决不了问题,请反馈给我们)";
+					msg += "@系统信息:" + ex.getMessage();
+					return msg;
+				}
+			}
+			String token = "";
+			if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.Single)
+			{
+				Dev2Interface.Port_Login(emp.getUserID());
+				//调用登录方法.
+				if (DBAccess.IsExitsTableCol("Port_Emp", "EmpSta") == true)
+				{
+					String sql = "SELECT EmpSta FROM Port_Emp WHERE No='" + emp.getNo() + "'";
+					if (DBAccess.RunSQLReturnValInt(sql, 0) == 1)
+					{
+						return "err@该用户已经被禁用.";
+					}
+				}
+				token = Dev2Interface.Port_GenerToken("PC");
+				//HttpContextHelper.RedisUtils.SetInHash(SystemConfig.RedisCacheKey("WebUser"), "WebUser_" + token, token);
+
+				if (gotoSystem.equals("CCFlow") == true)
+				{
+					return "url@/WF/AppClassic/Home.htm?Token=" + token + "&UserNo=" + emp.getUserID();
+				}
+				else
+				{
+					return "url@Default.htm?Token=" + token + "&UserNo=" + emp.getUserID();
+				}
+			}
+
+			//设置他的组织，信息.
+			WebUser.setNo(emp.getUserID()); //登录帐号.
+			WebUser.setDeptNo(emp.getDeptNo());
+			WebUser.setDeptName(emp.getDeptText());
+
+			//执行登录.
+			Dev2Interface.Port_Login(emp.getUserID(), emp.getOrgNo());
+			token = Dev2Interface.Port_GenerToken("PC");
+			//HttpContextHelper.RedisUtils.Set("WebUser_" + token, token);
+
+			return "url@Default.htm?Token=" + token + "&UserNo=" + emp.getUserID() + "&OrgNo=" + emp.getOrgNo();
+			//return "url@SelectOneOrg.htm?Token=" + token + "&UserNo=" + emp.getUserID() + "&OrgNo=" + emp.getOrgNo();
+		}
+		catch (RuntimeException ex)
+		{
+			return "err@" + ex.getMessage();
+		}
+	}
+	/** 
+	 登录.
+	 
+	 @return 
+	*/
+	public final String Login_SubmitBak() throws Exception {
+		try
+		{
 			String userNo = this.GetRequestVal("TB_No");
 			if (userNo == null)
 			{
@@ -221,36 +493,45 @@ public class WF_Portal extends WebContralBase
 
 			userNo = userNo.trim();
 
-			String pass = this.GetRequestVal("TB_PW");
-			if (bp.difference.SystemConfig.getIsEnablePasswordEncryption() == true) {
-				pass = Encodes.decodeBase64String(pass);
-			}
+			//if (IsCheckCode == true)
+			//{
+			//    String verifyCode = this.GetRequestVal("VerifyCode");
+			//    String atParaStr = DBAccess.RunSQLReturnString("select AtPara from wf_emp where no='" + userNo + "'");
 
+			//    AtPara atPara = new AtPara(atParaStr);
+
+			//    String checkVerifyCode = atPara.GetValStrByKey(this.ToString() + "_VerifyCode");// HttpUtility.UrlDecode(HttpContextHelper.RequestCookieGet(this.ToString() + "_VerifyCode", "CCS"));
+			//    String strMd5 = string.IsNullOrEmpty(verifyCode) ? "" : Convert.ToBase64String(MD5.Create().ComputeHash(Encoding.UTF8.GetBytes(verifyCode)));
+
+			//    //String login_Error = atPara.GetValStrByKey(this.ToString() + "_Login_Error"); //HttpContextHelper.RequestCookieGet(this.ToString() + "_Login_Error", "CCS");
+
+			//    //if (string.IsNullOrEmpty(login_Error) == true && string.IsNullOrEmpty(verifyCode) == false)
+			//    //    return "err@错误的验证状态.";
+
+			//    if (string.IsNullOrEmpty(checkVerifyCode) == false && checkVerifyCode != strMd5)
+			//        return "err@验证码错误.";
+
+			//    var ccsCks = HttpContext.Current.Request.Cookies["CCS");
+			//    if (ccsCks != null)
+			//    {
+			//        ccsCks.Expires = DateTime.Today.AddDays(-1);
+			//        HttpContextHelper.Response.Cookies.Add(ccsCks);
+			//        HttpContextHelper.Request.Cookies.Remove("CCS");
+			//    }
+			//}
+
+
+
+			String pass = this.GetRequestVal("TB_PW");
 			if (pass == null)
 			{
 				pass = this.GetRequestVal("TB_Pass");
 			}
 
-			//pass = AesEncryptUtil.desEncrypt(pass).trim();
 			pass = pass.trim();
-//			if (DataType.IsNullOrEmpty(userNo) == false && userNo.equals("admin"))
-//			{
-//
-//				try
-//				{
-//					// 执行升级
-//					bp.wf.Glo.UpdataCCFlowVer();
-//				}
-//				catch (RuntimeException ex)
-//				{
-//					bp.wf.Glo.UpdataCCFlowVer();
-//					String msg = "err@升级失败(ccbpm有自动修复功能,您可以刷新一下系统会自动创建字段,刷新多次扔解决不了问题,请反馈给我们)";
-//					msg += "@系统信息:" + ex.getMessage();
-//					return msg;
-//				}
-//			}
+			//pass = HttpUtility.UrlDecode(pass,Encoding.UTF8);
 
-			bp.port.Emp emp = new bp.port.Emp();
+			Emp emp = new Emp();
 			emp.setUserID(userNo);
 			if (emp.RetrieveFromDBSources() == 0)
 			{
@@ -310,55 +591,93 @@ public class WF_Portal extends WebContralBase
 				return "err@用户名或者密码错误.";
 			}
 
+			//清空登录错误的信息
+			String str = DBAccess.RunSQLReturnString("select AtPara from wf_emp where no='" + userNo + "'");
+
+			AtPara ap = new AtPara(str);
+			ap.SetVal(this.toString() + "_VerifyCode", "");
+			//ap.SetVal(this.ToString() + "_Login_Error", "");
+			DBAccess.RunSQL("update wf_emp set atPara='" + ap.GenerAtParaStrs() + "' where no='" + userNo + "'");
+
+
+
+			if (DataType.IsNullOrEmpty(userNo) == false && userNo.equals("admin"))
+			{
+				try
+				{
+					// 执行升级
+					Glo.UpdataCCFlowVer();
+				}
+				catch (RuntimeException ex)
+				{
+					Glo.UpdataCCFlowVer();
+					String msg = "err@升级失败(ccbpm有自动修复功能,您可以刷新一下系统会自动创建字段,刷新多次扔解决不了问题,请反馈给我们)";
+					msg += "@系统信息:" + ex.getMessage();
+					return msg;
+				}
+			}
+
 			if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.Single)
 			{
-				//调用登录方法.
-				String token = Dev2Interface.Port_GenerToken(emp.getNo(),"PC");
 				Dev2Interface.Port_Login(emp.getUserID());
+				//调用登录方法.
 				if (DBAccess.IsExitsTableCol("Port_Emp", "EmpSta") == true)
 				{
 					String sql = "SELECT EmpSta FROM Port_Emp WHERE No='" + emp.getNo() + "'";
-					if (DBAccess.RunSQLReturnValInt(sql, 0) == 1)
+					if (DBAccess.RunSQLReturnValInt(sql, 1) == 1)
 					{
 						return "err@该用户已经被禁用.";
 					}
 				}
-				if (gotoSystem.equals("CCFlow") == true)
-					return "url@/WF/AppClassic/Home.htm?Token=" +token+ "&UserNo=" + emp.getUserID();
-				return "url@Default.htm?Token=" + token + "&UserNo=" + emp.getUserID();
+				return "url@Default.htm?Token=" + Dev2Interface.Port_GenerToken("PC") + "&UserNo=" + emp.getUserID();
 			}
 
 			//获得当前管理员管理的组织数量.
+			OrgAdminers adminers = null;
 
 			//查询他管理多少组织.
-			OrgAdminers adminers = new OrgAdminers();
+			adminers = new OrgAdminers();
 			adminers.Retrieve(OrgAdminerAttr.FK_Emp, emp.getUserID(), null);
 			if (adminers.size() == 0)
 			{
-				//调用登录方法， 普通用户了.
-				String token = Dev2Interface.Port_GenerToken(emp.getNo(),"PC");
-				Dev2Interface.Port_Login(emp.getUserID(), emp.getOrgNo());
-				return "url@Default.htm?Token=" + token+ "&UserNo=" + emp.getUserID() + "&OrgNo=" + emp.getOrgNo();
+				Orgs orgs = new Orgs();
+				int i = orgs.Retrieve("Adminer", this.GetRequestVal("TB_No"), null);
+				if (i == 0)
+				{
+					//调用登录方法.
+					Dev2Interface.Port_Login(emp.getUserID(), emp.getOrgNo());
+					return "url@Default.htm?Token=" + Dev2Interface.Port_GenerToken("PC") + "&UserNo=" + emp.getUserID() + "&OrgNo=" + emp.getOrgNo();
+				}
+
+				for (Org org : orgs.ToJavaList())
+				{
+					OrgAdminer oa = new OrgAdminer();
+					oa.setEmpNo(WebUser.getNo());
+					oa.setOrgNo(org.getNo());
+					oa.Save();
+				}
+				adminers.Retrieve(OrgAdminerAttr.FK_Emp, emp.getUserID(), null);
 			}
-
-
-
-			ClearOldSession();
-			//设置SID.
-			String token = bp.wf.Dev2Interface.Port_GenerToken(emp.getNo(),"PC");
 
 			//设置他的组织，信息.
 			WebUser.setNo(emp.getUserID()); //登录帐号.
-			WebUser.setFK_Dept(emp.getFK_Dept());
-			WebUser.setFK_DeptName(emp.getFK_DeptText());
+			WebUser.setDeptNo(emp.getDeptNo());
+			WebUser.setDeptName(emp.getDeptText());
 
 			//执行登录.
-			bp.wf.Dev2Interface.Port_Login(emp.getUserID(), null, emp.getOrgNo());
+			Dev2Interface.Port_Login(emp.getUserID(), emp.getOrgNo());
 
+			String token = Dev2Interface.Port_GenerToken("PC");
 
 			//判断是否是多个组织的情况.
 			if (adminers.size() == 1)
+			{
 				return "url@Default.htm?Token=" + token + "&UserNo=" + emp.getUserID() + "&OrgNo=" + emp.getOrgNo();
+			}
+
+			//return "url@Default.htm?Token=" + token + "&UserNo=" + emp.getUserID() + "&OrgNo=" + emp.getOrgNo();
+
+
 			return "url@SelectOneOrg.htm?Token=" + token + "&UserNo=" + emp.getUserID() + "&OrgNo=" + emp.getOrgNo();
 		}
 		catch (RuntimeException ex)
@@ -366,24 +685,33 @@ public class WF_Portal extends WebContralBase
 			return "err@" + ex.getMessage();
 		}
 	}
-	private boolean CheckIsDBInstall() throws Exception {
+	public final String Login_SubmitVue3() throws Exception {
+		this.IsCheckCode = false;
+		return Login_Submit();
+	}
+	private boolean CheckIsDBInstall()
+	{
 		//检查数据库连接.
 		try
 		{
 			DBAccess.TestIsConnection();
 		}
-		catch (Exception ex)
+		catch (RuntimeException ex)
 		{
-			throw new Exception("err@异常信息:" + ex.getMessage());
+			throw new RuntimeException("err@异常信息:" + ex.getMessage());
 		}
 
 		//检查是否缺少Port_Emp 表，如果没有就是没有安装.
 		if (DBAccess.IsExitsObject("Port_Emp") == false && DBAccess.IsExitsObject("WF_Flow") == false)
+		{
 			return true;
+		}
 
 		//如果没有流程表，就执行安装.
 		if (DBAccess.IsExitsObject("WF_Flow") == false)
+		{
 			return true;
+		}
 		return false;
 	}
 
@@ -395,12 +723,50 @@ public class WF_Portal extends WebContralBase
 	 @return 
 	*/
 	public final String Frms_InitSort() throws Exception {
+
 		//获得数量.
 		String sqlWhere = "";
 		String sql = "";
+		//集团模式且一个部门下维护一套角色体系
+		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
+		{
+			//如果当前管理员登录的部门是主部门
+			Paras ps = new Paras();
+			Emp emp = new Emp(WebUser.getNo());
+			DataTable dt = null;
+			if (!emp.getDeptNo().equals(WebUser.getDeptNo()))
+			{
+				sql = "SELECT No,Name,ParentNo From Sys_FormTree WHERE No='" + WebUser.getDeptNo() + "' Order By Idx";
+				dt = DBAccess.RunSQLReturnTable(sql);
+				if (dt.Rows.size() == 0)
+				{
+					//根据这个部门编号生成一个流程类别
+					SysFormTree formTree = new SysFormTree();
+					formTree.setNo(WebUser.getDeptNo());
+					formTree.setParentNo(WebUser.getOrgNo());
+					formTree.setName(WebUser.getDeptName());
+					formTree.setOrgNo(WebUser.getOrgNo());
+					formTree.DirectInsert();
+				}
+			}
+			sql = "SELECT No,Name,ParentNo From Sys_FormTree WHERE OrgNo='" + WebUser.getOrgNo() + "'  Order By Idx ";
+			//if (WebUser.getNo().equals("admin") == true)
+			//   sql = "SELECT No,Name,ParentNo From Sys_FormTree Order By Idx";
+			ps.SQL = sql;
+			dt = DBAccess.RunSQLReturnTable(ps);
+			return Json.ToJson(dt);
+		}
 		if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
 		{
 			sqlWhere = "   OrgNo='" + WebUser.getOrgNo() + "' AND No!='" + WebUser.getOrgNo() + "'";
+			if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc && SystemConfig.getGroupStationModel() == 2)
+			{
+				bp.wf.port.admingroup.Org org = new bp.wf.port.admingroup.Org(WebUser.getOrgNo());
+				if (!WebUser.getNo().equals(org.getAdminer()))
+				{
+					sqlWhere += " AND No IN(SELECT FrmTreeNo From Port_OrgAdminerFrmTree Where OrgNo='" + WebUser.getOrgNo() + "' AND FK_Emp='" + WebUser.getNo() + "')";
+				}
+			}
 		}
 		else
 		{
@@ -410,14 +776,24 @@ public class WF_Portal extends WebContralBase
 
 		//求内容.
 		sql = "SELECT No as \"No\",Name as \"Name\" FROM Sys_FormTree WHERE  " + sqlWhere + " ORDER BY Idx ";
-		DataTable dtSort = DBAccess.RunSQLReturnTable(sql);
-		if (SystemConfig.AppCenterDBFieldCaseModel() != FieldCaseModel.None)
+		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
 		{
-			dtSort.Columns.get(0).setColumnName("No");
-			dtSort.Columns.get(1).setColumnName("Name");
-			//dtSort.Columns.get(2).setColumnName("WFSta2";
-			//dtSort.Columns.get(3).setColumnName("WFSta3";
-			//dtSort.Columns.get(4).setColumnName("WFSta5";
+			GloVar gloVar = new GloVar();
+			gloVar.setNo(WebUser.getDeptNo() + "_" + WebUser.getNo() + "_Adminer");
+			if (gloVar.RetrieveFromDBSources() != 0)
+			{
+				sql = "SELECT No as \"No\",Name as \"Name\" FROM Sys_FormTree WHERE  No='" + WebUser.getDeptNo() + "' OR ParentNo='" + WebUser.getDeptNo() + "' ORDER BY Idx ";
+
+			}
+		}
+		DataTable dtSort = DBAccess.RunSQLReturnTable(sql);
+		if (SystemConfig.getAppCenterDBFieldCaseModel() != FieldCaseModel.None)
+		{
+			dtSort.Columns.get(0).ColumnName = "No";
+			dtSort.Columns.get(1).ColumnName = "Name";
+			//dtSort.Columns.get(2).ColumnName = "WFSta2";
+			//dtSort.Columns.get(3).ColumnName = "WFSta3";
+			//dtSort.Columns.get(4).ColumnName = "WFSta5";
 		}
 		return Json.ToJson(dtSort);
 	}
@@ -450,23 +826,23 @@ public class WF_Portal extends WebContralBase
 			dtFlow = DBAccess.RunSQLReturnTable(sql);
 		}
 
-		if (SystemConfig.AppCenterDBFieldCaseModel() != FieldCaseModel.None)
+		if (SystemConfig.getAppCenterDBFieldCaseModel() != FieldCaseModel.None)
 		{
-			dtFlow.Columns.get(0).setColumnName("No");
-			dtFlow.Columns.get(1).setColumnName("Name");
-			dtFlow.Columns.get(2).setColumnName("FrmType");
-			dtFlow.Columns.get(3).setColumnName("FK_FormTree");
-			dtFlow.Columns.get(4).setColumnName("PTable");
-			dtFlow.Columns.get(5).setColumnName("DBSrc");
-			dtFlow.Columns.get(6).setColumnName("Icon");
-			dtFlow.Columns.get(7).setColumnName("EntityType");
-			dtFlow.Columns.get(8).setColumnName("Ver");
-			//dtFlow.Columns.get(2).setColumnName("WorkModel";
-			//dtFlow.Columns.get(3).setColumnName("AtPara";
-			//dtFlow.Columns.get(4).setColumnName("FK_FlowSort";
-			//dtFlow.Columns.get(5).setColumnName("WFSta2";
-			//dtFlow.Columns.get(6).setColumnName("WFSta3";
-			//dtFlow.Columns.get(7).setColumnName("WFSta5";
+			dtFlow.Columns.get(0).ColumnName = "No";
+			dtFlow.Columns.get(1).ColumnName = "Name";
+			dtFlow.Columns.get(2).ColumnName = "FrmType";
+			dtFlow.Columns.get(3).ColumnName = "FK_FormTree";
+			dtFlow.Columns.get(4).ColumnName = "PTable";
+			dtFlow.Columns.get(5).ColumnName = "DBSrc";
+			dtFlow.Columns.get(6).ColumnName = "Icon";
+			dtFlow.Columns.get(7).ColumnName = "EntityType";
+			dtFlow.Columns.get(8).ColumnName = "Ver";
+			//dtFlow.Columns.get(2).ColumnName = "WorkModel";
+			//dtFlow.Columns.get(3).ColumnName = "AtPara";
+			//dtFlow.Columns.get(4).ColumnName = "FK_FlowSort";
+			//dtFlow.Columns.get(5).ColumnName = "WFSta2";
+			//dtFlow.Columns.get(6).ColumnName = "WFSta3";
+			//dtFlow.Columns.get(7).ColumnName = "WFSta5";
 		}
 		return Json.ToJson(dtFlow);
 	}
@@ -475,7 +851,8 @@ public class WF_Portal extends WebContralBase
 	 
 	 @return 
 	*/
-	public final String Frms_Move() throws Exception {
+	public final String Frms_Move()
+	{
 		String sortNo = this.GetRequestVal("SortNo");
 		String[] flowNos = this.GetRequestVal("EnNos").split("[,]", -1);
 		for (int i = 0; i < flowNos.length; i++)
@@ -506,149 +883,27 @@ public class WF_Portal extends WebContralBase
 
 
 		///#endregion Frm.htm 表单.
-		private void ClearOldSession(){
-			HttpSession session = ContextHolderUtils.getSession();
 
-			// 用来存储原sessionde的值
-			ConcurrentHashMap concurrentHashMap = new ConcurrentHashMap();
 
-			Enumeration enumeration = session.getAttributeNames();
-			// 遍历enumeration
-			while (enumeration.hasMoreElements()) {
-				// 获取session的属性名称
-				String name = enumeration.nextElement().toString();
-				// 根据键值取session中的值
-				concurrentHashMap.put(name,session.getAttribute(name));
-			}
-
-			// 获取之前旧的session
-			HttpSession oldSession = ContextHolderUtils.getRequest().getSession(false);
-			if (oldSession != null) {
-				//废除掉登陆前的session
-				oldSession.invalidate();
-			}
-			ContextHolderUtils.getRequest().getSession(true);
-			// 获取新session
-			session =  ContextHolderUtils.getRequest().getSession();
-			// 将原先老session的值存入
-			java.util.Iterator<java.util.Map.Entry<String, String>> it = concurrentHashMap.entrySet().iterator();
-			while (it.hasNext()) {
-				java.util.Map.Entry<String, String> entry = it.next();
-				session.setAttribute(entry.getKey(), entry.getValue());
-			}
-		}
-
-		///#region Flows.htm 流程.
+		///#region 流程树.
 	/** 
-	 初始化类别.
+	 初始化
 	 
 	 @return 
 	*/
-	public final String Flows_InitSort() throws Exception {
-		String sql = "";
-		String dbStr = SystemConfig.getAppCenterDBVarStr();
-		DataTable dt = null;
-		//集团模式且一个部门下维护一套岗位体系
-		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
-		{
-			//如果当前管理员登录的部门是主部门
-			Paras ps = new Paras();
-
-			sql = "SELECT No,Name,ParentNo From WF_FlowSort WHERE No='" + WebUser.getFK_Dept() + "' or parentNo='" + WebUser.getFK_Dept()+"'" ;
-			dt = DBAccess.RunSQLReturnTable(sql);
-			if (dt.Rows.size() == 1)
-			{
-				//根据这个部门编号生成一个流程类别
-				bp.wf.template.FlowSort fs = new bp.wf.template.FlowSort();
-				fs.setNo(WebUser.getOrgNo());
-
-				if(fs.RetrieveFromDBSources()==0) {
-					bp.port.Dept dept = new bp.port.Dept(WebUser.getOrgNo());
-					fs.setParentNo(dept.getParentNo());
-
-					bp.wf.port.admingroup.Org org = new bp.wf.port.admingroup.Org(WebUser.getOrgNo());
-					fs.setName(org.getName()); // WebUser.FK_DeptName;
-					fs.setOrgNo(WebUser.getOrgNo());
-					fs.DirectInsert();
-				}
-				EntityTree subFS1 = fs.DoCreateSubNode("办公类");
-				subFS1.SetValByKey("OrgNo", fs.getNo());
-				subFS1.Update();
-
-				EntityTree subFS2 = fs.DoCreateSubNode("财务类");
-				subFS2.SetValByKey("OrgNo", fs.getNo());
-				subFS2.Update();
-
-			}
-
-		}
-
-		//求数量.
-		String sqlWhere = "";
-		if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
-		{
-			sqlWhere = "   OrgNo='" + WebUser.getOrgNo() + "' AND WFState>0 ";
-		}
-		else
-		{
-			sqlWhere = " WFState>0 ";
-		}
-
-
-		sql = "SELECT  FK_FlowSort, WFState, COUNT(*) AS Num FROM WF_GenerWorkFlow WHERE " + sqlWhere + " GROUP BY FK_FlowSort, WFState ";
-		dt = DBAccess.RunSQLReturnTable(sql);
-		//求内容. 
-		if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
-		{
-			sqlWhere = "   OrgNo='" + WebUser.getOrgNo() + "' AND No!='" + WebUser.getOrgNo() + "'";
-		}
-		else
-		{
-			sqlWhere = "   ParentNo!='0' ";
-		}
-		sql = "SELECT No as \"No\",Name as \"Name\", 0 as WFSta2, 0 as WFSta3, 0 as WFSta5 FROM WF_FlowSort WHERE  " + sqlWhere + " ORDER BY Idx ";
-		DataTable dtSort = DBAccess.RunSQLReturnTable(sql);
-		if (SystemConfig.AppCenterDBFieldCaseModel() != FieldCaseModel.None)
-		{
-			dtSort.Columns.get(0).setColumnName("No");
-			dtSort.Columns.get(1).setColumnName("Name");
-			dtSort.Columns.get(2).setColumnName("WFSta2");
-			dtSort.Columns.get(3).setColumnName("WFSta3");
-			dtSort.Columns.get(4).setColumnName("WFSta5");
-		}
-
-		// 给状态赋值.
-		for (DataRow dr : dtSort.Rows)
-		{
-			String flowNo = dr.getValue(0) instanceof String ? (String)dr.getValue(0) : null;
-			for (DataRow mydr : dt.Rows)
-			{
-				String fk_flow = mydr.getValue(0).toString();
-				if (fk_flow.equals(flowNo) == false)
-				{
-					continue;
-				}
-
-				int wfstate = Integer.parseInt(mydr.getValue(1).toString());
-				int Num = Integer.parseInt(mydr.getValue(2).toString());
-				if (wfstate == 2)
-				{
-					dr.setValue("WFSta2", Num);
-				}
-				if (wfstate == 3)
-				{
-					dr.setValue("WFSta3", Num);
-				}
-				if (wfstate == 5)
-				{
-					dr.setValue("WFSta5", Num);
-				}
-				break;
-			}
-		}
-		return Json.ToJson(dtSort);
+	public final String FlowTree_InitSort()
+	{
+		//   if (SystemConfig.getCCBPMRunModel()==)
+		return "";
 	}
-	public final String Flows_Init() throws Exception {
+
+		///#endregion 流程树.
+
+
+
+		///#region Flows.htm 流程.
+	public final String Flows_Init()
+	{
 		//获得流程实例的数量.
 		String sqlWhere = "";
 		String sql = "";
@@ -664,17 +919,17 @@ public class WF_Portal extends WebContralBase
 		//求流程内容.
 		sql = "SELECT No as \"No\",Name as \"Name\",WorkModel, FK_FlowSort, 0 as WFSta2, 0 as WFSta3, 0 as WFSta5, Ver FROM WF_Flow WHERE 1=1 " + sqlWhere + " ORDER BY Idx ";
 		DataTable dtFlow = DBAccess.RunSQLReturnTable(sql);
-		if (SystemConfig.AppCenterDBFieldCaseModel() != FieldCaseModel.None)
+		if (SystemConfig.getAppCenterDBFieldCaseModel() != FieldCaseModel.None)
 		{
-			dtFlow.Columns.get(0).setColumnName("No");
-			dtFlow.Columns.get(1).setColumnName("Name");
-			dtFlow.Columns.get(2).setColumnName("WorkModel");
-			//dtFlow.Columns.get(3).setColumnName("AtPara";
-			dtFlow.Columns.get(3).setColumnName("FK_FlowSort");
-			dtFlow.Columns.get(4).setColumnName("WFSta2");
-			dtFlow.Columns.get(5).setColumnName("WFSta3");
-			dtFlow.Columns.get(6).setColumnName("WFSta5");
-			dtFlow.Columns.get(7).setColumnName("Ver");
+			dtFlow.Columns.get(0).ColumnName = "No";
+			dtFlow.Columns.get(1).ColumnName = "Name";
+			dtFlow.Columns.get(2).ColumnName = "WorkModel";
+			//dtFlow.Columns.get(3).ColumnName = "AtPara";
+			dtFlow.Columns.get(3).ColumnName = "FK_FlowSort";
+			dtFlow.Columns.get(4).ColumnName = "WFSta2";
+			dtFlow.Columns.get(5).ColumnName = "WFSta3";
+			dtFlow.Columns.get(6).ColumnName = "WFSta5";
+			dtFlow.Columns.get(7).ColumnName = "Ver";
 		}
 
 		// 给状态赋值.
@@ -713,12 +968,13 @@ public class WF_Portal extends WebContralBase
 	 
 	 @return 
 	*/
-	public final String Flows_Move() throws Exception {
+	public final String Flows_Move()
+	{
 		String sourceSortNo = this.GetRequestVal("SourceSortNo");
-		String sourceFlowNos[] = this.GetRequestVal("SourceFlowNos").split("[,]", -1);
+		String sourceFlowNos = this.GetRequestVal("SourceFlowNos");
 		String toSortNo = this.GetRequestVal("ToSortNo");
-		String toFlowNos[] = this.GetRequestVal("ToFlowNos").split("[,]", -1);
-		String flowNos[] = sourceFlowNos;
+		String toFlowNos = this.GetRequestVal("ToFlowNos");
+		String[] flowNos = sourceFlowNos.split("[,]", -1);
 		for (int i = 0; i < flowNos.length; i++)
 		{
 			String flowNo = flowNos[i];
@@ -728,8 +984,10 @@ public class WF_Portal extends WebContralBase
 		}
 		//如果是在同一个流程类别中拖动流程顺序
 		if (sourceSortNo.equals(toSortNo) == true)
+		{
 			return "流程顺序移动成功..";
-		flowNos = toFlowNos;
+		}
+		flowNos = toFlowNos.split("[,]", -1);
 		for (int i = 0; i < flowNos.length; i++)
 		{
 			String flowNo = flowNos[i];
@@ -739,7 +997,8 @@ public class WF_Portal extends WebContralBase
 		}
 		return "流程顺序移动成功..";
 	}
-	public final String Flows_MoveSort() throws Exception {
+	public final String Flows_MoveSort()
+	{
 		String[] ens = this.GetRequestVal("SortNos").split("[,]", -1);
 		for (int i = 0; i < ens.length; i++)
 		{
@@ -769,7 +1028,7 @@ public class WF_Portal extends WebContralBase
 		groups.Columns.Add("TypeName");
 		//foreach (DataRow dr in groups.Rows)
 		//{
-		//    dr["TypeName"] = dr["MsgType"];
+		//    dr["TypeName"] = dr["MsgType");
 		//}
 
 		//获得消息.
@@ -827,7 +1086,7 @@ public class WF_Portal extends WebContralBase
 			pkval += "_" + WebUser.getOrgNo();
 		}
 
-		//string docs = DBAccess.GetBigTextFromDB("Sys_UserRegedit", "MyPK", pkval, "BigDocs");
+		//String docs = DBAccess.GetBigTextFromDB("Sys_UserRegedit", "MyPK", pkval, "BigDocs");
 		//if (DataType.IsNullOrEmpty(docs) == false)
 		//    return docs;
 
@@ -850,10 +1109,10 @@ public class WF_Portal extends WebContralBase
 		PowerCenters pcs = new PowerCenters();
 		pcs.RetrieveAll();
 
-		String mydepts = "" + WebUser.getFK_Dept()+ ","; //我的部门.
-		String mystas = ""; //我的岗位.
+		String mydepts = "" + WebUser.getDeptNo() + ","; //我的部门.
+		String mystas = ""; //我的角色.
 
-		DataTable mydeptsDT = DBAccess.RunSQLReturnTable("SELECT FK_Dept,FK_Station FROM Port_DeptEmpStation WHERE FK_Emp='" + WebUser.getNo() + "'");
+		DataTable mydeptsDT = DBAccess.RunSQLReturnTable("SELECT FK_Dept,FK_Station FROM Port_DeptEmpStation WHERE FK_Emp='" + WebUser.getUserID() + "'");
 		for (DataRow dr : mydeptsDT.Rows)
 		{
 			mydepts += dr.getValue(0).toString() + ",";
@@ -867,7 +1126,7 @@ public class WF_Portal extends WebContralBase
 		for (MySystem item : systems.ToJavaList())
 		{
 			//如果被禁用了.
-			if (item.isEnable() == false)
+			if (item.getItIsEnable() == false)
 			{
 				continue;
 			}
@@ -915,7 +1174,7 @@ public class WF_Portal extends WebContralBase
 					break;
 				}
 
-				//是否包含岗位？
+				//是否包含角色？
 				if (pc.getCtrlModel().equals("Stations") == true && DataType.IsHaveIt(pc.getIDs(), mystas) == true)
 				{
 					systemsCopy.AddEntity(item);
@@ -925,18 +1184,11 @@ public class WF_Portal extends WebContralBase
 				//SQL？
 				if (pc.getCtrlModel().equals("SQL") == true)
 				{
-					String sql = Glo.DealExp(pc.getIDs(), null, "");
+					String sql = bp.wf.Glo.DealExp(pc.getIDs(), null, "");
 					if (DBAccess.RunSQLReturnValFloat(sql) > 0)
 					{
 						systemsCopy.AddEntity(item);
 					}
-					break;
-				}
-				//用户组？
-				String myteams = DBAccess.RunSQLReturnString("select FK_Team from Port_TeamEmp where FK_Emp='"+WebUser.getNo()+"'");
-				if (pc.getCtrlModel().equals("Teams") == true&& DataType.IsHaveIt(pc.getIDs(), myteams) == true)
-				{
-					systemsCopy.AddEntity(item);
 					break;
 				}
 			}
@@ -948,27 +1200,27 @@ public class WF_Portal extends WebContralBase
 			///#region 2.0 根据求出的系统集合处理权限， 求出模块权限..
 		for (MySystem item : systemsCopy.ToJavaList())
 		{
-			for (Module module : modules.ToJavaList())
+			for (Module module_Keyword : modules.ToJavaList())
 			{
 				//如果被禁用了.
-				if (module.isEnable() == false)
+				if (module_Keyword.getItIsEnable() == false)
 				{
 					continue;
 				}
 
 
-				if (module.getSystemNo().equals(item.getNo()) == false)
+				if (module_Keyword.getSystemNo().equals(item.getNo()) == false)
 				{
 					continue;
 				}
 
 				//找到关于系统的控制权限集合.
-				bp.en.Entities tempVar2 = pcs.GetEntitiesByKey(PowerCenterAttr.CtrlPKVal, module.getNo());
+				bp.en.Entities tempVar2 = pcs.GetEntitiesByKey(PowerCenterAttr.CtrlPKVal, module_Keyword.getNo());
 				PowerCenters mypcs = tempVar2 instanceof PowerCenters ? (PowerCenters)tempVar2 : null;
 				//如果没有权限控制的描述，就默认有权限.
 				if (mypcs == null)
 				{
-					modulesCopy.AddEntity(module);
+					modulesCopy.AddEntity(module_Keyword);
 					continue;
 				}
 
@@ -977,39 +1229,39 @@ public class WF_Portal extends WebContralBase
 				{
 					if (pc.getCtrlModel().equals("Anyone") == true)
 					{
-						modulesCopy.AddEntity(module);
+						modulesCopy.AddEntity(module_Keyword);
 						break;
 					}
 					if (pc.getCtrlModel().equals("Adminer") == true && WebUser.getNo().equals("admin") == true)
 					{
-						modulesCopy.AddEntity(module);
+						modulesCopy.AddEntity(module_Keyword);
 						break;
 					}
 
 					if (pc.getCtrlModel().equals("AdminerAndAdmin2") == true && WebUser.getIsAdmin() == true)
 					{
-						modulesCopy.AddEntity(module);
+						modulesCopy.AddEntity(module_Keyword);
 						break;
 					}
 
 					ids = "," + pc.getIDs() + ",";
 					if (pc.getCtrlModel().equals("Emps") == true && ids.contains("," + WebUser.getNo() + ",") == true)
 					{
-						modulesCopy.AddEntity(module);
+						modulesCopy.AddEntity(module_Keyword);
 						break;
 					}
 
 					//是否包含部门？
 					if (pc.getCtrlModel().equals("Depts") == true && this.IsHaveIt(pc.getIDs(), mydepts) == true)
 					{
-						modulesCopy.AddEntity(module);
+						modulesCopy.AddEntity(module_Keyword);
 						break;
 					}
 
-					//是否包含岗位？
+					//是否包含角色？
 					if (pc.getCtrlModel().equals("Stations") == true && this.IsHaveIt(pc.getIDs(), mystas) == true)
 					{
-						modulesCopy.AddEntity(module);
+						modulesCopy.AddEntity(module_Keyword);
 						break;
 					}
 					if (pc.getCtrlModel().equals("SQL") == true)
@@ -1017,15 +1269,8 @@ public class WF_Portal extends WebContralBase
 						String sql = bp.wf.Glo.DealExp(pc.getIDs(), null, "");
 						if (DBAccess.RunSQLReturnValFloat(sql) > 0)
 						{
-							modulesCopy.AddEntity(module);
+							modulesCopy.AddEntity(module_Keyword);
 						}
-						break;
-					}
-					//用户组？
-					String myteams = DBAccess.RunSQLReturnString("select FK_Team from Port_TeamEmp where FK_Emp='"+WebUser.getNo()+"'");
-					if (pc.getCtrlModel().equals("Teams") == true&& DataType.IsHaveIt(pc.getIDs(), myteams) == true)
-					{
-						modulesCopy.AddEntity(module);
 						break;
 					}
 				}
@@ -1042,7 +1287,7 @@ public class WF_Portal extends WebContralBase
 			{
 
 				//如果被禁用了.
-				if (menu.isEnable() == false)
+				if (menu.getItIsEnable() == false)
 				{
 					continue;
 				}
@@ -1096,12 +1341,13 @@ public class WF_Portal extends WebContralBase
 						break;
 					}
 
-					//是否包含岗位？
+					//是否包含角色？
 					if (pc.getCtrlModel().equals("Stations") == true && this.IsHaveIt(pc.getIDs(), mystas) == true)
 					{
 						menusCopy.AddEntity(menu);
 						break;
 					}
+
 					//按照SQL语句
 					if (pc.getCtrlModel().equals("SQL") == true)
 					{
@@ -1117,14 +1363,6 @@ public class WF_Portal extends WebContralBase
 							menusCopy.AddEntity(menu);
 							break;
 						}
-
-					}
-					//用户组？
-					String myteams = DBAccess.RunSQLReturnString("select FK_Team from Port_TeamEmp where FK_Emp='"+WebUser.getNo()+"'");
-					if (pc.getCtrlModel().equals("Teams") == true&& DataType.IsHaveIt(pc.getIDs(), myteams) == true)
-					{
-						menusCopy.AddEntity(menu);
-						break;
 					}
 				}
 			}
@@ -1186,8 +1424,8 @@ public class WF_Portal extends WebContralBase
 	/** 
 	 比较两个字符串是否有交集
 	 
-	 param ids1
-	 param ids2
+	 @param ids1
+	 @param ids2
 	 @return 
 	*/
 	public final boolean IsHaveIt(String ids1, String ids2)
@@ -1206,14 +1444,14 @@ public class WF_Portal extends WebContralBase
 
 		for (String str1 : str1s)
 		{
-			if (str1.equals("") || str1 == null)
+			if (Objects.equals(str1, "") || str1 == null)
 			{
 				continue;
 			}
 
 			for (String str2 : str2s)
 			{
-				if (str2.equals("") || str2 == null)
+				if (Objects.equals(str2, "") || str2 == null)
 				{
 					continue;
 				}
@@ -1227,14 +1465,16 @@ public class WF_Portal extends WebContralBase
 		return false;
 	}
 	public final String Default_LogOut() throws Exception {
+
+		String orgNo = WebUser.getOrgNo();
 		WebUser.Exit();
 
 		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 		{
-			return "http://passport.ccbpm.cn/";
+			return "/Portal/SaaS/Login.htm?OrgNo=" + orgNo;
 		}
 
-		return "Login.htm?DoType=Logout";
+		return "./Login.htm?DoType=Logout&SystemNo=CCFast";
 	}
 	/** 
 	 返回构造的JSON.
@@ -1242,8 +1482,8 @@ public class WF_Portal extends WebContralBase
 	 @return 
 	*/
 	public final String Default_Init() throws Exception {
-		//如果是admin.
-		if (WebUser.getIsAdmin() == true && this.getIsMobile() == false)
+		//如果是admin. 
+		if (WebUser.getIsAdmin() == true && this.getItIsMobile() == false)
 		{
 		}
 		else
@@ -1286,7 +1526,7 @@ public class WF_Portal extends WebContralBase
 
 
 			///#region 如果是admin.
-		if (WebUser.getIsAdmin() == true && this.getIsMobile() == false)
+		if (WebUser.getIsAdmin() == true && this.getItIsMobile() == false && SystemConfig.getCCBPMRunModel() != CCBPMRunModel.SAAS)
 		{
 
 				///#region 增加默认的系统.
@@ -1326,10 +1566,10 @@ public class WF_Portal extends WebContralBase
 			for (DataRow dtRow : dtGroup.Rows)
 			{
 				DataRow drModel = dtModule.NewRow();
-				drModel.setValue("No", dtRow.getValue("No"));
-				drModel.setValue("Name", dtRow.getValue("Name"));
+				drModel.setValue("No", dtRow.get("No"));
+				drModel.setValue("Name", dtRow.get("Name"));
 				drModel.setValue("SystemNo", "System");
-				drModel.setValue("Icon", dtRow.getValue("Icon"));
+				drModel.setValue("Icon", dtRow.get("Icon"));
 				dtModule.Rows.add(drModel);
 			}
 
@@ -1338,11 +1578,11 @@ public class WF_Portal extends WebContralBase
 			for (DataRow dtRow : dtItem.Rows)
 			{
 				DataRow drMenu = dtMenu.NewRow();
-				drMenu.setValue("No", dtRow.getValue("No"));
-				drMenu.setValue("Name", dtRow.getValue("Name"));
-				drMenu.setValue("ModuleNo", dtRow.getValue("GroupNo"));
-				drMenu.setValue("Url", dtRow.getValue("Url"));
-				drMenu.setValue("Icon", dtRow.getValue("Icon"));
+				drMenu.setValue("No", dtRow.get("No"));
+				drMenu.setValue("Name", dtRow.get("Name"));
+				drMenu.setValue("ModuleNo", dtRow.get("GroupNo"));
+				drMenu.setValue("Url", dtRow.get("Url"));
+				drMenu.setValue("Icon", dtRow.get("Icon"));
 				drMenu.setValue("SystemNo", "System");
 				dtMenu.Rows.add(drMenu);
 			}
@@ -1353,19 +1593,25 @@ public class WF_Portal extends WebContralBase
 		//   myds.WriteXml("c:/11.xml");
 
 
-			///#region 让第一个系统的第1个模块的默认打开的.
-		//让第一个打开.
-		myds.GetTableByName("System").Rows.get(0).setValue("IsOpen", "true") ;
-		String systemNo = myds.GetTableByName("System").Rows.get(0).getValue("No").toString();
-		for (DataRow dr : myds.GetTableByName("Module").Rows)
+			///#region 让第一个系统的第1个模块的默认打开的. @hongyan.
+		if (myds.GetTableByName("System").Rows.size() != 0)
 		{
-			if (dr.getValue("SystemNo").toString().equals(systemNo) == false)
+			//让第一个打开.
+			myds.GetTableByName("System").Rows.get(0).setValue("IsOpen" , "true");
+			String systemNo = myds.GetTableByName("System").Rows.get(0).getValue("No").toString();
+			for (DataRow dr : myds.GetTableByName("Module").Rows)
 			{
-				continue;
-			}
+				if (dr.getValue("SystemNo").toString().equals(systemNo) == false)
+				{
+					continue;
+				}
 
-			dr.setValue("IsOpen", "true");
-			break;
+				dr.setValue("IsOpen", "true");
+				break;
+			}
+		}
+		else
+		{
 		}
 
 			///#endregion 让第一个系统的第1个模块的第一个菜单打开.
@@ -1373,7 +1619,6 @@ public class WF_Portal extends WebContralBase
 
 		return Json.ToJson(myds);
 	}
-
 
 		///#endregion   加载菜单.
 
@@ -1383,13 +1628,12 @@ public class WF_Portal extends WebContralBase
 	 
 	 @return 
 	*/
-	public final String LoginGenerQRCodeMobile_Init() throws Exception {
+	public final String LoginGenerQRCodeMobile_Init()
+	{
 		String url = SystemConfig.getHostURL() + "/FastMobilePortal/Login.htm";
 		return url;
 	}
-
-
-		///#region 按照流程类别批量导出流程模板
+	///#region 按照流程类别批量导出流程模板
 	/** 
 	 批量导出流程模板
 	 
@@ -1437,13 +1681,14 @@ public class WF_Portal extends WebContralBase
 		{
 			return "err@执行压缩出现错误:" + ex.getMessage() + ",路径tempPath:" + path + ",zipFile=" + zipFile;
 		}
-		if(SystemConfig.getIsJarRun()==true){
+		if(SystemConfig.isJarRun()==true){
 			return "url@DataUser/Temp/" + flowSortName + ".zip";
 		}
 		return "url@DataUser/Temp/" + flowSortName + ".zip";
 	}
 
 		///#endregion 按照流程类别批量导出流程模板
+
 
 		///#region 按照表单类别批量导出表单模板
 	/** 
@@ -1488,13 +1733,11 @@ public class WF_Portal extends WebContralBase
 		} catch (Exception ex) {
 			return "err@执行压缩出现错误:" + ex.getMessage() + ",路径tempPath:" + path + ",zipFile=" + zipFile;
 		}
-		if(SystemConfig.getIsJarRun()==true){
+		if(SystemConfig.isJarRun()==true){
 			return "url@DataUser/Temp/" + frmTreeName + ".zip";
 		}
 		return "url@DataUser/Temp/" + frmTreeName + ".zip";
 	}
 
 		///#endregion 按照表单类别批量导出表单模板
-
-
 }

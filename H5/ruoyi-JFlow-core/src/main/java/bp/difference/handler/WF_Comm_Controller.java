@@ -1,16 +1,15 @@
 package bp.difference.handler;
 
-import javax.servlet.http.HttpServletRequest;
-
 import bp.da.DataType;
 import bp.difference.SystemConfig;
 import bp.web.WebUser;
+import bp.wf.httphandler.WF_Comm;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.multipart.support.DefaultMultipartHttpServletRequest;
 
-import bp.wf.httphandler.WF_Comm;
+import javax.servlet.http.HttpServletRequest;
 
 @Controller
 @RequestMapping("/WF/Comm")
@@ -52,16 +51,24 @@ public class WF_Comm_Controller extends HttpHandlerBase {
 		doType = doType.toLowerCase();
 		if(doType.contains("login")==true
 			|| doType.contains("index")
+			|| doType.contains("selectoneorg_init")
+			|| doType.contains("getorgbyno")
 			|| doType.contains("admiin")
 			|| doType.contains("dbinstall")
+				|| doType.contains("getdingtalkuserinfo")
+				|| doType.contains("auto_login")
+				|| doType.contains("getdingcorpid")
 			|| doType.contains("default_logout")
 			|| doType.contains("checkencryptenable")
-			|| doType.contains("ccbpmservices"))
+			|| doType.contains("ccbpmservices")
+			|| doType.contains("pcandmobileurl")
+			|| doType.contains("do_init")
+			|| doType.contains("portsaas_init"))
 			return;
 		String token = this.GetRequestVal("Token");
 		if(DataType.IsNullOrEmpty(token)==false &&(token.equals("undefined")==true ||  token.equals("null")==true))
 			token="";
-		if(DataType.IsNullOrEmpty(token)==false && DataType.IsNullOrEmpty(WebUser.getToken())==true){
+		if(DataType.IsNullOrEmpty(token)==false ){
 			bp.wf.Dev2Interface.Port_LoginByToken(token);
 			return;
 		}

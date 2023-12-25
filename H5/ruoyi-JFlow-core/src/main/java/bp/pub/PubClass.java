@@ -1,4 +1,5 @@
 package bp.pub;
+import bp.difference.handler.CommonUtils;
 import bp.en.*;
 import bp.da.*;
 import bp.difference.ContextHolderUtils;
@@ -255,7 +256,7 @@ public class PubClass
 		SFTable sf = new SFTable();
 		sf.setNo(uiBindKey);
 		if (sf.RetrieveFromDBSources() != 0) {
-			if (sf.getSrcType() == SrcType.Handler || sf.getSrcType() == SrcType.JQuery)
+			if (sf.getSrcType() == bp.sys.DictSrcType.Handler || sf.getSrcType() == bp.sys.DictSrcType.JQuery)
 				return null;
 			dt = sf.GenerHisDataTable(ht);
 		}
@@ -278,7 +279,7 @@ public class PubClass
 		}
 		//  把列名做成标准的.
 
-		dt.TableName = uiBindKey;
+		dt.setTableName(uiBindKey);
 		return dt;
 	}
 
@@ -477,7 +478,7 @@ public class PubClass
 					default:
 						break;
 				}
-				en = ens.getGetNewEntity();
+				en = ens.getNewEntity();
 				if (en.getEnMap().getEnType() == EnType.View || en.getEnMap().getEnType() == EnType.ThirdPartApp)
 				{
 					continue;
@@ -526,6 +527,10 @@ public class PubClass
 					break;
 				case MySQL:
 					AddCommentForTable_MySql(en);
+					break;
+				case PostgreSQL:
+				case HGDB:
+					AddCommentForTable_PSQL(en);
 					break;
 				default:
 					AddCommentForTable_MS(en);
@@ -645,6 +650,58 @@ public class PubClass
 			}
 		}
 	}
+
+	public static void AddCommentForTable_PSQL(Entity en) throws Exception {
+		String database = SystemConfig.getAppCenterDBDatabase();
+		if(DataType.IsNullOrEmpty(en.getEnMap().getPhysicsTable())) return;
+		//给表增加注释
+		en.RunSQL("comment on table " + en.getEnMap().getPhysicsTable().toLowerCase() + " is '" + en.getEnDesc()
+				+ "'");
+		// 获取当前实体对应表的所有字段结构信息
+		DataTable cols = DBAccess.RunSQLReturnTable(
+				"select column_name,column_default,is_nullable,character_set_name,data_type from information_schema.columns where  table_name='" + en.getEnMap().getPhysicsTable().toLowerCase() + "'");
+		SysEnums ses = new SysEnums();
+		String sql = "";
+		DataRow row = null;
+
+		for (Attr attr : en.getEnMap().getAttrs()) {
+			if (attr.getMyFieldType() == FieldType.RefText) {
+				continue;
+			}
+
+			row = cols.select(String.format("column_name='%1$s'", attr.getField())).get(0);
+			sql = String.format("comment on column %1$s.%2$s is ", en.getEnMap().getPhysicsTable().toLowerCase(), attr.getField());
+
+			switch (attr.getMyFieldType()) {
+				case PK:
+					en.RunSQL(sql + String.format("'%1$s - 主键'", attr.getDesc()));
+					break;
+				case Normal:
+					en.RunSQL(sql + String.format("'%1$s'", attr.getDesc()));
+					break;
+				case Enum:
+					ses = new SysEnums(attr.getKey(), attr.UITag);
+					en.RunSQL(sql + String.format("'%1$s,枚举类型:%2$s'", attr.getDesc(), ses.ToDesc()));
+					break;
+				case PKEnum:
+					ses = new SysEnums(attr.getKey(), attr.UITag);
+					en.RunSQL(sql + String.format("'%1$s,主键:枚举类型:%2$s'", attr.getDesc(), ses.ToDesc()));
+					break;
+				case FK:
+					Entity myen = attr.getHisFKEn(); // ClassFactory.GetEns(attr.getUIBindKey()).getGetNewEntity();
+					en.RunSQL(sql + String.format("'%1$s,外键:对应物理表:%2$s,表描述:%3$s'", attr.getDesc(),
+							myen.getEnMap().getPhysicsTable(), myen.getEnDesc()));
+					break;
+				case PKFK:
+					Entity myen1 = attr.getHisFKEn(); // ClassFactory.GetEns(attr.getUIBindKey()).getGetNewEntity();
+					en.RunSQL(sql + String.format("'%1$s,主外键:对应物理表:%2$s,表描述:%3$s'", attr.getDesc(),
+							myen1.getEnMap().getPhysicsTable(), myen1.getEnDesc()));
+					break;
+				default:
+					break;
+			}
+		}
+	}
 	private static void AddColNote(Entity en, String table, String col, String note) throws Exception
 	{
 		try
@@ -663,7 +720,7 @@ public class PubClass
 	 为表增加解释
 
 	 param en
-	  * @throws Exception
+	 * @throws Exception
 	 */
 	public static void AddCommentForTable_MS(Entity en) throws Exception
 	{
@@ -741,7 +798,7 @@ public class PubClass
 	 */
 	public static String DBRpt1(DBCheckLevel level, Entities ens) throws Exception
 	{
-		Entity en = ens.getGetNewEntity();
+		Entity en = ens.getNewEntity();
 		if (en.getEnMap().getEnDBUrl().getDBUrlType() != DBUrlType.AppCenterDSN)
 		{
 			return null;
@@ -782,7 +839,7 @@ public class PubClass
 	public static DataTable HashtableToDataTable(Hashtable ht)throws Exception
 	{
 		DataTable dt = new DataTable();
-		dt.TableName = "Hashtable";
+		dt.setTableName("Hashtable");
 		for (Object key : ht.keySet())
 		{
 			if(key == null)
@@ -804,49 +861,32 @@ public class PubClass
 
 	public static Hashtable GetMainTableHT() throws UnsupportedEncodingException
 	{
-		java.util.Hashtable htMain = new java.util.Hashtable();
-		HttpServletRequest request = ContextHolderUtils.getRequest();
-		Enumeration enu =request.getParameterNames();
-		while (enu.hasMoreElements()) {
-			String key = (String) enu.nextElement();
-			if (key == null) {
+		Hashtable htMain = new Hashtable();
+		for (String key : CommonUtils.getRequest().getParameterMap().keySet())
+		{
+			if (key == null)
+			{
 				continue;
 			}
 
-			if (key.toString().contains("TB_")) {
-				String val = request.getParameter(key);
-				if(DataType.IsNullOrEmpty(val)==false){
-					val = val.replaceAll("%(?![0-9a-fA-F]{2})", "%25");
-					//val = val.replaceAll("\\+", "%2B");
-				}
-				if (htMain.containsKey(key.replace("TB_", "")) == false)
-					htMain.put(key.replace("TB_", ""), URLDecoder.decode(val, "UTF-8"));
-				else{
-					htMain.remove(key.replace("TB_", ""));
-					htMain.put(key.replace("TB_", ""), URLDecoder.decode(val, "UTF-8"));
-				}
-				continue;
-			}
+			String myKey = key;
+			String val = ContextHolderUtils.getRequest().getParameter(key);
+			myKey = myKey.replace("TB_", "");
+			myKey = myKey.replace("DDL_", "");
+			myKey = myKey.replace("CB_", "");
+			myKey = myKey.replace("RB_", "");
+			if(DataType.IsNullOrEmpty(val)==false)
+				val = URLDecoder.decode(val, "UTF-8");
 
-			if (key.toString().contains("DDL_")) {
-				if (htMain.containsKey(key.replace("DDL_", "")) == false)
-					htMain.put(key.replace("DDL_", ""), URLDecoder.decode(request.getParameter(key), "UTF-8"));
-				continue;
+			if (htMain.containsKey(myKey) == true)
+			{
+				htMain.put(myKey, val);
 			}
-
-			if (key.toString().contains("CB_")) {
-				if (htMain.containsKey(key.replace("CB_", "")) == false)
-					htMain.put(key.replace("CB_", ""), URLDecoder.decode(request.getParameter(key), "UTF-8"));
-				continue;
-			}
-
-			if (key.toString().contains("RB_")) {
-				if (htMain.containsKey(key.replace("RB_", "")) == false)
-					htMain.put(key.replace("RB_", ""), URLDecoder.decode(request.getParameter(key), "UTF-8"));
-				continue;
+			else
+			{
+				htMain.put(myKey, val);
 			}
 		}
-
 		return htMain;
 	}
 	public static bp.en.Entity CopyFromRequest(bp.en.Entity en) throws Exception
@@ -1017,7 +1057,7 @@ public class PubClass
 
 
 		Attrs attrs = map.getAttrs();
-		for (Attr attr : attrs.ToJavaList())
+		for (Attr attr : attrs)
 		{
 			String relKey = null;
 			switch (attr.getUIContralType())

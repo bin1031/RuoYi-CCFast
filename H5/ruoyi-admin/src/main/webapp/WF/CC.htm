@@ -467,8 +467,6 @@
     <script>
         $(function () {
             var theme = filterXSS(localStorage.getItem("themeColorInfo"));
-            if (theme == null || theme == undefined || theme == "")
-                return;
             var data = JSON.parse(theme);
             var styleScope = document.getElementById('theme-data');
             var html = styleScope.innerHTML;

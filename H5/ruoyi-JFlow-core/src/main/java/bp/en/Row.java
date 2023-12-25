@@ -24,7 +24,7 @@ public class Row extends Hashtable<String, Object>
 	 */
 	public final void LoadAttrs(Attrs attrs)  {
 		this.clear();
-		for (Attr attr : attrs.ToJavaList())
+		for (Attr attr : attrs)
 		{
 			switch (attr.getMyDataType())
 			{
@@ -101,7 +101,8 @@ public class Row extends Hashtable<String, Object>
 	
 	public final String GetValStrByKey(String key)
 	{
-		return this.get(key) instanceof String ? (String)this.get(key) : null;
+		return this.get(key)  == null ? null:this.get(key).toString();
+		//this.get(key) instanceof String ? (String)this.get(key) : null;
 	}
 
 

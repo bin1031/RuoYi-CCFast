@@ -15,7 +15,7 @@ public class MvcConfig implements WebMvcConfigurer {
      **/
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        if(SystemConfig.getIsJarRun()==false)
+        if(SystemConfig.isJarRun()==false)
             return;
         String webPath = SystemConfig.getPhysicalPath();
 

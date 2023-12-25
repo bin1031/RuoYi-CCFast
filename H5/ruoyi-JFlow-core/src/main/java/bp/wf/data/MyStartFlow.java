@@ -300,8 +300,7 @@ public class MyStartFlow extends Entity
 	{
 		return this.GetValStrByKey(MyStartFlowAttr.StarterName);
 	}
-	public final void setStarterName(String value) throws Exception
-	{
+	public final void setStarterName(String value){
 		this.SetValByKey(MyStartFlowAttr.StarterName, value);
 	}
 	/** 
@@ -311,8 +310,7 @@ public class MyStartFlow extends Entity
 	{
 		return this.GetValStrByKey(MyStartFlowAttr.DeptName);
 	}
-	public final void setDeptName(String value) throws Exception
-	{
+	public final void setDeptName(String value){
 		this.SetValByKey(MyStartFlowAttr.DeptName, value);
 	}
 	/** 
@@ -322,8 +320,7 @@ public class MyStartFlow extends Entity
 	{
 		return this.GetValStrByKey(MyStartFlowAttr.NodeName);
 	}
-	public final void setNodeName(String value) throws Exception
-	{
+	public final void setNodeName(String value){
 		this.SetValByKey(MyStartFlowAttr.NodeName, value);
 	}
 	/** 
@@ -333,7 +330,7 @@ public class MyStartFlow extends Entity
 	{
 		return this.GetValIntByKey(MyStartFlowAttr.FK_Node);
 	}
-	public final void setFK_Node(int value) throws Exception
+	public final void setNodeID(int value) throws Exception
 	{
 		SetValByKey(MyStartFlowAttr.FK_Node, value);
 	}
@@ -380,7 +377,7 @@ public class MyStartFlow extends Entity
 				return "已完成";
 			case Runing:
 				return "在运行";
-			case HungUp:
+			case Hungup:
 				return "挂起";
 			case Askfor:
 				return "加签";
@@ -490,19 +487,19 @@ public class MyStartFlow extends Entity
 		map.DTSearchKey=MyStartFlowAttr.RDT;
 
 			//我发起的流程.
-		AttrOfSearch search = new AttrOfSearch(MyStartFlowAttr.Starter, "发起人", MyStartFlowAttr.Starter, "=", bp.web.WebUser.getNo(), 0, true);
+		SearchNormal search = new SearchNormal(MyStartFlowAttr.Starter, "发起人", MyStartFlowAttr.Starter, "=", bp.web.WebUser.getNo(), 0, true);
 
-		map.getAttrsOfSearch().add(search);
+		map.getSearchNormals().add(search);
 
-		search = new AttrOfSearch(MyStartFlowAttr.WFState, "流程状态", MyStartFlowAttr.WFState, "not in", "('0')", 0, true);
-		map.getAttrsOfSearch().add(search);
+		search = new SearchNormal(MyStartFlowAttr.WFState, "流程状态", MyStartFlowAttr.WFState, "not in", "('0')", 0, true);
+		map.getSearchNormals().add(search);
 
 	   RefMethod rm = new RefMethod();
 			/*  rm.Title = "轨迹";
 			 rm.ClassMethodName = this.ToString() + ".DoTrack";
 			 rm.refMethodType = RefMethodType.LinkeWinOpen;
 			 rm.Icon = "../../WF/Img/Track.png";
-			 rm.IsForEns = true;
+			 rm.ItIsForEns = true;
 			 map.AddRefMethod(rm);*/
 
 		rm = new RefMethod();
@@ -510,14 +507,14 @@ public class MyStartFlow extends Entity
 		rm.ClassMethodName = this + ".DoOpenLastForm";
 		rm.Icon = "../../WF/Img/Form.png";
 		rm.refMethodType = RefMethodType.LinkeWinOpen;
-		rm.IsForEns = true;
+		rm.ItIsForEns = true;
 		map.AddRefMethod(rm);
 
 		  /*  rm = new RefMethod();
 		    rm.Title = "打印表单";
 		    rm.ClassMethodName = this.ToString() + ".DoPrintFrm";
 		    rm.refMethodType = RefMethodType.LinkeWinOpen;
-		    rm.IsForEns = false;
+		    rm.ItIsForEns = false;
 		    map.AddRefMethod(rm);*/
 
 		this.set_enMap(map);

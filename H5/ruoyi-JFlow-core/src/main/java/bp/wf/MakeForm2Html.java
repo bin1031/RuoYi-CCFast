@@ -10,7 +10,6 @@ import bp.port.*;
 import bp.wf.rpt.*;
 import bp.wf.template.*;
 import org.apache.pdfbox.multipdf.PDFMergerUtility;
-import org.apache.tomcat.jni.FileInfo;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
@@ -21,7 +20,6 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.FileOutputStream;
-import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -93,7 +91,7 @@ public class MakeForm2Html
 			mapAttrs = new MapAttrs();
 			mapAttrs.RetrieveIn(MapAttrAttr.FK_MapData, "(" + frmIDs + ")", "GroupID, Idx");
 			frmRBs = new FrmRBs();
-			frmRBs.RetrieveIn(FrmRBAttr.FK_MapData, "(" + frmIDs + ")");
+			frmRBs.RetrieveIn(FrmRBAttr.FrmID, "(" + frmIDs + ")");
 		}
 		else
 		{
@@ -250,11 +248,11 @@ public class MakeForm2Html
 							else
 							{
 								//判断是不是图片签名
-								if (attr.getIsSigan() == true)
+								if (attr.getItIsSigan() == true)
 								{
 									String SigantureNO = en.GetValStrByKey(attr.getKeyOfEn());
 									String src = SystemConfig.getHostURL() + "/DataUser/Siganture/";
-									text = "<img src='" + src + SigantureNO + ".JPG' title='" + SigantureNO + "' onerror='this.src=\"" + src + "Siganture.JPG\"' style='height:50px;'  alt='图片丢失' /> ";
+									text = "<img src='" + src + SigantureNO + ".jpg' title='" + SigantureNO + "' onerror='this.src=\"" + src + "Siganture.jpg\"' style='height:50px;'  alt='图片丢失' /> ";
 								} else if (attr.getUIContralType() == UIContralType.SignCheck)//是不是签批字段
 							{
 								//获取当前节点的审核意见
@@ -277,11 +275,22 @@ public class MakeForm2Html
 								if (attr.getUIContralType() == UIContralType.AthShow)
 								{
 									FrmAttachmentDBs athDBsFrom = new FrmAttachmentDBs();
-									int i=athDBsFrom.Retrieve(FrmAttachmentDBAttr.FK_FrmAttachment, attr.getMyPK(), FrmAttachmentDBAttr.RefPKVal, workid);
+									int i=athDBsFrom.Retrieve(FrmAttachmentDBAttr.NoOfObj, attr.getKeyOfEn(), FrmAttachmentDBAttr.RefPKVal, workid);
 									text = "附件("+i+"个)";
 								}
 							}
 
+							if(attr.getMyDataType() == DataType.AppDouble || attr.getMyDataType() == DataType.AppFloat ||
+									attr.getMyDataType() == DataType.AppMoney){
+									String defval = attr.getDefVal();
+									if(defval ==""||defval==null||defval =="0")
+										defval="0.00";
+									String[] res = defval.split("[.]", -1);
+									int leg = 0;
+									if(res.length>1)
+										leg = res[1].split("").length;
+									text = en.GetValDecimalByKey(attr.getKeyOfEn(), leg).toString();
+							}
 							break;
 						case Enum:
 							if (attr.getUIContralType() == UIContralType.CheckBok)
@@ -309,7 +318,7 @@ public class MakeForm2Html
 							break;
 					}
 
-					if (attr.getIsBigDoc())
+					if (attr.getItIsBigDoc())
 					{
 						//这几种字体生成 pdf都乱码
 						text = text.replace("仿宋,", "宋体,");
@@ -523,7 +532,7 @@ public class MakeForm2Html
 							continue;
 						}
 
-						if (item.getIsNum())
+						if (item.getItIsNum())
 						{
 							sb.append("<td style='text-align:right' >" + text + "</td>");
 							continue;
@@ -556,7 +565,7 @@ public class MakeForm2Html
 				{
 					continue;
 				}
-				if (ath.getIsVisable() == false)
+				if (ath.getItIsVisable() == false)
 				{
 					continue;
 				}
@@ -565,7 +574,7 @@ public class MakeForm2Html
 				sb.append("  <th colspan=4><b>" + gf.getLab() + "</b></th>");
 				sb.append(" </tr>");
 
-				FrmAttachmentDBs athDBs = bp.wf.Glo.GenerFrmAttachmentDBs(ath, (new Long(workid)).toString(), ath.getMyPK(), workid);
+				FrmAttachmentDBs athDBs = bp.wf.CCFormAPI.GenerFrmAttachmentDBs(ath, (new Long(workid)).toString(), ath.getMyPK(), workid);
 
 
 				if (ath.getUploadType() == AttachmentUploadType.Single)
@@ -590,7 +599,7 @@ public class MakeForm2Html
 					{
 						String fileTo = path + "/pdf/" + item.getFileName();
 						//加密信息
-						boolean fileEncrypt = SystemConfig.getIsEnableAthEncrypt();
+						boolean fileEncrypt = SystemConfig.isEnableAthEncrypt();
 						boolean isEncrypt = item.GetParaBoolen("IsEncrypt");
 						///#region 从ftp服务器上下载.
 						if (ath.getAthSaveWay() == AthSaveWay.FTPServer)
@@ -673,8 +682,8 @@ public class MakeForm2Html
 				//替换系统参数
 				url = url.replace("@WebUser.No", WebUser.getNo());
 				url = url.replace("@WebUser.Name;", WebUser.getName());
-				url = url.replace("@WebUser.FK_DeptName;", WebUser.getFK_DeptName());
-				url = url.replace("@WebUser.FK_Dept;", WebUser.getFK_Dept());
+				url = url.replace("@WebUser.FK_DeptName;", WebUser.getDeptName());
+				url = url.replace("@WebUser.FK_Dept;", WebUser.getDeptNo());
 
 				//替换参数
 				if (url.indexOf("?") > 0)
@@ -810,7 +819,7 @@ public class MakeForm2Html
 						if (singType.equals("1"))
 						{
 							String src = SystemConfig.getHostURL() + "/DataUser/Siganture/";
-							empStrs = "<img src='" + src + dr.getValue("EmpFrom") + ".JPG' title='" + dr.getValue("EmpFromT")+ "' style='height:60px;'  alt='图片丢失' /> ";
+							empStrs = "<img src='" + src + dr.getValue("EmpFrom") + ".jpg' title='" + dr.getValue("EmpFromT")+ "' style='height:60px;'  alt='图片丢失' /> ";
 						}
 
 					}
@@ -1001,7 +1010,7 @@ public class MakeForm2Html
 					continue;
 				}
 				//签名
-				if (attr.getIsSigan() == true)
+				if (attr.getItIsSigan() == true)
 				{
 					continue;
 				}
@@ -1056,8 +1065,12 @@ public class MakeForm2Html
 			Element tb = doc.getElementById("TB_" + attr.getKeyOfEn());
 			if (tb != null)
 			{
-				tb.attr("value", text);
-				tb.attr("disabled", "disabled");
+				Element element = new Element("span");
+				element.text(text);
+				tb.after(element);
+				tb.remove();
+				//tb.attr("value", text);
+				//tb.attr("disabled", "disabled");
 			}
 		}
 		//获取从表
@@ -1084,7 +1097,7 @@ public class MakeForm2Html
 		FrmAttachments aths = new FrmAttachments(frmID);
 		for (FrmAttachment ath : aths.ToJavaList())
 		{
-			if (ath.getIsVisable() == false)
+			if (ath.getItIsVisable() == false)
 			{
 				continue;
 			}
@@ -1230,11 +1243,11 @@ public class MakeForm2Html
 						else
 						{
 							//判断是不是图片签名
-							if (attr.getIsSigan() == true)
+							if (attr.getItIsSigan() == true)
 							{
 								String SigantureNO = gedtl.GetValStrByKey(attr.getKeyOfEn());
 								String src = SystemConfig.getHostURL() + "/DataUser/Siganture/";
-								text = "<img src='" + src + SigantureNO + ".JPG' title='" + SigantureNO + "' onerror='this.src=\"" + src + "Siganture.JPG\"' style='height:50px;'  alt='图片丢失' /> ";
+								text = "<img src='" + src + SigantureNO + ".jpg' title='" + SigantureNO + "' onerror='this.src=\"" + src + "Siganture.jpg\"' style='height:50px;'  alt='图片丢失' /> ";
 							}
 							else
 							{
@@ -1273,7 +1286,7 @@ public class MakeForm2Html
 						break;
 				}
 
-				if (attr.getIsBigDoc())
+				if (attr.getItIsBigDoc())
 				{
 					//这几种字体生成 pdf都乱码
 					text = text.replace("仿宋,", "宋体,");
@@ -1301,7 +1314,7 @@ public class MakeForm2Html
 						text = "是";
 					}
 				}
-				if (attr.getIsNum())
+				if (attr.getItIsNum())
 				{
 					sb.append("<td class='DtlTd' style='text-align:right;' >" + text + "</td>");
 				}
@@ -1337,8 +1350,8 @@ public class MakeForm2Html
 			}
 
 			//文件加密
-			boolean fileEncrypt = SystemConfig.getIsEnableAthEncrypt();
-			FrmAttachmentDBs athDBs = bp.wf.Glo.GenerFrmAttachmentDBs(ath, (new Long(workid)).toString(), ath.getMyPK(), workid);
+			boolean fileEncrypt = SystemConfig.isEnableAthEncrypt();
+			FrmAttachmentDBs athDBs = bp.wf.CCFormAPI.GenerFrmAttachmentDBs(ath, (new Long(workid)).toString(), ath.getMyPK(), workid);
 			sb.append("<table id = 'ShowTable' class='table' style='width:100%'>");
 			sb.append("<thead><tr style = 'border:0px;'>");
 			sb.append("<th style='width:50px; border: 1px solid #ddd;padding:8px;background-color:white' nowrap='true'>序</th>");
@@ -1498,7 +1511,7 @@ public class MakeForm2Html
 
 			String pdfFile = pdfPath + "/" + pdfName + ".pdf";
 			String pdfFileExe ="";
-			if(SystemConfig.getIsJarRun()==false)
+			if(SystemConfig.isJarRun()==false)
 				pdfFileExe = SystemConfig.getPathOfDataUser() + "ThirdpartySoftware/wkhtmltox/wkhtmltopdf.exe";
 			else
 				pdfFileExe = SystemConfig.getPhysicalPath() + "DataUser/ThirdpartySoftware/wkhtmltox/wkhtmltopdf.exe";
@@ -1516,7 +1529,7 @@ public class MakeForm2Html
 			}
 
 			//生成压缩文件
-			String zipFile = path + "/../" + pdfName + ".zip";
+			String zipFile = path + "/" + pdfName + ".zip";
 
 			File finfo = new File(zipFile);
 			ZipFilePath = finfo.getPath(); //文件路径.
@@ -1560,7 +1573,7 @@ public class MakeForm2Html
 			}
 
 			//获取绑定的表单
-			FrmNodes nds = new FrmNodes(node.getFK_Flow(), node.getNodeID());
+			FrmNodes nds = new FrmNodes(node.getFlowNo(), node.getNodeID());
 			for (FrmNode item : nds.ToJavaList())
 			{
 				//判断当前绑定的表单是否启用
@@ -1932,7 +1945,7 @@ public class MakeForm2Html
 			if (flowNo != null)
 			{
 				gwf = new GenerWorkFlow(workid);
-				qrUrl = hostURL + "/WF/WorkOpt/PrintDocQRGuide.htm?AP=" + frmID + "$" + workid + "_" + flowNo + "_" + gwf.getFK_Node() + "_" + gwf.getStarter() + "_" + gwf.getFK_Dept();
+				qrUrl = hostURL + "/WF/WorkOpt/PrintDocQRGuide.htm?AP=" + frmID + "$" + workid + "_" + flowNo + "_" + gwf.getNodeID() + "_" + gwf.getStarter() + "_" + gwf.getDeptNo();
 			}
 
 			//二维码的生成
@@ -1957,6 +1970,11 @@ public class MakeForm2Html
 		try
 		{
 			GenerWorkFlow gwf = null;
+
+			if ((new File(path)).isDirectory() == false) {
+				setPDFPath(frmID,workid,flowNo,gwf);
+			}
+
 			if (flowNo != null)
 				gwf = new GenerWorkFlow(workid);
 
@@ -1971,8 +1989,8 @@ public class MakeForm2Html
 				//替换系统参数
 				url = url.replace("@WebUser.No", WebUser.getNo());
 				url = url.replace("@WebUser.Name;", WebUser.getName());
-				url = url.replace("@WebUser.FK_DeptName;", WebUser.getFK_DeptName());
-				url = url.replace("@WebUser.FK_Dept;", WebUser.getFK_Dept());
+				url = url.replace("@WebUser.FK_DeptName;", WebUser.getDeptName());
+				url = url.replace("@WebUser.FK_Dept;", WebUser.getDeptNo());
 
 				//替换参数
 				if (url.indexOf("?") > 0)
@@ -2071,7 +2089,7 @@ public class MakeForm2Html
 			Node nd = null;
 			if (gwf != null)
 			{
-				nd = new Node(gwf.getFK_Node());
+				nd = new Node(gwf.getNodeID());
 			}
 			if (isPrintShuiYin == true)
 			{
@@ -2230,27 +2248,9 @@ public class MakeForm2Html
 		}
 		if (System.getProperty("os.name").indexOf("Windows") == -1) {
 			// 非windows 系统
-			pdfFileExe = "wkhtmltopdf";
+			pdfFileExe = "/usr/local/bin/wkhtmltopdf ";
 			Log.DebugWriteInfo("linux生成");
 		}
-//		cmd.append(pdfFileExe);
-//		cmd.append(" ");
-//		cmd.append(" --header-line");// 页眉下面的线
-//		// cmd.append(" --header-center 这里是页眉这里是页眉这里是页眉这里是页眉 ");//页眉中间内容
-//		cmd.append(" --margin-top 3cm ");// 设置页面上边距 (default 10mm)
-//		cmd.append(htmFile);
-//		// cmd.append(" --header-html
-//		// file:///"+WebUtil.getServletContext().getRealPath("")+FileUtil.convertSystemFilePath("/style/pdf/head.html"));//
-//		// (添加一个HTML页眉,后面是网址)
-//		cmd.append(" --header-spacing 5 ");// (设置页眉和内容的距离,默认0)
-//		// cmd.append(" --footer-center (设置在中心位置的页脚内容)");//设置在中心位置的页脚内容
-//		// cmd.append(" --footer-html
-//		// file:///"+WebUtil.getServletContext().getRealPath("")+FileUtil.convertSystemFilePath("/style/pdf/foter.html"));//
-//		// (添加一个HTML页脚,后面是网址)
-//		cmd.append(" --footer-line");// * 显示一条线在页脚内容上)
-//		cmd.append(" --footer-spacing 5 ");// (设置页脚和内容的距离)
-//		cmd.append(" ");
-//		cmd.append(pdf);
 
 		cmd.append(pdfFileExe);
 		cmd.append(" -T 28mm -B 26mm -L 26mm -R 22mm ");

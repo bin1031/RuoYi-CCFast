@@ -15,6 +15,8 @@
     <script src="../../Scripts/bootstrap/BootstrapUIDialog.js"></script>
     <script src="../../Scripts/QueryString.js" type="text/javascript"></script>
     <script src="../../Scripts/config.js" type="text/javascript"></script>
+    <link href="../../Scripts/layui/layui/css/layui.css" rel="stylesheet" />
+    <script src="../../Scripts/layui/layui/layui.js" type="text/javascript"></script>
     <script src="../../Comm/Gener.js" type="text/javascript"></script>
     <script type="text/javascript" language="javascript">
 
@@ -25,11 +27,11 @@
             InitPage();
             var mode = GetQueryString('mode');
             //tookitVue3 用于tookitVue3批处理页面返回按钮的隐藏
-            if (mode = 'tookitVue3') {
+            if (mode == 'tookitVue3') {
                 $('#Btn_Back').hide()
             }
         });
-
+         var works=null;
         function InitPage() {
 
             var handler = new HttpHandler("BP.WF.HttpHandler.WF_WorkOpt_Batch");
@@ -42,7 +44,7 @@
 
             data = cceval('(' + data + ')');
 
-            var works = data.Works; //数据.
+            works = data.Works; //数据.
             var mapAttrs = data.Sys_MapAttr; //要显示的字段.
 
             node = new Entity("BP.WF.Node", nodeID);
@@ -50,6 +52,8 @@
             var BatchCheckNoteModel = node.GetPara("BatchCheckNoteModel");
             if (BatchCheckNoteModel == undefined)
                 BatchCheckNoteModel = "0"; //审核意见填写方式,默认为选择的Item一个意见.
+            var batchCheckModel = node.GetPara("BatchCheckModel") || "0";
+
 
             $("#title").html("流程：" + node.FlowName + " => 节点：" + node.Name);
 
@@ -57,7 +61,8 @@
             var tbody = ""; //内容显示
 
             thead += "<th>#</th>";
-            thead += "<th><label><input type='checkbox' onclick='CheckAll(this)'/>选择</label></th>";
+            if(batchCheckModel === "0")
+                thead += "<th><label><input type='checkbox' onclick='CheckAll(this)'/>选择</label></th>";
             thead += "<th>标题</th>";
             thead += "<th>发起人</th>";
             thead += "<th>接收日期</th>";
@@ -88,15 +93,15 @@
                 batchListCount = 12;
 
             for (var i = 0; i < works.length; i++) {
-                if (i + 1 == batchListCount)
+                if (i + 1 == batchListCount && batchCheckModel === "0")
                     break;
 
                 var wk = works[i];
 
                 tbody += "<tr>";
                 tbody += "<td>" + parseInt(i + 1) + "</td>";
-
-                tbody += "<td ><label><input type='checkbox' id='CB_" + wk.WorkID + "' name='CB_" + wk.WorkID + "'/>选择</label></td>";
+                if(batchCheckModel === "0")
+                    tbody += "<td ><label><input type='checkbox' id='CB_" + wk.WorkID + "' name='CB_" + wk.WorkID + "'/>选择</label></td>";
                 tbody += "<td><a href=\"javascript:To('../../MyFlow.htm?WorkID=" + wk.WorkID + "&FK_Node=" + node.NodeID + "&FK_Flow=" + node.FK_Flow + "');\" >" + wk.Title + "</a></td>";
                 tbody += "<td>" + wk.StarterName + "</td>";
                 tbody += "<td>" + wk.ADT + "</td>";
@@ -140,23 +145,23 @@
             //处理按钮权限。
             var bar = "";
             var btns = data.Sys_BtnLab[0];
-            bar += '<button type=button onclick="Send()" id=Btn_Send >' + btns.SendLab + '</button>';
+            bar += '<button type=button name="btn" onclick="Send()" class="layui-btn layui-btn-normal" id=Btn_Send >' + btns.SendLab + '</button>';
 
             //bar += '<div id=toNode />';
 
 
             if (btns.ReturnRole != 0) {
-                bar += '<button type=button onclick="Btn_Return()" >' + btns.ReturnLab + '</button>';
+                bar += '<button type=button  class="layui-btn layui-btn-normal" name="btn" onclick="Btn_Return()" >' + btns.ReturnLab + '</button>';
             }
 
             if (btns.DelEnable != 0) {
-                bar += '<button type=button onclick="Btn_Delete()">' + btns.DelLab + '</button>';
+                bar += '<button type=button class="layui-btn layui-btn-normal"  name="btn" onclick="Btn_Delete()">' + btns.DelLab + '</button>';
             }
 
             if (sta == 1 && BatchCheckNoteModel == "1")
-                bar += '<button type=button   onclick="Btn_BatchCheckMsg()">批量意见</button>';
+                bar += '<button type=button   name="btn" class="layui-btn layui-btn-normal" onclick="Btn_BatchCheckMsg()">批量意见</button>';
 
-            bar += '<button type=button   onclick="Btn_Back()" id="Btn_Back">返回</button>';
+            bar += '<button type=button  name="btn" class="layui-btn layui-btn-normal"  onclick="Btn_Back()" id="Btn_Back">返回</button>';
 
             $("#btnDiv").append(bar);
 
@@ -231,20 +236,10 @@
                 });
         }
 
-        function Send() {
+        async function Send() {
             //获取选择的行数
-            var isHave = false;
-            var workid = 0;
-            $("input[type='checkbox']:checked").each(function () {
-                var id = $(this).attr('id');
-                if (id != null && id != undefined) {
-                    isHave = true;
-                    workid = id.replace("CB_", "");
-                    return false;
-                }
-
-            });
-            if (isHave == false) {
+            var workIds = GetWorkIDs();
+            if (workIds == "") {
                 alert("请选择批处理的待办数据");
                 return;
             }
@@ -293,10 +288,11 @@
                 if (checkNote == null || checkNote == '' || checkNote == undefined)
                     return;
             }
-
-
+            const idx = await asyncLoad("正在发送，请稍后..");
+            $("button[name='btn']").attr('disabled', true);
             var handler = new HttpHandler("BP.WF.HttpHandler.WF_WorkOpt_Batch");
             handler.AddFormData();
+            handler.AddPara("WorkIDs", workIds);
             handler.AddPara("FK_Node", nodeID);
             handler.AddPara("CheckNote", checkNote);
             var toNodeID = $("#DDL_ToNode").val();
@@ -305,8 +301,10 @@
             handler.AddPara("ToEmps", $("#ToEmps").html());
 
             var data = handler.DoMethodReturnString("WorkCheckModel_Send");
+            layer.close(idx);
             if (data.indexOf("err@") != -1) {
                 alert(data);
+                $("button[name='btn']").attr('disabled', false);
                 return;
             }
 
@@ -384,7 +382,7 @@
             });
         }
 
-        function Btn_Delete() {
+        async function Btn_Delete() {
             if (window.confirm('您确定要执行本次批处理删除操作吗？') == false)
                 return;
             var workIds = GetWorkIDs();
@@ -393,12 +391,15 @@
                 alert("选择需要退回的流程数据");
                 return;
             }
-
+            const idx = await asyncLoad("正在删除，请稍后..");
+            $("button[name='btn']").attr('disabled', true);
             var handler = new HttpHandler("BP.WF.HttpHandler.WF_WorkOpt_Batch");
             handler.AddPara("WorkIDs", workIds);
             var data = handler.DoMethodReturnString("Batch_Delete");
+            layer.close(idx);
             if (data.indexOf("err@") != -1) {
                 alert(data);
+                $("button[name='btn']").attr('disabled', false);
                 return;
             }
             $("#batchModal").modal().show();
@@ -413,29 +414,38 @@
         }
 
         function GetWorkIDs() {
+            var batchCheckModel = node.GetPara("BatchCheckModel") || "0";
             var workIds = "";
-            //获取退回数据的行数
-            $("input[type='checkbox']:checked").each(function () {
-                var id = $(this).attr('id');
-                if (id != null && id != undefined) {
-                    isHave = true;
-                    workid = id.replace("CB_", "");
-                    workIds += workid + ",";
-                }
+            if(batchCheckModel == "0"){
+                //获取退回数据的行数
+                $("input[type='checkbox']:checked").each(function () {
+                    var id = $(this).attr('id');
+                    if (id != null && id != undefined) {
+                        isHave = true;
+                        workid = id.replace("CB_", "");
+                        workIds += workid + ",";
+                    }
 
-            });
+                });
+            }
+            if(batchCheckModel == "1"){
+                works.forEach(item=>{
+                    workIds+=item.WorkID+",";
+                })
+            }
             if (workIds != "")
                 workIds = workIds.substring(0, workIds.length - 1);
             return workIds;
         }
         function Btn_Back() {
             var type = GetQueryString("Type");
+            var pageName = GetQueryString("PageName") || "Bath";
             if (type == 0)
-                SetHref("../../Batch.htm");
+                SetHref("../../"+pageName+".htm");
             else if (type == 1)
-                SetHref("../../Batch.htm?FK_Node=" + GetQueryString("FK_Node"));
+                SetHref("../../"+pageName+".htm?FK_Node=" + GetQueryString("FK_Node"));
             else
-                SetHref("../../Batch.htm");
+                SetHref("../../"+pageName+".htm");
         }
 
         function InitMapAttr(mapAttr) {

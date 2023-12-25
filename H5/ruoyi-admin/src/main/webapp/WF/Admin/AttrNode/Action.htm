@@ -59,8 +59,8 @@
 
                 html += "<tr>";
                 html += "<td class=Idx>" + (i + 1) + "</td>";
-                html += "<td>" + en.FK_Event + "</td>";
-                html += "<td>" + GetActionTypeName(en.FK_Event) + "</td>";
+                html += "<td>" + en.EventID + "</td>";
+                html += "<td>" + GetActionTypeName(en.EventID) + "</td>";
                 html += "<td>" + GetDoType(en.EventDoType) + "</td>";
                 html += "<td>" + en.DoDoc + "</td>";
                 html += "<td><a href=\"javascript:Edit('" + en.MyPK + "')\"><img src='../../Img/Btn/Edit.gif' border=0 />编辑</a>";
@@ -78,7 +78,7 @@
         }
 
         function Edit(mypk) {
-            var url = "ActionDtl.htm?FK_Node=" + GetQueryString("FK_Node")+"&MyPK="+mypk;
+            var url = "ActionDtl.htm?FK_Node=" + GetQueryString("FK_Node") + "&MyPK=" + mypk;
             SetHref(url);
         }
         function Delete(mypk) {
@@ -137,17 +137,17 @@
     </script>
 </head>
 <body>
-    <div class="container-full">
+<div class="container-full">
 
-        <div id="titleH4" class="attrnode-bar-header">
+    <div id="titleH4" class="attrnode-bar-header">
             <span class="pull-right">
                 <button id="Btn_New" class="cc-btn-tab btn-new" onclick="javascript:New()">新建</button>
                 <button id="Btn_Help" class="cc-btn-tab btn-hlep" onclick="javascript:Help()">帮助</button>
             </span>
-            <strong>节点事件 </strong>
-        </div>
-        <div id="Msg">
-        </div>
+        <strong>节点事件 </strong>
     </div>
+    <div id="Msg">
+    </div>
+</div>
 </body>
 </html>

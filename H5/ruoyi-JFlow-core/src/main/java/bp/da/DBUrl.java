@@ -64,20 +64,19 @@ public class DBUrl
 	public final void setDBUrlType(DBUrlType value)
 	{_DBUrlType = value;
 	}
-	public final String getDBVarStr()
-	{
+	public final String getDBVarStr() throws Exception {
 		switch (this.getDBType()) {
 			case MSSQL:
-				return ":";
 			case Oracle:
 			case KingBaseR3:
 			case KingBaseR6:
 			case DM:
+			case PostgreSQL:
+			case HGDB:
+			case MySQL:
 				return ":";
 			case Informix:
 				return "?";
-			case MySQL:
-				return ":";
 			default:
 				return "@";
 		}
@@ -87,8 +86,7 @@ public class DBUrl
 	 数据库类型
 	 * @throws Exception 
 	*/
-	public final DBType getDBType()
-	{
+	public final DBType getDBType()  {
 		switch (this.getDBUrlType())
 		{
 			case AppCenterDSN:

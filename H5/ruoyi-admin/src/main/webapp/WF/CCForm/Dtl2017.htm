@@ -962,7 +962,7 @@
                                         }
                                     });
                                     var ckEles = $.grep(tmplate, function (obj) {
-                                        return $(obj).attr('name') == 'CB_' + o.data().KeyOfEn;
+                                        return $(obj).attr('name') == 'CB_' + o.data().KeyOfEn+'_'+rowIndex;
                                     });
 
                                     var textVal = "," + $($(tbodyTrObj).children('td')[k]).text() + ",";
@@ -1520,26 +1520,22 @@
                 $.each(extArr, function (i, extObj) {
                     var columnsName = getColumnElementsName(extObj.DtlColumn);
                     var targetElement = $(":input[name=" + columnsName + "]")
-                    if(!!columnsName){
-                        if (targetElement.length == 0)
+                    if (targetElement.length == 0)
+                        doStatistics(extObj.exp, columnsName, $("#TB_" + extObj.AttrOfOper, parent.document), $("#TB_" + extObj.DaXieAttrOfOper, parent.document));
+                    targetElement.each(function (i, e) {
+                        console.log("selector:" + ":input[name=" + columnsName + "]" + " - bindchange:", i, e)
+                        $(e).bind("change", function (o) {
                             doStatistics(extObj.exp, columnsName, $("#TB_" + extObj.AttrOfOper, parent.document), $("#TB_" + extObj.DaXieAttrOfOper, parent.document));
-                        else
-                            targetElement.each(function (i, e) {
-                                console.log("selector:" + ":input[name=" + columnsName + "]" + " - bindchange:", i, e)
-                                $(e).bind("change", function (o) {
-                                    doStatistics(extObj.exp, columnsName, $("#TB_" + extObj.AttrOfOper, parent.document), $("#TB_" + extObj.DaXieAttrOfOper, parent.document));
-                                    //是否使用合计计算其他值
-                                    var funcName = extObj.Tag1 || "";
-                                    if (extObj.Tag == "1" && funcName != "") {
-                                        DBAccess.RunFunctionReturnStr(extObj.Tag1);
-                                    }
-                                });
-                                if (i == 0) {
-                                    $(e).trigger("change");
-                                }
-                            });
-                    }
-
+                            //是否使用合计计算其他值
+                            var funcName = extObj.Tag1 || "";
+                            if (extObj.Tag == "1" && funcName != "") {
+                                DBAccess.RunFunctionReturnStr(extObj.Tag1);
+                            }
+                        });
+                        if (i == 0) {
+                            $(e).trigger("change");
+                        }
+                    });
                 });
             }
         }
@@ -1550,7 +1546,6 @@
         * @param template 统计单元格jquery对象
         */
         function doStatistics(exp, name, template, DXTemplate) {
-            debugger
             var childTableElements = [];
             var queryExp = "input[name=" + name + "]"
             if (window.parent) {

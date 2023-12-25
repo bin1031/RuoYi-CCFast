@@ -141,9 +141,11 @@
 
             if (mypk != null && mypk != undefined && mypk != "") {
                 en.SetPKVal(mypk);
+                en.EventID = en.FK_Event;
                 en.Update();
             } else {
-                en.SetPKVal(en.FK_Event + Math.random());
+                en.SetPKVal(en.FK_Event + "_" + Math.random());
+                en.EventID = en.FK_Event;
                 en.Insert();
             }
 
@@ -194,8 +196,8 @@
 
 </head>
 <body>
-    <div class="container-full">
-        <div class="attrnode-bar-header">
+<div class="container-full">
+    <div class="attrnode-bar-header">
             <span class="pull-right">
 
                 <button id="Btn_Save" name="Btn_Save" value="保存" onclick="Save();">保存</button>
@@ -203,138 +205,138 @@
                 <button id="Btn_Help" name="Button1" value="帮助" onclick="Help();">帮助</button>
 
             </span>
-            <strong>新增事件</strong>
-        </div>
-        <form id="cc">
-
-            <div style="position:relative;">
-                <table style="width: 100%;" id="Table2" class="table">
-                    <tr>
-                        <td>
-                            事件类型
-                        </td>
-                        <td>
-                            <select id="DDL_FK_Event" name="DDL_FK_Event">
-                                <option value="WorkArrive">工作到达</option>
-                                <option value="SendWhen" selected="selected">当节点发送前</option>
-                                <option value="SendSuccess">节点发送成功时</option>
-                                <option value="SendError">节点发送失败时</option>
-                                <option value="ReturnBefore">当节点退回前</option>
-                                <option value="ReturnAfter">当节点退回后</option>
-                                <option value="UndoneBefore">当节点撤销发送前</option>
-                                <option value="UndoneAfter">当节点撤销发送后</option>
-                                <option value="WhenReadWork">工作打开后</option>
-                            </select>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
-                            执行内容类型
-                        </td>
-                        <td>
-                            <select id="DDL_EventDoType" name="DDL_EventDoType" onchange="doChangeContent(this)">
-                            </select>
-                        </td>
-                    </tr>
-
-                    <tr id="DBSrc">
-                        <td>
-                            数据源
-                        </td>
-                        <td>
-                            <select id="DDL_FK_DBSrc" name="DDL_FK_DBSrc"></select>
-                            <a href="#" onclick="CRUDSFDBSrcs()">维护数据源</a>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
-                            执行内容<br />
-                            支持ccbpm表达式
-                        </td>
-                        <td>
-                            <textarea id="TB_Doc" name="TB_Doc" style="display: none; width: 98%;"></textarea>
-                            <!-- 其它事件 -->
-                            <select id="DDL_Doc" name="DDL_Doc" style="display: none;">
-                            </select>
-                            <!-- 业务单元 -->
-                            <span id="sp_webapi" style="color:blue">调用事件时，无论成功与否，都不会影响流程正常运行，如果需要阻断流程执行，请自定义方法，比如抛出异常</span>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td colspan="1">
-                            执行成功信息提示(可为空)
-                        </td>
-                        <td colspan="1">
-                            <input type="text" id="TB_MsgOK" name="TB_MsgOK" />
-                        </td>
-                    </tr>
-                    <tr>
-                        <td colspan="1">
-                            执行失败时提示(可为空)
-                        </td>
-                        <td>
-                            <input type="text" id="TB_MsgError" name="TB_MsgError" />
-                        </td>
-                    </tr>
-                </table>
-
-                <br />
-
-                <fieldset>
-
-                    <legend id="help"></legend>
-                    <ul>
-                        <li>执行的结果如果不符合预想结果，可以直接throw出异常，我们调用的时候会抛出异常，终止程序继续运行.</li>
-                        <li>返回其他的信息的时候系统就会提示出来.</li>
-
-                        <li>执行的内容,支持ccbpm的表达式.比如: UPDATE XXX SET xxxx=@MyFiledName </li>
-
-                    </ul>
-                    <legend>关于url</legend>
-                    <ul>
-                        <li>请正确的配置一个url地址 </li>
-                        <li>如果该url地址在本机上，您需要配置绝对路径就好,比如：  /DataUser/xxx.jsp </li>
-                        <li>如果是另外的服务器，请使用绝对的路径，比如 : http://192.168.1.111/xxx.jsp  </li>
-                        <li> 系统会在您的url上面增加WorkID, UserNo, SID 等参数.  </li>
-                        <li> 比如1：您配置的是 /DataUser/xxx.jsp 系统解析执行的时候会是 /DataUser/xxx.jsp?WorkID=1101&UserNo=zhangsan&Token=xxxxxxxx </li>
-                        <li> 比如：您配置的是 /DataUser/xxx.jsp?DoType=xxx 系统解析执行的时候会是 /DataUser/xxx.jsp?DoType=xxx&WorkID=1101&UserNo=zhangsan&Token=xxxxxxxx </li>
-                        <li>根据WorkID您可以获取您所需要的其他参数。  </li>
-                    </ul>
-
-                    <legend>关于EventBase类</legend>
-                    <ul>
-                        <li>它是一个子类，按照要求，从基类上集成下来并且写入到与bp的包名或者命名空间里，如下图：</li>
-                        <li>java 与.net 一样语法与基类名称：</li>
-                        <li><img src="ActionDtl.png" id="HelpImg" class="HelpImg" /></li>
-                    </ul>
-
-                    <legend>SQL表达式</legend>
-                    <ul>
-                        <li>1. 支持ccbpm表达式,什么是bpm表达式,请参考. </li>
-                        <li>2. 支持 @PTable 表达式, 比如: UPDATE @PTable SET MyFile1='@WebUser.No' WHERE OID=@WorkID </li>
-                    </ul>
-                    <legend>存储过程</legend>
-                    <ul>
-                        <li>1. 支持 @WebUser.No 表达式, 比如: EXECUTE P_ChangeUserDeptName @_userNo='@WebUser.No',@_orgNo='@WebUser.OrgNo'; </li>
-                    </ul>
-
-                    <legend>关于WebAPI</legend>
-                    <ul>
-                        <li>1. WebAPI的输入格式：@WebApiHost/DataUser/FrmEvent?id=51184 </li>
-                        <li>2. 接口地址支持固定参数，或者ccbpm内置参数，或者流程表单参数，比如:http://demo.ccflow.org/DataUser/FrmEvent?id=@FK_Node </li>
-                        <li>3. 调用事件时，无论成功与否，都不会影响流程正常运行，如果需要阻断流程执行，请自定义方法，比如抛出异常。</li>
-                        <li><img src="WebAPI.png" id="HelpImg" class="HelpImg" /></li>
-                    </ul>
-
-                </fieldset>
-            </div>
-
-
-        </form>
-
+        <strong>新增事件</strong>
     </div>
+    <form id="cc">
+
+        <div style="position:relative;">
+            <table style="width: 100%;" id="Table2" class="table">
+                <tr>
+                    <td>
+                        事件类型
+                    </td>
+                    <td>
+                        <select id="DDL_FK_Event" name="DDL_FK_Event">
+                            <option value="WorkArrive">工作到达</option>
+                            <option value="SendWhen" selected="selected">当节点发送前</option>
+                            <option value="SendSuccess">节点发送成功时</option>
+                            <option value="SendError">节点发送失败时</option>
+                            <option value="ReturnBefore">当节点退回前</option>
+                            <option value="ReturnAfter">当节点退回后</option>
+                            <option value="UndoneBefore">当节点撤销发送前</option>
+                            <option value="UndoneAfter">当节点撤销发送后</option>
+                            <option value="WhenReadWork">工作打开后</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        执行内容类型
+                    </td>
+                    <td>
+                        <select id="DDL_EventDoType" name="DDL_EventDoType" onchange="doChangeContent(this)">
+                        </select>
+                    </td>
+                </tr>
+
+                <tr id="DBSrc">
+                    <td>
+                        数据源
+                    </td>
+                    <td>
+                        <select id="DDL_FK_DBSrc" name="DDL_FK_DBSrc"></select>
+                        <a href="#" onclick="CRUDSFDBSrcs()">维护数据源</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        执行内容<br />
+                        支持ccbpm表达式
+                    </td>
+                    <td>
+                        <textarea id="TB_Doc" name="TB_Doc" style="display: none; width: 98%;"></textarea>
+                        <!-- 其它事件 -->
+                        <select id="DDL_Doc" name="DDL_Doc" style="display: none;">
+                        </select>
+                        <!-- 业务单元 -->
+                        <span id="sp_webapi" style="color:blue">调用事件时，无论成功与否，都不会影响流程正常运行，如果需要阻断流程执行，请自定义方法，比如抛出异常</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="1">
+                        执行成功信息提示(可为空)
+                    </td>
+                    <td colspan="1">
+                        <input type="text" id="TB_MsgOK" name="TB_MsgOK" />
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="1">
+                        执行失败时提示(可为空)
+                    </td>
+                    <td>
+                        <input type="text" id="TB_MsgError" name="TB_MsgError" />
+                    </td>
+                </tr>
+            </table>
+
+            <br />
+
+            <fieldset>
+
+                <legend id="help"></legend>
+                <ul>
+                    <li>执行的结果如果不符合预想结果，可以直接throw出异常，我们调用的时候会抛出异常，终止程序继续运行.</li>
+                    <li>返回其他的信息的时候系统就会提示出来.</li>
+
+                    <li>执行的内容,支持ccbpm的表达式.比如: UPDATE XXX SET xxxx=@MyFiledName </li>
+
+                </ul>
+                <legend>关于url</legend>
+                <ul>
+                    <li>请正确的配置一个url地址 </li>
+                    <li>如果该url地址在本机上，您需要配置绝对路径就好,比如：  /DataUser/xxx.jsp </li>
+                    <li>如果是另外的服务器，请使用绝对的路径，比如 : http://192.168.1.111/xxx.jsp  </li>
+                    <li> 系统会在您的url上面增加WorkID, UserNo, SID 等参数.  </li>
+                    <li> 比如1：您配置的是 /DataUser/xxx.jsp 系统解析执行的时候会是 /DataUser/xxx.jsp?WorkID=1101&UserNo=zhangsan&Token=xxxxxxxx </li>
+                    <li> 比如：您配置的是 /DataUser/xxx.jsp?DoType=xxx 系统解析执行的时候会是 /DataUser/xxx.jsp?DoType=xxx&WorkID=1101&UserNo=zhangsan&Token=xxxxxxxx </li>
+                    <li>根据WorkID您可以获取您所需要的其他参数。  </li>
+                </ul>
+
+                <legend>关于EventBase类</legend>
+                <ul>
+                    <li>它是一个子类，按照要求，从基类上集成下来并且写入到与bp的包名或者命名空间里，如下图：</li>
+                    <li>java 与.net 一样语法与基类名称：</li>
+                    <li><img src="ActionDtl.png" id="HelpImg" class="HelpImg" /></li>
+                </ul>
+
+                <legend>SQL表达式</legend>
+                <ul>
+                    <li>1. 支持ccbpm表达式,什么是bpm表达式,请参考. </li>
+                    <li>2. 支持 @PTable 表达式, 比如: UPDATE @PTable SET MyFile1='@WebUser.No' WHERE OID=@WorkID </li>
+                </ul>
+                <legend>存储过程</legend>
+                <ul>
+                    <li>1. 支持 @WebUser.No 表达式, 比如: EXECUTE P_ChangeUserDeptName @_userNo='@WebUser.No',@_orgNo='@WebUser.OrgNo'; </li>
+                </ul>
+
+                <legend>关于WebAPI</legend>
+                <ul>
+                    <li>1. WebAPI的输入格式：@WebApiHost/DataUser/FrmEvent?id=51184 </li>
+                    <li>2. 接口地址支持固定参数，或者ccbpm内置参数，或者流程表单参数，比如:http://demo.ccflow.org/DataUser/FrmEvent?id=@FK_Node </li>
+                    <li>3. 调用事件时，无论成功与否，都不会影响流程正常运行，如果需要阻断流程执行，请自定义方法，比如抛出异常。</li>
+                    <li><img src="WebAPI.png" id="HelpImg" class="HelpImg" /></li>
+                </ul>
+
+            </fieldset>
+        </div>
+
 
     </form>
+
+</div>
+
+</form>
 
 
 </body>

@@ -114,7 +114,6 @@ function LoadFrmDataAndChangeEleStyle(frmData, attrs) {
             if (!!mapAttr.Tip && mapAttr.UIIsEnable == "1" && pageData.IsReadonly != "1") {
                 $('#TB_' + mapAttr.KeyOfEn).attr("placeholder", mapAttr.Tip);
                 $('#TB_' + mapAttr.KeyOfEn).on("focus", function () {
-                    debugger
                     var elementId = this.id;
                     layer.tips("<span style='color:black;'>" + $(this).attr("placeholder") + "</span>", '#' + elementId, { tips: [3, "#fff"] });
                     $(".layui-layer-tips").css("box-shadow", "1px 1px 50px rgb(0 0 0 / 30%)");
@@ -722,8 +721,22 @@ function AfterBindEn_DealMapExt(frmData) {
                     break;
 
                 case "MultipleChoiceSearch"://搜索多选
-                    if (mapAttr.UIIsEnable == 0 || isReadonly == true)
+                    if (mapAttr.UIIsEnable == 0 || isReadonly == true){
+                        var val = $("#TB_"+mapAttr.KeyOfEn).val();
+                        if(!!val){
+                            val =val+",";
+                            var selects = new Entities("BP.Sys.FrmEleDBs");
+                            selects.Retrieve("EleID", mapAttr.KeyOfEn, "RefPKVal", pageData.WorkID || pageData.OID);
+                            var vals = [];
+                            selects.TurnToArry().forEach(item=>{
+                                if(val.indexOf(item.Tag1+",")!=-1)
+                                    vals.push(item.Tag2);
+                            })
+                            if(vals.length!=0)
+                                $("#TB_"+mapAttr.KeyOfEn).val(vals.join(","));
+                        }
                         break;
+                    }
 
                     var isLoad = true;
                     $("#TB_" + mapAttr.KeyOfEn).hide();
@@ -759,7 +772,7 @@ function AfterBindEn_DealMapExt(frmData) {
                                     valTexts[i] = obj.Name;
                                 })
                                 var elID = data.el.replace("mapExt", "TB");
-                                $(elID).val(valTexts.join(","));
+                                $(elID).val(vals.join(","));
                                 SaveFrmEleDBs(arr, elID.replace("#TB_", ""), mapExt);
                             },
                             remoteMethod: function (val, cb, show) {
@@ -770,17 +783,20 @@ function AfterBindEn_DealMapExt(frmData) {
                                 var mapExt = new Entity("BP.Sys.MapExt", this.mapExt);
                                 //选中的值
                                 var selects = new Entities("BP.Sys.FrmEleDBs");
-                                selects.Retrieve("FK_MapData", mapExt.FK_MapData, "EleID", mapExt.AttrOfOper, "RefPKVal", pageData.WorkID);
+                                selects.Retrieve("FK_MapData", mapExt.FK_MapData, "EleID", mapExt.AttrOfOper, "RefPKVal", pageData.WorkID || pageData.OID);
                                 var dt = GetDataTableByDB(mapExt.Doc, mapExt.DBType, mapExt.FK_DBSrc, val, mapExt, "Doc");
                                 var data = [];
+                                var vals ="";
                                 dt.forEach(function (item) {
                                     data.push({
                                         No: item.No,
                                         Name: item.Name,
                                         selected: IsHaveSelect(item.No, selects)
                                     })
+                                    vals+=IsHaveSelect(item.No, selects)?item.No+",":'';
                                 })
                                 cb(data);
+                                $("#TB_"+mapExt.AttrOfOper).val(vals);
                             },
 
                         })
@@ -1044,6 +1060,7 @@ function SetRadioSelectMapExt(mapExts, mapAttr, selectVal, isEnableJS, model, fr
                 isFullData = isFullData == undefined || isFullData == "" || isFullData != "1" ? false : true;
                 if (isFullData == true)
                     DDLFullCtrl(selectVal, "DDL_" + mapExt.AttrOfOper, mapExt.MyPK);
+                layui.form.render();
                 break;
             case "BindFunction"://绑定函数
                 if (tag == true) {
@@ -1059,6 +1076,7 @@ function SetRadioSelectMapExt(mapExts, mapAttr, selectVal, isEnableJS, model, fr
                 if (ddlPerant.length == 0 || ddlChild.length == 0)
                     break;
                 DDLAnsc(selectVal, "DDL_" + mapExt.AttrsOfActive, mapExt);
+                layui.form.render();
                 break;
             case "FieldNameLink":
                 if (tag == true)
@@ -1067,13 +1085,14 @@ function SetRadioSelectMapExt(mapExts, mapAttr, selectVal, isEnableJS, model, fr
                 if (mapExt.DoWay == 0)
                     break;
                 $("#Lab_" + mapAttr.KeyOfEn).wrap($('<a href="javascript:void(0)" onclick="GetFieldNameLink(\'' + mapAttr.Name + '\',\'' + mapExt.MyPK + '\')"></a>'));
+                layui.form.render();
                 break;
             default:
                 layer.alert(mapAttr.Name + "字段扩展属性" + mapExt.ExtType + "该类型还未解析，请反馈给开发人员");
                 break;
         }
     })
-    layui.form.render();
+    
 }
 /**
  * 时间字段扩展属性的解析
@@ -2179,7 +2198,7 @@ function DtlFrm(ensName, refPKVal, pkVal, frmType, InitPage) {
         } else {
             alert("请手动刷新表单");
         }
-    });
+    },null,1,false);
 }
 
 function GetParentParams() {
@@ -2317,9 +2336,15 @@ function checkBlanks() {
                 if (ele.attr('type') == "text") {
                     if (ele.val() == "") {
                         checkBlankResult = false;
-                        ele.addClass('errorInput');
+                        if(ele.is(":hidden")==true && $("#mapExt_"+keyofen).length!=0)
+                            $("#mapExt_"+keyofen).addClass('errorInput');
+                        else
+                            ele.addClass('errorInput');
                     } else {
-                        ele.removeClass('errorInput');
+                        if(ele.is(":hidden")==true && $("#mapExt_"+keyofen).length!=0)
+                            $("#mapExt_"+keyofen).removeClass('errorInput');
+                        else
+                            ele.removeClass('errorInput');
                     }
                 }
 

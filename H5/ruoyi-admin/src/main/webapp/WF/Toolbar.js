@@ -1951,7 +1951,8 @@ function HelpAlter() {
 //打印Html
 function printHtml() {
    if (typeof isFool != "undefined" && isFool == true) {
-        initModal("PackUp_html");
+        //initModal("PackUp_html");
+        window.open(ccbpmPath + "/WF/WorkOpt/Packup.htm?FileType=html&FK_Node=" + paramData.FK_Node + "&FID=" + paramData.FID + "&WorkID=" + paramData.WorkID + "&FK_Flow=" + paramData.FK_Flow + "&Info=&s=" + Math.random());
         return;
     }
     //判断是否打印单表单

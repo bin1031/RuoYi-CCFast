@@ -7,10 +7,6 @@ import bp.sys.*;
 import bp.pub.*;
 import bp.difference.*;
 import bp.tools.StringUtils;
-import org.springframework.web.context.request.RequestAttributes;
-import org.springframework.web.context.request.RequestContextHolder;
-import org.springframework.web.context.request.ServletRequestAttributes;
-
 import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
 import java.net.URLDecoder;
@@ -21,6 +17,12 @@ import java.util.*;
  */
 public class WebUser {
 //   public static Hashtable htWebUser=null;
+
+    private static String currentUser = "";
+
+    public static void setCurrentUser(String no){
+        currentUser = no;
+    }
 
     /**
      * 更改一个人当前登录的主要部门
@@ -90,18 +92,17 @@ public class WebUser {
             SystemConfig.setIsBSsystem(true);
         }
 
-        if (SystemConfig.getIsBSsystem()) {
+        if (SystemConfig.isBSsystem()) {
             bp.sys.base.Glo.WriteUserLog(em.getNo(), "登录");
         }
         HashMap<String, String> ht = new HashMap<>();
         //存储WebUser信息
-        ht.put("No", em.getNo());
+        ht.put("No", em.getUserID());
         ht.put("Name", em.getName());
 
         // 增加他的orgNo
         if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single) {
-            ht.put("OrgNo",
-                    DBAccess.RunSQLReturnString("SELECT OrgNo FROM Port_Emp WHERE No='" + em.getNo() + "'"));
+            ht.put("OrgNo",em.getOrgNo());
         }
 
         if (DataType.IsNullOrEmpty(authNo) == false) {
@@ -112,60 +113,88 @@ public class WebUser {
             ht.put("AuthName", "");
         }
 
+        //解决没有部门编号的问题.
+        if (DataType.IsNullOrEmpty(em.getOrgNo()) == false && DataType.IsNullOrEmpty(em.getDeptNo()) == true)
+        {
+            bp.port.DeptEmp de = new bp.port.DeptEmp();
+            de.SetValByKey("FK_Dept", em.getOrgNo());
+            de.SetValByKey("FK_Emp", em.getNo());
+            de.SetValByKey("OrgNo", em.getOrgNo());
+            de.Insert();
+            // em.FK_Dept = em.OrgNo;
+        }
+
         /// 解决部门的问题.
-        if (DataType.IsNullOrEmpty(em.getFK_Dept()) == true) {
+        if (DataType.IsNullOrEmpty(em.getDeptNo()) == true) {
             String sql = "";
 
-            sql = "SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Emp='" + em.getNo() + "'";
+                sql = "SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Emp='" + em.getNo() + "'";
 
             String deptNo = DBAccess.RunSQLReturnString(sql);
             if (DataType.IsNullOrEmpty(deptNo) == true) {
-                sql = "SELECT FK_Dept FROM Port_Emp WHERE No='" + em.getNo() + "'";
-                deptNo = DBAccess.RunSQLReturnString(sql);
-                if (DataType.IsNullOrEmpty(deptNo) == true) {
-                    throw new RuntimeException("@登录人员(" + em.getNo() + "," + em.getName() + ")没有维护部门...");
+                if ("Guest".equals(em.getNo()) == true)
+                {
+                    if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+                    {
+                        bp.port.DeptEmp de = new bp.port.DeptEmp();
+                        de.SetValByKey("FK_Dept", "ccs");
+                        de.SetValByKey("FK_Emp", "Guest");
+                        de.Insert();
+                    }
+                }
+                else
+                {
+                    if (DataType.IsNullOrEmpty(deptNo) == true)
+                        throw new Exception("@登录人员(" + em.getUserID() + "," + em.getName() + ")没有维护部门." + sql);
                 }
             } else {
                 // 调用接口更改所在的部门.
                 WebUser.ChangeMainDept(em.getNo(), deptNo);
+                em.SetValByKey("FK_Dept", deptNo);
             }
         }
 
         bp.port.Dept dept = new Dept();
-        dept.setNo(em.getFK_Dept());
+        dept.SetValByKey("No", em.getDeptNo());
         if (dept.RetrieveFromDBSources() == 0) {
             throw new RuntimeException(
-                    "@登录人员(" + em.getNo() + "," + em.getName() + ")没有维护部门,或者部门编号{" + em.getFK_Dept() + "}不存在.");
+                    "@登录人员(" + em.getUserID() + "," + em.getName() + ")没有维护部门,或者部门编号{" + em.getDeptNo() + "}不存在.");
         }
-
         /// 解决部门的问题.
 
-        ht.put("FK_Dept", em.getFK_Dept());
-        ht.put("FK_DeptName", em.getFK_DeptText());
+        ht.put("FK_Dept", em.getDeptNo());
+        ht.put("FK_DeptName", em.getDeptText());
 
         ht.put("SysLang", lang);
-        if(SystemConfig.getRedisIsEnable()){
+
+        //判断是否启用Redis
+        if(SystemConfig.getRedisIsEnable()==true){
             String ip = getIp();
             if (!StringUtils.isBlank(ip)) {
                 ContextHolderUtils.getRedisUtils().set(false, SystemConfig.getRedisCacheKey("WebUser_" + ip), ht,300);
             }
         }else{
             for (java.util.Map.Entry<String, String> next: ht.entrySet()) {
+
                 WebUser.setItemValue(next.getKey(),next.getValue());
             }
         }
 
-        if (SystemConfig.getIsBSsystem()) {
+        if (SystemConfig.isBSsystem()) {
 
             // cookie操作，为适应不同平台，统一使用HttpContextHelper
-            ContextHolderUtils.addCookie("No", em.getNo());
+            ContextHolderUtils.addCookie("No", em.getUserID());
             if (isRememberMe) {
                 ContextHolderUtils.addCookie("IsRememberMe", "1");
             } else {
                 ContextHolderUtils.addCookie("IsRememberMe", "0");
             }
 
-            ContextHolderUtils.addCookie("FK_Dept", em.getFK_Dept());
+            ContextHolderUtils.addCookie("FK_Dept", em.getDeptNo());
+
+            //设置组织编号.
+            if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
+                ContextHolderUtils.addCookie("OrgNo", em.getOrgNo());
 
             ContextHolderUtils.addCookie("Tel", em.getTel());
             ContextHolderUtils.addCookie("Lang", lang);
@@ -177,12 +206,8 @@ public class WebUser {
             if (authName == null) {
                 authName = "";
             }
-
         }
     }
-
-
-    ///#region 静态方法
 
     /**
      * 通过key,取出session.
@@ -258,13 +283,13 @@ public class WebUser {
             if(SystemConfig.getRedisIsEnable()==false){
                 WebUser.setNo("");
                 WebUser.setName("");
-                WebUser.setFK_Dept("");
-                WebUser.setFK_DeptName("");
+                WebUser.setDeptNo("");
+                WebUser.setDeptName("");
                 WebUser.setSID("");
                 WebUser.setAuth("");
                 WebUser.setSysLang("");
             }
-            if (SystemConfig.getIsBSsystem()) {
+            if (SystemConfig.isBSsystem()) {
 
                 ContextHolderUtils.addCookie("No", "");
                 ContextHolderUtils.addCookie("Name", "");
@@ -302,7 +327,11 @@ public class WebUser {
         return GetValFromCookie(item, null, true);
     }
 
-    public static void setItemValue(String item, String value) {
+    public static void setItemValue(String item, String value)  {
+        if (value==null || value=="" )
+            value="null";
+        value=value.replace(" ","");
+
         if(SystemConfig.getRedisIsEnable()){
             String ip = getIp();
             if (StringUtils.isBlank(ip)) {
@@ -321,6 +350,8 @@ public class WebUser {
             }
             return;
         }
+
+        ContextHolderUtils.addCookie(item, value.trim());
         SetSessionByKey(item, value.trim());
 
     }
@@ -332,18 +363,18 @@ public class WebUser {
     /**
      * 部门名称
      */
-    public static String getFK_DeptName() {
+    public static String getDeptName() {
         return getItemValue("FK_DeptName");
     }
 
-    public static void setFK_DeptName(String value) throws Exception {
+    public static void setDeptName(String value) throws Exception {
         setItemValue("FK_DeptName", value);
     }
 
     /**
      * 部门全称
      */
-    public static String getFK_DeptNameOfFull() {
+    public static String getDeptNameOfFull() {
         String val = getItemValue("FK_DeptNameOfFull");
 		if (DataType.IsNullOrEmpty(val))
 		{
@@ -352,23 +383,23 @@ public class WebUser {
 
 				Paras ps = new Paras();
 				ps.SQL = "SELECT NameOfPath FROM Port_Dept WHERE No =" + ps.getDBStr() + "No";
-				ps.Add("No", WebUser.getFK_Dept());
+				ps.Add("No", WebUser.getDeptNo());
 				val = DBAccess.RunSQLReturnStringIsNull(ps, null);
 				if (DataType.IsNullOrEmpty(val))
-					val = WebUser.getFK_DeptName();
+					val = WebUser.getDeptName();
 
-				WebUser.setFK_DeptNameOfFull(val);
+				WebUser.setDeptNameOfFull(val);
 				return val;
 			}
 			catch (java.lang.Exception e)
 			{
-				val = WebUser.getFK_DeptName();
+				val = WebUser.getDeptName();
 			}
 		}
 		return val;
     }
 
-    public static void setFK_DeptNameOfFull(String value) throws Exception {
+    public static void setDeptNameOfFull(String value) throws Exception {
         setItemValue("FK_DeptNameOfFull", value);
     }
 
@@ -376,8 +407,9 @@ public class WebUser {
      * 令牌
      */
     public static String getToken() {
-        return getIp();
-        //return GetValFromCookie("Token", null, false);
+        if(SystemConfig.getRedisIsEnable())
+            return getIp();
+        return getItemValue("Token");
     }
 
     public static void setToken(String value) throws Exception {
@@ -400,7 +432,7 @@ public class WebUser {
     /**
      * 当前登录人员的部门
      */
-    public static String getFK_Dept() {
+    public static String getDeptNo() {
         String val =  getItemValue("FK_Dept");
 		if (val == null)
 		{
@@ -423,7 +455,7 @@ public class WebUser {
 		return val;
     }
 
-    public static void setFK_Dept(String value){
+    public static void setDeptNo(String value){
         setItemValue("FK_Dept", value);
     }
 
@@ -432,12 +464,12 @@ public class WebUser {
      */
     public static String getDeptParentNo() throws Exception {
         String val = getItemValue("DeptParentNo");
-        if (val == null) {
-            if (bp.web.WebUser.getFK_Dept() == null) {
+        if (DataType.IsNullOrEmpty(val)) {
+            if (bp.web.WebUser.getDeptNo() == null) {
                 throw new RuntimeException("@err-001 DeptParentNo, FK_Dept 登录信息丢失。");
             }
 
-            Dept dept = new Dept(bp.web.WebUser.getFK_Dept());
+            Dept dept = new Dept(bp.web.WebUser.getDeptNo());
             bp.web.WebUser.setDeptParentNo(dept.getParentNo());
             return dept.getParentNo();
         }
@@ -513,7 +545,7 @@ public class WebUser {
      * param keyVals
      */
     public static void SetValToCookie(String keyVals) {
-        if (SystemConfig.getIsBSsystem() == false) {
+        if (SystemConfig.isBSsystem() == false) {
             return;
         }
         AtPara ap = new AtPara(keyVals);
@@ -523,17 +555,25 @@ public class WebUser {
     }
 
     public static boolean getIsAdmin() {
-        if (WebUser.getNo() != null && WebUser.getNo().equals("admin")) {
+        if (WebUser.getNo() != null && WebUser.getNo().equals("admin"))
             return true;
+
+        try{
+            if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single) {
+                GloVar gloVar = new GloVar();
+                gloVar.setNo(WebUser.getDeptNo() + "_" + WebUser.getNo() + "_Adminer");
+                if(gloVar.RetrieveFromDBSources()==0)
+                    return false; //单机版.
+                return true;
+            }
+        }catch(Exception e){
+            throw new RuntimeException(e.getMessage());
         }
 
-        if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single) {
-            return false; // 单机版.
-        }
 
         // SAAS版本. 集团版
         if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single) {
-            String sql = "SELECT FK_Emp FROM Port_OrgAdminer WHERE FK_Emp='" + WebUser.getNo() + "' AND OrgNo='"
+            String sql = "SELECT FK_Emp FROM Port_OrgAdminer WHERE FK_Emp='" + WebUser.getUserID() + "' AND OrgNo='"
                     + WebUser.getOrgNo() + "'";
             if (DBAccess.RunSQLReturnTable(sql).Rows.size() == 0) {
                 return false;
@@ -548,6 +588,11 @@ public class WebUser {
      */
     public static String getNo() {
         return getItemValue("No");
+    }
+    public static String getUserID() {
+        if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+            return WebUser.getOrgNo() + "_" + WebUser.getNo();
+        return WebUser.getNo();
     }
 
     public static void setNo(String value) throws Exception {
@@ -596,10 +641,10 @@ public class WebUser {
     public static void UpdateSIDAndOrgNoSQL() throws Exception {
         String sql = "";
         if (DBAccess.IsView("Port_Emp") == false) {
-            sql = "UPDATE Port_Emp SET OrgNo='" + WebUser.getOrgNo() + "', FK_Dept='" + WebUser.getFK_Dept() + "' WHERE No='" + WebUser.getNo() + "'";
+            sql = "UPDATE Port_Emp SET OrgNo='" + WebUser.getOrgNo() + "', FK_Dept='" + WebUser.getDeptNo() + "' WHERE No='" + WebUser.getNo() + "'";
             DBAccess.RunSQL(sql);
 
-            sql = "UPDATE WF_Emp SET OrgNo='" + WebUser.getOrgNo() + "', FK_Dept='" + WebUser.getFK_Dept() + "' WHERE No='" + WebUser.getNo() + "'";
+            sql = "UPDATE WF_Emp SET OrgNo='" + WebUser.getOrgNo() + "', FK_Dept='" + WebUser.getDeptNo() + "' WHERE No='" + WebUser.getNo() + "'";
             DBAccess.RunSQL(sql);
             return;
         }
@@ -611,7 +656,7 @@ public class WebUser {
         }
         //      throw new Exception("err@系统管理员缺少全局配置变量 AppSetting UpdateSIDAndOrgNoSQL ");
 
-        sql = sql.replace("@FK_Dept", WebUser.getFK_Dept());
+        sql = sql.replace("@FK_Dept", WebUser.getDeptNo());
         sql = sql.replace("@OrgNo", WebUser.getOrgNo());
         sql = sql.replace("@Token", WebUser.getToken());
         sql = sql.replace("@No", WebUser.getNo());
@@ -757,6 +802,9 @@ public class WebUser {
     public static Stations getHisStations() throws Exception {
         Stations sts = new Stations();
         QueryObject qo = new QueryObject(sts);
+        if(SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+            qo.AddWhereInSQL("No", "SELECT FK_Station FROM Port_DeptEmpStation WHERE FK_Emp='" +WebUser.getUserID()+ "'");
+        else
         qo.AddWhereInSQL("No", "SELECT FK_Station FROM Port_DeptEmpStation WHERE FK_Emp='" + WebUser.getNo() + "'");
         qo.DoQuery();
 
@@ -816,6 +864,14 @@ public class WebUser {
             Object obj = ContextHolderUtils.getRequest().getAttribute("Token");
             if(obj!=null)
                 cookieValue = obj.toString();
+        }
+        if(DataType.IsNullOrEmpty(cookieValue) == true){
+            try {
+                bp.wf.port.WFEmp emp = new bp.wf.port.WFEmp(currentUser);
+                cookieValue = emp.GetParaString("Token_PC"); //获得token.
+            }catch (Exception e){
+                e.printStackTrace();
+            }
         }
         return cookieValue;
     }

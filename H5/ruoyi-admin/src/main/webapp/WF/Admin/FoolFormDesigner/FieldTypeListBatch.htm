@@ -89,7 +89,7 @@
                 $("#TB_UIVisible_" + (idx + 1) ).val(attr.UIVisible);
                 $("#TB_UIIsInput_" + (idx + 1)).val(attr.UIIsInput);
                 //勾选(1)是可编辑，取消勾选(0)是不可编辑
-                if (attr.UIIsEnable == 1) {
+                if (attr.UIIsEnable == 0) {
                     $("#TB_UIIsEnable_" + (idx + 1)).prop("checked", "true");
                 }
                 if (attr.UIVisible == 1) {
@@ -211,9 +211,9 @@
                         mapAttr.MyDataType = tdArr.eq(4).find('select').val();
                         mapAttr.MaxLen = tdArr.eq(5).find('input').val();
                         if (tdArr.eq(6).find("input:checkbox:checked").prop('checked')==true) {
-                            mapAttr.UIIsEnable = 1;
-                        } else {
                             mapAttr.UIIsEnable = 0;
+                        } else {
+                            mapAttr.UIIsEnable = 1;
                         }
                         if (tdArr.eq(7).find("input:checkbox:checked").prop('checked')==true) {
                             mapAttr.UIVisible = 1;

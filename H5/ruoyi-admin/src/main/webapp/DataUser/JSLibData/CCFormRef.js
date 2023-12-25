@@ -190,3 +190,90 @@ function IsSaveDtl() {
 
     return regInput;
 }    
+
+function changeYxcd(){
+    if($("#DDL_YXCD").length!=0){
+        var val = $("#DDL_YXCD").val();
+        if(val=='0'){
+            //div显示隐藏
+            $("#DDL_SJYZCD>option").each(function() {
+                if (this.value == 0 || this.value == 1) {
+                    $(this).show();
+                } else {
+                    $(this).hide();
+                }
+
+                $('#DDL_SJYZCD').val(0);
+            });
+
+        }else if(val=='1'){
+            $("#DDL_SJYZCD>option").each(function(){
+                if(this.value==2 || this.value ==3){
+                    $(this).show();
+                }else{
+                    $(this).hide();
+                }
+                $('#DDL_SJYZCD').val(2);
+            });
+
+        }else if(val=='2'){
+            $("#DDL_SJYZCD>option").each(function(){
+                if(this.value==4){
+                    $(this).show();
+                }else{
+                    $(this).hide();
+                }
+                $('#DDL_SJYZCD').val(4);
+            });
+        }else if(val=='3'){
+            $("#DDL_SJYZCD>option").each(function(){
+                if(this.value==5){
+                    $(this).show();
+                }else{
+                    $(this).hide();
+                }
+                $('#DDL_SJYZCD').val(5);
+            });
+
+        }
+        return;
+    }
+    if($("input[name='RB_YXCD']:checked").val()=='0'){
+        //div显示隐藏
+        $("#DIV_SJYZCD").children("div").each(function (k) {
+    		if(k==0 || k == 1){
+    			$(this).show();
+    		}else{
+    			$(this).hide();
+    		}
+    		//$('input[name="RB_SJYZCD"]').attr('checked', false);
+        });
+        //$('#RB_SJYZCD_0').prop('checked',true);
+        $('#RB_SJYZCD_0').attr("checked", true);
+	
+    }else if($("input[name='RB_YXCD']:checked").val()=='1'){
+    	$("#DIV_SJYZCD").children("div").each(function (k) {
+    		if(k==2 || k == 3){
+    			$(this).show();
+    		}else{
+    			$(this).hide();
+    		}
+        });
+    }else if($("input[name='RB_YXCD']:checked").val()=='2'){
+    	$("#DIV_SJYZCD").children("div").each(function (k) {
+    		if(k==4){
+    			$(this).show();
+    		}else{
+    			$(this).hide();
+    		}
+        });
+    }else if($("input[name='RB_YXCD']:checked").val()=='3'){
+    	$("#DIV_SJYZCD").children("div").each(function (k) {
+    		if(k==5){
+    			$(this).show();
+    		}else{
+    			$(this).hide();
+    		}
+        });
+    }
+}
