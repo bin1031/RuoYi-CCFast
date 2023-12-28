@@ -13,7 +13,7 @@
 
 ## 如何使用？
  
-1. 新建数据库ry-vue 字符集 utf8mb4_general_ci
+1. 新建数据库ry-vue 字符集 utf8mb4_general_ci,导入sql/jflow_ruoyi.sql
 2. 修改application-druid.yml 账号密码配置
 3. 启动ruoyi-admin项目
 
