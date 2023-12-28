@@ -1,0 +1,1 @@
+import{a as t}from"./Form-bfae9c0b.js";import{bB as n,dU as m}from"./index-68beeb37.js";t.useInjectFormItemContext=n;t.ItemRest=m;t.install=function(e){return e.component(t.name,t),e.component(t.Item.name,t.Item),e.component(m.name,m),e};

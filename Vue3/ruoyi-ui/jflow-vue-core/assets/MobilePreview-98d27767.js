@@ -1,0 +1,1 @@
+import{e as t,o,j as a,k as e,D as r}from"./index-68beeb37.js";const _={class:"preview-wrapper"},c={class:"phone-wrapper"},n=["src"],i=t({__name:"MobilePreview",props:{url:{type:String,default:""}},setup(s){return(p,d)=>(o(),a("div",_,[e("div",c,[e("iframe",{class:"web-content",src:s.url}," ",8,n)])]))}});const f=r(i,[["__scopeId","data-v-d5a88f52"]]);export{f as default};

@@ -1,0 +1,10 @@
+var T=Object.defineProperty;var F=(s,e,r)=>e in s?T(s,e,{enumerable:!0,configurable:!0,writable:!0,value:r}):s[e]=r;var n=(s,e,r)=>(F(s,typeof e!="symbol"?e+"":e,r),r);var l=(s,e,r)=>new Promise((d,c)=>{var i=o=>{try{a(r.next(o))}catch(u){c(u)}},D=o=>{try{a(r.throw(o))}catch(u){c(u)}},a=o=>o.done?d(o.value):Promise.resolve(o.value).then(i,D);a((r=r.apply(s,e)).next())});import{d3 as f,d4 as K,as as E,cL as p}from"./index-68beeb37.js";class t{}n(t,"RefPKVal","RefPKVal"),n(t,"FK_Node","FK_Node"),n(t,"FK_Flow","FK_Flow"),n(t,"EventID","EventID"),n(t,"EventName","EventName"),n(t,"EventDoType","EventDoType"),n(t,"EventDoTypeT","EventDoTypeT"),n(t,"FK_DBSrc","FK_DBSrc"),n(t,"DoDoc","DoDoc"),n(t,"EventSource","EventSource"),n(t,"ShowAttrs","FK_Event,FK_EventT,EventName,EventDoTypeT,EventDoTypeT,FK_DBSrc,DoDoc");class B extends f{constructor(e){super("TS.Sys.SysEvent"),e&&(this.MyPK=e)}get HisUAC(){const e=new E;return e.IsDelete=!0,e.IsUpdate=!0,e.IsInsert=!0,e}get EnMap(){const e=new p("Sys_FrmEvent","系统事件");e.AddMyPK(),e.AddTBString(t.RefPKVal,null,"关联主键",!1,!1,0,100,10),e.AddTBInt(t.EventSource,0,"事件类型(0=表单事件,1=节点2=流程事件)",!1,!1);const r=`
+    #### 帮助
+    - 事件编号是一个固定的值.
+    - 流程事件:
+    - FlowOverBefore,FlowOverAfter等.
+    - 节点事件:
+    - SendWhen,SendErr,等.
+    - 表单事件:
+    - FrmLoadBefore,FrmLoadAfter等.
+    `;return e.AddTBString(t.EventID,null,"事件编号",!0,!0,0,100,100,!1,r),e.AddTBString(t.EventName,null,"事件名称",!0,!0,0,100,100),e.AddTBString("EventDoType",null,"执行类型",!0,!0,0,100,100),e.AddTBStringDoc(t.DoDoc,null,"执行内容",!0,!1,!1),e.AddTBStringDoc("DoDocT",null,"执行内容",!1,!1,!1),e.AddTBString(t.FK_DBSrc,null,"数据源",!0,!0,0,100,100),e.AddTBString("FrmID",null,"FrmID",!0,!0,0,100,100),e.AddTBString("FK_Flow",null,"FK_Flow",!0,!0,0,100,100),e.AddTBInt("FK_Node",0,"FK_Node",!0,!0),e.AddTBAtParas(4e3),this._enMap=e,this._enMap}beforeInsert(){return l(this,null,function*(){return this.EventSource=0,!0})}beforeUpdateInsertAction(){return l(this,null,function*(){return!0})}}class S extends K{get GetNewEntity(){return new B}constructor(){super()}}export{B as SysEvent,t as SysEventAttr,S as SysEvents};

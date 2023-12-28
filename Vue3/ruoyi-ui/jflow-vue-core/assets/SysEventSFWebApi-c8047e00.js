@@ -1,0 +1,12 @@
+var S=Object.defineProperty;var c=(r,e,t)=>e in r?S(r,e,{enumerable:!0,configurable:!0,writable:!0,value:t}):r[e]=t;var a=(r,e,t)=>(c(r,typeof e!="symbol"?e+"":e,t),t);var s=(r,e,t)=>new Promise((u,i)=>{var p=n=>{try{d(t.next(n))}catch(l){i(l)}},D=n=>{try{d(t.throw(n))}catch(l){i(l)}},d=n=>n.done?u(n.value):Promise.resolve(n.value).then(p,D);d((t=t.apply(r,e)).next())});import{d3 as A,as as m,cL as T}from"./index-68beeb37.js";import{SysEventAttr as o}from"./SysEvent-a3d35760.js";import{SFProcedure as P}from"./SFProcedure-409529dd.js";import"./SFDBSrc-b5a81cac.js";import"./BSEntity-04e1e554.js";import"./SFPara-c277d3d4.js";import"./MapAttr-b9cf931d.js";import"./Events-141c34ea.js";import"./SFParaSln-3a910d69.js";class x extends A{constructor(t){super("TS.Sys.SysEventSFWebApi");a(this,"Help",`
+  ####  帮助
+  - 请输入完整的url 比如: http:/ccbpm.cn:9090/xxx.do?xx=xx&WorkID=@WorkID&Token=@WwebUser.Token
+  - 内部参数格式: @WebUser.* 是当前登陆人员的信息.
+  - 表单参数: @+字段名, 比如审批金额: @SPJE   
+  - 流程参数： @WorkID , @NodeID  两个固定的参数.
+  ####  对于post模式.
+  - 请参考 post填写帮助.
+  ####  返回值格式.
+  - { code:200, msg:'执行成功'} 
+  - { code:500, msg:'执行失败'} 
+  `);t&&(this.MyPK=t)}get HisUAC(){const t=new m;return t.IsDelete=!1,t.IsUpdate=!0,t.IsInsert=!1,t}get EnMap(){const t=new T("Sys_FrmEvent","服务事件");return t.AddMyPK(),t.AddTBString(o.RefPKVal,null,"关键值",!1,!0,0,100,10),t.AddTBString(o.EventID,null,"事件标记",!0,!0,0,100,150),t.AddTBString(o.EventName,null,"事件名称",!0,!0,0,100,150),t.AddTBString(o.EventDoType,null,"执行标记",!0,!0,0,100,100),t.AddTBString(o.EventDoTypeT,null,"执行标记T",!0,!0,0,100,100),t.AddTBString("FrmID",null,"表单ID",!0,!0,0,100,10),t.AddTBString("FK_Flow",null,"流程编号",!0,!0,0,100,10),t.AddTBInt("FK_Node",0,"节点ID",!0,!0),t.AddTBString("DoDoc",null,"Url",!0,!1,0,800,100,!0,this.Help),t.AddDDLStringEnum("PostModel","Get","请求模式","@Get=Get模式@POST=Post模式",!0,""),t.AddTBStringDoc("DoDocT",null,"备注",!0,!1,!0,this.Help),t.AddGroupAttr("POST设置"),t.AddDDLStringEnum("ParaMoel","0","参数模式","@0=自定义模式@1=全量模式",!0,this.HelpParaModel),t.AddTBStringDoc("ParaDocs",null,"自定义数据内容",!0,!1,!0,this.Help),t.AddDDLStringEnum("ParaDTModel","1","数据格式","@0=From格式@1=JSON格式",!0,this.HelpParaModel),this._enMap=t,this._enMap}GenerParas(){return s(this,null,function*(){const t=new P(this.DoDoc);yield t.Retrieve();const u=this.MyPK;return yield t.AddSln(u,this.FrmID)})}beforeInsert(){return s(this,null,function*(){return!0})}beforeUpdateInsertAction(){return s(this,null,function*(){return!0})}}export{x as SysEventSFWebApi};

@@ -1,0 +1,1 @@
+import{bz as f,L as i,bA as m,al as v,i as b,bj as d,a7 as g,bh as h,m as S}from"./index-68beeb37.js";function E(n,u="value",c="change",o){const a=f(),s=a==null?void 0:a.emit,t=i({value:n[u]}),r=m(t),l=e=>{t.value=e};return v(()=>{t.value=n[u]}),[b({get(){return t.value},set(e){d(e,r.value)||(t.value=e,g(()=>{s==null||s(c,e,...h(S(o))||[])}))}}),l,r]}export{E as useRuleFormItem};

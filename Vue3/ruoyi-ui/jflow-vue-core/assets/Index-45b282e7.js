@@ -1,0 +1,1 @@
+import e from"./Comm-8ebc6bb9.js";import{e as o,v as t}from"./index-68beeb37.js";const n=o({name:"UniversalOptions",setup(){return()=>t(e)}}),m=Object.freeze(Object.defineProperty({__proto__:null,default:n},Symbol.toStringTag,{value:"Module"}));export{m as _};

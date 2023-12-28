@@ -1,0 +1,1 @@
+import{R as o}from"./index-68beeb37.js";function g(){const{VITE_GLOB_IS_THIRDPART_SYSTEM:e}=o(),n=()=>{if(e){const{origin:t,pathname:i}=window.location,r=t+i;return r.endsWith("/")?r.substring(0,r.length-1):r}return""};return{getUrlPrefix:n,getValidHashUrl:t=>n()+t}}export{g as useThirdPartUrl};

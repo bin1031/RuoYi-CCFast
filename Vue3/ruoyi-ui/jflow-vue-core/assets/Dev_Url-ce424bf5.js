@@ -1,0 +1,1 @@
+import{e as a,D as o,o as n,j as r,k as t,t as p,O as c}from"./index-68beeb37.js";const l=a({props:{params:{type:Object,default:()=>{}}},setup(e,s){}}),u=t("div",null,"Dev_Url文件",-1);function _(e,s,d,i,f,m){return n(),r(c,null,[u,t("div",null,"参数： "+p(e.params),1)],64)}const D=o(l,[["render",_]]);export{D as default};

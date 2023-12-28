@@ -1,0 +1,1 @@
+import"./html-36a0dfa3.js";function c(t){const e=t.getBoundingClientRect(),n=t.ownerDocument.defaultView;return{top:e.top+n.pageYOffset,left:e.left+n.pageXOffset}}function i(t){return t.getBoundingClientRect().width}function r(t){return t.getBoundingClientRect().height}export{r as h,c as o,i as w};

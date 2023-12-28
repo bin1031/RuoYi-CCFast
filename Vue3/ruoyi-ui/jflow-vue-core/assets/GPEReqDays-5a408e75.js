@@ -1,0 +1,7 @@
+var l=Object.defineProperty;var c=(e,a,t)=>a in e?l(e,a,{enumerable:!0,configurable:!0,writable:!0,value:t}):e[a]=t;var u=(e,a,t)=>(c(e,typeof a!="symbol"?a+"":a,t),t);var D=(e,a,t)=>new Promise((s,i)=>{var M=r=>{try{p(t.next(r))}catch(o){i(o)}},d=r=>{try{p(t.throw(r))}catch(o){i(o)}},p=r=>r.done?s(r.value):Promise.resolve(r.value).then(M,d);p((t=t.apply(e,a)).next())});import{d3 as y,as as A,cL as E}from"./index-68beeb37.js";import{M as n}from"./MapExt-1de51b77.js";import"./MapAttr-b9cf931d.js";import"./Events-141c34ea.js";import"./SFTable-39daafd0.js";import"./SFDBSrc-b5a81cac.js";import"./BSEntity-04e1e554.js";class g extends y{constructor(t){super("TS.MapExt.GPEReqDays");u(this,"DescTag1",` 
+   #### 说明
+   - 在表单中选择日期计算的终止值字段，比如：请假日期到 
+    `);u(this,"DescDoc",` 
+  #### 说明
+  - 在表单中选择日期计算的起始值字段，比如：请假日期从 
+   `);t&&(this.MyPK=t)}get HisUAC(){const t=new A;return t.IsDelete=!1,t.IsUpdate=!0,t.IsInsert=!1,t}get EnMap(){const t=new E("Sys_MapExt","两个日期之差");t.AddGroupAttr("基本设置"),t.AddMyPK(),t.AddTBString(n.FK_MapData,null,"表单ID",!1,!1,0,50,200,!0);const s="SELECT KeyOfEn as No, Name FROM Sys_MapAttr WHERE FK_MapData='@FK_MapData' AND (MyDataType=6 OR MyDataType=7) ORDER BY GroupID,Idx";return t.AddDDLSQL(n.Doc,null,"日期从",s,!0,null,!0),t.AddDDLSQL(n.Tag1,null,"到",s,!0,null,!0),t.AddRadioBtn(n.Tag,0,"节假日",!0,!0,"JieJiaRi","@0=不计算节假日@1=计算节假日"),this._enMap=t,this._enMap}beforeInsert(){return D(this,null,function*(){return this.FK_MapData="ND1Rpt",!0})}beforeUpdateInsertAction(){return D(this,null,function*(){return!0})}}export{g as GPEReqDays};

@@ -1,0 +1,1 @@
+import{bR as o,eF as r}from"./index-68beeb37.js";class d extends o{constructor(e,s){super(e,s)}get PK(){return"NodeID"}get PKVal(){return this.NodeID}get NodeID(){return this.GetValIntByKey("NodeID")}set NodeID(e){this.SetValByKey("NodeID",e)}}class i extends r{}export{i as EntitiesNodeID,d as EntityNodeID};
