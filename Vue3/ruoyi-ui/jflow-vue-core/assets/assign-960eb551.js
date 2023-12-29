@@ -1,1 +1,0 @@
-import{d5 as s,aY as i,d6 as n,a_ as o,d7 as p}from"./index-68beeb37.js";import{c as e}from"./_createAssigner-bd5a8e39.js";var f=Object.prototype,y=f.hasOwnProperty,g=e(function(t,a){if(s(a)||i(a)){n(a,o(a),t);return}for(var r in a)y.call(a,r)&&p(t,r,a[r])});const O=g;export{O as a};

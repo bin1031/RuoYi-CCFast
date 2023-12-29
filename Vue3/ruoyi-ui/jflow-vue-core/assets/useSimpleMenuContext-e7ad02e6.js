@@ -1,1 +1,0 @@
-import{el as o,ek as n}from"./index-68beeb37.js";const e=Symbol();function u(t){return o(t,e,{readonly:!1,native:!0})}function a(){return n(e)}export{u as createSimpleRootMenuContext,a as useSimpleRootMenuContext};

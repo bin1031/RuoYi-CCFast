@@ -1,1 +1,0 @@
-import{r as f,c3 as t}from"./index-68beeb37.js";var u=function(){var e=f(new Map),n=function(r){return function(s){e.value.set(r,s)}};return t(function(){e.value=new Map}),[n,e]};const i=u;export{i as u};

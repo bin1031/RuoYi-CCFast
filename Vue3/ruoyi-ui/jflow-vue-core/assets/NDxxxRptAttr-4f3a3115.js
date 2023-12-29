@@ -1,1 +1,0 @@
-var j=Object.defineProperty;var P=(i,a,s)=>a in i?j(i,a,{enumerable:!0,configurable:!0,writable:!0,value:s}):i[a]=s;var c=(i,a,s)=>(P(i,typeof a!="symbol"?a+"":a,s),s);class e{}c(e,"OID","OID"),c(e,"Title","Title"),c(e,"PrjNo","PrjNo"),c(e,"PrjName","PrjName");export{e as NDxxxRptAttr};

@@ -1,1 +1,0 @@
-import{D as e,o as t,j as c}from"./index-68beeb37.js";const n={};function o(r,s){return t(),c("div",null," 部门名称 | 岗位s | 操作 ------------------------------------ 开发部 | 程序员岗, 开发岗位 | 删除 财务部 | 出纳, 财务经理 | 删除 ------------------------------------ {+增加部门} ")}const _=e(n,[["render",o]]);export{_ as default};

@@ -1,1 +1,0 @@
-import{destroyContextMenu as t,createContextMenu as n}from"./createContextMenu-9068fab6.js";import{bz as o,ax as r}from"./index-68beeb37.js";import"./ContextMenu.vue_vue_type_style_index_0_lang-2548b505.js";import"./index-9ec2a3eb.js";function p(e=!0){return o()&&e&&r(()=>{t()}),[n,t]}export{p as useContextMenu};

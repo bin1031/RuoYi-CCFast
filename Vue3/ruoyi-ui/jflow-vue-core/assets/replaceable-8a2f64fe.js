@@ -1,1 +1,0 @@
-import{o as a}from"./light-75a6df3b.js";import{e as d,et as l,ak as s}from"./index-68beeb37.js";function c(n,t){return d({name:l(n),setup(){var e;const o=(e=s(a,null))===null||e===void 0?void 0:e.mergedIconsRef;return()=>{var r;const i=(r=o==null?void 0:o.value)===null||r===void 0?void 0:r[n];return i?i():t}}})}export{c as r};

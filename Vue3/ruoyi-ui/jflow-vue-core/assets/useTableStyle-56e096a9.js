@@ -1,1 +1,0 @@
-import{m as f,bs as c}from"./index-68beeb37.js";function m(r,o){function n(i,e){const{striped:a,rowClassName:s}=f(r),t=[];return a&&t.push((e||0)%2===1?`${o}-row__striped`:""),s&&c(s)&&t.push(s(i,e)),t.filter(u=>!!u).join(" ")}return{getRowClassName:n}}export{m as useTableStyle};

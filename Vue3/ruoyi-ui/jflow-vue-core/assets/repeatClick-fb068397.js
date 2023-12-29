@@ -1,1 +1,0 @@
-import{hb as u,hc as c}from"./index-68beeb37.js";const m={beforeMount(r,t){let e=null,a=0;const o=()=>t==null?void 0:t.value(),l=()=>{Date.now()-a<100&&o(),e&&clearInterval(e),e=null};u(r,"mousedown",n=>{n.button===0&&(a=Date.now(),c(document,"mouseup",l),e&&clearInterval(e),e=setInterval(o,100))})}};export{m as default};

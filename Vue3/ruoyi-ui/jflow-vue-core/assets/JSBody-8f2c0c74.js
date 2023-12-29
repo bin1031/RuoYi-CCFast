@@ -1,5 +1,0 @@
-var d=(a,t,e)=>new Promise((i,o)=>{var p=r=>{try{n(e.next(r))}catch(u){o(u)}},l=r=>{try{n(e.throw(r))}catch(u){o(u)}},n=r=>r.done?i(r.value):Promise.resolve(r.value).then(p,l);n((e=e.apply(a,t)).next())});import{d3 as M,as as c,cL as g}from"./index-68beeb37.js";import{M as s}from"./MapExt-1de51b77.js";import"./MapAttr-b9cf931d.js";import"./Events-141c34ea.js";import"./SFTable-39daafd0.js";import"./SFDBSrc-b5a81cac.js";import"./BSEntity-04e1e554.js";class I extends M{constructor(t){super("TS.MapExt.JSBody"),t&&(this.MyPK=t)}get HisUAC(){const t=new c;return t.IsDelete=!0,t.IsUpdate=!0,t.IsInsert=!0,t}get EnMap(){const t=new g("Sys_MapExt","函数体");t.AddMyPK(),t.AddTBString(s.FK_MapData,null,"表单ID",!0,!0,0,10,100),t.AddTBString(s.AttrOfOper,null,"字段ID",!0,!0,0,10,100),t.AddTBString(s.Tag6,null,"模式名称",!0,!0,0,10,100,!0),t.AddTBString(s.Tag,null,"事件类型",!0,!0,0,10,100,!1),t.AddTBString(s.Tag1,null,"事件名称",!0,!0,0,10,100,!1);const e=`
-    #### 帮助
-    - 输入正则表达式内容.
-    - 格式: xxewssssss
-    `;return t.AddTBStringDoc(s.Doc,null,"JS函数体",!0,!1,!0,e),this._enMap=t,this._enMap}beforeInsert(){return d(this,null,function*(){return!0})}}export{I as JSBody};

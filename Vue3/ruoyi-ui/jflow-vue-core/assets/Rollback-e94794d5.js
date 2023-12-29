@@ -1,1 +1,0 @@
-import{D as e,o,j as t}from"./index-68beeb37.js";const _={};function c(n,l){return o(),t("div")}const r=e(_,[["render",c]]),s=Object.freeze(Object.defineProperty({__proto__:null,default:r},Symbol.toStringTag,{value:"Module"}));export{s as _};

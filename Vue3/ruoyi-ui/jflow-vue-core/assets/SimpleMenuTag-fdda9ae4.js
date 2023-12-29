@@ -1,1 +1,0 @@
-import{_ as a}from"./SimpleMenuTag.vue_vue_type_script_lang-bc2bf5a3.js";import{D as s,o as t,j as o,t as n,n as r,C as p}from"./index-68beeb37.js";function c(e,l,m,i,f,g){return e.getShowTag?(t(),o("span",{key:0,class:r(e.getTagClass)},n(e.getContent),3)):p("",!0)}const d=s(a,[["render",c]]);export{d as default};

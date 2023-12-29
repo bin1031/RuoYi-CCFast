@@ -1,1 +1,0 @@
-import{e as o,cm as a,dz as n}from"./index-68beeb37.js";const m=o({name:"Authority",props:{value:{type:[Number,Array,String],default:""}},setup(t,{slots:e}){const{hasPermission:s}=a();function u(){const{value:r}=t;return r?s(r)?n(e):null:n(e)}return()=>u()}});export{m as _};
