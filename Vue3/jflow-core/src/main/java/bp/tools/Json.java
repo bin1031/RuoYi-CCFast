@@ -303,7 +303,12 @@ public class Json
 	public static String ToJson(DataTable table)
 	{
 		StringBuilder jsonString = new StringBuilder("[");
-
+		// 如果为空返回空数组. []
+		if(table == null)
+		{
+			jsonString.append("]");
+			return jsonString.toString();
+		}
 		//先给 oldName 给值.
 		for (DataColumn column : table.Columns)
 		{

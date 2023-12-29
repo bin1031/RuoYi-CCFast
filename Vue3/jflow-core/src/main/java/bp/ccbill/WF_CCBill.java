@@ -17,6 +17,11 @@ import bp.wf.*;
 import bp.ccfast.ccmenu.*;
 import bp.difference.*;
 import bp.ccbill.template.*;
+import bp.wf.httphandler.WF_WorkOpt;
+import bp.wf.template.frm.FrmPrintTemplate;
+import bp.wf.template.frm.PrintFileType;
+import bp.wf.template.frm.TemplateFileModel;
+
 import javax.servlet.http.HttpServletRequest;
 import java.net.URLDecoder;
 import java.util.*;
@@ -320,6 +325,28 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
     }
 
     /**
+     * 解析异常
+     * @param ex
+     * @param sql
+     * @return
+     */
+    public String DealException(Exception ex, String sql) {
+        String errmsg = "";
+        //字段不存在的异常
+        String exMessage = ex.getMessage().toLowerCase();
+        if(exMessage != null && (exMessage.contains("does not exist") || exMessage.contains("unknown column"))){
+            errmsg = "err@执行失败，物理表的字段不存在，请创建字段.";
+        }
+        //表不存在的异常
+        if(exMessage != null && (exMessage.contains("doesn't exist"))){
+            errmsg = "err@执行失败，物理表不存在，请您创建物理表或者表名配置错误.";
+        }
+        if (!DataType.IsNullOrEmpty(sql)) {
+            errmsg += "执行的SQL=" + sql;
+        }
+        return errmsg;
+    }
+    /**
      * 执行SQL
      *
      * @return
@@ -386,6 +413,11 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
 
             return func.getMsgSuccess();
         } catch (RuntimeException ex) {
+            String de = DealException(ex, sql);
+            if (DataType.IsNullOrEmpty(de) == false)
+            {
+                return de;
+            }
             if (func.getMsgErr().equals("")) {
                 func.setMsgErr("执行失败.");
             }
@@ -397,6 +429,91 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
 
     }
 
+    public String DoMethodPara_ExeSQL_V3() throws Exception {
+        MethodFunc func = new MethodFunc(this.getPKVal());
+        String doc = func.getMethodDocSQL();
+        String workID = this.getWorkIDStr();
+        if (DataType.IsNullOrEmpty(workID) == true)
+        {
+            //批量执行方法
+            String workids = this.GetRequestVal("WorkIDs");
+            if (DataType.IsNullOrEmpty(workids) == true)
+                throw new Exception("err@执行方法获取到的WorkID或者WorkIDs不能为空");
+            String[] strs = workids.split(",");
+            workID = strs[0];
+            doc = doc.replace("@WorkIDs", workids);
+        }
+        GEEntity en = new GEEntity(func.getFrmID(), workID);
+
+           /// #region 替换参数变量.
+        if (doc.contains("@") == true)
+        {
+            MapAttrs mattrs = new MapAttrs();
+            mattrs.Retrieve(MapAttrAttr.FK_MapData, this.getPKVal());
+            for (MapAttr item : mattrs.ToJavaList())
+            {
+                if (doc.contains("@") == false)
+                    break;
+                if (item.getUIContralType() == UIContralType.TB)
+                {
+                    doc = doc.replace("@" + item.getKeyOfEn(), this.GetRequestVal(item.getKeyOfEn()));
+                    continue;
+                }
+
+                if (item.getUIContralType() == UIContralType.DDL)
+                {
+                    doc = doc.replace("@" + item.getKeyOfEn(), this.GetRequestVal(item.getKeyOfEn()));
+                    continue;
+                }
+
+
+                if (item.getUIContralType() == UIContralType.CheckBok)
+                {
+                    doc = doc.replace("@" + item.getKeyOfEn(), this.GetRequestVal(item.getKeyOfEn()));
+                    continue;
+                }
+
+                if (item.getUIContralType() == UIContralType.RadioBtn)
+                {
+                    doc = doc.replace("@" + item.getKeyOfEn(), this.GetRequestVal(item.getKeyOfEn()));
+                    continue;
+                }
+            }
+        }
+           /// #endregion 替换参数变量.
+
+        doc = bp.wf.Glo.DealExp(doc, en, null); //替换里面的内容.
+        String sql = MidStrEx(doc, "/*", "*/");
+           /// #region 开始执行SQLs.
+        try
+        {
+            DBAccess.RunSQLs(sql);
+            if ("".equals(func.getMsgSuccess()))
+                func.setMsgSuccess("执行成功.");
+
+            return func.getMsgSuccess();
+        }
+        catch (Exception ex)
+        {
+            String de = DealException(ex, sql);
+            if (DataType.IsNullOrEmpty(de) == false)
+            {
+                return de;
+            }
+            if ("".equals(func.getMsgErr()))
+                func.setMsgErr("执行失败.");
+
+            bp.ccbill.Dev2Interface.Dict_AddTrack(this.getFrmID(), workID, "执行方法失败", func.getName() + func.getMsgErr());
+
+            return "err@" + func.getMsgErr() + " @ " + ex.getMessage();
+        }
+           /// #endregion 开始执行SQLs.
+
+        //无法执行到这里
+        //bp.ccbill.Dev2Interface.Dict_AddTrack(this.getFrmID(), workID, "执行方法", func.getName());
+
+        //return "err@" + func.getMethodDocTypeOfFunc() + ",执行的类型没有解析.";
+    }
     /**
      * 执行url.
      *
@@ -464,6 +581,11 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
 
             return func.getMsgSuccess();
         } catch (RuntimeException ex) {
+            String de = DealException(ex, doc);
+            if (DataType.IsNullOrEmpty(de) == false)
+            {
+                return de;
+            }
             if (func.getMsgErr().equals("")) {
                 func.setMsgErr("执行失败.");
             }
@@ -478,6 +600,95 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
 
     ///#region 单据处理.
 
+    public final String GL_DictRefBill() throws Exception {
+        String billID = this.GetRequestVal("Tag1");
+        String dictFrmID = this.getFrmID();//  this.GetRequestVal("DictFrmID");
+        String refDictNo = this.GetRequestVal("RefDictNo");
+        String refDictName = this.GetRequestVal("RefDictName");
+
+
+        //获得她的值.
+        MapData md = new MapData(dictFrmID);
+        String dictEnNo = DBAccess.RunSQLReturnString("SELECT BillNo FROM " + md.getPTable() + " WHERE OID=" + this.getWorkID());
+
+        GEEntitys dtls = new GEEntitys(billID);
+        QueryObject qo = new QueryObject(dtls);
+        qo.AddWhere(refDictNo, dictEnNo);
+        qo.addAnd();
+        qo.AddWhere("BillState", ">", 0);
+        qo.DoQuery();
+
+
+        //生成数据.
+        DataSet ds = new DataSet();
+        ds.Tables.add(dtls.ToDataTableField());
+
+        //构造显示的列.
+        MapAttrs attrs = new MapAttrs();
+        attrs.Retrieve("FK_MapData", billID, "GroupID,Idx");
+        DataTable dtCol = new DataTable();
+        dtCol.Columns.Add("Key");
+        dtCol.Columns.Add("Name");
+        dtCol.Columns.Add("IsShow");
+        for (MapAttr item : attrs.ToJavaList())
+        {
+            if (item.getUIVisible() == false)
+                continue;
+            if (item.getKeyOfEn().equals(refDictNo)==true)
+                continue;
+            if (item.getKeyOfEn().equals(refDictName) == true)
+                continue;
+
+
+            switch (item.getKeyOfEn())
+            {
+                case "FID":
+                case "OrgNo":
+                case "OID":
+                case "Rec":
+                case "AtPara":
+                case "Name":
+                    continue;
+                default:
+                    break;
+            }
+
+            DataRow dr = dtCol.NewRow();
+            dr.setValue(0, item.getKeyOfEn().toString());
+            dr.setValue(1, item.getName());
+
+            if (item.getUIVisible())
+                dr.setValue(2, 1);
+            else
+                dr.setValue(2, 0);
+
+            dtCol.Rows.add(dr);
+        }
+        ds.Tables.add(dtCol);
+        return bp.tools.Json.ToJson(ds);
+    }
+
+    /**
+     * 维度转换
+     * @return
+     * @throws Exception
+     */
+    public String D2_Init() throws Exception {
+        //把json转化datatable.
+        String json = this.GetRequestVal("json");
+        DataTable mydt = bp.tools.Json.ToDataTable(json);
+
+        String clo1 = mydt.Columns.get(0).ColumnName;
+        String clo2 = mydt.Columns.get(2).ColumnName;
+        //移除
+        mydt.Columns.remove(clo1);
+        mydt.Columns.remove(clo2);
+
+        //转换2D模式.
+        DataTable dt2d = bp.tools.PubGlo.DataTable2D(mydt);
+        return bp.tools.Json.ToJson(dt2d);
+    }
+
     /**
      * 创建空白的WorkID.
      *
@@ -491,6 +702,39 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             PWorkID = "0";
         }
         return String.valueOf(bp.ccbill.Dev2Interface.CreateBlankBillID(this.getFrmID(), WebUser.getNo(), null, PFrmID, Long.parseLong(PWorkID)));
+    }
+
+    /**
+     *
+     * 发起的单据
+     * @return
+     */
+    public String DB_StartDicts()
+    {
+        return bp.tools.Json.ToJson(bp.ccbill.Dev2Interface.DB_StartDicts());
+    }
+
+    /**
+     * 返回单据的状态
+     * @return
+     */
+    public String MyDict_ToolBarInit() throws Exception {
+        GEEntity en = new GEEntity(this.getFrmID(), this.getWorkID());
+        String billState = en.GetValStrByKey("BillState");
+
+        String wfstate = "-1";
+        String PTbale = en.getEnMap().getPhysicsTable();
+        if (DBAccess.IsExitsTableCol(PTbale, "WFState") == true)
+        {
+            String sql = "SELECT WFState FROM "+PTbale+" WHERE OID="+this.getWorkID();
+            wfstate = DBAccess.RunSQLReturnString(sql);
+        }
+
+        //返回json.
+        Hashtable ht = new Hashtable();
+        ht.put("BillState", billState);
+        ht.put("WFState", wfstate);
+        return bp.tools.Json.ToJson(ht);
     }
 
     /**
@@ -512,16 +756,6 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         GEEntity rpt = new GEEntity(this.getFrmID(), this.getWorkID());
         Attrs attrs = rpt.getEnMap().getAttrs();
 
-        //try
-        //{
-        //    //执行保存.
-        //    rpt = BP.Pub.PubClass.CopyFromRequest(rpt) as GEEntity;
-        //}
-        //catch (Exception ex)
-        //{
-        //    return "err@方法：MyBill_SaveIt错误，在执行 CopyFromRequest 期间" + ex.Message;
-        //}
-        //执行copy ，这部分与上一个方法重复了.
         try {
             Hashtable ht = this.GetMainTableHT();
             for (Object item : ht.keySet()) {
@@ -591,7 +825,33 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         ExecEvent.DoFrm(md, EventListFrm.SaveAfter, rpt, null);
         return "保存成功.";
     }
+    /// <summary>
+    /// 打印rtf @hongyan
+    /// </summary>
+    /// <returns></returns>
+    public String MyDict_PrintRTF() throws Exception {
+        String frmID = this.GetRequestVal("FrmID");
+        //方法ID.
+        String mID = this.GetRequestVal("Method");
 
+        Method md = new Method(mID);
+
+        FrmPrintTemplate temp = new FrmPrintTemplate();
+        temp.setMyPK(md.getNo());
+        temp.setTempFilePath(md.GetValStringByKey("MyFilePath")); //这里需要路径支持,
+        temp.setFrmID(this.getFrmID());
+        temp.setTemplateFileModel(TemplateFileModel.VSTOForWord); //word模式。
+        temp.setHisPrintFileType(PrintFileType.Word); // = 1; //word模式。
+
+        WF_WorkOpt opt = new WF_WorkOpt();
+        String fileUrl = opt.PrintDoc_FormDoneIt(null, this.getWorkID(), 0, this.getFrmID(), temp);
+        fileUrl = fileUrl.substring("file@word@".length() + 1);
+
+        Hashtable ht = new Hashtable();
+        ht.put("FileName", md.getName());
+        ht.put("FileUrl", fileUrl);
+        return Json.ToJson(ht);
+    }
     /**
      * 执行保存
      *
@@ -702,6 +962,51 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
 
     ///#endregion 单据处理.
 
+    ///#region 单据处理.GL
+
+    /**
+     * 待办
+     * @return
+     */
+    public String DB_Todolist() throws Exception {
+        //获得发起列表. 
+        DataTable dt = bp.ccbill.Dev2Interface.DB_Todolist(WebUser.getNo());
+
+        //返回组合
+        return bp.tools.Json.ToJson(dt);
+    }
+
+    /**
+     * 发起列表.
+     * @return
+     */
+    public String DB_StartBills() throws Exception {
+        //获得发起列表. 
+        DataSet dt = bp.ccbill.Dev2Interface.DB_StartBills(bp.web.WebUser.getNo());
+
+        //返回组合
+        return bp.tools.Json.ToJson(dt);
+    }
+
+    /**
+     * 草稿列表
+     * @return
+     */
+    public String DB_Draft() throws Exception {
+        //草稿列表.
+        DataTable dt = bp.ccbill.Dev2Interface.DB_Draft(this.getFrmID(), bp.web.WebUser.getNo());
+
+        //返回组合
+        return bp.tools.Json.DataTableToJson(dt, false);
+    }
+    public String DB_Recent() throws Exception {
+        //获得发起列表.
+        DataTable dt = bp.ccbill.Dev2Interface.DB_Recent(WebUser.getNo());
+        //返回组合
+        return bp.tools.Json.DataTableToJson(dt, false);
+    }
+
+    ///#endregion 单据处理.
 
     ///#region 获取查询条件
     public final String Search_ToolBar() throws Exception {
@@ -1382,7 +1687,90 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         String json = HttpClientUtil.doPostJson(urlExt, postData);
         return json;
     }
+    /**
+     权限控制.
+     @param dt
+     @param dbScop All=全部权限,Dept=本部门的权限,Self=自己的权限.
+     @return
+     */
+    private boolean CheckDB(DataTable dt, String dbScop)
+    {
+        if (dt.Rows.size() == 0)
+        {
+            return true;
+        }
 
+        ///#region 判断全部范围.
+        if (dbScop.equals("All") == true)
+        {
+            for (DataRow dr : dt.Rows)
+            {
+                String markID = dr.getValue("MarkID").toString();
+                String strs = dr.getValue("Docs").toString();
+                String sql = "";
+                //如果是部门.
+                if (markID.equals("ByDepts") == true)
+                {
+                    sql = "SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Emp='" + WebUser.getNo() + "'";
+                    DataTable mydt = DBAccess.RunSQLReturnTable(sql);
+                    for (DataRow mydr : mydt.Rows)
+                    {
+                        String myNo = mydr.get(0).toString();
+                        if (strs.contains("," + myNo + ",") == true)
+                        {
+                            return true;
+                        }
+                    }
+                }
+
+                //如果标记是岗位.
+                if (markID.equals("ByStations") == true)
+                {
+                    sql = "SELECT FK_Station FROM Port_DeptEmpStation WHERE FK_Emp='" + WebUser.getNo() + "'";
+                    DataTable mydt = DBAccess.RunSQLReturnTable(sql);
+                    for (DataRow mydr : mydt.Rows)
+                    {
+                        String myNo = mydr.getValue("FK_Station").toString();
+                        if (strs.contains("," + myNo + ",") == true)
+                        {
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+        ///#endregion 判断全部范围.
+
+        ///#region 判断部门范围.
+        if (dbScop.equals("Dept") == true)
+        {
+            for (DataRow dr : dt.Rows)
+            {
+                String markID = dr.getValue("MarkID").toString();
+                String sql = "";
+                //如果是部门, 判断他是否是领导?
+                if (markID.equals("DeptLeader") == true)
+                {
+                    sql = "SELECT No FROM Port_Dept WHERE Leader='" + WebUser.getNo() + "' AND No='" + WebUser.getDeptNo() + "'";
+                    DataTable mydt = DBAccess.RunSQLReturnTable(sql);
+                    if (mydt.Rows.size() == 1)
+                    {
+                        return true;
+                    }
+                }
+
+                //是否可以查看同部门的数据..
+                if (markID.equals("DeptOnly") == true)
+                {
+                    return true;
+                }
+            }
+        }
+        ///#endregion 判断全部范围.
+
+        return false;
+    }
+    private int times = 0;
     public final String Search_Init() throws Exception {
         DataSet ds = new DataSet();
         DataTable dt = null;
@@ -1580,7 +1968,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             Attr ddattr = null;
             for (String str : ap.getHisHT().keySet()) {
                 String val = ap.GetValStrByKey(str);
-                if (val.equals("all") || val.equals("null")) {
+                if (val.equals("all") || val.equals("null") || val.isEmpty()) {
                     continue;
                 }
                 if (isFirst == false) {
@@ -1614,34 +2002,31 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             }
 
             ///#endregion 外键或者枚举的查询
-
-
             ///#region 设置隐藏字段的过滤查询
             FrmBill frmBill = new FrmBill(this.getFrmID());
             String hidenField = frmBill.GetParaString("HidenField");
+            if(frmBill.GetParaInt("HidenWay") == 1) {
+                if (DataType.IsNullOrEmpty(hidenField) == false) {
+                    hidenField = hidenField.replace("_WebUser.No", WebUser.getNo());
+                    hidenField = hidenField.replace("_WebUser.Name", WebUser.getName());
+                    hidenField = hidenField.replace("_WebUser.FK_DeptName", WebUser.getDeptName());
+                    hidenField = hidenField.replace("_WebUser.FK_Dept", WebUser.getDeptNo());
+                    hidenField = hidenField.replace("_WebUser.OrgNo", WebUser.getOrgNo());
+                    hidenField = hidenField.replace( "~", "'");
 
-            if (DataType.IsNullOrEmpty(hidenField) == false) {
-                hidenField = hidenField.replace("_WebUser.No", WebUser.getNo());
-                hidenField = hidenField.replace("_WebUser.Name", WebUser.getName());
-                hidenField = hidenField.replace("_WebUser.FK_DeptName", WebUser.getDeptName());
-                hidenField = hidenField.replace("_WebUser.FK_Dept", WebUser.getDeptNo());
-                hidenField = hidenField.replace("_WebUser.OrgNo", WebUser.getOrgNo());
-                if (hidenField.indexOf("_") != -1) {
-                    return "err@隐藏条件" + hidenField + "还有未替换的_符号";
-                }
+                    if (hidenField.indexOf("_") != -1) {
+                        return "err@隐藏条件" + hidenField + "还有未替换的_符号";
+                    }
 
-                if (isFirst == false) {
-                    qo.addAnd();
-                } else {
-                    isFirst = false;
+                    if (isFirst == false) {
+                        qo.addAnd();
+                    } else {
+                        isFirst = false;
+                    }
+                    qo.addSQL(hidenField);
                 }
-                qo.addSQL(hidenField);
             }
-
-
             ///#endregion 设置隐藏字段的查询
-
-
             ///#endregion 查询语句
 
             if (isFirst == false) {
@@ -1724,7 +2109,29 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                 }
                 ds.Tables.add(dt);
             }
-
+            ///#region 处理数据权限.
+            DataTable dtDBRole = DBAccess.RunSQLReturnTable("SELECT MarkID,Docs FROM Frm_DBRole WHERE FrmID='" + this.getFrmID() + "' AND IsEnable=1 ");
+            //首先判断是否有全部的权限。
+            if (this.CheckDB(dtDBRole, "All") == true)
+            {
+                //不处理.
+            }
+            else
+            {
+                //检查是否有部门的权限?
+                if (this.CheckDB(dtDBRole, "Dept") == true)
+                {
+                    qo.addAnd();
+                    qo.AddWhere("FK_Dept", "=", WebUser.getDeptNo());
+                }
+                else
+                {
+                    //最后按照人员的权限判断.
+                    qo.addAnd();
+                    qo.AddWhere("Starter", "=", WebUser.getNo());
+                }
+            }
+            ///#endregion 处理数据权限.
 
             if (DataType.IsNullOrEmpty(ur.getOrderBy()) == false && DataType.IsNullOrEmpty(ur.getOrderWay()) == false) {
                 qo.DoQuery("OID", this.getPageSize(), this.getPageIdx(), ur.getOrderBy(), ur.getOrderWay());
@@ -1739,11 +2146,16 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
 
         } catch (Exception ex) {
             if (ex.getMessage() != null && (ex.getMessage().contains("无效") == true || ex.getMessage().toLowerCase().contains("unknown column") == true)) {
-                GEEntity en = new GEEntity(this.getFrmID());
-                en.CheckPhysicsTable();
-                return Search_Init();
+                if (times == 0)
+                {
+                    times++;
+
+                    GEEntity en = new GEEntity(this.getFrmID());
+                    en.CheckPhysicsTable();
+                    return Search_Init();
+                }
             }
-            return ex.getMessage();
+            return "err@" + ex.getMessage();
         }
 
 
@@ -2609,10 +3021,22 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             return ImpData_ASSETDone();
         }
         HttpServletRequest request = getRequest();
-        if (CommonFileUtils.getFilesSize(request, "File_Upload") == 0) {
+        long fileSize=0;
+        try{
+            fileSize = CommonFileUtils.getFilesSize(request, "File_Upload");
+        }catch(Exception e){
+            fileSize = CommonFileUtils.getFilesSize(request, "file");
+        }
+        if (fileSize == 0) {
             return "err@请选择要导入的数据信息。";
         }
-        String fileName = CommonFileUtils.getOriginalFilename(request, "File_Upload");
+        String fileName = "";
+        try{
+            fileName = CommonFileUtils.getOriginalFilename(request, "File_Upload");
+        }catch(Exception e){
+            fileName = CommonFileUtils.getOriginalFilename(request, "file");
+        }
+
         String prefix = fileName.substring(fileName.lastIndexOf(".") + 1);
         if (!prefix.equals("xls") && !prefix.equals("xlsx")) {
 
@@ -2634,8 +3058,12 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         try {
             CommonFileUtils.upload(request, "File_Upload", new File(filePath));
         } catch (Exception e) {
-            e.printStackTrace();
-            return "err@执行失败";
+            try{
+                CommonFileUtils.upload(request, "file",  new File(filePath));
+            }catch (Exception e1){
+                e1.printStackTrace();
+                return "err@执行失败";
+            }
         }
 
         //从excel里面获得数据表.
@@ -2645,7 +3073,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         (new File(filePath)).delete();
 
         if (dt.Rows.size() == 0) {
-            return "err@无导入的数据";
+            return "err@没有获取到导入数据，请检查Excle模板表头是否按规范正确设置.";
         }
 
         //获得entity.

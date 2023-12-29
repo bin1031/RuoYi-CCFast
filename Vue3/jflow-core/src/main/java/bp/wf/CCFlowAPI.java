@@ -28,16 +28,18 @@ public class CCFlowAPI
 	*/
 
 	public static DataSet GenerWorkNode(String fk_flow, Node nd, long workID, long fid, String userNo, long realWorkID, String fromWorkOpt) throws Exception {
-		return GenerWorkNode(fk_flow, nd, workID, fid, userNo, realWorkID, fromWorkOpt, false);
+		return GenerWorkNode(fk_flow, nd, workID, fid, userNo, realWorkID, fromWorkOpt, false,"H5");
 	}
 
 	public static DataSet GenerWorkNode(String fk_flow, Node nd, long workID, long fid, String userNo, long realWorkID) throws Exception {
-		return GenerWorkNode(fk_flow, nd, workID, fid, userNo, realWorkID, "0", false);
+		return GenerWorkNode(fk_flow, nd, workID, fid, userNo, realWorkID, "0", false,"H5");
 	}
 
-//C# TO JAVA CONVERTER NOTE: Java does not support optional parameters. Overloaded method(s) are created above:
-//ORIGINAL LINE: public static DataSet GenerWorkNode(String fk_flow, Node nd, Int64 workID, Int64 fid, String userNo, Int64 realWorkID, String fromWorkOpt = "0", bool isView = false)
-	public static DataSet GenerWorkNode(String fk_flow, Node nd, long workID, long fid, String userNo, long realWorkID, String fromWorkOpt, boolean isView) throws Exception {
+	public static DataSet GenerWorkNode(String fk_flow, Node nd, long workID, long fid, String userNo, long realWorkID,boolean isView) throws Exception {
+		return GenerWorkNode(fk_flow, nd, workID, fid, userNo, realWorkID, "0", isView,"H5");
+	}
+
+	public static DataSet GenerWorkNode(String fk_flow, Node nd, long workID, long fid, String userNo, long realWorkID, String fromWorkOpt, boolean isView,String pageType) throws Exception {
 		DBAccess.RunSQL("DELETE FROM Sys_MapExt WHERE DoWay='0' or DoWay='None'");
 
 		try
@@ -142,7 +144,7 @@ public class CCFlowAPI
 
 							if (item.getItIsSigan() == true)
 							{
-								item.setUIIsEnable(false);
+								dr.setValue("UIIsEnable",0);
 							}
 
 							if (item.getUIIsEnable() == true)
@@ -754,25 +756,49 @@ public class CCFlowAPI
 			String msg = null;
 			if (isView == false)
 			{
-				msg = ExecEvent.DoFrm(md, EventListFrm.FrmLoadBefore, wk);
-				if (DataType.IsNullOrEmpty(msg) == false)
-				{
-					throw new RuntimeException("err@错误:" + msg);
-				}
-
 				//执行装载填充.
-				String mypk = MapExtXmlList.PageLoadFull + "_" +md.getNo();
-				if (frmNode.getItIsEnableLoadData() == true && md.getItIsPageLoadFull() == true)
+				if (DataType.IsNullOrEmpty(pageType) == false && pageType.equals("Vue3"))
 				{
-					Object tempVar2 = mes.GetEntityByKey("MyPK", mypk);
-					me = tempVar2 instanceof MapExt ? (MapExt)tempVar2 : null;
+					if (frmNode.getItIsEnableLoadData() == true)
+					{
+						MapExts mapExts = new MapExts();
+						for(MapExt mapExt : mes.ToJavaList())
+						{
+							if (mapExt.getDoWay().equals("0") == false && (mapExt.getExtModel().equals(MapExtXmlList.PageLoadFullMainTable)
+									|| mapExt.getExtModel().equals(MapExtXmlList.PageLoadFullDDL) || mapExt.getExtModel().equals(MapExtXmlList.PageLoadFullDtl)))
+								mapExts.AddEntity(mapExt);
+						}
+						if (mapExts.size() != 0)
+						{
+							//执行通用的装载方法.
+							MapAttrs attrs = md.getMapAttrs();
+							Entity tempVar3 = bp.wf.CCFormAPI.DealPageLoadFullVue(wk, mapExts, attrs) ;
+							wk = tempVar3 instanceof Work ? (Work)tempVar3 : null;
+						}
+					}
 
-					//执行通用的装载方法.
-					MapAttrs attrs = md.getMapAttrs();
-					MapDtls dtls = md.getMapDtls();
-					Entity tempVar3 = CCFormAPI.DealPageLoadFull(wk, me, attrs, dtls);
-					wk = tempVar3 instanceof Work ? (Work)tempVar3 : null;
+				}else{
+					msg = ExecEvent.DoFrm(md, EventListFrm.FrmLoadBefore, wk);
+					if (DataType.IsNullOrEmpty(msg) == false)
+					{
+						throw new RuntimeException("err@错误:" + msg);
+					}
+
+					//执行装载填充.
+					String mypk = MapExtXmlList.PageLoadFull + "_" +md.getNo();
+					if (frmNode.getItIsEnableLoadData() == true && md.getItIsPageLoadFull() == true)
+					{
+						Object tempVar2 = mes.GetEntityByKey("MyPK", mypk);
+						me = tempVar2 instanceof MapExt ? (MapExt)tempVar2 : null;
+
+						//执行通用的装载方法.
+						MapAttrs attrs = md.getMapAttrs();
+						MapDtls dtls = md.getMapDtls();
+						Entity tempVar3 = CCFormAPI.DealPageLoadFull(wk, me, attrs, dtls);
+						wk = tempVar3 instanceof Work ? (Work)tempVar3 : null;
+					}
 				}
+
 			}
 
 			//如果是累加表单，就把整个rpt数据都放入里面去.
@@ -786,6 +812,8 @@ public class CCFlowAPI
 			}
 			else
 			{
+				if (wk.getRow().contains("AtPara") == false)
+					wk.getRow().SetValByKey("AtPara", DBAccess.RunSQLReturnString("SELECT AtPara From " + wk.getEnMap().getPhysicsTable() + " WHERE OID=" + wk.getOID()));
 				DataTable mainTable = wk.ToDataTableField("MainTable");
 				myds.Tables.add(mainTable);
 			}
@@ -1150,7 +1178,7 @@ public class CCFlowAPI
 		}
 		//获取催办信息
 		PushMsgs pms = new PushMsgs();
-		if (pms.Retrieve(PushMsgAttr.FK_Node, gwf.getNodeID(), PushMsgAttr.FK_Event, EventListNode.PressAfter, null) > 0)
+		if (pms.Retrieve(PushMsgAttr.NodeID, gwf.getNodeID(), PushMsgAttr.EventNo, EventListNode.PressAfter, null) > 0)
 		{
 			String sqlPress = "SELECT MobileInfo FROM Sys_SMS WHERE MsgType='DoPress' AND WorkID=" + gwf.getWorkID() + "  AND IsAlert=0 Order By RDT DESC";
 			DataTable dtPress = DBAccess.RunSQLReturnTable(sqlPress);

@@ -20,6 +20,9 @@ import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
 import java.io.*;
+import java.util.Base64;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * JFlow上下文工具类
@@ -109,8 +112,13 @@ public class ContextHolderUtils implements ApplicationContextAware, DisposableBe
 
 	public static void addCookie(String name, String value)  {
 		int expiry = 60 * 60 * 24 * 8;
+		Pattern p = Pattern.compile("[\u4e00-\u9fa5]");
+		Matcher m = p.matcher(value);
+		if(m.find()) {
+			value = "base64:" + Base64.getEncoder().encodeToString(value.getBytes());
+		}
 		if(getRequest()!= null){
-			Cookie cookies[] = getRequest().getCookies() ;
+			Cookie[] cookies = getRequest().getCookies() ;
 			if (cookies == null) {
 				Cookie cookie = new Cookie(name, value);
 				cookie.setPath("/");
@@ -137,10 +145,16 @@ public class ContextHolderUtils implements ApplicationContextAware, DisposableBe
 
 	public static Cookie getCookie(String name) {
 		Cookie cookies[] = getRequest().getCookies();
-		if (cookies == null || name == null || name.length() == 0)
+		if (cookies == null || name == null || name.isEmpty())
 			return null;
 		for (Cookie cookie : cookies) {
 			if (name.equals(cookie.getName())) {
+				String val = cookie.getValue();
+				if(val.startsWith("base64:")) {
+					byte[] result = Base64.getDecoder().decode(val.replace("base64:", ""));
+					val = new String(result);
+					return new Cookie(cookie.getName(), val);
+				}
 				return cookie;
 			}
 		}

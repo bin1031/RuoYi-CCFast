@@ -273,6 +273,7 @@ public class CHExt extends EntityMyPK
 		///#endregion
 
 	public final String DoOpen() {
-		return "../../WFRpt.htm?FK_Flow" + this.getFK_Flow() + "&WorkID=" + this.getWorkID() + "&OID=" + this.getWorkID();
+		return "../../MyView.htm?FK_Flow=" + this.getFK_Flow() + "&WorkID=" + this.getWorkID() + "&OID=" + this.getWorkID();
+		//return "../../WFRpt.htm?FK_Flow" + this.getFK_Flow() + "&WorkID=" + this.getWorkID() + "&OID=" + this.getWorkID();
 	}
 }

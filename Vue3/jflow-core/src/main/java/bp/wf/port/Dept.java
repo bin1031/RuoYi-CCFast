@@ -83,12 +83,9 @@ public class Dept extends EntityNoName
 	@Override
 	public Map getEnMap() {
 		if (this.get_enMap() != null)
-		{
 			return this.get_enMap();
-		}
 
 		Map map = new Map("Port_Dept", "部门");
-
 
 		map.AddTBStringPK(DeptAttr.No, null, "编号", true, false, 1, 30, 40);
 		map.AddTBString(DeptAttr.Name, null,"名称", true, false, 0, 60, 200);

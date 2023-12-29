@@ -1,6 +1,8 @@
 package bp.wf;
 
 import bp.da.DBAccess;
+import bp.da.DataType;
+
 import java.util.ArrayList;
 import java.util.Hashtable;
 
@@ -341,6 +343,8 @@ public class SendReturnObjs extends ArrayList<SendReturnObj>
 				continue;
 			}
 
+			if(DataType.IsNullOrEmpty(item.MsgOfText))
+				continue;
 
 			ht.put(item.MsgFlag,item.MsgOfText);
 		}

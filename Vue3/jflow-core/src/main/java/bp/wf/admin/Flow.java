@@ -203,8 +203,6 @@ public class Flow extends EntityNoName
 		rm.GroupName = "流程维护";
 		map.AddRefMethod(rm);
 
-
-		//@hongyan.
 		rm = new RefMethod();
 		rm.Icon = "../../WF/Img/Btn/DTS.gif";
 		rm.Title = "删除模板"; // "删除数据";

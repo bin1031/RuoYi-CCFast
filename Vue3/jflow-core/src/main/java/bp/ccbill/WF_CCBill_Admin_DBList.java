@@ -58,7 +58,7 @@ public class WF_CCBill_Admin_DBList extends bp.difference.handler.DirectoryPageB
                 return "";
             }
 
-            sql = sql.replace("~", "'");
+            sql = sql.replace("~~", "\"");
             sql = sql.replace("~", "'");
 
             DataTable mydt = new DataTable();

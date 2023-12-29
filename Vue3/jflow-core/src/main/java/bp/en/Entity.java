@@ -98,7 +98,7 @@ public abstract class Entity extends EnObj implements Serializable
 				ens.Retrieve(refKey, refVal, refKey2, refVal2);
 		}
 
-		if (ens.size() != count)
+		if (ens.size() != 0)
 		{
 			this.SetPara(clsName + "_AutoNum", ens.size()); //设置他的数量.
 			this.DirectUpdate();
@@ -1636,8 +1636,7 @@ public abstract class Entity extends EnObj implements Serializable
 		// 如果是没有放入缓存的实体.
 		try {
 
-			int i = DBAccess.RunSQLReturnResultSet(this.getSQLCache().Select, SqlBuilder.GenerParasPK(this), this,
-					this.getEnMap().getAttrs());
+			int i = EntityDBAccess.Retrieve(this,this.getSQLCache().Select, SqlBuilder.GenerParasPK(this));
 			if (i > 0){
                 //@wangyanyan 放入缓存.
                 if (this.getEnMap().getDepositaryOfEntity() == Depositary.Application)
@@ -1650,7 +1649,11 @@ public abstract class Entity extends EnObj implements Serializable
 		} catch (RuntimeException ex) {
 
 			String msg = ex.getMessage() == null ? "" : ex.getMessage();
-			if (msg.contains("无效") || msg.contains("field list")) {
+			if (msg.contains("does not exist")
+					|| (msg.contains("不存在") && msg.contains("记录[枚举注册  Sys_EnumMain,") == false)
+					|| msg.contains("doesn't exist") //@wwh.
+					|| msg.contains("无效")
+					|| msg.contains("field list")) {
 				try {
 
 					this.CheckPhysicsTable();
@@ -1709,13 +1712,13 @@ public abstract class Entity extends EnObj implements Serializable
 	{
 		try
 		{
-			if (this.getPK_Field().contains(","))
+			if (this.getPKField().contains(","))
 			{
 				Attrs attrs = this.getEnMap().getAttrs();
 
 					/*说明多个主键*/
 				QueryObject qo = new QueryObject(this);
-				String[] pks = this.getPK_Field().split("[,]", -1);
+				String[] pks = this.getPKField().split("[,]", -1);
 
 				boolean isNeedAddAnd = false;
 				for (String pk : pks)
@@ -1775,7 +1778,7 @@ public abstract class Entity extends EnObj implements Serializable
 			}
 
 				// 生成数据库判断语句。
-			String selectSQL = "SELECT " + this.getPK_Field() + " FROM " + this.getEnMap().getPhysicsTable() + " WHERE ";
+			String selectSQL = "SELECT " + this.getPKField() + " FROM " + this.getEnMap().getPhysicsTable() + " WHERE ";
 			switch (this.getEnMap().getEnDBUrl().getDBType())
 			{
 				case MSSQL:
@@ -2625,10 +2628,6 @@ public abstract class Entity extends EnObj implements Serializable
 		}
 	}
 
-		///
-
-
-		///verify
 	/** 
 	 校验数据
 	 
@@ -2659,10 +2658,6 @@ public abstract class Entity extends EnObj implements Serializable
 		return true;
 	}
 
-		/// 更新，插入之前的工作。
-
-
-		///更新操作
 	/** 
 	 更新
 	*/
@@ -3135,8 +3130,8 @@ public abstract class Entity extends EnObj implements Serializable
 			int pkconut = this.getPKCount();
 			if (pkconut == 1)
 			{
-				DBAccess.CreatePK(this.getEnMap().getPhysicsTable(), this.getPK_Field(), this.getEnMap().getEnDBUrl().getDBType());
-				DBAccess.CreatIndex(this.getEnMap().getPhysicsTable(), this.getPK_Field());
+				DBAccess.CreatePK(this.getEnMap().getPhysicsTable(), this.getPKField(), this.getEnMap().getEnDBUrl().getDBType());
+				DBAccess.CreatIndex(this.getEnMap().getPhysicsTable(), this.getPKField());
 			}
 			else if (pkconut == 2)
 			{
@@ -3450,8 +3445,8 @@ public abstract class Entity extends EnObj implements Serializable
 			int pkconut = this.getPKCount();
 			if (pkconut == 1)
 			{
-				DBAccess.CreatePK(this.getEnMap().getPhysicsTable(), this.getPK_Field(), this.getEnMap().getEnDBUrl().getDBType());
-				DBAccess.CreatIndex(this.getEnMap().getPhysicsTable(), this.getPK_Field());
+				DBAccess.CreatePK(this.getEnMap().getPhysicsTable(), this.getPKField(), this.getEnMap().getEnDBUrl().getDBType());
+				DBAccess.CreatIndex(this.getEnMap().getPhysicsTable(), this.getPKField());
 			}
 			else if (pkconut == 2)
 			{
@@ -3753,8 +3748,8 @@ public abstract class Entity extends EnObj implements Serializable
 			int pkconut = this.getPKCount();
 			if (pkconut == 1)
 			{
-				DBAccess.CreatePK(this.getEnMap().getPhysicsTable(), this.getPK_Field(), this.getEnMap().getEnDBUrl().getDBType());
-				DBAccess.CreatIndex(this.getEnMap().getPhysicsTable(), this.getPK_Field());
+				DBAccess.CreatePK(this.getEnMap().getPhysicsTable(), this.getPKField(), this.getEnMap().getEnDBUrl().getDBType());
+				DBAccess.CreatIndex(this.getEnMap().getPhysicsTable(), this.getPKField());
 			}
 			else if (pkconut == 2)
 			{
@@ -3784,7 +3779,7 @@ public abstract class Entity extends EnObj implements Serializable
 		int pkconut22 = this.getPKCount();
 		if (pkconut22 == 1)
 		{
-			DBAccess.CreatIndex(this.getEnMap().getPhysicsTable(), this.getPK_Field());
+			DBAccess.CreatIndex(this.getEnMap().getPhysicsTable(), this.getPKField());
 		}
 		else if (pkconut22 == 2)
 		{
@@ -3915,19 +3910,20 @@ public abstract class Entity extends EnObj implements Serializable
 	*/
 	public final void CheckPhysicsTable() throws Exception
 	{
-		this.set_enMap(this.getEnMap());
-		if (this.getEnMap().getEnType() == EnType.View || this.getEnMap().getEnType() == EnType.XML || this.getEnMap().getEnType() == EnType.ThirdPartApp || this.getEnMap().getEnType() == EnType.Ext)
+		Map enMap  = this.getEnMap();
+		this.set_enMap(enMap);
+		if (enMap.getEnType() == EnType.View || enMap.getEnType() == EnType.XML || enMap.getEnType() == EnType.ThirdPartApp || enMap.getEnType() == EnType.Ext)
 		{
 			return;
 		}
 
-		if (DBAccess.IsExitsObject(this.getEnMap().getEnDBUrl(), this.getEnMap().getPhysicsTable()) == false)
+		if (DBAccess.IsExitsObject(enMap.getEnDBUrl(), enMap.getPhysicsTable()) == false)
 		{
 			/* 如果物理表不存在就新建立一个物理表。*/
 			this.CreatePhysicsTable();
 			return;
 		}
-		if (this.getEnMap().getIsView())
+		if (enMap.getIsView())
 		{
 			return;
 		}
@@ -3938,16 +3934,16 @@ public abstract class Entity extends EnObj implements Serializable
 		String pk = this.getPK();
 		if (pk.contains(",") == false)
 		{
-			if (this.getEnMap().getAttrs().contains(pk) == false)
+			if (enMap.getAttrs().contains(pk) == false)
 			{
-				throw new RuntimeException("err@Entity" + this.toString() + "," + this.getEnMap().getEnDesc() + "的Map设置错误主键为【" + pk + "】但是没有" + pk + "的属性.");
+				throw new RuntimeException("err@Entity" + this.toString() + "," + enMap.getEnDesc() + "的Map设置错误主键为【" + pk + "】但是没有" + pk + "的属性.");
 			}
 		}
 
 		//需要清空一下缓存
 		//Cache.DelSQL(this.toString());
 		// 如果不是主应用程序的数据库就不让执行检查. 考虑第三方的系统的安全问题.
-		if (this.getEnMap().getEnDBUrl().getDBUrlType() != DBUrlType.AppCenterDSN)
+		if (enMap.getEnDBUrl().getDBUrlType() != DBUrlType.AppCenterDSN)
 		{
 			return;
 		}

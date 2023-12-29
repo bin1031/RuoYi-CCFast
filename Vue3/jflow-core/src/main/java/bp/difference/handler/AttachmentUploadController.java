@@ -13,6 +13,7 @@ import java.util.List;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import bp.da.DBAccess;
 import bp.da.LogType;
 import bp.tools.OSSUploadFileUtils;
 import bp.pub.PubClass;
@@ -220,18 +221,21 @@ public class AttachmentUploadController extends BaseController {
 			}
 
 			if (dbAtt.getAthSaveWay() == AthSaveWay.DB) {
-				PubClass.DownloadFile(downDB.getFileFullName(), downDB.getFileName());
+				String guid = bp.da.DBAccess.GenerGUID();
+				// 把文件临时保存到一个位置.
+				String temp = SystemConfig.getPathOfTemp() + "" + guid + ".tmp";
+				DBAccess.GetFileFromDB(temp,"Sys_FrmAttachmentDB","MyPK",downDB.getMyPK(),"FileDB");
+				PubClass.DownloadFile(temp, downDB.getFileName());
 			}
 
 			//OSS下载
 			if (dbAtt.getAthSaveWay() == AthSaveWay.OSS) {
-				OSSUploadFileUtils ossUploadFileUtils = new OSSUploadFileUtils();
 				String guid = bp.da.DBAccess.GenerGUID();
 				// 文件保存的路径
-				String tempFile = SystemConfig.getPathOfTemp() +"/" + "" + guid + downDB.getFileExts();
+				String tempFile = SystemConfig.getPathOfTemp() + guid + "." + downDB.getFileExts();
 
 				// 下载文件到本地
-				ossUploadFileUtils.downloadFile( downDB.getFileName(), tempFile);
+				OSSUploadFileUtils.downloadFile( downDB.getFileFullName(), tempFile);
 
 				// #region 文件下载
 				tempFile = PubClass.toUtf8String(request, tempFile);
@@ -696,6 +700,8 @@ public class AttachmentUploadController extends BaseController {
 			dbUpload.setRDT(DataType.getCurrentDataTime());
 			dbUpload.setRec(WebUser.getNo());
 			dbUpload.setRecName(WebUser.getName());
+			dbUpload.setDeptNo(WebUser.getDeptNo());
+			dbUpload.setDeptName(WebUser.getDeptName());
 			if (fileEncrypt == true)
 				dbUpload.SetPara("IsEncrypt", 1);
 			if (athDesc.getItIsExpCol() == true) {
@@ -716,7 +722,7 @@ public class AttachmentUploadController extends BaseController {
 			}
 
 
-			if (athDesc.getAthSaveWay() == AthSaveWay.FTPServer || athDesc.getAthSaveWay() == AthSaveWay.OSS) {
+			if (athDesc.getAthSaveWay() == AthSaveWay.FTPServer) {
 
 				SimpleDateFormat sdf = new SimpleDateFormat("yyyy_MM");
 				String ny = sdf.format(new Date());
@@ -760,26 +766,7 @@ public class AttachmentUploadController extends BaseController {
 				}
 				// 设置路径.
 				dbUpload.setFileFullName( workDir  + guid + "." + dbUpload.getFileExts());
-				//start 保存到OSS
-				if (athDesc.getAthSaveWay() == AthSaveWay.OSS ) {
-					try {
-						// 构造临时对象
-						InputStream inputStream = item.getInputStream();
 
-						OSSUploadFileUtils ossUploadFileUtils = new OSSUploadFileUtils();
-
-						String fileNameU = guid+fileName;
-
-						String filepath = ossUploadFileUtils.uploadFile(workDir+fileNameU, inputStream);
-
-						dbUpload.setFileFullName(filepath);
-
-					}catch(Exception ex){
-						System.out.println("err@上传附件错误:" + ex.getMessage());
-						throw new Exception("err@上传附件错误：" + ex.getMessage());
-					}
-				}
-				//end 保存到OSS
 				// 删除临时文件
 				tempFile.delete();
 				new File(SystemConfig.getPathOfTemp() + "" + guid + "_Desc" + ".tmp").delete();
@@ -790,6 +777,38 @@ public class AttachmentUploadController extends BaseController {
 				dbUpload.Insert();
 
 			}
+
+			//#region 文件上传到OSS服务器上
+			if (athDesc.getAthSaveWay() == AthSaveWay.OSS ) {
+				String subDir = "";
+				//判断是否有子目录路径
+				if (DataType.IsNullOrEmpty(bp.difference.SystemConfig.getBucketSubPath()) == false && "/".equals(bp.difference.SystemConfig.getBucketSubPath()) == false)
+				{
+					subDir = bp.difference.SystemConfig.getBucketSubPath() + "/";
+				}
+				SimpleDateFormat sdf = new SimpleDateFormat("yyyy_MM");
+				String ny = sdf.format(new Date());
+
+				String workDir = subDir + ny + File.separator + athDesc.getFrmID() + File.separator;
+				// 构造临时对象
+				InputStream inputStream = item.getInputStream();
+
+				String fileNameU = workDir + guid + "." + dbUpload.getFileExts();
+
+				OSSUploadFileUtils.uploadFile(fileNameU, inputStream);
+
+				dbUpload.setFileFullName(fileNameU);
+
+				// 设置路径.
+				dbUpload.setFileFullName( workDir  + guid + "." + dbUpload.getFileExts());
+
+				// 删除临时文件
+				tempFile.delete();
+				new File(SystemConfig.getPathOfTemp() + guid + "_Desc" + ".tmp").delete();
+
+				dbUpload.Insert();
+			}
+			//#endregion 文件上传到OSS服务器上
 
 			// 执行附件上传后事件，added by liuxc,2017-7-15
 			msg = ExecEvent.DoFrm(mapData,EventListFrm.AthUploadeAfter, en, "@FK_FrmAttachment=" + dbUpload.getFKFrmAttachment() + "@FK_FrmAttachmentDB=" + dbUpload.getMyPK()

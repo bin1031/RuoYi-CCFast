@@ -232,7 +232,12 @@ public abstract class DirectoryPageBase {
 				String myval = ht.get(param) instanceof String ? (String)ht.get(param) : null;
 				if(myval == null)
 					return null;
-				return URLDecoder.decode(myval, "UTF-8");
+				try{
+					return URLDecoder.decode(myval, "UTF-8");
+				}catch(Exception e){
+					return myval;
+				}
+
 			}
 			String val = getRequest().getParameter(param);
 			if (DataType.IsNullOrEmpty(val)) {
@@ -240,13 +245,16 @@ public abstract class DirectoryPageBase {
 				if(val == null)
 					return null;
 			}
-			val = val.replaceAll("%(?![0-9a-fA-F]{2})", "%25");
-			val = val.replaceAll("\\+", "%2B");
-			return URLDecoder.decode(val, "UTF-8");
+			try{
+				return URLDecoder.decode(val, "UTF-8");
+			}catch(Exception e){
+				return val;
+			}
 		}catch(Exception e){
 			throw new RuntimeException("获取参数["+param+"]解码异常:"+e.getMessage());
 		}
 	}
+
 	public Boolean GetRequestValBoolen(String key) {
 		if (this.GetRequestValInt(key) == 0)
 			return false;
@@ -474,8 +482,10 @@ public abstract class DirectoryPageBase {
 		return str;
 	}
 
-	public final String getFK_Event() {
+	public final String getEventNo() {
 		String str = this.GetRequestVal("FK_Event");
+		if (DataType.IsNullOrEmpty(str))
+			str = this.GetRequestVal("EventNo");
 		if (str == null || str.equals("") || str.equals("null"))
 			return null;
 		return str;
@@ -569,9 +579,7 @@ public abstract class DirectoryPageBase {
 
 		return Integer.parseInt(str);
 	}
-	
-	 
-	
+
 	public final long getPFID() { 
 		String str = getRequest().getParameter("PFID");
 		if (str == null || str.equals("") || str.equals("null")) {
@@ -587,17 +595,11 @@ public abstract class DirectoryPageBase {
 	{
 		String str = this.GetRequestVal("FK_Flow");
 		if (str == null)
-		{
 			str = this.GetRequestVal("FlowNo");
-		}
 		if (str == null || str.equals("") || str.equals("null"))
-		{
 			return null;
-		}
-		if (DataType.IsNumStr(str) == false)
-		{
-			return "err@";
-		}
+		if(DataType.IsNullOrEmpty(str) == false)
+			return bp.wf.Dev2Interface.Flow_TurnFlowMark2FlowNo(str);
 		return str;
 	}
 	/**

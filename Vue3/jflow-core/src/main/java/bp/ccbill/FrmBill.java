@@ -283,7 +283,7 @@ public class FrmBill extends EntityNoName
 		map.AddTBString(MapDataAttr.Ver, null, "版本号", true, true, 0, 30, 20);
 		map.AddTBStringDoc(MapDataAttr.Note, null, "备注", true, false, true, 10);
 		map.AddTBInt(MapDataAttr.Idx, 100, "顺序号", false, false);
-
+		map.AddTBString("HidenField", null, "隐藏查询条件", false, false, 0, 30, 20);
 			///#endregion 设计者信息.
 
 
@@ -760,8 +760,6 @@ public class FrmBill extends EntityNoName
 		CheckEnityTypeAttrsFor_Bill(false);
 	}
 
-//C# TO JAVA CONVERTER NOTE: Java does not support optional parameters. Overloaded method(s) are created above:
-//ORIGINAL LINE: public void CheckEnityTypeAttrsFor_Bill(bool isHavePFrmID=false)
 	public final void CheckEnityTypeAttrsFor_Bill(boolean isHavePFrmID) throws Exception {
 		//取出来全部的属性.
 		MapAttrs attrs = new MapAttrs(this.getNo());

@@ -494,8 +494,6 @@ public abstract class FlowEventBase
 		return DoIt(eventType, currNode, en, atPara, 0, null, null);
 	}
 
-//C# TO JAVA CONVERTER NOTE: Java does not support optional parameters. Overloaded method(s) are created above:
-//ORIGINAL LINE: public String DoIt(String eventType, Node currNode, Entity en, String atPara, int jumpToNodeID = 0, String toEmps = null,GenerWorkFlow hisGWF=null)
 	public final String DoIt(String eventType, Node currNode, Entity en, String atPara, int jumpToNodeID, String toEmps, GenerWorkFlow hisGWF) throws Exception {
 		this.HisEn = en;
 		this.setHisNode(currNode);

@@ -311,7 +311,7 @@ public class GERpt extends bp.en.EntityOID
 		return "OID";
 	}
 	@Override
-	public String getPK_Field()
+	public String getPKField()
 	{
 		return "OID";
 	}

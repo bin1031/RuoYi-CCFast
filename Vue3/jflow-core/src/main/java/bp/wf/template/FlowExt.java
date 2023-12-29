@@ -216,8 +216,9 @@ public class FlowExt extends EntityNoName
 		// add 2014-10-19.
 		map.AddDDLSysEnum(FlowAttr.ChartType, FlowChartType.Icon.getValue(), "节点图形类型", true, true, "ChartType", "@0=几何图形@1=肖像图片");
 		map.SetHelperUrl(FlowAttr.ChartType, "https://gitee.com/opencc/JFlow/wikis/pages/preview?sort_id=3661883&doc_id=31094");
-		map.AddTBString(FlowAttr.Idx, null, "显示顺序号(发起列表)", true, false, 0, 300, 10);
+		map.AddTBInt(FlowAttr.Idx, 0, "显示顺序号(在发起列表中)", true, false);
 		// map.AddTBString(FlowAttr.HostRun, null, "运行主机(IP+端口)", true, false, 0, 40, 10, true);
+		map.AddTBString("Icon", "icon-doc", "图标", true, false, 0, 100, 100, true);
 		map.AddTBDateTime(FlowAttr.CreateDate, null, "创建日期", true, true);
 		map.AddTBString(FlowAttr.Creater, null, "创建人", true, true, 0, 100, 10, true);
 
@@ -247,7 +248,7 @@ public class FlowExt extends EntityNoName
 		map.AddBoolean(FlowAttr.IsEnableDBVer, false, "是否是启用数据版本控制", true, true, true);
 
 
-		map.AddTBString(FlowAttr.PTable, null, "流程数据存储表", true, false, 0, 100, 10);
+		map.AddTBString(FlowAttr.PTable, null, "流程数据存储表", true, true, 0, 100, 10);
 		map.SetHelperUrl(FlowAttr.PTable, "https://gitee.com/opencc/JFlow/wikis/pages/preview?sort_id=4000827&doc_id=31094");
 
 
@@ -1225,7 +1226,12 @@ public class FlowExt extends EntityNoName
 
 				gwl.setItIsEnable(true);
 				gwl.setWhoExeIt(nd.getWhoExeIt());
-				gwl.Insert();
+				try{
+					gwl.Insert();
+				}catch(Exception e){
+					gwl.Update();
+				}
+
 			}
 			//更新流程表的状态.
 			rpt.setFlowEnder(currWl.getEmpNo());
@@ -1656,7 +1662,10 @@ public class FlowExt extends EntityNoName
 
 
 			///#region StartFlows的清缓存
-		if (fl.getItIsStartInMobile() != this.getItIsStartInMobile() || fl.getItIsCanStart() != this.getItIsCanStart() || fl.getName().equals(this.getName()) == false)
+		if (fl.getItIsStartInMobile() != this.getItIsStartInMobile()
+				|| fl.getItIsCanStart() != this.getItIsCanStart()
+				|| fl.getName().equals(this.getName()) == false
+				|| fl.GetValByKey("Icon").equals(this.GetValByKey("Icon")) == false)
 		{
 			//清空WF_Emp 的StartFlows
 			DBAccess.RunSQL("UPDATE  WF_Emp Set StartFlows =''");
@@ -1766,7 +1775,7 @@ public class FlowExt extends EntityNoName
 		// 同步流程数据表.
 		String ndxxRpt = "ND" + Integer.parseInt(this.getNo()) + "Rpt";
 		Flow fl = new Flow(this.getNo());
-		//判断流程是不是有对应的实体绑定的流程,不同步修改低代码导出系统导入时报错 @hongyan
+		//判断流程是不是有对应的实体绑定的流程,不同步修改低代码导出系统导入时报错
 		if (DBAccess.IsExitsObject("Frm_Method") == true)
 		{
 			String dbstr = SystemConfig.getAppCenterDBVarStr();
@@ -1809,60 +1818,62 @@ public class FlowExt extends EntityNoName
 
 
 			///#region 为systype设置，当前所在节点的第2级别目录。
-		FlowSort fs = new FlowSort(fl.getFlowSortNo());
-		if (DataType.IsNullOrEmpty(fs.getParentNo()) == true)
-		{
-			fs.setParentNo("0");
-		}
-
-		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
-		{
-			if (fs.getParentNo().equals(WebUser.getOrgNo()) == true || fs.getParentNo().equals("100") == true)
+		if (DataType.IsNullOrEmpty(fl.getFlowSortNo()) == false){
+			FlowSort fs = new FlowSort(fl.getFlowSortNo());
+			if (DataType.IsNullOrEmpty(fs.getParentNo()) == true)
 			{
-				this.setSysType(fl.getFlowSortNo());
+				fs.setParentNo("0");
 			}
-			else
+
+			if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 			{
-				FlowSort fsP = new FlowSort(fs.getParentNo());
-				if (fs.getParentNo().equals(WebUser.getOrgNo()) == true)
+				if (fs.getParentNo().equals(WebUser.getOrgNo()) == true || fs.getParentNo().equals("100") == true)
 				{
-					this.setSysType(fsP.getNo());
+					this.setSysType(fl.getFlowSortNo());
 				}
 				else
 				{
-					FlowSort fsPP = new FlowSort(fsP.getParentNo());
-					this.setSysType(fsPP.getNo());
-				}
-			}
-		}
-		else
-		{
-			if (fs.getParentNo().equals("99") || fs.getParentNo().equals("0"))
-			{
-				this.setSysType(fl.getFlowSortNo());
-			}
-			else
-			{
-				FlowSort fsP = new FlowSort(fs.getParentNo());
-				fsP.setNo(fs.getParentNo());
-
-				if (Objects.equals(fsP.getParentNo(), "99") || Objects.equals(fsP.getParentNo(), "0"))
-				{
-					this.setSysType(fsP.getNo());
-				}
-				else
-				{
-					FlowSort fsPP = new FlowSort();
-					fsPP.setNo(fsP.getParentNo());
-					if (fsPP.RetrieveFromDBSources() == 1)
+					FlowSort fsP = new FlowSort(fs.getParentNo());
+					if (fs.getParentNo().equals(WebUser.getOrgNo()) == true)
 					{
+						this.setSysType(fsP.getNo());
+					}
+					else
+					{
+						FlowSort fsPP = new FlowSort(fsP.getParentNo());
 						this.setSysType(fsPP.getNo());
 					}
 				}
 			}
-		}
+			else
+			{
+				if (fs.getParentNo().equals("99") || fs.getParentNo().equals("0"))
+				{
+					this.setSysType(fl.getFlowSortNo());
+				}
+				else
+				{
+					FlowSort fsP = new FlowSort(fs.getParentNo());
+					fsP.setNo(fs.getParentNo());
 
-			///#endregion 为systype设置，当前所在节点的第2级别目录。
+					if (Objects.equals(fsP.getParentNo(), "99") || Objects.equals(fsP.getParentNo(), "0"))
+					{
+						this.setSysType(fsP.getNo());
+					}
+					else
+					{
+						FlowSort fsPP = new FlowSort();
+						fsPP.setNo(fsP.getParentNo());
+						if (fsPP.RetrieveFromDBSources() == 1)
+						{
+							this.setSysType(fsPP.getNo());
+						}
+					}
+				}
+			}
+
+		}
+		///#endregion 为systype设置，当前所在节点的第2级别目录。
 
 		fl = new Flow();
 		fl.setNo(this.getNo());

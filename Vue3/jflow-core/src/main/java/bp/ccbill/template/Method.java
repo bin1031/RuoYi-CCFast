@@ -196,7 +196,13 @@ public class Method extends EntityNoName
 		map.AddTBInt(MethodAttr.IsList, 0, "是否显示在列表?", true, false);
 		map.AddTBInt(MethodAttr.IsHavePara, 0, "是否含有参数?", true, false);
 		map.AddTBInt(MethodAttr.Idx, 0, "Idx", true, false);
+		try{
+			map.AddMyFile();
+		}catch(Exception e){
 
+		}
+
+		map.AddTBAtParas();
 		this.set_enMap(map);
 		return this.get_enMap();
 	}

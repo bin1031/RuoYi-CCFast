@@ -440,7 +440,7 @@ public class FrmEvent extends EntityMyPK
 		map.AddTBInt(FrmEventAttr.FK_Node, 0, "节点ID", true, true);
 
 		//执行内容. EventDoType 0=SQL,1=URL....  
-		map.AddTBInt(FrmEventAttr.EventDoType, 0, "事件执行类型", true, true);
+		map.AddTBString(FrmEventAttr.EventDoType, null, "事件执行类型", true, true,0,100,100);
 		map.AddTBString(FrmEventAttr.FK_DBSrc, "local", "数据源", true, false, 0, 100, 20);
 		map.AddTBString(FrmEventAttr.DoDoc, null, "执行内容", true, true, 0, 400, 10);
 		map.AddTBString(FrmEventAttr.MsgOK, null, "成功执行提示", true, true, 0, 400, 10);

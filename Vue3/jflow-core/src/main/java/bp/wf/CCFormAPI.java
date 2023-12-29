@@ -100,8 +100,6 @@ public class CCFormAPI extends Dev2Interface
 		return GenerDBForVSTOExcelFrmModelOfEntity(enName, pkval, atParas, null);
 	}
 
-//C# TO JAVA CONVERTER NOTE: Java does not support optional parameters. Overloaded method(s) are created above:
-//ORIGINAL LINE: private static DataSet GenerDBForVSTOExcelFrmModelOfEntity(String enName, object pkval, String atParas, String specDtlFrmID = null)
 	private static DataSet GenerDBForVSTOExcelFrmModelOfEntity(String enName, Object pkval, String atParas, String specDtlFrmID) throws Exception {
 		DataSet myds = new DataSet();
 
@@ -344,8 +342,6 @@ public class CCFormAPI extends Dev2Interface
 		return GenerDBForVSTOExcelFrmModel(frmID, pkval, atParas, null);
 	}
 
-//C# TO JAVA CONVERTER NOTE: Java does not support optional parameters. Overloaded method(s) are created above:
-//ORIGINAL LINE: public static DataSet GenerDBForVSTOExcelFrmModel(String frmID, object pkval, String atParas, String specDtlFrmID = null)
 	public static DataSet GenerDBForVSTOExcelFrmModel(String frmID, Object pkval, String atParas, String specDtlFrmID) throws Exception {
 		//如果是一个实体类.
 		if (frmID.toUpperCase().contains("BP."))
@@ -1216,6 +1212,95 @@ public class CCFormAPI extends Dev2Interface
 		}
 		return en;
 	}
+
+	public static Entity DealPageLoadFullVue(Entity en, MapExts mapExts, MapAttrs mattrs) throws Exception {
+		DataTable dt = null;
+		String sql = "";
+		String paras = "";
+		for(String key : en.getRow().keySet())
+		{
+			paras += "@" + key + "=" + en.GetValByKey(key);
+		}
+		for(MapExt mapExt : mapExts.ToJavaList())
+		{
+			//填充主表
+			if (mapExt.getExtModel().equals(MapExtXmlList.PageLoadFullMainTable))
+			{
+
+				String data = mapExt.GetFullData(paras, en.GetValStringByKey("OID"));
+				if (DataType.IsNullOrEmpty(data) == true)
+					throw new RuntimeException("主表填充失败:没有获取到数据");
+				//data转换成JSON
+				dt = bp.tools.Json.ToDataTable(data);
+				if (dt.Rows.size() == 1)
+				{
+					DataRow dr = dt.Rows.get(0);
+					for(DataColumn dc :dt.Columns)
+					{
+						//去掉一些不需要copy的字段.
+						switch (dc.ColumnName)
+						{
+							case WorkAttr.OID:
+							case WorkAttr.FID:
+							case WorkAttr.Rec:
+							case WorkAttr.MD5:
+							case GERptAttr.FlowEnder:
+							case GERptAttr.FlowEnderRDT:
+							case GERptAttr.AtPara:
+							case GERptAttr.PFlowNo:
+							case GERptAttr.PWorkID:
+							case GERptAttr.PNodeID:
+							case GERptAttr.BillNo:
+							case GERptAttr.FlowDaySpan:
+							case "RefPK":
+							case WorkAttr.RecText:
+								continue;
+							default:
+								break;
+						}
+
+						//如果不包含数据库.
+						if (mattrs.contains(dc.ColumnName) == false)
+							continue;
+
+						//开始赋值.
+						if (DataType.IsNullOrEmpty(en.GetValStringByKey(dc.ColumnName)) || en.GetValStringByKey(dc.ColumnName) == "0" || en.GetValStringByKey(dc.ColumnName).contains("0.0"))
+						{
+							en.SetValByKey(dc.ColumnName, dr.getValue(dc.ColumnName).toString());
+							continue;
+						}
+
+						//获取attr
+						Entity entity = mattrs.GetEntityByKey("KeyOfEn", dc.ColumnName);
+						if (entity != null)
+						{
+							MapAttr attr = (MapAttr)entity;
+							if (attr.getLGType() == FieldTypeS.Enum && en.GetValStringByKey(dc.ColumnName).equals("-1"))
+							{
+								en.SetValByKey(dc.ColumnName, dr.getValue(dc.ColumnName).toString());
+								continue;
+							}
+							continue;
+						}
+
+					}
+				}
+
+			}
+			//填充从表
+			if (mapExt.getExtModel().equals(MapExtXmlList.PageLoadFullDtl))
+			{
+				mapExt.GetFullDataDtl(paras, en.GetValStringByKey("OID"));
+			}
+			//填充下拉框
+			if (mapExt.getExtModel().equals(MapExtXmlList.PageLoadFullDDL))
+			{
+
+			}
+		}
+
+		return en;
+	}
 	/** 
 	 获取上传附件集合信息
 	 
@@ -1468,8 +1553,10 @@ public class CCFormAPI extends Dev2Interface
 				}
 
 				DataTable dt = DBAccess.RunSQLReturnTable(fullSQL);
-
-				dt.TableName = uiBindKey;
+				if (uiBindKey.toLowerCase().equals("blank"))
+					dt.TableName = keyOfEn;
+				else
+					dt.TableName = uiBindKey;
 
 				if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase)
 				{
@@ -1520,7 +1607,8 @@ public class CCFormAPI extends Dev2Interface
 
 			// 获得数据.
 			DataTable mydt = bp.pub.PubClass.GetDataTableByUIBineKey(uiBindKey,en.getRow());
-
+			if (uiBindKey.toLowerCase().equals("blank"))
+				mydt.TableName = keyOfEn;
 			if (mydt == null)
 			{
 				DataRow ddldr = ddlTable.NewRow();
@@ -1688,8 +1776,6 @@ public class CCFormAPI extends Dev2Interface
 		return GetDtlInfo(dtl, en, dtlRefPKVal, false);
 	}
 
-//C# TO JAVA CONVERTER NOTE: Java does not support optional parameters. Overloaded method(s) are created above:
-//ORIGINAL LINE: public static DataTable GetDtlInfo(MapDtl dtl,GEEntity en,String dtlRefPKVal,bool isReload=false)
 	public static DataTable GetDtlInfo(MapDtl dtl, GEEntity en, String dtlRefPKVal, boolean isReload) throws Exception {
 		QueryObject qo = null;
 		GEDtls dtls = new GEDtls(dtl.getNo());
@@ -1710,6 +1796,14 @@ public class CCFormAPI extends Dev2Interface
 					break;
 				case ForFID: // 按工作ID来控制
 					qo.AddWhere(GEDtlAttr.FID, dtlRefPKVal);
+					break;
+				case ForWorkIDAndSpecEmpNo: // 按工作ID来控制
+					qo.AddWhere(GEDtlAttr.RefPK, dtlRefPKVal);
+					qo.addAnd();
+					String attr = dtl.GetParaString("DtlOpenPara");
+					if (DataType.IsNullOrEmpty(attr) == true)
+						throw new Exception("err@当前数据显示规则按照ForWorkIDAndSpecEmpNo计算，但是您没有设置人员账号字段名称,");
+					qo.AddWhere(attr, WebUser.getNo());
 					break;
 				default:
 					qo.AddWhere(GEDtlAttr.RefPK, dtlRefPKVal);
@@ -1748,7 +1842,7 @@ public class CCFormAPI extends Dev2Interface
 		catch (Exception ex)
 		{
 			dtl.IntMapAttrs();
-			dtl.CheckPhysicsTable();
+			dtls.getNewEntity().CheckPhysicsTable();
 			CacheFrmTemplate.Remove(dtl.getNo());
 			Cache.SetMap(dtl.getNo(), null);
 			Cache.getSQL_Cache().remove(dtl.getNo());

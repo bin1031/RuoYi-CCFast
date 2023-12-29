@@ -114,10 +114,6 @@ public class FullSA
 	 处理到达的节点.
 	*/
 	public final void InitToNode(WorkNode currWN, Node toNd, WebUserCopy webUser) throws Exception {
-		if (toNd.getItIsEndNode() == true)
-		{
-			return;
-		}
 
 		//工作节点.
 		WorkNode town = new WorkNode(this.wk, toNd);
@@ -179,13 +175,14 @@ public class FullSA
 
 		//执行抄送.
 		WorkCC cc = new WorkCC(town, myWebUser);
-		cc.DoCC(); //执行抄送动作.
-
-		//计算获得到达的节点.
-		Node toNodeTo = town.NodeSend_GenerNextStepNode();
-
-		//递归调用.
-		InitToNode(town, toNodeTo, myWebUser);
+		cc.DoCC("FullSA"); //执行抄送动作.
+		if (toNd.getItIsEndNode() == false)
+		{
+			//计算获得到达的节点.
+			Node toNodeTo = town.NodeSend_GenerNextStepNode();
+			//递归调用.
+			InitToNode(town, toNodeTo, myWebUser);
+		}
 	}
 
 }

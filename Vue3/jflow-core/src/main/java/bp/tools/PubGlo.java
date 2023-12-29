@@ -13,6 +13,79 @@ import java.util.Hashtable;
 
 public class PubGlo {
 
+     /**
+     * 把一维度的datatable行变列转化未2D的.
+     * 比如：列,政治面貌, 性别 , 个数.
+     * @param dt
+     * @return
+     */
+    public static DataTable DataTable2D(DataTable dt)
+    {
+
+        ///#region 组织字符串.
+        String d1 = ","; //维度1 性别
+        String d2 = ","; //维度2 政治面貌
+        for (DataRow dr : dt.Rows)
+        {
+            String v1 = dr.getValue(0).toString();
+            String v2 = dr.getValue(1).toString();
+
+            if (d1.contains("," + v1 + ",") == false)
+                d1 = d1 + v1 + ",";
+
+            if (d2.contains("," + v2) == false)
+                d2 = d2 + v2 + ",";
+        }
+        ///#endregion 组织字符串.
+
+        ///#region 增加列. 男,女.
+        DataTable mydt = new DataTable();
+        mydt.Columns.Add(dt.Columns.get(0).ColumnName); //维度2列.
+        String[] strsD1 = d1.split(",");
+        for (String str : strsD1)
+        {
+            if (DataType.IsNullOrEmpty(str)) continue;
+            mydt.Columns.Add(str);
+        }
+        ///#endregion 增加列.
+
+
+        //增加行. 政治面貌: 团员,党员,其他.
+        String[] strsD2 = d2.split(",");
+        for (String myd2str : strsD2)
+        {
+            if (DataType.IsNullOrEmpty(myd2str)) continue;
+
+            DataRow dr = mydt.NewRow();
+            dr.setValue(0, myd2str); //团员
+
+            for (String myd1Str : strsD1)
+            {
+                if (DataType.IsNullOrEmpty(myd1Str)) continue;
+
+                //从原始数据里，获取 行+列对应的数值..
+                String num = " - ";
+                for (DataRow dtDR : dt.Rows)
+                {
+                    String myD0 = dtDR.getValue(0).toString();
+                    String myD1 = dtDR.getValue(1).toString();
+                    String myNum = dtDR.getValue(2).toString();
+
+                    if (myD0 == null || myD1 == null || myNum == null)
+                        continue;
+
+                    if (myD0.equals(myd1Str) == true && myD1.equals(myd2str) == true)
+                    {
+                        num = myNum;
+                        break;
+                    }
+                }
+                dr.setValue(myd1Str, num);
+            }
+            mydt.Rows.add(dr);
+        }
+        return mydt;
+    }
     ///#region 表达式替换
 
     /**
@@ -190,15 +263,14 @@ public class PubGlo {
     }
 
     public static String HttpPostConnect(String serverUrl, String postData, String requestMethod, boolean isJsonModel) throws Exception {
-        //serverUrl = serverUrl.Replace("//", "/");
-        //serverUrl = serverUrl.Replace("//", "/");
-
         byte[] dataArray = postData.getBytes(java.nio.charset.StandardCharsets.UTF_8);
         //创建请求
         URL requestUrl = new URL(serverUrl);
         HttpURLConnection connection = (HttpURLConnection) requestUrl.openConnection();
         connection.setRequestMethod(requestMethod);
         connection.setFixedLengthStreamingMode(dataArray.length);
+        connection.setDoInput(true);
+        connection.setDoOutput(true);
         //设置上传服务的数据格式  设置之后不好使
         //connection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
         //请求的身份验证信息为默认
@@ -217,7 +289,7 @@ public class PubGlo {
         OutputStream dataStream;
         if (requestMethod.toLowerCase().equals("get") == false) {
             try {
-                dataStream = connection.getOutputStream();
+                dataStream = connection.getOutputStream() ;
                 //发送请求
                 dataStream.write(dataArray, 0, dataArray.length);
                 dataStream.close();

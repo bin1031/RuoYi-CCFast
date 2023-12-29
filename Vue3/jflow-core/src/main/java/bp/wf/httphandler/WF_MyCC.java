@@ -280,7 +280,7 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 		ccs.Retrieve(CCListAttr.WorkID, this.getWorkID(), CCListAttr.CCTo, WebUser.getNo(), null);
 		for (CCList item : ccs.ToJavaList())
 		{
-			if (item.getHisSta() == CCSta.UnRead)
+			if (item.GetValIntByKey(CCListAttr.Sta)==-1 || item.getHisSta() == CCSta.UnRead)
 			{
 				Dev2Interface.Node_CC_SetRead(item.getMyPK());
 			}

@@ -3,6 +3,7 @@ package bp.wf;
 import bp.en.*;
 import bp.da.*;
 import bp.port.*;
+import bp.web.WebUser;
 import bp.wf.template.*;
 import bp.difference.*;
 import java.util.*;
@@ -45,7 +46,7 @@ public class WorkCC
 	/** 
 	 执行抄送.
 	*/
-	public final void DoCC() throws Exception {
+	public final void DoCC(String type) throws Exception {
 		//查询出来到达的抄送节点.
 		Directions dirs = new Directions();
 		dirs.Retrieve(DirectionAttr.Node, currWN.getHisNode().getNodeID(), DirectionAttr.NodeType, NodeType.CCNode.getValue(), DirectionAttr.Idx);
@@ -66,6 +67,7 @@ public class WorkCC
 			{
 				Node ccNode = new Node();
 				ccNode.setNodeID(dir.getToNode());
+				ccNode.Retrieve();
 				ccNodes.AddEntity(ccNode); //加入到集合.
 				continue;
 			}
@@ -82,8 +84,8 @@ public class WorkCC
 		dtCCers.Columns.Add("CCNodeID");
 		dtCCers.Columns.Add("CCNodeName");
 		dtCCers.Columns.Add("NodeID"); //抄送节点的ID.
-
-
+		dtCCers.Columns.Add("InEmpWorks");
+		String empNames="";
 		//执行cc
 		for (Node myCCNode : ccNodes.ToJavaList())
 		{
@@ -92,6 +94,7 @@ public class WorkCC
 			rols.Retrieve(CCRoleAttr.NodeID, myCCNode.getNodeID(), "Idx");
 
 			String emps = "";
+			String cctoEmps = "";
 			//遍历岗位规则集合.
 			for (CCRole rol : rols.ToJavaList())
 			{
@@ -116,14 +119,21 @@ public class WorkCC
 						if (dt.Columns.size()== 2)
 						{
 							mydr.setValue(1, dr.getValue(1).toString()); //EmpName
+							empNames+=mydr.getValue(1)+",";
+							cctoEmps+=mydr.getValue(1)+",";
 						}
 
 						//节点ID.
 						mydr.setValue(2, rol.getNodeID()); //抄送的节点.
+						mydr.setValue(3, myCCNode.getName()); //抄送的节点.
 						mydr.setValue(4, myCCNode.getNodeID()); //抄送的节点.
+						mydr.setValue(5, myCCNode.getCCWriteTo() ==CCWriteTo.CCList?0:1); //抄送的节点.
 						dtCCers.Rows.add(mydr);
 					}
 				}
+			}
+			if(type.equals("WorkNode") ){
+				Glo.AddToTrack(ActionType.CC, currWN.getHisNode().getFlowNo(), this.WorkID, 0, currWN.getHisNode().getNodeID(), currWN.getHisNode().getName(), WebUser.getNo(), WebUser.getName(), myCCNode.getNodeID(), myCCNode.getName(), emps, cctoEmps, "来自" + WebUser.getName() + "的抄送", null);
 			}
 		}
 
@@ -144,19 +154,26 @@ public class WorkCC
 		{
 			String empNo = mydr.getValue(0).toString();
 			String nodeID = mydr.getValue(4).toString();
+			String nodeName = mydr.getValue(3).toString();
+			int InEmpWorks = mydr.getValue(5)==null?0:Integer.parseInt(mydr.getValue(5).toString());
 			//String nodeName = mydr[3).toString();
 			String mypk = workID + "_" + nodeIDMain + "_" + empNo;
 			//判断MyPK是否已经存在....
 			if (DBAccess.RunSQLReturnValInt("SELECT COUNT(*) FROM WF_CCList WHERE MyPK = '" + mypk + "'") > 0)
 				continue;
-			sqls += "@ INSERT INTO WF_CCList (MyPK,WorkID,CCTo,NodeIDWork,FlowNo,Title,RDT,NodeIDCC) ";
-			sqls += " VALUES ('" + mypk + "'," + workID + ",'" + empNo + "'," + nodeIDMain + ",'" + flowNo + "','" + title + "','" + DataType.getCurrentDateTime() + "',"+ nodeID+")";
+			sqls += "@ INSERT INTO WF_CCList (MyPK,WorkID,CCTo,NodeIDWork,FlowNo,Title,RDT,NodeIDCC,NodeIDCCName,InEmpWorks) ";
+			sqls += " VALUES ('" + mypk + "'," + workID + ",'" + empNo + "'," + nodeIDMain + ",'" + flowNo + "','" + title + "','" + DataType.getCurrentDateTime() + "',"+ nodeID+",'"+nodeName+"',"+InEmpWorks+")";
 		}
 		sqls += "";
 		DBAccess.RunSQLs(sqls);
-
-		String sql = "UPDATE WF_CCList SET Sta=-1, RecEmpNo='" + getWebUser().getNo() + "',RecEmpName='" + getWebUser().getName() +"',NodeName='" + nodeMainName + "',FlowName='" + flowName + "' WHERE WorkID=" + this.WorkID + " AND FK_Node=" + nodeIDMain;
-		DBAccess.RunSQL(sql);
+		if(type.equals("FullSA")){
+			String sql = "UPDATE WF_CCList SET Sta=-1, RecEmpNo='" + getWebUser().getNo() + "',RecEmpName='" + getWebUser().getName() +"',NodeName='" + nodeMainName + "',FlowName='" + flowName + "' WHERE WorkID=" + this.WorkID + " AND NodeIDWork=" + nodeIDMain;
+			DBAccess.RunSQL(sql);
+		}
+		if(type.equals("WorkNode")){
+			String sql = "UPDATE WF_CCList SET Sta=0, RecEmpNo='" + getWebUser().getNo() + "',RecEmpName='" + getWebUser().getName() +"',NodeName='" + nodeMainName + "',FlowName='" + flowName + "' WHERE WorkID=" + this.WorkID + " AND NodeIDWork=" + nodeIDMain;
+			DBAccess.RunSQL(sql);
+		}
 		//CCList en = new CCList();
 		//en.CheckPhysicsTable();
 
@@ -167,17 +184,20 @@ public class WorkCC
 			case MSSQL:
 			case PostgreSQL:
 			case HGDB:
-				updateSQL = " UPDATE WF_CCList cc SET cc.CCToName=emp.Name,cc.setDeptNo(emp.FK_Dept,cc.DeptName =dept.Name  FROM Port_Emp emp,Port_Dept dept ";
-				updateSQL += " WHERE emp.setNo(cc.CCTo AND dept.setNo(emp.Dept AND cc.WorkID = " + workID;
+				updateSQL = " UPDATE WF_CCList cc SET cc.CCToName=emp.Name,cc.DeptNo = emp.FK_Dept,cc.DeptName =dept.Name  FROM Port_Emp emp,Port_Dept dept ";
+				updateSQL += " WHERE emp.No = cc.CCTo AND dept.No = emp.Dept AND cc.WorkID = " + workID;
 				break;
 			case Oracle:
-				updateSQL = "UPDATE WF_CCList E SET (CCToName,DeptNo,DeptName)=(SELECT U.Name,U.FK_Dept,D.Name FROM Port_Emp U,Port_Dept D WHERE E.CCTo=U.No AND U.FK_Dept=D.getNo()) WHERE E.WorkID = " + workID;
+				updateSQL = "UPDATE WF_CCList E SET (CCToName,DeptNo,DeptName)=(SELECT U.Name,U.FK_Dept,D.Name FROM Port_Emp U,Port_Dept D WHERE E.CCTo=U.No AND U.FK_Dept=D.No) WHERE E.WorkID = " + workID;
 				break;
 			default:
-				updateSQL = "UPDATE WF_CCList cc LEFT JOIN Port_Emp emp ON cc.CCTo = emp.No LEFT JOIN Port_Dept dept ON emp.FK_Dept = dept.No SET cc.CCToName = emp.Name, cc.setDeptNo(emp.FK_Dept, cc.setDeptName(dept.Name WHERE  WorkID =" + workID;
+				updateSQL = "UPDATE WF_CCList cc LEFT JOIN Port_Emp emp ON cc.CCTo = emp.No LEFT JOIN Port_Dept dept ON emp.FK_Dept = dept.No SET cc.CCToName = emp.Name, cc.DeptNo = emp.FK_Dept, cc.DeptName = dept.Name WHERE  WorkID =" + workID;
 				break;
 		}
 		DBAccess.RunSQL(updateSQL);
+		if(type.equals("WorkNode")){
+			this.currWN.addMsg("CC", bp.wf.Glo.multilingual("@自动抄送给:{0}.", "WorkNode", "cc", empNames));
+		}
 
 	}
 	/** 
@@ -273,7 +293,7 @@ public class WorkCC
 					deptNo = DBAccess.RunSQLReturnStringIsNull("SELECT FK_Dept FROM WF_GenerWorkerlist WHERE WorkID=" + workid + " AND IsEnable=1 AND IsPass=0", bp.web.WebUser.getDeptNo());
 				}
 
-				sql = "SELECT " + bp.sys.base.Glo.getUserNo() + ",Name FROM Port_Emp A, Port_DeptEmpStation B, WHERE A." + bp.sys.base.Glo.getUserNoWhitOutAS() + "=B.FK_Emp AND B.FK_Station IN (" + rol.getEnIDs() + ") AND B.FK_Dept='" + deptNo + "'";
+				sql = "SELECT " + bp.sys.base.Glo.getUserNo() + ",Name FROM Port_Emp A, Port_DeptEmpStation B WHERE A." + bp.sys.base.Glo.getUserNoWhitOutAS() + "=B.FK_Emp AND B.FK_Station IN (" + rol.getEnIDs() + ") AND B.FK_Dept='" + deptNo + "'";
 				mydt = DBAccess.RunSQLReturnTable(sql);
 				for (DataRow mydr : mydt.Rows)
 				{
@@ -287,17 +307,16 @@ public class WorkCC
 
 			if (rol.getCCStaWay() == bp.wf.CCStaWay.StationAndDept)
 			{
-				throw new RuntimeException("err@没有解析StationAndDept. ");
-//				sql = "SELECT " + bp.sys.base.Glo.getUserNo() + ",Name FROM Port_Emp A, Port_DeptEmpStation B, WF_CCStation C, WF_CCDept D WHERE A.No=B.FK_Emp AND B.FK_Station=C.FK_Station AND A.FK_Dept=D.FK_Dept AND B.FK_Dept=D.FK_Dept AND C.FK_Node=" + rol.getNodeID() + " AND D.FK_Node=" + rol.getNodeID();
-//				mydt = DBAccess.RunSQLReturnTable(sql);
-//				for (DataRow mydr : mydt.Rows)
-//				{
-//					DataRow dr = dt.NewRow();
-//					dr.setValue("No", mydr.getValue("No"));
-//					dr.setValue("Name", mydr.getValue("Name"));
-//					dt.Rows.add(dr);
-//				}
-//				return dt;
+				sql = "SELECT " + bp.sys.base.Glo.getUserNo() + ",Name FROM Port_Emp A, Port_DeptEmpStation B  WHERE A.No= B.FK_Emp AND B.FK_Station IN (" + rol.getEnIDs() + ") AND B.FK_Dept IN("+rol.getEnDeptIDs()+")";
+				mydt = DBAccess.RunSQLReturnTable(sql);
+				for (DataRow mydr : mydt.Rows)
+				{
+					DataRow dr = dt.NewRow();
+					dr.setValue("No", mydr.getValue("No"));
+					dr.setValue("Name", mydr.getValue("Name"));
+					dt.Rows.add(dr);
+				}
+				return dt;
 			}
 
 			if (rol.getCCStaWay() == CCStaWay.StationDeptUpLevelCurrNodeWorker || rol.getCCStaWay() == CCStaWay.StationDeptUpLevelNextNodeWorker)

@@ -5,14 +5,16 @@ import javax.servlet.http.HttpServletRequest;
 import bp.da.DataType;
 import bp.difference.SystemConfig;
 import bp.web.WebUser;
+import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.multipart.support.DefaultMultipartHttpServletRequest;
 
 import bp.wf.httphandler.WF_Comm;
 
-//@RestController
-//@RequestMapping("/WF/Comm")
+@Controller
+@RequestMapping("/WF/Comm")
+@ResponseBody
 public class WF_Comm_Controller extends HttpHandlerBase {
 
 	/**
@@ -48,27 +50,32 @@ public class WF_Comm_Controller extends HttpHandlerBase {
 			throw new RuntimeException("err@没有获取到执行的方法");
 
 		doType = doType.toLowerCase();
-		if(doType.contains("login")
+		if(doType.contains("login")==true
 			|| doType.contains("index")
 			|| doType.contains("selectoneorg_init")
 			|| doType.contains("getorgbyno")
 			|| doType.contains("admiin")
 			|| doType.contains("dbinstall")
+				|| doType.contains("getdingtalkuserinfo")
+				|| doType.contains("auto_login")
+				|| doType.contains("getdingcorpid")
 			|| doType.contains("default_logout")
 			|| doType.contains("checkencryptenable")
 			|| doType.contains("ccbpmservices")
 			|| doType.contains("pcandmobileurl")
 			|| doType.contains("do_init")
-			|| doType.contains("portsaas_init"))
+			|| doType.contains("portsaas_init")
+			|| doType.contains("getuserinfo")
+				|| doType.contains("user_orgnos"))
 			return;
 		String token = this.GetRequestVal("Token");
-		if(!DataType.IsNullOrEmpty(token) &&(token.equals("undefined") || token.equals("null")))
+		if(DataType.IsNullOrEmpty(token)==false &&(token.equals("undefined")==true ||  token.equals("null")==true))
 			token="";
-		if(!DataType.IsNullOrEmpty(token)){
+		if(DataType.IsNullOrEmpty(token)==false ){
 			bp.wf.Dev2Interface.Port_LoginByToken(token);
 			return;
 		}
-		if(DataType.IsNullOrEmpty(WebUser.getNo())){
+		if(DataType.IsNullOrEmpty(WebUser.getNo())==true){
 				throw new Exception("err@登录信息丢失，请重新登录");
 		}
 	}

@@ -89,7 +89,7 @@ public abstract class EntityOID extends Entity
 		try
 		{
 				// 生成数据库判断语句。
-			String selectSQL = "SELECT " + this.getPK_Field() + " FROM " + this.getEnMap().getPhysicsTable() + " WHERE OID=" + this.getHisDBVarStr() + "v";
+			String selectSQL = "SELECT " + this.getPKField() + " FROM " + this.getEnMap().getPhysicsTable() + " WHERE OID=" + this.getHisDBVarStr() + "v";
 			Paras ens = new Paras();
 			ens.Add("v", this.getOID());
 

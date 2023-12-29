@@ -181,53 +181,32 @@ public class MapData extends EntityNoName
 	*/
 	public final SysEnums getSysEnums() throws Exception {
 		Object tempVar = this.GetRefObject("SysEnums");
-		SysEnums obj = tempVar instanceof SysEnums ? (SysEnums)tempVar : null;
-		obj = null;
-		if (obj == null)
+		SysEnums ens = tempVar instanceof SysEnums ? (SysEnums)tempVar : null;
+		ens = null;
+		if (ens == null)
 		{
-			obj = new SysEnums();
-			if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.MySQL)
+			ens = new SysEnums();
+
+			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 			{
-				String strs = "";
-				Paras ps = new Paras();
-				ps.SQL = "SELECT UIBindKey FROM Sys_MapAttr WHERE FK_MapData=" + ps.getDBStr() + "FK_MapData AND LGType=1";
-				ps.Add("FK_MapData", this.getNo());
+				String enumKeySQL = "SELECT UIBindKey FROM Sys_MapAttr WHERE FK_MapData = '" + this.getNo() + "' AND LGType = 1 ";
+				String sqlWhere = " EnumKey IN (" + enumKeySQL + ") AND OrgNo='" + WebUser.getOrgNo() + "'";
+				String sqlEnum = "SELECT * FROM " + bp.sys.base.Glo.SysEnum() + " WHERE " + sqlWhere;
+				sqlEnum += " UNION ";
+				sqlEnum += "SELECT * FROM " + bp.sys.base.Glo.SysEnum() + " WHERE EnumKey IN (" + enumKeySQL + ") AND EnumKey NOT IN (SELECT EnumKey FROM Sys_Enum WHERE " + sqlWhere + ") AND (OrgNo Is Null Or OrgNo='')";
+				sqlEnum += "Order By IntKey";
+				DataTable dt = DBAccess.RunSQLReturnTable(sqlEnum);
 
-				DataTable dt = DBAccess.RunSQLReturnTable(ps);
-				for (DataRow dr : dt.Rows)
-				{
-					strs += "'" + dr.getValue(0).toString() + "',";
-				}
-
-				if (dt.Rows.size() >= 1)
-				{
-					strs += "'ssss'";
-					obj.RetrieveInOrderBy("EnumKey", strs, SysEnumAttr.IntKey);
-				}
+				QueryObject.InitEntitiesByDataTable(ens, dt, null);
 			}
 			else
 			{
-				if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
-				{
-
-					String enumKeySQL = "SELECT UIBindKey FROM Sys_MapAttr WHERE FK_MapData = '" + this.getNo() + "' AND LGType = 1 ";
-					String sqlWhere = " EnumKey IN (" + enumKeySQL + ") AND OrgNo='" + WebUser.getOrgNo() + "'";
-					String sqlEnum = "SELECT * FROM " + bp.sys.base.Glo.SysEnum() + " WHERE " + sqlWhere;
-					sqlEnum += " UNION ";
-					sqlEnum += "SELECT * FROM " + bp.sys.base.Glo.SysEnum() + " WHERE EnumKey IN (" + enumKeySQL + ") AND EnumKey NOT IN (SELECT EnumKey FROM Sys_Enum WHERE " + sqlWhere + ") AND (OrgNo Is Null Or OrgNo='')";
-					sqlEnum += "Order By IntKey";
-					DataTable dt = DBAccess.RunSQLReturnTable(sqlEnum);
-					QueryObject.InitEntitiesByDataTable(obj, dt, null);
-				}
-				else
-				{
-					obj.RetrieveInSQL(SysEnumAttr.EnumKey, "SELECT UIBindKey FROM Sys_MapAttr WHERE FK_MapData='" + this.getNo() + "' AND LGType=1 ", SysEnumAttr.IntKey);
-				}
+				ens.RetrieveInSQL(SysEnumAttr.EnumKey, "SELECT UIBindKey FROM Sys_MapAttr WHERE FK_MapData='" + this.getNo() + "' AND LGType=1 ", SysEnumAttr.IntKey);
 			}
-			this.SetRefObject("SysEnums", obj);
 
+			this.SetRefObject("SysEnums", ens);
 		}
-		return obj;
+		return ens;
 	}
 
 
@@ -321,6 +300,17 @@ public class MapData extends EntityNoName
 		Cache.SetMap(this.getNo(), null);
 		CleanObject();
 		Cache.getSQL_Cache().remove(this.getNo());
+		bp.sys.CCFormAPI.AfterFrmEditAction(this.getNo());
+		MapDtls mapDtls = new MapDtls(this.getNo());
+		for(MapDtl dtl : mapDtls.ToJavaList())
+		{
+			Cache.SetMap(dtl.getNo(), null);
+			GEDtl en = new GEDtl(dtl.getNo());
+			en.CheckPhysicsTable();
+			SQLCache _SQLCache = new SQLCache(en);
+			en.setSQLCache(_SQLCache);
+			Cache.SetSQL(en.toString(), _SQLCache);
+		}
 		return "执行成功.";
 	}
 
@@ -784,6 +774,7 @@ public class MapData extends EntityNoName
 		map.AddTBString(MapDataAttr.Designer, null, "设计者", true, false, 0, 500, 20);
 		map.AddTBString(MapDataAttr.DesignerUnit, null, "单位", true, false, 0, 500, 20);
 		map.AddTBString(MapDataAttr.DesignerContact, null, "联系方式", true, false, 0, 500, 20);
+
 		map.AddTBInt(MapDataAttr.Idx, 100, "顺序号", true, true);
 		map.AddTBString(MapDataAttr.GUID, null, "GUID", true, false, 0, 128, 20);
 		map.AddTBString(MapDataAttr.Ver, null, "版本号", true, false, 0, 30, 20);
@@ -912,7 +903,7 @@ public class MapData extends EntityNoName
 
 		if (_HisFEB == null)
 		{
-			_HisFEB = Glo.GetFormEventBaseByEnName(this.getNo());
+			_HisFEB = bp.sys.base.Glo.GetFormEventBaseByEnName(this.getNo());
 		}
 
 		return _HisFEB;
@@ -1202,10 +1193,10 @@ public class MapData extends EntityNoName
 
 							if (dc.ColumnName.equals("HtmlTemplateFile") == true)
 							{
-								htmlCode = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+								htmlCode = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 								continue;
 							}
-							Object val = dr.getValue(dc.ColumnName) instanceof Object ? (Object)dr.getValue(dc.ColumnName) : null;
+							Object val = dr.getValue(dc.ColumnName)==null ? null : dr.getValue(dc.ColumnName);
 							if (val == null)
 							{
 								continue;
@@ -1446,14 +1437,14 @@ public class MapData extends EntityNoName
 						String text = "";
 						for (DataColumn dc : dt.Columns)
 						{
-							Object val = dr.getValue(dc.ColumnName) instanceof Object ? (Object)dr.getValue(dc.ColumnName) : null;
+							Object val = dr.getValue(dc.ColumnName);
 							if (val == null)
 							{
 								continue;
 							}
 							if (dc.ColumnName.equals("HtmlText") == true)
 							{
-								text = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+								text = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 								continue;
 							}
 							if (DataType.IsNullOrEmpty(val.toString()) == true)
@@ -1540,7 +1531,7 @@ public class MapData extends EntityNoName
 						long beforeID = en.getOID();
 						en.setOID(0);
 						en.DirectInsert();
-						endDoSQL += "@UPDATE Sys_MapAttr SET GroupID=" + en.getOID() + " WHERE FK_MapData='" + specFrmID + "' AND GroupID='" + beforeID + "'";
+						endDoSQL += "@UPDATE Sys_MapAttr SET GroupID=" + en.getOID() + " WHERE FK_MapData='" + en.getFrmID() + "' AND GroupID='" + beforeID + "'";
 					}
 					break;
 				case "Sys_Enum":
@@ -1638,7 +1629,8 @@ public class MapData extends EntityNoName
 	 修复map.
 	*/
 	public final void RepairMap() throws Exception {
-		GroupFields gfs = new GroupFields(this.getNo());
+		GroupFields gfs = new GroupFields();
+		gfs.Retrieve(GroupFieldAttr.FrmID, this.getNo(), GroupFieldAttr.Idx);
 		if (gfs.size() == 0)
 		{
 			GroupField gf = new GroupField();
@@ -1647,7 +1639,6 @@ public class MapData extends EntityNoName
 			gf.Insert();
 
 			String sqls = "";
-			sqls += "@UPDATE Sys_MapDtl SET GroupID=" + gf.getOID() + " WHERE FK_MapData='" + this.getNo() + "'";
 			sqls += "@UPDATE Sys_MapAttr SET GroupID=" + gf.getOID() + " WHERE FK_MapData='" + this.getNo() + "'";
 			//sqls += "@UPDATE Sys_MapFrame SET GroupID=" + gf.getOID() + " WHERE FK_MapData='" + this.getNo() + "'";
 			sqls += "@UPDATE Sys_FrmAttachment SET GroupID=" + gf.getOID() + " WHERE FK_MapData='" + this.getNo() + "'";
@@ -1954,7 +1945,6 @@ public class MapData extends EntityNoName
 		sql = "DELETE FROM Sys_MapDtl WHERE FK_MapData='" + this.getNo() + "'";
 		//  sql += "@DELETE FROM Sys_FrmLine WHERE " + whereFK_MapData;
 
-		//@hongyan.
 		if (DBAccess.IsExitsTableCol("Sys_FrmEvent", "FrmID"))
 		{
 			DBAccess.RunSQL("DELETE FROM Sys_FrmEvent WHERE " + whereEnsName);

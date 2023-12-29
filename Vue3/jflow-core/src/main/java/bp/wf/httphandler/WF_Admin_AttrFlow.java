@@ -550,7 +550,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 
 		///#region 数据导入.
 	/** 
-	 导入bpmn2.0 @hongyan. 这个方法翻译过去.
+	 导入bpmn2.0
 	 
 	 @return 
 	*/
@@ -623,10 +623,14 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		xmlFile.deleteOnExit();
 		HttpServletRequest request = ContextHolderUtils.getRequest();
 		try{
-			CommonFileUtils.upload(request,"File_Upload", xmlFile);
+			CommonFileUtils.upload(request,"file", xmlFile);
 		}catch(Exception e){
-			e.printStackTrace();
-			return "err@执行失败";
+			try{
+				CommonFileUtils.upload(request,"File_Upload", xmlFile);
+			}catch(Exception ex){
+                ex.printStackTrace();
+				return "err@执行失败";
+			}
 		}
 
 		String flowNo = this.getFlowNo();
@@ -747,8 +751,8 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		msg.setMyPK(this.getMyPK());
 		msg.RetrieveFromDBSources();
 
-		msg.setFKEvent(this.getFK_Event()); //流程时限规则
-		msg.setFK_Flow(this.getFlowNo());
+		msg.setEventNo(this.getEventNo()); //流程时限规则
+		msg.setFlowNo(this.getFlowNo());
 
 		Nodes nds = new Nodes(this.getFlowNo());
 

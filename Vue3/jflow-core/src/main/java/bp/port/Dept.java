@@ -272,7 +272,7 @@ public class Dept extends EntityTree
 		emps.Retrieve(bp.port.EmpAttr.FK_Dept, this.getNo());
 		for (bp.port.Emp emp : emps.ToJavaList())
 		{
-			emp.Update();
+			emp.DirectUpdate();
 		}
 	}
 

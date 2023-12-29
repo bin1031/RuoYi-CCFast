@@ -25,8 +25,6 @@ public class ExecEvent
 		return DoFrm(md, eventType, en, null);
 	}
 
-//C# TO JAVA CONVERTER NOTE: Java does not support optional parameters. Overloaded method(s) are created above:
-//ORIGINAL LINE: public static String DoFrm(MapData md, String eventType, Entity en, String atParas = null)
 	public static String DoFrm(MapData md, String eventType, Entity en, String atParas) throws Exception {
 
 			///#region 首先执行通用的事件重载方法.
@@ -94,8 +92,6 @@ public class ExecEvent
 		return DoNode(doType, nd, wk, null, null);
 	}
 
-//C# TO JAVA CONVERTER NOTE: Java does not support optional parameters. Overloaded method(s) are created above:
-//ORIGINAL LINE: public static String DoNode(String doType, Node nd, Work wk, SendReturnObjs objs = null, String atParas = null)
 	public static String DoNode(String doType, Node nd, Work wk, SendReturnObjs objs, String atParas) throws Exception {
 		WorkNode wn = new WorkNode(wk, nd);
 		return DoNode(doType, wn, objs, atParas);
@@ -114,8 +110,6 @@ public class ExecEvent
 		return DoNode(doType, wn, null, null);
 	}
 
-//C# TO JAVA CONVERTER NOTE: Java does not support optional parameters. Overloaded method(s) are created above:
-//ORIGINAL LINE: public static String DoNode(String doType, WorkNode wn, SendReturnObjs objs = null, String atPara = null)
 	public static String DoNode(String doType, WorkNode wn, SendReturnObjs objs, String atPara) throws Exception {
 		if (wn.getHisNode() == null)
 		{
@@ -311,7 +305,7 @@ public class ExecEvent
 		String msgAlert = ""; //生成的提示信息.
 		for (PushMsg item : pms.ToJavaList())
 		{
-			if (!Objects.equals(item.getFK_Event(), doType))
+			if (!Objects.equals(item.getEventNo(), doType))
 			{
 				continue;
 			}
@@ -438,7 +432,7 @@ public class ExecEvent
 		String msgAlert = ""; //生成的提示信息.
 		for (PushMsg item : pms.ToJavaList())
 		{
-			if (!item.getFK_Event().equals(doType))
+			if (!item.getEventNo().equals(doType))
 			{
 				continue;
 			}

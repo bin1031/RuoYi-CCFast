@@ -175,12 +175,60 @@ public class EntityDBAccess
 	}
 	private static void fullDate(DataTable dt, Entity en, Attrs attrs)throws Exception
 	{
-		Row row = en.getRow();
+		//判断是否加密.
+		if (en.getEnMap().ItIsJM == false)
+		{
+			String parafields = en.getEnMap().ParaFields;
+			if (parafields == null)
+			{
+				for (Attr attr : attrs)
+				{
+					en.getRow().SetValByKey(attr.getKey(), dt.Rows.get(0).getValue(attr.getKey()));
+				}
+				return;
+			}
+
+			if (dt.Columns.contains("AtPara") == false)
+				throw new Exception("err@实体类[" + en.getEnMap().getEnDesc() + "_" + en.toString() + "] 缺少AtPara字段.");
+
+			AtPara ap = new AtPara(dt.Rows.get(0).getValue("AtPara").toString());
+			parafields = "," + en.getEnMap().ParaFields+",";
+			for (Attr attr : attrs)
+			{
+				//如果是参数字段.
+				if (parafields.contains("," + attr.getKey() + ",") == true)
+				{
+					en.getRow().SetValByKey(attr.getKey(), ap.GetValStrByKey(attr.getKey()));
+					continue;
+				}
+
+				//判断枚举字段是否是参数字段.
+				if (attr.getItIsRefAttr() == true && dt.Columns.contains(attr.getKey()) == false)
+				{
+					String key = attr.getKey().replace("Text", "");
+					Attr enumAttr = attrs.GetAttrByKey(key);
+
+					AtPara apcfg = new AtPara(enumAttr.UITag);
+					String enumVal = en.getRow().get(key).toString();
+					en.getRow().SetValByKey(attr.getKey(), apcfg.GetValStrByKey(enumVal));
+					continue;
+				}
+
+				en.getRow().SetValByKey(attr.getKey(), dt.Rows.get(0).getValue(attr.getKey()));
+			}
+			return;
+		}
+
+		//执行解密.
 		for (Attr attr : attrs)
 		{
-			row.SetValByKey(attr.getKey(), dt.Rows.get(0).getValue(attr.getKey()));
+			Object val = dt.Rows.get(0).getValue(attr.getKey());
+
+			if (attr.getItIsPK() == false && attr.getMyDataType() == DataType.AppString)
+				val = val;
+
+			en.getRow().SetValByKey(attr.getKey(), val);
 		}
-		en.setRow(row);
 	}
 	public static int Retrieve(Entities ens, String sql)throws Exception
 	{
@@ -242,7 +290,7 @@ public class EntityDBAccess
 		{
 			return 0;
 		}
-
+		ens.clear();
 		//设置查询.
 		QueryObject.InitEntitiesByDataTable(ens, dt, fullAttrs);
 

@@ -4,9 +4,9 @@ import bp.da.*;
 import bp.difference.SystemConfig;
 import bp.sys.*;
 import bp.web.WebUser;
-import bp.wf.Glo;
 
 import java.math.*;
+import java.util.Arrays;
 
 public class SqlBuilder {
 
@@ -14,14 +14,13 @@ public class SqlBuilder {
 
     /**
      * 得到主健
-     * <p>
-     * param en
-     *
+     * @param en 实体
      * @return
+     * @throws Exception
      */
     public static String GetKeyConditionOfMS(Entity en) throws Exception {
         // 判断特殊情况。
-        switch (en.getPK_Field()) {
+        switch (en.getPKField()) {
             case "OID":
                 return " OID=:OID";
             case "No":
@@ -125,9 +124,9 @@ public class SqlBuilder {
     public static String GenerWhereByPK(Entity en, String dbStr) throws Exception {
         if (en.getPKCount() == 1) {
             if (dbStr.equals("?")) {
-                return en.getEnMap().getPhysicsTable() + "." + en.getPK_Field() + "=" + dbStr;
+                return en.getEnMap().getPhysicsTable() + "." + en.getPKField() + "=" + dbStr;
             } else {
-                return en.getEnMap().getPhysicsTable() + "." + en.getPK_Field() + "=" + dbStr + en.getPK();
+                return en.getEnMap().getPhysicsTable() + "." + en.getPKField() + "=" + dbStr + en.getPK();
             }
         }
 
@@ -1212,15 +1211,17 @@ public class SqlBuilder {
     protected static String SelectSQLOfOra(Entity en, int topNum) throws Exception {
         String val = ""; // key = null;
         String mainTable = "";
-
+        Map map = en.getEnMap();
         if (en.getEnMap().getHisFKAttrs().size() != 0) {
             mainTable = en.getEnMap().getPhysicsTable() + ".";
         }
-
-        for (Attr attr : en.getEnMap().getAttrs()) {
+        Attrs attrs = map.getAttrs();
+        for (Attr attr : attrs) {
             if (attr.getMyFieldType() == FieldType.RefText) {
                 continue;
             }
+            if (map.ParaFields != null && map.ParaFields.contains("," + attr.getKey() + ",") == true)
+                continue;
             switch (attr.getMyDataType()) {
                 case DataType.AppString:
                     Object tempVar = attr.getDefaultVal();
@@ -1243,9 +1244,19 @@ public class SqlBuilder {
                             String nameCol = arr[2];
                             val = val + ", T" + attr.getKey() + "." + nameCol + " AS " + attr.getKey() + "Text";
                         } else {
-                            Map map = attr.getHisFKEn().getEnMap();
-                            val = val + ", T" + attr.getKey() + "." + map.GetFieldByKey(attr.getUIRefKeyText()) + " AS " + attr.getKey() + "Text";
+                            Map mapFK = attr.getHisFKEn().getEnMap();
+                            val = val + ", T" + attr.getKey() + "." + mapFK.GetFieldByKey(attr.getUIRefKeyText()) + " AS " + attr.getKey() + "Text";
                         }
+                    }
+
+                    if ((attr.getMyFieldType() == FieldType.Enum || attr.getMyFieldType() == FieldType.PKEnum) && attr.getUIContralType() != UIContralType.CheckBok)
+                    {
+                        if (DataType.IsNullOrEmpty(attr.getUIBindKey()))
+                            throw new Exception("@" + en.toString() + " key=" + attr.getKey() + " UITag=" + attr.UITag);
+
+                        SysEnums ses = new SysEnums(attr.getUIBindKey(), attr.UITag);
+                        val = val + "," + ses.GenerCaseWhenForOracle(en.toString(), mainTable, attr.getKey(), attr.getField(), attr.getUIBindKey(),
+                                attr.getDefaultVal().toString());
                     }
                     break;
                 case DataType.AppInt:
@@ -1261,7 +1272,7 @@ public class SqlBuilder {
                         }
 
                         SysEnums ses = new SysEnums(attr.getUIBindKey(), attr.UITag);
-                        val = val + "," + ses.GenerCaseWhenForOracle(en.toString(), mainTable, attr.getKey(), attr.getField(), attr.getUIBindKey(), Integer.parseInt(attr.getDefaultVal().toString()));
+                        val = val + "," + ses.GenerCaseWhenForOracle(en.toString(), mainTable, attr.getKey(), attr.getField(), attr.getUIBindKey(), attr.getDefaultVal().toString());
                     }
                     if (attr.getMyFieldType() == FieldType.FK || attr.getMyFieldType() == FieldType.PKFK) {
                         String bindKey = attr.getUIBindKey();
@@ -1276,14 +1287,17 @@ public class SqlBuilder {
                                 throw new RuntimeException("@生成SQL错误 Entity=" + en.toString() + " 外键字段｛" + attr.getKey() + "." + attr.getDesc() + ", UIBindKey=" + attr.getUIBindKey() + "｝已经无效, 也许该类或者外键字段被移除，请通知管理员解决。");
                             }
 
-                            Map map = attr.getHisFKEn().getEnMap();
-                            val = val + ", T" + attr.getKey() + "." + map.GetFieldByKey(attr.getUIRefKeyText()) + "  AS " + attr.getKey() + "Text";
+                            Map mapFK = attr.getHisFKEn().getEnMap();
+                            val = val + ", T" + attr.getKey() + "." + mapFK.GetFieldByKey(attr.getUIRefKeyText()) + "  AS " + attr.getKey() + "Text";
 
                         }
                     }
                     break;
                 case DataType.AppFloat:
-                    val = val + ", NVL(" + mainTable + attr.getField() + " ," + attr.getDefaultVal().toString() + ") AS  " + attr.getKey();
+                    if (attr.getDefValType() == 0)
+                        val = val + ", " + mainTable + attr.getKey();
+                    else
+                        val = val + ", NVL(" + mainTable + attr.getField() + " ," + attr.getDefaultVal().toString() + ") AS  " + attr.getKey();
                     break;
                 case DataType.AppBoolean:
                     if (attr.getDefaultVal().toString().equals("0")) {
@@ -1293,14 +1307,21 @@ public class SqlBuilder {
                     }
                     break;
                 case DataType.AppDouble:
-                    val = val + ", NVL(" + mainTable + attr.getField() + " ," + attr.getDefaultVal().toString() + ") " + attr.getKey();
+                    if (attr.getDefValType() == 0)
+                        val = val + ", " + mainTable + attr.getKey();
+                    else
+                        val = val + ", NVL(" + mainTable + attr.getField() + " ," + attr.getDefaultVal().toString() + ") " + attr.getKey();
+
                     break;
                 case DataType.AppMoney:
-                    val = val + ", NVL(" + mainTable + attr.getField() + "," + attr.getDefaultVal().toString() + ") " + attr.getKey();
+                    if (attr.getDefValType() == 0)
+                        val = val + ", " + mainTable + attr.getKey();
+                    else
+                        val = val + ", NVL(" + mainTable + attr.getField() + "," + attr.getDefaultVal().toString() + ") " + attr.getKey();
                     break;
                 case DataType.AppDate:
                 case DataType.AppDateTime:
-                    if (attr.getDefaultVal() == null || attr.getDefaultVal().toString().equals("")) {
+                    if (DataType.IsNullOrEmpty(attr.getDefaultVal())) {
                         val = val + "," + mainTable + attr.getField() + " " + attr.getKey();
                     } else {
                         val = val + ",NVL(" + mainTable + attr.getField() + ",'" + attr.getDefaultVal().toString() + "') " + attr.getKey();
@@ -1371,7 +1392,7 @@ public class SqlBuilder {
                         }
 
                         SysEnums ses = new SysEnums(attr.getUIBindKey(), attr.UITag);
-                        val = val + "," + ses.GenerCaseWhenForOracle(en.toString(), mainTable, attr.getKey(), attr.getField(), attr.getUIBindKey(), Integer.parseInt(attr.getDefaultVal().toString()));
+                        val = val + "," + ses.GenerCaseWhenForOracle(en.toString(), mainTable, attr.getKey(), attr.getField(), attr.getUIBindKey(), attr.getDefaultVal().toString());
                     }
                     if (attr.getMyFieldType() == FieldType.FK || attr.getMyFieldType() == FieldType.PKFK) {
                         String bindKey = attr.getUIBindKey();
@@ -1542,19 +1563,23 @@ public class SqlBuilder {
     public static String SelectSQLOfMS(Entity en, int topNum) throws Exception {
         String val = ""; // key = null;
         String mainTable = "";
-
+        Map map = en.getEnMap();
         if (en.getEnMap().getHisFKAttrs().size() != 0) {
-            mainTable = en.getEnMap().getPhysicsTable() + ".";
+            mainTable = map.getPhysicsTable() + ".";
         }
 
-        if (en.getEnMap().getAttrs().size() == 0) {
+        Attrs attrs = map.getAttrs();
+        if (attrs.size() == 0) {
             en.DTSMapToSys_MapData();
             throw new RuntimeException("err@错误:" + en.toString() + "没有attrs属性，无法生成SQL, 如果是动态实体请关闭后，重新打开一次。");
         }
 
 
-        for (Attr attr : en.getEnMap().getAttrs()) {
+        for (Attr attr : attrs) {
             if (attr.getMyFieldType() == FieldType.RefText) {
+                continue;
+            }
+            if (map.ParaFields != null && map.ParaFields.contains("," + attr.getKey() + ",") == true){
                 continue;
             }
             switch (attr.getMyDataType()) {
@@ -1562,35 +1587,67 @@ public class SqlBuilder {
                     Object tempVar = attr.getDefaultVal();
                     if (DataType.IsNullOrEmpty(tempVar) == true) {
                         if (attr.getItIsKeyEqualField()) {
-                            val = val + ", " + mainTable + attr.getField();
+                            if (attr.getKey() == "Domain")
+                            {
+                                if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.DM)
+                                    val = val + ", " + mainTable + " \"" + attr.getField() + "\"";
+                                else
+                                    val = val + ", " + mainTable + attr.getField();
+                            }
                         } else {
-                            val = val + "," + mainTable + attr.getField() + " " + attr.getKey();
+                            if (attr.getKey() == "Domain")
+                            {
+                                if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.DM)
+                                    val = val + ", " + mainTable + " \"" + attr.getField() + "\" " + attr.getKey();
+                                else
+                                    val = val + "," + mainTable + attr.getField() + " " + attr.getKey();
+                            }
+                            else {
+                                val = val + "," + mainTable + attr.getField() + " " + attr.getKey();
+                            }
                         }
                     } else {
                         val = val + ",ISNULL(" + mainTable + attr.getField() + ", '" + attr.getDefaultVal() + "') " + attr.getKey();
                     }
 
                     if (attr.getMyFieldType() == FieldType.FK || attr.getMyFieldType() == FieldType.PKFK) {
+                        String ptable = "", noCol = "", nameCol = "";
                         String bindKey = attr.getUIBindKey();
                         if (bindKey.contains(",")) {
                             String[] arr = attr.getUIBindKey().split(",");
-                            String pTable = arr[0];
-                            String noCol = arr[1];
-                            String nameCol = arr[2];
-                            val = val + ", " + pTable + "_" + attr.getKey() + "." + nameCol + " AS " + attr.getKey() + "Text";
+                            ptable = arr[0];
+                            noCol = arr[1];
+                            nameCol = arr[2];
+
+                            if (DBAccess.IsExitsObject(ptable))
+                                val = val + ", " + ptable + "_" + attr.getKey() + "." + noCol + " AS " + attr.getKey() + "Text";
+                            else
+                                val = val + ", '' AS " + attr.getKey() + "Text";
                         } else {
                             if (attr.getHisFKEns() == null) {
                                 throw new RuntimeException("@生成SQL错误 Entity=" + en.toString() + " 外键字段｛" + attr.getKey() + "." + attr.getDesc() + ", UIBindKey=" + attr.getUIBindKey() + "｝已经无效, 也许该类或者外键字段被移除，请通知管理员解决。");
                             }
 
-                            Map map = attr.getHisFKEn().getEnMap();
+                            Map mapFK = attr.getHisFKEn().getEnMap();
 
-                            if (DBAccess.IsExitsObject(map.getPhysicsTable())) {
-                                val = val + ", " + map.getPhysicsTable() + "_" + attr.getKey() + "." + map.GetFieldByKey(attr.getUIRefKeyText()) + " AS " + attr.getKey() + "Text";
+                            if (DBAccess.IsExitsObject(mapFK.getPhysicsTable())) {
+                                val = val + ", " + mapFK.getPhysicsTable() + "_" + attr.getKey() + "." + mapFK.GetFieldByKey(attr.getUIRefKeyText()) + " AS " + attr.getKey() + "Text";
                             } else {
                                 val = val + ", '' AS " + attr.getKey() + "Text";
                             }
                         }
+                    }
+                    if ((attr.getMyFieldType() == FieldType.Enum || attr.getMyFieldType() == FieldType.PKEnum) && attr.getUIContralType() != UIContralType.CheckBok)
+                    {
+                        if (DataType.IsNullOrEmpty(attr.getUIBindKey()) == true)
+                            throw new Exception("@系统严重异常:" + en.toString() + " Key=" + attr.getKey() + " UITag=" + attr.UITag + ", UIBindKey 无数据，请描述该字段的设计过程，反馈给开发人员。");
+
+///#warning 20111-12-03 不应出现异常。
+                        if (attr.getUIBindKey().contains(".") == true)
+                            throw new Exception("@系统异常:" + en.toString() + " &UIBindKey=" + attr.getUIBindKey() + " @Key=" + attr.getKey());
+
+                        SysEnums ses = new bp.sys.SysEnums(attr.getUIBindKey(), attr.UITag);
+                        val = val + "," + ses.GenerCaseWhenForOracle(mainTable, attr.getKey(), attr.getField(), attr.getUIBindKey(), attr.getDefaultVal().toString());
                     }
                     break;
                 case DataType.AppInt:
@@ -1612,7 +1669,7 @@ public class SqlBuilder {
                         }
 
                         SysEnums ses = new SysEnums(attr.getUIBindKey(), attr.UITag);
-                        val = val + "," + ses.GenerCaseWhenForOracle(mainTable, attr.getKey(), attr.getField(), attr.getUIBindKey(), Integer.parseInt(attr.getDefaultVal().toString()));
+                        val = val + "," + ses.GenerCaseWhenForOracle(mainTable, attr.getKey(), attr.getField(), attr.getUIBindKey(), attr.getDefaultVal().toString());
                     }
 
                     if (attr.getMyFieldType() == FieldType.FK || attr.getMyFieldType() == FieldType.PKFK) {
@@ -1624,8 +1681,8 @@ public class SqlBuilder {
                             String nameCol = arr[2];
                             val = val + ", " + pTable + "_" + attr.getKey() + "." + nameCol + " AS " + attr.getKey() + "Text";
                         } else {
-                            Map map = attr.getHisFKEn().getEnMap();
-                            val = val + ", " + map.getPhysicsTable() + "_" + attr.getKey() + "." + map.GetFieldByKey(attr.getUIRefKeyText()) + "  AS " + attr.getKey() + "Text";
+                            Map mapFK = attr.getHisFKEn().getEnMap();
+                            val = val + ", " + mapFK.getPhysicsTable() + "_" + attr.getKey() + "." + mapFK.GetFieldByKey(attr.getUIRefKeyText()) + "  AS " + attr.getKey() + "Text";
                         }
                     }
                     break;
@@ -1647,6 +1704,25 @@ public class SqlBuilder {
                     }
                     break;
                 case DataType.AppDate:
+                    if (bp.difference.SystemConfig.getDateType().equals("datetime") == true)
+                    {
+                        if (DataType.IsNullOrEmpty(attr.getDefaultVal()))
+                            val = val + ",ISNULL(CONVERT(varchar(100), " + mainTable + attr.getField() + ", 23),'" +
+                                    "CONVERT(varchar(100),  getdate(), 23)') " + attr.getKey();
+                        else
+                            val = val + ",ISNULL(CONVERT(varchar(100), " + mainTable + attr.getField() + ", 23),'" +
+                                    "CONVERT(varchar(100), " + attr.getDefaultVal().toString() + ", 23)') " + attr.getKey();
+                    }
+                    else
+                    {
+                        if (DataType.IsNullOrEmpty(attr.getDefaultVal()))
+
+                            val = val + "," + mainTable + attr.getField() + " " + attr.getKey();
+                        else
+                            val = val + ",ISNULL(" + mainTable + attr.getField() + ", '" + attr.getDefaultVal() + "') " + attr.getKey();
+                    }
+
+                    break;
                 case DataType.AppDateTime:
                     if (attr.getDefaultVal() == null || attr.getDefaultVal().toString().equals("")) {
                         val = val + "," + mainTable + attr.getField() + " " + attr.getKey();
@@ -1741,7 +1817,7 @@ public class SqlBuilder {
                         }
 
                         SysEnums ses = new SysEnums(attr.getUIBindKey(), attr.UITag);
-                        val = val + "," + ses.GenerCaseWhenForOracle(mainTable, attr.getKey(), attr.getField(), attr.getUIBindKey(), Integer.parseInt(attr.getDefaultVal().toString()));
+                        val = val + "," + ses.GenerCaseWhenForOracle(mainTable, attr.getKey(), attr.getField(), attr.getUIBindKey(), attr.getDefaultVal().toString());
                     }
 
                     if (attr.getMyFieldType() == FieldType.FK || attr.getMyFieldType() == FieldType.PKFK) {
@@ -1799,14 +1875,25 @@ public class SqlBuilder {
         String val = ""; // key = null;
         String mainTable = "";
 
-        if (en.getEnMap().getHisFKAttrs().size() != 0) {
+        Map map = en.getEnMap();
+        Attrs attrs = map.getAttrs();
+        if (map.getHisFKAttrs().size() != 0) {
             mainTable = en.getEnMap().getPhysicsTable() + ".";
+        }
+        String[] paraFields = new String[0];
+        if (map.ParaFields != null) {
+            paraFields = map.ParaFields.split(",");
         }
 
         for (Attr attr : en.getEnMap().getAttrs()) {
             if (attr.getMyFieldType() == FieldType.RefText) {
                 continue;
             }
+            if (map.ParaFields != null && Arrays.asList(paraFields).contains(attr.getKey()) == true)
+            {
+                continue;
+            }
+
             switch (attr.getMyDataType()) {
                 case DataType.AppString:
                     Object tempVar = attr.getDefaultVal();
@@ -1830,8 +1917,8 @@ public class SqlBuilder {
                             val = val + ", " + pTable + "_" + attr.getKey() + "." + nameCol + " AS " + attr.getKey() + "Text";
                         } else {
                             try {
-                                Map map = attr.getHisFKEn().getEnMap();
-                                val = val + ", " + map.getPhysicsTable() + "_" + attr.getKey() + "." + map.GetFieldByKey(attr.getUIRefKeyText()) + " AS " + attr.getKey() + "Text";
+                                Map mapFK = attr.getHisFKEn().getEnMap();
+                                val = val + ", " + mapFK.getPhysicsTable() + "_" + attr.getKey() + "." + mapFK.GetFieldByKey(attr.getUIRefKeyText()) + " AS " + attr.getKey() + "Text";
                             } catch (Exception e) {
                                 throw new RuntimeException(attr.getUIBindKey() + "的实体类不存在");
                             }
@@ -1857,7 +1944,7 @@ public class SqlBuilder {
                         }
 
                         SysEnums ses = new SysEnums(attr.getUIBindKey(), attr.UITag);
-                        val = val + "," + ses.GenerCaseWhenForOracle(mainTable, attr.getKey(), attr.getField(), attr.getUIBindKey(), Integer.parseInt(attr.getDefaultVal().toString()));
+                        val = val + "," + ses.GenerCaseWhenForOracle(mainTable, attr.getKey(), attr.getField(), attr.getUIBindKey(), attr.getDefaultVal().toString());
                     }
 
                     if (attr.getMyFieldType() == FieldType.FK || attr.getMyFieldType() == FieldType.PKFK) {
@@ -1872,8 +1959,8 @@ public class SqlBuilder {
                             if (attr.getHisFKEns() == null) {
                                 throw new RuntimeException("@生成SQL错误 Entity=" + en.toString() + " 外键字段｛" + attr.getKey() + "." + attr.getDesc() + ", UIBindKey=" + attr.getUIBindKey() + "｝已经无效, 也许该类或者外键字段被移除，请通知管理员解决。");
                             }
-                            Map map = attr.getHisFKEn().getEnMap();
-                            val = val + ", " + map.getPhysicsTable() + "_" + attr.getKey() + "." + map.GetFieldByKey(attr.getUIRefKeyText()) + "  AS " + attr.getKey() + "Text";
+                            Map mapFK = attr.getHisFKEn().getEnMap();
+                            val = val + ", " + mapFK.getPhysicsTable() + "_" + attr.getKey() + "." + mapFK.GetFieldByKey(attr.getUIRefKeyText()) + "  AS " + attr.getKey() + "Text";
                         }
                     }
                     break;
@@ -1931,6 +2018,10 @@ public class SqlBuilder {
                 continue;
             }
 
+            if (map.ParaFields != null && map.ParaFields.contains("," + attr.getKey() + ",") == true)
+                continue;
+
+
             switch (attr.getMyDataType()) {
                 case DataType.AppString:
                     if (attr.getDefaultVal() == null) {
@@ -1948,7 +2039,7 @@ public class SqlBuilder {
                     val = val + ", NVL(" + mainTable + attr.getField() + "," + attr.getDefaultVal() + ") AS  " + attr.getKey() + "";
                     if (attr.getMyFieldType() == FieldType.Enum || attr.getMyFieldType() == FieldType.PKEnum) {
                         SysEnums ses = new SysEnums(attr.getUIBindKey(), attr.UITag);
-                        val = val + "," + ses.GenerCaseWhenForOracle(enName, mainTable, attr.getKey(), attr.getField(), attr.getUIBindKey(), Integer.parseInt(attr.getDefaultVal().toString()));
+                        val = val + "," + ses.GenerCaseWhenForOracle(enName, mainTable, attr.getKey(), attr.getField(), attr.getUIBindKey(), attr.getDefaultVal().toString());
                     }
                     if (attr.getMyFieldType() == FieldType.FK || attr.getMyFieldType() == FieldType.PKFK) {
                         Entity en1 = attr.getHisFKEn(); // ClassFactory.GetEns(attr.getUIBindKey()).getNewEntity();
@@ -2554,6 +2645,9 @@ public class SqlBuilder {
                     continue;
                 }
 
+                if (map.ParaFields != null && map.ParaFields.contains("," + attr.getKey() + ",") == true)
+                    continue;
+
                 if (keys != null) {
                     if (mykeys.contains("@" + attr.getKey() + "@") == false) {
                         if (attr.getItIsPK() == false) {
@@ -2679,6 +2773,9 @@ public class SqlBuilder {
 
         String dbVarStr = en.getHisDBVarStr();
         Map map = en.getEnMap();
+        String parasFields = map.ParaFields;
+        if (parasFields != null)
+            parasFields = "," + map.ParaFields + ",";
         String val = "";
         for (Attr attr : map.getAttrs()) {
             if (attr.getMyFieldType() == FieldType.RefText || attr.getItIsPK())
@@ -2686,6 +2783,12 @@ public class SqlBuilder {
 
             if (keys != null) {
                 if (mykey.toString().contains("@" + attr.getKey() + ",") == false)
+                    continue;
+            }
+
+            if (parasFields != null)
+            {
+                if (parasFields.contains("," + attr.getKey() + ","))
                     continue;
             }
 
@@ -2763,11 +2866,17 @@ public class SqlBuilder {
             isInnkey = false; // myen.IsInnKey;
         }
 
+        Map map = en.getEnMap();
+        Attrs attrs = map.getAttrs();
+
         String key = "", field = "", val = "";
-        for (Attr attr : en.getEnMap().getAttrs()) {
+        for (Attr attr : attrs) {
             if (attr.getMyFieldType() == FieldType.RefText) {
                 continue;
             }
+
+            if (map.ParaFields != null && map.ParaFields.contains("," + attr.getKey() + ",") == true)
+                continue;
 
             if (isInnkey) {
                 if (attr.getKey().equals("OID")) {
@@ -2820,13 +2929,18 @@ public class SqlBuilder {
      */
     public static String Insert(Entity en) {
         String key = "", field = "", val = "";
-        Attrs attrs = en.getEnMap().getAttrs();
+        Map map = en.getEnMap();
+        Attrs attrs = map.getAttrs();
         if (attrs.size() == 0) {
             throw new RuntimeException("@实体：" + en.toString() + " ,Attrs属性集合信息丢失，导致无法生成SQL。");
         }
 
         for (Attr attr : attrs) {
             if (attr.getMyFieldType() == FieldType.RefText) {
+                continue;
+            }
+            if (map.ParaFields != null && map.ParaFields.contains("," + attr.getKey() + ",") == true)
+            {
                 continue;
             }
 
@@ -2887,7 +3001,7 @@ public class SqlBuilder {
                     throw new RuntimeException("@bulider insert sql error: 没有这个数据类型");
             }
         }
-        String sql = "INSERT INTO " + en.getEnMap().getPhysicsTable() + " (" + field.substring(1) + " ) VALUES (" + val.substring(1) + ")";
+        String sql = "INSERT INTO " + map.getPhysicsTable() + " (" + field.substring(1) + " ) VALUES (" + val.substring(1) + ")";
         return sql;
     }
 

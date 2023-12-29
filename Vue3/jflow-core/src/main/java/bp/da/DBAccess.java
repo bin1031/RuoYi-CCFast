@@ -41,6 +41,9 @@ public class DBAccess {
 			case MySQL:
 			case KingBaseR3:
 			case KingBaseR6:
+			case PostgreSQL:
+			case UX:
+			case HGDB:
 				if (defaultVal.getClass() == Integer.class || defaultVal.getClass() == Float.class || defaultVal.getClass() == BigDecimal.class)
 					sql = "ALTER TABLE " + table + " ALTER COLUMN " + colName + " SET DEFAULT " + defaultVal.toString();
 				else
@@ -228,6 +231,9 @@ public class DBAccess {
 			} else if (SystemConfig.getAppCenterDBType() == DBType.MySQL) {
 				conn = DBAccess.getGetAppCenterDBConn_MySQL();
 				pstmt = conn.prepareStatement(sql);
+			} else if (SystemConfig.getAppCenterDBType() == DBType.PostgreSQL) {
+				conn = DBAccess.getGetAppCenterDBConn_PSQL();
+				pstmt = conn.prepareStatement(sql);
 			}
 
 			// 数据库字段类型不一致增加判断
@@ -242,6 +248,16 @@ public class DBAccess {
 				{
 					/*如果没有此列，就自动创建此列.*/
 					String sql = "ALTER TABLE " + tableName + " ADD  " + saveToFileField + " Image ";
+					DBAccess.RunSQL(sql);
+					SaveBytesToDB(bytes, tableName, tablePK, pkVal, saveToFileField);
+					return;
+				}
+			}
+			if (SystemConfig.getAppCenterDBType().getValue() == DBType.PostgreSQL.getValue()){
+				if (DBAccess.IsExitsTableCol(tableName, saveToFileField) == false)
+				{
+					/*如果没有此列，就自动创建此列.*/
+					String sql = "ALTER TABLE " + tableName + " ADD COLUMN " + saveToFileField + " bytea ";
 					DBAccess.RunSQL(sql);
 					SaveBytesToDB(bytes, tableName, tablePK, pkVal, saveToFileField);
 					return;
@@ -422,6 +438,7 @@ public class DBAccess {
 		if (SystemConfig.getAppCenterDBType() == DBType.Oracle
 			||SystemConfig.getAppCenterDBType() == DBType.KingBaseR3
 			||SystemConfig.getAppCenterDBType() == DBType.KingBaseR6
+			||SystemConfig.getAppCenterDBType() == DBType.PostgreSQL
 			|| SystemConfig.getAppCenterDBType() == DBType.DM) {
 			strSQL = strSQL.replace("[", "").replace("]", "");
 		}
@@ -1247,7 +1264,7 @@ public class DBAccess {
 				continue;
 			}
 
-			if (str.contains("--") || str.contains("/*")) {
+			if (str.trim().startsWith("--") || str.trim().startsWith("/*")){
 				continue;
 			}
 
@@ -1515,7 +1532,8 @@ public class DBAccess {
 
 				if (isTtrack == false && conn != null)
 					conn.close();
-
+				String msg = " @SQL: " + sql + "\n  @Param: " + paras==null?"":paras.getDebugInfo();
+				Log.DefaultLogWriteLineInfo(msg);
 			} catch (SQLException ex) {
 				ex.printStackTrace();
 			}
@@ -2769,6 +2787,8 @@ public class DBAccess {
 					pstmt.close();
 				if (conn != null)
 					conn.close();
+				String msg = "@SQL: " + sql + "\n  @Param: " + paras==null?"":paras.getDebugInfo() ;
+				Log.DefaultLogWriteLineInfo(msg);
 			} catch (SQLException ex) {
 				ex.printStackTrace();
 			}
@@ -2838,6 +2858,8 @@ public class DBAccess {
 					pstmt.close();
 				if (conn != null)
 					conn.close();
+				String msg = "@SQL: " + sql + "\n  @Param: " + paras==null?"":paras.getDebugInfo() ;
+				Log.DefaultLogWriteLineInfo(msg);
 			} catch (SQLException ex) {
 				ex.printStackTrace();
 			}
@@ -3139,7 +3161,12 @@ public class DBAccess {
 
 	public static int RunSQLReturnValInt(String sql, Paras paras, int isNullAsVal) {
 		try {
-			return Integer.parseInt(DBAccess.RunSQLReturnVal(sql, paras).toString());
+			Object obj = DBAccess.RunSQLReturnVal(sql, paras);
+			if (obj == null ) {
+				return isNullAsVal;
+			} else {
+				return Integer.parseInt(obj.toString());
+			}
 		} catch (java.lang.Exception e) {
 			return isNullAsVal;
 		}
@@ -3182,8 +3209,8 @@ public class DBAccess {
 	/**
 	 * 运行sql返回一个值
 	 * 
-	 * param sql
-	 * param isNullAsVal
+	 * @param sql
+	 * @param isNullAsVal
 	 * @return
 	 * @throws Exception
 	 */
@@ -3209,8 +3236,7 @@ public class DBAccess {
 	public static Object RunSQLReturnVal(String sql, Paras paras) {
 		RunSQLReturnTableCount++;
 		DataTable dt = null;
-		try {
-			switch (SystemConfig.getAppCenterDBType()) {
+		switch (SystemConfig.getAppCenterDBType()) {
 			case Oracle:
 			case KingBaseR3:
 			case KingBaseR6:
@@ -3231,9 +3257,6 @@ public class DBAccess {
 				break;
 			default:
 				throw new RuntimeException("@没有判断的数据库类型");
-			}
-		} catch (RuntimeException e) {
-			return null;
 		}
 		if (dt.Rows.size() == 0) {
 			return null;
@@ -3687,7 +3710,6 @@ public class DBAccess {
             String getSql = "SELECT " + fileSaveField + " FROM " + tableName + " WHERE " + tablePK + " = '" + pkVal + "'";
             return DBAccess.RunSQLReturnString(getSql);
 		}
-
 	}
 
 	/**

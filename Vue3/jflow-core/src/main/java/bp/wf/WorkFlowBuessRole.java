@@ -158,6 +158,7 @@ public class WorkFlowBuessRole
 		titleRole = titleRole.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
 		titleRole = titleRole.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
 		titleRole = titleRole.replace("@RDT", DataType.getCurrentDateTime());
+		titleRole = titleRole.replace("@FlowName", fl.getName());
 
 
 		if (titleRole.contains("@"))
@@ -1184,9 +1185,16 @@ public class WorkFlowBuessRole
 			///#region 按部门与角色的交集计算.
 		if (toNode.getHisDeliveryWay() == DeliveryWay.ByDeptAndStation)
 		{
-
-			sql = "SELECT pdes.EmpNo AS No" + " FROM   Port_DeptEmpStation pdes" + " INNER JOIN WF_NodeDept wnd ON wnd.setDeptNo(pdes.getDeptNo()" + " AND wnd.getNodeID() = " + toNode.getNodeID() + " INNER JOIN WF_NodeStation wns ON  wns.FK_Station = pdes.StationNo" + " AND wns.getNodeID() =" + toNode.getNodeID() + " ORDER BY pdes.EmpNo";
-
+			sql = "SELECT pdes.fk_emp AS No"
+					+ " FROM   Port_DeptEmpStation pdes"
+					+ "        INNER JOIN WF_NodeDept wnd"
+					+ "             ON  wnd.fk_dept = pdes.fk_dept"
+					+ "             AND wnd.fk_node = " + toNode.getNodeID()
+					+ "        INNER JOIN WF_NodeStation wns"
+					+ "             ON  wns.FK_Station = pdes.fk_station"
+					+ "             AND wnd.fk_node =" + toNode.getNodeID()
+					+ " ORDER BY"
+					+ "        pdes.fk_emp";
 			dt = DBAccess.RunSQLReturnTable(sql);
 
 

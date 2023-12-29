@@ -112,7 +112,7 @@ public class SFTableDtl extends EntityMyPK
 	@Override
 	protected boolean beforeInsert() throws Exception
 	{
-		//@hongyan 加标记的翻译.
+
 		if (DataType.IsNullOrEmpty(this.GetValStringByKey("OrgNo")) == true)
 		{
 			this.SetValByKey("OrgNo", bp.web.WebUser.getOrgNo());

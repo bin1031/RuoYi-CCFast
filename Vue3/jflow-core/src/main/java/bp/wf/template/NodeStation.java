@@ -69,6 +69,8 @@ public class NodeStation extends EntityMyPK
 
 		map.AddTBInt(NodeStationAttr.FK_Node, 0, "节点", false, false);
 		map.AddDDLEntities(NodeStationAttr.FK_Station, null, "工作角色", new bp.port.Stations(), true);
+		//map.AddTBString("FK_Station", null, "工作角色", false, false, 0, 100, 100);
+		map.AddTBString("OrgNo", null, "OrgNo", false, false, 0, 100, 100);
 
 		//map.AddTBIntPK(NodeStationAttr.FK_Node, 0, "节点", false, false);
 		//// #warning ,这里为了方便用户选择，让分组都统一采用了枚举类型. edit zhoupeng. 2015.04.28. 注意jflow也要修改.

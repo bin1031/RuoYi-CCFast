@@ -952,7 +952,7 @@ public class MapAttr extends EntityMyPK
 		map.AddTBInt(MapAttrAttr.RowSpan, 1, "行数", true, false);
 
 		//显示的分组.
-		map.AddTBString(MapAttrAttr.GroupID, null, "显示的分组", false, true, 0, 20, 20);
+		map.AddTBInt(MapAttrAttr.GroupID, 0, "显示的分组", false, true);
 
 		map.AddBoolean(MapAttrAttr.IsEnableInAPP, true, "是否在移动端中显示", true, true);
 
@@ -1231,7 +1231,10 @@ public class MapAttr extends EntityMyPK
 								sql = "ALTER TABLE " + md.getPTable() + " ALTER column " + this.getField() + " NVARCHAR(" + this.getMaxLen() + ")";
 								break;
 							case MySQL:
-								sql = "ALTER table " + md.getPTable() + " modify " + this.getField() + " NVARCHAR(" + this.getMaxLen() + ")";
+								if(this.getMaxLen()>= 4000)
+									sql = "ALTER table " + md.getPTable() + " modify " + this.getField() + " text";
+								else
+									sql = "ALTER table " + md.getPTable() + " modify " + this.getField() + " NVARCHAR(" + this.getMaxLen() + ")";
 								break;
 							case Oracle:
 							case DM:

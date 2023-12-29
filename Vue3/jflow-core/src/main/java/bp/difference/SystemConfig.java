@@ -31,6 +31,51 @@ public class SystemConfig {
 		return SystemConfig.getAppSettings().get("UserLockTimeSeconds").toString();
 	}
 
+	/**
+	 * OSS服务器的Endpoint
+	 * @return
+	 */
+	public static String getOSSEndpoint() {
+
+		return SystemConfig.GetValByKey("OSSEndpoint", "");
+	}
+
+	/**
+	 * OSS服务器的AccessKeyId
+	 * @return
+	 */
+	public static String getOSSAccessKeyId() {
+
+		return SystemConfig.GetValByKey("OSSAccessKeyId", "");
+	}
+
+	/**
+	 * OSS服务器的AccessKeySecret
+	 * @return
+	 */
+	public static String getOSSAccessKeySecret() {
+
+		return SystemConfig.GetValByKey("OSSAccessKeySecret", "");
+	}
+
+	/**
+	 * OSS服务器的BucketName
+	 * @return
+	 */
+	public static String getOSSBucketName() {
+
+		return SystemConfig.GetValByKey("OSSBucketName", "");
+	}
+
+	/**
+	 * Bucket子目录路径配置
+	 * @return
+	 */
+	public static String getBucketSubPath() {
+
+		return SystemConfig.GetValByKey("BucketSubPath", "");
+	}
+
 	public static String getFTPServerType() {
 
 		return SystemConfig.getAppSettings().get("FTPServerType").toString();
@@ -361,7 +406,11 @@ public class SystemConfig {
 			} else {
 				if(isJarRun() == true )
 					return "resources/";
-				String path = bp.sys.base.Glo.getRequest().getSession().getServletContext().getRealPath("") + "/";
+				String path = bp.sys.base.Glo.getRequest().getSession().getServletContext().getRealPath("");
+				if(path.contains(System.getProperty("java.io.tmpdir"))){
+					String err = "当前正在使用系统临时文件夹[" + System.getProperty("java.io.tmpdir") + "],请检查配置文件jflow.properties的IsStartJarPackage";
+					throw new RuntimeException(err);
+				}
 				return path;
 			}
 		} else {
@@ -442,7 +491,10 @@ public class SystemConfig {
 	 * @return
 	 */
 	public static String getPathOfDataUser(){
-		return getPathOfWebApp() + SystemConfig.getAppSettings().get("DataUserDirPath").toString() + "DataUser" + File.separator;
+		if(SystemConfig.isJarRun() == false)
+			return getPathOfWebApp() + SystemConfig.getAppSettings().get("DataUserDirPath").toString() + "DataUser/";
+		else
+			return getPhysicalPath() + SystemConfig.getAppSettings().get("DataUserDirPath").toString() + "DataUser/";
 	}
 
 	/**
@@ -453,9 +505,9 @@ public class SystemConfig {
 	 * @throws Exception
 	 */
 	public static String getPathOfCyclostyleFile()throws Exception {
-		if(SystemConfig.isJarRun() == false)
+		//if(SystemConfig.isJarRun() == false)
 			return getPathOfDataUser() + "CyclostyleFile/";
-		return getPhysicalPath() + "DataUser/CyclostyleFile/";
+		//return getPhysicalPath() + "DataUser/CyclostyleFile/";
 	}
 
 	/**
@@ -465,9 +517,18 @@ public class SystemConfig {
 	 * @return
 	 */
 	public static String getPathOfTemp() {
-		if(SystemConfig.isJarRun() == false)
-			return getPathOfDataUser() + "Temp/";
-		return getPhysicalPath()+"DataUser/Temp/";
+		String path = "";
+		if(SystemConfig.isJarRun() == false){
+			path = getPathOfDataUser() + "Temp" + File.separator;
+		}else {
+			path = getPhysicalPath()+"DataUser" + File.separator + "Temp" + File.separator;
+		}
+		//判断临时文件目录是否存在，如果不存在则创建临时文件目录
+		File f = new File(path);
+		if(f.isDirectory() == false){
+			f.mkdirs();
+		}
+		return path;
 	}
 
 	/**
@@ -830,6 +891,18 @@ public class SystemConfig {
 	public static String getWXGZH_Appid() {
 		return getAppSettings().get("GZHAppid").toString();
 	}
+	public static boolean getMessageIsEnableDingDing() {
+		return GetValByKeyBoolen("MessageIsEnableDingDing", false);
+	}
+	public static boolean getMessageIsEnableWeiXin() {
+		return GetValByKeyBoolen("MessageIsEnableWeiXin", false);
+	}
+	public static boolean getMessageIsEnableSelf() {
+		return GetValByKeyBoolen("MessageIsEnableSelf", false);
+	}
+	public static boolean getMessageIsEnableEmail() {
+		return GetValByKeyBoolen("MessageIsEnableEmail", false);
+	}
 	public static String getWXGZH_AppSecret(){
 		return getAppSettings().get("GZHAppSecret").toString();
 	}
@@ -890,16 +963,24 @@ public class SystemConfig {
 		return s.toString();
 	}
 
-	public static boolean GetValByKeyBoolen(String key, boolean defaultVal) {
+	public static boolean GetValByKeyBoolen(String key, boolean isNullas) {
 
-		if (!getAppSettings().containsKey(key))
-			return defaultVal;
+		if (getAppSettings().containsKey(key) == false)
+			return isNullas;
 
 		String s = getAppSettings().get(key).toString();
 		if (s == null)
-			return defaultVal;
-        return s.equals("1");
-    }
+			return isNullas;
+
+		if (s == null)
+			return isNullas;
+
+		if (s.equals("1"))
+			return true;
+
+		return false;
+
+	}
 
 	public static int GetValByKeyInt(String key, int isNullas) {
 

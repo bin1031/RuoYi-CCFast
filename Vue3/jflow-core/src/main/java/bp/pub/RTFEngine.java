@@ -64,6 +64,8 @@ public class RTFEngine
 		for (byte b : rr) {
 			if (b > 122) {
 				rtn += "\\'" + String.format("%x", b);
+			} else if(b < 0) {
+				rtn += "\\'" + String.format("%02x", b);
 			} else {
 				rtn += (char) b;
 			}
@@ -238,8 +240,6 @@ public class RTFEngine
 			for (int i = 0; i < result.length; i++) {
 				if ((i % 32) == 0) {
 					imgs.append("\n");
-				} else if ((i % 8) == 0) {
-					imgs.append(" ");
 				}
 				byte num2 = result[i];
 				int num3 = (num2 & 240) >> 4;
@@ -1257,8 +1257,10 @@ public class RTFEngine
 		{
 			(new File(path)).mkdirs();
 		}
-
+		if(DataType.IsNullOrEmpty(this._rtfStr))
+			this._rtfStr =Cache.GetBillStr(templateRtfFile, false).substring(0);
 		StringBuilder str = new StringBuilder(this._rtfStr);
+
 		if (this.getHisEns().size()== 0)
 		{
 			if (this.HisGEEntity == null)

@@ -191,16 +191,16 @@ public class Part extends EntityMyPK
 		map.AddTBInt(PartAttr.NodeID, 0, "节点ID", false, false);
 		map.AddTBString(PartAttr.PartType, null, "类型", false, true, 0, 100, 10);
 
-		map.AddTBString(PartAttr.Tag0, null, "Tag0", false, true, 0, 2000, 10);
-		map.AddTBString(PartAttr.Tag1, null, "Tag1", false, true, 0, 2000, 10);
-		map.AddTBString(PartAttr.Tag2, null, "Tag2", false, true, 0, 2000, 10);
-		map.AddTBString(PartAttr.Tag3, null, "Tag3", false, true, 0, 2000, 10);
-		map.AddTBString(PartAttr.Tag4, null, "Tag4", false, true, 0, 2000, 10);
-		map.AddTBString(PartAttr.Tag5, null, "Tag5", false, true, 0, 2000, 10);
-		map.AddTBString(PartAttr.Tag6, null, "Tag6", false, true, 0, 2000, 10);
-		map.AddTBString(PartAttr.Tag7, null, "Tag7", false, true, 0, 2000, 10);
-		map.AddTBString(PartAttr.Tag8, null, "Tag8", false, true, 0, 2000, 10);
-		map.AddTBString(PartAttr.Tag9, null, "Tag9", false, true, 0, 2000, 10);
+		map.AddTBString(PartAttr.Tag0, null, "Tag0", false, true, 0, 200, 10);
+		map.AddTBString(PartAttr.Tag1, null, "Tag1", false, true, 0, 200, 10);
+		map.AddTBString(PartAttr.Tag2, null, "Tag2", false, true, 0, 200, 10);
+		map.AddTBString(PartAttr.Tag3, null, "Tag3", false, true, 0, 200, 10);
+		map.AddTBString(PartAttr.Tag4, null, "Tag4", false, true, 0, 200, 10);
+		map.AddTBString(PartAttr.Tag5, null, "Tag5", false, true, 0, 200, 10);
+		map.AddTBString(PartAttr.Tag6, null, "Tag6", false, true, 0, 200, 10);
+		map.AddTBString(PartAttr.Tag7, null, "Tag7", false, true, 0, 200, 10);
+		map.AddTBString(PartAttr.Tag8, null, "Tag8", false, true, 0, 200, 10);
+		map.AddTBString(PartAttr.Tag9, null, "Tag9", false, true, 0, 200, 10);
 
 		this.set_enMap(map);
 		return this.get_enMap();

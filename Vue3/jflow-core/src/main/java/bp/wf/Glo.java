@@ -292,7 +292,7 @@ public class Glo
 	/** 
 	 当前版本号-为了升级使用.
 	*/
-	public static int Ver = 20230627;
+	public static int Ver = 20231227;
 	/** 
 	 执行升级
 	 
@@ -320,8 +320,31 @@ public class Glo
 		//升级SQL
 		UpdataCCFlowVerSQLScript();
 
-		//执行sql.升级节点高度.
-		DBAccess.RunSQL("UPDATE WF_Node SET UIWidth=120,UIHeight=60 WHERE UIWidth=0 OR UIWidth Is Null ");
+		if (DBAccess.IsExitsTableCol("WF_Node", "UIWidth") == true)
+			//执行sql.升级节点高度.
+			DBAccess.RunSQL("UPDATE WF_Node SET UIWidth=120,UIHeight=60 WHERE UIWidth=0 OR UIWidth Is Null ");
+
+
+		// Sys_MapExt的pop弹窗的升级
+		MapExts mapExts = new MapExts();
+		mapExts.RetrieveIn(MapExtAttr.ExtModel, "'Pop','MultipleChoiceSearch'");
+		for(MapExt mapExt : mapExts.ToJavaList())
+		{
+			String mypk = mapExt.getFrmID() + "_" + mapExt.getAttrOfOper();
+			MapAttr mapAttr = new MapAttr();
+			mapAttr.setMyPK(mypk + "T");
+			if (mapAttr.RetrieveFromDBSources() == 0)
+			{
+				mapAttr.setMyPK(mypk);
+				mapAttr.RetrieveFromDBSources();
+				mapAttr.setMyPK(mapAttr.getMyPK() + 'T');
+				mapAttr.setKeyOfEn(mapAttr.getKeyOfEn() + 'T');
+				mapAttr.setUIVisible(false);
+				mapAttr.setUIIsEnable(false);
+				mapAttr.Insert();
+			}
+		}
+          //endregion Sys_MapExt的pop弹窗的升级
 
 		//判断数据库的版本.
 		String sql = "SELECT IntVal FROM Sys_Serial WHERE CfgKey='Ver'";
@@ -333,11 +356,10 @@ public class Glo
 
 			///#endregion 检查是否需要升级，并更新升级的业务逻辑.
 
-
 			///#region 2023.07.25 - 翻译java的兼容性.
-		if (DBAccess.IsExitsObject("NodeText") == true)
+		if (DBAccess.IsExitsTableCol("WF_GenerWorkerList", "FK_NodeText") == true)
 		{
-			DBAccess.RenameTableField("WF_GenerWorkerList", "NodeText", "NodeName");
+			DBAccess.RenameTableField("WF_GenerWorkerList", "FK_NodeText", "NodeName");
 			DBAccess.RenameTableField("WF_GenerWorkerList", "FK_EmpTex", "EmpName");
 			DBAccess.RenameTableField("WF_GenerWorkerList", "FK_DeptT", "DeptName");
 		}
@@ -835,7 +857,7 @@ public class Glo
 			case KingBaseR3:
 			case KingBaseR6:
 				sql = " UPDATE WF_Direction SET ToNodeName = WF_Node.Name FROM WF_Node ";
-				sql += " WHERE WF_Direction.ToNode = WF_node.getNodeID() ";
+				sql += " WHERE WF_Direction.ToNode = WF_Node.NodeID ";
 				break;
 			case Oracle:
 				sql = "UPDATE WF_Direction E SET ToNodeName=(SELECT U.Name FROM WF_Node U WHERE E.ToNode=U.NodeID) WHERE EXISTS (SELECT 1 FROM WF_Node U WHERE E.ToNode=U.NodeID)";
@@ -1991,7 +2013,6 @@ public class Glo
 		bp.wf.port.WFEmp wfemp = new bp.wf.port.WFEmp();
 		wfemp.CheckPhysicsTable();
 
-		//@hongyan.
 		if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
 		{
 			bp.wf.port.admingroup.Org org = new bp.wf.port.admingroup.Org();
@@ -2074,6 +2095,7 @@ public class Glo
 		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
 		{
 			Emp empAdmin = new Emp("admin");
+			WebUser.setCurrentUser(empAdmin.getUserID());
 			WebUser.SignInOfGener(empAdmin, "CH", false, false, null, null);
 		}
 
@@ -2422,7 +2444,7 @@ public class Glo
 			Object tempVar = l.Do();
 			msg = tempVar instanceof String ? (String)tempVar : null;
 		}
-		//@hongyan.
+
 		if (isInstallFlowDemo == false && SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
 		{
 			//创建一个空白的流程，不然，整个结构就出问题。
@@ -2541,13 +2563,202 @@ public class Glo
 			///#region 增加大文本字段列.
 		try
 		{
+			if (DBAccess.IsExitsTableCol("Sys_MapData", "HtmlTemplateFile") == false)
+			{
+				String sql = "ALTER TABLE Sys_MapData ADD  HtmlTemplateFile TEXT ";
+				DBAccess.RunSQL(sql);
+			}
 			DBAccess.GetBigTextFromDB("Sys_MapData", "No", "001", "HtmlTemplateFile");
 		}
-		catch (java.lang.Exception e4)
+		catch (Exception e)
 		{
+			throw new Exception("err@增加大文本字段列时出现异常;@异常信息:" + e.getMessage());
 		}
 
 			///#endregion 增加大文本字段列.
+
+		///#region 检查工作处理器的ShiftTo和ShiftNote字段是否存在
+		try
+		{
+			if (DBAccess.IsExitsTableCol("WF_WorkOpt", "ShiftTo") == false)
+			{
+				String sql = "ALTER TABLE WF_WorkOpt ADD  ShiftTo VARCHAR(100) COMMENT '接收人'";
+				DBAccess.RunSQL(sql);
+			}
+			if (DBAccess.IsExitsTableCol("WF_WorkOpt", "ShiftNote") == false)
+			{
+				String sql = "ALTER TABLE WF_WorkOpt ADD  ShiftNote  text COMMENT '移交原因'";
+				DBAccess.RunSQL(sql);
+			}
+		}
+		catch (Exception e)
+		{
+			throw new Exception("err@检查工作处理器表的ShiftTo和ShiftNote字段时出现异常;@异常信息:" + e.getMessage());
+		}
+        ///#endregion 检查工作处理器的ShiftTo和ShiftNote字段是否存在
+
+        ///#region 检查菜单表的UrlPath，path，Alias，IframeOpenType等字段是否存在
+		try
+		{
+			if (DBAccess.IsExitsTableCol("GPM_Menu", "UrlPath") == false)
+			{
+				String sql = "ALTER TABLE GPM_Menu ADD  UrlPath VARCHAR(500) COMMENT 'Vue文件路径'";
+				DBAccess.RunSQL(sql);
+			}
+			if (DBAccess.IsExitsTableCol("GPM_Menu", "path") == false)
+			{
+				String sql = "ALTER TABLE GPM_Menu ADD  path VARCHAR(50) COMMENT 'path'";
+				DBAccess.RunSQL(sql);
+			}
+			if (DBAccess.IsExitsTableCol("GPM_Menu", "Alias") == false)
+			{
+				String sql = "ALTER TABLE GPM_Menu ADD  Alias VARCHAR(500) COMMENT '别名'";
+				DBAccess.RunSQL(sql);
+			}
+			if (DBAccess.IsExitsTableCol("GPM_Menu", "IframeOpenType") == false)
+			{
+				String sql = "ALTER TABLE GPM_Menu ADD  IframeOpenType VARCHAR(50) COMMENT 'iframe打开方式'";
+				DBAccess.RunSQL(sql);
+			}
+			if (DBAccess.IsExitsTableCol("GPM_Menu", "IframeOpenTypeT") == false)
+			{
+				String sql = "ALTER TABLE GPM_Menu ADD  IframeOpenTypeT VARCHAR(200) COMMENT 'iframe打开方式'";
+				DBAccess.RunSQL(sql);
+			}
+			if (DBAccess.IsExitsTableCol("GPM_Menu", "IframeOpenTypeT") == false)
+			{
+				String sql = "ALTER TABLE GPM_Menu ADD  IframeOpenTypeT VARCHAR(200) COMMENT 'iframe打开方式'";
+				DBAccess.RunSQL(sql);
+			}
+			if (DBAccess.IsExitsTableCol("GPM_Menu", "ModuleNoT") == false)
+			{
+				String sql = "ALTER TABLE GPM_Menu ADD  ModuleNoT VARCHAR(200) COMMENT '隶属模块编号'";
+				DBAccess.RunSQL(sql);
+			}
+			if (DBAccess.IsExitsTableCol("GPM_Menu", "EnName") == false)
+			{
+				String sql = "ALTER TABLE GPM_Menu ADD  EnName VARCHAR(300) COMMENT '对应的实体类'";
+				DBAccess.RunSQL(sql);
+			}
+		}
+		catch (Exception e)
+		{
+			throw new Exception("err@检查菜单表的字段时出现异常;@异常信息:" + e.getMessage());
+		}
+        ///#endregion 检查菜单表的UrlPath，path，Alias，IframeOpenType等字段是否存在
+
+        ///#region 检查表单树的字段是否存在
+		try
+		{
+			if (DBAccess.IsExitsTableCol("Sys_FormTree", "ShortName") == false)
+			{
+				String sql = "ALTER TABLE Sys_FormTree ADD  ShortName VARCHAR(200) COMMENT '简称'";
+				DBAccess.RunSQL(sql);
+			}
+			if (DBAccess.IsExitsTableCol("Sys_FormTree", "Domain") == false)
+			{
+				String sql = "ALTER TABLE Sys_FormTree ADD  Domain  VARCHAR(100) COMMENT '域/系统编号'";
+				DBAccess.RunSQL(sql);
+			}
+		}
+		catch (Exception e)
+		{
+			throw new Exception("err@检查表单树的字段时出现异常;@异常信息:" + e.getMessage());
+		}
+        ///#endregion 检查表单树的字段是否存在
+
+		///#region 检查流程类别表的字段是否存在
+		try
+		{
+			if (DBAccess.IsExitsTableCol("Sys_FormTree", "DirType") == false)
+			{
+				String sql = "ALTER TABLE Sys_FormTree ADD  DirType Int(11) COMMENT '目录类型'";
+				DBAccess.RunSQL(sql);
+			}
+		}
+		catch (Exception e)
+		{
+			throw new Exception("err@检查流程类别表的字段时出现异常;@异常信息:" + e.getMessage());
+		}
+        ///#endregion 检查流程类别表的字段是否存在
+
+		///#region 检查表单共享、流程共享字段是否存在
+		try
+		{
+			//流程共享
+			if (DBAccess.IsExitsTableCol("WF_Flow", "ShareSln") == false)
+			{
+				String sql = "ALTER TABLE WF_Flow ADD  ShareSln Int(11) COMMENT '流程共享方案'";
+				DBAccess.RunSQL(sql);
+			}
+			//表单共享
+			if (DBAccess.IsExitsTableCol("Sys_MapData", "ShareSln") == false)
+			{
+				String sql = "ALTER TABLE Sys_MapData ADD  ShareSln Int(11) COMMENT '表单共享方案'";
+				DBAccess.RunSQL(sql);
+			}
+			//显示列
+			if (DBAccess.IsExitsTableCol("Sys_MapData", "ShowColModel") == false)
+			{
+				String sql = "ALTER TABLE Sys_MapData ADD  ShowColModel Int(11) COMMENT '显示列'";
+				DBAccess.RunSQL(sql);
+			}
+		}
+		catch (Exception e)
+		{
+			throw new Exception("err@检查表单共享、流程共享字段时出现异常;@异常信息:" + e.getMessage());
+		}
+        ///#endregion 检查表单共享、流程共享字段是否存在
+
+		///#region 检查SQL、JS、TS字段是否存在
+		try
+		{
+			//SQL脚本内容
+			if (DBAccess.IsExitsTableCol("Frm_Method", "SQLScript") == false)
+			{
+				String sql = "ALTER TABLE Frm_Method ADD  SQLScript TEXT COMMENT 'SQL脚本内容'";
+				DBAccess.RunSQL(sql);
+			}
+			//JS脚本内容
+			if (DBAccess.IsExitsTableCol("Frm_Method", "JSScript") == false)
+			{
+				String sql = "ALTER TABLE Frm_Method ADD  JSScript TEXT COMMENT 'JS脚本内容'";
+				DBAccess.RunSQL(sql);
+			}
+			//TS脚本内容
+			if (DBAccess.IsExitsTableCol("Frm_Method", "TSScript") == false)
+			{
+				String sql = "ALTER TABLE Frm_Method ADD  TSScript TEXT COMMENT 'TS脚本内容'";
+				DBAccess.RunSQL(sql);
+			}
+			//执行按钮
+			if (DBAccess.IsExitsTableCol("Frm_Method", "BtnDoneText") == false)
+			{
+				String sql = "ALTER TABLE Frm_Method ADD  BtnDoneText VARCHAR(100) COMMENT '执行按钮'";
+				DBAccess.RunSQL(sql);
+			}
+		}
+		catch (Exception e)
+		{
+			throw new Exception("err@检查检查SQL、JS、TS字段时出现异常;@异常信息:" + e.getMessage());
+		}
+        ///#endregion 检查SQL、JS、TS字段是否存在
+
+		///#region 检查WF_Node
+		try
+		{
+			if (DBAccess.IsExitsTableCol("WF_Node", "CancelNodes") == false)
+			{
+				String sql = "ALTER TABLE WF_Node ADD  CancelNodes VARCHAR(200) COMMENT '可撤销的节点'";
+				DBAccess.RunSQL(sql);
+			}
+		}
+		catch (Exception e)
+		{
+			throw new Exception("err@检查WF_Node的字段时出现异常;@异常信息:" + e.getMessage());
+		}
+
+        ///#endregion 检查WF_Node
 
 		//#region 处理密码加密.
 		String pass = SystemConfig.getUserDefaultPass();
@@ -3086,10 +3297,9 @@ public class Glo
 		return DealExp(exp, en, "");
 	}
 
-//C# TO JAVA CONVERTER NOTE: Java does not support optional parameters. Overloaded method(s) are created above:
-//ORIGINAL LINE: public static String DealExp(String exp, Entity en, String errInfo = "")
 	public static String DealExp(String exp, Entity en, String errInfo)  {
 		//替换字符
+		exp = exp.replace("~~", "\"");
 		exp = exp.replace("~", "'");
 
 		if (exp.contains("@") == false)
@@ -3194,6 +3404,7 @@ public class Glo
 	*/
 	public static String DealSQLExp(String exp, Entity en, String errInfo) throws Exception {
 		//替换字符
+		exp = exp.replace("~~", "\"");
 		exp = exp.replace("~", "'");
 
 		//替换我们只处理WHERE 后面的内容
@@ -3441,30 +3652,11 @@ public class Glo
 		///#region 其他配置.
 	public static String getFlowFileBill()
 	{
-		return Glo.getIntallPath() + "DataUser/Bill/";
+		if(SystemConfig.isJarRun() == false)
+			return SystemConfig.getPathOfDataUser() + "Bill/";
+		return SystemConfig.getPhysicalPath() + "DataUser/Bill/";
 	}
-	private static String _IntallPath = null;
-	public static String getIntallPath()
-	{
-		if (_IntallPath == null)
-		{
-			if (SystemConfig.isBSsystem() == true)
-			{
-				_IntallPath = SystemConfig.getPathOfWebApp();
-			}
-		}
 
-		if (_IntallPath == null)
-		{
-			throw new RuntimeException("@没有实现如何获得 cs 下的根目录.");
-		}
-
-		return _IntallPath;
-	}
-	public static void setIntallPath(String value)
-	{
-		_IntallPath = value;
-	}
 	/** 
 	 语言
 	*/
@@ -3803,8 +3995,6 @@ public class Glo
 		InitCH(fl, nd, workid, fid, title, null);
 	}
 
-//C# TO JAVA CONVERTER NOTE: Java does not support optional parameters. Overloaded method(s) are created above:
-//ORIGINAL LINE: public static void InitCH(Flow fl, Node nd, Int64 workid, Int64 fid, String title, GenerWorkerList gwl = null)
 	public static void InitCH(Flow fl, Node nd, long workid, long fid, String title, GenerWorkerList gwl) throws Exception {
 		InitCH2017(fl, nd, workid, fid, title, null, null, new Date(), gwl);
 	}

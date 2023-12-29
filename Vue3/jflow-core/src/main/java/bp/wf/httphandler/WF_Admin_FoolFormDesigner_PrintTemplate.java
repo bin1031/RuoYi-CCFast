@@ -43,7 +43,7 @@ public class WF_Admin_FoolFormDesigner_PrintTemplate extends bp.difference.handl
 		MultipartHttpServletRequest mrequest = CommonFileUtils.getMultipartHttpServletRequest(request);
 		MultipartFile item = mrequest.getFile("file");
 		String fileName = item.getOriginalFilename();
-		String filepath = SystemConfig.getPathOfDataUser() + "CyclostyleFile/" + fileName;
+		String filepath = SystemConfig.getPathOfCyclostyleFile() + fileName;
 		filepath = filepath.replace("\\", "/");
 		File tempFile = new File(filepath);
 		MultipartFile multipartFile = mrequest.getFile("File");

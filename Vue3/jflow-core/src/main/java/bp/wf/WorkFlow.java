@@ -524,7 +524,7 @@ public class WorkFlow
 				WorkFlow wf = new WorkFlow(workid);
 				//发送退回消息 
 				PushMsgs pms1 = new PushMsgs();
-				pms1.Retrieve(PushMsgAttr.FK_Node, gwf.getNodeID(), PushMsgAttr.FK_Event, EventListFlow.AfterFlowDel, null);
+				pms1.Retrieve(PushMsgAttr.NodeID, gwf.getNodeID(), PushMsgAttr.EventNo, EventListFlow.AfterFlowDel, null);
 				Node node = new Node(gwf.getNodeID());
 				for (PushMsg pm : pms1.ToJavaList())
 				{
@@ -581,7 +581,7 @@ public class WorkFlow
 
 		//发送退回消息 
 		PushMsgs pms = new PushMsgs();
-		pms.Retrieve(PushMsgAttr.FK_Node, gwf.getNodeID(), PushMsgAttr.FK_Event, EventListFlow.AfterFlowDel, null);
+		pms.Retrieve(PushMsgAttr.NodeID, gwf.getNodeID(), PushMsgAttr.EventNo, EventListFlow.AfterFlowDel, null);
 		Node pnd = new Node(gwf.getNodeID());
 		for (PushMsg pm : pms.ToJavaList())
 		{
@@ -1277,11 +1277,9 @@ public class WorkFlow
 	}
 
 	public final String DoFlowOver(ActionType at, String stopMsg, Node currNode, GERpt rpt) throws Exception {
-		return DoFlowOver(at, stopMsg, currNode, rpt, 1, "", "");
+		return DoFlowOver(at, stopMsg, currNode, rpt, 0, "", "");
 	}
 
-//C# TO JAVA CONVERTER NOTE: Java does not support optional parameters. Overloaded method(s) are created above:
-//ORIGINAL LINE: public String DoFlowOver(ActionType at, String stopMsg, Node currNode, GERpt rpt, int stopFlowType = 1, String empNo = "", String empName = "")
 	public final String DoFlowOver(ActionType at, String stopMsg, Node currNode, GERpt rpt, int stopFlowType, String empNo, String empName) throws Exception {
 		if (null == currNode)
 		{
@@ -1408,9 +1406,10 @@ public class WorkFlow
 		String sendSuccess = ExecEvent.DoNode(EventListNode.SendSuccess, wn);
 
 		//调用结束后事件.
-		stopMsg += ExecEvent.DoFlow(EventListFlow.FlowOverAfter, wn, null);
-
-			///#endregion 处理后续的业务.
+		String result = ExecEvent.DoFlow(EventListFlow.FlowOverAfter, wn, null);
+		if(result!=null)
+			stopMsg +=result;
+				///#endregion 处理后续的业务.
 
 		//执行最后一个子流程发送后的检查，不管是否成功，都要结束该流程。
 		stopMsg += WorkNodePlus.SubFlowEvent(wn);
@@ -1995,6 +1994,10 @@ public class WorkFlow
 	 @return 
 	*/
 	public final String DoHungup(HungupWay way, String relData, String hungNote) throws Exception {
+		Node nd = new Node(this.getHisGenerWorkFlow().getNodeID());
+		if(nd.getItIsStartNode())
+			return "err@开始节点不能启用挂起状态";
+
 		if (this.getHisGenerWorkFlow().getWFState() == WFState.Hungup)
 		{
 			return "err@当前已经是挂起的状态您不能执行在挂起.";
@@ -2054,7 +2057,7 @@ public class WorkFlow
 		gwl.setPassInt(0);
 		gwl.setItIsRead(false);
 		gwl.setSDT("2030-01-01 10:00");
-		gwl.setRDT(DataType.getCurrentDateTime());
+		gwl.setRDT(DataType.getCurrentDateTimess());
 		//   gwl.setFID(this.HisGenerWorkFlow.FID;
 		gwl.Save();
 

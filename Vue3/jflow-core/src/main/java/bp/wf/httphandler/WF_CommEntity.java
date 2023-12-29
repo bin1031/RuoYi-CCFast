@@ -206,7 +206,7 @@ public class WF_CommEntity extends bp.difference.handler.DirectoryPageBase {
         if (dtl.getHisUAC().IsExp) {
             md.SetPara("IsExp", "1");
         }
-        md.SetPara("EntityPK", dtl.getPK_Field());
+        md.SetPara("EntityPK", dtl.getPKField());
 
 
         ///#endregion 加入权限信息.
@@ -1402,7 +1402,7 @@ public class WF_CommEntity extends bp.difference.handler.DirectoryPageBase {
         String emp2s = bp.sys.base.Glo.DealClassEntityName("bp.port.Emps");
 
         if ((ensOfM.equals(emp1s) == true || ensOfM.equals(emp2s) == true) && defaultGroupAttrKey.equals("FK_Dept") == true) {
-            String sql = "Select  E." + bp.sys.base.Glo.getUserNo() + " , E.Name ,D.Name AS FK_DeptText,-1 AS TYPE  From Port_DeptEmp DE, Port_Emp E,Port_Dept D Where DE.FK_Emp = E.No And DE.setDeptNo(D.No AND  D.No='" + key + "'";
+            String sql = "Select  E." + bp.sys.base.Glo.getUserNo() + " , E.Name ,D.Name AS FK_DeptText,-1 AS TYPE  From Port_DeptEmp DE, Port_Emp E,Port_Dept D Where DE.FK_Emp = E.No AND DE.FK_Dept = D.No AND  D.No='" + key + "'";
 
             sql += " union ";
             sql += "select  E." + bp.sys.base.Glo.getUserNo() + " , E.Name ,D.Name AS FK_DeptText,0 AS TYPE From Port_Emp E,Port_Dept D Where E.Fk_Dept = D.No AND  D.No='" + key + "' ORDER BY TYPE DESC";
@@ -1761,11 +1761,18 @@ public class WF_CommEntity extends bp.difference.handler.DirectoryPageBase {
         Entities trees = attr.getHisFKEns();
         //判断改类是否存在Idx
         Entity tree = trees.getNewEntity();
-        if (DBAccess.IsExitsTableCol(tree.getEnMap().getPhysicsTable(), "Idx") == true && tree.getEnMap().getAttrs().contains("Idx") == true) {
-            trees.Retrieve("ParentNo", rootNo, "Idx");
-        } else {
-            trees.Retrieve("ParentNo", rootNo, null);
+        if(DBAccess.IsExitsTableCol(tree.getEnMap().getPhysicsTable(), "ParentNo") == true
+                && tree.getEnMap().getAttrs().contains("ParentNo") == true){
+            if (DBAccess.IsExitsTableCol(tree.getEnMap().getPhysicsTable(), "Idx") == true && tree.getEnMap().getAttrs().contains("Idx") == true) {
+                trees.Retrieve("ParentNo", rootNo, "Idx");
+            } else {
+                trees.Retrieve("ParentNo", rootNo, null);
+            }
+        }else{
+            DataTable dtt = new DataTable("DBTrees");
+            return bp.tools.Json.ToJson(dtt);
         }
+
 
         DataTable dt = trees.ToDataTableField("DBTrees");
         //如果没有parnetNo 列，就增加上, 有可能是分组显示使用这个模式.

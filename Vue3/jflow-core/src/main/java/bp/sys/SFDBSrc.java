@@ -395,12 +395,21 @@ public class SFDBSrc extends EntityNoName
 	 */
 	public final Connection getConnection() throws Exception
 	{
-
+		String connString = this.getConnString();
+		if(DataType.IsNullOrEmpty(connString) == true)
+			throw new Exception("err@请配置连接的字符串");
+		//字符串格式 IP=101.43.55.81;Port=3306;DBName=jflow;Username=root;Password=.ccflow@123.;
+		connString = "@"+connString.replace(";","@");
+		AtPara atPara = new AtPara(connString);
+		String ip = atPara.GetValStrByKey("IP");
+		String port = atPara.GetValStrByKey("Port");
+		String dbname = atPara.GetValStrByKey("DBName");
+		String username = atPara.GetValStrByKey("Username");
+		String password = atPara.GetValStrByKey("Password");
 		String url="";//数据库连接的url
 		Connection con=null;
 		switch (this.getDBSrcType())
 		{
-
 			case bp.sys.DBSrcType.MSSQL:
 				try{
 					//加载MySql的驱动类
@@ -409,7 +418,7 @@ public class SFDBSrc extends EntityNoName
 					System.out.println("找不到驱动程序类 ，加载驱动失败！");
 					e.printStackTrace() ;
 				}
-				url="jdbc:sqlserver://" + this.getIP()+"/"+this.getDBName()+";useLOBs=false";
+				url="jdbc:sqlserver://" + ip+":"+port+"/"+dbname+";useLOBs=false";
 				break;
 			case bp.sys.DBSrcType.Oracle:
 				try{
@@ -419,7 +428,7 @@ public class SFDBSrc extends EntityNoName
 					System.out.println("找不到驱动程序类 ，加载驱动失败！");
 					e.printStackTrace() ;
 				}
-				url="jdbc:oracle:thin:@" + this.getIP();
+				url="jdbc:oracle:thin:@" + ip+":"+port+"/"+dbname;
 				break;
 			case bp.sys.DBSrcType.MySQL:
 				try{
@@ -429,7 +438,7 @@ public class SFDBSrc extends EntityNoName
 					System.out.println("找不到驱动程序类 ，加载驱动失败！");
 					e.printStackTrace() ;
 				}
-				url="jdbc:mysql://"+this.getIP()+"/"+this.getDBName()+"?useUnicode=true&characterEncoding=utf-8&useOldAliasMetadataBehavior=true&allowMultiQueries=true";
+				url="jdbc:mysql://"+ip+":"+port+"/"+dbname+"?useUnicode=true&characterEncoding=utf-8&useOldAliasMetadataBehavior=true&allowMultiQueries=true";
 				break;
 			case bp.sys.DBSrcType.KingBaseR3:
 			case bp.sys.DBSrcType.KingBaseR6:
@@ -440,11 +449,31 @@ public class SFDBSrc extends EntityNoName
 					System.out.println("找不到驱动程序类 ，加载驱动失败！");
 					e.printStackTrace() ;
 				}
-				url="jdbc:kingbase8://"+this.getIP()+"/"+this.getDBName();
+				url="jdbc:kingbase8://"+ip+":"+port+"/"+dbname;
+				break;
+
+			case DBSrcType.HGDB:
+				try{
+					Class.forName("com.highgo.jdbc.Driver") ;
+				}catch(ClassNotFoundException e){
+					System.out.println("找不到驱动程序类 ，加载驱动失败！");
+					e.printStackTrace() ;
+				}
+				url="jdbc:highgo://"+ip+":"+port+"/"+dbname;
+				break;
+			case DBSrcType.PostgreSQL:
+				try{
+					Class.forName("org.postgresql.Driver") ;
+				}catch(ClassNotFoundException e){
+					System.out.println("找不到驱动程序类 ，加载驱动失败！");
+					e.printStackTrace() ;
+				}
+				url="jdbc:postgresql://"+ip+":"+port+"/"+dbname+"?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf8&characterSetResults=utf8&useSSL=false&allowMultiQueries=true";
 				break;
 			default:
 				throw new RuntimeException("@没有判断的类型.");
 		}
+		con = DriverManager.getConnection(url,username,password);
 		return con;
 	}
 	private  void closeAll(Connection conn, Statement st, ResultSet rs){
@@ -857,6 +886,7 @@ public class SFDBSrc extends EntityNoName
 		}
 		catch (Exception ex)
 		{
+			this.CheckPhysicsTable();
 			if (no.equals("local") == true)
 			{
 				this.setName(no);
@@ -927,88 +957,15 @@ public class SFDBSrc extends EntityNoName
 	 @return 
 	*/
 	public final String DoConn() throws Exception {
-		if (Objects.equals(this.getNo(), "local"))
-		{
+		if (this.getNo().equals("local"))
 			return "本地连接不需要测试.";
-		}
-
-		if (Objects.equals(this.getDBSrcType(), bp.sys.DBSrcType.local))
-		{
+		if (this.getDBSrcType().equals(bp.sys.DBSrcType.local))
 			return "@在该系统中只能有一个本地连接.";
-		}
+		Connection conn = getConnection();
+		Statement stmt = conn.createStatement();
+		closeAll(conn,stmt,null);
+		return "恭喜您，该(" + this.getName() + ")连接配置成功。";
 
-		String dsn = "";
-		if (this.getDBSrcType().equals(DBSrcType.MSSQL))
-		{
-			try
-			{
-				//删除应用.
-				try
-				{
-					DBAccess.RunSQL("Exec sp_droplinkedsrvlogin " + this.getNo() + ",Null ");
-					DBAccess.RunSQL("Exec sp_dropserver " + this.getNo());
-				}
-				catch (java.lang.Exception e)
-				{
-				}
-
-				//创建应用.
-				String sql = "";
-				sql += "sp_addlinkedserver @server='" + this.getNo() + "', @srvproduct='', @provider='SQLOLEDB', @datasrc='" + this.getIP() + "'";
-				DBAccess.RunSQL(sql);
-
-				//执行登录.
-				sql = "";
-				sql += " EXEC sp_addlinkedsrvlogin ";
-				DBAccess.RunSQL(sql);
-
-				return "恭喜您，该(" + this.getName() + ")连接配置成功。";
-			}
-			catch (RuntimeException ex)
-			{
-				return ex.getMessage();
-			}
-		}
-
-		if (this.getDBSrcType().equals(DBSrcType.Oracle))
-		{
-			try
-			{
-				return "恭喜您，该(" + this.getName() + ")连接配置成功。";
-			}
-			catch (RuntimeException ex)
-			{
-				return ex.getMessage();
-			}
-		}
-
-		if (this.getDBSrcType().equals(DBSrcType.MySQL))
-		{
-			try
-			{
-
-				return "恭喜您，该(" + this.getName() + ")连接配置成功。";
-			}
-			catch (RuntimeException ex)
-			{
-				return ex.getMessage();
-			}
-		}
-		if (Objects.equals(this.getDBSrcType(), bp.sys.DBSrcType.WebApi) || Objects.equals(this.getDBSrcType(), bp.sys.DBSrcType.WebServices))
-		{
-			String url = this.getConnString();
-
-			try
-			{
-				String data = DataType.ReadURLContext(url, 10000);
-				return "链接信息:" + data;
-			}
-			catch (RuntimeException ex)
-			{
-				return ex.getMessage();
-			}
-		}
-		return "没有涉及到的连接测试类型...";
 	}
 	/** 
 	 获取所有数据表，不包括视图

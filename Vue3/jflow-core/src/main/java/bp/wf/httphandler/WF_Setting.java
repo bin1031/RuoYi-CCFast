@@ -203,14 +203,20 @@ public class WF_Setting extends bp.difference.handler.DirectoryPageBase
 				HttpServletRequest request = getRequest();
 				String contentType = request.getContentType();
 				if (contentType != null && contentType.indexOf("multipart/form-data") != -1) {
-					String tempFilePath = SystemConfig.getPathOfWebApp() + "DataUser/UserIcon/" + empNo + ".png";
+					String tempFilePath = SystemConfig.getPathOfDataUser() + "UserIcon/" + empNo + ".png";
 					File tempFile = new File(tempFilePath);
 					if (tempFile.exists()) {
 						tempFile.delete();
 					}
-					CommonFileUtils.upload(request, "File_Upload", tempFile);
+					try{
+						CommonFileUtils.upload(request, "file", tempFile);
+					}catch(Exception e){
+						CommonFileUtils.upload(request, "File_Upload", tempFile);
+					}
+
 				}
 			} catch (Exception e) {
+
 				e.printStackTrace();
 				return "err@执行失败";
 			}

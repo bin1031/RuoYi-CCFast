@@ -446,7 +446,6 @@ public class MapAttrString extends EntityMyPK
 				sql = "SELECT '' AS No, '默认风格' as Name ";
 				break;
 			case Oracle:
-			case PostgreSQL:
 			case UX:
 			case KingBaseR3:
 			case KingBaseR6:

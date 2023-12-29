@@ -348,6 +348,11 @@ public class FrmWorkCheck extends Entity
 
 		map.AddDDLSysEnum(NodeWorkCheckAttr.FWCShowModel, FrmWorkShowModel.Free.getValue(), "显示方式", true, true, NodeWorkCheckAttr.FWCShowModel, "@0=表格方式@1=自由模式"); //此属性暂时没有用.
 
+		//增加.
+		map.AddTBInt("FWCShowModel", 0, "工作模式", false, false);
+		map.AddTBInt("FWCTimeModel", 0, "时序模式", true, false);
+		map.SetHelperAlert("FWCTimeModel", "0为倒序，1为正序。"); //使用alert的方式显示帮助信息.
+
 		map.AddDDLSysEnum(NodeWorkCheckAttr.FWCType, FWCType.Check.getValue(), "审核组件", true, true, NodeWorkCheckAttr.FWCType, "@0=审核组件@1=日志组件@2=周报组件@3=月报组件");
 
 		map.AddTBString(NodeWorkCheckAttr.FWCNodeName, null, "节点意见名称", true, false, 0, 100, 10);

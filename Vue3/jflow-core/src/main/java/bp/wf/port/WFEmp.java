@@ -171,6 +171,7 @@ public class WFEmp extends EntityNoName
 		{
 			Emp emp = new Emp(userID);
 			this.setRow(emp.getRow());
+			this.SetValByKey("AtPara","@Online=1");
 			this.Insert();
 		}
 	}

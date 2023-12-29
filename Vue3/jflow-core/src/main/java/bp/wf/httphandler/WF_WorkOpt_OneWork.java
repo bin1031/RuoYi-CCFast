@@ -2,6 +2,7 @@ package bp.wf.httphandler;
 
 import bp.en.*;
 import bp.da.*;
+import bp.port.WebUserCopy;
 import bp.sys.*;
 import bp.wf.template.*;
 import bp.web.*;
@@ -863,7 +864,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
             ds.Tables.add(dt);
 
             //获取流程中的节点信息
-            sql = "SELECT NodeID \"ID\", Name \"Name\", ICON \"Icon\", X \"X\", Y \"Y\", NodePosType \"NodePosType\",RunModel \"RunModel\",HisToNDs \"HisToNDs\",TodolistModel \"TodolistModel\" FROM WF_Node WHERE FK_Flow='" + fk_flow + "' ORDER BY Step";
+            sql = "SELECT NodeID \"ID\", Name \"Name\", ICON \"Icon\", X \"X\", Y \"Y\", NodePosType \"NodePosType\",RunModel \"RunModel\",HisToNDs \"HisToNDs\",TodolistModel \"TodolistModel\", NodeType \"NodeType\",Step \"Step\" FROM WF_Node WHERE FK_Flow='" + fk_flow + "' ORDER BY Step";
             dt = DBAccess.RunSQLReturnTable(sql);
             dt.TableName = "WF_Node";
             ds.Tables.add(dt);
@@ -885,24 +886,33 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
                 //sql =
                 //    "SELECT wgwf.Starter,wgwf.StarterName,wgwf.RDT,wgwf.WFSta,wgwf.WFState FROM WF_GenerWorkFlow wgwf WHERE wgwf.WorkID = " +
                 //    workid;
-                StringBuilder sb = new StringBuilder();
-                sb.append("SELECT wgwf.Starter as 'Starter', ")
-                        .append("wgwf.StarterName as 'StarterName', wgwf.RDT as 'RDT', wgwf.WFSta as 'WFSta', ")
-                        .append("se.Lab as 'WFStaText', wgwf.WFState as 'WFState', wgwf.FID as 'FID', ")
-                        .append("wgwf.PWorkID as 'PWorkID',wgwf.PFlowNo as 'PFlowNo',wgwf.PNodeID as 'PNodeID',")
-                        .append("wgwf.FK_Flow as 'FK_Flow',wgwf.Title as 'Title',")
-                        .append("wgwf.WorkID as 'WorkID', wgwf.NodeName as 'NodeName', wf.Name  as  'FlowName' ")
-                        .append(" From WF_GenerWorkFlow wgwf INNER JOIN WF_Flow wf  ")
-                        .append("ON  wf.No=wgwf.FK_Flow ")
-                        .append("INNER JOIN Sys_Enum se ")
-                        .append("ON se.IntKey = wgwf.WFSta ")
-                        .append("AND se.EnumKey = 'WFSta' ")
-                        .append("WHERE  wgwf.WorkID = ").append(workid)
-                        .append(" OR  wgwf.FID = ").append(workid)
-                        .append(" OR  wgwf.PWorkID = ").append(workid)
-                        .append(" ORDER BY wgwf.RDT DESC");
-
-                sql = sb.toString();
+                sql = "SELECT wgwf.Starter as \"Starter\","
+                        + "        wgwf.StarterName as \"StarterName\","
+                        + "        wgwf.RDT as \"RDT\","
+                        + "        wgwf.WFSta as \"WFSta\","
+                        + "        se.Lab  as   \"WFStaText\","
+                        + "        wgwf.WFState as \"WFState\","
+                        + "        wgwf.FID as \"FID\","
+                        + "        wgwf.PWorkID as \"PWorkID\","
+                        + "        wgwf.PFlowNo as \"PFlowNo\","
+                        + "        wgwf.PNodeID as \"PNodeID\","
+                        + "        wgwf.FK_Flow as \"FK_Flow\","
+                        + "        wgwf.FK_Node as \"FK_Node\","
+                        + "        wgwf.Title as \"Title\","
+                        + "        wgwf.WorkID as \"WorkID\","
+                        + "        wgwf.NodeName as \"NodeName\","
+                        + "        wf.Name  as   \"FlowName\""
+                        + " FROM   WF_GenerWorkFlow wgwf"
+                        + "        INNER JOIN WF_Flow wf"
+                        + "             ON  wf.No=wgwf.FK_Flow"
+                        + "        INNER JOIN Sys_Enum se"
+                        + "             ON  se.IntKey = wgwf.WFSta"
+                        + "             AND se.EnumKey = 'WFSta'"
+                        + " WHERE  wgwf.WorkID = " + workid
+                        + "        OR  wgwf.FID = " + workid
+                        + "        OR  wgwf.PWorkID = " + workid
+                        + " ORDER BY"
+                        + "        wgwf.RDT DESC";
 
                 dt = DBAccess.RunSQLReturnTable(sql);
                 dt.TableName = "FlowInfo";
@@ -1038,6 +1048,188 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
         } catch (Exception ex) {
             return "err@" + ex.getMessage();
         }
+    }
+
+    private WebUserCopy _webUserCopy = null;
+    public final WebUserCopy getWebUser() throws Exception {
+        if (_webUserCopy == null)
+        {
+            _webUserCopy = new WebUserCopy();
+            _webUserCopy.LoadWebUser();
+        }
+        return _webUserCopy;
+    }
+    public final void setWebUser(WebUserCopy value)
+    {
+        _webUserCopy = value;
+    }
+
+    /**
+     * 获取未审批的节点
+     * @return
+     * @throws Exception
+     */
+    public String GetFutureNodeNotContainsEmps() throws Exception {
+
+        String nodeIDs = "";
+        GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
+        if (gwf.getWFState() == WFState.Complete)
+            return nodeIDs;
+        int currNodeID = gwf.getNodeID();
+        //获取未来处理人的节点
+        Node nd = new Node(currNodeID);
+        GERpt rptGe = nd.getHisFlow().getHisGERpt();
+        rptGe.setOID(this.getWorkID());
+        rptGe.RetrieveFromDBSources();
+        Node hisNode = nd;
+        //获取当前节点的抄送节点
+        nodeIDs+=GetFutureCCNodes(nd,rptGe,nodeIDs);
+        while (nd.getItIsEndNode()==false)
+        {
+            nd = NodeSend_GenerNextStepNode_Ext(nd, rptGe, this.getWebUser(), hisNode);
+            if (nd == null)
+                break;
+            nodeIDs+=nd.getNodeID()+",";
+            nodeIDs+=GetFutureCCNodes(nd,rptGe,nodeIDs);
+            if (nd.getHisNodeType() == NodeType.UserNode)
+                hisNode = nd;
+
+        }
+        return nodeIDs;
+    }
+    private String GetFutureCCNodes(Node nd,GERpt rptGe,String nodeIDs) throws Exception {
+        String nodes="";
+        //查询出来到达的抄送节点.
+        Directions dirs = new Directions();
+        dirs.Retrieve(DirectionAttr.Node, nd.getNodeID(), DirectionAttr.NodeType, NodeType.CCNode.getValue(), DirectionAttr.Idx);
+        if (dirs.size() == 0)
+        {
+            return nodes; //如果没有抄送节点，就不处理.
+        }
+
+        //定义容器集合,获得可以抄送的节点.
+        for (Direction dir : dirs.ToJavaList())
+        {
+            Conds conds = new Conds();
+            int i = conds.Retrieve(CondAttr.FK_Node, nd.getNodeID(), CondAttr.ToNodeID, dir.getToNode(), CondAttr.CondType, CondType.Dir.getValue(), CondAttr.Idx);
+
+            //判断是否通过.
+            if (i == 0 || conds.GenerResult(rptGe, this.getWebUser()) == true)
+            {
+                if(nodeIDs.contains(dir.getToNode()+",") == false)
+                    nodes+=dir.getToNode()+",";
+            }
+        }
+        return nodes;
+    }
+    /**
+     * 获取未审批的节点及审批人
+     * @return
+     * @throws Exception
+     */
+    public String GetFutureNodes() throws Exception {
+        DataSet ds = new DataSet();
+        GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
+        if (gwf.getWFState() == WFState.Complete)
+            return bp.tools.Json.ToJson(ds);
+
+        SelectAccpers accpers = new SelectAccpers();
+        accpers.Retrieve(SelectAccperAttr.WorkID, this.getWorkID());
+        SelectAccpers selectAccpers = new SelectAccpers();
+        int currNodeID = gwf.getNodeID();
+        //获取未来处理人的节点
+        Node nd = new Node(currNodeID);
+        GERpt rptGe = nd.getHisFlow().getHisGERpt();
+        rptGe.setOID(this.getWorkID());
+        rptGe.RetrieveFromDBSources();
+        SelectAccpers curaccpers = null;
+        SelectAccper accper = null;
+        Node hisNode = nd;
+        Nodes nds = new Nodes();
+        while (nd.getItIsEndNode()==false)
+        {
+            nd = NodeSend_GenerNextStepNode_Ext(nd, rptGe, this.getWebUser(), hisNode);
+            if (nd == null)
+                break;
+            nds.AddEntity(nd);
+            curaccpers = (SelectAccpers)accpers.GetEntitiesByKey(SelectAccperAttr.WorkID, this.getWorkID(), SelectAccperAttr.FK_Node, nd.getNodeID());
+            if (curaccpers != null)
+            {
+                selectAccpers.AddEntities(curaccpers);
+                accper = (SelectAccper)curaccpers.get(0);
+                this.getWebUser().setNo(accper.getEmpNo());
+                this.getWebUser().setName(accper.getEmpName());
+                this.getWebUser().setDeptNo(accper.getDeptNo());
+                this.getWebUser().setDeptName(accper.getDeptName());
+            }
+            if (nd.getHisNodeType() == NodeType.UserNode)
+                hisNode = nd;
+            if (nd.getHisNodeType() == NodeType.RouteNode && accper == null)
+            {
+                accper = new SelectAccper();
+                accper.setNodeID(nd.getNodeID());
+                accper.setWorkID(this.getWorkID());
+                selectAccpers.AddEntity(accper);
+            }
+        }
+        ds.Tables.add(nds.ToDataTableField("Nodes"));
+        ds.Tables.add(selectAccpers.ToDataTableField("SelectAccpers"));
+        return bp.tools.Json.ToJson(ds);
+    }
+
+    private Node NodeSend_GenerNextStepNode_Ext(Node currNode,GERpt rptGe,WebUserCopy webUser,Node hisNode) throws Exception {
+        Nodes nds = currNode.getHisToNodes();
+        if (nds.size() == 1)
+        {
+            Node toND = (Node)nds.get(0);
+            return toND;
+        }
+        if (nds.size() == 0)
+            return null;
+        //获得所有的方向,按照优先级, 按照条件处理方向，如果成立就返回.
+        Directions dirs = new Directions(currNode.getNodeID());
+        Node nd = null;
+        if (dirs.size() == 1)
+        {
+            nd = new Node(dirs.get(0).GetValIntByKey(DirectionAttr.ToNode));
+            return nd;
+        }
+        //定义没有条件的节点集合.
+        Directions dirs0Cond = new Directions();
+
+        for(Direction dir : dirs.ToJavaList())
+        {
+            //查询出来他的条件.
+            Conds conds = new Conds();
+            conds.Retrieve(CondAttr.FK_Node, currNode.getNodeID(),
+                    CondAttr.ToNodeID, dir.getToNode(), CondAttr.CondType,
+                    CondType.Dir.getValue(),
+                    CondAttr.Idx);
+
+            //可以到达的节点.
+            if (conds.size() == 0)
+            {
+                dirs0Cond.AddEntity(dir); //把他加入到里面.
+                continue;
+            }
+
+            //按条件计算.
+            if (conds.GenerResult(rptGe, webUser, hisNode) == true)
+            {
+                nd = new Node(dir.getToNode());
+                return nd;
+            }
+        }
+
+        if (dirs0Cond.size() == 0)
+            return null;
+
+        if (dirs0Cond.size() != 1)
+            return null;
+
+        int toNodeID = dirs0Cond.get(0).GetValIntByKey(DirectionAttr.ToNode);
+        nd = new Node(toNodeID);
+        return nd;
     }
 
     /**

@@ -71,7 +71,7 @@ public class TemplateGlo
 
 		int oldFlowID = Integer.parseInt(oldFlowNo);
 		int iOldFlowLength = String.valueOf(oldFlowID).length();
-		String timeKey = DBAccess.GenerGUID();// LocalDateTime.now().toString("yyMMddhhmmss");
+		String timeKey = DataType.dateToStr(new Date(),"yyMMddhhmmss");// LocalDateTime.now().toString("yyMMddhhmmss");
 
 
 			///#region 根据不同的流程模式，设置生成不同的流程编号.
@@ -106,9 +106,7 @@ public class TemplateGlo
 				break;
 			case AsSpecFlowNo:
 				if (SpecialFlowNo.length() <= 0)
-				{
 					throw new RuntimeException("@您是按照指定的流程编号导入的，但是您没有传入正确的流程编号。");
-				}
 
 				fl.setNo(SpecialFlowNo.toString());
 				fl.DoDelData();
@@ -119,9 +117,7 @@ public class TemplateGlo
 				throw new RuntimeException("@没有判断");
 		}
 
-			///#endregion 根据不同的流程模式，设置生成不同的流程编号.
-
-		// String timeKey = fl.No;
+		///#endregion 根据不同的流程模式，设置生成不同的流程编号.
 		int idx = 0;
 		String infoErr = "";
 		String infoTable = "";
@@ -131,14 +127,13 @@ public class TemplateGlo
 			///#region 处理流程表数据
 		for (DataColumn dc : dtFlow.Columns)
 		{
-			String val = dtFlow.Rows.get(0).getValue(dc.ColumnName) instanceof String ? (String) dtFlow.Rows.get(0).getValue(dc.ColumnName) : null;
+			String val = dtFlow.Rows.get(0).getValue(dc.ColumnName)==null? null: dtFlow.Rows.get(0).getValue(dc.ColumnName).toString();
 			switch (dc.ColumnName.toLowerCase())
 			{
 				case "no":
 				case "fk_flowsort":
 					continue;
 				case "name":
-					// val = "复制:" + val + "_" + DateTime.Now.ToString("MM月dd日HH时mm分");
 					break;
 				default:
 					break;
@@ -147,16 +142,19 @@ public class TemplateGlo
 		}
 		fl.setFlowSortNo(fk_flowSort);
 		if (DBAccess.IsExitsObject(fl.getPTable()) == true)
-		{
 			fl.setPTable(null);
-		}
+
 		//修改成当前登陆人所在的组织
 		fl.setOrgNo(WebUser.getOrgNo());
+		fl.SetValByKey("Creater",WebUser.getNo());
 		if (DataType.IsNullOrEmpty(flowName) == false)
-		{
 			fl.setName(flowName);
+		if(fl.getFlowDevModel() == FlowDevModel.JiJian){
+			//修改FrmUrl的值
+			fl.setFrmUrl("ND"+Integer.parseInt(fl.getNo())+"01");
 		}
 		fl.Update();
+
 		//判断该流程是否是公文流程，存在BuessFields、FlowBuessType、FK_DocType=01
 		Attrs attrs = fl.getEnMap().getAttrs();
 		if (attrs.contains("FlowBuessType") == true)
@@ -180,11 +178,9 @@ public class TemplateGlo
 			bp.sys.GroupField gf = new bp.sys.GroupField();
 			for (DataColumn dc : mydtGF.Columns)
 			{
-				String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+				String val = dr.getValue(dc.ColumnName)==null ? null:dr.getValue(dc.ColumnName).toString();
 				if (val == null)
-				{
 					continue;
-				}
 				switch (dc.ColumnName.toLowerCase())
 				{
 					case "enname":
@@ -291,7 +287,7 @@ public class TemplateGlo
 						SubFlow yg = new SubFlow();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -349,7 +345,7 @@ public class TemplateGlo
 						NodeToolbar cd = new NodeToolbar();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -384,7 +380,7 @@ public class TemplateGlo
 						FrmField cd = new FrmField();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -419,7 +415,7 @@ public class TemplateGlo
 						NodeToolbar cd = new NodeToolbar();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val =dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -455,7 +451,7 @@ public class TemplateGlo
 						FrmPrintTemplate bt = new FrmPrintTemplate();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -501,7 +497,7 @@ public class TemplateGlo
 						fn.setFlowNo(fl.getNo());
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val =dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -519,14 +515,25 @@ public class TemplateGlo
 								case "fk_flow":
 									val = fl.getNo();
 									break;
+								case "fk_frm":
+									if(fl.getFlowDevModel() == FlowDevModel.JiJian)
+										val = "ND"+Integer.parseInt(fl.getNo())+"01";
+									break;
 								default:
 									break;
 							}
 							fn.SetValByKey(dc.ColumnName, val);
 						}
 						// 开始插入。
-						fn.setMyPK(fn.getFKFrm() + "_" + fn.getNodeID());
-						fn.Insert();
+						if (fn.getFKFrm().equals(""))
+							continue;
+						fn.setMyPK(fn.getFKFrm() + "_" + fn.getNodeID()+"_"+fl.getNo());
+						try{
+							fn.Insert();
+						}catch(Exception e){
+
+						}
+
 					}
 					break;
 				case "WF_Cond": //Conds.xml。
@@ -536,7 +543,7 @@ public class TemplateGlo
 						cd.setFlowNo(fl.getNo());
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -563,7 +570,7 @@ public class TemplateGlo
 							}
 							cd.SetValByKey(dc.ColumnName, val);
 						}
-
+						cd.setRefPKVal(fl.getNo()+"_"+cd.getNodeID()+"_"+cd.getToNodeID());
 						cd.setFlowNo(fl.getNo());
 						cd.setMyPK(DBAccess.GenerGUID(0, null, null));
 						cd.DirectInsert();
@@ -575,7 +582,7 @@ public class TemplateGlo
 						NodeReturn cd = new NodeReturn();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -614,7 +621,7 @@ public class TemplateGlo
 						Direction dir = new Direction();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -646,7 +653,7 @@ public class TemplateGlo
 						LabNote ln = new LabNote();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -665,7 +672,7 @@ public class TemplateGlo
 						NodeDept dp = new NodeDept();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -703,6 +710,42 @@ public class TemplateGlo
 						}
 					}
 					break;
+				case "WF_TemplateNode":
+					for (DataRow dr : dt.Rows)
+					{
+						bp.wf.template.TemplateNode nd = new bp.wf.template.TemplateNode();
+						nd.SetValByKey(NodeAttr.NodeID,Integer.parseInt(flowID + dr.getValue(NodeAttr.NodeID).toString().substring(iOldFlowLength)));
+						nd.RetrieveFromDBSources();
+						for (DataColumn dc : dt.Columns)
+						{
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
+							switch (dc.ColumnName.toLowerCase())
+							{
+								case "nodeid":
+									if (val.length() < iOldFlowLength)
+									{
+										//节点编号长度小于流程编号长度则为异常数据，异常数据不进行处理
+										throw new RuntimeException("@导入模板名称：" + oldFlowName + "；节点WF_Node下nodeid值错误:" + val);
+									}
+									val = flowID + val.substring(iOldFlowLength);
+									break;
+								case "fk_flow":
+								case "fk_flowsort":
+									continue;
+								case "showsheets":
+								case "histonds":
+								case "groupstands": //去除不必要的替换
+									String key = "@" + flowID;
+									val = val.replace(key, "@");
+									break;
+								default:
+									break;
+							}
+							nd.SetValByKey(dc.ColumnName, val);
+						}
+						nd.SetValByKey(NodeAttr.FK_Flow,fl.getNo());
+						nd.DirectInsert();
+					}
 				case "WF_Node": //导入节点信息.
 					for (DataRow dr : dt.Rows)
 					{
@@ -710,7 +753,7 @@ public class TemplateGlo
 						bp.wf.template.NodeWorkCheck fwc = new NodeWorkCheck();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -757,7 +800,7 @@ public class TemplateGlo
 
 							try
 							{
-								nd.DirectInsert();
+								nd.DirectUpdate();
 							}
 							catch (RuntimeException ex)
 							{
@@ -784,12 +827,14 @@ public class TemplateGlo
 						Node nd = new Node();
 						nd.setNodeID(Integer.parseInt(dr.getValue(NodeAttr.NodeID).toString()));
 						nd.RetrieveFromDBSources();
-						nd.setFlowNo(fl.getNo());
+						Node newNode = new Node();
+						newNode.Copy(nd);
+						newNode.setFlowNo(fl.getNo());
 						//获取表单类别
 						String formType = dr.getValue(NodeAttr.FormType).toString();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -827,11 +872,11 @@ public class TemplateGlo
 								default:
 									break;
 							}
-							nd.SetValByKey(dc.ColumnName, val);
+							newNode.SetValByKey(dc.ColumnName, val);
 						}
-						nd.setFlowNo(fl.getNo());
-						nd.setFlowName(fl.getName());
-						nd.DirectUpdate();
+						newNode.setFlowNo(fl.getNo());
+						newNode.setFlowName(fl.getName());
+						newNode.DirectUpdate();
 					}
 
 					//更新 GroupStaNDs . HisToND 
@@ -846,7 +891,7 @@ public class TemplateGlo
 						nd.RetrieveFromDBSources();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							switch (dc.ColumnName.toLowerCase())
 							{
 								case "nodeid":
@@ -882,7 +927,7 @@ public class TemplateGlo
 						for (DataColumn dc : dt.Columns)
 						{
 
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -910,7 +955,7 @@ public class TemplateGlo
 						NodeStation ns = new NodeStation();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -941,7 +986,7 @@ public class TemplateGlo
 						SysEnum se = new bp.sys.SysEnum();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							switch (dc.ColumnName.toLowerCase())
 							{
 								case "fk_node":
@@ -970,7 +1015,7 @@ public class TemplateGlo
 						SysEnumMain sem = new SysEnumMain();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) ==null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -990,7 +1035,7 @@ public class TemplateGlo
 						MapAttr ma = new MapAttr();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName)==null ? null: dr.getValue(dc.ColumnName).toString();
 							switch (dc.ColumnName.toLowerCase())
 							{
 								case "fk_mapdata":
@@ -1011,13 +1056,9 @@ public class TemplateGlo
 
 						ma.setMyPK(ma.getFrmID() + "_" + ma.getKeyOfEn());
 						if (b == true)
-						{
 							ma.DirectUpdate();
-						}
 						else
-						{
 							ma.DirectInsert();
-						}
 					}
 					break;
 				case "Sys_MapData": //RptEmps.xml。
@@ -1029,11 +1070,11 @@ public class TemplateGlo
 						{
 							if (Objects.equals(dc.ColumnName, "HtmlTemplateFile"))
 							{
-								htmlCode = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+								htmlCode = dr.getValue(dc.ColumnName) == null ? null:dr.getValue(dc.ColumnName).toString();
 								continue;
 							}
 
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -1084,7 +1125,7 @@ public class TemplateGlo
 						MapDtl md = new bp.sys.MapDtl();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName)==null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -1103,7 +1144,7 @@ public class TemplateGlo
 						MapExt md = new bp.sys.MapExt();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -1127,7 +1168,7 @@ public class TemplateGlo
 						FrmImg en = new FrmImg();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -1150,7 +1191,7 @@ public class TemplateGlo
 						FrmImgAth en = new FrmImgAth();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -1171,7 +1212,7 @@ public class TemplateGlo
 						FrmAttachment en = new FrmAttachment();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -1193,7 +1234,7 @@ public class TemplateGlo
 						FrmEvent en = new FrmEvent();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -1236,7 +1277,7 @@ public class TemplateGlo
 						FrmRB en = new FrmRB();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -1256,7 +1297,7 @@ public class TemplateGlo
 						MapFrame en = new MapFrame();
 						for (DataColumn dc : dt.Columns)
 						{
-							Object val = dr.getValue(dc.ColumnName) instanceof Object ? (Object)dr.getValue(dc.ColumnName) : null;
+							Object val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -1274,7 +1315,7 @@ public class TemplateGlo
 						NodeEmp ne = new NodeEmp();
 						for (DataColumn dc : dt.Columns)
 						{
-							String val = dr.getValue(dc.ColumnName) instanceof String ? (String)dr.getValue(dc.ColumnName) : null;
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
 								continue;
@@ -1296,6 +1337,37 @@ public class TemplateGlo
 							ne.SetValByKey(dc.ColumnName, val);
 						}
 						ne.Insert();
+					}
+					break;
+				case "WF_CCRole": //FAppSets.xml。
+					for (DataRow dr : dt.Rows)
+					{
+						CCRole ccRole = new CCRole();
+						for (DataColumn dc : dt.Columns)
+						{
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
+							if (val == null)
+							{
+								continue;
+							}
+
+							switch (dc.ColumnName.toLowerCase())
+							{
+								case "nodeid":
+									if (val.length() < iOldFlowLength)
+									{
+										//节点编号长度小于流程编号长度则为异常数据，异常数据不进行处理
+										throw new RuntimeException("@导入模板名称：" + oldFlowName + "；节点WF_CCRole下NodeID值错误:" + val);
+									}
+									val = flowID + val.substring(iOldFlowLength);
+									break;
+								default:
+									break;
+							}
+							ccRole.SetValByKey(dc.ColumnName, val);
+						}
+						ccRole.setMyPK(DBAccess.GenerGUID());
+						ccRole.Insert();
 					}
 					break;
 				case "Sys_GroupField":
@@ -1345,8 +1417,10 @@ public class TemplateGlo
 		Nodes nds = new Nodes(fl.getNo());
 		for (Node nd : nds.ToJavaList())
 		{
-			MapFrmFool cols = new MapFrmFool("ND" + nd.getNodeID());
-			cols.DoCheckFixFrmForUpdateVer();
+			if(nd.getHisNodeType() == NodeType.UserNode){
+				MapFrmFool cols = new MapFrmFool("ND" + nd.getNodeID());
+				cols.DoCheckFixFrmForUpdateVer();
+			}
 		}
 
 			///#endregion
@@ -1439,14 +1513,13 @@ public class TemplateGlo
 		return NewNode(flowNo, x, y, null, 0, 0);
 	}
 
-//C# TO JAVA CONVERTER NOTE: Java does not support optional parameters. Overloaded method(s) are created above:
-//ORIGINAL LINE: public static Node NewNode(String flowNo, int x, int y, String icon = null, int runModel = 0, int nodeType = 0)
 	public static Node NewNode(String flowNo, int x, int y, String icon, int runModel, int nodeType) throws Exception {
 		Flow flow = new Flow(flowNo);
 		NodeSimples nds = new NodeSimples();
 		nds.Retrieve("FK_Flow", flowNo,"Step");
 
 		Node nd = new Node();
+		nd.setFlowNo(flowNo);
 		int nodeID = 0;
 		int idx = 2; //从第2个开始.
 		//设置节点ID.
@@ -1474,10 +1547,11 @@ public class TemplateGlo
 		nd.setCondModel(DirCondModel.ByDDLSelected); //默认的发送方向.
 		nd.setHisDeliveryWay(DeliveryWay.BySelected); //上一步发送人来选择.
 		nd.setFormType(NodeFormType.FoolForm); //设置为傻瓜表单.
-
+		nd.setMark(String.valueOf(nodeID)); //类别
 		//如果是极简模式.
 		if (flow.getFlowDevModel() == FlowDevModel.JiJian)
 		{
+			nd.setFlowNo(flowNo);
 			nd.setFormType(NodeFormType.FoolForm); //设置为傻瓜表单.
 			nd.setNodeFrmID( "ND" + Integer.parseInt(flow.getNo()) + "01");
 			nd.setFrmWorkCheckSta(FrmWorkCheckSta.Enable);
@@ -1614,12 +1688,12 @@ public class TemplateGlo
 	private static void CreatePushMsg(Node nd) throws Exception {
 		/*创建发送短消息,为默认的消息.*/
 		bp.wf.template.PushMsg pm = new bp.wf.template.PushMsg();
-		int i = pm.Retrieve(PushMsgAttr.FK_Event, EventListNode.SendSuccess, PushMsgAttr.FK_Node, nd.getNodeID(), PushMsgAttr.FK_Flow, nd.getFlowNo());
+		int i = pm.Retrieve(PushMsgAttr.EventNo, EventListNode.SendSuccess, PushMsgAttr.NodeID, nd.getNodeID(), PushMsgAttr.FlowNo, nd.getFlowNo());
 		if (i == 0)
 		{
-			pm.setFKEvent(EventListNode.SendSuccess);
-			pm.setFK_Node(nd.getNodeID());
-			pm.setFK_Flow(nd.getFlowNo());
+			pm.setEventNo(EventListNode.SendSuccess);
+			pm.setNodeID(nd.getNodeID());
+			pm.setFlowNo(nd.getFlowNo());
 
 			pm.setSMSPushWay(1); // 发送短消息.
 			pm.setSMSPushModel("Email");
@@ -1628,12 +1702,12 @@ public class TemplateGlo
 		}
 
 		//设置退回消息提醒.
-		i = pm.Retrieve(PushMsgAttr.FK_Event, EventListNode.ReturnAfter, PushMsgAttr.FK_Node, nd.getNodeID(), PushMsgAttr.FK_Flow, nd.getFlowNo());
+		i = pm.Retrieve(PushMsgAttr.EventNo, EventListNode.ReturnAfter, PushMsgAttr.NodeID, nd.getNodeID(), PushMsgAttr.FlowNo, nd.getFlowNo());
 		if (i == 0)
 		{
-			pm.setFKEvent(EventListNode.ReturnAfter);
-			pm.setFK_Node(nd.getNodeID());
-			pm.setFK_Flow(nd.getFlowNo());
+			pm.setEventNo(EventListNode.ReturnAfter);
+			pm.setNodeID(nd.getNodeID());
+			pm.setFlowNo(nd.getFlowNo());
 
 			pm.setSMSPushWay(1); // 发送短消息.
 			pm.setMailPushWay(0); //不发送邮件消息.
@@ -1983,9 +2057,9 @@ public class TemplateGlo
 			nd.setX(200);
 			nd.setY(150);
 			nd.setNodePosType(NodePosType.Start);
-			nd.setHisReturnRole(ReturnRole.CanNotReturn); //不能退回. @hongyan.
+			nd.setHisReturnRole(ReturnRole.CanNotReturn); //不能退回.
 			nd.setIcon("前台");
-
+			nd.setMark(flow.getNo() + "01");
 			//增加了两个默认值值 . 2016.11.15. 目的是让创建的节点，就可以使用.
 			nd.setCondModel(DirCondModel.ByDDLSelected); //默认的发送方向.
 			nd.setHisDeliveryWay(DeliveryWay.BySelected); //上一步发送人来选择.
@@ -2003,7 +2077,9 @@ public class TemplateGlo
 
 				//把本组织加入进去.
 				FlowOrg fo = new FlowOrg();
-				fo.Delete(FlowOrgAttr.FlowNo, nd.getFlowNo());
+				String mypk = WebUser.getOrgNo() + "_" + nd.getFlowNo();
+				fo.Delete("MyPK", mypk);
+				fo.SetValByKey("MyPK", mypk);
 				fo.setFlowNo(nd.getFlowNo());
 				fo.setOrgNo(WebUser.getOrgNo());
 				fo.Insert();
@@ -2067,7 +2143,7 @@ public class TemplateGlo
 
 			//设置审核意见的默认值.
 			nd.SetValByKey(NodeWorkCheckAttr.FWCDefInfo, Glo.getDefValWFNodeFWCDefInfo());
-
+			nd.setMark(flow.getNo() + "02");
 			nd.Insert();
 			nd.CreateMap();
 			//nd.getHisWork().CheckPhysicsTable(); //去掉，检查的时候会执行.
@@ -2100,6 +2176,16 @@ public class TemplateGlo
 			if (1 == 1)
 			{
 				String frmID = "ND" + Integer.parseInt(flow.getNo() + "01");
+				//创建表单ID。
+				int groupID = DBAccess.RunSQLReturnValInt("SELECT MAX(GroupID) FROM Sys_MapAttr WHERE FK_MapData='" + frmID + "'", 0);
+				if (groupID == 0)
+				{
+					GroupField gf = new GroupField();
+					gf.setLab("基本信息");
+					gf.setFrmID(frmID);
+					gf.Insert();
+					groupID = (int) gf.getOID();
+				}
 
 				MapAttr attr = new MapAttr();
 				attr.setMyPK(frmID + "_SQR");
@@ -2108,8 +2194,9 @@ public class TemplateGlo
 				attr.setDefValReal("@WebUser.Name");
 				attr.setUIVisible(true);
 				attr.setUIIsEnable(false);
-				attr.setFrmID( frmID);
+				attr.setFrmID(frmID);
 				attr.setColSpan(1);
+				attr.setGroupID(groupID);
 				attr.Insert();
 
 				attr = new MapAttr();
@@ -2119,9 +2206,10 @@ public class TemplateGlo
 				attr.setDefValReal("@RDT");
 				attr.setUIVisible(true);
 				attr.setUIIsEnable(false);
-				attr.setFrmID( frmID);
+				attr.setFrmID(frmID);
 				attr.setMyDataType(DataType.AppDateTime);
 				attr.setColSpan(1);
+				attr.setGroupID(groupID);
 				attr.Insert();
 
 				attr = new MapAttr();
@@ -2131,8 +2219,9 @@ public class TemplateGlo
 				attr.setDefValReal("@WebUser.FK_DeptName");
 				attr.setUIVisible(true);
 				attr.setUIIsEnable(false);
-				attr.setFrmID( frmID);
+				attr.setFrmID(frmID);
 				attr.setColSpan(3);
+				attr.setGroupID(groupID);
 				attr.Insert();
 			}
 

@@ -2,6 +2,7 @@ package bp.en;
 
 import bp.da.*;
 import bp.difference.SystemConfig;
+import io.netty.util.internal.StringUtil;
 import org.apache.commons.lang3.StringUtils;
 
 import java.io.*;
@@ -485,6 +486,20 @@ public abstract class Entities extends ArrayList<Entity> implements Serializable
             if (en.GetValStrByKey(attr).equals(val) == false)
                 continue;
             ens.AddEntity(en);
+        }
+        if (ens.size() == 0)
+            return null;
+        return ens;
+    }
+
+    public Entities GetEntitiesByKey(String attr, Object val, String attr2, Object val2) throws Exception {
+        Entities ens = this.getNewEntity().GetNewEntities();
+        ens.clear();
+        for(Entity en : convertEntities(this))
+        {
+            if (en.GetValStrByKey(attr).equals(val.toString())
+                    && en.GetValStrByKey(attr2).equals(val2.toString()))
+                ens.AddEntity(en);
         }
         if (ens.size() == 0)
             return null;
@@ -1041,10 +1056,10 @@ public abstract class Entities extends ArrayList<Entity> implements Serializable
         } else {
             qo.AddWhere(key, " IN ", vals);
         }
-
+        if(!StringUtil.isNullOrEmpty(orderByKey)){
+            qo.addOrderBy(orderByKey);
+        }
         return qo.DoQuery();
-
-
     }
 
     /**

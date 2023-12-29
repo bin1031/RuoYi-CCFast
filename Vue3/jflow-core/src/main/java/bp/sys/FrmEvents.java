@@ -497,10 +497,11 @@ public class FrmEvents extends EntitiesMyPK
 						AtPara ap = new AtPara(atPara);
 						for (String s : ap.getHisHT().keySet())
 						{
-							doc = doc.replace("@" + s, ap.GetValStrByKey(s));
+							urlExt = urlExt.replace("@" + s, ap.GetValStrByKey(s));
 						}
 					}
-
+					if (urlExt.contains("@WebApiHost"))//可以替换配置文件中配置的webapi地址
+						urlExt = urlExt.replace("@WebApiHost", bp.difference.SystemConfig.GetValByKey("WebApiHost",""));
 					String urlUodel = nev.GetValStringByKey("PostModel"); //模式. Post,Get
 					int paraMode = nev.GetValIntByKey("ParaModel"); //参数模式. 0=自定义模式， 1=全量模式.
 					String pdocs = nev.GetValStringByKey("ParaDocs"); //参数内容.  对自定义模式有效.
@@ -518,6 +519,7 @@ public class FrmEvents extends EntitiesMyPK
 					}
 					else
 					{
+						pdocs = pdocs.replace("~~", "\"");
 						pdocs = pdocs.replace("~", "\"");
 						pdocs = PubGlo.DealExp(pdocs, en);
 

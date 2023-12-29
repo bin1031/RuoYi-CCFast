@@ -282,8 +282,9 @@ public class WF_AppClassic extends bp.difference.handler.DirectoryPageBase
 			}
 
 			//调用登录方法.
+			Dev2Interface.Port_GenerToken(emp.getNo());
 			Dev2Interface.Port_Login(emp.getUserID());
-			Dev2Interface.Port_GenerToken();
+
 
 			return "登陆成功";
 		}
@@ -349,12 +350,11 @@ public class WF_AppClassic extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region Welcome.htm 欢迎页面.
-	public final String Welcome_Init()
-	{
+	public final String Welcome_Init() throws Exception {
 
 		Hashtable ht = new Hashtable();
 		// 待办.
-		ht.put("Todlist", DBAccess.RunSQLReturnValInt("SELECT COUNT(WorkID) as Num FROM WF_GenerWorkerlist WHERE IsPass=0 AND FK_Emp='" + WebUser.getNo() + "'")); //流程数
+		ht.put("Todlist", bp.wf.Dev2Interface.getTodolistEmpWorks()); //流程数
 
 		//发起.
 		ht.put("Start", DBAccess.RunSQLReturnValInt("SELECT COUNT(WorkID) FROM WF_GenerWorkFlow WHERE WFState > 1  AND Starter='" + WebUser.getNo() + "'")); //实例数.

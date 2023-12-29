@@ -65,7 +65,7 @@ public class DataSet {
 			}
 		}
 
-		return null;
+		return new DataTable();
 
 	}
 

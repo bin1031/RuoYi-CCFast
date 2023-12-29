@@ -770,6 +770,7 @@ public class MapDtl extends EntityNoName
 		map.AddBoolean(MapDtlAttr.IsInsert, true, "是否可以插入行？", false, false);
 		map.AddBoolean(MapDtlAttr.IsDelete, true, "是否可以删除行", false, false);
 		map.AddBoolean(MapDtlAttr.IsUpdate, true, "是否可以更新？", false, false);
+		map.AddBoolean(MapDtlAttr.IsBatchUpdate, true, "是否可以批量更新？", false, false);
 
 		map.AddBoolean(MapDtlAttr.IsEnablePass, false, "是否启用通过审核功能?", false, false);
 		map.AddBoolean(MapDtlAttr.IsEnableAthM, false, "是否启用多附件", false, false);
@@ -888,7 +889,6 @@ public class MapDtl extends EntityNoName
 		md.setNo(this.getNo());
 		if (md.RetrieveFromDBSources() == 0)
 		{
-			//@hongyan. 
 			md.setName(this.getName());
 		  //  md.setPTable(this.PTable;
 			md.DirectInsert();
@@ -1120,17 +1120,30 @@ public class MapDtl extends EntityNoName
 		{
 			throw new RuntimeException("err@从表的No不能与FK_MapData字段相等." + this.getNo());
 		}
-
+		int listShowModel = this.GetValIntByKey(MapDtlAttr.ListShowModel);
+		//判断二维、三维是否增加了IsEnable的字段
+		boolean isExist = false;
 		MapAttrs mattrs = new MapAttrs(this.getNo());
 		boolean isHaveEnable = false;
 		for (MapAttr attr : mattrs.ToJavaList())
 		{
+			if (attr.getKeyOfEn().equals("IsEnable"))
+				isExist = true;
 			if (attr.getUIIsEnable() && attr.getUIContralType() == UIContralType.TB)
-			{
 				isHaveEnable = true;
-			}
 		}
-
+		if(isExist == false && (listShowModel == 3 || listShowModel == 4 || listShowModel == 5))
+		{
+			MapAttr attr = (MapAttr)mattrs.get(0);
+			attr.setMyPK(attr.getFrmID() + "_IsEnable");
+			attr.setKeyOfEn("IsEnable");
+			attr.setName("是否可用");
+			attr.setMyDataType(DataType.AppInt);
+			attr.setUIContralType(UIContralType.CheckBok);
+			attr.setLGType(FieldTypeS.Normal);
+			attr.setUIVisible(false);
+			attr.Insert();
+		}
 		this.InitExtMembers();
 
 		//更新MapData中的名称

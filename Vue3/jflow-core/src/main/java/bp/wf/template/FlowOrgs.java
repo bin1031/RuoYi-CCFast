@@ -6,7 +6,7 @@ import java.util.*;
 /** 
  流程对应组织
 */
-public class FlowOrgs extends EntitiesMM
+public class FlowOrgs extends EntitiesMyPK
 {
 	/** 
 	 流程对应组织

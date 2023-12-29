@@ -766,7 +766,16 @@ public class FrmDict extends EntityNoName
 		//取出来全部的属性.
 		MapAttrs attrs = new MapAttrs(this.getNo());
 
-
+		//创建表单ID。
+		int groupID = DBAccess.RunSQLReturnValInt("SELECT MAX(GroupID) FROM Sys_MapAttr WHERE FK_MapData='" + this.getNo() + "'", 0);
+		if (groupID == 0)
+		{
+			GroupField gf = new GroupField();
+			gf.setLab("基本信息");
+			gf.setFrmID(this.getNo());
+			gf.Insert();
+			groupID = (int) gf.getOID();
+		}
 			///#region 补充上流程字段到 NDxxxRpt.
 		if (attrs.contains(this.getNo() + "_" + GERptAttr.OID) == false)
 		{
@@ -782,6 +791,7 @@ public class FrmDict extends EntityNoName
 			attr.setUIIsEnable(false);
 			attr.setDefVal("0");
 			attr.setEditType(EditType.Readonly);
+			attr.setGroupID(groupID);
 			attr.Insert();
 		}
 		if (attrs.contains(this.getNo() + "_" + GERptAttr.BillNo) == false)
@@ -801,6 +811,7 @@ public class FrmDict extends EntityNoName
 			attr.setMinLen(0);
 			attr.setMaxLen(100);
 			attr.setIdx(-1);
+			attr.setGroupID(groupID);
 			attr.Insert();
 		}
 
@@ -821,6 +832,7 @@ public class FrmDict extends EntityNoName
 			attr.setMinLen(0);
 			attr.setMaxLen(400);
 			attr.setIdx(-90);
+			attr.setGroupID(groupID);
 			attr.Insert();
 		}
 		if (attrs.contains(this.getNo() + "_BillState") == false)
@@ -842,6 +854,7 @@ public class FrmDict extends EntityNoName
 			attr.setMinLen(0);
 			attr.setMaxLen(10);
 			attr.setIdx(-98);
+			attr.setGroupID(groupID);
 			attr.Insert();
 		}
 
@@ -862,6 +875,7 @@ public class FrmDict extends EntityNoName
 			attr.setMinLen(0);
 			attr.setMaxLen(100);
 			attr.setIdx(-1);
+			attr.setGroupID(groupID);
 			attr.Insert();
 		}
 		if (attrs.contains(this.getNo() + "_StarterName") == false)
@@ -881,6 +895,7 @@ public class FrmDict extends EntityNoName
 			attr.setMinLen(0);
 			attr.setMaxLen(32);
 			attr.setIdx(-1);
+			attr.setGroupID(groupID);
 			attr.Insert();
 		}
 
@@ -901,6 +916,7 @@ public class FrmDict extends EntityNoName
 			attr.setMinLen(0);
 			attr.setMaxLen(4000);
 			attr.setIdx(-99);
+			attr.setGroupID(groupID);
 			attr.Insert();
 		}
 
@@ -918,6 +934,7 @@ public class FrmDict extends EntityNoName
 			attr.setUIIsEnable(false);
 			attr.setUIIsLine (false);
 			attr.setIdx(-97);
+			attr.setGroupID(groupID);
 			attr.Insert();
 		}
 		if (attrs.contains(this.getNo() + "_FK_Dept") == false)
@@ -937,6 +954,7 @@ public class FrmDict extends EntityNoName
 			attr.setMinLen(0);
 			attr.setMaxLen(100);
 			attr.setIdx(-1);
+			attr.setGroupID(groupID);
 			attr.Insert();
 		}
 		if (attrs.contains(this.getNo() + "_OrgNo") == false)
@@ -956,6 +974,7 @@ public class FrmDict extends EntityNoName
 			attr.setMinLen(0);
 			attr.setMaxLen(100);
 			attr.setIdx(-1);
+			attr.setGroupID(groupID);
 			attr.Insert();
 		}
 
@@ -973,6 +992,7 @@ public class FrmDict extends EntityNoName
 			sf.setColumnValue("BillNo");
 			sf.setColumnText("Title");
 			sf.setSelectStatement("SELECT BillNo AS No, Title as Name FROM " + this.getPTable());
+			sf.SetPara("EnName", "TS.FrmUI.SFTableSQLNoName");
 			sf.Insert();
 		}
 

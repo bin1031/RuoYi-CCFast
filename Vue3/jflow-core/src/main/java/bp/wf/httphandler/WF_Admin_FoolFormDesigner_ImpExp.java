@@ -9,6 +9,8 @@ import bp.difference.*;
 import bp.*;
 import bp.sys.CCFormAPI;
 import bp.wf.*;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.multipart.MultipartHttpServletRequest;
 
 import javax.servlet.http.HttpServletRequest;
 import java.io.File;
@@ -160,10 +162,177 @@ public class WF_Admin_FoolFormDesigner_ImpExp extends bp.difference.handler.Dire
 
 		///#endregion 如果是单据.
 
+	public void Imp_ExcelFileExt(String frmID, String name, long groupID) throws Exception {
+		if (name.equals("发起时间")
+				|| name.equals("标题")
+				|| name.equals("发起人工号")
+				|| name.equals("耗时(时:分:秒)"))
+		{
+			return;
+		}
 
+		if (name.contains("附件") == true)
+		{
+			String fjID = bp.da.DataType.ParseStringToPinyin(name);
+			bp.sys.CCFormAPI.CreateOrSaveAthMulti(frmID, fjID, name);
+			return;
+		}
 
+		String myName = name;
+		if (name.contains(".") == true)
+		{
+			myName = name.substring(0, name.indexOf("."));
+		}
 
-	 
+		MapAttr attr = new MapAttr();
+		int i = attr.Retrieve(MapAttrAttr.FK_MapData, this.getFrmID(), "Name", myName);
+		if (i == 1)
+			return;
+
+		attr.SetValByKey("FK_MapData", frmID);
+		attr.SetValByKey("Name", myName);
+		attr.SetValByKey("MyDataType,", DataType.AppString);
+		attr.SetValByKey("GroupID", groupID);
+		attr.SetValByKey("KeyOfEn", bp.da.DataType.ParseStringToPinyin(myName));
+
+		if (name.contains("时间") == true)
+		{
+			attr.SetValByKey("MyDataType", DataType.AppDateTime);
+		}
+
+		if (name.contains("日期") == true)
+		{
+			attr.SetValByKey("MyDataType", DataType.AppDate);
+		}
+
+		if (name.toLowerCase().contains(".int") == true)
+		{
+			attr.SetValByKey("MyDataType", DataType.AppInt);
+		}
+
+		if (name.toLowerCase().contains(".float") == true)
+		{
+			attr.SetValByKey("MyDataType", DataType.AppFloat);
+		}
+
+		if (name.toLowerCase().contains(".je") == true)
+		{
+			attr.SetValByKey("MyDataType", DataType.AppMoney);
+		}
+		attr.SetValByKey("MyPK", attr.getFrmID() + "_" + attr.getKeyOfEn());
+		attr.Save();
+	}
+	public String Imp_ExcelFileds() throws Exception {
+		String frmID = this.getFrmID();
+		String model = this.GetRequestVal("Model");
+
+		//创建临时文件.
+		String temp = bp.difference.SystemConfig.getPathOfTemp() + DBAccess.GenerGUID() + ".xlsx";
+		HttpServletRequest request = getRequest();
+		try {
+			CommonFileUtils.upload(request, "file", new File(temp));
+		} catch (Exception e) {
+			e.printStackTrace();
+			return "err@执行失败";
+		}
+
+		//获得datatable.
+		DataTable dt = DBLoad.ReadExcelFileToDataTable(temp, 0);
+
+		DataTable mydt = new DataTable();
+		mydt.Columns.Add("No");
+		mydt.Columns.Add("Name");
+
+		for (DataColumn dc : dt.Columns)
+		{
+			DataRow mydr = mydt.NewRow();
+			mydr.setValue("No", dc.ColumnName);
+			mydr.setValue("Name", dc.ColumnName);
+			mydt.Rows.add(mydr);
+		}
+		return bp.tools.Json.ToJson(mydt);
+	}
+
+	/**
+	 * 导入excel模板
+	 * @return
+	 */
+	public String Imp_ExcelFileSaveIt()
+	{
+		try
+		{
+			HttpServletRequest request = getRequest();
+			MultipartHttpServletRequest mrequest = CommonFileUtils.getMultipartHttpServletRequest(request);
+			MultipartFile requestFile = mrequest.getFile("file");
+			if (requestFile == null) {
+				return "err@请上传导入的模板文件.";
+			}
+//			if (HttpContextHelper.RequestFilesCount == 0)
+//				return "err@请上传导入的模板文件.";
+
+			GroupFields gfs = new GroupFields();
+			gfs.Retrieve("FrmID", this.getFrmID(), "Idx");
+			long gfID = 0;
+			if (gfs.size() == 0)
+			{
+				GroupField gf = new GroupField();
+				gf.setFrmID(this.getFrmID());
+				gf.setLab("基础信息");
+				gf.Insert();
+				gfID = gf.getOID();
+			}
+			else
+			{
+				for (GroupField item : gfs.ToJavaList())
+				{
+					if (DataType.IsNullOrEmpty(item.getCtrlType()) == true)
+						gfID = item.getOID();
+				}
+			}
+
+			String[] strs = this.GetRequestVal("Fields").split(",");
+
+			String model = "0";
+            ///#region 如果模式== 0 ，按照列名导入.
+			if (model.equals("0") == true)
+			{
+				//便利列.
+				for (String str : strs)
+				{
+					Imp_ExcelFileExt(this.getFrmID(), str, gfID);
+				}
+				return "执行成功.";
+			}
+            ///#endregion 如果模式== 0 ，按照列名导入.
+
+            ///#region 如果模式== 1 ，按照内容导入.
+			////便利行，获得每个列的字段名.
+			//foreach (DataRow dr in dt.Rows)
+			//{
+			//    foreach (DataColumn dc in dt.Columns)
+			//    {
+			//        String name = dr[dc.ColumnName] as String;
+			//        if (DataType.IsNullOrEmpty(name) == true)
+			//            continue;
+
+			//        Imp_ExcelFileExt(this.FrmID, name, gfID);
+			//    }
+			//}
+            ///#endregion 如果模式== 0 ，按照内容导入.
+
+			return "导入成功.";
+		}
+		catch (Exception ex)
+		{
+			return "err@" + ex.getMessage();
+		}
+	}
+
+	/**
+	 * 从本机装载表单模版
+ 	 * @return
+	 * @throws Exception
+	 */
 	public final String Imp_LoadFrmTempleteFromLocalFile() throws Exception {
 		File xmlFile = null;
 		String fileName = UUID.randomUUID().toString();
@@ -350,8 +519,6 @@ public class WF_Admin_FoolFormDesigner_ImpExp extends bp.difference.handler.Dire
 		return Imp_CopyFrm(null, null);
 	}
 
-//C# TO JAVA CONVERTER NOTE: Java does not support optional parameters. Overloaded method(s) are created above:
-//ORIGINAL LINE: public String Imp_CopyFrm(String toFrmID = null, String fromFrmID = null)
 	public final String Imp_CopyFrm(String toFrmID, String fromFrmID) throws Exception {
 		try
 		{

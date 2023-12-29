@@ -1349,11 +1349,11 @@ public class QueryObject
 						{
 							if (top == 0)
 							{
-								sql = " SELECT first " + pageSize + "  " + this.getEn().getPK_Field() + " FROM " + map.getPhysicsTable() + " " + this._orderBy;
+								sql = " SELECT first " + pageSize + "  " + this.getEn().getPKField() + " FROM " + map.getPhysicsTable() + " " + this._orderBy;
 							}
 							else
 							{
-								sql = " SELECT  " + this.getEn().getPK_Field() + " FROM " + map.getPhysicsTable() + " " + this._orderBy;
+								sql = " SELECT  " + this.getEn().getPKField() + " FROM " + map.getPhysicsTable() + " " + this._orderBy;
 							}
 						}
 						else
@@ -1362,11 +1362,11 @@ public class QueryObject
 							mysql = mysql.substring(mysql.indexOf("FROM "));
 							if (top == 0)
 							{
-								sql = "SELECT first " + pageSize + " " + this.getEn().getPK_Field() + "  " + mysql;
+								sql = "SELECT first " + pageSize + " " + this.getEn().getPKField() + "  " + mysql;
 							}
 							else
 							{
-								sql = "SELECT  " + this.getEn().getPK_Field() + " " + mysql;
+								sql = "SELECT  " + this.getEn().getPKField() + " " + mysql;
 							}
 						}
 
@@ -1388,18 +1388,17 @@ public class QueryObject
 						this.Top= pageSize;
 						return this.doEntitiesQuery();
 					case MySQL:
-					case PostgreSQL:
 					case HGDB:
 						toIdx = top + pageSize;
 						if (DataType.IsNullOrEmpty(this._sql)==true)
 						{
 							if (top == 0)
 							{
-								sql = " SELECT  " + this.getEn().getPK_Field() + " FROM " + map.getPhysicsTable() + " " + this._orderBy + " LIMIT " + pageSize;
+								sql = " SELECT  " + this.getEn().getPKField() + " FROM " + map.getPhysicsTable() + " " + this._orderBy + " LIMIT " + pageSize;
 							}
 							else
 							{
-								sql = " SELECT  " + this.getEn().getPK_Field() + " FROM " + map.getPhysicsTable() + " " + this._orderBy +" LIMIT "+top+", "+pageSize;
+								sql = " SELECT  " + this.getEn().getPKField() + " FROM " + map.getPhysicsTable() + " " + this._orderBy +" LIMIT "+top+", "+pageSize;
 							}
 						}
 						else
@@ -1409,11 +1408,55 @@ public class QueryObject
 
 							if (top == 0)
 							{
-								sql = "SELECT " + map.getPhysicsTable() + "." + this.getEn().getPK_Field() + " " + mysql + " LIMIT " + pageSize;
+								sql = "SELECT " + map.getPhysicsTable() + "." + this.getEn().getPKField() + " " + mysql + " LIMIT " + pageSize;
 							}
 							else
 							{
-								sql = "SELECT " + map.getPhysicsTable() + "." + this.getEn().getPK_Field() + " " + mysql +" LIMIT "+top+", "+pageSize;
+								sql = "SELECT " + map.getPhysicsTable() + "." + this.getEn().getPKField() + " " + mysql +" LIMIT "+top+", "+pageSize;
+							}
+						}
+
+						sql = sql.replace("AND ( ( 1=1 ) )", " ");
+
+						pks = this.GenerPKsByTableWithParaMySQL(pk, sql, top, toIdx);
+						this.clear();
+						this.setMyParas(this.getMyParasR());
+
+						if (pks == null)
+						{
+							this.AddHD_Not();
+						}
+						else
+						{
+							this.AddWhereIn(pk, "(" + pks + ")");
+						}
+						this.Top=pageSize;
+						return this.doEntitiesQuery();
+					case PostgreSQL:
+						toIdx = top + pageSize;
+						if (DataType.IsNullOrEmpty(this._sql)==true)
+						{
+							if (top == 0)
+							{
+								sql = " SELECT  " + this.getEn().getPKField() + " FROM " + map.getPhysicsTable() + " " + this._orderBy + " LIMIT " + pageSize;
+							}
+							else
+							{
+								sql = " SELECT  " + this.getEn().getPKField() + " FROM " + map.getPhysicsTable() + " " + this._orderBy +" LIMIT "+pageSize+" offset "+top;
+							}
+						}
+						else
+						{
+							String mysql = this.getSQL();
+							mysql = mysql.substring(mysql.indexOf("FROM "));
+
+							if (top == 0)
+							{
+								sql = "SELECT " + map.getPhysicsTable() + "." + this.getEn().getPKField() + " " + mysql + " LIMIT " + pageSize;
+							}
+							else
+							{
+								sql = "SELECT " + map.getPhysicsTable() + "." + this.getEn().getPKField() + " " + mysql +" LIMIT "+ pageSize +" offset "+top;
 							}
 						}
 
@@ -1440,13 +1483,13 @@ public class QueryObject
 						{
 							//此处去掉原有的第1页时用top pagesize的写法，会导致第1页数据查询出来的不准确，统一都用下面的写法，edited by liuxc,2017-8-30
 							//此处查询数据，除第1页外，有可能会造排序不正确，但每一页的数据是准确的，限于原有写法，没法改动此处逻辑解决这个问题
-							sql = " SELECT  [" + this.getEn().getPK_Field() + "] FROM " + map.getPhysicsTable() + " " + this._orderBy;
+							sql = " SELECT  [" + this.getEn().getPKField() + "] FROM " + map.getPhysicsTable() + " " + this._orderBy;
 						}
 						else
 						{
 							String mysql = this.getSQL();
 							mysql = mysql.substring(mysql.indexOf("FROM "));
-							sql = "SELECT " + map.getPhysicsTable() + "." + this.getEn().getPK_Field() + " as  [" + this.getEn().getPK_Field() + "]  " + mysql;
+							sql = "SELECT " + map.getPhysicsTable() + "." + this.getEn().getPKField() + " as  [" + this.getEn().getPKField() + "]  " + mysql;
 						}
 
 						sql = sql.replace("AND ( ( 1=1 ) )", " ");
@@ -1530,7 +1573,7 @@ public class QueryObject
 	{
 		String sql = this.getSQL();
 		String ptable = this.getEn().getEnMap().getPhysicsTable();
-		String pk = this.getEn().getPK_Field();
+		String pk = this.getEn().getPKField();
 
 		switch (this.getEn().getEnMap().getEnDBUrl().getDBType())
 		{
@@ -1595,7 +1638,7 @@ public class QueryObject
 	{
 		String sql = this.getSQL();
 		String ptable = this.getEn().getEnMap().getPhysicsTable();
-		String pk = this.getEn().getPK_Field();
+		String pk = this.getEn().getPKField();
 
 		switch (this.getEn().getEnMap().getEnDBUrl().getDBType())
 		{
@@ -1645,7 +1688,7 @@ public class QueryObject
 	{
 		String sql = this.getSQL();
 		String ptable = this.getEn().getEnMap().getPhysicsTable();
-		String pk = this.getEn().getPK_Field();
+		String pk = this.getEn().getPKField();
 
 		switch (this.getEn().getEnMap().getEnDBUrl().getDBType())
 		{

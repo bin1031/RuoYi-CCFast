@@ -256,8 +256,6 @@ public class Dev2InterfaceGuest
 		Port_Login(guestNo, guestName, "Guest");
 	}
 
-//C# TO JAVA CONVERTER NOTE: Java does not support optional parameters. Overloaded method(s) are created above:
-//ORIGINAL LINE: public static void Port_Login(String guestNo,String guestName, String orgNo="Guest")
 	public static void Port_Login(String guestNo, String guestName, String orgNo) throws Exception {
 		WebUser.setNo(guestNo);
 		WebUser.setName(guestName);
@@ -317,8 +315,6 @@ public class Dev2InterfaceGuest
 		return DB_GenerEmpWorksOfDataTable(guestNo, null);
 	}
 
-//C# TO JAVA CONVERTER NOTE: Java does not support optional parameters. Overloaded method(s) are created above:
-//ORIGINAL LINE: public static DataTable DB_GenerEmpWorksOfDataTable(String guestNo, String fk_flow = null)
 	public static DataTable DB_GenerEmpWorksOfDataTable(String guestNo, String fk_flow)
 	{
 		Paras ps = new Paras();
@@ -356,8 +352,6 @@ public class Dev2InterfaceGuest
 		return DB_GenerRuning(null, null);
 	}
 
-//C# TO JAVA CONVERTER NOTE: Java does not support optional parameters. Overloaded method(s) are created above:
-//ORIGINAL LINE: public static DataTable DB_GenerRuning(String fk_flow=null, String guestNo=null)
 	public static DataTable DB_GenerRuning(String fk_flow, String guestNo)
 	{
 		if (guestNo == null)

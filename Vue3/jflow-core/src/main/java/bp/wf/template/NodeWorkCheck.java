@@ -347,6 +347,12 @@ public class NodeWorkCheck extends Entity
 
 		map.AddDDLSysEnum(NodeWorkCheckAttr.FWCType, FWCType.Check.getValue(), "审核组件", true, true, NodeWorkCheckAttr.FWCType, "@0=审核组件@1=日志组件@2=周报组件@3=月报组件");
 
+		//增加.
+		map.AddTBInt("FWCShowModel", 0, "工作模式", false, false);
+		map.AddTBInt("FWCTimeModel", 0, "时序模式", true, false);
+		map.SetHelperAlert("FWCTimeModel", "0为倒序，1为正序。"); //使用alert的方式显示帮助信息.
+
+
 		map.AddTBString(NodeWorkCheckAttr.FWCNodeName, null, "节点意见名称", true, false, 0, 100, 10);
 
 		map.AddDDLSysEnum(NodeWorkCheckAttr.FWCAth, FWCAth.None.getValue(), "附件上传", true, true, NodeWorkCheckAttr.FWCAth, "@0=不启用@1=多附件@2=单附件(暂不支持)@3=图片附件(暂不支持)");

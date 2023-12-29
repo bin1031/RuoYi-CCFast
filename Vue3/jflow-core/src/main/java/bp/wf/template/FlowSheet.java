@@ -301,15 +301,17 @@ public class FlowSheet extends EntityNoName
 		return fl.DoBTableDTS();
 
 	}
+	public final String DoRebackFlowData(long workid, int backToNodeID, String note) throws Exception {
+		return DoRebackFlowData(workid, backToNodeID,note,"");
+	}
 	/** 
 	 回滚已完成的流程数据到指定的节点，如果节点为0就恢复到最后一个完成的节点上去.
-	 
 	 @param workid 要恢复的workid
 	 @param backToNodeID 恢复到的节点编号，如果是0，标示回复到流程最后一个节点上去.
 	 @param note
 	 @return 
 	*/
-	public final String DoRebackFlowData(long workid, int backToNodeID, String note) throws Exception {
+	public final String DoRebackFlowData(long workid, int backToNodeID, String note,String empNo) throws Exception {
 		if (DataType.IsNullOrEmpty(note) == true)
 		{
 			return "请填写恢复已完成的流程原因.";
@@ -387,7 +389,7 @@ public class FlowSheet extends EntityNoName
 				///#endregion 创建流程引擎主表数据
 
 			String ndTrack = "ND" + Integer.parseInt(this.getNo()) + "Track";
-			String actionType = ActionType.Forward.getValue() + "," + ActionType.FlowOver.getValue() + "," + ActionType.ForwardFL.getValue() + "," + ActionType.ForwardHL.getValue();
+			String actionType = ActionType.Forward.getValue() + "," + ActionType.FlowOver.getValue() + "," + ActionType.ForwardFL.getValue() + "," + ActionType.ForwardHL.getValue()+","+ActionType.TeampUp.getValue();
 			String sql = "SELECT  * FROM " + ndTrack + " WHERE   ActionType IN (" + actionType + ")  and WorkID=" + workid + " ORDER BY RDT DESC, NDFrom ";
 			DataTable dt = DBAccess.RunSQLReturnTable(sql);
 			if (dt.Rows.size() == 0)
@@ -408,6 +410,7 @@ public class FlowSheet extends EntityNoName
 				String ndFromT = dr.getValue("NDFromT").toString();
 				String EmpFrom = dr.getValue(TrackAttr.EmpFrom).toString();
 				String EmpFromT = dr.getValue(TrackAttr.EmpFromT).toString();
+				String nodeData = dr.getValue(TrackAttr.NodeData).toString();
 
 				// 增加上 工作人员的信息.
 				GenerWorkerList gwl = new GenerWorkerList();
@@ -419,7 +422,11 @@ public class FlowSheet extends EntityNoName
 				gwl.setItIsPass(true);
 				if (gwl.getNodeID() == backToNodeID)
 				{
-					gwl.setItIsPass(false);
+					if(DataType.IsNullOrEmpty(empNo) == false){
+						if(EmpFrom.equals(empNo))
+							gwl.setItIsPass(false);
+					}else
+						gwl.setItIsPass(false);
 					currWl = gwl;
 				}
 
@@ -431,11 +438,22 @@ public class FlowSheet extends EntityNoName
 				}
 
 				Emp emp = new Emp(gwl.getEmpNo());
-				gwl.setDeptNo(emp.getDeptNo());
-				gwl.setDeptName(emp.getDeptText());
+				String deptNo = emp.getDeptNo();
+				String deptName = emp.getDeptText();
+				if(DataType.IsNullOrEmpty(nodeData) == false){
+					AtPara atPara = new AtPara(nodeData);
+					deptNo = atPara.GetValStrByKey("DeptNo");
+					if(DataType.IsNullOrEmpty(deptNo))
+						deptNo = emp.getDeptNo();
+					deptName = atPara.GetValStrByKey("DeptName");
+					if(DataType.IsNullOrEmpty(deptName))
+						deptName = emp.getDeptNo();
+				}
+				gwl.setDeptNo(deptNo);
+				gwl.setDeptName(deptName);
 
-
-				todoEmps += emp.getUserID() + "," + emp.getName() + ";";
+				if (gwl.getItIsPass()== false)
+					todoEmps += emp.getUserID() + "," + emp.getName() + ";";
 				num++;
 
 				gwl.setSDT(dr.getValue("RDT").toString());
@@ -444,6 +462,9 @@ public class FlowSheet extends EntityNoName
 				gwl.setItIsEnable(true);
 				gwl.setWhoExeIt(nd.getWhoExeIt());
 				gwl.Insert();
+
+				if (gwl.getNodeID() == backToNodeID)
+					break;
 			}
 
 			//设置当前处理人员.

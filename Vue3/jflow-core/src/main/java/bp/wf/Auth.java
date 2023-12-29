@@ -81,13 +81,14 @@ public class Auth extends EntityMyPK
 
 		map.AddTBString(AuthAttr.Auther, null, "授权人", true, false, 0, 100, 10);
 		map.AddTBInt(AuthAttr.AuthType, 0, "类型(0=全部流程1=指定流程2=取消)", true, false);
+		map.AddTBString(AuthAttr.AutherName, null, "授权人", true, false, 0, 100, 10);
 
 		map.AddTBString(AuthAttr.AutherToEmpNo, null, "授权给谁?", true, false, 0, 100, 10);
 		map.AddTBString(AuthAttr.AutherToEmpName, null, "授权给谁?", true, false, 0, 100, 10);
 
 		map.AddTBString(AuthAttr.FlowNo, null, "流程编号", true, false, 0, 100, 10);
 		map.AddTBString(AuthAttr.FlowName, null, "流程名称", true, false, 0, 100, 10);
-
+		map.AddTBString(AuthAttr.FlowNoT, null, "流程名称", true, false, 0, 100, 10);
 		map.AddTBDate(AuthAttr.TakeBackDT, null, "取回日期", true, false);
 		map.AddTBDate(AuthAttr.RDT, null, "记录日期", true, false);
 

@@ -21,6 +21,7 @@ import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
 import javax.servlet.http.HttpServletRequest;
+import java.text.SimpleDateFormat;
 import java.util.*;
 import java.io.*;
 import java.time.*;
@@ -42,7 +43,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	public final String GenerMsg_Init()
 	{
 		//生成消息的ID.
-		String sql = "SELECT RDT FROM WF_GenerWorkerlist WHERE IsPass=0 AND FK_Emp='" + WebUser.getNo() + "' ORDER BY RDT DESC ";
+		String sql = "SELECT RDT FROM WF_GenerWorkerlist WHERE IsPass=0 AND FK_Flow !='' AND FK_Emp='" + WebUser.getNo() + "' ORDER BY RDT DESC ";
 		DataTable dt = DBAccess.RunSQLReturnTable(sql);
 
 		Hashtable ht = new Hashtable();
@@ -181,6 +182,14 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			}
 		}
 		//单据的打印
+		if (DataType.IsNullOrEmpty(templete.getMyPK()) == true) {
+			FrmPrintTemplates templetes = new FrmPrintTemplates();
+			templetes.Retrieve(FrmPrintTemplateAttr.FrmID, frmID);
+			if (templetes.size() == 0)
+				return "err@当前节点上没有绑定单据模板。";
+			templete = (FrmPrintTemplate) templetes.get(0);
+		}
+
 		String sourceType = this.GetRequestVal("SourceType");
 		if (DataType.IsNullOrEmpty(sourceType) == false && sourceType.equals("Bill"))
 		{
@@ -252,7 +261,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		wk.setOID(this.getWorkID());
 		wk.RetrieveFromDBSources();
 
-		String file = LocalDateTime.now().getYear() + "_" + WebUser.getDeptNo() + "_" + func.getMyPK() + "_" + getWorkID() + ".doc";
+			String file = LocalDateTime.now().getYear() + "_" + WebUser.getDeptNo() + "_" + func.getMyPK() + "_" + getWorkID() + ".doc";
 		bp.pub.RTFEngine rtf = new bp.pub.RTFEngine();
 
 		String[] paths;
@@ -384,7 +393,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			{
 				fileModelT = "word";
 			}
-			String billUrl = "url@" + fileModelT + "@" + Glo.getCCFlowAppPath() + "DataUser/Bill/" + path + file;
+			String billUrl = "file@" + fileModelT + "@" + Glo.getCCFlowAppPath() + "DataUser/Bill/" + path + file;
 
 			if (func.getHisPrintFileType() == PrintFileType.PDF)
 			{
@@ -609,14 +618,14 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			}
 
 			paths = file.split("[_]", -1);
-			path = paths[0] + "/" + paths[1] + "/" + paths[2] + "/";
+			path = LocalDateTime.now().getYear() + "/" + WebUser.getDeptNo() + "/" + func.getMyPK() + "/";
 			String fileModelT = "rtf";
 			if (func.getTemplateFileModel().getValue() == 1)
 			{
 				fileModelT = "word";
 			}
 
-			String billUrl = "url@" + fileModelT + "@" + Glo.getCCFlowAppPath() + "DataUser/Bill/" + path + file;
+			String billUrl = "file@" + fileModelT + "@" + Glo.getCCFlowAppPath() + "DataUser/Bill/" + path + file;
 
 			if (func.getHisPrintFileType() == PrintFileType.PDF)
 			{
@@ -637,7 +646,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			}
 
 			//用于扫描打印.
-			String qrUrl = SystemConfig.getHostURL() + "WF/WorkOpt/PrintDocQRGuide.htm?MyPK=" + func.getMyPK();
+			String qrUrl = SystemConfig.getHostURL() + "/WF/WorkOpt/PrintDocQRGuide.htm?MyPK=" + func.getMyPK();
 			rtf.MakeDoc(tempFile, path, file, qrUrl);
 
 				///#endregion
@@ -1147,7 +1156,8 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				return "err@截止时间不可以为空";
 			}
 
-			Date dtimeRelDate = new Date(strRelDate);
+			SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
+			Date dtimeRelDate = formatter.parse(strRelDate);
 			if (dtimeRelDate.compareTo(new Date()) < 0)
 			{
 				return "err@截止时间不可以小于当前时间";
@@ -1916,7 +1926,6 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 @return 
 	*/
 	public final String HuiQian_SaveAndClose() throws Exception {
-
 		return Dev2Interface.Node_HuiQianDone(this.getWorkID(), this.getToNodeID());
 
 	}
@@ -1983,14 +1992,22 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 		DataSet ds = new DataSet();
 
-
+		GenerWorkFlow gwf = new GenerWorkFlow();
+		if (this.getWorkID() != 0)
+		{
+			gwf.setWorkID(this.getWorkID());
+			gwf.Retrieve();
+		}
+		int nodeID = this.getNodeID();
+		if(nodeID == 0)
+			nodeID= gwf.getNodeID();
 			///#region 定义变量.
 
 		//查询审核意见的表名
 		String trackTable = "ND" + Integer.parseInt(this.getFlowNo()) + "Track";
 
 		//当前节点的审核信息
-		NodeWorkCheck wcDesc = new NodeWorkCheck(this.getNodeID());
+		NodeWorkCheck wcDesc = new NodeWorkCheck(nodeID);
 
 		NodeWorkCheck frmWorkCheck = null;
 		FrmAttachmentDBs athDBs = null; //上传附件集合
@@ -2079,22 +2096,17 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		WorkCheck wc = null;
 		if (this.getFID() != 0)
 		{
-			wc = new WorkCheck(this.getFlowNo(), this.getNodeID(), this.getFID(), 0);
+			wc = new WorkCheck(this.getFlowNo(), this.getNodeID(), this.getFID(), 0,wcDesc.GetValIntByKey("FWCTimeModel",0));
 		}
 		else
 		{
-			wc = new WorkCheck(this.getFlowNo(), this.getNodeID(), this.getWorkID(), this.getFID());
+			wc = new WorkCheck(this.getFlowNo(), this.getNodeID(), this.getWorkID(), this.getFID(),wcDesc.GetValIntByKey("FWCTimeModel",0));
 		}
 
 
 		//是否屏蔽正在审批的节点的审批意见(在在途，已完成等查看页面使用)
 		boolean isShowCurrNodeInfo = true;
-		GenerWorkFlow gwf = new GenerWorkFlow();
-		if (this.getWorkID() != 0)
-		{
-			gwf.setWorkID(this.getWorkID());
-			gwf.Retrieve();
-		}
+
 
 		if (isReadonly == true && gwf.getWFState() == WFState.Runing && gwf.getNodeID() == this.getNodeID())
 		{
@@ -2326,7 +2338,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					String workId = p2[1]; //子流程ID.
 					int biaoji = 0;
 
-					WorkCheck subwc = new WorkCheck(fk_flow, Integer.parseInt(fk_flow + "01"), Long.parseLong(workId), 0);
+					WorkCheck subwc = new WorkCheck(fk_flow, Integer.parseInt(fk_flow + "01"), Long.parseLong(workId), 0,wcDesc.GetValIntByKey("FWCTimeModel",0));
 					String subtrackTable = "ND" + Integer.parseInt(fk_flow) + "Track";
 					Tracks subtks = subwc.getHisWorkChecks();
 					//取出来子流程的所有的节点。
@@ -2543,14 +2555,16 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		{
 			tks = wc.getHisWorkChecks();
 		}
-
+		WF_WorkOpt_OneWork oneWork = new WF_WorkOpt_OneWork();
+		String nodeIDs = oneWork.GetFutureNodeNotContainsEmps();
 		for (NodeWorkCheck item : fwcs.ToJavaList())
 		{
 			if (item.getFWCIsShowTruck() == false)
 			{
 				continue; //不需要显示历史记录.
 			}
-
+			if(nodeIDs.contains(item.getNodeID()+",")==false)
+				continue;
 			//是否已审核.
 			boolean isHave = false;
 			for (Track tk : tks.ToJavaList())
@@ -2576,7 +2590,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			row.setValue("IsDoc", false);
 			row.setValue("ParentNode", 0);
 			row.setValue("RDT", "");
-			row.setValue("Msg", "&nbsp;");
+			row.setValue("Msg", "未审批");
 			row.setValue("EmpFrom", "");
 			row.setValue("EmpFromT", "");
 			row.setValue("DeptName", "");
@@ -2620,11 +2634,19 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		{
 			return "err@登录信息丢失,请重新登录.";
 		}
-
+		GenerWorkFlow gwf = new GenerWorkFlow();
+		if (this.getWorkID() != 0)
+		{
+			gwf.setWorkID(this.getWorkID());
+			gwf.Retrieve();
+		}
 
 			///#region 定义变量.
 		String trackTable = "ND" + Integer.parseInt(this.getFlowNo()) + "Track";
-		NodeWorkCheck wcDesc = new NodeWorkCheck(this.getNodeID()); // 当前节点的审核组件
+		int nodeID = this.getNodeID();
+		if(nodeID == 0)
+			nodeID= gwf.getNodeID();
+		NodeWorkCheck wcDesc = new NodeWorkCheck(nodeID); // 当前节点的审核组件
 		NodeWorkCheck frmWorkCheck = null;
 		FrmAttachmentDBs athDBs = null; //附件数据
 		Nodes nds = new Nodes(this.getFlowNo()); //该流程的所有节点
@@ -2701,11 +2723,11 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 		if (this.getFID() != 0)
 		{
-			wc = new WorkCheck(this.getFlowNo(), this.getNodeID(), this.getWorkID(), this.getFID());
+			wc = new WorkCheck(this.getFlowNo(), this.getNodeID(), this.getWorkID(), this.getFID(),wcDesc.GetValIntByKey("FWCTimeModel",0));
 		}
 		else
 		{
-			wc = new WorkCheck(this.getFlowNo(), this.getNodeID(), this.getWorkID(), 0);
+			wc = new WorkCheck(this.getFlowNo(), this.getNodeID(), this.getWorkID(), 0,wcDesc.GetValIntByKey("FWCTimeModel",0));
 		}
 
 		//是否只读？
@@ -2720,12 +2742,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 		//如果是查看状态, 为了屏蔽掉正在审批的节点, 在查看审批意见中.
 		boolean isShowCurrNodeInfo = true;
-		GenerWorkFlow gwf = new GenerWorkFlow();
-		if (this.getWorkID() != 0)
-		{
-			gwf.setWorkID(this.getWorkID());
-			gwf.Retrieve();
-		}
+
 
 		if (isCanDo == false && isReadonly == true)
 		{
@@ -2792,6 +2809,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 						}
 						break;
 					case Return:
+					case ReturnAndBackWay:
 						if (wcDesc.getFWCIsShowReturnMsg() == 1 && tk.getNDTo() == this.getNodeID())
 						{
 							if (nodes.contains(tk.getNDFrom() + ",") == false)
@@ -2866,8 +2884,8 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					case ForwardAskfor:
 					case Start:
 					//case UnSend:
-					// case ForwardFL:
-					case ForwardHL:
+					case ForwardFL:
+					//case ForwardHL:
 					case SubThreadForward:
 					case TeampUp:
 					case Return:
@@ -2970,7 +2988,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 							String workId = p2[1]; //子流程ID.
 							int biaoji = 0;
 
-							WorkCheck subwc = new WorkCheck(fk_flow, Integer.parseInt(fk_flow + "01"), Long.parseLong(workId), 0);
+							WorkCheck subwc = new WorkCheck(fk_flow, Integer.parseInt(fk_flow + "01"), Long.parseLong(workId), 0,wcDesc.GetValIntByKey("FWCTimeModel",0));
 							String subtrackTable = "ND" + Integer.parseInt(fk_flow) + "Track";
 							Tracks subtks = subwc.getHisWorkChecks();
 							//取出来子流程的所有的节点。
@@ -3202,14 +3220,16 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		{
 			tks = wc.getHisWorkChecks();
 		}
-
+		WF_WorkOpt_OneWork oneWork = new WF_WorkOpt_OneWork();
+		String nodeIDs = oneWork.GetFutureNodeNotContainsEmps();
 		for (NodeWorkCheck item : fwcs.ToJavaList())
 		{
 			if (item.getFWCIsShowTruck() == false)
 			{
 				continue; //不需要显示历史记录.
 			}
-
+			if(nodeIDs.contains(item.getNodeID()+",")==false)
+				continue;
 			//是否已审核.
 			boolean isHave = false;
 			for (Track tk : tks.ToJavaList())
@@ -3235,7 +3255,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			row.setValue("IsDoc", false);
 			row.setValue("ParentNode", 0);
 			row.setValue("RDT", "");
-			row.setValue("Msg", "&nbsp;");
+			row.setValue("Msg", "未审批");
 			row.setValue("EmpFrom", "");
 			row.setValue("EmpFromT", "");
 			row.setValue("DeptName", "");
@@ -3271,9 +3291,423 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		//  DataType.WriteFile("c:/WorkCheck_Init_ccflow.txt", str);
 		return str;
 	}
+	public final String WorkTrack_Init() throws Exception {
+		if (DataType.IsNullOrEmpty(WebUser.getNo()) == true)
+			return "err@登录信息丢失,请重新登录.";
+		DataSet ds = new DataSet();
+		//流程实例信息
+		GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
+		int curNodeID = this.getNodeID();
+		if(curNodeID ==0)
+			curNodeID = gwf.getNodeID();
+		//审核组件表
+		String trackTable = "ND" + Integer.parseInt(this.getFlowNo()) + "Track";
+		//当前节点的审核组件
+		NodeWorkCheck wcDesc = new NodeWorkCheck(curNodeID);
+		ds.Tables.add(wcDesc.ToDataTableField("WF_FrmWorkCheck"));
+
+
+		//已经运行过的节点
+		String runNodes = "";
+		if(gwf.getWFState() != WFState.Complete){
+			String sql="SELECT DISTINCT(FK_Node) From(SELECT FK_Node From WF_GenerWorkerList WHERE WorkID="+this.getWorkID()+"  ORDER BY RDT) A";
+			DataTable dt = DBAccess.RunSQLReturnTable(sql);
+			for(DataRow dr : dt.Rows){
+				runNodes+=dr.getValue(0).toString()+",";
+			}
+		}
+
+		//获取当前节点是否可以审批
+		//是不是只读?
+		boolean isReadonly = this.GetRequestVal("IsReadonly") != null && this.GetRequestVal("IsReadonly").equals("1") ? true : false;
+		//是否可以编辑审核意见
+		boolean isCanDo = false;
+		if (isReadonly == true)
+			isCanDo = false;
+		else
+			isCanDo = Dev2Interface.Flow_IsCanDoCurrentWork(this.getWorkID(), WebUser.getNo());
+		//是否屏蔽正在审批的节点的审批意见(在在途，已完成等查看页面使用)
+		boolean isShowCurrNodeInfo = true;
+		if (isReadonly == true && gwf.getWFState() == WFState.Runing && gwf.getNodeID() == this.getNodeID())
+			isShowCurrNodeInfo = false;
+
+		/*
+		 * 获得当前节点已经审核通过的人员.
+		 * 比如：多人处理规则中的已经审核同意的人员，会签人员,组合成成一个字符串。
+		 * 格式为: ,zhangsan,lisi,
+		 * 用于处理在审核列表中屏蔽临时的保存的审核信息.
+		 * */
+		String checkerPassed = ",";
+		if (gwf.getWFState() != WFState.Complete && gwf.getWFState().getValue() != 12)
+		{
+			Paras ps = new Paras();
+			ps.SQL = "SELECT FK_Emp FROM WF_GenerWorkerlist WHERE WorkID=" + SystemConfig.getAppCenterDBVarStr() + "WorkID AND IsPass=1 AND FK_Node=" + SystemConfig.getAppCenterDBVarStr() + "FK_Node Order By RDT,CDT";
+			ps.Add("WorkID", this.getWorkID());
+			ps.Add("FK_Node", this.getNodeID());
+			DataTable checkerPassedDt = DBAccess.RunSQLReturnTable(ps);
+			for (DataRow dr : checkerPassedDt.Rows)
+			{
+				checkerPassed += dr.getValue("FK_Emp") + ",";
+			}
+		}
+
+
+		DataRow row = null;
+		DataTable dt = null;
+
+
+		//审核意见的存储集合
+		DataTable tkDt = new DataTable("Tracks");
+		tkDt.Columns.Add("MyPk", String.class);
+		tkDt.Columns.Add("NodeID", Integer.class);
+		tkDt.Columns.Add("NodeName", String.class);
+		tkDt.Columns.Add("Msg", String.class);
+		tkDt.Columns.Add("EmpFrom", String.class);
+		tkDt.Columns.Add("EmpFromT", String.class);
+		tkDt.Columns.Add("DeptName", String.class);
+		tkDt.Columns.Add("RDT", String.class);
+		tkDt.Columns.Add("ParentNode", Integer.class);
+		tkDt.Columns.Add("ActionType", Integer.class);
+		tkDt.Columns.Add("Tag", String.class);
+		tkDt.Columns.Add("FWCView", String.class);
+		tkDt.Columns.Add("WritImg", String.class);
+		tkDt.Columns.Add("WriteStamp", String.class);
+		//流程附件.
+		DataTable athDt = new DataTable("Aths");
+		athDt.Columns.Add("NodeID", Integer.class);
+		athDt.Columns.Add("MyPK", String.class);
+		athDt.Columns.Add("FK_FrmAttachment", String.class);
+		athDt.Columns.Add("FK_MapData", String.class);
+		athDt.Columns.Add("FileName", String.class);
+		athDt.Columns.Add("FileExts", String.class);
+		athDt.Columns.Add("CanDelete", Boolean.class);
+		//当前节点的流程数据
+		FrmAttachmentDBs frmathdbs = new FrmAttachmentDBs();
+		frmathdbs.Retrieve(FrmAttachmentDBAttr.FK_FrmAttachment, "ND" + this.getNodeID() + "_FrmWorkCheck", FrmAttachmentDBAttr.RefPKVal, String.valueOf(this.getWorkID()), "Rec", WebUser.getNo(), FrmAttachmentDBAttr.RDT);
+
+		for (FrmAttachmentDB athDB : frmathdbs.ToJavaList())
+		{
+			row = athDt.NewRow();
+			row.setValue("NodeID", this.getNodeID());
+			row.setValue("MyPK", athDB.getMyPK());
+			row.setValue("FK_FrmAttachment", athDB.getFKFrmAttachment());
+			row.setValue("FK_MapData", athDB.getFrmID());
+			row.setValue("FileName", athDB.getFileName());
+			row.setValue("FileExts", athDB.getFileExts());
+			row.setValue("CanDelete", Objects.equals(athDB.getRec(), WebUser.getNo()) && isReadonly == false);
+			athDt.Rows.add(row);
+		}
+		ds.Tables.add(athDt);
+		//审核组件的定义
+		WorkCheck wc = null;
+		if (this.getFID() != 0)
+			wc = new WorkCheck(this.getFlowNo(), this.getNodeID(), this.getWorkID(), this.getFID(),wcDesc.GetValIntByKey("FWCTimeModel",0));
+		else
+			wc = new WorkCheck(this.getFlowNo(), this.getNodeID(), this.getWorkID(), 0,wcDesc.GetValIntByKey("FWCTimeModel",0));
+
+		//获取运行过的所有历史审核信息
+		String nodes = "";
+		Tracks tks = wc.getHisWorkChecks();
+		for (Track tk : tks.ToJavaList()) {
+			if (tk.getHisActionType() == ActionType.FlowBBS)
+				continue;
+
+			if (wcDesc.getFWCMsgShow() == 1 && tk.getEmpFrom().equals(WebUser.getNo()) == false)
+				continue;
+			switch (tk.getHisActionType()) {
+				case WorkCheck:
+				case Forward:
+				case StartChildenFlow:
+				case ForwardHL:
+				case Return:
+				case ReturnAndBackWay:
+				case CC:
+					if(tk.getHisActionType() == ActionType.CC && tk.getNDFrom()!=tk.getNDTo()){
+						if (nodes.contains(tk.getNDTo() + ",") == false)
+							nodes += tk.getNDTo() + ",";
+					}
+					if (nodes.contains(tk.getNDFrom() + ",") == false)
+						nodes += tk.getNDFrom() + ",";
+					break;
+				default:
+					continue;
+			}
+		}
+
+		for (Track tk : tks.ToJavaList())
+		{
+
+			if (nodes.contains(tk.getNDFrom() + ",") == false)
+				continue;
+
+			//退回
+			if (tk.getHisActionType() == ActionType.Return || tk.getHisActionType() == ActionType.ReturnAndBackWay)
+			{
+				//0.不显示退回意见
+				if (wcDesc.getFWCIsShowReturnMsg() == 0)
+					continue;
+				//1.退回到的节点显示
+				if (wcDesc.getFWCIsShowReturnMsg() == 1 && tk.getNDTo() != this.getNodeID())
+					continue;
+			}
+
+			// 如果是当前的节点.当前人员可以处理, 已经审批通过的人员.
+			if (tk.getNDFrom() == this.getNodeID() && isCanDo == true && tk.getEmpFrom() .equals(WebUser.getNo()) == false && checkerPassed.contains("," + tk.getEmpFrom()  + ",") == false)
+				continue;
+
+			if (tk.getNDFrom() == this.getNodeID() && gwf.getHuiQianTaskSta() != HuiQianTaskSta.None)
+			{
+				//判断会签, 去掉正在审批的节点.
+				if (tk.getNDFrom() == this.getNodeID() && isShowCurrNodeInfo == false)
+					continue;
+			}
+			if(tk.getHisActionType() == ActionType.CC && tk.getNDFrom()==tk.getNDTo())
+				continue;
+			//历史审核信息现在存放在流程前进的节点中
+			switch (tk.getHisActionType())
+			{
+				case Forward:
+				case ForwardAskfor:
+				case Start:
+				case ForwardHL:
+				case SubThreadForward:
+				case TeampUp:
+				case Return:
+				case ReturnAndBackWay:
+				case StartChildenFlow:
+				case FlowOver:
+				case CC:
+					row = tkDt.NewRow();
+					row.setValue("MyPk", tk.getMyPK());
+					if(tk.getHisActionType() == ActionType.CC){
+						row.setValue("NodeID", tk.getNDTo());
+						row.setValue("NodeName", tk.getNDToT());
+						row.setValue("EmpFrom", tk.getEmpTo() );
+						row.setValue("EmpFromT", tk.getEmpToT() );
+					}else{
+						row.setValue("NodeID", tk.getNDFrom());
+						row.setValue("NodeName", tk.getNDFromT());
+						row.setValue("EmpFrom", tk.getEmpFrom() );
+						row.setValue("EmpFromT", tk.getEmpFromT() );
+					}
+
+					row.setValue("ParentNode", 0);
+					row.setValue("RDT", DataType.IsNullOrEmpty(tk.getRDT()) ? "" : tk.getNDFrom() == tk.getNDTo() && DataType.IsNullOrEmpty(tk.getMsg()) ? "" : tk.getRDT());
+					row.setValue("Msg", tk.getMsgHtml());
+
+					//获取部门
+					String DeptName = "";
+					String[] Arrays = tk.getNodeData().split("[@]", -1);
+					for (String i : Arrays)
+					{
+						if (i.contains("DeptName="))
+						{
+							DeptName = i.split("[=]", -1)[1];
+						}
+					}
+					row.setValue("DeptName", DeptName);
+					row.setValue("ActionType", tk.getHisActionType().getValue());
+					row.setValue("Tag", tk.getTag());
+					if (wcDesc.getSigantureEnabel() != 2 && wcDesc.getSigantureEnabel() != 3 && wcDesc.getSigantureEnabel() != 5)
+						row.setValue("WritImg", "");
+					else
+						row.setValue("WritImg", DBAccess.GetBigTextFromDB(trackTable, "MyPK", tk.getMyPK(), "WriteDB"));
+					if (wcDesc.getSigantureEnabel() != 4 && wcDesc.getSigantureEnabel() != 5)
+						row.setValue("WriteStamp", "");
+					else
+						row.setValue("WriteStamp", DBAccess.GetBigTextFromDB(trackTable, "MyPK", tk.getMyPK(), "FrmDB"));
+					tkDt.Rows.add(row);
+
+					///#region //子流程的审核组件数据
+					if (tk.getFID() != 0 && tk.getHisActionType() == ActionType.StartChildenFlow && tkDt.Select("ParentNode=" + tk.getNDFrom()).length == 0)
+					{
+						String[] paras = tk.getTag().split("[@]", -1);
+						String[] p1 = paras[1].split("[=]", -1);
+						String fk_flow = p1[1]; //子流程编号
+
+						String[] p2 = paras[2].split("[=]", -1);
+						String workId = p2[1]; //子流程ID.
+						int biaoji = 0;
+
+						WorkCheck subwc = new WorkCheck(fk_flow, Integer.parseInt(fk_flow + "01"), Long.parseLong(workId), 0,wcDesc.GetValIntByKey("FWCTimeModel",0));
+						String subtrackTable = "ND" + Integer.parseInt(fk_flow) + "Track";
+						Tracks subtks = subwc.getHisWorkChecks();
+						//取出来子流程的所有的节点。
+						Nodes subNds = new Nodes(fk_flow);
+						for (Node item : subNds.ToJavaList()) //主要按顺序显示
+						{
+							for (Track mysubtk : subtks.ToJavaList())
+							{
+								if (item.getNodeID() != mysubtk.getNDFrom())
+									continue;
+
+								/*输出该子流程的审核信息，应该考虑子流程的子流程信息, 就不考虑那样复杂了.*/
+								if (mysubtk.getHisActionType() == ActionType.WorkCheck)
+								{
+									// 发起多个子流程时，发起人只显示一次
+									if (mysubtk.getNDFrom() == Integer.parseInt(fk_flow + "01") && biaoji == 1)
+									{
+										continue;
+									}
+									NodeWorkCheck subFrmCheck = new NodeWorkCheck("ND" + mysubtk.getNDFrom());
+									row = tkDt.NewRow();
+									row.setValue("NodeID", mysubtk.getNDFrom());
+									row.setValue("NodeName", String.format("(子流程)%1$s", mysubtk.getNDFromT()));
+									row.setValue("Msg", mysubtk.getMsgHtml());
+									row.setValue("EmpFrom", mysubtk.getEmpFrom() );
+									row.setValue("EmpFromT", mysubtk.getEmpFromT() );
+
+									//获取部门
+									DeptName = "";
+									Arrays = mysubtk.getNodeData().split("[@]", -1);
+									for (String i : Arrays)
+									{
+										if (i.contains("DeptName="))
+										{
+											DeptName = i.split("[=]", -1)[1];
+										}
+									}
+									row.setValue("DeptName", DeptName);
+									row.setValue("RDT", mysubtk.getRDT());
+									row.setValue("ParentNode", tk.getNDFrom());
+									row.setValue("ActionType", mysubtk.getHisActionType().getValue());
+									row.setValue("Tag", mysubtk.getTag());
+									if (subFrmCheck.getSigantureEnabel() != 2 && subFrmCheck.getSigantureEnabel() != 3 && subFrmCheck.getSigantureEnabel() != 5)
+									{
+										row.setValue("WritImg", "");
+									}
+									else
+									{
+										row.setValue("WritImg", DBAccess.GetBigTextFromDB(subtrackTable, "MyPK", mysubtk.getMyPK(), "WriteDB"));
+									}
+									if (subFrmCheck.getSigantureEnabel() != 4 && subFrmCheck.getSigantureEnabel() != 5)
+									{
+										row.setValue("WriteStamp", "");
+									}
+									else
+									{
+										row.setValue("WriteStamp", DBAccess.GetBigTextFromDB(subtrackTable, "MyPK", mysubtk.getMyPK(), "FrmDB"));
+									}
+
+									tkDt.Rows.add(row);
+
+									if (mysubtk.getNDFrom() == Integer.parseInt(fk_flow + "01"))
+									{
+										biaoji = 1;
+									}
+								}
+							}
+						}
+					}
+					break;
+				default:
+					break;
+			}
+		}
+
+		//获取未来运算到的节点
+		if(gwf.getWFState()!=WFState.Complete && wcDesc.getFWCIsShowTruck() == true){
+			Nodes nds = new Nodes(this.getFlowNo());
+			WF_WorkOpt_OneWork oneWork = new WF_WorkOpt_OneWork();
+			String nodeIDs = oneWork.GetFutureNodeNotContainsEmps();
+			for(String nodeID : nodeIDs.split(",")){
+				if(DataType.IsNullOrEmpty(nodeID) == true)
+					continue;
+				//是否已审核.
+				if(runNodes.contains(nodeID+",") == true)
+					continue;
+
+				row = tkDt.NewRow();
+				row.setValue("NodeID", nodeID);
+				Node mynd = (Node)nds.GetEntityByKey(nodeID);
+				row.setValue("NodeName", mynd.getFWCNodeName());
+				row.setValue("ParentNode", 0);
+				row.setValue("RDT", "");
+				row.setValue("Msg", "未审批");
+				row.setValue("EmpFrom", "");
+				row.setValue("EmpFromT", "");
+				row.setValue("DeptName", "");
+				tkDt.Rows.add(row);
+			}
+		}
+		ds.Tables.add(tkDt);
+
+		//判断当前节点的是否可以审批
+		if(wcDesc.getHisFrmWorkCheckSta() == FrmWorkCheckSta.Enable && isCanDo && isReadonly == false){
+			Node nd = new Node(this.getNodeID());
+			DataTable dtt = tkDt.clone();
+			row = dtt.NewRow();
+			row.setValue("NodeID", this.getNodeID());
+			row.setValue("NodeName", nd.getFWCNodeName());
+			row.setValue("IsDoc", true);
+			row.setValue("ParentNode", 0);
+			row.setValue("RDT", "");
+
+			row.setValue("Msg", Dev2Interface.GetCheckInfo(this.getFlowNo(), this.getWorkID(), this.getNodeID(), wcDesc.getFWCDefInfo()));
+			row.setValue("EmpFrom", WebUser.getNo());
+			row.setValue("EmpFromT", WebUser.getName());
+			row.setValue("DeptName", WebUser.getDeptName());
+			row.setValue("ActionType", ActionType.Forward.getValue());
+			row.setValue("Tag", Dev2Interface.GetCheckTag(this.getFlowNo(), this.getWorkID(), this.getNodeID(), WebUser.getNo()));
+			if (wcDesc.getSigantureEnabel() == 5)
+			{
+				String sql = "Select MyPK From " + trackTable + "  WHERE ActionType=" + ActionType.WorkCheck.getValue() + " AND  NDFrom=" + this.getNodeID() + " AND WorkID=" + this.getWorkID() + " AND EmpFrom = '" + WebUser.getNo() + "'";
+				String mypk = DBAccess.RunSQLReturnStringIsNull(sql, "");
+				if (DataType.IsNullOrEmpty(mypk) == false)
+				{
+					row.setValue("WritImg", DBAccess.GetBigTextFromDB(trackTable, "MyPK", mypk, "WriteDB"));
+					row.setValue("WriteStamp", DBAccess.GetBigTextFromDB(trackTable, "MyPK", mypk, "FrmDB"));
+				}
+				else
+				{
+					row.setValue("WritImg", "");
+					row.setValue("WriteStamp", "");
+
+				}
+			}
+			if (wcDesc.getSigantureEnabel() == 2 || wcDesc.getSigantureEnabel() == 3)
+			{
+				String sql = "Select MyPK From " + trackTable + "  WHERE ActionType=" + ActionType.WorkCheck.getValue() + " AND  NDFrom=" + this.getNodeID() + " AND WorkID=" + this.getWorkID() + " AND EmpFrom = '" + WebUser.getNo() + "'";
+				String mypk = DBAccess.RunSQLReturnStringIsNull(sql, "");
+				if (DataType.IsNullOrEmpty(mypk) == false)
+				{
+					row.setValue("WritImg", DBAccess.GetBigTextFromDB(trackTable, "MyPK", mypk, "WriteDB"));
+				}
+				else
+				{
+					row.setValue("WritImg", "");
+				}
+				row.setValue("WriteStamp", "");
+			}
+			if (wcDesc.getSigantureEnabel() == 4)
+			{
+				String sql = "Select MyPK From " + trackTable + "  WHERE ActionType=" + ActionType.WorkCheck.getValue() + " AND  NDFrom=" + this.getNodeID() + " AND WorkID=" + this.getWorkID() + " AND EmpFrom = '" + WebUser.getNo() + "'";
+				String mypk = DBAccess.RunSQLReturnStringIsNull(sql, "");
+				if (DataType.IsNullOrEmpty(mypk) == false)
+				{
+					row.setValue("WriteStamp", DBAccess.GetBigTextFromDB(trackTable, "MyPK", mypk, "FrmDB"));
+				}
+				else
+				{
+					row.setValue("WriteStamp", "");
+				}
+				row.setValue("WritImg", "");
+			}
+			if (wcDesc.getSigantureEnabel() == 0 || wcDesc.getSigantureEnabel() == 1)
+			{
+				row.setValue("WritImg", "");
+				row.setValue("WriteStamp", "");
+			}
+			dtt.Rows.add(row);
+			dtt.TableName="MyTrack";
+			ds.Tables.add(dtt);
+		}
+
+		String str = bp.tools.Json.ToJson(ds);
+		return str;
+	}
 	/** 
 	 获取审核组件中刚上传的附件列表信息
-	 
 	 @return 
 	*/
 	public final String WorkCheck_GetNewUploadedAths() throws Exception {
@@ -3289,7 +3723,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		athDt.Columns.Add("FileName", String.class);
 		athDt.Columns.Add("FileExts", String.class);
 		athDt.Columns.Add("CanDelete", String.class);
-
+		athDt.Columns.Add("Rec", String.class);
 		FrmAttachmentDBs athDBs = new FrmAttachmentDBs();
 		QueryObject obj_Ath = new QueryObject(athDBs);
 		obj_Ath.AddWhere(FrmAttachmentDBAttr.FK_FrmAttachment, "ND" + this.getNodeID() + "_FrmWorkCheck");
@@ -3314,7 +3748,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			row.setValue("FileName", athDB.getFileName());
 			row.setValue("FileExts", athDB.getFileExts());
 			row.setValue("CanDelete", Objects.equals(athDB.getRec(), WebUser.getNo()) ? 1 : 0);
-
+			row.setValue("Rec", athDB.getRec());
 			athDt.Rows.add(row);
 		}
 
@@ -4069,7 +4503,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			case Oracle:
 			case KingBaseR3:
 			case KingBaseR6:
-				sql = "SELECT MyPK FROM WF_WorkOpt WHERE NodeID=" + this.getNodeID() + " AND ToNodeID=" + this.getToNodeID() + " AND EmpNo='" + WebUser.getNo() + "' AND WorkID!=" + this.getWorkID() + " ORDER BY StartRDT DESC   ROWNUM = 1";
+				sql = "SELECT MyPK FROM WF_WorkOpt WHERE NodeID=" + this.getNodeID() + " AND ToNodeID=" + this.getToNodeID() + " AND EmpNo='" + WebUser.getNo() + "' AND WorkID!=" + this.getWorkID() + " AND  ROWNUM = 1 ORDER BY StartRDT DESC";
 				break;
 			default:
 				throw new RuntimeException("err@没有判断的数据库类型");
@@ -4125,6 +4559,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		en.setMyPK(this.getMyPK());
 
 		//流程信息.
+		en.SetValByKey(WorkOptAttr.StartRDT, gwf.getRDT());
 		en.SetValByKey(WorkOptAttr.SendRDT, gwf.getSendDT());
 		en.SetValByKey(WorkOptAttr.SendSDT, gwf.getSDTOfNode());
 		en.SetValByKey(WorkOptAttr.SenderName, gwf.getSender());
@@ -4515,8 +4950,9 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		andsql += " OR ActionType=" + ActionType.HuiQian.getValue();
 		andsql += " OR ActionType=" + ActionType.ForwardFL.getValue();
 		andsql += " OR ActionType=" + ActionType.FlowOver.getValue();
+		andsql += " OR ActionType=" + ActionType.Skip.getValue();
 
-		String sql = "SELECT RDT,NDFrom, NDFromT,EmpFrom,EmpFromT  FROM ND" + Integer.parseInt(this.getFlowNo()) + "Track WHERE WorkID=" + this.getWorkID() + " AND(" + andsql + ") Order By RDT DESC";
+		String sql = "SELECT RDT,NDFrom, NDFromT,EmpFrom,EmpFromT,ActionTypeText  FROM ND" + Integer.parseInt(this.getFlowNo()) + "Track WHERE WorkID=" + this.getWorkID() + " AND(" + andsql + ") Order By RDT DESC";
 		DataTable dt = DBAccess.RunSQLReturnTable(sql);
 
 		if (SystemConfig.getAppCenterDBFieldCaseModel() != FieldCaseModel.None)
@@ -4526,6 +4962,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			dt.Columns.get(2).ColumnName = "NDFromT";
 			dt.Columns.get(3).ColumnName = "EmpFrom";
 			dt.Columns.get(4).ColumnName = "EmpFromT";
+			dt.Columns.get(5).ColumnName = "ActionTypeText";
 		}
 
 
@@ -4607,7 +5044,11 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 @return 
 	*/
 	public final String DoReturnWork() throws Exception {
-		String[] vals = this.GetRequestVal("ReturnToNode").split("[@]", -1);
+		String returnToNode = this.GetRequestVal("ReturnToNode");
+		String[] vals = returnToNode.split("=>");
+		if(vals.length < 2)
+			vals = this.GetRequestVal("ReturnToNode").split("[@]", -1);
+
 		int toNodeID = Integer.parseInt(vals[0]);
 
 		String toEmp = vals[1];
@@ -5846,7 +6287,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			///#region 执行发送.
 		//组合要发送到的人员编号：把部门人员，三者相加进来.
 		String emps = workOpt.getSendEmps();
-		emps += bp.port.Glo.GenerEmpNosByDeptNos(workOpt.getSendDepts());
+		emps += ","+bp.port.Glo.GenerEmpNosByDeptNos(workOpt.getSendDepts());
 		emps += bp.port.Glo.GenerEmpNosByStationNos(workOpt.getSendStas());
 		if (DataType.IsNullOrEmpty(emps) == true)
 		{
@@ -5869,15 +6310,15 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 
 			///#region 执行抄送.
-		//组合要发送到的人员编号：把部门人员，三者相加进来.
+		/*//组合要发送到的人员编号：把部门人员，三者相加进来.
 		emps = workOpt.getCCEmps();
 		emps += bp.port.Glo.GenerEmpNosByDeptNos(workOpt.getCCDepts());
 		emps += bp.port.Glo.GenerEmpNosByStationNos(workOpt.getCCStations());
 		String ccMsg = Dev2Interface.Node_CCToEmps(workOpt.getNodeID(), workOpt.getWorkID(), emps, "来自" + WebUser.getName() + "的抄送", workOpt.getCCNote());
-
+		*/
 			///#endregion 执行抄送.
 
-		return sendStr + ccMsg;
+		return sendStr;
 	}
 
 

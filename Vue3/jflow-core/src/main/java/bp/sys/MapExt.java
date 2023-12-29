@@ -4,6 +4,8 @@ import bp.da.*;
 import bp.web.*;
 import bp.en.*; import bp.en.Map;
 import bp.difference.*;
+import net.sf.json.JSONObject;
+
 import java.util.*;
 
 /** 
@@ -321,7 +323,8 @@ public class MapExt extends EntityMyPK
 	 Doc
 	*/
 	public final String getDoc()  {
-		String str = this.GetValStrByKey("Doc").replace("~", "'");
+		String str = this.GetValStrByKey("Doc");
+		str = str.replace("~~", "\"");
 		str = str.replace("~", "'");
 		return str;
 	}
@@ -411,8 +414,9 @@ public class MapExt extends EntityMyPK
 		return sql;
 	}
 	public final String getTag()  {
-		String s = this.GetValStrByKey("Tag").replace("~", "'");
-
+		String s = this.GetValStrByKey("Tag1");
+		s = s.replace("~~", "\"");
+		s = s.replace("~", "'");
 		s = s.replace("\\\\", "/");
 		s = s.replace("\\\\", "/");
 
@@ -424,25 +428,45 @@ public class MapExt extends EntityMyPK
 		this.SetValByKey("Tag", value);
 	}
 	public final String getTag1()  {
-		return this.GetValStrByKey("Tag1").replace("~", "'");
+		String str = this.GetValStrByKey("Tag1");
+		str = str.replace("~~", "\"");
+		str = str.replace("~", "'");
+		str = str.replace("‘", "'");
+		str = str.replace("’", "'");
+		return str;
 	}
 	public final void setTag1(String value){
 		this.SetValByKey("Tag1", value);
 	}
 	public final String getTag2()  {
-		return this.GetValStrByKey("Tag2").replace("~", "'");
+		String str = this.GetValStrByKey("Tag2");
+		str = str.replace("~~", "\"");
+		str = str.replace("~", "'");
+		str = str.replace("‘", "'");
+		str = str.replace("’", "'");
+		return str;
 	}
 	public final void setTag2(String value){
 		this.SetValByKey("Tag2", value);
 	}
 	public final String getTag3()  {
-		return this.GetValStrByKey("Tag3").replace("~", "'");
+		String str = this.GetValStrByKey("Tag3");
+		str = str.replace("~~", "\"");
+		str = str.replace("~", "'");
+		str = str.replace("‘", "'");
+		str = str.replace("’", "'");
+		return str;
 	}
 	public final void setTag3(String value){
 		this.SetValByKey("Tag3", value);
 	}
 	public final String getTag4()  {
-		return this.GetValStrByKey("Tag4").replace("~", "'");
+		String str = this.GetValStrByKey("Tag4");
+		str = str.replace("~~", "\"");
+		str = str.replace("~", "'");
+		str = str.replace("‘", "'");
+		str = str.replace("’", "'");
+		return str;
 	}
 	public final void setTag4(String value){
 		this.SetValByKey("Tag4", value);
@@ -498,7 +522,7 @@ public class MapExt extends EntityMyPK
 		map.AddTBString(MapExtAttr.ExtModel, null, "类型1", true, false, 0, 30, 20);
 		map.AddTBString(MapExtAttr.ExtType, null, "类型2", true, false, 0, 30, 20);
 
-		//@hongyan. 修改类型.
+		//修改类型.
 		// map.AddTBInt(MapExtAttr.DoWay, 0, "执行方式", true, false);
 		map.AddTBString(MapExtAttr.DoWay, null, "执行方式", true, false, 0, 50, 20);
 
@@ -777,6 +801,8 @@ public class MapExt extends EntityMyPK
 	public final String GetFullData(String paras, String oid) throws Exception {
 		String tag5 = this.GetValStringByKey(MapExtAttr.Tag5);
 		String tag6 = this.GetValStringByKey(MapExtAttr.Tag6);
+		if (DataType.IsNullOrEmpty(tag6))
+			tag6 = this.getDoc();
 		if (tag5.equals("SFTable"))
 		{
 			SFSearch sfs = new SFSearch(tag6);
@@ -784,19 +810,7 @@ public class MapExt extends EntityMyPK
 		}
 		if (tag5.equals("Self"))
 		{
-			GEEntity en = null;
-			if (DataType.IsNullOrEmpty(oid) == false && oid.contains("_") == false)
-			{
-				if (oid.equals("0"))
-				{
-					en = new GEEntity(this.getFrmID());
-				}
-				else
-				{
-					en = new GEEntity(this.getFrmID(), Long.parseLong(oid));
-				}
-			}
-			String sql = DealExp(tag6, paras, en);
+			String sql = DealExp(tag6, paras, null);
 			SFDBSrc src = new SFDBSrc(this.getDBSrcNo());
 			DataTable dt = src.RunSQLReturnTable(sql);
 			return bp.tools.Json.ToJson(dt);
@@ -817,19 +831,7 @@ public class MapExt extends EntityMyPK
 		}
 		if (this.getDoWay().equals("Self"))
 		{
-			GEEntity en = null;
-			if (DataType.IsNullOrEmpty(oid) == false && oid.contains("_") == false)
-			{
-				if (oid.equals("0"))
-				{
-					en = new GEEntity(this.getFrmID());
-				}
-				else
-				{
-					en = new GEEntity(this.getFrmID(), Long.parseLong(oid));
-				}
-			}
-			String sql = DealExp(this.getDoc(), paras, en);
+			String sql = DealExp(this.getDoc(), paras, null);
 			SFDBSrc src = new SFDBSrc(this.getDBSrcNo());
 			dt = src.RunSQLReturnTable(sql);
 		}
@@ -910,6 +912,14 @@ public class MapExt extends EntityMyPK
 		//如果是SQL字典.
 		if (sql.toLowerCase().contains("SELECT") == false)
 		{
+			if (this.getDoWay().equals("Self"))
+			{
+				sql = DealExp(sql, paras, null);
+				SFDBSrc dbSrc = new SFDBSrc(this.getDBSrcNo());
+				return bp.tools.Json.ToJson(dbSrc.RunSQLReturnTable(sql));
+
+			}
+
 			SFTable dict = new SFTable();
 			dict.setNo(sql);
 			if (dict.RetrieveFromDBSources() == 1)
@@ -920,17 +930,23 @@ public class MapExt extends EntityMyPK
 
 		//填充下拉框
 		GEEntity en = null;
-		if (DataType.IsNullOrEmpty(oid) == false && oid.contains("_") == false && type.contains("Dtl") == false)
-		{
-			if (oid.equals("0"))
+		try{
+			if (DataType.IsNullOrEmpty(oid) == false && oid.contains("_") == false && type.contains("Dtl") == false)
 			{
-				en = new GEEntity(this.getFrmID());
-			}
-			else
-			{
-				en = new GEEntity(this.getFrmID(), Long.parseLong(oid));
+				if (oid.equals("0"))
+				{
+					en = new GEEntity(this.getFrmID());
+				}
+				else
+				{
+					en = new GEEntity(this.getFrmID(), Long.parseLong(oid));
+				}
 			}
 		}
+		catch (Exception ex){
+
+		}
+
 		if (Objects.equals(this.getExtType(), MapExtXmlList.FullData) && field.equals("Tag") == true)
 		{
 			String[] strs = sql.split("[$]", -1);
@@ -1077,7 +1093,7 @@ public class MapExt extends EntityMyPK
 		}
 
 		GEEntity en = null;
-		if (DataType.IsNullOrEmpty(oid) == false)
+		if (DataType.IsNullOrEmpty(oid) == false && DataType.IsNumStr(oid))
 		{
 			en = new GEEntity(this.getFrmID(), Long.parseLong(oid));
 		}
@@ -1101,8 +1117,246 @@ public class MapExt extends EntityMyPK
 		return bp.tools.Json.ToJson(dt);
 	}
 
+	/// <summary>
+	/// 表格查询
+	/// </summary>
+	/// <param name="paras">查询参数</param>
+	/// <param name="params">替换的参数</param>
+	/// <returns></returns>
+	public String GetDataTableByTableSearch(String paras,String params) throws Exception {
+		String sql = this.getTag2(); //查询的条件
+		boolean isPagination = sql.contains("PageSize") && sql.contains("PageIdx") ? true : false;
+		if (sql.toLowerCase().indexOf("where") == -1)
+			sql += " WHERE 1=1";
+		if (DataType.IsNullOrEmpty(paras) == false)
+		{
+			JSONObject json = JSONObject.fromObject(paras);
+			for (Object item : json.keySet())
+			{
+				if(item == null)
+					continue;
+				String key = item.toString();
+				String val = json.getString(key);
+				if(DataType.IsNullOrEmpty(val))
+					val="";
+				if(key.equals("PageSize") || key.equals("PageIdx"))
+				{
+					sql = sql.replace("@"+key, val);
+					continue;
+				}
+				if (key.equals("Key"))
+				{
+					sql = sql.replace("@Key", val);
+					continue;
+				}
+				if (key.startsWith("DTFrom_"))
+				{
+					String myKey = key.replace("DTFrom_", "");
+					if(DataType.IsNullOrEmpty(val) == true)
+					{
+						if(sql.contains("@"+ key) == true)
+						{
+							sql = sql.replace(myKey+">='@" + key + "'", "1=1");
+							sql = sql.replace(myKey + ">'@" + key + "'", "1=1");
+						}
+					}
+					else
+					{
+						if (sql.contains("@" +myKey) == false && isPagination == false)
+							sql += " AND " + myKey + " >='" + val + "'";
+						else
+							sql = sql.replace("@"+ key, val);
+					}
+					continue;
+				}
+				if (key.startsWith("DTTo_"))
+				{
+					String myKey =key.replace("DTTo_", "");
+					if (DataType.IsNullOrEmpty(val) == true)
+					{
+						if (sql.contains("@" + key) == true)
+						{
+							sql = sql.replace(myKey + "<='@" + key + "'", "1=1");
+							sql = sql.replace(myKey + "<'@" + key + "'", "1=1");
+						}
+					}
+					else
+					{
+						if (sql.contains("@" + key) == false && isPagination == false)
+							sql += " AND " + myKey + " <='" + val + " 23:59'";
+						else
+							sql = sql.replace("@" + key, val);
+					}
+					continue;
+				}
+				//下拉框的解析
+				if(val.equals("") && isPagination == true)
+				{
+					sql = sql.replace(key + "=@" + key, "1=1");
+					sql = sql.replace(key + "='@" + key + "'", "1=1");
+				}
+				if (val.equals("")==false)
+				{
+					if (sql.contains("@" + key) == false && isPagination == false)
+						sql += " AND " + key + "='" + val + "'";
+					else
+						sql = sql.replace("@" + key, val);
+				}
+			}
+		}
+		if (DataType.IsNullOrEmpty(params) == false) {
+			JSONObject json = JSONObject.fromObject(params);
+			for (Object item : json.keySet()) {
+				if(sql.contains("@")==false)
+					break;
+				if (item == null)
+					continue;
+				String key = item.toString();
+				String val = json.getString(key);
+				if (DataType.IsNullOrEmpty(val))
+					val = "";
+				if (val.equals("") == false) {
+					sql = sql.replace("@" + key, val);
+				}
+			}
+		}
+		sql = DealExp(sql, "", null);
+
+		DataTable dt = null;
+		if (DataType.IsNullOrEmpty(this.getDBSrcNo()) == false && this.getDBSrcNo().equals("local") == false)
+		{
+			SFDBSrc sfdb = new SFDBSrc(this.getDBSrcNo());
+			dt = sfdb.RunSQLReturnTable(sql);
+		}
+		else
+			dt = DBAccess.RunSQLReturnTable(sql);
+
+		if (bp.difference.SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase)
+		{
+			dt.Columns.get("NO").ColumnName = "No";
+			dt.Columns.get("NAME").ColumnName = "Name";
+
+			//判断是否存在PARENTNO列，避免转换失败
+			if (dt.Columns.contains("PARENTNO") == true)
+				dt.Columns.get("PARENTNO").ColumnName = "ParentNo";
+		}
+
+		if (bp.difference.SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase)
+		{
+			dt.Columns.get("no").ColumnName = "No";
+			dt.Columns.get("name").ColumnName = "Name";
+
+			//判断是否存在PARENTNO列，避免转换失败
+			if (dt.Columns.contains("parentno") == true)
+				dt.Columns.get("parentno").ColumnName = "ParentNo";
+		}
+		dt.TableName = "SearchData";
+		DataSet ds = new DataSet();
+		ds.Tables.add(dt);
+
+		sql = this.getTag3(); //查询的条件
+		if(DataType.IsNullOrEmpty(sql)== true)
+			return bp.tools.Json.ToJson(ds);
+		if (sql.toLowerCase().indexOf("where") == -1)
+			sql += " WHERE 1=1";
+		if (DataType.IsNullOrEmpty(paras) == false)
+		{
+			JSONObject json = JSONObject.fromObject(paras);
+			for (Object item : json.keySet())
+			{
+				if(item == null)
+					continue;
+				String key = item.toString();
+				String val = json.getString(key);
+				if(DataType.IsNullOrEmpty(val))
+					val="";
+				if (key.equals("PageSize") || key.equals("PageIdx"))
+				{
+					sql = sql.replace("@" + key, val);
+					continue;
+				}
+				if (key.equals("Key"))
+				{
+					sql = sql.replace("@Key", val);
+					continue;
+				}
+				if (key.startsWith("DTFrom_"))
+				{
+					String myKey = key.replace("DTFrom_", "");
+					if (DataType.IsNullOrEmpty(val) == true)
+					{
+						if (sql.contains("@" + key) == true)
+						{
+							sql = sql.replace(myKey + ">='@" + key + "'", "1=1");
+							sql = sql.replace(myKey + ">'@" + key + "'", "1=1");
+						}
+					}
+					else
+					{
+						if (sql.contains("@" + key) == false && isPagination == false)
+							sql += " AND " + myKey + " >='" + val + "'";
+						else
+							sql = sql.replace("@" + key, val);
+					}
+					continue;
+				}
+				if (key.startsWith("DTTo_"))
+				{
+					String myKey = key.replace("DTTo_", "");
+					if (DataType.IsNullOrEmpty(val) == true)
+					{
+						if (sql.contains("@" + key) == true)
+						{
+							sql = sql.replace(myKey + "<='@" + key + "'", "1=1");
+							sql = sql.replace(myKey + "<'@" + key + "'", "1=1");
+						}
+					}
+					else
+					{
+						if (sql.contains("@" + key) == false && isPagination == false)
+							sql += " AND " + myKey + " <='" + val + " 23:59'";
+						else
+							sql = sql.replace("@" + key, val);
+					}
+					continue;
+				}
+				//下拉框的解析
+				if (val.equals("") && isPagination == true)
+				{
+					sql = sql.replace(key + "=@" + key, "1=1");
+					sql = sql.replace(key + "='@" + key + "'", "1=1");
+				}
+				if (val.equals("") == false)
+				{
+					if (sql.contains("@" + key) == false && isPagination == false)
+						sql += " AND " + key + "='" + val + "'";
+					else
+						sql = sql.replace("@" + key, val);
+				}
+			}
+		}
+
+		sql = DealExp(sql, "", null);
+		int count = 0;
+		if (DataType.IsNullOrEmpty(this.getDBSrcNo()) == false && this.getDBSrcNo().equals("local") == false)
+		{
+			SFDBSrc sfdb = new SFDBSrc(this.getDBSrcNo());
+			count = sfdb.RunSQLReturnInt(sql,0);
+		}
+		else
+			count = DBAccess.RunSQLReturnValInt(sql);
+		DataTable dtCount = new DataTable("DTCout");
+		dtCount.TableName = "DTCout";
+		dtCount.Columns.Add("Count", Integer.class);
+		DataRow dr = dtCount.NewRow();
+		dr.setValue(0,count);
+		dtCount.Rows.add(dr);
+		ds.Tables.add(dtCount);
+		return bp.tools.Json.ToJson(ds);
+	}
 	private String DealExp(String exp, String paras, Entity en) throws Exception {
 		//替换字符
+		exp = exp.replace("~~", "\"");
 		exp = exp.replace("~", "'");
 
 		if (exp.contains("@") == false)
@@ -1147,6 +1401,8 @@ public class MapExt extends EntityMyPK
 					}
 					String attrKeyOfEn = key.split("[=]", -1)[0];
 					String val = key.split("[=]", -1).length == 1 ? "" : key.split("[=]", -1)[1];
+					if(DataType.IsNullOrEmpty(val)==false)
+						val = val.replace("~", "@");
 					exp = exp.replace("@" + attrKeyOfEn, val);
 					if (exp.contains("@") == false)
 					{

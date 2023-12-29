@@ -404,7 +404,7 @@ public class Org extends EntityNoName
 		map.AddTBString(OrgAttr.Location, null, "企业所在地信息, 为空时表示未知", true, false, 0, 4000, 36);
 		// map.AddTBString(OrgAttr.SquareLogoUrl, null, "授权方应用方形头像", true, false, 0, 4000, 36);
 		//map.AddTBString(OrgAttr.RoundLogoUl, null, "授权方应用圆形头像", true, false, 0, 4000, 36);
-
+		map.AddTBInt(OrgAttr.OrgSta, 1, "组织状态", true, false);
 			///#endregion 微信信息
 
 		RefMethod rm = new RefMethod();

@@ -39,6 +39,9 @@ public class Node extends Entity
 	public final String ARStaModelStasSQL(long workID) throws Exception {
 		String sql = "";
 		String ARStaPara = this.getARStaPara(); //参数.
+		String ARStaModel = this.GetParaString("ARStaModel");
+		if(DataType.IsNullOrEmpty(ARStaModel)==true || DataType.IsNumStr(ARStaModel) == false)
+			throw new RuntimeException("err@节点["+this.getName()+"]请检查接受人规则中岗位集合范围配置是否正确");
 		switch (this.getARStaModel())
 		{
 			case 0: //提交人所有的角色.
@@ -101,6 +104,9 @@ public class Node extends Entity
 	public final String ARDeptModelDeptsSQL(long workID) throws Exception {
 		String sql = "";
 		String ARDeptPara = this.getARDeptPara(); //参数.
+		String ARDeptModel = this.GetParaString("ARDeptModel");
+		if(DataType.IsNullOrEmpty(ARDeptModel)==true || DataType.IsNumStr(ARDeptModel) == false)
+			throw new RuntimeException("err@节点["+this.getName()+"]请检查接受人规则中部门集合范围配置是否正确");
 		switch (this.getARDeptModel())
 		{
 			case 0: //提交人所有的部门.
@@ -111,6 +117,9 @@ public class Node extends Entity
 				break;
 			case 2: //提交人使用部门.
 				sql = "SELECT FK_Dept FROM WF_GenerWorkerList WHERE FK_Emp='" + WebUser.getNo() + "' AND WorkID=" + workID;
+				break;
+			case 3:// 发起人使用的部门
+				sql = "SELECT FK_Dept FROM WF_GenerWorkerList WHERE  FK_Node=" + Integer.parseInt(this.getFlowNo())+"01 AND WorkID=" + workID;
 				break;
 			case 10: //指定节点提交人的使用部门.
 				sql = "SELECT FK_Dept FROM WF_GenerWorkerList WHERE  FK_Node=" + ARDeptPara + " AND WorkID=" + workID;
@@ -140,6 +149,21 @@ public class Node extends Entity
 				if (this.getARDeptModel() == 22)
 				{
 					sql = "SELECT No FROM Port_Dept WHERE No='" + val + "'";
+				}
+				break;
+			case 23: //系统参数值是部门编号
+				GenerWorkFlow gwf = new GenerWorkFlow(workID);
+				AtPara atPara = gwf.getatPara();
+				for(String key : atPara.getHisHT().keySet()){
+					if (key.equals(ARDeptPara))
+					{
+						String value = atPara.GetValStrByKey(key);
+						if(DataType.IsNullOrEmpty(value))
+							throw new RuntimeException("err@部门范围选择系统参数值是部门编号["+key+"]获取值为空");
+						value = value.trim();
+						sql = "SELECT No FROM Port_Dept WHERE No='" + value + "'";
+						return sql;
+					}
 				}
 				break;
 			default:
@@ -250,6 +274,27 @@ public class Node extends Entity
 	public static void ClearNodeAutoNum(int nodeID) throws Exception {
 		Node nd = new Node(nodeID);
 		nd.ClearAutoNumCache(true);
+	}
+
+	public void CleanObject() throws Exception {
+		this.getRow().SetValByKey("FrmNodes", null);
+		this.getRow().SetValByKey("HisToNodesSipm", null);
+		this.getRow().SetValByKey("Flow", null);
+		this.getRow().SetValByKey("PushMsg", null);
+		this.getRow().SetValByKey("HisFromNodes", null);
+		this.getRow().SetValByKey("NodeStations", null);
+		this.getRow().SetValByKey("NodeDepts", null);
+		this.getRow().SetValByKey("NodeEmps", null);
+		this.getRow().SetValByKey("MapData", null);
+		Directions mydirs = new Directions(this.getNodeID());
+		String strs = "";
+		for(Direction dir : mydirs.ToJavaList())
+		{
+			strs += "@" + dir.getToNode();
+		}
+		this.setHisToNDs(strs);
+		this.Update();
+		return;
 	}
 
 
@@ -467,7 +512,7 @@ public class Node extends Entity
 		PushMsgs obj = tempVar instanceof PushMsgs ? (PushMsgs)tempVar : null;
 		if (obj == null)
 		{
-			Object ens = this.GetEntitiesAttrFromAutoNumCache(new PushMsgs(), PushMsgAttr.FK_Node, this.getNodeID(), null, null, null);
+			Object ens = this.GetEntitiesAttrFromAutoNumCache(new PushMsgs(), PushMsgAttr.NodeID, this.getNodeID(), null, null, null);
 
 			obj = ens instanceof PushMsgs ? (PushMsgs)ens : null;
 
@@ -479,12 +524,12 @@ public class Node extends Entity
 				boolean isHaveReturn = false;
 				for (PushMsg item : obj.ToJavaList())
 				{
-					if (Objects.equals(item.getFK_Event(), EventListNode.SendSuccess))
+					if (Objects.equals(item.getEventNo(), EventListNode.SendSuccess))
 					{
 						isHaveSend = true;
 					}
 
-					if (Objects.equals(item.getFK_Event(), EventListNode.ReturnAfter))
+					if (Objects.equals(item.getEventNo(), EventListNode.ReturnAfter))
 					{
 						isHaveReturn = true;
 					}
@@ -493,7 +538,7 @@ public class Node extends Entity
 				if (isHaveSend == false)
 				{
 					PushMsg pm = new PushMsg();
-					pm.setFKEvent(EventListNode.SendSuccess);
+					pm.setEventNo(EventListNode.SendSuccess);
 					pm.setSMSPushWay(1); //*默认:让其使用短消息提醒.
 					pm.setSMSPushModel("Email");
 					obj.AddEntity(pm);
@@ -502,7 +547,7 @@ public class Node extends Entity
 				if (isHaveReturn == false)
 				{
 					PushMsg pm = new PushMsg();
-					pm.setFKEvent(EventListNode.ReturnAfter);
+					pm.setEventNo(EventListNode.ReturnAfter);
 					pm.setSMSPushWay(1); //*默认:让其使用短消息提醒.
 					pm.setSMSPushModel("Email");
 					obj.AddEntity(pm);
@@ -652,7 +697,7 @@ public class Node extends Entity
 		{
 			for (Node toNode : this.getHisToNodes().ToJavaList())
 			{
-				if (toNode.getHisNodeType() == NodeType.UserNode)
+				if (toNode.getHisNodeType() == NodeType.UserNode || toNode.getHisNodeType() == NodeType.RouteNode)
 				{
 					return NodePosType.Mid;
 				}
@@ -1535,7 +1580,7 @@ public class Node extends Entity
 
 		if (this.getHisFlow().getFlowDevModel() != FlowDevModel.JiJian && this.getHisFormType() == NodeFormType.FoolForm || this.getHisFormType() == NodeFormType.ChapterFrm || this.getHisFormType() == NodeFormType.FoolTruck || this.getHisFormType() == NodeFormType.Develop)
 		{
-			return "ND" + this.getNodeID(); //@hongyan.
+			return "ND" + this.getNodeID();
 		}
 
 
@@ -2519,6 +2564,7 @@ public class Node extends Entity
 		map.AddTBInt(NodeAttr.ThreadKillRole, 0, "子线程删除方式", true, true);
 
 		map.AddTBInt(NodeAttr.TodolistModel, 0, "多人处理规则", true, true);
+		map.AddTBInt("SubmitSFEnable", 0, "是否启用提交身份?", true, true);
 
 		//add.
 		map.AddTBInt(BtnAttr.HuiQianRole, 0, "会签模式", true, true);

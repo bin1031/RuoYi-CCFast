@@ -4,6 +4,7 @@ import bp.da.*;
 import bp.sys.*;
 import bp.port.*;
 import bp.en.*; import bp.en.Map;
+import bp.tools.BaseFileUtils;
 import bp.wf.template.*;
 import bp.difference.*;
 import bp.web.*;
@@ -128,7 +129,7 @@ public class Flow extends bp.en.EntityNoName
 	 消息推送.
 	*/
 	public final PushMsgs getPushMsgs() throws Exception {
-		PushMsgs ens = (PushMsgs) this.GetEntitiesAttrFromAutoNumCache(new PushMsgs(), PushMsgAttr.FK_Flow, this.getNo(), null, null, null);
+		PushMsgs ens = (PushMsgs) this.GetEntitiesAttrFromAutoNumCache(new PushMsgs(), PushMsgAttr.FlowNo, this.getNo(), null, null, null);
 		return ens instanceof PushMsgs ? (PushMsgs)ens : null;
 	}
 	/** 
@@ -432,30 +433,21 @@ public class Flow extends bp.en.EntityNoName
 
 		GenerWorkFlow gwf = new GenerWorkFlow();
 
-
-			///#region 组织参数.
+		///#region 组织参数.
 		//如果是bs系统.
 		if (paras == null)
-		{
 			paras = new Hashtable();
-		}
+
 		if (SystemConfig.isBSsystem() == true)
 		{
 			for (String k : ContextHolderUtils.getRequest().getParameterMap().keySet())
 			{
 				if (k == null || k.equals("OID") || k.equals("WorkID") || paras.containsKey("PWorkID") == true)
-				{
 					continue;
-				}
-
 				if (paras.containsKey(k))
-				{
 					paras.put(k, ContextHolderUtils.getRequest().getParameter(k));
-				}
 				else
-				{
 					paras.put(k, ContextHolderUtils.getRequest().getParameter(k));
-				}
 			}
 		}
 
@@ -463,9 +455,7 @@ public class Flow extends bp.en.EntityNoName
 
 		boolean isDelDraft = false;
 		if (paras.containsKey(StartFlowParaNameList.IsDeleteDraft) && paras.get(StartFlowParaNameList.IsDeleteDraft).toString().equals("1"))
-		{
 			isDelDraft = true;
-		}
 
 		//开始节点.
 		bp.wf.Node nd = new bp.wf.Node(this.getStartNodeID());
@@ -544,7 +534,13 @@ public class Flow extends bp.en.EntityNoName
 			if (wk.getOID() == 0)
 			{
 				/* 说明没有空白,就创建一个空白..*/
-				wk.ResetDefaultVal(null, null, 0);
+				if (nd.getHisFormType() == NodeFormType.FoolForm || nd.getHisFormType() == NodeFormType.Develop|| nd.getHisFormType() == NodeFormType.FoolTruck)
+				{
+					wk.ResetDefaultVal(null, null, 0);
+				}
+				else {
+					wk.ResetDefaultVal(wk.NodeFrmID, this.getNo(), wk.getNodeID());
+				}
 				wk.setRec(WebUser.getNo());
 
 				wk.SetValByKey(GERptAttr.WFState, WFState.Blank.getValue());
@@ -849,7 +845,7 @@ public class Flow extends bp.en.EntityNoName
 		if (this.getItIsLoadPriData() == true && this.getStartGuideWay() == StartGuideWay.None)
 		{
 			/* 如果需要从上一个流程实例上copy数据. */
-			String sql = "SELECT OID FROM " + this.getPTable() + " WHERE FlowStarter='" + WebUser.getNo() + "' AND OID!=" + wk.getOID() + " ORDER BY OID DESC";
+			String sql = "SELECT OID FROM " + this.getPTable() + " WHERE FlowStarter='" + WebUser.getNo() + "' AND OID!=" + wk.getOID() + " ORDER BY RDT DESC";
 			String workidPri = DBAccess.RunSQLReturnStringIsNull(sql, "0");
 			if (Objects.equals(workidPri, "0"))
 			{
@@ -1066,6 +1062,8 @@ public class Flow extends bp.en.EntityNoName
 
 						MapDtl dtlFrom = dtlsFrom.get(idx) instanceof MapDtl ? (MapDtl)dtlsFrom.get(idx) : null;
 
+						MapExts dtlMapExts = new MapExts(dtlFrom.getNo());
+
 						GEDtls dtlsFromData = new GEDtls(dtlFrom.getNo());
 						dtlsFromData.Retrieve(GEDtlAttr.RefPK, PWorkID, null);
 						for (GEDtl geDtlFromData : dtlsFromData.ToJavaList())
@@ -1103,6 +1101,46 @@ public class Flow extends bp.en.EntityNoName
 									}
 								}
 							}
+							///#region 处理从表中的搜索多选
+							for (MapExt en : dtlMapExts.ToJavaList())
+							{
+								//搜索多选
+								if (en.getExtType().equals("MultipleChoiceSearch"))
+								{
+									try
+									{
+										//上一笔数据
+										String refPK = String.valueOf(geDtlFromData.getOID());
+										// 新生成的数据
+										String newRefPK = String.valueOf(dtlData.getOID());
+										//查出上一笔多选的数据
+										sql = "SELECT * FROM Sys_FrmEleDB WHERE FK_MapData='" + dtlFrom.getNo() + "' AND RefPKVal = " + refPK;
+										DataTable frmEleDBs = DBAccess.RunSQLReturnTable(sql);
+										//复制多选的数据
+										for (DataRow frmEn : frmEleDBs.Rows)
+										{
+											FrmEleDB frmEleDB = new FrmEleDB();
+											frmEleDB.Copy(frmEn);
+											frmEleDB.SetValByKey("RefPKVal", newRefPK);
+											//重写MyPK
+											frmEleDB.SetValByKey("MyPK", frmEleDB.getEleID() + "_" + frmEleDB.getFrmID() + "_" + frmEleDB.getRefPKVal() + "_" + frmEleDB.getTag1());
+											if (frmEleDB.RetrieveFromDBSources() == 0)
+											{
+												frmEleDB.Insert(); // 执行插入
+											}
+											else
+											{
+												frmEleDB.Update(); // 执行更新
+											}
+										}
+									}
+									catch (Exception ex)
+									{
+										dtlData.CheckPhysicsTable();
+									}
+								}
+							}
+							///#endregion 处理从表中的搜索多选
 						}
 						idx++;
 					}
@@ -1199,6 +1237,40 @@ public class Flow extends bp.en.EntityNoName
 
 				///#endregion 复制独立表单数据.
 
+
+            ///#region 处理图片附件
+			MapAttrs attrsRptDtl = new MapAttrs(wk.NodeFrmID);
+			for(MapAttr en : attrsRptDtl.ToJavaList())
+			{
+				if(en.getUIContralType() == UIContralType.FrmImgAth)
+				{
+					//把上一笔数据的图片附件复制一份
+					String imgSrc = ""; // 上一笔数据的附件路径
+					String newImgSrc = ""; // 当前数据的附件路径
+					if (wk.NodeFrmID.contains("ND"))
+					{
+						imgSrc = SystemConfig.getPathOfDataUser() + "/ImgAth/Data/" + en.getKeyOfEn() + "_" + CopyFormWorkID + ".png";
+						newImgSrc = SystemConfig.getPathOfDataUser() + "/ImgAth/Data/" + en.getKeyOfEn() + "_" + wk.getOID() + ".png";
+					}
+					else
+					{
+						imgSrc = SystemConfig.getPathOfDataUser() + "/ImgAth/Data/" + wk.NodeFrmID + "_" + en.getKeyOfEn() + "_" + CopyFormWorkID + ".png";
+						newImgSrc = SystemConfig.getPathOfDataUser() + "/ImgAth/Data/" + wk.NodeFrmID + "_" + en.getKeyOfEn() + "_" + wk.getOID() + ".png";
+					}
+					//判断是否上传了图片附件
+					File imgAth = new File(imgSrc);
+					if(imgAth.exists() == true)
+					{
+						//判断路径不为空
+						if (DataType.IsNullOrEmpty(imgSrc) == false && DataType.IsNullOrEmpty(newImgSrc) == false)
+						{
+							BaseFileUtils.copyFileCover(imgSrc, newImgSrc, true);
+						}
+					}
+
+				}
+			}
+            ///#endregion 处理图片附件
 		}
 
 			///#endregion 处理流程之间的数据传递1。
@@ -1654,498 +1726,518 @@ public class Flow extends bp.en.EntityNoName
 	 @return 
 	*/
 	public final String DoCheck() throws Exception {
-		DBAccess.RunSQL("DELETE FROM Sys_MapExt WHERE DoWay='0' or DoWay='None'");
-		Cache.ClearCache();
-
-		//删除缓存数据.
-		this.ClearAutoNumCache(true);
-
-		Nodes nds = new Nodes(this.getNo());
-
-
-			///#region 检查独立表单
-		FrmNodes fns = new FrmNodes();
-		fns.Retrieve(FrmNodeAttr.FK_Flow, this.getNo(), null);
-		String frms = "";
-		String err = "";
-		MapData md = new MapData();
-		for (FrmNode item : fns.ToJavaList())
-		{
-			if (frms.contains(item.getFKFrm() + ","))
-			{
-				continue;
-			}
-			frms += item.getFKFrm() + ",";
-			md.setNo(item.getFKFrm());
-			if (md.IsExits() == false)
-			{
-				err += "@节点" + item.getNodeID() + "绑定的表单:" + item.getFKFrm() + ",已经被删除了.";
-			}
-			md.ClearCache();
-		}
-
-			///#endregion
-
-		try
-		{
-
-				///#region 对流程的设置做必要的检查.
-			// 设置流程名称.
-			DBAccess.RunSQL("UPDATE WF_Node SET FlowName = (SELECT Name FROM WF_Flow WHERE NO=WF_Node.FK_Flow) WHERE FK_Flow='" + this.getNo() + "'");
-
-			//设置单据编号只读格式.
-			DBAccess.RunSQL("UPDATE Sys_MapAttr SET UIIsEnable=0 WHERE KeyOfEn='BillNo' AND UIIsEnable=1 ");
-
-			//开始节点不能有会签.
-			DBAccess.RunSQL("UPDATE WF_Node SET HuiQianRole=0 WHERE NodePosType=0 AND HuiQianRole !=0  AND FK_Flow='" + this.getNo() + "'");
-
-			//开始节点不能有退回.
-			// DBAccess.RunSQL("UPDATE WF_Node SET ReturnRole=0 WHERE NodePosType=0 AND ReturnRole !=0");
-
-				///#endregion 对流程的设置做必要的检查.
-
-			//删除垃圾,非法数据.
-			String sqls = "DELETE FROM Sys_FrmSln WHERE FK_MapData NOT IN (SELECT No from Sys_MapData)";
-			sqls = "";
-			sqls += "@ DELETE FROM WF_Direction WHERE Node=ToNode";
-			DBAccess.RunSQLs(sqls);
-
-			//更新计算数据.
-			//this.NumOfBill = DBAccess.RunSQLReturnValInt("SELECT count(*) FROM Sys_FrmPrintTemplate WHERE NodeID IN (SELECT NodeID FROM WF_Flow WHERE No='" + this.getNo() + "')");
-			//this.NumOfDtl = DBAccess.RunSQLReturnValInt("SELECT count(*) FROM Sys_MapDtl WHERE FK_MapData='ND" + int.Parse(this.getNo()) + "Rpt'");
-			//this.DirectUpdate();
-
-			String msg = "@  =======  关于《" + this.getName() + " 》流程检查报告  ============";
-			msg += "@信息输出分为三种: 信息  警告  错误. 如果遇到输出的错误，则必须要去修改或者设置.";
-			msg += "@流程检查目前还不能覆盖100%的错误,需要手工的运行一次才能确保流程设计的正确性.";
-
-
-				///#region 对节点进行检查
-			//节点表单字段数据类型检查--begin---------
-			msg += CheckFormFields(nds);
-			//表单字段数据类型检查-------End-----
-
-			//获得字段用于校验sql.
-			MapAttrs mattrs = new MapAttrs("ND" + Integer.parseInt(this.getNo()) + "Rpt");
-
-			//查询所有的条件.
-			Conds conds = new Conds();
-			conds.Retrieve(CondAttr.FK_Flow, this.getNo(), null);
-
-
-			//删除垃圾数据.
-			String sql = "DELETE FROM WF_Direction  WHERE Node NOT IN (SELECT NodeID FROM WF_Node WHERE FK_Flow='" + this.getNo() + "') AND FK_Flow='" + this.getNo() + "' ";
-			DBAccess.RunSQL(sql);
-			sql = "DELETE FROM WF_Direction  WHERE ToNode NOT IN (SELECT NodeID FROM WF_Node WHERE FK_Flow='" + this.getNo() + "') AND FK_Flow='" + this.getNo() + "' ";
-			DBAccess.RunSQL(sql);
-
-			for (Node nd : nds.ToJavaList())
-			{
-				//流程是极简模式，设置每一个节点的NodeFrmID为开始节点表单
-				if (this.getFlowDevModel() == FlowDevModel.JiJian)
-				{
-					nd.SetValByKey(NodeAttr.NodeFrmID, "ND" + Integer.parseInt(this.getNo()) + "01");
-				}
-
-
-					///#region 设置路由节点或者用户节点到路由节点的转向规则为连接线
-				//路由节点
-				if (nd.getHisNodeType() == NodeType.RouteNode)
-				{
-					nd.setCondModel(DirCondModel.ByLineCond);
-				}
-				//到达的节点
-				Nodes toNDs = nd.getHisToNodes();
-				for (Node toND : toNDs.ToJavaList())
-				{
-					if (toND.getHisNodeType() == NodeType.RouteNode)
-					{
-						nd.setCondModel(DirCondModel.ByLineCond);
-						break;
-					}
-				}
-
-					///#endregion 设置路由节点或者用户节点到路由节点的转向规则为连接线
-
-				//设置它的位置类型.
-				nd.SetValByKey(NodeAttr.NodePosType, nd.GetHisNodePosType().getValue());
-				msg += "@信息: -------- 开始检查节点ID:(" + nd.getNodeID() + ")名称:(" + nd.getName() + ")信息 -------------";
-
-
-					///#region 对节点的访问规则进行检查
-				msg += "@信息:开始对节点的访问规则进行检查.";
-				if (nd.getHisNodeType() == NodeType.UserNode)
-				{
-					switch (nd.getHisDeliveryWay())
-					{
-						case ByStation:
-						case FindSpecDeptEmpsInStationlist:
-							if (nd.getNodeStations().size()== 0)
-							{
-								msg += "@错误:您设置了该节点的访问规则是按角色，但是您没有为节点绑定角色。";
-							}
-							break;
-						case ByDept:
-							if (nd.getNodeDepts().size()== 0)
-							{
-								msg += "@错误:您设置了该节点的访问规则是按部门，但是您没有为节点绑定部门。";
-							}
-							break;
-						case ByBindEmp:
-							if (nd.getNodeEmps().size()== 0)
-							{
-								msg += "@错误:您设置了该节点的访问规则是按人员，但是您没有为节点绑定人员。";
-							}
-							break;
-						case BySpecNodeEmp: //按指定的角色计算.
-						case BySpecNodeEmpStation: //按指定的角色计算.
-							if (nd.getDeliveryParas().trim().length() == 0)
-							{
-								msg += "@错误:您设置了该节点的访问规则是按指定的角色计算，但是您没有设置节点编号.";
-							}
-							break;
-						case ByDeptAndStation: //按部门与角色的交集计算.
-							String mysql = "";
-							//added by liuxc,2015.6.30.
-
-							mysql = "SELECT pdes.EmpNo AS No" + " FROM   Port_DeptEmpStation pdes" + "        INNER JOIN WF_NodeDept wnd" + "             ON  wnd.setDeptNo(pdes.DeptNo" + "             AND wnd.getNodeID() = " + nd.getNodeID() + "        INNER JOIN WF_NodeStation wns" + "             ON  wns.FK_Station = pdes.StationNo" + "             AND wnd.getNodeID() =" + nd.getNodeID() + " ORDER BY" + "        pdes.EmpNo";
-
-
-							DataTable mydt = DBAccess.RunSQLReturnTable(mysql);
-							if (mydt.Rows.size() == 0)
-							{
-								msg += "@错误:按照角色与部门的交集计算错误，没有人员集合{" + mysql + "}";
-							}
-							break;
-						case BySQL:
-						case BySQLAsSubThreadEmpsAndData:
-							if (nd.getDeliveryParas().trim().length() == 0)
-							{
-								msg += "@错误:您设置了该节点的访问规则是按SQL查询，但是您没有在节点属性里设置查询sql，此sql的要求是查询必须包含No,Name两个列，sql表达式里支持@+字段变量，详细参考开发手册.";
-							}
-							else
-							{
-								try
-								{
-									sql = nd.getDeliveryParas();
-									sql = bp.wf.Glo.DealExp(sql, this.getHisGERpt(), null);
-
-									sql = sql.replace("''''", "''"); //出现双引号的问题.
-									if (sql.contains("@"))
-									{
-										throw new RuntimeException("您编写的sql变量填写不正确，实际执行中，没有被完全替换下来" + sql);
-									}
-
-									DataTable testDB = null;
-									try
-									{
-										testDB = DBAccess.RunSQLReturnTable(sql);
-									}
-									catch (RuntimeException ex)
-									{
-										msg += "@错误:您设置了该节点的访问规则是按SQL查询,执行此语句错误." + ex.getMessage();
-									}
-
-									if (testDB.Columns.contains("no") == false || testDB.Columns.contains("name") == false)
-									{
-										msg += "@错误:您设置了该节点的访问规则是按SQL查询，设置的sql不符合规则，此sql的要求是查询必须包含No,Name两个列，sql表达式里支持@+字段变量，详细参考开发手册.";
-									}
-								}
-								catch (RuntimeException ex)
-								{
-									msg += ex.getMessage();
-								}
-							}
-							break;
-						case ByPreviousNodeFormEmpsField:
-						case ByPreviousNodeFormStationsAI:
-						case ByPreviousNodeFormStationsOnly:
-						case ByPreviousNodeFormDepts:
-							//去rpt表中，查询是否有这个字段.
-							String str1 = String.valueOf(nd.getNodeID()).substring(0, String.valueOf(nd.getNodeID()).length() - 2);
-							MapAttrs rptAttrs = new MapAttrs();
-							rptAttrs.Retrieve(MapAttrAttr.FK_MapData, "ND" + str1 + "Rpt", MapAttrAttr.KeyOfEn);
-
-							if (rptAttrs.contains(MapAttrAttr.KeyOfEn, nd.getDeliveryParas()) == false)
-							{
-								/*检查节点字段是否有FK_Emp字段*/
-								msg += "@错误:您设置了该节点的访问规则是[06.按上一节点表单指定的字段值作为本步骤的接受人]，但是您没有在节点属性的[访问规则设置内容]里设置指定的表单字段，详细参考开发手册.";
-							}
-							//if (mattrs.contains(BP.Sys.MapAttrAttr.KeyOfEn, "FK_Emp") == false)
-							//{
-							//    /*检查节点字段是否有FK_Emp字段*/
-							//    msg += "@错误:您设置了该节点的访问规则是按指定节点表单人员，但是您没有在节点表单中增加FK_Emp字段，详细参考开发手册 .";
-							//}
-							break;
-						case BySelected: // 由上一步发送人员选择
-							if (nd.getItIsStartNode())
-							{
-								//msg += "@错误:开始节点不能设置指定的选择人员访问规则。";
-								break;
-							}
-							break;
-						case ByPreviousNodeEmp: // 由上一步发送人员选择
-							if (nd.getItIsStartNode())
-							{
-								msg += "@错误:节点访问规则设置错误:开始节点，不允许设置与上一节点的工作人员相同.";
-								break;
-							}
-							break;
-						default:
-							break;
-					}
-				}
-
-				msg += "@对节点的访问规则进行检查完成....";
-
-					///#endregion
-
-
-					///#region 检查节点完成条件，方向条件的定义.
-				if (conds.size() != 0)
-				{
-					msg += "@信息:开始检查(" + nd.getName() + ")方向条件:";
-					for (Cond cond : conds.ToJavaList())
-					{
-						msg += cond.getAttrKey() + cond.getAttrName() + cond.getOperatorValue() + "、";
-					}
-					msg += "@(" + nd.getName() + ")方向条件检查完成.....";
-				}
-
-					///#endregion 检查节点完成条件的定义.
-
-				/*#region 如果是引用的表单库的表单，就要检查该表单是否有FID字段，没有就自动增加.
-				MapAttr mattr = new MapAttr();
-				if (nd.getHisFormType() == NodeFormType.RefOneFrmTree)
-				{
-
-				    mattr.setMyPK(nd.NodeFrmID + "_FID");
-				    if (mattr.RetrieveFromDBSources() == 0)
-				    {
-				        mattr.setKeyOfEn("FID");
-				        mattr.setFrmID(nd.getNodeFrmID());
-				        mattr.setMyDataType(DataType.AppInt);
-				        mattr.setUIVisible(false);
-				        mattr.setName("FID(自动增加)");
-				        mattr.Insert();
-
-
-				    }
-				    GEEntity en = new GEEntity(nd.getNodeFrmID());
-				    en.CheckPhysicsTable();
-				}
-				mattr.setMyPK(nd.NodeFrmID + "_AtPara");
-				if (mattr.RetrieveFromDBSources() == 0)
-				{
-				    mattr.setFrmID(nd.getNodeFrmID());
-				    mattr.setHisEditType(EditType.UnDel;
-				    mattr.setKeyOfEn(GERptAttr.AtPara);
-				    mattr.setName("参数"); // 单据编号
-				    mattr.setMyDataType(DataType.AppString);
-				    mattr.setUIContralType(UIContralType.TB);
-				    mattr.setLGType(FieldTypeS.Normal);
-				    mattr.setUIVisible(false);
-				    mattr.setUIIsEnable(false);
-				    mattr.setUIIsLine (false);
-				    mattr.setMinLen(0);
-				    mattr.setMaxLen(4000);
-				    mattr.setIdx(-1);
-				    mattr.Insert();
-
-
-				}
-				#endregion 如果是引用的表单库的表单，就要检查该表单是否有FID字段，没有就自动增加.*/
-
-				//如果是子线城，子线程的表单必须是轨迹模式。
-				if (nd.getItIsSubThread() == true)
-				{
-					md = new MapData("ND" + nd.getNodeID());
-					if (!Objects.equals(md.getPTable(), "ND" + nd.getNodeID()))
-					{
-						md.setPTable("ND" + nd.getNodeID());
-						md.Update();
-						md.ClearCache();
-					}
-
-					//检查数据表.
-					GEEntity geEn = new GEEntity(md.getNo());
-					geEn.CheckPhysicsTable();
-				}
-
-			}
-
-				///#endregion
-
-			/**#region 检查延续流程,子流程发起。
-			SubFlowYanXus ygflows = new SubFlowYanXus();
-			ygflows.Retrieve(SubFlowYanXuAttr.SubFlowNo, this.No, SubFlowYanXuAttr.SubFlowType,
-			    (int)SubFlowType.YanXuFlow);
-			foreach (SubFlowYanXu flow in ygflows)
-			{
-			    Flow fl = new Flow(flow.SubFlowNo);
-
-			    
-			    if (fl.SubFlowOver == SubFlowOver.SendParentFlowToNextStep)
-			    {
-			        Node nd = new Node(flow.FK_Node);
-			        if (nd.getHisToNodes().size()> 1)
-			        {
-			            msg += "@当前节点[" + nd.getName() +"]的可以启动子流程或者延续流程.被启动的子流程设置了当子流程结束时让父流程自动运行到下一个节点，但是当前节点有分支，导致流程无法运行到下一个节点.";
-			        }
-
-			        if (nd.getHisToNodes().size()== 1)
-			        {
-			            Node toNode = nd.getHisToNodes()[0] as Node;
-			            if (nd.getHisDeliveryWay() == DeliveryWay.BySelected)
-			                msg += "@当前节点[" + nd.getName() +"]的可以启动子流程或者延续流程.被启动的子流程设置了当子流程结束时让父流程自动运行到下一个节点，但是当前节点有分支，导致流程无法运行到下一个节点.";
-			        }
-
-			    }
-			}
-			#endregion 检查越轨流程,子流程发起。**/
-
-			msg += "@流程的基础信息: ------ ";
-			msg += "@编号:  " + this.getNo() + " 名称:" + this.getName() + " , 存储表:" + this.getPTable();
-
-			msg += "@信息:开始检查节点流程报表.";
-			String str = this.DoCheck_CheckRpt(this.getHisNodes());
-			if (DataType.IsNullOrEmpty(str) == false)
-			{
-				msg += "@错误:表单枚举,外键字段UIBindKey信息丢失,请描述该字段的设计过程，反馈给开发人员,并删除错误字段重新在表单上创建。错误字段信息如下:";
-				msg += "@[" + str + "]";
-			}
-
-
-				///#region 检查焦点字段设置是否还有效
-			msg += "@信息:开始检查节点的焦点字段";
-
-			//获得gerpt字段.
-			GERpt rpt = this.getHisGERpt();
-			for (Attr attr : rpt.getEnMap().getAttrs())
-			{
-				rpt.SetValByKey(attr.getKey(), "0");
-			}
-
-			//处理焦点字段.
-			for (Node nd : nds.ToJavaList())
-			{
-				if (Objects.equals(nd.getFocusField().trim(), "") && nd.getHisNodeType() == NodeType.UserNode)
-				{
-					Work wk = nd.getHisWork();
-					String attrKey = "";
-					for (Attr attr : wk.getEnMap().getAttrs())
-					{
-						if (attr.getUIVisible() == true && attr.getUIIsDoc() && attr.getUIIsReadonly() == false && (attr.getKey().contains("Check") || attr.getKey().contains("Note")))
-						{
-							attrKey = attr.getDesc() + ":@" + attr.getKey();
-						}
-					}
-					if (Objects.equals(attrKey, ""))
-					{
-						msg += "@警告:节点ID:" + nd.getNodeID() + " 名称:" + nd.getName() + "属性里没有设置焦点字段，会导致信息写入轨迹表空白，为了能够保证流程轨迹是可读的请设置焦点字段.";
-					}
-					else
-					{
-						msg += "@信息:节点ID:" + nd.getNodeID() + " 名称:" + nd.getName() + "属性里没有设置焦点字段，会导致信息写入轨迹表空白，为了能够保证流程轨迹是可读的系统自动设置了焦点字段为" + attrKey + ".";
-						nd.setFocusField(attrKey);
-						nd.DirectUpdate();
-					}
-					continue;
-				}
-
-				Object tempVar = nd.getFocusField();
-				String strs = tempVar instanceof String ? (String)tempVar : null;
-				strs = bp.wf.Glo.DealExp(strs, rpt, "err");
-				if (strs.contains("@") == true)
-				{
-					// msg += "@错误:焦点字段（" + nd.getFocusField() + "）在节点(step:" + nd.Step + " 名称:" + nd.getName() +")属性里的设置已无效，表单里不存在该字段.";
-					//删除节点属性中的焦点字段
-					nd.setFocusField("");
-					nd.Update();
-				}
-				else
-				{
-					msg += "@提示:节点的(" + nd.getNodeID() + "," + nd.getName() + ")焦点字段（" + nd.getFocusField() + "）设置完整检查通过.";
-				}
-
-				if (this.getItIsMD5())
-				{
-					if (nd.getHisWork().getEnMap().getAttrs().contains(WorkAttr.MD5) == false)
-					{
-						nd.RepareMap(this);
-					}
-				}
-			}
-			msg += "@信息:检查节点的焦点字段完成.";
-
-				///#endregion
-
-
-				///#region 检查质量考核点.
-			msg += "@信息:开始检查质量考核点";
-			for (Node nd : nds.ToJavaList())
-			{
-				if (nd.getItIsEval())
-				{
-					/*如果是质量考核点，检查节点表单是否具别质量考核的特别字段？*/
-					sql = "SELECT COUNT(*) FROM Sys_MapAttr WHERE FK_MapData='ND" + nd.getNodeID() + "' AND KeyOfEn IN ('EvalEmpNo','EvalEmpName','EvalEmpCent')";
-					if (DBAccess.RunSQLReturnValInt(sql) != 3)
-					{
-						msg += "@信息:您设置了节点(" + nd.getNodeID() + "," + nd.getName() + ")为质量考核节点，但是您没有在该节点表单中设置必要的节点考核字段.";
-					}
-				}
-			}
-			msg += "@检查质量考核点完成.";
-
-				///#endregion
-
-
-				///#region 检查如果是合流节点必须不能是由上一个节点指定接受人员.
-			for (Node nd : nds.ToJavaList())
-			{
-				//如果是合流节点.
-				if (nd.getHisNodeWorkType() == NodeWorkType.WorkHL || nd.getHisNodeWorkType() == NodeWorkType.WorkFHL)
-				{
-					if (nd.getHisDeliveryWay() == DeliveryWay.BySelected)
-					{
-						msg += "@错误:节点ID:" + nd.getNodeID() + " 名称:" + nd.getName() + "是合流或者分合流节点，但是该节点设置的接收人规则为由上一步指定，这是错误的，应该为自动计算而非每个子线程人为的选择.";
-					}
-				}
-			}
-
-				///#endregion 检查如果是合流节点必须不能是由上一个节点指定接受人员。
-
-			//如果协作模式的节点，方向条件规则是下拉框的，修改为按线的.
-			sql = "UPDATE WF_Node SET CondModel = 2 WHERE CondModel = 1 AND TodolistModel = 1";
-			DBAccess.RunSQL(sql);
-
-			msg += "@流程报表检查完成...";
-
-			// 检查流程， 处理计算字段.
-			Node.CheckFlow(nds, this.getNo());
-			for (Node nd : nds.ToJavaList())
-			{
-
-				nd.ClearAutoNumCache(true);
-				nd.setRow(null);
-				Cache2019.DeleteRow("BP.WF.Node", nd.getNodeID() + "");
-			}
-
-			//创建track.
-			Track.CreateOrRepairTrackTable(this.getNo());
-
-			//String mysql = "SELECT No FROM Sys_MapDtl WHERE No=FK_MapData";
-			//DataTable dt = DBAccess.RunSQLReturnTable(sql);
-			//foreach (DataRow item in dt.Rows)
-			//{
-			// //MapDtl md = new MapDtl();
-			//}
-			return msg;
-		}
-		catch (RuntimeException ex)
-		{
-			throw new RuntimeException("@检查流程错误:" + ex.getMessage() + " @" + ex.getStackTrace());
-		}
+		FlowCheckError en = new FlowCheckError(this);
+		return en.DoCheck();
+//		DBAccess.RunSQL("DELETE FROM Sys_MapExt WHERE DoWay='0' or DoWay='None'");
+//		Cache.ClearCache();
+//
+//		//删除缓存数据.
+//		this.ClearAutoNumCache(true);
+//
+//		Nodes nds = new Nodes(this.getNo());
+//
+//
+//			///#region 检查独立表单
+//		FrmNodes fns = new FrmNodes();
+//		fns.Retrieve(FrmNodeAttr.FK_Flow, this.getNo(), null);
+//		String frms = "";
+//		String err = "";
+//		MapData md = new MapData();
+//		for (FrmNode item : fns.ToJavaList())
+//		{
+//			if (frms.contains(item.getFKFrm() + ","))
+//			{
+//				continue;
+//			}
+//			frms += item.getFKFrm() + ",";
+//			md.setNo(item.getFKFrm());
+//			if (md.IsExits() == false)
+//			{
+//				err += "@节点" + item.getNodeID() + "绑定的表单:" + item.getFKFrm() + ",已经被删除了.";
+//			}
+//			md.ClearCache();
+//		}
+//
+//			///#endregion
+//
+//		try
+//		{
+//
+//				///#region 对流程的设置做必要的检查.
+//			// 设置流程名称.
+//			DBAccess.RunSQL("UPDATE WF_Node SET FlowName = (SELECT Name FROM WF_Flow WHERE NO=WF_Node.FK_Flow) WHERE FK_Flow='" + this.getNo() + "'");
+//
+//			//设置单据编号只读格式.
+//			DBAccess.RunSQL("UPDATE Sys_MapAttr SET UIIsEnable=0 WHERE KeyOfEn='BillNo' AND UIIsEnable=1 ");
+//
+//			//开始节点不能有会签.
+//			DBAccess.RunSQL("UPDATE WF_Node SET HuiQianRole=0 WHERE NodePosType=0 AND HuiQianRole !=0  AND FK_Flow='" + this.getNo() + "'");
+//
+//			//开始节点不能有退回.
+//			// DBAccess.RunSQL("UPDATE WF_Node SET ReturnRole=0 WHERE NodePosType=0 AND ReturnRole !=0");
+//
+//				///#endregion 对流程的设置做必要的检查.
+//
+//			//删除垃圾,非法数据.
+//			String sqls = "DELETE FROM Sys_FrmSln WHERE FK_MapData NOT IN (SELECT No from Sys_MapData)";
+//			sqls = "";
+//			sqls += "@ DELETE FROM WF_Direction WHERE Node=ToNode";
+//			DBAccess.RunSQLs(sqls);
+//
+//			//更新计算数据.
+//			//this.NumOfBill = DBAccess.RunSQLReturnValInt("SELECT count(*) FROM Sys_FrmPrintTemplate WHERE NodeID IN (SELECT NodeID FROM WF_Flow WHERE No='" + this.getNo() + "')");
+//			//this.NumOfDtl = DBAccess.RunSQLReturnValInt("SELECT count(*) FROM Sys_MapDtl WHERE FK_MapData='ND" + int.Parse(this.getNo()) + "Rpt'");
+//			//this.DirectUpdate();
+//
+//			String msg = "@  =======  关于《" + this.getName() + " 》流程检查报告  ============";
+//			msg += "@信息输出分为三种: 信息  警告  错误. 如果遇到输出的错误，则必须要去修改或者设置.";
+//			msg += "@流程检查目前还不能覆盖100%的错误,需要手工的运行一次才能确保流程设计的正确性.";
+//
+//
+//				///#region 对节点进行检查
+//			//节点表单字段数据类型检查--begin---------
+//			msg += CheckFormFields(nds);
+//			//表单字段数据类型检查-------End-----
+//
+//			//获得字段用于校验sql.
+//			MapAttrs mattrs = new MapAttrs("ND" + Integer.parseInt(this.getNo()) + "Rpt");
+//
+//			//查询所有的条件.
+//			Conds conds = new Conds();
+//			conds.Retrieve(CondAttr.FK_Flow, this.getNo(), null);
+//
+//
+//			//删除垃圾数据.
+//			String sql = "DELETE FROM WF_Direction  WHERE Node NOT IN (SELECT NodeID FROM WF_Node WHERE FK_Flow='" + this.getNo() + "') AND FK_Flow='" + this.getNo() + "' ";
+//			DBAccess.RunSQL(sql);
+//			sql = "DELETE FROM WF_Direction  WHERE ToNode NOT IN (SELECT NodeID FROM WF_Node WHERE FK_Flow='" + this.getNo() + "') AND FK_Flow='" + this.getNo() + "' ";
+//			DBAccess.RunSQL(sql);
+//
+//			for (Node nd : nds.ToJavaList())
+//			{
+//				nd.CleanObject();
+//				//流程是极简模式，设置每一个节点的NodeFrmID为开始节点表单
+//				if (this.getFlowDevModel() == FlowDevModel.JiJian)
+//				{
+//					nd.SetValByKey(NodeAttr.NodeFrmID, "ND" + Integer.parseInt(this.getNo()) + "01");
+//				}
+//
+//
+//					///#region 设置路由节点或者用户节点到路由节点的转向规则为连接线
+//				//路由节点
+//				if (nd.getHisNodeType() == NodeType.RouteNode)
+//				{
+//					nd.setCondModel(DirCondModel.ByLineCond);
+//				}
+//				//到达的节点
+//				Nodes toNDs = nd.getHisToNodes();
+//				for (Node toND : toNDs.ToJavaList())
+//				{
+//					if (toND.getHisNodeType() == NodeType.RouteNode)
+//					{
+//						nd.setCondModel(DirCondModel.ByLineCond);
+//						break;
+//					}
+//				}
+//
+//					///#endregion 设置路由节点或者用户节点到路由节点的转向规则为连接线
+//
+//				try
+//				{
+//					//设置它的位置类型.
+//					nd.SetValByKey(NodeAttr.NodePosType, nd.GetHisNodePosType().getValue());
+//				}
+//				catch (Exception ex)
+//				{
+//					msg += "@错误: 节点ID:(" + nd.getNodeID() + ")名称:(" + nd.getName() + ") 到达节点错误："+ex.getMessage();
+//					msg += "@警告: 该问题解决后，请在执行检查流程。";
+//					return msg;
+//				}
+//
+//				msg += "@信息: -------- 开始检查节点ID:(" + nd.getNodeID() + ")名称:(" + nd.getName() + ")信息 -------------";
+//					///#region 对节点的访问规则进行检查
+//				msg += "@信息:开始对节点的访问规则进行检查.";
+//				if (nd.getHisNodeType() == NodeType.UserNode)
+//				{
+//					switch (nd.getHisDeliveryWay())
+//					{
+//						case ByStation:
+//						case FindSpecDeptEmpsInStationlist:
+//							if (nd.getNodeStations().size()== 0)
+//							{
+//								msg += "@错误:您设置了该节点的访问规则是按角色，但是您没有为节点绑定角色。";
+//							}
+//							break;
+//						case ByDept:
+//							if (nd.getNodeDepts().size()== 0)
+//							{
+//								msg += "@错误:您设置了该节点的访问规则是按部门，但是您没有为节点绑定部门。";
+//							}
+//							break;
+//						case ByBindEmp:
+//							if (nd.getNodeEmps().size()== 0)
+//							{
+//								msg += "@错误:您设置了该节点的访问规则是按人员，但是您没有为节点绑定人员。";
+//							}
+//							break;
+//						case BySpecNodeEmp: //按指定的角色计算.
+//						case BySpecNodeEmpStation: //按指定的角色计算.
+//							if (nd.getDeliveryParas().trim().length() == 0)
+//							{
+//								msg += "@错误:您设置了该节点的访问规则是按指定的角色计算，但是您没有设置节点编号.";
+//							}
+//							break;
+//						case ByDeptAndStation: //按部门与角色的交集计算.
+//							String mysql = "";
+//							//added by liuxc,2015.6.30.
+//
+//							mysql = "SELECT pdes.fk_emp AS No"
+//									+ " FROM   Port_DeptEmpStation pdes"
+//									+ "        INNER JOIN WF_NodeDept wnd"
+//									+ "             ON  wnd.fk_dept = pdes.fk_dept"
+//									+ "             AND wnd.fk_node = " + nd.getNodeID()
+//									+ "        INNER JOIN WF_NodeStation wns"
+//									+ "             ON  wns.FK_Station = pdes.fk_station"
+//									+ "             AND wnd.fk_node =" + nd.getNodeID()
+//									+ " ORDER BY"
+//									+ "        pdes.fk_emp";
+//
+//
+//							DataTable mydt = DBAccess.RunSQLReturnTable(mysql);
+//							if (mydt.Rows.size() == 0)
+//							{
+//								msg += "@错误:按照角色与部门的交集计算错误，没有人员集合{" + mysql + "}";
+//							}
+//							break;
+//						case BySQL:
+//						case BySQLAsSubThreadEmpsAndData:
+//							if (nd.getDeliveryParas().trim().length() == 0)
+//							{
+//								msg += "@错误:您设置了该节点的访问规则是按SQL查询，但是您没有在节点属性里设置查询sql，此sql的要求是查询必须包含No,Name两个列，sql表达式里支持@+字段变量，详细参考开发手册.";
+//							}
+//							else
+//							{
+//								try
+//								{
+//									sql = nd.getDeliveryParas();
+//									sql = bp.wf.Glo.DealExp(sql, this.getHisGERpt(), null);
+//
+//									sql = sql.replace("''''", "''"); //出现双引号的问题.
+//									if (sql.contains("@"))
+//									{
+//										throw new RuntimeException("您编写的sql变量填写不正确，实际执行中，没有被完全替换下来" + sql);
+//									}
+//
+//									DataTable testDB = null;
+//									try
+//									{
+//										testDB = DBAccess.RunSQLReturnTable(sql);
+//									}
+//									catch (RuntimeException ex)
+//									{
+//										msg += "@错误:您设置了该节点的访问规则是按SQL查询,执行此语句错误." + ex.getMessage();
+//									}
+//
+//									if (testDB.Columns.contains("no") == false || testDB.Columns.contains("name") == false)
+//									{
+//										msg += "@错误:您设置了该节点的访问规则是按SQL查询，设置的sql不符合规则，此sql的要求是查询必须包含No,Name两个列，sql表达式里支持@+字段变量，详细参考开发手册.";
+//									}
+//								}
+//								catch (RuntimeException ex)
+//								{
+//									msg += ex.getMessage();
+//								}
+//							}
+//							break;
+//						case ByPreviousNodeFormEmpsField:
+//						case ByPreviousNodeFormStationsAI:
+//						case ByPreviousNodeFormStationsOnly:
+//						case ByPreviousNodeFormDepts:
+//							//去rpt表中，查询是否有这个字段.
+//							String str1 = String.valueOf(nd.getNodeID()).substring(0, String.valueOf(nd.getNodeID()).length() - 2);
+//							MapAttrs rptAttrs = new MapAttrs();
+//							rptAttrs.Retrieve(MapAttrAttr.FK_MapData, "ND" + str1 + "Rpt", MapAttrAttr.KeyOfEn);
+//
+//							if (rptAttrs.contains(MapAttrAttr.KeyOfEn, nd.getDeliveryParas()) == false)
+//							{
+//								/*检查节点字段是否有FK_Emp字段*/
+//								msg += "@错误:您设置了该节点的访问规则是[06.按上一节点表单指定的字段值作为本步骤的接受人]，但是您没有在节点属性的[访问规则设置内容]里设置指定的表单字段，详细参考开发手册.";
+//							}
+//							//if (mattrs.contains(BP.Sys.MapAttrAttr.KeyOfEn, "FK_Emp") == false)
+//							//{
+//							//    /*检查节点字段是否有FK_Emp字段*/
+//							//    msg += "@错误:您设置了该节点的访问规则是按指定节点表单人员，但是您没有在节点表单中增加FK_Emp字段，详细参考开发手册 .";
+//							//}
+//							break;
+//						case BySelected: // 由上一步发送人员选择
+//							if (nd.getItIsStartNode())
+//							{
+//								//msg += "@错误:开始节点不能设置指定的选择人员访问规则。";
+//								break;
+//							}
+//							break;
+//						case ByPreviousNodeEmp: // 由上一步发送人员选择
+//							if (nd.getItIsStartNode())
+//							{
+//								msg += "@错误:节点访问规则设置错误:开始节点，不允许设置与上一节点的工作人员相同.";
+//								break;
+//							}
+//							break;
+//						default:
+//							break;
+//					}
+//				}
+//
+//				msg += "@对节点的访问规则进行检查完成....";
+//
+//					///#endregion
+//
+//
+//					///#region 检查节点完成条件，方向条件的定义.
+//				if (conds.size() != 0)
+//				{
+//					msg += "@信息:开始检查(" + nd.getName() + ")方向条件:";
+//					for (Cond cond : conds.ToJavaList())
+//					{
+//						msg += cond.getAttrKey() + cond.getAttrName() + cond.getOperatorValue() + "、";
+//					}
+//					msg += "@(" + nd.getName() + ")方向条件检查完成.....";
+//				}
+//
+//					///#endregion 检查节点完成条件的定义.
+//
+//				/*#region 如果是引用的表单库的表单，就要检查该表单是否有FID字段，没有就自动增加.
+//				MapAttr mattr = new MapAttr();
+//				if (nd.getHisFormType() == NodeFormType.RefOneFrmTree)
+//				{
+//
+//				    mattr.setMyPK(nd.NodeFrmID + "_FID");
+//				    if (mattr.RetrieveFromDBSources() == 0)
+//				    {
+//				        mattr.setKeyOfEn("FID");
+//				        mattr.setFrmID(nd.getNodeFrmID());
+//				        mattr.setMyDataType(DataType.AppInt);
+//				        mattr.setUIVisible(false);
+//				        mattr.setName("FID(自动增加)");
+//				        mattr.Insert();
+//
+//
+//				    }
+//				    GEEntity en = new GEEntity(nd.getNodeFrmID());
+//				    en.CheckPhysicsTable();
+//				}
+//				mattr.setMyPK(nd.NodeFrmID + "_AtPara");
+//				if (mattr.RetrieveFromDBSources() == 0)
+//				{
+//				    mattr.setFrmID(nd.getNodeFrmID());
+//				    mattr.setHisEditType(EditType.UnDel;
+//				    mattr.setKeyOfEn(GERptAttr.AtPara);
+//				    mattr.setName("参数"); // 单据编号
+//				    mattr.setMyDataType(DataType.AppString);
+//				    mattr.setUIContralType(UIContralType.TB);
+//				    mattr.setLGType(FieldTypeS.Normal);
+//				    mattr.setUIVisible(false);
+//				    mattr.setUIIsEnable(false);
+//				    mattr.setUIIsLine (false);
+//				    mattr.setMinLen(0);
+//				    mattr.setMaxLen(4000);
+//				    mattr.setIdx(-1);
+//				    mattr.Insert();
+//
+//
+//				}
+//				#endregion 如果是引用的表单库的表单，就要检查该表单是否有FID字段，没有就自动增加.*/
+//
+//				//如果是子线城，子线程的表单必须是轨迹模式。
+//				if (nd.getItIsSubThread() == true)
+//				{
+//					md = new MapData("ND" + nd.getNodeID());
+//					if (!Objects.equals(md.getPTable(), "ND" + nd.getNodeID()))
+//					{
+//						md.setPTable("ND" + nd.getNodeID());
+//						md.Update();
+//						md.ClearCache();
+//					}
+//
+//					//检查数据表.
+//					GEEntity geEn = new GEEntity(md.getNo());
+//					geEn.CheckPhysicsTable();
+//				}
+//
+//			}
+//
+//				///#endregion
+//
+//			/**#region 检查延续流程,子流程发起。
+//			SubFlowYanXus ygflows = new SubFlowYanXus();
+//			ygflows.Retrieve(SubFlowYanXuAttr.SubFlowNo, this.No, SubFlowYanXuAttr.SubFlowType,
+//			    (int)SubFlowType.YanXuFlow);
+//			foreach (SubFlowYanXu flow in ygflows)
+//			{
+//			    Flow fl = new Flow(flow.SubFlowNo);
+//
+//
+//			    if (fl.SubFlowOver == SubFlowOver.SendParentFlowToNextStep)
+//			    {
+//			        Node nd = new Node(flow.FK_Node);
+//			        if (nd.getHisToNodes().size()> 1)
+//			        {
+//			            msg += "@当前节点[" + nd.getName() +"]的可以启动子流程或者延续流程.被启动的子流程设置了当子流程结束时让父流程自动运行到下一个节点，但是当前节点有分支，导致流程无法运行到下一个节点.";
+//			        }
+//
+//			        if (nd.getHisToNodes().size()== 1)
+//			        {
+//			            Node toNode = nd.getHisToNodes()[0] as Node;
+//			            if (nd.getHisDeliveryWay() == DeliveryWay.BySelected)
+//			                msg += "@当前节点[" + nd.getName() +"]的可以启动子流程或者延续流程.被启动的子流程设置了当子流程结束时让父流程自动运行到下一个节点，但是当前节点有分支，导致流程无法运行到下一个节点.";
+//			        }
+//
+//			    }
+//			}
+//			#endregion 检查越轨流程,子流程发起。**/
+//
+//			msg += "@流程的基础信息: ------ ";
+//			msg += "@编号:  " + this.getNo() + " 名称:" + this.getName() + " , 存储表:" + this.getPTable();
+//
+//			msg += "@信息:开始检查节点流程报表.";
+//			String str = this.DoCheck_CheckRpt(this.getHisNodes());
+//			if (DataType.IsNullOrEmpty(str) == false)
+//			{
+//				msg += "@错误:表单枚举,外键字段UIBindKey信息丢失,请描述该字段的设计过程，反馈给开发人员,并删除错误字段重新在表单上创建。错误字段信息如下:";
+//				msg += "@[" + str + "]";
+//			}
+//
+//
+//				///#region 检查焦点字段设置是否还有效
+//			msg += "@信息:开始检查节点的焦点字段";
+//
+//			//获得gerpt字段.
+//			GERpt rpt = this.getHisGERpt();
+//			for (Attr attr : rpt.getEnMap().getAttrs())
+//			{
+//				rpt.SetValByKey(attr.getKey(), "0");
+//			}
+//
+//			//处理焦点字段.
+//			for (Node nd : nds.ToJavaList())
+//			{
+//				if (Objects.equals(nd.getFocusField().trim(), "") && nd.getHisNodeType() == NodeType.UserNode)
+//				{
+//					Work wk = nd.getHisWork();
+//					String attrKey = "";
+//					for (Attr attr : wk.getEnMap().getAttrs())
+//					{
+//						if (attr.getUIVisible() == true && attr.getUIIsDoc() && attr.getUIIsReadonly() == false && (attr.getKey().contains("Check") || attr.getKey().contains("Note")))
+//						{
+//							attrKey = attr.getDesc() + ":@" + attr.getKey();
+//						}
+//					}
+//					if (Objects.equals(attrKey, ""))
+//					{
+//						msg += "@警告:节点ID:" + nd.getNodeID() + " 名称:" + nd.getName() + "属性里没有设置焦点字段，会导致信息写入轨迹表空白，为了能够保证流程轨迹是可读的请设置焦点字段.";
+//					}
+//					else
+//					{
+//						msg += "@信息:节点ID:" + nd.getNodeID() + " 名称:" + nd.getName() + "属性里没有设置焦点字段，会导致信息写入轨迹表空白，为了能够保证流程轨迹是可读的系统自动设置了焦点字段为" + attrKey + ".";
+//						nd.setFocusField(attrKey);
+//						nd.DirectUpdate();
+//					}
+//					continue;
+//				}
+//
+//				Object tempVar = nd.getFocusField();
+//				String strs = tempVar instanceof String ? (String)tempVar : null;
+//				strs = bp.wf.Glo.DealExp(strs, rpt, "err");
+//				if (strs.contains("@") == true)
+//				{
+//					// msg += "@错误:焦点字段（" + nd.getFocusField() + "）在节点(step:" + nd.Step + " 名称:" + nd.getName() +")属性里的设置已无效，表单里不存在该字段.";
+//					//删除节点属性中的焦点字段
+//					nd.setFocusField("");
+//					nd.Update();
+//				}
+//				else
+//				{
+//					msg += "@提示:节点的(" + nd.getNodeID() + "," + nd.getName() + ")焦点字段（" + nd.getFocusField() + "）设置完整检查通过.";
+//				}
+//
+//				if (this.getItIsMD5())
+//				{
+//					if (nd.getHisWork().getEnMap().getAttrs().contains(WorkAttr.MD5) == false)
+//					{
+//						nd.RepareMap(this);
+//					}
+//				}
+//			}
+//			msg += "@信息:检查节点的焦点字段完成.";
+//
+//				///#endregion
+//
+//
+//				///#region 检查质量考核点.
+//			msg += "@信息:开始检查质量考核点";
+//			for (Node nd : nds.ToJavaList())
+//			{
+//				if (nd.getItIsEval())
+//				{
+//					/*如果是质量考核点，检查节点表单是否具别质量考核的特别字段？*/
+//					sql = "SELECT COUNT(*) FROM Sys_MapAttr WHERE FK_MapData='ND" + nd.getNodeID() + "' AND KeyOfEn IN ('EvalEmpNo','EvalEmpName','EvalEmpCent')";
+//					if (DBAccess.RunSQLReturnValInt(sql) != 3)
+//					{
+//						msg += "@信息:您设置了节点(" + nd.getNodeID() + "," + nd.getName() + ")为质量考核节点，但是您没有在该节点表单中设置必要的节点考核字段.";
+//					}
+//				}
+//			}
+//			msg += "@检查质量考核点完成.";
+//
+//				///#endregion
+//
+//
+//				///#region 检查如果是合流节点必须不能是由上一个节点指定接受人员.
+//			for (Node nd : nds.ToJavaList())
+//			{
+//				//如果是合流节点.
+//				if (nd.getHisNodeWorkType() == NodeWorkType.WorkHL || nd.getHisNodeWorkType() == NodeWorkType.WorkFHL)
+//				{
+//					if (nd.getHisDeliveryWay() == DeliveryWay.BySelected)
+//					{
+//						msg += "@错误:节点ID:" + nd.getNodeID() + " 名称:" + nd.getName() + "是合流或者分合流节点，但是该节点设置的接收人规则为由上一步指定，这是错误的，应该为自动计算而非每个子线程人为的选择.";
+//					}
+//				}
+//			}
+//
+//				///#endregion 检查如果是合流节点必须不能是由上一个节点指定接受人员。
+//
+//			//如果协作模式的节点，方向条件规则是下拉框的，修改为按线的.
+//			sql = "UPDATE WF_Node SET CondModel = 2 WHERE CondModel = 1 AND TodolistModel = 1";
+//			DBAccess.RunSQL(sql);
+//
+//			msg += "@流程报表检查完成...";
+//
+//			// 检查流程， 处理计算字段.
+//			Node.CheckFlow(nds, this.getNo());
+//			for (Node nd : nds.ToJavaList())
+//			{
+//
+//				nd.ClearAutoNumCache(true);
+//				nd.setRow(null);
+//				Cache2019.DeleteRow("BP.WF.Node", nd.getNodeID() + "");
+//			}
+//
+//			//创建track.
+//			Track.CreateOrRepairTrackTable(this.getNo());
+//
+//			//String mysql = "SELECT No FROM Sys_MapDtl WHERE No=FK_MapData";
+//			//DataTable dt = DBAccess.RunSQLReturnTable(sql);
+//			//foreach (DataRow item in dt.Rows)
+//			//{
+//			// //MapDtl md = new MapDtl();
+//			//}
+//			return msg;
+//		}
+//		catch (RuntimeException ex)
+//		{
+//			throw new RuntimeException("@检查流程错误:" + ex.getMessage() + " @" + ex.getStackTrace());
+//		}
 	}
 	/** 
 	 节点表单字段数据类型检查，名字相同的字段出现类型不同的处理方法：
@@ -2407,6 +2499,10 @@ public class Flow extends bp.en.EntityNoName
 		ds.Tables.add(dtFlow);
 
 		// 节点信息
+		TemplateNodes tempNds = new TemplateNodes(this.getNo());
+		DataTable dtTNodes = tempNds.ToDataTableField("WF_TemplateNode");
+		ds.Tables.add(dtTNodes);
+
 		Nodes nds = new Nodes(this.getNo());
 		DataTable dtNodes = nds.ToDataTableField("WF_Node");
 		ds.Tables.add(dtNodes);
@@ -2424,7 +2520,7 @@ public class Flow extends bp.en.EntityNoName
 		//节点消息
 		PushMsgs pushMsgs = new PushMsgs();
 		try {
-			pushMsgs.Retrieve(FrmNodeAttr.FK_Flow, this.getNo(), null);
+			pushMsgs.Retrieve(PushMsgAttr.FlowNo, this.getNo(), null);
 		} catch (Exception e) {
 			throw new RuntimeException(e);
 		}
@@ -2506,6 +2602,10 @@ public class Flow extends bp.en.EntityNoName
 		nes.RetrieveInSQL(NodeEmpAttr.FK_Node, sqlin);
 		ds.Tables.add(nes.ToDataTableField("WF_NodeEmp"));
 
+		//自动抄送规则
+		CCRoles ccRoles = new CCRoles();
+		ccRoles.RetrieveInSQL(CCRoleAttr.NodeID, sqlin);
+		ds.Tables.add(ccRoles.ToDataTableField("WF_CCRole"));
 
 		//子流程。
 		SubFlows fls = new SubFlows();
@@ -2529,8 +2629,26 @@ public class Flow extends bp.en.EntityNoName
 
 		ds.Tables.add(dt);
 
+		// Sys_MapDtl
+		sql = "SELECT No FROM Sys_MapDtl WHERE " + Glo.MapDataLikeKey(this.getNo(), "FK_MapData");
+		MapDtls mdtls = new MapDtls();
+		mdtls.RetrieveInSQL(sql);
+		ds.Tables.add(mdtls.ToDataTableField("Sys_MapDtl"));
+
+
+		String frmIDs= "";
+		for(MapDtl mapDtl :mdtls.ToJavaList()){
+			frmIDs+="'"+mapDtl.getNo()+"',";
+		}
+		if(DataType.IsNullOrEmpty(frmIDs) == false)
+			frmIDs = frmIDs.substring(0,frmIDs.length()-1);
+
+		String andSQL = "";
+		if (DataType.IsNullOrEmpty(frmIDs) == false)
+			andSQL = " OR FK_MapData IN(" + frmIDs + ")";
+
 		// Sys_MapAttr.
-		sql = "SELECT MyPK FROM Sys_MapAttr WHERE " + Glo.MapDataLikeKey(this.getNo(), "FK_MapData");
+		sql = "SELECT MyPK FROM Sys_MapAttr WHERE " + Glo.MapDataLikeKey(this.getNo(), "FK_MapData")+andSQL;
 		sql += " UNION "; //增加多附件的扩展列.
 		sql += "SELECT MyPK FROM Sys_MapAttr WHERE FK_MapData IN ( SELECT MyPK FROM Sys_FrmAttachment WHERE FK_Node=0 AND " + Glo.MapDataLikeKey(this.getNo(), "FK_MapData") + " ) ";
 
@@ -2540,7 +2658,7 @@ public class Flow extends bp.en.EntityNoName
 
 
 		// Sys_EnumMain
-		sql = "SELECT No FROM Sys_EnumMain WHERE No IN (SELECT UIBindKey from Sys_MapAttr WHERE " + Glo.MapDataLikeKey(this.getNo(), "FK_MapData") + ")";
+		sql = "SELECT No FROM Sys_EnumMain WHERE No IN (SELECT UIBindKey from Sys_MapAttr WHERE " + Glo.MapDataLikeKey(this.getNo(), "FK_MapData")+andSQL+")";
 		SysEnumMains ses = new SysEnumMains();
 		ses.RetrieveInSQL(SysEnumMainAttr.No, sql);
 		ds.Tables.add(ses.ToDataTableField("Sys_EnumMain"));
@@ -2549,31 +2667,29 @@ public class Flow extends bp.en.EntityNoName
 		// Sys_Enum
 		if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.SAAS)
 		{
-			sql = "SELECT MyPK FROM " + bp.sys.base.Glo.SysEnum() + " WHERE EnumKey IN ( SELECT No FROM Sys_EnumMain WHERE No IN (SELECT UIBindKey from Sys_MapAttr WHERE " + Glo.MapDataLikeKey(this.getNo(), "FK_MapData") + " ) )";
+			sql = "SELECT MyPK FROM " + bp.sys.base.Glo.SysEnum() + " WHERE EnumKey IN ( SELECT No FROM Sys_EnumMain WHERE No IN (SELECT UIBindKey from Sys_MapAttr WHERE " + Glo.MapDataLikeKey(this.getNo(), "FK_MapData")+andSQL + " ) )";
 		}
 		else
 		{
-			sql = "SELECT MyPK FROM " + bp.sys.base.Glo.SysEnum() + " WHERE RefPK IN ( SELECT No FROM Sys_EnumMain WHERE No IN (SELECT UIBindKey from Sys_MapAttr WHERE " + Glo.MapDataLikeKey(this.getNo(), "FK_MapData") + " ) )";
+			sql = "SELECT MyPK FROM " + bp.sys.base.Glo.SysEnum() + " WHERE RefPK IN ( SELECT No FROM Sys_EnumMain WHERE No IN (SELECT UIBindKey from Sys_MapAttr WHERE " + Glo.MapDataLikeKey(this.getNo(), "FK_MapData")+andSQL+ " ) )";
 		}
 		SysEnums sesDtl = new SysEnums();
 		sesDtl.RetrieveInSQL("MyPK", sql);
 		ds.Tables.add(sesDtl.ToDataTableField("Sys_Enum"));
 
 
-		// Sys_MapDtl
-		sql = "SELECT No FROM Sys_MapDtl WHERE " + Glo.MapDataLikeKey(this.getNo(), "FK_MapData");
-		MapDtls mdtls = new MapDtls();
-		mdtls.RetrieveInSQL(sql);
-		ds.Tables.add(mdtls.ToDataTableField("Sys_MapDtl"));
+
 
 		// Sys_MapExt
-		sql = "SELECT MyPK FROM Sys_MapExt WHERE  " + Glo.MapDataLikeKey(this.getNo(), "FK_MapData");
+		sql = "SELECT MyPK FROM Sys_MapExt WHERE  " + Glo.MapDataLikeKey(this.getNo(), "FK_MapData")+andSQL;
 		MapExts mexts = new MapExts();
 		mexts.RetrieveInSQL(sql);
 		ds.Tables.add(mexts.ToDataTableField("Sys_MapExt"));
 
 		// Sys_GroupField
-		sql = "SELECT OID FROM Sys_GroupField WHERE   " + Glo.MapDataLikeKey(this.getNo(), "FrmID"); // +" " + Glo.MapDataLikeKey(this.No, "EnName");
+		if (DataType.IsNullOrEmpty(frmIDs) == false)
+			andSQL = " OR FrmID IN(" + frmIDs + ")";
+		sql = "SELECT OID FROM Sys_GroupField WHERE   " + Glo.MapDataLikeKey(this.getNo(), "FrmID")+andSQL; // +" " + Glo.MapDataLikeKey(this.No, "EnName");
 		GroupFields gfs = new GroupFields();
 		gfs.RetrieveInSQL(sql);
 		ds.Tables.add(gfs.ToDataTableField("Sys_GroupField"));
@@ -2611,14 +2727,13 @@ public class Flow extends bp.en.EntityNoName
 		frmaths.RetrieveInSQL(sql);
 		ds.Tables.add(frmaths.ToDataTableField("Sys_FrmAttachment"));
 
-		// Sys_FrmEvent. 
+		// Sys_FrmEvent.
 		sql = "SELECT MyPK FROM Sys_FrmEvent WHERE RefFlowNo='" + this.getNo() + "'";
 		FrmEvents frmevens = new FrmEvents();
 		frmevens.RetrieveInSQL(sql);
 		ds.Tables.add(frmevens.ToDataTableField("Sys_FrmEvent"));
 		return ds;
 	}
-
 		///#endregion 产生数据模板。
 
 
@@ -3439,7 +3554,7 @@ public class Flow extends bp.en.EntityNoName
 		GERpt gerpt = this.getHisGERpt();
 		gerpt.CheckPhysicsTable(); //让报表重新生成.
 
-		if (DBAccess.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || DBAccess.getAppCenterDBType() == DBType.UX)
+		if (SystemConfig.getAppCenterDBType() == DBType.HGDB || DBAccess.getAppCenterDBType() == DBType.UX)
 		{
 			DBAccess.RunSQL("DELETE FROM Sys_GroupField WHERE FrmID='" + fk_mapData + "' AND  ''||OID NOT IN (SELECT GroupID FROM Sys_MapAttr WHERE FK_MapData = '" + fk_mapData + "')");
 		}
@@ -3942,6 +4057,8 @@ public class Flow extends bp.en.EntityNoName
 		map.AddTBInt(FlowAttr.DTSTime, FlowDTSTime.AllNodeSend.getValue(), "执行同步时间点", true, true);
 		map.AddTBString(FlowAttr.DTSFields, null, "要同步的字段s,中间用逗号分开.", false, false, 0, 900, 100, false);
 		map.AddTBString("Icon", null, "Icon", true, true, 0, 50, 10);
+		map.AddTBString("TestSysPara", null, "流程系统参数", false, true, 0, 50, 10);
+		map.AddTBString("TestFrmPara", null, "表单填充数据", false, true, 0, 50, 10);
 
 			///#endregion 数据同步方案
 
@@ -4039,7 +4156,8 @@ public class Flow extends bp.en.EntityNoName
 		DBAccess.RunSQL("DELETE FROM WF_CCList WHERE FlowNo='" + this.getNo() + "'");
 
 
-		if (DBAccess.IsExitsObject(this.getPTable()))
+		//判断当前的流程是否为主版本，不是主版本不能删除表单数据
+		if (DBAccess.IsExitsObject(this.getPTable()) && DataType.IsNullOrEmpty(this.getFlowSortNo())==false)
 		{
 			DBAccess.RunSQL("DELETE FROM " + this.getPTable());
 		}
@@ -4180,6 +4298,16 @@ public class Flow extends bp.en.EntityNoName
 		//检查设计流程权限,集团模式下，不是自己创建的流程，不能设计流程.
 		TemplateGlo.CheckPower(this.getNo());
 
+		//检查是否有空白状态的数据
+		String checkStr="SELECT WorkID FROM  WF_GenerWorkFlow WHERE  WFState=0 AND  FK_Flow='" + this.getNo() + "' ";
+		DataTable dtcheck = DBAccess.RunSQLReturnTable(checkStr);
+		if (dtcheck.Rows.size() >= 1)
+		{
+			for(DataRow dr :dtcheck.Rows) {
+				long workid = Long.parseLong(dr.getValue(0).toString());
+				Dev2Interface.Flow_DoDeleteFlowByReal(workid, true);
+			}
+		}
 
 		//检查节点下是否有可以删除.
 		String sql = "SELECT COUNT(*) AS A FROM WF_GenerWorkerlist WHERE IsPass=0 AND FK_Flow='" + this.getNo() + "' ";
@@ -4205,6 +4333,8 @@ public class Flow extends bp.en.EntityNoName
 		sql += "@ DELETE FROM WF_GenerWorkerlist WHERE FK_Flow='" + this.getNo() + "'";
 		sql += "@ DELETE FROM  WF_GenerWorkFlow WHERE FK_Flow='" + this.getNo() + "'";
 		sql += "@ DELETE FROM  WF_Cond WHERE RefFlowNo='" + this.getNo() + "'";
+		//删除节点事件
+		sql += "@ DELETE FROM  Sys_FrmEvent WHERE RefFlowNo='" + this.getNo() + "'";
 
 		//删除消息配置.
 		sql += "@ DELETE FROM WF_PushMsg WHERE FK_Flow='" + this.getNo() + "'";
@@ -4348,6 +4478,7 @@ public class Flow extends bp.en.EntityNoName
 			newFlow.setPTable(this.getPTable());
 			newFlow.setFlowSortNo(""); //不能显示流程树上.
 			newFlow.setName(this.getName());
+			newFlow.SetValByKey(FlowAttr.CreateDate,DataType.getCurrentDateTime());
 			newFlow.setVer(DataType.getCurrentDateTime());
 			newFlow.setItIsCanStart(false); //不能发起.
 			newFlow.DirectUpdate();
@@ -4362,6 +4493,11 @@ public class Flow extends bp.en.EntityNoName
 
 		//DataSet ds = this.GenerFlowXmlTemplete();
 		//return "001";
+	}
+	public String ClearStartFlows()
+	{
+		DBAccess.RunSQL("UPDATE  WF_Emp Set StartFlows =''");
+		return "";
 	}
 	/** 
 	 设置当前的版本为新版本.

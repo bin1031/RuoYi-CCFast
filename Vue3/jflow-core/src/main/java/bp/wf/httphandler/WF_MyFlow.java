@@ -163,10 +163,15 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase
 	public final Node getCurrND() throws Exception {
 		if (_currNode == null)
 		{
+			if (this.getNodeID() == 0)
+			{
+				_currNode = new Node(this.getHisGenerWorkFlow().getNodeID());
+				return _currNode;
+			}
 			_currNode = new Node(this.getNodeID());
 		}
-//		if(_currNode.getNodeID()!=this.getNodeID())
-//			_currNode = new Node(this.getNodeID());
+		if(this.getNodeID()!=0 && _currNode.getNodeID()!=this.getNodeID())
+			_currNode = new Node(this.getNodeID());
 		return _currNode;
 	}
 	public final void setCurrND(Node value)
@@ -179,7 +184,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase
 		{
 			_currFlow = new Flow(this.getFlowNo());
 		}
-		if(_currFlow.getNo().equals(this.getFlowNo())==false)
+		if(DataType.IsNullOrEmpty(this.getFlowNo()) == false && _currFlow.getNo().equals(this.getFlowNo())==false)
 			_currFlow = new Flow(this.getFlowNo());
 		return _currFlow;
 	}
@@ -1935,19 +1940,32 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase
 
 			}
 
+			///#region 当前节点的流程信息.
+			if(nd.getHisRunModel() == RunModel.FL && nd.getCondModel() == DirCondModel.ByDDLSelected){
+				Nodes nds = nd.getHisToNodes();
+				if(nds.size()>1){
+					//多个子线程
+					int count = 0;
+					for(Node toNode : nds.ToJavaList()){
+						if(toNode.getHisRunModel() == RunModel.SubThreadUnSameWorkID)
+							count++;
+					}
+					if(count>0)
+						nd.setCondModel(DirCondModel.ByPopSelect);
+				}
+			}
 
-				///#region 加载到达节点下拉框数据源.
+			///#region 加载到达节点下拉框数据源.
 			DataTable dtNodes = Dev2Interface.Node_GenerDTOfToNodes(gwf, nd);
 			if (dtNodes != null)
 			{
 				ds.Tables.add(dtNodes);
 			}
 
-				///#endregion 加载到达节点下拉框数据源.
+			///#endregion 加载到达节点下拉框数据源.
 
-
-				///#region 当前节点的流程信息.
 			dt = nd.ToDataTableField("WF_Node");
+
 			dt.Columns.Add("IsBackTrack", Integer.class);
 			dt.Rows.get(0).setValue("IsBackTrack",gwf.getWFState() == WFState.ReturnSta? gwf.GetParaInt("IsBackTracking", 0):0);
 		   /* if (gwf.WFState == WFState.ReturnSta && nd.GetParaInt("IsShowReturnNodeInToolbar") == 0)
@@ -2035,7 +2053,10 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase
 		Node nd = new Node(this.getNodeID());
 		gwf.setTodoEmps(WebUser.getNo() + ",");
 		DataTable mydt = Dev2Interface.Node_GenerDTOfToNodes(gwf, nd);
-		return bp.tools.Json.ToJson(mydt);
+		if(mydt != null)
+			return bp.tools.Json.ToJson(mydt);
+		else
+			return "";
 	}
 	/** 
 	 获取主表的方法.
@@ -2432,7 +2453,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase
 	public final String Save() throws Exception {
 		try
 		{
-			String str = Dev2Interface.Node_SaveWork(this.getWorkID(), this.GetMainTableHT(), null, this.getFID(), this.getPWorkID());
+			String str = Dev2Interface.Node_SaveWork(this.getWorkID(), this.GetMainTableHT(), null);
 
 			if (this.getPWorkID() != 0)
 			{
@@ -3580,7 +3601,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase
 			///#region 主题方法.
 		try
 		{
-			ds = CCFlowAPI.GenerWorkNode(this.getFlowNo(), this.getCurrND(), workID, this.getFID(), WebUser.getNo(), this.getWorkID());
+			ds = CCFlowAPI.GenerWorkNode(this.getFlowNo(), this.getCurrND(), workID, this.getFID(), WebUser.getNo(), this.getWorkID(),"0",false,this.GetRequestVal("PageType"));
 
 			json = bp.tools.Json.ToJson(ds);
 
