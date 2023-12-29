@@ -1,17 +1,17 @@
 /*
  Navicat Premium Data Transfer
 
- Source Server         : 101.43.55.81
+ Source Server         : 本机
  Source Server Type    : MySQL
- Source Server Version : 50610
- Source Host           : 101.43.55.81:3306
+ Source Server Version : 50744
+ Source Host           : localhost:3306
  Source Schema         : ruoyijflowvue3rel
 
  Target Server Type    : MySQL
- Target Server Version : 50610
+ Target Server Version : 50744
  File Encoding         : 65001
 
- Date: 29/12/2023 09:27:01
+ Date: 29/12/2023 19:35:19
 */
 
 SET NAMES utf8mb4;
@@ -39,7 +39,7 @@ CREATE TABLE `dict_cheliang`  (
   `ZhaoPian` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '照片',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `Dict_CheLiang_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of dict_cheliang
@@ -63,7 +63,7 @@ CREATE TABLE `dict_chuxingdengji`  (
   `OID` int(11) NOT NULL COMMENT '主键',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `Dict_ChuXingDengJi_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of dict_chuxingdengji
@@ -90,7 +90,7 @@ CREATE TABLE `dict_xueshengguanli`  (
   `ChuShengRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `Dict_XueShengGuanLi_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of dict_xueshengguanli
@@ -114,7 +114,7 @@ CREATE TABLE `dict_xueshengguanlidtl1`  (
   `BeiZhu` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `Dict_XueShengGuanLiDtl1_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of dict_xueshengguanlidtl1
@@ -137,25 +137,10 @@ CREATE TABLE `dict_zichantaizhang`  (
   `OID` int(11) NOT NULL COMMENT '主键',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `Dict_ZiChanTaiZhang_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of dict_zichantaizhang
--- ----------------------------
-
--- ----------------------------
--- Table structure for ffdff
--- ----------------------------
-DROP TABLE IF EXISTS `ffdff`;
-CREATE TABLE `ffdff`  (
-  `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
-  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int(11) NOT NULL DEFAULT 0,
-  PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
-
--- ----------------------------
--- Records of ffdff
 -- ----------------------------
 
 -- ----------------------------
@@ -166,7 +151,7 @@ CREATE TABLE `frm_caiwubudiaozhadan`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `OID` int(11) NOT NULL,
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of frm_caiwubudiaozhadan
@@ -180,7 +165,7 @@ DROP TABLE IF EXISTS `frm_ceshi111`;
 CREATE TABLE `frm_ceshi111`  (
   `OID` int(11) NOT NULL,
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of frm_ceshi111
@@ -193,7 +178,7 @@ DROP TABLE IF EXISTS `frm_f12`;
 CREATE TABLE `frm_f12`  (
   `OID` int(11) NOT NULL,
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of frm_f12
@@ -206,7 +191,7 @@ DROP TABLE IF EXISTS `frm_f121`;
 CREATE TABLE `frm_f121`  (
   `OID` int(11) NOT NULL,
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of frm_f121
@@ -219,7 +204,7 @@ DROP TABLE IF EXISTS `frm_f123`;
 CREATE TABLE `frm_f123`  (
   `OID` int(11) NOT NULL,
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of frm_f123
@@ -242,7 +227,7 @@ CREATE TABLE `frm_f1234567`  (
   `DFERfre` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `QZB` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '绛惧瓧鐗�',
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of frm_f1234567
@@ -255,7 +240,7 @@ DROP TABLE IF EXISTS `frm_f123xxx`;
 CREATE TABLE `frm_f123xxx`  (
   `OID` int(11) NOT NULL,
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of frm_f123xxx
@@ -268,7 +253,7 @@ DROP TABLE IF EXISTS `frm_f2`;
 CREATE TABLE `frm_f2`  (
   `OID` int(11) NOT NULL,
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of frm_f2
@@ -281,7 +266,7 @@ DROP TABLE IF EXISTS `frm_f24`;
 CREATE TABLE `frm_f24`  (
   `OID` int(11) NOT NULL,
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of frm_f24
@@ -294,7 +279,7 @@ DROP TABLE IF EXISTS `frm_fdafangfa`;
 CREATE TABLE `frm_fdafangfa`  (
   `OID` int(11) NOT NULL,
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of frm_fdafangfa
@@ -308,7 +293,7 @@ CREATE TABLE `frm_feixingbudiaozhadan`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `OID` int(11) NOT NULL,
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of frm_feixingbudiaozhadan
@@ -348,7 +333,7 @@ CREATE TABLE `frm_generbill`  (
   `GUID` varchar(36) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   PRIMARY KEY (`WorkID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '单据控制表' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '单据控制表' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of frm_generbill
@@ -361,7 +346,7 @@ DROP TABLE IF EXISTS `frm_gtable`;
 CREATE TABLE `frm_gtable`  (
   `OID` int(11) NOT NULL,
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of frm_gtable
@@ -374,7 +359,7 @@ DROP TABLE IF EXISTS `frm_kaifazhebiaodan`;
 CREATE TABLE `frm_kaifazhebiaodan`  (
   `OID` int(11) NOT NULL,
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of frm_kaifazhebiaodan
@@ -387,7 +372,7 @@ DROP TABLE IF EXISTS `frm_keletest`;
 CREATE TABLE `frm_keletest`  (
   `OID` int(11) NOT NULL,
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of frm_keletest
@@ -400,7 +385,7 @@ DROP TABLE IF EXISTS `frm_keletest222`;
 CREATE TABLE `frm_keletest222`  (
   `OID` int(11) NOT NULL,
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of frm_keletest222
@@ -433,7 +418,7 @@ CREATE TABLE `frm_method`  (
   `MethodDoc_Url` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `FlowNo` varchar(4) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   PRIMARY KEY (`No`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '表单方法' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '表单方法' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of frm_method
@@ -447,7 +432,7 @@ CREATE TABLE `frm_peicanbudiaozhadan`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `OID` int(11) NOT NULL,
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of frm_peicanbudiaozhadan
@@ -465,7 +450,7 @@ CREATE TABLE `frm_qingjiadan`  (
   `Zhong` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '众',
   `F3333` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '3333',
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of frm_qingjiadan
@@ -482,7 +467,7 @@ DROP TABLE IF EXISTS `frm_shaguabiaodan`;
 CREATE TABLE `frm_shaguabiaodan`  (
   `OID` int(11) NOT NULL,
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of frm_shaguabiaodan
@@ -495,7 +480,7 @@ DROP TABLE IF EXISTS `frm_shuagua1`;
 CREATE TABLE `frm_shuagua1`  (
   `OID` int(11) NOT NULL,
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of frm_shuagua1
@@ -508,7 +493,7 @@ DROP TABLE IF EXISTS `frm_shuagua2`;
 CREATE TABLE `frm_shuagua2`  (
   `OID` int(11) NOT NULL,
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of frm_shuagua2
@@ -522,7 +507,7 @@ CREATE TABLE `frm_stationcreate`  (
   `FrmID` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '表单 - 主键',
   `FK_Station` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '可以创建岗位,主外键:对应物理表:Port_Station,表描述:岗位',
   PRIMARY KEY (`FrmID`, `FK_Station`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '单据岗位' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '单据岗位' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of frm_stationcreate
@@ -537,7 +522,7 @@ CREATE TABLE `frm_stationdept`  (
   `FK_Station` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '工作岗位,主外键:对应物理表:Port_Station,表描述:岗位',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '部门,主外键:对应物理表:Port_Dept,表描述:部门',
   PRIMARY KEY (`FK_Frm`, `FK_Station`, `FK_Dept`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '单据岗位部门' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '单据岗位部门' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of frm_stationdept
@@ -567,7 +552,7 @@ CREATE TABLE `frm_track`  (
   `NodeName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '节点名称',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'AtPara',
   PRIMARY KEY (`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '表单轨迹表' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '表单轨迹表' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of frm_track
@@ -584,7 +569,7 @@ CREATE TABLE `frm_xmjhsqs`  (
   `XMMC` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `BZ` varchar(3000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of frm_xmjhsqs
@@ -605,7 +590,7 @@ CREATE TABLE `frm_xmkxxfxbg`  (
   `PrjNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
   `GaiShu` varchar(3000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '概述',
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of frm_xmkxxfxbg
@@ -654,7 +639,7 @@ CREATE TABLE `frm_yusuanshenqing`  (
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '更新时间',
   `TianXieShuoMing_JFXQJAP` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '填写说明',
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of frm_yusuanshenqing
@@ -687,7 +672,7 @@ CREATE TABLE `gen_table`  (
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
   `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`table_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '代码生成业务表' ROW_FORMAT = Compact;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '代码生成业务表' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of gen_table
@@ -721,7 +706,7 @@ CREATE TABLE `gen_table_column`  (
   `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
   PRIMARY KEY (`column_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '代码生成业务表字段' ROW_FORMAT = Compact;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '代码生成业务表字段' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of gen_table_column
@@ -755,7 +740,7 @@ CREATE TABLE `gpm_menu`  (
   `EnName` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '对应的实体类',
   `AtPara` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'AtPara',
   PRIMARY KEY (`No`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of gpm_menu
@@ -775,7 +760,7 @@ CREATE TABLE `gpm_module`  (
   `OrgNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '组织编号',
   `SystemNo` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '隶属系统',
   PRIMARY KEY (`No`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of gpm_module
@@ -793,7 +778,7 @@ CREATE TABLE `gpm_system`  (
   `IsEnable` int(11) NULL DEFAULT 1 COMMENT '启用?',
   `Idx` int(11) NULL DEFAULT 0 COMMENT '显示顺序',
   PRIMARY KEY (`No`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of gpm_system
@@ -812,7 +797,7 @@ CREATE TABLE `nd105`  (
   `FK_Dept` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd105
@@ -856,7 +841,7 @@ CREATE TABLE `nd10rpt`  (
   `CGSM` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '采购说明',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `ND10Rpt_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd10rpt
@@ -887,7 +872,7 @@ CREATE TABLE `nd10track`  (
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd10track
@@ -935,7 +920,7 @@ CREATE TABLE `nd11rpt`  (
   `ZPMS` int(11) NULL DEFAULT 0 COMMENT '招聘人数',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `ND11Rpt_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd11rpt
@@ -966,7 +951,7 @@ CREATE TABLE `nd11track`  (
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd11track
@@ -997,7 +982,7 @@ CREATE TABLE `nd12rpt`  (
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `ND12Rpt_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd12rpt
@@ -1030,7 +1015,7 @@ CREATE TABLE `nd12track`  (
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd12track
@@ -1086,7 +1071,7 @@ CREATE TABLE `nd13rpt`  (
   `YSFS` int(11) NULL DEFAULT 0 COMMENT '印刷份数',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `ND13Rpt_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd13rpt
@@ -1118,7 +1103,7 @@ CREATE TABLE `nd13track`  (
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd13track
@@ -1174,7 +1159,7 @@ CREATE TABLE `nd14rpt`  (
   `FlowNote` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '流程信息',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `ND14Rpt_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd14rpt
@@ -1212,7 +1197,7 @@ CREATE TABLE `nd14track`  (
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd14track
@@ -1255,7 +1240,7 @@ CREATE TABLE `nd15rpt`  (
   `HYBT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '会议标题',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `ND15Rpt_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd15rpt
@@ -1287,7 +1272,7 @@ CREATE TABLE `nd15track`  (
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd15track
@@ -1323,7 +1308,7 @@ CREATE TABLE `nd16rpt`  (
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `ND16Rpt_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd16rpt
@@ -1355,7 +1340,7 @@ CREATE TABLE `nd16track`  (
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd16track
@@ -1412,7 +1397,7 @@ CREATE TABLE `nd17rpt`  (
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `ND17Rpt_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd17rpt
@@ -1444,7 +1429,7 @@ CREATE TABLE `nd17track`  (
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd17track
@@ -1476,7 +1461,7 @@ CREATE TABLE `nd1801dtl1`  (
   `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `ND1801Dtl1_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd1801dtl1
@@ -1531,7 +1516,7 @@ CREATE TABLE `nd18rpt`  (
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `ND18Rpt_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd18rpt
@@ -1568,7 +1553,7 @@ CREATE TABLE `nd18track`  (
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd18track
@@ -1639,7 +1624,7 @@ CREATE TABLE `nd19rpt`  (
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `ND19Rpt_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd19rpt
@@ -1674,7 +1659,7 @@ CREATE TABLE `nd19track`  (
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd19track
@@ -1748,7 +1733,7 @@ CREATE TABLE `nd1rpt`  (
   `FDS` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'fds',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `ND1Rpt_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd1rpt
@@ -1817,7 +1802,7 @@ CREATE TABLE `nd1track`  (
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd1track
@@ -1952,7 +1937,7 @@ CREATE TABLE `nd20rpt`  (
   `FlowNote` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '流程信息',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `ND20Rpt_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd20rpt
@@ -1999,7 +1984,7 @@ CREATE TABLE `nd20track`  (
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd20track
@@ -2074,7 +2059,7 @@ CREATE TABLE `nd21rpt`  (
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `ND21Rpt_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd21rpt
@@ -2109,7 +2094,7 @@ CREATE TABLE `nd21track`  (
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd21track
@@ -2145,7 +2130,7 @@ CREATE TABLE `nd2203`  (
   `LeiBieT` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '类别',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `ND2203_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd2203
@@ -2197,7 +2182,7 @@ CREATE TABLE `nd22rpt`  (
   `FlowNote` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '流程信息',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `ND22Rpt_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd22rpt
@@ -2252,7 +2237,7 @@ CREATE TABLE `nd23rpt`  (
   `FlowNote` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '流程信息',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `ND23Rpt_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd23rpt
@@ -2288,7 +2273,7 @@ CREATE TABLE `nd23track`  (
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd23track
@@ -2340,7 +2325,7 @@ CREATE TABLE `nd24rpt`  (
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `ND24Rpt_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd24rpt
@@ -2391,7 +2376,7 @@ CREATE TABLE `nd25rpt`  (
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `ND25Rpt_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd25rpt
@@ -2427,7 +2412,7 @@ CREATE TABLE `nd25track`  (
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd25track
@@ -2455,7 +2440,7 @@ CREATE TABLE `nd2801dtl1`  (
   `QJLX` int(11) NULL DEFAULT 0 COMMENT '请假类型',
   `FWFS` int(11) NULL DEFAULT 0 COMMENT '服务方式',
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd2801dtl1
@@ -2510,7 +2495,7 @@ CREATE TABLE `nd2rpt`  (
   `FlowNote` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '流程信息',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `ND2Rpt_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd2rpt
@@ -2554,7 +2539,7 @@ CREATE TABLE `nd2track`  (
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd2track
@@ -2613,7 +2598,7 @@ CREATE TABLE `nd31track`  (
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd31track
@@ -2655,7 +2640,7 @@ CREATE TABLE `nd32rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd32rpt
@@ -2686,7 +2671,7 @@ CREATE TABLE `nd32track`  (
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd32track
@@ -2736,7 +2721,7 @@ CREATE TABLE `nd33rpt`  (
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `ND33Rpt_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd33rpt
@@ -2768,7 +2753,7 @@ CREATE TABLE `nd33track`  (
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd33track
@@ -2810,7 +2795,7 @@ CREATE TABLE `nd34rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd34rpt
@@ -2841,7 +2826,7 @@ CREATE TABLE `nd34track`  (
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd34track
@@ -2883,7 +2868,7 @@ CREATE TABLE `nd35rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd35rpt
@@ -2914,7 +2899,7 @@ CREATE TABLE `nd35track`  (
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd35track
@@ -2956,7 +2941,7 @@ CREATE TABLE `nd36rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd36rpt
@@ -2987,7 +2972,7 @@ CREATE TABLE `nd36track`  (
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd36track
@@ -3029,7 +3014,7 @@ CREATE TABLE `nd37rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd37rpt
@@ -3060,7 +3045,7 @@ CREATE TABLE `nd37track`  (
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd37track
@@ -3102,7 +3087,7 @@ CREATE TABLE `nd38rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd38rpt
@@ -3133,7 +3118,7 @@ CREATE TABLE `nd38track`  (
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd38track
@@ -3175,7 +3160,7 @@ CREATE TABLE `nd39rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd39rpt
@@ -3205,7 +3190,7 @@ CREATE TABLE `nd39track`  (
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd39track
@@ -3266,7 +3251,7 @@ CREATE TABLE `nd3rpt`  (
   `FlowNote` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '流程信息',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `ND3Rpt_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd3rpt
@@ -3305,7 +3290,7 @@ CREATE TABLE `nd3track`  (
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd3track
@@ -3336,7 +3321,7 @@ CREATE TABLE `nd401dtl1`  (
   `Rec` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
   `ZiFuXing` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '字符型',
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd401dtl1
@@ -3378,7 +3363,7 @@ CREATE TABLE `nd40rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd40rpt
@@ -3408,7 +3393,7 @@ CREATE TABLE `nd40track`  (
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd40track
@@ -3450,7 +3435,7 @@ CREATE TABLE `nd41rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd41rpt
@@ -3480,7 +3465,7 @@ CREATE TABLE `nd41track`  (
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd41track
@@ -3522,7 +3507,7 @@ CREATE TABLE `nd42rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd42rpt
@@ -3553,7 +3538,7 @@ CREATE TABLE `nd42track`  (
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd42track
@@ -3595,7 +3580,7 @@ CREATE TABLE `nd43rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd43rpt
@@ -3625,7 +3610,7 @@ CREATE TABLE `nd43track`  (
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd43track
@@ -3667,7 +3652,7 @@ CREATE TABLE `nd44rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd44rpt
@@ -3697,7 +3682,7 @@ CREATE TABLE `nd44track`  (
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd44track
@@ -3739,7 +3724,7 @@ CREATE TABLE `nd45rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd45rpt
@@ -3769,7 +3754,7 @@ CREATE TABLE `nd45track`  (
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd45track
@@ -3811,7 +3796,7 @@ CREATE TABLE `nd46rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd46rpt
@@ -3841,7 +3826,7 @@ CREATE TABLE `nd46track`  (
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd46track
@@ -3883,7 +3868,7 @@ CREATE TABLE `nd47rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd47rpt
@@ -3913,7 +3898,7 @@ CREATE TABLE `nd47track`  (
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd47track
@@ -3955,7 +3940,7 @@ CREATE TABLE `nd48rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd48rpt
@@ -3985,7 +3970,7 @@ CREATE TABLE `nd48track`  (
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd48track
@@ -4027,7 +4012,7 @@ CREATE TABLE `nd49rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd49rpt
@@ -4057,7 +4042,7 @@ CREATE TABLE `nd49track`  (
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd49track
@@ -4108,7 +4093,7 @@ CREATE TABLE `nd4rpt`  (
   `ShenQingRen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `ND4Rpt_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd4rpt
@@ -4143,7 +4128,7 @@ CREATE TABLE `nd4track`  (
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd4track
@@ -4192,7 +4177,7 @@ CREATE TABLE `nd50rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd50rpt
@@ -4222,7 +4207,7 @@ CREATE TABLE `nd50track`  (
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd50track
@@ -4264,7 +4249,7 @@ CREATE TABLE `nd51rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd51rpt
@@ -4294,7 +4279,7 @@ CREATE TABLE `nd51track`  (
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd51track
@@ -4336,7 +4321,7 @@ CREATE TABLE `nd52rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd52rpt
@@ -4366,7 +4351,7 @@ CREATE TABLE `nd52track`  (
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd52track
@@ -4408,7 +4393,7 @@ CREATE TABLE `nd53rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd53rpt
@@ -4439,7 +4424,7 @@ CREATE TABLE `nd53track`  (
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   PRIMARY KEY (`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd53track
@@ -4481,7 +4466,7 @@ CREATE TABLE `nd54rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd54rpt
@@ -4512,7 +4497,7 @@ CREATE TABLE `nd54track`  (
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   PRIMARY KEY (`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd54track
@@ -4554,7 +4539,7 @@ CREATE TABLE `nd55rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd55rpt
@@ -4585,7 +4570,7 @@ CREATE TABLE `nd55track`  (
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   PRIMARY KEY (`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd55track
@@ -4627,7 +4612,7 @@ CREATE TABLE `nd56rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd56rpt
@@ -4658,7 +4643,7 @@ CREATE TABLE `nd56track`  (
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   PRIMARY KEY (`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd56track
@@ -4700,7 +4685,7 @@ CREATE TABLE `nd57rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd57rpt
@@ -4731,7 +4716,7 @@ CREATE TABLE `nd57track`  (
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   PRIMARY KEY (`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd57track
@@ -4773,7 +4758,7 @@ CREATE TABLE `nd58rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd58rpt
@@ -4804,10 +4789,40 @@ CREATE TABLE `nd58track`  (
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   PRIMARY KEY (`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd58track
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for nd59track
+-- ----------------------------
+DROP TABLE IF EXISTS `nd59track`;
+CREATE TABLE `nd59track`  (
+  `MyPK` int(11) NOT NULL DEFAULT 0 COMMENT 'MyPK',
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
+  `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
+  `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
+  `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
+  `EmpFrom` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
+  `EmpFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
+  `EmpTo` varchar(2000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到人员',
+  `EmpToT` varchar(2000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到人员(名称)',
+  `RDT` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '日期',
+  `WorkTimeSpan` float NULL DEFAULT NULL COMMENT '时间流程时长(天)',
+  `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
+  `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
+  `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
+  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
+
+-- ----------------------------
+-- Records of nd59track
 -- ----------------------------
 
 -- ----------------------------
@@ -4855,7 +4870,7 @@ CREATE TABLE `nd5rpt`  (
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `ND5Rpt_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd5rpt
@@ -4889,7 +4904,7 @@ CREATE TABLE `nd5track`  (
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd5track
@@ -4940,7 +4955,7 @@ CREATE TABLE `nd602`  (
   `CDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `ND602_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd602
@@ -4969,7 +4984,7 @@ CREATE TABLE `nd603dtl1`  (
   `XSRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '销售日期',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `ND603Dtl1_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd603dtl1
@@ -4978,6 +4993,78 @@ INSERT INTO `nd603dtl1` VALUES (121, '120', 120, '2023-02-28 10:29', 'zhangyifan
 INSERT INTO `nd603dtl1` VALUES (122, '120', 120, '2023-02-28 10:29', 'zhoushengyu', 1, 7, 8, 9, '周升雨', '2023-02-28');
 INSERT INTO `nd603dtl1` VALUES (124, '120', 120, '2023-02-28 10:28', 'shi2', 2, 3, 4, 5, '张猛', '2023-02-28');
 INSERT INTO `nd603dtl1` VALUES (608673279, '285229537', 285229537, '2023-04-06 15:42', 'zhangyifan', 0, 0, 0, 0, '张一帆', '2023-04-06');
+
+-- ----------------------------
+-- Table structure for nd60rpt
+-- ----------------------------
+DROP TABLE IF EXISTS `nd60rpt`;
+CREATE TABLE `nd60rpt`  (
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
+  `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
+  `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
+  `PEmp` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '调起子流程的人员',
+  `PrjNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
+  `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
+  `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
+  `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
+  `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
+  `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参与人',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
+  `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
+  `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
+  `OID` int(11) NOT NULL,
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
+  `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
+  `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Emps',
+  `FK_Dept` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门',
+  `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
+  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
+  `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
+  `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
+  `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
+  PRIMARY KEY (`OID`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of nd60rpt
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for nd60track
+-- ----------------------------
+DROP TABLE IF EXISTS `nd60track`;
+CREATE TABLE `nd60track`  (
+  `MyPK` int(11) NOT NULL DEFAULT 0 COMMENT 'MyPK',
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
+  `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
+  `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
+  `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
+  `EmpFrom` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
+  `EmpFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
+  `EmpTo` varchar(2000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到人员',
+  `EmpToT` varchar(2000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到人员(名称)',
+  `RDT` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '日期',
+  `WorkTimeSpan` float NULL DEFAULT NULL COMMENT '时间流程时长(天)',
+  `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
+  `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
+  `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
+  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of nd60track
+-- ----------------------------
 
 -- ----------------------------
 -- Table structure for nd6rpt
@@ -5023,7 +5110,7 @@ CREATE TABLE `nd6rpt`  (
   `CDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `ND6Rpt_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd6rpt
@@ -5057,7 +5144,7 @@ CREATE TABLE `nd6track`  (
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd6track
@@ -5098,7 +5185,7 @@ CREATE TABLE `nd702`  (
   `TianXieRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '填写日期',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `ND702_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd702
@@ -5129,7 +5216,7 @@ CREATE TABLE `nd703`  (
   `TianXieRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '填写日期',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `ND703_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd703
@@ -5160,7 +5247,7 @@ CREATE TABLE `nd704`  (
   `TianXieRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '填写日期',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `ND704_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd704
@@ -5183,7 +5270,7 @@ CREATE TABLE `nd705dtl1`  (
   `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `ND705Dtl1_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd705dtl1
@@ -5233,7 +5320,7 @@ CREATE TABLE `nd7rpt`  (
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `ND7Rpt_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd7rpt
@@ -5266,7 +5353,7 @@ CREATE TABLE `nd7track`  (
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd7track
@@ -5322,7 +5409,7 @@ CREATE TABLE `nd8rpt`  (
   `XMMC` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '项目名称',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `ND8Rpt_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd8rpt
@@ -5356,7 +5443,7 @@ CREATE TABLE `nd8track`  (
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd8track
@@ -5410,7 +5497,7 @@ CREATE TABLE `nd9rpt`  (
   `XMMC` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '项目名称',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `ND9Rpt_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd9rpt
@@ -5441,7 +5528,7 @@ CREATE TABLE `nd9track`  (
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of nd9track
@@ -5460,7 +5547,7 @@ CREATE TABLE `port_org`  (
   `AdminerName` varchar(60) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '管理员名称',
   `Idx` int(11) NULL DEFAULT NULL COMMENT '排序',
   PRIMARY KEY (`No`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '独立组织' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '独立组织' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of port_org
@@ -5474,7 +5561,7 @@ CREATE TABLE `port_orgadminer`  (
   `OrgNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '组织 - 主键',
   `FK_Emp` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '管理员,主外键:对应物理表:Port_Emp,表描述:用户',
   PRIMARY KEY (`OrgNo`, `FK_Emp`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '组织管理员' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '组织管理员' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of port_orgadminer
@@ -5490,7 +5577,7 @@ CREATE TABLE `port_stationtype`  (
   `Idx` int(11) NULL DEFAULT NULL COMMENT '顺序',
   `OrgNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '组织机构编号',
   PRIMARY KEY (`No`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '岗位类型' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '岗位类型' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of port_stationtype
@@ -5509,7 +5596,7 @@ CREATE TABLE `port_team`  (
   `FK_TeamType` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型,外键:对应物理表:Port_TeamType,表描述:用户组类型',
   `Idx` int(11) NULL DEFAULT NULL COMMENT '显示顺序',
   PRIMARY KEY (`No`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '用户组' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '用户组' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of port_team
@@ -5523,7 +5610,7 @@ CREATE TABLE `port_teamemp`  (
   `FK_Team` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '用户组 - 主键',
   `FK_Emp` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '人员,主外键:对应物理表:Port_Emp,表描述:用户',
   PRIMARY KEY (`FK_Team`, `FK_Emp`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '用户组人员' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '用户组人员' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of port_teamemp
@@ -5538,7 +5625,7 @@ CREATE TABLE `port_teamtype`  (
   `Name` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   `Idx` int(11) NULL DEFAULT NULL COMMENT '顺序',
   PRIMARY KEY (`No`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '用户组类型' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '用户组类型' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of port_teamtype
@@ -5560,7 +5647,7 @@ CREATE TABLE `port_token`  (
   `SheBei` int(11) NULL DEFAULT 0 COMMENT '0=PC,1=移动',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `Port_Token_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of port_token
@@ -5617,7 +5704,7 @@ CREATE TABLE `pub_nd`  (
   `No` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号 - 主键',
   `Name` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   PRIMARY KEY (`No`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '年度' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '年度' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of pub_nd
@@ -5631,7 +5718,7 @@ CREATE TABLE `pub_ny`  (
   `No` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号 - 主键',
   `Name` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '名称',
   PRIMARY KEY (`No`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '月份' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '月份' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of pub_ny
@@ -5645,7 +5732,7 @@ CREATE TABLE `pub_yf`  (
   `No` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号 - 主键',
   `Name` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   PRIMARY KEY (`No`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '月份' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '月份' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of pub_yf
@@ -5670,7 +5757,7 @@ CREATE TABLE `qrtz_fired_triggers`  (
   `is_nonconcurrent` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '是否并发',
   `requests_recovery` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '是否接受恢复执行',
   PRIMARY KEY (`sched_name`, `entry_id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '已触发的触发器表' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '已触发的触发器表' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of qrtz_fired_triggers
@@ -5684,7 +5771,7 @@ CREATE TABLE `qrtz_locks`  (
   `sched_name` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '调度名称',
   `lock_name` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '悲观锁名称',
   PRIMARY KEY (`sched_name`, `lock_name`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '存储的悲观锁信息表' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '存储的悲观锁信息表' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of qrtz_locks
@@ -5708,7 +5795,7 @@ CREATE TABLE `sys_config`  (
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
   `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`config_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 11 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '参数配置表' ROW_FORMAT = Compact;
+) ENGINE = InnoDB AUTO_INCREMENT = 11 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '参数配置表' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_config
@@ -5744,7 +5831,7 @@ CREATE TABLE `sys_dept`  (
   `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
   PRIMARY KEY (`dept_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1100 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '部门表' ROW_FORMAT = Compact;
+) ENGINE = InnoDB AUTO_INCREMENT = 1100 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '部门表' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_dept
@@ -5785,7 +5872,7 @@ CREATE TABLE `sys_dict_data`  (
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
   `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`dict_code`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 30 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '字典数据表' ROW_FORMAT = Compact;
+) ENGINE = InnoDB AUTO_INCREMENT = 30 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '字典数据表' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_dict_data
@@ -5836,7 +5923,7 @@ CREATE TABLE `sys_dict_type`  (
   `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`dict_id`) USING BTREE,
   UNIQUE INDEX `dict_type`(`dict_type`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 11 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '字典类型表' ROW_FORMAT = Compact;
+) ENGINE = InnoDB AUTO_INCREMENT = 11 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '字典类型表' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_dict_type
@@ -5866,7 +5953,7 @@ CREATE TABLE `sys_docfile`  (
   `D3` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'D3',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `Sys_DocFile_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '备注字段文件管理者' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '备注字段文件管理者' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_docfile
@@ -5945,7 +6032,7 @@ CREATE TABLE `sys_encfg`  (
   `FieldGroupDisplayMode` int(11) NULL DEFAULT 1 COMMENT '字段分组显示模式',
   PRIMARY KEY (`No`) USING BTREE,
   INDEX `Sys_EnCfg_No`(`No`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '实体配置' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '实体配置' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_encfg
@@ -6001,7 +6088,7 @@ CREATE TABLE `sys_enum`  (
   `RefPK` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'RefPK',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `Sys_Enum_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '枚举数据' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '枚举数据' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_enum
@@ -6959,7 +7046,7 @@ CREATE TABLE `sys_enummain`  (
   `EnumType` int(11) NULL DEFAULT 0 COMMENT '枚举类型',
   PRIMARY KEY (`No`) USING BTREE,
   INDEX `Sys_EnumMain_No`(`No`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '枚举注册' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '枚举注册' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_enummain
@@ -6988,7 +7075,7 @@ CREATE TABLE `sys_enver`  (
   `DBJSON` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `Sys_EnVer_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '实体版本号' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '实体版本号' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_enver
@@ -7086,7 +7173,7 @@ CREATE TABLE `sys_enverdtl`  (
   `MyVal` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '数据值',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `Sys_EnVerDtl_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '版本明细' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '版本明细' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_enverdtl
@@ -7114,7 +7201,7 @@ CREATE TABLE `sys_filemanager`  (
   `Doc` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '内容',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `Sys_FileManager_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '文件管理者' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '文件管理者' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_filemanager
@@ -7135,7 +7222,7 @@ CREATE TABLE `sys_formtree`  (
   `FK_Flow` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '流程编号',
   PRIMARY KEY (`No`) USING BTREE,
   INDEX `Sys_FormTree_No`(`No`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '表单目录' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '表单目录' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_formtree
@@ -7200,7 +7287,7 @@ CREATE TABLE `sys_frmattachment`  (
   `IsDtlAth` int(11) NULL DEFAULT 0 COMMENT '是否是从表附件',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `Sys_FrmAttachment_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '附件' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '附件' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_frmattachment
@@ -7261,7 +7348,7 @@ CREATE TABLE `sys_frmattachmentdb`  (
   `AtPara` varchar(3000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'AtPara',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `Sys_FrmAttachmentDB_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '附件数据存储' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '附件数据存储' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_frmattachmentdb
@@ -7313,7 +7400,7 @@ CREATE TABLE `sys_frmbtn`  (
   `GroupID` int(11) NULL DEFAULT 0 COMMENT '所在分组',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `Sys_FrmBtn_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '按钮' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '按钮' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_frmbtn
@@ -7334,7 +7421,7 @@ CREATE TABLE `sys_frmdbremark`  (
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `Sys_FrmDBRemark_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '数据批阅' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '数据批阅' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_frmdbremark
@@ -7358,7 +7445,7 @@ CREATE TABLE `sys_frmdbver`  (
   `KeyOfEn` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '章节字段有效',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `Sys_FrmDBVer_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '数据版本' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '数据版本' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_frmdbver
@@ -7382,7 +7469,7 @@ CREATE TABLE `sys_frmeledb`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'AtPara',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `Sys_FrmEleDB_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '表单元素扩展DB' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '表单元素扩展DB' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_frmeledb
@@ -7424,7 +7511,7 @@ CREATE TABLE `sys_frmevent`  (
   `DoDocT` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '执行内容',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `Sys_FrmEvent_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '外部自定义事件(表单,从表,流程,节点)' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '外部自定义事件(表单,从表,流程,节点)' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_frmevent
@@ -7466,7 +7553,7 @@ CREATE TABLE `sys_frmimg`  (
   `Y` float(11, 2) NULL DEFAULT 5.00 COMMENT 'Y',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `Sys_FrmImg_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '图片' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '图片' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_frmimg
@@ -7503,7 +7590,7 @@ CREATE TABLE `sys_frmimgath`  (
   `RowSpan` int(11) NULL DEFAULT 1 COMMENT '行数',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `Sys_FrmImgAth_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '图片附件' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '图片附件' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_frmimgath
@@ -7532,7 +7619,7 @@ CREATE TABLE `sys_frmimgathdb`  (
   `MyNote` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '备注',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `Sys_FrmImgAthDB_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '剪切图片附件数据存储' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '剪切图片附件数据存储' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_frmimgathdb
@@ -7557,7 +7644,7 @@ CREATE TABLE `sys_frmlab`  (
   `IsItalic` int(11) NULL DEFAULT NULL COMMENT '是否斜体',
   `GUID` varchar(128) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
   PRIMARY KEY (`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '标签' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '标签' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_frmlab
@@ -7588,7 +7675,7 @@ CREATE TABLE `sys_frmline`  (
   `BorderColor` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '颜色',
   `GUID` varchar(128) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '初始的GUID',
   PRIMARY KEY (`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '线' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '线' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_frmline
@@ -7640,7 +7727,7 @@ CREATE TABLE `sys_frmlink`  (
   `GroupID` int(11) NULL DEFAULT NULL COMMENT '显示的分组',
   `GroupIDText` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '显示的分组',
   PRIMARY KEY (`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '超连接' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '超连接' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_frmlink
@@ -7665,7 +7752,7 @@ CREATE TABLE `sys_frmprinttemplate`  (
   `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `Sys_FrmPrintTemplate_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '打印模板' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '打印模板' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_frmprinttemplate
@@ -7693,7 +7780,7 @@ CREATE TABLE `sys_frmrb`  (
   `GUID` varchar(128) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'GUID',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `Sys_FrmRB_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '单选框' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '单选框' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_frmrb
@@ -7781,7 +7868,7 @@ CREATE TABLE `sys_frmsln`  (
   `DefVal` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '默认值',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `Sys_FrmSln_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '表单字段方案' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '表单字段方案' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_frmsln
@@ -7800,7 +7887,7 @@ CREATE TABLE `sys_glovar`  (
   `Idx` int(11) NULL DEFAULT 0 COMMENT '顺序号',
   PRIMARY KEY (`No`) USING BTREE,
   INDEX `Sys_GloVar_No`(`No`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '全局变量' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '全局变量' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_glovar
@@ -7843,7 +7930,7 @@ CREATE TABLE `sys_groupenstemplate`  (
   `Rec` varchar(90) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `Sys_GroupEnsTemplate_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '报表模板' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '报表模板' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_groupenstemplate
@@ -7870,7 +7957,7 @@ CREATE TABLE `sys_groupfield`  (
   `NameJP` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '日文',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `Sys_GroupField_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '傻瓜表单分组' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '傻瓜表单分组' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_groupfield
@@ -8286,6 +8373,9 @@ INSERT INTO `sys_groupfield` VALUES (1313, '基础信息', 'ND5801', '', '', 0, 
 INSERT INTO `sys_groupfield` VALUES (1315, '基础信息', 'ND5802', '', '', 0, 0, 1, '', '', '', '', '', '');
 INSERT INTO `sys_groupfield` VALUES (1317, '基础信息', 'ND58Rpt', '', '', 0, 0, 1, '', '', '', '', '', '');
 INSERT INTO `sys_groupfield` VALUES (1319, '流程信息', 'ND58Rpt', '', '', 0, 0, 2, '', '', '', '', '', '');
+INSERT INTO `sys_groupfield` VALUES (1321, '基本信息', 'ND5901', '', '', 0, 0, 1, '', '', '', '', '', '');
+INSERT INTO `sys_groupfield` VALUES (1323, '基本信息', 'ND6001', '', '', 0, 0, 1, '', '', '', '', '', '');
+INSERT INTO `sys_groupfield` VALUES (1325, '流程信息', 'ND60Rpt', '', '', 0, 0, 1, '', '', '', '', '', '');
 
 -- ----------------------------
 -- Table structure for sys_job
@@ -8306,7 +8396,7 @@ CREATE TABLE `sys_job`  (
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
   `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '备注信息',
   PRIMARY KEY (`job_id`, `job_name`, `job_group`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 4 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '定时任务调度表' ROW_FORMAT = Compact;
+) ENGINE = InnoDB AUTO_INCREMENT = 4 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '定时任务调度表' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_job
@@ -8329,7 +8419,7 @@ CREATE TABLE `sys_job_log`  (
   `exception_info` varchar(2000) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '异常信息',
   `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
   PRIMARY KEY (`job_log_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '定时任务调度日志表' ROW_FORMAT = Compact;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '定时任务调度日志表' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_job_log
@@ -8348,7 +8438,7 @@ CREATE TABLE `sys_langue`  (
   `SortKey` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类别PK',
   `Val` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '语言值',
   PRIMARY KEY (`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '语言定义' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '语言定义' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_langue
@@ -8371,7 +8461,7 @@ CREATE TABLE `sys_logininfor`  (
   PRIMARY KEY (`info_id`) USING BTREE,
   INDEX `idx_sys_logininfor_s`(`status`) USING BTREE,
   INDEX `idx_sys_logininfor_lt`(`login_time`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 497 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '系统访问记录' ROW_FORMAT = Compact;
+) ENGINE = InnoDB AUTO_INCREMENT = 499 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '系统访问记录' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_logininfor
@@ -8773,6 +8863,8 @@ INSERT INTO `sys_logininfor` VALUES (493, 'admin', '127.0.0.1', '内网IP', 'Chr
 INSERT INTO `sys_logininfor` VALUES (494, 'admin', '113.56.42.14', 'XX XX', 'Chrome 12', 'Windows 10', '0', '登录成功', '2023-12-28 20:38:46');
 INSERT INTO `sys_logininfor` VALUES (495, 'admin', '59.53.175.246', 'XX XX', 'Chrome 12', 'Windows 10', '0', '登录成功', '2023-12-29 09:14:47');
 INSERT INTO `sys_logininfor` VALUES (496, 'admin', '27.211.7.148', 'XX XX', 'Chrome 9', 'Windows 10', '0', '登录成功', '2023-12-29 10:02:13');
+INSERT INTO `sys_logininfor` VALUES (497, 'admin', '127.0.0.1', '内网IP', 'Chrome 12', 'Windows 10', '0', '退出成功', '2023-12-29 19:03:42');
+INSERT INTO `sys_logininfor` VALUES (498, 'admin', '127.0.0.1', '内网IP', 'Chrome 12', 'Windows 10', '0', '登录成功', '2023-12-29 19:03:53');
 
 -- ----------------------------
 -- Table structure for sys_mapattr
@@ -8846,7 +8938,7 @@ CREATE TABLE `sys_mapattr`  (
   `NameJP` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '日文',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `Sys_MapAttr_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '流程进度图' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '流程进度图' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_mapattr
@@ -12235,6 +12327,25 @@ INSERT INTO `sys_mapattr` VALUES ('ND58Rpt_SQRQ', 'ND58Rpt', 'SQRQ', '申请日�
 INSERT INTO `sys_mapattr` VALUES ('ND58Rpt_Title', 'ND58Rpt', 'Title', '标题', '', 1, 0, 1, 0, 100, 23, 0, 200, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', '', '', '', 1, 1, 1, '1313', 1, '0', '0', 8, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
 INSERT INTO `sys_mapattr` VALUES ('ND58Rpt_WFSta', 'ND58Rpt', 'WFSta', '状态', '', 1, 1, 2, 1, 100, 23, 0, 1000, 'WFSta', '', '', 0, 1, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '1317', 1, '0', '0', -1, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
 INSERT INTO `sys_mapattr` VALUES ('ND58Rpt_WFState', 'ND58Rpt', 'WFState', '流程状态', '', 1, 1, 2, 1, 100, 23, 0, 1000, 'WFState', '', '', 0, 1, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '1319', 1, '0', '0', -1, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND5901_Emps', 'ND5901', 'Emps', 'Emps', '', 1, 0, 1, 0, 100, 23, 0, 8000, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 5, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND5901_FID', 'ND5901', 'FID', 'FID', '0', 1, 0, 2, 0, 100, 23, 0, 300, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 2, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND5901_FK_Dept', 'ND5901', 'FK_Dept', '操作员部门', '', 1, 0, 1, 0, 100, 23, 0, 50, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 6, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND5901_FK_DeptName', 'ND5901', 'FK_DeptName', '操作员部门名称', '', 1, 0, 1, 0, 100, 23, 0, 50, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 7, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND5901_FK_NY', 'ND5901', 'FK_NY', '年月', '', 1, 0, 1, 0, 100, 23, 0, 7, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 9, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND5901_OID', 'ND5901', 'OID', 'WorkID', '0', 1, 0, 2, 0, 100, 23, 0, 300, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 2, '', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 1, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND5901_RDT', 'ND5901', 'RDT', '接受时间', '@RDT', 1, 0, 7, 0, 165, 23, 0, 40, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '1', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 3, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND5901_Rec', 'ND5901', 'Rec', '完成时间', '@RDT', 1, 0, 7, 0, 165, 23, 0, 40, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '1', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 4, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND5901_SQDept', 'ND5901', 'SQDept', '申请人部门', '@WebUser.FK_DeptName', 1, 0, 1, 0, 100, 23, 0, 300, '', '', '', 0, 1, 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', '', '', '', 3, 1, 1, '1321', 1, '0', '0', 12, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND5901_SQR', 'ND5901', 'SQR', '申请人', '@WebUser.Name', 1, 0, 1, 0, 100, 23, 0, 300, '', '', '', 0, 1, 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', '', '', '', 1, 1, 1, '1321', 1, '0', '0', 10, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND5901_SQRQ', 'ND5901', 'SQRQ', '申请日期', '@RDT', 1, 0, 7, 0, 165, 23, 0, 300, '', '', '', 0, 1, 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', '', '', '', 1, 1, 1, '1321', 1, '0', '0', 11, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND5901_Title', 'ND5901', 'Title', '标题', '', 1, 0, 1, 0, 100, 23, 0, 200, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 8, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND5902_Emps', 'ND5902', 'Emps', 'Emps', '', 1, 0, 1, 0, 100, 23, 0, 8000, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 5, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND5902_FID', 'ND5902', 'FID', 'FID', '0', 1, 0, 2, 0, 100, 23, 0, 300, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 2, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND5902_FK_Dept', 'ND5902', 'FK_Dept', '操作员部门', '', 1, 0, 1, 0, 100, 23, 0, 50, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 6, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND5902_FK_DeptName', 'ND5902', 'FK_DeptName', '操作员部门名称', '', 1, 0, 1, 0, 100, 23, 0, 50, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 7, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND5902_OID', 'ND5902', 'OID', 'WorkID', '0', 1, 0, 2, 0, 100, 23, 0, 300, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 2, '', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 1, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND5902_RDT', 'ND5902', 'RDT', '接受时间', '@RDT', 1, 0, 7, 0, 165, 23, 0, 40, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '1', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 3, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND5902_Rec', 'ND5902', 'Rec', '发起时间', '@RDT', 1, 0, 7, 0, 165, 23, 0, 40, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '1', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 4, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
 INSERT INTO `sys_mapattr` VALUES ('ND5Rpt_AtPara', 'ND5Rpt', 'AtPara', '参数', '', 1, 0, 1, 0, 100, 23, 0, 4000, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '555', 1, '0', '0', -100, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
 INSERT INTO `sys_mapattr` VALUES ('ND5Rpt_BillNo', 'ND5Rpt', 'BillNo', '单据编号', '', 1, 0, 1, 0, 100, 23, 0, 100, '', '', '', 0, 1, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '555', 1, '0', '0', -1, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
 INSERT INTO `sys_mapattr` VALUES ('ND5Rpt_CDT', 'ND5Rpt', 'CDT', '活动时间', '@RDT', 1, 0, 7, 0, 145, 23, 0, 300, '', '', '', 0, 0, 0, 0, 0, 0, 1, 0, 0, '', 1, '1', '', '', '', '', 1, 1, 1, '553', 1, '0', '0', 1001, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
@@ -12273,6 +12384,25 @@ INSERT INTO `sys_mapattr` VALUES ('ND5Rpt_WFState', 'ND5Rpt', 'WFState', '流程
 INSERT INTO `sys_mapattr` VALUES ('ND5Rpt_WJBT', 'ND5Rpt', 'WJBT', '文件标题', '', 1, 0, 1, 0, 100, 23, 0, 50, '', '', '', 0, 1, 0, 0, 1, 0, 0, 0, 0, '', 0, '', '', '', '', '', 1, 1, 1, '567', 1, '0', '0', 1006, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
 INSERT INTO `sys_mapattr` VALUES ('ND5Rpt_YSFS', 'ND5Rpt', 'YSFS', '印刷份数', '0', 1, 1, 2, 1, 100, 23, 0, 300, 'YSFS', '', '', 0, 1, 0, 0, 1, 0, 0, 0, 0, '', 0, '', '', '', '', '', 1, 1, 1, '567', 1, '0', '0', 1007, '0', '@RBShowModel=3', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
 INSERT INTO `sys_mapattr` VALUES ('ND5Rpt_ZSDANW', 'ND5Rpt', 'ZSDANW', '主送单位', '', 1, 0, 1, 0, 100, 23, 0, 50, '', '', '', 0, 1, 0, 0, 1, 0, 0, 0, 0, '', 0, '', '', '', '', '', 1, 1, 1, '567', 1, '0', '0', 1, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND6001_Emps', 'ND6001', 'Emps', 'Emps', '', 1, 0, 1, 0, 100, 23, 0, 8000, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 5, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND6001_FID', 'ND6001', 'FID', 'FID', '0', 1, 0, 2, 0, 100, 23, 0, 300, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 2, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND6001_FK_Dept', 'ND6001', 'FK_Dept', '操作员部门', '', 1, 0, 1, 0, 100, 23, 0, 50, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 6, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND6001_FK_DeptName', 'ND6001', 'FK_DeptName', '操作员部门名称', '', 1, 0, 1, 0, 100, 23, 0, 50, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 7, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND6001_FK_NY', 'ND6001', 'FK_NY', '年月', '', 1, 0, 1, 0, 100, 23, 0, 7, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 9, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND6001_OID', 'ND6001', 'OID', 'WorkID', '0', 1, 0, 2, 0, 100, 23, 0, 300, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 2, '', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 1, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND6001_RDT', 'ND6001', 'RDT', '接受时间', '@RDT', 1, 0, 7, 0, 165, 23, 0, 40, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '1', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 3, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND6001_Rec', 'ND6001', 'Rec', '完成时间', '@RDT', 1, 0, 7, 0, 165, 23, 0, 40, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '1', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 4, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND6001_SQDept', 'ND6001', 'SQDept', '申请人部门', '@WebUser.FK_DeptName', 1, 0, 1, 0, 100, 23, 0, 300, '', '', '', 0, 1, 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', '', '', '', 3, 1, 1, '1323', 1, '0', '0', 12, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND6001_SQR', 'ND6001', 'SQR', '申请人', '@WebUser.Name', 1, 0, 1, 0, 100, 23, 0, 300, '', '', '', 0, 1, 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', '', '', '', 1, 1, 1, '1323', 1, '0', '0', 10, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND6001_SQRQ', 'ND6001', 'SQRQ', '申请日期', '@RDT', 1, 0, 7, 0, 165, 23, 0, 300, '', '', '', 0, 1, 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', '', '', '', 1, 1, 1, '1323', 1, '0', '0', 11, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND6001_Title', 'ND6001', 'Title', '标题', '', 1, 0, 1, 0, 100, 23, 0, 200, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 8, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND6002_Emps', 'ND6002', 'Emps', 'Emps', '', 1, 0, 1, 0, 100, 23, 0, 8000, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 5, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND6002_FID', 'ND6002', 'FID', 'FID', '0', 1, 0, 2, 0, 100, 23, 0, 300, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 2, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND6002_FK_Dept', 'ND6002', 'FK_Dept', '操作员部门', '', 1, 0, 1, 0, 100, 23, 0, 50, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 6, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND6002_FK_DeptName', 'ND6002', 'FK_DeptName', '操作员部门名称', '', 1, 0, 1, 0, 100, 23, 0, 50, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 7, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND6002_OID', 'ND6002', 'OID', 'WorkID', '0', 1, 0, 2, 0, 100, 23, 0, 300, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 2, '', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 1, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND6002_RDT', 'ND6002', 'RDT', '接受时间', '@RDT', 1, 0, 7, 0, 165, 23, 0, 40, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '1', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 3, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND6002_Rec', 'ND6002', 'Rec', '发起时间', '@RDT', 1, 0, 7, 0, 165, 23, 0, 40, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '1', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 4, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
 INSERT INTO `sys_mapattr` VALUES ('ND601_AtPara', 'ND601', 'AtPara', '参数', '', 1, 0, 1, 0, 100, 23, 0, 4000, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '200', 1, '0', '0', -100, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
 INSERT INTO `sys_mapattr` VALUES ('ND601_Emps', 'ND601', 'Emps', 'Emps', '', 1, 0, 1, 0, 100, 23, 0, 8000, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '200', 1, '0', '0', 5, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
 INSERT INTO `sys_mapattr` VALUES ('ND601_FID', 'ND601', 'FID', 'FID', '0', 1, 0, 2, 0, 100, 23, 0, 300, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '200', 1, '0', '0', 2, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
@@ -12332,6 +12462,36 @@ INSERT INTO `sys_mapattr` VALUES ('ND603_SQDept', 'ND603', 'SQDept', '下达部�
 INSERT INTO `sys_mapattr` VALUES ('ND603_SQR', 'ND603', 'SQR', '下达', '', 1, 0, 1, 0, 100, 23, 0, 300, '', '', '', 0, 1, 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', '', '', '', 1, 1, 1, '545', 1, '0', '0', 10, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
 INSERT INTO `sys_mapattr` VALUES ('ND603_SQRQ', 'ND603', 'SQRQ', '下达日期', '', 1, 0, 7, 0, 145, 23, 0, 20, '', '', '', 0, 1, 0, 0, 0, 0, 1, 0, 0, '', 0, '', '', '', '', '', 1, 1, 1, '545', 1, '0', '0', 11, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
 INSERT INTO `sys_mapattr` VALUES ('ND603_Title', 'ND603', 'Title', '标题', '', 1, 0, 1, 0, 100, 23, 0, 200, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', '', '', '', 1, 1, 1, '545', 1, '0', '0', 8, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND60Rpt_AtPara', 'ND60Rpt', 'AtPara', '参数', '', 1, 0, 1, 0, 100, 23, 0, 4000, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '1323', 1, '0', '0', -100, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND60Rpt_BillNo', 'ND60Rpt', 'BillNo', '单据编号', '', 1, 0, 1, 0, 100, 23, 0, 100, '', '', '', 0, 1, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '1323', 1, '0', '0', -100, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND60Rpt_Emps', 'ND60Rpt', 'Emps', '参与者', '', 1, 0, 1, 0, 100, 23, 0, 8000, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 5, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND60Rpt_FID', 'ND60Rpt', 'FID', 'FID', '0', 1, 0, 2, 0, 100, 23, 0, 300, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 2, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND60Rpt_FK_Dept', 'ND60Rpt', 'FK_Dept', '操作员部门', '', 1, 0, 1, 0, 100, 23, 0, 50, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '1325', 1, '0', '0', 6, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND60Rpt_FK_DeptName', 'ND60Rpt', 'FK_DeptName', '操作员部门名称', '', 1, 0, 1, 0, 100, 23, 0, 50, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 7, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND60Rpt_FK_NY', 'ND60Rpt', 'FK_NY', '年月', '', 1, 0, 1, 0, 100, 23, 0, 7, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '1325', 1, '0', '0', 9, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND60Rpt_FlowDaySpan', 'ND60Rpt', 'FlowDaySpan', '流程时长(天)', '0', 1, 0, 3, 0, 100, 23, 0, 300, '', '', '', 0, 1, 1, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '1325', 1, '0', '0', -101, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND60Rpt_FlowEmps', 'ND60Rpt', 'FlowEmps', '参与人', '', 1, 0, 1, 0, 100, 23, 0, 1000, '', '', '', 0, 1, 0, 1, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '1325', 1, '0', '0', -100, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND60Rpt_FlowEnder', 'ND60Rpt', 'FlowEnder', '结束人', '', 1, 0, 1, 0, 100, 23, 0, 100, '', '', '', 0, 1, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '1325', 1, '0', '0', -1, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND60Rpt_FlowEnderRDT', 'ND60Rpt', 'FlowEnderRDT', '结束时间', '', 1, 0, 7, 0, 165, 23, 0, 300, '', '', '', 0, 1, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '1325', 1, '0', '0', -101, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND60Rpt_FlowEndNode', 'ND60Rpt', 'FlowEndNode', '结束节点', '0', 1, 0, 2, 0, 100, 23, 0, 300, '', '', '', 0, 1, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '1325', 1, '0', '0', -101, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND60Rpt_FlowStarter', 'ND60Rpt', 'FlowStarter', '发起人', '', 1, 0, 1, 0, 100, 23, 0, 100, '', '', '', 0, 1, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '1325', 1, '0', '0', -1, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND60Rpt_FlowStartRDT', 'ND60Rpt', 'FlowStartRDT', '发起时间', '', 1, 0, 7, 0, 165, 23, 0, 300, '', '', '', 0, 1, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '1325', 1, '0', '0', -101, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND60Rpt_GUID', 'ND60Rpt', 'GUID', 'GUID', '', 1, 0, 1, 0, 100, 23, 0, 32, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '1323', 1, '0', '0', -100, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND60Rpt_OID', 'ND60Rpt', 'OID', 'WorkID', '0', 1, 0, 2, 0, 100, 23, 0, 300, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 2, '', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 1, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND60Rpt_PEmp', 'ND60Rpt', 'PEmp', '调起子流程的人员', '', 1, 0, 1, 0, 100, 23, 0, 100, '', '', '', 0, 1, 0, 1, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '1323', 1, '0', '0', -100, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND60Rpt_PFlowNo', 'ND60Rpt', 'PFlowNo', '父流程编号', '', 1, 0, 1, 0, 100, 23, 0, 100, '', '', '', 0, 1, 0, 1, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '1325', 1, '0', '0', -100, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND60Rpt_PNodeID', 'ND60Rpt', 'PNodeID', '父流程启动的节点', '0', 1, 0, 2, 0, 100, 23, 0, 300, '', '', '', 0, 1, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '1323', 1, '0', '0', -101, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND60Rpt_PrjName', 'ND60Rpt', 'PrjName', '项目名称', '', 1, 0, 1, 0, 100, 23, 0, 100, '', '', '', 0, 1, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '1323', 1, '0', '0', -100, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND60Rpt_PrjNo', 'ND60Rpt', 'PrjNo', '项目编号', '', 1, 0, 1, 0, 100, 23, 0, 100, '', '', '', 0, 1, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '1323', 1, '0', '0', -100, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND60Rpt_PWorkID', 'ND60Rpt', 'PWorkID', '父流程WorkID', '0', 1, 0, 2, 0, 100, 23, 0, 300, '', '', '', 0, 1, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '1325', 1, '0', '0', -101, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND60Rpt_RDT', 'ND60Rpt', 'RDT', '接受时间', '', 1, 0, 7, 0, 165, 23, 0, 40, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '1', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 3, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND60Rpt_Rec', 'ND60Rpt', 'Rec', '完成时间', '', 1, 0, 7, 0, 165, 23, 0, 40, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '1', '', '', '', '', 1, 1, 1, '0', 1, '0', '0', 4, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND60Rpt_SQDept', 'ND60Rpt', 'SQDept', '申请人部门', '', 1, 0, 1, 0, 100, 23, 0, 300, '', '', '', 0, 1, 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', '', '', '', 3, 1, 1, '1323', 1, '0', '0', 12, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND60Rpt_SQR', 'ND60Rpt', 'SQR', '申请人', '', 1, 0, 1, 0, 100, 23, 0, 300, '', '', '', 0, 1, 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', '', '', '', 1, 1, 1, '1323', 1, '0', '0', 10, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND60Rpt_SQRQ', 'ND60Rpt', 'SQRQ', '申请日期', '', 1, 0, 7, 0, 165, 23, 0, 300, '', '', '', 0, 1, 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', '', '', '', 1, 1, 1, '1323', 1, '0', '0', 11, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND60Rpt_Title', 'ND60Rpt', 'Title', '标题', '', 1, 0, 1, 0, 100, 23, 0, 200, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', '', '', '', 1, 1, 1, '1323', 1, '0', '0', 8, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND60Rpt_WFSta', 'ND60Rpt', 'WFSta', '状态', '', 1, 1, 2, 1, 100, 23, 0, 1000, 'WFSta', '', '', 0, 1, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '1323', 1, '0', '0', -1, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
+INSERT INTO `sys_mapattr` VALUES ('ND60Rpt_WFState', 'ND60Rpt', 'WFState', '流程状态', '', 1, 1, 2, 1, 100, 23, 0, 1000, 'WFState', '', '', 0, 1, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '1325', 1, '0', '0', -1, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
 INSERT INTO `sys_mapattr` VALUES ('ND6Rpt_AtPara', 'ND6Rpt', 'AtPara', '参数', '', 1, 0, 1, 0, 100, 23, 0, 4000, '', '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '200', 1, '0', '0', -100, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
 INSERT INTO `sys_mapattr` VALUES ('ND6Rpt_BillNo', 'ND6Rpt', 'BillNo', '单据编号', '', 1, 0, 1, 0, 100, 23, 0, 100, '', '', '', 0, 1, 0, 0, 0, 0, 0, 0, 0, '', 1, '', '', '', '', '', 1, 1, 1, '204', 1, '0', '0', -100, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
 INSERT INTO `sys_mapattr` VALUES ('ND6Rpt_BJB', 'ND6Rpt', 'BJB', '笔记本', '', 2, 0, 2, 0, 100, 23, 0, 300, '', '', '', 0, 1, 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', '', '', '', 1, 1, 1, '544', 1, '0', '0', 14, '0', '', '0', '0', '', '', '', '', 0, 0, 0.00, '0', '0', '0', '0', 3, '', '', 1.00, '0', 0, 0, '', '', '');
@@ -12799,7 +12959,7 @@ CREATE TABLE `sys_mapdata`  (
   `FrmH` int(11) NULL DEFAULT 1200 COMMENT 'FrmH',
   PRIMARY KEY (`No`) USING BTREE,
   INDEX `Sys_MapData_No`(`No`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '傻瓜表单属性' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '傻瓜表单属性' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_mapdata
@@ -13027,11 +13187,17 @@ INSERT INTO `sys_mapdata` VALUES ('ND57Rpt', '请假流程-zp', '', '', 'ND57Rpt
 INSERT INTO `sys_mapdata` VALUES ('ND5801', 'Start Node', '', '', 'ND58Rpt', 0, '', '', 900, 0, '', '', 0, 0, 0, 0, 0, 'local', '', '', '', '', '', 100, '', '', '', '', '@Ver=1@MapDtls_AutoNum=0', '', '', 0, 0, 0, '', 0, '', '', '', '', '', 0, 0, '', '', '', '', '', 2, 0, 500, 760, 0, '', '', '', '', '', 1, '', '', '', '关联单据', 0, '', '', NULL, '', 0, '', 0, '', '', '', '', '', '', 0, 0, 0.00, 0, '', '', NULL, 0, NULL, 0, NULL, NULL, 1200);
 INSERT INTO `sys_mapdata` VALUES ('ND5802', 'Node 2', '', '', 'ND58Rpt', 0, '', '', 900, 0, '', '', 0, 0, 0, 0, 0, 'local', '', '', '', '', '', 100, '', '', '', '', '@Ver=1@MapDtls_AutoNum=0', '', '', 0, 0, 0, '', 0, '', '', '', '', '', 0, 0, '', '', '', '', '', 2, 0, 500, 760, 0, '', '', '', '', '', 1, '', '', '', '关联单据', 0, '', '', NULL, '', 0, '', 0, '', '', '', '', '', '', 0, 0, 0.00, 0, '', '', NULL, 0, NULL, 0, NULL, NULL, 1200);
 INSERT INTO `sys_mapdata` VALUES ('ND58Rpt', '我的极简流程', '', '', 'ND58Rpt', 0, '', '', 900, 0, '', '', 0, 0, 0, 0, 0, 'local', '', '', '', '', '', 100, '', '', '', '', '@Ver=1@MapDtls_AutoNum=0', '', '', 0, 0, 0, '', 0, '', '', '', '', '', 0, 0, '', '', '', '', '', 2, 0, 500, 760, 0, '', '', '', '', '', 1, '', '', '', '关联单据', 0, '', '', NULL, '', 0, '', 0, '', '', '', '', '', '', 0, 0, 0.00, 0, '', '', NULL, 0, NULL, 0, NULL, NULL, 1200);
+INSERT INTO `sys_mapdata` VALUES ('ND5901', 'Start Node', '', '', 'ND59Rpt', 0, '', '', 900, 0, '', '', 0, 0, 0, 0, 0, 'local', '', '', '', '', '', 100, '', '', '', '', '@Ver=1', '', '', 0, 0, 0, '', 0, '', '', '', '', '', 0, 0, '', '', '', '', '', 2, 0, 500, 760, 0, '', '', '', '', '', 1, '', '', '', '关联单据', 0, '', '', NULL, '', 0, '', 0, '', '', '', '', '', '', 0, 0, 0.00, 0, '', '', NULL, 0, NULL, 0, NULL, NULL, 1200);
+INSERT INTO `sys_mapdata` VALUES ('ND5902', 'Node 2', '', '', 'ND59Rpt', 0, '', '', 900, 0, '', '', 0, 0, 0, 0, 0, 'local', '', '', '', '', '', 100, '', '', '', '', '@Ver=1', '', '', 0, 0, 0, '', 0, '', '', '', '', '', 0, 0, '', '', '', '', '', 2, 0, 500, 760, 0, '', '', '', '', '', 1, '', '', '', '关联单据', 0, '', '', NULL, '', 0, '', 0, '', '', '', '', '', '', 0, 0, 0.00, 0, '', '', NULL, 0, NULL, 0, NULL, NULL, 1200);
+INSERT INTO `sys_mapdata` VALUES ('ND59Rpt', '我的极简流程', '', '', 'ND59Rpt', 0, '', '', 900, 0, '', '', 0, 0, 0, 0, 0, 'local', '', '', '', '', '', 100, '', '', '', '', '@Ver=1', '', '', 0, 0, 0, '', 0, '', '', '', '', '', 0, 0, '', '', '', '', '', 2, 0, 500, 760, 0, '', '', '', '', '', 1, '', '', '', '关联单据', 0, '', '', NULL, '', 0, '', 0, '', '', '', '', '', '', 0, 0, 0.00, 0, '', '', NULL, 0, NULL, 0, NULL, NULL, 1200);
 INSERT INTO `sys_mapdata` VALUES ('ND5Rpt', '公文会签流程', '', '', 'ND5Rpt', 0, '', '', 900, 0, '', '', 0, 0, 0, 0, 0, 'local', '', '', '', '', '', 100, '', '', '', '', '@Ver=1@MapDtls_AutoNum=0', '', '', 0, 0, 0, '', 0, '', '', '', '', '', 0, 0, '', '', '', '', '', 2, 0, 500, 760, 0, '', '', '', '', '', 1, '', '', '', '关联单据', 0, '', '', NULL, '', 0, '', 0, '', '', '', '', '', '', 0, 0, 0.00, 0, '', '', NULL, 0, NULL, 0, NULL, NULL, 1200);
+INSERT INTO `sys_mapdata` VALUES ('ND6001', 'Start Node', '', '', 'ND60Rpt', 0, '', '', 900, 0, '', '', 0, 0, 0, 0, 0, 'local', '', '', '', '', '', 100, '', '', '', '', '@Ver=1', '', '', 0, 0, 0, '', 0, '', '', '', '', '', 0, 0, '', '', '', '', '', 2, 0, 500, 760, 0, '', '', '', '', '', 1, '', '', '', '关联单据', 0, '', '', NULL, '', 0, '', 0, '', '', '', '', '', '', 0, 0, 0.00, 0, '', '', NULL, 0, NULL, 0, NULL, NULL, 1200);
+INSERT INTO `sys_mapdata` VALUES ('ND6002', 'Node 2', '', '', 'ND60Rpt', 0, '', '', 900, 0, '', '', 0, 0, 0, 0, 0, 'local', '', '', '', '', '', 100, '', '', '', '', '@Ver=1', '', '', 0, 0, 0, '', 0, '', '', '', '', '', 0, 0, '', '', '', '', '', 2, 0, 500, 760, 0, '', '', '', '', '', 1, '', '', '', '关联单据', 0, '', '', NULL, '', 0, '', 0, '', '', '', '', '', '', 0, 0, 0.00, 0, '', '', NULL, 0, NULL, 0, NULL, NULL, 1200);
 INSERT INTO `sys_mapdata` VALUES ('ND601', '下达销售任务-分流', '', '', 'ND6Rpt', 0, '', '', 900, 0, '', '', 0, 0, 0, 0, 0, 'local', '', '', '', '', '', 100, '', '', '', '', '@FrmImgs_AutoNum=0@MapFrames_AutoNum=-1@FrmAttachments_AutoNum=0@FrmImgAths_AutoNum=0@FrmRBs_AutoNum=-1@MapDtls_AutoNum=0@MapExts_AutoNum=-1@Ver=1@FrmEvents_AutoNum=0', '', '', 0, 0, 0, '', 0, '', '', '', '', '', 0, 0, '', '', '', '', '', 2, 0, 500, 760, 0, '', '', '', '', '', 1, '', '', '', '关联单据', 0, '', '', NULL, '', 0, '', 0, '', '', '', '', '', '', 0, 0, 0.00, 0, '', '', NULL, 0, NULL, 0, NULL, NULL, 1200);
 INSERT INTO `sys_mapdata` VALUES ('ND602', '销售任务', '', '', 'ND602', 0, '', '', 900, 0, '', '', 0, 0, 0, 0, 0, 'local', '', '', '', '', '', 100, '', '1', '', '', '@FrmAttachments_AutoNum=0@MapDtls_AutoNum=0@FrmImgAths_AutoNum=0@Ver=1@MapExts_AutoNum=-1@FrmEvents_AutoNum=0', '', '', 0, 0, 0, '', 0, '', '', '', '', '', 0, 0, '', '', '', '', '', 2, 0, 500, 760, 0, '', '', '', '', '', 1, '', '', '', '关联单据', 0, '', '', NULL, '', 0, '', 0, '', '', '', '', '', '', 0, 0, 0.00, 0, '', '', NULL, 0, NULL, 0, NULL, NULL, 1200);
 INSERT INTO `sys_mapdata` VALUES ('ND603', '销售汇总', '', '', 'ND6Rpt', 0, '', '', 900, 0, '', '', 0, 0, 0, 0, 0, 'local', '', '', '', '', '', 100, '', '1', '', '', '@FrmImgs_AutoNum=0@MapFrames_AutoNum=0@FrmAttachments_AutoNum=0@FrmImgAths_AutoNum=0@FrmRBs_AutoNum=0@MapDtls_AutoNum=1@MapExts_AutoNum=-1@Ver=1@FrmEvents_AutoNum=0', '', '', 0, 0, 0, '', 0, '', '', '', '', '', 0, 0, '', '', '', '', '', 2, 0, 500, 760, 0, '', '', '', '', '', 1, '', '', '', '关联单据', 0, '', '', NULL, '', 0, '', 0, '', '', '', '', '', '', 0, 0, 0.00, 0, '', '', NULL, 0, NULL, 0, NULL, NULL, 1200);
 INSERT INTO `sys_mapdata` VALUES ('ND603Dtl1', '从表Dtl1', '', '', 'ND603Dtl1', 0, '', '', 900, 0, '', '', 0, 0, 0, 0, 0, 'local', '', '', '', '', '', 100, '', '', '', '', '@Ver=1', '', '', 0, 0, 0, '', 0, '', '', '', '', '', 0, 0, '', '', '', '', '', 2, 0, 500, 760, 0, '', '', '', '', '', 1, '', '', '', '关联单据', 0, '', '', NULL, '', 0, '', 0, '', '', '', '', '', '', 0, 0, 0.00, 0, '', '', NULL, 0, NULL, 0, NULL, NULL, 1200);
+INSERT INTO `sys_mapdata` VALUES ('ND60Rpt', '我的极简流程', '', '', 'ND60Rpt', 0, '', '', 900, 0, '', '', 0, 0, 0, 0, 0, 'local', '', '', '', '', '', 100, '', '', '', '', '@Ver=1', '', '', 0, 0, 0, '', 0, '', '', '', '', '', 0, 0, '', '', '', '', '', 2, 0, 500, 760, 0, '', '', '', '', '', 1, '', '', '', '关联单据', 0, '', '', NULL, '', 0, '', 0, '', '', '', '', '', '', 0, 0, 0.00, 0, '', '', NULL, 0, NULL, 0, NULL, NULL, 1200);
 INSERT INTO `sys_mapdata` VALUES ('ND6Rpt', '同表单分合流', '', '', 'ND6Rpt', 0, '', '', 900, 0, '', '', 0, 0, 0, 0, 0, 'local', '', '', '', '', '', 100, '', '', '', '', '@Ver=1@MapDtls_AutoNum=0', '', '', 0, 0, 0, '', 0, '', '', '', '', '', 0, 0, '', '', '', '', '', 2, 0, 500, 760, 0, '', '', '', '', '', 1, '', '', '', '关联单据', 0, '', '', NULL, '', 0, '', 0, '', '', '', '', '', '', 0, 0, 0.00, 0, '', '', NULL, 0, NULL, 0, NULL, NULL, 1200);
 INSERT INTO `sys_mapdata` VALUES ('ND701', '总经理分配年度计划-分流', '', '', 'ND7Rpt', 0, '', '', 900, 0, '', '', 0, 0, 0, 0, 0, 'local', '', '', '', '', '', 100, '', '2021-10-13 22:59:36', '', '', '@FrmImgs_AutoNum=-1@MapFrames_AutoNum=-1@FrmBtns_AutoNum=-1@FrmAttachments_AutoNum=-1@FrmImgAths_AutoNum=-1@FrmRBs_AutoNum=-1@MapDtls_AutoNum=0@MapExts_AutoNum=0@Ver=1@FrmEvents_AutoNum=0@FrmLines_AutoNum=-1@IsHaveCA=0', '8302', '', 0, 0, 0, '', 0, '', '', '', '', '', 0, 0, '', '', '', '', '', 2, 0, 500, 760, 0, '', '', '', '', '', 1, '', '', '', '关联单据', 0, '', '', NULL, '', 0, '', 0, '', '', '', '', '', '', 0, 0, 0.00, 0, '', '', NULL, 0, NULL, 0, NULL, NULL, 1200);
 INSERT INTO `sys_mapdata` VALUES ('ND702', '销售部销售计划-异表单子线程', '', '', 'ND702', 0, '', '', 900, 0, '', '', 0, 0, 0, 0, 0, 'local', '', '', '', '', '', 100, '', '2021-10-13 23:00:06', '', '', '@FrmImgAths_AutoNum=-1@MapDtls_AutoNum=-1@MapFrames_AutoNum=-1@FrmRBs_AutoNum=-1@FrmImgs_AutoNum=-1@FrmLines_AutoNum=-1@IsHaveCA=0@Ver=1@FrmAttachments_AutoNum=-1@FrmBtns_AutoNum=-1@MapExts_AutoNum=-1@FrmEvents_AutoNum=-1', '8302', '', 0, 0, 0, '', 0, '', '', '', '', '', 0, 0, '', '', '', '', '', 2, 0, 500, 760, 0, '', '', '', '', '', 1, '', '', '', '关联单据', 0, '', '', NULL, '', 0, '', 0, '', '', '', '', '', '', 0, 0, 0.00, 0, '', '', NULL, 0, NULL, 0, NULL, NULL, 1200);
@@ -13071,7 +13237,7 @@ CREATE TABLE `sys_mapdataver`  (
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `Sys_MapDataVer_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '表单模板版本管理' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '表单模板版本管理' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_mapdataver
@@ -13161,21 +13327,22 @@ CREATE TABLE `sys_mapdtl`  (
   `SubThreadWorker` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '子线程处理人字段',
   `SubThreadWorkerText` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '子线程处理人字段',
   `Btns` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '头部按钮',
+  `IsBatchUpdate` int(11) NULL DEFAULT 1 COMMENT '是否可以批量更新？',
   PRIMARY KEY (`No`) USING BTREE,
   INDEX `Sys_MapDtl_No`(`No`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '明细' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '明细' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_mapdtl
 -- ----------------------------
-INSERT INTO `sys_mapdtl` VALUES ('ND1001Dtl1', '从表Dtl1', '', 'ND1001', 'ND1001Dtl1', '742', '', '', 0, 0, 6, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, '', 0, 1, 0, 0, '', '', 0, '', 300, 900, 1200, 0, 0, '', '', '', '', '', 0, '', 1, 0, '', '', '', '', 0, '', '', 0, 0, '', 0, '', '', '', '', '');
-INSERT INTO `sys_mapdtl` VALUES ('ND1002Dtl1', '从表Dtl1', '', 'ND1002', 'ND1001Dtl1', '742', '', '', 0, 0, 6, 0, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, '', 0, 1, 0, 0, '', '', 0, '', 300, 900, 1200, 0, 0, '', '', '', '', '', 0, '', 1, 0, '', '', '', '', 0, '', '', 0, 0, '', 0, '', '', '', '', '');
-INSERT INTO `sys_mapdtl` VALUES ('ND1003Dtl1', '从表Dtl1', '', 'ND1003', 'ND1001Dtl1', '742', '', '', 0, 0, 6, 0, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, '', 0, 1, 0, 0, '', '', 0, '', 300, 900, 1200, 0, 0, '', '', '', '', '', 0, '', 1, 0, '', '', '', '', 0, '', '', 0, 0, '', 0, '', '', '', '', '');
-INSERT INTO `sys_mapdtl` VALUES ('ND1004Dtl1', '从表Dtl1', '', 'ND1004', 'ND1001Dtl1', '742', '', '', 0, 0, 6, 0, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, '', 0, 1, 0, 0, '', '', 0, '', 300, 900, 1200, 0, 0, '', '', '', '', '', 0, '', 1, 0, '', '', '', '', 0, '', '', 0, 0, '', 0, '', '', '', '', '');
-INSERT INTO `sys_mapdtl` VALUES ('ND1801Dtl1', '从表', '申请物品清单', 'ND1801', 'ND1801Dtl1', '673', '', '', 0, 0, 6, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, '', 0, 1, 0, 0, '', '', 0, '', 300, 900, 1200, 0, 0, '', '', '', '', '', 0, '', 1, 0, '', '', '', '', 0, '', '@IsEnableLink=0@LinkLabel=详细@LinkTarget=_blank', 0, 0, '', 0, '', '', '', '', '');
-INSERT INTO `sys_mapdtl` VALUES ('ND4901Dtl1', '从表', '', 'ND4901', 'ND4901Dtl1', '', '', '', 0, 0, 6, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, '', 0, 1, 0, 0, '', '', 0, '', 150, 900, 1200, 0, 0, '', '', '', '', '', 0, '', 1, 0, '', '', '', '', 0, '', '', 0, 0, '', 0, '', '', '', '', '');
-INSERT INTO `sys_mapdtl` VALUES ('ND603Dtl1', '从表Dtl1', '', 'ND603', 'ND603Dtl1', '547', '', '', 0, 0, 6, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, '', 0, 1, 0, 0, '', '', 0, '', 300, 900, 1200, 0, 0, '', '', '', '', '', 0, '', 1, 0, '', '', '', '', 0, '', '@IsEnableLink=0@LinkLabel=详细@LinkTarget=_blank', 0, 0, '', 0, '', '', 'null', '', '');
-INSERT INTO `sys_mapdtl` VALUES ('ND705Dtl1', '合流', '', 'ND705', 'ND705Dtl1', '732', '', '', 0, 0, 6, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, '', 0, 1, 0, 0, '', '', 0, '', 300, 900, 1200, 0, 0, '', '', '', '', '', 0, '', 1, 0, '', '', '', '', 1, '', '@IsEnableLink=0@LinkLabel=详细@LinkTarget=_blank', 0, 0, '', 0, '', '', '', '', '');
+INSERT INTO `sys_mapdtl` VALUES ('ND1001Dtl1', '从表Dtl1', '', 'ND1001', 'ND1001Dtl1', '742', '', '', 0, 0, 6, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, '', 0, 1, 0, 0, '', '', 0, '', 300, 900, 1200, 0, 0, '', '', '', '', '', 0, '', 1, 0, '', '', '', '', 0, '', '', 0, 0, '', 0, '', '', '', '', '', 1);
+INSERT INTO `sys_mapdtl` VALUES ('ND1002Dtl1', '从表Dtl1', '', 'ND1002', 'ND1001Dtl1', '742', '', '', 0, 0, 6, 0, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, '', 0, 1, 0, 0, '', '', 0, '', 300, 900, 1200, 0, 0, '', '', '', '', '', 0, '', 1, 0, '', '', '', '', 0, '', '', 0, 0, '', 0, '', '', '', '', '', 1);
+INSERT INTO `sys_mapdtl` VALUES ('ND1003Dtl1', '从表Dtl1', '', 'ND1003', 'ND1001Dtl1', '742', '', '', 0, 0, 6, 0, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, '', 0, 1, 0, 0, '', '', 0, '', 300, 900, 1200, 0, 0, '', '', '', '', '', 0, '', 1, 0, '', '', '', '', 0, '', '', 0, 0, '', 0, '', '', '', '', '', 1);
+INSERT INTO `sys_mapdtl` VALUES ('ND1004Dtl1', '从表Dtl1', '', 'ND1004', 'ND1001Dtl1', '742', '', '', 0, 0, 6, 0, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, '', 0, 1, 0, 0, '', '', 0, '', 300, 900, 1200, 0, 0, '', '', '', '', '', 0, '', 1, 0, '', '', '', '', 0, '', '', 0, 0, '', 0, '', '', '', '', '', 1);
+INSERT INTO `sys_mapdtl` VALUES ('ND1801Dtl1', '从表', '申请物品清单', 'ND1801', 'ND1801Dtl1', '673', '', '', 0, 0, 6, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, '', 0, 1, 0, 0, '', '', 0, '', 300, 900, 1200, 0, 0, '', '', '', '', '', 0, '', 1, 0, '', '', '', '', 0, '', '@IsEnableLink=0@LinkLabel=详细@LinkTarget=_blank', 0, 0, '', 0, '', '', '', '', '', 1);
+INSERT INTO `sys_mapdtl` VALUES ('ND4901Dtl1', '从表', '', 'ND4901', 'ND4901Dtl1', '', '', '', 0, 0, 6, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, '', 0, 1, 0, 0, '', '', 0, '', 150, 900, 1200, 0, 0, '', '', '', '', '', 0, '', 1, 0, '', '', '', '', 0, '', '', 0, 0, '', 0, '', '', '', '', '', 1);
+INSERT INTO `sys_mapdtl` VALUES ('ND603Dtl1', '从表Dtl1', '', 'ND603', 'ND603Dtl1', '547', '', '', 0, 0, 6, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, '', 0, 1, 0, 0, '', '', 0, '', 300, 900, 1200, 0, 0, '', '', '', '', '', 0, '', 1, 0, '', '', '', '', 0, '', '@IsEnableLink=0@LinkLabel=详细@LinkTarget=_blank', 0, 0, '', 0, '', '', 'null', '', '', 1);
+INSERT INTO `sys_mapdtl` VALUES ('ND705Dtl1', '合流', '', 'ND705', 'ND705Dtl1', '732', '', '', 0, 0, 6, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, '', 0, 1, 0, 0, '', '', 0, '', 300, 900, 1200, 0, 0, '', '', '', '', '', 0, '', 1, 0, '', '', '', '', 1, '', '@IsEnableLink=0@LinkLabel=详细@LinkTarget=_blank', 0, 0, '', 0, '', '', '', '', '', 1);
 
 -- ----------------------------
 -- Table structure for sys_mapext
@@ -13206,7 +13373,7 @@ CREATE TABLE `sys_mapext`  (
   `Tag6` varchar(2000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'Tag6',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `Sys_MapExt_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '业务逻辑' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '业务逻辑' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_mapext
@@ -13275,7 +13442,7 @@ CREATE TABLE `sys_mapframe`  (
   `Idx` int(11) NULL DEFAULT 0 COMMENT '顺序号',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `Sys_MapFrame_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '框架' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '框架' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_mapframe
@@ -13306,7 +13473,7 @@ CREATE TABLE `sys_menu`  (
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
   `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '备注',
   PRIMARY KEY (`menu_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 2008 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '菜单权限表' ROW_FORMAT = Compact;
+) ENGINE = InnoDB AUTO_INCREMENT = 2008 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '菜单权限表' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_menu
@@ -13421,7 +13588,7 @@ CREATE TABLE `sys_notice`  (
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
   `remark` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`notice_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 3 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '通知公告表' ROW_FORMAT = Compact;
+) ENGINE = InnoDB AUTO_INCREMENT = 3 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '通知公告表' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_notice
@@ -13455,7 +13622,7 @@ CREATE TABLE `sys_oper_log`  (
   INDEX `idx_sys_oper_log_bt`(`business_type`) USING BTREE,
   INDEX `idx_sys_oper_log_s`(`status`) USING BTREE,
   INDEX `idx_sys_oper_log_ot`(`oper_time`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 145 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '操作日志记录' ROW_FORMAT = Compact;
+) ENGINE = InnoDB AUTO_INCREMENT = 145 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '操作日志记录' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_oper_log
@@ -13523,7 +13690,7 @@ CREATE TABLE `sys_post`  (
   `station_type` int(11) NULL DEFAULT 0 COMMENT '类型',
   `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`post_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 14 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '岗位信息表' ROW_FORMAT = Compact;
+) ENGINE = InnoDB AUTO_INCREMENT = 14 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '岗位信息表' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_post
@@ -13561,7 +13728,7 @@ CREATE TABLE `sys_role`  (
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
   `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`role_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 3 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '角色信息表' ROW_FORMAT = Compact;
+) ENGINE = InnoDB AUTO_INCREMENT = 3 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '角色信息表' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_role
@@ -13577,7 +13744,7 @@ CREATE TABLE `sys_role_dept`  (
   `role_id` bigint(20) NOT NULL COMMENT '角色ID',
   `dept_id` bigint(20) NOT NULL COMMENT '部门ID',
   PRIMARY KEY (`role_id`, `dept_id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '角色和部门关联表' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '角色和部门关联表' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_role_dept
@@ -13594,7 +13761,7 @@ CREATE TABLE `sys_role_menu`  (
   `role_id` bigint(20) NOT NULL COMMENT '角色ID',
   `menu_id` bigint(20) NOT NULL COMMENT '菜单ID',
   PRIMARY KEY (`role_id`, `menu_id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '角色和菜单关联表' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '角色和菜单关联表' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_role_menu
@@ -13694,7 +13861,7 @@ CREATE TABLE `sys_rptdept`  (
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '部门',
   PRIMARY KEY (`FK_Rpt`, `FK_Dept`) USING BTREE,
   INDEX `Sys_RptDeptID`(`FK_Rpt`, `FK_Dept`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '报表部门对应信息' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '报表部门对应信息' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_rptdept
@@ -13709,7 +13876,7 @@ CREATE TABLE `sys_rptemp`  (
   `FK_Emp` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '人员',
   PRIMARY KEY (`FK_Rpt`, `FK_Emp`) USING BTREE,
   INDEX `Sys_RptEmpID`(`FK_Rpt`, `FK_Emp`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '报表人员对应信息' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '报表人员对应信息' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_rptemp
@@ -13724,7 +13891,7 @@ CREATE TABLE `sys_rptstation`  (
   `FK_Station` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '角色',
   PRIMARY KEY (`FK_Rpt`, `FK_Station`) USING BTREE,
   INDEX `Sys_RptStationID`(`FK_Rpt`, `FK_Station`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '报表角色对应信息' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '报表角色对应信息' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_rptstation
@@ -13750,7 +13917,7 @@ CREATE TABLE `sys_rpttemplate`  (
   `PercentModel` int(11) NULL DEFAULT 0 COMMENT '比率显示方式',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `Sys_RptTemplate_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '报表模板' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '报表模板' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_rpttemplate
@@ -13765,14 +13932,14 @@ CREATE TABLE `sys_serial`  (
   `IntVal` int(11) NULL DEFAULT 0 COMMENT '属性',
   PRIMARY KEY (`CfgKey`) USING BTREE,
   INDEX `Sys_Serial_CfgKey`(`CfgKey`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '序列号' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '序列号' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_serial
 -- ----------------------------
 INSERT INTO `sys_serial` VALUES ('BP.WF.Template.FlowSort', 111);
 INSERT INTO `sys_serial` VALUES ('BP.WF.Template.SysFormTree', 107);
-INSERT INTO `sys_serial` VALUES ('OID', 1319);
+INSERT INTO `sys_serial` VALUES ('OID', 1325);
 INSERT INTO `sys_serial` VALUES ('UpdataCCFlowVer', 2023032516);
 INSERT INTO `sys_serial` VALUES ('Ver', 20230221);
 INSERT INTO `sys_serial` VALUES ('WorkID', 155);
@@ -13791,7 +13958,7 @@ CREATE TABLE `sys_sfdbsrc`  (
   `AtPara` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'AtPara',
   PRIMARY KEY (`No`) USING BTREE,
   INDEX `Sys_SFDBSrc_No`(`No`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '数据源' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '数据源' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_sfdbsrc
@@ -13933,7 +14100,7 @@ CREATE TABLE `sys_sftable`  (
   `JsonNode` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '根节点',
   PRIMARY KEY (`No`) USING BTREE,
   INDEX `Sys_SFTable_No`(`No`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '字典表' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '字典表' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_sftable
@@ -13962,7 +14129,7 @@ CREATE TABLE `sys_sftabledtl`  (
   `Idx` int(11) NULL DEFAULT 0 COMMENT '顺序号',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `Sys_SFTableDtl_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '系统字典表' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '系统字典表' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_sftabledtl
@@ -13993,7 +14160,7 @@ CREATE TABLE `sys_sms`  (
   `AtPara` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'AtPara',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `Sys_SMS_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '消息' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '消息' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_sms
@@ -14057,12 +14224,12 @@ CREATE TABLE `sys_user`  (
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
   `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`user_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 15 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户信息表' ROW_FORMAT = Compact;
+) ENGINE = InnoDB AUTO_INCREMENT = 15 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户信息表' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_user
 -- ----------------------------
-INSERT INTO `sys_user` VALUES (1, 100, 'admin', '驰骋BMP超管', '00', '6666@163.com', '15888888888', '0', '/profile/avatar/2023/12/28/blob_20231228191447A001.png', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '27.211.7.148', '2023-12-29 10:02:13', 'admin', '2023-08-13 20:49:44', '', '2023-12-29 10:02:13', '管理员');
+INSERT INTO `sys_user` VALUES (1, 100, 'admin', '驰骋BMP超管', '00', '6666@163.com', '15888888888', '0', '/profile/avatar/2023/12/28/blob_20231228191447A001.png', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2023-12-29 19:03:54', 'admin', '2023-08-13 20:49:44', '', '2023-12-29 19:03:53', '管理员');
 INSERT INTO `sys_user` VALUES (2, 100, 'yuwen', '钰雯', '00', 'ry@qq.com', '15666666666', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2023-08-13 20:49:44', 'admin', '2023-08-13 20:49:44', '', NULL, '测试员');
 INSERT INTO `sys_user` VALUES (3, 1001, 'zhanghaicheng', '张海成', '00', 'ry@qq.com', '15666666666', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2023-08-13 20:49:44', 'admin', '2023-08-13 20:49:44', '', NULL, '测试员');
 INSERT INTO `sys_user` VALUES (4, 1001, 'zhangyifan', '张一帆', '00', 'ry@qq.com', '15666666666', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2023-08-13 20:49:44', 'admin', '2023-08-13 20:49:44', '', NULL, '测试员');
@@ -14094,7 +14261,7 @@ CREATE TABLE `sys_user_online`  (
   `last_access_time` datetime NULL DEFAULT NULL COMMENT 'session最后访问时间',
   `expire_time` int(11) NULL DEFAULT 0 COMMENT '超时时间，单位为分钟',
   PRIMARY KEY (`sessionId`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '在线用户记录' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '在线用户记录' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_user_online
@@ -14108,7 +14275,7 @@ CREATE TABLE `sys_user_post`  (
   `user_id` bigint(20) NOT NULL COMMENT '用户ID',
   `post_id` bigint(20) NOT NULL COMMENT '岗位ID',
   PRIMARY KEY (`user_id`, `post_id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户与岗位关联表' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户与岗位关联表' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_user_post
@@ -14134,7 +14301,7 @@ CREATE TABLE `sys_user_role`  (
   `user_id` bigint(20) NOT NULL COMMENT '用户ID',
   `role_id` bigint(20) NOT NULL COMMENT '角色ID',
   PRIMARY KEY (`user_id`, `role_id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户和角色关联表' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户和角色关联表' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_user_role
@@ -14153,7 +14320,7 @@ CREATE TABLE `sys_userloglevel`  (
   `Name` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   PRIMARY KEY (`No`) USING BTREE,
   INDEX `Sys_UserLogLevel_No`(`No`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '级别' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '级别' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_userloglevel
@@ -14174,7 +14341,7 @@ CREATE TABLE `sys_userlogt`  (
   `Level` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '级别',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `Sys_UserLogT_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '用户日志' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '用户日志' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_userlogt
@@ -14679,7 +14846,7 @@ CREATE TABLE `sys_userlogtype`  (
   `Name` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   PRIMARY KEY (`No`) USING BTREE,
   INDEX `Sys_UserLogType_No`(`No`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '类型' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '类型' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_userlogtype
@@ -14715,7 +14882,7 @@ CREATE TABLE `sys_userregedit`  (
   `BigDocs` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `Sys_UserRegedit_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '用户注册表' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '用户注册表' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_userregedit
@@ -14769,10 +14936,22 @@ CREATE TABLE `sys_wfsealdata`  (
   `SealData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'SealData',
   `RDT` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录日期',
   PRIMARY KEY (`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '签名信息' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '签名信息' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_wfsealdata
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for test
+-- ----------------------------
+DROP TABLE IF EXISTS `test`;
+CREATE TABLE `test`  (
+  `OID` int(11) NOT NULL
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of test
 -- ----------------------------
 
 -- ----------------------------
@@ -14792,7 +14971,7 @@ CREATE TABLE `wf_accepterrole`  (
   `Tag5` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag5',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `WF_AccepterRole_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '接受人规则' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '接受人规则' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_accepterrole
@@ -14818,7 +14997,7 @@ CREATE TABLE `wf_athunreadlog`  (
   `BeiZhu` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '内容',
   `SendDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '日期',
   PRIMARY KEY (`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '附件未读日志' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '附件未读日志' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_athunreadlog
@@ -14829,7 +15008,7 @@ CREATE TABLE `wf_athunreadlog`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `wf_auth`;
 CREATE TABLE `wf_auth`  (
-  `MyPK` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
+  `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
   `Auther` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '授权人',
   `AuthType` int(11) NULL DEFAULT 0 COMMENT '类型(0=全部流程1=指定流程2=取消)',
   `AutherToEmpNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '授权给谁?',
@@ -14838,9 +15017,11 @@ CREATE TABLE `wf_auth`  (
   `FlowName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程名称',
   `TakeBackDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '取回日期',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录日期',
+  `AutherName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '授权人',
+  `FlowNoT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '流程名称',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `WF_Auth_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '授权' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '授权' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_auth
@@ -14859,7 +15040,7 @@ CREATE TABLE `wf_autorpt`  (
   `Dots` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '执行的时间点(系统写入)',
   PRIMARY KEY (`No`) USING BTREE,
   INDEX `WF_AutoRpt_No`(`No`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '自动报表' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '自动报表' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_autorpt
@@ -14878,7 +15059,7 @@ CREATE TABLE `wf_autorptdtl`  (
   `AutoRptNo` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '任务ID',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `WF_AutoRptDtl_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '自动报表-数据项' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '自动报表-数据项' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_autorptdtl
@@ -14908,7 +15089,7 @@ CREATE TABLE `wf_bill`  (
   `FK_Bill` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'FK_Bill',
   `MyNum` int(11) NULL DEFAULT NULL COMMENT '个数',
   PRIMARY KEY (`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '单据' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '单据' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_bill
@@ -14931,7 +15112,7 @@ CREATE TABLE `wf_billtemplate`  (
   `Idx` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Idx',
   `MyFrmID` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单编号',
   PRIMARY KEY (`No`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '单据模板' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '单据模板' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_billtemplate
@@ -14946,7 +15127,7 @@ CREATE TABLE `wf_ccdept`  (
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '部门',
   PRIMARY KEY (`FK_Node`, `FK_Dept`) USING BTREE,
   INDEX `WF_CCDeptID`(`FK_Node`, `FK_Dept`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '抄送部门' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '抄送部门' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_ccdept
@@ -14976,7 +15157,7 @@ CREATE TABLE `wf_ccemp`  (
   `FK_Emp` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '人员',
   PRIMARY KEY (`FK_Node`, `FK_Emp`) USING BTREE,
   INDEX `WF_CCEmpID`(`FK_Node`, `FK_Emp`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '抄送人员' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '抄送人员' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_ccemp
@@ -15017,7 +15198,7 @@ CREATE TABLE `wf_cclist`  (
   `FK_Flow` varchar(5) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'null' COMMENT '流程编号',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `WF_CCList_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '抄送' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '抄送' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_cclist
@@ -15038,7 +15219,7 @@ CREATE TABLE `wf_ccrole`  (
   `AtPara` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'AtPara',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `WF_CCRole_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '抄送规则' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '抄送规则' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_ccrole
@@ -15053,7 +15234,7 @@ CREATE TABLE `wf_ccstation`  (
   `FK_Station` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '工作角色',
   PRIMARY KEY (`FK_Node`, `FK_Station`) USING BTREE,
   INDEX `WF_CCStationID`(`FK_Node`, `FK_Station`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '抄送角色' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '抄送角色' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_ccstation
@@ -15096,7 +15277,7 @@ CREATE TABLE `wf_ch`  (
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `WF_CH_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '时效考核' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '时效考核' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_ch
@@ -15211,7 +15392,7 @@ CREATE TABLE `wf_cheval`  (
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `WF_CHEval_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '工作质量评价' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '工作质量评价' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_cheval
@@ -15237,7 +15418,7 @@ CREATE TABLE `wf_chnode`  (
   `MyPK` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT 'MyPK',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `WF_CHNode_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '节点时限' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '节点时限' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_chnode
@@ -15270,16 +15451,20 @@ CREATE TABLE `wf_cond`  (
   `Idx` int(11) NULL DEFAULT 0 COMMENT '优先级',
   `Tag1` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag1',
   `JSFX` int(11) NULL DEFAULT 0 COMMENT '计算方向',
+  `FrmID` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '表单ID',
+  `FrmName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '表单名称',
+  `SpecOperWay` int(11) NULL DEFAULT 0 COMMENT '指定人员方式',
+  `SpecOperPara` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT ' 指定人员方式的参数',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `WF_Cond_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '条件' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '条件' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_cond
 -- ----------------------------
-INSERT INTO `wf_cond` VALUES ('35b26c72-e70a-4f61-9c01-0b039978759a', '002_202_203', '002', 302, 2, '003', '', 303, 0, '表单字段', 'ND3Rpt_QingJiaTianShu', 'QingJiaTianShu', '请假天数', '<=', '5', '', '表单[ND3Rpt]字段:[QingJiaTianShu,请假天数][xiaoyudengyu][]', 'local', '', 0, '', 0);
-INSERT INTO `wf_cond` VALUES ('bc3ae81a-3083-4a02-9796-193d297384bf', '002_202_203', '002', 402, 2, '004', '', 403, 0, '表单字段', 'ND4Rpt_QingJiaTianShu', 'QingJiaTianShu', '请假天数', '<=', '5', '', '表单[ND4Rpt]字段:[QingJiaTianShu,请假天数][xiaoyudengyu][]', 'local', '', 0, '', 0);
-INSERT INTO `wf_cond` VALUES ('d8f3e578-aab5-48bd-8105-3819f2aa3aa2', '002_202_203', '002', 202, 2, '002', '', 203, 0, '表单字段', 'ND2Rpt_QingJiaTianShu', 'QingJiaTianShu', '请假天数', '<=', '5', '', '表单[ND2Rpt]字段:[QingJiaTianShu,请假天数][xiaoyudengyu][]', 'local', '', 0, '', 0);
+INSERT INTO `wf_cond` VALUES ('35b26c72-e70a-4f61-9c01-0b039978759a', '002_202_203', '002', 302, 2, '003', '', 303, 0, '表单字段', 'ND3Rpt_QingJiaTianShu', 'QingJiaTianShu', '请假天数', '<=', '5', '', '表单[ND3Rpt]字段:[QingJiaTianShu,请假天数][xiaoyudengyu][]', 'local', '', 0, '', 0, '', '', 0, '');
+INSERT INTO `wf_cond` VALUES ('bc3ae81a-3083-4a02-9796-193d297384bf', '002_202_203', '002', 402, 2, '004', '', 403, 0, '表单字段', 'ND4Rpt_QingJiaTianShu', 'QingJiaTianShu', '请假天数', '<=', '5', '', '表单[ND4Rpt]字段:[QingJiaTianShu,请假天数][xiaoyudengyu][]', 'local', '', 0, '', 0, '', '', 0, '');
+INSERT INTO `wf_cond` VALUES ('d8f3e578-aab5-48bd-8105-3819f2aa3aa2', '002_202_203', '002', 202, 2, '002', '', 203, 0, '表单字段', 'ND2Rpt_QingJiaTianShu', 'QingJiaTianShu', '请假天数', '<=', '5', '', '表单[ND2Rpt]字段:[QingJiaTianShu,请假天数][xiaoyudengyu][]', 'local', '', 0, '', 0, '', '', 0, '');
 
 -- ----------------------------
 -- Table structure for wf_deptflowsearch
@@ -15292,7 +15477,7 @@ CREATE TABLE `wf_deptflowsearch`  (
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '部门编号',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `WF_DeptFlowSearch_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '流程部门数据查询权限' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '流程部门数据查询权限' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_deptflowsearch
@@ -15313,140 +15498,144 @@ CREATE TABLE `wf_direction`  (
   `Idx` int(11) NULL DEFAULT 0 COMMENT '计算优先级顺序',
   `Vertices` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '路径数据',
   `NodeType` int(11) NULL DEFAULT 0 COMMENT 'ToNode类型0=工作,1=路由,2=抄送,3=子流程,4=结束',
+  `FromPort` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '出发点连接桩位置',
+  `ToPort` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '到达点连接桩位置',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `WF_Direction_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '节点方向信息' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '节点方向信息' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_direction
 -- ----------------------------
-INSERT INTO `wf_direction` VALUES ('001_101_102', '001', 101, 102, '部门经理审批', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('001_102_103', '001', 102, 103, '总经理审批', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('001_103_104', '001', 103, 104, '反馈给申请人', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('001_104_105', '001', 104, 105, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('001_105_106', '001', 105, 106, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('002_201_202', '002', 201, 202, '部门审批', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('002_202_203', '002', 202, 203, '人力资源备案', 0, '天数小于等于5天', 0, '450,185', 0);
-INSERT INTO `wf_direction` VALUES ('002_202_204', '002', 202, 204, '总经理审批', 0, '天数大于等于5天', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('002_203_205', '002', 203, 205, '反馈給申请人', 0, NULL, 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('002_204_203', '002', 204, 203, '人力资源备案', 0, NULL, 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('003_301_302', '003', 301, 302, '部门经理审批', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('003_302_303', '003', 302, 303, '总经理审批', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('003_303_304', '003', 303, 304, '反馈给申请人', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('004_401_402', '004', 401, 402, '部门审批', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('004_402_403', '004', 402, 403, '人力资源备案', 0, '天数小于等于5天', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('004_402_404', '004', 402, 404, '总经理审批', 0, '天数大于等于5天', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('004_403_405', '004', 403, 405, '反馈給申请人', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('004_404_403', '004', 404, 403, '人力资源备案', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('005_501_502', '005', 501, 502, '部门会签', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('005_502_503', '005', 502, 503, '总经理审批', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('005_503_504', '005', 503, 504, '综合部签发', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('006_601_602', '006', 601, 602, '销售任务填写-子线程', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('006_602_603', '006', 602, 603, '汇总销售任务-合流', 0, NULL, 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('007_701_702', '007', 701, 702, '销售部销售计划-异表单子线程', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('007_701_703', '007', 701, 703, '研发部年度计划-异表单子线程', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('007_701_704', '007', 701, 704, '人力资源部招聘计划-异表单子线程', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('007_702_705', '007', 702, 705, '汇总反馈-合流', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('007_703_705', '007', 703, 705, '汇总反馈-合流', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('007_704_705', '007', 704, 705, '汇总反馈-合流', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('008_801_802', '008', 801, 802, '筹备', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('008_802_803', '008', 802, 803, '施工', 0, NULL, 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('008_803_804', '008', 803, 804, '验收', 0, NULL, 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('009_901_902', '009', 901, 902, '项目部审核', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('009_902_903', '009', 902, 903, '财务部审核', 0, NULL, 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('009_903_904', '009', 903, 904, '总经理审核', 0, NULL, 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('010_1001_1002', '010', 1001, 1002, '项目部审核', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('010_1002_1003', '010', 1002, 1003, '采购部审核', 0, NULL, 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('010_1003_1004', '010', 1003, 1004, '领导审核', 0, NULL, 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('011_1101_1102', '011', 1101, 1102, '项目部审核', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('011_1102_1103', '011', 1102, 1103, '人力审核', 0, NULL, 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('011_1103_1104', '011', 1103, 1104, '领导审核', 0, NULL, 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('012_1201_1202', '012', 1201, 1202, '部门领导审核', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('012_1202_1203', '012', 1202, 1203, '分管领导审核', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('012_1203_1204', '012', 1203, 1204, '总经理审批', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('012_1204_1205', '012', 1204, 1205, '综合部审核', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('012_1205_1206', '012', 1205, 1206, '经办单位存档', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('013_1301_1302', '013', 1301, 1302, '部门负责人审批', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('013_1302_1303', '013', 1302, 1303, '总经理审批', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('013_1303_1304', '013', 1303, 1304, '综合部签发', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('014_1401_1402', '014', 1401, 1402, '总经理审批', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('014_1402_1403', '014', 1402, 1403, '申报确认', 0, NULL, 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('015_1501_1502', '015', 1501, 1502, '部门领导审核', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('015_1502_1503', '015', 1502, 1503, '综合部审核', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('015_1503_1504', '015', 1503, 1504, '总经理审批', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('016_1601_1602', '016', 1601, 1602, '部门领导审核', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('016_1602_1603', '016', 1602, 1603, '投资部审核', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('016_1603_1604', '016', 1603, 1604, '风控部审核', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('016_1604_1605', '016', 1604, 1605, '总经理审批', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('017_1701_1702', '017', 1701, 1702, '部门领导审核', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('017_1702_1703', '017', 1702, 1703, '综合部审核', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('017_1703_1704', '017', 1703, 1704, '总经理审批', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('018_1801_1802', '018', 1801, 1802, '部门审批', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('018_1802_1803', '018', 1802, 1803, '主管审批', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('018_1803_1804', '018', 1803, 1804, '反馈给申请人', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('019_1901_1902', '019', 1901, 1902, '部门审批', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('019_1902_1903', '019', 1902, 1903, '主管审批', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('019_1903_1904', '019', 1903, 1904, '反馈给申请人', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('020_2001_2002', '020', 2001, 2002, '部门审批', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('020_2002_2003', '020', 2002, 2003, '主管审批', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('020_2003_2004', '020', 2003, 2004, '反馈给申请人', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('021_2101_2102', '021', 2101, 2102, '财务审核执行', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('021_2102_2103', '021', 2102, 2103, '反馈给申请人', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('023_2301_2302', '023', 2301, 2302, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('023_2302_2303', '023', 2302, 2303, '', 0, NULL, 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('023_2302_2306', '023', 2302, 2306, '', 0, '', 0, '', 2);
-INSERT INTO `wf_direction` VALUES ('023_2303_2304', '023', 2303, 2304, '', 0, NULL, 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('023_2304_2305', '023', 2304, 2305, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('025_2501_2502', '025', 2501, 2502, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('031_3101_3102', '031', 3101, 3102, '部门经理审批', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('031_3102_3103', '031', 3102, 3103, '总经理审批', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('031_3103_3104', '031', 3103, 3104, '反馈给申请人', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('032_3201_3202', '032', 3201, 3202, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('032_3207_3208', '032', 3207, 3208, '', 0, '', 0, '', 2);
-INSERT INTO `wf_direction` VALUES ('032_3207_3211', '032', 3207, 3211, '', 0, '', 0, '', 1);
-INSERT INTO `wf_direction` VALUES ('032_3209_3206', '032', 3209, 3206, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('034_3401_3402', '034', 3401, 3402, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('035_3501_3502', '035', 3501, 3502, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('036_3601_3602', '036', 3601, 3602, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('037_3701_3702', '037', 3701, 3702, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('038_3801_3802', '038', 3801, 3802, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('039_3901_3902', '039', 3901, 3902, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('039_3902_3903', '039', 3902, 3903, '', 0, '', 0, '', 1);
-INSERT INTO `wf_direction` VALUES ('040_4001_4002', '040', 4001, 4002, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('040_4002_4003', '040', 4002, 4003, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('040_4003_4004', '040', 4003, 4004, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('041_4101_4102', '041', 4101, 4102, '', 0, '', 0, '270.489990234375,245-656.489990234375,245', 0);
-INSERT INTO `wf_direction` VALUES ('042_4201_4202', '042', 4201, 4202, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('043_4301_4302', '043', 4301, 4302, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('043_4301_4303', '043', 4301, 4303, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('043_4301_4304', '043', 4301, 4304, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('044_4401_4403', '044', 4401, 4403, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('044_4403_4402', '044', 4403, 4402, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('044_4403_4404', '044', 4403, 4404, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('044_4403_4405', '044', 4403, 4405, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('045_4501_4502', '045', 4501, 4502, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('045_4502_4503', '045', 4502, 4503, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('045_4503_4504', '045', 4503, 4504, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('046_4601_4602', '046', 4601, 4602, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('047_4701_4702', '047', 4701, 4702, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('047_4702_4703', '047', 4702, 4703, '', 0, '', 0, '', 1);
-INSERT INTO `wf_direction` VALUES ('047_4702_4704', '047', 4702, 4704, '', 0, '', 0, '', 3);
-INSERT INTO `wf_direction` VALUES ('048_4801_4802', '048', 4801, 4802, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('049_4901_4902', '049', 4901, 4902, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('049_4902_4903', '049', 4902, 4903, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('049_4903_4904', '049', 4903, 4904, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('050_5001_5002', '050', 5001, 5002, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('051_5101_5102', '051', 5101, 5102, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('051_5102_5105', '051', 5102, 5105, '', 0, '', 0, '', 1);
-INSERT INTO `wf_direction` VALUES ('052_5201_5202', '052', 5201, 5202, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('052_5202_5203', '052', 5202, 5203, '', 0, '', 0, '', 1);
-INSERT INTO `wf_direction` VALUES ('052_5203_5204', '052', 5203, 5204, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('053_5301_5302', '053', 5301, 5302, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('054_5401_5402', '054', 5401, 5402, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('055_5501_5502', '055', 5501, 5502, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('056_5601_5602', '056', 5601, 5602, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('057_5701_5702', '057', 5701, 5702, '', 0, '', 0, '', 0);
-INSERT INTO `wf_direction` VALUES ('058_5801_5802', '058', 5801, 5802, '', 0, '', 0, '', 0);
+INSERT INTO `wf_direction` VALUES ('001_101_102', '001', 101, 102, '部门经理审批', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('001_102_103', '001', 102, 103, '总经理审批', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('001_103_104', '001', 103, 104, '反馈给申请人', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('001_104_105', '001', 104, 105, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('001_105_106', '001', 105, 106, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('002_201_202', '002', 201, 202, '部门审批', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('002_202_203', '002', 202, 203, '人力资源备案', 0, '天数小于等于5天', 0, '450,185', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('002_202_204', '002', 202, 204, '总经理审批', 0, '天数大于等于5天', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('002_203_205', '002', 203, 205, '反馈給申请人', 0, NULL, 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('002_204_203', '002', 204, 203, '人力资源备案', 0, NULL, 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('003_301_302', '003', 301, 302, '部门经理审批', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('003_302_303', '003', 302, 303, '总经理审批', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('003_303_304', '003', 303, 304, '反馈给申请人', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('004_401_402', '004', 401, 402, '部门审批', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('004_402_403', '004', 402, 403, '人力资源备案', 0, '天数小于等于5天', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('004_402_404', '004', 402, 404, '总经理审批', 0, '天数大于等于5天', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('004_403_405', '004', 403, 405, '反馈給申请人', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('004_404_403', '004', 404, 403, '人力资源备案', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('005_501_502', '005', 501, 502, '部门会签', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('005_502_503', '005', 502, 503, '总经理审批', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('005_503_504', '005', 503, 504, '综合部签发', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('006_601_602', '006', 601, 602, '销售任务填写-子线程', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('006_602_603', '006', 602, 603, '汇总销售任务-合流', 0, NULL, 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('007_701_702', '007', 701, 702, '销售部销售计划-异表单子线程', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('007_701_703', '007', 701, 703, '研发部年度计划-异表单子线程', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('007_701_704', '007', 701, 704, '人力资源部招聘计划-异表单子线程', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('007_702_705', '007', 702, 705, '汇总反馈-合流', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('007_703_705', '007', 703, 705, '汇总反馈-合流', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('007_704_705', '007', 704, 705, '汇总反馈-合流', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('008_801_802', '008', 801, 802, '筹备', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('008_802_803', '008', 802, 803, '施工', 0, NULL, 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('008_803_804', '008', 803, 804, '验收', 0, NULL, 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('009_901_902', '009', 901, 902, '项目部审核', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('009_902_903', '009', 902, 903, '财务部审核', 0, NULL, 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('009_903_904', '009', 903, 904, '总经理审核', 0, NULL, 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('010_1001_1002', '010', 1001, 1002, '项目部审核', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('010_1002_1003', '010', 1002, 1003, '采购部审核', 0, NULL, 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('010_1003_1004', '010', 1003, 1004, '领导审核', 0, NULL, 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('011_1101_1102', '011', 1101, 1102, '项目部审核', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('011_1102_1103', '011', 1102, 1103, '人力审核', 0, NULL, 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('011_1103_1104', '011', 1103, 1104, '领导审核', 0, NULL, 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('012_1201_1202', '012', 1201, 1202, '部门领导审核', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('012_1202_1203', '012', 1202, 1203, '分管领导审核', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('012_1203_1204', '012', 1203, 1204, '总经理审批', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('012_1204_1205', '012', 1204, 1205, '综合部审核', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('012_1205_1206', '012', 1205, 1206, '经办单位存档', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('013_1301_1302', '013', 1301, 1302, '部门负责人审批', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('013_1302_1303', '013', 1302, 1303, '总经理审批', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('013_1303_1304', '013', 1303, 1304, '综合部签发', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('014_1401_1402', '014', 1401, 1402, '总经理审批', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('014_1402_1403', '014', 1402, 1403, '申报确认', 0, NULL, 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('015_1501_1502', '015', 1501, 1502, '部门领导审核', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('015_1502_1503', '015', 1502, 1503, '综合部审核', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('015_1503_1504', '015', 1503, 1504, '总经理审批', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('016_1601_1602', '016', 1601, 1602, '部门领导审核', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('016_1602_1603', '016', 1602, 1603, '投资部审核', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('016_1603_1604', '016', 1603, 1604, '风控部审核', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('016_1604_1605', '016', 1604, 1605, '总经理审批', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('017_1701_1702', '017', 1701, 1702, '部门领导审核', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('017_1702_1703', '017', 1702, 1703, '综合部审核', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('017_1703_1704', '017', 1703, 1704, '总经理审批', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('018_1801_1802', '018', 1801, 1802, '部门审批', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('018_1802_1803', '018', 1802, 1803, '主管审批', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('018_1803_1804', '018', 1803, 1804, '反馈给申请人', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('019_1901_1902', '019', 1901, 1902, '部门审批', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('019_1902_1903', '019', 1902, 1903, '主管审批', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('019_1903_1904', '019', 1903, 1904, '反馈给申请人', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('020_2001_2002', '020', 2001, 2002, '部门审批', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('020_2002_2003', '020', 2002, 2003, '主管审批', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('020_2003_2004', '020', 2003, 2004, '反馈给申请人', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('021_2101_2102', '021', 2101, 2102, '财务审核执行', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('021_2102_2103', '021', 2102, 2103, '反馈给申请人', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('023_2301_2302', '023', 2301, 2302, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('023_2302_2303', '023', 2302, 2303, '', 0, NULL, 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('023_2302_2306', '023', 2302, 2306, '', 0, '', 0, '', 2, '', '');
+INSERT INTO `wf_direction` VALUES ('023_2303_2304', '023', 2303, 2304, '', 0, NULL, 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('023_2304_2305', '023', 2304, 2305, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('025_2501_2502', '025', 2501, 2502, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('031_3101_3102', '031', 3101, 3102, '部门经理审批', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('031_3102_3103', '031', 3102, 3103, '总经理审批', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('031_3103_3104', '031', 3103, 3104, '反馈给申请人', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('032_3201_3202', '032', 3201, 3202, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('032_3207_3208', '032', 3207, 3208, '', 0, '', 0, '', 2, '', '');
+INSERT INTO `wf_direction` VALUES ('032_3207_3211', '032', 3207, 3211, '', 0, '', 0, '', 1, '', '');
+INSERT INTO `wf_direction` VALUES ('032_3209_3206', '032', 3209, 3206, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('034_3401_3402', '034', 3401, 3402, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('035_3501_3502', '035', 3501, 3502, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('036_3601_3602', '036', 3601, 3602, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('037_3701_3702', '037', 3701, 3702, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('038_3801_3802', '038', 3801, 3802, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('039_3901_3902', '039', 3901, 3902, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('039_3902_3903', '039', 3902, 3903, '', 0, '', 0, '', 1, '', '');
+INSERT INTO `wf_direction` VALUES ('040_4001_4002', '040', 4001, 4002, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('040_4002_4003', '040', 4002, 4003, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('040_4003_4004', '040', 4003, 4004, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('041_4101_4102', '041', 4101, 4102, '', 0, '', 0, '270.489990234375,245-656.489990234375,245', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('042_4201_4202', '042', 4201, 4202, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('043_4301_4302', '043', 4301, 4302, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('043_4301_4303', '043', 4301, 4303, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('043_4301_4304', '043', 4301, 4304, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('044_4401_4403', '044', 4401, 4403, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('044_4403_4402', '044', 4403, 4402, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('044_4403_4404', '044', 4403, 4404, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('044_4403_4405', '044', 4403, 4405, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('045_4501_4502', '045', 4501, 4502, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('045_4502_4503', '045', 4502, 4503, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('045_4503_4504', '045', 4503, 4504, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('046_4601_4602', '046', 4601, 4602, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('047_4701_4702', '047', 4701, 4702, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('047_4702_4703', '047', 4702, 4703, '', 0, '', 0, '', 1, '', '');
+INSERT INTO `wf_direction` VALUES ('047_4702_4704', '047', 4702, 4704, '', 0, '', 0, '', 3, '', '');
+INSERT INTO `wf_direction` VALUES ('048_4801_4802', '048', 4801, 4802, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('049_4901_4902', '049', 4901, 4902, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('049_4902_4903', '049', 4902, 4903, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('049_4903_4904', '049', 4903, 4904, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('050_5001_5002', '050', 5001, 5002, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('051_5101_5102', '051', 5101, 5102, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('051_5102_5105', '051', 5102, 5105, '', 0, '', 0, '', 1, '', '');
+INSERT INTO `wf_direction` VALUES ('052_5201_5202', '052', 5201, 5202, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('052_5202_5203', '052', 5202, 5203, '', 0, '', 0, '', 1, '', '');
+INSERT INTO `wf_direction` VALUES ('052_5203_5204', '052', 5203, 5204, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('053_5301_5302', '053', 5301, 5302, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('054_5401_5402', '054', 5401, 5402, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('055_5501_5502', '055', 5501, 5502, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('056_5601_5602', '056', 5601, 5602, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('057_5701_5702', '057', 5701, 5702, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('058_5801_5802', '058', 5801, 5802, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('059_5901_5902', '059', 5901, 5902, '', 0, '', 0, '', 0, '', '');
+INSERT INTO `wf_direction` VALUES ('060_6001_6002', '060', 6001, 6002, '', 0, '', 0, '', 0, '', '');
 
 -- ----------------------------
 -- Table structure for wf_directionstation
@@ -15457,7 +15646,7 @@ CREATE TABLE `wf_directionstation`  (
   `FK_Station` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '工作角色',
   PRIMARY KEY (`FK_Direction`, `FK_Station`) USING BTREE,
   INDEX `WF_DirectionStationID`(`FK_Direction`, `FK_Station`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '节点角色' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '节点角色' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_directionstation
@@ -15475,7 +15664,7 @@ CREATE TABLE `wf_doctemplate`  (
   `FK_Flow` varchar(4) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程编号',
   PRIMARY KEY (`No`) USING BTREE,
   INDEX `WF_DocTemplate_No`(`No`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '公文模板' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '公文模板' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_doctemplate
@@ -15504,12 +15693,12 @@ CREATE TABLE `wf_emp`  (
   `Token` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'Token',
   PRIMARY KEY (`No`) USING BTREE,
   INDEX `WF_Emp_No`(`No`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '操作员' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '操作员' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_emp
 -- ----------------------------
-INSERT INTO `wf_emp` VALUES ('admin', 'admin', 1, '', '', '', '', '@当前工作[经办人申请]已经完成@发送给如下1位处理人zhoutianjiao,周天娇.@下一步工作<font color=blue>[部门领导审核]</font>成功启动.', '', '', '', '', '@Token_PC=e68c2deef14b459eab40d5a499c4e638@Online=1@Token_admin_DT=2023-08-14 09:53:39@VerifyCode=y5AdIm5UrDPWbaADuvbhXA==@Token_admin=ed77efa69cde4ad49de776034e7aad8f@Token_PC_DT=2023-12-29 15:02:13', '', '', '');
+INSERT INTO `wf_emp` VALUES ('admin', 'admin', 1, '', '', '', '', '@当前工作[经办人申请]已经完成@发送给如下1位处理人zhoutianjiao,周天娇.@下一步工作<font color=blue>[部门领导审核]</font>成功启动.', '', '', '', '', '@Token_PC=b22feae9375946539a6e0a0c7e9108be@Online=1@Token_admin_DT=2023-08-14 09:53:39@Token_admin=ed77efa69cde4ad49de776034e7aad8f@VerifyCode=y5AdIm5UrDPWbaADuvbhXA==@Token_PC_DT=2023-12-30 00:03:54', '', '', '');
 INSERT INTO `wf_emp` VALUES ('fuhui', '福惠', 1, '', '', '', '', '@当前工作[经办人发起]已经完成@发送给如下1位处理人fuhui,福惠.@下一步工作<font color=blue>[部门负责人审批]</font>成功启动.', '', '', '', '', '@Token_PC=318706ae969c4d328ab10440fe5641bb@Online=1@Token_PC_DT=2023-04-04 22:46:35', '', '', '');
 INSERT INTO `wf_emp` VALUES ('guobaogeng', '郭宝庚', 1, '', '', '', '', '', '', '', '', '', '@Token_PC_DT=2023-03-01 16:01:43@Online=1@Token_PC=7508f692-6694-41ad-b384-04f79f176ade', '', '', '');
 INSERT INTO `wf_emp` VALUES ('guoxiangbin', '郭祥斌', 1, '', '', '', '', '@当前工作[部门经理审批]已经完成@发送给如下2位处理人admin,管理员zhoupeng,周朋.@<a href=~./WorkOpt/AllotTask.htm?WorkID=101270141&FK_Node=103&FK_Flow=001~  target=_self><img src=~http://localhost:8089/ry-jflow/WF/Img/AllotTask.gif~ border=0/>指定特定的处理人处理</a>。@下一步工作<font color=blue>[总经理审批]</font>成功启动.', '', '', '', '', '@Token_PC=2d59d6da91da45649152bab39d0960c6@Online=0@Token_PC_DT=2023-04-04 22:45:11', '', '', '');
@@ -15555,7 +15744,7 @@ CREATE TABLE `wf_findworkerrole`  (
   `Idx` int(11) NULL DEFAULT 0 COMMENT 'IDX',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `WF_FindWorkerRole_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '找人规则' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '找人规则' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_findworkerrole
@@ -15682,64 +15871,68 @@ CREATE TABLE `wf_flow`  (
   `DesignerName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '设计者名称',
   `BuessPKFields` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'null' COMMENT '业务主键字段s',
   `FK_FlowSortText` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '类别',
+  `TestSysPara` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '流程系统参数',
+  `TestFrmPara` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '表单填充数据',
   PRIMARY KEY (`No`) USING BTREE,
   INDEX `WF_Flow_No`(`No`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '流程模版' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '流程模版' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_flow
 -- ----------------------------
-INSERT INTO `wf_flow` VALUES ('001', '101', '请假流程-2003模式', '', '', '', '', 1, 0, 0, 0, '', 'fuhui', 1, '0', '', '', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND1Rpt', '', '', '', 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmEventsNum=0@BuessFields=@PushMsgs_AutoNum=-1@FrmEvents_AutoNum=-1', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-15 15:35:27', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('002', '101', '请假流程-专业模式', '', '', '', '', 1, 0, 0, 0, '', 'fuhui', 1, '1', '2023-02-24 12:47', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND2Rpt', '', '', '', 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@BuessFields=@PushMsgs_AutoNum=10@FrmEvents_AutoNum=0', 0, '', '', '', 0, 0, 0, 0, '', 'ND201', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-12 16:48:10', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('003', '101', '请假流程-开发者表单模式', '', '', '', '', 1, 0, 0, 0, '', 'zhangyifan', 1, '2', '', '', 0, '', 0, 0, 0, 1, 0, 0, 0, '', '', '', '', 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@BuessFields=@PushMsgs_AutoNum=0@FrmEvents_AutoNum=0', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-04-04 17:56:01', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('004', '101', '请假流程-签批组件模式', '', '', '', '', 1, 0, 0, 0, '', 'zhoushengyu', 1, '3', '2023-02-24 12:47', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, '', '', '', '', 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmEvents_AutoNum=0@PushMsgs_AutoNum=0@BuessFields=', 0, '', '', '', 0, 0, 0, 0, '', 'ND201', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-02-27 17:38:58', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('005', '102', '公文会签流程', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '', '', 0, '', 0, 0, 0, 1, 0, 0, 0, '', '', '', '', 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FlowDevModel=1@BuessFields=@PushMsgs_AutoNum=-1@FrmEvents_AutoNum=-1', 0, '', '', '', 0, 0, 0, 0, '', 'undefined', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-16 15:19:36', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('006', '102', '同表单分合流', '', '', '', '', 1, 0, 0, 0, '', 'shi', 1, '1', '2023-02-24 17:02', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND6Rpt', '', '', '', 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmEvents_AutoNum=0@PushMsgs_AutoNum=6@BuessFields=', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-04-06 15:33:29', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('007', '102', '异表单子线程分合流', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '', '', 0, '', 0, 0, 0, 1, 0, 0, 0, '', '', '', '', 1, 1, 1, 1, 1, 0, 0, '', '', 0, '@FlowDevModel=0@BuessFields=@PushMsgs_AutoNum=0@FrmEvents_AutoNum=0', 0, '', '', '', 0, 0, 0, 0, '', 'undefined', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-06 19:29:47', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('008', '103', '项目管理（父流程）', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-02-24 17:19', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND8Rpt', '', '', '', 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@PushMsgs_AutoNum=8@FrmEvents_AutoNum=0@BuessFields=', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-06 19:40:18', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('009', '103', '催款(子流程）', '', '', '', '', 1, 0, 0, 0, '', '', 1, '0', '2023-02-24 18:08', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND9Rpt', '', '', '', 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@BuessFields=', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-02-28 16:54:03', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('010', '103', '采购原材料(子流程)', '', '', '', '', 1, 0, 0, 0, '', NULL, 1, '0', '2023-02-25 09:47', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND10Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-02-28 16:52:27', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('011', '103', '招聘(子流程)', '', '', '', '', 1, 0, 0, 0, '', NULL, 1, '0', '2023-02-25 09:47', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND11Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-02-28 16:50:46', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('012', '104', '公文收文流程', '', '', '', '', 1, 0, 0, 0, '', 'guobaogeng', 1, '0', '', '', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND20Rpt', '', '', '', 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmEvents_AutoNum=0@PushMsgs_AutoNum=0@BuessFields=@FlowDevModel=1', 0, '', '', '', 0, 0, 0, 0, '', 'undefined', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-14 14:37:55', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('013', '104', '公文发文流程', '', '', '', '', 1, 0, 0, 0, '', 'fuhui', 1, '0', '', '', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND23Rpt', '', '', '', 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmEvents_AutoNum=0@PushMsgs_AutoNum=0@FlowDevModel=1@BuessFields=', 0, '', '', '', 0, 0, 0, 0, '', 'undefined', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-22 15:11:25', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('014', '102', '项目申报(多表单)', '', '', '', '', 1, 0, 0, 0, '', 'shi1', 1, '3', '2023-02-25 09:58', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND14Rpt', '', '', '', 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmEvents_AutoNum=0@PushMsgs_AutoNum=6@BuessFields=', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-04-06 15:39:44', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('015', '104', '会议纪要流程', '', '', '', '', 1, 0, 0, 0, '', 'guoxiangbin', 1, '0', '', '', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND25Rpt', '', '', '', 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmEvents_AutoNum=0@PushMsgs_AutoNum=0@BuessFields=@FlowDevModel=1', 0, '', '', '', 0, 0, 0, 0, '', 'undefined', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-04-04 10:32:09', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('016', '104', '文件审批流程', '', '', '', '', 1, 0, 0, 0, '', NULL, 1, '0', '', '', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND33Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmEvents_AutoNum=0@PushMsgs_AutoNum=0@FlowDevModel=1', 0, '', '', '', 0, 0, 0, 0, '', 'undefined', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-16 15:19:13', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('017', '104', '印章/证照使用流程', '', '', '', '', 1, 0, 0, 0, '', 'fuhui', 1, '0', '', '', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND24Rpt', '', '', '', 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmEvents_AutoNum=0@PushMsgs_AutoNum=0@BuessFields=@FlowDevModel=1', 0, '', '', '', 0, 0, 0, 0, '', 'undefined', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-04-11 16:25:01', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('018', '109', '入职申请', '', '', '', '', 1, 0, 0, 0, '', 'fuhui', 1, '0', '', '', 0, '', 0, 0, 0, 1, 0, 0, 0, '', 'NO:-{yyyy}-{MM}-{LSH3}', '', '', 1, 1, 1, 1, 1, 0, 0, '', '', 0, '@Conds_AutoNum=-1@PushMsgs_AutoNum=0@BuessFields=@FrmEvents_AutoNum=0@FlowDevModel=1', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-04-04 15:11:55', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('019', '109', '转正申请', '', '', '', '', 1, 0, 0, 0, '', NULL, 1, '0', '', '', 0, '', 0, 0, 0, 1, 0, 0, 0, '', 'NO:-{yyyy}-{MM}-{LSH3}', NULL, NULL, 1, 1, 1, 1, 1, 0, 0, '', '', 0, '@FlowDevModel=1@FrmEvents_AutoNum=0@BuessFields=@PushMsgs_AutoNum=0@Conds_AutoNum=-1', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-04-04 15:15:06', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('020', '109', '离职申请', '', '', '', '', 1, 0, 0, 0, '', NULL, 1, '0', '', '', 0, '', 0, 0, 0, 1, 0, 0, 0, '', 'NO:-{yyyy}-{MM}-{LSH3}', NULL, NULL, 1, 1, 1, 1, 1, 0, 0, '', '', 0, '@FlowDevModel=1@FrmEvents_AutoNum=0@BuessFields=@PushMsgs_AutoNum=0@Conds_AutoNum=-1', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-12-28 19:22:58', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('021', '111', 'CRM-开票申请流程', '', '', '', '', 1, 0, 0, 0, '', NULL, 1, '2', '', '', 0, '', 0, 0, 0, 1, 0, 0, 0, '', '', NULL, NULL, 1, 1, 1, 1, 1, 0, 0, '', '', 0, '@FrmEvents_AutoNum=0@FrmEventsNum=0@PushMsgs_AutoNum=0@BuessFields=@Conds_AutoNum=-1', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-04-06 15:07:23', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('023', '1', '项目申报流程-济南1', 'null', 'null', 'null', 'null', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-03-21 14:02', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND23Rpt', '', '', '', 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@PushMsgs_AutoNum=-1@FrmEvents_AutoNum=-1@BuessFields=', 0, '', '', '', 0, 0, 0, 0, '', 'Frm_CaiWuBuDiaoZhaDAN,Frm_PeiCanBuDiaoZhaDAN,Frm_FeiXingBuDiaoZhaDAN,Frm_QingJiaDAN,Frm_XMKXXFXBG,Frm_XMJHSQS', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-22 11:40:09', 0, '', 0, '', '', '', '', 0, '', 4, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', '', '');
-INSERT INTO `wf_flow` VALUES ('025', '111', '请假流程-SDK表单模式', '', '', '', '', 1, 0, 0, 0, '', NULL, 1, '1', '', '', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND25Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FlowDevModel=1@FrmEvents_AutoNum=0@PushMsgs_AutoNum=4', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-03-27 12:58:34', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '@StartNodeX=200@StartNodeY=50@EndNodeX=200@EndNodeY=350', 0, 0, '', '', '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('031', '', '请假流程-2003模式', '', '', '', '', 0, 0, 0, 0, '', NULL, 1, '0', NULL, NULL, 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND1Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmEventsNum=0@FrmEvents_AutoNum=-1@PushMsgs_AutoNum=-1@BuessFields=', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-04-11 16:21:39', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('032', '1', '我的专业流程', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-12 15:21', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND32Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=@FrmEvents_AutoNum=0@PushMsgs_AutoNum=14', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-12-28 16:17:09', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('033', '1', '我的极简流程', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-12 15:27', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND33Rpt', '', '', '', 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=@BuessFields=@FrmEvents_AutoNum=0@PushMsgs_AutoNum=4', 0, '', '', '', 0, 0, 0, 0, '', 'ND3301', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-14 14:35:17', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', '', '');
-INSERT INTO `wf_flow` VALUES ('034', '101', '请假申请', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-14 14:36', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND34Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=@FrmEvents_AutoNum=0@PushMsgs_AutoNum=4', 0, '', '', '', 0, 0, 0, 0, '', 'ND3401', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-12-28 19:27:58', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('035', '1', '我的专业流程', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-20 16:11', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND35Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=@FrmEvents_AutoNum=0@PushMsgs_AutoNum=4', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-20 16:12:06', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('036', '1', '我的专业流程', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-20 16:12', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND36Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=@FrmEvents_AutoNum=0@PushMsgs_AutoNum=4', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-22 11:23:33', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('037', '1', '我的极简流程', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-22 10:44', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND37Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=@FrmEvents_AutoNum=0@PushMsgs_AutoNum=4', 0, '', '', '', 0, 0, 0, 0, '', 'ND3701', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-22 11:21:39', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('038', '1', '新建', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-22 11:14', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND38Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=@FrmEvents_AutoNum=0@PushMsgs_AutoNum=4', 0, '', '', '', 0, 0, 0, 0, '', 'ND3801', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-22 11:31:34', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('039', '1', '我的极简流程', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-22 11:27', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND39Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=', 0, '', '', '', 0, 0, 0, 0, '', 'ND3901', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-22 11:28:52', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('040', '1', 'test-flow-0922', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-22 11:43', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND40Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-22 11:43:57', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('041', '101', '测试请假流程', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-22 13:12', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND41Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=', 0, '', '', '', 0, 0, 0, 0, '', 'ND4101', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-22 13:56:40', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('042', '101', '测试请假流程2', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-22 13:57', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND42Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=@FrmEvents_AutoNum=0@PushMsgs_AutoNum=4', 0, '', '', '', 0, 0, 0, 0, '', 'ND4201', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-22 13:58:48', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('043', 'f4fc5d1d-c458-4db9-b6f3-52c1adadfec7', '订单评审', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-22 14:42', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND43Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-22 14:43:32', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('044', 'f4fc5d1d-c458-4db9-b6f3-52c1adadfec7', '我的专业流程', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-22 14:44', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND44Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-22 14:44:59', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('045', '1', '我的专业流程11', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-22 14:53', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND45Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-22 14:54:06', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('046', '1', '我的极简流程22', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-22 14:54', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND46Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=', 0, '', '', '', 0, 0, 0, 0, '', 'ND4601', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-22 14:54:32', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('047', '1', '我的极简流程2222', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-22 15:45', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND47Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=', 0, '', '', '', 0, 0, 0, 0, '', 'ND4701', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-22 15:48:52', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('048', '83b0dd67-36ea-4ee5-9901-80f5037eaf36', 'test2222', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-22 15:50', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND48Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=', 0, '', '', '', 0, 0, 0, 0, '', 'ND4801', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-22 15:53:05', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('049', '83b0dd67-36ea-4ee5-9901-80f5037eaf36', 'test-profes', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-22 15:55', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND49Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-22 16:01:51', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('050', '1', 'test0927', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-27 10:09', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND50Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=', 0, '', '', '', 0, 0, 0, 0, '', 'ND5001', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-27 10:10:01', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('051', '101', '我的极简流程123', '', '', '', '', 0, 0, 0, 0, '', 'admin', 1, '0', '2023-12-15 13:28', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND51Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=', 0, '', '', '', 0, 0, 0, 0, '', 'ND5101', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-12-15 13:39:53', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '\"null\"', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('052', '102', '请假流程', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-12-15 13:41', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND52Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=', 0, '', '', '', 0, 0, 0, 0, '', 'ND5201', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-12-15 13:52:42', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('053', '101', '请假流程-zp', '', '', '', '', 1, 0, 0, 0, '', NULL, 1, '0', '2023-12-28 19:23', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND53Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-12-28 19:23:15', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('054', '101', '请假流程-zp', '', '', '', '', 1, 0, 0, 0, '', NULL, 1, '0', '2023-12-28 19:23', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND54Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-12-28 19:23:27', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('055', '101', '请假流程-zp', '', '', '', '', 1, 0, 0, 0, '', NULL, 1, '0', '2023-12-28 19:23', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND55Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-12-28 19:23:36', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('056', '101', '请假流程-zp', '', '', '', '', 1, 0, 0, 0, '', NULL, 1, '0', '2023-12-28 19:24', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND56Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-12-28 19:24:40', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('057', '101', '请假流程-zp', '', '', '', '', 1, 0, 0, 0, '', NULL, 1, '0', '2023-12-28 19:25', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND57Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-12-28 19:25:43', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '');
-INSERT INTO `wf_flow` VALUES ('058', '1', '我的极简流程', '', '', '', '', 1, 0, 0, 0, '', NULL, 1, '0', '2023-12-28 20:39', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND58Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-12-28 20:39:33', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '');
+INSERT INTO `wf_flow` VALUES ('001', '101', '请假流程-2003模式', '', '', '', '', 1, 0, 0, 0, '', 'fuhui', 1, '0', '', '', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND1Rpt', '', '', '', 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmEventsNum=0@BuessFields=@PushMsgs_AutoNum=-1@FrmEvents_AutoNum=-1', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-15 15:35:27', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('002', '101', '请假流程-专业模式', '', '', '', '', 1, 0, 0, 0, '', 'fuhui', 1, '1', '2023-02-24 12:47', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND2Rpt', '', '', '', 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@BuessFields=@PushMsgs_AutoNum=10@FrmEvents_AutoNum=0', 0, '', '', '', 0, 0, 0, 0, '', 'ND201', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-12 16:48:10', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('003', '101', '请假流程-开发者表单模式', '', '', '', '', 1, 0, 0, 0, '', 'zhangyifan', 1, '2', '', '', 0, '', 0, 0, 0, 1, 0, 0, 0, '', '', '', '', 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@BuessFields=@PushMsgs_AutoNum=0@FrmEvents_AutoNum=0', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-04-04 17:56:01', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('004', '101', '请假流程-签批组件模式', '', '', '', '', 1, 0, 0, 0, '', 'zhoushengyu', 1, '3', '2023-02-24 12:47', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, '', '', '', '', 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmEvents_AutoNum=0@PushMsgs_AutoNum=0@BuessFields=', 0, '', '', '', 0, 0, 0, 0, '', 'ND201', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-02-27 17:38:58', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('005', '102', '公文会签流程', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '', '', 0, '', 0, 0, 0, 1, 0, 0, 0, '', '', '', '', 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FlowDevModel=1@BuessFields=@PushMsgs_AutoNum=-1@FrmEvents_AutoNum=-1', 0, '', '', '', 0, 0, 0, 0, '', 'undefined', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-16 15:19:36', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('006', '102', '同表单分合流', '', '', '', '', 1, 0, 0, 0, '', 'shi', 1, '1', '2023-02-24 17:02', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND6Rpt', '', '', '', 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmEvents_AutoNum=0@PushMsgs_AutoNum=6@BuessFields=', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-04-06 15:33:29', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('007', '102', '异表单子线程分合流', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '', '', 0, '', 0, 0, 0, 1, 0, 0, 0, '', '', '', '', 1, 1, 1, 1, 1, 0, 0, '', '', 0, '@FlowDevModel=0@BuessFields=@PushMsgs_AutoNum=0@FrmEvents_AutoNum=0', 0, '', '', '', 0, 0, 0, 0, '', 'undefined', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-06 19:29:47', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('008', '103', '项目管理（父流程）', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-02-24 17:19', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND8Rpt', '', '', '', 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@PushMsgs_AutoNum=8@FrmEvents_AutoNum=0@BuessFields=', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-06 19:40:18', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('009', '103', '催款(子流程）', '', '', '', '', 1, 0, 0, 0, '', '', 1, '0', '2023-02-24 18:08', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND9Rpt', '', '', '', 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@BuessFields=', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-02-28 16:54:03', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('010', '103', '采购原材料(子流程)', '', '', '', '', 1, 0, 0, 0, '', NULL, 1, '0', '2023-02-25 09:47', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND10Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-02-28 16:52:27', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('011', '103', '招聘(子流程)', '', '', '', '', 1, 0, 0, 0, '', NULL, 1, '0', '2023-02-25 09:47', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND11Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-02-28 16:50:46', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('012', '104', '公文收文流程', '', '', '', '', 1, 0, 0, 0, '', 'guobaogeng', 1, '0', '', '', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND20Rpt', '', '', '', 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmEvents_AutoNum=0@PushMsgs_AutoNum=0@BuessFields=@FlowDevModel=1', 0, '', '', '', 0, 0, 0, 0, '', 'undefined', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-14 14:37:55', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('013', '104', '公文发文流程', '', '', '', '', 1, 0, 0, 0, '', 'fuhui', 1, '0', '', '', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND23Rpt', '', '', '', 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmEvents_AutoNum=0@PushMsgs_AutoNum=0@FlowDevModel=1@BuessFields=', 0, '', '', '', 0, 0, 0, 0, '', 'undefined', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-22 15:11:25', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('014', '102', '项目申报(多表单)', '', '', '', '', 1, 0, 0, 0, '', 'shi1', 1, '3', '2023-02-25 09:58', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND14Rpt', '', '', '', 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmEvents_AutoNum=0@PushMsgs_AutoNum=6@BuessFields=', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-04-06 15:39:44', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('015', '104', '会议纪要流程', '', '', '', '', 1, 0, 0, 0, '', 'guoxiangbin', 1, '0', '', '', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND25Rpt', '', '', '', 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmEvents_AutoNum=0@PushMsgs_AutoNum=0@BuessFields=@FlowDevModel=1', 0, '', '', '', 0, 0, 0, 0, '', 'undefined', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-04-04 10:32:09', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('016', '104', '文件审批流程', '', '', '', '', 1, 0, 0, 0, '', NULL, 1, '0', '', '', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND33Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmEvents_AutoNum=0@PushMsgs_AutoNum=0@FlowDevModel=1', 0, '', '', '', 0, 0, 0, 0, '', 'undefined', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-16 15:19:13', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('017', '104', '印章/证照使用流程', '', '', '', '', 1, 0, 0, 0, '', 'fuhui', 1, '0', '', '', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND24Rpt', '', '', '', 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmEvents_AutoNum=0@PushMsgs_AutoNum=0@BuessFields=@FlowDevModel=1', 0, '', '', '', 0, 0, 0, 0, '', 'undefined', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-04-11 16:25:01', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('018', '109', '入职申请', '', '', '', '', 1, 0, 0, 0, '', 'fuhui', 1, '0', '', '', 0, '', 0, 0, 0, 1, 0, 0, 0, '', 'NO:-{yyyy}-{MM}-{LSH3}', '', '', 1, 1, 1, 1, 1, 0, 0, '', '', 0, '@Conds_AutoNum=-1@PushMsgs_AutoNum=0@BuessFields=@FrmEvents_AutoNum=0@FlowDevModel=1', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-04-04 15:11:55', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('019', '109', '转正申请', '', '', '', '', 1, 0, 0, 0, '', NULL, 1, '0', '', '', 0, '', 0, 0, 0, 1, 0, 0, 0, '', 'NO:-{yyyy}-{MM}-{LSH3}', NULL, NULL, 1, 1, 1, 1, 1, 0, 0, '', '', 0, '@FlowDevModel=1@FrmEvents_AutoNum=0@BuessFields=@PushMsgs_AutoNum=0@Conds_AutoNum=-1', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-04-04 15:15:06', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('020', '109', '离职申请', '', '', '', '', 1, 0, 0, 0, '', NULL, 1, '0', '', '', 0, '', 0, 0, 0, 1, 0, 0, 0, '', 'NO:-{yyyy}-{MM}-{LSH3}', NULL, NULL, 1, 1, 1, 1, 1, 0, 0, '', '', 0, '@FlowDevModel=1@FrmEvents_AutoNum=0@BuessFields=@PushMsgs_AutoNum=0@Conds_AutoNum=-1', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-12-28 19:22:58', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('021', '111', 'CRM-开票申请流程', '', '', '', '', 1, 0, 0, 0, '', NULL, 1, '2', '', '', 0, '', 0, 0, 0, 1, 0, 0, 0, '', '', NULL, NULL, 1, 1, 1, 1, 1, 0, 0, '', '', 0, '@FrmEvents_AutoNum=0@FrmEventsNum=0@PushMsgs_AutoNum=0@BuessFields=@Conds_AutoNum=-1', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-04-06 15:07:23', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('023', '1', '项目申报流程-济南1', 'null', 'null', 'null', 'null', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-03-21 14:02', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND23Rpt', '', '', '', 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@PushMsgs_AutoNum=-1@FrmEvents_AutoNum=-1@BuessFields=', 0, '', '', '', 0, 0, 0, 0, '', 'Frm_CaiWuBuDiaoZhaDAN,Frm_PeiCanBuDiaoZhaDAN,Frm_FeiXingBuDiaoZhaDAN,Frm_QingJiaDAN,Frm_XMKXXFXBG,Frm_XMJHSQS', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-22 11:40:09', 0, '', 0, '', '', '', '', 0, '', 4, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', '', '', '', '');
+INSERT INTO `wf_flow` VALUES ('025', '111', '请假流程-SDK表单模式', '', '', '', '', 1, 0, 0, 0, '', NULL, 1, '1', '', '', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND25Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FlowDevModel=1@FrmEvents_AutoNum=0@PushMsgs_AutoNum=4', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-03-27 12:58:34', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '@StartNodeX=200@StartNodeY=50@EndNodeX=200@EndNodeY=350', 0, 0, '', '', '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('031', '', '请假流程-2003模式', '', '', '', '', 0, 0, 0, 0, '', NULL, 1, '0', NULL, NULL, 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND1Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmEventsNum=0@FrmEvents_AutoNum=-1@PushMsgs_AutoNum=-1@BuessFields=', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-04-11 16:21:39', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', '', '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('032', '1', '我的专业流程', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-12 15:21', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND32Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=@FrmEvents_AutoNum=0@PushMsgs_AutoNum=14', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-12-28 16:17:09', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('033', '1', '我的极简流程', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-12 15:27', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND33Rpt', '', '', '', 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=@BuessFields=@FrmEvents_AutoNum=0@PushMsgs_AutoNum=4', 0, '', '', '', 0, 0, 0, 0, '', 'ND3301', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-14 14:35:17', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', '', '', '', '');
+INSERT INTO `wf_flow` VALUES ('034', '101', '请假申请', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-14 14:36', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND34Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=@FrmEvents_AutoNum=0@PushMsgs_AutoNum=4', 0, '', '', '', 0, 0, 0, 0, '', 'ND3401', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-12-28 19:27:58', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('035', '1', '我的专业流程', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-20 16:11', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND35Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=@FrmEvents_AutoNum=0@PushMsgs_AutoNum=4', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-20 16:12:06', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('036', '1', '我的专业流程', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-20 16:12', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND36Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=@FrmEvents_AutoNum=0@PushMsgs_AutoNum=4', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-22 11:23:33', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('037', '1', '我的极简流程', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-22 10:44', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND37Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=@FrmEvents_AutoNum=0@PushMsgs_AutoNum=4', 0, '', '', '', 0, 0, 0, 0, '', 'ND3701', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-22 11:21:39', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('038', '1', '新建', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-22 11:14', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND38Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=@FrmEvents_AutoNum=0@PushMsgs_AutoNum=4', 0, '', '', '', 0, 0, 0, 0, '', 'ND3801', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-22 11:31:34', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('039', '1', '我的极简流程', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-22 11:27', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND39Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=', 0, '', '', '', 0, 0, 0, 0, '', 'ND3901', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-22 11:28:52', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('040', '1', 'test-flow-0922', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-22 11:43', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND40Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-22 11:43:57', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('041', '101', '测试请假流程', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-22 13:12', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND41Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=', 0, '', '', '', 0, 0, 0, 0, '', 'ND4101', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-22 13:56:40', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('042', '101', '测试请假流程2', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-22 13:57', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND42Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=@FrmEvents_AutoNum=0@PushMsgs_AutoNum=4', 0, '', '', '', 0, 0, 0, 0, '', 'ND4201', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-22 13:58:48', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('043', 'f4fc5d1d-c458-4db9-b6f3-52c1adadfec7', '订单评审', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-22 14:42', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND43Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-22 14:43:32', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('044', 'f4fc5d1d-c458-4db9-b6f3-52c1adadfec7', '我的专业流程', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-22 14:44', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND44Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-22 14:44:59', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('045', '1', '我的专业流程11', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-22 14:53', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND45Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-22 14:54:06', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('046', '1', '我的极简流程22', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-22 14:54', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND46Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=', 0, '', '', '', 0, 0, 0, 0, '', 'ND4601', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-22 14:54:32', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('047', '1', '我的极简流程2222', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-22 15:45', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND47Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=', 0, '', '', '', 0, 0, 0, 0, '', 'ND4701', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-22 15:48:52', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('048', '83b0dd67-36ea-4ee5-9901-80f5037eaf36', 'test2222', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-22 15:50', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND48Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=', 0, '', '', '', 0, 0, 0, 0, '', 'ND4801', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-22 15:53:05', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('049', '83b0dd67-36ea-4ee5-9901-80f5037eaf36', 'test-profes', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-22 15:55', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND49Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-22 16:01:51', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('050', '1', 'test0927', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-09-27 10:09', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND50Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=', 0, '', '', '', 0, 0, 0, 0, '', 'ND5001', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-09-27 10:10:01', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('051', '101', '我的极简流程123', '', '', '', '', 0, 0, 0, 0, '', 'admin', 1, '0', '2023-12-15 13:28', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND51Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=', 0, '', '', '', 0, 0, 0, 0, '', 'ND5101', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-12-15 13:39:53', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, '\"null\"', '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('052', '102', '请假流程', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-12-15 13:41', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND52Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=', 0, '', '', '', 0, 0, 0, 0, '', 'ND5201', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-12-15 13:52:42', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('053', '101', '请假流程-zp', '', '', '', '', 1, 0, 0, 0, '', NULL, 1, '0', '2023-12-28 19:23', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND53Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-12-28 19:23:15', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('054', '101', '请假流程-zp', '', '', '', '', 1, 0, 0, 0, '', NULL, 1, '0', '2023-12-28 19:23', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND54Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-12-28 19:23:27', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('055', '101', '请假流程-zp', '', '', '', '', 1, 0, 0, 0, '', NULL, 1, '0', '2023-12-28 19:23', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND55Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-12-28 19:23:36', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('056', '101', '请假流程-zp', '', '', '', '', 1, 0, 0, 0, '', NULL, 1, '0', '2023-12-28 19:24', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND56Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-12-28 19:24:40', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('057', '101', '请假流程-zp', '', '', '', '', 1, 0, 0, 0, '', NULL, 1, '0', '2023-12-28 19:25', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND57Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-12-28 19:25:43', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('058', '1', '我的极简流程', '', '', '', '', 1, 0, 0, 0, '', NULL, 1, '0', '2023-12-28 20:39', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND58Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '', 0, '', '', '', 0, 0, 0, 0, '', '', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-12-28 20:39:33', 0, '', 0, '', '', '', '', 0, '', 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('059', '1', '我的极简流程', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-12-29 19:30', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND59Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=', 0, '', '', '', 0, 0, 0, 0, '', 'ND5901', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-12-29 19:30:06', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '', '', '');
+INSERT INTO `wf_flow` VALUES ('060', '1', '我的极简流程', '', '', '', '', 1, 0, 0, 0, '', 'admin', 1, '0', '2023-12-29 19:30', 'admin', 0, '', 0, 0, 0, 1, 0, 0, 0, 'ND60Rpt', '', NULL, NULL, 0, 1, 1, 1, 0, 0, 0, '', '', 0, '@FrmPK=', 0, '', '', '', 0, 0, 0, 0, '', 'ND6001', 0, 0, 0, '', '', 0, 0, '', '', '', '', '', '2023-12-29 19:30:28', 0, '', 0, '', '', '', '', 0, '', 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, '', 1, '', 1, '', 1, '', 0, '', 0, 0, 0, NULL, '', '', '', '', 0, 0, 0.00, '', 0, 0, '', NULL, '', 0, '', '', '', '', 'null', '', '', '');
 
 -- ----------------------------
 -- Table structure for wf_floworg
@@ -15750,7 +15943,7 @@ CREATE TABLE `wf_floworg`  (
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '到组织',
   PRIMARY KEY (`FlowNo`, `OrgNo`) USING BTREE,
   INDEX `WF_FlowOrgID`(`FlowNo`, `OrgNo`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '流程对应组织' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '流程对应组织' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_floworg
@@ -15782,7 +15975,7 @@ CREATE TABLE `wf_flowsort`  (
   `ApiNote` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '备注',
   PRIMARY KEY (`No`) USING BTREE,
   INDEX `WF_FlowSort_No`(`No`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '流程目录' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '流程目录' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_flowsort
@@ -15818,7 +16011,7 @@ CREATE TABLE `wf_flowtab`  (
   `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `WF_FlowTab_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '流程功能' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '流程功能' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_flowtab
@@ -15859,7 +16052,7 @@ CREATE TABLE `wf_frmnode`  (
   `AtPara` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'AtPara',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `WF_FrmNode_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '节点表单' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '节点表单' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_frmnode
@@ -15944,6 +16137,8 @@ INSERT INTO `wf_frmnode` VALUES ('ND5001_5002_050', 'ND5001', 5002, 0, 0, 0, 0, 
 INSERT INTO `wf_frmnode` VALUES ('ND501_501_005', 'ND501', 501, 0, 0, 0, 0, 0, '', '', '', 0, '', '', 0, 0, '', '', 0, 0, '', '005', '0', 0, 1, '', '', '');
 INSERT INTO `wf_frmnode` VALUES ('ND5101_5102_051', 'ND5101', 5102, 0, 0, 0, 0, 1, '', NULL, '', 0, '', '', 0, 1, '', NULL, 0, 0, '', '051', '0', 0, 1, '', '', '');
 INSERT INTO `wf_frmnode` VALUES ('ND5201_5202_052', 'ND5201', 5202, 0, 0, 0, 0, 1, '', NULL, '', 0, '', '', 0, 1, '', NULL, 0, 0, '', '052', '0', 0, 1, '', '', '');
+INSERT INTO `wf_frmnode` VALUES ('ND5901_5902_059', 'ND5901', 5902, 0, 0, 0, 0, 1, '', NULL, '', 0, '', '', 0, 1, '', NULL, 0, 0, '', '059', '0', 0, 1, '', '', '');
+INSERT INTO `wf_frmnode` VALUES ('ND6001_6002_060', 'ND6001', 6002, 0, 0, 0, 0, 1, '', NULL, '', 0, '', '', 0, 1, '', NULL, 0, 0, '', '060', '0', 0, 1, '', '', '');
 
 -- ----------------------------
 -- Table structure for wf_frmnodefieldremove
@@ -15959,7 +16154,7 @@ CREATE TABLE `wf_frmnodefieldremove`  (
   `Exp` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表达式',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `WF_FrmNodeFieldRemove_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '表单节点排除规则' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '表单节点排除规则' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_frmnodefieldremove
@@ -15974,7 +16169,7 @@ CREATE TABLE `wf_frmorg`  (
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '到组织',
   PRIMARY KEY (`FrmID`, `OrgNo`) USING BTREE,
   INDEX `WF_FrmOrgID`(`FrmID`, `OrgNo`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '表单对应组织' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '表单对应组织' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_frmorg
@@ -16016,7 +16211,7 @@ CREATE TABLE `wf_generworkerlist`  (
   `StaNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '岗位编号',
   PRIMARY KEY (`WorkID`, `FK_Emp`, `FK_Node`) USING BTREE,
   INDEX `WF_GenerWorkerlistID`(`WorkID`, `FK_Emp`, `FK_Node`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '工作者' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '工作者' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_generworkerlist
@@ -16414,7 +16609,7 @@ CREATE TABLE `wf_generworkflow`  (
   `SKeyWords` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '查询关键字',
   PRIMARY KEY (`WorkID`) USING BTREE,
   INDEX `WF_GenerWorkFlow_WorkID`(`WorkID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '流程查询' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '流程查询' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_generworkflow
@@ -16581,7 +16776,7 @@ CREATE TABLE `wf_hungup`  (
   `DTOfUnHungUp` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '实际解除挂起时间',
   `DTOfUnHungUpPlan` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '预计解除挂起时间',
   PRIMARY KEY (`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '挂起' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '挂起' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_hungup
@@ -16599,7 +16794,7 @@ CREATE TABLE `wf_labnote`  (
   `Y` int(11) NULL DEFAULT 0 COMMENT 'Y坐标',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `WF_LabNote_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '标签' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '标签' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_labnote
@@ -16912,7 +17107,7 @@ CREATE TABLE `wf_node`  (
   `SelfFormEnRoot` int(11) NULL DEFAULT 0 COMMENT '文件跟路径',
   PRIMARY KEY (`NodeID`) USING BTREE,
   INDEX `WF_Node_NodeID`(`NodeID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '抄送规则' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '抄送规则' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_node
@@ -16928,7 +17123,7 @@ INSERT INTO `wf_node` VALUES (202, '002', '请假流程-专业模式', '部门�
 INSERT INTO `wf_node` VALUES (203, '002', '请假流程-专业模式', '人力资源备案', 0, 0, '', 0, 0, 0, 0, 0, 0, 0, '', 1, 0, 14, '', 3, '', 0, 100.0000, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 0, '发送', '', '保存', 1, '抄送', 0, '二维码', 0, '移交', 0, '删除', 0, '结束流程', 0, '查看父流程', 0, '打开公文', 0, 0, 0, '轨迹', 1, '挂起', 0, '查询', 0, '流转自定义', 0, '数据版本', 0, '数据批阅', 0, '重要性', 0, '节点时限', 0, '分配', 0, '关注', 0, '确认', 0, '列表', 1, '批量审核', 0, '备注', 0, '帮助提示', 0, '小纸条', 0, '评论', 0, '即时通讯', 0, '下一条', 0, '子线程', 0, 0, '跳转', 0, '', 0, 1, 0, 0, '催办', 1, '回滚', 1, 0, 1, 0, '退回', 2, '', 1, 0, 0, 0, 0, '', '', '打印Html', 0, 0, 0, '打印pdf', 0, 0, 0, 0, '', '打包下载', 0, 0, 0, '打印单据', 0, '会签', 0, '加主持人', 0, 0, '@CCRoleNum=0@Conds_AutoNum=0@StationReqEmpsWay=undefined@IsYouLiTai=0@PushMsgs_AutoNum=2@FrmEvents_AutoNum=0@ShenFenModel=0', 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, '', 0, 0, 0, 0, 0, '', '', NULL, '审核信息', 0, '', '审核', '同意', 0, 1, '', 1, '', '', '', '', 1, 0, 0, 300.00, 1, 1, 0, 0, 0, '审核.png', 0, '', 0, 0, 0, 2.00, 0, 1.00, '', '', '', 1, 1, 0, 0, 0, 0, '', 1, 0, 0, '', '', 2, 0, 0, 'http://', 0, '', 1, '@02@03@04@05@06', '@02@03@04@05@06', '@205', '', '', '', '@203', 459, 108, '', 300.00, '', '', '', '', '', '', '轨迹', 0, 300.00, '子流程', 0, 0, 0, '启动子流程', '', '', 0, '流转自定义', 0, 0, 300.00, 5, '', '', 1, 0, 0, 0, '', '', '', '', 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', 0, 0, 0, '', 0, '', '', '', 0, '', 0, 140, 30, 0, 0, '延期发送', 0, '切换部门', 0, '提交身份', 0, 1, 'null', 0, 0, 0, 0);
 INSERT INTO `wf_node` VALUES (204, '002', '请假流程-专业模式', '总经理审批', 0, 0, '', 0, 0, 0, 0, 0, 0, 0, '', 1, 0, 14, '', 4, '', 0, 100.0000, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 0, '发送', '', '保存', 1, '抄送', 0, '二维码', 0, '移交', 0, '删除', 0, '结束流程', 0, '查看父流程', 0, '打开公文', 0, 0, 0, '轨迹', 1, '挂起', 0, '查询', 0, '流转自定义', 0, '数据版本', 0, '数据批阅', 0, '重要性', 0, '节点时限', 0, '分配', 0, '关注', 0, '确认', 0, '列表', 1, '批量审核', 0, '备注', 0, '帮助提示', 0, '小纸条', 0, '评论', 0, '即时通讯', 0, '下一条', 0, '子线程', 0, 0, '跳转', 0, '', 0, 1, 0, 0, '催办', 1, '回滚', 1, 0, 1, 0, '退回', 2, '', 1, 0, 0, 0, 0, '', '', '打印Html', 0, 0, 0, '打印pdf', 0, 0, 0, 0, '', '打包下载', 0, 0, 0, '打印单据', 0, '会签', 0, '加主持人', 0, 0, '@QiangBanSendAfterRole=0@CCRoleNum=0@GenerWorkerListDelRole=0@ShenFenModel=0@Conds_AutoNum=-1@ShenFenModelPara=@IsShowReturnNodeInToolbar=0@FrmEvents_AutoNum=-1@PushMsgs_AutoNum=-1@IsYouLiTai=0', 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, '', 0, 0, 0, 0, 0, '', '', NULL, '审核信息', 0, '', '审核', '同意', 0, 1, '', 1, '', '', '', '', 1, 0, 0, 300.00, 1, 1, 0, 0, 0, '审核.png', 0, '', 0, 0, 0, 2.00, 0, 1.00, '', '', '', 1, 1, 0, 0, 0, 0, '', 1, 0, 0, '', '', 2, 0, 0, 'http://', 0, '', 1, '@01', '@01', '@203', '', '', '', '@204', 440, 485, '', 300.00, '', '', '', '', '', '', '轨迹', 0, 300.00, '子流程', 0, 0, 0, '启动子流程', '', '', 0, '流转自定义', 0, 0, 300.00, 5, '', '', 1, 0, 0, 0, '', '', '', '', 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', 0, 0, 0, '', 0, '', '', '', 0, '', 0, 140, 30, 0, 0, '延期发送', 0, '切换部门', 0, '提交身份', 0, 1, 'null', 0, 0, 0, 0);
 INSERT INTO `wf_node` VALUES (205, '002', '请假流程-专业模式', '反馈給申请人', 0, 0, '', 0, 0, 0, 0, 0, 0, 0, '', 2, 0, 7, '', 5, '', 0, 100.0000, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 0, '发送', '', '保存', 1, '抄送', 0, '二维码', 0, '移交', 0, '删除', 0, '结束流程', 0, '查看父流程', 0, '打开公文', 0, 0, 0, '轨迹', 1, '挂起', 0, '查询', 0, '流转自定义', 0, '数据版本', 0, '数据批阅', 0, '重要性', 0, '节点时限', 0, '分配', 0, '关注', 0, '确认', 0, '列表', 1, '批量审核', 0, '备注', 0, '帮助提示', 0, '小纸条', 0, '评论', 0, '即时通讯', 0, '下一条', 0, '子线程', 0, 0, '跳转', 0, '', 0, 1, 0, 0, '催办', 1, '回滚', 1, 0, 1, 0, '退回', 2, '', 1, 0, 0, 0, 0, '', '', '打印Html', 0, 0, 0, '打印pdf', 0, 0, 0, 0, '', '打包下载', 0, 0, 0, '打印单据', 0, '会签', 0, '加主持人', 0, 0, '@CCRoleNum=0@IsYouLiTai=0@FrmEvents_AutoNum=0@PushMsgs_AutoNum=2', 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, '', 0, 0, 0, 0, 0, '', '', NULL, '审核信息', 0, '', '审核', '同意', 0, 1, '', 1, 'ND201', '', '', '', 1, 0, 0, 300.00, 1, 1, 0, 0, 0, '审核.png', 0, '', 0, 0, 0, 2.00, 0, 1.00, '', '', '', 1, 1, 0, 0, 0, 0, '', 1, 0, 0, '', '', 2, 0, 0, 'http://', 0, '', 2, '', '', '', '', '', '', '@201@202@205', 623, 386, '', 300.00, '', '', '', '', '', '', '轨迹', 0, 300.00, '子流程', 0, 0, 0, '启动子流程', '', '', 0, '流转自定义', 0, 0, 300.00, 5, '', '', 1, 0, 0, 0, '', '', '', '', 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', 0, 0, 0, '', 0, '', '', '', 0, '', 0, 140, 30, 0, 0, '延期发送', 0, '切换部门', 0, '提交身份', 0, 1, 'null', 0, 0, 0, 0);
-INSERT INTO `wf_node` VALUES (206, '002', '', '条件206', 0, 0, '', 0, 0, 0, 0, 0, 0, 0, '', 0, 0, 0, '', 0, '', 0, 100.0000, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 0, NULL, NULL, NULL, 1, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, 0, 0, NULL, 1, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, '节点时限', 0, NULL, 0, NULL, 0, NULL, 0, NULL, 1, NULL, 0, NULL, 0, '帮助提示', 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, 0, NULL, 0, '', 0, 1, 0, 0, NULL, 1, NULL, 1, 0, 1, 0, NULL, 2, '', 1, 0, 0, 0, 0, '', '', NULL, 0, 0, 0, NULL, 0, 0, 0, 0, '', NULL, 0, 0, 0, NULL, 0, NULL, 0, NULL, 0, 0, '', 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, '', 0, 0, 0, 0, 0, '', '', NULL, '审核信息', 0, '', '审核', '', 0, 1, '', 0, '', '', '', '', 1, 0, 0, 0.00, 1, 1, 0, 0, 0, '', 0, '', 0, 0, 0, 2.00, 0, 1.00, '', '', '', 1, 1, 0, 0, 0, 0, '', 1, 0, 0, '', '', 0, 0, 1, 'http://', 0, '', 0, '', '', '', '', '', '', '', 80, 430, '', 300.00, '', NULL, '', '', '', '', '轨迹', 0, 300.00, '子流程', 0, 0, 0, '启动子流程', '', '', 0, '流转自定义', 0, 0, 300.00, 5, '', '', 1, 0, 0, 0, '', '', '', '', 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', 0, 0, 0, '', 0, '', '', '', 0, '', 0, 140, 30, 0, 1, '延期发送', 0, '切换部门', 0, '提交身份', 0, 1, 'null', 0, 0, 0, 0);
+INSERT INTO `wf_node` VALUES (206, '002', '请假流程-专业模式', '条件206', 0, 0, '', 0, 0, 0, 0, 0, 0, 0, '', 0, 0, 0, '', 0, '', 0, 100.0000, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 0, NULL, NULL, NULL, 1, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, 0, 0, NULL, 1, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, '节点时限', 0, NULL, 0, NULL, 0, NULL, 0, NULL, 1, NULL, 0, NULL, 0, '帮助提示', 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, 0, NULL, 0, '', 0, 1, 0, 0, NULL, 1, NULL, 1, 0, 1, 0, NULL, 2, '', 1, 0, 0, 0, 0, '', '', NULL, 0, 0, 0, NULL, 0, 0, 0, 0, '', NULL, 0, 0, 0, NULL, 0, NULL, 0, NULL, 0, 0, '', 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, '', 0, 0, 0, 0, 0, '', '', NULL, '审核信息', 0, '', '审核', '', 0, 1, '', 0, '', '', '', '', 1, 0, 0, 0.00, 1, 1, 0, 0, 0, '', 0, '', 0, 0, 0, 2.00, 0, 1.00, '', '', '', 1, 1, 0, 0, 0, 0, '', 1, 0, 0, '', '', 0, 0, 1, 'http://', 0, '', 0, '', '', '', '', '', '', '', 80, 430, '', 300.00, '', NULL, '', '', '', '', '轨迹', 0, 300.00, '子流程', 0, 0, 0, '启动子流程', '', '', 0, '流转自定义', 0, 0, 300.00, 5, '', '', 1, 0, 0, 0, '', '', '', '', 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', 0, 0, 0, '', 0, '', '', '', 0, '', 0, 140, 30, 0, 1, '延期发送', 0, '切换部门', 0, '提交身份', 0, 1, 'null', 0, 0, 0, 0);
 INSERT INTO `wf_node` VALUES (301, '003', '请假流程-开发者表单模式', '填写请假申请单', 0, 0, '', 0, 0, 0, 0, 0, 0, 0, '', 0, 0, 4, '', 1, '', 0, 100.0000, 0, 1, 0, 0, 0, 0, 0, 0, 0, '', 0, '发送', '', '保存', 1, '抄送', 0, '二维码', 0, '移交', 0, '删除', 0, '结束流程', 0, '查看父流程', 0, '打开公文', 0, 0, 0, '轨迹', 1, '挂起', 0, '查询', 0, '流转自定义', 0, '数据版本', 0, '数据批阅', 0, '重要性', 0, '节点时限', 0, '分配', 0, '关注', 0, '确认', 0, '列表', 1, '批量审核', 0, '备注', 0, '帮助提示', 0, '小纸条', 0, '评论', 0, '即时通讯', 0, '下一条', 0, '子线程', 0, 0, '跳转', 0, '', 0, 1, 0, 0, '催办', 1, '回滚', 1, 0, 1, 0, '退回', 0, '', 1, 0, 0, 0, 0, '', '', '打印Html', 0, 0, 0, '打印pdf', 0, 0, 0, 0, '', '打包下载', 0, 0, 0, '打印单据', 0, '会签', 0, '加主持人', 0, 0, '@CCRoleNum=0@Conds_AutoNum=0@IsYouLiTai=0@FrmEvents_AutoNum=0@PushMsgs_AutoNum=0', 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, '', 0, 0, 0, 0, 0, '', '', '', '审核信息', 0, '', '审核', '', 0, 1, '', 0, '', '', '', '', 1, 0, 0, 0.00, 1, 1, 0, 0, 0, '前台', 1, '', 0, 0, 0, 2.00, 0, 1.00, '', '', '', 1, 1, 0, 0, 0, 0, '', 1, 0, 0, '', '', 2, 0, 12, 'http://', 0, '', 0, '', '', '@302', '', '', '', '@301@304', 52, 46, '', 300.00, '', '', '', '', '', '', '轨迹', 0, 300.00, '子流程', 0, 0, 0, '启动子流程', '', '', 0, '流转自定义', 0, 0, 300.00, 5, '', '', 1, 0, 0, 0, '', '', '', '', 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', 0, 0, 0, '', 0, '', '', '', 0, '', 0, 140, 30, 0, 0, '延期发送', 0, '切换部门', 0, '提交身份', 0, 1, 'null', 0, 0, 0, 0);
 INSERT INTO `wf_node` VALUES (302, '003', '请假流程-开发者表单模式', '部门经理审批', 0, 0, '', 0, 0, 0, 0, 0, 0, 0, '', 1, 0, 14, '', 2, '', 0, 100.0000, 0, 1, 0, 0, 0, 0, 0, 0, 0, '', 0, '发送', '', '保存', 1, '抄送', 0, '二维码', 0, '移交', 0, '删除', 0, '结束流程', 0, '查看父流程', 0, '打开公文', 0, 0, 0, '轨迹', 1, '挂起', 0, '查询', 0, '流转自定义', 0, '数据版本', 0, '数据批阅', 0, '重要性', 0, '节点时限', 0, '分配', 0, '关注', 0, '确认', 0, '列表', 1, '批量审核', 0, '备注', 0, '帮助提示', 0, '小纸条', 0, '评论', 0, '即时通讯', 0, '下一条', 0, '子线程', 0, 0, '跳转', 0, '', 0, 1, 0, 0, '催办', 1, '回滚', 1, 0, 1, 0, '退回', 1, '', 1, 0, 0, 0, 0, '', '', '打印Html', 0, 0, 0, '打印pdf', 0, 0, 0, 0, '', '打包下载', 0, 0, 0, '打印单据', 0, '会签', 0, '加主持人', 0, 0, '@CCRoleNum=0@Conds_AutoNum=0@IsYouLiTai=0@PushMsgs_AutoNum=0@FrmEvents_AutoNum=0@ShenFenModel=0', 0, 0, 0, 0, 2, 1, 0, 0, 0, 0, '', 0, 0, 0, 0, 0, '', '', '', '审核信息', 0, '', '审核', '', 0, 1, '', 0, '', '', '', '', 1, 0, 0, 0.00, 1, 1, 0, 0, 0, '审核', 0, '', 1, 0, 0, 1.00, 1, 1.00, '', '', '', 1, 1, 0, 0, 0, 0, '', 1, 0, 0, '', '', 2, 0, 12, 'http://', 0, '', 1, '@02@03@04@05@06', '@02@03@04@05@06', '@303', '', '', '', '@302', 244, 221, '', 300.00, '', '', '', '', '', '', '轨迹', 0, 300.00, '子流程', 0, 0, 0, '启动子流程', '', '', 0, '流转自定义', 0, 0, 300.00, 5, '', '', 1, 0, 0, 0, '', '', '', '', 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', 0, 0, 0, '', 0, '', '', '', 0, '', 0, 140, 30, 0, 0, '延期发送', 0, '切换部门', 0, '提交身份', 0, 1, 'null', 0, 0, 0, 0);
 INSERT INTO `wf_node` VALUES (303, '003', '请假流程-开发者表单模式', '总经理审批', 0, 0, '', 0, 0, 0, 0, 0, 0, 0, '', 0, 0, 14, '', 3, '', 0, 100.0000, 0, 1, 0, 0, 0, 0, 0, 0, 0, '', 0, '发送', '', '保存', 1, '抄送', 0, '二维码', 0, '移交', 0, '删除', 0, '结束流程', 0, '查看父流程', 0, '打开公文', 0, 0, 0, '轨迹', 1, '挂起', 0, '查询', 0, '流转自定义', 0, '数据版本', 0, '数据批阅', 0, '重要性', 0, '节点时限', 0, '分配', 0, '关注', 0, '确认', 0, '列表', 1, '批量审核', 0, '备注', 0, '帮助提示', 0, '小纸条', 0, '评论', 0, '即时通讯', 0, '下一条', 0, '子线程', 0, 0, '跳转', 0, '', 0, 1, 0, 0, '催办', 1, '回滚', 1, 0, 1, 0, '退回', 1, '', 1, 0, 0, 0, 0, '', '', '打印Html', 0, 0, 0, '打印pdf', 0, 0, 0, 0, '', '打包下载', 0, 0, 0, '打印单据', 0, '会签', 0, '加主持人', 0, 0, '@CCRoleNum=0@Conds_AutoNum=0@IsYouLiTai=0@FrmEvents_AutoNum=0@PushMsgs_AutoNum=0', 0, 0, 0, 0, 2, 1, 0, 0, 0, 0, '', 0, 0, 0, 0, 0, '', '', '', '审核信息', 0, '', '审核', '', 0, 1, '', 1, 'ND302', 'null', '', '', 1, 0, 0, 0.00, 1, 1, 0, 0, 0, '审核.png', 0, '', 0, 0, 0, 1.00, 1, 1.00, '', '', '', 1, 1, 0, 0, 0, 0, '', 1, 0, 0, '', '', 2, 0, 12, 'http://', 0, '', 1, '@01', '@01', '@304', '', '', '', '@303', 421, 84, '', 300.00, '', '', '', '', '', '', '轨迹', 0, 300.00, '子流程', 0, 0, 0, '启动子流程', '', '', 0, '流转自定义', 0, 0, 300.00, 5, '', '', 1, 0, 0, 0, '', '', '', '', 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', 0, 0, 0, '', 0, '', '', '', 0, '', 0, 140, 30, 0, 0, '延期发送', 0, '切换部门', 0, '提交身份', 0, 1, 'null', 0, 0, 0, 0);
@@ -17027,7 +17222,7 @@ INSERT INTO `wf_node` VALUES (3205, '032', '我的专业流程', 'New Node 5', 0
 INSERT INTO `wf_node` VALUES (3206, '032', '我的专业流程', 'New Node 6', 0, 0, '', 0, 0, 0, 0, 0, 0, 0, '', 0, 0, 4, '', 6, '', 5, 100.0000, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 0, NULL, NULL, NULL, 1, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, 0, 0, NULL, 1, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, '节点时限', 0, NULL, 0, NULL, 0, NULL, 0, NULL, 1, NULL, 0, NULL, 0, '帮助提示', 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, 0, NULL, 0, '', 0, 1, 0, 0, NULL, 1, NULL, 1, 0, 1, 0, NULL, 2, '', 1, 0, 0, 0, 0, '', '', NULL, 0, 0, 0, NULL, 0, 0, 0, 0, '', NULL, 0, 0, 0, NULL, 0, NULL, 0, NULL, 0, 0, '@IsShowReturnNodeInToolbar=0@ShenFenModelPara=@QiangBanSendAfterRole=0@ShenFenModel=0@GenerWorkerListDelRole=0', 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, '', 0, 0, 0, 0, 0, '', '', NULL, '审核信息', 0, '', '审核', '同意', 0, 1, '', 1, '', '', '', '', 1, 0, 0, 300.00, 1, 1, 0, 0, 0, '审核.png', 6, '', 0, 0, 0, 2.00, 0, 1.00, '', '', '', 1, 1, 0, 0, 0, 0, '', 1, 0, 0, '', '', 2, 0, 0, 'http://', 0, '', 1, '', '', '', '', '', '', '', 650, 321, '', 300.00, '', NULL, '', '', '', '', '轨迹', 0, 300.00, '子流程', 0, 0, 0, '启动子流程', '', '', 0, '流转自定义', 0, 0, 300.00, 5, '', '', 1, 0, 0, 0, '', '', '', '', 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', 0, 0, 0, '', 0, '', '', '', 0, '', 0, 140, 30, 0, 0, '延期发送', 0, '切换部门', 0, '提交身份', 0, 1, 'null', 0, 0, 0, 0);
 INSERT INTO `wf_node` VALUES (3207, '032', '我的专业流程', 'New Node 7', 0, 0, '', 0, 0, 0, 0, 0, 0, 0, '', 0, 0, 4, '', 7, '', 0, 100.0000, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 0, NULL, NULL, NULL, 1, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, 0, 0, NULL, 1, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, '节点时限', 0, NULL, 0, NULL, 0, NULL, 0, NULL, 1, NULL, 0, NULL, 0, '帮助提示', 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, 0, NULL, 0, '', 0, 1, 0, 0, NULL, 1, NULL, 1, 0, 1, 0, NULL, 2, '', 1, 0, 0, 0, 0, '', '', NULL, 0, 0, 0, NULL, 0, 0, 0, 0, '', NULL, 0, 0, 0, NULL, 0, NULL, 0, NULL, 0, 0, '@IsShowReturnNodeInToolbar=0@ShenFenModelPara=@QiangBanSendAfterRole=0@ShenFenModel=0@GenerWorkerListDelRole=0', 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, '', 0, 0, 0, 0, 0, '', '', NULL, '审核信息', 0, '', '审核', '同意', 0, 1, '', 1, '', '', '', '', 1, 0, 0, 300.00, 1, 1, 0, 0, 0, '审核.png', 0, '', 0, 0, 0, 2.00, 0, 1.00, '', '', '', 1, 1, 0, 0, 0, 0, '', 1, 0, 0, '', '', 2, 0, 0, 'http://', 0, '', 1, '', '', '', '', '', '', '', 819, 250, '', 300.00, '', NULL, '', '', '', '', '轨迹', 0, 300.00, '子流程', 0, 0, 0, '启动子流程', '', '', 0, '流转自定义', 0, 0, 300.00, 5, '', '', 1, 0, 0, 0, '', '', '', '', 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', 0, 0, 0, '', 0, '', '', '', 0, '', 0, 140, 30, 0, 0, '延期发送', 0, '切换部门', 0, '提交身份', 0, 1, 'null', 0, 0, 0, 0);
 INSERT INTO `wf_node` VALUES (3208, '032', '我的专业流程', '抄送3208', 0, 0, '', 0, 0, 0, 0, 0, 0, 0, '', 0, 0, 0, '', 0, '', 0, 100.0000, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 0, NULL, NULL, NULL, 1, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, 0, 0, NULL, 1, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, '节点时限', 0, NULL, 0, NULL, 0, NULL, 0, NULL, 1, NULL, 0, NULL, 0, '帮助提示', 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, 0, NULL, 0, '', 0, 1, 0, 0, NULL, 1, NULL, 1, 0, 1, 0, NULL, 2, '', 1, 0, 0, 0, 0, '', '', NULL, 0, 0, 0, NULL, 0, 0, 0, 0, '', NULL, 0, 0, 0, NULL, 0, NULL, 0, NULL, 0, 0, '@IsShowReturnNodeInToolbar=0@ShenFenModelPara=@QiangBanSendAfterRole=0@ShenFenModel=0@GenerWorkerListDelRole=0', 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, '', 0, 0, 0, 0, 0, '', '', NULL, '审核信息', 0, '', '审核', '', 0, 1, '', 0, '', '', '', '', 1, 0, 0, 0.00, 1, 1, 0, 0, 0, '', 0, '', 0, 0, 0, 2.00, 0, 1.00, '', '', '', 1, 1, 0, 0, 0, 0, '', 1, 0, 0, '', '', 0, 0, 1, 'http://', 0, '', 0, '', '', '', '', '', '', '', 1160, 242, '', 300.00, '', NULL, '', '', '', '', '轨迹', 0, 300.00, '子流程', 0, 0, 0, '启动子流程', '', '', 0, '流转自定义', 0, 0, 300.00, 5, '', '', 1, 0, 0, 0, '', '', '', '', 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', 0, 0, 0, '', 0, '', '', '', 0, '', 0, 140, 30, 0, 2, '延期发送', 0, '切换部门', 0, '提交身份', 0, 1, 'null', 0, 0, 0, 0);
-INSERT INTO `wf_node` VALUES (3209, '032', '', '条件3209', 0, 0, '', 0, 0, 0, 0, 0, 0, 0, '', 0, 0, 0, '', 0, '', 0, 100.0000, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 0, NULL, NULL, NULL, 1, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, 0, 0, NULL, 1, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, '节点时限', 0, NULL, 0, NULL, 0, NULL, 0, NULL, 1, NULL, 0, NULL, 0, '帮助提示', 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, 0, NULL, 0, '', 0, 1, 0, 0, NULL, 1, NULL, 1, 0, 1, 0, NULL, 2, '', 1, 0, 0, 0, 0, '', '', NULL, 0, 0, 0, NULL, 0, 0, 0, 0, '', NULL, 0, 0, 0, NULL, 0, NULL, 0, NULL, 0, 0, '', 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, '', 0, 0, 0, 0, 0, '', '', NULL, '审核信息', 0, '', '审核', '', 0, 1, '', 0, '', '', '', '', 1, 0, 0, 0.00, 1, 1, 0, 0, 0, '', 0, '', 0, 0, 0, 2.00, 0, 1.00, '', '', '', 1, 1, 0, 0, 0, 0, '', 1, 0, 0, '', '', 0, 0, 1, 'http://', 0, '', 0, '', '', '', '', '', '', '', 510, 450, '', 300.00, '', NULL, '', '', '', '', '轨迹', 0, 300.00, '子流程', 0, 0, 0, '启动子流程', '', '', 0, '流转自定义', 0, 0, 300.00, 5, '', '', 1, 0, 0, 0, '', '', '', '', 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', 0, 0, 0, '', 0, '', '', '', 0, '', 0, 140, 30, 0, 1, '延期发送', 0, '切换部门', 0, '提交身份', 0, 1, 'null', 0, 0, 0, 0);
+INSERT INTO `wf_node` VALUES (3209, '032', '我的专业流程', '条件3209', 0, 0, '', 0, 0, 0, 0, 0, 0, 0, '', 0, 0, 0, '', 0, '', 0, 100.0000, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 0, NULL, NULL, NULL, 1, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, 0, 0, NULL, 1, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, '节点时限', 0, NULL, 0, NULL, 0, NULL, 0, NULL, 1, NULL, 0, NULL, 0, '帮助提示', 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, 0, NULL, 0, '', 0, 1, 0, 0, NULL, 1, NULL, 1, 0, 1, 0, NULL, 2, '', 1, 0, 0, 0, 0, '', '', NULL, 0, 0, 0, NULL, 0, 0, 0, 0, '', NULL, 0, 0, 0, NULL, 0, NULL, 0, NULL, 0, 0, '', 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, '', 0, 0, 0, 0, 0, '', '', NULL, '审核信息', 0, '', '审核', '', 0, 1, '', 0, '', '', '', '', 1, 0, 0, 0.00, 1, 1, 0, 0, 0, '', 0, '', 0, 0, 0, 2.00, 0, 1.00, '', '', '', 1, 1, 0, 0, 0, 0, '', 1, 0, 0, '', '', 0, 0, 1, 'http://', 0, '', 0, '', '', '', '', '', '', '', 510, 450, '', 300.00, '', NULL, '', '', '', '', '轨迹', 0, 300.00, '子流程', 0, 0, 0, '启动子流程', '', '', 0, '流转自定义', 0, 0, 300.00, 5, '', '', 1, 0, 0, 0, '', '', '', '', 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', 0, 0, 0, '', 0, '', '', '', 0, '', 0, 140, 30, 0, 1, '延期发送', 0, '切换部门', 0, '提交身份', 0, 1, 'null', 0, 0, 0, 0);
 INSERT INTO `wf_node` VALUES (3210, '032', '我的专业流程', '子流程节点3210', 0, 0, '', 0, 0, 0, 0, 0, 0, 0, '', 0, 0, 0, '', 0, '', 0, 100.0000, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 0, NULL, NULL, NULL, 1, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, 0, 0, NULL, 1, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, '节点时限', 0, NULL, 0, NULL, 0, NULL, 0, NULL, 1, NULL, 0, NULL, 0, '帮助提示', 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, 0, NULL, 0, '', 0, 1, 0, 0, NULL, 1, NULL, 1, 0, 1, 0, NULL, 2, '', 1, 0, 0, 0, 0, '', '', NULL, 0, 0, 0, NULL, 0, 0, 0, 0, '', NULL, 0, 0, 0, NULL, 0, NULL, 0, NULL, 0, 0, '@IsShowReturnNodeInToolbar=0@ShenFenModelPara=@QiangBanSendAfterRole=0@ShenFenModel=0@GenerWorkerListDelRole=0', 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, '', 0, 0, 0, 0, 0, '', '', NULL, '审核信息', 0, '', '审核', '', 0, 1, '', 0, '', '', '', '', 1, 0, 0, 0.00, 1, 1, 0, 0, 0, '', 0, '', 0, 0, 0, 2.00, 0, 1.00, '', '', '', 1, 1, 0, 0, 0, 0, '', 1, 0, 0, '', '', 0, 0, 1, 'http://', 0, '', 0, '', '', '', '', '', '', '', 909, 515, '', 300.00, '', NULL, '', '', '', '', '轨迹', 0, 300.00, '子流程', 0, 0, 0, '启动子流程', '', '', 0, '流转自定义', 0, 0, 300.00, 5, '', '', 1, 0, 0, 0, '', '', '', '', 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', 0, 0, 0, '', 0, '', '', '', 0, '', 0, 140, 30, 0, 3, '延期发送', 0, '切换部门', 0, '提交身份', 0, 1, 'null', 0, 0, 0, 0);
 INSERT INTO `wf_node` VALUES (3211, '032', '我的专业流程', '条件3211', 0, 0, '', 0, 0, 0, 0, 0, 0, 0, '', 0, 0, 0, '', 0, '', 0, 100.0000, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 0, NULL, NULL, NULL, 1, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, 0, 0, NULL, 1, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, '节点时限', 0, NULL, 0, NULL, 0, NULL, 0, NULL, 1, NULL, 0, NULL, 0, '帮助提示', 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, 0, NULL, 0, '', 0, 1, 0, 0, NULL, 1, NULL, 1, 0, 1, 0, NULL, 2, '', 1, 0, 0, 0, 0, '', '', NULL, 0, 0, 0, NULL, 0, 0, 0, 0, '', NULL, 0, 0, 0, NULL, 0, NULL, 0, NULL, 0, 0, '@IsShowReturnNodeInToolbar=0@ShenFenModelPara=@QiangBanSendAfterRole=0@ShenFenModel=0@GenerWorkerListDelRole=0', 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, '', 0, 0, 0, 0, 0, '', '', NULL, '审核信息', 0, '', '审核', '', 0, 1, '', 0, '', '', '', '', 1, 0, 0, 0.00, 1, 1, 0, 0, 0, '', 0, '', 0, 0, 0, 2.00, 0, 1.00, '', '', '', 1, 1, 0, 0, 0, 0, '', 1, 0, 0, '', '', 0, 0, 1, 'http://', 0, '', 0, '', '', '', '', '', '', '', 895, 321, '', 300.00, '', NULL, '', '', '', '', '轨迹', 0, 300.00, '子流程', 0, 0, 0, '启动子流程', '', '', 0, '流转自定义', 0, 0, 300.00, 5, '', '', 1, 0, 0, 0, '', '', '', '', 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', 0, 0, 0, '', 0, '', '', '', 0, '', 0, 140, 30, 0, 1, '延期发送', 0, '切换部门', 0, '提交身份', 0, 1, 'null', 0, 0, 0, 0);
 INSERT INTO `wf_node` VALUES (3301, '033', '我的极简流程', 'Start Node', 0, 0, '', 0, 0, 0, 0, 0, 0, 0, '', 0, 0, 4, '', 1, '', 0, 100.0000, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 0, NULL, NULL, NULL, 1, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, 0, 0, NULL, 1, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, '节点时限', 0, NULL, 0, NULL, 0, NULL, 0, NULL, 1, NULL, 0, NULL, 0, '帮助提示', 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, 0, NULL, 0, '', 0, 1, 0, 0, NULL, 1, NULL, 1, 0, 1, 0, NULL, 0, '', 1, 0, 0, 0, 0, '', '', NULL, 0, 0, 0, NULL, 0, 0, 0, 0, '', NULL, 0, 0, 0, NULL, 0, NULL, 0, NULL, 0, 0, '@IsShowReturnNodeInToolbar=0@ShenFenModelPara=@QiangBanSendAfterRole=0@FrmEvents_AutoNum=0@ShenFenModel=0@GenerWorkerListDelRole=0', 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, '', 0, 0, 0, 0, 0, '', '', NULL, '审核信息', 0, '', '审核', '', 0, 1, '', 0, '', '', '', '', 1, 0, 0, 0.00, 1, 1, 0, 0, 0, '前台', 1, '', 0, 0, 0, 2.00, 0, 1.00, '', '', '', 1, 1, 0, 0, 0, 0, '', 1, 0, 0, '', '', 2, 0, 0, 'http://', 0, '', 0, '', '', '3302', '', '', '', '', 210, 125, '', 300.00, '', NULL, '', '', '', '', '轨迹', 0, 300.00, '子流程', 0, 0, 0, '启动子流程', '', '', 0, '流转自定义', 0, 0, 300.00, 5, '', '', 1, 0, 0, 0, '', '', '', '', 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', 0, 0, 0, '', 0, '', '', '', 0, '', 0, 140, 30, 0, 0, '延期发送', 0, '切换部门', 0, '提交身份', 0, 1, 'null', 0, 0, 0, 0);
@@ -17097,6 +17292,10 @@ INSERT INTO `wf_node` VALUES (5701, '057', '请假流程-zp', 'Start Node', 0, 0
 INSERT INTO `wf_node` VALUES (5702, '057', '请假流程-zp', 'Node 2', 0, 0, '', 0, 0, 0, 0, 0, 0, 0, '', 0, 0, 4, '', 2, '', 0, 100.0000, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 0, NULL, NULL, NULL, 1, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, 0, 0, NULL, 1, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, '节点时限', 0, NULL, 0, NULL, 0, NULL, 0, NULL, 1, NULL, 0, NULL, 0, '帮助提示', 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, 0, NULL, 0, '', 0, 1, 0, 0, NULL, 1, NULL, 1, 0, 1, 0, NULL, 2, '', 1, 0, 0, 0, 0, '', '', NULL, 0, 0, 0, NULL, 0, 0, 0, 0, '', NULL, 0, 0, 0, NULL, 0, NULL, 0, NULL, 0, 0, '', 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, '', 0, 0, 0, 0, 0, '', '', NULL, '审核信息', 0, '', '审核', '同意', 0, 1, '', 0, '', '', '', '', 1, 0, 0, 0.00, 1, 1, 0, 0, 0, '审核', 0, '', 0, 0, 0, 2.00, 0, 1.00, '', '', '', 1, 1, 0, 0, 0, 0, '', 1, 0, 0, '', '', 2, 0, 0, 'http://', 0, '', 2, '', '', '', '', '', '', '@5701@5702', 200, 250, '', 300.00, '', NULL, '', '', '', '', '轨迹', 0, 300.00, '子流程', 0, 0, 0, '启动子流程', '', '', 0, '流转自定义', 0, 0, 300.00, 5, '', '', 1, 0, 0, 0, '', '', '', '', 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', 0, 0, 0, '', 0, '', '', '', 0, '', 0, 140, 30, 0, 0, '延期发送', 0, '切换部门', 0, '提交身份', 0, 1, 'null', 0, 0, 0, 0);
 INSERT INTO `wf_node` VALUES (5801, '058', '我的极简流程', 'Start Node', 0, 0, '', 0, 0, 0, 0, 0, 0, 0, '', 0, 0, 4, '', 1, '', 0, 100.0000, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 0, NULL, NULL, NULL, 1, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, 0, 0, NULL, 1, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, '节点时限', 0, NULL, 0, NULL, 0, NULL, 0, NULL, 1, NULL, 0, NULL, 0, '帮助提示', 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, 0, NULL, 0, '', 0, 1, 0, 0, NULL, 1, NULL, 1, 0, 1, 0, NULL, 0, '', 1, 0, 0, 0, 0, '', '', NULL, 0, 0, 0, NULL, 0, 0, 0, 0, '', NULL, 0, 0, 0, NULL, 0, NULL, 0, NULL, 0, 0, '', 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, '', 0, 0, 0, 0, 0, '', '', NULL, '审核信息', 0, '', '审核', '', 0, 1, '', 0, '', '', '', '', 1, 0, 0, 0.00, 1, 1, 0, 0, 0, '前台', 1, '', 0, 0, 0, 2.00, 0, 1.00, '', '', '', 1, 1, 0, 0, 0, 0, '', 1, 0, 0, '', '', 2, 0, 0, 'http://', 0, '', 0, '', '', '@5802', '', '', '', '@5801@5802', 200, 150, '', 300.00, '', NULL, '', '', '', '', '轨迹', 0, 300.00, '子流程', 0, 0, 0, '启动子流程', '', '', 0, '流转自定义', 0, 0, 300.00, 5, '', '', 1, 0, 0, 0, '', '', '', '', 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', 0, 0, 0, '', 0, '', '', '', 0, '', 0, 140, 30, 0, 0, '延期发送', 0, '切换部门', 0, '提交身份', 0, 1, 'null', 0, 0, 0, 0);
 INSERT INTO `wf_node` VALUES (5802, '058', '我的极简流程', 'Node 2', 0, 0, '', 0, 0, 0, 0, 0, 0, 0, '', 0, 0, 4, '', 2, '', 0, 100.0000, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 0, NULL, NULL, NULL, 1, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, 0, 0, NULL, 1, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, '节点时限', 0, NULL, 0, NULL, 0, NULL, 0, NULL, 1, NULL, 0, NULL, 0, '帮助提示', 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, 0, NULL, 0, '', 0, 1, 0, 0, NULL, 1, NULL, 1, 0, 1, 0, NULL, 2, '', 1, 0, 0, 0, 0, '', '', NULL, 0, 0, 0, NULL, 0, 0, 0, 0, '', NULL, 0, 0, 0, NULL, 0, NULL, 0, NULL, 0, 0, '', 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, '', 0, 0, 0, 0, 0, '', '', NULL, '审核信息', 0, '', '审核', '同意', 0, 1, '', 0, '', '', '', '', 1, 0, 0, 0.00, 1, 1, 0, 0, 0, '审核', 0, '', 0, 0, 0, 2.00, 0, 1.00, '', '', '', 1, 1, 0, 0, 0, 0, '', 1, 0, 0, '', '', 2, 0, 0, 'http://', 0, '', 2, '', '', '', '', '', '', '@5801@5802', 200, 250, '', 300.00, '', NULL, '', '', '', '', '轨迹', 0, 300.00, '子流程', 0, 0, 0, '启动子流程', '', '', 0, '流转自定义', 0, 0, 300.00, 5, '', '', 1, 0, 0, 0, '', '', '', '', 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', 0, 0, 0, '', 0, '', '', '', 0, '', 0, 140, 30, 0, 0, '延期发送', 0, '切换部门', 0, '提交身份', 0, 1, 'null', 0, 0, 0, 0);
+INSERT INTO `wf_node` VALUES (5901, '059', '我的极简流程', 'Start Node', 0, 0, '', 0, 0, 0, 0, 0, 0, 0, '', 0, 0, 4, '', 1, '', 0, 100.0000, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 0, NULL, NULL, NULL, 1, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, 0, 0, NULL, 1, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, '节点时限', 0, NULL, 0, NULL, 0, NULL, 0, NULL, 1, NULL, 0, NULL, 0, '帮助提示', 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, 0, NULL, 0, '', 0, 1, 0, 0, NULL, 1, NULL, 1, 0, 1, 0, NULL, 0, '', 1, 0, 0, 0, 0, '', '', NULL, 0, 0, 0, NULL, 0, 0, 0, 0, '', NULL, 0, 0, 0, NULL, 0, NULL, 0, NULL, 0, 0, '', 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, '', 0, 0, 0, 0, 0, '', '', NULL, '审核信息', 0, '', '审核', '', 0, 1, '', 0, 'ND5901', '', '', '', 1, 0, 0, 0.00, 1, 1, 0, 0, 0, '前台', 1, '', 0, 0, 0, 2.00, 0, 1.00, '', '', '', 1, 1, 0, 0, 0, 0, '', 1, 0, 0, '', '', 2, 0, 0, 'http://', 0, '', 0, '', '', '5902', '', '', '', '', 200, 150, '', 300.00, '', NULL, '', '', '', '', '轨迹', 0, 300.00, '子流程', 0, 0, 0, '启动子流程', '', '', 0, '流转自定义', 0, 0, 300.00, 5, '', '', 1, 0, 0, 0, '', '', '', '', 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', 0, 0, 0, '', 0, '', '', '', 0, '05901', 0, 140, 30, 0, 0, '延期发送', 0, '切换部门', 0, '提交身份', 0, 1, 'null', 0, 0, 0, 0);
+INSERT INTO `wf_node` VALUES (5902, '059', '我的极简流程', 'Node 2', 0, 0, '', 0, 0, 0, 0, 0, 0, 0, '', 1, 0, 4, '', 2, '', 0, 100.0000, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 0, NULL, NULL, NULL, 1, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, 0, 0, NULL, 1, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, '节点时限', 0, NULL, 0, NULL, 0, NULL, 0, NULL, 1, NULL, 0, NULL, 0, '帮助提示', 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, 0, NULL, 0, '', 0, 1, 0, 0, NULL, 1, NULL, 1, 0, 1, 0, NULL, 2, '', 1, 0, 0, 0, 0, '', '', NULL, 0, 0, 0, NULL, 0, 0, 0, 0, '', NULL, 0, 0, 0, NULL, 0, NULL, 0, NULL, 0, 0, '', 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, '', 0, 0, 0, 0, 0, '', '', NULL, '审核信息', 0, '', '审核', '同意', 0, 1, '', 0, 'ND5901', '', '', '', 1, 0, 0, 0.00, 1, 1, 0, 0, 0, '审核', 0, '', 0, 0, 0, 2.00, 0, 1.00, '', '', '', 1, 1, 0, 0, 0, 0, '', 1, 0, 0, '', '', 2, 0, 0, 'http://', 0, '', 2, '', '', '', '', '', '', '', 200, 250, '', 300.00, '', NULL, '', '', '', '', '轨迹', 0, 300.00, '子流程', 0, 0, 0, '启动子流程', '', '', 0, '流转自定义', 0, 0, 300.00, 5, '', '', 1, 0, 0, 0, '', '', '', '', 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', 0, 0, 0, '', 0, '', '', '', 0, '05902', 0, 140, 30, 0, 0, '延期发送', 0, '切换部门', 0, '提交身份', 0, 1, 'null', 0, 0, 0, 0);
+INSERT INTO `wf_node` VALUES (6001, '060', '我的极简流程', 'Start Node', 0, 0, '', 0, 0, 0, 0, 0, 0, 0, '', 0, 0, 4, '', 1, '', 0, 100.0000, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 0, NULL, NULL, NULL, 1, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, 0, 0, NULL, 1, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, '节点时限', 0, NULL, 0, NULL, 0, NULL, 0, NULL, 1, NULL, 0, NULL, 0, '帮助提示', 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, 0, NULL, 0, '', 0, 1, 0, 0, NULL, 1, NULL, 1, 0, 1, 0, NULL, 0, '', 1, 0, 0, 0, 0, '', '', NULL, 0, 0, 0, NULL, 0, 0, 0, 0, '', NULL, 0, 0, 0, NULL, 0, NULL, 0, NULL, 0, 0, '', 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, '', 0, 0, 0, 0, 0, '', '', NULL, '审核信息', 0, '', '审核', '', 0, 1, '', 0, 'ND6001', '', '', '', 1, 0, 0, 0.00, 1, 1, 0, 0, 0, '前台', 1, '', 0, 0, 0, 2.00, 0, 1.00, '', '', '', 1, 1, 0, 0, 0, 0, '', 1, 0, 0, '', '', 2, 0, 0, 'http://', 0, '', 0, '', '', '@6002', '', '', '', '@6001@6002', 200, 150, '', 300.00, '', NULL, '', '', '', '', '轨迹', 0, 300.00, '子流程', 0, 0, 0, '启动子流程', '', '', 0, '流转自定义', 0, 0, 300.00, 5, '', '', 1, 0, 0, 0, '', '', '', '', 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', 0, 0, 0, '', 0, '', '', '', 0, '06001', 0, 140, 30, 0, 0, '延期发送', 0, '切换部门', 0, '提交身份', 0, 1, 'null', 0, 0, 0, 0);
+INSERT INTO `wf_node` VALUES (6002, '060', '我的极简流程', 'Node 2', 0, 0, '', 0, 0, 0, 0, 0, 0, 0, '', 1, 0, 4, '', 2, '', 0, 100.0000, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 0, NULL, NULL, NULL, 1, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, 0, 0, NULL, 1, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, '节点时限', 0, NULL, 0, NULL, 0, NULL, 0, NULL, 1, NULL, 0, NULL, 0, '帮助提示', 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, NULL, 0, 0, NULL, 0, '', 0, 1, 0, 0, NULL, 1, NULL, 1, 0, 1, 0, NULL, 2, '', 1, 0, 0, 0, 0, '', '', NULL, 0, 0, 0, NULL, 0, 0, 0, 0, '', NULL, 0, 0, 0, NULL, 0, NULL, 0, NULL, 0, 0, '', 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, '', 0, 0, 0, 0, 0, '', '', NULL, '审核信息', 0, '', '审核', '同意', 0, 1, '', 0, 'ND6001', '', '', '', 1, 0, 0, 0.00, 1, 1, 0, 0, 0, '审核', 0, '', 0, 0, 0, 2.00, 0, 1.00, '', '', '', 1, 1, 0, 0, 0, 0, '', 1, 0, 0, '', '', 2, 0, 0, 'http://', 0, '', 2, '', '', '', '', '', '', '@6001@6002', 200, 250, '', 300.00, '', NULL, '', '', '', '', '轨迹', 0, 300.00, '子流程', 0, 0, 0, '启动子流程', '', '', 0, '流转自定义', 0, 0, 300.00, 5, '', '', 1, 0, 0, 0, '', '', '', '', 0, 0, 0, 0, 0, 0, 0, '', 0, '', '', 0, 0, 0, '', 0, '', '', '', 0, '06002', 0, 140, 30, 0, 0, '延期发送', 0, '切换部门', 0, '提交身份', 0, 1, 'null', 0, 0, 0, 0);
 
 -- ----------------------------
 -- Table structure for wf_nodecancel
@@ -17108,7 +17307,7 @@ CREATE TABLE `wf_nodecancel`  (
   `MyPK` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `WF_NodeCancelID`(`FK_Node`, `CancelTo`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '可撤销的节点' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '可撤销的节点' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_nodecancel
@@ -17124,7 +17323,7 @@ CREATE TABLE `wf_nodedept`  (
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '部门',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `WF_NodeDept_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '节点部门' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '节点部门' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_nodedept
@@ -17141,7 +17340,7 @@ CREATE TABLE `wf_nodeemp`  (
   `FK_Emp` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到人员',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `WF_NodeEmp_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '节点人员' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '节点人员' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_nodeemp
@@ -17178,7 +17377,7 @@ CREATE TABLE `wf_nodereturn`  (
   `ReturnTo` int(11) NOT NULL DEFAULT 0 COMMENT '退回到',
   PRIMARY KEY (`FK_Node`, `ReturnTo`) USING BTREE,
   INDEX `WF_NodeReturnID`(`FK_Node`, `ReturnTo`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '可退回的节点' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '可退回的节点' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_nodereturn
@@ -17206,7 +17405,7 @@ CREATE TABLE `wf_nodestation`  (
   `FK_Station` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '工作角色',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `WF_NodeStation_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '节点角色' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '节点角色' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_nodestation
@@ -17365,7 +17564,7 @@ CREATE TABLE `wf_nodesubflow`  (
   `DBSrcType` int(11) NULL DEFAULT 0 COMMENT '数据源类型',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `WF_NodeSubFlow_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '子流程(所有类型子流程属性)' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '子流程(所有类型子流程属性)' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_nodesubflow
@@ -17389,7 +17588,7 @@ CREATE TABLE `wf_nodeteam`  (
   `FK_Team` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '用户组',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `WF_NodeTeam_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '节点权限组' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '节点权限组' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_nodeteam
@@ -17423,7 +17622,7 @@ CREATE TABLE `wf_nodetoolbar`  (
   `Icon` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'null' COMMENT 'ICON',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `WF_NodeToolbar_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '自定义工具栏' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '自定义工具栏' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_nodetoolbar
@@ -17452,7 +17651,7 @@ CREATE TABLE `wf_part`  (
   `NodeID` int(11) NULL DEFAULT 0 COMMENT '节点ID',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `WF_Part_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '配件' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '配件' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_part
@@ -17476,7 +17675,7 @@ CREATE TABLE `wf_powermodel`  (
   `FrmID` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单ID',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `WF_PowerModel_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '权限模型' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '权限模型' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_powermodel
@@ -17524,7 +17723,7 @@ CREATE TABLE `wf_pushmsg`  (
   `WebServices` int(11) NULL DEFAULT 1 COMMENT 'WebServices?',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `WF_PushMsg_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '消息推送' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '消息推送' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_pushmsg
@@ -17535,6 +17734,7 @@ INSERT INTO `wf_pushmsg` VALUES ('03a392ff5a874b71929e04add75e0675', '043', 4301
 INSERT INTO `wf_pushmsg` VALUES ('03b178afe2594f93a643f8847eddb9a4', '044', 4401, 'ReturnAfter', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('03d09d1accda42dc8fe7b016e259567f', '038', 3802, 'ReturnAfter', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('03dc3e2bb1f54e4383c2ef38d2db8e2c', '050', 5001, 'SendSuccess', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
+INSERT INTO `wf_pushmsg` VALUES ('0484acf7bd714596bdff8e99790b0eff', NULL, 0, NULL, 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', '059', 5902, 'ReturnAfter', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('06a84bcb-74a9-4d6c-a14c-5630b76e8fd5', '002', 205, 'SendSuccess', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('08e678bba343416d8f095c5f7b8b90ca', '041', 4102, 'ReturnAfter', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('0933335d48424a74a91c8a5e49226f99', '047', 4701, 'ReturnAfter', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
@@ -17550,6 +17750,7 @@ INSERT INTO `wf_pushmsg` VALUES ('1693242f0602408aa8d9ec40b8a0559c', '032', 3201
 INSERT INTO `wf_pushmsg` VALUES ('17266602e5ca47f49b29962583159f47', '032', 3205, 'ReturnAfter', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('172b20dc-653f-4fa8-9ec5-005f6328e890', '002', 202, 'ReturnAfter', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('1aa155b56c1844cf8d57dc2cec2e6bb8', '040', 4003, 'SendSuccess', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
+INSERT INTO `wf_pushmsg` VALUES ('1bf2cdda04fc47e89edd9a6a6ac617bd', NULL, 0, NULL, 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', '059', 5902, 'SendSuccess', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('1bf2eaadedb74922b5a0e1dd92f72f7b', '038', 3801, 'SendSuccess', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('1c97a308eb824738a18eb88f7ddaa8c3', '043', 4304, 'ReturnAfter', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('1d2fd8f5-4d66-43f2-abfb-25cfd1e5c804', '023', 2304, 'ReturnAfter', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
@@ -17599,6 +17800,7 @@ INSERT INTO `wf_pushmsg` VALUES ('4da71cc04ee54ecd80bc773017e2a19b', '036', 3602
 INSERT INTO `wf_pushmsg` VALUES ('4dcddce67090402a9a01f329b6b109d4', '052', 5202, 'SendSuccess', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('511c7bb0-6fc8-4135-bc3c-0e1947a6d782', '010', 1001, 'ReturnAfter', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('516260f26eaa4857b64845f9db169248', '053', 5301, 'SendSuccess', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
+INSERT INTO `wf_pushmsg` VALUES ('51934f946bd84a148f5a721f80d9e82c', NULL, 0, NULL, 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', '060', 6002, 'SendSuccess', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('52456f75d6ba4814961556475a4a7a9a', '001', 105, 'ReturnAfter', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('53ebd509-155a-4f80-8ea2-b0050f14792a', '002', 201, 'ReturnAfter', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('54a4e6ca38c344078066eb9e68902ee7', '052', 5202, 'ReturnAfter', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
@@ -17615,8 +17817,10 @@ INSERT INTO `wf_pushmsg` VALUES ('60f4718ebba14826b9f1ca52305ec618', '041', 4101
 INSERT INTO `wf_pushmsg` VALUES ('61af6caa-3297-4bcb-bb9c-daf8c50ef50e', '014', 1403, 'SendSuccess', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('6347a52840a6460ca5e2068b214d115a', '037', 3702, 'ReturnAfter', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('6394bb8a-554c-449e-8e8d-efe898fd54de', '002', 202, 'SendSuccess', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
+INSERT INTO `wf_pushmsg` VALUES ('6405a89fac8c4b5ab9f62762c846fedb', NULL, 0, NULL, 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', '060', 6001, 'ReturnAfter', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('6622d278108e4e42b9e49a5393fee6ef', '044', 4404, 'ReturnAfter', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('68a50b95-5101-4e0f-a0fb-f37736d7c313', '010', 1003, 'ReturnAfter', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
+INSERT INTO `wf_pushmsg` VALUES ('68b82b8abf144ee79f37ed1e29f68296', NULL, 0, NULL, 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', '060', 6002, 'ReturnAfter', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('6c48cc9d-bd12-494c-b927-628a0e1c3508', '008', 802, 'ReturnAfter', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('6ea26828-80b3-4357-bb9e-235227566b12', '002', 204, 'SendSuccess', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('71608628ab7a495d9ea00212e1f419ca', '058', 5801, 'SendSuccess', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
@@ -17642,6 +17846,7 @@ INSERT INTO `wf_pushmsg` VALUES ('88c88dd1436e40fb881c621f004336cc', '054', 5402
 INSERT INTO `wf_pushmsg` VALUES ('890cf1dba4a94d3dab29c30610f11e43', '045', 4504, 'SendSuccess', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('891b21e7-07bb-44f1-889b-6433fbc6c61c', '009', 904, 'ReturnAfter', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('8b966df338864bddaea7b80a5f2899e6', '001', 105, 'SendSuccess', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
+INSERT INTO `wf_pushmsg` VALUES ('8c50d6b2378b4bf7ae14a55fa284a480', NULL, 0, NULL, 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', '059', 5901, 'SendSuccess', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('8cf6328e-f0be-473e-ba3a-67e4a28fec3d', '025', 2501, 'ReturnAfter', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('8f6743d3-9604-4072-96ca-029f56adb5e1', '023', 2304, 'SendSuccess', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('8fb7e153-3fce-4ccc-bb85-d44767a96df9', '006', 602, 'ReturnAfter', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
@@ -17670,6 +17875,7 @@ INSERT INTO `wf_pushmsg` VALUES ('ad056e8c-f809-4ce5-97ef-b926aa2d98c0', '009', 
 INSERT INTO `wf_pushmsg` VALUES ('ad6d04c3-9ff5-40d6-aeb9-8e20af4abb86', '009', 901, 'SendSuccess', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('ae038eae1cce4381a195513238518c9f', '036', 3602, 'SendSuccess', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('afe787125ab945cbb8b0afd5f5e1ed2d', '034', 3402, 'ReturnAfter', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
+INSERT INTO `wf_pushmsg` VALUES ('b093b399dae8465c9fe4231aa3567f1a', NULL, 0, NULL, 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', '060', 6001, 'SendSuccess', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('b3553a283e80491f9212f8f1416290a5', '040', 4004, 'SendSuccess', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('b3cd0887543e405eb94c1e0784df568f', '046', 4601, 'SendSuccess', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('b4036c62302b49efa49ee7cdcef3346d', '040', 4001, 'ReturnAfter', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
@@ -17682,6 +17888,7 @@ INSERT INTO `wf_pushmsg` VALUES ('babd737888254bf2a69162751ecaf00d', '052', 5201
 INSERT INTO `wf_pushmsg` VALUES ('bb07208ddee64e34a73164d30c262a09', '023', 2305, 'SendSuccess', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('bbcf1ce4-d8c3-4dea-b9e5-b653df0e2631', '011', 1103, 'SendSuccess', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('bc17423c-0d70-40b5-841c-eb4c66c535b4', '025', 2501, 'SendSuccess', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
+INSERT INTO `wf_pushmsg` VALUES ('bcd83856a31740ffad99a43731821055', NULL, 0, NULL, 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', '059', 5901, 'ReturnAfter', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('bcfe6e0c0f2545fbbcf208e82bd724d3', '050', 5002, 'SendSuccess', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('bf1422c8-76ea-4d57-b553-1342a9d10a4c', '010', 1001, 'SendSuccess', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
 INSERT INTO `wf_pushmsg` VALUES ('c2df55e5-4bda-4d20-9715-9aa796f4f86b', '009', 902, 'ReturnAfter', 0, '', '', 1, '', '', '', 'Email', 0, '', '', '', '', '', '', '', 'null', 'null', 0, 'null', 'null', 'null', 'null', 'null', 'null', 1, 1, 1, 1, 1, 1);
@@ -17758,7 +17965,7 @@ CREATE TABLE `wf_rememberme`  (
   `EmpsExt` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '工作人员Ext',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `WF_RememberMe_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '记忆我' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '记忆我' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_rememberme
@@ -17784,7 +17991,7 @@ CREATE TABLE `wf_returnwork`  (
   `IsBackTracking` int(11) NULL DEFAULT 0 COMMENT '是否要原路返回',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `WF_ReturnWork_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '退回轨迹' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '退回轨迹' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_returnwork
@@ -17816,7 +18023,7 @@ CREATE TABLE `wf_selectaccper`  (
   `NodeIdx` int(11) NULL DEFAULT 0 COMMENT '节点的顺序',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `WF_SelectAccper_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '选择接受/抄送人信息' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '选择接受/抄送人信息' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_selectaccper
@@ -17892,7 +18099,7 @@ CREATE TABLE `wf_sqltemplate`  (
   `Docs` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'SQL模版',
   PRIMARY KEY (`No`) USING BTREE,
   INDEX `WF_SQLTemplate_No`(`No`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = 'SQL模板' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = 'SQL模板' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_sqltemplate
@@ -17917,7 +18124,7 @@ CREATE TABLE `wf_syncdata`  (
   `TablePK` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'null' COMMENT '表的主键',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `WF_SyncData_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '流程数据同步' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '流程数据同步' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_syncdata
@@ -17941,7 +18148,7 @@ CREATE TABLE `wf_syncdatafield`  (
   `TurnFunc` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '转换函数',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `WF_SyncDataField_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '流程数据同步' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '流程数据同步' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_syncdatafield
@@ -17964,7 +18171,7 @@ CREATE TABLE `wf_task`  (
   `RDT` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '插入数据时间',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `WF_Task_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '任务' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '任务' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_task
@@ -17978,7 +18185,7 @@ CREATE TABLE `wf_testapi`  (
   `No` varchar(92) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号 - 主键',
   `Name` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   PRIMARY KEY (`No`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '测试过程' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '测试过程' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_testapi
@@ -17994,7 +18201,7 @@ CREATE TABLE `wf_testcase`  (
   `ParaType` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数类型',
   `Vals` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '值s',
   PRIMARY KEY (`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '自定义流程测试' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '自定义流程测试' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_testcase
@@ -18014,7 +18221,7 @@ CREATE TABLE `wf_testsample`  (
   `TimeUse` float NULL DEFAULT NULL COMMENT '用时(毫秒)',
   `TimesPerSecond` float NULL DEFAULT NULL COMMENT '每秒跑多少个?',
   PRIMARY KEY (`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '测试明细' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '测试明细' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_testsample
@@ -18028,7 +18235,7 @@ CREATE TABLE `wf_testver`  (
   `No` varchar(92) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号 - 主键',
   `Name` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   PRIMARY KEY (`No`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '测试版本' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '测试版本' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_testver
@@ -18059,7 +18266,7 @@ CREATE TABLE `wf_track`  (
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   PRIMARY KEY (`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of wf_track
@@ -18083,7 +18290,7 @@ CREATE TABLE `wf_transfercustom`  (
   `Idx` int(11) NULL DEFAULT 0 COMMENT '顺序号',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `WF_TransferCustom_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '自定义运行路径' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '自定义运行路径' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_transfercustom
@@ -18112,7 +18319,7 @@ CREATE TABLE `wf_workflowdeletelog`  (
   `DeleteDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '删除日期',
   PRIMARY KEY (`OID`) USING BTREE,
   INDEX `WF_WorkFlowDeleteLog_OID`(`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '流程删除日志' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '流程删除日志' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_workflowdeletelog
@@ -18156,7 +18363,7 @@ CREATE TABLE `wf_workopt`  (
   `UseTimeNode` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'null' COMMENT '节点耗时',
   PRIMARY KEY (`MyPK`) USING BTREE,
   INDEX `WF_WorkOpt_MyPK`(`MyPK`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '工作处理器' ROW_FORMAT = Compact;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '工作处理器' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of wf_workopt
@@ -18173,48 +18380,48 @@ INSERT INTO `wf_workopt` VALUES ('admin_801_1664661370', 1664661370, 801, 802, '
 -- View structure for port_dept
 -- ----------------------------
 DROP VIEW IF EXISTS `port_dept`;
-CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_dept` AS select `d`.`dept_id` AS `No`,`d`.`dept_name` AS `Name`,'' AS `NameOfPath`,`d`.`parent_id` AS `ParentNo`,'' AS `Idx`,'' AS `OrgNo`,`d`.`leader` AS `Leader`,'' AS `DeptType` from `sys_dept` `d` ;
+CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_dept` AS select `d`.`dept_id` AS `No`,`d`.`dept_name` AS `Name`,'' AS `NameOfPath`,`d`.`parent_id` AS `ParentNo`,'' AS `Idx`,'' AS `OrgNo`,`d`.`leader` AS `Leader`,'' AS `DeptType` from `sys_dept` `d`;
 
 -- ----------------------------
 -- View structure for port_deptemp
 -- ----------------------------
 DROP VIEW IF EXISTS `port_deptemp`;
-CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_deptemp` AS select concat(`sd`.`dept_id`,'_',`uu`.`nick_name`) AS `MyPK`,`sd`.`dept_id` AS `FK_Dept`,`uu`.`nick_name` AS `FK_Emp`,'' AS `OrgNo` from (`sys_user` `uu` join `sys_dept` `sd`) where (`uu`.`dept_id` = `sd`.`dept_id`) ;
+CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_deptemp` AS select concat(`sd`.`dept_id`,'_',`uu`.`nick_name`) AS `MyPK`,`sd`.`dept_id` AS `FK_Dept`,`uu`.`nick_name` AS `FK_Emp`,'' AS `OrgNo` from (`sys_user` `uu` join `sys_dept` `sd`) where (`uu`.`dept_id` = `sd`.`dept_id`);
 
 -- ----------------------------
 -- View structure for port_deptempstation
 -- ----------------------------
 DROP VIEW IF EXISTS `port_deptempstation`;
-CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_deptempstation` AS select concat(`sd`.`dept_id`,'_',`uu`.`nick_name`,'_',`sp`.`post_id`) AS `MyPK`,`sd`.`dept_id` AS `FK_Dept`,`sp`.`post_id` AS `FK_Station`,`uu`.`nick_name` AS `FK_Emp`,'' AS `OrgNo` from ((`sys_user` `uu` join `sys_dept` `sd`) join `sys_user_post` `sp`) where ((`uu`.`user_id` = `sp`.`user_id`) and (`uu`.`dept_id` = `sd`.`dept_id`)) ;
+CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_deptempstation` AS select concat(`sd`.`dept_id`,'_',`uu`.`nick_name`,'_',`sp`.`post_id`) AS `MyPK`,`sd`.`dept_id` AS `FK_Dept`,`sp`.`post_id` AS `FK_Station`,`uu`.`nick_name` AS `FK_Emp`,'' AS `OrgNo` from ((`sys_user` `uu` join `sys_dept` `sd`) join `sys_user_post` `sp`) where ((`uu`.`user_id` = `sp`.`user_id`) and (`uu`.`dept_id` = `sd`.`dept_id`));
 
 -- ----------------------------
 -- View structure for port_deptstation
 -- ----------------------------
 DROP VIEW IF EXISTS `port_deptstation`;
-CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_deptstation` AS select `sd`.`dept_id` AS `FK_Dept`,`sp`.`post_id` AS `FK_Station` from ((`sys_user` `uu` join `sys_dept` `sd`) join `sys_user_post` `sp`) where ((`uu`.`user_id` = `sp`.`user_id`) and (`uu`.`dept_id` = `sd`.`dept_id`)) ;
+CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_deptstation` AS select `sd`.`dept_id` AS `FK_Dept`,`sp`.`post_id` AS `FK_Station` from ((`sys_user` `uu` join `sys_dept` `sd`) join `sys_user_post` `sp`) where ((`uu`.`user_id` = `sp`.`user_id`) and (`uu`.`dept_id` = `sd`.`dept_id`));
 
 -- ----------------------------
 -- View structure for port_emp
 -- ----------------------------
 DROP VIEW IF EXISTS `port_emp`;
-CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_emp` AS select `u`.`user_name` AS `UserID`,`u`.`user_name` AS `No`,`u`.`nick_name` AS `Name`,`u`.`password` AS `Pass`,concat(`u`.`dept_id`,'') AS `FK_Dept`,'' AS `SID`,`u`.`phonenumber` AS `Tel`,`u`.`email` AS `Email`,'' AS `PinYin`,'' AS `SignType`,'' AS `Idx`,'' AS `UserType`,'' AS `OrgNo`,'' AS `Token`,'' AS `Leader`,'' AS `LeaderName`,'0' AS `EmpSta` from `sys_user` `u` ;
+CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_emp` AS select `u`.`user_name` AS `UserID`,`u`.`user_name` AS `No`,`u`.`nick_name` AS `Name`,`u`.`password` AS `Pass`,concat(`u`.`dept_id`,'') AS `FK_Dept`,'' AS `SID`,`u`.`phonenumber` AS `Tel`,`u`.`email` AS `Email`,'' AS `PinYin`,'' AS `SignType`,'' AS `Idx`,'' AS `UserType`,'' AS `OrgNo`,'' AS `Token`,'' AS `Leader`,'' AS `LeaderName`,'0' AS `EmpSta` from `sys_user` `u`;
 
 -- ----------------------------
 -- View structure for port_station
 -- ----------------------------
 DROP VIEW IF EXISTS `port_station`;
-CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_station` AS select concat(`p`.`post_id`,'') AS `No`,`p`.`post_name` AS `Name`,'1' AS `FK_StationType`,'' AS `OrgNo`,`p`.`post_sort` AS `idx` from `sys_post` `p` ;
+CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_station` AS select concat(`p`.`post_id`,'') AS `No`,`p`.`post_name` AS `Name`,'1' AS `FK_StationType`,'' AS `OrgNo`,`p`.`post_sort` AS `idx` from `sys_post` `p`;
 
 -- ----------------------------
 -- View structure for v_flowstarterbpm
 -- ----------------------------
 DROP VIEW IF EXISTS `v_flowstarterbpm`;
-CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `v_flowstarterbpm` AS select `a`.`FK_Flow` AS `FK_Flow`,`a`.`FlowName` AS `FlowName`,`c`.`FK_Emp` AS `FK_Emp`,`c`.`OrgNo` AS `OrgNo` from ((`wf_node` `a` join `wf_nodestation` `b`) join `port_deptempstation` `c`) where ((`a`.`NodePosType` = 0) and ((`a`.`WhoExeIt` = 0) or (`a`.`WhoExeIt` = 2)) and (`a`.`NodeID` = `b`.`FK_Node`) and (`b`.`FK_Station` = `c`.`FK_Station`) and ((`a`.`DeliveryWay` = 0) or (`a`.`DeliveryWay` = 14))) union select `a`.`FK_Flow` AS `FK_Flow`,`a`.`FlowName` AS `FlowName`,`c`.`FK_Emp` AS `FK_Emp`,`c`.`OrgNo` AS `OrgNo` from ((`wf_node` `a` join `wf_nodedept` `b`) join `port_deptemp` `c`) where ((`a`.`NodePosType` = 0) and ((`a`.`WhoExeIt` = 0) or (`a`.`WhoExeIt` = 2)) and (`a`.`NodeID` = `b`.`FK_Node`) and (`b`.`FK_Dept` = `c`.`FK_Dept`) and (`a`.`DeliveryWay` = 1)) union select `a`.`FK_Flow` AS `FK_Flow`,`a`.`FlowName` AS `FlowName`,`b`.`FK_Emp` AS `FK_Emp`,'' AS `OrgNo` from (`wf_node` `a` join `wf_nodeemp` `b`) where ((`a`.`NodePosType` = 0) and ((`a`.`WhoExeIt` = 0) or (`a`.`WhoExeIt` = 2)) and (`a`.`NodeID` = `b`.`FK_Node`) and (`a`.`DeliveryWay` = 3)) union select `a`.`FK_Flow` AS `FK_Flow`,`a`.`FlowName` AS `FlowName`,`b`.`NO` AS `FK_Emp`,`b`.`OrgNo` AS `OrgNo` from (`wf_node` `a` join `port_emp` `b`) where ((`a`.`NodePosType` = 0) and ((`a`.`WhoExeIt` = 0) or (`a`.`WhoExeIt` = 2)) and (`a`.`DeliveryWay` = 4)) union select `a`.`FK_Flow` AS `FK_Flow`,`a`.`FlowName` AS `FlowName`,`e`.`FK_Emp` AS `FK_Emp`,`e`.`OrgNo` AS `OrgNo` from (((`wf_node` `a` join `wf_nodedept` `b`) join `wf_nodestation` `c`) join `port_deptempstation` `e`) where ((`a`.`NodePosType` = 0) and ((`a`.`WhoExeIt` = 0) or (`a`.`WhoExeIt` = 2)) and (`a`.`NodeID` = `b`.`FK_Node`) and (`a`.`NodeID` = `c`.`FK_Node`) and (`b`.`FK_Dept` = `e`.`FK_Dept`) and (`c`.`FK_Station` = `e`.`FK_Station`) and (`a`.`DeliveryWay` = 9)) union select `a`.`FK_Flow` AS `FK_Flow`,`a`.`FlowName` AS `FlowName`,`c`.`NO` AS `FK_Emp`,`b`.`OrgNo` AS `OrgNo` from ((`wf_node` `a` join `wf_floworg` `b`) join `port_emp` `c`) where ((`a`.`FK_Flow` = `b`.`FlowNo`) and (`b`.`OrgNo` = convert(`c`.`OrgNo` using utf8)) and (`a`.`DeliveryWay` = 22)) ;
+CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `v_flowstarterbpm` AS select `a`.`FK_Flow` AS `FK_Flow`,`a`.`FlowName` AS `FlowName`,`c`.`FK_Emp` AS `FK_Emp`,`c`.`OrgNo` AS `OrgNo` from ((`wf_node` `a` join `wf_nodestation` `b`) join `port_deptempstation` `c`) where ((`a`.`NodePosType` = 0) and ((`a`.`WhoExeIt` = 0) or (`a`.`WhoExeIt` = 2)) and (`a`.`NodeID` = `b`.`FK_Node`) and (`b`.`FK_Station` = `c`.`FK_Station`) and ((`a`.`DeliveryWay` = 0) or (`a`.`DeliveryWay` = 14))) union select `a`.`FK_Flow` AS `FK_Flow`,`a`.`FlowName` AS `FlowName`,`c`.`FK_Emp` AS `FK_Emp`,`c`.`OrgNo` AS `OrgNo` from ((`wf_node` `a` join `wf_nodedept` `b`) join `port_deptemp` `c`) where ((`a`.`NodePosType` = 0) and ((`a`.`WhoExeIt` = 0) or (`a`.`WhoExeIt` = 2)) and (`a`.`NodeID` = `b`.`FK_Node`) and (`b`.`FK_Dept` = `c`.`FK_Dept`) and (`a`.`DeliveryWay` = 1)) union select `a`.`FK_Flow` AS `FK_Flow`,`a`.`FlowName` AS `FlowName`,`b`.`FK_Emp` AS `FK_Emp`,'' AS `OrgNo` from (`wf_node` `a` join `wf_nodeemp` `b`) where ((`a`.`NodePosType` = 0) and ((`a`.`WhoExeIt` = 0) or (`a`.`WhoExeIt` = 2)) and (`a`.`NodeID` = `b`.`FK_Node`) and (`a`.`DeliveryWay` = 3)) union select `a`.`FK_Flow` AS `FK_Flow`,`a`.`FlowName` AS `FlowName`,`b`.`No` AS `FK_Emp`,`b`.`OrgNo` AS `OrgNo` from (`wf_node` `a` join `port_emp` `b`) where ((`a`.`NodePosType` = 0) and ((`a`.`WhoExeIt` = 0) or (`a`.`WhoExeIt` = 2)) and (`a`.`DeliveryWay` = 4)) union select `a`.`FK_Flow` AS `FK_Flow`,`a`.`FlowName` AS `FlowName`,`e`.`FK_Emp` AS `FK_Emp`,`e`.`OrgNo` AS `OrgNo` from (((`wf_node` `a` join `wf_nodedept` `b`) join `wf_nodestation` `c`) join `port_deptempstation` `e`) where ((`a`.`NodePosType` = 0) and ((`a`.`WhoExeIt` = 0) or (`a`.`WhoExeIt` = 2)) and (`a`.`NodeID` = `b`.`FK_Node`) and (`a`.`NodeID` = `c`.`FK_Node`) and (`b`.`FK_Dept` = `e`.`FK_Dept`) and (`c`.`FK_Station` = `e`.`FK_Station`) and (`a`.`DeliveryWay` = 9)) union select `a`.`FK_Flow` AS `FK_Flow`,`a`.`FlowName` AS `FlowName`,`c`.`No` AS `FK_Emp`,`b`.`OrgNo` AS `OrgNo` from ((`wf_node` `a` join `wf_floworg` `b`) join `port_emp` `c`) where ((`a`.`FK_Flow` = `b`.`FlowNo`) and (`b`.`OrgNo` = convert(`c`.`OrgNo` using utf8)) and (`a`.`DeliveryWay` = 22));
 
 -- ----------------------------
 -- View structure for wf_empworks
 -- ----------------------------
 DROP VIEW IF EXISTS `wf_empworks`;
-CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `wf_empworks` AS select `a`.`PRI` AS `PRI`,`a`.`WorkID` AS `WorkID`,`b`.`IsRead` AS `IsRead`,`a`.`Starter` AS `Starter`,`a`.`StarterName` AS `StarterName`,`a`.`WFState` AS `WFState`,`a`.`FK_Dept` AS `FK_Dept`,`a`.`DeptName` AS `DeptName`,`b`.`FK_Dept` AS `TodoEmpDeptNo`,`a`.`FK_Flow` AS `FK_Flow`,`a`.`FlowName` AS `FlowName`,`a`.`PWorkID` AS `PWorkID`,`a`.`PFlowNo` AS `PFlowNo`,`b`.`FK_Node` AS `FK_Node`,`b`.`FK_NodeText` AS `NodeName`,`a`.`Title` AS `Title`,`a`.`RDT` AS `RDT`,`b`.`RDT` AS `ADT`,`b`.`SDT` AS `SDT`,`b`.`FK_Emp` AS `FK_Emp`,`b`.`FID` AS `FID`,`a`.`FK_FlowSort` AS `FK_FlowSort`,`a`.`SysType` AS `SysType`,`a`.`SDTOfNode` AS `SDTOfNode`,`b`.`PressTimes` AS `PressTimes`,`a`.`GuestNo` AS `GuestNo`,`a`.`GuestName` AS `GuestName`,`a`.`BillNo` AS `BillNo`,`a`.`TodoEmps` AS `TodoEmps`,`a`.`TodoEmpsNum` AS `TodoEmpsNum`,`a`.`TodoSta` AS `TodoSta`,`a`.`TaskSta` AS `TaskSta`,`a`.`FlowNote` AS `FlowNote`,0 AS `ListType`,`a`.`Sender` AS `Sender`,`a`.`AtPara` AS `AtPara`,`a`.`Domain` AS `Domain`,`a`.`OrgNo` AS `OrgNo`,`c`.`Idx` AS `FlowIdx`,`d`.`Idx` AS `FlowSortIdx` from (((`wf_generworkflow` `a` join `wf_generworkerlist` `b`) join `wf_flow` `c`) join `wf_flowsort` `d`) where ((`b`.`IsEnable` = 1) and (`b`.`IsPass` = 0) and (`a`.`WorkID` = `b`.`WorkID`) and (`a`.`FK_Node` = `b`.`FK_Node`) and (`a`.`WFState` <> 0) and (`b`.`WhoExeIt` <> 1) and (`a`.`FK_Flow` = `c`.`No`) and (`a`.`FK_FlowSort` = `d`.`No`) and (`c`.`FK_FlowSort` = `d`.`No`)) union select `a`.`PRI` AS `PRI`,`a`.`WorkID` AS `WorkID`,`b`.`Sta` AS `IsRead`,`a`.`Starter` AS `Starter`,`a`.`StarterName` AS `StarterName`,2 AS `WFState`,`a`.`FK_Dept` AS `FK_Dept`,`a`.`DeptName` AS `DeptName`,'' AS `TodoEmpDeptNo`,`a`.`FK_Flow` AS `FK_Flow`,`a`.`FlowName` AS `FlowName`,`a`.`PWorkID` AS `PWorkID`,`a`.`PFlowNo` AS `PFlowNo`,`b`.`FK_Node` AS `FK_Node`,`b`.`NodeName` AS `NodeName`,`a`.`Title` AS `Title`,`a`.`RDT` AS `RDT`,`b`.`RDT` AS `ADT`,`b`.`RDT` AS `SDT`,`b`.`CCTo` AS `FK_Emp`,`b`.`FID` AS `FID`,`a`.`FK_FlowSort` AS `FK_FlowSort`,`a`.`SysType` AS `SysType`,`a`.`SDTOfNode` AS `SDTOfNode`,0 AS `PressTimes`,`a`.`GuestNo` AS `GuestNo`,`a`.`GuestName` AS `GuestName`,`a`.`BillNo` AS `BillNo`,`a`.`TodoEmps` AS `TodoEmps`,`a`.`TodoEmpsNum` AS `TodoEmpsNum`,0 AS `TodoSta`,0 AS `TaskSta`,`a`.`FlowNote` AS `FlowNote`,1 AS `ListType`,`b`.`Rec` AS `Sender`,((0 <> '@IsCC=1') or (0 <> `a`.`AtPara`)) AS `AtPara`,`a`.`Domain` AS `Domain`,`a`.`OrgNo` AS `OrgNo`,`c`.`Idx` AS `FlowIdx`,`d`.`Idx` AS `FlowSortIdx` from (((`wf_generworkflow` `a` join `wf_cclist` `b`) join `wf_flow` `c`) join `wf_flowsort` `d`) where ((`a`.`WorkID` = `b`.`WorkID`) and (`b`.`Sta` <= 1) and (`b`.`InEmpWorks` = 1) and (`a`.`WFState` <> 0) and (`a`.`FK_Flow` = `c`.`No`) and (`a`.`FK_FlowSort` = `d`.`No`) and (`c`.`FK_FlowSort` = `d`.`No`)) ;
+CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `wf_empworks` AS select `a`.`PRI` AS `PRI`,`a`.`WorkID` AS `WorkID`,`b`.`IsRead` AS `IsRead`,`a`.`Starter` AS `Starter`,`a`.`StarterName` AS `StarterName`,`a`.`WFState` AS `WFState`,`a`.`FK_Dept` AS `FK_Dept`,`a`.`DeptName` AS `DeptName`,`b`.`FK_Dept` AS `TodoEmpDeptNo`,`a`.`FK_Flow` AS `FK_Flow`,`a`.`FlowName` AS `FlowName`,`a`.`PWorkID` AS `PWorkID`,`a`.`PFlowNo` AS `PFlowNo`,`b`.`FK_Node` AS `FK_Node`,`b`.`FK_NodeText` AS `NodeName`,`a`.`Title` AS `Title`,`a`.`RDT` AS `RDT`,`b`.`RDT` AS `ADT`,`b`.`SDT` AS `SDT`,`b`.`FK_Emp` AS `FK_Emp`,`b`.`FID` AS `FID`,`a`.`FK_FlowSort` AS `FK_FlowSort`,`a`.`SysType` AS `SysType`,`a`.`SDTOfNode` AS `SDTOfNode`,`b`.`PressTimes` AS `PressTimes`,`a`.`GuestNo` AS `GuestNo`,`a`.`GuestName` AS `GuestName`,`a`.`BillNo` AS `BillNo`,`a`.`TodoEmps` AS `TodoEmps`,`a`.`TodoEmpsNum` AS `TodoEmpsNum`,`a`.`TodoSta` AS `TodoSta`,`a`.`TaskSta` AS `TaskSta`,`a`.`FlowNote` AS `FlowNote`,0 AS `ListType`,`a`.`Sender` AS `Sender`,`a`.`AtPara` AS `AtPara`,`a`.`Domain` AS `Domain`,`a`.`OrgNo` AS `OrgNo`,`c`.`Idx` AS `FlowIdx`,`d`.`Idx` AS `FlowSortIdx` from (((`wf_generworkflow` `a` join `wf_generworkerlist` `b`) join `wf_flow` `c`) join `wf_flowsort` `d`) where ((`b`.`IsEnable` = 1) and (`b`.`IsPass` = 0) and (`a`.`WorkID` = `b`.`WorkID`) and (`a`.`FK_Node` = `b`.`FK_Node`) and (`a`.`WFState` <> 0) and (`b`.`WhoExeIt` <> 1) and (`a`.`FK_Flow` = `c`.`No`) and (`a`.`FK_FlowSort` = `d`.`No`) and (`c`.`FK_FlowSort` = `d`.`No`)) union select `a`.`PRI` AS `PRI`,`a`.`WorkID` AS `WorkID`,`b`.`Sta` AS `IsRead`,`a`.`Starter` AS `Starter`,`a`.`StarterName` AS `StarterName`,2 AS `WFState`,`a`.`FK_Dept` AS `FK_Dept`,`a`.`DeptName` AS `DeptName`,'' AS `TodoEmpDeptNo`,`a`.`FK_Flow` AS `FK_Flow`,`a`.`FlowName` AS `FlowName`,`a`.`PWorkID` AS `PWorkID`,`a`.`PFlowNo` AS `PFlowNo`,`b`.`FK_Node` AS `FK_Node`,`b`.`NodeName` AS `NodeName`,`a`.`Title` AS `Title`,`a`.`RDT` AS `RDT`,`b`.`RDT` AS `ADT`,`b`.`RDT` AS `SDT`,`b`.`CCTo` AS `FK_Emp`,`b`.`FID` AS `FID`,`a`.`FK_FlowSort` AS `FK_FlowSort`,`a`.`SysType` AS `SysType`,`a`.`SDTOfNode` AS `SDTOfNode`,0 AS `PressTimes`,`a`.`GuestNo` AS `GuestNo`,`a`.`GuestName` AS `GuestName`,`a`.`BillNo` AS `BillNo`,`a`.`TodoEmps` AS `TodoEmps`,`a`.`TodoEmpsNum` AS `TodoEmpsNum`,0 AS `TodoSta`,0 AS `TaskSta`,`a`.`FlowNote` AS `FlowNote`,1 AS `ListType`,`b`.`Rec` AS `Sender`,((0 <> '@IsCC=1') or (0 <> `a`.`AtPara`)) AS `AtPara`,`a`.`Domain` AS `Domain`,`a`.`OrgNo` AS `OrgNo`,`c`.`Idx` AS `FlowIdx`,`d`.`Idx` AS `FlowSortIdx` from (((`wf_generworkflow` `a` join `wf_cclist` `b`) join `wf_flow` `c`) join `wf_flowsort` `d`) where ((`a`.`WorkID` = `b`.`WorkID`) and (`b`.`Sta` <= 1) and (`b`.`InEmpWorks` = 1) and (`a`.`WFState` <> 0) and (`a`.`FK_Flow` = `c`.`No`) and (`a`.`FK_FlowSort` = `d`.`No`) and (`c`.`FK_FlowSort` = `d`.`No`));
 
 SET FOREIGN_KEY_CHECKS = 1;
