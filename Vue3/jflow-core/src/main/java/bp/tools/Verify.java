@@ -23,7 +23,7 @@ public class Verify
     public static String DrawImage(int code, String sessionName, String errorSign, String codeSign, String userNo) throws Exception {
         String str = Rand.Number(5);
 
-        ContextHolderUtils.addCookie(sessionName, Rand.GetMd5Str(str));
+        //ContextHolderUtils.addCookie(sessionName, Rand.GetMd5Str(str));
         //HttpContext.Current.Session[sessionName] = str;
 
         String atPara = DBAccess.RunSQLReturnString("SELECT AtPara FROM WF_Emp WHERE No='" + userNo + "'");

@@ -43,6 +43,18 @@ public class WF_Admin_TestingContainer extends bp.difference.handler.DirectoryPa
 		}
 
 		long workid = Dev2Interface.Node_CreateBlankWork(this.getFlowNo(), testerNo);
+		Flow flow = new Flow(this.getFlowNo());
+		String testSysPara = flow.GetValStringByKey("TestSysPara","");
+		String testFrmPara = flow.GetValStringByKey("TestFrmPara","");
+		if(DataType.IsNullOrEmpty(testSysPara)==false){
+			testSysPara = testSysPara.replace(" ","");
+			Dev2Interface.Flow_SaveParas(workid,testSysPara);
+		}
+		if(DataType.IsNullOrEmpty(testFrmPara)==false){
+			testFrmPara = testFrmPara.replace(" ","");
+			AtPara atPara = new AtPara(testFrmPara);
+			Dev2Interface.Node_SaveWork(workid,atPara.getHisHT());
+		}
 		return String.valueOf(workid);
 	}
 	/** 
@@ -117,7 +129,7 @@ public class WF_Admin_TestingContainer extends bp.difference.handler.DirectoryPa
 		qo.AddWhere("WorkID", this.getWorkID());
 		qo.addOr();
 		qo.AddWhere("FID", this.getWorkID());
-		qo.addOrderBy(" FK_Node,RDT,CDT ");
+		qo.addOrderBy(" RDT,CDT,FK_Node ");
 		qo.DoQuery();
 
 		return ens.ToJson("dt");
@@ -164,8 +176,9 @@ public class WF_Admin_TestingContainer extends bp.difference.handler.DirectoryPa
 			String SID = this.GetRequestVal("Token");
 			try
 			{
+				String token = Dev2Interface.Port_GenerToken(this.getEmpNo());
 				Dev2Interface.Port_Login(this.getEmpNo());
-				String token = Dev2Interface.Port_GenerToken();
+
 				return token;
 			}
 			catch (Exception ex)
@@ -173,11 +186,22 @@ public class WF_Admin_TestingContainer extends bp.difference.handler.DirectoryPa
 				return "err@" + ex.getMessage();
 			}
 		}
-
+		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc){
+			try
+			{
+				String token = Dev2Interface.Port_GenerToken(this.getEmpNo());
+				Dev2Interface.Port_Login(this.getEmpNo(), this.getOrgNo());
+				return token;
+			}
+			catch (Exception ex)
+			{
+				return "err@" + ex.getMessage();
+			}
+		}
 		try
 		{
 			Dev2Interface.Port_Login(this.getEmpNo(), this.getOrgNo());
-			String token = Dev2Interface.Port_GenerToken();
+			String token = Dev2Interface.Port_GenerToken(this.getEmpNo());
 			return token;
 		}
 		catch (Exception ex)
@@ -202,11 +226,15 @@ public class WF_Admin_TestingContainer extends bp.difference.handler.DirectoryPa
 		FlowExt fl = new FlowExt(this.getFlowNo());
 		fl.setTester(testerNo);
 		fl.Update();
-
+		String token="";
 		//选择的人员登录 @lyc
-		Dev2Interface.Port_Login(testerNo, orgNo);
-		String token = Dev2Interface.Port_GenerToken();
-
+		if(SystemConfig.getCCBPMRunModel()==CCBPMRunModel.SAAS){
+			Dev2Interface.Port_Login(testerNo, orgNo);
+			token = Dev2Interface.Port_GenerToken();
+		}else{
+			token = Dev2Interface.Port_GenerToken(testerNo);
+			Dev2Interface.Port_Login(testerNo, orgNo);
+		}
 		//@lyc
 		int model = SystemConfig.getCCBPMRunModel().getValue();
 
@@ -304,7 +332,7 @@ public class WF_Admin_TestingContainer extends bp.difference.handler.DirectoryPa
 				case ByStationOnly:
 					if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.Single)
 					{
-						sql += " Port_Emp.No AS No,Port_Emp.Name AS Name,Port_Dept.Name AS FK_DeptText  FROM Port_Emp LEFT JOIN Port_Dept ON  Port_Emp.Dept=Port_Dept.No  join Port_DeptEmpStation ON (fk_emp=Port_Emp.getNo()) join WF_NodeStation on (WF_NodeStation.fk_station=Port_DeptEmpStation.fk_station) WHERE (1=1) AND  FK_Node=" + nd.getNodeID();
+						sql += " Port_Emp.No AS No,Port_Emp.Name AS Name,Port_Dept.Name AS FK_DeptText  FROM Port_Emp LEFT JOIN Port_Dept ON  Port_Emp.FK_Dept=Port_Dept.No  join Port_DeptEmpStation ON (fk_emp=Port_Emp.No) join WF_NodeStation on (WF_NodeStation.fk_station=Port_DeptEmpStation.fk_station) WHERE (1=1) AND  FK_Node=" + nd.getNodeID();
 					}
 					else
 					{
@@ -339,7 +367,7 @@ public class WF_Admin_TestingContainer extends bp.difference.handler.DirectoryPa
 				}
 					break;
 				case ByDeptAndStation:
-					sql += "  pdes.EmpNo AS No,A.Name AS Name,B.Name AS FK_DeptText  FROM  Port_DeptEmpStation pdes, WF_NodeDept wnd,WF_NodeStation wns,Port_Emp A,Port_Dept B WHERE pdes.EmpNo=A.No AND pdes.DeptNo=B.No AND A.FK_Dept=B.NO AND  wnd.setDeptNo(pdes.DeptNo  AND wnd.getNodeID() = " + nodeid + " AND  wns.FK_Station = pdes.StationNo  AND wnd.getNodeID() =" + nodeid + " ORDER BY" + "  pdes.EmpNo";
+					sql += "  pdes.EmpNo AS No,A.Name AS Name,B.Name AS FK_DeptText  FROM  Port_DeptEmpStation pdes, WF_NodeDept wnd,WF_NodeStation wns,Port_Emp A,Port_Dept B WHERE pdes.EmpNo=A.No AND pdes.FK_Dept=B.No AND A.FK_Dept=B.NO AND  wnd.FK_Dept = pdes.FK_Dept  AND wnd.NodeID = " + nodeid + " AND  wns.FK_Station = pdes.StationNo  AND wnd.NodeID =" + nodeid + " ORDER BY" + "  pdes.EmpNo";
 					break;
 				case BySelected: //所有的人员多可以启动, 2016年11月开始约定此规则.
 					if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.Single)
@@ -360,7 +388,7 @@ public class WF_Admin_TestingContainer extends bp.difference.handler.DirectoryPa
 						return "err@非集团版本，不能设置启用此模式.";
 					}
 					sql += "  A." + bp.sys.base.Glo.getUserNo() + ",A.Name,C.Name as FK_DeptText FROM Port_Emp A, WF_FlowOrg B, Port_Dept C ";
-					sql += " WHERE A.OrgNo = B.OrgNo AND B.FlowNo = '" + this.getFlowNo() + "' AND A.setDeptNo(c.No ";
+					sql += " WHERE A.OrgNo = B.OrgNo AND B.FlowNo = '" + this.getFlowNo() + "' AND A.FK_Dept=c.No ";
 					break;
 				case BySQL:
 					if (DataType.IsNullOrEmpty(nd.getDeliveryParas()))

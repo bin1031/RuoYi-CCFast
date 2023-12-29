@@ -20,7 +20,11 @@ public enum AthSaveWay
 	/**
 	 * OSS
 	 */
-	OSS;
+	OSS,
+	/**
+	 * 保存链接
+	 */
+	SaveLink;
 
 	public static final int SIZE = java.lang.Integer.SIZE;
 

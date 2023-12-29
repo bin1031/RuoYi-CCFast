@@ -16,16 +16,21 @@ public class WorkCheck
 	 节点ID
 	*/
 	public int NodeID = 0;
+	/**
+	 * 时序模式 0 倒序 1正序
+	 */
+	public int FWCTimeModel = 0;
 	/** 
 	 流程编号
 	*/
 	public String FlowNo = null;
-	public WorkCheck(String flowNo, int nodeID, long workid, long fid)
+	public WorkCheck(String flowNo, int nodeID, long workid, long fid,int fwcTimeModel)
 	{
 		this.FlowNo= flowNo;
 		this.NodeID = nodeID;
 		this.WorkID = workid;
 		this.FID = fid;
+		this.FWCTimeModel = fwcTimeModel;
 	}
 	/** 
 	 获取主键32位
@@ -93,7 +98,8 @@ public class WorkCheck
 			{
 				qo.AddWhere(TrackAttr.WorkID, this.FID);
 				qo.addOr();
-				qo.AddWhere(TrackAttr.WorkID, this.WorkID);
+				//qo.AddWhere(TrackAttr.WorkID, this.WorkID);
+				qo.addSQL(TrackAttr.WorkID + "=" + this.WorkID);
 			}
 			else
 			{
@@ -106,7 +112,10 @@ public class WorkCheck
 				}
 			}
 
-			qo.addOrderByDesc(TrackAttr.RDT);
+			if(this.FWCTimeModel == 0)
+				qo.addOrderByDesc(TrackAttr.RDT);
+			if(this.FWCTimeModel == 1)
+				qo.addOrderBy(TrackAttr.RDT);
 
 			String sql = qo.getSQL();
 			sql = sql.replace("WF_Track", "ND" + Integer.parseInt(this.FlowNo) + "Track");

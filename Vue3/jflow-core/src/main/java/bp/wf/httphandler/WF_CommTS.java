@@ -2,18 +2,12 @@ package bp.wf.httphandler;
 
 import bp.da.*;
 import bp.difference.handler.CommonFileUtils;
-import bp.sys.*;
 import bp.tools.FileAccess;
 import bp.web.*;
-import bp.port.*;
 import bp.en.*; import bp.en.Map;
-import bp.wf.*;
 import bp.wf.template.*;
 import bp.difference.*;
-import bp.*;
-import bp.wf.*;
 import net.sf.json.JSONObject;
-import netscape.javascript.JSObject;
 
 import javax.servlet.http.HttpServletRequest;
 import java.io.*;
@@ -139,6 +133,8 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 	*/
 	public WF_CommTS()
 	{
+		//string sql="xxxx";
+		//DBAccess.RunSQLReturnTable(sql);
 	}
 
 
@@ -326,6 +322,8 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 				if(key == null)
 					continue;
 				String value = json.getString(key.toString());
+				if(DataType.IsNullOrEmpty(value)==true || value.equals("null"))
+					value = "";
 				en.SetValByKey(key.toString(),value);
 			}
 			en.Insert();
@@ -339,6 +337,8 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 				if(key == null)
 					continue;
 				String value = json.getString(key.toString());
+				if(DataType.IsNullOrEmpty(value)==true || value.equals("null"))
+					value = "";
 				en.SetValByKey(key.toString(),value);
 			}
 			en.Insert();
@@ -352,6 +352,8 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 				if(key == null)
 					continue;
 				String value = json.getString(key.toString());
+				if(DataType.IsNullOrEmpty(value)==true || value.equals("null"))
+					value = "";
 				en.SetValByKey(key.toString(),value);
 			}
 			en.Insert();
@@ -365,6 +367,8 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 				if(key == null)
 					continue;
 				String value = json.getString(key.toString());
+				if(DataType.IsNullOrEmpty(value)==true || value.equals("null"))
+					value = "";
 				en.SetValByKey(key.toString(),value);
 			}
 			en.Insert();
@@ -378,6 +382,8 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 				if(key == null)
 					continue;
 				String value = json.getString(key.toString());
+				if(DataType.IsNullOrEmpty(value)==true || value.equals("null"))
+					value = "";
 				en.SetValByKey(key.toString(),value);
 			}
 			en.Insert();
@@ -394,6 +400,7 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 	public final String Entity_GenerSQLAttrDB() throws Exception {
 		String attrKey = this.GetRequestVal("AttrKey"); //  "SELECT * FROM WHERE XX=@SortNo ";
 		JSONObject json = JSONObject.fromObject(this.GetRequestVal("Row"));
+		DataTable dt = null;
 		if (this.getPK().equals("NodeID") == true)
 		{
 			TSEntityNodeID en = new TSEntityNodeID(this.getClassID());
@@ -407,8 +414,7 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 			Attr attr = en.getEnMap().GetAttrByKey(attrKey);
 			String sql = attr.getUIBindKey();
 			sql = bp.wf.Glo.DealExp(sql, en);
-			DataTable dt = DBAccess.RunSQLReturnTable(sql);
-			return bp.tools.Json.ToJson(dt);
+			dt = DBAccess.RunSQLReturnTable(sql);
 		}
 
 		if (this.getPK().equals("MyPK") == true)
@@ -424,8 +430,7 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 			Attr attr = en.getEnMap().GetAttrByKey(attrKey);
 			String sql = attr.getUIBindKey();
 			sql = bp.wf.Glo.DealExp(sql, en);
-			DataTable dt = DBAccess.RunSQLReturnTable(sql);
-			return bp.tools.Json.ToJson(dt);
+			dt = DBAccess.RunSQLReturnTable(sql);
 		}
 
 		if (this.getPK().equals("WorkID") == true)
@@ -440,8 +445,7 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 			Attr attr = en.getEnMap().GetAttrByKey(attrKey);
 			String sql = attr.getUIBindKey();
 			sql = bp.wf.Glo.DealExp(sql, en);
-			DataTable dt = DBAccess.RunSQLReturnTable(sql);
-			return bp.tools.Json.ToJson(dt);
+			dt = DBAccess.RunSQLReturnTable(sql);
 		}
 
 		if (this.getPK().equals("No") == true)
@@ -457,11 +461,29 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 			Attr attr = en.getEnMap().GetAttrByKey(attrKey);
 			String sql = attr.getUIBindKey();
 			sql = bp.wf.Glo.DealExp(sql, en);
-			DataTable dt = DBAccess.RunSQLReturnTable(sql);
-			return bp.tools.Json.ToJson(dt);
+			dt = DBAccess.RunSQLReturnTable(sql);
 		}
+		if(dt == null)
+			return "";
+		if (SystemConfig.getAppCenterDBFieldCaseModel() != FieldCaseModel.None)
+		{
+			String columnName = "";
+			for(DataColumn col : dt.Columns)
+			{
+				columnName = col.ColumnName.toUpperCase();
+				switch (columnName)
+				{
+					case "NO":
+						col.ColumnName = "No";
+						break;
+					case "NAME":
+						col.ColumnName = "Name";
+						break;
+				}
+			}
+		}
+		return bp.tools.Json.ToJson(dt);
 
-		return "";
 	}
 	public final String Entity_Save() throws Exception {
 		JSONObject json = JSONObject.fromObject(this.GetRequestVal("Row"));
@@ -472,6 +494,8 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 				if(key == null)
 					continue;
 				String value = json.getString(key.toString());
+				if(DataType.IsNullOrEmpty(value)==true)
+					value = "";
 				en.SetValByKey(key.toString(),value);
 			}
 			int i = en.Save();
@@ -486,6 +510,8 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 				if(key == null)
 					continue;
 				String value = json.getString(key.toString());
+				if(DataType.IsNullOrEmpty(value)==true)
+					value = "";
 				en.SetValByKey(key.toString(),value);
 			}
 			int i = en.Save();
@@ -499,6 +525,8 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 				if(key == null)
 					continue;
 				String value = json.getString(key.toString());
+				if(DataType.IsNullOrEmpty(value)==true)
+					value = "";
 				en.SetValByKey(key.toString(),value);
 			}
 			int i = en.Save();
@@ -512,6 +540,8 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 				if(key == null)
 					continue;
 				String value = json.getString(key.toString());
+				if(DataType.IsNullOrEmpty(value)==true)
+					value = "";
 				en.SetValByKey(key.toString(),value);
 			}
 			int i = en.Save();
@@ -525,6 +555,8 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 				if(key == null)
 					continue;
 				String value = json.getString(key.toString());
+				if(DataType.IsNullOrEmpty(value)==true)
+					value = "";
 				en.SetValByKey(key.toString(),value);
 			}
 			int i = en.Save();
@@ -557,6 +589,8 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 				if(key == null)
 					continue;
 				String value = json.getString(key.toString());
+				if(DataType.IsNullOrEmpty(value)==true || value.equals("null"))
+					value = "";
 				en.SetValByKey(key.toString(),value);
 			}
 			en.setNo(this.getPKVal());
@@ -576,6 +610,8 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 					if(key == null)
 						continue;
 					String value = json.getString(key.toString());
+					if(DataType.IsNullOrEmpty(value)==true || value.equals("null"))
+						value = "";
 					enServ.SetValByKey(key.toString(),value);
 				}
 
@@ -592,6 +628,8 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 				if(key == null)
 					continue;
 				String value = json.getString(key.toString());
+				if(DataType.IsNullOrEmpty(value)==true || value.equals("null"))
+					value = "";
 				en.SetValByKey(key.toString(),value);
 			}
 			en.setMyPK(this.getPKVal());
@@ -611,6 +649,8 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 					if(key == null)
 						continue;
 					String value = json.getString(key.toString());
+					if(DataType.IsNullOrEmpty(value)==true || value.equals("null"))
+						value = "";
 					enServ.SetValByKey(key.toString(),value);
 				}
 				enServ.Update();
@@ -632,6 +672,8 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 				if(key == null)
 					continue;
 				String value = json.getString(key.toString());
+				if(DataType.IsNullOrEmpty(value)==true || value.equals("null"))
+					value = "";
 				en.SetValByKey(key.toString(),value);
 			}
 
@@ -650,6 +692,8 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 					if(key == null)
 						continue;
 					String value = json.getString(key.toString());
+					if(DataType.IsNullOrEmpty(value)==true || value.equals("null"))
+						value = "";
 					enServ.SetValByKey(key.toString(),value);
 				}
 				enServ.Update();
@@ -666,6 +710,8 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 				if(key == null)
 					continue;
 				String value = json.getString(key.toString());
+				if(DataType.IsNullOrEmpty(value)==true || value.equals("null"))
+					value = "";
 				en.SetValByKey(key.toString(),value);
 			}
 			//判断是否有对应的后端实体类，如果有则要执行更新.
@@ -683,6 +729,8 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 					if(key == null)
 						continue;
 					String value = json.getString(key.toString());
+					if(DataType.IsNullOrEmpty(value)==true || value.equals("null"))
+						value = "";
 					enServ.SetValByKey(key.toString(),value);
 				}
 				enServ.Update();
@@ -699,6 +747,8 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 				if(key == null)
 					continue;
 				String value = json.getString(key.toString());
+				if(DataType.IsNullOrEmpty(value)==true || value.equals("null"))
+					value = "";
 				en.SetValByKey(key.toString(),value);
 			}
 
@@ -717,6 +767,8 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 					if(key == null)
 						continue;
 					String value = json.getString(key.toString());
+					if(DataType.IsNullOrEmpty(value)==true || value.equals("null"))
+						value = "";
 					enServ.SetValByKey(key.toString(),value);
 				}
 				enServ.Update();
@@ -1154,7 +1206,10 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 		{
 			if (saveTo.startsWith("/DataUser"))
 			{
-				realSaveTo = SystemConfig.getPathOfWebApp() + saveTo;
+				if(SystemConfig.isJarRun())
+					realSaveTo = SystemConfig.getPhysicalPath()+ saveTo;
+				else
+					realSaveTo = SystemConfig.getPathOfWebApp() + saveTo;
 			}
 		}
 		//获取文件的名称
@@ -1166,7 +1221,7 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 			fileName = fileName.substring(fileName.lastIndexOf("/")+1);
 		}
 		fileName = fileName.replace(" ","");
-		fileName = fileName.substring(0, fileName.lastIndexOf('.'));
+		String fileRealName = fileName.substring(0, fileName.lastIndexOf('.'));
 		//文件后缀
 		String ext = FileAccess.getExtensionName(fileName).toLowerCase().replace(".", "");
 
@@ -1174,9 +1229,9 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 		size = size  / 1024;
 
 		File info = new File(saveTo);
-		CommonFileUtils.upload(request,"file", new File(realSaveTo + fileName + ext));
+		CommonFileUtils.upload(request,"file", new File(realSaveTo + fileName));
 		AtPara para = new AtPara();
-		para.SetVal("FileName", fileName);
+		para.SetVal("FileName", fileRealName);
 		para.SetVal("FileExt", ext);
 		para.SetVal("FileSize", String.valueOf(size));
 		para.SetVal("FilePath", saveTo + fileName + ext);

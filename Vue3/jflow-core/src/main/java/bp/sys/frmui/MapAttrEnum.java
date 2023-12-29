@@ -111,6 +111,7 @@ public class MapAttrEnum extends EntityMyPK
 		{
 			case MSSQL:
 			case MySQL:
+			case PostgreSQL:
 				sql = "SELECT -1 AS No, '-无(不选择)-' as Name ";
 				break;
 			case Oracle:
@@ -118,8 +119,6 @@ public class MapAttrEnum extends EntityMyPK
 			case KingBaseR6:
 				sql = "SELECT -1 AS No, '-无(不选择)-' as Name FROM DUAL ";
 				break;
-
-			case PostgreSQL:
 			case UX:
 			case HGDB:
 			default:

@@ -1,7 +1,6 @@
 package bp.wf;
 
 import bp.en.*;
-import bp.en.Map;
 import bp.da.*;
 import bp.port.*;
 import bp.difference.*;
@@ -12,7 +11,6 @@ import bp.wf.template.*;
 import bp.wf.data.*;
 import bp.wf.template.sflow.*;
 import java.util.*;
-import java.time.*;
 import java.math.*;
 
 /** 
@@ -1751,8 +1749,23 @@ public class WorkNode
 		//throw new RuntimeException(bp.wf.Glo.multilingual("@找到下一步节点.", "WorkNode", "found_next_node", new String[0]));
 	}
 
-	private void CC(Node node)
-	{
+	private void CC(Node node) throws Exception {
+
+		WorkCC cc = new WorkCC(this, this.getWebUser());
+		cc.DoCC("WorkNode"); //执行抄送动作.
+		//当前节点是否启用手工抄送
+		if(node.getHisCCRole() == CCRoleEnum.HandCC){
+			WorkOpt workOpt = new WorkOpt();
+			workOpt.setMyPK(this.getWebUser().getNo()+"_"+node.getNodeID()+"_"+this.getWorkID());
+			if(workOpt.RetrieveFromDBSources()==1){
+				String emps = workOpt.getCCEmps();
+				emps +=","+ bp.port.Glo.GenerEmpNosByDeptNos(workOpt.getCCDepts());
+				emps +=","+ bp.port.Glo.GenerEmpNosByStationNos(workOpt.getCCStations());
+				String ccMsg = Dev2Interface.Node_CCToEmps(workOpt.getNodeID(), workOpt.getWorkID(), emps, "来自" + WebUser.getName() + "的抄送", workOpt.getCCNote());
+				if(DataType.IsNullOrEmpty(ccMsg) == false)
+					this.addMsg("HandlerCC",ccMsg);
+			}
+		}
 		//String ccRole = node.GetParaString("CCRoleNum");
 		//if (DataType.IsNullOrEmpty(ccRole) == true)
 		//{
@@ -1860,7 +1873,7 @@ public class WorkNode
 			{
 				return toND;
 			}
-			AddToTrack(ActionType.Route, "", "", toND.getNodeID(), toND.getName(), "节点" + currNode.getName() + "经过路由" + toND.getName());
+			AddToTrack(ActionType.Route, "", "", toND.getNodeID(), toND.getName(), "节点" + currNode.getName() + "经过路由" + toND.getName(),currNode);
 			return NodeSend_GenerNextStepNode_Ext(toND);
 		}
 		if (nds.size() == 0)
@@ -1878,7 +1891,7 @@ public class WorkNode
 			{
 				return nd;
 			}
-			AddToTrack(ActionType.Route, "", "", nd.getNodeID(), nd.getName(), "节点[" + currNode.getName() + "]经过路由" + nd.getName());
+			AddToTrack(ActionType.Route, "", "", nd.getNodeID(), nd.getName(), "节点[" + currNode.getName() + "]经过路由" + nd.getName(),currNode);
 			return NodeSend_GenerNextStepNode_Ext(nd);
 		}
 
@@ -1912,14 +1925,14 @@ public class WorkNode
 			}
 
 			//按条件计算.
-			if (conds.GenerResult(this.rptGe, this.getWebUser()) == true)
+			if (conds.GenerResult(this.rptGe, this.getWebUser(),this.getHisNode()) == true)
 			{
 				nd = new Node(dir.getToNode());
 				if (nd.getHisNodeType() == NodeType.UserNode)
 				{
 					return nd;
 				}
-				AddToTrack(ActionType.Route, "", "", nd.getNodeID(), nd.getName(), "节点" + currNode.getName() + "经过路由" + nd.getName());
+				AddToTrack(ActionType.Route, "", "", nd.getNodeID(), nd.getName(), "节点" + currNode.getName() + "经过路由" + nd.getName(),currNode);
 				return NodeSend_GenerNextStepNode_Ext(nd);
 			}
 		}
@@ -1941,7 +1954,7 @@ public class WorkNode
 		{
 			return nd;
 		}
-		AddToTrack(ActionType.Route, "", "", nd.getNodeID(), nd.getName(), "节点" + currNode.getName() + "经过路由" + nd.getName());
+		AddToTrack(ActionType.Route, "", "", nd.getNodeID(), nd.getName(), "节点" + currNode.getName() + "经过路由" + nd.getName(),currNode);
 		return NodeSend_GenerNextStepNode_Ext(nd);
 	}
 	/** 
@@ -2456,11 +2469,11 @@ public class WorkNode
 		{
 			if (this.getHisNode().getItIsStartNode())
 			{
-				this.addMsg(SendReturnMsgFlag.ToEmpExt, null, "@<a href='./WorkOpt/UnSend.htm?DoType=UnSend&UserNo=" + getWebUser().getNo() + "&Token=" + getWebUser().Token + "&WorkID=" + this.getHisWork().getOID() + "&FK_Flow=" + toND.getFlowNo() + "' ><img src='" + SystemConfig.getHostURLOfBS() + "/WF/Img/Action/UnSend.png' border=0/>撤销本次发送</a>", SendReturnMsgType.Info);
+				this.addMsg(SendReturnMsgFlag.ToEmpExt, null, "@<a href='./WorkOpt/UnSend.htm?DoType=UnSend&UserNo=" + getWebUser().getNo() + "&Token=" + getWebUser().Token + "&WorkID=" + this.getHisWork().getOID() + "&FK_Flow=" + toND.getFlowNo() + "' ><img src='" + SystemConfig.getHostURLOfBS() + "/WF/Img/Action/UnSend.png' style=display:inline border=0/>撤销本次发送</a>", SendReturnMsgType.Info);
 			}
 			else
 			{
-				this.addMsg(SendReturnMsgFlag.ToEmpExt, null, "@<a href='./WorkOpt/UnSend.htm?DoType=UnSend&UserNo=" + getWebUser().getNo() + "&Token=" + getWebUser().Token + "&WorkID=" + this.getHisWork().getOID() + "&FK_Flow=" + toND.getFlowNo() + "' ><img src='" + SystemConfig.getHostURLOfBS() + "/WF/Img/Action/UnSend.png' border=0 />撤销本次发送</a> ", SendReturnMsgType.Info);
+				this.addMsg(SendReturnMsgFlag.ToEmpExt, null, "@<a href='./WorkOpt/UnSend.htm?DoType=UnSend&UserNo=" + getWebUser().getNo() + "&Token=" + getWebUser().Token + "&WorkID=" + this.getHisWork().getOID() + "&FK_Flow=" + toND.getFlowNo() + "' ><img src='" + SystemConfig.getHostURLOfBS() + "/WF/Img/Action/UnSend.png' style=display:inline border=0 />撤销本次发送</a> ", SendReturnMsgType.Info);
 			}
 		}
 
@@ -2484,11 +2497,7 @@ public class WorkNode
 			/* 如果两个数据源不想等，就执行copy。 */
 			this.CopyData(toWK, toND, false);
 		}
-
-
 			///#endregion 初始化发起的工作节点.
-
-
 			///#region 判断是否是质量评价。
 		if (toND.getItIsEval())
 		{
@@ -2505,8 +2514,7 @@ public class WorkNode
 
 	/** 
 	 处理分流点向下发送 to 异表单.
-	 
-	 @return 
+	 @return
 	*/
 	private void NodeSend_24_UnSameSheet(Nodes toNDs) throws Exception {
 		//NodeSend_2X_GenerFH();
@@ -2532,6 +2540,9 @@ public class WorkNode
 		String msg_str = "";
 		for (Node nd : toNDs.ToJavaList())
 		{
+			//删除垃圾数据.
+			DBAccess.RunSQL("DELETE FROM WF_GenerWorkerList WHERE FK_Node=" + nd.getNodeID() + " AND FID=" + this.getWorkID());
+
 			long workIDSubThread = 0;
 
 			FrmNodes fns = new FrmNodes();
@@ -2592,11 +2603,11 @@ public class WorkNode
 					}
 
 					GEEntity ge = new GEEntity(fn.getFKFrm());
-					if (fn.getWhoIsPK() == WhoIsPK.FID)
+					if (fn.getWhoIsPK() != WhoIsPK.FID)
 					{
 						ge.setOID(this.getHisWork().getOID());
 						ge.Copy(this.getHisWork());
-						if (ge.getIsExits())
+						if (ge.getIsExits()==false)
 						{
 							ge.InsertAsOID(ge.getOID());
 						}
@@ -2806,7 +2817,7 @@ public class WorkNode
 					}
 
 					GEEntity ge = new GEEntity(fn.getFKFrm());
-					if (fn.getWhoIsPK() == WhoIsPK.FID)
+					if (fn.getWhoIsPK() != WhoIsPK.FID)
 					{
 						ge.setOID(this.getHisWork().getOID());
 						ge.Copy(this.getHisWork());
@@ -3476,11 +3487,11 @@ public class WorkNode
 		{
 			if (this.getHisNode().getItIsStartNode())
 			{
-				this.addMsg("UnDo", "@<a href='./WorkOpt/UnSend.htm?DoType=UnSend&UserNo=" + getWebUser().getNo() + "&Token=" + getWebUser().Token + "&WorkID=" + this.getWorkID() + "&FK_Flow=" + toNode.getFlowNo() + "' ><img src='" + SystemConfig.getHostURLOfBS() + "/WF/Img/Action/UnSend.png' border=0/>撤销本次发送</a>.");
+				this.addMsg("UnDo", "@<a href='./WorkOpt/UnSend.htm?DoType=UnSend&UserNo=" + getWebUser().getNo() + "&Token=" + getWebUser().Token + "&WorkID=" + this.getWorkID() + "&FK_Flow=" + toNode.getFlowNo() + "' ><img src='" + SystemConfig.getHostURLOfBS() + "/WF/Img/Action/UnSend.png' style=display:inline border=0/>撤销本次发送</a>.");
 			}
 			else
 			{
-				this.addMsg("UnDo", "@<a href='./WorkOpt/UnSend.htm?DoType=UnSend&UserNo=" + getWebUser().getNo() + "&Token=" + getWebUser().Token + "&WorkID=" + this.getWorkID() + "&FK_Flow=" + toNode.getFlowNo() + "' ><img src='" + SystemConfig.getHostURLOfBS() + "/WF/Img/Action/UnSend.png' border=0/>撤销本次发送</a>.");
+				this.addMsg("UnDo", "@<a href='./WorkOpt/UnSend.htm?DoType=UnSend&UserNo=" + getWebUser().getNo() + "&Token=" + getWebUser().Token + "&WorkID=" + this.getWorkID() + "&FK_Flow=" + toNode.getFlowNo() + "' ><img src='" + SystemConfig.getHostURLOfBS() + "/WF/Img/Action/UnSend.png' style=display:inline border=0/>撤销本次发送</a>.");
 			}
 		}
 
@@ -4070,6 +4081,9 @@ public class WorkNode
 							isHaveUnSameSheet = true;
 						}
 					}
+
+					if (isHaveSameSheet == false && isHaveUnSameSheet == false)
+						throw new RuntimeException(bp.wf.Glo.multilingual("@不支持流程模式: 分流节点同时启动了多个线性节点.", "WorkNode", "workflow_error_5"));
 
 					if (isHaveUnSameSheet && isHaveSameSheet)
 					{
@@ -5261,15 +5275,12 @@ public class WorkNode
 				err += bp.wf.Glo.multilingual("@表单{0}没有输入数据.", "WorkNode", "not_found_value", md.getName());
 				continue;
 			}
-			/* ps = new Paras();
-			 ps.SQL = "SELECT * FROM " + md.getPTable() + " WHERE OID=" + ps.getDBStr() + "OID";
-			 ps.Add(WorkAttr.OID, pk);
-			 DataTable dt = DBAccess.RunSQLReturnTable(ps);
-			 if (dt.Rows.size() == 0)
-			 {
-			     err += BP.WF.Glo.multilingual("@表单{0}没有输入数据.", "WorkNode", "not_found_value", md.getName());
-			     continue;
-			 }*/
+			//循环判断数据是否在Work中存在
+			for(String keyOfEn : en.getRow().keySet())
+			{
+				if (this.getHisWork().getRow().contains(keyOfEn) == true)
+					this.getHisWork().SetValByKey(keyOfEn, en.GetValStringByKey(keyOfEn));
+			}
 
 			// 检查数据是否完整.
 			for (FrmField ff : ffs.ToJavaList())
@@ -6697,12 +6708,18 @@ public class WorkNode
 				///#region 按照角色与部门的交集.
 			if (node.getHisDeliveryWay() == DeliveryWay.ByDeptAndStation)
 			{
-
-				sql = "SELECT pdes.EmpNo AS No" + " FROM   Port_DeptEmpStation pdes" + " INNER JOIN WF_NodeDept wnd ON wnd.setDeptNo(pdes.DeptNo" + " AND wnd.getNodeID() = " + node.getNodeID() + " INNER JOIN WF_NodeStation wns ON  wns.FK_Station = pdes.StationNo" + " AND wns.NodeID =" + node.getNodeID() + " ORDER BY pdes.EmpNo";
-
+				sql = "SELECT pdes.fk_emp AS No"
+						+ " FROM   Port_DeptEmpStation pdes"
+						+ "        INNER JOIN WF_NodeDept wnd"
+						+ "             ON  wnd.fk_dept = pdes.fk_dept"
+						+ "             AND wnd.fk_node = " + node.getNodeID()
+						+ "        INNER JOIN WF_NodeStation wns"
+						+ "             ON  wns.FK_Station = pdes.fk_station"
+						+ "             AND wnd.fk_node =" + node.getNodeID()
+						+ " ORDER BY"
+						+ "        pdes.fk_emp";
 				dt = DBAccess.RunSQLReturnTable(sql);
-
-
+				
 				if (dt.Rows.size() == 0)
 				{
 					String[] para = new String[4];
@@ -6973,8 +6990,6 @@ public class WorkNode
 		return NodeSend(jumpToNode, jumpToEmp, false);
 	}
 
-//C# TO JAVA CONVERTER NOTE: Java does not support optional parameters. Overloaded method(s) are created above:
-//ORIGINAL LINE: public SendReturnObjs NodeSend(Node jumpToNode, String jumpToEmp, bool IsReturnNode = false)
 	public final SendReturnObjs NodeSend(Node jumpToNode, String jumpToEmp, boolean IsReturnNode) throws Exception {
 		//判断 guest 节点.
 		if (this.getHisNode().getItIsGuestNode())
@@ -7584,14 +7599,19 @@ public class WorkNode
 						}
 						catch (RuntimeException ex)
 						{
+							//throw new RuntimeException(ex.getMessage());
 							String msg = ex.getMessage();
 							if (msg.indexOf("url@") != -1)
 							{
-								this.addMsg("退回并原路返回", "退回并原路返回重新计算接收人," + this.JumpToNode.getNodeID() + "-" + this.JumpToNode.getName() + "的接收人规则由上一步发送人选择,待办仍发送到退回人" + this.JumpToEmp);
+								if(DataType.IsNullOrEmpty(jumpToEmp) == false)
+									this.JumpToEmp = jumpToEmp;
+								else
+									throw new RuntimeException(ex.getMessage());
+								//this.addMsg("退回并原路返回", "退回并原路返回重新计算接收人," + this.JumpToNode.getNodeID() + "-" + this.JumpToNode.getName() + "的接收人规则由上一步发送人选择,待办仍发送到退回人" + this.JumpToEmp);
 							}
 							else
 							{
-								throw new RuntimeException(msg);
+								throw new RuntimeException(ex.getMessage());
 							}
 						}
 
@@ -9174,8 +9194,13 @@ public class WorkNode
 		t.setEmpToT(gwl.getEmpName());
 		t.setMsg(msg);
 		t.FlowNo =this.getHisNode().getFlowNo();
-		t.setNodeData("@DeptNo=" + getWebUser().getDeptNo() + "@DeptName=" + getWebUser().DeptName);
-		//t.FrmDB = frmDBJson; //表单数据Json.
+		if(getNdFrom().GetValBooleanByKey("SubmitSFEnable") == true){
+			//获取当前人员的GenerWorkerList数据
+			GenerWorkerList gwl1 = new GenerWorkerList(this.getHisWork().getOID(),getNdFrom().getNodeID(),WebUser.getNo());
+			t.setNodeData("@DeptNo="+gwl1.getDeptNo()+"@DeptName="+gwl1.getDeptName()+"@StaNo="+gwl1.GetValStringByKey("StaNo"));
+		}
+		else
+			t.setNodeData("@DeptNo=" + getWebUser().getDeptNo() + "@DeptName=" + getWebUser().DeptName);
 
 		switch (at)
 		{
@@ -9325,7 +9350,13 @@ public class WorkNode
 		t.setEmpTo(toEmp);
 		t.setEmpToT(toEmpName);
 		t.setMsg(msg);
-		t.setNodeData("@DeptNo=" + getWebUser().getDeptNo() + "@DeptName=" + getWebUser().DeptName);
+		if(ndFrom.GetValBooleanByKey("SubmitSFEnable") == true){
+			//获取当前人员的GenerWorkerList数据
+			GenerWorkerList gwl = new GenerWorkerList(this.getHisWork().getOID(),ndFrom.getNodeID(),WebUser.getNo());
+			t.setNodeData("@DeptNo="+gwl.getDeptNo()+"@DeptName="+gwl.getDeptName()+"@StaNo="+gwl.GetValStringByKey("StaNo"));
+		}
+		else
+			t.setNodeData("@DeptNo=" + getWebUser().getDeptNo() + "@DeptName=" + getWebUser().DeptName);
 
 		switch (at)
 		{
@@ -9452,7 +9483,7 @@ public class WorkNode
 		PushMsgs pms = this.town.getHisNode().getHisPushMsgs();
 		for (PushMsg pm : pms.ToJavaList())
 		{
-			if (!Objects.equals(pm.getFK_Event(), EventListNode.WorkArrive))
+			if (!Objects.equals(pm.getEventNo(), EventListNode.WorkArrive))
 			{
 				continue;
 			}

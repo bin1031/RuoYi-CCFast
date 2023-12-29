@@ -280,7 +280,7 @@ public class Glo
 		{
 			Htable_FormFEE = new Hashtable();
 
-			ArrayList<FormEventBase> al = ClassFactory.GetObjects("BP.Sys.Base.FormEventBase");
+			ArrayList<FormEventBase> al = ClassFactory.GetObjects("bp.sys.base.FormEventBase");
 			Htable_FormFEE.clear();
 
 			for (FormEventBase en : al)

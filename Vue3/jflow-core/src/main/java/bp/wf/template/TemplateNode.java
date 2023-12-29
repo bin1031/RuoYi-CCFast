@@ -231,7 +231,11 @@ public class TemplateNode extends Entity
 		map.AddTBString(NodeAttr.NodeDepts, null, "绑定的部门", false, false, 0, 100, 100);
 		map.AddTBString(NodeAttr.NodeDeptsT, null, "绑定的部门t", false, false, 0, 200, 100);
 
-			///#endregion 兼容版本.
+		map.AddTBString(NodeAttr.ARDeptModel, null, "部门集合范围", false, false, 0, 200, 100);
+		map.AddTBString(NodeAttr.ARStaModel, null, "角色集合范围", false, false, 0, 200, 100);
+		map.AddTBInt(NodeAttr.ShenFenModel, 0, "身份规则", false, false);
+
+		///#endregion 兼容版本.
 
 
 		map.AddTBAtParas(500);

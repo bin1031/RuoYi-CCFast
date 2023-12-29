@@ -231,7 +231,7 @@ public class Menu extends EntityNoName
 		Map map = new Map("GPM_Menu", "菜单"); // 类的基本属性.
 		map.setEnType(EnType.Sys);
 
-		map.AddTBStringPK(MenuAttr.No, null, "编号", false, false, 1, 90, 50);
+		map.AddTBStringPK(MenuAttr.No, null, "编号", false, false, 1, 150, 50);
 		map.AddTBString(MenuAttr.Name, null, "名称", true, false, 0, 300, 200, true);
 
 		map.AddTBString(MenuAttr.MenuModel, null, "菜单模式", true, true, 0, 50, 50);
@@ -244,15 +244,25 @@ public class Menu extends EntityNoName
 
 		// @0=系统根目录@1=系统类别@2=系统.
 		map.AddDDLSysEnum(MenuAttr.OpenWay, 1, "打开方式", true, true, MenuAttr.OpenWay, "@0=新窗口@1=本窗口@2=覆盖新窗口");
-
-		map.AddTBString(MenuAttr.UrlExt, null, "PC端连接", true, false, 0, 500, 200, true);
+		// --- 添加vue3路由支持 ---
+		// --- 23-11-19
+		String PCLinkHelpDocs = "如果是菜单对应的是Vue组件，需要配置此项和Vue文件地址，此项可以自定义，但是需要携带url参数";
+		PCLinkHelpDocs += "\n例如/StudentSearch?EnName=TS.Demo.Student";
+		PCLinkHelpDocs += "\n也支持url连接，以http/https开头，例如https://www.baidu.com";
+		map.AddTBString(MenuAttr.UrlExt, null, "路由配置", true, false, 0, 500, 200, false, PCLinkHelpDocs);
+//		map.AddTBString(MenuAttr.UrlExt, null, "PC端连接", true, false, 0, 500, 200, true);
+		map.AddTBString(MenuAttr.Alias, null, "别名", false, false, 0, 500, 300);
+		map.AddTBString(MenuAttr.path, null, "path", false, false, 0, 50, 50);
+		map.AddTBString(MenuAttr.UrlPath, null, "vue文件路径", false, false, 0, 50, 50);
+		map.AddDDLStringEnum(MenuAttr.IframeOpenType,"inner","iframe打开方式","@inner=内嵌@outer=外部",true,"iframe打开方式，可以为项目内打开或者新窗口打开,<p style='color:red'>仅当链接为url时有效<p>",false);
+		// --- end -----------
 		map.AddTBString(MenuAttr.MobileUrlExt, null, "移动端连接", true, false, 0, 500, 200, true);
 
 		map.AddBoolean(MenuAttr.IsEnable, true, "是否启用?", true, true);
 
 		map.AddTBString(MenuAttr.Icon, null, "Icon", true, false, 0, 50, 50, true);
 		//  map.AddTBString(MenuAttr.ModuleNo, null, "ModuleNo", false, false, 0, 50, 50);
-		map.AddTBString(MenuAttr.SystemNo, null, "SystemNo", false, false, 0, 50, 50);
+		map.AddTBString(MenuAttr.SystemNo, null, "SystemNo", false, false, 0, 150, 50);
 
 		//隶属模块，可以让用户编辑。
 		map.AddDDLSQL(MenuAttr.ModuleNo, null, "隶属模块编号", "SELECT No,Name FROM GPM_Module WHERE SystemNo='@SystemNo'", true);

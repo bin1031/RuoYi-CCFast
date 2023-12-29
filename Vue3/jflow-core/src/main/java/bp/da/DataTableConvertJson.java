@@ -83,15 +83,15 @@ public class DataTableConvertJson
 	{
 		StringBuilder jsonBuilder = new StringBuilder();
 
-		jsonBuilder.append("{rows:[");
+		jsonBuilder.append("{\"rows\":[");
 		for (int i = 0; i < dt.Rows.size(); i++)
 		{
 			jsonBuilder.append("{");
 			for (int j = 0; j < dt.Columns.size(); j++)
 			{
-				jsonBuilder.append(dt.Columns.get(j).ColumnName.toUpperCase());
+				jsonBuilder.append("\""+dt.Columns.get(j).ColumnName.toUpperCase()+"\"");
 				jsonBuilder.append(":");
-				jsonBuilder.append("'" + GetFilteredStrForJSON(dt.getValue(i, j).toString(), true) + "'");
+				jsonBuilder.append("\"" + GetFilteredStrForJSON(dt.getValue(i, j).toString(), true) + "\"");
 				jsonBuilder.append(",");
 			}
 			jsonBuilder.deleteCharAt(jsonBuilder.length() - 1);
@@ -105,11 +105,11 @@ public class DataTableConvertJson
 		//jsonBuilder.Remove(jsonBuilder.length() - 1, 1);
 		if (totalRows == 0)
 		{
-			jsonBuilder.append("],total:0");
+			jsonBuilder.append("],\"total\":0");
 		}
 		else
 		{
-			jsonBuilder.append("],total:" + totalRows);
+			jsonBuilder.append("],\"total\":" + totalRows);
 		}
 		jsonBuilder.append("}");
 		return jsonBuilder.toString();

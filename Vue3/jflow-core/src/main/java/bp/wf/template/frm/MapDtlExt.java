@@ -778,7 +778,7 @@ public class MapDtlExt extends EntityNoName
 		map.AddDDLSQL(MapDtlAttr.SubThreadWorker, null, "子线程处理人字段", sql, true);
 		map.AddBoolean(MapDtlAttr.IsEnablePass, false, "是否启用通过审核功能?", true, true);
 		map.AddDDLSysEnum(MapDtlAttr.DtlOpenType, 1, "数据开放类型", true, true, MapDtlAttr.DtlOpenType, "@0=操作员@1=WorkID-流程ID@2=FID-干流程ID@3=PWorkID-父流程WorkID");
-
+		map.AddTBAtParas(1000);
 			///#endregion 工作流相关.
 
 
@@ -1124,7 +1124,8 @@ public class MapDtlExt extends EntityNoName
 
 		//求从表ID.
 		String refDtl = this.getNo().replace("_" + this.getNodeID(), "");
-
+		GroupFields gfs = new GroupFields(refDtl);
+		GroupField gf =(GroupField) gfs.get(0);
 		//处理属性问题.
 		MapAttrs attrs = new MapAttrs();
 		attrs.Delete(MapAttrAttr.FK_MapData, this.getNo());
@@ -1134,6 +1135,7 @@ public class MapDtlExt extends EntityNoName
 			String oldMyPK = attr.getMyPK();
 			attr.setMyPK(this.getNo() + "_" + attr.getKeyOfEn());
 			attr.setFrmID( this.getNo());
+			attr.setGroupID(gf.getOID());
 			attr.Insert();
 			//存在字段附件
 			if (attr.getUIContralType() == UIContralType.AthShow)

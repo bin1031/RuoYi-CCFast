@@ -630,7 +630,7 @@ public class MapFrmFool extends EntityNoName
 			sqlOfOID = " CAST(OID as CHAR) ";
 		}
 
-		sql = "SELECT MyPK FROM Sys_MapAttr WHERE FK_MapData='" + this.getNo() + "' AND GroupID NOT IN (SELECT " + sqlOfOID + " FROM Sys_GroupField WHERE FrmID='" + this.getNo() + "' AND ( CtrlType='' OR CtrlType IS NULL)  )  OR GroupID IS NULL ";
+		sql = "SELECT MyPK FROM Sys_MapAttr WHERE FK_MapData='" + this.getNo() + "' AND GroupID NOT IN (SELECT OID FROM Sys_GroupField WHERE FrmID='" + this.getNo() + "' AND ( CtrlType='' OR CtrlType IS NULL)  )  OR GroupID IS NULL ";
 
 		DataTable dt = DBAccess.RunSQLReturnTable(sql);
 		if (dt.Rows.size() != 0)

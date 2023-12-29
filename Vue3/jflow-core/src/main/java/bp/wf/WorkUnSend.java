@@ -112,8 +112,6 @@ public class WorkUnSend
 		this(flowNo, workID, 0, 0);
 	}
 
-//C# TO JAVA CONVERTER NOTE: Java does not support optional parameters. Overloaded method(s) are created above:
-//ORIGINAL LINE: public WorkUnSend(String flowNo, Int64 workID, int unSendToNode = 0, Int64 fid = 0)
 	public WorkUnSend(String flowNo, long workID, int unSendToNode, long fid)
 	{
 		this.FlowNo= flowNo;
@@ -182,7 +180,8 @@ public class WorkUnSend
 			//
 			NodeCancels ncs = new NodeCancels();
 			ncs.Retrieve(NodeCancelAttr.FK_Node, wn.getHisNode().getNodeID(), null);
-			if (ncs.size() == 0)
+			String cancelNodes = wn.getHisNode().GetParaString("CancelNodes");
+			if (ncs.size() == 0 && DataType.IsNullOrEmpty(cancelNodes)==true)
 			{
 				throw new RuntimeException("@流程设计错误, 您设置了当前节点(" + wn.getHisNode().getName() + ")可以让指定的节点人员撤销，但是您没有设置指定的节点.");
 			}
@@ -436,12 +435,13 @@ public class WorkUnSend
 	*/
 	public final String DoUnSend() throws Exception {
 		String str = DoUnSendIt();
+		if(str.indexOf("err@")!=-1 && str.indexOf("info@")!=-1){
+			int fk_node = DBAccess.RunSQLReturnValInt("SELECT FK_Node FROM WF_GenerWorkFlow WHERE WorkID=" + this.WorkID, 0);
+			//删除自己审核的信息.
+			String sql = "DELETE FROM ND" + Integer.parseInt(FlowNo) + "Track WHERE WorkID = " + this.WorkID + " AND ActionType = " + ActionType.WorkCheck.getValue() + " AND NDFrom = " + fk_node + " AND EmpFrom = '" + WebUser.getNo() + "'";
+			DBAccess.RunSQL(sql);
 
-		int fk_node = DBAccess.RunSQLReturnValInt("SELECT FK_Node FROM WF_GenerWorkFlow WHERE WorkID=" + this.WorkID, 0);
-
-		//删除自己审核的信息.
-		String sql = "DELETE FROM ND" + Integer.parseInt(FlowNo) + "Track WHERE WorkID = " + this.WorkID + " AND ActionType = " + ActionType.WorkCheck.getValue() + " AND NDFrom = " + fk_node + " AND EmpFrom = '" + WebUser.getNo() + "'";
-		DBAccess.RunSQL(sql);
+		}
 
 		return str;
 	}
@@ -545,6 +545,12 @@ public class WorkUnSend
 			}
 		}
 
+		//对方已审批就不能撤销
+		int count = DBAccess.RunSQLReturnValInt("SELECT SUM(IsPass) AS Num FROM WF_GenerWorkerlist WHERE IsPass=1 AND (WorkID=" + this.WorkID + " OR WorkID="+this.FID+") AND FK_Node=" + gwf.getNodeID()+" AND FK_Emp!='"+WebUser.getNo()+"'", 0);
+		if (count >= 1)
+		{
+			return "err@当前待办已经有[" + count + "]个工作人员处理了该工作,您不能撤销.";
+		}
 
 
 			///#region 如果是越轨流程状态 .
@@ -576,8 +582,8 @@ public class WorkUnSend
 			///#region 判断是否是会签状态,是否是会签人做的撤销. 主持人是不能撤销的.
 		if (gwf.getHuiQianTaskSta() != HuiQianTaskSta.None)
 		{
-			String IsEnableUnSendWhenHuiQian = SystemConfig.getAppSettings().get("IsEnableUnSendWhenHuiQian").toString();
-			if (DataType.IsNullOrEmpty(IsEnableUnSendWhenHuiQian) == false && IsEnableUnSendWhenHuiQian.equals("0"))
+			boolean IsEnableUnSendWhenHuiQian = SystemConfig.GetValByKeyBoolen("IsEnableUnSendWhenHuiQian",false);
+			if (IsEnableUnSendWhenHuiQian == false)
 			{
 				return "info@当前节点是会签状态，您不能执行撤销.";
 			}
@@ -643,15 +649,11 @@ public class WorkUnSend
 			/*指定的节点可以撤销,首先判断当前人员是否有权限.*/
 			NodeCancels ncs = new NodeCancels();
 			ncs.Retrieve(NodeCancelAttr.FK_Node, wn.getHisNode().getNodeID(), null);
-			if (ncs.size() == 0)
-			{
+			String cancelNodes = wn.getHisNode().GetParaString("CancelNodes");
+			if (ncs.size() == 0 && DataType.IsNullOrEmpty(cancelNodes) == true)
 				return "err@流程设计错误, 您设置了当前节点(" + wn.getHisNode().getName() + ")可以让指定的节点人员撤销，但是您没有设置指定的节点.";
-			}
-
-			if (ncs.contains(cancelToNodeID) == false && cancelToNodeID != gwf.getNodeID())
-			{
+			if ((ncs.contains(NodeCancelAttr.CancelTo, cancelToNodeID) == false && (cancelNodes+",").contains(cancelToNodeID+",")==false) && cancelToNodeID != gwf.getNodeID())
 				return "err@撤销流程错误,您没有权限执行撤销发送,当前节点不可以执行撤销.";
-			}
 		}
 
 		if (nd.getHisCancelRole() == CancelRole.OnlyNextStep)

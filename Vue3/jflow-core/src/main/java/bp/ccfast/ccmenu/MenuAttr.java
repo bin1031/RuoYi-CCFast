@@ -32,6 +32,25 @@ public class MenuAttr extends EntityTreeAttr
 	 连接（pc）
 	*/
 	public static final String UrlExt = "UrlExt";
+
+	/**
+	 * iframe 打开方式
+	 */
+	public static final String IframeOpenType = "IframeOpenType";
+
+	/**
+	 * vue-router 别名
+	 */
+	public static final String Alias = "Alias";
+	/**
+	 * path
+	 */
+	public static final String path = "path";
+
+	/**
+	 * vue 文件地址
+	 */
+	public static final String UrlPath = "UrlPath";
 	/** 
 	 连接（移动端）
 	*/

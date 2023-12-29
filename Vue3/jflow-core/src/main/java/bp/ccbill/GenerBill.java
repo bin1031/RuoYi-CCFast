@@ -356,7 +356,7 @@ public class GenerBill extends Entity
 
 		map.AddTBIntPK(GenerBillAttr.WorkID, 0, "WorkID", true, true);
 
-		map.AddTBString(GenerBillAttr.FK_FrmTree, null, "单据类别", true, false, 0, 10, 10);
+		map.AddTBString(GenerBillAttr.FK_FrmTree, null, "单据类别", true, false, 0, 100, 10);
 		map.AddTBString(GenerBillAttr.FrmID, null, "单据ID", true, false, 0, 100, 10);
 		map.AddTBString(GenerBillAttr.FrmName, null, "单据名称", true, false, 0, 200, 10);
 

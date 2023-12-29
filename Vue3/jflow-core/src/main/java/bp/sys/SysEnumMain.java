@@ -158,6 +158,7 @@ public class SysEnumMain extends EntityNoName
 		map.AddTBString(SysEnumMainAttr.OrgNo, null, "OrgNo", true, false, 0, 50, 8);
 
 		map.AddTBInt(SysEnumMainAttr.IsHaveDtl, 0, "是否有子集?", true, false);
+		map.AddDDLSysEnum(SysEnumMainAttr.EnumType, 0, "枚举类型", true, false, "EnumType", "@0=Int类型枚举@1=String类型枚举");
 
 		//参数.
 		map.AddTBString(SysEnumMainAttr.AtPara, null, "AtPara", true, false, 0, 200, 8);

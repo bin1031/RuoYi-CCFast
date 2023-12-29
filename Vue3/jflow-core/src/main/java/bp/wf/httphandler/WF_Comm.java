@@ -796,78 +796,84 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 	 @return 
 	*/
 	public final String Entity_DoMethodReturnString() throws Exception {
-		try
+		//创建类实体.
+		Entity en = ClassFactory.GetEn(this.getEnName());
+		if (en == null)
+			return "err@类" + this.getEnName() + "不存在,请检查是不是拼写错误";
+		en.setPKVal(this.getPKVal());
+		en.RetrieveFromDBSources();
+
+		String methodName = this.GetRequestVal("MethodName");
+
+		java.lang.Class tp = en.getClass();
+		java.lang.reflect.Method mp = null;
+		for (java.lang.reflect.Method m : tp.getMethods()) {
+			if (m.getName().equals(methodName)==true) {
+				mp = m;
+				break;
+			}
+		}
+		if (mp == null)
 		{
-			Entity currentThreadEn = ClassFactory.GetEn(this.getEnName());
-			if (currentThreadEn == null)
+			return "err@没有找到类[" + this.getEnName() + "]方法[" + methodName + "].";
+		}
+
+		String paras = this.GetRequestVal("paras");
+
+		if(DataType.IsNullOrEmpty(paras)){
+			paras = this.GetRequestVal("Paras");
+		}
+
+		//执行该方法.
+		Object[] myparas = new Object[0];
+
+		if (DataType.IsNullOrEmpty(paras) == false)
+		{
+			String[] str = paras.split("~");
+
+
+			int idx = 0;
+			Class[] paramTypes =mp.getParameterTypes();
+			myparas = new Object[paramTypes.length];
+
+			for (Class paramInfo : paramTypes)
 			{
-				return "err@类" + this.getEnName() + "不存在,请检查是不是拼写错误";
-			}
-			currentThreadEn.setPKVal(this.getPKVal());
-			currentThreadEn.RetrieveFromDBSources();
-
-			String methodName = this.GetRequestVal("MethodName");
-
-			Class tp = currentThreadEn.getClass();
-
-			java.lang.reflect.Method mp = tp.getMethod(methodName);
-			if (mp == null)
-			{
-				return "err@没有找到类[" + this.getEnName() + "]方法[" + methodName + "].";
-			}
-			String paras = this.GetRequestVal("paras");
-			//执行该方法.
-			Object[] myparas = new Object[0];
-
-			if (DataType.IsNullOrEmpty(paras) == false)
-			{
-				String[] str = paras.split("[~]", -1);
-
-				int idx = 0;
-				Class[] paramTypes =mp.getParameterTypes();
-				myparas = new Object[paramTypes.length];
-				for (Class paramInfo : paramTypes)
-				{
-					String val = "";
-					if(idx<str.length){
-						val = str[idx];
-						myparas[idx] = str[idx];
-					}
-					try
-					{
-						if (paramInfo.getName().equals("float"))
-							myparas[idx] = Float.parseFloat(val);
-						if (paramInfo.getName().equals("double"))
-							myparas[idx] = Double.parseDouble(val);
-						if (paramInfo.getName().equals("int"))
-							myparas[idx] = Integer.parseInt(val);
-						if (paramInfo.getName().equals("long"))
-							myparas[idx] = Long.parseLong(val);
-						if (paramInfo.getName().equals("java.math.BigDecimal"))
-							myparas[idx] = new BigDecimal(Double.parseDouble(val));
-						if (paramInfo.getName().equals("boolean"))
-						{
-							if (str[idx].toLowerCase().equals("true") || str[idx].equals("1"))
-								myparas[idx] = true;
-							else
-								myparas[idx] = false;
-						}
-					}
-					catch (Exception e)
-					{
-						throw new RuntimeException("err@类[" + this.getEnName() + "]方法[" + methodName + "]值" + str[idx] + "转换成" + paramInfo.getName()+ "失败");
-					}
-					idx++;
+				String val = "";
+				if(idx<str.length){
+					val = str[idx];
+					myparas[idx] = str[idx];
 				}
+				try
+				{
+					if (paramInfo.getName().equals("float"))
+						myparas[idx] = Float.parseFloat(val);
+					if (paramInfo.getName().equals("double"))
+						myparas[idx] = Double.parseDouble(val);
+					if (paramInfo.getName().equals("int"))
+						myparas[idx] = Integer.parseInt(val);
+					if (paramInfo.getName().equals("long"))
+						myparas[idx] = Long.parseLong(val);
+					if (paramInfo.getName().equals("java.math.BigDecimal"))
+						myparas[idx] = new BigDecimal(Double.parseDouble(val));
+					if (paramInfo.getName().equals("boolean"))
+					{
+						if (str[idx].toLowerCase().equals("true") || str[idx].equals("1"))
+							myparas[idx] = true;
+						else
+							myparas[idx] = false;
+					}
+				}
+				catch (Exception e)
+				{
+					throw new RuntimeException("err@类[" + this.getEnName() + "]方法[" + methodName + "]值" + str[idx] + "转换成" + paramInfo.getName()+ "失败");
+				}
+
+				idx++;
 			}
-			Object tempVar = mp.invoke(currentThreadEn, myparas);
-			String result = tempVar instanceof String ? (String)tempVar : null; //调用由此 MethodInfo 实例反射的方法或构造函数。
-			return result;
 		}
-		catch (Exception ex)
-		{
-			throw ex;
-		}
+		Object tempVar = mp.invoke(en, myparas);
+		String result = tempVar instanceof String ? (String)tempVar : null; //调用由此 MethodInfo 实例反射的方法或构造函数。
+		return result;
 	}
 	///#region Entities 公共类库.
 	/** 
@@ -942,7 +948,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			String[] strs = para.split("[=]", -1);
 			String key = strs[0];
 			String val = strs[1];
-
+			val = val.replace("~","@");
 
 			if (key.toLowerCase().equals("orderby") == true)
 			{
@@ -1129,8 +1135,14 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		{
 			return "err@没有找到实体类";
 		}
-		Class tp = ens.getClass();
-		java.lang.reflect.Method mp = tp.getMethod(methodName);
+		java.lang.Class tp = ens.getClass();
+		java.lang.reflect.Method mp = null;
+		for (java.lang.reflect.Method m : tp.getMethods()) {
+			if (m.getName().equals(methodName)==true) {
+				mp = m;
+				break;
+			}
+		}
 		if (mp == null)
 		{
 			return "err@没有找到类[" + this.getEnsName() + "]方法[" + methodName + "].";
@@ -3866,8 +3878,15 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 	public final String DBAccess_RunSQL() throws Exception {
 		String sql = this.GetRequestVal("SQL");
 		String dbSrc = this.GetRequestVal("DBSrc");
+		sql = sql.replace("~~", "\"");
 		sql = sql.replace("~", "'");
 		sql = sql.replace("[%]", "%"); //防止URL编码
+		sql = sql.replace("@WebUser.No", WebUser.getNo()); //替换变量.
+		sql = sql.replace("@WebUser.Name", WebUser.getName()); //替换变量.
+		sql = sql.replace("@WebUser.FK_Dept", WebUser.getDeptNo()); //替换变量.
+		sql = sql.replace("@WebUser.DeptNo", WebUser.getDeptNo()); //替换变量.
+		sql = sql.replace("@WebUser.DeptParentNo", WebUser.getDeptParentNo()); //替换变量.
+		sql = sql.replace("@WebUser.OrgNo", WebUser.getOrgNo()); //替换变量.
 		if (DataType.IsNullOrEmpty(dbSrc) == false && dbSrc.equals("local") == false)
 		{
 			SFDBSrc sfdb = new SFDBSrc(dbSrc);
@@ -3883,17 +3902,25 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 	*/
 	public final String DBAccess_RunSQLReturnTable() throws Exception {
 		String sql = this.GetRequestVal("SQL");
+		//判断是否是标记,没有空格.
+		if (sql.contains(" ") == false)
+			sql = bp.wf.SQLManager.GenerSQLByMark(sql);
+
 		String dbSrc = this.GetRequestVal("DBSrc");
 		sql = sql.replace("~", "'");
 		sql = sql.replace("[%]", "%"); //防止URL编码
 
-		sql = sql.replace("@WebUser.getNo()", WebUser.getNo()); //替换变量.
-		sql = sql.replace("@WebUser.getName()", WebUser.getName()); //替换变量.
+		sql = sql.replace("@WebUser.No", WebUser.getNo()); //替换变量.
+		sql = sql.replace("@WebUser.Name", WebUser.getName()); //替换变量.
 		sql = sql.replace("@WebUser.FK_Dept", WebUser.getDeptNo()); //替换变量.
-		sql = sql.replace("@WebUser.DeptParentNo)", WebUser.getDeptParentNo()); //替换变量.
+		sql = sql.replace("@WebUser.DeptNo", WebUser.getDeptNo()); //替换变量.
+		sql = sql.replace("@WebUser.DeptParentNo", WebUser.getDeptParentNo()); //替换变量.
+		sql = sql.replace("@WebUser.OrgNo", WebUser.getOrgNo()); //替换变量.
 
 		sql = sql.replace("/#", "+"); //为什么？
 		sql = sql.replace("/$", "-"); //为什么？
+		sql = sql.replace("‘", "'");
+		sql = sql.replace("’", "'");
 
 		if (Objects.equals(null, sql) || Objects.equals("", sql))
 		{
@@ -3973,7 +4000,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 	 
 	 @return 
 	*/
-	public final String RunWebAPIReturnString()
+	public final String RunWebAPIReturnString() throws Exception
 	{
 		//设置请求头
 		Hashtable headerMap = new Hashtable();
@@ -4604,7 +4631,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 					}
 
 					SysEnums ses = new SysEnums(attr.getUIBindKey(), attr.UITag);
-					selectSQL += ses.GenerCaseWhenForOracle(en.getEnMap().getPhysicsTable() + ".", attr.getKey(), attr.getField(), attr.getUIBindKey(), attr.getDefaultVal().toString().equals("") == true ? 0 : Integer.parseInt(attr.getDefaultVal().toString())) + ",";
+					selectSQL += ses.GenerCaseWhenForOracle(en.getEnMap().getPhysicsTable() + ".", attr.getKey(), attr.getField(), attr.getUIBindKey(), attr.getDefaultVal().toString().equals("") == true ? "0" : attr.getDefaultVal().toString()) + ",";
 					continue;
 				}
 
@@ -4797,13 +4824,13 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			qo.AddHD();
 
 			qo.addAnd();
-			qo.AddWhere("FK_MapData", "=", FK_MapData);
+			qo.AddWhere(DefValAttr.FrmID, "=", FK_MapData);
 			qo.addAnd();
-			qo.AddWhere("AttrKey", "=", AttrKey);
+			qo.AddWhere(DefValAttr.AttrKey, "=", AttrKey);
 			qo.addAnd();
-			qo.AddWhere("FK_Emp", "=", WebUser.getNo());
+			qo.AddWhere(DefValAttr.EmpNo, "=", WebUser.getNo());
 			qo.addAnd();
-			qo.AddWhere("LB", "=", "1");
+			qo.AddWhere(DefValAttr.LB, "=", "1");
 
 			String pageNumber = GetRequestVal("pageNumber");
 			int iPageNumber =StringHelper.isNullOrEmpty(pageNumber) ? 1 : Integer.parseInt(pageNumber);

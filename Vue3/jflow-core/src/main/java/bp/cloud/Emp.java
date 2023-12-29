@@ -1,6 +1,7 @@
 package bp.cloud;
 
 import bp.da.*;
+import bp.difference.SystemConfig;
 import bp.en.*; import bp.en.Map;
 import bp.en.Map;
 import bp.port.*;
@@ -114,12 +115,16 @@ public class Emp extends EntityNoName
 	public final void setOrgName(String value)  {
 		this.SetValByKey(EmpAttr.OrgName, value);
 	}
-
-		///#endregion
-
-
-		///#region 构造函数
-	/** 
+	/**
+	 * 密码
+	 */
+	public final String getPass() throws Exception {
+		return DBAccess.RunSQLReturnStringIsNull("SELECT Pass FROM Port_Emp WHERE No='" + this.getNo() + "'", null);
+	}
+	public final void setPass(String value) throws Exception {
+		DBAccess.RunSQL("UPDATE Port_Emp SET Pass='" + value + "' WHERE No='" + this.getNo() + "'");
+	}
+	/**
 	 操作员
 	*/
 	public Emp()
@@ -162,7 +167,7 @@ public class Emp extends EntityNoName
 		{
 			uac.Readonly();
 		}
-		uac.IsInsert = false; //@hongyan.
+		uac.IsInsert = false;
 		return uac;
 	}
 	/**
@@ -189,7 +194,7 @@ public class Emp extends EntityNoName
 		map.AddTBString(EmpAttr.FK_Dept, null, "当前登录的部门", true, false, 0, 500, 130);
 
 		//状态. 0=启用，1=禁用.
-		map.AddTBInt(EmpAttr.EmpSta, 0, "EmpSta", false, false);
+		map.AddTBInt(EmpAttr.EmpSta, 0, "状态(0=启用，1=禁用)", false, false);
 		map.AddTBString(EmpAttr.Leader, null, "部门领导", false, false, 0, 100, 10);
 		map.AddTBString(EmpAttr.Tel, null, "电话", true, false, 0, 20, 130, true);
 		map.AddTBString(EmpAttr.Email, null, "邮箱", true, false, 0, 100, 132, true);
@@ -321,6 +326,22 @@ public class Emp extends EntityNoName
 		}
 
 		super.afterInsertUpdateAction();
+	}
+
+	@Override
+	protected void afterInsert() throws Exception {
+		String pass = this.getPass();
+		if (DataType.IsNullOrEmpty(pass) == true)
+			pass = SystemConfig.getUserDefaultPass();
+		if(DataType.IsNullOrEmpty(SystemConfig.getUserDefaultPass()) == false){
+			pass = SystemConfig.getUserDefaultPass();
+		}
+
+		if (SystemConfig.getIsEnablePasswordEncryption() == true)
+			pass = bp.tools.MD5Utill.MD5Encode(pass, "UTF8");
+		this.setPass(pass); //设置密码.
+
+		super.afterInsert();
 	}
 	@Override
 	protected boolean beforeDelete() throws Exception

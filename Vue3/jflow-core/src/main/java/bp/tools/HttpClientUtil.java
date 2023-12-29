@@ -9,6 +9,7 @@ import java.net.URL;
 import java.util.*;
 
 import bp.sys.SFDBSrc;
+import org.apache.http.Consts;
 import org.apache.http.Header;
 import org.apache.http.NameValuePair;
 import org.apache.http.client.CookieStore;
@@ -55,7 +56,7 @@ public class HttpClientUtil {
         CloseableHttpResponse response = null;  
         try {  
             response = httpClient.execute(httpGet, context);  
-            resultString = EntityUtils.toString(response.getEntity(), "utf-8");
+            resultString = EntityUtils.toString(response.getEntity(), Consts.UTF_8);
         }catch (Exception e){}  
         return resultString;  
     } 
@@ -81,7 +82,7 @@ public class HttpClientUtil {
 			response = httpclient.execute(httpGet);
 			// 判断返回状态是否为200
 			if (response.getStatusLine().getStatusCode() == 200) {
-				resultString = EntityUtils.toString(response.getEntity(), "UTF-8");
+				resultString = EntityUtils.toString(response.getEntity(), Consts.UTF_8);
 			}
 			if(response.getStatusLine().getStatusCode()==302){  
 				Header header = response.getFirstHeader("location"); // 跳转的目标地址是在 HTTP-HEAD 中的
@@ -93,7 +94,7 @@ public class HttpClientUtil {
 	 
 	            response = httpclient.execute(httpGet);
 	            int  code = response.getStatusLine().getStatusCode();
-	            System.out.println("login" + EntityUtils.toString(response.getEntity(), "utf-8"));
+	            System.out.println("login" + EntityUtils.toString(response.getEntity(), Consts.UTF_8));
 
 
 			}  
@@ -138,7 +139,7 @@ public class HttpClientUtil {
 					paramList.add(new BasicNameValuePair(key.toString(), param.get(key)));
 				}
 				// 模拟表单
-				UrlEncodedFormEntity entity = new UrlEncodedFormEntity(paramList, "utf-8");
+				UrlEncodedFormEntity entity = new UrlEncodedFormEntity(paramList, Consts.UTF_8);
 
 				httpPost.setEntity(entity);
 			}
@@ -148,7 +149,7 @@ public class HttpClientUtil {
 				return "";
 			}  
 		
-			resultString = EntityUtils.toString(response.getEntity(), "utf-8");
+			resultString = EntityUtils.toString(response.getEntity(), Consts.UTF_8);
 		} catch (Exception e) {
 			e.printStackTrace();
 		} finally {
@@ -168,14 +169,15 @@ public class HttpClientUtil {
 	 * param headerParam 头部参数
 	 * @return
 	 */
-	public static String doPost(String url, String Json,Map<String,String>headerParam) {
+	public static String doPost(String url, String Json,Map<String,String> headerParam) throws Exception {
 		// 创建Httpclient对象
 		CloseableHttpClient httpClient = HttpConnectionManager.getHttpClient();
 		CloseableHttpResponse response = null;
 		String resultString = "";
 		try {
+			URI uri = new URI(url);
 			// 创建Http Post请求
-			HttpPost httpPost = new HttpPost(url);
+			HttpPost httpPost = new HttpPost(uri);
 
 			//创建Header参数列表
 			if(headerParam!=null) {
@@ -186,7 +188,7 @@ public class HttpClientUtil {
 			}
 			// 创建body参数列表
 			if (Json != null) {
-				StringEntity s = new StringEntity(Json,"utf-8");
+				StringEntity s = new StringEntity(Json, Consts.UTF_8);
 				s.setContentEncoding("utf-8");
 				s.setContentType("application/json"); //发送json数据需要设置contentType  
 				httpPost.setEntity(s);
@@ -197,12 +199,13 @@ public class HttpClientUtil {
 				return "";
 			}
 
-			resultString = EntityUtils.toString(response.getEntity(), "utf-8");
+			resultString = EntityUtils.toString(response.getEntity(), Consts.UTF_8);
 		} catch (Exception e) {
-			e.printStackTrace();
+			throw e;
 		} finally {
 			try {
-				response.close();
+				if(response != null)
+					response.close();
 			} catch (IOException e) {
 				e.printStackTrace();
 			}
@@ -234,7 +237,7 @@ public class HttpClientUtil {
 			httpPost.setEntity(entity);
 			// 执行http请求
 			response = httpClient.execute(httpPost);
-			resultString = EntityUtils.toString(response.getEntity(), "utf-8");
+			resultString = EntityUtils.toString(response.getEntity(), Consts.UTF_8);
 		} catch (Exception e) {
 			e.printStackTrace();
 		} finally {

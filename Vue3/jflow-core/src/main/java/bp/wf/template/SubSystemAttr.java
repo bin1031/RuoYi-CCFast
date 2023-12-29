@@ -9,24 +9,24 @@ public class SubSystemAttr extends EntityNoNameAttr
 {
 
 		///#region 基本属性
-	/** 
-	 WebHost
+	/**
+	 系统根路径
 	*/
 	public static final String WebHost = "WebHost";
-	/** 
-	 流程
+	/**
+	 系统私钥
 	*/
 	public static final String TokenPiv = "TokenPiv";
-	/** 
-	 参数
+	/**
+	 系统公钥
 	*/
 	public static final String TokenPublie = "TokenPublie";
-	/** 
-	 任务状态
+	/**
+	 系统回调审批态的url全路径
 	*/
 	public static final String CallBack = "CallBack";
-	/** 
-	 Msg
+	/**
+	 请求模式
 	*/
 	public static final String RequestMethod = "RequestMethod";
 	/** 

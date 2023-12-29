@@ -52,6 +52,9 @@ public class Glo {
         if (exp.contains("@WebUser.FK_Dept"))
             exp = exp.replace("@WebUser.FK_Dept", bp.web.WebUser.getDeptNo());
 
+        if (exp.contains("@WebUser.DeptNo"))
+            exp = exp.replace("@WebUser.DeptNo", bp.web.WebUser.getDeptNo());
+
         if (exp.contains("@") == true && ht != null)
         {
             for(Object key : ht.keySet())

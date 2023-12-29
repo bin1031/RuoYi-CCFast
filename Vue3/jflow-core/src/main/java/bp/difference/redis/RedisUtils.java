@@ -125,7 +125,7 @@ public class RedisUtils
                 }
                 else
                 {
-                    shiroRedisTemplate.delete((Collection<String>) CollectionUtils.arrayToList(key));
+                    shiroRedisTemplate.delete(CollectionUtils.arrayToList(key));
                 }
             }
         }
@@ -140,7 +140,7 @@ public class RedisUtils
                 }
                 else
                 {
-                    redisTemplate.delete((Collection<String>) CollectionUtils.arrayToList(key));
+                    redisTemplate.delete(CollectionUtils.arrayToList(key));
                 }
             }
         }

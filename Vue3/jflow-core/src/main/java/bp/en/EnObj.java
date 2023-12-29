@@ -1376,7 +1376,7 @@ public abstract class EnObj implements Serializable {
         return pks;
     }
 
-    public String getPK_Field() throws Exception {
+   /* public String getPK_Field() throws Exception {
         for (Attr attr : this.getEnMap().getAttrs()) {
             switch (attr.getKey()) {
                 case "OID":
@@ -1396,7 +1396,7 @@ public abstract class EnObj implements Serializable {
 
         throw new RuntimeException("@没有给【" + this.getEnDesc() + "】定义主键。");
     }
-
+*/
     public String getPKField() {
         for (Attr attr : this.getEnMap().getAttrs()) {
             switch (attr.getKey()) {

@@ -30,6 +30,9 @@ public class TemplateNodes extends EntitiesOID
 	{
 	}
 
+	public TemplateNodes(String fk_flow) throws Exception {
+		this.Retrieve(NodeAttr.FK_Flow, fk_flow, NodeAttr.Step);
+	}
 		///#endregion
 
 

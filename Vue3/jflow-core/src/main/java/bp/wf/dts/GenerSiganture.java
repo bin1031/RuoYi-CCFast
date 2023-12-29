@@ -79,17 +79,20 @@ public class GenerSiganture extends Method
 	}
 
 	public static void GenerIt(String empID, String empName) throws IOException {
-		String path = SystemConfig.getPathOfDataUser() + "/Siganture/T.jpg";
-		String pathMe = SystemConfig.getPathOfDataUser() + "/Siganture/" + empID + ".jpg";
+		String dataUserPath =  SystemConfig.getPathOfDataUser();
+		if(SystemConfig.isJarRun())
+			dataUserPath = SystemConfig.getPhysicalPath()+"DataUser";
+		String path = dataUserPath + "/Siganture/T.jpg";
+		String pathMe = dataUserPath + "/Siganture/" + empID + ".jpg";
 		if ((new File(pathMe)).isFile())
 			return;
 
-		Files.copy(Paths.get(SystemConfig.getPathOfDataUser() + "/Siganture/Templete.jpg"), Paths.get(path), StandardCopyOption.COPY_ATTRIBUTES, StandardCopyOption.REPLACE_EXISTING);
+		Files.copy(Paths.get(dataUserPath + "/Siganture/Templete.jpg"), Paths.get(path), StandardCopyOption.COPY_ATTRIBUTES, StandardCopyOption.REPLACE_EXISTING);
 
 		paintWaterMarkPhoto(pathMe,empName,path);
 
 
-		Files.copy(Paths.get(pathMe), Paths.get(SystemConfig.getPathOfDataUser() + "/Siganture/" +empName + ".jpg"), StandardCopyOption.COPY_ATTRIBUTES, StandardCopyOption.REPLACE_EXISTING);
+		Files.copy(Paths.get(pathMe), Paths.get(dataUserPath + "/Siganture/" +empName + ".jpg"), StandardCopyOption.COPY_ATTRIBUTES, StandardCopyOption.REPLACE_EXISTING);
 	}
 	private static void paintWaterMarkPhoto(String targerImagePath,String words,String srcImagePath) {
 		Integer degree = -15;

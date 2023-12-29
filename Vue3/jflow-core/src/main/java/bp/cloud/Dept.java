@@ -114,9 +114,7 @@ public class Dept extends EntityTree
 	public Map getEnMap()
 	{
 		if (this.get_enMap() != null)
-		{
 			return this.get_enMap();
-		}
 
 		Map map = new Map("Port_Dept", "部门");
 
@@ -181,16 +179,12 @@ public class Dept extends EntityTree
 		DeptEmps ens = new DeptEmps();
 		ens.Retrieve(DeptEmpAttr.FK_Dept, this.getNo(), null);
 		if (!ens.isEmpty())
-		{
 			throw new RuntimeException("err@删除部门错误，该部门下有人员。");
-		}
 
 		DeptEmpStations ensD = new DeptEmpStations();
 		ensD.Retrieve(DeptEmpAttr.FK_Dept, this.getNo(), null);
 		if (!ensD.isEmpty())
-		{
 			throw new RuntimeException("err@删除部门错误，该部门角色下有人员。");
-		}
 
 		return super.beforeDelete();
 	}
@@ -199,14 +193,10 @@ public class Dept extends EntityTree
 	protected boolean beforeInsert() throws Exception
 	{
 		if (DataType.IsNullOrEmpty(this.getNo()) == true)
-		{
 			this.setNo(DBAccess.GenerGUID(5, "Port_Dept", "No"));
-		}
 
 		if (DataType.IsNullOrEmpty(this.getOrgNo()) == true)
-		{
 			this.setOrgNo(WebUser.getOrgNo());
-		}
 
 		this.setAdminer(WebUser.getNo());
 		return super.beforeInsert();

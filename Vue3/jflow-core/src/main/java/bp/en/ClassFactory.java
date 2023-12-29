@@ -93,7 +93,7 @@ public class ClassFactory {
 			e1.printStackTrace();
 		}
 
-		return null;
+		return list;
 	}
 
 	private static HashMap<String, Object> Htable_En;

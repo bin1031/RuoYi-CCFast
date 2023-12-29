@@ -29,5 +29,6 @@ public class SysEnumAttr
 	 StrKey
 	*/
 	public static final String StrKey = "StrKey";
+	public static final String RefPK = "RefPK";
 
 }

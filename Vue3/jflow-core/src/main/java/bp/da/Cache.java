@@ -243,8 +243,8 @@ public class Cache {
     private static Hashtable<String, Object> _Map_Cache = new Hashtable<String, Object>();
 
     public static Hashtable<String, Object> getMap_Cache() {
-        if (SystemConfig.getRedisIsEnable())
-            _Map_Cache = ContextHolderUtils.getRedisUtils().hget(false, mapCacheKey);
+        /*if (SystemConfig.getRedisIsEnable())
+            _Map_Cache = ContextHolderUtils.getRedisUtils().hget(false, mapCacheKey);*/
         if (_Map_Cache == null) {
             _Map_Cache = new Hashtable<String, Object>();
         }
@@ -270,14 +270,17 @@ public class Cache {
         }
 
         getMap_Cache().put(clName, map);
+       /* if (SystemConfig.getRedisIsEnable())
+            ContextHolderUtils.getRedisUtils().hset(false, mapCacheKey, clName, map);*/
+
     }
 
     private static final String tsMapCacheKey = SystemConfig.getRedisCacheKey("MapCacheTS");
     private static ConcurrentHashMap<String, Map> _Map_CacheTS = null;
 
     public static ConcurrentHashMap<String, Map> getMapCacheTS() {
-        if (SystemConfig.getRedisIsEnable())
-            _Map_Cache = ContextHolderUtils.getRedisUtils().hget(false, tsMapCacheKey);
+        /*if (SystemConfig.getRedisIsEnable())
+            _Map_Cache = ContextHolderUtils.getRedisUtils().hget(false, tsMapCacheKey);*/
 
         if (_Map_CacheTS == null)
             _Map_CacheTS = new ConcurrentHashMap<>();
@@ -301,7 +304,8 @@ public class Cache {
             return;
         }
         getMapCacheTS().put(clName, map);
-
+        /*if (SystemConfig.getRedisIsEnable())
+            ContextHolderUtils.getRedisUtils().hset(false, tsMapCacheKey, clName, map);*/
     }
 
     /**
@@ -520,6 +524,13 @@ public class Cache {
 		}*/
     }
 
+    /**
+     * 读取单据RTF模板文件
+     * @param cfile 模板文件全路径
+     * @param isCheckCache 是否启用缓存
+     * @return  RTF内容字符
+     * @throws Exception
+     */
     public static String GetBillStr(String cfile, boolean isCheckCache) throws Exception {
         String val = (String) ((getBill_Cache().get(cfile) instanceof String) ? getBill_Cache().get(cfile) : null);
         if (isCheckCache == true) {
@@ -533,8 +544,6 @@ public class Cache {
             } else {
                 file = SystemConfig.getPathOfDataUser() + "CyclostyleFile/" + cfile;
             }
-
-
             try {
                 val = ConvertTools.StreamReaderToStringConvert(file, "us-ascii");
             } catch (Exception ex) {

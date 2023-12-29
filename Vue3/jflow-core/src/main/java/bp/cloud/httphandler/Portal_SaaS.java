@@ -42,6 +42,9 @@ public class Portal_SaaS extends bp.difference.handler.DirectoryPageBase
 
 	public final String GetOrgByNo() throws Exception {
 		String no = this.GetRequestVal("OrgNo");
+		if(DataType.IsNullOrEmpty(no)){
+			return "";
+		}
 		bp.cloud.Org org = new Org();
 		org.setNo(no);
 		if(org.RetrieveFromDBSources() == 0) {
@@ -49,7 +52,29 @@ public class Portal_SaaS extends bp.difference.handler.DirectoryPageBase
 		}
 		return org.ToJson();
 	}
+	public String User_OrgNos() throws Exception {
+		String userId = this.GetRequestVal("TB_No");
+		String pass = this.GetRequestVal("TB_PW");
+		if (DataType.IsNullOrEmpty(userId) == true)
+			return "err@请输入用户的登录账号";
 
+		Paras ps = new Paras();
+		String sql = " SELECT A.OrgNo as No,B.Name,B.OrgSta From Port_Emp A ,Port_Org B Where  A.OrgNo=B.No  " +
+				"AND UserID=" + SystemConfig.getAppCenterDBVarStr() + "UserID and pass= " + SystemConfig.getAppCenterDBVarStr() + "Pass" +
+				" and OrgSta='1'";
+		ps.Add("UserID", userId);
+		ps.Add("Pass", pass.toLowerCase());
+		DataTable dt = DBAccess.RunSQLReturnTable(sql, ps);
+		if(dt.Rows.size() == 0){
+			return "err@用户名不存在或密码错误.";
+		}
+		/*if ((dt.Rows.get(0).getValue("pass")).toString().toLowerCase().equals(pass.toLowerCase()) == false) {
+			return "err@用户名或者密码错误.";
+		}*/
+		DataTable dtorg = DBAccess.RunSQLReturnTable(sql, ps);
+
+		return bp.tools.Json.ToJson(dtorg);
+	}
 	public final String Login_Submit()
 	{
 		try
@@ -147,6 +172,7 @@ public class Portal_SaaS extends bp.difference.handler.DirectoryPageBase
 			return "err@" + ex.getMessage();
 		}
 	}
+
 
 		///#region 执行父类的重写方法.
 	/** 

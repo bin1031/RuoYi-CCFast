@@ -32,26 +32,19 @@ public class Dev2Interface
 			bp.cloud.Org org = new bp.cloud.Org();
 			org.SetValByKey("No", orgNo);
 			if (org.RetrieveFromDBSources() == 1)
-			{
 				return "err@组织编号已经存在";
-			}
 
 			bp.cloud.Dept dept = new bp.cloud.Dept();
 			dept.SetValByKey("No", orgNo);
 			if (dept.RetrieveFromDBSources() == 1)
-			{
 				return "err@部门编号已经存在";
-			}
 
 			bp.cloud.Emp emp = new bp.cloud.Emp();
 			emp.SetValByKey("No", orgNo + "_" + orgNo);
 			if (emp.RetrieveFromDBSources() == 1)
-			{
 				return "err@人员编号已经存在";
-			}
 
 				///#endregion 检查完整性.
-
 
 				///#region 3.创建部门.
 			dept.SetValByKey("ParentNo", "100");
@@ -101,10 +94,10 @@ public class Dev2Interface
 
 				///#region 4. 设置管理员.
 			OrgAdminer oa = new OrgAdminer();
-			oa.setMyPK(orgNo + "_" + orgNo);
 			oa.SetValByKey("OrgNo", orgNo);
-			oa.SetValByKey("FK_Emp", orgNo);
+			oa.SetValByKey("FK_Emp", orgNo + "_" + orgNo);
 			oa.SetValByKey("EmpName", orgName);
+			oa.setMyPK(oa.GetValStrByKey("OrgNo") + "_" + oa.GetValStrByKey("FK_Emp"));
 			oa.DirectInsert();
 
 				///#endregion 设置管理员.
@@ -277,7 +270,7 @@ public class Dev2Interface
 
 		//调用登录.
 		String str = Port_Login(emp);
-		return bp.wf.Dev2Interface.Port_GenerToken("PC");
+		return bp.wf.Dev2Interface.Port_GenerToken(emp.getNo(),"PC");
 	}
 	/** 
 	 登录
@@ -295,7 +288,7 @@ public class Dev2Interface
 		cookieValues.put("OrgNo", emp.getOrgNo());
 		cookieValues.put("OrgName", emp.getOrgName());
 
-		String token = bp.wf.Dev2Interface.Port_GenerToken("PC");
+		String token = bp.wf.Dev2Interface.Port_GenerToken(emp.getNo(),"PC");
 
 		cookieValues.put("Tel", emp.getTel());
 		cookieValues.put("Lang", "CH");
@@ -396,8 +389,6 @@ public class Dev2Interface
 		return DB_GenerRuning(userNo, fk_flow, false, null, false);
 	}
 
-//C# TO JAVA CONVERTER NOTE: Java does not support optional parameters. Overloaded method(s) are created above:
-//ORIGINAL LINE: public static DataTable DB_GenerRuning(String userNo, String fk_flow, bool isMyStarter = false, String domain = null, bool isContainFuture = false)
 	public static DataTable DB_GenerRuning(String userNo, String fk_flow, boolean isMyStarter, String domain, boolean isContainFuture)
 	{
 		String dbStr = SystemConfig.getAppCenterDBVarStr();

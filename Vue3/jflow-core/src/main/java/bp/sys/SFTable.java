@@ -1005,7 +1005,7 @@ public class SFTable extends EntityNoName
 	{
 		UAC uac = new UAC();
 		//   uac.OpenForSysAdmin();
-		uac.Readonly(); //@hongyan.
+		uac.Readonly();
 		return uac;
 	}
 	/** 

@@ -9,7 +9,9 @@ import java.text.DateFormat;
 import java.text.DecimalFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.Duration;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Hashtable;
@@ -68,17 +70,15 @@ public class DataType {
     {
         return GeTimeLimits(dtoffrom, DataType.getCurrentDateTime());
     }
-    public static float GetSpanMinute(String fromdatetim, String toDateTime)
+    public static long GetSpanMinute(String fromdatetim, String toDateTime)
     {
-        java.util.Date dtfrom = DataType.ParseSysDateTime2DateTime(fromdatetim);
-        java.util.Date dtto = new java.util.Date();
-        long diff = dtto.getTime() - dtfrom.getTime();
-        long day = diff / (24 * 60 * 60 * 1000);
-        long hour = (diff / (60 * 60 * 1000) - day * 24);
-        long min = ((diff / (60 * 1000)) - day * 24 * 60 - hour * 60);
-        int mn = (int) min;
-        int hu = (int) hour;
-        return mn + hu * 60;
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+        LocalDateTime dateTime1 = LocalDateTime.parse(fromdatetim, formatter);
+        LocalDateTime dateTime2 = LocalDateTime.parse(toDateTime, formatter);
+
+        Duration duration = Duration.between(dateTime1, dateTime2);
+        long minutes = duration.toMinutes();
+        return minutes;
     }
 
 

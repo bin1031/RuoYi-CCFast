@@ -115,7 +115,7 @@ public class SFSearch extends EntityNoName
 		{
 			runObj = "";
 		}
-
+		runObj = runObj.replace("~~", "\"");
 		runObj = runObj.replace("~", "'");
 		runObj = runObj.replace("/#", "+"); //为什么？
 		runObj = runObj.replace("/$", "-"); //为什么？
@@ -269,7 +269,8 @@ public class SFSearch extends EntityNoName
 		map.AddTBDateTime(SFTableAttr.RDT, null, "创建日期", false, false);
 		map.AddTBString(SFTableAttr.OrgNo, null, "组织编号", false, false, 0, 100, 20);
 		map.AddTBString(SFTableAttr.AtPara, null, "AtPara", false, false, 0, 50, 20);
-
+		//是否有参数
+		map.AddTBInt("IsPara", 0, "IsPara", false, false);
 		//查找.
 		map.AddSearchAttr(SFTableAttr.FK_SFDBSrc);
 

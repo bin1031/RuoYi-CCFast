@@ -82,8 +82,6 @@ public class WorkReturn
 		this(fk_flow, workID, fid, currNodeID, returnToNodeID, returnToEmp, isBackTrack, returnInfo, null);
 	}
 
-//C# TO JAVA CONVERTER NOTE: Java does not support optional parameters. Overloaded method(s) are created above:
-//ORIGINAL LINE: public WorkReturn(String fk_flow, Int64 workID, Int64 fid, int currNodeID, int returnToNodeID, String returnToEmp, bool isBackTrack, String returnInfo, String pageData = null)
 	public WorkReturn(String fk_flow, long workID, long fid, int currNodeID, int returnToNodeID, String returnToEmp, boolean isBackTrack, String returnInfo, String pageData) throws Exception {
 		this.HisNode = new Node(currNodeID);
 
@@ -138,6 +136,12 @@ public class WorkReturn
 	private void DeleteSpanNodesGenerWorkerListData() throws Exception {
 		if (this.IsBackTrack == true)
 		{
+			String sql = "UPDATE  WF_GenerWorkerlist SET IsPass=1,IsRead=1,RDT='" + DataType.getCurrentDateTime() + "' WHERE  FK_Emp='" + WebUser.getNo() + "' AND  WorkID=" + this.WorkID + " AND FK_Node=" + this.HisNode.getNodeID();
+			int i = DBAccess.RunSQL(sql);
+			if (i == 0)
+			{
+				throw new Exception("@删除两个节点之间的业务数据错误,没有找到要更新的目标数据.技术信息:" + sql);
+			}
 			return;
 		}
 
@@ -150,6 +154,9 @@ public class WorkReturn
 		/*如果不是退回并原路返回，就需要清除 两个节点之间的数据, 包括WF_GenerWorkerlist的数据.*/
 		if (this.ReturnToNode.getItIsStartNode() == true)
 		{
+			//删除抄送信息
+			DBAccess.RunSQL("DELETE FROM WF_WorkOpt WHERE WorkID IN(SELECT WorkID FROM WF_GenerWorkFlow WHERE FID="+this.WorkID+") OR WorkID="+this.WorkID);
+
 			// 删除其子线程流程.
 			ps.clear();
 			ps.SQL = "DELETE FROM WF_GenerWorkFlow WHERE FID=" + dbStr + "FID ";
@@ -163,6 +170,8 @@ public class WorkReturn
 			ps.Add("WorkID1", this.WorkID);
 			ps.Add("WorkID2", this.WorkID);
 			DBAccess.RunSQL(ps);
+
+
 			return;
 		}
 
@@ -208,6 +217,9 @@ public class WorkReturn
 				ps.Add("WorkID1", this.WorkID);
 				ps.Add("WorkID2", this.WorkID);
 				DBAccess.RunSQL(ps);
+
+				//删除抄送信息
+				DBAccess.RunSQL("DELETE FROM WF_WorkOpt WHERE WorkID="+this.WorkID+" AND NodeID="+nodeid);
 			}
 		}
 
@@ -220,6 +232,8 @@ public class WorkReturn
 		ps.Add("WorkID2", this.WorkID);
 		DBAccess.RunSQL(ps);
 
+		//删除抄送信息
+		DBAccess.RunSQL("DELETE FROM WF_WorkOpt WHERE WorkID="+this.WorkID+" AND NodeID="+this.HisNode.getNodeID());
 		//  String sql = "SELECT * FROM ND" + int.Parse(this.HisNode.getFlowNo()) + "Track WHERE  NDTo='"+this.ReturnToNode.getNodeID()+" AND WorkID="+this.WorkID;
 		//  ActionType
 	}
@@ -360,7 +374,7 @@ public class WorkReturn
 		work.RetrieveFromDBSources();
 		// 退回后发送的消息事件
 		PushMsgs pms = new PushMsgs();
-		pms.Retrieve(PushMsgAttr.FK_Node, this.ReturnToNode.getNodeID(), PushMsgAttr.FK_Event, EventListNode.ReturnAfter, null);
+		pms.Retrieve(PushMsgAttr.NodeID, this.ReturnToNode.getNodeID(), PushMsgAttr.EventNo, EventListNode.ReturnAfter, null);
 		work.setNodeID(this.HisNode.getNodeID());
 		for (PushMsg pm : pms.ToJavaList())
 		{
@@ -472,7 +486,7 @@ public class WorkReturn
 
 		//退回后发送的消息事件 
 		PushMsgs pms = new PushMsgs();
-		pms.Retrieve(PushMsgAttr.FK_Node, this.ReturnToNode.getNodeID(), PushMsgAttr.FK_Event, EventListNode.ReturnAfter, null);
+		pms.Retrieve(PushMsgAttr.NodeID, this.ReturnToNode.getNodeID(), PushMsgAttr.EventNo, EventListNode.ReturnAfter, null);
 		Work work = this.HisWork;
 		work.setOID(gwfP.getWorkID());
 		work.RetrieveFromDBSources();
@@ -654,6 +668,9 @@ public class WorkReturn
 			// 删除当前节点信息.
 			sql = "DELETE FROM WF_SelectAccper WHERE FK_Node=" + this.HisNode.getNodeID() + " AND WorkID=" + this.WorkID;
 			DBAccess.RunSQL(sql);
+
+			//删除抄送信息
+			DBAccess.RunSQL("DELETE FROM WF_WorkOpt WHERE NodeID="+this.ReturnToNode.getNodeID()+" AND WorkID="+this.WorkID);
 		}
 
 		//删除.
@@ -846,7 +863,7 @@ public class WorkReturn
 
 		//退回消息事件 
 		PushMsgs pms = new PushMsgs();
-		pms.Retrieve(PushMsgAttr.FK_Node, this.HisNode.getNodeID(), PushMsgAttr.FK_Event, EventListNode.UndoneAfter, null);
+		pms.Retrieve(PushMsgAttr.NodeID, this.HisNode.getNodeID(), PushMsgAttr.EventNo, EventListNode.UndoneAfter, null);
 		for (PushMsg pm : pms.ToJavaList())
 		{
 			pm.DoSendMessage(this.HisNode, this.HisNode.getHisWork(), null, null, null, returnEmp);
@@ -985,7 +1002,7 @@ public class WorkReturn
 
 		//退回消息事件
 		PushMsgs pms = new PushMsgs();
-		pms.Retrieve(PushMsgAttr.FK_Node, this.HisNode.getNodeID(), PushMsgAttr.FK_Event, EventListNode.ReturnAfter, null);
+		pms.Retrieve(PushMsgAttr.NodeID, this.HisNode.getNodeID(), PushMsgAttr.EventNo, EventListNode.ReturnAfter, null);
 		for (PushMsg pm : pms.ToJavaList())
 		{
 			pm.DoSendMessage(this.HisNode, this.HisWork, null, null, null, toEmp);
@@ -1094,7 +1111,7 @@ public class WorkReturn
 
 		//退回消息事件
 		PushMsgs pms = new PushMsgs();
-		pms.Retrieve(PushMsgAttr.FK_Node, this.HisNode.getNodeID(), PushMsgAttr.FK_Event, EventListNode.ReturnAfter, null);
+		pms.Retrieve(PushMsgAttr.NodeID, this.HisNode.getNodeID(), PushMsgAttr.EventNo, EventListNode.ReturnAfter, null);
 		for (PushMsg pm : pms.ToJavaList())
 		{
 			pm.DoSendMessage(this.HisNode, this.HisWork, null, null, null, toEmp);
@@ -1197,8 +1214,11 @@ public class WorkReturn
 					focusField = focusFields[0];
 				}
 
-				// 把数据更新它。
-				this.getHisWork().Update(focusField, "");
+				//if(!DataType.IsNullOrEmpty(focusField) && !focusField.equals("null")){
+					// 把数据更新它。
+					this.getHisWork().Update(focusField, "");
+				//}
+
 			}
 			catch (RuntimeException ex)
 			{
@@ -1209,6 +1229,8 @@ public class WorkReturn
 
 		// 计算出来 退回到节点的应完成时间. 
 		GenerWorkFlow gwf = new GenerWorkFlow(this.WorkID);
+		//更新节点设置他的状态.
+		bp.da.DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET IsPass=1 WHERE WorkID =" + gwf.getWorkID() + "  AND FK_Node=" + gwf.getNodeID());
 		Date dtOfShould = new Date(); // LocalDateTime.MIN;
 
 		//增加天数. 考虑到了节假日.             
@@ -1366,7 +1388,7 @@ public class WorkReturn
 
 		// 退回后发送的消息事件
 		PushMsgs pms = new PushMsgs();
-		pms.Retrieve(PushMsgAttr.FK_Node, this.ReturnToNode.getNodeID(), PushMsgAttr.FK_Event, EventListNode.ReturnAfter, null);
+		pms.Retrieve(PushMsgAttr.NodeID, this.ReturnToNode.getNodeID(), PushMsgAttr.EventNo, EventListNode.ReturnAfter, null);
 		for (PushMsg pm : pms.ToJavaList())
 		{
 			pm.DoSendMessage(this.ReturnToNode, this.HisWork, null, null, null, this.ReturnToEmp);

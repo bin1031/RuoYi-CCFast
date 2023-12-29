@@ -71,6 +71,10 @@ public class MapDtlAttr extends EntityNoNameAttr
 	 是否可以更新
 	*/
 	public static final String IsUpdate = "IsUpdate";
+	/**
+	 * 是否可以批量更新
+	 */
+	public static final String IsBatchUpdate = "IsBatchUpdate";
 	/** 
 	 是否启用通过
 	*/

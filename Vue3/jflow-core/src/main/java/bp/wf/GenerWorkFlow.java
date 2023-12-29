@@ -1,6 +1,7 @@
 package bp.wf;
 
 import bp.da.*;
+import bp.difference.SystemConfig;
 import bp.sys.*;
 import bp.en.*; import bp.en.Map;
 import java.util.*;
@@ -453,7 +454,7 @@ public class GenerWorkFlow extends Entity
 	public final void setNodeID(int value) throws Exception
 	{
 		SetValByKey(GenerWorkFlowAttr.FK_Node, value);
-		//设置耗时. @hongyan.
+		//设置耗时.
 		float hour = DataType.GetSpanHours(this.GetValDate(GenerWorkFlowAttr.RDT),new Date());
 		this.SetValByKey(GenerWorkFlowAttr.LostTimeHH, hour);
 	}
@@ -479,7 +480,7 @@ public class GenerWorkFlow extends Entity
 
 		SetValByKey(GenerWorkFlowAttr.WFState, value.getValue());
 
-		//设置耗时. @hongyan.
+		//设置耗时.
 		float hour = DataType.GetSpanHours(this.GetValDate(GenerWorkFlowAttr.RDT),new Date());
 		this.SetValByKey(GenerWorkFlowAttr.LostTimeHH, hour);
 	}
@@ -881,7 +882,106 @@ public class GenerWorkFlow extends Entity
 
 		///#endregion
 
+	/// <summary>
+	/// 执行移交.
+	/// </summary>
+	/// <param name="emps">移交给</param>
+	/// <param name="note">移交原因</param>
+	/// <returns>执行信息.</returns>
+	public String Shift(String emps, String note)
+	{
+		if(this.getWFState() == WFState.Complete)
+			return "流程已经完成,不用执行移交功能";
+		try
+		{
+			return bp.wf.Dev2Interface.Node_Shift(this.getWorkID(), emps, note);
+		}
+		catch (Exception ex)
+		{
+			return "err@" + ex.getMessage();
+		}
 
+	}
+	/// <summary>
+	/// 增加处理人
+	/// </summary>
+	/// <param name="emps"></param>
+	/// <param name="note"></param>
+	/// <returns></returns>
+	public String AddEmps(String emps, String note)
+	{
+
+		try
+		{
+			bp.wf.Dev2Interface.Node_AddTodolist(this.getWorkID(), emps);
+			return "增加成功.";
+		}
+		catch (Exception ex)
+		{
+			return "err@" + ex.getMessage();
+		}
+
+	}
+	public String RemoveEmps(String empNo)
+	{
+		try
+		{
+			bp.wf.Dev2Interface.Node_RemoveTodolist(this.getWorkID(), empNo);
+			return "移除成功.";
+		}
+		catch (Exception ex)
+		{
+			return "err@" + ex.getMessage();
+		}
+	}
+	public String GenerTrackForReback() throws Exception {
+		//String sql = "SELECT * FROM ND" + Integer.parseInt(this.getFlowNo()) + "Track WHERE WorkID=" + this.getWorkID() + "  AND ActionType IN(0,1) ORDER BY RDT";
+		//DataTable dt = DBAccess.RunSQLReturnTable(sql);
+		String sql="SELECT WorkID,FK_Emp,B.Name AS FK_EmpText,FK_Node,'"+this.getNodeName() +"' AS FK_NodeText,RDT,IsPass From WF_GenerWorkerList A,Port_Emp B WHERE A.FK_Emp=B.No AND A.WorkID="+this.getWorkID()+" AND A.FK_Node="+this.getNodeID();
+		DataTable dt = DBAccess.RunSQLReturnTable(sql);
+		if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase){
+			dt.Columns.get("WORKID").ColumnName = "WorkID";
+			dt.Columns.get("FK_EMP").ColumnName = "FK_Emp";
+			dt.Columns.get("FK_EMPTEXT").ColumnName = "FK_EmpText";
+			dt.Columns.get("FK_NODE").ColumnName = "FK_Node";
+			dt.Columns.get("FK_NODETEXT").ColumnName = "FK_NodeText";
+			dt.Columns.get("RDT").ColumnName = "RDT";
+			dt.Columns.get("ISPASS").ColumnName = "IsPass";
+		}
+		if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase){
+			dt.Columns.get("workid").ColumnName = "WorkID";
+			dt.Columns.get("fk_emp").ColumnName = "FK_Emp";
+			dt.Columns.get("fk_emptext").ColumnName = "FK_EmpText";
+			dt.Columns.get("fk_node").ColumnName = "FK_Node";
+			dt.Columns.get("fk_nodetext").ColumnName = "FK_NodeText";
+			dt.Columns.get("rdt").ColumnName = "RDT";
+			dt.Columns.get("ispass").ColumnName = "IsPass";
+		}
+		return bp.tools.Json.ToJson(dt);
+	}
+	public String Reback(int nodeID, String msg)
+	{
+		try
+		{
+			return bp.wf.Dev2Interface.Flow_DoRebackWorkFlow(this.getFlowNo(), this.getWorkID(), nodeID, msg);
+		}
+		catch (Exception ex)
+		{
+			return "err@" + ex.getMessage();
+		}
+	}
+	public String DoRollback(String nodeID, String note,String empNo)
+	{
+		try
+		{
+			return bp.wf.Dev2Interface.Flow_DoRebackWorkFlow(this.getFlowNo(), this.getWorkID(),
+					Integer.parseInt(nodeID), note,empNo);
+		}
+		catch (Exception ex)
+		{
+			return "err@" + ex.getMessage();
+		}
+	}
 		///#region 重载基类方法
 	/** 
 	 删除后,需要把工作者列表也要删除.

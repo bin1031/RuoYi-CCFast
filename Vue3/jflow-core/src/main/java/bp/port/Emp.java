@@ -37,6 +37,9 @@ public class Emp extends EntityNoName {
 
         return this.GetValStringByKey(EmpAttr.No);
     }
+    public final String getAppUserID() throws Exception {
+        return this.GetValStringByKey(EmpAttr.UserID);
+    }
 
     public final void setUserID(String value) throws Exception {
         this.SetValByKey(EmpAttr.UserID, value);
@@ -217,7 +220,10 @@ public class Emp extends EntityNoName {
             if (userID.equals("admin") == true) {
                 this.SetValByKey("No", userID);
             } else {
-                this.SetValByKey("No", WebUser.getOrgNo() + "_" + userID);
+                if(userID.startsWith(WebUser.getOrgNo()+"_"))
+                    this.SetValByKey("No", userID);
+                else
+                    this.SetValByKey("No", WebUser.getOrgNo() + "_" + userID);
             }
         } else {
             this.SetValByKey("No", userID);
@@ -235,23 +241,17 @@ public class Emp extends EntityNoName {
         }
         Map map = new Map("Port_Emp", "用户");
 
-
-        ///#region 基本属性
         map.setEnDBUrl(new DBUrl(DBUrlType.AppCenterDSN)); //要连接的数据源（表示要连接到的那个系统数据库）。
         map.IndexField = EmpAttr.FK_Dept;
 
-        ///#endregion
-
-
-        ///#region 字段
         /* 关于字段属性的增加 .. */
         //map.IsEnableVer = true;
         map.AddTBStringPK(EmpAttr.No, null, "编号", true, false, 1, 50, 30);
         //如果是集团模式或者是SAAS模式.
-        if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS) {
-            map.AddTBString(EmpAttr.UserID, null, "用户ID", true, false, 0, 50, 30);
-        }
-
+//        if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS) {
+//
+//        }
+        map.AddTBString(EmpAttr.UserID, null, "用户ID", true, false, 0, 50, 30);
         map.AddTBString(EmpAttr.Name, null, "名称", true, false, 0, 200, 30);
         map.AddTBString(EmpAttr.PinYin, null, "拼音", false, false, 0, 200, 30);
         map.AddDDLEntities(EmpAttr.FK_Dept, null, "部门", new bp.port.Depts(), false);
@@ -261,13 +261,12 @@ public class Emp extends EntityNoName {
         map.SetHelperAlert(EmpAttr.Leader, "这里是领导的登录帐号，不是中文名字，用于流程的接受人规则中。");
         map.AddTBString(EmpAttr.LeaderName, null, "领导名", true, true, 0, 20, 130);
         map.AddTBString(EmpAttr.OrgNo, null, "组织编号", true, true, 0, 50, 50);
-        map.AddTBInt(EmpAttr.EmpSta, 0, "状态", false, false);
+        map.AddTBInt(EmpAttr.EmpSta, 0, "状态(0=启用，1=禁用)", false, false);
         //if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
         //   map.AddBoolean(EmpAttr.IsOfficer, false, "是否是联络员", true, true);
         map.AddTBInt(EmpAttr.Idx, 0, "Idx", false, false);
 
         ///#endregion 字段
-
 
         ///#region 查询条件.
         map.AddSearchAttr(EmpAttr.FK_Dept);
@@ -478,8 +477,8 @@ public class Emp extends EntityNoName {
         int count = DBAccess.RunSQLReturnValInt(sql);
         if (count == 0) {
             sql = "INSERT INTO WF_Emp (No,Name) VALUES('" + this.getNo() + "','" + this.getName() + "')";
+            DBAccess.RunSQL(sql);
         }
-        DBAccess.RunSQL(sql);
 
         DeptEmp deptEmp = new DeptEmp();
         deptEmp.setDeptNo(this.getDeptNo());
@@ -663,9 +662,13 @@ public class Emp extends EntityNoName {
      * @return
      */
     public final String ChangePass(String oldpass, String pass1, String pass2) throws Exception {
-        if (WebUser.getNo().equals(this.getUserID()) == false) {
-            return "err@sss";
-        }
+        if (this.CheckPass(oldpass) == false)
+            return "err@旧密码错误.";
+
+        if (pass1.equals(pass2)==false)
+            return "err@两次密码不一致.";
+
+        DBAccess.RunSQL("UPDATE Port_Emp SET Pass='"+ pass2 + "' WHERE No='"+this.getNo()+"'");
 
         return "执行成功.";
     }

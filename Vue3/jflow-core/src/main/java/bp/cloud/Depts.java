@@ -19,7 +19,6 @@ public class Depts extends EntitiesTree
 	}
 	/** 
 	 部门集合
-	 
 	 @param parentNo 父部门No
 	*/
 	public Depts(String parentNo) throws Exception {
@@ -36,12 +35,8 @@ public class Depts extends EntitiesTree
 		return this.Retrieve(EmpAttr.OrgNo, WebUser.getOrgNo(), null);
 	}
 
-
-
-		///#region 为了适应自动翻译成java的需要,把实体转换成IList, c#代码调用会出错误。
 	/** 
 	 转化成 java list,C#不能调用.
-	 
 	 @return List
 	*/
 	public final java.util.List<Dept> ToJavaList()
@@ -50,7 +45,6 @@ public class Depts extends EntitiesTree
 	}
 	/** 
 	 转化成list
-	 
 	 @return List
 	*/
 	public final ArrayList<Dept> Tolist()
@@ -62,6 +56,4 @@ public class Depts extends EntitiesTree
 		}
 		return list;
 	}
-
-		///#endregion 为了适应自动翻译成java的需要,把实体转换成IList, c#代码调用会出错误。
 }

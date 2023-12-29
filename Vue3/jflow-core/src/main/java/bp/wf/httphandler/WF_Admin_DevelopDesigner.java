@@ -7,11 +7,13 @@ import bp.ccbill.*;
 import bp.difference.*;
 import bp.*;
 import bp.sys.CCFormAPI;
+import bp.tools.BaseFileUtils;
 import bp.wf.*;
 import bp.wf.Dev2Interface;
 
 import javax.servlet.http.HttpServletRequest;
 import java.io.*;
+import java.util.ArrayList;
 
 public class WF_Admin_DevelopDesigner extends bp.difference.handler.DirectoryPageBase
 {
@@ -86,7 +88,8 @@ public class WF_Admin_DevelopDesigner extends bp.difference.handler.DirectoryPag
 	public final String Template_Init() throws Exception {
 		DataSet ds = new DataSet();
 		String path = SystemConfig.getPathOfDataUser() + "Style/TemplateFoolDevelopDesigner/";
-		//var tmps = new DirectoryInfo(path).GetFiles("*.htm");
+		if(SystemConfig.isJarRun())
+			path = SystemConfig.getPhysicalPath()+"/DataUser/Style/TemplateFoolDevelopDesigner/";
 		File dirFile = new File(path);
 		File[] files = dirFile.listFiles(); //获取子文件夹
 		//模版类型

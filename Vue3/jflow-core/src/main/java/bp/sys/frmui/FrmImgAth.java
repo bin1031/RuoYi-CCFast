@@ -179,13 +179,13 @@ public class FrmImgAth extends EntityMyPK
 		//在属性实体集合插入前，clear父实体的缓存.
 		bp.sys.base.Glo.ClearMapDataAutoNum(this.getFrmID());
 
-		FrmImgAth imgAth = new FrmImgAth();
+		bp.sys.FrmImgAth imgAth = new bp.sys.FrmImgAth();
 		imgAth.setMyPK(this.getMyPK());
 		imgAth.RetrieveFromDBSources();
 		imgAth.Update();
 
 		//调用frmEditAction, 完成其他的操作.
-		CCFormAPI.AfterFrmEditAction(this.getFrmID());
+		bp.sys.CCFormAPI.AfterFrmEditAction(this.getFrmID());
 
 		MapAttr attr = new MapAttr();
 		attr.setMyPK(this.getFrmID() + "_" + imgAth.getCtrlID());

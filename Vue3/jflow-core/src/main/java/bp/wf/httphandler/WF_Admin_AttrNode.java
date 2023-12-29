@@ -271,12 +271,12 @@ public class WF_Admin_AttrNode extends bp.difference.handler.DirectoryPageBase
 		msg.setMyPK(this.getMyPK());
 		msg.RetrieveFromDBSources();
 
-		msg.setFKEvent(this.getFK_Event());
-		msg.setFK_Node(this.getNodeID());
+		msg.setEventNo(this.getEventNo());
+		msg.setNodeID(this.getNodeID());
 
 		Node nd = new Node(this.getNodeID());
 		Nodes nds = new Nodes(nd.getFlowNo());
-		msg.setFK_Flow(nd.getFlowNo());
+		msg.setFlowNo(nd.getFlowNo());
 
 		//推送方式。
 		msg.setSMSPushWay(Integer.parseInt(ContextHolderUtils.getRequest().getParameter("RB_SMS").replace("RB_SMS_", "")));
@@ -319,7 +319,7 @@ public class WF_Admin_AttrNode extends bp.difference.handler.DirectoryPageBase
 		msg.setSMSDocReal(ContextHolderUtils.getRequest().getParameter("TB_SMS"));
 
 		//节点预警
-		if (Objects.equals(this.getFK_Event(), EventListNode.NodeWarning))
+		if (Objects.equals(this.getEventNo(), EventListNode.NodeWarning))
 		{
 			int noticeType = Integer.parseInt(ContextHolderUtils.getRequest().getParameter("RB_NoticeType").replace("RB_NoticeType", ""));
 			msg.SetPara("NoticeType", noticeType);
@@ -328,7 +328,7 @@ public class WF_Admin_AttrNode extends bp.difference.handler.DirectoryPageBase
 		}
 
 		//节点逾期
-		if (Objects.equals(this.getFK_Event(), EventListNode.NodeOverDue))
+		if (Objects.equals(this.getEventNo(), EventListNode.NodeOverDue))
 		{
 			int noticeType = Integer.parseInt(ContextHolderUtils.getRequest().getParameter("RB_NoticeType").replace("RB_NoticeType", ""));
 			msg.SetPara("NoticeType", noticeType);

@@ -1,5 +1,6 @@
 package bp.ccbill;
 
+import bp.difference.SystemConfig;
 import bp.tools.DateUtils;
 import bp.tools.StringHelper;
 import bp.wf.*;
@@ -52,7 +53,7 @@ public class Dev2Interface
 		Dict_AddTrack(frmID, frmWorkID, at, msg, null, null, null, 0, 0, "");
 	}
 
-	public static void Dict_AddTrack(String frmID, String frmWorkID, String at, String msg, String paras, String flowNo, String flowName, int nodeID, long workIDOfFlow, String frmName) throws Exception {
+	public static void Dict_AddTrack(String frmID, String frmWorkID, String at, String msg, String paras, String funcNo, String funcName, int nodeID, long workIDOfFlow, String frmName) throws Exception {
 		bp.ccbill.Track tk = new bp.ccbill.Track();
 		tk.setWorkID(frmWorkID);
 		tk.setFrmID(frmID);
@@ -76,6 +77,9 @@ public class Dev2Interface
 			case FrmActionType.StartFlow:
 				tk.setActionTypeText("发起流程");
 				break;
+			case "Func":
+				tk.setActionTypeText("执行功能");
+				break;
 			default:
 				tk.setActionTypeText("其他");
 				break;
@@ -89,18 +93,20 @@ public class Dev2Interface
 		// 流程信息。
 		tk.setWorkIDOfFlow(workIDOfFlow);
 		tk.setNodeID(nodeID);
-		if (flowName != null)
+		if (funcNo != null)
 		{
-			tk.setFlowName(flowName);
+			tk.setFuncName(funcName);
 		}
-		if (flowNo != null)
+		if (funcNo != null)
 		{
-			tk.setFlowNo(flowNo);
+			tk.setFuncNo(funcName);
 		}
 
 		//tk.setMyPK(tk.getFrmID() + "_" + tk.WorkID + "_" + tk.Rec + "_" + (int)BP.CCBill.FrmActionType.BBS;
 		tk.setMsg(msg);
 		tk.setRDT(DataType.getCurrentDateTime());
+		if (paras != null)
+			tk.SetValByKey("AtPara", paras);
 
 		////流程信息.
 		//tk.setNodeID(nodeID;
@@ -285,6 +291,7 @@ public class Dev2Interface
 			}
 
 			rpt.SetValByKey("RDT", DataType.getCurrentDate());
+			rpt.setFID(0);
 			rpt.Update();
 			return rpt.getOID(); //如果有空白的数据，就返回给他.
 		}
@@ -313,6 +320,7 @@ public class Dev2Interface
 		rpt.SetValByKey("BillNo", rpt.GenerNewNoByKey("BillNo", null));
 		rpt.setOID(DBAccess.GenerOID("WorkID"));
 		rpt.ResetDefaultVal(null, null, 0);
+		rpt.setFID(0);
 		rpt.InsertAsOID(rpt.getOID());
 
 
@@ -569,7 +577,6 @@ public class Dev2Interface
 	}
 	/** 
 	 删除树形结构的实体表单
-	 
 	 @param frmID
 	 @param billNo
 	 @return 
@@ -703,6 +710,23 @@ public class Dev2Interface
 		return "复制成功.";
 	}
 
+	public static DataTable DB_StartDicts()
+	{
+		String sql = "SELECT A.No,A.Name,B.Name AS SortName,A.Icon FROM Sys_MapData A, Sys_FormTree B ";
+		sql += "  WHERE  A.FK_FormTree =B.`No` and A.EntityType =2  AND A.OrgNo='" + bp.web.WebUser.getOrgNo() + "' ";
+
+		DataTable dt = DBAccess.RunSQLReturnTable(sql);
+
+		if (SystemConfig.getAppCenterDBFieldCaseModel() != FieldCaseModel.None)
+		{
+			dt.Columns.get(0).ColumnName = "No";
+			dt.Columns.get(1).ColumnName = "Name";
+			dt.Columns.get(2).ColumnName = "SortName";
+			dt.Columns.get(3).ColumnName = "Icon";
+		}
+		return dt;
+	}
+
 	/** 
 	 获得发起列表
 	 
@@ -732,15 +756,33 @@ public class Dev2Interface
 		ds.Tables.add(dtStart);
 		return ds;
 	}
+
+	/**
+	 * 近期发起的单据
+	 * @param empID
+	 * @return
+	 */
+	public static DataTable DB_Recent(String empID) throws Exception {
+		GenerBills gbs = new GenerBills();
+		QueryObject qo = new QueryObject(gbs);
+		qo.AddWhere(GenerBillAttr.Starter, WebUser.getNo());
+		qo.addAnd();
+		qo.AddWhere(GenerBillAttr.BillState, " >= ",1);
+		qo.addOrderBy("RDT");
+		qo.Top = 200;
+		qo.DoQuery();
+		return gbs.ToDataTableField();
+	}
 	/** 
 	 获得待办列表
 	 
 	 @param empID
 	 @return 
 	*/
-	public static DataTable DB_Todolist(String empID)
-	{
-		return new DataTable();
+	public static DataTable DB_Todolist(String empID) throws Exception {
+		GenerBills gbs = new GenerBills();
+		gbs.RetrieveAll();
+		return gbs.ToDataTableField();
 	}
 	/** 
 	 草稿列表

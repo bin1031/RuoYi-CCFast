@@ -1,5 +1,6 @@
 package bp.wf.httphandler;
 
+import bp.ccfast.ccmenu.Module;
 import bp.da.*;
 import bp.en.Entity;
 import bp.sys.*;
@@ -189,9 +190,9 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 	}
 	public final String Login_VerifyState() throws Exception {
 		Cookie cookie = ContextHolderUtils.getCookie(this.getClass().getName() + "_Login_Error");
-		if(cookie ==null)
+		if(cookie == null)
 			return "无需验证";
-		if (DataType.IsNullOrEmpty(cookie.getValue())==false)
+		if (DataType.IsNullOrEmpty(cookie.getValue()) == false)
 		{
 			return "err@" + Login_VerifyCode();
 		}
@@ -201,7 +202,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 
 	public final String Login_VerifyCode() throws Exception {
 		String userNo = this.GetRequestVal("TB_No");
-		;
+
 		return Verify.DrawImage(5, this.toString(), "Login_Error", "VerifyCode", userNo);
 	}
 	private boolean IsCheckCode = true;
@@ -276,7 +277,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 				gotoSystem = "";
 			}
 
-			//@hongyan. 是不是中间件.
+			//是不是中间件.
 			String val = this.GetRequestVal("IsZZJ");
 			if (DataType.IsNullOrEmpty(val) == true)
 			{
@@ -288,6 +289,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 			}
 
 			String userNo = this.GetRequestVal("TB_No");
+			WebUser.setCurrentUser(userNo);
 			if (this.isBeenLock(userNo))
 			{
 				return "err@账号已被锁定";
@@ -435,7 +437,6 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 			String token = "";
 			if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.Single)
 			{
-				Dev2Interface.Port_Login(emp.getUserID());
 				//调用登录方法.
 				if (DBAccess.IsExitsTableCol("Port_Emp", "EmpSta") == true)
 				{
@@ -445,7 +446,9 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 						return "err@该用户已经被禁用.";
 					}
 				}
-				token = Dev2Interface.Port_GenerToken("PC");
+				token = Dev2Interface.Port_GenerToken(emp.getNo(),"PC");
+				Dev2Interface.Port_Login(emp.getUserID());
+
 				//HttpContextHelper.RedisUtils.SetInHash(SystemConfig.RedisCacheKey("WebUser"), "WebUser_" + token, token);
 
 				if (gotoSystem.equals("CCFlow") == true)
@@ -457,7 +460,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 					return "url@Default.htm?Token=" + token + "&UserNo=" + emp.getUserID();
 				}
 			}
-
+			token = Dev2Interface.Port_GenerToken(emp.getNo(),"PC");
 			//设置他的组织，信息.
 			WebUser.setNo(emp.getUserID()); //登录帐号.
 			WebUser.setDeptNo(emp.getDeptNo());
@@ -465,7 +468,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 
 			//执行登录.
 			Dev2Interface.Port_Login(emp.getUserID(), emp.getOrgNo());
-			token = Dev2Interface.Port_GenerToken("PC");
+
 			//HttpContextHelper.RedisUtils.Set("WebUser_" + token, token);
 
 			return "url@Default.htm?Token=" + token + "&UserNo=" + emp.getUserID() + "&OrgNo=" + emp.getOrgNo();
@@ -618,8 +621,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 
 			if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.Single)
 			{
-				Dev2Interface.Port_Login(emp.getUserID());
-				//调用登录方法.
+
 				if (DBAccess.IsExitsTableCol("Port_Emp", "EmpSta") == true)
 				{
 					String sql = "SELECT EmpSta FROM Port_Emp WHERE No='" + emp.getNo() + "'";
@@ -628,7 +630,10 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 						return "err@该用户已经被禁用.";
 					}
 				}
-				return "url@Default.htm?Token=" + Dev2Interface.Port_GenerToken("PC") + "&UserNo=" + emp.getUserID();
+				String token = Dev2Interface.Port_GenerToken(emp.getNo(),"PC");
+				//调用登录方法.
+				Dev2Interface.Port_Login(emp.getUserID());
+				return "url@Default.htm?Token=" + token + "&UserNo=" + emp.getUserID();
 			}
 
 			//获得当前管理员管理的组织数量.
@@ -645,7 +650,8 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 				{
 					//调用登录方法.
 					Dev2Interface.Port_Login(emp.getUserID(), emp.getOrgNo());
-					return "url@Default.htm?Token=" + Dev2Interface.Port_GenerToken("PC") + "&UserNo=" + emp.getUserID() + "&OrgNo=" + emp.getOrgNo();
+					String token = Dev2Interface.Port_GenerToken(emp.getNo(),"PC");
+					return "url@Default.htm?Token=" + token + "&UserNo=" + emp.getUserID() + "&OrgNo=" + emp.getOrgNo();
 				}
 
 				for (Org org : orgs.ToJavaList())
@@ -664,9 +670,10 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 			WebUser.setDeptName(emp.getDeptText());
 
 			//执行登录.
+			String token = Dev2Interface.Port_GenerToken(emp.getNo(),"PC");
 			Dev2Interface.Port_Login(emp.getUserID(), emp.getOrgNo());
 
-			String token = Dev2Interface.Port_GenerToken("PC");
+
 
 			//判断是否是多个组织的情况.
 			if (adminers.size() == 1)
@@ -1492,6 +1499,8 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 
 		DataSet myds = new DataSet();
 
+		String isVue3 = this.GetRequestVal("isVue3");
+
 
 			///#region 构造数据容器.
 		//系统表.
@@ -1528,25 +1537,26 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		if (WebUser.getIsAdmin() == true && this.getItIsMobile() == false && SystemConfig.getCCBPMRunModel() != CCBPMRunModel.SAAS)
 		{
 
+			if(isVue3 == null) {
 				///#region 增加默认的系统.
-			DataRow dr = dtSys.NewRow();
-			dr.setValue("No", "Flows");
-			dr.setValue("Name", "流程设计");
-			dr.setValue("Icon", "");
-			dtSys.Rows.add(dr);
+				DataRow dr = dtSys.NewRow();
+				dr.setValue("No", "Flows");
+				dr.setValue("Name", "流程设计");
+				dr.setValue("Icon", "");
+				dtSys.Rows.add(dr);
 
-			dr = dtSys.NewRow();
-			dr.setValue("No", "Frms");
-			dr.setValue("Name", "表单设计");
-			dr.setValue("Icon", "");
-			dtSys.Rows.add(dr);
+				dr = dtSys.NewRow();
+				dr.setValue("No", "Frms");
+				dr.setValue("Name", "表单设计");
+				dr.setValue("Icon", "");
+				dtSys.Rows.add(dr);
 
-			dr = dtSys.NewRow();
-			dr.setValue("No", "System");
-			dr.setValue("Name", "系统管理");
-			dr.setValue("Icon", "");
-			dtSys.Rows.add(dr);
-
+				dr = dtSys.NewRow();
+				dr.setValue("No", "System");
+				dr.setValue("Name", "系统管理");
+				dr.setValue("Icon", "");
+				dtSys.Rows.add(dr);
+			}
 				///#endregion 增加默认的系统.
 
 			String sqlWhere = "";
@@ -1592,7 +1602,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		//   myds.WriteXml("c:/11.xml");
 
 
-			///#region 让第一个系统的第1个模块的默认打开的. @hongyan.
+			///#region 让第一个系统的第1个模块的默认打开的.
 		if (myds.GetTableByName("System").Rows.size() != 0)
 		{
 			//让第一个打开.

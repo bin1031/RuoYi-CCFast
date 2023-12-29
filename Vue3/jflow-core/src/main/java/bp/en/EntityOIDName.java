@@ -16,7 +16,7 @@ public abstract class EntityOIDName extends EntityOID
 		return "OID";
 	}
 	@Override
-	public String getPK_Field()
+	public String getPKField()
 	{
 		return "OID";
 	}

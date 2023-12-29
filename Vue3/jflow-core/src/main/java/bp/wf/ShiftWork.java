@@ -1,9 +1,11 @@
 package bp.wf;
 
 import bp.sys.*;
+import bp.tools.DateUtils;
 import bp.web.*;
 import bp.port.*;
 import bp.da.*;
+import bp.wf.data.CHNode;
 import bp.wf.template.*;
 import java.util.*;
 
@@ -35,18 +37,47 @@ public class ShiftWork
 		Node nd = new Node(gwf.getNodeID());
 		Work work = nd.getHisWork();
 		work.setOID(workID);
+		work.RetrieveFromDBSources();
+
+		Date dtOfShould = new Date(); // LocalDateTime.MIN;
+		//增加天数. 考虑到了节假日.
+		if (nd.getHisCHWay() == CHWay.ByTime) {
+			//按天、小时考核
+			if (nd.GetParaInt("CHWayOfTimeRole", 0) == 0) {
+				//增加天数. 考虑到了节假日.
+				//判断是修改了节点期限的天数
+				int timeLimit = nd.getTimeLimit();
+				dtOfShould = Glo.AddDayHoursSpan(new Date(), timeLimit, nd.getTimeLimitHH(), nd.getTimeLimitMM(), nd.getTWay());
+			}
+			//按照节点字段设置
+			if (nd.GetParaInt("CHWayOfTimeRole", 0) == 1) {
+				//获取设置的字段、
+				String keyOfEn = nd.GetParaString("CHWayOfTimeRoleField");
+				if (DataType.IsNullOrEmpty(keyOfEn) == true) {
+					nd.setHisCHWay(CHWay.None);
+				} else {
+					dtOfShould = DataType.ParseSysDateTime2DateTime(work.GetValByKey(keyOfEn).toString());
+				}
+			}
+		}
+
+		// 应完成日期.
+		String sdt = "";
+		if (nd.getHisCHWay() == CHWay.None)
+			sdt = "无";
+		else
+			sdt = DataType.SysDateTimeFormat(dtOfShould);
+
+		//检查被移交人是否在当前的待办列表里否？
+		GenerWorkerList gwl = new GenerWorkerList();
+		i = gwl.Retrieve(GenerWorkerListAttr.FK_Emp, emp.getUserID(), GenerWorkerListAttr.FK_Node, nd.getNodeID(), GenerWorkerListAttr.WorkID, workID);
+		if (i == 1)
+		{
+			return "err@移交失败，您所移交的人员(" + emp.getUserID() + " " + emp.getName() + ")已经在代办列表里.";
+		}
 		if (nd.getTodolistModel() == TodolistModel.Order || nd.getTodolistModel() == TodolistModel.Teamup || nd.getTodolistModel() == TodolistModel.TeamupGroupLeader)
 		{
 			/*如果是队列模式，或者是协作模式, 就直接把自己的gwl 信息更新到被移交人身上. */
-
-			//检查被移交人是否在当前的待办列表里否？
-			GenerWorkerList gwl = new GenerWorkerList();
-			i = gwl.Retrieve(GenerWorkerListAttr.FK_Emp, emp.getUserID(), GenerWorkerListAttr.FK_Node, nd.getNodeID(), GenerWorkerListAttr.WorkID, workID);
-			if (i == 1)
-			{
-				return "err@移交失败，您所移交的人员(" + emp.getUserID() + " " + emp.getName() + ")已经在代办列表里.";
-			}
-
 			//把自己的待办更新到被移交人身上.
 			String sql = "UPDATE WF_GenerWorkerlist SET IsRead=0, FK_Emp='" + emp.getUserID() + "', EmpName='" + emp.getName() + "' WHERE FK_Emp='" + WebUser.getNo() + "' AND FK_Node=" + gwf.getNodeID() + " AND WorkID=" + workID;
 			int myNum = DBAccess.RunSQL(sql);
@@ -65,7 +96,6 @@ public class ShiftWork
 
 				//把他们都删除掉.
 				mygwls.Delete(GenerWorkerListAttr.WorkID, workID, GenerWorkerListAttr.FK_Node, gwf.getNodeID());
-
 				//取出来第1个，把人员信息改变掉.
 				for (GenerWorkerList item : mygwls.ToJavaList())
 				{
@@ -76,6 +106,7 @@ public class ShiftWork
 					item.setDeptName(WebUser.getDeptName());
 
 					item.setItIsRead(false);
+					item.setSDT(sdt);
 
 					item.Insert(); //执行插入.
 					break;
@@ -90,10 +121,10 @@ public class ShiftWork
 			//移交后事件
 			String atPara1 = "@SendToEmpIDs=" + emp.getUserID();
 			String info = "@" + ExecEvent.DoNode(EventListNode.ShitAfter, nd, work, null, atPara1);
-
+			if(info == null || info.equals("@null")) info="";
 			//处理移交后发送的消息事件,发送消息.
 			PushMsgs pms1 = new PushMsgs();
-			pms1.Retrieve(PushMsgAttr.FK_Node, nd.getNodeID(), PushMsgAttr.FK_Event, EventListNode.ShitAfter, null);
+			pms1.Retrieve(PushMsgAttr.NodeID, nd.getNodeID(), PushMsgAttr.EventNo, EventListNode.ShitAfter, null);
 			for (PushMsg pm : pms1.ToJavaList())
 			{
 				pm.DoSendMessage(nd, nd.getHisWork(), null, null, null, emp.getUserID());
@@ -107,22 +138,18 @@ public class ShiftWork
 		}
 
 		//非协作模式.
-		GenerWorkerLists gwls = new GenerWorkerLists();
-		gwls.Retrieve(GenerWorkerListAttr.FK_Node, gwf.getNodeID(), GenerWorkerListAttr.WorkID, gwf.getWorkID(), null);
-		gwls.Delete(GenerWorkerListAttr.FK_Node, gwf.getNodeID(), GenerWorkerListAttr.WorkID, gwf.getWorkID());
-
-		for (GenerWorkerList item : gwls.ToJavaList())
-		{
-			item.setEmpNo(emp.getUserID());
-			item.setEmpName(emp.getName());
-			item.setItIsEnable(true);
-			item.Insert();
-			break;
-		}
+		gwl = new GenerWorkerList();
+		gwl.Retrieve(GenerWorkerListAttr.FK_Node, gwf.getNodeID(), GenerWorkerListAttr.WorkID, gwf.getWorkID(),GenerWorkerListAttr.FK_Emp,WebUser.getNo());
+		gwl.Delete();
+		gwl.setEmpNo(emp.getUserID());
+		gwl.setEmpName(emp.getName());
+		gwl.setItIsEnable(true);
+		gwl.setSDT(sdt);
+		gwl.Insert();
 
 		gwf.setWFState(WFState.Shift);
 		gwf.setTodoEmpsNum(1);
-		gwf.setTodoEmps(emp.getUserID() + "," + emp.getName() + ";");
+		gwf.setTodoEmps(gwf.getTodoEmps().replace(WebUser.getNo()+","+WebUser.getName()+";","")+ emp.getUserID() + "," + emp.getName() + ";");
 		gwf.Update();
 
 		//记录日志.
@@ -132,7 +159,9 @@ public class ShiftWork
 		//移交后事件
 		String atPara = "@SendToEmpIDs=" + emp.getUserID();
 		WorkNode wn = new WorkNode(work, nd);
-		inf1o += "@" + ExecEvent.DoNode(EventListNode.ShitAfter, wn, null, atPara);
+		String result = ExecEvent.DoNode(EventListNode.ShitAfter, wn, null, atPara);
+		if(DataType.IsNullOrEmpty(result) == false)
+			inf1o += "@" + result;
 		return inf1o;
 	}
 	/** 
@@ -159,13 +188,42 @@ public class ShiftWork
 		GenerWorkerLists gwls = new GenerWorkerLists();
 		gwls.Retrieve(GenerWorkerListAttr.FK_Node, gwf.getNodeID(), GenerWorkerListAttr.WorkID, workID, null);
 		//定义变量.
-		GenerWorkerList gwl = null;
+		GenerWorkerList gwl = new GenerWorkerList();
 
 		int i = 0;
 		//人员.
 		Node nd = new Node(gwf.getNodeID());
 		Work work = nd.getHisWork();
 		work.setOID(workID);
+		work.RetrieveFromDBSources();
+
+		Date dtOfShould = new Date(); // LocalDateTime.MIN;
+		//增加天数. 考虑到了节假日.
+		if (nd.getHisCHWay() == CHWay.ByTime) {
+			//按天、小时考核
+			if (nd.GetParaInt("CHWayOfTimeRole", 0) == 0) {
+				//增加天数. 考虑到了节假日.
+				//判断是修改了节点期限的天数
+				int timeLimit = nd.getTimeLimit();
+				dtOfShould = Glo.AddDayHoursSpan(new Date(), timeLimit, nd.getTimeLimitHH(), nd.getTimeLimitMM(), nd.getTWay());
+			}
+			//按照节点字段设置
+			if (nd.GetParaInt("CHWayOfTimeRole", 0) == 1) {
+				//获取设置的字段、
+				String keyOfEn = nd.GetParaString("CHWayOfTimeRoleField");
+				if (DataType.IsNullOrEmpty(keyOfEn) == true) {
+					nd.setHisCHWay(CHWay.None);
+				} else {
+					dtOfShould = DataType.ParseSysDateTime2DateTime(work.GetValByKey(keyOfEn).toString());
+				}
+			}
+		}
+		// 应完成日期.
+		String sdt = "";
+		if (nd.getHisCHWay() == CHWay.None)
+			sdt = "无";
+		else
+			sdt = DataType.SysDateTimeFormat(dtOfShould);
 
 		String info = null;
 		String[] strs = toEmps.split("[,]", -1);
@@ -185,16 +243,17 @@ public class ShiftWork
 					continue;
 				}
 
-				if (i == 0)
+				/*if (i == 0)
 				{
 					return "";
-				}
+				}*/
 
 				//写入移交数据.
 				gwl = (GenerWorkerList)gwls.get(0);
 				gwl.setEmpNo(emp.getUserID());
 				gwl.setEmpName(emp.getName());
 				gwl.setPassInt(0);
+				gwl.setSDT(sdt);
 				gwl.Insert();
 
 				//记录日志.
@@ -203,10 +262,14 @@ public class ShiftWork
 				//移交后事件
 				String atPara1 = "@SendToEmpIDs=" + emp.getUserID();
 				info += "@" + ExecEvent.DoNode(EventListNode.ShitAfter, nd, work, null, atPara1);
+				String result = ExecEvent.DoNode(EventListNode.ShitAfter, nd, work, null, atPara1);
+				if(DataType.IsNullOrEmpty(result) == false)
+					info += "@" + result;
+
 
 				//处理移交后发送的消息事件,发送消息.
 				PushMsgs pms1 = new PushMsgs();
-				pms1.Retrieve(PushMsgAttr.FK_Node, nd.getNodeID(), PushMsgAttr.FK_Event, EventListNode.ShitAfter, null);
+				pms1.Retrieve(PushMsgAttr.NodeID, nd.getNodeID(), PushMsgAttr.EventNo, EventListNode.ShitAfter, null);
 				for (PushMsg pm : pms1.ToJavaList())
 				{
 					pm.DoSendMessage(nd, nd.getHisWork(), null, null, null, emp.getUserID());
@@ -222,6 +285,7 @@ public class ShiftWork
 			gwl.setEmpNo(emp.getUserID());
 			gwl.setEmpName(emp.getName());
 			gwl.setPassInt(0);
+			gwl.setSDT(sdt);
 			gwl.Insert();
 		}
 
@@ -250,7 +314,9 @@ public class ShiftWork
 		//移交后事件.
 		String atPara = "@SendToEmpIDs=" + toEmps;
 		WorkNode wn = new WorkNode(work, nd);
-		info += "@" + ExecEvent.DoNode(EventListNode.ShitAfter, wn, null, atPara);
+		String result = ExecEvent.DoNode(EventListNode.ShitAfter, wn, null, atPara);
+		if(DataType.IsNullOrEmpty(result) == false)
+			info += "@" + result;
 		return info;
 	}
 	/** 
@@ -278,48 +344,57 @@ public class ShiftWork
 		wn.AddToTrack(ActionType.UnShift, WebUser.getNo(), WebUser.getName(), nd.getNodeID(), nd.getName(), "撤消移交");
 
 		//删除撤销信息.
-		DBAccess.RunSQL("DELETE FROM WF_ShiftWork WHERE WorkID=" + workid + " AND FK_Node=" + gwf.getNodeID());
+		//DBAccess.RunSQL("DELETE FROM WF_ShiftWork WHERE WorkID=" + workid + " AND FK_Node=" + gwf.getNodeID());
 
 		//更新流程主表字段信息
 		gwf.setWFState(WFState.Runing);
-		gwf.Update();
-
+		//gwf.Update();
+		String sql="";
 		if (wls.size() == 1)
 		{
 			GenerWorkerList wl = (GenerWorkerList)wls.get(0);
-			wl.setEmpNo(WebUser.getNo());
-			wl.setEmpName(WebUser.getName());
-			wl.setItIsEnable(true);
-			wl.setItIsPass(false);
-			wl.Update();
+			sql = "UPDATE WF_GenerWorkerList SET " +
+					"FK_Emp = '" + WebUser.getNo() + "', " +
+					"FK_EmpText = '" + WebUser.getName() + "', " +
+					"IsEnable = 1, " +
+					"IsPass = 0 " +
+					" WHERE WorkID = " + workid + " AND FK_Emp = '" + wl.getEmpNo() + "' AND FK_Node = " + gwf.getNodeID();
+			DBAccess.RunSQL(sql);
+			gwf.setTodoEmps(WebUser.getNo() + "," + WebUser.getName() + ";");
+			gwf.Update();
 			return "@撤消移交成功。";
 		}
 
 		GenerWorkerList mywl = null;
-		for (GenerWorkerList wl : wls.ToJavaList())
-		{
-			if (Objects.equals(wl.getEmpNo(), WebUser.getNo()))
+		//获取移交的人员信息
+		String trackTable = "ND" + Integer.parseInt(gwf.getFlowNo()) + "Track";
+		sql = "SELECT EmpTo From " + trackTable + " WHERE ActionType=3 AND WorkID=" + gwf.getWorkID() + " AND NDFrom=" + gwf.getNodeID() + " AND EmpFrom='" + WebUser.getNo() + "'";
+		DataTable dt = DBAccess.RunSQLReturnTable(sql);
+		for(DataRow dr : dt.Rows){
+			for (GenerWorkerList wl : wls.ToJavaList())
 			{
-				wl.setEmpNo(WebUser.getNo());
-				wl.setEmpName(WebUser.getName());
-				wl.setItIsEnable(true);
-				wl.setItIsPass(false);
-				wl.Update();
-				mywl = wl;
+				if (wl.getEmpNo().equals(WebUser.getNo()))
+				{
+					mywl = wl;
+					wl.Delete();
+					continue;
+				}
+				if (wl.getEmpNo().equals(dr.getValue(0).toString()))
+				{
+					mywl = wl;
+					wl.Delete();
+					gwf.setTodoEmps(gwf.getTodoEmps().replace(wl.getEmpNo() + "," + wl.getEmpName() + ";", ""));
+					break;
+				}
 			}
-			else
-			{
-				wl.Delete();
-			}
-		}
-		if (mywl != null)
-		{
-			return "@撤消移交成功";
 		}
 
-		GenerWorkerList wk = (GenerWorkerList)wls.get(0);
+		if (mywl == null)
+			return "err@撤消移交失败，没有找到移交人的待办";
+		gwf.setTodoEmps(gwf.getTodoEmps()+WebUser.getNo() + "," + WebUser.getName() + ";");
+		gwf.Update();
 		GenerWorkerList wkNew = new GenerWorkerList();
-		wkNew.Copy(wk);
+		wkNew.Copy(mywl);
 		wkNew.setEmpNo(WebUser.getNo());
 		wkNew.setEmpName(WebUser.getName());
 		wkNew.setItIsEnable(true);

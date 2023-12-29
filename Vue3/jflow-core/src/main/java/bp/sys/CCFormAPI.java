@@ -338,7 +338,10 @@ public class CCFormAPI
 				FrmRB rb = new FrmRB();
 				rb.setFrmID(ma.getFrmID());
 				rb.setKeyOfEn(ma.getKeyOfEn());
-				rb.setIntKey(item.getIntKey());
+				if(DataType.IsNullOrEmpty(item.getStrKey())==false)
+					rb.setIntKey(item.getStrKey());
+				else
+					rb.setIntKey(String.valueOf(item.getIntKey()));
 				rb.setMyPK(rb.getFrmID() + "_" + rb.getKeyOfEn() + "_" + rb.getIntKey());
 				rb.RetrieveFromDBSources();
 
@@ -439,7 +442,10 @@ public class CCFormAPI
 			rb.setEnumKey(ma.getUIBindKey());
 
 			rb.setLab(item.getLab());
-			rb.setIntKey(item.getIntKey());
+			if(DataType.IsNullOrEmpty(item.getStrKey())==false)
+				rb.setIntKey(item.getStrKey());
+			else
+				rb.setIntKey(String.valueOf(item.getIntKey()));
 			//rb.X = ma.X;
 			////让其变化y值.
 			//rb.Y = ma.Y + idx * 30;
@@ -1358,7 +1364,7 @@ public class CCFormAPI
 		}
 
 		//单.
-		name = name.replace("单", "Dan");
+		//name = name.replace("单", "Dan");
 
 		try
 		{

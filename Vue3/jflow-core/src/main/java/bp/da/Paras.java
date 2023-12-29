@@ -302,6 +302,8 @@ public class Paras extends ArrayList<Para>
 							+ p.ParaName + ",", "'" + p.val.toString() + "',");
 				} else
 				{
+					if(p.val == null)
+						p.val = "";
 					mysql = mysql.replace(SystemConfig.getAppCenterDBVarStr()
 							+ p.ParaName, "'" + p.val.toString() + "',");
 				}

@@ -696,9 +696,9 @@ public class BtnLab extends Entity
 		map.AddBoolean(BtnAttr.SaveEnable, true, "是否启用", true, true);
 		map.SetHelperUrl(BtnAttr.SaveLab, "https://gitee.com/opencc/JFlow/wikis/pages/preview?sort_id=3577137&doc_id=31094"); //增加帮助
 
-		//map.AddTBString(BtnAttr.CCLab, "抄送", "抄送按钮标签", true, false, 0, 50, 10);
-		//map.AddDDLSysEnum(NodeAttr.CCRole, 0, "抄送规则", true, true, NodeAttr.CCRole,
-		// "@0=不能抄送@1=手工抄送@2=自动抄送@3=手工与自动@4=按表单SysCCEmps字段计算@5=在发送前打开抄送窗口");
+		map.AddTBString(BtnAttr.CCLab, "抄送", "抄送按钮标签", false, false, 0, 50, 10);
+		map.AddDDLSysEnum(NodeAttr.CCRole, 0, "抄送规则", false, true, NodeAttr.CCRole,
+		 "@0=不能抄送@1=手工抄送@2=自动抄送@3=手工与自动@4=按表单SysCCEmps字段计算@5=在发送前打开抄送窗口");
 		//map.SetHelperUrl(BtnAttr.CCLab, "https://gitee.com/opencc/JFlow/wikis/pages/preview?sort_id=3579867&doc_id=31094"); //增加帮助.
 
 		map.AddTBString(BtnAttr.QRCodeLab, "二维码", "二维码标签", true, false, 0, 50, 10);
@@ -998,15 +998,15 @@ public class BtnLab extends Entity
 
 
 			///#region 会签按钮.
-		map.AddGroupAttr("会签", "");
-		map.AddTBString(BtnAttr.HuiQianLab, "会签", "按钮标签", true, false, 0, 50, 10);
-		map.AddDDLSysEnum(BtnAttr.HuiQianRole, 0, "会签模式", true, true, BtnAttr.HuiQianRole, "@0=不启用@1=协作(同事)模式@4=组长(领导)模式");
+		map.AddGroupAttr("加签", "");
+		map.AddTBString(BtnAttr.HuiQianLab, "加签", "按钮标签", true, false, 0, 50, 10);
+		map.AddDDLSysEnum(BtnAttr.HuiQianRole, 0, "加签模式", true, true, BtnAttr.HuiQianRole, "@0=不启用@1=协作(同事)模式@4=组长(领导)模式");
 		map.SetHelperUrl(BtnAttr.HuiQianLab, "https://gitee.com/opencc/JFlow/wikis/pages/preview?sort_id=3979976&doc_id=31094");
 		//map.AddDDLSysEnum(BtnAttr.IsCanAddHuiQianer, 0, "协作模式被加签的人处理规则", true, true, BtnAttr.IsCanAddHuiQianer,
 		//   "0=不允许增加其他协作人@1=允许增加协作人", false);
-		map.AddTBString(BtnAttr.AddLeaderLab, "加主持人", "加主持人", true, false, 0, 50, 10);
+		map.AddTBString(BtnAttr.AddLeaderLab, "加组长", "加组长", true, false, 0, 50, 10);
 		map.AddBoolean(BtnAttr.AddLeaderEnable, false, "是否启用", true, true);
-		map.AddDDLSysEnum(BtnAttr.HuiQianLeaderRole, 0, "组长会签规则", true, true, BtnAttr.HuiQianLeaderRole, "0=只有一个组长@1=最后一个组长发送@2=任意组长可以发送");
+		map.AddDDLSysEnum(BtnAttr.HuiQianLeaderRole, 0, "组长加签规则", true, true, BtnAttr.HuiQianLeaderRole, "0=只有一个组长@1=最后一个组长发送@2=任意组长可以发送");
 
 			///#endregion
 

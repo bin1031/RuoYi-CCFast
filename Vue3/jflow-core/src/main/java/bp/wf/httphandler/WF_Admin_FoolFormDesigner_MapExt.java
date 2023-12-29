@@ -837,8 +837,8 @@ public class WF_Admin_FoolFormDesigner_MapExt extends bp.difference.handler.Dire
 
 		//字段值.
 		FrmRBs rbs = new FrmRBs();
-		rbs.Retrieve(FrmRBAttr.FrmID, this.getFrmID(), FrmRBAttr.KeyOfEn, this.getKeyOfEn(), null);
-		if (rbs.isEmpty())
+		rbs.Retrieve(FrmRBAttr.FrmID, this.getFrmID(), FrmRBAttr.KeyOfEn, this.getKeyOfEn() ,FrmRBAttr.IntKey);
+		if (rbs.size() == 0)
 		{
 			//如果是枚举类型
 			if (attr.getLGType() == FieldTypeS.Enum)
@@ -848,7 +848,7 @@ public class WF_Admin_FoolFormDesigner_MapExt extends bp.difference.handler.Dire
 				FrmRB rb = new FrmRB();
 				rb.setFrmID(this.getFrmID());
 				rb.setKeyOfEn(this.getKeyOfEn());
-				rb.setIntKey(-1);
+				rb.setIntKey("-1");
 				rb.setLab("--无(不选择)--");
 				rb.setEnumKey(attr.getUIBindKey());
 				rb.Insert(); //插入数据.
@@ -859,7 +859,10 @@ public class WF_Admin_FoolFormDesigner_MapExt extends bp.difference.handler.Dire
 					rb = new FrmRB();
 					rb.setFrmID(this.getFrmID());
 					rb.setKeyOfEn(this.getKeyOfEn());
-					rb.setIntKey(se.getIntKey());
+					if(DataType.IsNullOrEmpty(se.getStrKey())==false)
+						rb.setIntKey(se.getStrKey());
+					else
+						rb.setIntKey(String.valueOf(se.getIntKey()));
 					rb.setLab(se.getLab());
 					rb.setEnumKey(attr.getUIBindKey());
 					rb.Insert(); //插入数据.
@@ -873,7 +876,7 @@ public class WF_Admin_FoolFormDesigner_MapExt extends bp.difference.handler.Dire
 					FrmRB rb = new FrmRB();
 					rb.setFrmID(this.getFrmID());
 					rb.setKeyOfEn(this.getKeyOfEn());
-					rb.setIntKey(Integer.parseInt(row.get("No").toString()));
+					rb.setIntKey(row.get("No").toString());
 					rb.setLab(row.get("Name").toString());
 					rb.setEnumKey(attr.getUIBindKey());
 					rb.Insert(); //插入数据.
@@ -886,7 +889,7 @@ public class WF_Admin_FoolFormDesigner_MapExt extends bp.difference.handler.Dire
 				FrmRB rb = new FrmRB();
 				rb.setFrmID(this.getFrmID());
 				rb.setKeyOfEn(this.getKeyOfEn());
-				rb.setIntKey(0);
+				rb.setIntKey("0");
 				rb.setLab("否");
 				rb.setEnumKey(attr.getUIBindKey());
 				rb.Insert(); //插入数据.
@@ -894,14 +897,48 @@ public class WF_Admin_FoolFormDesigner_MapExt extends bp.difference.handler.Dire
 				rb = new FrmRB();
 				rb.setFrmID(this.getFrmID());
 				rb.setKeyOfEn(this.getKeyOfEn());
-				rb.setIntKey(1);
+				rb.setIntKey("1");
 				rb.setLab("是");
 				rb.setEnumKey(attr.getUIBindKey());
 				rb.Insert(); //插入数据.
 
 			}
 
-			rbs.Retrieve(FrmRBAttr.FrmID, this.getFrmID(), FrmRBAttr.KeyOfEn, this.getKeyOfEn(), null);
+			rbs.Retrieve(FrmRBAttr.FrmID, this.getFrmID(), FrmRBAttr.KeyOfEn, this.getKeyOfEn(),FrmRBAttr.IntKey);
+		}
+
+		//枚举值的情况
+		if (rbs.size() != 0)
+		{
+			if (attr.getLGType() == FieldTypeS.Enum)
+			{
+				SysEnums ses = new SysEnums(attr.getUIBindKey());
+				if (rbs.size() < ses.size())
+				{
+					for(SysEnum se : ses.ToJavaList())
+					{
+						FrmRB rb = null;
+						String intKey = String.valueOf(se.getIntKey());
+						if(DataType.IsNullOrEmpty(se.getStrKey())==false)
+							intKey = se.getStrKey();
+						Entity en = rbs.GetEntityByKey(this.getFrmID() + "_" + this.getKeyOfEn() + "_" + intKey);
+						if(en!=null)
+							rb = (FrmRB)en;
+						if(rb == null)
+						{
+							rb = new FrmRB();
+							rb.setFrmID(this.getFrmID());
+							rb.setKeyOfEn(this.getKeyOfEn());
+							rb.setIntKey(intKey);
+							rb.setLab(se.getLab());
+							rb.setEnumKey(attr.getUIBindKey());
+							rb.Insert(); //插入数据.
+
+						}
+					}
+					rbs.Retrieve(FrmRBAttr.FrmID, this.getFrmID(), FrmRBAttr.KeyOfEn, this.getKeyOfEn(), FrmRBAttr.IntKey);
+				}
+			}
 		}
 
 		//加入单选按钮.

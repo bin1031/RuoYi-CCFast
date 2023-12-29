@@ -280,6 +280,9 @@ public class CCList extends EntityMyPK
 		map.AddTBString(CCListAttr.Domain, null, "Domain", true, true, 0, 50, 10, true);
 		map.AddTBString(CCListAttr.OrgNo, null, "OrgNo", true, true, 0, 50, 10, true);
 
+		map.AddTBInt(CCListAttr.NodeIDCC, 0, "抄送到节点ID", true, true); //工作节点.
+		map.AddTBString(CCListAttr.NodeIDCCName, null, "抄送到节点名称", true, true, 0, 50, 10, true);
+
 		this.set_enMap(map);
 		return this.get_enMap();
 	}

@@ -129,14 +129,9 @@ public class User extends EntityNoName
 	 @return 是否匹配成功
 	*/
 	public final boolean CheckPass(String pass) throws Exception {
-		//启用加密
-		if (bp.difference.SystemConfig.getIsEnablePasswordEncryption() == true)
-		{
-			pass = bp.tools.MD5Utill.MD5Encode(pass, "UTF8");
-		}
 
 		/*使用数据库校验.*/
-		if (this.getPass().equals(pass) == true)
+		if (this.getPass().toLowerCase().equals(pass.toLowerCase()) == true)
 		{
 			return true;
 		}

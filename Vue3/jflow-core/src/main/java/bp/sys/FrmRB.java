@@ -61,10 +61,10 @@ public class FrmRB extends EntityMyPK
 	public final void setKeyOfEn(String value){
 		this.SetValByKey(FrmRBAttr.KeyOfEn, value);
 	}
-	public final int getIntKey()  {
-		return this.GetValIntByKey(FrmRBAttr.IntKey);
+	public final String getIntKey()  {
+		return this.GetValStringByKey(FrmRBAttr.IntKey);
 	}
-	public final void setIntKey(int val){
+	public final void setIntKey(String val){
 		this.SetValByKey(FrmRBAttr.IntKey, val);
 	}
 
@@ -122,7 +122,7 @@ public class FrmRB extends EntityMyPK
 		map.AddTBString(FrmRBAttr.KeyOfEn, "", "字段", true, false, 0, 200, 20);
 		map.AddTBString(FrmRBAttr.EnumKey, "", "枚举值", true, false, 0, 30, 20);
 		map.AddTBString(FrmRBAttr.Lab, "", "标签", true, false, 0, 500, 20);
-		map.AddTBInt(FrmRBAttr.IntKey, 0, "IntKey", true, false);
+		map.AddTBString(FrmRBAttr.IntKey, "0", "IntKey", true, false, 0, 500, 20);
 		map.AddTBInt(MapAttrAttr.UIIsEnable, 0, "是否启用", true, false);
 
 		//要执行的脚本.

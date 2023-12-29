@@ -160,7 +160,8 @@ public class SysEnum extends EntityMyPK
 
 		map.AddTBString(SysEnumMainAttr.OrgNo, null, "OrgNo", true, false, 0, 50, 8);
 		map.AddTBString(SysEnumAttr.StrKey, null, "StrKey", true, false, 1, 100, 8);
-
+		//新增属性
+		map.AddTBString(SysEnumAttr.RefPK, null, "RefPK", true, false, 0, 100, 8);
 		this.set_enMap(map);
 		return this.get_enMap();
 	}
@@ -237,7 +238,10 @@ public class SysEnum extends EntityMyPK
 				frmrb.setKeyOfEn(this.getEnumKey());
 				frmrb.setEnumKey(this.getEnumKey());
 				frmrb.setLab(this.getLab());
-				frmrb.setIntKey(this.getIntKey());
+				if(DataType.IsNullOrEmpty(this.getStrKey())==false)
+					frmrb.setIntKey(this.getStrKey());
+				else
+					frmrb.setIntKey(String.valueOf(this.getIntKey()));
 				frmrb.Insert();
 			}
 

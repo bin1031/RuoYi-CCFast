@@ -178,6 +178,11 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 	public final Node getCurrND() throws Exception {
 		if (_currNode == null)
 		{
+			if (this.getNodeID() == 0)
+			{
+				_currNode = new Node(this.getHisGenerWorkFlow().getNodeID());
+				return _currNode;
+			}
 			_currNode = new Node(this.getNodeID());
 		}
 		return _currNode;
@@ -794,11 +799,15 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 	*/
 	public final String MyView_Init() throws Exception {
 		//获得注册实体.
-		GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
-		if (gwf.getWFState() == WFState.Delete)
-		{
+		GenerWorkFlow gwf = new GenerWorkFlow();
+		gwf.setWorkID(this.getWorkID());
+		if(gwf.RetrieveFromDBSources()==0){
 			return "err@当前流程已经删除无法查看.";
 		}
+		/*if (gwf.getWFState() == WFState.Delete)
+		{
+			return "err@当前流程已经删除无法查看.";
+		}*/
 
 		if (gwf.getWFState() == WFState.Blank)
 		{
@@ -1614,7 +1623,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 
 			}
 
-			ds = CCFlowAPI.GenerWorkNode(this.getFlowNo(), this.getCurrND(), workID, this.getFID(), WebUser.getNo(), this.getWorkID(), "1", true);
+			ds = CCFlowAPI.GenerWorkNode(this.getFlowNo(), this.getCurrND(), workID, this.getFID(), WebUser.getNo(), this.getWorkID(), "1", true,"H5");
 
 
 				///#region 如果是移动应用就考虑多表单的问题.

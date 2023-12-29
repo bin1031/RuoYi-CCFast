@@ -17,6 +17,7 @@ import java.awt.image.BufferedImage;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLDecoder;
+import java.nio.file.Files;
 import java.text.SimpleDateFormat;
 import java.util.*;
 import java.io.*;
@@ -323,17 +324,17 @@ public class CCMobile_CCForm extends bp.difference.handler.DirectoryPageBase
 			///#endregion 文件上传的iis服务器上 or db数据库里.
 
 
-			///#region 保存到数据库 / FTP服务器上.
-		if (athDesc.getAthSaveWay() == AthSaveWay.FTPServer)
+			///#region 保存到数据库 / FTP服务器上 / OSS服务器上.
+		if (athDesc.getAthSaveWay() == AthSaveWay.FTPServer || athDesc.getAthSaveWay() == AthSaveWay.OSS)
 		{
 			String guid = DBAccess.GenerGUID(0, null, null);
 
 			//把文件临时保存到一个位置.
-			String temp = SystemConfig.getPathOfTemp() + "" + guid + ".tmp";
+			String temp = SystemConfig.getPathOfTemp() + guid + ".tmp";
 
 			if (fileEncrypt == true)
 			{
-				String strtmp = SystemConfig.getPathOfTemp() + "" + guid + "_Desc" + ".tmp";
+				String strtmp = SystemConfig.getPathOfTemp() + guid + "_Desc" + ".tmp";
 				Base64StrToImage(fileSoruce, strtmp);
 				AesEncodeUtil.encryptFile(strtmp, temp); //加密
 				(new File(strtmp)).delete(); //删除临时文件
@@ -393,6 +394,19 @@ public class CCMobile_CCForm extends bp.difference.handler.DirectoryPageBase
 				ftpUtil.releaseConnection();
 				//设置路径.
 				dbUpload.setFileFullName(ny + "//" + athDesc.getFrmID() + "//" + guid + "." + dbUpload.getFileExts());
+				dbUpload.Insert();
+				(new File(temp)).delete();
+			}
+			// 文件上传到OSS服务器上
+			if(athDesc.getAthSaveWay() == AthSaveWay.OSS)
+			{
+				SimpleDateFormat sdf = new SimpleDateFormat("yyyy_MM");
+				String ny = sdf.format(new Date());
+				String fName = ny + File.separator + athDesc.getFrmID() + File.separator + guid + "." + dbUpload.getFileExts();
+				//调用OSS工具类上传
+				OSSUploadFileUtils.uploadFile(fName, Files.newInputStream(new File(temp).toPath()));
+				//设置路径.
+				dbUpload.setFileFullName(fName);
 				dbUpload.Insert();
 				(new File(temp)).delete();
 			}
@@ -748,7 +762,7 @@ public class CCMobile_CCForm extends bp.difference.handler.DirectoryPageBase
 			}
 			savePath = savePath + "/" + fileName + ".png";
 		}
-		if (athDesc.getAthSaveWay() == AthSaveWay.FTPServer)
+		if (athDesc.getAthSaveWay() == AthSaveWay.FTPServer || athDesc.getAthSaveWay() == AthSaveWay.OSS)
 		{
 			savePath = SystemConfig.getPathOfTemp() + fileName + ".tmp";
 		}
@@ -764,6 +778,14 @@ public class CCMobile_CCForm extends bp.difference.handler.DirectoryPageBase
 			// 把文件放在FTP服务器上去.
 			ftpUtil.uploadFile( fileName + ".png",savePath);
 			ftpUtil.releaseConnection();
+		}
+
+		//文件上传到OSS服务器上
+		if(athDesc.getAthSaveWay() == AthSaveWay.OSS)
+		{
+			String fName = ny + File.separator + athDesc.getFrmID() + File.separator + fileName + ".png";
+			//调用OSS工具类上传
+			OSSUploadFileUtils.uploadFile(fName, Files.newInputStream(new File(savePath).toPath()));
 		}
 		File info = new File(savePath);
 		FrmAttachmentDB dbUpload = new FrmAttachmentDB();
@@ -794,6 +816,10 @@ public class CCMobile_CCForm extends bp.difference.handler.DirectoryPageBase
 		if (athDesc.getAthSaveWay() == AthSaveWay.FTPServer)
 		{
 			dbUpload.setFileFullName(ny + "//" + athDesc.getFrmID() + "//" + fileName + ".png");
+		}
+		if (athDesc.getAthSaveWay() == AthSaveWay.OSS)
+		{
+			dbUpload.setFileFullName(ny + File.separator + athDesc.getFrmID() + File.separator + fileName + ".png");
 		}
 		dbUpload.Insert();
 

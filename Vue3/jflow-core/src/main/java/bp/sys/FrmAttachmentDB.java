@@ -5,6 +5,10 @@ import bp.difference.*;
 import bp.en.*;
 import bp.en.Map;
 import bp.tools.FtpUtil;
+import com.aliyun.oss.OSS;
+import com.aliyun.oss.OSSClientBuilder;
+import com.aliyun.oss.OSSException;
+import com.aliyun.oss.model.OSSObject;
 
 import java.io.*;
 
@@ -200,7 +204,7 @@ public class FrmAttachmentDB extends EntityMyPK
 		return this.GetValFloatByKey(FrmAttachmentDBAttr.FileSize);
 	}
 	public final void setFileSize(float value){
-		this.SetValByKey(FrmAttachmentDBAttr.FileSize, value / 1024);
+		this.SetValByKey(FrmAttachmentDBAttr.FileSize, Float.parseFloat(String.format("%.2f", value/1024)));
 	}
 	/** 
 	 是否锁定行?
@@ -313,6 +317,73 @@ public class FrmAttachmentDB extends EntityMyPK
 		return this.get_enMap();
 	}
 
+	/**
+	 * 从OSS下载文件到临时文件中
+	 * @return 下载的文件
+	 * @throws Exception
+	 */
+	private String MakeFullFileFromOSS() throws Exception {
+		String pathOfTemp = SystemConfig.getPathOfTemp();
+		if ((new File(pathOfTemp)).isDirectory() == false)
+		{
+			(new File(pathOfTemp)).mkdirs();
+		}
+
+		String tempFile = pathOfTemp + DBAccess.GenerGUID() + "." + this.getFileExts();
+		if ((new File(tempFile)).isFile() == true)
+		{
+			(new File(tempFile)).delete();
+		}
+
+		// 创建OSSClient实例。
+		OSS ossClient = new OSSClientBuilder().build(bp.difference.SystemConfig.getOSSEndpoint()
+				, bp.difference.SystemConfig.getOSSAccessKeyId(), bp.difference.SystemConfig.getOSSAccessKeySecret());
+		try {
+			//转换路径
+			this.setFileFullName(this.getFileFullName().replace("//","/"));
+			// ossObject包含文件所在的存储空间名称、文件名称、文件元信息以及一个输入流。
+			OSSObject ossObject = ossClient.getObject(bp.difference.SystemConfig.getOSSBucketName(), this.getFileFullName());
+
+			// 读取文件内容。
+			//System.out.println("Object content:");
+			BufferedReader reader = new BufferedReader(new InputStreamReader(ossObject.getObjectContent()));
+			BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile));
+			while (true) {
+				String line = reader.readLine();
+				if (line == null) break;
+
+				writer.write(line);
+				writer.newLine(); // 写入换行符
+				//System.out.println("\n" + line);
+			}
+			// 数据读取完成后，获取的流必须关闭，否则会造成连接泄漏，导致请求无连接可用，程序无法正常工作。
+			reader.close();
+			writer.close();
+			// ossObject对象使用完毕后必须关闭，否则会造成连接泄漏，导致请求无连接可用，程序无法正常工作。
+			ossObject.close();
+
+		} catch (OSSException oe) {
+			String err = "捕获到OSSException，这意味着您的请求发送到OSS，但由于某种原因被错误响应拒绝。";
+			err += "\nError Message:" + oe.getErrorMessage();
+			err += "\nError Code:" + oe.getErrorCode();
+			err += "\nRequest ID:" + oe.getRequestId();
+			err += "\nHost ID:" + oe.getHostId();
+			Log.DebugWriteError(err);
+			throw new RuntimeException(err);
+		} catch (Throwable ce) {
+			String err = "捕获到ClientException，这意味着客户端在尝试与OSS通信时遇到了严重的内部问题，例如无法访问网络。";
+			err += "\nError Message:" + ce.getMessage();
+			Log.DebugWriteError(err);
+			throw new RuntimeException(err);
+		} finally {
+			if (ossClient != null) {
+				ossClient.shutdown();
+			}
+		}
+
+		return tempFile;
+	}
+
 	/** 
 	 生成文件.
 	 
@@ -405,6 +476,11 @@ public class FrmAttachmentDB extends EntityMyPK
 		if (saveWay == bp.sys.AthSaveWay.FTPServer)
 		{
 			return this.MakeFullFileFromFtp();
+		}
+
+		if (saveWay == bp.sys.AthSaveWay.OSS)
+		{
+			return this.MakeFullFileFromOSS();
 		}
 
 		if (saveWay == bp.sys.AthSaveWay.DB)

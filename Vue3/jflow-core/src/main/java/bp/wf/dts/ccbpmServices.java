@@ -114,7 +114,7 @@ public class ccbpmServices extends Method
 
 			//判断流程是否设置逾期消息
 			PushMsg pushMsg = new PushMsg();
-			int count = pushMsg.Retrieve(PushMsgAttr.FK_Flow, fk_flow, PushMsgAttr.FK_Node, 0, PushMsgAttr.FK_Event, EventListNode.FlowOverDue);
+			int count = pushMsg.Retrieve(PushMsgAttr.FlowNo, fk_flow, PushMsgAttr.NodeID, 0, PushMsgAttr.EventNo, EventListNode.FlowOverDue);
 			if (count != 0)
 			{
 				Node node = new Node(fk_node);
@@ -142,7 +142,7 @@ public class ccbpmServices extends Method
 			String title = dr.getValue("Title") + "";
 			//判断流程是否设置逾期消息
 			PushMsg pushMsg = new PushMsg();
-			int count = pushMsg.Retrieve(PushMsgAttr.FK_Flow, fk_flow, PushMsgAttr.FK_Node, 0, PushMsgAttr.FK_Event, EventListNode.FlowWarning);
+			int count = pushMsg.Retrieve(PushMsgAttr.FlowNo, fk_flow, PushMsgAttr.NodeID, 0, PushMsgAttr.EventNo, EventListNode.FlowWarning);
 			if (count != 0)
 			{
 				Node node = new Node(fk_node);
@@ -176,7 +176,7 @@ public class ccbpmServices extends Method
 				continue;
 			}
 			PushMsgs pushMsgs = new PushMsgs();
-			int count = pushMsgs.Retrieve(PushMsgAttr.FK_Flow, node.getFlowNo(), PushMsgAttr.FK_Node, node.getNodeID(), PushMsgAttr.FK_Event, EventListNode.NodeWarning, null);
+			int count = pushMsgs.Retrieve(PushMsgAttr.FlowNo, node.getFlowNo(), PushMsgAttr.NodeID, node.getNodeID(), PushMsgAttr.EventNo, EventListNode.NodeWarning, null);
 			int maxHour = 0;
 			int minHour = 0;
 			if (count != 0)
@@ -282,7 +282,7 @@ public class ccbpmServices extends Method
 
 					///#region 启动逾期消息设置
 				PushMsgs pushMsgs = new PushMsgs();
-				int count = pushMsgs.Retrieve(PushMsgAttr.FK_Flow, node.getFlowNo(), PushMsgAttr.FK_Node, node.getNodeID(), PushMsgAttr.FK_Event, EventListNode.NodeOverDue, null);
+				int count = pushMsgs.Retrieve(PushMsgAttr.FlowNo, node.getFlowNo(), PushMsgAttr.NodeID, node.getNodeID(), PushMsgAttr.EventNo, EventListNode.NodeOverDue, null);
 				int maxDay = 0;
 				int minDay = 0;
 				if (count != 0)

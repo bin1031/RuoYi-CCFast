@@ -33,7 +33,25 @@ public class StationTypes extends EntitiesNoName
 
 
 		///#region 查询..
-	/** 
+
+	@Override
+	public int RetrieveAllFromDBSource() throws Exception {
+		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+		{
+			return super.RetrieveAllFromDBSource("Idx");
+		}
+
+		//角色(岗位)体系设置: @0=每套组织都有自己的角色(岗位)体系@1=所有的组织共享一套角色(岗位)体系
+		if (SystemConfig.getGroupStationModel() == 1)
+		{
+			return super.RetrieveAllFromDBSource("Idx");
+		}
+
+		//按照orgNo查询.
+		return this.Retrieve("OrgNo", bp.web.WebUser.getOrgNo(), "Idx");
+	}
+
+	/**
 	 查询全部
 	 
 	 @return 
@@ -54,7 +72,27 @@ public class StationTypes extends EntitiesNoName
 		//按照orgNo查询.
 		return this.Retrieve("OrgNo", bp.web.WebUser.getOrgNo(), "Idx");
 	}
+	/**
+	 查询全部
 
+	 @return
+	 */
+	@Override
+	public int RetrieveAll(String idx) throws Exception {
+		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+		{
+			return super.RetrieveAll(idx);
+		}
+
+		//集团模式下的角色体系: @0=每套组织都有自己的角色体系@1=所有的组织共享一套岗则体系.
+		if (SystemConfig.getGroupStationModel() == 1)
+		{
+			return super.RetrieveAll(idx);
+		}
+
+		//按照orgNo查询.
+		return this.Retrieve("OrgNo", bp.web.WebUser.getOrgNo(), idx);
+	}
 		///#endregion 查询..
 
 

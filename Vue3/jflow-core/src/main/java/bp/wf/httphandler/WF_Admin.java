@@ -155,7 +155,7 @@ public class WF_Admin extends bp.difference.handler.DirectoryPageBase
 			{
 				case ByStation:
 				case ByStationOnly:
-					sql = "SELECT Port_Emp.No  FROM Port_Emp LEFT JOIN Port_Dept   Port_Dept_FK_Dept ON  Port_Emp.Dept=Port_Dept_FK_Dept.No  join Port_DeptEmpStation on (fk_emp=Port_Emp.getNo())   join WF_NodeStation on (WF_NodeStation.fk_station=Port_DeptEmpStation.fk_station) WHERE (1=1) AND  FK_Node=" + nd.getNodeID();
+					sql = "SELECT Port_Emp.No  FROM Port_Emp LEFT JOIN Port_Dept   Port_Dept_FK_Dept ON  Port_Emp.FK_Dept=Port_Dept_FK_Dept.No  join Port_DeptEmpStation on (fk_emp=Port_Emp.No)   join WF_NodeStation on (WF_NodeStation.fk_station=Port_DeptEmpStation.fk_station) WHERE (1=1) AND  FK_Node=" + nd.getNodeID();
 					// emps.RetrieveInSQL_Order("select fk_emp from Port_Empstation WHERE fk_station in (select fk_station from WF_NodeStation WHERE FK_Node=" + nodeid + " )", "FK_Dept");
 					break;
 				case ByDept:
@@ -178,8 +178,16 @@ public class WF_Admin extends bp.difference.handler.DirectoryPageBase
 					break;
 				case ByDeptAndStation:
 					//added by liuxc,2015.6.30.
-
-					sql = "SELECT pdes.EmpNo AS No" + " FROM   Port_DeptEmpStation pdes" + "        INNER JOIN WF_NodeDept wnd" + "             ON  wnd.setDeptNo(pdes.DeptNo" + "             AND wnd.getNodeID() = " + nodeid + "        INNER JOIN WF_NodeStation wns" + "             ON  wns.FK_Station = pdes.StationNo" + "             AND wnd.getNodeID() =" + nodeid + " ORDER BY" + "        pdes.EmpNo";
+					sql = "SELECT pdes.fk_emp AS No"
+							+ " FROM   Port_DeptEmpStation pdes"
+							+ "        INNER JOIN WF_NodeDept wnd"
+							+ "             ON  wnd.fk_dept = pdes.fk_dept"
+							+ "             AND wnd.fk_node = " + nodeid
+							+ "        INNER JOIN WF_NodeStation wns"
+							+ "             ON  wns.FK_Station = pdes.fk_station"
+							+ "             AND wnd.fk_node =" + nodeid
+							+ " ORDER BY"
+							+ "        pdes.fk_emp";
 					break;
 				case BySelected: //所有的人员多可以启动, 2016年11月开始约定此规则.
 					switch (SystemConfig.getAppCenterDBType())
@@ -299,8 +307,14 @@ public class WF_Admin extends bp.difference.handler.DirectoryPageBase
 	*/
 	public final String TestFlow_ReturnToUser() throws Exception {
 		String userNo = this.GetRequestVal("UserNo");
-		Dev2Interface.Port_Login(userNo);
-		String sid = Dev2Interface.Port_GenerToken();
+		String sid="";
+		if(SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS){
+			Dev2Interface.Port_Login(userNo);
+			sid = Dev2Interface.Port_GenerToken();
+		}else{
+			sid = Dev2Interface.Port_GenerToken(userNo);
+			Dev2Interface.Port_Login(userNo);
+		}
 		String url = "../../WF/Port.htm?UserNo=" + userNo + "&Token=" + sid + "&DoWhat=" + this.GetRequestVal("DoWhat") + "&FK_Flow=" + this.getFlowNo() + "&IsMobile=" + this.GetRequestVal("IsMobile");
 		return "url@" + url;
 	}
@@ -377,7 +391,7 @@ public class WF_Admin extends bp.difference.handler.DirectoryPageBase
 			return "info@集团版本,系统成功安装 点击:<a href='../../Portal/Default.htm' >这里直接登录流程设计器</a>";
 		}
 
-		return "info@SAAS版本安装成功 点击:<a href='/Portal/SaaS/Admin/Login.htm' >登陆后台, 超级管理员账号:admin,123  演示公司账号:ccs,123 </a>";
+		return "info@SAAS版本安装成功 点击:<a href='/Portal/SaaS/Admin/Login.htm' >登陆后台, 超级管理员账号:admin,配置文件的默认密码  演示公司账号:ccs,配置文件的默认密码 </a>";
 
 		// this.Response.Redirect("DBInstall.aspx?DoType=OK", true);
 	}

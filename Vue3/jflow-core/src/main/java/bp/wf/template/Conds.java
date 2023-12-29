@@ -28,12 +28,16 @@ public class Conds extends Entities
 	{
 		return new Cond();
 	}
+	public final boolean GenerResult(GERpt en, WebUserCopy webUser){
+
+		return GenerResult(en,webUser,null);
+	}
 	/** 
 	 执行计算
 	 @param en 模式
 	 @return 
 	*/
-	public final boolean GenerResult(GERpt en, WebUserCopy webUser)
+	public final boolean GenerResult(GERpt en, WebUserCopy webUser,Node nd)
 	{
 
 		try
@@ -51,6 +55,7 @@ public class Conds extends Entities
 					cd.setWorkID(en.getOID());
 					cd.en = en;
 					cd.setWebUser(webUser);
+					cd.setNode(nd);
 				}
 			}
 

@@ -50,6 +50,15 @@ public class CCRole extends EntityMyPK
 		str = str.replace("''", "'");
 		return str;
 	}
+
+	public final String getEnDeptIDs() throws Exception {
+		String str = this.GetValStringByKey(CCRoleAttr.Tag2);
+		str = str.replace(",","','");
+		str = "'" + str + "'";
+		str = str.replace("''","'");
+		str = str.replace("''", "'");
+		return str;
+	}
 	/** 
 	 UI界面上的访问控制
 	*/

@@ -82,6 +82,24 @@ public abstract class 	EntityNoName extends EntityNo
 		}
 		return super.beforeUpdate();
 	}
+	@Override
+	public  int Save() throws Exception
+	{
+		/*如果包含编号。 */
+		if (this.getIsExits())
+		{
+			return this.Update();
+		}
+		else
+		{
+			if (this.getEnMap().getItIsAutoGenerNo()
+					&& this.getEnMap().GetAttrByKey("No").getUIIsReadonly())
+				this.setNo(this.getGenerNewNo());
+
+			this.Insert();
+			return 0;
+		}
+	}
 
 
 }

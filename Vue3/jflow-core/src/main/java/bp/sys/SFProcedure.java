@@ -79,7 +79,7 @@ public class SFProcedure extends EntityNoName
 		{
 			runObj = "";
 		}
-
+		runObj = runObj.replace("~~", "\"");
 		runObj = runObj.replace("~", "'");
 		runObj = runObj.replace("/#", "+"); //为什么？
 		runObj = runObj.replace("/$", "-"); //为什么？

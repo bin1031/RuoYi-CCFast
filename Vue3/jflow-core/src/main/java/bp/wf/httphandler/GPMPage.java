@@ -1,5 +1,6 @@
 package bp.wf.httphandler;
 
+import bp.cloud.Org;
 import bp.da.*;
 import bp.difference.handler.CommonFileUtils;
 import bp.port.Dept;
@@ -481,31 +482,41 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 		{
 			throw new RuntimeException("err@仅仅导入单组织版.");
 		}
-		//var files = HttpContextHelper.RequestFiles();
-		//String ext = ".xls";
-		//String fileName = System.IO.Path.GetFileName(files[0].FileName);
-		//if (fileName.contains(".xlsx"))
-		//    ext = ".xlsx";
-
-		////设置文件名
-		//String fileNewName = DateTime.Now.ToString("yyyyMMddHHmmssff") + ext;
-
-		////文件存放路径
-		//String filePath =  bp.difference.SystemConfig.getPathOfTemp() +  fileNewName;
-		//HttpContextHelper.UploadFile(files[0], filePath);
-
-		String filePath = "D:\\ccflow组织结构批量导入模板.xls";
-
 
 			///#region 获得数据源.
-		List<String> sheetNameList = Arrays.asList(DBLoad.GenerTableNames(filePath));
-		if (sheetNameList.size() < 3 || sheetNameList.contains("部门$") == false || sheetNameList.contains("角色$") == false || sheetNameList.contains("人员$") == false)
+		HttpServletRequest request = getRequest();
+		String contentType = request.getContentType();
+		if (contentType == null || contentType.indexOf("multipart/form-data") == -1) {
+			throw new RuntimeException("ContentType不符合要求[ContentType=" + contentType + "]");
+		}
+
+		MultipartHttpServletRequest mrequest = CommonFileUtils.getMultipartHttpServletRequest(request);
+		MultipartFile requestFile = mrequest.getFile("file");
+		if (requestFile == null) {
+			throw new RuntimeException("没有获取到文件");
+		}
+		String ext = ".xls";
+		String fileNmae = requestFile.getOriginalFilename();
+		if(fileNmae.endsWith(".xlsx"))
+			ext = ".xlsx";
+		//设置文件名
+		String fileNewName = DataType.getCurrentDateByFormart("yyyyMMddHHmmss") + ext;
+		String filePath =  bp.difference.SystemConfig.getPathOfTemp() +  fileNewName;
+		File tempFile = new File(filePath);
+		CommonFileUtils.upload(request, "file", tempFile);
+
+		//region 获得数据源.
+		List sheetNameList = Arrays.asList(DBLoad.GenerTableNames(filePath));
+		if (sheetNameList.size() < 3
+				|| sheetNameList.contains("部门") == false
+				|| sheetNameList.contains("岗位") == false
+				|| sheetNameList.contains("人员") == false)
 		{
-			throw new RuntimeException("excel不符合要求");
+			throw new RuntimeException("excel不符合要求，需要包含Sheet(部门、岗位、人员)");
 		}
 
 		//获得部门数据.
-		DataTable dtDept = DBLoad.ReadExcelFileToDataTable(filePath, sheetNameList.indexOf("部门$"));
+		DataTable dtDept = DBLoad.ReadExcelFileToDataTable(filePath, sheetNameList.indexOf("部门"));
 		for (int i = 0; i < dtDept.Columns.size(); i++)
 		{
 			String name = dtDept.Columns.get(i).ColumnName;
@@ -515,7 +526,7 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 		}
 
 		//获得角色数据.
-		DataTable dtStation = DBLoad.ReadExcelFileToDataTable(filePath, sheetNameList.indexOf("角色$"));
+		DataTable dtStation = DBLoad.ReadExcelFileToDataTable(filePath, sheetNameList.indexOf("角色"));
 		for (int i = 0; i < dtStation.Columns.size(); i++)
 		{
 			String name = dtStation.Columns.get(i).ColumnName;
@@ -525,7 +536,7 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 		}
 
 		//获得人员数据.
-		DataTable dtEmp = DBLoad.ReadExcelFileToDataTable(filePath, sheetNameList.indexOf("人员$"));
+		DataTable dtEmp = DBLoad.ReadExcelFileToDataTable(filePath, sheetNameList.indexOf("人员"));
 		for (int i = 0; i < dtEmp.Columns.size(); i++)
 		{
 			String name = dtEmp.Columns.get(i).ColumnName;
@@ -1039,7 +1050,630 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 
 		return "执行完成.";
 	}
+	public final String Template_SaveBySaaS() throws Exception {
 
+		if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.SAAS) {
+			return "err@必须是SaaS模式才能使用此接口导入组织结构.";
+		}
+
+		if(WebUser.getIsAdmin() == false){
+			return "err@必须是管理员账号才可以导入组织.";
+		}
+
+		HttpServletRequest request = getRequest();
+		String contentType = request.getContentType();
+		if (contentType == null || contentType.indexOf("multipart/form-data") == -1) {
+			throw new RuntimeException("ContentType不符合要求[ContentType=" + contentType + "]");
+		}
+
+		MultipartHttpServletRequest mrequest = CommonFileUtils.getMultipartHttpServletRequest(request);
+		MultipartFile requestFile = mrequest.getFile("file");
+		if (requestFile == null) {
+			throw new RuntimeException("没有获取到文件");
+		}
+		String ext = ".xls";
+		String fileNmae = requestFile.getOriginalFilename();
+		if(fileNmae.endsWith(".xlsx"))
+			ext = ".xlsx";
+		//设置文件名
+		String fileNewName = DataType.getCurrentDateByFormart("yyyyMMddHHmmss") + ext;
+		String filePath =  bp.difference.SystemConfig.getPathOfTemp() +  fileNewName;
+		File tempFile = new File(filePath);
+		CommonFileUtils.upload(request, "file", tempFile);
+
+		//region 获得数据源.
+		List sheetNameList = Arrays.asList(DBLoad.GenerTableNames(filePath));
+		if (sheetNameList.size() < 3
+				|| sheetNameList.contains("部门") == false
+				|| sheetNameList.contains("岗位") == false
+				|| sheetNameList.contains("人员") == false)
+		{
+			throw new RuntimeException("excel不符合要求，需要包含Sheet(部门、岗位、人员)");
+		}
+
+		//获得部门数据.
+		DataTable dtDept = DBLoad.ReadExcelFileToDataTable(filePath, sheetNameList.indexOf("部门"));
+		for (int i = 0; i < dtDept.Columns.size(); i++)
+		{
+			String name = dtDept.Columns.get(i).ColumnName;
+			name = name.replace(" ", "");
+			name = name.replace("*", "");
+			dtDept.Columns.get(i).ColumnName = name;
+		}
+
+		//获得岗位数据.
+		DataTable dtStation = DBLoad.ReadExcelFileToDataTable(filePath, sheetNameList.indexOf("岗位"));
+		for (int i = 0; i < dtStation.Columns.size(); i++)
+		{
+			String name = dtStation.Columns.get(i).ColumnName;
+			name = name.replace(" ", "");
+			name = name.replace("*", "");
+			dtStation.Columns.get(i).ColumnName = name;
+		}
+
+		//获得人员数据.
+		DataTable dtEmp = DBLoad.ReadExcelFileToDataTable(filePath, sheetNameList.indexOf("人员"));
+		for (int i = 0; i < dtEmp.Columns.size(); i++)
+		{
+			String name = dtEmp.Columns.get(i).ColumnName;
+			name = name.replace(" ", "");
+			name = name.replace("*", "");
+			dtEmp.Columns.get(i).ColumnName = name;
+		}
+
+		//endregion 获得数据源.
+
+		//region 检查是否有根目录为 0 且 组织为100 的数据?
+		//检查数据的完整性.
+		//1.检查是否有根目录为0的数据?
+		int num = 0;
+		boolean isHave = false;
+		for (DataRow dr : dtDept.Rows)
+		{
+			String str1 = dr.getValue(dtDept.Columns.get(0)) instanceof String ? (String)dr.getValue(dtDept.Columns.get(0)) : null;
+			if (DataType.IsNullOrEmpty(str1) == true)
+			{
+				continue;
+			}
+
+			num++;
+			String str = dr.getValue(dtDept.Columns.get(1)) instanceof String ? (String)dr.getValue(dtDept.Columns.get(1)) : null;
+			if (DataType.IsNullOrEmpty(str) == true)
+			{
+				return "err@导入出现数据错误:" + str1 + "的." + dtDept.Columns.get(1) + "-不能有空数据， 第[" + num + "]行数据.";
+			}
+
+			if (str.equals("0") == true || str.equals("root") == true)
+			{
+				isHave = true;
+				break;
+			}
+
+			try {
+				bp.wf.port.Dept rootDept = new bp.wf.port.Dept();
+				int i = rootDept.Retrieve("ParentNo", "0", "OrgNo", "100");
+				if (i > 0)
+				{
+					isHave = true;
+					break;
+				}
+			}catch (Exception e){
+				return "err@没有找到部门根目录节点.ParentNo=0,OrgNo=100";
+			}
+		}
+		if (isHave == false)
+		{
+			return "err@没有找到部门根目录节点.";
+		}
+
+		//endregion 检查是否有根目录为0的数据
+
+		//region 检查部门名称是否重复?
+		String deptStrs = "";
+		for (DataRow dr : dtDept.Rows)
+		{
+			String deptName = dr.getValue(dtDept.Columns.get(0)) instanceof String ? (String)dr.getValue(dtDept.Columns.get(0)) : null;
+			if (DataType.IsNullOrEmpty(deptName) == true)
+			{
+				continue;
+			}
+
+			if (deptStrs.contains("," + deptName + ",") == true)
+			{
+				return "err@部门名称:" + deptName + "重复.";
+			}
+
+			//加起来..
+			deptStrs += "," + deptName + ",";
+		}
+
+		//endregion 检查部门名称是否重复?
+
+		//region 检查人员帐号是否重复?
+		String emps = "";
+		for (DataRow dr : dtEmp.Rows)
+		{
+			String empNo = dr.getValue(dtEmp.Columns.get(0)) instanceof String ? (String)dr.getValue(dtEmp.Columns.get(0)) : null;
+			if (DataType.IsNullOrEmpty(empNo) == true)
+			{
+				continue;
+			}
+
+			if (emps.contains("," + empNo + ",") == true)
+			{
+				return "err@人员帐号:" + empNo + "重复.";
+			}
+
+			//加起来..
+			emps += "," + empNo + ",";
+		}
+
+		//endregion 检查人员帐号是否重复?
+
+		//region 检查岗位名称是否重复?
+		String staStrs = "";
+		for (DataRow dr : dtStation.Rows)
+		{
+			String staName = dr.getValue(dtStation.Columns.get(0)) instanceof String ? (String)dr.getValue(dtStation.Columns.get(0)) : null;
+			if (DataType.IsNullOrEmpty(staName) == true)
+			{
+				continue;
+			}
+
+			if (staStrs.contains("," + staName + ",") == true)
+			{
+				return "err@岗位名称:" + staName + "重复.";
+			}
+
+			//加起来..
+			staStrs += "," + staName + ",";
+		}
+
+		//endregion 检查岗位名称是否重复?
+
+		//region 检查人员的部门名称是否存在于部门数据里?
+		int idx = 0;
+		for (DataRow dr : dtEmp.Rows)
+		{
+			String emp = dr.getValue(dtEmp.Columns.get(0)) instanceof String ? (String)dr.getValue(dtEmp.Columns.get(0)) : null;
+			if (DataType.IsNullOrEmpty(emp) == true)
+			{
+				continue;
+			}
+
+			idx++;
+			//去的部门编号.
+			String strs = dr.getValue("部门名称") instanceof String ? (String)dr.getValue("部门名称") : null;
+			if (DataType.IsNullOrEmpty(strs) == true)
+			{
+				return "err@第[" + idx + "]行,人员[" + emp + "]部门不能为空:" + strs + ".";
+			}
+
+			String[] mystrs = strs.split("[,]", -1);
+			for (String str : mystrs)
+			{
+				if (DataType.IsNullOrEmpty(str) == true)
+				{
+					continue;
+				}
+
+				if (str.equals("0") || str.equals("root") == true)
+				{
+					continue;
+				}
+
+				//先看看数据是否有?
+				bp.wf.port.Dept dept = new bp.wf.port.Dept();
+				if (dept.Retrieve("Name", str) == 1)
+				{
+					continue;
+				}
+
+				//从xls里面判断.
+				isHave = false;
+				for (DataRow drDept : dtDept.Rows)
+				{
+					if (str.equals(drDept.getValue(dtDept.Columns.get(0)).toString()) == true)
+					{
+						isHave = true;
+						break;
+					}
+				}
+				if (isHave == false)
+				{
+					return "err@第[" + idx + "]行,人员[" + emp + "]部门名[" + str + "]，不存在模版里。";
+				}
+			}
+		}
+
+		//endregion 检查人员的部门名称是否存在于部门数据里
+
+
+		//region 检查人员的岗位名称是否存在于岗位数据里?
+		idx = 0;
+		for (DataRow dr : dtEmp.Rows)
+		{
+			String emp = dr.getValue(dtEmp.Columns.get(0)) instanceof String ? (String)dr.getValue(dtEmp.Columns.get(0)) : null;
+			if (DataType.IsNullOrEmpty(emp) == true)
+			{
+				continue;
+			}
+
+			idx++;
+
+			//岗位名称..
+			String strs = dr.getValue("岗位名称") instanceof String ? (String)dr.getValue("岗位名称") : null;
+			if (DataType.IsNullOrEmpty(strs) == true)
+			{
+				continue;
+			}
+
+			//判断岗位.
+			String[] mystrs = strs.split("[,]", -1);
+			for (String str : mystrs)
+			{
+				if (DataType.IsNullOrEmpty(str) == true)
+				{
+					continue;
+				}
+
+				//先看看数据是否有?
+				bp.port.Station stationEn = new bp.port.Station();
+				if (stationEn.Retrieve("Name", str) == 1)
+				{
+					continue;
+				}
+
+				//从 xls 判断.
+				isHave = false;
+				for (DataRow drSta : dtStation.Rows)
+				{
+					if (str.equals(drSta.getValue(dtStation.Columns.get(0)).toString()) == true)
+					{
+						isHave = true;
+						break;
+					}
+				}
+				if (isHave == false)
+				{
+					return "err@第[" + idx + "]行,人员[" + emp + "]岗位名称[" + str + "]，不存在模版里。";
+				}
+			}
+		}
+
+		//endregion 检查人员的部门名称是否存在于部门数据里
+
+
+		//region 检查部门负责人是否存在于人员列表里?
+		String empStrs = ",";
+		for (DataRow item : dtEmp.Rows)
+		{
+			empStrs += item.getValue(dtEmp.Columns.get(0)).toString() + ",";
+		}
+		idx = 0;
+		for (DataRow dr : dtDept.Rows)
+		{
+			String empNo = dr.getValue(dtDept.Columns.get(2)) instanceof String ? (String)dr.getValue(dtDept.Columns.get(2)) : null;
+			if (DataType.IsNullOrEmpty(empNo) == true)
+			{
+				continue;
+			}
+
+			idx++;
+			if (empStrs.contains("," + empNo + ",") == false)
+			{
+				return "err@部门主管（部门负责人）[" + empNo + "]不存在与人员表里，第[" + idx + "]行.";
+			}
+		}
+
+		//endregion 检查部门负责人是否存在于人员列表里
+
+
+		//region 检查直属领导帐号是否存在于人员列表里?
+		idx = 0;
+		for (DataRow dr : dtEmp.Rows)
+		{
+			String empNo = dr.getValue(dtEmp.Columns.get(6)) instanceof String ? (String)dr.getValue(dtEmp.Columns.get(6)) : null;
+			if (DataType.IsNullOrEmpty(empNo) == true)
+			{
+				continue;
+			}
+
+			idx++;
+			if (empStrs.contains("," + empNo + ",") == false)
+			{
+				return "err@部门负责人[" + empNo + "]不存在与人员表里，第[" + idx + "]行.";
+			}
+		}
+
+		//endregion 检查部门负责人是否存在于人员列表里
+
+		//2级管理员的组织编号
+		String orgNo = WebUser.getOrgNo();
+		//region 插入数据到 Port_StationType.
+		idx = -1;
+		for (DataRow dr : dtStation.Rows)
+		{
+			idx++;
+			String str = dr.getValue(dtStation.Columns.get(1)) instanceof String ? (String)dr.getValue(dtStation.Columns.get(1)) : null;
+
+			//判断是否是空.
+			if (DataType.IsNullOrEmpty(str) == true)
+			{
+				continue;
+			}
+
+			if (str.equals("岗位类型") == true)
+			{
+				continue;
+			}
+
+			str = str.trim();
+
+			//看看数据库是否存在.
+			bp.port.StationType st = new bp.port.StationType();
+			if (st.IsExit("Name", str, "OrgNo", orgNo) == false)
+			{
+				st.setName(str);
+				st.setOrgNo(orgNo);
+				st.setNo(DBAccess.GenerGUID(0, null, null));
+				st.Insert();
+			}
+		}
+
+		//endregion 插入数据到 Port_StationType.
+
+		//region 插入数据到 Port_Station.
+		idx = -1;
+		for (DataRow dr : dtStation.Rows)
+		{
+			idx++;
+			String str = dr.getValue(dtStation.Columns.get(0).toString()) instanceof String ? (String)dr.getValue(dtStation.Columns.get(0).toString()) : null;
+
+			//判断是否是空.
+			if (DataType.IsNullOrEmpty(str) == true)
+			{
+				continue;
+			}
+
+			if (str.equals("岗位名称") == true)
+			{
+				continue;
+			}
+
+			//获得类型的外键的编号.
+			String stationTypeName = dr.getValue(dtStation.Columns.get(1).toString()).toString().trim();
+			bp.port.StationType st = new bp.port.StationType();
+			if (st.Retrieve("Name", stationTypeName, "OrgNo", orgNo) == 0)
+			{
+				return "err@系统出现错误,没有找到岗位类型[" + stationTypeName + "]的数据.";
+			}
+
+			//看看数据库是否存在.
+			bp.port.Station sta = new bp.port.Station();
+			sta.setName(str);
+			sta.setOrgNo(orgNo);
+			sta.setIdx(idx);
+
+			//不存在就插入.
+			if (sta.IsExit("Name", str, "OrgNo", orgNo) == false)
+			{
+				sta.setOrgNo(orgNo);
+				sta.setFKStationType(st.getNo());
+				sta.setNo(DBAccess.GenerGUID(0, null, null));
+				sta.Insert();
+			}
+			else
+			{
+				//存在就更新.
+				sta.setFKStationType(st.getNo());
+				sta.Update();
+			}
+		}
+
+		//endregion 插入数据到 Port_Station.
+
+		//region 插入数据到 Port_Dept.
+		idx = -1;
+		for (DataRow dr : dtDept.Rows)
+		{
+			//获得部门名称.
+			String deptName = dr.getValue(dtDept.Columns.get(0)) instanceof String ? (String)dr.getValue(dtDept.Columns.get(0)) : null;
+			if (deptName.equals("部门名称") == true)
+			{
+				continue;
+			}
+
+			String parentDeptName = dr.getValue(dtDept.Columns.get(1)) instanceof String ? (String)dr.getValue(dtDept.Columns.get(1)) : null;
+			String leader = dr.getValue(dtDept.Columns.get(2)) instanceof String ? (String)dr.getValue(dtDept.Columns.get(2)) : null;
+
+			//说明是根目录.
+			if (parentDeptName.equals("0") == true || parentDeptName.equals("root") == true)
+			{
+				bp.wf.port.Dept root = new bp.wf.port.Dept();
+				root.setNo(orgNo);
+				root.setParentNo("100");
+				root.setOrgNo(orgNo);
+				if (root.RetrieveFromDBSources() == 0)
+				{
+					root.Insert();
+					continue;
+				}
+				root.setName(deptName);
+				root.Update();
+				continue;
+			}
+
+			//先求出来父节点.
+			bp.wf.port.Dept parentDept = new bp.wf.port.Dept();
+			int i = parentDept.Retrieve("Name", parentDeptName, "OrgNo", orgNo);
+			if (i == 0)
+			{
+				return "err@没有找到当前部门[" + deptName + "]的上一级部门[" + parentDeptName + "]";
+			}
+
+			bp.wf.port.Dept myDept = new bp.wf.port.Dept();
+
+			//如果数据库存在.
+			i = parentDept.Retrieve("Name", deptName, "OrgNo", orgNo);
+			if (i >= 1)
+			{
+				//插入部门.
+				myDept.setName(deptName);
+				myDept.setOrgNo(orgNo);
+				myDept.setNo(DBAccess.GenerGUID(0, null, null));
+				myDept.setParentNo(parentDept.getNo());
+				myDept.setLeader(leader); //领导.
+				myDept.setIdx(idx);
+				myDept.Update();
+				continue;
+			}
+
+			//插入部门.
+			myDept.setName(deptName);
+			myDept.setOrgNo(orgNo);
+			myDept.setNo(DBAccess.GenerGUID(0, null, null));
+			myDept.setParentNo(parentDept.getNo());
+			myDept.setLeader(leader); //领导.
+			myDept.setIdx(idx);
+			myDept.Insert();
+		}
+
+		//endregion 插入数据到 Port_Dept.
+
+		///#region 插入到 Port_Emp.
+		try {
+			for (DataRow dr : dtEmp.Rows)
+			{
+				//登录帐号
+				String empNo = dr.getValue(dtEmp.Columns.get(0)).toString();
+				//名称
+				String empName = dr.getValue(dtEmp.Columns.get(1)).toString();
+				//部门名称
+				String deptNames = dr.getValue(dtEmp.Columns.get(2)).toString();
+				//岗位名称
+				String stationNames = dr.getValue(dtEmp.Columns.get(3)).toString();
+				//电话
+				String tel = dr.getValue(dtEmp.Columns.get(4)).toString();
+				//邮件
+				String email = dr.getValue(dtEmp.Columns.get(5)).toString();
+				//直属主管
+				String leader = dr.getValue(dtEmp.Columns.get(6)).toString(); //部门领导.
+
+				bp.port.Emp emp = new bp.port.Emp();
+				int i = emp.Retrieve("No", orgNo + "_" + empNo, "OrgNo", orgNo);
+				if (i >= 1)
+				{
+					emp.setTel (tel);
+					emp.setEmail(email);
+					emp.setName (empName);
+					emp.Update();
+					continue;
+				}
+
+				//找到人员的部门.
+				String[] myDeptStrs = deptNames.split("[,]", -1);
+				bp.wf.port.Dept dept = new bp.wf.port.Dept();
+				for (String deptName : myDeptStrs)
+				{
+					if (DataType.IsNullOrEmpty(deptName) == true)
+					{
+						continue;
+					}
+
+					i = dept.Retrieve("Name", deptName, "OrgNo", orgNo);
+					if (i <= 0)
+					{
+						return "err@部门名称不存在." + deptName;
+					}
+
+					bp.port.DeptEmp de = new bp.port.DeptEmp();
+					de.setDeptNo(dept.getNo());
+					de.setDeptName(dept.getName());
+					de.setEmpNo(orgNo + "_" + empNo);
+					de.setOrgNo(orgNo);
+					de.setMyPK(de.getDeptNo() + "_" + de.getEmpNo());
+					de.Delete();
+					de.Insert();
+				}
+
+				//插入岗位.
+				String[] staNames = stationNames.split("[,]", -1);
+				bp.port.Station sta = new bp.port.Station();
+				for (String staName : staNames)
+				{
+					if (DataType.IsNullOrEmpty(staName) == true)
+					{
+						continue;
+					}
+
+					i = sta.Retrieve("Name", staName, "OrgNo", orgNo);
+					if (i == 0)
+					{
+						return "err@岗位名称不存在." + staName;
+					}
+
+					bp.port.DeptEmpStation des = new bp.port.DeptEmpStation();
+					des.setDeptNo(dept.getNo());
+					des.setEmpNo(orgNo + "_" + empNo);
+					des.setStationNo(sta.getNo());
+					des.setOrgNo(orgNo);
+					des.setMyPK(des.getDeptNo() + "_" + des.getEmpNo() + "_" + des.getStationNo());
+					des.Delete();
+					des.Insert();
+				}
+
+				//插入到数据库.
+				emp.setNo(orgNo + "_" + empNo);
+				if(emp.RetrieveFromDBSources() == 0){
+					emp.setUserID (empNo);
+					emp.setName (empName);
+					emp.setDeptNo(dept.getNo());
+					emp.setOrgNo(orgNo);
+					emp.setTel (tel);
+					emp.setEmail(email);
+					emp.SetValByKey("Leader", leader);
+					emp.setNo(orgNo + "_" + empNo);
+					emp.DirectInsert();
+
+				}else {
+					emp.setUserID (empNo);
+					emp.setName (empName);
+					emp.setDeptNo(dept.getNo());
+					emp.setOrgNo(orgNo);
+					emp.setTel (tel);
+					emp.setEmail(email);
+					emp.SetValByKey("Leader", leader);
+					emp.setNo(orgNo + "_" + empNo);
+					emp.DirectUpdate();
+				}
+
+				emp.setPass(bp.difference.SystemConfig.getUserDefaultPass());
+				if(bp.difference.SystemConfig.getIsEnablePasswordEncryption())
+				{
+					String pass = bp.tools.MD5Utill.MD5Encode(bp.difference.SystemConfig.getUserDefaultPass(),"UTF8");
+					emp.setPass(pass);
+				}
+
+			}
+		}catch (Exception e){
+			String sql = "DELETE FROM Port_Dept WHERE OrgNo='" + orgNo + "'; ";
+			sql += "DELETE FROM Port_DeptEmp WHERE OrgNo='" + orgNo + "'; ";
+			sql += "DELETE FROM Port_Emp WHERE OrgNo='" + orgNo + "'; ";
+			sql += "DELETE FROM Port_Stationtype WHERE OrgNo='" + orgNo + "'; ";
+			sql += "DELETE FROM Port_Station WHERE OrgNo='" + orgNo + "'; ";
+			DBAccess.RunSQLs(sql);
+			return "info@导入失败:" + e.getMessage();
+		}
+
+		///#endregion 插入到 Port_Emp.
+
+		//删除临时文件
+		tempFile.delete();
+		//  System.IO.File.Delete(filePath);
+
+		return "执行完成.";
+	}
 	public final String EmpDepts_Init() throws Exception {
 		String empNo = this.getEmpNo();
 		if (DataType.IsNullOrEmpty(empNo) == true)

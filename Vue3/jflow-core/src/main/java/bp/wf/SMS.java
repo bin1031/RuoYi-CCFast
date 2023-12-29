@@ -1,6 +1,7 @@
 package bp.wf;
 
 import bp.da.*;
+import bp.difference.SystemConfig;
 import bp.en.*; import bp.en.Map;
 import bp.web.*;
 import bp.sys.*;
@@ -31,8 +32,6 @@ public class SMS extends EntityMyPK
 		SendMsg(userNo, msgTitle, msgDoc, msgFlag, msgType, paras, workid, null, null);
 	}
 
-//C# TO JAVA CONVERTER NOTE: Java does not support optional parameters. Overloaded method(s) are created above:
-//ORIGINAL LINE: public static void SendMsg(String userNo, String msgTitle, String msgDoc, String msgFlag, String msgType, String paras, Int64 workid, String pushModel = null, String openUrl = null)
 	public static void SendMsg(String userNo, String msgTitle, String msgDoc, String msgFlag, String msgType, String paras, long workid, String pushModel, String openUrl) throws Exception {
 
 		SMS sms = new SMS();
@@ -408,7 +407,7 @@ public class SMS extends EntityMyPK
 			return;
 		}
 
-		String httpUrl = messageUrl + "?Sender=" + WebUser.getNo() + "&OrgNo=" + WebUser.getOrgNo() + "&ToUserIDs=" + this.getSendToEmpNo() + "&Title=" + this.getTitle() + "&Docs=" + this.GetValDocText();
+		String httpUrl = messageUrl;
 
 		String json = "";
 		if (bp.difference.SystemConfig.getCustomerNo().equals("YuTong") == true)
@@ -443,7 +442,7 @@ public class SMS extends EntityMyPK
 		{
 		//微信
 			//注册到url里面去.
-			bp.tools.PubGlo.HttpPostConnect(httpUrl, json,"POST",true);
+			bp.tools.HttpClientUtil.doPost(httpUrl, json,null);
 		}
 	}
 	/** 
@@ -480,24 +479,6 @@ public class SMS extends EntityMyPK
 				emailStrs = emailStrs.replace(",", ";");
 				emailStrs = emailStrs.replace("，", ";");
 
-				//包含多个邮箱
-//				if (emailStrs.contains(";") == true)
-//				{
-//					String[] emails = emailStrs.split("[;]", -1);
-//					for (String email : emails)
-//					{
-//						if (DataType.IsNullOrEmpty(email) == true)
-//						{
-//							continue;
-//						}
-//						SendEmailNowAsync(email, this.getTitle(), this.getDocOfEmail());
-//					}
-//				}
-//				else
-//				{ //单个邮箱
-//					SendEmailNowAsync(this.getEmail(), this.getTitle(), this.getDocOfEmail());
-//				}
-			}
 
 				///#endregion 发送邮件
 
@@ -510,55 +491,49 @@ public class SMS extends EntityMyPK
 			}
 
 			String httpUrl = "";
-
 			String json = "{";
 			json += " \"sender\": \"" + WebUser.getNo() + "\",";
 			json += " \"sendTo\": \"" + this.getSendToEmpNo() + "\",";
 			json += " \"tel\": \"" + this.getMobile() + "\",";
 			json += " \"title\":\"" + this.getTitle() + "\",";
+			json += " \"oid\":\"" + this.getWorkID() + "\",";
 			json += " \"msgFlag\":\"" + this.getMsgFlag().replace("WKAlt", "") + "\",";
 			json += " \"content\":\"" + this.getMobileInfo() + " \",";
 			json += " \"openUrl\":\"" + this.getOpenURL() + " \"}";
 
 			//soap = BP.WF.Glo.GetPortalInterfaceSoapClient();
-			//站内消息
-			if (this.getPushModel().contains("CCMsg") == true)
+			//邮件
+			if (SystemConfig.getMessageIsEnableEmail() == true)
 			{
-				httpUrl = messageUrl + "?DoType=SendToCCMSG";
-				bp.tools.PubGlo.HttpPostConnect(httpUrl, json,"POST",true);
+				bp.wf.OverrideEvent.SendToEmail(this);
 				//soap.SendToCCMSG(this.MyPK, WebUser.getNo(), this.SendToEmpNo, this.Mobile, this.MobileInfo, this.Title, this.OpenURL);
 			}
-			//短信
-			if (this.getPushModel().contains("SMS") == true)
-			{
-				httpUrl = messageUrl + "?DoType=SMS";
-				bp.tools.PubGlo.HttpPostConnect(httpUrl, json,"POST",true);
-				//soap.SendToWebServices(this.MyPK, WebUser.getNo(), this.SendToEmpNo, this.Mobile, this.MobileInfo,this.Title, this.OpenURL);
-			}
+//			//短信
+//			if (this.getPushModel().contains("SMS") == true)
+//			{
+//				httpUrl = messageUrl + "?DoType=SMS";
+//				bp.tools.PubGlo.HttpPostConnect(httpUrl, json,"POST",true);
+//				//soap.SendToWebServices(this.MyPK, WebUser.getNo(), this.SendToEmpNo, this.Mobile, this.MobileInfo,this.Title, this.OpenURL);
+//			}
 			//钉钉
-			if (this.getPushModel().contains("DingDing") == true)
+			if (SystemConfig.getMessageIsEnableDingDing() == true)
 			{
-				httpUrl = messageUrl + "?DoType=SendToDingDing&sendTo=" + this.getSendToEmpNo() + "&title=" + this.getTitle() + "&msgConten=" + this.getMobileInfo();
-				bp.tools.PubGlo.HttpPostConnect(httpUrl, json,"POST",true);
-				//soap.SendToDingDing(this.MyPK, WebUser.getNo(), this.SendToEmpNo, this.Mobile, this.MobileInfo, this.Title, this.OpenURL);
+				bp.wf.OverrideEvent.SendToDingDing(this);
 			}
 
 			//微信
-			if (this.getPushModel().contains("WeiXin") == true)
+			if (SystemConfig.getMessageIsEnableWeiXin() == true)
 			{
-				httpUrl = messageUrl + "?DoType=SendToWeiXin&sendTo=" + this.getSendToEmpNo();
-				bp.tools.PubGlo.HttpPostConnect(httpUrl, json,"POST",true);
-				//BP.WF.WeiXin.WeiXinMessage.SendMsgToUsers(this.SendToEmpNo, this.Title, this.Doc, WebUser.getNo());
+				bp.wf.OverrideEvent.SendToWeiXin(this);
 			}
-			//WebService
-			if (this.getPushModel().contains("WS") == true)
+			//url
+			if (SystemConfig.getMessageIsEnableSelf() == true)
 			{
-				httpUrl = messageUrl + "?DoType=SendToWebServices";
-				bp.tools.PubGlo.HttpPostConnect(httpUrl, json,"POST",true);
-				//soap.SendToWebServices(this.MyPK, WebUser.getNo(), this.SendToEmpNo, this.Mobile, this.MobileInfo, this.Title, this.OpenURL);
+				bp.wf.OverrideEvent.MessageIsEnableSelf(this);
 			}
 
 				///#endregion 发送短消息 调用接口
+		}
 		}
 		catch (RuntimeException ex)
 		{

@@ -64,6 +64,10 @@ public class MapExtXmlList
 	 从表的装载填充
 	*/
 	public static final String PageLoadFullDtl = "PageLoadFullDtl";
+	/**
+	 下拉框的装载填充
+	 */
+	public static final String PageLoadFullDDL = "PageLoadFullDDL";
 	/** 
 	 发起流程
 	*/

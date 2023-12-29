@@ -128,8 +128,13 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase
 			// multiFile.transferTo(tempFile);
 			CommonFileUtils.upload(request, "File_Upload", tempFile);
 		} catch (Exception e) {
-			e.printStackTrace();
-			return "err@执行失败";
+			try{
+				CommonFileUtils.upload(request, "file", tempFile);
+			}catch (Exception e1){
+				e1.printStackTrace();
+				return "err@执行失败";
+			}
+
 		}
 		//从excel里面获得数据表.
 		DataTable dt = DBLoad.ReadExcelFileToDataTable(filePath, 0);
@@ -484,7 +489,14 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase
 				}
 				if (attr.getMyFieldType() == FieldType.PKEnum || attr.getMyFieldType() == FieldType.Enum)
 				{
-					sql = "SELECT " + attr.getField() + " FROM " + map.getPhysicsTable() + " WHERE " + attr.getField() + " NOT IN ( select Intkey FROM " + bp.sys.base.Glo.SysEnum() + " WHERE ENUMKEY='" + attr.getUIBindKey() + "' )";
+					if(SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL){
+						if(attr.getItIsNum())
+							sql = "SELECT " + attr.getField() + " FROM " + map.getPhysicsTable() + " WHERE " + attr.getField() + " NOT IN ( select Intkey FROM " + bp.sys.base.Glo.SysEnum() + " WHERE ENUMKEY='" + attr.getUIBindKey() + "' )";
+						else
+							sql = "SELECT " + attr.getField() + " FROM " + map.getPhysicsTable() + " WHERE " + attr.getField() + " NOT IN ( select CAST(Intkey AS varchar) FROM " + bp.sys.base.Glo.SysEnum() + " WHERE ENUMKEY='" + attr.getUIBindKey() + "' )";
+					}
+					else
+						sql = "SELECT " + attr.getField() + " FROM " + map.getPhysicsTable() + " WHERE " + attr.getField() + " NOT IN ( select Intkey FROM " + bp.sys.base.Glo.SysEnum() + " WHERE ENUMKEY='" + attr.getUIBindKey() + "' )";
 					dt = DBAccess.RunSQLReturnTable(sql);
 					if (dt.Rows.size() == 0)
 					{

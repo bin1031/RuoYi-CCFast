@@ -18,6 +18,12 @@ import java.util.*;
 public class WebUser {
 //   public static Hashtable htWebUser=null;
 
+    private static String currentUser = "";
+
+    public static void setCurrentUser(String no){
+        currentUser = no;
+    }
+
     /**
      * 更改一个人当前登录的主要部门
      * 再一个人有多个部门的情况下有效.
@@ -196,7 +202,10 @@ public class WebUser {
                 authNo = "";
             }
             ContextHolderUtils.addCookie("Auth", authNo); // 授权人.
-
+            ContextHolderUtils.addCookie("CCBPMRunModel", String.valueOf(SystemConfig.getCCBPMRunModel().getValue()));
+            ContextHolderUtils.addCookie("AppCenterDBType", String.valueOf(SystemConfig.getAppCenterDBType().getValue()));
+            ContextHolderUtils.addCookie("CustomName", SystemConfig.getCustomerName());
+            ContextHolderUtils.addCookie("CustomNo", SystemConfig.getCustomerNo());
             if (authName == null) {
                 authName = "";
             }
@@ -316,7 +325,11 @@ public class WebUser {
             HashMap ht = obj instanceof HashMap ? (HashMap) obj : null;
             if(ht==null)
                 return "";
-            return ht.get(item) != null ? ht.get(item).toString() : "";
+            if( ht.get(item) != null && !ht.get(item).equals("null")){
+                return ht.get(item).toString();
+            }else {
+                return  "";
+            }
         }
         return GetValFromCookie(item, null, true);
     }
@@ -858,6 +871,14 @@ public class WebUser {
             Object obj = ContextHolderUtils.getRequest().getAttribute("Token");
             if(obj!=null)
                 cookieValue = obj.toString();
+        }
+        if(DataType.IsNullOrEmpty(cookieValue) == true){
+            try {
+                bp.wf.port.WFEmp emp = new bp.wf.port.WFEmp(currentUser);
+                cookieValue = emp.GetParaString("Token_PC"); //获得token.
+            }catch (Exception e){
+                e.printStackTrace();
+            }
         }
         return cookieValue;
     }
