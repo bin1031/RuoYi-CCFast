@@ -1135,7 +1135,7 @@ public class Cond extends EntityMyPK
 		return false;
 	}
 	private DeptEmps GetCondShengFenDepts() throws Exception {
-		int specOperWay = this.GetValIntByKey(CondAttr.SpecOperWay);
+		int specOperWay = this.GetParaInt(CondAttr.SpecOperWay, 0);
 		String specOperPara = this.getSpecOperPara();
 		DeptEmps des = new DeptEmps();
 		String userNo = this.getSpecOper();

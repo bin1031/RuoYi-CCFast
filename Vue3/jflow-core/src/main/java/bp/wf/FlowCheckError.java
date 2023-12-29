@@ -303,7 +303,12 @@ public class FlowCheckError
 				dtl.getHisGEDtl().CheckPhysicsTable();
 			}
 
-			MapAttrs mattrs = new MapAttrs("ND" + nd.getNodeID());
+			String mapDataNo = "ND" + nd.getNodeID();
+			if (nd.getHisFormType() == NodeFormType.RefOneFrmTree || nd.getHisFormType() == NodeFormType.RefNodeFrm)
+				mapDataNo = nd.getNodeFrmID();
+			if(nd.getHisFlow().getFlowDevModel() == FlowDevModel.JiJian && nd.getItIsStartNode() == false)
+				mapDataNo = nd.getNodeFrmID();
+			MapAttrs mattrs = new MapAttrs(mapDataNo);
 
 			///#region 对节点的访问规则进行检查
 
@@ -400,7 +405,7 @@ public class FlowCheckError
 						}
 						catch (RuntimeException ex)
 						{
-							this.AddMsgError("接收人规则", "您设置了该节点的访问规则是按SQL查询,执行此语句错误." + sql + " err:" + ex.getMessage(), nd);
+							//this.AddMsgError("接收人规则", "您设置了该节点的访问规则是按SQL查询,执行此语句错误." + sql + " err:" + ex.getMessage(), nd);
 							break;
 						}
 

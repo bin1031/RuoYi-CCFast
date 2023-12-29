@@ -315,7 +315,8 @@ public class FindWorker
 
 
 			///#region 按照选择的人员处理。
-		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.BySelected || town.getHisNode().getHisDeliveryWay() == DeliveryWay.BySelectedForPrj || town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByFEE)
+		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.BySelected || town.getHisNode().getHisDeliveryWay() == DeliveryWay.BySelectedForPrj || town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByFEE
+					|| town.getHisNode().getHisDeliveryWay() == DeliveryWay.BySelected_2)
 		{
 			ps = new Paras();
 			ps.Add("FK_Node", this.town.getHisNode().getNodeID());
@@ -329,7 +330,7 @@ public class FindWorker
 				int i = sas.QueryAccepterPriSetting(this.town.getHisNode().getNodeID());
 				if (i == 0)
 				{
-					if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.BySelected || town.getHisNode().getHisDeliveryWay() == DeliveryWay.BySelectedForPrj)
+					if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.BySelected || town.getHisNode().getHisDeliveryWay()  == DeliveryWay.BySelected_2 || town.getHisNode().getHisDeliveryWay() == DeliveryWay.BySelectedForPrj)
 					{
 						Node currNode = this.currWn.getHisNode();
 						if (toNode.getItIsResetAccepter() == false && toNode.getHisToNDs().contains("@" + currNode.getNodeID()) == true && currNode.getHisToNDs().contains("@" + toNode.getNodeID()) == true)
@@ -347,6 +348,9 @@ public class FindWorker
 								return dt;
 							}
 						}
+						if (town.getHisNode().getHisDeliveryWay()  == DeliveryWay.BySelected_2)
+							throw new Exception("url@./WorkOpt/Accepter.htm?FK_Flow=" + toNode.getFlowNo() + "&FK_Node=" + this.currWn.getHisNode().getNodeID() + "&ToNode=" + toNode.getNodeID() + "&WorkID=" + this.WorkID + "PageName=Accepter");
+
 						Selector select = new Selector(toNode.getNodeID());
 						if (select.getSelectorModel() == SelectorModel.GenerUserSelecter)
 						{

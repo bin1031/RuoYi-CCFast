@@ -8,29 +8,52 @@ public enum SpecOperWay
 	/** 
 	 当前的人员
 	*/
-	CurrOper,
+	CurrOper(0),
 	/** 
 	 指定节点人员
 	*/
-	SpecNodeOper,
+	SpecNodeOper(10),
 	/** 
 	 指定表单人员
 	*/
-	SpecSheetField,
+	SpecSheetField(22),
 	/** 
 	 指定人员编号
 	*/
-	SpenEmpNo;
+	SpenEmpNo(33);
 
 	public static final int SIZE = java.lang.Integer.SIZE;
 
+	private int intValue;
+	private static java.util.HashMap<Integer, SpecOperWay> mappings;
+	private static java.util.HashMap<Integer, SpecOperWay> getMappings()
+	{
+		if (mappings == null)
+		{
+			synchronized (SpecOperWay.class)
+			{
+				if (mappings == null)
+				{
+					mappings = new java.util.HashMap<Integer, SpecOperWay>();
+				}
+			}
+		}
+		return mappings;
+	}
+
+	SpecOperWay(int value)
+	{
+		intValue = value;
+		getMappings().put(value, this);
+	}
+
 	public int getValue()
 	{
-		return this.ordinal();
+		return intValue;
 	}
 
 	public static SpecOperWay forValue(int value)
 	{
-		return values()[value];
+		return getMappings().get(value);
 	}
 }

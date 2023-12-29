@@ -18,7 +18,7 @@ export default {
   },
   data() {
     return {
-      height: document.documentElement.clientHeight - 94.5 + "px;",
+      height: document.documentElement.clientHeight - 34.5 + "px;",
       loading: true,
       url: this.src
     };
