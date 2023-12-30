@@ -19,7 +19,7 @@
 - JFlow官网： http://ccflow.org 若依官网： http://ruoyi.vip
 - JFlow(java): https://gitee.com/opencc/JFlow   CCFlow(.net): https://gitee.com/opencc/JFlow
 #### H5版本
-1. 代码位于\H5\*.*, 代码100%开源.
+1. 代码位于\H5\*.*.
 1. 数据库脚本位于\H5\sql\*.*
 1. 安装步骤：https://gitee.com/opencc/JFlow-RuoYi/wikis/pages
 1. 在线演示：http://demo.ccbpm.cn
@@ -28,7 +28,10 @@
 1. 数据库脚本位于\Vue3\sql\*.*
 1. 安装步骤：https://gitee.com/opencc/JFlow-RuoYi/wikis/pages
 1. 在线演示：http://demo.ccbpm.cn
+#### 部门案例
 
+#### 系统截图.
+- 提供的Vue3版本的系统截图, H5的样式风格请登录演示环境.
 ##### 后台设计
 - 流程设计器
 - ![输入图片说明](H5/doc/FlowD.png)
