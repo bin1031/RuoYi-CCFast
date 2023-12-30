@@ -3,12 +3,12 @@ branches: {
   }
 fileChange:
   /H5:
-    newFile: !uuid 'be9080480affda445c1953129208e70c0abcdfc1'
-    oldFile: !uuid '3f1c0b68aefb9064608a806091a6500397ebc138'
+    newFile: !uuid 'a146d65e8847f92cc0be529a45cd324e4679676a'
+    oldFile: !uuid 'be9080480affda445c1953129208e70c0abcdfc1'
   /H5/readme.md:
-    newFile: !uuid 'ccdc63cbe5f0b24f1285d4bac3d1fcaeb11dc792'
-    oldFile: !uuid '2be48b81f0d3454944d99b9c91029e291dd5b827'
-gitCommitId: !uuid 'ae0b113bced224196698d9112db4ba7a10efc601'
+    newFile: !uuid '4cdfff467635d63645e9ba1e42abbdb20818b3a8'
+    oldFile: !uuid 'ccdc63cbe5f0b24f1285d4bac3d1fcaeb11dc792'
+gitCommitId: !uuid '8ac844659bc87744b1f6dcf9e1c1acd9b1f4a025'
 renames: {
   }
-revisionId: 185
+revisionId: 186
