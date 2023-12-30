@@ -2,28 +2,19 @@
 branches: {
   }
 fileChange:
-  /README.md:
-    newFile: !uuid 'a5e6d094ac0152b927d1c9f53e30bfaa678a1627'
-    oldFile: !uuid '51fb500baad3fcb95a83f13e2ca4e610370269a4'
   /Vue3:
-    newFile: !uuid '0b83905b8742d430516a7cbb14b8380ca376e946'
-    oldFile: !uuid '46c10fc45f9efda468535395d51609d0b5caede8'
-  /Vue3/ruoyi-ui:
-    newFile: !uuid '799138509c75921bfc2b7933c9e5084131bc046f'
-    oldFile: !uuid 'c88fbc38ed334a24d6312744b460dbe656c71874'
-  /Vue3/ruoyi-ui/.env.development:
-    newFile: !uuid 'dc0119f4a56851ade99a8f48e05a3b9af277f1b7'
-    oldFile: !uuid '9acdd8ec0c30c1f6aa9413910be86336b3004830'
-  /Vue3/ruoyi-ui/jflow-vue-core:
-    newFile: !uuid '6e79d9d6b82b2778f66d3f701bd12fcab95e126f'
-    oldFile: !uuid 'cf75905bd49772e17fc8f2d313bb5b2763acd0cc'
-  /Vue3/ruoyi-ui/jflow-vue-core/_app.config.js:
-    newFile: !uuid 'bfc2e08762213d3c23fd3982f780b015e4c99e4b'
-    oldFile: !uuid '66b85d61f1dfedb9cf5928c7182e689823655efe'
-  /Vue3/ruoyi-ui/vue.config.js:
-    newFile: !uuid 'f52d6ec2bf02115c8d6a7d7ba512eb41f5313456'
-    oldFile: !uuid 'f0cff541df1d0c6056db2b79fad154270217d761'
-gitCommitId: !uuid '53438d708705bdde7a98ba3e6f524c9ff7a8b2dd'
-renames: {
-  }
-revisionId: 188
+    newFile: !uuid 'd5a46c74e4edff0a0543a1d98f6439bbf2d3eb8e'
+    oldFile: !uuid '0b83905b8742d430516a7cbb14b8380ca376e946'
+  /Vue3/sql:
+    newFile: !uuid '49bb42c44e85f6ea7e595d686ca3c3a5368bc6fc'
+    oldFile: !uuid 'e718f17cf1e56b614b125a776e94cf9c59bbf7b0'
+  /Vue3/sql/RuoyiJFlowVue3Demo.sql:
+    newFile: !uuid 'b4a89a1183ccc925bde3b2cf67b05f8c58111935'
+    oldFile: null
+  /Vue3/sql/ruoyijflowvue3rel.sql:
+    newFile: null
+    oldFile: !uuid 'b4a89a1183ccc925bde3b2cf67b05f8c58111935'
+gitCommitId: !uuid 'c94d6d656ba280b3ce3c4aaef97500060533af44'
+renames:
+  /Vue3/sql/RuoyiJFlowVue3Demo.sql: /Vue3/sql/ruoyijflowvue3rel.sql
+revisionId: 189
