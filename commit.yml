@@ -2,16 +2,25 @@
 branches: {
   }
 fileChange:
-  /Vue3:
-    newFile: !uuid '46c10fc45f9efda468535395d51609d0b5caede8'
-    oldFile: !uuid '252ceaf6df0e72a2e84c87d4ad71988ab010883a'
-  /Vue3/sql:
-    newFile: !uuid 'e718f17cf1e56b614b125a776e94cf9c59bbf7b0'
-    oldFile: !uuid 'e527d3b00c5a6486da7aa70bf5f7a80b01c6a5b3'
-  /Vue3/sql/ruoyijflowvue3rel.sql:
-    newFile: !uuid 'b4a89a1183ccc925bde3b2cf67b05f8c58111935'
-    oldFile: !uuid '5bcbdf9df04dfb4d8eeb4f22c4284780e462f090'
-gitCommitId: !uuid '67332e2ddd3ed5b2453fb19729cc24c02bd884db'
-renames: {
-  }
-revisionId: 183
+  /H5:
+    newFile: !uuid '3f1c0b68aefb9064608a806091a6500397ebc138'
+    oldFile: !uuid '13274e247807a2d2ae34d27bc23daca48bcdd6a8'
+  /H5/readme.md:
+    newFile: !uuid '2be48b81f0d3454944d99b9c91029e291dd5b827'
+    oldFile: null
+  /H5/sql:
+    newFile: !uuid '3575982bccbb874862e2e98e5f7f7b754948298f'
+    oldFile: !uuid '3d58e1824ac5f91eb5c6efa1a3c1624fb07432c3'
+  /H5/sql/MySQL_Ruoyi_JFlow.sql:
+    newFile: !uuid '1813c54829ae21c194089a23cd29fac47918a42f'
+    oldFile: null
+  /H5/sql/jflow_ruoyi.sql:
+    newFile: null
+    oldFile: !uuid '1813c54829ae21c194089a23cd29fac47918a42f'
+  /H5/sql/其他数据库版本.txt:
+    newFile: !uuid 'e43f47ff6d857ead1fc1a6c747ba002cbde56406'
+    oldFile: null
+gitCommitId: !uuid 'f8a14ca8c69f8bc098383b9a37bc9ff8a299b7ab'
+renames:
+  /H5/sql/MySQL_Ruoyi_JFlow.sql: /H5/sql/jflow_ruoyi.sql
+revisionId: 184
