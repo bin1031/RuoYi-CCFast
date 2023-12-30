@@ -1,15 +1,16 @@
 #### 说明
 1. Ruoyi是一款开源的后台管理admin框架，JFlow是一款经典的纯国产全开源的工作流引擎，该版本是两者的完美结合。
 1. 该版本的代码100%开源。
-1. 数据库sql安装：sql/jflow_ruoyi.sql 导入。
+1. 数据库sql安装：sql/Ruoyi_JFlow.sql 导入。
 1. 程序需要修改 application-druid.yml 中的数据库连接。
 1. 安装步骤：https://gitee.com/opencc/JFlow-RuoYi/wikis/pages
-1. 在线演示：http://ruoyi.jflow.cn
+1. 在线演示：http://demo.ccbpm.cn
 1. 加微信联系商务: 18660153393
 
 #### 相关连接
 - JFlow官网： http://ccflow.org 若依官网： http://ruoyi.vip
-- JFlow(java): https://gitee.com/opencc/JFlow   CCFlow(.net): https://gitee.com/opencc/JFlow
+- JFlow(java下载地址): https://gitee.com/opencc/JFlow   CCFlow(.net下载地址): https://gitee.com/opencc/JFlow
+- 驰骋BPM在线手册: http://doc.ccbpm.cn
 
 #### JFlow简介
 1. 驰骋工作流引擎研发于2003年，具有.net与java两个版本，这两个版本代码结构、数据库结构、设计思想、功能组成、操作手册，完全相同。 导入导出的流程模版，表单模版两个版本完全通用。
@@ -25,8 +26,6 @@
 1. 流程引擎设计支持所见即所得的设计：节点设计、表单设计、单据设计、报表定义设计以及用户菜单设计。
 1. 流程模式简洁，只有4种：线性流程、同表单分合流、异表单分合流、父子流程，容易理解，没有复杂的概念。
 1. 配置参数丰富，支持流程的基础功能：前进、后退、转向、转发、撤销、抄送、挂起、草稿、任务池共享，也支持高级功能：取回审批、项目组、外部用户等。
-
-
 
 ##### 后台设计
 - 流程设计器
@@ -49,6 +48,5 @@
 
 ![输入图片说明](./doc/%E5%9B%BE%E7%89%87.png)
 - 时间轴
-
 ![输入图片说明](./doc/Timeline.png)
 
