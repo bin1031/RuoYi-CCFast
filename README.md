@@ -28,7 +28,7 @@
 1. 数据库脚本位于\Vue3\sql\*.*
 1. 安装步骤：https://gitee.com/opencc/JFlow-RuoYi/wikis/pages
 1. 在线演示：http://demo.ccbpm.cn
-#### 部门案例
+#### 部分案例
 ![ccbpm的部分案例](H5/case-1.png)
 #### 系统截图.
 - 提供的Vue3版本的系统截图, H5的样式风格请登录演示环境.
