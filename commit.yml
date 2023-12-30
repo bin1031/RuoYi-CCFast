@@ -2,19 +2,10 @@
 branches: {
   }
 fileChange:
-  /Vue3:
-    newFile: !uuid 'a6083f9e145b7196593998604e18375e676ed529'
-    oldFile: !uuid 'd5a46c74e4edff0a0543a1d98f6439bbf2d3eb8e'
-  /Vue3/sql:
-    newFile: !uuid '8fc3e6815f3afadb03f64ee2b3bb4fe491593036'
-    oldFile: !uuid '49bb42c44e85f6ea7e595d686ca3c3a5368bc6fc'
-  /Vue3/sql/MySQ_RuoYi-JFlow.sql:
-    newFile: !uuid 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391'
-    oldFile: null
-  /Vue3/sql/RuoyiJFlowVue3Demo.sql:
-    newFile: null
-    oldFile: !uuid 'b4a89a1183ccc925bde3b2cf67b05f8c58111935'
-gitCommitId: !uuid '6cdc1f03bff21c6bad5e99effc1cb7470dade475'
+  /README.md:
+    newFile: !uuid 'fb7ea1923811556550b9a2d3744db0ae5e7b5073'
+    oldFile: !uuid 'a5e6d094ac0152b927d1c9f53e30bfaa678a1627'
+gitCommitId: !uuid '16dff4a2a1654620ce8d04af2011f23d6827f898'
 renames: {
   }
-revisionId: 190
+revisionId: 191
