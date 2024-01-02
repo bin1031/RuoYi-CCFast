@@ -3,15 +3,993 @@ branches: {
   }
 fileChange:
   /Vue3:
-    newFile: !uuid '627eb85b813442135d8e1d534a679b388a1bb6c9'
-    oldFile: !uuid 'a6083f9e145b7196593998604e18375e676ed529'
-  /Vue3/sql:
-    newFile: !uuid '5b495107f7cc425d1d0ff0707137e7a3d9d433c3'
-    oldFile: !uuid '8fc3e6815f3afadb03f64ee2b3bb4fe491593036'
-  /Vue3/sql/MySQ_RuoYi-JFlow.sql:
-    newFile: !uuid '6cc30138fd8efe3c2ba1c20a342dd6b763965594'
-    oldFile: !uuid 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391'
-gitCommitId: !uuid '01bcce5d6c6d1e5ca65d64445a360401a4d423d4'
+    newFile: !uuid '9aca6a78d1c475e87f1351e4d9f5694f53716d26'
+    oldFile: !uuid '627eb85b813442135d8e1d534a679b388a1bb6c9'
+  /Vue3/jflow-core:
+    newFile: !uuid '4ad70d9ac4bb6b9662066298e0737e2224279e48'
+    oldFile: !uuid '82204383a3329c57e93e6278f0455ae146470604'
+  /Vue3/jflow-core/src:
+    newFile: !uuid '33aa99b94793280bb5b53091ec0a149cc13e5a8a'
+    oldFile: !uuid 'cd2acba123d173836ee9c446daae4d83002a7f38'
+  /Vue3/jflow-core/src/main:
+    newFile: !uuid 'fb2f6e22b98e6d4fca36e7f05a586ce987536347'
+    oldFile: !uuid '7c07536766581ac94b9b55ee17767d7f4bf0011f'
+  /Vue3/jflow-core/src/main/java:
+    newFile: !uuid 'fd9aee020029c439667b7f7757270cd2df794b0c'
+    oldFile: !uuid '44e7890e7c214aa1e657a726146151a0cca6f153'
+  /Vue3/jflow-core/src/main/java/bp:
+    newFile: !uuid '44e83425ccc4abb940b2eeee177f036af732ec5c'
+    oldFile: !uuid '6b35e7c09afabab02c79b0f5c6632470c336da1b'
+  /Vue3/jflow-core/src/main/java/bp/ccbill:
+    newFile: !uuid '1a58039bd08f0fc645c4929b6233d3b6daf040cf'
+    oldFile: !uuid '1338303950f551a35d25f79c47dfa595ff84923f'
+  /Vue3/jflow-core/src/main/java/bp/ccbill/Dev2Interface.java:
+    newFile: !uuid '4b62b8d9ff8882b8256b59baa50602cfc98a968d'
+    oldFile: !uuid 'e0db994f1fe6126b9e7e17f2ba7fa3146fe4969b'
+  /Vue3/jflow-core/src/main/java/bp/difference:
+    newFile: !uuid '1789ba926341c3874fc2f2b043fa21e839b47ec6'
+    oldFile: !uuid 'd7361bf1c67ce2af8dc91b06384bea7222bb8db0'
+  /Vue3/jflow-core/src/main/java/bp/difference/SystemConfig.java:
+    newFile: !uuid '9265a3797e2c261c929fe254b1d8ef88f9661d3e'
+    oldFile: !uuid '18c52b592875aa3362add6425785abe5d6b8ec56'
+  /Vue3/jflow-core/src/main/java/bp/difference/redis:
+    newFile: !uuid 'd8a55420b3a3b929a59f14e47bb36aa8216b9fe6'
+    oldFile: !uuid '09503ab389b85d17e67b1446f0e7174a806b51b4'
+  /Vue3/jflow-core/src/main/java/bp/difference/redis/RedisUtils.java:
+    newFile: !uuid '20c1ee169b489dc5390dcda9b1d8efa784d5f2ae'
+    oldFile: !uuid '9071748172489e7281fac4b1ca70699580536a30'
+  /Vue3/jflow-core/src/main/java/bp/en:
+    newFile: !uuid 'acc2364bbd9e6776a6717f061f51a03b7c3111af'
+    oldFile: !uuid '3a55e9ce537e78fe21fb9201f1abb9433a18389b'
+  /Vue3/jflow-core/src/main/java/bp/en/EnObj.java:
+    newFile: !uuid 'bc8a3b846ed0a377d4bd9f01566e1b9dc1d95b73'
+    oldFile: !uuid '1c6fd8727c0a6d8e997b8bd350fe2f337d7c3b73'
+  /Vue3/jflow-core/src/main/java/bp/wf:
+    newFile: !uuid '34d77afd246f9577968bf59d73f82fb776f5e86b'
+    oldFile: !uuid 'fb942f282a34f7d7a580ae930de34b6690f3618a'
+  /Vue3/jflow-core/src/main/java/bp/wf/Dev2Interface.java:
+    newFile: !uuid '6c3ec8afbf8d397f701a82eb40d243b7e1222e5d'
+    oldFile: !uuid '6d00d3ed97cd71adf0b7486c5b68184737b52828'
+  /Vue3/jflow-core/src/main/java/bp/wf/ExecEvent.java:
+    newFile: !uuid 'd044e452ce30f671abd26311edc0df2731ad2828'
+    oldFile: !uuid '8aeff88749eaa59e384ba964e456e2d1f152c91b'
+  /Vue3/jflow-core/src/main/java/bp/wf/Glo.java:
+    newFile: !uuid '5157e74aac30535a4f9845a7a50a939d2bc96a8a'
+    oldFile: !uuid '8ee84c106df434d846014f062a2a9351342345f7'
+  /Vue3/jflow-core/src/main/java/bp/wf/Node.java:
+    newFile: !uuid 'e81e87c802f893c9a5faf96baedbc9829923df1d'
+    oldFile: !uuid '083a10858205d52881e66381a1c3b4f7b7e677b7'
+  /Vue3/jflow-core/src/main/java/bp/wf/httphandler:
+    newFile: !uuid '278bec86e2d4c5dd767df16187038329eadf1808'
+    oldFile: !uuid 'dc8847e66e0bc7c844f2c20d3e11c7d79187a3f8'
+  /Vue3/jflow-core/src/main/java/bp/wf/httphandler/WF_Admin_AttrNode.java:
+    newFile: !uuid '42a2ffe2752358f83bdb5f09714ba4aa7f79ed89'
+    oldFile: !uuid 'db79d431c328a0126f8081f1ce39922a584d2507'
+  /Vue3/jflow-core/src/main/java/bp/wf/httphandler/WF_Admin_CCBPMDesigner_FlowDevModel.java:
+    newFile: !uuid '9eea98d832a5d562df1f706dac0fa9678ac7f763'
+    oldFile: !uuid 'd4ef4db130fd2826a1bbb13cc6deba5468de5799'
+  /Vue3/jflow-core/src/main/java/bp/wf/template:
+    newFile: !uuid '86987456eac0a52dbf6d38108f5556ea8b0265c8'
+    oldFile: !uuid 'b3f8485d87c8c40123bbb75d73c4c7ea7771794e'
+  /Vue3/jflow-core/src/main/java/bp/wf/template/NodeAttr.java:
+    newFile: !uuid '646585742f131fbede0ac7cf07ec2e72a5587323'
+    oldFile: !uuid '0298dd23e32ad8418875792ce307eab9bd3cc21c'
+  /Vue3/jflow-core/src/main/java/bp/wf/template/PushMsg.java:
+    newFile: !uuid 'c3bbce7aba1644ace8c4375d3faa82de90ae6678'
+    oldFile: !uuid 'fe9f620855bc828e9fd6dac89207039f12c6f3d2'
+  /Vue3/jflow-core/src/main/java/bp/wf/template/PushMsgAttr.java:
+    newFile: !uuid '3e0ae79888cd75818b722172fb4a0f2a7fa928e0'
+    oldFile: !uuid '8dc32d81282f1aca11a9792af3f47a0ff8e03c78'
+  /Vue3/jflow-core/src/main/java/bp/wf/template/TemplateGlo.java:
+    newFile: !uuid '918cc75e6670a8495f872885076ebe32b37971c6'
+    oldFile: !uuid '8715111d5a48f81e116ef22596cb61c1a4dd825f'
+  /Vue3/ruoyi-ui:
+    newFile: !uuid 'ac4a658a7de74a59601aacf31509415f84b02b61'
+    oldFile: !uuid '799138509c75921bfc2b7933c9e5084131bc046f'
+  /Vue3/ruoyi-ui/jflow-vue-core:
+    newFile: !uuid '2ed031fecc30db9301836767803c7198b9024280'
+    oldFile: !uuid '6e79d9d6b82b2778f66d3f701bd12fcab95e126f'
+  /Vue3/ruoyi-ui/jflow-vue-core/_app.config.js:
+    newFile: !uuid '2b3679a5fdaab2ee99b7bd6fcf96033e5ef8402a'
+    oldFile: !uuid 'bfc2e08762213d3c23fd3982f780b015e4c99e4b'
+  /Vue3/ruoyi-ui/jflow-vue-core/assets:
+    newFile: !uuid '80d5b7956a76f4b9518b634e0c1917ffbe08c6aa'
+    oldFile: !uuid '98a876fff7b53cdbb3645d974778de9418f8bcee'
+  /Vue3/ruoyi-ui/jflow-vue-core/assets/LogBiger-35a4a95a.png:
+    newFile: !uuid 'd84cd857f9c82e7b7c00a74b0b2f7a1fc9af4678'
+    oldFile: !uuid '657339ec824b6cdd5e56e82abc894c0ffd1e91a9'
+  /Vue3/ruoyi-ui/jflow-vue-core/assets/app-antd-dark-theme-style.e3b0c442.css:
+    newFile: !uuid 'bd70ac214991d631afc8f13a754770be97c0d6c1'
+    oldFile: !uuid 'e0e34e6ec0b2155594c05d27abd2a1857f1acab9'
+  /Vue3/ruoyi-ui/jflow-vue-core/assets/ccflowWX-68b044d2.jpg:
+    newFile: !uuid '9ebeb1c1b5e71b2a93366fbfa88c1675d4394ba0'
+    oldFile: !uuid 'c9542a69839825901dc3819ebf85d6797f5d258c'
+  /Vue3/ruoyi-ui/jflow-vue-core/assets/ccloginbottom-090c586d.png:
+    newFile: !uuid '9496508af3bc4edf7049b00371de858ce71339ed'
+    oldFile: !uuid '131a484438d5264287013aefad543265723517ca'
+  /Vue3/ruoyi-ui/jflow-vue-core/index.html:
+    newFile: !uuid '347d697ee71c3933efce791ea204fc2da60ccd11'
+    oldFile: !uuid '4d2f88587d5e83943dca19e9865e81b14efcacac'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource:
+    newFile: !uuid '3088c7f5c3e85a71e2f08b6ef8483cbda43343c4'
+    oldFile: !uuid 'caa4bc0f69f119e9858c1b1ca0159983761d4fc7'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF:
+    newFile: !uuid '16724e23645811e56206c2e8ce39c85f7aa2b529'
+    oldFile: !uuid '4b6e3091e731a5bfe9f29c3d725b0e0671908c25'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin:
+    newFile: !uuid '2292ed032ead75450a756d019698b16946dfac1c'
+    oldFile: !uuid '45f9668a6c51381eaa882d70489c24398d0efd46'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrFlow:
+    newFile: !uuid '2dcbe044d3bf6eba5a0e99a2c450c691579ee81f'
+    oldFile: !uuid 'd9d8d0547ca3f498e8e10049c7882709f3c62a5d'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrFlow/DeadLineRole:
+    newFile: !uuid '61a944829228856cedd39b0d0a9eb74efd74c85f'
+    oldFile: !uuid '948dfc2a4b50e8564ee1a2a82199cd0e90caca90'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrFlow/DeadLineRole/Img:
+    newFile: !uuid 'd3a6f40c3edd9ebe8f5603d2431813eb3d1fb5dc'
+    oldFile: !uuid 'a70e4440e3843e0c63fe6c0c848e5c15232a44e2'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrFlow/DeadLineRole/Img/DeadLineRole.png:
+    newFile: !uuid '40c385a0cad8959b6925d650b9d9295c1f9ad25d'
+    oldFile: !uuid 'be9e14b0036268f26a845d8d22c5257ac7bdf582'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrFlow/Limit:
+    newFile: !uuid '6a622ad5a09b864caf570fb9c01b5d048918ce9f'
+    oldFile: !uuid '6cce5770a59c61d6b9da5e98d5fc952d7812d7a6'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrFlow/Limit/Img:
+    newFile: !uuid 'ac003b8d1f6e7be0a879cdd22e969dbee8ff1437'
+    oldFile: !uuid '472ab4a52fd177f67303bf7e23ec1c7a22e2e1dd'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrFlow/Limit/Img/LimitSetting.png:
+    newFile: !uuid '6904aba5d8fcb51b1279855c826d57427e4442f2'
+    oldFile: !uuid '508c518aef4e62f1449e062d6c1d757a34aa1400'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrFlow/StartGuide:
+    newFile: !uuid '8754f1a89b67dd8a07e7ac046251d113eaa3793c'
+    oldFile: !uuid 'f3129f8ba0fe59290372f4f60d388c318b0b284b'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrFlow/StartGuide/Img:
+    newFile: !uuid '14de6bce83ecac02d9b9663175bacf8f2a084c59'
+    oldFile: !uuid 'ff71e6839fbfb389b3824d2b70a72be90f3ee92f'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrFlow/StartGuide/Img/StartGuidSetting.png:
+    newFile: !uuid '989f68e01db081637673feb472d4498d1d81f64a'
+    oldFile: !uuid 'bfd5dfb33cb8e283aeb01ac43fcd6394a455c56c'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrFlow/StartGuide/Img/StartGuide2.png:
+    newFile: !uuid 'fc66bc6a3c6ca4ea16cb28d3c6e3d0e742b196a4'
+    oldFile: !uuid 'ee43dd515bdab6a26e40aff0b26c6df8d6bd45c5'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode:
+    newFile: !uuid '4ffec8a670a84359282085f4d2a577daa55a3ec3'
+    oldFile: !uuid 'dd015028b396db5f2be18b3a8a0f7d841d4cb2a2'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/AccepterRole:
+    newFile: !uuid '0690e3a1384d5a1f77af32b6b590f46a26c6bba1'
+    oldFile: !uuid 'c9256d29962e64decac48b39f443774e7bfc7c08'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/AccepterRole/Img:
+    newFile: !uuid '95663d65c2860592d27ad3dadabe761fbeb58406'
+    oldFile: !uuid 'c13d75b68f8e8279d26956efd7bae56ef34bf966'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/AccepterRole/Img/ByFromEmpToEmp.png:
+    newFile: !uuid 'dab05c692377ecc39ba161dc7c5d930e84959605'
+    oldFile: !uuid '14af2a3297e945bff6541d7c41a7baff1aeca430'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/AccepterRole/Img/BySelected.png:
+    newFile: !uuid '1ab3c76f5ce235b3d380d4cbd2ca8500a8aa4127'
+    oldFile: !uuid '638d4c1556e5623c6d955d3a74de3ac5c30e8784'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/AccepterRole/Img/BySelectedFix.png:
+    newFile: !uuid '235168bc51a0c006de91a838f2343c170f8db3b4'
+    oldFile: !uuid '5a33e474fc97dc1f952052313d9176b04b0f66e0'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/AccepterRole/Img/EmpsField.png:
+    newFile: !uuid 'f5cd76b0d43a3698f42837aacbd4fda0760d89a5'
+    oldFile: !uuid 'dd25959e512d91b36088898eaeffeeee1ba7bd3c'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/AccepterRole/Img/ShengqingBiaodan2.png:
+    newFile: !uuid '95e7a6aad77f17554b4308d4003ffc053b8bf636'
+    oldFile: !uuid 'f69dc5fbc84d3211889d6620def8732bb95ee79d'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/AccepterRole/Img/ShengqingFlow1.png:
+    newFile: !uuid '4e64b2260ba83d280dd36d3618eb0de8fe7514c9'
+    oldFile: !uuid '68e1ce0de7bb6572094582f0187379738ed72ad3'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/AccepterRole/Img/ShengqingFlow2.png:
+    newFile: !uuid 'ce1ac8fd07e0a8d89df838ac1f2848b3cd601106'
+    oldFile: !uuid '63abeed901e409a62a21066e184e5d9d52d3e129'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/AccepterRole/Img/ShengqingFlow3.png:
+    newFile: !uuid '3d93ab070fe1c9fc24945c3733802487cf04986e'
+    oldFile: !uuid '6c134832deaf8f721502e53470c35d12a0cb73d9'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/AccepterRole/Img/StartGuest.png:
+    newFile: !uuid 'cc38eea7caf0ba061e92e08c249194ef3c9ca7e5'
+    oldFile: !uuid '98440d2c1a4224cb1b281d9ec96be6b8952beb86'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/AccepterRole/Img/StarterAnyOne.png:
+    newFile: !uuid 'c314ff3634f885a11eb65706044b15314f72a89e'
+    oldFile: !uuid '7e73599208ada537123cfe877a137d5486398a7e'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/BatchRole:
+    newFile: !uuid '87454076ea9df44d2624609920b0d47a632817f5'
+    oldFile: !uuid 'c438246ddae6d32a0b1e71c04e356aba5014073f'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/BatchRole/Img:
+    newFile: !uuid '887270b3d73b1e78a5a008064ab6e733bfe79977'
+    oldFile: !uuid '4e23ca56661748ba742dad79d601f31396d2effb'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/BatchRole/Img/NodeBatchRole.png:
+    newFile: !uuid 'e778f267231304f49ab9bd2236488845c09df480'
+    oldFile: !uuid 'f8bdc1aa954d52433f1607f75777bb4511221088'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/BatchRole/Img/NodeBatchRoleFlow.png:
+    newFile: !uuid '9eeb062d33f578fc6defcdf7570f43271059c1e8'
+    oldFile: !uuid '72dd31046829a2457e0b47fc33c5ae3a44f698c6'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/BatchRole/Img/NodeBatchRoleFlow1.png:
+    newFile: !uuid 'a5d19e213e00ad6df6596bf1aa82732cd32a5dbf'
+    oldFile: !uuid '13a86b0bece707d3f123ea6f02f68ded52bf2f7d'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/CCRole:
+    newFile: !uuid '554b78054881308f6ba729c6eeb7e147ae556ad7'
+    oldFile: !uuid 'a26ebfdb27f19bcb884e900552197d76ee0508f9'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/CCRole/Img:
+    newFile: !uuid 'a2d7487536c35adf18bd8f2f1f39efdb2f62e015'
+    oldFile: !uuid '43bb3ee6f5b8b74f771b387dcb00c553b7b0e09f'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/CCRole/Img/todolist2.png:
+    newFile: !uuid 'f804e245ce932d8c1ed4154dd31e37c98cebe884'
+    oldFile: !uuid '91961aba26536bf9c414289dd8b00bc7686b68b4'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/FrmSln:
+    newFile: !uuid 'c418e5daa272791b6e6f63d2ef14f4862dba0728'
+    oldFile: !uuid 'bc5eaa2e350e9704172b736c532e1279d2038f1f'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/FrmSln/Img:
+    newFile: !uuid '33e0339bb9ff599682d44c575a4418980987df7d'
+    oldFile: !uuid '17e5fcb77a0fe8d40cfe8de63206ddd9b9dd620f'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/FrmSln/Img/EnableRole2.png:
+    newFile: !uuid '6678cfa0b2eac6ac5b8fedcc664db152b8c22963'
+    oldFile: !uuid '841db210c678c27e33693a448f2ee50da8985859'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/FrmSln/Img/FoolFrmD.png:
+    newFile: !uuid '74af754b1d7188558a081614fd4ea5f0a5843c2f'
+    oldFile: !uuid 'b180adf4db5590e1fd0ac151537855ae8707c190'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/FrmSln/Img/Frms.jpg:
+    newFile: !uuid 'b51eb524deac409ae71e02c9f1fd9ac1b8fd3573'
+    oldFile: !uuid '3b6742e57f066bfc8b825d26e4ef57543cb656ec'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/FrmSln/Img/SDKFrm.png:
+    newFile: !uuid '967e7b3781ab9b0639a21211a1df4831c03ebfbb'
+    oldFile: !uuid '5f0a4c8f247618e1b254295bb52d0a1e8cb50853'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/FrmSln/Img/SelfFrm.png:
+    newFile: !uuid 'b904a46d3ede61191982f270a7f7c8782ac81e3a'
+    oldFile: !uuid 'a652ab9ad5054234745b601e23a12d654d9a42eb'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/FrmSln/Img/duobiaodanliebiao.png:
+    newFile: !uuid '0e530f5462931d8037d97ee2733911656c5c0499'
+    oldFile: !uuid '6dff91657df854c681d39eb5eac8ca23c10ddec2'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/FrmSln/Img/duobiaodanzhanshi.png:
+    newFile: !uuid 'ef0514a0457ee28fd1cb351c77cf453d699f9081'
+    oldFile: !uuid '4f768aafeae5370a0035d9aab2bcba8be4903c5d'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/FrmSln/Img/kaifaze.png:
+    newFile: !uuid '3e7dedd82723e0fc789aa374aae5fb6d9dff607b'
+    oldFile: !uuid 'ea3aa21226b6b43efa04a9718bb286287700b262'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/FrmSln/Img/shagua.png:
+    newFile: !uuid 'c494648abbd68dc30887da59bf4054acbe7e2c11'
+    oldFile: !uuid 'fdf6b80fffcf14bb2325143b7c9ae35be521db7f'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/FrmSln/Img/shagua2.JPG:
+    newFile: !uuid '8290fb2210fed265ab55d60349fc5fb5a421ed6b'
+    oldFile: !uuid 'f3ae8874c926ea008ac15a2bc67fe13cea3ed3db'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/FrmSln/Img/tree.png:
+    newFile: !uuid '4ecae8bf8fa867829fc122c4ecc170aaa2702f81'
+    oldFile: !uuid 'ce8bf7f84aacce55bfae9926b4ae2205c3d7eaf6'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/FrmSln/Sln5:
+    newFile: !uuid '6b66eba23f2175403af3075eff1bc763ef3acf1c'
+    oldFile: !uuid 'bb9a6bd07627659befd7506a151463a0a5055101'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/FrmSln/Sln5/Img:
+    newFile: !uuid '786b9292505a1065a7bb4b6f67a731ed893e539f'
+    oldFile: !uuid '1c81c31b41f7b52278fa81b70ed4d01a3804e4f5'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/FrmSln/Sln5/Img/FrmCtrlSlnSetting3.png:
+    newFile: !uuid 'f043fd0d4a5a18884a85cdeddd98c79c66562000'
+    oldFile: !uuid 'da545854afa64f8d1249c18c515d604ef45906c2'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/FrmSln/Sln5/Img/FrmCtrlSlnSetting4.png:
+    newFile: !uuid 'c69af306e585bee3b1d7cc18ecaccd73211e3bf4'
+    oldFile: !uuid 'b16bfb2dac3a47610f24846d359b0b50f3070c13'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/FrmSln/Sln5/Img/RoleDate.png:
+    newFile: !uuid 'b44eeaa3996846b54c969edb5989044333329193'
+    oldFile: !uuid 'b480f2d056341a8739f0040e6ae1110e8cab0481'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/FrmTransfer:
+    newFile: !uuid 'fdc443fc3808d0cb35154ada3640f4b40f81f39f'
+    oldFile: !uuid '6a02f8b2aefcc61bcc1e5244ea02ab2710d95387'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/FrmTransfer/Img:
+    newFile: !uuid '30f2d9b0e3c9e26dcae00ecab92423b13e59a2de'
+    oldFile: !uuid 'c63e8d74460bc4679cecf09e70129cc06830e93a'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/FrmTransfer/Img/FrmTransfer.png:
+    newFile: !uuid 'f09304b0e60701e5d31232a1490cbd56697983bd'
+    oldFile: !uuid '824feffb20a9c6f415a38d00198589482a4d3b8e'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/FrmTransfer/Img/FrmTransferFlow2.png:
+    newFile: !uuid '3b7c8e4e79f6c153ce10c6cb505f7ae114aeb596'
+    oldFile: !uuid 'c9ae018ca21f7c81d4d71d3e49bf00e03ec37c96'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/SubFlow:
+    newFile: !uuid 'cc0fb47720ff90f0eead91c50e68e44d46365227'
+    oldFile: !uuid 'c9b541d0e3b93ccb5b76586cf0169cf10b4717b5'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/SubFlow/Img:
+    newFile: !uuid '67b56a916cfd1fd1f7dee70da2deb1b114498e5c'
+    oldFile: !uuid '48f28a407f4f614877b3b69084410cc8b3438488'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/SubFlow/Img/SubFlowHand1.png:
+    newFile: !uuid '9170742df292e5c60942ec7536b568ac8f6cdd31'
+    oldFile: !uuid '512dec9e956ee21361b64c5cc97dca5d2a29f420'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/SubFlow/Img/SubFlowYanXu-1.png:
+    newFile: !uuid '62507578fb951cc23b4ea420e4ddc8a6976fd241'
+    oldFile: !uuid '4687e3f595370cd14d2af6f40f9a84738dcc0e81'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/SubFlow/Img/SubFlowYanXu-2.png:
+    newFile: !uuid '5470a7e653bb7b9cf572c29544d23e93fd91520e'
+    oldFile: !uuid '1cecd73cb2b5dd0030ada2e9dcbd8259bcae1040'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/SubFlow/Img/SubFlowYanXu1.png:
+    newFile: !uuid '62507578fb951cc23b4ea420e4ddc8a6976fd241'
+    oldFile: !uuid '4687e3f595370cd14d2af6f40f9a84738dcc0e81'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/SubFlow/Img/SubFlowYanXu2.png:
+    newFile: !uuid '5470a7e653bb7b9cf572c29544d23e93fd91520e'
+    oldFile: !uuid '1cecd73cb2b5dd0030ada2e9dcbd8259bcae1040'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/TodolistModel:
+    newFile: !uuid '6753817996db7494b026d99433c9c338df332214'
+    oldFile: !uuid '0493dc9896d02d31183cee49c136159ac9e511b9'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/TodolistModel/Img:
+    newFile: !uuid '930ce34f55041b9d6dd5840287b4cdb74b8c9151'
+    oldFile: !uuid '0fe98df8f104a126fe503645fd0c6ba04518e8e8'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/TodolistModel/Img/GongXiang.png:
+    newFile: !uuid 'eedf855bccd00b40eb837341b6091ccfbdf5b51b'
+    oldFile: !uuid '1f05ac105732acb398e1cd5b29f65681d1522408'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/TodolistModel/Img/GongXiang2.png:
+    newFile: !uuid 'e30ebbb508b0562a22624527971a5363f041c0f0'
+    oldFile: !uuid '4c456ade5be2ace7fe6e0597178d69b442e7f6bd'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/TodolistModel/Img/GongXiang3.png:
+    newFile: !uuid '0a63bd881384690f8cde2ef421927920db598bca'
+    oldFile: !uuid '2e708c214951215dd57b41d4e4c84dfdfc016388'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/TurnTo:
+    newFile: !uuid '117201e7b8c5a68beb6c7c4169b70c2adfbb108e'
+    oldFile: !uuid 'd7994849c3fb794a101eb6b127954f70cc4620f0'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/TurnTo/Img:
+    newFile: !uuid '3deaedf8ad22f75f301f26c472147a7792a40f9d'
+    oldFile: !uuid '17343cb7815403f763f8bf6e3625d2f2338fe2b8'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/AttrNode/TurnTo/Img/Turn.png:
+    newFile: !uuid '394a7ba363824c7c1570215a6c014893d182dfcf'
+    oldFile: !uuid '5d7c4a56a89e1301d373e0728b1ccf670c65877a'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/Cond2020:
+    newFile: !uuid '255a85fc7e3c0f191aee5aa09862debd0245eb86'
+    oldFile: !uuid '037cff6ea3f1427ba027f74df08bd7e39e929ce4'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/Cond2020/Img:
+    newFile: !uuid 'f7a91e244e9c03343be733594d9e11a58c84a2ff'
+    oldFile: !uuid '59570f8c8499f563bed988fd0f7483654d0042fa'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/Cond2020/Img/CondShenFenRole.png:
+    newFile: !uuid 'bfdccde8db6ff9addec04e68177b20be12e570a2'
+    oldFile: !uuid 'd25ea3915a9740f251f2f3eaec6dce18cd0163c0'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/Cond2020/Img/CondShenFenRoleSetting.png:
+    newFile: !uuid '9028c38421dbb98f7004ba1d0963e603041e65b1'
+    oldFile: !uuid '198d451f3e20311728df103c644a03305b95ba0c'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/Cond2020/Img/CondShenFenRoleSetting2.png:
+    newFile: !uuid '4cb7dd5f9d403f8c30e9b5608d0204a51e595896'
+    oldFile: !uuid '319e675ffda0b754d5c2ce716b6dc03f6dc2976a'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic:
+    newFile: !uuid '831974497d5a921a629542f44ac3fce97b971113'
+    oldFile: !uuid '78dd58d3d357ab270bccef04be50b0670514ef2f'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapData:
+    newFile: !uuid '70af1bc8d98cdc4348a973819bc17813f332e096'
+    oldFile: !uuid '545a581ce9170d5595855627cb830b6bd16753c4'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapData/FrmEvent:
+    newFile: !uuid '8a0db6ca7062b2684eccd3a4aab942544bf508cc'
+    oldFile: !uuid '2d46967e0674f6d4cf894e363434b411dde9cbcf'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapData/FrmEvent/Img:
+    newFile: !uuid '4f4ea274c6e4e604de8afe784393686bf02f0e1d'
+    oldFile: !uuid '5a8e35ee3b7ae670a7011f1cbeaa31be08ad9325'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapData/FrmEvent/Img/BuessUnitBase.Java.png:
+    newFile: !uuid '80edc4a1b32e9b2207e96cb78c5f0d816afa2520'
+    oldFile: !uuid 'd1273195244fba5ac88d907cdeecc35729f9b146'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapData/FrmEvent/Img/BuessUnitBase.Net.png:
+    newFile: !uuid '80edc4a1b32e9b2207e96cb78c5f0d816afa2520'
+    oldFile: !uuid 'd1273195244fba5ac88d907cdeecc35729f9b146'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapData/FrmEvent/Img/Event1.png:
+    newFile: !uuid '2458ff3728cc428d07a75d702c5e75c61b6d7c50'
+    oldFile: !uuid '23d3e9831cbf89d76c16165350e0f0bde9dd0bd2'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapData/FrmEvent/Img/SQL.png:
+    newFile: !uuid '3e6d192d0bcd06b4b00b5f3775dbdf76ed70eff9'
+    oldFile: !uuid 'ab6ffe5d9dea3f96731cede851c7f9635c7074e7'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapData/FrmEvent/Img/StoreProcedure.png:
+    newFile: !uuid '431ddef347ab92ea6d225e518a52d0608f0e8c9c'
+    oldFile: !uuid 'e9675b6d11dc7ec9aab57312bdc215edc3a0c351'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapDtl:
+    newFile: !uuid '850c23e67976ab0e3e79d3b18229ab9be313b2db'
+    oldFile: !uuid '588c67ee7b48c7bca36c5e9713ff990c66c46cf5'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapDtl/ListShowModel:
+    newFile: !uuid '8893f02b15185547726f5081be4505b34f7e198b'
+    oldFile: !uuid '9ff4d80d934be4d635aad215b2aba31e4c6814fd'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapDtl/ListShowModel/Img:
+    newFile: !uuid '5153d9dba7c7d422e7864bf70bed1422aa3eccdf'
+    oldFile: !uuid 'a68969da4f82f49897ecc47150271330a7c66f00'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapDtl/ListShowModel/Img/ListShowModelBiaoge.png:
+    newFile: !uuid '5802354c84e878594dd181a9d5d23cf76e3c2318'
+    oldFile: !uuid 'dd83e74c11e2888f138db1dfee0be3de0068e783'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapDtl/ListShowModel/Img/ListShowModelkapian.png:
+    newFile: !uuid 'e16ea4cc6992afc8953bfd4adf61d05a8142845e'
+    oldFile: !uuid '6f40eff3d229056058ced6941ce0a76371319797'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapDtl/ListShowModel/Img/Setting.png:
+    newFile: !uuid '67707ea7dfd9dd8d479cc826a39d230fba9e3c2c'
+    oldFile: !uuid '1759d40118051cc8fff00b11f5653881548c9cbe'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt:
+    newFile: !uuid '0ace4a5db416214fb1b14318ec03bfd9fa8ea005'
+    oldFile: !uuid 'aa0e538990eafb4887a9df52975e5b0e8c7f6dd4'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/ActiveDDL:
+    newFile: !uuid '120b6d11ac08af66e5765d8d953793951a189bcd'
+    oldFile: !uuid '84f371a1728c97b6df6927c1c98c72fbcbfa647c'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/ActiveDDL/Img:
+    newFile: !uuid 'b79a42bc356edb4102c32f0c6338c78e7b7d5201'
+    oldFile: !uuid 'f732e617f09c6614a280dfb17deaa841e8a0cf89'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/ActiveDDL/Img/MainTable.png:
+    newFile: !uuid '5c09e8e7e0b5e7bce6e5a6bf9add848259fa28ee'
+    oldFile: !uuid '0ab36fec4c90c49a948bc4e73fc74aefb2c4608c'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/ActiveDDL/Img/MainTableSetting.png:
+    newFile: !uuid 'fcef2c5d87f6bf9208b31ec63403665933d1c9e1'
+    oldFile: !uuid '40207c39502c3e7e8720aaedb2c63d1a7e999fc3'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/ActiveDDL/Img/Setting.png:
+    newFile: !uuid '67707ea7dfd9dd8d479cc826a39d230fba9e3c2c'
+    oldFile: !uuid '1759d40118051cc8fff00b11f5653881548c9cbe'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/AutoFull:
+    newFile: !uuid '437c40c4a6033402378814258f2121f943b11f01'
+    oldFile: !uuid 'f89dd4dafdea48353662b017ec26e41b30279c6e'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/AutoFull/Img:
+    newFile: !uuid '2a1bccfb5b26bd55632f9d89087936400b268ce9'
+    oldFile: !uuid 'acaca97795a68bf42a231064111da2ec955d2491'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/AutoFull/Img/AutoFullcong1.png:
+    newFile: !uuid '66f80feb684ddbc62bbde202f51e67d1dee0f4e8'
+    oldFile: !uuid 'f56caf6cafb8509739e6d9cdaf70d749fb3193a7'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/AutoFull/Img/AutoFullzhu.png:
+    newFile: !uuid 'd39ba9b4ec7215a5283961c7ef09173d44063f99'
+    oldFile: !uuid '7b9e00b6817ad41e7d5e3c47e4c5789d894d689b'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/AutoFull/Img/AutoFullzhu1.png:
+    newFile: !uuid '4fa313879b9e1542a3f6355af00939495b40ef22'
+    oldFile: !uuid 'a7929ea81d86b010e1566092f93b5eb444f06a8e'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/AutoFull/Img/AutoFullzhuyanshi.png:
+    newFile: !uuid '6389ffd11a4ff037adbdf16aa081b1457ead458c'
+    oldFile: !uuid '53952991875fd4d94ef3f3c6a5cf610f4754ff6d'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/AutoFullDLL:
+    newFile: !uuid '56569f2dab32196fa13ea6b514da10feda713d1e'
+    oldFile: !uuid '1b5c4f0920327acc82952f485b5898e5719c2b1e'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/AutoFullDLL/Img:
+    newFile: !uuid '019fa9b82329545a8a8e402d5067552eae87a131'
+    oldFile: !uuid 'ef4c4f27cc9ff676bc6cfee098fce4201ace784b'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/AutoFullDLL/Img/AutoFullDLL.png:
+    newFile: !uuid 'b6be990388ecdcab07a3383b38651015356a3360'
+    oldFile: !uuid '075fd288422807a4c773b6ac86b1b1a46c01b1db'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/AutoFullDLL/Img/AutoFullDLLSetting.png:
+    newFile: !uuid '6ba562fcf686cf7b2f57ccc987359b998c621305'
+    oldFile: !uuid '18fe1680a4f57bd915451c9c8f8b87fd33d5ed73'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/AutoFullDLL/Img/ReqDaysBiaodan.png:
+    newFile: !uuid 'c7de34df768f4c31aac28a3512c1bc8b3920a91c'
+    oldFile: !uuid 'dce6b9606fc02483c674764481f7e72fb2638755'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/AutoFullDLL/Img/ReqDaysBiaodan2.png:
+    newFile: !uuid '403bd061873081af7f17167d30679b8b75726c40'
+    oldFile: !uuid 'b1a6d4c2f103f531fa3325e822ce1a5c34714bef'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/AutoFullDLL/Img/ReqDaysYanshi.png:
+    newFile: !uuid '6026de7e2292982d5762b98ed0da540d2e2bfc61'
+    oldFile: !uuid '8e7085d8ce079c760cba06c72b47a0641a58f1e4'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/AutoFullDtlField:
+    newFile: !uuid '967a61cbf18fd9e40d08b5f4ad6df365b356f79f'
+    oldFile: !uuid '7c84b6588224336de76014dd22c93b118114b346'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/AutoFullDtlField/Img:
+    newFile: !uuid '119c3ad711e4ca2fb999913178b2301e317c5916'
+    oldFile: !uuid '3d2ebfa14015b1fee58bb7b0fc608a85b5fdc648'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/AutoFullDtlField/Img/AutoFull.png:
+    newFile: !uuid '3ed2f10f577d3c0a252e101bb2ab39f9669efdc4'
+    oldFile: !uuid 'c512cb5d28e1d732d8eea9d28d9436caf6d96ba7'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/AutoFullDtlField/Img/AutoFullBiaodan.png:
+    newFile: !uuid 'e1d150dde885b598595323a38dd2152c61c792d1'
+    oldFile: !uuid 'a0a1e979cea7cb297646c34934e418d500854275'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/AutoFullDtlField/Img/AutoFullBiaodan2.png:
+    newFile: !uuid 'a0b38534cee49267df076dc39d600d8c05f141fd'
+    oldFile: !uuid '82b4757d0c2dc3daf91a4f533cd8c7ad284560ec'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/DDLFullCtrl:
+    newFile: !uuid '7abb1e12c7dcddb928388afc34e889efa903020e'
+    oldFile: !uuid '608d2295e7b02f8b585dee49af08459f8eeacaf9'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/DDLFullCtrl/Img:
+    newFile: !uuid '98b1597cb4b07b4db5b08e2dc2d4fb0723bb5861'
+    oldFile: !uuid '128eaa20d3dc43cf5d607ab3b901f5d84f4594e8'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/DDLFullCtrl/Img/DDLFullCtrl.png:
+    newFile: !uuid '59b103d298629d9fbe274a7d2af81d5d6c3dd6b4'
+    oldFile: !uuid '9d26aa4876eebddf00b9444a993b0a8c1ce10a09'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/DDLFullCtrl/Img/DDLFullCtrlSetting.png:
+    newFile: !uuid 'b988dd8a2b40b031868cc2b0a8ddca2b4c345412'
+    oldFile: !uuid 'f130413ff316160aeee10d32cb70f7821116f4d2'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/DateFieldInputRole:
+    newFile: !uuid '284b2cb4be73d962ea2676b9d97b5d69dffecdf3'
+    oldFile: !uuid 'af8ece62c1825161539badcc307a961b2597c06c'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/DateFieldInputRole/Img:
+    newFile: !uuid '7773f3f45102c9e1d4f4c535634f8b16f9876b5f'
+    oldFile: !uuid '5ba1993cc492300bb26caee8220ad86af880ae62'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/DateFieldInputRole/Img/DateFiledInptRoleSetting.png:
+    newFile: !uuid '3f81e2e97e217fd1870e5cbbd4b33f1c03576f8c'
+    oldFile: !uuid '94a0b2e21ab2d18363300b4c09fbe488a02a3458'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/DtlNumFiledSumAvg:
+    newFile: !uuid 'd815dd9ce00c222707954dd0d5f54cb97f2c3f18'
+    oldFile: !uuid '5a1fb469bfa87f5461a8d3728167960d063aae1b'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/DtlNumFiledSumAvg/Img:
+    newFile: !uuid 'e3c4d7917c2036bf44951d4d565debca604cd76d'
+    oldFile: !uuid '698f63d50cc9f4799b30ce66d44a66729a910ab2'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/DtlNumFiledSumAvg/Img/AutoFullDtl1.png:
+    newFile: !uuid 'acfb70d76c350a99e510ca25e42a1cb154e28c1a'
+    oldFile: !uuid '40b356cad458b48d5a709a6ff5adf6453f3d907f'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/DtlNumFiledSumAvg/Img/AutoFullDtl2.png:
+    newFile: !uuid 'bacfff2d3cc177b06cd3d856f61b4ea4a197a336'
+    oldFile: !uuid 'b2e8e0a3886917b322d2ef0d81aebda995d45ee3'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/DtlNumFiledSumAvg/Img/AutoFullDtlXianshi.png:
+    newFile: !uuid 'ceec0c2de7cc6382571ce1eac30cb6c3a379033f'
+    oldFile: !uuid '14e59e9ef6668882fd9adfe5ded6398340261b49'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/FastInput:
+    newFile: !uuid 'a8ef3e151c48ba6ae4e133c48d461632a1315db0'
+    oldFile: !uuid 'c2dd507b5cc62d4d738e991980d770470aeb5252'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/FastInput/Img:
+    newFile: !uuid '6228ba3deb5e31d993951299b1bc9724620aea8b'
+    oldFile: !uuid '120cadaf4584716b78245c57970c940d03e0b5ca'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/FastInput/Img/FastInput.png:
+    newFile: !uuid '6d55b84a8409a1e4c69efd13b821227c9dc9574e'
+    oldFile: !uuid '93a5e6db97ff4902053f3c95e496de02559e471d'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/FastInput/Img/FastInputPeizhi.png:
+    newFile: !uuid '6fbfc771214cff3975b961743c4fd6dc421d03ed'
+    oldFile: !uuid '397a71edf00bc4febd8d2f60ee336b42a76aa891'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/MultipleChoiceSearch:
+    newFile: !uuid 'a7225396136e8890fa620ab80a30509a04169630'
+    oldFile: !uuid '015e377eb116ce9fd1518e863a9712ed3a551574'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/MultipleChoiceSearch/Img:
+    newFile: !uuid '5f0ea1ff9ce5ec293a6028ac56afbb05e22cd198'
+    oldFile: !uuid '11458414f02fb97ea66d8cb4373b3cba9519d827'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/MultipleChoiceSearch/Img/MultipleChoiceSearch.png:
+    newFile: !uuid 'f84e43dd28332a4b68bf270b6e13a0e5d8c76c33'
+    oldFile: !uuid 'c8701f4d040e60d4bad097183a4d90d5657933f3'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/MultipleChoiceSearch/Img/MultipleChoiceSearchPeizhi.png:
+    newFile: !uuid 'adcd5fb0de51667532a00546d0f2aaf6135effb1'
+    oldFile: !uuid '42387b27e082b0aad72f53f9a77b7a622b13e012'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/MultipleChoiceSearch/Img/MultipleChoiceSearchPeizhi2.png:
+    newFile: !uuid '977821709b45cbc33b690448ee19b03b14ddecad'
+    oldFile: !uuid '2f004a3d78199c10f41ac0fe769b828ee3cdfc41'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/MultipleChoiceSearch/Img/MultipleInputSearch.png:
+    newFile: !uuid '48d75360203694a9b448ca438f4946262d25b014'
+    oldFile: !uuid 'ea89f405306ce28a98780e824708cc2ac7d411ec'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/MultipleChoiceSmall:
+    newFile: !uuid '88520dbab6be29001e8254765efaf7691d9e586f'
+    oldFile: !uuid '03bd2c41636a0ec046887192406ef1f43f431793'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/MultipleChoiceSmall/Img:
+    newFile: !uuid '3575508e6058b6098463f4530ead645f4f3d12ea'
+    oldFile: !uuid '9b4433296c81c626a02ebbb5b495b0fdade7a4d6'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/MultipleChoiceSmall/Img/MultipleChoiceSmall.png:
+    newFile: !uuid '50969191595b6b9074d01928c3c402a6bbeb63bb'
+    oldFile: !uuid 'a0dc5e8df8668878eae1a72d5502e8eab5aa8dd4'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/MultipleChoiceSmall/Img/MultipleChoiceSmall1.png:
+    newFile: !uuid '8fa6572efdb22a943ef35a7abafd7658387ad4c3'
+    oldFile: !uuid '85c82229f9fbec49764a6103f372188233d40efe'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/MultipleChoiceSmall/Img/MultipleChoiceSmallPeizhi.png:
+    newFile: !uuid 'b46a36f3c0d23bffa93270d69a58093df6869245'
+    oldFile: !uuid 'be3c0e5147558cba717fad89f5b761c38c706bdf'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/NumSteplength:
+    newFile: !uuid 'be978e3172c03081e286015e38aee5bea3bead38'
+    oldFile: !uuid '754940a8903cac151d373bf1a12b8d9ef7b31a8b'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/NumSteplength/Img:
+    newFile: !uuid '3cdb3e479ef2e89be58eac5f68711c568174aab3'
+    oldFile: !uuid 'b63e91be6c4c9762be6ad6e38008c6da8e24f63a'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/NumSteplength/Img/NumSteplength.png:
+    newFile: !uuid '624d097a07cf8c8de88aad9b5cb1845e7330972f'
+    oldFile: !uuid '19e0fe651e852eb2b888c5c52d70258bbf4ccddf'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/Pop:
+    newFile: !uuid '4449560f14233b070a5e5baff7f79a9cbb57de4e'
+    oldFile: !uuid 'ff03537ef886019866fb931dbba74397657fec89'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/Pop/Img:
+    newFile: !uuid 'c02a86c4a9390299c78589d715362ccab55f64b0'
+    oldFile: !uuid '427201309921b37cc11293561f0f7c22767572fd'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/Pop/Img/Branches.png:
+    newFile: !uuid '63ef64fc1aee838ac080349f2d0d406577f89e24'
+    oldFile: !uuid '278fccf1b77964b1f8224845439cbc24d860c99a'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/Pop/Img/Branches2.png:
+    newFile: !uuid '8c3c55f4ee18a5efb6516c5eaf5e4364d3cb1ed4'
+    oldFile: !uuid '51926f67e7494f3f8969942731616512bcd85bdc'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/Pop/Img/BranchesAndLeaf.png:
+    newFile: !uuid 'c9fd95ed51bc74af37fb32c752d1a717ef4f2ca2'
+    oldFile: !uuid 'ab5a1b05bfa7c86f308ee0fff1b61968e1449e80'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/Pop/Img/BranchesAndLeaf2.png:
+    newFile: !uuid '78adcf6d9e8f61773a8b4afe974b7b08611c88f3'
+    oldFile: !uuid '88f88c3b666399e7de70fe124f018ea079502c3c'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/Pop/Img/BranchesAndLeafSetting.png:
+    newFile: !uuid '0bbc157b0fa9d641308f93cbbdfedec8c62c3bdb'
+    oldFile: !uuid '3f4d63bd54ea299517836a55f30b371019fe6502'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/Pop/Img/Group.png:
+    newFile: !uuid '14b7ebab0409dfbf8dcaf66018c974d6052128a6'
+    oldFile: !uuid '71b387789b6740fe63f33cdf6fcea1a6128115e8'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/Pop/Img/GroupList.png:
+    newFile: !uuid '33da00e89d838e68dfebdaf3d75ddcb929817e22'
+    oldFile: !uuid '368827007ec4f9e74cb82ddaf2e15e6c47c98ecc'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/Pop/Img/GroupList2.png:
+    newFile: !uuid 'eee92e240d018f33d8a7fd46a8389d5f5fa59235'
+    oldFile: !uuid '9fd1c101af13678ada0044220fa55e9c0872751c'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/Pop/Img/TableList.png:
+    newFile: !uuid 'a8986695daa9400b9fc5407a34c4f44764f8ad7b'
+    oldFile: !uuid 'ee4e41c78fed6a45b20b3ea7b4687c0f88693d46'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/Pop/Img/TableList2.png:
+    newFile: !uuid '735da46caee78007d7c40c874c4ab713054a3593'
+    oldFile: !uuid 'e486ee0e04220bbfcd05ef0e1185a94525362e85'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/Pop/Img/TableSearch.png:
+    newFile: !uuid '22b7a941bf3ab9d8541d780165e0e76d5af3f602'
+    oldFile: !uuid 'b944f4a02986c029e4cf550a4bd17f0b46643575'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/Pop/Img/TableSearch2.png:
+    newFile: !uuid 'afd9c678344344cf0b3733cc8e266d8d253999c1'
+    oldFile: !uuid '391d4733bef46821d94d0fa31114315c2de18faa'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/Pop/Img/Url.png:
+    newFile: !uuid 'b29055287804539cae7bcf8421cc8ac20f24037d'
+    oldFile: !uuid '07b800079db36355f8f221d460179e3e4bf9de95'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/Pop/Img/Url2.png:
+    newFile: !uuid '98770609f2d15478057428261ce8b288ffa5a7ca'
+    oldFile: !uuid 'abfca5797e13eb9bad294933da76154fba3761c7'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/QRCode:
+    newFile: !uuid 'b7f2c1eca2eec23d9cbeee201b5def07992f0216'
+    oldFile: !uuid '9bac89cddf9bf043ff148bcd4836205bd7dc9790'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/QRCode/Img:
+    newFile: !uuid '26dfac699887f181a4b5a060c6fe75ceb5fb139d'
+    oldFile: !uuid 'f5ce6b42adcfdcce586bb3bdd9ef759e1f58809c'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/QRCode/Img/QRCode.png:
+    newFile: !uuid '2f8abe85113d9dbdb02e1ed5f4d610e466e489b8'
+    oldFile: !uuid '72aa1399f325515b879c82a53a59e21535e02f6a'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/RMBDaXie:
+    newFile: !uuid '04c6142fb7f4d95e213fc729e1124bc25cd6fe96'
+    oldFile: !uuid 'd3ed08188bfaadc548656ba34253752559170a66'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/RMBDaXie/Img:
+    newFile: !uuid '3e54b42b358cdfc76b685ab03739f4dce07d0ff4'
+    oldFile: !uuid 'be7fc8d27db30f0877e1bcf09f7c3c528dffccbb'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/RMBDaXie/Img/RMBDaXie.png:
+    newFile: !uuid '50c8c2405ea36b2c711ccd43281a0abf65cfbdda'
+    oldFile: !uuid '1ecdc51db0483a5b7650c90aa433040a7150f654'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/RMBDaXie/Img/RMBDaXie1.png:
+    newFile: !uuid 'c13dd30efe1ec0e04b4de729deeb0775fc97f778'
+    oldFile: !uuid 'e420a9c6d84844d610e1f23a1859d6d6ab0d64e1'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/RMBDaXie/Img/RMBDaXie2.png:
+    newFile: !uuid '7c5636600b0a9e87d230de90cb4510ae2eeb61a4'
+    oldFile: !uuid 'efe220e55502af5919dfb826fb4b5c3422449a25'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/RMBDaXie/Img/RMBDaXieyanshi.png:
+    newFile: !uuid 'e58e91a6301ee0d6db613222c5d7c6e7e26eacef'
+    oldFile: !uuid '0c9bc6a5f068c8d142dbbe3ebe53cfd60aa348db'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/RadioBtns:
+    newFile: !uuid 'bac9519f9c4cc484e464e360f5ea4cbc56039c59'
+    oldFile: !uuid '6d4f3780520683e21b9a6fa4b6ae898a40cc1ad0'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/RadioBtns/Img:
+    newFile: !uuid '5f87f7d3905b4d387a8378b43e10df46f4bbd3e9'
+    oldFile: !uuid 'd80ebc48ea49d5cec29fa352d155e8a0e0f963e8'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/RadioBtns/Img/RadioBtns.png:
+    newFile: !uuid '53462a1562a1ac7427b7c00558b60cee561ba896'
+    oldFile: !uuid 'fae4052ed442d7632505c89b3bd6f59d6bf6ecbd'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/RadioBtns/Img/RadioBtns1.png:
+    newFile: !uuid '60bd663bbf62e01f5534c5aec91091aee446cd52'
+    oldFile: !uuid 'ecec6281807b269b122ce4ad4bcd69e6d1ae4055'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/RadioBtns/Img/RadioBtnsSetting.png:
+    newFile: !uuid 'b69d6976176894478e963e3b8ffed90d80293dda'
+    oldFile: !uuid 'd32104d3179db6ff792377d5846c51609b8d5398'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/RadioBtns/Img/RadioBtnsSetting1.png:
+    newFile: !uuid '4568051d9abee2d4f21af38ed008511fa0c550db'
+    oldFile: !uuid '5cc10b1dc4a3f079735f7bb7d9c3dd47c8ed0151'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/ReqDays:
+    newFile: !uuid '4930f9c190a1f77e64b2164b47c834514caa5576'
+    oldFile: !uuid '7286738da59ec6ff9fab312ac59d17118d86d286'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/ReqDays/Img:
+    newFile: !uuid 'fb87c341afa319fe2d7294bfd780c51f84e7ebed'
+    oldFile: !uuid 'df3e67c16100896fa72a7bdc3301db70a796142d'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/ReqDays/Img/ReqDaysBiaodan.png:
+    newFile: !uuid 'c7de34df768f4c31aac28a3512c1bc8b3920a91c'
+    oldFile: !uuid 'dce6b9606fc02483c674764481f7e72fb2638755'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/ReqDays/Img/ReqDaysBiaodan2.png:
+    newFile: !uuid '403bd061873081af7f17167d30679b8b75726c40'
+    oldFile: !uuid 'b1a6d4c2f103f531fa3325e822ce1a5c34714bef'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/ReqDays/Img/ReqDaysYanshi.png:
+    newFile: !uuid '6026de7e2292982d5762b98ed0da540d2e2bfc61'
+    oldFile: !uuid '8e7085d8ce079c760cba06c72b47a0641a58f1e4'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/SingleChoiceSmall:
+    newFile: !uuid '9fc56bd49e05aba85d12f9e18344ec7a2c6ed531'
+    oldFile: !uuid '2980965285f72bbb765615cee2b9ee46e6b64571'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/SingleChoiceSmall/Img:
+    newFile: !uuid 'a5607b50f4dc3fe171166035d3449b74d20383e5'
+    oldFile: !uuid 'e372b76e9f47bae0ba1ec1bbb38ca47111e1c115'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/SingleChoiceSmall/Img/SingleChouceSmall.png:
+    newFile: !uuid 'ad3415d4b5aa2e5b6e0cc8f3cac134e5bbc8fad6'
+    oldFile: !uuid '90d265895b0e0c3e6e41b1cef7d5d0131b07ba29'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/SingleChoiceSmall/Img/SingleChouceSmall1.png:
+    newFile: !uuid '4f1473818d7afc30ea35d53f563e30e7c7ed02dc'
+    oldFile: !uuid 'd97be4d37c981163b103da99253d7792a9e021c2'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/SingleChoiceSmall/Img/SingleChouceSmallPeizhi.png:
+    newFile: !uuid '7e4ec8390f04410a22cbaf9e1819de5b2f3b1629'
+    oldFile: !uuid 'fd77ab7cf5532272eb27278091e0dcf7c9f24e55'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/TBFullCtrl:
+    newFile: !uuid '6be3b5048c4bdf3223fc5f12809c22b7c5edb0be'
+    oldFile: !uuid '4d522c157bd99df4cdc60b836606cd566ef1c24a'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/TBFullCtrl/Img:
+    newFile: !uuid 'ad3a9927996c5930d64d5faaeec28548194a246b'
+    oldFile: !uuid 'c458f454efd9083eace77fa9ff5b654e4128d7d6'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/TBFullCtrl/Img/Simple.png:
+    newFile: !uuid '6fe74b8638f79dfe3e20e9ff45969c416c6fe08b'
+    oldFile: !uuid 'e7d5d67ec5fe41b2a091f358a363c3da515b1cfe'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/TBFullCtrl/Img/Simple1.png:
+    newFile: !uuid 'a4f1b18d8d32f50533fb80a7f8e25fdce72e46da'
+    oldFile: !uuid '5a81b69c220c5e5dc7f960a6340a32e3e896b3b9'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/TBFullCtrl/Img/SimplePeizhi.png:
+    newFile: !uuid '5965f51650612a889ddc42f828d953a99a9a1865'
+    oldFile: !uuid 'c9de4e3ca8714bc3fe2499414f512211ce9da2d6'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/FrmLogic/MapExt/TBFullCtrl/Img/SimplePeizhi1.png:
+    newFile: !uuid '56954d7b361d3202042f9e7e99f8ed2dbd305c1e'
+    oldFile: !uuid 'eb11687823e83110b418dd8395035c196954ae7d'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/Img:
+    newFile: !uuid 'aeae717d35953bfb8a59f49b756e953f54c4dddb'
+    oldFile: !uuid '0c22c1c9966221f331df5022d33608b8f18c526e'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/Img/BiaodanTree.png:
+    newFile: !uuid '48e7c110ee7b2eaa0b85b8c5ef9fb4894e8de4ba'
+    oldFile: !uuid '46f4655f9dce2ac3a3deaa6f9e3b4773e9b8b83b'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/Img/BySelected-1.png:
+    newFile: !uuid '3433fdd38cae061145a263368711778caf0494f5'
+    oldFile: !uuid '6e49ec7ad13efda37b25e7605e133034eace13f6'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/Img/BySelected.png:
+    newFile: !uuid '694ca0ca4b780933ee772db86a4e88f9f1341fe2'
+    oldFile: !uuid '345e15920979bb6cdd278e0a4a97a283d35683e9'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/Img/CondModel0.png:
+    newFile: !uuid '3aa28489ea4e6993a89c1060b805eae425703f50'
+    oldFile: !uuid '0082b7e5d29ed5f39b247ec82e6e24eb9a7c3cb1'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/Img/CondModel1.png:
+    newFile: !uuid '69c9d58d4b1c890d35341e3905da05ffaa38d059'
+    oldFile: !uuid '67f559ef48e9af2a6d87d1e8bc625812da660f22'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/Img/CondModel2.png:
+    newFile: !uuid '0b9ea720792bbbd26f3dc78761eea7ad393103b1'
+    oldFile: !uuid 'efa4208e7f7cfd54a43e334a027a40da3dae25b8'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/Img/Frms.jpg:
+    newFile: !uuid 'cb2686653bf567f588fcb3809c280f689383bff7'
+    oldFile: !uuid '307b52080a698b21530a18b283c1e65fdb811171'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/Img/JiJian.jpg:
+    newFile: !uuid '639c4577bdd4f465754d40e5a3e4580a33fee986'
+    oldFile: !uuid 'de607a213e8e51af8a1a24461ea9405821d9a522'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/Img/SDKFrm.png:
+    newFile: !uuid '1f358df811c5668a233476e8a89eab7311d19b30'
+    oldFile: !uuid '26a5fbb36817dae32f30a1f5650c2f038c28e941'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/Img/SelfFrm.jpg:
+    newFile: !uuid '9382df9a1709b408797c2d709d02e74d50f77e45'
+    oldFile: !uuid 'a0f7c01d657d10f9ccf4a3bbd4b74e78aba265a9'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/Img/SelfFrm.png:
+    newFile: !uuid 'bd434da71451e073e737f0272647846ae3366fc7'
+    oldFile: !uuid '278f975bf4457592a24f4d0d676a81d6cbccd75c'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/Img/Tree.png:
+    newFile: !uuid '289061c0e6527785e2df756946147939cfa11a96'
+    oldFile: !uuid '4e14316fe49eccc5558f92971ae02fef58a4218f'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/Img/ZhuanYeBiaoDan_1.png:
+    newFile: !uuid '19308aa2edd9b778e806b63528703c5fb8603a3d'
+    oldFile: !uuid '105711ab87b8861aec8075b01db017069c5950e5'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/Img/ZhuanYeBiaoDan_2.png:
+    newFile: !uuid 'b0b529eae2375f39369c2ad8c78e0eb366d76c7c'
+    oldFile: !uuid 'b15b683fdc3ff3d2a0f3f78560cacdb833f8a2fb'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/Img/kaifaze.png:
+    newFile: !uuid '26e05f96ccdf0928ae0d53d85b15f524e8646572'
+    oldFile: !uuid 'c962fd6647f357c630e8badb864c1343d2410cab'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/Img/shagua.png:
+    newFile: !uuid '852817b09b025ba33db439a5315b358b9b3759e8'
+    oldFile: !uuid '88a65f0717b8c2258fe1fe4686a9c40815d7838e'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/Img/shagua2.JPG:
+    newFile: !uuid '8290fb2210fed265ab55d60349fc5fb5a421ed6b'
+    oldFile: !uuid 'f3ae8874c926ea008ac15a2bc67fe13cea3ed3db'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Admin/Img/ziyou.png:
+    newFile: !uuid 'e6f01140d5bed73cdb9ef776457d81ebeb9d7601'
+    oldFile: !uuid 'ccf0c34a9d0d74d06d8767ac1d93f998b9119dbd'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img:
+    newFile: !uuid 'a2771e67e4c31328ffabb637cc4751d337ffc80f'
+    oldFile: !uuid 'b1914fe422189256bb53fb330e024d1ed73c71c9'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/Action:
+    newFile: !uuid 'a8af1665047a757339e3b8a46bfb1767f3beecec'
+    oldFile: !uuid '7ebb9c1e727d081e6215bddd2fd460381846e86f'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/Action/AskforHelp.png:
+    newFile: !uuid 'f2ef4584118ee65168b8a928be9d76b1c30368d7'
+    oldFile: !uuid '8d13248f2e95e2c5ee47a5917bce4b6314c3db87'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/Action/CC.png:
+    newFile: !uuid '680d969c9bf1d71d11b7793ce63a157dc089c505'
+    oldFile: !uuid '52b78f15c1dfda03fe6b3e9cb1945d0f2c191425'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/Action/CallChildenFlow.png:
+    newFile: !uuid '680d969c9bf1d71d11b7793ce63a157dc089c505'
+    oldFile: !uuid '52b78f15c1dfda03fe6b3e9cb1945d0f2c191425'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/Action/Cancel.png:
+    newFile: !uuid '4612ccbe0a0b9e1f83fcda0eb4fa2f8029acb6a2'
+    oldFile: !uuid '3434ea1701b2ad991cf76e45c03c0301f66153e3'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/Action/FlowOver.png:
+    newFile: !uuid 'dcb6c45f5f1e9cb0234233eb561cfbe9c88344fe'
+    oldFile: !uuid 'b2d1427c2406a9c14cf0bb94e2ddaf136411e8ea'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/Action/FlowOverByCoercion.png:
+    newFile: !uuid '213f134a6d150399dc8c8386e2ca0d48e97f2269'
+    oldFile: !uuid 'd19e660297e9dc0180cbbf2c4530699f59f76d0f'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/Action/Forward.png:
+    newFile: !uuid 'f2ef4584118ee65168b8a928be9d76b1c30368d7'
+    oldFile: !uuid '8d13248f2e95e2c5ee47a5917bce4b6314c3db87'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/Action/ForwardAskfor.png:
+    newFile: !uuid 'f39e6ed88caf8d7a8c453d9a12569ea4e89b0213'
+    oldFile: !uuid 'c1608b159359817501167eb629d7ade35eb62448'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/Action/ForwardFL.png:
+    newFile: !uuid '4cb70e035b42d0dc61de95a96851ce0b690e7235'
+    oldFile: !uuid '27dd9cb1a0451b74112c3a2db07802d4de5469e1'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/Action/ForwardHL.png:
+    newFile: !uuid '825ea98ecb45d5ec023c0441dfcc20b277c68a76'
+    oldFile: !uuid 'f752e357e7876a0fbe313a22a399281f1036a290'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/Action/HungUp.png:
+    newFile: !uuid '8af55f31cf926170a3a0a9a804c02c2601a6a24c'
+    oldFile: !uuid '995e59ab8efe9e3a2545a98f2b02790a8811afd5'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/Action/Info.png:
+    newFile: !uuid 'db227ddb9ddb121bb091e34789e81377fb271e23'
+    oldFile: !uuid 'f9cbf18ce0206c3610d3ebba4419e9e8e6dea461'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/Action/Press.png:
+    newFile: !uuid '703a81366e720be5dc7b624e0912cc6a2c6e63fc'
+    oldFile: !uuid '7ceb520278e4d5daed57e46a36d51c7d5266e64d'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/Action/Put.png:
+    newFile: !uuid 'f67ce82376df070aabd5d630310d32baa8ec58bb'
+    oldFile: !uuid 'b323731b0940c6efab156b7a6b92e68d443ff72d'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/Action/RebackFlow.png:
+    newFile: !uuid '680d969c9bf1d71d11b7793ce63a157dc089c505'
+    oldFile: !uuid '52b78f15c1dfda03fe6b3e9cb1945d0f2c191425'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/Action/RebackOverFlow.png:
+    newFile: !uuid '4e3cc2ab6fc26f4cccdd430e078e745058394038'
+    oldFile: !uuid '21855a6514b71622526277fd7461d518ca462fcf'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/Action/Return.png:
+    newFile: !uuid 'b897cc8955de7a0c584bf41738ea0c1fc9cf86e7'
+    oldFile: !uuid '5a56e9b793555dfc88c7450afe5bb65f8609a351'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/Action/ReturnAndBackWay.png:
+    newFile: !uuid 'b897cc8955de7a0c584bf41738ea0c1fc9cf86e7'
+    oldFile: !uuid '5a56e9b793555dfc88c7450afe5bb65f8609a351'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/Action/Shift.png:
+    newFile: !uuid '2e0c0d23ea6b494e68993307eb510ed1e71922ea'
+    oldFile: !uuid 'b7cb0d40f4507935c2c5562b59767d7348cf57d7'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/Action/Skip.png:
+    newFile: !uuid '27aaf628bd516f67b01c5365b77fccb23cb0e44a'
+    oldFile: !uuid '80bab3a9b36f5ac82629f04b833984124ad02f97'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/Action/Start.png:
+    newFile: !uuid 'f2ef4584118ee65168b8a928be9d76b1c30368d7'
+    oldFile: !uuid '8d13248f2e95e2c5ee47a5917bce4b6314c3db87'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/Action/StartChildenFlow.png:
+    newFile: !uuid '680d969c9bf1d71d11b7793ce63a157dc089c505'
+    oldFile: !uuid '52b78f15c1dfda03fe6b3e9cb1945d0f2c191425'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/Action/SubFlowForward.png:
+    newFile: !uuid 'f2ef4584118ee65168b8a928be9d76b1c30368d7'
+    oldFile: !uuid '8d13248f2e95e2c5ee47a5917bce4b6314c3db87'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/Action/Tackback.png:
+    newFile: !uuid '9ca891085e1407c75b805d98fbb9a429bac3b519'
+    oldFile: !uuid '4274cb2ee9e3293629d99166f3987fc053ee9e78'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/Action/Todolist.png:
+    newFile: !uuid '98cab2a0b01ca29292b9becaae1cb1d66415a74e'
+    oldFile: !uuid '7edc9ba3ed62a50e09a266e85d1328db60012c2a'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/Action/UnHungUp.png:
+    newFile: !uuid '41f9892b66f73eee0bd3dfe1488dd0ab0626a87e'
+    oldFile: !uuid 'e819234111caae7d094513c44818b2f08eba2b47'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/Action/UnSend.png:
+    newFile: !uuid '96393c07b44a17367518a49980532fb65d9afacd'
+    oldFile: !uuid '56fbf63ac2fe53ccb05ceb97b42cd9fdbec2ad91'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/Action/UnSend1.png:
+    newFile: !uuid '5b0f0a654743b503848be3f3cbdf9bb1c250ebdd'
+    oldFile: !uuid '5d136ce4bc615bf731a43430cccd1df45a718147'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/Action/UnShift.png:
+    newFile: !uuid 'a97eebf846cc93ee2c1b6b6453a0589e3e52e990'
+    oldFile: !uuid '95044cb1dd96776a72a35997c4f2b502df54123d'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/Action/WorkCheck.png:
+    newFile: !uuid '82b76036571802ec113462a36b550c975aa1b049'
+    oldFile: !uuid '349785fec3e389a32a5504190b78b0f653d316c5'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/FileType:
+    newFile: !uuid 'c5a36919d8c666e9174a0c35d2dd8369687999cf'
+    oldFile: !uuid '21cfcbf4524f6b9c76cb69b8abdcb87966c38741'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/FileType/application.gif:
+    newFile: !uuid '70987a1cefecf43a0f0794f3e35ca0917870b13a'
+    oldFile: !uuid '64d6eb21ab05c01aefd7e536ac34b32905b0f79f'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/FileType/cfg.gif:
+    newFile: !uuid '760bdeb7c9b90346c1ecab2c33e47289b55d429c'
+    oldFile: !uuid 'ebc7222096e7b06af305850cc9f8a3605af8b953'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/FileType/chm.gif:
+    newFile: !uuid 'd7afb0f00c2e047ac1a1c22d030c8bddf7a18773'
+    oldFile: !uuid 'a273c38bb6269a2d61608e61277d686d27ad9184'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/FileType/cs.gif:
+    newFile: !uuid 'abd536de993bcd968ee2fe1d7b6b312b4a0495b8'
+    oldFile: !uuid '108b396965c8a09073206579d10b8a54eaf3c934'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/FileType/db.gif:
+    newFile: !uuid '676f1d96946349afdbf1a1596c8e00a85397a7f5'
+    oldFile: !uuid 'af93d9e9a992e9216428b832e9dff1799f3b9a88'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/FileType/doc.gif:
+    newFile: !uuid 'c223c8e92a9aa93d30f03575a3a4f4c5e8652274'
+    oldFile: !uuid '879103982f0ee2aee808cd13748ae6e7720d7428'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/FileType/docx.gif:
+    newFile: !uuid 'c223c8e92a9aa93d30f03575a3a4f4c5e8652274'
+    oldFile: !uuid '879103982f0ee2aee808cd13748ae6e7720d7428'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/FileType/film.png:
+    newFile: !uuid '4efcaa7df6d1f13aefea3f26258dcdc510f570e7'
+    oldFile: !uuid '914b8db4867aa6f32c818dc0055a44af68c6a055'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/FileType/gif.gif:
+    newFile: !uuid '82e9ca4530409e8205b240119a0b6bf3e3a5210f'
+    oldFile: !uuid 'b44b6ecb40c3d29b0cdd34fcbd996d35bdd9d6ea'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/FileType/gsp.gif:
+    newFile: !uuid '82e9ca4530409e8205b240119a0b6bf3e3a5210f'
+    oldFile: !uuid 'b44b6ecb40c3d29b0cdd34fcbd996d35bdd9d6ea'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/FileType/gss.gif:
+    newFile: !uuid '82e9ca4530409e8205b240119a0b6bf3e3a5210f'
+    oldFile: !uuid 'b44b6ecb40c3d29b0cdd34fcbd996d35bdd9d6ea'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/FileType/jpeg.gif:
+    newFile: !uuid '82e9ca4530409e8205b240119a0b6bf3e3a5210f'
+    oldFile: !uuid 'b44b6ecb40c3d29b0cdd34fcbd996d35bdd9d6ea'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/FileType/jpg.gif:
+    newFile: !uuid '82e9ca4530409e8205b240119a0b6bf3e3a5210f'
+    oldFile: !uuid 'b44b6ecb40c3d29b0cdd34fcbd996d35bdd9d6ea'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/FileType/log.gif:
+    newFile: !uuid '82e9ca4530409e8205b240119a0b6bf3e3a5210f'
+    oldFile: !uuid 'b44b6ecb40c3d29b0cdd34fcbd996d35bdd9d6ea'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/FileType/mdb.gif:
+    newFile: !uuid '676f1d96946349afdbf1a1596c8e00a85397a7f5'
+    oldFile: !uuid 'af93d9e9a992e9216428b832e9dff1799f3b9a88'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/FileType/msppt.gif:
+    newFile: !uuid '54cd7be780b96bb65fd595d6e5efa397e6c14e4b'
+    oldFile: !uuid '03708884d55b0bb1d82ec96d43ca284c3c4d4c97'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/FileType/png.gif:
+    newFile: !uuid '82e9ca4530409e8205b240119a0b6bf3e3a5210f'
+    oldFile: !uuid 'b44b6ecb40c3d29b0cdd34fcbd996d35bdd9d6ea'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/FileType/ppt.gif:
+    newFile: !uuid '6d7797a39e2906e3d2d0b448476ae93a902c0caa'
+    oldFile: !uuid '4082098bfb9f5e245e93b69c204352c0d067b292'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/FileType/rtf.gif:
+    newFile: !uuid 'c223c8e92a9aa93d30f03575a3a4f4c5e8652274'
+    oldFile: !uuid '879103982f0ee2aee808cd13748ae6e7720d7428'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/FileType/td.gif:
+    newFile: !uuid 'ba28dd808e1adca6fcd14285364831b1c065b80e'
+    oldFile: !uuid 'e64595a399398084f6564cca700242b4c29bf9a6'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/FileType/vsd.gif:
+    newFile: !uuid 'b9e245985c1d43e8b1a4eb3cf86cf337b59306a9'
+    oldFile: !uuid 'd6bf95a251afb51966c7b6ef581d615064f516f6'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/FileType/xls.gif:
+    newFile: !uuid 'cebed80153574739128b580a417049bbd93a2f03'
+    oldFile: !uuid '8ae84ad1e25ef403118103a0b6d24d29b9898a41'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/FileType/xlsx.gif:
+    newFile: !uuid 'cebed80153574739128b580a417049bbd93a2f03'
+    oldFile: !uuid '8ae84ad1e25ef403118103a0b6d24d29b9898a41'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/FileType/zip.png:
+    newFile: !uuid 'b13768c27eb2fd44658c8869b3dc576e20a88cd9'
+    oldFile: !uuid '793e73e0a6f469c21d31e0babd8109ad4cfc0cae'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/PRI:
+    newFile: !uuid '81ea8818454f026ac8bc0d65accf4eaf6e0a77f8'
+    oldFile: !uuid '5a65a7e3e034509c33e78a193f33a3812842be3a'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/PRI/0.png:
+    newFile: !uuid 'c3ad83cac7887f92e773eb6521759224aeb20158'
+    oldFile: !uuid '96e034b7e49e9707446bd40f9b7c25737333e551'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/PRI/1.png:
+    newFile: !uuid '4f530c5f83d14fb4885bada9c2329aadbb6b0b2d'
+    oldFile: !uuid 'de8144ddd5eafc1097aa035cbd71b5b4e6992a9f'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/TolistSta:
+    newFile: !uuid 'b7cf2b65fc228891acec1229e2f25c6fc77432e0'
+    oldFile: !uuid '212763dadf89aa80a82bd7c02954847ea4b588fb'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/TolistSta/1.png:
+    newFile: !uuid '97217aa396db76408fdc05479eed3c1620b8f232'
+    oldFile: !uuid '31a997424024c1523afcbc8388368a9e90267281'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/TolistSta/2.png:
+    newFile: !uuid 'f3993c0d9246e114bd4abf432f42ada01b2b3e28'
+    oldFile: !uuid 'dfa26f9e2ca7bff519fc45845ca9ac514e97c828'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/WFState:
+    newFile: !uuid '18f073be073c925b3fb80d1694b76ab6aeb90243'
+    oldFile: !uuid '999cb3189b0a737378b8ac207f21df5c2cb6a70f'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/WFState/AskFor.png:
+    newFile: !uuid 'f39e6ed88caf8d7a8c453d9a12569ea4e89b0213'
+    oldFile: !uuid 'c1608b159359817501167eb629d7ade35eb62448'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/WFState/Batch.png:
+    newFile: !uuid 'f39e6ed88caf8d7a8c453d9a12569ea4e89b0213'
+    oldFile: !uuid 'c1608b159359817501167eb629d7ade35eb62448'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/WFState/Cancel.png:
+    newFile: !uuid 'ca720abeb549b98c66e9e9947d5821a61417f8ad'
+    oldFile: !uuid '41faa0498c8c01fc87858dd4c42aa7a79ae23832'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/WFState/Complete.png:
+    newFile: !uuid '0dd39d859ee76484dee16b914a16d4d9d1c23d13'
+    oldFile: !uuid '764b645c8a209192f34627cd587d9154bd9a7ff4'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/WFState/Draft.png:
+    newFile: !uuid '6e3f25755417c16c60602545803320e35050b3a2'
+    oldFile: !uuid 'ef8fbab337bbcdfb39f30bddd28b9e9f5ce5970f'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/WFState/HungUp.png:
+    newFile: !uuid '8af55f31cf926170a3a0a9a804c02c2601a6a24c'
+    oldFile: !uuid '995e59ab8efe9e3a2545a98f2b02790a8811afd5'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/WFState/ReturnSta.png:
+    newFile: !uuid '680d969c9bf1d71d11b7793ce63a157dc089c505'
+    oldFile: !uuid '52b78f15c1dfda03fe6b3e9cb1945d0f2c191425'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/WFState/Runing.png:
+    newFile: !uuid '848b617b8853bb1f40fdca39647f0893db87f154'
+    oldFile: !uuid '7251cebc40efdd71821207119d51a152d0e26b64'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/WFState/Save.png:
+    newFile: !uuid '9e94e4c2263e395b131f144053c263c33aab3e0f'
+    oldFile: !uuid '101dc7a3b29efef10deaf14901946ae9e967dc4c'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/WFState/Stop.png:
+    newFile: !uuid 'a2e6cdb49af583a97060351ecde4fa420de5718b'
+    oldFile: !uuid 'bb1393129dec5262ca736018d9f1bfe737fa648f'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/WF/Img/WFState/Todo.png:
+    newFile: !uuid 'f39e6ed88caf8d7a8c453d9a12569ea4e89b0213'
+    oldFile: !uuid 'c1608b159359817501167eb629d7ade35eb62448'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/img:
+    newFile: !uuid '5d35ffba4bbff19ba152665df8eb368d35d00e72'
+    oldFile: !uuid '7d9b7ad8a5cc4055d5e9ac66f6a5ce454afd41c1'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/img/cc_logo.png:
+    newFile: !uuid 'd84cd857f9c82e7b7c00a74b0b2f7a1fc9af4678'
+    oldFile: !uuid '657339ec824b6cdd5e56e82abc894c0ffd1e91a9'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/img/cc_logo_no_bg.png:
+    newFile: !uuid '2c7c01fc757d1ca0bcdce991ba7a768be91a2165'
+    oldFile: !uuid 'bc6f9630c8e4508b0d490d0b43ada8b0c12ef075'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/img/mobile-bg.png:
+    newFile: !uuid 'b854627a498f7802ecabfb6497a0c01843614b56'
+    oldFile: !uuid '32026ac152046a36bc8031ce225fdc92a87b5c5c'
+  /Vue3/ruoyi-ui/jflow-vue-core/resource/img/pwa-512x512.png:
+    newFile: !uuid 'a41707331ae71ba92e29e379848fcc7f0981025d'
+    oldFile: !uuid 'd8532eaccb4b5ffb36c0062ec8d0775312e8a4ed'
+  /Vue3/ruoyi-ui/vue.config.js:
+    newFile: !uuid '125ac2a72d8a2576b53d172694d1512b4f041026'
+    oldFile: !uuid 'f52d6ec2bf02115c8d6a7d7ba512eb41f5313456'
+gitCommitId: !uuid '2bc503fb4e060531a1766b041c9dd98a29b566b3'
 renames: {
   }
-revisionId: 195
+revisionId: 196
