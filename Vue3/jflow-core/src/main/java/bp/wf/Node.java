@@ -539,7 +539,7 @@ public class Node extends Entity
 				{
 					PushMsg pm = new PushMsg();
 					pm.setEventNo(EventListNode.SendSuccess);
-					pm.setSMSPushWay(1); //*默认:让其使用短消息提醒.
+					pm.setIsEnableSMS(1); //*默认:让其使用短消息提醒.
 					pm.setSMSPushModel("Email");
 					obj.AddEntity(pm);
 				}
@@ -548,7 +548,7 @@ public class Node extends Entity
 				{
 					PushMsg pm = new PushMsg();
 					pm.setEventNo(EventListNode.ReturnAfter);
-					pm.setSMSPushWay(1); //*默认:让其使用短消息提醒.
+					//pm.setSMSPushWay(1); //*默认:让其使用短消息提醒.
 					pm.setSMSPushModel("Email");
 					obj.AddEntity(pm);
 				}
@@ -1630,6 +1630,14 @@ public class Node extends Entity
 		SetValByKey(NodeAttr.NodeFrmID, value);
 	}
 
+	public final String getNodeFrmIDT()  {
+		return this.GetValStrByKey(NodeAttr.NodeFrmIDT);
+	}
+	public final void setNodeFrmIDT(String value) throws Exception
+	{
+		SetValByKey(NodeAttr.NodeFrmIDT, value);
+	}
+
 	public final String getFlowName()  {
 		return this.GetValStrByKey(NodeAttr.FlowName);
 	}
@@ -2552,6 +2560,7 @@ public class Node extends Entity
 		map.AddTBInt(NodeAttr.WhenNoWorker, 0, "未找到处理人时", true, true);
 		map.AddTBString(NodeAttr.DeliveryParas, null, "访问规则设置", true, false, 0, 300, 10);
 		map.AddTBString(NodeAttr.NodeFrmID, null, "节点表单ID", true, false, 0, 50, 10);
+		map.AddTBString(NodeAttr.NodeFrmIDT, null, "节点表单名", true, false, 0, 50, 10);
 
 		map.AddTBInt(NodeAttr.CCRole, 0, "抄送规则", true, true);
 		map.AddTBInt(NodeAttr.CCWriteTo, 0, "抄送数据写入规则", true, true);

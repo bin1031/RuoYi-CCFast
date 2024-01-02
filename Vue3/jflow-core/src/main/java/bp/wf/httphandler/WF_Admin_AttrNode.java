@@ -279,7 +279,7 @@ public class WF_Admin_AttrNode extends bp.difference.handler.DirectoryPageBase
 		msg.setFlowNo(nd.getFlowNo());
 
 		//推送方式。
-		msg.setSMSPushWay(Integer.parseInt(ContextHolderUtils.getRequest().getParameter("RB_SMS").replace("RB_SMS_", "")));
+		msg.setIsEnableSMS(Integer.parseInt(ContextHolderUtils.getRequest().getParameter("RB_SMS").replace("RB_SMS_", "")));
 
 		//表单字段作为接收人.
 		msg.setSMSField(ContextHolderUtils.getRequest().getParameter("DDL_SMS_Fields"));

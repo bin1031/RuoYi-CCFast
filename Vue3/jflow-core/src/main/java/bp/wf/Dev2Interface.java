@@ -56,48 +56,8 @@ public class Dev2Interface
 			wfSql = " AND OrgNo='" + WebUser.getOrgNo() + "'";
 		}
 
-		/*不是授权状态*/
-		if (bp.wf.Glo.isEnableTaskPool() == true)
-		{
-			ps.SQL = "SELECT count(WorkID) as Num FROM WF_EmpWorks WHERE FK_Emp=" + dbstr + "FK_Emp AND TaskSta!=1 " + wfSql;
-		}
-		else
-		{
-			ps.SQL = "SELECT count(WorkID) as Num FROM WF_EmpWorks WHERE  FK_Emp=" + dbstr + "FK_Emp " + wfSql;
-		}
-
-		ps.Add("FK_Emp", userNo, false);
-
-		//获取授权给他的人员列表.
-		//wfSql = "  1=1  ";
-		Auths aths = new Auths();
-		aths.Retrieve(AuthAttr.AutherToEmpNo, userNo, null);
-		for (Auth auth : aths.ToJavaList())
-		{
-			String todata = auth.getTakeBackDT().replace("-", "");
-			if (DataType.IsNullOrEmpty(auth.getTakeBackDT()) == false)
-			{
-				int mydt = Integer.parseInt(todata);
-				int nodt = Integer.parseInt(LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd")));
-				if (mydt < nodt)
-				{
-					continue;
-				}
-				ps.SQL += " UNION ";
-
-				if (auth.getAuthType() == AuthorWay.SpecFlows)
-				{
-					ps.SQL += "SELECT Count(*) FROM WF_EmpWorks  WHERE  FK_Emp='" + auth.getAuther() + "' AND FK_Flow='" + auth.getFlowNo() + "' " + wfSql + "";
-				}
-				else
-				{
-					ps.SQL += "SELECT Count(*) FROM WF_EmpWorks  WHERE  FK_Emp='" + auth.getAuther() + "' " + wfSql + "";
-				}
-
-
-			}
-		}
-
+		ps.SQL = "SELECT count(b.WorkID) as Num FROM WF_Generworkflow a JOIN WF_GenerWorkerList b ON a.WorkID=b.WorkID WHERE b.FK_Emp=" + dbstr + "FK_Emp AND b.IsPass=0  AND a.WFState <> 0 " + wfSql;
+		ps.Add("FK_Emp", userNo);
 		return DBAccess.RunSQLReturnValInt(ps);
 	}
 

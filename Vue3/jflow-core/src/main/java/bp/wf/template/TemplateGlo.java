@@ -1695,7 +1695,7 @@ public class TemplateGlo
 			pm.setNodeID(nd.getNodeID());
 			pm.setFlowNo(nd.getFlowNo());
 
-			pm.setSMSPushWay(1); // 发送短消息.
+
 			pm.setSMSPushModel("Email");
 			pm.setMyPK(DBAccess.GenerGUID(0, null, null));
 			pm.Insert();
@@ -1709,8 +1709,6 @@ public class TemplateGlo
 			pm.setNodeID(nd.getNodeID());
 			pm.setFlowNo(nd.getFlowNo());
 
-			pm.setSMSPushWay(1); // 发送短消息.
-			pm.setMailPushWay(0); //不发送邮件消息.
 			pm.setMyPK(DBAccess.GenerGUID(0, null, null));
 			pm.Insert();
 		}

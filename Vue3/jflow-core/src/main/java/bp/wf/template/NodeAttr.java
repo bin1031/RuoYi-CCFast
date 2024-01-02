@@ -288,7 +288,8 @@ public class NodeAttr
 	 节点表单ID
 	*/
 	public static final String NodeFrmID = "NodeFrmID";
-	/** 
+	public static final String NodeFrmIDT = "NodeFrmIDT";
+	/**
 	 跳转规则
 	*/
 	public static final String JumpWay = "JumpWay";

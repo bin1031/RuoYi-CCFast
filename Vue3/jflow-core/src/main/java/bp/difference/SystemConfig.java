@@ -561,12 +561,8 @@ public class SystemConfig {
 	 * 集成的框架.
 	 */
 	public static String getRunOnPlant() {
-		String str = (String) SystemConfig.getAppSettings().get("RunOnPlant");
-		if (str == null) {
-			return "bp";
-		}
-		return str;
-
+		return "JFlow";
+		//return AppSettings["RunOnPlant"] ?? "";
 	}
 	public static boolean isJarRun(){
         Object str =  SystemConfig.getAppSettings().get("IsStartJarPackage");

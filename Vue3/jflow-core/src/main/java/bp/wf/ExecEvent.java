@@ -310,11 +310,6 @@ public class ExecEvent
 				continue;
 			}
 
-			if (item.getSMSPushWay() == 0)
-			{
-				continue; // 如果都没有消息设置，就放过.
-			}
-
 			//执行发送消息.
 			msgAlert += item.DoSendMessage(wn.getHisNode(), wn.getHisWork(), atPara, objs);
 		}
@@ -437,10 +432,6 @@ public class ExecEvent
 				continue;
 			}
 
-			if (item.getSMSPushWay() == 0)
-			{
-				continue; // 如果都没有消息设置，就放过.
-			}
 
 			//执行发送消息.
 			msgAlert += item.DoSendMessage(wn.getHisNode(), wn.getHisWork(), atPara, wn.HisMsgObjs);

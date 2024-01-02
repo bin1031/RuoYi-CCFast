@@ -1851,6 +1851,12 @@ public class Glo
 	*/
 	public static boolean IsCanInstall()
 	{
+		if (SystemConfig.getRunOnPlant().equals("JFlow") == true)
+		{
+			if (SystemConfig.getAppCenterDSN().contains("/" + SystemConfig.getAppCenterDBDatabase() + "?") == false)
+				new RuntimeException("数据库配置错误，配置的数据库名称必须包含在链接串里面。");
+		}
+
 		String sql = "";
 		String errInfo = "";
 		try
@@ -3027,7 +3033,7 @@ public class Glo
 		t.setNDToT(toNodeName);
 		t.FlowNo = flowNo;
 
-		String[] empNos = toEmpID.split("[,]", -1);
+		String[] empNos = toEmpID.split(",");
 		if (empNos.length <= 100)
 		{
 			t.setEmpTo(toEmpID);
@@ -4166,7 +4172,7 @@ public class Glo
 				continue;
 			}
 
-			String[] mystr = str.split("[,]", -1);
+			String[] mystr = str.split(",");
 			empids += mystr[0] + ",";
 		}
 		ch.setGroupEmps(empids);

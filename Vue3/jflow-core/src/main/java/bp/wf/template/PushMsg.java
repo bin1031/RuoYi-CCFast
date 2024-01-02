@@ -25,6 +25,17 @@ public class PushMsg extends EntityMyPK
 	 {
 		this.SetValByKey(PushMsgAttr.FlowNo, value);
 	}
+
+
+	public final String getPushWayNo()
+	{
+		return this.GetValStringByKey(PushMsgAttr.PushWayNo);
+	}
+	public final void setPushWayNo(String value)
+	{
+		this.SetValByKey(PushMsgAttr.PushWayNo, value);
+	}
+
 	/** 
 	 事件
 	*/
@@ -36,17 +47,7 @@ public class PushMsg extends EntityMyPK
 	 {
 		this.SetValByKey(PushMsgAttr.EventNo, value);
 	}
-	/** 
-	 推送方式.
-	*/
-	public final int getPushWay()
-	{
-		return this.GetValIntByKey(PushMsgAttr.PushWay);
-	}
-	public final void setPushWay(int value)
-	 {
-		this.SetValByKey(PushMsgAttr.PushWay, value);
-	}
+
 	/** 
 	节点
 	*/
@@ -90,74 +91,15 @@ public class PushMsg extends EntityMyPK
 	/** 
 	 邮件推送方式
 	*/
-	public final int getMailPushWay()
+	public final int getIsEnableEmail()
 	{
-		return this.GetValIntByKey(PushMsgAttr.MailPushWay);
+		return this.GetValIntByKey(PushMsgAttr.IsEnableEmail);
 	}
-	public final void setMailPushWay(int value)
+	public final void setIsEnableEmail(int value)
 	 {
-		this.SetValByKey(PushMsgAttr.MailPushWay, value);
+		this.SetValByKey(PushMsgAttr.IsEnableEmail, value);
 	}
-	/** 
-	 推送方式Name
-	*/
-	public final String getMailPushWayText()  {
-		if (this.getEventNo().equals(EventListNode.WorkArrive))
-		{
-			if (this.getMailPushWay() == 0)
-			{
-				return "不发送";
-			}
 
-			if (this.getMailPushWay() == 1)
-			{
-				return "发送给当前节点的所有处理人";
-			}
-
-			if (this.getMailPushWay() == 2)
-			{
-				return "向指定的字段发送";
-			}
-		}
-
-		if (this.getEventNo().equals(EventListNode.SendSuccess))
-		{
-			if (this.getMailPushWay() == 0)
-			{
-				return "不发送";
-			}
-
-			if (this.getMailPushWay() == 1)
-			{
-				return "发送给下一个节点的所有接受人";
-			}
-
-			if (this.getMailPushWay() == 2)
-			{
-				return "向指定的字段发送";
-			}
-		}
-
-		if (this.getEventNo().equals(EventListNode.ReturnAfter))
-		{
-			if (this.getMailPushWay() == 0)
-			{
-				return "不发送";
-			}
-
-			if (this.getMailPushWay() == 1)
-			{
-				return "发送给被退回的节点处理人";
-			}
-
-			if (this.getMailPushWay() == 2)
-			{
-				return "向指定的字段发送";
-			}
-		}
-
-		return "未知";
-	}
 	/** 
 	 邮件地址
 	*/
@@ -348,93 +290,15 @@ public class PushMsg extends EntityMyPK
 	/** 
 	 短信提醒方式
 	*/
-	public final int getSMSPushWay()
+	public final int getIsEnableSMS()
 	{
-		return this.GetValIntByKey(PushMsgAttr.SMSPushWay);
+		return this.GetValIntByKey(PushMsgAttr.IsEnableSMS);
 	}
-	public final void setSMSPushWay(int value)
+	public final void setIsEnableSMS(int value)
 	 {
-		this.SetValByKey(PushMsgAttr.SMSPushWay, value);
+		this.SetValByKey(PushMsgAttr.IsEnableSMS, value);
 	}
-	/** 
-	 发送消息标签
-	*/
-	public final String getSMSPushWayText()  {
-		if (this.getEventNo().equals(EventListNode.WorkArrive))
-		{
-			if (this.getSMSPushWay() == 0)
-			{
-				return "不发送";
-			}
-
-			if (this.getSMSPushWay() == 1)
-			{
-				return "发送给当前节点的所有处理人";
-			}
-
-			if (this.getSMSPushWay() == 2)
-			{
-				return "向指定的字段发送";
-			}
-		}
-
-		if (this.getEventNo().equals(EventListNode.SendSuccess))
-		{
-			if (this.getSMSPushWay() == 0)
-			{
-				return "不发送";
-			}
-
-			if (this.getSMSPushWay() == 1)
-			{
-				return "发送给下一个节点的所有接受人";
-			}
-
-			if (this.getSMSPushWay() == 2)
-			{
-				return "向指定的字段发送";
-			}
-		}
-
-		if (this.getEventNo().equals(EventListNode.ReturnAfter))
-		{
-			if (this.getSMSPushWay() == 0)
-			{
-				return "不发送";
-			}
-
-			if (this.getSMSPushWay() == 1)
-			{
-				return "发送给被退回的节点处理人";
-			}
-
-			if (this.getSMSPushWay() == 2)
-			{
-				return "向指定的字段发送";
-			}
-		}
-
-		if (this.getEventNo().equals(EventListFlow.FlowOverAfter))
-		{
-			if (this.getSMSPushWay() == 0)
-			{
-				return "不发送";
-			}
-
-			if (this.getSMSPushWay() == 1)
-			{
-				return "发送给所有节点处理人";
-			}
-
-			if (this.getSMSPushWay() == 2)
-			{
-				return "向指定的字段发送";
-			}
-		}
-
-		return "未知";
-	}
-	/** 
+	/**
 	 短信模版内容
 	*/
 	public final String getSMSDocReal()  {
@@ -530,46 +394,41 @@ public class PushMsg extends EntityMyPK
 
 		Map map = new Map("WF_PushMsg", "消息推送");
 
-		map.AddMyPK(true);
+
+
+		map.AddMyPK();
 
 		map.AddTBString(PushMsgAttr.FlowNo, null, "流程", true, false, 0, 5, 10);
 		map.AddTBInt(PushMsgAttr.NodeID, 0, "节点", true, false);
 		map.AddTBString(PushMsgAttr.EventNo, null, "事件类型", true, false, 0, 20, 10);
 
+		map.AddTBString(PushMsgAttr.PushWayNo, null, "推送方式编号", true, false, 0, 50, 10);
+		map.AddTBString(PushMsgAttr.PushWayName, null, "推送方式名称", true, false, 0, 100, 10);
 
-			///#region 将要删除.
-		map.AddDDLSysEnum(PushMsgAttr.PushWay, 0, "推送方式", true, false, PushMsgAttr.PushWay, "@0=按照指定节点的工作人员@1=按照指定的工作人员@2=按照指定的工作岗位@3=按照指定的部门@4=按照指定的SQL@5=按照系统指定的字段");
-			//设置内容.
+		//map.AddDDLSysEnum(PushMsgAttr.PushWayNo, 0, "推送方式", true, false, PushMsgAttr.PushWayNo,
+		//    "@0=按照指定节点的工作人员@1=按照指定的工作人员@2=按照指定的工作角色@3=按照指定的部门@4=按照指定的SQL@5=按照系统指定的字段");
+		//设置内容.
 		map.AddTBString(PushMsgAttr.PushDoc, null, "推送保存内容", true, false, 0, 3500, 10);
 		map.AddTBString(PushMsgAttr.Tag, null, "Tag", true, false, 0, 500, 10);
 
-			///#endregion 将要删除.
-
-
-			///#region 短消息.
-		map.AddTBInt(PushMsgAttr.SMSPushWay, 0, "短消息发送方式", true, true);
+		map.AddTBInt(PushMsgAttr.IsEnableSMS, 1, "短消息发送方式", true, true);
 		map.AddTBString(PushMsgAttr.SMSField, null, "短消息字段", true, false, 0, 100, 10);
-		map.AddTBStringDoc(PushMsgAttr.SMSDoc, null, "短消息内容模版", true, false, true, 10);
+		map.AddTBStringDoc(PushMsgAttr.SMSDoc, null, "短消息内容模版", true, false, true);
 		map.AddTBString(PushMsgAttr.SMSNodes, null, "SMS节点s", true, false, 0, 100, 10);
 
-			// 邮件,站内消息,短信,钉钉,微信,WebServices.
+		// 邮件,站内消息,短信,钉钉,微信,WebServices.
 		map.AddTBString(PushMsgAttr.SMSPushModel, "", "短消息发送设置", true, false, 0, 50, 10);
 
-			///#endregion 短消息.
-
-
-			///#region 邮件.
-		map.AddTBInt(PushMsgAttr.MailPushWay, 0, "邮件发送方式", true, true);
+		map.AddBoolean(PushMsgAttr.IsEnableEmail, true, "启用邮件?", true, true);
 		map.AddTBString(PushMsgAttr.MailAddress, null, "邮件字段", true, false, 0, 100, 10);
 		map.AddTBString(PushMsgAttr.MailTitle, null, "邮件标题模版", true, false, 0, 200, 20, true);
-		map.AddTBStringDoc(PushMsgAttr.MailDoc, null, "邮件内容模版", true, false, true, 10);
+		map.AddTBStringDoc(PushMsgAttr.MailDoc, null, "邮件内容模版", true, false, true);
 		map.AddTBString(PushMsgAttr.MailNodes, null, "Mail节点s", true, false, 0, 100, 10);
-
-			///#endregion 邮件.
 
 		map.AddTBString(PushMsgAttr.BySQL, null, "按照SQL计算", true, false, 0, 500, 10);
 		map.AddTBString(PushMsgAttr.ByEmps, null, "发送给指定的人员", true, false, 0, 100, 10);
 		map.AddTBAtParas(500);
+
 
 		this.set_enMap(map);
 		return this.get_enMap();
@@ -706,17 +565,11 @@ public class PushMsg extends EntityMyPK
 	 @return 
 	*/
 	private String SendMessage(String title, Entity en, Node currNode, long workid, String jumpToEmps, String openUrl, SendReturnObjs objs, Row r) throws Exception {
-		//不启用消息.
-		if (this.getSMSPushWay() == 0)
-		{
-			return "";
-		}
 
 		String atParas = "@FK_Flow=" + currNode.getFlowNo() + "@WorkID=" + workid + "@NodeID=" + currNode.getNodeID() + "@FK_Node=" + currNode.getNodeID();
 		String generAlertMessage = ""; //定义要返回的提示消息.
 		String mailTitle = this.getMailTitle(); // 邮件标题.
 		String smsDoc = this.getSMSDoc(); //消息模板.
-
 
 			///#region 邮件标题
 		mailTitle = this.getMailTitle();
@@ -725,7 +578,6 @@ public class PushMsg extends EntityMyPK
 		mailTitle = mailTitle.replace("@WebUser.Name", WebUser.getName());
 
 			///#endregion 邮件标题
-
 
 			///#region  处理消息内容
 		smsDoc = smsDoc.replace("{Title}", title);
@@ -761,10 +613,8 @@ public class PushMsg extends EntityMyPK
 			///#endregion 处理消息内容
 
 		String toEmpIDs = "";
-
-
 			///#region 表单字段作为接受人
-		if (this.getSMSPushWay() == 2)
+		if (this.getPushWayNo().equals("Field")==true)
 		{
 			/*从字段里取数据. */
 			String toEmp = r.get(this.getSMSField()) instanceof String ? (String)r.get(this.getSMSField()) : null;
@@ -781,7 +631,7 @@ public class PushMsg extends EntityMyPK
 
 
 			///#region 如果发送给指定的节点处理人,就计算出来直接退回,任何方式的处理人都是一致的.
-		if (this.getSMSPushWay() == 3)
+		if (this.getPushWayNo().equals("SpecEmpNo")==true)
 		{
 			/*如果向指定的字段作为发送邮件的对象, 从字段里取数据. */
 			String[] nodes = this.getSMSNodes().split("[,]", -1);
@@ -828,7 +678,7 @@ public class PushMsg extends EntityMyPK
 
 
 			///#region 按照SQL计算
-		if (this.getSMSPushWay() == 4)
+		if (this.getPushWayNo().equals("BySQL")==true)
 		{
 			String bySQL = this.getBySQL();
 			if (DataType.IsNullOrEmpty(getBySQL()) == true)
@@ -869,12 +719,10 @@ public class PushMsg extends EntityMyPK
 				toEmpIDs += empName + ",";
 			}
 		}
-
 			///#endregion 按照SQL计算
 
-
 			///#region 发送给指定的接收人
-		if (this.getSMSPushWay() == 5)
+		if (this.getPushWayNo().equals("SpecEmpNo") == true)
 		{
 			if (DataType.IsNullOrEmpty(this.getByEmps()) == true)
 			{
@@ -906,7 +754,7 @@ public class PushMsg extends EntityMyPK
 
 
 			///#region 发送给流程发起人
-		if (this.getSMSPushWay() == 6)
+		if (this.getPushWayNo().equals("Starter") == true)
 		{
 			GenerWorkFlow gwf = new GenerWorkFlow(workid);
 			Object tempVar4 = smsDoc;
@@ -918,13 +766,8 @@ public class PushMsg extends EntityMyPK
 			//处理短消息.
 			toEmpIDs += gwf.getStarterName() + ",";
 		}
-
 			///#endregion 发送给流程发起人
-
-
 			///#region 不同的消息事件，接收人不同的处理
-		if (this.getSMSPushWay() == 1)
-		{
 
 				///#region 工作到达、退回、移交、撤销
 			if ((this.getEventNo().equals(EventListNode.WorkArrive) || this.getEventNo().equals(EventListNode.ReturnAfter) || this.getEventNo().equals(EventListNode.ShitAfter) || this.getEventNo().equals(EventListNode.UndoneAfter)) && DataType.IsNullOrEmpty(jumpToEmps) == false)
@@ -1063,10 +906,7 @@ public class PushMsg extends EntityMyPK
 					Dev2Interface.Port_SendMessage(empA[0], smsDocReal, mailTitle, this.getEventNo(), "WKAlt" + currNode.getNodeID() + "_" + workid, WebUser.getNo(), openUrl, this.getSMSPushModel(), workid, null, atParas);
 				}
 			}
-
 				///#endregion 节点预警、逾期
-
-		}
 
 			///#endregion 不同的消息事件，接收人不同的处理
 

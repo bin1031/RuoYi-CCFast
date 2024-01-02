@@ -21,8 +21,9 @@ public class PushMsgAttr
 	/** 
 	 推送方式
 	*/
-	public static final String PushWay = "PushWay";
-	/** 
+	public static final String PushWayNo = "PushWayNo";
+	public static final String PushWayName = "PushWayName";
+	/**
 	 推送处理内容
 	*/
 	public static final String PushDoc = "PushDoc";
@@ -71,7 +72,7 @@ public class PushMsgAttr
 	/** 
 	 推送方式
 	*/
-	public static final String SMSPushWay = "SMSPushWay";
+	public static final String IsEnableSMS = "IsEnableSMS";
 	/** 
 	 短消息发送设置
 	*/
@@ -83,7 +84,7 @@ public class PushMsgAttr
 	/** 
 	 邮件推送方式
 	*/
-	public static final String MailPushWay = "MailPushWay";
+	public static final String IsEnableEmail = "IsEnableEmail";
 	/** 
 	 推送邮件的节点s
 	*/

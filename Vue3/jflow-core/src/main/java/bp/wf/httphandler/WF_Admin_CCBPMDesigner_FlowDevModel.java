@@ -1,6 +1,7 @@
 package bp.wf.httphandler;
 
 import bp.da.*;
+import bp.sys.MapData;
 import bp.web.*;
 import bp.wf.template.*;
 import bp.*;
@@ -131,9 +132,12 @@ public class WF_Admin_CCBPMDesigner_FlowDevModel extends bp.difference.handler.D
 		{
 			Nodes nds = new Nodes();
 			nds.Retrieve(NodeAttr.FK_Flow, fl.getNo(), null);
+			MapData md = new MapData(fl.getFrmUrl());
+			md.RetrieveFromDBSources();
 			for (Node nd : nds.ToJavaList())
 			{
 				nd.setNodeFrmID( fl.getFrmUrl());
+				nd.setNodeFrmIDT( md.getName());
 				if (nd.getItIsStartNode() == true)
 				{
 					nd.setFrmWorkCheckSta (FrmWorkCheckSta.Disable);
