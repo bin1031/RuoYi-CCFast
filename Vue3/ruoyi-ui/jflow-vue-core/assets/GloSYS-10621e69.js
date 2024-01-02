@@ -1,0 +1,1 @@
+var e=Object.defineProperty;var t=(a,u,B)=>u in a?e(a,u,{enumerable:!0,configurable:!0,writable:!0,value:B}):a[u]=B;var E=(a,u,B)=>(t(a,typeof u!="symbol"?u+"":u,B),B);class D{}E(D,"enumMyDataType","@1=\u5B57\u7B26@2=\u6574\u6570@3=\u6D6E\u70B9@4=Boolean@5=\u53CC\u7CBE\u5EA6@6=\u65E5\u671F@7=\u65E5\u671F\u65F6\u95F4@8=\u91D1\u989D");export{D as GloSYS};

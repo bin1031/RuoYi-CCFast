@@ -1,0 +1,1 @@
+const o={dashboard:"Dashboard",about:"\u5173\u4E8E",workbench:"\u5DE5\u4F5C\u53F0",analysis:"\u5206\u6790\u9875"},e=Object.freeze(Object.defineProperty({__proto__:null,default:o},Symbol.toStringTag,{value:"Module"}));export{e as _};

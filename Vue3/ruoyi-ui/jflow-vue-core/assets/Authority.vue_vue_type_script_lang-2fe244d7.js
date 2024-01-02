@@ -1,0 +1,1 @@
+import{d as a,ai as o,aw as n}from"./index-4c4dabc4.js";const m=a({name:"Authority",props:{value:{type:[Number,Array,String],default:""}},setup(t,{slots:e}){const{hasPermission:s}=o();function u(){const{value:r}=t;return r?s(r)?n(e):null:n(e)}return()=>u()}});export{m as _};

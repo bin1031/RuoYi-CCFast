@@ -1,0 +1,1 @@
+import{d as r,o as t,e as n,Z as o}from"./index-4c4dabc4.js";const c=r({__name:"PrintRTF",setup(d){const e=new o("BP.CCBill.WF_CCBill");e.AddPara("MethondID",""),e.AddPara("WorkID",""),e.AddPara("FrmID","");var a=e.DoMethodReturnJson("MyDict_PrintRTF");return a.FileName,a.FileUrl,(l,i)=>(t(),n("div",null," \u6253\u5370rtf\u6587\u4EF6. "))}});export{c as default};
