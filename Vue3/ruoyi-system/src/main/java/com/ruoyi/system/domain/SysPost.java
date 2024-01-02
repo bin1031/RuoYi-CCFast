@@ -38,6 +38,10 @@ public class SysPost extends BaseEntity
     @Excel(name = "状态", readConverterExp = "0=正常,1=停用")
     private String status;
 
+    /** 岗位类型 */
+    @Excel(name = "岗位类型")
+    private Integer stationType;
+
     /** 用户是否存在此岗位标识 默认不存在 */
     private boolean flag = false;
 
@@ -86,6 +90,17 @@ public class SysPost extends BaseEntity
         this.postSort = postSort;
     }
 
+    @NotNull(message = "岗位类型不能为空")
+    public Integer getStationType()
+    {
+        return stationType;
+    }
+
+    public void setStationType(Integer stationType)
+    {
+        this.stationType = stationType;
+    }
+
     public String getStatus()
     {
         return status;
@@ -113,6 +128,7 @@ public class SysPost extends BaseEntity
             .append("postCode", getPostCode())
             .append("postName", getPostName())
             .append("postSort", getPostSort())
+            .append("stationType", getStationType())
             .append("status", getStatus())
             .append("createBy", getCreateBy())
             .append("createTime", getCreateTime())
