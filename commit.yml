@@ -3,249 +3,153 @@ branches: {
   }
 fileChange:
   /Vue3:
-    newFile: !uuid 'aed4458d63c38a0c7f03174a3f6fe8d3228fd32b'
-    oldFile: !uuid 'f18f9cc91af6bb45bf28126c1393e318bdd167c0'
-  /Vue3/jflow-core:
-    newFile: !uuid '8861e99550477fa50ffc55f4f936c21a43bd0ed2'
-    oldFile: !uuid '4ad70d9ac4bb6b9662066298e0737e2224279e48'
-  /Vue3/jflow-core/src:
-    newFile: !uuid '2ae565573d46c7dd4825c04d0e1dfab54744bcde'
-    oldFile: !uuid '33aa99b94793280bb5b53091ec0a149cc13e5a8a'
-  /Vue3/jflow-core/src/main:
-    newFile: !uuid '4f0ea0752c859b0bb52e77b1731134336f4bd5e0'
-    oldFile: !uuid 'fb2f6e22b98e6d4fca36e7f05a586ce987536347'
-  /Vue3/jflow-core/src/main/java:
-    newFile: !uuid 'fd0380031aeaa08a4dc25c35dbe0103d1272bf5d'
-    oldFile: !uuid 'fd9aee020029c439667b7f7757270cd2df794b0c'
-  /Vue3/jflow-core/src/main/java/bp:
-    newFile: !uuid 'de52991465e908a4acd7a3d28a57454a9d4046f9'
-    oldFile: !uuid '44e83425ccc4abb940b2eeee177f036af732ec5c'
-  /Vue3/jflow-core/src/main/java/bp/ccoa:
-    newFile: !uuid 'c0664fbc03840c7e918f86e4fae1d62372d60fd1'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/Notepad.java:
-    newFile: !uuid '8de54e6ddfa6de4e4d586c94f03094abd6922d1a'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/NotepadAttr.java:
-    newFile: !uuid '6b8cee7290c54619314573c9b3c480724dfffbfb'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/Notepads.java:
-    newFile: !uuid '80d2d12af8c2ea5e20fe4366491639b8f6b49608'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/Schedule.java:
-    newFile: !uuid '9078f9f61a59ad3a27cc8a44659dcb4031c93db6'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/ScheduleAttr.java:
-    newFile: !uuid 'a206e633d7cafaf944558a99165027e1bd0057ae'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/Schedules.java:
-    newFile: !uuid '2994af7fceff75b6050cf6128e5ba2e17af83ff1'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/Task.java:
-    newFile: !uuid '52e6370a45f7ba5dadcce9fb918f44a5a0ee6fec'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/TaskAttr.java:
-    newFile: !uuid 'c2c4f492cda495fb436ea71d557a3e0b53e4b106'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/Tasks.java:
-    newFile: !uuid '615c78fdb6736e556ea1956511ba9def02ac46df'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/ccbbs:
-    newFile: !uuid 'cc06c7379e7bf09a69871aada993495f9a678884'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/ccbbs/BBS.java:
-    newFile: !uuid 'de239aa0c5a0f9afdfb2dfa82a224ea1b330aa03'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/ccbbs/BBSAttr.java:
-    newFile: !uuid 'e36c8bb101570894986481ec88d7e11d26d6436d'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/ccbbs/BBSExt.java:
-    newFile: !uuid 'a9fdc132ba6baf8184e340b58d6b77d116fea09a'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/ccbbs/BBSExts.java:
-    newFile: !uuid '1070fc82ef4a59f96de93087ab0215ccc43c4370'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/ccbbs/BBSType.java:
-    newFile: !uuid '4703f1fda08c2672e02dbf857e0cd0b113db7c36'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/ccbbs/BBSTypeAttr.java:
-    newFile: !uuid 'c65c0de15ef451aa57be05b222018a4e3b189add'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/ccbbs/BBSTypes.java:
-    newFile: !uuid 'b4f100b7f4d767387a8c221f894e73e8e9983ef5'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/ccbbs/BBSs.java:
-    newFile: !uuid 'ac356d5154cba264be52061a25c3cd65053ba01d'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/ccinfo:
-    newFile: !uuid '2aef8d6f8f0a5c328a1373b8f03b8565e618f6f0'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/ccinfo/Info.java:
-    newFile: !uuid '173dbbf3bbb2cfd13f278aaa02c826702ea01788'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/ccinfo/InfoAttr.java:
-    newFile: !uuid '8ce306004936c6d5ab193e77b9469b25f87b7f72'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/ccinfo/InfoType.java:
-    newFile: !uuid '9d835ad26a76d2cf30429b52ac47e7e7195a7a6c'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/ccinfo/InfoTypeAttr.java:
-    newFile: !uuid '09869ea6f88c0059e7238a306e4898c6698e096b'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/ccinfo/InfoTypes.java:
-    newFile: !uuid 'd5264f1aa5394e18dfca18e2c2391ec2fe9f8399'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/ccinfo/Infos.java:
-    newFile: !uuid '4f466bcbd6f870e0603a85fc81b14880ff5828ee'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/httphandler:
-    newFile: !uuid 'e129dd4433b79123115bf73ea558555a238aa04c'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/httphandler/CCOA_Knowledge.java:
-    newFile: !uuid '47caf99d8212d5995d597ff4307dc56d9cdfe770'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/knowledgemanagement:
-    newFile: !uuid '39874711efcc49cef004c727176134116e07be05'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/knowledgemanagement/KMDtl.java:
-    newFile: !uuid '44ea240da949e1a2f7eaa630178cebf4c2d0c123'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/knowledgemanagement/KMDtlAttr.java:
-    newFile: !uuid '80c9cc76e171e5048f68f959d0c5d41a6d059bd1'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/knowledgemanagement/KMDtls.java:
-    newFile: !uuid '2be15a7f465bbdb8f578327db6ccc9fb40fbddb5'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/knowledgemanagement/KMTree.java:
-    newFile: !uuid '1a5ddfce45398efce2963476dff5f1d9804d58be'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/knowledgemanagement/KMTreeAttr.java:
-    newFile: !uuid '415052864b5515eaecb3ae7a2580ee3cf43bd360'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/knowledgemanagement/KMTrees.java:
-    newFile: !uuid '1e44102dc1db2422e182239d7a04d0d3dbf0eef3'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/knowledgemanagement/Knowledge.java:
-    newFile: !uuid '9428d9add352487ccde856fbb08b1bf981d17044'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/knowledgemanagement/KnowledgeAttr.java:
-    newFile: !uuid 'd70f1784a226ba24d836b2f902388fd7e4c1a23c'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/knowledgemanagement/Knowledges.java:
-    newFile: !uuid '706825dbda677c412aca731dbde9da230f12e7ac'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/worklog:
-    newFile: !uuid '870e6346f42eb3033a86c2644c74259e219151e4'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/worklog/WorkChecker.java:
-    newFile: !uuid '18fe1679633fb8bb28e5218b621f1178731cc0e0'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/worklog/WorkCheckerAttr.java:
-    newFile: !uuid 'a423b05d03cbdb228bfad10b52b3e298d20f2b24'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/worklog/WorkCheckers.java:
-    newFile: !uuid '5fc10cba82a2cea8d4526a86867c3e99516fa6ea'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/worklog/WorkRec.java:
-    newFile: !uuid '7ab05b02a370f736eb4dd813319c71a220943a0a'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/worklog/WorkRecAttr.java:
-    newFile: !uuid '877ff1aebccdf6a1b3ecf1ebf5155efd8c9de907'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/worklog/WorkRecDtl.java:
-    newFile: !uuid '56cd1d9459482f7dc84e97618ec2552adb681263'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/worklog/WorkRecDtlAttr.java:
-    newFile: !uuid 'c32a5bdfcce01496aa673457c7d494475e130149'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/worklog/WorkRecDtls.java:
-    newFile: !uuid '50475032b299759d0dbd0c6e23d3de97bd932668'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/worklog/WorkRecs.java:
-    newFile: !uuid '1a74827aa795642108c279296012e5d09d52facb'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/worklog/WorkShare.java:
-    newFile: !uuid '9e37d268716a39363dfdd476b63d40e0a8a0efc5'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/worklog/WorkShareAttr.java:
-    newFile: !uuid 'b51bc308f4ac3120e19e02e8b4e01039fcbf6ce4'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/ccoa/worklog/WorkShares.java:
-    newFile: !uuid 'a04eea61cbfea5a7710de0a9713931dc8a2898e4'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/demo:
-    newFile: !uuid 'd0a43dcb3dc5086bfe25247b4e79213fd2882a2b'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/demo/BanJi.java:
-    newFile: !uuid 'd8a76954207688fefcabb1cc21257c67757081e5'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/demo/BanJiAttr.java:
-    newFile: !uuid '1e6b9c34d8e19fe48e2803bc472eb23f31db08e2'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/demo/BanJis.java:
-    newFile: !uuid '9863f6b7bbba23e282495f857df3d35feeaefa18'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/demo/BuessUnitDemo.java:
-    newFile: !uuid 'd6b17b2dacff354e483e3658b58d6760102cc262'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/demo/DemoBp.java:
-    newFile: !uuid 'd811570f19f8835ecb95c8ac2ce05b3c26a47318'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/demo/FEE001.java:
-    newFile: !uuid '75434483a2d21570a53d37504a7c0d766312b7d6'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/demo/KeMu.java:
-    newFile: !uuid '4f2a348d5436dbcb6802f4bf2e9247fed57cea2d'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/demo/KeMuAttr.java:
-    newFile: !uuid '67b08b7203a9412933e0076ecc9dada0b2d6474d'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/demo/KeMus.java:
-    newFile: !uuid 'd82af36817c3afef7d8d4985ad56595e7a3b45ef'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/demo/QingJia.java:
-    newFile: !uuid '8571be44ed2bc1a3aa3b24bf85ed8e3f10f1acaf'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/demo/QingJiaAttr.java:
-    newFile: !uuid '020a17881e10dcc365b884c1bbd810134d312392'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/demo/QingJias.java:
-    newFile: !uuid 'bd317fad065afafe14fccf1b72e0a609828a8292'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/demo/Resume.java:
-    newFile: !uuid '9f5bff77b0823288f147c25dada40da78d0f38a8'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/demo/ResumeAttr.java:
-    newFile: !uuid 'ac8fc02f480904ff11ea582cd4579f9ce5191827'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/demo/Resumes.java:
-    newFile: !uuid 'cbf0384bba9fe317617621c1bf10cfe6557a03a7'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/demo/Student.java:
-    newFile: !uuid 'd4b4bf36829a9efdf5c0ddc5fc642f70047cb996'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/demo/StudentAttr.java:
-    newFile: !uuid '7b0b242fbc39c0d0f8762c5f0e4debf2182378e1'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/demo/StudentKeMu.java:
-    newFile: !uuid 'd4fd320308c9aa70d3f845e3b65799cc2bb27a75'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/demo/StudentKeMuAttr.java:
-    newFile: !uuid '7ffd139acfed1664f9749dfe93ea994b37030519'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/demo/StudentKeMus.java:
-    newFile: !uuid 'dfd6b0c762bcb1ec7234672cc6194e68508d2701'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/demo/Students.java:
-    newFile: !uuid 'c639183b0d8e16f7da2cfbbd2dbb7b1b3e5476a8'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/nbport:
-    newFile: !uuid 'd4682c71121557547f0dc9de9c72f85435c6d464'
-    oldFile: null
-  /Vue3/jflow-core/src/main/java/bp/nbport/CCMobileSSO.java:
-    newFile: !uuid '30d4c5826de80f213ff841657c8282f96118da1d'
-    oldFile: null
-gitCommitId: !uuid '70a3f00384eaf9e58ea77b658f61d784b67f0827'
+    newFile: !uuid 'f785f27cfc584ba5d45323a70e5ed91383256a53'
+    oldFile: !uuid 'aed4458d63c38a0c7f03174a3f6fe8d3228fd32b'
+  /Vue3/ruoyi-common:
+    newFile: !uuid '456977b69ae204ca7bceca0a07eff4cf9ade22c7'
+    oldFile: !uuid '3f4060bff35cfae8ec600f41b79692defe1c7afb'
+  /Vue3/ruoyi-common/src:
+    newFile: !uuid '598380a05ad86101ba4c9545e8e63cf29083b498'
+    oldFile: !uuid 'cd1e2e7719f30a5809445f86291f60977ef621a6'
+  /Vue3/ruoyi-common/src/main:
+    newFile: !uuid '0ddbb694bde41fbb8247b2ca0e330c9760fe606e'
+    oldFile: !uuid '551360f0ab5a6b827a71573854b4939ebd6f4514'
+  /Vue3/ruoyi-common/src/main/java:
+    newFile: !uuid '0eb11a60e3de0387acec2949c7021d677055041b'
+    oldFile: !uuid 'f2ac85a75515cca360f6c3f2ba425bcbd06547af'
+  /Vue3/ruoyi-common/src/main/java/com:
+    newFile: !uuid '469c6b3a58de6552e7afd8cf4deb44d72d78ae8f'
+    oldFile: !uuid 'c8390d903e4cefc74263895c2a529a433f5b210c'
+  /Vue3/ruoyi-common/src/main/java/com/ruoyi:
+    newFile: !uuid 'e67449defbad08767b6d795b3bd895c6dd0dcbb7'
+    oldFile: !uuid 'bbfcc2d2322917ffbfcfd5d81114f8f8899f1087'
+  /Vue3/ruoyi-common/src/main/java/com/ruoyi/common:
+    newFile: !uuid 'dda8edcaab483ebeb9bb6fd68847914f4cff5b8b'
+    oldFile: !uuid '0cff5cd7e9fe7fd825299ff329e02847a39045bc'
+  /Vue3/ruoyi-common/src/main/java/com/ruoyi/common/constant:
+    newFile: !uuid '32e2b75604129e942f26073fd5a50ff832c6a479'
+    oldFile: !uuid '1ff88065b73585751e1f1b7897ba4eb8104dd22d'
+  /Vue3/ruoyi-common/src/main/java/com/ruoyi/common/constant/UserConstants.java:
+    newFile: !uuid 'a45a61a87245eacd66d3bc85381d018dd20bd8bd'
+    oldFile: !uuid '96b149c159724a3e64cdf388b152a83c0034c48d'
+  /Vue3/ruoyi-system:
+    newFile: !uuid '38ecdfce86ecae9d3b2962ae9d43b456b7a62aa5'
+    oldFile: !uuid '93b1757b162a4a546f7dce2396cc051639ced620'
+  /Vue3/ruoyi-system/src:
+    newFile: !uuid '7496ee8de82aa90815c2dcf7bc5bd3e6eec70c0e'
+    oldFile: !uuid '5b65f5ab403dc0bda44bd883d8f5cbde460c9ee3'
+  /Vue3/ruoyi-system/src/main:
+    newFile: !uuid '55257cb0f8932a888c06973fe9f59356c001a0cc'
+    oldFile: !uuid '0041ed1b95a40f778950890b42a4a43352f17f12'
+  /Vue3/ruoyi-system/src/main/java:
+    newFile: !uuid '4769f6ef23159b53e1860d0af0295851b37b9594'
+    oldFile: !uuid '9a4618f2a7fb8d8eaa14ab97401ec1fd0a548e88'
+  /Vue3/ruoyi-system/src/main/java/com:
+    newFile: !uuid '115aab6c18c6eba59d674e1a3da7db3130f2897a'
+    oldFile: !uuid 'f70650d3149de373dc52696ec06c250952341871'
+  /Vue3/ruoyi-system/src/main/java/com/ruoyi:
+    newFile: !uuid 'a96efb07ef18b289125c15fe518a964702946552'
+    oldFile: !uuid '6a4d0bde0f5e857d164f06460435be1f15a27aa8'
+  /Vue3/ruoyi-system/src/main/java/com/ruoyi/system:
+    newFile: !uuid 'ecfa22fbbd296226bb8eeffbc408a6901586338d'
+    oldFile: !uuid '7f9140f4eac86af5ecde5316278e4eb1280fa34d'
+  /Vue3/ruoyi-system/src/main/java/com/ruoyi/system/domain:
+    newFile: !uuid 'b8c353b3f5e023392b0e70eca6da6bc12232117c'
+    oldFile: !uuid '64e0daa760c86908227b311d7b0ce8d3e8fccb48'
+  /Vue3/ruoyi-system/src/main/java/com/ruoyi/system/domain/SysPost.java:
+    newFile: !uuid '052ce30b35964ed73c63cab4536ba3c0f16b8563'
+    oldFile: !uuid '6f52e74c97c23baf9ec36d31169d51755ed705f1'
+  /Vue3/ruoyi-system/src/main/resources:
+    newFile: !uuid '1d870b09233a93bd38049146d81a249320d62deb'
+    oldFile: !uuid '7e3c4bf16bcddcd62990b31a16bd2394e5674260'
+  /Vue3/ruoyi-system/src/main/resources/mapper:
+    newFile: !uuid '2fe0f57825767b63621694c98cfc49a8cf51c84d'
+    oldFile: !uuid '2c91c47394c063e568690c2e40600e9e9a63eeaf'
+  /Vue3/ruoyi-system/src/main/resources/mapper/system:
+    newFile: !uuid '68d2b79e09612cc91c5f3404bcfde1976c2eb42d'
+    oldFile: !uuid 'eee5b8e6aa58839c220b7698de2dcc7f8620cf65'
+  /Vue3/ruoyi-system/src/main/resources/mapper/system/SysPostMapper.xml:
+    newFile: !uuid '8d4c175e357419dcab5b46eef43ca07ac12272b0'
+    oldFile: !uuid 'f57baded8764397fb6b2884b778a040537e72cf3'
+  /Vue3/ruoyi-ui:
+    newFile: !uuid '48b0e49d69c330af85c9dc7f0d447b93415d03e1'
+    oldFile: !uuid '8f24ca3e461b9f61a3a1e6139f6cea11793eda25'
+  /Vue3/ruoyi-ui/src:
+    newFile: !uuid 'b6b0d45e61902a1eb8e4f84a43bd0f126ae92626'
+    oldFile: !uuid 'd9c63763a32096fe2acd7deac267ad43e213907c'
+  /Vue3/ruoyi-ui/src/assets:
+    newFile: !uuid 'ba9cb68e4cfdd98a664cec0aa6d7416fba10dcef'
+    oldFile: !uuid '627b5f0ad890dafaeb2e0c58a91f62438d82788e'
+  /Vue3/ruoyi-ui/src/assets/styles:
+    newFile: !uuid 'ba81fddf64741894b60c82e09df662c1282b37f3'
+    oldFile: !uuid '8177870a44e8948c1a79a6d858913cc838aea6e7'
+  /Vue3/ruoyi-ui/src/assets/styles/ruoyi.scss:
+    newFile: !uuid '789a3a518b12ad47ed2a2cab5d4714d3f744f3fa'
+    oldFile: !uuid 'db8c29bafdab4ba7ab241695db9970d3760530da'
+  /Vue3/ruoyi-ui/src/assets/styles/sidebar.scss:
+    newFile: !uuid '878f55e3fb8dfd406608012d2642e6b1f4530479'
+    oldFile: !uuid '55b9a862a3f5a2122df450ae16db02b8319270a6'
+  /Vue3/ruoyi-ui/src/layout:
+    newFile: !uuid '8855b9d2c702ca8ee41ae978b40fb65d51c8c6d0'
+    oldFile: !uuid '717875566acd0f2887b55535d7a5b1f94a8974d9'
+  /Vue3/ruoyi-ui/src/layout/components:
+    newFile: !uuid 'b7644b7ddf7cea63bd4552ede2a58ccb73d0f660'
+    oldFile: !uuid 'afbbb0f9e4cc9738ffad212de1b97fcbdb657c2b'
+  /Vue3/ruoyi-ui/src/layout/components/Navbar.vue:
+    newFile: !uuid '56016216b6d4bb51c5c9219ff40fe1fd77243ae6'
+    oldFile: !uuid 'b6b7281f46d44971cb1647dee2bb58345ae1f7f6'
+  /Vue3/ruoyi-ui/src/views:
+    newFile: !uuid '946f6605da4dd4db0262e16807029dc274a24e41'
+    oldFile: !uuid '3be62e212b62cd2abd8b60e8b9aa3ed699823ae7'
+  /Vue3/ruoyi-ui/src/views/login.vue:
+    newFile: !uuid 'e4774a8ba885a397855a57141e7284f911926a5e'
+    oldFile: !uuid '95cff50fa6bb6bbc377b68330560acb4d6e14f17'
+  /Vue3/ruoyi-ui/src/views/monitor:
+    newFile: !uuid 'c395f29ecbe7282774df6dc6827685d5a32291c1'
+    oldFile: !uuid '0c6e3638a8d2382e30a2ff878ab49224b0b823a3'
+  /Vue3/ruoyi-ui/src/views/monitor/server:
+    newFile: !uuid 'a3838e53e2a2ae9a4c8c0fb1f6a260514426a3f2'
+    oldFile: !uuid '9a81d31581638386e871a9b2f55885316f80b806'
+  /Vue3/ruoyi-ui/src/views/monitor/server/index.vue:
+    newFile: !uuid 'bc36e160494f83ec4bde928ec242289365cfa9d9'
+    oldFile: !uuid '15ffc9a69ab24f46e4e00ce516041b604c633342'
+  /Vue3/ruoyi-ui/src/views/system:
+    newFile: !uuid 'd546aa2e5810ce3402be9bb303dc091ee037561f'
+    oldFile: !uuid '1e077ea6990f5840af3eaecb3a5d960b18045445'
+  /Vue3/ruoyi-ui/src/views/system/dept:
+    newFile: !uuid 'abbe5d9d03c897d3c76bbf6475d1a93f1f85c9f7'
+    oldFile: !uuid '1c93230d0d00172d9da8a79bc59d8ea5ca82b379'
+  /Vue3/ruoyi-ui/src/views/system/dept/index.vue:
+    newFile: !uuid '5bcf305f0c75ff98fbba18ed45ce1478c32b8484'
+    oldFile: !uuid 'e502b4ea729c78b83d89d2beb0499b9c140d4a09'
+  /Vue3/ruoyi-ui/src/views/system/menu:
+    newFile: !uuid 'a597a88e734fa4e9192f090a86d9d8db3b6acf19'
+    oldFile: !uuid 'df8d8492e455d34af4ca2de5094c451c06a5e6e7'
+  /Vue3/ruoyi-ui/src/views/system/menu/index.vue:
+    newFile: !uuid '19ff3e46e56aeab0a05747d662059cc51522253e'
+    oldFile: !uuid '2a83f9e9d47631657106c7b9812b5d97679a4e0b'
+  /Vue3/ruoyi-ui/src/views/system/post:
+    newFile: !uuid '10437a891af021a0545019beda6dc59cf3a9cf11'
+    oldFile: !uuid '8f7ac09d23976b9cd8f104db9cf6e6298c21770f'
+  /Vue3/ruoyi-ui/src/views/system/post/index.vue:
+    newFile: !uuid 'd3999a134cc2137318de86f3dc977dcaf7f51b45'
+    oldFile: !uuid '444bf6344419b5fcbd8e0b261cf57035eb43bcf1'
+  /Vue3/ruoyi-ui/src/views/system/user:
+    newFile: !uuid 'b722d465b259f09a0d85802dd9149694723fc5bb'
+    oldFile: !uuid '0d7751cc051a426fe6c8e3a89c490b7d051b306a'
+  /Vue3/ruoyi-ui/src/views/system/user/profile:
+    newFile: !uuid '3b16fdfd39618d38189362fe4ef4218a9717e067'
+    oldFile: !uuid '772e7f29b7a781752fd62b301c6b5f7d1c04e564'
+  /Vue3/ruoyi-ui/src/views/system/user/profile/resetPwd.vue:
+    newFile: !uuid '0d8ce0c0ef457ce227a569f8146c43b48bc820ba'
+    oldFile: !uuid '4597ca9b7a485032511b42cb9f4e95a77923013c'
+  /Vue3/sql:
+    newFile: !uuid '7cba8526df7fb434533a7a08fa71df379469aa04'
+    oldFile: !uuid '5b495107f7cc425d1d0ff0707137e7a3d9d433c3'
+  /Vue3/sql/MySQ_RuoYi-JFlow.sql:
+    newFile: !uuid 'd4717628fcb3bf0152f41e6a6b47963ab9872616'
+    oldFile: !uuid '6cc30138fd8efe3c2ba1c20a342dd6b763965594'
+gitCommitId: !uuid '8afa781256b05bba841be062b7bfb661c67c826d'
 renames: {
   }
-revisionId: 199
+revisionId: 200
