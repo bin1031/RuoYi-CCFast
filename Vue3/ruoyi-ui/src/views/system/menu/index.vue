@@ -55,6 +55,7 @@
       row-key="menuId"
       :default-expand-all="isExpandAll"
       :tree-props="{children: 'children', hasChildren: 'hasChildren'}"
+      :height="Height"
     >
       <el-table-column prop="menuName" label="菜单名称" :show-overflow-tooltip="true" width="160"></el-table-column>
       <el-table-column prop="icon" label="图标" align="center" width="100">
@@ -319,13 +320,19 @@ export default {
         path: [
           { required: true, message: "路由地址不能为空", trigger: "blur" }
         ]
-      }
+      },
+      //固定表格表头
+      Height:'0px',
     };
   },
   created() {
     this.getList();
   },
   methods: {
+    /** 固定表格表头 */
+    getTitleHeight(){
+      this.Height = 'calc(100vh - 225px)';
+    },
     // 选择图标
     selected(name) {
       this.form.icon = name;
@@ -333,6 +340,7 @@ export default {
     /** 查询菜单列表 */
     getList() {
       this.loading = true;
+      this.getTitleHeight();
       listMenu(this.queryParams).then(response => {
         this.menuList = this.handleTree(response.data, "menuId");
         this.loading = false;

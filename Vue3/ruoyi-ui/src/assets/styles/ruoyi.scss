@@ -275,3 +275,9 @@
 	position: relative;
 	float: right;
 }
+
+/* 设置滚动条 */
+ .setScroll{
+   height: calc(100vh - 150px);
+   overflow: auto;
+ }

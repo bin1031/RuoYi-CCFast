@@ -7,22 +7,30 @@
 
     <div class="right-menu">
       <template v-if="device!=='mobile'">
-        <span class="right-menu-item" style="cursor: pointer" @click="$router.push('/wf/form/list')">表单</span>
-        <span class="right-menu-item" style="cursor: pointer" @click="$router.push('/wf/flow/list')">流程</span>
-        <search id="header-search" class="right-menu-item" />
-        <el-tooltip content="源码地址" effect="dark" placement="bottom">
-          <ruo-yi-git id="ruoyi-git" class="right-menu-item hover-effect" />
-        </el-tooltip>
+        <template v-if="isAdmin==true">
+          <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/form/list')"><span class="flows"> <svg-icon icon-class='excel'></svg-icon> 表单</span></span>
+          <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/flow/list')"><span class="flows"><svg-icon icon-class='tree'></svg-icon>  流程</span></span>
+        </template>
+        <template v-if="isAdmin==false">
+          <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/start')"><span class="flows"> <svg-icon icon-class='guide'></svg-icon> 发起</span></span>
+          <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/todo')"><span class="flows"> <svg-icon icon-class='time'></svg-icon> 待办</span></span>
+          <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/cc')"><span class="flows"><svg-icon icon-class='select'></svg-icon> 抄送</span></span>
+          <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/recent/start')"><span class="flows"> <svg-icon icon-class='checkbox'></svg-icon> 近期</span></span>
+        </template>
+       <!--        <search id="header-search" class="right-menu-item" />-->
+<!--        <el-tooltip content="源码地址" effect="dark" placement="bottom">-->
+<!--          <ruo-yi-git id="ruoyi-git" class="right-menu-item hover-effect" />-->
+<!--        </el-tooltip>-->
 
-        <el-tooltip content="文档地址" effect="dark" placement="bottom">
-          <ruo-yi-doc id="ruoyi-doc" class="right-menu-item hover-effect" />
-        </el-tooltip>
+<!--        <el-tooltip content="文档地址" effect="dark" placement="bottom">-->
+<!--          <ruo-yi-doc id="ruoyi-doc" class="right-menu-item hover-effect" />-->
+<!--        </el-tooltip>-->
 
-        <screenfull id="screenfull" class="right-menu-item hover-effect" />
+<!--        <screenfull id="screenfull" class="right-menu-item hover-effect" />-->
 
-        <el-tooltip content="布局大小" effect="dark" placement="bottom">
-          <size-select id="size-select" class="right-menu-item hover-effect" />
-        </el-tooltip>
+<!--        <el-tooltip content="布局大小" effect="dark" placement="bottom">-->
+<!--          <size-select id="size-select" class="right-menu-item hover-effect" />-->
+<!--        </el-tooltip>-->
 
       </template>
 
@@ -37,6 +45,12 @@
           </router-link>
           <el-dropdown-item @click.native="setting = true">
             <span>布局设置</span>
+          </el-dropdown-item>
+          <el-dropdown-item  @click.native="yuanma" >
+            <span>源码地址</span>
+          </el-dropdown-item>
+          <el-dropdown-item  @click.native="wendang" >
+            <span>文档地址</span>
           </el-dropdown-item>
           <el-dropdown-item divided @click.native="logout">
             <span>退出登录</span>
@@ -57,6 +71,7 @@ import SizeSelect from '@/components/SizeSelect'
 import Search from '@/components/HeaderSearch'
 import RuoYiGit from '@/components/RuoYi/Git'
 import RuoYiDoc from '@/components/RuoYi/Doc'
+import store from '@/store'
 
 export default {
   components: {
@@ -68,6 +83,21 @@ export default {
     Search,
     RuoYiGit,
     RuoYiDoc
+  },
+  data() {
+    return {
+      //是否管理员
+      isAdmin: true,
+    }
+  },
+  created() {
+    const super_admin = "admin";
+    const roles = store.getters.roles
+    const hasRole = roles.some(role => {
+      return super_admin === role
+    })
+    console.log(hasRole)
+    this.isAdmin=hasRole;
   },
   computed: {
     ...mapGetters([
@@ -107,11 +137,24 @@ export default {
         })
       }).catch(() => {});
     }
+    ,
+    yuanma() {
+      window.open('https://gitee.com/opencc/RuoYi-JFlow','_blank')
+    }
+    ,
+    wendang(){
+      window.open('https://gitee.com/opencc/RuoYi-JFlow/wikis/pages/preview?sort_id=9324287&doc_id=1983176','_blank')
+
+    }
   }
 }
 </script>
 
 <style lang="scss" scoped>
+.flows{
+  font-size: 14px;
+  color: #303133;
+}
 .navbar {
   height: 50px;
   overflow: hidden;

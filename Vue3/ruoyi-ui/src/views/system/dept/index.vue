@@ -55,6 +55,7 @@
       row-key="deptId"
       :default-expand-all="isExpandAll"
       :tree-props="{children: 'children', hasChildren: 'hasChildren'}"
+      :height="Height"
     >
       <el-table-column prop="deptName" label="部门名称" width="260"></el-table-column>
       <el-table-column prop="orderNum" label="排序" width="200"></el-table-column>
@@ -216,16 +217,23 @@ export default {
             trigger: "blur"
           }
         ]
-      }
+      },
+      //固定表格表头
+      Height:'0px',
     };
   },
   created() {
     this.getList();
   },
   methods: {
+    /** 固定表格表头 */
+    getTitleHeight(){
+      this.Height ='calc(100vh - 225px)';
+    },
     /** 查询部门列表 */
     getList() {
       this.loading = true;
+      this.getTitleHeight();
       listDept(this.queryParams).then(response => {
         this.deptList = this.handleTree(response.data, "deptId");
         this.loading = false;
