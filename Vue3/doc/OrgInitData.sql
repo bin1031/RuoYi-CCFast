@@ -43,6 +43,7 @@ INSERT INTO `sys_user` (`user_id`, `dept_id`, `user_name`, `nick_name`, `user_ty
 INSERT INTO `sys_user` (`user_id`, `dept_id`, `user_name`, `nick_name`, `user_type`, `email`, `phonenumber`, `sex`, `avatar`, `password`, `status`, `del_flag`, `login_ip`, `login_date`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (14, 1099, 'Guest', '外来人员', '00', 'ry@qq.com', '15666666666', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2023-08-13 20:49:44', 'admin', '2023-08-13 20:49:44', '', NULL, '测试员');
 
 
+
 -- 岗位
 DELETE FROM sys_post;
 INSERT INTO `sys_post` (`post_id`, `post_code`, `post_name`,  `post_sort`,`station_type`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`) VALUES (1, 'ceo', '总经理', 1,2, '0', 'admin', '2022-01-03 19:49:13', 'admin', '2023-03-07 14:46:04', '');
@@ -78,4 +79,21 @@ INSERT INTO `sys_user_post` (`user_id`, `post_id`) VALUES (12,7);
 INSERT INTO `sys_user_post` (`user_id`, `post_id`) VALUES (13,7);
 -- 外来单位人员;
 INSERT INTO `sys_user_post` (`user_id`, `post_id`) VALUES (14,13);
+
+-- 用户岗位表
+DELETE FROM sys_user_post;
+INSERT INTO `sys_user_post` (`user_id`, `post_id`) VALUES (2, 1);
+INSERT INTO `sys_user_post` (`user_id`, `post_id`)  VALUES (3, 2);
+INSERT INTO `sys_user_post` (`user_id`, `post_id`)  VALUES (4, 7);
+INSERT INTO `sys_user_post` (`user_id`, `post_id`)  VALUES (5, 7);
+INSERT INTO `sys_user_post` (`user_id`, `post_id`)  VALUES (6, 3);
+INSERT INTO `sys_user_post` (`user_id`, `post_id`)  VALUES (7, 8);
+INSERT INTO `sys_user_post` (`user_id`, `post_id`)  VALUES (8, 4);
+INSERT INTO `sys_user_post` (`user_id`, `post_id`)  VALUES (9, 10);
+INSERT INTO `sys_user_post` (`user_id`, `post_id`)  VALUES (10, 5);
+INSERT INTO `sys_user_post` (`user_id`, `post_id`)  VALUES (11, 10);
+INSERT INTO `sys_user_post` (`user_id`, `post_id`)  VALUES (12, 6);
+INSERT INTO `sys_user_post` (`user_id`, `post_id`)  VALUES (13, 11);
+INSERT INTO `sys_user_post` (`user_id`, `post_id`)  VALUES (14, 12);
+
 
