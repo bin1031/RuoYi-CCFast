@@ -7,16 +7,16 @@
 
     <div class="right-menu">
       <template v-if="device!=='mobile'">
+          <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/start')"><span class="flows"> <svg-icon icon-class='guide'></svg-icon> 发起</span></span>
+          <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/todo')"><span class="flows"> <svg-icon icon-class='time'></svg-icon> 待办</span></span>
+          <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/runing')"><span class="flows"> <svg-icon icon-class='job'></svg-icon> 在途</span></span>
+          <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/cc')"><span class="flows"><svg-icon icon-class='select'></svg-icon> 抄送</span></span>
+          <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/recent/work')"><span class="flows"> <svg-icon icon-class='checkbox'></svg-icon> 近期</span></span>
         <template v-if="isAdmin==true">
           <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/form/list')"><span class="flows"> <svg-icon icon-class='excel'></svg-icon> 表单</span></span>
           <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/flow/list')"><span class="flows"><svg-icon icon-class='tree'></svg-icon>  流程</span></span>
         </template>
-        <template v-if="isAdmin==false">
-          <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/start')"><span class="flows"> <svg-icon icon-class='guide'></svg-icon> 发起</span></span>
-          <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/todo')"><span class="flows"> <svg-icon icon-class='time'></svg-icon> 待办</span></span>
-          <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/cc')"><span class="flows"><svg-icon icon-class='select'></svg-icon> 抄送</span></span>
-          <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/recent/start')"><span class="flows"> <svg-icon icon-class='checkbox'></svg-icon> 近期</span></span>
-        </template>
+
        <!--        <search id="header-search" class="right-menu-item" />-->
 <!--        <el-tooltip content="源码地址" effect="dark" placement="bottom">-->
 <!--          <ruo-yi-git id="ruoyi-git" class="right-menu-item hover-effect" />-->
