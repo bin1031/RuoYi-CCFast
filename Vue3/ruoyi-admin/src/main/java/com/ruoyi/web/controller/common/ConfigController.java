@@ -13,6 +13,6 @@ public class ConfigController {
     private String packaging;
     @GetMapping("/package")
     public String getPackage(){
-        return packaging;
+        return "@project.packaging@";
     }
 }
