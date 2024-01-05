@@ -9,8 +9,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/config")
 public class ConfigController {
 
-    @Value("${project.packaging}")
-    private String packaging;
+//    @Value("${project.packaging}")
+//    private String packaging;
     @GetMapping("/package")
     public String getPackage(){
         return "@project.packaging@";
