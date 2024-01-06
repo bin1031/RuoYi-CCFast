@@ -3,18 +3,30 @@ branches: {
   }
 fileChange:
   /H5:
-    newFile: !uuid 'e374a7697ef989eb5598042e766141e3f0c745cf'
-    oldFile: !uuid '99a3853f238c6b2288742053a59b2d6985a9896f'
+    newFile: !uuid 'c4383bc1188de61123757eccb454a14b47af6fda'
+    oldFile: !uuid 'e374a7697ef989eb5598042e766141e3f0c745cf'
+  /H5/.gitignore:
+    newFile: !uuid 'ed8368aaa7067771686573623aa38f4e14952961'
+    oldFile: null
   /H5/.idea:
-    newFile: !uuid 'f1a1c7c3d241d41b8c253f5fa2dd082af36cf6fd'
-    oldFile: !uuid '2608d05cc5fdbed1af1dfc31be61b02251087722'
-  /H5/.idea/.gitignore:
     newFile: null
-    oldFile: !uuid '13566b81b018ad684f3a35fee301741b2734c8f4'
-  /H5/readme.md:
+    oldFile: !uuid 'f1a1c7c3d241d41b8c253f5fa2dd082af36cf6fd'
+  /H5/.idea/compiler.xml:
     newFile: null
-    oldFile: !uuid '4cdfff467635d63645e9ba1e42abbdb20818b3a8'
-gitCommitId: !uuid '9db2cf02dfc419587432d36162ac49ceea8f0ad2'
+    oldFile: !uuid '7d447b7605f83dc4c211b505d6315c872e60c2ec'
+  /H5/.idea/encodings.xml:
+    newFile: null
+    oldFile: !uuid '92163056a7d1b5ff0d19521dcc9826a89fa56243'
+  /H5/.idea/jarRepositories.xml:
+    newFile: null
+    oldFile: !uuid 'f3ad9d5c6ba04a68313b26679a9265e9b18feeff'
+  /H5/.idea/misc.xml:
+    newFile: null
+    oldFile: !uuid 'd5cd61439e42be16778fe0d90f206a2b02d987e8'
+  /H5/.idea/vcs.xml:
+    newFile: null
+    oldFile: !uuid '6c0b8635858dc7ad44b93df54b762707ce49eefc'
+gitCommitId: !uuid '0da4c5be21136f4f919def125e8f826343db17e8'
 renames: {
   }
-revisionId: 211
+revisionId: 212
