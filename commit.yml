@@ -3,12 +3,15 @@ branches: {
   }
 fileChange:
   /H5:
-    newFile: !uuid 'e742d9f9257472039deabfac64f381ac14ffea1c'
-    oldFile: !uuid 'c4383bc1188de61123757eccb454a14b47af6fda'
-  /H5/README.md:
-    newFile: !uuid '4e55fc2bc9558bd2f79b30af28f860571c857069'
-    oldFile: null
-gitCommitId: !uuid '3ff8a2edc7259a1c7986950702b71dcd9f92fc0d'
+    newFile: !uuid 'e31ed37b8d3a7e5826d5f866f3c4d6c054951539'
+    oldFile: !uuid 'e742d9f9257472039deabfac64f381ac14ffea1c'
+  /H5/sql:
+    newFile: !uuid '5e44eac4934c646b7f8d029f70611b1bececa550'
+    oldFile: !uuid '3575982bccbb874862e2e98e5f7f7b754948298f'
+  /H5/sql/MySQL_Ruoyi_JFlow.sql:
+    newFile: !uuid '7b57abd6cd957949e391c439f1064022ffe4a6f4'
+    oldFile: !uuid '1813c54829ae21c194089a23cd29fac47918a42f'
+gitCommitId: !uuid '70f5294a55fd848178957239a05df1b438aad93a'
 renames: {
   }
-revisionId: 213
+revisionId: 214
