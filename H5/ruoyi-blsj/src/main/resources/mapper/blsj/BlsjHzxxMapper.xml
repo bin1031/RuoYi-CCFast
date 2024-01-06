@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.blsj.mapper.BlsjHzxxMapper">
+    
+    <resultMap type="BlsjHzxx" id="BlsjHzxxResult">
+        <result property="id"    column="id"    />
+        <result property="bgsjzlId"    column="bgsjzl_id"    />
+        <result property="zyh"    column="zyh"    />
+        <result property="mzh"    column="mzh"    />
+        <result property="hzxm"    column="hzxm"    />
+        <result property="hzxb"    column="hzxb"    />
+        <result property="hzcsrq"    column="hzcsrq"    />
+        <result property="hznl"    column="hznl"    />
+        <result property="hzdh"    column="hzdh"    />
+        <result property="hztz"    column="hztz"    />
+        <result property="hzmz"    column="hzmz"    />
+        <result property="hzzzys"    column="hzzzys"    />
+        <result property="hzszkb"    column="hzszkb"    />
+        <result property="hzjylb"    column="hzjylb"    />
+        <result property="hzlczd"    column="hzlczd"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="createBy"    column="create_by"    />
+    </resultMap>
+
+    <sql id="selectBlsjHzxxVo">
+        select id, bgsjzl_id, zyh, mzh, hzxm, hzxb, hzcsrq, hznl, hzdh, hztz, hzmz, hzzzys, hzszkb, hzjylb, hzlczd, create_time, create_by from blsj_hzxx
+    </sql>
+
+    <select id="selectBlsjHzxxList" parameterType="BlsjHzxx" resultMap="BlsjHzxxResult">
+        <include refid="selectBlsjHzxxVo"/>
+        <where>  
+            <if test="bgsjzlId != null "> and bgsjzl_id = #{bgsjzlId}</if>
+            <if test="zyh != null  and zyh != ''"> and zyh = #{zyh}</if>
+            <if test="mzh != null  and mzh != ''"> and mzh = #{mzh}</if>
+            <if test="hzxm != null  and hzxm != ''"> and hzxm = #{hzxm}</if>
+            <if test="hzxb != null  and hzxb != ''"> and hzxb = #{hzxb}</if>
+            <if test="hzcsrq != null  and hzcsrq != ''"> and hzcsrq = #{hzcsrq}</if>
+            <if test="hznl != null "> and hznl = #{hznl}</if>
+            <if test="hzdh != null  and hzdh != ''"> and hzdh = #{hzdh}</if>
+            <if test="hztz != null  and hztz != ''"> and hztz = #{hztz}</if>
+            <if test="hzmz != null  and hzmz != ''"> and hzmz = #{hzmz}</if>
+            <if test="hzzzys != null  and hzzzys != ''"> and hzzzys = #{hzzzys}</if>
+            <if test="hzszkb != null  and hzszkb != ''"> and hzszkb = #{hzszkb}</if>
+            <if test="hzjylb != null  and hzjylb != ''"> and hzjylb = #{hzjylb}</if>
+            <if test="hzlczd != null  and hzlczd != ''"> and hzlczd = #{hzlczd}</if>
+        </where>
+    </select>
+    
+    <select id="selectBlsjHzxxById" parameterType="Long" resultMap="BlsjHzxxResult">
+        <include refid="selectBlsjHzxxVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertBlsjHzxx" parameterType="BlsjHzxx" useGeneratedKeys="true" keyProperty="id">
+        insert into blsj_hzxx
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="bgsjzlId != null">bgsjzl_id,</if>
+            <if test="zyh != null">zyh,</if>
+            <if test="mzh != null">mzh,</if>
+            <if test="hzxm != null">hzxm,</if>
+            <if test="hzxb != null">hzxb,</if>
+            <if test="hzcsrq != null">hzcsrq,</if>
+            <if test="hznl != null">hznl,</if>
+            <if test="hzdh != null">hzdh,</if>
+            <if test="hztz != null">hztz,</if>
+            <if test="hzmz != null">hzmz,</if>
+            <if test="hzzzys != null">hzzzys,</if>
+            <if test="hzszkb != null">hzszkb,</if>
+            <if test="hzjylb != null">hzjylb,</if>
+            <if test="hzlczd != null">hzlczd,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="bgsjzlId != null">#{bgsjzlId},</if>
+            <if test="zyh != null">#{zyh},</if>
+            <if test="mzh != null">#{mzh},</if>
+            <if test="hzxm != null">#{hzxm},</if>
+            <if test="hzxb != null">#{hzxb},</if>
+            <if test="hzcsrq != null">#{hzcsrq},</if>
+            <if test="hznl != null">#{hznl},</if>
+            <if test="hzdh != null">#{hzdh},</if>
+            <if test="hztz != null">#{hztz},</if>
+            <if test="hzmz != null">#{hzmz},</if>
+            <if test="hzzzys != null">#{hzzzys},</if>
+            <if test="hzszkb != null">#{hzszkb},</if>
+            <if test="hzjylb != null">#{hzjylb},</if>
+            <if test="hzlczd != null">#{hzlczd},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBlsjHzxx" parameterType="BlsjHzxx">
+        update blsj_hzxx
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="bgsjzlId != null">bgsjzl_id = #{bgsjzlId},</if>
+            <if test="zyh != null">zyh = #{zyh},</if>
+            <if test="mzh != null">mzh = #{mzh},</if>
+            <if test="hzxm != null">hzxm = #{hzxm},</if>
+            <if test="hzxb != null">hzxb = #{hzxb},</if>
+            <if test="hzcsrq != null">hzcsrq = #{hzcsrq},</if>
+            <if test="hznl != null">hznl = #{hznl},</if>
+            <if test="hzdh != null">hzdh = #{hzdh},</if>
+            <if test="hztz != null">hztz = #{hztz},</if>
+            <if test="hzmz != null">hzmz = #{hzmz},</if>
+            <if test="hzzzys != null">hzzzys = #{hzzzys},</if>
+            <if test="hzszkb != null">hzszkb = #{hzszkb},</if>
+            <if test="hzjylb != null">hzjylb = #{hzjylb},</if>
+            <if test="hzlczd != null">hzlczd = #{hzlczd},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteBlsjHzxxById" parameterType="Long">
+        delete from blsj_hzxx where id = #{id}
+    </delete>
+
+    <delete id="deleteBlsjHzxxByIds" parameterType="String">
+        delete from blsj_hzxx where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>
