@@ -2,28 +2,25 @@
 branches: {
   }
 fileChange:
-  /H5:
-    newFile: !uuid '4f60b7e68f81eaf9d22eab2bf2843972d562e0a5'
-    oldFile: !uuid '3cc07b06ebdaa1e19671aa1f218cdcaaf1f6c629'
-  /H5/ruoyi-admin:
-    newFile: !uuid 'bfd3ccfcac70e17a90f66458cba4328a97139631'
-    oldFile: !uuid 'f67423f60e52e6d0f1fa8353177deb7033d4ceae'
-  /H5/ruoyi-admin/src:
-    newFile: !uuid 'f85d6c8ee84b5e25394e79a9bcafdab3a12ebbc7'
-    oldFile: !uuid '490a7d89933829e3f0a93cc76ecdedb0ffb0c54d'
-  /H5/ruoyi-admin/src/main:
-    newFile: !uuid '879e54fe821ac8fb343a8a57f7c121a7cf943b81'
-    oldFile: !uuid '72fa9fcf01dc0548a85b521c5932a10c845aa190'
-  /H5/ruoyi-admin/src/main/resources:
-    newFile: !uuid 'aca35b3f6f7788144267f39e9a58c632b715ff4e'
-    oldFile: !uuid 'e50cb0a9c3cf0a9ad70a26fcfbb547fb8dc0672d'
-  /H5/ruoyi-admin/src/main/resources/application-druid.yml:
-    newFile: !uuid 'bf8fbdf72242ae3c829fb40cb3ca79179f57b65e'
-    oldFile: !uuid 'adedb7827eefee1fee20800f7c6fd86b9d61d4c8'
-  /H5/ruoyi-admin/src/main/resources/application-druid2.yml:
-    newFile: !uuid 'c154572d47f3874ad80ebc82cbe81afebdb5402a'
-    oldFile: !uuid '007042844ef1acb8f89ca74526e8a5f7f2c216db'
-gitCommitId: !uuid '015d522457f7cb477a6a41f5f2684a5439f2b881'
+  /Vue3:
+    newFile: !uuid '45ded492b8768eae63140818de703ed4b983a092'
+    oldFile: !uuid 'ede19bf475cecccb28e3f644f15eef507fa4af12'
+  /Vue3/ruoyi-admin:
+    newFile: !uuid 'dfabf91a4ff18995d0f20b5333c509d200584ca9'
+    oldFile: !uuid 'a552039039587dba08a93c298d0cc03838721a34'
+  /Vue3/ruoyi-admin/src:
+    newFile: !uuid '6d6e68197bd11996d9221b1c4f0f3ea564519602'
+    oldFile: !uuid '2410151f4a1d929ad2b7dd332acd802f5a1e9517'
+  /Vue3/ruoyi-admin/src/main:
+    newFile: !uuid 'f351abe6f5507a783c5f87c17640c55615b9623a'
+    oldFile: !uuid 'f4ee7752274b35269e6510c8578cb4ed20144615'
+  /Vue3/ruoyi-admin/src/main/resources:
+    newFile: !uuid '92af0499af211c05f946299304ba261d12ead247'
+    oldFile: !uuid '37eaf2606fa335ce7c880662e2f32653a2b390c7'
+  /Vue3/ruoyi-admin/src/main/resources/application-druid.yml:
+    newFile: !uuid 'b9d7319ab69598defe960c92cd72c674722aecb3'
+    oldFile: !uuid '16e475ebd146a1085ca8652f27ceb68d52dcfd9c'
+gitCommitId: !uuid '3942b4a5673b6a8b6ac70ee87398db61ea350135'
 renames: {
   }
-revisionId: 220
+revisionId: 221
