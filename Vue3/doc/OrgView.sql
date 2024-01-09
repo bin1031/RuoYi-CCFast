@@ -15,9 +15,9 @@ CREATE VIEW port_dept AS SELECT
 
 DROP VIEW IF EXISTS port_deptemp;
 CREATE VIEW port_deptemp AS SELECT
-concat( `sd`.`dept_id`, '_', `uu`.`nick_name` ) AS `MyPK`,
+concat( `sd`.`dept_id`, '_', `uu`.`user_name` ) AS `MyPK`,
 `sd`.`dept_id` AS `FK_Dept`,
-`uu`.`nick_name` AS `FK_Emp`,
+`uu`.`user_name` AS `FK_Emp`,
 '' AS `OrgNo`
  FROM
  ( `sys_user` `uu` JOIN `sys_dept` `sd` )
@@ -25,10 +25,10 @@ concat( `sd`.`dept_id`, '_', `uu`.`nick_name` ) AS `MyPK`,
 
 DROP VIEW IF EXISTS port_deptempstation;
 CREATE VIEW port_deptempstation AS SELECT
-   concat( `sd`.`dept_id`, '_', `uu`.`nick_name`, '_', `sp`.`post_id` ) AS `MyPK`,
+   concat( `sd`.`dept_id`, '_', `uu`.`user_name`, '_', `sp`.`post_id` ) AS `MyPK`,
    `sd`.`dept_id` AS `FK_Dept`,
    `sp`.`post_id` AS `FK_Station`,
-   `uu`.`nick_name` AS `FK_Emp`,
+   `uu`.`user_name` AS `FK_Emp`,
    '' AS `OrgNo`
 FROM
    (( `sys_user` `uu` JOIN `sys_dept` `sd` ) JOIN `sys_user_post` `sp` )

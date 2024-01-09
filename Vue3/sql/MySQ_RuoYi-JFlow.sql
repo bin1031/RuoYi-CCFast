@@ -11,7 +11,7 @@
  Target Server Version : 50744
  File Encoding         : 65001
 
- Date: 08/01/2024 10:23:08
+ Date: 09/01/2024 18:39:23
 */
 
 SET NAMES utf8mb4;
@@ -18479,13 +18479,13 @@ CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_dept` AS select `d`
 -- View structure for port_deptemp
 -- ----------------------------
 DROP VIEW IF EXISTS `port_deptemp`;
-CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_deptemp` AS select concat(`sd`.`dept_id`,'_',`uu`.`nick_name`) AS `MyPK`,`sd`.`dept_id` AS `FK_Dept`,`uu`.`nick_name` AS `FK_Emp`,'' AS `OrgNo` from (`sys_user` `uu` join `sys_dept` `sd`) where (`uu`.`dept_id` = `sd`.`dept_id`);
+CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_deptemp` AS select concat(`sd`.`dept_id`,'_',`uu`.`user_name`) AS `MyPK`,`sd`.`dept_id` AS `FK_Dept`,`uu`.`user_name` AS `FK_Emp`,'' AS `OrgNo` from (`sys_user` `uu` join `sys_dept` `sd`) where (`uu`.`dept_id` = `sd`.`dept_id`);
 
 -- ----------------------------
 -- View structure for port_deptempstation
 -- ----------------------------
 DROP VIEW IF EXISTS `port_deptempstation`;
-CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_deptempstation` AS select concat(`sd`.`dept_id`,'_',`uu`.`nick_name`,'_',`sp`.`post_id`) AS `MyPK`,`sd`.`dept_id` AS `FK_Dept`,`sp`.`post_id` AS `FK_Station`,`uu`.`nick_name` AS `FK_Emp`,'' AS `OrgNo` from ((`sys_user` `uu` join `sys_dept` `sd`) join `sys_user_post` `sp`) where ((`uu`.`user_id` = `sp`.`user_id`) and (`uu`.`dept_id` = `sd`.`dept_id`));
+CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_deptempstation` AS select concat(`sd`.`dept_id`,'_',`uu`.`user_name`,'_',`sp`.`post_id`) AS `MyPK`,`sd`.`dept_id` AS `FK_Dept`,`sp`.`post_id` AS `FK_Station`,`uu`.`user_name` AS `FK_Emp`,'' AS `OrgNo` from ((`sys_user` `uu` join `sys_dept` `sd`) join `sys_user_post` `sp`) where ((`uu`.`user_id` = `sp`.`user_id`) and (`uu`.`dept_id` = `sd`.`dept_id`));
 
 -- ----------------------------
 -- View structure for port_deptstation
