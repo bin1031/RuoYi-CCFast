@@ -688,7 +688,7 @@ public class MapDtlExt extends EntityNoName
 		// 为浙商银行设置从表打开.翻译.
 		map.AddDDLSysEnum(MapDtlAttr.ListShowModel, 0, "列表数据显示格式", true, true, MapDtlAttr.ListShowModel, "@0=表格@1=卡片@2=自定义Url");
 
-		map.AddDDLSysEnum(MapDtlAttr.EditModel, 0, "编辑数据方式", true, true, MapDtlAttr.EditModel, "@0=表格模式@1=傻瓜表单@2=开发者表单");
+		map.AddDDLSysEnum(MapDtlAttr.EditModel, 0, "编辑数据方式", true, true, MapDtlAttr.EditModel, "@0=表格模式@1=经典表单@2=开发者表单");
 		map.SetHelperAlert(MapDtlAttr.EditModel, "格式为:第1种类型就要新建行,其他类型新建的时候弹出卡片.");
 		map.AddTBString(MapDtlAttr.UrlDtl, null, "自定义Url", true, false, 0, 200, 20, true);
 
@@ -698,9 +698,9 @@ public class MapDtlExt extends EntityNoName
 		map.AddTBInt(MapDtlAttr.NumOfDtl, 0, "最小从表集合", true, false);
 		map.SetHelperAlert(MapDtlAttr.NumOfDtl, "用于控制输入的行数据最小值，比如：从表不能为空，就是用这个模式。");
 
-		//用于控制傻瓜表单.
+		//用于控制经典表单.
 		map.AddTBFloat(MapDtlAttr.H, 350, "高度", true, false);
-		map.SetHelperAlert(MapDtlAttr.H, "对傻瓜表单有效");
+		map.SetHelperAlert(MapDtlAttr.H, "对经典表单有效");
 
 		//移动端数据显示方式
 		map.AddDDLSysEnum(MapDtlAttr.MobileShowModel, 0, "移动端数据显示方式", true, true, MapDtlAttr.MobileShowModel, "@0=新页面显示模式@1=列表模式@2=主页面平铺模式");
@@ -824,7 +824,7 @@ public class MapDtlExt extends EntityNoName
 		map.AddRefMethod(rm);
 
 		rm = new RefMethod();
-		rm.Title = "设计傻瓜表单"; // "设计表单";
+		rm.Title = "设计经典表单"; // "设计表单";
 		rm.ClassMethodName = this.toString() + ".DFoolFrm";
 		//  rm.Icon = "../Img/Setting.png";
 		rm.Icon = "icon-screen-desktop";
@@ -1055,7 +1055,7 @@ public class MapDtlExt extends EntityNoName
 		return url;
 	}
 	/** 
-	 设计傻瓜表单
+	 设计经典表单
 	 
 	 @return 
 	*/

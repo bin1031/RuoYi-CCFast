@@ -15,7 +15,7 @@ import java.time.*;
 
 public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 {
-	/** 
+	/**
 	 构造函数
 	*/
 	public WF_Admin_AttrFlow()
@@ -49,10 +49,10 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region APICodeFEE_Init.
-	/** 
+	/**
 	 代码生成器.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String APICodeFEE_Init() throws Exception {
 		if (this.getFlowNo() == null || this.getFlowNo().isEmpty())
@@ -95,12 +95,12 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 
 		return msg;
 	}
-	/** 
+	/**
 	 获取重要行的标号连接字符串，如3,6,8
-	 
+
 	 @param lineInStrings 重要行中包含的字符串数组，只要行中包含其中的一项字符串，则这行就是重要行
 	 @param str 要检索的字符串，使用Environment.NewLine分行
-	 @return 
+	 @return
 	*/
 	private String APICodeFEE_Init_GetImportantLinesNumbers(String[] lineInStrings, String str)
 	{
@@ -126,10 +126,10 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 节点属性（列表）的操作
-	/** 
+	/**
 	 初始化节点属性列表.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String NodeAttrs_Init() throws Exception {
 		String strFlowId = GetRequestVal("FK_Flow");
@@ -256,10 +256,10 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		return bp.tools.Json.ToJson(ds);
 	}
 
-	/** 
+	/**
 	 与业务表数据同步
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DTSBTable_Save() throws Exception {
 		//获取流程属性
@@ -293,7 +293,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		///#region 数据同步数据源变化时，关联表的列表发生变化
 	public final String DTSBTable_DBSrcChange() throws Exception {
 		String dbsrc = this.GetRequestVal("DDL_DBSrc");
-		//绑定表. 
+		//绑定表.
 		SFDBSrc src = new SFDBSrc(dbsrc);
 		DataTable dt = src.GetTables(false);
 		if (src.getFieldCaseModel() == FieldCaseModel.UpperCase)
@@ -436,10 +436,10 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 前置导航save
-	/** 
+	/**
 	 前置导航save
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String StartGuide_Save()
 	{
@@ -521,10 +521,10 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 流程轨迹查看权限
-	/** 
+	/**
 	 流程轨迹查看权限
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String TruckViewPower_Save()
 	{
@@ -549,10 +549,10 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 数据导入.
-	/** 
+	/**
 	 导入bpmn2.0
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Imp_DoneBPMN() throws Exception {
 
@@ -598,6 +598,8 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 
 		//执行导入
 		Flow flow = TemplateGlo.NewFlowByBPMN(FK_FlowSort, filePath);
+		flow.setPTable("ND"+Integer.parseInt(flow.getNo())+"Rpt");
+		flow.Update();
 		flow.DoCheck(); //要执行一次检查.
 
 		Hashtable ht = new Hashtable();
@@ -607,10 +609,10 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		ht.put("Msg", "导入成功,流程编号为:" + flow.getNo() + "名称为:" + flow.getName());
 		return bp.tools.Json.ToJson(ht);
 	}
-	/** 
+	/**
 	 流程模版导入.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Imp_Done() throws Exception {
 		File xmlFile = null;
@@ -665,6 +667,8 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 
 		//执行导入
 		Flow flow = TemplateGlo.LoadFlowTemplate(FK_FlowSort, xmlFile.getAbsolutePath(), model, flowNo);
+		flow.setPTable("ND"+Integer.parseInt(flow.getNo())+"Rpt");
+		flow.Update();
 		flow.DoCheck(); //要执行一次检查.
 
 		Hashtable ht = new Hashtable();
@@ -679,10 +683,10 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 修改node Icon.
-	/** 
+	/**
 	 修改节点ICON
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String NodesIcon_Init() throws Exception {
 		DataSet ds = new DataSet();
@@ -715,10 +719,10 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 
 		///#endregion 修改node Icon.
 
-	/** 
+	/**
 	 流程时限消息设置
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String PushMsgEntity_Init() throws Exception {
 		DataSet ds = new DataSet();
@@ -728,7 +732,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		attrs.Retrieve(MapAttrAttr.FK_MapData, "ND" + Integer.parseInt(this.getFlowNo()) + "rpt", "LGType", 0, "MyDataType", 1, null);
 		ds.Tables.add(attrs.ToDataTableField("FrmFields"));
 
-		//节点 
+		//节点
 		Nodes nds = new Nodes(this.getFlowNo());
 		ds.Tables.add(nds.ToDataTableField("Nodes"));
 
@@ -741,10 +745,10 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		return bp.tools.Json.ToJson(ds);
 	}
 
-	/** 
+	/**
 	 流程时限消息设置
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String PushMsg_Save() throws Exception {
 		PushMsg msg = new PushMsg();
@@ -802,10 +806,10 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 欢迎页面初始化.
-	/** 
+	/**
 	 欢迎页面初始化-获得数量.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String GraphicalAnalysis_Init()
 	{
@@ -848,10 +852,10 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 
 		return bp.tools.Json.ToJson(ht);
 	}
-	/** 
+	/**
 	 获得数量  流程饼图，部门柱状图，月份折线图.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String GraphicalAnalysis_DataSet() throws Exception {
 		DataSet ds = new DataSet();

@@ -4337,7 +4337,7 @@ public class Flow extends bp.en.EntityNoName
 		sql += "@ DELETE FROM  Sys_FrmEvent WHERE RefFlowNo='" + this.getNo() + "'";
 
 		//删除消息配置.
-		sql += "@ DELETE FROM WF_PushMsg WHERE FK_Flow='" + this.getNo() + "'";
+		sql += "@ DELETE FROM WF_PushMsg WHERE FlowNo='" + this.getNo() + "'";
 
 		// 删除角色节点。
 		sql += "@ DELETE FROM WF_NodeStation WHERE FK_Node IN (SELECT NodeID FROM WF_Node WHERE FK_Flow='" + this.getNo() + "')";

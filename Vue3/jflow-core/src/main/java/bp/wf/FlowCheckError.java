@@ -583,9 +583,14 @@ public class FlowCheckError
 			md.setNo("ND" + nd.getNodeID());
 			if (md.RetrieveFromDBSources() == 1)
 			{
-				if (md.getPTable().equals(this.flow.getPTable())==false)
+				if (nd.getItIsSubThread() == false && md.getPTable().equals(this.flow.getPTable())==false)
 				{
 					md.setPTable(this.flow.getPTable());
+					md.Update();
+					md.ClearCache();
+				}
+				if(nd.getItIsSubThread() == true){
+					md.setPTable("ND" + nd.getNodeID());
 					md.Update();
 					md.ClearCache();
 				}

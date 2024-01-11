@@ -12,9 +12,9 @@ import org.springframework.web.multipart.support.DefaultMultipartHttpServletRequ
 
 import bp.wf.httphandler.WF_Comm;
 
-//@Controller
-//@RequestMapping("/WF/Comm")
-//@ResponseBody
+@Controller
+@RequestMapping("/WF/Comm")
+@ResponseBody
 public class WF_Comm_Controller extends HttpHandlerBase {
 
 	/**

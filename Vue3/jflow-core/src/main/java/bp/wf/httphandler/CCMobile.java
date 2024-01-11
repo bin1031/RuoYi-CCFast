@@ -972,7 +972,7 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 				if (userInfo.getString("errcode").equals("0")) {
 					JSONObject userResult = userInfo.getJSONObject("result");
 					String tel = userResult.getString("mobile");
-					bp.cloud.Emp emp = new bp.cloud.Emp();
+					bp.wf.weixin.Emp emp=new bp.wf.weixin.Emp();
 					if (emp.IsExit(EmpAttr.Tel, tel)) {
 						String userToken="";
 						if(SystemConfig.getCCBPMRunModel()== CCBPMRunModel.SAAS){
@@ -989,7 +989,7 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 				} else
 					return "err@:获取用户信息出错";
 			} else {
-				bp.cloud.Emp emp = new bp.cloud.Emp();
+				bp.wf.weixin.Emp emp=new bp.wf.weixin.Emp();
 				if (emp.IsExit(EmpAttr.UserID, jd.getString("userid"))) {
 					String userToken="";
 					if(SystemConfig.getCCBPMRunModel()== CCBPMRunModel.SAAS){
@@ -1041,7 +1041,7 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 				return "err@:获取用户失败";
 
 			String userid=userInfo.getString("userid");
-			bp.cloud.Emp emp=new bp.cloud.Emp();
+			bp.wf.weixin.Emp emp=new bp.wf.weixin.Emp();
 			if(emp.IsExit(EmpAttr.UserID,userid)){
 				String token="";
 				if(SystemConfig.getCCBPMRunModel()== CCBPMRunModel.SAAS){

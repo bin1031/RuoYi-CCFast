@@ -111,7 +111,7 @@ public class GroupField extends EntityOID
 		{
 			return this.get_enMap();
 		}
-		Map map = new Map("Sys_GroupField", "傻瓜表单分组");
+		Map map = new Map("Sys_GroupField", "经典表单分组");
 
 
 			///#region 字段.

@@ -4589,43 +4589,45 @@ public class Dev2Interface
 
 	 @param flowNo 流程编号
 	 @param nodeFromID 节点从
+	 @param nodeFromName 节点名称
 	 @param workid 工作ID
 	 @param fid FID
 	 @param msg 信息
-	 @param at 活动类型
+	 @param at 日志类型
 	 @param tag 参数:用@符号隔开比如, @PWorkID=101@PFlowNo=003
 	 @param cFlowInfo 子流程信息
+	 @param nodeData 节点数据(日志信息)
 	*/
 
-	public static void WriteTrack(String flowNo, int nodeFromID, String nodeFromName, long workid, long fid, String msg, ActionType at, String tag, String cFlowInfo, String writeImg, String optionMsg, String empNoTo, String empNameTo, String empNoFrom, String empNameFrom, String rdt) throws Exception {
-		WriteTrack(flowNo, nodeFromID, nodeFromName, workid, fid, msg, at, tag, cFlowInfo, writeImg, optionMsg, empNoTo, empNameTo, empNoFrom, empNameFrom, rdt, null);
+	public static void WriteTrack(String flowNo, int nodeFromID, String nodeFromName, long workid, long fid, String msg, ActionType at, String tag, String cFlowInfo, String writeImg, String optionMsg, String empNoTo, String empNameTo, String empNoFrom, String empNameFrom, String rdt, String nodeData) throws Exception {
+		WriteTrack(flowNo, nodeFromID, nodeFromName, workid, fid, msg, at, tag, cFlowInfo, writeImg, optionMsg, empNoTo, empNameTo, empNoFrom, empNameFrom, rdt, null, nodeData);
 	}
 
 	public static void WriteTrack(String flowNo, int nodeFromID, String nodeFromName, long workid, long fid, String msg, ActionType at, String tag, String cFlowInfo, String writeImg, String optionMsg, String empNoTo, String empNameTo, String empNoFrom, String empNameFrom) throws Exception {
-		WriteTrack(flowNo, nodeFromID, nodeFromName, workid, fid, msg, at, tag, cFlowInfo, writeImg, optionMsg, empNoTo, empNameTo, empNoFrom, empNameFrom, null, null);
+		WriteTrack(flowNo, nodeFromID, nodeFromName, workid, fid, msg, at, tag, cFlowInfo, writeImg, optionMsg, empNoTo, empNameTo, empNoFrom, empNameFrom, null, null, null);
 	}
 
 	public static void WriteTrack(String flowNo, int nodeFromID, String nodeFromName, long workid, long fid, String msg, ActionType at, String tag, String cFlowInfo, String writeImg, String optionMsg, String empNoTo, String empNameTo, String empNoFrom) throws Exception {
-		WriteTrack(flowNo, nodeFromID, nodeFromName, workid, fid, msg, at, tag, cFlowInfo, writeImg, optionMsg, empNoTo, empNameTo, empNoFrom, null, null, null);
+		WriteTrack(flowNo, nodeFromID, nodeFromName, workid, fid, msg, at, tag, cFlowInfo, writeImg, optionMsg, empNoTo, empNameTo, empNoFrom, null, null, null, null);
 	}
 
 	public static void WriteTrack(String flowNo, int nodeFromID, String nodeFromName, long workid, long fid, String msg, ActionType at, String tag, String cFlowInfo, String writeImg, String optionMsg, String empNoTo, String empNameTo) throws Exception {
-		WriteTrack(flowNo, nodeFromID, nodeFromName, workid, fid, msg, at, tag, cFlowInfo, writeImg, optionMsg, empNoTo, empNameTo, null, null, null, null);
+		WriteTrack(flowNo, nodeFromID, nodeFromName, workid, fid, msg, at, tag, cFlowInfo, writeImg, optionMsg, empNoTo, empNameTo, null, null, null, null, null);
 	}
 
 	public static void WriteTrack(String flowNo, int nodeFromID, String nodeFromName, long workid, long fid, String msg, ActionType at, String tag, String cFlowInfo, String writeImg, String optionMsg, String empNoTo) throws Exception {
-		WriteTrack(flowNo, nodeFromID, nodeFromName, workid, fid, msg, at, tag, cFlowInfo, writeImg, optionMsg, empNoTo, null, null, null, null, null);
+		WriteTrack(flowNo, nodeFromID, nodeFromName, workid, fid, msg, at, tag, cFlowInfo, writeImg, optionMsg, empNoTo, null, null, null, null, null, null);
 	}
 
 	public static void WriteTrack(String flowNo, int nodeFromID, String nodeFromName, long workid, long fid, String msg, ActionType at, String tag, String cFlowInfo, String writeImg, String optionMsg) throws Exception {
-		WriteTrack(flowNo, nodeFromID, nodeFromName, workid, fid, msg, at, tag, cFlowInfo, writeImg, optionMsg, null, null, null, null, null, null);
+		WriteTrack(flowNo, nodeFromID, nodeFromName, workid, fid, msg, at, tag, cFlowInfo, writeImg, optionMsg, null, null, null, null, null, null, null);
 	}
 
 	public static void WriteTrack(String flowNo, int nodeFromID, String nodeFromName, long workid, long fid, String msg, ActionType at, String tag, String cFlowInfo, String writeImg) throws Exception {
-		WriteTrack(flowNo, nodeFromID, nodeFromName, workid, fid, msg, at, tag, cFlowInfo, writeImg, null, null, null, null, null, null, null);
+		WriteTrack(flowNo, nodeFromID, nodeFromName, workid, fid, msg, at, tag, cFlowInfo, writeImg, null, null, null, null, null, null, null, null);
 	}
 
-	public static void WriteTrack(String flowNo, int nodeFromID, String nodeFromName, long workid, long fid, String msg, ActionType at, String tag, String cFlowInfo, String writeImg, String optionMsg, String empNoTo, String empNameTo, String empNoFrom, String empNameFrom, String rdt, String fwcView) throws Exception {
+	public static void WriteTrack(String flowNo, int nodeFromID, String nodeFromName, long workid, long fid, String msg, ActionType at, String tag, String cFlowInfo, String writeImg, String optionMsg, String empNoTo, String empNameTo, String empNoFrom, String empNameFrom, String rdt, String fwcView, String nodeData) throws Exception {
 		if (at == ActionType.CallChildenFlow)
 		{
 			if (DataType.IsNullOrEmpty(cFlowInfo) == true)
@@ -4697,6 +4699,9 @@ public class Dev2Interface
 		t.WriteDB = writeImg;
 		t.setMsg(msg);
 		t.setNodeData("@DeptNo=" + WebUser.getDeptNo() + "@DeptName=" + WebUser.getDeptName());
+		if(nodeData != null){
+			t.setNodeData(nodeData);
+		}
 
 		if (tag != null)
 		{
@@ -10681,9 +10686,9 @@ c	*/
 				{
 					for (MapDtl dtl : wk.getHisMapDtls().ToJavaList())
 					{
-						if (!Objects.equals(dt.TableName, dtl.getNo()))
-						{
-							continue;
+						if(dt.TableName.equals(dtl.getNo()) == false){
+							if(DataType.IsNullOrEmpty(dtl.getAlias()) ==false && dt.TableName.equals(dtl.getAlias()) == false)
+								continue;
 						}
 
 						//获取dtls
@@ -12187,12 +12192,8 @@ c	*/
 			if (dt.Rows.size() == 0)
 			{
 				// 有可能是父流程.  @lizhen
-				Node pNode = null;
-				try {
-					pNode = new Node(returnToNodeID);
-				} catch (Exception e) {
-					throw new RuntimeException(e);
-				}
+				Node pNode = new Node(returnToNodeID);
+
 				if (pNode.getFlowNo().equals(gwf.getPFlowNo()) == false)
 				{
 					throw new RuntimeException("err@被退回到的节点数据错误，请联系管理员.");
@@ -14996,37 +14997,5 @@ c	*/
 		ht.put("isbacktracking", isbacktracking);
 		ht.put("returnnode", dt.Rows);
 		return ht;
-	}
-	public static String GenerateTokenToRY(String userNo,String logDev) throws Exception {
-		//单点模式,严格模式.
-		if (SystemConfig.getTokenModel() == 1)
-			return Port_GenerToken_2021(userNo, logDev, 0, false);
-
-		//记录token.
-		bp.port.Token tk = new Token();
-		tk.setMyPK(DBAccess.GenerGUID());
-
-		tk.setEmpName(bp.web.WebUser.getNo());
-		tk.setEmpName(bp.web.WebUser.getName());
-
-		tk.setDeptNo(WebUser.getDeptNo());
-		tk.setDeptName(WebUser.getDeptName());
-
-		tk.setOrgNo(bp.web.WebUser.getOrgNo());
-		tk.setOrgName(bp.web.WebUser.getOrgName());
-		tk.setRDT(DataType.getCurrentDateTime()); //记录日期.
-
-		if (logDev.equals("PC"))
-		{
-			tk.setSheBei(0);
-		}
-		else
-		{
-			tk.setSheBei(1);
-		}
-		tk.Insert();
-		WebUser.setToken(tk.getMyPK());
-
-		return tk.getMyPK();
 	}
 }

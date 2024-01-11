@@ -347,7 +347,7 @@ public class WF_CCForm_ChapterFrmDB extends DirectoryPageBase
 		{
 			DataTable mddt = ds.GetTableByName("Sys_MapData");
 			mddt.Rows.get(0).setValue("AtPara", mddt.Rows.get(0).getValue("AtPara") + "@MainFrmID=" + this.getFrmID());
-			//如果是傻瓜表单
+			//如果是经典表单
 			if (md.getHisFrmType() == FrmType.FoolForm)
 			{
 				DataTable athdt = ds.GetTableByName("Sys_FrmAttachment");

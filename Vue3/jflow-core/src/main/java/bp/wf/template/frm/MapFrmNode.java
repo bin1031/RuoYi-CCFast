@@ -163,7 +163,7 @@ public class MapFrmNode extends EntityNoName
 		RefMethod rm = new RefMethod();
 
 		rm = new RefMethod();
-		rm.Title = "启动傻瓜表单设计器";
+		rm.Title = "启动经典表单设计器";
 		rm.ClassMethodName = this.toString() + ".DoDesignerFool";
 		rm.Icon = "../../WF/Img/FileType/xlsx.gif";
 		rm.Visable = true;
@@ -399,7 +399,7 @@ public class MapFrmNode extends EntityNoName
 		///#region 节点表单方法.
 
 	/** 
-	 傻瓜表单设计器
+	 经典表单设计器
 	 
 	 @return 
 	*/
@@ -571,7 +571,7 @@ public class MapFrmNode extends EntityNoName
 		return url;
 	}
 	/** 
-	 设计傻瓜表单
+	 设计经典表单
 	 
 	 @return 
 	*/

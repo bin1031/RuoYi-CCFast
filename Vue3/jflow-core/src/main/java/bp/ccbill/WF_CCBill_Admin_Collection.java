@@ -9,14 +9,14 @@ import bp.wf.Glo;
 import bp.wf.httphandler.*;
 import bp.ccbill.template.*;
 
-/** 
+/**
  实体集合的处理
 */
 public class WF_CCBill_Admin_Collection extends bp.difference.handler.DirectoryPageBase
 {
 
 		///#region 属性.
-	/** 
+	/**
 	 模块编号
 	*/
 	public final String getModuleNo()
@@ -24,7 +24,7 @@ public class WF_CCBill_Admin_Collection extends bp.difference.handler.DirectoryP
 		String str = this.GetRequestVal("ModuleNo");
 		return str;
 	}
-	/** 
+	/**
 	 菜单ID.
 	*/
 	public final String getMenuNo()
@@ -41,17 +41,17 @@ public class WF_CCBill_Admin_Collection extends bp.difference.handler.DirectoryP
 
 		///#endregion 属性.
 
-	/** 
+	/**
 	 构造函数
 	*/
 	public WF_CCBill_Admin_Collection()
 	{
 
 	}
-	/** 
+	/**
 	 新建实体流程
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String FlowNewEntity_Save() throws Exception {
 		//当前表单的信息
@@ -147,14 +147,15 @@ public class WF_CCBill_Admin_Collection extends bp.difference.handler.DirectoryP
 		enColl.setIcon("icon-drop");
 		enColl.setIdx(100);
 		enColl.SetPara("EnName", "TS.CCBill.CollectionFlowNewEntity");
+		enColl.setNo(enColl.getFrmID() + "_" + enColl.getFlowNo());
 		enColl.Insert();
 
 		return menu.getNo(); //返回的方法ID;
 	}
-	/** 
+	/**
 	 单据批量发起流程
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Bill_Save() throws Exception {
 		String fromFrmID = this.GetRequestVal("DictFrmID");
@@ -207,10 +208,10 @@ public class WF_CCBill_Admin_Collection extends bp.difference.handler.DirectoryP
 
 
 	}
-	/** 
+	/**
 	 实体批量发起流程
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String FlowEntityBatchStart_Save() throws Exception {
 

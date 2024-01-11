@@ -89,6 +89,8 @@ public class FrmEvents extends EntitiesMyPK
 		{
 			/* 获得业务单元，开始执行他 */
 			BuessUnitBase enBuesss = bp.sys.base.Glo.GetBuessUnitEntityByEnName(nev.getDoDoc());
+			if (enBuesss==null)
+				return null;
 			enBuesss.WorkID = Long.parseLong(en.getPKVal().toString());
 			return enBuesss.DoIt();
 		}

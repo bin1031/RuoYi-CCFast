@@ -32,7 +32,7 @@ public class MapDataAttr extends EntityNoNameAttr
 	*/
 	public static final String FrmW = "FrmW";
 	/** 
-	 表格列(对傻瓜表单有效)
+	 表格列(对经典表单有效)
 	*/
 	public static final String TableCol = "TableCol";
 	/** 

@@ -207,6 +207,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
 
             String val = en.GetValStrByKey(item.getKey());
             ht.put(item.getKey(), val);
+            ht.put("bak"+item.getKey(), val);
         }
 
         //创建工作.
@@ -309,6 +310,9 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         MethodFunc func = new MethodFunc(this.getMyPK());
         String doc = func.getDocs();
         BuessUnitBase en = bp.sys.base.Glo.GetBuessUnitEntityByEnName(doc);
+        if (en==null)
+            throw new Exception("err@类名错误："+doc);
+
         try {
             String workID = this.getWorkIDStr();
             en.WorkID = Long.parseLong(workID);
@@ -969,7 +973,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
      * @return
      */
     public String DB_Todolist() throws Exception {
-        //获得发起列表. 
+        //获得发起列表.
         DataTable dt = bp.ccbill.Dev2Interface.DB_Todolist(WebUser.getNo());
 
         //返回组合
@@ -981,7 +985,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
      * @return
      */
     public String DB_StartBills() throws Exception {
-        //获得发起列表. 
+        //获得发起列表.
         DataSet dt = bp.ccbill.Dev2Interface.DB_StartBills(bp.web.WebUser.getNo());
 
         //返回组合

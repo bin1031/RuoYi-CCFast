@@ -393,6 +393,7 @@ public class CCMobile_MyFlow extends bp.difference.handler.DirectoryPageBase
 		gwf.setWorkID(this.getWorkID());
 		int i = gwf.RetrieveFromDBSources();
 		gwf.setTitle(title); //标题.
+		gwf.setNodeName(nd.getFWCNodeName()); //节点意见名称
 		gwf.Update();
 
 

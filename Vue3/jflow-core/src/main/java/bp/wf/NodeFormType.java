@@ -6,7 +6,7 @@ package bp.wf;
 public enum NodeFormType
 {
 	/** 
-	 傻瓜表单.
+	 经典表单.
 	*/
 	FoolForm(0),
 

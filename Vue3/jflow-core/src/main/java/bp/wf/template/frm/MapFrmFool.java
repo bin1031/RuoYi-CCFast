@@ -10,7 +10,7 @@ import bp.wf.template.*;
 import java.util.*;
 
 /** 
- 傻瓜表单属性
+ 经典表单属性
 */
 public class MapFrmFool extends EntityNoName
 {
@@ -110,13 +110,13 @@ public class MapFrmFool extends EntityNoName
 
 		///#region 构造方法
 	/** 
-	 傻瓜表单属性
+	 经典表单属性
 	*/
 	public MapFrmFool()
 	{
 	}
 	/** 
-	 傻瓜表单属性
+	 经典表单属性
 	 
 	 @param no 表单ID
 	*/
@@ -134,7 +134,7 @@ public class MapFrmFool extends EntityNoName
 			return this.get_enMap();
 		}
 
-		Map map = new Map("Sys_MapData", "傻瓜表单属性");
+		Map map = new Map("Sys_MapData", "经典表单属性");
 
 
 			///#region 基本属性.
@@ -342,7 +342,7 @@ public class MapFrmFool extends EntityNoName
 		map.AddRefMethod(rm);
 
 		rm = new RefMethod();
-		rm.Title = "傻瓜表单设计";
+		rm.Title = "经典表单设计";
 	   // rm.GroupName = "高级功能";
 		rm.ClassMethodName = this.toString() + ".DoDesignerFool";
 		//rm.Icon = "../../WF/Img/FileType/xlsx.gif";
@@ -564,7 +564,7 @@ public class MapFrmFool extends EntityNoName
 	}
 
 	/** 
-	 傻瓜表单设计器
+	 经典表单设计器
 	 
 	 @return 
 	*/
@@ -971,7 +971,7 @@ public class MapFrmFool extends EntityNoName
 		return url;
 	}
 	/** 
-	 设计傻瓜表单
+	 设计经典表单
 	 
 	 @return 
 	*/
@@ -1023,7 +1023,7 @@ public class MapFrmFool extends EntityNoName
 		return "../../Admin/FoolFormDesigner/SepcFiledsSepcUsers.htm?FrmID=" + this.getNo() + "&t=" + DataType.getCurrentDateTime();
 	}
 	/** 
-	 傻瓜表单属性.
+	 经典表单属性.
 	 
 	 @return 
 	*/

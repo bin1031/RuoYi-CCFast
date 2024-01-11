@@ -261,19 +261,20 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 		//把表单属性放入里面去.
 		MapData md = new MapData();
 		md.setNo(this.getFrmID());
-		if(md.RetrieveFromDBSources() ==0){
-			MapDtl dtl = new MapDtl();
-			dtl.setNo(this.getFrmID());
-			if(dtl.RetrieveFromDBSources()==1){
-				md.setName(dtl.getName());
+		int i = md.RetrieveFromDBSources();
+		MapDtl mapDtl = new MapDtl();
+		mapDtl.setNo(this.getFrmID());
+		int count = mapDtl.RetrieveFromDBSources();
+		boolean isDtlMapData = count == 0 ? false : true;
+		if(i == 0){
+			if(count == 1){
+				md.setName(mapDtl.getName());
 				md.setFormEventEntity("");
 				md.setEnPK("");
 				md.Insert();
-				md.RepairMap();
 			}
-
 		}
-		md.RepairMap();
+		md.RepairMap(isDtlMapData);
 		//清缓存
 		md.ClearCache();
 		ds.Tables.add(md.ToDataTableField("Sys_MapData").copy());

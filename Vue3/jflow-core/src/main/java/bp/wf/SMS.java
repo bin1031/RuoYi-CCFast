@@ -459,81 +459,25 @@ public class SMS extends EntityMyPK
 				SendMsgToSAAS();
 				return;
 			}
-
-			//if (bp.difference.SystemConfig.getCustomerNo().equals("YuTong") == true)
-			//{
-			//    DealYuTong();
-			//    return;
-			//}
-
 			if (this.getHisEmailSta() != MsgSta.UnRun)
-			{
 				return;
-			}
 
-
-				///#region 发送邮件
-			if (this.getPushModel().contains("Email") == true && DataType.IsNullOrEmpty(this.getEmail()) == false)
-			{
-				String emailStrs = this.getEmail();
-				emailStrs = emailStrs.replace(",", ";");
-				emailStrs = emailStrs.replace("，", ";");
-
-
-				///#endregion 发送邮件
-
-
-				///#region 发送短消息 调用接口
-			String messageUrl = bp.difference.SystemConfig.getAppSettings().get("HandlerOfMessage").toString();
-			if (DataType.IsNullOrEmpty(messageUrl) == true)
-			{
-				return;
-			}
-
-			String httpUrl = "";
-			String json = "{";
-			json += " \"sender\": \"" + WebUser.getNo() + "\",";
-			json += " \"sendTo\": \"" + this.getSendToEmpNo() + "\",";
-			json += " \"tel\": \"" + this.getMobile() + "\",";
-			json += " \"title\":\"" + this.getTitle() + "\",";
-			json += " \"oid\":\"" + this.getWorkID() + "\",";
-			json += " \"msgFlag\":\"" + this.getMsgFlag().replace("WKAlt", "") + "\",";
-			json += " \"content\":\"" + this.getMobileInfo() + " \",";
-			json += " \"openUrl\":\"" + this.getOpenURL() + " \"}";
-
-			//soap = BP.WF.Glo.GetPortalInterfaceSoapClient();
-			//邮件
+			//根据全局配置文件来判断,消息的写入方式.
+			// 发送邮件
 			if (SystemConfig.getMessageIsEnableEmail() == true)
-			{
 				bp.wf.OverrideEvent.SendToEmail(this);
-				//soap.SendToCCMSG(this.MyPK, WebUser.getNo(), this.SendToEmpNo, this.Mobile, this.MobileInfo, this.Title, this.OpenURL);
-			}
-//			//短信
-//			if (this.getPushModel().contains("SMS") == true)
-//			{
-//				httpUrl = messageUrl + "?DoType=SMS";
-//				bp.tools.PubGlo.HttpPostConnect(httpUrl, json,"POST",true);
-//				//soap.SendToWebServices(this.MyPK, WebUser.getNo(), this.SendToEmpNo, this.Mobile, this.MobileInfo,this.Title, this.OpenURL);
-//			}
-			//钉钉
-			if (SystemConfig.getMessageIsEnableDingDing() == true)
-			{
+
+			// 发送钉钉.
+			if (bp.difference.SystemConfig.getMessageIsEnableDingDing() == true)
 				bp.wf.OverrideEvent.SendToDingDing(this);
-			}
 
-			//微信
-			if (SystemConfig.getMessageIsEnableWeiXin() == true)
-			{
+			// 发送微信.
+			if (bp.difference.SystemConfig.getMessageIsEnableWeiXin() == true)
 				bp.wf.OverrideEvent.SendToWeiXin(this);
-			}
-			//url
-			if (SystemConfig.getMessageIsEnableSelf() == true)
-			{
-				bp.wf.OverrideEvent.MessageIsEnableSelf(this);
-			}
 
-				///#endregion 发送短消息 调用接口
-		}
+			// 发送自定义url.
+			if (bp.difference.SystemConfig.getMessageIsEnableSelf() == true)
+				bp.wf.OverrideEvent.MessageIsEnableSelf(this);
 		}
 		catch (RuntimeException ex)
 		{

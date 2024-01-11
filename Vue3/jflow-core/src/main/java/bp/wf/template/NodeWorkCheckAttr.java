@@ -7,7 +7,7 @@ import bp.en.*;
 public class NodeWorkCheckAttr extends EntityNoNameAttr
 {
 	/** 
-	 傻瓜表单审核标签
+	 经典表单审核标签
 	*/
 	public static final String FWCLab = "FWCLab";
 	/** 

@@ -242,7 +242,7 @@ public class CCFlowAPI
 
 				if ((nd.getFormType() == NodeFormType.FoolForm || frmNode.getHisFrmType() == FrmType.FoolForm) && isHaveFWC == true)
 				{
-					//判断是否是傻瓜表单，如果是，就要判断该傻瓜表单是否有审核组件groupfield ,没有的话就增加上.
+					//判断是否是经典表单，如果是，就要判断该经典表单是否有审核组件groupfield ,没有的话就增加上.
 					DataTable gf = myds.GetTableByName("Sys_GroupField");
 					boolean isHave = false;
 					for (DataRow dr : gf.Rows)
@@ -622,7 +622,7 @@ public class CCFlowAPI
 				///#endregion 增加 groupfields
 
 
-				///#region 处理节点表单是傻瓜表单的特定用户特定权限
+				///#region 处理节点表单是经典表单的特定用户特定权限
 			MapExts nexts = (MapExts)md.getMapExts().GetEntitiesByKey(MapExtAttr.ExtType, "SepcFieldsSepcUsers");
 			GroupFields groupFields = md.getGroupFields();
 			//加入分组表.
@@ -690,7 +690,7 @@ public class CCFlowAPI
 				}
 			}
 
-				///#endregion 处理节点表单是傻瓜表单的特定用户特定权限
+				///#endregion 处理节点表单是经典表单的特定用户特定权限
 
 
 

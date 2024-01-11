@@ -7169,7 +7169,13 @@ public class WorkNode
 			int i = this.rptGe.RetrieveFromDBSources();
 			if (i == 0)
 			{
-				throw new RuntimeException("err@系统错误，不应该查询不出来." + this.rptGe.getEnMap().getPhysicsTable() + " WorkID=" + this.rptGe.getOID());
+				GenerWorkFlowExt ext=new GenerWorkFlowExt();
+                ext.setWorkID(this.getWorkID());
+                ext.RetrieveFromDBSources();
+				ext.RepairDataIt();
+				this.rptGe.RetrieveFromDBSources();
+
+				//throw new RuntimeException("err@系统错误，不应该查询不出来." + this.rptGe.getEnMap().getPhysicsTable() + " WorkID=" + this.rptGe.getOID());
 			}
 		}
 

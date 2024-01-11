@@ -1202,7 +1202,7 @@ public class Glo
 			//删除垃圾数据.
 			MapExt.DeleteDB();
 
-			//升级傻瓜表单.
+			//升级经典表单.
 			MapFrmFool mff = new MapFrmFool();
 			mff.CheckPhysicsTable();
 
@@ -3314,7 +3314,7 @@ public class Glo
 		}
 
 		//首先替换加; 的。
-		exp = exp.replace("@WebUser.getNo();", WebUser.getNo());
+		exp = exp.replace("@WebUser.No;", WebUser.getNo());
 		exp = exp.replace("@WebUser.Name;", WebUser.getName());
 		exp = exp.replace("@WebUser.FK_DeptName;", WebUser.getDeptName());
 		exp = exp.replace("@WebUser.FK_Dept;", WebUser.getDeptNo());
@@ -3443,17 +3443,21 @@ public class Glo
 		}
 
 		//首先替换加; 的。
-		exp = exp.replace("@WebUser.getNo();", WebUser.getNo());
+		exp = exp.replace("@WebUser.No;", WebUser.getNo());
 		exp = exp.replace("@WebUser.Name;", WebUser.getName());
 		exp = exp.replace("@WebUser.FK_DeptName;", WebUser.getDeptName());
 		exp = exp.replace("@WebUser.FK_Dept;", WebUser.getDeptNo());
-
+		exp = exp.replace("@WebUser.DeptNo;", WebUser.getDeptNo());
+		exp = exp.replace("@WebUser.DeptName;", WebUser.getDeptName());
 
 		// 替换没有 ; 的 .
 		exp = exp.replace("@WebUser.No", WebUser.getNo());
 		exp = exp.replace("@WebUser.Name", WebUser.getName());
 		exp = exp.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
 		exp = exp.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
+
+		exp = exp.replace("@WebUser.DeptName", WebUser.getDeptName());
+		exp = exp.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 
 		if (bp.wf.Glo.getCCBPMRunModel() != CCBPMRunModel.Single)
 		{

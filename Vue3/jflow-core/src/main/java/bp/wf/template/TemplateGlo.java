@@ -185,8 +185,8 @@ public class TemplateGlo
 				{
 					case "enname":
 					case "keyofen":
-					case "ctrlid": //升级傻瓜表单的时候,新增加的字段 add by zhoupeng 2016.11.21
-					case "frmid": //升级傻瓜表单的时候,新增加的字段 add by zhoupeng 2016.11.21
+					case "ctrlid": //升级经典表单的时候,新增加的字段 add by zhoupeng 2016.11.21
+					case "frmid": //升级经典表单的时候,新增加的字段 add by zhoupeng 2016.11.21
 						val = val.replace("ND" + oldFlowID, "ND" + flowID);
 						break;
 					default:
@@ -1383,8 +1383,8 @@ public class TemplateGlo
 					//        {
 					//            case "enname":
 					//            case "keyofen":
-					//            case "ctrlid": //升级傻瓜表单的时候,新增加的字段 add by zhoupeng 2016.11.21
-					//            case "frmid": //升级傻瓜表单的时候,新增加的字段 add by zhoupeng 2016.11.21
+					//            case "ctrlid": //升级经典表单的时候,新增加的字段 add by zhoupeng 2016.11.21
+					//            case "frmid": //升级经典表单的时候,新增加的字段 add by zhoupeng 2016.11.21
 					//                val = val.replace("ND" + oldFlowID, "ND" + flowID);
 					//                break;
 					//            default:
@@ -1546,13 +1546,13 @@ public class TemplateGlo
 		//增加了两个默认值值 . 2016.11.15. 目的是让创建的节点，就可以使用.
 		nd.setCondModel(DirCondModel.ByDDLSelected); //默认的发送方向.
 		nd.setHisDeliveryWay(DeliveryWay.BySelected); //上一步发送人来选择.
-		nd.setFormType(NodeFormType.FoolForm); //设置为傻瓜表单.
+		nd.setFormType(NodeFormType.FoolForm); //设置为经典表单.
 		nd.setMark(String.valueOf(nodeID)); //类别
 		//如果是极简模式.
 		if (flow.getFlowDevModel() == FlowDevModel.JiJian)
 		{
 			nd.setFlowNo(flowNo);
-			nd.setFormType(NodeFormType.FoolForm); //设置为傻瓜表单.
+			nd.setFormType(NodeFormType.FoolForm); //设置为经典表单.
 			nd.setNodeFrmID( "ND" + Integer.parseInt(flow.getNo()) + "01");
 			nd.setFrmWorkCheckSta(FrmWorkCheckSta.Enable);
 			nd.DirectUpdate();
@@ -1574,7 +1574,7 @@ public class TemplateGlo
 		//如果是累加.
 		if (flow.getFlowDevModel() == FlowDevModel.FoolTruck)
 		{
-			nd.setFormType(NodeFormType.FoolTruck); //设置为傻瓜表单.
+			nd.setFormType(NodeFormType.FoolTruck); //设置为经典表单.
 			nd.setNodeFrmID( "ND" + nodeID);
 			nd.setFrmWorkCheckSta (FrmWorkCheckSta.Disable);
 			nd.DirectUpdate();
@@ -1583,7 +1583,7 @@ public class TemplateGlo
 		//如果是绑定表单库的表单
 		if (flow.getFlowDevModel() == FlowDevModel.RefOneFrmTree)
 		{
-			nd.setFormType(NodeFormType.RefOneFrmTree); //设置为傻瓜表单.
+			nd.setFormType(NodeFormType.RefOneFrmTree); //设置为经典表单.
 			nd.setNodeFrmID( flow.getFrmUrl());
 			nd.setFrmWorkCheckSta(FrmWorkCheckSta.Enable);
 			nd.DirectUpdate();
@@ -2061,7 +2061,7 @@ public class TemplateGlo
 			//增加了两个默认值值 . 2016.11.15. 目的是让创建的节点，就可以使用.
 			nd.setCondModel(DirCondModel.ByDDLSelected); //默认的发送方向.
 			nd.setHisDeliveryWay(DeliveryWay.BySelected); //上一步发送人来选择.
-			nd.setFormType(NodeFormType.FoolForm); //设置为傻瓜表单.
+			nd.setFormType(NodeFormType.FoolForm); //设置为经典表单.
 
 			//如果是集团模式.   
 			if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
@@ -2124,7 +2124,7 @@ public class TemplateGlo
 				//增加了两个默认值值 . 2016.11.15. 目的是让创建的节点，就可以使用.
 				nd.setCondModel(DirCondModel.ByDDLSelected); //默认的发送方向.
 				nd.setHisDeliveryWay(DeliveryWay.BySelected); //上一步发送人来选择.
-				nd.setFormType(NodeFormType.FoolForm); //设置为傻瓜表单.
+				nd.setFormType(NodeFormType.FoolForm); //设置为经典表单.
 			}
 
 			nd.setNodeID(Integer.parseInt(flow.getNo() + "02"));
@@ -2133,7 +2133,7 @@ public class TemplateGlo
 			nd.setFlowNo(flow.getNo());
 			nd.setFlowName(flow.getName());
 			nd.setHisDeliveryWay(DeliveryWay.BySelected); //上一步发送人来选择.
-			nd.setFormType(NodeFormType.FoolForm); //设置为傻瓜表单.
+			nd.setFormType(NodeFormType.FoolForm); //设置为经典表单.
 			nd.setCondModel(DirCondModel.ByDDLSelected);
 
 			nd.setX(200);

@@ -16,6 +16,7 @@ import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.io.*;
 import java.nio.file.*;
@@ -769,7 +770,7 @@ public class RTFEngine
 						return dr.getValue("RDT").toString(); //审核日期.
 					case "RDT-NYR":
 						String rdt = dr.getValue("RDT").toString(); //审核日期.
-						LocalDateTime dt = LocalDateTime.parse(rdt);
+						LocalDateTime dt = LocalDateTime.parse(rdt, DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
 						return dt.getYear() + "\\'c4\\'ea" + dt.getMonthValue() + "\\'d4\\'c2" + dt.getDayOfMonth() + "\\'c8\\'d5";
 					case "Rec":
 						return dr.getValue("EmpFrom").toString(); //记录人.
@@ -805,7 +806,7 @@ public class RTFEngine
 				return row.getValue("RDT").toString(); //审核日期.
 			case "RDT-NYR":
 				String rdt = row.getValue("RDT").toString(); //审核日期.
-				LocalDateTime dt = LocalDateTime.parse(rdt);
+				LocalDateTime dt = LocalDateTime.parse(rdt, DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
 				return dt.getYear() + "\\'c4\\'ea" + dt.getMonthValue() + "\\'d4\\'c2" + dt.getDayOfMonth() + "\\'c8\\'d5";
 			case "Rec":
 				return row.getValue("EmpFrom").toString(); //记录人.
