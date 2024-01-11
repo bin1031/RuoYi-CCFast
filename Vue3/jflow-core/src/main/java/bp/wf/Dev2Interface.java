@@ -14998,4 +14998,37 @@ c	*/
 		ht.put("returnnode", dt.Rows);
 		return ht;
 	}
+
+	public static String GenerateTokenToRY(String userNo,String logDev) throws Exception {
+		//单点模式,严格模式.
+		if (SystemConfig.getTokenModel() == 1)
+			return Port_GenerToken_2021(userNo, logDev, 0, false);
+
+		//记录token.
+		bp.port.Token tk = new Token();
+		tk.setMyPK(DBAccess.GenerGUID());
+
+		tk.setEmpName(bp.web.WebUser.getNo());
+		tk.setEmpName(bp.web.WebUser.getName());
+
+		tk.setDeptNo(WebUser.getDeptNo());
+		tk.setDeptName(WebUser.getDeptName());
+
+		tk.setOrgNo(bp.web.WebUser.getOrgNo());
+		tk.setOrgName(bp.web.WebUser.getOrgName());
+		tk.setRDT(DataType.getCurrentDateTime()); //记录日期.
+
+		if (logDev.equals("PC"))
+		{
+			tk.setSheBei(0);
+		}
+		else
+		{
+			tk.setSheBei(1);
+		}
+		tk.Insert();
+		WebUser.setToken(tk.getMyPK());
+
+		return tk.getMyPK();
+	}
 }
