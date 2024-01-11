@@ -1,0 +1,1 @@
+import{useDesignerTheme as r}from"./form-ce0ca0d3.js";import"./index-0641fe48.js";const o=r(),i={buttonTextColorActive:o.primaryColor,buttonBorderColorActive:o.primaryColor,boxShadowHover:o.primaryColor,buttonTextColorHover:o.primaryColor,buttonBoxShadowFocus:`inset 0 0 0 1px ${o.primaryColor}, 0 0 0 2px ${o.primaryColorRgba}`};export{i as default};

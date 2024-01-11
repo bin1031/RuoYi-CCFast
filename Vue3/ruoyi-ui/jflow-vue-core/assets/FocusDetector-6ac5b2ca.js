@@ -1,0 +1,1 @@
+import{d as t,a7 as o}from"./index-0641fe48.js";const n=new WeakSet;function s(e){n.add(e)}function u(e){return!n.has(e)}const c=t({props:{onFocus:Function,onBlur:Function},setup(e){return()=>o("div",{style:"width: 0; height: 0",tabindex:0,onFocus:e.onFocus,onBlur:e.onBlur})}});export{c as F,u as e,s as m};

@@ -1,0 +1,1 @@
+import{useDesignerTheme as r}from"./form-ce0ca0d3.js";import"./index-0641fe48.js";const e=r(),o={barColor:e.primaryColor,tabTextColorHoverLine:e.primaryColor,tabTextColorActiveLine:e.primaryColor},i=o;export{i as default};

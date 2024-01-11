@@ -1,1 +1,0 @@
-import{aT as o,aU as s,o as a,a8 as i}from"./index-4c4dabc4.js";const r={};function t(n,c){const e=s("Spin");return a(),i(e,{spinning:n.loading,tip:n.loadingMessage,size:"large"},null,8,["spinning","tip"])}const l=o(r,[["render",t]]);export{l as default};
