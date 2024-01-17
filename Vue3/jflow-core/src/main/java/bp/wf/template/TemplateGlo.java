@@ -25,17 +25,17 @@ import java.util.concurrent.ConcurrentLinkedDeque;
 
 import static bp.tools.StringHelper.padLeft;
 
-/** 
+/**
  流程模版的操作
 */
 public class TemplateGlo
 {
-	/** 
+	/**
 	 装载流程模板
-	 
+
 	 @param fk_flowSort 流程类别
 	 @param path 流程名称
-	 @return 
+	 @return
 	*/
 
 	public static Flow LoadFlowTemplate(String fk_flowSort, String path, ImpFlowTempleteModel model, String SpecialFlowNo) throws Exception {
@@ -694,7 +694,7 @@ public class TemplateGlo
 						}
 						try
 						{
-							//如果部门不属于本组织的，就要删除.  
+							//如果部门不属于本组织的，就要删除.
 							if (bp.wf.Glo.getCCBPMRunModel() != CCBPMRunModel.Single)
 							{
 								bp.wf.port.admin2group.Dept dept = new bp.wf.port.admin2group.Dept(dp.getDeptNo());
@@ -804,7 +804,7 @@ public class TemplateGlo
 							}
 							catch (RuntimeException ex)
 							{
-								// var i2 = 11; 
+								// var i2 = 11;
 							}
 
 							//把抄送的信息也导入里面去.
@@ -879,7 +879,7 @@ public class TemplateGlo
 						newNode.DirectUpdate();
 					}
 
-					//更新 GroupStaNDs . HisToND 
+					//更新 GroupStaNDs . HisToND
 					String sql = "UPDATE WF_Node SET GroupStaNDs=Replace(GroupStaNDs,'@" + Integer.parseInt(oldFlowNo) + "','@" + Integer.parseInt(fl.getNo()) + "'), HisToNDs=Replace(HisToNDs,'@" + Integer.parseInt(oldFlowNo) + "','@" + Integer.parseInt(fl.getNo()) + "') WHERE FK_Flow='" + fl.getNo() + "'";
 					DBAccess.RunSQL(sql);
 					break;
@@ -1142,11 +1142,17 @@ public class TemplateGlo
 					for (DataRow dr : dt.Rows)
 					{
 						MapExt md = new bp.sys.MapExt();
+						String text = "";
 						for (DataColumn dc : dt.Columns)
 						{
 							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
+								continue;
+							}
+							if (dc.ColumnName.equals("HtmlText") == true)
+							{
+								text = dr.getValue(dc.ColumnName) == null ? "": dr.getValue(dc.ColumnName).toString();
 								continue;
 							}
 
@@ -1157,6 +1163,10 @@ public class TemplateGlo
 						//调整他的PK.
 						//md.InitPK();
 						md.Save(); //执行保存.
+						if (md.getExtType().equals("HtmlText") == true && DataType.IsNullOrEmpty(text) == false)
+						{
+							md.SaveBigNoteHtmlText(text);
+						}
 					}
 					break;
 				case "Sys_FrmImg":
@@ -1264,7 +1274,7 @@ public class TemplateGlo
 							en.SetValByKey(dc.ColumnName, val);
 						}
 
-						//解决保存错误问题. 
+						//解决保存错误问题.
 						en.setMyPK(DBAccess.GenerGUID(0, null, null));
 						en.Insert();
 					}
@@ -1714,11 +1724,11 @@ public class TemplateGlo
 		}
 	}
 
-	/** 
+	/**
 	 检查当前人员是否有修改该流程模版的权限.
-	 
+
 	 @param flowNo
-	 @return 
+	 @return
 	*/
 	public static boolean CheckPower(String flowNo)
 	{
@@ -1735,11 +1745,11 @@ public class TemplateGlo
 		return doc;
 	}
 
-	/** 
+	/**
 	 创建流程.
 	 @param flowSort
 	 @param filePath
-	 @return 
+	 @return
 	 @exception Exception
 	*/
 	public static Flow NewFlowByBPMN(String flowSort, String filePath) throws Exception {
@@ -1966,9 +1976,9 @@ public class TemplateGlo
 
 		return fl;
 	}
-	/** 
+	/**
 	 创建一个流程模版
-	 
+
 	 @param flowSort 流程类别
 	 @param flowName 名称
 	 @param dsm 存储方式
@@ -2063,7 +2073,7 @@ public class TemplateGlo
 			nd.setHisDeliveryWay(DeliveryWay.BySelected); //上一步发送人来选择.
 			nd.setFormType(NodeFormType.FoolForm); //设置为经典表单.
 
-			//如果是集团模式.   
+			//如果是集团模式.
 			if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
 			{
 				if (DataType.IsNullOrEmpty(WebUser.getOrgNo()) == true)
@@ -2100,7 +2110,7 @@ public class TemplateGlo
 
 			nd = new Node();
 
-			//为创建节点设置默认值 
+			//为创建节点设置默认值
 			String fileNewNode = SystemConfig.getPathOfDataUser() + "XML/DefaultNewNodeAttr.xml";
 			if ((new File(fileNewNode)).isFile() == true && 1 == 2)
 			{
@@ -2161,7 +2171,7 @@ public class TemplateGlo
 			String file = SystemConfig.getPathOfDataUser() + "XML/TempleteSheetOfStartNode.xml";
 			if ((new File(file)).isFile() == true && 1 == 2)
 			{
-				//throw new Exception("@开始节点表单模版丢失" + file); 
+				//throw new Exception("@开始节点表单模版丢失" + file);
 				/*如果存在开始节点表单模版*/
 				DataSet ds = new DataSet();
 				ds.readXml(file);
@@ -2274,9 +2284,9 @@ public class TemplateGlo
 
 		return flow.getNo();
 	}
-	/** 
+	/**
 	 删除节点.
-	 
+
 	 @param nodeid
 	*/
 	public static void DeleteNode(int nodeid) throws Exception {

@@ -1549,8 +1549,25 @@ public class FindWorker
 			}*/
 			return dt;
 		}
+		///#region 发送连续多级主管 - 指定角色模式 模式分为两种情况，先实现审批终点是角色的情况,另外一种通讯录模式没有实现
+		//ByMLeaderRole
+
+		if(town.getHisNode().getHisDeliveryWay()== DeliveryWay.ByMLeaderRole)
+		{
+			//当前人员身份 sf
+			Hashtable sf = GetEmpDeptBySFModel();
+			empNo = sf.get("EmpNo").toString();
+			sql = "SELECT Leader as FK_Emp FROM Port_Emp WHERE No='" + empNo + "'";
+			dt = DBAccess.RunSQLReturnTable(sql);
+			String stringLeader= dt.Rows.get(0).getValue(0).toString();
+			boolean isNoLeader=DataType.IsNullOrEmpty(stringLeader);
+			if(isNoLeader)
+				throw new Exception("请设置您的直属领导。");
+			else
+				return dt;
 
 
+		}
 
 
 		/* 如果执行节点 与 接受节点角色集合一致 */

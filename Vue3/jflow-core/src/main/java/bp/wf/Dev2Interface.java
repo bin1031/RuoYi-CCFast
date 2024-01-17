@@ -10687,6 +10687,8 @@ c	*/
 					for (MapDtl dtl : wk.getHisMapDtls().ToJavaList())
 					{
 						if(dt.TableName.equals(dtl.getNo()) == false){
+							if(DataType.IsNullOrEmpty(dtl.getAlias()) == true)
+								continue;
 							if(DataType.IsNullOrEmpty(dtl.getAlias()) ==false && dt.TableName.equals(dtl.getAlias()) == false)
 								continue;
 						}

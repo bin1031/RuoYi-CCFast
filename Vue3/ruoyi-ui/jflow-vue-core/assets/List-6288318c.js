@@ -1,1 +1,0 @@
-import{aT as e,o as c,e as t}from"./index-0641fe48.js";const n={};function o(r,s){return c(),t("p",null,"\u5F00\u53D1\u4E2D")}const _=e(n,[["render",o]]);export{_ as default};

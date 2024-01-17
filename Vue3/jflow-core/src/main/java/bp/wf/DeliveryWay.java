@@ -187,6 +187,11 @@ public enum DeliveryWay
 	 按指定的角色集合与设置的部门交集
 	*/
 	ByStationSpecStas(57),
+
+	/**
+	 连续多级主管 - 指定角色模式 模式
+	 **/
+	ByMLeaderRole(701),
 	/** 
 	 按照ccflow的BPM模式处理
 	*/

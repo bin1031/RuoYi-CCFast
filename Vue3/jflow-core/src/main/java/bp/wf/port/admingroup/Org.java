@@ -225,10 +225,10 @@ public class Org extends EntityNoName {
         ftTrees.Delete(SysFormTreeAttr.OrgNo, this.getNo()); //删除表单目录。
 
         //更新到admin的组织下.
-        String sqls = "UPDATE Port_Emp SET OrgNo='" + WebUser.getOrgNo() + "' AND OrgNo='" + this.getNo() + "'";
-        sqls += "@UPDATE Port_Dept SET OrgNo='" + WebUser.getOrgNo() + "' AND OrgNo='" + this.getNo() + "'";
-        sqls += "@UPDATE Port_DeptEmp SET OrgNo='" + WebUser.getOrgNo() + "' AND OrgNo='" + this.getNo() + "'";
-        sqls += "@UPDATE Port_DeptEmpStation SET OrgNo='" + WebUser.getOrgNo() + "' AND OrgNo='" + this.getNo() + "'";
+        String sqls = "UPDATE Port_Emp SET OrgNo='" + WebUser.getOrgNo() + "' WHERE OrgNo='" + this.getNo() + "'";
+        sqls += "@UPDATE Port_Dept SET OrgNo='" + WebUser.getOrgNo() + "' WHERE OrgNo='" + this.getNo() + "'";
+        sqls += "@UPDATE Port_DeptEmp SET OrgNo='" + WebUser.getOrgNo() + "' WHERE OrgNo='" + this.getNo() + "'";
+        sqls += "@UPDATE Port_DeptEmpStation SET OrgNo='" + WebUser.getOrgNo() + "' WHERE OrgNo='" + this.getNo() + "'";
         DBAccess.RunSQLs(sqls);
 
         this.Delete();

@@ -60,7 +60,13 @@ public class FlowExt extends EntityNoName
 	public final void setFlowEventEntity(String value){
 		this.SetValByKey(FlowAttr.FlowEventEntity, value);
 	}
-	/** 
+	public final String getPTable()  {
+		return this.GetValStringByKey(FlowAttr.PTable);
+	}
+	public final void setPTable(String value){
+		this.SetValByKey(FlowAttr.PTable, value);
+	}
+	/**
 	 流程标记
 	*/
 	public final String getFlowMark() throws Exception {
@@ -248,7 +254,7 @@ public class FlowExt extends EntityNoName
 		map.AddBoolean(FlowAttr.IsEnableDBVer, false, "是否是启用数据版本控制", true, true, true);
 
 
-		map.AddTBString(FlowAttr.PTable, null, "流程数据存储表", true, true, 0, 100, 10);
+		map.AddTBString(FlowAttr.PTable, null, "流程数据存储表", true, false, 0, 100, 10);
 		map.SetHelperUrl(FlowAttr.PTable, "https://gitee.com/opencc/JFlow/wikis/pages/preview?sort_id=4000827&doc_id=31094");
 
 
@@ -775,7 +781,7 @@ public class FlowExt extends EntityNoName
 		String sql = "";
 		if (isDelCurrFlow == true)
 		{
-			sql = "SELECT WorkID, FK_Flow FROM WF_GenerWorkFlow  WHERE RDT >= '" + dtFrom + "' AND RDT <= '" + dtTo + "'  AND FK_Flow='" + this.getNo() + "' ";
+			sql = "SELECT WorkID, FK_Flow FROM WF_GenerWorkFlow  WHERE RDT >= '" + dtFrom + "' AND RDT <= '" + dtTo + "' AND FK_Node IN (SELECT NodeID From WF_Node WHERE FK_Flow='" + this.getNo() + "') ";
 		}
 		else
 		{
@@ -792,11 +798,25 @@ public class FlowExt extends EntityNoName
 			DoDelFlowByWorkID(workid, fk_flow);
 			msg += " " + workid;
 		}
+
+		sql = "SELECT WorkID, FK_Flow FROM WF_GenerWorkerlist  WHERE RDT >= '" + dtFrom + "' AND RDT <= '" + dtTo + "' AND FK_Node IN (SELECT NodeID From WF_Node WHERE FK_Flow='" + this.getNo() + "')";
+
+		dt = DBAccess.RunSQLReturnTable(sql);
+
+		for (DataRow dr : dt.Rows)
+		{
+			long workid = Long.parseLong(dr.getValue("WorkID").toString());
+			String fk_flow = dr.getValue("FK_Flow").toString();
+			DoDelFlowByWorkID(workid, fk_flow);
+			msg += " " + workid;
+		}
 		return msg;
 	}
 	public final void DoDelFlowByWorkID(long workid, String fk_flow) throws Exception {
-		Flow flow = new Flow(fk_flow);
-
+		if (DataType.IsNullOrEmpty(fk_flow))
+		{
+			fk_flow = this.getNo();
+		}
 			///#region 删除独立表单数据
 		FrmNodes fns = new FrmNodes();
 		fns.Retrieve(FrmNodeAttr.FK_Flow, fk_flow, null);
@@ -847,9 +867,9 @@ public class FlowExt extends EntityNoName
 		}
 
 		//删除表单信息
-		if (DataType.IsNullOrEmpty(flow.getPTable()) == false && DBAccess.IsExitsObject(flow.getPTable()) == true)
+		if (DataType.IsNullOrEmpty(this.getPTable()) == false && DBAccess.IsExitsObject(this.getPTable()) == true)
 		{
-			DBAccess.RunSQL("DELETE FROM " + flow.getPTable() + " Where OID=" + workid);
+			DBAccess.RunSQL("DELETE FROM " + this.getPTable() + " Where OID=" + workid);
 		}
 		//删除节点信息
 		Nodes nds = new Nodes(fk_flow);

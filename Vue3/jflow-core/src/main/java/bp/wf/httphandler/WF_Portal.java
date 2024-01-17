@@ -460,7 +460,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 					return "url@Default.htm?Token=" + token + "&UserNo=" + emp.getUserID();
 				}
 			}
-			token = Dev2Interface.Port_GenerToken(emp.getNo(),"PC");
+
 			//设置他的组织，信息.
 			WebUser.setNo(emp.getUserID()); //登录帐号.
 			WebUser.setDeptNo(emp.getDeptNo());
@@ -468,7 +468,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 
 			//执行登录.
 			Dev2Interface.Port_Login(emp.getUserID(), emp.getOrgNo());
-
+			token = Dev2Interface.Port_GenerToken(emp.getNo(),"PC");
 			//HttpContextHelper.RedisUtils.Set("WebUser_" + token, token);
 
 			return "url@Default.htm?Token=" + token + "&UserNo=" + emp.getUserID() + "&OrgNo=" + emp.getOrgNo();

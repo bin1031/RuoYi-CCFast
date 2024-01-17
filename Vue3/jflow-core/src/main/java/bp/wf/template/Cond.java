@@ -1432,7 +1432,7 @@ public class Cond extends EntityMyPK
 		//@0=NodeForm表单数据,1=StandAloneFrm独立表单,2=Stas角色数据,3=Depts,4=按sql计算.
 		//5,按sql模版计算.6,按参数,7=按Url @=100条件表达式.
 		map.AddTBInt(CondAttr.DataFrom, 0, "条件数据来源", true, true);
-		map.AddTBString(CondAttr.DataFromText, null, "条件数据来源T", true, true, 0, 4, 20);
+		map.AddTBString(CondAttr.DataFromText, null, "条件数据来源T", true, true, 0, 80, 100);
 		map.AddTBString(CondAttr.FK_Attr, null, "属性", true, true, 0, 80, 20);
 		map.AddTBString(CondAttr.AttrKey, null, "属性键", true, true, 0, 60, 20);
 		map.AddTBString(CondAttr.AttrName, null, "中文名称", true, true, 0, 500, 20);

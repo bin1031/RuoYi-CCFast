@@ -1,0 +1,1 @@
+import{c as a}from"./use-config-ca9dbfcb.js";import{d,aS as c,i as l}from"./index-c0782845.js";function v(n,t){return d({name:c(n),setup(){var e;const r=(e=l(a,null))===null||e===void 0?void 0:e.mergedIconsRef;return()=>{var o;const i=(o=r==null?void 0:r.value)===null||o===void 0?void 0:o[n];return i?i():t}}})}export{v as r};

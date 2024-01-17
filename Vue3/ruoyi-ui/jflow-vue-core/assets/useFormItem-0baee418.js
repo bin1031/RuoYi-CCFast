@@ -1,0 +1,1 @@
+import{C as f,m as i,D as m,E as v,a as d,G as g,H as E,J as S,b as h}from"./index-c0782845.js";function C(n,u="value",c="change",o){const a=f(),s=a==null?void 0:a.emit,t=i({value:n[u]}),r=m(t),l=e=>{t.value=e};return v(()=>{t.value=n[u]}),[d({get(){return t.value},set(e){g(e,r.value)||(t.value=e,E(()=>{s==null||s(c,e,...S(h(o))||[])}))}}),l,r]}export{C as useRuleFormItem};

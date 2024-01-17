@@ -151,7 +151,7 @@ public class SysEnum extends EntityMyPK
 		*/
 
 		map.AddMyPK();
-		map.AddTBString(SysEnumAttr.Lab, null, "Lab", true, false, 1, 300, 8);
+		map.AddTBString(SysEnumAttr.Lab, null, "标签", true, false, 1, 300, 8);
 
 		//不管是那个模式  就是短号. 
 		map.AddTBString(SysEnumAttr.EnumKey, null, "EnumKey", true, false, 1, 100, 8);

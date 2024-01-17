@@ -15,10 +15,10 @@ import net.sf.json.JSONObject;
 import java.util.*;
 import java.time.*;
 
-/** 
+/**
  WorkNode的附加类: 2020年06月09号
  1， 因为worknode的类方法太多，为了能够更好的减轻代码逻辑.
- 2.  一部分方法要移动到这里来. 
+ 2.  一部分方法要移动到这里来.
 */
 public class WorkNodePlus
 {
@@ -239,7 +239,7 @@ public class WorkNodePlus
 		if (rm != null)
 		{
 			String empExts = "";
-			String objs = "@"; // 有效的工作人员.
+			String objs = "!"; // 有效的工作人员.
 			String objsExt = "@"; // 有效的工作人员.
 			for (GenerWorkerList mywl : currWN.HisWorkerLists.ToJavaList())
 			{
@@ -254,7 +254,7 @@ public class WorkNodePlus
 
 				if (mywl.getItIsEnable() == true)
 				{
-					objs += mywl.getEmpNo() + "@";
+					objs += mywl.getEmpNo() + "~";
 					objsExt += bp.wf.Glo.DealUserInfoShowModel(mywl.getEmpNo(), mywl.getEmpName());
 				}
 			}
@@ -268,9 +268,9 @@ public class WorkNodePlus
 			///#endregion 执行对rm的更新。
 
 	}
-	/** 
+	/**
 	 处理数据源.
-	 
+
 	 @param fl
 	 @param nd
 	 @param track
@@ -441,13 +441,13 @@ public class WorkNodePlus
 		// FrmDBVer.AddFrmDBTrack()
 
 	}
-	/** 
+	/**
 	 获取表单从表的数据集合
-	 
+
 	 @param nodeId
 	 @param workID
 	 @param frmID
-	 @return 
+	 @return
 	*/
 	public static String AddNodeFrmDtlDB(int nodeId, long workID, String frmID) throws Exception {
 		MapData mapData = new MapData(frmID);
@@ -465,13 +465,13 @@ public class WorkNodePlus
 		}
 		return Json.ToJson(ds);
 	}
-	/** 
+	/**
 	 获取表单附件的数据集合
-	 
+
 	 @param nodeId
 	 @param workID
 	 @param frmID
-	 @return 
+	 @return
 	*/
 	public static String AddNodeFrmAthDB(int nodeId, long workID, String frmID) throws Exception {
 		MapData mapData = new MapData(frmID);
@@ -489,7 +489,7 @@ public class WorkNodePlus
 		return Json.ToJson(ds);
 	}
 
-	/** 
+	/**
 	 发送草稿实例 2020.10.27 fro 铁路局.
 	*/
 	public static void SendDraftSubFlow(WorkNode wn) throws Exception {
@@ -531,12 +531,12 @@ public class WorkNodePlus
 			bp.wf.Dev2Interface.Node_SendWork(gwfSubFlow.getFlowNo(), gwfSubFlow.getWorkID(), null, null);
 		}
 	}
-	/** 
+	/**
 	 当要发送是检查流程是否可以允许发起.
-	 
+
 	 @param flow 流程
 	 @param wk 开始节点工作
-	 @return 
+	 @return
 	*/
 	public static boolean CheckIsCanStartFlow_SendStartFlow(Flow flow, Work wk) throws Exception {
 		StartLimitRole role = flow.getStartLimitRole();
@@ -649,10 +649,10 @@ public class WorkNodePlus
 
 		return true;
 	}
-	/** 
+	/**
 	 开始执行数据同步,在流程运动的过程中，
 	 数据需要同步到不同的表里去.
-	 
+
 	 @param fl 流程
 	 @param gwf 实体
 	 @param rpt 实体
@@ -1028,9 +1028,9 @@ public class WorkNodePlus
 			///#endregion zqp, 编写同步的业务逻辑,执行错误就抛出异常.
 		return;
 	}
-	/** 
+	/**
 	 处理协作模式下的删除规则
-	 
+
 	 @param nd 节点
 	 @param gwf
 	*/
@@ -1244,7 +1244,7 @@ public class WorkNodePlus
 			} */
 		}
 	}
-	/** 
+	/**
 	 处理发送返回，断头路节点.
 	*/
 	public static WorkNode IsSendBackNode(WorkNode wn) throws Exception {
@@ -1324,9 +1324,9 @@ public class WorkNodePlus
 		}
 		return wn;
 	}
-	/** 
+	/**
 	 处理 askfor 状态
-	 
+
 	 @param wn
 	*/
 	public static SendReturnObjs DealAskForState(WorkNode wn) throws Exception {
@@ -1417,9 +1417,9 @@ public class WorkNodePlus
 
 		return null;
 	}
-	/** 
+	/**
 	 执行分河流状态
-	 
+
 	 @param wn
 	*/
 	public static void DealHeLiuState(WorkNode wn) throws Exception {
@@ -1470,9 +1470,9 @@ public class WorkNodePlus
 		}
 	}
 
-	/** 
+	/**
 	 子流程运行结束后
-	 
+
 	 @param wn
 	*/
 	public static String SubFlowEvent(WorkNode wn) throws Exception {
@@ -1594,9 +1594,9 @@ public class WorkNodePlus
 		return "";
 
 	}
-	/** 
+	/**
 	 子流程运行结束后把数据反填到父流程中
-	 
+
 	 @param subFlow
 	 @param pworkid
 	 @param wn
@@ -1683,13 +1683,13 @@ public class WorkNodePlus
 		prpt.Update();
 
 	}
-	/** 
+	/**
 	 子流程运行结束后，父流程自动运行到下一个节点
-	 
+
 	 @param isAllSubFlowOver
 	 @param pworkid
 	 @param gwf
-	 @return 
+	 @return
 	 @exception Exception
 	*/
 	private static String SubFlowOver_ParentFlowAutoSendNextSetp(boolean isAllSubFlowOver, long pworkid, GenerWorkFlow gwf) throws Exception {
@@ -1769,12 +1769,12 @@ public class WorkNodePlus
 			return "@在最后一个子流程完成后，让父流程的节点自动发送时，出现错误:" + ex.getMessage();
 		}
 	}
-	/** 
+	/**
 	 子流程结束后，父流程自动结束
-	 
+
 	 @param isAllSubFlowOver
 	 @param pworkid
-	 @return 
+	 @return
 	*/
 	public static String SubFlowOver_ParentFlowOver(boolean isAllSubFlowOver, long pworkid) throws Exception {
 		//所有子流程结束后，父流程自动结束
@@ -1793,13 +1793,13 @@ public class WorkNodePlus
 
 		return bp.wf.Dev2Interface.Flow_DoFlowOver(gwf.getWorkID(), "父流程[" + gwf.getFlowName() + "],标题为[" + gwf.getTitle() + "]成功结束");
 	}
-	/** 
+	/**
 	 子流程结束后，处理同级子流程
-	 
+
 	 @param slWorkID
 	 @param subFlow
 	 @param gwf
-	 @return 
+	 @return
 	*/
 	private static String SubFlowOver_DealSLSubFlow(long slWorkID, SubFlow subFlow, GenerWorkFlow gwf) throws Exception {
 		if (subFlow.isAutoSendSLSubFlowOver() == 0)
