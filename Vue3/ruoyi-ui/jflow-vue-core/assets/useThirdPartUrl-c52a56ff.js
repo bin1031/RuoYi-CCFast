@@ -1,0 +1,1 @@
+import{$ as o,a0 as s}from"./index-0aab8f33.js";function c(){const{VITE_GLOB_IS_THIRDPART_SYSTEM:r}=o(),t=()=>{if(r){const{origin:n,pathname:i}=window.location,e=n+i;return e.endsWith("/")?e.substring(0,e.length-1):e}return""};return{getUrlPrefix:t,getValidHashUrl:n=>(n.includes("Token")==!1&&(n+="&Token="+s.Token),t()+n)}}export{c as useThirdPartUrl};

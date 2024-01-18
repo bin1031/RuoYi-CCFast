@@ -1,0 +1,1 @@
+import{$ as e}from"./index-0aab8f33.js";const{VITE_GLOB_CCFLOW_HANDLER:t,VITE_GLOB_JFLOW_HANDLER:o,VITE_GLOB_PLATFORM:_}=e();let L="";typeof window.plant=="string"?L=window.plant.toLowerCase()==="ccflow"?t:o:L=_==="CCFLOW"?t:o;const C="/DataUser/CCForm/BigNoteHtmlText";export{L as REQUEST_URL,C as RICH_TEXT_URL};

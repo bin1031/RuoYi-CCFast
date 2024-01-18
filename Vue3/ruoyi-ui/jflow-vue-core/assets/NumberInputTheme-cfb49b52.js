@@ -1,0 +1,1 @@
+import{useDesignerTheme as o}from"./form-165fbb1f.js";import"./index-0aab8f33.js";const r=o(),m={peers:{Input:{borderFocus:r.primaryColor,caretColor:r.primaryColor,borderHover:r.primaryColor,boxShadowFocus:`inset 0 0 0 1px ${r.primaryColor}, 0 0 0 2px ${r.primaryColorRgba}`}}};export{m as default};

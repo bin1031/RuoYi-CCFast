@@ -1,1 +1,0 @@
-import{bc as n,bd as l}from"./index-c0782845.js";var g="Expected a function";function c(t,a,r){var e=!0,i=!0;if(typeof t!="function")throw new TypeError(g);return n(r)&&(e="leading"in r?!!r.leading:e,i="trailing"in r?!!r.trailing:i),l(t,a,{leading:e,maxWait:a,trailing:i})}export{c as t};

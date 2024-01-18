@@ -1,0 +1,22 @@
+var a=Object.defineProperty;var n=(e,t,u)=>t in e?a(e,t,{enumerable:!0,configurable:!0,writable:!0,value:u}):e[t]=u;var r=(e,t,u)=>(n(e,typeof t!="symbol"?t+"":t,u),u);var m=(e,t,u)=>new Promise((E,F)=>{var o=i=>{try{p(u.next(i))}catch(B){F(B)}},D=i=>{try{p(u.throw(i))}catch(B){F(B)}},p=i=>i.done?E(i.value):Promise.resolve(i.value).then(o,D);p((u=u.apply(e,t)).next())});import{a as s,b as A}from"./MapExt-5e6ffcb6.js";import{PageBaseGroupEdit as l}from"./PageBaseGroupEdit-b2704e46.js";import{GPEDateFieldInputRole as d}from"./GPEDateFieldInputRole-04e9b4e0.js";import{MapAttr as C}from"./MapAttr-4181849a.js";import"./UAC-3c3c0630.js";import"./index-0aab8f33.js";import"./Map-9c0009b7.js";import"./Attrs-90aff911.js";import"./EnumLab-3cbd0812.js";import"./DataType-eee1cfff.js";import"./ParamUtils-cdc24dd6.js";import"./SystemConfig-704c412a.js";import"./bignumber-cf158d26.js";import"./ParamsUtils-3cbc5822.js";import"./Attr-3984ea1a.js";import"./RefMethod-b30d71d8.js";import"./SearchNormal-5c7fda42.js";import"./SearchFKEnum-31a3a609.js";import"./Glo-4ee95c37.js";import"./EnMapExt-8e17025c.js";import"./EntityMyPK-bcb8a33b.js";import"./Entities-cd91e5c7.js";import"./SFTable-a6468ea1.js";import"./EntityNoName-11bb4381.js";import"./SFDBSrc-bd95b04f.js";import"./BSEntity-ded61496.js";import"./Group-ab70f402.js";import"./EnumLab-d43291c1.js";import"./Page-34b19d96.js";import"./Events-141c34ea.js";class X extends l{constructor(){super("GPE_DateFieldInputRole");r(this,"Desc0",` 
+  #### \u5E2E\u52A9
+   - \u4E0D\u9650\u5236\uFF0C\u5BF9\u4E8E\u65E5\u671F\u578B\u6570\u636E\uFF0C\u4E0D\u505A\u4EFB\u4F55\u9650\u5236\u3002
+   - \u4E0D\u80FD\u8F93\u5165\u5386\u53F2\u65E5\u671F\uFF1A\u4E0D\u662F\u8F93\u5165\u4E4B\u524D\u7684\u65E5\u671F\uFF0C\u53EA\u80FD\u8F93\u5165\u5F53\u524D\u65E5\u671F\u4EE5\u53CA\u672A\u6765\u65E5\u671F\u3002
+   - \u53EA\u80FD\u8F93\u5165\u6307\u5B9A\u8FD0\u7B97\u7B26(\u5982\u5927\u4E8E\u7B49\u4E8E)\u6307\u5B9A\u5B57\u6BB5\u7684\u65E5\u671F\uFF0C\u6BD4\u5982\u8BF7\u5047\u7ED3\u675F\u65E5\u671F\uFF0C\u5C31\u4E0D\u80FD\u5C0F\u4E8E\u8BF7\u5047\u5F00\u59CB\u65E5\u671F\u3002
+  #### \u5E94\u7528\u573A\u666F
+   - \u591A\u6570\u7528\u4E8E\u5BF9\u65E5\u671F\u6709\u8981\u6C42\u7684\u5B57\u6BB5\uFF0C\u6BD4\u5982\u8BF7\u5047\u5355\uFF0C\u9500\u5047\u5355\uFF0C\u75AB\u60C5\u4FE1\u606F\u4E0A\u62A5\u65E5\u671F\u7B49\u3002
+  #### \u6548\u679C\u56FE
+  - ![\u8F93\u5165\u56FE\u7247\u8BF4\u660E](/resource/WF/Admin/FrmLogic/MapExt/DateFieldInputRole/Img/DateFiledInptRole.png "\u65E5\u671F\u9650\u5236.png") 
+  `);r(this,"Desc1",`
+  #### \u5E2E\u52A9 
+  1. \u5386\u53F2\u65E5\u671F\u7981\u6B62\u8F93\u5165\u3002
+  2. \u6BD4\u5982\u8BF7\u5047\u65E5\u671F\u4ECE,\u5BF9\u4E8E\u5F53\u524D\u4EBA\u5458\u6765\u8BF4,\u4E0D\u80FD\u8F93\u5165\u5386\u53F2\u65E5\u671F\u3002
+....`);r(this,"Desc2",` 
+  #### \u5E2E\u52A9
+  1. \u6BD4\u5982: \u8BF7\u5047\u65E5\u671F\u5230\uFF0C\u4E0D\u80FD\u5927\u4E8E\u8BF7\u5047\u65E5\u671F\u4ECE\u3002
+  2. \u7528\u4E8E\u9650\u5236\u4E00\u4E2A\u65F6\u95F4\u70B9\u8981\u5927\u4E8E\u6307\u5B9A\u5B57\u6BB5\u7684\u65F6\u95F4\u70B9\u3002
+  #### \u914D\u7F6E\u56FE
+  - ![\u8F93\u5165\u56FE\u7247\u8BF4\u660E](/resource/WF/Admin/FrmLogic/MapExt/DateFieldInputRole/Img/DateFiledInptRoleSetting.png "\u65E5\u671F\u9650\u5236.png") 
+  #### \u6548\u679C\u56FE
+  - ![\u8F93\u5165\u56FE\u7247\u8BF4\u660E](/resource/WF/Admin/FrmLogic/MapExt/DateFieldInputRole/Img/DateFiledInptRole.png "\u65E5\u671F\u9650\u5236.png") 
+`);this.PageTitle="\u8F93\u5165\u503C\u9650\u5236"}Init(){return m(this,null,function*(){this.KeyOfEn=s.DoWay;const u=this.GetRequestVal("PKVal"),E=new C(u);yield E.Retrieve();const F=new A,o="DateFieldInputRole";F.MyPK=E.MyPK+"_"+o,(yield F.RetrieveFromDBSources())==0&&(F.FK_MapData=E.FK_MapData,F.DoWay=0,F.ExtType=o,F.AttrOfOper=E.KeyOfEn,F.Tag1=1,yield F.Insert()),this.entity=F,this.AddGroup("A","\u65E5\u671F\u8F93\u5165\u503C\u9650\u5236"),this.Blank("0","\u4E0D\u9650\u5236",this.Desc0),this.Blank("1","\u4E0D\u80FD\u8F93\u5165\u5386\u53F2\u65E5\u671F,\u53EA\u80FD\u8F93\u5165\u5F53\u524D\u65E5\u671F\u4EE5\u53CA\u672A\u6765\u65E5\u671F.",this.Desc1),this.AddEntity("2","\u53EA\u80FD\u8F93\u5165\u6307\u5B9A\u8FD0\u7B97\u7B26(\u5982\u5927\u4E8E\u7B49\u4E8E)\u6307\u5B9A\u5B57\u6BB5\u7684\u65E5\u671F",new d,this.Desc2)})}AfterSave(u,E){if(u==E)throw new Error("Method not implemented.")}BtnClick(u,E,F){if(u==E||u===F)throw new Error("Method not implemented.")}}export{X as GPE_DateFieldInputRole};

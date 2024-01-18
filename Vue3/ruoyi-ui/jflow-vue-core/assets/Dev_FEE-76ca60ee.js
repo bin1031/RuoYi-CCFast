@@ -1,0 +1,1 @@
+import{d as a,aT as o,o as n,e as r,h as t,t as p,F as c}from"./index-0aab8f33.js";const u=a({props:{params:{type:Object,default:()=>{}}},setup(e,s){}}),l=t("div",null,"Dev_FEE\u6587\u4EF6",-1);function d(e,s,_,i,f,m){return n(),r(c,null,[l,t("div",null,"\u53C2\u6570\uFF1A "+p(e.params),1)],64)}const E=o(u,[["render",d]]);export{E as default};
