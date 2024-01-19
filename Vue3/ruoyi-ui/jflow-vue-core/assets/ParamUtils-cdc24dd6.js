@@ -1,1 +1,0 @@
-function o(n){const r=new Map;return n&&n.startsWith("@")&&s(n).forEach(e=>{const[i,l]=e.split("=");r.set(i,l)}),r}function s(n){n=n.trim();const r=n.indexOf("@");return r<0?[n]:n.substring(r+1).split("@").filter(t=>t!==""&&t!="null"&&t!='"null"').map(t=>t.replace(/%40/g,"@"))}export{o as decodeExtraParams,s as splitAtString};

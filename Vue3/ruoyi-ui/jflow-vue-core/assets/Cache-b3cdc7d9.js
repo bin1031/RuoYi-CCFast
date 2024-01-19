@@ -1,1 +1,0 @@
-var s=Object.defineProperty;var p=(c,a,t)=>a in c?s(c,a,{enumerable:!0,configurable:!0,writable:!0,value:t}):c[a]=t;var e=(c,a,t)=>(p(c,typeof a!="symbol"?a+"":a,t),t);class h{static GetMap(a){return this.mapCache[a]}static SetMap(a,t){this.mapCache[a]=t}}e(h,"mapCache",{});export{h as Cache};
