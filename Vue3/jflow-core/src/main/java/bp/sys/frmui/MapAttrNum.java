@@ -145,8 +145,8 @@ public class MapAttrNum extends EntityMyPK
 			///#endregion 基本信息.
 
 
-			///#region 傻瓜表单
-		map.AddGroupAttr("傻瓜表单");
+			///#region 经典表单
+		map.AddGroupAttr("经典表单");
 
 		map.AddDDLSysEnum(MapAttrAttr.ColSpan, 1, "TextBox单元格数", true, true, "ColSpanAttrDT", "@1=跨1个单元格@2=跨2个单元格@3=跨3个单元格@4=跨4个单元格");
 
@@ -163,7 +163,7 @@ public class MapAttrNum extends EntityMyPK
 
 		map.AddDDLSQL(MapAttrAttr.CSSCtrl, "0", "自定义样式", MapAttrString.getSQLOfCSSAttr(), true);
 
-			///#endregion 傻瓜表单
+			///#endregion 经典表单
 
 		//参数字段.
 		map.ParaFields = "NumMin,NumMax,NumStepLength";

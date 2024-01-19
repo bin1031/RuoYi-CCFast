@@ -119,14 +119,14 @@ public class MapAttrCheck extends EntityMyPK
 			///#endregion 基本字段信息.
 
 
-			///#region 傻瓜表单
+			///#region 经典表单
 		//单元格数量 2013-07-24 增加
 		map.AddDDLSysEnum(MapAttrAttr.ColSpan, 1, "TextBox单元格数量", true, true, "ColSpanAttrDT", "@1=跨1个单元格@2=跨2个单元格@3=跨3个单元格@4=跨4个单元格@5=跨5个单元格@6=跨6个单元格");
-		map.SetHelperAlert(MapAttrAttr.ColSpan, "对于傻瓜表单有效: 标识该字段TextBox横跨的宽度,占的单元格数量.");
+		map.SetHelperAlert(MapAttrAttr.ColSpan, "对于经典表单有效: 标识该字段TextBox横跨的宽度,占的单元格数量.");
 
 		//文本占单元格数量
 		map.AddDDLSysEnum(MapAttrAttr.LabelColSpan, 1, "Label单元格数量", true, true, "ColSpanAttrString", "@1=跨1个单元格@2=跨2个单元格@3=跨3个单元格@4=跨4个单元格@5=跨6个单元格@6=跨6个单元格");
-		map.SetHelperAlert(MapAttrAttr.LabelColSpan, "对于傻瓜表单有效: 标识该字段Lable，标签横跨的宽度,占的单元格数量.");
+		map.SetHelperAlert(MapAttrAttr.LabelColSpan, "对于经典表单有效: 标识该字段Lable，标签横跨的宽度,占的单元格数量.");
 
 
 		//文本跨行
@@ -137,10 +137,10 @@ public class MapAttrCheck extends EntityMyPK
 
 
 		map.AddTBInt(MapAttrAttr.Idx, 0, "顺序号", true, false);
-		map.SetHelperAlert(MapAttrAttr.Idx, "对傻瓜表单有效:用于调整字段在同一个分组中的顺序.");
+		map.SetHelperAlert(MapAttrAttr.Idx, "对经典表单有效:用于调整字段在同一个分组中的顺序.");
 
 
-			///#endregion 傻瓜表单
+			///#endregion 经典表单
 
 		RefMethod rm = new RefMethod();
 		rm = new RefMethod();

@@ -992,7 +992,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 
 
 			///#region 内置表单类型的判断.
-		/*如果是傻瓜表单，就转到傻瓜表单的解析执行器上，为软通动力改造。*/
+		/*如果是经典表单，就转到经典表单的解析执行器上，为软通动力改造。*/
 
 		if (frmtype == NodeFormType.FoolTruck)
 		{

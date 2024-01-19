@@ -441,7 +441,7 @@ public class WF_Admin_AttrNode extends bp.difference.handler.DirectoryPageBase
 			}
 			else
 			{
-				//傻瓜表单
+				//经典表单
 				nd.setFormType(NodeFormType.FoolForm);
 				nd.DirectUpdate();
 

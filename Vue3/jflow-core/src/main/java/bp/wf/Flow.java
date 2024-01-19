@@ -19,7 +19,7 @@ import java.io.*;
 import java.nio.file.*;
 import java.time.*;
 
-/** 
+/**
  流程
  记录了流程的信息．
  流程的编号，名称，建立时间．
@@ -28,7 +28,7 @@ public class Flow extends bp.en.EntityNoName
 {
 
 		///#region 参数属性.
-	/** 
+	/**
 	 待办的业务字段 2019-09-25 by zhoupeng
 	*/
 	public final String getBuessFields() {
@@ -43,7 +43,7 @@ public class Flow extends bp.en.EntityNoName
 
 
 		///#region 业务数据表同步属性.
-	/** 
+	/**
 	 同步方式
 	*/
 	public final DataDTSWay getDTSWay() {
@@ -59,7 +59,7 @@ public class Flow extends bp.en.EntityNoName
 		this.SetValByKey(FlowAttr.DTSTime, value.getValue());
 	}
 
-	/** 
+	/**
 	 数据源
 	*/
 	public final String getDTSDBSrc() throws Exception {
@@ -73,7 +73,7 @@ public class Flow extends bp.en.EntityNoName
 	public final void setDTSDBSrc(String value)  {
 		this.SetPara(FlowAttr.DTSDBSrc, value);
 	}
-	/** 
+	/**
 	 webapi
 	*/
 	public final String getDTSWebAPI() throws Exception {
@@ -87,7 +87,7 @@ public class Flow extends bp.en.EntityNoName
 	public final void setDTSWebAPI(String value)  {
 		this.SetPara(FlowAttr.DTSWebAPI, value);
 	}
-	/** 
+	/**
 	 业务表
 	*/
 	public final String getDTSBTable() {
@@ -102,7 +102,7 @@ public class Flow extends bp.en.EntityNoName
 	public final void setDTSBTablePK(String value)  {
 		this.SetPara(FlowAttr.DTSBTablePK, value);
 	}
-	/** 
+	/**
 	 要同步的节点s
 	*/
 	public final String getDTSSpecNodes() {
@@ -111,7 +111,7 @@ public class Flow extends bp.en.EntityNoName
 	public final void setDTSSpecNodes(String value)  {
 		this.SetPara(FlowAttr.DTSSpecNodes, value);
 	}
-	/** 
+	/**
 	 同步的字段对应关系.
 	*/
 	public final String getDTSFields() {
@@ -125,14 +125,14 @@ public class Flow extends bp.en.EntityNoName
 
 
 		///#region 基础属性.
-	/** 
+	/**
 	 消息推送.
 	*/
 	public final PushMsgs getPushMsgs() throws Exception {
 		PushMsgs ens = (PushMsgs) this.GetEntitiesAttrFromAutoNumCache(new PushMsgs(), PushMsgAttr.FlowNo, this.getNo(), null, null, null);
 		return ens instanceof PushMsgs ? (PushMsgs)ens : null;
 	}
-	/** 
+	/**
 	 流程事件实体
 	*/
 	public final String getFlowEventEntity() {
@@ -141,8 +141,8 @@ public class Flow extends bp.en.EntityNoName
 	public final void setFlowEventEntity(String value)  {
 		this.SetValByKey(FlowAttr.FlowEventEntity, value);
 	}
-	/** 
-	 流程设计模式 
+	/**
+	 流程设计模式
 	*/
 	public final FlowDevModel getFlowDevModel() {
 		return FlowDevModel.forValue(this.GetValIntByKey(FlowAttr.FlowDevModel));
@@ -150,7 +150,7 @@ public class Flow extends bp.en.EntityNoName
 	public final void setFlowDevModel(FlowDevModel value)  {
 		this.SetValByKey(FlowAttr.FlowDevModel, value.getValue());
 	}
-	/** 
+	/**
 	 url
 	*/
 	public final String getFrmUrl() {
@@ -159,7 +159,7 @@ public class Flow extends bp.en.EntityNoName
 	public final void setFrmUrl(String value)  {
 		this.SetValByKey(FlowAttr.FrmUrl, value);
 	}
-	/** 
+	/**
 	 流程标记
 	*/
 	public final String getFlowMark() throws Exception {
@@ -180,7 +180,7 @@ public class Flow extends bp.en.EntityNoName
 	public final void setOrgNo(String value)  {
 		this.SetValByKey(FlowAttr.OrgNo, value);
 	}
-	/** 
+	/**
 	 节点图形类型
 	*/
 	public final int getChartType() {
@@ -194,7 +194,7 @@ public class Flow extends bp.en.EntityNoName
 
 
 		///#region 发起限制.
-	/** 
+	/**
 	 发起限制.
 	*/
 	public final StartLimitRole getStartLimitRole() {
@@ -203,7 +203,7 @@ public class Flow extends bp.en.EntityNoName
 	public final void setStartLimitRole(StartLimitRole value)  {
 		this.SetValByKey(FlowAttr.StartLimitRole, value.getValue());
 	}
-	/** 
+	/**
 	 发起内容
 	*/
 	public final String getStartLimitPara() {
@@ -223,7 +223,7 @@ public class Flow extends bp.en.EntityNoName
 	public final void setStartLimitAlert(String value)  {
 		this.SetValByKey(FlowAttr.StartLimitAlert, value);
 	}
-	/** 
+	/**
 	 限制触发时间
 	*/
 	public final StartLimitWhen getStartLimitWhen() {
@@ -237,7 +237,7 @@ public class Flow extends bp.en.EntityNoName
 
 
 		///#region 导航模式
-	/** 
+	/**
 	 发起导航方式
 	*/
 	public final StartGuideWay getStartGuideWay() {
@@ -246,7 +246,7 @@ public class Flow extends bp.en.EntityNoName
 	public final void setStartGuideWay(StartGuideWay value)  {
 		this.SetValByKey(FlowAttr.StartGuideWay, value.getValue());
 	}
-	/** 
+	/**
 	 右侧的超链接
 	*/
 	public final String getStartGuideLink() {
@@ -255,7 +255,7 @@ public class Flow extends bp.en.EntityNoName
 	public final void setStartGuideLink(String value)  {
 		this.SetValByKey(FlowAttr.StartGuideLink, value);
 	}
-	/** 
+	/**
 	 标签
 	*/
 	public final String getStartGuideLab() {
@@ -264,7 +264,7 @@ public class Flow extends bp.en.EntityNoName
 	public final void setStartGuideLab(String value)  {
 		this.SetValByKey(FlowAttr.StartGuideLab, value);
 	}
-	/** 
+	/**
 	 前置导航参数1
 	*/
 	public final String getStartGuidePara1() throws Exception {
@@ -285,7 +285,7 @@ public class Flow extends bp.en.EntityNoName
 	}
 
 
-	/** 
+	/**
 	 流程发起参数2
 	*/
 	public final String getStartGuidePara2() throws Exception {
@@ -302,7 +302,7 @@ public class Flow extends bp.en.EntityNoName
 	public final void setStartGuidePara2(String value)  {
 		this.SetValByKey(FlowAttr.StartGuidePara2, value);
 	}
-	/** 
+	/**
 	 流程发起参数3
 	*/
 	public final String getStartGuidePara3()  {
@@ -311,19 +311,19 @@ public class Flow extends bp.en.EntityNoName
 	public final void setStartGuidePara3(String value)  {
 		this.SetValByKey(FlowAttr.StartGuidePara3, value);
 	}
-	/** 
+	/**
 	 是否启用数据重置按钮？
 	*/
 	public final boolean getItIsResetData() {
 		return this.GetValBooleanByKey(FlowAttr.IsResetData);
 	}
-	/** 
+	/**
 	 是否启用导入历史数据按钮?
 	*/
 	public final boolean getItIsImpHistory() {
 		return this.GetValBooleanByKey(FlowAttr.IsImpHistory);
 	}
-	/** 
+	/**
 	 是否自动装载上一笔数据?
 	*/
 	public final boolean getItIsLoadPriData() {
@@ -334,7 +334,7 @@ public class Flow extends bp.en.EntityNoName
 
 
 		///#region 其他属性
-	/** 
+	/**
 	 草稿规则
 	*/
 	public final DraftRole getDraftRole() {
@@ -344,7 +344,7 @@ public class Flow extends bp.en.EntityNoName
 		this.SetValByKey(FlowAttr.Draft, value.getValue());
 	}
 	public String Tag = null;
-	/** 
+	/**
 	 运行类型
 	*/
 	public final FlowRunWay getHisFlowRunWay() {
@@ -353,7 +353,7 @@ public class Flow extends bp.en.EntityNoName
 	public final void setHisFlowRunWay(FlowRunWay value)  {
 		this.SetValByKey(FlowAttr.FlowRunWay, value.getValue());
 	}
-	/** 
+	/**
 	 运行对象
 	*/
 	public final String getRunObj()  {
@@ -362,19 +362,19 @@ public class Flow extends bp.en.EntityNoName
 	public final void setRunObj(String value)  {
 		this.SetValByKey(FlowAttr.RunObj, value);
 	}
-	/** 
+	/**
 	 时间点规则
 	*/
 	public final SDTOfFlowRole getSDTOfFlowRole() {
 		return SDTOfFlowRole.forValue(this.GetValIntByKey(FlowAttr.SDTOfFlowRole));
 	}
-	/** 
+	/**
 	 按照SQL来计算流程完成时间
 	*/
 	public final String getSDTOfFlowRoleSQL()  {
 		return this.GetValStrByKey(FlowAttr.SDTOfFlowRoleSQL);
 	}
-	/** 
+	/**
 	 流程部门数据查询权限控制方式
 	*/
 	public final FlowDeptDataRightCtrlType getHisFlowDeptDataRightCtrlType() {
@@ -385,7 +385,7 @@ public class Flow extends bp.en.EntityNoName
 	}
 
 
-	/** 
+	/**
 	 是否可以在手机里启用
 	*/
 	public final boolean getItIsStartInMobile() {
@@ -399,27 +399,27 @@ public class Flow extends bp.en.EntityNoName
 
 
 		///#region 创建新工作.
-	/** 
+	/**
 	 创建新工作web方式调用的
-	 
-	 @return 
+
+	 @return
 	*/
 	public final Work NewWork() throws Exception {
 		return NewWork(WebUser.getNo());
 	}
-	/** 
+	/**
 	 创建新工作.web方式调用的
-	 
+
 	 @param empNo 人员编号
-	 @return 
+	 @return
 	*/
 	public final Work NewWork(String empNo) throws Exception {
 		Emp emp = new Emp(empNo);
 		return NewWork(emp, null);
 	}
-	/** 
+	/**
 	 产生一个开始节点的新工作
-	 
+
 	 @param emp 发起人
 	 @param paras 参数集合,如果是CS调用，要发起子流程，要从其他table里copy数据,就不能从request里面取,可以传递为null.
 	 @return 返回的Work.
@@ -1410,10 +1410,10 @@ public class Flow extends bp.en.EntityNoName
 
 
 		///#region 其他通用方法.
-	/** 
+	/**
 	 检查是否可以支持自动计算接受人.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoCheckFullSA() throws Exception {
 		Nodes nds = this.getHisNodes();
@@ -1488,10 +1488,10 @@ public class Flow extends bp.en.EntityNoName
 		}
 		return info;
 	}
-	/** 
+	/**
 	 自动发起
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoAutoStartIt() throws Exception {
 		switch (this.getHisFlowRunWay())
@@ -1687,7 +1687,7 @@ public class Flow extends bp.en.EntityNoName
 			///#endregion 处理流程发起.
 	}
 
-	/** 
+	/**
 	 UI界面上的访问控制
 	*/
 	@Override
@@ -1700,10 +1700,10 @@ public class Flow extends bp.en.EntityNoName
 		}
 		return uac;
 	}
-	/** 
+	/**
 	 清楚缓存.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String ClearCache() throws Exception {
 		Cache.ClearCache();
@@ -1720,10 +1720,10 @@ public class Flow extends bp.en.EntityNoName
 		}
 		return "清除成功.";
 	}
-	/** 
+	/**
 	 校验流程
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoCheck() throws Exception {
 		FlowCheckError en = new FlowCheckError(this);
@@ -2239,10 +2239,10 @@ public class Flow extends bp.en.EntityNoName
 //			throw new RuntimeException("@检查流程错误:" + ex.getMessage() + " @" + ex.getStackTrace());
 //		}
 	}
-	/** 
+	/**
 	 节点表单字段数据类型检查，名字相同的字段出现类型不同的处理方法：
 	 依照不同于NDxxRpt表中同名字段类型为基准
-	 
+
 	 @return 检查结果
 	*/
 	private String CheckFormFields(Nodes nds)
@@ -2369,10 +2369,10 @@ public class Flow extends bp.en.EntityNoName
 	{
 		PathFlowDesc = SystemConfig.getPathOfDataUser() + "FlowDesc/";
 	}
-	/** 
+	/**
 	 生成流程模板
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String GenerFlowXmlTemplete() throws Exception {
 		String name = this.getName();
@@ -2386,11 +2386,11 @@ public class Flow extends bp.en.EntityNoName
 		name = path + name + ".xml";
 		return name;
 	}
-	/** 
+	/**
 	 生成流程模板
-	 
+
 	 @param path
-	 @return 
+	 @return
 	*/
 	public final DataSet DoExpFlowXmlTemplete(String path) throws Exception {
 		if ((new File(path)).isDirectory() == false)
@@ -2423,7 +2423,7 @@ public class Flow extends bp.en.EntityNoName
 
 	//xml文件是否正在操作中
 	private static boolean isXmlLocked;
-	/** 
+	/**
 	 备份当前流程到用户xml文件
 	 用户每次保存时调用
 	 捕获异常写入日志,备份失败不影响正常保存
@@ -2526,7 +2526,7 @@ public class Flow extends bp.en.EntityNoName
 		}
 		ds.Tables.add(pushMsgs.ToDataTableField("WF_PushMsg"));
 
-		// 单据模版. 
+		// 单据模版.
 		FrmPrintTemplates tmps = new FrmPrintTemplates(this.getNo());
 		String pks = "";
 		for (FrmPrintTemplate tmp : tmps.ToJavaList())
@@ -2684,7 +2684,21 @@ public class Flow extends bp.en.EntityNoName
 		sql = "SELECT MyPK FROM Sys_MapExt WHERE  " + Glo.MapDataLikeKey(this.getNo(), "FK_MapData")+andSQL;
 		MapExts mexts = new MapExts();
 		mexts.RetrieveInSQL(sql);
-		ds.Tables.add(mexts.ToDataTableField("Sys_MapExt"));
+		DataTable mapDt = mexts.ToDataTableField("Sys_MapExt");
+		if (mexts.getIsExits("ExtType", "HtmlText") == true)
+		{
+			mapDt.Columns.Add("HtmlText", String.class);
+			for (DataRow dr : mapDt.Rows)
+			{
+				if (dr.getValue("ExtType").equals("HtmlText") == true)
+				{
+					String text = DBAccess.GetBigTextFromDB("Sys_MapExt", "MyPK", dr.getValue("MyPK").toString(), "HtmlText");
+					dr.setValue("HtmlText", text);
+				}
+			}
+
+		}
+		ds.Tables.add(mapDt);
 
 		// Sys_GroupField
 		if (DataType.IsNullOrEmpty(frmIDs) == false)
@@ -2738,7 +2752,7 @@ public class Flow extends bp.en.EntityNoName
 
 
 		///#region 其他公用方法1
-	/** 
+	/**
 	 重新设置Rpt表
 	*/
 	public final void CheckRptOfReset() throws Exception {
@@ -2751,9 +2765,9 @@ public class Flow extends bp.en.EntityNoName
 		this.DoCheck_CheckRpt(this.getHisNodes());
 	}
 
-	/** 
+	/**
 	 检查与修复报表数据
-	 
+
 	 @param nds
 	 @param dt
 	*/
@@ -2847,9 +2861,9 @@ public class Flow extends bp.en.EntityNoName
 		} // 结束循环。
 		return err;
 	}
-	/** 
+	/**
 	 生成明细报表信息
-	 
+
 	 @param nds
 	*/
 	private void CheckRptDtl(Nodes nds) throws Exception {
@@ -2939,9 +2953,9 @@ public class Flow extends bp.en.EntityNoName
 		}
 	}
 
-	/** 
+	/**
 	 检查数据报表.
-	 
+
 	 @param nds
 	*/
 	private String DoCheck_CheckRpt(Nodes nds) throws Exception {
@@ -3576,7 +3590,7 @@ public class Flow extends bp.en.EntityNoName
 
 		///#region 执行流程事件.
 	private bp.wf.FlowEventBase _FDEventEntity = null;
-	/** 
+	/**
 	 节点实体类，没有就返回为空.
 	*/
 	public final bp.wf.FlowEventBase getFEventEntity() throws Exception {
@@ -3591,7 +3605,7 @@ public class Flow extends bp.en.EntityNoName
 
 
 		///#region 基本属性
-	/** 
+	/**
 	 是否是MD5加密流程
 	*/
 	public final boolean getItIsMD5() {
@@ -3600,7 +3614,7 @@ public class Flow extends bp.en.EntityNoName
 	public final void setItIsMD5(boolean value)  {
 		this.SetValByKey(FlowAttr.IsMD5, value);
 	}
-	/** 
+	/**
 	 是否有单据
 	*/
 	public final int getNumOfBill() {
@@ -3609,7 +3623,7 @@ public class Flow extends bp.en.EntityNoName
 	public final void setNumOfBill(int value)  {
 		this.SetValByKey(FlowAttr.NumOfBill, value);
 	}
-	/** 
+	/**
 	 标题生成规则
 	*/
 	public final String getTitleRole() throws Exception {
@@ -3623,7 +3637,7 @@ public class Flow extends bp.en.EntityNoName
 	public final void setTitleRole(String value)  {
 		this.SetValByKey(FlowAttr.TitleRole, value);
 	}
-	/** 
+	/**
 	 生成title的位置.
 	*/
 	public final String getTitleRoleNodes() throws Exception {
@@ -3634,7 +3648,7 @@ public class Flow extends bp.en.EntityNoName
 		}
 		return str;
 	}
-	/** 
+	/**
 	 明细表
 	*/
 	public final int getNumOfDtl() {
@@ -3646,7 +3660,7 @@ public class Flow extends bp.en.EntityNoName
 	public final int getStartNodeID() {
 		return Integer.parseInt(this.getNo() + "01");
 	}
-	/** 
+	/**
 	 add 2013-01-01.
 	 业务主表(默认为NDxxRpt)
 	*/
@@ -3661,7 +3675,7 @@ public class Flow extends bp.en.EntityNoName
 	public final void setPTable(String value)  {
 		this.SetValByKey(FlowAttr.PTable, value);
 	}
-	/** 
+	/**
 	 是否启用？
 	*/
 	public final GuestFlowRole getGuestFlowRole() {
@@ -3670,7 +3684,7 @@ public class Flow extends bp.en.EntityNoName
 	public final void setGuestFlowRole(GuestFlowRole value)  {
 		this.SetValByKey(FlowAttr.GuestFlowRole, value);
 	}
-	/** 
+	/**
 	 是否可以独立启动
 	*/
 	public final boolean getItIsCanStart() {
@@ -3679,7 +3693,7 @@ public class Flow extends bp.en.EntityNoName
 	public final void setItIsCanStart(boolean value)  {
 		this.SetValByKey(FlowAttr.IsCanStart, value);
 	}
-	/** 
+	/**
 	 是否可以批量发起
 	*/
 	public final boolean getItIsBatchStart() {
@@ -3688,7 +3702,7 @@ public class Flow extends bp.en.EntityNoName
 	public final void setItIsBatchStart(boolean value)  {
 		this.SetValByKey(FlowAttr.IsBatchStart, value);
 	}
-	/** 
+	/**
 	 是否自动计算未来的处理人
 	*/
 	public final boolean getItIsFullSA() {
@@ -3697,7 +3711,7 @@ public class Flow extends bp.en.EntityNoName
 	public final void setItIsFullSA(boolean value)  {
 		this.SetValByKey(FlowAttr.IsFullSA, value);
 	}
-	/** 
+	/**
 	 批量发起字段
 	*/
 	public final String getBatchStartFields() {
@@ -3706,7 +3720,7 @@ public class Flow extends bp.en.EntityNoName
 	public final void setBatchStartFields(String value)  {
 		this.SetValByKey(FlowAttr.BatchStartFields, value);
 	}
-	/** 
+	/**
 	 单据格式
 	*/
 	public final String getBillNoFormat() {
@@ -3715,7 +3729,7 @@ public class Flow extends bp.en.EntityNoName
 	public final void setBillNoFormat(String value)  {
 		this.SetValByKey(FlowAttr.BillNoFormat, value);
 	}
-	/** 
+	/**
 	 流程类别
 	*/
 	public final String getFlowSortNo() {
@@ -3724,7 +3738,7 @@ public class Flow extends bp.en.EntityNoName
 	public final void setFlowSortNo(String value)  {
 		this.SetValByKey(FlowAttr.FK_FlowSort, value);
 	}
-	/** 
+	/**
 	 系统类别
 	*/
 	public final String getSysType() {
@@ -3733,7 +3747,7 @@ public class Flow extends bp.en.EntityNoName
 	public final void setSysType(String value)  {
 		this.SetValByKey(FlowAttr.SysType, value);
 	}
-	/** 
+	/**
 	 参数
 	*/
 	public final String getParas() {
@@ -3742,7 +3756,7 @@ public class Flow extends bp.en.EntityNoName
 	public final void setParas(String value)  {
 		this.SetValByKey(FlowAttr.Paras, value);
 	}
-	/** 
+	/**
 	 版本号
 	*/
 	public final String getVer() {
@@ -3756,7 +3770,7 @@ public class Flow extends bp.en.EntityNoName
 
 
 		///#region 计算属性
-	/** 
+	/**
 	 是否启用数据模版？
 	*/
 	public final boolean getItIsDBTemplate() {
@@ -3785,7 +3799,7 @@ public class Flow extends bp.en.EntityNoName
 
 
 		///#region 扩展属性
-	/** 
+	/**
 	 是否启用子流程运行结束后，主流程自动运行到下一节点
 	*/
 	public final boolean getItIsToParentNextNode() {
@@ -3798,11 +3812,11 @@ public class Flow extends bp.en.EntityNoName
 	public final int getTrackOrderBy() {
 		return this.GetValIntByKey(FlowAttr.TrackOrderBy);
 	}
-	/** 
+	/**
 	 节点
 	*/
 	private Nodes _HisNodes = null;
-	/** 
+	/**
 	 他的节点集合.
 	*/
 	public final Nodes getHisNodes() throws Exception {
@@ -3813,21 +3827,21 @@ public class Flow extends bp.en.EntityNoName
 	{
 		_HisNodes = value;
 	}
-	/** 
+	/**
 	 流程完成条件
 	*/
 	public final Conds getCondsOfFlowComplete() throws Exception {
 		Conds ens = (Conds) this.GetEntitiesAttrFromAutoNumCache(new Conds(), CondAttr.FK_Flow, this.getNo(), CondAttr.CondType, CondType.Flow.getValue(), CondAttr.Idx);
 		return ens instanceof Conds ? (Conds)ens : null;
 	}
-	/** 
+	/**
 	 事件:
 	*/
 	public final FrmEvents getFrmEvents() throws Exception {
 		FrmEvents ens = (FrmEvents) this.GetEntitiesAttrFromAutoNumCache(new FrmEvents(), FrmEventAttr.FK_Flow, this.getNo(), null, null, null);
 		return ens instanceof FrmEvents ? (FrmEvents)ens : null;
 	}
-	/** 
+	/**
 	 他的 Start 节点
 	*/
 	public final Node getHisStartNode() throws Exception {
@@ -3841,13 +3855,13 @@ public class Flow extends bp.en.EntityNoName
 		}
 		throw new RuntimeException("@没有找到他的开始节点,工作流程[" + this.getName() + "]定义错误.");
 	}
-	/** 
+	/**
 	 他的事务类别
 	*/
 	public final FlowSort getHisFlowSort() throws Exception {
 		return new FlowSort(this.getFlowSortNo());
 	}
-	/** 
+	/**
 	 flow data 数据
 	*/
 	public final bp.wf.GERpt getHisGERpt() throws Exception {
@@ -3882,15 +3896,15 @@ public class Flow extends bp.en.EntityNoName
 
 		///#region 构造方法
 
-	/** 
+	/**
 	 流程
 	*/
 	public Flow() {
 		this.setNo("");
 	}
-	/** 
+	/**
 	 流程
-	 
+
 	 @param _No 编号
 	*/
 	public Flow(String _No) throws Exception {
@@ -3914,7 +3928,7 @@ public class Flow extends bp.en.EntityNoName
 		DBAccess.RunSQL("UPDATE Sys_MapData SET Name='" + this.getName() + "' WHERE No='" + this.getPTable() + "'");
 		return super.beforeUpdateInsertAction();
 	}
-	/** 
+	/**
 	 重写基类方法
 	*/
 	@Override
@@ -3974,10 +3988,10 @@ public class Flow extends bp.en.EntityNoName
 		map.AddTBString(FlowAttr.SDTOfFlowRoleSQL, null, "流程计划完成日期计算规则SQL", false, false, 0, 200, 10);
 
 
-		// add 2013-01-01. 
+		// add 2013-01-01.
 		map.AddTBString(FlowAttr.PTable, null, "流程数据存储主表", true, false, 0, 50, 10);
 
-		// add 2019.11.07   
+		// add 2019.11.07
 		map.AddTBInt(FlowAttr.FlowDevModel, 0, "设计模式", true, false);
 		map.AddTBString(FlowAttr.FrmUrl, null, "表单信息", true, false, 0, 150, 10, true);
 
@@ -3988,7 +4002,7 @@ public class Flow extends bp.en.EntityNoName
 		// add 2013-02-05.
 		map.AddTBString(FlowAttr.TitleRole, null, "标题生成规则", true, false, 0, 90, 10, true);
 		map.AddTBString(FlowAttr.TitleRoleNodes, null, "生成标题的节点", true, false, 0, 300, 10, true);
-		// add 2013-02-14 
+		// add 2013-02-14
 		map.AddTBString(FlowAttr.FlowMark, null, "流程标记", true, false, 0, 50, 10);
 		map.AddTBString(FlowAttr.FlowEventEntity, null, "FlowEventEntity", true, false, 0, 100, 10, true);
 		map.AddTBInt(FlowAttr.GuestFlowRole, 0, "是否是客户参与流程？", true, false);
@@ -4026,7 +4040,7 @@ public class Flow extends bp.en.EntityNoName
 
 		map.AddTBInt(FlowAttr.IsDBTemplate, 0, "是否启用数据模版？", true, false);
 
-		//批量发起 add 2013-12-27. 
+		//批量发起 add 2013-12-27.
 		map.AddTBInt(FlowAttr.IsBatchStart, 0, "是否可以批量发起", true, false);
 		map.AddTBString(FlowAttr.BatchStartFields, null, "批量发起字段(用逗号分开)", true, false, 0, 200, 10, true);
 		//map.AddTBInt(FlowAttr.IsAutoSendSubFlowOver, 0, "(当前节点为子流程时)是否检查所有子流程完成后父流程自动发送", true, true);
@@ -4082,10 +4096,10 @@ public class Flow extends bp.en.EntityNoName
 
 
 		///#region  公共方法
-	/** 
+	/**
 	 创建索引
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String CreateIndex() throws Exception {
 		// 为track表创建索引.  FID, WorkID
@@ -4095,10 +4109,10 @@ public class Flow extends bp.en.EntityNoName
 
 		return "流程[" + this.getNo() + "." + this.getName() + "]索引创建成功.";
 	}
-	/** 
+	/**
 	 删除数据.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoDelData() throws Exception {
 
@@ -4214,7 +4228,7 @@ public class Flow extends bp.en.EntityNoName
 		return flow.getNo();
 	}
 
-	/** 
+	/**
 	 检查报表
 	*/
 	public final void CheckRpt() throws Exception {
@@ -4231,7 +4245,7 @@ public class Flow extends bp.en.EntityNoName
 			this.setOrgNo(WebUser.getOrgNo());
 		}
 
-		//清空WF_Emp中的StartFlow 
+		//清空WF_Emp中的StartFlow
 		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
 		{
 			DBAccess.RunSQL("UPDATE  WF_Emp Set StartFlows ='' ");
@@ -4243,10 +4257,10 @@ public class Flow extends bp.en.EntityNoName
 
 		return super.beforeInsert();
 	}
-	/** 
+	/**
 	 更新之前做检查
-	 
-	 @return 
+
+	 @return
 	*/
 	@Override
 	protected boolean beforeUpdate() throws Exception
@@ -4271,10 +4285,10 @@ public class Flow extends bp.en.EntityNoName
 		String sql = "UPDATE WF_Flow SET Ver='" + DataType.getCurrentDateTimess() + "' WHERE No='" + flowNo + "'";
 		DBAccess.RunSQL(sql);
 	}
-	/** 
+	/**
 	 删除功能.
-	 
-	 @return 
+
+	 @return
 	*/
 	@Override
 	protected boolean beforeDelete() throws Exception
@@ -4314,7 +4328,10 @@ public class Flow extends bp.en.EntityNoName
 		int num = DBAccess.RunSQLReturnValInt(sql);
 		if (num != 0)
 		{
-			return "err@该流程下有未完成的流程【" + num + "】个您不能删除，可以通过如下SQL查询:" + sql;
+			String info= "info@该流程下有未完成的流程【" + num + "】个您不能删除，可以通过如下SQL查询:" + sql + "";
+			info += " @如果确实需要删除该流程，请执行删除语句:DELETE FROM WF_GenerWorkerlist WHERE IsPass=0 AND FK_Flow='" + this.getNo() + "' ";
+			info += " @或者到：流程属性、流程运维、查询出来流程并删除掉他们。";
+			return info;
 		}
 
 		//检查流程有没有版本管理？
@@ -4330,14 +4347,16 @@ public class Flow extends bp.en.EntityNoName
 
 		sql = "";
 		//sql = " DELETE FROM WF_chofflow WHERE FK_Flow='" + this.getNo() + "'";
-		sql += "@ DELETE FROM WF_GenerWorkerlist WHERE FK_Flow='" + this.getNo() + "'";
-		sql += "@ DELETE FROM  WF_GenerWorkFlow WHERE FK_Flow='" + this.getNo() + "'";
-		sql += "@ DELETE FROM  WF_Cond WHERE RefFlowNo='" + this.getNo() + "'";
+		//sql += "@ DELETE FROM WF_GenerWorkerlist WHERE FK_Flow='" + this.No + "'";
+		//sql += "@ DELETE FROM  WF_GenerWorkFlow WHERE FK_Flow='" + this.No + "'";
+		sql += "@ DELETE FROM WF_GenerWorkerlist WHERE FK_Node IN (SELECT NodeID From WF_Node WHERE FK_Flow='" + this.getNo() + "')";
+		sql += "@ DELETE FROM WF_GenerWorkFlow WHERE FK_Node IN (SELECT NodeID From WF_Node WHERE FK_Flow='" + this.getNo() + "')";
+		sql += "@ DELETE FROM WF_Cond WHERE RefFlowNo='" + this.getNo() + "'";
 		//删除节点事件
 		sql += "@ DELETE FROM  Sys_FrmEvent WHERE RefFlowNo='" + this.getNo() + "'";
 
 		//删除消息配置.
-		sql += "@ DELETE FROM WF_PushMsg WHERE FK_Flow='" + this.getNo() + "'";
+		sql += "@ DELETE FROM WF_PushMsg WHERE FlowNo='" + this.getNo() + "'";
 
 		// 删除角色节点。
 		sql += "@ DELETE FROM WF_NodeStation WHERE FK_Node IN (SELECT NodeID FROM WF_Node WHERE FK_Flow='" + this.getNo() + "')";
@@ -4425,7 +4444,7 @@ public class Flow extends bp.en.EntityNoName
 		// 执行录制的sql scripts.
 		DBAccess.RunSQLs(sql);
 
-		//清空WF_Emp中的StartFlow 
+		//清空WF_Emp中的StartFlow
 
 		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
 		{
@@ -4443,13 +4462,13 @@ public class Flow extends bp.en.EntityNoName
 
 		return "执行成功.";
 	}
-	/** 
+	/**
 	 向上移动
 	*/
 	public final void DoUp() throws Exception {
 		this.DoOrderUp(FlowAttr.FK_FlowSort, this.getFlowSortNo(), FlowAttr.Idx);
 	}
-	/** 
+	/**
 	 向下移动
 	*/
 	public final void DoDown() throws Exception
@@ -4461,10 +4480,10 @@ public class Flow extends bp.en.EntityNoName
 
 
 		///#region 版本管理.
-	/** 
+	/**
 	 创建新版本.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String VerCreateNew()
 	{
@@ -4499,10 +4518,10 @@ public class Flow extends bp.en.EntityNoName
 		DBAccess.RunSQL("UPDATE  WF_Emp Set StartFlows =''");
 		return "";
 	}
-	/** 
+	/**
 	 设置当前的版本为新版本.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String VerSetCurrentVer() throws Exception {
 		String sql = "SELECT FK_FlowSort,No FROM WF_Flow WHERE PTable='" + this.getPTable() + "' AND FK_FlowSort!='' ";
@@ -4528,10 +4547,10 @@ public class Flow extends bp.en.EntityNoName
 
 		return "info@设置成功.";
 	}
-	/** 
+	/**
 	 获得版本列表.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String VerGenerVerList() throws Exception {
 		//if (this.FlowSortNo.equals("") == true)

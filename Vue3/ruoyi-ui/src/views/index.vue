@@ -50,9 +50,8 @@
  <li>配置参数丰富，支持流程的基础功能：前进、后退、转向、转发、撤销、抄送、挂起、草稿、任务池共享，也支持高级功能取回审批、项目组、外部用户等等。</li>
 </ol>
 </ul>
-
-        </p>
-      </el-col>
+   </p>
+</el-col>
 
       <el-col :sm="24" :lg="12" style="padding-left: 50px">
         <el-row>
@@ -95,40 +94,10 @@
           </el-col>
         </el-row>
         <el-row>
-          <el-col :span="6">
-            <h4>A类</h4>
-            <ul>
-              <li>海南航空</li>
-              <li>中船</li>
-              <li>陕汽重卡</li>
-              <li>山东省国土资源厅</li>
-              <li>华电国际</li>
-              <li>江苏山东吉林测绘院</li>
-              <li>厦门证券</li>
-              <li>天业集团</li>
-              <li>天津港</li>
-              <li>宁波港</li>
-            </ul>
+          <el-col :span="12">
+            <img src="@/assets/images/case.png" alt="light" style="width:100%">
           </el-col>
-          <el-col :span="6">
-            <h4>B类</h4>
-            <ul>
-              <li>欧派集团</li>
-              <li>天宇集团</li>
-              <li>浙商银行</li>
-              <li>华夏银行</li>
-              <li>中国银行</li>
-              <li>中化集团</li>
-              <li>中泰证券</li>
-              <li>中国石油</li>
-              <li>国家铁路局</li>
-              <li>国家海事局</li>
-              <li>国家海关</li>
-              <li>政府</li>
-              <li>bu队</li>
-              <li>西门子</li>
-            </ul>
-          </el-col>
+
         </el-row>
       </el-col>
     </el-row>
@@ -156,8 +125,10 @@ export default {
 <style scoped lang="scss">
 .content{
   li{
-    margin:5px 0;
-  }
+    margin:12px 0;
+    font-size: 14px;
+  };
+
 }
 .home {
   blockquote {
@@ -218,6 +189,9 @@ export default {
       margin-inline-end: 0;
       padding-inline-start: 40px;
     }
+  }
+  .el-col-12{
+    width: 100%;
   }
 }
 </style>

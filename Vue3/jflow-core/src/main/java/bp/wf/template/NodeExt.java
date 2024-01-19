@@ -1138,7 +1138,7 @@ public class NodeExt extends Entity
 		return "../../Admin/Cond2020/List.htm?CondType=" + CondType.Node.getValue() + "&FK_Flow=" + this.getFlowNo() + "&FK_Node=" + this.getNodeID() + "&ToNodeID=" + this.getNodeID();
 	}
 	/** 
-	 设计傻瓜表单
+	 设计经典表单
 	 
 	 @return 
 	*/

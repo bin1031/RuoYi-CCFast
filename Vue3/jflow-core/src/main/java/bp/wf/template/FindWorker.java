@@ -9,7 +9,7 @@ import bp.wf.CCFormAPI;
 
 import java.util.*;
 
-/** 
+/**
  找人规则
 */
 public class FindWorker
@@ -616,7 +616,7 @@ public class FindWorker
 			///#region 按照上一个节点表单指定字段的人员处理。
 		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByPreviousNodeFormEmpsField)
 		{
-			// 为河南安防增加接受人规则按从表获取. 
+			// 为河南安防增加接受人规则按从表获取.
 			int A5DataFrom = town.getHisNode().GetParaInt("A5DataFrom", 0);
 			// 检查接受人员规则,是否符合设计要求.
 			String specEmpFields = town.getHisNode().getDeliveryParas();
@@ -781,7 +781,7 @@ public class FindWorker
 			//获得角色信息.
 			String stas = "";
 
-			//获取接受人并格式化接受人, 
+			//获取接受人并格式化接受人,
 			if (dtVals.Rows.size() > 0)
 			{
 				for (DataRow dr : dtVals.Rows)
@@ -1182,7 +1182,7 @@ public class FindWorker
 				String deptNo = dtDepts.Rows.get(0).getValue(0).toString();
 				while (true)
 				{
-					String mysql = "SELECT FK_Emp FROM Port_DeptEmpStation A WHERE FK_Station IN (" + sqlStations + ")  FK_Dept='" + deptNo + "'";
+					String mysql = "SELECT FK_Emp FROM Port_DeptEmpStation A WHERE FK_Station IN (" + sqlStations + ") AND FK_Dept='" + deptNo + "'";
 					dt = DBAccess.RunSQLReturnTable(mysql);
 					if (dt.Rows.size() == 0)
 					{
@@ -1549,8 +1549,25 @@ public class FindWorker
 			}*/
 			return dt;
 		}
+		///#region 发送连续多级主管 - 指定角色模式 模式分为两种情况，先实现审批终点是角色的情况,另外一种通讯录模式没有实现
+		//ByMLeaderRole
+
+		if(town.getHisNode().getHisDeliveryWay()== DeliveryWay.ByMLeaderRole)
+		{
+			//当前人员身份 sf
+			Hashtable sf = GetEmpDeptBySFModel();
+			empNo = sf.get("EmpNo").toString();
+			sql = "SELECT Leader as FK_Emp FROM Port_Emp WHERE No='" + empNo + "'";
+			dt = DBAccess.RunSQLReturnTable(sql);
+			String stringLeader= dt.Rows.get(0).getValue(0).toString();
+			boolean isNoLeader=DataType.IsNullOrEmpty(stringLeader);
+			if(isNoLeader)
+				throw new Exception("请设置您的直属领导。");
+			else
+				return dt;
 
 
+		}
 
 
 		/* 如果执行节点 与 接受节点角色集合一致 */
@@ -1802,10 +1819,10 @@ public class FindWorker
 			}
 			return ht;
 		}
-	/** 
+	/**
 	 找部门的领导
-	 
-	 @return 
+
+	 @return
 	*/
 	private DataTable ByDeptLeader() throws Exception {
 
@@ -1845,10 +1862,10 @@ public class FindWorker
 
 			throw new Exception("err@没有判断的身份模式.");
 		}
-	/** 
+	/**
 	 找部门的分管领导
-	 
-	 @return 
+
+	 @return
 	*/
 // C# TO JAVA CONVERTER TASK: Local functions are not converted by C# to Java Converter:
 	private DataTable ByDeptShipLeader() throws Exception {
@@ -1989,12 +2006,12 @@ public class FindWorker
 			}
 			return dt;
 		}
-	/** 
+	/**
 	 获得指定部门下是否有该角色的人员.
-	 
+
 	 @param deptNo 部门编号
 	 @param empNo 人员编号
-	 @return 
+	 @return
 	*/
 	public DataTable Func_GenerWorkerList_SpecDept(String deptNo, String empNo) throws Exception {
 		String sql;
@@ -2019,12 +2036,12 @@ public class FindWorker
 		DataTable dt = DBAccess.RunSQLReturnTable(ps);
 		return dt;
 	}
-	/** 
+	/**
 	 获得本部门的人员
-	 
+
 	 @param deptNo
 	 @param empNo
-	 @return 
+	 @return
 	*/
 	public DataTable Func_GenerWorkerList_SpecDept_SameLevel(String deptNo, String empNo) throws Exception {
 		String sql;

@@ -1,0 +1,2 @@
+import{d as a,o,e as c,h as e,t,dU as _,dV as d,aT as l}from"./index-b8da3477.js";const n=s=>(_("data-v-50a33987"),s=s(),d(),s),i={class:"container"},p={class:"title"},r=n(()=>e("div",{class:"divider"},null,-1)),u={class:"result-code"},m=a({__name:"ResultMsg",props:{customParams:{type:Object,default:()=>({title:"Result",msg:""})}},setup(s){return(h,v)=>(o(),c("div",i,[e("div",p,t(s.customParams.title),1),r,e("pre",u,"        "+t(s.customParams.msg)+`
+    `,1)]))}});const f=l(m,[["__scopeId","data-v-50a33987"]]);export{f as default};

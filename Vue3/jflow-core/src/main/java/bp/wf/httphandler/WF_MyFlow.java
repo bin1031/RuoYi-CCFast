@@ -1,6 +1,7 @@
 package bp.wf.httphandler;
 
 import bp.da.*;
+import bp.difference.handler.CommonUtils;
 import bp.sys.*;
 import bp.tools.AesEncodeUtil;
 import bp.web.*;
@@ -804,7 +805,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase
 
 		if (frmtype == NodeFormType.FoolForm && this.getItIsMobile() == false)
 		{
-			/*如果是傻瓜表单，就转到傻瓜表单的解析执行器上。*/
+			/*如果是经典表单，就转到经典表单的解析执行器上。*/
 			String url = "MyFlowGener.htm";
 			if (this.getItIsMobile())
 			{
@@ -2445,12 +2446,59 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase
 		}
 		return StringHelper.trimEnd(Nos, ',');
 	}
+
+	/**
+	 * 获取调整数据的修改日志
+	 * @return
+	 */
+	public final String GetWriteTrack()
+	{
+		String dbStr = SystemConfig.getAppCenterDBVarStr();
+		Paras ps = new Paras();
+		ps.SQL = "SELECT * FROM ND" + Integer.parseInt(this.getFlowNo()) + "Track WHERE ActionType=" + dbStr + "ActionType AND WorkID=" + dbStr + "WorkID AND NDFrom=" + dbStr + "NDFrom";
+		ps.Add("ActionType", 100);
+		ps.Add("WorkID", this.getWorkID());
+		ps.Add("NDFrom", this.getNodeID());
+		DataTable dt = DBAccess.RunSQLReturnTable(ps);
+		return bp.tools.Json.ToJson(dt);
+	}
+
+	/**
+	 * 保存并记录日志
+	 * @return
+	 */
+	public final String SaveWriteTrack() {
+
+		Save();
+
+		try{
+			Flow fl = new Flow(this.getFlowNo());
+			Node nd = new Node(this.getNodeID());
+			String msg = bp.wf.Glo.multilingual("用戶 [{0}] 在 [{1}] 修改了 [{2}] 流程 [{3}] 节点的数据，业务编号为[" + this.getWorkID() + "]", "WF_MyFlow", "save", this.GetRequestVal("TB_Rec"), DataType.getCurrentDateTimess(), fl.getName(), nd.getName());
+			//记录表单数据
+			StringBuilder nodeData = new StringBuilder();
+			java.util.Map<String, String> formData = getFormData();
+
+			for (java.util.Map.Entry<String, String> entry : formData.entrySet()) {
+				String key = entry.getKey();
+				String value = entry.getValue();
+				nodeData.append("@").append(key).append("=").append(value);
+			}
+
+			//记录调整数据的日志
+			bp.wf.Dev2Interface.WriteTrack(this.getFlowNo(), nd.getNodeID(), nd.getName(), this.getWorkID(), this.getFID(), msg, ActionType.Info, null, null, null ,null, null, null, null, null, null, nodeData.toString());
+		} catch (Exception ex){
+			return "err@保存后记录日志出现错误:" + ex.getMessage();
+		}
+
+        return "保存成功";
+	}
 	/** 
 	 保存
 	 
 	 @return 
 	*/
-	public final String Save() throws Exception {
+	public final String Save() {
 		try
 		{
 			String str = Dev2Interface.Node_SaveWork(this.getWorkID(), this.GetMainTableHT(), null);
@@ -2467,7 +2515,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase
 			}
 			return str;
 		}
-		catch (RuntimeException ex)
+		catch (Exception ex)
 		{
 			return "err@保存失败:" + ex.getMessage();
 		}

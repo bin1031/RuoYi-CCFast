@@ -5,6 +5,7 @@ import java.math.BigDecimal;
 import java.net.HttpURLConnection;
 import java.net.MalformedURLException;
 import java.net.URL;
+import java.net.URLEncoder;
 import java.text.DateFormat;
 import java.text.DecimalFormat;
 import java.text.ParseException;
@@ -602,6 +603,20 @@ public class DataType {
             if (!url.contains("http")) {
                 String temp_url = url.substring(1, url.length()).replace(".aspx", ".jsp");
                 url = Glo.getCCFlowAppPath() + temp_url;
+            }
+            if(url.indexOf("?")!=-1){
+                String[] strs = url.split("[?]");
+                String urlExt = strs[0]+"?1=1";
+                String para = strs[1];
+                String[] paras = para.split("&");
+                for(String str: paras){
+                    String[] item = str.split("=");
+                    if(item.length==1 || DataType.IsNullOrEmpty(item[1])==true)
+                        urlExt+="&"+item[0]+"=";
+                    else
+                        urlExt+="&"+item[0]+"="+ URLEncoder.encode(item[1], "UTF-8");
+                }
+                url = urlExt;
             }
             // xiaozhoupeng 20150106 update End
             URL ul = new URL(url);
@@ -2219,7 +2234,7 @@ public class DataType {
      /**
      * JSON符串转Hashtable
      * @param jsonString
-     * @return 
+     * @return
      */
     public static Hashtable ToHashtable(String jsonString){
         Hashtable<String, Object> hashtable = new Hashtable<>();

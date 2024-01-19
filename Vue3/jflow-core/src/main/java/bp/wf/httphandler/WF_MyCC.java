@@ -439,7 +439,7 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 
 
 			///#region 内置表单类型的判断.
-		/*如果是傻瓜表单，就转到傻瓜表单的解析执行器上，为软通动力改造。*/
+		/*如果是经典表单，就转到经典表单的解析执行器上，为软通动力改造。*/
 		if (this.getWorkID() == 0)
 		{
 			currWK = this.getCurrFlow().NewWork();
@@ -448,7 +448,7 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 
 		if (frmtype == NodeFormType.FoolTruck)
 		{
-			/*如果是傻瓜表单，就转到傻瓜表单的解析执行器上，为软通动力改造。*/
+			/*如果是经典表单，就转到经典表单的解析执行器上，为软通动力改造。*/
 			if (this.getWorkID() == 0)
 			{
 				currWK = this.getCurrFlow().NewWork();
@@ -482,7 +482,7 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 
 		if (frmtype == NodeFormType.FoolForm && this.getItIsMobile() == false)
 		{
-			/*如果是傻瓜表单，就转到傻瓜表单的解析执行器上。*/
+			/*如果是经典表单，就转到经典表单的解析执行器上。*/
 			if (this.getWorkID() == 0)
 			{
 				currWK = this.getCurrFlow().NewWork();

@@ -18,7 +18,9 @@ import java.lang.reflect.Method;
 import java.math.BigDecimal;
 import java.net.URLDecoder;
 import java.util.Enumeration;
+import java.util.HashMap;
 import java.util.Hashtable;
+import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 public abstract class DirectoryPageBase {
@@ -867,7 +869,23 @@ public abstract class DirectoryPageBase {
 		return ContextHolderUtils.getResponse();
 	}
 
+	/**
+	 * 获取请求的表单数据
+	 * @return FormData
+	 */
+	public static Map<String, String> getFormData() {
+		HttpServletRequest request = ContextHolderUtils.getRequest();
+		Map<String, String> formData = new HashMap<>();
+		Enumeration<String> parameterNames = request.getParameterNames();
 
+		while (parameterNames.hasMoreElements()) {
+			String paramName = parameterNames.nextElement();
+			String paramValue = request.getParameter(paramName);
+			formData.put(paramName, paramValue);
+		}
+
+		return formData;
+	}
 
 	public final int getIsWap() {
 		if(ContextHolderUtils.getRequest().getParameter("IsWap")==null)

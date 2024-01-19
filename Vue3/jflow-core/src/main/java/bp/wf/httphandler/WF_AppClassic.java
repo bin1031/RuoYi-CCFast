@@ -360,7 +360,8 @@ public class WF_AppClassic extends bp.difference.handler.DirectoryPageBase
 		ht.put("Start", DBAccess.RunSQLReturnValInt("SELECT COUNT(WorkID) FROM WF_GenerWorkFlow WHERE WFState > 1  AND Starter='" + WebUser.getNo() + "'")); //实例数.
 
 		//逾期.
-		ht.put("OverTime", DBAccess.RunSQLReturnValInt("SELECT COUNT(WorkID) FROM WF_GenerWorkFlow WHERE WFState=3 AND WFSta=1 ")); //实例数.
+//		ht.put("OverTime", DBAccess.RunSQLReturnValInt("SELECT COUNT(WorkID) FROM WF_GenerWorkFlow WHERE WFState=3 AND WFSta=1 ")); //实例数.
+		ht.put("OverTime", DBAccess.RunSQLReturnValInt("SELECT COUNT(WorkID) FROM WF_GenerWorkFlow WHERE WFState=2 AND WFSta=0 AND SDTOfNode < CURDATE() ")); //实例数.
 
 		//退回数
 		ht.put("ReturnNum", DBAccess.RunSQLReturnValInt("SELECT COUNT(WorkID) FROM WF_GenerWorkFlow WHERE WFState = 5  AND TodoEmps LIKE '%" + WebUser.getNo() + ",%'"));

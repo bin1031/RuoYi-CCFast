@@ -289,7 +289,7 @@ public class EnCfg extends EntityNoName
 		map.AddGroupAttr("双击/单击行的配置");
 		String cfg = "@0=En.htm 实体与实体相关功能编辑器";
 		cfg += "@1=EnOnly.htm 实体编辑器";
-		cfg += "@2=/CCForm/FrmGener.htm 傻瓜表单解析器";
+		cfg += "@2=/CCForm/FrmGener.htm 经典表单解析器";
 		cfg += "@3=/CCForm/FrmGener.htm 自由表单解析器";
 		cfg += "@9=自定义URL";
 		map.AddDDLSysEnum("SearchUrlOpenType", 0, "双击/单击行打开内容", true, true, "SearchUrlOpenType", cfg);
@@ -333,7 +333,7 @@ public class EnCfg extends EntityNoName
 		map.AddRefMethod(rm);
 
 		rm = new RefMethod();
-		rm.Title = "启用傻瓜表单设计器";
+		rm.Title = "启用经典表单设计器";
 		rm.ClassMethodName = this.toString() + ".DesignerFool()";
 		rm.refMethodType = RefMethodType.LinkeWinOpen;
 		map.AddRefMethod(rm);

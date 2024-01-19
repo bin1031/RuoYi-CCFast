@@ -155,8 +155,8 @@ public class MapAttrEnum extends EntityMyPK
 			///#endregion 基本属性.
 
 
-			///#region 傻瓜表单。
-		map.AddGroupAttr("傻瓜表单");
+			///#region 经典表单。
+		map.AddGroupAttr("经典表单");
 		//单元格数量 2013-07-24 增加。
 		map.AddDDLSysEnum(MapAttrAttr.ColSpan, 1, "单元格数量", true, true, "ColSpanAttrDT", "@1=跨1个单元格@2=跨2个单元格@3=跨3个单元格@4=跨4个单元格");
 
@@ -174,7 +174,7 @@ public class MapAttrEnum extends EntityMyPK
 		//CCS样式
 		map.AddDDLSQL(MapAttrAttr.CSSCtrl, "0", "自定义样式", MapAttrString.getSQLOfCSSAttr(), true);
 
-			///#endregion 傻瓜表单。
+			///#endregion 经典表单。
 
 
 			///#region 基本功能.

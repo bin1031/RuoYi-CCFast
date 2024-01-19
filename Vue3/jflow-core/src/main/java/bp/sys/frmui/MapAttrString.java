@@ -178,16 +178,16 @@ public class MapAttrString extends EntityMyPK
 			///#endregion 基本字段信息.
 
 
-			///#region 傻瓜表单
-		map.AddGroupAttr("傻瓜表单");
+			///#region 经典表单
+		map.AddGroupAttr("经典表单");
 
 		//单元格数量 2013-07-24 增加
 		map.AddDDLSysEnum(MapAttrAttr.ColSpan, 1, "TextBox单元格数量", true, true, "ColSpanAttrDT", "@1=跨1个单元格@2=跨2个单元格@3=跨3个单元格@4=跨4个单元格@5=跨5个单元格@6=跨6个单元格");
-		map.SetHelperAlert(MapAttrAttr.ColSpan, "对于傻瓜表单有效: 标识该字段TextBox横跨的宽度,占的单元格数量.");
+		map.SetHelperAlert(MapAttrAttr.ColSpan, "对于经典表单有效: 标识该字段TextBox横跨的宽度,占的单元格数量.");
 
 		//文本占单元格数量
 		map.AddDDLSysEnum(MapAttrAttr.LabelColSpan, 1, "Label单元格数量", true, true, "ColSpanAttrString", "@1=跨1个单元格@2=跨2个单元格@3=跨3个单元格@4=跨4个单元格@5=跨6个单元格@6=跨6个单元格");
-		map.SetHelperAlert(MapAttrAttr.LabelColSpan, "对于傻瓜表单有效: 标识该字段Lable，标签横跨的宽度,占的单元格数量.");
+		map.SetHelperAlert(MapAttrAttr.LabelColSpan, "对于经典表单有效: 标识该字段Lable，标签横跨的宽度,占的单元格数量.");
 
 		//文本跨行
 		map.AddTBInt(MapAttrAttr.RowSpan, 1, "行数", true, false);
@@ -196,7 +196,7 @@ public class MapAttrString extends EntityMyPK
 		map.AddDDLSQL(MapAttrAttr.GroupID, 0, "显示的分组", MapAttrString.getSQLOfGroupAttr(), true);
 
 		map.AddTBInt(MapAttrAttr.Idx, 0, "顺序号", true, false);
-		map.SetHelperAlert(MapAttrAttr.Idx, "对傻瓜表单有效:用于调整字段在同一个分组中的顺序.");
+		map.SetHelperAlert(MapAttrAttr.Idx, "对经典表单有效:用于调整字段在同一个分组中的顺序.");
 
 		map.AddTBString(MapAttrAttr.ICON, null, "图标", true, false, 0, 50, 20, true);
 
@@ -215,7 +215,7 @@ public class MapAttrString extends EntityMyPK
 		map.AddDDLSQL("CSSLabel", "0", "标签样式", MapAttrString.getSQLOfCSSAttr(), true);
 		map.AddDDLSQL(MapAttrAttr.CSSCtrl, "0", "控件样式", MapAttrString.getSQLOfCSSAttr(), true);
 
-			///#endregion 傻瓜表单.
+			///#endregion 经典表单.
 
 
 			///#region 基本功能.

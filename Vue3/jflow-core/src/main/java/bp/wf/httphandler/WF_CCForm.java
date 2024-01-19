@@ -1673,7 +1673,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 			{
 				DataTable mddt = ds.GetTableByName("Sys_MapData");
 				mddt.Rows.get(0).setValue("AtPara",mddt.Rows.get(0).getValue("AtPara")+ "@MainFrmID=" + this.getFrmID());
-				//如果是傻瓜表单
+				//如果是经典表单
 				if (md.getHisFrmType() == FrmType.FoolForm)
 				{
 					DataTable athdt = ds.GetTableByName("Sys_FrmAttachment");
@@ -1910,7 +1910,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 					fnc.SetValByKey(FTCAttr.FTC_H, refFnc.GetValFloatByKey(FTCAttr.FTC_H));
 					if (md.getHisFrmType() == FrmType.FoolForm)
 					{
-						//判断是否是傻瓜表单，如果是，就要判断该傻瓜表单是否有审核组件groupfield ,没有的话就增加上.
+						//判断是否是经典表单，如果是，就要判断该经典表单是否有审核组件groupfield ,没有的话就增加上.
 						DataTable gf = ds.GetTableByName("Sys_GroupField");
 						boolean isHave = false;
 						for (DataRow dr : gf.Rows)
@@ -1955,7 +1955,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 					//如果启用了审核组件，并且 节点表单与当前一致。
 					if (md.getHisFrmType() == FrmType.FoolForm || md.getHisFrmType() == FrmType.WPSFrm)
 					{
-						//判断是否是傻瓜表单，如果是，就要判断该傻瓜表单是否有审核组件groupfield ,没有的话就增加上.
+						//判断是否是经典表单，如果是，就要判断该经典表单是否有审核组件groupfield ,没有的话就增加上.
 						DataTable gf = ds.GetTableByName("Sys_GroupField");
 						boolean isHave = false;
 						for (DataRow dr : gf.Rows)
@@ -4907,7 +4907,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 							}
 							if (isHavel == false) {
 								errMsg += "@数据格式不规范,第(" + i + ")行，列(" + attr.getDesc() + ")，数据(" + val
-										+ ")不符合格式,改值没有在枚举列表里.";
+										+ ")不符合格式,该值没有在枚举列表里.";
 								val = attr.getDefaultVal().toString();
 							}
 							break;
@@ -4930,7 +4930,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 							}
 							if (isHavelIt == false)
 								errMsg += "@数据格式不规范,第(" + i + ")行，列(" + attr.getDesc() + ")，数据(" + val
-										+ ")不符合格式,改值没有在外键数据列表里.";
+										+ ")不符合格式,该值没有在外键数据列表里.";
 							break;
 						default:
 							break;
@@ -5070,7 +5070,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 							}
 							if (isHavel == false)
 							{
-								errMsg += "@数据格式不规范,第(" + i + ")行，列(" + attr.getDesc() + ")，数据(" + val + ")不符合格式,改值没有在枚举列表里.";
+								errMsg += "@数据格式不规范,第(" + i + ")行，列(" + attr.getDesc() + ")，数据(" + val + ")不符合格式,该值没有在枚举列表里.";
 								val = attr.getDefaultVal().toString();
 							}
 							break;
@@ -5099,7 +5099,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 							}
 							if (isHavelIt == false)
 							{
-								errMsg += "@数据格式不规范,第(" + i + ")行，列(" + attr.getDesc() + ")，数据(" + val + ")不符合格式,改值没有在外键数据列表里.";
+								errMsg += "@数据格式不规范,第(" + i + ")行，列(" + attr.getDesc() + ")，数据(" + val + ")不符合格式,该值没有在外键数据列表里.";
 							}
 							break;
 						default:

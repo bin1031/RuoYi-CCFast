@@ -13,14 +13,14 @@ import java.io.*;
 import java.nio.file.*;
 import java.time.*;
 
-/** 
+/**
  映射基础
 */
 public class MapData extends EntityNoName
 {
 
 		///#region entity 相关属性(参数属性)
-	/** 
+	/**
 	 属性ens
 	*/
 	public final String getEnsName()  {
@@ -29,7 +29,7 @@ public class MapData extends EntityNoName
 	public final void setEnsName(String value)  {
 		this.SetPara(MapDataAttr.EnsName, value);
 	}
-	/** 
+	/**
 	 是不是加密，为铁路局增加.
 	*/
 	public final boolean getItIsJM() {
@@ -43,7 +43,7 @@ public class MapData extends EntityNoName
 
 
 		///#region 报表属性(参数方式存储).
-	/** 
+	/**
 	 是否关键字查询
 	*/
 	public final boolean getItIsSearchKey() {
@@ -52,7 +52,7 @@ public class MapData extends EntityNoName
 	public final void setItIsSearchKey(boolean value)  {
 		this.SetPara(MapDataAttr.IsSearchKey, value);
 	}
-	/** 
+	/**
 	 时间段查询方式
 	*/
 	public final DTSearchWay getDTSearchWay() {
@@ -61,7 +61,7 @@ public class MapData extends EntityNoName
 	public final void setDTSearchWay(DTSearchWay value)  {
 		this.SetPara(MapDataAttr.DTSearchWay, value.getValue());
 	}
-	/** 
+	/**
 	 查询外键枚举字段
 	*/
 	public final String getRptSearchKeys() {
@@ -70,7 +70,7 @@ public class MapData extends EntityNoName
 	public final void setRptSearchKeys(String value)  {
 		this.SetPara(MapDataAttr.RptSearchKeys, value);
 	}
-	/** 
+	/**
 	 查询key.
 	*/
 	public final String getDTSearchKey() {
@@ -84,7 +84,7 @@ public class MapData extends EntityNoName
 
 
 		///#region 外键属性
-	/** 
+	/**
 	 版本号
 	*/
 	public final int getVer2022() {
@@ -99,7 +99,7 @@ public class MapData extends EntityNoName
 	public final void setOrgNo(String value){
 		this.SetValByKey(MapDataAttr.OrgNo, value);
 	}
-	/** 
+	/**
 	 顺序号
 	*/
 	public final int getIdx()  {
@@ -109,7 +109,7 @@ public class MapData extends EntityNoName
 		this.SetValByKey(MapDataAttr.Idx, value);
 	}
 
-	/** 
+	/**
 	 框架
 	*/
 	public final MapFrames getMapFrames() throws Exception {
@@ -117,7 +117,7 @@ public class MapData extends EntityNoName
 		return ens instanceof MapFrames ? (MapFrames)ens : null;
 
 	}
-	/** 
+	/**
 	 分组字段
 	*/
 	public final GroupFields getGroupFields() throws Exception {
@@ -130,7 +130,7 @@ public class MapData extends EntityNoName
 		}
 		return obj;
 	}
-	/** 
+	/**
 	 逻辑扩展
 	*/
 	public final MapExts getMapExts() throws Exception {
@@ -145,7 +145,7 @@ public class MapData extends EntityNoName
 		//}
 		//return obj;
 	}
-	/** 
+	/**
 	 事件:
 	 1.该事件与Node,Flow,MapDtl,MapData一样的算法.
 	 2.如果一个业务逻辑有变化，其他的也要变化.
@@ -154,14 +154,14 @@ public class MapData extends EntityNoName
 		Entities ens = this.GetEntitiesAttrFromAutoNumCache(new FrmEvents(), FrmEventAttr.FrmID, this.getNo());
 		return ens instanceof FrmEvents ? (FrmEvents)ens : null;
 	}
-	/** 
+	/**
 	 从表原始属性的获取
 	*/
 	public final MapDtls getOrigMapDtls() throws Exception {
 		Entities ens = this.GetEntitiesAttrFromAutoNumCache(new MapDtls(), MapDtlAttr.FK_MapData, this.getNo(), MapDtlAttr.FK_Node, 0);
 		return ens instanceof MapDtls ? (MapDtls)ens : null;
 	}
-	/** 
+	/**
 	 查询给MapData下的所有从表数据
 	*/
 	public final MapDtls getMapDtls() throws Exception {
@@ -176,7 +176,7 @@ public class MapData extends EntityNoName
 		//}
 		//return obj;
 	}
-	/** 
+	/**
 	 枚举值
 	*/
 	public final SysEnums getSysEnums() throws Exception {
@@ -210,14 +210,14 @@ public class MapData extends EntityNoName
 	}
 
 
-	/** 
+	/**
 	 图片
 	*/
 	public final FrmImgs getFrmImgs() throws Exception {
 		Entities ens = this.GetEntitiesAttrFromAutoNumCache(new FrmImgs(), FrmImgAttr.FrmID, this.getNo());
 		return ens instanceof FrmImgs ? (FrmImgs)ens : null;
 	}
-	/** 
+	/**
 	 附件
 	*/
 	public final FrmAttachments getFrmAttachments() throws Exception {
@@ -225,7 +225,7 @@ public class MapData extends EntityNoName
 		return ens instanceof FrmAttachments ? (FrmAttachments)ens : null;
 	}
 
-	/** 
+	/**
 	 附件模板列表
 	*/
 	// public SysFileManagers sysFileManagers
@@ -238,7 +238,7 @@ public class MapData extends EntityNoName
 	//     }
 	// }
 
-	/** 
+	/**
 	 图片附件
 	*/
 	public final FrmImgAths getFrmImgAths() throws Exception {
@@ -247,14 +247,14 @@ public class MapData extends EntityNoName
 
 	}
 
-	/** 
+	/**
 	 单选按钮
 	*/
 	public final FrmRBs getFrmRBs() throws Exception {
 		Entities ens = this.GetEntitiesAttrFromAutoNumCache(new FrmRBs(), FrmRBAttr.FrmID, this.getNo());
 		return ens instanceof FrmRBs ? (FrmRBs)ens : null;
 	}
-	/** 
+	/**
 	 属性
 	*/
 	public final MapAttrs getMapAttrs() throws Exception {
@@ -292,7 +292,7 @@ public class MapData extends EntityNoName
 		this.getRow().SetValByKey("MapAttrs", null);
 		return;
 	}
-	/** 
+	/**
 	 清空缓存
 	*/
 	public final String ClearCache() throws Exception {
@@ -313,12 +313,17 @@ public class MapData extends EntityNoName
 		}
 		return "执行成功.";
 	}
+	public final void Check() throws Exception {
+		GEEntity entity = new GEEntity(this.getNo());
+		entity.CheckPhysicsTable();
+		return;
+	}
 
 		///#endregion 缓存方法.
 
 
 		///#region 基本属性.
-	/** 
+	/**
 	 事件实体
 	*/
 	public final String getFormEventEntity()  {
@@ -353,7 +358,7 @@ public class MapData extends EntityNoName
 
 
 		///#region 属性
-	/** 
+	/**
 	 物理表
 	*/
 	public final String getPTable() throws Exception {
@@ -367,7 +372,7 @@ public class MapData extends EntityNoName
 	public final void setPTable(String value){
 		this.SetValByKey(MapDataAttr.PTable, value);
 	}
-	/** 
+	/**
 	 表存储模式0=自定义表,1,指定的表,2=指定的表不能修改表结构.
 	 @周朋
 	*/
@@ -377,7 +382,7 @@ public class MapData extends EntityNoName
 	public final void setPTableModel(int value){
 		this.SetValByKey(MapDataAttr.PTableModel, value);
 	}
-	/** 
+	/**
 	 URL
 	*/
 	public final String getUrlExt()  {
@@ -411,7 +416,7 @@ public class MapData extends EntityNoName
 	public final void setHisEntityType(int value){
 		this.SetValByKey(MapDataAttr.EntityType, value);
 	}
-	/** 
+	/**
 	 表单类型名称
 	*/
 	public final String getHisFrmTypeText() {
@@ -420,7 +425,7 @@ public class MapData extends EntityNoName
 		//  SysEnum se = new SysEnum("FrmType", this.HisFrmTypeInt);
 		// return se.Lab;
 	}
-	/** 
+	/**
 	 备注
 	*/
 	public final String getNote()  {
@@ -429,7 +434,7 @@ public class MapData extends EntityNoName
 	public final void setNote(String value){
 		this.SetValByKey(MapDataAttr.Note, value);
 	}
-	/** 
+	/**
 	 是否有CA.
 	*/
 	public final boolean getItIsHaveCA() {
@@ -440,7 +445,7 @@ public class MapData extends EntityNoName
 		this.SetPara("IsHaveCA", value);
 	}
 
-	/** 
+	/**
 	是否启用装载填充
 	*/
 	public final boolean getItIsPageLoadFull() {
@@ -451,7 +456,7 @@ public class MapData extends EntityNoName
 		this.SetPara("IsPageLoadFull", value);
 	}
 
-	/** 
+	/**
 	 数据源
 	*/
 	public final String getDBSrc()  {
@@ -461,7 +466,7 @@ public class MapData extends EntityNoName
 		this.SetValByKey(MapDataAttr.DBSrc, value);
 	}
 
-	/** 
+	/**
 	 类别，可以为空.
 	*/
 	public final String getFormTreeNo()  {
@@ -470,13 +475,13 @@ public class MapData extends EntityNoName
 	public final void setFormTreeNo(String value){
 		this.SetValByKey(MapDataAttr.FK_FormTree, value);
 	}
-	/** 
+	/**
 	 类别名称
 	*/
 	public final String getFormTreeText() {
 		return DBAccess.RunSQLReturnStringIsNull("SELECT Name FROM Sys_FormTree WHERE No='" + this.getFormTreeNo() + "'", "目录错误");
 	}
-	/** 
+	/**
 	 从表集合.
 	*/
 	public final String getDtls()  {
@@ -485,7 +490,7 @@ public class MapData extends EntityNoName
 	public final void setDtls(String value){
 		this.SetValByKey(MapDataAttr.Dtls, value);
 	}
-	/** 
+	/**
 	 主键
 	*/
 	public final String getEnPK() throws Exception {
@@ -517,7 +522,7 @@ public class MapData extends EntityNoName
 		this.SetValByKey(MapDataAttr.FrmW, value);
 	}
 
-	/** 
+	/**
 	 应用类型.  0独立表单.1节点表单
 	*/
 	public final String getAppType()  {
@@ -526,7 +531,7 @@ public class MapData extends EntityNoName
 	public final void setAppType(String value){
 		this.SetValByKey(MapDataAttr.AppType, value);
 	}
-	/** 
+	/**
 	 表单body属性.
 	*/
 	public final String getBodyAttr() throws Exception {
@@ -537,7 +542,7 @@ public class MapData extends EntityNoName
 	public final void setBodyAttr(String value){
 		this.SetValByKey(MapDataAttr.BodyAttr, value);
 	}
-	/** 
+	/**
 	 流程控件s.
 	*/
 	public final String getFlowCtrls()  {
@@ -553,7 +558,7 @@ public class MapData extends EntityNoName
 	public final void setTableCol(int value){
 		this.SetValByKey(MapDataAttr.TableCol, value);
 	}
-	/** 
+	/**
 	 实体表单类型.@0=独立表单@1=单据@2=编号名称实体@3=树结构实体
 	*/
 	public final EntityType getEntityType() {
@@ -598,7 +603,7 @@ public class MapData extends EntityNoName
 		map.DTSearchWay = this.getDTSearchWay(); //日期查询方式.
 		map.DTSearchKey = this.getDTSearchKey(); //日期字段.
 
-		//是否是加密 
+		//是否是加密
 		map.ItIsJM = this.getItIsJM();
 
 		//加入外键查询字段.
@@ -630,11 +635,11 @@ public class MapData extends EntityNoName
 		}
 		return _HisEn;
 	}
-	/** 
+	/**
 	 生成实体
-	 
+
 	 @param ds
-	 @return 
+	 @return
 	*/
 	public final GEEntity GenerGEEntityByDataSet(DataSet ds) throws Exception {
 		// New 它的实例.
@@ -667,11 +672,11 @@ public class MapData extends EntityNoName
 		}
 		return en;
 	}
-	/** 
+	/**
 	 生成map.
-	 
+
 	 @param no
-	 @return 
+	 @return
 	*/
 	public static Map GenerHisMap(String no) throws Exception  {
 		if (bp.difference.SystemConfig.isDebug())
@@ -695,22 +700,22 @@ public class MapData extends EntityNoName
 			return map;
 		}
 	}
-	/** 
+	/**
 	 映射基础
 	*/
 	public MapData()
 	{
 	}
-	/** 
+	/**
 	 映射基础
-	 
+
 	 @param no 映射编号
 	*/
 	public MapData(String no) throws Exception  {
 		this.setNo(no);
 		this.Retrieve();
 	}
-	/** 
+	/**
 	 EnMap
 	*/
 	@Override
@@ -742,7 +747,7 @@ public class MapData extends EntityNoName
 		map.AddTBInt(MapDataAttr.FrmW, 900, "FrmW", true, true);
 
 		// @0=4列, @1=6 列.
-		map.AddTBInt(MapDataAttr.TableCol, 0, "傻瓜表单显示的列", true, true);
+		map.AddTBInt(MapDataAttr.TableCol, 0, "经典表单显示的列", true, true);
 
 		//Tag
 		map.AddTBString(MapDataAttr.Tag, null, "Tag", true, false, 0, 500, 20);
@@ -751,7 +756,7 @@ public class MapData extends EntityNoName
 		//map.AddTBString(MapDataAttr.FK_FrmSort, null, "表单类别", true, false, 0, 500, 20);
 		map.AddTBString(MapDataAttr.FK_FormTree, null, "表单树类别", true, false, 0, 500, 20);
 
-		// enumFrmType  @自由表单，@傻瓜表单，@嵌入式表单.  
+		// enumFrmType  @自由表单，@经典表单，@嵌入式表单.
 		map.AddDDLSysEnum(MapDataAttr.FrmType, bp.sys.FrmType.FoolForm.getValue(), "表单类型", true, false, MapDataAttr.FrmType);
 
 		map.AddTBInt(MapDataAttr.FrmShowType, 0, "表单展示方式", true, true);
@@ -793,25 +798,25 @@ public class MapData extends EntityNoName
 		this.set_enMap(map);
 		return this.get_enMap();
 	}
-	/** 
+	/**
 	 执行复制.
-	 
+
 	 @param copyToFrmID
 	 @param frmName
-	 @return 
+	 @return
 	*/
 	public final String DoCopy(String copyToFrmID, String frmName) throws Exception {
 		bp.sys.CCFormAPI.CopyFrm(this.getNo(), copyToFrmID, frmName, this.getFormTreeNo());
 		return "执行成功";
 	}
 
-	/** 
+	/**
 	 上移
 	*/
 	public final void DoUp() throws Exception {
 		this.DoOrderUp(MapDataAttr.FK_FormTree, this.getFormTreeNo(), MapDataAttr.Idx);
 	}
-	/** 
+	/**
 	 下移
 	*/
 	public final void DoOrderDown() throws Exception {
@@ -829,11 +834,11 @@ public class MapData extends EntityNoName
 			}
 		}
 	}
-	/** 
+	/**
 	 获得PTableModel=2模式下的表单，没有被使用的字段集合.
-	 
+
 	 @param frmID
-	 @return 
+	 @return
 	*/
 	public static DataTable GetFieldsOfPTableMode2(String frmID) throws Exception {
 		String pTable = "";
@@ -908,7 +913,7 @@ public class MapData extends EntityNoName
 
 		return _HisFEB;
 	}
-	/** 
+	/**
 	 升级逻辑.
 	*/
 	public final void Upgrade() throws Exception {
@@ -938,11 +943,11 @@ public class MapData extends EntityNoName
 
 			///#endregion 升级ccform控件.
 	}
-	/** 
+	/**
 	 导入数据
-	 
+
 	 @param ds
-	 @return 
+	 @return
 	*/
 	public static MapData ImpMapData(DataSet ds) throws Exception {
 		String errMsg = "";
@@ -981,9 +986,9 @@ public class MapData extends EntityNoName
 		//导入.
 		return ImpMapData(fk_mapData, ds);
 	}
-	/** 
+	/**
 	 设置表单为只读属性
-	 
+
 	 @param fk_mapdata 表单ID
 	*/
 	public static void SetFrmIsReadonly(String fk_mapdata) throws Exception {
@@ -1054,9 +1059,9 @@ public class MapData extends EntityNoName
 	}
 
 
-	/** 
+	/**
 	 导入表单
-	 
+
 	 @param specFrmID 指定的表单ID
 	 @param ds 表单数据
 	 @return
@@ -1168,7 +1173,7 @@ public class MapData extends EntityNoName
 								continue;
 							}
 
-							//编号列. 
+							//编号列.
 							String colName = dc.ColumnName.toLowerCase();
 
 							if (colName.equals("no") || colName.equals("name") || colName.equals("fk_mapdata"))
@@ -1489,7 +1494,7 @@ public class MapData extends EntityNoName
 							{
 								//判断原文件是否存在
 								String file = bp.difference.SystemConfig.getPathOfDataUser() + "CCForm/BigNoteHtmlText/" + oldMapID + ".htm";
-								//若文件存在，则复制                                  
+								//若文件存在，则复制
 								if ((new File(file)).isFile() == true)
 								{
 									String newFile = bp.difference.SystemConfig.getPathOfDataUser() + "CCForm/BigNoteHtmlText/" + specFrmID + ".htm";
@@ -1625,10 +1630,13 @@ public class MapData extends EntityNoName
 		mdNew.Update();
 		return mdNew;
 	}
-	/** 
+	/**
 	 修复map.
 	*/
 	public final void RepairMap() throws Exception {
+		RepairMap(false);
+	}
+	public final void RepairMap(boolean isDtl) throws Exception {
 		GroupFields gfs = new GroupFields();
 		gfs.Retrieve(GroupFieldAttr.FrmID, this.getNo(), GroupFieldAttr.Idx);
 		if (gfs.size() == 0)
@@ -1651,7 +1659,9 @@ public class MapData extends EntityNoName
 				GroupField gfFirst = gfs.get(0) instanceof GroupField ? (GroupField)gfs.get(0) : null;
 
 				String sqls = "";
-				//   sqls += "@UPDATE Sys_MapAttr SET GroupID=" + gfFirst.OID + "       WHERE  MyPK IN (SELECT X.MyPK FROM (SELECT MyPK FROM Sys_MapAttr       WHERE GroupID NOT IN (SELECT OID FROM Sys_GroupField WHERE FrmID='" + this.getNo() + "') or GroupID is null) AS X) AND FK_MapData='" + this.getNo() + "' ";
+				if(isDtl == true){
+					sqls += "@UPDATE Sys_MapAttr SET GroupID=" + gfFirst.getOID() + " WHERE  MyPK IN (SELECT X.MyPK FROM (SELECT MyPK FROM Sys_MapAttr WHERE GroupID NOT IN (SELECT OID FROM Sys_GroupField WHERE FrmID='" + this.getNo() + "') or GroupID is null) AS X) AND FK_MapData='" + this.getNo() + "' ";
+				}
 				sqls += "@UPDATE Sys_FrmAttachment SET GroupID=" + gfFirst.getOID() + " WHERE  MyPK IN (SELECT X.MyPK FROM (SELECT MyPK FROM Sys_FrmAttachment WHERE GroupID NOT IN (SELECT OID FROM Sys_GroupField WHERE FrmID='" + this.getNo() + "')) AS X) AND FK_MapData='" + this.getNo() + "' ";
 
 
@@ -1759,7 +1769,7 @@ public class MapData extends EntityNoName
 		this.setVer2022(1);
 		return super.beforeInsert();
 	}
-	/** 
+	/**
 	 创建MapData后插入一条版本数据
 	*/
 	@Override
@@ -1855,7 +1865,7 @@ public class MapData extends EntityNoName
 		}
 		return msg;
 	}
-	/** 
+	/**
 	 更新版本
 	*/
 	public final void UpdateVer() throws Exception {
@@ -2041,11 +2051,11 @@ public class MapData extends EntityNoName
 
 
 		///#region 与Excel相关的操作 .
-	/** 
+	/**
 	 获得Excel文件流
-	 
+
 	 @param pkValue
-	 @return 
+	 @return
 	*/
 	public final boolean ExcelGenerFile(String pkValue, RefObject<byte[]> bytes, String saveTo)
 	{
@@ -2080,9 +2090,9 @@ public class MapData extends EntityNoName
 		}
 		return true;
 	}
-	/** 
+	/**
 	 保存excel文件
-	 
+
 	 @param pkValue
 	 @param bty
 	 @param saveTo
@@ -2095,11 +2105,11 @@ public class MapData extends EntityNoName
 
 
 		///#region 与Word相关的操作 .
-	/** 
+	/**
 	 获得Excel文件流
-	 
+
 	 @param pkValue
-	 @return 
+	 @return
 	*/
 	public final void WordGenerFile(String pkValue, RefObject<byte[]> bytes, String saveTo) throws Exception {
 
@@ -2122,9 +2132,9 @@ public class MapData extends EntityNoName
 			return;
 		}
 	}
-	/** 
+	/**
 	 保存excel文件
-	 
+
 	 @param pkValue
 	 @param bty
 	*/
@@ -2134,7 +2144,7 @@ public class MapData extends EntityNoName
 
 		///#endregion 与Excel相关的操作 .
 
-	/** 
+	/**
 	 创建版本
 	*/
 	public final String CreateMapDataVer() throws Exception {

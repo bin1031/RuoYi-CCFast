@@ -57,14 +57,14 @@ public class Dev2Interface
 
 			dept.SetValByKey("Name", "部门1");
 			dept.SetValByKey("OrgNo", orgNo);
-			;
+
 			dept.Insert();
 
 			dept.SetValByKey("No", DBAccess.GenerGUID(0, null, null));
 			dept.SetValByKey("ParentNo", orgNo);
 			dept.SetValByKey("Name", "部门2");
 			dept.SetValByKey("OrgNo", orgNo);
-			;
+
 			dept.Insert();
 
 				///#endregion 创建部门.

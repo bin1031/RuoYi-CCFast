@@ -1,0 +1,11 @@
+var r=Object.defineProperty;var p=(E,u,t)=>u in E?r(E,u,{enumerable:!0,configurable:!0,writable:!0,value:t}):E[u]=t;var i=(E,u,t)=>(p(E,typeof u!="symbol"?u+"":u,t),t);import{DeadLineRole1 as e}from"./DeadLineRole1-8407bec1.js";import{PageBaseGroupEdit as F}from"./PageBaseGroupEdit-b0fff35b.js";import{Flow as m}from"./Flow-4a7dcb73.js";import"./EntityNoName-f485f310.js";import"./DataType-ddae79aa.js";import"./index-b8da3477.js";import"./ParamUtils-cdc24dd6.js";import"./SystemConfig-a07dcd42.js";import"./bignumber-cf158d26.js";import"./ParamsUtils-3cbc5822.js";import"./Entities-fd84cc12.js";import"./UAC-6ae9bc9f.js";import"./Map-1026c775.js";import"./Attrs-9d89fec0.js";import"./EnumLab-3cbd0812.js";import"./Attr-59a60237.js";import"./RefMethod-905a4353.js";import"./SearchNormal-5c7fda42.js";import"./SearchFKEnum-31a3a609.js";import"./Glo-69caf54f.js";import"./EnMapExt-8e17025c.js";import"./Group-ab70f402.js";import"./EnumLab-d43291c1.js";import"./Page-34b19d96.js";import"./BSEntity-379b4b58.js";class H extends F{constructor(){super("GPE_DeadLineRole");i(this,"Desc0",`
+  #### \u5E2E\u52A9
+   - \u4E0D\u8BBE\u7F6E\uFF0C\u6574\u4E2A\u6D41\u7A0B\u6CA1\u6709\u65F6\u95F4\u9650\u5236\u3002
+  `);i(this,"Desc1",`
+  #### \u5E2E\u52A9
+   - \u8BE5\u8BBE\u7F6E\uFF0C\u53EF\u4EE5\u4E3A\u7A7A\u3002
+   - \u7528\u6765\u9650\u5236\u8BE5\u6D41\u7A0B\u53EF\u4EE5\u5728\u4EC0\u4E48\u65F6\u95F4\u6BB5\u5185\u5B8C\u6210\u3002
+   - WF_CH \u8FD9\u4E2A\u8868\u7528\u4E8E\u5B58\u50A8\u65F6\u6548\u8003\u6838\u6570\u636E,\u60A8\u53EF\u4EE5\u4ED4\u7EC6\u7814\u7A76\u8BE5\u8868\u7684\u7ED3\u6784\u5E76\u505A\u60F3\u7528\u7684\u8003\u6838\u6570\u636E\u7684\u4F7F\u7528\u3002
+  #### \u914D\u7F6E\u56FE
+   ![\u8F93\u5165\u56FE\u7247\u8BF4\u660E](/resource/WF/Admin/AttrFlow/DeadLineRole/Img/DeadLineRole.png "\u5C4F\u5E55\u622A\u56FE.png")  
+  `);this.PageTitle="\u6D41\u7A0B\u5B8C\u6210\u65F6\u9650\u89C4\u5219"}Init(){this.entity=new m,this.KeyOfEn="DeadLineRole",this.AddGroup("A","\u6D41\u7A0B\u5B8C\u6210\u65F6\u9650\u89C4\u5219"),this.Blank("0","\u4E0D\u8BBE\u7F6E",this.Desc0),this.AddEntity("1","\u4E0D\u8BA1\u7B97\u8282\u5047\u65E5",new e,this.Desc1),this.AddEntity("2","\u8BA1\u7B97\u8282\u5047\u65E5",new e,this.Desc1)}BtnClick(t,o,B){}AfterSave(t,o){}}export{H as GPE_DeadLineRole};

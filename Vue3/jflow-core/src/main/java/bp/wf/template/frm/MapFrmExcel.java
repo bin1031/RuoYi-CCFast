@@ -191,7 +191,7 @@ public class MapFrmExcel extends EntityNoName
 		 */
 
 		rm = new RefMethod();
-		rm.Title = "启动傻瓜表单设计器";
+		rm.Title = "启动经典表单设计器";
 		rm.ClassMethodName = this.toString() + ".DoDesignerFool";
 		rm.Icon = "../../WF/Img/FileType/xlsx.gif";
 		rm.Visable = true;
@@ -507,7 +507,7 @@ public class MapFrmExcel extends EntityNoName
 		return url;
 	}
 	/** 
-	 设计傻瓜表单
+	 设计经典表单
 	 
 	 @return 
 	*/

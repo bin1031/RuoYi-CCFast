@@ -1,0 +1,1 @@
+import{c,b as r}from"./index-b8da3477.js";function u(t){let o,n=document.body;if(Reflect.has(t,"target")||Reflect.has(t,"props")){const e=t;o=e.props||{},n=e.target||document.body}else o=t;const s=c(o,void 0,!0);return[()=>{const e=r(n);e&&s.open(e)},()=>{s.close()},e=>{s.setTip(e)}]}export{u as useLoading};

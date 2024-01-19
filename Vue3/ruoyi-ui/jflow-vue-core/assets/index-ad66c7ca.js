@@ -1,0 +1,1 @@
+import{default as f}from"./BasicMenu-65449c36.js";import"./index-b8da3477.js";import"./BasicSubMenuItem-b1f1a6c3.js";import"./props-95b25e02.js";import"./BasicMenuItem-6446d228.js";import"./MenuItemContent-a474e614.js";import"./useOpenKeys-af1f5985.js";export{f as BasicMenu};

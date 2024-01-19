@@ -9,7 +9,7 @@ import bp.port.Depts;
 import bp.wf.*;
 import bp.wf.template.FlowSorts;
 
-/** 
+/**
  流程实例
 */
 public class GenerWorkFlowExt extends Entity
@@ -422,7 +422,7 @@ public class GenerWorkFlowExt extends Entity
 		}
 	}
 
-	/** 
+	/**
 	 重写基类方法
 	*/
 	@Override
@@ -584,10 +584,10 @@ public class GenerWorkFlowExt extends Entity
 
 		///#endregion
 
-	/** 
+	/**
 	 修改表单
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoEditFrm() throws Exception {
 		Node nd = new Node(this.getFK_Node());
@@ -613,19 +613,41 @@ public class GenerWorkFlowExt extends Entity
 		}
 
 	}
-	/** 
+	/**
 	 修复数据
 	 1. 当前的节点的数据不小心丢失.
 	 2. 从轨迹里把数据找到溯源到业务表里.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String RepairDataIt() throws Exception {
 		String infos = "";
 
 		Flow fl = new Flow(this.getFK_Flow());
 		Node nd = new Node(Integer.parseInt(fl.getNo() + "01"));
+		bp.wf.GERpt rpt = fl.getHisGERpt();
+		rpt.setOID(this.getWorkID());
+		int i= rpt.RetrieveFromDBSources();
+		if (i==0)
+		{
+			//没有数据就插入.
+			rpt.setFlowStartRDT(this.getRDT());
+			rpt.setTitle(this.getTitle());
+			rpt.setFlowStarter(this.getStarter());
+			rpt.setNY(DataType.getCurrentYearMonth());
+			rpt.setFlowEmps(this.getEmps());
+			rpt.setFlowEnderRDT(this.getSDTOfNode());
+			rpt.setDeptNo(this.getFK_Dept());
+			rpt.setDeptName(this.getDeptName());
+			rpt.setFlowEnder(this.getTodoEmps());
+			rpt.setFlowEndNode(this.getFK_Node());
+			rpt.setWFState(this.getWFState());
+			rpt.setFID(this.getFID());
+			rpt.SaveAsOID(this.getWorkID());
+		}
 		Work wk = nd.getHisWork();
+		wk.setOID(this.getWorkID());
+		wk.RetrieveFromDBSources();
 
 		String trackTable = "ND" + Integer.parseInt(fl.getNo()) + "Track";
 		String sql = "SELECT MyPK FROM " + trackTable + " WHERE WorkID=" + this.getWorkID() + " AND ACTIONTYPE=1 and NDFrom=" + nd.getNodeID();
@@ -635,8 +657,7 @@ public class GenerWorkFlowExt extends Entity
 			return "err@没有找到track主键。";
 		}
 
-		wk.setOID(this.getWorkID());
-		wk.RetrieveFromDBSources();
+
 
 		String json =DBAccess.GetBigTextFromDB(trackTable, "MyPK", mypk, "FrmDB") ;
 		if(DataType.IsNullOrEmpty(json)==true)
@@ -735,9 +756,9 @@ public class GenerWorkFlowExt extends Entity
 		}
 		return infos;
 	}
-	/** 
+	/**
 	 回滚
-	 
+
 	 param nodeID 节点ID
 	 param note 回滚原因
 	 @return 回滚的结果
@@ -752,30 +773,30 @@ public class GenerWorkFlowExt extends Entity
 			return "err@" + ex.getMessage();
 		}
 	}
-	/** 
+	/**
 	 修改轨迹
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoEditTrack()throws Exception
 	{
 		return "../../Admin/AttrFlow/EditTrack.htm?WorkID=" + this.getWorkID() + "&FID=" + this.getFID() + "&FK_Flow=" + this.getFK_Flow();
 	}
-	/** 
-	 
-	 
-	 @return 
+	/**
+
+
+	 @return
 	*/
 	public final String DoTrack()throws Exception
 	{
 		return "../../WFRpt.htm?WorkID=" + this.getWorkID() + "&FID=" + this.getFID() + "&FK_Flow=" + this.getFK_Flow();
 	}
-	/** 
+	/**
 	 执行移交
-	 
+
 	 param ToEmp
 	 param Note
-	 @return 
+	 @return
 	*/
 	public final String DoShift(String ToEmp, String Note) throws Exception {
 		if (Dev2Interface.Flow_IsCanViewTruck(this.getFK_Flow(), this.getWorkID()) == false)
@@ -793,10 +814,10 @@ public class GenerWorkFlowExt extends Entity
 			return "移交失败@" + ex.getMessage();
 		}
 	}
-	/** 
+	/**
 	 逻辑删除
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoDeleteFlag(String msg) throws Exception {
 		if (Dev2Interface.Flow_IsCanViewTruck(this.getFK_Flow(), this.getWorkID()) == false)
@@ -833,10 +854,10 @@ public class GenerWorkFlowExt extends Entity
 		return "执行成功.";
 	}
 
-	/** 
+	/**
 	 执行删除
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoDelete()throws Exception
 	{
@@ -855,28 +876,28 @@ public class GenerWorkFlowExt extends Entity
 			return "删除失败@" + ex.getMessage();
 		}
 	}
-	/** 
+	/**
 	 移交
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoFlowShift()throws Exception
 	{
 		return "../../WorkOpt/Shift.htm?WorkID=" + this.getWorkID() + "&FID=" + this.getFID() + "&FK_Flow=" + this.getFK_Flow() + "&FK_Node=" + this.getFK_Node();
 	}
-	/** 
+	/**
 	 回滚流程
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Rollback()throws Exception
 	{
 		return "../../WorkOpt/Rollback.htm?WorkID=" + this.getWorkID() + "&FID=" + this.getFID() + "&FK_Flow=" + this.getFK_Flow() + "&FK_Node=" + this.getFK_Node();
 	}
-	/** 
+	/**
 	 执行跳转
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoFlowSkip()throws Exception
 	{

@@ -85,6 +85,7 @@ public class FlowSort extends EntityTree
 		map.AddTBString(FlowSortAttr.Domain, null, "域/系统编号", true, false, 0, 100, 30);
 		map.SetHelperAlert(FlowSortAttr.Domain, "用于区分不同系统的流程,比如:一个集团有多个子系统每个子系统都有自己的流程,就需要标记那些流程是那个子系统的.");
 		map.AddTBInt(FlowSortAttr.Idx, 0, "目录显示顺序(发起列表)", true, false);
+		map.AddDDLSysEnum("DirType", 0, "目录类型", true, false, "DirType", "@0=目录@1=系统");
 
 		this.set_enMap(map);
 		return this.get_enMap();

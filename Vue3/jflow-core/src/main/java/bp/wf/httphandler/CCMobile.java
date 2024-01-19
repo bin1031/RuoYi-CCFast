@@ -174,22 +174,6 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 			Dev2Interface.Port_Login(emp.getUserID());
 			return "url@/FastMobilePortal/Default.htm?Token=" + token + "&UserNo=" + emp.getUserID();
 		}
-		if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.Single)
-		{
-
-			if (DBAccess.IsExitsTableCol("Port_Emp", "EmpSta") == true)
-			{
-				String sql = "SELECT EmpSta FROM Port_Emp WHERE No='" + emp.getNo() + "'";
-				if (DBAccess.RunSQLReturnValInt(sql, 1) == 1)
-				{
-					return "err@该用户已经被禁用.";
-				}
-			}
-			String token = Dev2Interface.Port_GenerToken(emp.getNo(),"PC");
-			//调用登录方法.
-			Dev2Interface.Port_Login(emp.getUserID());
-			return "url@/FastMobilePortal/Default.htm?Token=" + token + "&UserNo=" + emp.getUserID();
-		}
 		//获得当前管理员管理的组织数量.
 		OrgAdminers adminers = null;
 
@@ -647,7 +631,10 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 	*/
 	public final String Do_OpenFlow() throws Exception {
 		String sid = this.GetRequestVal("Token");
-		String[] strs = sid.split("[_]", -1);
+		String[] strs = sid.split("_");
+		if(strs.length != 2){
+			return "err@执行接口[Do_OpenFlow]出现异常，您的Token参数不正确请按照'用户名_WorkID'规则传参";
+		}
 		GenerWorkerList wl = new GenerWorkerList();
 		int i = wl.Retrieve(GenerWorkerListAttr.FK_Emp, strs[0], GenerWorkerListAttr.WorkID, strs[1], GenerWorkerListAttr.IsPass, 0);
 
@@ -972,7 +959,7 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 				if (userInfo.getString("errcode").equals("0")) {
 					JSONObject userResult = userInfo.getJSONObject("result");
 					String tel = userResult.getString("mobile");
-					bp.cloud.Emp emp = new bp.cloud.Emp();
+					bp.wf.weixin.Emp emp=new bp.wf.weixin.Emp();
 					if (emp.IsExit(EmpAttr.Tel, tel)) {
 						String userToken="";
 						if(SystemConfig.getCCBPMRunModel()== CCBPMRunModel.SAAS){
@@ -989,7 +976,7 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 				} else
 					return "err@:获取用户信息出错";
 			} else {
-				bp.cloud.Emp emp = new bp.cloud.Emp();
+				bp.wf.weixin.Emp emp=new bp.wf.weixin.Emp();
 				if (emp.IsExit(EmpAttr.UserID, jd.getString("userid"))) {
 					String userToken="";
 					if(SystemConfig.getCCBPMRunModel()== CCBPMRunModel.SAAS){
@@ -1041,7 +1028,7 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 				return "err@:获取用户失败";
 
 			String userid=userInfo.getString("userid");
-			bp.cloud.Emp emp=new bp.cloud.Emp();
+			bp.wf.weixin.Emp emp=new bp.wf.weixin.Emp();
 			if(emp.IsExit(EmpAttr.UserID,userid)){
 				String token="";
 				if(SystemConfig.getCCBPMRunModel()== CCBPMRunModel.SAAS){

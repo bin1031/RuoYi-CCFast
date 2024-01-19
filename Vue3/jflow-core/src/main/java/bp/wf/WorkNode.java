@@ -7169,7 +7169,13 @@ public class WorkNode
 			int i = this.rptGe.RetrieveFromDBSources();
 			if (i == 0)
 			{
-				throw new RuntimeException("err@系统错误，不应该查询不出来." + this.rptGe.getEnMap().getPhysicsTable() + " WorkID=" + this.rptGe.getOID());
+				GenerWorkFlowExt ext=new GenerWorkFlowExt();
+                ext.setWorkID(this.getWorkID());
+                ext.RetrieveFromDBSources();
+				ext.RepairDataIt();
+				this.rptGe.RetrieveFromDBSources();
+
+				//throw new RuntimeException("err@系统错误，不应该查询不出来." + this.rptGe.getEnMap().getPhysicsTable() + " WorkID=" + this.rptGe.getOID());
 			}
 		}
 
@@ -7213,7 +7219,94 @@ public class WorkNode
 				return this.HisMsgObjs;
 			}
 		}
+		// 如果是连续多级主管模式，分为两种情况，先实现审批终点是角色的情况,另外一种通讯录模式没有实现
+		if(this.getHisNode().getHisDeliveryWay() == DeliveryWay.ByMLeaderRole)
+		{
+			//如果当前还有队列，生成待办列表，退出
+			String findLeader = "SELECT Leader as FK_Emp FROM Port_Emp WHERE No='" + WebUser.getNo() + "'";
+			DataTable dtEmp = DBAccess.RunSQLReturnTable(findLeader);
+			//是否有直接主管
+			String stringLeader= dtEmp.Rows.get(0).getValue(0).toString();
+			boolean hasLeader = ! DataType.IsNullOrEmpty(stringLeader);
 
+			//判断当前是不是审批终点，根据角色
+
+			NodeStations nodeStations = new NodeStations();
+			QueryObject qo = new QueryObject(nodeStations);
+			qo.AddWhere(NodeStationAttr.FK_Node, this.getHisNode().getNodeID());
+			qo.addAnd();
+			qo.AddWhereInSQL(NodeStationAttr.FK_Station,"SELECT FK_Station from Port_DeptEmpStation where FK_Emp='"+ WebUser.getNo() + "'");
+			qo.DoQuery();
+
+			Boolean isLastApporver = nodeStations.size()<=0 ? false:true;
+
+			if (hasLeader&& !isLastApporver)
+			{
+				//给下一个主管创建待办
+				//Node nd = new Node(this.HisNode.NodeID);
+				////Work work = nd.HisWork;
+				//WorkNode town = new WorkNode(nd.HisWork,nd);
+				//GenerWorkerLists generWorkerLists =  this.InitWorkerLists(town, dtEmp);
+				Emp emp = new Emp(stringLeader);
+
+				GenerWorkerList gwl = new GenerWorkerList();
+				gwl.setWorkID(this.getWorkID());
+				gwl.setFID(this.getHisGenerWorkFlow().getFID());
+				gwl.setNodeID(this.getHisNode().getNodeID());
+				gwl.setNodeName(this.getHisNode().getName());
+				gwl.setEmpNo(emp.getNo());
+				gwl.setEmpName(emp.getName());
+				gwl.setDeptNo(emp.getDeptNo());
+				gwl.setDeptName(emp.getDeptText());
+				gwl.setWhoExeIt(this.getHisNode().getWhoExeIt());
+				gwl.setSDT(DataType.getCurrentDateTime());
+				gwl.setDTOfWarning(DataType.getCurrentDateTime());
+				gwl.setCDT(DataType.getCurrentDateTime());
+				gwl.setFlowNo(this.getHisNode().getFlowNo());
+				gwl.setSender( WebUser.getNo() + "," + WebUser.getName());
+				gwl.setPassInt(0);
+				gwl.setItIsRead(true);
+				gwl.Insert();
+
+				//给当前发送人修改待办状态
+				GenerWorkerList generWorkerList = new GenerWorkerList();
+				generWorkerList.Retrieve(GenerWorkerListAttr.FK_Emp,WebUser.getNo(),GenerWorkerListAttr.WorkID,this.getWorkID(),GenerWorkerListAttr.FK_Node,this.getHisNode().getNodeID());
+				generWorkerList.setItIsPass(true);
+				generWorkerList.Update();
+				//当前登陆人增加日志
+				this.AddToTrack(ActionType.Order, generWorkerList.getEmpNo(), generWorkerList.getEmpName(), this.getHisNode().getNodeID(),
+						this.getHisNode().getName(), bp.wf.Glo.multilingual("队列发送", "WorkNode", "queue_transferred"));
+				//下一步主管提醒
+				//  foreach (GenerWorkerList gwl in generWorkerLists)
+				// {
+				this.addMsg(SendReturnMsgFlag.VarAcceptersID, gwl.getEmpNo(), gwl.getEmpNo(), SendReturnMsgType.SystemMsg);
+				this.addMsg(SendReturnMsgFlag.VarAcceptersName, gwl.getEmpName(), gwl.getEmpName(), SendReturnMsgType.SystemMsg);
+				this.addMsg(SendReturnMsgFlag.OverCurr, bp.wf.Glo.multilingual("@当前工作已经发送给({0},{1}).", "WorkNode", "send_to_the_operator", gwl.getEmpNo(), gwl.getEmpName()), null, SendReturnMsgType.Info);
+				//}
+
+				//执行更新.
+				if (this.getHisGenerWorkFlow().getEmps().contains("@" + WebUser.getNo() + "," + WebUser.getName() + "@") == false
+						|| this.getHisGenerWorkFlow().getEmps().contains("@" + WebUser.getNo() + "@") == false)
+					this.getHisGenerWorkFlow().setEmps(this.getHisGenerWorkFlow().getEmps()+WebUser.getNo()+"," +WebUser.getName() + "@");
+				this.rptGe.setFlowEmps(this.getHisGenerWorkFlow().getEmps());
+				this.rptGe.setWFState(WFState.Runing);
+				this.getHisGenerWorkFlow().setWFState(WFState.Runing);
+				this.getHisGenerWorkFlow().Update();
+
+				//调用发送成功事件.
+				String sendSuccess = ExecEvent.DoNode(EventListNode.SendSuccess, this);
+				this.HisMsgObjs.AddMsg("info21", sendSuccess, sendSuccess, SendReturnMsgType.Info);
+				//执行时效考核.
+				Glo.InitCH(this.getHisFlow(), this.getHisNode(), this.getWorkID(), this .rptGe.getFID(), this.rptGe.getTitle());
+				this.rptGe.setFlowEnderRDT(DataType.getCurrentDate());
+				//设置当前的流程所有的用时.
+				this.rptGe.setFlowDaySpan( DataType.GeTimeLimits(this.rptGe.GetValStringByKey(GERptAttr.FlowStartRDT), DataType.getCurrentDateTime()) )  ;
+				this.rptGe.Update();
+				return this.HisMsgObjs;
+			}
+
+			//如果是最后一个节点，发送即可
+		}
 		//如果是协作模式节点, 就判断当前的队列人员是否走完.
 		if (this.getTodolistModel() == TodolistModel.Teamup)
 		{

@@ -733,7 +733,7 @@ public class MakeForm2Html
 				if (bl)
 				{
 					String tTable = "ND" + Integer.parseInt(flowNo) + "Track";
-					sql = "SELECT a." + bp.sys.base.Glo.getUserNo() + ", a.SignType FROM Port_Emp a, " + tTable + " b WHERE a." + Glo.UserNo + "=b.EmpFrom AND B.WorkID=" + workid;
+					sql = "SELECT a." + bp.sys.base.Glo.getUserNo() + ", a.SignType FROM Port_Emp a, " + tTable + " b WHERE a." + bp.sys.base.Glo.getUserNo() + "=b.EmpFrom AND B.WorkID=" + workid;
 
 					dtTrack = DBAccess.RunSQLReturnTable(sql);
 					dtTrack.TableName = "SignType";
@@ -2068,7 +2068,7 @@ public class MakeForm2Html
 			}
 
 
-			//以下就是傻瓜表单.
+			//以下就是经典表单.
 
 			GEEntity en = new GEEntity(frmID, workid);
 

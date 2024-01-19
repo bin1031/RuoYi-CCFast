@@ -1202,7 +1202,7 @@ public class Glo
 			//删除垃圾数据.
 			MapExt.DeleteDB();
 
-			//升级傻瓜表单.
+			//升级经典表单.
 			MapFrmFool mff = new MapFrmFool();
 			mff.CheckPhysicsTable();
 
@@ -2093,6 +2093,45 @@ public class Glo
 				DBAccess.RunSQL("ALTER TABLE Port_Emp ADD Pass NVARCHAR(90) DEFAULT '123' NULL ");
 			}
 		}
+		if (DBAccess.IsExitsTableCol("Port_Emp", "LeaderT") == false)
+		{
+			if (SystemConfig.getAppCenterDBType() == DBType.Oracle)
+			{
+				DBAccess.RunSQL("ALTER TABLE Port_Emp ADD LeaderT VARCHAR(300) DEFAULT '' NULL COMMENT '直接主管' ");
+			}
+			else if (SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB)
+			{
+				DBAccess.RunSQL("ALTER TABLE Port_Emp ADD LeaderT VARCHAR(300) DEFAULT '' NULL COMMENT '直接主管' ");
+			}
+			else
+			{
+				DBAccess.RunSQL("ALTER TABLE Port_Emp ADD LeaderT NVARCHAR(300) DEFAULT '' NULL COMMENT '直接主管' ");
+			}
+		}
+		if (DBAccess.IsExitsTableCol("Port_Dept", "LinkMan") == false)
+		{
+			if (SystemConfig.getAppCenterDBType() == DBType.Oracle)
+			{
+				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD LinkMan VARCHAR(50) DEFAULT '' NULL COMMENT '部门联络员' ");
+				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD PrjNo VARCHAR(50) DEFAULT '' NULL COMMENT '项目编号' ");
+				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD PrjName VARCHAR(50) DEFAULT '' NULL COMMENT '项目名称' ");
+				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD PrjShortName VARCHAR(50) DEFAULT '' NULL COMMENT '项目简称' ");
+			}
+			else if (SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB)
+			{
+				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD LinkMan VARCHAR(50) DEFAULT '' NULL COMMENT '部门联络员' ");
+				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD PrjNo VARCHAR(50) DEFAULT '' NULL COMMENT '项目编号' ");
+				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD PrjName VARCHAR(50) DEFAULT '' NULL COMMENT '项目名称' ");
+				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD PrjShortName VARCHAR(50) DEFAULT '' NULL COMMENT '项目简称' ");
+			}
+			else
+			{
+				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD LinkMan NVARCHAR(50) DEFAULT '' NULL COMMENT '部门联络员' ");
+				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD PrjNo NVARCHAR(50) DEFAULT '' NULL COMMENT '项目编号' ");
+				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD PrjName NVARCHAR(50) DEFAULT '' NULL COMMENT '项目名称' ");
+				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD PrjShortName NVARCHAR(50) DEFAULT '' NULL COMMENT '项目简称' ");
+			}
+		}
 		//初始化数据
 		sqlscript = SystemConfig.getCCFlowAppPath() + "WF/Data/Install/SQLScript/Port_Inc_CH_RunModel_" + SystemConfig.getCCBPMRunModel().getValue() + ".sql";
 		DBAccess.RunSQLScript(sqlscript);
@@ -2117,9 +2156,8 @@ public class Glo
 
 			///#endregion 执行基本的 sql
 
-		ArrayList al = null;
 		String info = "BP.En.Entity";
-		al = ClassFactory.GetObjects(info);
+		ArrayList al = ClassFactory.GetObjects(info);
 
 
 			///#region 先创建表，否则列的顺序就会变化.
@@ -2157,8 +2195,7 @@ public class Glo
 			///#region 1, 创建or修复表
 		for (Object obj : al)
 		{
-			Entity en = null;
-			en = obj instanceof Entity ? (Entity)obj : null;
+			Entity en = obj instanceof Entity ? (Entity)obj : null;
 			if (en == null)
 			{
 				continue;
@@ -2588,12 +2625,12 @@ public class Glo
 		{
 			if (DBAccess.IsExitsTableCol("WF_WorkOpt", "ShiftTo") == false)
 			{
-				String sql = "ALTER TABLE WF_WorkOpt ADD  ShiftTo VARCHAR(100) COMMENT '接收人'";
+				String sql = "ALTER TABLE WF_WorkOpt ADD  ShiftTo VARCHAR(100) ";
 				DBAccess.RunSQL(sql);
 			}
 			if (DBAccess.IsExitsTableCol("WF_WorkOpt", "ShiftNote") == false)
 			{
-				String sql = "ALTER TABLE WF_WorkOpt ADD  ShiftNote  text COMMENT '移交原因'";
+				String sql = "ALTER TABLE WF_WorkOpt ADD  ShiftNote  text ";
 				DBAccess.RunSQL(sql);
 			}
 		}
@@ -3314,7 +3351,7 @@ public class Glo
 		}
 
 		//首先替换加; 的。
-		exp = exp.replace("@WebUser.getNo();", WebUser.getNo());
+		exp = exp.replace("@WebUser.No;", WebUser.getNo());
 		exp = exp.replace("@WebUser.Name;", WebUser.getName());
 		exp = exp.replace("@WebUser.FK_DeptName;", WebUser.getDeptName());
 		exp = exp.replace("@WebUser.FK_Dept;", WebUser.getDeptNo());
@@ -3443,17 +3480,21 @@ public class Glo
 		}
 
 		//首先替换加; 的。
-		exp = exp.replace("@WebUser.getNo();", WebUser.getNo());
+		exp = exp.replace("@WebUser.No;", WebUser.getNo());
 		exp = exp.replace("@WebUser.Name;", WebUser.getName());
 		exp = exp.replace("@WebUser.FK_DeptName;", WebUser.getDeptName());
 		exp = exp.replace("@WebUser.FK_Dept;", WebUser.getDeptNo());
-
+		exp = exp.replace("@WebUser.DeptNo;", WebUser.getDeptNo());
+		exp = exp.replace("@WebUser.DeptName;", WebUser.getDeptName());
 
 		// 替换没有 ; 的 .
 		exp = exp.replace("@WebUser.No", WebUser.getNo());
 		exp = exp.replace("@WebUser.Name", WebUser.getName());
 		exp = exp.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
 		exp = exp.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
+
+		exp = exp.replace("@WebUser.DeptName", WebUser.getDeptName());
+		exp = exp.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 
 		if (bp.wf.Glo.getCCBPMRunModel() != CCBPMRunModel.Single)
 		{

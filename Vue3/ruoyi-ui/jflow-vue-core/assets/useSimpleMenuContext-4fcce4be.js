@@ -1,0 +1,1 @@
+import{aJ as o,aI as n}from"./index-b8da3477.js";const e=Symbol();function a(t){return o(t,e,{readonly:!1,native:!0})}function u(){return n(e)}export{a as createSimpleRootMenuContext,u as useSimpleRootMenuContext};
