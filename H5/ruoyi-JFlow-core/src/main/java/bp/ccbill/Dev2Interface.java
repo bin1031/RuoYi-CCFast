@@ -1,5 +1,6 @@
 package bp.ccbill;
 
+import bp.difference.SystemConfig;
 import bp.tools.DateUtils;
 import bp.tools.StringHelper;
 import bp.wf.*;
@@ -13,19 +14,19 @@ import java.util.*;
 import java.time.*;
 import java.util.Map;
 
-/** 
+/**
  接口调用
 */
 public class Dev2Interface
 {
-	/** 
+	/**
 	 增加日志
-	 
+
 	 @param at
 	 @param frmID
 	 @param at
 	 @param msg
-	 @return 
+	 @return
 	*/
 
 	public static void Dict_AddTrack(String frmID, String frmWorkID, String at, String msg, String paras, String flowNo, String flowName, int nodeID, long workIDOfFlow) throws Exception {
@@ -52,7 +53,7 @@ public class Dev2Interface
 		Dict_AddTrack(frmID, frmWorkID, at, msg, null, null, null, 0, 0, "");
 	}
 
-	public static void Dict_AddTrack(String frmID, String frmWorkID, String at, String msg, String paras, String flowNo, String flowName, int nodeID, long workIDOfFlow, String frmName) throws Exception {
+	public static void Dict_AddTrack(String frmID, String frmWorkID, String at, String msg, String paras, String funcNo, String funcName, int nodeID, long workIDOfFlow, String frmName) throws Exception {
 		bp.ccbill.Track tk = new bp.ccbill.Track();
 		tk.setWorkID(frmWorkID);
 		tk.setFrmID(frmID);
@@ -76,6 +77,9 @@ public class Dev2Interface
 			case FrmActionType.StartFlow:
 				tk.setActionTypeText("发起流程");
 				break;
+			case "Func":
+				tk.setActionTypeText("执行功能");
+				break;
 			default:
 				tk.setActionTypeText("其他");
 				break;
@@ -89,18 +93,20 @@ public class Dev2Interface
 		// 流程信息。
 		tk.setWorkIDOfFlow(workIDOfFlow);
 		tk.setNodeID(nodeID);
-		if (flowName != null)
+		if (funcNo != null)
 		{
-			tk.setFlowName(flowName);
+			tk.setFuncName(funcName);
 		}
-		if (flowNo != null)
+		if (funcNo != null)
 		{
-			tk.setFlowNo(flowNo);
+			tk.setFuncNo(funcName);
 		}
 
 		//tk.setMyPK(tk.getFrmID() + "_" + tk.WorkID + "_" + tk.Rec + "_" + (int)BP.CCBill.FrmActionType.BBS;
 		tk.setMsg(msg);
 		tk.setRDT(DataType.getCurrentDateTime());
+		if (paras != null)
+			tk.SetValByKey("AtPara", paras);
 
 		////流程信息.
 		//tk.setNodeID(nodeID;
@@ -112,13 +118,13 @@ public class Dev2Interface
 	}
 
 
-	/** 
+	/**
 	 创建单据的WorkID
-	 
+
 	 @param frmID
 	 @param userNo
 	 @param htParas
-	 @return 
+	 @return
 	*/
 
 	public static long CreateBlankBillID(String frmID, String userNo, java.util.Hashtable htParas, String pDictFrmID) throws Exception {
@@ -260,9 +266,9 @@ public class Dev2Interface
 
 		return gb.getWorkID();
 	}
-	/** 
+	/**
 	 创建一个实体ID
-	 
+
 	 @param frmID 实体ID
 	 @param userNo 用户编号
 	 @param htParas 参数
@@ -285,6 +291,7 @@ public class Dev2Interface
 			}
 
 			rpt.SetValByKey("RDT", DataType.getCurrentDate());
+			rpt.setFID(0);
 			rpt.Update();
 			return rpt.getOID(); //如果有空白的数据，就返回给他.
 		}
@@ -313,6 +320,7 @@ public class Dev2Interface
 		rpt.SetValByKey("BillNo", rpt.GenerNewNoByKey("BillNo", null));
 		rpt.setOID(DBAccess.GenerOID("WorkID"));
 		rpt.ResetDefaultVal(null, null, 0);
+		rpt.setFID(0);
 		rpt.InsertAsOID(rpt.getOID());
 
 
@@ -320,13 +328,13 @@ public class Dev2Interface
 
 		return rpt.getOID();
 	}
-	/** 
+	/**
 	 保存实体数据
-	 
+
 	 @param frmID 表单ID
 	 @param workid 工作ID
 	 @param htParas 参数数据
-	 @return 
+	 @return
 	*/
 	public static void SaveDictWork(String frmID, long workid, Hashtable htParas) throws Exception {
 		// 创建一个实体, 先检查一下是否有空白的数据.
@@ -366,9 +374,9 @@ public class Dev2Interface
 
 	}
 
-	/** 
+	/**
 	 保存
-	 
+
 	 @param frmID 表单ID
 	 @param workID 工作ID
 	 @return 返回保存结果
@@ -431,9 +439,9 @@ public class Dev2Interface
 		return "保存成功...";
 	}
 
-	/** 
+	/**
 	 提交
-	 
+
 	 @param frmID 表单ID
 	 @param workID 工作ID
 	 @return 返回保存结果
@@ -496,9 +504,9 @@ public class Dev2Interface
 
 		return "提交成功...";
 	}
-	/** 
+	/**
 	 保存
-	 
+
 	 @param frmID 表单ID
 	 @param workID 工作ID
 	 @return 返回保存结果
@@ -517,12 +525,12 @@ public class Dev2Interface
 		}
 		return "保存成功...";
 	}
-	/** 
+	/**
 	 删除单据
-	 
+
 	 @param frmID
 	 @param workID
-	 @return 
+	 @return
 	*/
 	public static String MyBill_Delete(String frmID, long workID) throws Exception {
 		FrmBill fb = new FrmBill(frmID);
@@ -539,12 +547,12 @@ public class Dev2Interface
 		return "删除成功.";
 	}
 
-	/** 
+	/**
 	 删除实体
-	 
+
 	 @param frmID
 	 @param workID
-	 @return 
+	 @return
 	*/
 	public static String MyDict_Delete(String frmID, long workID) throws Exception {
 		FrmBill fb = new FrmBill(frmID);
@@ -554,12 +562,12 @@ public class Dev2Interface
 	}
 
 
-	/** 
+	/**
 	 删除实体单据
-	 
+
 	 @param frmID
 	 @param workIds
-	 @return 
+	 @return
 	*/
 	public static String MyDict_DeleteDicts(String frmID, String workIds) throws Exception {
 		FrmBill fb = new FrmBill(frmID);
@@ -567,12 +575,11 @@ public class Dev2Interface
 		DBAccess.RunSQLs(sql);
 		return "删除成功.";
 	}
-	/** 
+	/**
 	 删除树形结构的实体表单
-	 
 	 @param frmID
 	 @param billNo
-	 @return 
+	 @return
 	*/
 	public static String MyEntityTree_Delete(String frmID, String billNo) throws Exception {
 		FrmBill fb = new FrmBill(frmID);
@@ -581,12 +588,12 @@ public class Dev2Interface
 		return "删除成功.";
 	}
 
-	/** 
+	/**
 	 复制单据数据
-	 
+
 	 @param frmID
 	 @param workID
-	 @return 
+	 @return
 	*/
 	public static String MyBill_Copy(String frmID, long workID) throws Exception {
 		//获取单据的属性
@@ -703,15 +710,32 @@ public class Dev2Interface
 		return "复制成功.";
 	}
 
-	/** 
+	public static DataTable DB_StartDicts()
+	{
+		String sql = "SELECT A.No,A.Name,B.Name AS SortName,A.Icon FROM Sys_MapData A, Sys_FormTree B ";
+		sql += "  WHERE  A.FK_FormTree =B.`No` and A.EntityType =2  AND A.OrgNo='" + bp.web.WebUser.getOrgNo() + "' ";
+
+		DataTable dt = DBAccess.RunSQLReturnTable(sql);
+
+		if (SystemConfig.getAppCenterDBFieldCaseModel() != FieldCaseModel.None)
+		{
+			dt.Columns.get(0).ColumnName = "No";
+			dt.Columns.get(1).ColumnName = "Name";
+			dt.Columns.get(2).ColumnName = "SortName";
+			dt.Columns.get(3).ColumnName = "Icon";
+		}
+		return dt;
+	}
+
+	/**
 	 获得发起列表
-	 
+
 	 @param empID
-	 @return 
+	 @return
 	*/
-	public static DataSet DB_StartBills(String empID) throws Exception {
+	public static DataTable DB_StartBills(String empID) throws Exception {
 		//定义容器.
-		DataSet ds = new DataSet();
+		/*DataSet ds = new DataSet();
 
 		//单据类别.
 		SysFormTrees ens = new SysFormTrees();
@@ -730,24 +754,55 @@ public class Dev2Interface
 		DataTable dtStart = bills.ToDataTableField("dt");
 		dtStart.setTableName("Start");
 		ds.Tables.add(dtStart);
-		return ds;
+		return ds;*/
+		String sql = "SELECT A.No,A.Name,B.Name AS SortName,A.Icon FROM Sys_MapData A, Sys_FormTree B ";
+		sql += "  WHERE  A.FK_FormTree =B.No and A.EntityType =1  AND A.OrgNo='" + WebUser.getOrgNo() + "' ";
+
+		DataTable dt = DBAccess.RunSQLReturnTable(sql);
+
+		if (SystemConfig.getAppCenterDBFieldCaseModel() != FieldCaseModel.None)
+		{
+			dt.Columns.get(0).ColumnName = "No";
+			dt.Columns.get(1).ColumnName = "Name";
+			dt.Columns.get(2).ColumnName = "SortName";
+			dt.Columns.get(3).ColumnName = "Icon";
+		}
+		return dt;
 	}
-	/** 
+
+	/**
+	 * 近期发起的单据
+	 * @param empID
+	 * @return
+	 */
+	public static DataTable DB_Recent(String empID) throws Exception {
+		GenerBills gbs = new GenerBills();
+		QueryObject qo = new QueryObject(gbs);
+		qo.AddWhere(GenerBillAttr.Starter, WebUser.getNo());
+		qo.addAnd();
+		qo.AddWhere(GenerBillAttr.BillState, " >= ",1);
+		qo.addOrderBy("RDT");
+		qo.Top = 200;
+		qo.DoQuery();
+		return gbs.ToDataTableField();
+	}
+	/**
 	 获得待办列表
-	 
+
 	 @param empID
-	 @return 
+	 @return
 	*/
-	public static DataTable DB_Todolist(String empID)
-	{
-		return new DataTable();
+	public static DataTable DB_Todolist(String empID) throws Exception {
+		GenerBills gbs = new GenerBills();
+		gbs.RetrieveAll();
+		return gbs.ToDataTableField();
 	}
-	/** 
+	/**
 	 草稿列表
-	 
+
 	 @param frmID 单据ID
 	 @param empID 操作员
-	 @return 
+	 @return
 	*/
 	public static DataTable DB_Draft(String frmID, String empID) throws Exception {
 		if (DataType.IsNullOrEmpty(empID) == true)
@@ -834,9 +889,9 @@ public class Dev2Interface
 		wk.SetValByKey("Title", titleRole);
 		return titleRole;
 	}
-	/** 
+	/**
 	 生成单据编号
-	 
+
 	 @param billNo 单据编号规则
 	 @param workid 工作ID
 	 @param en 实体类
