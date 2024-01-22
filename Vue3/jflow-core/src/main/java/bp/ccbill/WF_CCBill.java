@@ -234,10 +234,10 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
      */
     public final String Start_Init() throws Exception {
         //获得发起列表.
-        DataSet ds = bp.ccbill.Dev2Interface.DB_StartBills(WebUser.getNo());
+        DataTable dt = bp.ccbill.Dev2Interface.DB_StartBills(WebUser.getNo());
 
         //返回组合
-        return bp.tools.Json.ToJson(ds);
+        return bp.tools.Json.ToJson(dt);
     }
 
     /**
@@ -260,10 +260,9 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
      */
     public final String MyBill_Init() throws Exception {
         //获得发起列表.
-        DataSet ds = bp.ccbill.Dev2Interface.DB_StartBills(WebUser.getNo());
-
+        DataTable dt = bp.ccbill.Dev2Interface.DB_StartBills(WebUser.getNo());
         //返回组合
-        return bp.tools.Json.ToJson(ds);
+        return bp.tools.Json.ToJson(dt);
     }
 
     /**
@@ -281,7 +280,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             if (DataType.IsNullOrEmpty(workids) == true) {
                 throw new RuntimeException("err@执行方法获取到的WorkID或者WorkIDs不能为空");
             }
-            String[] strs = workids.split("[,]", -1);
+            String[] strs = workids.split(",");
             workID = strs[0];
             doc = doc.replace("@WorkIDs", workids);
         }
@@ -365,7 +364,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             if (DataType.IsNullOrEmpty(workids) == true) {
                 throw new RuntimeException("err@执行方法获取到的WorkID或者WorkIDs不能为空");
             }
-            String[] strs = workids.split("[,]", -1);
+            String[] strs = workids.split(",");
             workID = strs[0];
             doc = doc.replace("@WorkIDs", workids);
         }
@@ -532,7 +531,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             if (DataType.IsNullOrEmpty(workids) == true) {
                 throw new RuntimeException("err@执行方法获取到的WorkID或者WorkIDs不能为空");
             }
-            String[] strs = workids.split("[,]", -1);
+            String[] strs = workids.split(",");
             this.setWorkID(Long.parseLong(strs[0]));
             doc = doc.replace("@WorkIDs", workids);
         }
@@ -956,6 +955,46 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
     }
 
     /**
+     * 表单数据复制
+     * @param frmID 表单ID
+     * @param workid WorkID
+     * @return 复制的主表数据
+     */
+    public static String FlowFrm_Copy(String frmID, long workid) throws Exception {
+        //旧的WorkID
+        long oldWorkID = workid;
+        //复制主表数据（包括二进制）
+        GEEntity en = new GEEntity(frmID, oldWorkID);
+        en.SaveAsNew();
+        //新的WorkID
+        long newWorkID = en.getOID();
+
+        //判断是否有从表，并进行复制
+        MapDtls mds = new MapDtls(frmID);
+        if(mds != null && mds.size() > 0)
+        {
+            //遍历从表s
+            for(MapDtl mdtl : mds.ToJavaList())
+            {
+                //获取旧的从表数据
+                GEDtls dtls = new GEDtls(mdtl.getNo());
+                dtls.Retrieve(GEDtlAttr.RefPK, oldWorkID);
+
+                //遍历旧的从表数据
+                for(GEDtl gedtl : dtls.ToJavaList())
+                {
+                    //替换新的RefPK
+                    gedtl.setRefPK(String.valueOf(newWorkID));
+                    //执行插入，开始复制从表数据
+                    gedtl.SaveAsNew();
+                }
+            }
+        }
+
+        return en.ToJson();
+    }
+
+    /**
      * 复制单据数据
      *
      * @return
@@ -986,7 +1025,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
      */
     public String DB_StartBills() throws Exception {
         //获得发起列表.
-        DataSet dt = bp.ccbill.Dev2Interface.DB_StartBills(bp.web.WebUser.getNo());
+        DataTable dt = bp.ccbill.Dev2Interface.DB_StartBills(bp.web.WebUser.getNo());
 
         //返回组合
         return bp.tools.Json.ToJson(dt);
@@ -1050,7 +1089,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         dt.TableName = "Attrs";
         //dt.PrimaryKey = new DataColumn[] {dt.Columns.get("Field")};
         ds.Tables.add(dt);
-        String[] ctrls = md.getRptSearchKeys().split("[*]", -1);
+        String[] ctrls = md.getRptSearchKeys().split("\\*");
         DataTable dtNoName = null;
 
         MapAttr mapattr;
@@ -1862,14 +1901,14 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                 int idx = 0;
 
                 //获取查询的字段
-                String[] searchFields = md.GetParaString("StringSearchKeys").split("[*]", -1);
+                String[] searchFields = md.GetParaString("StringSearchKeys").split("\\*");
                 for (String str : searchFields) {
                     if (DataType.IsNullOrEmpty(str) == true) {
                         continue;
                     }
 
                     //字段名
-                    String[] items = str.split("[,]", -1);
+                    String[] items = str.split(",");
                     if (items.length == 2 && DataType.IsNullOrEmpty(items[0]) == true) {
                         continue;
                     }
@@ -2077,15 +2116,15 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                 dt.Columns.Add("Type");
                 dt.Columns.Add("Value");
                 DataRow dr;
-                String[] strs = fieldSet.split("[@]", -1);
+                String[] strs = fieldSet.split("@");
                 for (String str : strs) {
                     if (DataType.IsNullOrEmpty(str) == true) {
                         continue;
                     }
-                    String[] item = str.split("[=]", -1);
+                    String[] item = str.split("=");
                     if (item.length == 2) {
                         if (item[1].contains(",") == true) {
-                            String[] ss = item[1].split("[,]", -1);
+                            String[] ss = item[1].split(",");
                             for (String s : ss) {
                                 dr = dt.NewRow();
                                 dr.setValue("Field", attrs.GetAttrByKey(s).getDesc());
@@ -2257,14 +2296,14 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             String fieldValue = ""; //字段值
 
             //获取查询的字段
-            String[] searchFields = md.GetParaString("StringSearchKeys").split("[*]", -1);
+            String[] searchFields = md.GetParaString("StringSearchKeys").split("\\*");
             for (String str : searchFields) {
                 if (DataType.IsNullOrEmpty(str) == true) {
                     continue;
                 }
 
                 //字段名
-                String[] items = str.split("[,]", -1);
+                String[] items = str.split(",");
                 if (items.length == 2 && DataType.IsNullOrEmpty(items[0]) == true) {
                     continue;
                 }
@@ -2572,12 +2611,12 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                 if (hidenField.indexOf("@") != -1) {
                     return "err@隐藏条件" + hidenField + "还有未替换的_符号";
                 }
-                String[] strs = hidenField.split("[,]", -1);
+                String[] strs = hidenField.split(",");
                 for (String str : strs) {
                     if (DataType.IsNullOrEmpty(str) == true) {
                         continue;
                     }
-                    String[] strVal = str.split("[=]", -1);
+                    String[] strVal = str.split("=");
                     if (strVal.length == 1) {
                         paras.Add(strVal[0], "", false);
                     } else {
@@ -2834,14 +2873,14 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             int idx = 0;
 
             //获取查询的字段
-            String[] searchFields = md.GetParaString("StringSearchKeys").split("[*]", -1);
+            String[] searchFields = md.GetParaString("StringSearchKeys").split("\\*");
             for (String str : searchFields) {
                 if (DataType.IsNullOrEmpty(str) == true) {
                     continue;
                 }
 
                 //字段名
-                String[] items = str.split("[,]", -1);
+                String[] items = str.split(",");
                 if (items.length == 2 && DataType.IsNullOrEmpty(items[0]) == true) {
                     continue;
                 }

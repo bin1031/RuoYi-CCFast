@@ -296,8 +296,21 @@ public class GEEntity extends Entity
 	public final void SaveAsNew() throws Exception {
 		try
 		{
+			long oidOID = this.getOID();
 			this.setOID(DBAccess.GenerOIDByKey32(this.getSerialKey()));
 			this.RunSQL(SqlBuilder.Insert(this));
+
+			String ptable = this.getEnMap().getPhysicsTable();
+
+			//判断有没有DBFile文件.
+			if (DBAccess.IsExitsTableCol(ptable, "DBFile") == true)
+			{
+				//获取旧数据bye.
+				byte[] val = DBAccess.GetByteFromDB(ptable, "OID", String.valueOf(oidOID), "DBFile");
+
+				//保存到新记录里面.
+				DBAccess.SaveBytesToDB(val, ptable, "OID", String.valueOf(this.getOID()), "DBFile");
+			}
 		}
 		catch (Exception ex)
 		{

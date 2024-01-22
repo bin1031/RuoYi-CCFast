@@ -50,7 +50,7 @@ public class SysLoginController
         String token = loginService.login(loginBody.getUsername(), loginBody.getPassword(), loginBody.getCode(),
                 loginBody.getUuid());
         try {
-            String jflowToken = Dev2Interface.GenerateTokenToRY(loginBody.getUsername(),"PC");
+            String jflowToken = Dev2Interface.GenerateTokenToThird(loginBody.getUsername(),"PC");
             ajax.put(Constants.TOKEN, token);
             ajax.put(Constants.JFLOW_TOKEN, jflowToken);
             return ajax;

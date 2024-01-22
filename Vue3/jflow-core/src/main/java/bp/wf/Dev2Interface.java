@@ -14999,9 +14999,8 @@ c	*/
 		ht.put("isbacktracking", isbacktracking);
 		ht.put("returnnode", dt.Rows);
 		return ht;
-	}
-
-	public static String GenerateTokenToRY(String userNo,String logDev) throws Exception {
+}
+	public static String GenerateTokenToThird(String userNo,String logDev) throws Exception {
 		//单点模式,严格模式.
 		if (SystemConfig.getTokenModel() == 1)
 			return Port_GenerToken_2021(userNo, logDev, 0, false);

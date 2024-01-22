@@ -39,16 +39,16 @@ import java.nio.file.*;
 import java.time.*;
 import java.util.List;
 
-/** 
+/**
  表单功能界面
 */
 public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 {
 		///#region 多附件.
-	/** 
+	/**
 	 获得数据
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Ath_Init() throws Exception {
 		try
@@ -97,7 +97,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 			//    }
 			//}
 			athDesc.setItIsUpload(isUpdate);
-			//athDesc.HisDeleteWay = AthDeleteWay.DelAll; 
+			//athDesc.HisDeleteWay = AthDeleteWay.DelAll;
 			///#endregion 处理权限问题.
 
 			String sort = athDesc.getSort().trim();
@@ -130,10 +130,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 			throw new RuntimeException(e);
 		}
 	}
-	/** 
+	/**
 	 扩展处理.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String HandlerMapExt() throws Exception {
 		String fk_mapExt = this.GetRequestVal("FK_MapExt").toString();
@@ -387,9 +387,9 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 		}
 
 	}
-	/** 
+	/**
 	 处理sql.
-	 
+
 	 @param sql 要执行的sql
 	 @param key 关键字值
 	 @return 执行sql返回的json
@@ -460,16 +460,16 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 
 		///#region 执行父类的重写方法.
 
-	/** 
+	/**
 	 构造函数
 	*/
 	public WF_CCForm()
 	{
 	}
-	/** 
+	/**
 	 默认执行的方法
-	 
-	 @return 
+
+	 @return
 	*/
 	@Override
 	protected String DoDefaultMethod()
@@ -479,10 +479,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 	}
 
 		///#region frm.htm 主表.
-	/** 
+	/**
 	 执行数据初始化
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Frm_Init() throws Exception {
 		boolean IsMobile = GetRequestValBoolen("IsMobile");
@@ -816,10 +816,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 
 	}
 
-	/** 
+	/**
 	 附件图片
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String FrmImgAthDB_Init() throws Exception {
 		String ImgAthPK = this.GetRequestVal("ImgAth");
@@ -838,10 +838,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 		dt.TableName = "FrmImgAthDB";
 		return Json.ToJson(dt);
 	}
-	/** 
+	/**
 	 上传编辑图片
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String FrmImgAthDB_Upload() throws Exception {
 		String CtrlID = this.GetRequestVal("CtrlID");
@@ -917,7 +917,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 			outputChannel.close();
 		}
 	}
-	
+
 	public final String ImgUpload_Del() throws Exception {
 		//执行删除.
 		String delPK = this.GetRequestVal("DelPKVal");
@@ -933,10 +933,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 		fileInfo.delete();
 		return "删除成功.";
 	}
-	/** 
+	/**
 	 剪切图片
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String FrmImgAthDB_Cut() throws Exception {
 		String CtrlID = this.GetRequestVal("CtrlID");
@@ -973,13 +973,13 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 		}
 		return webPath;
 	}
-	/** 
+	/**
 	 剪裁图像
 	 @param filePath
 	 @param newFilePath
 	 @param x
 	 @param y
-	 @return 
+	 @return
 	*/
 	public static void Crop(String filePath, String newFilePath, int x, int y, int w, int h) {
 		// 加载图片到内存
@@ -1096,6 +1096,16 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 			}
 			paras += "&" + str + "=" + this.GetRequestVal(str);
 		}
+		MapData md = new MapData();
+		md.setNo(this.getEnsName());
+		if (md.RetrieveFromDBSources() == 0)
+		{
+			md.setName(dtl.getName());
+			md.setFormEventEntity("");
+			md.setEnPK("");
+			md.Insert();
+		}
+		md.RepairMap(true);
 		return "url@DtlFrm.htm?EnsName=" + this.getEnsName() + "&RefPKVal=" + this.getRefPKVal() + "&FrmType=" + dtl.getHisEditModel().getValue() + "&OID=" + en.getOID() + "&IsNew=1" + paras;
 	}
 
@@ -1127,10 +1137,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region frmFree
-	/** 
+	/**
 	 实体类的初始化
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String FrmGener_Init_ForBPClass() throws Exception {
 		try
@@ -1506,10 +1516,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 			return "err@装载表单期间出现如下错误 FrmGener_Init_ForDBList ,ccform有自动诊断修复功能请在刷新一次，如果仍然存在请联系管理员. @" + ex.getMessage();
 		}
 	}
-	/** 
+	/**
 	 表单打开
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String WpsFrm_Init() throws Exception {
 		long workID = this.getWorkID();
@@ -1537,10 +1547,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 
 		return "/DataUser/Temp/" + workID + "." + this.getFrmID() + ".docx";
 	}
-	/** 
+	/**
 	 保存文件
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String WpsFrm_SaveFile() throws Exception {
 		// String fileName = "c:\\xxxx\temp.px";
@@ -1567,10 +1577,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 		return "上传成功.";
 	}
 
-	/** 
+	/**
 	 执行数据初始化
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String FrmGener_Init() throws Exception {
 		if (this.getFrmID() != null && this.getFrmID().toUpperCase().contains("BP.") == true)
@@ -1589,7 +1599,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 
 		//是否启用装载填充？
 		boolean isLoadData = true;
-		//定义节点变量. 
+		//定义节点变量.
 		Node nd = null;
 		if (this.getNodeID() != 0 && this.getNodeID() != 999999)
 		{
@@ -2319,10 +2329,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 			return "err@装载表单期间出现如下错误FrmFreeReadonly_Init,ccform有自动诊断修复功能请在刷新一次，如果仍然存在请联系管理员. @" + ex.getMessage();
 		}
 	}
-	/** 
+	/**
 	 执行保存
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String FrmGener_Save()
 	{
@@ -2505,9 +2515,9 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region dtl.htm 从表.
-	/** 
+	/**
 	 初始化从表数据
-	 
+
 	 @return 返回结果数据
 	*/
 	public final String Dtl_Init() throws Exception {
@@ -2641,10 +2651,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 		DataSet ds = bp.wf.CCFormAPI.GenerDBForCCFormDtl(frmID, mdtl, Integer.parseInt(this.getRefPKVal()), strs, dtlRefPKVal, this.getFID());
 		return ds;
 	}
-	/** 
+	/**
 	 执行从表的保存.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Dtl_Save() throws Exception {
 		MapDtl mdtl = new MapDtl(this.getEnsName());
@@ -2806,10 +2816,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 
 		return Json.ToJson(dt);
 	}
-	/** 
+	/**
 	 从表移动
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DtlList_Move()
 	{
@@ -2910,9 +2920,9 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 		DBAccess.RunSQL(paras);
 		return "";
 	}
-	/** 
+	/**
 	 导出excel与附件信息,并且压缩一个压缩包.
-	 
+
 	 @return 返回下载路径
 	*/
 	public final String Dtl_ExpZipFiles() throws Exception {
@@ -2920,10 +2930,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 
 		return "err@尚未wancheng.";
 	}
-	/** 
+	/**
 	 保存单行数据
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Dtl_SaveRow() throws Exception {
 		//从表.
@@ -3157,10 +3167,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 		DBAccess.RunSQL(paras);
 		return "执行成功";
 	}
-	/** 
+	/**
 	 删除
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Dtl_DeleteRow() throws Exception {
 		GEDtl dtl = new GEDtl(this.getMapDtlNo());
@@ -3246,10 +3256,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 		dbs.Delete(FrmAttachmentDBAttr.FK_MapData, this.getMapDtlNo(), FrmAttachmentDBAttr.RefPKVal, this.getRefOID());
 		return "删除成功";
 	}
-	/** 
+	/**
 	 重新获取单个ddl数据
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Dtl_ReloadDdl()
 	{
@@ -3434,10 +3444,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 	}
 
 		///#region dtl.Card
-	/** 
+	/**
 	 初始化
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DtlCard_Init() throws Exception {
 		DataSet ds = new DataSet();
@@ -3562,10 +3572,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 		return Json.ToJson(ds);
 
 	}
-	/** 
+	/**
 	 获得从表的从表数据
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DtlCard_Init_Dtl() throws Exception {
 		DataSet ds = new DataSet();
@@ -3837,9 +3847,9 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 	}
     //#endregion 从表二维，三维显示
 		///#region 保存手写签名图片
-	/** 
+	/**
 	 保存手写签名图片
-	 
+
 	 @return 返回保存结果
 	*/
 	public final String HandWriting_Save() {
@@ -3884,10 +3894,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 			return "err@" + e.getMessage();
 		}
 	}
-	/** 
+	/**
 	 图片转二进制流
-	 
-	 @return 
+
+	 @return
 	*/
 	public String ImageDatabytes() throws Exception {
 		String FilePath = SystemConfig.getPathOfDataUser() + GetRequestVal("src");
@@ -3911,9 +3921,9 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 
 	}
 
-	/** 
+	/**
 	 处理SQL的表达式.
-	 
+
 	 @param exp 表达式
 	 @return 从from里面替换的表达式.
 	*/
@@ -3931,8 +3941,8 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 		}
 		return exp;
 	}
-	
-	
+
+
 	//单附件上传方法
 	private void SingleAttach(String attachPk, long workid, long fid, int fk_node, String ensName) throws Exception {
 		FrmAttachment frmAth = new FrmAttachment();
@@ -4475,7 +4485,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 				///#endregion 保存到数据库.
 
 		}
-		//需要判断是否存在AthNum字段 
+		//需要判断是否存在AthNum字段
 		if (en.getRow().get("AthNum") != null)
 		{
 			int athNum = Integer.parseInt(en.getRow().get("AthNum").toString());
@@ -4494,8 +4504,8 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 
 	/**
 	 删除附件
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DelWorkCheckAttach() throws Exception {
 		FrmAttachmentDB athDB = new FrmAttachmentDB();
@@ -4522,10 +4532,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 	{
 		return "";
 	}
-	/** 
+	/**
 	 表单处理加载
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String FrmSingle_Init() throws Exception {
 		if ((this.getFrmID() == null || this.getFrmID().isEmpty()))
@@ -4571,10 +4581,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 从表的选项.
-	/** 
+	/**
 	 初始化数据
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DtlOpt_Init() throws Exception {
 		MapDtl dtl = new MapDtl(this.getMapDtlNo());
@@ -4601,10 +4611,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 		return Json.ToJson(dt);
 
 	}
-	/** 
+	/**
 	 增加
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DtlOpt_Add() throws Exception {
 		MapDtl dtl = new MapDtl(this.getMapDtlNo());
@@ -4638,10 +4648,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 
 		return "成功的导入了[" + i + "]行数据...";
 	}
-	/** 
+	/**
 	 执行查询.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DtlOpt_Search() throws Exception {
 		MapDtl dtl = new MapDtl(this.getMapDtlNo());
@@ -4666,10 +4676,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 		DBAccess.RunSQL("DELETE FROM " + dtl.getPTable() + " WHERE RefPK='" + this.getRefPKVal() + "'");
 		return "";
 	}
-	/** 
+	/**
 	 SQL从表导入
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DtlImpBySQl_Imp() throws Exception {
 		//获取参数
@@ -4801,10 +4811,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region Excel导入.
-	/** 
+	/**
 	 导入excel.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DtlImpByExcel_Imp() throws Exception {
 		String tempPath = SystemConfig.getPathOfTemp();
@@ -4982,10 +4992,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 		}
 	}
 
-	/** 
+	/**
 	 BP类从表导入
-	 
-	 @return 
+
+	 @return
 	*/
 	private String BPDtlImpByExcel_Imp(DataTable dt, String fk_mapdtl)
 	{
@@ -5191,10 +5201,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 附件组件.
-	/** 
+	/**
 	 执行删除
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String AttachmentUpload_Del() throws Exception {
 		//执行删除.
@@ -5210,10 +5220,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 		// return AttachmentUpload_Down(true);
 		return AttachmentUpload_Down();
 	}
-	/** 
+	/**
 	 下载
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String AttachmentUpload_Down() throws Exception {
 		//获取文件是否加密
@@ -5304,7 +5314,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 			ContextHolderUtils.ResponseWriteFile(byteList, downDB.getFileName(), "application/octet-stream;charset=gb2312");
 		}
 	}
-	/** 
+	/**
 	 附件ID.
 	*/
 	public final String getFKFrmAttachment()
@@ -5350,10 +5360,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 
 		return null;
 	}
-	/** 
+	/**
 	 生成描述
-	 
-	 @return 
+
+	 @return
 	*/
 	public final FrmAttachment GenerAthDesc() throws Exception {
 
@@ -5513,10 +5523,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 	{
 		return this.GetRequestVal("FK_FrmAttachment");
 	}
-	/** 
+	/**
 	 打包下载.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String AttachmentUpload_DownZip() throws Exception {
 		String zipName = this.getWorkID() + "_" + this.getFK_FrmAttachment();
@@ -5800,7 +5810,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 必须传递参数
-	/** 
+	/**
 	 执行的内容
 	*/
 	public final String getDoWhat()
@@ -5812,14 +5822,14 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 		}
 		return str;
 	}
-	/** 
+	/**
 	 当前的用户
 	*/
 	public final String getUserNo()
 	{
 		return this.GetRequestVal("UserNo");
 	}
-	/** 
+	/**
 	 用户的安全校验码(请参考集成章节)
 	*/
 	public final String getSID()
@@ -5966,10 +5976,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 		//return BP.Tools.Json.ToJson(ds);
 	}
 
-	/** 
+	/**
 	 从表数据的比对
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String FrmDB_DtlCompare(String mapDtl, String rfrmID) throws Exception {
 		DataSet myds = new DataSet();
@@ -6300,10 +6310,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 		en.Retrieve();
 		return en.ToJson(true);
 	}
-	/** 
+	/**
 	 检查目录是否可以加星.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String ChapterFrm_CheckGroupFieldStar() throws Exception {
 		GroupField gf = new GroupField(this.getGroupField());
@@ -6516,10 +6526,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase
 		ge.Update();
 		return "保存成功";
 	}
-	/** 
+	/**
 	 根据版本号获取表单的历史数据
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String ChartFrm_GetBigTextByVer() throws Exception {
 		String dbstr = SystemConfig.getAppCenterDBVarStr();

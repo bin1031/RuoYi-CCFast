@@ -963,11 +963,11 @@ public class DBAccess {
 			sql = "INSERT INTO Sys_Serial (CFGKEY,INTVAL) VALUES (" + SystemConfig.getAppCenterDBVarStr()
 					+ "CfgKey,'100')";
 			DBAccess.RunSQL(sql, ps);
-			return Integer.parseInt(intKey + "100");
+			return Integer.parseInt("100");
 		}
 		sql = "SELECT IntVal FROM Sys_Serial WHERE CfgKey=" + SystemConfig.getAppCenterDBVarStr() + "CfgKey";
 		int val = DBAccess.RunSQLReturnValInt(sql, ps);
-		return Integer.parseInt(intKey + (new Integer(val)).toString());
+		return val;
 	}
 
 	public static long GenerOID(String table, String intKey) throws Exception {

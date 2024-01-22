@@ -1,18 +1,18 @@
 package bp.difference;
 
-import java.io.*;
-import java.util.Date;
-import java.util.Hashtable;
-import java.util.Properties;
 import bp.da.*;
 import bp.difference.handler.CommonUtils;
 import bp.sys.CCBPMRunModel;
 import bp.sys.OSModel;
-import org.slf4j.LoggerFactory;
 import org.apache.commons.io.IOUtils;
+import org.slf4j.LoggerFactory;
 import org.springframework.boot.system.ApplicationHome;
+import org.springframework.stereotype.Component;
 
 import javax.servlet.http.HttpServletRequest;
+import java.io.*;
+import java.util.Hashtable;
+import java.util.Properties;
 
 /**
  * 系统配置
@@ -20,7 +20,14 @@ import javax.servlet.http.HttpServletRequest;
  * @author thinkpad
  * 
  */
+@Component
 public class SystemConfig {
+
+	private static String resourcePath="";
+	static {
+
+	}
+
 	public static String AppCenterDBFieldCaseModel;
 	private static org.slf4j.Logger logger = LoggerFactory.getLogger(SystemConfig.class);
 
@@ -404,9 +411,14 @@ public class SystemConfig {
 			if (request == null || request.getSession() == null) {
 				return bp.wf.Glo.getHostURL() + "/";
 			} else {
-				if(isJarRun() == true )
+				if(isJarRun() == true ) {
 					return "resources/";
+				}
+
 				String path = bp.sys.base.Glo.getRequest().getSession().getServletContext().getRealPath("");
+				if(path.contains(System.getProperty("java.io.tmpdir"))){
+					 path =Helper.getResourcePath();
+				}
 				if(path.contains(System.getProperty("java.io.tmpdir"))){
 					String err = "当前正在使用系统临时文件夹[" + System.getProperty("java.io.tmpdir") + "],请检查配置文件jflow.properties的IsStartJarPackage";
 					throw new RuntimeException(err);

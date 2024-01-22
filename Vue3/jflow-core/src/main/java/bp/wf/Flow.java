@@ -1,23 +1,31 @@
 package bp.wf;
 
 import bp.da.*;
+import bp.difference.ContextHolderUtils;
+import bp.difference.SystemConfig;
+import bp.en.*;
+import bp.port.Emp;
 import bp.sys.*;
-import bp.port.*;
-import bp.en.*; import bp.en.Map;
 import bp.tools.BaseFileUtils;
+import bp.web.GuestUser;
+import bp.web.WebUser;
 import bp.wf.template.*;
-import bp.difference.*;
-import bp.web.*;
-import bp.wf.template.sflow.*;
-import bp.wf.template.frm.*;
-import bp.*;
+import bp.wf.template.frm.FrmPrintTemplate;
+import bp.wf.template.frm.FrmPrintTemplates;
+import bp.wf.template.sflow.SubFlow;
+import bp.wf.template.sflow.SubFlowAttr;
+import bp.wf.template.sflow.SubFlows;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.nio.file.attribute.FileTime;
 import java.text.SimpleDateFormat;
-import java.util.*;
-import java.io.*;
-import java.nio.file.*;
-import java.time.*;
+import java.util.Date;
+import java.util.Hashtable;
+import java.util.Objects;
 
 /**
  流程
@@ -4352,6 +4360,7 @@ public class Flow extends bp.en.EntityNoName
 		sql += "@ DELETE FROM WF_GenerWorkerlist WHERE FK_Node IN (SELECT NodeID From WF_Node WHERE FK_Flow='" + this.getNo() + "')";
 		sql += "@ DELETE FROM WF_GenerWorkFlow WHERE FK_Node IN (SELECT NodeID From WF_Node WHERE FK_Flow='" + this.getNo() + "')";
 		sql += "@ DELETE FROM WF_Cond WHERE RefFlowNo='" + this.getNo() + "'";
+		sql += "@ DELETE FROM  WF_Cond WHERE FK_Flow='" + this.getNo() + "'";
 		//删除节点事件
 		sql += "@ DELETE FROM  Sys_FrmEvent WHERE RefFlowNo='" + this.getNo() + "'";
 
