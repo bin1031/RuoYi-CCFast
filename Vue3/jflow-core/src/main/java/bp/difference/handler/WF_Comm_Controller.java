@@ -11,9 +11,9 @@ import org.springframework.web.multipart.support.DefaultMultipartHttpServletRequ
 
 import javax.servlet.http.HttpServletRequest;
 
-@Controller
-@RequestMapping("/WF/Comm")
-@ResponseBody
+//@Controller
+//@RequestMapping("/WF/Comm")
+//@ResponseBody
 public class WF_Comm_Controller extends HttpHandlerBase {
 
 	/**
