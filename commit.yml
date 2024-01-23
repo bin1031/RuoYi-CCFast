@@ -3,30 +3,12 @@ branches: {
   }
 fileChange:
   /Vue3:
-    newFile: !uuid 'f0c062816f51c4f5bac70563ac594fa9273d80aa'
-    oldFile: !uuid '3fe1da734f036994aae02a2a0adc465179c0ced3'
-  /Vue3/ruoyi-admin:
-    newFile: !uuid '8f17870dedf554ebfd5b873f6c29fae84505c86e'
-    oldFile: !uuid 'e862076d8e9100c3fe3186afacd85eeb93245f4a'
-  /Vue3/ruoyi-admin/src:
-    newFile: !uuid '6d466d5dc552946b3fd2b991835ba198df5d9e3a'
-    oldFile: !uuid '7007115f37461540879195b242c6140ed4cae623'
-  /Vue3/ruoyi-admin/src/main:
-    newFile: !uuid '9e5564a539e0b3b12af4dd8e8c4093f1af061a08'
-    oldFile: !uuid '0b4fa2d247fc08a983a55cbd133b5c0d52188c80'
-  /Vue3/ruoyi-admin/src/main/java:
-    newFile: !uuid '9bd3080f0286e241125c03c0429fcba27b101eb6'
-    oldFile: !uuid 'f1022446ac0dfe8667a66310517410cccf206b0d'
-  /Vue3/ruoyi-admin/src/main/java/com:
-    newFile: !uuid '9df14847a3fbaef383997f6e1d48e68d98db0eb7'
-    oldFile: !uuid '99a91c0784bd9bb38efacf2874b43cbe88b6d80a'
-  /Vue3/ruoyi-admin/src/main/java/com/ruoyi:
-    newFile: !uuid '0a332bcef6036835064727d5e495234af9efde6c'
-    oldFile: !uuid '2a4e5005789dd284b8d77824774341b5ee4ef9f9'
-  /Vue3/ruoyi-admin/src/main/java/com/ruoyi/RuoYiApplication.java:
-    newFile: !uuid '8b68e6fb42c4e6691981c29cef38f9c23c638532'
-    oldFile: !uuid 'c6bbcfe423514db626ee512402aff95657f67321'
-gitCommitId: !uuid '234b3f1f914edfea67dea843efab892f6858fc71'
+    newFile: !uuid 'a846b1a5adbd095dce5442fd85f17c691c1642a3'
+    oldFile: !uuid 'f0c062816f51c4f5bac70563ac594fa9273d80aa'
+  /Vue3/README.md:
+    newFile: !uuid '8b1301e4fec0d052b60463366dd646196289df2a'
+    oldFile: !uuid '1126a5e3112b1a460699b45450f4d7372b6a1a4a'
+gitCommitId: !uuid '8ebfd7e2c3c33360ef0d08e74c1d2e23040dc7db'
 renames: {
   }
-revisionId: 234
+revisionId: 235
