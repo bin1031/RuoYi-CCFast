@@ -1,1 +1,1 @@
-const o={FlowOpenModel:2};export{o as WebConfig};
+const o={FlowOpenModel:3};export{o as WebConfig};
