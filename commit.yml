@@ -3,21 +3,18 @@ branches: {
   }
 fileChange:
   /Vue3:
-    newFile: !uuid '6f8e00f2ca3da2d949e11d3106cae9bb21dc7e14'
-    oldFile: !uuid '626660dc7df97751fb1b6efc7ac14825e4e7f946'
-  /Vue3/ruoyi-ui:
-    newFile: !uuid '8683186b651622aac3287ab5be9ae166c2dadfc2'
-    oldFile: !uuid '7e37664a0d7d5779783a319c68a01abc4039f31b'
-  /Vue3/ruoyi-ui/jflow-vue-core:
-    newFile: !uuid '610cbc1a7529834ccd4a85a6c74d5031ddb90bca'
-    oldFile: !uuid '2f9fc1eeeb49310ca892ed5a9bd2259ab74ea247'
-  /Vue3/ruoyi-ui/jflow-vue-core/assets:
-    newFile: !uuid '2fb346dc2949ca090ff46c214d42964252cb74ee'
-    oldFile: !uuid '7f937b59f4994ecd66e0d994a32594d073cd6613'
-  /Vue3/ruoyi-ui/jflow-vue-core/assets/WebConfig-c30998ac.js:
-    newFile: !uuid '05ee67b6ee149f31373316a00f5cda27136620ec'
-    oldFile: !uuid 'd57591249280da32367485d45c25a9e6400809c0'
-gitCommitId: !uuid '6adf19ebc728cb2a959ce797905f152a49625232'
-renames: {
-  }
-revisionId: 237
+    newFile: !uuid '694513f1c5a26c058347441b5db9ce1158c7f3df'
+    oldFile: !uuid '6f8e00f2ca3da2d949e11d3106cae9bb21dc7e14'
+  /Vue3/sql:
+    newFile: !uuid 'c9480395a4c1938b317fec8a64b2c9492f381900'
+    oldFile: !uuid '6ef60125012d2b0d5b2b0896e12e9c65ef8327f5'
+  /Vue3/sql/MySQL_RuoYi-JFlow.sql:
+    newFile: !uuid 'c0ef01648bb99133fe5ecc710ddaadd472c4dc6a'
+    oldFile: null
+  /Vue3/sql/MySQ_RuoYi-JFlow.sql:
+    newFile: null
+    oldFile: !uuid 'c0ef01648bb99133fe5ecc710ddaadd472c4dc6a'
+gitCommitId: !uuid 'c79f912d4964020f7c1d5eb2461c70fa906a07d6'
+renames:
+  /Vue3/sql/MySQL_RuoYi-JFlow.sql: /Vue3/sql/MySQ_RuoYi-JFlow.sql
+revisionId: 238
