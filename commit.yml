@@ -3,33 +3,15 @@ branches: {
   }
 fileChange:
   /Vue3:
-    newFile: !uuid 'c0941e1aa4fb9ec638c3c2562e40b99735fed302'
-    oldFile: !uuid '19bd714fcbba0d1b34c03ea9bb8067daf7b422e5'
-  /Vue3/jflow-core:
-    newFile: !uuid '0b34ccf9ec0a02461c3d1c975f47fd5b84d34572'
-    oldFile: !uuid 'c4e39effe6905ba0e2180595bb436c889da54e64'
-  /Vue3/jflow-core/src:
-    newFile: !uuid 'e8b096972db4b089bbc4e6f0463876c7e68bbe56'
-    oldFile: !uuid 'a89c690e737fef150302c98f56ccc88c3c26d202'
-  /Vue3/jflow-core/src/main:
-    newFile: !uuid '4d73003d5017ee17ff9f1298a0fa53cbc2a62ae2'
-    oldFile: !uuid '1282780c021c693bd0acde2d66e66028c5bce708'
-  /Vue3/jflow-core/src/main/java:
-    newFile: !uuid 'd98b1e4d994fb82d4ca8ac1098cd84596fcc5caa'
-    oldFile: !uuid '7fff142c00db1417dabde534d27fb403ce6bd389'
-  /Vue3/jflow-core/src/main/java/bp:
-    newFile: !uuid 'c6f1b0f9c2ceebb6fe77ec775c908eb65ab530b2'
-    oldFile: !uuid '12562d7c5ab6c46fdc1418de35135dc97a17f25f'
-  /Vue3/jflow-core/src/main/java/bp/tools:
-    newFile: !uuid 'db53cd184ad81b2d9b3f447d68ace5e37663b371'
-    oldFile: !uuid 'b67291ff69dfd43f3bba08219c64337f11842767'
-  /Vue3/jflow-core/src/main/java/bp/tools/HttpClientUtil.java:
-    newFile: !uuid '76a0d54eb6ab571917092a415d69c6e1505255eb'
-    oldFile: !uuid 'ea3f8c7d55570921a24ad0147129463771b91290'
-  /Vue3/jflow-core/src/main/java/bp/tools/HttpConnectionManager.java:
-    newFile: !uuid '7512f7765767a989b9958a865393932de3d9ac51'
-    oldFile: !uuid 'd3abee61f91efe52ded3ebfddbf4427f0cf8a313'
-gitCommitId: !uuid '5b55cc61255c17a2d5d04685f94b2341eb9897d5'
+    newFile: !uuid 'dfcce168a5c498e71f715861237f8ea4e90dbf52'
+    oldFile: !uuid 'c0941e1aa4fb9ec638c3c2562e40b99735fed302'
+  /Vue3/sql:
+    newFile: !uuid '0345b91f2a1185d256d9551e05f003dcf7a00325'
+    oldFile: !uuid 'c9480395a4c1938b317fec8a64b2c9492f381900'
+  /Vue3/sql/MySQL_RuoYi-JFlow.sql:
+    newFile: !uuid '3609b895f64e2525a39b0ca39b1d554efe12b263'
+    oldFile: !uuid 'c0ef01648bb99133fe5ecc710ddaadd472c4dc6a'
+gitCommitId: !uuid 'b53521307badbf0e994fb8f0540f77198faa8260'
 renames: {
   }
-revisionId: 240
+revisionId: 241
