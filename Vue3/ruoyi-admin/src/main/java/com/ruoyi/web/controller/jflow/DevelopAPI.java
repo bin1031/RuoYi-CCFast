@@ -1022,7 +1022,7 @@ public class DevelopAPI extends HttpHandlerBase {
 
         Dev2Interface.Port_LoginByToken(token);
         try{
-            DataTable dtTodolist = Dev2Interface.DB_GenerEmpWorksOfDataTable(WebUser.getNo(), nodeID==null?0:nodeID.intValue(), flowNo, domain);
+            DataTable dtTodolist = Dev2Interface.DB_GenerEmpWorksOfDataTable(WebUser.getNo(), nodeID==null?0:nodeID.intValue(), "0", domain,flowNo);
             return  Return_Info(200,"获取待办列表成功",  Json.ToJson(dtTodolist));
         }catch(Exception e){
             return Return_Info(500,"获取待办列表失败",e.getMessage());

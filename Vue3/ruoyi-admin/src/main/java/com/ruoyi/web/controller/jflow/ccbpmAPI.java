@@ -28,20 +28,21 @@ public class ccbpmAPI {
          *  按步骤 逐步去掉注释进行测试
          */
 
-        //1.模拟登录,获取token
-//         Port_LoginReToken(userNo);
+        //1.模拟登录,获取token,下边的步骤，不需要注释此方法，token不会变
+         Port_LoginReToken(userNo);
 
-         //填入控制台获取的token，进行下一步操作
-        token="3474a4b2f1334ccbb094f8c4bb5e752e";
-
-        //2.创建流程到流程结束的测试,其它测试用户: zhanghaicheng
+        //2.创建流程到流程结束的测试,其它测试用户: zhanghaicheng，获取到workid后，下边的步骤 需要注释掉此方法，才能执行一个流程
 //        startToEnd(userNo);
 
         //填入控制台获取的workID，进行下一步操作
-        workID=547723540l;
+        workID=1671199264;
 
-         //3.继续发给下一个节点
+         //3.继续发给下一个节点 ,测试时重复执行此方法，直到流程结束
 //        to_sendNodeWork();
+
+        //4退回流程
+        String nowId="102"; //当前节点，退回上一节点
+//        startToReturn(nowId);
 
         //0获取歌各种列表数据
         queryList();
@@ -96,37 +97,9 @@ public class ccbpmAPI {
 
     }
     //流程开始，中间驳回
-    public static void startToReturn(String userNo){
-        try {
-            //1.获取可以发起的流程
-            String startDb = DB_Start(token,null);
-
-            //2.创建流程，获取工作id(可以从 1中获取flowNo,这里测试默认001)
-            long workID=Node_CreateBlankWorkID(token, flowNo);
-
-            //3.执行设置流程标题
-            String Title ="关于深化中国中亚合作 八点建议指明方向的申请";
-            String msg = Flow_SetTitle(token, workID, Title, flowNo);
-
-            //4.执行保存草稿.
-            String msgDra = Node_SetDraft(token,flowNo,workID);
-
-            //5.执行保存参数.
-            String Paras="Tel=18660153393@Addr=山东济南@Age=35";
-            String msgPra =  Node_SaveParas( token,workID, Paras);
-
-            //6.发送流程到下一步
-            String ToNodeID ="0";//0时系统自动计算要发送到的节点ID
-            String ToEmps =userNo ;//"zhanghaicheng" 可不传，不传时流程要设定好接收人，系统可自动寻找对应的接收人
-            String msgSend =  Node_SendWork(token, workID,flowNo, ToNodeID, ToEmps);
-
-            //7.流程退回操作.
-//            String msgReturn =  Node_ReturnWork(token, String.valueOf(workID), String.valueOf(FK_Node),String.valueOf(ReturnToNodeID), ReturnToEmp, Msg, IsBackToThisNode);
-
-        } catch (Exception e) {
-            e.printStackTrace();
-            System.err.println(e.toString());
-        }
+    public static void startToReturn( String nowId){
+        //7.流程退回操作.
+       String msgReturn =  Node_ReturnWork(token, workID, nowId,"", "", "不同意", false);
     }
   //其它方法
    public static void other(){
@@ -307,7 +280,7 @@ public class ccbpmAPI {
         param.put("ht","");
         param.put("dtls","");
         param.put("paras","");
-        param.put("checkNote","");
+        param.put("checkNote","同意");
         webPath=host+"/Node_SendWork";
         String msg = HttpClientUtil.doPost(webPath,param,null,null);
         System.out.println("发送流程至："+toEmps);
@@ -319,13 +292,15 @@ public class ccbpmAPI {
         Map<String, String> param = new HashMap<String, String>();
         param.put("token",token);
         param.put("workID",String.valueOf(workID));
-        param.put("FK_Node",nodeID);
-        param.put("ReturnToNodeID", returnToNodeID);
+        param.put("nodeIDStr",nodeID);
+        param.put("returnToNodeIDStr", returnToNodeID);
         param.put("returnToEmp",returnToEmp);
-        param.put("Msg",msg);
-        param.put("IsBackToThisNode", String.valueOf(isBackToThisNode));
+        param.put("msg",msg);
+        param.put("isBackToThisNode", String.valueOf(isBackToThisNode));
         webPath=host+"/Node_ReturnWork";
-        String msg1 = HttpClientUtil.doPost(webPath,param,null,null);
+        String msg1 = HttpClientUtil.doPost(webPath,param,"Token",token);
+        System.out.println("流程退回=>当前节点："+nodeID);
+        System.out.println(msg1);
         return msg1;
     }
     public static String Flow_DoFlowOver(String token,String workIDs){
