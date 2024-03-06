@@ -31,14 +31,16 @@ public class ccbpmAPI {
         //1.模拟登录,获取token,下边的步骤，不需要注释此方法，token不会变
          Port_LoginReToken(userNo);
 
-        //2.创建流程到流程结束的测试,其它测试用户: zhanghaicheng，获取到workid后，下边的步骤 需要注释掉此方法，才能执行一个流程
-//        startToEnd(userNo);
+        //2.创建流程到流程结束的测试,获取到workid后，下边的步骤 需要注释掉此方法，才能执行一个流程
+        String toEmps=userNo;  //其它测试用户: zhanghaicheng
+//        startToEnd(toEmps);
 
         //填入控制台获取的workID，进行下一步操作
-        workID=1671199264;
+        workID=1912010205;
 
          //3.继续发给下一个节点 ,测试时重复执行此方法，直到流程结束
-//        to_sendNodeWork();
+         toEmps=userNo;      //其它测试用户: zhanghaicheng
+//        to_sendNodeWork(toEmps);
 
         //4退回流程
         String nowId="102"; //当前节点，退回上一节点
@@ -89,10 +91,10 @@ public class ccbpmAPI {
             System.err.println(e.toString());
         }
     }
-    public static void to_sendNodeWork(){
+    public static void to_sendNodeWork(String toEmps){
         //6.发送流程到下一步
         String ToNodeID ="0";//0时系统自动计算要发送到的节点ID
-        String ToEmps =userNo ;//"zhanghaicheng" 可不传，不传时流程要设定好接收人，系统可自动寻找对应的接收人
+        String ToEmps =toEmps ;//"zhanghaicheng" 可不传，不传时流程要设定好接收人，系统可自动寻找对应的接收人
         String msgSend =  Node_SendWork(token, workID,flowNo, ToNodeID, ToEmps);
 
     }
@@ -246,6 +248,8 @@ public class ccbpmAPI {
         param.put("flowNo",flowNo);
         webPath=host+"/Flow_SetTitle";
         String msg = HttpClientUtil.doPost(webPath,param,null,null);
+        System.out.println("流程标题修改");
+        System.out.println(msg);
         return msg;
     }
 
@@ -256,6 +260,8 @@ public class ccbpmAPI {
         param.put("flowNo",flowNo);
         webPath=host+"/Node_SetDraft";
         String msg = HttpClientUtil.doPost(webPath,param,null,null);
+        System.out.println("流程修改为草稿");
+        System.out.println(msg);
         return msg;
     }
 
@@ -266,6 +272,8 @@ public class ccbpmAPI {
         param.put("paras",paras);
         webPath=host+"/Node_SaveParas";
         String msg = HttpClientUtil.doPost(webPath,param,null,null);
+        System.out.println("流程修改参数");
+        System.out.println(msg);
         return msg;
     }
 
