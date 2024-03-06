@@ -29,22 +29,27 @@ public class ccbpmAPI {
          */
 
         //1.模拟登录,获取token,下边的步骤，不需要注释此方法，token不会变
-         Port_LoginReToken(userNo);
+        //其它测试用户: zhanghaicheng,流程的接收人变更后，下一步发送时需要先登录 Port_LoginReToken("zhanghaicheng")
+         String toEmps=userNo;
+         port_LoginReToken(toEmps);
 
         //2.创建流程到流程结束的测试,获取到workid后，下边的步骤 需要注释掉此方法，才能执行一个流程
-        String toEmps=userNo;  //其它测试用户: zhanghaicheng
+        toEmps=userNo;
 //        startToEnd(toEmps);
 
         //填入控制台获取的workID，进行下一步操作
-        workID=1912010205;
+        workID=0;
 
          //3.继续发给下一个节点 ,测试时重复执行此方法，直到流程结束
-         toEmps=userNo;      //其它测试用户: zhanghaicheng
+          toEmps="zhanghaicheng";
 //        to_sendNodeWork(toEmps);
 
         //4退回流程
-        String nowId="102"; //当前节点，退回上一节点
-//        startToReturn(nowId);
+        //当前节点
+        String nowId="102";
+        //指定退回的节点
+        String returnToNodeID="101";
+//        startToReturn(nowId,returnToNodeID);
 
         //0获取歌各种列表数据
         queryList();
@@ -52,38 +57,43 @@ public class ccbpmAPI {
     //获取各种列表数据
     public static void queryList( ){
         //1.获取可以发起的流程
-        String startDb = DB_Start(token,null);
+        String startDb = dB_Start(token,null);
 
         //获取待办列表
         Integer nodeID=0;//要取得指定节点的待办就传入,默认为0
-        String todoDb = DB_Todolist(token,flowNo, String.valueOf(nodeID),null);
+        String todoDb = dB_Todolist(token,flowNo, String.valueOf(nodeID),null);
 
         //获取在途列表
-        String todoRuning = DB_Runing(token,null);
+        String todoRuning = dB_Runing(token,null);
+
+        //获取整体流程信息
+        String flow_WorkInfo = flow_WorkInfo(token, String.valueOf(workID));
+
+
 
     }
     //开始=>结束的流程测试
-    public static void startToEnd(String userNo){
+    public static void startToEnd(String toEmp){
         try {
 
             //2.创建流程，获取工作id(可以从 1中获取flowNo,这里测试默认001)
-            workID=Node_CreateBlankWorkID(token, flowNo);
+            workID=node_CreateBlankWorkID(token, flowNo);
 
             //3.执行设置流程标题
-            String Title ="关于深化中国中亚合作 八点建议指明方向的申请";
-            String msg = Flow_SetTitle(token, workID, Title, flowNo);
+            String title ="关于深化中国中亚合作 八点建议指明方向的申请";
+            String msg = flow_SetTitle(token, workID, title, flowNo);
 
             //4.执行保存草稿.
-            String msgDra = Node_SetDraft(token,flowNo,workID);
+            String msgDra = node_SetDraft(token,flowNo,workID);
 
             //5.执行保存参数.
-            String Paras="Tel=18660153393@Addr=山东济南@Age=35";
-            String msgPra =  Node_SaveParas( token,workID, Paras);
+            String paras="Tel=18660153393@Addr=山东济南@Age=35";
+            String msgPra =  node_SaveParas( token,workID, paras);
 
             //6.发送流程到下一步
-            String ToNodeID ="0";//0时系统自动计算要发送到的节点ID
-            String ToEmps =userNo ;//"zhanghaicheng" 可不传，不传时流程要设定好接收人，系统可自动寻找对应的接收人
-            String msgSend =  Node_SendWork(token, workID,flowNo, ToNodeID, ToEmps);
+            String toNodeID ="0";//0时系统自动计算要发送到的节点ID
+            String toEmps =toEmp ;//"zhanghaicheng" 可不传，不传时流程要设定好接收人，系统可自动寻找对应的接收人
+            String msgSend = node_SendWork(token, workID,flowNo, toNodeID, toEmps);
 
 
         } catch (Exception e) {
@@ -91,17 +101,17 @@ public class ccbpmAPI {
             System.err.println(e.toString());
         }
     }
-    public static void to_sendNodeWork(String toEmps){
+    public static void to_sendNodeWork(String toEmp){
         //6.发送流程到下一步
-        String ToNodeID ="0";//0时系统自动计算要发送到的节点ID
-        String ToEmps =toEmps ;//"zhanghaicheng" 可不传，不传时流程要设定好接收人，系统可自动寻找对应的接收人
-        String msgSend =  Node_SendWork(token, workID,flowNo, ToNodeID, ToEmps);
+        String toNodeID ="0";//0时系统自动计算要发送到的节点ID
+        String toEmps =toEmp ;//"zhanghaicheng" 可不传，不传时流程要设定好接收人，系统可自动寻找对应的接收人
+        String msgSend =  node_SendWork(token, workID,flowNo, toNodeID, toEmps);
 
     }
     //流程开始，中间驳回
-    public static void startToReturn( String nowId){
+    public static void startToReturn( String nowId,String returnToNodeID){
         //7.流程退回操作.
-       String msgReturn =  Node_ReturnWork(token, workID, nowId,"", "", "不同意", false);
+       String msgReturn =  node_ReturnWork(token, workID, nowId,returnToNodeID, "", "不同意", false);
     }
   //其它方法
    public static void other(){
@@ -121,7 +131,7 @@ public class ccbpmAPI {
 
            //执行流程结束.
            String WorkIDs="142,153";
-           String msgOver = Flow_DoFlowOver(token, WorkIDs);
+           String msgOver = flow_DoFlowOver(token, WorkIDs);
            /*测试流程End*/
 
            /*组织结构维护Start*/
@@ -193,9 +203,9 @@ public class ccbpmAPI {
            System.err.println(e.toString());
        }
    }
-    public static String Port_LoginReToken(String UserNo)
+    public static String port_LoginReToken(String UserNo)
     {
-        JSONObject postData = Port_Login( UserNo);
+        JSONObject postData = port_Login( UserNo);
         System.out.println("执行登录");
         System.out.println(postData);
         if (postData.toString().startsWith("err@"))
@@ -206,7 +216,7 @@ public class ccbpmAPI {
     }
 
 
-    public static JSONObject Port_Login(String UserNo)
+    public static JSONObject port_Login(String UserNo)
     {
         Map<String, String> param = new HashMap<String, String>();
         param.put("privateKey",privateKey);
@@ -225,7 +235,7 @@ public class ccbpmAPI {
         return j;
     }
 
-    public static  long Node_CreateBlankWorkID(String token, String FlowNo)
+    public static  long node_CreateBlankWorkID(String token, String FlowNo)
     {
         Map<String, String> param = new HashMap<String, String>();
         param.put("token",token);
@@ -240,7 +250,7 @@ public class ccbpmAPI {
         System.out.println(workID);
         return workID;
     }
-    public static String Flow_SetTitle(String token, long workID, String title, String flowNo){
+    public static String flow_SetTitle(String token, long workID, String title, String flowNo){
         Map<String, String> param = new HashMap<String, String>();
         param.put("token",token);
         param.put("workID",String.valueOf(workID));
@@ -253,7 +263,7 @@ public class ccbpmAPI {
         return msg;
     }
 
-    public static String Node_SetDraft(String token,String flowNo,long workID){
+    public static String node_SetDraft(String token,String flowNo,long workID){
         Map<String, String> param = new HashMap<String, String>();
         param.put("token",token);
         param.put("workID",String.valueOf(workID));
@@ -265,7 +275,7 @@ public class ccbpmAPI {
         return msg;
     }
 
-    public static String Node_SaveParas(String token,long workid,String paras){
+    public static String node_SaveParas(String token,long workid,String paras){
         Map<String, String> param = new HashMap<String, String>();
         param.put("token",token);
         param.put("workID",String.valueOf(workid));
@@ -277,7 +287,7 @@ public class ccbpmAPI {
         return msg;
     }
 
-    public static  String Node_SendWork(String token,long workID,String flowNo,String toNodeID,String toEmps)
+    public static  String node_SendWork(String token,long workID,String flowNo,String toNodeID,String toEmps)
     {
         Map<String, String> param = new HashMap<String, String>();
         param.put("token",token);
@@ -296,7 +306,7 @@ public class ccbpmAPI {
         return msg;
     }
 
-    public static String Node_ReturnWork(String token,long workID, String nodeID,String returnToNodeID,String returnToEmp,String msg,boolean isBackToThisNode){
+    public static String node_ReturnWork(String token,long workID, String nodeID,String returnToNodeID,String returnToEmp,String msg,boolean isBackToThisNode){
         Map<String, String> param = new HashMap<String, String>();
         param.put("token",token);
         param.put("workID",String.valueOf(workID));
@@ -311,7 +321,7 @@ public class ccbpmAPI {
         System.out.println(msg1);
         return msg1;
     }
-    public static String Flow_DoFlowOver(String token,String workIDs){
+    public static String flow_DoFlowOver(String token,String workIDs){
         Map<String, String> param = new HashMap<String, String>();
         param.put("token",token);
         param.put("workIDs",workIDs);
@@ -319,7 +329,7 @@ public class ccbpmAPI {
         String msg = HttpClientUtil.doPost(webPath,param,null,null);
         return msg;
     }
-    public static String DB_Start(String token,String domain){
+    public static String dB_Start(String token,String domain){
         Map<String, String> param = new HashMap<String, String>();
         param.put("token",token);
         param.put("domain",domain);
@@ -330,7 +340,7 @@ public class ccbpmAPI {
         return dtStrat;
 
     }
-    public static String DB_Todolist(String token,String flowNo,String nodeID,String Domain){
+    public static String dB_Todolist(String token,String flowNo,String nodeID,String Domain){
         Map<String, String> param = new HashMap<String, String>();
         param.put("token",token);
         param.put("flowNo",flowNo);
@@ -342,13 +352,23 @@ public class ccbpmAPI {
         System.out.println(dtTodo);
         return dtTodo;
     }
-    public static String DB_Runing(String token,String Domain){
+    public static String dB_Runing(String token,String Domain){
         Map<String, String> param = new HashMap<String, String>();
         param.put("token",token);
         param.put("domain",Domain);
         webPath=host+"/DB_Runing";
         String dtRun = HttpClientUtil.doPost(webPath,param,null,null);
         System.out.println("在途列表");
+        System.out.println(dtRun);
+        return dtRun;
+    }
+    public static String flow_WorkInfo(String token,String workID){
+        Map<String, String> param = new HashMap<String, String>();
+        param.put("token",token);
+        param.put("workID",workID);
+        webPath=host+"/Flow_WorkInfo";
+        String dtRun = HttpClientUtil.doPost(webPath,param,null,null);
+        System.out.println("获得整体流程信息:"+workID);
         System.out.println(dtRun);
         return dtRun;
     }
