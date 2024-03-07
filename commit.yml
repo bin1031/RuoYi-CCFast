@@ -3,36 +3,51 @@ branches: {
   }
 fileChange:
   /Vue3:
-    newFile: !uuid '97b7940e2d5faf471a2d3fa9d2e78419628bb34a'
-    oldFile: !uuid '6df4278766abcf53139aa79df9043a5d57381e23'
-  /Vue3/ruoyi-framework:
-    newFile: !uuid '4876b4ec25885c7035c80bd418b4f62fdc70a1c8'
-    oldFile: !uuid '1496b7da2c4e46c107373794e1348a2cec1639ea'
-  /Vue3/ruoyi-framework/src:
-    newFile: !uuid '2a2d9f27f7e17d01124572b004561f0bc546c67a'
-    oldFile: !uuid 'f05aaf699ff6aa71db08b39245647cd773958cae'
-  /Vue3/ruoyi-framework/src/main:
-    newFile: !uuid '6237a9b98e851303c393afd1ae60088150adbd60'
-    oldFile: !uuid 'e9c590e84ed8fda9393f77cf7a7e20e7d5c6a83e'
-  /Vue3/ruoyi-framework/src/main/java:
-    newFile: !uuid 'a247b8136c1c98d9ded079bb84320082a00d094d'
-    oldFile: !uuid '4c8af849b098530050dd246f26d2065405c7ea17'
-  /Vue3/ruoyi-framework/src/main/java/com:
-    newFile: !uuid 'cdf9f920ed346dc90c01c2a43bdcbd39f60301f6'
-    oldFile: !uuid '6a70faa00ce8e3335e4fb65f17038412bc5d1bb0'
-  /Vue3/ruoyi-framework/src/main/java/com/ruoyi:
-    newFile: !uuid '6577c35be6ff8f00be65e9df4f3466fef3b03265'
-    oldFile: !uuid '05a6893f9bef54566a035b043dffd320f05dcfb5'
-  /Vue3/ruoyi-framework/src/main/java/com/ruoyi/framework:
-    newFile: !uuid 'ea251b01dece921f130e5104479e6304ec12ae7e'
-    oldFile: !uuid '466528cdf4d9ad50f061240370aff629bf64f399'
-  /Vue3/ruoyi-framework/src/main/java/com/ruoyi/framework/config:
-    newFile: !uuid '5920cf4b2c32ba65e5bb04c3f2acca4b41aa466a'
-    oldFile: !uuid 'f815f8f2aa471064b5477d48e8f563845d36d7a7'
-  /Vue3/ruoyi-framework/src/main/java/com/ruoyi/framework/config/SecurityConfig.java:
-    newFile: !uuid '471c8b33ff9ff2a8bb7536e08b1528c8070f417f'
-    oldFile: !uuid '5a9b81153a17808a9f10031ac6dab81b78033696'
-gitCommitId: !uuid 'a65be84f4e336d6650f6841aa7afa6f1b5b4fc9f'
+    newFile: !uuid '82ea8f1811f7c907c2f11af1db3e19c7499290cf'
+    oldFile: !uuid '97b7940e2d5faf471a2d3fa9d2e78419628bb34a'
+  /Vue3/ruoyi-admin:
+    newFile: !uuid '3c4475bafb22e1e7f94222e42c99c15ab0667d95'
+    oldFile: !uuid '290e0cb347971e6d2be0ca6c84705724223aa01e'
+  /Vue3/ruoyi-admin/src:
+    newFile: !uuid '215464450efca3e4e091fb62d209a3f86234aca4'
+    oldFile: !uuid '5752409b5fc3699f7451e54f50fea9ccb205a156'
+  /Vue3/ruoyi-admin/src/main:
+    newFile: !uuid '9c6c7e9f5be12f6c31700f20f72bb82fe85b3719'
+    oldFile: !uuid 'bea86379501281771586a4c5bfcfca020381f6cf'
+  /Vue3/ruoyi-admin/src/main/resources:
+    newFile: !uuid '74b0a9b1d830758ab0e68a697ecbf66d7433c79f'
+    oldFile: !uuid 'ef2a101c34bc11745c9a58775e7f77ea0a4506a8'
+  /Vue3/ruoyi-admin/src/main/resources/static:
+    newFile: !uuid '17c6867819a9d20b473f827fb52d69a9cedc012d'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/resources/static/default.png:
+    newFile: !uuid '97ba3ed478f2c672a9060565e14cebe581bc8ccb'
+    oldFile: null
+  /Vue3/ruoyi-ui:
+    newFile: !uuid 'ddf9e8ff66c66fcd6065a16f5cb126aca03d8249'
+    oldFile: !uuid '8683186b651622aac3287ab5be9ae166c2dadfc2'
+  /Vue3/ruoyi-ui/.env.development:
+    newFile: !uuid '8e83e437b24f8df37b0a642357012a0dd54ab7d5'
+    oldFile: !uuid '9acdd8ec0c30c1f6aa9413910be86336b3004830'
+  /Vue3/ruoyi-ui/.env.production:
+    newFile: !uuid 'e0a4450977fb7134a3b121be815faa4c66c32efa'
+    oldFile: !uuid '3a143d756b5d47f77680912d1735a944c5b68b54'
+  /Vue3/ruoyi-ui/src:
+    newFile: !uuid '2f38172fb743988ec5ca820520757aaf2902ae7f'
+    oldFile: !uuid '76af8dc04a4c246df254a75a98053c5bcdaa0f35'
+  /Vue3/ruoyi-ui/src/layout:
+    newFile: !uuid '12f2a95521d612aeb79286d221bbe8770a8d372a'
+    oldFile: !uuid '68ff69fcefec95e3120d35de3adaea74b7e618c2'
+  /Vue3/ruoyi-ui/src/layout/components:
+    newFile: !uuid 'abafa683e9a2b424f9c97696b6f569b69a3fdc94'
+    oldFile: !uuid '813f790e721a69be3577ff501d43b5178a775a95'
+  /Vue3/ruoyi-ui/src/layout/components/Navbar.vue:
+    newFile: !uuid 'ed34b9ad2400aa125388ace59b0d32d99101215d'
+    oldFile: !uuid '88dbfe95e2074a639573a0c257b22fe2f7321174'
+  /Vue3/ruoyi-ui/vue.config.js:
+    newFile: !uuid '08cce2b8bad106d07a6207643095f1d3545ebb3d'
+    oldFile: !uuid 'afa7678fa6a45707fa7c2ee21f646a57cfbe6841'
+gitCommitId: !uuid 'd66b6ed5f175c1f3e0b3a0d574c1394779f42db6'
 renames: {
   }
-revisionId: 246
+revisionId: 247
