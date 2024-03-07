@@ -36,7 +36,7 @@
 
       <el-dropdown class="avatar-container right-menu-item hover-effect" trigger="click">
         <div class="avatar-wrapper">
-          <img :src="avatar" class="user-avatar">
+          <img :src="avatar" class="user-avatar"  @error="handleImageError">
           <i class="el-icon-caret-bottom" />
         </div>
         <el-dropdown-menu slot="dropdown">
@@ -145,6 +145,10 @@ export default {
     wendang(){
       window.open('https://gitee.com/opencc/RuoYi-JFlow/wikis/pages/preview?sort_id=9324287&doc_id=1983176','_blank')
 
+    },
+    handleImageError(e) {
+      // 处理图片不存在的情况，比如替换为默认图片或其他操作
+      e.target.src = process.env.VUE_APP_BASE_API+'/Default.png'; // 使用默认图片
     }
   }
 }
