@@ -3717,7 +3717,7 @@ CREATE TABLE `sys_menu`  (
 -- ----------------------------
 -- Records of sys_menu
 -- ----------------------------
-INSERT INTO `sys_menu` VALUES (1, '系统管理', 0, 1, 'system', NULL, '', 1, 0, 'M', '0', '0', '', 'system', 'admin', '2023-08-13 20:49:43', '', NULL, '系统管理目录');
+INSERT INTO `sys_menu` VALUES (1, '系统管理', 0, 3, 'system', NULL, '', 1, 0, 'M', '0', '0', '', 'system', 'admin', '2023-08-13 20:49:43', '', NULL, '系统管理目录');
 INSERT INTO `sys_menu` VALUES (2, '系统监控', 0, 3, 'monitor', NULL, '', 1, 0, 'M', '0', '0', '', 'monitor', 'admin', '2023-08-13 20:49:43', 'admin', '2024-01-04 14:50:22', '系统监控目录');
 INSERT INTO `sys_menu` VALUES (3, '系统工具', 0, 4, 'tool', NULL, '', 1, 0, 'M', '0', '0', '', 'tool', 'admin', '2023-08-13 20:49:43', 'admin', '2024-01-04 14:50:27', '系统工具目录');
 INSERT INTO `sys_menu` VALUES (4, 'JFlow官网', 0, 5, 'http://ccflow.org/', NULL, '', 0, 0, 'M', '0', '0', '', 'guide', 'admin', '2023-08-13 20:49:43', 'admin', '2024-01-04 17:19:57', '若依官网地址');
