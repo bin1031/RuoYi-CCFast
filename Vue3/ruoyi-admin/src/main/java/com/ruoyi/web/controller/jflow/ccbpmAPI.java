@@ -29,19 +29,18 @@ public class ccbpmAPI {
          */
 
         //1.模拟登录,获取token,下边的步骤，不需要注释此方法，token不会变
-        //其它测试用户: zhanghaicheng,流程的接收人变更后，下一步发送时需要先登录 Port_LoginReToken("zhanghaicheng")
-         String toEmps=userNo;
-         port_LoginReToken(toEmps);
+        //其它测试用户: zhanghaicheng,流程的接收人变更后，下一步发送时需要先登录 Port_LoginReToken(loginUser)
+         String loginUser=userNo;
+         port_LoginReToken(loginUser);
 
-        //2.创建流程到流程结束的测试,获取到workid后，下边的步骤 需要注释掉此方法，才能执行一个流程
-        toEmps=userNo;
-//        startToEnd(toEmps);
+        //2.创建流程并保存到草稿,获取到workid后，下边的步骤 需要注释掉此方法，才能执行一个流程
+//        createWorkID();
 
         //填入控制台获取的workID，进行下一步操作
         workID=0;
 
          //3.继续发给下一个节点 ,测试时重复执行此方法，直到流程结束
-          toEmps="zhanghaicheng";
+        String  toEmps="zhanghaicheng";
 //        to_sendNodeWork(toEmps);
 
         //4退回流程
@@ -66,34 +65,29 @@ public class ccbpmAPI {
         //获取在途列表
         String todoRuning = dB_Runing(token,null);
 
-        //获取整体流程信息
+        //获取创建的工作信息
         String flow_WorkInfo = flow_WorkInfo(token, String.valueOf(workID));
 
 
 
     }
-    //开始=>结束的流程测试
-    public static void startToEnd(String toEmp){
+    //创建一个流程工作，并保存到草稿箱
+    public static void createWorkID(){
         try {
 
-            //2.创建流程，获取工作id(可以从 1中获取flowNo,这里测试默认001)
+            //创建流程，获取工作id(可以从 1中获取flowNo,这里测试默认001)
             workID=node_CreateBlankWorkID(token, flowNo);
 
-            //3.执行设置流程标题
+            //执行设置流程标题
             String title ="关于深化中国中亚合作 八点建议指明方向的申请";
             String msg = flow_SetTitle(token, workID, title, flowNo);
 
-            //4.执行保存草稿.
+            //执行保存草稿.
             String msgDra = node_SetDraft(token,flowNo,workID);
 
-            //5.执行保存参数.
-            String paras="Tel=18660153393@Addr=山东济南@Age=35";
+            //执行保存参数.
+            String paras="RiQiCong=2024-03-01@Dao=2024-03-04@TianShu=4@QingJiaYuanYin=有事情需要处理&QJLX=1";
             String msgPra =  node_SaveParas( token,workID, paras);
-
-            //6.发送流程到下一步
-            String toNodeID ="0";//0时系统自动计算要发送到的节点ID
-            String toEmps =toEmp ;//"zhanghaicheng" 可不传，不传时流程要设定好接收人，系统可自动寻找对应的接收人
-            String msgSend = node_SendWork(token, workID,flowNo, toNodeID, toEmps);
 
 
         } catch (Exception e) {
@@ -203,9 +197,9 @@ public class ccbpmAPI {
            System.err.println(e.toString());
        }
    }
-    public static String port_LoginReToken(String UserNo)
+    public static String port_LoginReToken(String loginUser)
     {
-        JSONObject postData = port_Login( UserNo);
+        JSONObject postData = port_Login( loginUser);
         System.out.println("执行登录");
         System.out.println(postData);
         if (postData.toString().startsWith("err@"))
@@ -258,7 +252,7 @@ public class ccbpmAPI {
         param.put("flowNo",flowNo);
         webPath=host+"/Flow_SetTitle";
         String msg = HttpClientUtil.doPost(webPath,param,null,null);
-        System.out.println("流程标题修改");
+        System.out.println("流程标题修改:"+title);
         System.out.println(msg);
         return msg;
     }
@@ -368,7 +362,7 @@ public class ccbpmAPI {
         param.put("workID",workID);
         webPath=host+"/Flow_WorkInfo";
         String dtRun = HttpClientUtil.doPost(webPath,param,null,null);
-        System.out.println("获得整体流程信息:"+workID);
+        System.out.println("获得已创建的工作信息:"+workID);
         System.out.println(dtRun);
         return dtRun;
     }
