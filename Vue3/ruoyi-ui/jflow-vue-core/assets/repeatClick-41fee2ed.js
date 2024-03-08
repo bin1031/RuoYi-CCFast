@@ -1,0 +1,1 @@
+import{cX as n,cY as u}from"./index-4c6da1f8.js";const m={beforeMount(r,t){let e=null,a=0;const o=()=>t==null?void 0:t.value(),l=()=>{Date.now()-a<100&&o(),e&&clearInterval(e),e=null};n(r,"mousedown",c=>{c.button===0&&(a=Date.now(),u(document,"mouseup",l),e&&clearInterval(e),e=setInterval(o,100))})}};export{m as default};

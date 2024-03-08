@@ -1,0 +1,1 @@
+import{e as u}from"./index-4c6da1f8.js";const{t:i}=u();function r(e){return e.includes("Input")||e.includes("AutoComplete")?i("common.inputText"):e.includes("Picker")||e.includes("Select")||e.includes("Checkbox")||e.includes("Radio")||e.includes("Switch")||e.includes("DatePicker")||e.includes("TimePicker")?i("common.chooseText"):""}export{r as createPlaceholderMessage};

@@ -1,0 +1,1 @@
+import{r as o,f as t,u as a}from"./index-4c6da1f8.js";function c(n){const r=o(!1),l=t(()=>{const e=a(n.wrapClassName)||"";return a(r)?`fullscreen-modal ${e} `:a(e)});function s(e){e&&e.stopPropagation(),r.value=!a(r)}return{getWrapClassName:l,handleFullScreen:s,fullScreenRef:r}}export{c as useFullScreen};

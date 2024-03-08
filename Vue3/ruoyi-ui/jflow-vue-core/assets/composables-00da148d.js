@@ -1,0 +1,1 @@
+import{d as r}from"./Modal-b7a4a820.js";import{t as i}from"./warn-77f3ea30.js";import{k as t}from"./index-4c6da1f8.js";function l(){const o=t(r,null);return o===null&&i("use-dialog","No outer <n-dialog-provider /> founded."),o}export{l as u};

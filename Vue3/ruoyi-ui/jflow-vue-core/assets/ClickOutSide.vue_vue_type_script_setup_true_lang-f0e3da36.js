@@ -1,0 +1,1 @@
+import{d as n,r,cM as a,P as c,o as i,g as d,aU as l}from"./index-4c6da1f8.js";const _=n({__name:"ClickOutSide",emits:["mounted","clickOutside"],setup(u,{emit:o}){const e=o,t=r(null);return a(t,()=>{e("clickOutside")}),c(()=>{e("mounted")}),(s,m)=>(i(),d("div",{ref_key:"wrap",ref:t},[l(s.$slots,"default")],512))}});export{_};

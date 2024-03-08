@@ -1,0 +1,1 @@
+import{af as o}from"./index-4c6da1f8.js";function s(r){return o.get("/WF/API/Flow_StartAsWorkID",{params:{workIDHistory:r}})}function a(r,t,u="\u672A\u586B\u5199\u79FB\u4EA4\u539F\u56E0",e){return o.post(`/WF/API/Node_Shift?workID=${r}&toEmpNo=${t}&msg=${u}&token=${e}`)}export{s as Flow_StartAsWorkID,a as TransferWork};
