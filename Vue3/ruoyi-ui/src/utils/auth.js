@@ -1,7 +1,7 @@
 import Cookies from 'js-cookie'
 
 export const TokenKey = 'Admin-Token'
-export const JFlowTokenKey = 'Token'
+export const JFlowTokenKey = 'TOKEN__'
 
 
 export function getToken() {
