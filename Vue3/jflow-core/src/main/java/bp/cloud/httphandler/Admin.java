@@ -62,7 +62,7 @@ public class Admin extends bp.difference.handler.DirectoryPageBase
 	{
 		if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.SAAS)
 		{
-			return "err@必须是saas模式才能使用此接口登陆.";
+			return "err@必须是saas模式才能使用此接口登录.";
 		}
 
 		try

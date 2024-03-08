@@ -334,12 +334,18 @@ public class WF_Admin_TestingContainer extends bp.difference.handler.DirectoryPa
 					{
 						sql += " Port_Emp.No AS No,Port_Emp.Name AS Name,Port_Dept.Name AS FK_DeptText  FROM Port_Emp LEFT JOIN Port_Dept ON  Port_Emp.FK_Dept=Port_Dept.No  join Port_DeptEmpStation ON (fk_emp=Port_Emp.No) join WF_NodeStation on (WF_NodeStation.fk_station=Port_DeptEmpStation.fk_station) WHERE (1=1) AND  FK_Node=" + nd.getNodeID();
 					}
-					else
+					if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
 					{
 						// 查询当前组织下所有的该岗位的人员.
-						sql += " A." + bp.sys.base.Glo.getUserNo() + " as No,A.Name AS Name,D.Name AS FK_DeptText FROM Port_Emp A, Port_DeptEmpStation B, WF_NodeStation C,Port_Dept D ";
+						sql += " A. No,A.Name AS Name,D.Name AS FK_DeptText FROM Port_Emp A, Port_DeptEmpStation B, WF_NodeStation C,Port_Dept D ";
 						sql += " WHERE A.OrgNo='" + WebUser.getOrgNo() + "' AND C.FK_Node=" + nd.getNodeID();
 						sql += " AND A.No=B.FK_Emp AND B.FK_Station=C.FK_Station AND A.FK_Dept=D.No AND B.FK_Dept=D.No";
+					}
+					if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+					{
+						sql += " A.UserID as No,A.Name AS Name,D.Name AS FK_DeptText FROM Port_Emp A, Port_DeptEmpStation B, WF_NodeStation C,Port_Dept D ";
+						sql += " WHERE A.OrgNo='" + WebUser.getOrgNo() + "' AND C.FK_Node=" + nd.getNodeID();
+						sql += " AND A.UserID=B.FK_Emp AND B.FK_Station=C.FK_Station AND A.FK_Dept=D.No AND B.FK_Dept=D.No";
 					}
 					break;
 				case ByTeamOrgOnly: //按照组织智能计算。
@@ -360,11 +366,10 @@ public class WF_Admin_TestingContainer extends bp.difference.handler.DirectoryPa
 					{
 						sql += "  A." + bp.sys.base.Glo.getUserNo() + ",A.Name,B.Name AS FK_DeptText FROM Port_Emp A,Port_Dept B WHERE A.FK_Dept=B.No AND A." + bp.sys.base.Glo.getUserNo() + " IN (SELECT FK_Emp from WF_NodeEmp where FK_Node='" + nodeid + "') AND OrgNo='" + WebUser.getOrgNo() + "'";
 					}
-
-				else
-				{
+					else
+					{
 						sql += "  A." + bp.sys.base.Glo.getUserNo() + ",A.Name,B.Name AS FK_DeptText FROM Port_Emp A,Port_Dept B  WHERE A.FK_Dept=B.No AND A." + bp.sys.base.Glo.getUserNo() + " in (SELECT FK_Emp from WF_NodeEmp where FK_Node='" + nodeid + "') ";
-				}
+					}
 					break;
 				case ByDeptAndStation:
 					sql += "  pdes.EmpNo AS No,A.Name AS Name,B.Name AS FK_DeptText  FROM  Port_DeptEmpStation pdes, WF_NodeDept wnd,WF_NodeStation wns,Port_Emp A,Port_Dept B WHERE pdes.EmpNo=A.No AND pdes.FK_Dept=B.No AND A.FK_Dept=B.NO AND  wnd.FK_Dept = pdes.FK_Dept  AND wnd.NodeID = " + nodeid + " AND  wns.FK_Station = pdes.StationNo  AND wnd.NodeID =" + nodeid + " ORDER BY" + "  pdes.EmpNo";
@@ -376,10 +381,9 @@ public class WF_Admin_TestingContainer extends bp.difference.handler.DirectoryPa
 					}
 					else
 					{
-						sql += "  c." + bp.sys.base.Glo.getUserNo() + ", c.Name, B.Name as FK_DeptText FROM Port_DeptEmp A, Port_Dept B, Port_Emp C WHERE A.FK_Dept=B.No  AND A.FK_Emp=C.No ";
+						sql += "  A." + bp.sys.base.Glo.getUserNo() + ", A.Name, B.Name as FK_DeptText FROM  Port_Emp A, Port_Dept B WHERE A.FK_Dept=B.No ";
 						sql += " AND A.OrgNo='" + WebUser.getOrgNo() + "' ";
 						sql += " AND B.OrgNo='" + WebUser.getOrgNo() + "' ";
-						sql += " AND C.OrgNo='" + WebUser.getOrgNo() + "' ";
 					}
 					break;
 				case BySelectedOrgs: //按照设置的组织计算: 20202年3月开始约定此规则.

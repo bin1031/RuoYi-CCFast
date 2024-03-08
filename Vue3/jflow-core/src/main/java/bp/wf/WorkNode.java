@@ -13,7 +13,7 @@ import bp.wf.template.sflow.*;
 import java.util.*;
 import java.math.*;
 
-/** 
+/**
  WF 的摘要说明.
  工作流.
  这里包含了两个方面
@@ -58,11 +58,11 @@ public class WorkNode
 
 
 		///#region 权限判断
-	/** 
+	/**
 	 判断一个人能不能对这个工作节点进行操作。
-	 
+
 	 @param empId
-	 @return 
+	 @return
 	*/
 	private boolean IsCanOpenCurrentWorkNode(String empId) throws Exception {
 		WFState stat = this.getHisGenerWorkFlow().getWFState();
@@ -99,16 +99,16 @@ public class WorkNode
 
 
 		///#region 属性/变量.
-	/** 
+	/**
 	 子线程是否有分组标志.
 	*/
 	public boolean ItIsHaveSubThreadGroupMark = false;
 
-	/** 
+	/**
 	 执行人
 	*/
 	private String _execer11 = null;
-	/** 
+	/**
 	 实际执行人，执行工作发送时，有时候当前 WebUser.No 并非实际的执行人。
 	*/
 	public final String getExecer() throws Exception {
@@ -130,7 +130,7 @@ public class WorkNode
 		_execer11 = value;
 	}
 	private String _execerName = null;
-	/** 
+	/**
 	 实际执行人名称(请参考实际执行人)
 	*/
 	public final String getExecerName() throws Exception {
@@ -152,7 +152,7 @@ public class WorkNode
 		_execerName = value;
 	}
 	private String _execerDeptName = null;
-	/** 
+	/**
 	 实际执行人名称(请参考实际执行人)
 	*/
 	public final String getExecerDeptName() throws Exception {
@@ -167,7 +167,7 @@ public class WorkNode
 		_execerDeptName = value;
 	}
 	private String _execerDeptNo = null;
-	/** 
+	/**
 	 实际执行人名称(请参考实际执行人)
 	*/
 	public final String getExecerDeptNo() throws Exception {
@@ -181,12 +181,12 @@ public class WorkNode
 	{
 		_execerDeptNo = value;
 	}
-	/** 
+	/**
 	 虚拟目录的路径
 	*/
 	private String _VirPath = null;
-	/** 
-	 虚拟目录的路径 
+	/**
+	 虚拟目录的路径
 	*/
 	public final String getVirPath()
 	{
@@ -197,7 +197,7 @@ public class WorkNode
 		return _VirPath;
 	}
 	private String _AppType = null;
-	/** 
+	/**
 	 虚拟目录的路径
 	*/
 	public final String getAppType()
@@ -240,9 +240,9 @@ public class WorkNode
 		}
 		return str;
 	}
-	/** 
+	/**
 	 产生它的工作者
-	 
+
 	 @param town WorkNode
 	 @return 产生的工作人员
 	*/
@@ -305,11 +305,11 @@ public class WorkNode
 		return InitWorkerLists(town, dt);
 	}
 
-	/** 
+	/**
 	 子线程获取下一个节点的处理人
-	 
+
 	 @param town
-	 @return 
+	 @return
 	 @exception Exception
 	*/
 	public final GenerWorkerLists Func_GenerWorkerLists_Thread(WorkNode town) throws Exception {
@@ -356,7 +356,7 @@ public class WorkNode
 		/*如果设置了安ccbpm的BPM模式*/
 		FindWorker fw = new FindWorker();
 		fw.currWn = this;
-		//如果是协作模式且下一个节点的接收人和身份相关的处理 
+		//如果是协作模式且下一个节点的接收人和身份相关的处理
 		Node toNode = town.getHisNode();
 		if ((this.getTodolistModel() == TodolistModel.Teamup || this.getTodolistModel() == TodolistModel.TeamupGroupLeader) && (toNode.getHisDeliveryWay() == DeliveryWay.ByStation || toNode.getHisDeliveryWay() == DeliveryWay.BySenderParentDeptLeader || toNode.getHisDeliveryWay() == DeliveryWay.BySenderParentDeptStations))
 		{
@@ -372,12 +372,12 @@ public class WorkNode
 		return InitWorkerLists(town, dt);
 	}
 
-	/** 
+	/**
 	 协作模式下处理下一个节点的接收人
-	 
+
 	 @param fw
 	 @param town
-	 @return 
+	 @return
 	 @exception Exception
 	*/
 	private GenerWorkerLists Teamup_InitWorkerLists(FindWorker fw, WorkNode town) throws Exception {
@@ -465,9 +465,9 @@ public class WorkNode
 
 	private String dbStr = SystemConfig.getAppCenterDBVarStr();
 	public Paras ps = new Paras();
-	/** 
+	/**
 	 递归删除两个节点之间的数据
-	 
+
 	 @param nds 到达的节点集合
 	*/
 	public final void DeleteToNodesData(Nodes nds)
@@ -490,9 +490,9 @@ public class WorkNode
 	{
 		_ndFrom = value;
 	}
-	/** 
+	/**
 	 初始化工作人员
-	 
+
 	 @param town 到达的wn
 	 @param dt 数据源
 	 @return GenerWorkerLists
@@ -583,7 +583,7 @@ public class WorkNode
 				//按天、小时考核
 				if (town.getHisNode().GetParaInt("CHWayOfTimeRole", 0) == 0)
 				{
-					//增加天数. 考虑到了节假日. 
+					//增加天数. 考虑到了节假日.
 					//判断是修改了节点期限的天数
 					int timeLimit = this.town.getHisNode().getTimeLimit();
 					dtOfShould = Glo.AddDayHoursSpan(new Date(), timeLimit, this.town.getHisNode().getTimeLimitHH(), this.town.getHisNode().getTimeLimitMM(), this.town.getHisNode().getTWay());
@@ -983,7 +983,7 @@ public class WorkNode
 
 		///#region 条件
 	private Conds _HisNodeCompleteConditions = null;
-	/** 
+	/**
 	 节点完成任务的条件
 	 条件与条件之间是or 的关系, 就是说,如果任何一个条件满足,这个工作人员在这个节点上的任务就完成了.
 	*/
@@ -1051,10 +1051,10 @@ public class WorkNode
 
 		return node;
 	}
-	/** 
+	/**
 	 获得下一个节点.
-	 
-	 @return 
+
+	 @return
 	*/
 
 	private Node NodeSend_GenerNextStepNodeExt() throws Exception {
@@ -1141,14 +1141,14 @@ public class WorkNode
 		Node nd = NodeSend_GenerNextStepNode_Ext1();
 		return nd;
 	}
-	/** 
+	/**
 	 知否执行了跳转.
 	*/
 	public boolean ItIsSkip = false;
-	/** 
+	/**
 	 获取下一步骤的工作节点.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final Node NodeSend_GenerNextStepNode_Ext1() throws Exception {
 		//如果要是跳转到的节点，自动跳转规则规则就会失效。
@@ -1789,7 +1789,7 @@ public class WorkNode
 		//    return;
 		//}
 	}
-	/** 
+	/**
 	 处理OrderTeamup退回模式
 	*/
 	public final void DealReturnOrderTeamup() throws Exception {
@@ -1816,7 +1816,7 @@ public class WorkNode
 
 		///#region 要计算当前人员的应完成日期
 		// 计算出来 退回到节点的应完成时间.
-		//增加天数. 考虑到了节假日.             
+		//增加天数. 考虑到了节假日.
 		Date dtOfShould = Glo.AddDayHoursSpan(new Date(), this.getHisNode().getTimeLimit(), this.getHisNode().getTimeLimitHH(), this.getHisNode().getTimeLimitMM(), this.getHisNode().getTWay());
 
 		// 应完成日期.
@@ -1824,7 +1824,7 @@ public class WorkNode
 
 			///#endregion
 
-		//更新日期，为了考核. 
+		//更新日期，为了考核.
 		if (this.getHisNode().getHisCHWay() == CHWay.None)
 		{
 			gwl.setSDT("无");
@@ -1859,10 +1859,10 @@ public class WorkNode
 		this.getHisGenerWorkFlow().setTaskSta(TaskSta.None);
 		this.getHisGenerWorkFlow().Update();
 	}
-	/** 
+	/**
 	 获取下一步骤的工作节点
-	 
-	 @return 
+
+	 @return
 	*/
 	private Node NodeSend_GenerNextStepNode_Ext(Node currNode) throws Exception {
 		Nodes nds = currNode.getHisToNodes();
@@ -1911,6 +1911,24 @@ public class WorkNode
 				}
 			}
 		}
+
+		//判断当前节点是否是子线程
+		if(this.getHisNode().getItIsSubThread() == true)
+		{
+			GenerWorkFlow gwf = new GenerWorkFlow();
+			gwf.setWorkID(this.getWorkID());
+			if (gwf.RetrieveFromDBSources() == 1)
+			{
+				AtPara atPara = gwf.getatPara();
+				for(String key : atPara.getHisHT().keySet())
+				{
+					if (DataType.IsNullOrEmpty(key) == true)
+						continue;
+					this.rptGe.SetValByKey(key, atPara.GetValStrByKey(key));
+				}
+
+			}
+		}
 		for (Direction dir : dirs.ToJavaList())
 		{
 			//查询出来他的条件.
@@ -1957,10 +1975,10 @@ public class WorkNode
 		AddToTrack(ActionType.Route, "", "", nd.getNodeID(), nd.getName(), "节点" + currNode.getName() + "经过路由" + nd.getName(),currNode);
 		return NodeSend_GenerNextStepNode_Ext(nd);
 	}
-	/** 
+	/**
 	 获取下一步骤的节点集合
-	 
-	 @return 
+
+	 @return
 	*/
 	public final Nodes Func_GenerNextStepNodes() throws Exception {
 		//如果跳转节点已经有了变量.
@@ -2079,10 +2097,10 @@ public class WorkNode
 
 		return myNodes;
 	}
-	/** 
+	/**
 	 检查一下流程完成条件.
-	 
-	 @return 
+
+	 @return
 	*/
 	private void Func_CheckCompleteCondition() throws Exception {
 		if (this.getHisNode().getItIsSubThread() == true)
@@ -2136,13 +2154,13 @@ public class WorkNode
 
 		///#endregion
 	}
-	/** 
+	/**
 	 设置当前工作已经完成.
-	 
-	 @return 
+
+	 @return
 	*/
 	private String Func_DoSetThisWorkOver() throws Exception {
-		//设置结束人.  
+		//设置结束人.
 		this.rptGe.SetValByKey(GERptAttr.FK_Dept, this.getHisGenerWorkFlow().getDeptNo()); //此值不能变化.
 		this.rptGe.SetValByKey(GERptAttr.FlowEnder, this.getExecer());
 		this.rptGe.SetValByKey(GERptAttr.FlowEnderRDT, DataType.getCurrentDateTime());
@@ -2265,9 +2283,9 @@ public class WorkNode
 	}
 
 		///#endregion 附属功能
-	/** 
+	/**
 	 普通节点到普通节点
-	 
+
 	 @param toND 要到达的下一个节点
 	 @return 执行消息
 	*/
@@ -2512,7 +2530,7 @@ public class WorkNode
 
 	}
 
-	/** 
+	/**
 	 处理分流点向下发送 to 异表单.
 	 @return
 	*/
@@ -2972,7 +2990,7 @@ public class WorkNode
 		this.addMsg(SendReturnMsgFlag.VarAcceptersName, empNames, empNames, SendReturnMsgType.SystemMsg);
 		this.addMsg(SendReturnMsgFlag.VarToNodeIDs, toNodeIDs, toNodeIDs, SendReturnMsgType.SystemMsg);
 
-		//写入日志. 
+		//写入日志.
 		if (this.getHisNode().getItIsStartNode() == true)
 		{
 			this.AddToTrack(ActionType.Start, empIDs, empNames, this.getHisNode().getNodeID(), this.getHisNode().getName(), msg);
@@ -3058,23 +3076,23 @@ public class WorkNode
 
 	}
 
-	/** 
+	/**
 	 产生分流点
-	 
+
 	 @param toWN
-	 @return 
+	 @return
 	*/
 	private GenerWorkerLists NodeSend_24_SameSheet_GenerWorkerList(WorkNode toWN)
 	{
 		return null;
 	}
-	/** 
+	/**
 	 当前产生的接收人员列表.
 	*/
 	private GenerWorkerLists current_gwls = null;
-	/** 
+	/**
 	 处理分流点向下发送 to 同表单.
-	 
+
 	 @param toNode 到达的分流节点
 	*/
 	private void NodeSend_24_SameSheet(Node toNode) throws Exception {
@@ -3245,7 +3263,7 @@ public class WorkNode
 			{
 				//为子线程产生WorkID.
 				/* edit by zhoupeng 2015.12.24 平安夜. 处理国机的需求，判断是否有分组的情况，如果有就要找到分组的workid
-				 * 让其同一个分组，只能生成一个workid。 
+				 * 让其同一个分组，只能生成一个workid。
 				 * */
 				if (this.ItIsHaveSubThreadGroupMark == true)
 				{
@@ -3499,9 +3517,9 @@ public class WorkNode
 
 			///#endregion 处理消息提示
 	}
-	/** 
+	/**
 	 发送给同表单子线程时干流程数据拷贝到子线程
-	 
+
 	 @param toNode
 	 @param mywk
 	 @param dtlsFrom
@@ -3718,12 +3736,12 @@ public class WorkNode
 
 			///#endregion  复制附件信息
 	}
-	/** 
+	/**
 	 合流点到普通点发送
 	 1. 首先要检查完成率.
 	 2, 按普通节点向普通节点发送.
-	 
-	 @return 
+
+	 @return
 	*/
 	private void NodeSend_31(Node nd) throws Exception {
 		//检查完成率.
@@ -3731,19 +3749,19 @@ public class WorkNode
 		// 与1-1一样的逻辑处理.
 		this.NodeSend_11(nd);
 	}
-	/** 
+	/**
 	 子线程向下发送
-	 
-	 @return 
+
+	 @return
 	*/
 	private String NodeSend_4x()
 	{
 		return null;
 	}
-	/** 
+	/**
 	 子线程向合流点
-	 
-	 @return 
+
+	 @return
 	*/
 	private void NodeSend_53_SameSheet_To_HeLiu(Node toNode) throws Exception {
 		Work toNodeWK = toNode.getHisWork();
@@ -3775,7 +3793,7 @@ public class WorkNode
 
 			///#endregion FID
 
-		// 先查询一下是否有人员，在合流节点上，如果没有就让其初始化人员. 
+		// 先查询一下是否有人员，在合流节点上，如果没有就让其初始化人员.
 		current_gwls = new GenerWorkerLists();
 		current_gwls.Retrieve(GenerWorkerListAttr.WorkID, this.getHisWork().getFID(), GenerWorkerListAttr.FK_Node, toNode.getNodeID(), null);
 
@@ -3809,7 +3827,7 @@ public class WorkNode
 		this.addMsg(SendReturnMsgFlag.VarAcceptersID, emps.replace("@", ","), SendReturnMsgType.SystemMsg);
 		this.addMsg(SendReturnMsgFlag.VarAcceptersName, toEmpsStr, SendReturnMsgType.SystemMsg);
 
-		/* 
+		/*
 		* 更新它的节点 worklist 信息, 说明当前节点已经完成了.
 		* 不让当前的操作员能看到自己的工作。
 		*/
@@ -3942,7 +3960,7 @@ public class WorkNode
 
 	}
 
-	/** 
+	/**
 	 节点向下运动
 	*/
 	private void NodeSend_Send_5_5() throws Exception {
@@ -4454,7 +4472,7 @@ public class WorkNode
 
 
 		///#region 方法
-	/** 
+	/**
 	 发送失败是撤消数据。
 	*/
 	public final void DealEvalUn() throws Exception {
@@ -4502,7 +4520,7 @@ public class WorkNode
 			}
 		}
 	}
-	/** 
+	/**
 	 处理质量考核
 	*/
 	public final void DealEval() throws Exception {
@@ -4609,7 +4627,7 @@ public class WorkNode
 		///#endregion
 
 
-	/** 
+	/**
 	 工作流发送业务处理
 	*/
 	public final SendReturnObjs NodeSend() throws Exception {
@@ -4617,10 +4635,10 @@ public class WorkNode
 		return sendObj;
 	}
 
-	/** 
+	/**
 	 1变N,用于分流节点，向子线程copy数据。
-	 
-	 @return 
+
+	 @return
 	*/
 	public final void CheckFrm1ToN() throws Exception {
 		//只有分流，合流才能执行1ToN.
@@ -4727,14 +4745,14 @@ public class WorkNode
 			}
 		}
 	}
-	/** 
+	/**
 	 当前节点的-表单绑定.
 	*/
 	private FrmNodes frmNDs = null;
-	/** 
+	/**
 	 汇总子线程的表单到合流节点上去
-	 
-	 @return 
+
+	 @return
 	*/
 	public final void CheckFrmHuiZongToDtl() throws Exception {
 		//只有分流，合流才能执行1ToN.
@@ -4819,10 +4837,10 @@ public class WorkNode
 			}
 		}
 	}
-	/** 
+	/**
 	 检查是否填写审核意见
-	 
-	 @return 
+
+	 @return
 	*/
 	private boolean CheckFrmIsFullCheckNote() throws Exception {
 		//检查是否写入了审核意见.
@@ -4833,20 +4851,20 @@ public class WorkNode
 			DataTable dt = DBAccess.RunSQLReturnTable(sql);
 			if (dt.Rows.size() <= 0)
 			{
-				throw new RuntimeException("err@请为[" + this.getHisNode().getName() + "]填写审核意见.");
+				//throw new RuntimeException("err@请为[" + this.getHisNode().getName() + "]填写审核意见.");
 			}
 
 			if (DataType.IsNullOrEmpty(dt.Rows.get(0).getValue(0).toString()) == true)
 			{
-				throw new RuntimeException("err@节点[" + this.getHisNode().getName() + "]审核意见不能为空.");
+				//throw new RuntimeException("err@节点[" + this.getHisNode().getName() + "]审核意见不能为空.");
 			}
 		}
 		return true;
 	}
-	/** 
+	/**
 	 检查独立表单上必须填写的项目.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final boolean CheckFrmIsNotNull() throws Exception {
 		//if (this.getHisNode().HisFormType != NodeFormType.SheetTree)
@@ -5319,10 +5337,10 @@ public class WorkNode
 
 		return true;
 	}
-	/** 
+	/**
 	 copy表单树的数据
-	 
-	 @return 
+
+	 @return
 	*/
 	public final Work CopySheetTree() throws Exception {
 		if (this.getHisNode().getHisFormType() != NodeFormType.SheetTree && this.getHisNode().getHisFormType() != NodeFormType.RefOneFrmTree)
@@ -5451,16 +5469,16 @@ public class WorkNode
 
 		return this.getHisWork();
 	}
-	/** 
+	/**
 	 执行抄送
 	*/
 	public final void DoCC()
 	{
 	}
-	/** 
+	/**
 	 通知主持人
-	 
-	 @return 
+
+	 @return
 	*/
 	private String DealAlertZhuChiRen(String huiQianZhuChiRen) throws Exception {
 		/*有两个待办，就说明当前人员是最后一个会签人，就要把主持人的状态设置为 0 */
@@ -5548,9 +5566,9 @@ public class WorkNode
 
 		return bp.wf.Glo.multilingual("您是最后一个会签该工作的处理人，已经提醒主持人({0}, {1})处理当前工作.", "WorkNode", "you_are_the_last_operator", gwl.getEmpNo(), gwl.getEmpName());
 	}
-	/** 
+	/**
 	 如果是协作.
-	 
+
 	 @return 是否执行到最后一个人？
 	*/
 	public final boolean DealTeamUpNode() throws Exception {
@@ -5646,7 +5664,7 @@ public class WorkNode
 
 		throw new RuntimeException("@不应该运行到这里，DealTeamUpNode。当前登录人员[" + getWebUser().getNo() + "," + getWebUser().getName() +"],请确认人员信息.WorkID=" + this.getWorkID());
 	}
-	/** 
+	/**
 	 如果是协作
 	*/
 	public final boolean DealTeamupGroupLeader() throws Exception {
@@ -6025,9 +6043,9 @@ public class WorkNode
 		}
 		throw new RuntimeException("@不应该运行到这里。");
 	}
-	/** 
+	/**
 	 处理队列节点
-	 
+
 	 @return 是否可以向下发送?
 	*/
 	public final boolean DealOradeNode() throws Exception {
@@ -6094,7 +6112,7 @@ public class WorkNode
 		// 如果是最后一个，就要他向下发送。
 		return false;
 	}
-	/** 
+	/**
 	 检查阻塞模式
 	*/
 	private void CheckBlockModel() throws Exception {
@@ -6337,7 +6355,7 @@ public class WorkNode
 					}
 					catch (java.lang.Exception e)
 					{
-						//有可能是常量. 
+						//有可能是常量.
 						valPara = key;
 					}
 				}
@@ -6602,7 +6620,7 @@ public class WorkNode
 
 					QueryObject qo = new QueryObject(gwfs);
 					qo.AddWhere(GenerWorkFlowAttr.PWorkID, this.getHisGenerWorkFlow().getPWorkID());
-					//qo.addAnd(); 
+					//qo.addAnd();
 					//qo.AddWhere(GenerWorkFlowAttr.PNodeID, this.HisGenerWorkFlow.PNodeID);
 					qo.addAnd();
 					qo.AddWhere(GenerWorkFlowAttr.PFlowNo, this.getHisGenerWorkFlow().getPFlowNo());
@@ -6668,12 +6686,12 @@ public class WorkNode
 			throw new RuntimeException(e);
 		}
 	}
-	/** 
+	/**
 	 发送到延续子流程.
-	 
+
 	 @param node
 	 @param toEmpIDs
-	 @return 
+	 @return
 	*/
 	private SendReturnObjs NodeSendToYGFlow(Node node, String toEmpIDs) throws Exception {
 		SubFlowYanXu subFlow = new SubFlowYanXu();
@@ -6719,7 +6737,7 @@ public class WorkNode
 						+ " ORDER BY"
 						+ "        pdes.fk_emp";
 				dt = DBAccess.RunSQLReturnTable(sql);
-				
+
 				if (dt.Rows.size() == 0)
 				{
 					String[] para = new String[4];
@@ -6916,7 +6934,7 @@ public class WorkNode
 		//if (subFlow.YanXuToNode == int.Parse(int.Parse(subFlow.SubFlowNo) + "01"))
 		if (node.getNodeID() == Integer.parseInt(Integer.parseInt(subFlow.getSubFlowNo()) + "01"))
 		{
-			// 产生工作列表. 
+			// 产生工作列表.
 			GenerWorkerList gwl = new GenerWorkerList();
 			int count = gwl.Retrieve(GenerWorkerListAttr.WorkID, workid, GenerWorkerListAttr.FK_Node, node.getNodeID());
 			if (count == 0)
@@ -6970,7 +6988,7 @@ public class WorkNode
 		return HisMsgObjs;
 	}
 
-	/** 
+	/**
 	 工作流发送业务处理.
 	 升级日期:2012-11-11.
 	 升级原因:代码逻辑性不清晰,有遗漏的处理模式.
@@ -6980,7 +6998,7 @@ public class WorkNode
 	 1，方法体分为三大部分: 发送前检查\5*5算法\发送后的业务处理.
 	 2, 详细请参考代码体上的说明.
 	 3, 发送后可以直接获取它的
-	 
+
 	 @param jumpToNode 要跳转的节点,可以为空.
 	 @param jumpToEmp 要跳转的人,可以为空.
 	 @return 返回执行结果
@@ -7091,7 +7109,7 @@ public class WorkNode
 			//执行考核.
 			Glo.InitCH(this.getHisFlow(), this.getHisNode(), this.getWorkID(), 0, this.getHisGenerWorkFlow().getTitle());
 
-			//判断当前流程是否子流程，是否启用该流程结束后，主流程自动运行到下一节点 
+			//判断当前流程是否子流程，是否启用该流程结束后，主流程自动运行到下一节点
 			String msg = WorkNodePlus.SubFlowEvent(this);
 			if (DataType.IsNullOrEmpty(msg) == false)
 			{
@@ -7273,7 +7291,7 @@ public class WorkNode
 				generWorkerList.Retrieve(GenerWorkerListAttr.FK_Emp,WebUser.getNo(),GenerWorkerListAttr.WorkID,this.getWorkID(),GenerWorkerListAttr.FK_Node,this.getHisNode().getNodeID());
 				generWorkerList.setItIsPass(true);
 				generWorkerList.Update();
-				//当前登陆人增加日志
+				//当前登录人增加日志
 				this.AddToTrack(ActionType.Order, generWorkerList.getEmpNo(), generWorkerList.getEmpName(), this.getHisNode().getNodeID(),
 						this.getHisNode().getName(), bp.wf.Glo.multilingual("队列发送", "WorkNode", "queue_transferred"));
 				//下一步主管提醒
@@ -7520,7 +7538,7 @@ public class WorkNode
 
 						///#region 要计算当前人员的应完成日期
 					// 计算出来 退回到节点的应完成时间.
-					//增加天数. 考虑到了节假日.             
+					//增加天数. 考虑到了节假日.
 					Date dtOfShould = Glo.AddDayHoursSpan(new Date(), this.getHisNode().getTimeLimit(), this.getHisNode().getTimeLimitHH(), this.getHisNode().getTimeLimitMM(), this.getHisNode().getTWay());
 
 					// 应完成日期.
@@ -7528,7 +7546,7 @@ public class WorkNode
 
 						///#endregion
 
-					//更新日期，为了考核. 
+					//更新日期，为了考核.
 					if (this.getHisNode().getHisCHWay() == CHWay.None)
 					{
 						gwl.setSDT("无");
@@ -7849,7 +7867,7 @@ public class WorkNode
 				this.rptGe.setFlowDaySpan(DataType.GeTimeLimits(this.rptGe.GetValStringByKey(GERptAttr.FlowStartRDT), DataType.getCurrentDateTime()));
 				this.rptGe.Update();
 
-				//执行抄送. 2020-04-28 修改只要启动抄送规则就执行抄送 
+				//执行抄送. 2020-04-28 修改只要启动抄送规则就执行抄送
 				CC(this.getHisNode());
 
 				//判断当前流程是否子流程，是否启用该流程结束后，主流程自动运行到下一节点
@@ -7873,11 +7891,13 @@ public class WorkNode
 				///#region 2019-09-25 计算未来处理人.
 			if (this.getHisNode().getItIsStartNode() == true && this.getHisFlow().getItIsFullSA() == true)
 			{
-				FullSA fa = new FullSA();
-				fa.DoIt2023(this); //自动计算接受人.
+				if(DataType.IsNullOrEmpty(this.JumpToEmp)) {
+					FullSA fa = new FullSA();
+					fa.DoIt2023(this); //自动计算接受人.
 
-				//设置版本号.
-				this.getHisGenerWorkFlow().SetPara("SADataVer", this.getHisFlow().GetParaString("SADataVer"));
+					//设置版本号.
+					this.getHisGenerWorkFlow().SetPara("SADataVer", this.getHisFlow().GetParaString("SADataVer"));
+				}
 			}
 
 				///#endregion 计算未来处理人.
@@ -8237,7 +8257,7 @@ public class WorkNode
 		}
 	}
 
-	/** 
+	/**
 	 自动启动子流程
 	*/
 	public final void CallAutoSubFlow(Node nd, int invokeTime) throws Exception {
@@ -8653,7 +8673,7 @@ public class WorkNode
 
 		return;
 	}
-	/** 
+	/**
 	 处理事件
 	*/
 	private void Deal_Event() throws Exception {
@@ -8701,9 +8721,9 @@ public class WorkNode
 
 			///#endregion 处理发送成功后事件.
 	}
-	/** 
+	/**
 	 手工的回滚提交失败信息，补偿没有事务的缺陷。
-	 
+
 	 @param ex
 	*/
 	private void WhenTranscactionRollbackError(RuntimeException ex) throws Exception {
@@ -8914,7 +8934,7 @@ public class WorkNode
 		_HisGenerWorkFlow = value;
 	}
 	private long _WorkID = 0;
-	/** 
+	/**
 	 工作ID.
 	*/
 	public final long getWorkID()
@@ -8925,7 +8945,7 @@ public class WorkNode
 	{
 		_WorkID = value;
 	}
-	/** 
+	/**
 	 原来的发送人.
 	*/
 	private String oldSender = null;
@@ -9091,7 +9111,7 @@ public class WorkNode
 				}
 				if (nd.getHisCHWay() == CHWay.ByTime && nd.GetParaInt("CHWayOfTimeRole", 0) == 0)
 				{ //按天、小时考核
-				 //增加天数. 考虑到了节假日. 
+				 //增加天数. 考虑到了节假日.
 				 //判断是修改了节点期限的天数
 					int timeLimit = nd.getTimeLimit();
 					sdtOfFlow = Glo.AddDayHoursSpan(sdtOfFlow, timeLimit, nd.getTimeLimitHH(), nd.getTimeLimitMM(), nd.getTWay());
@@ -9130,7 +9150,7 @@ public class WorkNode
 			this.rptGe.SetValByKey("RDT", DataType.getCurrentDateTimess());
 		}
 	}
-	/** 
+	/**
 	 执行将当前工作节点的数据copy到Rpt里面去.
 	*/
 	public final void DoCopyCurrentWorkDataToRpt() throws Exception {
@@ -9200,9 +9220,9 @@ public class WorkNode
 			throw new RuntimeException(e);
 		}
 	}
-	/** 
+	/**
 	 执行数据copy.
-	 
+
 	 @param fromWK
 	*/
 	public final void DoCopyWorkToRpt(Work fromWK) throws Exception {
@@ -9237,9 +9257,9 @@ public class WorkNode
 			this.rptGe.SetValByKey("Title", fromWK.GetValByKey("Title"));
 		}
 	}
-	/** 
+	/**
 	 增加日志
-	 
+
 	 @param at 类型
 	 @param toEmp 到人员
 	 @param toEmpName 到人员名称
@@ -9250,9 +9270,9 @@ public class WorkNode
 	public final void AddToTrack(ActionType at, String toEmp, String toEmpName, int toNDid, String toNDName, String msg) throws Exception {
 		AddToTrack(at, toEmp, toEmpName, toNDid, toNDName, msg, this.getHisNode());
 	}
-	/** 
+	/**
 	 增加日志
-	 
+
 	 @param at
 	 @param gwl
 	 @param msg
@@ -9311,30 +9331,30 @@ public class WorkNode
 				//判断是否有焦点字段，如果有就把它记录到日志里。
 				if (this.getHisNode().getFocusField().length() > 1)
 				{
-					String exp = this.getHisNode().getFocusField();
-					if (this.rptGe != null)
-					{
-						exp = bp.wf.Glo.DealExp(exp, this.rptGe);
-					}
-					else
-					{
-						exp = bp.wf.Glo.DealExp(exp, this.getHisWork());
-					}
-
-					t.setMsg(t.getMsg() + exp);
-					if (t.getMsg().contains("@"))
-					{
-						String[] para = new String[4];
-						para[0] = String.valueOf(this.getHisNode().getNodeID());
-						para[1] = this.getHisNode().getName();
-						para[2] = this.getHisNode().getFocusField();
-						para[3] = t.getMsg();
-						Log.DebugWriteError(bp.wf.Glo.multilingual("@在节点({0}, {1})焦点字段被删除了,表达式为:{2}替换的结果为:{3}.", "WorkNode", "delete_focus_field", para));
-					}
+//					String exp = this.getHisNode().getFocusField();
+//					if (this.rptGe != null)
+//					{
+//						exp = bp.wf.Glo.DealExp(exp, this.rptGe);
+//					}
+//					else
+//					{
+//						exp = bp.wf.Glo.DealExp(exp, this.getHisWork());
+//					}
+//
+//					t.setMsg(t.getMsg() + exp);
+//					if (t.getMsg().contains("@"))
+//					{
+//						String[] para = new String[4];
+//						para[0] = String.valueOf(this.getHisNode().getNodeID());
+//						para[1] = this.getHisNode().getName();
+//						para[2] = this.getHisNode().getFocusField();
+//						para[3] = t.getMsg();
+//						Log.DebugWriteError(bp.wf.Glo.multilingual("@在节点({0}, {1})焦点字段被删除了,表达式为:{2}替换的结果为:{3}.", "WorkNode", "delete_focus_field", para));
+//					}
 
 				}
 
-				//判断是否有审核组件，把审核信息存储在Msg中 
+				//判断是否有审核组件，把审核信息存储在Msg中
 				if (this.getHisNode().getFrmWorkCheckSta() == FrmWorkCheckSta.Enable)
 				{
 					//获取审核组件信息
@@ -9398,9 +9418,9 @@ public class WorkNode
 			this.getHisGenerWorkFlow().setParasLastSendTruckID(t.getMyPK());
 		}
 	}
-	/** 
+	/**
 	 增加日志
-	 
+
 	 @param at 类型
 	 @param toEmp 到人员
 	 @param toEmpName 到人员名称
@@ -9488,10 +9508,10 @@ public class WorkNode
 						//BP.DA.Log.DebugWriteError(BP.WF.Glo.multilingual("@在节点({0}, {1})焦点字段被删除了,表达式为:{2}替换的结果为:{3}.", "WorkNode", "delete_focus_field", para));
 					}
 				}
-				//判断是否有审核组件，把审核信息存储在Msg中 
+				//判断是否有审核组件，把审核信息存储在Msg中
 				if (this.getHisNode().getFrmWorkCheckSta() == FrmWorkCheckSta.Enable)
 				{
-					//获取审核组件信息 
+					//获取审核组件信息
 					String sql = "SELECT Msg,MyPK From ND" + Integer.parseInt(this.getHisNode().getFlowNo()) + "Track Where WorkID=" + t.getWorkID() + " AND FID=" + t.getFID() + " AND ActionType=" + ActionType.WorkCheck.getValue() + " AND NDFrom=" + this.getHisNode().getNodeID() + " AND EmpFrom='" + getWebUser().getNo() + "' ORDER BY RDT DESC";
 					DataTable dt = DBAccess.RunSQLReturnTable(sql);
 					if (dt.Rows.size() > 0)
@@ -9557,9 +9577,9 @@ public class WorkNode
 		this.getHisGenerWorkFlow().Update();
 		DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET CDT='" + DataType.getCurrentDateTimess() + "' WHERE WorkID=" + this.getWorkID() + " AND FK_Node=" + this.getHisNode().getNodeID() + " AND FK_Emp='" + bp.web.WebUser.getNo() + "'");
 	}
-	/** 
+	/**
 	 向他们发送消息
-	 
+
 	 @param gwls 接收人
 	*/
 	public final void SendMsgToThem(GenerWorkerLists gwls) throws Exception {
@@ -9587,11 +9607,11 @@ public class WorkNode
 		}
 		return;
 	}
-	/** 
+	/**
 	 发送前的流程状态。
 	*/
 	private WFState SendNodeWFState = WFState.Blank;
-	/** 
+	/**
 	 合流节点是否全部完成？
 	*/
 	private boolean IsOverMGECheckStand = false;
@@ -9611,7 +9631,7 @@ public class WorkNode
 			}
 		}
 	}
-	/** 
+	/**
 	 检查
 	*/
 	private void CheckCompleteCondition_IntCompleteEmps() throws Exception {
@@ -9640,10 +9660,10 @@ public class WorkNode
 		this.rptGe.setFlowEmps(flowEmps);
 		this.getHisGenerWorkFlow().setEmps(emps);
 	}
-	/** 
+	/**
 	 检查流程、节点的完成条件
-	 
-	 @return 
+
+	 @return
 	*/
 	private void CheckCompleteCondition() throws Exception {
 		// 执行初始化人员.
@@ -9717,35 +9737,35 @@ public class WorkNode
 
 
 		///#region 启动多个节点
-	/** 
+	/**
 	 生成为什么发送给他们
-	 
+
 	 @param fNodeID
 	 @param toNodeID
-	 @return 
+	 @return
 	*/
 	public final String GenerWhySendToThem(int fNodeID, int toNodeID)
 	{
 		return "";
 		//return "@<a href='WhySendToThem.aspx?NodeID=" + fNodeID + "&ToNodeID=" + toNodeID + "&WorkID=" + this.WorkID + "' target=_blank >" + this.ToE("WN20", "为什么要发送给他们？") + "</a>";
 	}
-	/** 
+	/**
 	 工作流程ID
 	*/
 	public static long FID = 0;
-	/** 
+	/**
 	 没有FID
-	 
+
 	 @param nd
-	 @return 
+	 @return
 	*/
 	private String StartNextWorkNodeHeLiu_WithOutFID(Node nd)
 	{
 		throw new RuntimeException("未完成:StartNextWorkNodeHeLiu_WithOutFID");
 	}
-	/** 
+	/**
 	 异表单子线程向合流点运动
-	 
+
 	 @param nd
 	*/
 	private void NodeSend_53_UnSameSheet_To_HeLiu(Node nd) throws Exception {
@@ -9850,7 +9870,7 @@ public class WorkNode
 		ActionType at = ActionType.SubThreadForward;
 		this.AddToTrack(at, empNos, toEmpsStr, nd.getNodeID(), nd.getName(), bp.wf.Glo.multilingual("子线程向合流节点发送", "WorkNode", "sub_thread"), this.getHisNode());
 
-		/* 
+		/*
 		* 更新它的节点 worklist 信息, 说明当前节点已经完成了.
 		* 不让当前的操作员能看到自己的工作。
 		*/
@@ -9965,10 +9985,10 @@ public class WorkNode
 
 		this.addMsg("HeLiuInfo", bp.wf.Glo.multilingual("@下一步的工作处理人[{0}]", "WorkNode", "next_node_operator", emps) + info, SendReturnMsgType.Info);
 	}
-	/** 
+	/**
 	 产生合流汇总数据
 	 把子线程的子表主表数据放到合流点的从表上去
-	 
+
 	 @param ndOfHeLiu
 	*/
 	private void GenerHieLiuHuiZhongDtlData_2013(Node ndOfHeLiu) throws Exception {
@@ -10201,13 +10221,13 @@ public class WorkNode
 
 
 	}
-	/** 
+	/**
 	 子线程节点
 	*/
 	private String _SpanSubTheadNodes = null;
-	/** 
+	/**
 	 获取分流与合流之间的子线程节点集合.
-	 
+
 	 @param toHLNode
 	 @return
 	*/
@@ -10246,22 +10266,22 @@ public class WorkNode
 
 
 		///#region 基本属性
-	/** 
+	/**
 	 工作
 	*/
 	private Work _HisWork = null;
-	/** 
+	/**
 	 工作
 	*/
 	public final Work getHisWork()
 	{
 		return this._HisWork;
 	}
-	/** 
+	/**
 	 节点
 	*/
 	private Node _HisNode = null;
-	/** 
+	/**
 	 节点
 	*/
 	public final Node getHisNode()
@@ -10280,7 +10300,7 @@ public class WorkNode
 		return this.HisRememberMe;
 	}
 	private WorkFlow _HisWorkFlow = null;
-	/** 
+	/**
 	 工作流程
 	*/
 	public final WorkFlow getHisWorkFlow() throws Exception {
@@ -10290,7 +10310,7 @@ public class WorkNode
 		}
 		return _HisWorkFlow;
 	}
-	/** 
+	/**
 	 当前节点的工作是不是完成。
 	*/
 	public final boolean getItIsComplete() throws Exception {
@@ -10316,9 +10336,9 @@ public class WorkNode
 
 
 		///#region 构造方法
-	/** 
+	/**
 	 建立一个工作节点事例.
-	 
+
 	 @param workId 工作ID
 	 @param nodeId 节点ID
 	*/
@@ -10353,9 +10373,9 @@ public class WorkNode
 	}
 	public Hashtable SendHTOfTemp = null;
 	public String title = null;
-	/** 
+	/**
 	 建立一个工作节点事例
-	 
+
 	 @param wk 工作
 	 @param nd 节点
 	*/
@@ -10424,11 +10444,11 @@ public class WorkNode
 		}
 		return wns;
 	}
-	/** 
+	/**
 	 得当他的上一步工作
-	 1, 从当前的找到他的上一步工作的节点集合.		 
+	 1, 从当前的找到他的上一步工作的节点集合.
 	 如果没有找到转向他的节点,就返回,当前的工作.
-	 
+
 	 @return 得当他的上一步工作
 	*/
 	public final WorkNode GetPreviousWorkNode() throws Exception {

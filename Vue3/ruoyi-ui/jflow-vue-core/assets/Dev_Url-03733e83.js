@@ -1,1 +1,0 @@
-import{d as a,aT as o,o as n,e as r,h as t,t as p,F as c}from"./index-ecd5a682.js";const l=a({props:{params:{type:Object,default:()=>{}}},setup(e,s){}}),u=t("div",null,"Dev_Url\u6587\u4EF6",-1);function d(e,s,_,i,f,m){return n(),r(c,null,[u,t("div",null,"\u53C2\u6570\uFF1A "+p(e.params),1)],64)}const v=o(l,[["render",d]]);export{v as default};

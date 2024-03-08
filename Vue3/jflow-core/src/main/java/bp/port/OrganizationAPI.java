@@ -183,9 +183,7 @@ public class OrganizationAPI
 				Station st = new Station();
 				st.setNo(str);
 				if (st.RetrieveFromDBSources() == 0)
-				{
-					throw new RuntimeException("err@角色编号错误." + str);
-				}
+					throw new RuntimeException("err@角色编号错误." + str+"，请检查角色是否同步？");
 
 				staNames += st.getName() +",";
 
@@ -500,27 +498,28 @@ public class OrganizationAPI
 			//增加角色.
 			bp.port.Station en = new bp.port.Station();
 			en.setNo(no);
-			for (String item : ap.getHisHT().keySet())
-			{
-				if (DataType.IsNullOrEmpty(item) == true)
-				{
-					continue;
-				}
-				en.SetValByKey(item, ap.GetValStrByKey(item));
-			}
+
 			if (en.RetrieveFromDBSources() == 0)
 			{
 				en.setName(name);
 				en.setOrgNo(orgNo);
+				en.setFKStationType(stationTypeNo);
 				en.Insert();
+			//	return "[" + name + "]保存成功";
 			}
 
+			for (String item : ap.getHisHT().keySet())
+			{
+				if (DataType.IsNullOrEmpty(item) == true)
+					continue;
+				en.SetValByKey(item, ap.GetValStrByKey(item));
+			}
 			en.setName(name);
 			en.setOrgNo(orgNo);
 			en.setFKStationType(stationTypeNo);
 			en.Update();
 
-			DBAccess.RunSQL("UPDATE Port_Station SET OrgNo='" + orgNo + "' WHERE No='" + no + "'");
+		//	DBAccess.RunSQL("UPDATE Port_Station SET OrgNo='" + orgNo + "' WHERE No='" + no + "'");
 			return "[" + name + "]保存成功";
 		}
 		catch (RuntimeException ex)

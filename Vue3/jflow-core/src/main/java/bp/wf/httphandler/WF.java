@@ -836,7 +836,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			em.Insert();
 		}
 
-		json = DBAccess.GetBigTextFromDB("WF_Emp", "No", userNo, "StartFlows");
+		//json = DBAccess.GetBigTextFromDB("WF_Emp", "No", userNo, "StartFlows");
 		if (DataType.IsNullOrEmpty(json) == false)
 		{
 			return json;
@@ -1625,7 +1625,8 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 	public final String Todolist_Init() throws Exception {
 		String wfState = this.GetRequestVal("ShowWhat"); //比如：WFSTate=1,状态.
 		String orderBy = this.GetRequestVal("OrderBy");
-		DataTable dt = Dev2Interface.DB_GenerEmpWorksOfDataTable(WebUser.getNo(), this.getNodeID(), wfState, this.getDomain(), this.getFlowNo(), orderBy);
+		String isRead = this.GetRequestVal("IsRead");
+		DataTable dt = Dev2Interface.DB_GenerEmpWorksOfDataTable(WebUser.getNo(), this.getNodeID(), wfState, this.getDomain(), this.getFlowNo(), isRead, orderBy);
 		return Json.ToJson(dt);
 	}
 	public final String Todolist_ABC()
@@ -1957,7 +1958,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		}
 	}
 	/**
-	 当前登陆人是否有授权
+	 当前登录人是否有授权
 
 	 @return
 	*/
@@ -2456,7 +2457,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		String url = org.GetValStringByKey("SSOUrl", ""); // 格式: https:/xxxx.xxx.xxx.xx/xx.do?xxxxx={$Token}
 		if (DataType.IsNullOrEmpty(url) == true || url.contains("{$Token}") == false)
 		{
-			return "err@组织信息配置错误,没有配置回调访问验证的token的服务地址，请让组织管理员登陆系统在=》组织管理=》组织属性=》SSOUrl进行设置。";
+			return "err@组织信息配置错误,没有配置回调访问验证的token的服务地址，请让组织管理员登录系统在=》组织管理=》组织属性=》SSOUrl进行设置。";
 		}
 		String ticket = this.GetRequestVal("ticket");
 		//根据配置的地址，获得token.
@@ -2492,14 +2493,14 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			return "err@用户错误:" + emp.getNo();
 		}
 
-		//执行登陆.
+		//执行登录.
 		Dev2Interface.Port_Login(userNo, this.getOrgNo());
 		token = Dev2Interface.Port_GenerToken();
 			///#endregion 获得token.
 
 		if (this.getDoWhat().equals("PortLogin") == true)
 		{
-			return "登陆成功";
+			return "登录成功";
 		}
 
 
@@ -2805,7 +2806,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 
 		if (this.getDoWhat().equals("PortLogin") == true)
 		{
-			return "登陆成功";
+			return "登录成功";
 		}
 
 
@@ -2882,7 +2883,9 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			}
 			return "url@MyView.htm?FK_Flow=" + this.getFlowNo() +"&WorkID=" + this.getWorkID() + "&o2=1" + paras;
 		}
-
+		// 近期处理
+		if (this.getDoWhat().equals(DoWhatList.RecentWork) == true)
+			return "url@RecentWork.htm?Token=" + token +"&FK_Flow=" + this.getFlowNo();
 		//查看表单不需要FK_Node参数。
 		if (this.getDoWhat().equals("MyView") == true)
 		{
@@ -3184,6 +3187,14 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 					return "url@MyView.htm?FK_Flow=" + ap.GetValStrByKey("FK_Flow") + "&WorkID=" + ap.GetValStrByKey("WorkID") + "&o2=1" + paras;
 			}
 		}
+		if (this.getDoWhat().equals(DoWhatList.CCMobileHome) == true)
+		{
+			return "url@/FastMobilePortal/Default.htm";
+		}
+		if (this.getDoWhat().equals(DoWhatList.CCMobileStart) == true)
+		{
+			return "url@/CCMobile/MyFlow.htm?From=Start&FK_Flow=" + this.getFlowNo();
+		}
 		//  return "err@没有判断的标记.";
 		return "warning@没有约定的标记:DoWhat=" + this.getDoWhat();
 	}
@@ -3267,5 +3278,28 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			}
 		}
 		return Json.ToJson(dt);
+	}
+
+	/**
+	 * 检查当前人员是否有权限处理当前工作
+	 * @return
+	 */
+	public String Flow_IsCanDo() throws Exception {
+		long worid = this.GetRequestValInt64("WorkID");
+		boolean isCan = bp.wf.Dev2Interface.Flow_IsCanDoCurrentWork(worid, WebUser.getNo());
+		bp.da.Log.DefaultLogWriteLine(LogType.Info, "Flow_IsCanDo:" + isCan);
+		if(isCan)
+			return "CanDo";
+		else
+			return "CanNot";
+	}
+	public String getLinkFlowInfo() throws Exception{
+		String billNo=this.GetRequestVal("BillNo");
+		GenerWorkFlow gwf=new GenerWorkFlow();
+		gwf.Retrieve(GenerWorkFlowAttr.BillNo,billNo);
+		Hashtable ht=new Hashtable();
+		ht.put("FlowNo",gwf.getFlowNo());
+		ht.put("WorkID",gwf.getWorkID());
+		return bp.tools.Json.ToJson(ht,false);
 	}
 }

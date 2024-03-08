@@ -1,14 +1,19 @@
 package bp.wf.httphandler;
 
+import bp.ccbill.template.GroupMethod;
+import bp.ccbill.template.MethodFlowBaseData;
+import bp.ccbill.template.MethodPrintRTF;
 import bp.difference.handler.CommonFileUtils;
 import bp.sys.*;
 import bp.da.*;
-import bp.en.*; import bp.en.Map;
+import bp.en.*;
 import bp.ccbill.*;
 import bp.difference.*;
 import bp.*;
 import bp.sys.CCFormAPI;
 import bp.wf.*;
+import bp.wf.Glo;
+import net.sf.json.JSONObject;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.multipart.MultipartHttpServletRequest;
 
@@ -16,6 +21,7 @@ import javax.servlet.http.HttpServletRequest;
 import java.io.File;
 import java.io.IOException;
 import java.util.*;
+import java.util.Map;
 
 public class WF_Admin_FoolFormDesigner_ImpExp extends bp.difference.handler.DirectoryPageBase
 {
@@ -327,8 +333,165 @@ public class WF_Admin_FoolFormDesigner_ImpExp extends bp.difference.handler.Dire
 			return "err@" + ex.getMessage();
 		}
 	}
+	/**
+	 * 导入word模板
+	 *   1.只有经典，章节2种表单
+	 *   2.导入表单后再生成rtf模版
+	 * @return
+	 */
+	public String Imp_WordFileSaveIt() {
+		try {
+			HttpServletRequest request = getRequest();
+			MultipartHttpServletRequest mrequest = CommonFileUtils.getMultipartHttpServletRequest(request);
+			MultipartFile requestFile = mrequest.getFile("file");
+			if (requestFile == null) {
+				return "err@请上传导入的模板文件.";
+			}
+			//创建临时文件.
+			String temp = SystemConfig.getPathOfTemp() + "/" + DBAccess.GenerGUID() + ".docx";
+			try {
+				CommonFileUtils.upload(request, "file", new File(temp));
+			} catch (Exception e) {
+				e.printStackTrace();
+				return "err@执行失败";
+			}
+			//表单类型
+			String FrmModel = this.GetRequestVal("FrmModel");
+			String FrmID = this.GetRequestVal("FrmID");
+			//获取文件的名称
+			String fullfileName =requestFile.getOriginalFilename();
+			StringBuilder rtfAddr=new StringBuilder("");
+			//获得数据类型.
+			Glo glo = new Glo();
+			List<Map<String, Object>> list = glo.execWord(temp, FrmModel,FrmID,rtfAddr);
+			if (list == null || list.size() == 0) {
+				return "word内容为空";
+			}
+			execWordForData(list,FrmID);
+			exec2rftAfter(FrmID,rtfAddr,fullfileName);
+			return "导入成功.";
+		} catch (Exception ex) {
+			ex.printStackTrace();
+			return "err@" + ex.getMessage();
+		}
+	}
 
 	/**
+	 * rtf文件生成后的操作
+	 *   1.创建实体（GroupMethod）
+	 *   2.创建实体（Method）
+	 *   3.更新实体(文件上传前后一块更新) （MethodPrintRTF）
+	 */
+	private void exec2rftAfter(String frmID,StringBuilder rtfAddr,String fullfileName) throws Exception {
+		//获取GroupID
+		GroupMethod gmEn = new GroupMethod();
+		gmEn.setFrmID(frmID);
+		if(gmEn.RetrieveFromDBSources() == 0){
+			gmEn.SetValByKey("Name","相关功能");
+			gmEn.SetValByKey("icon","icon-folder");
+			gmEn.SetValByKey("Idx","100");
+			gmEn.Insert();
+		}
+		String groupId = gmEn.getNo();
+
+		//插入打印Method
+		bp.ccbill.template.Method en = new bp.ccbill.template.Method();
+		en.setPKVal(frmID + "_PrintRTF");
+		if(en.RetrieveFromDBSources() == 0){
+			en.SetValByKey("Name", "RTF报告");
+			en.SetValByKey("GroupID", groupId);
+			en.SetValByKey("MethodModel", "PrintRTF");
+			en.SetValByKey("Tag1", "PrintRTF");
+			en.SetValByKey("FrmID", frmID);
+			en.SetValByKey("WhatAreYouTodo", 0);
+			en.SetValByKey("WhatAreYouTodoText", "关闭提示窗口");
+			en.SetValByKey("Icon", "icon-printer");
+			en.SetValByKey("ShowModel", 0);
+			en.SetValByKey("PopHeight", 0);
+			en.SetValByKey("IsMyBillToolBar", 1);
+			en.SetValByKey("IsMyBillToolExt", 0);
+			en.SetValByKey("IsSearchBar", 0);
+			en.SetValByKey("DTSDataWay", 0);
+			en.SetValByKey("DTSDataWayText", "不同步");
+			en.SetValByKey("DTSWhenFlowOver", 0);
+			en.SetValByKey("DTSWhenNodeOver", 0);
+			en.SetValByKey("AtPara", "@EnName=TS.CCBill.MethodPrintRTF");
+			en.Insert();
+		}
+
+		//设置打印模版
+		MethodPrintRTF en2 = new MethodPrintRTF();
+		en2.setPKVal(frmID + "_PrintRTF");
+		if(en2.RetrieveFromDBSources() != 0){
+			en2.SetValByKey("MyFileName", fullfileName.replace(".docx",".rtf"));
+			en2.SetValByKey("MyFilePath", rtfAddr.toString());
+			en2.SetValByKey("MyFileExt", "rtf");
+			en2.SetValByKey("WebPath",rtfAddr.toString().substring(rtfAddr.toString().indexOf("DataUser")-1));
+			en2.Update();
+		}
+
+	}
+	private  void execWordForData(List<Map<String, Object>> list ,String FrmID) throws Exception {
+		int idx = 0;
+		for (Map<String, Object> m : list) {
+			//分组基础信息
+			Map<String, Object> ctrlInfo = (Map<String, Object>) m.get("ctrlInfo");
+			//分组类型
+			String ctrlTYpe = (String) m.get("ctrlTYpe");
+			//分组value
+			List<Map<String, Object>> ctrlValue = (List<Map<String, Object>>) m.get("ctrlValue");
+
+			GroupField gf = new GroupField();
+			gf.setFrmID(FrmID);
+			gf.setLab(ctrlInfo.get("name").toString());
+
+			//主表字段
+			if (ctrlTYpe.equals("pt")) {
+				gf.setCtrlType("");
+				gf.setIdx(idx);
+				gf.DirectInsert();
+				//插入值
+				for (Map<String, Object> ptm : ctrlValue) {
+					MapAttr ma = new MapAttr();
+					ma.setFrmID(FrmID);
+					ma.setName(ptm.get("name").toString());
+					ma.setMyPK(FrmID + "_" + ptm.get("KeyOfEn").toString());
+					ma.setKeyOfEn(ptm.get("KeyOfEn").toString());
+					ma.setMyDataType(DataType.AppString);
+					ma.setGroupID(gf.getOID());
+					ma.setMaxLen(50);
+					if (ma.getIsExits()==false)
+						ma.Insert();
+					else {
+						ma.Update();
+					}
+				}
+			} else if (ctrlTYpe.equals("Dtl")) { //从表
+				String dtlNo=ctrlInfo.get("KeyOfEn").toString();
+				//创建从表
+				CCFormAPI.CreateOrSaveDtl(FrmID, dtlNo, ctrlInfo.get("name").toString());
+				//插入值
+				for (Map<String, Object> ptm : ctrlValue) {
+					MapAttr ma = new MapAttr();
+					ma.setFrmID(dtlNo);
+					ma.setName(ptm.get("name").toString());
+					ma.setMyPK(dtlNo + "_" + ptm.get("KeyOfEn").toString());
+					ma.setKeyOfEn(ptm.get("KeyOfEn").toString());
+					ma.setMyDataType(DataType.AppString);
+					if (ma.getIsExits()==false)
+						ma.Insert();
+				}
+			} else if (ctrlTYpe.equals("Ath")) { //表格字段附件
+				String no=ctrlInfo.get("KeyOfEn").toString();
+				CCFormAPI.CreateOrSaveAthMulti(FrmID, no, ctrlInfo.get("name").toString());
+				FrmAttachment en=new FrmAttachment(FrmID+ "_" +no);
+				en.SetValByKey("FileType",1);
+				en.Update();
+			}
+			idx++;
+		}
+	}
+		/**
 	 * 从本机装载表单模版
  	 * @return
 	 * @throws Exception

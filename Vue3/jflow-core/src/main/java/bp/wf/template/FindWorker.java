@@ -315,7 +315,9 @@ public class FindWorker
 
 
 			///#region 按照选择的人员处理。
-		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.BySelected || town.getHisNode().getHisDeliveryWay() == DeliveryWay.BySelectedForPrj || town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByFEE
+		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.BySelected
+				|| town.getHisNode().getHisDeliveryWay() == DeliveryWay.BySelectedForPrj
+				|| town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByFEE
 					|| town.getHisNode().getHisDeliveryWay() == DeliveryWay.BySelected_2)
 		{
 			ps = new Paras();
@@ -633,15 +635,16 @@ public class FindWorker
 			if (A5DataFrom == 0)
 			{
 				if (this.currWn.rptGe.getEnMap().getAttrs().contains(specEmpFields) == false)
-				{
 					throw new RuntimeException("@您设置的接受人规则是按照表单指定的字段，决定下一步的接受人员，该字段{" + specEmpFields + "}已经删除或者丢失。");
-				}
-
-				//获得数据.
-				dt = CCFormAPI.GenerPopData2022(String.valueOf(this.WorkID), specEmpFields);
-				if (dt.Rows.size() == 0 && town.getHisNode().getHisWhenNoWorker() == false)
-				{
-					throw new RuntimeException("@没有在字段[ " + specEmpFields + " ]中指定接受人，工作无法向下发送。");
+				String ptable = this.currWn.rptGe.getEnMap().getPhysicsTable();
+				sql = "SELECT No,Name FROM Port_Emp WHERE No IN (  SELECT " + specEmpFields + " FROM " + ptable + " WHERE OID=" + this.WorkID + ")";
+				dt = DBAccess.RunSQLReturnTable(sql);
+				if (dt.Rows.size() == 0) {
+					//获得数据.
+					dt = CCFormAPI.GenerPopData2022(String.valueOf(this.WorkID), specEmpFields);
+					if (dt.Rows.size() == 0 && town.getHisNode().getHisWhenNoWorker() == false) {
+						throw new RuntimeException("@没有在字段[ " + specEmpFields + " ]中指定接受人，工作无法向下发送。");
+					}
 				}
 				return dt;
 			}
@@ -698,7 +701,7 @@ public class FindWorker
 
 
 
-			///#region 按照上一个节点表单指定字段的 【部门】处理。
+			///#region 按照上一个节点表单指定字段的 【部门的领导】处理。
 		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByPreviousNodeFormDepts)
 		{
 			// 检查接受人员规则,是否符合设计要求.
@@ -746,7 +749,7 @@ public class FindWorker
 				throw new RuntimeException("@您设置的接受人规则是按照表单指定的部门字段，没有选择部门");
 			}
 			//获取人员
-			sql = "SELECT DISTINCT(FK_Emp) From Port_DeptEmp WHERE FK_Dept IN(" + depts + ")";
+			sql = "SELECT  Leader as No From Port_Dept WHERE No IN(" + depts + ")";
 			DataTable dtt = DBAccess.RunSQLReturnTable(sql);
 			if (dtt.Rows.size() == 0)
 			{
@@ -954,8 +957,6 @@ public class FindWorker
 		}
 
 			///#endregion 按部门与角色的交集计算.
-
-
 			///#region 按部门与角色的交集计算.
 		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByDeptAndStation)
 		{
@@ -967,7 +968,7 @@ public class FindWorker
 					+ "             AND wnd.fk_node = " + town.getHisNode().getNodeID()
 					+ "        INNER JOIN WF_NodeStation wns"
 					+ "             ON  wns.FK_Station = pdes.fk_station"
-					+ "             AND wnd.fk_node =" + town.getHisNode().getNodeID()
+					+ "             AND wns.fk_node =" + town.getHisNode().getNodeID()
 					+ " ORDER BY"
 					+ "        pdes.fk_emp";
 
@@ -1067,7 +1068,7 @@ public class FindWorker
 			///#endregion
 
 
-			///#region 56.按照指定的部门集合与节点设置角色交集计算.
+			///#region 56.发送人上级部门的负责人.
 		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByStationSpecDepts)
 		{
 			Node nd = town.getHisNode();
@@ -1087,7 +1088,7 @@ public class FindWorker
 					dtEmps.Columns.Add("EmpNo");
 					while (true)
 					{
-						String mysql = " SELECT FK_Emp FROM Port_DeptEmpStation A,WF_NodeStation B WHERE A.FK_Station=B.FK_Station AND B.FK_Node=" + nd.getNodeID() + " AND A.FK_Dept='" + deptNo + "'";
+						String mysql = " SELECT FK_Emp FROM Port_DeptEmp A,WF_NodeStation B WHERE A.StationNo=B.FK_Station AND B.FK_Node=" + nd.getNodeID() + " AND A.FK_Dept='" + deptNo + "'";
 						dt = DBAccess.RunSQLReturnTable(mysql);
 						//插入里面去.
 						for (DataRow dr : dt.Rows)
@@ -1097,7 +1098,7 @@ public class FindWorker
 							dtEmps.Rows.add(mydr);
 						}
 						//找到上一级部门.
-						deptNo = DBAccess.RunSQLReturnStringIsNull("SELECT ParentNo FROM Port_Dept WHERE No='" + deptNo + "'", null).toString();
+						deptNo = DBAccess.RunSQLReturnStringIsNull("SELECT ParentNo FROM Port_Dept WHERE No='" + deptNo + "'", null);
 						if (deptNo == null || deptNo.equals("0") == true)
 						{
 							break;
@@ -1125,12 +1126,15 @@ public class FindWorker
 						dt = DBAccess.RunSQLReturnTable(mysql);
 						if (dt.Rows.size() == 0)
 						{
-							deptNo = DBAccess.RunSQLReturnStringIsNull("SELECT ParentNo FROM Port_Dept WHERE No='" + deptNo + "'", null).toString();
-							if (deptNo == null || deptNo.equals("0") == true)
-							{
-								throw new RuntimeException("err@到达节点[" + this.town.getHisNode().getName() + "],接受人规则是[按照指定的部门集合与节点设置角色交集计算],没有获得接受人.");
+							mysql = " SELECT FK_Emp FROM Port_DeptEmp A,WF_NodeStation B WHERE A.StationNo=B.FK_Station AND B.FK_Node=" + nd.getNodeID() + " AND A.FK_Dept='" + deptNo + "'";
+							dt = DBAccess.RunSQLReturnTable(mysql);
+							if (dt.Rows.size() == 0) {
+								deptNo = DBAccess.RunSQLReturnStringIsNull("SELECT ParentNo FROM Port_Dept WHERE No='" + deptNo + "'", null).toString();
+								if (deptNo == null || deptNo.equals("0") == true) {
+									throw new RuntimeException("err@到达节点[" + this.town.getHisNode().getName() + "],接受人规则是[按照指定的部门集合与节点设置角色交集计算],没有获得接受人.");
+								}
+								continue;
 							}
-							continue;
 						}
 						return dt;
 					}
@@ -1146,7 +1150,13 @@ public class FindWorker
 					dt = DBAccess.RunSQLReturnTable(mysql);
 					if (dt.Rows.size() == 0)
 					{
-						throw new RuntimeException("err@到达节点[" + this.town.getHisNode().getName() + "],接受人规则是[按照指定的部门集合与节点设置角色交集计算],没有获得接受人.");
+						mysql = " SELECT FK_Emp FROM Port_DeptEmp A,WF_NodeStation B WHERE A.StationNo=B.FK_Station AND B.FK_Node=" + nd.getNodeID() + " AND A.FK_Dept='" + deptNo + "'";
+						dt = DBAccess.RunSQLReturnTable(mysql);
+						if (dt.Rows.size() == 0)
+						{
+							throw new RuntimeException("err@到达节点[" + this.town.getHisNode().getName() + "],接受人规则是[按照指定的部门集合与节点设置角色交集计算],没有获得接受人.");
+						}
+						//throw new RuntimeException("err@到达节点[" + this.town.getHisNode().getName() + "],接受人规则是[按照指定的部门集合与节点设置角色交集计算],没有获得接受人.");
 					}
 					return dt;
 				}

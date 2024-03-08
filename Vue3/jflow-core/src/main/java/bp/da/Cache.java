@@ -3,6 +3,7 @@ package bp.da;
 import java.io.File;
 import java.util.Hashtable;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CountDownLatch;
 
 import bp.difference.ContextHolderUtils;
 import bp.difference.SystemConfig;
@@ -219,7 +220,7 @@ public class Cache {
             Entities tempVar = (Entities) getEnsData_Cache_Ext().get(clName);
             ens = (Entities) ((tempVar instanceof Entities) ? tempVar : null);
             return ens;
-        } catch (java.lang.Exception e) {
+        } catch (Exception e) {
             return null;
         }
     }
@@ -255,7 +256,7 @@ public class Cache {
         try {
             Map tempVar = (Map) getMap_Cache().get(clName);
             return (Map) ((tempVar instanceof Map) ? tempVar : null);
-        } catch (java.lang.Exception e) {
+        } catch (Exception e) {
             return null;
         }
     }
@@ -291,7 +292,7 @@ public class Cache {
         try {
             Map tempVar = (Map) getMapCacheTS().get(clName);
             return (Map) ((tempVar instanceof Map) ? tempVar : null);
-        } catch (java.lang.Exception e) {
+        } catch (Exception e) {
             return null;
         }
     }
@@ -428,7 +429,7 @@ public class Cache {
              * warning return BP.Glo.getHttpContextCurrent().Session(key);
              */
             return ContextHolderUtils.getSession().getAttribute(key);
-        } catch (java.lang.Exception e) {
+        } catch (Exception e) {
             return null;
         }
 		/*} else {
@@ -597,7 +598,6 @@ public class Cache {
         if (paras != null) {
             return paras;
         }
-
         paras = Cache.GetBillParas_Gener(cfile, en.getEnMap().getAttrs());
         _Bill_Cache.put(cfile + "Para", paras);
         return paras;
@@ -607,13 +607,14 @@ public class Cache {
         // Attrs attrs = en.getEnMap().getAttrs();
         String[] paras = new String[300];
         String Billstr = Cache.GetBillStr(cfile, true);
-        char[] chars = Billstr.toCharArray();
-        String para = "";
         int i = 0;
         boolean haveError = false;
         String msg = "";
-        for (char c : chars) {
-            if (c == '>') {
+        String []Billstrs=Billstr.split("<");
+        for(String str:Billstrs){
+            int index=str.indexOf(">");
+            if(index!=-1){
+                String para=str.substring(0,index);
                 // 首先解决空格的问题.
                 String real = para.toString();
                 if (attrs != null && real.contains(" ")) {
@@ -622,7 +623,6 @@ public class Cache {
                     para = real;
                     haveError = true;
                 }
-
                 // 解决特殊符号
                 if (attrs != null && real.contains("\\") && real.contains("ND") == false) {
                     haveError = true;
@@ -663,16 +663,7 @@ public class Cache {
                 i++;
             }
 
-            if (c == '<') {
-                para = ""; // 如果遇到了 '<' 开始记录
-            } else {
-                if ((new Character(c)).toString().equals("")) {
-                    continue;
-                }
-                para += (new Character(c)).toString();
-            }
         }
-
         if (haveError) {
             String myfile = SystemConfig.getPathOfDataUser() + "/CyclostyleFile/" + cfile;
             if (!new File(myfile).exists()) {

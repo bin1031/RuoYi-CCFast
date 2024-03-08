@@ -1,1 +1,0 @@
-import{aT as e,o,e as t}from"./index-ecd5a682.js";const _={};function r(n,s){return o(),t("div")}const c=e(_,[["render",r]]),l=Object.freeze(Object.defineProperty({__proto__:null,default:c},Symbol.toStringTag,{value:"Module"}));export{l as _};

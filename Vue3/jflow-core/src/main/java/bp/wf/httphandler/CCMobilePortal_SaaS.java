@@ -98,7 +98,7 @@ public class CCMobilePortal_SaaS extends bp.difference.handler.DirectoryPageBase
 		ds.Tables.add(dt);
 
 
-		//获取抄送当前登陆人的列表
+		//获取抄送当前登录人的列表
 		dt = new DataTable();
 		dt = Dev2Interface.DB_CCList();
 		dt.TableName = "CC";

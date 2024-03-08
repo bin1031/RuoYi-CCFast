@@ -4,6 +4,7 @@ import bp.difference.handler.CommonUtils;
 import bp.sys.*;
 import bp.da.*;
 import bp.en.*;
+import bp.sys.CCFormAPI;
 import bp.sys.FrmImgAth;
 import bp.sys.SFTable;
 import bp.sys.frmui.ExtImg;
@@ -20,6 +21,13 @@ import bp.difference.*;
 import bp.wf.template.sflow.*;
 import bp.wf.template.frm.*;
 import bp.*;
+import com.documents4j.api.DocumentType;
+import com.documents4j.api.IConverter;
+import com.documents4j.job.LocalConverter;
+import org.apache.commons.collections.map.HashedMap;
+import org.apache.poi.xwpf.usermodel.*;
+import org.openxmlformats.schemas.wordprocessingml.x2006.main.CTTc;
+import org.openxmlformats.schemas.wordprocessingml.x2006.main.CTTcPr;
 
 import java.math.BigInteger;
 import java.nio.charset.StandardCharsets;
@@ -30,6 +38,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.io.*;
 import java.time.*;
+import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -1649,11 +1658,11 @@ public class Glo
 				///#endregion
 
 
-				///#region 登陆更新错误
-			msg = "@登陆时错误。";
+				///#region 登录更新错误
+			msg = "@登录时错误。";
 			DBAccess.RunSQL("DELETE FROM " + bp.sys.base.Glo.SysEnum() + " WHERE EnumKey IN ('DeliveryWay','RunModel','OutTimeDeal','FlowAppType')");
 
-				///#endregion 登陆更新错误
+				///#endregion 登录更新错误
 
 
 				///#region 升级表单树
@@ -1694,7 +1703,7 @@ public class Glo
 				///#endregion
 
 
-				///#region 执行admin登陆. 2012-12-25 新版本.
+				///#region 执行admin登录. 2012-12-25 新版本.
 			Emp emp = new Emp("admin");
 			if (emp.RetrieveFromDBSources() == 1)
 			{
@@ -1711,7 +1720,7 @@ public class Glo
 				//throw new Exception("admin 用户丢失，请注意大小写。");
 			}
 
-				///#endregion 执行admin登陆.
+				///#endregion 执行admin登录.
 
 
 				///#region 修复 Sys_FrmImg 表字段 ImgAppType Tag0
@@ -4533,5 +4542,557 @@ public class Glo
 		SftpUtil ftp = new SftpUtil(ip, SystemConfig.getFTPServerPort(), userNo, pass);
 		return ftp;
 
+	}
+	/**
+	 * 操作Word文件
+	 * param Wordpath word文件路径
+	 */
+	@SuppressWarnings("rawtypes")
+	public List<Map<String,Object>> execWord(String Wordpath, String FrmModel, String FrmID, StringBuilder rtfAddr) throws Exception {
+		XWPFDocument document=null;
+		InputStream in = null;
+		/**
+		 * 经典表单 分组解析集合
+		 * itme中Map 说明
+		 * key:
+		 *    ctrlTYpe:
+		 *        分组类型   Dtl:从表   Ath：表格附件(多图片上传模式)   pt:普通分组
+		 *        类型： String
+		 *    ctrlInfo:
+		 *        分组信息：
+		 *        类型：Map=>key:
+		 *             name:名称
+		 *             keyOfEn:名称拼音
+		 *    ctrlValue:
+		 *        分组具体值（只有普通分组，表格附件 有值）
+		 *        类型；list<Map<String,Object>
+		 *        Map=>key:
+		 *         name:名称（表格附件 对应的列名称）
+		 *         KeyOfEn:名称拼音（表格附件 对应的列名称拼音）
+		 *         MyDataType:数据类型： 1：字符串 （暂均为1）
+		 */
+		List<Map<String,Object>>list=new ArrayList<>();
+		/**
+		 * docx文件解析规则
+		 *
+		 * 1.xy表格
+		 *   类型：主表字段
+		 *   依据：第一行，第一列以”.XY”结尾
+		 * 2..*
+		 *   类型：表格单元格
+		 *   描述：以.*开头的行数据，不需要处理，固定展示
+		 * 3..X表格
+		 *   类型：主表字段
+		 *   依据：第一行，第一列以”.X”结尾
+		 * 4..DTL
+		 *    类型：从表类型
+		 *    依据：第一行，第一列以”.DTL”结尾
+		 * 5..T
+		 *    类型：主表字段
+		 *    依据：第一行，第一列以”.T”结尾
+		 *         单元格不为空为字段，右侧空单元格录入
+		 * 6.#PIC#
+		 *    类型：表格附件（图片）
+		 *    依据： 段落中包含#PIC#
+		 * 7.遇到即为需要导入，一个顶级项目符号下有多个表格
+		 */
+		try {
+			//获取docx解析对象
+			in = new FileInputStream(Wordpath);
+			document = new XWPFDocument(in);
+			//经典表单
+			if(FrmModel.equals("0")){
+				queryWord2MapDataListForJd(document,list,FrmID);
+//				System.out.println("最终数据：");
+//				System.out.println(list);
+			}
+			saveRtf(document,rtfAddr,FrmID);
+
+		} catch (Exception e) {
+//			System.out.println("已存储：");
+//			System.out.println(list);
+			e.printStackTrace();
+			throw new RuntimeException(e);
+		}finally {
+			if (in != null) {
+				in.close();
+			}
+		}
+		return list;
+	}
+
+	private void saveRtf(XWPFDocument document,StringBuilder rtfAddr,String FrmID) throws IOException {
+		//创建临时文件
+		String fileRtf = SystemConfig.getPathOfDataUser() +"TS.CCBill.MethodPrintRTF/" ;
+//	System.out.println("rtf路径:"+fileRtf);
+		File f = new File(fileRtf);
+		if(f.isDirectory() == false){
+			f.mkdirs();
+		}
+		fileRtf=fileRtf+ FrmID + ".rtf";
+		//存在文件则删除
+		if ((new File(fileRtf)).isFile() == true) {
+			(new File(fileRtf)).delete();
+		}
+		rtfAddr.append(fileRtf);
+
+		//保存为docx
+		String pdocx = SystemConfig.getPathOfDataUser() +"Bill/WordRtf/" ;
+		File f2 = new File(pdocx);
+		if(f2.isDirectory() == false){
+			f2.mkdirs();
+		}
+		pdocx=pdocx+ FrmID + ".docx";
+		//存在文件则删除
+		if ((new File(pdocx)).isFile() == true) {
+			(new File(pdocx)).delete();
+		}
+		FileOutputStream outStream = new FileOutputStream(new File(pdocx));
+		document.write(outStream);
+		outStream.close();
+		document.close();
+
+		//保存rtf
+		InputStream docxInputStream = new FileInputStream(pdocx);
+		OutputStream outputStream = new FileOutputStream(fileRtf);
+		IConverter converter = LocalConverter.builder().build();
+		converter.convert(docxInputStream).as(DocumentType.DOCX).to(outputStream).as(DocumentType.RTF).execute();
+		outputStream.close();
+		docxInputStream.close();
+		//删除临时文件
+//	(new File(pdocx)).delete();
+	}
+	/**
+	 * 解析word对象获取经典表单内容
+	 * @param document
+	 */
+	private void queryWord2MapDataListForJd(XWPFDocument document,List<Map<String,Object>>list,String FrmID) throws Exception {
+		Map<String,String> py=new HashedMap();
+		py.put("count","0");
+		Map<String,String>fz=new HashedMap();
+		fz.put("name","");
+		List<IBodyElement> bodyElements =  document.getBodyElements();
+		for(IBodyElement bodyElement:bodyElements){
+			if(bodyElement instanceof XWPFParagraph){
+//				System.out.println("是段落;"+((XWPFParagraph) bodyElement).getText());
+				execPARAGRAPH((XWPFParagraph) bodyElement,fz,py,list, FrmID);
+			}else if(bodyElement instanceof XWPFTable){
+//				System.out.println("\n是表格：");
+				execTABLE((XWPFTable) bodyElement,fz,py,list,FrmID);
+			}
+		}
+	}
+	//段落解析
+	private void execPARAGRAPH(XWPFParagraph p,Map<String,String> fz,Map<String,String> py,List<Map<String,Object>>list,String FrmID) throws InterruptedException {
+//        boolean hasPic=hasPic(p);
+		BigInteger numlvl= p.getNumIlvl();
+		String numIDStr= String.valueOf(p.getNumID());
+		String name=p.getText();
+//		System.out.println(hasPic);
+//		System.out.println(numlvl);
+//		System.out.println(numIDStr);
+		//有numID=1且level=0 是新分组
+		if(numlvl!=null && numlvl.intValue()==0){
+//			System.out.println("是分组;"+name);
+			fz.put("name",name);
+		}else if(name.contains("#PIC#")){
+//			System.out.println("是图片;");
+			for(int i=0;i<p.getRuns().size();i++){
+				XWPFRun run=p.getRuns().get(i);
+				String text=run.text();
+				if(text.contains("#PIC#")){
+					p.removeRun(i);
+					XWPFRun runnew=p.createRun();
+					addNewFz(fz.get("name"),"Ath",py,list,FrmID);
+					String txt=queryLastFz(list);
+					String ntxt=queryAddInfo(txt,txt,"Ath");
+					runnew.setText(ntxt);
+				}
+			}
+		}
+	}
+
+	//删除图片
+	private void delPic(XWPFParagraph p){
+		// 获取段落中所有内容
+		List<XWPFRun> runs = p.getRuns();
+		for (int i=0;i<runs.size();i++) {
+			p.removeRun(i);
+		}
+	}
+
+	//判断段落中是否有图片
+	private boolean hasPic(XWPFParagraph p){
+		// 获取段落中所有内容
+		List<XWPFRun> runs = p.getRuns();
+		for (XWPFRun run : runs) {
+			// 判断当前段落是否图片
+			List<XWPFPicture> pictures = run.getEmbeddedPictures();
+//			System.out.println("图片大小："+pictures.size());
+			if(pictures!=null && pictures.size()>0){
+				return true;
+			}
+		}
+		return  false;
+	}
+	//表格处理
+	private void execTABLE(XWPFTable t,Map<String,String> fz,Map<String,String> py,List<Map<String,Object>>list,String FrmID) throws InterruptedException {
+		List<XWPFTableRow> rows = t.getRows();
+		//第一行的标题
+		List<String> firstTitel=new ArrayList<>();
+		XWPFTableCell cell=rows.get(0).getCell(0);
+		String text=cell.getText();
+		int xyType=xyType(rows);
+		queryFirstTitle(rows,firstTitel,xyType);
+
+//		System.out.println("第一行标题");
+//		System.out.println(firstTitel);
+		//是否粗体
+//		boolean isBold=xwpfRun.isBold();
+		//是否有事做
+		boolean isDo=false;
+		if(text.toUpperCase().endsWith(".XY")){
+			isDo=true;
+			clear1CellTag(isDo,cell);
+//			System.out.println("是.XY;");
+			addNewFz(fz.get("name"),"pt",py,list,FrmID);
+			execXYTable(rows,firstTitel,py,list,fz,xyType);
+			addInfoByXYTable_rtf(rows,list,xyType);
+		}else if(text.toUpperCase().endsWith(".X")){
+			isDo=true;
+			clear1CellTag(isDo,cell);
+//			System.out.println("是.X;");
+			addNewFz(fz.get("name"),"pt",py,list,FrmID);
+			execXTable(rows,firstTitel,py,list,fz);
+			addInfoByXTable_rtf(rows,list);
+		}else if(text.toUpperCase().endsWith(".DTL")){
+			isDo=true;
+			clear1CellTag(isDo,cell);
+//			System.out.println("是Dtl;");
+			addNewFz(fz.get("name"),"Dtl",py,list,FrmID);
+			execDtlTable(rows,firstTitel,py,list,fz);
+			addInfoByDtlTable_rtf(rows,list);
+		}else  if(text.toUpperCase().endsWith(".T")){
+			isDo=true;
+			clear1CellTag(isDo,cell);
+//			System.out.println("是pt;");
+			addNewFz(fz.get("name"),"pt",py,list,FrmID);
+			execOtherTable(rows,firstTitel,py,list,fz);
+			addInfoByOtherTable_rtf(rows,list);
+		}
+		clearNowFm(isDo,fz);
+
+	}
+
+	/**
+	 * 判断 XY类型的具体分类
+	 *  0：x,y各一行数据)
+	 *  1：x轴2行数据，y轴一列数据
+	 *  2: x轴一行数据，y轴2列数据
+	 * @param rows
+	 * @return
+	 */
+	private int xyType(List<XWPFTableRow> rows ){
+		XWPFTableRow row1=rows.get(0);
+		XWPFTableRow row2=rows.size()>1?rows.get(1):null;
+		XWPFTableRow row3=rows.size()>2?rows.get(2):null;
+		if(row3!=null && row3.getTableCells().size()>1 && !DataType.IsNullOrEmpty(row3.getTableCells().get(1).getText())){
+			return 2;
+		}
+		if(row2!=null && row2.getTableCells().size()>2 && !DataType.IsNullOrEmpty(row2.getTableCells().get(2).getText())){
+			return 1;
+		}
+		return 0;
+	}
+	//处理第一个单元格的标志
+	private void clear1CellTag(boolean isDo,XWPFTableCell cell){
+		if(!isDo){
+			return ;
+		}
+		String text=cell.getText();
+		String ctext=text.substring(text.lastIndexOf("."));
+		XWPFParagraph p = cell.getParagraphArray(0 );
+		for(int i=0;i<p.getRuns().size();i++){
+			XWPFRun run=p.getRuns().get(i);
+			String rtext=run.text();
+			if(rtext.contains(ctext)){
+				p.removeRun(i);
+			}
+		}
+	}
+	//xy表格处理
+	private void execXYTable(List<XWPFTableRow> rows,List<String>  fm,Map<String,String> py,List<Map<String,Object>>list,Map<String,String> fz,int xyType) throws InterruptedException {
+		//从第几行开始处理
+		int srow=1;
+		//从第几列开始处理
+		int scel=0;
+		if(xyType==1){
+			srow=2;
+		}
+		if(xyType==2){
+			scel=1;
+		}
+		//从第二行开始
+		for(XWPFTableRow row:rows.subList(srow, rows.size())){
+			String text=row.getCell(scel).getText();
+			String text1="";
+			if(xyType==2){
+				//获取第一列信息
+				text1=row.getCell(0).getText();
+				if(!DataType.IsNullOrEmpty(text1)){
+					text1+="/";
+				}
+			}
+			if (DataType.IsNullOrEmpty(text) || text.startsWith(".*")) {
+				continue;
+			}
+			//排除第一列第一个标题
+			for(String str:fm.subList(1,fm.size())){
+				String name=text1+text+"_"+str;
+				addData(name,py,list,fz);
+			}
+		}
+	}
+
+	//x表格处理
+	private void execXTable(List<XWPFTableRow> rows,List<String>  fm,Map<String,String> py,List<Map<String,Object>>list,Map<String,String> fz) throws InterruptedException {
+		for(String str:fm){
+			addData(str,py,list,fz);
+		}
+	}
+	//从表表格处理
+	private void execDtlTable(List<XWPFTableRow> rows,List<String>  fm,Map<String,String> py,List<Map<String,Object>>list,Map<String,String> fz) throws InterruptedException {
+		for(String str:fm){
+			addData(str,py,list,fz);
+		}
+	}
+	//普通表格处理
+	private void execOtherTable(List<XWPFTableRow> rows,List<String>  fm,Map<String,String> py,List<Map<String,Object>>list,Map<String,String> fz) throws InterruptedException {
+		for(XWPFTableRow row:rows){
+			for(int i=0;i<row.getTableCells().size();i++){
+				XWPFTableCell cell=row.getTableCells().get(i);
+				String text=cell.getText();
+				if(!DataType.IsNullOrEmpty(text) && !text.startsWith(".*")){
+					addData(text,py,list,fz);
+				}
+			}
+
+		}
+
+	}
+	//当前分组value添加完毕后，清除分组名称，
+	private void clearNowFm(boolean isDo,Map<String,String> fz){
+//		if(isDo){
+//			fz.remove("name");
+//		}
+	}
+	//获取表格第一行数据
+	private void queryFirstTitle(List<XWPFTableRow> rows,List<String>  fm,int xyType){
+		int startIndex=0;
+		XWPFTableRow row1=rows.get(0);
+		XWPFTableRow row2=rows.size()>1?rows.get(1):null;
+		//第一行的所有单元格
+		List<XWPFTableCell> cells1 = row1.getTableCells();
+		int spanindex=0;
+		for(int i=0;i<cells1.size();i++){
+			XWPFTableCell cell=cells1.get(i);
+			String text=cell.getText();
+			CTTc cttc = cell.getCTTc();
+			CTTcPr cpr=cttc.getTcPr();
+			//占据的单元格梳理
+			BigInteger gspan=cpr.getGridSpan()==null?BigInteger.valueOf(1l):cpr.getGridSpan().getVal();
+			if(gspan.intValue()==1 || xyType==2){
+				fm.add(text.contains(".")?text.substring(0,text.lastIndexOf(".")):text);
+			}else if(gspan.intValue()>1 && row1.getTableCells().size()!=row2.getTableCells().size()){ //从第二行中取值
+				List<XWPFTableCell> cells2 = row2.getTableCells().subList(spanindex,spanindex+gspan.intValue());
+				for (XWPFTableCell cell2 : cells2) {
+					String text2=cell2.getText();
+					fm.add(text+"/"+text2);
+				}
+			}
+			spanindex=spanindex+gspan.intValue();
+		}
+
+	}
+
+	//添加新分组
+	private void addNewFz(String name,String ctrlTYpe, Map<String,String> py,List<Map<String,Object>>list,String FrmID) throws InterruptedException {
+//		System.out.println("添加新分组:"+name);
+		Map<String,Object> km=new HashedMap();
+		km.put("ctrlTYpe",ctrlTYpe);
+		Map<String,Object> vm=new HashedMap();
+		vm.put("name",queryPy("",name,false,py));
+		String rname=FrmID+ctrlTYpe+name;
+		String KeyOfEn=queryPy(rname,"",true,py);
+		vm.put("KeyOfEn",KeyOfEn);
+		km.put("ctrlInfo",vm);
+		km.put("ctrlValue",new ArrayList<>());
+		list.add(km);
+	}
+
+	/**
+	 *  获取拼音还是名称
+	 * @param pyName  需要获取汉字的拼音
+	 * @param labName 需要获取的名称重复+1
+	 * @param isPy  是否获取拼音
+	 * @param py
+	 * @return
+	 * @throws InterruptedException
+	 */
+	private String queryPy(String pyName,String labName,boolean isPy, Map<String,String> py) throws InterruptedException {
+		String rstr="";
+		if(isPy){
+			String english="[a-zA-Z]";
+			String numlish="[0-9]";
+			String pinyinJX = CCFormAPI.ParseStringToPinyinField(pyName,false).toLowerCase();
+			String pystr="";
+			for (int i = 0; i < pinyinJX.length(); i++) {
+				char c = pinyinJX.charAt(i);
+				//是字母或数字
+				if(Character.toString(c).matches(english) || Character.toString(c).matches(numlish)) {
+					pystr=pystr+Character.toString(c);
+				}
+			}
+			pinyinJX=pystr;
+			int count= Integer.parseInt(py.get("count"))+1;
+			if(py.containsKey(pinyinJX)){
+				pinyinJX=pinyinJX+count;
+			}
+			py.put(pinyinJX,"");
+			py.put("count",count+"");
+			rstr=pinyinJX;
+		}else{
+			int ct=0;
+			if(py.containsKey(labName)){
+				ct= Integer.parseInt(py.get(labName).toString())+1;
+				rstr=labName+ct;
+			}else{
+				rstr=labName;
+			}
+			py.put(labName,ct+"");
+		}
+		return rstr;
+	}
+	//添加分组值
+	private void addData(String name,Map<String,String> py,List<Map<String,Object>>list,Map<String,String> fz) throws InterruptedException {
+//		System.out.println("添加分组值:"+name);
+		if(!fz.containsKey("name")){
+//			System.out.println("无分组name:");
+			return;
+		}
+		Map<String,Object> lm=list.get(list.size()-1);
+		List<Map<String,Object>>klist= (List<Map<String, Object>>) lm.get("ctrlValue");
+		Map<String,Object> vm=new HashedMap();
+		vm.put("name",name);
+		String KeyOfEn=queryPy(name,"",true,py);
+		vm.put("KeyOfEn",KeyOfEn);
+		vm.put("MyDataType","1");
+		klist.add(vm);
+	}
+	//获取最后一个分组信息
+	private String queryLastFz(List<Map<String,Object>>list){
+		Map<String,Object>lm= (Map<String, Object>) list.get(list.size()-1).get("ctrlInfo");
+		String rtxt=lm.get("KeyOfEn").toString();
+		return rtxt;
+	}
+	//生成信息
+	private String queryAddInfo(String text,String parentKeyOfEn,String ctrlTYpe){
+		StringBuilder rtxt=new StringBuilder();
+		if(ctrlTYpe.equals("pt")){
+			rtxt.append("<").append(text).append(">");
+		}else if(ctrlTYpe.equals("Dtl")){
+			rtxt.append("<").append(parentKeyOfEn).append(".").append(text).append(">");
+		}else if(ctrlTYpe.equals("Ath")){
+			rtxt.append("<Ath.").append(text).append(".ImgAth>");
+		}
+		return rtxt.toString();
+	}
+
+	//生成普通1,2表格的信息
+	private void addInfoByOtherTable_rtf(List<XWPFTableRow> rows,List<Map<String,Object>>list){
+		List<Map<String,Object>>vlist= (List<Map<String, Object>>) list.get(list.size()-1).get("ctrlValue");
+		int ids=0;
+		String txt="";
+		for(XWPFTableRow row:rows){
+			for (XWPFTableCell cell: row.getTableCells()) {
+				String text=cell.getText();
+				if(!DataType.IsNullOrEmpty(text) && !text.startsWith(".*")){
+					txt=((Map<String,Object>)vlist.get(ids)).get("KeyOfEn").toString();
+					ids++;
+				}else if(!txt.equals("")){
+					XWPFParagraph cellPara =cell.getParagraphArray(0);
+					XWPFRun xWPFRun= cellPara.createRun();
+					xWPFRun.setFontFamily("宋体");
+					String ntxt=queryAddInfo(txt,txt,"pt");
+					xWPFRun.setText(ntxt);
+					txt="";
+				}
+			}
+		}
+	}
+	//生成XY表格的信息
+	private void addInfoByXYTable_rtf(List<XWPFTableRow> rows,List<Map<String,Object>>list,int xyType){
+		List<Map<String,Object>>vlist= (List<Map<String, Object>>) list.get(list.size()-1).get("ctrlValue");
+		//从第几行开始处理
+		int srow=1;
+		//从第几列开始处理
+		int scel=0;
+		if(xyType==1){
+			srow=2;
+		}
+		if(xyType==2){
+			scel=1;
+		}
+		int ids=0;
+		//从第二行开始
+		for(XWPFTableRow row:rows.subList(srow, rows.size())){
+			String text=row.getCell(scel).getText();
+			if (DataType.IsNullOrEmpty(text) || text.startsWith(".*")) {
+				continue;
+			}
+			//根据xyType判断从第几列开始
+			for (XWPFTableCell cell: row.getTableCells().subList(scel+1,row.getTableCells().size())) {
+				XWPFParagraph cellPara =cell.getParagraphArray(0);
+				XWPFRun xWPFRun= cellPara.createRun();
+				xWPFRun.setFontFamily("宋体");
+				String txt=((Map<String,Object>)vlist.get(ids)).get("KeyOfEn").toString();
+				String ntxt=queryAddInfo(txt,txt,"pt");
+				xWPFRun.setText(ntxt);
+				ids++;
+			}
+		}
+	}
+	//生成X表格的信息
+	private void addInfoByXTable_rtf(List<XWPFTableRow> rows,List<Map<String,Object>>list){
+		List<Map<String,Object>>vlist= (List<Map<String, Object>>) list.get(list.size()-1).get("ctrlValue");
+		int ids=0;
+		XWPFTableRow row=rows.get(rows.size()-1);
+		for (XWPFTableCell cell: row.getTableCells()) {
+			XWPFParagraph cellPara =cell.getParagraphArray(0);
+			XWPFRun xWPFRun= cellPara.createRun();
+			xWPFRun.setFontFamily("宋体");
+			String txt=((Map<String,Object>)vlist.get(ids)).get("KeyOfEn").toString();
+			String ntxt=queryAddInfo(txt,txt,"pt");
+			xWPFRun.setText(ntxt);
+			ids++;
+		}
+
+	}
+	//生成Dtl表格的信息
+	private void addInfoByDtlTable_rtf(List<XWPFTableRow> rows,List<Map<String,Object>>list){
+		List<Map<String,Object>>vlist= (List<Map<String, Object>>) list.get(list.size()-1).get("ctrlValue");
+		Map<String,Object> ctrlInfo=(Map<String, Object>) list.get(list.size()-1).get("ctrlInfo");
+		String parentKeyOfEn=ctrlInfo.get("KeyOfEn").toString();
+		int ids=0;
+		XWPFTableRow row=rows.get(rows.size()-1);
+		for (XWPFTableCell cell: row.getTableCells()) {
+			XWPFParagraph cellPara =cell.getParagraphArray(0);
+			XWPFRun xWPFRun= cellPara.createRun();
+			xWPFRun.setFontFamily("宋体");
+			String txt=((Map<String,Object>)vlist.get(ids)).get("KeyOfEn").toString();
+			String ntxt=queryAddInfo(txt,parentKeyOfEn,"Dtl");
+			xWPFRun.setText(ntxt);
+			ids++;
+		}
 	}
 }

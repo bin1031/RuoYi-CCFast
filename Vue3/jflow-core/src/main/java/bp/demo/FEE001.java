@@ -13,7 +13,7 @@ public class FEE001 extends FlowEventBase
 		super();
 	}
 	
-	// 对ccflow事件的综合测试----qin
+	// 对ccflow事件的综合测试---- 一个类文件，可以注册多个流程模板.
 	@Override
 	public String getFlowMark()
 	{
@@ -124,6 +124,10 @@ public class FEE001 extends FlowEventBase
 	@Override
 	public String FlowOverAfter()
 	{
+		if (this.getHisNode().getFlowNo().equals("005"))
+		{
+
+		}
 		//String sql
 		return "写入成功....";
 	}

@@ -66,20 +66,22 @@ public class Cond extends EntityMyPK
 	 指定人员方式
 	*/
 	public final SpecOperWay getSpecOperWay() {
-		return SpecOperWay.forValue(this.GetParaInt(CondAttr.SpecOperWay, 0));
+		return SpecOperWay.forValue(this.GetValIntByKey(CondAttr.SpecOperWay, 0));
 	}
 	public final void setSpecOperWay(SpecOperWay value)  {
-		this.SetPara(CondAttr.SpecOperWay, value.getValue());
+		this.SetValByKey(CondAttr.SpecOperWay, value.getValue());
 	}
 	/** 
 	 指定人员参数
 	*/
+	// Vue3 从Row中读写 @wanglu
 	public final String getSpecOperPara() {
-		return this.GetParaString(CondAttr.SpecOperPara);
+		return this.GetValStringByKey(CondAttr.SpecOperPara);
 	}
 	public final void setSpecOperPara(String value)  {
-		this.SetPara(CondAttr.SpecOperPara, value);
+		this.SetValByKey(CondAttr.SpecOperPara, value);
 	}
+	// end
 	/** 
 	 求指定的人员.
 	*/
@@ -104,17 +106,17 @@ public class Cond extends EntityMyPK
 
 		if (way == SpecOperWay.SpecSheetField)
 		{
-			if (this.en.getRow().containsKey(this.getSpecOperPara().replace("@", "")) == false)
+			if (this.en.getRow().containsKey(this.getSpecOperPara().replace("@", "").replace(this.en.getRptName()+"_","")) == false)
 			{
 				throw new RuntimeException("@您在配置方向条件时错误，求指定的人员的时候，按照指定的字段[" + this.getSpecOperPara() + "]作为处理人，但是该字段不存在。");
 			}
 
-			return this.en.GetValStringByKey(this.getSpecOperPara().replace("@", ""));
+			return this.en.GetValStringByKey(this.getSpecOperPara().replace("@", "").replace(this.en.getRptName()+"_",""));
 		}
 
 		if (way == SpecOperWay.CurrOper)
 		{
-			if (this.en.getRow().containsKey(this.getSpecOperPara().replace("@", "")) == false)
+			if (this.en.getRow().containsKey(this.getSpecOperPara().replace("@", "").replace(this.en.getRptName()+"_","")) == false)
 			{
 				throw new RuntimeException("@您在配置方向条件时错误，求指定的人员的时候，按照指定的字段[" + this.getSpecOperPara() + "]作为处理人，但是该字段不存在。");
 			}
@@ -1135,7 +1137,7 @@ public class Cond extends EntityMyPK
 		return false;
 	}
 	private DeptEmps GetCondShengFenDepts() throws Exception {
-		int specOperWay = this.GetParaInt(CondAttr.SpecOperWay, 0);
+		int specOperWay = this.GetValIntByKey(CondAttr.SpecOperWay,0);
 		String specOperPara = this.getSpecOperPara();
 		DeptEmps des = new DeptEmps();
 		String userNo = this.getSpecOper();
@@ -1171,6 +1173,7 @@ public class Cond extends EntityMyPK
 			case 10://指定节点提交人的使用部门
 			case 11: //指定节点提交人的所有部门
 			case 12: //指定节点提交人的主部门
+			case 13:
 				if(DataType.IsNullOrEmpty(specOperPara) == true)
 					throw new RuntimeException("err@方向条件，人员身份按指定节点提交人计算时请选择节点");
 				GenerWorkerLists gwls = new GenerWorkerLists();
@@ -1186,14 +1189,13 @@ public class Cond extends EntityMyPK
 					Emp emp = new Emp(gwl.getEmpNo());
 					des.Retrieve("FK_Emp", gwl.getEmpNo(),"FK_Dept",emp.getDeptNo());
 				}
-
 				break;
 			case 20: //字段(参数)人员的主部门
 			case 21: //字段(参数)人员的所有部门
 			case 22: //字段(参数)就是部门编号
 				if(DataType.IsNullOrEmpty(specOperPara) == true)
 					throw new RuntimeException("err@方向条件，人员身份按表单字段人员计算时请选择表单字段");
-				String val = this.en.GetValStringByKey(specOperPara);
+				String val = this.en.GetValStringByKey(specOperPara.replace(this.en.getRptName()+"_",""));
 				if(DataType.IsNullOrEmpty(val))
 					throw new RuntimeException("err@方向条件，人员身份按表单字段人员计算时字段["+specOperPara+"]的值为空");
 				if(specOperWay == 20){
@@ -1267,7 +1269,7 @@ public class Cond extends EntityMyPK
 			case 20: //字段(参数)人员的主部门下所有的岗位
 			case 21: //字段(参数)人员的所有部门的岗位
 			case 22: //字段(参数)就是岗位编号
-				if(DataType.IsNullOrEmpty(specOperPara) == true)
+				if(DataType.IsNullOrEmpty(specOperPara))
 					throw new RuntimeException("err@方向条件，人员身份按表单字段人员计算时请选择表单字段");
 				String val = this.en.GetValStringByKey(specOperPara);
 				if(DataType.IsNullOrEmpty(val))

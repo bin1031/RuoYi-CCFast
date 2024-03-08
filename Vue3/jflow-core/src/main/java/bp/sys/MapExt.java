@@ -1006,7 +1006,7 @@ public class MapExt extends EntityMyPK
 		{
 			if (sql.toLowerCase().indexOf("where") == -1)
 			{
-				sql += "WHERE 1=1";
+				sql += " WHERE 1=1 ";
 			}
 
 			sql += sqlWhere;
@@ -1370,6 +1370,7 @@ public class MapExt extends EntityMyPK
 		exp = exp.replace("@WebUser.FK_DeptNameOfFull;", WebUser.getDeptNameOfFull());
 		exp = exp.replace("@WebUser.FK_DeptName;", WebUser.getDeptName());
 		exp = exp.replace("@WebUser.FK_Dept;", WebUser.getDeptNo());
+		exp = exp.replace("@WebUser.DeptNo;", WebUser.getDeptNo());
 		exp = exp.replace("@WebUser.OrgNo;", WebUser.getOrgNo());
 		exp = exp.replace("@WebUser.OrgName;", WebUser.getOrgName());
 
@@ -1380,6 +1381,7 @@ public class MapExt extends EntityMyPK
 		exp = exp.replace("@WebUser.FK_DeptNameOfFull", WebUser.getDeptNameOfFull());
 		exp = exp.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
 		exp = exp.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
+		exp = exp.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 		exp = exp.replace("@WebUser.OrgNo", WebUser.getOrgNo());
 		exp = exp.replace("@WebUser.OrgName", WebUser.getOrgName());
 

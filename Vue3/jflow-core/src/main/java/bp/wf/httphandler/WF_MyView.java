@@ -831,6 +831,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 			if (nd.getItIsSubThread() == true && toDoEmps.contains(";" + WebUser.getNo() + ",") && isReadonly == false)
 			{
 				WF_MyFlow handler = new WF_MyFlow();
+				handler.isMyView=true;
 				return handler.MyFlow_Init();
 			}
 		}
@@ -838,11 +839,17 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 		if (gwf.getFID() == 0 && gwf.getWFState() != WFState.Complete && toDoEmps.contains(";" + WebUser.getNo() + ",") && isReadonly == false)
 		{
 			WF_MyFlow handler = new WF_MyFlow();
+			handler.isMyView=true;
 			return handler.MyFlow_Init();
 		}
 
 		//是否是工作参与人?
 		boolean isWorker = gwf.getEmps().contains("@" + WebUser.getNo() + "," + WebUser.getName());
+		if(SystemConfig.getMessageIsEnableDingDing()){
+			Integer num=bp.da.DBAccess.RunSQLReturnValInt("select count(*) from ND"+Integer.parseInt(gwf.getFlowNo())+"Track  where WorkID="+gwf.getWorkID()+" and (EmpFrom='"+WebUser.getNo()+"' or EmpTo='"+WebUser.getNo()+"')");
+			if (num>0)
+				isWorker=true;
+		}
 		if (isWorker == true || WebUser.getNo().equals("admin") == true || WebUser.getIsAdmin() == true)
 		{
 			//可以查看工作,就执行以后的.
@@ -861,7 +868,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 			}
 		}
 
-		if (IsCanView(gwf) == false)
+		if (IsCanView(gwf) == false&&isWorker==false)
 		{
 			String msg = "err@您无权查看该工作,";
 			msg += "\t\n如下情况可以查看该工作.";

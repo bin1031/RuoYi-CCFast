@@ -576,9 +576,9 @@ public class Track extends bp.en.Entity
 			///#endregion 增加.
 
 
-		if (DataType.IsNullOrEmpty(this.WriteDB) == false && DBAccess.IsExitsTableCol(ptable, "WriteDB") == true)
+		if (DataType.IsNullOrEmpty(this.WriteDB) == false) //&& DBAccess.IsExitsTableCol(ptable, "WriteDB") == true)
 		{
-			if (this.WriteDB.contains("data:image/png;base64,") == true)
+			if (this.getHisActionType() == ActionType.WorkCheck)
 			{
 				DBAccess.SaveBigTextToDB(this.WriteDB, ptable, "MyPK", this.getMyPK(), "WriteDB");
 			}

@@ -11,7 +11,7 @@ import bp.difference.*;
 public class GuestUser
 {
 	/** 
-	 通用的登陆
+	 通用的登录
 	 
 	 param guestNo
 	 param guestName
@@ -35,7 +35,7 @@ public class GuestUser
 		SignInOfGener(guestNo, guestName, "deptNo", "deptName", lang, isRememberMe);
 	}
 	/** 
-	 通用的登陆
+	 通用的登录
 	 
 	 param guestNo 客户编号
 	 param guestName 客户名称

@@ -816,8 +816,12 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             rpt.SetValByKey(item.toString(), ht.get(item));
         }
 
+        // 处理变量，这个rpt2有可能会重新查询.
+        GEEntity rpt2 = new GEEntity(this.getFrmID());
+        rpt2.setRow((Row) rpt.getRow().clone());
+
         //执行保存前事件
-        ExecEvent.DoFrm(md, EventListFrm.SaveBefore, rpt, null);
+        ExecEvent.DoFrm(md, EventListFrm.SaveBefore, rpt2, null);
 
         rpt.setOID(this.getWorkID());
         rpt.SetValByKey("BillState", 100);

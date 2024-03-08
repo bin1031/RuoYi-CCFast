@@ -1,12 +1,12 @@
 package bp.difference;
 
-import org.springframework.core.io.DefaultResourceLoader;
-import org.springframework.core.io.Resource;
-import org.springframework.core.io.ResourceLoader;
-
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+
+import org.springframework.core.io.DefaultResourceLoader;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.ResourceLoader;
 
 public class Helper {
 
@@ -21,6 +21,11 @@ public class Helper {
 		is = resource.getInputStream();
 		return is;
 	}
+
+	/**
+	 * 获取classspath 路径
+	 * @return
+	 */
 	public static String getResourcePath() {
 		String resourcePath="";
 		try {

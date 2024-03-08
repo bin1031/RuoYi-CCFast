@@ -239,7 +239,7 @@ public class WorkNodePlus
 		if (rm != null)
 		{
 			String empExts = "";
-			String objs = "!"; // 有效的工作人员.
+			String objs = "~"; // 有效的工作人员.
 			String objsExt = "@"; // 有效的工作人员.
 			for (GenerWorkerList mywl : currWN.HisWorkerLists.ToJavaList())
 			{

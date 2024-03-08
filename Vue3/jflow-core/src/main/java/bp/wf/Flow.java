@@ -1,31 +1,23 @@
 package bp.wf;
 
 import bp.da.*;
-import bp.difference.ContextHolderUtils;
-import bp.difference.SystemConfig;
-import bp.en.*;
-import bp.port.Emp;
 import bp.sys.*;
+import bp.port.*;
+import bp.en.*; import bp.en.Map;
 import bp.tools.BaseFileUtils;
-import bp.web.GuestUser;
-import bp.web.WebUser;
 import bp.wf.template.*;
-import bp.wf.template.frm.FrmPrintTemplate;
-import bp.wf.template.frm.FrmPrintTemplates;
-import bp.wf.template.sflow.SubFlow;
-import bp.wf.template.sflow.SubFlowAttr;
-import bp.wf.template.sflow.SubFlows;
+import bp.difference.*;
+import bp.web.*;
+import bp.wf.template.sflow.*;
+import bp.wf.template.frm.*;
+import bp.*;
 
-import java.io.File;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
 import java.nio.file.attribute.FileTime;
 import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.Hashtable;
-import java.util.Objects;
+import java.util.*;
+import java.io.*;
+import java.nio.file.*;
+import java.time.*;
 
 /**
  流程
@@ -498,7 +490,7 @@ public class Flow extends bp.en.EntityNoName
 			//从报表里查询该数据是否存在？
 			if (this.getGuestFlowRole() != GuestFlowRole.None && DataType.IsNullOrEmpty(GuestUser.getNo()) == false)
 			{
-				/*是客户参与的流程，并且具有客户登陆的信息。*/
+				/*是客户参与的流程，并且具有客户登录的信息。*/
 				ps.SQL = "SELECT OID,FlowEndNode FROM " + this.getPTable() + " WHERE GuestNo=" + dbstr + "GuestNo AND WFState=" + dbstr + "WFState AND FK_Flow='" + this.getNo() + "' ";
 				ps.Add(GERptAttr.GuestNo, GuestUser.getNo(), false);
 				ps.Add(GERptAttr.WFState, WFState.Blank.getValue());

@@ -11,6 +11,8 @@ import net.sf.json.JSONObject;
 
 import javax.servlet.http.HttpServletRequest;
 import java.io.*;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 /** 
  页面功能实体
@@ -341,6 +343,8 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 					value = "";
 				en.SetValByKey(key.toString(),value);
 			}
+			DateTimeFormatter dtf = DateTimeFormatter.ofPattern("MMddHHmmss");
+			en.SetValByKey("Idx", Integer.parseInt(dtf.format(LocalDateTime.now())));
 			en.Insert();
 			return en.ToJson(true);
 		}

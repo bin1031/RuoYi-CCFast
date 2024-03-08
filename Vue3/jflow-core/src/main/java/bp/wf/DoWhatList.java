@@ -63,6 +63,10 @@ public class DoWhatList
 	/** 
 	 工作处理器
 	*/
+
+	public static final String RecentWork = "RecentWork";
 	public static final String OneWork = "OneWork";
 	public static final String CCMobileDealWork = "CCMobileDealWork";
+	public static final String CCMobileHome = "CCMobileHome";
+	public static final String CCMobileStart = "CCMobileStart";
 }

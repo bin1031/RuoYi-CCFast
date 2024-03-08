@@ -112,7 +112,7 @@ public class Node extends Entity
 			case 0: //提交人所有的部门.
 				sql = "SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Emp='" + WebUser.getNo() + "'";
 				break;
-			case 1: //提交人登陆部门.
+			case 1: //提交人登录部门.
 				sql = "SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Emp='" + WebUser.getNo() + "' AND FK_Dept='" + WebUser.getDeptNo() + "'";
 				break;
 			case 2: //提交人使用部门.

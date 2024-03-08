@@ -65,11 +65,11 @@ public class Portal_SaaSOption extends bp.difference.handler.DirectoryPageBase
 		ep.setNo(tel);
 		if (ep.getIsExits() == true)
 		{
-			return "err@该手机号已经注册请登陆，或者使用其他手机号注册.";
+			return "err@该手机号已经注册请登录，或者使用其他手机号注册.";
 		}
 		if (ep.IsExit("UserID", tel) == true)
 		{
-			return "err@该手机号已经注册请登陆，或者使用其他手机号注册.";
+			return "err@该手机号已经注册请登录，或者使用其他手机号注册.";
 		}
 
 		String adminer = this.GetRequestVal("TB_AdminerName"); //管理员名称中文.

@@ -123,8 +123,7 @@ public class HttpClientUtil {
 
 	public static String doPost(String url, Map<String, String> param,String header,String context) {
 		// 创建Httpclient对象
-		CloseableHttpClient httpClient = HttpConnectionManager.getHttpClient();
-
+		CloseableHttpClient httpClient = HttpConnectionManager.getHttpClient();	
 		CloseableHttpResponse response = null;
 		String resultString = "";
 		try {

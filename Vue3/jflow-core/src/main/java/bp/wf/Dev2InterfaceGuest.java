@@ -46,7 +46,7 @@ public class Dev2InterfaceGuest
 	*/
 	public static long Node_CreateBlankWork(String flowNo, Hashtable ht, DataSet workDtls, String guestNo, String title, long parentWorkID, String parentFlowNo, int parentNodeID, String parentEmp) throws Exception {
 		//if (bp.web.WebUser.getNo() != "Guest")
-		//    throw new Exception("@必须是Guest登陆才能发起.");
+		//    throw new Exception("@必须是Guest登录才能发起.");
 
 
 		String dbstr = bp.difference.SystemConfig.getAppCenterDBVarStr();
@@ -246,7 +246,7 @@ public class Dev2InterfaceGuest
 
 		///#region 门户。
 	/** 
-	 登陆
+	 登录
 	 
 	 @param guestNo 客户编号
 	 @param guestName 客户名称
@@ -264,11 +264,11 @@ public class Dev2InterfaceGuest
 		WebUser.setDeptName("Guest");
 		WebUser.setOrgNo(orgNo);
 
-		//登陆.
+		//登录.
 		//  bp.web.GuestUser.SignInOfGener(guestNo, guestName, "CH", true);
 	}
 	/** 
-	 登陆
+	 登录
 	 
 	 @param guestNo 客户编号
 	 @param guestName 客户名称
@@ -276,15 +276,15 @@ public class Dev2InterfaceGuest
 	 @param deptName 客户的部门名称
 	*/
 	public static void Port_Login(String guestNo, String guestName, String deptNo, String deptName) throws Exception {
-		//登陆.
+		//登录.
 		GuestUser.SignInOfGener(guestNo, guestName, deptNo,deptName,"CH", true);
 	}
 	/** 
-	 退出登陆.
+	 退出登录.
 	*/
 	public static void Port_LoginOunt()
 	{
-		//登陆.
+		//登录.
 		GuestUser.Exit();
 	}
 

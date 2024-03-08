@@ -6,6 +6,7 @@ import bp.en.*;
 import bp.port.Dept;
 import bp.sys.*;
 import bp.web.WebUser;
+import bp.wf.GERptAttr;
 import bp.wf.Node;
 import bp.wf.data.NDXRptBaseAttr;
 
@@ -42,12 +43,12 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
     }
 
     /**
-     * 状态：0=进行中，1=已经完成，2=全部.
+     * 状态：0=进行中，1=已经完成，2=其他 ,3=全部.
      */
     public final int getWFSta() {
         String val = this.GetRequestVal("WFSta");
         if (val == null || Objects.equals(val, "")) {
-            return 2;
+            return 3;
         }
         return Integer.parseInt(val);
     }
@@ -245,6 +246,8 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
         if (DataType.IsNullOrEmpty(keyWord) == false) {
             qo.addAnd();
             qo.AddWhere(bp.wf.GERptAttr.Title, " LIKE ", "%" + keyWord + "%");
+            qo.addOr();
+            qo.AddWhere(GERptAttr.BillNo, " LIKE ", "%" + keyWord + "%");
         }
         ///#endregion 关键字..
 

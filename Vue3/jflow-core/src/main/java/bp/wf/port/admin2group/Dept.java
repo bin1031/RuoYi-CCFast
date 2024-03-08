@@ -133,7 +133,7 @@ public class Dept extends EntityTree
 		if (emp.getDeptNo().equals(this.getNo()) == false)
 		{
 			Depts depts = new Depts();
-			depts.Retrieve(DeptAttr.ParentNo, this.getNo(), null);
+			depts.Retrieve(DeptAttr.ParentNo, this.getNo());
 			boolean isHave = false;
 			for (Dept dept : depts.ToJavaList())
 			{
@@ -181,6 +181,7 @@ public class Dept extends EntityTree
 		oa.Insert();
 
 		//设置部门编号.
+		this.setParentNo("100");
 		this.setOrgNo(this.getNo());
 		this.DirectUpdate();
 

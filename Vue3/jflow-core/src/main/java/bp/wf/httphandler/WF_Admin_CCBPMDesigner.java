@@ -511,7 +511,7 @@ public class WF_Admin_CCBPMDesigner extends bp.difference.handler.DirectoryPageB
 			return msg;
 		}
 	}
-	//流程设计器登陆前台，转向规则，判断是否为天业BPM
+	//流程设计器登录前台，转向规则，判断是否为天业BPM
 	public final String Login_Redirect()
 	{
 		if (Objects.equals(SystemConfig.getCustomerNo(), "TianYe"))
@@ -599,7 +599,7 @@ public class WF_Admin_CCBPMDesigner extends bp.difference.handler.DirectoryPageB
 		}
 	}
 	/** 
-	 让admin 登陆
+	 让admin 登录
 	 @param empNo 当前的语言
 	 @return 成功则为空，有异常时返回异常信息
 	*/

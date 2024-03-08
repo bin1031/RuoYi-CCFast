@@ -162,7 +162,7 @@ public enum DeliveryWay
 	/** 
 	 按照部门计算
 	*/
-	ByPreviousNodeFormDepts(52),
+	ByPreviousNodeFormDepts(503),
 	/** 
 	 按照角色计算
 	*/
@@ -179,20 +179,21 @@ public enum DeliveryWay
 	 绑定字典表
 	*/
 	BySFTable(52),
-	/** 
-	 按指定的部门集合与设置的岗位交集
+	/**
+	 发送人上级部门的负责人
 	*/
 	ByStationSpecDepts(56),
 	/** 
 	 按指定的角色集合与设置的部门交集
 	*/
 	ByStationSpecStas(57),
-
 	/**
 	 连续多级主管 - 指定角色模式 模式
 	 **/
 	ByMLeaderRole(701),
-	/** 
+	PreplaceWokerFree(710),
+	PreplaceWokerFix(711),
+	/**
 	 按照ccflow的BPM模式处理
 	*/
 	ByCCFlowBPM(100);

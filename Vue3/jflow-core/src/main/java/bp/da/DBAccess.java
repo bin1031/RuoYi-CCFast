@@ -31,10 +31,8 @@ public class DBAccess {
 		String sql = "";
 
 		//是否存在该列?
-		if (DBAccess.IsExitsTableCol(table, colName) == false)
-		{
+		if (DBAccess.IsExitsTableCol(table, colName) == false || DBAccess.IsView(table) == true)
 			return;
-		}
 
 		switch (SystemConfig.getAppCenterDBType())
 		{
@@ -1148,21 +1146,47 @@ public class DBAccess {
 	}
 
 	// index
-	public static void CreatIndex(String table, String pk) {
-		return;
+	public static void CreatIndex(String table, String fields) {
+
+		String myFields = fields.replace(",", "_");
+		String idxName = table + "_" + myFields;
+
+		try {
+			if (DBAccess.IsExitsTableIndex(table, idxName) == true)
+				return;
+		}catch (Exception ex){
+			Log.DebugWriteError(ex);
+		}
+
+		String sql = "CREATE INDEX " + idxName + " ON " + table + " (" + fields + ")";
+		DBAccess.RunSQL(sql);
 
 	}
 
 	public static void CreatIndex(String table, String pk1, String pk2) {
+		String idxName = table + "_" + pk1+"_"+pk2;
 
+		try
+		{
+			DBAccess.RunSQL("CREATE INDEX " + idxName + "ID ON " + table + " (" + pk1 + "," + pk2 + ")");
+		}
+		catch(Exception ex)
+		{
+		}
 	}
 
 	public static void CreatIndex(String table, String pk1, String pk2, String pk3) {
+		String idxName = table + "_" + pk1 + "_" + pk2+"_"+pk3;
+		try
+		{
+			DBAccess.RunSQL("CREATE INDEX " + idxName + "ID ON " + table + " (" + pk1 + "," + pk2 + "," + pk3 + ")");
+		}
+		catch (Exception ex)
+		{
+		}
 	}
 
-	public static void CreatIndex(String table, String pk1, String pk2, String pk3, String pk4) {
 
-	}
 
 
 	public static DataTable ReadProText(String proName) throws Exception {
@@ -3452,7 +3476,57 @@ public class DBAccess {
 		}
 
 	}
-	
+
+	/**
+	 * 是否存在索引？
+	 * @param table 表名称
+	 * @param indexName 索引名称
+	 * @return 是否存在索引？
+	 */
+	public static Boolean IsExitsTableIndex(String table, String indexName) throws Exception {
+		String sql = "";
+
+		int i = 0;
+		switch (DBAccess.getAppCenterDBType())
+		{
+			case MSSQL:
+				i = DBAccess.RunSQLReturnValInt("SELECT COUNT(*) FROM sys.indexes  WHERE object_id=OBJECT_ID('" + table + "', N'U') and NAME='" + indexName + "'", 0);
+				break;
+			case MySQL:
+				sql = "SELECT count(*) FROM information_schema.statistics WHERE table_schema='" + bp.difference.SystemConfig.getAppCenterDBDatabase() + "' AND table_name = '" + table + "' AND index_name = '" + indexName + "' ";
+				i = DBAccess.RunSQLReturnValInt(sql);
+				break;
+			case PostgreSQL:
+			case UX:
+			case HGDB:
+				sql = "SELECT count(*) FROM pg_indexes WHERE  tablename = '" + table.toLowerCase() + "' ";
+				//string sql1 = "select count(*) from information_schema.statistics where   table_name ='" + table.ToLower() + "' and  index_name='" + indexName.ToLower() + "'";
+				i = DBAccess.RunSQLReturnValInt(sql);
+
+				break;
+			case DM:
+				if (table.indexOf(".") != -1)
+					table = table.split(".")[1];
+				i = DBAccess.RunSQLReturnValInt("SELECT COUNT(*) from user_indexes   WHERE table_name= upper('" + table + "') ");
+				break;
+			case Oracle:
+			case KingBaseR3:
+			case KingBaseR6:
+				if (table.indexOf(".") != -1)
+					table = table.split(".")[1];
+				i = DBAccess.RunSQLReturnValInt("SELECT COUNT(*) from user_indexes   WHERE table_name= upper('" + table + "') ");
+				break;
+
+			default:
+				throw new Exception("err@IsExitsTableCol没有判断的数据库类型.");
+		}
+
+		if (i >= 1)
+			return true;
+		else
+			return false;
+	}
+
 	/**
 	 * 表中是否存在指定的列
 	 * 

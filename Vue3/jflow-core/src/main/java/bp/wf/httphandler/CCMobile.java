@@ -600,7 +600,7 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 		/* 如果工作节点退回了*/
 		String flowNo = DBAccess.RunSQLReturnString("SELECT FK_Flow From WF_Node WHERE NodeID=" + this.getNodeID());
 		String trackTable = "ND" + Integer.parseInt(flowNo) + "Track";
-		String sql = "SELECT NDFrom,NDFromT,EmpFrom,EmpFromT,Msg,RDT From " + trackTable + " WHERE WorkID=" + this.getWorkID() + " AND NDTo=" + this.getNodeID() + " Order By RDT";
+		String sql = "SELECT NDFrom,NDFromT,EmpFrom,EmpFromT,Msg,RDT From " + trackTable + " WHERE WorkID=" + this.getWorkID() + " AND NDTo=" + this.getNodeID() + " And ActionType=2 Order By RDT";
 		DataTable dt = DBAccess.RunSQLReturnTable(sql);
 		if (SystemConfig.getAppCenterDBFieldCaseModel() != FieldCaseModel.None)
 		{
@@ -959,6 +959,7 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 				if (userInfo.getString("errcode").equals("0")) {
 					JSONObject userResult = userInfo.getJSONObject("result");
 					String tel = userResult.getString("mobile");
+					bp.da.Log.DefaultLogWriteLine(LogType.Info, "钉钉mobile:" + tel);
 					bp.wf.weixin.Emp emp=new bp.wf.weixin.Emp();
 					if (emp.IsExit(EmpAttr.Tel, tel)) {
 						String userToken="";
@@ -969,9 +970,20 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 							userToken=bp.wf.Dev2Interface.Port_GenerToken(emp.getNo());
 							bp.wf.Dev2Interface.Port_Login(emp.getNo());
 						}
-
-						resultMap.put("token",userToken);
-						resultMap.put("userNo",emp.getNo());
+						bp.da.Log.DefaultLogWriteLine(LogType.Info, "userToken:" + userToken);
+						return userToken;
+					}
+					else if(emp.IsExit(EmpAttr.No, jd.getString("userid"))){
+						String userToken="";
+						if(SystemConfig.getCCBPMRunModel()== CCBPMRunModel.SAAS){
+							bp.wf.Dev2Interface.Port_Login(emp.getNo());
+							userToken=bp.wf.Dev2Interface.Port_GenerToken();
+						}else{
+							userToken=bp.wf.Dev2Interface.Port_GenerToken(emp.getNo());
+							bp.wf.Dev2Interface.Port_Login(emp.getNo());
+						}
+						bp.da.Log.DefaultLogWriteLine(LogType.Info, "userToken1:" + userToken);
+						return userToken;
 					}
 				} else
 					return "err@:获取用户信息出错";
@@ -986,8 +998,20 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 						userToken=bp.wf.Dev2Interface.Port_GenerToken(emp.getNo());
 						bp.wf.Dev2Interface.Port_Login(emp.getNo());
 					}
-					resultMap.put("token",userToken);
-					resultMap.put("userNo",emp.getNo());
+					bp.da.Log.DefaultLogWriteLine(LogType.Info, "userToken2:" + userToken);
+					return userToken;
+				}
+				else if (emp.IsExit(EmpAttr.No, jd.getString("userid"))) {
+					String userToken="";
+					if(SystemConfig.getCCBPMRunModel()== CCBPMRunModel.SAAS){
+						bp.wf.Dev2Interface.Port_Login(emp.getNo());
+						userToken=bp.wf.Dev2Interface.Port_GenerToken();
+					}else{
+						userToken=bp.wf.Dev2Interface.Port_GenerToken(emp.getNo());
+						bp.wf.Dev2Interface.Port_Login(emp.getNo());
+					}
+					bp.da.Log.DefaultLogWriteLine(LogType.Info, "userToken3:" + userToken);
+					return userToken;
 				}
 			}
 			System.out.println("返回信息:" +resultMap.toString());
@@ -999,7 +1023,7 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 		}
 	}
 	/**
-	 * WeChatEnterprise自动登陆
+	 * WeChatEnterprise自动登录
 	 * @return
 	 * @throws Exception
 	 */

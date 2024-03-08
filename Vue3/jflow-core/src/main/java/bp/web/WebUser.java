@@ -56,7 +56,7 @@ public class WebUser {
     }
 
     /**
-     * 通用的登陆
+     * 通用的登录
      * <p>
      * param em 人员
      * param lang 语言
@@ -562,7 +562,7 @@ public class WebUser {
     }
 
     public static boolean getIsAdmin() {
-        if (WebUser.getNo() != null && WebUser.getNo().equals("admin"))
+        if (WebUser.getNo() != null &&( WebUser.getNo().equals("admin") || WebUser.getNo().equals("system")))
             return true;
 
         try{
@@ -717,7 +717,7 @@ public class WebUser {
         String val =  getItemValue("OrgNo");
         if (DataType.IsNullOrEmpty(val)==true) {
             if (WebUser.getNo() == null) {
-                throw new RuntimeException("err@登陆信息丢失，请重新登录.");
+                throw new RuntimeException("err@登录信息丢失，请重新登录.");
             }
 
             if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS) {

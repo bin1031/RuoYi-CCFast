@@ -2275,18 +2275,19 @@ public class DataType {
     public static String HttpDownloadFile(String url, String path) throws Exception {
         URL httpUrl = new URL(url);
         HttpURLConnection conn = (HttpURLConnection) httpUrl.openConnection();
-        conn.setRequestMethod("POST");
-        conn.connect();
+        conn.setConnectTimeout(5*1000);
+        //conn.setRequestMethod("POST");
+        //conn.connect();
         BufferedInputStream bis = new BufferedInputStream(conn.getInputStream());
-        String content_disposition = conn.getHeaderField("content-disposition");
-        //微信服务器生成的文件名称
-        String fileName ="";
-        String[] content_arr = content_disposition.split(";");
-        if(content_arr.length  == 2){
-            String tmp = content_arr[1];
-            int index = tmp.indexOf("\"");
-            fileName =tmp.substring(index+1, tmp.length()-1);
-        }
+//        String content_disposition = conn.getHeaderField("content-disposition");
+//        //微信服务器生成的文件名称
+//        String fileName ="";
+//        String[] content_arr = content_disposition.split(";");
+//        if(content_arr.length  == 2){
+//            String tmp = content_arr[1];
+//            int index = tmp.indexOf("\"");
+//            fileName =tmp.substring(index+1, tmp.length()-1);
+//        }
         //生成不同文件名称
         File file = new File(path);
         BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream(file));

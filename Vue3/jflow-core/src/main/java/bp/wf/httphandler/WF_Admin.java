@@ -391,7 +391,7 @@ public class WF_Admin extends bp.difference.handler.DirectoryPageBase
 			return "info@集团版本,系统成功安装 点击:<a href='../../Portal/Default.htm' >这里直接登录流程设计器</a>";
 		}
 
-		return "info@SAAS版本安装成功 点击:<a href='/Portal/SaaS/Admin/Login.htm' >登陆后台, 超级管理员账号:admin,配置文件的默认密码  演示公司账号:ccs,配置文件的默认密码 </a>";
+		return "info@SAAS版本安装成功 点击:<a href='/Portal/SaaS/Admin/Login.htm' >登录后台, 超级管理员账号:admin,配置文件的默认密码  演示公司账号:ccs,配置文件的默认密码 </a>";
 
 		// this.Response.Redirect("DBInstall.aspx?DoType=OK", true);
 	}

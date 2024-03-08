@@ -4,6 +4,9 @@ import bp.da.*;
 import bp.en.*;
 import bp.en.Map;
 import bp.pub.*;
+
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.io.*;
 import java.math.*;
@@ -1338,12 +1341,6 @@ public class MapAttr extends EntityMyPK
 			return false;
 		   // throw new Exception("@在[" + this.MyPK + "]已经存在字段名称[" + this.getName() +"]字段[" + this.getKeyOfEn() + "]");
 		}
-
-		if (this.getIdx() == 0)
-		{
-			this.setIdx(DBAccess.RunSQLReturnValInt("SELECT MAX(Idx) FROM Sys_MapAttr WHERE FK_MapData='" + this.getFrmID() + "'", 0) + 1);
-		}
-
 		//
 		if (this.getGroupID() == 0)
 		{
@@ -1351,6 +1348,8 @@ public class MapAttr extends EntityMyPK
 		}
 
 		this.setMyPK(this.getFrmID() + "_" + this.getKeyOfEn());
+		DateTimeFormatter dtf = DateTimeFormatter.ofPattern("MMddHHmmss");
+		this.setIdx(Integer.parseInt(dtf.format(LocalDateTime.now())));
 
 		return super.beforeInsert();
 	}

@@ -165,6 +165,7 @@ public class WorkOpt extends EntityMyPK
 
 		map.AddTBString(WorkOptAttr.SendStations, null, "发送到角色", true, true, 0, 100, 10, true);
 		map.AddTBString(WorkOptAttr.SendStations + "T", null, "发送到角色", false, false, 0, 500, 10, true);
+		map.AddTBString(WorkOptAttr.SendDeptLeaders, null, "到部门领导", true, false, 0, 500, 10, true, null);
 		map.AddTBStringDoc(WorkOptAttr.SendNote, null, "小纸条", true, true, true, 10);
 
 		map.AddGroupAttr("抄送", "");

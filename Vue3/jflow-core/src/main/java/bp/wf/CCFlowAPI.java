@@ -75,6 +75,14 @@ public class CCFlowAPI
 			// 第1.2: 调用,处理用户定义的业务逻辑.
 			String sendWhen = ExecEvent.DoNode(EventListNode.FrmLoadBefore, nd, wk, null);
 
+			if(nd.getHisNodeType()==NodeType.CCNode){
+				frmID="ND"+Integer.parseInt(nd.getFlowNo()+"01");
+				Node node=new Node(Integer.parseInt(nd.getFlowNo()+"01"));
+				wk = node.getHisWork();
+				wk.setOID(workID);
+				wk.RetrieveFromDBSources();
+			}
+
 			//获得表单模版.
 			DataSet myds = bp.sys.CCFormAPI.GenerHisDataSet(frmID, nd.getName(), null);
 			//现在版本不是主版本的情况
@@ -123,8 +131,7 @@ public class CCFlowAPI
 
 			if (nd.getHisFormType() == NodeFormType.RefOneFrmTree || nd.getHisFormType() == NodeFormType.FoolTruck || flow.getFlowDevModel() == FlowDevModel.JiJian)
 			{
-
-				 int count = frmNode.Retrieve(FrmNodeAttr.FK_Frm, nd.getNodeFrmID(), FrmNodeAttr.FK_Node, nd.getNodeID());
+				int count = frmNode.Retrieve(FrmNodeAttr.FK_Frm, nd.getNodeFrmID(), FrmNodeAttr.FK_Node, nd.getNodeID());
 				if (count == 0)
 				{
 					frmNode.setItIsEnableLoadData(true);
@@ -875,7 +882,7 @@ public class CCFlowAPI
 
 					fullSQL = fullSQL.replace("~", "'");
 					fullSQL = bp.wf.Glo.DealExp(fullSQL, wk, null);
-					dt = DBAccess.RunSQLReturnTable(fullSQL);
+						dt = DBAccess.RunSQLReturnTable(fullSQL);
 					//重构新表
 					DataTable dt_FK_Dll = new DataTable();
 					dt_FK_Dll.TableName = keyOfEn; //可能存在隐患，如果多个字段，绑定同一个表，就存在这样的问题.

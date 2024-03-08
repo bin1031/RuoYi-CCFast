@@ -38,6 +38,17 @@ public class MapAttrString extends EntityMyPK
 	public final void setFrmID(String value){
 		this.SetValByKey(MapAttrAttr.FK_MapData, value);
 	}
+
+	/**
+	 * 名称
+	 */
+	public final String getName()  {
+		return this.GetValStringByKey(MapAttrAttr.Name);
+	}
+
+	public final void setName(String value){
+		this.SetValByKey(MapAttrAttr.Name, value);
+	}
 	public final void setFK_MapData(String val){
 		this.SetValByKey(MapAttrAttr.FK_MapData, val);
 	}
@@ -578,6 +589,31 @@ public class MapAttrString extends EntityMyPK
 
 		return "err@输入的类型错误:" + type;
 	}
+
+	/**
+	 * 修改字段中文名
+	 * @param newField
+	 * @return
+	 */
+	public String DoRenameCH(String newField) throws Exception {
+
+		this. setName(newField);
+		this.Update();
+
+		//判断是否是节点表单.
+		if (this.getFrmID().indexOf("ND") < 0)
+			return "更新成功.";
+
+		String nodeID = this.getFrmID().replace("ND", "");
+		String flowNo = DBAccess.RunSQLReturnStringIsNull("SELECT FK_Flow FROM WF_Node WHERE NodeID=" + nodeID, null);
+		if (flowNo == null)
+			return "更新失败";
+
+		String frmID = "ND" + Integer.parseInt(flowNo) + "Rpt";
+
+		DBAccess.RunSQL("UPDATE Sys_MapAttr SET Name='" + this.getName() + "' WHERE MyPK='" + frmID + "_" + this.getKeyOfEn() + "'");
+		return "更新成功";
+	}
 	/** 
 	 字段重命名
 	 
@@ -911,7 +947,7 @@ public class MapAttrString extends EntityMyPK
 			md.setNo(this.getFrmID());
 			if (md.RetrieveFromDBSources() == 1)
 			{
-				if (DBAccess.IsExitsTableCol(md.getPTable(), this.getKeyOfEn()) == true)
+				if (DBAccess.IsExitsTableCol(md.getPTable(), this.getKeyOfEn()) == true && DBAccess.IsView(md.getPTable())==false)
 				{
 					switch (bp.difference.SystemConfig.getAppCenterDBType())
 					{

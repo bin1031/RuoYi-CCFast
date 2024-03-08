@@ -1,15 +1,16 @@
 package bp.difference.handler;
 
+import javax.servlet.http.HttpServletRequest;
+
 import bp.da.DataType;
 import bp.difference.SystemConfig;
 import bp.web.WebUser;
-import bp.wf.httphandler.WF_Comm;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.multipart.support.DefaultMultipartHttpServletRequest;
 
-import javax.servlet.http.HttpServletRequest;
+import bp.wf.httphandler.WF_Comm;
 
 //@Controller
 //@RequestMapping("/WF/Comm")

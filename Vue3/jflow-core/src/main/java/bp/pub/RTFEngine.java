@@ -1665,7 +1665,7 @@ public class RTFEngine
 							}
 							idx++;
 						}
-						if (workCheckStr.contains(" "))
+						if (workCheckStr.equals(" "))
 						{
 							String wkKey = "<WorkCheck.Note." + nodeID + ">";
 							str = new StringBuilder(str.toString().replace(wkKey, ""));
@@ -1748,7 +1748,7 @@ public class RTFEngine
 				}
 			}
 			//节点单个审核人——相关信息按配置标签输出
-			if (dtTrack != null && str.toString().contains("<WorkCheckBegin>") == false && str.toString().contains("<WorkCheckEnd>") == false)
+			if (dtTrack != null && str.toString().contains("<WorkCheckBegin>") == false && str.toString().contains("<WorkCheckEnd>") == false&& SystemConfig.getWorkCheckShow() == 1)
 			{
 				for (DataRow row : dtTrack.Rows) //此处的22是ActionType.WorkCheck的值，此枚举位于BP.WF项目中，此处暂写死此值
 				{
@@ -1857,14 +1857,14 @@ public class RTFEngine
 				}
 				str = new StringBuilder(str.toString().replace("<" + athName + ">", this.GetCode(athFilesName)));
 			}
-
-			str = new StringBuilder(str.toString().replace("<", ""));
-			str = new StringBuilder(str.toString().replace(">", ""));
-			try {
-				ConvertTools.streamWriteConvertGBK(str.toString(), TempFilePath);
-			} catch (Exception e) {
-				e.printStackTrace();
-			}
+             //2024.2.4注释掉 ，下边还有文件生成，dsm
+//			str = new StringBuilder(str.toString().replace("<", ""));
+//			str = new StringBuilder(str.toString().replace(">", ""));
+//			try {
+//				ConvertTools.streamWriteConvertGBK(str.toString(), TempFilePath);
+//			} catch (Exception e) {
+//				e.printStackTrace();
+//			}
 
 			///#region 多附件
 			for (Object athObjEnsName : this.getEnsDataAths().keySet())
@@ -1914,8 +1914,8 @@ public class RTFEngine
 						mypict.append("\\jpegblip");
 						mypict.append("\\picscalex100");
 						mypict.append("\\picscaley100");
-						mypict.append("\\picwgoal" + imgAth.getWidth() * 3);
-						mypict.append("\\pichgoal" + imgAth.getHeight() * 3);
+						mypict.append("\\picwgoal" + imgAth.getWidth() * 9);
+						mypict.append("\\pichgoal" + imgAth.getHeight() * 9);
 						mypict.append(imgHexStringImgAth + "}");
 						mypict.append("\n");
 						athImgs = mypict.toString();
@@ -1938,9 +1938,15 @@ public class RTFEngine
 
 				str = new StringBuilder(str.toString().replace("<" + athName + ">", this.GetCode(athFilesName)));
 			}
-			str = new StringBuilder(str.toString().replace("<", ""));
-			str = new StringBuilder(str.toString().replace(">", ""));
 			try {
+				//去掉未使用的图片表格附件
+				for (String para : paras){
+					if(para!=null && para.contains("Ath.") && para.contains(".ImgAth")){
+						str = new StringBuilder(str.toString().replace("<" + para + ">", ""));
+					}
+				}
+				str = new StringBuilder(str.toString().replace("<", ""));
+				str = new StringBuilder(str.toString().replace(">", ""));
 				ConvertTools.streamWriteConvertGBK(str.toString(), TempFilePath);
 			} catch (Exception e) {
 				e.printStackTrace();

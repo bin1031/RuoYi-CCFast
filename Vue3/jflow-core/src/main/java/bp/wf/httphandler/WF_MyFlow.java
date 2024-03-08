@@ -546,7 +546,10 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase
 			isCanDo = todEmps.contains(";" + WebUser.getNo() + ",");
 			if (isCanDo == false)
 			{
-				isCanDo = Dev2Interface.Flow_IsCanDoCurrentWork(this.getWorkID(), WebUser.getNo());
+				if (this.isMyView == false)
+					isCanDo = Dev2Interface.Flow_IsCanDoCurrentWork(this.getWorkID(), WebUser.getNo());
+				else
+					isCanDo=true;
 			}
 		}
 
@@ -998,6 +1001,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase
 	{
 
 	}
+	public boolean isMyView=false;
 	/** 
 	 结束流程.
 	 
@@ -2101,26 +2105,49 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase
 		try
 		{
 			String msg = this.GetRequestVal("Msg");
+			String deleteMsg="";
 			if (DataType.IsNullOrEmpty(msg) == true)
 			{
 				msg = "无";
+			}
+			GenerWorkFlow gwf=null;
+			if(SystemConfig.getMessageIsEnableDingDing()){
+				gwf=new GenerWorkFlow(this.getWorkID());
 			}
 			DelWorkFlowRole role = DelWorkFlowRole.forValue(this.GetRequestValInt("DelEnable"));
 			switch (role)
 			{
 				case DeleteByFlag:
-					return Dev2Interface.Flow_DoDeleteFlowByFlag(this.getWorkID(), msg, true);
+					deleteMsg= Dev2Interface.Flow_DoDeleteFlowByFlag(this.getWorkID(), msg, true);
+					break;
 				case DeleteAndWriteToLog:
-					return Dev2Interface.Flow_DoDeleteFlowByWriteLog(this.getFlowNo(), this.getWorkID(), msg, true);
+					deleteMsg= Dev2Interface.Flow_DoDeleteFlowByWriteLog(this.getFlowNo(), this.getWorkID(), msg, true);
+					break;
 				case DeleteReal:
-					return Dev2Interface.Flow_DoDeleteFlowByReal(this.getWorkID(), true);
+					deleteMsg= Dev2Interface.Flow_DoDeleteFlowByReal(this.getWorkID(), true);
+					break;
 			}
-			return Dev2Interface.Flow_DoDeleteFlowByFlag(this.getWorkID(), msg, true);
+			deleteMsg= Dev2Interface.Flow_DoDeleteFlowByFlag(this.getWorkID(), msg, true);
+			//如果启用了钉钉，删除钉钉待办
+			if(SystemConfig.getMessageIsEnableDingDing()){
+				OverrideEvent.DeleteDingDingTodoList(gwf);
+			}
+			return deleteMsg;
 		}
 		catch (RuntimeException ex)
 		{
 			return "err@" + ex.getMessage();
 		}
+	}
+
+	/**
+	 * 计算未来流程运行路线
+	 * @return
+	 * @throws Exception
+	 */
+	public final String GetPreplaceWokerFreeNodes() throws Exception{
+		Nodes nodes=bp.wf.Dev2Interface.GetPreplaceWokerFreeNodes(this.getWorkID(),this.getFlowNo(),this.getNodeID());
+		return bp.tools.Json.ToJson(nodes.ToDataTableField());
 	}
 	/** 
 	 发送
@@ -2179,6 +2206,12 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase
 
 			msg = objs.ToMsgOfHtml();
 
+			gwf = new GenerWorkFlow();
+			gwf.setWorkID(this.getWorkID());
+			if (gwf.getWFState() == WFState.Complete)
+			{
+				bp.wf.Dev2Interface.Port_SendMessage(gwf.getStarter(),gwf.getTitle()+"已审核结束",gwf.getTitle(),"SendSuccess","WKAlt"+gwf.getNodeID()+"_"+gwf.getWorkID(),WebUser.getNo(),"","",gwf.getWorkID());
+			}
 
 				///#region 处理授权
 			if (DataType.IsNullOrEmpty(auther) == false)
@@ -2743,6 +2776,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase
 		}
 
 		//求出来要显示的表单集合.
+		HashMap hashMap=new HashMap();
 		for (FrmNode frmNode : frmNodes.ToJavaList())
 		{
 
@@ -2937,6 +2971,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase
 			nodeForm.setNodeType(IsNotNull ? "form|1" : "form|0");
 			nodeForm.setEdit(String.valueOf(frmNode.getItIsEditInt())); // Convert.ToString(Convert.ToInt32(frmNode.IsEdit));
 			nodeForm.setCloseEtcFrm(String.valueOf(frmNode.getItIsCloseEtcFrmInt()));
+			hashMap.put(md.getNo(),md.getHisFrmTypeInt());
 			forms.AddEntity(nodeForm);
 		}
 
@@ -2946,6 +2981,15 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase
 		ds.Tables.add(formTree.ToDataTableField("FormTree"));
 		DataTable formdt = forms.ToDataTableField("Forms");
 		formdt.Columns.Add("ICON");
+		formdt.Columns.Add("FrmType");
+		for (int i = 0; i < forms.size(); i++) {
+
+			if (hashMap.containsKey(formdt.Rows.get(i).getValue("No")))
+			{
+				formdt.Rows.get(i).setValue("FrmType",hashMap.get(formdt.Rows.get(i).getValue("No")));
+			}
+
+		}
 //		for (int i = 0; i < forms.size(); i++)
 //		{
 //			if (DataType.IsNullOrEmpty(forms.get(i).ICON) == true)

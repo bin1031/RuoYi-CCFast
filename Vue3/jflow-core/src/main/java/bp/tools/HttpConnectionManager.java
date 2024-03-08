@@ -36,7 +36,6 @@ public class HttpConnectionManager {
 		RequestConfig defaultConfig = RequestConfig.custom().setCookieSpec(CookieSpecs.STANDARD).build();
 		CloseableHttpClient httpClient = HttpClients.custom().setConnectionManager(cm).setDefaultRequestConfig(defaultConfig).build();
 
-
 		return httpClient;
 	}
 }

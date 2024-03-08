@@ -822,7 +822,7 @@ public class CCFormAPI extends Dev2Interface
 		sql = bp.wf.Glo.DealExp(sql, en, null);
 		String fk_dbSrc = item.getDBSrcNo();
 		//填充方式，0=sql，1=url,2=CCFromRef.js , 3=webapi
-		String doWay = item.getDoWay();
+		String doWay = item.getDBType();
 
 		SFDBSrc sfdb = null;
 		//如果是sql方式填充

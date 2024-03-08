@@ -98,7 +98,7 @@ public class CCMobileHandler  extends bp.difference.handler.DirectoryPageBase{
         }
     }
     /**
-     * WeChatEnterprise自动登陆
+     * WeChatEnterprise自动登录
      * @return
      * @throws Exception
      */

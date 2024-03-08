@@ -1701,28 +1701,31 @@ public class Dev2Interface
 	 @param domain 域名
 	 @return 返回待办WF_EmpWorks的视图待办.
 	*/
+	public static DataTable DB_GenerEmpWorksOfDataTable(String userNo, int nodeID, String wfstate, String domain, String flowNo, String isRead) throws Exception {
+		return DB_GenerEmpWorksOfDataTable(userNo, nodeID, wfstate, domain, flowNo, isRead, "ADT");
+	}
 
 	public static DataTable DB_GenerEmpWorksOfDataTable(String userNo, int nodeID, String wfstate, String domain, String flowNo) throws Exception {
-		return DB_GenerEmpWorksOfDataTable(userNo, nodeID, wfstate, domain, flowNo, "ADT");
+		return DB_GenerEmpWorksOfDataTable(userNo, nodeID, wfstate, domain, flowNo, null, "ADT");
 	}
 
 	public static DataTable DB_GenerEmpWorksOfDataTable(String userNo, int nodeID, String wfstate, String domain) throws Exception {
-		return DB_GenerEmpWorksOfDataTable(userNo, nodeID, wfstate, domain, null, "ADT");
+		return DB_GenerEmpWorksOfDataTable(userNo, nodeID, wfstate, domain, null, null, "ADT");
 	}
 
 	public static DataTable DB_GenerEmpWorksOfDataTable(String userNo, int nodeID, String wfstate) throws Exception {
-		return DB_GenerEmpWorksOfDataTable(userNo, nodeID, wfstate, null, null, "ADT");
+		return DB_GenerEmpWorksOfDataTable(userNo, nodeID, wfstate, null, null, null, "ADT");
 	}
 
 	public static DataTable DB_GenerEmpWorksOfDataTable(String userNo, int nodeID) throws Exception {
-		return DB_GenerEmpWorksOfDataTable(userNo, nodeID, null, null, null, "ADT");
+		return DB_GenerEmpWorksOfDataTable(userNo, nodeID, null, null, null, null, "ADT");
 	}
 
 	public static DataTable DB_GenerEmpWorksOfDataTable(String userNo) throws Exception {
-		return DB_GenerEmpWorksOfDataTable(userNo, 0, null, null, null, "ADT");
+		return DB_GenerEmpWorksOfDataTable(userNo, 0, null, null, null, null, "ADT");
 	}
 
-	public static DataTable DB_GenerEmpWorksOfDataTable(String userNo, int nodeID, String wfstate, String domain, String flowNo, String orderBy) throws Exception {
+	public static DataTable DB_GenerEmpWorksOfDataTable(String userNo, int nodeID, String wfstate, String domain, String flowNo, String isRead, String orderBy) throws Exception {
 		if (DataType.IsNullOrEmpty(userNo) == true)
 		{
 			throw new RuntimeException("err@登录信息丢失.");
@@ -1812,6 +1815,13 @@ public class Dev2Interface
 
 				}
 			}
+
+			//增加筛选已读或未读判断
+			if(DataType.IsNullOrEmpty(isRead) == false)
+			{
+				sql += " AND IsRead = " + isRead;
+			}
+
 			//如果按照流程顺序排序
 			if (orderBy.equals("FlowIdx"))
 			{
@@ -3848,7 +3858,7 @@ public class Dev2Interface
 		///#endregion
 
 
-		///#region 登陆接口
+		///#region 登录接口
 
 	/**
 	 按照token登录 2021.07.01 采用新方式.
@@ -3977,7 +3987,7 @@ public class Dev2Interface
 		{
 			if (DataType.IsNullOrEmpty(emp.getDeptNo()) == true)
 			{
-				//寻找随机的部门编号登陆》
+				//寻找随机的部门编号登录》
 				//如果选择的组织不存在，就从他的隶属部门里去找一个部门。
 				if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
 				{
@@ -3991,7 +4001,7 @@ public class Dev2Interface
 				deptNo = DBAccess.RunSQLReturnStringIsNull(sql, "");
 				if (DataType.IsNullOrEmpty(deptNo) == true)
 				{
-					throw new RuntimeException("err@用户[" + emp.getNo() + "]没有部门，无法登陆.");
+					throw new RuntimeException("err@用户[" + emp.getNo() + "]没有部门，无法登录.");
 				}
 				emp.setDeptNo(deptNo);
 				WebUser.SignInOfGener(emp, "CH", false, false, null, null);
@@ -4011,7 +4021,7 @@ public class Dev2Interface
 				sql = "SELECT COUNT(*) From Port_DeptEmp WHERE FK_Emp='" + emp.getNo() + "' AND FK_Dept='" + deptNo + "'";
 				if (DBAccess.RunSQLReturnValInt(sql) == 0)
 				{
-					throw new RuntimeException("err@用户[" + emp.getNo() + "]不在部门[" + deptNo + "]，无法登陆.");
+					throw new RuntimeException("err@用户[" + emp.getNo() + "]不在部门[" + deptNo + "]，无法登录.");
 				}
 			}
 			emp.setDeptNo(deptNo);
@@ -4042,7 +4052,7 @@ public class Dev2Interface
 				deptNo = DBAccess.RunSQLReturnStringIsNull(sql, "");
 				if (DataType.IsNullOrEmpty(deptNo) == true)
 				{
-					throw new RuntimeException("err@用户[" + emp.getNo() + "]没有部门，无法登陆.");
+					throw new RuntimeException("err@用户[" + emp.getNo() + "]没有部门，无法登录.");
 				}
 				emp.setDeptNo(deptNo);
 				WebUser.SignInOfGener(emp, "CH", false, false, null, null);
@@ -4580,7 +4590,7 @@ public class Dev2Interface
 		return dt;
 	}
 
-		///#endregion 登陆接口
+		///#endregion 登录接口
 
 
 		///#region 与流程有关的接口
@@ -4623,11 +4633,11 @@ public class Dev2Interface
 		WriteTrack(flowNo, nodeFromID, nodeFromName, workid, fid, msg, at, tag, cFlowInfo, writeImg, optionMsg, null, null, null, null, null, null, null);
 	}
 
-	public static void WriteTrack(String flowNo, int nodeFromID, String nodeFromName, long workid, long fid, String msg, ActionType at, String tag, String cFlowInfo, String writeImg) throws Exception {
-		WriteTrack(flowNo, nodeFromID, nodeFromName, workid, fid, msg, at, tag, cFlowInfo, writeImg, null, null, null, null, null, null, null, null);
+	public static String WriteTrack(String flowNo, int nodeFromID, String nodeFromName, long workid, long fid, String msg, ActionType at, String tag, String cFlowInfo, String writeImg) throws Exception {
+		return WriteTrack(flowNo, nodeFromID, nodeFromName, workid, fid, msg, at, tag, cFlowInfo, writeImg, null, null, null, null, null, null, null, null);
 	}
 
-	public static void WriteTrack(String flowNo, int nodeFromID, String nodeFromName, long workid, long fid, String msg, ActionType at, String tag, String cFlowInfo, String writeImg, String optionMsg, String empNoTo, String empNameTo, String empNoFrom, String empNameFrom, String rdt, String fwcView, String nodeData) throws Exception {
+	public static String WriteTrack(String flowNo, int nodeFromID, String nodeFromName, long workid, long fid, String msg, ActionType at, String tag, String cFlowInfo, String writeImg, String optionMsg, String empNoTo, String empNameTo, String empNoFrom, String empNameFrom, String rdt, String fwcView, String nodeData) throws Exception {
 		if (at == ActionType.CallChildenFlow)
 		{
 			if (DataType.IsNullOrEmpty(cFlowInfo) == true)
@@ -4745,7 +4755,7 @@ public class Dev2Interface
 			t.setMsg(cFlowInfo);
 			t.Insert();
 		}
-
+		return t.getMyPK();
 			///#endregion 特殊判断.
 	}
 	/**
@@ -4757,8 +4767,8 @@ public class Dev2Interface
 	 @param fid fID
 	 @param msg 信息
 	*/
-	public static void WriteTrackInfo(String flowNo, int nodeFrom, String ndFromName, long workid, long fid, String msg, String optionMsg) throws Exception {
-		WriteTrack(flowNo, nodeFrom, ndFromName, workid, fid, msg, ActionType.Info, null, null, optionMsg);
+	public static String WriteTrackInfo(String flowNo, int nodeFrom, String ndFromName, long workid, long fid, String msg, String optionMsg) throws Exception {
+		return WriteTrack(flowNo, nodeFrom, ndFromName, workid, fid, msg, ActionType.Info, null, null, optionMsg);
 	}
 	/**
 	 写入工作审核日志:
@@ -4773,6 +4783,9 @@ public class Dev2Interface
 	}
 
 	public static void Node_WriteWorkCheck(long workid, String msg, String optionName, String writeImg, String fwcView) throws Exception {
+		Node_WriteWorkCheck(workid, msg, optionName, writeImg, fwcView,"");
+	}
+	public static void Node_WriteWorkCheck(long workid, String msg, String optionName, String writeImg, String fwcView,String checkTime) throws Exception {
 		String dbStr = SystemConfig.getAppCenterDBVarStr();
 
 		GenerWorkFlow gwf = new GenerWorkFlow();
@@ -4808,7 +4821,7 @@ public class Dev2Interface
 			DBAccess.RunSQL(ps);
 
 			//写入日志.
-			WriteTrack(flowNo, currNodeID, nodeName, workid, fid, msg, ActionType.WorkCheck, tag, null, writeImg, optionName, null, null, null, null, null, fwcView);
+			WriteTrack(flowNo, currNodeID, nodeName, workid, fid, msg, ActionType.WorkCheck, tag, null, writeImg, optionName, null, null, null, null, checkTime, fwcView);
 			return;
 		}
 
@@ -4821,7 +4834,10 @@ public class Dev2Interface
 		ps.Add(TrackAttr.WorkID, workid);
 		ps.Add(TrackAttr.FID, fid);
 		ps.Add(TrackAttr.EmpFrom, WebUser.getNo(), false);
-		ps.Add(TrackAttr.RDT, DataType.getCurrentDateTimess(), false);
+		if(DataType.IsNullOrEmpty(checkTime)==false)
+			ps.Add(TrackAttr.RDT, checkTime);
+		else
+			ps.Add(TrackAttr.RDT, DataType.getCurrentDateTimess(), false);
 		ps.Add(TrackAttr.NodeData, "@DeptNo=" + WebUser.getDeptNo() + "@DeptName=" + WebUser.getDeptName(), false);
 
 		int num = DBAccess.RunSQL(ps);
@@ -5114,7 +5130,23 @@ public class Dev2Interface
 
 		return checkinfo;
 	}
+	public static String GetCheckRDT(String flowNo, long workId, int nodeFrom, String empFrom)
+	{
+		String table = "ND" + Integer.parseInt(flowNo) + "Track";
+		String sql = "SELECT RDT FROM " + table + " WHERE NDFrom=" + nodeFrom + " AND ActionType=" + ActionType.WorkCheck.getValue() + " AND EmpFrom='" + empFrom + "' AND WorkID=" + workId + " ORDER BY RDT DESC ";
+		DataTable dt = DBAccess.RunSQLReturnTable(sql);
+		if (dt.Rows.size() == 0)
+		{
+			return "";
+		}
+		String checkinfo = dt.Rows.get(0).getValue(0).toString();
+		if (DataType.IsNullOrEmpty(checkinfo))
+		{
+			return "";
+		}
 
+		return checkinfo;
+	}
 	/**
 	 获取队列节点Track 表中的审核的信息(队列节点中处理人 共享同一处理意见)
 
@@ -6906,8 +6938,8 @@ c	*/
 		String toEmp = "", toEmpName = "";
 		String mailTitle = "催办:" + gwf.getTitle() + ", 发送人:" + WebUser.getName();
 
-		PushMsgs pms = new PushMsgs();
-		pms.Retrieve(PushMsgAttr.NodeID, gwf.getNodeID(), PushMsgAttr.EventNo, EventListNode.PressAfter, null);
+
+
 
 		for (GenerWorkerList wl : wls.ToJavaList())
 		{
@@ -6920,10 +6952,9 @@ c	*/
 			toEmpName += wl.getEmpName() + ",";
 
 			// 发消息.
-			for (PushMsg push : pms.ToJavaList())
-			{
-				bp.wf.Dev2Interface.Port_SendMsg(wl.getEmpNo(), mailTitle, msg, null, bp.wf.SMSMsgType.DoPress, gwf.getFlowNo(), gwf.getNodeID(), gwf.getWorkID(), gwf.getFID(), push.getSMSPushModel());
-			}
+				bp.wf.Dev2Interface.Port_SendMsg(wl.getEmpNo(), mailTitle, msg, null, bp.wf.SMSMsgType.DoPress, gwf.getFlowNo(),
+						gwf.getNodeID(), gwf.getWorkID(), gwf.getFID(),null);
+
 
 			//wl.setPressTimes(wl.getPressTimes() + 1);
 			wl.Update();
@@ -11622,13 +11653,13 @@ c	*/
 			}
 		}
 
-		if (DataType.IsNullOrEmpty(empno) == true)
+		if (DataType.IsNullOrEmpty(sendEmps) == true)
 		{
 			return "err@请选择下一个节点的接受人";
 		}
 		else
 		{
-			return "保存成功";
+			return sendEmps;
 		}
 
 
@@ -12624,7 +12655,7 @@ c	*/
 		ps.Add("FK_Emp", empNo, false);
 		if (DBAccess.RunSQL(ps) == 0)
 		{
-			//throw new Exception("设置的工作不存在，或者当前的登陆人员[" + empNo + "]已经改变，请重新登录。");
+			//throw new Exception("设置的工作不存在，或者当前的登录人员[" + empNo + "]已经改变，请重新登录。");
 		}
 
 		// 判断当前节点的已读回执.
@@ -14999,7 +15030,7 @@ c	*/
 		ht.put("isbacktracking", isbacktracking);
 		ht.put("returnnode", dt.Rows);
 		return ht;
-}
+	}
 	public static String GenerateTokenToThird(String userNo,String logDev) throws Exception {
 		//单点模式,严格模式.
 		if (SystemConfig.getTokenModel() == 1)
@@ -15031,5 +15062,69 @@ c	*/
 		WebUser.setToken(tk.getMyPK());
 
 		return tk.getMyPK();
+	}
+
+	/**
+	 * 计算未来流程运行路线
+	 * @param WorkID
+	 * @param FlowNo
+	 * @param NodeID
+	 * @return
+	 * @throws Exception
+	 */
+	public static Nodes GetPreplaceWokerFreeNodes(long WorkID,String FlowNo,int NodeID) throws Exception{
+		Nodes nodes=new Nodes();
+		Node node =new Node(NodeID);
+		nodes.add(node);
+		nodes=NodeSend_GenerNextStepNode_Ext(node,nodes,FlowNo,WorkID);
+		return nodes;
+	}
+	public static Nodes NodeSend_GenerNextStepNode_Ext(Node node,Nodes nodes,
+														  String FlowNo,long WorkID) throws Exception{
+		Directions dirs = new Directions();
+		dirs.Retrieve(DirectionAttr.Node, node.getNodeID(), "Idx");
+		if(dirs.size()==1){
+			Direction d=(Direction)dirs.get(0);
+			Node nd=new Node(d.getToNode());
+			nodes.add(nd); //把他加入到里面.
+			return nodes=NodeSend_GenerNextStepNode_Ext(nd,nodes,FlowNo,WorkID);
+		}
+		else{
+			for (Direction dir: dirs.ToJavaList()){
+				//查询出来他的条件.
+				Conds conds = new Conds();
+				conds.Retrieve(CondAttr.FK_Node, node.getNodeID(), CondAttr.ToNodeID, dir.getToNode(), CondAttr.CondType, CondType.Dir.getValue(), CondAttr.Idx);
+
+				if(conds.size()==0)
+					continue;
+				//可以到达的节点.
+				if (conds.size() == 1&&node.getHisDeliveryWay()==DeliveryWay.PreplaceWokerFree)
+				{
+					Node nd=new Node(dir.getToNode());
+					Hashtable ht=new Hashtable();
+					nodes.add(nd);
+					continue;
+				}
+
+				WebUserCopy webUserCopy=new WebUserCopy();
+				webUserCopy.setNo(WebUser.getNo());
+				webUserCopy.setName(WebUser.getName());
+				webUserCopy.setDeptNo(WebUser.getDeptNo());
+
+				GERpt geRpt=new GERpt("ND"+Integer.parseInt(FlowNo)+"Rpt",WorkID);
+				//按条件计算.
+				if (conds.GenerResult(geRpt, webUserCopy,node) == true)
+				{
+					node = new Node(dir.getToNode());
+					if (node.getHisNodeType() == NodeType.UserNode)
+					{
+						Node nd=new Node(dir.getToNode());
+						nodes.add(nd);
+						return nodes=NodeSend_GenerNextStepNode_Ext(nd,nodes,FlowNo,WorkID);
+					}
+				}
+			}
+		}
+		return nodes;
 	}
 }

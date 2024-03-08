@@ -544,7 +544,7 @@ public class FrmEvents extends EntitiesMyPK
 					//判断提交模式.
 					String result = "";
 					if (urlUodel.toLowerCase().equals("get") == true)
-						result = DataType.ReadURLContext(urlExt, 9000); //返回字符串.
+						result = DataType.ReadURLContextByGET(urlExt, 9000); //返回字符串.
 					else
 						result = bp.tools.HttpClientUtil.doPostJson(urlExt, pdocs);
 					if (DataType.IsNullOrEmpty(result) == true)

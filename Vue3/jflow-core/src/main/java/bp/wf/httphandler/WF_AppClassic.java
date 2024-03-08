@@ -58,7 +58,7 @@ public class WF_AppClassic extends bp.difference.handler.DirectoryPageBase
 		///#endregion xxx 界面方法.
 
 	/** 
-	 蓝信登陆
+	 蓝信登录
 	 
 	 @return 
 	*/
@@ -106,7 +106,7 @@ public class WF_AppClassic extends bp.difference.handler.DirectoryPageBase
 		String userNo = jd.get("serialNumber").toString();
 		String tel = jd.get("mobile").toString();
 
-		/**单点登陆*/
+		/**单点登录*/
 		Paras ps = new Paras();
 		ps.SQL = "SELECT No FROM Port_Emp WHERE No=" + SystemConfig.getAppCenterDBVarStr() + "No and Tel=" + SystemConfig.getAppCenterDBVarStr() + "Tel";
 		ps.Add("No", userNo, false);
@@ -286,7 +286,7 @@ public class WF_AppClassic extends bp.difference.handler.DirectoryPageBase
 			Dev2Interface.Port_Login(emp.getUserID());
 
 
-			return "登陆成功";
+			return "登录成功";
 		}
 		catch (Exception ex)
 		{

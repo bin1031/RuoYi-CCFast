@@ -105,7 +105,7 @@ public class Org extends EntityNoName {
         map.SetHelperAlert("PrivateKey", "接口调用密钥.");
 
         map.AddTBString("SSOUrl", null, "SSOUrl", true, false, 0, 100, 200, true);
-        map.SetHelperAlert("SSOUrl", "单点登陆的Url:配置格式: http://xxxx.xxx.xxx.xx:9090/XX.do?Token={$Token}");
+        map.SetHelperAlert("SSOUrl", "单点登录的Url:配置格式: http://xxxx.xxx.xxx.xx:9090/XX.do?Token={$Token}");
 
         map.AddDDLStringEnum("JieMi", "None", "解密方式", "@None=不解密@AES=AES解密", true, null, false);
         map.AddTBString("KeyOfJieMi", null, "盐值", true, false, 0, 100, 200, false);

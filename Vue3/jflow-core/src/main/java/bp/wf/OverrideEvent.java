@@ -7,17 +7,23 @@ import bp.tools.HttpClientUtil;
 import bp.web.WebUser;
 import bp.wf.template.*;
 import bp.difference.*;
+import com.aliyun.dingtalktodo_1_0.models.*;
+import  com.aliyun.tea.*;
+import com.aliyun.teautil.models.RuntimeOptions;
 import com.dingtalk.api.DefaultDingTalkClient;
 import com.dingtalk.api.DingTalkClient;
 import com.dingtalk.api.request.OapiGettokenRequest;
 import com.dingtalk.api.request.OapiMessageCorpconversationAsyncsendV2Request;
+import com.dingtalk.api.request.OapiV2UserGetRequest;
 import com.dingtalk.api.response.OapiGettokenResponse;
 import com.dingtalk.api.response.OapiMessageCorpconversationAsyncsendV2Response;
+import com.dingtalk.api.response.OapiV2UserGetResponse;
+import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
+import org.owasp.encoder.Encode;
 
-import java.util.ArrayList;
-import java.util.Hashtable;
-import java.util.List;
+import java.text.SimpleDateFormat;
+import java.util.*;
 
 /**
  事件重写.
@@ -29,6 +35,7 @@ public class OverrideEvent
 	}
 	public static String SendToDingDing(SMS sms) throws Exception
 	{
+		bp.da.Log.DefaultLogWriteLine(LogType.Info, "发送钉钉消息");
 		String sendTo = sms.getSendToEmpNo();
 		Emp emp = new Emp(sendTo);
 		//获取钉应用toekn
@@ -42,6 +49,7 @@ public class OverrideEvent
 		//获取返回结果
 		String data=oapiResponse.getBody();
 		JSONObject json = JSONObject.fromObject(data);
+		bp.da.Log.DefaultLogWriteLine(LogType.Info, "获取钉钉Token"+json);
 		//获取token
 		String token=json.getString("access_token");
 
@@ -51,10 +59,21 @@ public class OverrideEvent
 		//应用id
 		sendRequest.setAgentId(Long.parseLong(SystemConfig.getDing_AgentID()));
 		//发送给谁
-		sendRequest.setUseridList(emp.getAppUserID());
+		if(!DataType.IsNullOrEmpty(emp.getAppUserID())){
+			bp.da.Log.DefaultLogWriteLine(LogType.Info, "钉钉:发送给USERID----"+emp.getAppUserID());
+			sendRequest.setUseridList(emp.getAppUserID());
+		}
+		else {
+			bp.da.Log.DefaultLogWriteLine(LogType.Info, "钉钉:发送给No-"+emp.getNo());
+			sendRequest.setUseridList(emp.getNo());
+		}
 		sendRequest.setToAllUser(false);
 
+		bp.da.Log.DefaultLogWriteLine(LogType.Info, "钉钉:发送给No-"+sendRequest.toString());
+
 		GenerWorkFlow generWorkFlow=new GenerWorkFlow(sms.getWorkID());
+
+
 
 		//发送OA类型的消息
 		OapiMessageCorpconversationAsyncsendV2Request.Msg msg = new OapiMessageCorpconversationAsyncsendV2Request.Msg();
@@ -63,7 +82,10 @@ public class OverrideEvent
 		msg.setOa(new OapiMessageCorpconversationAsyncsendV2Request.OA());
 		msg.getOa().setHead(new OapiMessageCorpconversationAsyncsendV2Request.Head());
 		//设置head
-		msg.getOa().getHead().setText("审核通知");
+		if(generWorkFlow.getWFState()==WFState.Complete)
+			msg.getOa().getHead().setText("审核已完成");
+		else
+			msg.getOa().getHead().setText("审核通知");
 		msg.getOa().getHead().setBgcolor("FFBBBBBB");
 		//设置消息回调地址
 		msg.getOa().setMessageUrl(messageUrl);
@@ -71,7 +93,10 @@ public class OverrideEvent
 		//设置消息体标题
 		msg.getOa().getBody().setTitle(generWorkFlow.getTitle());
 		//设置消息体内容
-		msg.getOa().getBody().setContent("您有一条待办工作需审核。");
+		if(generWorkFlow.getWFState()==WFState.Complete)
+			msg.getOa().getBody().setContent(generWorkFlow.getTitle()+"已完成。");
+		else
+			msg.getOa().getBody().setContent("您有一条待办工作需审核。");
 		//设置消息体格式
 		List<OapiMessageCorpconversationAsyncsendV2Request.Form> list=new ArrayList<>();
 		OapiMessageCorpconversationAsyncsendV2Request.Form form=new OapiMessageCorpconversationAsyncsendV2Request.Form();
@@ -89,9 +114,240 @@ public class OverrideEvent
 
 		sendRequest.setMsg(msg);
 
+		bp.da.Log.DefaultLogWriteLine(LogType.Info, "钉钉消息----"+messageUrl);
+
 		OapiMessageCorpconversationAsyncsendV2Response rsp = client.execute(sendRequest, token);
 		System.out.println(rsp.getBody());
+		bp.da.Log.DefaultLogWriteLine(LogType.Info, "发送钉钉消息"+rsp.getBody());
+		SendToDingDingTodoList(sms);
 		return "发送成功";
+	}
+
+	public static com.aliyun.dingtalktodo_1_0.Client createClient() throws Exception {
+		com.aliyun.teaopenapi.models.Config config = new com.aliyun.teaopenapi.models.Config();
+		config.protocol = "https";
+		config.regionId = "central";
+		return new com.aliyun.dingtalktodo_1_0.Client(config);
+	}
+
+
+	public static  String SendToDingDingTodoList(SMS sms) throws Exception
+	{
+		GenerWorkFlow generWorkFlow=new GenerWorkFlow(sms.getWorkID());
+		if(generWorkFlow.getWFState()==WFState.Complete)
+		{
+			DeleteDingDingTodoList(generWorkFlow);
+			return "";
+		}
+		com.aliyun.dingtalktodo_1_0.Client client = createClient();
+
+		// 用老版本的api获取token
+		DingTalkClient clientToken = new DefaultDingTalkClient("https://oapi.dingtalk.com/gettoken");
+		OapiGettokenRequest apiRequest = new OapiGettokenRequest();
+		//传入参数
+		apiRequest.setAppkey(SystemConfig.getDing_AppKey());
+		apiRequest.setAppsecret(SystemConfig.getDing_AppSecret());
+		apiRequest.setHttpMethod("GET");
+		OapiGettokenResponse oapiResponse = clientToken.execute(apiRequest);
+		//获取返回结果
+		String data=oapiResponse.getBody();
+		JSONObject json = JSONObject.fromObject(data);
+		bp.da.Log.DefaultLogWriteLine(LogType.Info, "获取钉钉Token"+json);
+		//获取token
+		String token=json.getString("access_token");
+
+		//获取接收人unionId
+		DingTalkClient client1 = new DefaultDingTalkClient("https://oapi.dingtalk.com/topapi/v2/user/get");
+		OapiV2UserGetRequest req = new OapiV2UserGetRequest();
+		req.setUserid(sms.getSendToEmpNo());
+		req.setLanguage("zh_CN");
+		OapiV2UserGetResponse rsp = client1.execute(req, token);
+		JSONObject userJson = JSONObject.fromObject(rsp.getBody());
+		JSONObject result=userJson.getJSONObject("result");
+		String unionId=result.getString("unionid");
+
+		//使用人员帐号、workid、流程编号、节点id组织成业务taskId
+		String sourceId=sms.getSendToEmpNo()+"_"+generWorkFlow.getWorkID()+"_"+generWorkFlow.getFlowNo()+"_"+ generWorkFlow.getNodeID();
+
+		CreateTodoTaskRequest.CreateTodoTaskRequestNotifyConfigs notifyConfigs = new CreateTodoTaskRequest.CreateTodoTaskRequestNotifyConfigs()
+				.setDingNotify("1");
+
+		List<CreateTodoTaskRequest.CreateTodoTaskRequestContentFieldList> contentFieldLists=new ArrayList<>();
+		//详情页url跳转地址。
+		String messageUrl=SystemConfig.getAppSettings().get("messageOfDingDingPath")+"?actionType=todo&fk_flow="+generWorkFlow.getFlowNo()+"&workId="+generWorkFlow.getWorkID()+"&m="+DataType.getCurrentDateTimess();
+		CreateTodoTaskRequest.CreateTodoTaskRequestDetailUrl detailUrl = new CreateTodoTaskRequest.CreateTodoTaskRequestDetailUrl()
+				.setAppUrl(messageUrl)
+				.setPcUrl(messageUrl);
+
+		//设置todo header以及request
+		com.aliyun.dingtalktodo_1_0.models.CreateTodoTaskHeaders createTodoTaskHeaders = new com.aliyun.dingtalktodo_1_0.models.CreateTodoTaskHeaders();
+		createTodoTaskHeaders.setXAcsDingtalkAccessToken(token);
+		//设置request
+		com.aliyun.dingtalktodo_1_0.models.CreateTodoTaskRequest createTodoTaskRequest = new com.aliyun.dingtalktodo_1_0.models.CreateTodoTaskRequest();
+		// sourceId   业务系统侧的唯一标识ID，即业务ID
+		createTodoTaskRequest.setSourceId(sourceId);
+		createTodoTaskRequest.setOperatorId(unionId);
+		createTodoTaskRequest.setCreatorId(unionId);
+		//标题
+		createTodoTaskRequest.setSubject(generWorkFlow.getTitle());
+		//根据关键字生成待办模版
+		GERpt rpt=new GERpt("ND"+Integer.parseInt(generWorkFlow.getFlowNo())+"Rpt");
+		rpt.Retrieve(GERptAttr.OID,generWorkFlow.getWorkID());
+		Node nd=new Node(generWorkFlow.getNodeID());
+		String exp=nd.getFocusField()+";";
+		if(!DataType.IsNullOrEmpty(exp)){
+			String[] des=exp.split(";");
+			for (String item:des){
+				if(DataType.IsNullOrEmpty(item))
+					continue;
+				String itemVal=bp.wf.Glo.DealExp(item, rpt, null);
+				String[] strs=itemVal.split(":");
+				CreateTodoTaskRequest.CreateTodoTaskRequestContentFieldList contentFieldList0 =
+						new CreateTodoTaskRequest.CreateTodoTaskRequestContentFieldList();
+				contentFieldList0.setFieldKey(strs[0]);
+				contentFieldList0.setFieldValue(strs[1]);
+				contentFieldLists.add(contentFieldList0);
+			}
+		}
+
+		// 描述
+		createTodoTaskRequest.setDescription("合同名称");
+
+		// 执行者的unionId，不填，无法显示待办。
+		createTodoTaskRequest.setExecutorIds(java.util.Arrays.asList(
+				unionId
+		));
+
+		createTodoTaskRequest.setContentFieldList(contentFieldLists);
+		createTodoTaskRequest.setDetailUrl(detailUrl);
+
+    	// 生成的待办是否仅展示在执行者的待办列表中。
+		createTodoTaskRequest.setIsOnlyShowExecutor(true);
+		// 优先级，取值：20 普通
+		createTodoTaskRequest.setPriority(20);
+		// notifyConfigs  DING通知配置，目前仅支持取值为1，表示应用内DING。
+		createTodoTaskRequest.setNotifyConfigs(notifyConfigs);
+
+
+		try {
+			//创建之前，先删除原有待办，避免重复和垃圾数据
+			DeleteDingDingTodoList(generWorkFlow);
+			// 执行创建
+			com.aliyun.dingtalktodo_1_0.models.CreateTodoTaskResponse response=client.createTodoTaskWithOptions(unionId, createTodoTaskRequest, createTodoTaskHeaders, new com.aliyun.teautil.models.RuntimeOptions());
+			String msg=response.getBody().getId();
+			bp.da.Log.DefaultLogWriteLine(LogType.Info, "待办信息"+JSONObject.fromObject(response.getBody()));
+		} catch (TeaException err) {
+			if (!com.aliyun.teautil.Common.empty(err.code) && !com.aliyun.teautil.Common.empty(err.message)) {
+				// err 中含有 code 和 message 属性，可帮助开发定位问题
+			}
+
+		} catch (Exception _err) {
+			TeaException err = new TeaException(_err.getMessage(), _err);
+			if (!com.aliyun.teautil.Common.empty(err.code) && !com.aliyun.teautil.Common.empty(err.message)) {
+				// err 中含有 code 和 message 属性，可帮助开发定位问题
+			}
+
+		}
+		return  "发送成功";
+	}
+
+
+	public static  String DeleteDingDingTodoList(GenerWorkFlow gwf) throws Exception
+	{
+		com.aliyun.dingtalktodo_1_0.Client client = createClient();
+
+		// 用老版本的api获取token
+		DingTalkClient clientToken = new DefaultDingTalkClient("https://oapi.dingtalk.com/gettoken");
+		OapiGettokenRequest apiRequest = new OapiGettokenRequest();
+		//传入参数
+		apiRequest.setAppkey(SystemConfig.getDing_AppKey());
+		apiRequest.setAppsecret(SystemConfig.getDing_AppSecret());
+		apiRequest.setHttpMethod("GET");
+		OapiGettokenResponse oapiResponse = clientToken.execute(apiRequest);
+		//获取返回结果
+		String data=oapiResponse.getBody();
+		JSONObject json = JSONObject.fromObject(data);
+		bp.da.Log.DefaultLogWriteLine(LogType.Info, "获取钉钉Token"+json);
+		//获取token
+		String token=json.getString("access_token");
+
+		//获取上一步的处理人
+		String sql="select NDFrom from ND"+Integer.parseInt(gwf.getFlowNo())+"Track where WorkID='"+gwf.getWorkID()+"' and NDTo='"+gwf.getNodeID()+"' Order By RDT DESC LIMIT 0,1";
+		String ndTo=bp.da.DBAccess.RunSQLReturnString(sql);
+		String empSql="select EmpTo from ND"+Integer.parseInt(gwf.getFlowNo())+"Track where WorkID='"+gwf.getWorkID()+"' and NDTo='"+ndTo+"' and (ActionType=1 or ActionType=2) Order By RDT DESC LIMIT 0,1";
+		String empTo=bp.da.DBAccess.RunSQLReturnString(empSql);
+
+		if(DataType.IsNullOrEmpty(empTo))
+			return "";
+
+		String[] emps=empTo.split(",");
+		for (String empStr:emps){
+			if(DataType.IsNullOrEmpty(empStr))
+				continue;
+
+			//获取人员unionid
+			DingTalkClient client1 = new DefaultDingTalkClient("https://oapi.dingtalk.com/topapi/v2/user/get");
+			OapiV2UserGetRequest req = new OapiV2UserGetRequest();
+			req.setUserid(empStr);
+			req.setLanguage("zh_CN");
+			OapiV2UserGetResponse rsp = client1.execute(req, token);
+			JSONObject userJson = JSONObject.fromObject(rsp.getBody());
+			JSONObject result=userJson.getJSONObject("result");
+			String unionId=result.getString("unionid");
+
+			//查询钉钉待办
+			QueryOrgTodoTasksHeaders queryOrgTodoTasksHeaders = new QueryOrgTodoTasksHeaders();
+			queryOrgTodoTasksHeaders.xAcsDingtalkAccessToken = token;
+			QueryOrgTodoTasksRequest queryOrgTodoTasksRequest = new QueryOrgTodoTasksRequest()
+					.setNextToken("0");
+			try {
+				QueryOrgTodoTasksResponse queryOrgTodoTasksResponse =client.queryOrgTodoTasksWithOptions(unionId, queryOrgTodoTasksRequest, queryOrgTodoTasksHeaders, new RuntimeOptions());
+				JSONObject jsonObject=JSONObject.fromObject(queryOrgTodoTasksResponse.getBody());
+				JSONArray todoCards=jsonObject.getJSONArray("todoCards");
+				if(todoCards.size()<=0)
+					continue;
+
+				//待办详情
+				for(int i = 0; i < todoCards.size(); i++){
+					JSONObject list = todoCards.getJSONObject(i);
+					String taskId=list.getString("taskId");
+					String sourceId=list.getString("sourceId");
+					String[] str = sourceId.split("_");
+
+					//查询本系统中，是否存在当前节点、当前流程、当前处理人的待办
+					DataTable dt=bp.da.DBAccess.RunSQLReturnTable("select * from wf_empworks where workid='"+gwf.getWorkID()+"' and fk_emp='"+empStr+"'");
+
+					//如果人员帐号相同、workid相同、流程编号相同、节点id相同、本系统中不存在待办，说明已经完成，执行删除
+					if((str[0].equals(empStr)&&str[1].equals(String.valueOf(gwf.getWorkID()))
+							&&str[2].equals(gwf.getFlowNo())&&str[3].equals(ndTo))||dt.Rows.size()==0){
+						//设置todo header以及request
+						com.aliyun.dingtalktodo_1_0.models.DeleteTodoTaskHeaders deleteTodoTaskHeaders = new com.aliyun.dingtalktodo_1_0.models.DeleteTodoTaskHeaders();
+						deleteTodoTaskHeaders.setXAcsDingtalkAccessToken(token);
+
+						com.aliyun.dingtalktodo_1_0.models.DeleteTodoTaskRequest deleteTodoTaskRequest = new com.aliyun.dingtalktodo_1_0.models.DeleteTodoTaskRequest();
+						// operatorId 当前操作者的用户的unionId。
+						deleteTodoTaskRequest.setOperatorId(unionId);
+						DeleteTodoTaskResponse deleteTodoTaskResponse=client.deleteTodoTaskWithOptions(unionId, taskId, deleteTodoTaskRequest, deleteTodoTaskHeaders, new RuntimeOptions());
+						System.out.println("2:"+JSONObject.fromObject(deleteTodoTaskResponse.getBody()));
+					}
+
+				}
+
+			} catch (TeaException err) {
+				if (!com.aliyun.teautil.Common.empty(err.code) && !com.aliyun.teautil.Common.empty(err.message)) {
+					// err 中含有 code 和 message 属性，可帮助开发定位问题
+				}
+
+			} catch (Exception _err) {
+				TeaException err = new TeaException(_err.getMessage(), _err);
+				if (!com.aliyun.teautil.Common.empty(err.code) && !com.aliyun.teautil.Common.empty(err.message)) {
+					// err 中含有 code 和 message 属性，可帮助开发定位问题
+				}
+
+			}
+		}
+
+		return  "发送成功";
 	}
 	public static String SendToWeiXin(SMS sms) throws Exception{
 		GenerWorkFlow generWorkFlow=new GenerWorkFlow(sms.getWorkID());

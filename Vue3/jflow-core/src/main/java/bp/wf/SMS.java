@@ -453,6 +453,7 @@ public class SMS extends EntityMyPK
 	{
 		try
 		{
+			bp.da.Log.DefaultLogWriteLine(LogType.Info, "发送消息");
 			//如果是SAAS模式.
 			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 			{

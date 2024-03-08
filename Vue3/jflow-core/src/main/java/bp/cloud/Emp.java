@@ -189,7 +189,7 @@ public class Emp extends EntityNoName
 			///#region 字段
 		/*关于字段属性的增加 */
 		map.AddTBStringPK(EmpAttr.No, null, "手机号/ID", false, false, 1, 500, 90);
-		map.AddTBString(EmpAttr.UserID, null, "登陆ID", true, true, 0, 100, 10);
+		map.AddTBString(EmpAttr.UserID, null, "登录ID", true, true, 0, 100, 10);
 		map.AddTBString(EmpAttr.Name, null, "姓名", true, false, 0, 500, 130);
 		map.AddTBString(EmpAttr.FK_Dept, null, "当前登录的部门", true, false, 0, 500, 130);
 

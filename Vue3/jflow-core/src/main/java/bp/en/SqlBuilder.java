@@ -1593,6 +1593,8 @@ public class SqlBuilder {
                                     val = val + ", " + mainTable + " \"" + attr.getField() + "\"";
                                 else
                                     val = val + ", " + mainTable + attr.getField();
+                            } else {
+                                val = val + ", " + mainTable + attr.getField();
                             }
                         } else {
                             if (attr.getKey() == "Domain")

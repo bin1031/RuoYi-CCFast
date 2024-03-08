@@ -778,7 +778,7 @@ public class MapDtlExt extends EntityNoName
 		map.AddDDLSQL(MapDtlAttr.SubThreadWorker, null, "子线程处理人字段", sql, true);
 		map.AddBoolean(MapDtlAttr.IsEnablePass, false, "是否启用通过审核功能?", true, true);
 		map.AddDDLSysEnum(MapDtlAttr.DtlOpenType, 1, "数据开放类型", true, true, MapDtlAttr.DtlOpenType, "@0=操作员@1=WorkID-流程ID@2=FID-干流程ID@3=PWorkID-父流程WorkID");
-		map.AddTBAtParas(1000);
+		map.AddTBAtParas(3000);
 			///#endregion 工作流相关.
 
 

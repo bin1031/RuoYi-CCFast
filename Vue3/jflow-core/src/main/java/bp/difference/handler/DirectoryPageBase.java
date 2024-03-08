@@ -4,6 +4,7 @@ import bp.da.DataType;
 import bp.da.Log;
 import bp.difference.ContextHolderUtils;
 import bp.sys.Glo;
+import bp.web.WebUser;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import net.sf.json.JSON;
@@ -123,7 +124,7 @@ public abstract class DirectoryPageBase {
 
 		String str = this.GetRequestVal("OrgNo");
 		if (DataType.IsNullOrEmpty(str) == true)
-			return null;
+			return WebUser.getOrgNo();
 		return str;
 
 	}
@@ -248,6 +249,9 @@ public abstract class DirectoryPageBase {
 					return null;
 			}
 			try{
+				if(val.contains("＇")){
+					val=val.replaceAll("＇","'");
+				}
 				return URLDecoder.decode(val, "UTF-8");
 			}catch(Exception e){
 				return val;
