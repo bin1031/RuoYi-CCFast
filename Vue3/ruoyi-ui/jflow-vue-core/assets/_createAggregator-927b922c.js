@@ -1,1 +1,0 @@
-import{b as f}from"./_baseEach-82c518cc.js";import{em as s,en as u}from"./index-4c6da1f8.js";function c(r,t,g,e){for(var n=-1,o=r==null?0:r.length;++n<o;){var a=r[n];t(e,a,g(a),r)}return e}function i(r,t,g,e){return f(r,function(n,o,a){t(e,n,g(n),a)}),e}function m(r,t){return function(g,e){var n=s(g)?c:i,o=t?t():{};return n(g,r,u(e),o)}}export{m as c};

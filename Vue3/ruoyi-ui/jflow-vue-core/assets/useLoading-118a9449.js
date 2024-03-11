@@ -1,1 +1,0 @@
-import{r as u,u as o,O as d,f}from"./index-4c6da1f8.js";function r(e){const n=u(o(e).loading);d(()=>o(e).loading,a=>{n.value=a});const t=f(()=>o(n));function i(a){n.value=a}return{getLoading:t,setLoading:i}}export{r as useLoading};

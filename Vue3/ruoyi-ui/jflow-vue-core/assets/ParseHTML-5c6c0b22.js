@@ -1,1 +1,0 @@
-import{I as e,be as o,bv as a,r as l}from"./index-4c6da1f8.js";const s={props:{dataModel:{type:Object,default:()=>({})}},components:{AntInput:e,AntSelect:o,AntSelectOption:a},setup(t){return{modelVal:l(t.dataModel)}},template:"#form-html-content"};export{s as default};

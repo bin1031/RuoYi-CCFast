@@ -1,0 +1,1 @@
+import{i as t}from"./entry/index-BPOj_xeY-1710129341684.js";import{Z as e,a0 as o}from"./vue-B0MSvQD-.js";import"./antd-VpienqVS.js";const r={};function c(n,a){return e(),o("div",null," 部门名称 | 岗位s | 操作 ------------------------------------ 开发部 | 程序员岗, 开发岗位 | 删除 财务部 | 出纳, 财务经理 | 删除 ------------------------------------ {+增加部门} ")}const p=t(r,[["render",c]]);export{p as default};

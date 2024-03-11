@@ -1,1 +1,0 @@
-import{useDesignerStore as r}from"./form-1e1a0a6d.js";import{f as e}from"./index-4c6da1f8.js";const o=r(),l=e(()=>({"--cus-form-label-text-color":o.globalFormConfig.labelTextColor,"--cus-form-label-background-color":o.globalFormConfig.labelBgColor})),s=l;export{s as default};
