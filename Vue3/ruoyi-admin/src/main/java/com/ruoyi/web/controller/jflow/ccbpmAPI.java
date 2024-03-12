@@ -34,7 +34,7 @@ public class ccbpmAPI {
          port_LoginReToken(loginUser);
 
         //2.创建流程并保存到草稿,获取到workid后，下边的步骤 需要注释掉此方法，才能执行一个流程
-//        createWorkID();
+        createWorkID();
 
         //填入控制台获取的workID，进行下一步操作
         workID=0;
@@ -82,13 +82,15 @@ public class ccbpmAPI {
             String title ="关于深化中国中亚合作 八点建议指明方向的申请";
             String msg = flow_SetTitle(token, workID, title, flowNo);
 
+
+            //执行保存表单参数.
+            String keyVals="RiQiCong=2024-03-01@Dao=2024-03-04@TianShu=4@QingJiaYuanYin=有事情需要处理@QJLX=1";
+            String dtlJSON="";
+            String dsAths="";
+            String msgPra =  Node_SaveWork( token,workID, keyVals,"","");
+
             //执行保存草稿.
             String msgDra = node_SetDraft(token,flowNo,workID);
-
-            //执行保存参数.
-            String paras="RiQiCong=2024-03-01@Dao=2024-03-04@TianShu=4@QingJiaYuanYin=有事情需要处理&QJLX=1";
-            String msgPra =  node_SaveParas( token,workID, paras);
-
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -269,14 +271,16 @@ public class ccbpmAPI {
         return msg;
     }
 
-    public static String node_SaveParas(String token,long workid,String paras){
+    public static String Node_SaveWork(String token,long workid,String keyVals,String dtlJSON,String dsAths){
         Map<String, String> param = new HashMap<String, String>();
         param.put("token",token);
         param.put("workID",String.valueOf(workid));
-        param.put("paras",paras);
-        webPath=host+"/Node_SaveParas";
+        param.put("keyVals",keyVals);
+        param.put("dtlJSON",dtlJSON);
+        param.put("dsAths",dsAths);
+        webPath=host+"/Node_SaveWork";
         String msg = HttpClientUtil.doPost(webPath,param,null,null);
-        System.out.println("流程修改参数");
+        System.out.println("流程保存表单参数");
         System.out.println(msg);
         return msg;
     }
