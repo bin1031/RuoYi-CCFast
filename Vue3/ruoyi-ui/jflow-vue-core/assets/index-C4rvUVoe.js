@@ -1,1 +1,0 @@
-import{l as o}from"./lodash-DBBKS-Bt.js";import{f as t}from"./antd-VpienqVS.js";import"./vue-B0MSvQD-.js";function f(r){r.config.errorHandler=o.throttle((i,e,m)=>{t.error("出现运行时错误， 请查看控制台获取详细信息")},2e3)}export{f as initGloablRTErrHandler};

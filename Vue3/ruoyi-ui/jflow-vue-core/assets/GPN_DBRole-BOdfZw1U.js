@@ -1,0 +1,15 @@
+var d=Object.defineProperty;var D=(r,e,o)=>e in r?d(r,e,{enumerable:!0,configurable:!0,writable:!0,value:o}):r[e]=o;var p=(r,e,o)=>(D(r,typeof e!="symbol"?e+"":e,o),o);var n=(r,e,o)=>new Promise((m,l)=>{var a=t=>{try{s(o.next(t))}catch(i){l(i)}},B=t=>{try{s(o.throw(t))}catch(i){l(i)}},s=t=>t.done?m(t.value):Promise.resolve(t.value).then(a,B);s((o=o.apply(r,e)).next())});import{DBRole as h}from"./DBRole-D4u8HgHL.js";import{PageBaseGroupNew as c,GPNReturnObj as y,GPNReturnType as S}from"./PageBaseGroupNew-BOCbk3bG.js";import{GloComm as u}from"./GloComm-W7B2VZs4.js";import"./UAC-CQQW0w-B.js";import"./entry/index-B8LV66Yq-1711106914228.js";import"./vue-DQhlw3Fp.js";import"./antd-bxgYqXvL.js";import"./Map-B3DQZdLL.js";import"./Attrs-BA5LgYJz.js";import"./EnumLab-DyYKi7wT.js";import"./DataType-DAH1XG6G.js";import"./ParamUtils-CdePk7Gp.js";import"./SystemConfig-BIkSBShB.js";import"./bignumber-Di2xnmyd.js";import"./ParamsUtils-BD2HO9t6.js";import"./Attr-DeGrIgTa.js";import"./RefMethod-pkK99_Sa.js";import"./Config-B_WBn3-T.js";import"./SearchNormal-Cv50DGCi.js";import"./SearchFKEnum-VUpekO6r.js";import"./Glo-Cc8NRwXN.js";import"./EnMapExt-25wET449.js";import"./EntityMyPK-mZ7_lwI_.js";import"./Entities-B_wY8bsy.js";import"./Group-D-E0jV6Y.js";import"./Page-VNcEBa-D.js";import"./EnumLab-mdeofZu2.js";import"./FrmTrack-FrdbTF7t.js";import"./DBAccess-5fTp1u51.js";class W extends c{constructor(){super("GPN_DBRole");p(this,"DeptLeader",`
+  #### 帮助
+  - 部门负责人的数据存储在:  Port_Dept.Leader字段
+`);p(this,"None",`
+  #### 帮助
+  - 控制的内容为,列表查看权限控制.
+  - 数据权限的控制方式有菜单栏里几种.
+  #### 控制解析规则.
+  1. 首先判断当前登录人员是否有查看全局的权限?
+  1. 其次判断按部门权限.
+  1. 最后判断人员权限.
+  #### 可以查看全部数据的权限规则
+  1. 控制权限数据为 0 条记录.
+  1. 按照岗位，部门判断有任何一个条件成立.
+`);this.ForEntityClassID="TS.CCBill.DBRole",this.PageTitle="数据权限规则"}GenerSorts(){return n(this,null,function*(){return Promise.resolve([])})}Init(){return n(this,null,function*(){this.AddGroup("A","数据权限规则"),this.AddBlank("SelfOnly","只能查看自己创建的数据",this.None),this.AddBlank("DeptOnly","本部门的人员可以查看本部门的数据",this.None),this.AddBlank("DeptLeader","部门负责人可以查看本部门的数据",this.DeptLeader),this.AddBlank("ByStations","指定岗位下的人员可以查看全部数据",this.None),this.AddBlank("ByDepts","指定部门下的人员可以查看编辑数据全部数据",this.None),this.AddBlank("ByEmps","指定人员可以查看编辑数据全部数据",this.None),this.AddIcon("SelfOnly","icon-user"),this.AddIcon("ByEmps","icon-user-follow"),this.AddIcon("ByDepts","icon-people"),this.AddIcon("ByStations","icon-people"),this.AddIcon("DeptLeader","icon-user-following")})}Save_TextBox_X(o,m,l,a,B){return n(this,null,function*(){const s=this.RequestVal("RefPKVal"),t=new h;if(t.MyPK=s+"_"+o+"_DBList",(yield t.RetrieveFromDBSources())==1){alert("该选项【"+t.MyPK+"】已经存在,请点击修改.");return}t.FrmID=s,t.MarkID=o,t.DBRole="DBList",t.MarkName=this.GetPageName(o),t.Docs="无";let i="TS.CCBill.DBRole";return o=="ByStations"&&(i="TS.CCBill.DBRoleStation"),o=="ByDepts"&&(i="TS.CCBill.DBRoleDept"),o=="ByEmps"&&(i="TS.CCBill.DBRoleEmp"),t.SetPara("EnName",i),yield t.Insert(),new y(S.GoToUrl,u.UrlEn(i,t.MyPK))})}}export{W as GPN_DBRole};

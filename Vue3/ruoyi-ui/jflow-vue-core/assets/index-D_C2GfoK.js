@@ -1,1 +1,0 @@
-import{w as o}from"./entry/index-BPOj_xeY-1710129341684.js";import{_ as r}from"./Description.vue_vue_type_script_lang-B99AQkMY.js";import{useDescription as a}from"./useDescription-D8SfNeUu.js";import"./vue-B0MSvQD-.js";import"./antd-VpienqVS.js";const s=o(r);export{s as Description,a as useDescription};

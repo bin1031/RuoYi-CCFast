@@ -1,1 +1,0 @@
-import{n as i,o as s,p as o,q as n,r as p}from"./entry/index-BPOj_xeY-1710129341684.js";import{c as e}from"./_createAssigner-UVKQ9Gzf.js";var f=Object.prototype,y=f.hasOwnProperty,O=e(function(t,a){if(i(a)||s(a)){o(a,n(a),t);return}for(var r in a)y.call(a,r)&&p(t,r,a[r])});export{O as a};

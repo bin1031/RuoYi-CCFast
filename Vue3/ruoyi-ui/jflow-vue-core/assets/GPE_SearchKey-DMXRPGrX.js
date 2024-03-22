@@ -1,0 +1,14 @@
+var m=Object.defineProperty;var e=(i,r,t)=>r in i?m(i,r,{enumerable:!0,configurable:!0,writable:!0,value:t}):i[r]=t;var o=(i,r,t)=>(e(i,typeof r!="symbol"?r+"":r,t),t);import{F as s}from"./FrmDict-Bamgmba7.js";import{PageBaseGroupEdit as n}from"./PageBaseGroupEdit-BS6iQcqG.js";import"./EntityNoName-BfU375Wb.js";import"./DataType-DAH1XG6G.js";import"./entry/index-B8LV66Yq-1711106914228.js";import"./vue-DQhlw3Fp.js";import"./antd-bxgYqXvL.js";import"./ParamUtils-CdePk7Gp.js";import"./SystemConfig-BIkSBShB.js";import"./bignumber-Di2xnmyd.js";import"./ParamsUtils-BD2HO9t6.js";import"./Entities-B_wY8bsy.js";import"./UAC-CQQW0w-B.js";import"./Map-B3DQZdLL.js";import"./Attrs-BA5LgYJz.js";import"./EnumLab-DyYKi7wT.js";import"./Attr-DeGrIgTa.js";import"./RefMethod-pkK99_Sa.js";import"./Config-B_WBn3-T.js";import"./SearchNormal-Cv50DGCi.js";import"./SearchFKEnum-VUpekO6r.js";import"./Glo-Cc8NRwXN.js";import"./EnMapExt-25wET449.js";import"./FrmAdm-CbTLcyDM.js";import"./MapData-tZsSf4J0.js";import"./EnumLab-s73159Ri.js";import"./GloComm-W7B2VZs4.js";import"./FrmTrack-FrdbTF7t.js";import"./DBAccess-5fTp1u51.js";import"./EntityMyPK-mZ7_lwI_.js";import"./SysEvent-DZMbma8h.js";import"./Collection-CzAMeGWV.js";import"./PG_Group2Method-B4xEoRv1.js";import"./PageBasePanelGroup-BCBXJEDz.js";import"./PageBaseGroupNew-BOCbk3bG.js";import"./Group-D-E0jV6Y.js";import"./Page-VNcEBa-D.js";import"./EnumLab-mdeofZu2.js";import"./GroupMethod-pDkXM1Wo.js";import"./PCenter-BB9kWRUk.js";import"./PowerCenter-BACYOgJE.js";import"./Method-oc0T3bcg.js";import"./SearchFKEnum-BwqrN6zE.js";import"./GPE_ActiveDDL-BffXl0yz.js";import"./MapExt-lF73L-GZ.js";import"./MapAttr-D95kUl-i.js";import"./Events-BFY56zvK.js";import"./SFTable-C-uGSGg9.js";import"./SFDBSrc-DogFmeGs.js";import"./BSEntity-NhA5yziU.js";import"./GPEActiveDDLSFTable-CX3QTwhE.js";import"./GPEActiveDDLSelfSetting-DcKPCdcm.js";import"./Help-B-ydULcp.js";import"./GPE_AutoFullDLL-C6cz3GO_.js";import"./GPEAutoFullDLL-DmG5azLr.js";import"./GPEAutoFullDDLSFTable-CyHym_lt.js";import"./DBRole-D4u8HgHL.js";import"./RecReadonly-iYJ92sJE.js";import"./GPE_FrmType-B-JnfJcU.js";class ur extends n{constructor(){super("GPE_SearchKey");o(this,"Desc0",`
+  #### 帮助
+  - 关键字查询是接受用户输入一个关键字，在整个报表的显示列中使用like查询(外键、枚举、数值类型的除外)
+  - 关键字搜索提示, 默认为:请输入关键字...
+  #### 效果图
+  -  ![输入图片说明](/src/resource/CCBill/SearchCond/SearchKey.png "屏幕截图.png")  
+ `);o(this,"Desc1",`
+  #### 帮助
+  - 选择特定字段，在报表中根据 like 模糊查询
+  #### 配置图
+  ![输入图片说明](/src/resource/CCBill/SearchCond/StringSearchKeysetting.png "屏幕截图.png")  
+  #### 效果图
+  ![输入图片说明](/src/resource/CCBill/SearchCond/StringSearchKey.png "屏幕截图.png")  
+  `);this.PageTitle="关键字查询"}AfterSave(t,p){if(t==p)return null}BtnClick(t,p,c){}Init(){this.entity=new s,this.KeyOfEn="IsSearchKey",this.AddGroup("A","关键字查询"),this.Blank("0","不设置","不设置"),this.Blank("1","全部关键字查询",this.Desc0)}}export{ur as GPE_SearchKey};

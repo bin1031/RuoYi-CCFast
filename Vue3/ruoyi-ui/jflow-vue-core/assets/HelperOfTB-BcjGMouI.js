@@ -1,0 +1,1 @@
+import{B as e}from"./entry/index-B8LV66Yq-1711106914228.js";const t={name:"HelperOfTB"};function o(_,n,c,l,p,s){return null}const r=e(t,[["render",o]]),f=Object.freeze(Object.defineProperty({__proto__:null,default:r},Symbol.toStringTag,{value:"Module"}));export{f as _};

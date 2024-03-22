@@ -1,0 +1,10 @@
+var m=(i,t,o)=>new Promise((n,u)=>{var a=r=>{try{s(o.next(r))}catch(p){u(p)}},l=r=>{try{s(o.throw(r))}catch(p){u(p)}},s=r=>r.done?n(r.value):Promise.resolve(r.value).then(a,l);s((o=o.apply(i,t)).next())});import{UAC as d}from"./UAC-CQQW0w-B.js";import{Map as g}from"./Map-B3DQZdLL.js";import{EntityMyPK as c,EntitiesMyPK as A}from"./EntityMyPK-mZ7_lwI_.js";import{a as e}from"./MapExt-lF73L-GZ.js";import"./entry/index-B8LV66Yq-1711106914228.js";import"./vue-DQhlw3Fp.js";import"./antd-bxgYqXvL.js";import"./Attrs-BA5LgYJz.js";import"./EnumLab-DyYKi7wT.js";import"./DataType-DAH1XG6G.js";import"./ParamUtils-CdePk7Gp.js";import"./SystemConfig-BIkSBShB.js";import"./bignumber-Di2xnmyd.js";import"./ParamsUtils-BD2HO9t6.js";import"./Attr-DeGrIgTa.js";import"./RefMethod-pkK99_Sa.js";import"./Config-B_WBn3-T.js";import"./SearchNormal-Cv50DGCi.js";import"./SearchFKEnum-VUpekO6r.js";import"./Glo-Cc8NRwXN.js";import"./EnMapExt-25wET449.js";import"./Entities-B_wY8bsy.js";import"./MapAttr-D95kUl-i.js";import"./Events-BFY56zvK.js";import"./SFTable-C-uGSGg9.js";import"./EntityNoName-BfU375Wb.js";import"./SFDBSrc-DogFmeGs.js";import"./BSEntity-NhA5yziU.js";class M extends c{constructor(t){super("TS.MapExt.RegularExpression"),t&&(this.MyPK=t)}get HisUAC(){const t=new d;return t.IsDelete=!0,t.IsUpdate=!0,t.IsInsert=!0,t}get EnMap(){const t=new g("Sys_MapExt","正则表达式");return t.AddMyPK(),t.AddTBString(e.FK_MapData,null,"表单ID",!0,!0,0,10,100),t.AddTBString(e.AttrOfOper,null,"字段ID",!0,!0,0,10,100),t.AddTBString(e.Tag6,null,"模式名称",!0,!0,0,10,100,!0),t.AddTBString(e.Tag,null,"事件类型",!0,!0,0,10,100,!1),t.AddTBString(e.Tag1,null,"事件名称",!0,!0,0,10,100,!1),t.AddTBString(e.Tag2,null,"提示信息",!0,!1,0,10,200,!0,`
+    #### 帮助
+    - 当验证不通过的时，提示的信息.
+    - 提示信息不要有特殊字符.
+    - 比如：电话号码输入不正确.
+    `),t.AddTBStringDoc(e.Doc,null,"表达式",!0,!1,!0,`
+    #### 帮助
+    - 输入正则表达式内容.
+    - 格式: xxewssssss
+    `),this._enMap=t,this._enMap}beforeInsert(){return m(this,null,function*(){return Promise.resolve(!0)})}}class Q extends A{get GetNewEntity(){return new M}constructor(){super()}}export{M as RegularExpression,Q as RegularExpressions};

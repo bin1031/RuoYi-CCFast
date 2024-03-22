@@ -1,1 +1,0 @@
-import{s as e}from"./entry/index-BPOj_xeY-1710129341684.js";import"./vue-B0MSvQD-.js";import"./antd-VpienqVS.js";function t(r){return e.get("/WF/API/Search_Emps",{params:{keyword:r}})}export{t as searchEmps};

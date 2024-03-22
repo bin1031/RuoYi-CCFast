@@ -1,0 +1,25 @@
+var x=Object.defineProperty;var f=(r,i,t)=>i in r?x(r,i,{enumerable:!0,configurable:!0,writable:!0,value:t}):r[i]=t;var m=(r,i,t)=>(f(r,typeof i!="symbol"?i+"":i,t),t);var h=(r,i,t)=>new Promise((p,e)=>{var d=o=>{try{n(t.next(o))}catch(l){e(l)}},E=o=>{try{n(t.throw(o))}catch(l){e(l)}},n=o=>o.done?p(o.value):Promise.resolve(o.value).then(d,E);n((t=t.apply(r,i)).next())});import{b as c,a}from"./MapExt-lF73L-GZ.js";import{PageBaseGroupEdit as w}from"./PageBaseGroupEdit-BS6iQcqG.js";import{LinkAttr as s}from"./LinkAttr-BQD6_AB_.js";import"./UAC-CQQW0w-B.js";import"./entry/index-B8LV66Yq-1711106914228.js";import"./vue-DQhlw3Fp.js";import"./antd-bxgYqXvL.js";import"./Map-B3DQZdLL.js";import"./Attrs-BA5LgYJz.js";import"./EnumLab-DyYKi7wT.js";import"./DataType-DAH1XG6G.js";import"./ParamUtils-CdePk7Gp.js";import"./SystemConfig-BIkSBShB.js";import"./bignumber-Di2xnmyd.js";import"./ParamsUtils-BD2HO9t6.js";import"./Attr-DeGrIgTa.js";import"./RefMethod-pkK99_Sa.js";import"./Config-B_WBn3-T.js";import"./SearchNormal-Cv50DGCi.js";import"./SearchFKEnum-VUpekO6r.js";import"./Glo-Cc8NRwXN.js";import"./EnMapExt-25wET449.js";import"./EntityMyPK-mZ7_lwI_.js";import"./Entities-B_wY8bsy.js";import"./MapAttr-D95kUl-i.js";import"./Events-BFY56zvK.js";import"./SFTable-C-uGSGg9.js";import"./EntityNoName-BfU375Wb.js";import"./SFDBSrc-DogFmeGs.js";import"./BSEntity-NhA5yziU.js";import"./Group-D-E0jV6Y.js";import"./EnumLab-mdeofZu2.js";import"./Page-VNcEBa-D.js";import"./Help-B-ydULcp.js";class $ extends w{constructor(){super("GPE_FieldNameLink");m(this,"Desc0",`
+  #### 帮助
+  - 定义: 对输入的字段进行详尽的描述，文字特别多，就需要此功能.
+  - 比如: 项目申报流程中，对项目的预期效益进行描述.
+  #### 效果图
+  - 暂无
+  `);m(this,"HelpInfo",`
+  #### 帮助 
+  - 请输入该字段的详细描述信息.
+  - 支持markdown 语法, 支持html.
+  #### 图例
+  - 暂无
+  #### 运行图
+  - 暂无
+  `);m(this,"UrlRightOpen",`
+  #### 帮助 
+  - 请输入该字段的详细描述信息.
+  - 格式: http://11.112.11.2/xx.do?DoType=xx&JinE=@JinE&BianHao=@BillNo
+  - 解析后的格式: http://11.112.11.2/xx.do?DoType=xx&JinE=123.99&BianHao=100-02
+  - 解析说明, @BillNo,@JinE 就是字段名. 解析的时候，会把字段名替换掉.
+  #### 图例
+  - 暂无
+  #### 运行图
+  - 暂无
+  `);this.PageTitle="字段名链接"}Init(){return h(this,null,function*(){this.entity=new c,this.KeyOfEn=a.DoWay,yield this.entity.InitDataForMapAttr("FieldNameLink",this.GetRequestVal("PKVal")),this.AddGroup("A","字段名链接"),this.Blank("0","禁用",this.Desc0),this.SingleTextArea("HelpInfo","弹出帮助信息",a.Doc,"请按照格式输入内容",this.HelpInfo),this.SingleTB("UrlRightOpen","侧滑弹出url",a.Doc,this.UrlRightOpen,"请输入url"),this.AddEntity("UrlOpen","模态弹窗",new s,this.UrlRightOpen,""),this.AddEntity("UrlWinOpen","新窗口弹出url",new s,this.UrlRightOpen,"")})}AfterSave(t,p){if(t==p)throw new Error("Method not implemented.")}BtnClick(t,p,e){if(t==p||t===e)throw new Error("Method not implemented.")}}export{$ as GPE_FieldNameLink};

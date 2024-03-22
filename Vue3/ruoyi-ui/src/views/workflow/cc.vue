@@ -4,14 +4,14 @@
 <script>
 import iFrame from "@/components/iFrame/index";
 import Cookies from "js-cookie";
-import {JFlowTokenKey} from "@/utils/auth";
+import {JFlowTokenKey,TokenKey} from "@/utils/auth";
 export default {
   name: "WFCC",
   components: { iFrame },
   data() {
     return {
       // url: `${process.env.VUE_APP_JFLOW_CORE_ADDR}/#/WF/GenerList?EnName=GL_CC`
-      url: `${process.env.VUE_APP_JFLOW_CORE_ADDR}/#/FEForward?action=GL_CC&token=${Cookies.get(JFlowTokenKey)}`
+      url: `${process.env.VUE_APP_JFLOW_CORE_ADDR}/#/FEForward?action=GL_CC&token=${Cookies.get(JFlowTokenKey)}&s_token=${Cookies.get(TokenKey)}`
     };
   },
 };
