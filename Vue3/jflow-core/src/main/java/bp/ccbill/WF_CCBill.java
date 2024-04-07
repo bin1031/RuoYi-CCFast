@@ -641,8 +641,6 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                 continue;
             if (item.getKeyOfEn().equals(refDictName) == true)
                 continue;
-
-
             switch (item.getKeyOfEn())
             {
                 case "FID":
@@ -691,6 +689,14 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         DataTable dt2d = bp.tools.PubGlo.DataTable2D(mydt);
         return bp.tools.Json.ToJson(dt2d);
     }
+    /// <summary>
+    /// 发起的单据
+    /// </summary>
+    /// <returns></returns>
+    public String DB_StartDicts()
+    {
+        return bp.tools.Json.ToJson(bp.ccbill.Dev2Interface.DB_StartDicts());
+    }
 
     /**
      * 创建空白的WorkID.
@@ -706,17 +712,6 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         }
         return String.valueOf(bp.ccbill.Dev2Interface.CreateBlankBillID(this.getFrmID(), WebUser.getNo(), null, PFrmID, Long.parseLong(PWorkID)));
     }
-
-    /**
-     *
-     * 发起的单据
-     * @return
-     */
-    public String DB_StartDicts()
-    {
-        return bp.tools.Json.ToJson(bp.ccbill.Dev2Interface.DB_StartDicts());
-    }
-
     /**
      * 返回单据的状态
      * @return
@@ -832,10 +827,38 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         ExecEvent.DoFrm(md, EventListFrm.SaveAfter, rpt, null);
         return "保存成功.";
     }
-    /// <summary>
-    /// 打印rtf @hongyan
-    /// </summary>
-    /// <returns></returns>
+
+    /**
+     * 设置归档
+     * @return
+     * @throws Exception
+     */
+    public String MyDict_FilingDone() throws Exception {
+        GEEntity rpt = new GEEntity(this.getFrmID(), this.getWorkID());
+        rpt.setOID(this.getWorkID());
+        rpt.SetValByKey("BillState", DictState.Filing.getValue()); //设置归档.
+        rpt.Update();
+        return "设置成功.";
+    }
+
+    /**
+     * 设置撤销归档 （状态改为编辑中）
+     * @return
+     * @throws Exception
+     */
+    public String MyDict_FilingDoneUn() throws Exception {
+        GEEntity rpt = new GEEntity(this.getFrmID(), this.getWorkID());
+        rpt.setOID(this.getWorkID());
+        rpt.SetValByKey("BillState", DictState.Editing.getValue()); //设置编辑中.
+        rpt.Update();
+        return "设置成功.";
+    }
+
+    /**
+     * 打印rtf @hongyan
+     * @return
+     * @throws Exception
+     */
     public String MyDict_PrintRTF() throws Exception {
         String frmID = this.GetRequestVal("FrmID");
         //方法ID.
@@ -1753,7 +1776,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             for (DataRow dr : dt.Rows)
             {
                 String markID = dr.getValue("MarkID").toString();
-                String strs = dr.getValue("Docs").toString();
+                String strs = ","+dr.getValue("Docs").toString()+",";
                 String sql = "";
                 //如果是部门.
                 if (markID.equals("ByDepts") == true)
@@ -1779,10 +1802,15 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                     {
                         String myNo = mydr.getValue("FK_Station").toString();
                         if (strs.contains("," + myNo + ",") == true)
-                        {
                             return true;
-                        }
                     }
+                }
+
+                //指定的人是否可以查看全部数据?.
+                if (markID.equals("ByEmps") == true)
+                {
+                    if (strs.contains("," + WebUser.getNo() + ",") == true)
+                        return true;
                 }
             }
         }
@@ -2629,7 +2657,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                 }
 
             }
-            DataTable dt = DBAccess.RunProcReturnTable(sql, paras);
+            DataTable dt = DBAccess._delRunProcReturnTable(sql, paras);
             dt.TableName = "DT";
             ds.Tables.add(dt); //把数据加入里面.
         }

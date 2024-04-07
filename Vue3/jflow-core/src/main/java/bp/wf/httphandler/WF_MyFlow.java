@@ -1132,6 +1132,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase
 		dt.Columns.Add("Oper");
 		dt.Columns.Add("Role", Integer.class);
 		dt.Columns.Add("Icon");
+		dt.Columns.Add("AtPara");
 
 
 			///#region 处理是否是加签，或者是否是会签模式.
@@ -1792,8 +1793,21 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase
 				dr.setValue("No", "DocWord");
 				dr.setValue("Name", btnLab.getOfficeBtnLab());
 				dr.setValue("Oper", "");
+				dr.setValue("AtPara","@OfficeFileType="+btnLab.GetValStrByKey(BtnAttr.OfficeFileType)+ "@OfficeBtnEnable=" + btnLab.GetValStrByKey(BtnAttr.OfficeBtnEnable));
+				//OfficeFileType 0-word 1-wps  OfficeBtnEnable 0-不可用 1-可编辑 2-不可编辑
 				dt.Rows.add(dr);
 			}
+
+			//公文版本
+			if(btnLab.getOfficeTrackEnalbe()){
+				dr = dt.NewRow();
+				dr.setValue("No", "OfficeTrackEnalbe");
+				dr.setValue("Name", btnLab.getOfficeTrackLab());
+				dr.setValue("Oper", "");
+				dt.Rows.add(dr);
+			}
+
+
 			boolean isMobile = this.GetRequestValBoolen("IsMobile");
 			if (isMobile == false && btnLab.getQRCodeRole() != 0)
 			{

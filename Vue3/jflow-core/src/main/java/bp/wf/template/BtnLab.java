@@ -565,6 +565,18 @@ public class BtnLab extends Entity
 	public final boolean getOfficeBtnEnable()  {
 		return this.GetValBooleanByKey(BtnAttr.OfficeBtnEnable);
 	}
+
+	/**
+	 * 是否启用公文版本
+	 * @return
+	 */
+	public final boolean getOfficeTrackEnalbe()  {return this.GetValBooleanByKey(BtnAttr.OfficeTrackEnalbe);}
+
+	/**
+	 * 公文版本
+	 * @return
+	 */
+	public final String getOfficeTrackLab()  {return this.GetValStringByKey(BtnAttr.OfficeTrackLab);}
 	public final int getOfficeBtnEnableInt()  {
 		return this.GetValIntByKey(BtnAttr.OfficeBtnEnable);
 	}
@@ -741,7 +753,8 @@ public class BtnLab extends Entity
 		map.AddDDLSysEnum(BtnAttr.OfficeFileType, 0, "文件类型", true, true, BtnAttr.OfficeFileType, "@0=word文件@1=WPS文件", false);
 
 		map.AddDDLSysEnum(BtnAttr.OfficeBtnLocal, 0, "按钮位置", true, true, BtnAttr.OfficeBtnLocal, "@0=工具栏上@1=表单标签(divID=GovDocFile)", false);
-
+		map.AddTBString(BtnAttr.OfficeTrackLab, "公文版本", "公文版本", true, false, 0, 50, 10);
+		map.AddBoolean(BtnAttr.OfficeTrackEnalbe, false, "是否启用", true, true);
 			///#endregion 公文相关.
 
 		//map.AddTBString(BtnAttr.OfficeBtnLab, "公文主文件", "公文按钮标签", true, false, 0, 50, 10);

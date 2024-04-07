@@ -92,6 +92,16 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		}
 		return "0";
 	}
+	public final String GetPasswordEncryptionType()
+	{
+		Object  type= SystemConfig.getAppSettings().get("IsPasswordEncryptionType");
+		return type==null?"0":type.toString();
+	}
+	public final String GetIsEncryptionKey()
+	{
+		Object  type= SystemConfig.getAppSettings().get("IsEncryptionKey");
+		return type==null?"74749f4bfb0c13f41df4ff6beeef183a":type.toString();
+	}
 	/** 
 	 系统信息
 	 
@@ -446,8 +456,10 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 						return "err@该用户已经被禁用.";
 					}
 				}
-				token = Dev2Interface.Port_GenerToken(emp.getNo(),"PC");
+				//先登录再获取Token.
 				Dev2Interface.Port_Login(emp.getUserID());
+				token = Dev2Interface.Port_GenerToken(emp.getNo(),"PC");
+
 
 				//HttpContextHelper.RedisUtils.SetInHash(SystemConfig.RedisCacheKey("WebUser"), "WebUser_" + token, token);
 

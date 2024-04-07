@@ -1,6 +1,7 @@
 package bp.cloud;
 
 import bp.da.*;
+import bp.tools.BCryptUtils;
 import bp.web.*;
 import bp.wf.*;
 import bp.difference.*;
@@ -85,8 +86,12 @@ public class Dev2Interface
 			emp.DirectInsert();
 
 			String pass = SystemConfig.getUserDefaultPass();
-			if (SystemConfig.getIsEnablePasswordEncryption() == true)
-				pass = bp.tools.MD5Utill.MD5Encode(pass, "UTF8");//bp.tools.Encodes.encodeBase64(pass);
+			//MD5
+			if (SystemConfig.getIsPasswordEncryptionType().equals("1")){
+				pass = bp.tools.MD5Utill.MD5Encode(pass, "UTF8");
+			}if (SystemConfig.getIsPasswordEncryptionType().equals("2")){ //BCrypt加密类型
+			    pass =  BCryptUtils.hashpw(pass);
+		    }
 			DBAccess.RunSQL("UPDATE Port_Emp SET Pass='" + pass + "' WHERE No='" + orgNo + "_" + orgNo +"'");
 
 				///#endregion 创建组织.

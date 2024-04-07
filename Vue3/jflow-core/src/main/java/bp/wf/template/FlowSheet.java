@@ -419,7 +419,13 @@ public class FlowSheet extends EntityNoName
 
 				gwl.setNodeID(ndFrom);
 				gwl.setNodeName(ndFromT);
-				gwl.setItIsPass(true);
+				if (gwf.getNodeID() == backToNodeID){
+					gwl.setItIsPass(false);
+				}
+				else {
+					gwl.setItIsPass(true);
+				}
+
 				if (gwl.getNodeID() == backToNodeID)
 				{
 					if(DataType.IsNullOrEmpty(empNo) == false){
@@ -452,8 +458,7 @@ public class FlowSheet extends EntityNoName
 				gwl.setDeptNo(deptNo);
 				gwl.setDeptName(deptName);
 
-				if (gwl.getItIsPass()== false)
-					todoEmps += emp.getUserID() + "," + emp.getName() + ";";
+				todoEmps += emp.getUserID() + "," + emp.getName() + ";";
 				num++;
 
 				gwl.setSDT(dr.getValue("RDT").toString());
@@ -497,7 +502,7 @@ public class FlowSheet extends EntityNoName
 			String sqls = "";
 			sqls += "@UPDATE " + fl.getPTable() + " SET WFState=" + WFState.Complete.getValue() + " WHERE OID=" + workid;
 			DBAccess.RunSQLs(sqls);
-			return "<font color=red>会滚期间出现错误</font><hr>" + ex.getMessage();
+			return "<font color=red>回滚期间出现错误</font><hr>" + ex.getMessage();
 		}
 	}
 	/** 

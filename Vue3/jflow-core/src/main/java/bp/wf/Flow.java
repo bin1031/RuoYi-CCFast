@@ -682,6 +682,9 @@ public class Flow extends bp.en.EntityNoName
 					rpt.setWFState(bp.wf.WFState.forValue(0));
 					rpt.setFlowEndNode(nd.getNodeID());
 					rpt.setFlowStarter(WebUser.getNo());
+					AtPara ap = new AtPara();
+					ap.SetVal("RDT", DataType.getCurrentDateTimess());
+				//	rpt.setAtPara(ap.GenerAtParaStrs());
 					rpt.InsertAsOID(wk.getOID());
 					//if (rpt.getEnMap().getPhysicsTable().equals(wk.getEnMap().getPhysicsTable()) == true)
 					//{
@@ -1346,7 +1349,10 @@ public class Flow extends bp.en.EntityNoName
 		{
 			wk.SetValByKey(GERptAttr.BillNo, rpt.getBillNo());
 		}
-
+		if (rpt.getEnMap().getAttrs().contains("AtPara") == true)
+		{
+			//wk.SetValByKey(GERptAttr.AtPara, rpt.getAtPara());
+		}
 		wk.setFID(0);
 		wk.Update();
 
@@ -2495,6 +2501,7 @@ public class Flow extends bp.en.EntityNoName
 
 		Flow fl = new Flow(this.getNo());
 		DataTable dtFlow = fl.ToDataTableField("WF_Flow");
+		dtFlow.Rows.get(0).setValue("FlowMark","");
 		dtFlow.TableName = "WF_Flow";
 		ds.Tables.add(dtFlow);
 
@@ -4513,6 +4520,38 @@ public class Flow extends bp.en.EntityNoName
 
 		//DataSet ds = this.GenerFlowXmlTemplete();
 		//return "001";
+	}
+
+	/**
+	 * 检查流程标记是否重复
+	 * @param mark
+	 * @param flowNo
+	 * @return
+	 */
+	public String CheckFlowMark(String mark,String flowNo) throws Exception {
+		this.setFlowMark(mark);
+		this.setNo(flowNo);
+		String sql = "";
+		if (bp.difference.SystemConfig.getCCBPMRunModel()  == CCBPMRunModel.Single)
+			sql = "SELECT No,Name FROM WF_Flow WHERE   FlowMark='" + this.getFlowMark() + "' AND No!='" + this.getNo() + "' AND PTable!='"+this.getPTable()+"'";
+		else
+			sql = "SELECT No,Name FROM WF_Flow WHERE OrgNo='" + WebUser.getOrgNo() + "' AND FlowMark='" + this.getFlowMark() + "' AND No!='" + this.getNo() + "' AND PTable!='"+this.getPTable()+"'";
+
+		DataTable dt = DBAccess.RunSQLReturnTable(sql);
+
+		if (dt.Rows.size() >= 1)
+		{
+			String msg = "";
+			for (DataRow dr : dt.Rows)
+			{
+				msg += " FlowNo=" + dr.getValue("No").toString() + " FlowName=" + dr.getValue("Name").toString() + "";
+			}
+
+			return "err@如下流程标记与此重复:" + msg;
+		}
+
+
+		return "info@流程标记无重复.";
 	}
 	public String ClearStartFlows()
 	{

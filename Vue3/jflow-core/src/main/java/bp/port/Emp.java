@@ -7,6 +7,7 @@ import bp.en.Map;
 import bp.en.Map;
 import bp.sys.*;
 import bp.sys.base.Glo;
+import bp.tools.*;
 import bp.web.*;
 
 import java.io.*;
@@ -145,7 +146,20 @@ public class Emp extends EntityNoName {
      * @return 是否匹配成功
      */
     public final boolean CheckPass(String pass) throws Exception {
-        if (this.getPass().toLowerCase().equals(pass.toLowerCase()) == true) {
+        Object  type= SystemConfig.getAppSettings().get("IsPasswordEncryptionType");
+        String  key= SystemConfig.getAppSettings().get("IsEncryptionKey").toString();
+        String sqlPass=this.getPass();
+        pass= AesEncodeUtil.decryptAES(pass, key);
+        //BCrypt加密类型
+        if(type!=null &&  type.toString().equals("2")){
+            Boolean rt=BCryptUtils.checkpw(pass,sqlPass);
+            return rt;
+        }
+        //MD5加密类型
+        if(type!=null &&  type.toString().equals("1")){
+            pass= MD5Utill.MD5Encode(pass, "UTF8");
+        }
+        if (sqlPass.equals(pass) == true) {
             return true;
         }
         return false;
@@ -668,7 +682,18 @@ public class Emp extends EntityNoName {
         if (pass1.equals(pass2)==false)
             return "err@两次密码不一致.";
 
-        DBAccess.RunSQL("UPDATE Port_Emp SET Pass='"+ pass2 + "' WHERE No='"+this.getNo()+"'");
+        Object  type= SystemConfig.getAppSettings().get("IsPasswordEncryptionType");
+        String  key= SystemConfig.getAppSettings().get("IsEncryptionKey").toString();
+        pass1= AesEncodeUtil.decryptAES(pass1, key);
+        //BCrypt加密类型
+        if(type!=null &&  type.toString().equals("2")){
+            pass1=BCryptUtils.hashpw(pass1);
+        }
+        //MD5加密类型
+        if(type!=null &&  type.toString().equals("1")){
+            pass1= MD5Utill.MD5Encode(pass1, "UTF8");
+        }
+        DBAccess.RunSQL("UPDATE Port_Emp SET Pass='"+ pass1 + "' WHERE No='"+this.getNo()+"'");
 
         return "执行成功.";
     }

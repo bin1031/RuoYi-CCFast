@@ -932,7 +932,10 @@ public class CCFlowAPI
 			}
 			else
 			{
+				//退回消息提示
 				myds.Tables.add(GetFlowAlertMsg(gwf, nd, fk_flow, realWorkID, fid));
+				//催办消息提示
+				myds.Tables.add(GetFlowPressMsg(gwf));
 			}
 
 				///#endregion
@@ -977,6 +980,32 @@ public class CCFlowAPI
 		} 
 	}
 
+	/**
+	 * 获取流程催办消息
+	 * @param gwf
+	 * @return
+	 */
+	public static DataTable GetFlowPressMsg(GenerWorkFlow gwf)
+	{
+		DataTable dtPree = new DataTable();
+		dtPree.TableName = "PressMsg";
+		dtPree.Columns.Add("Title", String.class);
+		dtPree.Columns.Add("Msg", String.class);
+
+		DataRow drMsg = null;
+		String sqlPress = "SELECT MobileInfo FROM Sys_SMS WHERE MsgType='DoPress' AND WorkID=" + gwf.getWorkID() + "  AND IsAlert=0 Order By RDT DESC";
+		DataTable dtPress = DBAccess.RunSQLReturnTable(sqlPress);
+		if (dtPress.Rows.size() > 0)
+		{
+			drMsg = dtPree.NewRow();
+			drMsg.setValue("Title", "催办信息");
+			drMsg.setValue("Msg", dtPress.Rows.get(0).getValue(0).toString());
+			dtPree.Rows.add(drMsg);
+			DBAccess.RunSQL("UPDATE Sys_SMS SET IsAlert=1  WHERE MsgType='DoPress' AND WorkID=" + gwf.getWorkID() + "  AND IsAlert=0");
+		}
+
+		return dtPree;
+	}
 
 	public static DataTable GetFlowAlertMsg(GenerWorkFlow gwf, Node nd, String fk_flow, long workID, long fid) throws Exception {
 		String sql = "";
@@ -1184,20 +1213,20 @@ public class CCFlowAPI
 				break;
 		}
 		//获取催办信息
-		PushMsgs pms = new PushMsgs();
-		if (pms.Retrieve(PushMsgAttr.NodeID, gwf.getNodeID(), PushMsgAttr.EventNo, EventListNode.PressAfter, null) > 0)
-		{
-			String sqlPress = "SELECT MobileInfo FROM Sys_SMS WHERE MsgType='DoPress' AND WorkID=" + gwf.getWorkID() + "  AND IsAlert=0 Order By RDT DESC";
-			DataTable dtPress = DBAccess.RunSQLReturnTable(sqlPress);
-			if (dtPress.Rows.size() > 0)
-			{
-				drMsg = dtAlert.NewRow();
-				drMsg.setValue("Title", "催办信息");
-				drMsg.setValue("Msg", dtPress.Rows.get(0).getValue(0).toString());
-				dtAlert.Rows.add(drMsg);
-			}
-			DBAccess.RunSQL("UPDATE Sys_SMS SET IsAlert=1  WHERE MsgType='DoPress' AND WorkID=" + gwf.getWorkID() + "  AND IsAlert=0");
-		}
+		//PushMsgs pms = new PushMsgs();
+		//if (pms.Retrieve(PushMsgAttr.NodeID, gwf.getNodeID(), PushMsgAttr.EventNo, EventListNode.PressAfter, null) > 0)
+		//{
+		//	String sqlPress = "SELECT MobileInfo FROM Sys_SMS WHERE MsgType='DoPress' AND WorkID=" + gwf.getWorkID() + "  AND IsAlert=0 Order By RDT DESC";
+		//	DataTable dtPress = DBAccess.RunSQLReturnTable(sqlPress);
+		//	if (dtPress.Rows.size() > 0)
+		//	{
+		//		drMsg = dtAlert.NewRow();
+		//		drMsg.setValue("Title", "催办信息");
+		//		drMsg.setValue("Msg", dtPress.Rows.get(0).getValue(0).toString());
+		//		dtAlert.Rows.add(drMsg);
+		//	}
+		//	DBAccess.RunSQL("UPDATE Sys_SMS SET IsAlert=1  WHERE MsgType='DoPress' AND WorkID=" + gwf.getWorkID() + "  AND IsAlert=0");
+		//}
 		//拒绝挂起
 		String sqlRejectHungup = "SELECT MobileInfo FROM Sys_SMS WHERE MsgType='RejectHungup' and WorkID=" + gwf.getWorkID() + "  AND IsAlert=0";
 		DataTable dtRejectHungup = DBAccess.RunSQLReturnTable(sqlRejectHungup);

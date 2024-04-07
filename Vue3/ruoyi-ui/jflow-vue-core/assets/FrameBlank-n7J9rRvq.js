@@ -1,1 +1,0 @@
-import{d as e,Z as o,a0 as a}from"./vue-DQhlw3Fp.js";import{B as n}from"./entry/index-B8LV66Yq-1711106914228.js";import"./antd-bxgYqXvL.js";const r=e({name:"FrameBlank"});function t(s,c,m,p,f,i){return o(),a("div")}const B=n(r,[["render",t]]);export{B as default};

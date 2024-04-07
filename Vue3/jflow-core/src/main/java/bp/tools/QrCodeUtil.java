@@ -27,7 +27,7 @@ public class QrCodeUtil {
             File file = new File(path, fileName);
             if (file.exists() || ((file.getParentFile().exists() || file.getParentFile().mkdirs()) && file.createNewFile())) {
                 writeToFile(bitMatrix, ext, file);
-                System.out.println("搞定：" + file);
+                //System.out.println("搞定：" + file);
             }
  
         } catch (Exception e) {

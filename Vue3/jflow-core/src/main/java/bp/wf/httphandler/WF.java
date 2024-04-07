@@ -20,6 +20,38 @@ import java.io.*;
 
 public class WF extends bp.difference.handler.DirectoryPageBase
 {
+
+	///#region 确认&未确认工作.
+
+	/**
+	 * 已经确认的工作. GL_TodolistConfimTrue
+	 * @return
+	 */
+	public String Confim_True_Init() throws Exception {
+		return bp.tools.Json.ToJson(Dev2Interface.DB_Todolist_Confim(true));
+	}
+
+	/**
+	 * 未确认的工作:GL_TodolistConfimFalse
+	 * @return
+	 */
+	public String Confim_False_Init() throws Exception {
+		return bp.tools.Json.ToJson(Dev2Interface.DB_Todolist_Confim(false));
+	}
+
+	/**
+	 * 执行批量移交
+	 * @return
+	 * @throws Exception
+	 */
+	public String Batch_Shift() throws Exception {
+		String fromOneUserNo = this.GetRequestVal("FromOneUserNo");
+		String flowNos = this.GetRequestVal("FlowNos");
+		String toOneUserNo = this.GetRequestVal("ToOneUserNo");
+		return Dev2Interface.Flow_Batch_Shift(fromOneUserNo, flowNos, toOneUserNo);
+	}
+    ///#endregion 确认&未确认工作.
+
 	public final String DealErrInfo_Save()
 	{
 		return "";

@@ -43,6 +43,26 @@ import java.util.List;
  * 表单功能界面
  */
 public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
+    /**
+     * 根据拼音
+     * @return
+     */
+    public String FrmAPI_GenerMyDataType() throws Exception {
+        ArrayList<String> arrayList = new ArrayList<>() ;
+        arrayList.add(this.GetRequestVal("name"));
+        return bp.sys.CCFormAPI.GenerDataTypeByCHName(arrayList);
+    }
+
+    /**
+     * 根据中文字段名获得
+     * @return
+     */
+    public String FrmAPI_GenerFieldEndInfo() throws Exception {
+        ArrayList<String> arrayList = new ArrayList<>();
+        arrayList.add(this.GetRequestVal("name"));
+        return bp.sys.CCFormAPI.GenerFildEndInfoByCHName(arrayList);
+    }
+
     ///#region 多附件.
 
     /**
@@ -3882,7 +3902,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                     if (SystemConfig.getFTPServerType().equals("FTP")) {
 
                         FtpUtil ftpUtil = bp.wf.Glo.getFtpUtil();
-
+                        ftpUtil.openConnection();
                         ftpUtil.changeWorkingDirectory(workDir, true);
 
                         // 把文件放在FTP服务器上去.

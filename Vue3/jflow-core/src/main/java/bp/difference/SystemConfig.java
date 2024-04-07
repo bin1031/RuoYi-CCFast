@@ -8,6 +8,7 @@ import bp.da.*;
 import bp.difference.handler.CommonUtils;
 import bp.sys.CCBPMRunModel;
 import bp.sys.OSModel;
+import bp.tools.AesEncodeUtil;
 import org.slf4j.LoggerFactory;
 import org.apache.commons.io.IOUtils;
 import org.springframework.boot.system.ApplicationHome;
@@ -376,6 +377,10 @@ public class SystemConfig {
 					throw new RuntimeException("读取配置文件失败", e);
 				}
 			}
+			_CS_AppSettings.forEach((k,v) -> {
+				v=AesEncodeUtil.decEnvValue(v.toString());
+				_CS_AppSettings.put(k,v);
+			});
 			return _CS_AppSettings;
 		}
 
@@ -1224,17 +1229,28 @@ public class SystemConfig {
 		}
 		return true;
 	}
-	public static String getPasswordEncryptionType(){
-		if (DataType.IsNullOrEmpty(SystemConfig.getAppSettings().get("PasswordEncryptionType")) == false) {
-			return (String) SystemConfig.getAppSettings().get("PasswordEncryptionType");
+	/**
+	 * 加密方式
+	 *
+	 */
+	public static String getIsPasswordEncryptionType() {
+		String s = (String) ((SystemConfig.getAppSettings().get("IsPasswordEncryptionType") instanceof String)
+				? SystemConfig.getAppSettings().get("IsPasswordEncryptionType") : null);
+		if (s == null ) {
+			return "0";
 		}
-		return "0";
+		return s;
 	}
+
+
 	public static String getHostURL() {
 		if (DataType.IsNullOrEmpty(SystemConfig.getAppSettings().get("HostURL")) == false) {
 			return (String) SystemConfig.getAppSettings().get("HostURL");
 		}
 		return getHostURLOfBS();
+	}
+	public static String getHostURLVue3() {
+		return SystemConfig.GetValByKey("HostURLVue3", "http://127.0.0.1:3000");
 	}
 	public static String getAPIHostURL() {
 		return getAppSettings().get("APIHostURL").toString();

@@ -1259,7 +1259,8 @@ public class Cond extends EntityMyPK
 				GenerWorkerLists gwls = new GenerWorkerLists();
 				i = gwls.Retrieve(GenerWorkerListAttr.WorkID,this.getWorkID(),GenerWorkerListAttr.FK_Node,specOperPara);
 				if(i == 0)
-					throw new RuntimeException("err@不可能出现的错误");
+					sts.Retrieve("FK_Emp", gwl.getEmpNo(),"FK_Dept",WebUser.getDeptNo());
+				//	throw new RuntimeException("err@不可能出现的错误");
 				gwl = (GenerWorkerList) gwls.get(0);
 				if(specOperWay == 10)
 					sts.Retrieve("FK_Emp", gwl.getEmpNo(),"FK_Dept",gwl.getDeptNo());

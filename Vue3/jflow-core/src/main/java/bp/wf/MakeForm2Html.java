@@ -269,21 +269,32 @@ public class MakeForm2Html
 									String src = SystemConfig.getHostURL() + "/DataUser/Siganture/";
 									text = "<img src='" + src + SigantureNO + ".jpg' title='" + SigantureNO + "' onerror='this.src=\"" + src + "Siganture.jpg\"' style='height:50px;'  alt='图片丢失' /> ";
 								} else if (attr.getUIContralType() == UIContralType.SignCheck)//是不是签批字段
-							{
-								//获取当前节点的审核意见
-								DataTable mydt = GetWorkcheckInfoByNodeIDs(dt, en.GetValStrByKey(attr.getKeyOfEn()));
-								text = "<div style='min-height:17px;'>";
-								text += "<table style='width:100%'><tbody>";
-								for (DataRow dr : mydt.Rows)
 								{
-									text += "<tr><td style='border: 1px solid #D6DDE6;'>";
-									text += "<div style='word-wrap: break-word;line-height:20px;padding:5px;padding-left:50px;'><font color='#999'>" + dr.getValue(1).toString() + "</font></div>";
-									text += "<div style='text-align:right;padding-right:5px'>" + dr.getValue(3).toString() + "(" + dr.getValue(2).toString() + ")</div>";
-									text += "</td></tr>";
-								}
-								text += "</tbody></table></div>";
-							} else
+									//获取当前节点的审核意见
+									DataTable mydt = GetWorkcheckInfoByNodeIDs(dt, en.GetValStrByKey(attr.getKeyOfEn()));
+									text = "<div style='min-height:17px;'>";
+									text += "<table style='width:100%'><tbody>";
+									for (DataRow dr : mydt.Rows)
+									{
+										text += "<tr><td style='border: 1px solid #D6DDE6;'>";
+										text += "<div style='word-wrap: break-word;line-height:20px;padding:5px;padding-left:50px;'><font color='#999'>" + dr.getValue(1).toString() + "</font></div>";
+										text += "<div style='text-align:right;padding-right:5px'>" + dr.getValue(3).toString() + "(" + dr.getValue(2).toString() + ")</div>";
+										text += "</td></tr>";
+									}
+									text += "</tbody></table></div>";
+								} else
 									text = en.GetValStrByKey(attr.getKeyOfEn());
+
+								String ctrlType = attr.getatPara().GetValStrByKey("CtrlType");
+								//如果是关联流程
+								if (!DataType.IsNullOrEmpty(ctrlType) && "FlowRefLink".equals(ctrlType))
+								{
+
+									text = en.GetValStrByKey(attr.getKeyOfEn());
+									text = text.split("[,]")[0].split("=")[1];
+
+								}
+
 								if (attr.getTextModel() == 3)
 									text = text.replace("white-space: nowrap;", "");
 
@@ -592,14 +603,8 @@ public class MakeForm2Html
 				FrmAttachmentDBs athDBs = bp.wf.CCFormAPI.GenerFrmAttachmentDBs(ath, (new Long(workid)).toString(), ath.getMyPK(), workid);
 
 
-				if (ath.getUploadType() == AttachmentUploadType.Single)
-				{
-					// 单个文件
-					//sb.append("<tr><td colspan=4>单附件没有转化:" + ath.getMyPK() + "</td></td>");
-					continue;
-				}
-
-				if (ath.getUploadType() == AttachmentUploadType.Multi)
+			 
+				if (ath.getUploadType() == AttachmentUploadType.Multi || ath.getUploadType() == AttachmentUploadType.Single )
 				{
 					sb.append("<tr><td valign=top colspan=4 >");
 					sb.append("<ul>");

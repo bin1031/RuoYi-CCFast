@@ -555,7 +555,7 @@ public class FlowExt extends EntityNoName
 		rm.Icon = "../../WF/Img/Btn/Back.png";
 		rm.ClassMethodName = this.toString() + ".DoRebackFlowData()";
 		// rm.Warning = "您确定要回滚它吗？";
-		rm.getHisAttrs().AddTBInt("workid", 0, "请输入要会滚WorkID", true, false);
+		rm.getHisAttrs().AddTBInt("workid", 0, "请输入要回滚的WorkID", true, false);
 		rm.getHisAttrs().AddTBInt("nodeid", 0, "回滚到的节点ID", true, false);
 		rm.getHisAttrs().AddTBString("note", null, "回滚原因", true, false, 0, 600, 200);
 		rm.Icon = "icon-briefcase";
@@ -1278,7 +1278,7 @@ public class FlowExt extends EntityNoName
 			String sqls = "";
 			sqls += "@UPDATE " + fl.getPTable() + " SET WFState=" + WFState.Complete.getValue() + " WHERE OID=" + workid;
 			DBAccess.RunSQLs(sqls);
-			return "<font color=red>会滚期间出现错误</font><hr>" + ex.getMessage();
+			return "<font color=red>回滚期间出现错误</font><hr>" + ex.getMessage();
 		}
 	}
 

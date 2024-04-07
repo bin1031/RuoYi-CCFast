@@ -886,6 +886,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
                 //sql =
                 //    "SELECT wgwf.Starter,wgwf.StarterName,wgwf.RDT,wgwf.WFSta,wgwf.WFState FROM WF_GenerWorkFlow wgwf WHERE wgwf.WorkID = " +
                 //    workid;
+                String rptTable = "ND" + Integer.parseInt(fk_flow)+"rpt" ;
                 sql = "SELECT wgwf.Starter as \"Starter\","
                         + "        wgwf.StarterName as \"StarterName\","
                         + "        wgwf.RDT as \"RDT\","
@@ -902,12 +903,14 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
                         + "        wgwf.WorkID as \"WorkID\","
                         + "        wgwf.NodeName as \"NodeName\","
                         + "        wf.Name  as   \"FlowName\""
+                        + "        ,rpt.AtPara"
                         + " FROM   WF_GenerWorkFlow wgwf"
                         + "        INNER JOIN WF_Flow wf"
                         + "             ON  wf.No=wgwf.FK_Flow"
                         + "        INNER JOIN Sys_Enum se"
                         + "             ON  se.IntKey = wgwf.WFSta"
                         + "             AND se.EnumKey = 'WFSta'"
+                        + "        INNER JOIN "+rptTable+ " rpt on rpt.OID=wgwf.WorkID"
                         + " WHERE  wgwf.WorkID = " + workid
                         + "        OR  wgwf.FID = " + workid
                         + "        OR  wgwf.PWorkID = " + workid
@@ -968,7 +971,10 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
                                     continue;
                                 }
                                 DataRow newdr = newdt.NewRow();
-                                newdr.ItemArray = dr.ItemArray;
+                                //修复轨迹图不显示
+                                for(int i=0;i<newdr.columns.stream().count();i++){
+                                    newdr.setValue(i,dr.getValue(i));
+                                }
                                 newdt.Rows.add(newdr);
                             }
                         } else {

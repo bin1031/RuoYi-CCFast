@@ -208,6 +208,8 @@ public class Track extends bp.en.Entity
 				return "协作";
 			case Adjust:
 				return "调整";
+			case GovDoc:
+				return "公文";
 			default:
 				return "信息" + at.toString();
 		}
@@ -430,7 +432,8 @@ public class Track extends bp.en.Entity
 		DBAccess.RunSQL(sqlRename);
 
 	}
-	/** 
+
+	/**
 	 插入
 	 
 	 param mypk

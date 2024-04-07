@@ -176,32 +176,20 @@ public class WF_Admin_TestingContainer extends bp.difference.handler.DirectoryPa
 			String SID = this.GetRequestVal("Token");
 			try
 			{
-				String token = Dev2Interface.Port_GenerToken(this.getEmpNo());
 				Dev2Interface.Port_Login(this.getEmpNo());
+				String token = Dev2Interface.Port_GenerToken();
+				return token;
+			}
+			catch (Exception ex)
+			{
+				return "err@" + ex.getMessage();
+			}
+		}
 
-				return token;
-			}
-			catch (Exception ex)
-			{
-				return "err@" + ex.getMessage();
-			}
-		}
-		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc){
-			try
-			{
-				String token = Dev2Interface.Port_GenerToken(this.getEmpNo());
-				Dev2Interface.Port_Login(this.getEmpNo(), this.getOrgNo());
-				return token;
-			}
-			catch (Exception ex)
-			{
-				return "err@" + ex.getMessage();
-			}
-		}
 		try
 		{
 			Dev2Interface.Port_Login(this.getEmpNo(), this.getOrgNo());
-			String token = Dev2Interface.Port_GenerToken(this.getEmpNo());
+			String token = Dev2Interface.Port_GenerToken();
 			return token;
 		}
 		catch (Exception ex)
@@ -226,22 +214,16 @@ public class WF_Admin_TestingContainer extends bp.difference.handler.DirectoryPa
 		FlowExt fl = new FlowExt(this.getFlowNo());
 		fl.setTester(testerNo);
 		fl.Update();
-		String token="";
 		//选择的人员登录 @lyc
-		if(SystemConfig.getCCBPMRunModel()==CCBPMRunModel.SAAS){
-			Dev2Interface.Port_Login(testerNo, orgNo);
-			token = Dev2Interface.Port_GenerToken();
-		}else{
-			token = Dev2Interface.Port_GenerToken(testerNo);
-			Dev2Interface.Port_Login(testerNo, orgNo);
-		}
+		Dev2Interface.Port_Login(testerNo, orgNo);
+		String token = Dev2Interface.Port_GenerToken(testerNo);
 		//@lyc
 		int model = SystemConfig.getCCBPMRunModel().getValue();
 
 		//组织url发起该流程.
 		String url = "Default.html?RunModel=" + model + "&FK_Flow=" + this.getFlowNo() + "&TesterNo=" + testerNo;
 		url += "&OrgNo=" + WebUser.getOrgNo();
-		url += "&UserNo=" + this.GetRequestVal("UserNo");
+		url += "&UserNo=" + this.GetRequestVal("TesterNo");
 		url += "&Token=" + token;
 		return url;
 	}

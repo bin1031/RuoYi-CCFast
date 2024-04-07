@@ -6,11 +6,11 @@ package bp.sys;
 public enum AttachmentUploadType
 {
 	/** 
-	 单个的
+	 单个的-目前转义为：字段附件
 	*/
 	Single,
 	/** 
-	 多个的
+	 多个的-目前转义为：表格附件
 	*/
 	Multi,
 	/** 

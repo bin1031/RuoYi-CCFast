@@ -86,6 +86,7 @@ public class GERpt extends bp.en.EntityOID
 	public final void setFlowStarter(String value)  {
 		this.SetValByKey(GERptAttr.FlowStarter, value);
 	}
+
 	/** 
 	 流程发起时间
 	*/
@@ -230,7 +231,12 @@ public class GERpt extends bp.en.EntityOID
 	public final void setPrjName(String value)  {
 		this.SetValByKey(GERptAttr.PrjName, value);
 	}
-
+	public final String getAtPara() {
+		return this.GetValStringByKey(GERptAttr.AtPara);
+	}
+	public final void setAtPara(String value)  {
+		this.SetValByKey(GERptAttr.AtPara, value);
+	}
 		///#endregion attrs
 
 

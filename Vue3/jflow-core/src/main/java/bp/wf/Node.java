@@ -2388,7 +2388,7 @@ public class Node extends Entity
 	 @exception Exception
 	*/
 	public Node(String ndName) throws Exception {
-		if (ndName.indexOf("ND") == 0)
+		if (ndName.indexOf("ND") == 0  || DataType.IsNumStr(ndName) == true)
 		{
 			ndName = ndName.replace("ND", "");
 			this.setNodeID(Integer.parseInt(ndName));
@@ -2669,7 +2669,8 @@ public class Node extends Entity
 		//map.AddTBString(NodeAttr.AutoRunParas, null, "自动运行参数", true, false, 0, 100, 10);
 		map.AddTBString(NodeAttr.SelfParas, null, "自定义参数(如果太小可以手动扩大)", true, false, 0, 1000, 10);
 
-
+		map.AddDDLSysEnum(BtnAttr.OfficeBtnEnable, 0, "文件状态", true, true, BtnAttr.OfficeBtnEnable,
+				"@0=不可用@1=可编辑@2=不可编辑", false);
 			///#region 与参数有关系的属性。
 
 

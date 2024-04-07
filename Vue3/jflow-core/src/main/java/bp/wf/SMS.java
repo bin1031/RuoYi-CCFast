@@ -290,10 +290,10 @@ public class SMS extends EntityMyPK
 		map.AddMyPK(true);
 
 		map.AddTBString(SMSAttr.Sender, null, "发送人(可以为空)", false, true, 0, 200, 20);
-		map.AddTBString(SMSAttr.SendTo, null, "发送给(可以为空)", false, true, 0, 200, 20);
+		map.AddTBString(SMSAttr.SendTo, null, "发送给(可以为空)", false, true, 0, 1000, 20);
 		map.AddTBDateTime(SMSAttr.RDT, "写入时间", true, false);
 
-		map.AddTBString(SMSAttr.Mobile, null, "手机号(可以为空)", false, true, 0, 30, 20);
+		map.AddTBString(SMSAttr.Mobile, null, "手机号(可以为空)", false, true, 0, 50, 20);
 		map.AddTBInt(SMSAttr.MobileSta, MsgSta.UnRun.getValue(), "消息状态", true, true);
 		map.AddTBString(SMSAttr.MobileInfo, null, "短信信息", false, true, 0, 1000, 20);
 

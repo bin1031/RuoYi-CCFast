@@ -391,6 +391,33 @@ public class SFDBSrc extends EntityNoName
 				throw new Exception("err@没有处理数据库"+this.getDBSrcType()+"类型");
 		}
 	}
+
+	/**
+	 * 解析连接字符
+	 * @return
+	 * @throws Exception
+	 */
+	public final Hashtable getPairs() throws Exception {
+		Hashtable ht = new Hashtable();
+		if(bp.sys.DBSrcType.local.equals(this.getDBSrcType())){
+			return ht;
+		}
+		String connString = this.getConnString();
+		if(DataType.IsNullOrEmpty(connString) == true){
+			return ht;
+		}
+		//字符串格式 IP=127.0.0.1;Port=3306;DBName=jflow;Username=root;Password=ccflow@123;
+		String[] pairs  = connString.split(";");
+		for (String pair : pairs) {
+			String[] keyValue = pair.split("=");
+			if (keyValue.length == 2) {
+				String key = keyValue[0];
+				String value = keyValue[1];
+				ht.put(key,value);
+			}
+		}
+		return ht;
+	}
 	/**
 	 连接字符串.
 	 * @throws Exception
@@ -400,14 +427,12 @@ public class SFDBSrc extends EntityNoName
 		String connString = this.getConnString();
 		if(DataType.IsNullOrEmpty(connString) == true)
 			throw new Exception("err@请配置连接的字符串");
-		//字符串格式 IP=101.43.55.81;Port=3306;DBName=jflow;Username=root;Password=.ccflow@123.;
-		connString = "@"+connString.replace(";","@");
-		AtPara atPara = new AtPara(connString);
-		String ip = atPara.GetValStrByKey("IP");
-		String port = atPara.GetValStrByKey("Port");
-		String dbname = atPara.GetValStrByKey("DBName");
-		String username = atPara.GetValStrByKey("Username");
-		String password = atPara.GetValStrByKey("Password");
+		Hashtable ht = getPairs();
+		String ip = ht.get("IP").toString();
+		String port = ht.get("Port").toString();
+		String dbname = ht.get("DBName").toString();
+		String username = ht.get("Username").toString();
+		String password = ht.get("Password").toString();
 		String url="";//数据库连接的url
 		Connection con=null;
 		switch (this.getDBSrcType())
@@ -1203,7 +1228,7 @@ public class SFDBSrc extends EntityNoName
 				sql.append("FROM" + "\r\n");
 				sql.append("    information_schema.tables" + "\r\n");
 				sql.append("WHERE" + "\r\n");
-				sql.append(String.format("    table_schema = '%1$s'", Objects.equals(this.getDBSrcType(), bp.sys.DBSrcType.local) ? SystemConfig.getAppCenterDBDatabase()  :this.getDBName()) + "\r\n");
+				sql.append(String.format("    table_schema = '%1$s'", GetTableSchema()) + "\r\n");
 				sql.append("        AND (table_type = 'BASE TABLE'" + "\r\n");
 				sql.append("        OR table_type = 'VIEW')" + "\r\n");
 				//   sql.AppendLine("       AND (table_name NOT LIKE 'ND%'");
@@ -1235,7 +1260,7 @@ public class SFDBSrc extends EntityNoName
 				sql.append("FROM" + "\r\n");
 				sql.append("    information_schema.tables" + "\r\n");
 				sql.append("WHERE" + "\r\n");
-				sql.append(String.format("    table_schema = '%1$s'", Objects.equals(this.getDBSrcType(), bp.sys.DBSrcType.local) ? SystemConfig.getAppCenterDBDatabase()  :this.getDBName()) + "\r\n");
+				sql.append(String.format("    table_schema = '%1$s'", GetTableSchema()) + "\r\n");
 				sql.append("        AND (table_type = 'BASE TABLE'" + "\r\n");
 				sql.append("        OR table_type = 'VIEW')" + "\r\n");
 				//   sql.AppendLine("       AND (table_name NOT LIKE 'ND%'");
@@ -1422,7 +1447,7 @@ public class SFDBSrc extends EntityNoName
 			case bp.sys.DBSrcType.MySQL:
 				if (Objects.equals(objType.toLowerCase(), "column"))
 				{
-					String sql = String.format("SELECT c.COLUMN_TYPE FROM information_schema.columns c WHERE c.TABLE_SCHEMA = '%1$s' AND c.TABLE_NAME = '%2$s' AND c.COLUMN_NAME = '%3$s'", this.getDBName(), tableName, oldName);
+					String sql = String.format("SELECT c.COLUMN_TYPE FROM information_schema.columns c WHERE c.TABLE_SCHEMA = '%1$s' AND c.TABLE_NAME = '%2$s' AND c.COLUMN_NAME = '%3$s'", GetTableSchema(), tableName, oldName);
 
 					DataTable dt = RunSQLReturnTable(sql);
 					if (dt.Rows.size() > 0)
@@ -1436,7 +1461,7 @@ public class SFDBSrc extends EntityNoName
 				}
 				else if (Objects.equals(objType.toLowerCase(), "view"))
 				{
-					String sql = String.format("SELECT t.VIEW_DEFINITION FROM information_schema.views t WHERE t.TABLE_SCHEMA = '%1$s' AND t.TABLE_NAME = '%2$s'", this.getDBName(), oldName);
+					String sql = String.format("SELECT t.VIEW_DEFINITION FROM information_schema.views t WHERE t.TABLE_SCHEMA = '%1$s' AND t.TABLE_NAME = '%2$s'", GetTableSchema(), oldName);
 
 					DataTable dt = RunSQLReturnTable(sql);
 					if (dt.Rows.size() == 0)
@@ -1517,7 +1542,43 @@ public class SFDBSrc extends EntityNoName
 				throw new RuntimeException("GetIsNullInSQL未涉及的数据库类型");
 		}
 	}
+
+	/**
+	 * 获取所属的数据库名
+	 * @return
+	 * @throws Exception
+	 */
+	public String GetTableSchema() throws Exception {
+		//判断所属的数据库名
+		String schema = "";
+		String dbType = this.getDBSrcType();
+		if (bp.sys.DBSrcType.local.equals(dbType))
+		{
+			//如果是本地就使用SystemConfig
+			schema = bp.difference.SystemConfig.getAppCenterDBDatabase();
+		}
+		else
+		{
+			//如果非本地数据库，需要解析连接字符串获取DBName
+			Hashtable ht = getPairs();
+			//C#的连接字符串与Java不同
+			schema = ht.get("DBName").toString();
+		}
+
+		return schema;
+	}
+
+	/**
+	 * 获得json.
+	 * @return
+	 * @throws Exception
+	 */
+	public String GetTablesJson() throws Exception {
+		return bp.tools.Json.ToJson(this.GetTables(true));
+	}
+
 	public final String GetTableFieldsJson(String tableName) throws Exception {
+
 		String sql = "";
 		switch (bp.difference.SystemConfig.getAppCenterDBType())
 		{
@@ -1531,7 +1592,7 @@ public class SFDBSrc extends EntityNoName
 				sql = "SELECT COLUMN_NAME as FNAME,DATA_TYPE as FTYPE,DATA_LENGTH as FLEN,COLUMN_NAME as FDESC FROM all_tab_columns WHERE table_name = upper('" + tableName + "')";
 				break;
 			case MySQL:
-				sql = "SELECT COLUMN_NAME FNAME,DATA_TYPE FTYPE,CHARACTER_MAXIMUM_LENGTH FLEN,COLUMN_COMMENT FDESC FROM information_schema.columns WHERE table_name='" + tableName + "' and TABLE_SCHEMA='" + bp.difference.SystemConfig.getAppCenterDBDatabase() + "'";
+				sql = "SELECT COLUMN_NAME FNAME,DATA_TYPE FTYPE,CHARACTER_MAXIMUM_LENGTH FLEN,COLUMN_COMMENT FDESC FROM information_schema.columns WHERE table_name='" + tableName + "' and TABLE_SCHEMA='" + GetTableSchema() + "'";
 				break;
 			default:
 				break;
@@ -1539,20 +1600,23 @@ public class SFDBSrc extends EntityNoName
 
 		DataTable dt = this.RunSQLReturnTable(sql);
 
+		//设置名称. @dsm
+		for (DataRow dr : dt.Rows)
+		{
+			String val = dr.getValue(3) instanceof String ? dr.getValue(3).toString() : null;
+			if (DataType.IsNullOrEmpty(val))
+			{
+				dr.setValue(3, dr.getValue(0));
+			}
+
+			dr.setValue(0, dr.getValue(0) + "=" + dr.getValue(1));
+		}
+
 		dt.Columns.get(0).ColumnName = "No"; //字段名.
 		dt.Columns.get(1).ColumnName = "FType"; //类型.
 		dt.Columns.get(2).ColumnName = "FLen"; //长度.
 		dt.Columns.get(3).ColumnName = "Name"; //描述.
 
-		//设置名称. @dsm
-		for (DataRow dr : dt.Rows)
-		{
-			String val = dr.get("Name") instanceof String ? (String)dr.get("Name") : null;
-			if (DataType.IsNullOrEmpty(val))
-			{
-				dr.set("Name", dr.get("No"));
-			}
-		}
 		return bp.tools.Json.ToJson(dt);
 	}
 
@@ -1645,7 +1709,7 @@ public class SFDBSrc extends EntityNoName
 				sql.append("FROM" + "\r\n");
 				sql.append("    information_schema.columns" + "\r\n");
 				sql.append("WHERE" + "\r\n");
-				sql.append(String.format("    table_schema = '%1$s'", SystemConfig.getAppCenterDBDatabase()  + "\r\n"));
+				sql.append(String.format("    table_schema = '%1$s'", GetTableSchema()  + "\r\n"));
 				sql.append(String.format("        AND table_name = '%1$s';", tableName) + "\r\n");
 				break;
 			case bp.sys.DBSrcType.Informix:

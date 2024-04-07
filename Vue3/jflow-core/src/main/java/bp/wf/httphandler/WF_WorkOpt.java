@@ -275,7 +275,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			///#region 生成单据
 			rtf.getHisEns().clear();
 			rtf.getEnsDataDtls().clear();
-			if (func.getNodeID() != 0)
+			if (this.getNodeID() != 0 )
 			{
 				//把流程主表数据放入里面去.
 				GEEntity ndxxRpt = new GEEntity("ND" + Integer.parseInt(nd.getFlowNo()) + "Rpt");
@@ -2921,7 +2921,6 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 						row.setValue("MyPk", tk.getMyPK());
 						row.setValue("NodeID", tk.getNDFrom());
 						row.setValue("NodeName", tk.getNDFromT());
-
 						// zhoupeng 增加了判断，在会签的时候最后会签人发送前不能填写意见.
 						if (tk.getNDFrom() == this.getNodeID() && tk.getEmpFrom().equals(WebUser.getNo()) && isCanDo && isDoc == false)
 						{
@@ -3385,6 +3384,10 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		DataTable tkDt = new DataTable("Tracks");
 		tkDt.Columns.Add("MyPk", String.class);
 		tkDt.Columns.Add("NodeID", Integer.class);
+		//从节点来
+		tkDt.Columns.Add("NDFrom", String.class);
+		//到某节点
+		tkDt.Columns.Add("NDTo", String.class);
 		tkDt.Columns.Add("NodeName", String.class);
 		tkDt.Columns.Add("Msg", String.class);
 		tkDt.Columns.Add("EmpFrom", String.class);
@@ -3486,8 +3489,10 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				if (tk.getNDFrom() == this.getNodeID() && isShowCurrNodeInfo == false)
 					continue;
 			}
-			if(tk.getHisActionType() == ActionType.CC && tk.getNDFrom()==tk.getNDTo())
-				continue;
+
+            //手动抄送也需要展示track信息
+//			if(tk.getHisActionType() == ActionType.CC && tk.getNDFrom()==tk.getNDTo())
+//				continue;
 			//历史审核信息现在存放在流程前进的节点中
 			switch (tk.getHisActionType())
 			{
@@ -3504,6 +3509,8 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				case CC:
 					row = tkDt.NewRow();
 					row.setValue("MyPk", tk.getMyPK());
+					row.setValue("NDFrom",tk.getNDFrom());
+					row.setValue("NDTo",tk.getNDTo());
 					if(tk.getHisActionType() == ActionType.CC){
 						row.setValue("NodeID", tk.getNDTo());
 						row.setValue("NodeName", tk.getNDToT());
@@ -5873,6 +5880,25 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	}
 
 	/**
+	 * 公文版本
+	 * @return
+	 */
+	public final String OfficeTrack_Init(){
+		int flowNo=Integer.parseInt(this.getFlowNo());
+		Long workID=this.getWorkID();
+		String tableTrack= "ND" + flowNo + "Track";
+
+		Paras ps = new Paras();
+		ps.SQL = "SELECT MyPK,NDFrom,NDFromT,Msg,EmpFrom,EmpFromT,RDT,Msg FROM  "+tableTrack+" WHERE ActionType=" + SystemConfig.getAppCenterDBVarStr() + "ActionType AND WorkID=" + SystemConfig.getAppCenterDBVarStr() + "WorkID ORDER BY RDT ";
+		ps.Add("ActionType", ActionType.GovDoc.getValue());
+		ps.Add("WorkID", workID);
+
+		DataTable dt = DBAccess.RunSQLReturnTable(ps);
+		//转化成json
+		return bp.tools.Json.ToJson(DBAccess.RunSQLReturnTable(ps));
+	}
+
+	/**
 	 保存备注.
 
 	 @return
@@ -5899,8 +5925,11 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			{
 				continue;
 			}
+			String[] emps = emp.split("[,]", -1);
+			String empNo = emps[0];
+
 			//获得当前人的邮件.
-			bp.wf.port.WFEmp empEn = new bp.wf.port.WFEmp(emp);
+			bp.wf.port.WFEmp empEn = new bp.wf.port.WFEmp(empNo);
 
 			Dev2Interface.Port_SendMsg(empEn.getNo(), title, msg, null, "NoteMessage", this.getFlowNo(), this.getNodeID(), this.getWorkID(), this.getFID());
 
@@ -6324,8 +6353,25 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			///#region 执行发送.
 		//组合要发送到的人员编号：把部门人员，三者相加进来.
 		String emps = workOpt.getSendEmps();
-		emps += ","+bp.port.Glo.GenerEmpNosByDeptNos(workOpt.getSendDepts());
-		emps += bp.port.Glo.GenerEmpNosByStationNos(workOpt.getSendStas());
+		//判断是否按交集计算.
+		if (this.GetRequestValBoolen("IsJiaoJi") == false)
+		{
+			emps += ","+bp.port.Glo.GenerEmpNosByDeptNos(workOpt.getSendDepts());
+			emps += bp.port.Glo.GenerEmpNosByStationNos(workOpt.getSendStas());
+		}
+		else
+		{
+            if(!DataType.IsNullOrEmpty(workOpt.getSendDepts()) && !DataType.IsNullOrEmpty(workOpt.getSendStas())){
+                String sql = "SELECT FK_Emp FROM Port_DeptEmpStation WHERE FK_Dept IN (" + bp.port.Glo.GenerWhereInSQL(workOpt.getSendDepts()) + ") AND FK_Station  IN (" + bp.port.Glo.GenerWhereInSQL(workOpt.getSendStas()) + ") ";
+                DataTable dt = DBAccess.RunSQLReturnTable(sql);
+                String strs = "";
+                for (DataRow dr : dt.Rows)
+                    strs += dr.getValue(0) + ",";
+                emps += "," + strs;
+            }
+
+        }
+
 		emps += bp.port.Glo.GenerEmpNosByDeptLeadersNos(workOpt.GetValStringByKey("SendDeptLeaders")); //获得部门领导.
 
 		if (DataType.IsNullOrEmpty(emps) == true)

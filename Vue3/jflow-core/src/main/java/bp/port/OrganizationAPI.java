@@ -576,7 +576,7 @@ public class OrganizationAPI
 		}
 	}
 
-	public static String Port_Team_Save(String orgNo, String no, String name, String keyVals) throws Exception {
+	public static String Port_Team_Save(String orgNo, String typeno, String no, String name, String keyVals) throws Exception {
 		if (bp.web.WebUser.getIsAdmin() == false)
 		{
 			return "err@[" + bp.web.WebUser.getName() + "]不是管理员不能维护岗位信息";
@@ -607,6 +607,7 @@ public class OrganizationAPI
 			if (en.RetrieveFromDBSources() == 0)
 			{
 				en.setName(name);
+				en.SetValByKey(TeamAttr.FK_TeamType,typeno);
 				en.SetValByKey("OrgNo", orgNo);
 				en.Insert();
 			}
@@ -619,6 +620,7 @@ public class OrganizationAPI
 				en.SetValByKey(item, ap.GetValStrByKey(item));
 			}
 			en.setName(name);
+			en.SetValByKey(TeamAttr.FK_TeamType,typeno);
 			en.SetValByKey("OrgNo", orgNo);
 			en.Update();
 

@@ -6,6 +6,7 @@ import bp.cloud.EmpAttr;
 import bp.da.*;
 import bp.difference.*;
 import bp.sys.*;
+import bp.tools.BCryptUtils;
 import bp.web.*;
 import bp.port.*;
 import bp.en.*; import bp.en.Map;
@@ -129,10 +130,12 @@ public class Portal_SaaSOption extends bp.difference.handler.DirectoryPageBase
 
 			// 密码加密。
 			String pass = this.GetRequestVal("TB_PassWord2");
-			if (SystemConfig.getIsEnablePasswordEncryption() == true)
-			{
+			//MD5
+			if (SystemConfig.getIsPasswordEncryptionType().equals("1")){
 				pass = bp.tools.MD5Utill.MD5Encode(pass, "UTF8");
-			}
+			}if (SystemConfig.getIsPasswordEncryptionType().equals("2")){ //BCrypt加密类型
+		 	    pass =  BCryptUtils.hashpw(pass);
+		    }
 			DBAccess.RunSQL("UPDATE Port_Emp SET Pass='" + pass + "' WHERE No='" + ep.getNo() + "'");
 
 			//初始化数据.

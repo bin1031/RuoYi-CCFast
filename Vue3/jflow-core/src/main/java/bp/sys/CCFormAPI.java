@@ -3,9 +3,13 @@ package bp.sys;
 import bp.difference.StringHelper;
 import bp.en.*;
 import bp.da.*;
+import bp.tools.Json;
+
 import java.util.*;
 import java.io.*;
 import java.nio.file.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /** 
  表单API
@@ -13,6 +17,147 @@ import java.nio.file.*;
 public class CCFormAPI
 {
 
+	///region 智能判断字段类型.
+	//3-float  2-int 4-boolen
+	public static String fieldNameKeys = "[{\"regName\":\"费用|费|计|金额|额|值|价|金\",\"dataType\":\"8\"}," +
+			"{\"regName\":\"日期\",\"dataType\":\"6\"}," +
+			"{\"regName\":\"时间\",\"dataType\":\"7\"}," +
+			"{\"regName\":\"长|宽|高|公斤|斤|率|重|公里\",\"dataType\":\"3\"}," +
+			"{\"regName\":\"个|量|数|台|张|分数|分|只|件|把|张|条|双|瓶|盒|袋|堆|群|串|溜|阵|批|幅|截|缕|抹|丝|毫|点|滴|片|粒|颗|瓣|丛|簇\",\"dataType\":\"2\"}," +
+			"{\"regName\":\"否|是|是否\",\"dataType\":\"4\"}]";
+
+	// //后置提示endLab图标let icon提示tip;
+	public static String fieldEndLabs = "[{\"unitEndLabName\":\"KG\",\"regName\":\"体重|重量|重\",\"icon\":\"icon-user\",\"tip\":\"\"}," +
+			"{\"unitEndLabName\":\"CM\",\"regName\":\"身高|身长|尺寸|长|宽|高\",\"icon\":\"\",\"tip\":\"\"}," +
+			"{\"unitEndLabName\":\"公里\",\"regName\":\"距离|里程|路程\",\"icon\":\"\",\"tip\":\"请输入公里数\"}," +
+			"{\"unitEndLabName\":\"周岁\",\"regName\":\"龄|年纪\",\"icon\":\"\",\"tip\":\"请输入年龄\"}," +
+			"{\"unitEndLabName\":\"码\",\"regName\":\"速度|布长|鞋码\",\"icon\":\"\",\"tip\":\"\"}," +
+			"{\"unitEndLabName\":\"ML\",\"regName\":\"容积\",\"icon\":\"\",\"tip\":\"\"}," +
+			"{\"unitEndLabName\":\"%\",\"regName\":\"率\",\"icon\":\"\",\"tip\":\"\"}," +
+			"{\"unitEndLabName\":\"\",\"regName\":\"备注\",\"icon\":\"icon-book-open\",\"tip\":\"\"}," +
+			"{\"unitEndLabName\":\"\",\"regName\":\"邮件|email|电子邮件\",\"icon\":\"icon-envelope\",\"tip\":\"\"}," +
+			"{\"unitEndLabName\":\"\",\"regName\":\"电话|手机|联系方式\",\"icon\":\"icon-envelope\",\"tip\":\"\"}," +
+			"{\"unitEndLabName\":\"\",\"regName\":\"网站|域名|链接|主页|博客\",\"icon\":\"icon-link\",\"tip\":\"http://ccflow.org\"}]";
+	/**
+	 * 根据中文名称返回字段类型
+	 * @param arrayListName
+	 * @return
+	 */
+	public static String GenerDataTypeByCHName(List<String> arrayListName) throws Exception {
+
+		MapAttrs mapAttrs = new MapAttrs();
+		String result = String.join(",", arrayListName);
+		DataTable dt = new DataTable();
+		if (!DataType.IsNullOrEmpty(result)) {
+			QueryObject qo = new QueryObject(mapAttrs);
+			qo.AddWhereIn("Name", "(" + bp.port.Glo.GenerWhereInSQL(String.join(",", result)) + ")");
+			dt = qo.DoQueryToTable();
+		}
+
+		DataTable dtFieldNameKeys = Json.ToDataTable(fieldNameKeys);
+		List<Hashtable> list = new ArrayList<>();
+		try
+		{
+			for (int i = 0; i < arrayListName.size(); i++)
+			{
+				String name = arrayListName.get(i);
+
+				if (DataType.IsNullOrEmpty(name)) {
+					continue;
+				}
+				DataRow[] datas = dt.Select("Name='" + name + "'");
+				if (datas.length > 0)
+				{
+					Hashtable hashtable = new Hashtable();
+					hashtable.put("name", name);
+					hashtable.put("dataType", datas[0].getValue("MyDataType").toString());
+					list.add(hashtable);
+				}
+				else {
+					for (DataRow drKey : dtFieldNameKeys.Rows)
+					{
+						String regex = "";
+						try
+						{
+							regex = drKey.getValue("regName").toString();
+						}
+						catch (Exception ex)
+						{
+							Log.DebugWriteError(ex);
+						}
+						Pattern pattern = Pattern.compile(regex);
+						Matcher matcher = pattern.matcher(arrayListName.get(i));
+						if (matcher.find())
+						{
+							Hashtable<String, Object> hashtable = new Hashtable<>();
+							hashtable.put("name", name);
+							hashtable.put("dataType", drKey.getValue("dataType"));
+							list.add(hashtable);
+							break;
+						}
+					}
+				}
+
+			}
+		}
+		catch (Exception ex)
+		{
+			Log.DebugWriteError(ex);
+			return Json.ToJson(list);
+		}
+		return Json.ToJson(list);
+	}
+
+	/**
+	 * 根据中文名称返回后缀提示
+	 * @param arrayListName
+	 * @return
+	 */
+	public static String GenerFildEndInfoByCHName(ArrayList<String> arrayListName) throws Exception {
+
+		DataTable dtFieldEndLabs = Json.ToDataTable(fieldEndLabs);
+		List<Hashtable<String, Object>> list = new ArrayList<>();
+		try
+		{
+			for (int i = 0; i < arrayListName.size(); i++)
+			{
+				String name = arrayListName.get(i);
+
+				for (DataRow dr : dtFieldEndLabs.Rows)
+				{
+					String regex = "";
+					try
+					{
+						regex = dr.getValue("regName").toString();
+					}
+					catch (Exception ex)
+					{
+						Log.DebugWriteError(ex);
+					}
+					Pattern pattern = Pattern.compile(regex);
+					Matcher matcher = pattern.matcher(arrayListName.get(i));
+					if (matcher.find())
+					{
+						Hashtable<String, Object> hashtable = new Hashtable<>();
+						hashtable.put("name", name);
+						hashtable.put("unitEndLabName", dr.getValue("unitEndLabName"));
+						hashtable.put("icon", dr.getValue("icon"));
+						hashtable.put("tip", dr.getValue("tip"));
+						list.add(hashtable);
+						break;
+					}
+				}
+			}
+		}
+		catch (Exception ex)
+		{
+			Log.DebugWriteError(ex);
+			return Json.ToJson(list);
+		}
+
+		return Json.ToJson(list);
+	}
+	//#endregion 智能判断字段类型.
 
 		///#region 创建修改字段.
 	/** 

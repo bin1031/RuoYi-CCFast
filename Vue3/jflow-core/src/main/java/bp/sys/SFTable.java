@@ -1429,7 +1429,7 @@ public class SFTable extends EntityNoName
 
 		//获取参数.
 		SFParas ens = new SFParas();
-		ens.Retrieve("RefPK", this.getNo());
+		ens.Retrieve("RefPKVal", this.getNo());
 		//遍历它.
 		for (SFPara item : ens.ToJavaList())
 		{

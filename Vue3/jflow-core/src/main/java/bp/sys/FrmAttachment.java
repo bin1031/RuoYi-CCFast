@@ -462,7 +462,8 @@ public class FrmAttachment extends EntityMyPK
 
 		//数据引用，如果为空就引用当前的.
 		map.AddTBString(FrmAttachmentAttr.DataRefNoOfObj, null, "数据引用组件ID", true, false, 0, 150, 20, true, null);
-
+		map.AddDDLSysEnum(FrmAttachmentAttr.AthEditType, 0, "在线编辑方式", true, true, FrmAttachmentAttr.AthEditType,
+				"@0=Office插件@1=WPS插件", true);
 			///#endregion 流程属性.
 
 

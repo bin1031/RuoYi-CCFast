@@ -117,7 +117,7 @@ public class WorkUnSend
 		this.FlowNo= flowNo;
 		this.WorkID = workID;
 		this.FID = fid;
-		this.UnSendToNode = UnSendToNode; //撤销到节点.
+		this.UnSendToNode = unSendToNode; //撤销到节点.
 	}
 	public int UnSendToNode = 0;
 	/** 
@@ -435,12 +435,58 @@ public class WorkUnSend
 	*/
 	public final String DoUnSend() throws Exception {
 		String str = DoUnSendIt();
-		if(str.indexOf("err@")!=-1 && str.indexOf("info@")!=-1){
-			int fk_node = DBAccess.RunSQLReturnValInt("SELECT FK_Node FROM WF_GenerWorkFlow WHERE WorkID=" + this.WorkID, 0);
-			//删除自己审核的信息.
-			String sql = "DELETE FROM ND" + Integer.parseInt(FlowNo) + "Track WHERE WorkID = " + this.WorkID + " AND ActionType = " + ActionType.WorkCheck.getValue() + " AND NDFrom = " + fk_node + " AND EmpFrom = '" + WebUser.getNo() + "'";
-			DBAccess.RunSQL(sql);
+		if(str.contains("err@") == false){
+			String table = "ND" + Integer.parseInt(FlowNo) + "Track";
+			String dbStr = SystemConfig.getAppCenterDBVarStr();
 
+			//1. 撤销发送后的删除信息.  for:天宇.
+			//检查一下当前节点审核组件的状态是否启用? 如果启用了:将自己本次审核的信息和保存的历史审核信息都删除.（历史审核信息保存在ActionType=1的Msg字段中以'WorkCheck@XXX'的形式保存）
+			int nodeID = DBAccess.RunSQLReturnValInt("SELECT FK_Node FROM WF_GenerWorkFlow WHERE WorkID=" + this.WorkID, 0);
+			Node nd = new Node(nodeID);
+			String sql = "";
+			if (nd.getFrmWorkCheckSta() == FrmWorkCheckSta.Enable)
+			{
+				//按照日期排序.
+				sql = "SELECT MyPK,ActionType FROM " + table + " WHERE ActionType IN (1,22) AND NDFrom=" + nodeID + " ORDER BY RDT";
+				DataTable dataTable = DBAccess.RunSQLReturnTable(sql);
+				//删除第一个：发送信息.
+				for (DataRow dr : dataTable.Rows)
+				{
+					String pkaval = dr.getValue("MyPK").toString(); //主键值.
+					int actionType = Integer.parseInt(dr.getValue(1).toString()); //类型值.
+					if (actionType == 1)
+					{
+						DBAccess.RunSQL("DELETE FROM " + table + " WHERE MyPK='" + pkaval + "'");
+						break;
+					}
+				}
+				//删除第2个：审核信息.
+				for (DataRow dr : dataTable.Rows)
+				{
+					String pkaval = dr.getValue("MyPK").toString(); //主键值.
+					int actionType = Integer.parseInt(dr.getValue(1).toString()); //类型值.
+					if (actionType == 22)
+					{
+						DBAccess.RunSQL("DELETE FROM " + table + " WHERE MyPK='" + pkaval + "'");
+						break;
+					}
+				}
+			}
+			//撤销发送后的删除信息.
+
+			//2. 检查是否原路返回? 如果有，撤销后改变为 退回状态. for:北科大.
+			/* 检查该退回是否是原路返回 ? */
+			Paras ps = new Paras();
+			ps.SQL = "SELECT NDFrom,EmpFrom,EmpFromT FROM "+ table + " WHERE ActionType IN(2,201) AND WorkID=" + dbStr + "WorkID  AND NDTo=" +  nodeID + "   ORDER BY RDT DESC";
+			ps.Add(TrackAttr.WorkID, this.WorkID);
+			DataTable mydt = DBAccess.RunSQLReturnTable(ps);
+			if (mydt.Rows.size() != 0)
+				DBAccess.RunSQL("UPDATE WF_GenerWorkFlow SET WFState=5 WHERE WorkID="+this.WorkID);
+
+			/*int fk_node = DBAccess.RunSQLReturnValInt("SELECT FK_Node FROM WF_GenerWorkFlow WHERE WorkID=" + this.WorkID, 0);
+			//将自己审核的信息和保存的历史审核信息都删除.（历史审核信息保存在ActionType=1的Msg字段中以'WorkCheck@XXX'的形式保存）
+			String sql = "DELETE FROM ND" + Integer.parseInt(FlowNo) + "Track WHERE WorkID = " + this.WorkID + " AND ActionType IN (" + ActionType.WorkCheck.getValue() + "," + ActionType.Forward.getValue() + ") AND NDFrom = " + fk_node + " AND EmpFrom = '" + WebUser.getNo() + "'";
+			DBAccess.RunSQL(sql);*/
 		}
 
 		return str;

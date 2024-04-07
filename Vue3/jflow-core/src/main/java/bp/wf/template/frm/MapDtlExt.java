@@ -10,14 +10,14 @@ import bp.wf.*;
 import bp.wf.template.*;
 import java.util.*;
 
-/** 
+/**
  明细
 */
 public class MapDtlExt extends EntityNoName
 {
 
 		///#region 导入导出属性.
-	/** 
+	/**
 	 用户访问.
 	*/
 	@Override
@@ -38,7 +38,7 @@ public class MapDtlExt extends EntityNoName
 		uac.IsInsert = false;
 		return uac;
 	}
-	/** 
+	/**
 	 是否可以导出
 	*/
 	public final boolean getItIsImp()  {
@@ -47,7 +47,7 @@ public class MapDtlExt extends EntityNoName
 	public final void setItIsImp(boolean value){
 		this.SetValByKey(MapDtlAttr.IsImp, value);
 	}
-	/** 
+	/**
 	 是否可以导入
 	*/
 	public final boolean getItIsExp()  {
@@ -56,7 +56,7 @@ public class MapDtlExt extends EntityNoName
 	public final void setItIsExp(boolean value){
 		this.SetValByKey(MapDtlAttr.IsExp, value);
 	}
-	/** 
+	/**
 	 查询sql
 	*/
 	public final String getImpSQLInit()  {
@@ -65,7 +65,7 @@ public class MapDtlExt extends EntityNoName
 	public final void setImpSQLInit(String value){
 		this.SetValByKey(MapDtlAttr.ImpSQLInit, value);
 	}
-	/** 
+	/**
 	 搜索sql
 	*/
 	public final String getImpSQLSearch()  {
@@ -74,7 +74,7 @@ public class MapDtlExt extends EntityNoName
 	public final void setImpSQLSearch(String value){
 		this.SetValByKey(MapDtlAttr.ImpSQLSearch, value);
 	}
-	/** 
+	/**
 	 填充数据一行数据
 	*/
 	public final String getImpSQLFullOneRow()  {
@@ -88,7 +88,7 @@ public class MapDtlExt extends EntityNoName
 
 
 		///#region 基本设置
-	/** 
+	/**
 	 工作模式
 	*/
 	public final DtlModel getDtlModel() {
@@ -97,7 +97,7 @@ public class MapDtlExt extends EntityNoName
 	public final void setDtlModel(DtlModel value){
 		this.SetValByKey(MapDtlAttr.Model, value.getValue());
 	}
-	/** 
+	/**
 	 是否启用行锁定.
 	*/
 	public final boolean getItIsRowLock() {
@@ -111,7 +111,7 @@ public class MapDtlExt extends EntityNoName
 
 
 		///#region 参数属性
-	/** 
+	/**
 	 记录增加模式
 	*/
 	public final DtlAddRecModel getDtlAddRecModel() {
@@ -120,7 +120,7 @@ public class MapDtlExt extends EntityNoName
 	public final void setDtlAddRecModel(DtlAddRecModel value)  {
 		this.SetPara(MapDtlAttr.DtlAddRecModel, value.getValue());
 	}
-	/** 
+	/**
 	 保存方式
 	*/
 	public final DtlSaveModel getDtlSaveModel() {
@@ -129,7 +129,7 @@ public class MapDtlExt extends EntityNoName
 	public final void setDtlSaveModel(DtlSaveModel value)  {
 		this.SetPara(MapDtlAttr.DtlSaveModel, value.getValue());
 	}
-	/** 
+	/**
 	 是否启用Link,在记录的右边.
 	*/
 	public final boolean getItIsEnableLink()  {
@@ -179,7 +179,7 @@ public class MapDtlExt extends EntityNoName
 		this.SetValByKey(MapDtlAttr.LinkTarget, value);
 		this.SetPara(MapDtlAttr.LinkTarget, value);
 	}
-	/** 
+	/**
 	 子线程处理人字段(用于分流节点的明细表分配子线程任务).
 	*/
 	public final String getSubThreadWorker() throws Exception {
@@ -193,7 +193,7 @@ public class MapDtlExt extends EntityNoName
 	public final void setSubThreadWorker(String value)  {
 		this.SetPara(MapDtlAttr.SubThreadWorker, value);
 	}
-	/** 
+	/**
 	 子线程分组字段(用于分流节点的明细表分配子线程任务)
 	*/
 	public final String getSubThreadGroupMark() throws Exception {
@@ -207,7 +207,7 @@ public class MapDtlExt extends EntityNoName
 	public final void setSubThreadGroupMark(String value)  {
 		this.SetPara(MapDtlAttr.SubThreadGroupMark, value);
 	}
-	/** 
+	/**
 	 节点ID
 	*/
 	public final int getNodeID()  {
@@ -221,7 +221,7 @@ public class MapDtlExt extends EntityNoName
 
 
 		///#region 外键属性
-	/** 
+	/**
 	 框架
 	*/
 	public final MapFrames getMapFrames() throws Exception {
@@ -234,7 +234,7 @@ public class MapDtlExt extends EntityNoName
 		}
 		return obj;
 	}
-	/** 
+	/**
 	 分组字段
 	*/
 	public final GroupFields getGroupFieldsDel() throws Exception {
@@ -247,7 +247,7 @@ public class MapDtlExt extends EntityNoName
 		}
 		return obj;
 	}
-	/** 
+	/**
 	 逻辑扩展
 	*/
 	public final MapExts getMapExts() throws Exception {
@@ -260,7 +260,7 @@ public class MapDtlExt extends EntityNoName
 		}
 		return obj;
 	}
-	/** 
+	/**
 	 事件
 	*/
 	public final FrmEvents getFrmEvents() throws Exception {
@@ -273,7 +273,7 @@ public class MapDtlExt extends EntityNoName
 		}
 		return obj;
 	}
-	/** 
+	/**
 	 从表
 	*/
 	public final MapDtls getMapDtls() throws Exception {
@@ -287,7 +287,7 @@ public class MapDtlExt extends EntityNoName
 		return obj;
 	}
 
-	/** 
+	/**
 	 图片
 	*/
 	public final FrmImgs getFrmImgs() throws Exception {
@@ -300,7 +300,7 @@ public class MapDtlExt extends EntityNoName
 		}
 		return obj;
 	}
-	/** 
+	/**
 	 附件
 	*/
 	public final FrmAttachments getFrmAttachments() throws Exception {
@@ -313,7 +313,7 @@ public class MapDtlExt extends EntityNoName
 		}
 		return obj;
 	}
-	/** 
+	/**
 	 图片附件
 	*/
 	public final FrmImgAths getFrmImgAths() throws Exception {
@@ -326,7 +326,7 @@ public class MapDtlExt extends EntityNoName
 		}
 		return obj;
 	}
-	/** 
+	/**
 	 单选按钮
 	*/
 	public final FrmRBs getFrmRBs() throws Exception {
@@ -339,7 +339,7 @@ public class MapDtlExt extends EntityNoName
 		}
 		return obj;
 	}
-	/** 
+	/**
 	 属性
 	*/
 	public final MapAttrs getMapAttrs() throws Exception {
@@ -358,7 +358,7 @@ public class MapDtlExt extends EntityNoName
 
 		///#region 属性
 	public GEDtls HisGEDtls_temp = null;
-	/** 
+	/**
 	 是否显示数量
 	*/
 	public final boolean getItIsShowSum()  {
@@ -367,7 +367,7 @@ public class MapDtlExt extends EntityNoName
 	public final void setItIsShowSum(boolean value){
 		this.SetValByKey(MapDtlAttr.IsShowSum, value);
 	}
-	/** 
+	/**
 	 是否显示Idx
 	*/
 	public final boolean getItIsShowIdx()  {
@@ -376,7 +376,7 @@ public class MapDtlExt extends EntityNoName
 	public final void setItIsShowIdx(boolean value){
 		this.SetValByKey(MapDtlAttr.IsShowIdx, value);
 	}
-	/** 
+	/**
 	 是否显示标题
 	*/
 	public final boolean getItIsShowTitle()  {
@@ -385,7 +385,7 @@ public class MapDtlExt extends EntityNoName
 	public final void setItIsShowTitle(boolean value){
 		this.SetValByKey(MapDtlAttr.IsShowTitle, value);
 	}
-	/** 
+	/**
 	 是否是合流汇总数据
 	*/
 	public final boolean getItIsHLDtl()  {
@@ -394,7 +394,7 @@ public class MapDtlExt extends EntityNoName
 	public final void setItIsHLDtl(boolean value){
 		this.SetValByKey(MapDtlAttr.IsHLDtl, value);
 	}
-	/** 
+	/**
 	 是否是分流
 	*/
 	public final boolean getItIsFLDtl() {
@@ -425,7 +425,7 @@ public class MapDtlExt extends EntityNoName
 		_IsReadonly = 1;
 		return true;
 	}
-	/** 
+	/**
 	 是否可以删除？
 	*/
 	public final boolean getItIsDelete()  {
@@ -434,7 +434,7 @@ public class MapDtlExt extends EntityNoName
 	public final void setItIsDelete(boolean value){
 		this.SetValByKey(MapDtlAttr.IsDelete, value);
 	}
-	/** 
+	/**
 	 是否可以新增？
 	*/
 	public final boolean getItIsInsert()  {
@@ -443,7 +443,7 @@ public class MapDtlExt extends EntityNoName
 	public final void setItIsInsert(boolean value){
 		this.SetValByKey(MapDtlAttr.IsInsert, value);
 	}
-	/** 
+	/**
 	 是否可见
 	*/
 	public final boolean getItIsView()  {
@@ -452,7 +452,7 @@ public class MapDtlExt extends EntityNoName
 	public final void setItIsView(boolean value){
 		this.SetValByKey(MapDtlAttr.IsView, value);
 	}
-	/** 
+	/**
 	 是否可以更新？
 	*/
 	public final boolean getItIsUpdate()  {
@@ -461,7 +461,7 @@ public class MapDtlExt extends EntityNoName
 	public final void setItIsUpdate(boolean value){
 		this.SetValByKey(MapDtlAttr.IsUpdate, value);
 	}
-	/** 
+	/**
 	 是否启用多附件
 	*/
 	public final boolean getItIsEnableAthM()  {
@@ -470,7 +470,7 @@ public class MapDtlExt extends EntityNoName
 	public final void setItIsEnableAthM(boolean value){
 		this.SetValByKey(MapDtlAttr.IsEnableAthM, value);
 	}
-	/** 
+	/**
 	 是否启用分组字段
 	*/
 	public final boolean getItIsEnableGroupField()  {
@@ -479,7 +479,7 @@ public class MapDtlExt extends EntityNoName
 	public final void setItIsEnableGroupField(boolean value){
 		this.SetValByKey(MapDtlAttr.IsEnableGroupField, value);
 	}
-	/** 
+	/**
 	 是否起用审核连接
 	*/
 	public final boolean getItIsEnablePass()  {
@@ -489,7 +489,7 @@ public class MapDtlExt extends EntityNoName
 		this.SetValByKey(MapDtlAttr.IsEnablePass, value);
 	}
 
-	/** 
+	/**
 	 是否copy数据？
 	*/
 	public final boolean getItIsCopyNDData()  {
@@ -499,12 +499,12 @@ public class MapDtlExt extends EntityNoName
 		this.SetValByKey(MapDtlAttr.IsCopyNDData, value);
 	}
 
-	/** 
+	/**
 	 是否启用一对多多
 	*/
 
 	public boolean ItIsUse = false;
-	/** 
+	/**
 	 是否检查人员的权限
 	*/
 	public final DtlOpenType getDtlOpenType() {
@@ -513,7 +513,7 @@ public class MapDtlExt extends EntityNoName
 	public final void setDtlOpenType(DtlOpenType value){
 		this.SetValByKey(MapDtlAttr.DtlOpenType, value.getValue());
 	}
-	/** 
+	/**
 	 分组字段
 	*/
 	public final String getGroupField()  {
@@ -522,13 +522,13 @@ public class MapDtlExt extends EntityNoName
 	public final void setGroupField(String value){
 		this.SetValByKey(MapDtlAttr.GroupField, value);
 	}
-	/** 
+	/**
 	 表单ID
 	*/
 	public final String getFrmID()  {
 		return this.GetValStrByKey(MapDtlAttr.FK_MapData);
 	}
-	/** 
+	/**
 	 事件类.
 	*/
 	public final String getFEBD()  {
@@ -538,7 +538,7 @@ public class MapDtlExt extends EntityNoName
 		this.SetValByKey(MapDtlAttr.FEBD, value);
 	}
 
-	/** 
+	/**
 	 数量
 	*/
 	public final int getRowsOfList() throws Exception {
@@ -553,7 +553,7 @@ public class MapDtlExt extends EntityNoName
 	public final void setRowsOfList(int value){
 		this.SetValByKey(MapDtlAttr.RowsOfList, value);
 	}
-	/** 
+	/**
 	 物理表
 	*/
 	public final String getPTable() throws Exception {
@@ -585,7 +585,7 @@ public class MapDtlExt extends EntityNoName
 	public final void setPTable(String value){
 		this.SetValByKey(MapDtlAttr.PTable, value);
 	}
-	/** 
+	/**
 	 多表头
 	*/
 	//public String MTR
@@ -612,7 +612,7 @@ public class MapDtlExt extends EntityNoName
 
 
 		///#region 构造方法
-	/** 
+	/**
 	 明细
 	*/
 	public MapDtlExt()
@@ -624,7 +624,7 @@ public class MapDtlExt extends EntityNoName
 		this._IsReadonly = 2;
 		this.Retrieve();
 	}
-	/** 
+	/**
 	 EnMap
 	*/
 	@Override
@@ -659,7 +659,7 @@ public class MapDtlExt extends EntityNoName
 		//map.AddTBString(MapDtlAttr.ImpFixTreeSql, null, "固定列树形SQL", true, false, 0, 500, 20);
 		//map.AddTBString(MapDtlAttr.ImpFixDataSql, null, "固定列数据SQL", true, false, 0, 500, 20);
 
-		//map.AddTBInt(MapDtlAttr.RowsOfList, 6, "初始化行数", true, false);
+		//map.AddTBInt(MapDtlAttr.RowsOfList, 0, "初始化行数", true, false);
 		//map.SetHelperAlert(MapDtlAttr.RowsOfList, "对第1个版本有效.");
 
 		map.AddBoolean(MapDtlAttr.IsEnableGroupField, false, "是否启用分组字段", true, true);
@@ -933,10 +933,10 @@ public class MapDtlExt extends EntityNoName
 
 		super.afterInsertUpdateAction();
 	}
-	/** 
+	/**
 	 导入其他从表字段
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String ImpFromDtlID(String dtlId) throws Exception {
 		MapDtl dtl = new MapDtl();
@@ -981,10 +981,10 @@ public class MapDtlExt extends EntityNoName
 
 		return "导入成功.";
 	}
-	/** 
+	/**
 	 编辑分组属性
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoGroup() throws Exception {
 		GroupField gf = new GroupField();
@@ -1001,10 +1001,10 @@ public class MapDtlExt extends EntityNoName
 		String url = "../../Comm/EnOnly.htm?EnName=BP.Sys.GroupField&PKVal=" + gf.getOID() + "&Token=" + bp.web.WebUser.getToken() + "&AppCenterDBType=" + DBAccess.getAppCenterDBType() + "&CustomerNo=" + bp.difference.SystemConfig.getCustomerNo();
 		return url;
 	}
-	/** 
+	/**
 	 打开从表附件属性.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String OpenAthAttr() throws Exception {
 		String url = "../../Admin/FoolFormDesigner/DtlSetting/AthMDtl.htm?FK_MapData=" + this.getNo() + "&FromDtl=1&IsFirst=1&UserNo=" + bp.web.WebUser.getNo() + "&Token=" + bp.web.WebUser.getToken() + "&AppCenterDBType=" + DBAccess.getAppCenterDBType() + "&CustomerNo=" + bp.difference.SystemConfig.getCustomerNo();
@@ -1014,39 +1014,39 @@ public class MapDtlExt extends EntityNoName
 		return url;
 	}
 
-	/** 
+	/**
 	 导入
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DtlImp() throws Exception {
 		String url = "../../Admin/FoolFormDesigner/DtlSetting/DtlImp.htm?FK_MapData=" + this.getNo() + "&FromDtl=1&IsFirst=1&UserNo=" + bp.web.WebUser.getNo() + "&Token=" + bp.web.WebUser.getToken() + "&AppCenterDBType=" + DBAccess.getAppCenterDBType() + "&CustomerNo=" + bp.difference.SystemConfig.getCustomerNo();
 		// String url = "../../Admin/FoolFormDesigner/DtlSetting/DtlImp/Default.htm?FK_MapDtl=" + this.getNo() + "&FromDtl=1";
 		return url;
 	}
-	/** 
+	/**
 	 导入V2019
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DtlImpV2019() throws Exception {
 		//String url = "../../Admin/FoolFormDesigner/DtlSetting/DtlImp.htm?FK_MapData=" + this.getNo() + "&FromDtl=1&IsFirst=1&UserNo=" + bp.web.WebUser.getNo() + "&Token=" + bp.web.WebUser.SID + "&AppCenterDBType=" + DBAccess.getAppCenterDBType() + "&CustomerNo=" + bp.difference.SystemConfig.getCustomerNo();
 		String url = "../../Admin/FoolFormDesigner/DtlSetting/DtlImp/Default.htm?FK_MapDtl=" + this.getNo() + "&FromDtl=1";
 		return url;
 	}
-	/** 
+	/**
 	 列自动计算
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String ColAutoExp() throws Exception {
 		String url = "../../Admin/FoolFormDesigner/DtlSetting/ColAutoExp.htm?FK_MapData=" + this.getNo();
 		return url;
 	}
-	/** 
+	/**
 	 导入其他表字段
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String ImpFields() throws Exception {
 
@@ -1054,19 +1054,19 @@ public class MapDtlExt extends EntityNoName
 		String url = "../../Admin/FoolFormDesigner/ImpTableField.htm?FK_MapData=" + this.getNo() + "&FromDtl=1&IsFirst=1&UserNo=" + bp.web.WebUser.getNo() + "&Token=" + bp.web.WebUser.getToken() + "&AppCenterDBType=" + DBAccess.getAppCenterDBType() + "&CustomerNo=" + bp.difference.SystemConfig.getCustomerNo();
 		return url;
 	}
-	/** 
+	/**
 	 设计经典表单
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DFoolFrm() throws Exception {
 		String url = "../../Admin/FoolFormDesigner/Designer.htm?FK_MapData=" + this.getNo() + "&FromDtl=1&IsFirst=1&UserNo=" + bp.web.WebUser.getNo() + "&Token=" + bp.web.WebUser.getToken() + "&AppCenterDBType=" + DBAccess.getAppCenterDBType() + "&CustomerNo=" + bp.difference.SystemConfig.getCustomerNo();
 		return url;
 	}
-	/** 
+	/**
 	 多表头
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoMultiTitle() {
 		return "../../Comm/Sys/MultiTitle.htm?EnsName=" + this.getNo() + "&DoType=Dtl";
@@ -1106,9 +1106,9 @@ public class MapDtlExt extends EntityNoName
 		///#endregion 基本属性.
 
 
-	/** 
+	/**
 	 初始化自定义字段属性
-	 
+
 	 @return 返回执行结果
 	*/
 	public final String InitAttrsOfSelf() throws Exception {
@@ -1342,10 +1342,10 @@ public class MapDtlExt extends EntityNoName
 
 		super.afterDelete();
 	}
-	/** 
+	/**
 	 获取个数
 	 @param workID
-	 @return 
+	 @return
 	*/
 	public final int GetCountByFK(int workID) throws Exception {
 		return DBAccess.RunSQLReturnValInt("select COUNT(OID) from " + this.getPTable() + " WHERE WorkID=" + workID);

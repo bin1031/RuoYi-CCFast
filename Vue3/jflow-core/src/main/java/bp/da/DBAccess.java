@@ -4332,7 +4332,7 @@ public class DBAccess {
          }
      }
 
-	public static DataTable RunProcReturnTable(String sql, Paras paras)
+	public static DataTable _delRunProcReturnTable(String sql, Paras paras)
 	{
 		if (DataType.IsNullOrEmpty(sql))
 		{

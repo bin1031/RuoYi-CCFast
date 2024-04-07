@@ -142,6 +142,10 @@ public enum ActionType
 	 路由节点
 	*/
 	Route(32),
+	/**
+	 * 公文
+	 */
+	GovDoc(34),
 	/** 
 	 信息
 	*/

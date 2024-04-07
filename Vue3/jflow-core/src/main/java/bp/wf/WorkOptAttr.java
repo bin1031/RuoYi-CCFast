@@ -32,6 +32,7 @@ public class WorkOptAttr
 	 * 到部门领导
 	 */
 	public static final String SendDeptLeaders = "SendDeptLeaders";
+	public static final String SendDeptLeadersT = "SendDeptLeadersT";
 	/**
 	 发送内容
 	*/

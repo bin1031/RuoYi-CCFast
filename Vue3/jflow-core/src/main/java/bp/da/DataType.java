@@ -6,6 +6,7 @@ import java.net.HttpURLConnection;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.net.URLEncoder;
+import java.rmi.server.ExportException;
 import java.text.DateFormat;
 import java.text.DecimalFormat;
 import java.text.ParseException;
@@ -561,6 +562,65 @@ public class DataType {
         }
 
         return nowByte;
+    }
+
+    /**
+     * 将绝对路径的文件转byte
+     * @param fileFullPath
+     * @return
+     * @throws IOException
+     */
+    public static byte[] ConvertByteByFileFullPath(String fileFullPath) throws Exception {
+      try{
+          File fileInfo = new File(fileFullPath);
+          FileInputStream inputStream  =  new FileInputStream(fileInfo);
+          ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+          byte[] buffer = new byte[1024];
+          int length;
+          while ((length = inputStream.read(buffer)) > 0) {
+              outputStream.write(buffer, 0, length);
+          }
+          inputStream.close();
+          outputStream.close();
+          return outputStream.toByteArray();
+      }catch (Exception ex){
+          throw  new Exception(ex.getMessage());
+      }
+    }
+
+    /**
+     *     //将Byte数组转换成文件
+     * @param bytes
+     * @param fileFullPath
+     */
+    public static void getFileByBytes(byte[] bytes,String fileFullPath) {
+        BufferedOutputStream bos = null;
+        FileOutputStream fos = null;
+        File file = null;
+        try {
+
+            file = new File(fileFullPath);
+            fos = new FileOutputStream(file);
+            bos = new BufferedOutputStream(fos);
+            bos.write(bytes);
+        } catch (Exception e) {
+            Log.DebugWriteError(e);
+        } finally {
+            if (bos != null) {
+                try {
+                    bos.close();
+                } catch (IOException e) {
+                    Log.DebugWriteError(e);
+                }
+            }
+            if (fos != null) {
+                try {
+                    fos.close();
+                } catch (IOException e) {
+                    Log.DebugWriteError(e);
+                }
+            }
+        }
     }
 
     /**

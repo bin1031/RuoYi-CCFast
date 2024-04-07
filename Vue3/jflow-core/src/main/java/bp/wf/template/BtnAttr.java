@@ -371,6 +371,14 @@ public class BtnAttr
 	 显示位置
 	*/
 	public static final String OfficeBtnLocal = "OfficeBtnLocal";
+	/**
+	 * 公文版本
+	 */
+	public static final String OfficeTrackLab = "OfficeTrackLab";
+	/**
+	 * 是否启用公文版本
+	 */
+	public static final String OfficeTrackEnalbe = "OfficeTrackEnalbe";
 	public static final String DocLeftWord = "DocLeftWord";
 	public static final String DocRightWord = "DocRightWord";
 	/** 

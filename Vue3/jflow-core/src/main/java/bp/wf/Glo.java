@@ -16,11 +16,9 @@ import bp.web.*;
 import bp.port.*;
 import bp.wf.data.*;
 import bp.wf.template.*;
-import bp.sys.frmui.*;
 import bp.difference.*;
 import bp.wf.template.sflow.*;
 import bp.wf.template.frm.*;
-import bp.*;
 import com.documents4j.api.DocumentType;
 import com.documents4j.api.IConverter;
 import com.documents4j.job.LocalConverter;
@@ -34,7 +32,6 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.text.SimpleDateFormat;
-import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.io.*;
 import java.time.*;
@@ -4518,7 +4515,7 @@ public class Glo
 		String pass = bp.sys.Glo.String_JieMi_FTP(SystemConfig.getFTPUserPassword());
 		String port=bp.sys.Glo.String_JieMi_FTP(String.valueOf(SystemConfig.getFTPServerPort()));
 
-		if(DataType.IsNullOrEmpty(port)){
+		if(DataType.IsNullOrEmpty(port)||port.equals("0")){
 			port="21";
 		}
 

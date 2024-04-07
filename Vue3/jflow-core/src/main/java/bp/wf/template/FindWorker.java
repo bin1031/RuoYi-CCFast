@@ -269,7 +269,7 @@ public class FindWorker
 					//查找他的leader, 如果没有就找部门领导.
 					String leader = dtEmp.Rows.get(0).getValue(0) instanceof String ? (String)dtEmp.Rows.get(0).getValue(0) : null;
 					String deptNo = dtEmp.Rows.get(0).getValue(1) instanceof String ? (String)dtEmp.Rows.get(0).getValue(1) : null;
-					if (leader == null)
+					if (DataType.IsNullOrEmpty(leader) == true)
 					{
 						sql = "SELECT Leader FROM Port_Dept WHERE No='" + deptNo + "'";
 						leader = DBAccess.RunSQLReturnStringIsNull(sql, null);
@@ -476,7 +476,7 @@ public class FindWorker
 					for (DataRow row : dt_ND.Rows)
 					{
 						DataRow dr = dt.NewRow();
-						dr.setValue(0, row.get(0).toString());
+						dr.setValue(0, row.getValue(0).toString());
 						dt.Rows.add(dr);
 					}
 					//此节点已找到数据则不向下找，继续下个节点
@@ -637,7 +637,9 @@ public class FindWorker
 				if (this.currWn.rptGe.getEnMap().getAttrs().contains(specEmpFields) == false)
 					throw new RuntimeException("@您设置的接受人规则是按照表单指定的字段，决定下一步的接受人员，该字段{" + specEmpFields + "}已经删除或者丢失。");
 				String ptable = this.currWn.rptGe.getEnMap().getPhysicsTable();
-				sql = "SELECT No,Name FROM Port_Emp WHERE No IN (  SELECT " + specEmpFields + " FROM " + ptable + " WHERE OID=" + this.WorkID + ")";
+
+				String emps1 = this.currWn.rptGe.GetValStringByKey(specEmpFields);
+				sql = "SELECT No,Name FROM Port_Emp WHERE No IN (" + bp.da.DataType.DealFromatSQLWhereIn(emps1) + ")";
 				dt = DBAccess.RunSQLReturnTable(sql);
 				if (dt.Rows.size() == 0) {
 					//获得数据.

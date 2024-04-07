@@ -6,6 +6,7 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
+import java.util.Base64;
 
 import javax.crypto.Cipher;
 import javax.crypto.spec.IvParameterSpec;
@@ -32,7 +33,10 @@ public class AesEncodeUtil {
 
     // 私钥
     private static final String ASE_KEY = "6#dPz>3F6#dPz>3F"; // AES固定格式为128/192/256
+    private static final String ALGORITHM = "AES";
 
+    //属性文件值开头标志（证明已加密）
+    private static final String envTag="#CC#";
     /**
      * 加密
      * 
@@ -176,14 +180,20 @@ public class AesEncodeUtil {
             logger.error(e.getMessage());
         }
     }
-
+    //属性文件value解密处理
+   public static  String  decEnvValue(String v){
+    if(v.toString().startsWith(envTag)){
+        v= AesEncodeUtil.decryptAESHex(v.toString().replace(envTag,""));
+    }
+    return v;
+}
     /**
      * 测试
      * 
      * param args
      * @throws Exception
      */
-    public static void main(String[] args) throws Exception {
+    public static void main1(String[] args) throws Exception {
 //        String strIn = "1234567812345678";
 //        byte[] bEnc = encryptAES(strIn.getBytes(), 0, strIn.length());
 //        System.out.println(strIn.length());
@@ -197,5 +207,44 @@ public class AesEncodeUtil {
        // encryptFile("D:\\终端准入版本说明书.docx", "D:\\终端准入版本说明书1.docx");
 
        // decryptFile("I:\\apache-tomcat-7.0.6\\webapps\\jflow-web\\DataUser\\UploadFile\\ND22501\\450\\0fe8d1c553294df39142feb685e58633.URL.txt", "I:\\apache-tomcat-7.0.6\\webapps\\jflow-web\\DataUser\\UploadFile\\ND22501\\450\\0fe8d1c553294df39142feb685e58633.URL.txt.tmp");
+    }
+    public static String encryptAES(String data,String key) throws Exception {
+        SecretKeySpec keySpec = new SecretKeySpec(key.getBytes(), "AES");
+        Cipher cipher = Cipher.getInstance(ALGORITHM);
+        cipher.init(Cipher.ENCRYPT_MODE, keySpec);
+        byte[] encrypted = cipher.doFinal(data.getBytes());
+        return Base64.getEncoder().encodeToString(encrypted);
+    }
+
+    public static String decryptAES(String encryptedData,String key) throws Exception {
+        SecretKeySpec keySpec = new SecretKeySpec(key.getBytes(), "AES");
+        Cipher cipher = Cipher.getInstance(ALGORITHM);
+        cipher.init(Cipher.DECRYPT_MODE, keySpec);
+        byte[] original = cipher.doFinal(Base64.getDecoder().decode(encryptedData));
+        return new String(original);
+    }
+    public static void main(String[] args) {
+        try{
+            t2();
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+    }
+    public static void t2() throws Exception {
+        String key="74749f4bfb0c13f41df4ff6beeef183a";
+        System.out.println("秘钥："+key);
+        String pwd="123";
+        String estr= encryptAES(pwd,key);
+        System.out.println("加密后："+estr);
+        String dstr= decryptAES(estr,key);
+        System.out.println("解密后："+dstr);
+    }
+    public static void t1() throws Exception {
+        String a="123";
+        System.out.println("加密前："+a);
+        String ea=encryptAESHex(a);
+        System.out.println("加密后："+ea);
+        String da=decryptAESHex(ea);
+        System.out.println("解密后："+da);
     }
 }

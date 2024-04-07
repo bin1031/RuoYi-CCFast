@@ -1623,15 +1623,15 @@ public abstract class Entity extends EnObj implements Serializable
 	*/
 	public int Retrieve() throws Exception {
 		/*如果是没有放入缓存的实体. @wangyanyan */
-        if (this.getEnMap().getDepositaryOfEntity() == Depositary.Application)
-        {
-        	Row row = bp.da.Cache2019.GetRow(this.toString(), this.getPKVal().toString());
-            if (row != null)
-            {
-                this.setRow(row);
-                return 1;
-            }
-        }
+//        if (this.getEnMap().getDepositaryOfEntity() == Depositary.Application)
+//        {
+//        	Row row = bp.da.Cache2019.GetRow(this.toString(), this.getPKVal().toString());
+//            if (row != null)
+//            {
+//                this.setRow(row);
+//                return 1;
+//            }
+//        }
 
 		// 如果是没有放入缓存的实体.
 		try {

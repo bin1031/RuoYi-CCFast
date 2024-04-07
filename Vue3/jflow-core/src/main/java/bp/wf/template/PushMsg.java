@@ -581,7 +581,10 @@ public class PushMsg extends EntityMyPK
 
 			///#region  处理消息内容
 		smsDoc = smsDoc.replace("{Title}", title);
+		smsDoc = smsDoc.replace("{FlowName}", currNode.getFlowName());
+		smsDoc = smsDoc.replace("{NodeName}", currNode.getName());
 		smsDoc = smsDoc.replace("{Url}", openUrl);
+		smsDoc = smsDoc.replace("{url}", openUrl);
 		smsDoc = smsDoc.replace("@WebUser.No", WebUser.getNo());
 		smsDoc = smsDoc.replace("@WebUser.Name", WebUser.getName());
 		smsDoc = smsDoc.replace("@WorkID", en.getPKVal().toString());

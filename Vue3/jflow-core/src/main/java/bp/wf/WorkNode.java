@@ -394,7 +394,7 @@ public class WorkNode
 			DataTable dt = DBAccess.RunSQLReturnTable(sql);
 			if (dt.Rows.size() == 0)
 			{
-				throw new RuntimeException("err@不可能出现的错误");
+				throw new RuntimeException("err@获取处理当前节点业务所有人所在部门失败");
 			}
 			if (dt.Rows.size() == 1)
 			{
@@ -4843,23 +4843,23 @@ public class WorkNode
 	 @return
 	*/
 	private boolean CheckFrmIsFullCheckNote() throws Exception {
-		//检查是否写入了审核意见.
-		if (this.getHisNode().getFrmWorkCheckSta() == FrmWorkCheckSta.Enable)
-		{
-			/*检查审核意见 */
-			String sql = "SELECT Msg \"Msg\",EmpToT \"EmpToT\" FROM ND" + Integer.parseInt(this.getHisNode().getFlowNo()) + "Track WHERE  EmpFrom='" + getWebUser().getNo() + "' AND NDFrom=" + this.getHisNode().getNodeID() + " AND WorkID=" + this.getWorkID() + " AND ActionType=" + ActionType.WorkCheck.getValue();
-			DataTable dt = DBAccess.RunSQLReturnTable(sql);
-			if (dt.Rows.size() <= 0)
-			{
-				//throw new RuntimeException("err@请为[" + this.getHisNode().getName() + "]填写审核意见.");
-			}
-
-			if (DataType.IsNullOrEmpty(dt.Rows.get(0).getValue(0).toString()) == true)
-			{
-				//throw new RuntimeException("err@节点[" + this.getHisNode().getName() + "]审核意见不能为空.");
-			}
-		}
 		return true;
+		//检查是否写入了审核意见.
+		// if (this.getHisNode().getFrmWorkCheckSta() == FrmWorkCheckSta.Enable)
+		// {
+		// 	/*检查审核意见 */
+		// 	String sql = "SELECT Msg \"Msg\",EmpToT \"EmpToT\" FROM ND" + Integer.parseInt(this.getHisNode().getFlowNo()) + "Track WHERE  EmpFrom='" + getWebUser().getNo() + "' AND NDFrom=" + this.getHisNode().getNodeID() + " AND WorkID=" + this.getWorkID() + " AND ActionType=" + ActionType.WorkCheck.getValue();
+		// 	DataTable dt = DBAccess.RunSQLReturnTable(sql);
+		// 	if (dt.Rows.size() <= 0)
+		// 	{
+		// 		//throw new RuntimeException("err@请为[" + this.getHisNode().getName() + "]填写审核意见.");
+		// 	}
+
+		// 	if (DataType.IsNullOrEmpty(dt.Rows.get(0).getValue(0).toString()) == true)
+		// 	{
+		// 		//throw new RuntimeException("err@节点[" + this.getHisNode().getName() + "]审核意见不能为空.");
+		// 	}
+		// }
 	}
 	/**
 	 检查独立表单上必须填写的项目.

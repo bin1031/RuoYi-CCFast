@@ -7,6 +7,7 @@ import bp.tools.HttpClientUtil;
 import bp.web.WebUser;
 import bp.wf.template.*;
 import bp.difference.*;
+import com.aliyun.dingtalkchengfeng_1_0.models.CfOrgResp;
 import com.aliyun.dingtalktodo_1_0.models.*;
 import  com.aliyun.tea.*;
 import com.aliyun.teautil.models.RuntimeOptions;
@@ -18,6 +19,7 @@ import com.dingtalk.api.request.OapiV2UserGetRequest;
 import com.dingtalk.api.response.OapiGettokenResponse;
 import com.dingtalk.api.response.OapiMessageCorpconversationAsyncsendV2Response;
 import com.dingtalk.api.response.OapiV2UserGetResponse;
+import com.mysql.cj.util.StringUtils;
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 import org.owasp.encoder.Encode;
@@ -443,8 +445,35 @@ public class OverrideEvent
 		//	bp.wf.Dev2Interface.Node_SetDraft(workid); //WFSTate=1
 			//创建一个新的workid.
 		//	long workid2=bp.wf.Dev2Interface.Node_CreateBlankWork("qingjia");
+			//写入公文版本在track表中
+			//OfficeBtnEnable 0-不可用 1-可编辑 2-不可编辑
+			String officeBtnEnable=wn.getHisNode().GetValStrByKey(BtnAttr.OfficeBtnEnable);
+			byte[] data=null;
+			if(officeBtnEnable.equals("1")){
+				try{
+					//不抛出异常
+					data=wn.getHisWork().GetFileFromDB("DBFile",null);
+
+				}catch(Exception ex){
+					Log.DebugWriteError(ex);
+				}
+				if(data!=null){
+					String msg="发送保存公文数据";
+					if (wn.getHisNode().getFrmWorkCheckSta() == FrmWorkCheckSta.Enable){
+						msg = checkNote;
+					}
+
+					Dev2Interface.WriteTrackGovDoc(wn.getHisFlow().getNo(), wn.getHisNode().getNodeID(), wn.getHisNode().getName(), wn.getWorkID(), wn.getHisWork().getFID(), msg, data);
+
+				}
+
+			}
 			return SendSuccess(wn);
 		}
+
+		//发送前事件.
+		if (eventMark.equals(EventListNode.SendWhen) == true)
+			return SendWhen(wn);
 
 		//退回后事件.
 		if (eventMark.equals(EventListNode.ReturnAfter) == true)
@@ -464,6 +493,54 @@ public class OverrideEvent
 		}
 
 		return null;
+	}
+	public static String SendWhen(WorkNode wn) throws Exception {
+		String returnstr=null;
+		//如果是辅采 客户.
+		if (SystemConfig.getCustomerNo().equals("FuCai") == true)
+		{
+			if (wn.getHisNode().getNodeID() == 802)
+			{
+				String xmbh=wn.getHisWork().GetValStringByKey("CGXMBH");
+				//获得获得业务部门的编号.
+				String sql="SELECT FK_Dept FROM WF_GenerWorkFlow WHERE BillNo='"+xmbh+"'";
+				String deptNoOfCG=DBAccess.RunSQLReturnString(sql);
+				bp.port.Dept deptCG=new bp.port.Dept(deptNoOfCG);
+
+				//获得他的领导.
+				//业务部门采购执行员.
+				sql="SELECT FK_Emp FROM Port_DeptEmpStation WHERE FK_Station='35142-41478-101180' AND FK_Dept='"+deptNoOfCG+"'";
+				DataTable dt1=DBAccess.RunSQLReturnTable(sql);
+				String emps="";
+				for(DataRow dr : dt1.Rows){
+					emps+=dr.getValue("FK_Emp").toString()+",";
+				}
+				if (DataType.IsNullOrEmpty(emps))
+					emps = deptCG.getLeader();
+
+				if (DataType.IsNullOrEmpty(emps))
+					throw new Exception("err@没有找到业务部门的领导来审核，请检查部门["+deptCG.getName()+"] 是否设置正确.");
+
+				// 获得采购部门审核岗位的领导.
+				// 获得采购部门审核岗位的领导.
+				sql="SELECT FK_Emp FROM Port_DeptEmpStation WHERE FK_Station='914811-4834-1191213' AND FK_Dept IN ( SELECT No from Port_Dept where parentNo='"+deptCG.getParentNo()+"') ";
+				DataTable dt2=DBAccess.RunSQLReturnTable(sql);
+				String empsCG="";
+				for(DataRow dr : dt2.Rows){
+					empsCG+=dr.getValue("FK_Emp").toString()+",";
+				}
+
+				if (DataType.IsNullOrEmpty(empsCG))
+					throw new Exception("err@没有找到业务部门的领导来审核，请检查部门["+deptCG.getName()+"] 是否设置正确.");
+
+				long workID = wn.getWorkID(); //获得WorkID.
+				wn.JumpToEmp =  empsCG +emps;
+			}
+			if(!StringUtils.isNullOrEmpty(wn.JumpToEmp)){
+				returnstr = "@ToEmps="+wn.JumpToEmp;
+			}
+		}
+		return returnstr;
 	}
 	private static FlowSort GetParentFlowSort(String flowSortNo) throws Exception {
 		FlowSort fs = new FlowSort(flowSortNo);

@@ -395,7 +395,6 @@ public class FrmAttachmentDB extends EntityMyPK
 		{
 			(new File(pathOfTemp)).mkdirs();
 		}
-
 		String tempFile = pathOfTemp + DBAccess.GenerGUID() + "." + this.getFileExts();
 		if ((new File(tempFile)).isFile() == true)
 		{
@@ -467,6 +466,15 @@ public class FrmAttachmentDB extends EntityMyPK
 	public final String GenerTempFile() throws Exception {
 		return GenerTempFile(bp.sys.AthSaveWay.IISServer);
 	}
+
+	/***
+	 * 返回临时文件绝对路径
+	 * @return
+	 * @throws Exception
+	 */
+	public String MakeTempFileFullPath() throws Exception {
+		return this.MakeFullFileFromFtp();
+	}
 	public final String GenerTempFile(AthSaveWay saveWay) throws Exception {
 		if (saveWay == bp.sys.AthSaveWay.IISServer)
 		{
@@ -475,7 +483,12 @@ public class FrmAttachmentDB extends EntityMyPK
 
 		if (saveWay == bp.sys.AthSaveWay.FTPServer)
 		{
-			return this.MakeFullFileFromFtp();
+			String tempFile=this.MakeFullFileFromFtp();
+			FtpUtil ftpUtil = bp.wf.Glo.getFtpUtil();
+			ftpUtil.openConnection();
+			ftpUtil.downloadFile(this.getFileFullName(), tempFile);
+			return tempFile;
+
 		}
 
 		if (saveWay == bp.sys.AthSaveWay.OSS)
@@ -485,7 +498,10 @@ public class FrmAttachmentDB extends EntityMyPK
 
 		if (saveWay == bp.sys.AthSaveWay.DB)
 		{
-			throw new RuntimeException("@尚未处理存储到db里面的文件.");
+			String tempFile=this.MakeFullFileFromFtp();
+			return tempFile;
+
+
 		}
 
 		throw new RuntimeException("@尚未处理存储到db里面的文件.");
