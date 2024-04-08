@@ -1,0 +1,7 @@
+import{av as t,_}from"./entry/index-C7Nxf_nc-1712545174056.js";import"./vue-D_JyjWda.js";import"./antd-DOCjsV4W.js";const i=t(()=>_(()=>import("./TypePicker-shwJYIUh.js"),__vite__mapDeps([0,1,2,3,4,5]))),m=t(()=>_(()=>import("./ThemeColorPicker-ZBuO3PSa.js"),__vite__mapDeps([6,1,2,3,4,7,8,9]))),p=t(()=>_(()=>import("./SettingFooter-Cz_1kUVy.js"),__vite__mapDeps([10,1,2,3,4,11]))),c=t(()=>_(()=>import("./SwitchItem-BiN8NGOg.js"),__vite__mapDeps([12,1,2,3,4,7,8,13]))),E=t(()=>_(()=>import("./SelectItem-Cmqzo-Fj.js"),__vite__mapDeps([14,1,2,3,4,7,8,15]))),n=t(()=>_(()=>import("./InputNumberItem-C-whfPo8.js"),__vite__mapDeps([16,1,2,3,4,7,8,17])));export{n as InputNumberItem,E as SelectItem,p as SettingFooter,c as SwitchItem,m as ThemeColorPicker,i as TypePicker};
+function __vite__mapDeps(indexes) {
+  if (!__vite__mapDeps.viteFileDeps) {
+    __vite__mapDeps.viteFileDeps = ["assets/TypePicker-shwJYIUh.js","assets/entry/index-C7Nxf_nc-1712545174056.js","assets/vue-D_JyjWda.js","assets/antd-DOCjsV4W.js","assets/index-BoUpRDVU.css","assets/TypePicker-Bk7eSAP8.css","assets/ThemeColorPicker-ZBuO3PSa.js","assets/handler-BZwl81kp.js","assets/enum-D_72EIC0.js","assets/ThemeColorPicker-C_spTDcF.css","assets/SettingFooter-Cz_1kUVy.js","assets/SettingFooter-DgwfYhEr.css","assets/SwitchItem-BiN8NGOg.js","assets/SwitchItem-DdjWwIwW.css","assets/SelectItem-Cmqzo-Fj.js","assets/SelectItem-DNJq2_gF.css","assets/InputNumberItem-C-whfPo8.js","assets/InputNumberItem-7IRhuuRM.css"]
+  }
+  return indexes.map((i) => __vite__mapDeps.viteFileDeps[i])
+}
