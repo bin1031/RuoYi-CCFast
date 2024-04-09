@@ -217,6 +217,7 @@ public class AesEncodeUtil {
     }
 
     public static String decryptAES(String encryptedData,String key) throws Exception {
+        encryptedData=encryptedData.replace(" ","+");
         SecretKeySpec keySpec = new SecretKeySpec(key.getBytes(), "AES");
         Cipher cipher = Cipher.getInstance(ALGORITHM);
         cipher.init(Cipher.DECRYPT_MODE, keySpec);
