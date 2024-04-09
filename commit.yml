@@ -3,54 +3,15 @@ branches: {
   }
 fileChange:
   /Vue3:
-    newFile: !uuid 'dcce574678c9e06e25585299d239ccf9aed60c21'
-    oldFile: !uuid 'b81d656d6175413880bb4f8c125a65b5115c8dc3'
-  /Vue3/jflow-core:
-    newFile: !uuid '70a3b0c426a313e21901588c1ba82fc87dd312d4'
-    oldFile: !uuid '98ade5f443b6915c79ff591adea9819d29b8e185'
-  /Vue3/jflow-core/src:
-    newFile: !uuid 'b80c34e6fef2266bbeccf96d2a3640dcc47dc51a'
-    oldFile: !uuid 'f7cbdeae622b8b78547eef4a41635379968a5de3'
-  /Vue3/jflow-core/src/main:
-    newFile: !uuid '9c19673d8a053d315da69e41bc2395501b3fde7f'
-    oldFile: !uuid 'a00dd4669190ffbd27ce2926f039b3801776e61d'
-  /Vue3/jflow-core/src/main/java:
-    newFile: !uuid '82f6fbf9e5a9e780c661fed84856a871803a35d5'
-    oldFile: !uuid '53386be251049fdef802237d8d78a71661b9a9f5'
-  /Vue3/jflow-core/src/main/java/bp:
-    newFile: !uuid 'c7dc7c3a96c79496f5aa72b314333b4bc42e4762'
-    oldFile: !uuid '3d83fbc1cf8a1c7c495e0586cea717e9d6539e33'
-  /Vue3/jflow-core/src/main/java/bp/tools:
-    newFile: !uuid '50d69e787161a9b3b9c7d44993e227cbd0f4f003'
-    oldFile: !uuid 'c2d51d37917fdd78a19d7431c693602f4c259a4b'
-  /Vue3/jflow-core/src/main/java/bp/tools/AesEncodeUtil.java:
-    newFile: !uuid '15598345effcfbe69ef8b09e162ecb354924a22c'
-    oldFile: !uuid '412a78d2582ba198c7a2b0514fd9e2405f03df94'
-  /Vue3/ruoyi-admin:
-    newFile: !uuid 'adc9978e0554f96b5c62270627209b0e0698b416'
-    oldFile: !uuid 'cdd1b315c665addb3e73b810fcce8fb7a8e1463c'
-  /Vue3/ruoyi-admin/src:
-    newFile: !uuid 'a171c888ba53a91db549b0ea38e54c012ecac3c4'
-    oldFile: !uuid '6c862ffdd3cc1c6f0781663acc3466b6769920e8'
-  /Vue3/ruoyi-admin/src/main:
-    newFile: !uuid '604d0ecba7fd2b88e6a77a0741263cffb5aed44c'
-    oldFile: !uuid 'e7ba6d7ef323d20e3bbc44db70582f6d7dd8f479'
-  /Vue3/ruoyi-admin/src/main/resources:
-    newFile: !uuid 'cfb9894f12fec37bf837c3e86c9f7228741e6e37'
-    oldFile: !uuid '47d09d8b6fd46e72006977a24b2e3d6f96d2fc37'
-  /Vue3/ruoyi-admin/src/main/resources/jflow.properties:
-    newFile: !uuid 'adb1c44526f91e68909ef77dacebb6ac14b21795'
-    oldFile: !uuid 'b3b218ac0ce887749230365d45f08b2a20abf3b7'
-  /Vue3/ruoyi-ui:
-    newFile: !uuid 'a545c3b00185be1889cb4f002d82ea2277dbab4c'
-    oldFile: !uuid '1dd62b952de66eb477240228519b6f43520236b0'
-  /Vue3/ruoyi-ui/jflow-vue-core:
-    newFile: !uuid '0a0d369965f5f9b6dedb7bc3933c827bda04f425'
-    oldFile: !uuid '098b854262956d20834467b345f43a10b1b105b9'
-  /Vue3/ruoyi-ui/jflow-vue-core/_app.config.js:
-    newFile: !uuid '629a849af32258118cf78ea5fa09da33e1d3f311'
-    oldFile: !uuid 'b59851c157d80bf3125623dbc8eecff2f350f187'
-gitCommitId: !uuid '149da44e33bfa42fa4c3e8eb075fc8f130df21db'
+    newFile: !uuid 'f20cc238e0668f82b7cb15057cf671a210b4a2a6'
+    oldFile: !uuid 'dcce574678c9e06e25585299d239ccf9aed60c21'
+  /Vue3/doc:
+    newFile: !uuid '3f884a71c9b7a12dfb494fe5c299e1202f479034'
+    oldFile: !uuid '7063dba16eefb34c3b7118de125d33c6c62cd157'
+  /Vue3/doc/jflow导出ruoyi集成表字段对应关系.txt:
+    newFile: !uuid 'c0afb4aa58f167e10aa6748817c720ebde73348f'
+    oldFile: null
+gitCommitId: !uuid 'e8a53a815a54bd969388b5b259dd3671f4621dcc'
 renames: {
   }
-revisionId: 263
+revisionId: 264
