@@ -30,7 +30,10 @@ jflow导出ruoyi表 字段对应关系（建议用notepad++打开）
           FK_Station            post_id
 5. 部门角色表
                                ruoyi: sys_role_dept
-                               根据ruoyi原有角色进行手动分工划分部门id到角色中
+                               根据ruoyi角色进行手动分工划分部门id到角色中
+6.用户角色表
+                               ruoyi: sys_user_role
+                               根据ruoyi角色进行手动分工划分员工id到角色中
    
 
  
