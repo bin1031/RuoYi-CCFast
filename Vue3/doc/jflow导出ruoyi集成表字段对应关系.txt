@@ -34,6 +34,9 @@ jflow导出ruoyi表 字段对应关系（建议用notepad++打开）
 6.用户角色表
                                ruoyi: sys_user_role
                                根据ruoyi角色进行手动分工划分员工id到角色中
+7.字段类型修改，涉及关联表都要修改
+            获取部门集合处 代码修改（通过equest判断）
+
    
 
  
