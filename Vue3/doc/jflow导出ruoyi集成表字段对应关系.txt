@@ -28,7 +28,9 @@ jflow导出ruoyi表 字段对应关系（建议用notepad++打开）
    jflow:port_deptempstation   ruoyi:sys_user_post
           FK_Emp                user_id--->(根据FK_EMP从sys_user表获取id)
           FK_Station            post_id
-			  
+5. 部门角色表
+                               ruoyi: sys_role_dept
+                               根据ruoyi原有角色进行手动分工划分部门id到角色中
    
 
  
