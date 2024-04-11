@@ -4214,8 +4214,7 @@ CREATE TABLE `sys_sfdbsrc`  (
 -- ----------------------------
 -- Records of sys_sfdbsrc
 -- ----------------------------
-INSERT INTO `sys_sfdbsrc` VALUES ('local', '本机数据源(默认)', '0', 'local', '', '', '');
-INSERT INTO `sys_sfdbsrc` VALUES ('SqlServer', 'SqlServer', '1', NULL, '', '242343阿的说法啊，水电费阿斯顿发安抚阿萨德发', NULL);
+INSERT INTO `sys_sfdbsrc` VALUES ('local', '本机数据源(默认)', 'local', 'local', '', '', '');
 
 -- ----------------------------
 -- Table structure for sys_sftable
