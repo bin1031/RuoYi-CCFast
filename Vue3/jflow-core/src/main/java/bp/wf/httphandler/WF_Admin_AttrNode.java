@@ -16,7 +16,7 @@ import java.io.*;
 
 public class WF_Admin_AttrNode extends bp.difference.handler.DirectoryPageBase
 {
-	/** 
+	/**
 	 构造函数
 	*/
 	public WF_Admin_AttrNode()
@@ -25,7 +25,7 @@ public class WF_Admin_AttrNode extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 事件基类.
-	/** 
+	/**
 	 事件类型
 	*/
 	public final String getShowType()
@@ -47,10 +47,10 @@ public class WF_Admin_AttrNode extends bp.difference.handler.DirectoryPageBase
 
 		return "Node";
 	}
-	/** 
+	/**
 	 获得该节点下已经绑定该类型的实体.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String ActionDtl_Init()
 	{
@@ -75,10 +75,10 @@ public class WF_Admin_AttrNode extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region   公文维护
-	/** 
+	/**
 	 选择一个模版
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String SelectDocTemp_Save() throws Exception {
 		String docTempNo = this.GetRequestVal("no");
@@ -194,10 +194,10 @@ public class WF_Admin_AttrNode extends bp.difference.handler.DirectoryPageBase
 		return bp.tools.Json.ToJson(msg);
 	}
 
-	/** 
+	/**
 	 删除
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DocTemp_Del() throws Exception {
 		int no = Integer.parseInt(this.GetRequestVal("no"));
@@ -208,7 +208,7 @@ public class WF_Admin_AttrNode extends bp.difference.handler.DirectoryPageBase
 
 		return "操作成功";
 	}
-	/** 
+	/**
 	 模版文件上传
 	 @return
 	*/
@@ -277,6 +277,19 @@ public class WF_Admin_AttrNode extends bp.difference.handler.DirectoryPageBase
 		Node nd = new Node(this.getNodeID());
 		Nodes nds = new Nodes(nd.getFlowNo());
 		msg.setFlowNo(nd.getFlowNo());
+
+		int rbSMS = this.GetRequestValInt("RB_SMS");
+		if (rbSMS == 2)
+			msg.setPushWayNo("Field");
+		if (rbSMS == 3)
+			msg.setPushWayNo("NodeWorker");
+		if (rbSMS == 4)
+			msg.setPushWayNo("BySQL");
+		if (rbSMS == 5)
+			msg.setPushWayNo("SpecEmpNo");
+		if (rbSMS == 6)
+			msg.setPushWayNo("Starter");
+		msg.SetPara("SMSPushWay", rbSMS);
 
 		//推送方式。
 		msg.setIsEnableSMS(Integer.parseInt(ContextHolderUtils.getRequest().getParameter("RB_SMS").replace("RB_SMS_", "")));
@@ -360,7 +373,7 @@ public class WF_Admin_AttrNode extends bp.difference.handler.DirectoryPageBase
 		attrs.Retrieve(MapAttrAttr.FK_MapData, "ND" + this.getNodeID(), "LGType", 0, "MyDataType", 1, null);
 		ds.Tables.add(attrs.ToDataTableField("FrmFields"));
 
-		//节点 
+		//节点
 		//TODO 数据太多优化一下
 		Node nd = new Node(this.getNodeID());
 		Nodes nds = new Nodes(nd.getFlowNo());
@@ -381,10 +394,10 @@ public class WF_Admin_AttrNode extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 表单模式
-	/** 
+	/**
 	 表单模式
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String NodeFromWorkModel_Init() throws Exception {
 		//数据容器.
@@ -412,10 +425,10 @@ public class WF_Admin_AttrNode extends bp.difference.handler.DirectoryPageBase
 
 		return Json.ToJson(ds);
 	}
-	/** 
+	/**
 	 表单模式
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String NodeFromWorkModel_Save() throws Exception {
 		Node nd = new Node(this.getNodeID());
@@ -529,10 +542,10 @@ public class WF_Admin_AttrNode extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 节点属性（列表）的操作
-	/** 
+	/**
 	 初始化节点属性列表.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String NodeAttrs_Init() throws Exception {
 		String strFlowId = GetRequestVal("FK_Flow");

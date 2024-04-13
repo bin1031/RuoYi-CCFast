@@ -1876,6 +1876,7 @@ public class Dev2Interface
 			dt.Columns.get("FK_FLOWSORT").ColumnName = "FK_FlowSort";
 			dt.Columns.get("SYSTYPE").ColumnName = "SysType";
 			dt.Columns.get("SDTOFNODE").ColumnName = "SDTOfNode";
+			dt.Columns.get("SENDDT").ColumnName = "SendDT";
 			//dt.Columns.get("PRESSTIMES").ColumnName = "PressTimes";
 			dt.Columns.get("GUESTNO").ColumnName = "GuestNo";
 			dt.Columns.get("GUESTNAME").ColumnName = "GuestName";
@@ -1916,6 +1917,7 @@ public class Dev2Interface
 			dt.Columns.get("fk_flowsort").ColumnName = "FK_FlowSort";
 			dt.Columns.get("systype").ColumnName = "SysType";
 			dt.Columns.get("sdtofnode").ColumnName = "SDTOfNode";
+			dt.Columns.get("senddt").ColumnName = "SendDT";
 			//dt.Columns.get("presstimes").ColumnName = "PressTimes";
 			dt.Columns.get("guestno").ColumnName = "GuestNo";
 			dt.Columns.get("guestname").ColumnName = "GuestName";

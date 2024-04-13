@@ -18,6 +18,7 @@ import bp.web.WebUser;
 import bp.wf.*;
 
 import java.net.URLDecoder;
+import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.security.NoSuchAlgorithmException;
 import java.util.*;
@@ -32,16 +33,16 @@ import bp.wf.Glo;
 import bp.difference.*;
 import net.sf.json.JSONObject;
 
-/** 
+/**
  页面功能实体
 */
 public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 {
 		///#region 树的实体.
-	/** 
+	/**
 	 获得树的结构
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Tree_Init() throws Exception {
 		Object tempVar = ClassFactory.GetEns(this.getEnsName());
@@ -71,10 +72,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		return bp.tools.Json.ToJson(ht);
 	}
 
-	/** 
+	/**
 	 获得树的结构
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String TreeEn_Init() throws Exception {
 		Object tempVar = ClassFactory.GetEns(this.getTreeEnsName());
@@ -83,10 +84,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		return ens.ToJsonOfTree("0");
 	}
 
-	/** 
+	/**
 	 获取树关联的集合
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String TreeEmp_Init() throws Exception {
 		DataSet ds = new DataSet();
@@ -142,14 +143,14 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		return bp.tools.Json.ToJson(ds);
 	}
 		///#endregion 部门-人员关系
-	/** 
+	/**
 	 构造函数
 	*/
 	public WF_Comm()
 	{
 	}
 
-	
+
 	public final void setDeptNo(String value)
 	{
 		String val = value;
@@ -168,10 +169,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 
 //C# TO JAVA CONVERTER TASK: There is no preprocessor in Java:
 		///#region 统计分析组件.
-	/** 
+	/**
 	 初始化数据
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String ContrastDtl_Init() throws Exception {
 		//获得.
@@ -263,10 +264,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		return bp.tools.Json.ToJson(ds);
 	}
 
-	/** 
+	/**
 	 执行导出
-	 
-	 @return 
+
+	 @return
 	*/
 	//public string GroupDtl_Exp()
 	//{
@@ -406,17 +407,17 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 
 //C# TO JAVA CONVERTER TASK: There is no preprocessor in Java:
 		///#region Entity 公共类库.
-	/** 
+	/**
 	 实体类名
 	*/
 	public final String getEnName()
 	{
 		return this.GetRequestVal("EnName");
 	}
-	/** 
+	/**
 	 获得实体
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Entity_Init() throws Exception {
 		Entity en = ClassFactory.GetEn(this.getEnName());
@@ -455,10 +456,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			return "err@" + ex.getMessage();
 		}
 	}
-	/** 
+	/**
 	 删除
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Entity_Delete()
 	{
@@ -543,10 +544,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			return "err@" + ex.getMessage();
 		}
 	}
-	/** 
+	/**
 	 更新
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Entity_Update()
 	{
@@ -565,6 +566,16 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			{
 				en.SetValByKey(attr.getKey(), this.GetRequestVal(attr.getKey()));
 			}
+			//对于字段附件需要更新附件秒速表的名称字段
+			if(String.valueOf(en.GetValByKey(MapAttrAttr.UIContralType)).equals(String.valueOf(UIContralType.AthShow.getValue()))){
+				FrmAttachment athDesc = new FrmAttachment();
+				athDesc.setMyPK(this.GetRequestVal("MyPK"));
+				int count=athDesc.RetrieveFromDBSources();
+				if(count>0){
+					athDesc.SetValByKey(FrmAttachmentAttr.Name,this.GetRequestVal(FrmAttachmentAttr.Name));
+					athDesc.Update();
+				}
+			}
 
 			//返回数据.
 			//return en.ToJson(false);
@@ -577,10 +588,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			return "err@" + ex.getMessage();
 		}
 	}
-	/** 
+	/**
 	 从数据源查询.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Entity_RetrieveFromDBSources()
 	{
@@ -616,10 +627,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			return "err@" + ex.getMessage();
 		}
 	}
-	/** 
+	/**
 	 从数据源查询.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Entity_Retrieve()
 	{
@@ -651,10 +662,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			return "err@" + ex.getMessage();
 		}
 	}
-	/** 
+	/**
 	 是否存在
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Entity_IsExits()
 	{
@@ -679,9 +690,9 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			return "err@" + ex.getMessage();
 		}
 	}
-	/** 
+	/**
 	 执行保存
-	 
+
 	 @return 返回保存影响的行数
 	*/
 	public final String Entity_Save()
@@ -721,10 +732,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			return "err@保存错误:" + ex.getMessage();
 		}
 	}
-	/** 
+	/**
 	 执行插入.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Entity_Insert()
 	{
@@ -754,10 +765,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		}
 	}
 
-	/** 
+	/**
 	 执行插入.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Entity_DirectInsert()
 	{
@@ -790,10 +801,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		}
 	}
 
-	/** 
+	/**
 	 查询
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Entity_DoMethodReturnString() throws Exception {
 		//创建类实体.
@@ -876,17 +887,17 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		return result;
 	}
 	///#region Entities 公共类库.
-	/** 
+	/**
 	 调用参数.
 	*/
 	public final String getParas()
 	{
 		return this.GetRequestVal("Paras");
 	}
-	/** 
+	/**
 	 查询全部
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Entities_RetrieveAll() throws Exception {
 		try
@@ -904,10 +915,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			return "err@[Entities_RetrieveAll][" + this.getEnsName() + "]类名错误，或者其他异常:" + e.getMessage();
 		}
 	}
-	/** 
+	/**
 	 获得实体集合s
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Entities_Init()
 	{
@@ -1027,10 +1038,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		return ens.ToJson("dt");
 	}
 
-	/** 
+	/**
 	 获得实体集合s
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Entities_RetrieveCond()
 	{
@@ -1120,10 +1131,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		qo.DoQuery();
 		return ens.ToJson("dt");
 	}
-	/** 
+	/**
 	 执行方法
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Entities_DoMethodReturnString() throws Exception {
 
@@ -1235,10 +1246,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		return result;
 
 	}
-	/** 
+	/**
 	 初始化.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Method_Init() throws Exception {
 		String ensName = this.GetRequestVal("M");
@@ -1402,10 +1413,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 
 		return bp.tools.Json.ToJson(dt);
 	}
-	/** 
+	/**
 	 获得查询的基本信息.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Search_MapBaseInfo() throws Exception {
 		//获得
@@ -1473,14 +1484,14 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		//    //设置值.
 		//    ht.Add(key, cfg.GetValByKey(key));
 		//}
-		///#endregion 把配置的信息增加里面去. 
+		///#endregion 把配置的信息增加里面去.
 
 		return bp.tools.Json.ToJson(ht);
 	}
-	/** 
+	/**
 	 外键或者枚举的查询.
-	   
-	 @return 
+
+	 @return
 	*/
 	public final String Search_SearchAttrs() throws Exception {
 		//获得
@@ -1602,10 +1613,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 
 		return bp.tools.Json.ToJson(ds);
 	}
-	/** 
+	/**
 	 执行查询 - 初始化查找数据
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Search_SearchIt() throws Exception {
 		//取出来查询条件.
@@ -3729,10 +3740,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		DataTable dt = sftable.GenerHisDataTable(null);
 		return bp.tools.Json.ToJson(dt);
 	}
-	/** 
+	/**
 	 获得一个实体的数据
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String EnsData() throws Exception {
 		Entities ens = ClassFactory.GetEns(this.getEnsName());
@@ -3752,11 +3763,11 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		}
 		return ens.ToJson("dt");
 	}
-	/** 
+	/**
 	 执行一个SQL，然后返回一个列表.
 	 用于gener.js 的公共方法.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String SQLList() throws Exception {
 		String sqlKey = this.GetRequestVal("SQLKey"); //SQL的key.
@@ -3800,9 +3811,9 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		return ses.ToJson("dt");
 	}
 		///#region 执行方法.
-	/** 
+	/**
 	 执行方法
-	 
+
 	 @param clsName 类名称
 	 @param methodName 方法名称
 	 @return 执行结果
@@ -3870,9 +3881,9 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			return "err@执行实体类的方法错误:" + ex.getMessage();
 		}
 	}
-	/** 
+	/**
 	 运行SQL
-	 
+
 	 @return 返回影响行数
 	*/
 	public final String DBAccess_RunSQL() throws Exception {
@@ -3895,9 +3906,9 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 
 		return String.valueOf(DBAccess.RunSQL(sql));
 	}
-	/** 
+	/**
 	 运行SQL返回DataTable
-	 
+
 	 @return DataTable转换的json
 	*/
 	public final String DBAccess_RunSQLReturnTable() throws Exception {
@@ -3995,10 +4006,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		String strs = DataType.ReadURLContext(url, 9999);
 		return strs;
 	}
-	/** 
+	/**
 	 通过接口返回JSON数据
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String RunWebAPIReturnString() throws Exception
 	{
@@ -4056,10 +4067,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		}
 		return en.DoMethod(en, methodName);
 	}
-	/** 
+	/**
 	 当前登录人员信息
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String GuestUser_Init()
 	{
@@ -4078,10 +4089,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		return bp.tools.Json.ToJson(ht);
 	}
 
-	/** 
+	/**
 	 当前登录人员信息
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String WebUser_Init() throws Exception {
 		Hashtable ht = new Hashtable();
@@ -4154,10 +4165,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		return "登录成功";
 	}
 	///#region 分组统计.
-	/** 
+	/**
 	 获得分组统计的查询条件.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Group_MapBaseInfo() throws Exception {
 		//获得
@@ -4240,10 +4251,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		return bp.tools.Json.ToJson(ht);
 	}
 
-	/** 
+	/**
 	 外键或者枚举的分组查询条件.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Group_SearchAttrs() throws Exception {
 		//获得
@@ -4343,10 +4354,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		return bp.tools.Json.ToJson(ds);
 	}
 
-	/** 
+	/**
 	获取分组的外键、枚举
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Group_ContentAttrs() throws Exception {
 		//获得
@@ -4372,7 +4383,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		boolean contentFlag = false;
 		for (Attr attr : attrs)
 		{
-			if (attr.getUIContralType() == UIContralType.DDL || attr.getUIContralType() == UIContralType.RadioBtn)
+			if (attr.getItIsEnum() == true || attr.getMyDataType() == DataType.AppBoolean ||attr.getUIContralType() == UIContralType.DDL || attr.getUIContralType() == UIContralType.RadioBtn)
 			{
 				DataRow dr = dt.NewRow();
 				dr.setValue("Field", attr.getKey());
@@ -4469,6 +4480,8 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			{
 				continue;
 			}
+			if (attr.getMyDataType() == DataType.AppBoolean)
+				continue;
 			if (Objects.equals(attr.getKey(), "OID") || Objects.equals(attr.getKey(), "WorkID") || Objects.equals(attr.getKey(), "MID"))
 			{
 				continue;
@@ -4634,20 +4647,22 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 					selectSQL += ses.GenerCaseWhenForOracle(en.getEnMap().getPhysicsTable() + ".", attr.getKey(), attr.getField(), attr.getUIBindKey(), attr.getDefaultVal().toString().equals("") == true ? "0" : attr.getDefaultVal().toString()) + ",";
 					continue;
 				}
+				if(attr.getMyDataType() == DataType.AppBoolean)
+				{
+					selectSQL += " CASE " + en.getEnMap().getPhysicsTable() + "." + attr.getKey();
+					selectSQL += " WHEN 0 THEN '否'";
+					selectSQL += " WHEN 1 THEN '是'";
+					selectSQL += " END \""+ attr.getKey() + "T\",";
+					continue;
+				}
 
 				//不是外键、枚举，就是外部数据源
 				selectSQL += map.getPhysicsTable() + "." + key + "T" + " \"" + key + "T\",";
 				groupBySQL += map.getPhysicsTable() + "." + key + "T,";
-
-
-
 			}
 		}
-//C# TO JAVA CONVERTER TASK: There is no preprocessor in Java:
-			///#endregion 分组条件的整合
-
-//C# TO JAVA CONVERTER TASK: There is no preprocessor in Java:
-			///#region 分析项的整合
+		///#endregion 分组条件的整合
+		///#region 分析项的整合
 		Attrs AttrsOfNum = new Attrs();
 		String[] analyKeys = analyKey.split("[,]", -1);
 		for (String key : analyKeys)
@@ -4797,10 +4812,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		}
 	}
 		///#region 常用词汇功能开始
-	/** 
+	/**
 	 常用词汇
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String HelperWordsData() throws Exception {
 
@@ -4903,10 +4918,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		return DataTableConvertJson.DataTable2Json(ds.GetTableByName("MainTable"), Integer.parseInt(ds.GetTableByName("DataCount").Rows.get(0).getValue(0).toString()));
 	}
 
-	/** 
+	/**
 	 注意特殊字符的处理
-	 
-	 @return 
+
+	 @return
 	*/
 	private String readTxt() throws Exception {
 		try

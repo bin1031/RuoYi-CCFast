@@ -22,7 +22,10 @@ public class BCryptUtils {
     }
 
     public static void main(String[] args) {
-         System.out.println(hashpw("123"));
-        System.out.println(checkpw("123", "$2a$12$YFqNOCfUfjR24f7P9tU9Qu1ULmZt2mD0NBx9WEIphoQoHOugcgPsi"));
+        String pwd="123";
+        String de=hashpw("123");
+         System.out.println("原密码："+pwd);
+         System.out.println("加密后："+de);
+        System.out.println("验证："+checkpw(pwd, de));
     }
 }

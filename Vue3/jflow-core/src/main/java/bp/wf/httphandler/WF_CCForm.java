@@ -4284,11 +4284,16 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         try {
             MapDtl dtl = new MapDtl(this.getFK_MapDtl());
             HttpServletRequest request = getRequest();
-            if (CommonFileUtils.getFilesSize(request, "File_Upload") == 0) {
+            String flieName = "File_Upload";
+            String pageType = this.GetRequestVal("PageType");
+            if(DataType.IsNullOrEmpty(pageType) == false && "Vue3".equals(pageType)){
+                flieName = "file";
+            }
+            if (CommonFileUtils.getFilesSize(request, flieName) == 0) {
                 return "err@请选择要导入的数据信息。";
             }
 
-            String fileName = CommonFileUtils.getOriginalFilename(request, "File_Upload");
+            String fileName = CommonFileUtils.getOriginalFilename(request, flieName);
             String prefix = fileName.substring(fileName.lastIndexOf(".") + 1);
             if (!prefix.equals("xls") && !prefix.equals("xlsx")) {
 
@@ -4312,7 +4317,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             }
             file.deleteOnExit();
             try {
-                CommonFileUtils.upload(request, "File_Upload", file);
+                CommonFileUtils.upload(request, flieName, file);
             } catch (Exception e) {
                 e.printStackTrace();
                 return "err@执行失败";

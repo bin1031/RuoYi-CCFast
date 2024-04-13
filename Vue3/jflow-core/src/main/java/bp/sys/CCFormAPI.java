@@ -19,7 +19,8 @@ public class CCFormAPI
 
 	///region 智能判断字段类型.
 	//3-float  2-int 4-boolen
-	public static String fieldNameKeys = "[{\"regName\":\"费用|费|计|金额|额|值|价|金\",\"dataType\":\"8\"}," +
+	public static String fieldNameKeys = "[{\"regName\":\"地点|场所|位置\",\"dataType\":\"1\"}," +
+			"{\"regName\":\"费用|费|计|金额|额|值|价|金\",\"dataType\":\"8\"}," +
 			"{\"regName\":\"日期\",\"dataType\":\"6\"}," +
 			"{\"regName\":\"时间\",\"dataType\":\"7\"}," +
 			"{\"regName\":\"长|宽|高|公斤|斤|率|重|公里\",\"dataType\":\"3\"}," +

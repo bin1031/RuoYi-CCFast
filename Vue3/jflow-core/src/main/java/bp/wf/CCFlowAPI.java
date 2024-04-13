@@ -129,7 +129,10 @@ public class CCFlowAPI
 			Flow flow = new Flow(fk_flow);
 			myds.Tables.add(flow.ToDataTableField("WF_Flow"));
 
-			if (nd.getHisFormType() == NodeFormType.RefOneFrmTree || nd.getHisFormType() == NodeFormType.FoolTruck || flow.getFlowDevModel() == FlowDevModel.JiJian)
+			if (nd.getHisFormType() == NodeFormType.RefOneFrmTree
+					|| nd.getHisFormType() == NodeFormType.FoolTruck
+					|| nd.getHisFormType() == NodeFormType.RefNodeFrm
+					|| flow.getFlowDevModel() == FlowDevModel.JiJian)
 			{
 				int count = frmNode.Retrieve(FrmNodeAttr.FK_Frm, nd.getNodeFrmID(), FrmNodeAttr.FK_Node, nd.getNodeID());
 				if (count == 0)

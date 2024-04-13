@@ -1254,6 +1254,7 @@ public class Cond extends EntityMyPK
 				break;
 			case 10://指定节点提交人的使用部门下所有岗位
 			case 11: //指定节点提交人的所有部门的岗位
+			case 24: //指定节点提交人的使用部门所使用的岗位
 				if(DataType.IsNullOrEmpty(specOperPara) == true)
 					throw new RuntimeException("err@方向条件，人员身份按指定节点提交人计算时请选择节点");
 				GenerWorkerLists gwls = new GenerWorkerLists();
@@ -1266,6 +1267,28 @@ public class Cond extends EntityMyPK
 					sts.Retrieve("FK_Emp", gwl.getEmpNo(),"FK_Dept",gwl.getDeptNo());
 				if(specOperWay == 11)
 					sts.Retrieve("FK_Emp", gwl.getEmpNo());
+				if (specOperWay == 24)
+				{
+					String dbStr = bp.difference.SystemConfig.getAppCenterDBVarStr();
+					Paras ps = new Paras();
+					ps.SQL = "SELECT NodeData,RDT FROM ND" + Integer.parseInt(this.getFlowNo())+ "Track WHERE ActionType=" + dbStr + "ActionType AND NDFrom=" + dbStr + "NDFrom AND WorkID=" + dbStr + "WorkID ORDER BY RDT DESC";
+					ps.Add("ActionType", 1);
+					ps.Add("NDFrom", specOperPara);
+					ps.Add("WorkID", this.getWorkID());
+					DataTable dt = DBAccess.RunSQLReturnTable(ps);
+					String[] Arrays =dt.Rows.get(0).getValue("NodeData").toString().split("@");
+					String staNo = "";
+					for (String str : Arrays)
+					{
+						if (str.contains("StaNo="))
+						{
+							staNo = str.split("=")[1];
+							break;
+						}
+					}
+					sts.Retrieve("FK_Emp", gwl.getEmpNo(), "FK_Dept", gwl.getDeptNo(), "FK_Station", staNo);
+				}
+
 				break;
 			case 20: //字段(参数)人员的主部门下所有的岗位
 			case 21: //字段(参数)人员的所有部门的岗位

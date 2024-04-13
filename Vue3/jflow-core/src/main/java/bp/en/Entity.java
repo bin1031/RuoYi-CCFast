@@ -6,7 +6,6 @@ import bp.sys.*;
 import bp.sys.xml.XmlEn;
 import bp.tools.StringHelper;
 import bp.web.WebUser;
-
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -2740,6 +2739,10 @@ public abstract class Entity extends EnObj implements Serializable
 	{
 		return true;
 	}
+
+	// 限制重试次数，防止递归
+	private ThreadLocal<Integer> retryCount = ThreadLocal.withInitial(() -> 0);
+
 	/**
 	 更新实体
 	 * @throws Exception
@@ -2803,11 +2806,19 @@ public abstract class Entity extends EnObj implements Serializable
 		}
 		catch (RuntimeException ex)
 		{
-
+			
 			if (ex.getMessage().contains("列名") || ex.getMessage().contains("将截断字符串")
 					|| ex.getMessage().contains("缺少") || ex.getMessage().contains("的值太大")
 					|| ex.getMessage().contains("Parameter not found"))
 			{
+
+				if(retryCount.get() >= 2)
+				{
+					retryCount.set(0);
+					throw ex;
+				}
+
+				retryCount.set(retryCount.get() + 1);
 				/*说明字符串长度有问题.*/
 				this.CheckPhysicsTable();
 				if(ex.getMessage().contains("Parameter not found")==true){
@@ -4231,12 +4242,16 @@ public abstract class Entity extends EnObj implements Serializable
 			//字符类型转数字
 			if(attr.getMyDataType() == DataType.AppInt || attr.getMyDataType() == DataType.AppBoolean){
 				if(dc.DataType != Integer.class){
+
 					DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " MODIFY " + attr.getField() + " INT DEFAULT '" + attr.getDefaultVal() + "' NULL COMMENT '" + attr.getDesc() + "'");
 				}
 				continue;
 			}
-			if(attr.getMyDataType() == DataType.AppFloat ){
-				if(dc.DataType != Float.class){
+			if (attr.getMyDataType() == DataType.AppFloat) {
+				if (dc.DataType != Float.class) {
+					////对于varchar类型字段转float null和空值会引起错误
+					String updataSql = "update " + this.getEnMap().getPhysicsTable() + " set " + attr.getField() + "=0 where ISNULL(" + attr.getField() + ") or " + attr.getField() + "=''";
+					DBAccess.RunSQL(updataSql);
 					DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " MODIFY " + attr.getField() + " FLOAT (11,2) DEFAULT '" + attr.getDefaultVal() + "' NULL COMMENT '" + attr.getDesc() + "'");
 				}
 				continue;

@@ -8,17 +8,17 @@ import net.sf.json.JSONObject;
 
 import java.util.*;
 
-/** 
+/**
  扩展
 */
 public class MapExt extends EntityMyPK
 {
 
 		///#region 关于 Pop at 参数
-	/** 
+	/**
 	 转化JSON
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String PopValToJson() {
 		return bp.tools.Json.ToJsonEntityModel(this.PopValToHashtable());
@@ -75,7 +75,7 @@ public class MapExt extends EntityMyPK
 		//转化为Json.
 		return ht;
 	}
-	/** 
+	/**
 	 连接
 	*/
 	public final String getPopValUrl() {
@@ -84,7 +84,7 @@ public class MapExt extends EntityMyPK
 	public final void setPopValUrl(String value) throws Exception {
 		this.setDoc(value);
 	}
-	/** 
+	/**
 	 实体SQL
 	*/
 	public final String getPopValEntitySQL() {
@@ -93,7 +93,7 @@ public class MapExt extends EntityMyPK
 	public final void setPopValEntitySQL(String value) throws Exception {
 		this.setTag2(value);
 	}
-	/** 
+	/**
 	 分组SQL
 	*/
 	public final String getPopValGroupSQL() {
@@ -102,7 +102,7 @@ public class MapExt extends EntityMyPK
 	public final void setPopValGroupSQL(String value) throws Exception {
 		this.setTag1(value);
 	}
-	/** 
+	/**
 	 分页SQL带有关键字
 	*/
 	public final String getPopValTablePageSQL() {
@@ -111,7 +111,7 @@ public class MapExt extends EntityMyPK
 	public final void setPopValTablePageSQL(String value) throws Exception {
 		this.setTag(value);
 	}
-	/** 
+	/**
 	 分页SQL获取总行数
 	*/
 	public final String getPopValTablePageSQLCount() {
@@ -120,7 +120,7 @@ public class MapExt extends EntityMyPK
 	public final void setPopValTablePageSQLCount(String value) throws Exception {
 		this.setTag1(value);
 	}
-	/** 
+	/**
 	 标题
 	*/
 	public final String getPopValTitle() {
@@ -136,7 +136,7 @@ public class MapExt extends EntityMyPK
 	public final void setPopValTreeSQL(String value) throws Exception {
 		this.setPopValEntitySQL(value);
 	}
-	/** 
+	/**
 	 根目录
 	*/
 	public final String getPopValTreeParentNo() {
@@ -145,7 +145,7 @@ public class MapExt extends EntityMyPK
 	public final void setPopValTreeParentNo(String value)  {
 		this.SetPara("PopValTreeParentNo", value);
 	}
-	/** 
+	/**
 	 Pop 返回值的格式.
 	*/
 	public final PopValFormat getPopValFormat() {
@@ -154,7 +154,7 @@ public class MapExt extends EntityMyPK
 	public final void setPopValFormat(PopValFormat value)  {
 		this.SetPara("PopValFormat", value.getValue());
 	}
-	/** 
+	/**
 	 双实体树的实体
 	*/
 	public final String getPopValDoubleTreeEntitySQL() {
@@ -163,7 +163,7 @@ public class MapExt extends EntityMyPK
 	public final void setPopValDoubleTreeEntitySQL(String value) throws Exception {
 		this.setTag1(value);
 	}
-	/** 
+	/**
 	 pop 选择方式
 	 0,多选,1=单选.
 	*/
@@ -173,7 +173,7 @@ public class MapExt extends EntityMyPK
 	public final void setPopValSelectModel(PopValSelectModel value)  {
 		this.SetPara("PopValSelectModel", value.getValue());
 	}
-	/** 
+	/**
 	 PopVal工作模式
 	*/
 	public final PopValWorkModel getPopValWorkModel() {
@@ -182,7 +182,7 @@ public class MapExt extends EntityMyPK
 	public final void setPopValWorkModel(PopValWorkModel value)  {
 		this.SetPara("PopValWorkModel", value.getValue());
 	}
-	/** 
+	/**
 	 开窗的列中文名称.
 	*/
 	public final String getPopValColNames() {
@@ -191,7 +191,7 @@ public class MapExt extends EntityMyPK
 	public final void setPopValColNames(String value) throws Exception {
 		this.setTag3(value);
 	}
-	/** 
+	/**
 	 查询条件
 	*/
 	public final String getPopValSearchCond() {
@@ -200,7 +200,7 @@ public class MapExt extends EntityMyPK
 	public final void setPopValSearchCond(String value) throws Exception {
 		this.setTag4(value);
 	}
-	/** 
+	/**
 	 搜索提示关键字
 	*/
 	public final String getPopValSearchTip() {
@@ -209,7 +209,7 @@ public class MapExt extends EntityMyPK
 	public final void setPopValSearchTip(String value)  {
 		this.SetPara("PopValSearchTip", value);
 	}
-	/** 
+	/**
 	 数据源
 	*/
 	public final String getDBSrcNo()  {
@@ -247,7 +247,7 @@ public class MapExt extends EntityMyPK
 		}
 		return dec;
 	}
-	/** 
+	/**
 	 是否自适应大小
 	*/
 	public final boolean getItIsAutoSize()  {
@@ -256,7 +256,7 @@ public class MapExt extends EntityMyPK
 	public final void setItIsAutoSize(boolean value){
 		this.SetValByKey(MapExtAttr.IsAutoSize, value);
 	}
-	/** 
+	/**
 	 数据格式
 	*/
 	public final String getDBType()  {
@@ -290,7 +290,7 @@ public class MapExt extends EntityMyPK
 	public final void setDoWay(String value){
 		this.SetValByKey(MapExtAttr.DoWay, value);
 	}
-	/** 
+	/**
 	 操作的attrs
 	*/
 	public final String getAttrOfOper()  {
@@ -299,7 +299,7 @@ public class MapExt extends EntityMyPK
 	public final void setAttrOfOper(String value){
 		this.SetValByKey(MapExtAttr.AttrOfOper, value);
 	}
-	/** 
+	/**
 	 激活的attrs
 	*/
 	public final String getAttrsOfActive() throws Exception {
@@ -319,7 +319,7 @@ public class MapExt extends EntityMyPK
 		this.SetValByKey(MapExtAttr.FK_MapData, val);
 
 	}
-	/** 
+	/**
 	 Doc
 	*/
 	public final String getDoc()  {
@@ -333,12 +333,12 @@ public class MapExt extends EntityMyPK
 		this.SetValByKey("Doc", str);
 	}
 
-	/** 
+	/**
 	  处理自动填充SQL
-	 
+
 	 @param htMainEn
 	 @param htDtlEn
-	 @return 
+	 @return
 	*/
 	public final String AutoFullDLL_SQL_ForDtl(Hashtable htMainEn, Hashtable htDtlEn) throws Exception {
 		String fullSQL = this.getDoc().replace("@WebUser.No", WebUser.getNo());
@@ -488,15 +488,15 @@ public class MapExt extends EntityMyPK
 
 
 		///#region 构造方法
-	/** 
+	/**
 	 扩展
 	*/
 	public MapExt()
 	{
 	}
-	/** 
+	/**
 	 扩展
-	 
+
 	 @param mypk
 	*/
 	public MapExt(String mypk) throws Exception
@@ -504,7 +504,7 @@ public class MapExt extends EntityMyPK
 		this.setMyPK(mypk);
 		this.Retrieve();
 	}
-	/** 
+	/**
 	 EnMap
 	*/
 	@Override
@@ -540,12 +540,12 @@ public class MapExt extends EntityMyPK
 
 		map.AddTBInt(MapExtAttr.H, 500, "高度", false, false);
 		map.AddTBInt(MapExtAttr.W, 400, "宽度", false, false);
-
+		map.AddBoolean("IsLazy", false, "是否懒加载?", true, true, true);
 		// 数据类型 @0=SQL@1=URLJSON@2=FunctionJSON.
 		map.AddTBInt(MapExtAttr.DBType, 0, "数据类型", true, false);
 		map.AddTBString(MapExtAttr.FK_DBSrc, "local", "数据源", true, false, 0, 100, 20);
-
-		// add by zhoupeng 2013-12-21 计算的优先级,用于js的计算. 
+		// map.AddBoolean("NodeCascade", true, "父子节点是否级联", true, true, true);
+		// add by zhoupeng 2013-12-21 计算的优先级,用于js的计算.
 		// 也可以用于 字段之间的计算 优先级.
 		map.AddTBInt(MapExtAttr.PRI, 0, "PRI/顺序号", false, false);
 		map.AddTBString(MapExtAttr.AtPara, null, "参数", true, false, 0, 3999, 20);
@@ -558,7 +558,7 @@ public class MapExt extends EntityMyPK
 
 
 		///#region 其他方法.
-	/** 
+	/**
 	 统一生成主键的规则.
 	*/
 	public final void InitPK() throws Exception {
@@ -640,7 +640,7 @@ public class MapExt extends EntityMyPK
 
 		return super.beforeInsert();
 	}
-	/** 
+	/**
 	 根据主键初始化其的字段.
 	*/
 	private void InitEtcFieldForTSEntity() throws Exception {
@@ -789,7 +789,7 @@ public class MapExt extends EntityMyPK
 
 		///#endregion
 
-	/** 
+	/**
 	 删除垃圾数据.
 	*/
 	public static void DeleteDB() throws Exception {
@@ -863,13 +863,13 @@ public class MapExt extends EntityMyPK
 		}
 		return "";
 	}
-	/** 
+	/**
 	 根据字段，参数返回查询数据的DataTable
-	 
+
 	 @param field 字段名
 	 @param paras 参数
 	 @param sqlWhere 增加的查询条件的SQL
-	 @return 
+	 @return
 	*/
 	public final String GetDataTableByField(String field, String paras, String sqlWhere, String oid, String type) throws Exception {
 		if (DataType.IsNullOrEmpty(field) == true)
@@ -1116,6 +1116,66 @@ public class MapExt extends EntityMyPK
 
 		return bp.tools.Json.ToJson(dt);
 	}
+	/// <summary>
+	/// 表格查询
+	/// </summary>
+	/// <param name="paras"></param>
+	/// <returns></returns>
+	public String GetDataTableByTableSimple(String paras, String field) throws Exception {
+
+		String sql = this.getTag2(); //查询的条件
+		if(field.equals("Tag1"))
+			sql = this.getTag1();
+
+		if (DataType.IsNullOrEmpty(paras) == false)
+		{
+			JSONObject json = JSONObject.fromObject(paras);
+			for (Object item : json.keySet()) {
+				if(sql.contains("@")==false)
+					break;
+				if (item == null)
+					continue;
+				String key = item.toString();
+				String val = json.getString(key);
+				if (DataType.IsNullOrEmpty(val))
+					val = "";
+				if (val.equals("") == false) {
+					sql = sql.replace("@" + key, val);
+				}
+			}
+		}
+		sql = DealExp(sql, "", null);
+
+		DataTable dt = null;
+		if (DataType.IsNullOrEmpty(this.getDBSrcNo()) == false && this.getDBSrcNo().equals("local") == false)
+		{
+			SFDBSrc sfdb = new SFDBSrc(this.getDBSrcNo());
+			dt = sfdb.RunSQLReturnTable(sql);
+		}
+		else
+			dt = DBAccess.RunSQLReturnTable(sql);
+		if (bp.difference.SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase)
+		{
+			dt.Columns.get("NO").ColumnName = "No";
+			dt.Columns.get("NAME").ColumnName = "Name";
+
+			//判断是否存在PARENTNO列，避免转换失败
+			if (dt.Columns.contains("PARENTNO") == true)
+				dt.Columns.get("PARENTNO").ColumnName = "ParentNo";
+		}
+
+		if (bp.difference.SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase)
+		{
+			dt.Columns.get("no").ColumnName = "No";
+			dt.Columns.get("name").ColumnName = "Name";
+
+			//判断是否存在PARENTNO列，避免转换失败
+			if (dt.Columns.contains("parentno") == true)
+				dt.Columns.get("parentno").ColumnName = "ParentNo";
+		}
+
+		return bp.tools.Json.ToJson(dt);
+	}
 
 	/// <summary>
 	/// 表格查询
@@ -1125,7 +1185,11 @@ public class MapExt extends EntityMyPK
 	/// <returns></returns>
 	public String GetDataTableByTableSearch(String paras,String params) throws Exception {
 		String sql = this.getTag2(); //查询的条件
-		boolean isPagination = sql.contains("PageSize") && sql.contains("PageIdx") ? true : false;
+		int pageIdx = 0;
+		int pageSize = this.GetParaInt("PageSize", 10);//默认一页显示十行
+		//如果数据源不包含PageIdx
+		boolean isHavePageIdx = sql.indexOf("PageIdx") == -1 ? false : true;
+
 		if (sql.toLowerCase().indexOf("where") == -1)
 			sql += " WHERE 1=1";
 		if (DataType.IsNullOrEmpty(paras) == false)
@@ -1142,6 +1206,10 @@ public class MapExt extends EntityMyPK
 				if(key.equals("PageSize") || key.equals("PageIdx"))
 				{
 					sql = sql.replace("@"+key, val);
+					if(key.equals("PageIdx"))
+						pageIdx =  Integer.parseInt(val);
+					if (key.equals("PageSize"))
+						pageSize = Integer.parseInt(val);
 					continue;
 				}
 				if (key.equals("Key"))
@@ -1162,9 +1230,6 @@ public class MapExt extends EntityMyPK
 					}
 					else
 					{
-						if (sql.contains("@" +myKey) == false && isPagination == false)
-							sql += " AND " + myKey + " >='" + val + "'";
-						else
 							sql = sql.replace("@"+ key, val);
 					}
 					continue;
@@ -1182,25 +1247,19 @@ public class MapExt extends EntityMyPK
 					}
 					else
 					{
-						if (sql.contains("@" + key) == false && isPagination == false)
-							sql += " AND " + myKey + " <='" + val + " 23:59'";
-						else
-							sql = sql.replace("@" + key, val);
+						sql = sql.replace("@" + key, val);
 					}
 					continue;
 				}
 				//下拉框的解析
-				if(val.equals("") && isPagination == true)
+				if(val.equals(""))
 				{
 					sql = sql.replace(key + "=@" + key, "1=1");
 					sql = sql.replace(key + "='@" + key + "'", "1=1");
 				}
 				if (val.equals("")==false)
 				{
-					if (sql.contains("@" + key) == false && isPagination == false)
-						sql += " AND " + key + "='" + val + "'";
-					else
-						sql = sql.replace("@" + key, val);
+					sql = sql.replace("@" + key, val);
 				}
 			}
 		}
@@ -1226,10 +1285,44 @@ public class MapExt extends EntityMyPK
 		if (DataType.IsNullOrEmpty(this.getDBSrcNo()) == false && this.getDBSrcNo().equals("local") == false)
 		{
 			SFDBSrc sfdb = new SFDBSrc(this.getDBSrcNo());
+			int fromPage = (pageIdx - 1) * pageSize;
+			if (sfdb.getHisDBType().equals(bp.sys.DBSrcType.MySQL))
+			{
+				sql = "SELECT * From(" + sql + ") A LIMIT " + fromPage + ", " + pageSize;
+			}
+			//不包含分页查询
+			if(isHavePageIdx == false)
+			{
+
+				if (sfdb.getHisDBType().equals(bp.sys.DBSrcType.Oracle) || sfdb.getHisDBType().equals(bp.sys.DBSrcType.KingBaseR3) || sfdb.getHisDBType().equals(bp.sys.DBSrcType.KingBaseR6))
+				{
+					int beginIndex = (pageIdx - 1) * pageSize + 1;
+					int endIndex = pageIdx * pageSize;
+					sql = "SELECT * FROM ( SELECT A.*, ROWNUM RN " + "FROM ("+sql+") A WHERE ROWNUM <= " + endIndex + " ) WHERE RN >=" + beginIndex;
+				}
+			}
 			dt = sfdb.RunSQLReturnTable(sql);
 		}
-		else
+		else{
+			int fromPage = (pageIdx - 1) * pageSize;
+			if (SystemConfig.getAppCenterDBType() ==DBType.MySQL)
+			{
+				sql = "SELECT * From(" + sql + ") A LIMIT " + fromPage + ", " + pageSize;
+			}
+			//不包含分页查询
+			if (isHavePageIdx == false)
+			{
+
+				if (SystemConfig.getAppCenterDBType() ==DBType.Oracle || SystemConfig.getAppCenterDBType() ==DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() ==DBType.KingBaseR6)
+				{
+					int beginIndex = (pageIdx - 1) * pageSize + 1;
+					int endIndex = pageIdx * pageSize;
+					sql = "SELECT * FROM ( SELECT A.*, ROWNUM RN " + "FROM (" + sql + ") A WHERE ROWNUM <= " + endIndex + " ) WHERE RN >=" + beginIndex;
+				}
+			}
 			dt = DBAccess.RunSQLReturnTable(sql);
+		}
+
 
 		if (bp.difference.SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase)
 		{
@@ -1293,10 +1386,7 @@ public class MapExt extends EntityMyPK
 					}
 					else
 					{
-						if (sql.contains("@" + key) == false && isPagination == false)
-							sql += " AND " + myKey + " >='" + val + "'";
-						else
-							sql = sql.replace("@" + key, val);
+						sql = sql.replace("@" + key, val);
 					}
 					continue;
 				}
@@ -1313,25 +1403,19 @@ public class MapExt extends EntityMyPK
 					}
 					else
 					{
-						if (sql.contains("@" + key) == false && isPagination == false)
-							sql += " AND " + myKey + " <='" + val + " 23:59'";
-						else
-							sql = sql.replace("@" + key, val);
+						sql = sql.replace("@" + key, val);
 					}
 					continue;
 				}
 				//下拉框的解析
-				if (val.equals("") && isPagination == true)
+				if (val.equals(""))
 				{
 					sql = sql.replace(key + "=@" + key, "1=1");
 					sql = sql.replace(key + "='@" + key + "'", "1=1");
 				}
 				if (val.equals("") == false)
 				{
-					if (sql.contains("@" + key) == false && isPagination == false)
-						sql += " AND " + key + "='" + val + "'";
-					else
-						sql = sql.replace("@" + key, val);
+					sql = sql.replace("@" + key, val);
 				}
 			}
 		}
@@ -1483,10 +1567,10 @@ public class MapExt extends EntityMyPK
 		return exp;
 	}
 
-	/** 
+	/**
 	 保存大块html文本
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String SaveBigNoteHtmlText(String text) throws Exception {
 		DBAccess.SaveBigTextToDB(text, "Sys_MapExt", "MyPK", this.getMyPK(), "HtmlText");

@@ -232,7 +232,7 @@ public class AesEncodeUtil {
         }
     }
     public static void t2() throws Exception {
-        String key="74749f4bfb0c13f41df4ff6beeef183a";
+        String key="lCCqkL1BfSwt2M@5";
         System.out.println("秘钥："+key);
         String pwd="123";
         String estr= encryptAES(pwd,key);

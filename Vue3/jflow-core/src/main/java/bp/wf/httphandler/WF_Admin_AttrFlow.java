@@ -1574,6 +1574,20 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		msg.setFlowNo(this.getFlowNo());
 
 		Nodes nds = new Nodes(this.getFlowNo());
+		int rbSMS = this.GetRequestValInt("RB_SMS");
+		if (rbSMS == 1)
+			msg.setPushWayNo("TodoEmps");
+		if (rbSMS == 2)
+			msg.setPushWayNo("Field");
+		if (rbSMS == 3)
+			msg.setPushWayNo("NodeWorker");
+		if (rbSMS == 4)
+			msg.setPushWayNo("BySQL");
+		if (rbSMS == 5)
+			msg.setPushWayNo("SpecEmpNo");
+		if (rbSMS == 6)
+			msg.setPushWayNo("Starter");
+		msg.SetPara("SMSPushWay", rbSMS);
 
 			///#region 其他节点的处理人方式（求选择的节点）
 		String nodesOfSMS = "";

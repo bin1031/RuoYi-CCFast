@@ -2107,7 +2107,7 @@ public class Glo
 			}
 			else if (SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB)
 			{
-				DBAccess.RunSQL("ALTER TABLE Port_Emp ADD LeaderT VARCHAR(300) DEFAULT '' NULL COMMENT '直接主管' ");
+				DBAccess.RunSQL("ALTER TABLE Port_Emp ADD LeaderT VARCHAR(300) DEFAULT '' NULL ");
 			}
 			else
 			{
@@ -2125,10 +2125,10 @@ public class Glo
 			}
 			else if (SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB)
 			{
-				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD LinkMan VARCHAR(50) DEFAULT '' NULL COMMENT '部门联络员' ");
-				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD PrjNo VARCHAR(50) DEFAULT '' NULL COMMENT '项目编号' ");
-				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD PrjName VARCHAR(50) DEFAULT '' NULL COMMENT '项目名称' ");
-				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD PrjShortName VARCHAR(50) DEFAULT '' NULL COMMENT '项目简称' ");
+				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD LinkMan VARCHAR(50) DEFAULT '' NULL  ");
+				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD PrjNo VARCHAR(50) DEFAULT '' NULL  ");
+				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD PrjName VARCHAR(50) DEFAULT '' NULL ");
+				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD PrjShortName VARCHAR(50) DEFAULT '' NULL  ");
 			}
 			else
 			{
@@ -2652,41 +2652,57 @@ public class Glo
 			if (DBAccess.IsExitsTableCol("GPM_Menu", "UrlPath") == false)
 			{
 				String sql = "ALTER TABLE GPM_Menu ADD  UrlPath VARCHAR(500) COMMENT 'Vue文件路径'";
+				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
+					sql="ALTER TABLE GPM_Menu ADD  UrlPath VARCHAR(500)";
 				DBAccess.RunSQL(sql);
 			}
 			if (DBAccess.IsExitsTableCol("GPM_Menu", "path") == false)
 			{
 				String sql = "ALTER TABLE GPM_Menu ADD  path VARCHAR(50) COMMENT 'path'";
+				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
+					sql="ALTER TABLE GPM_Menu ADD  path VARCHAR(50)";
 				DBAccess.RunSQL(sql);
 			}
 			if (DBAccess.IsExitsTableCol("GPM_Menu", "Alias") == false)
 			{
 				String sql = "ALTER TABLE GPM_Menu ADD  Alias VARCHAR(500) COMMENT '别名'";
+				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
+					sql="ALTER TABLE GPM_Menu ADD  Alias VARCHAR(500)";
 				DBAccess.RunSQL(sql);
 			}
 			if (DBAccess.IsExitsTableCol("GPM_Menu", "IframeOpenType") == false)
 			{
 				String sql = "ALTER TABLE GPM_Menu ADD  IframeOpenType VARCHAR(50) COMMENT 'iframe打开方式'";
+				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
+					sql="ALTER TABLE GPM_Menu ADD  IframeOpenType VARCHAR(50)";
 				DBAccess.RunSQL(sql);
 			}
 			if (DBAccess.IsExitsTableCol("GPM_Menu", "IframeOpenTypeT") == false)
 			{
 				String sql = "ALTER TABLE GPM_Menu ADD  IframeOpenTypeT VARCHAR(200) COMMENT 'iframe打开方式'";
+				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
+					sql="ALTER TABLE GPM_Menu ADD  IframeOpenTypeT VARCHAR(200)";
 				DBAccess.RunSQL(sql);
 			}
 			if (DBAccess.IsExitsTableCol("GPM_Menu", "IframeOpenTypeT") == false)
 			{
 				String sql = "ALTER TABLE GPM_Menu ADD  IframeOpenTypeT VARCHAR(200) COMMENT 'iframe打开方式'";
+				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
+					sql="ALTER TABLE GPM_Menu ADD  IframeOpenTypeT VARCHAR(200)";
 				DBAccess.RunSQL(sql);
 			}
 			if (DBAccess.IsExitsTableCol("GPM_Menu", "ModuleNoT") == false)
 			{
 				String sql = "ALTER TABLE GPM_Menu ADD  ModuleNoT VARCHAR(200) COMMENT '隶属模块编号'";
+				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
+					sql="ALTER TABLE GPM_Menu ADD  ModuleNoT VARCHAR(200)";
 				DBAccess.RunSQL(sql);
 			}
 			if (DBAccess.IsExitsTableCol("GPM_Menu", "EnName") == false)
 			{
 				String sql = "ALTER TABLE GPM_Menu ADD  EnName VARCHAR(300) COMMENT '对应的实体类'";
+				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
+					sql="ALTER TABLE GPM_Menu ADD  EnName VARCHAR(300)";
 				DBAccess.RunSQL(sql);
 			}
 		}
@@ -2702,11 +2718,15 @@ public class Glo
 			if (DBAccess.IsExitsTableCol("Sys_FormTree", "ShortName") == false)
 			{
 				String sql = "ALTER TABLE Sys_FormTree ADD  ShortName VARCHAR(200) COMMENT '简称'";
+				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
+					sql="ALTER TABLE Sys_FormTree ADD  ShortName VARCHAR(200)";
 				DBAccess.RunSQL(sql);
 			}
 			if (DBAccess.IsExitsTableCol("Sys_FormTree", "Domain") == false)
 			{
 				String sql = "ALTER TABLE Sys_FormTree ADD  Domain  VARCHAR(100) COMMENT '域/系统编号'";
+				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
+					sql="ALTER TABLE Sys_FormTree ADD  Domain  VARCHAR(100)";
 				DBAccess.RunSQL(sql);
 			}
 		}
@@ -2722,6 +2742,8 @@ public class Glo
 			if (DBAccess.IsExitsTableCol("Sys_FormTree", "DirType") == false)
 			{
 				String sql = "ALTER TABLE Sys_FormTree ADD  DirType Int(11) COMMENT '目录类型'";
+				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
+					sql="ALTER TABLE Sys_FormTree ADD  DirType INTEGER";
 				DBAccess.RunSQL(sql);
 			}
 		}
@@ -2738,18 +2760,24 @@ public class Glo
 			if (DBAccess.IsExitsTableCol("WF_Flow", "ShareSln") == false)
 			{
 				String sql = "ALTER TABLE WF_Flow ADD  ShareSln Int(11) COMMENT '流程共享方案'";
+				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
+					sql="ALTER TABLE WF_Flow ADD  ShareSln INTEGER";
 				DBAccess.RunSQL(sql);
 			}
 			//表单共享
 			if (DBAccess.IsExitsTableCol("Sys_MapData", "ShareSln") == false)
 			{
 				String sql = "ALTER TABLE Sys_MapData ADD  ShareSln Int(11) COMMENT '表单共享方案'";
+				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
+					sql="ALTER TABLE Sys_MapData ADD  ShareSln INTEGER";
 				DBAccess.RunSQL(sql);
 			}
 			//显示列
 			if (DBAccess.IsExitsTableCol("Sys_MapData", "ShowColModel") == false)
 			{
 				String sql = "ALTER TABLE Sys_MapData ADD  ShowColModel Int(11) COMMENT '显示列'";
+				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
+					sql="ALTER TABLE Sys_MapData ADD  ShowColModel INTEGER";
 				DBAccess.RunSQL(sql);
 			}
 		}
@@ -2766,24 +2794,32 @@ public class Glo
 			if (DBAccess.IsExitsTableCol("Frm_Method", "SQLScript") == false)
 			{
 				String sql = "ALTER TABLE Frm_Method ADD  SQLScript TEXT COMMENT 'SQL脚本内容'";
+				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
+					sql="ALTER TABLE Frm_Method ADD  SQLScript TEXT";
 				DBAccess.RunSQL(sql);
 			}
 			//JS脚本内容
 			if (DBAccess.IsExitsTableCol("Frm_Method", "JSScript") == false)
 			{
 				String sql = "ALTER TABLE Frm_Method ADD  JSScript TEXT COMMENT 'JS脚本内容'";
+				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
+					sql="ALTER TABLE Frm_Method ADD  JSScript TEXT ";
 				DBAccess.RunSQL(sql);
 			}
 			//TS脚本内容
 			if (DBAccess.IsExitsTableCol("Frm_Method", "TSScript") == false)
 			{
 				String sql = "ALTER TABLE Frm_Method ADD  TSScript TEXT COMMENT 'TS脚本内容'";
+				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
+					sql="ALTER TABLE Frm_Method ADD  TSScript TEXT";
 				DBAccess.RunSQL(sql);
 			}
 			//执行按钮
 			if (DBAccess.IsExitsTableCol("Frm_Method", "BtnDoneText") == false)
 			{
 				String sql = "ALTER TABLE Frm_Method ADD  BtnDoneText VARCHAR(100) COMMENT '执行按钮'";
+				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
+					sql="ALTER TABLE Frm_Method ADD  BtnDoneText VARCHAR(100)";
 				DBAccess.RunSQL(sql);
 			}
 		}
@@ -2799,6 +2835,8 @@ public class Glo
 			if (DBAccess.IsExitsTableCol("WF_Node", "CancelNodes") == false)
 			{
 				String sql = "ALTER TABLE WF_Node ADD  CancelNodes VARCHAR(200) COMMENT '可撤销的节点'";
+				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
+					sql="ALTER TABLE WF_Node ADD  CancelNodes VARCHAR(200)";
 				DBAccess.RunSQL(sql);
 			}
 		}

@@ -960,7 +960,7 @@ public class FindWorker
 
 			///#endregion 按部门与角色的交集计算.
 			///#region 按部门与角色的交集计算.
-		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByDeptAndStation)
+		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByDeptAndStation && town.getHisNode().GetParaBoolen("AccepterRoleSubDepts") == false)
 		{
 			//added by liuxc,2015.6.29.
 			sql = "SELECT pdes.fk_emp AS No"
@@ -995,8 +995,28 @@ public class FindWorker
 
 			///#endregion 按部门与角色的交集计算.
 
+		 // 按部门与角色的交集计算. - 包含子部门.
+		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByDeptAndStation && town.getHisNode().GetParaBoolen("AccepterRoleSubDepts") == true)
+		{
+			NodeDepts depts = new NodeDepts();
+			depts.Retrieve("FK_Node", town.getHisNode().getNodeID());
 
-			///#region 判断节点部门里面是否设置了部门，如果设置了就按照它的部门处理。
+			//遍历部门集合.
+			for (NodeDept dept : depts.ToJavaList()){
+				dt = ByDeptAndStationExt(dt, town.getHisNode(), dept.getDeptNo());
+			}
+
+			if (dt.Rows.size() > 0)
+				return dt;
+			else
+			{
+				if (this.town.getHisNode().getHisWhenNoWorker() == false)
+					throw new Exception("@节点访问规则(" + town.getHisNode().getHisDeliveryWay().toString() + ")错误:节点(" + town.getHisNode().getNodeID() + "," + town.getHisNode().getName() + "), 按照角色与部门的交集确定接受人的范围错误，没有找到人员");
+				else
+					return dt;
+			}
+		}
+		///#region 判断节点部门里面是否设置了部门，如果设置了就按照它的部门处理。
 		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByDept)
 		{
 			ps = new Paras();
@@ -1743,6 +1763,51 @@ public class FindWorker
 
 			///#endregion  按照角色来执行。
 }
+
+	/// <summary>
+	/// 根据部门编号获得
+	/// </summary>
+	/// <param name="dt"></param>
+	/// <param name="nd"></param>
+	/// <param name="deptNo"></param>
+	/// <returns></returns>
+	private DataTable ByDeptAndStationExt(DataTable dt, Node nd, String deptNo) throws Exception {
+		String sql = "SELECT A.No,A.Name FROM Port_Emp A, Port_DeptEmpStation B, WF_NodeStation C ";
+		sql += " WHERE A.No=B.FK_Emp AND B.FK_Station=C.FK_Station AND C.FK_Node='" + nd.getNodeID() + "' AND B.FK_Dept='" + deptNo + "'";
+		DataTable mydt = DBAccess.RunSQLReturnTable(sql);
+
+		//合并数据.
+		for (DataRow mydr : mydt.Rows)
+		{
+			String myNo = mydr.getValue(0).toString();
+			String myName = mydr.getValue(1).toString();
+
+			boolean isHave = false;
+			for (DataRow dr : dt.Rows)
+			{
+				String no = dr.getValue(0).toString();
+				if (myNo.contains(no) == true)
+				{
+					isHave = true;
+					break;
+				}
+			}
+			if (isHave == true)
+				continue;
+			DataRow dataRow = dt.NewRow();
+			dataRow.setValue(0, myNo);
+			dt.Rows.add(dataRow);
+		}
+
+		Depts depts = new Depts();
+		depts.Retrieve("ParentNo", deptNo);
+		for (Dept dept : depts.ToJavaList())
+		{
+			dt = ByDeptAndStationExt(dt, nd, dept.getNo());
+		}
+		return dt;
+	}
+
 
 	private Hashtable GetEmpDeptBySFModel() throws Exception {
 			Node nd = town.getHisNode();

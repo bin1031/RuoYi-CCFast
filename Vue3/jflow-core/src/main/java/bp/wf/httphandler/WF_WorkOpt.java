@@ -2089,6 +2089,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		tkDt.Columns.Add("FWCView", String.class);
 		tkDt.Columns.Add("WritImg", String.class);
 		tkDt.Columns.Add("WriteStamp", String.class);
+		tkDt.Columns.Add("SigantureEnabel", Integer.class);
 		//流程附件集合.
 		DataTable athDt = new DataTable("Aths");
 		athDt.Columns.Add("NodeID", Integer.class);
@@ -2306,22 +2307,24 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				row.setValue("ActionType", tk.getHisActionType().getValue());
 				row.setValue("Tag", tk.getTag());
 				row.setValue("FWCView", fwc != null ? fwc.getFWCView() : "");
-				if (wcDesc.getSigantureEnabel() != 2 && wcDesc.getSigantureEnabel() != 3 && wcDesc.getSigantureEnabel() != 5)
-				{
-					row.setValue("WritImg", "");
-				}
-				else
-				{
+
+				//获取每个节点的签名方式
+				String sql = "SELECT SigantureEnabel FROM WF_Node WHERE NodeID=" + tk.getNDFrom();
+				String sigantureEnabel = DBAccess.RunSQLReturnString(sql);
+
+				row.setValue("SigantureEnabel", sigantureEnabel);
+
+				row.setValue("WritImg", "");
+				row.setValue("WriteStamp", "");
+
+				//@0=不签名@1=图片签名@2=写字板@3=电子签名@4=电子盖章@5=电子签名+盖章
+
+				if ("2".equals(sigantureEnabel) == true)  //写字板
 					row.setValue("WritImg", DBAccess.GetBigTextFromDB(trackTable, "MyPK", tk.getMyPK(), "WriteDB"));
-				}
-				if (wcDesc.getSigantureEnabel() != 4 && wcDesc.getSigantureEnabel() != 5)
-				{
-					row.setValue("WriteStamp", "");
-				}
-				else
-				{
+
+				if ("4".equals(sigantureEnabel) == true && "5".equals(sigantureEnabel) == true)  //电子盖章  电子签名+盖章
 					row.setValue("WriteStamp", DBAccess.GetBigTextFromDB(trackTable, "MyPK", tk.getMyPK(), "FrmDB"));
-				}
+
 				tkDt.Rows.add(row);
 
 
@@ -2719,6 +2722,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		tkDt.Columns.Add("FWCView", String.class);
 		tkDt.Columns.Add("WritImg", String.class);
 		tkDt.Columns.Add("WriteStamp", String.class);
+		tkDt.Columns.Add("SigantureEnabel", Integer.class);
 		//流程附件.
 		DataTable athDt = new DataTable("Aths");
 		athDt.Columns.Add("NodeID", Integer.class);
@@ -2954,22 +2958,24 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 						row.setValue("DeptName", DeptName);
 						row.setValue("ActionType", tk.getHisActionType().getValue());
 						row.setValue("Tag", tk.getTag());
-						if (wcDesc.getSigantureEnabel() != 2 && wcDesc.getSigantureEnabel() != 3 && wcDesc.getSigantureEnabel() != 5)
-						{
-							row.setValue("WritImg", "");
-						}
-						else
-						{
+
+						//获取每个节点的签名方式
+						String sql = "SELECT SigantureEnabel FROM WF_Node WHERE NodeID=" + tk.getNDFrom();
+						String sigantureEnabel = DBAccess.RunSQLReturnString(sql);
+
+						row.setValue("SigantureEnabel", sigantureEnabel);
+
+						row.setValue("WritImg", "");
+						row.setValue("WriteStamp", "");
+
+						//@0=不签名@1=图片签名@2=写字板@3=电子签名@4=电子盖章@5=电子签名+盖章
+
+						if ("2".equals(sigantureEnabel) == true)  //写字板
 							row.setValue("WritImg", DBAccess.GetBigTextFromDB(trackTable, "MyPK", tk.getMyPK(), "WriteDB"));
-						}
-						if (wcDesc.getSigantureEnabel() != 4 && wcDesc.getSigantureEnabel() != 5)
-						{
-							row.setValue("WriteStamp", "");
-						}
-						else
-						{
+
+						if ("4".equals(sigantureEnabel) == true && "5".equals(sigantureEnabel) == true)  //电子盖章  电子签名+盖章
 							row.setValue("WriteStamp", DBAccess.GetBigTextFromDB(trackTable, "MyPK", tk.getMyPK(), "FrmDB"));
-						}
+
 						tkDt.Rows.add(row);
 
 
@@ -3400,6 +3406,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		tkDt.Columns.Add("FWCView", String.class);
 		tkDt.Columns.Add("WritImg", String.class);
 		tkDt.Columns.Add("WriteStamp", String.class);
+		tkDt.Columns.Add("SigantureEnabel", Integer.class); //签名方式
 		//流程附件.
 		DataTable athDt = new DataTable("Aths");
 		athDt.Columns.Add("NodeID", Integer.class);
@@ -3540,14 +3547,25 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					row.setValue("DeptName", DeptName);
 					row.setValue("ActionType", tk.getHisActionType().getValue());
 					row.setValue("Tag", tk.getTag());
-					if (wcDesc.getSigantureEnabel() != 2 && wcDesc.getSigantureEnabel() != 3 && wcDesc.getSigantureEnabel() != 5)
-						row.setValue("WritImg", "");
-					else
+
+
+					//获取每个节点的签名方式
+					String sql = "SELECT SigantureEnabel FROM WF_Node WHERE NodeID=" + tk.getNDFrom();
+					String sigantureEnabel = DBAccess.RunSQLReturnString(sql);
+
+					row.setValue("SigantureEnabel", sigantureEnabel);
+
+					row.setValue("WritImg", "");
+					row.setValue("WriteStamp", "");
+
+					//@0=不签名@1=图片签名@2=写字板@3=电子签名@4=电子盖章@5=电子签名+盖章
+
+					if ("2".equals(sigantureEnabel) == true)  //写字板
 						row.setValue("WritImg", DBAccess.GetBigTextFromDB(trackTable, "MyPK", tk.getMyPK(), "WriteDB"));
-					if (wcDesc.getSigantureEnabel() != 4 && wcDesc.getSigantureEnabel() != 5)
-						row.setValue("WriteStamp", "");
-					else
+
+					if ("4".equals(sigantureEnabel) == true && "5".equals(sigantureEnabel) == true)  //电子盖章  电子签名+盖章
 						row.setValue("WriteStamp", DBAccess.GetBigTextFromDB(trackTable, "MyPK", tk.getMyPK(), "FrmDB"));
+
 					tkDt.Rows.add(row);
 
 					///#region //子流程的审核组件数据

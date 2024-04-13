@@ -334,7 +334,10 @@ public abstract class EnObj implements Serializable {
                     if (isReadonly == true) {
                         /** if (myval == v)
                          */
-                        this.SetValByKey(attr.getKey(), DataType.getCurrentDateByFormart(dataFormat));
+                        if (DataType.IsNullOrEmpty(myval) || v.equals(myval)) {
+                            this.SetValByKey(attr.getKey(), DataType.getCurrentDateByFormart(dataFormat));
+                        }
+
                     } else {
                         if (DataType.IsNullOrEmpty(myval) || v.equals(myval)) {
                             this.SetValByKey(attr.getKey(), DataType.getCurrentDateByFormart(dataFormat));

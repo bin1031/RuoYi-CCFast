@@ -731,7 +731,12 @@ public abstract class Entities extends ArrayList<Entity> implements Serializable
                 ps.Add("p", val);
             }
         } else {
-            ps.Add("p", val);
+            Attr attr = en.getEnMap().GetAttrByKey(key);
+            if (attr.getMyDataType() == DataType.AppInt) {
+                ps.Add("p", Integer.parseInt(val.toString()));
+            } else {
+                ps.Add("p", val);
+            }
         }
         //  ps.Add("p", val);
         return en.RunSQL(ps);

@@ -5,6 +5,8 @@ import bp.en.*; import bp.en.Map;
 import bp.sys.*;
 import net.sf.json.JSONObject;
 
+import java.sql.Array;
+
 public class Glo
 {
 	/** 
@@ -120,6 +122,17 @@ public class Glo
 		}
 
 			///#endregion 查询条件.
+
+		String rms = json.get("rms").toString();
+		DataTable dtrms = bp.tools.Json.ToDataTable(rms);
+		for(DataRow dr : dtrms.Rows)
+		{
+			if ((int)dr.getValue("RefMethodType") == 6)
+			{
+				myMap.AddDtl(dr.getValue("RefDtlClsID").toString(), dr.getValue("RefDtlRefPK").toString(),
+						dr.getValue("GroupName").toString());
+			}
+		}
 
 		Cache.SetMapTS(classID, myMap);
 

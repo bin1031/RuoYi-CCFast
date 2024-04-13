@@ -541,6 +541,14 @@ public class FrmEvents extends EntitiesMyPK
 						}
 					}
 
+
+					if (DataType.IsNullOrEmpty(pdocs) == true)
+						pdocs = en.ToJson();
+
+					//保障数据的安全问题.
+					if (urlExt.contains("Token=") == false)
+						urlExt += "&Token=" + WebUser.getToken() + "&UserNo=" + WebUser.getNo();
+
 					//判断提交模式.
 					String result = "";
 					if (urlUodel.toLowerCase().equals("get") == true)
@@ -551,6 +559,8 @@ public class FrmEvents extends EntitiesMyPK
 					{
 						throw new RuntimeException("@执行WebAPI[" + urlExt + "]没有返回结果值");
 					}
+					if (result.equals("0") == true)
+						throw new Exception("@执行["+dotype+"]WebAPI[" + urlExt + "]链接异常...");
 					//数据序列化
 					JSONObject jsonData = JSONObject.fromObject(result);
 					//code=200，表示请求成功，否则失败

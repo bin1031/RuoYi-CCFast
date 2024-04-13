@@ -819,7 +819,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         ExecEvent.DoFrm(md, EventListFrm.SaveBefore, rpt2, null);
 
         rpt.setOID(this.getWorkID());
-        rpt.SetValByKey("BillState", 100);
+        rpt.SetValByKey("BillState", BillState.Editing.getValue());
         rpt.Update();
 
 

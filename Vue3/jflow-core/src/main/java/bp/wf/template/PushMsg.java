@@ -7,14 +7,14 @@ import bp.sys.*;
 import bp.wf.*;
 import bp.wf.Glo;
 
-/** 
+/**
  消息推送
 */
 public class PushMsg extends EntityMyPK
 {
 
 		///#region 基本属性
-	/** 
+	/**
 	 流程编号
 	*/
 	public final String getFlowNo()
@@ -36,7 +36,7 @@ public class PushMsg extends EntityMyPK
 		this.SetValByKey(PushMsgAttr.PushWayNo, value);
 	}
 
-	/** 
+	/**
 	 事件
 	*/
 	public final String getEventNo()
@@ -48,7 +48,7 @@ public class PushMsg extends EntityMyPK
 		this.SetValByKey(PushMsgAttr.EventNo, value);
 	}
 
-	/** 
+	/**
 	节点
 	*/
 	public final int getNodeID()
@@ -88,7 +88,7 @@ public class PushMsg extends EntityMyPK
 
 
 		///#region 事件消息.
-	/** 
+	/**
 	 邮件推送方式
 	*/
 	public final int getIsEnableEmail()
@@ -100,7 +100,7 @@ public class PushMsg extends EntityMyPK
 		this.SetValByKey(PushMsgAttr.IsEnableEmail, value);
 	}
 
-	/** 
+	/**
 	 邮件地址
 	*/
 	public final String getMailAddress()
@@ -111,7 +111,7 @@ public class PushMsg extends EntityMyPK
 	 {
 		this.SetValByKey(PushMsgAttr.MailAddress, value);
 	}
-	/** 
+	/**
 	 邮件标题.
 	*/
 	public final String getMailTitle()  {
@@ -143,7 +143,7 @@ public class PushMsg extends EntityMyPK
 
 		}
 	}
-	/** 
+	/**
 	 Email节点s
 	*/
 	public final String getMailNodes()
@@ -154,7 +154,7 @@ public class PushMsg extends EntityMyPK
 	 {
 		this.SetValByKey(PushMsgAttr.MailNodes, value);
 	}
-	/** 
+	/**
 	 邮件标题
 	*/
 	public final String getMailTitleReal()  {
@@ -165,7 +165,7 @@ public class PushMsg extends EntityMyPK
 	 {
 		this.SetValByKey(PushMsgAttr.MailTitle, value);
 	}
-	/** 
+	/**
 	 邮件内容
 	*/
 	public final String getMailDocReal()
@@ -260,12 +260,17 @@ public class PushMsg extends EntityMyPK
 		}
 		return str;
 	}
-	/** 
+	/**
 	 短信接收人字段
 	*/
 	public final String getSMSField()
 	{
-		return this.GetValStringByKey(PushMsgAttr.SMSField);
+
+		String str =  this.GetValStringByKey(PushMsgAttr.SMSField);
+		if (DataType.IsNullOrEmpty(str) == true)
+			str = this.GetValStringByKey("PushWayExp1");
+		return str;
+
 	}
 	public final void setSMSField(String value)
 	 {
@@ -273,7 +278,10 @@ public class PushMsg extends EntityMyPK
 	}
 	public final String getSMSNodes()
 	{
-		return this.GetValStringByKey(PushMsgAttr.SMSNodes);
+		String str= this.GetValStringByKey(PushMsgAttr.SMSNodes);
+		if (DataType.IsNullOrEmpty(str) == true)
+			str = this.GetValStringByKey("PushWayExp1");
+		return str;
 	}
 	public final void setSMSNodes(String value)
 	 {
@@ -287,7 +295,7 @@ public class PushMsg extends EntityMyPK
 	 {
 		this.SetValByKey(PushMsgAttr.SMSPushModel, value);
 	}
-	/** 
+	/**
 	 短信提醒方式
 	*/
 	public final int getIsEnableSMS()
@@ -309,7 +317,7 @@ public class PushMsg extends EntityMyPK
 	 {
 		this.SetValByKey(PushMsgAttr.SMSDoc, value);
 	}
-	/** 
+	/**
 	 短信模版内容
 	*/
 	public final String getSMSDoc()  {
@@ -350,7 +358,7 @@ public class PushMsg extends EntityMyPK
 	 {
 		this.SetValByKey(PushMsgAttr.SMSDoc, value);
 	}
-	/** 
+	/**
 	 按照指定的SQL
 	*/
 	public final String getBySQL()
@@ -361,12 +369,15 @@ public class PushMsg extends EntityMyPK
 	 {
 		this.SetValByKey(PushMsgAttr.BySQL, value);
 	}
-	/** 
+	/**
 	 发送给指定的人员，人员之间以逗号分割
 	*/
 	public final String getByEmps()
 	{
-		return this.GetValStrByKey(PushMsgAttr.ByEmps);
+		String str =  this.GetValStrByKey(PushMsgAttr.ByEmps);
+		if (DataType.IsNullOrEmpty(str) == true)
+			str = this.GetValStringByKey("PushWayExp1");
+		return str;
 	}
 	public final void setByEmps(String value)
 	 {
@@ -377,12 +388,12 @@ public class PushMsg extends EntityMyPK
 
 
 		///#region 构造方法
-	/** 
+	/**
 	 消息推送
 	*/
 	public PushMsg()  {
 	}
-	/** 
+	/**
 	 重写基类方法
 	*/
 	@Override
@@ -427,6 +438,9 @@ public class PushMsg extends EntityMyPK
 
 		map.AddTBString(PushMsgAttr.BySQL, null, "按照SQL计算", true, false, 0, 500, 10);
 		map.AddTBString(PushMsgAttr.ByEmps, null, "发送给指定的人员", true, false, 0, 100, 10);
+		map.AddTBString(PushMsgAttr.PushWayExp1, null, "表达式1", true, true, 0, 2000, 100);
+		map.AddTBString(PushMsgAttr.PushWayExp2, null, "表达式2", true, true, 0, 2000, 100);
+
 		map.AddTBAtParas(500);
 
 
@@ -437,15 +451,15 @@ public class PushMsg extends EntityMyPK
 		///#endregion
 
 
-	/** 
+	/**
 	 生成提示信息.
-	 
-	 @return 
+
+	 @return
 	*/
 	private String generAlertMessage = null;
-	/** 
+	/**
 	 执行消息发送
-	 
+
 	 param currNode 当前节点
 	 param en 数据实体
 	 param atPara 参数
@@ -551,9 +565,9 @@ public class PushMsg extends EntityMyPK
 
 		return msg;
 	}
-	/** 
+	/**
 	 发送消息
-	 
+
 	 param title 标题
 	 param en 数据实体
 	 param currNode 当前节点
@@ -562,7 +576,7 @@ public class PushMsg extends EntityMyPK
 	 param openUrl 打开链接的URL
 	 param objs 发送返回的对象
 	 param r 表单数据HashTable
-	 @return 
+	 @return
 	*/
 	private String SendMessage(String title, Entity en, Node currNode, long workid, String jumpToEmps, String openUrl, SendReturnObjs objs, Row r) throws Exception {
 
@@ -634,7 +648,7 @@ public class PushMsg extends EntityMyPK
 
 
 			///#region 如果发送给指定的节点处理人,就计算出来直接退回,任何方式的处理人都是一致的.
-		if (this.getPushWayNo().equals("SpecEmpNo")==true)
+		if (this.getPushWayNo().equals("NodeWorker")==true)
 		{
 			/*如果向指定的字段作为发送邮件的对象, 从字段里取数据. */
 			String[] nodes = this.getSMSNodes().split("[,]", -1);
@@ -684,24 +698,39 @@ public class PushMsg extends EntityMyPK
 		if (this.getPushWayNo().equals("BySQL")==true)
 		{
 			String bySQL = this.getBySQL();
-			if (DataType.IsNullOrEmpty(getBySQL()) == true)
+			String pushWayExp1 = this.GetValStringByKey("PushWayExp1");
+			String pushWayExp2 = this.GetValStringByKey("PushWayExp2");
+			boolean isVue3 = false;
+			if (DataType.IsNullOrEmpty(pushWayExp1) == false && DataType.IsNullOrEmpty(pushWayExp2) == false)
 			{
-				return "按照指定的SQL发送消息，SQL数据不能为空";
+				bySQL = pushWayExp2;
+				isVue3 = true;
 			}
-
+			if (DataType.IsNullOrEmpty(this.getBySQL()) == true && isVue3 == false)
+				return "按照指定的SQL发送消息，SQL数据不能为空";
+			DataTable dt = null;
 			bySQL = bySQL.replace("~", "'");
 			//替换SQL中的参数
 			bySQL = bySQL.replace("@WebUser.No", WebUser.getNo());
 			bySQL = bySQL.replace("@WebUser.Name", WebUser.getName());
-			bySQL = bySQL.replace("@WebUser.FK_DeptNameOfFull", WebUser.getDeptNameOfFull());
-			bySQL = bySQL.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
-			bySQL = bySQL.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
+			bySQL = bySQL.replace("@WebUser.DeptNameOfFull", WebUser.getDeptNameOfFull());
+			bySQL = bySQL.replace("@WebUser.DeptName", WebUser.getDeptName());
+			bySQL = bySQL.replace("@WebUser.DeptNo", WebUser.getDeptNo());
+			bySQL = bySQL.replace("@WebUser.OrgNo", WebUser.getOrgNo());
+			bySQL = bySQL.replace("@WebUser.OrgName", WebUser.getOrgName());
 			/*如果仍然有没有替换下来的变量.*/
 			if (bySQL.contains("@") == true)
-			{
 				bySQL = Glo.DealExp(bySQL, en, null);
+
+			if (isVue3 == false){
+
+				dt = DBAccess.RunSQLReturnTable(bySQL);
 			}
-			DataTable dt = DBAccess.RunSQLReturnTable(bySQL);
+			else
+			{
+				SFDBSrc dbsrc = new SFDBSrc(pushWayExp1);
+				dt = dbsrc.RunSQLReturnTable(bySQL);
+			}
 			for (DataRow dr : dt.Rows)
 			{
 				String empName = dr.getValue("Name").toString();
@@ -915,7 +944,7 @@ public class PushMsg extends EntityMyPK
 
 		return "";
 	}
-	/** 
+	/**
 	 发送短信到其它节点的处理人.
 	*/
 	private void SendShortMessageToSpecNodeWorks()  {

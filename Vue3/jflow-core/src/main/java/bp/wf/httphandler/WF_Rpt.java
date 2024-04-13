@@ -281,7 +281,7 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
         dt.Columns.Add("Name", String.class);
         dt.Columns.Add("Checked", Boolean.class);
         for (MapAttr attr : attrs.ToJavaList()) {
-            if (attr.getUIContralType() == UIContralType.DDL || attr.getUIContralType() == UIContralType.RadioBtn) {
+            if (attr.getMyDataType() == DataType.AppBoolean || attr.getUIContralType() == UIContralType.DDL || attr.getUIContralType() == UIContralType.RadioBtn) {
                 DataRow dr = dt.NewRow();
                 dr.setValue("Field", attr.getKeyOfEn());
                 dr.setValue("Name", attr.getHisAttr().getDesc());
@@ -341,6 +341,8 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
             if (attr.getHisAttr().getMyFieldType() == FieldType.Enum) {
                 continue;
             }
+            if(attr.getMyDataType() == DataType.AppBoolean)
+                continue;
             if (attr.getKeyOfEn().equals("OID") || attr.getKeyOfEn().equals("WorkID") || attr.getKeyOfEn().equals("MID")
                     || attr.getKeyOfEn().equals("PWorkID") || attr.getKeyOfEn().equals("PNodeID") || attr.getKeyOfEn().equals("FID")) {
                 continue;
@@ -472,6 +474,7 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
         MapAttrs AttrsOfGroup = new MapAttrs();
 
         String SelectedGroupKey = this.GetRequestVal("SelectedGroupKey"); // 为保存操作状态的需要。
+        MapAttr mapAttr = null;
         if (!DataType.IsNullOrEmpty(SelectedGroupKey)) {
             String[] SelectedGroupKeys = SelectedGroupKey.split("[@]", -1);
             for (String key : SelectedGroupKeys) {
@@ -482,8 +485,26 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
                 groupBy += key + ",";
                 // 加入组里面。
                 Object tempVar2 = attrs.GetEntityByKey(MapAttrAttr.KeyOfEn, key);
-                AttrsOfGroup.AddEntity(tempVar2 instanceof MapAttr ? (MapAttr) tempVar2 : null);
-
+                mapAttr = tempVar2 instanceof MapAttr ? (MapAttr) tempVar2 : null;
+                AttrsOfGroup.AddEntity(mapAttr);
+                //布尔类型
+                if (mapAttr.getMyDataType() == DataType.AppBoolean)
+                {
+                    selectSQL += " CASE " + ges.getNewEntity().getEnMap().getPhysicsTable() + "." + mapAttr.getKeyOfEn();
+                    selectSQL += " WHEN 0 THEN '否'";
+                    selectSQL += " WHEN 1 THEN '是'";
+                    selectSQL += " END \"" + mapAttr.getKeyOfEn() + "T\",";
+                    continue;
+                }
+                //外键，枚举
+                if (mapAttr.getLGType() == FieldTypeS.FK || mapAttr.getLGType() == FieldTypeS.Enum)
+                    continue;
+                //外部数据源
+                if (mapAttr.getUIBindKey().contains(".") == false)
+                {
+                    selectSQL += key + "T" + " \"" + key + "T\",";
+                    groupBy += key+"T" + ",";
+                }
             }
         }
 
@@ -672,14 +693,22 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
 
         // 为表扩充外键
         for (MapAttr attr : AttrsOfGroup.ToJavaList()) {
-            dt.Columns.Add(attr.getKeyOfEn() + "T", String.class);
+            //外键，枚举
+            if (attr.getLGType() == FieldTypeS.FK || attr.getLGType() == FieldTypeS.Enum || attr.getKeyOfEn().equals("WFState"))
+            {
+                dt.Columns.Add(attr.getKeyOfEn() + "T", String.class);
+                continue;
+            }
+            continue;
+
         }
         for (MapAttr attr : AttrsOfGroup.ToJavaList()) {
             if (attr.getKeyOfEn().equals("WFState") == true) {
                 attr.SetValByKey("UIBindKey", "WFState");
             }
-            if (attr.getUIBindKey().indexOf(".") == -1) {
-                /* 说明它是枚举类型 */
+            /* 说明它是枚举类型 */
+            if(attr.getLGType() == FieldTypeS.Enum || attr.getKeyOfEn().equals("WFState") == true) {
+
                 SysEnums ses = new SysEnums(attr.getUIBindKey());
                 for (DataRow dr : dt.Rows) {
                     int val = 0;
@@ -698,25 +727,27 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
                 }
                 continue;
             }
-            for (DataRow dr : dt.Rows) {
-                Entity myen = attr.getHisAttr().getHisFKEn();
-                String val = dr.getValue(attr.getKeyOfEn()).toString();
-                myen.SetValByKey(attr.getKeyOfEn() + "Text", val);
-                try {
-                    myen.Retrieve();
-                    dr.setValue(attr.getKeyOfEn() + "T", myen.GetValStrByKey(attr.getUIRefKeyText()));
-                } catch (Exception e) {
-                    if (val == null || val.length() <= 1) {
-                        dr.setValue(attr.getKeyOfEn() + "T", val);
-                    } else if (Objects.equals(val.substring(0, 2), "63")) {
-                        try {
-                            Dept Dept = new Dept(val);
-                            dr.setValue(attr.getKeyOfEn() + "T", Dept.getName());
-                        } catch (Exception e2) {
+            if(attr.getLGType() == FieldTypeS.FK) {
+                for (DataRow dr : dt.Rows) {
+                    Entity myen = attr.getHisAttr().getHisFKEn();
+                    String val = dr.getValue(attr.getKeyOfEn()).toString();
+                    myen.SetValByKey(attr.getKeyOfEn() + "Text", val);
+                    try {
+                        myen.Retrieve();
+                        dr.setValue(attr.getKeyOfEn() + "T", myen.GetValStrByKey(attr.getUIRefKeyText()));
+                    } catch (Exception e) {
+                        if (val == null || val.length() <= 1) {
+                            dr.setValue(attr.getKeyOfEn() + "T", val);
+                        } else if (Objects.equals(val.substring(0, 2), "63")) {
+                            try {
+                                Dept Dept = new Dept(val);
+                                dr.setValue(attr.getKeyOfEn() + "T", Dept.getName());
+                            } catch (Exception e2) {
+                                dr.setValue(attr.getKeyOfEn() + "T", val);
+                            }
+                        } else {
                             dr.setValue(attr.getKeyOfEn() + "T", val);
                         }
-                    } else {
-                        dr.setValue(attr.getKeyOfEn() + "T", val);
                     }
                 }
             }
