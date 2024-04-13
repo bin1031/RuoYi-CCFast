@@ -7,14 +7,15 @@
 
     <div class="right-menu">
       <template v-if="device!=='mobile'">
+          <span class="right-menu-item " style="cursor: pointer" @click="onlineKe()"><span class="flows"> <svg-icon icon-class='phone'></svg-icon>视频教程</span></span>
           <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/start')"><span class="flows"> <svg-icon icon-class='guide'></svg-icon> 发起</span></span>
           <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/todo')"><span class="flows"> <svg-icon icon-class='time'></svg-icon> 待办</span></span>
           <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/runing')"><span class="flows"> <svg-icon icon-class='job'></svg-icon> 在途</span></span>
           <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/cc')"><span class="flows"><svg-icon icon-class='select'></svg-icon> 抄送</span></span>
           <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/recent/work')"><span class="flows"> <svg-icon icon-class='checkbox'></svg-icon> 近期</span></span>
         <template v-if="isAdmin==true">
+          <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/flow/list')"><span class="flows"><svg-icon icon-class='tree'></svg-icon>流程</span></span>
           <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/form/list')"><span class="flows"> <svg-icon icon-class='excel'></svg-icon> 表单</span></span>
-          <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/flow/list')"><span class="flows"><svg-icon icon-class='tree'></svg-icon>  流程</span></span>
         </template>
 
        <!--        <search id="header-search" class="right-menu-item" />-->
@@ -149,6 +150,9 @@ export default {
     handleImageError(e) {
       // 处理图片不存在的情况，比如替换为默认图片或其他操作
       e.target.src = process.env.VUE_APP_BASE_API+'/Default.png'; // 使用默认图片
+    },
+    onlineKe(){
+      window.open('http://ccflow.org/Ke.html','_blank')
     }
   }
 }

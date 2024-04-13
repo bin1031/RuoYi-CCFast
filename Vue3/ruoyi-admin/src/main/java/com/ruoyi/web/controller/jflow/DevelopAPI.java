@@ -6,10 +6,13 @@ import bp.difference.ContextHolderUtils;
 import bp.difference.SystemConfig;
 import bp.difference.handler.HttpHandlerBase;
 import bp.en.QueryObject;
+import bp.en.Row;
 import bp.sys.CCBPMRunModel;
 import bp.tools.Json;
+import bp.tools.StringUtils;
 import bp.web.WebUser;
 import bp.wf.*;
+import bp.wf.data.GERpt;
 import bp.wf.httphandler.WF;
 import bp.wf.httphandler.WF_CCForm;
 import bp.wf.template.Directions;
@@ -131,6 +134,82 @@ public class DevelopAPI extends HttpHandlerBase {
             return Return_Info(500,"创建WorkID失败",e.getMessage());
         }
     }
+    /**
+     * 获得流程中每个节点的相关时间
+     * 第一个节点要有创建时间，发送时间
+     * 其它节点要有接收，发送时间
+     * 结束节点还要提供办结时间
+     * @param token
+     * @param flowID
+     * @param workID
+     * @return[{
+     *    "NodeID":""  ,                 节点id
+     * 	  "ActionType": "" ,             节点状态
+     * 	  "ActionTypeText":"" ,          节点状态描述
+     * 	  "ReceiveTime":"" ,             节点接收时间
+     * 	  "RDT": ""                      节点完成时间(ActionType==8时，RDT即为完结时间)
+     *  }]
+     */
+    @RequestMapping(value = "/Work_NodeInfo")
+    @ApiOperation("获得整体流程信息")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name="token",value="验证码",paramType = "query",required = true),
+            @ApiImplicitParam(name="flowID",value="流程ID",dataType = "String" ,required = true),
+            @ApiImplicitParam(name="workID",value="实例ID",dataType = "long" ,required = true),
+//            @ApiImplicitParam(name="NodeID",value="节点ID",dataType = "String" ,required = false),
+    })
+    public final Object Work_NodeInfo(String token,String flowID, long workID ) {
+        if(DataType.IsNullOrEmpty(token) == true){
+            return Return_Info(500,"没有获取到Token","");
+        }
+        String NodeID="";
+        DataSet ds = new DataSet();
+        try{
+            Dev2Interface.Port_LoginByToken(token);
+            String tableName = "ND" + flowID + "Rpt";
+            GERpt rpt = new GERpt(tableName, workID);
+            Row row= rpt.getRow();
+            String atpara=row.get("AtPara").toString();
+            //第一个节点创建时间
+            String createTime="";
+            if(atpara.contains("@RDT")){
+                String [] arr=atpara.split("@");
+                for(String str:arr){
+                    if(str.contains("RDT")){
+                        createTime=str.split("=")[1];
+                    }
+                }
+            }
+            tableName = "ND" + flowID + "track";
+            Paras pens = new Paras();
+            //轨迹表
+            StringBuilder sql=new StringBuilder("");
+//            sql.append(" select ActionType,NDfrom,NDfromT,NdTo,NdToT,EmpFrom,EmpFromT,EmpTo,EmpToT,RDT,'' ReceiveTime from ")
+            sql.append(" select NDfrom NodeID,ActionType,ActionTypeText,'' ReceiveTime ,RDT from ")
+               .append(tableName).append(" where ActionType in(1,2,8) ");
+            if(StringUtils.isNotEmpty(NodeID)){
+                sql.append(" and NDfrom =").append(SystemConfig.getAppCenterDBVarStr()).append("v");
+                pens.Add("v",NodeID);
+            }
+            pens.SQL=sql.toString();
+            DataTable dt= DBAccess.RunSQLReturnTable(sql.toString());
+            for(int i=0;i<dt.Rows.size();i++){
+                DataRow dr= dt.Rows.get(i);
+               if(i==0 && StringUtils.isEmpty(NodeID)){
+                   if(StringUtils.isEmpty(createTime)){
+                       createTime=dr.getValue("RDT").toString();
+                   }
+               }else{
+                   createTime=dt.Rows.get(i-1).getValue("rdt").toString();
+               }
+                dr.put("ReceiveTime",createTime);
+            }
+            return Return_Info(200, "获取成功", Json.ToJson(dt));
+
+        }catch(Exception e){
+            return Return_Info(500,"获取失败",e.getMessage());
+        }
+    }
     private String Flow_NodeMarkExt(int nodeID)
     {
         //获得节点的Mark.
@@ -219,74 +298,6 @@ public class DevelopAPI extends HttpHandlerBase {
             return Return_Info(200,"登录成功", Json.ToJson(ht));
         }catch(Exception e){
             return Return_Info(500,"登录失败","登录失败:"+e.getMessage());
-        }
-    }
-    
-    
-    /**
-     * 登陆
-     * @param password 密码
-     * @param userNo 用户编号
-     * @param orgNo 租户/组织编号（集团版和SaaS版需要填写）
-     * @return
-     * @throws Exception
-     */
-	@ApiOperation(value = "登陆", notes = "登陆")
-	@PostMapping("/sys/login")
-	@ResponseBody
-   // public final Object Port_LoginByPassword(String userNo, String password, String orgNo) throws Exception {
-	public final bp.tools.AjaxResult Port_LoginByPassword(@RequestBody SysUser user,String token, HttpServletRequest request) throws Exception {
-		bp.tools.AjaxResult json = new bp.tools.AjaxResult();
-		try{
-
-			if (token != null) {
-	            Dev2Interface.Port_LoginByToken(token);
-			}
-        	
-        	bp.port.Emp emp= new bp.port.Emp(); 
-            emp.setNo(user.getUsername()) ;
-           if ( emp.RetrieveFromDBSources()==0) {
-	   		   	json.put("code", 500);
-		        json.put("msg","用户名或者密码错误");
-		        return json;
-           }
-
-            if (emp.CheckPass(user.getPassword()) == false) {
-	   		   	json.put("code", 500);
-		        json.put("msg","用户名或者密码错误");
-		        return json;
-            }
-        	
-            String Token = "";
-            if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS){
-                Dev2Interface.Port_Login(user.getUsername());
-                Token = Dev2Interface.Port_GenerToken(user.getUsername());
-            }else{
-                Token = Dev2Interface.Port_GenerToken(user.getUsername());
-                Dev2Interface.Port_Login(user.getUsername());
-            }
-        	user.setUsername(WebUser.getName());
-        	user.setNickname(WebUser.getName());
-        	user.setPassword(null);
-        	user.setId(WebUser.getNo());
-        	
-        	Token token2 = new Token();
-        	token2.setTokenName("satoken");
-        	//token2.setIsLogin(bp.web.WebUser.);
-        	token2.setTokenValue(WebUser.getToken());
-        	
-			Map<String, Object> map = new HashMap<String, Object>();
-			map.put("userinfo", user);
-			map.put("token", token2);
-        	
-		   	json.put("code", 200);
-	        json.put("data", map);
-	        json.put("msg","登录成功！");
-            return json;
-        }catch(Exception e){
-		   	json.put("code", 500);
-	        json.put("msg","登录有错误！");
-        	 return json;
         }
     }
 
@@ -1555,18 +1566,6 @@ public class DevelopAPI extends HttpHandlerBase {
         }
     }
 
-    @RequestMapping(value = "/sys/Port_LoginOut")
-    @ApiOperation("退出登录:清除当前的会话,注销cookies.")
-    public final Object Portal_LoginOut() throws Exception {
-        try{
-            Dev2Interface.Port_SigOut();
-            return Return_Info(200,"退出成功","退出成功");
-        }catch(Exception e){
-            return Return_Info(500,"退出成功失败",e.getMessage());
-        }
-    }
-
-
     @RequestMapping(value = "/Node_GetNextStepNodesByNodeID")
     @ApiOperation("根据节点编号获得到达节点的集合")
     @ApiImplicitParams({
@@ -2040,48 +2039,7 @@ public class DevelopAPI extends HttpHandlerBase {
         }
        return "";
     }
-    @GetMapping(value = "/Search_Emps")
-    @ApiOperation("根据关键字查询人员")
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "Token", value = "Token", paramType = "query", required = true),
-            @ApiImplicitParam(name = "keyword", value = "关键字查询", paramType = "query", required = true)
-    })
-    public Object Search_Emps(String Token, String keyword) throws Exception {
-        //根据token登录
-        Dev2Interface.Port_LoginByToken(Token);
 
-        String sqlTemplate = "";
-        String execSql = "";
-        if (DataType.IsNullOrEmpty(keyword))
-            return Return_Info(500,"err@请输入关键字","");
-        if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
-        {
-            sqlTemplate = "SELECT A.No,A.Name,B.Name AS DeptName FROM Port_Emp A,Port_Dept B WHERE A.FK_Dept=B.No AND ( A.No LIKE '%@Key%' OR A.Name LIKE '%@Key%' OR PinYin LIKE  '%@Key%') AND A.EmpSta = 0 Order By A.Idx LIMIT 20 ";
-            execSql = sqlTemplate.replace("@Key", keyword);
-        }
-        else
-        {
-            sqlTemplate = "SELECT A.No,A.Name,B.Name AS DeptName FROM Port_Emp A,Port_Dept B WHERE A.FK_Dept=B.No AND ( A.No LIKE '%@Key%' OR A.Name LIKE '%@Key%' OR PinYin LIKE  '%@Key%' AND A.OrgNo='@WebUser.OrgNo') AND A.EmpSta = 0 Order By A.Idx LIMIT 20 ";
-            execSql = sqlTemplate.replace("@Key", keyword);
-            execSql = execSql.replace("@WebUser.OrgNo", WebUser.getOrgNo());
-        }
-        DataTable dt = DBAccess.RunSQLReturnTable(execSql);
-
-        if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase)
-        {
-            dt.Columns.get("NO").ColumnName = "No";
-            dt.Columns.get("NAME").ColumnName = "Name";
-            dt.Columns.get("DEPTNAME").ColumnName = "DeptName";
-        }
-
-        if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase)
-        {
-            dt.Columns.get("no").ColumnName = "No";
-            dt.Columns.get("name").ColumnName = "Name";
-            dt.Columns.get("deptname").ColumnName = "DeptName";
-        }
-        return Return_Info(200,"根据关键字查询人员信息成功", Json.ToJson(dt));
-    }
     @GetMapping(value = "/Frm_Init")
     @ApiOperation("获得表单的数据[入参说明：token是登录凭证、frmID是表单ID（流程所使用的表单）、oid是WorkID流程实例编号]")
     @ApiImplicitParams({
@@ -2108,13 +2066,85 @@ public class DevelopAPI extends HttpHandlerBase {
             return Return_Info(500, "执行失败", ex.getMessage());
         }
     }
-    
+
+
     /**
-     * 获取oss地址
-     
+     * 蓝色大屏-登陆
+     * @param user 用户vo
+     * @param token
+     * @return
+     * @throws Exception
      */
-	@ApiOperation(value = "获取oss地址", notes = "获取oss地址")
-	@GetMapping("/sys/getOssInfo")
+    @ApiOperation(value = "蓝色大屏-登陆", notes = "蓝色大屏-登陆")
+    @PostMapping("/goView/login")
+    public bp.tools.AjaxResult Port_LoginByPassword(@RequestBody SysUser user,String token, HttpServletRequest request) throws Exception {
+        bp.tools.AjaxResult json = new bp.tools.AjaxResult();
+        try{
+
+            if (token != null) {
+                Dev2Interface.Port_LoginByToken(token);
+            }
+
+            bp.port.Emp emp= new bp.port.Emp();
+            emp.setNo(user.getUsername()) ;
+            if ( emp.RetrieveFromDBSources()==0) {
+                json.put("code", 500);
+                json.put("msg","用户名或者密码错误");
+                return json;
+            }
+
+            if (emp.CheckPass(user.getPassword()) == false) {
+                json.put("code", 500);
+                json.put("msg","用户名或者密码错误");
+                return json;
+            }
+
+            //先登录再获取Token.
+            Dev2Interface.Port_Login(emp.getUserID());
+            token = Dev2Interface.Port_GenerToken(emp.getNo(),"PC");
+
+            user.setUsername(WebUser.getName());
+            user.setNickname(WebUser.getName());
+            user.setPassword(null);
+            user.setId(WebUser.getNo());
+
+            Map<String, Object> map = new HashMap<String, Object>();
+            map.put("userinfo", user);
+        	Token token2 = new Token();
+        	token2.setTokenName("satoken");
+        	token2.setTokenValue(token);
+            map.put("token", token2);
+
+            json.put("code", 200);
+            json.put("data", map);
+            json.put("msg","登录成功！");
+            return json;
+        }catch(Exception e){
+            json.put("code", 500);
+            json.put("msg","登录有错误！");
+            return json;
+        }
+    }
+    /**
+     * 蓝色大屏-退出登录
+    */
+    @RequestMapping(value = "/goView/Port_LoginOut")
+    @ApiOperation("退出登录:清除当前的会话,注销cookies.")
+    public final Object Portal_LoginOut() throws Exception {
+        try{
+            Dev2Interface.Port_SigOut();
+            return Return_Info(200,"退出成功","退出成功");
+        }catch(Exception e){
+            return Return_Info(500,"退出成功失败",e.getMessage());
+        }
+    }
+
+
+    /**
+     * 蓝色大屏-获取oss地址
+          */
+	@ApiOperation(value = "蓝色大屏-获取oss地址", notes = "蓝色大屏-获取oss地址")
+	@GetMapping("/goView/getOssInfo")
 	public Object getOssInfo() {
 		HttpServletRequest request = ContextHolderUtils.getRequest();
 		String fullUrl = request.getRequestURL().toString();
@@ -2139,13 +2169,13 @@ public class DevelopAPI extends HttpHandlerBase {
         return Return_Info(200,"根据Token获取人员信息成功", Json.ToJson(tk));
     }
     /**
-     * 获取项目列表
+     *蓝色大屏- 获取项目列表
      */
-    @GetMapping(value = "/projectList")
+    @GetMapping(value = "/goView/projectList")
     @ApiImplicitParams({
         @ApiImplicitParam(name="token",value="token",required = true),
     })
-    @ApiOperation("获得Goview项目列表数据")
+    @ApiOperation("蓝色大屏-项目列表")
 	public Object projectList(String token){
     	
 		if (token != null) {
@@ -2168,13 +2198,13 @@ public class DevelopAPI extends HttpHandlerBase {
         return ht;
 	}
     /**
-     * 获取项目列表
+     * 蓝色大屏-获取项目模板列表
      */
-    @GetMapping(value = "/projectTemplateListApi")
+    @GetMapping(value = "/goView/projectTemplateListApi")
     @ApiImplicitParams({
         @ApiImplicitParam(name="token",value="token",required = true),
     })
-    @ApiOperation("获得Goview模板列表数据")
+    @ApiOperation("蓝色大屏-模板列表")
 	public Object projectTemplateListApi(String token){
     	
 		if (token != null) {
@@ -2198,13 +2228,12 @@ public class DevelopAPI extends HttpHandlerBase {
 	}
     
 	/**
-     * 新增保存
+     * 蓝色大屏-新增保存项目信息
      * @param 
      * @return
      */
-	@ApiOperation(value = "新增项目信息", notes = "新增项目信息")
-
-	@PostMapping("/project/create")
+	@ApiOperation(value = "蓝色大屏-新增保存项目", notes = "蓝色大屏-新增保存项目")
+	@PostMapping("/goView/create")
 	public Object createProject( @RequestBody GoviewProjectVo goviewProjectVo ){
 		GoviewProject goviewProject = new GoviewProject();
 		goviewProject.setProjectname(goviewProjectVo.getProjectName());
@@ -2234,13 +2263,13 @@ public class DevelopAPI extends HttpHandlerBase {
 		
 	}
 	/**
-     * 新增保存
+     * 蓝色大屏-通过模板创建项目
      * @param 
      * @return
      */
-	@ApiOperation(value = "通过模板创建", notes = "通过模板创建")
+	@ApiOperation(value = "蓝色大屏-通过模板创建项目", notes = "蓝色大屏-通过模板创建项目")
 
-	@PostMapping("/project/createByTemplate")
+	@PostMapping("/goView/createByTemplate")
 	public Object createByTemplateProject( @RequestBody GoviewProjectVo goviewProjectVo ){
 		GoviewProject goviewProject = new GoviewProject();
 		goviewProject.setProjectname(goviewProjectVo.getProjectName());
@@ -2299,12 +2328,12 @@ public class DevelopAPI extends HttpHandlerBase {
 	
 	
 	/**
-	 * 项目表删除
+	 * 蓝色大屏-项目表删除
 	 * @param ids
 	 * @return
 	 */
-	@ApiOperation(value = "删除", notes = "删除")
-	@DeleteMapping("/project/delete")
+	@ApiOperation(value = "蓝色大屏-项目表删除", notes = "蓝色大屏-项目表删除")
+	@DeleteMapping("/goView/delete")
 	public Object remove(String ids){
 
 		try {
@@ -2319,12 +2348,12 @@ public class DevelopAPI extends HttpHandlerBase {
 	 }
 
 	
-	@ApiOperation(value = "修改保存", notes = "修改保存")
+	@ApiOperation(value = "蓝色大屏-修改项目", notes = "蓝色大屏-修改项目")
     @ApiImplicitParams({
         @ApiImplicitParam(name="id",value="项目ID",required = false),
         @ApiImplicitParam(name="projectName",value="项目名称",required = false),
     })
-    @PostMapping("/edit")
+    @PostMapping("/goView/edit")
     public Object editSave(@RequestBody GoviewProjectVo goviewProjectVo)
     {
 
@@ -2350,8 +2379,8 @@ public class DevelopAPI extends HttpHandlerBase {
     }
 	
 	
-	@ApiOperation(value = "项目重命名", notes = "项目重命名")
-    @PostMapping("/project/rename")
+	@ApiOperation(value = "蓝色大屏-项目重命名", notes = "蓝色大屏-项目重命名")
+    @PostMapping("/goView/rename")
     @ResponseBody
     public Object rename(@RequestBody GoviewProjectVo goviewProjectVo)
     {
@@ -2371,7 +2400,8 @@ public class DevelopAPI extends HttpHandlerBase {
 //	
 	
 	//发布/取消项目状态
-    @PutMapping("/project/publish")
+    @PutMapping("/goView/publish")
+    @ApiOperation(value = "蓝色大屏-发布项目", notes = "蓝色大屏-发布项目")
 	@ResponseBody
     public Object updateVisible(@RequestBody GoviewProjectVo goviewProjectVo) {
     	if(goviewProjectVo.getState()==-1||goviewProjectVo.getState()==1) {
@@ -2388,7 +2418,8 @@ public class DevelopAPI extends HttpHandlerBase {
 	      return Return_Info(200,"发布成功","");
 	}
 	//设置模板
-    @PutMapping("/project/setTemplate")
+    @PutMapping("/goView/setTemplate")
+    @ApiOperation(value = "蓝色大屏-设置项目为模板", notes = "蓝色大屏-设置项目为模板")
 	@ResponseBody
     public Object setTemplate(@RequestBody GoviewProjectVo goviewProjectVo) {
     	if(goviewProjectVo.getIsTemplate()==-1||goviewProjectVo.getIsTemplate()==1) {
@@ -2407,11 +2438,11 @@ public class DevelopAPI extends HttpHandlerBase {
 	
 
     
-    @ApiOperation(value = "获取项目存储数据", notes = "获取项目存储数据")
+    @ApiOperation(value = "蓝色大屏-获取项目数据", notes = "蓝色大屏-获取项目数据")
     @ApiImplicitParams({
         @ApiImplicitParam(name="projectId",value="项目ID",required = true),
     })
-	@GetMapping("/project/getData")
+	@GetMapping("/goView/getData")
     public Object getData(String projectId)
     {
     	
@@ -2449,8 +2480,8 @@ public class DevelopAPI extends HttpHandlerBase {
     }
 	
 	
-	@ApiOperation(value = "保存项目数据", notes = "保存项目数据")
-	@PostMapping("/project/save/data")
+	@ApiOperation(value = "蓝色大屏-保存设计信息", notes = "蓝色大屏-保存设计信息")
+	@PostMapping("/goView/save/data")
 	public Object saveData(GoviewProjectDataVo data) {
 		bp.tools.AjaxResult json = new bp.tools.AjaxResult();
 		GoviewProjectData goviewProjectData = new GoviewProjectData();
@@ -2502,18 +2533,15 @@ public class DevelopAPI extends HttpHandlerBase {
 	}
 
     /**
-     * 登陆
-     * @param password 密码
-     * @param userNo 用户编号
-     * @param orgNo 租户/组织编号（集团版和SaaS版需要填写）
+     * 蓝色大屏-通过Token登陆
      * @return
      * @throws Exception
      */
-    @ApiOperation(value = "获取项目存储数据", notes = "获取项目存储数据")
+    @ApiOperation(value = "蓝色大屏-通过Token登陆", notes = "蓝色大屏-通过Token登陆")
     @ApiImplicitParams({
         @ApiImplicitParam(name="token",value="token",required = true),
     })
-	@GetMapping("/sys/loginByToken")
+	@GetMapping("/goView/loginByToken")
 	@ResponseBody
    // public final Object Port_LoginByPassword(String userNo, String password, String orgNo) throws Exception {
 	public final Object loginByToken(String token) throws Exception {
@@ -2548,7 +2576,8 @@ public class DevelopAPI extends HttpHandlerBase {
         	 return Return_Info(500,"登录有错误！","");
         }
     }
-	@PostMapping("/upload")
+    @ApiOperation(value = "蓝色大屏-上传文件", notes = "蓝色大屏-上传文件")
+	@PostMapping("/goView/upload")
 	public Object uploadFile(@RequestBody MultipartFile object) throws IOException{
 		
        // HttpServletRequest request = ContextHolderUtils.getRequest();
