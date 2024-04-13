@@ -1,1 +1,0 @@
-import{s as e}from"./entry/index-C7Nxf_nc-1712545174056.js";import"./vue-D_JyjWda.js";import"./antd-DOCjsV4W.js";function t(r){return e.get("/WF/API/Search_Emps",{params:{keyword:r}})}export{t as searchEmps};
