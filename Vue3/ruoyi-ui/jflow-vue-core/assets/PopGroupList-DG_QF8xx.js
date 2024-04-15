@@ -1,0 +1,17 @@
+var s=Object.defineProperty;var l=(a,r,t)=>r in a?s(a,r,{enumerable:!0,configurable:!0,writable:!0,value:t}):a[r]=t;var o=(a,r,t)=>(l(a,typeof r!="symbol"?r+"":r,t),t);import{UAC as p}from"./UAC-C7rnFDyS.js";import{e,h as i,M as n}from"./Map-DG7CJ33j.js";import{EntityMyPK as d}from"./EntityMyPK-BTNpWrZP.js";import"./entry/index-BPbEso6l-1713150479245.js";import"./vue-D_JyjWda.js";import"./antd-7b27jOKk.js";import"./Attrs-CcIn2p-a.js";import"./EnumLab-DyYKi7wT.js";import"./DataType-DrcXN9Uj.js";import"./ParamUtils-CdePk7Gp.js";import"./SystemConfig-DOusMqy6.js";import"./bignumber-Di2xnmyd.js";import"./ParamsUtils-BD2HO9t6.js";import"./Attr-6XSs2Vfb.js";import"./Config-DX-PNn_l.js";import"./SearchNormal-Cv50DGCi.js";import"./SearchFKEnum-VUpekO6r.js";import"./Glo-D8AjsWgR.js";import"./EnMapExt-D0WXSP1-.js";import"./EntityNoName-C1d3eDmu.js";import"./Entities-CpY6kRvo.js";import"./BSEntity-tVmykP0k.js";import"./Events-D9tOL1Ad.js";class R extends d{constructor(t){super("TS.MapExt.PopGroupList");o(this,"DescTag1",` 
+  ### 说明
+  1. 设置一个可以返回json的数据源该数据源有No,Name,ParentNo三个约定的列. 
+  1. SQL事例1: SELECT No,Name FROM Demo_BanJi
+  1. SQL事例2: SELECT No,Name FROM Port_Dept
+  1. Url事例: /DataUser/Handler.ashx?DoType=ReqDepts
+   `);o(this,"DescTag2",` 
+   ### 说明
+   1. 设置一个可以返回json的数据源该数据源有No,Name, 关联外键列 三个约定的列.  
+   1. 比如:Url事例: /DataUser/Handler.ashx?DoType=Demo_Students
+   1. SQL事例: SELECT No,Name,FK_BanJi FROM Demo_Student
+   1. SQL事例: SELECT No,Name,FK_Dept FROM Port_Emp
+    `);o(this,"DescTag5",` 
+ 
+  #### 帮助
+   - 该选项可以为空,弹出框确定后执行的JS，可以直接写方法名或者方法. 
+   `);t&&(this.MyPK=t)}get HisUAC(){const t=new p;return t.IsDelete=!1,t.IsUpdate=!0,t.IsInsert=!1,t}get EnMap(){const t=new n("Sys_MapExt","分组列表弹窗");return t.AddMyPK(),t.AddTBString(e.FK_MapData,null,"表单ID",!1,!1,0,50,200),t.AddTBString(e.ExtModel,"Pop","模式(大类)",!1,!1,0,50,200),t.AddTBString(e.ExtType,null,"类型(小类)",!1,!1,0,50,200),t.AddDDLEntities(e.FK_DBSrc,"local","数据源",new i,!0,null,!1),t.AddTBInt("ShowCol",3,"设置显示列数",!0,!1),t.AddTBString(e.Tag1,null,"分组数据源",!0,!1,0,50,200,!0,this.DescTag1),t.AddTBString(e.Tag2,null,"实体数据源 ",!0,!1,0,50,200,!0,this.DescTag2),t.AddTBString(e.Tag5,null,"确定后执行的JS",!0,!1,0,50,200,!0,this.DescTag5),t.AddGroupAttr("外观"),t.AddRadioBtn("ShowModel",0,"展示方式",!0,!1,"ShowModel","@0=POP弹出窗@1=下拉搜索选择",null,!0),t.AddRadioBtn("PopSelectType",1,"选择类型",!0,!0,"PopSelectType","@0=单选@1=多选",null,!0),t.AddTBString("Title",null,"标题",!0,!1,0,50,200,!0),t.AddTBString("BtnLab","查找","查找按钮标签",!0,!1,0,50,200),t.AddTBInt(e.H,400,"弹窗高度",!0,!1),t.AddTBInt(e.W,500,"弹窗宽度",!0,!1),t.AddBoolean("IsEnter",!1,"是否允许手工输入",!0,!0),t.AddTBAtParas(4e3),t.ParaFields=",ShowCol,IsEnter,Title,BtnLab,ShowModel,PopSelectType,",this._enMap=t,this._enMap}}export{R as PopGroupList};

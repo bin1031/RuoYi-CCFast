@@ -1,0 +1,1 @@
+import{a0 as n,a1 as o}from"./entry/index-BPbEso6l-1713150479245.js";import"./vue-D_JyjWda.js";import"./antd-7b27jOKk.js";const t=Symbol();function i(e){return n(e,t,{native:!0})}function C(){return o(t)}export{i as createContentContext,C as useContentContext};
