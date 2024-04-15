@@ -21530,46 +21530,17 @@ CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_emp` AS select `u`.
 DROP VIEW IF EXISTS `port_station`;
 CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_station` AS select concat(`p`.`post_id`,'') AS `No`,`p`.`post_name` AS `Name`,'1' AS `FK_StationType`,'' AS `OrgNo`,`p`.`post_sort` AS `idx` from `sys_post` `p`;
 
+
 -- ----------------------------
 -- View structure for v_flowstarterbpm
 -- ----------------------------
 DROP VIEW IF EXISTS `v_flowstarterbpm`;
-CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `v_flowstarterbpm` AS select 1 AS `FK_Flow`,1 AS `FlowName`,1 AS `FK_Emp`,1 AS `OrgNo`;
-
--- ----------------------------
--- View structure for v_myflowdata
--- ----------------------------
-DROP VIEW IF EXISTS `v_myflowdata`;
-CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `v_myflowdata` AS select 1 AS `WorkID`,1 AS `FID`,1 AS `FK_FlowSort`,1 AS `SysType`,1 AS `FK_Flow`,1 AS `FlowName`,1 AS `Title`,1 AS `WFSta`,1 AS `WFState`,1 AS `Starter`,1 AS `StarterName`,1 AS `Sender`,1 AS `RDT`,1 AS `HungupTime`,1 AS `SendDT`,1 AS `FK_Node`,1 AS `NodeName`,1 AS `FK_Dept`,1 AS `DeptName`,1 AS `PRI`,1 AS `SDTOfNode`,1 AS `SDTOfFlow`,1 AS `SDTOfFlowWarning`,1 AS `PFlowNo`,1 AS `PWorkID`,1 AS `PNodeID`,1 AS `PFID`,1 AS `PEmp`,1 AS `GuestNo`,1 AS `GuestName`,1 AS `BillNo`,1 AS `TodoEmps`,1 AS `TodoEmpsNum`,1 AS `TaskSta`,1 AS `AtPara`,1 AS `Emps`,1 AS `GUID`,1 AS `FK_NY`,1 AS `WeekNum`,1 AS `TSpan`,1 AS `TodoSta`,1 AS `Domain`,1 AS `PrjNo`,1 AS `PrjName`,1 AS `OrgNo`,1 AS `FlowNote`,1 AS `LostTimeHH`,1 AS `MyEmpNo`;
-
--- ----------------------------
--- View structure for viewfrmdtl_beijian
--- ----------------------------
-DROP VIEW IF EXISTS `viewfrmdtl_beijian`;
-CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `viewfrmdtl_beijian` AS select 1 AS `OID`,1 AS `Title`,1 AS `StarterName`,1 AS `Starter`,1 AS `FK_Dept`,1 AS `OrgNo`,1 AS `RDT`,1 AS `BillState`,1 AS `BillNo`,1 AS `AtPara`,1 AS `FID`,1 AS `CheLiangLeiXing`,1 AS `StrBaoGuanRen`,1 AS `DanJia`,1 AS `XiaoJi`,1 AS `BianHao`,1 AS `MingChen`,1 AS `ShuLiang`;
-
--- ----------------------------
--- View structure for viewfrmdtl_bjtz
--- ----------------------------
-DROP VIEW IF EXISTS `viewfrmdtl_bjtz`;
-CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `viewfrmdtl_bjtz` AS select 1 AS `OID`,1 AS `Title`,1 AS `StarterName`,1 AS `Starter`,1 AS `FK_Dept`,1 AS `OrgNo`,1 AS `RDT`,1 AS `BillState`,1 AS `BillNo`,1 AS `AtPara`,1 AS `FID`,1 AS `GongLiShu`,1 AS `CheLing`,1 AS `CLZT`,1 AS `BaoXianDaoQiRiQi`,1 AS `CheLiangLeiXing`,1 AS `YanSe`,1 AS `MingChen`,1 AS `ShuLiang`,1 AS `DanJia`,1 AS `XiaoJi`;
-
--- ----------------------------
--- View structure for viewfrmdtl_peijianguanli
--- ----------------------------
-DROP VIEW IF EXISTS `viewfrmdtl_peijianguanli`;
-CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `viewfrmdtl_peijianguanli` AS select 1 AS `OID`,1 AS `Title`,1 AS `StarterName`,1 AS `Starter`,1 AS `FK_Dept`,1 AS `OrgNo`,1 AS `RDT`,1 AS `BillState`,1 AS `BillNo`,1 AS `AtPara`,1 AS `FID`,1 AS `FaPiaoRiQi`,1 AS `LiCheng`,1 AS `BaoGuanRen`,1 AS `ShuLiang`,1 AS `MingChen`,1 AS `DanJia`,1 AS `XiaoJi`;
-
--- ----------------------------
--- View structure for viewfrmdtl_shangpinchandi
--- ----------------------------
-DROP VIEW IF EXISTS `viewfrmdtl_shangpinchandi`;
-CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `viewfrmdtl_shangpinchandi` AS select 1 AS `OID`,1 AS `Title`,1 AS `StarterName`,1 AS `Starter`,1 AS `FK_Dept`,1 AS `OrgNo`,1 AS `RDT`,1 AS `BillState`,1 AS `BillNo`,1 AS `AtPara`,1 AS `FID`,1 AS `GuiGe`,1 AS `ShuoMing`,1 AS `CaiGouJiaGe`,1 AS `BaoZhiQi`,1 AS `ChanDiTel`,1 AS `ChanDiEmp`,1 AS `ChanDiName`,1 AS `ChanDiEmail`;
+CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `v_flowstarterbpm` AS select `a`.`FK_Flow` AS `FK_Flow`,`a`.`FlowName` AS `FlowName`,`c`.`FK_Emp` AS `FK_Emp`,`c`.`OrgNo` AS `OrgNo` from ((`wf_node` `a` join `wf_nodestation` `b`) join `port_deptempstation` `c`) where ((`a`.`NodePosType` = 0) and ((`a`.`WhoExeIt` = 0) or (`a`.`WhoExeIt` = 2)) and (`a`.`NodeID` = `b`.`FK_Node`) and (`b`.`FK_Station` = `c`.`FK_Station`) and ((`a`.`DeliveryWay` = 0) or (`a`.`DeliveryWay` = 14))) union select `a`.`FK_Flow` AS `FK_Flow`,`a`.`FlowName` AS `FlowName`,`c`.`FK_Emp` AS `FK_Emp`,`c`.`OrgNo` AS `OrgNo` from ((`wf_node` `a` join `wf_nodedept` `b`) join `port_deptemp` `c`) where ((`a`.`NodePosType` = 0) and ((`a`.`WhoExeIt` = 0) or (`a`.`WhoExeIt` = 2)) and (`a`.`NodeID` = `b`.`FK_Node`) and (`b`.`FK_Dept` = `c`.`FK_Dept`) and (`a`.`DeliveryWay` = 1)) union select `a`.`FK_Flow` AS `FK_Flow`,`a`.`FlowName` AS `FlowName`,`b`.`FK_Emp` AS `FK_Emp`,'' AS `OrgNo` from (`wf_node` `a` join `wf_nodeemp` `b`) where ((`a`.`NodePosType` = 0) and ((`a`.`WhoExeIt` = 0) or (`a`.`WhoExeIt` = 2)) and (`a`.`NodeID` = `b`.`FK_Node`) and (`a`.`DeliveryWay` = 3)) union select `a`.`FK_Flow` AS `FK_Flow`,`a`.`FlowName` AS `FlowName`,`b`.`No` AS `FK_Emp`,`b`.`OrgNo` AS `OrgNo` from (`wf_node` `a` join `port_emp` `b`) where ((`a`.`NodePosType` = 0) and ((`a`.`WhoExeIt` = 0) or (`a`.`WhoExeIt` = 2)) and (`a`.`DeliveryWay` = 4)) union select `a`.`FK_Flow` AS `FK_Flow`,`a`.`FlowName` AS `FlowName`,`e`.`FK_Emp` AS `FK_Emp`,`e`.`OrgNo` AS `OrgNo` from (((`wf_node` `a` join `wf_nodedept` `b`) join `wf_nodestation` `c`) join `port_deptempstation` `e`) where ((`a`.`NodePosType` = 0) and ((`a`.`WhoExeIt` = 0) or (`a`.`WhoExeIt` = 2)) and (`a`.`NodeID` = `b`.`FK_Node`) and (`a`.`NodeID` = `c`.`FK_Node`) and (`b`.`FK_Dept` = `e`.`FK_Dept`) and (`c`.`FK_Station` = `e`.`FK_Station`) and (`a`.`DeliveryWay` = 9)) union select `a`.`FK_Flow` AS `FK_Flow`,`a`.`FlowName` AS `FlowName`,`c`.`No` AS `FK_Emp`,`b`.`OrgNo` AS `OrgNo` from ((`wf_node` `a` join `wf_floworg` `b`) join `port_emp` `c`) where ((`a`.`FK_Flow` = `b`.`FlowNo`) and (`b`.`OrgNo` = convert(`c`.`OrgNo` using utf8)) and (`a`.`DeliveryWay` = 22));
 
 -- ----------------------------
 -- View structure for wf_empworks
 -- ----------------------------
 DROP VIEW IF EXISTS `wf_empworks`;
-CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `wf_empworks` AS select 1 AS `PRI`,1 AS `WorkID`,1 AS `IsRead`,1 AS `Starter`,1 AS `StarterName`,1 AS `WFState`,1 AS `FK_Dept`,1 AS `DeptName`,1 AS `TodoEmpDeptNo`,1 AS `FK_Flow`,1 AS `FlowName`,1 AS `PWorkID`,1 AS `PFlowNo`,1 AS `FK_Node`,1 AS `NodeName`,1 AS `Title`,1 AS `RDT`,1 AS `ADT`,1 AS `SDT`,1 AS `FK_Emp`,1 AS `FID`,1 AS `FK_FlowSort`,1 AS `SysType`,1 AS `SDTOfNode`,1 AS `GuestNo`,1 AS `GuestName`,1 AS `BillNo`,1 AS `TodoEmps`,1 AS `TodoEmpsNum`,1 AS `TodoSta`,1 AS `TaskSta`,1 AS `FlowNote`,1 AS `ListType`,1 AS `Sender`,1 AS `AtPara`,1 AS `Domain`,1 AS `OrgNo`,1 AS `FlowIdx`,1 AS `FlowSortIdx`;
+CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `wf_empworks` AS select `a`.`PRI` AS `PRI`,`a`.`WorkID` AS `WorkID`,`b`.`IsRead` AS `IsRead`,`a`.`Starter` AS `Starter`,`a`.`StarterName` AS `StarterName`,`a`.`WFState` AS `WFState`,`a`.`FK_Dept` AS `FK_Dept`,`a`.`DeptName` AS `DeptName`,`b`.`FK_Dept` AS `TodoEmpDeptNo`,`a`.`FK_Flow` AS `FK_Flow`,`a`.`FlowName` AS `FlowName`,`a`.`PWorkID` AS `PWorkID`,`a`.`PFlowNo` AS `PFlowNo`,`b`.`FK_Node` AS `FK_Node`,`b`.`FK_NodeText` AS `NodeName`,`a`.`Title` AS `Title`,`a`.`RDT` AS `RDT`,`b`.`RDT` AS `ADT`,`b`.`SDT` AS `SDT`,`b`.`FK_Emp` AS `FK_Emp`,`b`.`FID` AS `FID`,`a`.`FK_FlowSort` AS `FK_FlowSort`,`a`.`SysType` AS `SysType`,`a`.`SDTOfNode` AS `SDTOfNode`,`b`.`PressTimes` AS `PressTimes`,`a`.`GuestNo` AS `GuestNo`,`a`.`GuestName` AS `GuestName`,`a`.`BillNo` AS `BillNo`,`a`.`TodoEmps` AS `TodoEmps`,`a`.`TodoEmpsNum` AS `TodoEmpsNum`,`a`.`TodoSta` AS `TodoSta`,`a`.`TaskSta` AS `TaskSta`,`a`.`FlowNote` AS `FlowNote`,0 AS `ListType`,`a`.`Sender` AS `Sender`,`a`.`AtPara` AS `AtPara`,`a`.`Domain` AS `Domain`,`a`.`OrgNo` AS `OrgNo`,`c`.`Idx` AS `FlowIdx`,`d`.`Idx` AS `FlowSortIdx` from (((`wf_generworkflow` `a` join `wf_generworkerlist` `b`) join `wf_flow` `c`) join `wf_flowsort` `d`) where ((`b`.`IsEnable` = 1) and (`b`.`IsPass` = 0) and (`a`.`WorkID` = `b`.`WorkID`) and (`a`.`FK_Node` = `b`.`FK_Node`) and (`a`.`WFState` <> 0) and (`b`.`WhoExeIt` <> 1) and (`a`.`FK_Flow` = `c`.`No`) and (`a`.`FK_FlowSort` = `d`.`No`) and (`c`.`FK_FlowSort` = `d`.`No`)) union select `a`.`PRI` AS `PRI`,`a`.`WorkID` AS `WorkID`,`b`.`Sta` AS `IsRead`,`a`.`Starter` AS `Starter`,`a`.`StarterName` AS `StarterName`,2 AS `WFState`,`a`.`FK_Dept` AS `FK_Dept`,`a`.`DeptName` AS `DeptName`,'' AS `TodoEmpDeptNo`,`a`.`FK_Flow` AS `FK_Flow`,`a`.`FlowName` AS `FlowName`,`a`.`PWorkID` AS `PWorkID`,`a`.`PFlowNo` AS `PFlowNo`,`b`.`FK_Node` AS `FK_Node`,`b`.`NodeName` AS `NodeName`,`a`.`Title` AS `Title`,`a`.`RDT` AS `RDT`,`b`.`RDT` AS `ADT`,`b`.`RDT` AS `SDT`,`b`.`CCTo` AS `FK_Emp`,`b`.`FID` AS `FID`,`a`.`FK_FlowSort` AS `FK_FlowSort`,`a`.`SysType` AS `SysType`,`a`.`SDTOfNode` AS `SDTOfNode`,0 AS `PressTimes`,`a`.`GuestNo` AS `GuestNo`,`a`.`GuestName` AS `GuestName`,`a`.`BillNo` AS `BillNo`,`a`.`TodoEmps` AS `TodoEmps`,`a`.`TodoEmpsNum` AS `TodoEmpsNum`,0 AS `TodoSta`,0 AS `TaskSta`,`a`.`FlowNote` AS `FlowNote`,1 AS `ListType`,`b`.`Rec` AS `Sender`,((0 <> '@IsCC=1') or (0 <> `a`.`AtPara`)) AS `AtPara`,`a`.`Domain` AS `Domain`,`a`.`OrgNo` AS `OrgNo`,`c`.`Idx` AS `FlowIdx`,`d`.`Idx` AS `FlowSortIdx` from (((`wf_generworkflow` `a` join `wf_cclist` `b`) join `wf_flow` `c`) join `wf_flowsort` `d`) where ((`a`.`WorkID` = `b`.`WorkID`) and (`b`.`Sta` <= 1) and (`b`.`InEmpWorks` = 1) and (`a`.`WFState` <> 0) and (`a`.`FK_Flow` = `c`.`No`) and (`a`.`FK_FlowSort` = `d`.`No`) and (`c`.`FK_FlowSort` = `d`.`No`));
 
 SET FOREIGN_KEY_CHECKS = 1;
