@@ -1,0 +1,1 @@
+import{k as s,l as i,m as n,n as o,o as p,p as e}from"./entry/index-BvUlg1FH-1713174065496.js";var f=Object.prototype,y=f.hasOwnProperty,v=s(function(t,a){if(i(a)||n(a)){o(a,p(a),t);return}for(var r in a)y.call(a,r)&&e(t,r,a[r])});export{v as a};
