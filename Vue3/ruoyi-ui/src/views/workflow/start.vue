@@ -6,6 +6,7 @@ import iFrame from "@/components/iFrame/index";
 import Cookies from "js-cookie";
 import {JFlowTokenKey,TokenKey} from "@/utils/auth";
 
+//流程发起页面
 export default {
   name: "WFStart",
   components: {iFrame},

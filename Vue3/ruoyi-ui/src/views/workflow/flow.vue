@@ -4,6 +4,7 @@
 import Cookies from "js-cookie";
 import {JFlowTokenKey,TokenKey} from "@/utils/auth";
 import {getRequestParams} from "@/utils/index";
+//单独流程发起
 export default {
   name: "flow",
   created() {
