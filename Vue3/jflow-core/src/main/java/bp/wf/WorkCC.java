@@ -163,6 +163,11 @@ public class WorkCC
 				continue;
 			sqls += "@ INSERT INTO WF_CCList (MyPK,WorkID,CCTo,NodeIDWork,FlowNo,Title,RDT,NodeIDCC,NodeIDCCName,InEmpWorks) ";
 			sqls += " VALUES ('" + mypk + "'," + workID + ",'" + empNo + "'," + nodeIDMain + ",'" + flowNo + "','" + title + "','" + DataType.getCurrentDateTime() + "',"+ nodeID+",'"+nodeName+"',"+InEmpWorks+")";
+
+
+			Dev2Interface.Port_SendMsg(empNo, "抄送:"+title, "CC" +this.currWN.getHisNode().getNodeID() + "_" + workID + "_", SMSMsgType.CC, "CC", this.currWN.getHisNode().getFlowNo(), this.currWN.getHisNode().getNodeID(), workID, 0, null);
+
+
 		}
 		sqls += "";
 		DBAccess.RunSQLs(sqls);

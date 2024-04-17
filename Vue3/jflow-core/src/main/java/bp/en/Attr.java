@@ -12,12 +12,10 @@ public class Attr {
     public final MapAttr getToMapAttr() throws Exception {
 
         MapAttr attr = new MapAttr();
-
         attr.setKeyOfEn(this.getKey());
         attr.setName(this.getDesc());
         attr.setDefVal(this.getDefaultVal().toString());
         attr.setKeyOfEn(this.getField());
-
         attr.setMaxLen(this.getMaxLength());
         attr.setMinLen(this.getMinLength());
         attr.setUIBindKey(this.getUIBindKey());

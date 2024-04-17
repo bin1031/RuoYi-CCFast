@@ -1,5 +1,6 @@
 package bp.wf;
 
+import bp.difference.StringHelper;
 import bp.difference.handler.CommonUtils;
 import bp.sys.*;
 import bp.da.*;
@@ -8,10 +9,7 @@ import bp.sys.CCFormAPI;
 import bp.sys.FrmImgAth;
 import bp.sys.SFTable;
 import bp.sys.frmui.ExtImg;
-import bp.tools.DateUtils;
-import bp.tools.FileAccess;
-import bp.tools.FtpUtil;
-import bp.tools.SftpUtil;
+import bp.tools.*;
 import bp.web.*;
 import bp.port.*;
 import bp.wf.data.*;
@@ -2849,8 +2847,12 @@ public class Glo
 
 		//#region 处理密码加密.
 		String pass = SystemConfig.getUserDefaultPass();
-		if (SystemConfig.getIsEnablePasswordEncryption() == true)
+		if (SystemConfig.getIsPasswordEncryptionType().equals("1")){
 			pass = bp.tools.MD5Utill.MD5Encode(pass, "UTF8");//bp.tools.Encodes.encodeBase64(pass);
+		}else if(SystemConfig.getIsPasswordEncryptionType().equals("2")){
+			pass= BCryptUtils.hashpw(pass);
+		}
+
 		DBAccess.RunSQL("UPDATE Port_Emp SET Pass='" + pass + "'");
         //#endregion 处理密码加密.
 	}

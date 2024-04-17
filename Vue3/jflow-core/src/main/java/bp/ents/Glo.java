@@ -3,6 +3,7 @@ package bp.ents;
 import bp.da.*;
 import bp.en.*; import bp.en.Map;
 import bp.sys.*;
+import bp.tools.StringUtils;
 import net.sf.json.JSONObject;
 
 import java.sql.Array;
@@ -129,6 +130,11 @@ public class Glo
 		{
 			if ((int)dr.getValue("RefMethodType") == 6)
 			{
+				String classId = dr.getValue("RefDtlClsID").toString();
+				String refDtlClsId = dr.getValue("RefDtlClsID").toString();
+				if(StringUtils.isEmpty(classId) || StringUtils.isEmpty(refDtlClsId)) {
+					continue;
+				}
 				myMap.AddDtl(dr.getValue("RefDtlClsID").toString(), dr.getValue("RefDtlRefPK").toString(),
 						dr.getValue("GroupName").toString());
 			}

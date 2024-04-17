@@ -30,6 +30,13 @@ public class EnDtl
 	public Entities Ens = null;
 
 	public Entities getEns() {
+		if (Ens != null)
+			return Ens;
+		if (UrlExt != null && UrlExt.contains("TS."))
+			Ens = ClassFactory.GetEns(UrlExt);
+//		if (Ens == null) {
+//			throw new RuntimeException("没有找到对应的Ens, class name = " + this.UrlExt + ",refKey = " + getRefKey());
+//		}
 		return Ens;
 	}
 

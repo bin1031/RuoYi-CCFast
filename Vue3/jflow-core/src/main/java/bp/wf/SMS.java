@@ -472,7 +472,7 @@ public class SMS extends EntityMyPK
 			if (bp.difference.SystemConfig.getMessageIsEnableDingDing() == true)
 				bp.wf.OverrideEvent.SendToDingDing(this);
 
-			// 发送微信.
+			// 发送企业微信.
 			if (bp.difference.SystemConfig.getMessageIsEnableWeiXin() == true)
 				bp.wf.OverrideEvent.SendToWeiXin(this);
 

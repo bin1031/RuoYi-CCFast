@@ -201,7 +201,12 @@ public class OrganizationAPI
 			de.setStationNoT(staNames);
 			de.DirectInsert();
 
-			DBAccess.RunSQL("UPDATE Port_Emp SET OrgNo='" + orgNo + "' WHERE No='" + emp.getNo() + "'");
+			String sql = "UPDATE Port_Emp SET OrgNo='" + orgNo + "' WHERE No='" + emp.getNo() + "'";
+			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS){
+				sql = "UPDATE Port_Emp SET OrgNo='" + orgNo + "',Pass='" + ap.GetValStrByKey("Pass") + "' WHERE No='" + emp.getNo() + "'";
+			}
+			DBAccess.RunSQL(sql);
+
 			return "人员信息保存成功";
 		}
 		catch (RuntimeException ex)

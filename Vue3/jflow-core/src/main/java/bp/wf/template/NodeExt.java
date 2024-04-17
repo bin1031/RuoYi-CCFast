@@ -296,7 +296,7 @@ public class NodeExt extends Entity
 		map.AddTBInt("FWCAth", 0, "审核附件是否启用", false, false);
 
 		//如果不设置，就不能模版导入导出.
-		map.AddTBInt(NodeAttr.DeliveryWay, 0, "接受人规则", false, false);
+		//map.AddTBInt(NodeAttr.DeliveryWay, 0, "接受人规则", false, false);
 
 		map.AddTBString(NodeAttr.SelfParas, null, "自定义属性", true, false, 0, 500, 10, true);
 		map.SetHelperUrl(NodeAttr.SelfParas, "https://gitee.com/opencc/JFlow/wikis/pages/preview?sort_id=3653666&doc_id=31094");
