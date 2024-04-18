@@ -23263,7 +23263,7 @@ CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_emp` AS select `u`.
 -- View structure for port_station
 -- ----------------------------
 DROP VIEW IF EXISTS `port_station`;
-CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_station` AS select concat(`p`.`post_id`,'') AS `No`,`p`.`post_name` AS `Name`,'1' AS `FK_StationType`,'' AS `OrgNo`,`p`.`post_sort` AS `idx` from `sys_post` `p`;
+CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_station` AS select concat(`p`.`post_id`,'') AS `No`,`p`.`post_name` AS `Name`,`p`.`station_type` AS `FK_StationType`,'' AS `OrgNo`,`p`.`post_sort` AS `idx` from `sys_post` `p`;
 
 -- ----------------------------
 -- View structure for v_flowstarterbpm
