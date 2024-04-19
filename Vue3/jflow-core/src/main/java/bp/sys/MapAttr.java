@@ -1068,6 +1068,165 @@ public class MapAttr extends EntityMyPK
 		}
 		return "执行成功！";
 	}
+
+	/**
+	 * 强制转换类型
+	 * @param fieldConvertType
+	 * @return
+	 */
+	public String DoTurnQZFieldType(int fieldConvertType)
+	{
+		try
+		{
+			int oldMyDataType = this.getMyDataType();
+			String msg = getFieldType(fieldConvertType);
+			if (msg.contains("err@"))
+			{
+				return msg;
+			}
+
+			MapData md = new MapData(this.getFrmID());
+			//int,float,double,date,datetime,boolean,money
+			if (DBAccess.IsExitsTableCol(md.getPTable(), this.getField()) && (oldMyDataType == (DataType.AppString) || oldMyDataType == (DataType.AppDate) || oldMyDataType == (DataType.AppDateTime))
+					&& (fieldConvertType == (DataType.AppFloat) || fieldConvertType == (DataType.AppDouble) ||
+					fieldConvertType == (DataType.AppInt) || fieldConvertType == (DataType.AppMoney)))
+			{
+
+				String fieldBak = this.getField() + "Bak";
+
+				//把字段名更新.
+				if (DBAccess.IsExitsTableCol(md.getPTable(), fieldBak) == true)
+					DBAccess.DropTableColumn(md.getPTable(), fieldBak);
+
+				DBAccess.RenameTableField(md.getPTable(), this.getField(), fieldBak);
+
+				//创建列
+				DBAccess.CreateTableColumn(md.getPTable(), this.getField(), fieldConvertType, this.getName(), this.getDefVal());
+
+				//设置为0.
+				DBAccess.RunSQL("UPDATE " + md.getPTable() + " SET " + this.getField() + "=0 ");
+
+				String sql = "SELECT  OID," + fieldBak + " FROM " + md.getPTable() + " WHERE 1=1";
+				String ptable = md.getPTable();
+				DataTable dt = DBAccess.RunSQLReturnTable(sql);
+
+				String sqls = "";
+				for (DataRow dr : dt.Rows)
+				{
+					String oid = dr.getValue(0).toString();
+					String val = String.valueOf(dr.getValue(1));
+
+					if (fieldConvertType == (DataType.AppFloat))
+					{
+						try{
+							float result=Float.parseFloat(val);
+							sqls += "UPDATE " + ptable + " SET " + this.getField() + "=" + result + " WHERE OID=" + oid + ";";
+						}catch(Exception ex){
+
+						}
+					}
+				}
+				DBAccess.RunSQLs(sqls);
+			}
+			this.Update();
+			return "执行成功,请刷新重新打开";
+		}
+		catch (Exception ex)
+		{
+			return ex.getMessage();
+		}
+	}
+
+	/***
+	 * 类型转换
+	 * @param fieldType
+	 * @return
+	 */
+	public String DoTurnFieldType(int fieldType) {
+
+		try {
+			int oldMyDataType = this.getMyDataType();
+			String msg = getFieldType(fieldType);
+			if (msg.contains("err@")) {
+				return msg;
+			}
+			//int,float,double,date,datetime,boolean,money
+			MapData md = new MapData(this.getFrmID());
+			//只针对于字符类型转数值类型
+			if (DBAccess.IsExitsTableCol(md.getPTable(), this.getField()) && (oldMyDataType == (DataType.AppString) || oldMyDataType == (DataType.AppDate) || oldMyDataType == (DataType.AppDateTime))
+					&& (fieldType == (DataType.AppFloat) || fieldType == (DataType.AppDouble) ||
+					fieldType == (DataType.AppInt) || fieldType == (DataType.AppMoney))) {
+				//检查是否符合数据规范.
+				String sql = "SELECT  " + this.getField() + " FROM " + md.getPTable() + " WHERE 1=1";
+				DataTable dt = DBAccess.RunSQLReturnTable(sql);
+
+				for (DataRow dr : dt.Rows) {
+					String val = String.valueOf(dr.getValue(0));
+					if (val == null || DataType.IsNullOrEmpty(val))
+						continue;
+					try {
+						Float.parseFloat(val);
+					} catch (Exception ex) {
+						throw new Exception("err@执行失败,请使用强制转换功能");
+					}
+				}
+				//符合规范.
+				if (oldMyDataType==DataType.AppString || oldMyDataType==DataType.AppDate || oldMyDataType==DataType.AppDateTime)
+				{
+					String updataSql = "update " + md.getPTable() + " set " + this.getField() + "=0 where ISNULL(" + this.getField() + ") or " + this.getField() + "=''";
+					DBAccess.RunSQL(updataSql);
+				}
+
+			}
+			this.Update();
+			return "执行成功,请刷新重新打开";
+		} catch (Exception ex) {
+			return ex.getMessage();
+		}
+
+	}
+	/***
+	 * 检测转换字段类型
+	 * @param fieldType
+	 * @return
+	 */
+	public String getFieldType(int fieldType)
+	{
+		int oldMyDataType = this.getMyDataType();
+		if (fieldType==DataType.AppDate)
+		{
+			this.setMyDataType(DataType.AppDate);
+		}
+		else if (fieldType== (DataType.AppDateTime))
+		{
+			this.setMyDataType(DataType.AppDateTime);
+		}
+		else if (fieldType == (DataType.AppInt))
+		{
+			this.setMyDataType(DataType.AppInt);
+		}
+		else if (fieldType == (DataType.AppBoolean))
+		{
+			this.setMyDataType(DataType.AppBoolean);
+		}
+		else if (fieldType == (DataType.AppFloat))
+		{
+			this.setMyDataType(DataType.AppFloat);
+		}
+		else if (fieldType == (DataType.AppMoney))
+		{
+			this.setMyDataType(DataType.AppMoney);
+		}
+		else
+		{
+			return "err@字段类型不存在";
+		}
+		if (oldMyDataType == this.getMyDataType())
+		{
+			return "err@此字段已是此类型";
+		}
+		return "";
+	}
 	/** 
 	 生成他的外键字典数据,转化为json.
 	 

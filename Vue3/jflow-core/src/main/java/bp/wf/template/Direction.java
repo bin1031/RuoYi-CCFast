@@ -70,9 +70,7 @@ public class Direction extends EntityMyPK
 	public Map getEnMap()
 	{
 		if (this.get_enMap() != null)
-		{
 			return this.get_enMap();
-		}
 
 		Map map = new Map("WF_Direction", "节点方向信息");
 		map.IndexField = DirectionAttr.FK_Flow;

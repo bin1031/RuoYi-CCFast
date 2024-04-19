@@ -2674,26 +2674,37 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             } catch (RuntimeException ex) {
                 return "err@在保存行:" + RowIndex + " 错误: " + ex.getMessage();
             }
-
-            //dtl生成oid后，将pop弹出的FrmEleDB表中的数据用oid替换掉
-            String refval = this.getRefPKVal() + "_" + RowIndex;
-            //处理从表行数据插入成功后，更新FrmEleDB中数据
-            String dbstr = SystemConfig.getAppCenterDBVarStr();
-            Paras paras = new Paras();
-            if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.UX || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6) {
-                paras.SQL = "UPDATE Sys_FrmEleDB SET RefPKVal=" + dbstr + "RefPKVal,MyPK=EleID||'_'||" + String.valueOf(dtl.getOID()) + "||'_'||Tag1  WHERE RefPKVal=" + dbstr + "OldRefPKVal AND FK_MapData=" + dbstr + "FK_MapData";
-            } else if (SystemConfig.getAppCenterDBType() == DBType.MySQL) {
-                paras.SQL = "UPDATE Sys_FrmEleDB SET RefPKVal=" + dbstr + "RefPKVal,MyPK=CONCAT(EleID,'_'," + String.valueOf(dtl.getOID()) + ",'_',Tag1)  WHERE RefPKVal=" + dbstr + "OldRefPKVal AND FK_MapData=" + dbstr + "FK_MapData";
-            } else {
-                paras.SQL = "UPDATE Sys_FrmEleDB SET RefPKVal=" + dbstr + "RefPKVal,MyPK= EleID+'_'+'" + String.valueOf(dtl.getOID()) + "'+'_'+Tag1  WHERE RefPKVal=" + dbstr + "OldRefPKVal AND FK_MapData=" + dbstr + "FK_MapData";
+            boolean isVue3 = this.GetRequestValBoolen("IsVue3");
+            if(isVue3 == false){
+                //dtl生成oid后，将pop弹出的FrmEleDB表中的数据用oid替换掉
+                String refval = this.getRefPKVal() + "_" + RowIndex;
+                //处理从表行数据插入成功后，更新FrmEleDB中数据
+                String dbstr = SystemConfig.getAppCenterDBVarStr();
+                Paras paras = new Paras();
+                if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.UX || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6) {
+                    paras.SQL = "UPDATE Sys_FrmEleDB SET RefPKVal=" + dbstr + "RefPKVal,MyPK=EleID||'_'||" + String.valueOf(dtl.getOID()) + "||'_'||Tag1  WHERE RefPKVal=" + dbstr + "OldRefPKVal AND FK_MapData=" + dbstr + "FK_MapData";
+                } else if (SystemConfig.getAppCenterDBType() == DBType.MySQL) {
+                    paras.SQL = "UPDATE Sys_FrmEleDB SET RefPKVal=" + dbstr + "RefPKVal,MyPK=CONCAT(EleID,'_'," + String.valueOf(dtl.getOID()) + ",'_',Tag1)  WHERE RefPKVal=" + dbstr + "OldRefPKVal AND FK_MapData=" + dbstr + "FK_MapData";
+                } else {
+                    paras.SQL = "UPDATE Sys_FrmEleDB SET RefPKVal=" + dbstr + "RefPKVal,MyPK= EleID+'_'+'" + String.valueOf(dtl.getOID()) + "'+'_'+Tag1  WHERE RefPKVal=" + dbstr + "OldRefPKVal AND FK_MapData=" + dbstr + "FK_MapData";
+                }
+                paras.Add("RefPKVal", String.valueOf(dtl.getOID()), false);
+                paras.Add("OldRefPKVal", refval, false);
+                paras.Add("FK_MapData", fk_mapDtl, false);
+                DBAccess.RunSQL(paras);
+                //处理从表行数据插入成功后，更新FrmAttachmentDB中数据
+                paras.SQL = "UPDATE Sys_FrmAttachmentDB SET RefPKVal=" + dbstr + "RefPKVal  WHERE RefPKVal=" + dbstr + "OldRefPKVal AND FK_MapData=" + dbstr + "FK_MapData";
+                DBAccess.RunSQL(paras);
             }
-            paras.Add("RefPKVal", String.valueOf(dtl.getOID()), false);
-            paras.Add("OldRefPKVal", refval, false);
-            paras.Add("FK_MapData", fk_mapDtl, false);
-            DBAccess.RunSQL(paras);
-            //处理从表行数据插入成功后，更新FrmAttachmentDB中数据
-            paras.SQL = "UPDATE Sys_FrmAttachmentDB SET RefPKVal=" + dbstr + "RefPKVal  WHERE RefPKVal=" + dbstr + "OldRefPKVal AND FK_MapData=" + dbstr + "FK_MapData";
-            DBAccess.RunSQL(paras);
+            if(isVue3 == true){
+                //把从表中的子表RefPK=0的改成当前从表的OID
+                MapDtls childDtls = new MapDtls(mdtl.getNo());
+                for(MapDtl childDtl : childDtls.ToJavaList())
+                {
+                    DBAccess.RunSQL("UPDATE " + childDtl.getPTable() + " SET RefPK='" + dtl.getOID() + "' WHERE RefPK='" + this.getRefPKVal()+ "'");
+                }
+            }
+
         } else {
             dtl.Update();
         }

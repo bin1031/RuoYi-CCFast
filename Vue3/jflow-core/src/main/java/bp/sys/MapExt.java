@@ -6,6 +6,7 @@ import bp.en.*; import bp.en.Map;
 import bp.difference.*;
 import net.sf.json.JSONObject;
 
+import java.io.File;
 import java.util.*;
 
 /**
@@ -863,6 +864,77 @@ public class MapExt extends EntityMyPK
 		}
 		return "";
 	}
+
+	/// <summary>
+	/// 附件填充
+	/// </summary>
+	/// <param name="paras"></param>
+	/// <param name="oid"></param>
+	/// <returns></returns>
+	public String GetFullDataAth(String paras, String oid) throws Exception {
+		if (DataType.IsNullOrEmpty(this.getTag1()) == true)
+			return "err@关联填充的附件为空";
+		DataTable dt = null;
+		if (this.getDoWay().equals("SFTable"))
+		{
+			SFSearch sfs = new SFSearch(this.getDoc());
+			String json = sfs.GenerDataOfJsonUesingSln(paras, this.getMyPK());
+			dt = bp.tools.Json.ToDataTable(json);
+		}
+		if (this.getDoWay().equals("Self"))
+		{
+			String sql = DealExp(this.getDoc(), paras, null);
+			SFDBSrc src = new SFDBSrc(this.getDBSrcNo());
+			dt = src.RunSQLReturnTable(sql);
+		}
+		if (dt != null)
+		{
+			//删除附件数据
+			FrmAttachmentDBs athDBs = new FrmAttachmentDBs();
+			athDBs.Delete(FrmAttachmentDBAttr.NoOfObj,this.getTag1(), FrmAttachmentDBAttr.RefPKVal, oid);
+			//结果值插入从表数据
+			FrmAttachmentDB athDB = null;
+			for (DataRow dr : dt.Rows)
+			{
+				athDB = new FrmAttachmentDB();
+				String fileName = dr.getValue(0).toString(); //文件名称. 我的附件.
+				String fileUrl = dr.getValue(1).toString();  //
+				String sort = dr.getValue(2).toString();  //文件类别
+
+
+				athDB.setRefPKVal(oid);
+				athDB.setMyPK(DBAccess.GenerGUID());
+				athDB.setSort(sort);
+				if(this.getFrmID().startsWith("ND"))
+					athDB.setNodeID(Integer.parseInt(this.getFrmID().replace("ND","")));
+				else
+					athDB.setNodeID(0);
+				athDB.setRefPKVal(oid);
+				athDB.setFrmID(this.getFrmID());
+				athDB.setFKFrmAttachment(this.getFrmID()+"_"+this.getTag1());
+				athDB.setFileName(fileName);
+				athDB.setFileExts(fileName.substring(fileName.lastIndexOf(".")));
+				try
+				{
+					File info = new File(fileUrl);
+					athDB.setFileSize((float)info.length());
+				}
+				catch(Exception ex)
+				{
+					throw new Exception("err@附件["+fileName+"]的路径["+ fileUrl + "]不能下载");
+				}
+				athDB.setFileFullName(fileUrl);
+				athDB.setRDT(DataType.getCurrentDateTimess());
+				athDB.setRec(bp.web.WebUser.getNo());
+				athDB.setRecName(bp.web.WebUser.getName());
+				athDB.setDeptNo(WebUser.getDeptNo());
+				athDB.setDeptName(WebUser.getDeptName());
+				athDB.Insert();
+			}
+		}
+		return "";
+	}
+
 	/**
 	 根据字段，参数返回查询数据的DataTable
 

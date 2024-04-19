@@ -4509,6 +4509,46 @@ public class DBAccess {
 			}
 		}
 	}
+
+	/***
+	 * 创建字段
+	 * @param tableName
+	 * @param columnName
+	 * @param attrMyDataType
+	 * @param desc
+	 * @param defaultVal
+	 */
+	public static void CreateTableColumn(String tableName, String columnName,int attrMyDataType,String desc,String defaultVal) throws Exception {
+		if (DBAccess.IsExitsTableCol(tableName, columnName))
+			return;
+
+		/*不存在此列 , 就增加此列。*/
+		switch (attrMyDataType)
+		{
+			case DataType.AppString:
+				DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " NVARCHAR(" + 300 + ") DEFAULT '" + defaultVal + "' NULL COMMENT '" + desc + "'");
+				break;
+			case DataType.AppDate:
+			case DataType.AppDateTime:
+				DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " NVARCHAR(20) DEFAULT '" + defaultVal + "' NULL COMMENT '" + desc + "'");
+				break;
+			case DataType.AppInt:
+			case DataType.AppBoolean:
+				DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " INT DEFAULT '" + defaultVal + "' NULL COMMENT '" + desc + "'");
+				break;
+			case DataType.AppFloat:
+				DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " FLOAT (11,2) DEFAULT '" + defaultVal + "' NULL COMMENT '" + desc + "'");
+				break;
+			case DataType.AppMoney:
+				DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DECIMAL (20,4) DEFAULT '" + defaultVal + "' NULL COMMENT '" + desc + "'");
+				break;
+			case DataType.AppDouble:
+				DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DOUBLE DEFAULT '" + defaultVal + "' NULL COMMENT '" + desc + "'");
+				break;
+			default:
+				throw new Exception("error MyFieldType= " + attrMyDataType + " key=" + columnName);
+		}
+	}
 	public static void RenameTableField(String table, String oldfield, String newfield) throws Exception {
 		if (oldfield.equals(newfield) == true)
 		{

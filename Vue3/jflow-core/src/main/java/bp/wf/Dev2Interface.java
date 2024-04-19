@@ -834,7 +834,13 @@ public class Dev2Interface
 		{
 			if (fk_flow == null)
 			{
-				ps.SQL = "SELECT MyPK,Title,FlowNo as FK_Flow,FlowName,WorkID,'' as Doc,RecEmpNo as Rec,RecEmpName as RecName,RDT,FID,NodeIDCC AS FK_Node,NodeIDCCName AS NodeName,Sta,NodeIDCC,NodeIDCCName FROM WF_CCList WHERE Sta=" + dbStr + "Sta AND CCTo=" + dbStr + "CCTo  ORDER BY RDT DESC";
+				StringBuilder sql=new StringBuilder("");
+				sql.append("SELECT C.MyPK,C.Title,C.FlowNo as FK_Flow,C.FlowName,C.WorkID,'' as Doc,C.RecEmpNo as Rec,C.RecEmpName as RecName,C.RDT,C.FID,C.NodeIDCC AS FK_Node,C.NodeIDCCName AS NodeName,C.Sta,C.NodeIDCC,C.NodeIDCCName,C.ReadDT ")
+				.append(" ,w.RDT CDT,w.WFState,w.SendDT")
+				.append(" FROM WF_CCList C left join wf_generworkflow w on C.WorkID=w.WorkID")
+				.append(" WHERE C.Sta=" + dbStr + "Sta AND C.CCTo=" + dbStr + "CCTo ")
+				.append(" ORDER BY C.RDT DESC");
+				ps.SQL = sql.toString();
 				ps.Add("Sta", sta.getValue());
 				ps.Add("CCTo", WebUser.getNo(), false);
 			}
@@ -5806,6 +5812,7 @@ c	*/
 		}
 		catch (Exception ex)
 		{
+			ex.printStackTrace();
 			throw new RuntimeException("err@删除前错误，" + ex.getStackTrace());
 		}
 		return "删除成功";

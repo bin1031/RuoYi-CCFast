@@ -543,10 +543,17 @@ public class OverrideEvent
 		return returnstr;
 	}
 	private static FlowSort GetParentFlowSort(String flowSortNo) throws Exception {
+
 		FlowSort fs = new FlowSort(flowSortNo);
-		if(fs.getParentNo().equals("1"))
+		if (fs.getParentNo().equals("0"))
 			return fs;
+		// 如果他的父节点没有找到，那么将他本身作为父节点
+		if (new FlowSort(fs.getParentNo()).RetrieveFromDBSources() == 0) {
+			return fs;
+		}
+
 		return GetParentFlowSort(fs.getParentNo());
+
 	}
 	/**
 	 执行发送.

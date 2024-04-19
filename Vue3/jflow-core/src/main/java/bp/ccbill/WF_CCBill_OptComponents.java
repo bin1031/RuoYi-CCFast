@@ -257,7 +257,7 @@ public class WF_CCBill_OptComponents extends bp.difference.handler.DirectoryPage
             }
 
             //外键枚举存储的格式为 [0][女]    [01][山东]
-            String val = item.getMyVal().substring(1, item.getMyVal().indexOf(']'));
+            String val = item.getMyVal();
             ge.SetValByKey(item.getAttrKey(), val);
 
         }
@@ -361,6 +361,17 @@ public class WF_CCBill_OptComponents extends bp.difference.handler.DirectoryPage
         String workIDStr = this.GetRequestVal("WorkID");
 
         String url = SystemConfig.getHostURL()+ "/WF/CCBill/OptComponents/QRCode.htm?DoType=MyDict&WorkID=" + workIDStr + "&FrmID=" + this.getFrmID() + "&MethodNo=" + this.GetRequestVal("MethodNo");
+
+        bp.tools.QrCodeUtil.createQrCode(url,SystemConfig.getPathOfTemp(),workIDStr+".png","png");
+
+        //返回url.
+        return url;
+    }
+
+    public final String QRCode_Init_Vue3() throws Exception {
+        String workIDStr = this.GetRequestVal("WorkID");
+
+        String url = bp.difference.SystemConfig.getHostURLVue3() + "/#/ScanGuide?DoType=MyDict&WorkID=" + workIDStr + "&FrmID=" + this.getFrmID() + "&MethodNo=" + this.GetRequestVal("MethodNo");
 
         bp.tools.QrCodeUtil.createQrCode(url,SystemConfig.getPathOfTemp(),workIDStr+".png","png");
 

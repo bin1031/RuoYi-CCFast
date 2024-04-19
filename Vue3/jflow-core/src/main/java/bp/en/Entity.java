@@ -4248,11 +4248,6 @@ public abstract class Entity extends EnObj implements Serializable
 				continue;
 			}
 			if (attr.getMyDataType() == DataType.AppFloat) {
-				if (dc.DataType != Float.class && dc.DataType == String.class) {
-					////对于varchar类型字段转float null和空值会引起错误
-					String updataSql = "update " + this.getEnMap().getPhysicsTable() + " set " + attr.getField() + "=0 where ISNULL(" + attr.getField() + ") or " + attr.getField() + "=''";
-					DBAccess.RunSQL(updataSql);
-				}
 				DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " MODIFY " + attr.getField() + " FLOAT (11,2) DEFAULT '" + attr.getDefaultVal() + "' NULL COMMENT '" + attr.getDesc() + "'");
 				continue;
 			}

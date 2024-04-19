@@ -1,1 +1,0 @@
-import{add as r,del as n}from"./componentMap-Dvusz5kv.js";import{t as e}from"./entry/index-CQmH7rRW-1713343369009.js";import"./vue-D_JyjWda.js";import"./antd-CCCkxUT9.js";function f(t,o){r(t,o),e(()=>{n(t)})}export{f as useComponentRegister};

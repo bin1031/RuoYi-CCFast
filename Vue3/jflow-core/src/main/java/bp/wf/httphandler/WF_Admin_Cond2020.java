@@ -48,6 +48,7 @@ public class WF_Admin_Cond2020 extends bp.difference.handler.DirectoryPageBase
 			String sql = "UPDATE "+ ptable + " SET Idx=" + i + " WHERE "+ pkField + "='" + enNo + "'";
 			DBAccess.RunSQL(sql);
 		}
+		//return "err@xxxxxxxx";
 		return "顺序移动成功..";
 	}
 	public final String List_DoCheck() throws Exception {

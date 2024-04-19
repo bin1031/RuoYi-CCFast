@@ -886,7 +886,8 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
                 //sql =
                 //    "SELECT wgwf.Starter,wgwf.StarterName,wgwf.RDT,wgwf.WFSta,wgwf.WFState FROM WF_GenerWorkFlow wgwf WHERE wgwf.WorkID = " +
                 //    workid;
-                String rptTable = "ND" + Integer.parseInt(fk_flow)+"rpt" ;
+                //String rptTable = "ND" + Integer.parseInt(fk_flow)+"rpt" ;
+                String rptTable = DBAccess.RunSQLReturnString("SELECT PTable FROM Sys_MapData WHERE No='ND" + Integer.parseInt(fk_flow) + "01'", null);
                 sql = "SELECT wgwf.Starter as \"Starter\","
                         + "        wgwf.StarterName as \"StarterName\","
                         + "        wgwf.RDT as \"RDT\","

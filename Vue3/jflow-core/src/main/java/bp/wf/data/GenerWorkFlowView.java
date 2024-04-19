@@ -856,6 +856,7 @@ public class GenerWorkFlowView extends Entity
 		}
 		catch (RuntimeException ex)
 		{
+			ex.printStackTrace();
 			return "删除失败@" + ex.getMessage();
 		}
 	}
