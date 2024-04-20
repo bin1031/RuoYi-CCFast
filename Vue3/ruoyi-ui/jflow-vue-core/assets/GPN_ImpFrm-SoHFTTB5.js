@@ -1,0 +1,13 @@
+var u=Object.defineProperty;var h=(e,o,t)=>o in e?u(e,o,{enumerable:!0,configurable:!0,writable:!0,value:t}):e[o]=t;var I=(e,o,t)=>(h(e,typeof o!="symbol"?o+"":o,t),t);var a=(e,o,t)=>new Promise((m,s)=>{var p=r=>{try{i(t.next(r))}catch(c){s(c)}},n=r=>{try{i(t.throw(r))}catch(c){s(c)}},i=r=>r.done?m(r.value):Promise.resolve(r.value).then(p,n);i((t=t.apply(e,o)).next())});import{FrmSorts as y}from"./FrmSort-DRFQXPdj.js";import{G as l,H as x}from"./entry/index-Dg1RUsML-1713602805609.js";import{PageBaseGroupNew as A,GPNReturnObj as d,GPNReturnType as F}from"./PageBaseGroupNew-C294xaXT.js";import"./EntityNoName-B1jB5WXN.js";import"./Entities-Cernt-Oe.js";import"./antd-CCCkxUT9.js";import"./vue-D_JyjWda.js";import"./UAC-CtO-Z2jb.js";import"./Map-C1mETfYf.js";import"./Attrs-CcdPU7qp.js";import"./EnumLab-DyYKi7wT.js";import"./Attr-FvxxhqPB.js";import"./Config-DX-PNn_l.js";import"./SearchNormal-Cv50DGCi.js";import"./SearchFKEnum-VUpekO6r.js";import"./Glo-DLF_axCP.js";import"./EnMapExt-D6goHrh-.js";import"./EntityMyPK-CJBtjYGl.js";import"./BSEntity-BTaLRCNS.js";import"./Events-D9tOL1Ad.js";import"./EntityTree-D5yP3LTq.js";import"./assign-BMTpOY3S.js";import"./Group-D-E0jV6Y.js";import"./Page-B_FDV3EE.js";import"./EnumLab-mdeofZu2.js";class q extends A{constructor(){super("GPN_ImpFrm");I(this,"ImpLocal",`
+  #### 帮助 
+   ##### 上传模板
+   - 请上传您的表单模板.
+   ##### 选择导入模式
+   - 请选择导入模式.
+   - 按照模版的表单编号导入1：如果该编号已经存在就提示错误.
+   - 按照模版的表单编号导入2：如果该编号已经存在就直接覆盖.
+   - 按照模版的表单编号导入3：如果该编号已经存在就增加@WebUser.OrgNo(组织编号)导入.
+        `);I(this,"ImpFrmID",`
+  #### 帮助
+   - 从表单库导入
+  `);this.PageTitle="导入表单"}Init(){return a(this,null,function*(){this.AddGroup("A","导入表单","icon-xxx"),this.FileUpload("ImpLocal","从本机导入","",this.ImpLocal);const m=l.AtParaStringToJson("@0=按照模版的表单编号导入1@1=按照模版的表单编号导入2@2=按照模版的表单编号导入3"),s=Object.keys(m),p=[];for(const n of s)p.push({No:n,Name:m[n]});this.SelectItemsByList("ImpLocal.Way","选择模式",this.ImpLocal,!1,JSON.stringify(p)),this.SelectItemsByGroupList("ImpFrmID","从表单库导入",this.ImpFrmID,!1,l.srcFrmTree,l.srcFrmList),this.AddIcon("ImpFrmID","icon-user"),this.AddIcon("ImpFrmIDxx","icon-user"),this.AddIcon("ImpFrmIDxx","icon-user")})}GenerSorts(){return a(this,null,function*(){const t=new y;return yield t.Init(),yield t.RetrieveAll(),t})}Save_TextBox_X(t,m,s,p,n){return a(this,null,function*(){if(t==="ImpLocal.Way"){const i=new x("BP.WF.HttpHandler.WF_Admin_Template");i.AddFile(this.UploadFile),i.AddPara("RB_ImpType",s),i.AddPara("FrmSort",m);const r=yield i.DoMethodReturnString("ImpFrmLocal_Done");return r.includes("err@")?new d(F.Error,r):new d(F.Message,r)}})}}export{q as GPN_ImpFrm};

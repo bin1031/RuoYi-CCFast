@@ -1,0 +1,11 @@
+var m=Object.defineProperty;var s=(o,t,i)=>t in o?m(o,t,{enumerable:!0,configurable:!0,writable:!0,value:i}):o[t]=i;var r=(o,t,i)=>(s(o,typeof t!="symbol"?t+"":t,i),i);import{MapDtl as l,MapDtlAttr as p}from"./MapDtl-DhVR3Bs4.js";import{PageBaseGroupEdit as a}from"./PageBaseGroupEdit-DjsqPrtQ.js";import"./UAC-CtO-Z2jb.js";import"./entry/index-Dg1RUsML-1713602805609.js";import"./vue-D_JyjWda.js";import"./antd-CCCkxUT9.js";import"./Map-C1mETfYf.js";import"./Attrs-CcdPU7qp.js";import"./EnumLab-DyYKi7wT.js";import"./Attr-FvxxhqPB.js";import"./Config-DX-PNn_l.js";import"./SearchNormal-Cv50DGCi.js";import"./SearchFKEnum-VUpekO6r.js";import"./Glo-DLF_axCP.js";import"./EnMapExt-D6goHrh-.js";import"./EntityMyPK-CJBtjYGl.js";import"./Entities-Cernt-Oe.js";import"./EntityNoName-B1jB5WXN.js";import"./BSEntity-BTaLRCNS.js";import"./Events-D9tOL1Ad.js";import"./Group-D-E0jV6Y.js";import"./EnumLab-mdeofZu2.js";import"./Page-B_FDV3EE.js";import"./Help-B-ydULcp.js";class v extends a{constructor(){super("GPE_PCShowCols");r(this,"Desc0",`
+  #### 帮助
+  - 多个字段用逗号分开
+  - 比如: File1,FIle2
+
+  `);r(this,"Desc1",`
+  #### 帮助
+  - 多个字段用逗号分开
+  - 比如: File1,FIle2
+
+  ...`);this.PageTitle="字段展现模式"}Init(){this.entity=new l,this.KeyOfEn=p.EditModel,this.AddGroup("A","展示模式"),this.Blank("0","显示全部",this.Desc0),this.SingleTextArea("1","显示部分字段",p.ShowCols,"多个字段用逗号分开",this.Desc1)}BtnClick(i,e,h){}AfterSave(i,e){}}export{v as GPE_PCShowCols};

@@ -1,0 +1,11 @@
+var f=Object.defineProperty;var D=(p,e,t)=>e in p?f(p,e,{enumerable:!0,configurable:!0,writable:!0,value:t}):p[e]=t;var l=(p,e,t)=>(D(p,typeof e!="symbol"?e+"":e,t),t);var h=(p,e,t)=>new Promise((m,i)=>{var o=r=>{try{a(t.next(r))}catch(n){i(n)}},s=r=>{try{a(t.throw(r))}catch(n){i(n)}},a=r=>r.done?m(r.value):Promise.resolve(r.value).then(o,s);a((t=t.apply(p,e)).next())});import{f as c,e as d}from"./Map-C1mETfYf.js";import{DtlImpEn1 as E}from"./DtlImpEn1-Cnz85ark.js";import{DtlImpEn3 as x}from"./DtlImpEn3-CNDK2yrD.js";import{DtlImpEn4 as y}from"./DtlImpEn4-aWqWW5NS.js";import{PageBaseGroupEdit as I}from"./PageBaseGroupEdit-DjsqPrtQ.js";import"./Attrs-CcdPU7qp.js";import"./EnumLab-DyYKi7wT.js";import"./entry/index-Dg1RUsML-1713602805609.js";import"./vue-D_JyjWda.js";import"./antd-CCCkxUT9.js";import"./Attr-FvxxhqPB.js";import"./Config-DX-PNn_l.js";import"./UAC-CtO-Z2jb.js";import"./SearchNormal-Cv50DGCi.js";import"./SearchFKEnum-VUpekO6r.js";import"./Glo-DLF_axCP.js";import"./EnMapExt-D6goHrh-.js";import"./EntityMyPK-CJBtjYGl.js";import"./Entities-Cernt-Oe.js";import"./EntityNoName-B1jB5WXN.js";import"./BSEntity-BTaLRCNS.js";import"./Events-D9tOL1Ad.js";import"./Group-D-E0jV6Y.js";import"./EnumLab-mdeofZu2.js";import"./Page-B_FDV3EE.js";import"./Help-B-ydULcp.js";class z extends I{constructor(){super("GPE_DtlImp");l(this,"Desc4",`
+  #### 帮助
+   - 制作 excel模板, 放入到: \\DataUser\\TempleteOfImp\\从表ID.xls
+   - 在excel模板中填写数据
+   - 执行导入
+  `);l(this,"Desc",`
+  #### 帮助
+   - 制作 excel模板, 放入到: \\DataUser\\TempleteOfImp\\从表ID.xls
+   - 在excel模板中填写数据
+   - 执行导入
+  `);this.PageTitle="从表导入"}Init(){this.entity=new c,this.KeyOfEn=d.DoWay,this.AddGroup("A","从表导入模式"),this.Blank("0","无,不设置(默认)","不设置导入."),this.AddEntity("1","表格查询(简单模式-SQL)",new E,this.HelpUn),this.AddEntity("4","表格查询(简单模式-配置查询)",new y,this.Desc4),this.AddEntity("3","表格查询模式（高级）",new x,this.HelpUn),this.Blank("2","Excel文件模式",this.Desc),this.AddGroup("B","相关功能")}AfterSave(t,m){return h(this,null,function*(){const i=new c,o=this.params.RefPKVal,s=this.params.RefPKVal+this.params.suffix;i.setPKVal(s),yield i.Retrieve(),i.SetValByKey("FK_MapData",o),i.DirectUpdate()})}BtnClick(t,m,i){if(t==m||t===i)throw new Error("Method not implemented.")}}export{z as GPE_DtlImp};

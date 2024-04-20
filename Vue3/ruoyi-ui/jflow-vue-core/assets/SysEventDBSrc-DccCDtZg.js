@@ -1,0 +1,13 @@
+var i=(p,e,o)=>new Promise((u,m)=>{var l=r=>{try{n(o.next(r))}catch(s){m(s)}},a=r=>{try{n(o.throw(r))}catch(s){m(s)}},n=r=>r.done?u(r.value):Promise.resolve(r.value).then(l,a);n((o=o.apply(p,e)).next())});import{UAC as D}from"./UAC-CtO-Z2jb.js";import{h as d,M as c}from"./Map-C1mETfYf.js";import{EntityMyPK as S}from"./EntityMyPK-CJBtjYGl.js";import{SysEventAttr as t}from"./SysEvent-D2zI29Ud.js";import"./entry/index-Dg1RUsML-1713602805609.js";import"./vue-D_JyjWda.js";import"./antd-CCCkxUT9.js";import"./Attrs-CcdPU7qp.js";import"./EnumLab-DyYKi7wT.js";import"./Attr-FvxxhqPB.js";import"./Config-DX-PNn_l.js";import"./SearchNormal-Cv50DGCi.js";import"./SearchFKEnum-VUpekO6r.js";import"./Glo-DLF_axCP.js";import"./EnMapExt-D6goHrh-.js";import"./EntityNoName-B1jB5WXN.js";import"./Entities-Cernt-Oe.js";import"./BSEntity-BTaLRCNS.js";import"./Events-D9tOL1Ad.js";class _ extends S{constructor(e){super("TS.Sys.SysEventDBSrc"),e&&(this.MyPK=e)}get HisUAC(){const e=new D;return e.IsDelete=!0,e.IsUpdate=!0,e.IsInsert=!0,e}get EnMap(){const e=new c("Sys_FrmEvent","数据源事件");return e.AddMyPK(),e.AddTBString(t.RefPKVal,null,"关键值",!1,!1,0,100,10),e.AddTBString(t.EventID,null,"事件ID",!0,!0,0,100,150),e.AddTBString(t.EventName,null,"事件名称",!0,!0,0,100,150),e.AddTBString(t.EventDoType,null,"执行ID",!0,!0,0,100,100),e.AddTBString(t.EventDoTypeT,null,"执行标记",!0,!0,0,100,100),e.AddDDLEntities(t.FK_DBSrc,"local","数据源",new d,!0,null,!1),e.AddTBStringDoc(t.DoDoc,null,"SQL/存储过程",!0,!1,!0,`
+    #### 帮助
+    - 请填写SQL或者存储过程
+    - 支持ccbpm表达式.
+    #### SQL的demo.
+    - 支持ccbpm表达式.
+    - UPDATE MyTable SET XXX='@QingJiaTianshu', DoWorkerID='@WebUser.No', 
+        DoWorkerName='@WebUser.Name', DoWorkerDept='@WebUser.DeptNo',
+       WHERE xxxx=@WorkID
+    #### 存储过程DEMO
+    - @yln 完善.
+    - 执行的结果返回string类型的数据，如果
+    `),e.AddTBAtParas(4e3),this._enMap=e,this._enMap}beforeInsert(){return i(this,null,function*(){return Promise.resolve(!0)})}beforeUpdateInsertAction(){return i(this,null,function*(){return Promise.resolve(!0)})}}export{_ as SysEventDBSrc};
