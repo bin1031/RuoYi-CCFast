@@ -1,4 +1,18 @@
-#Ó¦ÓÃ»º´æ
-IISÅäÖÃ£¬ĞèÒªÌí¼ÓmimeÀàĞÍ
-À©Õ¹Ãû£º.manifest
-Àà  ĞÍ£ºtext/cache-manifest 
+è¯´æ˜:
+1.   H5 - ç§»åŠ¨ç«¯æš‚ä¸å¼€æºã€‚
+2.  å¦‚æœéœ€è¦ï¼Œè¯·ä¸ºæˆ‘ä»¬æ‰¾10ä¸ªäººä¾æ¬¡ç‚¹äº®,æˆªå›¾å¹¶è”ç³»,å¾®ä¿¡å·:GuoBaogeng0655
+========================================================
+
+Javaç‰ˆæœ¬ä¸‹è½½:
+https://gitee.com/opencc/JFlow
+
+C#ç‰ˆæœ¬ä¸‹è½½:
+https://gitee.com/opencc/ccflow
+
+RuoYié›†æˆç‰ˆ:
+https://gitee.com/opencc/RuoYi-JFlow
+
+Jeesiteé›†æˆç‰ˆ:
+https://gitee.com/opencc/jeesite-jflow
+
+
