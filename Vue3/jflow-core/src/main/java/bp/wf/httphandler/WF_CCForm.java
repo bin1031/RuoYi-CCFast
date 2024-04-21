@@ -2374,9 +2374,9 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 }
                 String val = item.get(attr.getField()) != null ? item.get(attr.getField()).toString() : "";
                 if (attr.getMyDataType() == DataType.AppDateTime || attr.getMyDataType() == DataType.AppDate) {
-                    if (attr.getUIIsReadonly() == true) {
-                        continue;
-                    }
+//                    if (attr.getUIIsReadonly() == true) {
+//                        continue;
+//                    }
                     dtl.SetValByKey(attr.getKey(), val);
                     continue;
                 }
