@@ -2,115 +2,34 @@
 branches: {
   }
 fileChange:
-  /H5:
-    newFile: !uuid '0646ccfe473f3050a2d8ccc36b8d71ef072f5dfb'
-    oldFile: !uuid 'a71e8c4c3ea82c4292b0a1fd1b11f799564fe28c'
-  /H5/ruoyi-admin:
-    newFile: !uuid 'deb097e9a2e44101421fafcc532f4a479d8c2eec'
-    oldFile: !uuid '314cd95df97e678ab630b9ee4da34553aae496e1'
-  /H5/ruoyi-admin/src:
-    newFile: !uuid '210aac56097993ecbe233a5ed2dda0edec4d75b2'
-    oldFile: !uuid '1049d981a752175bf1633cc03f76c0d55e441c48'
-  /H5/ruoyi-admin/src/main:
-    newFile: !uuid '96095e4c98625e85b383b488fbbd788891eef3f4'
-    oldFile: !uuid 'eff1330d094abb556628bfb7ac32db9eb1696c25'
-  /H5/ruoyi-admin/src/main/webapp:
-    newFile: !uuid 'fb5824b22e326774c96c6cbb58f1f0e235b56567'
-    oldFile: !uuid '61a24d66b7ed8c08ea6283b023389f2278c113b8'
-  /H5/ruoyi-admin/src/main/webapp/CCMobilePortal:
-    newFile: !uuid '3b24e2f452a52fe9aca669eff5ce8b5a0cf8414a'
-    oldFile: !uuid '16c6809e66168eec78a1157210655542f7e43a02'
-  /H5/ruoyi-admin/src/main/webapp/CCMobilePortal/Apps.htm:
-    newFile: null
-    oldFile: !uuid 'cb428a1036f250b9bbd67dfd6ed75f7a46ce307d'
-  /H5/ruoyi-admin/src/main/webapp/CCMobilePortal/Default.htm:
-    newFile: null
-    oldFile: !uuid 'b59282c05f12d7795d103559e61f9c742f0af6d6'
-  /H5/ruoyi-admin/src/main/webapp/CCMobilePortal/DingDing.htm:
-    newFile: null
-    oldFile: !uuid '44ec2102e6453b3e51353629380ed18037d557af'
-  /H5/ruoyi-admin/src/main/webapp/CCMobilePortal/Handler.ashx:
-    newFile: null
-    oldFile: !uuid '23741ca82ecbefa9de856ae5a27e45874eea2b96'
-  /H5/ruoyi-admin/src/main/webapp/CCMobilePortal/Handler.ashx.cs:
-    newFile: null
-    oldFile: !uuid '262e7fbecb7df055c9a20605eef9d6d46fbdccfe'
-  /H5/ruoyi-admin/src/main/webapp/CCMobilePortal/Home.htm:
-    newFile: null
-    oldFile: !uuid 'e5f859d2659e4a354d4c1fbb008045cc93d41f5d'
-  /H5/ruoyi-admin/src/main/webapp/CCMobilePortal/Login.htm:
-    newFile: null
-    oldFile: !uuid '4ffc263bc2d58656b49ec4e3caa51678b81f4f54'
-  /H5/ruoyi-admin/src/main/webapp/CCMobilePortal/Logon.htm:
-    newFile: null
-    oldFile: !uuid '690c9fccedf82b17461c962439609311008b9f2e'
-  /H5/ruoyi-admin/src/main/webapp/CCMobilePortal/Port.htm:
-    newFile: null
-    oldFile: !uuid '56378649309ac720373f45291866e76cb3cbb239'
-  /H5/ruoyi-admin/src/main/webapp/CCMobilePortal/RegUser.html:
-    newFile: null
-    oldFile: !uuid '6ff6ccd69256db9fd3c1ec73d3ca202a4504b43e'
-  /H5/ruoyi-admin/src/main/webapp/CCMobilePortal/Register.htm:
-    newFile: null
-    oldFile: !uuid '820b4db4c70db0f8b98962d113cfb68cbf8f9bd5'
-  /H5/ruoyi-admin/src/main/webapp/CCMobilePortal/RegisterByWX.htm:
-    newFile: null
-    oldFile: !uuid '125a5a8cf13287a57d03ac0d55f8b3aed7fc34da'
-  /H5/ruoyi-admin/src/main/webapp/CCMobilePortal/RegisterByWebSite.htm:
-    newFile: null
-    oldFile: !uuid '293ba14d660980d4b6fe23c8b54cc5015a1d58d3'
-  /H5/ruoyi-admin/src/main/webapp/CCMobilePortal/ReqPassword.html:
-    newFile: null
-    oldFile: !uuid '6ff6ccd69256db9fd3c1ec73d3ca202a4504b43e'
-  /H5/ruoyi-admin/src/main/webapp/CCMobilePortal/Running.htm:
-    newFile: null
-    oldFile: !uuid '56151b47f3ee66e0685767b528fdad6453838453'
-  /H5/ruoyi-admin/src/main/webapp/CCMobilePortal/SaaS:
-    newFile: null
-    oldFile: !uuid '6d43033fc224f5972c89a8f74fc02e36f49b8e21'
-  /H5/ruoyi-admin/src/main/webapp/CCMobilePortal/SaaS/Apps.js:
-    newFile: null
-    oldFile: !uuid '2b90060ae7e988eeb03787baa0a7a874e81ea3db'
-  /H5/ruoyi-admin/src/main/webapp/CCMobilePortal/SaaS/Home.htm:
-    newFile: null
-    oldFile: !uuid '98ae53f302eb2e8248c11bf1efe98e17f1dbd8e8'
-  /H5/ruoyi-admin/src/main/webapp/CCMobilePortal/SaaS/Login.htm:
-    newFile: null
-    oldFile: !uuid '064d2690b97229ef8642b7734cd91a6b88910e8c'
-  /H5/ruoyi-admin/src/main/webapp/CCMobilePortal/SaaS/Search.js:
-    newFile: null
-    oldFile: !uuid '7bf20f11a6361829dc76f5213e0039160b9a6465'
-  /H5/ruoyi-admin/src/main/webapp/CCMobilePortal/SaaS/SelectOneOrg.htm:
-    newFile: null
-    oldFile: !uuid '4fbc4005a466f5e70f978490f4467262854972a1'
-  /H5/ruoyi-admin/src/main/webapp/CCMobilePortal/Search.htm:
-    newFile: null
-    oldFile: !uuid '4204de980166f9e13bf04ea801d1dc9636143870'
-  /H5/ruoyi-admin/src/main/webapp/CCMobilePortal/Search.js:
-    newFile: null
-    oldFile: !uuid 'c82656566b04ab5fef5b04b6b1853ea8d88322f7'
-  /H5/ruoyi-admin/src/main/webapp/CCMobilePortal/SearchByData.htm:
-    newFile: null
-    oldFile: !uuid '4bf4c04f532808dc5767f17c197403f8c6ed80d0'
-  /H5/ruoyi-admin/src/main/webapp/CCMobilePortal/SearchCondtion.htm:
-    newFile: null
-    oldFile: !uuid '18ce02c2f8741e6dabf9991fef0d63af446a6ec6'
-  /H5/ruoyi-admin/src/main/webapp/CCMobilePortal/WeChatEnterprise.htm:
-    newFile: null
-    oldFile: !uuid '29d591854658ccccae6fa616607839b6a66ca166'
-  /H5/ruoyi-admin/src/main/webapp/CCMobilePortal/imgs:
-    newFile: null
-    oldFile: !uuid 'ca62c7397220b257b388d1d32fcbd4d2fa7bf9a8'
-  /H5/ruoyi-admin/src/main/webapp/CCMobilePortal/imgs/DD.png:
-    newFile: null
-    oldFile: !uuid '61fc37f09357d8075008100ccb3f18a7141f1ded'
-  /H5/ruoyi-admin/src/main/webapp/CCMobilePortal/imgs/QYWX.png:
-    newFile: null
-    oldFile: !uuid 'ad5f82cb5a407aa0d41e0c5fc97555a2c6be2bec'
-  /H5/ruoyi-admin/src/main/webapp/CCMobilePortal/imgs/Web.png:
-    newFile: null
-    oldFile: !uuid '79b7abac81a9ccec273b4e72577fe5acd59c89b4'
-gitCommitId: !uuid '4576dfd293641077d199e43f2b184b8cf005b074'
+  /Vue3:
+    newFile: !uuid '5e1df8681f8888dcc9c0a7e567aed3883ffd3da0'
+    oldFile: !uuid 'a08c342593be186623b44438577907a1b2ab4673'
+  /Vue3/jflow-core:
+    newFile: !uuid '6550fe54a8e8c0022b4d29e693d20f4b74a951ab'
+    oldFile: !uuid 'a5e1485c99cd750769765e5287d4be1f7f5cfe66'
+  /Vue3/jflow-core/src:
+    newFile: !uuid 'b5748a6e2829d4425010e54924c9bf7b9b2349ed'
+    oldFile: !uuid '853a13f1690d505b4c782ccfa896fd67fcc250f4'
+  /Vue3/jflow-core/src/main:
+    newFile: !uuid '41049773d8ac64a5d2bbefb3817f364686317839'
+    oldFile: !uuid '340b3dfb9eb383e12930056a1591379b5d138f43'
+  /Vue3/jflow-core/src/main/java:
+    newFile: !uuid 'b7983763dd1a6643a605118dfb2ae6a949329369'
+    oldFile: !uuid 'c67ef678bd3639d5adf5be9695764c9c197ea01b'
+  /Vue3/jflow-core/src/main/java/bp:
+    newFile: !uuid '241c9e0236e9e7ce89bd140bdb2acd6de4d7cd80'
+    oldFile: !uuid '831ef9074fd46b52dfa200518bca24205433fdb0'
+  /Vue3/jflow-core/src/main/java/bp/wf:
+    newFile: !uuid '84be3a3f195441e72147ec8c8eace96f06d06348'
+    oldFile: !uuid '36dba6701d5ff759092a3b8b2517884c66b5f056'
+  /Vue3/jflow-core/src/main/java/bp/wf/httphandler:
+    newFile: !uuid 'b32a9bff794fc62622f05ff839fca54ca282611a'
+    oldFile: !uuid 'f6bbbfd3e96a82895bf9201082f5c1acfbbf1cf8'
+  /Vue3/jflow-core/src/main/java/bp/wf/httphandler/WF_CCForm.java:
+    newFile: !uuid 'ab9c49131a72f6185928a9682a454f1065470170'
+    oldFile: !uuid '652f5a568d4b63024fc27f23c54d2789627e7d88'
+gitCommitId: !uuid '84b5861ddaccbd1eadce2913ad28589ad23345d0'
 renames: {
   }
-revisionId: 288
+revisionId: 289
