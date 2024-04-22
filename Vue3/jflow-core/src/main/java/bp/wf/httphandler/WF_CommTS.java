@@ -310,6 +310,23 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 
 		throw new RuntimeException("err@没有判断的entity类型.");
 	}
+
+//	public final String Batch_Update() throws Exception {
+//		String[] pks = this.GetRequestVal("PKs").split("[,]", -1);
+//		String field = this.GetRequestVal("Field");
+//		String val = this.GetRequestVal("Val");
+//		String sql = "";
+//		for (String pk : pks)
+//		{
+//			if (DataType.IsNullOrEmpty(pk) == true)
+//			{
+//				continue;
+//			}
+//			sql += "UPDATE " + this.getClassID() + " SET " + field + "='" + val + "' WHERE No='" + pk + "' ";
+//		}
+//		DBAccess.RunSQLs(sql);
+//		return "执行成功.";
+//	}
 	/** 
 	 执行insert方法.
 	 
@@ -1005,10 +1022,14 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 		throw new RuntimeException("err@没有判断的 entity 类型. Entities_Retrieve ");
 	}
 
-	public final String Entities_Delete()
-	{
-		TSEntitiesNoName ens = new TSEntitiesNoName(this.getClassID());
-		bp.wf.httphandler.WF_Comm hand = new WF_Comm();
+	public final String Entities_Delete() throws Exception {
+		Entities ens = ClassFactory.GetEns(this.getClassID());
+        if (ens != null) {
+            ens.RetrieveAll();
+        } else {
+			return "err@未找到实体 [" + this.getClassID() + "]";
+		}
+        bp.wf.httphandler.WF_Comm hand = new WF_Comm();
 		return hand.Entities_Delete_Ext(ens);
 	}
 

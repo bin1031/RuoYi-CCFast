@@ -5644,7 +5644,7 @@ c	*/
 		/* 近期工作. */
 		String sql = "";
 		String empNo = WebUser.getNo();
-		sql += "SELECT  * FROM WF_GenerWorkFlow  WHERE ";
+		sql += "SELECT w.*,'' SDT,'' EDT FROM WF_GenerWorkFlow w   WHERE ";
 		sql += " (Emps LIKE '%@" + empNo + "@%' OR Emps LIKE '%@" + empNo + ",%' OR Emps LIKE '%," + empNo + "@%')";
 		// sql += " AND Starter!='" + empNo + "'"; //不能是我发起的.
 
@@ -5743,7 +5743,45 @@ c	*/
 			dt.Columns.get("deptname").ColumnName = "DeptName";
 			dt.Columns.get("billno").ColumnName = "BillNo";
 		}
+
+		for(int j=0;j<dt.Rows.size();j++){
+			String WorkID=dt.Rows.get(j).getValue("WorkID").toString();
+			String FK_Flow=dt.Rows.get(j).getValue("FK_Flow").toString();
+			DataTable dtrack=queryNodeTrack(FK_Flow,WorkID);
+			for(int i=dtrack.Rows.size()-1;i>=0;i--){
+				String EmpFrom= dtrack.Rows.get(i).getValue("EmpFrom").toString();
+				//只取最后一次的处理时间
+				if( EmpFrom.equals(empNo)){
+					//发送时间
+					String EDT=dtrack.Rows.get(i).getValue("RDT").toString();
+					//接收时间
+					String SDT=EDT;
+					if(i>0){
+						SDT=dtrack.Rows.get(i-1).getValue("RDT").toString();
+					}
+					dt.Rows.get(j).put("SDT",SDT);
+					dt.Rows.get(j).put("EDT",EDT);
+					break;
+				}
+			}
+
+		}
 		return Json.ToJson(dt);
+	}
+	//获取流程节点轨迹表数据
+	private static DataTable queryNodeTrack(String flowID, String workID){
+		String tableName = "ND" + Integer.parseInt(flowID) + "track";
+		Paras pens = new Paras();
+		//轨迹表
+		StringBuilder sql=new StringBuilder("");
+//            sql.append(" select ActionType,NDfrom,NDfromT,NdTo,NdToT,EmpFrom,EmpFromT,EmpTo,EmpToT,RDT,'' ReceiveTime from ")
+		sql.append(" select NDfrom NodeID,ActionType,ActionTypeText,'' ReceiveTime ,RDT,EmpFrom,EmpFromT,EmpTo,EmpToT from ")
+				.append(tableName).append(" where ActionType not in(21,22,32) ");
+		sql.append(" and workID =").append(SystemConfig.getAppCenterDBVarStr()).append("v");
+		pens.Add("v",workID);
+		pens.SQL=sql.toString();
+		DataTable dt= DBAccess.RunSQLReturnTable(pens);
+		return dt;
 	}
 	/**
 	 产生一个新的工作

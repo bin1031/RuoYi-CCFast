@@ -24,6 +24,7 @@ public class Third_GoView extends bp.difference.handler.DirectoryPageBase
 		goviewProject.setCreatetime(dateString);
 		goviewProject.setCreateuserid(WebUser.getNo());
 		goviewProject.setState(-1);
+		goviewProject.setIsTemplate(-1);
 		int b = goviewProject.Insert();
 		return "创建成功";
 	}

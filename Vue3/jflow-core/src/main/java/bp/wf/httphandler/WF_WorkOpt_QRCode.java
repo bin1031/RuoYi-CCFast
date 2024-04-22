@@ -210,6 +210,9 @@ public class WF_WorkOpt_QRCode extends bp.difference.handler.DirectoryPageBase
 		return url;
 	}
 	public final String ScanGuide_Init_Vue3() throws Exception {
+		if(DataType.IsNullOrEmpty(this.getNodeID())){
+			return ScanGuide_Init_Dict();
+		}
 		NodeExt ne = new NodeExt(this.getNodeID());
 		int val = ne.GetValIntByKey(BtnAttr.QRCodeRole);
 
@@ -264,6 +267,21 @@ public class WF_WorkOpt_QRCode extends bp.difference.handler.DirectoryPageBase
 
 		return "err@没有判断的模式.";
 
+	}
+
+	/**
+	 * 实体的二维码扫描初始化
+	 * @return
+	 * @throws Exception
+	 */
+	public final String ScanGuide_Init_Dict() throws Exception {
+		if (DataType.IsNullOrEmpty(WebUser.getNo()) == true)
+		{
+			Dev2Interface.Port_Login("Guest");
+		}
+		String token = bp.wf.Dev2Interface.Port_GenerToken();
+
+		return "url@/WF/CCBill/MyDictFrameWork.htm?WorkID=" + this.getWorkID() + "&FrmID=" + this.getFrmID() + "&Token=" + token;
 	}
 
 	private void HuiQian_AddGuest(long workid, int fk_node) throws Exception {

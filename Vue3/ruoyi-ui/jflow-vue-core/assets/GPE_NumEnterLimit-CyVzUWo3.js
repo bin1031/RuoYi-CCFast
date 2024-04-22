@@ -1,9 +1,0 @@
-var c=Object.defineProperty;var l=(r,i,t)=>i in r?c(r,i,{enumerable:!0,configurable:!0,writable:!0,value:t}):r[i]=t;var h=(r,i,t)=>(l(r,typeof i!="symbol"?i+"":i,t),t);var u=(r,i,t)=>new Promise((m,o)=>{var p=e=>{try{n(t.next(e))}catch(a){o(a)}},s=e=>{try{n(t.throw(e))}catch(a){o(a)}},n=e=>e.done?m(e.value):Promise.resolve(e.value).then(p,s);n((t=t.apply(r,i)).next())});import{f as E,e as f,a as y}from"./Map-C1mETfYf.js";import{PageBaseGroupEdit as A}from"./PageBaseGroupEdit-DjsqPrtQ.js";import"./Attrs-CcdPU7qp.js";import"./EnumLab-DyYKi7wT.js";import"./entry/index-Dg1RUsML-1713602805609.js";import"./vue-D_JyjWda.js";import"./antd-CCCkxUT9.js";import"./Attr-FvxxhqPB.js";import"./Config-DX-PNn_l.js";import"./UAC-CtO-Z2jb.js";import"./SearchNormal-Cv50DGCi.js";import"./SearchFKEnum-VUpekO6r.js";import"./Glo-DLF_axCP.js";import"./EnMapExt-D6goHrh-.js";import"./EntityMyPK-CJBtjYGl.js";import"./Entities-Cernt-Oe.js";import"./EntityNoName-B1jB5WXN.js";import"./BSEntity-BTaLRCNS.js";import"./Events-D9tOL1Ad.js";import"./Group-D-E0jV6Y.js";import"./EnumLab-mdeofZu2.js";import"./Page-B_FDV3EE.js";import"./Help-B-ydULcp.js";class z extends A{constructor(){super("GPE_NumEnterLimit");h(this,"Desc1",` 
-  #### 帮助
-   - 禁用：不对格式有限制。
-   - 启用限制：请按照格式输入值, 比如:您的输入在18岁到40岁,请输入18-40。
-  `);h(this,"Desc2",` 
-  1. 请按照格式输入值, 比如:您的输入在18岁到40岁,请输入18-40。
-  2. 中间不要有空格区分大小写,不能用全角的减号。
-  3. 如果您会写正则表达式，您也可以使用绑定函数正则来实现。
-....`);this.PageTitle="输入值限制"}Init(){this.entity=new E,this.KeyOfEn=f.DoWay,this.AddGroup("A","数值输入值限制"),this.Blank("0","禁用",this.Desc1),this.SingleTB("1","启用限制","",this.Desc2,"格式:0-18")}AfterSave(t,m){return u(this,null,function*(){var s;if(this.entity==null)return;const o=(s=this.entity)==null?void 0:s.AttrOfOper,p=new y(o);yield p.Retrieve(),t==="0"?p.SetPara("NumEnterLimit",""):p.SetPara("NumEnterLimit",this.entity.Tag),m!=null})}BtnClick(t,m,o){if(t==m||t===o)throw new Error("Method not implemented.")}}export{z as GPE_NumEnterLimit};

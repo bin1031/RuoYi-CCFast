@@ -519,6 +519,7 @@ public class MapExt extends EntityMyPK
 
 		map.IndexField = MapDtlAttr.FK_MapData;
 		map.AddMyPK();
+		map.AddTBString(MapExtAttr.RefPKVal, null, "RefPKVal", true, false, 0, 100, 20);
 		map.AddTBString(MapExtAttr.FK_MapData, null, "表单ID", true, false, 0, 100, 20);
 		map.AddTBString(MapExtAttr.ExtModel, null, "类型1", true, false, 0, 30, 20);
 		map.AddTBString(MapExtAttr.ExtType, null, "类型2", true, false, 0, 30, 20);

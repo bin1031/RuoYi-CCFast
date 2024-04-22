@@ -3227,6 +3227,10 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		{
 			return "url@/CCMobile/MyFlow.htm?From=Start&FK_Flow=" + this.getFlowNo();
 		}
+		if (this.getDoWhat().equals(DoWhatList.Vue3Track) == true)
+		{
+			return "url@/Track.htm?FK_Flow=" + this.getFlowNo() + "&WorkID=" + this.getWorkID() + "&Token=" + token;
+		}
 		//  return "err@没有判断的标记.";
 		return "warning@没有约定的标记:DoWhat=" + this.getDoWhat();
 	}
