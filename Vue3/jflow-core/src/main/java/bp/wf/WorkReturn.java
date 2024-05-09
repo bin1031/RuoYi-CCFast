@@ -1259,10 +1259,25 @@ public class WorkReturn
 		{
 			throw new RuntimeException("err@没有找到要退回到节点的数据,请与管理员联系[WorkID=" + this.WorkID + ",ReturnToNode.getNodeID()=" + this.ReturnToNode.getNodeID() + "]");
 		}
+		if (this.ReturnToEmp.equals("AllEmps") == true)
+		{
+			String sql = "SELECT FK_Emp,EmpName FROM WF_GenerWorkerList WHERE WorkID=" + this.WorkID + " AND FK_Node=" + this.ReturnToNodeID;
+			DataTable mydt = DBAccess.RunSQLReturnTable(sql);
 
-		//退回到人.
-		Emp empReturn = new Emp(this.ReturnToEmp);
-		gwf.setTodoEmps(empReturn.getUserID() + "," + empReturn.getName() + ";");
+			String strs = "";
+			for(DataRow dr : mydt.Rows)
+			{
+				strs += dr.getValue(0).toString() + "," + dr.getValue(1).toString() + ";";
+			}
+
+			gwf.setTodoEmps(strs);
+		}
+		else
+		{
+			//退回到人.
+			Emp empReturn = new Emp(this.ReturnToEmp);
+			gwf.setTodoEmps(empReturn.getUserID() + "," + empReturn.getName() + ";");
+		}
 		gwf.setTodoEmpsNum(1);
 		gwf.SetPara("IsBackTracking", this.IsBackTrack);
 		gwf.Update();
@@ -1273,7 +1288,7 @@ public class WorkReturn
 		for (GenerWorkerList item : gwls.ToJavaList())
 		{
 			mygwl = item;
-			if (item.getEmpNo().equals(this.ReturnToEmp) == false)
+			if (item.getEmpNo().equals(this.ReturnToEmp) == false  && this.ReturnToEmp.equals("AllEmps") == false)
 			{
 				item.Delete();
 				continue;
@@ -1364,27 +1379,35 @@ public class WorkReturn
 		rw.setMyPK(DBAccess.GenerGUID());
 		rw.Insert();*/
 
+		ActionType at = ActionType.Return;
 		// 为电建增加一个退回并原路返回的日志类型.
 		if (IsBackTrack == true)
+			at = ActionType.ReturnAndBackWay;
+		String returnToEmpNo = this.ReturnToEmp;
+		String returnToEmpName = this.ReturnToEmp;
+
+		if (this.ReturnToEmp.equals("AllEmps") == true)
 		{
+			String empNos = "";
+			String empNames = "";
+			for (GenerWorkerList item : gwls.ToJavaList())
+			{
+				empNos += item.getEmpNo() + ",";
+				empNames += item.getEmpName() + ",";
+			}
+			returnToEmpNo = empNos;
+			returnToEmpName = empNames;
 			// 加入track.
-			this.AddToTrack(ActionType.ReturnAndBackWay, empReturn.getUserID(), empReturn.getName(), this.ReturnToNode.getNodeID(), this.ReturnToNode.getName(), Msg);
+			this.AddToTrack(at, empNos, empNames,this.ReturnToNode.getNodeID(), this.ReturnToNode.getName(), Msg);
 		}
 		else
 		{
+			Emp empReturn = new Emp(this.ReturnToEmp);
+			returnToEmpNo = empReturn.getNo();
+			returnToEmpName = empReturn.getName();
 			// 加入track.
-			this.AddToTrack(ActionType.Return, empReturn.getUserID(), empReturn.getName(), this.ReturnToNode.getNodeID(), this.ReturnToNode.getName(), Msg);
+			this.AddToTrack(at, empReturn.getUserID(), empReturn.getName(), this.ReturnToNode.getNodeID(), this.ReturnToNode.getName(), Msg);
 		}
-
-		/*try
-		{
-		    // 记录退回日志. this.HisNode, this.ReturnToNode
-		    ReorderLog(this.ReturnToNode, this.HisNode, rw);
-		}
-		catch (Exception ex)
-		{
-		    BP.DA.Log.DebugWriteError(ex.Message);
-		}*/
 
 		// 退回后发送的消息事件
 		PushMsgs pms = new PushMsgs();
@@ -1395,7 +1418,7 @@ public class WorkReturn
 		}
 
 		// 把消息
-		atPara += "@SendToEmpIDs=" + this.ReturnToEmp;
+		atPara += "@SendToEmpIDs=" + returnToEmpNo;
 
 		String text = ExecEvent.DoNode(EventListNode.ReturnAfter, this.HisNode, this.HisWork, null, atPara);
 		if (text == null)
@@ -1415,7 +1438,7 @@ public class WorkReturn
 		}
 		else
 		{
-			return "工作已经被您退回到(" + this.ReturnToNode.getName() + "),退回给(" + empReturn.getUserID() + "," + empReturn.getName() + ").\n\r" + text;
+			return "工作已经被您退回到(" + this.ReturnToNode.getName() + "),退回给(" + returnToEmpNo + "," + returnToEmpName + ").\n\r" + text;
 		}
 	}
 	/** 

@@ -524,6 +524,11 @@ public class FlowCheckError
 		String err = "";
 		for (FrmNode item : fns.ToJavaList())
 		{
+			if (DataType.IsNullOrEmpty(item.getFKFrm()) == true)
+			{
+				item.Delete();
+				continue;
+			}
 			if (frms.contains(item.getFKFrm() + ","))
 			{
 				continue;

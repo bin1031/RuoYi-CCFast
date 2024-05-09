@@ -3158,6 +3158,11 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		if (this.getDoWhat().equals(DoWhatList.MyFocus) == true)
 			return "url@Focus.htm?Token=" + token + "&UserNo=" + WebUser.getNo();
 
+		if (this.getDoWhat().equals(DoWhatList.Message) == true)
+		{
+			return "url@Portal/Message.htm?Token=" + token;
+		}
+
 		//挂起的工作
 		if (this.getDoWhat().equals(DoWhatList.HungupList) == true)
 			return "url@HungupList.htm?Token=" + token + "&UserNo=" + WebUser.getNo();

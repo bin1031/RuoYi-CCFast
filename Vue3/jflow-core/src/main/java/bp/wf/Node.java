@@ -1839,8 +1839,10 @@ public class Node extends Entity
 	 访问规则Text
 	*/
 	public final String getHisDeliveryWayText() throws Exception {
-		SysEnum se = new SysEnum("DeliveryWay", this.getHisDeliveryWay().getValue());
-		return se.getLab();
+		//没有枚举DeliveryWay
+		//SysEnum se = new SysEnum("DeliveryWay", this.getHisDeliveryWay().getValue());
+		//return se.getLab();
+		return "";
 	}
 	/**
 	 考核规则
@@ -2475,6 +2477,7 @@ public class Node extends Entity
 
 		map.AddTBInt(NodeAttr.NodeWorkType, 0, "节点类型", false, false);
 		// map.AddTBInt(NodeAttr.SubThreadType, 0, "子线程ID", false, false);
+		map.AddTBInt(NodeAttr.SubThreadType, 0, "SubThreadType", false, false);
 
 		map.AddTBString(NodeAttr.FK_Flow, null, "FK_Flow", false, false, 0, 3, 10);
 		map.AddTBInt(NodeAttr.IsGuestNode, 0, "是否是客户执行节点", false, false);
@@ -2672,7 +2675,8 @@ public class Node extends Entity
 		map.AddDDLSysEnum(BtnAttr.OfficeBtnEnable, 0, "文件状态", true, true, BtnAttr.OfficeBtnEnable,
 				"@0=不可用@1=可编辑@2=不可编辑", false);
 			///#region 与参数有关系的属性。
-
+		//连续多级主管模式，去掉最后一个接受人
+		map.AddTBInt(NodeAttr.CutEnderEmp, 0, "去掉最后一个接受人", false, false);
 
 			///#region 子流程相关的参数
 		map.AddTBFloat(FrmSubFlowAttr.SF_H, 300, "高度", true, false);

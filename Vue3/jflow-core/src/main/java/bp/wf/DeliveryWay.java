@@ -175,28 +175,38 @@ public enum DeliveryWay
 	 选择其他组织的联络员
 	*/
 	BySelectEmpByOfficer(55),
-	/** 
+	/**
 	 绑定字典表
 	*/
 	BySFTable(52),
 	/**
-	 发送人上级部门的负责人
+	 按指定的部门集合与设置的岗位交集
 	*/
 	ByStationSpecDepts(56),
-	/** 
+	/**
 	 按指定的角色集合与设置的部门交集
 	*/
 	ByStationSpecStas(57),
 	/**
 	 连续多级主管 - 指定角色模式 模式
 	 **/
-	ByMLeaderRole(701),
-	PreplaceWokerFree(710),
-	PreplaceWokerFix(711),
+	ByMLeader0(701),
+	/**
+	 * 连续多级主管 - 指定指定通讯录等级 模式
+	 */
+	ByMLeader1(702),
 	/**
 	 按照ccflow的BPM模式处理
 	*/
-	ByCCFlowBPM(100);
+	ByCCFlowBPM(100),
+	/**
+	 * 预置:自由选择.
+	 */
+	PreplaceWokerFree(710),
+	/**
+	 * 预置:固定模式
+	 */
+	PreplaceWokerFix(711);
 
 	public static final int SIZE = java.lang.Integer.SIZE;
 

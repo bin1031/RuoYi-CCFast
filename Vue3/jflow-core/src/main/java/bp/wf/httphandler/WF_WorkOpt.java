@@ -1192,11 +1192,12 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	{
 		try
 		{
+			String basePath = this.GetRequestVal("BasePath");
 			String sourceType = this.GetRequestVal("SourceType");
 			//打印单据实体、单据表单
 			if (DataType.IsNullOrEmpty(sourceType) == false && sourceType.equals("Bill"))
 			{
-				return MakeForm2Html.MakeBillToPDF(this.GetRequestVal("FrmID"), this.getWorkID(), null, null);
+				return MakeForm2Html.MakeBillToPDF(this.GetRequestVal("FrmID"), this.getWorkID(), null, null, basePath);
 			}
 			int nodeID = this.getNodeID();
 			if (this.getNodeID() == 0)
@@ -1215,7 +1216,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				mds.RetrieveInSQL("SELECT FK_Frm FROM WF_FrmNode WHERE FK_Node=" + this.getNodeID() + " AND FrmEnableRole != 5");
 				return "info@" + bp.tools.Json.ToJson(mds.ToDataTableField("dt"));
 			}
-			return MakeForm2Html.MakeCCFormToPDF(nd, this.getWorkID(), this.getFlowNo(), null, null);
+			return MakeForm2Html.MakeCCFormToPDF(nd, this.getWorkID(), this.getFlowNo(), null, null, basePath);
 		}
 		catch (Exception ex)
 		{
@@ -1277,6 +1278,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	{
 		try
 		{
+			String basePath = this.GetRequestVal("BasePath");
 			int nodeID = this.getNodeID();
 			if (this.getNodeID() == 0)
 			{
@@ -1286,7 +1288,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 			Node nd = new Node(nodeID);
 			Work wk = nd.getHisWork();
-			return MakeForm2Html.MakeCCFormToPDF(nd, this.getWorkID(), this.getFlowNo(), null, null);
+			return MakeForm2Html.MakeCCFormToPDF(nd, this.getWorkID(), this.getFlowNo(), null, null, basePath);
 		}
 		catch (Exception ex)
 		{
@@ -2089,7 +2091,8 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		tkDt.Columns.Add("FWCView", String.class);
 		tkDt.Columns.Add("WritImg", String.class);
 		tkDt.Columns.Add("WriteStamp", String.class);
-		tkDt.Columns.Add("SigantureEnabel", Integer.class);
+		tkDt.Columns.Add("SigantureEnabel", Integer.class);//签名方式
+		tkDt.Columns.Add("FWCAth", Integer.class);//附件上传
 		//流程附件集合.
 		DataTable athDt = new DataTable("Aths");
 		athDt.Columns.Add("NodeID", Integer.class);
@@ -2311,8 +2314,20 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				//获取每个节点的签名方式
 				String sql = "SELECT SigantureEnabel FROM WF_Node WHERE NodeID=" + tk.getNDFrom();
 				String sigantureEnabel = DBAccess.RunSQLReturnString(sql);
-
+				if (DataType.IsNullOrEmpty(sigantureEnabel) == true)
+				{
+					sigantureEnabel = "0";
+				}
 				row.setValue("SigantureEnabel", sigantureEnabel);
+
+				//获取每个节点的附件上传
+				sql = "SELECT FWCAth FROM WF_Node WHERE NodeID=" + tk.getNDFrom();
+				String fwcAth = DBAccess.RunSQLReturnString(sql);
+				if (DataType.IsNullOrEmpty(fwcAth) == true)
+				{
+					fwcAth = "0";
+				}
+				row.setValue("FWCAth", fwcAth);
 
 				row.setValue("WritImg", "");
 				row.setValue("WriteStamp", "");
@@ -2723,6 +2738,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		tkDt.Columns.Add("WritImg", String.class);
 		tkDt.Columns.Add("WriteStamp", String.class);
 		tkDt.Columns.Add("SigantureEnabel", Integer.class);
+		tkDt.Columns.Add("FWCAth", Integer.class);
 		//流程附件.
 		DataTable athDt = new DataTable("Aths");
 		athDt.Columns.Add("NodeID", Integer.class);
@@ -2962,8 +2978,20 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 						//获取每个节点的签名方式
 						String sql = "SELECT SigantureEnabel FROM WF_Node WHERE NodeID=" + tk.getNDFrom();
 						String sigantureEnabel = DBAccess.RunSQLReturnString(sql);
-
+						if (DataType.IsNullOrEmpty(sigantureEnabel) == true)
+						{
+							sigantureEnabel = "0";
+						}
 						row.setValue("SigantureEnabel", sigantureEnabel);
+
+						//获取每个节点的附件上传
+						sql = "SELECT FWCAth FROM WF_Node WHERE NodeID=" + tk.getNDFrom();
+						String fwcAth = DBAccess.RunSQLReturnString(sql);
+						if (DataType.IsNullOrEmpty(fwcAth) == true)
+						{
+							fwcAth = "0";
+						}
+						row.setValue("FWCAth", fwcAth);
 
 						row.setValue("WritImg", "");
 						row.setValue("WriteStamp", "");
@@ -3407,6 +3435,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		tkDt.Columns.Add("WritImg", String.class);
 		tkDt.Columns.Add("WriteStamp", String.class);
 		tkDt.Columns.Add("SigantureEnabel", Integer.class); //签名方式
+		tkDt.Columns.Add("FWCAth", Integer.class); //签名方式
 		//流程附件.
 		DataTable athDt = new DataTable("Aths");
 		athDt.Columns.Add("NodeID", Integer.class);
@@ -3552,8 +3581,20 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					//获取每个节点的签名方式
 					String sql = "SELECT SigantureEnabel FROM WF_Node WHERE NodeID=" + tk.getNDFrom();
 					String sigantureEnabel = DBAccess.RunSQLReturnString(sql);
-
+					if (DataType.IsNullOrEmpty(sigantureEnabel) == true)
+					{
+						sigantureEnabel = "0";
+					}
 					row.setValue("SigantureEnabel", sigantureEnabel);
+
+					//获取每个节点的附件上传
+					sql = "SELECT FWCAth FROM WF_Node WHERE NodeID=" + tk.getNDFrom();
+					String fwcAth = DBAccess.RunSQLReturnString(sql);
+					if (DataType.IsNullOrEmpty(fwcAth) == true)
+					{
+						fwcAth = "0";
+					}
+					row.setValue("FWCAth", fwcAth);
 
 					row.setValue("WritImg", "");
 					row.setValue("WriteStamp", "");
@@ -5708,7 +5749,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 						plantStartDt = beforeSDTOfNode;
 						chNode.setStartDT(plantStartDt);
 						//计划完成时间
-						sdtOfNode = sdtOfNode = getSDTOfNode(node, beforeSDTOfNode, gwf);
+						sdtOfNode = getSDTOfNode(node, beforeSDTOfNode, gwf);
 						chNode.setEndDT(sdtOfNode);
 						//工时
 						int gty = 0;
@@ -5806,7 +5847,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 	private String getSDTOfNode(Node node, String beforeSDTOfNode, GenerWorkFlow gwf) throws Exception {
 		Date SDTOfNode = new Date();
-		if (beforeSDTOfNode.equals(""))
+		if (DataType.IsNullOrEmpty(beforeSDTOfNode))
 		{
 			beforeSDTOfNode = gwf.getSDTOfNode();
 		}

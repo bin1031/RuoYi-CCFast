@@ -734,29 +734,13 @@ public class Dev2Interface
 	 @return
 	*/
 	public static DataTable DB_StartBills(String empID) throws Exception {
-		//定义容器.
-		/*DataSet ds = new DataSet();
-
-		//单据类别.
-		SysFormTrees ens = new SysFormTrees();
-		ens.RetrieveAll();
-
-		DataTable dtSort = ens.ToDataTableField("Sort");
-		dtSort.setTableName("Sort");
-		ds.Tables.add(dtSort);
-
-		//查询出来单据运行模式的.
-		FrmBills bills = new FrmBills();
-		bills.RetrieveAll();
-
-		//bills.Retrieve(FrmBillAttr.EntityType, 0); //实体类型.
-
-		DataTable dtStart = bills.ToDataTableField("dt");
-		dtStart.setTableName("Start");
-		ds.Tables.add(dtStart);
-		return ds;*/
 		String sql = "SELECT A.No,A.Name,B.Name AS SortName,A.Icon FROM Sys_MapData A, Sys_FormTree B ";
-		sql += "  WHERE  A.FK_FormTree =B.No and A.EntityType =1  AND A.OrgNo='" + WebUser.getOrgNo() + "' ";
+		sql += "  WHERE  A.FK_FormTree =B.No and A.EntityType =1 ";
+
+		if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
+		{
+			sql += " AND A.OrgNo='" + bp.web.WebUser.getOrgNo() + "' ";
+		}
 
 		DataTable dt = DBAccess.RunSQLReturnTable(sql);
 

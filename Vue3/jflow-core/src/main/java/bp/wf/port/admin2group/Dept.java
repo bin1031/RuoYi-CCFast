@@ -129,26 +129,6 @@ public class Dept extends EntityTree
 			return "err@用户编号错误:" + adminer;
 		}
 
-		//如果指定的人员.
-		if (emp.getDeptNo().equals(this.getNo()) == false)
-		{
-			Depts depts = new Depts();
-			depts.Retrieve(DeptAttr.ParentNo, this.getNo());
-			boolean isHave = false;
-			for (Dept dept : depts.ToJavaList())
-			{
-				if (emp.getDeptNo().equals(dept.getNo()))
-				{
-					isHave = true;
-					break;
-				}
-			}
-			if (isHave == false)
-			{
-				return "err@管理员不在本部门及本部门下级部门下，您不能设置他为管理员.";
-			}
-		}
-
 		//检查该部门是否是独立组织.
 		bp.wf.port.admin2group.Org org = new bp.wf.port.admin2group.Org();
 		org.setNo(this.getNo());
@@ -184,6 +164,20 @@ public class Dept extends EntityTree
 		this.setParentNo("100");
 		this.setOrgNo(this.getNo());
 		this.DirectUpdate();
+
+		DeptEmp deptEmp = new DeptEmp();
+		deptEmp.setMyPK(this.getNo() + "_" + adminer);
+		if (deptEmp.RetrieveFromDBSources() == 0)
+		{
+			deptEmp.SetValByKey("FK_Dept", this.getNo());
+			deptEmp.SetValByKey("FK_Emp", adminer);
+			deptEmp.SetValByKey("OrgNo", this.getNo());
+			deptEmp.Insert();
+		}
+
+		//更新主部门.
+		WebUser.ChangeMainDept(adminer, this.getNo());
+		emp.SetValByKey("FK_Dept", this.getNo());
 
 		//如果不是视图.
 		if (DBAccess.IsView("Port_StationType") == false)

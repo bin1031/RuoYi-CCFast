@@ -62,15 +62,84 @@ public class Dev2Interface
 	}
 
 	/**
+	 * 待办待阅数量
+	 * @return
+	 */
+	public static int getTodolistUnRead()
+	{
+		String userNo = WebUser.getNo();
+
+		Paras ps = new Paras();
+		String dbstr = SystemConfig.getAppCenterDBVarStr();
+		String wfSql = "AND  IsRead=0  ";
+
+		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+		{
+			wfSql = " AND OrgNo='" + WebUser.getOrgNo() + "'";
+		}
+
+		ps.SQL = "SELECT count(b.WorkID) as Num FROM WF_Generworkflow a JOIN WF_GenerWorkerList b ON a.WorkID=b.WorkID WHERE b.FK_Emp=" + dbstr + "FK_Emp AND b.IsPass=0  AND a.WFState <> 0 " + wfSql;
+		ps.Add("FK_Emp", userNo);
+		return DBAccess.RunSQLReturnValInt(ps);
+	}
+
+	/**
+	 * 待办已阅数量
+	 * @return
+	 */
+	public static int getTodolistRead()
+	{
+		String userNo = WebUser.getNo();
+
+		Paras ps = new Paras();
+		String dbstr = SystemConfig.getAppCenterDBVarStr();
+		String wfSql = "AND  IsRead=1  ";
+
+		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+		{
+			wfSql = " AND OrgNo='" + WebUser.getOrgNo() + "'";
+		}
+
+		ps.SQL = "SELECT count(b.WorkID) as Num FROM WF_Generworkflow a JOIN WF_GenerWorkerList b ON a.WorkID=b.WorkID WHERE b.FK_Emp=" + dbstr + "FK_Emp AND b.IsPass=0  AND a.WFState <> 0 " + wfSql;
+		ps.Add("FK_Emp", userNo);
+		return DBAccess.RunSQLReturnValInt(ps);
+	}
+
+	/**
 	 抄送数量
 	*/
 	public static int getTodolistCCWorks()
 	{
 		Paras ps = new Paras();
-		ps.SQL = "SELECT count(MyPK) as Num FROM WF_CCList WHERE CCTo=" + SystemConfig.getAppCenterDBVarStr() + "FK_Emp AND Sta=0";
+		ps.SQL = "SELECT count(MyPK) as Num FROM WF_CCList WHERE CCTo=" + SystemConfig.getAppCenterDBVarStr() + "FK_Emp";
 		ps.Add("FK_Emp", WebUser.getNo(), false);
 		return DBAccess.RunSQLReturnValInt(ps, 0);
 	}
+
+	/**
+	 * 抄送待阅数量
+	 * @return
+	 */
+	public static int getCCListUnRead()
+	{
+		Paras ps = new Paras();
+		ps.SQL = "SELECT count(MyPK) as Num FROM WF_CCList WHERE CCTo=" + SystemConfig.getAppCenterDBVarStr() + "FK_Emp  AND Sta=0";
+		ps.Add("FK_Emp", WebUser.getNo(), false);
+		return DBAccess.RunSQLReturnValInt(ps, 0);
+	}
+
+	/**
+	 * 抄送已阅数量
+	 * @return
+	 */
+	public static int getCCListRead()
+	{
+		Paras ps = new Paras();
+		ps.SQL = "SELECT count(MyPK) as Num FROM WF_CCList WHERE CCTo=" + SystemConfig.getAppCenterDBVarStr() + "FK_Emp AND Sta=1";
+		ps.Add("FK_Emp", WebUser.getNo(), false);
+		return DBAccess.RunSQLReturnValInt(ps, 0);
+	}
+
 	/**
 	 根据workid返回抄送数据
 	*/
@@ -903,12 +972,28 @@ public class Dev2Interface
 			dt.Columns.get("fk_node").ColumnName = "FK_Node";
 			dt.Columns.get("workid").ColumnName = "WorkID";
 			dt.Columns.get("doc").ColumnName = "Doc";
-			dt.Columns.get("recno").ColumnName = "Rec";
+			dt.Columns.get("rec").ColumnName = "Rec";
 			dt.Columns.get("recname").ColumnName = "RecName";
 			dt.Columns.get("rdt").ColumnName = "RDT";
 			dt.Columns.get("fid").ColumnName = "FID";
 			dt.Columns.get("nodeidcc").ColumnName = "NodeIDCC";
 			dt.Columns.get("nodeidccname").ColumnName = "NodeIDCCName";
+		}
+		dt.Columns.Add("CCTo");
+		dt.Columns.Add("CCToName");
+		dt.Columns.Add("DeptNo");
+		dt.Columns.Add("DeptName");
+		for(int j=0;j<dt.Rows.size();j++){
+			String WorkID=dt.Rows.get(j).getValue("WorkID").toString();
+			String FK_Flow=dt.Rows.get(j).getValue("FK_Flow").toString();
+			//workid创建时间
+			String createTime=queryWorkIDCreateTime(FK_Flow, Long.valueOf(WorkID));
+			dt.Rows.get(j).put("CDT",createTime);
+			//被抄送人信息
+			dt.Rows.get(j).put("CCTo",WebUser.getNo());
+			dt.Rows.get(j).put("CCToName",WebUser.getName());
+			dt.Rows.get(j).put("DeptNo",WebUser.getDeptNo());
+			dt.Rows.get(j).put("DeptName",WebUser.getDeptName());
 		}
 		return dt;
 	}
@@ -1936,6 +2021,14 @@ public class Dev2Interface
 			dt.Columns.get("listtype").ColumnName = "ListType";
 			dt.Columns.get("sender").ColumnName = "Sender";
 			dt.Columns.get("atpara").ColumnName = "AtPara";
+
+		}
+		for(int j=0;j<dt.Rows.size();j++){
+			String WorkID=dt.Rows.get(j).getValue("WorkID").toString();
+			String FK_Flow=dt.Rows.get(j).getValue("FK_Flow").toString();
+			//workid创建时间
+			String createTime=queryWorkIDCreateTime(FK_Flow, Long.valueOf(WorkID));
+			dt.Rows.get(j).put("RDT",createTime);
 
 		}
 		return dt;
@@ -2966,7 +3059,51 @@ public class Dev2Interface
 
 		///#endregion
 
+	//#region 工作部件的数据源获取。
+	/// <summary>
+	/// 对会签节点增加退回到全部人员.
+	/// </summary>
+	/// <param name="dt"></param>
+	/// <returns></returns>
+	public static DataTable DB_GenerWillReturnNodes_DealDT(DataTable dt, String flowNo)
+	{
+		String sql = "SELECT TodolistModel,NodeID,Name FROM WF_Node WHERE FK_Flow='" + flowNo + "' AND TodolistModel=1";
+		DataTable mydt = DBAccess.RunSQLReturnTable(sql);
+		if (mydt.Rows.size() == 0)
+			return dt;
 
+		String nds = "";
+		int idx = 0;
+		for (int i = 0; i < dt.Rows.size(); i++)
+		{
+			DataRow dr = dt.Rows.get(i);
+
+			idx++;
+			String nodeID = dr.getValue(0).toString();
+			String nodeName = dr.getValue(1).toString();
+			if (nds.contains(nodeID + ",") == true)
+				continue;
+			nds += nodeID + ",";
+
+			for (DataRow mydr1 : mydt.Rows)
+			{
+				String nodeID1 = mydr1.getValue(1).toString();
+				if (nodeID.equals(nodeID1) == false)
+					continue;
+
+				DataRow mydr = dt.NewRow();
+				mydr.setValue(0, nodeID);
+				mydr.setValue(1,nodeName);
+				mydr.setValue(2,"AllEmps");
+				mydr.setValue(3, "全部人员");
+
+				dt.Rows.AddRow(mydr, idx + 1);
+				i++;
+				break;
+			}
+		}
+		return dt;
+	}
 		///#region 工作部件的数据源获取。
 	/**
 	 获取当前节点可以退回的节点
@@ -3027,7 +3164,7 @@ public class Dev2Interface
 
 				dt.Rows.add(dr);
 			}
-			return dt;
+			return DB_GenerWillReturnNodes_DealDT(dt, gwf.getFlowNo());
 		}
 
 		if (nd.getItIsSubThread() == true)
@@ -3097,7 +3234,7 @@ public class Dev2Interface
 			{
 				throw new RuntimeException("err@没有获取到应该退回的节点列表.");
 			}
-			return dt;
+			return DB_GenerWillReturnNodes_DealDT(dt, gwf.getFlowNo());
 		}
 
 		String sql = "";
@@ -3107,7 +3244,7 @@ public class Dev2Interface
 		switch (nd.getHisReturnRole())
 		{
 			case CanNotReturn:
-				return dt;
+				return DB_GenerWillReturnNodes_DealDT(dt, gwf.getFlowNo());
 			case ReturnAnyNodes:
 				if (nd.getItIsHL() || nd.getItIsFLHL())
 				{
@@ -3214,7 +3351,7 @@ public class Dev2Interface
 				//GenerWorkFlow gwf = new GenerWorkFlow(workid);
 				//if (gwf.PNodeID==  )
 
-				return dt;
+				return DB_GenerWillReturnNodes_DealDT(dt, gwf.getFlowNo());
 			case ReturnPreviousNode:
 
 				if (nd.getItIsHL() || nd.getItIsFLHL())
@@ -3242,7 +3379,7 @@ public class Dev2Interface
 						}
 						dt.Rows.remove(dt.Rows.size() - 1);
 					}
-					return dt;
+					return DB_GenerWillReturnNodes_DealDT(dt, gwf.getFlowNo());
 				}
 
 				WorkNode mywnP = wn.GetPreviousWorkNode();
@@ -3260,27 +3397,27 @@ public class Dev2Interface
 
 					if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase)
 					{
-						dt.Columns.get("NO").ColumnName = "No";
-						dt.Columns.get("NAME").ColumnName = "Name";
-						dt.Columns.get("REC").ColumnName = "Rec";
-						dt.Columns.get("RECNAME").ColumnName = "RecName";
-						dt.Columns.get("ISBACKTRACKING").ColumnName = "IsBackTracking";
-						dt.Columns.get("ATPARA").ColumnName = "AtPara";
+						mydt.Columns.get("NO").ColumnName = "No";
+						mydt.Columns.get("NAME").ColumnName = "Name";
+						mydt.Columns.get("REC").ColumnName = "Rec";
+						mydt.Columns.get("RECNAME").ColumnName = "RecName";
+						mydt.Columns.get("ISBACKTRACKING").ColumnName = "IsBackTracking";
+						mydt.Columns.get("ATPARA").ColumnName = "AtPara";
 					}
 
 					if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase)
 					{
-						dt.Columns.get("no").ColumnName = "No";
-						dt.Columns.get("name").ColumnName = "Name";
-						dt.Columns.get("rec").ColumnName = "Rec";
-						dt.Columns.get("recname").ColumnName = "RecName";
-						dt.Columns.get("isbacktracking").ColumnName = "IsBackTracking";
-						dt.Columns.get("atpara").ColumnName = "AtPara";
+						mydt.Columns.get("no").ColumnName = "No";
+						mydt.Columns.get("name").ColumnName = "Name";
+						mydt.Columns.get("rec").ColumnName = "Rec";
+						mydt.Columns.get("recname").ColumnName = "RecName";
+						mydt.Columns.get("isbacktracking").ColumnName = "IsBackTracking";
+						mydt.Columns.get("atpara").ColumnName = "AtPara";
 					}
 
 					if (mydt.Rows.size() != 0)
 					{
-						return mydt;
+						return DB_GenerWillReturnNodes_DealDT(mydt, gwf.getFlowNo());
 					}
 
 					//有可能是跳转过来的节点.//edited by liuxc,2017-05-26,改RDT排序为CDT排序，更准确，以避免有时找错上一步节点的情况发生
@@ -3325,7 +3462,7 @@ public class Dev2Interface
 						dt.Columns.get("isbacktracking").ColumnName = "IsBackTracking";
 						dt.Columns.get("atpara").ColumnName = "AtPara";
 					}
-					return dt;
+					return DB_GenerWillReturnNodes_DealDT(mydt, gwf.getFlowNo());
 				}
 				break;
 			case ReturnSpecifiedNodes: //退回指定的节点。
@@ -3452,14 +3589,11 @@ public class Dev2Interface
 		{
 			throw new RuntimeException("@没有计算出来要退回的节点，请管理员确认节点退回规则是否合理？当前节点名称:" + nd.getName() + ",退回规则:" + nd.getHisReturnRole().toString());
 		}
-		return dt;
+		return DB_GenerWillReturnNodes_DealDT(dt, gwf.getFlowNo());
 	}
-
 		///#endregion 工作部件的数据源获取
 
-
 		///#region 获取当前操作员的在途工作
-
 	/**
 	 获取未完成的流程(也称为在途流程:我参与的但是此流程未完成)
 	 该接口为在途菜单提供数据,在在途工作中，可以执行撤销发送。
@@ -5747,6 +5881,10 @@ c	*/
 		for(int j=0;j<dt.Rows.size();j++){
 			String WorkID=dt.Rows.get(j).getValue("WorkID").toString();
 			String FK_Flow=dt.Rows.get(j).getValue("FK_Flow").toString();
+			//workid创建时间
+			String createTime=queryWorkIDCreateTime(FK_Flow, Long.valueOf(WorkID));
+			dt.Rows.get(j).put("RDT",createTime);
+			//节点时间
 			DataTable dtrack=queryNodeTrack(FK_Flow,WorkID);
 			for(int i=dtrack.Rows.size()-1;i>=0;i--){
 				String EmpFrom= dtrack.Rows.get(i).getValue("EmpFrom").toString();
@@ -5758,6 +5896,8 @@ c	*/
 					String SDT=EDT;
 					if(i>0){
 						SDT=dtrack.Rows.get(i-1).getValue("RDT").toString();
+					}else{
+						SDT=createTime;
 					}
 					dt.Rows.get(j).put("SDT",SDT);
 					dt.Rows.get(j).put("EDT",EDT);
@@ -5776,12 +5916,33 @@ c	*/
 		StringBuilder sql=new StringBuilder("");
 //            sql.append(" select ActionType,NDfrom,NDfromT,NdTo,NdToT,EmpFrom,EmpFromT,EmpTo,EmpToT,RDT,'' ReceiveTime from ")
 		sql.append(" select NDfrom NodeID,ActionType,ActionTypeText,'' ReceiveTime ,RDT,EmpFrom,EmpFromT,EmpTo,EmpToT from ")
-				.append(tableName).append(" where ActionType not in(21,22,32) ");
+				.append(tableName).append(" where ActionType not in(21,22,26,32) ");  //21:抄送  22:审核 26:跳转  32:信息Route
 		sql.append(" and workID =").append(SystemConfig.getAppCenterDBVarStr()).append("v");
 		pens.Add("v",workID);
 		pens.SQL=sql.toString();
 		DataTable dt= DBAccess.RunSQLReturnTable(pens);
 		return dt;
+	}
+	//获取workID 创建时间
+	private static String queryWorkIDCreateTime(String flowID, Long workID)  {
+		GenerWorkFlow gwf = null;
+		try {
+			gwf = new GenerWorkFlow(workID);
+		} catch (Exception e) {
+			return "";
+		}
+		String atpara=gwf.getRow().get("AtPara").toString();
+		//第一个节点创建时间
+		String createTime=gwf.getRow().get("RDT").toString();
+		if(atpara.contains("@CreateRDT")){
+			String [] arr=atpara.split("@");
+			for(String str:arr){
+				if(str.contains("CreateRDT")){
+					createTime=str.split("=")[1];
+				}
+			}
+		}
+		return createTime;
 	}
 	/**
 	 产生一个新的工作
@@ -8429,7 +8590,7 @@ c	*/
 
 		gwf.setStarter(empStarter.getUserID());
 		gwf.setStarterName(empStarter.getName());
-		gwf.setRDT(DataType.getCurrentDateTime());
+		gwf.setRDT(DataType.getCurrentDateTimess());
 		gwf.setPWorkID(parentWorkID);
 		gwf.setPFID(parentFID);
 		gwf.setPFlowNo(parentFlowNo);
@@ -8440,7 +8601,7 @@ c	*/
 			gwf.setParasDBTemplate(true);
 		}
 
-		gwf.SetPara("CreateRDT", DataType.getCurrentDateTime());//创建时间
+		gwf.SetPara("CreateRDT", DataType.getCurrentDateTimess());//创建时间
 
 		if (i == 0)
 			gwf.Insert(); //插入.
@@ -12315,7 +12476,7 @@ c	*/
 
 	 @param workID 退回的工作ID
 	 @param returnToNodeID 退回到节点,如果是0,就退回上一个节点.
-	 @param returnToEmp 退回到人员,如果是null，就退回给指定节点的处理人。
+	 @param returnToEmp 退回到人员,如果是null，就退回给指定节点的处理人。标记:退回当前节点的所有人：AllEmps
 	 @param msg 退回信息
 	 @param isBackToThisNode 退回后是否返回当前节点？
 	 @param pageData 页面数据
@@ -12345,82 +12506,83 @@ c	*/
 		GenerWorkFlow gwf = new GenerWorkFlow(workID);
 		String sql = "";
 		DataTable dt;
-		//检查退回的数据是否正确？
-		if (returnToNodeID != 0)
+
+		if (DataType.IsNullOrEmpty(returnToEmp) == false)
 		{
-			if (DataType.IsNullOrEmpty(returnToEmp) == false)
-			{
-				sql = "SELECT WorkID FROM WF_GenerWorkerlist WHERE WorkID=" + workID + " AND FK_Emp='" + returnToEmp + "' AND FK_Node=" + returnToNodeID;
-			}
+			if (returnToEmp.equals("AllEmps") == true)
+				sql = "SELECT WorkID,FK_Emp,EmpName,FK_Dept FROM WF_GenerWorkerlist WHERE WorkID=" + workID + " AND FK_Node=" + returnToNodeID;
 			else
+				sql = "SELECT WorkID,FK_Emp,EmpName,FK_Dept FROM WF_GenerWorkerlist WHERE WorkID=" + workID + " AND FK_Emp='" + returnToEmp + "' AND FK_Node=" + returnToNodeID;
+		}
+		else
+		{
+			sql = "SELECT WorkID,FK_Emp FROM WF_GenerWorkerlist WHERE WorkID=" + workID + " AND FK_Node=" + returnToNodeID;
+		}
+		dt = DBAccess.RunSQLReturnTable(sql);
+		if (dt.Rows.size() == 0)
+		{
+			// 有可能是父流程.  @lizhen
+			Node pNode = new Node(returnToNodeID);
+
+			if (pNode.getFlowNo().equals(gwf.getPFlowNo()) == false)
 			{
-				sql = "SELECT WorkID,FK_Emp FROM WF_GenerWorkerlist WHERE WorkID=" + workID + " AND FK_Node=" + returnToNodeID;
-			}
-			dt = DBAccess.RunSQLReturnTable(sql);
-			if (dt.Rows.size() == 0)
-			{
-				// 有可能是父流程.  @lizhen
-				Node pNode = new Node(returnToNodeID);
-
-				if (pNode.getFlowNo().equals(gwf.getPFlowNo()) == false)
-				{
-					throw new RuntimeException("err@被退回到的节点数据错误，请联系管理员.");
-				}
-
-				if (gwf.getPWorkID() == 0)
-				{
-					throw new RuntimeException("err@被退回到的节点数据错误，请联系管理员.");
-				}
-
-				Emp toEmp = new Emp(returnToEmp);
-
-				//需要处理父流程的数据.
-				GenerWorkFlow gwfP = new GenerWorkFlow(gwf.getPWorkID());
-				gwfP.setWFState(WFState.ReturnSta); //设置退回状态.
-				gwfP.setNodeID(pNode.getNodeID());
-				gwfP.setNodeName(pNode.getName());
-				gwfP.setTodoEmps(returnToEmp + "," + toEmp.getName() + ";");
-				gwfP.setTodoEmpsNum(0);
-				gwfP.setSendDT(DataType.getCurrentDateTime());
-				gwfP.setSender(WebUser.getNo() + "," + WebUser.getName() + ";");
-
-				gwfP.Update();
-
-				//设置所有的人员信息为已经完成.
-				sql = "UPDATE  WF_GenerWorkerlist SET IsPass=1 WHERE WorkID=" + gwf.getPWorkID();
-				DBAccess.RunSQL(sql);
-
-				sql = "UPDATE  WF_GenerWorkerlist SET IsPass=0,IsRead=0,RDT='" + DataType.getCurrentDateTimess() + "' WHERE  FK_Emp='" + returnToEmp + "' AND  WorkID=" + gwf.getPWorkID() + " AND FK_Node=" + gwf.getPNodeID();
-				int i = DBAccess.RunSQL(sql);
-				if (i == 0)
-				{
-					//找到父节点的gwfs
-					GenerWorkerList gwl = new GenerWorkerList();
-					gwl.setNodeID(pNode.getNodeID());
-					gwl.setWorkID(gwf.getPWorkID());
-					gwl.setEmpNo(returnToEmp);
-					gwl.setPassInt(0);
-					gwl.setDeptNo(toEmp.getDeptNo());
-					gwl.setEmpName(toEmp.getName());
-					gwl.setRDT(DataType.getCurrentDateTimess());
-					gwl.setSDT(DataType.getCurrentDateTime());
-					gwl.setFlowNo(pNode.getFlowNo());
-					gwl.setItIsRead(false);
-					gwl.setSender(WebUser.getNo());
-					gwl.Save();
-				}
-
-
-				//把当前的流程删除掉.
-				bp.wf.Dev2Interface.Flow_DoDeleteFlowByReal(workID, false);
-
-				return "已经退回给父流程“" + gwfP.getFlowName() + "”节点“" + gwfP.getNodeName() + "”，退回给“" + toEmp.getName() + "”";
-			}
-			if (DataType.IsNullOrEmpty(returnToEmp) == true && dt.Rows.size() > 0)
-			{
-				returnToEmp = dt.Rows.get(0).getValue(1).toString();
+				throw new RuntimeException("err@被退回到的节点数据错误，请联系管理员.");
 			}
 
+			if (gwf.getPWorkID() == 0)
+			{
+				throw new RuntimeException("err@被退回到的节点数据错误，请联系管理员.");
+			}
+
+			String empNo = dt.Rows.get(0).toString();
+			String empName = dt.Rows.get(2).toString();
+			String deptNo = dt.Rows.get(3).toString();
+
+			//需要处理父流程的数据.
+			GenerWorkFlow gwfP = new GenerWorkFlow(gwf.getPWorkID());
+			gwfP.setWFState(WFState.ReturnSta); //设置退回状态.
+			gwfP.setNodeID(pNode.getNodeID());
+			gwfP.setNodeName(pNode.getName());
+			gwfP.setTodoEmps( empNo + "," + empName + ";");
+			gwfP.setTodoEmpsNum(0);
+			gwfP.setSendDT(DataType.getCurrentDateTime());
+			gwfP.setSender(WebUser.getNo() + "," + WebUser.getName() + ";");
+
+			gwfP.Update();
+
+			//设置所有的人员信息为已经完成.
+			sql = "UPDATE  WF_GenerWorkerlist SET IsPass=1 WHERE WorkID=" + gwf.getPWorkID();
+			DBAccess.RunSQL(sql);
+
+			sql = "UPDATE  WF_GenerWorkerlist SET IsPass=0,IsRead=0,RDT='" + DataType.getCurrentDateTimess() + "' WHERE  FK_Emp='" + empNo + "' AND  WorkID=" + gwf.getPWorkID() + " AND FK_Node=" + gwf.getPNodeID();
+			int i = DBAccess.RunSQL(sql);
+			if (i == 0)
+			{
+				//找到父节点的gwfs
+				GenerWorkerList gwl = new GenerWorkerList();
+				gwl.setNodeID(pNode.getNodeID());
+				gwl.setWorkID(gwf.getPWorkID());
+				gwl.setEmpNo(returnToEmp);
+				gwl.setPassInt(0);
+				gwl.setDeptNo(deptNo);
+				gwl.setEmpName(empName);
+				gwl.setRDT(DataType.getCurrentDateTimess());
+				gwl.setSDT(DataType.getCurrentDateTime());
+				gwl.setFlowNo(pNode.getFlowNo());
+				gwl.setItIsRead(false);
+				gwl.setSender(WebUser.getNo());
+				gwl.Save();
+			}
+
+
+			//把当前的流程删除掉.
+			bp.wf.Dev2Interface.Flow_DoDeleteFlowByReal(workID, false);
+
+			return "已经退回给父流程“" + gwfP.getFlowName() + "”节点“" + gwfP.getNodeName() + "”，退回给“" + empName + "”";
+		}
+		if (DataType.IsNullOrEmpty(returnToEmp) == true && dt.Rows.size() > 0)
+		{
+			returnToEmp = dt.Rows.get(0).getValue(1).toString();
 		}
 
 		String info = "";
@@ -12438,14 +12600,14 @@ c	*/
 		}
 
 		//检查退回的数据是否正确？
-		sql = "SELECT WorkID FROM WF_GenerWorkerlist WHERE WorkID=" + workID + " AND FK_Emp='" + wr.ReturnToEmp + "' AND IsPass=0";
+		/*sql = "SELECT WorkID FROM WF_GenerWorkerlist WHERE WorkID=" + workID + " AND FK_Emp='" + wr.ReturnToEmp + "' AND IsPass=0";
 		dt = DBAccess.RunSQLReturnTable(sql);
 		if (dt.Rows.size() == 0 && gwf.getFID() == 0)
 		{
-			/*说明数据错误了,回滚回来.*/
+			*//*说明数据错误了,回滚回来.*//*
 			bp.wf.Dev2Interface.Flow_ReSend(gwf.getWorkID(), gwf.getNodeID(), WebUser.getNo(), "退回错误的回滚.");
 			throw new RuntimeException("err@退回出现系统错误，请联系管理员或者在执行一次退回.WorkID=" + workID);
-		}
+		}*/
 		return info;
 	}
 	/**
@@ -14533,7 +14695,7 @@ c	*/
 				nodeId = gwf.getNodeID();
 			}
 			Node nd = new Node(nodeId);
-			bp.wf.MakeForm2Html.MakeCCFormToPDF(nd, workID, nd.getFlowNo(), name, filePath);
+			bp.wf.MakeForm2Html.MakeCCFormToPDF(nd, workID, nd.getFlowNo(), name, filePath, "");
 
 			return "执行成功.";
 		}

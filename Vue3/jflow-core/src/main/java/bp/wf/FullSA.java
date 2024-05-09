@@ -97,14 +97,18 @@ public class FullSA
 		long workid = currWorkNode.getHisWork().getOID();
 
 		//获得到达的节点.
-		Node toNode = currWorkNode.NodeSend_GenerNextStepNode(true);
+		//Node toNode = currWorkNode.NodeSend_GenerNextStepNode(true);
 
 		//1.调用处理下一个节点的接收人.
 		WebUserCopy webUser = new WebUserCopy();
 		webUser.LoadWebUser();
+		//获得到达的节点.
+		Nodes toNodes = currND.getHisToNodes();
 
 		//调用到达node.
-		InitToNode(currWorkNode, toNode, webUser);
+		for(Node toNode : toNodes.ToJavaList()){
+			InitToNode(currWorkNode, toNode, webUser);
+		}
 
 		//更新人员.
 		DBAccess.RunSQL("UPDATE WF_SelectAccper SET EmpName = (SELECT Name FROM Port_Emp WHERE NO=WF_SelectAccper.FK_Emp ) WHERE WF_SelectAccper.WorkID=" + this.WorkID);
@@ -130,7 +134,17 @@ public class FullSA
 		//if ((currWN.getHisNode().TodolistModel == TodolistModel.Teamup || currWN.getHisNode().TodolistModel == TodolistModel.TeamupGroupLeader)
 		//    && (toNode.getHisDeliveryWay() == DeliveryWay.ByStation || toNode.getHisDeliveryWay() == DeliveryWay.BySenderParentDeptLeader || toNode.getHisDeliveryWay() == DeliveryWay.BySenderParentDeptStations))
 		//    return Teamup_InitWorkerLists(fw, town);
-	   DataTable dt = fw.DoIt(currWN.getHisFlow(), currWN, town);
+		DataTable dt = null;
+		try
+		{
+			dt = fw.DoIt(currWN.getHisFlow(), currWN, town);
+		}
+		catch(Exception ex)
+		{
+			if (ex.getMessage().contains("url@") == false)
+				throw new Exception(ex.getMessage());
+			dt = new DataTable();
+		}
 		if (dt == null)
 		{
 			throw new RuntimeException(bp.wf.Glo.multilingual("@没有找到接收人.", "WorkNode", "not_found_receiver"));
@@ -154,6 +168,7 @@ public class FullSA
 			sa.setEmpNo(no);
 			sa.setEmpName(name);
 			sa.setNodeID(toNd.getNodeID());
+			sa.setNodeName(toNd.getName());
 			sa.setNodeIdx(toNd.getStep()); //步骤.
 
 			sa.setWorkID(this.WorkID);
@@ -166,11 +181,14 @@ public class FullSA
 			}
 			//计算接受任务时间与应该完成任务时间.
 			InitDT(sa, toNode);
+			sa.SetPara("IsFullSA", 0);//IsFullSA是否是计算出的处理人，0表示是，1表示否
 			sa.Insert();
 		}
 
 		//定义变量.
 		WebUserCopy myWebUser = new WebUserCopy();
+		if (DataType.IsNullOrEmpty(sa.getEmpNo()) == true)
+			sa.setEmpNo(webUser.getNo());
 		myWebUser.LoadEmpNo(sa.getEmpNo());
 
 		//执行抄送.
@@ -179,9 +197,14 @@ public class FullSA
 		if (toNd.getItIsEndNode() == false)
 		{
 			//计算获得到达的节点.
-			Node toNodeTo = town.NodeSend_GenerNextStepNode();
+			//Node toNodeTo = town.NodeSend_GenerNextStepNode();
+			Nodes toNodes = toNode.getHisToNodes();
+
+			//调用到达node.
+			for (Node toNodeTo : toNodes.ToJavaList())
+				InitToNode(town, toNodeTo, myWebUser);
 			//递归调用.
-			InitToNode(town, toNodeTo, myWebUser);
+			//InitToNode(town, toNodeTo, myWebUser);
 		}
 	}
 

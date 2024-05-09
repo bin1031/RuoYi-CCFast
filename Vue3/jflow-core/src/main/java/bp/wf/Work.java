@@ -245,6 +245,23 @@ public abstract class Work extends Entity
 			this.SetValByKey(attr.getKey(), fromEn.GetValByKey(attr.getKey()));
 		}
 	}
+	public void CopyByEmpty(Entity fromEn) throws Exception {
+		if (fromEn == null)
+		{
+			return;
+		}
+		Attrs attrs = fromEn.getEnMap().getAttrs();
+		for (Attr attr : attrs)
+		{
+			if (Objects.equals(attr.getKey(), WorkAttr.Rec) || Objects.equals(attr.getKey(), WorkAttr.FID) || Objects.equals(attr.getKey(), WorkAttr.OID) || Objects.equals(attr.getKey(), WorkAttr.Emps) || Objects.equals(attr.getKey(), "No") || Objects.equals(attr.getKey(), "Name"))
+			{
+				continue;
+			}
+			if(this.GetValByKey(attr.getKey())==null || this.GetValByKey(attr.getKey()).toString().equals("") || this.GetValByKey(attr.getKey()).toString().equals("0")){
+				this.SetValByKey(attr.getKey(), fromEn.GetValByKey(attr.getKey()));
+			}
+		}
+	}
 
 		///#endregion
 

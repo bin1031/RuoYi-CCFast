@@ -1,0 +1,19 @@
+var D=Object.defineProperty;var S=(m,r,o)=>r in m?D(m,r,{enumerable:!0,configurable:!0,writable:!0,value:o}):m[r]=o;var s=(m,r,o)=>(S(m,typeof r!="symbol"?r+"":r,o),o);var a=(m,r,o)=>new Promise((T,p)=>{var n=i=>{try{e(o.next(i))}catch(t){p(t)}},E=i=>{try{e(o.throw(i))}catch(t){p(t)}},e=i=>i.done?T(i.value):Promise.resolve(i.value).then(n,E);e((o=o.apply(m,r)).next())});import{PageBaseGroupNew as f,GPNReturnObj as l,GPNReturnType as u}from"./PageBaseGroupNew-C1f2Dqas.js";import{GloComm as d}from"./GloComm-DbmZApo7.js";import{Student as h}from"./Student-BYKoY4q8.js";import{DeptEmp as R}from"./DeptEmp-BNhpQ5q9.js";import{D as w,W as c}from"./entry/index-BSHCvnYS-1715227668914.js";import"./Group-D-E0jV6Y.js";import"./Page-BJaEdL3h.js";import"./EnumLab-mdeofZu2.js";import"./vue-BELWaG5H.js";import"./antd-CNeq-Lum.js";import"./FrmTrack-BN2ze9dg.js";import"./UAC-BLq0l7mQ.js";import"./Map-DaJJGl-W.js";import"./Attrs-B3EJItRE.js";import"./EnumLab-ouq2Z18k.js";import"./Attr-5-n6SgZE.js";import"./Config-DX-PNn_l.js";import"./SearchNormal-Cv50DGCi.js";import"./SearchFKEnum-VUpekO6r.js";import"./Glo-BCt6vpgE.js";import"./EnMapExt-DiN_7kQJ.js";import"./EntityMyPK-CjrjYcEL.js";import"./Entities-CcpKESzn.js";import"./EntityNoName-0NWMTgM7.js";import"./BSEntity-BjZ0MsOq.js";import"./Events-D9tOL1Ad.js";import"./DBAccess-Doz6vvk5.js";import"./Resume-B9obf8Ba.js";import"./ShengFen-Lw22v7iQ.js";import"./City-WcxKlD2S.js";import"./BanJi-DF08EJaG.js";import"./Honor-B9JyVWnE.js";import"./StudentKeMu-BYiyVOdZ.js";import"./KeMu-BuT4lKeI.js";import"./GL_Todolist-NHYBuKfF.js";import"./PageBaseGenerList-BzQ0ERvt.js";import"./WebConfig-NhzPoz8g.js";import"./Flow-BNdN0sVk.js";import"./DeptEmpStation-D4E88vLJ.js";import"./Dept-Do1u0MvB.js";import"./EntityTree-DTBGwb7e.js";import"./assign-B_xHR-zt.js";class ut extends f{constructor(){super("GPN_Student");s(this,"Daily",`
+  #### 帮助
+   - 有科目作为明细，记账人员都可以记账，有项目组人员范围。
+   - 没有时限要求，每个人的工作按照时间段记账，可以按照科目汇总项目成本，比如研发类项目，日常持续的投入。
+ 
+  `);s(this,"Section",`
+  #### 帮助
+   - 有先后顺序，不同工种协作完成，有一定的时限要求 
+   - 比如开发类项目 技术支持类项目，有一定的明确的目标，类似于，project项目管理。 
+   
+  `);s(this,"Nondeterminacy",`
+  #### 帮助 
+  - 有目标，没有时限，多人协作，有项目里程碑，完成度. 
+  - 比如，客户跟踪类型项目，项目组有明确的人员分工，但是没有顺序，没有时限。不同的角色协助完成一个客户的跟踪，有完成度，概率，有阶段。
+  `);s(this,"Task",`
+  #### 帮助
+   - 也称为简单项目或者不确定性项目，没有模式的临时性任务，
+    - 比如 申报知识产权，找几个人协作完成，可以有固定时限，每个子任务分给不同的人，处理完毕后需要汇报，认可，确认，可以树形结构的分发收回，子任务数不确定。
+  `);this.PageTitle="新建学生",this.ForEntityClassID="TS.Demo.Student"}Init(){return a(this,null,function*(){this.AddGroup("A","选择方式"),this.TextBox2_NameNo("NoName","输入账号",this.Daily,"","学生编号","学生名称",""),this.SelectItemsByList("NoName.BanJi","选择班级",this.HelpTodo,!1,"SELECT * FROM Demo_BanJi "),this.SelectItemsByList("EmpList","单选-账户列表",this.HelpTodo,!1,"SELECT * FROM Port_Emp "),this.Table("EmpListTable","Table-账户列表",this.HelpTodo,!1,"SELECT * FROM Port_Emp "),this.AddGoToUrl("GoTo","转到新建页面",d.UrlEn("TS.Demo.Student","")),this.AddGroup("B","批量导入"),this.FileUpload("ImpExcel","导入Excel","请上传符合格式的Excel文件.",this.HelpTodo)})}GenerSorts(){return a(this,null,function*(){return Promise.resolve([])})}Save_TextBox_X(o,T,p,n,E){return a(this,null,function*(){if(o==="NoName"){const e=n;if((yield new h(e).IsExits())==!0)return new l(u.Error,"学生人员编号["+e+"],已经存在.")}if(o==="NoName.BanJi"){const e=this.RequestVal("tb2","NoName"),i=this.RequestVal("tb1","NoName"),t=new h(e);return(yield t.IsExits())==!0?new l(u.Error,"学生人员编号["+e+"],已经存在."):(t.BanJiNo=p,t.BanJiNoT=n,t.Name=i,t.No=e,t.RDT=w.CurrentDateTime,t.RecNo=c.No,t.RecName=c.Name,t.RecDeptNo=c.DeptNo,t.RecDeptName=c.DeptNoText,yield t.DirectInsert(),new l(u.GoToUrl,d.UrlEn("TS.Demo.Student",e)))}if(o==="Imp"){const e=this.RequestVal("DeptNo");p.split(",").forEach(t=>a(this,null,function*(){const N=new R(e+"_"+t);(yield N.RetrieveFromDBSources())==0&&(N.FK_Dept=e,N.FK_Emp=t,yield N.Insert())}))}})}}export{ut as GPN_Student};

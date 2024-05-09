@@ -166,7 +166,7 @@ public class MapAttrNum extends EntityMyPK
 			///#endregion 经典表单
 
 		//参数字段.
-		map.ParaFields = "NumMin,NumMax,NumStepLength";
+		map.ParaFields = ",NumMin,NumMax,NumStepLength,";
 
 
 			///#region 执行的方法.

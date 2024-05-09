@@ -1095,5 +1095,32 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 		}
 	}
 		///#endregion
+	/**
+	 *  微信小程序通过Tel自动登录
+	 *
+	 * @return
+	 * @throws Exception
+	 */
+	public String getWXAppletUserInfo()throws Exception {
+		String Tel = this.GetRequestVal("Tel");
+		try {
+			HashMap<String,Object> resultMap=new HashMap<>();
+			bp.wf.weixin.Emp emp=new bp.wf.weixin.Emp();
+			if (emp.IsExit(EmpAttr.Tel, Tel)) {
+				String userToken="";
+				if(SystemConfig.getCCBPMRunModel()== CCBPMRunModel.SAAS){
+					bp.wf.Dev2Interface.Port_Login(emp.getNo());
+					userToken=bp.wf.Dev2Interface.Port_GenerToken();
+				}else{
+					bp.wf.Dev2Interface.Port_Login(emp.getNo());
+					userToken=bp.wf.Dev2Interface.Port_GenerToken(emp.getNo());
+				}
+				return userToken;
+			}
+		 } catch (Exception ex) {
+			return "err@获取用户出错"+ ex.getMessage();
+		 }
+		   return "err@无此用户:"+Tel;
+	}
 
 }

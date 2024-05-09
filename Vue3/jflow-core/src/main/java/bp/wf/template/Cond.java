@@ -6,6 +6,7 @@ import bp.en.*; import bp.en.Map;
 import bp.port.*;
 import bp.difference.*;
 import bp.*;
+import bp.tools.Json;
 import bp.web.WebUser;
 import bp.wf.*;
 import java.util.*;
@@ -640,7 +641,27 @@ public class Cond extends EntityMyPK
 
 				///#endregion
 		}
+		if (this.getHisDataFrom()  == ConnDataFrom.CondEmp)
+		{
+			// region 按人员控制
+			String strs ="," + this.getOperatorValue().toString() + ",";
+			if (strs.contains("," + WebUser.getNo() + ",") == true)
+			{
+				//处理计算方向.
+				if (this.getJSFX() == false)
+					return true;
+				else
+					return false;
+			}else{
+				//处理计算方向.
+				if (this.getJSFX() == true)
+					return true;
+				else
+					return false;
 
+			}
+
+		}
 		if (this.getHisDataFrom() == ConnDataFrom.Stas)
 		{
 
@@ -863,7 +884,44 @@ public class Cond extends EntityMyPK
 
 				///#endregion
 		}
+		if (this.getHisDataFrom() == ConnDataFrom.CondLeaderOfDept) {
+			//按部门控制
+			String strs = "," + this.getOperatorValue().toString() + ",";
+			strs = strs.replace("@", "");
+			//需递归计算
+			String subDeptStr = "";
+			if (this.getItIsSubDept()) {
+				for (String str : strs.split(",")) {
+					subDeptStr = GenerDeptNosString(str, subDeptStr);
+				}
+			}
+			strs += subDeptStr + ",";
+			String sql = "SELECT Leader FROM Port_Dept WHERE No IN (" + bp.port.Glo.GenerWhereInSQL(strs) + ")";
+			DataTable dtLeader = DBAccess.RunSQLReturnTable(sql);
+			String empNosOfLeader = ",";
+			for (DataRow dr : dtLeader.Rows) {
+				empNosOfLeader += dr.getValue(0) + ",";
+			}
 
+			//计算出来当前节点人员的所有部门
+			bp.port.DeptEmps sts = GetCondShengFenDepts();
+			for (bp.port.DeptEmp st : sts.ToJavaList()) {
+				if (empNosOfLeader.contains("," + st.getEmpNo() + ",") == true) {
+					this.MsgOfCond = "@判断部门领导，条件为true: 部门集合" + strs + ",操作员(" + bp.web.WebUser.getNo() + "),部门：" + st.getDeptNo();
+					//处理计算方向
+					if (this.getJSFX() == false)
+						return true;
+					else
+						return false;
+				}
+			}
+			this.MsgOfCond = "@判断部门领导，条件为false:部门集合" + strs + ",操作员(" + bp.web.WebUser.getNo() + ")";
+			//计算方向B
+			if(this.getJSFX() == false)
+				return false;
+			else
+				return true;
+		}
 		if (this.getHisDataFrom() == ConnDataFrom.Url)
 		{
 
@@ -1276,17 +1334,23 @@ public class Cond extends EntityMyPK
 					ps.Add("NDFrom", specOperPara);
 					ps.Add("WorkID", this.getWorkID());
 					DataTable dt = DBAccess.RunSQLReturnTable(ps);
-					String[] Arrays =dt.Rows.get(0).getValue("NodeData").toString().split("@");
-					String staNo = "";
-					for (String str : Arrays)
-					{
-						if (str.contains("StaNo="))
+					if(dt.Rows.size() > 0){
+						String[] splitNodeData = dt.Rows.get(0).getValue("NodeData").toString().split("@");
+						String staNo = "";
+						for (String str : splitNodeData)
 						{
-							staNo = str.split("=")[1];
-							break;
+							if (str.contains("StaNo="))
+							{
+								staNo = str.split("=")[1];
+								break;
+							}
 						}
+						if(DataType.IsNullOrEmpty(staNo)){
+							//没有找到设置的岗位数据
+							throw new RuntimeException("err@没有找到设置的岗位数据。SQL=" + ps.getSQLNoPara() + ", 数据库=" + Json.ToJson(dt));
+						}
+						sts.Retrieve("FK_Emp", gwl.getEmpNo(), "FK_Dept", gwl.getDeptNo(), "FK_Station", staNo);
 					}
-					sts.Retrieve("FK_Emp", gwl.getEmpNo(), "FK_Dept", gwl.getDeptNo(), "FK_Station", staNo);
 				}
 
 				break;

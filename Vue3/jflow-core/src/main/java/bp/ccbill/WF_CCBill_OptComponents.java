@@ -370,8 +370,9 @@ public class WF_CCBill_OptComponents extends bp.difference.handler.DirectoryPage
 
     public final String QRCode_Init_Vue3() throws Exception {
         String workIDStr = this.GetRequestVal("WorkID");
+        String menuNo = this.GetRequestVal("MenuNo");
 
-        String url = bp.difference.SystemConfig.getHostURLVue3() + "/#/ScanGuide?DoType=MyDict&WorkID=" + workIDStr + "&FrmID=" + this.getFrmID() + "&MethodNo=" + this.GetRequestVal("MethodNo");
+        String url = bp.difference.SystemConfig.getHostURLVue3() + "/#/CCMobile/ScanGuide?DoType=MyDict&WorkID=" + workIDStr + "&FrmID=" + this.getFrmID() + "&MethodNo=" + this.GetRequestVal("MethodNo") + "&MenuNo=" + menuNo;
 
         bp.tools.QrCodeUtil.createQrCode(url,SystemConfig.getPathOfTemp(),workIDStr+".png","png");
 

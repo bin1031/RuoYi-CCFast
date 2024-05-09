@@ -1346,9 +1346,7 @@ public class Flow extends bp.en.EntityNoName
 		{
 			wk.SetValByKey(GERptAttr.BillNo, rpt.getBillNo());
 		}
-		AtPara ap = new AtPara();
-		ap.SetVal("RDT", DataType.getCurrentDateTimess());
-		wk.SetValByKey(GERptAttr.AtPara,ap.GenerAtParaStrs());
+
 		wk.setFID(0);
 		wk.Update();
 
@@ -3946,6 +3944,7 @@ public class Flow extends bp.en.EntityNoName
 		//取消了缓存.
 		map.setDepositaryOfEntity(Depositary.Application);
 		//map.DepositaryOfEntity= Depositary.Application;
+		map.IndexField = FlowAttr.FK_FlowSort;
 		map.setCodeStruct( "3");
 
 		map.AddTBStringPK(FlowAttr.No, null, "编号", true, true, 1, 4, 3);
@@ -4074,8 +4073,8 @@ public class Flow extends bp.en.EntityNoName
 		map.AddTBInt(FlowAttr.DTSTime, FlowDTSTime.AllNodeSend.getValue(), "执行同步时间点", true, true);
 		map.AddTBString(FlowAttr.DTSFields, null, "要同步的字段s,中间用逗号分开.", false, false, 0, 900, 100, false);
 		map.AddTBString("Icon", null, "Icon", true, true, 0, 50, 10);
-		map.AddTBString("TestSysPara", null, "流程系统参数", false, true, 0, 50, 10);
-		map.AddTBString("TestFrmPara", null, "表单填充数据", false, true, 0, 50, 10);
+		map.AddTBString("TestSysPara", null, "流程系统参数", false, true, 0, 100, 10);
+		map.AddTBString("TestFrmPara", null, "表单填充数据", false, true, 0, 100, 10);
 
 		///#endregion 数据同步方案
 

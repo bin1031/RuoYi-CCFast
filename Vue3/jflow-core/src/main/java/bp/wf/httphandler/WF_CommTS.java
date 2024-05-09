@@ -360,8 +360,10 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 					value = "";
 				en.SetValByKey(key.toString(),value);
 			}
-			DateTimeFormatter dtf = DateTimeFormatter.ofPattern("MMddHHmmss");
-			en.SetValByKey("Idx", Integer.parseInt(dtf.format(LocalDateTime.now())));
+			if(en.GetValIntByKey("Idx", -1) == -1){
+				DateTimeFormatter dtf = DateTimeFormatter.ofPattern("MMddHHmmss");
+				en.SetValByKey("Idx", Integer.parseInt(dtf.format(LocalDateTime.now())));
+			}
 			en.Insert();
 			return en.ToJson(true);
 		}

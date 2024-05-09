@@ -793,7 +793,7 @@ public class MapData extends EntityNoName
 
 			///#endregion
 
-		map.AddTBString(MapDataAttr.OrgNo, null, "OrgNo", true, false, 0, 50, 20);
+		map.AddTBString(MapDataAttr.OrgNo, "", "OrgNo", true, false, 0, 50, 20);
 
 		this.set_enMap(map);
 		return this.get_enMap();

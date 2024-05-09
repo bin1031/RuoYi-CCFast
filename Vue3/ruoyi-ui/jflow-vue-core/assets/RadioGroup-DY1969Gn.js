@@ -1,1 +1,0 @@
-import{useDesignerTheme as r}from"./form-D9eSh4xV.js";import"./vue-D_JyjWda.js";const o=r(),e={buttonTextColorActive:o.primaryColor,buttonBorderColorActive:o.primaryColor,boxShadowHover:o.primaryColor,buttonTextColorHover:o.primaryColor,buttonBoxShadowFocus:`inset 0 0 0 1px ${o.primaryColor}, 0 0 0 2px ${o.primaryColorRgba}`},a=e;export{a as default};

@@ -171,7 +171,8 @@ public class NodeAttr
 	 节点工作类型
 	*/
 	public static final String NodeWorkType = "NodeWorkType";
-	/** 
+	public static final String SubThreadType = "SubThreadType";
+	/**
 	 节点的描述
 	*/
 	public static final String Name = "Name";
@@ -469,7 +470,7 @@ public class NodeAttr
 	public static final String UIWidth = "UIWidth";
 	public static final String UIHeight = "UIHeight";
 	public static final String UIAngle = "UIAngle";
-
+	public static final String CutEnderEmp = "CutEnderEmp";
 	public static final String ARDeptModel="ARDeptModel";
 	public static final String ARStaModel="ARStaModel";
 	public static final String ShenFenModel="ShenFenModel";

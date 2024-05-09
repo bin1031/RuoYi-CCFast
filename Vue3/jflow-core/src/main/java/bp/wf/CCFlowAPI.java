@@ -810,22 +810,33 @@ public class CCFlowAPI
 				}
 
 			}
-
 			//如果是累加表单，就把整个rpt数据都放入里面去.
 			if (nd.getFormType() == NodeFormType.FoolTruck && nd.getItIsStartNode() == false && DataType.IsNullOrEmpty(wk.HisPassedFrmIDs) == false)
 			{
-				GERpt rpt = new GERpt("ND" + Integer.parseInt(nd.getFlowNo()) + "Rpt", workID);
-				rpt.Copy(wk);
-
-				DataTable rptdt = rpt.ToDataTableField("MainTable");
+				GERpt rpt = null;
+				try{
+					rpt= new GERpt("ND" + Integer.parseInt(nd.getFlowNo()) + "Rpt", workID);
+				}catch (Exception e){
+					rpt= new GERpt("ND" + Integer.parseInt(nd.getFlowNo()) + "Rpt", fid);
+				}
+				wk.CopyByEmpty(rpt);
+				DataTable rptdt = wk.ToDataTableField("MainTable");
 				myds.Tables.add(rptdt);
 			}
 			else
 			{
 				if (wk.getRow().contains("AtPara") == false)
 					wk.getRow().SetValByKey("AtPara", DBAccess.RunSQLReturnString("SELECT AtPara From " + wk.getEnMap().getPhysicsTable() + " WHERE OID=" + wk.getOID()));
-				DataTable mainTable = wk.ToDataTableField("MainTable");
-				myds.Tables.add(mainTable);
+
+				GERpt rpt = null;
+				try{
+					rpt= new GERpt("ND" + Integer.parseInt(nd.getFlowNo()) + "Rpt", workID);
+				}catch (Exception e){
+					rpt= new GERpt("ND" + Integer.parseInt(nd.getFlowNo()) + "Rpt", fid);
+				}
+				wk.CopyByEmpty(rpt);
+				DataTable rptdt = wk.ToDataTableField("MainTable");
+				myds.Tables.add(rptdt);
 			}
 			String sql = "";
 			DataTable dt = null;

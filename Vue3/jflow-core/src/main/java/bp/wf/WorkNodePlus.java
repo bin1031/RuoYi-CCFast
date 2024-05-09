@@ -121,7 +121,7 @@ public class WorkNodePlus
 			wl.setNodeID(toNodeId);
 			wl.setEmpNo(fk_emp);
 			wl.setFlowNo(town.getHisNode().getFlowNo());
-			if (currWN.ItIsHaveSubThreadGroupMark)
+			if (dt.Columns.size() == 3 && currWN.ItIsHaveSubThreadGroupMark)
 			{
 				//设置分组信息.
 				Object val = dr.getValue(2);

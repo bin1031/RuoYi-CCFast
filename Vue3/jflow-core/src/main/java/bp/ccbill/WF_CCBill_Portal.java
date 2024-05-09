@@ -95,6 +95,18 @@ public class WF_CCBill_Portal extends bp.difference.handler.DirectoryPageBase
 
 		//我处理的待办数量
 		ht.put("Todolist_EmpWorks", bp.wf.Dev2Interface.getTodolistEmpWorks());
+
+		//抄送待阅数量
+		ht.put("CCList_UnRead", bp.wf.Dev2Interface.getCCListUnRead());
+
+		//抄送已阅数量
+		ht.put("CCList_Read", bp.wf.Dev2Interface.getCCListRead());
+
+		//待办待阅数量
+		ht.put("Todolist_UnRead", bp.wf.Dev2Interface.getTodolistUnRead());
+
+		//待办已阅数量
+		ht.put("Todolist_Read", bp.wf.Dev2Interface.getTodolistRead());
 		return bp.tools.Json.ToJson(ht);
 	}
 	/** 

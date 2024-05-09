@@ -53,8 +53,8 @@ public class WF_Admin_CCBPMDesigner_FlowDevModel extends bp.difference.handler.D
 		return String.valueOf(val);
 	}
 	public final String FlowDevModel_Save() throws Exception {
-		String SortNo = GetRequestVal("SortNo");
-		String FlowName = GetRequestVal("FlowName");
+		String sortNo = GetRequestVal("SortNo");
+		String flowName = GetRequestVal("FlowName");
 		String url = GetRequestVal("Url");
 		String frmURL = GetRequestVal("FrmUrl");
 		String frmID = GetRequestVal("FrmID");
@@ -65,7 +65,7 @@ public class WF_Admin_CCBPMDesigner_FlowDevModel extends bp.difference.handler.D
 			frmURL = frmID;
 		}
 		//执行创建流程模版.
-		String flowNo = TemplateGlo.NewFlowTemplate(SortNo, FlowName, DataStoreModel.ByCCFlow, null, null);
+		String flowNo = TemplateGlo.NewFlowTemplate(sortNo, flowName, DataStoreModel.ByCCFlow, null, null);
 		Flow fl = new Flow(flowNo);
 		fl.setFlowDevModel(this.getFlowDevModel()); //流程开发模式.
 		if (this.getFlowDevModel() == FlowDevModel.JiJian)

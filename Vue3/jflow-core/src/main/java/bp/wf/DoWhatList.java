@@ -70,4 +70,8 @@ public class DoWhatList
 	public static final String CCMobileHome = "CCMobileHome";
 	public static final String CCMobileStart = "CCMobileStart";
 	public static final String Vue3Track = "Vue3Track";
+	/**
+	 * 消息
+	 */
+	public static final String Message = "Message";
 }

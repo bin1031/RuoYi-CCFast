@@ -777,7 +777,7 @@ public class WorkFlowBuessRole
 					}
 					else
 					{
-						throw new RuntimeException("@流程设计错误，请重写FEE，然后为节点(" + toNode.getName() + ")设置接受人员，详细请参考cc流程设计手册。");
+						throw new RuntimeException("@流程设计错误，请重写FEE，然后为节点(" + toNode.getNo() + "," + 	toNode.getName() + ",接收人规则:"+ toNode.getHisDeliveryWay().toString() + "," + toNode.getHisDeliveryWayText() + ")设置接受人员，详细请参考cc流程设计手册。");
 					}
 				}
 

@@ -83,7 +83,9 @@ public class Direction extends EntityMyPK
 		map.AddTBInt(DirectionAttr.ToNode, 0, "到节点", false, true);
 		map.AddTBString(DirectionAttr.ToNodeName, null, "到达节点名称", true, true, 0, 300, 300, false);
 		map.AddTBInt(DirectionAttr.GateWay, 0, "网关显示?", true, true);
-		map.AddTBString(DirectionAttr.Vertices, "", "路径数据", false, true, 0, 50, 200);
+		map.AddTBString(DirectionAttr.Vertices, "", "路径数据", false, true, 0, 200, 200);
+		map.AddTBString(DirectionAttr.FromPort, "", "出发点连接桩位置", false, true, 0, 50, 200);
+		map.AddTBString(DirectionAttr.ToPort, "", "到达点连接桩位置", false, true, 0, 50, 200);
 		map.AddTBInt(DirectionAttr.NodeType, 0, "ToNode类型0=工作,1=路由,2=抄送,3=子流程,4=结束", true, true);
 
 		map.AddTBString(DirectionAttr.Des, null, "描述", true, true, 0, 100, 0, false);

@@ -1309,10 +1309,30 @@ public class WorkNode
 			Executor = ""; //实际执行人
 			ExecutorName = ""; //  实际执行人名称
 			Emp emp = new Emp();
+			//判断是不是需要增加自动审核的意见
+			boolean isFWC = false;
+			if (nd.getFrmWorkCheckSta() == FrmWorkCheckSta.Enable)
+			{
+				FrmNodes frmNodes = new FrmNodes();
+				frmNodes.Retrieve(FrmNodeAttr.FK_Node, nd.getNodeID());
+				if (frmNodes.size() == 0) isFWC = true;
+				if(frmNodes.size()>=1)
+				{
+					Entity frmNode = frmNodes.Filter(FrmNodeAttr.IsEnableFWC, "1");
+					if(frmNode!=null) isFWC = true;
+				}
+
+			}
 			if (dt == null || dt.Rows.size() == 0)
 			{
 				if (nd.getHisWhenNoWorker() == true)
 				{
+					if(isFWC == true)
+					{
+						String tag = nd.getNodeID() + "_" + this.getWorkID() + "_" + this.getHisGenerWorkFlow().getFID() + "_" + WebUser.getNo();
+						Dev2Interface.WriteTrack(nd.getFlowNo(), nd.getNodeID(), nd.getName(), this.getWorkID(), this.getHisGenerWorkFlow().getFID(), nd.GetValStringByKey(NodeWorkCheckAttr.FWCDefInfo, "同意"), ActionType.AutoWorkCheck, tag,null,null);
+
+					}
 					this.AddToTrack(ActionType.Skip, this.getExecer(), this.getExecerName(), nd.getNodeID(), nd.getName(), bp.wf.Glo.multilingual("自动跳转(启用跳转规则,当没有找到处理人时)", "WorkNode", "system_error_jump_automatically_1", new String[0]), getNdFrom());
 					setNdFrom(nd);
 					continue;
@@ -1385,6 +1405,12 @@ public class WorkNode
 
 				if (isHave == true)
 				{
+					if (isFWC == true)
+					{
+						String tag = nd.getNodeID() + "_" + this.getWorkID() + "_" + this.getHisGenerWorkFlow().getFID() + "_" + Executor;
+						Dev2Interface.WriteTrack(nd.getFlowNo(), nd.getNodeID(), nd.getName(), this.getWorkID(), this.getHisGenerWorkFlow().getFID(), nd.GetValStringByKey(NodeWorkCheckAttr.FWCDefInfo, "同意"),
+								ActionType.AutoWorkCheck, tag, null, null, null, Executor, ExecutorName, Executor, ExecutorName);
+					}
 					/*如果发现了，当前人员包含处理人集合. */
 					this.AddToTrack(ActionType.Skip, Executor, ExecutorName, nd.getNodeID(), nd.getName(), bp.wf.Glo.multilingual("自动跳转(处理人就是发起人)", "WorkNode", "system_error_jump_automatically_2", new String[0]), getNdFrom());
 					//增加当前节点的处理人的GenerWorkerList
@@ -1446,6 +1472,12 @@ public class WorkNode
 
 				if (isHave == true)
 				{
+					if (isFWC == true)
+					{
+						String tag = nd.getNodeID() + "_" + this.getWorkID() + "_" + this.getHisGenerWorkFlow().getFID() + "_" + Executor;
+						Dev2Interface.WriteTrack(nd.getFlowNo(), nd.getNodeID(), nd.getName(), this.getWorkID(), this.getHisGenerWorkFlow().getFID(), nd.GetValStringByKey(NodeWorkCheckAttr.FWCDefInfo, "同意"),
+								ActionType.AutoWorkCheck, tag, null, null, null, Executor, ExecutorName, Executor, ExecutorName);
+					}
 					this.AddToTrack(ActionType.Skip, Executor, ExecutorName, nd.getNodeID(), nd.getName(), bp.wf.Glo.multilingual("自动跳转(操作人已经完成)", "WorkNode", "system_error_jump_automatically_3", new String[0]), getNdFrom());
 					//增加当前节点的处理人的GenerWorkerList
 					GenerWorkerList gwl = new GenerWorkerList();
@@ -1642,7 +1674,12 @@ public class WorkNode
 					}
 
 						///#endregion
-
+					if (isFWC == true)
+					{
+						String tag = nd.getNodeID() + "_" + this.getWorkID() + "_" + this.getHisGenerWorkFlow().getFID() + "_" + Executor;
+						Dev2Interface.WriteTrack(nd.getFlowNo(), nd.getNodeID(), nd.getName(), this.getWorkID(), this.getHisGenerWorkFlow().getFID(), nd.GetValStringByKey(NodeWorkCheckAttr.FWCDefInfo, "同意"),
+								ActionType.AutoWorkCheck, tag, null, null, null, Executor, ExecutorName, Executor, ExecutorName);
+					}
 					this.AddToTrack(ActionType.Skip, Executor, ExecutorName, nd.getNodeID(), nd.getName(), bp.wf.Glo.multilingual("自动跳转(操作人与上一步相同)", "WorkNode", "system_error_jump_automatically_2", new String[0]), getNdFrom());
 					//增加当前节点的处理人的GenerWorkerList
 					GenerWorkerList gwl = new GenerWorkerList();
@@ -1901,13 +1938,15 @@ public class WorkNode
 		{
 			for (Object key : this.SendHTOfTemp.keySet())
 			{
-				if (rptGe.getRow().containsKey(key) == true)
-				{
-					this.rptGe.getRow().SetValByKey(key.toString(), this.SendHTOfTemp.get(key) instanceof String ? (String)this.SendHTOfTemp.get(key) : null);
-				}
-				else
-				{
-					this.rptGe.getRow().put(key.toString(), this.SendHTOfTemp.get(key) instanceof String ? (String)this.SendHTOfTemp.get(key) : null);
+				if(DataType.IsNullOrEmpty(this.SendHTOfTemp.get(key)) == false){
+					if (rptGe.getRow().containsKey(key) == true)
+					{
+						this.rptGe.getRow().SetValByKey(key.toString(), this.SendHTOfTemp.get(key));
+					}
+					else
+					{
+						this.rptGe.getRow().put(key.toString(), this.SendHTOfTemp.get(key));
+					}
 				}
 			}
 		}
@@ -1962,7 +2001,7 @@ public class WorkNode
 
 		if (dirs0Cond.size() != 1)
 		{
-			throw new RuntimeException("err@流程设计错误:到达的节点，超过1个节点，没有设置方向条件.");
+			throw new RuntimeException("err@流程设计错误:当前节点[" + currNode.getName() + "]的到达的节点，超过1个节点，没有设置方向条件.");
 		}
 
 		int toNodeID = dirs0Cond.get(0).GetValIntByKey(DirectionAttr.ToNode);
@@ -3704,8 +3743,11 @@ public class WorkNode
 					dtCopy.MapDtlNo=toDtl.getNo();
 					dtCopy.setRefPK(String.valueOf(mywk.getOID()));
 					dtCopy.setOID(0);
-					dtCopy.Insert();
-
+					String sql=dtCopy.getSQLCache().Insert;
+					//缓存sql中存在当前从表时才执行
+					if(sql.contains(dtCopy.MapDtlNo)){
+						dtCopy.Insert();
+					}
 
 						///#region  复制从表单条 - 附件信息 - M2M- M2MM
 					if (toDtl.getItIsEnableAthM())
@@ -7238,7 +7280,7 @@ public class WorkNode
 			}
 		}
 		// 如果是连续多级主管模式，分为两种情况，先实现审批终点是角色的情况,另外一种通讯录模式没有实现
-		if(this.getHisNode().getHisDeliveryWay() == DeliveryWay.ByMLeaderRole)
+		/*if(this.getHisNode().getHisDeliveryWay() == DeliveryWay.ByMLeader0)
 		{
 			//如果当前还有队列，生成待办列表，退出
 			String findLeader = "SELECT Leader as FK_Emp FROM Port_Emp WHERE No='" + WebUser.getNo() + "'";
@@ -7324,7 +7366,7 @@ public class WorkNode
 			}
 
 			//如果是最后一个节点，发送即可
-		}
+		}*/
 		//如果是协作模式节点, 就判断当前的队列人员是否走完.
 		if (this.getTodolistModel() == TodolistModel.Teamup)
 		{
@@ -8252,7 +8294,7 @@ public class WorkNode
 
 			Log.DebugWriteError(Arrays.toString(ex.getStackTrace()));
 
-			throw new RuntimeException(ex.getMessage());
+			throw new RuntimeException(ex.getMessage() + " StackTrace=" + ex.getStackTrace()[0].toString());
 			//throw new Exception(ex.Message + "  tech@info:" + ex.getStackTrace());
 		}
 	}

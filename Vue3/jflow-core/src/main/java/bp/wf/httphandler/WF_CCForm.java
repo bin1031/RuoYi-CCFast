@@ -2401,9 +2401,9 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             }
 
             //如果是新建，并且里面是ForFID的模式.
-            if (mdtl.getDtlOpenType() == DtlOpenType.ForFID) {
-                dtl.setFID(Long.parseLong(dtlRefPKVal));
-            }
+            // if (mdtl.getDtlOpenType() == DtlOpenType.ForFID) {
+                // dtl.setFID(Long.parseLong(dtlRefPKVal));
+            // }
             dtl.setRec(WebUser.getNo());
             dtl.SetValByKey("Idx", idx);
             if (oid == 0) {

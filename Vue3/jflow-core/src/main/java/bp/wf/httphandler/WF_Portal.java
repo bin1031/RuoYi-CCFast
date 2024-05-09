@@ -38,6 +38,85 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 
 		return pageID;
 	}
+	/// <summary>
+	/// 用于切换部门登陆,去掉了切换组织概念.
+	/// </summary>
+	/// <returns></returns>
+	public String My_Depts() throws Exception {
+		bp.port.Emp myemp = new bp.port.Emp(WebUser.getUserID());
+
+		DeptEmp de = new DeptEmp();
+		de.setMyPK(myemp.getDeptNo() + "_" + myemp.getNo());
+		int i = de.RetrieveFromDBSources();
+		if (i == 0)
+		{
+			de.SetValByKey("FK_Emp", myemp.getNo());
+			de.SetValByKey("FK_Dept", myemp.getDeptNo());
+			de.SetValByKey("DeptName", myemp.getDeptText());
+			if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
+				de.SetValByKey("OrgNo", WebUser.getOrgNo());
+			de.Insert();
+		}
+
+		String sql = "";
+		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+			sql = "SELECT a.No,a.Name FROM Port_Dept a,  Port_DeptEmp b WHERE a.No=b.FK_Dept AND b.FK_Emp ='" + WebUser.getNo() + "' ";
+		else
+		{
+			//更新组织结构.
+			if (WebUser.getIsAdmin() == true)
+				DBAccess.RunSQL("update port_deptemp d, port_dept p set d.OrgNo = p.OrgNo  where d.FK_Dept=p.no");
+
+			sql = "SELECT a.No,a.Name, c.No AS OrgNo,c.Name AS OrgName  FROM Port_Dept a, Port_DeptEmp b, Port_Org c WHERE a.No=b.FK_Dept AND c.No=a.OrgNo AND b.FK_Emp ='" + WebUser.getNo() + "' ";
+		}
+
+
+
+		DataTable dt = DBAccess.RunSQLReturnTable(sql);
+		if (SystemConfig.getAppCenterDBFieldCaseModel() != FieldCaseModel.None)
+		{
+			if (CCBPMRunModel.Single == SystemConfig.getCCBPMRunModel())
+			{
+				dt.Columns.get(0).ColumnName = "No";
+				dt.Columns.get(1).ColumnName = "Name";
+			}
+			else
+			{
+				dt.Columns.get(0).ColumnName = "No";
+				dt.Columns.get(1).ColumnName = "Name";
+				dt.Columns.get(2).ColumnName = "OrgNo";
+				dt.Columns.get(3).ColumnName = "OrgName";
+			}
+		}
+
+		// 增加当前登陆部门的标识.
+		dt.Columns.Add("Note");
+		for (DataRow dr : dt.Rows)
+		{
+			String deptNo = dr.getValue(0).toString();
+			if (WebUser.getDeptNo().equals(deptNo) == true)
+				dr.setValue("Note","当前登陆部门");
+			else
+				dr.setValue("Note", "无");
+		}
+
+		return Json.ToJson(dt);
+	}
+	public String Change_Dept() throws Exception {
+		String deptNo = this.getRefNo();
+
+		// 换掉主部门.
+		WebUser.ChangeMainDept(WebUser.getNo(), deptNo);
+
+		// 初始化实例.
+		Emp emp = new Emp(WebUser.getNo());
+
+		// 登陆.
+		WebUser.SignInOfGener(emp, "CH", false, false);
+
+		return "切换成功.";
+
+	}
 	/** 
 	 初始化
 	 

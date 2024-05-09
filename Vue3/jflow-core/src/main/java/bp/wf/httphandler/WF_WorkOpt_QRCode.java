@@ -198,7 +198,7 @@ public class WF_WorkOpt_QRCode extends bp.difference.handler.DirectoryPageBase
 	 */
 	public final String GenerCode_Init_Vue3()
 	{
-		String url = bp.difference.SystemConfig.getHostURLVue3() + "/#/ScanGuide?WorkID=" + this.getWorkID() + "&FK_Node=" + this.getNodeID() + "&FK_Flow=" + this.getFlowNo();
+		String url = bp.difference.SystemConfig.getHostURLVue3() + "/#/CCMobile/ScanGuide?WorkID=" + this.getWorkID() + "&FK_Node=" + this.getNodeID() + "&FK_Flow=" + this.getFlowNo();
 		String tempPath = bp.difference.SystemConfig.getPathOfTemp();
 
 		String fileName =  this.getFK_Flow() + ".png";
@@ -210,7 +210,7 @@ public class WF_WorkOpt_QRCode extends bp.difference.handler.DirectoryPageBase
 		return url;
 	}
 	public final String ScanGuide_Init_Vue3() throws Exception {
-		if(DataType.IsNullOrEmpty(this.getNodeID())){
+		if(this.getNodeID() == 0){
 			return ScanGuide_Init_Dict();
 		}
 		NodeExt ne = new NodeExt(this.getNodeID());
@@ -281,7 +281,7 @@ public class WF_WorkOpt_QRCode extends bp.difference.handler.DirectoryPageBase
 		}
 		String token = bp.wf.Dev2Interface.Port_GenerToken();
 
-		return "url@/WF/CCBill/MyDictFrameWork.htm?WorkID=" + this.getWorkID() + "&FrmID=" + this.getFrmID() + "&Token=" + token;
+		return "url@/WF/CCBill/MyDictFrameWork.htm?MethodNo=" + this.GetRequestVal("MethodNo") + "&WorkID=" + this.getWorkID() + "&FrmID=" + this.getFrmID() +"&MenuNo="+this.GetRequestVal("MenuNo")+ "&Token=" + token;
 	}
 
 	private void HuiQian_AddGuest(long workid, int fk_node) throws Exception {

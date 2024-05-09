@@ -218,7 +218,7 @@ public class FindWorker
 			ps.Add("FK_Node", town.getHisNode().getNodeID());
 			ps.SQL = "SELECT FK_Emp FROM WF_NodeEmp WHERE FK_Node=" + dbStr + "FK_Node ORDER BY FK_Emp";
 			dt = DBAccess.RunSQLReturnTable(ps);
-			if (dt.Rows.size() == 0)
+			if (dt.Rows.size() == 0 && town.getHisNode().getHisWhenNoWorker() == false)
 			{
 				throw new RuntimeException("@流程设计错误:下一个节点(" + town.getHisNode().getName() + ")没有绑定工作人员 . ");
 			}
@@ -318,6 +318,8 @@ public class FindWorker
 		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.BySelected
 				|| town.getHisNode().getHisDeliveryWay() == DeliveryWay.BySelectedForPrj
 				|| town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByFEE
+				|| town.getHisNode().getHisDeliveryWay() == DeliveryWay.PreplaceWokerFix
+				|| town.getHisNode().getHisDeliveryWay() == DeliveryWay.PreplaceWokerFree
 					|| town.getHisNode().getHisDeliveryWay() == DeliveryWay.BySelected_2)
 		{
 			ps = new Paras();
@@ -365,7 +367,7 @@ public class FindWorker
 					}
 					else
 					{
-						throw new RuntimeException("@流程设计错误，请重写FEE，然后为节点(" + town.getHisNode().getName() + ")设置接受人员，详细请参考cc流程设计手册。");
+						throw new RuntimeException("@流程设计错误，请重写FEE，然后为节点(" + town.getHisNode().getNo() + "," + 	town.getHisNode().getName() + ",接收人规则:"+ town.getHisNode().getHisDeliveryWay().toString() + "," + town.getHisNode().getHisDeliveryWayText() + ")设置接受人员，详细请参考cc流程设计手册。");
 					}
 				}
 
@@ -746,7 +748,7 @@ public class FindWorker
 				depts = "'" + depts.replace(",", "','") + "'";
 			}
 
-			if (DataType.IsNullOrEmpty(depts) == true)
+			if (DataType.IsNullOrEmpty(depts) == true && town.getHisNode().getHisWhenNoWorker() == false)
 			{
 				throw new RuntimeException("@您设置的接受人规则是按照表单指定的部门字段，没有选择部门");
 			}
@@ -883,7 +885,7 @@ public class FindWorker
 
 
 				///#region 按角色智能计算, 还是集合模式.
-			if (toNode.getDeliveryStationReqEmpsWay() == 0)
+			if (toNode.getDeliveryStationReqEmpsWay() == 0 && town.getHisNode().getHisWhenNoWorker() == false)
 			{
 				String deptNo = getWebUser().DeptNo;
 				dt = WorkFlowBuessRole.FindWorker_GetEmpsByDeptAI(stas, deptNo);
@@ -1023,7 +1025,7 @@ public class FindWorker
 			ps.Add("FK_Node", this.town.getHisNode().getNodeID());
 			ps.SQL = "SELECT A.No,A.Name FROM Port_Emp A,Port_DeptEmp B WHERE A.No=B.FK_Emp AND B.FK_Dept IN(SELECT FK_dept FROM WF_NodeDept WHERE FK_Node =" + dbStr + "FK_Node)";
 			dt = DBAccess.RunSQLReturnTable(ps);
-			if (dt.Rows.size() == 0)
+			if (dt.Rows.size() == 0 && town.getHisNode().getHisWhenNoWorker() == false)
 			{
 				throw new RuntimeException("err@按照 [按绑定的部门计算] 计算接收人的时候出现错误，没有找到人，请检查节点绑定的部门下的人员.");
 			}
@@ -1089,8 +1091,7 @@ public class FindWorker
 
 			///#endregion
 
-
-			///#region 56.发送人上级部门的负责人.
+		///#region 56.按照指定的部门集合与节点设置角色交集计算.
 		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByStationSpecDepts)
 		{
 			Node nd = town.getHisNode();
@@ -1102,8 +1103,7 @@ public class FindWorker
 				//如果只有一个部门.
 				String deptNo = dtDepts.Rows.get(0).getValue(0).toString();
 
-
-					///#region 判断递归模式. 0=递归并累加,递归到根节点,并把找到的人累加起来.
+				///#region 判断递归模式. 0=递归并累加,递归到根节点,并把找到的人累加起来.
 				if (dgModel == 0)
 				{
 					DataTable dtEmps = new DataTable(); //定义容器.
@@ -1129,17 +1129,16 @@ public class FindWorker
 					}
 
 					//判断是否有此数据.
-					if (dtEmps.Rows.size() == 0)
+					if (dtEmps.Rows.size() == 0 && town.getHisNode().getHisWhenNoWorker() == false)
 					{
 						throw new RuntimeException("err@到达节点[" + this.town.getHisNode().getName() + "],接受人规则是[按照指定的部门集合与节点设置角色交集计算],没有获得接受人.");
 					}
 					return dtEmps;
 				}
 
-					///#endregion 判断递归模式. 0=递归并累加,递归到根节点,并把找到的人累加起来.
+				///#endregion 判断递归模式. 0=递归并累加,递归到根节点,并把找到的人累加起来.
 
-
-					///#region 判断递归模式. 1=递归不累加,向根节点递归,如果找到人,就不在递归了.
+				///#region 判断递归模式. 1=递归不累加,向根节点递归,如果找到人,就不在递归了.
 				if (dgModel == 1)
 				{
 					while (true)
@@ -1162,10 +1161,9 @@ public class FindWorker
 					}
 				}
 
-					///#endregion 判断递归模式.1=递归不累加,向根节点递归,如果找到人,就不在递归了.
+				///#endregion 判断递归模式.1=递归不累加,向根节点递归,如果找到人,就不在递归了.
 
-
-					///#region 判断递归模式. 2=不递归, 仅仅按照指定的部门寻找.
+				///#region 判断递归模式. 2=不递归, 仅仅按照指定的部门寻找.
 				if (dgModel == 2)
 				{
 					String mysql = " SELECT FK_Emp FROM Port_DeptEmpStation A,WF_NodeStation B WHERE A.FK_Station=B.FK_Station AND B.FK_Node=" + nd.getNodeID() + " AND A.FK_Dept='" + deptNo + "'";
@@ -1174,7 +1172,7 @@ public class FindWorker
 					{
 						mysql = " SELECT FK_Emp FROM Port_DeptEmp A,WF_NodeStation B WHERE A.StationNo=B.FK_Station AND B.FK_Node=" + nd.getNodeID() + " AND A.FK_Dept='" + deptNo + "'";
 						dt = DBAccess.RunSQLReturnTable(mysql);
-						if (dt.Rows.size() == 0)
+						if (dt.Rows.size() == 0 && town.getHisNode().getHisWhenNoWorker() == false)
 						{
 							throw new RuntimeException("err@到达节点[" + this.town.getHisNode().getName() + "],接受人规则是[按照指定的部门集合与节点设置角色交集计算],没有获得接受人.");
 						}
@@ -1183,21 +1181,21 @@ public class FindWorker
 					return dt;
 				}
 
-					///#endregion 判断递归模式.2=不递归, 仅仅按照指定的部门寻找.
+				///#endregion 判断递归模式.2=不递归, 仅仅按照指定的部门寻找.
 			}
 
 			String sqlStations = "SELECT FK_Station FROM WF_NodeStation WHERE FK_Node=" + nd.getNodeID();
 			//获得两个的交集.
 			String mysql1 = " SELECT FK_Emp FROM Port_DeptEmpStation WHERE FK_Station IN(" + sqlStations + ") AND FK_Dept IN (" + sqlDepts + ")";
 			dt = DBAccess.RunSQLReturnTable(mysql1);
-			if (dt.Rows.size() == 0)
+			if (dt.Rows.size() == 0 && town.getHisNode().getHisWhenNoWorker() == false)
 			{
 				throw new RuntimeException("err@到达节点[" + this.town.getHisNode().getName() + "],接受人规则是[按照指定的部门集合与节点设置角色交集计算],没有获得接受人.");
 			}
 			return dt;
 		}
 
-			///#endregion 按照指定的角色集合与部门的交集计算
+		///#endregion 按照指定的角色集合与部门的交集计算
 
 
 
@@ -1219,7 +1217,7 @@ public class FindWorker
 					if (dt.Rows.size() == 0)
 					{
 						deptNo = DBAccess.RunSQLReturnStringIsNull("SELECT ParentNo FROM Port_Dept WHERE No='" + deptNo + "'",null).toString();
-						if (deptNo == null || deptNo.equals("0") == true)
+						if ((deptNo == null || deptNo.equals("0") == true) && town.getHisNode().getHisWhenNoWorker() == false)
 						{
 							throw new RuntimeException("err@到达节点[" + this.town.getHisNode().getName() + "],接受人规则是[按照指定的角色集合与节点设置部门交集计算],没有获得接受人.");
 						}
@@ -1341,7 +1339,7 @@ public class FindWorker
 				/*从上次发送设置的地方查询. */
 				SelectAccpers sas = new SelectAccpers();
 				int i = sas.QueryAccepterPriSetting(this.town.getHisNode().getNodeID());
-				if (i == 0)
+				if (i == 0 && town.getHisNode().getHisWhenNoWorker() == false)
 				{
 					GenerWorkFlow gwf = new GenerWorkFlow(this.WorkID);
 					if (DataType.IsNullOrEmpty(toNode.getDeliveryParas()) == true)
@@ -1439,7 +1437,7 @@ public class FindWorker
 				//执行POST
 				postData = bp.tools.PubGlo.HttpPostConnect(apiHost, bp.tools.Json.ToJson(bodyJson),"POST",true);
 
-				if (Objects.equals(postData, "[]") || Objects.equals(postData, "") || postData == null)
+				if ((Objects.equals(postData, "[]") || Objects.equals(postData, "") || postData == null) && town.getHisNode().getHisWhenNoWorker() == false)
 				{
 					throw new RuntimeException("节点" + town.getHisNode().getNodeID() + "_" + town.getHisNode().getName() + "设置的WebAPI接口返回的数据出错，请检查接口返回值。");
 				}
@@ -1450,7 +1448,7 @@ public class FindWorker
 			else
 			{ //如果没有参数
 				postData = bp.tools.PubGlo.HttpPostConnect(apiUrl, "", "GET", false);
-				if (Objects.equals(postData, "[]") || Objects.equals(postData, "") || postData == null)
+				if ((Objects.equals(postData, "[]") || Objects.equals(postData, "") || postData == null) && town.getHisNode().getHisWhenNoWorker() == false)
 				{
 					throw new RuntimeException("节点" + town.getHisNode().getNodeID() + "_" + town.getHisNode().getName() + "设置的WebAPI接口返回的数据出错，请检查接口返回值。");
 				}
@@ -1584,23 +1582,10 @@ public class FindWorker
 		///#region 发送连续多级主管 - 指定角色模式 模式分为两种情况，先实现审批终点是角色的情况,另外一种通讯录模式没有实现
 		//ByMLeaderRole
 
-		if(town.getHisNode().getHisDeliveryWay()== DeliveryWay.ByMLeaderRole)
+		if(town.getHisNode().getHisDeliveryWay()== DeliveryWay.ByMLeader0)
 		{
-			//当前人员身份 sf
-			Hashtable sf = GetEmpDeptBySFModel();
-			empNo = sf.get("EmpNo").toString();
-			sql = "SELECT Leader as FK_Emp FROM Port_Emp WHERE No='" + empNo + "'";
-			dt = DBAccess.RunSQLReturnTable(sql);
-			String stringLeader= dt.Rows.get(0).getValue(0).toString();
-			boolean isNoLeader=DataType.IsNullOrEmpty(stringLeader);
-			if(isNoLeader)
-				throw new Exception("请设置您的直属领导。");
-			else
-				return dt;
-
-
+			return ByMLeader0();
 		}
-
 
 		/* 如果执行节点 与 接受节点角色集合一致 */
 		String currGroupStaNDs = this.currWn.getHisNode().getGroupStaNDs();
@@ -1640,7 +1625,7 @@ public class FindWorker
 			ps.Add("FK_Dept", empDept);
 
 			dt = DBAccess.RunSQLReturnTable(ps);
-			if (dt.Rows.size() == 0)
+			if (dt.Rows.size() == 0 && town.getHisNode().getHisWhenNoWorker() == false)
 			{
 				NodeStations nextStations = town.getHisNode().getNodeStations();
 				if (nextStations.size() == 0)
@@ -1763,7 +1748,218 @@ public class FindWorker
 
 			///#endregion  按照角色来执行。
 }
+	/// <summary>
+	/// 连续多级主管.
+	/// </summary>
+	/// <returns></returns>
+	/// <exception cref="Exception"></exception>
+	private DataTable ByMLeader0() throws Exception {
+		DataTable dt = new DataTable();
+		dt.Columns.Add(new DataColumn("No", String.class));
+		dt.Columns.Add(new DataColumn("Name", String.class));
 
+		Node toNode = this.town.getHisNode();
+
+		//如果是多人处理规则，必须配置队列模式，这里强制修改。
+		if (toNode.getTodolistModel() != TodolistModel.Order)
+		{
+			toNode.setTodolistModel(TodolistModel.Order);
+			toNode.Update();
+			// throw new Exception("err@节点["+toNode.Name+"]连续多级主管审批，配置的接收人规则必须是");
+		}
+
+		//获取当前节点绑定的岗位.
+		NodeStations nds = new NodeStations();
+		nds.Retrieve("FK_Node", toNode.getNodeID());
+
+		//假定身份是当前人员.
+		String fromUserNo = WebUser.getNo();
+
+    //  #region  判断0: 没有任何配置,就直接找他的领导,一直找到头
+		if (toNode.GetParaInt("JiBieModel") == 0 && nds.size() == 0)
+		{
+
+			for (int i = 0; i < 100; i++)
+			{
+				String leader = DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Emp WHERE No='" + fromUserNo + "'");
+				//没有直属领导就到，部门领导去找.
+				if (DataType.IsNullOrEmpty(leader) == true)
+					leader = DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Dept WHERE No IN (SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Dept='" + fromUserNo + "') AND Port_Dept.Leader IS  Not null  ");
+
+				if (leader == null)
+				{
+					Emp emp = new Emp(fromUserNo);
+					throw new Exception("err@组织结构配置不完善,没有为[" + emp.getNo() + "," + emp.getName() + "] 配置他的直属领导或部门领导.");
+				}
+
+				Emp empLeader = new Emp(leader);
+
+				//增加到里面.
+				DataRow dr = dt.NewRow();
+				dr.setValue(0,empLeader.getNo());
+				dr.setValue(1,empLeader.getName());
+				dt.Rows.add(dr);
+				fromUserNo = leader;  //设置当前的人员.
+
+				//判断是否是最高部门？
+				Dept dept = new Dept(empLeader.getDeptNo());
+				if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+				{
+					if (dept.getParentNo().equals("0") == true)
+						break;
+				}
+				else
+				{
+					if (dept.getNo().equals(WebUser.getOrgNo()) == true)
+						break;
+				}
+			}
+		}
+      //#endregion 判断0: 没有任何配置,就直接找他的领导,一直找到头
+
+     // #region  判断1: 仅仅配置岗位的情况.
+		if (toNode.GetParaInt("JiBieModel") == 0 && nds.size() != 0)
+		{
+			for (int i = 0; i < 100; i++)
+			{
+				String leader = DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Emp WHERE No='" + fromUserNo + "'");
+				//没有直属领导就到，部门领导去找.
+				if (DataType.IsNullOrEmpty(leader) == true)
+					leader = DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Dept WHERE No IN (SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Dept='" + fromUserNo + "') AND Port_Dept.Leader IS  Not null  ");
+
+				if (leader == null)
+				{
+					Emp emp = new Emp(fromUserNo);
+					throw new Exception("err@组织结构配置不完善,没有为[" + emp.getNo()  + "," + emp.getName() + "] 配置他的直属领导或部门领导.");
+				}
+
+				Emp empLeader = new Emp(leader);
+
+				//增加到里面.
+				DataRow dr = dt.NewRow();
+				dr.setValue(0,empLeader.getNo());
+				dr.setValue(1,empLeader.getName());
+				dt.Rows.add(dr);
+				fromUserNo = leader;  //设置当前的人员.
+
+				//判断是否是最高部门？
+				Dept dept = new Dept(empLeader.getDeptNo());
+				if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+				{
+					if (dept.getParentNo().equals("0") == true)
+						break;
+				}
+				else
+				{
+					if (dept.getNo().equals(WebUser.getOrgNo()) == true)
+						break;
+				}
+
+
+				//判断当前人员是否拥有岗位？
+				String sql = "SELECT * FROM Port_DeptEmpStation A, WF_NodeStation B WHERE A.FK_Station=B.FK_Station AND A.FK_Emp='" + leader + "' AND B.FK_Node=" + toNode.getNodeID();
+				if (DBAccess.RunSQLReturnTable(sql).Rows.size() != 0)
+					break;
+			}
+		}
+     // #endregion 判断1: 仅仅配置岗位的情况
+
+      //#region  判断2: 仅仅配置级别的情况.
+		if (toNode.GetParaInt("JiBieModel") == 1 && nds.size() == 0)
+		{
+			for (int i = 0; i <= toNode.GetParaInt("JiBieLevel"); i++)
+			{
+				String leader = DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Emp WHERE No='" + fromUserNo + "'");
+				//没有直属领导就到，部门领导去找.
+				if (DataType.IsNullOrEmpty(leader) == true)
+					leader = DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Dept WHERE No IN (SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Dept='" + fromUserNo + "') AND Port_Dept.Leader IS  Not null  ");
+
+				if (leader == null)
+				{
+					Emp emp = new Emp(fromUserNo);
+					throw new Exception("err@组织结构配置不完善,没有为[" + emp.getNo() + "," + emp.getName() + "] 配置他的直属领导或部门领导.");
+				}
+
+				Emp empLeader = new Emp(leader);
+				//增加到里面.
+				DataRow dr = dt.NewRow();
+				dr.setValue(0,empLeader.getNo());
+				dr.setValue(1,empLeader.getName());
+				dt.Rows.add(dr);
+
+				fromUserNo = leader;  //设置当前的人员.
+
+				//判断是否是最高部门？
+				Dept dept = new Dept(empLeader.getDeptNo());
+				if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+				{
+					if (dept.getParentNo().equals("0") == true)
+						break;
+				}
+				else
+				{
+					if (dept.getNo().equals(WebUser.getOrgNo()) == true)
+						break;
+				}
+			}
+		}
+      //#endregion 判断2: 仅仅配置级别的情况
+
+      //#region  判断3: 配置级别+岗位.
+		if (toNode.GetParaInt("JiBieModel") == 1 && nds.size() != 0)
+		{
+			for (int i = 0; i <= toNode.GetParaInt("JiBieLevel"); i++)
+			{
+				String leader = DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Emp WHERE No='" + fromUserNo + "'");
+				//没有直属领导就到，部门领导去找.
+				if (DataType.IsNullOrEmpty(leader) == true)
+					leader = DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Dept WHERE No IN (SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Dept='" + fromUserNo + "') AND Port_Dept.Leader IS  Not null  ");
+
+				if (leader == null)
+				{
+					Emp emp = new Emp(fromUserNo);
+					throw new Exception("err@组织结构配置不完善,没有为[" + emp.getNo() + "," + emp.getName() + "] 配置他的直属领导或部门领导.");
+				}
+
+				Emp empLeader = new Emp(leader);
+				//增加到里面.
+				DataRow dr = dt.NewRow();
+				dr.setValue(0,empLeader.getNo());
+				dr.setValue(1,empLeader.getName());
+				dt.Rows.add(dr);
+
+				fromUserNo = leader;  //设置当前的人员.
+
+
+				//判断是否是最高部门？
+				Dept dept = new Dept(empLeader.getDeptNo());
+				if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+				{
+					if (dept.getParentNo().equals("0") == true)
+						break;
+				}
+				else
+				{
+					if (dept.getNo().equals(WebUser.getOrgNo()) == true)
+						break;
+				}
+
+				//判断当前人员是否拥有岗位？
+				String sql = "SELECT * FROM Port_DeptEmpStation A, WF_NodeStation B WHERE A.FK_Station=B.FK_Station AND A.FK_Emp='" + leader + "' AND B.FK_Node=" + toNode.getNodeID();
+				if (DBAccess.RunSQLReturnTable(sql).Rows.size() != 0)
+					break;
+
+			}
+		}
+      //#endregion 判断2: 仅仅配置级别的情况
+
+		//如果是去掉最后一个接受人.
+		if (toNode.GetValIntByKey("CutEnderEmp") == 1 && dt.Rows.size() >= 2)
+		{
+			dt.Rows.remove(dt.Rows.get(dt.Rows.size() - 1));
+		}
+		return dt;
+	}
 	/// <summary>
 	/// 根据部门编号获得
 	/// </summary>

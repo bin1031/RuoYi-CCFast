@@ -3,19 +3,19 @@ package bp.wf;
 import bp.da.*;
 import bp.en.*;
 
-/** 
+/**
  轨迹
 */
 public class Track extends bp.en.Entity
 {
 
 		///#region 基本属性.
-	/** 
+	/**
 	 表单数据
 	*/
 	public String FrmDB = null;
 	public String WriteDB = null;
-	/** 
+	/**
 	 主键值
 	*/
 	public final String getMyPK()  {
@@ -40,7 +40,7 @@ public class Track extends bp.en.Entity
 
 
 		///#region 字段属性.
-	/** 
+	/**
 	 节点从
 	*/
 	public final int getNDFrom()  {
@@ -50,7 +50,7 @@ public class Track extends bp.en.Entity
 	 {
 		this.SetValByKey(TrackAttr.NDFrom, value);
 	}
-	/** 
+	/**
 	 节点到
 	*/
 	public final int getNDTo()  {
@@ -60,7 +60,7 @@ public class Track extends bp.en.Entity
 	 {
 		this.SetValByKey(TrackAttr.NDTo, value);
 	}
-	/** 
+	/**
 	 从人员
 	*/
 	public final String getEmpFrom()  {
@@ -70,7 +70,7 @@ public class Track extends bp.en.Entity
 	 {
 		this.SetValByKey(TrackAttr.EmpFrom, value);
 	}
-	/** 
+	/**
 	 到人员
 	*/
 	public final String getEmpTo()  {
@@ -80,7 +80,7 @@ public class Track extends bp.en.Entity
 	 {
 		this.SetValByKey(TrackAttr.EmpTo, value);
 	}
-	/** 
+	/**
 	 参数数据.
 	*/
 	public final String getTag()  {
@@ -90,7 +90,7 @@ public class Track extends bp.en.Entity
 	 {
 		this.SetValByKey(TrackAttr.Tag, value);
 	}
-	/** 
+	/**
 	 记录日期
 	*/
 	public final String getRDT()  {
@@ -100,7 +100,7 @@ public class Track extends bp.en.Entity
 	 {
 		this.SetValByKey(TrackAttr.RDT, value);
 	}
-	/** 
+	/**
 	 fid
 	*/
 	public final long getFID()  {
@@ -110,7 +110,7 @@ public class Track extends bp.en.Entity
 	 {
 		this.SetValByKey(TrackAttr.FID, value);
 	}
-	/** 
+	/**
 	 工作ID
 	*/
 	public final long getWorkID()  {
@@ -120,7 +120,7 @@ public class Track extends bp.en.Entity
 	 {
 		this.SetValByKey(TrackAttr.WorkID, value);
 	}
-	/** 
+	/**
 	 CWorkID
 	*/
 	public final long getCWorkID()  {
@@ -130,7 +130,7 @@ public class Track extends bp.en.Entity
 	 {
 		this.SetValByKey(TrackAttr.CWorkID, value);
 	}
-	/** 
+	/**
 	 活动类型
 	*/
 	public final ActionType getHisActionType() {
@@ -140,11 +140,11 @@ public class Track extends bp.en.Entity
 	 {
 		this.SetValByKey(TrackAttr.ActionType, value.getValue());
 	}
-	/** 
+	/**
 	 获取动作文本
-	 
+
 	 param at
-	 @return 
+	 @return
 	*/
 	public static String GetActionTypeT(ActionType at)
 	{
@@ -190,6 +190,8 @@ public class Track extends bp.en.Entity
 				return "抄送";
 			case WorkCheck:
 				return "审核";
+			case AutoWorkCheck:
+				return "自动审核";
 			case ForwardAskfor:
 				return "加签发送";
 			case AskforHelp:
@@ -214,7 +216,7 @@ public class Track extends bp.en.Entity
 				return "信息" + at.toString();
 		}
 	}
-	/** 
+	/**
 	 活动名称
 	*/
 	public final String getActionTypeText()  {
@@ -224,7 +226,7 @@ public class Track extends bp.en.Entity
 	 {
 		this.SetValByKey(TrackAttr.ActionTypeText, value);
 	}
-	/** 
+	/**
 	 节点数据
 	*/
 	public final String getNodeData()  {
@@ -234,7 +236,7 @@ public class Track extends bp.en.Entity
 	 {
 		this.SetValByKey(TrackAttr.NodeData, value);
 	}
-	/** 
+	/**
 	 实际执行人
 	*/
 	public final String getExer()  {
@@ -244,7 +246,7 @@ public class Track extends bp.en.Entity
 	 {
 		this.SetValByKey(TrackAttr.Exer, value);
 	}
-	/** 
+	/**
 	 审核意见
 	*/
 	public final String getMsg()  {
@@ -254,13 +256,13 @@ public class Track extends bp.en.Entity
 	 {
 		this.SetValByKey(TrackAttr.Msg, value);
 	}
-	/** 
+	/**
 	 消息
 	*/
 	public final String getMsgHtml() throws Exception {
 		return this.GetValHtmlStringByKey(TrackAttr.Msg);
 	}
-	/** 
+	/**
 	 人员到
 	*/
 	public final String getEmpToT()  {
@@ -270,7 +272,7 @@ public class Track extends bp.en.Entity
 	 {
 		this.SetValByKey(TrackAttr.EmpToT, value);
 	}
-	/** 
+	/**
 	 人员从
 	*/
 	public final String getEmpFromT()  {
@@ -280,7 +282,7 @@ public class Track extends bp.en.Entity
 	 {
 		this.SetValByKey(TrackAttr.EmpFromT, value);
 	}
-	/** 
+	/**
 	 节点从
 	*/
 	public final String getNDFromT()  {
@@ -290,7 +292,7 @@ public class Track extends bp.en.Entity
 	 {
 		this.SetValByKey(TrackAttr.NDFromT, value);
 	}
-	/** 
+	/**
 	 节点到
 	*/
 	public final String getNDToT()  {
@@ -351,14 +353,14 @@ public class Track extends bp.en.Entity
 		this.set_enMap(map);
 		return this.get_enMap();
 	}
-	/** 
+	/**
 	 轨迹
 	*/
 	public Track()  {
 	}
-	/** 
+	/**
 	 轨迹
-	 
+
 	 param flowNo 流程编号
 	 param mypk 主键
 	*/
@@ -372,9 +374,9 @@ public class Track extends bp.en.Entity
 		}
 		this.getRow().LoadDataTable(dt, dt.Rows.get(0));
 	}
-	/** 
+	/**
 	 创建track.
-	 
+
 	 param fk_flow 流程编号
 	*/
 	public static void CreateOrRepairTrackTable(String fk_flow) throws Exception {
@@ -435,7 +437,7 @@ public class Track extends bp.en.Entity
 
 	/**
 	 插入
-	 
+
 	 param mypk
 	*/
 	public final void DoInsert(long mypk)throws Exception
@@ -615,10 +617,10 @@ public class Track extends bp.en.Entity
 			DBAccess.RunSQL(ps);
 		}
 	}
-	/** 
+	/**
 	 增加授权人
-	 
-	 @return 
+
+	 @return
 	*/
 	@Override
 	protected boolean beforeInsert() throws Exception {

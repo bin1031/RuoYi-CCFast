@@ -518,7 +518,7 @@ public class Selector extends Entity
 			ds.Tables.add(dt);
 
 			//人员.
-			sql = "SELECT distinct a." + bp.sys.base.Glo.getUserNo() + ", a.Name, a.FK_Dept FROM Port_Emp a, WF_NodeDept b, WF_PrjEmp C WHERE a.FK_Dept=b.FK_Dept  AND A." + bp.sys.base.Glo.getUserNoWhitOutAS() + "=C.FK_Emp  AND B.FK_Node=" + nodeID + " AND C.FK_Prj='" + en.GetValStrByKey("PrjNo") + "'  ORDER BY a.Idx ";
+			sql = "SELECT distinct a." + bp.sys.base.Glo.getUserNo() + ", a.Name, a.FK_Dept FROM Port_Emp a, WF_NodeDept b, WF_PrjEmp C WHERE a.FK_Dept=b.FK_Dept  AND A.No=C.FK_Emp  AND B.FK_Node=" + nodeID + " AND C.FK_Prj='" + en.GetValStrByKey("PrjNo") + "'  ORDER BY a.Idx ";
 			dtEmp = DBAccess.RunSQLReturnTable(sql);
 			ds.Tables.add(dtEmp);
 			dtEmp.setTableName("Emps");
@@ -612,7 +612,7 @@ public class Selector extends Entity
 		}
 		else
 		{
-			sql = "SELECT distinct a." + bp.sys.base.Glo.getUserNo() + ",a.Name, a.FK_Dept FROM Port_Emp a,  WF_NodeStation b, Port_DeptEmpStation c WHERE a." + bp.sys.base.Glo.getUserNo() + "=c.FK_Emp AND C.FK_Dept='" + WebUser.getDeptNo() + "' AND B.FK_Station=C.FK_Station AND b.FK_Node=" + nodeID + "  ORDER BY A.Idx";
+			sql = "SELECT distinct a." + bp.sys.base.Glo.getUserNo() + ",a.Name, a.FK_Dept FROM Port_Emp a,  WF_NodeStation b, Port_DeptEmpStation c WHERE a.No=c.FK_Emp AND C.FK_Dept='" + WebUser.getDeptNo() + "' AND B.FK_Station=C.FK_Station AND b.FK_Node=" + nodeID + "  ORDER BY A.Idx";
 		}
 
 		DataTable dtEmp = DBAccess.RunSQLReturnTable(sql);
@@ -665,7 +665,7 @@ public class Selector extends Entity
 		ds.Tables.add(dt);
 
 		//@zkr.
-		sql = "SELECT distinct a." + bp.sys.base.Glo.getUserNo() + ",a.Name, a.FK_Dept,a.Idx FROM Port_Emp A,  WF_NodeStation b, Port_DeptEmpStation c,WF_NodeDept D WHERE a." + bp.sys.base.Glo.getUserNo() + "=c.FK_Emp AND B.FK_Station=C.FK_Station AND b.FK_Node=" + nodeID + " AND D.FK_Dept=A.FK_Dept AND D.FK_Node=" + nodeID + "  ORDER BY A.Idx ";
+		sql = "SELECT distinct a." + bp.sys.base.Glo.getUserNo() + ",a.Name, a.FK_Dept,a.Idx FROM Port_Emp A,  WF_NodeStation b, Port_DeptEmpStation c,WF_NodeDept D WHERE a.No=c.FK_Emp AND B.FK_Station=C.FK_Station AND b.FK_Node=" + nodeID + " AND D.FK_Dept=A.FK_Dept AND D.FK_Node=" + nodeID + "  ORDER BY A.Idx ";
 		DataTable dtEmp = DBAccess.RunSQLReturnTable(sql);
 		dtEmp.setTableName("Emps");
 		ds.Tables.add(dtEmp);
@@ -910,14 +910,14 @@ public class Selector extends Entity
 		sql = "";
 		sql += "SELECT No, Name FROM Port_Dept WHERE No = '" + deptNo + "'";
 		sql += " UNION ";
-		sql += "SELECT  No, Name FROM Port_Dept A, Port_DeptEmp B WHERE A.setNo(B.FK_Dept AND B.FK_Emp = '" + userNo + "'";
+		sql += "SELECT  No, Name FROM Port_Dept A, Port_DeptEmp B WHERE A.No = B.FK_Dept AND B.FK_Emp = '" + userNo + "'";
 
 		dt = DBAccess.RunSQLReturnTable(sql);
 		dt.setTableName("Depts");
 		ds.Tables.add(dt);
 
 		//查询人员.
-		sql = "SELECT A.No,A.Name, A.FK_Dept FROM Port_Emp A, Port_DeptEmpStation B, WF_NodeStation C WHERE C.NodeID = " + this.getNodeID() + " AND B.FK_Dept = '" + deptNo + "' AND A.setDeptNo(B.FK_Dept AND B.FK_Station=C.FK_Station AND A.No=b.FK_Emp  ORDER BY A.Idx";
+		sql = "SELECT A.No,A.Name, A.FK_Dept FROM Port_Emp A, Port_DeptEmpStation B, WF_NodeStation C WHERE C.FK_Node = " + this.getNodeID() + " AND B.FK_Dept = '" + deptNo + "' AND A.FK_Dept = B.FK_Dept AND B.FK_Station=C.FK_Station AND A.No=b.FK_Emp  ORDER BY A.Idx";
 		dtEmp = DBAccess.RunSQLReturnTable(sql);
 		dtEmp.setTableName("Emps");
 		ds.Tables.add(dtEmp);
@@ -989,7 +989,7 @@ public class Selector extends Entity
 		}
 		else
 		{
-			sql = "SELECT distinct a." + bp.sys.base.Glo.getUserNo() + ",a.Name, a.FK_Dept,a.Idx FROM Port_Emp a,  WF_NodeStation b, Port_DeptEmpStation c WHERE a." + bp.sys.base.Glo.getUserNo() + "=c.FK_Emp AND B.FK_Station=C.FK_Station AND b.FK_Node=" + nodeID + "  ORDER BY A.Idx";
+			sql = "SELECT distinct a." + bp.sys.base.Glo.getUserNo() + ",a.Name, a.FK_Dept,a.Idx FROM Port_Emp a,  WF_NodeStation b, Port_DeptEmpStation c WHERE a.No=c.FK_Emp AND B.FK_Station=C.FK_Station AND b.FK_Node=" + nodeID + "  ORDER BY A.Idx";
 		}
 
 		dtEmp = DBAccess.RunSQLReturnTable(sql);
