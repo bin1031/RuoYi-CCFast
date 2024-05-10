@@ -41,6 +41,14 @@ public class SysUser extends BaseEntity
     @Excel(name = "用户邮箱")
     private String email;
 
+    /** 直属领导 */
+    @Excel(name = "直属领导")
+    private String underLeader;
+
+    /** 直属领导名称 */
+    @Excel(name = "直属领导名称")
+    private String underLeaderName;
+
     /** 手机号码 */
     @Excel(name = "手机号码")
     private String phonenumber;
@@ -175,6 +183,24 @@ public class SysUser extends BaseEntity
     public void setPhonenumber(String phonenumber)
     {
         this.phonenumber = phonenumber;
+    }
+    public String getUnderLeader()
+    {
+        return underLeader;
+    }
+
+    public void setUnderLeader(String underLeader)
+    {
+        this.underLeader = underLeader;
+    }
+    public String getUnderLeaderName()
+    {
+        return underLeaderName;
+    }
+
+    public void setUnderLeaderName(String underLeaderName)
+    {
+        this.underLeaderName = underLeaderName;
     }
 
     public String getSex()
