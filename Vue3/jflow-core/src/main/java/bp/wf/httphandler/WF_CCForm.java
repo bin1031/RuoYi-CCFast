@@ -2402,7 +2402,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 
             //如果是新建，并且里面是ForFID的模式.
             // if (mdtl.getDtlOpenType() == DtlOpenType.ForFID) {
-                // dtl.setFID(Long.parseLong(dtlRefPKVal));
+            // dtl.setFID(Long.parseLong(dtlRefPKVal));
             // }
             dtl.setRec(WebUser.getNo());
             dtl.SetValByKey("Idx", idx);
@@ -3679,12 +3679,11 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 // 替换关键的字串.
                 savePath = savePath.replace("\\\\", "/");
                 try {
-                    if (savePath.indexOf(":") == -1 && SystemConfig.isJarRun() == false)
-                        savePath = ContextHolderUtils.getRequest().getSession().getServletContext().getRealPath(savePath);
+//                    if (savePath.indexOf(":") == -1 && SystemConfig.isJarRun() == false)
+//                        savePath = ContextHolderUtils.getRequest().getSession().getServletContext().getRealPath(savePath);
 
 
                     File fileInfo = new File(savePath);
-
                     if (fileInfo.exists() == false)
                         fileInfo.mkdirs();
 
@@ -3707,7 +3706,6 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 if (fileEncrypt == true)
                     saveTo = realSaveTo + ".tmp";
                 File file = new File(saveTo); // 获取根目录对应的真实物理路径
-
                 try {
                     // 构造临时对象
                     InputStream is = item.getInputStream();
