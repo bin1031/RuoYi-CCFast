@@ -187,6 +187,9 @@ public enum DeliveryWay
 	 按指定的角色集合与设置的部门交集
 	*/
 	ByStationSpecStas(57),
+
+	//分管领导.
+	ByDeptSpecer(58),
 	/**
 	 连续多级主管 - 指定角色模式 模式
 	 **/

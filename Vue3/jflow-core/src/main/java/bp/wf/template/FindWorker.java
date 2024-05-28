@@ -1,6 +1,7 @@
 package bp.wf.template;
 
 import bp.da.*;
+import bp.difference.SystemConfig;
 import bp.port.*;
 import bp.sys.*;
 import bp.web.WebUser;
@@ -116,6 +117,7 @@ public class FindWorker
 
 			sql = sql.replace("@WorkID", String.valueOf(this.currWn.getHisWork().getOID()));
 			sql = sql.replace("@FID", String.valueOf(this.currWn.getHisWork().getFID()));
+			sql = sql.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 
 
 			if (this.town.getHisNode().getFormType() == NodeFormType.RefOneFrmTree)
@@ -214,14 +216,13 @@ public class FindWorker
 			///#region 按节点绑定的人员处理.
 		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByBindEmp)
 		{
-			ps = new Paras();
-			ps.Add("FK_Node", town.getHisNode().getNodeID());
-			ps.SQL = "SELECT FK_Emp FROM WF_NodeEmp WHERE FK_Node=" + dbStr + "FK_Node ORDER BY FK_Emp";
-			dt = DBAccess.RunSQLReturnTable(ps);
-			if (dt.Rows.size() == 0 && town.getHisNode().getHisWhenNoWorker() == false)
-			{
-				throw new RuntimeException("@流程设计错误:下一个节点(" + town.getHisNode().getName() + ")没有绑定工作人员 . ");
-			}
+			sql = "SELECT A.No,A.Name FROM Port_Emp A, WF_NodeEmp B WHERE FK_Node=" + town.getHisNode().getNodeID() + " AND A.No=B.FK_Emp ";
+			if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+				sql = "SELECT A.UserID No,A.Name  FROM Port_Emp A, WF_NodeEmp B WHERE FK_Node=" + town.getHisNode().getNodeID() + " AND A.UserID=B.FK_Emp AND A.OrgNo='" + WebUser.getOrgNo() + "' ";
+
+			dt = DBAccess.RunSQLReturnTable(sql);
+			if (dt.Rows.size() == 0)
+				throw new Exception("@流程设计错误:下一个节点(" + town.getHisNode().getName() + ")没有绑定工作人员 . ");
 			return dt;
 		}
 
@@ -298,6 +299,10 @@ public class FindWorker
 		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByDeptLeader)
 		{
 			return ByDeptLeader();
+		}
+		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByDeptSpecer)
+		{
+			return ByDeptSpecer();
 		}
 
 
@@ -1110,7 +1115,7 @@ public class FindWorker
 					dtEmps.Columns.Add("EmpNo");
 					while (true)
 					{
-						String mysql = " SELECT FK_Emp FROM Port_DeptEmp A,WF_NodeStation B WHERE A.StationNo=B.FK_Station AND B.FK_Node=" + nd.getNodeID() + " AND A.FK_Dept='" + deptNo + "'";
+						String mysql = " SELECT DISTINCT(FK_Emp) FROM Port_DeptEmpStation A,WF_NodeStation B WHERE A.FK_Station=B.FK_Station AND B.FK_Node=" + nd.getNodeID() + " AND A.FK_Dept='" + deptNo + "'";
 						dt = DBAccess.RunSQLReturnTable(mysql);
 						//插入里面去.
 						for (DataRow dr : dt.Rows)
@@ -1754,6 +1759,25 @@ public class FindWorker
 	/// <returns></returns>
 	/// <exception cref="Exception"></exception>
 	private DataTable ByMLeader0() throws Exception {
+
+
+
+		//当前人员身份 sf
+		Hashtable sf = GetEmpDeptBySFModel();
+		String empDept = sf.get("DeptNo").toString();
+		String empNo = sf.get("EmpNo").toString();
+		String fromUserNo = "";
+		String leader = "";
+		Emp emp = new Emp();
+
+		//若人员身份是按部门编号，不能以当前人员账号为empno
+		if(empNo != "" && empNo != null){
+			//假定身份是当前人员.
+			fromUserNo = empNo;
+			emp = new Emp(fromUserNo);
+		}
+
+
 		DataTable dt = new DataTable();
 		dt.Columns.Add(new DataColumn("No", String.class));
 		dt.Columns.Add(new DataColumn("Name", String.class));
@@ -1772,25 +1796,45 @@ public class FindWorker
 		NodeStations nds = new NodeStations();
 		nds.Retrieve("FK_Node", toNode.getNodeID());
 
-		//假定身份是当前人员.
-		String fromUserNo = WebUser.getNo();
-
     //  #region  判断0: 没有任何配置,就直接找他的领导,一直找到头
 		if (toNode.GetParaInt("JiBieModel") == 0 && nds.size() == 0)
 		{
-
 			for (int i = 0; i < 100; i++)
 			{
-				String leader = DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Emp WHERE No='" + fromUserNo + "'");
-				//没有直属领导就到，部门领导去找.
-				if (DataType.IsNullOrEmpty(leader) == true)
-					leader = DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Dept WHERE No IN (SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Dept='" + fromUserNo + "') AND Port_Dept.Leader IS  Not null  ");
-
-				if (leader == null)
-				{
-					Emp emp = new Emp(fromUserNo);
-					throw new Exception("err@组织结构配置不完善,没有为[" + emp.getNo() + "," + emp.getName() + "] 配置他的直属领导或部门领导.");
+				if(fromUserNo != "" && fromUserNo !=null){
+					emp = new Emp(fromUserNo);
 				}
+				leader = DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Emp WHERE No='" + fromUserNo + "'");
+				//没有直属领导就到，部门领导去找.
+				if(DataType.IsNullOrEmpty(emp.getUserID()) == false){
+					if (DataType.IsNullOrEmpty(leader) == true){
+						leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No='" + emp.getDeptNo() + "' AND B.Leader IS  Not null  ");
+					}
+
+					if (fromUserNo.equals(leader)){
+						leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from port_dept where No='" + emp.getDeptNo() + "') AND B.Leader IS  Not null");
+					};
+
+					if (leader == null)
+					{
+						throw new Exception("err@组织结构配置不完善,没有为[" + emp.getNo()  + "," + emp.getName() + "] 配置他的直属领导或部门领导.");
+					}
+				}else{
+					if (DataType.IsNullOrEmpty(leader) == true)
+						leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No='" + empDept + "' AND B.Leader IS  Not null  ");
+
+					if (fromUserNo.equals(leader)){
+						leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from port_dept where No='" + empDept + "') AND B.Leader IS  Not null");
+					};
+
+					if (leader == null)
+					{
+						throw new Exception("err@组织结构配置不完善,没有为[" + emp.getNo() + "," + emp.getName() + "] 配置他的直属领导或部门领导.");
+					}
+
+				}
+
+				//if (fromUserNo.equals(leader)) break;
 
 				Emp empLeader = new Emp(leader);
 
@@ -1822,16 +1866,91 @@ public class FindWorker
 		{
 			for (int i = 0; i < 100; i++)
 			{
-				String leader = DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Emp WHERE No='" + fromUserNo + "'");
-				//没有直属领导就到，部门领导去找.
-				if (DataType.IsNullOrEmpty(leader) == true)
-					leader = DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Dept WHERE No IN (SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Dept='" + fromUserNo + "') AND Port_Dept.Leader IS  Not null  ");
-
-				if (leader == null)
-				{
-					Emp emp = new Emp(fromUserNo);
-					throw new Exception("err@组织结构配置不完善,没有为[" + emp.getNo()  + "," + emp.getName() + "] 配置他的直属领导或部门领导.");
+				if(DataType.IsNullOrEmpty(fromUserNo) == false){
+					emp = new Emp(fromUserNo);
 				}
+				//智能计算判断领导
+				if(toNode.GetParaInt("LeaderType") == 0){
+					leader = DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Emp WHERE No='" + fromUserNo + "'");
+					//没有直属领导就到，部门领导去找.
+					if(DataType.IsNullOrEmpty(emp.getUserID()) == false){
+						if (DataType.IsNullOrEmpty(leader) == true){
+							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No='" + emp.getDeptNo() + "' AND B.Leader IS  Not null  ");
+						}
+
+						if (fromUserNo.equals(leader)){
+							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from port_dept where No='" + emp.getDeptNo() + "') AND B.Leader IS  Not null");
+						};
+
+						if (leader == null)
+						{
+							throw new Exception("err@组织结构配置不完善,没有为[" + emp.getNo()  + "," + emp.getName() + "] 配置他的直属领导或部门领导.");
+						}
+					}else{
+						if (DataType.IsNullOrEmpty(leader) == true)
+							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No='" + empDept + "' AND B.Leader IS  Not null  ");
+
+						if (fromUserNo.equals(leader)){
+							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from port_dept where No='" + empDept + "') AND B.Leader IS  Not null");
+						};
+
+						if (leader == null)
+						{
+							throw new Exception("err@组织结构配置不完善,没有为[" + emp.getNo() + "," + emp.getName() + "] 配置他的直属领导或部门领导.");
+						}
+
+					}
+				}
+				//仅按部门领导
+				if(toNode.GetParaInt("LeaderType") == 1){
+					//查找部门领导
+					if(DataType.IsNullOrEmpty(emp.getUserID()) == false){
+						leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No='" + emp.getDeptNo() + "' AND B.Leader IS  Not null  ");
+						if (fromUserNo.equals(leader)){
+							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from port_dept where No='" + emp.getDeptNo() + "') AND B.Leader IS  Not null");
+						};
+
+						if (leader == null)
+						{
+							throw new Exception("err@组织结构配置不完善,没有为[" + emp.getNo()  + "," + emp.getName() + "] 配置他的直属领导或部门领导.");
+						}
+					}else{
+						if (DataType.IsNullOrEmpty(leader) == true)
+							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No='" + empDept + "' AND B.Leader IS  Not null  ");
+
+						if (fromUserNo.equals(leader)){
+							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from port_dept where No='" + empDept + "') AND B.Leader IS  Not null");
+						};
+
+						if (leader == null)
+						{
+							throw new Exception("err@组织结构配置不完善,没有为[" + emp.getNo() + "," + emp.getName() + "] 配置他的直属领导或部门领导.");
+						}
+
+					}
+				}
+				//仅按人员直属领导
+				if(toNode.GetParaInt("LeaderType") == 2){
+					if(DataType.IsNullOrEmpty(emp.getUserID()) == false){
+                        leader = DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Emp WHERE No='" + emp.getUserID() + "'");
+
+						if (leader == null)
+						{
+							throw new Exception("err@组织结构配置不完善,没有为[" + emp.getNo()  + "," + emp.getName() + "] 配置他的直属领导或部门领导.");
+						}
+					}else{
+                        leader = DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Emp WHERE No='" + fromUserNo + "'");
+
+
+                        if (leader == null)
+						{
+							throw new Exception("err@组织结构配置不完善,没有为[" + emp.getNo() + "," + emp.getName() + "] 配置他的直属领导或部门领导.");
+						}
+
+					}
+				}
+
+
 
 				Emp empLeader = new Emp(leader);
 
@@ -1860,6 +1979,9 @@ public class FindWorker
 				String sql = "SELECT * FROM Port_DeptEmpStation A, WF_NodeStation B WHERE A.FK_Station=B.FK_Station AND A.FK_Emp='" + leader + "' AND B.FK_Node=" + toNode.getNodeID();
 				if (DBAccess.RunSQLReturnTable(sql).Rows.size() != 0)
 					break;
+
+
+
 			}
 		}
      // #endregion 判断1: 仅仅配置岗位的情况
@@ -1869,16 +1991,107 @@ public class FindWorker
 		{
 			for (int i = 0; i <= toNode.GetParaInt("JiBieLevel"); i++)
 			{
-				String leader = DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Emp WHERE No='" + fromUserNo + "'");
-				//没有直属领导就到，部门领导去找.
-				if (DataType.IsNullOrEmpty(leader) == true)
-					leader = DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Dept WHERE No IN (SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Dept='" + fromUserNo + "') AND Port_Dept.Leader IS  Not null  ");
-
-				if (leader == null)
-				{
-					Emp emp = new Emp(fromUserNo);
-					throw new Exception("err@组织结构配置不完善,没有为[" + emp.getNo() + "," + emp.getName() + "] 配置他的直属领导或部门领导.");
+				if(fromUserNo != "" && fromUserNo !=null){
+					emp = new Emp(fromUserNo);
 				}
+				//智能模式计算领导
+				if(toNode.GetParaString("LeaderType") == "0"){
+					leader = DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Emp WHERE No='" + fromUserNo + "'");
+					//没有直属领导就到，部门领导去找.
+					if(DataType.IsNullOrEmpty(emp.getUserID()) == false){
+						if (DataType.IsNullOrEmpty(leader) == true){
+							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No='" + emp.getDeptNo() + "' AND B.Leader IS  Not null  ");
+						}
+
+						if (fromUserNo.equals(leader)){
+							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from port_dept where No='" + emp.getDeptNo() + "') AND B.Leader IS  Not null");
+						};
+
+						if (leader == null)
+						{
+							throw new Exception("err@组织结构配置不完善,没有为[" + emp.getNo()  + "," + emp.getName() + "] 配置他的直属领导或部门领导.");
+						}
+					}else{
+						if (DataType.IsNullOrEmpty(leader) == true)
+							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No='" + empDept + "' AND B.Leader IS  Not null  ");
+
+						if (fromUserNo.equals(leader)){
+							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from port_dept where No='" + empDept + "') AND B.Leader IS  Not null");
+						};
+
+						if (leader == null)
+						{
+							throw new Exception("err@组织结构配置不完善,没有为[" + emp.getNo() + "," + emp.getName() + "] 配置他的直属领导或部门领导.");
+						}
+
+					}
+				}
+				//仅按部门领导
+				if(toNode.GetParaString("LeaderType") == "1"){
+					leader = DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Emp WHERE No='" + fromUserNo + "'");
+					//没有直属领导就到，部门领导去找.
+					if(DataType.IsNullOrEmpty(emp.getUserID()) == false){
+						if (DataType.IsNullOrEmpty(leader) == true){
+							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No='" + emp.getDeptNo() + "' AND B.Leader IS  Not null  ");
+						}
+
+						if (fromUserNo.equals(leader)){
+							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from port_dept where No='" + emp.getDeptNo() + "') AND B.Leader IS  Not null");
+						};
+
+						if (leader == null)
+						{
+							throw new Exception("err@组织结构配置不完善,没有为[" + emp.getNo()  + "," + emp.getName() + "] 配置他的直属领导或部门领导.");
+						}
+					}else{
+						if (DataType.IsNullOrEmpty(leader) == true)
+							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No='" + empDept + "' AND B.Leader IS  Not null  ");
+
+						if (fromUserNo.equals(leader)){
+							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from port_dept where No='" + empDept + "') AND B.Leader IS  Not null");
+						};
+
+						if (leader == null)
+						{
+							throw new Exception("err@组织结构配置不完善,没有为[" + emp.getNo() + "," + emp.getName() + "] 配置他的直属领导或部门领导.");
+						}
+
+					}
+				}
+				//仅按人员领导
+				if(toNode.GetParaString("LeaderType") == "2"){
+					leader = DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Emp WHERE No='" + fromUserNo + "'");
+					//没有直属领导就到，部门领导去找.
+					if(DataType.IsNullOrEmpty(emp.getUserID()) == false){
+						if (DataType.IsNullOrEmpty(leader) == true){
+							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No='" + emp.getDeptNo() + "' AND B.Leader IS  Not null  ");
+						}
+
+						if (fromUserNo.equals(leader)){
+							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from port_dept where No='" + emp.getDeptNo() + "') AND B.Leader IS  Not null");
+						};
+
+						if (leader == null)
+						{
+							throw new Exception("err@组织结构配置不完善,没有为[" + emp.getNo()  + "," + emp.getName() + "] 配置他的直属领导或部门领导.");
+						}
+					}else{
+						if (DataType.IsNullOrEmpty(leader) == true)
+							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No='" + empDept + "' AND B.Leader IS  Not null  ");
+
+						if (fromUserNo.equals(leader)){
+							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from port_dept where No='" + empDept + "') AND B.Leader IS  Not null");
+						};
+
+						if (leader == null)
+						{
+							throw new Exception("err@组织结构配置不完善,没有为[" + emp.getNo() + "," + emp.getName() + "] 配置他的直属领导或部门领导.");
+						}
+
+					}
+				}
+
+				//if (fromUserNo.equals(leader)) break;
 
 				Emp empLeader = new Emp(leader);
 				//增加到里面.
@@ -1910,16 +2123,37 @@ public class FindWorker
 		{
 			for (int i = 0; i <= toNode.GetParaInt("JiBieLevel"); i++)
 			{
-				String leader = DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Emp WHERE No='" + fromUserNo + "'");
+				leader = DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Emp WHERE No='" + fromUserNo + "'");
 				//没有直属领导就到，部门领导去找.
-				if (DataType.IsNullOrEmpty(leader) == true)
-					leader = DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Dept WHERE No IN (SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Dept='" + fromUserNo + "') AND Port_Dept.Leader IS  Not null  ");
+				if(DataType.IsNullOrEmpty(emp.getUserID()) == false){
+					if (DataType.IsNullOrEmpty(leader) == true){
+						leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No='" + emp.getDeptNo() + "' AND B.Leader IS  Not null  ");
+					}
 
-				if (leader == null)
-				{
-					Emp emp = new Emp(fromUserNo);
-					throw new Exception("err@组织结构配置不完善,没有为[" + emp.getNo() + "," + emp.getName() + "] 配置他的直属领导或部门领导.");
+					if (fromUserNo.equals(leader)){
+						leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from port_dept where No='" + emp.getDeptNo() + "') AND B.Leader IS  Not null");
+					};
+
+					if (leader == null)
+					{
+						throw new Exception("err@组织结构配置不完善,没有为[" + emp.getNo()  + "," + emp.getName() + "] 配置他的直属领导或部门领导.");
+					}
+				}else{
+					if (DataType.IsNullOrEmpty(leader) == true)
+						leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No='" + empDept + "' AND B.Leader IS  Not null  ");
+
+					if (fromUserNo.equals(leader)){
+						leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from port_dept where No='" + empDept + "') AND B.Leader IS  Not null");
+					};
+
+					if (leader == null)
+					{
+						throw new Exception("err@组织结构配置不完善,没有为[" + emp.getNo() + "," + emp.getName() + "] 配置他的直属领导或部门领导.");
+					}
+
 				}
+
+				//if (fromUserNo.equals(leader)) break;
 
 				Emp empLeader = new Emp(leader);
 				//增加到里面.
@@ -2068,7 +2302,7 @@ public class FindWorker
 				else
 					deptNo = currWn.rptGe.GetValStrByKey(sfVal);
 				ht.put("DeptNo", deptNo);
-				ht.put("EmpNo", WebUser.getNo());
+				ht.put("EmpNo", "");
 			}
 		    //按照WF_GenerWorkFlow中AtPara中的字段值作为部门编号
 			if (sfModel == 4){
@@ -2090,51 +2324,83 @@ public class FindWorker
 				if(isHaveVal == false)
 					throw new Exception("err@人员身份按系统参数(部门编号)作为人员身份获取错误，到达节点[" + this.town.getHisNode().getNodeID() + "," + town.getHisNode().getName() +"]根据WF_GenerWorkFlow中AtPara没有获取到:" + sfVal+"的值");
 			}
-			return ht;
+		if (sfModel == 5)
+		{
+			if (DataType.IsNullOrEmpty(sfVal) == true)
+				throw new Exception("err@流程模板配置错误，到达节点[" + this.town.getHisNode().getNodeID() + "," + town.getHisNode().getName() + "]根据字段值作为人员编号，没有配置字段值:" + sfVal);
+			//获得字段的值.
+			String deptNo = "";
+			if (currWn.getHisNode().getHisFormType() == NodeFormType.RefOneFrmTree)
+				deptNo = currWn.getHisWork().GetValStrByKey(sfVal);
+			else
+				deptNo = currWn.rptGe.GetValStrByKey(sfVal);
+
+			Dept dept = new Dept(deptNo);
+			if (DataType.IsNullOrEmpty(dept.getLeader()) == true)
+				throw new Exception("err@部门[" + dept.getName() + "],没有维护部门领导，导致身份无法获取.");
+
+			ht.put("DeptNo", deptNo);
+			DataTable empNo = DBAccess.RunSQLReturnTable("select No From Port_Emp where FK_Dept ='"+deptNo+"'");
+			if (empNo.Rows.size() == 0)
+				throw new Exception("err@部门[" + dept.getName() + "],没有维护部门人员，导致身份无法获取.");
+			ht.put("EmpNo",empNo.Rows.get(0).getValue("No"));
+		}
+
+		return ht;
 		}
 	/**
 	 找部门的领导
-
 	 @return
 	*/
 	private DataTable ByDeptLeader() throws Exception {
 
-			Node nd = town.getHisNode();
+		String sqlDepts = this.town.getHisNode().ARDeptModelDeptsSQL(this.town.getWorkID()); // 获得部门的sqls.
+		DataTable dtDepts = DBAccess.RunSQLReturnTable(sqlDepts);
 
-			//身份模式.
-			int sfModel = nd.GetParaInt("ShenFenModel");
+		DataTable dt = new DataTable();
+		dt.Columns.Add("No");
+		dt.Columns.Add("Name");
 
-			//身份参数.
-			String sfVal = nd.GetParaString("ShenFenVal");
-
-			//按照当前节点的身份计算.
-			if (sfModel == 0)
-				return ByDeptLeader_Nodes( String.valueOf(currWn.getHisNode().getNodeID()));
-
-			//按照指定节点的身份计算.
-			if (sfModel == 1)
-				return ByDeptLeader_Nodes(sfVal);
-
-			//按照 字段的值的人员编号作为身份计算.
-			if (sfModel == 2)
-			{
-				//获得字段的值.
-				String empNo = "";
-				if (currWn.getHisNode().getHisFormType() == NodeFormType.RefOneFrmTree)
-					empNo = currWn.getHisWork().GetValStrByKey(sfVal);
-				else
-					empNo = currWn.rptGe.GetValStrByKey(sfVal);
-				bp.port.Emp emp = new bp.port.Emp();
-				emp.setUserID(empNo);
-				if (emp.RetrieveFromDBSources() == 0)
-				{
-					throw new Exception("err@根据字段值:" + sfVal + "在Port_Emp中没有找到人员信息");
-				}
-				return ByDeptLeader_Fields(emp.getNo(), emp.getDeptNo());
-			}
-
-			throw new Exception("err@没有判断的身份模式.");
+		String depts = "";
+		for (DataRow dr : dtDepts.Rows)
+		{
+//			depts += dr.get(0).toString() + ",";
+			depts += dr.get("FK_Dept").toString() + ",";
 		}
+		depts = bp.port.Glo.GenerWhereInSQL(depts);
+
+		String sql = "";
+		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+			sql = "SELECT a.UserID as No,a.Name FROM  Port_Emp a, Port_Dept b  WHERE a.UserID=b.Leader AND B.No in (" + depts + ") ";
+		else
+			sql = "SELECT a.No,a.Name FROM  Port_Emp a, Port_Dept b  WHERE a.No=b.Leader AND B.No in (" + depts + ") ";
+		return DBAccess.RunSQLReturnTable(sql);
+		}
+
+	private DataTable ByDeptSpecer() throws Exception {
+
+		String sqlDepts = this.town.getHisNode().ARDeptModelDeptsSQL(this.town.getWorkID()); // 获得部门的sqls.
+		DataTable dtDepts = DBAccess.RunSQLReturnTable(sqlDepts);
+
+		DataTable dt = new DataTable();
+		dt.Columns.Add("No");
+		dt.Columns.Add("Name");
+
+		String depts = "";
+		for (DataRow dr : dtDepts.Rows)
+		{
+//			depts += dr.get(0).toString() + ",";
+			depts += dr.get("FK_Dept").toString() + ",";
+		}
+		depts = bp.port.Glo.GenerWhereInSQL(depts);
+
+		String sql = "";
+		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+			sql = "SELECT a.UserID as No,a.Name FROM  Port_Emp a, Port_Dept b  WHERE a.UserID=b.Specer AND B.No in (" + depts + ") ";
+		else
+			sql = "SELECT a.No,a.Name FROM  Port_Emp a, Port_Dept b  WHERE a.No=b.Specer AND B.No in (" + depts + ") ";
+		return DBAccess.RunSQLReturnTable(sql);
+	}
 	/**
 	 找部门的分管领导
 

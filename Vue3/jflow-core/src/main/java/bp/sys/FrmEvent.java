@@ -92,7 +92,16 @@ public class FrmEvent extends EntityMyPK
 	public final void setRefFlowNo(String value){
 		this.SetValByKey(FrmEventAttr.RefFlowNo, value);
 	}
-	/** 
+	/**
+	 关联的NodeID
+	 */
+	public final String getRefPKVal()  {
+		return this.GetValStringByKey(FrmEventAttr.RefPKVal);
+	}
+	public final void setRefPKVal(String value){
+		this.SetValByKey(FrmEventAttr.RefPKVal, value);
+	}
+	/**
 	 流程
 	*/
 	public final String getFlowNo()  {
@@ -433,6 +442,7 @@ public class FrmEvent extends EntityMyPK
 		map.AddTBInt(FrmEventAttr.EventSource, 0, "事件类型", true, true);
 		map.AddTBString(FrmEventAttr.FK_Event, null, "事件标记", true, true, 0, 400, 10);
 		map.AddTBString(FrmEventAttr.RefFlowNo, null, "关联的流程编号", true, true, 0, 10, 10);
+		map.AddTBString(FrmEventAttr.RefPKVal, null, "关联NodeID", true, true, 0, 10, 10);
 
 		//事件类型的主键.
 		map.AddTBString(FrmEventAttr.FrmID, null, "表单ID", true, true, 0, 100, 10);

@@ -203,7 +203,7 @@ public class WebUser {
             }
             ContextHolderUtils.addCookie("Auth", authNo); // 授权人.
             ContextHolderUtils.addCookie("CCBPMRunModel", String.valueOf(SystemConfig.getCCBPMRunModel().getValue()));
-            ContextHolderUtils.addCookie("AppCenterDBType", String.valueOf(SystemConfig.getAppCenterDBType().getValue()));
+            ContextHolderUtils.addCookie("AppCenterDBType", SystemConfig.getAppCenterDBType().toString());
             ContextHolderUtils.addCookie("CustomName", SystemConfig.getCustomerName());
             ContextHolderUtils.addCookie("CustomNo", SystemConfig.getCustomerNo());
             if (authName == null) {
@@ -881,5 +881,14 @@ public class WebUser {
             }
         }
         return cookieValue;
+    }
+    //第一次登录 0:否  1：是
+    public static String getIsFirstLogin() {
+        return getItemValue("IsFirstLogin");
+    }
+
+    //第一次登录
+    public static void setIsFirstLogin(String is)  {
+        setItemValue("IsFirstLogin", is);
     }
 }

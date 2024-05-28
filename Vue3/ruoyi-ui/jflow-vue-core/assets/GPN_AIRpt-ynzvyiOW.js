@@ -1,0 +1,8 @@
+var A=Object.defineProperty;var m=(s,e,t)=>e in s?A(s,e,{enumerable:!0,configurable:!0,writable:!0,value:t}):s[e]=t;var p=(s,e,t)=>(m(s,typeof e!="symbol"?e+"":e,t),t);var n=(s,e,t)=>new Promise((i,o)=>{var c=r=>{try{a(t.next(r))}catch(d){o(d)}},l=r=>{try{a(t.throw(r))}catch(d){o(d)}},a=r=>r.done?i(r.value):Promise.resolve(r.value).then(c,l);a((t=t.apply(s,e)).next())});import u from"./HttpHandler-ynazP8yd.js";import{aX as W,ay as h,aq as _,ar as w}from"./entry/index-BMprQAxk-1716860382361.js";import"./vue-BELWaG5H.js";import"./antd-Bp9C0Vyj.js";class F extends W{constructor(){super("GPN_AIRpt");p(this,"AlertCar",`
+    我要做一个车辆管理表单。
+    基础信息包含车辆编号，名称，车牌号、车辆类型(轿车、工程车、清洁车)等基础字段，请提供.
+    从表有如下几个，请给出每个从表的字段。
+    车辆配件：
+    维修记录：
+    出车记录：
+    `);this.PageTitle="表单AI白色大屏"}Init(){return n(this,null,function*(){this.AddGroup("A","创建"),this.SelectItemsByGroupList("SelectedDict","依据表单创建",this.HelpUn,!1,h.srcFrmTree,h.srcFrmDictList,!0),this.Table("SelectedDict.Windows","选择窗体",this.AlertCar,!0,this.GenerWindows)})}GenerWindows(){return n(this,null,function*(){const t=new u("BP.WF.HttpHandler.WF_Admin_AI");t.AddPara("FrmID",this.RequestVal("tb1","SelectedDict"));const i=yield t.DoMethodReturnJson("WhiteRpt_GenerWindows");return JSON.stringify(i)})}GenerSorts(){return n(this,null,function*(){return Promise.resolve([])})}Save_TextBox_X(t,i,o,c,l){return n(this,null,function*(){if(t.includes("SelectedDict.Windows")==!0){const a=new u("BP.WF.HttpHandler.WF_Admin_AI");a.AddPara("FrmID",this.RequestVal("tb1","SelectedDict")),a.AddPara("tb1",o);const r=yield a.DoMethodReturnString("WhiteRpt_SaveWindows");return new _(w.CloseAndReload,r)}})}}export{F as GPN_AIRpt};

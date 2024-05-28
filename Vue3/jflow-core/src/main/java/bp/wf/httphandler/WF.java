@@ -3081,7 +3081,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			}
 			else
 			{
-				return "url@Todolist.htm?FK_Flow=" + this.getFlowNo();
+				return "url@Todolist.htm?FK_Flow=" + this.getFlowNo() + "&Token=" + token;
 			}
 		}
 		//草稿
@@ -3105,6 +3105,10 @@ public class WF extends bp.difference.handler.DirectoryPageBase
         //我发起的
         if (this.getDoWhat().equals(DoWhatList.MyStartFlows) == true)
             return "url@./Comm/Search.htm?EnsName=BP.WF.Data.MyStartFlows&Token=" + token;
+
+		//我发起的ForVue3
+		if (this.getDoWhat().equals(DoWhatList.MyStartFlowsForVue3) == true)
+			return "url@./MyStartFlows?Token=" + token;
 
         //我审批的（当前登录人处理的所有流程）。
         if (this.getDoWhat().equals(DoWhatList.MyJoinFlows) == true)

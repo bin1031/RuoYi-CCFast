@@ -2420,7 +2420,7 @@ public abstract class Entity extends EnObj implements Serializable
 	protected void afterInsert() throws Exception
 	{
 		//added by liuxc,2016-02-19,新建时，新增一个版本记录
-		if (this.getEnMap().ItIsEnableVer)
+		/*if (this.getEnMap().ItIsEnableVer)
 		{
 			//增加版本为1的版本历史记录
 			String enName = this.toString();
@@ -2452,7 +2452,7 @@ public abstract class Entity extends EnObj implements Serializable
 				{
 					continue;
 				}
-				/*EnVerDtl dtl = new EnVerDtl();
+				*//*EnVerDtl dtl = new EnVerDtl();
 				dtl.setEnVerPK(ver.getMyPK());
 				dtl.setEnVer(ver.getEVer());
 				dtl.setEnName(ver.getNo());
@@ -2463,9 +2463,9 @@ public abstract class Entity extends EnObj implements Serializable
 				dtl.setRec(WebUser.getName());
 				dtl.setNewVal(this.GetValStrByKey(attr.getKey()));
 				dtl.setMyPK(ver.getMyPK() + "_" + attr.getKey() + "_" + dtl.getEnVer());
-				dtl.Insert();*/
+				dtl.Insert();*//*
 			}
-		}
+		}*/
 
 		return;
 	}

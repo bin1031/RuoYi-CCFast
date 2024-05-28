@@ -2,20 +2,19 @@ package bp.wf.httphandler;
 
 import bp.ccbill.DBList;
 import bp.da.*;
-import bp.difference.ContextHolderUtils;
-import bp.difference.SystemConfig;
 import bp.difference.handler.CommonFileUtils;
-import bp.en.*;
 import bp.sys.*;
-import bp.sys.frmui.FrmAttachmentSingle;
 import bp.tools.*;
-import bp.web.WebUser;
+import bp.web.*;
 import bp.wf.CCFormAPI;
 import bp.wf.Glo;
-import bp.wf.*;
 import bp.wf.template.*;
-import bp.wf.template.frm.MapFrmWps;
-import bp.wf.template.sflow.FrmSubFlowAttr;
+import bp.en.*;
+import bp.difference.*;
+import bp.sys.frmui.*;
+import bp.wf.template.sflow.*;
+import bp.wf.template.frm.*;
+import bp.wf.*;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.JsonNodeType;
@@ -31,15 +30,14 @@ import javax.imageio.stream.ImageInputStream;
 import javax.servlet.http.HttpServletRequest;
 import java.awt.*;
 import java.awt.image.BufferedImage;
-import java.io.*;
 import java.net.URLEncoder;
 import java.nio.channels.FileChannel;
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
 import java.text.SimpleDateFormat;
-import java.util.List;
 import java.util.*;
+import java.io.*;
+import java.nio.file.*;
+import java.time.*;
+import java.util.List;
 
 /**
  * 表单功能界面
@@ -87,7 +85,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 pkVal = String.valueOf(this.getWorkID());
             }
 
-            FrmAttachmentDBs dbs = CCFormAPI.GenerFrmAttachmentDBs(athDesc, pkVal, this.getFKFrmAttachment(), this.getWorkID(), this.getFID(), this.getPWorkID(), true, this.getNodeID(), this.getFrmID());
+            FrmAttachmentDBs dbs = bp.wf.CCFormAPI.GenerFrmAttachmentDBs(athDesc, pkVal, this.getFKFrmAttachment(), this.getWorkID(), this.getFID(), this.getPWorkID(), true, this.getNodeID(), this.getFrmID());
 
             ///#region 如果图片显示.(先不考虑.)
             if (athDesc.getFileShowWay() == FileShowWay.Pict) {
@@ -176,7 +174,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                         requestbody = DealSQL(requestbody, key);
                         requestbody = requestbody.replace("@fulltype", "0");
                         String urlCtrl = DealSQL(me.getDoc(), key);
-                        String strCtrl = HttpClientUtil.doPost(urlCtrl, requestbody, null);
+                        String strCtrl = bp.tools.HttpClientUtil.doPost(urlCtrl, requestbody, null);
                         JSONObject jsonCtrl = JSONObject.fromObject(strCtrl);
                         //code=0，表示请求成功，否则失败
                         if (jsonCtrl.get("code") == null) {
@@ -204,7 +202,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                                 questbody = questbody.replace("'", "\"");
                                 questbody = DealSQL(questbody, key);
                                 questbody = questbody.replace("@fulltype", "1");
-                                result = HttpClientUtil.doPost(url, questbody, null);
+                                result = bp.tools.HttpClientUtil.doPost(url, questbody, null);
                             }
                             if (DataType.IsNullOrEmpty(result) == true) {
                                 return "err@请求失败";
@@ -852,7 +850,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         }
         // string newName = ImgAthPK + "_" + this.MyPK + "_" +
         // DateTime.Now.ToString("yyyyMMddHHmmss");
-        String webPath = Glo.getCCFlowAppPath() + "DataUser/ImgAth/Data/" + newName + ".png";
+        String webPath = bp.wf.Glo.getCCFlowAppPath() + "DataUser/ImgAth/Data/" + newName + ".png";
         String savePath = SystemConfig.getCCFlowAppPath() + "DataUser/ImgAth/Data/" + newName + ".png";
         // 获取上传的大图片
         // string strImgPath =
@@ -1069,7 +1067,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 //执行通用的装载方法.
                 MapAttrs attrs = new MapAttrs(this.getEnsName());
                 MapDtls dtls = new MapDtls(this.getEnsName());
-                Entity tempVar = CCFormAPI.DealPageLoadFull(en, me, attrs, dtls);
+                Entity tempVar = bp.wf.CCFormAPI.DealPageLoadFull(en, me, attrs, dtls);
                 en = tempVar instanceof GEEntity ? (GEEntity) tempVar : null;
             }
 
@@ -2300,7 +2298,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         ///#endregion 组织参数.
 
         //获得他的描述,与数据.
-        DataSet ds = CCFormAPI.GenerDBForCCFormDtl(frmID, mdtl, Integer.parseInt(this.getRefPKVal()), strs, dtlRefPKVal, this.getFID());
+        DataSet ds = bp.wf.CCFormAPI.GenerDBForCCFormDtl(frmID, mdtl, Integer.parseInt(this.getRefPKVal()), strs, dtlRefPKVal, this.getFID());
         return ds;
     }
 
@@ -2355,7 +2353,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 
         ///#region 保存的业务逻辑.
         GEDtls dtls = new GEDtls(this.getEnsName());
-        Entity tempVar = dtls.getNewEntity();
+        bp.en.Entity tempVar = dtls.getNewEntity();
         GEDtl dtl = tempVar instanceof GEDtl ? (GEDtl) tempVar : null;
         Attrs attrs = dtl.getEnMap().getAttrs();
         JSONArray json = JSONArray.fromObject(str);
@@ -2368,7 +2366,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             if (result != null) {
                 oid = Long.parseLong(result.toString());
             }
-            Entity tempVar2 = dtls.getNewEntity();
+            bp.en.Entity tempVar2 = dtls.getNewEntity();
             dtl = tempVar2 instanceof GEDtl ? (GEDtl) tempVar2 : null;
             for (Attr attr : attrs) {
                 if (attr.getItIsRefAttr() == true) {
@@ -2413,9 +2411,9 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 //处理从表行数据插入成功后，更新FrmEleDB中数据
                 String dbstr = SystemConfig.getAppCenterDBVarStr();
                 Paras paras = new Paras();
-                if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.UX || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+                if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.Oracle || bp.difference.SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || bp.difference.SystemConfig.getAppCenterDBType() == DBType.UX || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
                     paras.SQL = "UPDATE Sys_FrmEleDB SET RefPKVal=" + dbstr + "RefPKVal,MyPK=EleID||'_'||" + dtl.getOID() + "||'_'||Tag1  WHERE RefPKVal=" + dbstr + "OldRefPKVal AND FK_MapData='" + mdtl.getNo() + "'";
-                else if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
+                else if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.MySQL)
                     paras.SQL = "UPDATE Sys_FrmEleDB SET RefPKVal=" + dbstr + "RefPKVal,MyPK=CONCAT(EleID,'_'," + dtl.getOID() + ",'_',Tag1)  WHERE RefPKVal=" + dbstr + "OldRefPKVal AND FK_MapData='" + mdtl.getNo() + "'";
                 else
                     paras.SQL = "UPDATE Sys_FrmEleDB SET RefPKVal=" + dbstr + "RefPKVal,MyPK= EleID+'_'+'" + dtl.getOID() + "'+'_'+Tag1  WHERE RefPKVal=" + dbstr + "OldRefPKVal AND FK_MapData='" + mdtl.getNo() + "'";
@@ -2914,7 +2912,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             {
                 String fullSQL = me.getDoc();
                 fullSQL = fullSQL.replace("~", "'");
-                fullSQL = Glo.DealExp(fullSQL, null);
+                fullSQL = bp.wf.Glo.DealExp(fullSQL, null);
 
                 if (DataType.IsNullOrEmpty(fullSQL) == true)
                     throw new Exception("err@没有给AutoFullDLL配置SQL：MapExt：=" + me.getMyPK() + ",原始的配置SQL为:" + me.getDoc());
@@ -2926,7 +2924,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 else
                     dt.TableName = uiBindKey;
 
-                if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase) {
+                if (bp.difference.SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase) {
                     if (dt.Columns.contains("NO") == true)
                         dt.Columns.get("NO").ColumnName = "No";
                     if (dt.Columns.contains("NAME") == true)
@@ -2935,7 +2933,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                         dt.Columns.get("PARENTNO").ColumnName = "ParentNo";
                 }
 
-                if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase) {
+                if (bp.difference.SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase) {
                     if (dt.Columns.contains("no") == true)
                         dt.Columns.get("no").ColumnName = "No";
                     if (dt.Columns.contains("name") == true)
@@ -2978,7 +2976,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         dtlBlank.ResetDefaultVal();
         myds.Tables.add(dtlBlank.ToDataTableField("Blank"));
 
-        return Json.ToJson(myds);
+        return bp.tools.Json.ToJson(myds);
     }
     //#endregion DtlFrmGener
 
@@ -3017,7 +3015,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 
             }
         }
-        return Json.ToJson(eleDBs.ToDataTableField());
+        return bp.tools.Json.ToJson(eleDBs.ToDataTableField());
     }
 
     ///#region dtl.Card
@@ -3180,12 +3178,12 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         if (en.RetrieveFromDBSources() == 0)
             en.Insert();
         //关联的RefPKVal
-        String dtlRefPKVal = Dev2Interface.GetDtlRefPKVal(this.getWorkID(), this.getPWorkID(), this.getFID(), this.getNodeID(), mapDtl.getFrmID(), mapDtl);
+        String dtlRefPKVal = bp.wf.Dev2Interface.GetDtlRefPKVal(this.getWorkID(), this.getPWorkID(), this.getFID(), this.getNodeID(), mapDtl.getFrmID(), mapDtl);
         if (dtlRefPKVal.equals("0") == true
                 || DataType.IsNullOrEmpty(dtlRefPKVal))
             dtlRefPKVal = this.getRefPKVal();
         //获取初始化数据，不存在就创建
-        DataTable dtDtl = CCFormAPI.GetDtlInfo(mapDtl, en, dtlRefPKVal);
+        DataTable dtDtl = bp.wf.CCFormAPI.GetDtlInfo(mapDtl, en, dtlRefPKVal);
         //从表的字段集合
         MapAttrs mapAttrs = mapDtl.getMapAttrs();
         ds.Tables.add(mapAttrs.ToDataTableField("Sys_MapAttr"));
@@ -3238,7 +3236,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             {
                 String fullSQL = me.getDoc();
                 fullSQL = fullSQL.replace("~", "'");
-                fullSQL = Glo.DealExp(fullSQL, en, null);
+                fullSQL = bp.wf.Glo.DealExp(fullSQL, en, null);
 
                 if (DataType.IsNullOrEmpty(fullSQL) == true)
                     throw new Exception("err@没有给AutoFullDLL配置SQL：MapExt：=" + me.getMyPK() + ",原始的配置SQL为:" + me.getDoc());
@@ -3250,7 +3248,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 else
                     dt.TableName = uiBindKey;
 
-                if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase) {
+                if (bp.difference.SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase) {
                     if (dt.Columns.contains("NO") == true)
                         dt.Columns.get("NO").ColumnName = "No";
                     if (dt.Columns.contains("NAME") == true)
@@ -3259,7 +3257,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                         dt.Columns.get("PARENTNO").ColumnName = "ParentNo";
                 }
 
-                if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase) {
+                if (bp.difference.SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase) {
                     if (dt.Columns.contains("no") == true)
                         dt.Columns.get("no").ColumnName = "No";
                     if (dt.Columns.contains("name") == true)
@@ -3303,7 +3301,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         if (mapAttr.getMyDataType() == DataType.AppString && mapAttr.getUIContralType() == UIContralType.TB && mapAttr.getLGType() == FieldTypeS.Normal) {
             dtDtl.TableName = "DBDtl";
             ds.Tables.add(dtDtl);
-            return Json.ToJson(ds);
+            return bp.tools.Json.ToJson(ds);
         }
 
         //如果从表数据不存在，则创建二维，三维数据
@@ -3389,7 +3387,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 
         dtDtl.TableName = "DBDtl";
         ds.Tables.add(dtDtl);
-        return Json.ToJson(ds);
+        return bp.tools.Json.ToJson(ds);
 
     }
     //#endregion 从表二维，三维显示
@@ -3630,7 +3628,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             pkVal = Dev2Interface.GetAthRefPKVal(this.getWorkID(), this.getPWorkID(), this.getFID(), this.getNodeID(), this.getFrmID(), athDesc);
         }
 
-        Log.DefaultLogWriteLine(LogType.Info, "开始上传");
+        bp.da.Log.DefaultLogWriteLine(LogType.Info, "开始上传");
 
 
         //获取上传文件是否需要加密
@@ -3794,7 +3792,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 dbUpload.Insert();
                 uploadFileM += dbUpload.getMyPK() + ",";
 
-                Log.DefaultLogWriteLine(LogType.Info, "数据库增加记录成功");
+                bp.da.Log.DefaultLogWriteLine(LogType.Info, "数据库增加记录成功");
 
                 if (athDesc.getAthSaveWay() == AthSaveWay.DB) {
                     //执行文件保存.
@@ -3915,7 +3913,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 
                     if (SystemConfig.getFTPServerType().equals("FTP")) {
 
-                        FtpUtil ftpUtil = Glo.getFtpUtil();
+                        FtpUtil ftpUtil = bp.wf.Glo.getFtpUtil();
                         ftpUtil.openConnection();
                         ftpUtil.changeWorkingDirectory(workDir, true);
 
@@ -3927,7 +3925,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 
                     if (SystemConfig.getFTPServerType().equals("SFTP")) {
 
-                        SftpUtil ftpUtil = Glo.getSftpUtil();
+                        SftpUtil ftpUtil = bp.wf.Glo.getSftpUtil();
 
                         ftpUtil.changeWorkingDirectory(workDir, true);
                         // 把文件放在FTP服务器上去.
@@ -3951,8 +3949,8 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 if (athDesc.getAthSaveWay() == AthSaveWay.OSS) {
                     String subDir = "";
                     //判断是否有子目录路径
-                    if (DataType.IsNullOrEmpty(SystemConfig.getBucketSubPath()) == false && "/".equals(SystemConfig.getBucketSubPath()) == false) {
-                        subDir = SystemConfig.getBucketSubPath() + "/";
+                    if (DataType.IsNullOrEmpty(bp.difference.SystemConfig.getBucketSubPath()) == false && "/".equals(bp.difference.SystemConfig.getBucketSubPath()) == false) {
+                        subDir = bp.difference.SystemConfig.getBucketSubPath() + "/";
                     }
                     SimpleDateFormat sdf = new SimpleDateFormat("yyyy_MM");
                     String ny = sdf.format(new Date());
@@ -3999,7 +3997,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         if (DataType.IsNullOrEmpty(empNo)) {
             return uploadFileM;
         } else {
-            Log.DefaultLogWriteLine(LogType.Info, "上传成功");
+            bp.da.Log.DefaultLogWriteLine(LogType.Info, "上传成功");
             return "{\"msg\":\"上传成功\"}";
         }
     }
@@ -4251,7 +4249,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         //导入数据
         if (isInsert == true) {
 
-            Entity tempVar = dtls.getNewEntity();
+            bp.en.Entity tempVar = dtls.getNewEntity();
             GEDtl dtlEn = tempVar instanceof GEDtl ? (GEDtl) tempVar : null;
             //遍历属性，循环赋值.
             for (Attr attr : dtlEn.getEnMap().getAttrs()) {
@@ -4483,7 +4481,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         try {
             ///#region 检查两个文件是否一致。 生成要导入的属性
             Entities dtls = ClassFactory.GetEns(this.getMapDtlNo());
-            Entity tempVar = dtls.getNewEntity();
+            bp.en.Entity tempVar = dtls.getNewEntity();
             EntityOID dtlEn = tempVar instanceof EntityOID ? (EntityOID) tempVar : null;
             Attrs attrs = dtlEn.getEnMap().getAttrs();
             Attrs attrsExp = new Attrs();
@@ -4520,7 +4518,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 
             String errMsg = "";
             for (DataRow dr : dt.Rows) {
-                Entity tempVar2 = dtls.getNewEntity();
+                bp.en.Entity tempVar2 = dtls.getNewEntity();
                 dtlEn = tempVar2 instanceof EntityOID ? (EntityOID) tempVar2 : null;
                 dtlEn.ResetDefaultVal(null, null, 0);
 
@@ -4646,7 +4644,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         }
 
         // 返回json.
-        return Json.ToJson(dt);
+        return bp.tools.Json.ToJson(dt);
     }
 
     ///#endregion 打印.
@@ -4734,7 +4732,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         }
 
         if (dbAtt.getAthSaveWay() == AthSaveWay.DB) {
-            String guid = DBAccess.GenerGUID();
+            String guid = bp.da.DBAccess.GenerGUID();
             // 把文件临时保存到一个位置.
             filepath = SystemConfig.getPathOfTemp() + "" + guid + ".tmp";
             DBAccess.GetFileFromDB(filepath, "Sys_FrmAttachmentDB", "MyPK", downDB.getMyPK(), "FileDB");
@@ -4956,7 +4954,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         FrmAttachment athDesc = this.GenerAthDesc();
 
         // 查询出来数据实体.
-        FrmAttachmentDBs dbs = CCFormAPI.GenerFrmAttachmentDBs(athDesc, this.getPKVal(), this.getFK_FrmAttachment());
+        FrmAttachmentDBs dbs = bp.wf.CCFormAPI.GenerFrmAttachmentDBs(athDesc, this.getPKVal(), this.getFK_FrmAttachment());
         /// #endregion 处理权限控制.
 
         if (dbs.size() == 0)
@@ -4999,7 +4997,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 // 求出文件路径.
                 String fileTempPath = db.GenerTempFile(athDesc.getAthSaveWay());
                 if (athDesc.getAthSaveWay() == AthSaveWay.FTPServer) {
-                    FtpUtil ftpUtil = Glo.getFtpUtil();
+                    FtpUtil ftpUtil = bp.wf.Glo.getFtpUtil();
                     ftpUtil.downloadFile(db.getFileFullName(), fileTempPath);
                 }
                 if (athDesc.getAthSaveWay() == AthSaveWay.OSS) {

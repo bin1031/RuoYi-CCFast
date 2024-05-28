@@ -1260,7 +1260,7 @@ public class CCFormAPI extends Dev2Interface
 						}
 
 						//如果不包含数据库.
-						if (mattrs.contains(dc.ColumnName) == false)
+						if (mattrs.contains("KeyOfEn", dc.ColumnName) == false)
 							continue;
 
 						//开始赋值.
@@ -1387,7 +1387,12 @@ public class CCFormAPI extends Dev2Interface
 		{
 			qo.AddWhere(FrmAttachmentDBAttr.RefPKVal, pkval);
 			qo.addAnd();
-			qo.AddWhere(FrmAttachmentDBAttr.FK_FrmAttachment, FK_FrmAttachment);
+			//流程处理
+			if(FK_FrmAttachment.startsWith("ND")){
+				qo.AddWhere(FrmAttachmentDBAttr.NoOfObj, FK_FrmAttachment.substring(FK_FrmAttachment.indexOf("_")+1));
+			}else{ //低代码处理
+				qo.AddWhere(FrmAttachmentDBAttr.FK_FrmAttachment, FK_FrmAttachment);
+			}
 			if (isContantSelf == false)
 			{
 				qo.addAnd();

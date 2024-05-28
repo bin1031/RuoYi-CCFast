@@ -3,6 +3,8 @@ package bp.sys;
 import bp.da.*;
 import bp.en.*;
 import bp.en.Map;
+
+import java.io.File;
 import java.util.*;
 
 /** 
@@ -228,17 +230,21 @@ public class FrmAttachment extends EntityMyPK
 	 保存到
 	*/
 	public final String getSaveTo() throws Exception {
+		String path = this.getFrmID();
+
 		if (this.getAthSaveWay() == bp.sys.AthSaveWay.IISServer)
 		{
-			return bp.difference.SystemConfig.getPathOfDataUser() + "/UploadFile/" + this.getFrmID() + "/";
+			path = bp.difference.SystemConfig.getPathOfDataUser() + "/UploadFile/" + this.getFrmID() + "/";
 		}
 
 		if (this.getAthSaveWay() == bp.sys.AthSaveWay.FTPServer)
 		{
-			return "//" + this.getFrmID() + "//";
+			path = "//" + this.getFrmID() + "//";
 		}
 
-		return this.getFrmID();
+		path = path.replace("/", File.separator).replace("\\", File.separator);
+
+		return path;
 	}
 	/** 
 	 数据关联组件ID

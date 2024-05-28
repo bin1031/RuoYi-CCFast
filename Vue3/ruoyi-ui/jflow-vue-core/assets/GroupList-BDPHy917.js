@@ -1,1 +1,0 @@
-import{J as r}from"./entry/index-BSHCvnYS-1715227668914.js";import{Z as e,_ as o}from"./vue-BELWaG5H.js";import"./antd-CNeq-Lum.js";const t={};function c(n,s){return e(),o("p",null,"开发中")}const f=r(t,[["render",c]]);export{f as default};

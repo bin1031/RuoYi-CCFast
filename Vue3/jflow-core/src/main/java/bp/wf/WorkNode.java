@@ -1111,7 +1111,15 @@ public class WorkNode
 			{
 				if (this.getHisNode().getHisToNodes().size()== 1)
 				{
-					return this.getHisNode().getHisToNodes().get(0) instanceof Node ? (Node) this.getHisNode().getHisToNodes().get(0) : null;
+					Node mynd= this.getHisNode().getHisToNodes().get(0) instanceof Node ? (Node) this.getHisNode().getHisToNodes().get(0) : null;
+
+					if (mynd.getAutoJumpRole1() == true
+							|| mynd.getAutoJumpRole2() == true
+							|| mynd.getAutoJumpRole0() == true)
+					{
+						throw new Exception("err@流程模板设计错误，节点[" + mynd.getName() + "]设置了跳转规则，但是上一个节点的方向条件是选择的不起作用，请取消跳转规则或者设置自动计算模式的转向规则，不让其选择。");
+					}
+					return mynd;
 				}
 
 				throw new RuntimeException(bp.wf.Glo.multilingual("@用户没有选择发送到的节点.", "WorkNode", "no_choice_of_target_node", new String[0]));
@@ -1131,7 +1139,14 @@ public class WorkNode
 					continue;
 				}
 
-				return new Node(Integer.parseInt(item));
+				Node mynd= new Node(Integer.parseInt(item));
+				if (mynd.getAutoJumpRole1() == true
+						|| mynd.getAutoJumpRole2() == true
+						|| mynd.getAutoJumpRole0() == true)
+				{
+					throw new Exception("err@流程模板设计错误，节点[" + mynd.getName() + "]设置了跳转规则，但是上一个节点的方向条件是选择的不起作用，请取消跳转规则或者设置自动计算模式的转向规则，不让其选择。");
+				}
+				return mynd;
 			}
 
 			//设置他为空,以防止下一次发送出现错误.
@@ -2137,63 +2152,6 @@ public class WorkNode
 		return myNodes;
 	}
 	/**
-	 检查一下流程完成条件.
-
-	 @return
-	*/
-	private void Func_CheckCompleteCondition() throws Exception {
-		if (this.getHisNode().getItIsSubThread() == true)
-		{
-			throw new RuntimeException(bp.wf.Glo.multilingual("@流程设计错误：不允许在子线程上设置流程完成条件。", "WorkNode", "error_sub_thread", new String[0]));
-		}
-
-		this.setStopFlow(false);
-		String[] para = new String[1];
-		para[0] = this.getHisNode().getName();
-		this.addMsg("CurrWorkOver", bp.wf.Glo.multilingual("@当前节点工作[{0}]已经完成。", "WorkNode", "current_node_completed", para));
-
-
-			///#region 判断流程条件.
-		try
-		{
-			String matched_str = bp.wf.Glo.multilingual("符合流程完成条件", "WorkNode", "match_workflow_completed", new String[0]);
-			if (this.getHisNode().getHisToNodes().size()== 0 && this.getHisNode().getItIsStartNode())
-			{
-				/* 如果流程完成 */
-				String overMsg = this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, matched_str, this.getHisNode(), this.rptGe);
-
-				if (this.getHisGenerWorkFlow().getTransferCustomType() == TransferCustomType.ByCCBPMDefine)
-				{
-					this.setStopFlow(true);
-				}
-
-				this.addMsg("OneNodeFlowOver", bp.wf.Glo.multilingual("@工作已经成功处理(一个节点的流程)。", "WorkNode", "node_completed_success", new String[0]));
-			}
-
-			if (this.getHisFlow().getCondsOfFlowComplete().size()>= 1 && this.getHisFlow().getCondsOfFlowComplete().GenerResult(this.rptGe, this.getWebUser()))
-			{
-				/*如果有流程完成条件，并且流程完成条件是通过的。*/
-				String stopMsg = this.getHisFlow().getCondsOfFlowComplete().getConditionDesc();
-				/* 如果流程完成 */
-				String overMsg = this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, matched_str + ":" + stopMsg, this.getHisNode(), this.rptGe);
-				this.setStopFlow(true);
-
-				// String path = BP.Sys.Base.Glo.Request.ApplicationPath;
-				String mymsg = "@" + matched_str + " " + stopMsg + " " + overMsg;
-				this.addMsg(SendReturnMsgFlag.FlowOver, mymsg, mymsg, SendReturnMsgType.Info);
-			}
-		}
-		catch (RuntimeException ex)
-		{
-			String str = bp.wf.Glo.multilingual("@判断流程({0})完成条件出现错误:{1}.", "WorkNode", "error_workflow_complete_condition", Arrays.toString(ex.getStackTrace()), this.getHisNode().getName());
-			throw new RuntimeException(str);
-		} catch (Exception e) {
-			throw new RuntimeException(e);
-		}
-
-		///#endregion
-	}
-	/**
 	 设置当前工作已经完成.
 
 	 @return
@@ -2358,16 +2316,14 @@ public class WorkNode
 		if (town.getHisNode().getTodolistModel() == TodolistModel.Order && current_gwls.size() > 1)
 		{
 			/*如果到达的节点是队列流程节点，就要设置他们的队列顺序.*/
-			int idx = 0;
+			//int idx = 0;
 			for (GenerWorkerList gwl : current_gwls.ToJavaList())
 			{
-				idx++;
-				if (idx == 1)
+				if (gwl.getIdx() != 1)
 				{
-					continue;
+					gwl.setPassInt(gwl.getIdx()+100);
+					gwl.Update();
 				}
-				gwl.setPassInt(idx + 100);
-				gwl.Update();
 			}
 		}
 
@@ -9370,6 +9326,7 @@ public class WorkNode
 			case SubThreadForward:
 			case FlowOver:
 			case DeleteFlowByFlag:
+			case Skip:
 				//判断是否有焦点字段，如果有就把它记录到日志里。
 				if (this.getHisNode().getFocusField().length() > 1)
 				{
@@ -9400,7 +9357,7 @@ public class WorkNode
 				if (this.getHisNode().getFrmWorkCheckSta() == FrmWorkCheckSta.Enable)
 				{
 					//获取审核组件信息
-					String sql = "SELECT Msg,MyPK From ND" + Integer.parseInt(this.getHisNode().getFlowNo()) + "Track Where WorkID=" + t.getWorkID() + " AND FID=" + t.getFID() + " AND ActionType=" + ActionType.WorkCheck.getValue() + " AND NDFrom=" + this.getHisNode().getNodeID() + " AND EmpFrom='" + getWebUser().getNo() + "' ORDER BY RDT DESC";
+					String sql = "SELECT Msg,MyPK From ND" + Integer.parseInt(this.getHisNode().getFlowNo()) + "Track Where WorkID=" + t.getWorkID() + " AND FID=" + t.getFID() + " AND (ActionType=" + ActionType.WorkCheck.getValue() + " OR ActionType="+ActionType.AutoWorkCheck.getValue()+") AND NDFrom=" + getNdFrom().getNodeID() + " AND EmpFrom='" + getWebUser().getNo() + "' ORDER BY RDT DESC";
 					DataTable dt = DBAccess.RunSQLReturnTable(sql);
 					if (dt.Rows.size() > 0)
 					{
@@ -9526,6 +9483,7 @@ public class WorkNode
 			case SubThreadForward:
 			case FlowOver:
 			case DeleteFlowByFlag:
+			case Skip:
 				//判断是否有焦点字段，如果有就把它记录到日志里。
 				if (this.getHisNode().getFocusField().length() > 1)
 				{
@@ -9554,7 +9512,7 @@ public class WorkNode
 				if (this.getHisNode().getFrmWorkCheckSta() == FrmWorkCheckSta.Enable)
 				{
 					//获取审核组件信息
-					String sql = "SELECT Msg,MyPK From ND" + Integer.parseInt(this.getHisNode().getFlowNo()) + "Track Where WorkID=" + t.getWorkID() + " AND FID=" + t.getFID() + " AND ActionType=" + ActionType.WorkCheck.getValue() + " AND NDFrom=" + this.getHisNode().getNodeID() + " AND EmpFrom='" + getWebUser().getNo() + "' ORDER BY RDT DESC";
+					String sql = "SELECT Msg,MyPK From ND" + Integer.parseInt(this.getHisNode().getFlowNo()) + "Track Where WorkID=" + t.getWorkID() + " AND FID=" + t.getFID() + " AND (ActionType=" + ActionType.WorkCheck.getValue() + " OR ActionType=" + ActionType.AutoWorkCheck.getValue()+") AND NDFrom=" + ndFrom.getNodeID() + " AND EmpFrom='" + getWebUser().getNo() + "' ORDER BY RDT DESC";
 					DataTable dt = DBAccess.RunSQLReturnTable(sql);
 					if (dt.Rows.size() > 0)
 					{
@@ -10485,6 +10443,61 @@ public class WorkNode
 			}
 		}
 		return wns;
+	}
+
+	/// <summary>
+	/// 检查一下流程完成条件.
+	/// </summary>
+	/// <returns></returns>
+	public boolean Func_CheckCompleteCondition() throws Exception {
+		if (this.getHisNode().getItIsSubThread() == true)
+			throw new Exception(bp.wf.Glo.multilingual("@流程设计错误：不允许在子线程上设置流程完成条件。", "WorkNode", "error_sub_thread", new String[0]));
+
+		this.setStopFlow(false);
+		String[] para = new String[1];
+		para[0] = this.getHisNode().getName();
+		this.addMsg("CurrWorkOver", Glo.multilingual("@当前节点工作[{0}]已经完成。", "WorkNode", "current_node_completed", para));
+
+       //判断流程条件.
+		try
+		{
+			String matched_str = Glo.multilingual("符合流程完成条件", "WorkNode", "match_workflow_completed", new String[0]);
+			if (this.getHisNode().getHisToNodes().stream().count() == 0 && this.getHisNode().getItIsStartNode())
+			{
+				/* 如果流程完成 */
+				String overMsg = this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, matched_str, this.getHisNode(), this.rptGe);
+
+				if (this.getHisGenerWorkFlow().getTransferCustomType() == TransferCustomType.ByCCBPMDefine)
+					this.setStopFlow(true);
+
+				this.addMsg("OneNodeFlowOver", Glo.multilingual("@工作已经成功处理(一个节点的流程)。", "WorkNode", "node_completed_success", new String[0]));
+			}
+
+			if (this.getHisFlow().getCondsOfFlowComplete().stream().count() >= 1
+					&& this.getHisFlow().getCondsOfFlowComplete().GenerResult(this.rptGe, this.getWebUser()))
+			{
+				/*如果有流程完成条件，并且流程完成条件是通过的。*/
+				String stopMsg = this.getHisFlow().getCondsOfFlowComplete().getConditionDesc();
+				/* 如果流程完成 */
+				String overMsg = this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, matched_str + ":" + stopMsg, this.getHisNode(), this.rptGe);
+				this.setStopFlow(true);
+
+				// string path = BP.Sys.Base.Glo.Request.ApplicationPath;
+				String mymsg = "@" + matched_str + " " + stopMsg + " " + overMsg;
+				this.addMsg(SendReturnMsgFlag.FlowOver, mymsg, mymsg, SendReturnMsgType.Info);
+			}
+
+			//停止流程.
+			return this.isStopFlow();
+		}
+		catch (Exception ex)
+		{
+			ex.printStackTrace();
+			String str = Glo.multilingual("@判断流程({0})完成条件出现错误:{1}.",
+					"WorkNode",
+					"error_workflow_complete_condition", ex.getMessage(), this.getHisNode().getName());
+			throw new Exception(str);
+		}
 	}
 	/**
 	 得当他的上一步工作

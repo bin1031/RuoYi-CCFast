@@ -5,6 +5,8 @@ import bp.ccbill.template.Collections;
 import bp.ccbill.template.Method;
 import bp.da.*;
 import bp.difference.handler.CommonFileUtils;
+import bp.port.Emp;
+import bp.port.Emps;
 import bp.sys.*;
 import bp.tools.DateUtils;
 import bp.tools.Encodes;
@@ -3247,7 +3249,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                 myen.SetValByKey("BillNo", no);
                 if (myen.Retrieve("BillNo", no) == 1 && bill.getEntityType() == EntityType.FrmDict) {
                     //给实体赋值
-                    errInfo += SetEntityAttrVal(no, dr, attrs, myen, dt, 1, bill);
+                    errInfo += SetEntityAttrVal(no,dr, attrs, myen, dt, 1, bill);
                     changeCount++;
                     successInfo += "&nbsp;&nbsp;<span>" + noColName + "为" + no + "," + nameColName + "为" + name + "的更新成功</span><br/>";
                     continue;
@@ -3255,7 +3257,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
 
 
                 //给实体赋值
-                errInfo += SetEntityAttrVal(no, dr, attrs, myen, dt, 0, bill);
+                errInfo += SetEntityAttrVal(no,dr, attrs, myen, dt, 0, bill);
                 count++;
                 successInfo += "&nbsp;&nbsp;<span>" + noColName + "为" + no + "," + nameColName + "为" + name + "的导入成功</span><br/>";
             }
@@ -3266,7 +3268,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         return "errInfo=" + errInfo + "@Split" + "count=" + count + "@Split" + "successInfo=" + successInfo + "@Split" + "changeCount=" + changeCount;
     }
 
-    private String SetEntityAttrVal(String no, DataRow dr, Attrs attrs, GEEntity en, DataTable dt, int saveType, FrmBill fbill) throws Exception {
+    private String SetEntityAttrVal(String no,DataRow dr, Attrs attrs, GEEntity en, DataTable dt, int saveType, FrmBill fbill) throws Exception {
 
         //单据数据不存在
         if (saveType == 0) {
@@ -3343,7 +3345,6 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                 }
                 continue;
             }
-
             String myval = dr.getValue(item.getDesc()).toString();
             en.SetValByKey(item.getKey(), myval);
         }

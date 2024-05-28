@@ -428,13 +428,13 @@ public class SFDBSrc extends EntityNoName
 		if(DataType.IsNullOrEmpty(connString) == true)
 			throw new Exception("err@请配置连接的字符串");
 		Hashtable ht = getPairs();
-		String ip = ht.get("IP").toString();
+		String ip = ht.get("IP") == null ? ht.get("Data Source").toString() : ht.get("IP").toString();
 		String port = ht.get("Port").toString();
-		String dbname = ht.get("DBName").toString();
-		String username = ht.get("Username").toString();
+		String dbname = ht.get("DBName") == null ? ht.get("Initial Catalog").toString() : ht.get("DBName").toString();
+		String username = ht.get("Username") == null ? ht.get("User ID").toString() : ht.get("Username").toString();
 		String password = ht.get("Password").toString();
-		String url="";//数据库连接的url
-		Connection con=null;
+		String url = "";//数据库连接的url
+		Connection con = null;
 		switch (this.getDBSrcType())
 		{
 			case bp.sys.DBSrcType.MSSQL:

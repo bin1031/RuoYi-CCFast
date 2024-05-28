@@ -1,0 +1,16 @@
+var K=Object.defineProperty;var A=(i,n,s)=>n in i?K(i,n,{enumerable:!0,configurable:!0,writable:!0,value:s}):i[n]=s;var w=(i,n,s)=>(A(i,typeof n!="symbol"?n+"":n,s),s);var F=(i,n,s)=>new Promise((c,p)=>{var d=a=>{try{r(s.next(a))}catch(o){p(o)}},f=a=>{try{r(s.throw(a))}catch(o){p(o)}},r=a=>a.done?c(a.value):Promise.resolve(a.value).then(d,f);r((s=s.apply(i,n)).next())});import D from"./Entity-BZme1FDm.js";import{aX as N,ay as T,aq as h,ar as U,au as _,aW as b,ax as g,H as u}from"./entry/index-BMprQAxk-1716860382361.js";import{MapData as E}from"./MapData-Dz24oSb1.js";import{downloadByData as W}from"./download-B62zmf7x.js";import"./Request-BYVyKXWk.js";import"./form-W8AqVxcG.js";import"./vue-BELWaG5H.js";import"./antd-Bp9C0Vyj.js";import"./EnumLab-s73159Ri.js";import"./GloComm-n4PI6Zjh.js";import"./FrmTrack-Bi4qlqtw.js";import"./DBAccess-CX4JAwUY.js";import"./base64Conver-t-3tszFb.js";class z extends N{constructor(){super("GPN_FlowExpImp");w(this,"Imp",`
+  #### 帮助
+   - 上传模板、选择模式进行导入流程操作.
+  ##### 选择模式说明
+   - 作为新流程导入1：由ccbpm自动生成新的流程编号
+   - 作为新流程导入2：使用流程模版里面的流程编号，如果该编号已经存在系统则会提示错误
+   - 作为新流程导入3：使用流程模版里面的流程编号，如果该编号已经存在系统则会覆盖此流程
+  `);w(this,"Exp",`
+  #### 关于流程模板
+   - ccbpm生成的流程模版是一个特定格式的xml文件。
+   - 它是流程引擎模版与表单引擎模版的完整的组合体。
+   - ccbpm的jflow与ccflow的流程引擎导出的流程模版通用。
+   - 流程模版用于流程设计者的作品交换。
+   - 在实施的过程中，我们可以把一个系统上的流程模版导入到另外一个系统中去。
+    
+  `);this.PageTitle="导入导出"}Init(){this.AddGroup("A","导入"),this.FileUpload("Imp","导入流程模板","请上传符合ccform表单格式的模式",this.Imp);const c=T.AtParaStringToJson("@0=作为新流程导入@1=作为新流程导入2@2=作为新流程导入3"),p=Object.keys(c),d=[];for(const f of p)d.push({No:f,Name:c[f]});this.SelectItemsByList("Imp.Way","选择模式","说明",!1,JSON.stringify(d)),this.AddGroup("B","导出"),this.AddBlank("Exp","导出流程模板",this.Exp),this.AddBlank("DTSField","检查模板字段",this.HelpUn)}GenerSorts(){return F(this,null,function*(){return Promise.resolve([])})}Save_TextBox_X(s,c,p,d,f){return F(this,null,function*(){const r=this.PKVal;if(s=="Imp.Way"){const a=new u("BP.WF.HttpHandler.WF_Admin_AttrFlow");a.AddFile(this.UploadFile),a.AddPara("FlowNo",r),a.AddPara("ImpWay",p);const o=yield a.DoMethodReturnJson("Imp_Done");return new h(U.Message,(o==null?void 0:o.Msg)||"创建成功")}if(s=="Exp"){const a=new D("BP.WF.Flow",r);yield a.Init();const o=new u("BP.WF.HttpHandler.WF_Admin_CCBPMDesigner");o.AddPara("FlowNo",r);const l=yield o.DoMethodReturnString("ExpFlowTemplete");return W(l,a.getData().Name+".xml","xml"),new h(U.DoNothing,"")}if(s=="DTSField"){const a=["WF_Flow","WF_Node","WF_Cond"],o=JSON.parse(yield _.toJSON([])),l=new E;for(const m of a){l.setPKVal(m),(yield l.IsExits())==!1&&(l.Name=m,l.PTable=m,yield l.Insert());const I=new b;yield I.Retrieve("FK_MapData",m);const x=o.filter(y=>y.PTable==m);for(const y of x){const M=(yield _.GetEn(y.No))._enMap.attrs;for(const e of M){if(I.find(P=>P.KeyOfEn===e.Key))continue;const t=new g;t.FK_MapData=m,t.KeyOfEn=e.Key,t.Name=e.Desc,t.MyDataType=e.MyDataType,t.UIContralType=e.UIContralType,e.IsEnum&&(t.LGType=1),e.IsFK&&(t.LGType=2),t.UIWidth=e.UIWidth,t.UIHeight=e.UIHeight,t.MinLen=e.MinLength,t.MaxLen=e.MaxLength,t.UIBindKey=e.UIBindKey,t.UIRefKey=e.UIRefKeyValue,t.UIRefKeyText=e.UIRefKeyText,t.UIVisible=e.UIVisible,t.UIIsEnable=e.UIIsReadonly,t.UIIsLine=e.UIIsLine,t.DefVal=e.DefaultVal,t.MyPK=t.FK_MapData+"_"+t.KeyOfEn,yield t.Insert(),I.push(t)}}}}return new h(U.Message,"检查成功.")})}}export{z as GPN_FlowExpImp};

@@ -85,6 +85,9 @@ public class SystemConfig {
 	public static String getFTPServerIP() {
 		return SystemConfig.getAppSettings().get("FTPServerIP").toString();
 	}
+	public static String getVstoExtensionVersion() {
+		return SystemConfig.getAppSettings().get("VstoExtensionVersion").toString();
+	}
 
 	public static int getFTPServerPort(){
 		return SystemConfig.GetValByKeyInt("FTPServerPort",0);
@@ -908,6 +911,9 @@ public class SystemConfig {
 	public static boolean getMessageIsEnableEmail() {
 		return GetValByKeyBoolen("MessageIsEnableEmail", false);
 	}
+	public static boolean getMessageIsEnableMobile() {
+		return GetValByKeyBoolen("MessageIsEnableMobile", false);
+	}
 	public static String getWXGZH_AppSecret(){
 		return getAppSettings().get("GZHAppSecret").toString();
 	}
@@ -1241,7 +1247,30 @@ public class SystemConfig {
 		}
 		return s;
 	}
-
+	/**
+	 * 密码组合类型
+	 *
+	 */
+	public static String getPassWordComposeType() {
+		String s = (String) ((SystemConfig.getAppSettings().get("PassWordComposeType") instanceof String)
+				? SystemConfig.getAppSettings().get("PassWordComposeType") : null);
+		if (s == null ) {
+			return "0";
+		}
+		return s;
+	}
+	/**
+	 * 第一次登录时是否要求修改密码
+	 *
+	 */
+	public static String getIsPassWordChangeBYFirstLogin() {
+		String s = (String) ((SystemConfig.getAppSettings().get("IsPassWordChangeBYFirstLogin") instanceof String)
+				? SystemConfig.getAppSettings().get("IsPassWordChangeBYFirstLogin") : null);
+		if (s == null ) {
+			return "0";
+		}
+		return s;
+	}
 
 	public static String getHostURL() {
 		if (DataType.IsNullOrEmpty(SystemConfig.getAppSettings().get("HostURL")) == false) {

@@ -376,9 +376,33 @@ public class BtnAttr
 	 */
 	public static final String OfficeTrackLab = "OfficeTrackLab";
 	/**
+	 * 下载公文正文标签
+	 */
+	public static final String DownGovLab = "DownGovLab";
+	/**
+	 * kk公文在线预览标签
+	 */
+	public static final String KKViewLab = "KKViewLab";
+	/**
+	 * vsto插件下载标签
+	 */
+	public static final String DownVSTOLab = "DownVSTOLab";
+	/**
 	 * 是否启用公文版本
 	 */
 	public static final String OfficeTrackEnalbe = "OfficeTrackEnalbe";
+	/**
+	 * 是否启用下载公文正文
+	 */
+	public static final String DownGovEnable = "DownGovEnable";
+	/**
+	 * 是否启用kk公文在线预览
+	 */
+	public static final String KKViewEnable = "KKViewEnable";
+	/**
+	 * vsto插件下载是否启用
+	 */
+	public static final String DownVSTOEnable = "DownVSTOEnable";
 	public static final String DocLeftWord = "DocLeftWord";
 	public static final String DocRightWord = "DocRightWord";
 	/** 

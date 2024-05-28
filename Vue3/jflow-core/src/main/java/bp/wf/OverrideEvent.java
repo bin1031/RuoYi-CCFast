@@ -35,6 +35,9 @@ public class OverrideEvent
 	public static String SendToEmail(SMS sms){
 		return "";
 	}
+	public static String SendToMobile(SMS sms){
+		return "";
+	}
 	public static String SendToDingDing(SMS sms) throws Exception
 	{
 		bp.da.Log.DefaultLogWriteLine(LogType.Info, "发送钉钉消息");

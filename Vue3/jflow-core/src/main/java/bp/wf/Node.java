@@ -1,6 +1,7 @@
 package bp.wf;
 
 import bp.da.*;
+import bp.difference.SystemConfig;
 import bp.sys.*;
 import bp.en.*; import bp.en.Map;
 import bp.wf.template.*;
@@ -105,18 +106,22 @@ public class Node extends Entity
 		String sql = "";
 		String ARDeptPara = this.getARDeptPara(); //参数.
 		String ARDeptModel = this.GetParaString("ARDeptModel");
-		if(DataType.IsNullOrEmpty(ARDeptModel)==true || DataType.IsNumStr(ARDeptModel) == false)
-			throw new RuntimeException("err@节点["+this.getName()+"]请检查接受人规则中部门集合范围配置是否正确");
+//		if(DataType.IsNullOrEmpty(ARDeptModel)==true || DataType.IsNumStr(ARDeptModel) == false)
+//			throw new RuntimeException("err@节点["+this.getName()+"]请检查接受人规则中部门集合范围配置是否正确");
+		String empNo=WebUser.getNo();
+		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+			empNo= WebUser.getOrgNo() + "_" + empNo;
+
 		switch (this.getARDeptModel())
 		{
 			case 0: //提交人所有的部门.
-				sql = "SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Emp='" + WebUser.getNo() + "'";
+				sql = "SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Emp='" + empNo + "'";
 				break;
 			case 1: //提交人登录部门.
-				sql = "SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Emp='" + WebUser.getNo() + "' AND FK_Dept='" + WebUser.getDeptNo() + "'";
+				sql = "SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Emp='" + empNo + "' AND FK_Dept='" + WebUser.getDeptNo() + "'";
 				break;
 			case 2: //提交人使用部门.
-				sql = "SELECT FK_Dept FROM WF_GenerWorkerList WHERE FK_Emp='" + WebUser.getNo() + "' AND WorkID=" + workID;
+				sql = "SELECT FK_Dept FROM WF_GenerWorkerList WHERE FK_Emp='" + empNo + "' AND WorkID=" + workID;
 				break;
 			case 3:// 发起人使用的部门
 				sql = "SELECT FK_Dept FROM WF_GenerWorkerList WHERE  FK_Node=" + Integer.parseInt(this.getFlowNo())+"01 AND WorkID=" + workID;
@@ -637,7 +642,7 @@ public class Node extends Entity
 	 获得事件
 	*/
 	public final FrmEvents getFrmEvents() throws Exception {
-		FrmEvents ens = (FrmEvents) this.GetEntitiesAttrFromAutoNumCache(new FrmEvents(), FrmEventAttr.FK_Node, this.getNodeID(), null, null, null);
+		FrmEvents ens = (FrmEvents) this.GetEntitiesAttrFromAutoNumCache(new FrmEvents(), FrmEventAttr.RefPKVal, this.getNodeID(), null, null, null);
 		return ens instanceof FrmEvents ? (FrmEvents)ens : null;
 	}
 
@@ -2302,7 +2307,7 @@ public class Node extends Entity
 	 接受人员集合里,是否排除当前操作员?
 	*/
 	public final boolean getItIsExpSender() {
-		return this.GetParaBoolen(NodeAttr.IsExpSender, true);
+		return this.GetParaBoolen(NodeAttr.IsExpSender);
 	}
 	public final void setItIsExpSender(boolean value)  {
 		this.SetPara(NodeAttr.IsExpSender, value);

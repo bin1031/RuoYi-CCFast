@@ -4503,6 +4503,8 @@ public class Flow extends bp.en.EntityNoName
 			newFlow.SetValByKey(FlowAttr.CreateDate,DataType.getCurrentDateTime());
 			newFlow.setVer(DataType.getCurrentDateTime());
 			newFlow.setItIsCanStart(false); //不能发起.
+			if(DataType.IsNullOrEmpty(this.getFlowMark())==false)
+				newFlow.setFlowMark(this.getFlowMark());
 			newFlow.DirectUpdate();
 			return newFlow.getNo();
 		}

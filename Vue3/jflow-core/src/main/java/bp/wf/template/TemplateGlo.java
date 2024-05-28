@@ -570,8 +570,16 @@ public class TemplateGlo
 							}
 							cd.SetValByKey(dc.ColumnName, val);
 						}
-						cd.setRefPKVal(fl.getNo()+"_"+cd.getNodeID()+"_"+cd.getToNodeID());
+						if(cd.getCondType() !=CondType.Flow){
+							cd.setRefPKVal(fl.getNo()+"_"+cd.getNodeID()+"_"+cd.getToNodeID());
+						}
+						if (cd.getCondType() == CondType.Flow)
+							cd.setRefPKVal(String.valueOf(cd.getNodeID()));
 						cd.setFlowNo(fl.getNo());
+						int specOperWay = cd.getSpecOperWay().getValue();
+						if(specOperWay == 10 || specOperWay == 11 ||specOperWay==24){
+							cd.SetValByKey(CondAttr.SpecOperPara,flowID + cd.getSpecOperPara().substring(iOldFlowLength));
+						}
 						cd.setMyPK(DBAccess.GenerGUID(0, null, null));
 						cd.DirectInsert();
 					}

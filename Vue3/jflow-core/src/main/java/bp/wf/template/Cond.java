@@ -11,7 +11,7 @@ import bp.web.WebUser;
 import bp.wf.*;
 import java.util.*;
 
-/** 
+/**
  条件
 */
 public class Cond extends EntityMyPK
@@ -63,7 +63,7 @@ public class Cond extends EntityMyPK
 
 
 		///#region 参数属性.
-	/** 
+	/**
 	 指定人员方式
 	*/
 	public final SpecOperWay getSpecOperWay() {
@@ -72,7 +72,7 @@ public class Cond extends EntityMyPK
 	public final void setSpecOperWay(SpecOperWay value)  {
 		this.SetValByKey(CondAttr.SpecOperWay, value.getValue());
 	}
-	/** 
+	/**
 	 指定人员参数
 	*/
 	// Vue3 从Row中读写 @wanglu
@@ -83,18 +83,18 @@ public class Cond extends EntityMyPK
 		this.SetValByKey(CondAttr.SpecOperPara, value);
 	}
 	// end
-	/** 
+	/**
 	 求指定的人员.
 	*/
 	public final String getSpecOper() throws Exception {
-		SpecOperWay way = this.getSpecOperWay();
-		if (way == SpecOperWay.CurrOper)
+		int specOperWay  = this.GetValIntByKey(CondAttr.SpecOperWay,0);
+		if (specOperWay == 0 || specOperWay == 1 || specOperWay==2)
 		{
 			return bp.web.WebUser.getNo();
 		}
 
 
-		if (way == SpecOperWay.SpecNodeOper)
+		if (specOperWay == SpecOperWay.SpecNodeOper.getValue())
 		{
 			String sql = "SELECT FK_Emp FROM WF_GenerWorkerlist WHERE FK_Node=" + this.getSpecOperPara() + " AND WorkID=" + this.getWorkID();
 			String fk_emp = DBAccess.RunSQLReturnStringIsNull(sql, null);
@@ -105,7 +105,7 @@ public class Cond extends EntityMyPK
 			return fk_emp;
 		}
 
-		if (way == SpecOperWay.SpecSheetField)
+		if (specOperWay == SpecOperWay.SpecSheetField.getValue())
 		{
 			if (this.en.getRow().containsKey(this.getSpecOperPara().replace("@", "").replace(this.en.getRptName()+"_","")) == false)
 			{
@@ -115,7 +115,7 @@ public class Cond extends EntityMyPK
 			return this.en.GetValStringByKey(this.getSpecOperPara().replace("@", "").replace(this.en.getRptName()+"_",""));
 		}
 
-		if (way == SpecOperWay.CurrOper)
+		if (specOperWay == SpecOperWay.CurrOper.getValue())
 		{
 			if (this.en.getRow().containsKey(this.getSpecOperPara().replace("@", "").replace(this.en.getRptName()+"_","")) == false)
 			{
@@ -125,7 +125,7 @@ public class Cond extends EntityMyPK
 			return this.en.GetValStringByKey(this.getSpecOperPara().replace("@", ""));
 		}
 
-		if (way == SpecOperWay.SpenEmpNo)
+		if (specOperWay == SpecOperWay.SpenEmpNo.getValue())
 		{
 			if (DataType.IsNullOrEmpty(this.getSpecOperPara()) == false)
 			{
@@ -134,7 +134,7 @@ public class Cond extends EntityMyPK
 			return this.getSpecOperPara();
 		}
 
-		throw new RuntimeException("@配置异常，没有判断的条件类型。");
+		return "";
 	}
 
 		///#endregion 参数属性.
@@ -142,7 +142,7 @@ public class Cond extends EntityMyPK
 
 		///#region 基本属性.
 	public GERpt en = null;
-	/** 
+	/**
 	 数据来源
 	*/
 	public final ConnDataFrom getHisDataFrom() {
@@ -202,7 +202,7 @@ public class Cond extends EntityMyPK
 	public final void setDataFromText(String value){
 		this.SetValByKey(CondAttr.DataFromText, value);
 	}
-	/** 
+	/**
 	 流程编号
 	*/
 	public final String getFlowNo()  {
@@ -211,7 +211,7 @@ public class Cond extends EntityMyPK
 	public final void setFlowNo(String value){
 		this.SetValByKey(CondAttr.FK_Flow, value);
 	}
-	/** 
+	/**
 	 隶属流程编号，用于备份删除.
 	*/
 	public final String getRefFlowNo()  {
@@ -220,7 +220,7 @@ public class Cond extends EntityMyPK
 	public final void setRefFlowNo(String value){
 		this.SetValByKey(CondAttr.RefFlowNo, value);
 	}
-	/** 
+	/**
 	 数据源
 	*/
 	public final String getDBSrcNo()  {
@@ -229,7 +229,7 @@ public class Cond extends EntityMyPK
 	public final void setDBSrcNo(String value){
 		this.SetValByKey(CondAttr.FK_DBSrc, value);
 	}
-	/** 
+	/**
 	 备注
 	*/
 	public final String getNote()  {
@@ -238,7 +238,7 @@ public class Cond extends EntityMyPK
 	public final void setNote(String value){
 		this.SetValByKey(CondAttr.Note, value);
 	}
-	/** 
+	/**
 	 条件类型(表单条件，角色条件，部门条件，开发者参数)
 	*/
 	public final CondType getCondType() {
@@ -253,7 +253,7 @@ public class Cond extends EntityMyPK
 	public final void setCondTypeInt(int value){
 		this.SetValByKey(CondAttr.CondType, value);
 	}
-	/** 
+	/**
 	 节点ID
 	*/
 	public final int getNodeID()  {
@@ -262,7 +262,7 @@ public class Cond extends EntityMyPK
 	public final void setNodeID(int value){
 		this.SetValByKey(CondAttr.FK_Node, value);
 	}
-	/** 
+	/**
 	 对方向条件有效
 	*/
 	public final int getToNodeID()  {
@@ -311,7 +311,7 @@ public class Cond extends EntityMyPK
 		this.setMyPK(DBAccess.GenerGUID(0, null, null));
 		return super.beforeInsert();
 	}
-	/** 
+	/**
 	 清除数据缓存
 	*/
 	@Override
@@ -324,6 +324,7 @@ public class Cond extends EntityMyPK
 	@Override
 	protected void afterDelete() throws Exception
 	{
+		Log.DebugWriteInfo("用户[" + WebUser.getNo() + "]，执行删除方向条件，数据=" + bp.tools.Json.ToJson(this));
 		Flow flow = new Flow(this.getFlowNo());
 		flow.ClearAutoNumCache(true);
 		super.afterDelete();
@@ -333,7 +334,7 @@ public class Cond extends EntityMyPK
 
 
 		///#region 实现基本的方方法
-	/** 
+	/**
 	 属性
 	*/
 	public final String getAttrNo()  {
@@ -361,7 +362,7 @@ public class Cond extends EntityMyPK
 		this.SetValByKey(CondAttr.AttrKey, attr.getKeyOfEn());
 		this.SetValByKey(CondAttr.AttrName, attr.getName());
 	}
-	/** 
+	/**
 	 要运算的实体属性
 	*/
 	public final String getAttrKey()  {
@@ -370,7 +371,7 @@ public class Cond extends EntityMyPK
 	public final void setAttrKey(String value){
 		this.SetValByKey(CondAttr.AttrKey, value);
 	}
-	/** 
+	/**
 	 属性名称
 	*/
 	public final String getAttrName()  {
@@ -379,7 +380,7 @@ public class Cond extends EntityMyPK
 	public final void setAttrName(String value){
 		this.SetValByKey(CondAttr.AttrName, value);
 	}
-	/** 
+	/**
 	 Idx
 	*/
 	public final int getIdx()  {
@@ -388,13 +389,13 @@ public class Cond extends EntityMyPK
 	public final void setIdx(int value){
 		this.SetValByKey(CondAttr.Idx, value);
 	}
-	/** 
+	/**
 	 计算方向
 	*/
 	public final boolean getJSFX()  {
 		return this.GetValBooleanByKey(CondAttr.JSFX);
 	}
-	/** 
+	/**
 	 操作的值
 	*/
 	public final String getOperatorValueT()  {
@@ -403,7 +404,7 @@ public class Cond extends EntityMyPK
 	public final void setOperatorValueT(String value){
 		this.SetValByKey(CondAttr.OperatorValueT, value);
 	}
-	/** 
+	/**
 	 运算符号
 	*/
 	public final String getOperatorNo() throws Exception {
@@ -446,7 +447,7 @@ public class Cond extends EntityMyPK
 
 		this.SetValByKey(CondAttr.FK_Operator, val);
 	}
-	/** 
+	/**
 	 运算值
 	*/
 	public final Object getOperatorValue() throws Exception {
@@ -477,7 +478,7 @@ public class Cond extends EntityMyPK
 	public final void setOperatorValue(Object value){
 		this.SetValByKey(CondAttr.OperatorValue, value instanceof String ? (String)value : null);
 	}
-	/** 
+	/**
 	 操作值Str
 	*/
 	public final String getOperatorValueStr() throws Exception {
@@ -485,13 +486,13 @@ public class Cond extends EntityMyPK
 		sql = sql.replace("~", "'");
 		return sql;
 	}
-	/** 
+	/**
 	 操作值int
 	*/
 	public final int getOperatorValueInt()  {
 		return this.GetValIntByKey(CondAttr.OperatorValue);
 	}
-	/** 
+	/**
 	 操作值boolen
 	*/
 	public final boolean getOperatorValueBool()  {
@@ -507,7 +508,7 @@ public class Cond extends EntityMyPK
 		_FID = value;
 	}
 
-	/** 
+	/**
 	 workid
 	*/
 	private long _WorkID = 0;
@@ -519,29 +520,29 @@ public class Cond extends EntityMyPK
 	{
 		_WorkID = value;
 	}
-	/** 
+	/**
 	 条件消息
 	*/
 	public String MsgOfCond = "";
-	/** 
+	/**
 	 上移
-	 
+
 	 @param fk_node 节点ID
 	*/
 	public final void DoUp(int fk_node) throws Exception {
 		int condtypeInt = this.getCondType().getValue();
 		this.DoOrderUp(CondAttr.FK_Node, String.valueOf(fk_node), CondAttr.CondType, String.valueOf(condtypeInt), CondAttr.Idx);
 	}
-	/** 
+	/**
 	 下移
-	 
+
 	 @param fk_node 节点ID
 	*/
 	public final void DoDown(int fk_node) throws Exception {
 		int condtypeInt = this.getCondType().getValue();
 		this.DoOrderDown(CondAttr.FK_Node, String.valueOf(fk_node), CondAttr.CondType, String.valueOf(condtypeInt), CondAttr.Idx);
 	}
-	/** 
+	/**
 	 方向条件-下移
 	*/
 	public final void DoDown2020Cond() throws Exception {
@@ -565,7 +566,7 @@ public class Cond extends EntityMyPK
 			this.DoOrderDown(CondAttr.FK_Node, this.getNodeID(), CondAttr.CondType, CondType.Node.getValue(), CondAttr.Idx);
 		}
 	}
-	/** 
+	/**
 	 方向条件-上移
 	*/
 	public final void DoUp2020Cond() throws Exception {
@@ -594,15 +595,15 @@ public class Cond extends EntityMyPK
 
 
 		///#region 构造方法
-	/** 
+	/**
 	 条件
 	*/
 	public Cond()
 	{
 	}
-	/** 
+	/**
 	 条件
-	 
+
 	 @param mypk
 	*/
 	public Cond(String mypk) throws Exception
@@ -615,7 +616,7 @@ public class Cond extends EntityMyPK
 
 
 		///#region 公共方法
-	/** 
+	/**
 	 这个条件能不能通过
 	*/
 	public boolean isPassed() throws Exception {
@@ -1484,7 +1485,7 @@ public class Cond extends EntityMyPK
 			throw new RuntimeException("@判断条件:Node=[" + this.getNodeID() + "," + nd23.getEnDesc() + "], 出现错误。@" + ex.getMessage() + "。有可能您设置了非法的条件判断方式。");
 		}
 	}
-	/** 
+	/**
 	 属性
 	*/
 	@Override
@@ -1563,7 +1564,7 @@ public class Cond extends EntityMyPK
 		return deptNos;
 	}
 
-	/** 
+	/**
 	 是否递归子部门 - 对部门条件计算有效.
 	*/
 	public final boolean getItIsSubDept() throws Exception {

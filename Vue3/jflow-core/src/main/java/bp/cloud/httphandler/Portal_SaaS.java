@@ -40,6 +40,11 @@ public class Portal_SaaS extends bp.difference.handler.DirectoryPageBase
 		return bp.tools.Json.ToJson(dt);
 	}
 
+	/**
+	 * JFlow要用到，根据OrgNo获取对应的组织数据
+	 * @return
+	 * @throws Exception
+	 */
 	public final String GetOrgByNo() throws Exception {
 		String no = this.GetRequestVal("OrgNo");
 		if(DataType.IsNullOrEmpty(no)){
@@ -51,6 +56,38 @@ public class Portal_SaaS extends bp.difference.handler.DirectoryPageBase
 			return "err@组织不存在.";
 		}
 		return org.ToJson();
+	}
+
+	/**
+	 * JFlow要用到，根据UserID获取对应的组织集合
+	 * @return
+	 * @throws Exception
+	 */
+	public String GetOrgs() throws Exception {
+		DataTable orgs = new DataTable();
+		orgs.Columns.Add("no");	//组织编号
+		orgs.Columns.Add("name"); //组织名称
+		String userNo = this.GetRequestVal("UserID");
+		bp.cloud.Emps emps = new bp.cloud.Emps();
+		emps.Retrieve("UserID", userNo);
+		DataTable dt = emps.ToDataTableField();
+		for (int i = 0; i < dt.Rows.size(); i++)
+		{
+			DataRow emp = dt.Rows.get(i);
+			String orgNo = emp.getValue("OrgNo").toString();
+			bp.cloud.Org org = new bp.cloud.Org();
+			org.setNo(orgNo);
+			if (org.RetrieveFromDBSources() == 0)
+			{
+				return "err@组织不存在.组织编号["+ orgNo + "]";
+			}
+
+			DataRow dr = orgs.NewRow();
+			dr.setValue("no", org.getNo());
+			dr.setValue("name", org.getName());
+			orgs.Rows.add(dr);
+		}
+		return bp.tools.Json.ToJson(orgs);
 	}
 	public String User_OrgNos() throws Exception {
 		String userId = this.GetRequestVal("TB_No");

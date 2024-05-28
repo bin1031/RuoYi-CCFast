@@ -49,14 +49,15 @@ public class Dev2Interface
 
 		Paras ps = new Paras();
 		String dbstr = SystemConfig.getAppCenterDBVarStr();
-		String wfSql = "AND  1=1  ";
+		String wfSql = "";
 
 		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 		{
 			wfSql = " AND OrgNo='" + WebUser.getOrgNo() + "'";
 		}
 
-		ps.SQL = "SELECT count(b.WorkID) as Num FROM WF_Generworkflow a JOIN WF_GenerWorkerList b ON a.WorkID=b.WorkID WHERE b.FK_Emp=" + dbstr + "FK_Emp AND b.IsPass=0  AND a.WFState <> 0 " + wfSql;
+		//ps.SQL = "SELECT count(b.WorkID) as Num FROM WF_Generworkflow a JOIN WF_GenerWorkerList b ON a.WorkID=b.WorkID WHERE b.FK_Emp=" + dbstr + "FK_Emp AND b.IsPass=0  AND a.WFState <> 0 " + wfSql;
+		ps.SQL = "SELECT  count(WorkID) as Num FROM WF_EmpWorks A WHERE  TaskSta=0 AND A.FK_Emp=" + dbstr + "FK_Emp " + wfSql;
 		ps.Add("FK_Emp", userNo);
 		return DBAccess.RunSQLReturnValInt(ps);
 	}
@@ -1939,6 +1940,25 @@ public class Dev2Interface
 
 		//获得待办.
 		DataTable dt = DBAccess.RunSQLReturnTable(sql);
+		if(SystemConfig.getCustomerNo().equals("TianYu")){
+			String  sortSQL="WITH RECURSIVE cte AS ( SELECT No, ParentNo, CAST(Name AS CHAR(3000)) AS path FROM WF_FlowSort WHERE No!='1' UNION ALL"
+					+" SELECT n.No, n.ParentNo, CONCAT(cte.path, '_', n.Name) FROM WF_FlowSort n INNER JOIN cte ON n.ParentNo = cte.No)"
+					+"SELECT No, ParentNo, path FROM cte";
+			DataTable sortDt = DBAccess.RunSQLReturnTable(sortSQL);
+			dt.Columns.Add("SortName");
+			for(DataRow dr :dt.Rows){
+				if(dr.getValue("FK_FlowSort")==null || dr.getValue("FK_FlowSort").toString().equals(""))
+					dr.setValue("SortName","");
+				else{
+					List<DataRow> drr = sortDt.select("No='"+dr.getValue("FK_FlowSort").toString()+"'");
+					if(drr.size()>0)
+						dr.setValue("SortName",drr.get(0).getValue("path"));
+					else
+						dr.setValue("SortName","");
+				}
+
+			}
+		}
 
 		//添加oracle的处理
 		if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase)
@@ -2995,7 +3015,7 @@ public class Dev2Interface
 		int state = WFState.Hungup.getValue();
 		qo.AddWhere(GenerWorkFlowAttr.WFState, state);
 		qo.addAnd();
-		qo.AddWhere(GenerWorkFlowAttr.Sender, " LIKE ", "%" + WebUser.getNo() + ",%");
+		qo.AddWhere(GenerWorkFlowAttr.AtPara, " LIKE ", "'%@Hunguper=" + WebUser.getNo() + "%'");
 		if (flowNo != null)
 		{
 			qo.addAnd();
@@ -4320,6 +4340,7 @@ public class Dev2Interface
 
 		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 		{
+			excuteFirstLogin();
 			Token mytk = new Token();
 			mytk.setMyPK(token);
 			mytk.setEmpNo(WebUser.getNo());
@@ -4336,11 +4357,11 @@ public class Dev2Interface
 		}
 
 		//单点模式,严格模式.
-		if (SystemConfig.getTokenModel() == 1)
+		if (SystemConfig.getTokenModel() ==1)
 		{
 			return Port_GenerToken_2021(WebUser.getNo(), logDev, 0, false);
 		}
-
+		excuteFirstLogin();
 		//记录token.
 		Token tk = new Token();
 		tk.setMyPK(token);
@@ -4367,6 +4388,24 @@ public class Dev2Interface
 
 		WebUser.setToken(tk.getMyPK());
 		return tk.getMyPK();
+	}
+
+	/**
+	 * 判断是否第一次登录
+	 */
+	private static void excuteFirstLogin()   {
+		String no=WebUser.getNo();
+		Token tk = new Token();
+		tk.setEmpNo(no);
+		boolean isExist= false;
+		try {
+			isExist = tk.IsExit("EmpNo",no);
+		} catch (Exception e) {
+		}
+		WebUser.setIsFirstLogin("0");
+		if(!isExist){
+			WebUser.setIsFirstLogin("1");
+		}
 	}
 	/**
 	 外部写入token
@@ -4488,7 +4527,7 @@ public class Dev2Interface
 		String myGuid = emp.GetParaString(key); //获得token.
 		String guidOID_Dt = emp.GetParaString(key + "_DT"); // token 的过期日期.
 
-
+		WebUser.setIsFirstLogin("0");
 			///#region 如果是第1次登录，就生成新的token.
 		if (isGenerNewToken == true || DataType.IsNullOrEmpty(myGuid) == true || DataType.IsNullOrEmpty(guidOID_Dt) == true)
 		{
@@ -4501,6 +4540,9 @@ public class Dev2Interface
 			emp.SetPara(key + "_DT", dt.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
 			emp.Update();
 			WebUser.setToken(guid);
+			if(SystemConfig.getIsPassWordChangeBYFirstLogin().equals("1")){
+				WebUser.setIsFirstLogin("1");
+			}
 			return guid;
 		}
 
@@ -15361,6 +15403,15 @@ c	*/
 		return tk.getMyPK();
 	}
 
+	public static boolean Flow_CheckFlowIsOver(long workID) throws Exception {
+		GenerWorkFlow gwf = new GenerWorkFlow(workID);
+		if (gwf.getWFState() == WFState.Complete)
+			return true;
+
+		WorkNode wn = new WorkNode(workID, gwf.getNodeID());
+		wn.CheckFrm1ToN();
+		return wn.Func_CheckCompleteCondition();
+	}
 	/**
 	 * 计算未来流程运行路线
 	 * @param WorkID

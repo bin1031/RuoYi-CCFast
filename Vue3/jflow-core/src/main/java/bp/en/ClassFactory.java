@@ -200,6 +200,8 @@ public class ClassFactory {
 				return new TSEntitiesWorkID(className);
 			if (map.getAttrs().contains("NodeID"))
 				return new TSEntitiesNodeID(className);
+			if (map.getAttrs().contains("OID"))
+				return new TSEntitiesOID(className);
 			return null;
 		}
 		className = bp.sys.base.Glo.DealClassEntityName(className);

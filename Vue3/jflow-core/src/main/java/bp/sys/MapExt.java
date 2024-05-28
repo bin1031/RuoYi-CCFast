@@ -1212,9 +1212,7 @@ public class MapExt extends EntityMyPK
 				String val = json.getString(key);
 				if (DataType.IsNullOrEmpty(val))
 					val = "";
-				if (val.equals("") == false) {
-					sql = sql.replace("@" + key, val);
-				}
+				sql = sql.replace("@" + key, val);
 			}
 		}
 		sql = DealExp(sql, "", null);

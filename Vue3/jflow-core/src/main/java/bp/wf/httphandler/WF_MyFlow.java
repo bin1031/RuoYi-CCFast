@@ -1278,14 +1278,14 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 				dt.Rows.add(dr); // 发起会签子流程
 			}
 
-			// 是否启用 挂起.
-			if (btnLab.getHungEnable() == true) {
-				dr = dt.NewRow();
-				dr.setValue("No", "Hungup");
-				dr.setValue("Name", btnLab.getHungLab()); // 挂起.
-				dr.setValue("Oper", "");
-				dt.Rows.add(dr); // 挂起
-			}
+			// 是否启用 挂起.zsy0521取消掉挂起
+//			if (btnLab.getHungEnable() == true) {
+//				dr = dt.NewRow();
+//				dr.setValue("No", "Hungup");
+//				dr.setValue("Name", btnLab.getHungLab()); // 挂起.
+//				dr.setValue("Oper", "");
+//				dt.Rows.add(dr); // 挂起
+//			}
 
 			// if (btnLab.WorkCheckEnable)
 			// {
@@ -1670,6 +1670,31 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 				dt.Rows.add(dr);
 			}
 
+			//下载公文正文
+			if (btnLab.getDownGovEnable()) {
+				dr = dt.NewRow();
+				dr.setValue("No","DownGovEnable");
+				dr.setValue("Name",btnLab.getDownGovLab());
+				dr.setValue("Oper", "");
+				dt.Rows.add(dr);
+			}
+			//公文正文在线预览
+			if (btnLab.getKKViewEnable()) {
+				dr = dt.NewRow();
+				dr.setValue("No","KKViewEnable");
+				dr.setValue("Name",btnLab.getKKViewLab());
+				dr.setValue("Oper", "");
+				dt.Rows.add(dr);
+			}
+			//下载VSTO插件
+			if (btnLab.getDownVSTOEnable())
+			{
+				dr = dt.NewRow();
+				dr.setValue("No","DownVSTOEnable");
+				dr.setValue("Name",btnLab.getDownVSTOLab());
+				dr.setValue("Oper", "");
+				dt.Rows.add(dr);
+			}
 
 			boolean isMobile = this.GetRequestValBoolen("IsMobile");
 			if (isMobile == false && btnLab.getQRCodeRole() != 0) {
@@ -1796,7 +1821,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 				if (submitSFEnable == 1) {
 					// 获取当前人部门岗位
 					sql = "SELECT A.No AS DeptNo,A.Name AS DeptName From Port_Dept A,Port_DeptEmp B WHERE A.No=B.FK_Dept  AND B.FK_Emp='"
-							+ WebUser.getNo() + "'";
+							+ WebUser.getUserID() + "'";
 					DataTable depts = DBAccess.RunSQLReturnTable(sql);
 					depts.TableName = "Depts";
 					ds.Tables.add(depts);
@@ -1804,7 +1829,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 				if (submitSFEnable == 2) {
 					// 获取当前人部门岗位
 					sql = "SELECT A.No AS DeptNo,B.No AS StationNo,A.Name AS DeptName,B.Name AS StationName From Port_Dept A,Port_Station B,Port_DeptEmpStation C WHERE A.No=C.FK_Dept AND B.No=C.FK_Station AND C.FK_Emp='"
-							+ WebUser.getNo() + "'";
+							+ WebUser.getUserID() + "'";
 					DataTable deptStas = DBAccess.RunSQLReturnTable(sql);
 					deptStas.TableName = "DeptStaion";
 					ds.Tables.add(deptStas);
@@ -3793,6 +3818,19 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 			msgHtml += returnObjs.ToMsgOfHtml() + "</br>";
 		}
 		return "启动的子流程信息如下:</br>" + msgHtml;
+	}
+
+	public String Send_CheckFlowOver() throws Exception {
+		try {
+			boolean val = Dev2Interface.Flow_CheckFlowIsOver(this.getWorkID());
+			if (val == false)
+				return "0";
+			else
+				return "1";
+		}catch(Exception e)
+		{
+			return "0";
+		}
 	}
 
 	public String CreateHtmlFile() throws Exception {

@@ -571,12 +571,46 @@ public class BtnLab extends Entity
 	 * @return
 	 */
 	public final boolean getOfficeTrackEnalbe()  {return this.GetValBooleanByKey(BtnAttr.OfficeTrackEnalbe);}
+	/**
+	 * 是否启用下载公文正文
+	 * @return
+	 */
+	public final boolean getDownGovEnable()  {return this.GetValBooleanByKey(BtnAttr.DownGovEnable);}
 
+	/**
+	 * kkfile公文在线预览是否启用
+	 * @return
+	 */
+	public final boolean getKKViewEnable()  {return this.GetValBooleanByKey(BtnAttr.KKViewEnable);}
+
+	/**
+	 * vsto插件下载是否启用
+	 * @return
+	 */
+	public final boolean getDownVSTOEnable()  {return this.GetValBooleanByKey(BtnAttr.DownVSTOEnable);}
 	/**
 	 * 公文版本
 	 * @return
 	 */
 	public final String getOfficeTrackLab()  {return this.GetValStringByKey(BtnAttr.OfficeTrackLab);}
+
+	/**
+	 * 下载公文正文标签
+	 * @return
+	 */
+	public final String getDownGovLab()  {return this.GetValStringByKey(BtnAttr.DownGovLab);}
+
+	/**
+	 * kk公文在线预览标签
+	 * @return
+	 */
+	public final String getKKViewLab()  {return this.GetValStringByKey(BtnAttr.KKViewLab);}
+
+	/**
+	 * vsto插件下载标签
+	 * @return
+	 */
+	public final String getDownVSTOLab()  {return this.GetValStringByKey(BtnAttr.DownVSTOLab);}
 	public final int getOfficeBtnEnableInt()  {
 		return this.GetValIntByKey(BtnAttr.OfficeBtnEnable);
 	}
@@ -754,9 +788,14 @@ public class BtnLab extends Entity
 
 		map.AddDDLSysEnum(BtnAttr.OfficeBtnLocal, 0, "按钮位置", true, true, BtnAttr.OfficeBtnLocal, "@0=工具栏上@1=表单标签(divID=GovDocFile)", false);
 		map.AddTBString(BtnAttr.OfficeTrackLab, "公文版本", "公文版本", true, false, 0, 50, 10);
+		map.AddTBString(BtnAttr.DownVSTOLab, "下载VSTO插件", "下载VSTO插件", true, false, 0, 50, 10);
+		map.AddBoolean(BtnAttr.DownVSTOEnable, false, "是否启用", true, true);
 		map.AddBoolean(BtnAttr.OfficeTrackEnalbe, false, "是否启用", true, true);
+		map.AddTBString(BtnAttr.DownGovLab, "下载公文", "下载公文", true, false, 0, 50, 10);
+		map.AddBoolean(BtnAttr.DownGovEnable, false, "是否启用", true, true);
+		map.AddTBString(BtnAttr.KKViewLab, "KK在线预览", "KK在线预览", true, false, 0, 50, 10);
+		map.AddBoolean(BtnAttr.KKViewEnable, false, "是否启用", true, true);
 			///#endregion 公文相关.
-
 		//map.AddTBString(BtnAttr.OfficeBtnLab, "公文主文件", "公文按钮标签", true, false, 0, 50, 10);
 		//map.AddBoolean(BtnAttr.OfficeBtnEnable, false, "是否启用", true, true);
 

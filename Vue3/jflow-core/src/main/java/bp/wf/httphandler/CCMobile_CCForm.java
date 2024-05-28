@@ -22,12 +22,13 @@ import java.text.SimpleDateFormat;
 import java.util.*;
 import java.io.*;
 import java.time.*;
-/** 
+/**
  表单
 */
 public class CCMobile_CCForm extends bp.difference.handler.DirectoryPageBase
 {
-	/** 
+
+	/**
 	 构造函数
 	*/
 	public CCMobile_CCForm() throws Exception {
@@ -42,10 +43,10 @@ public class CCMobile_CCForm extends bp.difference.handler.DirectoryPageBase
 		WF_CCForm ccform = new WF_CCForm();
 		return ccform.AttachmentUpload_Down();
 	}
-	/** 
+	/**
 	 表单初始化.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Frm_Init() throws Exception {
 		WF_CCForm ccform = new WF_CCForm();
@@ -493,7 +494,7 @@ public class CCMobile_CCForm extends bp.difference.handler.DirectoryPageBase
 		return bp.gpm.weixin.WeiXinEntity.getAccessToken();
 	}
 
-	/** 
+	/**
 	 下载微信服务器图片，上传到应用服务器
 	*/
 	public final String MyFlowGener_SaveUploadeImg()
@@ -579,10 +580,10 @@ public class CCMobile_CCForm extends bp.difference.handler.DirectoryPageBase
 			baos.close();
 		}
 	}
-	/** 
+	/**
 	 调用企业号获取地理位置
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String GetWXConfigSetting() throws Exception {
 		String htmlPage = this.GetRequestVal("htmlPage");
@@ -596,18 +597,20 @@ public class CCMobile_CCForm extends bp.difference.handler.DirectoryPageBase
 		String jsapi_ticket = "";
 		String url1 = htmlPage;
 		//获取 AccessToken
+		String CorpID = this.GetRequestVal("CorpID");
+		if(DataType.IsNullOrEmpty(CorpID) == false)
+			SystemConfig.getAppSettings().put("CorpID",CorpID);
+		String CorpSecret = this.GetRequestVal("CorpSecret");
+		if(DataType.IsNullOrEmpty(CorpSecret) == false)
+			SystemConfig.getAppSettings().put("AppSecret",CorpSecret);
 		String accessToken = bp.gpm.weixin.WeiXinEntity.getAccessToken();
 
 		String url = "https://qyapi.weixin.qq.com/cgi-bin/get_jsapi_ticket?access_token=" + accessToken;
 		String str = DataType.ReadURLContext(url, 9999);
-		//权限签名算法
-		bp.gpm.weixin.Ticket ticket = (bp.gpm.weixin.Ticket) FormatToJson.ParseFromJson(str);
-
-		if (Objects.equals(ticket.getErrcode(), "0"))
-		{
-			jsapi_ticket = ticket.getTicket();
-		}
-		else
+		JSONObject jd = JSONObject.fromObject(str);
+		if(jd.getString("errcode").equals("0")){
+			jsapi_ticket = jd.getString("ticket");
+		}else
 		{
 			return "err:@获取jsapi_ticket失败+accessToken=" + accessToken;
 		}
@@ -659,10 +662,10 @@ public class CCMobile_CCForm extends bp.difference.handler.DirectoryPageBase
 		return result;
 
 	}
-	/** 
+	/**
 	 获取微信公众号的签名
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String GetWXGZHConfigSetting() throws Exception {
 		String htmlPage = this.GetRequestVal("htmlPage");

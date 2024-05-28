@@ -45,6 +45,7 @@ public class DoWhatList
 	public static final String Bill = "Bill";
 	public static final String Home = "Home";
 	public static final String MyStartFlows = "MyStartFlows";
+	public static final String MyStartFlowsForVue3 = "MyStartFlowsForVue3";
 	public static final String MyJoinFlows = "MyJoinFlows";
 	public static final String GenerWorkFlowViews = "GenerWorkFlowViews";
 	/**

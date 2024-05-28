@@ -2,8 +2,6 @@ package bp.en;
 
 import bp.da.*;
 import bp.difference.SystemConfig;
-import bp.tools.StringHelper;
-import java.util.*;
 
 /** 
  QueryObject 的摘要说明。
@@ -1563,6 +1561,7 @@ public class QueryObject
 			throw ex;
 		}
 	}
+	private boolean checkedTable = false;
 	/** 
 	 得到返回的数量
 	 
@@ -1629,8 +1628,12 @@ public class QueryObject
 		}
 		catch (RuntimeException ex)
 		{
-			//   if (SystemConfig.getIsDebug())
 			this.getEn().CheckPhysicsTable();
+			if(checkedTable == false)
+			{
+				checkedTable = true;
+				return this.GetCount();
+			}
 			throw ex;
 		}
 	}
@@ -1794,7 +1797,24 @@ public class QueryObject
 							if(attr.getMyFieldType() == FieldType.RefText && dt.Columns.containsMatchCase(attr.getKey()))
 								row.SetValByKey(attr.getKey(), dr.getValue(attr.getKey()));
 							else
-								row.SetValByKey(attr.getKey(), dr.getValue(attr.getKey().toLowerCase()));
+							{
+								//人大金仓数据库，有时字段命名不统一,小写与大小写混在一起
+								if(SystemConfig.getAppCenterDBType()==DBType.KingBaseR6){
+									if(dt.Columns.containsMatchCase(attr.getKey()))
+										row.SetValByKey(attr.getKey(), dr.getValue(attr.getKey()));
+									else if (dt.Columns.containsMatchCase(attr.getKey().toLowerCase())) {
+										row.SetValByKey(attr.getKey(), dr.getValue(attr.getKey().toLowerCase()));
+									}
+									else if (dt.Columns.containsMatchCase(attr.getKey().toUpperCase())) {
+										row.SetValByKey(attr.getKey(), dr.getValue(attr.getKey().toUpperCase()));
+									}
+									else
+										row.SetValByKey(attr.getKey(), dr.getValue(attr.getKey().toLowerCase()));
+								}
+								else
+									row.SetValByKey(attr.getKey(), dr.getValue(attr.getKey().toLowerCase()));
+							}
+
 						}
 						else
 							row.SetValByKey(attr.getKey(), dr.getValue(attr.getKey()));

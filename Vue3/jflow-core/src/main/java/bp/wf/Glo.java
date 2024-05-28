@@ -324,8 +324,8 @@ public class Glo
 		//升级SQL
 		UpdataCCFlowVerSQLScript();
 
+		//执行sql.升级节点高度.
 		if (DBAccess.IsExitsTableCol("WF_Node", "UIWidth") == true)
-			//执行sql.升级节点高度.
 			DBAccess.RunSQL("UPDATE WF_Node SET UIWidth=120,UIHeight=60 WHERE UIWidth=0 OR UIWidth Is Null ");
 
 
@@ -369,7 +369,15 @@ public class Glo
 		}
 
 			///#endregion 2023.07.25
+		        // #region 升级枚举值 - 兼容H5版本.
+				DBAccess.RunSQL("UPDATE Sys_EnumMain SET AtPara ='@EnName=TS.FrmUI.SysEnumMainInt' WHERE AtPara IS NULL OR AtPara =''");
+		DBAccess.RunSQL("UPDATE Sys_EnumMain SET EnumKey =No WHERE EnumKey IS NULL OR EnumKey =''");
 
+		SysEnumMains mains = new SysEnumMains();
+		mains.RetrieveInSQL("No", "SELECT no FROM Sys_EnumMain WHERE Val0 = '' OR Val0 IS NULL ");
+		for (SysEnumMain en : mains.ToJavaList())
+			en.DoInitDtls();
+        // #endregion
 
 
 			///#region 2023.07.02 升级字典表,查询.
@@ -415,7 +423,19 @@ public class Glo
 
 		}
 
-			///#endregion 升级SFTable中SrcType为DBSrcType
+		if (DBAccess.IsExitsTableCol("WF_Node", "NodeType") )
+		{
+			DBAccess.RunSQL("UPDATE WF_Node SET NodeType=0 WHERE NodeType IS NULL ");
+		}
+		else
+		{
+			Node nd = new Node();
+			nd.CheckPhysicsTable();
+			DBAccess.RunSQL("UPDATE WF_Node SET NodeType=0 WHERE NodeType IS NULL ");
+		}
+
+
+		///#endregion 升级SFTable中SrcType为DBSrcType
 
 
 			///#region 升级流程模式的存储方式
@@ -1806,6 +1826,10 @@ public class Glo
 		String currDBVer = DBAccess.RunSQLReturnStringIsNull(sql, "");
 
 		String sqlScript = SystemConfig.getPathOfData() + "UpdataCCFlowVer.sql";
+		if(SystemConfig.getAppCenterDBType()==DBType.KingBaseR6
+				||SystemConfig.getAppCenterDBType()==DBType.KingBaseR3){
+			sqlScript = SystemConfig.getPathOfData() + "UpdataCCFlowVerForKingBase.sql";
+		}
 		File fi = new File(sqlScript);
 		if ((new File(sqlScript)).isFile() == false)
 		{
@@ -3401,12 +3425,13 @@ public class Glo
 		exp = exp.replace("@WebUser.Name;", WebUser.getName());
 		exp = exp.replace("@WebUser.FK_DeptName;", WebUser.getDeptName());
 		exp = exp.replace("@WebUser.FK_Dept;", WebUser.getDeptNo());
-
+		exp = exp.replace("@WebUser.DeptNo;", WebUser.getDeptNo());
 		// 替换没有 ; 的 .
 		exp = exp.replace("@WebUser.No", WebUser.getNo());
 		exp = exp.replace("@WebUser.Name", WebUser.getName());
 		exp = exp.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
 		exp = exp.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
+		exp = exp.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 		exp = exp.replace("@WebUser.OrgNo", WebUser.getOrgNo());
 
 		exp = exp.replace("@RDT", DataType.getCurrentDateTime());

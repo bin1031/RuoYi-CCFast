@@ -537,7 +537,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 				}
 				//先登录再获取Token.
 				Dev2Interface.Port_Login(emp.getUserID());
-				token = Dev2Interface.Port_GenerToken(emp.getNo(),"PC");
+				token = Dev2Interface.Port_GenerToken("PC","");
 
 
 				//HttpContextHelper.RedisUtils.SetInHash(SystemConfig.RedisCacheKey("WebUser"), "WebUser_" + token, token);

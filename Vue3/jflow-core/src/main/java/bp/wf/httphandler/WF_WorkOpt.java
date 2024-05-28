@@ -2183,7 +2183,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				}
 
 				//不是审核状态、启动子流程、退回状态就跳出循环
-				if (tk.getHisActionType() != ActionType.WorkCheck && tk.getHisActionType() != ActionType.StartChildenFlow && tk.getHisActionType() != ActionType.Return)
+				if ((tk.getHisActionType() != ActionType.WorkCheck && tk.getHisActionType() != ActionType.AutoWorkCheck) && tk.getHisActionType() != ActionType.StartChildenFlow && tk.getHisActionType() != ActionType.Return)
 				{
 					continue;
 				}
@@ -2820,9 +2820,8 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			}
 		}
 
-
+		Tracks tracks = new Tracks();
 			///#endregion 定义变量.
-
 
 			///#region 判断是否显示 - 历史审核信息显示
 		boolean isDoc = false;
@@ -2832,6 +2831,8 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 			for (Track tk : tks.ToJavaList())
 			{
+				if(tk.getHisActionType()!=ActionType.WorkCheck && tk.getHisActionType()!=ActionType.AutoWorkCheck)
+					tracks.add(tk);
 				if (tk.getHisActionType() == ActionType.FlowBBS)
 				{
 					continue;
@@ -2845,6 +2846,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				switch (tk.getHisActionType())
 				{
 					case WorkCheck:
+					case AutoWorkCheck:
 					case Forward:
 					case StartChildenFlow:
 					case ForwardHL:
@@ -2874,9 +2876,30 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 						continue;
 				}
 			}
-			for (Track tk : tks.ToJavaList())
-			{
+			int trackIdx = 0;
 
+			for (Track tk : tracks.ToJavaList())
+			{
+				//倒叙
+				if(wc.FWCTimeModel == 0){
+					if((trackIdx-1)>0){
+						Track track = (Track)tracks.get(trackIdx-1) ;
+						if(track.getHisActionType()==ActionType.UnSend){
+							trackIdx++;
+							continue;
+						}
+					}
+				}else{
+					if(tracks.size()>(trackIdx+1)){
+						Track track = (Track)tracks.get(trackIdx+1) ;
+						if(track.getHisActionType()==ActionType.UnSend){
+							trackIdx++;
+							continue;
+						}
+					}
+				}
+
+				trackIdx++;
 				if (nodes.contains(tk.getNDFrom() + ",") == false)
 				{
 					continue;
@@ -2937,6 +2960,8 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					case ReturnAndBackWay:
 					case StartChildenFlow:
 					case FlowOver:
+					case Skip:
+					case Order:
 						row = tkDt.NewRow();
 						row.setValue("MyPk", tk.getMyPK());
 						row.setValue("NodeID", tk.getNDFrom());
@@ -3472,7 +3497,11 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		//获取运行过的所有历史审核信息
 		String nodes = "";
 		Tracks tks = wc.getHisWorkChecks();
+		Tracks tracks = new Tracks();
 		for (Track tk : tks.ToJavaList()) {
+			if(tk.getHisActionType()!=ActionType.WorkCheck && tk.getHisActionType()!=ActionType.AutoWorkCheck)
+				tracks.add(tk);
+
 			if (tk.getHisActionType() == ActionType.FlowBBS)
 				continue;
 
@@ -3480,6 +3509,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				continue;
 			switch (tk.getHisActionType()) {
 				case WorkCheck:
+				case AutoWorkCheck:
 				case Forward:
 				case StartChildenFlow:
 				case ForwardHL:
@@ -3498,9 +3528,29 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			}
 		}
 
-		for (Track tk : tks.ToJavaList())
+		int trackIdx = 0;
+		for (Track tk : tracks.ToJavaList())
 		{
+			//倒叙
+			if(wc.FWCTimeModel == 0){
+				if((trackIdx-1)>0){
+					Track track = (Track)tracks.get(trackIdx-1) ;
+					if(track.getHisActionType()==ActionType.UnSend){
+						trackIdx++;
+						continue;
+					}
+				}
+			}else{
+				if(tracks.size()>(trackIdx+1)){
+					Track track = (Track)tracks.get(trackIdx+1) ;
+					if(track.getHisActionType()==ActionType.UnSend){
+						trackIdx++;
+						continue;
+					}
+				}
+			}
 
+			trackIdx++;
 			if (nodes.contains(tk.getNDFrom() + ",") == false)
 				continue;
 
@@ -3511,12 +3561,13 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				if (wcDesc.getFWCIsShowReturnMsg() == 0)
 					continue;
 				//1.退回到的节点显示
-				if (wcDesc.getFWCIsShowReturnMsg() == 1 && tk.getNDTo() != this.getNodeID())
-					continue;
+				//zsy5.23修改为无论任何节点都正常展示
+//				if (wcDesc.getFWCIsShowReturnMsg() == 1 && tk.getNDTo() != this.getNodeID())
+//					continue;
 			}
 
 			// 如果是当前的节点.当前人员可以处理, 已经审批通过的人员.
-			if (tk.getNDFrom() == this.getNodeID() && isCanDo == true && tk.getEmpFrom() .equals(WebUser.getNo()) == false && checkerPassed.contains("," + tk.getEmpFrom()  + ",") == false)
+			if (tk.getHisActionType() !=ActionType.Shift&&tk.getNDFrom() == this.getNodeID() && isCanDo == true && tk.getEmpFrom() .equals(WebUser.getNo()) == false && checkerPassed.contains("," + tk.getEmpFrom()  + ",") == false)
 				continue;
 
 			if (tk.getNDFrom() == this.getNodeID() && gwf.getHuiQianTaskSta() != HuiQianTaskSta.None)
@@ -3542,7 +3593,10 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				case ReturnAndBackWay:
 				case StartChildenFlow:
 				case FlowOver:
+				case Order:
 				case CC:
+				case Skip:
+				case Shift:
 					row = tkDt.NewRow();
 					row.setValue("MyPk", tk.getMyPK());
 					row.setValue("NDFrom",tk.getNDFrom());

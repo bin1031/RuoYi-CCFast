@@ -333,7 +333,7 @@ public class WF_Admin_TestingContainer extends bp.difference.handler.DirectoryPa
 				case ByTeamOrgOnly: //按照组织智能计算。
 				case ByTeamDeptOnly: //按照组织智能计算。
 					sql += "  A." + bp.sys.base.Glo.getUserNo() + ",A.Name,D.Name AS FK_DeptText FROM Port_Emp A, WF_NodeTeam B, Port_TeamEmp C,Port_Dept D ";
-					sql += " WHERE A." + bp.sys.base.Glo.getUserNo() + "=C.FK_Emp AND B.FK_Team=C.FK_Team AND B.FK_Node=" + nd.getNodeID() + " AND A.OrgNo='" + WebUser.getOrgNo() + "' AND A.FK_Dept=D.No";
+					sql += " WHERE A." + bp.sys.base.Glo.getUserNoWhitOutAS() + "=C.FK_Emp AND B.FK_Team=C.FK_Team AND B.FK_Node=" + nd.getNodeID() + " AND A.OrgNo='" + WebUser.getOrgNo() + "' AND A.FK_Dept=D.No";
 					break;
 				case ByTeamOnly: //仅按用户组计算.
 

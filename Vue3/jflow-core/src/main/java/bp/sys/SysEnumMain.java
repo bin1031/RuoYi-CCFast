@@ -245,9 +245,7 @@ public class SysEnumMain extends EntityNoName
 		for (String str : strs)
 		{
 			if (DataType.IsNullOrEmpty(str))
-			{
 				continue;
-			}
 
 			String[] kvs = str.split("[=]", -1);
 
@@ -256,6 +254,10 @@ public class SysEnumMain extends EntityNoName
 			se.setLab(kvs[1].trim());
 			se.setLang("CH");
 			se.Insert();
+
+			//序号.
+			this.SetValByKey("Idx" + se.getIntKey(), se.getIntKey());
+			this.SetValByKey("Val" + se.getIntKey(), se.getLab());
 		}
 
 		return "执行成功.";

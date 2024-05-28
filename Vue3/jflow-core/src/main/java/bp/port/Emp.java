@@ -164,7 +164,20 @@ public class Emp extends EntityNoName {
         }
         return false;
     }
-
+    /**
+     * 密码强度:0  无    1：8-20位字符,必须包含大小写字母、数字。在密码中不得包含用户名
+     */
+    public final boolean isCharacterAndNumber(String password) {
+        String type=SystemConfig.getPassWordComposeType();
+        //8-20位字符,必须包含大小写字母、数字。在密码中不得包含用户名
+        if(type.equals("1")){
+            String pattern = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{8,20}$";
+            if(password.contains(getNo()) || !Pattern.matches(pattern, password)){
+                return  false;
+            }
+        }
+        return true;
+    }
     //C# TO JAVA CONVERTER WARNING: Unsigned integer types have no direct equivalent in Java:
 //ORIGINAL LINE: private static byte[] Keys = { 0x12, 0xCD, 0x3F, 0x34, 0x78, 0x90, 0x56, 0x7B };
     private static byte[] Keys = {0x12, (byte) 0xCD, 0x3F, 0x34, 0x78, (byte) 0x90, 0x56, 0x7B};
@@ -374,7 +387,10 @@ public class Emp extends EntityNoName {
             Dept dept = new Dept();
             dept.setNo(this.getNo());
             dept.RetrieveFromDBSources();
-            this.setOrgNo(dept.getOrgNo());
+            if(DataType.IsNullOrEmpty(this.getOrgNo())){
+                this.setOrgNo(dept.getOrgNo());
+            }
+
         }
 
         return super.beforeInsert();
@@ -399,12 +415,18 @@ public class Emp extends EntityNoName {
         if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single) {
             //不是超级管理员.
             if (WebUser.getNo().equals("admin") == false) {
-                this.setOrgNo(WebUser.getOrgNo());
+                if(DataType.IsNullOrEmpty(this.getOrgNo())){
+                    this.setOrgNo(WebUser.getOrgNo());
+                }
+
             }
 
             if (WebUser.getNo().equals("admin") == true) {
                 Dept dept = new Dept(this.getDeptNo());
-                this.setOrgNo(dept.getOrgNo());
+                if(DataType.IsNullOrEmpty(this.getOrgNo())){
+                    this.setOrgNo(dept.getOrgNo());
+                }
+
             }
         }
 
@@ -685,6 +707,9 @@ public class Emp extends EntityNoName {
         Object  type= SystemConfig.getAppSettings().get("IsPasswordEncryptionType");
         String  key= SystemConfig.getAppSettings().get("IsEncryptionKey").toString();
         pass1= AesEncodeUtil.decryptAES(pass1, key);
+        if(!isCharacterAndNumber(pass1)){
+            return "err@新密码必须含大小写字母及数字;不得含用户名;长度限制8-20个字符";
+        }
         //BCrypt加密类型
         if(type!=null &&  type.toString().equals("2")){
             pass1=BCryptUtils.hashpw(pass1);
@@ -694,7 +719,7 @@ public class Emp extends EntityNoName {
             pass1= MD5Utill.MD5Encode(pass1, "UTF8");
         }
         DBAccess.RunSQL("UPDATE Port_Emp SET Pass='"+ pass1 + "' WHERE No='"+this.getNo()+"'");
-
+        WebUser.setIsFirstLogin("0");
         return "执行成功.";
     }
 

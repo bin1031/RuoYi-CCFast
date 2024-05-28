@@ -105,10 +105,11 @@ public class PubGlo {
         }
 
         //首先替换加; 的。
-        exp = exp.replace("@WebUser.getNo();", WebUser.getNo());
+        exp = exp.replace("@WebUser.No;", WebUser.getNo());
         exp = exp.replace("@WebUser.Name;", WebUser.getName());
         exp = exp.replace("@WebUser.FK_DeptName;", WebUser.getDeptName());
         exp = exp.replace("@WebUser.FK_Dept;", WebUser.getDeptNo());
+        exp = exp.replace("@WebUser.DeptNo;", WebUser.getDeptNo());
 
 
         // 替换没有 ; 的 .
@@ -116,6 +117,7 @@ public class PubGlo {
         exp = exp.replace("@WebUser.Name", WebUser.getName());
         exp = exp.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
         exp = exp.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
+        exp = exp.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 
         if (exp.contains("@") == false) {
             return exp;

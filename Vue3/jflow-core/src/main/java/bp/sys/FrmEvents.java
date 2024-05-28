@@ -126,6 +126,7 @@ public class FrmEvents extends EntitiesMyPK
 		doc = doc.replace("@FK_Node", nev.getFrmID().replace("ND", ""));
 		doc = doc.replace("@FrmID", nev.getFrmID());
 		doc = doc.replace("@FK_MapData", nev.getFrmID());
+		doc = doc.replace("@RDT", DataType.getCurrentDateTime());
 
 		doc = doc.replace("@WorkID", en.GetValStrByKey("OID", "@WorkID"));
 		doc = doc.replace("@WebUser.OrgNo", WebUser.getOrgNo());
@@ -505,7 +506,7 @@ public class FrmEvents extends EntitiesMyPK
 					if (urlExt.contains("@WebApiHost"))//可以替换配置文件中配置的webapi地址
 						urlExt = urlExt.replace("@WebApiHost", bp.difference.SystemConfig.GetValByKey("WebApiHost",""));
 					String urlUodel = nev.GetValStringByKey("PostModel"); //模式. Post,Get
-					int paraMode = nev.GetValIntByKey("ParaModel"); //参数模式. 0=自定义模式， 1=全量模式.
+					int paraMode = nev.GetValIntByKey("ParaMoel"); //参数模式. 0=自定义模式， 1=全量模式.
 					String pdocs = nev.GetValStringByKey("ParaDocs"); //参数内容.  对自定义模式有效.
 					String paraDTModel = nev.GetValStringByKey("ParaDTModel"); //参数内容.  对自定义模式有效.
 					boolean isJson = false;
@@ -513,11 +514,38 @@ public class FrmEvents extends EntitiesMyPK
 					{
 						isJson = true;
 					}
-
-					//全量参数模式. 
+					//全量参数模式.
 					if (paraMode == 1)
 					{
-						pdocs = en.ToJson(false);
+						Hashtable hashtableJson=new Hashtable();
+						hashtableJson.put("MainTable",en.ToJson(false));
+						//从表数据
+						ArrayList<Entities> entitiesArrayList=en.GetDtlsDatasOfList();
+						//多个从表的情况下
+						for(Entities  entities : entitiesArrayList){
+							GEDtls geDtls=(GEDtls)entities;
+							Entity entity=geDtls.getNewEntity();
+							GEDtl geDtl=(GEDtl) entity;
+							QueryObject queryObject=new QueryObject(geDtls);
+							queryObject.AddWhere(MapDtlAttr.RefPK,en.getPKVal());
+							queryObject.DoQuery();
+							hashtableJson.put(geDtl.MapDtlNo,geDtls.ToJson());
+							if(geDtls.size()>0){
+								//查找从表字段附件信息
+								//一个从表多个数据
+								for(Entity geDtlFrm :geDtls) {
+									GEDtl geDtlFrmDB=(GEDtl) geDtlFrm;
+									FrmAttachmentDBs frmAttachmentDBs=new FrmAttachmentDBs();
+									QueryObject queryObject1Frm=new QueryObject(frmAttachmentDBs);
+									queryObject1Frm.AddWhere(FrmAttachmentDBAttr.RefPKVal,geDtlFrm.getPKVal());
+									queryObject1Frm.addAnd();
+									queryObject1Frm.AddWhere(FrmAttachmentDBAttr.FK_MapData,geDtl.MapDtlNo);
+									queryObject1Frm.DoQuery();
+									hashtableJson.put(geDtl.MapDtlNo+"_Ath_"+geDtlFrm.getPKVal(),frmAttachmentDBs.ToJson());
+								}
+							}
+					   }
+						pdocs=bp.tools.Json.ToJson(hashtableJson);
 					}
 					else
 					{

@@ -138,6 +138,8 @@ public class PushMsg extends EntityMyPK
 				return "流程{{Title}}已经结束,处理人@WebUser.No,@WebUser.Name";
 			case EventListFlow.AfterFlowDel:
 				return "流程{{Title}}已经删除,处理人@WebUser.No,@WebUser.Name";
+			case EventListFlow.FlowOnCreateWorkID:
+				return "流程{{Title}}已创建实例,处理人@WebUser.No,@WebUser.Name";
 			default:
 				throw new RuntimeException("@该事件类型没有定义默认的消息模版:" + this.getEventNo());
 
@@ -348,6 +350,8 @@ public class PushMsg extends EntityMyPK
 			case EventListFlow.FlowOverAfter: //加签.
 				str = "流程{{Title}}已经结束,最后处理人:@WebUser.No, @WebUser.Name,打开{Url}.";
 				break;
+			case EventListFlow.FlowOnCreateWorkID:
+				return "流程{{Title}}已创建实例,处理人@WebUser.No,@WebUser.Name";
 			default:
 				throw new RuntimeException("@该事件类型没有定义默认的消息模版:" + this.getEventNo());
 

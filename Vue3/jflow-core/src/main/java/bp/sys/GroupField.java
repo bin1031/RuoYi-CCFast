@@ -233,7 +233,8 @@ public class GroupField extends EntityOID
 	 @return 
 	*/
 	public final String DoDelAllField() throws Exception {
-		String sql = "DELETE FROM Sys_MapAttr WHERE FK_MapData='" + this.getFrmID() + "' AND GroupID=" + this.getOID() + " AND KeyOfEn NOT IN ('OID','RDT','REC','RefPK','FID')";
+		String attrs = "'OID','RDT','REC','RefPK','FID','BillNo','Title','Name','AtPara','BillState','FK_Dept','OrgNo','RDT','Starter','StarterName'";
+		String sql = "DELETE FROM Sys_MapAttr WHERE FK_MapData='" + this.getFrmID() + "' AND GroupID=" + this.getOID() + " AND KeyOfEn NOT IN ("+ attrs + ")";
 		int i = DBAccess.RunSQL(sql);
 		return "删除字段{" + i + "}个，被删除成功.";
 	}

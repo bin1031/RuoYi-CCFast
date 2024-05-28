@@ -2182,7 +2182,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		}
 			///#endregion
 
-		if (map.DTSearchWay != DTSearchWay.None && DataType.IsNullOrEmpty(ur.getDTFrom()) == false)
+		if (map.DTSearchWay != DTSearchWay.None
+				&& DataType.IsNullOrEmpty(ur.getDTSearchKey()) == false
+				&& DataType.IsNullOrEmpty(ur.getDTFrom()) == false
+				&& DataType.IsNullOrEmpty(ur.getDTTo()) == false)
 		{
 			String dtFrom = ur.getDTFrom();
 			String dtTo = ur.getDTTo();
@@ -2221,7 +2224,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 				if (DataType.IsNullOrEmpty(dtFrom) == true)
 				{
 					qo.addLeftBracket();
-					qo.setSQL(map.getPhysicsTable() + "." + map.DTSearchKey + " <= '" + dtTo + "'");
+					qo.setSQL(map.getPhysicsTable() + "." + ur.getDTSearchKey() + " <= '" + dtTo + "'");
 					qo.addRightBracket();
 				}
 				else
@@ -2230,9 +2233,9 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 					qo.addLeftBracket();
 					dtFrom += " 00:00";
 					dtTo += " 23:59:59";
-					qo.setSQL(map.getPhysicsTable() + "." + map.DTSearchKey + " >= '" + dtFrom + "'");
+					qo.setSQL(map.getPhysicsTable() + "." + ur.getDTSearchKey() + " >= '" + dtFrom + "'");
 					qo.addAnd();
-					qo.setSQL(map.getPhysicsTable() + "." + map.DTSearchKey + " <= '" + dtTo + "'");
+					qo.setSQL(map.getPhysicsTable() + "." + ur.getDTSearchKey() + " <= '" + dtTo + "'");
 					qo.addRightBracket();
 
 				}
@@ -2266,15 +2269,15 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 				if (DataType.IsNullOrEmpty(dtFrom) == true)
 				{
 					qo.addLeftBracket();
-					qo.setSQL(map.DTSearchKey + " <= '" + dtTo + "'");
+					qo.setSQL(ur.getDTSearchKey() + " <= '" + dtTo + "'");
 					qo.addRightBracket();
 				}
 				else
 				{
 					qo.addLeftBracket();
-					qo.setSQL(map.DTSearchKey + " >= '" + dtFrom + "'");
+					qo.setSQL(ur.getDTSearchKey()+ " >= '" + dtFrom + "'");
 					qo.addAnd();
-					qo.setSQL(map.DTSearchKey + " <= '" + dtTo + "'");
+					qo.setSQL(ur.getDTSearchKey() + " <= '" + dtTo + "'");
 					qo.addRightBracket();
 				}
 
@@ -4136,6 +4139,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		ht.put("Tel", WebUser.getTel());
 		ht.put("OrgNo", WebUser.getOrgNo());
 		ht.put("OrgName", WebUser.getOrgName());
+		ht.put("IsFirstLogin", WebUser.getIsFirstLogin());
 
 		//检查是否是授权状态.
 		if (WebUser.getIsAuthorize() == true)

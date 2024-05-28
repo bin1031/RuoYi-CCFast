@@ -518,18 +518,18 @@ public class SqlBuilder {
                 if (isAddAnd == false)
                 {
                     if (attr.getMyDataType() == DataType.AppString)
-                        where += "(  " + mytable + "." + attr.getKey() + "=" + fktable + "." + nameCol + "  (+) )";
+                        where += "(  " + mytable + "." + attr.getKey() + "=" + fktable + "." + noCol + "  (+) )";
                     else
-                        where += "(  " + mytable + "." + attr.getKey() + "=" + fktable + "." + nameCol + "  (+) )";
+                        where += "(  " + mytable + "." + attr.getKey() + "=" + fktable + "." + noCol + "  (+) )";
 
                     isAddAnd = true;
                 }
                 else
                 {
                     if (attr.getMyDataType() == DataType.AppString)
-                        where += " AND (  " + mytable + "." + attr.getKey() + "=" + fktable + "." + nameCol + "  (+) )";
+                        where += " AND (  " + mytable + "." + attr.getKey() + "=" + fktable + "." + noCol + "  (+) )";
                     else
-                        where += " AND (  " + mytable + "." + attr.getKey() + "=" + fktable + "." + nameCol + "  (+) )";
+                        where += " AND (  " + mytable + "." + attr.getKey() + "=" + fktable + "." + noCol + "  (+) )";
                 }
 
             }else {

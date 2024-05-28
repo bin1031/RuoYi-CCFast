@@ -197,6 +197,8 @@ public class FlowCheckError
 		}
 		catch (RuntimeException ex)
 		{
+			Log.DebugWriteError(ex);
+			ex.printStackTrace();
 			this.AddMsgError("系统异常", ex.getMessage(),null);
 			return bp.tools.Json.ToJson(dt);
 		}

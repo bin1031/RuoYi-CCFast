@@ -11,14 +11,14 @@ import bp.difference.*;
 import java.util.*;
 import java.time.*;
 
-/** 
+/**
  流程的API.
 */
 public class CCFlowAPI
 {
-	/** 
+	/**
 	 产生一个 WorkNode
-	 
+
 	 @param fk_flow 流程编号
 	 @param nd 节点
 	 @param workID 工作ID
@@ -48,7 +48,7 @@ public class CCFlowAPI
 
 			Work wk = nd.getHisWork();
 			wk.setOID(workID);
-			wk.RetrieveFromDBSources();
+			int wkCount = wk.RetrieveFromDBSources();
 
 			String frmID = nd.getNodeFrmID();
 			//根据表单存储的数据获取获取使用表单的版本号
@@ -63,7 +63,7 @@ public class CCFlowAPI
 					{
 						wk = new GEWork(nd.getNodeID(), frmID);
 						wk.setOID(workID);
-						wk.RetrieveFromDBSources();
+						wkCount = wk.RetrieveFromDBSources();
 					}
 				}
 			}
@@ -80,7 +80,7 @@ public class CCFlowAPI
 				Node node=new Node(Integer.parseInt(nd.getFlowNo()+"01"));
 				wk = node.getHisWork();
 				wk.setOID(workID);
-				wk.RetrieveFromDBSources();
+				wkCount = wk.RetrieveFromDBSources();
 			}
 
 			//获得表单模版.
@@ -713,6 +713,9 @@ public class CCFlowAPI
 				{
 					if (gwf.getTodoEmps().contains(WebUser.getNo() + ",") == false)
 					{
+						if(Dev2Interface.Flow_IsCanDoCurrentWork(gwf.getWorkID(), WebUser.getNo())==false)
+							throw new RuntimeException("err@您[" + WebUser.getNo() + "," + WebUser.getName() + "]不能执行当前工作, 当前工作已经运转到[" + gwf.getNodeName()
+									+ "],处理人[" + gwf.getTodoEmps() + "]。");
 						gwf.setTodoEmps(gwf.getTodoEmps() + WebUser.getNo() + "," + WebUser.getName() + ";");
 						gwf.Update();
 					}
@@ -757,7 +760,10 @@ public class CCFlowAPI
 				}
 
 				//更新到数据库里.
-				wk.DirectUpdate();
+				if(wkCount==0)
+					wk.DirectInsert();
+				else
+					wk.DirectUpdate();
 			}
 
 			//执行表单事件
@@ -864,7 +870,7 @@ public class CCFlowAPI
 				{
 					continue; //枚举值就continue;
 				}
-				//@liuqiang, 
+				//@liuqiang,
 				String uiIsEnable = dr.getValue("UIIsEnable").toString();
 				if (uiIsEnable.equals("0") == true && lgType.equals("2") == true)
 				{
@@ -991,7 +997,7 @@ public class CCFlowAPI
 			throw new RuntimeException("generoWorkNode@" + ex.getMessage());
 		} catch (CloneNotSupportedException e) {
 			throw new RuntimeException(e);
-		} 
+		}
 	}
 
 	/**
@@ -1259,9 +1265,9 @@ public class CCFlowAPI
 		return dtAlert;
 	}
 
-	/** 
+	/**
 	 检查流程发起限制
-	 
+
 	 @param flow 流程
 	 @return
 	*/
@@ -1325,7 +1331,7 @@ public class CCFlowAPI
 						return true; //如果没有时间的限制.
 					}
 
-					//判断时间是否在设置的发起范围内. 
+					//判断时间是否在设置的发起范围内.
 					// 配置的格式为 @Sunday,11:00-12:00@Monday,15:00-13:45, 意思是.周日，周一的指定的时间点范围内可以启动流程.
 
 					String[] strs = flow.getStartLimitPara().split("[@]", -1);

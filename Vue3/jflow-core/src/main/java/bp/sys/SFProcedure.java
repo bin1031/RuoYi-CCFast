@@ -200,13 +200,22 @@ public class SFProcedure extends EntityNoName
 
 		map.AddDDLEntities(SFTableAttr.FK_SFDBSrc, "local", "数据源", new bp.sys.SFDBSrcs(), true);
 
-		map.AddTBString("ConnString", null, "ConnString", true, false, 0, 200, 150, true);
+		map.AddDDLStringEnum("RequestMethod", "Get", "请求模式", "@Get=Get@POST=POST", true);
+
+		map.AddTBString("ConnString", null, "Host", true, false, 0, 200, 150, true);
+		map.AddTBStringDoc("SelectStatement", "", "表达式", true, false, true);
+
 		map.AddDDLSysEnum("IsPara", 0, "参数个数", true, true, "IsPara", "@0=无参数@1=有参数");
 
 		map.AddTBString("ExpDoc", null, "表达式内容", true, false, 0, 1000, 600, true);
 		map.AddTBString("ExpNote", null, "表达式说明", true, false, 0, 1000, 600, true);
-		map.AddDDLStringEnum("RequestMethod", "Get", "请求模式", "@Get=Get@POST=POST", true);
 		map.AddTBStringDoc("ColumnsRemark", "", "格式备注", true, false, true);
+
+		map.AddGroupAttr("POST方式");
+		map.AddDDLStringEnum("ParaModel", "", "参数方式", "@0=主表参数@1=主从表参数@2=其他格式", true, "", false);
+		map.AddTBString("TestParas", null, "测试用例", true, false, 0, 500, 600, true);
+		map.AddTBString("MsOfOK", null, "执行成功提示", true, false, 0, 500, 600, true);
+		map.AddTBString("MsOfErr", null, "执行失败提示", true, false, 0, 500, 600, true);
 
 		// 创建信息
 		map.AddGroupAttr("创建信息");

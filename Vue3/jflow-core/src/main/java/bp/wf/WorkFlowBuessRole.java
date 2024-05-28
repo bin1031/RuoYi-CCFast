@@ -650,6 +650,7 @@ public class WorkFlowBuessRole
 			//特殊的变量.
 			sql = sql.replace("@FK_Node", String.valueOf(toNode.getNodeID()));
 			sql = sql.replace("@NodeID", String.valueOf(toNode.getNodeID()));
+			sql = sql.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 
 			sql = bp.wf.Glo.DealExp(sql, enParas, null);
 

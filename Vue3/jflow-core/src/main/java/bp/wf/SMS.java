@@ -5,6 +5,7 @@ import bp.difference.SystemConfig;
 import bp.en.*; import bp.en.Map;
 import bp.web.*;
 import bp.sys.*;
+import bp.wf.template.PushMsg;
 
 /** 
  消息
@@ -463,10 +464,37 @@ public class SMS extends EntityMyPK
 			if (this.getHisEmailSta() != MsgSta.UnRun)
 				return;
 
+			//获取当前节点信息
+            String[] AtPara=this.getAtPara().split("@");
+			String FK_Flow="";
+			String NodeID="";
+			for(String str:AtPara){
+				if(str.contains("FK_Flow")){
+					FK_Flow=str.split("=")[1];
+				}else if(str.contains("NodeID")){
+					NodeID=str.split("=")[1];
+				}
+			}
+			//获取节点消息配置
+			PushMsg pm=new PushMsg();
+			pm.setFlowNo(FK_Flow);
+			pm.setNodeID(Integer.parseInt(NodeID));
+			if(pm.Retrieve("FlowNo",FK_Flow,"NodeID",NodeID)==0){
+				return;
+			};
+
 			//根据全局配置文件来判断,消息的写入方式.
 			// 发送邮件
-			if (SystemConfig.getMessageIsEnableEmail() == true)
+//			if (SystemConfig.getMessageIsEnableEmail() == true)
+
+			if(pm.getIsEnableEmail()==1){
 				bp.wf.OverrideEvent.SendToEmail(this);
+			}
+//			if (SystemConfig.getMessageIsEnableMobile() == true)
+			if(pm.getIsEnableSMS()==1){
+				bp.wf.OverrideEvent.SendToMobile(this);
+			}
+
 
 			// 发送钉钉.
 			if (bp.difference.SystemConfig.getMessageIsEnableDingDing() == true)
