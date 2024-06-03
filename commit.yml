@@ -3,39 +3,117 @@ branches: {
   }
 fileChange:
   /Vue3:
-    newFile: !uuid '7a5d9343367b2e94a7218d6654fa237dee9fd31e'
-    oldFile: !uuid '38e917938e4ddec5678b767a63ab3f1c773953dc'
+    newFile: !uuid '8b8b9e7a0a1c8985a6c0ee7cdb9ac1f71d747d0e'
+    oldFile: !uuid '7a5d9343367b2e94a7218d6654fa237dee9fd31e'
   /Vue3/ruoyi-admin:
-    newFile: !uuid '29ca181cf81aa3fe595254fd565f987937521f23'
-    oldFile: !uuid 'fa2ebd106e863c975649ff3f72e84f012af6b7d9'
+    newFile: !uuid '0ce04fc462a41e82447188a8505deda76055c4b0'
+    oldFile: !uuid '29ca181cf81aa3fe595254fd565f987937521f23'
   /Vue3/ruoyi-admin/src:
-    newFile: !uuid 'f2145218e2aa69a58e4d0f91f4e28b88f608ab55'
-    oldFile: !uuid 'a70d7222177ab71f0a21ee7cc46be8ed8200813c'
+    newFile: !uuid '66ef12691e04b626bb0e5201f50711f0a6171841'
+    oldFile: !uuid 'f2145218e2aa69a58e4d0f91f4e28b88f608ab55'
   /Vue3/ruoyi-admin/src/main:
-    newFile: !uuid '0332625deb7188e8b3a6b99948f3691361aa859f'
-    oldFile: !uuid '04beb4501dd783e91dab52139c761636fc13e9df'
-  /Vue3/ruoyi-admin/src/main/java:
-    newFile: !uuid 'f679ba99865069ad4bc1eda61d9d2d829fff3f69'
-    oldFile: !uuid '3e8284403d9a89000888c3c7afb9c5e6051a1c51'
-  /Vue3/ruoyi-admin/src/main/java/com:
-    newFile: !uuid 'f2068ce5a065a85077c194580bd523c018091dd9'
-    oldFile: !uuid 'ba6ae94894f02d131c6ed4c5ad6ad5700025311f'
-  /Vue3/ruoyi-admin/src/main/java/com/ruoyi:
-    newFile: !uuid 'ea6ec78569ca73dd2fc62602594bdccd3ee6ff4a'
-    oldFile: !uuid '1dc6da5f36cd92d452199f10850cbf28394bbe91'
-  /Vue3/ruoyi-admin/src/main/java/com/ruoyi/web:
-    newFile: !uuid '218a85d0f16ec54022a4dcee6104bdc605da770a'
-    oldFile: !uuid '8d1bcafb4081f1601319fadc83752dbe9ba187e2'
-  /Vue3/ruoyi-admin/src/main/java/com/ruoyi/web/core:
-    newFile: !uuid '786984ed3f970d7190ee9fa1d8405d7035bf2135'
-    oldFile: !uuid '63831e8a3cd0f53bb051b76e8e4bdddc2a632846'
-  /Vue3/ruoyi-admin/src/main/java/com/ruoyi/web/core/config:
-    newFile: !uuid '51f8a35c8cb358bc1cc48335800fc3dd3808d4fd'
-    oldFile: !uuid '19d1d44e0849faa2fddcaee58ffc2d1dccc5855d'
-  /Vue3/ruoyi-admin/src/main/java/com/ruoyi/web/core/config/MvcConfig.java:
-    newFile: !uuid '65e2db38a163088c3bec6d7c4850e963599863df'
+    newFile: !uuid '5d7d0302c56928885cda713171a5496a4b099abf'
+    oldFile: !uuid '0332625deb7188e8b3a6b99948f3691361aa859f'
+  /Vue3/ruoyi-admin/src/main/resources:
+    newFile: !uuid 'd168aa62c25268511856c81f785e45af93fef991'
+    oldFile: !uuid '68d5e4899f16093a72a53f306a98d2df680b8f54'
+  /Vue3/ruoyi-admin/src/main/resources/static:
+    newFile: !uuid '1707ccfced65aa45834e49d77f513c9ae7161bcb'
+    oldFile: !uuid '0c70eea152dd3297eb6447fb992b9292bf692b67'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser:
+    newFile: !uuid '26f2cc57979d5e65670e0f991d3e7242652f673a'
+    oldFile: !uuid 'd99a8fe2bb648feed99d0198bf599aaafe2c142a'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture:
+    newFile: !uuid '376768e5bbaada982cfb4067a5651fb9396bbef3'
     oldFile: null
-gitCommitId: !uuid 'ac632232a584c5ad27ac5d007d9f4a133461e35c'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/1480743324574289920.jpg:
+    newFile: !uuid 'c9ee0462f0a677c4dacb393d7716def88a106e8d'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/Siganture.jpg:
+    newFile: !uuid 'c89bba7db759b376bae62bff3237bc7285946847'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/T.jpg:
+    newFile: !uuid '16a20b32992d5154d686e20ff5892a2f400e6ca8'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/Tadmin.jpg:
+    newFile: !uuid 'c194613d75dd03307165660b44f8cc012cc0ffff'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/Templete.jpg:
+    newFile: !uuid '16a20b32992d5154d686e20ff5892a2f400e6ca8'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/Templete11.jpg:
+    newFile: !uuid '16a20b32992d5154d686e20ff5892a2f400e6ca8'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/Tliyan.jpg:
+    newFile: !uuid 'b91eb9b83a47645af688ca006fd8a6297a242202'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/Tzhoupeng.jpg:
+    newFile: !uuid '3b67580fa30bff108fc5e43d0b1f79b66ca8bd88'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/UnName.jpg:
+    newFile: !uuid 'be2f55b14ea75cf0b4b75cee37da9e846417b26a'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/UnSiganture.jpg:
+    newFile: !uuid '4dcd6f4747a956b10ca907041077c85b04f25f46'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/admin.jpg:
+    newFile: !uuid 'c194613d75dd03307165660b44f8cc012cc0ffff'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/ccqz.jpg:
+    newFile: !uuid 'f188f7c6cb7eb7539f9fab25d82d04dd34f4584c'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/ceshi003.jpg:
+    newFile: !uuid 'c9ee0462f0a677c4dacb393d7716def88a106e8d'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/fuhui.jpg:
+    newFile: !uuid '491e56c3e8d159a91f6ada88078b5397b3605884'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/guobaogeng.jpg:
+    newFile: !uuid 'a26457198527a214dfac1442a165e96c0039a97d'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/guoxiangbin.jpg:
+    newFile: !uuid '028b0444fb3968394dc88af1ee9a5e914d30a95a'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/liping.jpg:
+    newFile: !uuid 'ad5e2b55fce4a5e3645f9f9473fe3b496df946b7'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/liyan.jpg:
+    newFile: !uuid 'b91eb9b83a47645af688ca006fd8a6297a242202'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/qifenglin.jpg:
+    newFile: !uuid '19ef483894a72f8f957cc2548c6fe9dfc5fae182'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/sigan-readonly.jpg:
+    newFile: !uuid '400359f17b75bd9ba9ba66a7d8f2907840863cbc'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/yangyilei.jpg:
+    newFile: !uuid '0a49c082659224af104459d8fa17c34f3e01a784'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/yuwen.jpg:
+    newFile: !uuid 'b4958ab3a52b7e04bd7614d4c654fe7399947e39'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/zhanghaicheng.jpg:
+    newFile: !uuid '6963f4c309c02cbd927fa8fd93b7de729082d9e3'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/zhangyifan.jpg:
+    newFile: !uuid 'fad8123e9e696ee10ea1841b92f7e449f88d6e60'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/zhoupeng.jpg:
+    newFile: !uuid '3b67580fa30bff108fc5e43d0b1f79b66ca8bd88'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/zhoushengyu.jpg:
+    newFile: !uuid '506106df8e06d5d9050672c15b1655f8c028e527'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/zhoutianjiao.jpg:
+    newFile: !uuid 'fed796d53afa41a6bc3e06f2bf7824a5d05d4632'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/李言.jpg:
+    newFile: !uuid 'b91eb9b83a47645af688ca006fd8a6297a242202'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/黄小艳.jpg:
+    newFile: !uuid 'c9ee0462f0a677c4dacb393d7716def88a106e8d'
+    oldFile: null
+gitCommitId: !uuid '0275c718fac5bad839014d4d05d0b3e24a24d3e1'
 renames: {
   }
-revisionId: 302
+revisionId: 303
