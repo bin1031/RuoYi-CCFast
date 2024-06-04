@@ -4,7 +4,7 @@ import bp.da.*;
 import bp.difference.handler.CommonFileUtils;
 import bp.tools.FileAccess;
 import bp.web.*;
-import bp.en.*; import bp.en.Map;
+import bp.en.*;
 import bp.wf.template.*;
 import bp.difference.*;
 import net.sf.json.JSONObject;
@@ -334,6 +334,7 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 	*/
 	public final String Entity_Insert() throws Exception {
 		JSONObject json = JSONObject.fromObject(this.GetRequestVal("Row"));
+		bp.sys.base.Glo.WriteEntityLog("实体数据写入");
 		if (this.getPK().equals("No") == true)
 		{
 			TSEntityNoName en = new TSEntityNoName(this.getClassID());
@@ -603,23 +604,22 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 	 
 	 @return 
 	*/
-	public final String Entity_Update() throws Exception {
+	public String Entity_Update() throws Exception {
 		JSONObject json = JSONObject.fromObject(this.GetRequestVal("Row"));
-		if (this.getPK().equals("No") == true)
-		{
+		bp.sys.base.Glo.WriteEntityLog("实体数据更新");
+		if (this.getPK().equals("No")) {
 			TSEntityNoName en = new TSEntityNoName(this.getClassID(), this.getPKVal());
 			for (Object key : json.keySet()) {
 				if(key == null)
 					continue;
 				String value = json.getString(key.toString());
-				if(DataType.IsNullOrEmpty(value)==true || value.equals("null"))
+				if(DataType.IsNullOrEmpty(value) || value.equals("null"))
 					value = "";
 				en.SetValByKey(key.toString(),value);
 			}
 			en.setNo(this.getPKVal());
-
 			//判断是否有对应的后端实体类，如果有则要执行更新.
-			if (DataType.IsNullOrEmpty(this.getRefEnName()) == false)
+			if (!DataType.IsNullOrEmpty(this.getRefEnName()))
 			{
 				Entity enServ = ClassFactory.GetEn(this.getRefEnName());
 				if (enServ == null)
@@ -633,7 +633,7 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 					if(key == null)
 						continue;
 					String value = json.getString(key.toString());
-					if(DataType.IsNullOrEmpty(value)==true || value.equals("null"))
+					if(DataType.IsNullOrEmpty(value) || value.equals("null"))
 						value = "";
 					enServ.SetValByKey(key.toString(),value);
 				}
@@ -644,21 +644,21 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 			return String.valueOf(en.Update());
 		}
 
-		if (this.getPK().equals("MyPK") == true)
+		if (this.getPK().equals("MyPK"))
 		{
 			TSEntityMyPK en = new TSEntityMyPK(this.getClassID(), this.getPKVal());
 			for (Object key : json.keySet()) {
 				if(key == null)
 					continue;
 				String value = json.getString(key.toString());
-				if(DataType.IsNullOrEmpty(value)==true || value.equals("null"))
+				if(DataType.IsNullOrEmpty(value) || value.equals("null"))
 					value = "";
 				en.SetValByKey(key.toString(),value);
 			}
 			en.setMyPK(this.getPKVal());
 
 			//判断是否有对应的后端实体类，如果有则要执行更新.
-			if (DataType.IsNullOrEmpty(this.getRefEnName()) == false)
+			if (!DataType.IsNullOrEmpty(this.getRefEnName()))
 			{
 				Entity enServ = ClassFactory.GetEn(this.getRefEnName());
 				if (enServ == null)
@@ -672,7 +672,7 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 					if(key == null)
 						continue;
 					String value = json.getString(key.toString());
-					if(DataType.IsNullOrEmpty(value)==true || value.equals("null"))
+					if(DataType.IsNullOrEmpty(value) || value.equals("null"))
 						value = "";
 					enServ.SetValByKey(key.toString(),value);
 				}
@@ -688,20 +688,20 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 			return String.valueOf(en.Update());
 		}
 
-		if (this.getPK().equals("OID") == true)
+		if (this.getPK().equals("OID"))
 		{
 			TSEntityOID en = new TSEntityOID(this.getClassID(), this.getPKValInt());
 			for (Object key : json.keySet()) {
 				if(key == null)
 					continue;
 				String value = json.getString(key.toString());
-				if(DataType.IsNullOrEmpty(value)==true || value.equals("null"))
+				if(DataType.IsNullOrEmpty(value) || value.equals("null"))
 					value = "";
 				en.SetValByKey(key.toString(),value);
 			}
 
 			//判断是否有对应的后端实体类，如果有则要执行更新.
-			if (DataType.IsNullOrEmpty(this.getRefEnName()) == false)
+			if (!DataType.IsNullOrEmpty(this.getRefEnName()))
 			{
 				Entity enServ = ClassFactory.GetEn(this.getRefEnName());
 				if (enServ == null)
@@ -715,7 +715,7 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 					if(key == null)
 						continue;
 					String value = json.getString(key.toString());
-					if(DataType.IsNullOrEmpty(value)==true || value.equals("null"))
+					if(DataType.IsNullOrEmpty(value) || value.equals("null"))
 						value = "";
 					enServ.SetValByKey(key.toString(),value);
 				}
@@ -726,19 +726,19 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 			return String.valueOf(en.Update());
 		}
 
-		if (this.getPK().equals("NodeID") == true)
+		if (this.getPK().equals("NodeID"))
 		{
 			TSEntityNodeID en = new TSEntityNodeID(this.getClassID(), this.getPKValInt());
 			for (Object key : json.keySet()) {
 				if(key == null)
 					continue;
 				String value = json.getString(key.toString());
-				if(DataType.IsNullOrEmpty(value)==true || value.equals("null"))
+				if(DataType.IsNullOrEmpty(value) || value.equals("null"))
 					value = "";
 				en.SetValByKey(key.toString(),value);
 			}
 			//判断是否有对应的后端实体类，如果有则要执行更新.
-			if (DataType.IsNullOrEmpty(this.getRefEnName()) == false)
+			if (!DataType.IsNullOrEmpty(this.getRefEnName()))
 			{
 				Entity enServ = ClassFactory.GetEn(this.getRefEnName());
 				if (enServ == null)
@@ -752,7 +752,7 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 					if(key == null)
 						continue;
 					String value = json.getString(key.toString());
-					if(DataType.IsNullOrEmpty(value)==true || value.equals("null"))
+					if(DataType.IsNullOrEmpty(value) || value.equals("null"))
 						value = "";
 					enServ.SetValByKey(key.toString(),value);
 				}
@@ -763,7 +763,7 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 			return String.valueOf(en.Update());
 		}
 
-		if (this.getPK().equals("WorkID") == true)
+		if (this.getPK().equals("WorkID"))
 		{
 			TSEntityWorkID en = new TSEntityWorkID(this.getClassID(), this.getPKValInt());
 			for (Object key : json.keySet()) {
@@ -1084,14 +1084,15 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 	 @return 
 	*/
 	public final String Entity_Delete() throws Exception {
-		if (this.getPK().equals("No") == true)
+		bp.sys.base.Glo.WriteEntityLog("实体数据删除");
+		if (this.getPK().equals("No"))
 		{
 			TSEntityNoName en = new TSEntityNoName(this.getClassID());
 			en.setNo(this.getPKVal());
 			en.RetrieveFromDBSources();
 
 			//判断是否有对应的后端实体类，如果有则要执行更新.
-			if (DataType.IsNullOrEmpty(this.getRefEnName()) == false)
+			if (!DataType.IsNullOrEmpty(this.getRefEnName()))
 			{
 				Entity enServ = ClassFactory.GetEn(this.getRefEnName());
 				if (enServ == null)

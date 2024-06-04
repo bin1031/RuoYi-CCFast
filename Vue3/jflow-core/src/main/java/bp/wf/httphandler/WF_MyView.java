@@ -2,6 +2,7 @@ package bp.wf.httphandler;
 
 import bp.da.*;
 import bp.sys.*;
+import bp.tools.Json;
 import bp.web.*;
 import bp.port.*;
 import bp.en.*; import bp.en.Map;
@@ -14,13 +15,13 @@ import java.net.URLEncoder;
 import java.util.*;
 import java.time.*;
 
-/** 
+/**
  抄送处理类
 */
 public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 {
 
-	/** 
+	/**
 	 抄送处理类
 	*/
 	public WF_MyView()
@@ -30,10 +31,10 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 表单查看.
-	/** 
+	/**
 	 表单数据
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String MyFrm_Init_Data() throws Exception {
 		String trackID = this.GetRequestVal("TrackID");
@@ -41,8 +42,14 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 		{
 			return "";
 		}
-		//根据TrackID从Track表中获取历史数据
-		return DBAccess.GetBigTextFromDB("ND" + Integer.parseInt(this.getFlowNo()) + "Track", "MyPK", trackID, "FrmDB");
+		//根据TrackID从Sys_FrmDBVer表中获取历史数据
+		FrmDBVer ver = new FrmDBVer();
+		int i = ver.Retrieve(FrmDBVerAttr.TrackID,trackID);
+		if(i==1){
+			String mainData = DBAccess.GetBigTextFromDB("Sys_FrmDBVer", "MyPK", ver.getMyPK(), "FrmDB");
+			return mainData;
+		}
+		return "";
 	}
 
 
@@ -50,14 +57,14 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region  运行变量
-	/** 
+	/**
 	 从节点.
 	*/
 	public final String getFromNode()
 	{
 		return this.GetRequestVal("FromNode");
 	}
-	/** 
+	/**
 	 是否抄送
 	*/
 	public final boolean getItIsCC()
@@ -85,14 +92,14 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 		return false;
 	}
 
-	/** 
+	/**
 	 轨迹ID
 	*/
 	public final String getTrackID()
 	{
 		return this.GetRequestVal("TrackeID");
 	}
-	/** 
+	/**
 	 到达的节点ID
 	*/
 	public final int getToNode()
@@ -100,7 +107,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 		return this.GetRequestValInt("ToNode");
 	}
 	private int _FK_Node = 0;
-	/** 
+	/**
 	 当前的 NodeID ,在开始时间,nodeID,是地一个,流程的开始节点ID.
 	*/
 	public final int getFKNode()
@@ -134,7 +141,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 	}
 
 	private String _width = "";
-	/** 
+	/**
 	 表单宽度
 	*/
 	public final String getWidth()
@@ -146,7 +153,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 		_width = value;
 	}
 	private String _height = "";
-	/** 
+	/**
 	 表单高度
 	*/
 	public final String getHeight()
@@ -195,7 +202,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 		}
 		return _currFlow;
 	}
-	/** 
+	/**
 	 定义跟路径
 	*/
 	public String appPath = "/";
@@ -573,10 +580,10 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 	}
 
 
-	/** 
+	/**
 	 撤销
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String MyView_UnSend() throws Exception {
 		boolean isUnDelayedSend = this.GetRequestValBoolen("IsUnDelayedSend");
@@ -634,11 +641,11 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 			return "err@" + ex.getMessage();
 		}
 	}
-	/** 
+	/**
 	 是否可以查看工作.
-	 
+
 	 @param gwf
-	 @return 
+	 @return
 	*/
 	public final boolean IsCanView(GenerWorkFlow gwf) throws Exception {
 		//是否可以处理当前工作？
@@ -792,10 +799,10 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 	}
 
 
-	/** 
+	/**
 	 初始化(处理分发)
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String MyView_Init() throws Exception {
 		//获得注册实体.
@@ -1086,7 +1093,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 			urlExt = urlExt.replace("&WorkID=&", "&WorkID=" + this.getWorkID() + "&");
 		}
 
-		//SDK表单上服务器地址,应用到使用ccflow的时候使用的是sdk表单,该表单会存储在其他的服务器上,珠海驰骋提出. 
+		//SDK表单上服务器地址,应用到使用ccflow的时候使用的是sdk表单,该表单会存储在其他的服务器上,珠海驰骋提出.
 		url = url.replace("@SDKFromServHost", SystemConfig.GetValByKey("SDKFromServHost",""));
 
 		if (urlExt.contains("&NodeID") == false)
@@ -1144,10 +1151,10 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 表单树操作
-	/** 
+	/**
 	 获取表单树数据
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String FlowFormTree_Init() throws Exception {
 		FlowFormTrees appFlowFormTree = new FlowFormTrees();
@@ -1457,7 +1464,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 
 			///#endregion
 
-		//扩展工具，显示位置为表单树类型. 
+		//扩展工具，显示位置为表单树类型.
 
 		//增加到数据结构上去.
 		TansEntitiesToGenerTree(appFlowFormTree, root.getNo(), "");
@@ -1465,9 +1472,9 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 
 		return appendMenus.toString();
 	}
-	/** 
+	/**
 	 将实体转为树形
-	 
+
 	 @param ens
 	 @param rootNo
 	 @param checkIds
@@ -1582,10 +1589,10 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 
 		///#endregion
 
-	/** 
+	/**
 	 产生一个工作节点
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String GenerWorkNode() throws Exception {
 		try

@@ -3914,7 +3914,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 
 	 @return DataTable转换的json
 	*/
-	public final String DBAccess_RunSQLReturnTable() throws Exception {
+	public final String DBAccess_RunSQLReturnTable() throws Exception{
 		String sql = this.GetRequestVal("SQL");
 		//判断是否是标记,没有空格.
 		if (sql.contains(" ") == false)
@@ -3936,24 +3936,19 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		sql = sql.replace("‘", "'");
 		sql = sql.replace("’", "'");
 
-		if (Objects.equals(null, sql) || Objects.equals("", sql))
-		{
+		if (Objects.equals(null, sql) || Objects.equals("", sql)) {
 			return "err@查询sql为空";
 		}
 		DataTable dt = null;
-		if (DataType.IsNullOrEmpty(dbSrc) == false && dbSrc.equals("local") == false)
-		{
+		if (DataType.IsNullOrEmpty(dbSrc) == false && dbSrc.equals("local") == false) {
 			SFDBSrc sfdb = new SFDBSrc(dbSrc);
 			dt = sfdb.RunSQLReturnTable(sql);
-		}
-		else
-		{
+		} else {
 			dt = DBAccess.RunSQLReturnTable(sql);
 		}
 
 		//暂定
-		if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase)
-		{
+		if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase) {
 			//获取SQL的字段
 			//获取 from 的位置
 			sql = sql.replace(" ", "");
@@ -3961,23 +3956,19 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			int indexAs = 0;
 			sql = sql.substring(6, index);
 			String[] keys = sql.split("[,]", -1);
-			for (String key : keys)
-			{
+			for (String key : keys) {
 				String realkey = key.replace("Case", "").replace("case", "").replace("CASE", "");
 				indexAs = realkey.toUpperCase().indexOf("AS");
-				if (indexAs != -1)
-				{
+				if (indexAs != -1) {
 					realkey = realkey.substring(indexAs + 2);
 				}
-				if (dt.Columns.get(realkey.toUpperCase()) != null)
-				{
+				if (dt.Columns.get(realkey.toUpperCase()) != null) {
 					dt.Columns.get(realkey.toUpperCase()).ColumnName = realkey;
 				}
 			}
 
 		}
-		if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase)
-		{
+		if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase) {
 			//获取SQL的字段
 			//获取 from 的位置
 			sql = sql.replace(" ", "");
@@ -3985,16 +3976,13 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			int indexAs = 0;
 			sql = sql.substring(6, index);
 			String[] keys = sql.split("[,]", -1);
-			for (String key : keys)
-			{
+			for (String key : keys) {
 				String realkey = key.replace("Case", "").replace("case", "").replace("CASE", "");
 				indexAs = realkey.toUpperCase().indexOf("AS");
-				if (indexAs != -1)
-				{
+				if (indexAs != -1) {
 					realkey = realkey.substring(indexAs + 2);
 				}
-				if (dt.Columns.get(realkey.toLowerCase()) != null)
-				{
+				if (dt.Columns.get(realkey.toLowerCase()) != null) {
 					dt.Columns.get(realkey.toLowerCase()).ColumnName = realkey;
 				}
 			}

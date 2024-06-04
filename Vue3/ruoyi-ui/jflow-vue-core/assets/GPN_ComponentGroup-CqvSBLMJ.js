@@ -1,8 +1,0 @@
-var T=Object.defineProperty;var c=(o,r,e)=>r in o?T(o,r,{enumerable:!0,configurable:!0,writable:!0,value:e}):o[r]=e;var E=(o,r,e)=>(c(o,typeof r!="symbol"?r+"":r,e),e);var _=(o,r,e)=>new Promise((m,n)=>{var a=s=>{try{p(e.next(s))}catch(t){n(t)}},i=s=>{try{p(e.throw(s))}catch(t){n(t)}},p=s=>s.done?m(s.value):Promise.resolve(s.value).then(a,i);p((e=e.apply(o,r)).next())});import{aX as I,ax as N,aq as u,ar as D}from"./entry/index-BMprQAxk-1716860382361.js";import"./vue-BELWaG5H.js";import"./antd-Bp9C0Vyj.js";class l extends I{constructor(){super("GPN_ComponentGroup");E(this,"Pop_TreeEns_Dept2Emp",`
-  #### 帮助
-  - 左树右表模式的人员选择器.
-
-  #### 数据存储.
-  - 数据存在Sys_MapExt的扩展属性里.
-
-    `);this.PageTitle="新建分组自定义组件"}Init(){this.AddGroup("A","报表"),this.TextBox2_NameNo("Pop_TreeEns_Dept2Emp","柱状图",this.Pop_TreeEns_Dept2Emp,"Str","字段ID","字段名称","选择人员"),this.AddIcon("icon-user","Pop_TreeEns_Dept2Emp"),this.TextBox2_NameNo("Pop_TreeEns_Dept232E1mp","饼状图",this.Pop_TreeEns_Dept2Emp,"Str","字段ID","字段名称","选择人员"),this.AddIcon("icon-user","Pop_TreeEns_Dept2Emp"),this.TextBox2_NameNo("Pop_TreeEns_Dept322E1mp","2维报表",this.Pop_TreeEns_Dept2Emp,"Str","字段ID","字段名称","选择人员"),this.AddIcon("icon-user","Pop_TreeEns_Dept2Emp")}GenerSorts(){return _(this,null,function*(){return Promise.resolve([])})}Save_TextBox_X(e,m,n,a,i){return _(this,null,function*(){if(e==="TreeEns_Dept2Emp"){const p=this.RequestVal("FrmID"),s=this.RequestVal("GroupField"),t=new N;if(t.GroupID=s,t.FK_MapData=p,t.MyPK=p+"_"+a,yield t.IsExits())return new u(D.Message,"附件ID已经存在");t.KeyOfEn=a,t.Name=n,yield t.Insert();const P="/@/WF/Comm/En.vue?EnName=TS.FrmUI.MapAttrEnum&PKVal="+t.MyPK;return new u(D.GoToUrl,P)}})}}export{l as GPN_ComponentGroup};

@@ -84,13 +84,35 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             if (DataType.IsNullOrEmpty(pkVal) == true) {
                 pkVal = String.valueOf(this.getWorkID());
             }
-
-            FrmAttachmentDBs dbs = bp.wf.CCFormAPI.GenerFrmAttachmentDBs(athDesc, pkVal, this.getFKFrmAttachment(), this.getWorkID(), this.getFID(), this.getPWorkID(), true, this.getNodeID(), this.getFrmID());
+            DataTable athDt = null;
+            //是否轨迹表单查看
+            boolean ishistoryData = this.GetRequestValBoolen("IshistoryData");
+            if(ishistoryData == false){
+                FrmAttachmentDBs dbs = bp.wf.CCFormAPI.GenerFrmAttachmentDBs(athDesc, pkVal, this.getFKFrmAttachment(), this.getWorkID(), this.getFID(), this.getPWorkID(), true, this.getNodeID(), this.getFrmID());
+                athDt = dbs.ToDataTableField("DBAths");
+            }else{
+                //获取历史数据
+                String trackID = this.GetRequestVal("TrackID");
+                if(DataType.IsNullOrEmpty(trackID) == false){
+                    //根据TrackID从Sys_FrmDBVer表中获取历史数据
+                    FrmDBVer ver = new FrmDBVer();
+                    int i = ver.Retrieve(FrmDBVerAttr.TrackID,trackID);
+                    if(i==1){
+                        String athStr = DBAccess.GetBigTextFromDB("Sys_FrmDBVer", "MyPK", ver.getMyPK(), "FrmAthDB");
+                        DataSet athDS = bp.tools.Json.ToDataSet(athStr);
+                        athDt = athDS.GetTableByName(athDesc.getNoOfObj());
+                        athDt.TableName = "DBAths";
+                    }
+                }else{
+                    FrmAttachmentDBs dbs = bp.wf.CCFormAPI.GenerFrmAttachmentDBs(athDesc, pkVal, this.getFKFrmAttachment(), this.getWorkID(), this.getFID(), this.getPWorkID(), true, this.getNodeID(), this.getFrmID());
+                    athDt = dbs.ToDataTableField("DBAths");
+                }
+            }
 
             ///#region 如果图片显示.(先不考虑.)
             if (athDesc.getFileShowWay() == FileShowWay.Pict) {
                 /* 如果是图片轮播，就在这里根据数据输出轮播的html代码.*/
-                if (dbs.isEmpty() && athDesc.getItIsUpload() == true) {
+                if (athDt.Rows.size() == 0 && athDesc.getItIsUpload() == true) {
                     /*没有数据并且，可以上传,就转到上传的界面上去.*/
                     return "url@AthImg.htm?1=1" + this.getRequestParas();
                 }
@@ -131,7 +153,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             ds.Tables.add(athDesc.ToDataTableField("AthDesc"));
 
             //增加附件.
-            ds.Tables.add(dbs.ToDataTableField("DBAths"));
+            ds.Tables.add(athDt);
 
             //返回.
             return Json.ToJson(ds);
@@ -2298,7 +2320,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         ///#endregion 组织参数.
 
         //获得他的描述,与数据.
-        DataSet ds = bp.wf.CCFormAPI.GenerDBForCCFormDtl(frmID, mdtl, Integer.parseInt(this.getRefPKVal()), strs, dtlRefPKVal, this.getFID());
+        DataSet ds = bp.wf.CCFormAPI.GenerDBForCCFormDtl(frmID, mdtl, Integer.parseInt(this.getRefPKVal()), strs, dtlRefPKVal, this.getFID(),this.GetRequestValBoolen("IshistoryData"),this.GetRequestVal("TrackID"));
         return ds;
     }
 
@@ -3134,6 +3156,20 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 
     }
 
+    public final String Dtl_InitCount() throws Exception {
+        MapDtl mapDtl = new MapDtl(this.getEnsName());
+        //实体.
+        GEEntity en = new GEEntity(mapDtl.getFrmID());
+        en.setOID(this.getWorkID());
+        if (en.RetrieveFromDBSources() == 0)
+            en.Insert();
+        String dtlRefPKVal = bp.wf.Dev2Interface.GetDtlRefPKVal(this.getWorkID(), this.getPWorkID(), this.getFID(), this.getNodeID(), mapDtl.getFrmID(), mapDtl);
+        if (dtlRefPKVal.equals("0") == true
+                || DataType.IsNullOrEmpty(dtlRefPKVal))
+            dtlRefPKVal = this.getRefPKVal();
+        //获取初始化数据，不存在就创建
+        return String.valueOf(bp.wf.CCFormAPI.GetDtlCount(mapDtl, en, dtlRefPKVal,false));
+    }
     /**
      * 获得从表的从表数据
      *

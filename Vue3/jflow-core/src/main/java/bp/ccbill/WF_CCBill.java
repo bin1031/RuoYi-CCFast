@@ -23,6 +23,8 @@ import bp.wf.httphandler.WF_WorkOpt;
 import bp.wf.template.frm.FrmPrintTemplate;
 import bp.wf.template.frm.PrintFileType;
 import bp.wf.template.frm.TemplateFileModel;
+import jdk.nashorn.internal.scripts.JO;
+import net.sf.json.JSONObject;
 
 import javax.servlet.http.HttpServletRequest;
 import java.net.URLDecoder;
@@ -763,6 +765,13 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                     continue;
                 rpt.SetValByKey(item.toString(), ht.get(item));
             }
+            // log
+            JSONObject log = new JSONObject();
+            log.put("frmID", this.getFrmID());
+            log.put("workID", this.getWorkID());
+            log.put("params", JSONObject.fromObject(ht));
+            bp.sys.base.Glo.WriteUserLog(log.toString(), "低代码单据数据保存");
+            // end
         } catch (RuntimeException ex) {
             return "err@方法：MyBill_SaveIt错误，在执行  GetMainTableHT 期间" + ex.getMessage();
         }
@@ -803,6 +812,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
      */
     public final String MyDict_SaveIt() throws Exception {
         //执行保存.
+
         MapData md = new MapData(this.getFrmID());
         GEEntity rpt = new GEEntity(this.getFrmID(), this.getWorkID());
         //rpt = BP.Pub.PubClass.CopyFromRequest(rpt) as GEEntity;
@@ -812,7 +822,13 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                 continue;
             rpt.SetValByKey(item.toString(), ht.get(item));
         }
-
+        // log
+        JSONObject log = new JSONObject();
+        log.put("frmID", this.getFrmID());
+        log.put("workID", this.getWorkID());
+        log.put("params", JSONObject.fromObject(ht));
+        bp.sys.base.Glo.WriteUserLog(log.toString(), "低代码实体数据保存");
+        // end
         // 处理变量，这个rpt2有可能会重新查询.
         GEEntity rpt2 = new GEEntity(this.getFrmID());
         rpt2.setRow((Row) rpt.getRow().clone());
@@ -1847,6 +1863,9 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
 
         return false;
     }
+    private boolean isNormalDB () {
+        return SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType( ) == DBType.MSSQL;
+    }
     private int times = 0;
     public final String Search_Init() throws Exception {
         DataSet ds = new DataSet();
@@ -1870,7 +1889,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             ///#region 关键字字段.
             String keyWord = ur.getSearchKey();
 
-            if (md.GetParaBoolen("IsSearchKey") && DataType.IsNullOrEmpty(keyWord) == false && keyWord.length() >= 1) {
+            if (!DataType.IsNullOrEmpty(keyWord) && !keyWord.isEmpty()) {
                 Attr attrPK = new Attr();
                 for (Attr attr : attrs) {
                     if (attr.getItIsPK()) {
@@ -1911,7 +1930,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                         isFirst = false;
                         /* 第一次进来。 */
                         qo.addLeftBracket();
-                        if (Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?")) {
+                        if (isNormalDB() || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?")) {
                             qo.AddWhere(attr.getKey(), " LIKE ", SystemConfig.getAppCenterDBType() == DBType.MySQL ? (" CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + "SKey,'%')") : (" '%'+" + SystemConfig.getAppCenterDBVarStr() + "SKey+'%'"));
                         } else {
                             qo.AddWhere(attr.getKey(), " LIKE ", " '%'||" + SystemConfig.getAppCenterDBVarStr() + "SKey||'%'");
@@ -1920,7 +1939,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                     }
                     qo.addOr();
 
-                    if (Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?")) {
+                    if (isNormalDB() || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?")) {
                         qo.AddWhere(attr.getKey(), " LIKE ", SystemConfig.getAppCenterDBType() == DBType.MySQL ? ("CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + "SKey,'%')") : ("'%'+" + SystemConfig.getAppCenterDBVarStr() + "SKey+'%'"));
                     } else {
                         qo.AddWhere(attr.getKey(), " LIKE ", "'%'||" + SystemConfig.getAppCenterDBVarStr() + "SKey||'%'");
@@ -1929,7 +1948,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                 }
                 qo.getMyParas().Add("SKey", keyWord, false);
                 qo.addRightBracket();
-            } else if (DataType.IsNullOrEmpty(md.GetParaString("StringSearchKeys")) == false) {
+            } else if (!DataType.IsNullOrEmpty(md.GetParaString("StringSearchKeys"))) {
                 String field = ""; //字段名
                 String fieldValue = ""; //字段值
                 int idx = 0;
@@ -1937,19 +1956,19 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                 //获取查询的字段
                 String[] searchFields = md.GetParaString("StringSearchKeys").split("\\*");
                 for (String str : searchFields) {
-                    if (DataType.IsNullOrEmpty(str) == true) {
+                    if (DataType.IsNullOrEmpty(str)) {
                         continue;
                     }
 
                     //字段名
                     String[] items = str.split(",");
-                    if (items.length == 2 && DataType.IsNullOrEmpty(items[0]) == true) {
+                    if (items.length == 2 && DataType.IsNullOrEmpty(items[0])) {
                         continue;
                     }
                     field = items[0];
                     //字段名对应的字段值
                     fieldValue = ur.GetParaString(field);
-                    if (DataType.IsNullOrEmpty(fieldValue) == true) {
+                    if (DataType.IsNullOrEmpty(fieldValue)) {
                         continue;
                     }
                     idx++;
@@ -1957,7 +1976,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                         isFirst = false;
                         /* 第一次进来。 */
                         qo.addLeftBracket();
-                        if (Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?")) {
+                        if (isNormalDB() || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?")) {
                             qo.AddWhere(field, " LIKE ", SystemConfig.getAppCenterDBType() == DBType.MySQL ? (" CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + field + ",'%')") : (" '%'+" + SystemConfig.getAppCenterDBVarStr() + field + "+'%'"));
                         } else {
                             qo.AddWhere(field, " LIKE ", " '%'||" + SystemConfig.getAppCenterDBVarStr() + field + "||'%'");
@@ -1967,7 +1986,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                     }
                     qo.addAnd();
 
-                    if (Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?")) {
+                    if (isNormalDB() || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?")) {
                         qo.AddWhere(field, " LIKE ", SystemConfig.getAppCenterDBType() == DBType.MySQL ? ("CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + field + ",'%')") : ("'%'+" + SystemConfig.getAppCenterDBVarStr() + field + "+'%'"));
                     } else {
                         qo.AddWhere(field, " LIKE ", "'%'||" + SystemConfig.getAppCenterDBVarStr() + field + "||'%'");
@@ -1986,13 +2005,13 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
 
 
             ///#region 时间段的查询
-            if (md.GetParaInt("DTSearchWay", 0) != DTSearchWay.None.getValue() && DataType.IsNullOrEmpty(ur.getDTFrom()) == false) {
+            if (md.GetParaInt("DTSearchWay", 0) != DTSearchWay.None.getValue() && !DataType.IsNullOrEmpty(ur.getDTFrom())) {
                 String dtFrom = ur.getDTFrom(); // this.GetTBByID("TB_S_From").Text.Trim().replace("/", "-");
                 String dtTo = ur.getDTTo(); // this.GetTBByID("TB_S_To").Text.Trim().replace("/", "-");
 
                 //按日期查询
                 if (md.GetParaInt("DTSearchWay", 0) == DTSearchWay.ByDate.getValue()) {
-                    if (isFirst == false) {
+                    if (!isFirst) {
                         qo.addAnd();
                     } else {
                         isFirst = false;
@@ -2022,7 +2041,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                         dtTo += " 24:00";
                     }
 
-                    if (isFirst == false) {
+                    if (!isFirst) {
                         qo.addAnd();
                     } else {
                         isFirst = false;
@@ -2842,7 +2861,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         String keyWord = ur.getSearchKey();
         boolean isFirst = true; //是否第一次拼接SQL
 
-        if (md.GetParaBoolen("IsSearchKey") && DataType.IsNullOrEmpty(keyWord) == false && keyWord.length() >= 1) {
+        if (!DataType.IsNullOrEmpty(keyWord) && !keyWord.isEmpty()) {
             Attr attrPK = new Attr();
             for (Attr attr : attrs) {
                 if (attr.getItIsPK()) {
@@ -2869,7 +2888,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
 
                 //排除枚举值关联refText.
                 if (attr.getMyFieldType() == FieldType.RefText) {
-                    if (enumKey.contains("," + attr.getKey() + ",") == true) {
+                    if (enumKey.contains("," + attr.getKey() + ",")) {
                         continue;
                     }
                 }
@@ -2883,7 +2902,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                     isFirst = false;
                     /* 第一次进来。 */
                     qo.addLeftBracket();
-                    if (Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?")) {
+                    if (isNormalDB()|| Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@")) {
                         qo.AddWhere(attr.getKey(), " LIKE ", SystemConfig.getAppCenterDBType() == DBType.MySQL ? (" CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + "SKey,'%')") : (" '%'+" + SystemConfig.getAppCenterDBVarStr() + "SKey+'%'"));
                     } else {
                         qo.AddWhere(attr.getKey(), " LIKE ", " '%'||" + SystemConfig.getAppCenterDBVarStr() + "SKey||'%'");
@@ -2891,8 +2910,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                     continue;
                 }
                 qo.addOr();
-
-                if (Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?")) {
+                if (isNormalDB() || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@")) {
                     qo.AddWhere(attr.getKey(), " LIKE ", SystemConfig.getAppCenterDBType() == DBType.MySQL ? ("CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + "SKey,'%')") : ("'%'+" + SystemConfig.getAppCenterDBVarStr() + "SKey+'%'"));
                 } else {
                     qo.AddWhere(attr.getKey(), " LIKE ", "'%'||" + SystemConfig.getAppCenterDBVarStr() + "SKey||'%'");
@@ -2901,7 +2919,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             }
             qo.getMyParas().Add("SKey", keyWord, false);
             qo.addRightBracket();
-        } else if (DataType.IsNullOrEmpty(md.GetParaString("StringSearchKeys")) == false) {
+        } else if (!DataType.IsNullOrEmpty(md.GetParaString("StringSearchKeys"))) {
             String field = ""; //字段名
             String fieldValue = ""; //字段值
             int idx = 0;
@@ -2909,19 +2927,19 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             //获取查询的字段
             String[] searchFields = md.GetParaString("StringSearchKeys").split("\\*");
             for (String str : searchFields) {
-                if (DataType.IsNullOrEmpty(str) == true) {
+                if (DataType.IsNullOrEmpty(str)) {
                     continue;
                 }
 
                 //字段名
                 String[] items = str.split(",");
-                if (items.length == 2 && DataType.IsNullOrEmpty(items[0]) == true) {
+                if (items.length == 2 && DataType.IsNullOrEmpty(items[0])) {
                     continue;
                 }
                 field = items[0];
                 //字段名对应的字段值
                 fieldValue = ur.GetParaString(field);
-                if (DataType.IsNullOrEmpty(fieldValue) == true) {
+                if (DataType.IsNullOrEmpty(fieldValue)) {
                     continue;
                 }
                 idx++;
@@ -2929,7 +2947,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                     isFirst = false;
                     /* 第一次进来。 */
                     qo.addLeftBracket();
-                    if (Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?")) {
+                    if (isNormalDB() || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@")) {
                         qo.AddWhere(field, " LIKE ", SystemConfig.getAppCenterDBType() == DBType.MySQL ? (" CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + field + ",'%')") : (" '%'+" + SystemConfig.getAppCenterDBVarStr() + field + "+'%'"));
                     } else {
                         qo.AddWhere(field, " LIKE ", " '%'||" + SystemConfig.getAppCenterDBVarStr() + field + "||'%'");
@@ -2939,7 +2957,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                 }
                 qo.addAnd();
 
-                if (Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?")) {
+                if (isNormalDB() || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@")) {
                     qo.AddWhere(field, " LIKE ", SystemConfig.getAppCenterDBType() == DBType.MySQL ? ("CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + field + ",'%')") : ("'%'+" + SystemConfig.getAppCenterDBVarStr() + field + "+'%'"));
                 } else {
                     qo.AddWhere(field, " LIKE ", "'%'||" + SystemConfig.getAppCenterDBVarStr() + field + "||'%'");

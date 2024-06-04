@@ -1877,8 +1877,7 @@ public class Glo
 	 
 	 @return 
 	*/
-	public static boolean IsCanInstall()
-	{
+	public static boolean IsCanInstall() throws Exception {
 		if (SystemConfig.getRunOnPlant().equals("JFlow") == true)
 		{
 			if (SystemConfig.getAppCenterDSN().contains("/" + SystemConfig.getAppCenterDBDatabase() + "?") == false)

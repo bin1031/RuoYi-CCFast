@@ -314,7 +314,7 @@ public class DBLoad
 					{
 						continue;
 					}
-					DataColumn column = new DataColumn(getValue(xssfCell));
+					DataColumn column = new DataColumn(getValue(xssfCell).replace(" ","").replace("*",""));
 					collection.Add(column);
 				}
 			} else
@@ -328,6 +328,7 @@ public class DBLoad
 						continue;
 					}
 					dataRow.setValue(collection.get(k), getValue(xssfCell));
+					dataRow.columns = collection;
 				}
 				Tb.Rows.add(dataRow);
 			}

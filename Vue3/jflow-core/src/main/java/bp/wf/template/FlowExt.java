@@ -796,6 +796,10 @@ public class FlowExt extends EntityNoName
 			long workid = Long.parseLong(dr.getValue("WorkID").toString());
 			String fk_flow = dr.getValue("FK_Flow").toString();
 			DoDelFlowByWorkID(workid, fk_flow);
+			//删除指定日期范围内的流程并删除消息
+			String delSms = "DELETE FROM Sys_SMS WHERE WorkID=" + workid;
+			DBAccess.RunSQL(delSms);
+
 			msg += " " + workid;
 		}
 

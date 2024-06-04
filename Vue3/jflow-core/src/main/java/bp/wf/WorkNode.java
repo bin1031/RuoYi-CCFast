@@ -9018,6 +9018,8 @@ public class WorkNode
 				this.getHisGenerWorkFlow().setTitle(title);
 				this.rptGe.setTitle(title);
 			}
+			if(this.SendHTOfTemp !=null && this.SendHTOfTemp.containsKey("BillNo"))
+				this.SendHTOfTemp.put("BillNo",this.rptGe.getBillNo());
 		}
 		/* 产生开始工作流程记录. */
 

@@ -68,8 +68,8 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
         dt.Columns.Add("minLen");
         dt.Columns.Add("maxLen");
 
-            String responseJson = readFromJsonFile("/Users/mac/dev/Zhoupeng/ccflowai_vehicle.json");
-
+//            String responseJson = readFromJsonFile("/Users/mac/dev/Zhoupeng/ccflowai_vehicle.json");
+        String responseJson = "[]";
             JSONArray columns = converToArrayFromZhipuAI(responseJson);
             if (columns != null && columns.size() > 0) {
                 Iterator<JSONObject> it = columns.iterator();

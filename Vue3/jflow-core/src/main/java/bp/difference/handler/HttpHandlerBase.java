@@ -47,7 +47,7 @@ public abstract class HttpHandlerBase
 		{
 			//执行方法返回json.
 			String data = ctrl.DoMethod(ctrl, ctrl.getDoType());
-            if(DataType.IsNullOrEmpty(data)==true)
+            if(DataType.IsNullOrEmpty(data))
                 data="";
 			//返回执行的结果.
 			//ctrl.context.Response.Write(data);

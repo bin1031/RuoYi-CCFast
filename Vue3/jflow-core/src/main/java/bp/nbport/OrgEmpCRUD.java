@@ -60,7 +60,7 @@ public class OrgEmpCRUD {
 
         //增加管理员部门
         bp.port.Dept dept = new bp.port.Dept();
-        dept.setNo("1");
+        dept.setNo(orgNo);
         if (dept.RetrieveFromDBSources() == 0)
         {
             dept.setName(orgName);
@@ -109,7 +109,7 @@ public class OrgEmpCRUD {
 
     public void dealEmp(JSONObject jsonData){
         String action = (String) jsonData.get("action");
-        String userNo = jsonData.get("username").toString();
+        String userNo = jsonData.get("mobile").toString();
         String deptNo = jsonData.get("orgCode").toString();
         try {
             if ("add".equals(action) || "update".equals(action)) {

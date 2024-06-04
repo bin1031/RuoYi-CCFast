@@ -91,10 +91,10 @@ public class WebUser {
         } else {
             SystemConfig.setIsBSsystem(true);
         }
-
-        if (SystemConfig.isBSsystem()) {
-            bp.sys.base.Glo.WriteUserLog(em.getNo(), "登录");
-        }
+        // 这里的登录记录太多
+        // if (SystemConfig.isBSsystem()) {
+        //     bp.sys.base.Glo.WriteUserLog(em.getNo(), "登录");
+        // }
         HashMap<String, String> ht = new HashMap<>();
         //存储WebUser信息
         ht.put("No", em.getUserID());
@@ -127,9 +127,7 @@ public class WebUser {
         /// 解决部门的问题.
         if (DataType.IsNullOrEmpty(em.getDeptNo()) == true) {
             String sql = "";
-
                 sql = "SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Emp='" + em.getNo() + "'";
-
             String deptNo = DBAccess.RunSQLReturnString(sql);
             if (DataType.IsNullOrEmpty(deptNo) == true) {
                 if ("Guest".equals(em.getNo()) == true)

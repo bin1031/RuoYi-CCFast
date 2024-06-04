@@ -79,15 +79,12 @@ public class DataType {
         LocalDateTime dateTime2 = LocalDateTime.parse(toDateTime, formatter);
 
         Duration duration = Duration.between(dateTime1, dateTime2);
-        long minutes = duration.toMinutes();
-        return minutes;
+        return duration.toMinutes();
     }
 
 
     public static boolean IsNullOrEmpty(Object object) {
-        if (object == null || object.equals("") == true || object.equals("null") == true)
-            return true;
-        return false;
+        return object == null || object.equals("") || object.equals("null");
     }
 
 

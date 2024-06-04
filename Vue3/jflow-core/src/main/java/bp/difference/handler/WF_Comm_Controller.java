@@ -23,7 +23,7 @@ public class WF_Comm_Controller extends HttpHandlerBase {
 	 * @return
 	 */
 	@RequestMapping(value = "/ProcessRequest")
-	public final void ProcessRequest(HttpServletRequest request) throws Exception {
+	public void ProcessRequest(HttpServletRequest request) throws Exception {
 		SystemConfig.setIsBSsystem(true);
 		//处理Token信息
 		DealToken();

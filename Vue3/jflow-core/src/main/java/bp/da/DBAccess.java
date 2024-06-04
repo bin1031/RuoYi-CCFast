@@ -3412,8 +3412,7 @@ public class DBAccess {
 	 * @return
 	 * @throws Exception
 	 */
-	public static boolean IsExitsObject(String obj)
-	{
+	public static boolean IsExitsObject(String obj) throws Exception {
 		return IsExitsObject(new DBUrl(DBUrlType.AppCenterDSN), obj);
 	}
 
@@ -3423,8 +3422,7 @@ public class DBAccess {
 	 param
 	 @return 
 	*/
-	public static boolean IsExitsObject(DBUrl dburl, String obj)
-	{
+	public static boolean IsExitsObject(DBUrl dburl, String obj) throws Exception {
 		//有的同事写的表名包含dbo.导致创建失败.
 		obj = obj.replace("dbo.", "");
 		obj=obj.trim(); 
@@ -3432,49 +3430,53 @@ public class DBAccess {
 		// 增加参数.
 		Paras ps = new Paras();
 		ps.Add("obj", obj);
-
-		switch (getAppCenterDBType())
+		try
 		{
-			case Oracle:
-			case DM:
-				if (obj.indexOf(".") != -1)
-				{
-					obj = obj.split("[.]", -1)[1];
-				}
-				return IsExits("select object_name from all_objects WHERE  object_name = upper(:obj) and OWNER='" + SystemConfig.getUser().toUpperCase() + "' ", ps);
-			case MSSQL:
-				return IsExits("SELECT name FROM sysobjects WHERE name = '" + obj + "'");
-			case PostgreSQL:
-			case HGDB:
-				return IsExits("SELECT relname FROM pg_class WHERE relname = '" + obj.toLowerCase() + "'");
-			case Informix:
-				return IsExits("select tabname from systables where tabname = '" + obj.toLowerCase() + "'");
-			case MySQL:
+			switch (getAppCenterDBType())
+			{
+				case Oracle:
+				case DM:
+					if (obj.indexOf(".") != -1)
+					{
+						obj = obj.split("[.]", -1)[1];
+					}
+					return IsExits("select object_name from all_objects WHERE  object_name = upper(:obj) and OWNER='" + SystemConfig.getUser().toUpperCase() + "' ", ps);
+				case MSSQL:
+					return IsExits("SELECT name FROM sysobjects WHERE name = '" + obj + "'");
+				case PostgreSQL:
+				case HGDB:
+					return IsExits("SELECT relname FROM pg_class WHERE relname = '" + obj.toLowerCase() + "'");
+				case Informix:
+					return IsExits("select tabname from systables where tabname = '" + obj.toLowerCase() + "'");
+				case MySQL:
 
-				/*如果不是检查的PK.*/
-				if (obj.indexOf(".") != -1)
-				{
-					obj = obj.split("[.]", -1)[1];
-				}
+					/*如果不是检查的PK.*/
+					if (obj.indexOf(".") != -1)
+					{
+						obj = obj.split("[.]", -1)[1];
+					}
 
-				// *** 屏蔽到下面的代码, 不需要从那个数据库里取，jflow 发现的bug  edit by :zhoupeng   2016.01.26 for fuzhou.
-				return IsExits("SELECT table_name, table_type FROM information_schema.tables  WHERE  table_name = '" + obj + "' AND TABLE_SCHEMA='" + SystemConfig.getAppCenterDBDatabase() + "' ");
+					// *** 屏蔽到下面的代码, 不需要从那个数据库里取，jflow 发现的bug  edit by :zhoupeng   2016.01.26 for fuzhou.
+					return IsExits("SELECT table_name, table_type FROM information_schema.tables  WHERE  table_name = '" + obj + "' AND TABLE_SCHEMA='" + SystemConfig.getAppCenterDBDatabase() + "' ");
 
-			case Access:
-				//return false ; //IsExits("SELECT * FROM MSysObjects WHERE (((MSysObjects.getName()) =  '"+obj+"' ))");
-				return IsExits("SELECT * FROM MSysObjects WHERE Name =  '" + obj + "'");
-			case KingBaseR3:
-			case KingBaseR6:
-				if (obj.indexOf(".") != -1)
-				{
-					obj = obj.split("[.]", -1)[1];
-				}
-				return IsExits("select object_name from all_objects WHERE  object_name = upper(:obj) ", ps);
-			
-			default:
-				throw new RuntimeException("没有识别的数据库编号");
+				case Access:
+					//return false ; //IsExits("SELECT * FROM MSysObjects WHERE (((MSysObjects.getName()) =  '"+obj+"' ))");
+					return IsExits("SELECT * FROM MSysObjects WHERE Name =  '" + obj + "'");
+				case KingBaseR3:
+				case KingBaseR6:
+					if (obj.indexOf(".") != -1)
+					{
+						obj = obj.split("[.]", -1)[1];
+					}
+					return IsExits("select object_name from all_objects WHERE  object_name = upper(:obj) ", ps);
+
+				default:
+					throw new RuntimeException("没有识别的数据库编号");
+			}
+		}catch (Exception ex)
+		{
+			throw new Exception("err@判断对象是否存在出现错误,请检查数据库设置不能区分大消息,参考:https://gitee.com/opencc/JFlow/wikis/pages/preview?sort_id=9400758&doc_id=31094, 详细信息:" + ex.getMessage());
 		}
-
 	}
 
 	/**

@@ -6,6 +6,7 @@ import bp.port.Emp;
 import bp.port.EmpAttr;
 import bp.port.Emps;
 import bp.cloud.*;
+import net.sf.json.JSONObject;
 
 import java.util.Hashtable;
 
@@ -139,6 +140,13 @@ public class Portal_SaaS extends bp.difference.handler.DirectoryPageBase
 			//BP.Cloud.Emp emp2 = new BP.Cloud.Emp(emp.getNo());
 			bp.wf.Dev2Interface.Port_Login(userNo, this.getOrgNo());
 			String token = bp.wf.Dev2Interface.Port_GenerToken();
+			// log
+			JSONObject log = new JSONObject();
+			log.put("userID", emp.getUserID());
+			log.put("deptText", emp.getDeptText());
+			log.put("orgNo", orgNo);
+			bp.sys.base.Glo.WriteUserLog(log.toString(), "用户登录[Saas]");
+			// end
 			/*Hashtable ht = new Hashtable();
             ht.Add("No", emp.No);
             ht.Add("Name", emp.Name);

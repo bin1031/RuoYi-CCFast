@@ -5,6 +5,8 @@ import bp.difference.ContextHolderUtils;
 import bp.difference.SystemConfig;
 import bp.sys.*;
 import bp.web.*;
+import bp.wf.GenerWorkFlow;
+import bp.wf.WFState;
 
 import java.text.DecimalFormat;
 import java.util.*;
@@ -201,6 +203,7 @@ public abstract class EnObj implements Serializable {
             dt = DBAccess.RunSQLReturnTable(sql2);
         }
 
+
         Attrs attrs = this.getEnMap().getAttrs();
         boolean isReadonly = true;
         for (Attr attr : attrs) {
@@ -330,10 +333,16 @@ public abstract class EnObj implements Serializable {
                         default:
                             throw new RuntimeException("没有找到指定的时间类型");
                     }
-
                     if (isReadonly == true) {
                         /** if (myval == v)
                          */
+                        //如果是流程第一个节点，一直获取新数据 @CS律师所
+                        if(DataType.IsNullOrEmpty(fk_node) == false){
+                            if (Integer.toString(fk_node).endsWith("01") == true){
+                                this.SetValByKey(attr.getKey(), DataType.getCurrentDateByFormart(dataFormat));
+                                continue;
+                            }
+                        }
                         if (DataType.IsNullOrEmpty(myval) || v.equals(myval)) {
                             this.SetValByKey(attr.getKey(), DataType.getCurrentDateByFormart(dataFormat));
                         }

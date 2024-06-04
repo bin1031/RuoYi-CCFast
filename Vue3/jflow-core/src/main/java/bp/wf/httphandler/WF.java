@@ -913,6 +913,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		dtSort.Columns.Add("No", String.class);
 		dtSort.Columns.Add("Name", String.class);
 		dtSort.Columns.Add("Domain", String.class);
+		dtSort.Columns.Add("MobileColorType", Integer.class);
 
 		String nos = "";
 		for (DataRow dr : dtStart.Rows)
@@ -925,6 +926,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 
 			String name = dr.getValue("FK_FlowSortText").toString();
 			String domain = dr.getValue("Domain").toString();
+			String mobileColorType = dr.getValue("MobileColorType").toString();
 
 			nos += "," + no;
 
@@ -932,6 +934,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			mydr.setValue(0, no);
 			mydr.setValue(1, name);
 			mydr.setValue(2, domain);
+			mydr.setValue(3, mobileColorType);
 			dtSort.Rows.add(mydr);
 		}
 
@@ -1121,7 +1124,17 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		/* 如果不是删除流程注册表. */
 		Paras ps = new Paras();
 		String dbstr = SystemConfig.getAppCenterDBVarStr();
-		ps.SQL = "SELECT  * FROM WF_GenerWorkFlow  WHERE (Emps LIKE '%@" + WebUser.getNo() + "@%' OR Emps LIKE '%@" + WebUser.getNo() + ",%' OR Emps LIKE '%," + WebUser.getNo() + "@%') and WFState=" + WFState.Complete.getValue() + " ORDER BY  RDT DESC";
+		String flowNo = this.GetRequestVal("FK_Flow");
+		if(DataType.IsNullOrEmpty(flowNo) == false)
+		{
+			//如果存在flowNo表示中间件模式的分流程查询接口
+			ps.SQL = "SELECT  * FROM WF_GenerWorkFlow  WHERE (Emps LIKE '%@" + WebUser.getNo() + "@%' OR Emps LIKE '%@" + WebUser.getNo() + ",%' OR Emps LIKE '%," + WebUser.getNo() + "@%') AND WFState=" + WFState.Complete.getValue() + " AND FK_Flow=" + dbstr + "FK_Flow ORDER BY  RDT DESC";
+			ps.Add("FK_Flow", flowNo);
+		}
+		else
+		{
+			ps.SQL = "SELECT  * FROM WF_GenerWorkFlow  WHERE (Emps LIKE '%@" + WebUser.getNo() + "@%' OR Emps LIKE '%@" + WebUser.getNo() + ",%' OR Emps LIKE '%," + WebUser.getNo() + "@%') AND WFState=" + WFState.Complete.getValue() + " ORDER BY  RDT DESC";
+		}
 		DataTable dt = DBAccess.RunSQLReturnTable(ps);
 		//添加oracle的处理
 		if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase)

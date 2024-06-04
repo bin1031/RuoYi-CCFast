@@ -1232,7 +1232,7 @@ public class SqlBuilder {
                             val = val + "," + mainTable + attr.getField() + " " + attr.getKey();
                         }
                     } else {
-                        val = val + ",NVL(" + mainTable + attr.getField() + ", '" + attr.getDefaultVal() + "') " + attr.getKey();
+                        val = val + ",NVL(" + mainTable + attr.getField() + ", '" + attr.getDefaultVal() + "') as " + attr.getKey();
                     }
 
                     if (attr.getMyFieldType() == FieldType.FK || attr.getMyFieldType() == FieldType.PKFK) {
@@ -1263,7 +1263,7 @@ public class SqlBuilder {
                     if (attr.getDefValType() == 0 && attr.getDefaultVal().equals("10002") || attr.getDefaultVal().equals("10002.00")) {
                         val = val + ", " + mainTable + attr.getKey();
                     } else {
-                        val = val + ",NVL(" + mainTable + attr.getField() + "," + attr.getDefaultVal() + ")   " + attr.getKey() + "";
+                        val = val + ",NVL(" + mainTable + attr.getField() + "," + attr.getDefaultVal() + ") as  " + attr.getKey() + "";
                     }
 
                     if (attr.getMyFieldType() == FieldType.Enum || attr.getMyFieldType() == FieldType.PKEnum) {
@@ -1301,30 +1301,30 @@ public class SqlBuilder {
                     break;
                 case DataType.AppBoolean:
                     if (attr.getDefaultVal().toString().equals("0")) {
-                        val = val + ", NVL(" + mainTable + attr.getField() + ",0) " + attr.getKey();
+                        val = val + ", NVL(" + mainTable + attr.getField() + ",0) as " + attr.getKey();
                     } else {
-                        val = val + ", NVL(" + mainTable + attr.getField() + ",1) " + attr.getKey();
+                        val = val + ", NVL(" + mainTable + attr.getField() + ",1) as " + attr.getKey();
                     }
                     break;
                 case DataType.AppDouble:
                     if (attr.getDefValType() == 0)
                         val = val + ", " + mainTable + attr.getKey();
                     else
-                        val = val + ", NVL(" + mainTable + attr.getField() + " ," + attr.getDefaultVal().toString() + ") " + attr.getKey();
+                        val = val + ", NVL(" + mainTable + attr.getField() + " ," + attr.getDefaultVal().toString() + ") as " + attr.getKey();
 
                     break;
                 case DataType.AppMoney:
                     if (attr.getDefValType() == 0)
                         val = val + ", " + mainTable + attr.getKey();
                     else
-                        val = val + ", NVL(" + mainTable + attr.getField() + "," + attr.getDefaultVal().toString() + ") " + attr.getKey();
+                        val = val + ", NVL(" + mainTable + attr.getField() + "," + attr.getDefaultVal().toString() + ") as " + attr.getKey();
                     break;
                 case DataType.AppDate:
                 case DataType.AppDateTime:
                     if (DataType.IsNullOrEmpty(attr.getDefaultVal())) {
                         val = val + "," + mainTable + attr.getField() + " " + attr.getKey();
                     } else {
-                        val = val + ",NVL(" + mainTable + attr.getField() + ",'" + attr.getDefaultVal().toString() + "') " + attr.getKey();
+                        val = val + ",NVL(" + mainTable + attr.getField() + ",'" + attr.getDefaultVal().toString() + "') as " + attr.getKey();
                     }
                     break;
                 default:
@@ -2681,7 +2681,7 @@ public class SqlBuilder {
                                 if (DataType.IsNullOrEmpty(attr.getDefaultValOfReal())) {
                                     ps.Add(attr.getKey(), 0);
                                 } else {
-                                    ps.Add(attr.getKey(), Integer.parseInt(attr.getDefaultValOfReal()));
+                                    ps.Add(attr.getKey(), (int) Double.parseDouble(attr.getDefaultValOfReal()));
                                 }
                                 continue;
                             }
@@ -2691,12 +2691,12 @@ public class SqlBuilder {
                                 if (DataType.IsNullOrEmpty(attr.getDefaultValOfReal()) == true)
                                     ps.Add(attr.getKey(), 0);
                                 else
-                                    ps.Add(attr.getKey(), Integer.parseInt(attr.getDefaultValOfReal()));
+                                    ps.Add(attr.getKey(), (int) Double.parseDouble(attr.getDefaultValOfReal()));
                             } else {
                                 if (attr.getDefValType() == 0 && attr.getDefaultVal().equals(MapAttrAttr.DefaultVal) == true && en.GetValIntByKey(attr.getKey()) == Integer.parseInt(MapAttrAttr.DefaultVal)) {
                                     ps.Add(attr.getKey(), Integer.class);
                                 } else {
-                                    ps.Add(attr.getKey(), Integer.parseInt(strInt));
+                                    ps.Add(attr.getKey(), (int) Double.parseDouble(strInt));
                                 }
                             }
                         }

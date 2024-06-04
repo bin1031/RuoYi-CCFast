@@ -353,12 +353,10 @@ public class WF_Admin extends bp.difference.handler.DirectoryPageBase
 
 			return bp.tools.Json.ToJson(ht);
 		}
-		catch (RuntimeException ex)
-		{
-
-			return "err@" + ex.getMessage();
-		}
-	}
+		catch (Exception e) {
+			return "err@" + e.getMessage();
+        }
+    }
 	public final String DBInstall_Submit() throws Exception {
 		String lang = "CH";
 

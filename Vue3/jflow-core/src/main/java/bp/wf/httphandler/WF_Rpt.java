@@ -191,6 +191,7 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
         //设置查询条件.
         QueryObject qo = new QueryObject(ges);
 
+
         ///#region 控制状态.
         //已经完成的.
         if (this.getWFSta() == 1) {
@@ -253,8 +254,10 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
 
         //增加关键字查询.
         // if (this.SearchType == 2) { if (isHaveAnd == true)
+        qo.addOrderByDesc("FlowStartRDT");
         DataTable dt = qo.DoQueryToTable();
         dt.TableName = "dt";
+
         return bp.tools.Json.ToJson(dt);
     }
 

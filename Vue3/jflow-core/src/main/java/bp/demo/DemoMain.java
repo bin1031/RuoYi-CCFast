@@ -4,8 +4,10 @@ import java.util.regex.Pattern;
 
 public class DemoMain {
     public static void main(String[] args) {
-        String p="ggT2267811111111111#";
-        System.out.println(t1(p));
+        String a="10.00";
+//      int b=  Integer.parseInt(a);
+      int c= (int) Double.parseDouble(a);
+        System.out.println(c);
     }
 
 

@@ -17,6 +17,7 @@ import bp.wf.port.*;
 import bp.wf.template.*;
 import bp.*;
 import bp.wf.*;
+import net.sf.json.JSONObject;
 
 import javax.servlet.http.Cookie;
 import java.util.*;
@@ -357,7 +358,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		}
 	}
 
-	public final String Login_Submit() throws Exception {
+	public String Login_Submit() throws Exception {
 		try
 		{
 			String gotoSystem = this.GetRequestVal("DDL_System");
@@ -541,7 +542,12 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 
 
 				//HttpContextHelper.RedisUtils.SetInHash(SystemConfig.RedisCacheKey("WebUser"), "WebUser_" + token, token);
-
+				// log
+				JSONObject log = new JSONObject();
+				log.put("userID", emp.getUserID());
+				log.put("deptText", emp.getDeptText());
+				bp.sys.base.Glo.WriteUserLog(log.toString(), "用户登录[单组织]");
+				// end
 				if (gotoSystem.equals("CCFlow") == true)
 				{
 					return "url@/WF/AppClassic/Home.htm?Token=" + token + "&UserNo=" + emp.getUserID();
@@ -561,7 +567,12 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 			Dev2Interface.Port_Login(emp.getUserID(), emp.getOrgNo());
 			token = Dev2Interface.Port_GenerToken(emp.getNo(),"PC");
 			//HttpContextHelper.RedisUtils.Set("WebUser_" + token, token);
-
+			// log
+			JSONObject log = new JSONObject();
+			log.put("userID", emp.getUserID());
+			log.put("deptText", emp.getDeptText());
+			bp.sys.base.Glo.WriteUserLog(log.toString(), "用户登录[单组织]");
+			// end
 			return "url@Default.htm?Token=" + token + "&UserNo=" + emp.getUserID() + "&OrgNo=" + emp.getOrgNo();
 			//return "url@SelectOneOrg.htm?Token=" + token + "&UserNo=" + emp.getUserID() + "&OrgNo=" + emp.getOrgNo();
 		}
@@ -792,22 +803,23 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		try
 		{
 			DBAccess.TestIsConnection();
+
+
+			//检查是否缺少Port_Emp 表，如果没有就是没有安装.
+			if (DBAccess.IsExitsObject("Port_Emp") == false && DBAccess.IsExitsObject("WF_Flow") == false)
+			{
+				return true;
+			}
+
+			//如果没有流程表，就执行安装.
+			if (DBAccess.IsExitsObject("WF_Flow") == false)
+			{
+				return true;
+			}
 		}
-		catch (RuntimeException ex)
+		catch (Exception ex)
 		{
 			throw new RuntimeException("err@异常信息:" + ex.getMessage());
-		}
-
-		//检查是否缺少Port_Emp 表，如果没有就是没有安装.
-		if (DBAccess.IsExitsObject("Port_Emp") == false && DBAccess.IsExitsObject("WF_Flow") == false)
-		{
-			return true;
-		}
-
-		//如果没有流程表，就执行安装.
-		if (DBAccess.IsExitsObject("WF_Flow") == false)
-		{
-			return true;
 		}
 		return false;
 	}

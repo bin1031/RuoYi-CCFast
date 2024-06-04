@@ -2882,7 +2882,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			{
 				//倒叙
 				if(wc.FWCTimeModel == 0){
-					if((trackIdx-1)>0){
+					if((trackIdx-1)>=0){
 						Track track = (Track)tracks.get(trackIdx-1) ;
 						if(track.getHisActionType()==ActionType.UnSend){
 							trackIdx++;
@@ -3533,7 +3533,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		{
 			//倒叙
 			if(wc.FWCTimeModel == 0){
-				if((trackIdx-1)>0){
+				if((trackIdx-1)>=0){
 					Track track = (Track)tracks.get(trackIdx-1) ;
 					if(track.getHisActionType()==ActionType.UnSend){
 						trackIdx++;
@@ -3956,7 +3956,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		String dotype = GetRequestVal("ShowType");
 		String doc = GetRequestVal("Doc");
 		boolean isCC = Objects.equals(GetRequestVal("IsCC"), "1");
-		String checkTime = GetRequestVal("CheckTime");
+		String checkTime = DataType.getCurrentDateTimess();
 		if (DataType.IsNullOrEmpty(checkTime) == true) checkTime = "";
 
 		String fwcView = null;

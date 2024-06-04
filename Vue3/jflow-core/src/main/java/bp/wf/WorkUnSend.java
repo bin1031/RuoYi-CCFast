@@ -447,7 +447,7 @@ public class WorkUnSend
 			if (nd.getFrmWorkCheckSta() == FrmWorkCheckSta.Enable)
 			{
 				//按照日期排序.
-				sql = "SELECT MyPK,ActionType FROM " + table + " WHERE ActionType IN (1,22) AND NDFrom=" + nodeID + " ORDER BY RDT";
+				sql = "SELECT MyPK,ActionType FROM " + table + " WHERE ActionType IN (1,22) AND NDFrom=" + nodeID + " AND WorkID= " + this.WorkID + " ORDER BY RDT";
 				DataTable dataTable = DBAccess.RunSQLReturnTable(sql);
 				//删除第一个：发送信息.
 				for (DataRow dr : dataTable.Rows)

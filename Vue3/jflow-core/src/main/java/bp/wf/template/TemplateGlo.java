@@ -576,7 +576,8 @@ public class TemplateGlo
 						if (cd.getCondType() == CondType.Flow)
 							cd.setRefPKVal(String.valueOf(cd.getNodeID()));
 						cd.setFlowNo(fl.getNo());
-						int specOperWay = cd.getSpecOperWay().getValue();
+						cd.setRefFlowNo(fl.getNo());
+						int specOperWay = cd.GetValIntByKey("SpecOperWay");
 						if(specOperWay == 10 || specOperWay == 11 ||specOperWay==24){
 							cd.SetValByKey(CondAttr.SpecOperPara,flowID + cd.getSpecOperPara().substring(iOldFlowLength));
 						}

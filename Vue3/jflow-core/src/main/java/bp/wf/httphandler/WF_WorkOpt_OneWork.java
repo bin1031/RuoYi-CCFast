@@ -1,5 +1,6 @@
 package bp.wf.httphandler;
 
+import bp.difference.SystemConfig;
 import bp.en.*;
 import bp.da.*;
 import bp.port.WebUserCopy;
@@ -888,35 +889,68 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
                 //    workid;
                 //String rptTable = "ND" + Integer.parseInt(fk_flow)+"rpt" ;
                 String rptTable = DBAccess.RunSQLReturnString("SELECT PTable FROM Sys_MapData WHERE No='ND" + Integer.parseInt(fk_flow) + "01'", null);
-                sql = "SELECT wgwf.Starter as \"Starter\","
-                        + "        wgwf.StarterName as \"StarterName\","
-                        + "        wgwf.RDT as \"RDT\","
-                        + "        wgwf.WFSta as \"WFSta\","
-                        + "        se.Lab  as   \"WFStaText\","
-                        + "        wgwf.WFState as \"WFState\","
-                        + "        wgwf.FID as \"FID\","
-                        + "        wgwf.PWorkID as \"PWorkID\","
-                        + "        wgwf.PFlowNo as \"PFlowNo\","
-                        + "        wgwf.PNodeID as \"PNodeID\","
-                        + "        wgwf.FK_Flow as \"FK_Flow\","
-                        + "        wgwf.FK_Node as \"FK_Node\","
-                        + "        wgwf.Title as \"Title\","
-                        + "        wgwf.WorkID as \"WorkID\","
-                        + "        wgwf.NodeName as \"NodeName\","
-                        + "        wf.Name  as   \"FlowName\""
-                        + "        ,rpt.AtPara"
-                        + " FROM   WF_GenerWorkFlow wgwf"
-                        + "        INNER JOIN WF_Flow wf"
-                        + "             ON  wf.No=wgwf.FK_Flow"
-                        + "        INNER JOIN Sys_Enum se"
-                        + "             ON  se.IntKey = wgwf.WFSta"
-                        + "             AND se.EnumKey = 'WFSta'"
-                        + "        INNER JOIN "+rptTable+ " rpt on rpt.OID=wgwf.WorkID"
-                        + " WHERE  wgwf.WorkID = " + workid
-                        + "        OR  wgwf.FID = " + workid
-                        + "        OR  wgwf.PWorkID = " + workid
-                        + " ORDER BY"
-                        + "        wgwf.RDT DESC";
+                if(SystemConfig.getAppCenterDBType()==DBType.KingBaseR3||SystemConfig.getAppCenterDBType()==DBType.KingBaseR6){
+                    sql = "SELECT wgwf.Starter as \"Starter\","
+                            + "        wgwf.StarterName as \"StarterName\","
+                            + "        wgwf.RDT as \"RDT\","
+                            + "        wgwf.WFSta as \"WFSta\","
+                            + "        se.Lab  as   \"WFStaText\","
+                            + "        wgwf.WFState as \"WFState\","
+                            + "        wgwf.FID as \"FID\","
+                            + "        wgwf.PWorkID as \"PWorkID\","
+                            + "        wgwf.PFlowNo as \"PFlowNo\","
+                            + "        wgwf.PNodeID as \"PNodeID\","
+                            + "        wgwf.FK_Flow as \"FK_Flow\","
+                            + "        wgwf.FK_Node as \"FK_Node\","
+                            + "        wgwf.Title as \"Title\","
+                            + "        wgwf.WorkID as \"WorkID\","
+                            + "        wgwf.NodeName as \"NodeName\","
+                            + "        wf.Name  as   \"FlowName\""
+                            + "        ,rpt.AtPara"
+                            + " FROM   WF_GenerWorkFlow wgwf"
+                            + "        INNER JOIN WF_Flow wf"
+                            + "             ON  wf.No=wgwf.FK_Flow"
+                            + "        INNER JOIN Sys_Enums se"
+                            + "             ON  se.IntKey = wgwf.WFSta"
+                            + "             AND se.EnumKey = 'WFSta'"
+                            + "        INNER JOIN " + rptTable + " rpt on rpt.OID=wgwf.WorkID"
+                            + " WHERE  wgwf.WorkID = " + workid
+                            + "        OR  wgwf.FID = " + workid
+                            + "        OR  wgwf.PWorkID = " + workid
+                            + " ORDER BY"
+                            + "        wgwf.RDT DESC";
+                }
+                else {
+                    sql = "SELECT wgwf.Starter as \"Starter\","
+                            + "        wgwf.StarterName as \"StarterName\","
+                            + "        wgwf.RDT as \"RDT\","
+                            + "        wgwf.WFSta as \"WFSta\","
+                            + "        se.Lab  as   \"WFStaText\","
+                            + "        wgwf.WFState as \"WFState\","
+                            + "        wgwf.FID as \"FID\","
+                            + "        wgwf.PWorkID as \"PWorkID\","
+                            + "        wgwf.PFlowNo as \"PFlowNo\","
+                            + "        wgwf.PNodeID as \"PNodeID\","
+                            + "        wgwf.FK_Flow as \"FK_Flow\","
+                            + "        wgwf.FK_Node as \"FK_Node\","
+                            + "        wgwf.Title as \"Title\","
+                            + "        wgwf.WorkID as \"WorkID\","
+                            + "        wgwf.NodeName as \"NodeName\","
+                            + "        wf.Name  as   \"FlowName\""
+                            + "        ,rpt.AtPara"
+                            + " FROM   WF_GenerWorkFlow wgwf"
+                            + "        INNER JOIN WF_Flow wf"
+                            + "             ON  wf.No=wgwf.FK_Flow"
+                            + "        INNER JOIN Sys_Enum se"
+                            + "             ON  se.IntKey = wgwf.WFSta"
+                            + "             AND se.EnumKey = 'WFSta'"
+                            + "        INNER JOIN " + rptTable + " rpt on rpt.OID=wgwf.WorkID"
+                            + " WHERE  wgwf.WorkID = " + workid
+                            + "        OR  wgwf.FID = " + workid
+                            + "        OR  wgwf.PWorkID = " + workid
+                            + " ORDER BY"
+                            + "        wgwf.RDT DESC";
+                }
 
                 dt = DBAccess.RunSQLReturnTable(sql);
                 dt.TableName = "FlowInfo";

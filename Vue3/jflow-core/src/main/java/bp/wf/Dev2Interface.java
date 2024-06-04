@@ -1224,9 +1224,9 @@ public class Dev2Interface
 
 
 
-		String sql = "SELECT A.No,A.Name,A.IsBatchStart,A.Icon,A.FK_FlowSort,B.Name AS FK_FlowSortText,B.Domain,A.IsStartInMobile,A.Idx,A.WorkModel";
+		String sql = "SELECT A.No,A.Name,A.IsBatchStart,A.Icon,A.FK_FlowSort,B.Name AS FK_FlowSortText,B.Domain,B.MobileColorType,A.IsStartInMobile,A.Idx,A.WorkModel";
 		if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.DM)
-			sql = "SELECT A.\"No\",A.Name,A.IsBatchStart,A.Icon,A.FK_FlowSort,B.Name AS FK_FlowSortText,B.\"Domain\",A.IsStartInMobile,A.Idx,A.WorkModel";
+			sql = "SELECT A.\"No\",A.Name,A.IsBatchStart,A.Icon,A.FK_FlowSort,B.Name AS FK_FlowSortText,B.\"Domain\",B.MobileColorType,A.IsStartInMobile,A.Idx,A.WorkModel";
 		sql += " FROM WF_Flow A, WF_FlowSort B ";
 		sql += " WHERE A.FK_FlowSort=B.No AND A.IsCanStart=1 AND A.No IN (" + sqlUnion + ")";
 
@@ -2625,21 +2625,17 @@ public class Dev2Interface
 	 */
 	public static DataTable DB_Todolist_Confim(Boolean isConfim) throws Exception {
 
-		GenerWorkFlows ens = new GenerWorkFlows();
-		QueryObject qo = new QueryObject(ens);
 		String userNo = WebUser.getNo();
-		qo.AddWhere("TodoEmps", " LIKE ", "'%@" + userNo + ",%'");
-		qo.addAnd();
+		String sql = "SELECT * FROM WF_EmpWorks WHERE FK_Emp = '" + userNo + "' ";
 
 		if (isConfim == true)
-			qo.AddWhere("AtPara", " LIKE ", "'%@C_" + userNo + "=1@%'");
+			sql += " AND AtPara LIKE '%@C_" + userNo + "=1%'";
 		else
-			qo.AddWhere("AtPara", " NOT LIKE ", "'%@C_" + userNo + "=1@%'");
+			sql += " AND AtPara NOT LIKE '%@C_" + userNo + "=1%'";
 
-		qo.addAnd();
-		qo.AddWhere("WFState", " IN ", "(2,5)");
-		qo.DoQuery();
-		return ens.ToDataTableField();
+		DataTable dt = DBAccess.RunSQLReturnTable(sql);
+
+		return dt;
 	}
 	/**
 	 获取当前登录账号完成的流程
@@ -9174,9 +9170,10 @@ c	*/
 	}
 
 	public static SendReturnObjs Node_SendWork(String fk_flow, long workID, Hashtable htWork, DataSet workDtls, int toNodeID, String toEmps, String execUserNo, String execUserName, String execUserDeptNo, String execUserDeptName, String title, long fid, long pworkid, boolean IsReturnNode) throws Exception {
+		boolean isSend = true;
 		if (htWork != null)
 		{
-			bp.wf.Dev2Interface.Node_SaveWork(workID, htWork, workDtls,null);
+			bp.wf.Dev2Interface.Node_SaveWork(workID, htWork, workDtls,null,isSend);
 		}
 
 		//获得当前的节点ID.
@@ -10935,12 +10932,16 @@ c	*/
 	 @param wk 节点表单参数
 	 @return
 	*/
+
+
 	public static String Node_SaveWork(long workID, Hashtable wk) throws Exception {
 		return Node_SaveWork(workID, wk, null,null);
 	}
-
-	public static String Node_SaveWork(long workID, Hashtable htWork, DataSet dsDtls) throws Exception {
-		return Node_SaveWork(workID, htWork, dsDtls,null);
+	public static String Node_SaveWork(long workID, Hashtable wk,DataSet dsDtls) throws Exception {
+		return Node_SaveWork(workID, wk, dsDtls,null);
+	}
+	public static String Node_SaveWork(long workID, Hashtable wk,DataSet dsDtls,DataSet dsAths) throws Exception {
+		return Node_SaveWork(workID, wk, dsDtls,dsAths,false);
 	}
 	/**
 	 保存
@@ -10948,7 +10949,7 @@ c	*/
 	 @param htWork 工作数据
 	 @return 返回执行信息
 	*/
-	public static String Node_SaveWork(long workID, Hashtable htWork, DataSet dsDtls,DataSet dsAths) throws Exception {
+	public static String Node_SaveWork(long workID, Hashtable htWork, DataSet dsDtls,DataSet dsAths,boolean isSend) throws Exception {
 		if (htWork == null)
 			return "参数错误，htWork 不能为空, 保存失败。";
 
@@ -11092,6 +11093,33 @@ c	*/
 			}
 
 			///#endregion 保存从表结束
+
+			///验证从表必填项
+			if(isSend == true){
+				MapDtls mapdtls = new MapDtls();
+				mapdtls.Retrieve(MapDtlAttr.FK_MapData, nd.getNodeFrmID(), null);
+				for (MapDtl mapDtl : mapdtls.ToJavaList())
+				{
+					String msg = "err@请重新填写明细表必填字段：";
+					MapAttrs mapAttrs = mapDtl.getMapAttrs();
+					for (MapAttr mapAttr : mapAttrs.ToJavaList())
+					{
+						if (mapAttr.getUIIsInput())
+						{
+							String sql = "select RefPK FROM " + mapDtl.getPTable() + " where RefPK = '"+ workID +"' AND  (" + mapAttr.getKeyOfEn() + " != '' || " + mapAttr.getKeyOfEn() + " != null )";
+							int result = DBAccess.RunSQLReturnValInt(sql,0);
+							if(result == 0){
+								msg += mapDtl.getName()+" ："+mapAttr.getName()+"，";
+							}
+						}
+
+					}
+					if(msg.length() >17){
+						msg += "@";
+						throw new RuntimeException(msg);
+					}
+				}
+			}
 
 			//#region 保存附件.
 			if (dsAths != null)
@@ -11342,6 +11370,19 @@ c	*/
 					gwf.Update();
 				}
 			}
+			 //#region 草稿规则.
+			if (nd.getItIsStartNode() && gwf.getWFState() == WFState.Blank)
+			{
+				DraftRole draft =fl.getDraftRole();
+
+				//保存待办.
+				if (draft == DraftRole.SaveToTodolist)
+					DBAccess.RunSQL("UPDATE WF_GenerWorkFlow SET WFState=2 WHERE WorkID=" + workID);
+				//保存草稿.
+				if (draft == DraftRole.SaveToDraftList)
+					bp.wf.Dev2Interface.Node_SetDraft(workID);
+			}
+           //#endregion 标题生成规则.
 			return "保存成功.";
 		}
 		catch (RuntimeException ex)

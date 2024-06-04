@@ -10,6 +10,9 @@ import bp.web.*;
 import bp.sys.*;
 import bp.wf.template.*;
 import bp.*;
+import net.sf.json.JSON;
+import net.sf.json.JSONObject;
+
 import java.util.*;
 import java.time.*;
 import java.util.Map;
@@ -147,7 +150,15 @@ public class Dev2Interface
 		{
 			userNo = WebUser.getNo();
 		}
-
+		// log
+		JSONObject log = new JSONObject();
+		log.put("frmID", frmID);
+		log.put("userNo", userNo);
+		log.put("pDictFrmID", pDictFrmID);
+		log.put("pDictWorkID", pDictWorkID);
+		log.put("params", JSONObject.fromObject(htParas));
+		bp.sys.base.Glo.WriteUserLog(log.toString(), "低代码创建实体");
+		// end
 		GenerBill gb = new GenerBill();
 		int i = gb.Retrieve(GenerBillAttr.FrmID, frmID, GenerBillAttr.Starter, userNo, GenerBillAttr.BillState, 0);
 		if (i == 1)
@@ -279,7 +290,13 @@ public class Dev2Interface
 		{
 			userNo = WebUser.getNo();
 		}
-
+		// log
+		JSONObject log = new JSONObject();
+		log.put("frmID", frmID);
+		log.put("userNo", userNo);
+		log.put("params", JSONObject.fromObject(htParas));
+		bp.sys.base.Glo.WriteUserLog(log.toString(), "低代码创建实体");
+		// end
 		// 创建一个实体, 先检查一下是否有空白的数据.
 		GERpt rpt = new GERpt(frmID);
 		int i = rpt.Retrieve("Starter", userNo, "BillState", 0);
@@ -537,6 +554,13 @@ public class Dev2Interface
 		String sqls = "DELETE FROM Frm_GenerBill WHERE WorkID=" + workID;
 		sqls += "@DELETE FROM " + fb.getPTable() + " WHERE OID=" + workID;
 		DBAccess.RunSQLs(sqls);
+		// log
+		JSONObject log = new JSONObject();
+		log.put("frmID", frmID);
+		log.put("workID", workID);
+		log.put("sql", sqls);
+		bp.sys.base.Glo.WriteUserLog(log.toString(), "低代码单据删除");
+		// end
 		return "删除成功.";
 	}
 	public static String MyBill_DeleteBills(String frmID, String workIds) throws Exception {
@@ -544,6 +568,13 @@ public class Dev2Interface
 		String sqls = "DELETE FROM Frm_GenerBill WHERE WorkID in (" + workIds + ")";
 		sqls += "@DELETE FROM " + fb.getPTable() + " WHERE OID in (" + workIds + ")";
 		DBAccess.RunSQLs(sqls);
+		// log
+		JSONObject log = new JSONObject();
+		log.put("frmID", frmID);
+		log.put("workID", workIds);
+		log.put("sql", sqls);
+		bp.sys.base.Glo.WriteUserLog(log.toString(), "低代码单据批量删除");
+		// end
 		return "删除成功.";
 	}
 
@@ -558,6 +589,13 @@ public class Dev2Interface
 		FrmBill fb = new FrmBill(frmID);
 		String sql = "@DELETE FROM " + fb.getPTable() + " WHERE OID=" + workID;
 		DBAccess.RunSQLs(sql);
+		// log
+		JSONObject log = new JSONObject();
+		log.put("frmID", frmID);
+		log.put("workID", workID);
+		log.put("sql", sql);
+		bp.sys.base.Glo.WriteUserLog(log.toString(), "低代码实体删除");
+		// end
 		return "删除成功.";
 	}
 
@@ -573,6 +611,13 @@ public class Dev2Interface
 		FrmBill fb = new FrmBill(frmID);
 		String sql = "DELETE FROM " + fb.getPTable() + " WHERE OID in (" + workIds + ")";
 		DBAccess.RunSQLs(sql);
+		// log
+		JSONObject log = new JSONObject();
+		log.put("frmID", frmID);
+		log.put("workID", workIds);
+		log.put("sql", sql);
+		bp.sys.base.Glo.WriteUserLog(log.toString(), "低代码实体批量删除");
+		// end
 		return "删除成功.";
 	}
 	/**
