@@ -3,24 +3,15 @@ branches: {
   }
 fileChange:
   /Vue3:
-    newFile: !uuid '0e4da4aff7d52a0858ba30b4e86f7fb84f07589d'
-    oldFile: !uuid 'ac68e0986f241a5a00615ea26eb4e52b8ba6e500'
+    newFile: !uuid '8b99eb5f6159360654e0b8f460ea010d199b1c54'
+    oldFile: !uuid '0e4da4aff7d52a0858ba30b4e86f7fb84f07589d'
   /Vue3/ruoyi-ui:
-    newFile: !uuid '67b2e7b3dae28706f37162af36f3489c0fa0539a'
-    oldFile: !uuid '1f6752a148b12c165d9c2f5aeb99d6ab956f7ab2'
-  /Vue3/ruoyi-ui/src:
-    newFile: !uuid '7ca4c71f004d6c1cc3ffe9444537619ca507bf62'
-    oldFile: !uuid 'd6244be3bf0f1be8996a0820c8e5b0c2a78a8f89'
-  /Vue3/ruoyi-ui/src/layout:
-    newFile: !uuid 'bca54e5dbb2f4f077bd9f07d692bb6aeb3a877f4'
-    oldFile: !uuid '428b7d4a8bf06a3112c06041db94d8c6f34450dd'
-  /Vue3/ruoyi-ui/src/layout/components:
-    newFile: !uuid '8bf4e01d38932f7100a0b58ef425b7d9dacde9f9'
-    oldFile: !uuid 'a15ad88d8e9dfa82835201decc8dde37d780412f'
-  /Vue3/ruoyi-ui/src/layout/components/Navbar.vue:
-    newFile: !uuid '72e95a161d2f5735ba1b08480fc7b5222a98a027'
-    oldFile: !uuid 'b9e439191dc0559411e88950bacbd36a09992092'
-gitCommitId: !uuid '30418fb86e6ccdb6e0446894576344fa123dfe8d'
+    newFile: !uuid '52cb564d204092debbb8d23727a23acd451895f1'
+    oldFile: !uuid '67b2e7b3dae28706f37162af36f3489c0fa0539a'
+  /Vue3/ruoyi-ui/.env.development:
+    newFile: !uuid 'bba2dba0544e79d1c2f7b5ff2853a89f79221fb3'
+    oldFile: !uuid '6baadfb4518c26075df2e3b605c6f78291150cd6'
+gitCommitId: !uuid 'e2ed36e14d6c0f4ab57d2c8d769926224556feb8'
 renames: {
   }
-revisionId: 305
+revisionId: 306
