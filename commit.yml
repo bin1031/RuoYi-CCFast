@@ -3,15 +3,1129 @@ branches: {
   }
 fileChange:
   /Vue3:
-    newFile: !uuid '8b99eb5f6159360654e0b8f460ea010d199b1c54'
-    oldFile: !uuid '0e4da4aff7d52a0858ba30b4e86f7fb84f07589d'
-  /Vue3/ruoyi-ui:
-    newFile: !uuid '52cb564d204092debbb8d23727a23acd451895f1'
-    oldFile: !uuid '67b2e7b3dae28706f37162af36f3489c0fa0539a'
-  /Vue3/ruoyi-ui/.env.development:
-    newFile: !uuid 'bba2dba0544e79d1c2f7b5ff2853a89f79221fb3'
-    oldFile: !uuid '6baadfb4518c26075df2e3b605c6f78291150cd6'
-gitCommitId: !uuid 'e2ed36e14d6c0f4ab57d2c8d769926224556feb8'
-renames: {
-  }
-revisionId: 306
+    newFile: !uuid 'b570245b9b9f640bc3693715f094f951bc06511f'
+    oldFile: !uuid '8b99eb5f6159360654e0b8f460ea010d199b1c54'
+  /Vue3/ruoyi-admin:
+    newFile: !uuid '77b346c8fd1d73c6148e0649fa7d54b264958975'
+    oldFile: !uuid '9a20b9ead5136f25a769827ee743653fbab8551b'
+  /Vue3/ruoyi-admin/pom.xml:
+    newFile: !uuid '9a7d5640ba796d92d330339004827c28aacfa5e2'
+    oldFile: !uuid '98328572aa277eda0b5398b0243c084cb88b54a6'
+  /Vue3/ruoyi-admin/src:
+    newFile: !uuid '4f466160f84660d1c80284a7e8d911668a48d04a'
+    oldFile: !uuid '1c8049ab7d7c72b5467c8b10bc2683e4466191e1'
+  /Vue3/ruoyi-admin/src/main:
+    newFile: !uuid '80a9e816f9ca08bb4b8350e65c8e3b656efbc581'
+    oldFile: !uuid '25d3b11a9c67fc32a74931fc2af5da345edf1b87'
+  /Vue3/ruoyi-admin/src/main/resources:
+    newFile: !uuid '5235f6cd3fb4d7e94570d84e01841336351b5995'
+    oldFile: !uuid 'cc16092e69eda220037ab959ce109dc33459cf66'
+  /Vue3/ruoyi-admin/src/main/resources/static:
+    newFile: !uuid '17c6867819a9d20b473f827fb52d69a9cedc012d'
+    oldFile: !uuid 'd04ab60785b84d6624cc9cbaa08365af67edf888'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser:
+    newFile: null
+    oldFile: !uuid 'ca3823ee555a7bd89033215d12450643192168a1'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture:
+    newFile: null
+    oldFile: !uuid '376768e5bbaada982cfb4067a5651fb9396bbef3'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/1480743324574289920.jpg:
+    newFile: null
+    oldFile: !uuid 'c9ee0462f0a677c4dacb393d7716def88a106e8d'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/Siganture.jpg:
+    newFile: null
+    oldFile: !uuid 'c89bba7db759b376bae62bff3237bc7285946847'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/T.jpg:
+    newFile: null
+    oldFile: !uuid '16a20b32992d5154d686e20ff5892a2f400e6ca8'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/Tadmin.jpg:
+    newFile: null
+    oldFile: !uuid 'c194613d75dd03307165660b44f8cc012cc0ffff'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/Templete.jpg:
+    newFile: null
+    oldFile: !uuid '16a20b32992d5154d686e20ff5892a2f400e6ca8'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/Templete11.jpg:
+    newFile: null
+    oldFile: !uuid '16a20b32992d5154d686e20ff5892a2f400e6ca8'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/Tliyan.jpg:
+    newFile: null
+    oldFile: !uuid 'b91eb9b83a47645af688ca006fd8a6297a242202'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/Tzhoupeng.jpg:
+    newFile: null
+    oldFile: !uuid '3b67580fa30bff108fc5e43d0b1f79b66ca8bd88'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/UnName.jpg:
+    newFile: null
+    oldFile: !uuid 'be2f55b14ea75cf0b4b75cee37da9e846417b26a'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/UnSiganture.jpg:
+    newFile: null
+    oldFile: !uuid '4dcd6f4747a956b10ca907041077c85b04f25f46'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/admin.jpg:
+    newFile: null
+    oldFile: !uuid 'c194613d75dd03307165660b44f8cc012cc0ffff'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/ccqz.jpg:
+    newFile: null
+    oldFile: !uuid 'f188f7c6cb7eb7539f9fab25d82d04dd34f4584c'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/ceshi003.jpg:
+    newFile: null
+    oldFile: !uuid 'c9ee0462f0a677c4dacb393d7716def88a106e8d'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/fuhui.jpg:
+    newFile: null
+    oldFile: !uuid '491e56c3e8d159a91f6ada88078b5397b3605884'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/guobaogeng.jpg:
+    newFile: null
+    oldFile: !uuid 'a26457198527a214dfac1442a165e96c0039a97d'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/guoxiangbin.jpg:
+    newFile: null
+    oldFile: !uuid '028b0444fb3968394dc88af1ee9a5e914d30a95a'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/liping.jpg:
+    newFile: null
+    oldFile: !uuid 'ad5e2b55fce4a5e3645f9f9473fe3b496df946b7'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/liyan.jpg:
+    newFile: null
+    oldFile: !uuid 'b91eb9b83a47645af688ca006fd8a6297a242202'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/qifenglin.jpg:
+    newFile: null
+    oldFile: !uuid '19ef483894a72f8f957cc2548c6fe9dfc5fae182'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/sigan-readonly.jpg:
+    newFile: null
+    oldFile: !uuid '400359f17b75bd9ba9ba66a7d8f2907840863cbc'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/yangyilei.jpg:
+    newFile: null
+    oldFile: !uuid '0a49c082659224af104459d8fa17c34f3e01a784'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/yuwen.jpg:
+    newFile: null
+    oldFile: !uuid 'b4958ab3a52b7e04bd7614d4c654fe7399947e39'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/zhanghaicheng.jpg:
+    newFile: null
+    oldFile: !uuid '6963f4c309c02cbd927fa8fd93b7de729082d9e3'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/zhangyifan.jpg:
+    newFile: null
+    oldFile: !uuid 'fad8123e9e696ee10ea1841b92f7e449f88d6e60'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/zhoupeng.jpg:
+    newFile: null
+    oldFile: !uuid '3b67580fa30bff108fc5e43d0b1f79b66ca8bd88'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/zhoushengyu.jpg:
+    newFile: null
+    oldFile: !uuid '506106df8e06d5d9050672c15b1655f8c028e527'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/zhoutianjiao.jpg:
+    newFile: null
+    oldFile: !uuid 'fed796d53afa41a6bc3e06f2bf7824a5d05d4632'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/李言.jpg:
+    newFile: null
+    oldFile: !uuid 'b91eb9b83a47645af688ca006fd8a6297a242202'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/黄小艳.jpg:
+    newFile: null
+    oldFile: !uuid 'c9ee0462f0a677c4dacb393d7716def88a106e8d'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware:
+    newFile: null
+    oldFile: !uuid 'eb11f3f4576de425f16404384b9c5327800649d8'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/readme.png:
+    newFile: null
+    oldFile: !uuid '3913e285025d6f2621a273684c38ea9409e0dd09'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/readme.txt:
+    newFile: null
+    oldFile: !uuid '0cdc40f1c28ff903eda0bd30f837ddba74a2f539'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wkhtmltox:
+    newFile: null
+    oldFile: !uuid '553fa2170b08891a771f47b010cc15536f77d9fe'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wkhtmltox/wkhtmltopdf.exe:
+    newFile: null
+    oldFile: !uuid 'af5283bbf0cdbd4bca4f3d81bd3afb2ccc1b5df1'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps:
+    newFile: null
+    oldFile: !uuid '92acea08fb974969f5fe363637990fc0ea4241c2'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/EtOAAssist:
+    newFile: null
+    oldFile: !uuid '38ded1f0101ed3f3f075220567ac99cd2919302d'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/EtOAAssist/LICENSE:
+    newFile: null
+    oldFile: !uuid 'bc7dc23607cc511171170bedf7d574dc3d800290'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/EtOAAssist/README.md:
+    newFile: null
+    oldFile: !uuid '490a26ae392b30c193ff2893ac08baeba8041a27'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/EtOAAssist/icon:
+    newFile: null
+    oldFile: !uuid 'f213fc27c1744ff379e45f8fd34a1ad2f9d6dd7e'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/EtOAAssist/icon/w_Save.png:
+    newFile: null
+    oldFile: !uuid 'edcd53adbae0b94fe56289cb590884a0a375d082'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/EtOAAssist/icon/w_SaveAs.png:
+    newFile: null
+    oldFile: !uuid 'a5fe456f5f79799d24e7d2b894dce9964ca1d6f0'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/EtOAAssist/index.html:
+    newFile: null
+    oldFile: !uuid '5709623a562e1535b3138c0cacc80a9384dbed33'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/EtOAAssist/js:
+    newFile: null
+    oldFile: !uuid '84596edb7d76594ac6fc19c4ad9b59d2c6c1df77'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/EtOAAssist/js/common:
+    newFile: null
+    oldFile: !uuid '88b67cded9bd7e5e20ec9be07a02f6b2f8b7b426'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/EtOAAssist/js/common/common.js:
+    newFile: null
+    oldFile: !uuid '69af5f74ffe0fb60192bc841d1fa856d840935c5'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/EtOAAssist/js/common/func_docEvents.js:
+    newFile: null
+    oldFile: !uuid '0ee926165a0034b06a691c81c57342c02996b091'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/EtOAAssist/js/common/func_docProcess.js:
+    newFile: null
+    oldFile: !uuid '890f19a5c6dd062461dde6be6d80f02bb48ac949'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/EtOAAssist/js/common/func_oastarter.js:
+    newFile: null
+    oldFile: !uuid '481cb5e6b45f2eafa5a4364cebcc803e5170ed4b'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/EtOAAssist/js/common/func_tabcontrol.js:
+    newFile: null
+    oldFile: !uuid '3b4ea285dde5b59bcb5be3cae8dca3e7108da5c2'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/EtOAAssist/js/main.js:
+    newFile: null
+    oldFile: !uuid '54e948d5fc0daf41fa67418ae59f82466d624613'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/EtOAAssist/package.json:
+    newFile: null
+    oldFile: !uuid 'b9450697d524a01b2d0b28640162759e120a1177'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/EtOAAssist/ribbon.xml:
+    newFile: null
+    oldFile: !uuid '2d8a051731861e34e63f45c2410ecea03761a41f'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WppOAAssist:
+    newFile: null
+    oldFile: !uuid '8bfa34a9f00934da68021911f5dc2f766068376f'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WppOAAssist/LICENSE:
+    newFile: null
+    oldFile: !uuid 'bc7dc23607cc511171170bedf7d574dc3d800290'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WppOAAssist/README.md:
+    newFile: null
+    oldFile: !uuid 'e7fb37f4c3257c74f37a4c3c19948b00cafb1d3f'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WppOAAssist/icon:
+    newFile: null
+    oldFile: !uuid 'f213fc27c1744ff379e45f8fd34a1ad2f9d6dd7e'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WppOAAssist/icon/w_Save.png:
+    newFile: null
+    oldFile: !uuid 'edcd53adbae0b94fe56289cb590884a0a375d082'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WppOAAssist/icon/w_SaveAs.png:
+    newFile: null
+    oldFile: !uuid 'a5fe456f5f79799d24e7d2b894dce9964ca1d6f0'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WppOAAssist/index.html:
+    newFile: null
+    oldFile: !uuid '583fc8b0ed45fecdac74835264e0baf3a8cb0a48'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WppOAAssist/js:
+    newFile: null
+    oldFile: !uuid 'fa5d10bd4aecf715a9ca46bd10f374cb4ebed990'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WppOAAssist/js/common:
+    newFile: null
+    oldFile: !uuid 'a148ba1ef46bc93c64da5e82449ed56ee082eb52'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WppOAAssist/js/common/common.js:
+    newFile: null
+    oldFile: !uuid '726b09251277db9be2723e89b1cf2d497023ff50'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WppOAAssist/js/common/func_docEvents.js:
+    newFile: null
+    oldFile: !uuid '03adefe864cc832af05896d635a84b524671d37e'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WppOAAssist/js/common/func_docProcess.js:
+    newFile: null
+    oldFile: !uuid '94a455e1b87b82b551a37ac88739d6f206a9a146'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WppOAAssist/js/common/func_oastarter.js:
+    newFile: null
+    oldFile: !uuid '660e780d92b7155a2f264156a6dfc90f8064b4a6'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WppOAAssist/js/common/func_tabcontrol.js:
+    newFile: null
+    oldFile: !uuid '18c9c968a6f4d0984e3a69c157ff71e27016f7c8'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WppOAAssist/js/main.js:
+    newFile: null
+    oldFile: !uuid '54e948d5fc0daf41fa67418ae59f82466d624613'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WppOAAssist/package.json:
+    newFile: null
+    oldFile: !uuid '8ee5a6fdcd84686634c095ccc0205e5703febba9'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WppOAAssist/ribbon.xml:
+    newFile: null
+    oldFile: !uuid 'c03cfad949e3cf2005ccb879e59759ce2ac698ac'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist:
+    newFile: null
+    oldFile: !uuid 'c1ca7c3527c17fedfd4082ae460e8c042cc0e203'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/LICENSE:
+    newFile: null
+    oldFile: !uuid '42ea90b2255bc57b15c918ba0004e586d4280e83'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/QRCode.html:
+    newFile: null
+    oldFile: !uuid '924d6a8743216a326964409871f99b422b273ed9'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/README.md:
+    newFile: null
+    oldFile: !uuid 'ea5230355149172c107e4140b77481913a4664dc'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon:
+    newFile: null
+    oldFile: !uuid '1139211d618ddfc22ab8d72bdaf0b98a0648d18f'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/3.svg:
+    newFile: null
+    oldFile: !uuid 'f77974078f58b83978c91fa15979a9286841798f'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/c_bookmark.png:
+    newFile: null
+    oldFile: !uuid '3a16822e04ff36e04fc7e1047af19ef472b94f8f'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/c_default.png:
+    newFile: null
+    oldFile: !uuid '419eb16bf8083dbf8b70e59851dab65dfa961d48'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/c_printDoc.png:
+    newFile: null
+    oldFile: !uuid '6bcf18cc7615ea175afe346eacea037990e93978'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/c_seal.png:
+    newFile: null
+    oldFile: !uuid '77e7461468f6762c877ea899515827e926f41de7'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/newFromTemp.svg:
+    newFile: null
+    oldFile: !uuid 'f6c70b327e3e51e1086048aae2d9c306a68441d4'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_AcceptRev.png:
+    newFile: null
+    oldFile: !uuid 'b05919768812fceed9c15f7cf8b8d1db249884bd'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_BackDoc.png:
+    newFile: null
+    oldFile: !uuid '9726a8833e4c74c77a0f544ae206c4babb5db561'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_CloseRev.png:
+    newFile: null
+    oldFile: !uuid 'cc258e8c04ac0b69e178701bc7c9e7f4942682a0'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_CloseRev1 (2).png:
+    newFile: null
+    oldFile: !uuid '5ae70ceaf5dae3d0f2038bf62ec0b3f0f98a9dcd'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_CloseRev3.png:
+    newFile: null
+    oldFile: !uuid '9d0298346cc40747ce47d8a9f3264c7f4ea22315'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_DeleteRev.png:
+    newFile: null
+    oldFile: !uuid '2ca61b58e091fc62edebe4e40cda33409c085910'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_DocClear.png:
+    newFile: null
+    oldFile: !uuid 'a21d6ed0ae97b8935fdda62b1e11259eb04c6ace'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_DocClound.png:
+    newFile: null
+    oldFile: !uuid 'c322e1553dd3dcd046ddc8d7940a7e35f3924df2'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_DocOFD.png:
+    newFile: null
+    oldFile: !uuid '965f52b3caa9c1e08ca27f060b8f6943b4d05d04'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_DocQr.png:
+    newFile: null
+    oldFile: !uuid 'd320a7c0fdf7b4a6d0be04d0a6b98c9058d3802b'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_DocQr1.png:
+    newFile: null
+    oldFile: !uuid '0ed2ed5d357a0448710ec50a47fced77ad83f420'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_DocRevis.png:
+    newFile: null
+    oldFile: !uuid '71b3fbeef1fa9fa4b67b7b4525a9113c77449fa9'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_DocUOF.png:
+    newFile: null
+    oldFile: !uuid '61ffe9b4fda07d893b715806343b4699dee5cf7d'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_GovDoc.png:
+    newFile: null
+    oldFile: !uuid '81fd96daee0755368ce9cfda90706f4a9b095427'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_ImportDoc.png:
+    newFile: null
+    oldFile: !uuid '5f0576834133af252a42d09cadc1590d147e1e54'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_ImportDoc1.png:
+    newFile: null
+    oldFile: !uuid 'e2c270cbfbfa7dd1308a372c1f8e50c5b8845842'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_InsDate.png:
+    newFile: null
+    oldFile: !uuid '4ce725404ca080d21eef6e07c3a78c62b936239d'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_InsPicture.png:
+    newFile: null
+    oldFile: !uuid '7471c4ab825a3a69277af44f26d6c9ce6adba9f3'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_InsPictures.png:
+    newFile: null
+    oldFile: !uuid '9c031d93e33adf78204f4addd3a277e40702eb6b'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_OpenRev.png:
+    newFile: null
+    oldFile: !uuid '375db8d5498aa88ba662edfeca718b4fafd19a33'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_OpenRev2.png:
+    newFile: null
+    oldFile: !uuid '5aa62453ce42afb40259c6b84b7119d5a74aae44'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_PDF.png:
+    newFile: null
+    oldFile: !uuid '7b8ea14d0b5eab1a9afa0cfb464e4ec0d65e978c'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_PageGear.png:
+    newFile: null
+    oldFile: !uuid 'c8cf08d07097d808dcc32a107894f8814b62a52b'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_RejectRev.png:
+    newFile: null
+    oldFile: !uuid '81a92a61266d27827eacbfaeee48901a7785be82'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_Save.png:
+    newFile: null
+    oldFile: !uuid 'edcd53adbae0b94fe56289cb590884a0a375d082'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_SaveAs.png:
+    newFile: null
+    oldFile: !uuid 'a5fe456f5f79799d24e7d2b894dce9964ca1d6f0'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_Scanner16.png:
+    newFile: null
+    oldFile: !uuid 'e3b1bec13dd6806ba4708753b0ee0fb3a0e97f0f'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_WPSCloud.png:
+    newFile: null
+    oldFile: !uuid 'b60e5a4710c7f1a80fc0de83f7801a44d5375867'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/importTemplate.html:
+    newFile: null
+    oldFile: !uuid '80fb1cddf83799abd0c2b0b022c2c3fbbcaa2b32'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/index.html:
+    newFile: null
+    oldFile: !uuid 'c9814f18a307db12120d361faf62840aa93da5e7'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js:
+    newFile: null
+    oldFile: !uuid '6f5a2d2dd1d52ac7d45854d03bb6ddeef6ce2cb2'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/common:
+    newFile: null
+    oldFile: !uuid 'b94d9e94265e954f909ffcd13e5b4b4c0725cad3'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/common/common.js:
+    newFile: null
+    oldFile: !uuid '84da6828516f2b01a748d87dd029f1f1a178e93c'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/common/enum.js:
+    newFile: null
+    oldFile: !uuid 'ba7218aae1fa35076dccf08b952f27fc7376b505'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/common/func_docEvents.js:
+    newFile: null
+    oldFile: !uuid '9a7b0f055721655693f6985172c0aecf7e376549'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/common/func_docProcess.js:
+    newFile: null
+    oldFile: !uuid '1ef8b0eac5e55669d05c0d8aa09edc35a44311f9'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/common/func_oastarter.js:
+    newFile: null
+    oldFile: !uuid '2add3a5fc52d5cd3259033c54ffa2b8361015dfe'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/common/func_tabcontrol.js:
+    newFile: null
+    oldFile: !uuid '7c628281126db3ca07e3dc78fc3dcde8ba9087b6'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/common/time.js:
+    newFile: null
+    oldFile: !uuid '47783209b440de026ed042031877795e4c7bd0e7'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/main.js:
+    newFile: null
+    oldFile: !uuid '8185e6cf7363c765b68a2f44e2f9b84a2607438b'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/wpsjsrpcsdk.js:
+    newFile: null
+    oldFile: !uuid 'c362daefdf9af706d17602ee5aa453b5fc82e80f'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/otherslib:
+    newFile: null
+    oldFile: !uuid 'b9b082e6329fabc5ed7db0cb5abd5ee5a71d7dd3'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/otherslib/lib:
+    newFile: null
+    oldFile: !uuid '85ae04e4786bbf41d3fafa785236cc973125da5f'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/otherslib/lib/formdata.js:
+    newFile: null
+    oldFile: !uuid '7a376330cfdee874522993c9433efa48ebbd7de9'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/otherslib/lib/jquery.min.js:
+    newFile: null
+    oldFile: !uuid 'da4170647dd102aa92a57cb4936ff6dfa58d78c2'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/otherslib/lib/qrcode.min.js:
+    newFile: null
+    oldFile: !uuid '993e88f396640f881b69f98db7a4d17401ef83ca'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/otherslib/lib/vue.min.js:
+    newFile: null
+    oldFile: !uuid '836793b4cafa381080fe48fd5ed5f83f598469bf'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/package.json:
+    newFile: null
+    oldFile: !uuid '5a985fa247fd03eb0023edbce8ebd63be4798763'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/redhead.html:
+    newFile: null
+    oldFile: !uuid '86cbb0b4186c3d4a02ea16be4f67adbcc319585d'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/ribbon.xml:
+    newFile: null
+    oldFile: !uuid '61998c4a199adce5ff6f9e1b7e1a3b21c2fe2e74'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/ribbon_bak.xml:
+    newFile: null
+    oldFile: !uuid '1a2204094f68c358ba8f692fca82d13df49d2db2'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/selectBookmark.html:
+    newFile: null
+    oldFile: !uuid '8d097f6ad43f9c7b38f9465b0527724b762de840'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/selectSeal.html:
+    newFile: null
+    oldFile: !uuid '5adc2c53a1e0c59b4ca88cfe87c3abc0117a132f'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/setUserName.html:
+    newFile: null
+    oldFile: !uuid 'abd42a18ece85ab0c67cb2ce3dfe09842c04d1bc'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/taskpane.html:
+    newFile: null
+    oldFile: !uuid '91b84e7cb6817bbc49a585c4a7c1abfc8fe018c6'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/template:
+    newFile: null
+    oldFile: !uuid '3a27e59f5872ceea2c853170da37b60bb8b8bc4f'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/template/OA模板公章.png:
+    newFile: null
+    oldFile: !uuid '8a9db82eaa07054c5ae1c31ce3219aa9d1866f81'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/template/模板.docx:
+    newFile: null
+    oldFile: !uuid '1325dc2bd2ff38ba9a566f14d397e162b77b5dfd'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/template/红头文件.docx:
+    newFile: null
+    oldFile: !uuid 'd3a44ae7d1aaf253fb3a1a0d2b2753bcbd1d6da0'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/XML:
+    newFile: null
+    oldFile: !uuid 'dc2d30534c3640363554dd82de1d1f6f00d0d803'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/XML/Admin2MenuGroup.xml:
+    newFile: null
+    oldFile: !uuid 'dc117bf217f772d504d0652a8d1c0f884bee3b17'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/XML/Admin2MenuSAAS.xml:
+    newFile: null
+    oldFile: !uuid '49c2bd898bad185ed130b474af76f1c4521e1ca5'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/XML/AdminMenu.xml:
+    newFile: null
+    oldFile: !uuid '69e0439467a6107506da2b541d70f6e98a3fb5f0'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/XML/AdminMenuGroup.xml:
+    newFile: null
+    oldFile: !uuid '705fcdb46efc59efb6b5810e6c59952068770a69'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/XML/AdminMenuSAAS.xml:
+    newFile: null
+    oldFile: !uuid '4192810834551a32df75a81de1443541995ebeef'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/XML/AdminMenuSingle.xml:
+    newFile: null
+    oldFile: !uuid 'e8021f3e2573a9017128025b33621ad7396b6980'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/XML/AppFlow.xml:
+    newFile: null
+    oldFile: !uuid '4181d74fe3e5e8dfd79fa2db29a7995f73bbf10b'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/XML/BarOfTop.xml:
+    newFile: null
+    oldFile: !uuid 'fdeae6ca371b4f182819af7dc6b232955824176b'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/XML/BarOfTopOfDoc.xml:
+    newFile: null
+    oldFile: !uuid '1fef483d425d86f37a038966b67580cef64036e5'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/XML/CCOAMobileMenu.xml:
+    newFile: null
+    oldFile: !uuid '8a950eaffcde65eb8f2ac205f654df425aa6702b'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/XML/DBSrc.xml:
+    newFile: null
+    oldFile: !uuid '103d920e0ea34043186a399dcc8e5e2707e6f6b4'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/XML/DefaultNewNodeAttr.xml:
+    newFile: null
+    oldFile: !uuid '2aada307a7baf0528c72b93f64712ccf54081d1f'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/XML/InitFlowSort.xml:
+    newFile: null
+    oldFile: !uuid '8f8b573c0abb41706375c80e35449fc4c66d5126'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/XML/OneWork.xml:
+    newFile: null
+    oldFile: !uuid 'e35cd430d6f5f806231c1924429d63459e4cb270'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/XML/RegularExpression.xml:
+    newFile: null
+    oldFile: !uuid 'be49ace0a2f098cf118b1d5e0ed67bef5df378fc'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/XML/TempleteSheetOfStartNode.xml:
+    newFile: null
+    oldFile: !uuid '844fdd30a1aaf73ef8caf571bd6d1fafe3cbfe59'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/XML/Windows.xml:
+    newFile: null
+    oldFile: !uuid '3dde065b2c82f2619778dfec63e64754d56221a4'
+  /Vue3/ruoyi-admin/src/main/resources/static/DataUser/a.png:
+    newFile: null
+    oldFile: !uuid '3913e285025d6f2621a273684c38ea9409e0dd09'
+  /Vue3/ruoyi-admin/src/main/webapp:
+    newFile: !uuid '398096b05d0b098220d2e74bad10639960e5d2fe'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser:
+    newFile: !uuid 'ca3823ee555a7bd89033215d12450643192168a1'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture:
+    newFile: !uuid '376768e5bbaada982cfb4067a5651fb9396bbef3'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/1480743324574289920.jpg:
+    newFile: !uuid 'c9ee0462f0a677c4dacb393d7716def88a106e8d'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/Siganture.jpg:
+    newFile: !uuid 'c89bba7db759b376bae62bff3237bc7285946847'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/T.jpg:
+    newFile: !uuid '16a20b32992d5154d686e20ff5892a2f400e6ca8'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/Tadmin.jpg:
+    newFile: !uuid 'c194613d75dd03307165660b44f8cc012cc0ffff'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/Templete.jpg:
+    newFile: !uuid '16a20b32992d5154d686e20ff5892a2f400e6ca8'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/Templete11.jpg:
+    newFile: !uuid '16a20b32992d5154d686e20ff5892a2f400e6ca8'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/Tliyan.jpg:
+    newFile: !uuid 'b91eb9b83a47645af688ca006fd8a6297a242202'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/Tzhoupeng.jpg:
+    newFile: !uuid '3b67580fa30bff108fc5e43d0b1f79b66ca8bd88'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/UnName.jpg:
+    newFile: !uuid 'be2f55b14ea75cf0b4b75cee37da9e846417b26a'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/UnSiganture.jpg:
+    newFile: !uuid '4dcd6f4747a956b10ca907041077c85b04f25f46'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/admin.jpg:
+    newFile: !uuid 'c194613d75dd03307165660b44f8cc012cc0ffff'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/ccqz.jpg:
+    newFile: !uuid 'f188f7c6cb7eb7539f9fab25d82d04dd34f4584c'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/ceshi003.jpg:
+    newFile: !uuid 'c9ee0462f0a677c4dacb393d7716def88a106e8d'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/fuhui.jpg:
+    newFile: !uuid '491e56c3e8d159a91f6ada88078b5397b3605884'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/guobaogeng.jpg:
+    newFile: !uuid 'a26457198527a214dfac1442a165e96c0039a97d'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/guoxiangbin.jpg:
+    newFile: !uuid '028b0444fb3968394dc88af1ee9a5e914d30a95a'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/liping.jpg:
+    newFile: !uuid 'ad5e2b55fce4a5e3645f9f9473fe3b496df946b7'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/liyan.jpg:
+    newFile: !uuid 'b91eb9b83a47645af688ca006fd8a6297a242202'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/qifenglin.jpg:
+    newFile: !uuid '19ef483894a72f8f957cc2548c6fe9dfc5fae182'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/sigan-readonly.jpg:
+    newFile: !uuid '400359f17b75bd9ba9ba66a7d8f2907840863cbc'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/yangyilei.jpg:
+    newFile: !uuid '0a49c082659224af104459d8fa17c34f3e01a784'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/yuwen.jpg:
+    newFile: !uuid 'b4958ab3a52b7e04bd7614d4c654fe7399947e39'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/zhanghaicheng.jpg:
+    newFile: !uuid '6963f4c309c02cbd927fa8fd93b7de729082d9e3'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/zhangyifan.jpg:
+    newFile: !uuid 'fad8123e9e696ee10ea1841b92f7e449f88d6e60'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/zhoupeng.jpg:
+    newFile: !uuid '3b67580fa30bff108fc5e43d0b1f79b66ca8bd88'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/zhoushengyu.jpg:
+    newFile: !uuid '506106df8e06d5d9050672c15b1655f8c028e527'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/zhoutianjiao.jpg:
+    newFile: !uuid 'fed796d53afa41a6bc3e06f2bf7824a5d05d4632'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/李言.jpg:
+    newFile: !uuid 'b91eb9b83a47645af688ca006fd8a6297a242202'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/黄小艳.jpg:
+    newFile: !uuid 'c9ee0462f0a677c4dacb393d7716def88a106e8d'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware:
+    newFile: !uuid 'eb11f3f4576de425f16404384b9c5327800649d8'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/readme.png:
+    newFile: !uuid '3913e285025d6f2621a273684c38ea9409e0dd09'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/readme.txt:
+    newFile: !uuid '0cdc40f1c28ff903eda0bd30f837ddba74a2f539'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wkhtmltox:
+    newFile: !uuid '553fa2170b08891a771f47b010cc15536f77d9fe'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wkhtmltox/wkhtmltopdf.exe:
+    newFile: !uuid 'af5283bbf0cdbd4bca4f3d81bd3afb2ccc1b5df1'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps:
+    newFile: !uuid '92acea08fb974969f5fe363637990fc0ea4241c2'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/EtOAAssist:
+    newFile: !uuid '38ded1f0101ed3f3f075220567ac99cd2919302d'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/EtOAAssist/LICENSE:
+    newFile: !uuid 'bc7dc23607cc511171170bedf7d574dc3d800290'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/EtOAAssist/README.md:
+    newFile: !uuid '490a26ae392b30c193ff2893ac08baeba8041a27'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/EtOAAssist/icon:
+    newFile: !uuid 'f213fc27c1744ff379e45f8fd34a1ad2f9d6dd7e'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/EtOAAssist/icon/w_Save.png:
+    newFile: !uuid 'edcd53adbae0b94fe56289cb590884a0a375d082'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/EtOAAssist/icon/w_SaveAs.png:
+    newFile: !uuid 'a5fe456f5f79799d24e7d2b894dce9964ca1d6f0'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/EtOAAssist/index.html:
+    newFile: !uuid '5709623a562e1535b3138c0cacc80a9384dbed33'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/EtOAAssist/js:
+    newFile: !uuid '84596edb7d76594ac6fc19c4ad9b59d2c6c1df77'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/EtOAAssist/js/common:
+    newFile: !uuid '88b67cded9bd7e5e20ec9be07a02f6b2f8b7b426'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/EtOAAssist/js/common/common.js:
+    newFile: !uuid '69af5f74ffe0fb60192bc841d1fa856d840935c5'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/EtOAAssist/js/common/func_docEvents.js:
+    newFile: !uuid '0ee926165a0034b06a691c81c57342c02996b091'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/EtOAAssist/js/common/func_docProcess.js:
+    newFile: !uuid '890f19a5c6dd062461dde6be6d80f02bb48ac949'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/EtOAAssist/js/common/func_oastarter.js:
+    newFile: !uuid '481cb5e6b45f2eafa5a4364cebcc803e5170ed4b'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/EtOAAssist/js/common/func_tabcontrol.js:
+    newFile: !uuid '3b4ea285dde5b59bcb5be3cae8dca3e7108da5c2'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/EtOAAssist/js/main.js:
+    newFile: !uuid '54e948d5fc0daf41fa67418ae59f82466d624613'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/EtOAAssist/package.json:
+    newFile: !uuid 'b9450697d524a01b2d0b28640162759e120a1177'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/EtOAAssist/ribbon.xml:
+    newFile: !uuid '2d8a051731861e34e63f45c2410ecea03761a41f'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WppOAAssist:
+    newFile: !uuid '8bfa34a9f00934da68021911f5dc2f766068376f'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WppOAAssist/LICENSE:
+    newFile: !uuid 'bc7dc23607cc511171170bedf7d574dc3d800290'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WppOAAssist/README.md:
+    newFile: !uuid 'e7fb37f4c3257c74f37a4c3c19948b00cafb1d3f'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WppOAAssist/icon:
+    newFile: !uuid 'f213fc27c1744ff379e45f8fd34a1ad2f9d6dd7e'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WppOAAssist/icon/w_Save.png:
+    newFile: !uuid 'edcd53adbae0b94fe56289cb590884a0a375d082'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WppOAAssist/icon/w_SaveAs.png:
+    newFile: !uuid 'a5fe456f5f79799d24e7d2b894dce9964ca1d6f0'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WppOAAssist/index.html:
+    newFile: !uuid '583fc8b0ed45fecdac74835264e0baf3a8cb0a48'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WppOAAssist/js:
+    newFile: !uuid 'fa5d10bd4aecf715a9ca46bd10f374cb4ebed990'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WppOAAssist/js/common:
+    newFile: !uuid 'a148ba1ef46bc93c64da5e82449ed56ee082eb52'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WppOAAssist/js/common/common.js:
+    newFile: !uuid '726b09251277db9be2723e89b1cf2d497023ff50'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WppOAAssist/js/common/func_docEvents.js:
+    newFile: !uuid '03adefe864cc832af05896d635a84b524671d37e'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WppOAAssist/js/common/func_docProcess.js:
+    newFile: !uuid '94a455e1b87b82b551a37ac88739d6f206a9a146'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WppOAAssist/js/common/func_oastarter.js:
+    newFile: !uuid '660e780d92b7155a2f264156a6dfc90f8064b4a6'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WppOAAssist/js/common/func_tabcontrol.js:
+    newFile: !uuid '18c9c968a6f4d0984e3a69c157ff71e27016f7c8'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WppOAAssist/js/main.js:
+    newFile: !uuid '54e948d5fc0daf41fa67418ae59f82466d624613'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WppOAAssist/package.json:
+    newFile: !uuid '8ee5a6fdcd84686634c095ccc0205e5703febba9'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WppOAAssist/ribbon.xml:
+    newFile: !uuid 'c03cfad949e3cf2005ccb879e59759ce2ac698ac'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist:
+    newFile: !uuid 'c1ca7c3527c17fedfd4082ae460e8c042cc0e203'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/LICENSE:
+    newFile: !uuid '42ea90b2255bc57b15c918ba0004e586d4280e83'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/QRCode.html:
+    newFile: !uuid '924d6a8743216a326964409871f99b422b273ed9'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/README.md:
+    newFile: !uuid 'ea5230355149172c107e4140b77481913a4664dc'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon:
+    newFile: !uuid '1139211d618ddfc22ab8d72bdaf0b98a0648d18f'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/3.svg:
+    newFile: !uuid 'f77974078f58b83978c91fa15979a9286841798f'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/c_bookmark.png:
+    newFile: !uuid '3a16822e04ff36e04fc7e1047af19ef472b94f8f'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/c_default.png:
+    newFile: !uuid '419eb16bf8083dbf8b70e59851dab65dfa961d48'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/c_printDoc.png:
+    newFile: !uuid '6bcf18cc7615ea175afe346eacea037990e93978'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/c_seal.png:
+    newFile: !uuid '77e7461468f6762c877ea899515827e926f41de7'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/newFromTemp.svg:
+    newFile: !uuid 'f6c70b327e3e51e1086048aae2d9c306a68441d4'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_AcceptRev.png:
+    newFile: !uuid 'b05919768812fceed9c15f7cf8b8d1db249884bd'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_BackDoc.png:
+    newFile: !uuid '9726a8833e4c74c77a0f544ae206c4babb5db561'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_CloseRev.png:
+    newFile: !uuid 'cc258e8c04ac0b69e178701bc7c9e7f4942682a0'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_CloseRev1 (2).png:
+    newFile: !uuid '5ae70ceaf5dae3d0f2038bf62ec0b3f0f98a9dcd'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_CloseRev3.png:
+    newFile: !uuid '9d0298346cc40747ce47d8a9f3264c7f4ea22315'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_DeleteRev.png:
+    newFile: !uuid '2ca61b58e091fc62edebe4e40cda33409c085910'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_DocClear.png:
+    newFile: !uuid 'a21d6ed0ae97b8935fdda62b1e11259eb04c6ace'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_DocClound.png:
+    newFile: !uuid 'c322e1553dd3dcd046ddc8d7940a7e35f3924df2'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_DocOFD.png:
+    newFile: !uuid '965f52b3caa9c1e08ca27f060b8f6943b4d05d04'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_DocQr.png:
+    newFile: !uuid 'd320a7c0fdf7b4a6d0be04d0a6b98c9058d3802b'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_DocQr1.png:
+    newFile: !uuid '0ed2ed5d357a0448710ec50a47fced77ad83f420'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_DocRevis.png:
+    newFile: !uuid '71b3fbeef1fa9fa4b67b7b4525a9113c77449fa9'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_DocUOF.png:
+    newFile: !uuid '61ffe9b4fda07d893b715806343b4699dee5cf7d'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_GovDoc.png:
+    newFile: !uuid '81fd96daee0755368ce9cfda90706f4a9b095427'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_ImportDoc.png:
+    newFile: !uuid '5f0576834133af252a42d09cadc1590d147e1e54'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_ImportDoc1.png:
+    newFile: !uuid 'e2c270cbfbfa7dd1308a372c1f8e50c5b8845842'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_InsDate.png:
+    newFile: !uuid '4ce725404ca080d21eef6e07c3a78c62b936239d'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_InsPicture.png:
+    newFile: !uuid '7471c4ab825a3a69277af44f26d6c9ce6adba9f3'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_InsPictures.png:
+    newFile: !uuid '9c031d93e33adf78204f4addd3a277e40702eb6b'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_OpenRev.png:
+    newFile: !uuid '375db8d5498aa88ba662edfeca718b4fafd19a33'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_OpenRev2.png:
+    newFile: !uuid '5aa62453ce42afb40259c6b84b7119d5a74aae44'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_PDF.png:
+    newFile: !uuid '7b8ea14d0b5eab1a9afa0cfb464e4ec0d65e978c'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_PageGear.png:
+    newFile: !uuid 'c8cf08d07097d808dcc32a107894f8814b62a52b'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_RejectRev.png:
+    newFile: !uuid '81a92a61266d27827eacbfaeee48901a7785be82'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_Save.png:
+    newFile: !uuid 'edcd53adbae0b94fe56289cb590884a0a375d082'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_SaveAs.png:
+    newFile: !uuid 'a5fe456f5f79799d24e7d2b894dce9964ca1d6f0'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_Scanner16.png:
+    newFile: !uuid 'e3b1bec13dd6806ba4708753b0ee0fb3a0e97f0f'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_WPSCloud.png:
+    newFile: !uuid 'b60e5a4710c7f1a80fc0de83f7801a44d5375867'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/importTemplate.html:
+    newFile: !uuid '80fb1cddf83799abd0c2b0b022c2c3fbbcaa2b32'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/index.html:
+    newFile: !uuid 'c9814f18a307db12120d361faf62840aa93da5e7'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js:
+    newFile: !uuid '6f5a2d2dd1d52ac7d45854d03bb6ddeef6ce2cb2'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/common:
+    newFile: !uuid 'b94d9e94265e954f909ffcd13e5b4b4c0725cad3'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/common/common.js:
+    newFile: !uuid '84da6828516f2b01a748d87dd029f1f1a178e93c'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/common/enum.js:
+    newFile: !uuid 'ba7218aae1fa35076dccf08b952f27fc7376b505'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/common/func_docEvents.js:
+    newFile: !uuid '9a7b0f055721655693f6985172c0aecf7e376549'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/common/func_docProcess.js:
+    newFile: !uuid '1ef8b0eac5e55669d05c0d8aa09edc35a44311f9'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/common/func_oastarter.js:
+    newFile: !uuid '2add3a5fc52d5cd3259033c54ffa2b8361015dfe'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/common/func_tabcontrol.js:
+    newFile: !uuid '7c628281126db3ca07e3dc78fc3dcde8ba9087b6'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/common/time.js:
+    newFile: !uuid '47783209b440de026ed042031877795e4c7bd0e7'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/main.js:
+    newFile: !uuid '8185e6cf7363c765b68a2f44e2f9b84a2607438b'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/wpsjsrpcsdk.js:
+    newFile: !uuid 'c362daefdf9af706d17602ee5aa453b5fc82e80f'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/otherslib:
+    newFile: !uuid 'b9b082e6329fabc5ed7db0cb5abd5ee5a71d7dd3'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/otherslib/lib:
+    newFile: !uuid '85ae04e4786bbf41d3fafa785236cc973125da5f'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/otherslib/lib/formdata.js:
+    newFile: !uuid '7a376330cfdee874522993c9433efa48ebbd7de9'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/otherslib/lib/jquery.min.js:
+    newFile: !uuid 'da4170647dd102aa92a57cb4936ff6dfa58d78c2'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/otherslib/lib/qrcode.min.js:
+    newFile: !uuid '993e88f396640f881b69f98db7a4d17401ef83ca'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/otherslib/lib/vue.min.js:
+    newFile: !uuid '836793b4cafa381080fe48fd5ed5f83f598469bf'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/package.json:
+    newFile: !uuid '5a985fa247fd03eb0023edbce8ebd63be4798763'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/redhead.html:
+    newFile: !uuid '86cbb0b4186c3d4a02ea16be4f67adbcc319585d'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/ribbon.xml:
+    newFile: !uuid '61998c4a199adce5ff6f9e1b7e1a3b21c2fe2e74'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/ribbon_bak.xml:
+    newFile: !uuid '1a2204094f68c358ba8f692fca82d13df49d2db2'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/selectBookmark.html:
+    newFile: !uuid '8d097f6ad43f9c7b38f9465b0527724b762de840'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/selectSeal.html:
+    newFile: !uuid '5adc2c53a1e0c59b4ca88cfe87c3abc0117a132f'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/setUserName.html:
+    newFile: !uuid 'abd42a18ece85ab0c67cb2ce3dfe09842c04d1bc'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/taskpane.html:
+    newFile: !uuid '91b84e7cb6817bbc49a585c4a7c1abfc8fe018c6'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/template:
+    newFile: !uuid '3a27e59f5872ceea2c853170da37b60bb8b8bc4f'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/template/OA模板公章.png:
+    newFile: !uuid '8a9db82eaa07054c5ae1c31ce3219aa9d1866f81'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/template/模板.docx:
+    newFile: !uuid '1325dc2bd2ff38ba9a566f14d397e162b77b5dfd'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/template/红头文件.docx:
+    newFile: !uuid 'd3a44ae7d1aaf253fb3a1a0d2b2753bcbd1d6da0'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/XML:
+    newFile: !uuid 'dc2d30534c3640363554dd82de1d1f6f00d0d803'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/XML/Admin2MenuGroup.xml:
+    newFile: !uuid 'dc117bf217f772d504d0652a8d1c0f884bee3b17'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/XML/Admin2MenuSAAS.xml:
+    newFile: !uuid '49c2bd898bad185ed130b474af76f1c4521e1ca5'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/XML/AdminMenu.xml:
+    newFile: !uuid '69e0439467a6107506da2b541d70f6e98a3fb5f0'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/XML/AdminMenuGroup.xml:
+    newFile: !uuid '705fcdb46efc59efb6b5810e6c59952068770a69'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/XML/AdminMenuSAAS.xml:
+    newFile: !uuid '4192810834551a32df75a81de1443541995ebeef'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/XML/AdminMenuSingle.xml:
+    newFile: !uuid 'e8021f3e2573a9017128025b33621ad7396b6980'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/XML/AppFlow.xml:
+    newFile: !uuid '4181d74fe3e5e8dfd79fa2db29a7995f73bbf10b'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/XML/BarOfTop.xml:
+    newFile: !uuid 'fdeae6ca371b4f182819af7dc6b232955824176b'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/XML/BarOfTopOfDoc.xml:
+    newFile: !uuid '1fef483d425d86f37a038966b67580cef64036e5'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/XML/CCOAMobileMenu.xml:
+    newFile: !uuid '8a950eaffcde65eb8f2ac205f654df425aa6702b'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/XML/DBSrc.xml:
+    newFile: !uuid '103d920e0ea34043186a399dcc8e5e2707e6f6b4'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/XML/DefaultNewNodeAttr.xml:
+    newFile: !uuid '2aada307a7baf0528c72b93f64712ccf54081d1f'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/XML/InitFlowSort.xml:
+    newFile: !uuid '8f8b573c0abb41706375c80e35449fc4c66d5126'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/XML/OneWork.xml:
+    newFile: !uuid 'e35cd430d6f5f806231c1924429d63459e4cb270'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/XML/RegularExpression.xml:
+    newFile: !uuid 'be49ace0a2f098cf118b1d5e0ed67bef5df378fc'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/XML/TempleteSheetOfStartNode.xml:
+    newFile: !uuid '844fdd30a1aaf73ef8caf571bd6d1fafe3cbfe59'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/XML/Windows.xml:
+    newFile: !uuid '3dde065b2c82f2619778dfec63e64754d56221a4'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/a.png:
+    newFile: !uuid '3913e285025d6f2621a273684c38ea9409e0dd09'
+    oldFile: null
+gitCommitId: !uuid '66db11a6881ec0310afd3d4cb0c5de5f0f471fb8'
+renames:
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/1480743324574289920.jpg: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/1480743324574289920.jpg
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/Siganture.jpg: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/Siganture.jpg
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/T.jpg: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/T.jpg
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/Tadmin.jpg: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/Tadmin.jpg
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/Templete.jpg: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/Templete.jpg
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/Templete11.jpg: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/Templete11.jpg
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/Tliyan.jpg: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/Tliyan.jpg
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/Tzhoupeng.jpg: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/Tzhoupeng.jpg
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/UnName.jpg: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/UnName.jpg
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/UnSiganture.jpg: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/UnSiganture.jpg
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/admin.jpg: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/admin.jpg
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/ccqz.jpg: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/ccqz.jpg
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/ceshi003.jpg: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/ceshi003.jpg
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/fuhui.jpg: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/fuhui.jpg
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/guobaogeng.jpg: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/guobaogeng.jpg
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/guoxiangbin.jpg: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/guoxiangbin.jpg
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/liping.jpg: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/liping.jpg
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/liyan.jpg: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/liyan.jpg
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/qifenglin.jpg: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/qifenglin.jpg
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/sigan-readonly.jpg: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/sigan-readonly.jpg
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/yangyilei.jpg: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/yangyilei.jpg
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/yuwen.jpg: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/yuwen.jpg
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/zhanghaicheng.jpg: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/zhanghaicheng.jpg
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/zhangyifan.jpg: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/zhangyifan.jpg
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/zhoupeng.jpg: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/zhoupeng.jpg
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/zhoushengyu.jpg: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/zhoushengyu.jpg
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/zhoutianjiao.jpg: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/zhoutianjiao.jpg
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/李言.jpg: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/李言.jpg
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/Siganture/黄小艳.jpg: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/Siganture/黄小艳.jpg
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/readme.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/readme.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/readme.txt: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/readme.txt
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wkhtmltox/wkhtmltopdf.exe: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wkhtmltox/wkhtmltopdf.exe
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/EtOAAssist/LICENSE: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/EtOAAssist/LICENSE
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/EtOAAssist/README.md: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/EtOAAssist/README.md
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/EtOAAssist/icon/w_Save.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/EtOAAssist/icon/w_Save.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/EtOAAssist/icon/w_SaveAs.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/EtOAAssist/icon/w_SaveAs.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/EtOAAssist/index.html: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/EtOAAssist/index.html
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/EtOAAssist/js/common/common.js: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/EtOAAssist/js/common/common.js
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/EtOAAssist/js/common/func_docEvents.js: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/EtOAAssist/js/common/func_docEvents.js
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/EtOAAssist/js/common/func_docProcess.js: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/EtOAAssist/js/common/func_docProcess.js
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/EtOAAssist/js/common/func_oastarter.js: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/EtOAAssist/js/common/func_oastarter.js
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/EtOAAssist/js/common/func_tabcontrol.js: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/EtOAAssist/js/common/func_tabcontrol.js
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/EtOAAssist/js/main.js: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/EtOAAssist/js/main.js
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/EtOAAssist/package.json: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/EtOAAssist/package.json
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/EtOAAssist/ribbon.xml: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/EtOAAssist/ribbon.xml
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WppOAAssist/LICENSE: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WppOAAssist/LICENSE
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WppOAAssist/README.md: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WppOAAssist/README.md
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WppOAAssist/icon/w_Save.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WppOAAssist/icon/w_Save.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WppOAAssist/icon/w_SaveAs.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WppOAAssist/icon/w_SaveAs.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WppOAAssist/index.html: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WppOAAssist/index.html
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WppOAAssist/js/common/common.js: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WppOAAssist/js/common/common.js
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WppOAAssist/js/common/func_docEvents.js: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WppOAAssist/js/common/func_docEvents.js
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WppOAAssist/js/common/func_docProcess.js: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WppOAAssist/js/common/func_docProcess.js
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WppOAAssist/js/common/func_oastarter.js: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WppOAAssist/js/common/func_oastarter.js
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WppOAAssist/js/common/func_tabcontrol.js: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WppOAAssist/js/common/func_tabcontrol.js
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WppOAAssist/js/main.js: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WppOAAssist/js/main.js
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WppOAAssist/package.json: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WppOAAssist/package.json
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WppOAAssist/ribbon.xml: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WppOAAssist/ribbon.xml
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/LICENSE: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/LICENSE
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/QRCode.html: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/QRCode.html
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/README.md: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/README.md
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/3.svg: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/3.svg
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/c_bookmark.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/c_bookmark.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/c_default.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/c_default.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/c_printDoc.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/c_printDoc.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/c_seal.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/c_seal.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/newFromTemp.svg: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/newFromTemp.svg
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_AcceptRev.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_AcceptRev.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_BackDoc.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_BackDoc.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_CloseRev.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_CloseRev.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_CloseRev1 (2).png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_CloseRev1
+    (2).png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_CloseRev3.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_CloseRev3.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_DeleteRev.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_DeleteRev.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_DocClear.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_DocClear.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_DocClound.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_DocClound.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_DocOFD.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_DocOFD.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_DocQr.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_DocQr.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_DocQr1.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_DocQr1.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_DocRevis.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_DocRevis.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_DocUOF.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_DocUOF.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_GovDoc.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_GovDoc.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_ImportDoc.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_ImportDoc.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_ImportDoc1.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_ImportDoc1.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_InsDate.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_InsDate.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_InsPicture.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_InsPicture.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_InsPictures.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_InsPictures.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_OpenRev.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_OpenRev.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_OpenRev2.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_OpenRev2.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_PDF.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_PDF.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_PageGear.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_PageGear.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_RejectRev.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_RejectRev.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_Save.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_Save.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_SaveAs.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_SaveAs.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_Scanner16.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_Scanner16.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_WPSCloud.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/icon/w_WPSCloud.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/importTemplate.html: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/importTemplate.html
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/index.html: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/index.html
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/common/common.js: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/common/common.js
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/common/enum.js: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/common/enum.js
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/common/func_docEvents.js: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/common/func_docEvents.js
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/common/func_docProcess.js: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/common/func_docProcess.js
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/common/func_oastarter.js: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/common/func_oastarter.js
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/common/func_tabcontrol.js: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/common/func_tabcontrol.js
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/common/time.js: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/common/time.js
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/main.js: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/main.js
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/wpsjsrpcsdk.js: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/js/wpsjsrpcsdk.js
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/otherslib/lib/formdata.js: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/otherslib/lib/formdata.js
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/otherslib/lib/jquery.min.js: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/otherslib/lib/jquery.min.js
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/otherslib/lib/qrcode.min.js: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/otherslib/lib/qrcode.min.js
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/otherslib/lib/vue.min.js: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/otherslib/lib/vue.min.js
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/package.json: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/package.json
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/redhead.html: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/redhead.html
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/ribbon.xml: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/ribbon.xml
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/ribbon_bak.xml: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/ribbon_bak.xml
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/selectBookmark.html: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/selectBookmark.html
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/selectSeal.html: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/selectSeal.html
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/setUserName.html: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/setUserName.html
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/taskpane.html: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/taskpane.html
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/template/OA模板公章.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/template/OA模板公章.png
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/template/模板.docx: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/template/模板.docx
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/ThirdpartySoftware/wps/WpsOAAssist/template/红头文件.docx: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/ThirdpartySoftware/wps/WpsOAAssist/template/红头文件.docx
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/XML/Admin2MenuGroup.xml: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/XML/Admin2MenuGroup.xml
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/XML/Admin2MenuSAAS.xml: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/XML/Admin2MenuSAAS.xml
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/XML/AdminMenu.xml: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/XML/AdminMenu.xml
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/XML/AdminMenuGroup.xml: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/XML/AdminMenuGroup.xml
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/XML/AdminMenuSAAS.xml: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/XML/AdminMenuSAAS.xml
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/XML/AdminMenuSingle.xml: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/XML/AdminMenuSingle.xml
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/XML/AppFlow.xml: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/XML/AppFlow.xml
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/XML/BarOfTop.xml: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/XML/BarOfTop.xml
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/XML/BarOfTopOfDoc.xml: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/XML/BarOfTopOfDoc.xml
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/XML/CCOAMobileMenu.xml: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/XML/CCOAMobileMenu.xml
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/XML/DBSrc.xml: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/XML/DBSrc.xml
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/XML/DefaultNewNodeAttr.xml: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/XML/DefaultNewNodeAttr.xml
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/XML/InitFlowSort.xml: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/XML/InitFlowSort.xml
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/XML/OneWork.xml: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/XML/OneWork.xml
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/XML/RegularExpression.xml: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/XML/RegularExpression.xml
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/XML/TempleteSheetOfStartNode.xml: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/XML/TempleteSheetOfStartNode.xml
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/XML/Windows.xml: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/XML/Windows.xml
+  /Vue3/ruoyi-admin/src/main/webapp/DataUser/a.png: /Vue3/ruoyi-admin/src/main/resources/static/DataUser/a.png
+revisionId: 307
