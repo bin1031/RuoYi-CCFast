@@ -150,7 +150,11 @@ export default {
     },
     handleImageError(e) {
       // 处理图片不存在的情况，比如替换为默认图片或其他操作
-      e.target.src = process.env.VUE_APP_BASE_API+'/Default.png'; // 使用默认图片
+      let src=process.env.VUE_APP_BASE_API;
+      if(!src.endsWith("/")){
+        src+="/";
+      }
+      e.target.src =src+"Default.png"; // 使用默认图片
     },
     onlineKe(){
       window.open('http://ccflow.org/Ke.html','_blank')
