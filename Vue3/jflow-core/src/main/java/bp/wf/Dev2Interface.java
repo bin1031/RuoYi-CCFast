@@ -5051,7 +5051,7 @@ public class Dev2Interface
 
 		int num = DBAccess.RunSQL(ps);
 
-		if (num == 1 && DataType.IsNullOrEmpty(writeImg) == false && writeImg.contains("data:image/png;base64,") == true)
+		if (num == 1 && DataType.IsNullOrEmpty(writeImg) == false )//&& writeImg.contains("data:image/png;base64,") == true
 		{
 			String myPK = DBAccess.RunSQLReturnStringIsNull("SELECT MyPK From " + trackTable + " Where ActionType=" + ActionType.WorkCheck.getValue() + " AND  NDFrom=" + currNodeID + " AND  NDTo=" + currNodeID + " AND WorkID=" + workid + " AND FID=" + fid + " AND EmpFrom='" + WebUser.getNo() + "'", "");
 			DBAccess.SaveBigTextToDB(writeImg, trackTable, "MyPK", myPK, "WriteDB");
