@@ -3,30 +3,24 @@ branches: {
   }
 fileChange:
   /Vue3:
-    newFile: !uuid 'e730af869a0fe0287e16828b041d94f467abf03c'
+    newFile: !uuid 'ab780f785a7a1b9b91605bd1a9b2c57045a80774'
     oldFile: !uuid '1ba73244e609508f18203261f8d082396442f5fe'
-  /Vue3/jflow-core:
-    newFile: !uuid '9e2c62503fd03912a9ad57ebbe6cd9a208b25cad'
-    oldFile: !uuid '5cf48945b8145ca579c1d54fc00e4622484b4310'
-  /Vue3/jflow-core/src:
-    newFile: !uuid '6635e1a6f8302b36f845b4a07a5c729d5615b2d0'
-    oldFile: !uuid 'b68537fcdd2f89f49c15a7c29bfe7c2361aad5bd'
-  /Vue3/jflow-core/src/main:
-    newFile: !uuid '43330cd13b9521cee97a4d02a523bc6112a80f8d'
-    oldFile: !uuid 'ba8085e4a48cb389394845060d643fa33a2a594c'
-  /Vue3/jflow-core/src/main/java:
-    newFile: !uuid 'aca7a0de30b7d6e617ceb1cc598ba67c326608a4'
-    oldFile: !uuid 'ad25a668b07a16b33cb47d2768ea632f3794020a'
-  /Vue3/jflow-core/src/main/java/bp:
-    newFile: !uuid '2153764ce6d8378ea1809bd907142b8c158360dc'
-    oldFile: !uuid '3cc6005cd304b4fecc9053d99c048e9496a6e297'
-  /Vue3/jflow-core/src/main/java/bp/wf:
-    newFile: !uuid '4a523a62d7eab4eac18084c059eb675351a74b1c'
-    oldFile: !uuid 'def038a96ee89f0c016305c7d7cc0559c6314834'
-  /Vue3/jflow-core/src/main/java/bp/wf/Dev2Interface.java:
-    newFile: !uuid '9f02139b36c0025b3df0c513ff4db803947e1103'
-    oldFile: !uuid '2c3a278f43e2a456b3a77d2993a4d78398494c2d'
-gitCommitId: !uuid '1c8138b1744e29a8b822430a7eaca704e0792d77'
+  /Vue3/ruoyi-admin:
+    newFile: !uuid 'c1a5e553e2bfa5f7dc049502d68ae21ee5208d28'
+    oldFile: !uuid '04ea3c5358001ed8a3612a92b9b45122c1087cc0'
+  /Vue3/ruoyi-admin/src:
+    newFile: !uuid 'ee5ef29370500faf2c7ffbe73de40ba22c15aa81'
+    oldFile: !uuid '11554e547e3739f5e78427d74c169468dccfbcc7'
+  /Vue3/ruoyi-admin/src/main:
+    newFile: !uuid '4ba7b4d15a4ad806c8ac656defc78c784bd4258e'
+    oldFile: !uuid 'e6d08fa096fd74640b5fb5c14c20045819df123a'
+  /Vue3/ruoyi-admin/src/main/resources:
+    newFile: !uuid '8d0057c4ecc6f7f337bb99154f9e35c690121bb8'
+    oldFile: !uuid '5235f6cd3fb4d7e94570d84e01841336351b5995'
+  /Vue3/ruoyi-admin/src/main/resources/application.yml:
+    newFile: !uuid '2d6fd84d72d503c10766a6462ad0fd1679694f4d'
+    oldFile: !uuid '8ced5e92130d875e149011e814397b0f5301752f'
+gitCommitId: !uuid 'bdf9cd0c3ece25bf0fd95dd2ac9bbc48bde2f9ed'
 renames: {
   }
-revisionId: 310
+revisionId: 311
