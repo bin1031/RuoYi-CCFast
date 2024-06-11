@@ -3,15 +3,30 @@ branches: {
   }
 fileChange:
   /Vue3:
-    newFile: !uuid '1ba73244e609508f18203261f8d082396442f5fe'
-    oldFile: !uuid 'f8431e2285ab5c79ad29ab1511fa45da9aa7f779'
-  /Vue3/ruoyi-admin:
-    newFile: !uuid '04ea3c5358001ed8a3612a92b9b45122c1087cc0'
-    oldFile: !uuid '2676b7b2dd37945dc773ab926990a4f6bfd9b42a'
-  /Vue3/ruoyi-admin/pom.xml:
-    newFile: !uuid '205651c28b5b567ca2cc2fe24544d9abc73482a9'
-    oldFile: !uuid '9a7d5640ba796d92d330339004827c28aacfa5e2'
-gitCommitId: !uuid '02a556b9c440dd3ce44dc289ce670f098366a495'
+    newFile: !uuid 'e730af869a0fe0287e16828b041d94f467abf03c'
+    oldFile: !uuid '1ba73244e609508f18203261f8d082396442f5fe'
+  /Vue3/jflow-core:
+    newFile: !uuid '9e2c62503fd03912a9ad57ebbe6cd9a208b25cad'
+    oldFile: !uuid '5cf48945b8145ca579c1d54fc00e4622484b4310'
+  /Vue3/jflow-core/src:
+    newFile: !uuid '6635e1a6f8302b36f845b4a07a5c729d5615b2d0'
+    oldFile: !uuid 'b68537fcdd2f89f49c15a7c29bfe7c2361aad5bd'
+  /Vue3/jflow-core/src/main:
+    newFile: !uuid '43330cd13b9521cee97a4d02a523bc6112a80f8d'
+    oldFile: !uuid 'ba8085e4a48cb389394845060d643fa33a2a594c'
+  /Vue3/jflow-core/src/main/java:
+    newFile: !uuid 'aca7a0de30b7d6e617ceb1cc598ba67c326608a4'
+    oldFile: !uuid 'ad25a668b07a16b33cb47d2768ea632f3794020a'
+  /Vue3/jflow-core/src/main/java/bp:
+    newFile: !uuid '2153764ce6d8378ea1809bd907142b8c158360dc'
+    oldFile: !uuid '3cc6005cd304b4fecc9053d99c048e9496a6e297'
+  /Vue3/jflow-core/src/main/java/bp/wf:
+    newFile: !uuid '4a523a62d7eab4eac18084c059eb675351a74b1c'
+    oldFile: !uuid 'def038a96ee89f0c016305c7d7cc0559c6314834'
+  /Vue3/jflow-core/src/main/java/bp/wf/Dev2Interface.java:
+    newFile: !uuid '9f02139b36c0025b3df0c513ff4db803947e1103'
+    oldFile: !uuid '2c3a278f43e2a456b3a77d2993a4d78398494c2d'
+gitCommitId: !uuid '1c8138b1744e29a8b822430a7eaca704e0792d77'
 renames: {
   }
-revisionId: 309
+revisionId: 310
