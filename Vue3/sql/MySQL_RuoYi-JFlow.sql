@@ -20817,6 +20817,7 @@ CREATE TABLE `wf_flowsort`  (
   `ApiParas` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数格式',
   `ApiNote` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '备注',
   `DirType` int NULL DEFAULT NULL COMMENT '目录类型',
+  `mobilecolortype` int NULL DEFAULT 5 COMMENT '移动端颜色类型',
   PRIMARY KEY (`No`) USING BTREE,
   INDEX `WF_FlowSort_No`(`No` ASC) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '流程类别' ROW_FORMAT = DYNAMIC;
