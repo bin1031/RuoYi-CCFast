@@ -20825,17 +20825,17 @@ CREATE TABLE `wf_flowsort`  (
 -- ----------------------------
 -- Records of wf_flowsort
 -- ----------------------------
-INSERT INTO `wf_flowsort` VALUES ('1', '0', '流程树', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, NULL, NULL, NULL);
-INSERT INTO `wf_flowsort` VALUES ('101', '1', '流程基础', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, '', '', 0);
-INSERT INTO `wf_flowsort` VALUES ('102', '1', '父子流程', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, '', '', 0);
-INSERT INTO `wf_flowsort` VALUES ('103', '1', '人力资源类', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, NULL, NULL, NULL);
-INSERT INTO `wf_flowsort` VALUES ('10567-411113-115120', '1', '公文类流程', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, '', '', 0);
-INSERT INTO `wf_flowsort` VALUES ('11291-421311-106312', '1', '分合流', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, '', '', 0);
-INSERT INTO `wf_flowsort` VALUES ('117314-46141-8612', '1', '会签加签', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, '', '', 0);
-INSERT INTO `wf_flowsort` VALUES ('133612-4330-92131', '1', '单元测试', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, '', '', 0);
-INSERT INTO `wf_flowsort` VALUES ('3383-4371-11188', '1', '表单权限', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, '', '', 0);
-INSERT INTO `wf_flowsort` VALUES ('61233-4111313-1115715', '1', 'ERP系统', '', '0', 'ERP', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, '', '', 1);
-INSERT INTO `wf_flowsort` VALUES ('81057-4638-81540', '1', 'OA系统', 'OA系统', '0', 'OA', 0, 'http:/xxxx:9090/', 'xxx', 'xxx', 'xxx', 'POST', 'POST', '1', '1', 5, 'xxx', '', 1);
+INSERT INTO `wf_flowsort` VALUES ('1', '0', '流程树', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, NULL, NULL, NULL,5);
+INSERT INTO `wf_flowsort` VALUES ('101', '1', '流程基础', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, '', '', 0,5);
+INSERT INTO `wf_flowsort` VALUES ('102', '1', '父子流程', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, '', '', 0,5);
+INSERT INTO `wf_flowsort` VALUES ('103', '1', '人力资源类', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, NULL, NULL, NULL,5);
+INSERT INTO `wf_flowsort` VALUES ('10567-411113-115120', '1', '公文类流程', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, '', '', 0,5);
+INSERT INTO `wf_flowsort` VALUES ('11291-421311-106312', '1', '分合流', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, '', '', 0,5);
+INSERT INTO `wf_flowsort` VALUES ('117314-46141-8612', '1', '会签加签', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, '', '', 0,5);
+INSERT INTO `wf_flowsort` VALUES ('133612-4330-92131', '1', '单元测试', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, '', '', 0,5);
+INSERT INTO `wf_flowsort` VALUES ('3383-4371-11188', '1', '表单权限', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, '', '', 0,5);
+INSERT INTO `wf_flowsort` VALUES ('61233-4111313-1115715', '1', 'ERP系统', '', '0', 'ERP', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, '', '', 1,5);
+INSERT INTO `wf_flowsort` VALUES ('81057-4638-81540', '1', 'OA系统', 'OA系统', '0', 'OA', 0, 'http:/xxxx:9090/', 'xxx', 'xxx', 'xxx', 'POST', 'POST', '1', '1', 5, 'xxx', '', 1,5);
 
 -- ----------------------------
 -- Table structure for wf_flowtab
