@@ -358,6 +358,11 @@ public class NodeAttr
 	 自动跳转规则-3
 	*/
 	public static final String AutoJumpRole2 = "AutoJumpRole2";
+
+	/**
+	 自动跳转规则-未来节点处理人以出现
+	 */
+	public static final String AutoJumpRole3 = "AutoJumpRole3";
 	/** 
 	 自动跳转规则-3 按照SQL
 	*/

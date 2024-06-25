@@ -256,7 +256,7 @@ public class WorkCC
 		{
 			/*如果抄送到人员. */
 		  //  sql = "SELECT A." + BP.Sys.Base.Glo.UserNo + ", A.Name FROM Port_Emp A, WF_CCEmp B WHERE A." + BP.Sys.Base.Glo.UserNoWhitOutAS + "=B.FK_Emp AND B.FK_Node=" + rol.NodeID;
-			sql = "SELECT A." + bp.sys.base.Glo.getUserNo() + ", A.Name FROM Port_Emp A  WHERE  " + bp.sys.base.Glo.getUserNo() + " IN (" + rol.getEnIDs() + ") ";
+			sql = "SELECT A." + bp.sys.base.Glo.getUserNo() + ", A.Name FROM Port_Emp A  WHERE  " + bp.sys.base.Glo.getUserNoWhitOutAS() + " IN (" + rol.getEnIDs() + ") ";
 
 			mydt = DBAccess.RunSQLReturnTable(sql);
 			for (DataRow mydr : mydt.Rows)

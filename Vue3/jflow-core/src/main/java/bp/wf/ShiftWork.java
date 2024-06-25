@@ -11,15 +11,15 @@ import java.util.*;
 
 public class ShiftWork
 {
-	/** 
+	/**
 	 工作移交
-	 
+	 @param fromUser 当事人
 	 @param workID 工作ID
 	 @param toEmp 要移交的人
 	 @param msg 移交信息
 	 @return 执行结果
 	*/
-	public static String Node_Shift_ToEmp(long workID, String toEmp, String msg) throws Exception {
+	public static String Node_Shift_ToEmp(String fromUser, long workID, String toEmp, String msg) throws Exception {
 		if (toEmp.equals(WebUser.getNo()) == true)
 		{
 			throw new RuntimeException("err@您不能移交给您自己。");
@@ -62,11 +62,7 @@ public class ShiftWork
 		}
 
 		// 应完成日期.
-		String sdt = "";
-		if (nd.getHisCHWay() == CHWay.None)
-			sdt = "无";
-		else
-			sdt = DataType.SysDateTimeFormat(dtOfShould);
+		String sdt = nd.getHisCHWay() == CHWay.None ? "无" : DataType.SysDateTimeFormat(dtOfShould);
 
 		//检查被移交人是否在当前的待办列表里否？
 		GenerWorkerList gwl = new GenerWorkerList();
@@ -129,7 +125,8 @@ public class ShiftWork
 			{
 				pm.DoSendMessage(nd, nd.getHisWork(), null, null, null, emp.getUserID());
 			}
-
+			if(gwf.getWFState()!=WFState.Runing)
+				gwf.SetPara("WFState",gwf.getWFState().getValue());
 			gwf.setWFState(WFState.Shift);
 			gwf.setTodoEmpsNum(1);
 			gwf.setTodoEmps(WebUser.getNo() + "," + WebUser.getName() + ";");
@@ -139,14 +136,15 @@ public class ShiftWork
 
 		//非协作模式.
 		gwl = new GenerWorkerList();
-		gwl.Retrieve(GenerWorkerListAttr.FK_Node, gwf.getNodeID(), GenerWorkerListAttr.WorkID, gwf.getWorkID(),GenerWorkerListAttr.FK_Emp,WebUser.getNo());
+		gwl.Retrieve(GenerWorkerListAttr.FK_Node, gwf.getNodeID(), GenerWorkerListAttr.WorkID, gwf.getWorkID(), GenerWorkerListAttr.FK_Emp, fromUser);
 		gwl.Delete();
 		gwl.setEmpNo(emp.getUserID());
 		gwl.setEmpName(emp.getName());
 		gwl.setItIsEnable(true);
 		gwl.setSDT(sdt);
 		gwl.Insert();
-
+		if(gwf.getWFState()!=WFState.Runing)
+			gwf.SetPara("WFState",gwf.getWFState().getValue());
 		gwf.setWFState(WFState.Shift);
 		gwf.setTodoEmpsNum(1);
 		gwf.setTodoEmps(gwf.getTodoEmps().replace(WebUser.getNo()+","+WebUser.getName()+";","")+ emp.getUserID() + "," + emp.getName() + ";");
@@ -164,15 +162,15 @@ public class ShiftWork
 			inf1o += "@" + result;
 		return inf1o;
 	}
-	/** 
+	/**
 	 工作移交
-	 
+	 @param fromUser 当事人
 	 @param workID 工作ID
 	 @param toEmps 要移交的多个人,比如:zhangsan,lisi
 	 @param msg
 	 @return 执行信息.err@说明执行错误.
 	*/
-	public static String Node_Shift_ToEmps(long workID, String toEmps, String msg) throws Exception {
+	public static String Node_Shift_ToEmps(String fromUser, long workID, String toEmps, String msg) throws Exception {
 		if (toEmps.equals(WebUser.getNo()) == true)
 		{
 			throw new RuntimeException("err@您不能移交给您自己。");
@@ -231,22 +229,18 @@ public class ShiftWork
 		for (String toEmp : strs)
 		{
 			Emp emp = new Emp(toEmp);
+			//检查被移交人是否在当前的待办列表里否？
+			i = gwl.Retrieve(GenerWorkerListAttr.FK_Emp, emp.getUserID(), GenerWorkerListAttr.FK_Node, nd.getNodeID(), GenerWorkerListAttr.WorkID, workID);
+			if (i == 1)
+			{
+				info += "err@移交失败，您所移交的人员(" + emp.getUserID() + " " + emp.getName() + ")已经在代办列表里.";
+				continue;
+			}
+
+			empNames+=emp.getName()+",";
 			if (nd.getTodolistModel() == TodolistModel.Order || nd.getTodolistModel() == TodolistModel.Teamup || nd.getTodolistModel() == TodolistModel.TeamupGroupLeader)
 			{
 				/*如果是队列模式，或者是协作模式, 就直接把自己的gwl 信息更新到被移交人身上. */
-
-				//检查被移交人是否在当前的待办列表里否？
-				i = gwl.Retrieve(GenerWorkerListAttr.FK_Emp, emp.getUserID(), GenerWorkerListAttr.FK_Node, nd.getNodeID(), GenerWorkerListAttr.WorkID, workID);
-				if (i == 1)
-				{
-					info += "err@移交失败，您所移交的人员(" + emp.getUserID() + " " + emp.getName() + ")已经在代办列表里.";
-					continue;
-				}
-
-				/*if (i == 0)
-				{
-					return "";
-				}*/
 
 				//写入移交数据.
 				gwl = (GenerWorkerList)gwls.get(0);
@@ -257,7 +251,7 @@ public class ShiftWork
 				gwl.Insert();
 
 				//记录日志.
-				Glo.AddToTrack(ActionType.Shift, nd.getFlowNo(), workID, gwf.getFID(), nd.getNodeID(), nd.getName(), WebUser.getNo(), WebUser.getName(), nd.getNodeID(), nd.getName(), toEmp, emp.getName(), msg, null);
+				//Glo.AddToTrack(ActionType.Shift, nd.getFlowNo(), workID, gwf.getFID(), nd.getNodeID(), nd.getName(), WebUser.getNo(), WebUser.getName(), nd.getNodeID(), nd.getName(), toEmp, emp.getName(), msg, null);
 
 				//移交后事件
 				String atPara1 = "@SendToEmpIDs=" + emp.getUserID();
@@ -300,16 +294,20 @@ public class ShiftWork
 		}
 
 		//更新主表信息.
+		if(gwf.getWFState()!=WFState.Runing)
+			gwf.SetPara("WFState",gwf.getWFState().getValue());
 		gwf.setWFState(WFState.Shift);
 		gwf.setTodoEmpsNum(gwls.size());
 		gwf.setTodoEmps(todoEmps); //处理人员.
 		gwf.Update();
 
 		//删除自己的待办.
-		DBAccess.RunSQL("DELETE FROM WF_GenerWorkerList WHERE WorkID=" + gwf.getWorkID() + " AND FK_Node=" + gwf.getNodeID() + " AND FK_Emp='" + WebUser.getNo() + "'");
+		DBAccess.RunSQL("DELETE FROM WF_GenerWorkerList WHERE WorkID=" + gwf.getWorkID() + " AND FK_Node=" + gwf.getNodeID() + " AND FK_Emp='" + fromUser + "'");
 
+		if(empNames.endsWith(","))
+			empNames = empNames.substring(0,empNames.length()-1);
 		//记录日志.
-		Glo.AddToTrack(ActionType.Shift, nd.getFlowNo(), workID, gwf.getFID(), nd.getNodeID(), nd.getName(), WebUser.getNo(), WebUser.getName(), nd.getNodeID(), nd.getName(), toEmps, "移交给多个人", msg, null);
+		Glo.AddToTrack(ActionType.Shift, nd.getFlowNo(), workID, gwf.getFID(), nd.getNodeID(), nd.getName(), fromUser, "", nd.getNodeID(), nd.getName(), toEmps, empNames, msg, null);
 
 		//移交后事件.
 		String atPara = "@SendToEmpIDs=" + toEmps;
@@ -319,10 +317,10 @@ public class ShiftWork
 			info += "@" + result;
 		return info;
 	}
-	/** 
+	/**
 	 撤消移交
-	 
-	 @return 
+
+	 @return
 	*/
 	public static String DoUnShift(long workid) throws Exception {
 

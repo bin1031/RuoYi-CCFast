@@ -68,33 +68,35 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
         dt.Columns.Add("minLen");
         dt.Columns.Add("maxLen");
 
+        return "正在开发中";
+
 //            String responseJson = readFromJsonFile("/Users/mac/dev/Zhoupeng/ccflowai_vehicle.json");
-        String responseJson = "[]";
-            JSONArray columns = converToArrayFromZhipuAI(responseJson);
-            if (columns != null && columns.size() > 0) {
-                Iterator<JSONObject> it = columns.iterator();
-                while (it.hasNext()) {
-                    JSONObject o1 = (JSONObject) it.next();
-                    if (o1==null)
-                        continue;
-                    String cnname = (String) o1.get("cnname");
-                    if (strs.contains(","+cnname+",")==true)
-                        continue;
-
-                        String name = (String) o1.get("name");
-                        String datatype = (String) o1.get("datatype");
-                        Object length = o1.get("length");
-
-                        DataRow row = configRows(dt, frmID, name, cnname, datatype, length);
-                        if (row != null) {
-                            dt.Rows.add(row);
-                        }
-                }
-            }
+//        String responseJson = "[]";
+//            JSONArray columns = converToArrayFromZhipuAI(responseJson);
+//            if (columns != null && columns.size() > 0) {
+//                Iterator<JSONObject> it = columns.iterator();
+//                while (it.hasNext()) {
+//                    JSONObject o1 = (JSONObject) it.next();
+//                    if (o1==null)
+//                        continue;
+//                    String cnname = (String) o1.get("cnname");
+//                    if (strs.contains(","+cnname+",")==true)
+//                        continue;
+//
+//                        String name = (String) o1.get("name");
+//                        String datatype = (String) o1.get("datatype");
+//                        Object length = o1.get("length");
+//
+//                        DataRow row = configRows(dt, frmID, name, cnname, datatype, length);
+//                        if (row != null) {
+//                            dt.Rows.add(row);
+//                        }
+//                }
+//            }
 //        DataTable dt = attrs.ToDataTableField();
 //        dt.Columns.get("KeyOfEn").setColumnName("No");
 //        dt.Columns.get("Name").setColumnName("Name");
-        return bp.tools.Json.ToJson(dt);
+//        return bp.tools.Json.ToJson(dt);
     }
 
     private DataRow configRows(DataTable dt, String frmID, String name, String cnname, String datatype, Object lenObj) throws Exception {

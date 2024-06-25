@@ -2462,7 +2462,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         ///#endregion 保存的业务逻辑.
         DataTable dt = CCFormAPI.GetDtlInfo(mdtl, mainEn, dtlRefPKVal);
 
-        return Json.ToJson(dt);
+        return bp.tools.Json.ToJson(dt);
     }
 
     /**
@@ -3624,7 +3624,9 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         String attachPk = this.GetRequestVal("AttachPK");
         String paras = this.GetRequestVal("parasData");
         String sort = this.GetRequestVal("Sort");
-
+        float latitude = this.GetRequestValFloat("Latitude");
+        float longitude = this.GetRequestValFloat("Longitude");
+        float orientation = this.GetRequestValFloat("Orientation");
         //获取sort
         if (DataType.IsNullOrEmpty(sort)) {
             if (paras != null && paras.length() > 0) {
@@ -3825,6 +3827,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 dbUpload.setFID(this.getFID());
 
                 dbUpload.setUploadGUID(guid);
+
+                dbUpload.SetPara("Latitude",latitude);
+                dbUpload.SetPara("Longitude",longitude);
+                dbUpload.SetPara("Orientation",orientation);
                 dbUpload.Insert();
                 uploadFileM += dbUpload.getMyPK() + ",";
 
@@ -4007,7 +4013,9 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                     // 删除临时文件
                     tempFile.delete();
                     new File(SystemConfig.getPathOfTemp() + guid + "_Desc" + ".tmp").delete();
-
+                    dbUpload.SetPara("Latitude",latitude);
+                    dbUpload.SetPara("Longitude",longitude);
+                    dbUpload.SetPara("Orientation",orientation);
                     dbUpload.Insert();
                 }
                 //#endregion 文件上传到OSS服务器上

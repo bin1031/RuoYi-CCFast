@@ -3,6 +3,8 @@ package bp.en;
 import bp.da.*;
 import bp.sys.MapAttr;
 
+import java.math.BigDecimal;
+
 /**
  * 属性
  */
@@ -332,7 +334,7 @@ public class Attr {
                     return 0;
                 }
                 try {
-                    return Float.parseFloat(this._defaultVal.toString());
+                    return new BigDecimal(this._defaultVal.toString());
                 } catch (java.lang.Exception e2) {
                     return 0;
                     //	throw new Exception("@设置["+this.Key+"]默认值出现错误，["+_defaultVal.ToString()+"]不能向 AppMoney 转换。");
@@ -390,6 +392,18 @@ public class Attr {
 
     public final void setDefaultVal(Object value) {
         this._defaultVal = value;
+    }
+
+    public final int getDefaultDecimalLen(){
+        Object defval = this.getDefaultVal();
+        if(defval == null)
+            return 2;
+        String defValS = defval.toString();
+        if(DataType.IsNullOrEmpty(defValS))
+            return 2;
+        if(defValS.contains(".") == false)
+            return 2;
+        return defValS.split("[.]")[1].length();
     }
 
     /**

@@ -727,7 +727,7 @@ public class FlowCheckError
 			{
 				if (nd.getHisDeliveryWay() == DeliveryWay.BySelected || nd.getHisDeliveryWay() == DeliveryWay.BySelected_2 || nd.getHisDeliveryWay() == DeliveryWay.BySelected_2)
 				{
-					this.AddMsgError("计算未来处理人", "计算未来处理人的流程,接收人规则不能是主管选择的，请在节点右键设置接收人规则.", nd);
+					this.AddMsgError("计算未来处理人", "计算未来处理人的流程，接收人规则不能是主观选择的，请在节点右键设置接收人规则.", nd);
 				}
 			}
 		}
@@ -1481,7 +1481,7 @@ public class FlowCheckError
 
 		if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.HGDB || DBAccess.getAppCenterDBType() == DBType.UX)
 		{
-			DBAccess.RunSQL("DELETE FROM Sys_GroupField WHERE FrmID='" + fk_mapData + "' AND  ''||OID NOT IN (SELECT GroupID FROM Sys_MapAttr WHERE FK_MapData = '" + fk_mapData + "')");
+			DBAccess.RunSQL("DELETE FROM Sys_GroupField WHERE FrmID='" + fk_mapData + "' AND  OID NOT IN (SELECT GroupID FROM Sys_MapAttr WHERE FK_MapData = '" + fk_mapData + "')");
 		}
 		else
 		{

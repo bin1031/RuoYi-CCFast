@@ -10,6 +10,9 @@ import bp.web.WebUser;
 import bp.wf.template.*;
 import bp.wf.data.*;
 import bp.wf.template.sflow.*;
+
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.math.*;
 
@@ -46,6 +49,11 @@ public class WorkNode
 			_guestUserCopy.LoadWebUser();
 		}
 		return _guestUserCopy;
+	}
+
+	private WFState _WFState = WFState.Runing;
+	public final void setWFState() throws Exception {
+		_WFState = this.getHisGenerWorkFlow().getWFState();
 	}
 	public final void setGuestUser(GuestUserCopy value)
 	{
@@ -611,7 +619,7 @@ public class WorkNode
 			//{
 			//    //获取当前节点的流转自定义时间
 			//    TransferCustom tf = new TransferCustom();
-			//    tf.setMyPK(town.Hisnode.getNodeID() + "_" + this.WorkID;
+			//    tf.setMyPK(town.Hisnode.getNodeID() + "_" + this.getWorkID();
 			//    if (tf.RetrieveFromDBSources() != 0)
 			//    {
 			//        if (DataType.IsNullOrEmpty(tf.PlanDT) == true)
@@ -816,11 +824,8 @@ public class WorkNode
 			para[2] = this.getHisWorkFlow().getHisFlow().getName();
 			bp.wf.Glo.multilingual("@根据部门[{0}]产生工作人员出现错误，流程[{1}]中节点[{2}]定义错误,没有找到接收此工作的工作人员.", "WorkNode", "generate_receiver_error_by_depart", para);
 		}
-
-			///#endregion 处理 人员列表 数据源。
-
-
-			///#region 设置流程数量,其他的信息为任务池提供数据。
+		///#endregion 处理 人员列表 数据源。
+		///#region 设置流程数量,其他的信息为任务池提供数据。
 		String hisEmps = "";
 		int num = 0;
 		for (GenerWorkerList wl : this.HisWorkerLists.ToJavaList())
@@ -1057,9 +1062,9 @@ public class WorkNode
 	 @return
 	*/
 
-	private Node NodeSend_GenerNextStepNodeExt() throws Exception {
+	/*private Node NodeSend_GenerNextStepNodeExt() throws Exception {
 		return NodeSend_GenerNextStepNodeExt(false);
-	}
+	}*/
 
 	private Node NodeSend_GenerNextStepNodeExt(boolean isFullSA) throws Exception {
 		//如果要是跳转到的节点，自动跳转规则规则就会失效.
@@ -1307,7 +1312,7 @@ public class WorkNode
 			}
 
 			//如果没有设置跳转规则，就返回他们.
-			if (nd.getAutoJumpRole0() == false && nd.getAutoJumpRole1() == false && nd.getAutoJumpRole2() == false && nd.getHisWhenNoWorker() == false)
+			if (nd.getAutoJumpRole0() == false && nd.getAutoJumpRole1() == false && nd.getAutoJumpRole2() == false && nd.getAutoJumpRole3() == false && nd.getHisWhenNoWorker() == false)
 			{
 				return nd;
 			}
@@ -1469,6 +1474,9 @@ public class WorkNode
 				///#region 处理人已经出现过
 			if (nd.getAutoJumpRole1() == true)
 			{
+				if (this.getHisFlow().getItIsFullSA() == false)
+					return nd;
+
 				boolean isHave = false;
 				for (DataRow dr : dt.Rows)
 				{
@@ -1535,7 +1543,7 @@ public class WorkNode
 				}
 
 				//如果没有跳转,判断是否,其他两个条件是否设置.
-				if (nd.getAutoJumpRole2() == false)
+				if (nd.getAutoJumpRole2() == false && nd.getAutoJumpRole3() == false)
 				{
 					return nd;
 				}
@@ -1737,15 +1745,91 @@ public class WorkNode
 					continue;
 				}
 				//没有跳出转的条件，就返回本身.
-				return nd;
+				//没有跳出转的条件，就返回本身.
+				if (nd.getAutoJumpRole3() == false)
+					return nd;
 			}
 
 				///#endregion 处理人与上一步相同
+
+			//未来节点处理人已经出现过
+			if (nd.getAutoJumpRole3() == true)
+			{
+				boolean isHave = false;
+				for (DataRow dr : dt.Rows)
+				{
+					// 如果出现了处理人就是提交人的情况.
+					String sql = "SELECT COUNT(*) FROM WF_SelectAccper WHERE FK_Emp='" + dr.getValue(0).toString() + "' AND WorkID=" + this.getWorkID() + " AND FK_Node NOT IN(SELECT DISTINCT(FK_Node) FROM WF_GenerWorkerlist WHERE  WorkID=" + this.getWorkID() + ") AND FK_Node !=" + nd.getNodeID();
+					if (DBAccess.RunSQLReturnValInt(sql) == 1)
+					{
+						/*这里不处理签名.*/
+						isHave = true;
+						Executor = dr.getValue(0).toString();
+						emp = new Emp(Executor);
+						ExecutorName = emp.getName();
+						break;
+					}
+				}
+
+				if (isHave == true)
+				{
+					if (isFWC == true)
+					{
+						String tag = nd.getNodeID() + "_" + this.getWorkID() + "_" + this.getHisGenerWorkFlow().getFID() + "_" + Executor;
+						bp.wf.Dev2Interface.WriteTrack(nd.getFlowNo(), nd.getNodeID(), nd.getName(), this.getWorkID(), this.getHisGenerWorkFlow().getFID(), nd.GetValStringByKey(NodeWorkCheckAttr.FWCDefInfo, "同意"),
+								ActionType.AutoWorkCheck, tag, null, null, null, Executor, ExecutorName, Executor, ExecutorName);
+					}
+					this.AddToTrack(ActionType.Skip, Executor, ExecutorName, nd.getNodeID(), nd.getName(), bp.wf.Glo.multilingual("自动跳转(操作人已经完成)", "WorkNode", "system_error_jump_automatically_3", new String[0]), getNdFrom());
+					//增加当前节点的处理人的GenerWorkerList
+					GenerWorkerList gwl = new GenerWorkerList();
+					gwl.setWorkID(this.getWorkID());
+					gwl.setFID(this.getHisGenerWorkFlow().getFID());
+					gwl.setNodeID(nd.getNodeID());
+					gwl.setNodeName(nd.getName());
+					gwl.setEmpNo(Executor);
+					gwl.setEmpName(ExecutorName);
+					if (dt.Rows.get(0).getTable().Columns.contains("FK_Dept"))
+					{
+						gwl.setDeptNo(dt.Rows.get(0).getValue(1).toString());
+						Dept dept = new Dept(gwl.getDeptNo());
+						gwl.setDeptName(dept.getName());
+						if (dept.RetrieveFromDBSources() == 0)
+						{
+							gwl.setDeptNo(emp.getDeptNo());
+							gwl.setDeptName(emp.getDeptText());
+						}
+					}
+					else
+					{
+						gwl.setDeptNo(emp.getDeptNo());
+						gwl.setDeptName(emp.getDeptText());
+					}
+
+					gwl.setWhoExeIt(nd.getWhoExeIt());
+					gwl.setSDT(DataType.getCurrentDateTime());
+					gwl.setDTOfWarning(DataType.getCurrentDateTime());
+					gwl.setCDT(DataType.getCurrentDateTime());
+					gwl.setFlowNo(nd.getFlowNo());
+					gwl.setSender(getWebUser().getNo() + "," + getWebUser().getName());
+					gwl.setPassInt(1);
+					gwl.setItIsRead(true);
+					gwl.Insert();
+					ExecEvent.DoNode(EventListNode.SendWhen, nd, skipWork, null);
+					setNdFrom(nd);
+					ExecEvent.DoNode(EventListNode.SendSuccess, mynd, skipWork, this.HisMsgObjs, null);
+					CC(nd);//执行抄送
+					continue;
+				}
+				return nd;
+			}
+
 
 
 				///#region 按照 表达式 处理. yln
 			if (DataType.IsNullOrEmpty(nd.getAutoJumpExp()) == false)
 			{
+
+
 				Object tempVar2 = nd.getAutoJumpExp();
 				String exp = tempVar2 instanceof String ? (String)tempVar2 : null;
 				try
@@ -1827,7 +1911,7 @@ public class WorkNode
 		//    node.SetPara("CCRoleNum", ens.size());
 		//    node.Update();
 
-		//    // String msg = WorkFlowBuessRole.DoCCAuto(node, this.rptGe, this.WorkID, this.HisWork.FID);
+		//    // String msg = WorkFlowBuessRole.DoCCAuto(node, this.rptGe, this.getWorkID(), this.HisWork.FID);
 		//   // this.addMsg("CC", BP.WF.Glo.multilingual("@自动抄送给:{0}.", "WorkNode", "cc", msg));
 		//    return;
 		//}
@@ -1836,7 +1920,7 @@ public class WorkNode
 		//    CCRoles ens = new CCRoles();
 		//    ens.Retrieve(CCRoleAttr.NodeID, node.getNodeID());
 
-		//    // String msg = WorkFlowBuessRole.DoCCAuto(node, this.rptGe, this.WorkID, this.HisWork.FID);
+		//    // String msg = WorkFlowBuessRole.DoCCAuto(node, this.rptGe, this.getWorkID(), this.HisWork.FID);
 		//   // this.addMsg("CC", BP.WF.Glo.multilingual("@自动抄送给:{0}.", "WorkNode", "cc", msg));
 		//    return;
 		//}
@@ -2204,6 +2288,34 @@ public class WorkNode
 			this.getHisWork().DirectUpdate();
 		}
 
+		//若当前要处理的是被授权的
+		Auths aths = new Auths();
+		aths.Retrieve(AuthAttr.AutherToEmpNo, this.getExecer());
+		for (Auth ath : aths.ToJavaList())
+		{
+			String todata = ath.getTakeBackDT().replace("-", "");
+			if (DataType.IsNullOrEmpty(ath.getTakeBackDT()) == false)
+			{
+				int mydt = Integer.parseInt(todata);
+				int nodt = Integer.parseInt(LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd")));
+				if (mydt > nodt)
+				{
+					ps.SQL = "SELECT count(WorkID) as Num FROM WF_GenerWorkerlist WHERE IsPass=0 AND FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "WorkID AND FK_Emp = '"+ ath.getAuther() + "'";
+					ps.clear();
+					ps.Add("FK_Node", this.getHisNode().getNodeID());
+					ps.Add("WorkID", this.getWorkID());
+					int num = DBAccess.RunSQLReturnValInt(ps,0);
+					if (num > 0) {
+						ps.SQL = "UPDATE WF_GenerWorkerlist SET IsPass=1,IsRead=1  WHERE WorkID=" + dbStr + "WorkID AND  FK_Emp='" + ath.getAuther() + "' AND FK_Node=" + dbStr + "FK_Node";
+						ps.clear();
+						ps.Add("FK_Node", this.getHisNode().getNodeID());
+						ps.Add("WorkID", this.getWorkID());
+						DBAccess.RunSQL(ps);
+					}
+
+				}
+			}
+		}
 
 			///#region 2014-08-02 删除了其他人员的待办，增加了 IsPass=0 参数.
 		if (this.town != null && this.town.getHisNode().getNodeID() == this.getHisNode().getNodeID())
@@ -2212,7 +2324,7 @@ public class WorkNode
 			//ps.SQL = "DELETE FROM WF_GenerWorkerlist WHERE IsPass=0 AND FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "WorkID AND FK_Emp <> " + dbStr + "FK_Emp";
 			//ps.Clear();
 			//ps.Add("FK_Node", this.Hisnode.getNodeID());
-			//ps.Add("WorkID", this.WorkID);
+			//ps.Add("WorkID", this.getWorkID());
 			//ps.Add("FK_Emp", this.Execer);
 			//DBAccess.RunSQL(ps);
 		}
@@ -3112,7 +3224,7 @@ public class WorkNode
 		current_gwls = this.Func_GenerWorkerLists(town);
 
 		//删除当前工作人员给每个子线程增加的GenerWorkerlist数据
-		//current_gwls.Delete(GenerWorkerListAttr.FK_Node, this.Hisnode.getNodeID(), GenerWorkerListAttr.FID, this.WorkID); //首先清除.
+		//current_gwls.Delete(GenerWorkerListAttr.FK_Node, this.Hisnode.getNodeID(), GenerWorkerListAttr.FID, this.getWorkID()); //首先清除.
 
 		//判断当前节点是否存在分合流信息（退回的原因）。
 		boolean IsHaveFH = false;
@@ -4661,7 +4773,7 @@ public class WorkNode
 
 				///#region 获得实体主键.
 			// 处理主键.
-			long pk = 0; // this.WorkID;
+			long pk = 0; // this.getWorkID();
 			switch (fn.getWhoIsPK())
 			{
 				case FID:
@@ -4776,7 +4888,7 @@ public class WorkNode
 
 				///#region 获得实体主键.
 			// 处理主键.
-			long pk = 0; // this.WorkID;
+			long pk = 0; // this.getWorkID();
 			switch (fn.getWhoIsPK())
 			{
 				case FID:
@@ -5047,7 +5159,7 @@ public class WorkNode
 						//获得当前节点的上传附件.
 						FrmAttachmentDBs dbs = bp.wf.CCFormAPI.GenerFrmAttachmentDBs(ath, String.valueOf(this.getWorkID()), ath.getMyPK(), this.getWorkID(), 0, 0, false);
 
-						//String sql = "SELECT MyPK,FileName FROM Sys_FrmAttachmentDB WHERE RefPKVal=" + this.WorkID + " AND FK_FrmAttachment='" + ath.getMyPK() + "' AND Rec!='" + bp.web.WebUser.getNo() + "'";
+						//String sql = "SELECT MyPK,FileName FROM Sys_FrmAttachmentDB WHERE RefPKVal=" + this.getWorkID() + " AND FK_FrmAttachment='" + ath.getMyPK() + "' AND Rec!='" + bp.web.WebUser.getNo() + "'";
 						//DataTable dt = DBAccess.RunSQLReturnTable(sql);
 						String errFileUnRead = "";
 						for (FrmAttachmentDB db : dbs.ToJavaList())
@@ -5073,7 +5185,7 @@ public class WorkNode
 							if (ath.getReadRole() == 2)
 							{
 								//AthUnReadLog log = new AthUnReadLog();
-								//log.setMyPK(this.WorkID + "_" + this.Hisnode.getNodeID() + "_" + WebUser.getNo());
+								//log.setMyPK(this.getWorkID() + "_" + this.Hisnode.getNodeID() + "_" + WebUser.getNo());
 								//log.Delete();
 
 								//log.FK_Emp = WebUser.getNo();
@@ -5085,7 +5197,7 @@ public class WorkNode
 								//log.NodeID = this.Hisnode.getNodeID();
 								//log.getFlowName() = this.HisFlow.Name;
 								//log.SendDT = DataType.getCurrentDateTime();
-								//log.setWorkID(this.WorkID;
+								//log.setWorkID(this.getWorkID();
 
 								//log.Insert(); //插入到数据库.
 
@@ -5261,7 +5373,7 @@ public class WorkNode
 			}
 
 			// 处理主键.
-			long pk = 0; // this.WorkID;
+			long pk = 0; // this.getWorkID();
 
 			switch (item.getWhoIsPK())
 			{
@@ -5387,7 +5499,7 @@ public class WorkNode
 			}
 
 			// 处理主键.
-			long pk = 0; // this.WorkID;
+			long pk = 0; // this.getWorkID();
 
 			switch (item.getWhoIsPK())
 			{
@@ -5576,6 +5688,69 @@ public class WorkNode
 		if (gwls.size() == 1)
 		{
 			return false; //让其向下执行,因为只有一个人,就没有顺序的问题.
+		}
+		int xzoRole = this.getHisNode().GetParaInt("XieZuoOverRole"); //协作完成规则
+		BigDecimal xzoRate = new BigDecimal(this.getHisNode().GetParaFloat("XieZuoOverRate")); //协作完成率
+		//审核组件的立场-完成率
+		if(xzoRole == 1){
+			//获取审核通过的审核立场的数据
+			int agreeCount = 0;
+			int noCount = 0;
+			for(GenerWorkerList gwl : gwls.ToJavaList()){
+				if(gwl.getEmpNo().equals(WebUser.getNo()) || gwl.getPassInt() == 1){
+					String fwcView = gwl.GetParaString("FWCView","");
+					if(DataType.IsNullOrEmpty(fwcView))
+						continue;
+					if(fwcView.equals("1"))
+						agreeCount++;
+					else
+						noCount++;
+				}
+			}
+			BigDecimal agreeRate = new BigDecimal(agreeCount).divide(new BigDecimal(gwls.size()),4,BigDecimal.ROUND_CEILING).multiply(new BigDecimal(100));
+			BigDecimal nodeRate =new BigDecimal(noCount).divide(new BigDecimal(gwls.size()),4,BigDecimal.ROUND_CEILING).multiply(new BigDecimal(100));
+			if(agreeRate.compareTo(xzoRate)>=0|| nodeRate.compareTo(new BigDecimal(100).subtract(xzoRate))>=0){
+				String huiqianNo = this.getHisGenerWorkFlow().getHuiQianZhuChiRen();
+				String huiqianName = this.getHisGenerWorkFlow().getHuiQianZhuChiRenName();
+
+				this.getHisGenerWorkFlow().setSender(huiqianNo + "," + huiqianName + ";");
+				this.getHisGenerWorkFlow().setTodoEmpsNum(1);
+				this.getHisGenerWorkFlow().setTodoEmps(getWebUser().getName() +";");
+				this.getHisGenerWorkFlow().setHuiQianTaskSta(HuiQianTaskSta.None);
+				return false;
+			}
+		}
+		//按照完成数
+		if(xzoRole == 2){
+			//获取完成数量
+			Entities ens = gwls.GetEntitiesByKey(GenerWorkerListAttr.IsPass,"1");
+			if(ens!=null){
+				BigDecimal passRate = new BigDecimal(ens.size()+1).divide(new BigDecimal(gwls.size()),4,BigDecimal.ROUND_CEILING).multiply(new BigDecimal(100));
+				if (xzoRate.compareTo(passRate) <= 0){
+					String huiqianNo = this.getHisGenerWorkFlow().getHuiQianZhuChiRen();
+					String huiqianName = this.getHisGenerWorkFlow().getHuiQianZhuChiRenName();
+
+					this.getHisGenerWorkFlow().setSender(huiqianNo + "," + huiqianName + ";");
+					this.getHisGenerWorkFlow().setTodoEmpsNum(1);
+					this.getHisGenerWorkFlow().setTodoEmps(getWebUser().getName() +";");
+					this.getHisGenerWorkFlow().setHuiQianTaskSta(HuiQianTaskSta.None);
+					return false;
+				}
+			}
+		}
+		//出现指定的人员
+		if(xzoRole == 3){
+			String emps = this.getHisNode().GetParaString("XieZuoOverRate");
+			if(DataType.IsNullOrEmpty(emps)==false && (","+emps+",").contains(","+WebUser.getNo()+",")==true){
+				String huiqianNo = this.getHisGenerWorkFlow().getHuiQianZhuChiRen();
+				String huiqianName = this.getHisGenerWorkFlow().getHuiQianZhuChiRenName();
+
+				this.getHisGenerWorkFlow().setSender(huiqianNo + "," + huiqianName + ";");
+				this.getHisGenerWorkFlow().setTodoEmpsNum(1);
+				this.getHisGenerWorkFlow().setTodoEmps(getWebUser().getName() +";");
+				this.getHisGenerWorkFlow().setHuiQianTaskSta(HuiQianTaskSta.None);
+				return false;
+			}
 		}
 
 		//查看是否我是最后一个？
@@ -7007,6 +7182,7 @@ public class WorkNode
 	}
 
 	public final SendReturnObjs NodeSend(Node jumpToNode, String jumpToEmp, boolean IsReturnNode) throws Exception {
+		this.setWFState();
 		//判断 guest 节点.
 		if (this.getHisNode().getItIsGuestNode())
 		{
@@ -7472,6 +7648,7 @@ public class WorkNode
 
 		// 启动事务,这里没有实现,在后面做的代码补偿.
 		//DBAccess.DoTransactionBegin();
+
 		try
 		{
 			if (this.getHisNode().getItIsStartNode())
@@ -7492,9 +7669,9 @@ public class WorkNode
 
 
 				///#region 处理退回的情况.
-			if (this.getHisGenerWorkFlow().getWFState() == WFState.ReturnSta)
+			if (this.getHisGenerWorkFlow().getWFState() == WFState.ReturnSta || this.getHisGenerWorkFlow().GetParaInt("WFState") == WFState.ReturnSta.getValue())
 			{
-
+				this.getHisGenerWorkFlow().SetPara("WFState","0");
 					///#region 当前节点是分流节点但是是子线程退回的节点,需要直接发送给子线程
 				if ((this.getHisNode().getHisRunModel() == RunModel.FL || this.getHisNode().getHisRunModel() == RunModel.FHL) && this.getHisGenerWorkFlow().getFID() != 0 && this.JumpToNode == null)
 				{
@@ -7595,6 +7772,7 @@ public class WorkNode
 					//设置当前的流程所有的用时.
 					this.rptGe.setFlowDaySpan(DataType.GeTimeLimits(this.rptGe.GetValStringByKey(GERptAttr.FlowStartRDT), DataType.getCurrentDateTime()));
 					this.rptGe.Update();
+					CC(this.getHisNode());
 
 					return this.HisMsgObjs;
 				}
@@ -7649,6 +7827,7 @@ public class WorkNode
 							//设置当前的流程所有的用时.
 							this.rptGe.setFlowDaySpan(DataType.GeTimeLimits(this.rptGe.GetValStringByKey(GERptAttr.FlowStartRDT), DataType.getCurrentDateTime()));
 							this.rptGe.Update();
+							CC(this.getHisNode());
 							return this.HisMsgObjs;
 						}
 					}
@@ -7678,6 +7857,7 @@ public class WorkNode
 							//设置当前的流程所有的用时.
 							this.rptGe.setFlowDaySpan(DataType.GeTimeLimits(this.rptGe.GetValStringByKey(GERptAttr.FlowStartRDT), DataType.getCurrentDateTime()));
 							this.rptGe.Update();
+							CC(this.getHisNode());
 							return this.HisMsgObjs;
 						}
 					}
@@ -7886,7 +8066,7 @@ public class WorkNode
 			}
 
 
-				///#region 2019-09-25 计算未来处理人.
+			///#region 2019-09-25 计算未来处理人.
 			if (this.getHisNode().getItIsStartNode() == true && this.getHisFlow().getItIsFullSA() == true)
 			{
 				if(DataType.IsNullOrEmpty(this.JumpToEmp)) {
@@ -7897,8 +8077,17 @@ public class WorkNode
 					this.getHisGenerWorkFlow().SetPara("SADataVer", this.getHisFlow().GetParaString("SADataVer"));
 				}
 			}
-
-				///#endregion 计算未来处理人.
+			///#region 不是开始节点，流程创建数据版本后重新计算未来处理人
+			if (this.getHisFlow().getItIsFullSA() == true && this.getHisNode().getItIsStartNode() == false) {
+				//判断是否需要重新计算？根据版本号。
+				if (this.getHisGenerWorkFlow().GetParaString("SADataVer").equals(this.getHisFlow().GetParaString("SADataVer")) == false) {
+					FullSA sa = new FullSA();
+					sa.DoIt2023(this); //设置重新计算接收人方向.
+					this.getHisGenerWorkFlow().SetPara("SADataVer", this.getHisGenerWorkFlow().GetParaString("SADataVer"));
+				}
+			}
+			///#endregion 不是开始节点，流程创建数据版本后重新计算未来处理人
+			///#endregion 计算未来处理人.
 
 
 				///#region 2019-09-25 计算业务字段存储到 wf_generworkflow atpara字段里，用于显示待办信息.
@@ -7978,6 +8167,7 @@ public class WorkNode
 			this.rptGe.setFlowDaySpan(DataType.GeTimeLimits(this.getHisGenerWorkFlow().getRDT()));
 			this.rptGe.setFlowEndNode(this.getHisGenerWorkFlow().getNodeID());
 			long fid = this.rptGe.getFID();
+			this.rptGe.setTitle(this.getHisGenerWorkFlow().getTitle());
 			this.rptGe.Update();
 
 				///#endregion 第二步: 5*5 的方式处理不同的发送情况.
@@ -8250,7 +8440,7 @@ public class WorkNode
 
 			Log.DebugWriteError(Arrays.toString(ex.getStackTrace()));
 
-			throw new RuntimeException(ex.getMessage() + " StackTrace=" + ex.getStackTrace()[0].toString());
+			throw new RuntimeException(ex.getMessage());
 			//throw new Exception(ex.Message + "  tech@info:" + ex.getStackTrace());
 		}
 	}
@@ -8759,7 +8949,7 @@ public class WorkNode
 			if (this.getHisNode().getItIsStartNode())
 			{
 				ps = new Paras();
-				ps.SQL = "UPDATE " + this.getHisFlow().getPTable() + " SET WFState=" + WFState.Runing.getValue() + " WHERE OID=" + dbStr + "OID ";
+				ps.SQL = "UPDATE " + this.getHisFlow().getPTable() + " SET WFState=" + _WFState.getValue() + " WHERE OID=" + dbStr + "OID ";
 				ps.Add(GERptAttr.OID, this.getWorkID());
 				DBAccess.RunSQL(ps);
 				//  this.HisWork.Update(GERptAttr.WFState, (int)WFState.Runing);
@@ -8850,7 +9040,7 @@ public class WorkNode
 				/* 如果这两项其中有一项有变化。*/
 				gwf.setNodeID(this.getHisNode().getNodeID());
 				gwf.setNodeName(this.getHisNode().getName());
-				gwf.setWFState(WFState.Runing);
+				gwf.setWFState(_WFState);
 
 				//设置他的旧发送人.
 				if (DataType.IsNullOrEmpty(oldSender) == false)
@@ -9749,7 +9939,7 @@ public class WorkNode
 	public final String GenerWhySendToThem(int fNodeID, int toNodeID)
 	{
 		return "";
-		//return "@<a href='WhySendToThem.aspx?NodeID=" + fNodeID + "&ToNodeID=" + toNodeID + "&WorkID=" + this.WorkID + "' target=_blank >" + this.ToE("WN20", "为什么要发送给他们？") + "</a>";
+		//return "@<a href='WhySendToThem.aspx?NodeID=" + fNodeID + "&ToNodeID=" + toNodeID + "&WorkID=" + this.getWorkID() + "' target=_blank >" + this.ToE("WN20", "为什么要发送给他们？") + "</a>";
 	}
 	/**
 	 工作流程ID

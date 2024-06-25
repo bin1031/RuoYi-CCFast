@@ -1,1 +1,0 @@
-var r=Object.defineProperty;var w=(c,a,o)=>a in c?r(c,a,{enumerable:!0,configurable:!0,writable:!0,value:o}):c[a]=o;var t=(c,a,o)=>(w(c,typeof a!="symbol"?a+"":a,o),o);class B{}t(B,"Location","Location"),t(B,"DocWord","DocWord"),t(B,"FlowBBS","FlowBBS"),t(B,"Map","Map");export{B as ComponentsFieldList};

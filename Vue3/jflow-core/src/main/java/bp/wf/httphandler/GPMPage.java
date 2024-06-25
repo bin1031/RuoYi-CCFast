@@ -1883,6 +1883,9 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
        dtDept.Rows.stream().forEach(i->{
             String deptID=i.getValue(0).toString();
 			String parentID=i.getValue(2).toString();
+			if(deptID.equals("") &&parentID.equals("")){
+				return;
+			}
 			if(deptID.equals(parentID)){
 				estr.append("部门数据错误：第").append(num.intValue()).append("行 部门ID和父ID不能相等;");
 			}
@@ -1916,6 +1919,9 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 			String deptID=i.getValue(2).toString();
 			String stationName=i.getValue(3).toString();
 			String orgNo=i.getValue(7).toString();
+			if(empID.equals("") &&deptID.equals("")){
+				return;
+			}
 			if(empID.equals("admin")){
 				num.getAndIncrement();
 				return;
@@ -1924,13 +1930,13 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 					j.getValue(0).toString().equals(empID)
 			).collect(Collectors.toList());
 			if(drc.size()>1 ){
-				estr.append("人员数据错误：第").append(num.intValue()).append("行 人员ID不唯一;");
+				estr.append("人员数据错误：第").append(num.intValue()).append("行,"+empID+" 人员ID不唯一;");
 			}
 			drc= dtDept.Rows.stream().filter(j->
-					(","+deptID+",").contains(j.getValue(0).toString())
+					(","+deptID+",").contains(","+j.getValue(0).toString()+",")
 			).collect(Collectors.toList());
 			if(drc==null || drc.size()==0 || drc.size()<deptID.split(",").length){
-				estr.append("人员数据错误：第").append(num.intValue()).append("行 部门ID不存在;");
+				estr.append("人员数据错误：第").append(num.intValue()).append("行, "+deptID+"部门ID不存在;");
 			}
 			//岗位可以空
             if(stationName==null ||stationName.equals("")){
@@ -1947,7 +1953,7 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 							stations.toString().contains(j.getValue(0).toString())
 			).collect(Collectors.toList());
 			if(drc==null || drc.size()==0){
-				estr.append("人员数据错误：第").append(num.intValue()).append("行 岗位不存在;");
+				estr.append("人员数据错误：第").append(num.intValue()).append("行,"+stations.toString()+" 岗位不存在;");
 			}
 			num.getAndIncrement();
 		});
@@ -1961,11 +1967,18 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 		StringBuilder ss=new StringBuilder(",");
 		dtStationType.Rows.stream().forEach(i->{
 			String type=i.getValue(0).toString();
+			if(type.equals("") ){
+				return;
+			}
 			ss.append(type).append(",");
 		});
 		//检测岗位类型是否存在
 		dtStation.Rows.stream().forEach(i->{
 			String type=i.getValue(1).toString();
+			String name=i.getValue(0).toString();
+			if(type.equals("") && name.equals("")){
+				return;
+			}
 			if(!ss.toString().contains(type)){
 				estr.append("岗位数据错误：第").append(num.intValue()).append("行 岗位类型不存在;");
 			}
@@ -2182,5 +2195,308 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 		DBAccess.RunSQLs(sql.toString());
 
 	}
+	//集团版组织结构导入，更新或追加
+	public final String Template_SaveGroupIncByAppend() throws Exception {
+//获取数据
+		if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.GroupInc) {
+			return "err@必须是集团模式才能使用此接口导入组织结构.";
+		}
 
+		if(WebUser.getIsAdmin() == false){
+			return "err@必须是管理员账号才可以导入组织.";
+		}
+
+		HttpServletRequest request = getRequest();
+		String contentType = request.getContentType();
+		if (contentType == null || contentType.indexOf("multipart/form-data") == -1) {
+			throw new RuntimeException("ContentType不符合要求[ContentType=" + contentType + "]");
+		}
+
+		MultipartHttpServletRequest mrequest = CommonFileUtils.getMultipartHttpServletRequest(request);
+		MultipartFile requestFile = mrequest.getFile("file");
+		if (requestFile == null) {
+			return "err@没有获取到文件.";
+		}
+		String ext = ".xls";
+		String fileNmae = requestFile.getOriginalFilename();
+		if(fileNmae.endsWith(".xlsx"))
+			ext = ".xlsx";
+		//设置文件名
+		String fileNewName = DataType.getCurrentDateByFormart("yyyyMMddHHmmss") + ext;
+		String filePath =  SystemConfig.getPathOfTemp() +  fileNewName;
+		File tempFile = new File(filePath);
+		CommonFileUtils.upload(request, "file", tempFile);
+		//region 获得数据源.
+		List sheetNameList = Arrays.asList(DBLoad.GenerTableNames(filePath));
+		if (sheetNameList.size() < 5
+				|| sheetNameList.contains("组织") == false
+				|| sheetNameList.contains("部门") == false
+				|| sheetNameList.contains("岗位") == false
+				|| sheetNameList.contains("人员") == false
+				|| sheetNameList.contains("岗位类型") == false)
+		{
+			return "err@excel不符合要求，需要包含Sheet(组织、部门、人员、岗位、岗位类型).";
+		}
+		//获得组织数据.
+		DataTable dtOrg = DBLoad.ReadExcelFileToDataTable(filePath, sheetNameList.indexOf("组织"));
+		//获得部门数据.
+		DataTable dtDept = DBLoad.ReadExcelFileToDataTable(filePath, sheetNameList.indexOf("部门"));
+		//获得人员数据.
+		DataTable dtEmp = DBLoad.ReadExcelFileToDataTable(filePath, sheetNameList.indexOf("人员"));
+		//获得岗位数据.
+		DataTable dtStation = DBLoad.ReadExcelFileToDataTable(filePath, sheetNameList.indexOf("岗位"));
+		//获得岗位类型数据.
+		DataTable dtStationType = DBLoad.ReadExcelFileToDataTable(filePath, sheetNameList.indexOf("岗位类型"));
+		//追加时组织、岗位、岗位类型可以为空
+		if ( dtDept==null && dtEmp==null && dtStation==null || (dtDept.Rows.size()<=0 && dtEmp.Rows.size()<=0 && dtStation.Rows.size()<=0)) {
+			return "err@部门、人员、岗位必须都要有一个sheet有追加数据";
+		}
+
+		//数据操作
+		try {
+			//数据操作顺序
+//			1.组织：			port_org  port_orgadmin
+//			2.岗位：			port_station  port_stationtype
+//			3.部门：			port_dept
+//			4.人员：			port_emp
+//			5.人员  部门：	port_deptemp port_deptempstation
+//			业务：
+//			  1）人员数据中：  多个部门用英文逗号分隔（第一个部门为主部门）,
+//			  2）人员数据中：  部门下的多个岗位用英文逗号分隔，不同部门的岗位用英文分号分隔
+//	          根据以上2点，数据插入到以下2个表中
+//	          port_deptemp        （人员和部门是一对多的情况，部门下的岗位用逗号分隔）
+//	          port_deptempstation  （部门和岗位是一对多的情况）
+
+			/*************组织数据处理*************************/
+			for (DataRow dr : dtOrg.Rows)
+			{
+				try {
+					if (dr == null || dr.getValue(0).toString().equals("")) {
+						continue;
+					}
+					Org org = new Org();
+					org.setNo(dr.getValue(0).toString());
+					if(org.RetrieveFromDBSources()> 0 ){
+						org.setName(dr.getValue(1).toString());
+						org.setAdminer(dr.getValue(2).toString());
+						org.setAdminerName(dr.getValue(3).toString());
+						org.Update();
+					}else {
+						org.setName(dr.getValue(1).toString());
+						org.setAdminer(dr.getValue(2).toString());
+						org.setAdminerName(dr.getValue(3).toString());
+						org.Insert();
+					}
+					String Admine = dr.getValue(2).toString();
+					String AdmineName = dr.getValue(3).toString();
+					String[] arr = Admine.split(",");
+					for (int i = 0; i < arr.length; i++) {
+						OrgAdminer oad = new OrgAdminer();
+						oad.setMyPK(org.getNo() + "_" + arr[i]);
+						if(oad.RetrieveFromDBSources()> 0 ){
+							oad.setOrgNo(org.getNo());
+							oad.setEmpNo(arr[i]);
+							oad.setEmpName(AdmineName.split(",")[i]);
+							oad.Update();
+						}else {
+							oad.setOrgNo(org.getNo());
+							oad.setEmpNo(arr[i]);
+							oad.setEmpName(AdmineName.split(",")[i]);
+							oad.Insert();
+						}
+					}
+				}catch (Exception e){
+					e.printStackTrace();
+				}
+			}
+
+			/*************岗位数据处理*************************/
+			for (int i=0;i<dtStationType.Rows.size();i++)
+			{
+				try {
+					DataRow dr = dtStationType.Rows.get(i);
+					if (dr == null || dr.getValue(0).toString().equals("")) {
+						continue;
+					}
+					String stationTypeName = dr.getValue(0).toString();
+					String orgNo = dr.getValue(1).toString();
+
+					StationType st = new StationType();
+					String sql ="select count(*)  from port_stationtype where name = '"+stationTypeName+"' and orgno ='"+orgNo+"'";
+					int count=DBAccess.RunSQLReturnValInt(sql);
+					if(count >0 ){
+						st.setOrgNo(orgNo);
+						st.setName(stationTypeName);
+						st.Update();
+					}else {
+						st.setNo(DBAccess.GenerGUID());
+						st.setOrgNo(orgNo);
+						st.setName(stationTypeName);
+						st.Insert();
+					}
+				}catch (Exception e){
+					e.printStackTrace();
+				}
+			}
+			for (int i=0;i<dtStation.Rows.size();i++)
+			{
+				try {
+					DataRow dr = dtStation.Rows.get(i);
+					if (dr == null || dr.getValue(0).toString().equals("")) {
+						continue;
+					}
+					String stationName = dr.getValue(0).toString();
+					String stationTypeName = dr.getValue(1).toString();
+					String orgNo = dr.getValue(2).toString();
+					Station st = new Station();
+
+					String sql ="select no  from port_stationtype where name = '"+stationTypeName+"' and orgno ='"+orgNo+"'";
+					String fkStationType = DBAccess.RunSQLReturnString(sql);
+
+					String sqlStation ="select count(*)  from port_station where name = '"+stationName+"' and orgno ='"+orgNo+"'";
+					int count=DBAccess.RunSQLReturnValInt(sqlStation);
+					if(count >0 ){
+						st.setOrgNo(orgNo);
+						st.setName(stationName);
+						st.setFKStationType(fkStationType);
+						st.Update();
+					}else {
+						st.setNo(DBAccess.GenerGUID());
+						st.setOrgNo(orgNo);
+						st.setName(stationName);
+						st.setFKStationType(fkStationType);
+						st.Insert();
+					}
+				}catch(Exception es){
+					es.printStackTrace();
+				}
+			}
+
+			/*************部门数据处理*************************/
+			for (int i=0;i<dtDept.Rows.size();i++)
+			{
+				try{
+					DataRow dr=dtDept.Rows.get(i);
+					if(dr==null || dr.getValue(0).toString().equals("")){
+						continue;
+					}
+					Dept dept=new Dept();
+					dept.setNo(dr.getValue(0).toString());
+					if(dept.RetrieveFromDBSources()> 0 ){
+						dept.setOrgNo(dr.getValue(3).toString());
+						dept.setName(dr.getValue(1).toString());
+						dept.setParentNo(dr.getValue(2).toString());
+						dept.setLeader(dr.getValue(4).toString());
+						dept.Update();
+					}else{
+						dept.setOrgNo(dr.getValue(3).toString());
+						dept.setName(dr.getValue(1).toString());
+						dept.setParentNo(dr.getValue(2).toString());
+						dept.setLeader(dr.getValue(4).toString());
+						dept.Insert();
+					}
+
+				}catch (Exception e){
+					e.printStackTrace();;
+				}
+			}
+
+			/*************人员数据处理*************************/
+			//人员表数据插入
+			for (DataRow dr : dtEmp.Rows)
+			{
+				try {
+					if (dr == null || dr.getValue(0).toString().equals("")) {
+						continue;
+					}
+					String[] depts = dr.getValue(2).toString().split(",");
+					String[] stations = new String[]{};
+					if(!DataType.IsNullOrEmpty(dr.getValue(3).toString().trim())){
+						stations= dr.getValue(3).toString().split(";");
+					}
+
+					String OrgNo = dr.getValue(7).toString();
+					Emp em = new Emp();
+					em.setNo(dr.getValue(0).toString());
+					if(em.RetrieveFromDBSources()> 0 ){
+						em.setOrgNo(OrgNo);
+						em.setName(dr.getValue(1).toString());
+						em.setEmail(dr.getValue(5).toString());
+						em.setTel(dr.getValue(4).toString());
+						//首部门
+						em.setDeptNo(depts[0]);
+						em.SetValByKey("Leader", dr.getValue(6).toString());
+						em.Update();
+					}else{
+						em.setOrgNo(OrgNo);
+						em.setName(dr.getValue(1).toString());
+						em.setEmail(dr.getValue(5).toString());
+						em.setTel(dr.getValue(4).toString());
+						//首部门
+						em.setDeptNo(depts[0]);
+						em.SetValByKey("Leader", dr.getValue(6).toString());
+						em.Insert();
+					}
+
+					DBAccess.RunSQL("DELETE FROM Port_DeptEmp WHERE FK_Emp='" + dr.getValue(0).toString() + "' AND FK_Dept='"+depts[0]+"' AND OrgNo='" + OrgNo + "'");
+					DBAccess.RunSQL("DELETE FROM Port_DeptEmpStation WHERE FK_Emp='" + dr.getValue(0).toString() + "' AND FK_Dept='"+depts[0]+"' AND OrgNo='" + OrgNo + "'");
+
+					//部门人员表数据插入
+					for (int i = 0; i < depts.length; i++) {
+						String str = depts[i];
+						if (str == null || str.equals("")) {
+							continue;
+						}
+						DeptEmp demp = new DeptEmp();
+						demp.setMyPK(str + "_" + em.getNo());
+
+						demp.SetValByKey("FK_Dept", str);
+						demp.SetValByKey("FK_Emp", em.getNo());
+						//获取部门对应的组织和名称
+						String sqlDept ="select name  from port_dept where no = '"+str+"' and orgno ='"+OrgNo+"'";
+						String deptName = DBAccess.RunSQLReturnString(sqlDept);
+
+						demp.setOrgNo(OrgNo);
+						demp.setDeptName(deptName);
+
+						String sno="";
+						String snoT="";
+						for (int j = 0; j < stations.length; j++) {
+							String sql ="select no  from port_station where name = '"+stations[j]+"' and orgno ='"+OrgNo+"'";
+							String stationNo = DBAccess.RunSQLReturnString(sql);
+							sno += stationNo + ",";
+							snoT += stations[j] + ",";
+						}
+						demp.setStationNoT(snoT.equals("") ? snoT : snoT.substring(0, snoT.length() - 1));
+						demp.setStationNo(sno.equals("") ? sno : sno.substring(0, sno.length() - 1));
+						demp.Insert();
+						//部门人员岗位表数据插入
+						if(!DataType.IsNullOrEmpty(sno)){
+							for (int g = 0; g < sno.split(",").length; g++) {
+								String sindex = sno.split(",")[g];
+								if (sindex == null || sindex.equals("")) {
+									continue;
+								}
+								DeptEmpStation demps = new DeptEmpStation();
+								demps.setMyPK(str + "_" + em.getNo() + "_" + sindex);
+								demps.setDeptNo(str);
+								demps.setOrgNo(demp.getOrgNo());
+								demps.setStationNo(sindex);
+								demps.setEmpNo(em.getNo());
+								demps.Insert();
+							}
+						}
+					}
+				}catch (Exception e){
+					e.printStackTrace();
+				}
+			}
+		}catch (Exception e){
+			e.printStackTrace();
+			return "info@导入失败:" + e.getMessage();
+		}
+		//删除临时文件
+		tempFile.delete();
+		return "执行完成";
+	}
 }

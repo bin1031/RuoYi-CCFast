@@ -26,7 +26,7 @@ public class ClassFactory {
 	 * @return bp.sys.EventBase
 	 */
 	public static bp.sys.base.EventBase GetEventBase(String className) {
-		className = bp.sys.base.Glo.DealClassEntityName(className);
+		//className = bp.sys.base.Glo.DealClassEntityName(className);
 		if (Htable_Evbase == null || Htable_Evbase.isEmpty()) {
 			Htable_Evbase = new Hashtable();
 			String cl = "bp.sys.base.EventBase";

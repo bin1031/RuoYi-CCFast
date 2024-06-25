@@ -241,16 +241,16 @@ public class CCFlowAPI
 			boolean isHaveSubFlow = false;
 
 				///#region 没有审核组件分组就增加上审核组件分组.
-			if (nd.getNodeFrmID().equals("ND" + nd.getNodeID()) == true || flow.getFlowDevModel() == FlowDevModel.JiJian || (nd.getHisFormType() == NodeFormType.RefOneFrmTree && DataType.IsNullOrEmpty(frmNode.getMyPK()) == false))
+			if (nd.getNodeFrmID().equals("ND" + nd.getNodeID()) == true || nd.getHisFormType() == NodeFormType.RefNodeFrm || flow.getFlowDevModel() == FlowDevModel.JiJian || (nd.getHisFormType() == NodeFormType.RefOneFrmTree && DataType.IsNullOrEmpty(frmNode.getMyPK()) == false))
 			{
 				boolean isHaveFWC = false;
 				//绑定表单库中的表单
-				if ((DataType.IsNullOrEmpty(frmNode.getMyPK()) == false && frmNode.isEnableFWC() != FrmWorkCheckSta.Disable) || ((nd.getNodeFrmID().equals("ND" + nd.getNodeID()) || flow.getFlowDevModel() == FlowDevModel.JiJian) && nd.getFrmWorkCheckSta() != FrmWorkCheckSta.Disable))
+				if ((DataType.IsNullOrEmpty(frmNode.getMyPK()) == false && frmNode.isEnableFWC() != FrmWorkCheckSta.Disable) || ((nd.getNodeFrmID().equals("ND" + nd.getNodeID()) ||  nd.getHisFormType() == NodeFormType.RefNodeFrm || flow.getFlowDevModel() == FlowDevModel.JiJian) && nd.getFrmWorkCheckSta() != FrmWorkCheckSta.Disable))
 				{
 					isHaveFWC = true;
 				}
 
-				if ((nd.getFormType() == NodeFormType.FoolForm || frmNode.getHisFrmType() == FrmType.FoolForm) && isHaveFWC == true)
+				if ((nd.getFormType() == NodeFormType.FoolForm ||  nd.getHisFormType() == NodeFormType.RefNodeFrm || frmNode.getHisFrmType() == FrmType.FoolForm) && isHaveFWC == true)
 				{
 					//判断是否是经典表单，如果是，就要判断该经典表单是否有审核组件groupfield ,没有的话就增加上.
 					DataTable gf = myds.GetTableByName("Sys_GroupField");
@@ -1256,7 +1256,7 @@ public class CCFlowAPI
 			drMsg.setValue("Title", "拒绝挂起信息");
 			for (DataRow item : dtRejectHungup.Rows)
 			{
-				drMsg.setValue("Msg", drMsg.get("Msg") + "<hr/> " + item.get(0).toString());
+				drMsg.setValue("Msg", drMsg.getValue("Msg") + "<hr/> " + item.getValue(0).toString());
 			}
 			dtAlert.Rows.add(drMsg);
 		}

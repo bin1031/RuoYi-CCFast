@@ -2806,7 +2806,7 @@ public abstract class Entity extends EnObj implements Serializable
 		}
 		catch (RuntimeException ex)
 		{
-			
+
 			if (ex.getMessage().contains("列名") || ex.getMessage().contains("将截断字符串")
 					|| ex.getMessage().contains("缺少") || ex.getMessage().contains("的值太大")
 					|| ex.getMessage().contains("Parameter not found"))
@@ -4205,7 +4205,7 @@ public abstract class Entity extends EnObj implements Serializable
 					DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " FLOAT (11,2) DEFAULT '" + attr.getDefaultVal() + "' NULL COMMENT '" + attr.getDesc() + "'");
 					break;
 				case DataType.AppMoney:
-					DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " DECIMAL (20,4) DEFAULT '" + attr.getDefaultVal() + "' NULL COMMENT '" + attr.getDesc() + "'");
+					DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " DECIMAL (20,"+attr.getDefaultDecimalLen()+") DEFAULT '" + attr.getDefaultVal() + "' NULL COMMENT '" + attr.getDesc() + "'");
 					break;
 				case DataType.AppDouble:
 					DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " DOUBLE DEFAULT '" + attr.getDefaultVal() + "' NULL COMMENT '" + attr.getDesc() + "'");
@@ -4259,7 +4259,7 @@ public abstract class Entity extends EnObj implements Serializable
 			}
 			if(attr.getMyDataType() == DataType.AppMoney ){
 				if(dc.DataType != Float.class){
-					DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " MODIFY " + attr.getField() + " DECIMAL (20,4) DEFAULT '" + attr.getDefaultVal() + "' NULL COMMENT '" + attr.getDesc() + "'");
+					DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " MODIFY " + attr.getField() + " DECIMAL (20,"+attr.getDefaultDecimalLen()+") DEFAULT '" + attr.getDefaultVal() + "' NULL COMMENT '" + attr.getDesc() + "'");
 				}
 				continue;
 			}

@@ -637,7 +637,10 @@ public class Selector extends Entity
 			ds.Tables.add(dt);
 
 			// 如果当前的节点不是开始节点， 从轨迹里面查询。
-			sql = "SELECT DISTINCT b." + bp.sys.base.Glo.getUserNo() + ",b.Name,b.FK_Dept   FROM Port_DeptEmpStation a,Port_Emp b  WHERE FK_Station IN " + "( SELECT FK_Station FROM WF_NodeStation WHERE FK_Node=" + nodeID + ") " + "AND a.FK_Dept IN (SELECT ParentNo FROM Port_Dept WHERE No IN (SELECT FK_DEPT FROM WF_GenerWorkerlist WHERE WorkID=" + workID + "))" + " AND a.FK_Emp = b." + bp.sys.base.Glo.getUserNo() + " ";
+			sql = "SELECT DISTINCT b." + bp.sys.base.Glo.getUserNo() + ",b.Name,b.FK_Dept   FROM Port_DeptEmpStation a," +
+					"Port_Emp b  WHERE FK_Station IN " + "( SELECT FK_Station FROM WF_NodeStation WHERE FK_Node=" + nodeID + ") " +
+					"AND a.FK_Dept IN (SELECT ParentNo FROM Port_Dept WHERE No IN (SELECT FK_DEPT FROM WF_GenerWorkerlist WHERE WorkID=" +
+					workID + "))" + " AND a.FK_Emp = b." + bp.sys.base.Glo.getUserNoWhitOutAS() + " ";
 			sql += " ORDER BY b.No ";
 
 			dtEmp = DBAccess.RunSQLReturnTable(sql);

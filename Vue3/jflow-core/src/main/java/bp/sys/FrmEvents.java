@@ -11,34 +11,34 @@ import net.sf.json.JSONObject;
 
 import java.util.*;
 
-/** 
+/**
  事件
 */
 public class FrmEvents extends EntitiesMyPK
 {
-	/** 
+	/**
 	 执行事件
-	 
+
 	 @param dotype 执行类型
 	 @param en 数据实体
 	 @return null 没有事件，其他为执行了事件。
 	*/
 	public final String DoEventNode(String dotype, Entity en) throws Exception {
-		// return null; // 2019-08-27 取消节点事件 zl 
+		// return null; // 2019-08-27 取消节点事件 zl
 		return DoEventNode(dotype, en, null);
 	}
-	/** 
+	/**
 	 执行事件
-	 
+
 	 @param dotype 执行类型
 	 @param en 数据实体
 	 @param atPara 参数
 	 @return null 没有事件，其他为执行了事件。
-	 
+
 	 不再使用节点事件 2019-08-27 zl
 	 原调用点有两处：（1）FrmEvent.cs 中的DoEventNode()； （2）Flow.cs中的DoFlowEventEntity()方法中，3973行 fes.DoEventNode(doType, en, atPara)。
 	 现在都已经取消调用
-	 
+
 	*/
 	public final String DoEventNode(String dotype, Entity en, String atPara) throws Exception {
 		if (this.size()== 0)
@@ -61,13 +61,13 @@ public class FrmEvents extends EntitiesMyPK
 		}
 	}
 
-	/** 
+	/**
 	 执行事件，事件标记是 EventList.
-	 
+
 	 @param dotype 执行类型
 	 @param en 数据实体
 	 @param atPara 特殊的参数格式@key=value 方式.
-	 @return 
+	 @return
 	*/
 	private String _DoEventNode(String dotype, Entity en, String atPara) throws Exception {
 		if (this.size()== 0)
@@ -486,7 +486,13 @@ public class FrmEvents extends EntitiesMyPK
 				}
 				catch (RuntimeException ex)
 				{
-					throw new RuntimeException("@执行事件(" + ev.getTitle() + ")期间出现错误:" + ex.getMessage());
+					//增加判断，可自定义事件返回信息
+					if(DataType.IsNullOrEmpty(ex.getMessage())) {
+						throw new RuntimeException("@执行事件(" + ev.getTitle() + ")期间出现错误:" + ex.getMessage());
+					}
+					else{
+						throw new RuntimeException("@"+ex.getMessage());
+					}
 				}
 			case WebApi:
 				try
@@ -605,20 +611,35 @@ public class FrmEvents extends EntitiesMyPK
 				}
 			case SFProcedure:
 				///#endregion 自定义存储过程
-				return "";
+				String doDoc = nev.getDoDoc();
+				SFProcedure pro = new SFProcedure();
+				pro.setNo(doDoc);
+				if(pro.RetrieveFromDBSources()!=0){
+					Hashtable ht = en.getRow();
+					if (atPara != null){
+						AtPara ap = new AtPara(atPara);
+						for (String s : ap.getHisHT().keySet())
+						{
+							if(ht.containsKey(s) == false)
+								ht.put(s,ap.GetValStrByKey(s));
+						}
+					}
+					return pro.Exec(ht);
+				}
+				throw new RuntimeException("@自定义过程[" + doDoc+"]信息丢失,请联系管理员");
 			default:
 				throw new RuntimeException("@no such way." + nev.getHisDoType().toString());
 		}
 	}
-	/** 
+	/**
 	 事件
 	*/
 	public FrmEvents()
 	{
 	}
-	/** 
+	/**
 	 事件
-	 
+
 	 @param fk_MapData FK_MapData
 	*/
 	public FrmEvents(String fk_MapData) throws Exception {
@@ -626,9 +647,9 @@ public class FrmEvents extends EntitiesMyPK
 		qo.AddWhere(FrmEventAttr.FrmID, fk_MapData);
 		qo.DoQuery();
 	}
-	/** 
+	/**
 	 事件
-	 
+
 	 @param nodeID 按节点ID查询
 	*/
 	public FrmEvents(int nodeID) throws Exception {
@@ -648,8 +669,8 @@ public class FrmEvents extends EntitiesMyPK
 		qo.DoQuery();
 	}
 
-	/** 
-	 得到它的 Entity 
+	/**
+	 得到它的 Entity
 	*/
 	@Override
 	public Entity getNewEntity()
@@ -659,18 +680,18 @@ public class FrmEvents extends EntitiesMyPK
 
 
 		///#region 为了适应自动翻译成java的需要,把实体转换成List.
-	/** 
+	/**
 	 转化成 java list,C#不能调用.
-	 
+
 	 @return List
 	*/
 	public final java.util.List<FrmEvent> ToJavaList()
 	{
 		return (java.util.List<FrmEvent>)(Object)this;
 	}
-	/** 
+	/**
 	 转化成list
-	 
+
 	 @return List
 	*/
 	public final ArrayList<FrmEvent> Tolist()

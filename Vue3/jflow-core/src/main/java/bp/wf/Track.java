@@ -575,7 +575,7 @@ public class Track extends bp.en.Entity
 				//t.FrmDB = this.HisWork.ToJson();
 			}
 
-			//  DBAccess.SaveBigTextToDB(this.FrmDB, ptable, "MyPK", this.MyPK, "FrmDB");
+			DBAccess.SaveBigTextToDB(this.FrmDB, ptable, "MyPK", String.valueOf(mypk), "FrmDB");
 		}
 
 			///#endregion 增加.

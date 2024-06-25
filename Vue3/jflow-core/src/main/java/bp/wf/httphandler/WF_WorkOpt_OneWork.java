@@ -632,7 +632,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
         String url = "";
 		/*if (flow.IsFrmEnable == true)
 		{
-		    
+
 		    Node nd = new Node(nodeID);
 		    url = "../../MyView.htm?" + paras;
 		    if ((nd.getHisFormType() == NodeFormType.SDKForm || nd.getHisFormType() == NodeFormType.SelfForm))
@@ -968,11 +968,71 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
 
                 //获取工作轨迹信息
                 String trackTable = "ND" + Integer.parseInt(fk_flow) + "Track";
-                sql = "SELECT FID \"FID\",NDFrom \"NDFrom\",NDFromT \"NDFromT\",NDTo  \"NDTo\", NDToT \"NDToT\", ActionType \"ActionType\",ActionTypeText \"ActionTypeText\",Msg \"Msg\",RDT \"RDT\",EmpFrom \"EmpFrom\",EmpFromT \"EmpFromT\", EmpToT \"EmpToT\",EmpTo \"EmpTo\" FROM " + trackTable + " WHERE WorkID=" + workid + (fid == 0 ? (" OR FID=" + workid) : (" OR WorkID=" + fid + " OR FID=" + fid)) + " ORDER BY RDT DESC";
+                sql = "SELECT FID 'FID'," +
+                        "NDFrom 'NDFrom'," +
+                        "NDFromT 'NDFromT'," +
+                        "NDTo  'NDTo', " +
+                        "NDToT 'NDToT', " +
+                        "ActionType 'ActionType'," +
+                        "ActionTypeText 'ActionTypeText'," +
+                        "Msg 'Msg'," +
+                        "RDT 'RDT'," +
+                        "EmpFrom 'EmpFrom'," +
+                        "EmpFromT 'EmpFromT', " +
+                        "EmpToT 'EmpToT'," +
+                        "EmpTo 'EmpTo', " +
+                        "NodeData 'NodeData' " +
+                        "FROM " + trackTable + " " +
+                        "WHERE WorkID=" + workid + (fid == 0 ? (" " +
+                        "OR FID=" + workid) : (" " +
+                        "OR WorkID=" + fid + " OR FID=" + fid)) + " " +
+                        "ORDER BY RDT DESC";
 
                 dt = DBAccess.RunSQLReturnTable(sql);
                 DataTable newdt = new DataTable();
                 newdt = dt.clone();
+
+                //现在轨迹中有路由节点撤销节点的处理
+                List<DataRow> selectRow = dt.select("ActionType=5");
+                if(!selectRow.isEmpty()){
+                    for(int k=0;k<selectRow.size();k++){
+                        DataTable curDt = dt.copy();
+                        int idx = 0;
+                        for(DataRow dr : dt.Rows){
+                            ActionType actionType = ActionType.forValue(Integer.parseInt(dr.getValue("ActionType").toString()));
+                            if(actionType== ActionType.UnSend){
+                                //获取退回到的节点
+                                String ndT = dr.getValue("NDTo").toString();
+                                String ndF = dr.getValue("NDFrom").toString();
+                                //循环要移除的数据
+                                boolean isBreak = false;
+                                for(int dIdx=idx+1;dIdx<dt.Rows.size(); dIdx++){
+                                    DataRow ddr = dt.Rows.get(idx+1);
+                                    actionType = ActionType.forValue(Integer.parseInt(ddr.getValue("ActionType").toString()));
+                                    String ndF1 = ddr.getValue("NDFrom").toString();
+                                    String ndT1 = ddr.getValue("NDTo").toString();
+                                    if(actionType == ActionType.Forward || actionType == ActionType.Skip || actionType == ActionType.Order){
+                                        if(ndF1.equals(ndT)==true && ndT1.equals(ndF)==true){
+                                            dt.Rows.remove(idx+1);
+                                            break;
+                                        }
+                                        //如果出现跳转，NDF是撤销到的节点也break
+                                        if(ndF1.equals(ndT)==true){
+                                            dt.Rows.remove(idx+1);
+                                            break;
+                                        }
+                                    }
+                                    dt.Rows.remove(idx+1);
+
+                                }
+                                //移除当前的节点
+                                dt.Rows.remove(idx);
+                                break;
+                            }
+                            idx++;
+                        }
+                    }
+                }
 
                 //判断轨迹数据中，最后一步是否是撤销或退回状态的，如果是，则删除最后2条数据
                 if (dt.Rows.size() > 0) {
@@ -1119,6 +1179,18 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
         int currNodeID = gwf.getNodeID();
         //获取未来处理人的节点
         Node nd = new Node(currNodeID);
+        if(nd.getItIsStartNode()){
+            String sql="SELECT Count(*) From WF_SelectAccper WHERE WorkID="+this.getWorkID();
+            if(DBAccess.RunSQLReturnValInt(sql)==0){
+                Work wk = nd.getHisWork();
+                wk.setOID(this.getWorkID());
+                wk.Retrieve();
+                WorkNode wn = new WorkNode(wk, nd);
+                //执行计算未来处理人.
+                FullSA fsa = new FullSA();
+                fsa.DoIt2023(wn);
+            }
+        }
         GERpt rptGe = nd.getHisFlow().getHisGERpt();
         rptGe.setOID(this.getWorkID());
         rptGe.RetrieveFromDBSources();

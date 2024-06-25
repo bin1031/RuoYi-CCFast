@@ -1,0 +1,1 @@
+import{useDesignerStore as r}from"./form-2iM7yEnb.js";import{c as e}from"./vue-C-gSZsqJ.js";const o=r(),l=e(()=>({"--cus-form-label-text-color":o.globalFormConfig.labelTextColor,"--cus-form-label-background-color":o.globalFormConfig.labelBgColor})),s=l;export{s as default};

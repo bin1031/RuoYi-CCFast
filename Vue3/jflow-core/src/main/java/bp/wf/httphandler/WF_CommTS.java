@@ -456,8 +456,7 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 			sql = bp.wf.Glo.DealExp(sql, en);
 			dt = DBAccess.RunSQLReturnTable(sql);
 		}
-
-		if (this.getPK().equals("WorkID") == true)
+		if (this.getPK().equals("WorkID") == true ||this.getPK().equals("OID") == true)
 		{
 			TSEntityWorkID en = new TSEntityWorkID(this.getClassID());
 			for (Object key : json.keySet()) {

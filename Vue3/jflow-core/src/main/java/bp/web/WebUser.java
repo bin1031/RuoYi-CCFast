@@ -747,7 +747,7 @@ public class WebUser {
         }
 
         String val = getItemValue("OrgName");
-        if (val == null) {
+        if (DataType.IsNullOrEmpty(val) == true) {
             if (WebUser.getNo() == null) {
                 throw new RuntimeException("@err-006 OrgName 登录信息丢失，或者在 CCBPMRunModel=0 的模式下不能读取该节点.");
             }

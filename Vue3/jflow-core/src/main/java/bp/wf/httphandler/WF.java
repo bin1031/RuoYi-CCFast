@@ -15,6 +15,8 @@ import bp.tools.*;
 import bp.wf.*;
 import net.sf.json.JSONObject;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.io.*;
 
@@ -46,9 +48,9 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 	 */
 	public String Batch_Shift() throws Exception {
 		String fromOneUserNo = this.GetRequestVal("FromOneUserNo");
-		String flowNos = this.GetRequestVal("FlowNos");
+		String workIDs = this.GetRequestVal("WorkIDs");
 		String toOneUserNo = this.GetRequestVal("ToOneUserNo");
-		return Dev2Interface.Flow_Batch_Shift(fromOneUserNo, flowNos, toOneUserNo);
+		return Dev2Interface.Flow_Batch_Shift(fromOneUserNo, workIDs, toOneUserNo);
 	}
     ///#endregion 确认&未确认工作.
 
@@ -1888,8 +1890,8 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 	public final String Batch_Init()
 	{
 		String sql = "SELECT a.NodeID, a.Name,a.FlowName, a.BatchRole, COUNT(WorkID) AS Num  FROM  WF_Node a, WF_EmpWorks b ";
-		sql += " WHERE A.NodeID=b.FK_Node AND B.FK_Emp='" + WebUser.getNo() + "' AND a.BatchRole!=0 ";
-		sql += " AND b.WFState!=7 GROUP BY A.NodeID, a.Name,a.FlowName,a.BatchRole ";
+		sql += " WHERE a.NodeID=b.FK_Node AND b.FK_Emp='" + WebUser.getNo() + "' AND a.BatchRole!=0 ";
+		sql += " AND b.WFState!=7 GROUP BY a.NodeID,a.Name,a.FlowName,a.BatchRole ";
 		//sql += " AND b.WFState NOT IN (7) AND a.BatchRole!=0 GROUP BY A.NodeID, a.Name,a.FlowName,a.BatchRole ";
 
 		DataTable dt = DBAccess.RunSQLReturnTable(sql);
@@ -1908,10 +1910,132 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 
 	 @return
 	*/
-	public final String AuthorTodolist_Init()
-	{
+	public final String AuthorTodolist_Init() throws Exception {
+		String refNo = this.GetRequestVal("RefNo");
+		if(DataType.IsNullOrEmpty(refNo)){
+			return "";
+		}
+		DataTable dt = null;
+		Auth auth = new Auth()	;
+		auth.setMyPK(refNo);
+		if(auth.RetrieveFromDBSources()==0)
+			return "err@获取授权信息失败："+refNo+"信息丢失";
+		int authType = auth.GetValIntByKey(AuthAttr.AuthType,0);
 
-		return "";
+		String todata = auth.getTakeBackDT().replace("-", "");
+		if (DataType.IsNullOrEmpty(auth.getTakeBackDT()) == false) {
+			int mydt = Integer.parseInt(todata);
+			int nodt = Integer.parseInt(LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd")));
+			if (mydt < nodt)
+				return "err@授权已经到期不能再查看待办";
+		}
+
+		if(authType == 0){
+			//获取指定人的所有待办
+			DataTable dtt = Dev2Interface.DB_GenerEmpWorksOfDataTable(auth.getAuther());
+			List<DataRow> drr = dtt.select("WFState>1");
+			dt = dtt.clone();
+			for(DataRow dr : drr){
+				dt.Rows.AddRow(dr);
+			}
+ 		}
+		//获取指定人的指订流程的待办
+		if(authType == 1){
+			String flowNo=auth.getFlowNo();
+			if(DataType.IsNullOrEmpty(flowNo)){
+				dt = Dev2Interface.DB_GenerEmpWorksOfDataTable(auth.getAuther());
+			}else{
+				if(flowNo.endsWith(","))
+					flowNo = flowNo.substring(0,flowNo.length()-1);
+				flowNo="'"+flowNo.replace(",","','")+"'";
+				String sql="SELECT * FROM WF_EmpWorks WHERE  FK_Emp='" + auth.getAuther() + "' AND  FK_Flow IN( " + flowNo + ") AND WFState >1";
+				dt = DBAccess.RunSQLReturnTable(sql);
+				if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase)
+				{
+					dt.Columns.get("PRI").ColumnName = "PRI";
+					dt.Columns.get("WORKID").ColumnName = "WorkID";
+					dt.Columns.get("ISREAD").ColumnName = "IsRead";
+					dt.Columns.get("STARTER").ColumnName = "Starter";
+					dt.Columns.get("STARTERNAME").ColumnName = "StarterName";
+					dt.Columns.get("WFSTATE").ColumnName = "WFState";
+					dt.Columns.get("FK_DEPT").ColumnName = "FK_Dept";
+					dt.Columns.get("DEPTNAME").ColumnName = "DeptName";
+					dt.Columns.get("FK_FLOW").ColumnName = "FK_Flow";
+					dt.Columns.get("FLOWNAME").ColumnName = "FlowName";
+					dt.Columns.get("PWORKID").ColumnName = "PWorkID";
+					dt.Columns.get("PFLOWNO").ColumnName = "PFlowNo";
+					dt.Columns.get("FK_NODE").ColumnName = "FK_Node";
+					dt.Columns.get("NODENAME").ColumnName = "NodeName";
+					//dt.Columns.get("WORKERDEPT").ColumnName = "WorkerDept";
+					dt.Columns.get("TITLE").ColumnName = "Title";
+					dt.Columns.get("RDT").ColumnName = "RDT";
+					dt.Columns.get("ADT").ColumnName = "ADT";
+					dt.Columns.get("SDT").ColumnName = "SDT";
+					dt.Columns.get("FK_EMP").ColumnName = "FK_Emp";
+					dt.Columns.get("FID").ColumnName = "FID";
+					dt.Columns.get("FK_FLOWSORT").ColumnName = "FK_FlowSort";
+					dt.Columns.get("SYSTYPE").ColumnName = "SysType";
+					dt.Columns.get("SDTOFNODE").ColumnName = "SDTOfNode";
+					dt.Columns.get("SENDDT").ColumnName = "SendDT";
+					//dt.Columns.get("PRESSTIMES").ColumnName = "PressTimes";
+					dt.Columns.get("GUESTNO").ColumnName = "GuestNo";
+					dt.Columns.get("GUESTNAME").ColumnName = "GuestName";
+					dt.Columns.get("BILLNO").ColumnName = "BillNo";
+					//dt.Columns.get("FLOWNOTE").ColumnName = "FlowNote";
+					dt.Columns.get("TODOEMPS").ColumnName = "TodoEmps";
+					dt.Columns.get("TODOEMPSNUM").ColumnName = "TodoEmpsNum";
+					dt.Columns.get("TODOSTA").ColumnName = "TodoSta";
+					dt.Columns.get("TASKSTA").ColumnName = "TaskSta";
+					dt.Columns.get("LISTTYPE").ColumnName = "ListType";
+					dt.Columns.get("SENDER").ColumnName = "Sender";
+					dt.Columns.get("ATPARA").ColumnName = "AtPara";
+				}
+
+				if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase)
+				{
+					dt.Columns.get("pri").ColumnName = "PRI";
+					dt.Columns.get("workid").ColumnName = "WorkID";
+					dt.Columns.get("isread").ColumnName = "IsRead";
+					dt.Columns.get("starter").ColumnName = "Starter";
+					dt.Columns.get("startername").ColumnName = "StarterName";
+					dt.Columns.get("wfstate").ColumnName = "WFState";
+					dt.Columns.get("fk_dept").ColumnName = "FK_Dept";
+					dt.Columns.get("deptname").ColumnName = "DeptName";
+					dt.Columns.get("fk_flow").ColumnName = "FK_Flow";
+					dt.Columns.get("flowname").ColumnName = "FlowName";
+					dt.Columns.get("pworkid").ColumnName = "PWorkID";
+					dt.Columns.get("pflowno").ColumnName = "PFlowNo";
+					dt.Columns.get("fk_node").ColumnName = "FK_Node";
+					dt.Columns.get("nodename").ColumnName = "NodeName";
+					//  dt.Columns.get("workerdept").ColumnName = "WorkerDept";
+					dt.Columns.get("title").ColumnName = "Title";
+					dt.Columns.get("rdt").ColumnName = "RDT";
+					dt.Columns.get("adt").ColumnName = "ADT";
+					dt.Columns.get("sdt").ColumnName = "SDT";
+					dt.Columns.get("fk_emp").ColumnName = "FK_Emp";
+					dt.Columns.get("fid").ColumnName = "FID";
+					dt.Columns.get("fk_flowsort").ColumnName = "FK_FlowSort";
+					dt.Columns.get("systype").ColumnName = "SysType";
+					dt.Columns.get("sdtofnode").ColumnName = "SDTOfNode";
+					dt.Columns.get("senddt").ColumnName = "SendDT";
+					//dt.Columns.get("presstimes").ColumnName = "PressTimes";
+					dt.Columns.get("guestno").ColumnName = "GuestNo";
+					dt.Columns.get("guestname").ColumnName = "GuestName";
+					dt.Columns.get("billno").ColumnName = "BillNo";
+					//dt.Columns.get("flownote").ColumnName = "FlowNote";
+					dt.Columns.get("todoemps").ColumnName = "TodoEmps";
+					dt.Columns.get("todoempsnum").ColumnName = "TodoEmpsNum";
+					dt.Columns.get("todosta").ColumnName = "TodoSta";
+					dt.Columns.get("tasksta").ColumnName = "TaskSta";
+					dt.Columns.get("listtype").ColumnName = "ListType";
+					dt.Columns.get("sender").ColumnName = "Sender";
+					dt.Columns.get("atpara").ColumnName = "AtPara";
+
+				}
+
+			}
+		}
+		return bp.tools.Json.ToJson(dt);
 	}
 
 	/**
@@ -3097,6 +3221,11 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 				return "url@Todolist.htm?FK_Flow=" + this.getFlowNo() + "&Token=" + token;
 			}
 		}
+		//批处理。
+		if (this.getDoWhat().equals("Batch") == true)
+		{
+			return "url@Batch.htm?Token=" + token;
+		}
 		//草稿
 		if (this.getDoWhat().equals(DoWhatList.Draft) == true)
 		{
@@ -3143,27 +3272,27 @@ public class WF extends bp.difference.handler.DirectoryPageBase
         if (this.getDoWhat().equals(DoWhatList.HuiQianList) == true)
             return "url@HuiQianList.htm?Token=" + token + "&UserNo=" + WebUser.getNo();
 
-        //协作待办 
+        //协作待办
         if (this.getDoWhat().equals(DoWhatList.TeamupList) == true)
             return "url@TeamupList.htm?Token=" + token + "&UserNo=" + WebUser.getNo();
 
-        //授权待办 
+        //授权待办
         if (this.getDoWhat().equals(DoWhatList.AuthorList) == true)
             return "url@AuthorList.htm?Token=" + token + "&UserNo=" + WebUser.getNo();
 
-        //工作委托2019  
+        //工作委托2019
         if (this.getDoWhat().equals(DoWhatList.AuthorTodolist2019) == true)
             return "url@AuthorTodolist2019.htm?Token=" + token + "&UserNo=" + WebUser.getNo();
 
-        //共享任务 
+        //共享任务
         if (this.getDoWhat().equals(DoWhatList.TaskPoolSharing) == true)
             return "url@TaskPoolSharing.htm?Token=" + token + "&UserNo=" + WebUser.getNo();
 
-        //申请下来的任务 
+        //申请下来的任务
         if (this.getDoWhat().equals(DoWhatList.TaskPoolApply) == true)
             return "url@TaskPoolApply.htm?Token=" + token + "&UserNo=" + WebUser.getNo();
 
-        //未来任务 
+        //未来任务
         if (this.getDoWhat().equals(DoWhatList.FutureTodolist) == true)
             return "url@FutureTodolist.htm?Token=" + token + "&UserNo=" + WebUser.getNo();
 

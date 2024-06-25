@@ -5,14 +5,13 @@ import bp.da.Log;
 import bp.difference.ContextHolderUtils;
 import bp.sys.Glo;
 import bp.web.WebUser;
-import com.google.gson.Gson;
-import com.google.gson.JsonObject;
-import net.sf.json.JSON;
 import org.apache.http.protocol.HttpContext;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.PrintStream;
 import java.io.PrintWriter;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -23,6 +22,8 @@ import java.util.HashMap;
 import java.util.Hashtable;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public abstract class DirectoryPageBase {
 	/**
@@ -171,7 +172,7 @@ public abstract class DirectoryPageBase {
 			}
 			tempVar = mp.invoke(myEn, paras);
 		} catch (InvocationTargetException e ) {
-			e.printStackTrace();
+			//e.printStackTrace();
 			String msg = null;
 			if(e.getTargetException()!=null && e.getTargetException().getCause()!=null){
 				msg = e.getTargetException().toString();
@@ -190,13 +191,49 @@ public abstract class DirectoryPageBase {
 			String errInfo = "err@页面类[" + myEn.toString() + ",方法[" + methodName + "]执行错误.";
 			errInfo += "\t\n@参数:" + myParas;
 			errInfo += "\t\n@Msg:" + msg;
-//			errInfo += "\t\n@getStackTrace:" + e.getStackTrace();
+			errInfo += "\t\n@后台堆栈信息:" + getLastCausedBy(e);
 			Log.DebugWriteError("bp.wf.HttpHangerBase.DoMethod()" + errInfo);
 			return errInfo;
 		}
 		return (String) ((tempVar instanceof String) ? tempVar : null); // 调用由此
 																		// MethodInfo
 																		// 实例反射的方法或构造函数。
+	}
+
+	private static final Pattern CAUSED_BY_PATTERN = Pattern.compile("Caused by: (.*?)\\s+at (.+?):(\\d+)");
+
+	/**
+	 * 获取堆栈信息，最后一个Caused By
+	 * @param e
+	 * @return 最终错误信息及行号
+	 */
+	public static String getLastCausedBy(Throwable e){
+		// 构建一个包含异常消息和堆栈跟踪的字符串
+		StringBuilder sb = new StringBuilder();
+		sb.append("堆栈信息: ").append(e.getMessage()).append(System.lineSeparator());
+		ByteArrayOutputStream baos = new ByteArrayOutputStream();
+		e.printStackTrace(new PrintStream(baos));
+		String stackTrace = baos.toString();
+		sb.append(stackTrace);
+
+		Matcher matcher = CAUSED_BY_PATTERN.matcher(sb);
+		String lastCausedBy = null;
+		String lastFileName = null;
+		String lastLineNumber = null;
+
+		while (matcher.find()) {
+			lastCausedBy = matcher.group(1).trim();
+			lastFileName = matcher.group(2).trim();
+			lastLineNumber = matcher.group(3);
+		}
+
+		// 如果没有找到匹配的Caused by，则返回null或适当的消息
+		if (lastCausedBy == null) {
+			return "No Caused by found";
+		}
+
+		// 返回最后一个Caused by和其行号（如果找到）
+		return String.format("Last Caused by: %s in %s:%s)", lastCausedBy, lastFileName, lastLineNumber);
 	}
 
 	/**

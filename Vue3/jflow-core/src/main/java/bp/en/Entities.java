@@ -2,8 +2,6 @@ package bp.en;
 
 import bp.da.*;
 import bp.difference.SystemConfig;
-import io.netty.util.internal.StringUtil;
-import org.apache.commons.lang3.StringUtils;
 
 import java.io.*;
 import java.util.ArrayList;
@@ -1061,7 +1059,7 @@ public abstract class Entities extends ArrayList<Entity> implements Serializable
         } else {
             qo.AddWhere(key, " IN ", vals);
         }
-        if(!StringUtil.isNullOrEmpty(orderByKey)){
+        if (DataType.IsNullOrEmpty(orderByKey) == false) {
             qo.addOrderBy(orderByKey);
         }
         return qo.DoQuery();
@@ -1282,7 +1280,7 @@ public abstract class Entities extends ArrayList<Entity> implements Serializable
      */
     public int RetrieveAll(String orderBy) throws Exception {
         QueryObject qo = new QueryObject(this);
-        if (!StringUtils.isBlank(orderBy)) {
+        if (DataType.IsNullOrEmpty(orderBy) == false) {
             qo.addOrderBy(orderBy);
         }
         return qo.DoQuery();

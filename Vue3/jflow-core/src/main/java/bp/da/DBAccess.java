@@ -1556,7 +1556,7 @@ public class DBAccess {
 
 				if (isTtrack == false && conn != null)
 					conn.close();
-				String msg = " @SQL: " + sql + "\n  @Param: " + paras==null?"":paras.getDebugInfo();
+				String msg = " @SQL: " + sql + "\n  @Param: " + (paras == null ? "" : paras.getDebugInfo());
 				Log.DefaultLogWriteLineInfo(msg);
 			} catch (SQLException ex) {
 				ex.printStackTrace();
@@ -2811,7 +2811,7 @@ public class DBAccess {
 					pstmt.close();
 				if (conn != null)
 					conn.close();
-				String msg = "@SQL: " + sql + "\n  @Param: " + paras==null?"":paras.getDebugInfo() ;
+				String msg = "@SQL: " + sql + "\n  @Param: " + (paras == null ? "" : paras.getDebugInfo());
 				Log.DefaultLogWriteLineInfo(msg);
 			} catch (SQLException ex) {
 				ex.printStackTrace();
@@ -2882,7 +2882,7 @@ public class DBAccess {
 					pstmt.close();
 				if (conn != null)
 					conn.close();
-				String msg = "@SQL: " + sql + "\n  @Param: " + paras==null?"":paras.getDebugInfo() ;
+				String msg = "@SQL: " + sql + "\n  @Param: " + (paras == null ? "" : paras.getDebugInfo());
 				Log.DefaultLogWriteLineInfo(msg);
 			} catch (SQLException ex) {
 				ex.printStackTrace();

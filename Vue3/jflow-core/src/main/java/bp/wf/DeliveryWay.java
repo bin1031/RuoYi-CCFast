@@ -94,6 +94,14 @@ public enum DeliveryWay
 	 从人员到人员
 	*/
 	ByFromEmpToEmp(18),
+	/// <summary>
+	/// 部门路由
+	/// </summary>
+	ByFromDeptToEmp(1801),
+	/// <summary>
+	/// 字段路由.
+	/// </summary>
+	ByFromAttrToEmp (1802),
 	/** 
 	 按照角色计算-范围内的
 	*/

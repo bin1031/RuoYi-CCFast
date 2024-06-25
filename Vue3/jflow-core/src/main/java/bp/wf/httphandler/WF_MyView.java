@@ -821,9 +821,15 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 			return "err@当前流程还没有启动.";
 		}
 
-		if (gwf.getWFState() == WFState.Draft)
+		/*if (gwf.getWFState() == WFState.Draft)
 		{
 			return "err@当前流程还是草稿.";
+		}*/
+		if (gwf.getWFState() == WFState.Draft)
+		{
+			WF_MyFlow handler = new WF_MyFlow();
+			handler.isMyView = true;
+			return handler.MyFlow_Init();
 		}
 
 		//是否可以处理当前工作？

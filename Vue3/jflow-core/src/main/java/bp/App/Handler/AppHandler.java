@@ -19,7 +19,7 @@ public class AppHandler extends bp.difference.handler.DirectoryPageBase{
             Paras ps=new Paras();
             Hashtable map=new Hashtable();
             String str= SystemConfig.getAppCenterDBVarStr();
-            ps.SQL="select No,Name as name,City_Code,County_Code,Street_Code,Village_Code,City_Level from GK_DeptCity where No="+str+"No";
+            ps.SQL="select No,Name as name,City_Code as \"City_Code\",County_Code,Street_Code,Village_Code,City_Level from GK_DeptCity where No="+str+"No";
             ps.Add("No", WebUser.getDeptNo());
             DataTable dt=bp.da.DBAccess.RunSQLReturnTable(ps);
             if(dt.Rows.size()>0){

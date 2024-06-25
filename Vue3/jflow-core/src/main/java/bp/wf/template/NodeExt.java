@@ -344,6 +344,7 @@ public class NodeExt extends Entity
 
 		map.AddBoolean(NodeAttr.AutoJumpRole1, false, "处理人已经出现过", true, true, true);
 		map.AddBoolean(NodeAttr.AutoJumpRole2, false, "处理人与上一步相同", true, true, true);
+		map.AddBoolean(NodeAttr.AutoJumpRole3, false, "未来节点处理人已经出现过(只针对计算未来处理人的节点使用)", true, true, true);
 		map.AddBoolean(NodeAttr.WhenNoWorker, false, "(是)找不到人就跳转,(否)提示错误.", true, true, true);
 
 		map.AddTBString(NodeAttr.AutoJumpExp, null, "表达式", true, false, 0, 200, 10, true);

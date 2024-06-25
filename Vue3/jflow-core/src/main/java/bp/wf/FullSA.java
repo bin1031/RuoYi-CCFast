@@ -5,16 +5,16 @@ import bp.wf.template.*;
 import bp.port.*;
 import java.util.Date;
 
-/** 
+/**
  计算未来处理人
 */
 public class FullSA
 {
 
 		///#region 方法.
-	/** 
+	/**
 	 计算两个时间点.
-	 
+
 	 @param sa
 	 @param nd
 	*/
@@ -45,18 +45,18 @@ public class FullSA
 		//给最后的时间点复制.
 		this.LastTimeDot = sa.getPlanSDT();
 	}
-	/** 
+	/**
 	 当前节点应该完成的日期.
 	*/
 	private String LastTimeDot = null;
-	/** 
+	/**
 	 工作Node.
 	*/
 	public WorkNode HisCurrWorkNode = null;
 
 		///#endregion 方法.
 
-	/** 
+	/**
 	 自动计算未来处理人（该方法在发送成功后执行.）
 	*/
 	public FullSA()
@@ -67,9 +67,9 @@ public class FullSA
 	public GenerWorkFlow gwf = null;
 	public Work wk = null;
 
-	/** 
+	/**
 	 自动计算未来处理人（该方法在发送成功后执行.）
-	 
+
 	 @param currWorkNode 执行的WorkNode
 	*/
 	public final void DoIt2023(WorkNode currWorkNode) throws Exception {
@@ -97,24 +97,24 @@ public class FullSA
 		long workid = currWorkNode.getHisWork().getOID();
 
 		//获得到达的节点.
-		//Node toNode = currWorkNode.NodeSend_GenerNextStepNode(true);
+		Node toNode = currWorkNode.NodeSend_GenerNextStepNode(false);
 
 		//1.调用处理下一个节点的接收人.
 		WebUserCopy webUser = new WebUserCopy();
 		webUser.LoadWebUser();
-		//获得到达的节点.
+		/*//获得到达的节点.
 		Nodes toNodes = currND.getHisToNodes();
 
 		//调用到达node.
 		for(Node toNode : toNodes.ToJavaList()){
-			InitToNode(currWorkNode, toNode, webUser);
-		}
 
+		}*/
+		InitToNode(currWorkNode, toNode, webUser);
 		//更新人员.
 		DBAccess.RunSQL("UPDATE WF_SelectAccper SET EmpName = (SELECT Name FROM Port_Emp WHERE NO=WF_SelectAccper.FK_Emp ) WHERE WF_SelectAccper.WorkID=" + this.WorkID);
 	}
 
-	/** 
+	/**
 	 处理到达的节点.
 	*/
 	public final void InitToNode(WorkNode currWN, Node toNd, WebUserCopy webUser) throws Exception {
@@ -155,6 +155,7 @@ public class FullSA
 
 		//把人员保存进去.
 		SelectAccper sa = new SelectAccper();
+		String empNo=",";
 		for (DataRow dr : dt.Rows)
 		{
 			String no = dr.getValue(0).toString();
@@ -163,7 +164,9 @@ public class FullSA
 			{
 				name = dr.getValue(0).toString();
 			}
-
+			if(empNo.contains(","+no+","))
+				continue;
+			empNo+=no+",";
 			sa = new SelectAccper();
 			sa.setEmpNo(no);
 			sa.setEmpName(name);
@@ -197,14 +200,14 @@ public class FullSA
 		if (toNd.getItIsEndNode() == false)
 		{
 			//计算获得到达的节点.
-			//Node toNodeTo = town.NodeSend_GenerNextStepNode();
-			Nodes toNodes = toNode.getHisToNodes();
+			Node toNodeTo = town.NodeSend_GenerNextStepNode();
+			/*Nodes toNodes = toNode.getHisToNodes();
 
 			//调用到达node.
 			for (Node toNodeTo : toNodes.ToJavaList())
-				InitToNode(town, toNodeTo, myWebUser);
+				InitToNode(town, toNodeTo, myWebUser);*/
 			//递归调用.
-			//InitToNode(town, toNodeTo, myWebUser);
+			InitToNode(town, toNodeTo, myWebUser);
 		}
 	}
 

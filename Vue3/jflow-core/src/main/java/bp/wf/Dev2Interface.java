@@ -292,8 +292,7 @@ public class Dev2Interface
 	public static int getMyStartRuning()
 	{
 		Paras ps = new Paras();
-		ps.SQL = "SELECT COUNT(DISTINCT a.WorkID) as Num FROM WF_GenerWorkFlow A, WF_GenerWorkerlist B WHERE A.WorkID=B.WorkID AND A.TodoEmps  not like '%" + WebUser.getNo() + ",%' AND A.Starter=" + SystemConfig.getAppCenterDBVarStr() + "Starter AND B.FK_Emp=" + SystemConfig.getAppCenterDBVarStr() + "FK_Emp AND B.IsEnable=1 AND  (B.IsPass=1 or B.IsPass < 0) AND B.IsPass != -2 ";
-		ps.Add("Starter", WebUser.getNo(), false);
+		ps.SQL = "SELECT COUNT(DISTINCT a.WorkID) as Num FROM WF_GenerWorkFlow A, WF_GenerWorkerlist B WHERE A.WorkID=B.WorkID AND A.TodoEmps  not like '%" + WebUser.getNo() + ",%' AND B.FK_Emp=" + SystemConfig.getAppCenterDBVarStr() + "FK_Emp AND B.IsEnable=1 AND  (B.IsPass=1 or B.IsPass < 0) AND B.IsPass != -2 ";
 		ps.Add("FK_Emp", WebUser.getNo(), false);
 		return DBAccess.RunSQLReturnValInt(ps);
 	}
@@ -1909,11 +1908,11 @@ public class Dev2Interface
 
 					if (ath.getAuthType() == AuthorWay.SpecFlows)
 					{
-						sql += "SELECT A.*,'" + ath.getAuther() + "' as Auther FROM WF_EmpWorks A WHERE  FK_Emp='" + ath.getAuther() + "' AND FK_Flow='" + ath.getFlowNo() + "' " + whereSQL + "";
+						sql += "SELECT A.*,'" + ath.getAuther() + "' as Auther FROM WF_EmpWorks A WHERE  FK_Emp='" + ath.getAuther() + "' AND FK_Flow='" + ath.getFlowNo() + "' AND WFState>1 " + whereSQL + "";
 					}
 					else
 					{
-						sql += "SELECT A.*,'" + ath.getAuther() + "' as Auther FROM WF_EmpWorks A WHERE  FK_Emp='" + ath.getAuther() + "' " + whereSQL + "";
+						sql += "SELECT A.*,'" + ath.getAuther() + "' as Auther FROM WF_EmpWorks A WHERE  FK_Emp='" + ath.getAuther() + "' AND WFState>1 " + whereSQL + "";
 					}
 
 
@@ -2072,11 +2071,15 @@ public class Dev2Interface
 			qo.AddWhere(GenerWorkFlowAttr.FK_Flow, flowNo);
 			qo.addAnd();
 			qo.AddWhere(GenerWorkFlowAttr.Starter, WebUser.getNo());
+			qo.addAnd();
+			qo.AddWhere(GenerWorkFlowAttr.WFState,">",1);
 			qo.DoQuery();
 		}
 		else
 		{
 			qo.AddWhere(GenerWorkFlowAttr.Starter, WebUser.getNo());
+			qo.addAnd();
+			qo.AddWhere(GenerWorkFlowAttr.WFState,">",1);
 			qo.DoQuery();
 		}
 		try {
@@ -2927,7 +2930,7 @@ public class Dev2Interface
 	*/
 	public static DataTable DB_FutureTodolist()
 	{
-		String sql = "SELECT A.* FROM WF_GenerWorkFlow A, WF_SelectAccper B WHERE A.WorkID=B.WorkID AND B.FK_Emp='" + WebUser.getNo() + "'";
+		String sql = "SELECT A.* FROM WF_GenerWorkFlow A, WF_SelectAccper B WHERE A.WorkID=B.WorkID AND B.FK_Node NOT IN(SELECT FK_Node FROM WF_GenerWorkerList C WHERE C.WorkID=A.WorkID) AND B.FK_Emp='" + WebUser.getNo() + "' AND WFState!=3 AND WFState >1";
 
 		DataTable dt = DBAccess.RunSQLReturnTable(sql);
 		if (SystemConfig.getAppCenterDBFieldCaseModel() != FieldCaseModel.None)
@@ -3643,7 +3646,10 @@ public class Dev2Interface
 		String domainSQL = "";
 		if (domain == null)
 		{
-			domainSQL = " AND A.Domain='" + domain + "' ";
+			if (SystemConfig.getAppCenterDBType() == DBType.DM)
+				domainSQL = " AND A.\"Domain\"='" + domain + "' ";
+			else
+				domainSQL = " AND A.Domain='" + domain + "' ";
 		}
 
 		//获取用户当前所在的节点
@@ -3651,6 +3657,7 @@ public class Dev2Interface
 		switch (DBAccess.getAppCenterDBType())
 		{
 			case Oracle:
+			case DM:
 			case KingBaseR3:
 			case KingBaseR6:
 				currNode = "(SELECT FK_Node FROM (SELECT G.FK_Node FROM WF_GenerWorkFlow A,WF_GenerWorkerlist G WHERE G.WorkID = A.WorkID AND G.FK_Emp='" + WebUser.getNo() + "' " + domainSQL + " Order by G.RDT DESC ) WHERE RowNum=1)";
@@ -3677,10 +3684,16 @@ public class Dev2Interface
 			switch (DBAccess.getAppCenterDBType())
 			{
 				case MySQL:
-					futureSQL = " UNION SELECT A.WorkID,A.StarterName,A.Title,A.DeptName,D.Name AS NodeName,A.RDT,B.FK_Node,A.FK_Flow,A.FID,A.FlowName,C.EmpName AS TodoEmps," + currNode + " AS CurrNode ,1 AS RunType,A.WFState, 0 AS WhoExeIt FROM WF_GenerWorkFlow A, WF_SelectAccper B," + "(SELECT GROUP_CONCAT(B.EmpName SEPARATOR ';') AS EmpName, B.WorkID,B.FK_Node FROM WF_GenerWorkFlow A, WF_SelectAccper B WHERE A.WorkID = B.WorkID  group By B.FK_Node,B.WorkID) C,WF_Node D" + " WHERE A.WorkID = B.WorkID AND B.WorkID = C.WorkID AND B.FK_Node = C.FK_Node AND A.FK_Node = D.NodeID AND B.FK_Emp = '" + WebUser.getNo() + "' " + domainSQL + " AND B.FK_Node Not in(Select DISTINCT FK_Node From WF_GenerWorkerlist G where G.WorkID = B.WorkID)AND A.WFState NOT IN(0,1,3)";
+					futureSQL = " UNION SELECT A.WorkID,A.StarterName,A.Title,A.DeptName,D.Name AS NodeName,A.RDT,B.FK_Node,A.FK_Flow,A.FID,A.FlowName,C.EmpName AS TodoEmps," + currNode + " AS CurrNode ,1 AS RunType,A.WFState, 0 AS WhoExeIt FROM WF_GenerWorkFlow A, WF_SelectAccper B,"
+							+ "(SELECT GROUP_CONCAT(B.EmpName SEPARATOR ';') AS EmpName, B.WorkID,B.FK_Node FROM WF_GenerWorkFlow A, WF_SelectAccper B WHERE A.WorkID = B.WorkID  group By B.FK_Node,B.WorkID) C,WF_Node D"
+							+ " WHERE A.WorkID = B.WorkID AND B.WorkID = C.WorkID AND B.FK_Node = C.FK_Node AND A.FK_Node = D.NodeID AND B.FK_Emp = '" + WebUser.getNo() + "' " + domainSQL
+							+ " AND B.FK_Node Not in(Select DISTINCT FK_Node From WF_GenerWorkerlist G where G.WorkID = B.WorkID) AND A.WFState NOT IN(0,1,3)";
 					break;
 				case MSSQL:
-					futureSQL = " UNION SELECT A.WorkID,A.StarterName,A.Title,A.DeptName,D.Name AS NodeName,A.RDT,B.FK_Node,A.FK_Flow,A.FID,A.FlowName,C.EmpName AS TodoEmps ," + currNode + " AS CurrNode ,1 AS RunType,A.WFState, 0 AS WhoExeIt FROM WF_GenerWorkFlow A, WF_SelectAccper B," + "(SELECT EmpName=STUFF((Select ';'+FK_Emp+','+EmpName From WF_SelectAccper t Where t.FK_Node=B.FK_Node FOR xml path('')) , 1 , 1 , '') , B.WorkID,B.FK_Node FROM WF_GenerWorkFlow A, WF_SelectAccper B WHERE A.WorkID = B.WorkID  group By B.FK_Node,B.WorkID) C,WF_Node D" + " WHERE A.WorkID = B.WorkID AND B.WorkID = C.WorkID AND B.FK_Node = C.FK_Node AND A.FK_Node = D.NodeID AND B.FK_Emp = '" + WebUser.getNo() + "' " + domainSQL + " AND B.FK_Node Not in(Select DISTINCT FK_Node From WF_GenerWorkerlist G where G.WorkID = B.WorkID)AND A.WFState NOT IN(0,1,3)";
+					futureSQL = " UNION SELECT A.WorkID,A.StarterName,A.Title,A.DeptName,D.Name AS NodeName,A.RDT,B.FK_Node,A.FK_Flow,A.FID,A.FlowName,C.EmpName AS TodoEmps ," + currNode + " AS CurrNode ,1 AS RunType,A.WFState, 0 AS WhoExeIt FROM WF_GenerWorkFlow A, WF_SelectAccper B,"
+							+ "(SELECT EmpName=STUFF((Select ';'+FK_Emp+','+EmpName From WF_SelectAccper t Where t.FK_Node=B.FK_Node FOR xml path('')) , 1 , 1 , '') , B.WorkID,B.FK_Node FROM WF_GenerWorkFlow A, WF_SelectAccper B WHERE A.WorkID = B.WorkID  group By B.FK_Node,B.WorkID) C,WF_Node D"
+							+ " WHERE A.WorkID = B.WorkID AND B.WorkID = C.WorkID AND B.FK_Node = C.FK_Node AND A.FK_Node = D.NodeID AND B.FK_Emp = '" + WebUser.getNo() + "' " + domainSQL
+							+ " AND B.FK_Node Not in(Select DISTINCT FK_Node From WF_GenerWorkerlist G where G.WorkID = B.WorkID) AND A.WFState NOT IN(0,1,3)";
 					break;
 				default:
 					break;
@@ -3711,8 +3724,9 @@ public class Dev2Interface
 				{
 					sql += futureSQL;
 				}
-				sql += " UNION SELECT DISTINCT a.WorkID,a.StarterName,a.Title,a.DeptName,a.NodeName,a.RDT,a.FK_Node,a.FK_Flow,a.FID ,a.FlowName,a.TodoEmps,A.FK_Node AS CurrNode,0 AS RunType,a.WFState, 1 AS WhoExeIt FROM WF_GenerWorkFlow A, WF_GenerWorkerlist B,WF_Node C WHERE   A.WorkID=B.WorkID AND A.FK_Node=C.NodeID AND B.FK_Node=C.NodeID AND C.WhoExeIt=0 AND B.FK_Emp=" + dbStr + "FK_Emp AND B.IsEnable=1 AND B.IsPass = 0 AND B.WhoExeIt=1  AND A.WFState NOT IN ( 0, 1, 3 )";
-				sql += Check_CCBPMRunModel();
+				//没有搞明白什么意思，现在删除掉 by zhoupeng. @yln
+				//sql += " UNION SELECT DISTINCT a.WorkID,a.StarterName,a.Title,a.DeptName,a.NodeName,a.RDT,a.FK_Node,a.FK_Flow,a.FID ,a.FlowName,a.TodoEmps,A.FK_Node AS CurrNode,0 AS RunType,a.WFState, 1 AS WhoExeIt FROM WF_GenerWorkFlow A, WF_GenerWorkerlist B,WF_Node C WHERE   A.WorkID=B.WorkID AND A.FK_Node=C.NodeID AND B.FK_Node=C.NodeID AND C.WhoExeIt=0 AND B.FK_Emp=" + dbStr + "FK_Emp AND B.IsEnable=1 AND B.IsPass = 0 AND B.WhoExeIt=1  AND A.WFState NOT IN ( 0, 1, 3 )";
+				//sql += Check_CCBPMRunModel();
 				ps.SQL = sql;
 				ps.Add("FK_Emp", userNo, false);
 			}
@@ -5051,7 +5065,7 @@ public class Dev2Interface
 
 		int num = DBAccess.RunSQL(ps);
 
-		if (num == 1 && DataType.IsNullOrEmpty(writeImg) == false )//&& writeImg.contains("data:image/png;base64,") == true
+		if (num == 1 && DataType.IsNullOrEmpty(writeImg) == false ) //&& writeImg.contains("data:image/png;base64,") == true)
 		{
 			String myPK = DBAccess.RunSQLReturnStringIsNull("SELECT MyPK From " + trackTable + " Where ActionType=" + ActionType.WorkCheck.getValue() + " AND  NDFrom=" + currNodeID + " AND  NDTo=" + currNodeID + " AND WorkID=" + workid + " AND FID=" + fid + " AND EmpFrom='" + WebUser.getNo() + "'", "");
 			DBAccess.SaveBigTextToDB(writeImg, trackTable, "MyPK", myPK, "WriteDB");
@@ -7278,28 +7292,30 @@ c	*/
 	/**
 	 * 执行批量移交
 	 * @param fromOneUserNo 当事人的人员账号
-	 * @param flowNos 流程编号，多个用逗号分开.
+	 * @param workIDs 流程实例编号，多个用逗号分开.
 	 * @param toOneUserNo 移交给的人员编号.
 	 * @return 执行信息
 	 * @throws Exception
 	 */
-	public static String Flow_Batch_Shift(String fromOneUserNo, String flowNos, String toOneUserNo) throws Exception {
-		String flows = bp.port.Glo.GenerWhereInSQL(flowNos);
+	public static String Flow_Batch_Shift(String fromOneUserNo, String workIDs, String toOneUserNo) throws Exception {
+		//String flows = bp.port.Glo.GenerWhereInSQL(flowNos);
 
-		String sql = "SELECT WorkID FROM WF_GenerWorkFlow WHERE TodoEmps LIKE '%" + fromOneUserNo + ",%' AND (WFState=2 OR WFState=5) AND FK_Flow IN (" + flows + ") ";
-		DataTable dt = DBAccess.RunSQLReturnTable(sql);
-		for (DataRow dr : dt.Rows)
+		//String sql = "SELECT WorkID FROM WF_GenerWorkFlow WHERE TodoEmps LIKE '%" + fromOneUserNo + ",%' AND (WFState=2 OR WFState=5) AND FK_Flow IN (" + flows + ") ";
+		//DataTable dt = DBAccess.RunSQLReturnTable(sql);
+		String[] splitWorkID = workIDs.split(",");
+		for (String item : splitWorkID)
 		{
-			long workid = Long.parseLong(dr.getValue("WorkID").toString());
-			Dev2Interface.Node_Shift(workid, toOneUserNo, "批量移交.");
+			long workid = Long.parseLong(item);
+			Dev2Interface.Node_Shift(fromOneUserNo, workid, toOneUserNo, "批量移交.");
 		}
 
 		Emp emp = new Emp(toOneUserNo);
 
 		//移交未来处理人.
-		sql = " SELECT MyPK FROM WF_SelectAccper A, WF_Node B WHERE A.FK_Node =B.NodeID  AND B.FK_Flow in ('" + flowNos + "')   and FK_Emp ='" + fromOneUserNo + "' ";
-		 DataTable dt2 = DBAccess.RunSQLReturnTable(sql);
-		for (DataRow dr : dt2.Rows)
+		//String sql = " SELECT MyPK FROM WF_SelectAccper A, WF_Node B WHERE A.FK_Node =B.NodeID  AND B.FK_Flow in ('" + flowNos + "')   and FK_Emp ='" + fromOneUserNo + "' ";
+		String sql = " SELECT MyPK FROM WF_SelectAccper WHERE WorkID IN ('" + workIDs + "')   AND FK_Emp ='" + fromOneUserNo + "' ";
+		DataTable dt = DBAccess.RunSQLReturnTable(sql);
+		for (DataRow dr : dt.Rows)
 		{
 			String mypk = dr.getValue("MyPK").toString();
 			SelectAccper sa = new SelectAccper(mypk);
@@ -7310,7 +7326,7 @@ c	*/
 			sa.Save(); //执行保存.
 		}
 
-		return "执行成功,合计:待办" + dt.Rows.size() + ", 未来处理待办:"+dt2.Rows.size()+"个,数据被移交给:" + toOneUserNo;
+		return "执行成功, 合计 : 待办 " + splitWorkID.length + " 个, 未来处理待办 " + dt.Rows.size() + " 个, 数据被移交给 [" + toOneUserNo + "]";
 	}
 
 	/**
@@ -11236,7 +11252,7 @@ c	*/
 									continue;
 								}
 								//保存附件到服务器
-								bp.wf.Dev2Interface.CCForm_AddAth(gwf.getNodeID(), gwf.getFlowNo(), workID, ath.getMyPK(), ath.getFrmID(), tempPath, fileName, null, gwf.getFID(), gwf.getPWorkID());
+								bp.wf.Dev2Interface.CCForm_AddAth(gwf.getNodeID(), gwf.getFlowNo(), workID, ath.getMyPK(), ath.getFrmID(), tempPath, fileName, null,"", gwf.getFID(), gwf.getPWorkID());
 
 							}
 							catch (Exception ex)
@@ -12525,6 +12541,19 @@ c	*/
 	 @return 执行的信息.
 	*/
 	public static String Node_Shift(long workID, String toEmps, String msg) throws Exception {
+		return  Node_Shift(WebUser.getNo(), workID, toEmps, msg);
+	}
+
+	/**
+	 * 工作移交
+	 * @param fromUser 当事人
+	 * @param workID
+	 * @param toEmps 要移交给的人员,多个人用逗号分开.比如:zhangsan,lisi,wangwu
+	 * @param msg 移交原因.
+	 * @return 执行的信息.
+	 * @throws Exception
+	 */
+	public static String Node_Shift(String fromUser, long workID, String toEmps, String msg) throws Exception {
 		if (DataType.IsNullOrEmpty(toEmps) == true)
 		{
 			return "err@要移交的人员不能为空.";
@@ -12538,11 +12567,11 @@ c	*/
 		//如果仅仅移交一个人.
 		if (toEmps.indexOf(",") == -1)
 		{
-			return bp.wf.ShiftWork.Node_Shift_ToEmp(workID, toEmps, msg);
+			return bp.wf.ShiftWork.Node_Shift_ToEmp(fromUser, workID, toEmps, msg);
 		}
 
 		//移交给多个人.
-		return bp.wf.ShiftWork.Node_Shift_ToEmps(workID, toEmps, msg);
+		return bp.wf.ShiftWork.Node_Shift_ToEmps(fromUser, workID, toEmps, msg);
 	}
 	/**
 	 撤销移交
@@ -13913,18 +13942,18 @@ c	*/
 	*/
 
 	public static String CCForm_AddAth(int nodeid, String flowNo, long workid, String athNo, String frmID, String filePath, String fileName, String sort, int fid) throws Exception {
-		return CCForm_AddAth(nodeid, flowNo, workid, athNo, frmID, filePath, fileName, sort, fid, 0);
+		return CCForm_AddAth(nodeid, flowNo, workid, athNo, frmID, filePath, fileName, sort,"", fid, 0);
 	}
 
 	public static String CCForm_AddAth(int nodeid, String flowNo, long workid, String athNo, String frmID, String filePath, String fileName, String sort) throws Exception {
-		return CCForm_AddAth(nodeid, flowNo, workid, athNo, frmID, filePath, fileName, sort, 0, 0);
+		return CCForm_AddAth(nodeid, flowNo, workid, athNo, frmID, filePath, fileName, sort,"", 0, 0);
 	}
 
 	public static String CCForm_AddAth(int nodeid, String flowNo, long workid, String athNo, String frmID, String filePath, String fileName) throws Exception {
-		return CCForm_AddAth(nodeid, flowNo, workid, athNo, frmID, filePath, fileName, null, 0, 0);
+		return CCForm_AddAth(nodeid, flowNo, workid, athNo, frmID, filePath, fileName, null,"", 0, 0);
 	}
 
-	public static String CCForm_AddAth(int nodeid, String flowNo, long workid, String athNo, String frmID, String filePath, String fileName, String sort, long fid, long pworkid) throws Exception {
+	public static String CCForm_AddAth(int nodeid, String flowNo, long workid, String athNo, String frmID, String filePath, String fileName, String sort,String myNote, long fid, long pworkid) throws Exception {
 		String pkVal = String.valueOf(workid);
 		// 多附件描述.
 		FrmAttachment athDesc = new FrmAttachment(athNo);
@@ -14109,7 +14138,8 @@ c	*/
 			dbUpload.setRecName(WebUser.getName());
 			dbUpload.setDeptNo(WebUser.getDeptNo());
 			dbUpload.setDeptName(WebUser.getDeptName());
-			dbUpload.setRefPKVal( pkVal);
+			dbUpload.setRefPKVal(pkVal);
+			dbUpload.setMyNote(myNote);
 
 			dbUpload.setUploadGUID(guid);
 			dbUpload.Insert();
@@ -14212,6 +14242,7 @@ c	*/
 			dbUpload.setDeptNo(WebUser.getDeptNo());
 			dbUpload.setDeptName(WebUser.getDeptName());
 			dbUpload.setUploadGUID(guid);
+			dbUpload.setMyNote(myNote);
 
 			if (athDesc.getAthSaveWay() == AthSaveWay.DB)
 			{
@@ -14259,8 +14290,6 @@ c	*/
 
 		return "";
 	}
-
-
 		///#endregion 页面.
 
 

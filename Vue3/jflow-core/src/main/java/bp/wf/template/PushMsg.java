@@ -792,15 +792,21 @@ public class PushMsg extends EntityMyPK
 			///#region 发送给流程发起人
 		if (this.getPushWayNo().equals("Starter") == true)
 		{
-			GenerWorkFlow gwf = new GenerWorkFlow(workid);
+			String starter=WebUser.getNo();
+			String starterName = WebUser.getName();
+			if(this.getEventNo().equals(EventListFlow.FlowOnCreateWorkID)==false){
+				GenerWorkFlow gwf = new GenerWorkFlow(workid);
+				starter=gwf.getStarter();
+				starterName = gwf.getStarterName();
+			}
 			Object tempVar4 = smsDoc;
 			String smsDocReal = tempVar4 instanceof String ? (String)tempVar4 : null;
-			smsDocReal = smsDocReal.replace("{EmpStr}", gwf.getStarterName());
-			openUrl = openUrl.replace("{EmpStr}", gwf.getStarter());
+			smsDocReal = smsDocReal.replace("{EmpStr}", starterName);
+			openUrl = openUrl.replace("{EmpStr}", starter);
 			//发送消息
-			Dev2Interface.Port_SendMessage(gwf.getStarter(), smsDocReal, mailTitle, this.getEventNo(), "WKAlt" + currNode.getNodeID() + "_" + workid, WebUser.getNo(), openUrl, this.getSMSPushModel(), workid, null, atParas);
+			Dev2Interface.Port_SendMessage(starter, smsDocReal, mailTitle, this.getEventNo(), "WKAlt" + currNode.getNodeID() + "_" + workid, WebUser.getNo(), openUrl, this.getSMSPushModel(), workid, null, atParas);
 			//处理短消息.
-			toEmpIDs += gwf.getStarterName() + ",";
+			toEmpIDs += starterName + ",";
 		}
 			///#endregion 发送给流程发起人
 			///#region 不同的消息事件，接收人不同的处理

@@ -310,11 +310,12 @@ public class DBLoad
 				for (int k = 0; k < call_num; k++)
 				{
 					XSSFCell xssfCell = xssfRow.getCell(k);
-					if (null == xssfCell)
+					String cellstr="";
+					if (null != xssfCell)
 					{
-						continue;
+						cellstr=getValue(xssfCell);
 					}
-					DataColumn column = new DataColumn(getValue(xssfCell).replace(" ","").replace("*",""));
+					DataColumn column = new DataColumn(cellstr.replace(" ","").replace("*",""));
 					collection.Add(column);
 				}
 			} else
@@ -323,11 +324,12 @@ public class DBLoad
 				for (int k = 0; k < call_num; k++)
 				{
 					XSSFCell xssfCell = xssfRow.getCell(k);
-					if (null == xssfCell)
+					String cellstr="";
+					if (null != xssfCell)
 					{
-						continue;
+						cellstr=getValue(xssfCell);
 					}
-					dataRow.setValue(collection.get(k), getValue(xssfCell));
+					dataRow.setValue(collection.get(k), cellstr);
 					dataRow.columns = collection;
 				}
 				Tb.Rows.add(dataRow);

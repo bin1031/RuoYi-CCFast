@@ -55,6 +55,11 @@ public class WF_TSDev2Interface extends bp.difference.handler.DirectoryPageBase
 		long workid = Dev2Interface.Node_CreateBlankWork(this.getFlowNo(), ap.getHisHT());
 		return String.valueOf(workid);
 	}
+
+	public String Node_SetDraft() throws Exception {
+		Dev2Interface.Node_SetDraft(this.getWorkID());
+		return "执行成功";
+	}
 	/** 
 	 执行发送动作.
 	 

@@ -151,6 +151,12 @@ public class FrmAttachmentDB extends EntityMyPK
 	public final void setMyNote(String value){
 		this.SetValByKey(FrmAttachmentDBAttr.MyNote, value);
 	}
+	public final String getNoOfObj()  {
+		return this.GetValStringByKey(FrmAttachmentDBAttr.NoOfObj);
+	}
+	public final void setNoOfObj(String value){
+		this.SetValByKey(FrmAttachmentDBAttr.NoOfObj, value);
+	}
 	/** 
 	 记录人
 	*/

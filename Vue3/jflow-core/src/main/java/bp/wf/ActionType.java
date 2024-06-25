@@ -105,7 +105,7 @@ public enum ActionType
 	/**
 	 自动工作审核(日志)
 	 */
-	AutoWorkCheck(221),
+	AutoWorkCheck(2201),
 	/**
 	 删除子线程
 	*/

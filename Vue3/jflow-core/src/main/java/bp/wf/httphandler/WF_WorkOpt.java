@@ -2093,6 +2093,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		tkDt.Columns.Add("WriteStamp", String.class);
 		tkDt.Columns.Add("SigantureEnabel", Integer.class);//签名方式
 		tkDt.Columns.Add("FWCAth", Integer.class);//附件上传
+		tkDt.Columns.Add("Exer", String.class);//执行人
 		//流程附件集合.
 		DataTable athDt = new DataTable("Aths");
 		athDt.Columns.Add("NodeID", Integer.class);
@@ -2327,6 +2328,10 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				{
 					fwcAth = "0";
 				}
+
+				//添加执行人，前端须查询执行人的附件
+				row.setValue("Exer", tk.getExer());
+
 				row.setValue("FWCAth", fwcAth);
 
 				row.setValue("WritImg", "");
@@ -2739,6 +2744,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		tkDt.Columns.Add("WriteStamp", String.class);
 		tkDt.Columns.Add("SigantureEnabel", Integer.class);
 		tkDt.Columns.Add("FWCAth", Integer.class);
+		tkDt.Columns.Add("Exer", String.class);
 		//流程附件.
 		DataTable athDt = new DataTable("Aths");
 		athDt.Columns.Add("NodeID", Integer.class);
@@ -3016,6 +3022,10 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 						{
 							fwcAth = "0";
 						}
+
+						//添加执行人，前端须查询执行人的附件
+						row.setValue("Exer", tk.getExer());
+
 						row.setValue("FWCAth", fwcAth);
 
 						row.setValue("WritImg", "");
@@ -3451,6 +3461,8 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		tkDt.Columns.Add("Msg", String.class);
 		tkDt.Columns.Add("EmpFrom", String.class);
 		tkDt.Columns.Add("EmpFromT", String.class);
+		tkDt.Columns.Add("EmpTo", String.class);
+		tkDt.Columns.Add("EmpToT", String.class);
 		tkDt.Columns.Add("DeptName", String.class);
 		tkDt.Columns.Add("RDT", String.class);
 		tkDt.Columns.Add("ParentNode", Integer.class);
@@ -3461,6 +3473,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		tkDt.Columns.Add("WriteStamp", String.class);
 		tkDt.Columns.Add("SigantureEnabel", Integer.class); //签名方式
 		tkDt.Columns.Add("FWCAth", Integer.class); //签名方式
+		tkDt.Columns.Add("Exer", String.class); //执行人
 		//流程附件.
 		DataTable athDt = new DataTable("Aths");
 		athDt.Columns.Add("NodeID", Integer.class);
@@ -3562,8 +3575,8 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					continue;
 				//1.退回到的节点显示
 				//zsy5.23修改为无论任何节点都正常展示
-//				if (wcDesc.getFWCIsShowReturnMsg() == 1 && tk.getNDTo() != this.getNodeID())
-//					continue;
+				if (wcDesc.getFWCIsShowReturnMsg() == 1 && tk.getNDTo() != this.getNodeID())
+					continue;
 			}
 
 			// 如果是当前的节点.当前人员可以处理, 已经审批通过的人员.
@@ -3606,11 +3619,15 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 						row.setValue("NodeName", tk.getNDToT());
 						row.setValue("EmpFrom", tk.getEmpTo() );
 						row.setValue("EmpFromT", tk.getEmpToT() );
+						row.setValue("EmpTo", tk.getEmpTo() );
+						row.setValue("EmpToT", tk.getEmpToT() );
 					}else{
 						row.setValue("NodeID", tk.getNDFrom());
 						row.setValue("NodeName", tk.getNDFromT());
 						row.setValue("EmpFrom", tk.getEmpFrom() );
 						row.setValue("EmpFromT", tk.getEmpFromT() );
+						row.setValue("EmpTo", tk.getEmpTo() );
+						row.setValue("EmpToT", tk.getEmpToT() );
 					}
 
 					row.setValue("ParentNode", 0);
@@ -3648,6 +3665,10 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					{
 						fwcAth = "0";
 					}
+
+					//添加执行人，前端须查询执行人的附件
+					row.setValue("Exer", tk.getExer());
+
 					row.setValue("FWCAth", fwcAth);
 
 					row.setValue("WritImg", "");
@@ -3701,6 +3722,8 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 									row.setValue("Msg", mysubtk.getMsgHtml());
 									row.setValue("EmpFrom", mysubtk.getEmpFrom() );
 									row.setValue("EmpFromT", mysubtk.getEmpFromT() );
+									row.setValue("EmpTo", mysubtk.getEmpTo() );
+									row.setValue("EmpToT", mysubtk.getEmpToT() );
 
 									//获取部门
 									DeptName = "";
@@ -3749,19 +3772,34 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					break;
 			}
 		}
-
 		//获取未来运算到的节点
 		if(gwf.getWFState()!=WFState.Complete && wcDesc.getFWCIsShowTruck() == true){
 			Nodes nds = new Nodes(this.getFlowNo());
 			WF_WorkOpt_OneWork oneWork = new WF_WorkOpt_OneWork();
 			String nodeIDs = oneWork.GetFutureNodeNotContainsEmps();
+			SelectAccpers sas = new SelectAccpers();
+			sas.Retrieve(SelectAccperAttr.WorkID,this.getWorkID());
+
+			SelectAccpers csa = null;
 			for(String nodeID : nodeIDs.split(",")){
 				if(DataType.IsNullOrEmpty(nodeID) == true)
 					continue;
 				//是否已审核.
 				if(runNodes.contains(nodeID+",") == true)
 					continue;
-
+				//获取处理人
+				Entities ens = sas.GetEntitiesByKey(SelectAccperAttr.FK_Node,nodeID);
+				String empNos="";
+				String empNames="";
+				if(ens!=null){
+					csa = (SelectAccpers) ens;
+					for(SelectAccper sa :csa.ToJavaList()){
+						empNos +=sa.getEmpNo()+",";
+						empNames +=sa.getEmpName()+",";
+					}
+					empNos = empNos.substring(0, empNos.length()-1);
+					empNames = empNames.substring(0, empNames.length()-1);
+				}
 				row = tkDt.NewRow();
 				row.setValue("NodeID", nodeID);
 				Node mynd = (Node)nds.GetEntityByKey(nodeID);
@@ -3769,9 +3807,13 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				row.setValue("ParentNode", 0);
 				row.setValue("RDT", "");
 				row.setValue("Msg", "未审批");
-				row.setValue("EmpFrom", "");
-				row.setValue("EmpFromT", "");
+				row.setValue("EmpFrom", empNos);
+				row.setValue("EmpFromT", empNames);
+				row.setValue("EmpTo", "");
+				row.setValue("EmpToT", "");
 				row.setValue("DeptName", "");
+				if(mynd.getHisNodeType()==NodeType.CCNode)
+					row.setValue("ActionType", ActionType.CC.getValue());
 				tkDt.Rows.add(row);
 			}
 		}
@@ -3791,6 +3833,8 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			row.setValue("Msg", Dev2Interface.GetCheckInfo(this.getFlowNo(), this.getWorkID(), this.getNodeID(), wcDesc.getFWCDefInfo()));
 			row.setValue("EmpFrom", WebUser.getNo());
 			row.setValue("EmpFromT", WebUser.getName());
+			row.setValue("EmpTo", WebUser.getNo());
+			row.setValue("EmpToT", WebUser.getName());
 			row.setValue("DeptName", WebUser.getDeptName());
 			row.setValue("ActionType", ActionType.Forward.getValue());
 			row.setValue("Tag", Dev2Interface.GetCheckTag(this.getFlowNo(), this.getWorkID(), this.getNodeID(), WebUser.getNo()));
@@ -3874,6 +3918,11 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		obj_Ath.AddWhere(FrmAttachmentDBAttr.FK_FrmAttachment, "ND" + this.getNodeID() + "_FrmWorkCheck");
 		obj_Ath.addAnd();
 		obj_Ath.AddWhere(FrmAttachmentDBAttr.RefPKVal, String.valueOf(this.getWorkID()));
+		String exer = this.GetRequestVal("Exer");
+		if(DataType.IsNullOrEmpty(exer) == false){
+			obj_Ath.addAnd();
+			obj_Ath.AddWhere(FrmAttachmentDBAttr.Rec, this.GetRequestVal("Exer"));
+		}
 		obj_Ath.addOrderBy(FrmAttachmentDBAttr.RDT);
 		obj_Ath.DoQuery();
 
@@ -5077,6 +5126,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		}
 		catch (Exception ex)
 		{
+			ex.printStackTrace();
 			return "err@" + ex.getMessage();
 		}
 	}

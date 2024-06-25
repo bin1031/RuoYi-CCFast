@@ -1,0 +1,7 @@
+var y=Object.defineProperty;var D=(r,e,t)=>e in r?y(r,e,{enumerable:!0,configurable:!0,writable:!0,value:t}):r[e]=t;var l=(r,e,t)=>D(r,typeof e!="symbol"?e+"":e,t);var u=(r,e,t)=>new Promise((o,i)=>{var n=a=>{try{p(t.next(a))}catch(m){i(m)}},s=a=>{try{p(t.throw(a))}catch(m){i(m)}},p=a=>a.done?o(a.value):Promise.resolve(a.value).then(n,s);p((t=t.apply(r,e)).next())});import{PageBaseGroupEdit as d}from"./PageBaseGroupEdit-DpGRAgv1.js";import{aq as E,ar as c,aV as I,aU as f}from"./entry/index-tRmWMWwT-1719280569339.js";import{GloComm as h}from"./GloComm-D4qbQXIT.js";import{EnumHidItem as G}from"./EnumHidItem-B986PflW.js";import"./Help-D0bDMZWg.js";import"./vue-C-gSZsqJ.js";import"./antd-DrG0JCrJ.js";import"./FrmTrack-CegRnvk4.js";import"./DBAccess-CwDGanXL.js";class V extends d{constructor(){super("GPE_EnumHidItems");l(this,"Desc0",`
+  #### 帮助
+  - 禁用：不启用.
+  `);l(this,"Desc1",`
+  #### 帮助
+  - 启用
+  `);this.PageTitle="点击事件隐藏选项"}AfterSave(t,o){}BtnClick(t,o,i){var n;if(i=="字典维护"){const s=h.UrlSearch("TS.FrmUI.SFTable");return new E(c.OpenUrlByDrawer75,s)}if(i==="落值填充"||i==="填充"){const s=h.UrlEn("TS.MapExt.FullData",(n=this.entity)==null?void 0:n.MyPK);return new E(c.OpenUrlByDrawer75,s)}}Init(){return u(this,null,function*(){this.entity=new I,this.KeyOfEn=f.DoWay,yield this.entity.InitDataForMapAttr("EnumHidItems",this.GetRequestVal("PKVal")),this.AddGroup("A","点击事件隐藏选项"),this.Blank("0","禁用",this.Desc0),this.AddEntity("1","启用",new G,this.Desc1)})}}export{V as GPE_EnumHidItems};

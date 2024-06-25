@@ -1098,6 +1098,12 @@ public class Node extends Entity
 		return this.GetValBooleanByKey(NodeAttr.AutoJumpRole2);
 	}
 	/**
+	 自动跳转规则2-未来节点处理人已出现
+	 */
+	public final boolean getAutoJumpRole3()  {
+		return this.GetValBooleanByKey(NodeAttr.AutoJumpRole3);
+	}
+	/**
 	 跳转的表达式.
 	*/
 	public final String getAutoJumpExp()  {
@@ -2616,6 +2622,7 @@ public class Node extends Entity
 		map.AddTBInt(NodeAttr.AutoJumpRole0, 0, "处理人就是提交人0", false, false);
 		map.AddTBInt(NodeAttr.AutoJumpRole1, 0, "处理人已经出现过1", false, false);
 		map.AddTBInt(NodeAttr.AutoJumpRole2, 0, "处理人与上一步相同2", false, false);
+		map.AddTBInt(NodeAttr.AutoJumpRole3, 0, "未来节点处理人已经出现过", false, false);
 
 		map.AddTBString(NodeAttr.AutoJumpExp, null, "表达式", true, false, 0, 200, 10, true);
 		//@0=上一个节点发送时@1=当前节点工作打开时.

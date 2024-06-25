@@ -4,6 +4,7 @@ import bp.difference.handler.CommonFileUtils;
 import bp.sys.*;
 import bp.da.*;
 import bp.en.*; import bp.en.Map;
+import bp.sys.base.EventBase;
 import bp.wf.template.*;
 import bp.difference.*;
 import bp.tools.*;
@@ -61,6 +62,29 @@ public class WF_Admin_AttrNode extends bp.difference.handler.DirectoryPageBase
 		dtBuess.TableName = "BuessUnits";
 		ArrayList<BuessUnitBase> al = ClassFactory.GetObjects("BP.Sys.BuessUnitBase");
 		for (BuessUnitBase en : al)
+		{
+			DataRow dr = dtBuess.NewRow();
+			dr.setValue("No", en.toString());
+			dr.setValue("Name", en.getTitle());
+			dtBuess.Rows.add(dr);
+		}
+
+		return Json.ToJson(dtBuess);
+	}
+
+	/**
+	 * 获取eventbase类
+	 * @return
+	 */
+	public final String ActionEventBase_Init()
+	{
+		//业务单元集合.
+		DataTable dtBuess = new DataTable();
+		dtBuess.Columns.Add("No", String.class);
+		dtBuess.Columns.Add("Name", String.class);
+		dtBuess.TableName = "EventBase";
+		ArrayList<EventBase> al = ClassFactory.GetObjects("BP.Sys.Base.EventBase");
+		for (EventBase en : al)
 		{
 			DataRow dr = dtBuess.NewRow();
 			dr.setValue("No", en.toString());

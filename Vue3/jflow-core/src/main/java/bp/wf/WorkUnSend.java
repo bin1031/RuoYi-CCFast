@@ -438,41 +438,7 @@ public class WorkUnSend
 		if(str.contains("err@") == false){
 			String table = "ND" + Integer.parseInt(FlowNo) + "Track";
 			String dbStr = SystemConfig.getAppCenterDBVarStr();
-
-			//1. 撤销发送后的删除信息.  for:天宇.
-			//检查一下当前节点审核组件的状态是否启用? 如果启用了:将自己本次审核的信息和保存的历史审核信息都删除.（历史审核信息保存在ActionType=1的Msg字段中以'WorkCheck@XXX'的形式保存）
 			int nodeID = DBAccess.RunSQLReturnValInt("SELECT FK_Node FROM WF_GenerWorkFlow WHERE WorkID=" + this.WorkID, 0);
-			Node nd = new Node(nodeID);
-			String sql = "";
-			if (nd.getFrmWorkCheckSta() == FrmWorkCheckSta.Enable)
-			{
-				//按照日期排序.
-				sql = "SELECT MyPK,ActionType FROM " + table + " WHERE ActionType IN (1,22) AND NDFrom=" + nodeID + " AND WorkID= " + this.WorkID + " ORDER BY RDT";
-				DataTable dataTable = DBAccess.RunSQLReturnTable(sql);
-				//删除第一个：发送信息.
-				for (DataRow dr : dataTable.Rows)
-				{
-					String pkaval = dr.getValue("MyPK").toString(); //主键值.
-					int actionType = Integer.parseInt(dr.getValue(1).toString()); //类型值.
-					if (actionType == 1)
-					{
-						DBAccess.RunSQL("DELETE FROM " + table + " WHERE MyPK='" + pkaval + "'");
-						break;
-					}
-				}
-				//删除第2个：审核信息.
-				for (DataRow dr : dataTable.Rows)
-				{
-					String pkaval = dr.getValue("MyPK").toString(); //主键值.
-					int actionType = Integer.parseInt(dr.getValue(1).toString()); //类型值.
-					if (actionType == 22)
-					{
-						DBAccess.RunSQL("DELETE FROM " + table + " WHERE MyPK='" + pkaval + "'");
-						break;
-					}
-				}
-			}
-			//撤销发送后的删除信息.
 
 			//2. 检查是否原路返回? 如果有，撤销后改变为 退回状态. for:北科大.
 			/* 检查该退回是否是原路返回 ? */

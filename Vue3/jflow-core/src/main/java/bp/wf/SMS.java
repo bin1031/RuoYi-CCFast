@@ -458,7 +458,7 @@ public class SMS extends EntityMyPK
 			//如果是SAAS模式.
 			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 			{
-				SendMsgToSAAS();
+                //SendMsgToSAAS();
 				return;
 			}
 			if (this.getHisEmailSta() != MsgSta.UnRun)

@@ -1,5 +1,6 @@
 package bp.wf.httphandler;
 
+import bp.ccbill.FrmBill;
 import bp.da.*;
 import bp.difference.handler.CommonUtils;
 import bp.difference.handler.DirectoryPageBase;
@@ -209,7 +210,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		}
 		ur.SetValByKey(UserRegeditAttr.Vals, vals);
 		//查询结果
-		QueryObject qo = Search_Data(ens, en, map, ur);
+		QueryObject qo = Search_Data(ens, en, map, ur, "ContrastDtl");
 		//获取配置信息
 		EnCfg encfg = new EnCfg();
 		encfg.setNo(this.getEnsName());
@@ -840,7 +841,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 
 		if (DataType.IsNullOrEmpty(paras) == false)
 		{
-			String[] str = paras.split("~");
+			String[] str = paras.split("～");
 
 
 			int idx = 0;
@@ -1006,6 +1007,9 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 				continue;
 			}
 
+			Attr attr= attrs.GetAttrByKey(key);
+			if (attr == null)
+				continue;
 			Object valObj = val;
 
 			if (SystemConfig.getAppCenterDBFieldIsParaDBType() == true)
@@ -1013,14 +1017,23 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 				valObj = bp.sys.base.Glo.GenerRealType(en.getEnMap().getAttrs(), key, val);
 			}
 
-			if (idx == 0)
-			{
-				qo.AddWhere(key, valObj);
-			}
-			else
-			{
+			if (idx != 0)
 				qo.addAnd();
-				qo.AddWhere(key, valObj);
+
+			switch (attr.getMyDataType())
+			{
+				case DataType.AppBoolean:
+				case DataType.AppInt:
+					qo.AddWhere(key, Integer.parseInt(valObj.toString()));
+					break;
+				case DataType.AppMoney:
+				case DataType.AppFloat:
+				case DataType.AppDouble:
+					qo.AddWhere(key, Float.parseFloat(valObj.toString()));
+					break;
+				default:
+					qo.AddWhere(key,  valObj);
+					break;
 			}
 			idx++;
 		}
@@ -1669,7 +1682,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			{
 				continue;
 			}
-			if ((count != 0 && DataType.IsNullOrEmpty(searchVisable)) || (count == 0 && attr.getUIVisible()== false))
+			if ((count != 0 && DataType.IsNullOrEmpty(searchVisable)) || (count == 0 && !attr.getUIVisible()))
 			{
 				continue;
 			}
@@ -1695,7 +1708,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 
 		ds.Tables.add(md.ToDataTableField("Sys_MapData"));
 
-		QueryObject qo = Search_Data(ens, en, map, ur);
+		QueryObject qo = Search_Data(ens, en, map, ur, "CommSearch");
 		//获得行数.
 		ur.SetPara("RecCount", qo.GetCount());
 		ur.Save();
@@ -1762,16 +1775,16 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		//增加排序
 		String orderBy = "";
 		boolean isDesc = false;
-		if (DataType.IsNullOrEmpty(ur.getOrderBy()) == false)
+		if (!DataType.IsNullOrEmpty(ur.getOrderBy()))
 		{
 			orderBy = ur.getOrderBy();
-			isDesc = ur.getOrderWay().equals("desc") == true ? true : false;
+			isDesc = ur.getOrderWay().equals("desc");
 		}
 
-		if (DataType.IsNullOrEmpty(ur.getOrderBy()) == true && encfg != null)
+		if (DataType.IsNullOrEmpty(ur.getOrderBy()))
 		{
 			orderBy = encfg.GetValStrByKey("OrderBy");
-			if (orderBy.indexOf(",") != -1)
+			if (orderBy.contains(","))
 			{
 				String[] str = orderBy.split("[,]", -1);
 				orderBy = str[0];
@@ -1779,7 +1792,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			isDesc = encfg.GetValBooleanByKey("IsDeSc");
 		}
 
-		if (DataType.IsNullOrEmpty(orderBy) == false)
+		if (!DataType.IsNullOrEmpty(orderBy))
 		{
 			try
 			{
@@ -1875,7 +1888,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 
 	 @return
 	*/
-	public final QueryObject Search_Data(Entities ens, Entity en, Map map, UserRegedit ur) throws Exception {
+	public final QueryObject Search_Data(Entities ens, Entity en, Map map, UserRegedit ur, String action) throws Exception {
 
 		//获得关键字.
 		AtPara ap = new AtPara(ur.getVals());
@@ -2180,7 +2193,26 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 
 
 		}
-			///#endregion
+		///#endregion
+		///#region 设置隐藏字段的过滤查询
+		if(!action.equals("CommSearch")) {
+			FrmBill frmBill = new FrmBill(this.getFrmID());
+			String hidenField = frmBill.GetParaString("HidenField");
+			if (DataType.IsNullOrEmpty(hidenField) == false) {
+				hidenField = hidenField.replace("_WebUser.No", WebUser.getNo());
+				hidenField = hidenField.replace("_WebUser.Name", WebUser.getName());
+				hidenField = hidenField.replace("_WebUser.FK_DeptName", WebUser.getDeptName());
+				hidenField = hidenField.replace("_WebUser.FK_Dept", WebUser.getDeptNo());
+				hidenField = hidenField.replace("_WebUser.OrgNo", WebUser.getOrgNo());
+				if (isFirst == false) {
+					qo.addAnd();
+				} else {
+					isFirst = false;
+				}
+				qo.addSQL(hidenField);
+			}
+		}
+		///#endregion 设置隐藏字段的查询
 
 		if (map.DTSearchWay != DTSearchWay.None
 				&& DataType.IsNullOrEmpty(ur.getDTSearchKey()) == false
@@ -2468,10 +2500,6 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 
 		for (Attr attr : map.getAttrs())
 		{
-//			if (1 == 1)
-//			{
-//				continue;
-//			}
 			if(DataType.IsNullOrEmpty(attr.getField()))
 				continue;
 			String val = this.GetRequestVal(attr.getField());
@@ -2658,7 +2686,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		ur.RetrieveFromDBSources();
 		Entities ens = ClassFactory.GetEns(this.getEnsName());
 		Entity en = ens.getNewEntity();
-		QueryObject qo = Search_Data(ens, en, en.getEnMap(), ur);
+		QueryObject qo = Search_Data(ens, en, en.getEnMap(), ur, "CommSearch");
 		EnCfg encfg = new EnCfg();
 		encfg.setNo(this.getEnsName());
 		//增加排序
@@ -3961,6 +3989,16 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 				indexAs = realkey.toUpperCase().indexOf("AS");
 				if (indexAs != -1) {
 					realkey = realkey.substring(indexAs + 2);
+				}else{
+					if(key.indexOf(".")!=-1){
+						String[] strs = key.split("[.]");
+						if(strs.length==2)
+							realkey = strs[1];
+						else
+							realkey = key;
+					}else{
+						realkey = key;
+					}
 				}
 				if (dt.Columns.get(realkey.toUpperCase()) != null) {
 					dt.Columns.get(realkey.toUpperCase()).ColumnName = realkey;
@@ -3981,6 +4019,17 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 				indexAs = realkey.toUpperCase().indexOf("AS");
 				if (indexAs != -1) {
 					realkey = realkey.substring(indexAs + 2);
+				}else{
+					if(key.indexOf(".")!=-1){
+						String[] strs = key.split("[.]");
+						if(strs.length==2)
+							realkey = strs[1];
+						else
+							realkey = key;
+					}else{
+						realkey = key;
+					}
+
 				}
 				if (dt.Columns.get(realkey.toLowerCase()) != null) {
 					dt.Columns.get(realkey.toLowerCase()).ColumnName = realkey;
@@ -4752,7 +4801,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		searchUr.setMyPK(WebUser.getNo() + "_" + this.getEnsName() + "_SearchAttrs");
 		searchUr.RetrieveFromDBSources();
 
-		QueryObject qo = Search_Data(ens, en, map, searchUr);
+		QueryObject qo = Search_Data(ens, en, map, searchUr, "GroupSearch");
 
 		String whereSQL = " " + qo.getSQL().substring(qo.getSQL().indexOf("FROM "));
 

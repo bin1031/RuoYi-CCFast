@@ -552,10 +552,11 @@ public class MapExt extends EntityMyPK
 		map.AddTBInt(MapExtAttr.PRI, 0, "PRI/顺序号", false, false);
 		map.AddTBString(MapExtAttr.AtPara, null, "参数", true, false, 0, 3999, 20);
 
+		map.AddTBString("TagT", null, "Tagt", true, false, 0, 200, 20);
+		map.AddTBString("Tag1T", null, "Tag1", true, false, 0, 200, 20);
 		this.set_enMap(map);
 		return this.get_enMap();
 	}
-
 		///#endregion
 
 

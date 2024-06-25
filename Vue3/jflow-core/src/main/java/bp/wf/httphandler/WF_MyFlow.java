@@ -209,7 +209,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 	/**
 	 * 确认
-	 * 
+	 *
 	 * @return
 	 */
 	public final String Confirm() throws Exception {
@@ -219,7 +219,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 	/**
 	 * 删除子流程
-	 * 
+	 *
 	 * @return
 	 */
 	public final String DelSubFlow() throws Exception {
@@ -229,7 +229,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 	/**
 	 * 加载前置导航数据
-	 * 
+	 *
 	 * @return
 	 */
 	public final String StartGuide_Init() {
@@ -290,7 +290,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 	/**
 	 * 没有WorkID
-	 * 
+	 *
 	 * @return
 	 */
 	public final String MyFlow_Init_NoWorkID() throws Exception {
@@ -469,7 +469,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 	/**
 	 * 初始化(处理分发)
-	 * 
+	 *
 	 * @return
 	 */
 	public final String MyFlow_Init() throws Exception {
@@ -798,7 +798,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 	/**
 	 * 前置导航导入表单数据
-	 * 
+	 *
 	 * @param WorkID
 	 * @param FK_Flow
 	 * @param FK_Node
@@ -931,7 +931,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 	/**
 	 * 结束流程.
-	 * 
+	 *
 	 * @return
 	 */
 	public final String MyFlow_StopFlow() {
@@ -948,7 +948,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 	/**
 	 * 删除流程
-	 * 
+	 *
 	 * @return
 	 */
 	public final String MyFlow_DeleteFlowByReal() {
@@ -965,7 +965,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 	/**
 	 * 保存发送参数.
-	 * 
+	 *
 	 * @return
 	 */
 	public final String SaveParas() throws Exception {
@@ -975,7 +975,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 	/**
 	 * 子线程退回到分流的时候工具栏.
-	 * 
+	 *
 	 * @param gwf
 	 * @param dt
 	 * @param nd
@@ -1035,7 +1035,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 	/**
 	 * 初始化toolbar.
-	 * 
+	 *
 	 * @return
 	 */
 	public final String InitToolBar() throws Exception {
@@ -1879,14 +1879,14 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 			 * "Track WHERE ActionType IN(2,201) AND WorkID=" +
 			 * bp.difference.SystemConfig.getAppCenterDBVarStr() +
 			 * "WorkID  ORDER BY RDT DESC";
-			 * 
+			 *
 			 * ps.Add(ReturnWorkAttr.WorkID, this.WorkID);
 			 * DataTable mydt = DBAccess.RunSQLReturnTable(ps);
-			 * 
+			 *
 			 * //说明退回并原路返回.
 			 * if (mydt.Rows.size() == 0)
 			 * throw new Exception("err@没有找到退回信息..");
-			 * 
+			 *
 			 * //设置当前是否是退回并原路返回? IsBackTracking
 			 * dt.Rows.get(0).getValue("IsBackTrack"] = mydt.Rows.get(0).getValue(3];
 			 * //是否发送并返回.
@@ -1947,7 +1947,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 	/**
 	 * 批量处理
-	 * 
+	 *
 	 * @return
 	 */
 	public final String Batch_InitDDL() throws Exception {
@@ -1963,7 +1963,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 	/**
 	 * 获取主表的方法.
-	 * 
+	 *
 	 * @return
 	 */
 	private Hashtable GetMainTableHT() throws UnsupportedEncodingException {
@@ -1995,7 +1995,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 	/**
 	 * 删除流程
-	 * 
+	 *
 	 * @return
 	 */
 	public final String DeleteFlow() throws Exception {
@@ -2035,7 +2035,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 	/**
 	 * 计算未来流程运行路线
-	 * 
+	 *
 	 * @return
 	 * @throws Exception
 	 */
@@ -2047,7 +2047,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 	/**
 	 * 发送
-	 * 
+	 *
 	 * @return
 	 */
 	public final String Send() throws Exception {
@@ -2265,7 +2265,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 	/**
 	 * 延期发送
-	 * 
+	 *
 	 * @return
 	 */
 	public final String DelayedSend() throws Exception {
@@ -2323,7 +2323,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 	/**
 	 * 批量发送
-	 * 
+	 *
 	 * @return
 	 */
 	public final String StartGuide_MulitSend() throws Exception {
@@ -2362,7 +2362,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 	/**
 	 * 获取调整数据的修改日志
-	 * 
+	 *
 	 * @return
 	 */
 	public final String GetWriteTrack() {
@@ -2379,7 +2379,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 	/**
 	 * 保存并记录日志
-	 * 
+	 *
 	 * @return
 	 */
 	public final String SaveWriteTrack() {
@@ -2415,7 +2415,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 	/**
 	 * 保存
-	 * 
+	 *
 	 * @return
 	 */
 	public final String Save() {
@@ -3031,7 +3031,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 	/**
 	 * 获取表单树数据
-	 * 
+	 *
 	 * @return
 	 */
 	public final String FlowFormTree_Init() throws Exception {
@@ -3300,7 +3300,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 	/**
 	 * 将实体转为树形
-	 * 
+	 *
 	 * @param ens
 	 * @param rootNo
 	 * @param checkIds
@@ -3405,7 +3405,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 	/**
 	 * 产生一个工作节点
-	 * 
+	 *
 	 * @return
 	 */
 	public final String GenerWorkNode() throws Exception {
@@ -3491,7 +3491,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 	/**
 	 * 获取流程实例当前所在节点的信息弹窗
-	 * 
+	 *
 	 * @return
 	 */
 	public final String GetFlowAlertMsg() throws Exception {
@@ -3501,12 +3501,16 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 		DataSet ds = new DataSet();
 		ds.Tables.add(gwf.ToDataTableField("WF_GenerWorkFlow"));
 		ds.Tables.add(dt);
+		//修改一下嵌入式表单的读取状态
+		boolean isReadonly = this.GetRequestValBoolen("IsReadonly");
+		if(isReadonly == false)
+			Dev2Interface.Node_SetWorkRead(gwf.getNodeID(), this.getWorkID());
 		return bp.tools.Json.ToJson(ds);
 	}
 
 	/**
 	 * 初始化子线程信息
-	 * 
+	 *
 	 * @return
 	 */
 	public final String ThreadDtl_Init() throws Exception {
@@ -3573,7 +3577,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 	/**
 	 * 发送单个子线程
-	 * 
+	 *
 	 * @return
 	 */
 	public final String ThreadDtl_SendSubThread() throws Exception {
@@ -3583,7 +3587,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 	/**
 	 * 删除子线程
-	 * 
+	 *
 	 * @return
 	 */
 	public final String ThreadDtl_DelSubThread() throws Exception {

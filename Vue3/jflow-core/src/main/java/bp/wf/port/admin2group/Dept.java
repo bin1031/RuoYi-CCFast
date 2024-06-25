@@ -161,7 +161,11 @@ public class Dept extends EntityTree
 		oa.Insert();
 
 		//设置部门编号.
-		this.setParentNo("100");
+		//找到顶级ID
+		Dept deptP = new Dept();
+		deptP.Retrieve(bp.port.DeptAttr.ParentNo, "0");
+
+		this.setParentNo(deptP.getNo());
 		this.setOrgNo(this.getNo());
 		this.DirectUpdate();
 
