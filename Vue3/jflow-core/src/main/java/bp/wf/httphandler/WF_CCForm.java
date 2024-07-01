@@ -3051,23 +3051,31 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         DataSet ds = new DataSet();
 
         MapDtl md = new MapDtl(this.getEnsName());
-        if (this.getNodeID() != 0 && !Objects.equals(md.getFrmID(), "Temp") && this.getEnsName().contains("ND" + this.getNodeID()) == false && this.getNodeID() != 999999) {
+        if (this.getNodeID() != 0 && md.getFrmID().equals("Temp")==false && this.getNodeID() != 999999) {
             Node nd = new Node(this.getNodeID());
-
-//			if (nd.getHisFormType() == NodeFormType.SheetTree || nd.getHisFormType() == NodeFormType.RefNodeFrm)
-//			{
-//
-//			}
             /*如果
              * 1,传来节点ID, 不等于0.
              * 2,不是节点表单.  就要判断是否是独立表单，如果是就要处理权限方案。*/
             FrmNode fn = new FrmNode(nd.getNodeID(), this.getFrmID());
-            /**自定义权限.
-             */
-            if (fn.getFrmSln() == FrmSln.Self) {
-                md.setNo(this.getEnsName() + "_" + this.getNodeID());
-                if (md.RetrieveFromDBSources() == 0) {
-                    md = new MapDtl(this.getEnsName());
+            Flow flow = new Flow(nd.getFlowNo());
+            if (flow.getFlowDevModel() == FlowDevModel.JiJian || nd.getHisFormType() == NodeFormType.SheetTree || nd.getHisFormType() == NodeFormType.RefOneFrmTree || nd.getHisFormType() == NodeFormType.FoolTruck) {
+                /*如果
+                 * 1,传来节点ID, 不等于0.
+                 * 2,不是节点表单.  就要判断是否是独立表单，如果是就要处理权限方案。*/
+                if (fn.getFrmSln() == FrmSln.Readonly) {
+                    md.setItIsInsert(false);
+                    md.setItIsDelete(false);
+                    md.setItIsUpdate(false);
+                    md.setItIsReadonly(true);
+                }
+
+                /**自定义权限.*/
+                if (fn.getFrmSln() == FrmSln.Self) {
+                    md.setNo(this.getEnsName() + "_" + this.getNodeID());
+                    if (md.RetrieveFromDBSources() == 0) {
+                        md.setNo(this.getEnsName());
+                        /*如果设置了自定义方案，但是没有定义，从表属性，就需要去默认值. */
+                    }
                 }
             }
         }

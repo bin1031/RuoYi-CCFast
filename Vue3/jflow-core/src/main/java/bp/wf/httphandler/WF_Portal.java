@@ -802,6 +802,8 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		//检查数据库连接.
 		try
 		{
+			bp.da.Log.DefaultLogWriteLine(LogType.Info, "数据库类型："+ SystemConfig.getAppCenterDBType());
+			bp.da.Log.DefaultLogWriteLine(LogType.Info, "数据库连接："+ SystemConfig.getAppCenterDSN());
 			DBAccess.TestIsConnection();
 
 
@@ -1576,6 +1578,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 	public final String Default_LogOut() throws Exception {
 
 		String orgNo = WebUser.getOrgNo();
+		WebUser.setOrgName("");//退出登录时，清理组织名称
 		WebUser.Exit();
 
 		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)

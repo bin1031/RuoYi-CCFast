@@ -7,6 +7,7 @@ import bp.port.Dept;
 import bp.sys.*;
 import bp.tools.*;
 import bp.web.*;
+import bp.wf.data.CHNode;
 import bp.wf.template.*;
 import bp.difference.*;
 import bp.wf.template.sflow.*;
@@ -4943,6 +4944,9 @@ public class Dev2Interface
 		if (fwcView != null)
 		{
 			t.setTag(t.getTag() + fwcView);
+			GenerWorkerList gwl = new GenerWorkerList(workid,nodeFromID,WebUser.getNo());
+			gwl.SetPara("FWCView",fwcView.replace("@FWCView=",""));
+			gwl.Update();
 		}
 
 		try
@@ -5044,7 +5048,7 @@ public class Dev2Interface
 			DBAccess.RunSQL(ps);
 
 			//写入日志.
-			WriteTrack(flowNo, currNodeID, nodeName, workid, fid, msg, ActionType.WorkCheck, tag, null, writeImg, optionName, null, null, null, null, checkTime, fwcView);
+			WriteTrack(flowNo, currNodeID, nodeName, workid, fid, msg, ActionType.WorkCheck, tag, null, writeImg, optionName, null, null, null, null, checkTime, fwcView,null);
 			return;
 		}
 
@@ -5069,26 +5073,22 @@ public class Dev2Interface
 		{
 			String myPK = DBAccess.RunSQLReturnStringIsNull("SELECT MyPK From " + trackTable + " Where ActionType=" + ActionType.WorkCheck.getValue() + " AND  NDFrom=" + currNodeID + " AND  NDTo=" + currNodeID + " AND WorkID=" + workid + " AND FID=" + fid + " AND EmpFrom='" + WebUser.getNo() + "'", "");
 			DBAccess.SaveBigTextToDB(writeImg, trackTable, "MyPK", myPK, "WriteDB");
+			return;
 		}
 
-		if (num > 1)
-		{
-			ps.clear();
-			ps.SQL = "DELETE FROM ND" + Integer.parseInt(flowNo) + "Track WHERE  NDFrom=" + dbStr + "NDFrom AND  NDTo=" + dbStr + "NDTo AND WorkID=" + dbStr + "WorkID AND FID=" + dbStr + "FID AND EmpFrom=" + dbStr + "EmpFrom";
-			ps.Add(TrackAttr.NDFrom, currNodeID);
-			ps.Add(TrackAttr.NDTo, currNodeID);
-			ps.Add(TrackAttr.WorkID, workid);
-			ps.Add(TrackAttr.FID, fid);
-			ps.Add(TrackAttr.EmpFrom, WebUser.getNo(), false);
-			DBAccess.RunSQL(ps);
-			num = 0;
-		}
 
-		if (num == 0)
-		{
-			//如果没有更新到，就写入.
-			WriteTrack(flowNo, currNodeID, nodeName, workid, fid, msg, ActionType.WorkCheck, tag, null, writeImg, optionName, null, null, null, null, null, fwcView);
-		}
+		ps.clear();
+		ps.SQL = "DELETE FROM ND" + Integer.parseInt(flowNo) + "Track WHERE  NDFrom=" + dbStr + "NDFrom AND  NDTo=" + dbStr + "NDTo AND WorkID=" + dbStr + "WorkID AND FID=" + dbStr + "FID AND EmpFrom=" + dbStr + "EmpFrom";
+		ps.Add(TrackAttr.NDFrom, currNodeID);
+		ps.Add(TrackAttr.NDTo, currNodeID);
+		ps.Add(TrackAttr.WorkID, workid);
+		ps.Add(TrackAttr.FID, fid);
+		ps.Add(TrackAttr.EmpFrom, WebUser.getNo(), false);
+		DBAccess.RunSQL(ps);
+
+		//如果没有更新到，就写入.
+		WriteTrack(flowNo, currNodeID, nodeName, workid, fid, msg, ActionType.WorkCheck, tag, null, writeImg, optionName, null, null, null, null, null, fwcView,null);
+
 	}
 	/**
 	 写入日志组件
@@ -7825,15 +7825,12 @@ c	*/
 	public static String Flow_ReSend(long workid, int toNodeID, String toEmpIDs, String note) throws Exception {
 		GenerWorkFlow gwf = new GenerWorkFlow(workid);
 		if (gwf.getWFState() == WFState.Complete)
-		{
 			return "err@该流程已经运行完成您不能执行调整,可以执行回滚.";
-		}
 
 		if (gwf.getFID() != 0)
 		{
 			return "err@当前是子线程节点，您不能跳转.";
 		}
-
 		bp.wf.Node nd = new Node(toNodeID);
 		if (nd.getItIsSubThread() == true)
 		{
@@ -7894,7 +7891,56 @@ c	*/
 			bp.wf.Dev2Interface.Flow_DoFlowOver(item.getWorkID(), "调整强制结束");
 		}
 
-		//BP.DA.DBAccess.RunSQL("DELETE FROM WF_GenerWorkerlist WHERE IsPass!=1 AND FID="+workid)
+		Date dtOfShould = new Date();
+
+		if (nd.getHisCHWay() == CHWay.ByTime)
+		{
+			CHNode chNode = new CHNode();
+			chNode.setMyPK(workid + "_" + nd.getNodeID());
+			if (chNode.RetrieveFromDBSources() != 0)
+			{
+				dtOfShould = DateUtils.parse(chNode.getEndDT());
+			}
+			else
+			{
+				//按天、小时考核
+				if (nd.GetParaInt("CHWayOfTimeRole", 0) == 0)
+				{
+					//增加天数. 考虑到了节假日.
+					//判断是修改了节点期限的天数
+					int timeLimit = nd.getTimeLimit();
+					dtOfShould = Glo.AddDayHoursSpan(new Date(), timeLimit, nd.getTimeLimitHH(), nd.getTimeLimitMM(), nd.getTWay());
+				}
+				//按照节点字段设置
+				if (nd.GetParaInt("CHWayOfTimeRole", 0) == 1)
+				{
+					//获取设置的字段、
+					String keyOfEn = nd.GetParaString("CHWayOfTimeRoleField");
+					if (DataType.IsNullOrEmpty(keyOfEn) == true)
+					{
+						nd.setHisCHWay(CHWay.None);
+					}
+					else
+					{
+						Work work = nd.getHisWork();
+						work.setOID(workid);
+						work.RetrieveFromDBSources();
+						dtOfShould = DataType.ParseSysDateTime2DateTime(work.GetValByKey(keyOfEn).toString());
+					}
+
+				}
+			}
+		}
+
+		//求警告日期.
+		Date dtOfWarning = new Date();
+		if (nd.getWarningDay() == 0)
+			dtOfWarning = dtOfShould;
+		else
+			//计算警告日期.
+			//增加小时数. 考虑到了节假日.
+			dtOfWarning = Glo.AddDayHoursSpan(new Date(), (int)nd.getWarningDay(), 0, 0, nd.getTWay());
+
 		String todoEmpsExts = "";
 		for (Emp item : emps.ToJavaList())
 		{
@@ -7911,6 +7957,14 @@ c	*/
 			gwl.setNodeName(nd.getName());
 			gwl.setFlowNo(nd.getFlowNo());
 			gwl.setItIsEnable(true);
+			//应完成日期.
+			if (nd.getHisCHWay() == CHWay.None)
+				gwl.setSDT("无");
+			else
+				gwl.setSDT(DateUtils.format(dtOfShould,DataType.getSysDateTimeFormat() + ":ss"));
+
+			//警告日期.
+			gwl.setDTOfWarning(DateUtils.format(dtOfWarning,DataType.getSysDateTimeFormat()));
 			gwl.Insert();
 
 			todoEmpsExts += item.getUserID() + "," + item.getName() + ";";
@@ -10968,7 +11022,6 @@ c	*/
 	public static String Node_SaveWork(long workID, Hashtable htWork, DataSet dsDtls,DataSet dsAths,boolean isSend) throws Exception {
 		if (htWork == null)
 			return "参数错误，htWork 不能为空, 保存失败。";
-
 		GenerWorkFlow gwf = new GenerWorkFlow(workID);
 		try
 		{
@@ -11116,15 +11169,15 @@ c	*/
 				mapdtls.Retrieve(MapDtlAttr.FK_MapData, nd.getNodeFrmID(), null);
 				for (MapDtl mapDtl : mapdtls.ToJavaList())
 				{
+					GEEntity en = new GEEntity(mapDtl.getNo());
 					String msg = "err@请重新填写明细表必填字段：";
 					MapAttrs mapAttrs = mapDtl.getMapAttrs();
 					for (MapAttr mapAttr : mapAttrs.ToJavaList())
 					{
 						if (mapAttr.getUIIsInput())
 						{
-							String sql = "select RefPK FROM " + mapDtl.getPTable() + " where RefPK = '"+ workID +"' AND  (" + mapAttr.getKeyOfEn() + " != '' || " + mapAttr.getKeyOfEn() + " != null )";
-							int result = DBAccess.RunSQLReturnValInt(sql,0);
-							if(result == 0){
+							String val = en.GetValStrByKey(mapAttr.getKeyOfEn());
+							if (DataType.IsNullOrEmpty(val) == true) {
 								msg += mapDtl.getName()+" ："+mapAttr.getName()+"，";
 							}
 						}

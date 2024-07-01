@@ -3503,7 +3503,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 		ds.Tables.add(dt);
 		//修改一下嵌入式表单的读取状态
 		boolean isReadonly = this.GetRequestValBoolen("IsReadonly");
-		if(isReadonly == false)
+		if(isReadonly == false && gwf.getWFState()!=WFState.Complete)
 			Dev2Interface.Node_SetWorkRead(gwf.getNodeID(), this.getWorkID());
 		return bp.tools.Json.ToJson(ds);
 	}

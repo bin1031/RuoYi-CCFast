@@ -697,7 +697,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
         String json = "";
         try {
             //流程信息
-            String sql = "SELECT No \"No\", Name \"Name\", ChartType \"ChartType\" FROM WF_Flow WHERE No='" + fk_flow + "'";
+            String sql = "SELECT No as \"No\", Name as \"Name\", ChartType as \"ChartType\" FROM WF_Flow WHERE No='" + fk_flow + "'";
             dt = DBAccess.RunSQLReturnTable(sql);
             dt.TableName = "WF_Flow";
             ds.Tables.add(dt);
@@ -706,19 +706,19 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
             // NodePosType=0，开始节点， 1中间节点,2=结束节点.
             // RunModel= select * FROM sys_enums where Enumkey='RunModel'
             // TodolistModel= select * FROM sys_enums where Enumkey='TodolistModel' ;
-            sql = "SELECT NodeID \"ID\", Name \"Name\", ICON \"Icon\", X \"X\", Y \"Y\", NodePosType \"NodePosType\",RunModel \"RunModel\",HisToNDs \"HisToNDs\",TodolistModel \"TodolistModel\" FROM WF_Node WHERE FK_Flow='" + fk_flow + "' ORDER BY Step";
+            sql = "SELECT NodeID as \"ID\", Name as \"Name\", ICON as \"Icon\", X as \"X\", Y as \"Y\", NodePosType as \"NodePosType\",RunModel as \"RunModel\",HisToNDs as \"HisToNDs\",TodolistModel as \"TodolistModel\" FROM WF_Node WHERE FK_Flow='" + fk_flow + "' ORDER BY Step";
             dt = DBAccess.RunSQLReturnTable(sql);
             dt.TableName = "WF_Node";
             ds.Tables.add(dt);
 
             //标签信息
-            sql = "SELECT MyPK \"MyPK\", Name \"Name\", X \"X\", Y \"Y\" FROM WF_LabNote WHERE FK_Flow='" + fk_flow + "'";
+            sql = "SELECT MyPK as \"MyPK\", Name  as\"Name\", X as \"X\", Y as \"Y\" FROM WF_LabNote WHERE FK_Flow='" + fk_flow + "'";
             dt = DBAccess.RunSQLReturnTable(sql);
             dt.TableName = "WF_LabNote";
             ds.Tables.add(dt);
 
             //线段方向信息
-            sql = "SELECT Node \"Node\", ToNode \"ToNode\", 0 as  \"DirType\", 0 as \"IsCanBack\" FROM WF_Direction WHERE FK_Flow='" + fk_flow + "'";
+            sql = "SELECT Node as \"Node\", ToNode as \"ToNode\", 0 as  \"DirType\", 0 as \"IsCanBack\" FROM WF_Direction WHERE FK_Flow='" + fk_flow + "'";
             dt = DBAccess.RunSQLReturnTable(sql);
             dt.TableName = "WF_Direction";
             ds.Tables.add(dt);
@@ -742,7 +742,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
 
             //获取工作轨迹信息
             String trackTable = "ND" + Integer.parseInt(fk_flow) + "Track";
-            sql = "SELECT FID \"FID\",NDFrom \"NDFrom\",NDFromT \"NDFromT\",NDTo  \"NDTo\", NDToT \"NDToT\", ActionType \"ActionType\",ActionTypeText \"ActionTypeText\",Msg \"Msg\",RDT \"RDT\",EmpFrom \"EmpFrom\",EmpFromT \"EmpFromT\", EmpToT \"EmpToT\",EmpTo \"EmpTo\" FROM " + trackTable + " WHERE WorkID=" + workid + (fid == 0 ? (" OR FID=" + workid) : (" OR WorkID=" + fid + " OR FID=" + fid)) + " ORDER BY RDT DESC";
+            sql = "SELECT FID as \"FID\",NDFrom as \"NDFrom\",NDFromT as \"NDFromT\",NDTo as \"NDTo\", NDToT as \"NDToT\", ActionType as \"ActionType\",ActionTypeText as \"ActionTypeText\",Msg as \"Msg\",RDT as \"RDT\",EmpFrom as \"EmpFrom\",EmpFromT as \"EmpFromT\", EmpToT as \"EmpToT\",EmpTo as \"EmpTo\" FROM " + trackTable + " WHERE WorkID=" + workid + (fid == 0 ? (" OR FID=" + workid) : (" OR WorkID=" + fid + " OR FID=" + fid)) + " ORDER BY RDT DESC";
             dt = DBAccess.RunSQLReturnTable(sql);
 
             DataTable newdt = new DataTable();
@@ -859,25 +859,25 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
         String json = "";
         try {
             //获取流程信息
-            String sql = "SELECT No \"No\", Name \"Name\",  ChartType \"ChartType\" FROM WF_Flow WHERE No='" + fk_flow + "'";
+            String sql = "SELECT No as \"No\", Name as \"Name\",  ChartType as \"ChartType\" FROM WF_Flow WHERE No='" + fk_flow + "'";
             dt = DBAccess.RunSQLReturnTable(sql);
             dt.TableName = "WF_Flow";
             ds.Tables.add(dt);
 
             //获取流程中的节点信息
-            sql = "SELECT NodeID \"ID\", Name \"Name\", ICON \"Icon\", X \"X\", Y \"Y\", NodePosType \"NodePosType\",RunModel \"RunModel\",HisToNDs \"HisToNDs\",TodolistModel \"TodolistModel\", NodeType \"NodeType\",Step \"Step\" FROM WF_Node WHERE FK_Flow='" + fk_flow + "' ORDER BY Step";
+            sql = "SELECT NodeID as \"ID\", Name as \"Name\", ICON as \"Icon\", X as \"X\", Y as \"Y\", NodePosType as \"NodePosType\",RunModel as \"RunModel\",HisToNDs as \"HisToNDs\",TodolistModel as \"TodolistModel\", NodeType as \"NodeType\",Step as \"Step\" FROM WF_Node WHERE FK_Flow='" + fk_flow + "' ORDER BY Step";
             dt = DBAccess.RunSQLReturnTable(sql);
             dt.TableName = "WF_Node";
             ds.Tables.add(dt);
 
             //获取流程中的标签信息
-            sql = "SELECT MyPK \"MyPK\", Name \"Name\", X \"X\", Y \"Y\" FROM WF_LabNote WHERE FK_Flow='" + fk_flow + "'";
+            sql = "SELECT MyPK as \"MyPK\", Name as \"Name\", X as \"X\", Y as \"Y\" FROM WF_LabNote WHERE FK_Flow='" + fk_flow + "'";
             dt = DBAccess.RunSQLReturnTable(sql);
             dt.TableName = "WF_LabNote";
             ds.Tables.add(dt);
 
             //获取流程中的线段方向信息
-            sql = "SELECT Node \"Node\", ToNode \"ToNode\", 0 as  \"DirType\", 0 as \"IsCanBack\" FROM WF_Direction WHERE FK_Flow='" + fk_flow + "'";
+            sql = "SELECT Node as \"Node\", ToNode as \"ToNode\", 0 as  \"DirType\", 0 as \"IsCanBack\" FROM WF_Direction WHERE FK_Flow='" + fk_flow + "'";
             dt = DBAccess.RunSQLReturnTable(sql);
             dt.TableName = "WF_Direction";
             ds.Tables.add(dt);
@@ -889,7 +889,8 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
                 //    workid;
                 //String rptTable = "ND" + Integer.parseInt(fk_flow)+"rpt" ;
                 String rptTable = DBAccess.RunSQLReturnString("SELECT PTable FROM Sys_MapData WHERE No='ND" + Integer.parseInt(fk_flow) + "01'", null);
-                if(SystemConfig.getAppCenterDBType()==DBType.KingBaseR3||SystemConfig.getAppCenterDBType()==DBType.KingBaseR6){
+                if(SystemConfig.getAppCenterDBType()==DBType.KingBaseR3
+                        ||SystemConfig.getAppCenterDBType()==DBType.KingBaseR6){
                     sql = "SELECT wgwf.Starter as \"Starter\","
                             + "        wgwf.StarterName as \"StarterName\","
                             + "        wgwf.RDT as \"RDT\","
@@ -968,27 +969,94 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
 
                 //获取工作轨迹信息
                 String trackTable = "ND" + Integer.parseInt(fk_flow) + "Track";
-                sql = "SELECT FID 'FID'," +
-                        "NDFrom 'NDFrom'," +
-                        "NDFromT 'NDFromT'," +
-                        "NDTo  'NDTo', " +
-                        "NDToT 'NDToT', " +
-                        "ActionType 'ActionType'," +
-                        "ActionTypeText 'ActionTypeText'," +
-                        "Msg 'Msg'," +
-                        "RDT 'RDT'," +
-                        "EmpFrom 'EmpFrom'," +
-                        "EmpFromT 'EmpFromT', " +
-                        "EmpToT 'EmpToT'," +
-                        "EmpTo 'EmpTo', " +
-                        "NodeData 'NodeData' " +
-                        "FROM " + trackTable + " " +
-                        "WHERE WorkID=" + workid + (fid == 0 ? (" " +
-                        "OR FID=" + workid) : (" " +
-                        "OR WorkID=" + fid + " OR FID=" + fid)) + " " +
-                        "ORDER BY RDT DESC";
+                switch (SystemConfig.getAppCenterDBType())
+                {   case PostgreSQL:
+                    case Oracle:
+                        sql = "SELECT FID ," +
+                                "NDFrom ," +
+                                "NDFromT ," +
+                                "NDTo , " +
+                                "NDToT , " +
+                                "ActionType ," +
+                                "ActionTypeText ," +
+                                "Msg ," +
+                                "RDT ," +
+                                "EmpFrom ," +
+                                "EmpFromT , " +
+                                "EmpToT ," +
+                                "EmpTo , " +
+                                "NodeData  " +
+                                "FROM " + trackTable + " " +
+                                "WHERE WorkID=" + workid + (fid == 0 ? (" " +
+                                "OR FID=" + workid) : (" " +
+                                "OR WorkID=" + fid + " OR FID=" + fid)) + " " +
+                                "ORDER BY RDT DESC";
+                        break;
+                    case HGDB:
+                        sql = "SELECT FID as \"FID\"," +
+                                "NDFrom as \"NDFrom\"," +
+                                "NDFromT as \"NDFromT\"," +
+                                "NDTo as \"NDTo\", " +
+                                "NDToT as \"NDToT\", " +
+                                "ActionType as \"ActionType\"," +
+                                "ActionTypeText as \"ActionTypeText\"," +
+                                "Msg as \"Msg\"," +
+                                "RDT as \"RDT\"," +
+                                "EmpFrom as \"EmpFrom\"," +
+                                "EmpFromT as \"EmpFromT\", " +
+                                "EmpToT as \"EmpToT\"," +
+                                "EmpTo as \"EmpTo\", " +
+                                "NodeData as \"NodeData\" " +
+                                "FROM " + trackTable + " " +
+                                "WHERE WorkID=" + workid + (fid == 0 ? (" " +
+                                "OR FID=" + workid) : (" " +
+                                "OR WorkID=" + fid + " OR FID=" + fid)) + " " +
+                                "ORDER BY RDT DESC";
+                        break;
+                    default:
+                        sql = "SELECT FID as 'FID'," +
+                                "NDFrom as 'NDFrom'," +
+                                "NDFromT as 'NDFromT'," +
+                                "NDTo as 'NDTo', " +
+                                "NDToT as 'NDToT', " +
+                                "ActionType as 'ActionType'," +
+                                "ActionTypeText as 'ActionTypeText'," +
+                                "Msg as 'Msg'," +
+                                "RDT as 'RDT'," +
+                                "EmpFrom as 'EmpFrom'," +
+                                "EmpFromT as 'EmpFromT', " +
+                                "EmpToT as 'EmpToT'," +
+                                "EmpTo as 'EmpTo', " +
+                                "NodeData as 'NodeData' " +
+                                "FROM " + trackTable + " " +
+                                "WHERE WorkID=" + workid + (fid == 0 ? (" " +
+                                "OR FID=" + workid) : (" " +
+                                "OR WorkID=" + fid + " OR FID=" + fid)) + " " +
+                                "ORDER BY RDT DESC";
+                        break;
+              }
+
 
                 dt = DBAccess.RunSQLReturnTable(sql);
+                //把列名转化成区分大小写.
+                if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase)
+                {
+                    dt.Columns.get("ACTIONTYPE").ColumnName = "ActionType";
+                    dt.Columns.get("ACTIONTYPETEXT").ColumnName = "ActionTypeText";
+                    dt.Columns.get("FID").ColumnName = "FID";
+                    dt.Columns.get("NDFROM").ColumnName = "NDFrom";
+                    dt.Columns.get("NDFROMT").ColumnName = "NDFromT";
+                    dt.Columns.get("NDTO").ColumnName = "NDTo";
+                    dt.Columns.get("NDTOT").ColumnName = "NDToT";
+                    dt.Columns.get("EMPFROM").ColumnName = "EmpFrom";
+                    dt.Columns.get("EMPFROMT").ColumnName = "EmpFromT";
+                    dt.Columns.get("EMPTO").ColumnName = "EmpTo";
+                    dt.Columns.get("EMPTOT").ColumnName = "EmpToT";
+                    dt.Columns.get("RDT").ColumnName = "RDT";
+                    dt.Columns.get("WORKTIMESPAN").ColumnName = "WorkTimeSpan";
+                    dt.Columns.get("MSG").ColumnName = "Msg";
+                    dt.Columns.get("NODEDATA").ColumnName = "NodeData";
+                }
                 DataTable newdt = new DataTable();
                 newdt = dt.clone();
 
@@ -1119,7 +1187,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
 
             } else {
                 String trackTable = "ND" + Integer.parseInt(fk_flow) + "Track";
-                sql = "SELECT NDFrom \"NDFrom\", NDTo \"NDTo\",ActionType \"ActionType\",ActionTypeText \"ActionTypeText\",Msg \"Msg\",RDT \"RDT\",EmpFrom \"EmpFrom\",EmpFromT \"EmpFromT\",EmpToT \"EmpToT\",EmpTo \"EmpTo\" FROM " + trackTable + " WHERE WorkID=0 ORDER BY RDT ASC";
+                sql = "SELECT NDFrom as \"NDFrom\", NDTo as \"NDTo\",ActionType as \"ActionType\",ActionTypeText as \"ActionTypeText\",Msg as \"Msg\",RDT as \"RDT\",EmpFrom as \"EmpFrom\",EmpFromT as \"EmpFromT\",EmpToT as \"EmpToT\",EmpTo as \"EmpTo\" FROM " + trackTable + " WHERE WorkID=0 ORDER BY RDT ASC";
                 dt = DBAccess.RunSQLReturnTable(sql);
                 dt.TableName = "TRACK";
                 ds.Tables.add(dt);
@@ -1186,6 +1254,8 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
                 wk.setOID(this.getWorkID());
                 wk.Retrieve();
                 WorkNode wn = new WorkNode(wk, nd);
+                wn.rptGe = nd.getHisFlow().getHisGERpt();
+                wn.rptGe.setOID(this.getWorkID());
                 //执行计算未来处理人.
                 FullSA fsa = new FullSA();
                 fsa.DoIt2023(wn);

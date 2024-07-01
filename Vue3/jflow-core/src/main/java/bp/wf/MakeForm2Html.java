@@ -197,7 +197,8 @@ public class MakeForm2Html
 		sb.append("</tr>");
 		sb.append("<tr>");
 		sb.append("<td colspan=6>");
-		sb.append(" <b>成都同步新创科技股份有限公司&nbsp;&nbsp;&nbsp;&nbsp;创建时间："+en.GetValStrByKey("RDT")+"</b>");
+//		成都同步新创科技股份有限公司&nbsp;&nbsp;&nbsp;&nbsp;
+		sb.append(" <b>创建时间："+en.GetValStrByKey("RDT")+"</b>");
 		sb.append("</td>");
 		sb.append("</tr>");
 		sb.append("</table>");
@@ -462,8 +463,8 @@ public class MakeForm2Html
 				///#region 输出标题.
 				sb.append("<tr><td valign=top colspan=4 >");
 
-				sb.append("<table style='wdith:100%' >");
-				sb.append("<tr>");
+				sb.append("<table style='width:950px'>");
+				sb.append("<tr style='page-break-before: always;page-break-after: always;page-break-inside: avoid;'>");
 				for (MapAttr item : attrsOfDtls.ToJavaList())
 				{
 					if (item.getKeyOfEn().equals("OID"))
@@ -471,7 +472,7 @@ public class MakeForm2Html
 					if (item.getUIVisible()== false)
 						continue;
 
-					sb.append("<th style='width:" + columWidth + "%;text-align:center;padding:5px;'>" + item.getName() + "</th>");
+					sb.append("<th style='width:" + columWidth + "%;text-align:center;white-space: normal !important;'>" + item.getName() + "</th>");
 				}
 				sb.append("</tr>");
 				///#endregion 输出标题.
@@ -498,13 +499,13 @@ public class MakeForm2Html
 								if (item.getMyDataType() == 1 && item.getUIContralType() == UIContralType.DDL)
 								{
 
-									if (attrs.contains(item.getKeyOfEn() + "Text") == true)
+									if (attrsOfDtls.contains("KeyOfEn",item.getKeyOfEn() + "Text") == true)
 									{
 										text = dtl.GetValRefTextByKey(item.getKeyOfEn());
 									}
 									if (DataType.IsNullOrEmpty(text))
 									{
-										if (attrs.contains(item.getKeyOfEn() + "T") == true)
+										if (attrsOfDtls.contains("KeyOfEn",item.getKeyOfEn() + "T") == true)
 										{
 											text = dtl.GetValStrByKey(item.getKeyOfEn() + "T");
 										}
@@ -1560,10 +1561,17 @@ public class MakeForm2Html
 
 			String pdfFile = pdfPath + "/" + pdfName + ".pdf";
 			String pdfFileExe ="";
-			if(SystemConfig.isJarRun()==false)
+			if(SystemConfig.isJarRun()==false){
 				pdfFileExe = SystemConfig.getPathOfDataUser() + "ThirdpartySoftware/wkhtmltox/wkhtmltopdf.exe";
-			else
+			}
+			else{
 				pdfFileExe = SystemConfig.getPhysicalPath() + "DataUser/ThirdpartySoftware/wkhtmltox/wkhtmltopdf.exe";
+			}
+
+			if(!new File(pdfFileExe).exists()){
+				throw new RuntimeException("err@第三方插件wkhtmltopdf不存在");
+			}
+
 			try
 			{
 				Html2Pdf(pdfFileExe, billUrl, pdfFile);
@@ -2099,6 +2107,9 @@ public class MakeForm2Html
 			String templateFilePath = SystemConfig.getPathOfInstancePacketOfData() + "Template/";
 			bp.da.Log.DefaultLogWriteLine(LogType.Info, "templateFilePath:" + templateFilePath);
 			File dir = new File(templateFilePath);
+			if(!dir.exists()){
+				return "err@模板文件不存在，请将源代码中的DataUser/InstacePacketOfData目录中的Template文件拷贝到服务器。";
+			}
 			dir.setWritable(true);
 			bp.da.Log.DefaultLogWriteLine(LogType.Info, "读取文件夹:" + templateFilePath);
 			File[] finfos = dir.listFiles();

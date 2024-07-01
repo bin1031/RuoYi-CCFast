@@ -3468,7 +3468,7 @@ public class DBAccess {
 					{
 						obj = obj.split("[.]", -1)[1];
 					}
-					return IsExits("select object_name from all_objects WHERE  object_name = upper(:obj) ", ps);
+					return IsExits("select object_name from all_objects WHERE  object_name = :obj ", ps);
 
 				default:
 					throw new RuntimeException("没有识别的数据库编号");

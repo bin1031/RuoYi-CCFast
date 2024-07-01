@@ -2603,48 +2603,51 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		{
 			tks = wc.getHisWorkChecks();
 		}
-		WF_WorkOpt_OneWork oneWork = new WF_WorkOpt_OneWork();
-		String nodeIDs = oneWork.GetFutureNodeNotContainsEmps();
-		for (NodeWorkCheck item : fwcs.ToJavaList())
-		{
-			if (item.getFWCIsShowTruck() == false)
+		if(gwf.getWFState()!=WFState.Complete && wcDesc.getFWCIsShowTruck() == true){
+			WF_WorkOpt_OneWork oneWork = new WF_WorkOpt_OneWork();
+			String nodeIDs = oneWork.GetFutureNodeNotContainsEmps();
+			for (NodeWorkCheck item : fwcs.ToJavaList())
 			{
-				continue; //不需要显示历史记录.
-			}
-			if(nodeIDs.contains(item.getNodeID()+",")==false)
-				continue;
-			//是否已审核.
-			boolean isHave = false;
-			for (Track tk : tks.ToJavaList())
-			{
-				//翻译.
-				if (tk.getNDFrom() == item.getNodeID() && tk.getHisActionType() == ActionType.WorkCheck)
+				if (item.getFWCIsShowTruck() == false)
 				{
-					isHave = true; //已经有了
-					break;
+					continue; //不需要显示历史记录.
 				}
+				if(nodeIDs.contains(item.getNodeID()+",")==false)
+					continue;
+				//是否已审核.
+				boolean isHave = false;
+				for (Track tk : tks.ToJavaList())
+				{
+					//翻译.
+					if (tk.getNDFrom() == item.getNodeID() && tk.getHisActionType() == ActionType.WorkCheck)
+					{
+						isHave = true; //已经有了
+						break;
+					}
+				}
+
+				if (isHave == true)
+				{
+					continue;
+				}
+
+				row = tkDt.NewRow();
+				row.setValue("NodeID", item.getNodeID());
+
+				Node mynd = (Node)nds.GetEntityByKey(item.getNodeID());
+				row.setValue("NodeName", mynd.getFWCNodeName());
+				row.setValue("IsDoc", false);
+				row.setValue("ParentNode", 0);
+				row.setValue("RDT", "");
+				row.setValue("Msg", "未审批");
+				row.setValue("EmpFrom", "");
+				row.setValue("EmpFromT", "");
+				row.setValue("DeptName", "");
+				row.setValue("WritImg", "");
+				row.setValue("WriteStamp", "");
+				tkDt.Rows.add(row);
 			}
 
-			if (isHave == true)
-			{
-				continue;
-			}
-
-			row = tkDt.NewRow();
-			row.setValue("NodeID", item.getNodeID());
-
-			Node mynd = (Node)nds.GetEntityByKey(item.getNodeID());
-			row.setValue("NodeName", mynd.getFWCNodeName());
-			row.setValue("IsDoc", false);
-			row.setValue("ParentNode", 0);
-			row.setValue("RDT", "");
-			row.setValue("Msg", "未审批");
-			row.setValue("EmpFrom", "");
-			row.setValue("EmpFromT", "");
-			row.setValue("DeptName", "");
-			row.setValue("WritImg", "");
-			row.setValue("WriteStamp", "");
-			tkDt.Rows.add(row);
 		}
 
 			///#endregion 增加空白.
@@ -3313,50 +3316,53 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		{
 			tks = wc.getHisWorkChecks();
 		}
-		WF_WorkOpt_OneWork oneWork = new WF_WorkOpt_OneWork();
-		String nodeIDs = oneWork.GetFutureNodeNotContainsEmps();
-		for (NodeWorkCheck item : fwcs.ToJavaList())
-		{
-			if (item.getFWCIsShowTruck() == false)
+		if(wcDesc.getHisFrmWorkCheckSta() == FrmWorkCheckSta.Enable && isCanDo && isReadonly == false){
+			WF_WorkOpt_OneWork oneWork = new WF_WorkOpt_OneWork();
+			String nodeIDs = oneWork.GetFutureNodeNotContainsEmps();
+			for (NodeWorkCheck item : fwcs.ToJavaList())
 			{
-				continue; //不需要显示历史记录.
-			}
-			if(nodeIDs.contains(item.getNodeID()+",")==false)
-				continue;
-			//是否已审核.
-			boolean isHave = false;
-			for (Track tk : tks.ToJavaList())
-			{
-				//翻译.
-				if (tk.getNDFrom() == this.getNodeID() && tk.getHisActionType() == ActionType.WorkCheck)
+				if (item.getFWCIsShowTruck() == false)
 				{
-					isHave = true; //已经有了
-					break;
+					continue; //不需要显示历史记录.
 				}
+				if(nodeIDs.contains(item.getNodeID()+",")==false)
+					continue;
+				//是否已审核.
+				boolean isHave = false;
+				for (Track tk : tks.ToJavaList())
+				{
+					//翻译.
+					if (tk.getNDFrom() == this.getNodeID() && tk.getHisActionType() == ActionType.WorkCheck)
+					{
+						isHave = true; //已经有了
+						break;
+					}
+				}
+
+				if (isHave == true)
+				{
+					continue;
+				}
+
+				row = tkDt.NewRow();
+				row.setValue("NodeID", item.getNodeID());
+
+				Node mynd = (Node)nds.GetEntityByKey(item.getNodeID());
+				row.setValue("NodeName", mynd.getFWCNodeName());
+				row.setValue("IsDoc", false);
+				row.setValue("ParentNode", 0);
+				row.setValue("RDT", "");
+				row.setValue("Msg", "未审批");
+				row.setValue("EmpFrom", "");
+				row.setValue("EmpFromT", "");
+				row.setValue("DeptName", "");
+				//row["T_NodeIndex"] = ++idx;
+				//row["T_CheckIndex"] = ++noneEmpIdx;
+
+				tkDt.Rows.add(row);
 			}
-
-			if (isHave == true)
-			{
-				continue;
-			}
-
-			row = tkDt.NewRow();
-			row.setValue("NodeID", item.getNodeID());
-
-			Node mynd = (Node)nds.GetEntityByKey(item.getNodeID());
-			row.setValue("NodeName", mynd.getFWCNodeName());
-			row.setValue("IsDoc", false);
-			row.setValue("ParentNode", 0);
-			row.setValue("RDT", "");
-			row.setValue("Msg", "未审批");
-			row.setValue("EmpFrom", "");
-			row.setValue("EmpFromT", "");
-			row.setValue("DeptName", "");
-			//row["T_NodeIndex"] = ++idx;
-			//row["T_CheckIndex"] = ++noneEmpIdx;
-
-			tkDt.Rows.add(row);
 		}
+
 
 			///#endregion 增加空白.
 
@@ -3390,7 +3396,9 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		DataSet ds = new DataSet();
 		//流程实例信息
 		GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
-		int curNodeID = this.getNodeID();
+		int curNodeID = this.GetRequestValInt("CCNodeID");
+		if(curNodeID ==0)
+			curNodeID = this.getNodeID();
 		if(curNodeID ==0)
 			curNodeID = gwf.getNodeID();
 		//审核组件表
@@ -3814,7 +3822,10 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				row.setValue("DeptName", "");
 				if(mynd.getHisNodeType()==NodeType.CCNode)
 					row.setValue("ActionType", ActionType.CC.getValue());
-				tkDt.Rows.add(row);
+				if(wcDesc.GetValIntByKey("FWCTimeModel",0)==0)
+					tkDt.Rows.add(0,row);
+				else
+					tkDt.Rows.add(row);
 			}
 		}
 		ds.Tables.add(tkDt);

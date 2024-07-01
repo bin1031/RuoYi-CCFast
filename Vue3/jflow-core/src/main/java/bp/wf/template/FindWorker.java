@@ -1380,14 +1380,15 @@ public class FindWorker
 			if (DataType.IsNullOrEmpty(attrKey) == true)
 				throw new Exception("err@节点[" + town.getHisNode().getName() + "]接收人规则配置[ByFromAttrToEmp]错误:没有配置字段.");
 
-			if (town.rptGe.getEnMap().getAttrs().contains(attrKey) == false)
+			if (this.currWn.rptGe.getEnMap().getAttrs().contains(attrKey) == false)
 				throw new Exception("err@节点[" + town.getHisNode().getName() + "]接收人规则配置[ByFromAttrToEmp]错误:配置字段[" + attrKey + "],在表单里不存在.");
 
-			String attrVal = town.rptGe.GetValStringByKey(attrKey);
+			String attrVal = this.currWn.rptGe.GetValStringByKey(attrKey);
+
 			if (DataType.IsNullOrEmpty(attrVal) == true)
 				throw new Exception("err@节点[" + town.getHisNode().getName() + "]接收人规则配置[ByFromAttrToEmp]错误:配置字段[" + attrKey + "]值为空.");
 
-			String[] fromto = town.getHisNode().getDeliveryParas().split("@");
+			String[] fromto = town.getHisNode().getDeliveryParas().split(";");
 			String defUser = "";
 			for (String str : fromto)
 			{
@@ -1746,7 +1747,8 @@ public class FindWorker
 					dt.Rows.add(mydr);
 				}
 			}
-			return dt;
+			if(dt.Rows.size()>0)
+				return dt;
 		}
 
 		/* 如果执行节点 与 接受节点角色集合不一致 */
@@ -2002,7 +2004,8 @@ public class FindWorker
 				if(DataType.IsNullOrEmpty(fromUserNo) == false){
 					emp = new Emp(fromUserNo);
 				}
-				//智能计算判断领导
+
+				//0智能计算判断领导
 				if(toNode.GetParaInt("LeaderType") == 0){
 					leader = DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Emp WHERE No='" + fromUserNo + "'");
 					//没有直属领导就到，部门领导去找.
@@ -2034,7 +2037,8 @@ public class FindWorker
 
 					}
 				}
-				//仅按部门领导
+
+				//1仅按部门领导
 				if(toNode.GetParaInt("LeaderType") == 1){
 					//查找部门领导
 					if(DataType.IsNullOrEmpty(emp.getUserID()) == false){
@@ -2397,7 +2401,7 @@ public class FindWorker
 			Paras ps = new Paras();
 			ps.SQL = "SELECT FK_Emp,FK_Dept FROM WF_GenerWorkerlist WHERE WorkID=" + dbStr + "OID AND FK_Node=" + dbStr + "FK_Node Order By RDT DESC";
 			ps.Add("OID", this.WorkID);
-			ps.Add("FK_Node",  sfVal);
+			ps.Add("FK_Node",  Integer.parseInt(sfVal));
 
 			DataTable dt = DBAccess.RunSQLReturnTable(ps);
 			if (dt.Rows.size() == 0)
@@ -2587,7 +2591,7 @@ public class FindWorker
 		Paras ps = new Paras();
 		ps.SQL = "SELECT FK_Emp,FK_Dept FROM WF_GenerWorkerlist WHERE WorkID=" + dbStr + "OID AND FK_Node=" + dbStr + "FK_Node Order By RDT DESC";
 		ps.Add("OID", this.WorkID);
-		ps.Add("FK_Node",  nodes);
+		ps.Add("FK_Node",  Integer.parseInt(nodes));
 
 		dt = DBAccess.RunSQLReturnTable(ps);
 		if (dt.Rows.size() == 0)
@@ -2605,7 +2609,7 @@ public class FindWorker
 		Paras ps = new Paras();
 		ps.SQL = "SELECT FK_Emp,FK_Dept FROM WF_GenerWorkerlist WHERE WorkID=" + dbStr + "OID AND FK_Node=" + dbStr + "FK_Node Order By RDT DESC";
 		ps.Add("OID", this.WorkID);
-		ps.Add("FK_Node", nodes);
+		ps.Add("FK_Node", Integer.parseInt(nodes));
 
 		dt = DBAccess.RunSQLReturnTable(ps);
 		if (dt.Rows.size() == 0)

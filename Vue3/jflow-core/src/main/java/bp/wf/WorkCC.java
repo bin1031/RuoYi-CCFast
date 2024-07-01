@@ -187,10 +187,13 @@ public class WorkCC
 		switch (SystemConfig.getAppCenterDBType())
 		{
 			case MSSQL:
-			case PostgreSQL:
 			case HGDB:
 				updateSQL = " UPDATE WF_CCList cc SET cc.CCToName=emp.Name,cc.DeptNo = emp.FK_Dept,cc.DeptName =dept.Name  FROM Port_Emp emp,Port_Dept dept ";
-				updateSQL += " WHERE emp.No = cc.CCTo AND dept.No = emp.Dept AND cc.WorkID = " + workID;
+				updateSQL += " WHERE emp.No = cc.CCTo AND dept.No = emp.FK_Dept AND cc.WorkID = " + workID;
+				break;
+			case PostgreSQL:
+				updateSQL = " UPDATE WF_CCList SET CCToName=emp.Name,DeptNo = emp.FK_Dept,DeptName =dept.Name  FROM Port_Emp emp,Port_Dept dept ";
+				updateSQL += " WHERE emp.No = CCTo AND dept.No = emp.FK_Dept AND wf_cclist.WorkID = " + workID;
 				break;
 			case Oracle:
 				updateSQL = "UPDATE WF_CCList E SET (CCToName,DeptNo,DeptName)=(SELECT U.Name,U.FK_Dept,D.Name FROM Port_Emp U,Port_Dept D WHERE E.CCTo=U.No AND U.FK_Dept=D.No) WHERE E.WorkID = " + workID;

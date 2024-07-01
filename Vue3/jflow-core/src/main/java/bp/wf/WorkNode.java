@@ -1147,7 +1147,8 @@ public class WorkNode
 				Node mynd= new Node(Integer.parseInt(item));
 				if (mynd.getAutoJumpRole1() == true
 						|| mynd.getAutoJumpRole2() == true
-						|| mynd.getAutoJumpRole0() == true)
+						|| mynd.getAutoJumpRole0() == true
+						|| mynd.getAutoJumpRole3() == true)
 				{
 					throw new Exception("err@流程模板设计错误，节点[" + mynd.getName() + "]设置了跳转规则，但是上一个节点的方向条件是选择的不起作用，请取消跳转规则或者设置自动计算模式的转向规则，不让其选择。");
 				}
@@ -1755,6 +1756,12 @@ public class WorkNode
 			//未来节点处理人已经出现过
 			if (nd.getAutoJumpRole3() == true)
 			{
+				//将要跳转的节点配置了流程完成条件，先计算完成条件
+				if(nd.getCondsOfFlowComplete().size() >0){
+					if(nd.getCondsOfFlowComplete().GenerResult(this.rptGe, this.getWebUser())){
+						return nd;
+					}
+				}
 				boolean isHave = false;
 				for (DataRow dr : dt.Rows)
 				{

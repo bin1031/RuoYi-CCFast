@@ -1879,9 +1879,9 @@ public class SqlBuilder {
 
         Map map = en.getEnMap();
         Attrs attrs = map.getAttrs();
-        if (map.getHisFKAttrs().size() != 0) {
+        //if (map.getHisFKAttrs().size() != 0) {
             mainTable = en.getEnMap().getPhysicsTable() + ".";
-        }
+        //}
         String[] paraFields = new String[0];
         if (map.ParaFields != null) {
             paraFields = map.ParaFields.split(",");
@@ -1929,7 +1929,7 @@ public class SqlBuilder {
                     break;
                 case DataType.AppInt:
                     if (attr.getDefValType() == 0 && attr.getDefaultVal().equals("10002") || attr.getDefaultVal().equals("10002.00")) {
-                        val = val + ", " + attr.getKey();
+                        val = val + ", " + mainTable + attr.getField() + " " + attr.getKey();
                     } else {
                         val = val + ",IFNULL(" + mainTable + attr.getField() + "," + attr.getDefaultVal() + ")   " + attr.getKey() + "";
                     }

@@ -508,7 +508,7 @@ public class GKSJZJEvent extends bp.sys.base.EventBase{
                     }
                 }
                 //如果是重大调整（整体更新）
-                else if(rpt.GetValByKey("KGRKLX").toString().equals("2")) {
+                if(rpt.GetValByKey("KGRKLX").toString().equals("2")) {
                     //控制性详细规划调整地块项目区矢量层
                     if (frmAttachmentDB.getFKFrmAttachment().equals("ND301_AthKZXXXGHDZDKXMQSLC")) {
                         if(frmAttachmentDB.getNodeID()==Integer.parseInt("301")
@@ -538,7 +538,7 @@ public class GKSJZJEvent extends bp.sys.base.EventBase{
                     }
                 }
                 //如果是一般调整
-                else if(rpt.GetValByKey("KGRKLX").toString().equals("4")) {
+                if(rpt.GetValByKey("KGRKLX").toString().equals("4")) {
                     //控制性详细规划调整地块分析矢量层
                     if (frmAttachmentDB.getFKFrmAttachment().equals("ND301_AthKZXXXGHDZDKFXSLT")) {
                         if(frmAttachmentDB.getNodeID()==Integer.parseInt("301")
@@ -577,7 +577,7 @@ public class GKSJZJEvent extends bp.sys.base.EventBase{
                     }
                 }
                 //如果是技术修正
-                else if(rpt.GetValByKey("KGRKLX").toString().equals("5")) {
+                if(rpt.GetValByKey("KGRKLX").toString().equals("5")) {
                     //技术修正地块项目区矢量层
                     if (frmAttachmentDB.getFKFrmAttachment().equals("ND301_AthJSXZDKXMQSLC")) {
                         if(frmAttachmentDB.getNodeID()==Integer.parseInt("301")
@@ -616,7 +616,7 @@ public class GKSJZJEvent extends bp.sys.base.EventBase{
                     }
                 }
                 //如果是新增
-                else if(rpt.GetValByKey("KGRKLX").toString().equals("1")) {
+                if(rpt.GetValByKey("KGRKLX").toString().equals("1")) {
                     //控制性详细规划成果矢量数据库
                     if (frmAttachmentDB.getFKFrmAttachment().equals("ND301_AthKZXXXGHCGSLSJK")) {
                         if(frmAttachmentDB.getNodeID()==Integer.parseInt("301")
@@ -632,7 +632,7 @@ public class GKSJZJEvent extends bp.sys.base.EventBase{
 
                 }
                 //如果是局部新增
-                else if(rpt.GetValByKey("KGRKLX").toString().equals("6")) {
+                if(rpt.GetValByKey("KGRKLX").toString().equals("6")) {
                     //控制性详细规划调整成果矢量数据库
                     if (frmAttachmentDB.getFKFrmAttachment().equals("ND301_AthKZXXXGHDZCGSLSJK")) {
                         if(frmAttachmentDB.getNodeID()==Integer.parseInt("301")
@@ -793,7 +793,7 @@ public class GKSJZJEvent extends bp.sys.base.EventBase{
 
                     }
                     //如果是重大调整（整体更新）
-                    else if (rpt.GetValByKey("KGRKLX").toString().equals("2")) {
+                    if (rpt.GetValByKey("KGRKLX").toString().equals("2")) {
                         if (rpt.GetValByKey("JD").toString().equals("2")) {
                             if (JSONObject.parseObject(results.get(0).toString()).get("code").toString().equals("1")
                                     && JSONObject.parseObject(results.get(1).toString()).get("code").toString().equals("1")) {
@@ -866,7 +866,7 @@ public class GKSJZJEvent extends bp.sys.base.EventBase{
 
                     }
                     //如果是一般调整
-                    else if (rpt.GetValByKey("KGRKLX").toString().equals("4")) {
+                    if (rpt.GetValByKey("KGRKLX").toString().equals("4")) {
                         //控制性详细规划调整地块分析矢量层
                         //控制性详细规划调整成果矢量数据库
                         //控制性详细规划调整地块项目区矢量层
@@ -906,7 +906,7 @@ public class GKSJZJEvent extends bp.sys.base.EventBase{
 
                     }
                     //如果是技术修正
-                    else if (rpt.GetValByKey("KGRKLX").toString().equals("5")) {
+                    if (rpt.GetValByKey("KGRKLX").toString().equals("5")) {
                         //技术修正地块项目区矢量层
                         //技术修正地块分析矢量层
                         //技术修正成果矢量数据库
@@ -946,7 +946,7 @@ public class GKSJZJEvent extends bp.sys.base.EventBase{
 
                     }
                     //如果是新增
-                    else if (rpt.GetValByKey("KGRKLX").toString().equals("1")) {
+                    if (rpt.GetValByKey("KGRKLX").toString().equals("1")) {
                         //控制性详细规划成果矢量数据库
                         String result = results.get(0).toString();
                         JSONObject res = JSONObject.parseObject(result);
@@ -984,7 +984,7 @@ public class GKSJZJEvent extends bp.sys.base.EventBase{
 
                     }
                     //如果是局部新增
-                    else if (rpt.GetValByKey("KGRKLX").toString().equals("6")) {
+                    if (rpt.GetValByKey("KGRKLX").toString().equals("6")) {
                         //控制性详细规划调整成果矢量数据库
                         String result = results.get(0).toString();
                         JSONObject res = JSONObject.parseObject(result);

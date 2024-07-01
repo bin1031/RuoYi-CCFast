@@ -17,14 +17,14 @@ import net.sf.json.JSONObject;
 import java.util.*;
 import java.io.*;
 
-/** 
+/**
  页面功能实体
 */
 public class CCMobile extends bp.difference.handler.DirectoryPageBase
 {
 
 
-	/** 
+	/**
 	 构造函数
 	*/
 	public CCMobile() throws Exception {
@@ -33,10 +33,10 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 执行父类的重写方法.
-	/** 
+	/**
 	 默认执行的方法
-	 
-	 @return 
+
+	 @return
 	*/
 	@Override
 	protected String DoDefaultMethod()
@@ -288,10 +288,10 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 
 		return "登录成功.";
 	}
-	/** 
+	/**
 	 会签列表
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String HuiQianList_Init()
 	{
@@ -365,13 +365,13 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 			case PostgreSQL:
 			case UX:
 			case HGDB:
-				sql = "SELECT DISTINCT * From (SELECT  FK_Flow,F.Name as FlowName,F.Icon FROM WF_GenerWorkFlow G ,WF_Flow F WHERE  F.IsCanStart=1 AND F.No=G.FK_Flow AND Starter='" + WebUser.getNo() + "'  Order By SendDT  limit  " + (top * 2) + ") A limit " + top;
+				sql = "SELECT  FK_Flow,F.Name as FlowName,F.Icon FROM WF_GenerWorkFlow G ,WF_Flow F WHERE  F.IsCanStart=1 AND F.No=G.FK_Flow AND Starter='" + WebUser.getNo() + "'  Group By FK_Flow,F.Name,F.Icon  Order By Max(SendDT) DESC limit " + top;
 				break;
 			case Oracle:
 			case DM:
 			case KingBaseR3:
 			case KingBaseR6:
-				sql = " SELECT * FROM (SELECT DISTINCT FK_Flow as \"FK_Flow\",F.Name as \"FlowName\",F.Icon FROM WF_GenerWorkFlow G ,WF_Flow F WHERE F.IsCanStart=1 AND F.No=G.FK_Flow AND Starter='" + WebUser.getNo() + "' GROUP BY FK_Flow,FlowName,ICON Order By SendDT) WHERE  rownum <=" + top;
+				sql = " SELECT * FROM (SELECT DISTINCT FK_Flow as \"FK_Flow\",F.Name as \"FlowName\",F.Icon FROM WF_GenerWorkFlow G ,WF_Flow F WHERE F.IsCanStart=1 AND F.No=G.FK_Flow AND Starter='" + WebUser.getNo() + "' GROUP BY FK_Flow,FlowName,ICON Order By SendDT DESC) WHERE  rownum <=" + top;
 				break;
 			default:
 				throw new RuntimeException("err@系统暂时还未开发使用" + SystemConfig.getAppCenterDBType() + "数据库");
@@ -503,10 +503,10 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 		ds.Tables.add(sysDt);
 		return bp.tools.Json.ToJson(ds);
 	}
-	/** 
+	/**
 	 查询
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Home_Init_WorkCount()
 	{
@@ -543,10 +543,10 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 		return wfPage.Runing_Init();
 	}
 
-	/** 
+	/**
 	 新版本.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Todolist_Init() throws Exception {
 		String fk_node = this.GetRequestVal("FK_Node");
@@ -584,10 +584,10 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 
 		return bp.tools.Json.ToJson(dt);
 	}
-	/** 
+	/**
 	 查询已完成.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Complete_Init()
 	{
@@ -624,10 +624,10 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 		return en.HandlerMapExt();
 	}
 
-	/** 
+	/**
 	 打开手机端
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Do_OpenFlow() throws Exception {
 		String sid = this.GetRequestVal("Token");
@@ -648,19 +648,19 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 		return "url@CCMobileMyFlow.htm?FK_Flow=" + this.getFlowNo() + "&WorkID=" + this.getWorkID()  + "&FK_Node=" + wl.getNodeID() + "&FID=" + wl.getFID();
 		//return "MyFlow.htm?FK_Flow=" + wl.getFlowNo() + "&WorkID=" + wl.getWorkID() + "&FK_Node=" + wl.getNodeID() + "&FID=" + wl.getFID();
 	}
-	/** 
+	/**
 	 流程单表单查看.
-	 
+
 	 @return json
 	*/
 	public final String FrmView_Init() throws Exception {
 		WF wf = new WF();
 		return wf.FrmView_Init();
 	}
-	/** 
+	/**
 	 撤销发送
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String FrmView_UnSend()
 	{
@@ -681,10 +681,10 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 
 		///#region 关键字查询.
 
-	/** 
+	/**
 	 执行查询
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String SearchKey_Query() throws Exception {
 		WF_RptSearch search = new WF_RptSearch();
@@ -695,10 +695,10 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 查询.
-	/** 
+	/**
 	 初始化
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Search_Init() throws Exception {
 		DataSet ds = new DataSet();
@@ -878,10 +878,10 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 
 			///#endregion 获取track数据.
 	}
-	/** 
+	/**
 	 查询
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Search_Search() throws Exception {
 		String TSpan = this.GetRequestVal("TSpan");

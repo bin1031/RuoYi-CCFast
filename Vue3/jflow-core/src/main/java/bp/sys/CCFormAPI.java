@@ -968,7 +968,7 @@ public class CCFormAPI
 
 	public static DataSet GenerHisDataSet(String frmID, String frmName, MapData md) throws Exception {
 		//首先从缓存获取数据.
-		DataSet dsFrm = CacheFrmTemplate.GetFrmDataSetModel(frmID);
+		//DataSet dsFrm = CacheFrmTemplate.GetFrmDataSetModel(frmID);
 //		if (dsFrm != null)
 //		{
 //			return dsFrm;

@@ -58,6 +58,8 @@ public class WF_Comm_Controller extends HttpHandlerBase {
 			|| doType.contains("admiin")
 			|| doType.contains("dbinstall")
 			|| doType.contains("getdingtalkuserinfo")
+				|| doType.contains("autologinwithry")
+				|| doType.contains("default_initry")
 			|| doType.contains("auto_login")
 			|| doType.contains("getdingcorpid")
 			|| doType.contains("getwxappletuserinfo")

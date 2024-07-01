@@ -274,7 +274,7 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 		String isStartSameLevelFlow = this.GetRequestVal("IsStartSameLevelFlow");
 
 		GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
-
+		int ccNodeID = this.getNodeID();
 		// 打开抄送给我的数据，都把它设置读取状态.
 		CCLists ccs = new CCLists();
 		ccs.Retrieve(CCListAttr.WorkID, this.getWorkID(), CCListAttr.CCTo, WebUser.getNo(), null);
@@ -334,22 +334,22 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 			{
 				if (gwf.getParasFrms().equals("") == false)
 				{
-					toUrl = "MyCCGener.htm?WorkID=" + this.getWorkID() + "&FK_Flow=" + this.getFlowNo() + "&UserNo=" + WebUser.getNo() + "&FID=" + this.getFID() + "&Token=" + WebUser.getToken() + "&PFlowNo=" + gwf.getPFlowNo() + "&PNodeID=" + gwf.getPNodeID() + "&PWorkID=" + gwf.getPWorkID() + "&Frms=" + gwf.getParasFrms();
+					toUrl = "MyCCGener.htm?WorkID=" + this.getWorkID() + "&FK_Flow=" + this.getFlowNo() + "&UserNo=" + WebUser.getNo() + "&FID=" + this.getFID() + "&Token=" + WebUser.getToken() + "&PFlowNo=" + gwf.getPFlowNo() + "&PNodeID=" + gwf.getPNodeID() + "&PWorkID=" + gwf.getPWorkID() + "&Frms=" + gwf.getParasFrms()+"&CCNodeID="+ccNodeID;
 				}
 				else
 				{
-					toUrl = "MyCCGener.htm?WorkID=" + this.getWorkID() + "&FK_Flow=" + this.getFlowNo() + "&UserNo=" + WebUser.getNo() + "&FID=" + this.getFID() + "&Token=" + WebUser.getToken() + "&PFlowNo=" + gwf.getPFlowNo() + "&PNodeID=" + gwf.getPNodeID() + "&PWorkID=" + gwf.getPWorkID();
+					toUrl = "MyCCGener.htm?WorkID=" + this.getWorkID() + "&FK_Flow=" + this.getFlowNo() + "&UserNo=" + WebUser.getNo() + "&FID=" + this.getFID() + "&Token=" + WebUser.getToken() + "&PFlowNo=" + gwf.getPFlowNo() + "&PNodeID=" + gwf.getPNodeID() + "&PWorkID=" + gwf.getPWorkID()+"&CCNodeID="+ccNodeID;
 				}
 			}
 			else
 			{
 				if (gwf.getParasFrms().equals("") == false)
 				{
-					toUrl = "MyCCTree.htm?WorkID=" + this.getWorkID() + "&FK_Flow=" + this.getFlowNo() + "&UserNo=" + WebUser.getNo() + "&FID=" + this.getFID() + "&Token=" + WebUser.getToken() + "&PFlowNo=" + gwf.getPFlowNo() + "&PNodeID=" + gwf.getPNodeID() + "&PWorkID=" + gwf.getPWorkID() + "&Frms=" + gwf.getParasFrms();
+					toUrl = "MyCCTree.htm?WorkID=" + this.getWorkID() + "&FK_Flow=" + this.getFlowNo() + "&UserNo=" + WebUser.getNo() + "&FID=" + this.getFID() + "&Token=" + WebUser.getToken() + "&PFlowNo=" + gwf.getPFlowNo() + "&PNodeID=" + gwf.getPNodeID() + "&PWorkID=" + gwf.getPWorkID() + "&Frms=" + gwf.getParasFrms()+"&CCNodeID="+ccNodeID;
 				}
 				else
 				{
-					toUrl = "MyCCTree.htm?WorkID=" + this.getWorkID() + "&FK_Flow=" + this.getFlowNo() + "&UserNo=" + WebUser.getNo() + "&FID=" + this.getFID() + "&Token=" + WebUser.getToken() + "&PFlowNo=" + gwf.getPFlowNo() + "&PNodeID=" + gwf.getPNodeID() + "&PWorkID=" + gwf.getPWorkID();
+					toUrl = "MyCCTree.htm?WorkID=" + this.getWorkID() + "&FK_Flow=" + this.getFlowNo() + "&UserNo=" + WebUser.getNo() + "&FID=" + this.getFID() + "&Token=" + WebUser.getToken() + "&PFlowNo=" + gwf.getPFlowNo() + "&PNodeID=" + gwf.getPNodeID() + "&PWorkID=" + gwf.getPWorkID()+"&CCNodeID="+ccNodeID;
 				}
 			}
 
@@ -414,7 +414,7 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 					DBAccess.RunSQL(sql);
 				}
 			}
-			return "url@" + toUrl;
+			return "url@" + toUrl+"&CCNodeID="+ccNodeID;
 		}
 
 		if (formType == NodeFormType.SDKForm || this.getCurrFlow().getFlowDevModel() == FlowDevModel.SDKFrmWorkID || this.getCurrFlow().getFlowDevModel() == FlowDevModel.SDKFrmSelfPK)
@@ -435,7 +435,7 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 			url = this.MyCC_Init_DealUrl(getCurrND(), currWK);
 
 			//sdk表单就让其跳转.
-			return "url@" + url;
+			return "url@" + url+"&CCNodeID="+ccNodeID;
 		}
 
 		///#endregion 处理表单类型.
@@ -481,7 +481,7 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 
 			//处理连接.
 			url = this.MyCC_Init_DealUrl(getCurrND(), currWK, url);
-			return "url@" + url;
+			return "url@" + url+"&CCNodeID="+ccNodeID;
 		}
 
 		if (formType == NodeFormType.WebOffice)
@@ -498,7 +498,7 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 
 			//处理连接.
 			url = this.MyCC_Init_DealUrl(getCurrND(), currWK, url);
-			return "url@" + url;
+			return "url@" + url+"&CCNodeID="+ccNodeID;
 		}
 
 		if (formType == NodeFormType.FoolForm && this.getItIsMobile() == false)
@@ -521,7 +521,7 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 
 			url = url.replace("DoType=MyCC_Init&", "");
 			url = url.replace("&DoWhat=StartClassic", "");
-			return "url@" + url;
+			return "url@" + url+"&CCNodeID="+ccNodeID;
 		}
 
 		//自定义表单
@@ -540,7 +540,7 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 
 			url = url.replace("DoType=MyCC_Init&", "");
 			url = url.replace("&DoWhat=StartClassic", "");
-			return "url@" + url;
+			return "url@" + url+"&CCNodeID="+ccNodeID;
 		}
 
 		///#endregion 内置表单类型的判断.
@@ -552,7 +552,7 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 		myurl = myurl.replace("DoType=MyCC_Init&", "");
 		myurl = myurl.replace("&DoWhat=StartClassic", "");
 
-		return "url@" + myurl;
+		return "url@" + myurl+"&CCNodeID="+ccNodeID;
 	}
 
 	private String MyCC_Init_DealUrl(bp.wf.Node currND, Work currWK) throws Exception {

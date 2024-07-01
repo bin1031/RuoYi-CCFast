@@ -1483,6 +1483,8 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		//执行导入
 		Flow flow = TemplateGlo.LoadFlowTemplate(FK_FlowSort, xmlFile.getAbsolutePath(), model, flowNo);
 		flow.setPTable("ND"+Integer.parseInt(flow.getNo())+"Rpt");
+		flow.SetValByKey(FlowAttr.CreateDate,DataType.getCurrentDateTime());
+		flow.setVer(DataType.getCurrentDateTime());
 		flow.Update();
 		flow.DoCheck(); //要执行一次检查.
 

@@ -11,8 +11,10 @@ import java.util.*;
 import bp.sys.SFDBSrc;
 import org.apache.http.Consts;
 import org.apache.http.Header;
+import org.apache.http.HttpResponse;
 import org.apache.http.NameValuePair;
 import org.apache.http.client.CookieStore;
+import org.apache.http.client.HttpClient;
 import org.apache.http.client.config.AuthSchemes;
 import org.apache.http.client.config.CookieSpecs;
 import org.apache.http.client.config.RequestConfig;
@@ -29,6 +31,7 @@ import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.impl.client.DefaultConnectionKeepAliveStrategy;
 import org.apache.http.impl.client.DefaultRedirectStrategy;
 import org.apache.http.impl.client.HttpClientBuilder;
+import org.apache.http.message.BasicHeader;
 import org.apache.http.message.BasicNameValuePair;
 import org.apache.http.util.EntityUtils;
 
@@ -57,9 +60,74 @@ public class HttpClientUtil {
         try {  
             response = httpClient.execute(httpGet, context);  
             resultString = EntityUtils.toString(response.getEntity(), Consts.UTF_8);
-        }catch (Exception e){}  
+        }catch (Exception e){
+			String aa=e.getMessage();
+		}
         return resultString;  
-    } 
+    }
+	public static String doGetSSL(String url, Map<String, String> headerMap,Map<String, String> param) {
+
+		String resultString = "";
+		CloseableHttpResponse response = null;
+		try {
+			// 创建Httpclient对象
+			CloseableHttpClient httpclient = new HttpIgnoreCertification();
+			// 创建uri
+			URIBuilder builder = new URIBuilder(url);
+
+			URI uri = builder.build();
+			if (param != null) {
+				for (Object key : param.keySet()) {
+					builder.addParameter(key.toString(), param.get(key));
+				}
+			}
+
+			// 创建http GET请求
+			HttpGet httpGet = new HttpGet(uri);
+			//创建Header参数列表
+			if(headerMap!=null) {
+				for (Object key : headerMap.keySet()) {
+					httpGet.setHeader(key.toString(),headerMap.get(key));
+
+				}
+			}
+
+			// 执行请求
+			response = httpclient.execute(httpGet);
+			// 判断返回状态是否为200
+			if (response.getStatusLine().getStatusCode() == 200) {
+				resultString = EntityUtils.toString(response.getEntity(), Consts.UTF_8);
+			}
+			if(response.getStatusLine().getStatusCode()==302){
+				Header header = response.getFirstHeader("location"); // 跳转的目标地址是在 HTTP-HEAD 中的
+
+
+				httpGet = new HttpGet(header.getValue());
+				httpGet.setHeader("Content-Type", "application/json;charset=UTF-8");
+
+
+				response = httpclient.execute(httpGet);
+				int  code = response.getStatusLine().getStatusCode();
+				System.out.println("login" + EntityUtils.toString(response.getEntity(), Consts.UTF_8));
+
+
+			}
+
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		} finally {
+			try {
+				if (response != null) {
+					response.close();
+				}
+				//httpclient.close();
+			} catch (IOException e) {
+				e.printStackTrace();
+			}
+		}
+		return resultString;
+	}
 	public static String doGet1(String url, Map<String, String> param) {
 		// 创建Httpclient对象
 		CloseableHttpClient httpclient = HttpConnectionManager.getHttpClient();
@@ -121,6 +189,43 @@ public class HttpClientUtil {
 		  return resultString;
 	}
 
+	public static String doPostSSL(String url, String Json,Map<String,String>headerParam) {
+		// 创建Httpclient对象
+		HttpResponse response = null;
+		String resultString = "";
+		try {
+			// 创建Http Post请求
+			HttpPost httpPost = new HttpPost(url);
+			HttpClient httpClient = new HttpIgnoreCertification();
+
+			httpPost.addHeader("Content-Type", "application/json");
+			//创建Header参数列表
+			if(headerParam!=null) {
+				for (Object key : headerParam.keySet()) {
+					httpPost.setHeader(key.toString(),headerParam.get(key));
+
+				}
+			}
+			// 创建body参数列表
+			if (Json != null) {
+				StringEntity s = new StringEntity(Json,"utf-8");
+				//s.setContentEncoding("utf-8");
+				s.setContentType("application/json;charset=UTF-8"); //发送json数据需要设置contentType  
+				s.setContentEncoding(new BasicHeader("Content-Type", "application/json;charset=UTF-8"));
+				httpPost.setEntity(s);
+			}
+			// 执行http请求
+			response = httpClient.execute(httpPost);
+			if(response.getStatusLine().getStatusCode()==302){
+				return "";
+			}
+
+			resultString = EntityUtils.toString(response.getEntity(), "utf-8");
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return resultString;
+	}
 	public static String doPost(String url, Map<String, String> param,String header,String context) {
 		// 创建Httpclient对象
 		CloseableHttpClient httpClient = HttpConnectionManager.getHttpClient();	
