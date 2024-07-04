@@ -36,17 +36,17 @@
 - 提供的Vue3版本的系统截图, H5的样式风格请登录演示环境.
 ##### 后台设计
 - 流程设计器
-- ![输入图片说明](H5/doc/FlowD.png)
-- ![输入图片说明](H5/doc/FlowD1.png)
+- ![输入图片说明](./doc/flow0.png)
+- ![输入图片说明](./doc/flow2.png)
 - 表单设计器
- ![输入图片说明](H5/doc/FrmD.png)
+ ![输入图片说明](./doc/form0.png)
 ##### 前端执行
 - 发起
-![输入图片说明](H5/doc/Start.png)
+![输入图片说明](./doc/s1.png)
 - 待办
-![输入图片说明](H5/doc/Todolist.png)
+![输入图片说明](./doc/d1.png)
 - 在途
-![输入图片说明](H5/doc/Runing.png)
+![输入图片说明](./doc/z1.png)
 - 工作处理
 ![输入图片说明](H5/doc/MyFlow.png)
 - 轨迹查看
