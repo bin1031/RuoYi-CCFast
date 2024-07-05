@@ -1,1 +1,0 @@
-import{J as t}from"./entry/index-PnJsYBI7-1719817586061.js";import"./vue-C-gSZsqJ.js";import"./antd-ixASq6Bd.js";const r={name:"Batch.vue"};function e(o,c,n,a,s,p){return null}const m=t(r,[["render",e]]);export{m as default};

@@ -67,10 +67,12 @@ public class OverrideEvent
 		if(!DataType.IsNullOrEmpty(emp.getAppUserID())){
 			bp.da.Log.DefaultLogWriteLine(LogType.Info, "钉钉:发送给USERID----"+emp.getAppUserID());
 			sendRequest.setUseridList(emp.getAppUserID());
+			sms.setSendToEmpNo(emp.getAppUserID());
 		}
 		else {
 			bp.da.Log.DefaultLogWriteLine(LogType.Info, "钉钉:发送给No-"+emp.getNo());
 			sendRequest.setUseridList(emp.getNo());
+			sms.setSendToEmpNo(emp.getNo());
 		}
 		sendRequest.setToAllUser(false);
 
@@ -714,10 +716,15 @@ public class OverrideEvent
 		//Base64 base64 = new Base64();
 		String[] sendArr = wn.getHisGenerWorkFlow().getSender().replace(";","").split(",");
 		String[] todoArr = todoemp.split(",");
+
+		String syscode = getAccessToken();
+
 		headerMap.put("Content-Type", "application/json");
 		String param = "";
 		param += "{";
-		param += "\"systemCode\":\"3ed0bed623d6d594bed9a90b0caaef3c\",";
+		param += "\"systemCode\":\""+syscode+"\",";
+		param += "\"appId\":\"20243\",";
+		param += "\"timeStamp\":\"" + Calendar.getInstance().getTimeInMillis() + "\",";
 		param += "\"contentId\":\"" + wn.getWorkID()+ "_" + wn.getHisNode().getNodeID() + "\",";
 		param += "\"messageTitle\":\"" + wn.getHisWork().GetValByKey("Title") + "\",";
 		param += "\"messageSenderId\":\"" + sendArr[0] + "\",";
@@ -726,27 +733,22 @@ public class OverrideEvent
 		param += "\"messageReceiverName\":\"" + todoArr[1] + "\",";
 		param += "\"messageUrlPortal\":\"\",";
 		param += "\"messageUrlZgb\":\"" + SystemConfig.getAppSettings().get("VueHostURL").toString()+"/#/MobileSSO?DoWhat=DealWork&DoParam={WorkID:"+wn.getWorkID()+",FK_Flow:"+wn.getHisNode().getFlowNo()+"}\",";
-		param += "\"messageKind\":\"2\",";
+		param += "\"messageKind\":\"1\",";
 		param += "\"messageStatus\":\"0\",";
-		param += "\"messageType\":\"28\",";
+		param += "\"messageType\":\"34\",";
 		param += "\"contentType\":\"\",";
 		param += "\"step\":\"\"";
 		param += "}";
 
 		String redata = HttpClientUtil.doPost(newToDoUrl,param,headerMap);
 		net.sf.json.JSONObject j = net.sf.json.JSONObject.fromObject(redata);
-		//请求失败，
-		if(j.get("status") != null){
-			String msg = "err@调用新增待办待阅信息接口失败，[" + newToDoUrl + "]接口响应：" + j + "，参数：" + param;
-			bp.da.Log.DebugWriteError(msg);
-			throw new RuntimeException(msg);
-		}
+
 		//请求成功
 		if (j.get("code") != null && "0000".equals(j.get("code").toString())) {
 			return "请求成功，接口响应：" + j;
 		}else {
 			//code不等于0000时返回响应结果
-			return "接口响应：" + j;
+			return "err@调用新增待办待阅信息接口失败，[" + newToDoUrl + "]接口响应：" + j + "，参数：" + param;
 		}
 	}
 
@@ -776,31 +778,64 @@ public class OverrideEvent
 		String ndFrom = dt_NDFrom.getValue(0, "NDFrom").toString();
 		String empTo = dt_NDFrom.getValue(0, "EmpTo").toString();
 		java.util.Map<String, String> headerMap = new Hashtable<String, String>();
+
+		String syscode = getAccessToken();
+
 		//Base64 base64 = new Base64();
 		String[] todoArr = todoemp.split(",");
 		headerMap.put("Content-Type", "application/json");
 		String param = "";
 		param += "{";
-		param += "\"systemCode\":\"3ed0bed623d6d594bed9a90b0caaef3c\",";
-		param += "\"userId\":\"" + empTo + "\",";
+		param += "\"systemCode\":\""+syscode+"\",";
+		param += "\"appId\":\"20243\",";
+		param += "\"timeStamp\":\"" + Calendar.getInstance().getTimeInMillis() + "\",";
+		param += "\"messageType\":\"34\",";
 		param += "\"messageId\":\"" + wn.getWorkID()+ "_" + ndFrom + "\",";
+		param += "\"userId\":\"" + empTo + "\",";
 		param += "\"action\":\"" + actionType + "\"";
 		param += "}";
 
 		String redata = HttpClientUtil.doPost(newToDoUrl,param,headerMap);
 		net.sf.json.JSONObject j = net.sf.json.JSONObject.fromObject(redata);
-		//请求失败，
-		if(j.get("status") != null){
-			String msg = "err@调用待办待阅转已读接口失败，[" + newToDoUrl + "]接口响应：" + j + "，参数：" + param;
-			bp.da.Log.DebugWriteError(msg);
-			throw new RuntimeException(msg);
-		}
+
 		//请求成功
 		if (j.get("code") != null && "0000".equals(j.get("code").toString())) {
 			return "请求成功，接口响应：" + j;
 		}else {
 			//code不等于0000时返回响应结果
-			return "接口响应：" + j;
+			return "err@调用待办待阅转已读接口失败，[" + newToDoUrl + "]接口响应：" + j + "，参数：" + param;
+		}
+	}
+	/**
+	 * 宁波港-获取临时调用接口凭证 accessToken 接口
+	 * */
+	public static String getAccessToken(){
+		java.util.Map<String, String> headerMap = new Hashtable<String, String>();
+		// 获取临时调用接口凭证 accessToken 接口
+		String accessTokenUrl = SystemConfig.getAppSettings().get("AccessTokenUrl").toString();
+
+		headerMap.put("Content-Type", "application/json");
+		String param = "";
+		param += "{";
+		param += "\"systemCode\":\"2eec2f4918205f97897b99e77b84f664\",";
+		param += "\"appId\":\"20243\",";
+		param += "\"timeStamp\":\"" + Calendar.getInstance().getTimeInMillis() + "\"";
+		param += "}";
+
+        String redata = null;
+        try {
+            redata = HttpClientUtil.doPost(accessTokenUrl,param,headerMap);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+        net.sf.json.JSONObject j = net.sf.json.JSONObject.fromObject(redata);
+
+		//请求成功
+		if (j.get("code") != null && "0000".equals(j.get("code").toString())) {
+			return j.get("result").toString();
+		}else {
+			//code不等于0000时返回响应结果
+			throw new RuntimeException("err@获取临时调用接口凭证 accessToken 接口失败，[" + accessTokenUrl + "]接口响应：" + j + "，参数：" + param);
 		}
 	}
 	/**

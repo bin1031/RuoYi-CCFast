@@ -42,7 +42,7 @@ public class MakeForm2Html
 		DataTable dt = new DataTable();
 		String sql = "";
 		if(flowNo != null) {
-			sql = "SELECT NDFromT,Msg,RDT,EmpFromT,EmpFrom,NDFrom FROM ND" + Integer.parseInt(flowNo) + "Track WHERE WorkID=" + workid + "  ORDER BY RDT ";
+			sql = "SELECT NDFromT,Msg,RDT,EmpFromT,EmpFrom,NDFrom FROM ND" + Integer.parseInt(flowNo) + "Track WHERE WorkID=" + workid + " AND ActionType=" + ActionType.WorkCheck.getValue() + "  ORDER BY RDT ";
 			dt = DBAccess.RunSQLReturnTable(sql);
 		}
 		//字段集合.
@@ -748,7 +748,7 @@ public class MakeForm2Html
 			}
 			NodeWorkCheck fwc = new NodeWorkCheck(frmID);
 
-			DataTable dtTrack = null;
+			/*DataTable dtTrack = null;
 			boolean bl = false;
 			try
 			{
@@ -773,7 +773,7 @@ public class MakeForm2Html
 				{
 					dtTrack.Columns.Add("SignType");
 				}
-			}
+			}*/
 
 			String html = ""; // "<table style='width:100%;valign:middle;height:auto;' >";
 
@@ -824,7 +824,7 @@ public class MakeForm2Html
 				msg += "<br>";
 
 				String empStrs = "";
-				if (dtTrack == null)
+				/*if (dtTrack == null)
 				{
 					empStrs = dr.getValue("EmpFromT").toString();
 				}
@@ -852,7 +852,21 @@ public class MakeForm2Html
 						empStrs = "<img src='" + src + dr.getValue("EmpFrom") + ".jpg' title='" + dr.getValue("EmpFromT")+ "' style='height:60px;'  alt='图片丢失' /> ";
 					}
 
+				}*/
+				int singType = fwc.getSigantureEnabel();
+				if(singType == 0){
+					empStrs = dr.getValue("EmpFromT").toString();
 				}
+				if (singType == 1)
+				{
+					String src = SystemConfig.getHostURL() + "/DataUser/Siganture/"+dr.getValue("EmpFrom")+ ".jpg" ;
+					/*File file = new File(src);
+					if(file.exists() == false)
+						empStrs = dr.getValue("EmpFromT").toString();
+					else*/
+						empStrs = "<img src='" + src + "' title='" + dr.getValue("EmpFromT")+ "' style='height:60px;'  alt='图片丢失' /> ";
+				}
+
 				if(dr.getValue("NDFromT").equals("抄送"))
 					msg += "抄送人:" + empStrs + " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;日期:" + dr.getValue("RDT").toString();
 

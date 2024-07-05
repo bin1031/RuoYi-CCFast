@@ -225,9 +225,8 @@ public class WorkCC
 		DataTable mydt = new DataTable();
 
 		/**按照接受人规则计算.
-		*/
-		if (rol.getCCRoleExcType() == CCRoleExcType.ByDeliveryWay)
-		{
+		 */
+		if (rol.getCCRoleExcType() == CCRoleExcType.ByDeliveryWay) {
 			Node toNode = new Node(rol.getNodeID());
 			WorkNode toWn = new WorkNode(this.currWN.getHisWork(), toNode);
 
@@ -238,15 +237,13 @@ public class WorkCC
 		}
 
 		String sql = "";
-		if (rol.getCCRoleExcType() == CCRoleExcType.ByDepts)
-		{
+		if (rol.getCCRoleExcType() == CCRoleExcType.ByDepts) {
 			/*如果抄送到部门. */
 			//  sql = "SELECT A." + BP.Sys.Base.Glo.UserNo + ", A.Name FROM Port_Emp A, WF_CCDept B  WHERE  B.FK_Dept=A.FK_Dept AND B.FK_Node=" + this.getNodeID();
 			sql = "SELECT A." + bp.sys.base.Glo.getUserNo() + ", A.Name FROM Port_Emp A  WHERE  A.FK_Dept IN (" + rol.getEnIDs() + ") ";
 
 			mydt = DBAccess.RunSQLReturnTable(sql);
-			for (DataRow mydr : mydt.Rows)
-			{
+			for (DataRow mydr : mydt.Rows) {
 				DataRow dr = dt.NewRow();
 				dr.setValue("No", mydr.getValue("No"));
 				dr.setValue("Name", mydr.getValue("Name"));
@@ -255,15 +252,13 @@ public class WorkCC
 			return dt;
 		}
 
-		if (rol.getCCRoleExcType() == CCRoleExcType.ByEmps)
-		{
+		if (rol.getCCRoleExcType() == CCRoleExcType.ByEmps) {
 			/*如果抄送到人员. */
-		  //  sql = "SELECT A." + BP.Sys.Base.Glo.UserNo + ", A.Name FROM Port_Emp A, WF_CCEmp B WHERE A." + BP.Sys.Base.Glo.UserNoWhitOutAS + "=B.FK_Emp AND B.FK_Node=" + rol.NodeID;
+			//  sql = "SELECT A." + BP.Sys.Base.Glo.UserNo + ", A.Name FROM Port_Emp A, WF_CCEmp B WHERE A." + BP.Sys.Base.Glo.UserNoWhitOutAS + "=B.FK_Emp AND B.FK_Node=" + rol.NodeID;
 			sql = "SELECT A." + bp.sys.base.Glo.getUserNo() + ", A.Name FROM Port_Emp A  WHERE  " + bp.sys.base.Glo.getUserNoWhitOutAS() + " IN (" + rol.getEnIDs() + ") ";
 
 			mydt = DBAccess.RunSQLReturnTable(sql);
-			for (DataRow mydr : mydt.Rows)
-			{
+			for (DataRow mydr : mydt.Rows) {
 				DataRow dr = dt.NewRow();
 				dr.setValue("No", mydr.getValue("No"));
 				dr.setValue("Name", mydr.getValue("Name"));
@@ -272,14 +267,11 @@ public class WorkCC
 			return dt;
 		}
 
-		if (rol.getCCRoleExcType() == CCRoleExcType.ByStations)
-		{
-			if (rol.getCCStaWay() == bp.wf.CCStaWay.StationOnly)
-			{
+		if (rol.getCCRoleExcType() == CCRoleExcType.ByStations) {
+			if (rol.getCCStaWay() == bp.wf.CCStaWay.StationOnly) {
 				sql = "SELECT " + bp.sys.base.Glo.getUserNo() + ",Name FROM Port_Emp A, Port_DeptEmpStation B  WHERE A.No= B.FK_Emp AND B.FK_Station IN (" + rol.getEnIDs() + ")";
 				mydt = DBAccess.RunSQLReturnTable(sql);
-				for (DataRow mydr : mydt.Rows)
-				{
+				for (DataRow mydr : mydt.Rows) {
 					DataRow dr = dt.NewRow();
 					dr.setValue("No", mydr.getValue("No"));
 					dr.setValue("Name", mydr.getValue("Name"));
@@ -288,23 +280,18 @@ public class WorkCC
 				return dt;
 			}
 
-			if (rol.getCCStaWay() == bp.wf.CCStaWay.StationSmartCurrNodeWorker || rol.getCCStaWay() == bp.wf.CCStaWay.StationSmartNextNodeWorker)
-			{
+			if (rol.getCCStaWay() == bp.wf.CCStaWay.StationSmartCurrNodeWorker || rol.getCCStaWay() == bp.wf.CCStaWay.StationSmartNextNodeWorker) {
 				/*按角色智能计算*/
 				String deptNo = "";
-				if (rol.getCCStaWay() == bp.wf.CCStaWay.StationSmartCurrNodeWorker)
-				{
+				if (rol.getCCStaWay() == bp.wf.CCStaWay.StationSmartCurrNodeWorker) {
 					deptNo = bp.web.WebUser.getDeptNo();
-				}
-				else
-				{
+				} else {
 					deptNo = DBAccess.RunSQLReturnStringIsNull("SELECT FK_Dept FROM WF_GenerWorkerlist WHERE WorkID=" + workid + " AND IsEnable=1 AND IsPass=0", bp.web.WebUser.getDeptNo());
 				}
 
 				sql = "SELECT " + bp.sys.base.Glo.getUserNo() + ",Name FROM Port_Emp A, Port_DeptEmpStation B WHERE A." + bp.sys.base.Glo.getUserNoWhitOutAS() + "=B.FK_Emp AND B.FK_Station IN (" + rol.getEnIDs() + ") AND B.FK_Dept='" + deptNo + "'";
 				mydt = DBAccess.RunSQLReturnTable(sql);
-				for (DataRow mydr : mydt.Rows)
-				{
+				for (DataRow mydr : mydt.Rows) {
 					DataRow dr = dt.NewRow();
 					dr.setValue("No", mydr.getValue("No"));
 					dr.setValue("Name", mydr.getValue("Name"));
@@ -313,12 +300,10 @@ public class WorkCC
 				return dt;
 			}
 
-			if (rol.getCCStaWay() == bp.wf.CCStaWay.StationAndDept)
-			{
-				sql = "SELECT " + bp.sys.base.Glo.getUserNo() + ",Name FROM Port_Emp A, Port_DeptEmpStation B  WHERE A.No= B.FK_Emp AND B.FK_Station IN (" + rol.getEnIDs() + ") AND B.FK_Dept IN("+rol.getEnDeptIDs()+")";
+			if (rol.getCCStaWay() == bp.wf.CCStaWay.StationAndDept) {
+				sql = "SELECT " + bp.sys.base.Glo.getUserNo() + ",Name FROM Port_Emp A, Port_DeptEmpStation B  WHERE A.No= B.FK_Emp AND B.FK_Station IN (" + rol.getEnIDs() + ") AND B.FK_Dept IN(" + rol.getEnDeptIDs() + ")";
 				mydt = DBAccess.RunSQLReturnTable(sql);
-				for (DataRow mydr : mydt.Rows)
-				{
+				for (DataRow mydr : mydt.Rows) {
 					DataRow dr = dt.NewRow();
 					dr.setValue("No", mydr.getValue("No"));
 					dr.setValue("Name", mydr.getValue("Name"));
@@ -327,23 +312,19 @@ public class WorkCC
 				return dt;
 			}
 
-			if (rol.getCCStaWay() == CCStaWay.StationDeptUpLevelCurrNodeWorker || rol.getCCStaWay() == CCStaWay.StationDeptUpLevelNextNodeWorker)
-			{
+			if (rol.getCCStaWay() == CCStaWay.StationDeptUpLevelCurrNodeWorker || rol.getCCStaWay() == CCStaWay.StationDeptUpLevelNextNodeWorker) {
 				// 求当事人的部门编号.
 				String deptNo = "";
 
-				if (rol.getCCStaWay() == CCStaWay.StationDeptUpLevelCurrNodeWorker)
-				{
+				if (rol.getCCStaWay() == CCStaWay.StationDeptUpLevelCurrNodeWorker) {
 					deptNo = bp.web.WebUser.getDeptNo();
 				}
 
-				if (rol.getCCStaWay() == CCStaWay.StationDeptUpLevelNextNodeWorker)
-				{
+				if (rol.getCCStaWay() == CCStaWay.StationDeptUpLevelNextNodeWorker) {
 					deptNo = DBAccess.RunSQLReturnStringIsNull("SELECT FK_Dept FROM WF_GenerWorkerlist WHERE WorkID=" + workid + " AND IsEnable=1 AND IsPass=0", getWebUser().DeptNo);
 				}
 
-				while (true)
-				{
+				while (true) {
 					Dept dept = new Dept(deptNo);
 
 					//sql = "SELECT " + BP.Sys.Base.Glo.UserNo + ",Name FROM Port_Emp A, Port_DeptEmpStation B, WF_CCStation C WHERE A." + BP.Sys.Base.Glo.UserNoWhitOutAS + "=B.FK_Emp AND B.FK_Station=C.FK_Station  AND C.FK_Node=" + this.getNodeID() + " AND B.FK_Dept='" + deptNo + "'";
@@ -351,16 +332,14 @@ public class WorkCC
 					sql = "SELECT " + bp.sys.base.Glo.getUserNo() + ",Name FROM Port_Emp A, Port_DeptEmpStation B WHERE A.No=B.FK_Emp AND B.FK_Station IN (" + rol.getEnIDs() + ") AND B.FK_Dept='" + deptNo + "'";
 
 					mydt = DBAccess.RunSQLReturnTable(sql);
-					for (DataRow mydr : mydt.Rows)
-					{
+					for (DataRow mydr : mydt.Rows) {
 						DataRow dr = dt.NewRow();
 						dr.setValue("No", mydr.getValue("No"));
 						dr.setValue("Name", mydr.getValue("Name"));
 						dt.Rows.add(dr);
 					}
 
-					if (Objects.equals(dept.getParentNo(), "0"))
-					{
+					if (Objects.equals(dept.getParentNo(), "0")) {
 						break;
 					}
 
@@ -370,22 +349,16 @@ public class WorkCC
 			}
 		}
 
-		if (rol.getCCRoleExcType() == CCRoleExcType.BySQLs)
-		{
-			Object tempVar = rol.getEnIDs();
-			sql = tempVar instanceof String ? (String)tempVar : null;
-			sql = sql.replace("@WebUser.No", getWebUser().getNo());
-			sql = sql.replace("@WebUser.Name", getWebUser().Name);
-			sql = sql.replace("@WebUser.FK_Dept", getWebUser().DeptNo);
-			if (sql.contains("@") == true)
-			{
+		if (rol.getCCRoleExcType() == CCRoleExcType.BySQLs) {
+			Object tempVar = rol.getEnIDs().replace("'", "");
+			sql = tempVar instanceof String ? (String) tempVar : null;
+			if (sql.contains("@") == true) {
 				sql = bp.wf.Glo.DealExp(sql, rpt, null);
 			}
 
 			/*按照SQL抄送. */
 			mydt = DBAccess.RunSQLReturnTable(sql);
-			for (DataRow mydr : mydt.Rows)
-			{
+			for (DataRow mydr : mydt.Rows) {
 				DataRow dr = dt.NewRow();
 				dr.setValue("No", mydr.getValue("No"));
 				dr.setValue("Name", mydr.getValue("Name"));
@@ -394,59 +367,25 @@ public class WorkCC
 			return dt;
 		}
 		/**按照表单字段抄送*/
-		if (rol.getCCRoleExcType() == CCRoleExcType.ByFrmField)
-		{
-			if (DataType.IsNullOrEmpty(rol.getEnIDs()) == true)
-			{
+		if (rol.getCCRoleExcType() == CCRoleExcType.ByFrmField) {
+			Node toNode = new Node(rol.getNodeID());
+			WorkNode toWn = new WorkNode(this.currWN.getHisWork(), toNode);
+
+			if (DataType.IsNullOrEmpty(rol.getEnIDs()) == true) {
 				throw new RuntimeException("抄送规则自动抄送选择按照表单字段抄送没有设置抄送人员字段");
 			}
 
-			String[] attrs = rol.getEnIDs().split("[,]", -1);
-			for (String attr : attrs)
-			{
-				String ccers = rpt.GetValStrByKey(attr);
-				if (DataType.IsNullOrEmpty(ccers) == false)
-				{
-					//判断该字段是否启用了pop返回值？
-					sql = "SELECT  Tag1 AS VAL FROM Sys_FrmEleDB WHERE RefPKVal=" + workid + " AND EleID='" + attr + "'";
-					DataTable dtVals = DBAccess.RunSQLReturnTable(sql);
-					String emps = "";
-					//获取接受人并格式化接受人, 
-					if (dtVals.Rows.size() > 0)
-					{
-						for (DataRow dr : dtVals.Rows)
-						{
-							emps += dr.getValue(0).toString() + ",";
-						}
-					}
-					else
-					{
-						emps = ccers;
-					}
-					//end判断该字段是否启用了pop返回值
-
-					emps = emps.replace(" ", ""); //去掉空格.
-					if (DataType.IsNullOrEmpty(emps) == false)
-					{
-						/*如果包含,; 例如 zhangsan,张三;lisi,李四;*/
-						String[] ccemp = emps.split("[,]", -1);
-						for (String empNo : ccemp)
-						{
-							if (DataType.IsNullOrEmpty(empNo) == true)
-							{
-								continue;
-							}
-							Emp emp = new Emp();
-							emp.setUserID(empNo);
-							if (emp.RetrieveFromDBSources() == 1)
-							{
-								DataRow dr = dt.NewRow();
-								dr.setValue("No", empNo);
-								dr.setValue("Name", emp.getName());
-								dt.Rows.add(dr);
-							}
-						}
-					}
+			String[] attrs = rol.getEnIDs().replace("'", "").split("[,]", -1);
+			for (String attr : attrs) {
+				String emps1 = rpt.GetValStrByKey(attr);
+				sql = "SELECT No,Name FROM Port_Emp WHERE No IN (" + bp.da.DataType.DealFromatSQLWhereIn(emps1) + ")";
+				dt = DBAccess.RunSQLReturnTable(sql);
+				if (dt.Rows.size() == 0) {
+					//获得数据.
+					dt = CCFormAPI.GenerPopData2022(String.valueOf(this.WorkID), emps1);
+//					if (dt.Rows.size() == 0) {
+//						throw new RuntimeException("@没有在字段[ " + emps1 + " ]中指定抄送人员，抄送工作无法向下发送。");
+//					}
 				}
 			}
 			return dt;

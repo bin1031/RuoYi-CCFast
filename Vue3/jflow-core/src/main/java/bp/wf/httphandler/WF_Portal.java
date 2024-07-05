@@ -24,7 +24,7 @@ import java.util.*;
 import java.io.*;
 import java.time.*;
 
-/** 
+/**
  页面功能实体
 */
 public class WF_Portal extends bp.difference.handler.DirectoryPageBase
@@ -118,10 +118,10 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		return "切换成功.";
 
 	}
-	/** 
+	/**
 	 初始化
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Home_Init() throws Exception {
 		WindowTemplates ens = new WindowTemplates();
@@ -158,7 +158,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		}
 		return "移动成功..";
 	}
-	/** 
+	/**
 	 构造函数
 	*/
 	public WF_Portal()
@@ -182,10 +182,10 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		Object  type= SystemConfig.getAppSettings().get("IsEncryptionKey");
 		return type==null?"74749f4bfb0c13f41df4ff6beeef183a":type.toString();
 	}
-	/** 
+	/**
 	 系统信息
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Login_InitInfo()
 	{
@@ -199,10 +199,10 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 
 		return Json.ToJson(ht);
 	}
-	/** 
+	/**
 	 初始化登录界面.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Login_Init() throws Exception {
 		/*DTS.GenerSKeyWords gsw = new DTS.GenerSKeyWords();
@@ -538,7 +538,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 				}
 				//先登录再获取Token.
 				Dev2Interface.Port_Login(emp.getUserID());
-				token = Dev2Interface.Port_GenerToken("PC","");
+				token = Dev2Interface.Port_GenerToken("PC","",SystemConfig.GetValByKeyBoolen("IsGenerNewToken",false));
 
 
 				//HttpContextHelper.RedisUtils.SetInHash(SystemConfig.RedisCacheKey("WebUser"), "WebUser_" + token, token);
@@ -565,7 +565,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 
 			//执行登录.
 			Dev2Interface.Port_Login(emp.getUserID(), emp.getOrgNo());
-			token = Dev2Interface.Port_GenerToken(emp.getNo(),"PC");
+			token = Dev2Interface.Port_GenerToken(emp.getNo(),"PC", SystemConfig.GetValByKeyBoolen("IsGenerNewToken",false));
 			//HttpContextHelper.RedisUtils.Set("WebUser_" + token, token);
 			// log
 			JSONObject log = new JSONObject();
@@ -581,10 +581,10 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 			return "err@" + ex.getMessage();
 		}
 	}
-	/** 
+	/**
 	 登录.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Login_SubmitBak() throws Exception {
 		try
@@ -828,10 +828,10 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region Frm.htm 表单.
-	/** 
+	/**
 	 表单树.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Frms_InitSort() throws Exception {
 
@@ -908,10 +908,10 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		}
 		return Json.ToJson(dtSort);
 	}
-	/** 
+	/**
 	 表单
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Frms_Init() throws Exception {
 		//获得流程实例的数量.
@@ -957,10 +957,10 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		}
 		return Json.ToJson(dtFlow);
 	}
-	/** 
+	/**
 	 流程移动.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Frms_Move()
 	{
@@ -997,10 +997,10 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 流程树.
-	/** 
+	/**
 	 初始化
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String FlowTree_InitSort()
 	{
@@ -1074,10 +1074,10 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		}
 		return Json.ToJson(dtFlow);
 	}
-	/** 
+	/**
 	 流程移动.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Flows_Move()
 	{
@@ -1126,10 +1126,10 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 
 		///#region 消息.
 
-	/** 
+	/**
 	 消息初始化
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Message_Init() throws Exception {
 		//获得消息分组.
@@ -1159,10 +1159,10 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 
 		///#region 通知公告.
 
-	/** 
+	/**
 	 消息初始化
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Info_Init() throws Exception {
 
@@ -1185,10 +1185,10 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 
 		///#region   加载菜单 .
 
-	/** 
+	/**
 	 获得菜单:权限.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Default_InitExt() throws Exception {
 		String pkval = WebUser.getNo() + "_Menus";
@@ -1532,12 +1532,12 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		return json;
 
 	}
-	/** 
+	/**
 	 比较两个字符串是否有交集
-	 
+
 	 @param ids1
 	 @param ids2
-	 @return 
+	 @return
 	*/
 	public final boolean IsHaveIt(String ids1, String ids2)
 	{
@@ -1579,6 +1579,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 
 		String orgNo = WebUser.getOrgNo();
 		WebUser.setOrgName("");//退出登录时，清理组织名称
+		WebUser.setOrgNo("");//退出登录时，清理组织名称
 		WebUser.Exit();
 
 		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
@@ -1588,13 +1589,13 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 
 		return "./Login.htm?DoType=Logout&SystemNo=CCFast";
 	}
-	/** 
+	/**
 	 返回构造的JSON.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Default_Init() throws Exception {
-		//如果是admin. 
+		//如果是admin.
 		if (WebUser.getIsAdmin() == true && this.getItIsMobile() == false)
 		{
 		}
@@ -1738,10 +1739,10 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		///#endregion   加载菜单.
 
 
-	/** 
+	/**
 	 生成页面
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String LoginGenerQRCodeMobile_Init()
 	{
@@ -1749,10 +1750,10 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		return url;
 	}
 	///#region 按照流程类别批量导出流程模板
-	/** 
+	/**
 	 批量导出流程模板
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Flow_BatchExpFlowTemplate() throws Exception {
 		String flowSort = this.GetRequestVal("FK_Sort");
@@ -1806,10 +1807,10 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 按照表单类别批量导出表单模板
-	/** 
+	/**
 	 批量导出表单模板
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Form_BatchExpFrmTemplate() throws Exception {
 		String frmTree = this.GetRequestVal("FK_FrmTree");

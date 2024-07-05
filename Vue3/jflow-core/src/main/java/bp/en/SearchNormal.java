@@ -101,6 +101,11 @@ public class SearchNormal {
                 return _DefaultVal.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
             }
 
+            if (_DefaultVal.contains("@WebUser.DeptNo")) {
+                return _DefaultVal.replace("@WebUser.DeptNo", WebUser.getDeptNo());
+            }
+
+
             if (_DefaultVal.contains("@WebUser.DeptParentNo")) {
                 return _DefaultVal.replace("@WebUser.DeptParentNo", WebUser.getDeptParentNo());
             }

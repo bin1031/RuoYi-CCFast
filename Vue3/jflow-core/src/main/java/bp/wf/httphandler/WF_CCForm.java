@@ -3617,6 +3617,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 
     //多附件上传方法
     public final String MoreAttach() throws Exception {
+
         String empNo = this.GetRequestVal("UserNo");
         String orgNo = this.GetRequestVal("OrgNo");
         if (DataType.IsNullOrEmpty(empNo) == false) {
@@ -3687,8 +3688,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         if (multipartRequest == null)
             return "err@请求出错";
         List<MultipartFile> items = multipartRequest.getFiles("file");
+        bp.da.Log.DefaultLogWriteLine(LogType.Info, "文件信息MultipartFile:" + items.size());
         for (MultipartFile item : items) {
             String fileName = item.getOriginalFilename();
+            bp.da.Log.DefaultLogWriteLine(LogType.Info, "文件信息:" + fileName + "," +item.getSize());
             if (fileName.indexOf("\\") > -1) {
                 fileName = fileName.substring(fileName.lastIndexOf("\\") + 1);
             }
@@ -3724,6 +3727,8 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 
                 // 替换关键的字串.
                 savePath = savePath.replace("\\\\", "/");
+
+                bp.da.Log.DefaultLogWriteLine(LogType.Info, "savePath:" + savePath);
                 try {
 //                    if (savePath.indexOf(":") == -1 && SystemConfig.isJarRun() == false)
 //                        savePath = ContextHolderUtils.getRequest().getSession().getServletContext().getRealPath(savePath);
@@ -3842,7 +3847,9 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 dbUpload.Insert();
                 uploadFileM += dbUpload.getMyPK() + ",";
 
-                bp.da.Log.DefaultLogWriteLine(LogType.Info, "数据库增加记录成功");
+                bp.da.Log.DefaultLogWriteLine(LogType.Info, "数据库增加记录成功:" + dbUpload.ToJson(true));
+
+                //bp.da.Log.DefaultLogWriteLine(LogType.Info, "数据库增加记录成功");
 
                 if (athDesc.getAthSaveWay() == AthSaveWay.DB) {
                     //执行文件保存.
@@ -4052,6 +4059,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             bp.da.Log.DefaultLogWriteLine(LogType.Info, "上传成功");
             return "{\"msg\":\"上传成功\"}";
         }
+
     }
 
     /**

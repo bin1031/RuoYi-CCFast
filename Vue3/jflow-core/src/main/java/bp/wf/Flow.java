@@ -1370,7 +1370,7 @@ public class Flow extends bp.en.EntityNoName
 		gwf.setStarterName(WebUser.getName());
 		gwf.setDeptNo(WebUser.getDeptNo());
 		gwf.setDeptName(WebUser.getDeptName());
-		gwf.setRDT(DataType.getCurrentDateTime());
+		gwf.setRDT(DataType.getCurrentDateTimess());
 		gwf.setTitle(rpt.getTitle());
 		gwf.setBillNo(rpt.getBillNo());
 		if (gwf.getTitle().contains("@") == true)

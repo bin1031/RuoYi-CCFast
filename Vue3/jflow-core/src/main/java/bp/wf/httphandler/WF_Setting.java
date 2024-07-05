@@ -181,7 +181,11 @@ public class WF_Setting extends bp.difference.handler.DirectoryPageBase
 				if (tempFile.exists()) {
 					tempFile.delete();
 				}
-				CommonFileUtils.upload(request, "File_Upload", tempFile);
+				try{
+					CommonFileUtils.upload(request, "file", tempFile);
+				}catch(Exception e){
+					CommonFileUtils.upload(request, "File_Upload", tempFile);
+				}
 			}
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -226,6 +230,48 @@ public class WF_Setting extends bp.difference.handler.DirectoryPageBase
 
 		///#endregion 头像.
 
+	///#region 保存写字板签名.
+	public final String ImageBody_Save() throws Exception {
+
+		try {
+			String empNo = this.GetRequestVal("EmpNo");
+			if (DataType.IsNullOrEmpty(empNo) == true)
+				empNo = WebUser.getNo();
+
+			String tempFilePath = SystemConfig.getPathOfWebApp() + "DataUser/Siganture/" + empNo + ".jpg";
+			if (SystemConfig.isJarRun())
+				tempFilePath = SystemConfig.getPhysicalPath()+"DataUser/Siganture/" + empNo + ".jpg";
+
+			File tempFile = new File(tempFilePath);
+			if (tempFile.exists()) {
+				tempFile.delete();
+			}
+
+			String imgData = this.GetValFromFrmByKey("imageData");
+			Base64.Decoder decoder = Base64.getDecoder();
+			byte[] imgByte = decoder.decode(imgData);
+			InputStream in = new ByteArrayInputStream(imgByte);
+			byte[] b = new byte[1024];
+			int nRead = 0;
+
+			OutputStream o = new FileOutputStream(tempFile);
+
+			while ((nRead = in.read(b)) != -1) {
+				o.write(b, 0, nRead);
+			}
+
+			o.flush();
+			o.close();
+
+			in.close();
+
+		} catch (Exception e) {
+			e.printStackTrace();
+			return "err@执行失败";
+		}
+		return "保存写字板签名成功！";
+	}
+	///#endregion 保存写字板签名.
 
 		///#region 切换部门.
 	/** 

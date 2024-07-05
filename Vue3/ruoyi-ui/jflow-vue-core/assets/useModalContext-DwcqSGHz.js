@@ -1,0 +1,1 @@
+import{ab as e,ac as n}from"./entry/index-Q52-NmJg-1720170390331.js";import"./vue-C-gSZsqJ.js";import"./antd-ByTyTWuI.js";const t=Symbol();function u(o){return n(o,t)}function i(){return e(t)}export{u as createModalContext,i as useModalContext};

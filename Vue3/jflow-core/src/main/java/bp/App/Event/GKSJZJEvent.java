@@ -9,10 +9,12 @@ import bp.wf.data.GERpt;
 import bp.wf.data.GERptAttr;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import org.apache.commons.io.IOUtils;
 
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.nio.file.Files;
 import java.util.*;
 
 public class GKSJZJEvent extends bp.sys.base.EventBase{
@@ -127,11 +129,17 @@ public class GKSJZJEvent extends bp.sys.base.EventBase{
                 HashMap<String, Object> ldzb = new HashMap<>();
                 ldzb.put("XZZB", rpt.GetValByKey("LDBYLXZZB"));
                 ldzb.put("GHZB", rpt.GetValByKey("LDBYLGHZB"));
+                //建设用地范围
+                HashMap<String, Object> jsydfw = new HashMap<>();
+                jsydfw.put("XZZB", rpt.GetValByKey("JSYDZGMXZZB"));
+                jsydfw.put("GHZB", rpt.GetValByKey("JSYDZGMGHZB"));
+                jsydfw.put("JDZB", rpt.GetValByKey("JSYDZGMJDZB"));
 
                 //规划指标
                 HashMap<String, Object> ghzb = new HashMap<>();
                 ghzb.put("GDBYL", gdzb);
                 ghzb.put("LDBYL", ldzb);
+                ghzb.put("CZJSYD", jsydfw);
 
                 hashMap.put("GHZB", ghzb);
 
@@ -153,6 +161,16 @@ public class GKSJZJEvent extends bp.sys.base.EventBase{
 
                 //规划分类标准
                 hashMap.put("GHYDFLBZ", "");
+//                if (Integer.parseInt(rpt.GetValByKey("GHFLBZ").toString()) == 0)
+//                    hashMap.put("GHYDFLBZ", "1990");
+//                if (Integer.parseInt(rpt.GetValByKey("GHFLBZ").toString()) == 1)
+//                    hashMap.put("GHYDFLBZ", "镇规划标准2007");
+//                if (Integer.parseInt(rpt.GetValByKey("GHFLBZ").toString()) == 2)
+//                    hashMap.put("GHYDFLBZ", "2011");
+//                if (Integer.parseInt(rpt.GetValByKey("GHFLBZ").toString()) == 3)
+//                    hashMap.put("GHYDFLBZ", "用地用海分类");
+//                if (Integer.parseInt(rpt.GetValByKey("GHFLBZ").toString()) == 4)
+//                    hashMap.put("GHYDFLBZ", "用地用海分类");
 
                 Map<String, String> map = new HashMap<>();
                 map.put("json", bp.tools.Json.ToJson(hashMap));
@@ -1157,13 +1175,19 @@ public class GKSJZJEvent extends bp.sys.base.EventBase{
         }
     }
     public static String encodeFileToBase64(File file) {
-        try (FileInputStream fileInputStream = new FileInputStream(file)) {
-            byte[] fileBytes = new byte[(int) file.length()];
-            fileInputStream.read(fileBytes);
-            return Base64.getEncoder().encodeToString(fileBytes);
+        try{
+            FileInputStream fis = new FileInputStream(file);
+            byte[] fileBytes = IOUtils.toByteArray(fis);
+            String base64EncodedString = org.apache.commons.codec.binary.Base64.encodeBase64String(fileBytes);
+            //decodeBase64ToFile(base64EncodedString, "D:/3.3.5.12.1/file.mdb");
+            return base64EncodedString;
         } catch (IOException e) {
             e.printStackTrace();
             return null;
         }
+    }
+    public static void decodeBase64ToFile(String base64String, String filePath) throws IOException {
+        byte[] decodedBytes = Base64.getDecoder().decode(base64String);
+        Files.write(new File(filePath).toPath(), decodedBytes);
     }
 }

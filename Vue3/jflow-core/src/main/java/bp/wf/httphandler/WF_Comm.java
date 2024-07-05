@@ -196,7 +196,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		ur.RetrieveFromDBSources();
 		AtPara ap = new AtPara(ur.getVals());
 		String vals = "";
-		for (String str : ap.getHisHT().keySet())
+		for(String str : ap.getHisHT().keySet())
 		{
 			String val = this.GetRequestVal(str);
 			if (DataType.IsNullOrEmpty(val) == false)
@@ -2195,7 +2195,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		}
 		///#endregion
 		///#region 设置隐藏字段的过滤查询
-		if(!action.equals("CommSearch")) {
+		if(action.equals("CommSearch") ==false && action.equals("ContrastDtl") ==false && action.equals("GroupSearch") ==false) {
 			FrmBill frmBill = new FrmBill(this.getFrmID());
 			String hidenField = frmBill.GetParaString("HidenField");
 			if (DataType.IsNullOrEmpty(hidenField) == false) {
@@ -4409,7 +4409,13 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		}
 
 		Entity en = ens.getNewEntity();
-		Map map = ens.getNewEntity().getEnMapInTime();
+		Map map = null;
+		if (this.getEnsName().indexOf("TS.") == 0)
+			map = en.getEnMap();
+		else
+			map = en.getEnMapInTime();
+
+		//Map map = ens.getNewEntity().getEnMapInTime();
 		Attrs attrs = map.getAttrs();
 		DataTable dt = new DataTable();
 		dt.Columns.Add("Field");
@@ -4458,7 +4464,12 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		}
 
 		Entity en = ens.getNewEntity();
-		Map map = ens.getNewEntity().getEnMapInTime();
+		Map map = null;
+		if (this.getEnsName().indexOf("TS.") == 0)
+			map = en.getEnMap();
+		else
+			map = en.getEnMapInTime();
+		//Map map = ens.getNewEntity().getEnMapInTime();
 		DataSet ds = new DataSet();
 
 
@@ -4597,7 +4608,12 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		}
 
 		Entity en = ens.getNewEntity();
-		Map map = ens.getNewEntity().getEnMapInTime();
+		//Map map = ens.getNewEntity().getEnMapInTime();
+		Map map = null;
+		if (this.getEnsName().indexOf("TS.") == 0)
+			map = en.getEnMap();
+		else
+			map = en.getEnMapInTime();
 		DataSet ds = new DataSet();
 
 		//获取注册信息表
@@ -4705,6 +4721,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		///#endregion 分组条件的整合
 		///#region 分析项的整合
 		Attrs AttrsOfNum = new Attrs();
+		Attrs attrs = map.getAttrs();
 		String[] analyKeys = analyKey.split("[,]", -1);
 		for (String key : analyKeys)
 		{
@@ -4728,7 +4745,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			}
 
 			//判断分析项的数据类型
-			Attr attr = map.GetAttrByKey(strs[0]);
+			Attr attr =attrs.GetAttrByKeyOfEn(strs[0]);
 			AttrsOfNum.Add(attr, false);
 
 			int dataType = attr.getMyDataType();
@@ -4750,7 +4767,8 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 							selectSQL += " round ( SUM(" + map.getPhysicsTable() + "." + strs[0] + "), 4) \"" + strs[0] + "\",";
 						}
 					}
-					attr.setDesc(attr.getDesc() + "(合计)");
+					if(attr.getDesc().contains("(合计)") == false)
+						attr.setDesc(attr.getDesc() + "(合计)");
 
 					break;
 				case "AVG":
@@ -4762,7 +4780,8 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 					{
 						selectSQL += " round (AVG(" + map.getPhysicsTable() + "." + strs[0] + "), 4)  \"" + strs[0] + "\",";
 					}
-					attr.setDesc(attr.getDesc() + "(平均)");
+					if(attr.getDesc().contains("(平均)") == false)
+						attr.setDesc(attr.getDesc() + "(平均)");
 					break;
 				case "AMOUNT":
 					if (dataType == 2)
@@ -4780,7 +4799,8 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 							selectSQL += " round ( SUM(" + map.getPhysicsTable() + "." + strs[0] + "), 4) \"" + strs[0] + "\",";
 						}
 					}
-					attr.setDesc(attr.getDesc() + "(累计)");
+					if(attr.getDesc().contains("(累计)") == false)
+						attr.setDesc(attr.getDesc() + "(累计)");
 					break;
 				default:
 					throw new RuntimeException("没有判断的情况.");

@@ -38,6 +38,44 @@ public class ND10Rpt  extends EntityOID {
         this.SetValByKey(ND10RptAttr.HCQSMM, value);
     }
 
+    public final String getGEOMETRY()  {
+        return this.GetValStringByKey(ND10RptAttr.GEOMETRY);
+    }
+    public final void setGEOMETRY(String value){
+        this.SetValByKey(ND10RptAttr.GEOMETRY, value);
+    }
+
+    public final String getSQL_ShiQuXian()  {
+        return this.GetValStringByKey(ND10RptAttr.SQL_ShiQuXian);
+    }
+    public final void setSQL_ShiQuXian(String value){
+        this.SetValByKey(ND10RptAttr.SQL_ShiQuXian, value);
+    }
+    public final String getSQL_ShiQuXianT()  {
+        return this.GetValStringByKey(ND10RptAttr.SQL_ShiQuXianT);
+    }
+    public final void setSQL_ShiQuXianT(String value){
+        this.SetValByKey(ND10RptAttr.SQL_ShiQuXianT, value);
+    }
+
+    public final String getSQL_XiangZhen()  {
+        return this.GetValStringByKey(ND10RptAttr.SQL_XiangZhen);
+    }
+    public final void setSQL_XiangZhen(String value){
+        this.SetValByKey(ND10RptAttr.SQL_XiangZhen, value);
+    }
+    public final String getSQL_XiangZhenT()  {
+        return this.GetValStringByKey(ND10RptAttr.SQL_XiangZhenT);
+    }
+    public final void setSQL_XiangZhenT(String value){
+        this.SetValByKey(ND10RptAttr.SQL_XiangZhenT, value);
+    }
+    public final String getSHuoShuSX()  {
+        return this.GetValStrByKey(BasicInfoAttr.SHuoShuSX);
+    }
+    public final void setSHuoShuSX(String value){
+        this.SetValByKey(BasicInfoAttr.SHuoShuSX, value);
+    }
     /**
      * 重写基类方法
      */
@@ -58,14 +96,15 @@ public class ND10Rpt  extends EntityOID {
         map.AddTBDate(ND10RptAttr.HCQSMM, null, "核查期数", true, false);
         map.AddTBInt(ND10RptAttr.JDBH, 0, "基地编号", true, true);
         map.AddTBString(ND10RptAttr.JDMC, null, "基地名称", true, false, 0, 200, 100);
+        map.AddTBString(ND10RptAttr.GEOMETRY, null, "基地坐标", true, false, 0, 5000, 100);
         map.AddTBFloat(ND10RptAttr.JDTBMJ, 0, "基地图斑面积(亩)", true, true);
         map.AddTBFloat(ND10RptAttr.HCTBMJ, 0, "核查图斑面积(亩)", true, true);
         map.AddTBString(ND10RptAttr.SQL_ShiQuXian, null, "市区县编号", true, false, 0, 200, 100);
         map.AddTBString(ND10RptAttr.SQL_ShiQuXianT, null, "市区县名称", true, false, 0, 200, 100);
         map.AddTBString(ND10RptAttr.SQL_XiangZhen, null, "乡镇编号", true, false, 0, 200, 100);
         map.AddTBString(ND10RptAttr.SQL_XiangZhenT, null, "乡镇名称", true, false, 0, 200, 100);
+        map.AddTBString(BasicInfoAttr.SHuoShuSX, null, "所属市县", true, false, 0, 200, 100);
         map.AddDDLSysEnum(ND10RptAttr.DKSta, 0, "图斑状态", true, false, ND10RptAttr.DKSta, "@0=未提交123@1=已提交@2=已审核");
-
         this.set_enMap(map);
         return this.get_enMap();
     }

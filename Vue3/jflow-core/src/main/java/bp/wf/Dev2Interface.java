@@ -4341,8 +4341,11 @@ public class Dev2Interface
 	public static String Port_GenerToken(String logDev) throws Exception {
 		return Port_GenerToken(logDev,"");
 	}
+	public static String Port_GenerToken(String logDev,String token) throws Exception {
+		return Port_GenerToken(logDev,token,false);
+	}
 
-	public static String Port_GenerToken(String logDev, String token) throws Exception {
+	public static String Port_GenerToken(String logDev, String token,boolean isGenerNewToken) throws Exception {
 
 		if (DataType.IsNullOrEmpty(token) == true)
 		{
@@ -4370,7 +4373,7 @@ public class Dev2Interface
 		//单点模式,严格模式.
 		if (SystemConfig.getTokenModel() ==1)
 		{
-			return Port_GenerToken_2021(WebUser.getNo(), logDev, 0, false);
+			return Port_GenerToken_2021(WebUser.getNo(), logDev, 0, isGenerNewToken);
 		}
 		excuteFirstLogin();
 		//记录token.
@@ -9037,7 +9040,7 @@ c	*/
 
 		gwf.setStarter(emp.getUserID());
 		gwf.setStarterName(emp.getName());
-		gwf.setRDT(DataType.getCurrentDateTime());
+		gwf.setRDT(DataType.getCurrentDateTimess());
 
 		if (htWork != null && htWork.containsKey("PRI") == true)
 		{

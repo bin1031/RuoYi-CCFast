@@ -157,7 +157,7 @@ export default {
       e.target.src =src+"Default.png"; // 使用默认图片
     },
     onlineKe(){
-      window.open('http://ccflow.org/Ke.html','_blank')
+      window.open('https://ccflow.org/Ke.html','_blank')
     }
   }
 }

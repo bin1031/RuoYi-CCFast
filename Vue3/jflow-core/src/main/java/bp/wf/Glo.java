@@ -37,12 +37,12 @@ import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/** 
+/**
  全局(方法处理)
 */
 public class Glo
 {
-	/** 
+	/**
 	 单据编号对应字段SQL
 	*/
 	public static String getSQLOfBillNo()
@@ -70,7 +70,7 @@ public class Glo
 		sql += " SELECT KeyOfEn AS No,Name FROM Sys_MapAttr WHERE UIContralType=0 AND UIVisible=1 AND UIIsEnable=1 AND FK_MapData='@FK_Frm'";
 		return sql;
 	}
-	/** 
+	/**
 	 签批组件SQL
 	*/
 	public static String getSQLOfCheckField()
@@ -101,7 +101,7 @@ public class Glo
 
 
 		///#region 获取[新建-节点-流程]默认值.
-	/** 
+	/**
 	 新建节点的审核意见默认值.
 	*/
 	public static String getDefValWFNodeFWCDefInfo()
@@ -132,7 +132,7 @@ public class Glo
 
 		return _Multilingual_Cache.get(className) instanceof DataTable ? (DataTable)_Multilingual_Cache.get(className) : null;
 	}
-	/** 
+	/**
 	 转换语言.
 	*/
 
@@ -182,12 +182,12 @@ public class Glo
 
 		return multilingual(defaultMsg, className, key, paras);
 	}
-	/** 
+	/**
 	 获取多语言
-	 
+
 	 @param key
 	 @param paramList
-	 @return 
+	 @return
 	*/
 	public static String multilingual(String defaultMsg, String className, String key, String[] paramList)
 	{
@@ -235,7 +235,7 @@ public class Glo
 	}
 
 	///#region 公共属性.
-	/** 
+	/**
 	 打印文件
 	*/
 	public static String getPrintBackgroundWord() throws Exception {
@@ -246,7 +246,7 @@ public class Glo
 		}
 		return s;
 	}
-	/** 
+	/**
 	 运行平台.
 	*/
 	public static Platform getPlatform()
@@ -254,14 +254,14 @@ public class Glo
 		return Platform.CCFlow;
 	}
 
-	/** 
+	/**
 	 短消息写入类型
 	*/
 	public static ShortMessageWriteTo getShortMessageWriteTo()
 	{
 		return ShortMessageWriteTo.forValue(SystemConfig.GetValByKeyInt("ShortMessageWriteTo", 0));
 	}
-	/** 
+	/**
 	 当前选择的流程.
 	*/
 	public static String getCurrFlow() throws Exception {
@@ -272,18 +272,18 @@ public class Glo
 	{
 		bp.sys.Glo.getRequest().getSession().setAttribute("CurrFlow", value);
 	}
-	/** 
+	/**
 	 用户编号.
 	*/
 	public static String UserNo = null;
-	/** 
+	/**
 	 运行平台(用于处理不同的平台，调用不同的URL)
 	*/
 	public static Plant Plant = bp.wf.Plant.CCFlow;
 
 		///#endregion 公共属性.
 
-	/** 
+	/**
 	 CCBPMRunModel
 	*/
 	public static CCBPMRunModel getCCBPMRunModel()
@@ -293,13 +293,13 @@ public class Glo
 
 
 		///#region 执行安装/升级.
-	/** 
+	/**
 	 当前版本号-为了升级使用.
 	*/
 	public static int Ver = 20231227;
-	/** 
+	/**
 	 执行升级
-	 
+
 	 @return 执行升级的结果
 	*/
 	public static String UpdataCCFlowVer() throws Exception {
@@ -1244,7 +1244,7 @@ public class Glo
 
 				///#endregion
 
-			//执行升级 2016.04.08 
+			//执行升级 2016.04.08
 			Cond cnd = new Cond();
 			cnd.CheckPhysicsTable();
 
@@ -1815,7 +1815,7 @@ public class Glo
 			throw new RuntimeException(e);
 		}
 	}
-	/** 
+	/**
 	 如果发现升级sql文件日期变化了，就自动升级.
 	 就是说该文件如果被修改了就会自动升级.
 	*/
@@ -1853,15 +1853,15 @@ public class Glo
 			}
 		}
 	}
-	/** 
+	/**
 	 CCFlowAppPath
 	*/
 	public static String getCCFlowAppPath()
 	{
 		return SystemConfig.GetValByKey("CCFlowAppPath", "/");
 	}
-	/** 
-	 
+	/**
+
 	*/
 	public static boolean isEnableHuiQianList()
 	{
@@ -1872,10 +1872,10 @@ public class Glo
 
 		return SystemConfig.GetValByKeyBoolen("IsEnableHuiQianList", false);
 	}
-	/** 
+	/**
 	 检查是否可以安装驰骋BPM系统
-	 
-	 @return 
+
+	 @return
 	*/
 	public static boolean IsCanInstall() throws Exception {
 		if (SystemConfig.getRunOnPlant().equals("JFlow") == true)
@@ -2002,9 +2002,9 @@ public class Glo
 		}
 	}
 
-	/** 
+	/**
 	 安装包
-	 
+
 	 @param lang 语言
 	 @param demoType 0安装Demo, 1 不安装Demo.
 	*/
@@ -2933,7 +2933,7 @@ public class Glo
 
 
 		///#region 全局的方法处理
-	/** 
+	/**
 	 流程数据表系统字段,中间用,分开.
 	*/
 	public static String getFlowFields()
@@ -2978,9 +2978,9 @@ public class Glo
 
 		///#region 与流程事件实体相关.
 	private static Hashtable Htable_FlowFEE = null;
-	/** 
+	/**
 	 获得节点事件实体
-	 
+
 	 @param enName 实例名称
 	 @return 获得节点事件实体,如果没有就返回为空.
 	*/
@@ -3011,9 +3011,9 @@ public class Glo
 		}
 		return myen;
 	}
-	/** 
+	/**
 	 获得事件实体String，根据编号或者流程标记
-	 
+
 	 @param flowMark 流程标记
 	 @return null, 或者流程实体.
 	*/
@@ -3024,11 +3024,11 @@ public class Glo
 		{
 			return "";
 		}
-		return en.toString();
+		return en.getClass().getName();
 	}
-	/** 
+	/**
 	 获得事件实体，根据编号或者流程标记.
-	 
+
 	 @param flowMark 流程标记
 	 @return null, 或者流程实体.
 	*/
@@ -3050,7 +3050,7 @@ public class Glo
 				{
 					continue;
 				}
-				Htable_FlowFEE.put(en.toString(), en);
+				Htable_FlowFEE.put(en.getClass().getName(), en);
 			}
 		}
 
@@ -3098,9 +3098,9 @@ public class Glo
 
 
 		///#region 常用方法
-	/** 
+	/**
 	 加入track
-	 
+
 	 @param at 事件类型
 	 @param flowNo 流程编号
 	 @param workID 工作ID
@@ -3174,12 +3174,12 @@ public class Glo
 		return t.getMyPK();
 	}
 
-	/** 
+	/**
 	 SQL表达式是否正确
-	 
+
 	 @param sqlExp
 	 @param ht
-	 @return 
+	 @return
 	*/
 	public static boolean CondExpSQL(String sqlExp, Hashtable ht, long myWorkID) throws Exception {
 		String sql = sqlExp;
@@ -3217,9 +3217,9 @@ public class Glo
 		}
 		return true;
 	}
-	/** 
+	/**
 	 判断表达式是否成立
-	 
+
 	 @param exp 表达式
 	 @param ht 变量
 	 @return 是否成立
@@ -3276,7 +3276,7 @@ public class Glo
 					}
 					catch (java.lang.Exception e)
 					{
-						//有可能是常量. 
+						//有可能是常量.
 						valPara = key;
 					}
 				}
@@ -3397,12 +3397,12 @@ public class Glo
 			throw new RuntimeException(e);
 		}
 	}
-	/** 
+	/**
 	 表达式替换
-	 
+
 	 @param exp
 	 @param en
-	 @return 
+	 @return
 	*/
 
 	public static String DealExp(String exp, Entity en) throws Exception {
@@ -3507,13 +3507,13 @@ public class Glo
 		return exp;
 	}
 	//
-	/** 
+	/**
 	 处理表达式
-	 
+
 	 @param exp 表达式
 	 @param en 数据源
 	 @param errInfo 错误
-	 @return 
+	 @return
 	*/
 	public static String DealSQLExp(String exp, Entity en, String errInfo) throws Exception {
 		//替换字符
@@ -3688,11 +3688,11 @@ public class Glo
 		exp = exp.replace("\n", "");
 		return expFrom + exp;
 	}
-	/** 
+	/**
 	 加密MD5
-	 
+
 	 @param wk
-	 @return 
+	 @return
 	*/
 	public static String GenerMD5(bp.wf.Work wk) throws Exception {
 		String s = null;
@@ -3727,9 +3727,9 @@ public class Glo
 
 		return GetMD5Hash(s);
 	}
-	/** 
+	/**
 	 取得MD5加密串
-	 
+
 	 @param input 源明文字符串
 	 @return 密文字符串
 	*/
@@ -3774,27 +3774,27 @@ public class Glo
 		return SystemConfig.getPhysicalPath() + "DataUser/Bill/";
 	}
 
-	/** 
+	/**
 	 语言
 	*/
 	public static String Language = "CH";
-	/** 
+	/**
 	 是否启用共享任务池？
 	*/
 	public static boolean isEnableTaskPool()
 	{
 		return SystemConfig.GetValByKeyBoolen("IsEnableTaskPool", false);
 	}
-	/** 
+	/**
 	 用户信息显示格式
 	*/
 	public static UserInfoShowModel getUserInfoShowModel()
 	{
 		return UserInfoShowModel.forValue(SystemConfig.GetValByKeyInt("UserInfoShowModel", 0));
 	}
-	/** 
+	/**
 	 处理显示格式
-	 
+
 	 @param no
 	 @param name
 	 @return 现实格式
@@ -3815,7 +3815,7 @@ public class Glo
 				throw new RuntimeException("@没有判断的格式类型.");
 		}
 	}
-	/** 
+	/**
 	 钉钉是否启用
 	*/
 	public static boolean isEnableDingDing()
@@ -3830,7 +3830,7 @@ public class Glo
 
 		return true;
 	}
-	/** 
+	/**
 	 微信是否启用
 	*/
 	public static boolean isEnableWeiXin()
@@ -3845,14 +3845,14 @@ public class Glo
 
 		return true;
 	}
-	/** 
+	/**
 	 是否启用消息系统消息。
 	*/
 	public static boolean isEnableSysMessage()
 	{
 		return SystemConfig.GetValByKeyBoolen("IsEnableSysMessage", true);
 	}
-	/** 
+	/**
 	 主机
 	*/
 	public static String getHostURL()
@@ -3879,11 +3879,11 @@ public class Glo
 
 
 		///#region 时间计算.
-	/** 
+	/**
 	 设置成工作时间
-	 
+
 	 @param dt
-	 @return 
+	 @return
 	*/
 	public static Date SetToWorkTime(Date dt) throws Exception {
 		if (bp.sys.GloVar.getHolidays().contains(DateUtils.format(dt, "MM-dd")))
@@ -3920,11 +3920,11 @@ public class Glo
 		}
 		return dt;
 	}
-	/** 
+	/**
 	 在指定的日期上增加小时数。
 	 1，扣除午休。
 	 2，扣除节假日。
-	 
+
 	 @param dt
 	 @param hh
 	 @param minutes
@@ -4057,20 +4057,20 @@ public class Glo
 
 		return dt;
 	}
-	/** 
+	/**
 	 增加分钟数.
-	 
+
 	 @param sysdt
 	 @param minutes
-	 @return 
+	 @return
 	*/
 	public static Date AddMinutes (String sysdt,int minutes) throws Exception {
 		Date dt = DataType.ParseSysDate2DateTime(sysdt);
 		return AddMinutes(dt, 0, minutes);
 	}
-	/** 
+	/**
 	 在指定的日期上增加n天n小时，并考虑节假日
-	 
+
 	 @param specDT 指定的日期
 	 @param day 天数
 	 @param minutes 分钟数
@@ -4080,9 +4080,9 @@ public class Glo
 		Date mydt = DataType.AddDays(specDT, day, tway);
 		return Glo.AddMinutes(mydt, hh, minutes);
 	}
-	/** 
+	/**
 	 在指定的日期上增加n天n小时，并考虑节假日
-	 
+
 	 @param specDT 指定的日期
 	 @param day 天数
 	 @param minutes 分钟数
@@ -4098,9 +4098,9 @@ public class Glo
 
 
 		///#region 与考核相关.
-	/** 
+	/**
 	 当流程发送下去以后，就开始执行考核。
-	 
+
 	 @param fl
 	 @param nd
 	 @param workid
@@ -4115,9 +4115,9 @@ public class Glo
 	public static void InitCH(Flow fl, Node nd, long workid, long fid, String title, GenerWorkerList gwl) throws Exception {
 		InitCH2017(fl, nd, workid, fid, title, null, null, new Date(), gwl);
 	}
-	/** 
+	/**
 	 执行考核
-	 
+
 	 @param fl 流程
 	 @param nd 节点
 	 @param workid 工作ID
@@ -4361,21 +4361,21 @@ public class Glo
 			}
 		}
 	}
-	/** 
+	/**
 	 中午时间从
 	*/
 	public static String getAMFrom()
 	{
 		return SystemConfig.GetValByKey("AMFrom", "08:30");
 	}
-	/** 
+	/**
 	 中午时间从
 	*/
 	public static int getAMFromInt()
 	{
 		return Integer.parseInt(Glo.getAMFrom().replace(":", ""));
 	}
-	/** 
+	/**
 	 一天有效的工作小时数
 	 是中午工作小时+下午工作小时.
 	*/
@@ -4383,49 +4383,49 @@ public class Glo
 	{
 		return SystemConfig.GetValByKeyFloat("AMPMHours", 8);
 	}
-	/** 
+	/**
 	 中午间隔的小时数
 	*/
 	public static float getAMPMTimeSpan()
 	{
 		return SystemConfig.GetValByKeyFloat("AMPMTimeSpan", 1);
 	}
-	/** 
+	/**
 	 中午时间到
 	*/
 	public static String getAMTo()
 	{
 		return SystemConfig.GetValByKey("AMTo", "11:30");
 	}
-	/** 
+	/**
 	 中午时间到
 	*/
 	public static int getAMToInt()
 	{
 		return Integer.parseInt(Glo.getAMTo().replace(":", ""));
 	}
-	/** 
+	/**
 	 下午时间从
 	*/
 	public static String getPMFrom()
 	{
 		return SystemConfig.GetValByKey("PMFrom", "13:30");
 	}
-	/** 
+	/**
 	 到
 	*/
 	public static int getPMFromInt()
 	{
 		return Integer.parseInt(Glo.getPMFrom().replace(":", ""));
 	}
-	/** 
+	/**
 	 到
 	*/
 	public static String getPMTo()
 	{
 		return SystemConfig.GetValByKey("PMTo", "17:30");
 	}
-	/** 
+	/**
 	 到
 	*/
 	public static int getPMToInt()
@@ -4438,7 +4438,7 @@ public class Glo
 
 		///#region 其他方法。
 
-	/** 
+	/**
 	 删除临时文件
 	*/
 	public static void DeleteTempFiles()
@@ -4470,9 +4470,9 @@ public class Glo
 		}
 	}
 
-	/** 
+	/**
 	 复制表单权限-从一个节点到另一个节点.
-	 
+
 	 @param fk_flow 流程编号
 	 @param frmID 表单ID
 	 @param currNodeID 当前节点
@@ -4520,11 +4520,11 @@ public class Glo
 
 	private static final String StrRegex = "-|;|,|/|(|)|[|]|}|{|%|@|*|!|'|`|~|#|$|^|&|.|?";
 	private static final String StrKeyWord = "select|insert|delete|from|count(|drop table|update|truncate|asc(|mid(|char(|xp_cmdshell|exec master|netlocalgroup administrators|:|net user|\"|or|and";
-	/** 
+	/**
 	 检查KeyWord是否包涵特殊字符
-	 
+
 	 @param KeyWord 需要检查的字符串
-	 @return 
+	 @return
 	*/
 	public static String CheckKeyWord(String KeyWord)
 	{
@@ -4541,9 +4541,9 @@ public class Glo
 		}
 		return KeyWord;
 	}
-	/** 
+	/**
 	 检查_sword是否包涵SQL关键字
-	 
+
 	 @param _sWord 需要检查的字符串
 	 @return 存在SQL注入关键字时返回 true，否则返回 false
 	*/

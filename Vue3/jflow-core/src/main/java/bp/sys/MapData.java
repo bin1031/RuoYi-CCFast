@@ -2191,7 +2191,8 @@ public class MapData extends EntityNoName
 
 			//执行复制,表单.
 			bp.sys.CCFormAPI.CopyFrm(this.getNo(), this.getNo() + "." + this.getVer2022(), this.getName() + "." + ver.getVer(), this.getFormTreeNo());
-
+			//把当前表单对应数据改成当前的版本
+			DBAccess.RunSQL("UPDATE " + this.getPTable() + " SET AtPara=CONCAT(AtPara,'@FrmVer=" + this.getVer2022() + "') WHERE AtPara NOT LIKE '%@FrmVer=%'");
 			return "创建成功." + ver.GetValByKey(MapDataVerAttr.Ver);
 		}
 

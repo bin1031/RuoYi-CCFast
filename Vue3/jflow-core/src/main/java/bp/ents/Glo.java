@@ -10,9 +10,9 @@ import java.sql.Array;
 
 public class Glo
 {
-	/** 
+	/**
 	 是否存在
-	 
+
 	 @param classID
 	*/
 	public static boolean IsExitMap(String classID)
@@ -82,6 +82,7 @@ public class Glo
 			attr.HelperUrl = dr.getValue("HelperUrl").toString();
 			attr.setMyDataType( myDataType); //类型.
 			attr.setMyFieldType( myFieldType);
+			attr.setUIContralType(UIContralType.forValue(Integer.parseInt(dr.getValue("UIContralType").toString())));
 			myMap.AddAttr(attr);
 		}
 
@@ -146,11 +147,11 @@ public class Glo
 //		Cache.ClearSQL(classID);
 
 	}
-	/** 
+	/**
 	 获得map的方法
-	 
+
 	 @param tsClassID
-	 @return 
+	 @return
 	*/
 	public static Map GenerMap(String tsClassID)
 	{

@@ -893,7 +893,13 @@ public class WorkNode
 				break;
 		}
 
-			///#endregion  求出日志类型，并加入变量中。
+		if(at == ActionType.Forward){
+			//如果当前账户中含有会签主持人，状态改成加签
+			GenerWorkerList gwl = new GenerWorkerList(this.getWorkID(),this.getHisNode().getNodeID(),WebUser.getNo());
+			String huiQianZhuChiRen = gwl.GetParaString("HuiQianZhuChiRen","");
+			if(DataType.IsNullOrEmpty(huiQianZhuChiRen)==false)
+				at = ActionType.TeampUp;
+		}
 
 
 			///#region 如果是子线城前进.
@@ -1559,7 +1565,13 @@ public class WorkNode
 				boolean isHave = false;
 				for (DataRow dr : dt.Rows)
 				{
-					String sql = "SELECT COUNT(*) FROM WF_GenerWorkerlist WHERE FK_Emp='" + dr.getValue(0) + "' AND WorkID=" + this.getWorkID() + " AND FK_Node=" + (beforeSkipNodeID > 0 ? beforeSkipNodeID : prvNodeID); //edited by liuxc,2015-7-13
+					//By lyc 20240701宁波港测试的问题，SAAS版找上一步处理人时人员编号为UserID
+					String fk_emp = dr.getValue(0).toString();
+					if(SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS){
+						bp.port.Emp pe = new Emp(fk_emp);
+						fk_emp = pe.getUserID();
+					}
+					String sql = "SELECT COUNT(*) FROM WF_GenerWorkerlist WHERE FK_Emp='" + fk_emp + "' AND WorkID=" + this.getWorkID() + " AND FK_Node=" + (beforeSkipNodeID > 0 ? beforeSkipNodeID : prvNodeID); //edited by liuxc,2015-7-13
 					if (DBAccess.RunSQLReturnValInt(sql) == 1)
 					{
 						/*这里不处理签名.*/
@@ -1948,15 +1960,6 @@ public class WorkNode
 
 		gwl.setItIsPass(true);
 		gwl.Update();
-
-		gwl.setEmpNo(this.JumpToEmp);
-		gwl.setNodeID(this.JumpToNode.getNodeID());
-		gwl.setWorkID(this.getWorkID());
-		if (gwl.RetrieveFromDBSources() == 0)
-		{
-			throw new RuntimeException(bp.wf.Glo.multilingual("@没有找到接收人期望的数据，在协作模式的按照顺序退回的时候.", "WorkNode", "not_found_receiver_expected_data", new String[0]));
-		}
-
 		///#region 要计算当前人员的应完成日期
 		// 计算出来 退回到节点的应完成时间.
 		//增加天数. 考虑到了节假日.
@@ -1964,41 +1967,64 @@ public class WorkNode
 
 		// 应完成日期.
 		String sdt = DateUtils.format(dtOfShould,DataType.getSysDateTimeFormat());
-
-			///#endregion
-
+		///#endregion
 		//更新日期，为了考核.
 		if (this.getHisNode().getHisCHWay() == CHWay.None)
-		{
-			gwl.setSDT("无");
-		}
-		else
-		{
-			gwl.setSDT(sdt);
-		}
-
-		gwl.setItIsPass(false);
-		gwl.Update();
-
+			sdt = "无";
 		GenerWorkerLists ens = new GenerWorkerLists();
-		ens.AddEntity(gwl);
+		String varAcceptersID="";
+		String varAcceptersName="";
+		String todoEmps ="";
+		if(this.JumpToNode.getItIsBackResetAccepter() == true){
+			ens.Retrieve(GenerWorkerListAttr.WorkID,this.getWorkID(),GenerWorkerListAttr.FK_Node,this.JumpToNode.getNodeID());
+			if(ens.size() == 0)
+				throw new RuntimeException(bp.wf.Glo.multilingual("@没有找到接收人期望的数据，在协作模式的按照顺序退回的时候.", "WorkNode", "not_found_receiver_expected_data", new String[0]));
+			for(GenerWorkerList curgwl :ens.ToJavaList()){
+				curgwl.setSDT(sdt);
+				curgwl.setRDT(DataType.getCurrentDateTimess());
+				curgwl.setItIsPass(false);
+				curgwl.setItIsRead(false);
+				curgwl.Update();
+				varAcceptersID+=curgwl.getEmpNo()+",";
+				varAcceptersName+=curgwl.getEmpName()+",";
+				todoEmps+=curgwl.getEmpNo()+","+curgwl.getEmpName()+";";
+			}
+			varAcceptersID = varAcceptersID.substring(0,varAcceptersID.length()-1);
+			varAcceptersName = varAcceptersName.substring(0,varAcceptersName.length()-1);
+		}else{
+			gwl.setEmpNo(this.JumpToEmp);
+			gwl.setNodeID(this.JumpToNode.getNodeID());
+			gwl.setWorkID(this.getWorkID());
+			if (gwl.RetrieveFromDBSources() == 0)
+			{
+				throw new RuntimeException(bp.wf.Glo.multilingual("@没有找到接收人期望的数据，在协作模式的按照顺序退回的时候.", "WorkNode", "not_found_receiver_expected_data", new String[0]));
+			}
+			gwl.setSDT(sdt);
+			gwl.setRDT(DataType.getCurrentDateTimess());
+			gwl.setItIsPass(false);
+			gwl.Update();
+			varAcceptersID+=gwl.getEmpNo();
+			varAcceptersName+= gwl.getEmpName();
+			todoEmps+=gwl.getEmpNo()+","+gwl.getEmpName()+";";
+			ens.AddEntity(gwl);
+		}
 		this.HisWorkerLists = ens;
 
-		this.addMsg(SendReturnMsgFlag.VarAcceptersID, gwl.getEmpNo(), gwl.getEmpNo(), SendReturnMsgType.SystemMsg);
-		this.addMsg(SendReturnMsgFlag.VarAcceptersName, gwl.getEmpName(), gwl.getEmpName(), SendReturnMsgType.SystemMsg);
+		this.addMsg(SendReturnMsgFlag.VarAcceptersID, varAcceptersID, varAcceptersID, SendReturnMsgType.SystemMsg);
+		this.addMsg(SendReturnMsgFlag.VarAcceptersName, varAcceptersName,varAcceptersName, SendReturnMsgType.SystemMsg);
 		String[] para = new String[2];
-		para[0] = gwl.getEmpNo();
-		para[1] = gwl.getEmpName();
+		para[0] = varAcceptersID;
+		para[1] = varAcceptersName;
 		String str = bp.wf.Glo.multilingual("@当前工作已经发送给退回人({0},{1}).", "WorkNode", "current_work_send_to_returner", para);
 
 		this.addMsg(SendReturnMsgFlag.OverCurr, str, null, SendReturnMsgType.Info);
 
 		this.getHisGenerWorkFlow().setWFState(WFState.Runing);
-		this.getHisGenerWorkFlow().setNodeID(gwl.getNodeID());
-		this.getHisGenerWorkFlow().setNodeName(gwl.getNodeName());
+		this.getHisGenerWorkFlow().setNodeID(this.JumpToNode.getNodeID());
+		this.getHisGenerWorkFlow().setNodeName(this.JumpToNode.getName());
 
-		this.getHisGenerWorkFlow().setTodoEmps(gwl.getEmpNo() + "," + gwl.getEmpName() + ";");
-		this.getHisGenerWorkFlow().setTodoEmpsNum(0);
+		this.getHisGenerWorkFlow().setTodoEmps(todoEmps);
+		this.getHisGenerWorkFlow().setTodoEmpsNum(ens.size());
 		this.getHisGenerWorkFlow().setTaskSta(TaskSta.None);
 		this.getHisGenerWorkFlow().Update();
 	}
@@ -2864,7 +2890,7 @@ public class WorkNode
 
 				gwf.setTitle(this.getHisGenerWorkFlow().getTitle()); // WorkNode.GenerTitle(this.rptGe);
 				gwf.setWFState(WFState.Runing);
-				gwf.setRDT(DataType.getCurrentDateTime());
+				gwf.setRDT(DataType.getCurrentDateTimess());
 				gwf.setStarter(this.getHisGenerWorkFlow().getStarter());
 				gwf.setStarterName(this.getHisGenerWorkFlow().getStarterName());
 				gwf.setFlowNo(nd.getFlowNo());
@@ -3046,7 +3072,7 @@ public class WorkNode
 
 					gwf.setTitle(this.getHisGenerWorkFlow().getTitle()); // WorkNode.GenerTitle(this.rptGe);
 					gwf.setWFState(WFState.Runing);
-					gwf.setRDT(DataType.getCurrentDateTime());
+					gwf.setRDT(DataType.getCurrentDateTimess());
 					gwf.setStarter(this.getHisGenerWorkFlow().getStarter());
 					gwf.setStarterName(this.getHisGenerWorkFlow().getStarterName());
 					gwf.setFlowNo(nd.getFlowNo());
@@ -3136,7 +3162,7 @@ public class WorkNode
 
 		gwf.setTitle(this.getHisGenerWorkFlow().getTitle()); // WorkNode.GenerTitle(this.rptGe);
 		gwf.setWFState(WFState.Runing);
-		gwf.setRDT(DataType.getCurrentDateTime());
+		gwf.setRDT(DataType.getCurrentDateTimess());
 		gwf.setStarter(this.getHisGenerWorkFlow().getStarter());
 		gwf.setStarterName(this.getHisGenerWorkFlow().getStarterName());
 		gwf.setFlowNo(nd.getFlowNo());
@@ -3471,7 +3497,7 @@ public class WorkNode
 				}
 
 				gwf.setWFState(WFState.Runing);
-				gwf.setRDT(DataType.getCurrentDateTime());
+				gwf.setRDT(DataType.getCurrentDateTimess());
 				gwf.setStarter(this.getExecer());
 				gwf.setStarterName(this.getExecerName());
 				gwf.setFlowNo(toNode.getFlowNo());
@@ -5759,6 +5785,35 @@ public class WorkNode
 				return false;
 			}
 		}
+		//出现指定的所有人员账号
+		if (xzoRole == 4)
+		{
+			String emps = ","+this.getHisNode().GetParaString("XieZuoOverRate")+",";
+
+			String[] empArr = this.getHisNode().GetParaString("XieZuoOverRate").split(",");
+			int countPass = 0;
+			for(GenerWorkerList gwl : gwls.ToJavaList())
+			{
+				if (gwl.getPassInt() == 1 && emps.contains(","+gwl.getEmpNo()+","))
+				{
+					countPass++;
+				}
+			}
+			if( emps.contains(","+WebUser.getNo()+","))
+				countPass++;
+			if (countPass==empArr.length)
+			{
+				String huiqianNo = this.getHisGenerWorkFlow().getHuiQianZhuChiRen();
+				String huiqianName = this.getHisGenerWorkFlow().getHuiQianZhuChiRenName();
+
+				this.getHisGenerWorkFlow().setSender(huiqianNo + "," + huiqianName + ";");
+				this.getHisGenerWorkFlow().setTodoEmpsNum(1);
+				this.getHisGenerWorkFlow().setTodoEmps(getWebUser().getName() +";");
+				this.getHisGenerWorkFlow().setHuiQianTaskSta(HuiQianTaskSta.None);
+				return false;
+			}
+
+		}
 
 		//查看是否我是最后一个？
 		int num = 0;
@@ -5818,14 +5873,19 @@ public class WorkNode
 				this.CheckCompleteCondition();
 			}
 
+			//判断当前人是否被加签人
+			String HuiQianZhuChiRen = gwl.GetParaString("HuiQianZhuChiRen","");
+			ActionType actionType = ActionType.TeampUp;
+			if(DataType.IsNullOrEmpty(HuiQianZhuChiRen)==true)
+				actionType = ActionType.Forward;
 			//写入日志.
 			if (this.getHisGenerWorkFlow().getHuiQianTaskSta() != HuiQianTaskSta.None)
 			{
-				this.AddToTrack(ActionType.TeampUp, todoNos, todoEmps, this.getHisNode().getNodeID(), this.getHisNode().getName(), bp.wf.Glo.multilingual("会签", "WorkNode", "cross_signing"));
+				this.AddToTrack(actionType, todoNos, todoEmps, this.getHisNode().getNodeID(), this.getHisNode().getName(), bp.wf.Glo.multilingual("会签", "WorkNode", "cross_signing"));
 			}
 			else
 			{
-				this.AddToTrack(ActionType.TeampUp, todoNos, todoEmps, this.getHisNode().getNodeID(), this.getHisNode().getName(), bp.wf.Glo.multilingual("协作发送", "WorkNode", "cross_signing"));
+				this.AddToTrack(actionType, todoNos, todoEmps, this.getHisNode().getNodeID(), this.getHisNode().getName(), bp.wf.Glo.multilingual("协作发送", "WorkNode", "cross_signing"));
 			}
 
 			//替换人员信息.
@@ -7551,8 +7611,9 @@ public class WorkNode
 					}
 
 					this.getHisGenerWorkFlow().Update();
-				}
 
+				}
+				//this.getHisGenerWorkFlow().setHuiQianTaskSta(HuiQianTaskSta.HuiQianing);
 				//调用发送成功事件.
 				String sendSuccess = ExecEvent.DoNode(EventListNode.SendSuccess, this, this.HisMsgObjs, null);
 				this.HisMsgObjs.AddMsg("info1", sendSuccess, sendSuccess, SendReturnMsgType.Info);
@@ -7737,7 +7798,7 @@ public class WorkNode
 					{
 						gwl.setSDT(sdt);
 					}
-
+					gwl.setRDT(DataType.getCurrentDateTimess());
 					gwl.setPassInt(0);
 					gwl.setItIsPass(false);
 					gwl.Update();
@@ -9059,8 +9120,8 @@ public class WorkNode
 			}
 
 			// Node startND = this.getHisNode().HisFlow.HisStartNode;
-
-			Nodes nds = this.getHisNode().getHisToNodes();
+			//2024-07-02 代码先注释掉，出现抛异常的情况下表单数据丢失的情况
+			/*Nodes nds = this.getHisNode().getHisToNodes();
 			for (Node nd : nds.ToJavaList())
 			{
 				if (nd.getNodeID() == this.getHisNode().getNodeID())
@@ -9084,7 +9145,7 @@ public class WorkNode
 					mwk.CheckPhysicsTable();
 					mwk.DirectDelete();
 				}
-			}
+			}*/
 
 			//执行发送失败事件，让开发人员回滚相关数据.
 			ExecEvent.DoNode(EventListNode.SendError, this);

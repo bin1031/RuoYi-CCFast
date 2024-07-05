@@ -8,6 +8,7 @@ public class ND10RptAttr {
     public static final String HCQSMM = "HCQSMM";
     public static final String JDBH = "JDBH";
     public static final String JDMC = "JDMC";
+    public static final String GEOMETRY = "GEOMETRY";
     public static final String JDTBMJ = "JDTBMJ";
     public static final String HCTBMJ = "HCTBMJ";
     public static final String SQL_ShiQuXian = "SQL_ShiQuXian";

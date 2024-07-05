@@ -7,14 +7,14 @@ import bp.web.*;
 import bp.wf.template.*;
 import java.util.*;
 
-/** 
+/**
  执行事件
 */
 public class ExecEvent
 {
-	/** 
+	/**
 	 执行表单
-	 
+
 	 @param md
 	 @param eventType
 	 @param en
@@ -74,9 +74,9 @@ public class ExecEvent
 
 		return str + "@" + mystrs;
 	}
-	/** 
+	/**
 	 执行节点事件
-	 
+
 	 @param doType
 	 @param nd
 	 @param wk
@@ -96,9 +96,9 @@ public class ExecEvent
 		WorkNode wn = new WorkNode(wk, nd);
 		return DoNode(doType, wn, objs, atParas);
 	}
-	/** 
+	/**
 	 执行事件
-	 
+
 	 @param wn
 	*/
 
@@ -120,11 +120,11 @@ public class ExecEvent
 			objs = wn.HisMsgObjs;
 		}
 
-		//如果执行了节点发送成功时间. 
+		//如果执行了节点发送成功时间.
 		if (doType.equals(EventListNode.SendSuccess) == true)
 		{
-			if (wn.getHisFlow().getItIsFullSA() == true)
-				DBAccess.RunSQL("UPDATE WF_CCList SET Sta=0,RDT='"+DataType.getCurrentDateTime()+"' WHERE NodeIDWork=" + wn.getHisNode().getNodeID() + " AND WorkID=" + wn.getWorkID());
+			//if (wn.getHisFlow().getItIsFullSA() == true && wn.getHisGenerWorkFlow().getHuiQianTaskSta() ==HuiQianTaskSta.None)
+			//	DBAccess.RunSQL("UPDATE WF_CCList SET Sta=0,RDT='"+DataType.getCurrentDateTime()+"' WHERE NodeIDWork=" + wn.getHisNode().getNodeID() + " AND WorkID=" + wn.getWorkID());
 
 			WorkNodePlus.SendDraftSubFlow(wn); //执行自动发送子流程草稿.
 		}
@@ -325,13 +325,13 @@ public class ExecEvent
 		WorkNode wn = new WorkNode(wk, nd);
 		return DoFlow(doType, wn, atPara);
 	}
-	/** 
+	/**
 	 执行流程事件
-	 
+
 	 @param doType
 	 @param wn
 	 @param atPara
-	 @return 
+	 @return
 	*/
 	public static String DoFlow(String doType, WorkNode wn, String atPara) throws Exception {
 		if (wn.getHisNode() == null)

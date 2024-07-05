@@ -1,0 +1,7 @@
+var s=(n,e,t)=>new Promise((m,a)=>{var w=i=>{try{o(t.next(i))}catch(r){a(r)}},B=i=>{try{o(t.throw(i))}catch(r){a(r)}},o=i=>i.done?m(i.value):Promise.resolve(i.value).then(w,B);o((t=t.apply(n,e)).next())});import{Student as p,Students as c}from"./Student-y00L1ojw.js";import"./entry/index-Q52-NmJg-1720170390331.js";import"./vue-C-gSZsqJ.js";import"./antd-ByTyTWuI.js";import"./Resume-H762oKx_.js";import"./DBAccess-B2AubMmQ.js";import"./ShengFen-C3IEJY9A.js";import"./City-BwaAtxu6.js";import"./BanJi-CU2bqvqp.js";import"./Honor-D_kExRiU.js";import"./StudentKeMu-og6osHMn.js";import"./KeMu-o8g45Jl8.js";import"./GL_Todolist-BRwz-rv6.js";import"./PageBaseGenerList-BuESaeeG.js";import"./WebConfig-BG6o2XHQ.js";import"./Flow-BZXpSQjv.js";class f{static TestEntityDemo(){return s(this,null,function*(){const e=new p;e.No="zhangsan",e.Name="张三",e.Age=19,e.XB=0,e.BirthDT="2023-01-01",yield e.Insert();const t=new p;if(t.No="zhangsan",(yield t.RetrieveFromDBSources())==0){alert("没有查询到编号"+t.No+"的数据.");return}yield t.Retrieve();const a=`
+        编号:${t.No};
+        名称:${t.Name};
+        年龄:${t.Age};
+        性别:${t.XB};
+        性别:${t.XBText};
+        `;alert("编号:["+t.No+"],名称:["+t.Name+"]Age:["+t.Age+"]性别:["+t.XB+"]性别Text["+t.XBText+"]"),alert(a),t.Name="张三1",yield t.Update(),yield t.Delete()})}static TestEntitiesDemo(){return s(this,null,function*(){yield new c().Retrieve("XB",1);const t=new c;yield t.Retrieve("XB",1,"BDT"),yield t.Retrieve("XB",1,"BDT DESC")})}}export{f as TestCase};
