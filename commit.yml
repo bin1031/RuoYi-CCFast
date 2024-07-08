@@ -3,15 +3,33 @@ branches: {
   }
 fileChange:
   /Vue3:
-    newFile: !uuid '3a48872c715bd34d6c408eedd2f17cd0198d27a0'
-    oldFile: !uuid 'c516eddb0e2f8093ebaca59e31141a6177aa0246'
-  /Vue3/ruoyi-ui:
-    newFile: !uuid 'c28802ee5ae253d30bfff4657fde7fd38ad30447'
-    oldFile: !uuid '26eb5cb099cb649c4cfdaf3243dd7bda166e8ac0'
-  /Vue3/ruoyi-ui/.env.production:
-    newFile: !uuid '3815f0c247f6de8ce24a2abad750cb718948ce14'
-    oldFile: !uuid 'e2e59082e820e6c706e4235d1d55146e3abf5e82'
-gitCommitId: !uuid '9934a2acfe3c7d54197d05f02702a3f6e477694d'
+    newFile: !uuid 'e3a4b8665232453d039a0172c27fb94a2a1ea116'
+    oldFile: !uuid '3a48872c715bd34d6c408eedd2f17cd0198d27a0'
+  /Vue3/jflow-core:
+    newFile: !uuid 'f0100e8fc4677668585eb0708cdaba76d3498f51'
+    oldFile: !uuid '85c83c334bfa05e3b5c2fe5e223655a40606e333'
+  /Vue3/jflow-core/src:
+    newFile: !uuid '5e614ca0a3fcb767dba97418f92c6f40d3a0d357'
+    oldFile: !uuid '4ab0c6b5657a23e4d52c39ad7b34c21784b5acee'
+  /Vue3/jflow-core/src/main:
+    newFile: !uuid '258ee566b70ed27264a8ce28467129cfc284baaa'
+    oldFile: !uuid 'c91add95d433f1282c530076b557e0b2a06f9226'
+  /Vue3/jflow-core/src/main/java:
+    newFile: !uuid '32ee851bb469ad931df54ae146123e56eee9db4e'
+    oldFile: !uuid 'f0b64f6846fe87be3237d727765fa5e3a0acb3bf'
+  /Vue3/jflow-core/src/main/java/bp:
+    newFile: !uuid '2b33fe5b3c549dbf9c9eb404ac3e51db7a852a6e'
+    oldFile: !uuid '7af6832a717bb2acdd222c22bd677eb0365c5424'
+  /Vue3/jflow-core/src/main/java/bp/wf:
+    newFile: !uuid 'cce28e2231281a0595851617c9a0f48f64cc8206'
+    oldFile: !uuid '0ca97cdabe29513d5e5903f6926477abb9aacbbc'
+  /Vue3/jflow-core/src/main/java/bp/wf/httphandler:
+    newFile: !uuid 'd32826f5177910318955d9481549145622b327f9'
+    oldFile: !uuid 'b170598ec7cd43fbf4abcc8b490acaf7a5b5bcff'
+  /Vue3/jflow-core/src/main/java/bp/wf/httphandler/WF_Comm.java:
+    newFile: !uuid 'acbe1c73c0857376a69238d8e88369a28ad3ec60'
+    oldFile: !uuid '1a6d45354ab4cbcbac279c90d663c3d3527fa6ba'
+gitCommitId: !uuid 'b20bb6ecd33f532e07dac0ff37a51fe2b62338ae'
 renames: {
   }
-revisionId: 324
+revisionId: 325
