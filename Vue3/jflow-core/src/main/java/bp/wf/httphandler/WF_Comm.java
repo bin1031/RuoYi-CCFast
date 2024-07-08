@@ -817,12 +817,24 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 
 		String methodName = this.GetRequestVal("MethodName");
 
+		String paras = this.GetRequestVal("paras");
+		if(DataType.IsNullOrEmpty(paras)){
+			paras = this.GetRequestVal("Paras");
+		}
+
 		java.lang.Class tp = en.getClass();
 		java.lang.reflect.Method mp = null;
 		for (java.lang.reflect.Method m : tp.getMethods()) {
 			if (m.getName().equals(methodName)==true) {
-				mp = m;
-				break;
+				String[] str =new String[0];
+				if (DataType.IsNullOrEmpty(paras) == false) {
+					 str = paras.split("～");
+				}
+				Class[] paramTypes =m.getParameterTypes();
+				if(paramTypes.length==str.length){
+					mp = m;
+					break;
+				}
 			}
 		}
 		if (mp == null)
@@ -830,11 +842,6 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			return "err@没有找到类[" + this.getEnName() + "]方法[" + methodName + "].";
 		}
 
-		String paras = this.GetRequestVal("paras");
-
-		if(DataType.IsNullOrEmpty(paras)){
-			paras = this.GetRequestVal("Paras");
-		}
 
 		//执行该方法.
 		Object[] myparas = new Object[0];
@@ -846,6 +853,11 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 
 			int idx = 0;
 			Class[] paramTypes =mp.getParameterTypes();
+
+			if(str.length!=paramTypes.length){
+
+
+		    }
 			myparas = new Object[paramTypes.length];
 
 			for (Class paramInfo : paramTypes)
