@@ -101,9 +101,14 @@
     <el-dialog :title="title" :visible.sync="open" width="600px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
         <el-row>
-          <el-col :span="24" v-if="form.parentId !== 0">
+          <el-col :span="12" v-if="form.parentId !== 0">
             <el-form-item label="上级部门" prop="parentId">
               <treeselect v-model="form.parentId" :options="deptOptions" :normalizer="normalizer" placeholder="选择上级部门" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="分管领导" prop="specer">
+              <el-input v-model="form.specer" placeholder="请输入分管领导账号" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -265,6 +270,7 @@ export default {
         leader: undefined,
         phone: undefined,
         email: undefined,
+        specer: undefined,
         status: "0"
       };
       this.resetForm("form");

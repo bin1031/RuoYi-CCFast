@@ -46,6 +46,9 @@ public class SysDept extends BaseEntity
     /** 部门状态:0正常,1停用 */
     private String status;
 
+    /**分管领导账号*/
+    private String specer;
+
     /** 删除标志（0代表存在 2代表删除） */
     private String delFlag;
 
@@ -141,6 +144,15 @@ public class SysDept extends BaseEntity
         this.email = email;
     }
 
+    public String getSpecer()
+    {
+        return specer;
+    }
+
+    public void setSpecer(String specer)
+    {
+        this.specer = specer;
+    }
     public String getStatus()
     {
         return status;
