@@ -46,6 +46,11 @@ public class SysLoginController
     public AjaxResult login(@RequestBody LoginBody loginBody)
     {
         AjaxResult ajax = AjaxResult.success();
+        //判断数据库大小写是否关闭
+        boolean isCase=loginService.checkCaseSensitiveForMySQL();
+        if (!isCase) {
+            return AjaxResult.error("请关闭数据库大小写的区分");
+        }
         // 生成令牌
         String token = loginService.login(loginBody.getUsername(), loginBody.getPassword(), loginBody.getCode(),
                 loginBody.getUuid());

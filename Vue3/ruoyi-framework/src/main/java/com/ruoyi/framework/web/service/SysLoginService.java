@@ -2,6 +2,7 @@ package com.ruoyi.framework.web.service;
 
 import javax.annotation.Resource;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -29,6 +30,11 @@ import com.ruoyi.framework.security.context.AuthenticationContextHolder;
 import com.ruoyi.system.service.ISysConfigService;
 import com.ruoyi.system.service.ISysUserService;
 
+import java.sql.Connection;
+import java.sql.DatabaseMetaData;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
 /**
  * 登录校验方法
  * 
@@ -52,6 +58,34 @@ public class SysLoginService
     @Autowired
     private ISysConfigService configService;
 
+
+    @Value("${spring.datasource.druid.master.url}")
+    private String mysqlurl;
+
+    @Value("${spring.datasource.druid.master.password}")
+    private String mysqlpassword;
+
+    @Value("${spring.datasource.druid.master.username}")
+    private String mysqlusername;
+    public boolean  checkCaseSensitiveForMySQL() {
+        String url = mysqlurl;
+        String user =mysqlusername;
+        String password = mysqlpassword;
+
+        try {
+            Connection connection = DriverManager.getConnection(url, user, password);
+            DatabaseMetaData metaData = connection.getMetaData();
+
+            boolean supportsMixedCaseIdentifiers = metaData.supportsMixedCaseIdentifiers();
+            boolean isCaseSensitive = !supportsMixedCaseIdentifiers;
+            System.out.println("Is database case sensitive? " + isCaseSensitive);
+            connection.close();
+            return isCaseSensitive;
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
     /**
      * 登录验证
      * 
