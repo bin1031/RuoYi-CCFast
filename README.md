@@ -24,12 +24,12 @@
 1. 代码位于\H5\*.*.
 1. 数据库脚本位于\H5\sql\*.*
 1. 安装步骤：https://gitee.com/opencc/JFlow-RuoYi/wikis/pages
-1. 在线演示：http://demo.ccbpm.cn
+1. 在线演示：https://ccflow.org/Demo.html
 #### Vue3版本
 1. 代码位于\Vue3\*.*.
 1. 数据库脚本位于\Vue3\sql\*.*
 1. 安装步骤：https://gitee.com/opencc/JFlow-RuoYi/wikis/pages
-1. 在线演示：http://demo.ccbpm.cn
+1. 在线演示：https://ccflow.org/Demo.html
 #### 部分案例
 ![ccbpm的部分案例](H5/case-1.png)
 #### 系统截图.
