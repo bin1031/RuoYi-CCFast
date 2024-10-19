@@ -236,13 +236,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 
 			GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
 
-			Node nd = null;
-
-			if (gwf.getWFState() == WFState.Runing)
-			{
-				nd = new Node(gwf.getNodeID());
-			}
-
+			Node nd = new Node(gwf.getNodeID());
 
 
 				///#region 根据流程权限控制规则获取可以操作的按钮功能
@@ -260,6 +254,15 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 						dr.setValue("No", "Delete");
 						dr.setValue("Name", btnLab.getDeleteLab());
 						dr.setValue("Oper", "");
+						dt.Rows.add(dr);
+					}
+					if (btnLab.getShowParentFormEnable() && gwf.getPWorkID() != 0) {
+						/* 如果要查看父流程. */
+						dr = dt.NewRow();
+						dr.setValue("No", "ParentForm");
+						dr.setValue("Name", btnLab.getShowParentFormLab());
+						dr.setValue("Oper", "");
+
 						dt.Rows.add(dr);
 					}
 
@@ -286,17 +289,13 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 					sql = "SELECT WorkID,FK_Emp,FK_Node,WhoExeIt From WF_GenerWorkerlist WHERE FK_Emp='" + WebUser.getNo() + "' AND ((IsPass=0 AND WhoExeIt=1) OR IsPass=1) AND IsEnable=1 AND WorkID=" + this.getWorkID();
 					DataTable dtt = DBAccess.RunSQLReturnTable(sql);
 
-					if (dtt.Rows.size() > 0 || powers.contains("FlowDataUnSend") == true)
-					{
+					if (btnLab.getCancelRole() != 1 && (dtt.Rows.size() > 0 || powers.contains("FlowDataUnSend") == true)) {
 						dr = dt.NewRow();
 						dr.setValue("No", "UnSend");
 						dr.setValue("Name", "撤销");
-						if (dtt.Rows.size() > 0 && dtt.Rows.get(0).getValue(3).toString().equals("1"))
-						{
+						if (dtt.Rows.size() > 0 && dtt.Rows.get(0).getValue(3).toString().equals("1")) {
 							dr.setValue("Oper", "UnSend(1)");
-						}
-						else
-						{
+						} else {
 							dr.setValue("Oper", "UnSend()");
 						}
 						dt.Rows.add(dr);
@@ -322,7 +321,8 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 						dt.Rows.add(dr);
 					}
 					break;
-				case Complete: // 完成.
+				case CompleteEnd: // 完成.
+				case CompleteByNode: // 完成.
 				case Delete: // 逻辑删除..
 					/*恢复使用流程*/
 					if (WebUser.getNo().equals("admin") == true || powers.contains("FlowDataRollback") == true || (gwf.getEmps().contains(WebUser.getNo()) == true && btnLab.GetValBooleanByKey(BtnAttr.RollbackEnable) == true))
@@ -331,6 +331,15 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 						dr.setValue("No", "Rollback");
 						dr.setValue("Name", btnLab.GetValStringByKey(BtnAttr.RollbackLab));
 						dr.setValue("Oper", "");
+						dt.Rows.add(dr);
+					}
+					if (btnLab.getShowParentFormEnable() && gwf.getPWorkID() != 0) {
+						/* 如果要查看父流程. */
+						dr = dt.NewRow();
+						dr.setValue("No", "ParentForm");
+						dr.setValue("Name", btnLab.getShowParentFormLab());
+						dr.setValue("Oper", "");
+
 						dt.Rows.add(dr);
 					}
 
@@ -439,12 +448,20 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 				dt.Rows.add(dr);
 			}
 			//评论
-			if (btnLab.getFlowBBSRole() != 0)
-			{
+			//if (btnLab.getFlowBBSRole() != 0)
+			//{
 				dr = dt.NewRow();
 				dr.setValue("No", "FlowBBS");
 				dr.setValue("Name", btnLab.getFlowBBSLab());
 				dr.setValue("Oper", btnLab.getFlowBBSRole());
+				dt.Rows.add(dr);
+			//}
+			//启用抄送/分享
+			if(nd.getHisFlow().GetParaBoolen("CCORShareEnable",false)){
+				dr = dt.NewRow();
+				dr.setValue("No", "CCORShare");
+				dr.setValue("Name", nd.getHisFlow().GetParaString("CCORShareLab","抄送/分享"));
+				dr.setValue("Oper", "");
 				dt.Rows.add(dr);
 			}
 
@@ -610,14 +627,18 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 		switch (DBAccess.getAppCenterDBType())
 		{
 			case Oracle:
+			case DM:
 			case KingBaseR3:
 			case KingBaseR6:
+			case GBASE8CByOracle:
 				currNode = "SELECT FK_Node FROM (SELECT  FK_Node FROM WF_GenerWorkerlist WHERE FK_Emp='" + WebUser.getNo() + "' Order by RDT DESC ) WHERE rownum=1";
 				break;
 			case MySQL:
 			case PostgreSQL:
 			case UX:
 			case HGDB:
+			case GBASE8CByMySQL:
+			case GBASE8A:
 				currNode = "SELECT  FK_Node FROM WF_GenerWorkerlist WHERE FK_Emp='" + WebUser.getNo() + "' Order by RDT DESC LIMIT 1";
 				break;
 			case MSSQL:
@@ -634,7 +655,10 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 		}
 		try
 		{
-			return Dev2Interface.Flow_DoUnSend(this.getFlowNo(), this.getWorkID(), Integer.parseInt(unSendToNode), this.getFID());
+			String msg = Dev2Interface.Flow_DoUnSend(this.getFlowNo(), this.getWorkID(), Integer.parseInt(unSendToNode), this.getFID());
+			//执行撤销催办消息
+			DBAccess.RunSQL("UPDATE Sys_SMS SET IsAlert=1  WHERE MsgType='DoPress' AND WorkID=" + this.getWorkID() + "  AND IsAlert=0");
+			return msg;
 		}
 		catch (RuntimeException ex)
 		{
@@ -811,13 +835,18 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 		if(gwf.RetrieveFromDBSources()==0){
 			return "err@当前流程已经删除无法查看.";
 		}
+		Node nd = new Node(gwf.getNodeID());
 		/*if (gwf.getWFState() == WFState.Delete)
 		{
 			return "err@当前流程已经删除无法查看.";
 		}*/
 
-		if (gwf.getWFState() == WFState.Blank)
-		{
+		if (gwf.getWFState() == WFState.Blank) {
+			if(gwf.getStarter().equals(WebUser.getNo())){
+				WF_MyFlow handler = new WF_MyFlow();
+				handler.isMyView=true;
+				return handler.MyFlow_Init();
+			}
 			return "err@当前流程还没有启动.";
 		}
 
@@ -825,22 +854,27 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 		{
 			return "err@当前流程还是草稿.";
 		}*/
-		if (gwf.getWFState() == WFState.Draft)
+//		if (gwf.getWFState() == WFState.Draft)
+//		{
+//			WF_MyFlow handler = new WF_MyFlow();
+//			handler.isMyView = true;
+//			return handler.MyFlow_Init();
+//		}
+		//是否可以处理当前工作？
+		boolean isCanDoCurrWorker = false;
+
+		if (gwf.getWFState() == WFState.Runing && nd.getItIsStartNode())
 		{
 			WF_MyFlow handler = new WF_MyFlow();
 			handler.isMyView = true;
 			return handler.MyFlow_Init();
 		}
 
-		//是否可以处理当前工作？
-		boolean isCanDoCurrWorker = false;
-
 		String toDoEmps = ";" + gwf.getTodoEmps();
 		boolean isReadonly = this.GetRequestValBoolen("IsReadonly");
 		//当前的流程还是运行中的，并且可以执行当前工作,如果是，就直接转到工作处理器.
 		if (gwf.getFID() != 0)
 		{
-			Node nd = new Node(gwf.getNodeID());
 			if (nd.getItIsSubThread() == true && toDoEmps.contains(";" + WebUser.getNo() + ",") && isReadonly == false)
 			{
 				WF_MyFlow handler = new WF_MyFlow();
@@ -849,13 +883,12 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 			}
 		}
 
-		if (gwf.getFID() == 0 && gwf.getWFState() != WFState.Complete && toDoEmps.contains(";" + WebUser.getNo() + ",") && isReadonly == false)
+		if (gwf.getFID() == 0 && gwf.getIsOver()==false && toDoEmps.contains(";" + WebUser.getNo() + ",") && isReadonly == false)
 		{
 			WF_MyFlow handler = new WF_MyFlow();
 			handler.isMyView=true;
 			return handler.MyFlow_Init();
 		}
-
 		//是否是工作参与人?
 		boolean isWorker = gwf.getEmps().contains("@" + WebUser.getNo() + "," + WebUser.getName());
 		if(SystemConfig.getMessageIsEnableDingDing()){
@@ -1003,7 +1036,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 				/*如果当前节点引用的其他节点的表单.*/
 				String nodeFrmID = getCurrND().getNodeFrmID();
 				String refNodeID = nodeFrmID.replace("ND", "");
-				Node nd = new Node(Integer.parseInt(refNodeID));
+				nd = new Node(Integer.parseInt(refNodeID));
 
 				//表单类型.
 				frmtype = nd.getHisFormType();
@@ -1051,12 +1084,21 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 		//自定义表单
 		if ((frmtype == NodeFormType.SelfForm || this.getCurrFlow().getFlowDevModel() == FlowDevModel.SelfFrm) && this.getItIsMobile() == false)
 		{
-
 			String url = "MyViewSelfForm.htm";
-
 			//处理连接.
 			url = this.MyView_Init_DealUrl(getCurrND(), url);
 
+			url = url.replace("DoType=MyView_Init&", "");
+			url = url.replace("&DoWhat=StartClassic", "");
+			return "url@" + url;
+		}
+		if (this.getCurrND().getHisFormType() == NodeFormType.EntityTS) {
+			String formUrl = this.getCurrND().getFormUrl();
+			if(DataType.IsNullOrEmpty(formUrl)==true)
+				return "err@请联系管理,配置节点["+this.getCurrND().getName()+"]的高代码TS";
+			String url = "MyFlowEntityTS.htm?EnName="+formUrl+"&OID="+this.getWorkID()+"&PKVal="+this.getWorkID()+"&PageType=MyView";
+			// 处理连接.
+			url = this.MyView_Init_DealUrl(getCurrND(), url);
 			url = url.replace("DoType=MyView_Init&", "");
 			url = url.replace("&DoWhat=StartClassic", "");
 			return "url@" + url;
@@ -1192,7 +1234,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 		{
 			for (FrmNode fn : frmNodes.ToJavaList())
 			{
-				MapData md = new MapData(fn.getFKFrm());
+				MapData md = new MapData(fn.getFrmID());
 				mds.AddEntity(md);
 			}
 		}
@@ -1223,7 +1265,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 				case Allways:
 					break;
 				case WhenHaveData: //判断是否有数据.
-					Object tempVar = mds.GetEntityByKey(frmNode.getFKFrm());
+					Object tempVar = mds.GetEntityByKey(frmNode.getFrmID());
 					MapData md = tempVar instanceof MapData ? (MapData)tempVar : null;
 					if (md == null)
 					{
@@ -1265,7 +1307,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 
 					if (frms.contains(",") == false)
 					{
-						if (!Objects.equals(frms, frmNode.getFKFrm()))
+						if (!Objects.equals(frms, frmNode.getFrmID()))
 						{
 							continue;
 						}
@@ -1273,7 +1315,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 
 					if (frms.contains(",") == true)
 					{
-						if (frms.contains(frmNode.getFKFrm() + ",") == false)
+						if (frms.contains(frmNode.getFrmID() + ",") == false)
 						{
 							continue;
 						}
@@ -1289,8 +1331,8 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 
 					if (DataType.IsNullOrEmpty(mysql) == true)
 					{
-						MapData FrmMd = new MapData(frmNode.getFKFrm());
-						return "err@表单" + frmNode.getFKFrm() + ",[" + FrmMd.getName() +"]在节点[" + frmNode.getNodeID() + "]启用方式按照sql启用但是您没有给他设置sql表达式.";
+						MapData FrmMd = new MapData(frmNode.getFrmID());
+						return "err@表单" + frmNode.getFrmID() + ",[" + FrmMd.getName() +"]在节点[" + frmNode.getNodeID() + "]启用方式按照sql启用但是您没有给他设置sql表达式.";
 					}
 
 
@@ -1407,7 +1449,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 
 			for (MapData md : mds.ToJavaList())
 			{
-				if (!Objects.equals(frmNode.getFKFrm(), md.getNo()))
+				if (!Objects.equals(frmNode.getFrmID(), md.getNo()))
 				{
 					continue;
 				}

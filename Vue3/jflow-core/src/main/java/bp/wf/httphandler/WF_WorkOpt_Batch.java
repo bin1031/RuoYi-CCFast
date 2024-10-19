@@ -293,7 +293,7 @@ public class WF_WorkOpt_Batch extends bp.difference.handler.DirectoryPageBase {
                         if (nd.getFrmWorkCheckSta() == FrmWorkCheckSta.Enable) {
                             //绑定多表单，获取启用审核组件的表单
                             if (myFrmNode != null) {
-                                GEEntity en = new GEEntity(myFrmNode.getFKFrm(), workid);
+                                GEEntity en = new GEEntity(myFrmNode.getFrmID(), workid);
                                 en.SetValByKey(myFrmNode.getCheckField(), en.GetValStrByKey(myFrmNode.getCheckField()) + "," + nd.getNodeID());
                                 en.Update();
                             } else {
@@ -453,7 +453,7 @@ public class WF_WorkOpt_Batch extends bp.difference.handler.DirectoryPageBase {
                         if (nd.getFrmWorkCheckSta() == FrmWorkCheckSta.Enable) {
                             //绑定多表单，获取启用审核组件的表单
                             if (myFrmNode != null) {
-                                GEEntity en = new GEEntity(myFrmNode.getFKFrm(), workid);
+                                GEEntity en = new GEEntity(myFrmNode.getFrmID(), workid);
                                 en.SetValByKey(myFrmNode.getCheckField(), en.GetValStrByKey(myFrmNode.getCheckField()) + "," + nd.getNodeID());
                                 en.Update();
                             } else {

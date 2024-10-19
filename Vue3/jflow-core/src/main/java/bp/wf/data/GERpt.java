@@ -182,7 +182,7 @@ public class GERpt extends bp.en.EntityOID
 
 			// 设置 WFSta 的值.
 		switch (value)
-	{case Complete:
+	{case CompleteEnd:
 				SetValByKey(GenerWorkFlowAttr.WFSta, WFSta.Complete.getValue());
 				break;
 			case Delete:

@@ -324,7 +324,7 @@ public class Cond extends EntityMyPK
 	@Override
 	protected void afterDelete() throws Exception
 	{
-		Log.DebugWriteInfo("用户[" + WebUser.getNo() + "]，执行删除方向条件，数据=" + bp.tools.Json.ToJson(this));
+		Log.DebugWriteInfo("用户[" + WebUser.getNo() + "]，执行删除方向条件，数据=" + bp.tools.Json.ToJson(this.ToDataTableField()));
 		Flow flow = new Flow(this.getFlowNo());
 		flow.ClearAutoNumCache(true);
 		super.afterDelete();
@@ -464,7 +464,7 @@ public class Cond extends EntityMyPK
 			{
 				return getWebUser().Name;
 			}
-			if (s.equals("@WebUser.FK_Dept") == true)
+			if (s.equals("@WebUser.FK_Dept") == true || s.equals("@WebUser.DeptNo") == true)
 			{
 				return getWebUser().DeptNo;
 			}
@@ -722,6 +722,8 @@ public class Cond extends EntityMyPK
 				String[] splitStrs = strs.split(",");
 				for (String str : splitStrs)
 				{
+					if(DataType.IsNullOrEmpty(str))
+						continue;
 					subDeptStr = GenerDeptNosString(str, subDeptStr);
 				}
 			}
@@ -776,6 +778,7 @@ public class Cond extends EntityMyPK
 			sql = sql.replace("@WebUser.Name", bp.web.WebUser.getName());
 			sql = sql.replace("@WebUser.FK_DeptName", bp.web.WebUser.getDeptName());
 			sql = sql.replace("@WebUser.FK_Dept", bp.web.WebUser.getDeptNo());
+			sql = sql.replace("@WebUser.DeptNo", bp.web.WebUser.getDeptNo());
 
 			sql = sql.replace("@WebUser.OrgNo", bp.web.WebUser.getOrgNo());
 			//获取参数值
@@ -844,7 +847,7 @@ public class Cond extends EntityMyPK
 			sql = sql.replace("@WebUser.No", bp.web.WebUser.getNo());
 			sql = sql.replace("@WebUser.Name", bp.web.WebUser.getName());
 			sql = sql.replace("@WebUser.FK_Dept", bp.web.WebUser.getDeptNo());
-
+			sql = sql.replace("@WebUser.DeptNo", bp.web.WebUser.getDeptNo());
 			if (en.getItIsOIDEntity() == true)
 			{
 				sql = sql.replace("@WorkID", en.GetValStrByKey("OID"));
@@ -893,7 +896,7 @@ public class Cond extends EntityMyPK
 			String subDeptStr = "";
 			if (this.getItIsSubDept()) {
 				for (String str : strs.split(",")) {
-					subDeptStr = GenerDeptNosString(str, subDeptStr);
+					subDeptStr = str+GenerDeptNosString(str, subDeptStr);
 				}
 			}
 			strs += subDeptStr + ",";
@@ -1240,13 +1243,19 @@ public class Cond extends EntityMyPK
 				if(i == 0)
 					throw new RuntimeException("err@不可能出现的错误");
 				gwl = (GenerWorkerList) gwls.get(0);
-				if(specOperWay == 10)
-					des.Retrieve("FK_Emp", gwl.getEmpNo(),"FK_Dept",gwl.getDeptNo());
-				if(specOperWay == 11)
-					des.Retrieve("FK_Emp", gwl.getEmpNo());
+				String empNo = gwl.getEmpNo();
+				if(SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS){
+					empNo = getWebUser().OrgNo + "_" + gwl.getEmpNo();
+				}
+				if(specOperWay == 10) {
+					des.Retrieve("FK_Emp", empNo, "FK_Dept", gwl.getDeptNo());
+				}
+				if(specOperWay == 11) {
+					des.Retrieve("FK_Emp", empNo);
+				}
 				if(specOperWay == 13){
-					Emp emp = new Emp(gwl.getEmpNo());
-					des.Retrieve("FK_Emp", gwl.getEmpNo(),"FK_Dept",emp.getDeptNo());
+					Emp emp = new Emp(empNo);
+					des.Retrieve("FK_Emp", empNo,"FK_Dept",emp.getDeptNo());
 				}
 				break;
 			case 20: //字段(参数)人员的主部门
@@ -1300,13 +1309,27 @@ public class Cond extends EntityMyPK
 			case 0://发送人登录部门下所有岗位
 			case 2: //发送人选择部门+岗位
 				int nodeID = this.getNode().getNodeID();
+				String deptNo="";
+				String staNo1="";
 				i = gwl.Retrieve(GenerWorkerListAttr.WorkID,this.getWorkID(),GenerWorkerListAttr.FK_Node,nodeID,GenerWorkerListAttr.FK_Emp,this.getSpecOper());
-				if(i == 0)
-					throw new RuntimeException("err@不可能出现的错误");
+				if(i == 0){
+					//有可能是审核组件计算未来处理人
+					SelectAccpers acpers = new SelectAccpers();
+					i = acpers.Retrieve(SelectAccperAttr.WorkID,this.getWorkID(),SelectAccperAttr.FK_Node,nodeID);
+					if(i==0)
+						throw new RuntimeException("err@不可能出现的错误");
+					SelectAccper acper = (SelectAccper)acpers.get(0);
+					deptNo = acper.getDeptNo();
+
+				}else{
+					deptNo = gwl.getDeptNo();
+					staNo1 = gwl.GetValStrByKey("StaNo");
+				}
+
 				if(specOperWay == 0)
-					sts.Retrieve("FK_Emp", userNo,"FK_Dept",gwl.getDeptNo());
+					sts.Retrieve("FK_Emp", userNo,"FK_Dept",deptNo);
 				if(specOperWay == 2)
-					sts.Retrieve("FK_Emp", userNo,"FK_Station",gwl.GetValStrByKey("StaNo"));
+					sts.Retrieve("FK_Emp", userNo,"FK_Station",staNo1);
 				break;
 			case 1: //发送人的所有部门的岗位
 				sts.Retrieve("FK_Emp", userNo);
@@ -1559,10 +1582,12 @@ public class Cond extends EntityMyPK
 		for (Dept en : ens.ToJavaList())
 		{
 			deptNos += "," + en.getNo();
-			GenerDeptNosString(en.getNo(), deptNos);
+			deptNos = GenerDeptNosString(en.getNo(), deptNos);
 		}
 		return deptNos;
 	}
+
+
 
 	/**
 	 是否递归子部门 - 对部门条件计算有效.

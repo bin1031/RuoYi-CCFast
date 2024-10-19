@@ -643,6 +643,10 @@ public class Node extends Entity
 	*/
 	public final FrmEvents getFrmEvents() throws Exception {
 		FrmEvents ens = (FrmEvents) this.GetEntitiesAttrFromAutoNumCache(new FrmEvents(), FrmEventAttr.RefPKVal, this.getNodeID(), null, null, null);
+		if(ens.size() == 0){
+			ens = (FrmEvents)this.GetEntitiesAttrFromAutoNumCache(new FrmEvents(),
+					FrmEventAttr.FK_Node, this.getNodeID());
+		}
 		return ens instanceof FrmEvents ? (FrmEvents)ens : null;
 	}
 
@@ -839,7 +843,7 @@ public class Node extends Entity
 						String sql = "";
 						sql = "ALTER TABLE WF_Emp ADD StartFlows text ";
 
-						if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.Oracle || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+						if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.DM ||bp.difference.SystemConfig.getAppCenterDBType() == DBType.Oracle || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
 						{
 							sql = "ALTER TABLE WF_Emp ADD StartFlows blob";
 						}
@@ -2565,6 +2569,7 @@ public class Node extends Entity
 
 		map.AddTBInt(NodeAttr.ReturnOneNodeRole, 0, "单节点退回规则", true, true);
 		map.AddTBString(BtnAttr.ReturnField, null, "退回信息填写字段", true, false, 0, 50, 10, true);
+		map.AddTBString("TeamReturner", null, "协作退回人", false, false, 0, 200, 10);
 
 		map.AddTBInt(NodeAttr.DeliveryWay, 0, "访问规则", true, true);
 
@@ -2649,6 +2654,7 @@ public class Node extends Entity
 		//表单相关.
 		map.AddTBInt(NodeAttr.FormType, 1, "表单类型", false, false);
 		map.AddTBString(NodeAttr.FormUrl, "http://", "表单URL", true, false, 0, 300, 10);
+		map.AddTBString(NodeAttr.FormUrlMobile, "http://", "表单URL(移动端)", true, false, 0, 300, 10);
 		map.AddTBInt(NodeAttr.TurnToDeal, 0, "转向处理", false, false);
 		map.AddTBString(NodeAttr.TurnToDealDoc, null, "发送后提示信息", true, false, 0, 200, 10, true);
 		map.AddTBInt(NodeAttr.NodePosType, 0, "位置", false, false);

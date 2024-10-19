@@ -146,17 +146,16 @@ public class Emp extends EntityNoName {
      * @return 是否匹配成功
      */
     public final boolean CheckPass(String pass) throws Exception {
-        Object  type= SystemConfig.getAppSettings().get("IsPasswordEncryptionType");
-        String  key= SystemConfig.getAppSettings().get("IsEncryptionKey").toString();
-        String sqlPass=this.getPass();
+        String type = SystemConfig.getIsPasswordEncryptionType();
+        String key = SystemConfig.getIsEncryptionKey();
+        String sqlPass = this.getPass();
         pass= AesEncodeUtil.decryptAES(pass, key);
         //BCrypt加密类型
-        if(type!=null &&  type.toString().equals("2")){
-            Boolean rt=BCryptUtils.checkpw(pass,sqlPass);
-            return rt;
+        if(type.equals("2")){
+            return BCryptUtils.checkpw(pass,sqlPass);
         }
         //MD5加密类型
-        if(type!=null &&  type.toString().equals("1")){
+        if(type.equals("1")){
             pass= MD5Utill.MD5Encode(pass, "UTF8");
         }
         if (sqlPass.equals(pass) == true) {
@@ -319,7 +318,7 @@ public class Emp extends EntityNoName {
         map.AddRefMethod(rm);
 
         //节点绑定部门. 节点绑定部门.
-        map.getAttrsOfOneVSM().AddBranches(new DeptEmps(), new bp.port.Depts(), bp.port.DeptEmpAttr.FK_Emp, bp.port.DeptEmpAttr.FK_Dept, "部门维护", EmpAttr.Name, EmpAttr.No, "@WebUser.FK_Dept");
+        map.getAttrsOfOneVSM().AddBranches(new DeptEmps(), new bp.port.Depts(), bp.port.DeptEmpAttr.FK_Emp, bp.port.DeptEmpAttr.FK_Dept, "部门维护", EmpAttr.Name, EmpAttr.No, "@WebUser.DeptNo");
 
 
         rm = new RefMethod();
@@ -436,7 +435,7 @@ public class Emp extends EntityNoName {
         }
 
         if (WebUser.getIsAdmin() == false && this.getNo().equals(WebUser.getNo()) == false) {
-            throw new RuntimeException("err@非管理员无法操作.");
+         //   throw new RuntimeException("err@非管理员无法操作.");
         }
 
         if (DataType.IsNullOrEmpty(this.getEmail()) == false) {
@@ -445,7 +444,7 @@ public class Emp extends EntityNoName {
             Pattern pattern = Pattern.compile("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$");
             Matcher matcher = pattern.matcher(this.getEmail());
             if (matcher.matches() == false) {
-                throw new RuntimeException("err@邮箱格式不正确,无效的邮箱.");
+                throw new RuntimeException("err@邮箱格式不正确,无效的邮箱."+this.getEmail());
             }
         }
 
@@ -681,11 +680,25 @@ public class Emp extends EntityNoName {
     }
 
     /**
-     * 测试
+     * 密码重置（根据用户配置的默认密码进行重置）
      *
      * @return
      */
-    public final String ResetPass() {
+    public final String ResetPass() throws Exception {
+        //用户默认密码
+        String defaultPass = SystemConfig.getUserDefaultPass();
+        //加密类型
+        String type = SystemConfig.getIsPasswordEncryptionType();
+        String encodPass = defaultPass;
+        //BCrypt加密类型
+        if(type.equals("2")){
+            encodPass = BCryptUtils.hashpw(defaultPass);
+        }
+        //MD5加密类型
+        if(type.equals("1")){
+            encodPass = MD5Utill.MD5Encode(defaultPass, "UTF8");
+        }
+        this.setPass(encodPass);
         return "执行成功.";
     }
 
@@ -701,21 +714,21 @@ public class Emp extends EntityNoName {
         if (this.CheckPass(oldpass) == false)
             return "err@旧密码错误.";
 
-        if (pass1.equals(pass2)==false)
+        if (pass1.equals(pass2) == false)
             return "err@两次密码不一致.";
 
-        Object  type= SystemConfig.getAppSettings().get("IsPasswordEncryptionType");
-        String  key= SystemConfig.getAppSettings().get("IsEncryptionKey").toString();
-        pass1= AesEncodeUtil.decryptAES(pass1, key);
+        String type= SystemConfig.getIsPasswordEncryptionType();
+        String key= SystemConfig.getIsEncryptionKey();
+        pass1 = AesEncodeUtil.decryptAES(pass1, key);
         if(!isCharacterAndNumber(pass1)){
             return "err@新密码必须含大小写字母及数字;不得含用户名;长度限制8-20个字符";
         }
         //BCrypt加密类型
-        if(type!=null &&  type.toString().equals("2")){
-            pass1=BCryptUtils.hashpw(pass1);
+        if(type.equals("2")){
+            pass1 = BCryptUtils.hashpw(pass1);
         }
         //MD5加密类型
-        if(type!=null &&  type.toString().equals("1")){
+        if(type.equals("1")){
             pass1= MD5Utill.MD5Encode(pass1, "UTF8");
         }
         DBAccess.RunSQL("UPDATE Port_Emp SET Pass='"+ pass1 + "' WHERE No='"+this.getNo()+"'");

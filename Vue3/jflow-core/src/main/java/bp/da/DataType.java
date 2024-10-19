@@ -748,9 +748,10 @@ public class DataType {
         BufferedReader in = null;
         Reader is = null;
         String line = "";
-        boolean isRunJar = filePath.indexOf("DataUser/") != -1 && (filePath.indexOf("DataUser/Siganture/") != -1 || filePath.indexOf("DataUser/UploadFile/") != -1 ||
-                filePath.indexOf("DataUser/FlowDesc/") != -1 || filePath.indexOf("DataUser/Temp/") != -1
-                || filePath.indexOf("DataUser/JSLibData/") != -1 || filePath.indexOf("DataUser/InstancePacketOfData/") != -1) ? false : true;
+        String path = filePath.replace("\\","/");
+        boolean isRunJar = path.indexOf("DataUser/") != -1 && (path.indexOf("DataUser/Siganture/") != -1 || path.indexOf("DataUser/UploadFile/") != -1 ||
+                path.indexOf("DataUser/FlowDesc/") != -1 || path.indexOf("DataUser/Temp/") != -1
+                || path.indexOf("DataUser/JSLibData/") != -1 || path.indexOf("DataUser/InstancePacketOfData/") != -1) ? false : true;
         try {
             if (SystemConfig.isJarRun() && isRunJar) {
                 ClassPathResource classPathResource = new ClassPathResource(filePath);
@@ -1012,16 +1013,24 @@ public class DataType {
      * @return 是否合法
      */
     public static boolean CheckIsFieldOrTableName(String str) {
-        String s = str.substring(0, 1);
-        if (DataType.IsNumStr(s)) {
-            return false;
-        }
+      try
+        {
+            String s = str.substring(0, 1);
+            if (DataType.IsNumStr(s))
+                return false;
 
-        String chars = "~!@#$%^&*()_+`{}|:'<>?[];',./";
-        if (chars.contains(s)) {
+            String chars = "~!@#$%^&*()_+`{}|:'<>?[];',./";
+            if (chars.contains(s) == true)
+                return false;
+
+            if (DataType.CheckIsChinese(str) == true)
+                return false;
+
+            return true;
+        }catch(Exception ex)
+        {
             return false;
         }
-        return true;
     }
 
     public static String ParseText2Html(String val) {
@@ -1296,6 +1305,7 @@ public class DataType {
                     case KingBaseR3:
                     case KingBaseR6:
                     case DM:
+                    case GBASE8CByOracle:
                         searchKey = "SELECT  " + exp + " NUM from DUAL ";
                         return DBAccess.RunSQLReturnValDecimal(searchKey, bigDecimal, 2);
                     default:

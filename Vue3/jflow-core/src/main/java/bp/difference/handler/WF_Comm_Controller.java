@@ -88,7 +88,13 @@ public class WF_Comm_Controller extends HttpHandlerBase {
                 || doType.contains("port_init")
                 || doType.contains("portsaas_init")
                 || doType.contains("getuserinfo")
-                || doType.contains("user_orgnos"))
+                || doType.contains("user_orgnos")
+                || doType.contains("sso_init")
+                || doType.contains("sso_callback")
+                || doType.contains("sso_selectuctoken")
+                || doType.contains("sso_jumpLogin")
+                || doType.contains("sso_logout")
+                || doType.contains("sso_loginbyst"))
             return;
         String token = this.GetRequestVal("Token");
         if (DataType.IsNullOrEmpty(token) == false && (token.equals("undefined") == true || token.equals("null") == true))

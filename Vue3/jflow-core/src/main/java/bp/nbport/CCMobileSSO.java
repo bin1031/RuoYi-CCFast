@@ -48,7 +48,7 @@ public class CCMobileSSO extends bp.difference.handler.DirectoryPageBase {
     public final String getUserInfo() throws Exception {
         String ticket = this.GetRequestVal("Ticket");
         // TODO 测试时使用
-        //ticket = "ff2b8a41783b439b8b3b86a595d553e1";
+        //ticket = "e220619ec21a4305a81d7106ac9153ba";
         if (DataType.IsNullOrEmpty(ticket) == true) {
             return "err@ticket未传值，请联系管理员。";
         }
@@ -67,9 +67,9 @@ public class CCMobileSSO extends bp.difference.handler.DirectoryPageBase {
 
         //登录
         Emp myEmp = new Emp();
-        int i = myEmp.Retrieve("UserID", userNo, "OrgNo", "zgb2024");
+        int i = myEmp.Retrieve("no", userNo);
         if (i == 0) {
-            return Json.ToJson(Return_Error("err@不存在的用户信息.UserID=" + userNo + ",OrgNo=zgb2024"));
+            return Json.ToJson(Return_Error("err@不存在的用户信息.No=" + userNo ));
         }
         bp.wf.Dev2Interface.Port_Login(userNo, myEmp.getOrgNo());
         String token = bp.wf.Dev2Interface.Port_GenerToken();

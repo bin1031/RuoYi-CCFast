@@ -521,11 +521,15 @@ public class PubClass
 			switch (en.getEnMap().getEnDBUrl().getDBType())
 			{
 				case Oracle:
+				case DM:
 				case KingBaseR3:
 				case KingBaseR6:
+				case GBASE8CByOracle:
 					AddCommentForTable_Ora(en);
 					break;
 				case MySQL:
+				case GBASE8CByMySQL:
+				case GBASE8A:
 					AddCommentForTable_MySql(en);
 					break;
 				case PostgreSQL:

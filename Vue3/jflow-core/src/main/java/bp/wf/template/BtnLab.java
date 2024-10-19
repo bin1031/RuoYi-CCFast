@@ -120,6 +120,25 @@ public class BtnLab extends Entity
 		return this.GetValBooleanByKey(BtnAttr.SaveEnable);
 	}
 	/**
+	 是否启用保存
+	 */
+	public final void setSaveEnable(boolean value){
+		this.SetValByKey(BtnAttr.SaveEnable, value);
+	}
+
+	/**
+	 是否启用回滚
+	 */
+	public final boolean getRollbackEnable()  {
+		return this.GetValBooleanByKey(BtnAttr.RollbackEnable);
+	}
+	/**
+	 是否启用回滚
+	 */
+	public final void setRollbackEnable(boolean value){
+		this.SetValByKey(BtnAttr.RollbackEnable, value);
+	}
+	/**
 	 子线程按钮标签
 	*/
 	public final String getThreadLab()  {
@@ -323,6 +342,21 @@ public class BtnLab extends Entity
 		this.SetValByKey(BtnAttr.TCEnable, value);
 	}
 
+	/**
+	 是否启用预置处理人
+	 */
+	public final String getPreplaceWokerLab()  {
+		return this.GetValStringByKey(BtnAttr.PreplaceWokerLab);
+	}
+	/**
+	 是否启用预置处理人
+	 */
+	public final boolean getPreplaceWokerEnable()  {
+		return this.GetValBooleanByKey(BtnAttr.PreplaceWokerEnable);
+	}
+	public final void setPreplaceWokerEnable(boolean value){
+		this.SetValByKey(BtnAttr.PreplaceWokerEnable, value);
+	}
 	public final int getHelpRole()  {
 		return this.GetValIntByKey(BtnAttr.HelpRole);
 	}
@@ -689,10 +723,11 @@ public class BtnLab extends Entity
 	public final boolean getPressEnable()  {
 		return this.GetValBooleanByKey(BtnAttr.PressEnable);
 	}
-
+	public final int getCancelRole()  {
+		return this.GetValIntByKey(BtnAttr.CancelRole);
+	}
 
 		///#endregion
-
 
 		///#region 构造方法
 	/**
@@ -775,7 +810,8 @@ public class BtnLab extends Entity
 		map.AddBoolean(BtnAttr.ShowParentFormEnable, false, "是否启用", true, true);
 		map.SetHelperUrl(BtnAttr.ShowParentFormLab, "https://gitee.com/opencc/JFlow/wikis/pages/preview?sort_id=3979871&doc_id=31094"); //增加帮助
 
-
+		map.AddTBString("FixFlow", "冻结", "冻结按钮标签", false, false, 0, 50, 10);
+		map.AddBoolean("FixEnable", false, "是否启用", false, true);
 
 			///#region 公文相关.
 		// add 2019.1.9 for 东孚.
@@ -807,6 +843,10 @@ public class BtnLab extends Entity
 		map.AddTBString(BtnAttr.TrackLab, "轨迹", "轨迹按钮标签", true, false, 0, 50, 10);
 		map.AddBoolean(BtnAttr.TrackEnable, true, "是否启用", true, true);
 		map.SetHelperUrl(BtnAttr.TrackLab, "https://gitee.com/opencc/JFlow/wikis/pages/preview?sort_id=3579860&doc_id=31094"); //增加帮助
+
+		map.AddTBString(BtnAttr.HungLab, "挂起", "挂起按钮标签", true, false, 0, 50, 10);
+		map.AddBoolean(BtnAttr.HungEnable, false, "是否启用", true, true);
+		map.SetHelperUrl(BtnAttr.HungLab, "https://gitee.com/opencc/JFlow/wikis/pages/preview?sort_id=5169441&doc_id=31094"); //增加帮助.
 
 		//map.SetHelperUrl(BtnAttr.TrackLab, this[SYS_CCFLOW, "轨迹"]); //增加帮助
 		//map.SetHelperUrl(BtnAttr.TrackLab, "http://ccbpm.mydoc.io/?v=5404&t=24369");
@@ -946,6 +986,9 @@ public class BtnLab extends Entity
 		map.AddTBString("SubmitSF", "提交身份", "提交身份", true, false, 0, 50, 10);
 		map.AddDDLSysEnum("SubmitSFEnable", 0, "提交身份", true, true, "SubmitSFEnable", "@0=禁用@1=部门身份@2=部门与角色身份");
 
+		map.AddTBString(BtnAttr.PreplaceWokerLab, "预置处理人", "预置处理人", true, false, 0, 20, 10);
+		map.AddDDLSysEnum(BtnAttr.PreplaceWokerEnable, 0, "规则", true, true, "PreplaceWokerEnable", "@0=不启用@1=单独启用@2=发送前打开@3=发送于单独启用");
+
 
 		map.AddGroupAttr("查看器按钮权限", "");
 		map.AddBoolean(BtnAttr.ShowParentFormEnableMyView, false, "查看父流程是否启用", true, true);
@@ -975,7 +1018,7 @@ public class BtnLab extends Entity
 		map.AddGroupAttr("退回规则", "");
 		map.AddTBString(BtnAttr.ReturnLab, "退回", "退回按钮标签", true, false, 0, 50, 10);
 
-		String returnRole = "@0=不能退回@1=只能退回上一个节点@2=可以退回任意节点@3=退回指定的节点";
+		String returnRole = "@0=不能退回@1=只能退回上一个节点@2=可以退回任意节点@3=退回指定的节点@4=只能退回开始节点";
 		map.AddDDLSysEnum(NodeAttr.ReturnRole, 0, "退回规则", true, true, NodeAttr.ReturnRole, returnRole);
 
 	   // map.AddDDLSysEnum(NodeAttr.ReturnRole, 0, "退回规则", true, true, NodeAttr.ReturnRole);
@@ -1059,7 +1102,7 @@ public class BtnLab extends Entity
 		map.AddTBString(BtnAttr.AddLeaderLab, "加组长", "加组长", true, false, 0, 50, 10);
 		map.AddBoolean(BtnAttr.AddLeaderEnable, false, "是否启用", true, true);
 		map.AddDDLSysEnum(BtnAttr.HuiQianLeaderRole, 0, "组长加签规则", true, true, BtnAttr.HuiQianLeaderRole, "0=只有一个组长@1=最后一个组长发送@2=任意组长可以发送");
-
+		map.AddTBInt(BtnAttr.CancelRole, 0, "撤销规则", true, true);
 			///#endregion
 
 		this.set_enMap(map);

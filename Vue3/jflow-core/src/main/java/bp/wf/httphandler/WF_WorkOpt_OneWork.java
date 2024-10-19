@@ -230,7 +230,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
         gwf.RetrieveFromDBSources();
         ds.Tables.add(gwf.ToDataTableField("WF_GenerWorkFlow"));
 
-        if (gwf.getWFState() != WFState.Complete) {
+        if (gwf.getIsOver()==false) {
             GenerWorkerLists gwls = new GenerWorkerLists();
             gwls.Retrieve(GenerWorkerListAttr.WorkID, this.getWorkID(), GenerWorkerListAttr.Idx);
 
@@ -343,14 +343,18 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
         String currNode = "";
         switch (DBAccess.getAppCenterDBType()) {
             case Oracle:
+            case DM:
             case KingBaseR3:
             case KingBaseR6:
+            case GBASE8CByOracle:
                 currNode = "SELECT FK_Node FROM (SELECT  FK_Node FROM WF_GenerWorkerlist WHERE FK_Emp='" + WebUser.getNo() + "' AND WorkID=" + this.getWorkID() + "  Order by RDT DESC ) WHERE rownum=1";
                 break;
             case MySQL:
             case PostgreSQL:
             case UX:
             case HGDB:
+            case GBASE8CByMySQL:
+            case GBASE8A:
                 currNode = "SELECT  FK_Node FROM WF_GenerWorkerlist WHERE FK_Emp='" + WebUser.getNo() + "' AND WorkID=" + this.getWorkID() + "  Order by RDT DESC LIMIT 1";
                 break;
             case MSSQL:
@@ -534,7 +538,8 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
 
 
                 break;
-            case Complete: // 完成.
+            case CompleteEnd: // 完成.
+            case CompleteByNode: // 完成.
             case Delete: // 逻辑删除..
                 /*恢复使用流程*/
                 if (WebUser.getNo().equals("admin") == true) {
@@ -585,7 +590,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
      */
     private boolean IsCanPrintSpecForTianYe(GenerWorkFlow gwf) throws Exception {
         //如果已经完成了，并且节点不是最后一个节点就不能打印.
-        if (gwf.getWFState() == WFState.Complete) {
+        if (gwf.getIsOver()) {
             Node nd = new Node(gwf.getNodeID());
             if (nd.getItIsEndNode() == false) {
                 return false;
@@ -601,7 +606,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
             BtnLab btn = new BtnLab(nodeid);
             if (btn.getPrintPDFEnable() == true || btn.getPrintZipEnable() == true) {
                 String empFrom = dr.getValue(1).toString();
-                if (gwf.getWFState() == WFState.Complete && (Objects.equals(WebUser.getNo(), empFrom) || Objects.equals(gwf.getStarter(), WebUser.getNo()))) {
+                if (gwf.getIsOver() && (Objects.equals(WebUser.getNo(), empFrom) || Objects.equals(gwf.getStarter(), WebUser.getNo()))) {
                     return true;
                 }
             }
@@ -797,7 +802,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
 
 
             ///#region 如果流程没有完成,就把工作人员列表返回过去.
-            if (gwf.getWFState() != WFState.Complete) {
+            if (gwf.getIsOver()==false) {
                 //加入工作人员列表.
                 GenerWorkerLists gwls = new GenerWorkerLists();
                 long id = this.getFID();
@@ -883,84 +888,15 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
             ds.Tables.add(dt);
 
             if (workid != 0) {
-                //获取流程信息，added by liuxc,2016-10-26
-                //sql =
-                //    "SELECT wgwf.Starter,wgwf.StarterName,wgwf.RDT,wgwf.WFSta,wgwf.WFState FROM WF_GenerWorkFlow wgwf WHERE wgwf.WorkID = " +
-                //    workid;
-                //String rptTable = "ND" + Integer.parseInt(fk_flow)+"rpt" ;
-                String rptTable = DBAccess.RunSQLReturnString("SELECT PTable FROM Sys_MapData WHERE No='ND" + Integer.parseInt(fk_flow) + "01'", null);
-                if(SystemConfig.getAppCenterDBType()==DBType.KingBaseR3
-                        ||SystemConfig.getAppCenterDBType()==DBType.KingBaseR6){
-                    sql = "SELECT wgwf.Starter as \"Starter\","
-                            + "        wgwf.StarterName as \"StarterName\","
-                            + "        wgwf.RDT as \"RDT\","
-                            + "        wgwf.WFSta as \"WFSta\","
-                            + "        se.Lab  as   \"WFStaText\","
-                            + "        wgwf.WFState as \"WFState\","
-                            + "        wgwf.FID as \"FID\","
-                            + "        wgwf.PWorkID as \"PWorkID\","
-                            + "        wgwf.PFlowNo as \"PFlowNo\","
-                            + "        wgwf.PNodeID as \"PNodeID\","
-                            + "        wgwf.FK_Flow as \"FK_Flow\","
-                            + "        wgwf.FK_Node as \"FK_Node\","
-                            + "        wgwf.Title as \"Title\","
-                            + "        wgwf.WorkID as \"WorkID\","
-                            + "        wgwf.NodeName as \"NodeName\","
-                            + "        wf.Name  as   \"FlowName\""
-                            + "        ,rpt.AtPara"
-                            + " FROM   WF_GenerWorkFlow wgwf"
-                            + "        INNER JOIN WF_Flow wf"
-                            + "             ON  wf.No=wgwf.FK_Flow"
-                            + "        INNER JOIN Sys_Enums se"
-                            + "             ON  se.IntKey = wgwf.WFSta"
-                            + "             AND se.EnumKey = 'WFSta'"
-                            + "        INNER JOIN " + rptTable + " rpt on rpt.OID=wgwf.WorkID"
-                            + " WHERE  wgwf.WorkID = " + workid
-                            + "        OR  wgwf.FID = " + workid
-                            + "        OR  wgwf.PWorkID = " + workid
-                            + " ORDER BY"
-                            + "        wgwf.RDT DESC";
-                }
-                else {
-                    sql = "SELECT wgwf.Starter as \"Starter\","
-                            + "        wgwf.StarterName as \"StarterName\","
-                            + "        wgwf.RDT as \"RDT\","
-                            + "        wgwf.WFSta as \"WFSta\","
-                            + "        se.Lab  as   \"WFStaText\","
-                            + "        wgwf.WFState as \"WFState\","
-                            + "        wgwf.FID as \"FID\","
-                            + "        wgwf.PWorkID as \"PWorkID\","
-                            + "        wgwf.PFlowNo as \"PFlowNo\","
-                            + "        wgwf.PNodeID as \"PNodeID\","
-                            + "        wgwf.FK_Flow as \"FK_Flow\","
-                            + "        wgwf.FK_Node as \"FK_Node\","
-                            + "        wgwf.Title as \"Title\","
-                            + "        wgwf.WorkID as \"WorkID\","
-                            + "        wgwf.NodeName as \"NodeName\","
-                            + "        wf.Name  as   \"FlowName\""
-                            + "        ,rpt.AtPara"
-                            + " FROM   WF_GenerWorkFlow wgwf"
-                            + "        INNER JOIN WF_Flow wf"
-                            + "             ON  wf.No=wgwf.FK_Flow"
-                            + "        INNER JOIN Sys_Enum se"
-                            + "             ON  se.IntKey = wgwf.WFSta"
-                            + "             AND se.EnumKey = 'WFSta'"
-                            + "        INNER JOIN " + rptTable + " rpt on rpt.OID=wgwf.WorkID"
-                            + " WHERE  wgwf.WorkID = " + workid
-                            + "        OR  wgwf.FID = " + workid
-                            + "        OR  wgwf.PWorkID = " + workid
-                            + " ORDER BY"
-                            + "        wgwf.RDT DESC";
-                }
-
-                dt = DBAccess.RunSQLReturnTable(sql);
+                GenerWorkFlow gwf = new GenerWorkFlow(workid);
+                dt = gwf.ToDataTableField();
                 dt.TableName = "FlowInfo";
                 ds.Tables.add(dt);
 
                 //获得流程状态.
-                WFState wfState = WFState.forValue(Integer.parseInt(dt.Rows.get(0).getValue("WFState").toString())); // (WFState)int.Parse(dt.Rows.get(0).getValue("WFState"].ToString());
+                WFState wfState = gwf.getWFState();
 
-                String fk_Node = dt.Rows.get(0).getValue("FK_Node").toString();
+                String fk_Node = String.valueOf(gwf.getNodeID());
 
                 //把节点审核配置信息.
                 NodeWorkCheck fwc = new NodeWorkCheck(fk_Node);
@@ -972,6 +908,8 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
                 switch (SystemConfig.getAppCenterDBType())
                 {   case PostgreSQL:
                     case Oracle:
+                    case DM:
+                    case GBASE8CByOracle:
                         sql = "SELECT FID ," +
                                 "NDFrom ," +
                                 "NDFromT ," +
@@ -992,6 +930,8 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
                                 "OR WorkID=" + fid + " OR FID=" + fid)) + " " +
                                 "ORDER BY RDT DESC";
                         break;
+                    case KingBaseR3:
+                    case KingBaseR6:
                     case HGDB:
                         sql = "SELECT FID as \"FID\"," +
                                 "NDFrom as \"NDFrom\"," +
@@ -1166,7 +1106,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
 
 
                 //如果流程没有完成.
-                if (wfState != WFState.Complete) {
+                if (wfState != WFState.CompleteEnd && wfState != WFState.CompleteByNode) {
                     GenerWorkerLists gwls = new GenerWorkerLists();
                     long id = this.getFID();
                     if (id == 0) {
@@ -1242,24 +1182,24 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
 
         String nodeIDs = "";
         GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
-        if (gwf.getWFState() == WFState.Complete)
+        if (gwf.getIsOver()==true)
             return nodeIDs;
         int currNodeID = gwf.getNodeID();
         //获取未来处理人的节点
         Node nd = new Node(currNodeID);
         if(nd.getItIsStartNode()){
-            String sql="SELECT Count(*) From WF_SelectAccper WHERE WorkID="+this.getWorkID();
-            if(DBAccess.RunSQLReturnValInt(sql)==0){
-                Work wk = nd.getHisWork();
-                wk.setOID(this.getWorkID());
-                wk.Retrieve();
-                WorkNode wn = new WorkNode(wk, nd);
-                wn.rptGe = nd.getHisFlow().getHisGERpt();
-                wn.rptGe.setOID(this.getWorkID());
-                //执行计算未来处理人.
-                FullSA fsa = new FullSA();
-                fsa.DoIt2023(wn);
-            }
+            //String sql="SELECT Count(*) From WF_SelectAccper WHERE WorkID="+this.getWorkID();
+            //if(DBAccess.RunSQLReturnValInt(sql)==0){
+            Work wk = nd.getHisWork();
+            wk.setOID(this.getWorkID());
+            wk.Retrieve();
+            WorkNode wn = new WorkNode(wk, nd);
+            wn.rptGe = nd.getHisFlow().getHisGERpt();
+            wn.rptGe.setOID(this.getWorkID());
+            //执行计算未来处理人.
+            FullSA fsa = new FullSA();
+            fsa.DoIt2023(wn);
+            //}
         }
         GERpt rptGe = nd.getHisFlow().getHisGERpt();
         rptGe.setOID(this.getWorkID());
@@ -1272,6 +1212,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
             nd = NodeSend_GenerNextStepNode_Ext(nd, rptGe, this.getWebUser(), hisNode);
             if (nd == null)
                 break;
+            if(nd.getHisNodeType() == NodeType.RouteNode) continue;
             nodeIDs+=nd.getNodeID()+",";
             nodeIDs+=GetFutureCCNodes(nd,rptGe,nodeIDs);
             if (nd.getHisNodeType() == NodeType.UserNode)
@@ -1313,7 +1254,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
     public String GetFutureNodes() throws Exception {
         DataSet ds = new DataSet();
         GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
-        if (gwf.getWFState() == WFState.Complete)
+        if (gwf.getIsOver()==true)
             return bp.tools.Json.ToJson(ds);
 
         SelectAccpers accpers = new SelectAccpers();

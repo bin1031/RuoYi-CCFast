@@ -19,7 +19,7 @@ public class WF_CCForm_ChapterFrmDB extends DirectoryPageBase
 
 	public final String ChapterFrmDB_Init() throws Exception {
 		DataSet ds = new DataSet();
-		GEEntity en = new GEEntity(this.getFrmID());
+		GEEntityOID en = new GEEntityOID(this.getFrmID());
 		en.setOID(this.getOID());
 		if (en.RetrieveFromDBSources() == 0)
 		{
@@ -323,7 +323,7 @@ public class WF_CCForm_ChapterFrmDB extends DirectoryPageBase
 		}
 		MapData md = new MapData(this.getFrmID());
 		//主表实体.
-		GEEntity en = new GEEntity(this.getFrmID());
+		GEEntityOID en = new GEEntityOID(this.getFrmID());
 		en.setOID(this.getOID());
 		if (en.RetrieveFromDBSources() == 0)
 		{

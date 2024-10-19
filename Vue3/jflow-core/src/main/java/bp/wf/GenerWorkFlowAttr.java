@@ -192,7 +192,7 @@ public class GenerWorkFlowAttr extends EntityNoNameAttr
 	/** 
 	 域/系统编号
 	*/
-	public static final String Domain = "Domain";
+	public static final String DomainExt = "DomainExt";
 
 	public static final String PrjNo = "PrjNo";
 	public static final String PrjName = "PrjName";

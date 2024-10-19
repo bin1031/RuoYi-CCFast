@@ -75,6 +75,27 @@ public class GenerBill extends Entity
 	public final void setTodoEmpsNum(int value) throws Exception {
 		SetValByKey(GenerBillAttr.TodoEmpsNum, value);
 	}
+	/// <summary>
+	/// 当前工作到的节点
+	/// </summary>
+	public final int getCurrIdx() {
+		return this.GetValIntByKey(GenerBillAttr.CurrIdx);
+	}
+	public final void setCurrIdx(int value) throws Exception {
+		SetValByKey(GenerBillAttr.CurrIdx, value);
+	}
+	public final String getCurrCheckerNos()  {
+		return this.GetValStrByKey(GenerBillAttr.CurrCheckerNos);
+	}
+	public final void setCurrCheckerNos(String value) throws Exception {
+		SetValByKey(GenerBillAttr.CurrCheckerNos, value);
+	}
+	public final String getCurrCheckerNames()  {
+		return this.GetValStrByKey(GenerBillAttr.CurrCheckerNames);
+	}
+	public final void setCurrCheckerNames(String value) throws Exception {
+		SetValByKey(GenerBillAttr.CurrCheckerNames, value);
+	}
 	/** 
 	 待办人员列表
 	*/
@@ -115,10 +136,10 @@ public class GenerBill extends Entity
 	 部门编号
 	*/
 	public final String getDeptNo()  {
-		return this.GetValStrByKey(GenerBillAttr.FK_Dept);
+		return this.GetValStrByKey(GenerBillAttr.DeptNo);
 	}
 	public final void setDeptNo(String value) throws Exception {
-		SetValByKey(GenerBillAttr.FK_Dept, value);
+		SetValByKey(GenerBillAttr.DeptNo, value);
 	}
 	/** 
 	 标题
@@ -258,21 +279,22 @@ public class GenerBill extends Entity
 	/** 
 	 当前节点名称
 	*/
-	public final String getNDStepName()  {
-		return this.GetValStrByKey(GenerBillAttr.NDStepName);
+	public final String getIdxName()  {
+		return this.GetValStrByKey(GenerBillAttr.IdxName);
 	}
-	public final void setNDStepName(String value)  {
-		this.SetValByKey(GenerBillAttr.NDStepName, value);
+	public final void setIdxName(String value)  {
+		this.SetValByKey(GenerBillAttr.IdxName, value);
 	}
 	/** 
 	 当前工作到的节点
 	*/
-	public final int getNDStep() {
-		return this.GetValIntByKey(GenerBillAttr.NDStep);
+	public final int getIdx() {
+		return this.GetValIntByKey(GenerBillAttr.Idx);
 	}
-	public final void setNDStep(int value) throws Exception {
-		SetValByKey(GenerBillAttr.NDStep, value);
+	public final void setIdx(int value) throws Exception {
+		SetValByKey(GenerBillAttr.Idx, value);
 	}
+
 	/** 
 	 工作单据状态
 	*/
@@ -369,12 +391,15 @@ public class GenerBill extends Entity
 		map.AddTBString(GenerBillAttr.StarterName, null, "创建人名称", true, false, 0, 200, 10);
 		map.AddTBString(GenerBillAttr.Sender, null, "发送人", true, false, 0, 200, 10);
 
+		map.AddTBString(GenerBillAttr.CurrCheckerNos, null, "当前审核人编号s", true, false, 0, 200, 10);
+		map.AddTBString(GenerBillAttr.CurrCheckerNames, null, "当前审核人名称s", true, false, 0, 200, 10);
+		map.AddTBInt(GenerBillAttr.CurrIdx, 0, "当前审核人步骤", true, false);
+
+		map.AddTBString("Msg", null, "信息", true, false, 0, 300, 10);
+
 		map.AddTBDateTime(GenerBillAttr.RDT, "记录日期", true, true);
 		map.AddTBDateTime(GenerBillAttr.SendDT, "单据活动时间", true, true);
-		map.AddTBInt(GenerBillAttr.NDStep, 0, "步骤", true, false);
-		map.AddTBString(GenerBillAttr.NDStepName, null, "步骤名称", true, false, 0, 100, 10);
-
-		map.AddTBString(GenerBillAttr.FK_Dept, null, "部门", true, false, 0, 100, 10);
+		map.AddTBString(GenerBillAttr.DeptNo, null, "部门", true, false, 0, 100, 10);
 		map.AddTBString(GenerBillAttr.DeptName, null, "部门名称", true, false, 0, 100, 10);
 		map.AddTBInt(GenerBillAttr.PRI, 1, "优先级", true, true);
 
@@ -389,10 +414,12 @@ public class GenerBill extends Entity
 		//参数.
 		map.AddTBString(GenerBillAttr.AtPara, null, "参数(单据运行设置临时存储的参数)", true, false, 0, 2000, 10);
 		map.AddTBString(GenerBillAttr.Emps, null, "参与人", true, false, 0, 4000, 10);
+		map.AddTBString(GenerBillAttr.EmpOfAll, null, "所有人员", true, false, 0, 4000, 10);
 		map.AddTBString(GenerBillAttr.GUID, null, "GUID", false, false, 0, 36, 10);
 		map.AddTBString(GenerBillAttr.FK_NY, null, "年月", false, false, 0, 7, 7);
 
-
+		//设置参数.
+		map.AddTBAtParas(3000);
 		this.set_enMap(map);
 		return this.get_enMap();
 	}

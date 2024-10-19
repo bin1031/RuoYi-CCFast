@@ -2,7 +2,11 @@ package bp.port;
 
 import bp.da.*;
 import bp.*;
+import bp.difference.SystemConfig;
 import bp.sys.CCBPMRunModel;
+import bp.tools.AesEncodeUtil;
+import bp.tools.BCryptUtils;
+import bp.tools.MD5Utill;
 
 /** 
  组织接口API
@@ -134,12 +138,32 @@ public class OrganizationAPI
 				{
 					continue;
 				}
+				if ("Pass".equals(key)){
+					continue;
+				}
 				emp.SetValByKey(key, ap.GetValStrByKey(key));
 			}
 			emp.setDeptNo(deptNo);
 			emp.setName(userName);
 			emp.setOrgNo(orgNo);
 			emp.Update();
+
+			/// #region 处理用户密码
+			String pass = ap.GetValStrByKey("Pass");
+			if (!DataType.IsNullOrEmpty(pass)){
+				String type = SystemConfig.getIsPasswordEncryptionType();
+				String encodPass = pass;
+				//BCrypt加密类型
+				if(type.equals("2")){
+					encodPass = BCryptUtils.hashpw(pass);
+				}
+				//MD5加密类型
+				if(type.equals("1")){
+					encodPass = MD5Utill.MD5Encode(pass, "UTF8");
+				}
+				emp.setPass(encodPass);
+			}
+			/// #endregion 处理用户密码
 
 			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
 			{
@@ -202,9 +226,7 @@ public class OrganizationAPI
 			de.DirectInsert();
 
 			String sql = "UPDATE Port_Emp SET OrgNo='" + orgNo + "' WHERE No='" + emp.getNo() + "'";
-			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS){
-				sql = "UPDATE Port_Emp SET OrgNo='" + orgNo + "',Pass='" + ap.GetValStrByKey("Pass") + "' WHERE No='" + emp.getNo() + "'";
-			}
+
 			DBAccess.RunSQL(sql);
 
 			return "人员信息保存成功";

@@ -4,6 +4,7 @@ import bp.da.*;
 import bp.difference.SystemConfig;
 import bp.sys.*;
 import bp.web.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import java.io.Serializable;
 import java.math.*;
@@ -13,7 +14,7 @@ import java.math.*;
  */
 public class Map  implements Serializable
 {
-
+	private static final long serialVersionUID = 1L;
 	///帮助.
 	/**
 	 增加帮助
@@ -336,7 +337,7 @@ public class Map  implements Serializable
 	public final Attr GetAttrByDesc(String desc)  {
 		for (Attr attr : this.getAttrs())
 		{
-			if (attr.getDesc().equals(desc))
+			if (attr.getDesc().equals(desc) || attr.getKey().equals(desc)== true)
 			{
 				return attr;
 			}
@@ -607,6 +608,9 @@ public class Map  implements Serializable
 
 		return _Dtls;
 	}
+	public final void setDtls(EnDtls value){
+		_Dtls = value;
+	}
 	/**
 	 所有的明细
 	 */
@@ -637,7 +641,7 @@ public class Map  implements Serializable
 
 
 	/**
-	 构造涵数 
+	 构造涵数
 
 	 param dburl 数据库连接
 	 param physicsTable 物理table.
@@ -1047,20 +1051,21 @@ public class Map  implements Serializable
 
 	/**
 	 生成字串的字段的长度。
-	 */
+	 *//*
 	private int _GenerNoLength = 0;
 	public final int getGenerNoLength()
 	{
 		if (this._GenerNoLength == 0)
 		{
-			throw new RuntimeException("@没有指定生成字串的字段长度。");
+			return 3;
+			//throw new RuntimeException("@没有指定生成字串的字段长度。");
 		}
 		return this._GenerNoLength;
 	}
 	public final void setGenerNoLength(int value)
 	{
 		this._GenerNoLength = value;
-	}
+	}*/
 	/**
 	 编码结构
 	 例如： 0， 2322;
@@ -1075,7 +1080,14 @@ public class Map  implements Serializable
 	}
 	public final void setCodeStruct(String value)
 	{
-		this._CodeStruct = value;
+		String str = value;
+		if (str.contains("{LSH4}"))
+			str = "4";
+		if (str.contains("{LSH3}"))
+			str = "3";
+		if (str.contains("{LSH2}"))
+			str = "2";
+		this._CodeStruct = str;
 		this.setItIsAutoGenerNo(true);
 	}
 	/**
@@ -1130,11 +1142,11 @@ public class Map  implements Serializable
 	 */
 	private boolean _IsAutoGenerNo = false;
 	/**
-	 是否自动编号.		 
+	 是否自动编号.
 	 */
 	public final boolean getItIsAutoGenerNo()
 	{
-		return _IsAutoGenerNo;
+		return true;//_IsAutoGenerNo;
 	}
 	public final void setItIsAutoGenerNo(boolean value)
 	{
@@ -1178,12 +1190,15 @@ public class Map  implements Serializable
 	 是否是视图
 	 * @
 	 */
+	@JsonIgnore
 	public final boolean getIsView() {
 		return DBAccess.IsView(this.getPhysicsTableExt(), this.getEnDBUrl().getDBType());
 	}
 
 	public final String getPhysicsTableExt()
 	{
+		if(DataType.IsNullOrEmpty(this.getPhysicsTable()))
+			return this.getPhysicsTable();
 		if (this.getPhysicsTable().indexOf(".") != -1)
 		{
 			String[] str = this.getPhysicsTable().split("[.]", -1);
@@ -2261,17 +2276,6 @@ public class Map  implements Serializable
 	{
 
 	}
-
-
-	///
-
-
-	///
-
-
-	///
-
-
 	///日期类型
 	public final void AddTBDate(String key) throws Exception {
 		switch (key)
@@ -2334,10 +2338,6 @@ public class Map  implements Serializable
 	public final void AddTBDate(String key, String desc, boolean uiVisable, boolean isReadonly) {
 		AddTBDate(key, key, DataType.getCurrentDateByFormart(DataType.getSysDateFormat()), desc, uiVisable, isReadonly);
 	}
-
-	///
-
-
 	///日期时间类型。
 	/**
 	 增加日期类型的控健
@@ -2368,10 +2368,6 @@ public class Map  implements Serializable
 	public final void AddTBDateTime(String key, String desc, boolean uiVisable, boolean isReadonly)  {
 		this.AddTBDateTime(key, key, DataType.getCurrentDateByFormart(DataType.getSysDateTimeFormat()), desc, uiVisable, isReadonly);
 	}
-
-	///
-
-
 	///资金类型
 	public final void AddTBMoney(String key, String field, float defaultVal, String desc, boolean uiVisable, boolean isReadonly) throws Exception {
 		Attr attr = new Attr();
@@ -2387,11 +2383,6 @@ public class Map  implements Serializable
 	public final void AddTBMoney(String key, float defaultVal, String desc, boolean uiVisable, boolean isReadonly) throws Exception {
 		this.AddTBMoney(key, key, defaultVal, desc, uiVisable, isReadonly);
 	}
-
-	///
-
-
-	///Int类型
 	/**
 	 增加一个普通的类型。
 
@@ -2430,7 +2421,6 @@ public class Map  implements Serializable
 	}
 	/**
 	 增加一个PK的类型。
-
 	 param key 键
 	 param _Field 字段
 	 param defaultVal 默认值
@@ -2458,7 +2448,6 @@ public class Map  implements Serializable
 	}
 	/**
 	 增加一个PK的类型。字段值与属性相同。
-
 	 param _field 键
 	 param desc 描述
 	 * @
@@ -2502,7 +2491,6 @@ public class Map  implements Serializable
 	}
 	/**
 	 增加一个PK的类型。字段值与属性相同。
-
 	 param key 键
 	 param defaultVal 默认值
 	 param desc 描述
@@ -2521,9 +2509,6 @@ public class Map  implements Serializable
 		this.AddTBInt("MyNum", "MyNum", 1, "个数", true, true);
 	}
 
-	///
-
-
 	///Float类型
 	public final void AddTBFloat(String key, String _Field, float defaultVal, String desc, boolean uiVisable, boolean isReadonly)  {
 		Attr attr = new Attr();
@@ -2539,9 +2524,6 @@ public class Map  implements Serializable
 	public final void AddTBFloat(String key, float defaultVal, String desc, boolean uiVisable, boolean isReadonly) {
 		this.AddTBFloat(key, key, defaultVal, desc, uiVisable, isReadonly);
 	}
-
-	///
-
 
 	///Decimal类型
 	public final void AddTBDecimal(String key, String _Field, BigDecimal defaultVal, String desc, boolean uiVisable, boolean isReadonly)  {

@@ -239,6 +239,25 @@ public class WF_CCBill_OptComponents extends bp.difference.handler.DirectoryPage
         }
     }
 
+    public String Track_Init() throws Exception {
+        String workid = this.GetRequestVal("WorkID");
+
+        bp.ccbill.Tracks ens = new bp.ccbill.Tracks();
+        QueryObject qo = new QueryObject(ens);
+        qo.AddWhere("WorkID", workid);
+        qo.addAnd();
+        qo.addLeftBracket();
+        qo.AddWhere("FrmID", this.getFrmID());
+        qo.addOr();
+        qo.AddWhere("FrmID", this.GetRequestVal("PTable"));
+        qo.addRightBracket();
+        qo.addOrderBy("RDT");
+
+        qo.Top = 200;
+        qo.DoQuery();
+
+        return ens.ToJson();
+    }
     /**
      * 回滚数据
      *

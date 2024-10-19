@@ -78,7 +78,7 @@ public class TemplateGlo
 		switch (model)
 		{
 			case AsNewFlow: //做为一个新流程.
-				fl.setNo(fl.getGenerNewNo());
+				fl.setNo(fl.GenerNewNo());
 				fl.DoDelData();
 				fl.DoDelete(); //删除可能存在的垃圾.
 				fl.Insert();
@@ -525,9 +525,9 @@ public class TemplateGlo
 							fn.SetValByKey(dc.ColumnName, val);
 						}
 						// 开始插入。
-						if (fn.getFKFrm().equals(""))
+						if (fn.getFrmID().equals(""))
 							continue;
-						fn.setMyPK(fn.getFKFrm() + "_" + fn.getNodeID()+"_"+fl.getNo());
+						fn.setMyPK(fn.getFrmID() + "_" + fn.getNodeID()+"_"+fl.getNo());
 						try{
 							fn.Insert();
 						}catch(Exception e){
@@ -755,6 +755,47 @@ public class TemplateGlo
 						nd.SetValByKey(NodeAttr.FK_Flow,fl.getNo());
 						nd.DirectInsert();
 					}
+					break;
+				case "WF_NodeWorkCheck":
+					for (DataRow dr : dt.Rows)
+					{
+						bp.wf.template.NodeWorkCheck nd = new bp.wf.template.NodeWorkCheck();
+						nd.SetValByKey(NodeAttr.NodeID,Integer.parseInt(flowID + dr.getValue(NodeAttr.NodeID).toString().substring(iOldFlowLength)));
+						int i=nd.RetrieveFromDBSources();
+						for (DataColumn dc : dt.Columns)
+						{
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
+							switch (dc.ColumnName.toLowerCase())
+							{
+								case "nodeid":
+									if (val.length() < iOldFlowLength)
+									{
+										//节点编号长度小于流程编号长度则为异常数据，异常数据不进行处理
+										throw new RuntimeException("@导入模板名称：" + oldFlowName + "；节点WF_Node下nodeid值错误:" + val);
+									}
+									val = flowID + val.substring(iOldFlowLength);
+									break;
+								case "fk_flow":
+								case "fk_flowsort":
+									continue;
+								case "showsheets":
+								case "histonds":
+								case "groupstands": //去除不必要的替换
+									String key = "@" + flowID;
+									val = val.replace(key, "@");
+									break;
+								default:
+									break;
+							}
+							nd.SetValByKey(dc.ColumnName, val);
+						}
+						nd.SetValByKey(NodeAttr.FK_Flow,fl.getNo());
+						if(i==0)
+							nd.DirectInsert();
+						else
+							nd.DirectUpdate();
+					}
+					break;
 				case "WF_Node": //导入节点信息.
 					for (DataRow dr : dt.Rows)
 					{
@@ -809,7 +850,14 @@ public class TemplateGlo
 
 							try
 							{
-								nd.DirectUpdate();
+								if(nd.RetrieveFromDBSources() == 0)
+								{
+									nd.DirectInsert();
+								}
+								else
+								{
+									nd.DirectUpdate();
+								}
 							}
 							catch (RuntimeException ex)
 							{
@@ -1576,12 +1624,12 @@ public class TemplateGlo
 			nd.setFrmWorkCheckSta(FrmWorkCheckSta.Enable);
 			nd.DirectUpdate();
 			FrmNode fn = new FrmNode();
-			fn.setFKFrm(nd.getNodeFrmID());
+			fn.setFrmID(nd.getNodeFrmID());
 			fn.setEnableFWC(FrmWorkCheckSta.Enable);
 			fn.setNodeID(nd.getNodeID());
 			fn.setFlowNo(flowNo);
 			fn.setFrmSln(FrmSln.Readonly);
-			fn.setMyPK(fn.getFKFrm() + "_" + fn.getNodeID() + "_" + fn.getFlowNo());
+			fn.setMyPK(fn.getFrmID() + "_" + fn.getNodeID() + "_" + fn.getFlowNo());
 			//执行保存.
 			fn.Save();
 			//MapData md = new MapData();
@@ -1607,12 +1655,12 @@ public class TemplateGlo
 			nd.setFrmWorkCheckSta(FrmWorkCheckSta.Enable);
 			nd.DirectUpdate();
 			FrmNode fn = new FrmNode();
-			fn.setFKFrm(nd.getNodeFrmID());
+			fn.setFrmID(nd.getNodeFrmID());
 			fn.setEnableFWC(FrmWorkCheckSta.Enable);
 			fn.setNodeID(nd.getNodeID());
 			fn.setFlowNo(flowNo);
 			fn.setFrmSln(FrmSln.Readonly);
-			fn.setMyPK(fn.getFKFrm() + "_" + fn.getNodeID() + "_" + fn.getFlowNo());
+			fn.setMyPK(fn.getFrmID() + "_" + fn.getNodeID() + "_" + fn.getFlowNo());
 			//执行保存.
 			fn.Save();
 
@@ -1631,6 +1679,24 @@ public class TemplateGlo
 			nd.setHisFormType (NodeFormType.SelfForm);
 			nd.setFormUrl (flow.getFrmUrl());
 			nd.DirectUpdate();
+		}
+		//如果是绑定表单库的表单
+		if (flow.getFlowDevModel() == FlowDevModel.EntityTS)
+		{
+			nd.setFormType(NodeFormType.EntityTS); //设置为经典表单.
+			nd.setFormUrl( flow.getFrmUrl());
+			nd.setFrmWorkCheckSta(FrmWorkCheckSta.Enable);
+			nd.DirectUpdate();
+			FrmNode fn = new FrmNode();
+			fn.setFrmID(flow.getFrmUrl());
+			fn.setEnableFWC(FrmWorkCheckSta.Enable);
+			fn.setNodeID(nd.getNodeID());
+			fn.setFlowNo(flowNo);
+			fn.setFrmSln(FrmSln.Readonly);
+			fn.setMyPK(fn.getFrmID() + "_" + fn.getNodeID() + "_" + fn.getFlowNo());
+			//执行保存.
+			fn.Save();
+
 		}
 		nd.setFlowNo(flowNo);
 		nd.Insert();
@@ -1705,32 +1771,34 @@ public class TemplateGlo
 		return nd;
 	}
 	private static void CreatePushMsg(Node nd) throws Exception {
-		/*创建发送短消息,为默认的消息.*/
+		// 创建发送短消息,为默认的消息.
 		bp.wf.template.PushMsg pm = new bp.wf.template.PushMsg();
-		int i = pm.Retrieve(PushMsgAttr.EventNo, EventListNode.SendSuccess, PushMsgAttr.NodeID, nd.getNodeID(), PushMsgAttr.FlowNo, nd.getFlowNo());
-		if (i == 0)
-		{
-			pm.setEventNo(EventListNode.SendSuccess);
-			pm.setNodeID(nd.getNodeID());
-			pm.setFlowNo(nd.getFlowNo());
+		pm.Delete(PushMsgAttr.NodeID, nd.getNodeID()); //删除已经存在的.
 
-
-			pm.setSMSPushModel("Email");
-			pm.setMyPK(DBAccess.GenerGUID(0, null, null));
-			pm.Insert();
-		}
+		//设置节点发送成功消息提醒.
+		pm.setEventNo(EventListNode.SendSuccess);
+		pm.setNodeID(nd.getNodeID());
+		pm.setFlowNo(nd.getFlowNo());
+		pm.setPushWayNo("TodoEmps");
+		pm.setSMSPushModel("Email");
+		pm.setMyPK(DBAccess.GenerGUID(0, null, null));
+		pm.Insert();
 
 		//设置退回消息提醒.
-		i = pm.Retrieve(PushMsgAttr.EventNo, EventListNode.ReturnAfter, PushMsgAttr.NodeID, nd.getNodeID(), PushMsgAttr.FlowNo, nd.getFlowNo());
-		if (i == 0)
-		{
-			pm.setEventNo(EventListNode.ReturnAfter);
-			pm.setNodeID(nd.getNodeID());
-			pm.setFlowNo(nd.getFlowNo());
+		pm.setEventNo(EventListNode.ReturnAfter);
+		pm.setNodeID(nd.getNodeID());
+		pm.setFlowNo(nd.getFlowNo());
+		pm.setPushWayNo("TodoEmps");
+		pm.setMyPK(DBAccess.GenerGUID(0, null, null));
+		pm.Insert();
 
-			pm.setMyPK(DBAccess.GenerGUID(0, null, null));
-			pm.Insert();
-		}
+		//设置撤销消息提醒.
+		pm.setEventNo(EventListNode.UndoneAfter);
+		pm.setNodeID(nd.getNodeID());
+		pm.setFlowNo(nd.getFlowNo());
+		pm.setPushWayNo("TodoEmps");
+		pm.setMyPK(DBAccess.GenerGUID(0, null, null));
+		pm.Insert();
 	}
 
 	/**
@@ -2010,6 +2078,7 @@ public class TemplateGlo
 				}
 			}
 
+			flow.SetValByKey("PTable",  ptable);
 			flow.setPTable(ptable);
 			flow.setFlowSortNo(flowSort);
 			flow.setFlowMark(flowMark);

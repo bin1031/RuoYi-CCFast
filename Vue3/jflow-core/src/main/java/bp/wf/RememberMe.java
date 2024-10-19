@@ -3,14 +3,13 @@ package bp.wf;
 import bp.en.*;
 import bp.en.Map;
 import java.util.*;
-
+import java.util.stream.Collectors;
 /**
  记忆我
 */
 public class RememberMe extends EntityMyPK
 {
-
-		///#region 属性
+	///#region 属性
 	/**
 	 操作员
 	*/
@@ -73,7 +72,7 @@ public class RememberMe extends EntityMyPK
 	/**
 	 所有的工作人员ext
 	*/
-	public final String getEmpsExt() throws Exception {
+	public final String getEmpsExt() {
 		String str = this.GetValStringByKey(RememberMeAttr.EmpsExt).trim();
 		if (str.length() == 0)
 		{
@@ -93,6 +92,24 @@ public class RememberMe extends EntityMyPK
 		this.SetValByKey(RememberMeAttr.EmpsExt, value);
 	}
 
+	public String getEmpNoStr() {
+		String sendToEmpCodeStr = this.getObjs();
+		if(!sendToEmpCodeStr.isEmpty()) {
+			sendToEmpCodeStr = sendToEmpCodeStr.substring(1).replace("~", ",");
+		}
+		return sendToEmpCodeStr;
+	}
+
+	public String getEmpNameStr() {
+		String sendToEmpNameStr = this.getEmpsExt();
+		if(sendToEmpNameStr.contains(",") && sendToEmpNameStr.contains("~")) {
+			sendToEmpNameStr = Arrays.stream(sendToEmpNameStr.split("~")).filter(str->!str.isEmpty()).map(str-> {
+				if(str.contains(",")) return str.split(",")[1];
+				return "";
+			}).collect(Collectors.joining(",")) + ",";
+		}
+		return sendToEmpNameStr;
+	}
 		///#endregion
 
 

@@ -174,12 +174,12 @@ public class SysEnum extends EntityMyPK
 			this.setLang(bp.web.WebUser.getSysLang());
 		}
 
-		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS || SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
 		{
 			this.setMyPK(this.getEnumKey() + "_" + this.getLang() + "_" + this.getIntKey() + "_" + bp.web.WebUser.getOrgNo()); //关联的主键.
 		}
 
-		if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.SAAS)
+		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
 		{
 			this.setMyPK(this.getEnumKey() + "_" + this.getLang() + "_" + this.getIntKey());
 		}

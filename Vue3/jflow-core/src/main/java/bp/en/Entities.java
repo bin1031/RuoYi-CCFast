@@ -84,12 +84,7 @@ public abstract class Entities extends ArrayList<Entity> implements Serializable
         return qo.DoQuery();
     }
 
-
-    ///
-
-
     ///扩展属性
-
     /**
      * 是不是分级的字典。
      */
@@ -228,7 +223,7 @@ public abstract class Entities extends ArrayList<Entity> implements Serializable
      * @return
      * @throws Exception
      */
-    public abstract Entity getNewEntity();
+    public abstract Entity getNewEntity() ;
 
     /**
      * 将对象添加到集合尾处，如果对象已经存在，则不添加
@@ -1885,7 +1880,7 @@ public abstract class Entities extends ArrayList<Entity> implements Serializable
     /**
      * 短类名
      */
-    public String getClassIDOfShort() {
+    public String GetClassIDOfShort() {
         String clsID = this.getClassID();
         return clsID.substring(clsID.lastIndexOf('.') + 1);
     }

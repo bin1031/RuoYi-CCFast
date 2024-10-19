@@ -5,10 +5,12 @@ import bp.difference.SystemConfig;
 import bp.sys.*;
 import bp.web.WebUser;
 
+import java.io.Serializable;
 import java.math.*;
 import java.util.Arrays;
 
-public class SqlBuilder {
+public class SqlBuilder  implements Serializable {
+    private static final long serialVersionUID = 1L;
 
     ///关于IEntitiy的操作
 
@@ -338,15 +340,19 @@ public class SqlBuilder {
         switch (en.getEnMap().getEnDBUrl().getDBType()) {
             case MSSQL:
             case MySQL:
+            case GBASE8CByMySQL:
+            case GBASE8A:
                 sql = SqlBuilder.SelectSQLOfMS(en, 1) + "   AND (" + SqlBuilder.GenerWhereByPK(en, ":") + " )";
                 break;
             case Access:
                 sql = SqlBuilder.SelectSQLOfOLE(en, 1) + "  AND (" + SqlBuilder.GenerWhereByPK(en, ":") + " )";
                 break;
             case Oracle:
+            case DM:
             case KingBaseR3:
             case KingBaseR6:
             case Informix:
+            case GBASE8CByOracle:
                 sql = SqlBuilder.SelectSQLOfOra(en, 1) + "  AND (" + SqlBuilder.GenerWhereByPK(en, ":") + " )";
                 break;
             case DB2:
@@ -367,11 +373,15 @@ public class SqlBuilder {
                 sql = SqlBuilder.SelectSQLOfMS(en, 1) + " AND " + SqlBuilder.GenerWhereByPK(en, ":");
                 break;
             case MySQL:
+            case GBASE8CByMySQL:
+            case GBASE8A:
                 sql = SqlBuilder.SelectSQLOfMySQL(en, 1) + " AND " + SqlBuilder.GenerWhereByPK(en, ":");
                 break;
             case Oracle:
+            case DM:
             case KingBaseR3:
             case KingBaseR6:
+            case GBASE8CByOracle:
                 sql = SqlBuilder.SelectSQLOfOra(en, 1) + "AND (" + SqlBuilder.GenerWhereByPK(en, ":") + " )";
                 break;
             case PostgreSQL:
@@ -401,15 +411,19 @@ public class SqlBuilder {
             case MSSQL:
             case MySQL:
             case Access:
+            case GBASE8CByMySQL:
+            case GBASE8A:
                 if (en.getEnMap().getHisFKAttrs().size() == 0) {
                     return SqlBuilder.SelectSQLOfMS(en, 1) + SqlBuilder.GetKeyConditionOfOraForPara(en);
                 } else {
                     return SqlBuilder.SelectSQLOfMS(en, 1) + "  AND (" + SqlBuilder.GetKeyConditionOfOraForPara(en) + " )";
                 }
             case Oracle:
+            case DM:
             case KingBaseR3:
             case KingBaseR6:
             case Informix:
+            case GBASE8CByOracle:
                 if (en.getEnMap().getHisFKAttrs().size() == 0) {
                     return SqlBuilder.SelectSQLOfOra(en, 1) + SqlBuilder.GetKeyConditionOfOraForPara(en);
                 } else {
@@ -468,6 +482,7 @@ public class SqlBuilder {
         // 产生外键表列表。
         Attrs fkAttrs = en.getEnMap().getHisFKAttrs();
         for (Attr attr : fkAttrs) {
+            if(attr == null) continue;
             if (attr.getMyFieldType() == FieldType.RefText) {
                 continue;
             }
@@ -952,7 +967,11 @@ public class SqlBuilder {
                         if (attr.getMaxLength() > 3000) {
                             sql += attr.getField() + " TEXT NULL COMMENT '" + attr.getDesc() + "',";
                         } else {
-                            sql += attr.getField() + " NVARCHAR (" + attr.getMaxLength() + ") NULL COMMENT '" + attr.getDesc() + "',";
+                            if(SystemConfig.getAppCenterDBType() == DBType.GBASE8A && (attr.getField().equals("Sort") ||attr.getField().equals("Target")))
+                                sql += "\""+attr.getField() + "\" NVARCHAR (" + attr.getMaxLength() + ") NULL COMMENT '" + attr.getDesc() + "',";
+                            else
+                                sql += attr.getField() + " NVARCHAR (" + attr.getMaxLength() + ") NULL COMMENT '" + attr.getDesc() + "',";
+
                         }
                     }
                     break;
@@ -974,7 +993,7 @@ public class SqlBuilder {
                             sql += attr.getField() + " int   NULL,";
                         }
                     } else {
-                        if (attr.getDefValType() == 0 && attr.getDefaultVal().toString().equals(MapAttrAttr.DefaultVal) == true) {
+                        if (attr.getDefaultVal() == null) {
                             sql += attr.getField() + " INT  NULL COMMENT '" + attr.getDesc() + "',";
                         } else {
                             sql += attr.getField() + " INT DEFAULT " + attr.getDefaultVal() + " COMMENT '" + attr.getDesc() + "',";
@@ -1260,7 +1279,7 @@ public class SqlBuilder {
                     }
                     break;
                 case DataType.AppInt:
-                    if (attr.getDefValType() == 0 && attr.getDefaultVal().equals("10002") || attr.getDefaultVal().equals("10002.00")) {
+                    if (attr.getDefaultVal() == null) {
                         val = val + ", " + mainTable + attr.getKey();
                     } else {
                         val = val + ",NVL(" + mainTable + attr.getField() + "," + attr.getDefaultVal() + ") as  " + attr.getKey() + "";
@@ -1294,7 +1313,7 @@ public class SqlBuilder {
                     }
                     break;
                 case DataType.AppFloat:
-                    if (attr.getDefValType() == 0)
+                    if (attr.getDefaultVal() == null)
                         val = val + ", " + mainTable + attr.getKey();
                     else
                         val = val + ", NVL(" + mainTable + attr.getField() + " ," + attr.getDefaultVal().toString() + ") AS  " + attr.getKey();
@@ -1307,14 +1326,14 @@ public class SqlBuilder {
                     }
                     break;
                 case DataType.AppDouble:
-                    if (attr.getDefValType() == 0)
+                    if (attr.getDefaultVal() == null)
                         val = val + ", " + mainTable + attr.getKey();
                     else
                         val = val + ", NVL(" + mainTable + attr.getField() + " ," + attr.getDefaultVal().toString() + ") as " + attr.getKey();
 
                     break;
                 case DataType.AppMoney:
-                    if (attr.getDefValType() == 0)
+                    if (attr.getDefaultVal() == null)
                         val = val + ", " + mainTable + attr.getKey();
                     else
                         val = val + ", NVL(" + mainTable + attr.getField() + "," + attr.getDefaultVal().toString() + ") as " + attr.getKey();
@@ -1444,6 +1463,8 @@ public class SqlBuilder {
             case MSSQL:
                 return SqlBuilder.SelectSQLOfMS(en, topNum);
             case MySQL:
+            case GBASE8CByMySQL:
+            case GBASE8A:
                 return SqlBuilder.SelectSQLOfMySQL(en, topNum);
             case PostgreSQL:
             case HGDB:
@@ -1451,8 +1472,10 @@ public class SqlBuilder {
             case Access:
                 return SqlBuilder.SelectSQLOfOLE(en, topNum);
             case Oracle:
+            case DM:
             case KingBaseR3:
             case KingBaseR6:
+            case GBASE8CByOracle:
                 return SqlBuilder.SelectSQLOfOra(en, topNum);
             case Informix:
                 return SqlBuilder.SelectSQLOfInformix(en, topNum);
@@ -1476,9 +1499,11 @@ public class SqlBuilder {
             case Access:
                 return SqlBuilder.SelectSQLOfOLE(en, 0);
             case Oracle:
+            case DM:
             case KingBaseR3:
             case KingBaseR6:
             case Informix:
+            case GBASE8CByOracle:
                 return SqlBuilder.SelectSQLOfOra(en, 0);
             default:
                 return null;
@@ -1564,9 +1589,9 @@ public class SqlBuilder {
         String val = ""; // key = null;
         String mainTable = "";
         Map map = en.getEnMap();
-        if (en.getEnMap().getHisFKAttrs().size() != 0) {
-            mainTable = map.getPhysicsTable() + ".";
-        }
+        //if (en.getEnMap().getHisFKAttrs().size() != 0) {
+        mainTable = map.getPhysicsTable() + ".";
+        //}
 
         Attrs attrs = map.getAttrs();
         if (attrs.size() == 0) {
@@ -1587,7 +1612,7 @@ public class SqlBuilder {
                     Object tempVar = attr.getDefaultVal();
                     if (DataType.IsNullOrEmpty(tempVar) == true) {
                         if (attr.getItIsKeyEqualField()) {
-                            if (attr.getKey() == "Domain")
+                            if (attr.getKey() == "DomainExt")
                             {
                                 if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.DM)
                                     val = val + ", " + mainTable + " \"" + attr.getField() + "\"";
@@ -1597,7 +1622,7 @@ public class SqlBuilder {
                                 val = val + ", " + mainTable + attr.getField();
                             }
                         } else {
-                            if (attr.getKey() == "Domain")
+                            if (attr.getKey() == "DomainExt")
                             {
                                 if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.DM)
                                     val = val + ", " + mainTable + " \"" + attr.getField() + "\" " + attr.getKey();
@@ -1653,7 +1678,7 @@ public class SqlBuilder {
                     }
                     break;
                 case DataType.AppInt:
-                    if (attr.getIsNull() || (attr.getDefValType() == 0 && attr.getDefaultVal().equals("10002") || attr.getDefaultVal().equals("10002.00"))) {
+                    if (attr.getDefaultVal() == null || attr.getDefValType() == 0) {
                         val = val + "," + mainTable + attr.getField() + " " + attr.getKey() + "";
                     } else {
                         val = val + ",ISNULL(" + mainTable + attr.getField() + "," + attr.getDefaultVal() + ")   " + attr.getKey() + "";
@@ -1691,7 +1716,7 @@ public class SqlBuilder {
                 case DataType.AppFloat:
                 case DataType.AppDouble:
                 case DataType.AppMoney:
-                    if (attr.getIsNull()) {
+                    if (attr.getDefaultVal() == null ) {
                         val = val + "," + mainTable + attr.getField() + " " + attr.getKey();
                     } else //不处理
                     {
@@ -1701,8 +1726,10 @@ public class SqlBuilder {
                 case DataType.AppBoolean:
                     if (attr.getDefaultVal().toString().equals("0")) {
                         val = val + ", ISNULL(" + mainTable + attr.getField() + ",0) " + attr.getKey();
-                    } else {
+                    } else if (attr.getDefaultVal().toString().equals("1")) {
                         val = val + ", ISNULL(" + mainTable + attr.getField() + ",1) " + attr.getKey();
+                    }else{
+                        val = val + ","+mainTable + attr.getField() + " " + attr.getKey();
                     }
                     break;
                 case DataType.AppDate:
@@ -1801,7 +1828,7 @@ public class SqlBuilder {
                     }
                     break;
                 case DataType.AppInt:
-                    if (attr.getIsNull() || attr.getDefValType() == 0 && attr.getDefaultVal().equals("10002") || attr.getDefaultVal().equals("10002.00")) {
+                    if (attr.getDefaultVal() == null) {
                         val = val + "," + mainTable + attr.getField() + " " + attr.getKey() + "";
                     } else {
                         val = val + ",COALESCE(" + mainTable + attr.getField() + "," + attr.getDefaultVal() + ")  AS " + attr.getKey() + "";
@@ -1840,7 +1867,7 @@ public class SqlBuilder {
                 case DataType.AppFloat:
                 case DataType.AppDouble:
                 case DataType.AppMoney:
-                    if (attr.getIsNull()) {
+                    if (attr.getDefaultVal() == null){
                         val = val + "," + mainTable + attr.getField() + " " + attr.getKey();
                     } else //不处理
                     {
@@ -1848,7 +1875,7 @@ public class SqlBuilder {
                     }
                     break;
                 case DataType.AppBoolean:
-                    if (attr.getDefaultVal().toString().equals("0")) {
+                    if (attr.getDefaultVal() == null) {
                         val = val + ", COALESCE(" + mainTable + attr.getField() + ",0) AS " + attr.getKey();
                     } else {
                         val = val + ", COALESCE(" + mainTable + attr.getField() + ",1) AS " + attr.getKey();
@@ -1857,7 +1884,12 @@ public class SqlBuilder {
                 case DataType.AppDate:
                 case DataType.AppDateTime:
                     if (attr.getDefaultVal() == null || attr.getDefaultVal().toString().equals("")) {
-                        val = val + "," + mainTable + attr.getField() + " " + attr.getKey();
+                        if(!DataType.IsNullOrEmpty(attr.getField()) && !DataType.IsNullOrEmpty(attr.getKey())){
+                            val = val + "," + mainTable + attr.getField() + " AS " + attr.getKey();
+                        }else{
+                            val = val + "," + mainTable + attr.getField() + " " + attr.getKey();
+                        }
+
                     } else {
                         val = val + ",COALESCE(" + mainTable + attr.getField() + ",'" + attr.getDefaultVal().toString() + "') AS " + attr.getKey();
                     }
@@ -1928,7 +1960,7 @@ public class SqlBuilder {
                     }
                     break;
                 case DataType.AppInt:
-                    if (attr.getDefValType() == 0 && attr.getDefaultVal().equals("10002") || attr.getDefaultVal().equals("10002.00")) {
+                    if (attr.getDefaultVal() == null) {
                         val = val + ", " + mainTable + attr.getField() + " " + attr.getKey();
                     } else {
                         val = val + ",IFNULL(" + mainTable + attr.getField() + "," + attr.getDefaultVal() + ")   " + attr.getKey() + "";
@@ -1967,7 +1999,11 @@ public class SqlBuilder {
                     }
                     break;
                 case DataType.AppFloat:
-                    val = val + ", IFNULL(" + mainTable + attr.getField() + " ," + attr.getDefaultVal().toString() + ") AS  " + attr.getKey();
+                    if (attr.getDefaultVal() == null) {
+                        val = val + ", " + mainTable + attr.getField() + " " + attr.getKey();
+                    }
+                    else
+                        val = val + ", IFNULL(" + mainTable + attr.getField() + " ," + attr.getDefaultVal().toString() + ") AS  " + attr.getKey();
                     break;
                 case DataType.AppBoolean:
                     if (attr.getDefaultVal().toString().equals("0")) {
@@ -1977,10 +2013,18 @@ public class SqlBuilder {
                     }
                     break;
                 case DataType.AppDouble:
-                    val = val + ", IFNULL(" + mainTable + attr.getField() + "  ," + attr.getDefaultVal().toString() + ") " + attr.getKey();
+                    if (attr.getDefaultVal() == null) {
+                        val = val + ", " + mainTable + attr.getField() + " " + attr.getKey();
+                    }else{
+                        val = val + ", IFNULL(" + mainTable + attr.getField() + "  ," + attr.getDefaultVal().toString() + ") " + attr.getKey();
+                    }
                     break;
                 case DataType.AppMoney:
-                    val = val + ", IFNULL(" + mainTable + attr.getField() + "," + attr.getDefaultVal().toString() + ") " + attr.getKey();
+                    if (attr.getDefaultVal() == null) {
+                        val = val + ", " + mainTable + attr.getField() + " " + attr.getKey();
+                    }else {
+                        val = val + ", IFNULL(" + mainTable + attr.getField() + "," + attr.getDefaultVal().toString() + ") " + attr.getKey();
+                    }
                     break;
                 case DataType.AppDate:
                 case DataType.AppDateTime:
@@ -2438,6 +2482,8 @@ public class SqlBuilder {
                         + SqlBuilder.GenerWhereByPK(en, ":");
                 break;
             case MySQL:
+            case GBASE8CByMySQL:
+            case GBASE8A:
                 sql = "UPDATE " + en.getEnMap().getPhysicsTable() + " SET " + val.substring(1) + " WHERE "
                         + SqlBuilder.GenerWhereByPK(en, "?");
                 break;
@@ -2445,6 +2491,7 @@ public class SqlBuilder {
             case KingBaseR3:
             case KingBaseR6:
             case DM:
+            case GBASE8CByOracle:
                 sql = "UPDATE " + en.getEnMap().getPhysicsTable() + " SET " + val.substring(1) + " WHERE "
                         + SqlBuilder.GenerWhereByPK(en, ":");
                 break;
@@ -2679,7 +2726,7 @@ public class SqlBuilder {
                         } else {
                             if (en.getRow().GetValByKey(attr.getKey()) == null) {
                                 if (DataType.IsNullOrEmpty(attr.getDefaultValOfReal())) {
-                                    ps.Add(attr.getKey(), 0);
+                                    ps.Add(attr.getKey(), Integer.class);
                                 } else {
                                     ps.Add(attr.getKey(), (int) Double.parseDouble(attr.getDefaultValOfReal()));
                                 }
@@ -2689,15 +2736,11 @@ public class SqlBuilder {
                             String strInt = en.GetValStrByKey(attr.getKey());
                             if (strInt == null || strInt.equals("") || strInt.equals("null")) {
                                 if (DataType.IsNullOrEmpty(attr.getDefaultValOfReal()) == true)
-                                    ps.Add(attr.getKey(), 0);
+                                    ps.Add(attr.getKey(), Integer.class);
                                 else
                                     ps.Add(attr.getKey(), (int) Double.parseDouble(attr.getDefaultValOfReal()));
                             } else {
-                                if (attr.getDefValType() == 0 && attr.getDefaultVal().equals(MapAttrAttr.DefaultVal) == true && en.GetValIntByKey(attr.getKey()) == Integer.parseInt(MapAttrAttr.DefaultVal)) {
-                                    ps.Add(attr.getKey(), Integer.class);
-                                } else {
-                                    ps.Add(attr.getKey(), (int) Double.parseDouble(strInt));
-                                }
+                                ps.Add(attr.getKey(), (int) Double.parseDouble(strInt));
                             }
                         }
                         break;
@@ -2707,34 +2750,32 @@ public class SqlBuilder {
                         String tempVar = en.GetValStrByKey(attr.getKey());
                         String str = tempVar instanceof String ? (String) tempVar : null;
                         if (DataType.IsNullOrEmpty(str)) {
-                            if (IsEnableNull) {
+                            if (DataType.IsNullOrEmpty(attr.getDefaultValOfReal())) {
                                 ps.Add(attr.getKey(), Float.class);
                             } else {
-                                ps.Add(attr.getKey(), 0);
+                                ps.Add(attr.getKey(), Float.parseFloat(attr.getDefaultValOfReal()));
                             }
+                            break;
                         } else {
-                            if (attr.getDefValType() == 0 && attr.getDefaultVal().equals(MapAttrAttr.DefaultVal) == true && en.GetValIntByKey(attr.getKey()) == Long.parseLong(MapAttrAttr.DefaultVal)) {
-                                ps.Add(attr.getKey(), Float.class);
-                            } else {
-                                ps.Add(attr.getKey(), new BigDecimal(str));
-                            }
+                           ps.Add(attr.getKey(), new BigDecimal(str));
+
                         }
                         break;
                     case DataType.AppMoney:
                         Object val = en.getRow().GetValByKey(attr.getKey());
                         if (DataType.IsNullOrEmpty(val)) {
-                            str = "0";
-                        } else {
-                            str = val.toString();
-                            str = str.replace("￥", "");
-                            str = str.replace(",", "");
-                        }
-                        if (attr.getDefValType() == 0 && attr.getDefaultVal().equals(MapAttrAttr.DefaultVal) == true && str.equals(MapAttrAttr.DefaultVal)) {
-                            ps.Add(attr.getKey(), Float.class);
-                        } else {
-                            ps.Add(attr.getKey(), new BigDecimal(str));
+                            if (DataType.IsNullOrEmpty(attr.getDefaultValOfReal())) {
+                                ps.Add(attr.getKey(), Float.class);
+                            } else {
+                                ps.Add(attr.getKey(),  new BigDecimal(attr.getDefaultValOfReal()));
+                            }
+                            break;
                         }
 
+                        str = val.toString();
+                        str = str.replace("￥", "");
+                        str = str.replace(",", "");
+                        ps.Add(attr.getKey(), new BigDecimal(str));
                         break;
                     case DataType.AppDate: // 如果是日期类型。
                     case DataType.AppDateTime:
@@ -2797,7 +2838,10 @@ public class SqlBuilder {
             if (dbVarStr.equals("?")) {
                 val = val + "," + attr.getField() + "=" + dbVarStr;
             } else {
-                val = val + "," + attr.getField() + "=" + dbVarStr + attr.getKey();
+                if(SystemConfig.getAppCenterDBType() == DBType.GBASE8A && (attr.getField().equals("Target") || attr.getField().equals("Sort")))
+                    val = val + ",\"" + attr.getField() + "\"=" + dbVarStr + attr.getKey();
+                else
+                    val = val + "," + attr.getField() + "=" + dbVarStr + attr.getKey();
             }
         }
         if (DataType.IsNullOrEmpty(val)) {
@@ -2811,8 +2855,10 @@ public class SqlBuilder {
                         continue;
                     }
                 }
-
-                val = val + "," + attr.getField() + "=" + attr.getField();
+                if(SystemConfig.getAppCenterDBType() == DBType.GBASE8A && (attr.getField().equals("Target") || attr.getField().equals("Sort")))
+                    val = val + ",\"" + attr.getField() + "\"=" + attr.getField();
+                else
+                    val = val + "," + attr.getField() + "=" + attr.getField();
             }
             //   throw new Exception("@生成SQL出现错误:" + map.getEnDesc() + "，" + en.ToString() + "，要更新的字段为空。");
         }
@@ -2826,14 +2872,18 @@ public class SqlBuilder {
             case MySQL:
             case PostgreSQL:
             case HGDB:
+            case GBASE8CByMySQL:
+            case GBASE8A:
                 sql = "UPDATE " + en.getEnMap().getPhysicsTable() + " SET " + val + " WHERE " + SqlBuilder.GenerWhereByPK(en, ":");
                 break;
             case Informix:
                 sql = "UPDATE " + en.getEnMap().getPhysicsTable() + " SET " + val + " WHERE " + SqlBuilder.GenerWhereByPK(en, "?");
                 break;
             case Oracle:
+            case DM:
             case KingBaseR3:
             case KingBaseR6:
+            case GBASE8CByOracle:
                 sql = "UPDATE " + en.getEnMap().getPhysicsTable() + " SET " + val + " WHERE " + SqlBuilder.GenerWhereByPK(en, ":");
                 break;
             default:
@@ -2887,7 +2937,10 @@ public class SqlBuilder {
             }
 
             key = attr.getKey();
-            field = field + ",[" + attr.getField() + "]";
+            if(SystemConfig.getAppCenterDBType() == DBType.GBASE8A && (attr.getField().equals("Target") || attr.getField().equals("Sort")))
+                field = field + ",[\"" + attr.getField() + "\"]";
+            else
+                field = field + ",[" + attr.getField() + "]";
             val = val + "," + dbstr + attr.getKey();
         }
         String sql = "INSERT INTO " + en.getEnMap().getPhysicsTable() + " (" + field.substring(1) + " ) VALUES (" + val.substring(1) + ")";
@@ -3066,10 +3119,14 @@ public class SqlBuilder {
             case MSSQL:
                 return " ISNULL(" + expression + "," + isNullBack + ")";
             case Oracle:
+            case DM:
             case KingBaseR3:
             case KingBaseR6:
+            case GBASE8CByOracle:
                 return " NVL(" + expression + "," + isNullBack + ")";
             case MySQL:
+            case GBASE8CByMySQL:
+            case GBASE8A:
                 return " IFNULL(" + expression + "," + isNullBack + ")";
             case PostgreSQL:
             case HGDB:

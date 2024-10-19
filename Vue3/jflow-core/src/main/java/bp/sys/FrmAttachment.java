@@ -559,6 +559,7 @@ public class FrmAttachment extends EntityMyPK
 				gf.setLab(this.getName());
 				gf.setIdx(0);
 				gf.Insert(); //插入.
+				DBAccess.RunSQL("UPDATE Sys_FrmAttachment SET GroupID="+gf.getOID()+" WHERE MyPK='"+this.getMyPK()+"'");
 			}
 
 		}

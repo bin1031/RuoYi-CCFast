@@ -2,19 +2,23 @@ package bp.wf.httphandler;
 
 import bp.da.*;
 import bp.difference.handler.CommonFileUtils;
+import bp.tools.AesEncodeUtil;
 import bp.tools.FileAccess;
 import bp.web.*;
 import bp.en.*;
 import bp.wf.template.*;
 import bp.difference.*;
-import net.sf.json.JSONObject;
 
 import javax.servlet.http.HttpServletRequest;
 import java.io.*;
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Base64;
+import com.alibaba.fastjson2.JSONObject;
 
-/** 
+/**
  页面功能实体
 */
 public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
@@ -60,7 +64,7 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 	{
 		return this.GetRequestVal("ClassID");
 	}
-	/** 
+	/**
 	 关联服务器端的实体类.
 	*/
 	public final String getRefEnName()
@@ -130,7 +134,7 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 
 		///#endregion 参数
 
-	/** 
+	/**
 	 构造函数
 	*/
 	public WF_CommTS()
@@ -141,10 +145,10 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 页面类.
-	/** 
+	/**
 	 从表移动
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DtlSearch_UpdatIdx() throws Exception {
 		Map map = bp.ents.Glo.GenerMap(this.getClassID());
@@ -203,10 +207,10 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 		return "移动成功.";
 	}
 
-	/** 
+	/**
 	 更新排序
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String TreeEns_UpdatIdx()
 	{
@@ -229,19 +233,22 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 
 		///#endregion 页面类.
 
-	/** 
+	/**
 	 加入map到缓存.
-	 
-	 @return 
+	 @return
 	*/
 	public final String Entity_SetMap() throws Exception {
-		bp.ents.Glo.SetMap(this.getClassID(), this.getMap());
+		String key = SystemConfig.getIsEncryptionKey();
+		String mapInfo = this.getMap();
+		String uriComponent = AesEncodeUtil.decryptAES(mapInfo, key);
+		String finalDecodedString = URLDecoder.decode(uriComponent, StandardCharsets.UTF_8.name());
+		Map myMap = bp.ents.Glo.SetMap(this.getClassID(), finalDecodedString);
+		Cache.SetMapTS(this.getClassID(), myMap);
 		return "1";
 	}
-	/** 
+	/**
 	 检查是否存在Map
-	 
-	 @return 
+	 @return
 	*/
 	public final String Entity_IsExitMap()
 	{
@@ -327,13 +334,13 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 //		DBAccess.RunSQLs(sql);
 //		return "执行成功.";
 //	}
-	/** 
+	/**
 	 执行insert方法.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Entity_Insert() throws Exception {
-		JSONObject json = JSONObject.fromObject(this.GetRequestVal("Row"));
+		JSONObject json = JSONObject.parseObject(this.GetRequestVal("Row"));
 		bp.sys.base.Glo.WriteEntityLog("实体数据写入");
 		if (this.getPK().equals("No") == true)
 		{
@@ -380,7 +387,10 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 					value = "";
 				en.SetValByKey(key.toString(),value);
 			}
-			en.Insert();
+			if(en.getOID()!=0)
+				en.InsertAsOID(en.getOID());
+			else
+				en.Insert();
 			return en.ToJson(true);
 		}
 
@@ -416,14 +426,14 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 
 		throw new RuntimeException("err@没有判断的entity类型.");
 	}
-	/** 
+	/**
 	 根据
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Entity_GenerSQLAttrDB() throws Exception {
 		String attrKey = this.GetRequestVal("AttrKey"); //  "SELECT * FROM WHERE XX=@SortNo ";
-		JSONObject json = JSONObject.fromObject(this.GetRequestVal("Row"));
+		JSONObject json = JSONObject.parseObject(this.GetRequestVal("Row"));
 		DataTable dt = null;
 		if (this.getPK().equals("NodeID") == true)
 		{
@@ -509,7 +519,7 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 
 	}
 	public final String Entity_Save() throws Exception {
-		JSONObject json = JSONObject.fromObject(this.GetRequestVal("Row"));
+		JSONObject json = JSONObject.parseObject(this.GetRequestVal("Row"));
 		if (this.getPK().equals("No") == true)
 		{
 			TSEntityNoName en = new TSEntityNoName(this.getClassID());
@@ -598,13 +608,13 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 
 		return true;
 	}
-	/** 
+	/**
 	 执行更新
-	 
-	 @return 
+
+	 @return
 	*/
 	public String Entity_Update() throws Exception {
-		JSONObject json = JSONObject.fromObject(this.GetRequestVal("Row"));
+		JSONObject json = JSONObject.parseObject(this.GetRequestVal("Row"));
 		bp.sys.base.Glo.WriteEntityLog("实体数据更新");
 		if (this.getPK().equals("No")) {
 			TSEntityNoName en = new TSEntityNoName(this.getClassID(), this.getPKVal());
@@ -617,9 +627,12 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 				en.SetValByKey(key.toString(),value);
 			}
 			en.setNo(this.getPKVal());
+			int i = en.Update();
 			//判断是否有对应的后端实体类，如果有则要执行更新.
 			if (!DataType.IsNullOrEmpty(this.getRefEnName()))
 			{
+				String paraFields = en.getEnMap().ParaFields;
+				if(DataType.IsNullOrEmpty(paraFields)) paraFields="";
 				Entity enServ = ClassFactory.GetEn(this.getRefEnName());
 				if (enServ == null)
 				{
@@ -635,12 +648,15 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 					if(DataType.IsNullOrEmpty(value) || value.equals("null"))
 						value = "";
 					enServ.SetValByKey(key.toString(),value);
+					if(paraFields.contains(","+key.toString()+","))
+						enServ.SetPara(key.toString(),value);
 				}
 
 				enServ.Update();
 			}
+			//AtPara字段存储异常的问题
 
-			return String.valueOf(en.Update());
+			return String.valueOf(i);
 		}
 
 		if (this.getPK().equals("MyPK"))
@@ -655,10 +671,12 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 				en.SetValByKey(key.toString(),value);
 			}
 			en.setMyPK(this.getPKVal());
-
+			int i = en.Update();
 			//判断是否有对应的后端实体类，如果有则要执行更新.
 			if (!DataType.IsNullOrEmpty(this.getRefEnName()))
 			{
+				String paraFields = en.getEnMap().ParaFields;
+				if(DataType.IsNullOrEmpty(paraFields)) paraFields="";
 				Entity enServ = ClassFactory.GetEn(this.getRefEnName());
 				if (enServ == null)
 				{
@@ -674,6 +692,8 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 					if(DataType.IsNullOrEmpty(value) || value.equals("null"))
 						value = "";
 					enServ.SetValByKey(key.toString(),value);
+					if(paraFields.contains(","+key.toString()+","))
+						enServ.SetPara(key.toString(),value);
 				}
 				enServ.Update();
 
@@ -684,7 +704,7 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 					en.getRow().SetValByKey(key, row.get(key));
 				}
 			}
-			return String.valueOf(en.Update());
+			return String.valueOf(i);
 		}
 
 		if (this.getPK().equals("OID"))
@@ -698,10 +718,13 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 					value = "";
 				en.SetValByKey(key.toString(),value);
 			}
-
+			en.setOID(this.getPKValInt());
+			int i =en.Update();
 			//判断是否有对应的后端实体类，如果有则要执行更新.
 			if (!DataType.IsNullOrEmpty(this.getRefEnName()))
 			{
+				String paraFields = en.getEnMap().ParaFields;
+				if(DataType.IsNullOrEmpty(paraFields)) paraFields="";
 				Entity enServ = ClassFactory.GetEn(this.getRefEnName());
 				if (enServ == null)
 				{
@@ -717,12 +740,14 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 					if(DataType.IsNullOrEmpty(value) || value.equals("null"))
 						value = "";
 					enServ.SetValByKey(key.toString(),value);
+					if(paraFields.contains(","+key.toString()+","))
+						enServ.SetPara(key.toString(),value);
 				}
 				enServ.Update();
 			}
 
-			en.setOID(this.getPKValInt());
-			return String.valueOf(en.Update());
+
+			return String.valueOf(i);
 		}
 
 		if (this.getPK().equals("NodeID"))
@@ -736,9 +761,13 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 					value = "";
 				en.SetValByKey(key.toString(),value);
 			}
+			en.setNodeID(this.getPKValInt());
+			int i = en.Update();
 			//判断是否有对应的后端实体类，如果有则要执行更新.
 			if (!DataType.IsNullOrEmpty(this.getRefEnName()))
 			{
+				String paraFields = en.getEnMap().ParaFields;
+				if(DataType.IsNullOrEmpty(paraFields)) paraFields="";
 				Entity enServ = ClassFactory.GetEn(this.getRefEnName());
 				if (enServ == null)
 				{
@@ -754,12 +783,14 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 					if(DataType.IsNullOrEmpty(value) || value.equals("null"))
 						value = "";
 					enServ.SetValByKey(key.toString(),value);
+					if(paraFields.contains(","+key.toString()+","))
+						enServ.SetPara(key.toString(),value);
 				}
 				enServ.Update();
 			}
 
-			en.setNodeID(this.getPKValInt());
-			return String.valueOf(en.Update());
+
+			return String.valueOf(i);
 		}
 
 		if (this.getPK().equals("WorkID"))
@@ -773,10 +804,13 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 					value = "";
 				en.SetValByKey(key.toString(),value);
 			}
-
+			en.setWorkID(this.getPKValInt());
+			int i=en.Update();
 			//判断是否有对应的后端实体类，如果有则要执行更新.
 			if (DataType.IsNullOrEmpty(this.getRefEnName()) == false)
 			{
+				String paraFields = en.getEnMap().ParaFields;
+				if(DataType.IsNullOrEmpty(paraFields)) paraFields="";
 				Entity enServ = ClassFactory.GetEn(this.getRefEnName());
 				if (enServ == null)
 				{
@@ -792,20 +826,21 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 					if(DataType.IsNullOrEmpty(value)==true || value.equals("null"))
 						value = "";
 					enServ.SetValByKey(key.toString(),value);
+					if(paraFields.contains(","+key.toString()+","))
+						enServ.SetPara(key.toString(),value);
 				}
 				enServ.Update();
 			}
 
-			en.setWorkID(this.getPKValInt());
-			return String.valueOf(en.Update());
+			return String.valueOf(i);
 		}
 
 		throw new RuntimeException("err@没有判断的entity类型. Entity_Update ");
 	}
-	/** 
-	 查询 
-	 
-	 @return 
+	/**
+	 查询
+
+	 @return
 	*/
 	public final String Entity_Retrieve() throws Exception {
 
@@ -841,10 +876,10 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 
 		throw new RuntimeException("err@没有判断的entity类型. Entity_Retrieve ");
 	}
-	/** 
+	/**
 	 从数据库里查询.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Entity_RetrieveFromDBSources() throws Exception {
 		if (this.getPK().equals("No") == true)
@@ -1022,7 +1057,6 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 
 		throw new RuntimeException("err@没有判断的 entity 类型. Entities_Retrieve ");
 	}
-
 	public final String Entities_Delete() throws Exception {
 		Entities ens = ClassFactory.GetEns(this.getClassID());
         if (ens != null) {
@@ -1033,7 +1067,46 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
         bp.wf.httphandler.WF_Comm hand = new WF_Comm();
 		return hand.Entities_Delete_Ext(ens);
 	}
+	public final String Entities_RetrieveIn() throws Exception {
+		String RetrieveKey = this.GetRequestVal("Key");
+		String RetrieveValues = this.GetRequestVal("Vals");
+		if (this.getPK().equals("No"))
+		{
+			TSEntitiesNoName ens = new TSEntitiesNoName(this.getClassID());
+			ens.RetrieveIn(RetrieveKey, RetrieveValues);
+			return ens.ToJson("dt");
+		}
 
+		if (this.getPK().equals("MyPK"))
+		{
+			TSEntitiesMyPK ens = new TSEntitiesMyPK(this.getClassID());
+			ens.RetrieveIn(RetrieveKey, RetrieveValues);
+			return ens.ToJson("dt");
+		}
+
+		if (this.getPK().equals("NodeID"))
+		{
+			TSEntitiesNodeID ens = new TSEntitiesNodeID(this.getClassID());
+			ens.RetrieveIn(RetrieveKey, RetrieveValues);
+			return ens.ToJson("dt");
+		}
+
+
+		if (this.getPK().equals("WorkID"))
+		{
+			TSEntitiesWorkID ens = new TSEntitiesWorkID(this.getClassID());
+			ens.RetrieveIn(RetrieveKey, RetrieveValues);
+			return ens.ToJson("dt");
+		}
+
+		if (this.getPK().equals("OID"))
+		{
+			TSEntitiesOID ens = new TSEntitiesOID(this.getClassID());
+			ens.RetrieveIn(RetrieveKey, RetrieveValues);
+			return ens.ToJson("dt");
+		}
+		throw new RuntimeException("err@没有判断的 entity 类型. Entities_Retrieve ");
+	}
 	public final String Entities_RetrieveLikeKey() throws Exception {
 		String searchKey = this.GetRequestVal("SearchKey");
 		String attrsScop = this.GetRequestVal("AttrsScop");
@@ -1077,10 +1150,10 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 		return "err@没有判断的类型Entities_RetrieveLikeKey:" + this.getPKVal();
 	}
 
-	/** 
+	/**
 	 执行删除
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Entity_Delete() throws Exception {
 		bp.sys.base.Glo.WriteEntityLog("实体数据删除");
@@ -1257,6 +1330,17 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 
 		File info = new File(saveTo);
 		CommonFileUtils.upload(request,"file", new File(realSaveTo + fileName));
+
+		///#region 上传RTF模板时，清空缓存
+		if (saveTo.indexOf("/DataUser/CyclostyleFile/") != -1)
+		{
+			bp.da.Cache.getBill_Cache().clear();
+			if (SystemConfig.getRedisIsEnable()) {
+				bp.da.Cache.getBill_Cache_Redis().clear();
+			}
+		}
+        ///#endregion 上传RTF模板时，清空缓存
+
 		AtPara para = new AtPara();
 		para.SetVal("FileName", fileRealName);
 		para.SetVal("FileExt", ext);

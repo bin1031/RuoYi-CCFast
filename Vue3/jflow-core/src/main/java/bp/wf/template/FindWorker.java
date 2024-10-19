@@ -53,7 +53,7 @@ public class FindWorker
 		this.town = town;
 
 		Node toNode = town.getHisNode();
-
+		boolean isOpenSelecter = toNode.GetParaBoolen("IsOpenSelecter");
 		DataTable dt = new DataTable();
 		dt.Columns.Add("No", String.class);
 		String sql;
@@ -130,14 +130,23 @@ public class FindWorker
 				sql = bp.wf.Glo.DealExp(sql, this.currWn.rptGe, null);
 			}
 
-
+			//如果里面还有变量，就可能是系统变量.
+			if (sql.contains("@") == true)
+			{
+				GenerWorkFlow gwf = this.currWn.getHisGenerWorkFlow();
+				AtPara ap = gwf.getatPara();
+				for (String key : ap.getHisHT().keySet())
+				sql = sql.replace("@" + key + "", ap.GetValStrByKey(key));
+			}
+			if (sql.contains("@") == true)
+				throw new Exception("err@接受人的表达式设置错误,没有找到变量[" + sql + "].");
 			//if (sql.contains("@GuestUser.getNo()"))
 			//    sql = sql.replace("@GuestUser.getNo()", GuestUser.getNo());
 			//if (sql.contains("@GuestUser.getName()"))
 			//    sql = sql.replace("@GuestUser.getName()", GuestUser.getName());
 
 			dt = DBAccess.RunSQLReturnTable(sql);
-			if (dt.Rows.size() == 0 && town.getHisNode().getHisWhenNoWorker() == false)
+			if (dt.Rows.size() == 0)
 			{
 				throw new RuntimeException("@没有找到可接受的工作人员。@技术信息：执行的SQL没有发现人员:" + sql);
 			}
@@ -155,7 +164,7 @@ public class FindWorker
 
 			sql = "SELECT " + bp.sys.base.Glo.getUserNo() + ", Name,FK_Dept AS GroupMark FROM Port_Emp WHERE FK_Dept IN (SELECT FK_Dept FROM WF_NodeDept WHERE FK_Node=" + town.getHisNode().getNodeID() + ")";
 			dt = DBAccess.RunSQLReturnTable(sql);
-			if (dt.Rows.size() == 0 && town.getHisNode().getHisWhenNoWorker() == false)
+			if (dt.Rows.size() == 0)
 			{
 				throw new RuntimeException("@没有找到可接受的工作人员,接受人方式为, ‘按绑定部门计算,该部门一人处理标识该工作结束(子线程)’ @技术信息：执行的SQL没有发现人员:" + sql);
 			}
@@ -194,9 +203,9 @@ public class FindWorker
 					}
 					ps.Add("OID", this.WorkID);
 					dt = DBAccess.RunSQLReturnTable(ps);
-					if (dt.Rows.size() == 0 && town.getHisNode().getHisWhenNoWorker() == false)
+					if (dt.Rows.size() == 0)
 					{
-						throw new RuntimeException("@流程设计错误，到达的节点（" + town.getHisNode().getName() + "）在指定的节点中没有数据，无法找到子线程的工作人员。");
+						throw new RuntimeException("@没有找到可接受的工作人员,流程设计错误，到达的节点（" + town.getHisNode().getName() + "）在指定的节点中没有数据，无法找到子线程的工作人员。");
 					}
 					return dt;
 				}
@@ -276,7 +285,7 @@ public class FindWorker
 						leader = DBAccess.RunSQLReturnStringIsNull(sql, null);
 						if (leader == null)
 						{
-							throw new RuntimeException("@流程设计错误:下一个节点(" + town.getHisNode().getName() + ")设置的按照直属领导计算，没有维护(" + getWebUser().getNo() + "," + getWebUser().getName() +")的直属领导 . ");
+							throw new RuntimeException("@没有找到可接受的工作人员,流程设计错误:下一个节点(" + town.getHisNode().getName() + ")设置的按照直属领导计算，没有维护(" + getWebUser().getNo() + "," + getWebUser().getName() +")的直属领导 . ");
 						}
 					}
 					if (DataType.IsNullOrEmpty(leader) == false)
@@ -287,7 +296,7 @@ public class FindWorker
 					}
 				}
 			}
-			if (dt.Rows.size() == 0 && town.getHisNode().getHisWhenNoWorker() == false)
+			if (dt.Rows.size() == 0 )
 				throw new Exception("@没有找到可接受的工作人员。@技术信息：找指定节点的人员直属领导:" + para);
 			return dt;
 		}
@@ -418,9 +427,9 @@ public class FindWorker
 					return dt;
 				}
 
-				if (dt.Rows.size() == 0 && town.getHisNode().getHisWhenNoWorker() == false)
+				if (dt.Rows.size() == 0)
 				{
-					throw new RuntimeException("@流程设计错误，到达的节点（" + town.getHisNode().getName() + "）无法找到开始节点的工作人员。");
+					throw new RuntimeException("@没有找到可接受的工作人员,流程设计错误，到达的节点（" + town.getHisNode().getName() + "）无法找到开始节点的工作人员。");
 				}
 				else
 				{
@@ -651,8 +660,8 @@ public class FindWorker
 				if (dt.Rows.size() == 0) {
 					//获得数据.
 					dt = CCFormAPI.GenerPopData2022(String.valueOf(this.WorkID), specEmpFields);
-					if (dt.Rows.size() == 0 && town.getHisNode().getHisWhenNoWorker() == false) {
-						throw new RuntimeException("@没有在字段[ " + specEmpFields + " ]中指定接受人，工作无法向下发送。");
+					if (dt.Rows.size() == 0) {
+						throw new RuntimeException("@没有找到可接受的工作人员,没有在字段[ " + specEmpFields + " ]中指定接受人，工作无法向下发送。");
 					}
 				}
 				return dt;
@@ -686,16 +695,131 @@ public class FindWorker
 
 			//获得数据.
 			dt = CCFormAPI.GenerPopData2022(String.valueOf(this.WorkID), specEmpFields);
-			if (dt.Rows.size() == 0 && town.getHisNode().getHisWhenNoWorker() == false)
+			if (dt.Rows.size() == 0 )
 			{
-				throw new RuntimeException("@没有在字段[ " + specEmpFields + " ]中指定接受人，工作无法向下发送。");
+				throw new RuntimeException("@没有找到可接受的工作人员@没有在字段[ " + specEmpFields + " ]中指定接受人，工作无法向下发送。");
 			}
 
 			///#endregion 按从表的字段计算.
 		}
+		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByPreviousNodeFormEmpsFrmDtl){
+			///#region 1.按从表的字段计算.
+			String dtlID = this.town.getHisNode().getDeliveryParas();
+			if (DataType.IsNullOrEmpty(dtlID)==true)
+			{
+				throw new RuntimeException("@到达节点[" + this.town.getHisNode().getName() + "]的接受人规则是按照从表的字段计算，但是您没有配置从表的字段");
+			}
+
+			MapDtl dtl = new MapDtl();
+			dtl.setNo(dtlID);
+			if (dtl.RetrieveFromDBSources() == 0)
+			{
+				throw new RuntimeException("@到达节点[" + this.town.getHisNode().getName() + "]的接受人规则是按照从表的字段计算，从表[" + dtlID + "]被删除.");
+			}
+
+
+			MapAttrs dtlAttrs = new MapAttrs();
+			dtlAttrs.Retrieve("FK_MapData", dtlID, null);
+			String specEmpFields = this.town.getHisNode().GetParaString("DtlField");
+			if (dtlAttrs.GetCountByKey("KeyOfEn", specEmpFields) == 0)
+			{
+				throw new RuntimeException("@到达节点[" + this.town.getHisNode().getName() + "]的接受人规则是按照从表的字段计算，从表[" + dtlID + "]的字段[" + specEmpFields + "]，被删除.");
+			}
+			String dtlRefPKVal = Dev2Interface.GetDtlRefPKVal(this.WorkID, this.currWn.getHisGenerWorkFlow().getPWorkID(), this.currWn.getHisGenerWorkFlow().getFID(), this.currWn.getHisGenerWorkFlow().getNodeID(), dtl.getFrmID(), dtl);
+			DataTable dtt = DBAccess.RunSQLReturnTable("SELECT "+specEmpFields+" From "+dtl.getPTable()+" WHERE RefPK='"+dtlRefPKVal+"'");
+			if (dtt.Rows.size() == 0)
+			{
+				throw new RuntimeException("@没有找到可接受的工作人员@没有在字段[ " + specEmpFields + " ]中指定接受人，工作无法向下发送。");
+			}
+			String str = "";
+			String empNos=",";
+			DataRow drr = null;
+			for(DataRow dr :dtt.Rows){
+				str = dr.getValue(0).toString();
+				if(str.contains(",")==true){
+					String[] strs = str.split(",");
+					for(String no : strs){
+						if(empNos.contains(","+no+",")==false){
+							empNos+=no+",";
+							drr = dt.NewRow();
+							drr.setValue(0,no);
+							dt.Rows.add(drr);
+						}
+					}
+				}else{
+					if(empNos.contains(","+str+",")==false){
+						empNos+=str+",";
+						drr = dt.NewRow();
+						drr.setValue(0,str);
+						dt.Rows.add(drr);
+					}
+				}
+			}
+			return dt;
+		}
 
 		///#endregion 按照上一个节点表单指定字段的人员处理。
+		//#region 字段是部门编号。
+		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByPreviousNodeFormDepts)
+		{
+			// 检查接受人员规则,是否符合设计要求.
+			String specEmpFields = town.getHisNode().getDeliveryParas();
+			if (DataType.IsNullOrEmpty(specEmpFields))
+				specEmpFields = "SysSendEmps";
 
+			String emps = "";
+			DataTable dtVals = null;
+
+			if (this.currWn.rptGe.getEnMap().getAttrs().contains(specEmpFields) == false)
+				throw new Exception("@您设置的接受人规则是按照表单指定的字段作为部门的编号，决定下一步的接受人员，该字段{" + specEmpFields + "}已经删除或者丢失。");
+
+			//获得数据.
+			dt = CCFormAPI.GenerPopData2022(String.valueOf(this.WorkID), specEmpFields);
+			if (dt.Rows.size() == 0)
+				throw new Exception("@没有找到可接受的工作人员@没有在字段[ " + specEmpFields + " ]中指定接受人（部门字段），工作无法向下发送。");
+
+			for (DataRow dr : dt.Rows)
+			{
+				String deptNo = dr.get(0).toString();
+				dr.setValue(0,DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Dept WHERE No='" + deptNo + "'"));
+			}
+			return dt;
+
+		}
+        //    #endregion 字段是部门编号。
+
+        //    #region 字段是权限组:
+		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByPreviousNodeFormEmpsTeam)
+		{
+
+			// 检查接受人员规则,是否符合设计要求.
+			String specEmpFields = town.getHisNode().getDeliveryParas();
+			if (DataType.IsNullOrEmpty(specEmpFields))
+				specEmpFields = "SysSendEmps";
+
+			String emps = "";
+			DataTable dtVals = null;
+
+			if (this.currWn.rptGe.getEnMap().getAttrs().contains(specEmpFields) == false)
+				throw new Exception("@您设置的接受人规则是按照表单指定的字段作为部门的编号，决定下一步的接受人员，该字段{" + specEmpFields + "}已经删除或者丢失。");
+
+			//获得数据.
+			dt = CCFormAPI.GenerPopData2022(String.valueOf(this.WorkID), specEmpFields);
+			if (dt.Rows.size() == 0)
+				throw new Exception("@没有找到可接受的工作人员@没有在字段[ " + specEmpFields + " ]中指定接受人（部门字段），工作无法向下发送。");
+
+			DataTable mydt1 = new DataTable();
+			mydt1.Columns.Add("No");
+			mydt1.Columns.Add("Name");
+
+			for (DataRow dr : dt.Rows)
+			{
+				String deptNo = dr.get(0).toString();
+				DataTable dtTemp = DBAccess.RunSQLReturnTable("SELECT FK_Emp FROM Port_TeamEmp WHERE FK_Teamp='" + deptNo + "'");
+			}
+			return dt;
+		}
+        //    #endregion 字段是部门编号。
 
 		///#region 绑定字典表。
 		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.BySFTable)
@@ -824,9 +948,9 @@ public class FindWorker
 					// = ss[0];
 					//dt.Rows.add(dr);
 				}
-				if (dt.Rows.size() == 0 && town.getHisNode().getHisWhenNoWorker() == false)
+				if (dt.Rows.size() == 0)
 				{
-					throw new RuntimeException("@输入的接受人员角色信息错误;[" + emps + "]。");
+					throw new RuntimeException("@没有找到可接受的工作人员@输入的接受人员角色信息错误;[" + emps + "]。");
 				}
 				else
 				{
@@ -841,9 +965,9 @@ public class FindWorker
 				emps = emps.replace("、", ",");
 				emps = emps.replace("@", ",");
 
-				if (DataType.IsNullOrEmpty(emps) && town.getHisNode().getHisWhenNoWorker() == false)
+				if (DataType.IsNullOrEmpty(emps))
 				{
-					throw new RuntimeException("@没有在字段[" + this.currWn.getHisWork().getEnMap().getAttrs().GetAttrByKey(specEmpFields).getDesc() + "]中指定接受人，工作无法向下发送。");
+					throw new RuntimeException("@没有找到可接受的工作人员@没有在字段[" + this.currWn.getHisWork().getEnMap().getAttrs().GetAttrByKey(specEmpFields).getDesc() + "]中指定接受人，工作无法向下发送。");
 				}
 
 				// 把它加入接受人员列表中.
@@ -880,9 +1004,9 @@ public class FindWorker
 			if (toNode.getHisDeliveryWay() == DeliveryWay.ByPreviousNodeFormStationsOnly)
 			{
 				dt = WorkFlowBuessRole.FindWorker_GetEmpsByStations(stas);
-				if (dt.Rows.size() == 0 && toNode.getHisWhenNoWorker() == false)
+				if (dt.Rows.size() == 0)
 				{
-					throw new RuntimeException("err@按照字段角色(仅按角色计算)找接受人错误,当前部门下没有您选择的角色人员.");
+					throw new RuntimeException("err@没有找到可接受的工作人员@按照字段角色(仅按角色计算)找接受人错误,当前部门下没有您选择的角色人员.");
 				}
 
 				return dt;
@@ -894,9 +1018,9 @@ public class FindWorker
 			{
 				String deptNo = getWebUser().DeptNo;
 				dt = WorkFlowBuessRole.FindWorker_GetEmpsByDeptAI(stas, deptNo);
-				if (dt.Rows.size() == 0 && toNode.getHisWhenNoWorker() == false)
+				if (dt.Rows.size() == 0)
 				{
-					throw new RuntimeException("err@按照字段角色(智能)找接受人错误,当前部门与父级部门下没有您选择的角色人员.");
+					throw new RuntimeException("err@没有找到可接受的工作人员@按照字段角色(智能)找接受人错误,当前部门与父级部门下没有您选择的角色人员.");
 				}
 				return dt;
 			}
@@ -952,17 +1076,7 @@ public class FindWorker
 			{
 				return dt;
 			}
-			else
-			{
-				if (this.town.getHisNode().getHisWhenNoWorker() == false)
-				{
-					throw new RuntimeException("@节点访问规则(" + town.getHisNode().getHisDeliveryWay().toString() + ")错误:节点(" + town.getHisNode().getNodeID() + "," + town.getHisNode().getName() + "), 按照角色与部门的交集确定接受人的范围错误，没有找到人员:SQL=" + sql);
-				}
-				else
-				{
-					return dt;
-				}
-			}
+			throw new Exception("@没有找到可接受的工作人员@节点访问规则(" + town.getHisNode().getHisDeliveryWay().toString() + ")错误:节点(" + town.getHisNode().getNodeID() + "," + town.getHisNode().getName() + "), 按照角色与部门的交集确定接受人的范围错误，没有找到人员:SQL=" + sql);
 		}
 
 		///#endregion 按部门与角色的交集计算.
@@ -987,17 +1101,8 @@ public class FindWorker
 			{
 				return dt;
 			}
-			else
-			{
-				if (this.town.getHisNode().getHisWhenNoWorker() == false)
-				{
-					throw new RuntimeException("@节点访问规则(" + town.getHisNode().getHisDeliveryWay().toString() + ")错误:节点(" + town.getHisNode().getNodeID() + "," + town.getHisNode().getName() + "), 按照角色与部门的交集确定接受人的范围错误，没有找到人员:SQL=" + sql);
-				}
-				else
-				{
-					return dt;
-				}
-			}
+			throw new Exception("@没有找到可接受的工作人员@节点访问规则(" + town.getHisNode().getHisDeliveryWay().toString() + ")错误:节点(" + town.getHisNode().getNodeID() + "," + town.getHisNode().getName() + "), 按照角色与部门的交集确定接受人的范围错误，没有找到人员:SQL=" + sql);
+
 		}
 
 		///#endregion 按部门与角色的交集计算.
@@ -1015,13 +1120,8 @@ public class FindWorker
 
 			if (dt.Rows.size() > 0)
 				return dt;
-			else
-			{
-				if (this.town.getHisNode().getHisWhenNoWorker() == false)
-					throw new Exception("@节点访问规则(" + town.getHisNode().getHisDeliveryWay().toString() + ")错误:节点(" + town.getHisNode().getNodeID() + "," + town.getHisNode().getName() + "), 按照角色与部门的交集确定接受人的范围错误，没有找到人员");
-				else
-					return dt;
-			}
+			throw new Exception("@没有找到可接受的工作人员@节点访问规则(" + town.getHisNode().getHisDeliveryWay().toString() + ")错误:节点(" + town.getHisNode().getNodeID() + "," + town.getHisNode().getName() + "), 按照角色与部门的交集确定接受人的范围错误，没有找到人员");
+
 		}
 		///#region 判断节点部门里面是否设置了部门，如果设置了就按照它的部门处理。
 		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByDept)
@@ -1030,9 +1130,9 @@ public class FindWorker
 			ps.Add("FK_Node", this.town.getHisNode().getNodeID());
 			ps.SQL = "SELECT A.No,A.Name FROM Port_Emp A,Port_DeptEmp B WHERE A.No=B.FK_Emp AND B.FK_Dept IN(SELECT FK_dept FROM WF_NodeDept WHERE FK_Node =" + dbStr + "FK_Node)";
 			dt = DBAccess.RunSQLReturnTable(ps);
-			if (dt.Rows.size() == 0 && town.getHisNode().getHisWhenNoWorker() == false)
+			if (dt.Rows.size() == 0)
 			{
-				throw new RuntimeException("err@按照 [按绑定的部门计算] 计算接收人的时候出现错误，没有找到人，请检查节点绑定的部门下的人员.");
+				throw new Exception("err@没有找到可接受的工作人员@按照 [按绑定的部门计算] 计算接收人的时候出现错误，没有找到人，请检查节点绑定的部门下的人员.");
 			}
 			return dt;
 		}
@@ -1050,15 +1150,8 @@ public class FindWorker
 			{
 				return dt;
 			}
+			throw new Exception("@没有找到可接受的工作人员@节点访问规则错误:节点(" + town.getHisNode().getNodeID() + "," + town.getHisNode().getName() + "), 仅按用户组计算，没有找到人员:SQL=" + sql);
 
-			if (this.town.getHisNode().getHisWhenNoWorker() == false)
-			{
-				throw new RuntimeException("@节点访问规则错误:节点(" + town.getHisNode().getNodeID() + "," + town.getHisNode().getName() + "), 仅按用户组计算，没有找到人员:SQL=" + sql);
-			}
-			else
-			{
-				return dt; //可能处理跳转,在没有处理人的情况下.
-			}
 		}
 		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByTeamOrgOnly)
 		{
@@ -1069,12 +1162,7 @@ public class FindWorker
 				return dt;
 			}
 
-			if (this.town.getHisNode().getHisWhenNoWorker() == false)
-			{
-				throw new RuntimeException("@节点访问规则错误:节点(" + town.getHisNode().getNodeID() + "," + town.getHisNode().getName() + "), 仅按用户组计算，没有找到人员:SQL=" + sql);
-			}
-
-			return dt; //可能处理跳转,在没有处理人的情况下.
+			throw new Exception("@没有找到可接受的工作人员@节点访问规则错误:节点(" + town.getHisNode().getNodeID() + "," + town.getHisNode().getName() + "), 仅按用户组计算，没有找到人员:SQL=" + sql);
 		}
 
 		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByTeamDeptOnly)
@@ -1085,13 +1173,7 @@ public class FindWorker
 			{
 				return dt;
 			}
-
-			if (this.town.getHisNode().getHisWhenNoWorker() == false)
-			{
-				throw new RuntimeException("@节点访问规则错误 ByTeamDeptOnly :节点(" + town.getHisNode().getNodeID() + "," + town.getHisNode().getName() + "), 仅按用户组计算，没有找到人员:SQL=" + sql);
-			}
-
-			return dt; //可能处理跳转,在没有处理人的情况下.
+			throw new Exception("@没有找到可接受的工作人员@节点访问规则错误:节点(" + town.getHisNode().getNodeID() + "," + town.getHisNode().getName() + "), 仅按用户组计算，没有找到人员:SQL=" + sql);
 		}
 
 		///#endregion
@@ -1113,6 +1195,8 @@ public class FindWorker
 				{
 					DataTable dtEmps = new DataTable(); //定义容器.
 					dtEmps.Columns.Add("EmpNo");
+					String empNos = "";
+					String curEmpNo = "";
 					while (true)
 					{
 						String mysql = " SELECT DISTINCT(FK_Emp) FROM Port_DeptEmpStation A,WF_NodeStation B WHERE A.FK_Station=B.FK_Station AND B.FK_Node=" + nd.getNodeID() + " AND A.FK_Dept='" + deptNo + "'";
@@ -1120,9 +1204,13 @@ public class FindWorker
 						//插入里面去.
 						for (DataRow dr : dt.Rows)
 						{
-							DataRow mydr = dtEmps.NewRow();
-							mydr.setValue(0, dr.getValue(0));
-							dtEmps.Rows.add(mydr);
+							curEmpNo = dr.getValue(0).toString();
+							if(empNos.contains(curEmpNo+",") == false){
+								DataRow mydr = dtEmps.NewRow();
+								mydr.setValue(0, dr.getValue(0));
+								dtEmps.Rows.add(mydr);
+								empNos+=curEmpNo+",";
+							}
 						}
 						//找到上一级部门.
 						deptNo = DBAccess.RunSQLReturnStringIsNull("SELECT ParentNo FROM Port_Dept WHERE No='" + deptNo + "'", null);
@@ -1193,9 +1281,9 @@ public class FindWorker
 			//获得两个的交集.
 			String mysql1 = " SELECT FK_Emp FROM Port_DeptEmpStation WHERE FK_Station IN(" + sqlStations + ") AND FK_Dept IN (" + sqlDepts + ")";
 			dt = DBAccess.RunSQLReturnTable(mysql1);
-			if (dt.Rows.size() == 0 && town.getHisNode().getHisWhenNoWorker() == false)
+			if (dt.Rows.size() == 0)
 			{
-				throw new RuntimeException("err@到达节点[" + this.town.getHisNode().getName() + "],接受人规则是[按照指定的部门集合与节点设置角色交集计算],没有获得接受人.");
+				throw new RuntimeException("err@没有找到可接受的工作人员@到达节点[" + this.town.getHisNode().getName() + "],接受人规则是[按照指定的部门集合与节点设置角色交集计算],没有获得接受人.");
 			}
 			return dt;
 		}
@@ -1273,14 +1361,7 @@ public class FindWorker
 			{
 				return dt;
 			}
-
-			if (this.town.getHisNode().getHisWhenNoWorker() == false)
-			{
-				//   throw new Exception("@节点访问规则错误:节点(" + town.getHisNode().NodeID + "," + town.getHisNode().getName() +"), 仅按角色计算，没有找到人员:SQL=" + ps.getSQLNoPara());
-				throw new RuntimeException("@节点访问规则错误:流程[" + town.getHisNode().getFlowName() + "]节点[" + town.getHisNode().getNodeID() + "," + town.getHisNode().getName() + "], 仅按角色计算，没有找到人员。");
-			}
-
-			return dt; //可能处理跳转,在没有处理人的情况下.
+			throw new Exception("@没有找到可接受的工作人员@节点访问规则错误:流程[" + town.getHisNode().getFlowName() + "]节点[" + town.getHisNode().getNodeID() + "," + town.getHisNode().getName() + "], 仅按角色计算，没有找到人员。");
 		}
 
 		///#endregion
@@ -1388,7 +1469,8 @@ public class FindWorker
 			if (DataType.IsNullOrEmpty(attrVal) == true)
 				throw new Exception("err@节点[" + town.getHisNode().getName() + "]接收人规则配置[ByFromAttrToEmp]错误:配置字段[" + attrKey + "]值为空.");
 
-			String[] fromto = town.getHisNode().getDeliveryParas().split(";");
+			//String[] fromto = town.getHisNode().getDeliveryParas().split(";");
+			String[] fromto = town.getHisNode().getDeliveryParas().split("@");
 			String defUser = "";
 			for (String str : fromto)
 			{
@@ -1723,30 +1805,35 @@ public class FindWorker
 			for(DataRow dr : staDT.Rows){
 				stas+=dr.getValue(0)+",";
 			}
-			String deptNo = empDept;
+			String[] deptNos = empDept.split("[,]", -1);
 			String[] temps = stas.split("[,]", -1);
-			for (String str : temps)
-			{
-				if(DataType.IsNullOrEmpty(str))
+			for(String deptNo : deptNos){
+				if(DataType.IsNullOrEmpty(deptNo)==true)
 					continue;
-				//求一个角色下的人员.
-				DataTable mydt1 = WorkFlowBuessRole.FindWorker_GetEmpsByDeptAI(str, deptNo);
-
-				//如果是严谨模式.
-				if (toNode.getDeliveryStationReqEmpsWay() == 1 && mydt1.Rows.size() == 0)
+				for (String str : temps)
 				{
-					Station st = new Station(str);
-					throw new RuntimeException("@角色[" + st.getName() +"]下，没有找到人不能发送下去，请检查组织结构是否完整。");
-				}
+					if(DataType.IsNullOrEmpty(str))
+						continue;
+					//求一个角色下的人员.
+					DataTable mydt1 = WorkFlowBuessRole.FindWorker_GetEmpsByDeptAI(str, deptNo);
 
-				//累加.
-				for (DataRow dr : mydt1.Rows)
-				{
-					DataRow mydr = dt.NewRow();
-					mydr.setValue(0, dr.getValue(0).toString());
-					dt.Rows.add(mydr);
+					//如果是严谨模式.
+					if (toNode.getDeliveryStationReqEmpsWay() == 1 && mydt1.Rows.size() == 0)
+					{
+						Station st = new Station(str);
+						throw new RuntimeException("@角色[" + st.getName() +"]下，没有找到人不能发送下去，请检查组织结构是否完整。");
+					}
+
+					//累加.
+					for (DataRow dr : mydt1.Rows)
+					{
+						DataRow mydr = dt.NewRow();
+						mydr.setValue(0, dr.getValue(0).toString());
+						dt.Rows.add(mydr);
+					}
 				}
 			}
+
 			if(dt.Rows.size()>0)
 				return dt;
 		}
@@ -1764,12 +1851,12 @@ public class FindWorker
 			ps.Add("FK_Dept", empDept);
 
 			dt = DBAccess.RunSQLReturnTable(ps);
-			if (dt.Rows.size() == 0 && town.getHisNode().getHisWhenNoWorker() == false)
+			if (dt.Rows.size() == 0)
 			{
 				NodeStations nextStations = town.getHisNode().getNodeStations();
 				if (nextStations.size() == 0)
 				{
-					throw new RuntimeException("@节点没有角色:" + town.getHisNode().getNodeID() + "  " + town.getHisNode().getName());
+					throw new RuntimeException("@没有找到可接受的工作人员@节点没有角色:" + town.getHisNode().getNodeID() + "  " + town.getHisNode().getName());
 				}
 			}
 			else
@@ -1850,7 +1937,47 @@ public class FindWorker
 				continue;
 			}
 		}
+//向下级寻找.
+		if (StationFindWay == 2)
+		{
+			//nowDeptID = empDept.Clone() as string;
+			Object tempVar2 = empDept;
+			nowDeptID = tempVar2 instanceof String ? (String)tempVar2 : null;
 
+
+			//找下级1，2,3 级.
+			Depts subDepts = new Depts();
+			subDepts.Retrieve("ParentNo", nowDeptID); //1级子部门集合.
+			for (Dept sbDept : subDepts.ToJavaList())
+			{
+				//该部门下的所有子部门是否有人员.
+				DataTable mydtTemp = Func_GenerWorkerList_SpecDept_SameLevel(sbDept.getNo(), empNo);
+				if (mydtTemp.Rows.size() != 0)
+					return mydtTemp;
+
+				//找下级1，2级.
+				Depts subSubDepts = new Depts();
+				subSubDepts.Retrieve("ParentNo", sbDept.getNo());
+				for (Dept subSubDept : subSubDepts.ToJavaList())  //2级子部门集合.
+				{
+					//该部门下的所有子部门是否有人员.
+					DataTable mydtTemp1 = Func_GenerWorkerList_SpecDept_SameLevel(subSubDept.getNo(), empNo);
+					if (mydtTemp1.Rows.size() != 0)
+						return mydtTemp1;
+
+					//找下级1，2级.
+					Depts sub3Depts = new Depts();
+					sub3Depts.Retrieve("ParentNo", subSubDept.getNo());
+					for (Dept sub3Dept : sub3Depts.ToJavaList())  //3级子部门集合.
+					{
+						//该部门下的所有子部门是否有人员.
+						DataTable mydtTemp2 = Func_GenerWorkerList_SpecDept_SameLevel(sub3Dept.getNo(), empNo);
+						if (mydtTemp2.Rows.size() != 0)
+							return mydtTemp2;
+					}
+				}
+			}
+		}
 		/*如果向上找没有找到，就考虑从本级部门上向下找。只找一级下级的平级 */
 		Object tempVar3 = empDept;
 		nowDeptID = tempVar3 instanceof String ? (String)tempVar3 : null;
@@ -1871,17 +1998,8 @@ public class FindWorker
 			{
 				return dt;
 			}
-			if (this.town.getHisNode().getHisWhenNoWorker() == false)
-			{
-				throw new RuntimeException("@按角色智能计算没有找到(" + town.getHisNode().getName() + ")接受人 @当前工作人员:" + getWebUser().getNo() + ",名称:" + getWebUser().getName() +" , 部门编号:" + getWebUser().getDeptNo() + " 部门名称：" + getWebUser().DeptName);
-			}
 
-			if (dt.Rows.size() == 0)
-			{
-				mydt = new DataTable();
-				mydt.Columns.Add(new DataColumn("No", String.class));
-				mydt.Columns.Add(new DataColumn("Name", String.class));
-			}
+			throw new Exception("@没有找到可接受的工作人员@按角色智能计算没有找到(" + town.getHisNode().getName() + ")接受人 @当前工作人员:" + getWebUser().getNo() + ",名称:" + getWebUser().getName() +" , 部门编号:" + getWebUser().getDeptNo() + " 部门名称：" + getWebUser().DeptName);
 		}
 
 		return mydt;
@@ -2404,8 +2522,18 @@ public class FindWorker
 			ps.Add("FK_Node",  Integer.parseInt(sfVal));
 
 			DataTable dt = DBAccess.RunSQLReturnTable(ps);
-			if (dt.Rows.size() == 0)
-				throw new Exception("err@不符合常理，没有找到数据，到达节点[" + this.town.getHisNode().getNodeID() + "," + town.getHisNode().getName() +"]");
+			if (dt.Rows.size() == 0) {
+				//如果启用了计算未来处理人
+				if(currWn.getHisNode().getHisFlow().getItIsFullSA() == true){
+					String sql = "SELECT FK_Emp,FK_Dept FROM WF_SelectAccper WHERE FK_Node=" + Integer.parseInt(sfVal) + "  AND WorkID=" + this.WorkID;
+					dt = DBAccess.RunSQLReturnTable(sql);
+					if (dt.Rows.size() == 0) {
+						throw new Exception("err@不符合常理，没有找到数据，到达节点[" + this.town.getHisNode().getNodeID() + "," + town.getHisNode().getName() + "]");
+					}
+				}else {
+					throw new Exception("err@不符合常理，没有找到数据，到达节点[" + this.town.getHisNode().getNodeID() + "," + town.getHisNode().getName() + "]");
+				}
+			}
 			ht.put("EmpNo", dt.Rows.get(0).getValue(0).toString());
 			ht.put("DeptNo", dt.Rows.get(0).getValue(1).toString());
 		}
@@ -2501,8 +2629,9 @@ public class FindWorker
 		String depts = "";
 		for (DataRow dr : dtDepts.Rows)
 		{
-//			depts += dr.get(0).toString() + ",";
-			depts += dr.get("FK_Dept").toString() + ",";
+			//depts += dr.get("FK_Dept").toString() + ",";
+			depts += dr.getValue(0).toString() + ",";
+
 		}
 		depts = bp.port.Glo.GenerWhereInSQL(depts);
 
@@ -2524,10 +2653,9 @@ public class FindWorker
 		dt.Columns.Add("Name");
 
 		String depts = "";
-		for (DataRow dr : dtDepts.Rows)
-		{
+		for (DataRow dr : dtDepts.Rows) {
 //			depts += dr.get(0).toString() + ",";
-			depts += dr.get("FK_Dept").toString() + ",";
+			depts += dr.getValue(0).toString() + ",";
 		}
 		depts = bp.port.Glo.GenerWhereInSQL(depts);
 
@@ -2741,6 +2869,10 @@ public class FindWorker
 		return dt;
 	}
 	public final DataTable DoIt(Flow fl, WorkNode currWn, WorkNode toWn) throws Exception {
+		return DoIt(fl, currWn, toWn,false);
+	}
+
+	public final DataTable DoIt(Flow fl, WorkNode currWn, WorkNode toWn,boolean isFromFullSA) throws Exception {
 		// 给变量赋值.
 		this.fl = fl;
 		this.currWn = currWn;
@@ -2761,10 +2893,42 @@ public class FindWorker
 			return mydt;
 		}
 
-		//如果到达的节点是按照workflow的模式。
+			//如果到达的节点是按照workflow的模式。
 		if (toWn.getHisNode().getHisDeliveryWay() != DeliveryWay.ByCCFlowBPM)
 		{
-			DataTable re_dt = this.FindByWorkFlowModel();
+			DataTable re_dt = null;//this.FindByWorkFlowModel();
+			boolean isOpenSelecter = toWn.getHisNode().GetParaBoolen("IsOpenSelecter");
+			try
+			{
+				re_dt = this.FindByWorkFlowModel();
+			}
+			catch(Exception ex)
+			{
+				String msg = ex.getMessage();
+				String backMsg = msg.replace("@没有找到可接受的工作人员@","@");
+				if (isFromFullSA)
+				{
+					if (msg.contains("@没有找到可接受的工作人员") == true && town.getHisNode().getHisWhenNoWorker() == true)
+					{
+						re_dt = new DataTable();
+						return re_dt;
+					}
+					throw new Exception(backMsg);
+				}
+
+
+				if (msg.contains("@没有找到可接受的工作人员") == true)
+				{
+					if(isOpenSelecter == true)
+						throw new Exception("url@./WorkOpt/AccepterOfGener.htm?FK_Flow=" + toWn.getHisNode().getFlowNo() + "&FK_Node=" + this.currWn.getHisNode().getNodeID() + "&ToNode=" + toWn.getHisNode().getNodeID() + "&WorkID=" + this.WorkID + "&PageName=AccepterOfGener");
+					if(town.getHisNode().getHisWhenNoWorker() == true)
+					{
+						re_dt = new DataTable();
+						return re_dt;
+					}
+				}
+				throw new Exception(backMsg);
+			}
 			if (re_dt.Rows.size() == 1)
 			{
 				return re_dt; //如果只有一个人，就直接返回，就不处理了。

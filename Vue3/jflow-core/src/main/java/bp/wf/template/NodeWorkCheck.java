@@ -348,7 +348,7 @@ public class NodeWorkCheck extends Entity
 		map.AddDDLSysEnum(NodeWorkCheckAttr.FWCType, FWCType.Check.getValue(), "审核组件", true, true, NodeWorkCheckAttr.FWCType, "@0=审核组件@1=日志组件@2=周报组件@3=月报组件");
 
 		//增加.
-		map.AddTBInt("FWCShowModel", 0, "工作模式", false, false);
+		map.AddTBInt("FWCShowModel", 2, "工作模式", false, false);
 		map.AddTBInt("FWCTimeModel", 0, "时序模式", true, false);
 		map.SetHelperAlert("FWCTimeModel", "0为倒序，1为正序。"); //使用alert的方式显示帮助信息.
 
@@ -394,7 +394,7 @@ public class NodeWorkCheck extends Entity
 
 			///#region 外观设置.
 		map.AddGroupAttr("外观设置", "");
-		map.AddDDLSysEnum(NodeWorkCheckAttr.FWCShowModel, FrmWorkShowModel.Free.getValue(), "显示方式", true, true, NodeWorkCheckAttr.FWCShowModel, "@0=表格方式@1=自由模式"); //此属性暂时没有用.
+		map.AddDDLSysEnum(NodeWorkCheckAttr.FWCShowModel, FrmWorkShowModel.TrackTime.getValue(), "显示方式", true, true, NodeWorkCheckAttr.FWCShowModel, "@0=表格方式@1=自由模式@2=轨迹时间轴模式"); //此属性暂时没有用.
 		//协作模式下审核人显示顺序. add for yantai zongheng.
 		map.AddDDLSysEnum(NodeWorkCheckAttr.FWCOrderModel, 0, "协作模式下操作员显示顺序", true, true, NodeWorkCheckAttr.FWCOrderModel, "@0=按审批时间先后排序@1=按照接受人员列表先后顺序(官职大小)");
 		//for tianye , 多人审核的时候，不让其看到其他人的意见.

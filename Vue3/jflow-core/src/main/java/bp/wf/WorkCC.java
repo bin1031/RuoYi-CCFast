@@ -8,7 +8,7 @@ import bp.wf.template.*;
 import bp.difference.*;
 import java.util.*;
 
-/** 
+/**
  抄送工作逻辑
 */
 public class WorkCC
@@ -33,7 +33,7 @@ public class WorkCC
 
 	public WorkNode currWN = null;
 	public long WorkID = 0;
-	/** 
+	/**
 	 构造WorkCC
 	 @param webUser
 	*/
@@ -43,13 +43,17 @@ public class WorkCC
 		this.WorkID =this.currWN.getWorkID();
 		this.setWebUser(webUser);
 	}
-	/** 
+	/**
 	 执行抄送.
 	*/
 	public final void DoCC(String type) throws Exception {
+		Node nd = currWN.getHisNode();
+		Node curND = currWN.getSkipNode();
+		if(curND!=null && nd.getNodeID()!=curND.getNodeID())
+			nd = curND;
 		//查询出来到达的抄送节点.
 		Directions dirs = new Directions();
-		dirs.Retrieve(DirectionAttr.Node, currWN.getHisNode().getNodeID(), DirectionAttr.NodeType, NodeType.CCNode.getValue(), DirectionAttr.Idx);
+		dirs.Retrieve(DirectionAttr.Node, nd.getNodeID(), DirectionAttr.NodeType, NodeType.CCNode.getValue(), DirectionAttr.Idx);
 		if (dirs.size() == 0)
 		{
 			return; //如果没有抄送节点，就不处理.
@@ -60,7 +64,7 @@ public class WorkCC
 		for (Direction dir : dirs.ToJavaList())
 		{
 			Conds conds = new Conds();
-			int i = conds.Retrieve(CondAttr.FK_Node, currWN.getHisNode().getNodeID(), CondAttr.ToNodeID, dir.getToNode(), CondAttr.CondType, CondType.Dir.getValue(), CondAttr.Idx);
+			int i = conds.Retrieve(CondAttr.FK_Node, nd.getNodeID(), CondAttr.ToNodeID, dir.getToNode(), CondAttr.CondType, CondType.Dir.getValue(), CondAttr.Idx);
 
 			//判断是否通过.
 			if (i == 0 || conds.GenerResult(currWN.rptGe, this.getWebUser()) == true)
@@ -119,7 +123,7 @@ public class WorkCC
 						if (dt.Columns.size()== 2)
 						{
 							mydr.setValue(1, dr.getValue(1).toString()); //EmpName
-							empNames+=mydr.getValue(1)+",";
+							//empNames+=mydr.getValue(1)+",";
 							cctoEmps+=mydr.getValue(1)+",";
 						}
 
@@ -132,8 +136,23 @@ public class WorkCC
 					}
 				}
 			}
-			if(type.equals("WorkNode") ){
-				Glo.AddToTrack(ActionType.CC, currWN.getHisNode().getFlowNo(), this.WorkID, 0, currWN.getHisNode().getNodeID(), currWN.getHisNode().getName(), WebUser.getNo(), WebUser.getName(), myCCNode.getNodeID(), myCCNode.getName(), emps, cctoEmps, "来自" + WebUser.getName() + "的抄送", null);
+			if(type.equals("WorkNode") && DataType.IsNullOrEmpty(emps) == false)
+			{
+				emps = emps.substring(0,emps.length()-1);
+				emps = "'"+emps.replace(",","','")+"'";
+				String sql = "SELECT GROUP_CONCAT(Name) FROM Port_Emp WHERE No IN("+emps+")";
+				if(SystemConfig.getAppCenterDBType() == DBType.MSSQL){
+					sql=" SELECT Names=STUFF((Select ','+Name FROM Port_Emp WHERE No In("+emps+") FOR xml path('')),1,1,'' )";
+				}
+				if(SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.DM  ||  SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle){
+					sql=" SELECT WM_CONCAT(TO_CHAR(Name) ) FROM Port_Emp WHERE No In("+emps+")";
+				}
+				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB){
+					sql="SELECT string_agg(name,',') FROM Port_Emp WHERE No IN("+emps+")";
+				}
+				cctoEmps = DBAccess.RunSQLReturnString(sql);
+				empNames+=cctoEmps;
+				Glo.AddToTrack(ActionType.CC, nd.getFlowNo(), this.WorkID, 0, currWN.getHisNode().getNodeID(), currWN.getHisNode().getName(), WebUser.getNo(), WebUser.getName(), myCCNode.getNodeID(), myCCNode.getName(), emps, cctoEmps, "来自" + WebUser.getName() + "的抄送", null);
 			}
 		}
 
@@ -144,8 +163,8 @@ public class WorkCC
 
 		String title = this.currWN.getHisGenerWorkFlow().getTitle();
 		long workID = this.currWN.getWorkID();
-		int nodeIDMain = this.currWN.getHisNode().getNodeID(); //节点ID.
-		String nodeMainName = this.currWN.getHisNode().getName(); //节点ID.
+		int nodeIDMain = nd.getNodeID(); //节点ID.
+		String nodeMainName = nd.getName(); //节点ID.
 		String sqls = "";
 
 		DBAccess.RunSQL("DELETE FROM WF_CCList WHERE WorkID=" + workID + " AND NodeIDWork=" + nodeIDMain);
@@ -161,11 +180,11 @@ public class WorkCC
 			//判断MyPK是否已经存在....
 			if (DBAccess.RunSQLReturnValInt("SELECT COUNT(*) FROM WF_CCList WHERE MyPK = '" + mypk + "'") > 0)
 				continue;
-			sqls += "@ INSERT INTO WF_CCList (MyPK,WorkID,CCTo,NodeIDWork,FlowNo,Title,RDT,NodeIDCC,NodeIDCCName,InEmpWorks) ";
-			sqls += " VALUES ('" + mypk + "'," + workID + ",'" + empNo + "'," + nodeIDMain + ",'" + flowNo + "','" + title + "','" + DataType.getCurrentDateTime() + "',"+ nodeID+",'"+nodeName+"',"+InEmpWorks+")";
+			sqls += "@ INSERT INTO WF_CCList (MyPK,WorkID,FID,CCTo,NodeIDWork,FlowNo,Title,RDT,NodeIDCC,NodeIDCCName,InEmpWorks) ";
+			sqls += " VALUES ('" + mypk + "'," + workID + ","+fid+",'" + empNo + "'," + nodeIDMain + ",'" + flowNo + "','" + title + "','" + DataType.getCurrentDateTime() + "',"+ nodeID+",'"+nodeName+"',"+InEmpWorks+")";
 
 
-			Dev2Interface.Port_SendMsg(empNo, "抄送:"+title, "CC" +this.currWN.getHisNode().getNodeID() + "_" + workID + "_", SMSMsgType.CC, "CC", this.currWN.getHisNode().getFlowNo(), this.currWN.getHisNode().getNodeID(), workID, 0, null);
+			Dev2Interface.Port_SendMsg(empNo, "抄送:"+title, "CC" +nd.getNodeID() + "_" + workID + "_", SMSMsgType.CC, "CC", nd.getFlowNo(), nd.getNodeID(), workID, 0, null);
 
 
 		}
@@ -196,6 +215,8 @@ public class WorkCC
 				updateSQL += " WHERE emp.No = CCTo AND dept.No = emp.FK_Dept AND wf_cclist.WorkID = " + workID;
 				break;
 			case Oracle:
+			case DM:
+			case GBASE8CByOracle:
 				updateSQL = "UPDATE WF_CCList E SET (CCToName,DeptNo,DeptName)=(SELECT U.Name,U.FK_Dept,D.Name FROM Port_Emp U,Port_Dept D WHERE E.CCTo=U.No AND U.FK_Dept=D.No) WHERE E.WorkID = " + workID;
 				break;
 			default:
@@ -208,13 +229,13 @@ public class WorkCC
 		}
 
 	}
-	/** 
+	/**
 	 获得人员
-	 
+
 	 @param rol
 	 @param rpt
 	 @param workid
-	 @return 
+	 @return
 	 @exception Exception
 	*/
 	public final DataTable GenerCCers(CCRole rol, Entity rpt, long workid) throws Exception {
@@ -231,8 +252,14 @@ public class WorkCC
 			WorkNode toWn = new WorkNode(this.currWN.getHisWork(), toNode);
 
 			FindWorker fw = new FindWorker();
-			DataTable mydt1 = fw.DoIt(this.currWN.getHisFlow(), this.currWN, toWn);
-			return mydt1;
+			try{
+				DataTable mydt1 = fw.DoIt(this.currWN.getHisFlow(), this.currWN, toWn);
+				return mydt1;
+			}catch(Exception e){
+				return mydt;
+			}
+
+
 
 		}
 
@@ -301,6 +328,10 @@ public class WorkCC
 			}
 
 			if (rol.getCCStaWay() == bp.wf.CCStaWay.StationAndDept) {
+				if(DataType.IsNullOrEmpty(rol.getEnIDs()))
+					throw new RuntimeException("err@自动抄送，按照角色与部门的交集计算，没有配置角色信息");
+				if(DataType.IsNullOrEmpty(rol.getEnDeptIDs()))
+					throw new RuntimeException("err@自动抄送，按照角色与部门的交集计算，没有配置部门信息");
 				sql = "SELECT " + bp.sys.base.Glo.getUserNo() + ",Name FROM Port_Emp A, Port_DeptEmpStation B  WHERE A.No= B.FK_Emp AND B.FK_Station IN (" + rol.getEnIDs() + ") AND B.FK_Dept IN(" + rol.getEnDeptIDs() + ")";
 				mydt = DBAccess.RunSQLReturnTable(sql);
 				for (DataRow mydr : mydt.Rows) {
@@ -376,17 +407,27 @@ public class WorkCC
 			}
 
 			String[] attrs = rol.getEnIDs().replace("'", "").split("[,]", -1);
+			String ccemps = ",";
 			for (String attr : attrs) {
 				String emps1 = rpt.GetValStrByKey(attr);
-				sql = "SELECT No,Name FROM Port_Emp WHERE No IN (" + bp.da.DataType.DealFromatSQLWhereIn(emps1) + ")";
-				dt = DBAccess.RunSQLReturnTable(sql);
-				if (dt.Rows.size() == 0) {
-					//获得数据.
-					dt = CCFormAPI.GenerPopData2022(String.valueOf(this.WorkID), emps1);
-//					if (dt.Rows.size() == 0) {
-//						throw new RuntimeException("@没有在字段[ " + emps1 + " ]中指定抄送人员，抄送工作无法向下发送。");
-//					}
+				if(DataType.IsNullOrEmpty(emps1)==false){
+					sql = "SELECT No,Name FROM Port_Emp WHERE No IN (" + bp.da.DataType.DealFromatSQLWhereIn(emps1) + ")";
+					DataTable dtVals = DBAccess.RunSQLReturnTable(sql);
+					if (dtVals.Rows.size() == 0)
+						dtVals = CCFormAPI.GenerPopData2022(String.valueOf(this.WorkID), emps1);
+					String empNo = "";
+					for(DataRow drr : dtVals.Rows){
+						empNo = drr.getValue(0).toString();
+						if (ccemps.contains("," + empNo + ","))
+							continue;
+						ccemps += empNo + ",";
+						DataRow dr = dt.NewRow();
+						dr.setValue("No",empNo);
+						dr.setValue("Name",drr.getValue(1).toString());
+						dt.Rows.add(dr);
+					}
 				}
+
 			}
 			return dt;
 		}

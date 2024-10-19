@@ -2,6 +2,7 @@ package bp.wf;
 
 import bp.da.*;
 import bp.en.*;
+import bp.tools.SnowflakeIdGenerator;
 
 /**
  轨迹
@@ -140,6 +141,17 @@ public class Track extends bp.en.Entity
 	 {
 		this.SetValByKey(TrackAttr.ActionType, value.getValue());
 	}
+
+	/**
+	 * 排序
+	 */
+//	public final int getIdx() {
+//		return this.GetValIntByKey(TrackAttr.Idx);
+//	}
+//	public final void setIdx(int idx)  throws Exception
+//	{
+//		this.SetValByKey(TrackAttr.Idx, idx);
+//	}
 	/**
 	 获取动作文本
 
@@ -213,7 +225,7 @@ public class Track extends bp.en.Entity
 			case GovDoc:
 				return "公文";
 			default:
-				return "信息" + at.toString();
+				return "信息" + at;
 		}
 	}
 	/**
@@ -316,17 +328,14 @@ public class Track extends bp.en.Entity
 		}
 
 		Map map = new Map("WF_Track", "轨迹表");
-
-
-			///#region 字段
-			//增加一个自动增长的列.
+		// #region 字段
+		// 增加一个自动增长的列.
 		map.AddTBIntPK(TrackAttr.MyPK, 0, "MyPK", true, false);
-
 		map.AddTBInt(TrackAttr.ActionType, 0, "类型", true, false);
 		map.AddTBString(TrackAttr.ActionTypeText, null, "类型(名称)", true, false, 0, 30, 100);
 		map.AddTBInt(TrackAttr.FID, 0, "流程ID", true, false);
 		map.AddTBInt(TrackAttr.WorkID, 0, "工作ID", true, false);
-			//  map.AddTBInt(TrackAttr.CWorkID, 0, "CWorkID", true, false);
+		//  map.AddTBInt(TrackAttr.CWorkID, 0, "CWorkID", true, false);
 
 		map.AddTBInt(TrackAttr.NDFrom, 0, "从节点", true, false);
 		map.AddTBString(TrackAttr.NDFromT, null, "从节点(名称)", true, false, 0, 300, 100);
@@ -346,9 +355,7 @@ public class Track extends bp.en.Entity
 		map.AddTBStringDoc(TrackAttr.NodeData, null, "节点数据(日志信息)", true, false);
 		map.AddTBString(TrackAttr.Tag, null, "参数", true, false, 0, 300, 3000);
 		map.AddTBString(TrackAttr.Exer, null, "执行人", true, false, 0, 200, 100);
-			//   map.AddTBString(TrackAttr.InnerKey, null, "内部的Key,用于防止插入重复", true, false, 0, 200, 100);
-
-			///#endregion 字段
+		///#endregion 字段
 
 		this.set_enMap(map);
 		return this.get_enMap();
@@ -381,7 +388,7 @@ public class Track extends bp.en.Entity
 	*/
 	public static void CreateOrRepairTrackTable(String fk_flow) throws Exception {
 		String ptable = "ND" + Integer.parseInt(fk_flow) + "Track";
-		if (DBAccess.IsExitsObject(ptable) == true)
+		if (DBAccess.IsExitsObject(ptable))
 		{
 			return;
 		}
@@ -399,6 +406,8 @@ public class Track extends bp.en.Entity
 			tk.CheckPhysicsTable();
 			// 删除主键.
 			DBAccess.DropTablePK("WF_Track");
+			// 修改主键为bigint
+			DBAccess.AlterColumnToBigInt("WF_Track", "MyPK");
 		}
 		catch (RuntimeException ex)
 		{
@@ -413,17 +422,6 @@ public class Track extends bp.en.Entity
 				break;
 			case Informix:
 				sqlRename = "RENAME TABLE WF_Track TO " + ptable;
-				break;
-			case Oracle:
-			case PostgreSQL:
-			case UX:
-			case KingBaseR3:
-			case KingBaseR6:
-			case HGDB:
-				sqlRename = "ALTER TABLE WF_Track RENAME to " + ptable;
-				break;
-			case MySQL:
-				sqlRename = "ALTER TABLE WF_Track RENAME to " + ptable;
 				break;
 			default:
 				sqlRename = "ALTER TABLE WF_Track RENAME to " + ptable;
@@ -446,26 +444,25 @@ public class Track extends bp.en.Entity
 		String dbstr = bp.difference.SystemConfig.getAppCenterDBVarStr();
 		String sql = "INSERT INTO " + ptable;
 		sql += "(";
-		sql += "" + TrackAttr.MyPK + ",";
-		sql += "" + TrackAttr.ActionType + ",";
-		sql += "" + TrackAttr.ActionTypeText + ",";
-		sql += "" + TrackAttr.FID + ",";
-		sql += "" + TrackAttr.WorkID + ",";
-		sql += "" + TrackAttr.NDFrom + ",";
-		sql += "" + TrackAttr.NDFromT + ",";
-		sql += "" + TrackAttr.NDTo + ",";
-		sql += "" + TrackAttr.NDToT + ",";
-		sql += "" + TrackAttr.EmpFrom + ",";
-		sql += "" + TrackAttr.EmpFromT + ",";
-		sql += "" + TrackAttr.EmpTo + ",";
-		sql += "" + TrackAttr.EmpToT + ",";
-		sql += "" + TrackAttr.RDT + ",";
-		sql += "" + TrackAttr.WorkTimeSpan + ",";
-		sql += "" + TrackAttr.Msg + ",";
-		sql += "" + TrackAttr.NodeData + ",";
-		sql += "" + TrackAttr.Tag + ",";
-
-		sql += "" + TrackAttr.Exer + "";
+		sql += TrackAttr.MyPK + ",";
+		sql += TrackAttr.ActionType + ",";
+		sql += TrackAttr.ActionTypeText + ",";
+		sql += TrackAttr.FID + ",";
+		sql += TrackAttr.WorkID + ",";
+		sql += TrackAttr.NDFrom + ",";
+		sql += TrackAttr.NDFromT + ",";
+		sql += TrackAttr.NDTo + ",";
+		sql += TrackAttr.NDToT + ",";
+		sql += TrackAttr.EmpFrom + ",";
+		sql += TrackAttr.EmpFromT + ",";
+		sql += TrackAttr.EmpTo + ",";
+		sql += TrackAttr.EmpToT + ",";
+		sql += TrackAttr.RDT + ",";
+		sql += TrackAttr.WorkTimeSpan + ",";
+		sql += TrackAttr.Msg + ",";
+		sql += TrackAttr.NodeData + ",";
+		sql += TrackAttr.Tag + ",";
+		sql += TrackAttr.Exer;
 		sql += ") VALUES (";
 		sql += dbstr + TrackAttr.MyPK + ",";
 		sql += dbstr + TrackAttr.ActionType + ",";
@@ -485,7 +482,7 @@ public class Track extends bp.en.Entity
 		sql += dbstr + TrackAttr.Msg + ",";
 		sql += dbstr + TrackAttr.NodeData + ",";
 		sql += dbstr + TrackAttr.Tag + ",";
-		sql += dbstr + TrackAttr.Exer + "";
+		sql += dbstr + TrackAttr.Exer;
 		sql += ")";
 
 		//如果这里是空的，就认为它是，从系统里面取出。
@@ -496,9 +493,9 @@ public class Track extends bp.en.Entity
 
 		if (mypk == 0)
 		{
-			this.SetValByKey(TrackAttr.MyPK, DBAccess.GenerOIDByGUID());
-			//this.SetValByKey(TrackAttr.MyPK, DBAccess.GenerGUID());
-
+			SnowflakeIdGenerator idGenerator = new SnowflakeIdGenerator(0,0);
+			long id = idGenerator.nextId();
+			this.SetValByKey(TrackAttr.MyPK, id);
 		}
 		else
 		{
@@ -581,7 +578,7 @@ public class Track extends bp.en.Entity
 			///#endregion 增加.
 
 
-		if (DataType.IsNullOrEmpty(this.WriteDB) == false) //&& DBAccess.IsExitsTableCol(ptable, "WriteDB") == true)
+		if (!DataType.IsNullOrEmpty(this.WriteDB)) //&& DBAccess.IsExitsTableCol(ptable, "WriteDB") == true)
 		{
 			if (this.getHisActionType() == ActionType.WorkCheck)
 			{
@@ -589,7 +586,7 @@ public class Track extends bp.en.Entity
 			}
 			else
 			{
-				if(DBAccess.IsExitsTableCol(ptable,"WriteDB")==true){
+				if(DBAccess.IsExitsTableCol(ptable, "WriteDB")){
 					sql = "SELECT WriteDB From " + ptable + " WHERE MyPK='" + this.WriteDB + "'";
 					DBAccess.SaveBigTextToDB(DBAccess.RunSQLReturnStringIsNull(sql, ""), ptable, "MyPK", this.getMyPK(), "WriteDB");
 				}
@@ -597,10 +594,7 @@ public class Track extends bp.en.Entity
 
 
 		}
-
-
 			///#endregion 执行保存
-
 		//解决流程的开始日期计算错误的问题.
 		if (this.getHisActionType() == ActionType.Start || this.getHisActionType() == ActionType.StartChildenFlow)
 		{
@@ -639,10 +633,6 @@ public class Track extends bp.en.Entity
 				this.setExer(bp.wf.Glo.DealUserInfoShowModel(bp.web.WebUser.getNo(), bp.web.WebUser.getName()));
 			}
 		}
-
-
-
-
 		this.DoInsert(0);
 		return false;
 	}

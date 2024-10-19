@@ -45,7 +45,11 @@ public class FrmAttr extends bp.en.EntityOIDNameAttr
 	 字段求和求平均设置
 	*/
 	public static final String FieldSet = "FieldSet";
-	/** 
+	/**
+	 表格内容展示类型
+	 */
+	public static final String TableStyle = "TableStyle";
+	/**
 	 关联单据
 	*/
 	public static final String RefBill = "RefBill";

@@ -103,6 +103,9 @@ public class SFProcedure extends EntityNoName
 			runObj = runObj.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
 		}
 
+		if (runObj.contains("@WebUser.DeptNo"))
+			runObj = runObj.replace("@WebUser.DeptNo", WebUser.getDeptNo());
+
 		if (runObj.contains("@") == true && ht != null)
 		{
 			for (Object key : ht.keySet())

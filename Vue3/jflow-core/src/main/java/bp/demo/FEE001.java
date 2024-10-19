@@ -79,18 +79,19 @@ public class FEE001 extends FlowEventBase
 	}
 	
 	@Override
-	public String SendSuccess() {
+	public String SendSuccess() throws Exception {
 		 
-		if (this.getHisNode().getNodeID() == 20501)
-		{
-			String getVal = this.GetValStr("getVal");
-			writeFlie("节点编号为" + this.getHisNode().getNodeID()
-					+ "的SendSuccess事件.\r\n" + "获取表单字段getVal的值为：" + getVal
-					+ "\r\n");
+		try {
+			if (this.getHisNode().getNodeID() == 20501)
+			{
+				String getVal = this.GetValStr("getVal");
+				writeFlie("节点编号为" + this.getHisNode().getNodeID()
+						+ "的SendSuccess事件.\r\n" + "获取表单字段getVal的值为：" + getVal
+						+ "\r\n");
 
-
-
-
+			}
+		}catch (Exception ex){
+			throw  ex;
 		}
 		return super.SendSuccess();
 	}

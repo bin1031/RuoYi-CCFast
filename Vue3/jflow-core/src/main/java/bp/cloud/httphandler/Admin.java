@@ -90,7 +90,7 @@ public class Admin extends bp.difference.handler.DirectoryPageBase
 			{
 				return "err@用户名密码错误.";
 			}
-			bp.wf.Dev2Interface.Port_Login("admin", "100");
+			bp.wf.Dev2Interface.Port_Login("admin", SystemConfig.DeptDefaultNo());
 
 
 			String token = bp.wf.Dev2Interface.Port_GenerToken();

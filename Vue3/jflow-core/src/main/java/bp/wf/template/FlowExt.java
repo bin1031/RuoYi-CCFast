@@ -827,14 +827,14 @@ public class FlowExt extends EntityNoName
 		String strs = "";
 		for (FrmNode frmNode : fns.ToJavaList())
 		{
-			if (strs.contains("@" + frmNode.getFKFrm()) == true)
+			if (strs.contains("@" + frmNode.getFrmID()) == true)
 			{
 				continue;
 			}
-			strs += "@" + frmNode.getFKFrm() + "@";
+			strs += "@" + frmNode.getFrmID() + "@";
 			try
 			{
-				MapData md = new MapData(frmNode.getFKFrm());
+				MapData md = new MapData(frmNode.getFrmID());
 				DBAccess.RunSQL("DELETE FROM " + md.getPTable() + " WHERE OID=" + workid);
 			}
 			catch (java.lang.Exception e)
@@ -1147,7 +1147,7 @@ public class FlowExt extends EntityNoName
 			{
 				isHaveGener = true;
 				//判断状态
-				if (gwf.getWFState() != WFState.Complete)
+				if (gwf.getIsOver()==false)
 				{
 					throw new RuntimeException("@当前工作ID为:" + workid + "的流程没有结束,不能采用此方法恢复。");
 				}
@@ -1280,7 +1280,7 @@ public class FlowExt extends EntityNoName
 			wl.Delete(GenerWorkerListAttr.WorkID, workid);
 
 			String sqls = "";
-			sqls += "@UPDATE " + fl.getPTable() + " SET WFState=" + WFState.Complete.getValue() + " WHERE OID=" + workid;
+			sqls += "@UPDATE " + fl.getPTable() + " SET WFState=" + WFState.CompleteEnd.getValue() + " WHERE OID=" + workid;
 			DBAccess.RunSQLs(sqls);
 			return "<font color=red>回滚期间出现错误</font><hr>" + ex.getMessage();
 		}

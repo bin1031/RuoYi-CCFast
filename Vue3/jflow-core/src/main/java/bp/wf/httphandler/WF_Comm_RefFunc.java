@@ -664,7 +664,7 @@ public class WF_Comm_RefFunc extends bp.difference.handler.DirectoryPageBase
 		}
 
 		//对Oracle数据库做兼容性处理
-		if (DBAccess.getAppCenterDBType() == DBType.Oracle) {
+		if (DBAccess.getAppCenterDBType() == DBType.DM ||DBAccess.getAppCenterDBType() == DBType.Oracle) {
 			for (DataColumn col : dt.Columns) {
 				switch (col.ColumnName) {
 					case "NO":

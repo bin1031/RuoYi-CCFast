@@ -719,6 +719,7 @@ public class PushMsg extends EntityMyPK
 			bySQL = bySQL.replace("@WebUser.Name", WebUser.getName());
 			bySQL = bySQL.replace("@WebUser.DeptNameOfFull", WebUser.getDeptNameOfFull());
 			bySQL = bySQL.replace("@WebUser.DeptName", WebUser.getDeptName());
+			bySQL = bySQL.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
 			bySQL = bySQL.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 			bySQL = bySQL.replace("@WebUser.OrgNo", WebUser.getOrgNo());
 			bySQL = bySQL.replace("@WebUser.OrgName", WebUser.getOrgName());

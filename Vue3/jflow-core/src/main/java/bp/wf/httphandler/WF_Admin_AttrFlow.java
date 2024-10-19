@@ -762,7 +762,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 									list.setRecEmpNo(WebUser.getNo());
 									list.setRecEmpName(WebUser.getName());
 									list.setWorkID(gwf.getWorkID());
-									list.setDomain(gwf.getDomain());
+									list.setDomainExt(gwf.getDomainExt());
 									list.setOrgNo(gwf.getOrgNo()); //设置组织编号.
 
 									try
@@ -866,7 +866,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 			attrs.Retrieve(MapAttrAttr.FK_MapData,"ND"+Integer.parseInt(flowNo) + "Rpt");
 
 			String msg = "导人数据信息如下:";
-			GEEntity ndrpt = new GEEntity("ND" + Integer.parseInt(flowNo) + "Rpt");
+			GEEntityOID ndrpt = new GEEntityOID("ND" + Integer.parseInt(flowNo) + "Rpt");
 			String billNos="";
 			for (DataRow dr: dt.Rows)
 			{
@@ -1161,7 +1161,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 								list.setRecEmpNo(WebUser.getNo());
 								list.setRecEmpName(WebUser.getName());
 								list.setWorkID(gwf.getWorkID());
-								list.setDomain(gwf.getDomain());
+								list.setDomainExt(gwf.getDomainExt());
 								list.setOrgNo(gwf.getOrgNo()); //设置组织编号.
 
 								try
@@ -1261,7 +1261,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 				bp.wf.Dev2Interface.Flow_SetFlowTitle(flowNo, workid, title);
 
 				//设置流程结束.
-				bp.wf.Dev2Interface.Flow_DoFlowOver(workid, "流程结束.", 1);
+				bp.wf.Dev2Interface.Flow_DoFlowOver(workid, "流程结束.", WFState.CompleteEnd);
 
 				DBAccess.RunSQL("UPDATE ND" + Integer.parseInt(flowNo) + "Track SET NDFromT='流程结束' ,NDToT='流程结束',RDT='"+endTime+"' WHERE WorkID=" + workid + " AND ActionType='8'");
 				msg += " @标题：[" + title + "] - 成功导入, WorkID=" + workid;
@@ -1659,12 +1659,12 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		ht.put("ReturnNum", DBAccess.RunSQLReturnValInt("SELECT COUNT(WorkID) FROM WF_GenerWorkFlow WHERE WFState=5 AND Fk_flow = '" + fk_flow + "'"));
 
 		//说有逾期的数量.
-		if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
+		if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 		{
 			ht.put("OverTimeNum", DBAccess.RunSQLReturnValInt("SELECT COUNT(*) FROM WF_EMPWORKS where STR_TO_DATE(SDT,'%Y-%m-%d %H:%i') < now() AND Fk_flow = '" + fk_flow + "'"));
 
 		}
-		else if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+		else if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
 			String sql = "SELECT COUNT(*) from (SELECT *  FROM WF_EMPWORKS WHERE  REGEXP_LIKE(SDT, '^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}') AND(sysdate - TO_DATE(SDT, 'yyyy-mm-dd hh24:mi:ss')) > 0 AND Fk_flow = '" + fk_flow + "'";
 
@@ -1732,12 +1732,12 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		ds.Tables.add(TodolistByDept);
 
 		//逾期的 - 人员分组.
-		if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
+		if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 		{
 			sql = "SELECT  p.name,COUNT (w.WorkID) AS Num from Port_Emp p,WF_EmpWorks w  WHERE p. NO = w.FK_Emp AND WFState >1 and STR_TO_DATE(SDT,'%Y-%m-%d %H:%i') < now() AND Fk_flow = '" + fk_flow + "' GROUP BY p.name,w.FK_Emp";
 
 		}
-		else if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+		else if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
 			sql = "SELECT  p.name,COUNT (w.WorkID) AS Num from Port_Emp p,WF_EmpWorks w  WHERE p. NO = w.FK_Emp AND WFState >1 and REGEXP_LIKE(SDT, '^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}') AND(sysdate - TO_DATE(SDT, 'yyyy-mm-dd hh24:mi:ss')) > 0 AND Fk_flow = '" + fk_flow + "' GROUP BY p.name,w.FK_Emp ";
 			sql += "UNION SELECT  p.name,COUNT (w.WorkID) AS Num from Port_Emp p,WF_EmpWorks w  WHERE p. NO = w.FK_Emp AND WFState >1 and REGEXP_LIKE(SDT, '^[0-9]{4}-[0-9]{2}-[0-9]{2}$') AND (sysdate - TO_DATE(SDT, 'yyyy-mm-dd')) > 0 AND Fk_flow = '" + fk_flow + "' GROUP BY p.name,w.FK_Emp";
@@ -1759,12 +1759,12 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		}
 		ds.Tables.add(OverTimeByEmp);
 		//逾期的 - 部门分组.
-		if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
+		if (SystemConfig.getAppCenterDBType() == DBType.MySQL|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 		{
 			sql = "SELECT DeptName, count(WorkID) as Num FROM WF_EmpWorks WHERE WFState >1 and STR_TO_DATE(SDT,'%Y-%m-%d %H:%i') < now() AND Fk_flow = '" + fk_flow + "' GROUP BY DeptName";
 
 		}
-		else if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+		else if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
 			sql = "SELECT DeptName, count(WorkID) as Num FROM WF_EmpWorks WHERE WFState >1 and REGEXP_LIKE(SDT, '^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}') AND(sysdate - TO_DATE(SDT, 'yyyy-mm-dd hh24:mi:ss')) > 0 AND Fk_flow = '" + fk_flow + "' GROUP BY DeptName ";
 			sql += "UNION SELECT DeptName, count(WorkID) as Num FROM WF_EmpWorks WHERE WFState >1 and REGEXP_LIKE(SDT, '^[0-9]{4}-[0-9]{2}-[0-9]{2}$') AND (sysdate - TO_DATE(SDT, 'yyyy-mm-dd')) > 0 AND Fk_flow = '" + fk_flow + "' GROUP BY DeptName";
@@ -1786,12 +1786,12 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		}
 		ds.Tables.add(OverTimeByDept);
 		//逾期的 - 节点分组.
-		if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
+		if (SystemConfig.getAppCenterDBType() == DBType.MySQL|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 		{
 			sql = "Select NodeName,count(*) as Num from WF_EmpWorks WHERE WFState >1 and STR_TO_DATE(SDT,'%Y-%m-%d %H:%i') < now() AND Fk_flow = '" + fk_flow + "' GROUP BY NodeName";
 
 		}
-		else if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+		else if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
 			sql = "Select NodeName,count(*) as Num from WF_EmpWorks WHERE WFState >1 and REGEXP_LIKE(SDT, '^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}') AND(sysdate - TO_DATE(SDT, 'yyyy-mm-dd hh24:mi:ss')) > 0 AND Fk_flow = '" + fk_flow + "' GROUP BY NodeName ";
 			sql += "UNION Select NodeName,count(*) as Num from WF_EmpWorks WHERE WFState >1 and REGEXP_LIKE(SDT, '^[0-9]{4}-[0-9]{2}-[0-9]{2}$') AND (sysdate - TO_DATE(SDT, 'yyyy-mm-dd')) > 0 AND Fk_flow = '" + fk_flow + "' GROUP BY NodeName";

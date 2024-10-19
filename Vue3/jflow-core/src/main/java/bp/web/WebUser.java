@@ -7,6 +7,10 @@ import bp.sys.*;
 import bp.pub.*;
 import bp.difference.*;
 import bp.tools.StringUtils;
+import com.rabbitmq.client.AMQP;
+import org.redisson.api.RMapCache;
+import org.redisson.api.RedissonClient;
+
 import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
 import java.net.URLDecoder;
@@ -16,12 +20,21 @@ import java.util.*;
  * User 的摘要说明。
  */
 public class WebUser {
-//   public static Hashtable htWebUser=null;
 
     private static String currentUser = "";
 
     public static void setCurrentUser(String no){
         currentUser = no;
+    }
+    private static RedissonClient redisson = ContextHolderUtils.getRedisson();
+
+    public static String redisKey = SystemConfig.getRedisCacheKey("WebUserCache");
+    private static RMapCache<Object,Object> _WebUser_Cache;
+    public static RMapCache getWebUser_Redis() {
+        if (_WebUser_Cache == null) {
+            _WebUser_Cache = redisson.getMapCache(redisKey);
+        }
+        return _WebUser_Cache;
     }
 
     /**
@@ -49,6 +62,11 @@ public class WebUser {
                     return;
                 }
             }
+            DBAccess.RunSQL(sql);
+
+            sql = "UPDATE WF_Emp SET OrgNo=@FK_Dept,FK_Dept=@FK_Dept WHERE No=@No";
+            sql = sql.replace("@FK_Dept", "'" + fk_dept + "'");
+            sql = sql.replace("@No", "'" + empNo + "'");
             DBAccess.RunSQL(sql);
         } catch (RuntimeException ex) {
             throw new RuntimeException("@执行更改当前操作员的主部门的时候错误,请检查SQL配置:" + ex.getMessage());
@@ -101,9 +119,9 @@ public class WebUser {
         ht.put("Name", em.getName());
 
         // 增加他的orgNo
-        if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single) {
-            ht.put("OrgNo",em.getOrgNo());
-        }
+//        if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single) {
+//            ht.put("OrgNo",em.getOrgNo());
+//        }
 
         if (DataType.IsNullOrEmpty(authNo) == false) {
             ht.put("Auth", authNo); // 被授权人，实际工作的执行者.
@@ -126,9 +144,12 @@ public class WebUser {
 
         /// 解决部门的问题.
         if (DataType.IsNullOrEmpty(em.getDeptNo()) == true) {
-            String sql = "";
-                sql = "SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Emp='" + em.getNo() + "'";
-            String deptNo = DBAccess.RunSQLReturnString(sql);
+           // String sql = "";
+               // sql = "SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Emp='" + em.getNo() + "'";
+            Paras paras = new Paras();
+            paras.SQL="SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Emp="+SystemConfig.getAppCenterDBVarStr()+"FK_Emp";
+            paras.Add("FK_Emp",em.getNo());
+            String deptNo = DBAccess.RunSQLReturnString(paras);
             if (DataType.IsNullOrEmpty(deptNo) == true) {
                 if ("Guest".equals(em.getNo()) == true)
                 {
@@ -143,7 +164,7 @@ public class WebUser {
                 else
                 {
                     if (DataType.IsNullOrEmpty(deptNo) == true)
-                        throw new Exception("@登录人员(" + em.getUserID() + "," + em.getName() + ")没有维护部门." + sql);
+                        throw new Exception("@登录人员(" + em.getUserID() + "," + em.getName() + ")没有维护部门." + paras.SQL);
                 }
             } else {
                 // 调用接口更改所在的部门.
@@ -161,15 +182,15 @@ public class WebUser {
         /// 解决部门的问题.
 
         ht.put("FK_Dept", em.getDeptNo());
+        ht.put("OrgNo", dept.getOrgNo());
         ht.put("FK_DeptName", em.getDeptText());
-
         ht.put("SysLang", lang);
 
         //判断是否启用Redis
         if(SystemConfig.getRedisIsEnable()==true){
             String ip = getIp();
             if (!StringUtils.isBlank(ip)) {
-                ContextHolderUtils.getRedisUtils().set(false, SystemConfig.getRedisCacheKey("WebUser_" + ip), ht,300);
+                getWebUser_Redis().put("WebUser_" + ip,ht);
             }
         }else{
             for (java.util.Map.Entry<String, String> next: ht.entrySet()) {
@@ -275,8 +296,14 @@ public class WebUser {
             String token = getIp();
             if(DataType.IsNullOrEmpty(token)==false && WebUser.getIsAdmin()==false) {
                 String guid = DBAccess.GenerGUID();
-                DBAccess.RunSQL("UPDATE WF_Emp SET AtPara=REPLACE(AtPara,'@Token_PC=" + bp.web.WebUser.getToken() + "', '@Token_PC=" + guid + "') WHERE No = '" + bp.web.WebUser.getNo() + "'");
-                ContextHolderUtils.getRedisUtils().del(false, SystemConfig.getRedisCacheKey("WebUser_" + token));
+                Paras paras = new Paras();
+                String dbStr = SystemConfig.getAppCenterDBVarStr();
+                paras.SQL="UPDATE WF_Emp SET AtPara=REPLACE(AtPara,'@Token_PC="+dbStr+"Token1', '@Token_PC="+dbStr+"Token2) WHERE No ="+dbStr+"No";
+                paras.Add("Token1",WebUser.getToken());
+                paras.Add("Token2",guid);
+                paras.Add("No",WebUser.getNo());
+                DBAccess.RunSQL( paras.SQL);
+                getWebUser_Redis().remove("WebUser_" + token);
             }
         }
         try {
@@ -317,7 +344,7 @@ public class WebUser {
         if(SystemConfig.getRedisIsEnable()){
             if(DataType.IsNullOrEmpty(getIp())==true)
                 return "";
-            Object obj = ContextHolderUtils.getRedisUtils().get(false, SystemConfig.getRedisCacheKey("WebUser_" + getIp()));
+            Object obj = getWebUser_Redis().get("WebUser_" + getIp());
             if (obj == null)
                 return "";
             HashMap ht = obj instanceof HashMap ? (HashMap) obj : null;
@@ -342,7 +369,7 @@ public class WebUser {
             if (StringUtils.isBlank(ip)) {
                 return;
             }
-            Object obj = ContextHolderUtils.getRedisUtils().get(false, SystemConfig.getRedisCacheKey("WebUser_" + ip));
+            Object obj = getWebUser_Redis().get("WebUser_" + ip);
             HashMap<String, Object> ht = null;
             if (obj == null)
                 ht = new HashMap<>();
@@ -351,7 +378,7 @@ public class WebUser {
             if (value == null) value = "";
             if (ht != null) {
                 ht.put(item, value);
-                ContextHolderUtils.getRedisUtils().set(false, SystemConfig.getRedisCacheKey("WebUser_" + ip), ht,300);
+                getWebUser_Redis().get("WebUser_" + ip);
             }
             return;
         }
@@ -792,16 +819,16 @@ public class WebUser {
     /**
      * 域
      */
-    public static String getDomain() throws Exception {
-        String val = getItemValue("Domain");
+    public static String getDomainExt() throws Exception {
+        String val = getItemValue("DomainExt");
         if (val == null) {
-            throw new RuntimeException("@err-003 Domain 登录信息丢失。");
+            throw new RuntimeException("@err-003 DomainExt 登录信息丢失。");
         }
         return val;
     }
 
-    public static void setDomain(String value) throws Exception {
-        setItemValue("Domain", value);
+    public static void setDomainExt(String value) throws Exception {
+        setItemValue("DomainExt", value);
     }
 
     public static Stations getHisStations() throws Exception {
@@ -884,9 +911,65 @@ public class WebUser {
     public static String getIsFirstLogin() {
         return getItemValue("IsFirstLogin");
     }
+    public static String getRoles() {
+        List<String>list=new ArrayList<>();
+        String sql="select FK_Station from Port_DeptEmpStation where FK_Emp='"+getNo()+"'";
+        DataTable rlist= DBAccess.RunSQLReturnTable(sql);
+        for(DataRow row: rlist.Rows){
+          String role=  row.getValue(0).toString();
+            list.add(role);
+        }
+        return String.join(",", list);
+    }
 
     //第一次登录
     public static void setIsFirstLogin(String is)  {
         setItemValue("IsFirstLogin", is);
     }
+
+    /**
+     设置临时变量.
+
+     @param key 不重复的标记
+     @param vals 值
+     */
+    public static void TempValSaveByKey(String key, String vals) throws Exception {
+        UserRegedit en = new UserRegedit();
+        String mypk = WebUser.getUserID() + "_" + key;
+        en.setMyPK(mypk);
+        if (en.RetrieveFromDBSources() == 0)
+        {
+            en.setCfgKey("TempVar");
+            en.SetValByKey("Vals", vals);
+            en.Insert();
+        }
+        else
+        {
+            en.SetValByKey("Vals", vals);
+            en.Update();
+        }
+    }
+    /**
+     获得临时变量
+     @param key 不重复的值
+     @return
+     */
+
+    public static String TempValGetByKey(String key) throws Exception {
+        return TempValGetByKey(key, "");
+    }
+
+    //C# TO JAVA CONVERTER NOTE: Java does not support optional parameters. Overloaded method(s) are created above:
+//ORIGINAL LINE: public static string TempValGetByKey(string key, string isNullValsAs = "")
+    public static String TempValGetByKey(String key, String isNullValsAs) throws Exception {
+        UserRegedit en = new UserRegedit();
+        String mypk = WebUser.getUserID() + "_" + key;
+        en.setMyPK(mypk);
+        if (en.RetrieveFromDBSources() == 0)
+        {
+            return isNullValsAs;
+        }
+        return en.getVals();
+    }
+
 }

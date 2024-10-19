@@ -1,17 +1,17 @@
 /*
  Navicat Premium Data Transfer
 
- Source Server         : 本地8.0.19jeecg
+ Source Server         : 本地fjlow
  Source Server Type    : MySQL
- Source Server Version : 80019
+ Source Server Version : 50744
  Source Host           : localhost:3306
  Source Schema         : ruoyijflowvue3rel
 
  Target Server Type    : MySQL
- Target Server Version : 80019
+ Target Server Version : 50744
  File Encoding         : 65001
 
- Date: 08/07/2024 16:25:18
+ Date: 19/10/2024 21:46:37
 */
 
 SET NAMES utf8mb4;
@@ -25,22 +25,22 @@ CREATE TABLE `bill_chukudan`  (
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '制单日期',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '制单人所在的组织',
-  `PFrmID` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '实体名称',
+  `PFrmID` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '实体名称',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '制单人部门',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '实体发起的单据',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '实体发起的单据',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '制单人',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '制单人名称',
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `ChuKuRenEmp` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '出库人',
   `ChuKuRenName` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '姓名',
   `ChuKuRenTel` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '电话',
   `ChuKuRenEmail` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '邮件',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Bill_ChuKuDAN_OID`(`OID` ASC) USING BTREE
+  INDEX `Bill_ChuKuDAN_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -65,22 +65,22 @@ CREATE TABLE `bill_chukushan`  (
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '制单日期',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '制单人所在的组织',
-  `PFrmID` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '实体名称',
+  `PFrmID` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '实体名称',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '制单人部门',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '实体发起的单据',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '实体发起的单据',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '制单人',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '制单人名称',
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `XSDDBH` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '销售订单编号',
   `MC` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '名称',
   `KHDM` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '客户代码',
   `KMMC` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '科目名称',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Bill_ChuKuShan_OID`(`OID` ASC) USING BTREE
+  INDEX `Bill_ChuKuShan_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -96,16 +96,16 @@ CREATE TABLE `bill_chumenfangxingshan`  (
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '制单日期',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '制单人所在的组织',
-  `PFrmID` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '实体名称',
+  `PFrmID` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '实体名称',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '制单人部门',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '实体发起的单据',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '实体发起的单据',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '制单人',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '制单人名称',
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `PiZhunRen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '批准人',
   `PiZhunBuMen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '批准部门',
   `CheLiangWuPinXinXi` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '车辆/物品信息',
@@ -113,7 +113,7 @@ CREATE TABLE `bill_chumenfangxingshan`  (
   `MenWeiQianMing` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '门卫签名',
   `QianZiRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Bill_ChuMenFangXingShan_OID`(`OID` ASC) USING BTREE
+  INDEX `Bill_ChuMenFangXingShan_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -129,8 +129,8 @@ INSERT INTO `bill_chumenfangxingshan` VALUES ('集团总部 admin 24年03月08�
 -- ----------------------------
 DROP TABLE IF EXISTS `bill_ee`;
 CREATE TABLE `bill_ee`  (
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL,
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL,
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
@@ -138,11 +138,11 @@ CREATE TABLE `bill_ee`  (
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Bill_EE_OID`(`OID` ASC) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+  INDEX `Bill_EE_OID`(`OID`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of bill_ee
@@ -153,20 +153,20 @@ CREATE TABLE `bill_ee`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `bill_f112`;
 CREATE TABLE `bill_f112`  (
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL,
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL,
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Bill_F112_OID`(`OID` ASC) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+  INDEX `Bill_F112_OID`(`OID`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of bill_f112
@@ -177,8 +177,8 @@ CREATE TABLE `bill_f112`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `bill_f1122`;
 CREATE TABLE `bill_f1122`  (
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL,
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL,
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
@@ -186,11 +186,11 @@ CREATE TABLE `bill_f1122`  (
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Bill_F1122_OID`(`OID` ASC) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+  INDEX `Bill_F1122_OID`(`OID`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of bill_f1122
@@ -201,20 +201,20 @@ CREATE TABLE `bill_f1122`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `bill_f11227`;
 CREATE TABLE `bill_f11227`  (
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL,
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL,
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Bill_F11227_OID`(`OID` ASC) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+  INDEX `Bill_F11227_OID`(`OID`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of bill_f11227
@@ -225,8 +225,8 @@ CREATE TABLE `bill_f11227`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `bill_f112272`;
 CREATE TABLE `bill_f112272`  (
-  `OID` int NOT NULL,
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL,
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
@@ -234,11 +234,11 @@ CREATE TABLE `bill_f112272`  (
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Bill_F112272_OID`(`OID` ASC) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+  INDEX `Bill_F112272_OID`(`OID`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of bill_f112272
@@ -249,8 +249,8 @@ CREATE TABLE `bill_f112272`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `bill_f11227244`;
 CREATE TABLE `bill_f11227244`  (
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL,
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL,
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
@@ -258,11 +258,11 @@ CREATE TABLE `bill_f11227244`  (
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Bill_F11227244_OID`(`OID` ASC) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+  INDEX `Bill_F11227244_OID`(`OID`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of bill_f11227244
@@ -273,8 +273,8 @@ CREATE TABLE `bill_f11227244`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `bill_f1122724411`;
 CREATE TABLE `bill_f1122724411`  (
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL,
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL,
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
@@ -282,11 +282,11 @@ CREATE TABLE `bill_f1122724411`  (
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Bill_F1122724411_OID`(`OID` ASC) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+  INDEX `Bill_F1122724411_OID`(`OID`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of bill_f1122724411
@@ -297,8 +297,8 @@ CREATE TABLE `bill_f1122724411`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `bill_f112272441111`;
 CREATE TABLE `bill_f112272441111`  (
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL,
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL,
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
@@ -306,11 +306,11 @@ CREATE TABLE `bill_f112272441111`  (
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Bill_F112272441111_OID`(`OID` ASC) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+  INDEX `Bill_F112272441111_OID`(`OID`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of bill_f112272441111
@@ -321,8 +321,8 @@ CREATE TABLE `bill_f112272441111`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `bill_f2323`;
 CREATE TABLE `bill_f2323`  (
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL,
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL,
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
@@ -330,11 +330,11 @@ CREATE TABLE `bill_f2323`  (
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Bill_F2323_OID`(`OID` ASC) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+  INDEX `Bill_F2323_OID`(`OID`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of bill_f2323
@@ -345,8 +345,8 @@ CREATE TABLE `bill_f2323`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `bill_f45`;
 CREATE TABLE `bill_f45`  (
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL,
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL,
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
@@ -354,11 +354,11 @@ CREATE TABLE `bill_f45`  (
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Bill_F45_OID`(`OID` ASC) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+  INDEX `Bill_F45_OID`(`OID`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of bill_f45
@@ -369,8 +369,8 @@ CREATE TABLE `bill_f45`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `bill_f5555`;
 CREATE TABLE `bill_f5555`  (
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL,
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL,
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
@@ -378,11 +378,11 @@ CREATE TABLE `bill_f5555`  (
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Bill_F5555_OID`(`OID` ASC) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+  INDEX `Bill_F5555_OID`(`OID`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of bill_f5555
@@ -393,8 +393,8 @@ CREATE TABLE `bill_f5555`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `bill_f655`;
 CREATE TABLE `bill_f655`  (
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL,
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL,
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
@@ -402,11 +402,11 @@ CREATE TABLE `bill_f655`  (
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Bill_F655_OID`(`OID` ASC) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+  INDEX `Bill_F655_OID`(`OID`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of bill_f655
@@ -417,8 +417,8 @@ CREATE TABLE `bill_f655`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `bill_f6553`;
 CREATE TABLE `bill_f6553`  (
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL,
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL,
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
@@ -426,11 +426,11 @@ CREATE TABLE `bill_f6553`  (
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Bill_F6553_OID`(`OID` ASC) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+  INDEX `Bill_F6553_OID`(`OID`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of bill_f6553
@@ -441,20 +441,20 @@ CREATE TABLE `bill_f6553`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `bill_f7788`;
 CREATE TABLE `bill_f7788`  (
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL,
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL,
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Bill_F7788_OID`(`OID` ASC) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+  INDEX `Bill_F7788_OID`(`OID`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of bill_f7788
@@ -468,16 +468,16 @@ CREATE TABLE `bill_fakuanshan`  (
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '制单日期',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '制单人所在的组织',
-  `PFrmID` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '实体名称',
+  `PFrmID` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '实体名称',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '制单人部门',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '实体发起的单据',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '实体发起的单据',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '制单人',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '制单人名称',
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `FaKuanJinE` decimal(20, 4) NULL DEFAULT NULL COMMENT '罚款金额',
   `FaKuanYuanYin` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '罚款原因',
   `BeiFaKuanRen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '被罚款人',
@@ -485,7 +485,7 @@ CREATE TABLE `bill_fakuanshan`  (
   `ZhiShanRen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '制单人',
   `ZhiShanRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Bill_FaKuanShan_OID`(`OID` ASC) USING BTREE
+  INDEX `Bill_FaKuanShan_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -500,8 +500,8 @@ INSERT INTO `bill_fakuanshan` VALUES ('集团总部 admin 24年01月16日09时34
 -- ----------------------------
 DROP TABLE IF EXISTS `bill_rr`;
 CREATE TABLE `bill_rr`  (
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL,
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL,
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
@@ -509,11 +509,11 @@ CREATE TABLE `bill_rr`  (
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Bill_RR_OID`(`OID` ASC) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+  INDEX `Bill_RR_OID`(`OID`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of bill_rr
@@ -524,20 +524,20 @@ CREATE TABLE `bill_rr`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `bill_rr33`;
 CREATE TABLE `bill_rr33`  (
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL,
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL,
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Bill_RR33_OID`(`OID` ASC) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+  INDEX `Bill_RR33_OID`(`OID`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of bill_rr33
@@ -551,26 +551,26 @@ CREATE TABLE `bill_weixiushan32`  (
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '制单日期',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '制单人所在的组织',
-  `PFrmID` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '实体名称',
+  `PFrmID` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '实体名称',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '制单人部门',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '实体发起的单据',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '实体发起的单据',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '制单人',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '制单人名称',
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `Tel` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '电话',
   `Email` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '邮件',
   `Addr` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '地址',
   `ChuShengRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '出生日期',
-  `Age` int NULL DEFAULT 0 COMMENT '年龄',
-  `XingBie` int NULL DEFAULT 0 COMMENT '性别',
+  `Age` int(11) NULL DEFAULT 0 COMMENT '年龄',
+  `XingBie` int(11) NULL DEFAULT 0 COMMENT '性别',
   `ShenGao` float NULL DEFAULT NULL COMMENT '身高',
   `TiZhong` float NULL DEFAULT NULL COMMENT '体重',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Bill_WeiXiuShan32_OID`(`OID` ASC) USING BTREE
+  INDEX `Bill_WeiXiuShan32_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -582,8 +582,8 @@ CREATE TABLE `bill_weixiushan32`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `bill_wewe`;
 CREATE TABLE `bill_wewe`  (
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL,
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL,
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
@@ -591,11 +591,11 @@ CREATE TABLE `bill_wewe`  (
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Bill_WEWE_OID`(`OID` ASC) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+  INDEX `Bill_WEWE_OID`(`OID`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of bill_wewe
@@ -611,7 +611,7 @@ CREATE TABLE `demo_banji`  (
   `BZR` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '班主任',
   `Tel` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '班主任电话',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `Demo_BanJi_No`(`No` ASC) USING BTREE
+  INDEX `Demo_BanJi_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -630,7 +630,7 @@ CREATE TABLE `demo_city`  (
   `Name` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   `ShengFen` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '省份',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `Demo_City_No`(`No` ASC) USING BTREE
+  INDEX `Demo_City_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -648,7 +648,7 @@ CREATE TABLE `demo_kemu`  (
   `No` varchar(3) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号',
   `Name` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `Demo_KeMu_No`(`No` ASC) USING BTREE
+  INDEX `Demo_KeMu_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -667,27 +667,27 @@ INSERT INTO `demo_kemu` VALUES ('006', '生物');
 DROP TABLE IF EXISTS `demo_resume`;
 CREATE TABLE `demo_resume`  (
   `MyPK` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
-  `FK_Student` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '学生编号',
-  `NianYue` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
-  `GongZuoDanWei` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '工作单位',
-  `ZhengMingRen` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '证明人',
-  `BeiZhu` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '备注',
-  `StudentNo` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '学生编号',
+  `FK_Student` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '学生编号',
+  `NianYue` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
+  `GongZuoDanWei` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '工作单位',
+  `ZhengMingRen` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '证明人',
+  `BeiZhu` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '备注',
+  `StudentNo` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '学生编号',
   `BirthMonth` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `ShengFen` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '省份',
   `City` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '城市',
-  `DanJia` int NULL DEFAULT 0 COMMENT '单价',
-  `ShuiLiang` int NULL DEFAULT 0 COMMENT '数量',
-  `HJ` int NULL DEFAULT 0 COMMENT '小计',
-  `PopBanJi` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '选择班级',
-  `PopBZR` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '班主任名称',
-  `PopTel` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '班主任电话',
+  `DanJia` int(11) NULL DEFAULT 0 COMMENT '单价',
+  `ShuiLiang` int(11) NULL DEFAULT 0 COMMENT '数量',
+  `HJ` int(11) NULL DEFAULT 0 COMMENT '小计',
+  `PopBanJi` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '选择班级',
+  `PopBZR` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '班主任名称',
+  `PopTel` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '班主任电话',
   `PopBanJiT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'PopBanJi',
-  `TBBanJi` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '输入班级',
-  `TBBZR` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '班主任名称',
-  `TBTel` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '班主任电话',
+  `TBBanJi` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '输入班级',
+  `TBBZR` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '班主任名称',
+  `TBTel` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '班主任电话',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Demo_Resume_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Demo_Resume_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -721,7 +721,7 @@ CREATE TABLE `demo_shengfen`  (
   `BZR` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '班主任',
   `Tel` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '班主任电话',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `Demo_ShengFen_No`(`No` ASC) USING BTREE
+  INDEX `Demo_ShengFen_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -737,57 +737,57 @@ INSERT INTO `demo_shengfen` VALUES ('010', '浙江', NULL, NULL);
 DROP TABLE IF EXISTS `demo_student`;
 CREATE TABLE `demo_student`  (
   `No` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
-  `Name` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
-  `Addr` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '地址',
-  `Age` int NULL DEFAULT 18 COMMENT '年龄',
-  `XinShui` int NULL DEFAULT 4000 COMMENT '薪水',
-  `Tel` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '电话',
-  `Email` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '邮件',
+  `Name` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
+  `Addr` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '地址',
+  `Age` int(11) NULL DEFAULT 18 COMMENT '年龄',
+  `XinShui` int(11) NULL DEFAULT 4000 COMMENT '薪水',
+  `Tel` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '电话',
+  `Email` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '邮件',
   `BanJiNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '班级',
   `BirthDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '出生日期',
   `RegDate` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '注册时间',
-  `KeMuNos` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '选修科目',
+  `KeMuNos` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '选修科目',
   `KeMuNosT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'KeMuNos',
-  `XB` int NULL DEFAULT 0 COMMENT '性别',
-  `ZZMM` int NULL DEFAULT 0 COMMENT '政治面貌',
-  `IsDuShengZi` int NULL DEFAULT 0 COMMENT '是否是独生子？',
-  `IsTeKunSheng` int NULL DEFAULT 0 COMMENT '是否是特困生？',
-  `IsJiBing` int NULL DEFAULT 0 COMMENT '是否有重大疾病？',
-  `IsPianYuanShanQu` int NULL DEFAULT 0 COMMENT '是否偏远山区？',
+  `XB` int(11) NULL DEFAULT 0 COMMENT '性别',
+  `ZZMM` int(11) NULL DEFAULT 0 COMMENT '政治面貌',
+  `IsDuShengZi` int(11) NULL DEFAULT 0 COMMENT '是否是独生子？',
+  `IsTeKunSheng` int(11) NULL DEFAULT 0 COMMENT '是否是特困生？',
+  `IsJiBing` int(11) NULL DEFAULT 0 COMMENT '是否有重大疾病？',
+  `IsPianYuanShanQu` int(11) NULL DEFAULT 0 COMMENT '是否偏远山区？',
   `BeiZhu` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '备注',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录日期',
-  `RecNo` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人编号',
-  `RecName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人名称',
-  `RecDeptNo` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '部门编号',
-  `RecDeptName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '部门名称',
+  `RecNo` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人编号',
+  `RecName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人名称',
+  `RecDeptNo` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '部门编号',
+  `RecDeptName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '部门名称',
   `ShengFen` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '省份',
   `City` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '城市',
-  `DanJia` int NULL DEFAULT 0 COMMENT '单价',
-  `ShuiLiang` int NULL DEFAULT 0 COMMENT '数量',
-  `HJ` int NULL DEFAULT 0 COMMENT '合计',
-  `PopBanJi` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '选择班级',
-  `PopBZR` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '班主任',
-  `PopTel` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '班主任电话',
+  `DanJia` int(11) NULL DEFAULT 0 COMMENT '单价',
+  `ShuiLiang` int(11) NULL DEFAULT 0 COMMENT '数量',
+  `HJ` int(11) NULL DEFAULT 0 COMMENT '合计',
+  `PopBanJi` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '选择班级',
+  `PopBZR` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '班主任',
+  `PopTel` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '班主任电话',
   `PopBanJiT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'PopBanJi',
-  `TBBanJi` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '输入班级',
-  `TBBZR` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '班主任',
-  `TBTel` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '班主任电话',
-  `BJs` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '选择班级s',
+  `TBBanJi` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '输入班级',
+  `TBBZR` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '班主任',
+  `TBTel` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '班主任电话',
+  `BJs` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '选择班级s',
   `BJsT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'BJs',
   `BJSQL` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '班级(外部数据源)',
-  `BJSQLT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '班级(外部数据源)',
+  `BJSQLT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '班级(外部数据源)',
   `BirthWeek` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `BirthMonth` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `BirthQuarter` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `BirthYear` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `Districts` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '区县',
   `ClassDDL` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '班级',
-  `TeacherName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '老师姓名',
-  `TeacherTel` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '老师电话',
-  `FZR` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '负责人',
+  `TeacherName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '老师姓名',
+  `TeacherTel` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '老师电话',
+  `FZR` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '负责人',
   `FZRT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'FZR',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `Demo_Student_No`(`No` ASC) USING BTREE
+  INDEX `Demo_Student_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -820,7 +820,7 @@ CREATE TABLE `demo_studentkemu`  (
   `FK_Student` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '学生',
   `FK_KeMu` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '科目',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Demo_StudentKeMu_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Demo_StudentKeMu_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -835,17 +835,17 @@ DROP TABLE IF EXISTS `dict_ceshi`;
 CREATE TABLE `dict_ceshi`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '编号',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_CeShi_OID`(`OID` ASC) USING BTREE
+  INDEX `Dict_CeShi_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -858,8 +858,8 @@ INSERT INTO `dict_ceshi` VALUES ('0', '0001', 2, '2024-02-29', 'eee', '', '100',
 -- ----------------------------
 DROP TABLE IF EXISTS `dict_ceshi11`;
 CREATE TABLE `dict_ceshi11`  (
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL,
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL,
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
@@ -867,7 +867,7 @@ CREATE TABLE `dict_ceshi11`  (
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '编号',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
   `F2` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '负责人',
   `FuZeRenDianHuaHao` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '负责人电话号',
@@ -877,7 +877,7 @@ CREATE TABLE `dict_ceshi11`  (
   `ShuGanZiYeT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '树干子叶T',
   `ShuGanT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '树干T',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_CeShi11_OID`(`OID` ASC) USING BTREE
+  INDEX `Dict_CeShi11_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -890,16 +890,16 @@ INSERT INTO `dict_ceshi11` VALUES (0, 1, '', '', '', '0', '', '', '', 0, '', '',
 -- ----------------------------
 DROP TABLE IF EXISTS `dict_ceshi11dtl1`;
 CREATE TABLE `dict_ceshi11dtl1`  (
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
-  `OID` int NOT NULL,
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
+  `OID` int(11) NOT NULL,
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   `Rec` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
   `RefPK` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联ID',
   `CaiGou` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '采购',
   `CaiGouT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '采购T',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_CeShi11Dtl1_OID`(`OID` ASC) USING BTREE
+  INDEX `Dict_CeShi11Dtl1_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -911,8 +911,8 @@ CREATE TABLE `dict_ceshi11dtl1`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `dict_ceshi202404`;
 CREATE TABLE `dict_ceshi202404`  (
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
@@ -920,7 +920,7 @@ CREATE TABLE `dict_ceshi202404`  (
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '编号',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
   `StrXuanZeBuMen` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '选择部门',
   `StrXuanZeBuMenT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '选择部门T',
@@ -931,7 +931,7 @@ CREATE TABLE `dict_ceshi202404`  (
   `StrXuanZeRenYuan3` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '选择人员3',
   `StrXuanZeRenYuan3T` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '选择人员3T',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_CeShi202404_OID`(`OID` ASC) USING BTREE
+  INDEX `Dict_CeShi202404_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -951,13 +951,13 @@ DROP TABLE IF EXISTS `dict_cheliang`;
 CREATE TABLE `dict_cheliang`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '编号',
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '车牌号',
-  `GongLiShu` int NULL DEFAULT 0 COMMENT '里程',
+  `GongLiShu` int(11) NULL DEFAULT 0 COMMENT '里程',
   `CaiGouRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '采购日期',
-  `CaiGouJinE` int NULL DEFAULT 0 COMMENT '采购金额',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `CaiGouJinE` int(11) NULL DEFAULT 0 COMMENT '采购金额',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `CheLing` float NULL DEFAULT NULL COMMENT '车龄',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
@@ -966,12 +966,12 @@ CREATE TABLE `dict_cheliang`  (
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
   `BaoXianDaoQiRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '保险到期日期',
-  `CheLiangLeiXing` int NULL DEFAULT 0 COMMENT '车辆类型',
-  `CLZT` int NULL DEFAULT 0 COMMENT '车辆状态',
-  `YanSe` int NULL DEFAULT 0 COMMENT '颜色',
+  `CheLiangLeiXing` int(11) NULL DEFAULT 0 COMMENT '车辆类型',
+  `CLZT` int(11) NULL DEFAULT 0 COMMENT '车辆状态',
+  `YanSe` int(11) NULL DEFAULT 0 COMMENT '颜色',
   `Ath` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '我的附件',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_CheLiang_OID`(`OID` ASC) USING BTREE
+  INDEX `Dict_CheLiang_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -994,14 +994,14 @@ INSERT INTO `dict_cheliang` VALUES ('@EnName=TS.CCBill.FrmDict@EnPKVal=Dict_CheL
 -- ----------------------------
 DROP TABLE IF EXISTS `dict_cheliangcongbiao4`;
 CREATE TABLE `dict_cheliangcongbiao4`  (
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   `Rec` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
   `RefPK` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联ID',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_CheLiangCongBiao4_OID`(`OID` ASC) USING BTREE
+  INDEX `Dict_CheLiangCongBiao4_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -1014,17 +1014,17 @@ CREATE TABLE `dict_cheliangcongbiao4`  (
 DROP TABLE IF EXISTS `dict_cheliangdtl1`;
 CREATE TABLE `dict_cheliangdtl1`  (
   `MingChen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '名称',
-  `OID` int NOT NULL COMMENT '主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `DanJia` decimal(20, 4) NULL DEFAULT NULL COMMENT '单价',
   `RefPK` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联ID',
-  `ShuLiang` int NULL DEFAULT 0 COMMENT '数量',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `ShuLiang` int(11) NULL DEFAULT 0 COMMENT '数量',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `XiaoJi` decimal(20, 4) NULL DEFAULT NULL COMMENT '小计',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   `Rec` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_CheLiangDtl1_OID`(`OID` ASC) USING BTREE
+  INDEX `Dict_CheLiangDtl1_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -1056,26 +1056,26 @@ DROP TABLE IF EXISTS `dict_cheliangguanli`;
 CREATE TABLE `dict_cheliangguanli`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '编号',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL COMMENT '主键',
-  `GongLiShu` int NULL DEFAULT 0 COMMENT '公里数',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
+  `GongLiShu` int(11) NULL DEFAULT 0 COMMENT '公里数',
   `BaoGuanRen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '保管人',
   `GouMaiRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `YuanZhi` decimal(20, 4) NULL DEFAULT NULL COMMENT '原值',
   `CanZhi` decimal(20, 4) NULL DEFAULT NULL COMMENT '残值',
   `FaDongJiHao` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '发动机号',
-  `CheLiangLeiXing` int NULL DEFAULT 1 COMMENT '车辆类型',
+  `CheLiangLeiXing` int(11) NULL DEFAULT 1 COMMENT '车辆类型',
   `StrBaoGuanRen` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '保管人',
   `StrBaoGuanRenT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '保管人T',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_CheLiangGuanLi_OID`(`OID` ASC) USING BTREE
+  INDEX `Dict_CheLiangGuanLi_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -1098,14 +1098,14 @@ CREATE TABLE `dict_cheliangguanlipeijian`  (
   `BianHao` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '编号',
   `MingChen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   `ShuLiang` float NULL DEFAULT NULL COMMENT '数量',
-  `OID` int NOT NULL COMMENT '主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `RefPK` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联ID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   `Rec` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_CheLiangGuanLiPeiJian_OID`(`OID` ASC) USING BTREE
+  INDEX `Dict_CheLiangGuanLiPeiJian_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -1128,14 +1128,14 @@ DROP TABLE IF EXISTS `dict_cheliangguanlipeijianpjcd`;
 CREATE TABLE `dict_cheliangguanlipeijianpjcd`  (
   `BeiZhu` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '备注',
   `DiMing` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '地名',
-  `OID` int NOT NULL COMMENT '主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `RefPK` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联ID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   `Rec` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_CheLiangGuanLiPeiJianPJCD_OID`(`OID` ASC) USING BTREE
+  INDEX `Dict_CheLiangGuanLiPeiJianPJCD_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -1156,8 +1156,8 @@ INSERT INTO `dict_cheliangguanlipeijianpjcd` VALUES ('2', '2323', 785, '781', 78
 -- ----------------------------
 DROP TABLE IF EXISTS `dict_cheliangtaizhang1`;
 CREATE TABLE `dict_cheliangtaizhang1`  (
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
@@ -1165,19 +1165,19 @@ CREATE TABLE `dict_cheliangtaizhang1`  (
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '编号',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
-  `LiCheng` int NULL DEFAULT 0 COMMENT '里程',
+  `LiCheng` int(11) NULL DEFAULT 0 COMMENT '里程',
   `GouMaiRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FaPiaoRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `JinE` decimal(20, 4) NULL DEFAULT NULL COMMENT '金额',
   `BaoXianFei` decimal(20, 4) NULL DEFAULT NULL COMMENT '保险费',
   `BaoGuanRen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '保管人',
-  `YanSe` int NULL DEFAULT 0 COMMENT '颜色',
-  `CLZT` int NULL DEFAULT 0 COMMENT '车辆状态',
-  `CheLiangLeiXing` int NULL DEFAULT 0 COMMENT '车辆类型',
+  `YanSe` int(11) NULL DEFAULT 0 COMMENT '颜色',
+  `CLZT` int(11) NULL DEFAULT 0 COMMENT '车辆状态',
+  `CheLiangLeiXing` int(11) NULL DEFAULT 0 COMMENT '车辆类型',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_CheLiangTaiZhang1_OID`(`OID` ASC) USING BTREE
+  INDEX `Dict_CheLiangTaiZhang1_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -1193,17 +1193,17 @@ INSERT INTO `dict_cheliangtaizhang1` VALUES (0, 316, '2024-03-08', '', '2323', '
 DROP TABLE IF EXISTS `dict_cheliangtaizhang1peijian`;
 CREATE TABLE `dict_cheliangtaizhang1peijian`  (
   `MingChen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
-  `DanJia` int NULL DEFAULT 0 COMMENT '单价',
-  `ShuLiang` int NULL DEFAULT 0 COMMENT '数量',
+  `DanJia` int(11) NULL DEFAULT 0 COMMENT '单价',
+  `ShuLiang` int(11) NULL DEFAULT 0 COMMENT '数量',
   `XiaoJi` decimal(20, 4) NULL DEFAULT NULL COMMENT '小计',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   `Rec` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
   `RefPK` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联ID',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_CheLiangTaiZhang1PeiJian_OID`(`OID` ASC) USING BTREE
+  INDEX `Dict_CheLiangTaiZhang1PeiJian_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -1222,16 +1222,16 @@ DROP TABLE IF EXISTS `dict_chuxingdengji`;
 CREATE TABLE `dict_chuxingdengji`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '编号',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   `OrgNo` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `Starter` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
-  `OID` int NOT NULL COMMENT '主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_ChuXingDengJi_OID`(`OID` ASC) USING BTREE
+  INDEX `Dict_ChuXingDengJi_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
@@ -1243,8 +1243,8 @@ CREATE TABLE `dict_chuxingdengji`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `dict_f3333`;
 CREATE TABLE `dict_f3333`  (
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL,
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL,
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
@@ -1252,11 +1252,11 @@ CREATE TABLE `dict_f3333`  (
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '编号',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_F3333_OID`(`OID` ASC) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+  INDEX `Dict_F3333_OID`(`OID`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of dict_f3333
@@ -1267,8 +1267,8 @@ CREATE TABLE `dict_f3333`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `dict_f99`;
 CREATE TABLE `dict_f99`  (
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL,
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL,
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
@@ -1276,11 +1276,11 @@ CREATE TABLE `dict_f99`  (
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '编号',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_F99_OID`(`OID` ASC) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+  INDEX `Dict_F99_OID`(`OID`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of dict_f99
@@ -1293,15 +1293,15 @@ DROP TABLE IF EXISTS `dict_hetong`;
 CREATE TABLE `dict_hetong`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '编号',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `YiFang` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '乙方',
   `YiFangQuanYi` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '乙方权益',
   `JiaFangQuanYi` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '甲方权益',
@@ -1315,7 +1315,7 @@ CREATE TABLE `dict_hetong`  (
   `WWW` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'WWW',
   `F333` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '333',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_HeTong_OID`(`OID` ASC) USING BTREE
+  INDEX `Dict_HeTong_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -1329,18 +1329,18 @@ INSERT INTO `dict_hetong` VALUES ('@ChapterFrmSaveFields=,YiFangQuanYi,@HideGrou
 -- ----------------------------
 DROP TABLE IF EXISTS `dict_hetongdtlgonghuoxinxi`;
 CREATE TABLE `dict_hetongdtlgonghuoxinxi`  (
-  `OID` int NOT NULL COMMENT '主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `RefPK` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联ID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   `Rec` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
   `ChanPinEmp` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '产品',
   `ChanPinName` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '姓名',
   `ChanPinTel` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '电话',
   `ChanPinEmail` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '邮件',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_HeTongDtlGongHuoXinXi_OID`(`OID` ASC) USING BTREE
+  INDEX `Dict_HeTongDtlGongHuoXinXi_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -1356,21 +1356,21 @@ DROP TABLE IF EXISTS `dict_jiancebaogao`;
 CREATE TABLE `dict_jiancebaogao`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '编号',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL COMMENT '主键',
-  `LiCheng` int NULL DEFAULT 0 COMMENT '里程',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
+  `LiCheng` int(11) NULL DEFAULT 0 COMMENT '里程',
   `ChuShengRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `ShenGao` float(11, 2) NULL DEFAULT 0.00 COMMENT '身高',
   `Ath` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '我的附件',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_JianCeBaoGao_OID`(`OID` ASC) USING BTREE
+  INDEX `Dict_JianCeBaoGao_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -1383,14 +1383,14 @@ INSERT INTO `dict_jiancebaogao` VALUES ('0', '', 0, '', '', '', '', '', '', 0, 0
 -- ----------------------------
 DROP TABLE IF EXISTS `dict_jiancebaogaocongbiao0`;
 CREATE TABLE `dict_jiancebaogaocongbiao0`  (
-  `OID` int NOT NULL COMMENT '主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `RefPK` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联ID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   `Rec` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_JianCeBaoGaoCongBiao0_OID`(`OID` ASC) USING BTREE
+  INDEX `Dict_JianCeBaoGaoCongBiao0_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -1402,14 +1402,14 @@ CREATE TABLE `dict_jiancebaogaocongbiao0`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `dict_jiancebaogaodtl1`;
 CREATE TABLE `dict_jiancebaogaodtl1`  (
-  `OID` int NOT NULL COMMENT '主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `RefPK` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联ID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   `Rec` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_JianCeBaoGaoDtl1_OID`(`OID` ASC) USING BTREE
+  INDEX `Dict_JianCeBaoGaoDtl1_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -1423,17 +1423,17 @@ DROP TABLE IF EXISTS `dict_kehu`;
 CREATE TABLE `dict_kehu`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '编号',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_KeHu_OID`(`OID` ASC) USING BTREE
+  INDEX `Dict_KeHu_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -1445,16 +1445,16 @@ CREATE TABLE `dict_kehu`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `dict_shafashang`;
 CREATE TABLE `dict_shafashang`  (
-  `OID` int NOT NULL,
+  `OID` int(11) NOT NULL,
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '更新时间',
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '编号',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
   `FuZeRen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '负责人',
   `Tel` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '电话',
@@ -1464,7 +1464,7 @@ CREATE TABLE `dict_shafashang`  (
   `XuanZe1` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '选择1',
   `XuanZe1T` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '选择1T',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_ShaFaShang_OID`(`OID` ASC) USING BTREE
+  INDEX `Dict_ShaFaShang_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -1478,9 +1478,9 @@ INSERT INTO `dict_shafashang` VALUES (156, '2024-04-11', 0, '', '', '0', '001', 
 -- ----------------------------
 DROP TABLE IF EXISTS `dict_shafashangdtl1`;
 CREATE TABLE `dict_shafashangdtl1`  (
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
-  `OID` int NOT NULL,
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
+  `OID` int(11) NOT NULL,
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   `Rec` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
   `RefPK` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联ID',
@@ -1489,7 +1489,7 @@ CREATE TABLE `dict_shafashangdtl1`  (
   `ShuGan` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '树干',
   `ShuGanT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '树干T',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_ShaFaShangDtl1_OID`(`OID` ASC) USING BTREE
+  INDEX `Dict_ShaFaShangDtl1_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -1503,28 +1503,28 @@ DROP TABLE IF EXISTS `dict_shangpintaizhang`;
 CREATE TABLE `dict_shangpintaizhang`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '编号',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `GuiGe` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '规格',
   `ShuoMing` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '说明',
   `BaoZhiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `CaiGouJiaGe` decimal(20, 4) NULL DEFAULT NULL COMMENT '采购价格',
   `XiaoShouJiaGe` decimal(20, 4) NULL DEFAULT NULL COMMENT '销售价格',
-  `YanSe` int NULL DEFAULT 0 COMMENT '颜色',
-  `FaHuoMoShi` int NULL DEFAULT 0 COMMENT '发货模式',
-  `KaiPiaoMoShi` int NULL DEFAULT 0 COMMENT '开票模式',
+  `YanSe` int(11) NULL DEFAULT 0 COMMENT '颜色',
+  `FaHuoMoShi` int(11) NULL DEFAULT 0 COMMENT '发货模式',
+  `KaiPiaoMoShi` int(11) NULL DEFAULT 0 COMMENT '开票模式',
   `AthTuPian` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '图片',
   `StrFuZeRen` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '负责人',
   `StrFuZeRenT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '负责人T',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_ShangPinTaiZhang_OID`(`OID` ASC) USING BTREE
+  INDEX `Dict_ShangPinTaiZhang_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -1540,18 +1540,18 @@ INSERT INTO `dict_shangpintaizhang` VALUES ('0', '0004', 2, '2024-02-27', 'xx444
 -- ----------------------------
 DROP TABLE IF EXISTS `dict_shangpintaizhangdtl1`;
 CREATE TABLE `dict_shangpintaizhangdtl1`  (
-  `OID` int NOT NULL COMMENT '主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `RefPK` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联ID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   `Rec` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
   `ChanDiEmp` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '产地',
   `ChanDiName` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '联系姓名',
   `ChanDiTel` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '电话',
   `ChanDiEmail` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '邮件',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_ShangPinTaiZhangDtl1_OID`(`OID` ASC) USING BTREE
+  INDEX `Dict_ShangPinTaiZhangDtl1_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -1572,17 +1572,17 @@ DROP TABLE IF EXISTS `dict_xiansuo`;
 CREATE TABLE `dict_xiansuo`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '编号',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_XianSuo_OID`(`OID` ASC) USING BTREE
+  INDEX `Dict_XianSuo_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -1598,15 +1598,15 @@ DROP TABLE IF EXISTS `dict_xiaoshoudingshan`;
 CREATE TABLE `dict_xiaoshoudingshan`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '编号',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `LianXiDianHua` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '联系电话',
   `FaHuoBuMen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '发货部门',
   `ShouHuoDiZhi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '收货地址',
@@ -1614,8 +1614,8 @@ CREATE TABLE `dict_xiaoshoudingshan`  (
   `LianXiRen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '联系人',
   `HuiKuanRen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '汇款人',
   `ZhaiYao` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '摘要',
-  `XiaoShouLeiXing` int NULL DEFAULT 0 COMMENT '销售类型',
-  `FaHuoMoShi` int NULL DEFAULT 0 COMMENT '发货模式',
+  `XiaoShouLeiXing` int(11) NULL DEFAULT 0 COMMENT '销售类型',
+  `FaHuoMoShi` int(11) NULL DEFAULT 0 COMMENT '发货模式',
   `ShanJuRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `ShengQu` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '省区',
   `ShengQuT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '省区T',
@@ -1636,7 +1636,7 @@ CREATE TABLE `dict_xiaoshoudingshan`  (
   `Str5` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '选择人员',
   `Str5T` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '选择人员T',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_XiaoShouDingShan_OID`(`OID` ASC) USING BTREE
+  INDEX `Dict_XiaoShouDingShan_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -1651,22 +1651,22 @@ INSERT INTO `dict_xiaoshoudingshan` VALUES ('@EnName=TS.CCBill.FrmDict@EnPKVal=D
 -- ----------------------------
 DROP TABLE IF EXISTS `dict_xiaoshoudingshanhwqd`;
 CREATE TABLE `dict_xiaoshoudingshanhwqd`  (
-  `OID` int NOT NULL COMMENT '主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `RefPK` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联ID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   `Rec` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
   `YaoPinBianMaEmp` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '药品编码',
   `YaoPinBianMaName` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '姓名',
   `YaoPinBianMaTel` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '电话',
   `YaoPinBianMaEmail` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '邮件',
-  `KaiPiaoMoShi` int NULL DEFAULT 0 COMMENT '开票模式',
+  `KaiPiaoMoShi` int(11) NULL DEFAULT 0 COMMENT '开票模式',
   `DanJia` decimal(20, 4) NULL DEFAULT NULL COMMENT '单价',
-  `ShuLiang` int NULL DEFAULT 0 COMMENT '数量',
+  `ShuLiang` int(11) NULL DEFAULT 0 COMMENT '数量',
   `XiaoJi` decimal(20, 4) NULL DEFAULT NULL COMMENT '小计',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_XiaoShouDingShanHWQD_OID`(`OID` ASC) USING BTREE
+  INDEX `Dict_XiaoShouDingShanHWQD_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -1685,29 +1685,29 @@ DROP TABLE IF EXISTS `dict_xstz2`;
 CREATE TABLE `dict_xstz2`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '编号',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `Tel` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '电话',
   `Email` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '邮件',
   `Addr` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '地址',
   `ChuShengRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `Age` int NULL DEFAULT 0 COMMENT '年龄',
-  `QingJiaLeiXing` int NULL DEFAULT -1 COMMENT '请假类型',
-  `XingBie` int NULL DEFAULT 0 COMMENT '性别',
+  `Age` int(11) NULL DEFAULT 0 COMMENT '年龄',
+  `QingJiaLeiXing` int(11) NULL DEFAULT -1 COMMENT '请假类型',
+  `XingBie` int(11) NULL DEFAULT 0 COMMENT '性别',
   `ShenGao` float(11, 2) NULL DEFAULT 0.00 COMMENT '身高',
   `TiZhong` float(11, 2) NULL DEFAULT 0.00 COMMENT '体重',
   `SF_BanJi` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '班级',
   `SF_BanJiT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '班级T',
-  `ZZMM` int NULL DEFAULT 0 COMMENT '政治面貌',
+  `ZZMM` int(11) NULL DEFAULT 0 COMMENT '政治面貌',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_XSTZ2_OID`(`OID` ASC) USING BTREE
+  INDEX `Dict_XSTZ2_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -1729,18 +1729,18 @@ INSERT INTO `dict_xstz2` VALUES ('0', '011', 0, '2024-06-22', '', '', '100', 'ad
 -- ----------------------------
 DROP TABLE IF EXISTS `dict_xstz2dtl1`;
 CREATE TABLE `dict_xstz2dtl1`  (
-  `OID` int NOT NULL COMMENT '主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `RefPK` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联ID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   `Rec` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
   `CanYuRenEmp` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '参与人',
   `CanYuRenName` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '姓名',
   `CanYuRenTel` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '电话',
   `CanYuRenEmail` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '邮件',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_XSTZ2Dtl1_OID`(`OID` ASC) USING BTREE
+  INDEX `Dict_XSTZ2Dtl1_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -1774,14 +1774,14 @@ INSERT INTO `dict_xstz2dtl1` VALUES (674, '145', 145, '2024-03-08 07:43', 'admin
 -- ----------------------------
 DROP TABLE IF EXISTS `dict_xstz2fapiao`;
 CREATE TABLE `dict_xstz2fapiao`  (
-  `OID` int NOT NULL COMMENT '主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `RefPK` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联ID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   `Rec` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_XSTZ2FaPiao_OID`(`OID` ASC) USING BTREE
+  INDEX `Dict_XSTZ2FaPiao_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -1795,20 +1795,20 @@ DROP TABLE IF EXISTS `dict_xueshengguanli`;
 CREATE TABLE `dict_xueshengguanli`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '编号',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `Addr` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '地址',
   `Tel` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '电话',
   `Email` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '邮件',
-  `XingBie` int NULL DEFAULT 1 COMMENT '性别',
-  `ZZMM` int NULL DEFAULT 1 COMMENT '政治面貌',
+  `XingBie` int(11) NULL DEFAULT 1 COMMENT '性别',
+  `ZZMM` int(11) NULL DEFAULT 1 COMMENT '政治面貌',
   `AthJianLi` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '简历',
   `SF_BanJi` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '002' COMMENT '班级',
   `SF_BanJiT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '班级T',
@@ -1818,7 +1818,7 @@ CREATE TABLE `dict_xueshengguanli`  (
   `ChuShengRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `ShenGao` float(11, 2) NULL DEFAULT 0.00 COMMENT '身高',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_XueShengGuanLi_OID`(`OID` ASC) USING BTREE
+  INDEX `Dict_XueShengGuanLi_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -1837,18 +1837,18 @@ INSERT INTO `dict_xueshengguanli` VALUES ('0', '0007', 0, '2024-04-08', '', '', 
 -- ----------------------------
 DROP TABLE IF EXISTS `dict_xueshengguanlidtl1`;
 CREATE TABLE `dict_xueshengguanlidtl1`  (
-  `OID` int NOT NULL COMMENT '主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `RefPK` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联ID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   `Rec` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
   `JiuDuXueXiao` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '就读学校',
   `RiQiCong` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '日期从',
   `Dao` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到',
   `BeiZhu` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_XueShengGuanLiDtl1_OID`(`OID` ASC) USING BTREE
+  INDEX `Dict_XueShengGuanLiDtl1_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
@@ -1860,8 +1860,8 @@ CREATE TABLE `dict_xueshengguanlidtl1`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `dict_xueshengtaizhang11`;
 CREATE TABLE `dict_xueshengtaizhang11`  (
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL,
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL,
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
@@ -1869,11 +1869,11 @@ CREATE TABLE `dict_xueshengtaizhang11`  (
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '编号',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_XueShengTaiZhang11_OID`(`OID` ASC) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+  INDEX `Dict_XueShengTaiZhang11_OID`(`OID`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of dict_xueshengtaizhang11
@@ -1884,8 +1884,8 @@ CREATE TABLE `dict_xueshengtaizhang11`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `dict_yuangong`;
 CREATE TABLE `dict_yuangong`  (
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
@@ -1893,17 +1893,17 @@ CREATE TABLE `dict_yuangong`  (
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '编号',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
   `Addr` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '地址',
   `Tel` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '电话',
   `Email` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '邮件',
   `ChuShengRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `Age` int NULL DEFAULT 0 COMMENT '年龄',
+  `Age` int(11) NULL DEFAULT 0 COMMENT '年龄',
   `JinJiLianXiRen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '紧急联系人',
-  `XingBie` int NULL DEFAULT 0 COMMENT '性别',
-  `ZZMM` int NULL DEFAULT 0 COMMENT '政治面貌',
-  `XiaoShouLeiXing` int NULL DEFAULT 0 COMMENT '销售类型',
+  `XingBie` int(11) NULL DEFAULT 0 COMMENT '性别',
+  `ZZMM` int(11) NULL DEFAULT 0 COMMENT '政治面貌',
+  `XiaoShouLeiXing` int(11) NULL DEFAULT 0 COMMENT '销售类型',
   `StrXuanKe` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '选课',
   `StrXuanKeT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '选课T',
   `StrXuanZeGangWei3` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '选择岗位3',
@@ -1911,7 +1911,7 @@ CREATE TABLE `dict_yuangong`  (
   `StrXuanZeBuMen4` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '选择部门4',
   `StrXuanZeBuMen4T` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '选择部门4T',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_YuanGong_OID`(`OID` ASC) USING BTREE
+  INDEX `Dict_YuanGong_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -1926,9 +1926,9 @@ INSERT INTO `dict_yuangong` VALUES (0, 332, '2024-03-14', '', '2323243434', '0',
 -- ----------------------------
 DROP TABLE IF EXISTS `dict_yuangongluli`;
 CREATE TABLE `dict_yuangongluli`  (
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   `Rec` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
   `RefPK` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联ID',
@@ -1937,7 +1937,7 @@ CREATE TABLE `dict_yuangongluli`  (
   `ZhengMingRenName` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '姓名',
   `ZhengMingRenEmail` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '邮件',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_YuanGongLuLi_OID`(`OID` ASC) USING BTREE
+  INDEX `Dict_YuanGongLuLi_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -1953,16 +1953,16 @@ INSERT INTO `dict_yuangongluli` VALUES (332, 0, 844, '2024-03-14 15:13', 'admin'
 -- ----------------------------
 DROP TABLE IF EXISTS `dict_yuangonglulizhengmingcailai`;
 CREATE TABLE `dict_yuangonglulizhengmingcailai`  (
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   `Rec` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
   `RefPK` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联ID',
   `F232` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '232',
   `SaDaFa` float NULL DEFAULT NULL COMMENT '撒打发',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_YuanGongLuLiZhengMingCaiLai_OID`(`OID` ASC) USING BTREE
+  INDEX `Dict_YuanGongLuLiZhengMingCaiLai_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -1978,16 +1978,16 @@ DROP TABLE IF EXISTS `dict_zichantaizhang`;
 CREATE TABLE `dict_zichantaizhang`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '编号',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建时间',
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   `OrgNo` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人部门',
   `Starter` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
-  `OID` int NOT NULL COMMENT '主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Dict_ZiChanTaiZhang_OID`(`OID` ASC) USING BTREE
+  INDEX `Dict_ZiChanTaiZhang_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
@@ -2000,16 +2000,16 @@ CREATE TABLE `dict_zichantaizhang`  (
 DROP TABLE IF EXISTS `erp_orderbill`;
 CREATE TABLE `erp_orderbill`  (
   `No` varchar(3) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '订单编号',
-  `Name` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
+  `Name` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   `BillDate` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据日期',
   `ShengQu` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '省区',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `RecNo` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '记录人编号',
-  `RecName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '记录人名称',
-  `RecDeptNo` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '部门编号',
-  `RecDeptName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '部门名称',
+  `RecNo` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '记录人编号',
+  `RecName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '记录人名称',
+  `RecDeptNo` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '部门编号',
+  `RecDeptName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '部门名称',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `ERP_OrderBill_No`(`No` ASC) USING BTREE
+  INDEX `ERP_OrderBill_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -2024,13 +2024,13 @@ INSERT INTO `erp_orderbill` VALUES ('002', '阿斯顿发射点吧 ', '', '002', 
 DROP TABLE IF EXISTS `erp_orderbilldtl`;
 CREATE TABLE `erp_orderbilldtl`  (
   `MyPK` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
-  `BillNo` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单号',
-  `NianYue` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
-  `GongZuoDanWei` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '工作单位',
-  `ZhengMingRen` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '证明人',
-  `BeiZhu` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '备注',
+  `BillNo` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单号',
+  `NianYue` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
+  `GongZuoDanWei` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '工作单位',
+  `ZhengMingRen` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '证明人',
+  `BeiZhu` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `ERP_OrderBillDtl_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `ERP_OrderBillDtl_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -2047,7 +2047,7 @@ CREATE TABLE `erp_shengqu`  (
   `No` varchar(3) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号',
   `Name` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `ERP_ShengQu_No`(`No` ASC) USING BTREE
+  INDEX `ERP_ShengQu_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -2061,11 +2061,11 @@ INSERT INTO `erp_shengqu` VALUES ('002', '武汉');
 -- ----------------------------
 DROP TABLE IF EXISTS `f323`;
 CREATE TABLE `f323`  (
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL,
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL,
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `F323_OID`(`OID` ASC) USING BTREE
+  INDEX `F323_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -2078,8 +2078,8 @@ CREATE TABLE `f323`  (
 DROP TABLE IF EXISTS `frm_anquanbukaochadan`;
 CREATE TABLE `frm_anquanbukaochadan`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `ChuFaDi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '出发地',
   `MuDeDi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '目的地',
   `HangXianMingChen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '航线名称',
@@ -2093,7 +2093,7 @@ CREATE TABLE `frm_anquanbukaochadan`  (
   `Rec` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '记录人',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Frm_AnQuanBuKaoChaDAN_OID`(`OID` ASC) USING BTREE
+  INDEX `Frm_AnQuanBuKaoChaDAN_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -2118,23 +2118,23 @@ CREATE TABLE `frm_bbs`  (
   `ParentNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父节点',
   `WorkID` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '工作ID/OID',
   `Docs` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '内容',
-  `Rec` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
-  `RecName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
+  `Rec` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
+  `RecName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录日期时间',
-  `DeptNo` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '部门编号',
-  `DeptName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
+  `DeptNo` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '部门编号',
+  `DeptName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   `FrmID` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单ID',
-  `FrmName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单名称(可以为空)',
+  `FrmName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单名称(可以为空)',
   `MyFileName` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '附件或图片',
   `MyFilePath` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'MyFilePath',
   `MyFileExt` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'MyFileExt',
   `WebPath` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'WebPath',
-  `MyFileH` int NULL DEFAULT 0 COMMENT 'MyFileH',
-  `MyFileW` int NULL DEFAULT 0 COMMENT 'MyFileW',
+  `MyFileH` int(11) NULL DEFAULT 0 COMMENT 'MyFileH',
+  `MyFileW` int(11) NULL DEFAULT 0 COMMENT 'MyFileW',
   `MyFileSize` float NULL DEFAULT NULL COMMENT 'MyFileSize',
   `PKVal` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '工作ID/OID/PKVal/No',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `Frm_BBS_No`(`No` ASC) USING BTREE
+  INDEX `Frm_BBS_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '表单评论组件表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -2175,7 +2175,7 @@ INSERT INTO `frm_bbs` VALUES ('991212-41566-117100', '', '0', '248', '打发士�
 DROP TABLE IF EXISTS `frm_caiwubudiaozhadan`;
 CREATE TABLE `frm_caiwubudiaozhadan`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
-  `OID` int NOT NULL,
+  `OID` int(11) NOT NULL,
   PRIMARY KEY (`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
@@ -2190,8 +2190,8 @@ INSERT INTO `frm_caiwubudiaozhadan` VALUES ('0', 892891730);
 DROP TABLE IF EXISTS `frm_caiwubukaochadan`;
 CREATE TABLE `frm_caiwubukaochadan`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `HeZuoHangXianDeZongC` decimal(20, 4) NULL DEFAULT NULL COMMENT '合作航线的总成本',
   `HZHXDSCQJPG` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '合作航线的市场前景评估',
   `HZHXSZSCDZCHJ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '合作航线所在市场的政策环境',
@@ -2206,13 +2206,13 @@ CREATE TABLE `frm_caiwubukaochadan`  (
   `HZHXDWLFZJY` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '合作航线的未来发展建议',
   `HeZuoHangXianDeZongY` decimal(20, 4) NULL DEFAULT NULL COMMENT '合作航线的总营收',
   `HeZuoXingShi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '合作形式',
-  `HeZuoHangXianDeShiCh` int NULL DEFAULT 0 COMMENT '合作航线的市场份额',
+  `HeZuoHangXianDeShiCh` int(11) NULL DEFAULT 0 COMMENT '合作航线的市场份额',
   `HeZuoHangXianSuoZaiS` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '合作航线所在市场的竞争情况',
   `HZHXDYLQKPG` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '合作航线的盈利情况评估',
   `Rec` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '记录人',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Frm_CaiWuBuKaoChaDAN_OID`(`OID` ASC) USING BTREE
+  INDEX `Frm_CaiWuBuKaoChaDAN_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -2230,7 +2230,7 @@ INSERT INTO `frm_caiwubukaochadan` VALUES ('', 220, 223, 0.0000, '', '', 0.0000,
 -- ----------------------------
 DROP TABLE IF EXISTS `frm_ceshi111`;
 CREATE TABLE `frm_ceshi111`  (
-  `OID` int NOT NULL,
+  `OID` int(11) NOT NULL,
   PRIMARY KEY (`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
@@ -2254,21 +2254,21 @@ CREATE TABLE `frm_collection`  (
   `Icon` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '图标',
   `GroupID` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '分组ID',
   `WarningMsg` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '功能执行警告信息',
-  `MethodDocTypeOfFunc` int NULL DEFAULT 0 COMMENT '内容类型',
+  `MethodDocTypeOfFunc` int(11) NULL DEFAULT 0 COMMENT '内容类型',
   `MsgSuccess` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '成功提示信息',
   `MsgErr` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '失败提示信息',
   `Docs` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '方法内容',
-  `IsEnable` int NULL DEFAULT 1 COMMENT '是否启用？',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
-  `RefMethodType` int NULL DEFAULT 0 COMMENT '页面打开方式',
-  `PopHeight` int NULL DEFAULT 0 COMMENT '弹窗高度',
-  `PopWidth` int NULL DEFAULT 0 COMMENT '弹窗宽度',
-  `WhatAreYouTodo` int NULL DEFAULT 0 COMMENT '执行完毕后干啥？',
-  `ShowModel` int NULL DEFAULT 0 COMMENT '显示方式',
+  `IsEnable` int(11) NULL DEFAULT 1 COMMENT '是否启用？',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
+  `RefMethodType` int(11) NULL DEFAULT 0 COMMENT '页面打开方式',
+  `PopHeight` int(11) NULL DEFAULT 0 COMMENT '弹窗高度',
+  `PopWidth` int(11) NULL DEFAULT 0 COMMENT '弹窗宽度',
+  `WhatAreYouTodo` int(11) NULL DEFAULT 0 COMMENT '执行完毕后干啥？',
+  `ShowModel` int(11) NULL DEFAULT 0 COMMENT '显示方式',
   `AtPara` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'AtPara',
-  `IsZD` int NULL DEFAULT 0 COMMENT '是否折叠?',
+  `IsZD` int(11) NULL DEFAULT 0 COMMENT '是否折叠?',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `Frm_Collection_No`(`No` ASC) USING BTREE
+  INDEX `Frm_Collection_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '列表连接' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -2536,11 +2536,11 @@ CREATE TABLE `frm_dbrole`  (
   `MarkID` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '权限标记',
   `MarkName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '权限标记',
   `Docs` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `IsEnable` int NULL DEFAULT 1 COMMENT '是否启用？',
+  `IsEnable` int(11) NULL DEFAULT 1 COMMENT '是否启用？',
   `AtPara` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'AtPara',
   `DocsT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '岗位',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Frm_DBRole_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Frm_DBRole_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -2562,7 +2562,7 @@ CREATE TABLE `frm_deptcreate`  (
   `FrmID` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '表单',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '可以创建部门',
   PRIMARY KEY (`FrmID`, `FK_Dept`) USING BTREE,
-  INDEX `Frm_DeptCreateID`(`FrmID` ASC, `FK_Dept` ASC) USING BTREE
+  INDEX `Frm_DeptCreateID`(`FrmID`, `FK_Dept`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '单据部门' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -2578,10 +2578,10 @@ CREATE TABLE `frm_dictflow`  (
   `FrmID` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单ID',
   `FlowNo` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程编号',
   `Label` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '功能标签',
-  `IsShowListRight` int NULL DEFAULT 0 COMMENT '是否显示在列表右边',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
+  `IsShowListRight` int(11) NULL DEFAULT 0 COMMENT '是否显示在列表右边',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Frm_DictFlow_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Frm_DictFlow_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '台账子流程' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -2596,7 +2596,7 @@ CREATE TABLE `frm_empcreate`  (
   `FrmID` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '表单',
   `FK_Emp` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '人员',
   PRIMARY KEY (`FrmID`, `FK_Emp`) USING BTREE,
-  INDEX `Frm_EmpCreateID`(`FrmID` ASC, `FK_Emp` ASC) USING BTREE
+  INDEX `Frm_EmpCreateID`(`FrmID`, `FK_Emp`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '单据可创建的人员' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -2608,7 +2608,7 @@ CREATE TABLE `frm_empcreate`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `frm_f12`;
 CREATE TABLE `frm_f12`  (
-  `OID` int NOT NULL,
+  `OID` int(11) NOT NULL,
   PRIMARY KEY (`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
@@ -2621,7 +2621,7 @@ CREATE TABLE `frm_f12`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `frm_f121`;
 CREATE TABLE `frm_f121`  (
-  `OID` int NOT NULL,
+  `OID` int(11) NOT NULL,
   PRIMARY KEY (`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
@@ -2634,7 +2634,7 @@ CREATE TABLE `frm_f121`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `frm_f123`;
 CREATE TABLE `frm_f123`  (
-  `OID` int NOT NULL,
+  `OID` int(11) NOT NULL,
   PRIMARY KEY (`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
@@ -2647,7 +2647,7 @@ CREATE TABLE `frm_f123`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `frm_f1234567`;
 CREATE TABLE `frm_f1234567`  (
-  `OID` int NOT NULL,
+  `OID` int(11) NOT NULL,
   `F11` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '11',
   `IDCardName` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '濮撳悕',
   `IDCardNo` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '韬唤璇佸彿',
@@ -2670,7 +2670,7 @@ CREATE TABLE `frm_f1234567`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `frm_f123xxx`;
 CREATE TABLE `frm_f123xxx`  (
-  `OID` int NOT NULL,
+  `OID` int(11) NOT NULL,
   PRIMARY KEY (`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
@@ -2683,7 +2683,7 @@ CREATE TABLE `frm_f123xxx`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `frm_f2`;
 CREATE TABLE `frm_f2`  (
-  `OID` int NOT NULL,
+  `OID` int(11) NOT NULL,
   PRIMARY KEY (`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
@@ -2696,7 +2696,7 @@ CREATE TABLE `frm_f2`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `frm_f24`;
 CREATE TABLE `frm_f24`  (
-  `OID` int NOT NULL,
+  `OID` int(11) NOT NULL,
   PRIMARY KEY (`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
@@ -2709,7 +2709,7 @@ CREATE TABLE `frm_f24`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `frm_fdafangfa`;
 CREATE TABLE `frm_fdafangfa`  (
-  `OID` int NOT NULL,
+  `OID` int(11) NOT NULL,
   PRIMARY KEY (`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
@@ -2723,7 +2723,7 @@ CREATE TABLE `frm_fdafangfa`  (
 DROP TABLE IF EXISTS `frm_feixingbudiaozhadan`;
 CREATE TABLE `frm_feixingbudiaozhadan`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
-  `OID` int NOT NULL,
+  `OID` int(11) NOT NULL,
   PRIMARY KEY (`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
@@ -2738,15 +2738,15 @@ INSERT INTO `frm_feixingbudiaozhadan` VALUES ('0', 892891730);
 DROP TABLE IF EXISTS `frm_feixingbukaochadan`;
 CREATE TABLE `frm_feixingbukaochadan`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `ChuFaDi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '出发地',
   `MuDeDi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '目的地',
   `HangXianMingChen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '航线名称',
   `HangBanShiJian` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `HangBanPinLu` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '航班频率',
   `FeiJiLeiXing` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '飞机类型',
-  `RanYouXiaoHao` int NULL DEFAULT 0 COMMENT '燃油消耗',
+  `RanYouXiaoHao` int(11) NULL DEFAULT 0 COMMENT '燃油消耗',
   `YunYingChengBen` decimal(20, 4) NULL DEFAULT NULL COMMENT '运营成本',
   `YingShouYuCe` decimal(20, 4) NULL DEFAULT NULL COMMENT '营收预测',
   `HeZuoXiJie` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '合作细节',
@@ -2757,7 +2757,7 @@ CREATE TABLE `frm_feixingbukaochadan`  (
   `Rec` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '记录人',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Frm_FeiXingBuKaoChaDAN_OID`(`OID` ASC) USING BTREE
+  INDEX `Frm_FeiXingBuKaoChaDAN_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -2781,17 +2781,17 @@ CREATE TABLE `frm_func`  (
   `Name` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '方法名',
   `FuncID` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '方法ID',
   `Icon` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '图标',
-  `FuncSrc` int NULL DEFAULT 0 COMMENT '功能来源',
+  `FuncSrc` int(11) NULL DEFAULT 0 COMMENT '功能来源',
   `DTSName` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '功能内容',
   `Docs` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '功能说明',
   `WarningMsg` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '独立方法警告信息',
-  `MethodDocTypeOfFunc` int NULL DEFAULT 0 COMMENT '内容类型',
+  `MethodDocTypeOfFunc` int(11) NULL DEFAULT 0 COMMENT '内容类型',
   `MethodDoc_Url` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'URL执行内容',
   `MsgSuccess` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '成功提示信息',
   `MsgErr` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '失败提示信息',
-  `IsHavePara` int NULL DEFAULT 0 COMMENT '是否含有参数?',
+  `IsHavePara` int(11) NULL DEFAULT 0 COMMENT '是否含有参数?',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `Frm_Func_No`(`No` ASC) USING BTREE
+  INDEX `Frm_Func_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '功能' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -2803,36 +2803,36 @@ CREATE TABLE `frm_func`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `frm_generbill`;
 CREATE TABLE `frm_generbill`  (
-  `WorkID` int NOT NULL DEFAULT 0 COMMENT 'WorkID',
+  `WorkID` int(11) NOT NULL DEFAULT 0 COMMENT 'WorkID',
   `FK_FrmTree` varchar(10) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据类别',
   `FrmID` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据ID',
-  `FrmName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据名称',
+  `FrmName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据名称',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `Title` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
-  `BillSta` int NULL DEFAULT 0 COMMENT '状态(简)',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
-  `Starter` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
-  `StarterName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
-  `Sender` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发送人',
+  `BillSta` int(11) NULL DEFAULT 0 COMMENT '状态(简)',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
+  `Starter` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
+  `StarterName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
+  `Sender` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发送人',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录日期',
   `SendDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据活动时间',
-  `NDStep` int NULL DEFAULT 0 COMMENT '步骤',
+  `NDStep` int(11) NULL DEFAULT 0 COMMENT '步骤',
   `NDStepName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '步骤名称',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '部门',
   `DeptName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '部门名称',
-  `PRI` int NULL DEFAULT 1 COMMENT '优先级',
+  `PRI` int(11) NULL DEFAULT 1 COMMENT '优先级',
   `SDTOfNode` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '节点应完成时间',
   `SDTOfFlow` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据应完成时间',
   `PFrmID` varchar(3) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父单据编号',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父单据ID',
-  `TSpan` int NULL DEFAULT 0 COMMENT '时间段',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父单据ID',
+  `TSpan` int(11) NULL DEFAULT 0 COMMENT '时间段',
   `AtPara` varchar(2000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数(单据运行设置临时存储的参数)',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参与人',
   `GUID` varchar(36) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `DeptNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '部门',
   PRIMARY KEY (`WorkID`) USING BTREE,
-  INDEX `Frm_GenerBill_WorkID`(`WorkID` ASC) USING BTREE
+  INDEX `Frm_GenerBill_WorkID`(`WorkID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '单据控制表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -2864,7 +2864,7 @@ INSERT INTO `frm_generbill` VALUES (320, '104', 'Bill_ChuMenFangXingShan', '出�
 DROP TABLE IF EXISTS `frm_generlist`;
 CREATE TABLE `frm_generlist`  (
   `No` varchar(190) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号',
-  `Name` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
+  `Name` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   `DBType` varchar(600) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '数据源类型',
   `DBSrc` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '数据源',
   `ExpStr` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '表达式',
@@ -2872,14 +2872,14 @@ CREATE TABLE `frm_generlist`  (
   `TitleField` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '焦点字段',
   `DTField` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '日期查询字段',
   `GroupField` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '分组字段',
-  `RowOpenModel` int NULL DEFAULT 2 COMMENT '行记录打开模式',
-  `SearchDictOpenType` int NULL DEFAULT 0 COMMENT '双击行打开内容',
+  `RowOpenModel` int(11) NULL DEFAULT 2 COMMENT '行记录打开模式',
+  `SearchDictOpenType` int(11) NULL DEFAULT 0 COMMENT '双击行打开内容',
   `UrlExt` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '要打开的Url',
-  `PopHeight` int NULL DEFAULT 500 COMMENT '弹窗高度',
-  `PopWidth` int NULL DEFAULT 760 COMMENT '弹窗宽度',
+  `PopHeight` int(11) NULL DEFAULT 500 COMMENT '弹窗高度',
+  `PopWidth` int(11) NULL DEFAULT 760 COMMENT '弹窗宽度',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'AtPara',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `Frm_GenerList_No`(`No` ASC) USING BTREE
+  INDEX `Frm_GenerList_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -2893,14 +2893,14 @@ INSERT INTO `frm_generlist` VALUES ('9131011-491014-9313', '我的列表', '', '
 DROP TABLE IF EXISTS `frm_groupmethod`;
 CREATE TABLE `frm_groupmethod`  (
   `No` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号',
-  `FrmID` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单ID',
+  `FrmID` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单ID',
   `Name` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标签',
-  `Icon` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Icon',
+  `Icon` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Icon',
   `OrgNo` varchar(40) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'OrgNo',
-  `Idx` int NULL DEFAULT 0 COMMENT '顺序号',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT '顺序号',
   `AtPara` varchar(3000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'AtPara',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `Frm_GroupMethod_No`(`No` ASC) USING BTREE
+  INDEX `Frm_GroupMethod_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '方法分组' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -2927,7 +2927,7 @@ INSERT INTO `frm_groupmethod` VALUES ('94413-411123-1114114', 'Dict_CeShi', '相
 -- ----------------------------
 DROP TABLE IF EXISTS `frm_gtable`;
 CREATE TABLE `frm_gtable`  (
-  `OID` int NOT NULL,
+  `OID` int(11) NOT NULL,
   PRIMARY KEY (`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
@@ -2941,10 +2941,10 @@ CREATE TABLE `frm_gtable`  (
 DROP TABLE IF EXISTS `frm_huanpingbaogao`;
 CREATE TABLE `frm_huanpingbaogao`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Frm_HuanPingBaoGao_OID`(`OID` ASC) USING BTREE
+  INDEX `Frm_HuanPingBaoGao_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -2956,8 +2956,8 @@ CREATE TABLE `frm_huanpingbaogao`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `frm_kaifazhebiaodan`;
 CREATE TABLE `frm_kaifazhebiaodan`  (
-  `OID` int NOT NULL,
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL,
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   PRIMARY KEY (`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
@@ -2971,7 +2971,7 @@ CREATE TABLE `frm_kaifazhebiaodan`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `frm_keletest`;
 CREATE TABLE `frm_keletest`  (
-  `OID` int NOT NULL,
+  `OID` int(11) NOT NULL,
   PRIMARY KEY (`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
@@ -2984,7 +2984,7 @@ CREATE TABLE `frm_keletest`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `frm_keletest222`;
 CREATE TABLE `frm_keletest222`  (
-  `OID` int NOT NULL,
+  `OID` int(11) NOT NULL,
   PRIMARY KEY (`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
@@ -2998,10 +2998,10 @@ CREATE TABLE `frm_keletest222`  (
 DROP TABLE IF EXISTS `frm_kexingxingfenxibaoga`;
 CREATE TABLE `frm_kexingxingfenxibaoga`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Frm_KeXingXingFenXiBaoGa_OID`(`OID` ASC) USING BTREE
+  INDEX `Frm_KeXingXingFenXiBaoGa_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -3023,28 +3023,28 @@ CREATE TABLE `frm_method`  (
   `FrmID` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单ID',
   `FlowNo` varchar(10) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程编号',
   `Icon` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '图标',
-  `ShowModel` int NULL DEFAULT 0 COMMENT '显示方式',
-  `PopHeight` int NULL DEFAULT 100 COMMENT '弹窗高度',
-  `PopWidth` int NULL DEFAULT 260 COMMENT '弹窗宽度',
-  `IsMyBillToolBar` int NULL DEFAULT 1 COMMENT '是否显示在MyBill.htm工具栏上',
-  `IsMyBillToolExt` int NULL DEFAULT 0 COMMENT '是否显示在MyBill.htm工具栏右边的更多按钮里',
-  `IsSearchBar` int NULL DEFAULT 0 COMMENT '是否显示在Search.htm工具栏上(用于批处理)',
-  `DTSDataWay` int NULL DEFAULT 0 COMMENT '同步相同字段数据方式',
+  `ShowModel` int(11) NULL DEFAULT 0 COMMENT '显示方式',
+  `PopHeight` int(11) NULL DEFAULT 100 COMMENT '弹窗高度',
+  `PopWidth` int(11) NULL DEFAULT 260 COMMENT '弹窗宽度',
+  `IsMyBillToolBar` int(11) NULL DEFAULT 1 COMMENT '是否显示在MyBill.htm工具栏上',
+  `IsMyBillToolExt` int(11) NULL DEFAULT 0 COMMENT '是否显示在MyBill.htm工具栏右边的更多按钮里',
+  `IsSearchBar` int(11) NULL DEFAULT 0 COMMENT '是否显示在Search.htm工具栏上(用于批处理)',
+  `DTSDataWay` int(11) NULL DEFAULT 0 COMMENT '同步相同字段数据方式',
   `DTSSpecFiels` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '要同步的字段',
-  `DTSWhenFlowOver` int NULL DEFAULT 0 COMMENT '流程结束后同步？',
-  `DTSWhenNodeOver` int NULL DEFAULT 0 COMMENT '节点发送成功后同步？',
-  `WhatAreYouTodo` int NULL DEFAULT 0 COMMENT '执行完毕后干啥？',
+  `DTSWhenFlowOver` int(11) NULL DEFAULT 0 COMMENT '流程结束后同步？',
+  `DTSWhenNodeOver` int(11) NULL DEFAULT 0 COMMENT '节点发送成功后同步？',
+  `WhatAreYouTodo` int(11) NULL DEFAULT 0 COMMENT '执行完毕后干啥？',
   `MethodDoc_Url` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '连接URL',
   `Docs` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '方法内容',
-  `RefMethodType` int NULL DEFAULT 0 COMMENT '方法类型',
+  `RefMethodType` int(11) NULL DEFAULT 0 COMMENT '方法类型',
   `WarningMsg` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '功能执行警告信息',
   `MsgSuccess` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '成功提示信息',
   `MsgErr` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '失败提示信息',
-  `MethodDocTypeOfFunc` int NULL DEFAULT 0 COMMENT '内容类型',
-  `IsEnable` int NULL DEFAULT 1 COMMENT '是否启用？',
-  `IsList` int NULL DEFAULT 0 COMMENT '是否显示在列表?',
-  `IsHavePara` int NULL DEFAULT 0 COMMENT '是否含有参数?',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
+  `MethodDocTypeOfFunc` int(11) NULL DEFAULT 0 COMMENT '内容类型',
+  `IsEnable` int(11) NULL DEFAULT 1 COMMENT '是否启用？',
+  `IsList` int(11) NULL DEFAULT 0 COMMENT '是否显示在列表?',
+  `IsHavePara` int(11) NULL DEFAULT 0 COMMENT '是否含有参数?',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
   `SQLScript` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'SQL脚本内容',
   `JSScript` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'JS脚本内容',
   `TSScript` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'TS脚本内容',
@@ -3054,12 +3054,12 @@ CREATE TABLE `frm_method`  (
   `MyFilePath` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'MyFilePath',
   `MyFileExt` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'MyFileExt',
   `WebPath` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'WebPath',
-  `MyFileH` int NULL DEFAULT 0 COMMENT 'MyFileH',
-  `MyFileW` int NULL DEFAULT 0 COMMENT 'MyFileW',
+  `MyFileH` int(11) NULL DEFAULT 0 COMMENT 'MyFileH',
+  `MyFileW` int(11) NULL DEFAULT 0 COMMENT 'MyFileW',
   `MyFileSize` float(11, 2) NULL DEFAULT 0.00 COMMENT 'MyFileSize',
   `Tag2` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'Tag2',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `Frm_Method_No`(`No` ASC) USING BTREE
+  INDEX `Frm_Method_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '功能方法' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -3098,7 +3098,7 @@ INSERT INTO `frm_method` VALUES ('Dict_YuanGong_044', '处罚流程', '044', '81
 DROP TABLE IF EXISTS `frm_peicanbudiaozhadan`;
 CREATE TABLE `frm_peicanbudiaozhadan`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
-  `OID` int NOT NULL,
+  `OID` int(11) NOT NULL,
   PRIMARY KEY (`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
@@ -3113,10 +3113,10 @@ INSERT INTO `frm_peicanbudiaozhadan` VALUES ('0', 892891730);
 DROP TABLE IF EXISTS `frm_qingjiadan`;
 CREATE TABLE `frm_qingjiadan`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `Title` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '标题',
-  `WFState` int NULL DEFAULT 0 COMMENT '状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '状态',
   `BillNo` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '单号',
   `FlowEmps` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '参与人',
   `FlowStarter` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '发起人',
@@ -3126,17 +3126,17 @@ CREATE TABLE `frm_qingjiadan`  (
   `QJTo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `QJFrom` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `QJDays` int NULL DEFAULT 0 COMMENT '天数',
+  `QJDays` int(11) NULL DEFAULT 0 COMMENT '天数',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Emps',
   `FK_Dept` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '操作员部门',
-  `QingJiaLeiXing` int NULL DEFAULT -1 COMMENT '请假类型',
+  `QingJiaLeiXing` int(11) NULL DEFAULT -1 COMMENT '请假类型',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '操作员部门名称',
   `QingJiaYuanYin` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '请假原因',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '年月',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Frm_QingJiaDan_OID`(`OID` ASC) USING BTREE
+  INDEX `Frm_QingJiaDan_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -3153,17 +3153,17 @@ INSERT INTO `frm_qingjiadan` VALUES (NULL, 0, 154, '集团总部 - admin 在 202
 DROP TABLE IF EXISTS `frm_qingjiadandev`;
 CREATE TABLE `frm_qingjiadandev`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `Tel` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '电话',
-  `TianShu` int NULL DEFAULT 0 COMMENT '天数',
+  `TianShu` int(11) NULL DEFAULT 0 COMMENT '天数',
   `ShenQingRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `Ath` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '我的图片',
   `YouBian` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '邮编',
   `AthPengZhuangTuPian` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '碰撞图片',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Frm_QingJiaDanDev_OID`(`OID` ASC) USING BTREE
+  INDEX `Frm_QingJiaDanDev_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -3176,14 +3176,14 @@ INSERT INTO `frm_qingjiadandev` VALUES ('0', 0, 0, '2024-02-21', '', 0, '', '', 
 -- ----------------------------
 DROP TABLE IF EXISTS `frm_qingjiadandevdtl1`;
 CREATE TABLE `frm_qingjiadandevdtl1`  (
-  `OID` int NOT NULL COMMENT '主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `RefPK` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联ID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   `Rec` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Frm_QingJiaDanDevDtl1_OID`(`OID` ASC) USING BTREE
+  INDEX `Frm_QingJiaDanDevDtl1_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -3195,14 +3195,14 @@ CREATE TABLE `frm_qingjiadandevdtl1`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `frm_qingjiadandevdtl2`;
 CREATE TABLE `frm_qingjiadandevdtl2`  (
-  `OID` int NOT NULL COMMENT '主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `RefPK` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联ID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   `Rec` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Frm_QingJiaDanDevDtl2_OID`(`OID` ASC) USING BTREE
+  INDEX `Frm_QingJiaDanDevDtl2_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -3215,10 +3215,10 @@ CREATE TABLE `frm_qingjiadandevdtl2`  (
 DROP TABLE IF EXISTS `frm_qingjiashan`;
 CREATE TABLE `frm_qingjiashan`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Frm_QingJiaShan_OID`(`OID` ASC) USING BTREE
+  INDEX `Frm_QingJiaShan_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -3231,10 +3231,10 @@ CREATE TABLE `frm_qingjiashan`  (
 DROP TABLE IF EXISTS `frm_qingjiashanceshi`;
 CREATE TABLE `frm_qingjiashanceshi`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Frm_QingJiaShanCeShi_OID`(`OID` ASC) USING BTREE
+  INDEX `Frm_QingJiaShanCeShi_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -3247,10 +3247,10 @@ CREATE TABLE `frm_qingjiashanceshi`  (
 DROP TABLE IF EXISTS `frm_qingjiashanyanshi`;
 CREATE TABLE `frm_qingjiashanyanshi`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Frm_QingJiaShanYanShi_OID`(`OID` ASC) USING BTREE
+  INDEX `Frm_QingJiaShanYanShi_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -3263,16 +3263,16 @@ CREATE TABLE `frm_qingjiashanyanshi`  (
 DROP TABLE IF EXISTS `frm_searchfkenum`;
 CREATE TABLE `frm_searchfkenum`  (
   `MyPK` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
-  `FrmID` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单ID',
-  `KeyOfEn` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '字段',
-  `Name` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '字段名',
-  `UIBindKey` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '外键或者枚举值',
-  `IsEnum` int NULL DEFAULT 0 COMMENT '是否枚举?',
+  `FrmID` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单ID',
+  `KeyOfEn` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '字段',
+  `Name` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '字段名',
+  `UIBindKey` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '外键或者枚举值',
+  `IsEnum` int(11) NULL DEFAULT 0 COMMENT '是否枚举?',
   `ShowWay` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '显示方式',
-  `ShowWayT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '显示方式',
-  `IsMultiSelect` int NULL DEFAULT 0 COMMENT '多选?',
+  `ShowWayT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '显示方式',
+  `IsMultiSelect` int(11) NULL DEFAULT 0 COMMENT '多选?',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Frm_SearchFKEnum_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Frm_SearchFKEnum_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -3298,7 +3298,7 @@ INSERT INTO `frm_searchfkenum` VALUES ('ViewFrmDtl_BJTZ_CLZT', 'ViewFrmDtl_BJTZ'
 -- ----------------------------
 DROP TABLE IF EXISTS `frm_shaguabiaodan`;
 CREATE TABLE `frm_shaguabiaodan`  (
-  `OID` int NOT NULL,
+  `OID` int(11) NOT NULL,
   PRIMARY KEY (`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
@@ -3311,7 +3311,7 @@ CREATE TABLE `frm_shaguabiaodan`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `frm_shuagua1`;
 CREATE TABLE `frm_shuagua1`  (
-  `OID` int NOT NULL,
+  `OID` int(11) NOT NULL,
   PRIMARY KEY (`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
@@ -3324,7 +3324,7 @@ CREATE TABLE `frm_shuagua1`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `frm_shuagua2`;
 CREATE TABLE `frm_shuagua2`  (
-  `OID` int NOT NULL,
+  `OID` int(11) NOT NULL,
   PRIMARY KEY (`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
@@ -3340,7 +3340,7 @@ CREATE TABLE `frm_stationcreate`  (
   `FrmID` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '表单',
   `FK_Station` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '可以创建角色',
   PRIMARY KEY (`FrmID`, `FK_Station`) USING BTREE,
-  INDEX `Frm_StationCreateID`(`FrmID` ASC, `FK_Station` ASC) USING BTREE
+  INDEX `Frm_StationCreateID`(`FrmID`, `FK_Station`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '单据角色' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -3356,7 +3356,7 @@ CREATE TABLE `frm_stationdept`  (
   `FK_Station` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '工作角色',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '部门',
   PRIMARY KEY (`FK_Frm`, `FK_Station`, `FK_Dept`) USING BTREE,
-  INDEX `Frm_StationDeptID`(`FK_Frm` ASC, `FK_Station` ASC, `FK_Dept` ASC) USING BTREE
+  INDEX `Frm_StationDeptID`(`FK_Frm`, `FK_Station`, `FK_Dept`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '单据角色部门' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -3373,12 +3373,12 @@ CREATE TABLE `frm_toolbarbtn`  (
   `BtnLab` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标签',
   `FrmID` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单ID',
   `Icon` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '图标',
-  `PopHeight` int NULL DEFAULT 0 COMMENT '弹窗高度',
-  `PopWidth` int NULL DEFAULT 0 COMMENT '弹窗宽度',
-  `IsEnable` int NULL DEFAULT 1 COMMENT '是否启用？',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
+  `PopHeight` int(11) NULL DEFAULT 0 COMMENT '弹窗高度',
+  `PopWidth` int(11) NULL DEFAULT 0 COMMENT '弹窗宽度',
+  `IsEnable` int(11) NULL DEFAULT 1 COMMENT '是否启用？',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Frm_ToolbarBtn_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Frm_ToolbarBtn_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '实体工具栏按钮' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -3716,30 +3716,30 @@ DROP TABLE IF EXISTS `frm_track`;
 CREATE TABLE `frm_track`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
   `FrmID` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单ID',
-  `FrmName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单名称(可以为空)',
+  `FrmName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单名称(可以为空)',
   `ActionType` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
   `WorkID` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '工作ID/OID',
   `Msg` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '消息',
-  `Rec` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
-  `RecName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
+  `Rec` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
+  `RecName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录日期时间',
-  `FK_Dept` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '部门编号',
-  `DeptName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `FK_Dept` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '部门编号',
+  `DeptName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `FlowNo` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `FlowName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程名称',
-  `NodeID` int NULL DEFAULT 0 COMMENT '节点ID',
-  `NodeName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '节点名称',
-  `WorkIDOfFlow` int NULL DEFAULT 0 COMMENT '工作ID/OID',
+  `FlowName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程名称',
+  `NodeID` int(11) NULL DEFAULT 0 COMMENT '节点ID',
+  `NodeName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '节点名称',
+  `WorkIDOfFlow` int(11) NULL DEFAULT 0 COMMENT '工作ID/OID',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'AtPara',
   `ActionTypeName` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '类型(名称)',
   `DB` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '数据',
-  `RecNo` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '记录人',
-  `DeptNo` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '部门编号',
-  `FrmTrackSta` int NULL DEFAULT 0 COMMENT '组件状态',
+  `RecNo` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '记录人',
+  `DeptNo` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '部门编号',
+  `FrmTrackSta` int(11) NULL DEFAULT 0 COMMENT '组件状态',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Frm_Track_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Frm_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '表单轨迹表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -3915,10 +3915,10 @@ INSERT INTO `frm_track` VALUES ('feddc595-476b-4ddb-a1a2-362004dc59d0', 'Dict_Xu
 DROP TABLE IF EXISTS `frm_vstobiaoshan`;
 CREATE TABLE `frm_vstobiaoshan`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Frm_VSTOBiaoShan_OID`(`OID` ASC) USING BTREE
+  INDEX `Frm_VSTOBiaoShan_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -3931,7 +3931,7 @@ CREATE TABLE `frm_vstobiaoshan`  (
 DROP TABLE IF EXISTS `frm_xmjhsqs`;
 CREATE TABLE `frm_xmjhsqs`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
-  `OID` int NOT NULL,
+  `OID` int(11) NOT NULL,
   `PrjNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
   `XMMC` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `BZ` varchar(3000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '备注',
@@ -3950,7 +3950,7 @@ INSERT INTO `frm_xmjhsqs` VALUES ('0', 2141206348, '4555345', '345345435', '&lt;
 DROP TABLE IF EXISTS `frm_xmkxxfxbg`;
 CREATE TABLE `frm_xmkxxfxbg`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
-  `OID` int NOT NULL,
+  `OID` int(11) NOT NULL,
   `PrjName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `PrjNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
   `GaiShu` varchar(3000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '概述',
@@ -3970,7 +3970,7 @@ DROP TABLE IF EXISTS `frm_yusuanshenqing`;
 CREATE TABLE `frm_yusuanshenqing`  (
   `JingFeiCeSuanYiJuJiShuoMing` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '经费测算依据及说明',
   `JingFeiZongXuQiu` decimal(20, 4) NULL DEFAULT NULL COMMENT '一、经费总需求',
-  `OID` int NOT NULL,
+  `OID` int(11) NOT NULL,
   `BeiZhu_JingFeiZongXuQiu` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '备注',
   `XiangMuJingFei` decimal(20, 4) NULL DEFAULT NULL COMMENT '1、其中项目经费',
   `BeiZhu_XMJF_YSSQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '备注',
@@ -3997,7 +3997,7 @@ CREATE TABLE `frm_yusuanshenqing`  (
   `ShiYongShangNianJieZ` decimal(20, 4) NULL DEFAULT NULL COMMENT '3、其中使用上年结转经费',
   `BeiZhu_SYSNJZJF_YSSQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '备注',
   `Rec` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID(自动增加)',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID(自动增加)',
   `AtPara` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '扩展数据存储字段',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '更新时间',
   `TianXieShuoMing_JFXQJAP` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '填写说明',
@@ -4015,10 +4015,10 @@ INSERT INTO `frm_yusuanshenqing` VALUES ('', 0.0000, 892891730, '', 0.0000, '', 
 DROP TABLE IF EXISTS `frm_zijinlaiyuanshuoming`;
 CREATE TABLE `frm_zijinlaiyuanshuoming`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
-  `FID` int NULL DEFAULT 0 COMMENT '干流程主键',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '干流程主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Frm_ZiJinLaiYuanShuoMing_OID`(`OID` ASC) USING BTREE
+  INDEX `Frm_ZiJinLaiYuanShuoMing_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -4030,20 +4030,20 @@ CREATE TABLE `frm_zijinlaiyuanshuoming`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `gen_table`;
 CREATE TABLE `gen_table`  (
-  `table_id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-  `table_name` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '表名称',
+  `table_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '编号',
+  `table_name` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '表名称',
   `table_comment` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '表描述',
   `sub_table_name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '关联子表的表名',
   `sub_table_fk_name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '子表关联的外键名',
   `class_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '实体类名称',
-  `tpl_category` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT 'crud' COMMENT '使用的模板（crud单表操作 tree树表操作 sub主子表操作）',
+  `tpl_category` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT 'crud' COMMENT '使用的模板（crud单表操作 tree树表操作 sub主子表操作）',
   `package_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '生成包路径',
   `module_name` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '生成模块名',
   `business_name` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '生成业务名',
   `function_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '生成功能名',
   `function_author` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '生成功能作者',
   `gen_type` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '0' COMMENT '生成代码方式（0zip压缩包 1自定义路径）',
-  `gen_path` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '/' COMMENT '生成路径（不填默认项目路径）',
+  `gen_path` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '/' COMMENT '生成路径（不填默认项目路径）',
   `options` varchar(1000) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '其它生成选项',
   `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
@@ -4051,7 +4051,7 @@ CREATE TABLE `gen_table`  (
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
   `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`table_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '代码生成业务表' ROW_FORMAT = COMPACT;
+) ENGINE = InnoDB AUTO_INCREMENT = 2 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '代码生成业务表' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of gen_table
@@ -4063,13 +4063,13 @@ INSERT INTO `gen_table` VALUES (1, 'sys_post', '岗位信息表', NULL, NULL, 'S
 -- ----------------------------
 DROP TABLE IF EXISTS `gen_table_column`;
 CREATE TABLE `gen_table_column`  (
-  `column_id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
+  `column_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '编号',
   `table_id` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '归属表编号',
-  `column_name` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '列名称',
+  `column_name` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '列名称',
   `column_comment` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '列描述',
   `column_type` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '列类型',
   `java_type` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'JAVA类型',
-  `java_field` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'JAVA字段名',
+  `java_field` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'JAVA字段名',
   `is_pk` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '是否主键（1是）',
   `is_increment` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '是否自增（1是）',
   `is_required` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '是否必填（1是）',
@@ -4077,16 +4077,16 @@ CREATE TABLE `gen_table_column`  (
   `is_edit` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '是否编辑字段（1是）',
   `is_list` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '是否列表字段（1是）',
   `is_query` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '是否查询字段（1是）',
-  `query_type` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT 'EQ' COMMENT '查询方式（等于、不等于、大于、小于、范围）',
-  `html_type` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '显示类型（文本框、文本域、下拉框、复选框、单选框、日期控件）',
-  `dict_type` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '字典类型',
-  `sort` int NULL DEFAULT NULL COMMENT '排序',
+  `query_type` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT 'EQ' COMMENT '查询方式（等于、不等于、大于、小于、范围）',
+  `html_type` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '显示类型（文本框、文本域、下拉框、复选框、单选框、日期控件）',
+  `dict_type` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '字典类型',
+  `sort` int(11) NULL DEFAULT NULL COMMENT '排序',
   `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
   `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
   PRIMARY KEY (`column_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 11 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '代码生成业务表字段' ROW_FORMAT = COMPACT;
+) ENGINE = InnoDB AUTO_INCREMENT = 12 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '代码生成业务表字段' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of gen_table_column
@@ -4111,9 +4111,9 @@ CREATE TABLE `gpm_deptmenu`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
   `FK_Menu` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '菜单',
   `FK_Dept` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '部门',
-  `IsChecked` int NULL DEFAULT 1 COMMENT '是否选中',
+  `IsChecked` int(11) NULL DEFAULT 1 COMMENT '是否选中',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `GPM_DeptMenu_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `GPM_DeptMenu_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '部门菜单' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -4129,9 +4129,9 @@ CREATE TABLE `gpm_empmenu`  (
   `FK_Menu` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '菜单',
   `FK_Emp` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '人员',
   `FK_App` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '系统编号',
-  `IsChecked` int NULL DEFAULT 1 COMMENT '是否选中',
+  `IsChecked` int(11) NULL DEFAULT 1 COMMENT '是否选中',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `GPM_EmpMenu_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `GPM_EmpMenu_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '人员菜单对应' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -4145,9 +4145,9 @@ DROP TABLE IF EXISTS `gpm_group`;
 CREATE TABLE `gpm_group`  (
   `No` varchar(3) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号',
   `Name` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
-  `Idx` int NULL DEFAULT 0 COMMENT '顺序',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT '顺序',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `GPM_Group_No`(`No` ASC) USING BTREE
+  INDEX `GPM_Group_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '权限组' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -4163,7 +4163,7 @@ CREATE TABLE `gpm_groupdept`  (
   `FK_Group` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '权限组',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '部门',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `GPM_GroupDept_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `GPM_GroupDept_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '权限组部门' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -4178,7 +4178,7 @@ CREATE TABLE `gpm_groupemp`  (
   `FK_Group` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '权限组',
   `FK_Emp` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '人员',
   PRIMARY KEY (`FK_Group`, `FK_Emp`) USING BTREE,
-  INDEX `GPM_GroupEmpID`(`FK_Group` ASC, `FK_Emp` ASC) USING BTREE
+  INDEX `GPM_GroupEmpID`(`FK_Group`, `FK_Emp`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '权限组人员' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -4193,9 +4193,9 @@ CREATE TABLE `gpm_groupmenu`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
   `FK_Group` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '权限组',
   `FK_Menu` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '菜单',
-  `IsChecked` int NULL DEFAULT 1 COMMENT '是否选中',
+  `IsChecked` int(11) NULL DEFAULT 1 COMMENT '是否选中',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `GPM_GroupMenu_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `GPM_GroupMenu_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '权限组菜单' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -4210,7 +4210,7 @@ CREATE TABLE `gpm_groupstation`  (
   `FK_Group` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '权限组',
   `FK_Station` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '角色',
   PRIMARY KEY (`FK_Group`, `FK_Station`) USING BTREE,
-  INDEX `GPM_GroupStationID`(`FK_Group` ASC, `FK_Station` ASC) USING BTREE
+  INDEX `GPM_GroupStationID`(`FK_Group`, `FK_Station`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '权限组角色' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -4225,10 +4225,10 @@ CREATE TABLE `gpm_menu`  (
   `No` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
   `Icon` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Icon',
   `Name` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '报表标题',
-  `Tag4` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '分析项目名称',
-  `ListModel` int NULL DEFAULT 0 COMMENT '维度显示格式',
-  `TagInt1` int NULL DEFAULT 0 COMMENT '合计位置?',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '报表标题',
+  `Tag4` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '分析项目名称',
+  `ListModel` int(11) NULL DEFAULT 0 COMMENT '维度显示格式',
+  `TagInt1` int(11) NULL DEFAULT 0 COMMENT '合计位置?',
   `Tag0` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '数据源SQL',
   `Tag1` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '维度1SQL',
   `Tag2` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '维度2SQL',
@@ -4237,32 +4237,32 @@ CREATE TABLE `gpm_menu`  (
   `Mark` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '标记',
   `FrmID` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'FrmID',
   `FlowNo` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'FlowNo',
-  `OpenWay` int NULL DEFAULT 1 COMMENT '打开方式',
+  `OpenWay` int(11) NULL DEFAULT 1 COMMENT '打开方式',
   `UrlExt` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '路由配置',
   `UrlPath` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'Vue文件路径',
   `path` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'path',
   `Alias` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '别名',
   `IframeOpenType` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'inner' COMMENT 'iframe打开方式',
-  `IframeOpenTypeT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'inner' COMMENT 'iframe打开方式',
+  `IframeOpenTypeT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'inner' COMMENT 'iframe打开方式',
   `MobileUrlExt` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '移动端连接',
-  `IsEnable` int NULL DEFAULT 1 COMMENT '是否启用?',
+  `IsEnable` int(11) NULL DEFAULT 1 COMMENT '是否启用?',
   `SystemNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'SystemNo',
   `ModuleNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '隶属模块编号',
-  `ModuleNoText` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '隶属模块编号',
+  `ModuleNoText` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '隶属模块编号',
   `OrgNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'OrgNo',
-  `Idx` int NULL DEFAULT 0 COMMENT '顺序号',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT '顺序号',
   `AtPara` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'AtPara',
-  `IsMyBillToolBar` int NULL DEFAULT 1 COMMENT '是否显示在MyDict.htm工具栏上',
-  `IsMyBillToolExt` int NULL DEFAULT 0 COMMENT '是否显示在MyDict.htm工具栏右边的更多按钮里',
-  `IsSearchBar` int NULL DEFAULT 0 COMMENT '是否显示在 SearchDict.htm工具栏上(用于批处理)',
-  `DTSDataWay` int NULL DEFAULT 0 COMMENT '同步相同字段数据方式',
+  `IsMyBillToolBar` int(11) NULL DEFAULT 1 COMMENT '是否显示在MyDict.htm工具栏上',
+  `IsMyBillToolExt` int(11) NULL DEFAULT 0 COMMENT '是否显示在MyDict.htm工具栏右边的更多按钮里',
+  `IsSearchBar` int(11) NULL DEFAULT 0 COMMENT '是否显示在 SearchDict.htm工具栏上(用于批处理)',
+  `DTSDataWay` int(11) NULL DEFAULT 0 COMMENT '同步相同字段数据方式',
   `DTSSpecFiels` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '要同步的字段',
-  `DTSWhenFlowOver` int NULL DEFAULT 0 COMMENT '流程结束后同步？',
-  `DTSWhenNodeOver` int NULL DEFAULT 0 COMMENT '节点发送成功后同步？',
-  `ModuleNoT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '隶属模块编号',
+  `DTSWhenFlowOver` int(11) NULL DEFAULT 0 COMMENT '流程结束后同步？',
+  `DTSWhenNodeOver` int(11) NULL DEFAULT 0 COMMENT '节点发送成功后同步？',
+  `ModuleNoT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '隶属模块编号',
   `EnName` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '对应的实体类',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `GPM_Menu_No`(`No` ASC) USING BTREE
+  INDEX `GPM_Menu_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '新建实体' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -4332,11 +4332,11 @@ CREATE TABLE `gpm_menudtl`  (
   `Name` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '条件标签',
   `Tag1` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标识',
   `UrlExt` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'SQL/标记/枚举值',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
   `Icon` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'Icon',
   `Model` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '模式',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `GPM_MenuDtl_No`(`No` ASC) USING BTREE
+  INDEX `GPM_MenuDtl_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '标签' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -4348,16 +4348,16 @@ CREATE TABLE `gpm_menudtl`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `gpm_module`;
 CREATE TABLE `gpm_module`  (
-  `No` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号',
+  `No` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号',
   `Name` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   `SystemNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '隶属系统',
   `Icon` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Icon',
-  `Idx` int NULL DEFAULT 0 COMMENT '顺序',
-  `IsEnable` int NULL DEFAULT 1 COMMENT 'IsEnable',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT '顺序',
+  `IsEnable` int(11) NULL DEFAULT 1 COMMENT 'IsEnable',
   `OrgNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '组织编号',
-  `ChildDisplayModel` int NULL DEFAULT 0 COMMENT 'ChildDisplayModel',
+  `ChildDisplayModel` int(11) NULL DEFAULT 0 COMMENT 'ChildDisplayModel',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `GPM_Module_No`(`No` ASC) USING BTREE
+  INDEX `GPM_Module_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '模块' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -4401,7 +4401,7 @@ CREATE TABLE `gpm_powercenter`  (
   `CtrlModelT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '控制模式',
   `AtPara` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'AtPara',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `GPM_PowerCenter_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `GPM_PowerCenter_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '权限中心' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -4419,9 +4419,9 @@ CREATE TABLE `gpm_stationmenu`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
   `FK_Menu` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '菜单',
   `FK_Station` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '角色',
-  `IsChecked` int NULL DEFAULT 1 COMMENT '是否选中',
+  `IsChecked` int(11) NULL DEFAULT 1 COMMENT '是否选中',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `GPM_StationMenu_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `GPM_StationMenu_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '角色菜单' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -4435,12 +4435,12 @@ DROP TABLE IF EXISTS `gpm_system`;
 CREATE TABLE `gpm_system`  (
   `No` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号',
   `Name` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
-  `IsEnable` int NULL DEFAULT 1 COMMENT '启用?',
+  `IsEnable` int(11) NULL DEFAULT 1 COMMENT '启用?',
   `Icon` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '图标',
   `OrgNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '组织编号',
-  `Idx` int NULL DEFAULT 0 COMMENT '顺序',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT '顺序',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `GPM_System_No`(`No` ASC) USING BTREE
+  INDEX `GPM_System_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '系统' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -4463,11 +4463,11 @@ CREATE TABLE `gpm_window`  (
   `EmpNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '用户编号',
   `WindowTemplateNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '模板编号',
   `Docs` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '内容',
-  `IsEnable` int NULL DEFAULT 0 COMMENT '是否可见?',
-  `Idx` int NULL DEFAULT 0 COMMENT '排序',
+  `IsEnable` int(11) NULL DEFAULT 0 COMMENT '是否可见?',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT '排序',
   `OrgNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'OrgNo',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `GPM_Window_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `GPM_Window_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '信息块' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -4481,32 +4481,32 @@ DROP TABLE IF EXISTS `gpm_windowtemplate`;
 CREATE TABLE `gpm_windowtemplate`  (
   `No` varchar(40) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号',
   `Name` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
-  `ColSpan` int NULL DEFAULT 1 COMMENT '占的列数',
+  `ColSpan` int(11) NULL DEFAULT 1 COMMENT '占的列数',
   `WinDocModel` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '内容类型',
   `Icon` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Icon',
   `PageID` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `MoreLab` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '更多标签',
   `MoreUrl` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '更多链接',
-  `MoreLinkModel` int NULL DEFAULT 0 COMMENT '打开方式',
-  `PopW` int NULL DEFAULT 500 COMMENT 'Pop宽度',
-  `PopH` int NULL DEFAULT 400 COMMENT 'Pop高度',
+  `MoreLinkModel` int(11) NULL DEFAULT 0 COMMENT '打开方式',
+  `PopW` int(11) NULL DEFAULT 500 COMMENT 'Pop宽度',
+  `PopH` int(11) NULL DEFAULT 400 COMMENT 'Pop高度',
   `Docs` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '内容表达式',
-  `Idx` int NULL DEFAULT 0 COMMENT '默认的排序',
-  `IsDel` int NULL DEFAULT 1 COMMENT '用户是否可删除',
-  `IsEnable` int NULL DEFAULT 0 COMMENT '是否禁用?',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT '默认的排序',
+  `IsDel` int(11) NULL DEFAULT 1 COMMENT '用户是否可删除',
+  `IsEnable` int(11) NULL DEFAULT 0 COMMENT '是否禁用?',
   `OrgNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'OrgNo',
   `LabOfFZ` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '分子标签',
   `SQLOfFZ` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '分子表达式',
   `LabOfFM` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '分母标签',
   `SQLOfFM` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '分子表达式',
   `LabOfRate` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '率标签',
-  `IsPie` int NULL DEFAULT 0 COMMENT '饼图?',
-  `IsLine` int NULL DEFAULT 0 COMMENT '折线图?',
-  `IsZZT` int NULL DEFAULT 0 COMMENT '柱状图?',
-  `IsRing` int NULL DEFAULT 0 COMMENT '显示环形图?',
-  `IsRate` int NULL DEFAULT 0 COMMENT '百分比扇形图?',
-  `DefaultChart` int NULL DEFAULT 0 COMMENT '默认显示图形',
-  `DBType` int NULL DEFAULT 0 COMMENT '数据源类型',
+  `IsPie` int(11) NULL DEFAULT 0 COMMENT '饼图?',
+  `IsLine` int(11) NULL DEFAULT 0 COMMENT '折线图?',
+  `IsZZT` int(11) NULL DEFAULT 0 COMMENT '柱状图?',
+  `IsRing` int(11) NULL DEFAULT 0 COMMENT '显示环形图?',
+  `IsRate` int(11) NULL DEFAULT 0 COMMENT '百分比扇形图?',
+  `DefaultChart` int(11) NULL DEFAULT 0 COMMENT '默认显示图形',
+  `DBType` int(11) NULL DEFAULT 0 COMMENT '数据源类型',
   `C1Ens` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '列1外键数据(可选)',
   `C2Ens` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '列2外键数据(可选)',
   `C3Ens` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '列3外键数据(可选)',
@@ -4515,10 +4515,10 @@ CREATE TABLE `gpm_windowtemplate`  (
   `W` float(11, 2) NULL DEFAULT 200.00 COMMENT '占的列数',
   `X` float(11, 2) NULL DEFAULT 200.00 COMMENT '占的列数',
   `Y` float(11, 2) NULL DEFAULT 200.00 COMMENT '占的列数',
-  `C0Ens` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '维度0数据',
+  `C0Ens` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '维度0数据',
   `Tag1` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'Tag1',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `GPM_WindowTemplate_No`(`No` ASC) USING BTREE
+  INDEX `GPM_WindowTemplate_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = 'Html信息块' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -4582,17 +4582,17 @@ DROP TABLE IF EXISTS `gpm_windowtemplatedtl`;
 CREATE TABLE `gpm_windowtemplatedtl`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
   `RefPK` varchar(40) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'RefPK',
-  `DBType` int NULL DEFAULT 0 COMMENT '数据源类型',
+  `DBType` int(11) NULL DEFAULT 0 COMMENT '数据源类型',
   `DBSrc` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '数据源',
-  `WindowsShowType` int NULL DEFAULT 0 COMMENT '显示类型',
+  `WindowsShowType` int(11) NULL DEFAULT 0 COMMENT '显示类型',
   `Name` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标签',
   `FontColor` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '字体风格',
   `Exp0` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表达式',
   `Exp1` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '表达式1',
   `UrlExt` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '链接/函数',
-  `FontColorT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'black' COMMENT '颜色',
+  `FontColorT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'black' COMMENT '颜色',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `GPM_WindowTemplateDtl_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `GPM_WindowTemplateDtl_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '数据项' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -4608,10 +4608,10 @@ INSERT INTO `gpm_windowtemplatedtl` VALUES ('5140-43613-103116', '48', 0, 'local
 -- ----------------------------
 DROP TABLE IF EXISTS `nd10rpt`;
 CREATE TABLE `nd10rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
@@ -4622,24 +4622,24 @@ CREATE TABLE `nd10rpt`  (
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参与人',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL COMMENT 'WorkID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Emps',
   `FK_Dept` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND10Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND10Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -4653,14 +4653,14 @@ INSERT INTO `nd10rpt` VALUES (802, 347, 0, 1002, '2024-04-08 18:27:48', '2024-04
 -- ----------------------------
 DROP TABLE IF EXISTS `nd10track`;
 CREATE TABLE `nd10track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -4671,8 +4671,8 @@ CREATE TABLE `nd10track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -4686,10 +4686,10 @@ INSERT INTO `nd10track` VALUES (1315957772, 1, '发送', 0, 350, 1001, 'Start No
 -- ----------------------------
 DROP TABLE IF EXISTS `nd11rpt`;
 CREATE TABLE `nd11rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
@@ -4700,24 +4700,24 @@ CREATE TABLE `nd11rpt`  (
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL COMMENT 'WorkID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND11Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND11Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -4731,14 +4731,14 @@ INSERT INTO `nd11rpt` VALUES (0, 0, 0, 1102, '2024-02-28 09:35:56', '2024-02-28 
 -- ----------------------------
 DROP TABLE IF EXISTS `nd11track`;
 CREATE TABLE `nd11track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -4749,8 +4749,8 @@ CREATE TABLE `nd11track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -4766,10 +4766,10 @@ INSERT INTO `nd11track` VALUES (706981232, 22, '审核', 0, 301, 1102, 'Node 2',
 -- ----------------------------
 DROP TABLE IF EXISTS `nd12rpt`;
 CREATE TABLE `nd12rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
@@ -4780,24 +4780,24 @@ CREATE TABLE `nd12rpt`  (
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参与人',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL COMMENT 'WorkID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Emps',
   `FK_Dept` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND12Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND12Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -4810,14 +4810,14 @@ INSERT INTO `nd12rpt` VALUES (0, 0, 0, 1201, '2024-02-28 09:31', '2024-02-28 09:
 -- ----------------------------
 DROP TABLE IF EXISTS `nd12track`;
 CREATE TABLE `nd12track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -4828,8 +4828,8 @@ CREATE TABLE `nd12track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -4842,7 +4842,7 @@ CREATE TABLE `nd12track`  (
 DROP TABLE IF EXISTS `nd13rpt`;
 CREATE TABLE `nd13rpt`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `ZSDANW` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '主送单位',
   `ShenQingRen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `CSDANW` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '抄送单位',
@@ -4851,18 +4851,18 @@ CREATE TABLE `nd13rpt`  (
   `NGBS` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '拟稿部室',
   `NGR` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '拟稿人',
   `FJ` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '附件',
-  `OID` int NOT NULL COMMENT 'OID',
+  `OID` int(11) NOT NULL COMMENT 'OID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '更新时间',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `CDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Emps',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `WJBT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '文件标题',
-  `YSFS` int NULL DEFAULT 0 COMMENT '印刷份数',
+  `YSFS` int(11) NULL DEFAULT 0 COMMENT '印刷份数',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND13Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND13Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
@@ -4875,14 +4875,14 @@ INSERT INTO `nd13rpt` VALUES ('', '集团总部 - admin 在 2023-03-01 15:51 发
 -- ----------------------------
 DROP TABLE IF EXISTS `nd13track`;
 CREATE TABLE `nd13track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -4893,8 +4893,8 @@ CREATE TABLE `nd13track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
@@ -4915,10 +4915,10 @@ INSERT INTO `nd13track` VALUES (51680677, 8, '流程结束', 0, 73611555, 1304, 
 -- ----------------------------
 DROP TABLE IF EXISTS `nd14rpt`;
 CREATE TABLE `nd14rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
@@ -4929,24 +4929,24 @@ CREATE TABLE `nd14rpt`  (
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL COMMENT 'WorkID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND14Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND14Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -4963,14 +4963,14 @@ INSERT INTO `nd14rpt` VALUES (0, 0, 0, 1401, '2024-03-19 17:39', '2024-03-19 17:
 -- ----------------------------
 DROP TABLE IF EXISTS `nd14track`;
 CREATE TABLE `nd14track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -4981,8 +4981,8 @@ CREATE TABLE `nd14track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -5008,10 +5008,10 @@ INSERT INTO `nd14track` VALUES (754382457, 18, '催办', 0, 111, 1402, '领导�
 -- ----------------------------
 DROP TABLE IF EXISTS `nd15rpt`;
 CREATE TABLE `nd15rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
@@ -5022,12 +5022,12 @@ CREATE TABLE `nd15rpt`  (
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL COMMENT 'WorkID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
@@ -5038,18 +5038,18 @@ CREATE TABLE `nd15rpt`  (
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `Tel` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '电话',
   `Email` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '邮件',
   `Addr` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '地址',
   `ChuShengRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `Age` int NULL DEFAULT 0 COMMENT '年龄',
+  `Age` int(11) NULL DEFAULT 0 COMMENT '年龄',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人所在的组织',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人名称',
   `YuanYin` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND15Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND15Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -5065,14 +5065,14 @@ INSERT INTO `nd15rpt` VALUES (0, 145, 0, 1502, '2024-02-26 15:35:13', '2024-02-2
 -- ----------------------------
 DROP TABLE IF EXISTS `nd15track`;
 CREATE TABLE `nd15track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -5083,8 +5083,8 @@ CREATE TABLE `nd15track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -5104,10 +5104,10 @@ INSERT INTO `nd15track` VALUES (297918278, 1, '发送', 0, 284, 1501, '嘉奖流
 -- ----------------------------
 DROP TABLE IF EXISTS `nd16rpt`;
 CREATE TABLE `nd16rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
@@ -5118,18 +5118,18 @@ CREATE TABLE `nd16rpt`  (
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL COMMENT 'WorkID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
@@ -5140,7 +5140,7 @@ CREATE TABLE `nd16rpt`  (
   `AthKeXingXingFenXiBaoGa` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '可行性分析报告',
   `AthHuanPingBaoGao` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '环评报告',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND16Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND16Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -5157,14 +5157,14 @@ INSERT INTO `nd16rpt` VALUES (0, 0, 0, 1604, '2024-04-13 12:34:16', '2024-04-13 
 -- ----------------------------
 DROP TABLE IF EXISTS `nd16track`;
 CREATE TABLE `nd16track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -5175,8 +5175,8 @@ CREATE TABLE `nd16track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -5220,10 +5220,10 @@ INSERT INTO `nd16track` VALUES (1991914101, 8, '流程结束', 0, 225, 1604, '�
 -- ----------------------------
 DROP TABLE IF EXISTS `nd17rpt`;
 CREATE TABLE `nd17rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
@@ -5234,12 +5234,12 @@ CREATE TABLE `nd17rpt`  (
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL COMMENT 'WorkID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
@@ -5252,20 +5252,20 @@ CREATE TABLE `nd17rpt`  (
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   `RiQiCong` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `Dao` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `TianShu` int NULL DEFAULT 0 COMMENT '天数',
-  `QingJiaLeiXing` int NULL DEFAULT 1 COMMENT '请假类型',
+  `TianShu` int(11) NULL DEFAULT 0 COMMENT '天数',
+  `QingJiaLeiXing` int(11) NULL DEFAULT 1 COMMENT '请假类型',
   `QingJiaYuanYin` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '请假原因',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `Tel` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '电话',
   `Email` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '邮件',
   `Addr` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '地址',
   `ChuShengRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `Age` int NULL DEFAULT 0 COMMENT '年龄',
+  `Age` int(11) NULL DEFAULT 0 COMMENT '年龄',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人所在的组织',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人名称',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND17Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND17Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -5279,14 +5279,14 @@ INSERT INTO `nd17rpt` VALUES (0, 145, 0, 1702, '2024-02-26 15:35:41', '2024-02-2
 -- ----------------------------
 DROP TABLE IF EXISTS `nd17track`;
 CREATE TABLE `nd17track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -5297,8 +5297,8 @@ CREATE TABLE `nd17track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -5312,18 +5312,18 @@ INSERT INTO `nd17track` VALUES (1455291326, 1, '发送', 0, 270, 1701, '贫困�
 -- ----------------------------
 DROP TABLE IF EXISTS `nd1801dtl1`;
 CREATE TABLE `nd1801dtl1`  (
-  `OID` int NOT NULL COMMENT '主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `RefPK` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联ID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   `Rec` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
   `ZhengMingRenEmp` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '证明人',
   `ZhengMingRenName` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '姓名',
   `ZhengMingRenTel` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '电话',
   `ZhengMingRenEmail` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '邮件',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND1801Dtl1_OID`(`OID` ASC) USING BTREE
+  INDEX `ND1801Dtl1_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -5340,10 +5340,10 @@ INSERT INTO `nd1801dtl1` VALUES (359, '208', 208, '2024-01-08', 'guoxiangbin', 1
 -- ----------------------------
 DROP TABLE IF EXISTS `nd18rpt`;
 CREATE TABLE `nd18rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
@@ -5354,26 +5354,26 @@ CREATE TABLE `nd18rpt`  (
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL COMMENT 'WorkID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   `RiQiCong` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `Dao` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `TianShu` int NULL DEFAULT 0 COMMENT '天数',
-  `QingJiaLeiXing` int NULL DEFAULT 0 COMMENT '请假类型',
+  `TianShu` int(11) NULL DEFAULT 0 COMMENT '天数',
+  `QingJiaLeiXing` int(11) NULL DEFAULT 0 COMMENT '请假类型',
   `QingJiaYuanYin` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `Tel` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '电话',
   `Email` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '邮件',
@@ -5387,7 +5387,7 @@ CREATE TABLE `nd18rpt`  (
   `FaRenTel` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '电话',
   `FaRenEmail` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '邮件',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND18Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND18Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -5399,14 +5399,14 @@ CREATE TABLE `nd18rpt`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd18track`;
 CREATE TABLE `nd18track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -5417,8 +5417,8 @@ CREATE TABLE `nd18track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
@@ -5448,10 +5448,10 @@ INSERT INTO `nd18track` VALUES (1015994285, 22, '审核', 0, 1740797257, 1801, '
 -- ----------------------------
 DROP TABLE IF EXISTS `nd19rpt`;
 CREATE TABLE `nd19rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
@@ -5462,27 +5462,27 @@ CREATE TABLE `nd19rpt`  (
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL COMMENT 'WorkID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   `MuDeDi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '目的地',
-  `DictName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '车牌号',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `DictName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '车牌号',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人所在的组织',
-  `DictNo` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '编号',
+  `DictNo` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '编号',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人名称',
   `YongCheRen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '用车人',
@@ -5493,7 +5493,7 @@ CREATE TABLE `nd19rpt`  (
   `TianShu` float(11, 2) NULL DEFAULT 0.00 COMMENT '天数',
   `SiJi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '司机',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND19Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND19Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -5516,14 +5516,14 @@ INSERT INTO `nd19rpt` VALUES (0, 255, 0, 1902, '2024-03-14 15:06:30', '2024-03-1
 -- ----------------------------
 DROP TABLE IF EXISTS `nd19track`;
 CREATE TABLE `nd19track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -5534,8 +5534,8 @@ CREATE TABLE `nd19track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -5558,10 +5558,10 @@ INSERT INTO `nd19track` VALUES (1385427201, 1, '发送', 0, 330, 1901, '长途�
 -- ----------------------------
 DROP TABLE IF EXISTS `nd1rpt`;
 CREATE TABLE `nd1rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
@@ -5572,31 +5572,31 @@ CREATE TABLE `nd1rpt`  (
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL COMMENT 'WorkID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   `QJFrom` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `QJTo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `QJDays` int NULL DEFAULT 0 COMMENT '天数',
-  `QingJiaLeiXing` int NULL DEFAULT -1 COMMENT '请假类型',
+  `QJDays` int(11) NULL DEFAULT 0 COMMENT '天数',
+  `QingJiaLeiXing` int(11) NULL DEFAULT -1 COMMENT '请假类型',
   `QingJiaYuanYin` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '请假原因',
   `SuoZaiYiYuan` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '所在医院',
   `AthBingLi` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '病例',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND1Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND1Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -5648,14 +5648,14 @@ INSERT INTO `nd1rpt` VALUES (0, 0, 0, 101, '2024-04-13 16:26', '2024-04-13 16:26
 -- ----------------------------
 DROP TABLE IF EXISTS `nd1track`;
 CREATE TABLE `nd1track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -5666,8 +5666,8 @@ CREATE TABLE `nd1track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -5826,10 +5826,10 @@ INSERT INTO `nd1track` VALUES (1036116138, 21, '抄送', 0, 1675196137, 101, '�
 -- ----------------------------
 DROP TABLE IF EXISTS `nd20rpt`;
 CREATE TABLE `nd20rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
@@ -5840,12 +5840,12 @@ CREATE TABLE `nd20rpt`  (
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL COMMENT 'WorkID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
@@ -5856,13 +5856,13 @@ CREATE TABLE `nd20rpt`  (
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
-  `bakGongLiShu` int NULL DEFAULT 0 COMMENT '(原)里程',
-  `GongLiShu` int NULL DEFAULT 0 COMMENT '里程',
+  `bakGongLiShu` int(11) NULL DEFAULT 0 COMMENT '(原)里程',
+  `GongLiShu` int(11) NULL DEFAULT 0 COMMENT '里程',
   `bakCaiGouRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `CaiGouRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
-  `bakCaiGouJinE` int NULL DEFAULT 0 COMMENT '(原)采购金额',
-  `CaiGouJinE` int NULL DEFAULT 0 COMMENT '采购金额',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
+  `bakCaiGouJinE` int(11) NULL DEFAULT 0 COMMENT '(原)采购金额',
+  `CaiGouJinE` int(11) NULL DEFAULT 0 COMMENT '采购金额',
   `bakCheLing` float(11, 2) NULL DEFAULT 0.00 COMMENT '(原)车龄',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人所在的组织',
   `CheLing` float(11, 2) NULL DEFAULT 0.00 COMMENT '车龄',
@@ -5872,15 +5872,15 @@ CREATE TABLE `nd20rpt`  (
   `bakBaoXianDaoQiRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人名称',
   `BaoXianDaoQiRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `bakCheLiangLeiXing` int NULL DEFAULT 0 COMMENT '(原)车辆类型',
-  `CheLiangLeiXing` int NULL DEFAULT 0 COMMENT '车辆类型',
-  `bakCLZT` int NULL DEFAULT 0 COMMENT '(原)车辆状态',
-  `CLZT` int NULL DEFAULT 0 COMMENT '车辆状态',
-  `bakYanSe` int NULL DEFAULT 0 COMMENT '(原)颜色',
-  `YanSe` int NULL DEFAULT 0 COMMENT '颜色',
+  `bakCheLiangLeiXing` int(11) NULL DEFAULT 0 COMMENT '(原)车辆类型',
+  `CheLiangLeiXing` int(11) NULL DEFAULT 0 COMMENT '车辆类型',
+  `bakCLZT` int(11) NULL DEFAULT 0 COMMENT '(原)车辆状态',
+  `CLZT` int(11) NULL DEFAULT 0 COMMENT '车辆状态',
+  `bakYanSe` int(11) NULL DEFAULT 0 COMMENT '(原)颜色',
+  `YanSe` int(11) NULL DEFAULT 0 COMMENT '颜色',
   `BianGengYuanYin` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '变更原因',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND20Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND20Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -5897,14 +5897,14 @@ INSERT INTO `nd20rpt` VALUES (0, 0, 0, 2001, '2024-02-13 15:40', '2024-02-13 15:
 -- ----------------------------
 DROP TABLE IF EXISTS `nd20track`;
 CREATE TABLE `nd20track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -5915,8 +5915,8 @@ CREATE TABLE `nd20track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -5932,10 +5932,10 @@ INSERT INTO `nd20track` VALUES (379440366, 1, '发送', 0, 272, 2001, '车辆变
 -- ----------------------------
 DROP TABLE IF EXISTS `nd21rpt`;
 CREATE TABLE `nd21rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
@@ -5946,43 +5946,43 @@ CREATE TABLE `nd21rpt`  (
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL COMMENT 'WorkID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
-  `DictNo` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '编号',
-  `DictName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '车牌号',
+  `DictNo` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '编号',
+  `DictName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '车牌号',
   `WeiXiuNeiRong` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '维修内容',
-  `GongLiShu` int NULL DEFAULT 0 COMMENT '里程',
+  `GongLiShu` int(11) NULL DEFAULT 0 COMMENT '里程',
   `YuJiFeiYong` decimal(20, 4) NULL DEFAULT NULL COMMENT '预计费用',
   `CaiGouRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `WeiXiuDiDian` decimal(20, 4) NULL DEFAULT NULL COMMENT '维修地点',
-  `CaiGouJinE` int NULL DEFAULT 0 COMMENT '采购金额',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `CaiGouJinE` int(11) NULL DEFAULT 0 COMMENT '采购金额',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `CheLing` float(11, 2) NULL DEFAULT 0.00 COMMENT '车龄',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人所在的组织',
   `BaoGuanRen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '保管人',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人名称',
   `BaoXianDaoQiRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `CheLiangLeiXing` int NULL DEFAULT 0 COMMENT '车辆类型',
-  `CLZT` int NULL DEFAULT 0 COMMENT '车辆状态',
-  `YanSe` int NULL DEFAULT 0 COMMENT '颜色',
+  `CheLiangLeiXing` int(11) NULL DEFAULT 0 COMMENT '车辆类型',
+  `CLZT` int(11) NULL DEFAULT 0 COMMENT '车辆状态',
+  `YanSe` int(11) NULL DEFAULT 0 COMMENT '颜色',
   `SunHuaiYuanYin` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '损坏原因',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND21Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND21Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -5999,14 +5999,14 @@ INSERT INTO `nd21rpt` VALUES (0, 0, 0, 2101, '2024-02-13 16:39', '2024-02-13 16:
 -- ----------------------------
 DROP TABLE IF EXISTS `nd21track`;
 CREATE TABLE `nd21track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -6017,8 +6017,8 @@ CREATE TABLE `nd21track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -6038,14 +6038,14 @@ CREATE TABLE `nd2201jiatingchengyuan`  (
   `ChengYuanName` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '姓名',
   `ChengYuanTel` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '电话',
   `ChengYuanEmail` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '邮件',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   `Rec` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
   `RefPK` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联ID',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND2201JiaTingChengYuan_OID`(`OID` ASC) USING BTREE
+  INDEX `ND2201JiaTingChengYuan_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -6059,14 +6059,14 @@ INSERT INTO `nd2201jiatingchengyuan` VALUES ('111', '11', '111', '111', 265, 0, 
 DROP TABLE IF EXISTS `nd2203`;
 CREATE TABLE `nd2203`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
-  `OID` int NOT NULL COMMENT 'WorkID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `CDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Rec` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Emps',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '标题',
   `ShenQingRen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '申请人',
   `ShenQingRiJi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `ShenQingRenBuMen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '申请人部门',
@@ -6074,11 +6074,11 @@ CREATE TABLE `nd2203`  (
   `KeHuBianHao` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '客户编号',
   `KeHuMingChen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '客户名称',
   `HeTongBianHao` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '合同编号',
-  `CSMJ` int NULL DEFAULT 0 COMMENT '测试枚举',
+  `CSMJ` int(11) NULL DEFAULT 0 COMMENT '测试枚举',
   `LeiBie` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '类别',
   `LeiBieT` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '类别',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND2203_OID`(`OID` ASC) USING BTREE
+  INDEX `ND2203_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
@@ -6091,10 +6091,10 @@ INSERT INTO `nd2203` VALUES ('', 1146766675, 0, '2023-04-06 15:10:02', '2023-04-
 -- ----------------------------
 DROP TABLE IF EXISTS `nd22rpt`;
 CREATE TABLE `nd22rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
@@ -6105,18 +6105,18 @@ CREATE TABLE `nd22rpt`  (
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL COMMENT 'WorkID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
@@ -6126,7 +6126,7 @@ CREATE TABLE `nd22rpt`  (
   `StrXuanZeGangWei5` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '选择岗位5',
   `StrXuanZeGangWei5T` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '选择岗位5T',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND22Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND22Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -6139,14 +6139,14 @@ INSERT INTO `nd22rpt` VALUES (0, 0, 0, 2201, '2024-01-30 11:30', '2024-01-30 11:
 -- ----------------------------
 DROP TABLE IF EXISTS `nd22track`;
 CREATE TABLE `nd22track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -6157,8 +6157,8 @@ CREATE TABLE `nd22track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -6170,10 +6170,10 @@ CREATE TABLE `nd22track`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd23rpt`;
 CREATE TABLE `nd23rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
@@ -6184,9 +6184,9 @@ CREATE TABLE `nd23rpt`  (
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `ZSDANW` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '主送单位',
@@ -6197,23 +6197,23 @@ CREATE TABLE `nd23rpt`  (
   `NGBS` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '拟稿部室',
   `NGR` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '拟稿人',
   `FJ` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '附件',
-  `OID` int NOT NULL COMMENT 'OID',
+  `OID` int(11) NOT NULL COMMENT 'OID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '更新时间',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `CDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '活动时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `WJBT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '文件标题',
-  `YSFS` int NULL DEFAULT 0 COMMENT '印刷份数',
+  `YSFS` int(11) NULL DEFAULT 0 COMMENT '印刷份数',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '申请人部门',
   `FlowNote` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '流程信息',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND23Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND23Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
@@ -6231,14 +6231,14 @@ INSERT INTO `nd23rpt` VALUES (0, 0, 0, 1301, '2023-09-14 08:14', '2023-09-14 08:
 -- ----------------------------
 DROP TABLE IF EXISTS `nd23track`;
 CREATE TABLE `nd23track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -6249,8 +6249,8 @@ CREATE TABLE `nd23track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
@@ -6264,10 +6264,10 @@ INSERT INTO `nd23track` VALUES (594933906, 1, '发送', 0, 403842039, 2301, 'Sta
 -- ----------------------------
 DROP TABLE IF EXISTS `nd24rpt`;
 CREATE TABLE `nd24rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
@@ -6278,12 +6278,12 @@ CREATE TABLE `nd24rpt`  (
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL COMMENT 'WorkID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Emps',
@@ -6295,21 +6295,21 @@ CREATE TABLE `nd24rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   `DictName` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `GongLiShu` int NULL DEFAULT 0 COMMENT '里程',
+  `GongLiShu` int(11) NULL DEFAULT 0 COMMENT '里程',
   `CaiGouRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `CaiGouJinE` int NULL DEFAULT 0 COMMENT '采购金额',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `CaiGouJinE` int(11) NULL DEFAULT 0 COMMENT '采购金额',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `CheLing` float(11, 2) NULL DEFAULT 0.00 COMMENT '车龄',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人所在的组织',
   `BaoGuanRen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '保管人',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人名称',
   `BaoXianDaoQiRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `CheLiangLeiXing` int NULL DEFAULT 0 COMMENT '车辆类型',
-  `CLZT` int NULL DEFAULT 0 COMMENT '车辆状态',
-  `YanSe` int NULL DEFAULT 0 COMMENT '颜色',
+  `CheLiangLeiXing` int(11) NULL DEFAULT 0 COMMENT '车辆类型',
+  `CLZT` int(11) NULL DEFAULT 0 COMMENT '车辆状态',
+  `YanSe` int(11) NULL DEFAULT 0 COMMENT '颜色',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND24Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND24Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -6322,14 +6322,14 @@ INSERT INTO `nd24rpt` VALUES (0, 0, 0, 2401, '2024-02-13 16:32', '2024-02-13 16:
 -- ----------------------------
 DROP TABLE IF EXISTS `nd24track`;
 CREATE TABLE `nd24track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -6340,8 +6340,8 @@ CREATE TABLE `nd24track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -6353,28 +6353,28 @@ CREATE TABLE `nd24track`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd2501dtl1`;
 CREATE TABLE `nd2501dtl1`  (
-  `OID` int NOT NULL COMMENT '主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `RefPK` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联ID',
-  `GongLiShu` int NULL DEFAULT 0 COMMENT '里程',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `GongLiShu` int(11) NULL DEFAULT 0 COMMENT '里程',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `CaiGouRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '采购日期',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
-  `CaiGouJinE` int NULL DEFAULT 0 COMMENT '采购金额',
+  `CaiGouJinE` int(11) NULL DEFAULT 0 COMMENT '采购金额',
   `Rec` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
   `CheLing` float NULL DEFAULT NULL COMMENT '车龄',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
   `BaoGuanRen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '保管人',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
   `BaoXianDaoQiRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '保险到期日期',
-  `CheLiangLeiXing` int NULL DEFAULT 0 COMMENT '车辆类型',
-  `CLZT` int NULL DEFAULT 0 COMMENT '车辆状态',
-  `YanSe` int NULL DEFAULT 0 COMMENT '颜色',
-  `DictOID` int NULL DEFAULT 0 COMMENT '关联实体的OID',
+  `CheLiangLeiXing` int(11) NULL DEFAULT 0 COMMENT '车辆类型',
+  `CLZT` int(11) NULL DEFAULT 0 COMMENT '车辆状态',
+  `YanSe` int(11) NULL DEFAULT 0 COMMENT '颜色',
+  `DictOID` int(11) NULL DEFAULT 0 COMMENT '关联实体的OID',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND2501Dtl1_OID`(`OID` ASC) USING BTREE
+  INDEX `ND2501Dtl1_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -6386,10 +6386,10 @@ CREATE TABLE `nd2501dtl1`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd25rpt`;
 CREATE TABLE `nd25rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
@@ -6400,24 +6400,24 @@ CREATE TABLE `nd25rpt`  (
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参与人',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL COMMENT 'WorkID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Emps',
   `FK_Dept` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND25Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND25Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -6429,14 +6429,14 @@ CREATE TABLE `nd25rpt`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd25track`;
 CREATE TABLE `nd25track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -6447,8 +6447,8 @@ CREATE TABLE `nd25track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -6460,10 +6460,10 @@ CREATE TABLE `nd25track`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd26rpt`;
 CREATE TABLE `nd26rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
@@ -6474,12 +6474,12 @@ CREATE TABLE `nd26rpt`  (
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL COMMENT 'WorkID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
@@ -6490,12 +6490,12 @@ CREATE TABLE `nd26rpt`  (
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
-  `DictNo` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '编号',
-  `DictName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '名称',
+  `DictNo` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '编号',
+  `DictName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '名称',
   `BeiZhu` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '备注',
   `LianXiDianHua` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '联系电话',
   `ChuKuRen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '出库人',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `FaHuoBuMen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '发货部门',
   `ShouHuoDiZhi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '收货地址',
   `FaHuoRen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '发货人',
@@ -6505,8 +6505,8 @@ CREATE TABLE `nd26rpt`  (
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人',
   `ZhaiYao` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '摘要',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人名称',
-  `XiaoShouLeiXing` int NULL DEFAULT 0 COMMENT '销售类型',
-  `FaHuoMoShi` int NULL DEFAULT 0 COMMENT '发货模式',
+  `XiaoShouLeiXing` int(11) NULL DEFAULT 0 COMMENT '销售类型',
+  `FaHuoMoShi` int(11) NULL DEFAULT 0 COMMENT '发货模式',
   `ShanJuRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `ShengQu` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '省区',
   `ShengQuT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '省区T',
@@ -6523,7 +6523,7 @@ CREATE TABLE `nd26rpt`  (
   `RenMinBiDaXie` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '人民币大写',
   `StrKeHuDaiMaT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '客户代码T',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND26Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND26Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -6535,14 +6535,14 @@ CREATE TABLE `nd26rpt`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd26track`;
 CREATE TABLE `nd26track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -6553,8 +6553,8 @@ CREATE TABLE `nd26track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -6566,10 +6566,10 @@ CREATE TABLE `nd26track`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd27rpt`;
 CREATE TABLE `nd27rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
@@ -6580,24 +6580,24 @@ CREATE TABLE `nd27rpt`  (
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL COMMENT 'WorkID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
-  `DictName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '名称',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `DictName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '名称',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人所在的组织',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人名称',
@@ -6605,14 +6605,14 @@ CREATE TABLE `nd27rpt`  (
   `ShuoMing` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '说明',
   `BaoZhiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `CaiGouJiaGe` decimal(20, 4) NULL DEFAULT NULL COMMENT '采购价格',
-  `DictNo` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '编号',
+  `DictNo` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '编号',
   `XiaoShouJiaGe` decimal(20, 4) NULL DEFAULT NULL COMMENT '销售价格',
-  `YanSe` int NULL DEFAULT 0 COMMENT '颜色',
-  `FaHuoMoShi` int NULL DEFAULT 0 COMMENT '发货模式',
-  `KaiPiaoMoShi` int NULL DEFAULT 0 COMMENT '开票模式',
+  `YanSe` int(11) NULL DEFAULT 0 COMMENT '颜色',
+  `FaHuoMoShi` int(11) NULL DEFAULT 0 COMMENT '发货模式',
+  `KaiPiaoMoShi` int(11) NULL DEFAULT 0 COMMENT '开票模式',
   `ShangJiaShenQingNeiR` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '商家申请内容',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND27Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND27Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -6626,14 +6626,14 @@ INSERT INTO `nd27rpt` VALUES (0, 293, 0, 2702, '2024-02-27 15:09:47', '2024-02-2
 -- ----------------------------
 DROP TABLE IF EXISTS `nd27track`;
 CREATE TABLE `nd27track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -6644,8 +6644,8 @@ CREATE TABLE `nd27track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -6662,20 +6662,20 @@ INSERT INTO `nd27track` VALUES (1639664701, 5, '撤消发送', 0, 295, 2703, 'Ne
 -- ----------------------------
 DROP TABLE IF EXISTS `nd2801dtl1`;
 CREATE TABLE `nd2801dtl1`  (
-  `OID` int NOT NULL,
+  `OID` int(11) NOT NULL,
   `RefPK` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联ID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   `Rec` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
   `ZiFuXing` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '字符型',
-  `ZhengShuXing` int NULL DEFAULT 0 COMMENT '整数型',
+  `ZhengShuXing` int(11) NULL DEFAULT 0 COMMENT '整数型',
   `JinEXing` decimal(20, 4) NULL DEFAULT NULL COMMENT '金额型',
   `FuDianXing` float NULL DEFAULT NULL COMMENT '浮点型',
   `ShuangJingDu` double NULL DEFAULT NULL COMMENT '双精度',
   `RiQiXing` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '日期型',
   `RiQiShiJianXing` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '日期时间型',
-  `QJLX` int NULL DEFAULT 0 COMMENT '请假类型',
-  `FWFS` int NULL DEFAULT 0 COMMENT '服务方式',
+  `QJLX` int(11) NULL DEFAULT 0 COMMENT '请假类型',
+  `FWFS` int(11) NULL DEFAULT 0 COMMENT '服务方式',
   PRIMARY KEY (`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
@@ -6688,8 +6688,8 @@ CREATE TABLE `nd2801dtl1`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd29rpt`;
 CREATE TABLE `nd29rpt`  (
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
-  `OID` int NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
@@ -6699,34 +6699,34 @@ CREATE TABLE `nd29rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `PrjNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `AthBingLi` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '病例',
   `RiQiCong` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `Dao` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `TianShu` int NULL DEFAULT 0 COMMENT '天数',
-  `QingJiaLeiXing` int NULL DEFAULT 0 COMMENT '请假类型',
+  `TianShu` int(11) NULL DEFAULT 0 COMMENT '天数',
+  `QingJiaLeiXing` int(11) NULL DEFAULT 0 COMMENT '请假类型',
   `QingJiaYuanYin` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `SuoZaiYiYuan` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '所在医院',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND29Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND29Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -6738,10 +6738,10 @@ CREATE TABLE `nd29rpt`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd2rpt`;
 CREATE TABLE `nd2rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
@@ -6752,24 +6752,24 @@ CREATE TABLE `nd2rpt`  (
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL COMMENT 'WorkID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND2Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND2Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -6784,14 +6784,14 @@ INSERT INTO `nd2rpt` VALUES (0, 0, 48.77, 204, '2024-02-24 11:26:42', '2024-01-0
 -- ----------------------------
 DROP TABLE IF EXISTS `nd2track`;
 CREATE TABLE `nd2track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -6802,8 +6802,8 @@ CREATE TABLE `nd2track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -6821,9 +6821,9 @@ INSERT INTO `nd2track` VALUES (577895687, 1, '发送', 0, 127, 203, '人力资�
 -- ----------------------------
 DROP TABLE IF EXISTS `nd3001dtl1`;
 CREATE TABLE `nd3001dtl1`  (
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   `Rec` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
   `RefPK` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联ID',
@@ -6832,7 +6832,7 @@ CREATE TABLE `nd3001dtl1`  (
   `CanYuRenName` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '姓名',
   `CanYuRenEmail` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '邮件',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND3001Dtl1_OID`(`OID` ASC) USING BTREE
+  INDEX `ND3001Dtl1_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -6845,27 +6845,27 @@ INSERT INTO `nd3001dtl1` VALUES (308, 0, 664, '2024-03-07 10:37', 'liping', '308
 -- ----------------------------
 DROP TABLE IF EXISTS `nd30rpt`;
 CREATE TABLE `nd30rpt`  (
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
-  `OID` int NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
@@ -6873,12 +6873,12 @@ CREATE TABLE `nd30rpt`  (
   `PEmp` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '调起子流程的人员',
   `PrjNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `RiQiCong` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `Dao` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `TianShu` int NULL DEFAULT 0 COMMENT '天数',
-  `QingJiaLeiXing` int NULL DEFAULT 0 COMMENT '请假类型',
+  `TianShu` int(11) NULL DEFAULT 0 COMMENT '天数',
+  `QingJiaLeiXing` int(11) NULL DEFAULT 0 COMMENT '请假类型',
   `StrXuanZeRenYuan3` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '选择人员3',
   `StrXuanZeRenYuan3T` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '选择人员3T',
   `StrXuanZeGangWei4` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '选择岗位4',
@@ -6890,7 +6890,7 @@ CREATE TABLE `nd30rpt`  (
   `AthBingLi` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '病例',
   `SuoZaiYiYuan` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '所在医院',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND30Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND30Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -6906,14 +6906,14 @@ INSERT INTO `nd30rpt` VALUES (0, 360, '2024-04-09', 'admin', NULL, '', NULL, '20
 -- ----------------------------
 DROP TABLE IF EXISTS `nd30track`;
 CREATE TABLE `nd30track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -6924,8 +6924,8 @@ CREATE TABLE `nd30track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -6946,9 +6946,9 @@ INSERT INTO `nd30track` VALUES (1695365326, 22, '审核', 0, 360, 3001, 'New Nod
 -- ----------------------------
 DROP TABLE IF EXISTS `nd3101dtl1`;
 CREATE TABLE `nd3101dtl1`  (
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   `Rec` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
   `RefPK` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联ID',
@@ -6957,7 +6957,7 @@ CREATE TABLE `nd3101dtl1`  (
   `CanYuRenName` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '姓名',
   `CanYuRenEmail` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '邮件',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND3101Dtl1_OID`(`OID` ASC) USING BTREE
+  INDEX `ND3101Dtl1_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -6969,8 +6969,8 @@ CREATE TABLE `nd3101dtl1`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd31rpt`;
 CREATE TABLE `nd31rpt`  (
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
-  `OID` int NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
@@ -6980,31 +6980,31 @@ CREATE TABLE `nd31rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `PrjNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `Dao` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `TianShu` int NULL DEFAULT 0 COMMENT '天数',
+  `TianShu` int(11) NULL DEFAULT 0 COMMENT '天数',
   `RiQiCong` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `AthBingLi` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '病例',
   `SuoZaiYiYuan` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '所在医院',
-  `QingJiaLeiXing` int NULL DEFAULT 0 COMMENT '请假类型',
+  `QingJiaLeiXing` int(11) NULL DEFAULT 0 COMMENT '请假类型',
   `QingJiaYuanYin` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '请假原因',
   `StrXuanZeRenYuan2` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '选择人员2',
   `StrXuanZeRenYuan2T` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '选择人员2T',
@@ -7017,7 +7017,7 @@ CREATE TABLE `nd31rpt`  (
   `FaRenName` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '姓名',
   `FaRenEmail` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '邮件',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND31Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND31Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -7029,14 +7029,14 @@ CREATE TABLE `nd31rpt`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd31track`;
 CREATE TABLE `nd31track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -7047,7 +7047,7 @@ CREATE TABLE `nd31track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
@@ -7059,8 +7059,8 @@ CREATE TABLE `nd31track`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd32rpt`;
 CREATE TABLE `nd32rpt`  (
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
-  `OID` int NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
@@ -7068,11 +7068,11 @@ CREATE TABLE `nd32rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
@@ -7082,28 +7082,28 @@ CREATE TABLE `nd32rpt`  (
   `PrjNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人所在的组织',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人名称',
-  `LiCheng` int NULL DEFAULT 0 COMMENT '里程',
+  `LiCheng` int(11) NULL DEFAULT 0 COMMENT '里程',
   `GouMaiRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FaPiaoRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `BaoXianFei` decimal(20, 4) NULL DEFAULT NULL COMMENT '保险费',
-  `YanSe` int NULL DEFAULT 0 COMMENT '颜色',
-  `CheLiangLeiXing` int NULL DEFAULT 0 COMMENT '车辆类型',
-  `DictNo` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '编号',
-  `DictName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '名称',
+  `YanSe` int(11) NULL DEFAULT 0 COMMENT '颜色',
+  `CheLiangLeiXing` int(11) NULL DEFAULT 0 COMMENT '车辆类型',
+  `DictNo` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '编号',
+  `DictName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '名称',
   `PaCheYuanYin` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND32Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND32Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -7116,14 +7116,14 @@ INSERT INTO `nd32rpt` VALUES (0, 317, '2024-03-08 10:41:50', '2024-03-08', NULL,
 -- ----------------------------
 DROP TABLE IF EXISTS `nd32track`;
 CREATE TABLE `nd32track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -7134,8 +7134,8 @@ CREATE TABLE `nd32track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -7148,8 +7148,8 @@ INSERT INTO `nd32track` VALUES (1746042332, 1, '发送', 0, 317, 3201, '派车�
 -- ----------------------------
 DROP TABLE IF EXISTS `nd33rpt`;
 CREATE TABLE `nd33rpt`  (
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
-  `OID` int NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
@@ -7160,32 +7160,32 @@ CREATE TABLE `nd33rpt`  (
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `PrjNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人所在的组织',
-  `bakLiCheng` int NULL DEFAULT 0 COMMENT '(原)里程',
-  `LiCheng` int NULL DEFAULT 0 COMMENT '里程',
+  `bakLiCheng` int(11) NULL DEFAULT 0 COMMENT '(原)里程',
+  `LiCheng` int(11) NULL DEFAULT 0 COMMENT '里程',
   `bakGouMaiRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `GouMaiRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人',
   `bakFaPiaoRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `FaPiaoRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `bakJinE` decimal(20, 4) NULL DEFAULT NULL COMMENT '(原)金额',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人名称',
@@ -7194,13 +7194,13 @@ CREATE TABLE `nd33rpt`  (
   `BaoXianFei` decimal(20, 4) NULL DEFAULT NULL COMMENT '保险费',
   `bakBaoGuanRen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '(原)保管人',
   `BaoGuanRen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '保管人',
-  `bakYanSe` int NULL DEFAULT 0 COMMENT '(原)颜色',
-  `YanSe` int NULL DEFAULT 0 COMMENT '颜色',
-  `bakCLZT` int NULL DEFAULT 0 COMMENT '(原)车辆状态',
+  `bakYanSe` int(11) NULL DEFAULT 0 COMMENT '(原)颜色',
+  `YanSe` int(11) NULL DEFAULT 0 COMMENT '颜色',
+  `bakCLZT` int(11) NULL DEFAULT 0 COMMENT '(原)车辆状态',
   `BianGengYuanYin` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
-  `CLZT` int NULL DEFAULT 0 COMMENT '车辆状态',
+  `CLZT` int(11) NULL DEFAULT 0 COMMENT '车辆状态',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND33Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND33Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -7213,14 +7213,14 @@ INSERT INTO `nd33rpt` VALUES (0, 318, '2024-03-08 10:42:23', '2024-03-08', NULL,
 -- ----------------------------
 DROP TABLE IF EXISTS `nd33track`;
 CREATE TABLE `nd33track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -7231,8 +7231,8 @@ CREATE TABLE `nd33track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -7246,8 +7246,8 @@ INSERT INTO `nd33track` VALUES (707354013, 18, '催办', 0, 318, 3302, 'Node 2',
 -- ----------------------------
 DROP TABLE IF EXISTS `nd34rpt`;
 CREATE TABLE `nd34rpt`  (
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
-  `OID` int NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
@@ -7258,40 +7258,40 @@ CREATE TABLE `nd34rpt`  (
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `PrjNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人所在的组织',
   `DictName` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人名称',
-  `LiCheng` int NULL DEFAULT 0 COMMENT '里程',
+  `LiCheng` int(11) NULL DEFAULT 0 COMMENT '里程',
   `GouMaiRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FaPiaoRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `JinE` decimal(20, 4) NULL DEFAULT NULL COMMENT '金额',
   `BaoXianFei` decimal(20, 4) NULL DEFAULT NULL COMMENT '保险费',
   `BaoGuanRen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '保管人',
-  `YanSe` int NULL DEFAULT 0 COMMENT '颜色',
-  `CLZT` int NULL DEFAULT 0 COMMENT '车辆状态',
-  `CheLiangLeiXing` int NULL DEFAULT 0 COMMENT '车辆类型',
+  `YanSe` int(11) NULL DEFAULT 0 COMMENT '颜色',
+  `CLZT` int(11) NULL DEFAULT 0 COMMENT '车辆状态',
+  `CheLiangLeiXing` int(11) NULL DEFAULT 0 COMMENT '车辆类型',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND34Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND34Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -7303,14 +7303,14 @@ CREATE TABLE `nd34rpt`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd34track`;
 CREATE TABLE `nd34track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -7321,8 +7321,8 @@ CREATE TABLE `nd34track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -7334,28 +7334,28 @@ CREATE TABLE `nd34track`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd3501dtl1`;
 CREATE TABLE `nd3501dtl1`  (
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   `Rec` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
-  `CLZT` int NULL DEFAULT 0 COMMENT '车辆状态',
+  `CLZT` int(11) NULL DEFAULT 0 COMMENT '车辆状态',
   `JinE` decimal(20, 4) NULL DEFAULT NULL COMMENT '金额',
   `RefPK` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联ID',
-  `LiCheng` int NULL DEFAULT 0 COMMENT '里程',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `LiCheng` int(11) NULL DEFAULT 0 COMMENT '里程',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `BaoGuanRen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '保管人',
   `BaoXianFei` decimal(20, 4) NULL DEFAULT NULL COMMENT '保险费',
   `FaPiaoRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发票日期',
   `GouMaiRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '购买日期',
-  `CheLiangLeiXing` int NULL DEFAULT 0 COMMENT '车辆类型',
+  `CheLiangLeiXing` int(11) NULL DEFAULT 0 COMMENT '车辆类型',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人所在的组织',
-  `YanSe` int NULL DEFAULT 0 COMMENT '颜色',
-  `DictOID` int NULL DEFAULT 0 COMMENT '关联实体的OID',
+  `YanSe` int(11) NULL DEFAULT 0 COMMENT '颜色',
+  `DictOID` int(11) NULL DEFAULT 0 COMMENT '关联实体的OID',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建人名称',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND3501Dtl1_OID`(`OID` ASC) USING BTREE
+  INDEX `ND3501Dtl1_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -7367,32 +7367,32 @@ CREATE TABLE `nd3501dtl1`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd35rpt`;
 CREATE TABLE `nd35rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
   `PEmp` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '调起子流程的人员',
   `PrjNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参与人',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL DEFAULT 0,
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL DEFAULT 0,
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Emps',
   `FK_Dept` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
@@ -7410,14 +7410,14 @@ INSERT INTO `nd35rpt` VALUES (0, 0, 0, 3501, '2023-09-21 14:49', '2023-09-21 14:
 -- ----------------------------
 DROP TABLE IF EXISTS `nd35track`;
 CREATE TABLE `nd35track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -7428,7 +7428,7 @@ CREATE TABLE `nd35track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
@@ -7440,32 +7440,32 @@ CREATE TABLE `nd35track`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd36rpt`;
 CREATE TABLE `nd36rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
   `PEmp` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '调起子流程的人员',
   `PrjNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参与人',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL DEFAULT 0,
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL DEFAULT 0,
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Emps',
   `FK_Dept` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
@@ -7483,14 +7483,14 @@ INSERT INTO `nd36rpt` VALUES (0, 0, 0, 3601, '2023-09-22 15:14', '2023-09-22 15:
 -- ----------------------------
 DROP TABLE IF EXISTS `nd36track`;
 CREATE TABLE `nd36track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -7501,7 +7501,7 @@ CREATE TABLE `nd36track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
@@ -7513,20 +7513,20 @@ CREATE TABLE `nd36track`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd37rpt`;
 CREATE TABLE `nd37rpt`  (
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
-  `OID` int NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Emps',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   `FK_Dept` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参与人',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
@@ -7535,16 +7535,16 @@ CREATE TABLE `nd37rpt`  (
   `PrjNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND37Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND37Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -7556,14 +7556,14 @@ CREATE TABLE `nd37rpt`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd37track`;
 CREATE TABLE `nd37track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -7574,8 +7574,8 @@ CREATE TABLE `nd37track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -7587,9 +7587,9 @@ CREATE TABLE `nd37track`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd3801canyuren`;
 CREATE TABLE `nd3801canyuren`  (
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   `Rec` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
   `RefPK` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联ID',
@@ -7598,7 +7598,7 @@ CREATE TABLE `nd3801canyuren`  (
   `CanYuRenName` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '姓名',
   `CanYuRenEmail` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '邮件',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND3801CanYuRen_OID`(`OID` ASC) USING BTREE
+  INDEX `ND3801CanYuRen_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -7612,16 +7612,16 @@ DROP TABLE IF EXISTS `nd3801lishiqingjia`;
 CREATE TABLE `nd3801lishiqingjia`  (
   `StrRiQiCongFrom` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '日期从',
   `StrRiQiCongTo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到',
-  `StrRiQiCongDays` int NULL DEFAULT 0 COMMENT '天数',
+  `StrRiQiCongDays` int(11) NULL DEFAULT 0 COMMENT '天数',
   `BeiZhu` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '备注',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   `Rec` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
   `RefPK` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联ID',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND3801LiShiQingJia_OID`(`OID` ASC) USING BTREE
+  INDEX `ND3801LiShiQingJia_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -7633,40 +7633,40 @@ CREATE TABLE `nd3801lishiqingjia`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd38rpt`;
 CREATE TABLE `nd38rpt`  (
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
-  `OID` int NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
   `PEmp` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '调起子流程的人员',
   `PrjNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `RiQiCong` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `Dao` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `QingJiaTianShu` int NULL DEFAULT 0 COMMENT '请假天数',
-  `QingJiaLeiXing` int NULL DEFAULT 0 COMMENT '请假类型',
+  `QingJiaTianShu` int(11) NULL DEFAULT 0 COMMENT '请假天数',
+  `QingJiaLeiXing` int(11) NULL DEFAULT 0 COMMENT '请假类型',
   `QingJiaYuanYin` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `SuoZaiYiYuan` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '所在医院',
   `StrXuanZeRenYuan4` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '选择人员4',
@@ -7680,7 +7680,7 @@ CREATE TABLE `nd38rpt`  (
   `FaRenName` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '姓名',
   `FaRenEmail` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '邮件',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND38Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND38Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -7692,14 +7692,14 @@ CREATE TABLE `nd38rpt`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd38track`;
 CREATE TABLE `nd38track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -7710,7 +7710,7 @@ CREATE TABLE `nd38track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
@@ -7722,8 +7722,8 @@ CREATE TABLE `nd38track`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd39rpt`;
 CREATE TABLE `nd39rpt`  (
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
-  `OID` int NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
@@ -7731,11 +7731,11 @@ CREATE TABLE `nd39rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `Title` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
@@ -7744,12 +7744,12 @@ CREATE TABLE `nd39rpt`  (
   `PrjNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `bakTel` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '(原)电话',
@@ -7764,13 +7764,13 @@ CREATE TABLE `nd39rpt`  (
   `bakShenGao` float(11, 2) NULL DEFAULT 0.00 COMMENT '(原)身高',
   `Email` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '邮件',
   `ShenGao` float(11, 2) NULL DEFAULT 0.00 COMMENT '身高',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人所在的组织',
   `bakAddr` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '(原)地址',
   `Addr` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '地址',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人',
-  `bakZZMM` int NULL DEFAULT 1 COMMENT '(原)政治面貌',
-  `ZZMM` int NULL DEFAULT 1 COMMENT '政治面貌',
+  `bakZZMM` int(11) NULL DEFAULT 1 COMMENT '(原)政治面貌',
+  `ZZMM` int(11) NULL DEFAULT 1 COMMENT '政治面貌',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人名称',
   `bakChuShengRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `AthJianLi` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '简历',
@@ -7779,7 +7779,7 @@ CREATE TABLE `nd39rpt`  (
   `SF_BanJi` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '002' COMMENT '班级',
   `SF_BanJiT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '班级T',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND39Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND39Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -7792,14 +7792,14 @@ INSERT INTO `nd39rpt` VALUES (0, 323, '2024-04-08 17:55:26', '2024-03-12', NULL,
 -- ----------------------------
 DROP TABLE IF EXISTS `nd39track`;
 CREATE TABLE `nd39track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -7810,8 +7810,8 @@ CREATE TABLE `nd39track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -7824,10 +7824,10 @@ INSERT INTO `nd39track` VALUES (559644581, 1, '发送', 0, 323, 3901, '基础数
 -- ----------------------------
 DROP TABLE IF EXISTS `nd3rpt`;
 CREATE TABLE `nd3rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
@@ -7838,24 +7838,24 @@ CREATE TABLE `nd3rpt`  (
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL COMMENT 'WorkID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND3Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND3Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -7874,14 +7874,14 @@ INSERT INTO `nd3rpt` VALUES (0, 0, 0, 302, '2024-04-09 18:13:59', '2024-04-09 18
 -- ----------------------------
 DROP TABLE IF EXISTS `nd3track`;
 CREATE TABLE `nd3track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -7892,8 +7892,8 @@ CREATE TABLE `nd3track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -7916,9 +7916,9 @@ INSERT INTO `nd3track` VALUES (388912244, 1, '发送', 0, 368, 301, '填写申�
 -- ----------------------------
 DROP TABLE IF EXISTS `nd401dtl1`;
 CREATE TABLE `nd401dtl1`  (
-  `OID` int NOT NULL,
+  `OID` int(11) NOT NULL,
   `RefPK` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联ID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   `Rec` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
   `ZiFuXing` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '字符型',
@@ -7934,8 +7934,8 @@ CREATE TABLE `nd401dtl1`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd402`;
 CREATE TABLE `nd402`  (
-  `OID` int NOT NULL COMMENT 'WorkID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Emps',
@@ -7943,14 +7943,14 @@ CREATE TABLE `nd402`  (
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
   `TianXieRen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '填写人',
   `TianXieRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '填写日期',
-  `BiJiBen` int NULL DEFAULT 0 COMMENT '笔记本',
-  `TaiShiJi` int NULL DEFAULT 0 COMMENT '台式机',
-  `ZhaoXiangJi` int NULL DEFAULT 0 COMMENT '照相机',
+  `BiJiBen` int(11) NULL DEFAULT 0 COMMENT '笔记本',
+  `TaiShiJi` int(11) NULL DEFAULT 0 COMMENT '台式机',
+  `ZhaoXiangJi` int(11) NULL DEFAULT 0 COMMENT '照相机',
   `RenWuNeiRong` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '任务内容',
   `CDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND402_OID`(`OID` ASC) USING BTREE
+  INDEX `ND402_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -7989,17 +7989,17 @@ INSERT INTO `nd402` VALUES (2070735319, 2117712931, '2024-04-13 12:34:48', 'zhan
 DROP TABLE IF EXISTS `nd403dtl1`;
 CREATE TABLE `nd403dtl1`  (
   `TianXieRen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '填写人',
-  `OID` int NOT NULL COMMENT '主键',
-  `BiJiBen` int NULL DEFAULT 0 COMMENT '笔记本',
+  `OID` int(11) NOT NULL COMMENT '主键',
+  `BiJiBen` int(11) NULL DEFAULT 0 COMMENT '笔记本',
   `RefPK` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联ID',
-  `TaiShiJi` int NULL DEFAULT 0 COMMENT '台式机',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
-  `ZhaoXiangJi` int NULL DEFAULT 0 COMMENT '照相机',
+  `TaiShiJi` int(11) NULL DEFAULT 0 COMMENT '台式机',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `ZhaoXiangJi` int(11) NULL DEFAULT 0 COMMENT '照相机',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   `Rec` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND403Dtl1_OID`(`OID` ASC) USING BTREE
+  INDEX `ND403Dtl1_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -8031,8 +8031,8 @@ INSERT INTO `nd403dtl1` VALUES ('张一帆', 2070735319, 1, '2117712931', 2, 211
 -- ----------------------------
 DROP TABLE IF EXISTS `nd40rpt`;
 CREATE TABLE `nd40rpt`  (
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
-  `OID` int NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
@@ -8046,30 +8046,30 @@ CREATE TABLE `nd40rpt`  (
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
   `PEmp` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '调起子流程的人员',
   `PrjNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `Dao` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `AthBingLi` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '病例',
-  `QingJiaLeiXing` int NULL DEFAULT 0 COMMENT '请假类型',
+  `QingJiaLeiXing` int(11) NULL DEFAULT 0 COMMENT '请假类型',
   `RiQiCong` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `SuoZaiYiYuan` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '所在医院',
-  `QingJiaTianShu` int NULL DEFAULT 0 COMMENT '请假天数',
+  `QingJiaTianShu` int(11) NULL DEFAULT 0 COMMENT '请假天数',
   `QingJiaYuanYin` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '请假原因',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND40Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND40Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -8081,14 +8081,14 @@ CREATE TABLE `nd40rpt`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd40track`;
 CREATE TABLE `nd40track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -8099,7 +8099,7 @@ CREATE TABLE `nd40track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
@@ -8111,32 +8111,32 @@ CREATE TABLE `nd40track`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd41rpt`;
 CREATE TABLE `nd41rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
   `PEmp` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '调起子流程的人员',
   `PrjNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参与人',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL DEFAULT 0,
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL DEFAULT 0,
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Emps',
   `FK_Dept` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
@@ -8153,14 +8153,14 @@ CREATE TABLE `nd41rpt`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd41track`;
 CREATE TABLE `nd41track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -8171,7 +8171,7 @@ CREATE TABLE `nd41track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
@@ -8183,32 +8183,32 @@ CREATE TABLE `nd41track`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd42rpt`;
 CREATE TABLE `nd42rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
   `PEmp` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '调起子流程的人员',
   `PrjNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参与人',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL DEFAULT 0,
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL DEFAULT 0,
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Emps',
   `FK_Dept` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
@@ -8226,14 +8226,14 @@ INSERT INTO `nd42rpt` VALUES (0, 0, 0, 4201, '2023-09-22 15:13', '2023-09-22 15:
 -- ----------------------------
 DROP TABLE IF EXISTS `nd42track`;
 CREATE TABLE `nd42track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -8244,7 +8244,7 @@ CREATE TABLE `nd42track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
@@ -8256,8 +8256,8 @@ CREATE TABLE `nd42track`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd43rpt`;
 CREATE TABLE `nd43rpt`  (
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
-  `OID` int NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
@@ -8267,27 +8267,27 @@ CREATE TABLE `nd43rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `PrjNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   `FK_Dept` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门',
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参与人',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND43Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND43Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -8299,20 +8299,20 @@ CREATE TABLE `nd43rpt`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd44rpt`;
 CREATE TABLE `nd44rpt`  (
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
-  `OID` int NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
@@ -8321,36 +8321,36 @@ CREATE TABLE `nd44rpt`  (
   `PrjNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
-  `Age` int NULL DEFAULT 0 COMMENT '年龄',
+  `Age` int(11) NULL DEFAULT 0 COMMENT '年龄',
   `Tel` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '电话',
   `Addr` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '地址',
-  `ZZMM` int NULL DEFAULT 0 COMMENT '政治面貌',
+  `ZZMM` int(11) NULL DEFAULT 0 COMMENT '政治面貌',
   `Email` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '邮件',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人所在的组织',
-  `DictNo` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '编号',
+  `DictNo` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '编号',
   `Starter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人',
-  `XingBie` int NULL DEFAULT 0 COMMENT '性别',
-  `DictName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '名称',
-  `BillState` int NULL DEFAULT 0 COMMENT '单据状态',
+  `XingBie` int(11) NULL DEFAULT 0 COMMENT '性别',
+  `DictName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '名称',
+  `BillState` int(11) NULL DEFAULT 0 COMMENT '单据状态',
   `StrXuanKeT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '选课T',
   `StarterName` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建人名称',
   `ChuFaYuanYin` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '处罚原因',
   `ChuShengRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `JinJiLianXiRen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '紧急联系人',
-  `XiaoShouLeiXing` int NULL DEFAULT 0 COMMENT '销售类型',
+  `XiaoShouLeiXing` int(11) NULL DEFAULT 0 COMMENT '销售类型',
   `StrXuanZeBuMen4T` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '选择部门4T',
   `StrXuanZeGangWei3` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '选择岗位3',
   `StrXuanZeGangWei3T` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '选择岗位3T',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND44Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND44Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -8363,14 +8363,14 @@ INSERT INTO `nd44rpt` VALUES (0, 333, '2024-03-14 15:23:53', '2024-03-14', NULL,
 -- ----------------------------
 DROP TABLE IF EXISTS `nd44track`;
 CREATE TABLE `nd44track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -8381,8 +8381,8 @@ CREATE TABLE `nd44track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -8395,8 +8395,8 @@ INSERT INTO `nd44track` VALUES (627311969, 1, '发送', 0, 333, 4401, '处罚流
 -- ----------------------------
 DROP TABLE IF EXISTS `nd45rpt`;
 CREATE TABLE `nd45rpt`  (
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
-  `OID` int NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
@@ -8406,27 +8406,27 @@ CREATE TABLE `nd45rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `PrjNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND45Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND45Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -8439,14 +8439,14 @@ INSERT INTO `nd45rpt` VALUES (0, 346, '2024-04-08', 'admin', '驰骋BMP超管', 
 -- ----------------------------
 DROP TABLE IF EXISTS `nd45track`;
 CREATE TABLE `nd45track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -8457,8 +8457,8 @@ CREATE TABLE `nd45track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -8470,8 +8470,8 @@ CREATE TABLE `nd45track`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd46rpt`;
 CREATE TABLE `nd46rpt`  (
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
-  `OID` int NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
@@ -8481,27 +8481,27 @@ CREATE TABLE `nd46rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `PrjNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND46Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND46Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -8517,14 +8517,14 @@ INSERT INTO `nd46rpt` VALUES (0, 341, '2024-04-08 15:04:19', 'zhanghaicheng', 'a
 -- ----------------------------
 DROP TABLE IF EXISTS `nd46track`;
 CREATE TABLE `nd46track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -8535,8 +8535,8 @@ CREATE TABLE `nd46track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -8578,8 +8578,8 @@ INSERT INTO `nd46track` VALUES (1572386320, 5, '撤消发送', 0, 341, 4603, '�
 -- ----------------------------
 DROP TABLE IF EXISTS `nd47rpt`;
 CREATE TABLE `nd47rpt`  (
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
-  `OID` int NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
@@ -8589,31 +8589,31 @@ CREATE TABLE `nd47rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `PrjNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `QingJiaRiQiCong` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `Dao` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `QingJiaTianShu` int NULL DEFAULT 0 COMMENT ' 请假天数',
+  `QingJiaTianShu` int(11) NULL DEFAULT 0 COMMENT ' 请假天数',
   `QingJiaYuanYin` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '请假原因',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND47Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND47Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -8627,14 +8627,14 @@ INSERT INTO `nd47rpt` VALUES (0, 367, '2024-04-09 16:58:07', 'admin', 'admin', '
 -- ----------------------------
 DROP TABLE IF EXISTS `nd47track`;
 CREATE TABLE `nd47track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -8645,8 +8645,8 @@ CREATE TABLE `nd47track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -8664,8 +8664,8 @@ INSERT INTO `nd47track` VALUES (693335364, 22, '审核', 0, 367, 4702, '部门�
 -- ----------------------------
 DROP TABLE IF EXISTS `nd48rpt`;
 CREATE TABLE `nd48rpt`  (
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
-  `OID` int NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
@@ -8675,31 +8675,31 @@ CREATE TABLE `nd48rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `PrjNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `Ath` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '我的附件',
   `Dao` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `TianShu` int NULL DEFAULT 0 COMMENT '天数',
+  `TianShu` int(11) NULL DEFAULT 0 COMMENT '天数',
   `RiQiCong` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND48Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND48Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -8714,14 +8714,14 @@ INSERT INTO `nd48rpt` VALUES (0, 345, '2024-04-13 14:34:16', 'admin', '李萍', 
 -- ----------------------------
 DROP TABLE IF EXISTS `nd48track`;
 CREATE TABLE `nd48track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -8732,8 +8732,8 @@ CREATE TABLE `nd48track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -8758,14 +8758,14 @@ CREATE TABLE `nd4901dtl1`  (
   `ZhiWu` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '职务',
   `GongZuoNeiRong` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '工作内容',
   `XinShui` decimal(20, 4) NULL DEFAULT NULL COMMENT '薪水',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
-  `OID` int NOT NULL COMMENT '主键',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   `Rec` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
   `RefPK` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联ID',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND4901Dtl1_OID`(`OID` ASC) USING BTREE
+  INDEX `ND4901Dtl1_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -8777,8 +8777,8 @@ CREATE TABLE `nd4901dtl1`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd49rpt`;
 CREATE TABLE `nd49rpt`  (
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
-  `OID` int NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
@@ -8788,27 +8788,27 @@ CREATE TABLE `nd49rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `PrjNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   `FK_Dept` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门',
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参与人',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND49Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND49Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -8822,14 +8822,14 @@ INSERT INTO `nd49rpt` VALUES (0, 359, '2024-04-13 14:33:42', 'yuwen', '驰骋BMP
 -- ----------------------------
 DROP TABLE IF EXISTS `nd49track`;
 CREATE TABLE `nd49track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -8840,8 +8840,8 @@ CREATE TABLE `nd49track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -8856,10 +8856,10 @@ INSERT INTO `nd49track` VALUES (839054392, 8, '流程结束', 0, 359, 4902, 'Nod
 -- ----------------------------
 DROP TABLE IF EXISTS `nd4rpt`;
 CREATE TABLE `nd4rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
@@ -8870,32 +8870,32 @@ CREATE TABLE `nd4rpt`  (
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL COMMENT 'WorkID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   `TianXieRen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '@WebUser.Name' COMMENT '填写人',
   `TianXieRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `BiJiBen` int NULL DEFAULT 0 COMMENT '笔记本',
-  `TaiShiJi` int NULL DEFAULT 0 COMMENT '台式机',
-  `ZhaoXiangJi` int NULL DEFAULT 0 COMMENT '照相机',
+  `BiJiBen` int(11) NULL DEFAULT 0 COMMENT '笔记本',
+  `TaiShiJi` int(11) NULL DEFAULT 0 COMMENT '台式机',
+  `ZhaoXiangJi` int(11) NULL DEFAULT 0 COMMENT '照相机',
   `RenWuNeiRong` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `CDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `SQRT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '申请人',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND4Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND4Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -8932,14 +8932,14 @@ INSERT INTO `nd4rpt` VALUES (0, 0, 0, 403, '2024-04-13 12:35:11', '2024-04-13 12
 -- ----------------------------
 DROP TABLE IF EXISTS `nd4track`;
 CREATE TABLE `nd4track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -8950,8 +8950,8 @@ CREATE TABLE `nd4track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -9019,8 +9019,8 @@ INSERT INTO `nd4track` VALUES (140658392, 11, '线程前进', 1106060237, 150795
 DROP TABLE IF EXISTS `nd502`;
 CREATE TABLE `nd502`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
-  `OID` int NOT NULL COMMENT 'WorkID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Emps',
@@ -9028,7 +9028,7 @@ CREATE TABLE `nd502`  (
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
   `CDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND502_OID`(`OID` ASC) USING BTREE
+  INDEX `ND502_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -9041,8 +9041,8 @@ CREATE TABLE `nd502`  (
 DROP TABLE IF EXISTS `nd503`;
 CREATE TABLE `nd503`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
-  `OID` int NOT NULL COMMENT 'WorkID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Emps',
@@ -9050,7 +9050,7 @@ CREATE TABLE `nd503`  (
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
   `CDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND503_OID`(`OID` ASC) USING BTREE
+  INDEX `ND503_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -9063,8 +9063,8 @@ CREATE TABLE `nd503`  (
 DROP TABLE IF EXISTS `nd504`;
 CREATE TABLE `nd504`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
-  `OID` int NOT NULL COMMENT 'WorkID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Emps',
@@ -9072,7 +9072,7 @@ CREATE TABLE `nd504`  (
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
   `CDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND504_OID`(`OID` ASC) USING BTREE
+  INDEX `ND504_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -9085,8 +9085,8 @@ CREATE TABLE `nd504`  (
 DROP TABLE IF EXISTS `nd505`;
 CREATE TABLE `nd505`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
-  `OID` int NOT NULL COMMENT 'WorkID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Emps',
@@ -9094,7 +9094,7 @@ CREATE TABLE `nd505`  (
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
   `CDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND505_OID`(`OID` ASC) USING BTREE
+  INDEX `ND505_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -9107,8 +9107,8 @@ CREATE TABLE `nd505`  (
 DROP TABLE IF EXISTS `nd506`;
 CREATE TABLE `nd506`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
-  `OID` int NOT NULL COMMENT 'WorkID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Emps',
@@ -9116,7 +9116,7 @@ CREATE TABLE `nd506`  (
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
   `CDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND506_OID`(`OID` ASC) USING BTREE
+  INDEX `ND506_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -9129,8 +9129,8 @@ CREATE TABLE `nd506`  (
 DROP TABLE IF EXISTS `nd507`;
 CREATE TABLE `nd507`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
-  `OID` int NOT NULL COMMENT 'WorkID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Emps',
@@ -9138,7 +9138,7 @@ CREATE TABLE `nd507`  (
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
   `CDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND507_OID`(`OID` ASC) USING BTREE
+  INDEX `ND507_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -9151,8 +9151,8 @@ CREATE TABLE `nd507`  (
 DROP TABLE IF EXISTS `nd50rpt`;
 CREATE TABLE `nd50rpt`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
-  `OID` int NOT NULL,
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL,
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
@@ -9162,27 +9162,27 @@ CREATE TABLE `nd50rpt`  (
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `PrjNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
   `FlowDaySpan` float(11, 2) NULL DEFAULT 0.00 COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND50Rpt_OID`(`OID` ASC) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+  INDEX `ND50Rpt_OID`(`OID`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of nd50rpt
@@ -9197,14 +9197,14 @@ INSERT INTO `nd50rpt` VALUES ('', 0, 1527747142, '2024-06-03 18:06:07', 'admin',
 -- ----------------------------
 DROP TABLE IF EXISTS `nd50track`;
 CREATE TABLE `nd50track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -9215,10 +9215,10 @@ CREATE TABLE `nd50track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   `WriteDB` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of nd50track
@@ -9238,32 +9238,32 @@ INSERT INTO `nd50track` VALUES (804635621, 22, '审核', 0, 1527747142, 5002, 'N
 -- ----------------------------
 DROP TABLE IF EXISTS `nd51rpt`;
 CREATE TABLE `nd51rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float(11, 2) NULL DEFAULT 0.00 COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
   `PEmp` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '调起子流程的人员',
   `PrjNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL DEFAULT 0,
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL DEFAULT 0,
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
@@ -9291,14 +9291,14 @@ INSERT INTO `nd51rpt` VALUES (0, 0, 0.00, 5102, '2024-07-05 16:50:55', '2024-07-
 -- ----------------------------
 DROP TABLE IF EXISTS `nd51track`;
 CREATE TABLE `nd51track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -9309,7 +9309,7 @@ CREATE TABLE `nd51track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   `WriteDB` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
@@ -9361,32 +9361,32 @@ INSERT INTO `nd51track` VALUES (452883580, 22, '审核', 0, 468273860, 5103, 'Ne
 -- ----------------------------
 DROP TABLE IF EXISTS `nd52rpt`;
 CREATE TABLE `nd52rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
   `PEmp` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '调起子流程的人员',
   `PrjNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
   `AtPara` varchar(4000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL DEFAULT 0,
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL DEFAULT 0,
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Emps',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
@@ -9403,14 +9403,14 @@ CREATE TABLE `nd52rpt`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd52track`;
 CREATE TABLE `nd52track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -9421,7 +9421,7 @@ CREATE TABLE `nd52track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
@@ -9433,32 +9433,32 @@ CREATE TABLE `nd52track`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd53rpt`;
 CREATE TABLE `nd53rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
   `PEmp` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '调起子流程的人员',
   `PrjNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参与人',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL DEFAULT 0,
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL DEFAULT 0,
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Emps',
   `FK_Dept` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
@@ -9476,14 +9476,14 @@ INSERT INTO `nd53rpt` VALUES (0, 0, 0, 5301, '2024-01-02 18:44', '2024-01-02 18:
 -- ----------------------------
 DROP TABLE IF EXISTS `nd53track`;
 CREATE TABLE `nd53track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NOT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -9494,7 +9494,7 @@ CREATE TABLE `nd53track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   PRIMARY KEY (`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
@@ -9507,32 +9507,32 @@ CREATE TABLE `nd53track`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd54rpt`;
 CREATE TABLE `nd54rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
   `PEmp` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '调起子流程的人员',
   `PrjNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参与人',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL DEFAULT 0,
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL DEFAULT 0,
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Emps',
   `FK_Dept` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
@@ -9550,14 +9550,14 @@ INSERT INTO `nd54rpt` VALUES (0, 0, 0, 5401, '2024-01-02 18:44', '2024-01-02 18:
 -- ----------------------------
 DROP TABLE IF EXISTS `nd54track`;
 CREATE TABLE `nd54track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NOT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -9568,7 +9568,7 @@ CREATE TABLE `nd54track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   PRIMARY KEY (`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
@@ -9581,32 +9581,32 @@ CREATE TABLE `nd54track`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd55rpt`;
 CREATE TABLE `nd55rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
   `PEmp` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '调起子流程的人员',
   `PrjNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参与人',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL DEFAULT 0,
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL DEFAULT 0,
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Emps',
   `FK_Dept` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
@@ -9623,14 +9623,14 @@ CREATE TABLE `nd55rpt`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd55track`;
 CREATE TABLE `nd55track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NOT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -9641,7 +9641,7 @@ CREATE TABLE `nd55track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   PRIMARY KEY (`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
@@ -9654,32 +9654,32 @@ CREATE TABLE `nd55track`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd56rpt`;
 CREATE TABLE `nd56rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
   `PEmp` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '调起子流程的人员',
   `PrjNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参与人',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL DEFAULT 0,
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL DEFAULT 0,
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Emps',
   `FK_Dept` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
@@ -9696,14 +9696,14 @@ CREATE TABLE `nd56rpt`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd56track`;
 CREATE TABLE `nd56track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NOT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -9714,7 +9714,7 @@ CREATE TABLE `nd56track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   PRIMARY KEY (`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
@@ -9727,32 +9727,32 @@ CREATE TABLE `nd56track`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd57rpt`;
 CREATE TABLE `nd57rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
   `PEmp` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '调起子流程的人员',
   `PrjNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参与人',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL DEFAULT 0,
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL DEFAULT 0,
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Emps',
   `FK_Dept` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
@@ -9770,14 +9770,14 @@ INSERT INTO `nd57rpt` VALUES (0, 0, 0, 5701, '2024-01-02 14:14', '2024-01-02 14:
 -- ----------------------------
 DROP TABLE IF EXISTS `nd57track`;
 CREATE TABLE `nd57track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NOT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -9788,7 +9788,7 @@ CREATE TABLE `nd57track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   PRIMARY KEY (`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
@@ -9801,32 +9801,32 @@ CREATE TABLE `nd57track`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd58rpt`;
 CREATE TABLE `nd58rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
   `PEmp` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '调起子流程的人员',
   `PrjNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参与人',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL DEFAULT 0,
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL DEFAULT 0,
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Emps',
   `FK_Dept` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
@@ -9844,14 +9844,14 @@ INSERT INTO `nd58rpt` VALUES (0, 0, 0, 5801, '2024-01-02 16:49', '2024-01-02 16:
 -- ----------------------------
 DROP TABLE IF EXISTS `nd58track`;
 CREATE TABLE `nd58track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NOT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -9862,7 +9862,7 @@ CREATE TABLE `nd58track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
   PRIMARY KEY (`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
@@ -9875,10 +9875,10 @@ CREATE TABLE `nd58track`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd59rpt`;
 CREATE TABLE `nd59rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
@@ -9889,18 +9889,18 @@ CREATE TABLE `nd59rpt`  (
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参与人',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL,
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL,
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `FK_Dept` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
@@ -9918,14 +9918,14 @@ INSERT INTO `nd59rpt` VALUES (0, 0, 0, 5901, '2024-03-11 12:06', '2024-03-11 12:
 -- ----------------------------
 DROP TABLE IF EXISTS `nd59track`;
 CREATE TABLE `nd59track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -9936,7 +9936,7 @@ CREATE TABLE `nd59track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -9948,10 +9948,10 @@ CREATE TABLE `nd59track`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd5rpt`;
 CREATE TABLE `nd5rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
@@ -9962,25 +9962,25 @@ CREATE TABLE `nd5rpt`  (
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL COMMENT 'WorkID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   `CDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND5Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND5Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -9996,14 +9996,14 @@ INSERT INTO `nd5rpt` VALUES (0, 0, 0, 508, '2024-01-08 15:42', '2024-01-08 15:38
 -- ----------------------------
 DROP TABLE IF EXISTS `nd5track`;
 CREATE TABLE `nd5track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -10014,8 +10014,8 @@ CREATE TABLE `nd5track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -10069,11 +10069,11 @@ INSERT INTO `nd5track` VALUES (1755613872, 11, '线程前进', 220, 223, 507, '�
 DROP TABLE IF EXISTS `nd602`;
 CREATE TABLE `nd602`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
-  `BJB` int NULL DEFAULT 0 COMMENT '笔记本',
-  `OID` int NOT NULL COMMENT 'WorkID',
-  `TSJ` int NULL DEFAULT 0 COMMENT '台式机',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
-  `XSZE` int NULL DEFAULT 0 COMMENT '销售总额',
+  `BJB` int(11) NULL DEFAULT 0 COMMENT '笔记本',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
+  `TSJ` int(11) NULL DEFAULT 0 COMMENT '台式机',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `XSZE` int(11) NULL DEFAULT 0 COMMENT '销售总额',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `XSRY` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '销售人员',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
@@ -10081,7 +10081,7 @@ CREATE TABLE `nd602`  (
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Emps',
   `FK_Dept` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '下达',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '下达日期',
@@ -10089,7 +10089,7 @@ CREATE TABLE `nd602`  (
   `RWMS` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '任务描述',
   `CDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND602_OID`(`OID` ASC) USING BTREE
+  INDEX `ND602_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
@@ -10106,19 +10106,19 @@ INSERT INTO `nd602` VALUES ('', 0, 608673279, 0, 285229537, 0, '2023-04-06 15:42
 -- ----------------------------
 DROP TABLE IF EXISTS `nd603dtl1`;
 CREATE TABLE `nd603dtl1`  (
-  `OID` int NOT NULL COMMENT '主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `RefPK` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联ID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   `Rec` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
-  `BJB` int NULL DEFAULT 0 COMMENT '笔记本',
-  `TSJ` int NULL DEFAULT 0 COMMENT '台式机',
-  `XSZE` int NULL DEFAULT 0 COMMENT '销售总额',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
+  `BJB` int(11) NULL DEFAULT 0 COMMENT '笔记本',
+  `TSJ` int(11) NULL DEFAULT 0 COMMENT '台式机',
+  `XSZE` int(11) NULL DEFAULT 0 COMMENT '销售总额',
   `XSRY` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '销售人员',
   `XSRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '销售日期',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND603Dtl1_OID`(`OID` ASC) USING BTREE
+  INDEX `ND603Dtl1_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
@@ -10134,10 +10134,10 @@ INSERT INTO `nd603dtl1` VALUES (608673279, '285229537', 285229537, '2023-04-06 1
 -- ----------------------------
 DROP TABLE IF EXISTS `nd60rpt`;
 CREATE TABLE `nd60rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
@@ -10148,18 +10148,18 @@ CREATE TABLE `nd60rpt`  (
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参与人',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL,
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL,
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `FK_Dept` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
@@ -10176,14 +10176,14 @@ CREATE TABLE `nd60rpt`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd60track`;
 CREATE TABLE `nd60track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -10194,7 +10194,7 @@ CREATE TABLE `nd60track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -10206,10 +10206,10 @@ CREATE TABLE `nd60track`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd61rpt`;
 CREATE TABLE `nd61rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
@@ -10220,18 +10220,18 @@ CREATE TABLE `nd61rpt`  (
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参与人',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL,
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL,
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Emps',
   `FK_Dept` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
@@ -10249,14 +10249,14 @@ INSERT INTO `nd61rpt` VALUES (0, 0, 0, 6101, '2024-01-02 16:52', '2024-01-02 16:
 -- ----------------------------
 DROP TABLE IF EXISTS `nd61track`;
 CREATE TABLE `nd61track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -10267,7 +10267,7 @@ CREATE TABLE `nd61track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人'
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -10279,10 +10279,10 @@ CREATE TABLE `nd61track`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd6rpt`;
 CREATE TABLE `nd6rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
@@ -10293,24 +10293,24 @@ CREATE TABLE `nd6rpt`  (
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参与人',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL COMMENT 'WorkID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `FK_Dept` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND6Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND6Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -10322,14 +10322,14 @@ CREATE TABLE `nd6rpt`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd6track`;
 CREATE TABLE `nd6track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -10340,8 +10340,8 @@ CREATE TABLE `nd6track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -10353,18 +10353,18 @@ CREATE TABLE `nd6track`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd701dtl1`;
 CREATE TABLE `nd701dtl1`  (
-  `OID` int NOT NULL COMMENT '主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `RefPK` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联ID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   `Rec` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
   `ChanPiEmp` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '蟾皮',
   `ChanPiName` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '姓名',
   `ChanPiTel` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '电话',
   `ChanPiEmail` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '邮件',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND701Dtl1_OID`(`OID` ASC) USING BTREE
+  INDEX `ND701Dtl1_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -10379,13 +10379,13 @@ INSERT INTO `nd701dtl1` VALUES (503, '0', 0, '2024-02-21 11:06', 'admin', 1, 'zh
 DROP TABLE IF EXISTS `nd702`;
 CREATE TABLE `nd702`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `ShenQingRen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `ShenQingRiJi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `ShenQingRenBuMen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
-  `OID` int NOT NULL COMMENT 'OID',
+  `OID` int(11) NOT NULL COMMENT 'OID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '更新时间',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `CDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `Rec` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Emps',
@@ -10396,7 +10396,7 @@ CREATE TABLE `nd702`  (
   `TianXieRen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '填写人',
   `TianXieRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '填写日期',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND702_OID`(`OID` ASC) USING BTREE
+  INDEX `ND702_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
@@ -10410,13 +10410,13 @@ INSERT INTO `nd702` VALUES ('', '集团总部 - admin 在 2023-03-01 10:55 发�
 DROP TABLE IF EXISTS `nd703`;
 CREATE TABLE `nd703`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `ShenQingRen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `ShenQingRiJi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `ShenQingRenBuMen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
-  `OID` int NOT NULL COMMENT 'OID',
+  `OID` int(11) NOT NULL COMMENT 'OID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '更新时间',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `CDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `Rec` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Emps',
@@ -10427,7 +10427,7 @@ CREATE TABLE `nd703`  (
   `TianXieRen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '填写人',
   `TianXieRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '填写日期',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND703_OID`(`OID` ASC) USING BTREE
+  INDEX `ND703_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
@@ -10441,13 +10441,13 @@ INSERT INTO `nd703` VALUES ('', '集团总部 - admin 在 2023-03-01 10:55 发�
 DROP TABLE IF EXISTS `nd704`;
 CREATE TABLE `nd704`  (
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `ShenQingRen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `ShenQingRiJi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `ShenQingRenBuMen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
-  `OID` int NOT NULL COMMENT 'OID',
+  `OID` int(11) NOT NULL COMMENT 'OID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '更新时间',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `CDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `Rec` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Emps',
@@ -10458,7 +10458,7 @@ CREATE TABLE `nd704`  (
   `TianXieRen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '填写人',
   `TianXieRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '填写日期',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND704_OID`(`OID` ASC) USING BTREE
+  INDEX `ND704_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
@@ -10471,17 +10471,17 @@ INSERT INTO `nd704` VALUES ('', '集团总部 - admin 在 2023-03-01 10:55 发�
 -- ----------------------------
 DROP TABLE IF EXISTS `nd705dtl1`;
 CREATE TABLE `nd705dtl1`  (
-  `OID` int NOT NULL COMMENT '主键',
+  `OID` int(11) NOT NULL COMMENT '主键',
   `RefPK` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联ID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   `Rec` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
   `TianXieRen` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '填写人',
   `TianXieRiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '填写日期',
   `BenNianDuZongJie` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '本年度总结',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND705Dtl1_OID`(`OID` ASC) USING BTREE
+  INDEX `ND705Dtl1_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
 
 -- ----------------------------
@@ -10495,10 +10495,10 @@ INSERT INTO `nd705dtl1` VALUES (132, '129', 129, '2023-03-01 10:58', 'liping', '
 -- ----------------------------
 DROP TABLE IF EXISTS `nd7rpt`;
 CREATE TABLE `nd7rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
@@ -10509,18 +10509,18 @@ CREATE TABLE `nd7rpt`  (
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL COMMENT 'WorkID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
@@ -10532,7 +10532,7 @@ CREATE TABLE `nd7rpt`  (
   `JiaFangYiWu` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '甲方义务',
   `YanShouBiaoZhun` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '验收标准',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND7Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND7Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -10546,14 +10546,14 @@ INSERT INTO `nd7rpt` VALUES (0, 0, NULL, 0, NULL, NULL, NULL, NULL, NULL, '@Chap
 -- ----------------------------
 DROP TABLE IF EXISTS `nd7track`;
 CREATE TABLE `nd7track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -10564,8 +10564,8 @@ CREATE TABLE `nd7track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -10577,10 +10577,10 @@ CREATE TABLE `nd7track`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `nd8rpt`;
 CREATE TABLE `nd8rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
@@ -10591,18 +10591,18 @@ CREATE TABLE `nd8rpt`  (
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL COMMENT 'WorkID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
@@ -10628,7 +10628,7 @@ CREATE TABLE `nd8rpt`  (
   `QiTaWuZiShuoMing` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '其他物资说明',
   `QiTaShuoMing` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '其他说明',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND8Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND8Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -10644,14 +10644,14 @@ INSERT INTO `nd8rpt` VALUES (0, 0, 0, 801, '2024-04-09 11:03', '2024-04-09 11:03
 -- ----------------------------
 DROP TABLE IF EXISTS `nd8track`;
 CREATE TABLE `nd8track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -10662,8 +10662,8 @@ CREATE TABLE `nd8track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -10678,10 +10678,10 @@ INSERT INTO `nd8track` VALUES (1342477750, 1, '发送', 0, 347, 801, '立项', 8
 -- ----------------------------
 DROP TABLE IF EXISTS `nd9rpt`;
 CREATE TABLE `nd9rpt`  (
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程启动的节点',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程启动的节点',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '结束节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '结束节点',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `GUID` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
@@ -10692,24 +10692,24 @@ CREATE TABLE `nd9rpt`  (
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `FlowEmps` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参与人',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
-  `WFState` int NULL DEFAULT 0 COMMENT '流程状态',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '流程状态',
   `FlowEnder` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束人',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `OID` int NOT NULL COMMENT 'WorkID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Emps',
   `FK_Dept` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员部门名称',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `SQR` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人',
   `SQRQ` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请日期',
   `SQDept` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '申请人部门',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `ND9Rpt_OID`(`OID` ASC) USING BTREE
+  INDEX `ND9Rpt_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -10726,14 +10726,14 @@ INSERT INTO `nd9rpt` VALUES (0, 0, 0, 901, '2024-04-09 14:50', '2024-04-09 14:50
 -- ----------------------------
 DROP TABLE IF EXISTS `nd9track`;
 CREATE TABLE `nd9track`  (
-  `MyPK` int NOT NULL DEFAULT 0 COMMENT 'MyPK',
-  `ActionType` int NULL DEFAULT 0 COMMENT '类型',
+  `MyPK` bigint(20) NULL DEFAULT NULL,
+  `ActionType` int(11) NULL DEFAULT 0 COMMENT '类型',
   `ActionTypeText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型(名称)',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NDFrom` int NULL DEFAULT 0 COMMENT '从节点',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NDFrom` int(11) NULL DEFAULT 0 COMMENT '从节点',
   `NDFromT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从节点(名称)',
-  `NDTo` int NULL DEFAULT 0 COMMENT '到节点',
+  `NDTo` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `NDToT` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到节点(名称)',
   `EmpFrom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员',
   `EmpFromT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从人员(名称)',
@@ -10744,8 +10744,8 @@ CREATE TABLE `nd9track`  (
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `NodeData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '节点数据(日志信息)',
   `Tag` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `Exer` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
-  INDEX `WF_Track_MyPK`(`MyPK` ASC) USING BTREE
+  `Exer` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '执行人',
+  INDEX `WF_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -10764,7 +10764,7 @@ CREATE TABLE `oa_bbs`  (
   `No` varchar(59) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号',
   `Name` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `Docs` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '内容',
-  `BBSPRI` int NULL DEFAULT 0 COMMENT '重要性',
+  `BBSPRI` int(11) NULL DEFAULT 0 COMMENT '重要性',
   `BBSType` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型',
   `Rec` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
   `RecName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
@@ -10773,12 +10773,12 @@ CREATE TABLE `oa_bbs`  (
   `RelDeptName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发布单位',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发布日期',
   `NianYue` varchar(10) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '隶属年月',
-  `MyFileNum` int NULL DEFAULT 0 COMMENT '附件',
-  `BBSSta` int NULL DEFAULT 0 COMMENT '状态',
-  `ReadTimes` int NULL DEFAULT 0 COMMENT '读取次数',
+  `MyFileNum` int(11) NULL DEFAULT 0 COMMENT '附件',
+  `BBSSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `ReadTimes` int(11) NULL DEFAULT 0 COMMENT '读取次数',
   `Reader` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '读取人',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `OA_BBS_No`(`No` ASC) USING BTREE
+  INDEX `OA_BBS_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '信息' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -10793,7 +10793,7 @@ CREATE TABLE `oa_bbstype`  (
   `No` varchar(3) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号',
   `Name` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `OA_BBSType_No`(`No` ASC) USING BTREE
+  INDEX `OA_BBSType_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '类型类型' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -10808,9 +10808,9 @@ CREATE TABLE `oa_info`  (
   `No` varchar(59) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号',
   `Name` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `Docs` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '内容',
-  `InfoPRI` int NULL DEFAULT 0 COMMENT '重要性',
+  `InfoPRI` int(11) NULL DEFAULT 0 COMMENT '重要性',
   `InfoType` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型',
-  `InfoSta` int NULL DEFAULT 0 COMMENT '状态',
+  `InfoSta` int(11) NULL DEFAULT 0 COMMENT '状态',
   `Rec` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
   `RecName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
   `RecDeptNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人部门',
@@ -10818,17 +10818,17 @@ CREATE TABLE `oa_info`  (
   `RelDeptName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发布单位',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发布日期',
   `NianYue` varchar(10) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '隶属年月',
-  `ReadTimes` int NULL DEFAULT 0 COMMENT '读取次数',
+  `ReadTimes` int(11) NULL DEFAULT 0 COMMENT '读取次数',
   `Reader` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '读取人',
   `MyFileName` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '附件或图片',
   `MyFilePath` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'MyFilePath',
   `MyFileExt` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'MyFileExt',
   `WebPath` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'WebPath',
-  `MyFileH` int NULL DEFAULT 0 COMMENT 'MyFileH',
-  `MyFileW` int NULL DEFAULT 0 COMMENT 'MyFileW',
+  `MyFileH` int(11) NULL DEFAULT 0 COMMENT 'MyFileH',
+  `MyFileW` int(11) NULL DEFAULT 0 COMMENT 'MyFileW',
   `MyFileSize` float NULL DEFAULT NULL COMMENT 'MyFileSize',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `OA_Info_No`(`No` ASC) USING BTREE
+  INDEX `OA_Info_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '信息' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -10843,7 +10843,7 @@ CREATE TABLE `oa_infotype`  (
   `No` varchar(3) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号',
   `Name` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `OA_InfoType_No`(`No` ASC) USING BTREE
+  INDEX `OA_InfoType_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '类型类型' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -10861,15 +10861,15 @@ CREATE TABLE `oa_kmdtl`  (
   `RefTreeNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联树编号',
   `KnowledgeNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '知识编号',
   `Foucs` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '关注者(多个人用都好分开)',
-  `IsDel` int NULL DEFAULT 0 COMMENT 'IsDel',
+  `IsDel` int(11) NULL DEFAULT 0 COMMENT 'IsDel',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '组织编号',
   `Rec` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
   `RecName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人名称',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
-  `MyFileNum` int NULL DEFAULT 0 COMMENT '附件',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
+  `MyFileNum` int(11) NULL DEFAULT 0 COMMENT '附件',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `OA_KMDtl_No`(`No` ASC) USING BTREE
+  INDEX `OA_KMDtl_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '知识点' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -10885,15 +10885,15 @@ CREATE TABLE `oa_kmtree`  (
   `Name` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   `ParentNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父节点编号',
   `KnowledgeNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '知识编号',
-  `FileType` int NULL DEFAULT 1 COMMENT '文件类型',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
+  `FileType` int(11) NULL DEFAULT 1 COMMENT '文件类型',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '组织编号',
   `Rec` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
   `RecName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人名称',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
-  `IsDel` int NULL DEFAULT 0 COMMENT 'IsDel',
+  `IsDel` int(11) NULL DEFAULT 0 COMMENT 'IsDel',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `OA_KMTree_No`(`No` ASC) USING BTREE
+  INDEX `OA_KMTree_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '知识树' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -10910,7 +10910,7 @@ CREATE TABLE `oa_knowledge`  (
   `ImgUrl` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '路径',
   `Title` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '标题',
   `Docs` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '描述',
-  `KnowledgeSta` int NULL DEFAULT 0 COMMENT '状态',
+  `KnowledgeSta` int(11) NULL DEFAULT 0 COMMENT '状态',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参与人',
   `Foucs` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '关注的人(多个人用逗号分开)',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '组织编号',
@@ -10918,7 +10918,7 @@ CREATE TABLE `oa_knowledge`  (
   `RecName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人名称',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `OA_Knowledge_No`(`No` ASC) USING BTREE
+  INDEX `OA_Knowledge_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '知识管理' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -10937,9 +10937,9 @@ CREATE TABLE `oa_notepad`  (
   `Rec` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   `NianYue` varchar(10) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'NianYue',
-  `IsStar` int NULL DEFAULT 0 COMMENT '是否标星',
+  `IsStar` int(11) NULL DEFAULT 0 COMMENT '是否标星',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `OA_Notepad_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `OA_Notepad_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '记事本' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -10959,7 +10959,7 @@ CREATE TABLE `oa_schedule`  (
   `TimeEnd` varchar(10) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'TimeEnd',
   `ChiXuTime` varchar(10) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '持续时间',
   `DTAlert` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '提醒时间',
-  `Repeats` int NULL DEFAULT 0 COMMENT '重复',
+  `Repeats` int(11) NULL DEFAULT 0 COMMENT '重复',
   `Local` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '位置',
   `MiaoShu` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '描述',
   `NianYue` varchar(10) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '隶属年月',
@@ -10967,7 +10967,7 @@ CREATE TABLE `oa_schedule`  (
   `Rec` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `OA_Schedule_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `OA_Schedule_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '日程' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -10983,9 +10983,9 @@ CREATE TABLE `oa_task`  (
   `Title` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `Docs` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '内容',
   `ParentNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父节点ID',
-  `IsSubTask` int NULL DEFAULT 0 COMMENT '是否是子任务',
-  `TaskPRI` int NULL DEFAULT 0 COMMENT '优先级',
-  `TaskSta` int NULL DEFAULT 0 COMMENT '状态',
+  `IsSubTask` int(11) NULL DEFAULT 0 COMMENT '是否是子任务',
+  `TaskPRI` int(11) NULL DEFAULT 0 COMMENT '优先级',
+  `TaskSta` int(11) NULL DEFAULT 0 COMMENT '状态',
   `DTFrom` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '日期从',
   `DTTo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到',
   `ManagerEmpNo` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '负责人',
@@ -10999,7 +10999,7 @@ CREATE TABLE `oa_task`  (
   `RecName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人名称',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `OA_Task_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `OA_Task_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '任务' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -11014,13 +11014,13 @@ CREATE TABLE `oa_workchecker`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
   `RefPK` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'RefPK',
   `Doc` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Doc',
-  `Cent` int NULL DEFAULT 0 COMMENT '评分',
+  `Cent` int(11) NULL DEFAULT 0 COMMENT '评分',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'OrgNo',
   `Rec` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
   `RecName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `OA_WorkChecker_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `OA_WorkChecker_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '日志审核' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -11033,12 +11033,12 @@ CREATE TABLE `oa_workchecker`  (
 DROP TABLE IF EXISTS `oa_workrec`;
 CREATE TABLE `oa_workrec`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
-  `WorkRecModel` int NULL DEFAULT 0 COMMENT '模式',
+  `WorkRecModel` int(11) NULL DEFAULT 0 COMMENT '模式',
   `Doc1` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '本日内容',
   `Doc2` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '明日内容',
   `Doc3` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '遇到的问题',
   `HeiJiHour` float NULL DEFAULT NULL COMMENT '合计小时',
-  `NumOfItem` int NULL DEFAULT 0 COMMENT '项目数',
+  `NumOfItem` int(11) NULL DEFAULT 0 COMMENT '项目数',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '组织编号',
   `Rec` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
   `RecName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人名称',
@@ -11047,7 +11047,7 @@ CREATE TABLE `oa_workrec`  (
   `NianYue` varchar(10) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `NianDu` varchar(10) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年度',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `OA_WorkRec_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `OA_WorkRec_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '工作汇报' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -11064,8 +11064,8 @@ CREATE TABLE `oa_workrecdtl`  (
   `PrjName` varchar(90) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目名称',
   `Doc` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '内容',
   `Result` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结果',
-  `Hour` int NULL DEFAULT 0 COMMENT '小时',
-  `Minute` int NULL DEFAULT 0 COMMENT '分钟',
+  `Hour` int(11) NULL DEFAULT 0 COMMENT '小时',
+  `Minute` int(11) NULL DEFAULT 0 COMMENT '分钟',
   `HeiJiHour` float NULL DEFAULT NULL COMMENT '合计小时',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '组织编号',
   `Rec` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
@@ -11074,9 +11074,9 @@ CREATE TABLE `oa_workrecdtl`  (
   `RiQi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '隶属日期',
   `NianYue` varchar(10) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   `NianDu` varchar(10) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年度',
-  `WeekNum` int NULL DEFAULT 0 COMMENT '周次',
+  `WeekNum` int(11) NULL DEFAULT 0 COMMENT '周次',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `OA_WorkRecDtl_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `OA_WorkRecDtl_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '工作内容' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -11093,10 +11093,10 @@ CREATE TABLE `oa_workshare`  (
   `EmpName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人名称',
   `ShareToEmpNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人名称',
   `ShareToEmpName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人名称',
-  `ShareState` int NULL DEFAULT 0 COMMENT '状态0=关闭,1=分享',
+  `ShareState` int(11) NULL DEFAULT 0 COMMENT '状态0=关闭,1=分享',
   `OrgNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '组织编号',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `OA_WorkShare_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `OA_WorkShare_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '日志共享' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -11114,21 +11114,21 @@ CREATE TABLE `port_org`  (
   `ParentName` varchar(60) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父级组织名称',
   `Adminer` varchar(60) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '主要管理员(创始人)',
   `AdminerName` varchar(60) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '管理员名称',
-  `SSOUrl` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'SSOUrl',
-  `OrgSta` int NULL DEFAULT 0 COMMENT '组织状态',
-  `FlowNums` int NULL DEFAULT 0 COMMENT '流程数',
-  `FrmNums` int NULL DEFAULT 0 COMMENT '表单数',
-  `Users` int NULL DEFAULT 0 COMMENT '用户数',
-  `Depts` int NULL DEFAULT 0 COMMENT '部门数',
-  `GWFS` int NULL DEFAULT 0 COMMENT '运行中流程',
-  `GWFSOver` int NULL DEFAULT 0 COMMENT '结束的流程',
-  `Idx` int NULL DEFAULT 0 COMMENT '排序',
+  `SSOUrl` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'SSOUrl',
+  `OrgSta` int(11) NULL DEFAULT 0 COMMENT '组织状态',
+  `FlowNums` int(11) NULL DEFAULT 0 COMMENT '流程数',
+  `FrmNums` int(11) NULL DEFAULT 0 COMMENT '表单数',
+  `Users` int(11) NULL DEFAULT 0 COMMENT '用户数',
+  `Depts` int(11) NULL DEFAULT 0 COMMENT '部门数',
+  `GWFS` int(11) NULL DEFAULT 0 COMMENT '运行中流程',
+  `GWFSOver` int(11) NULL DEFAULT 0 COMMENT '结束的流程',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT '排序',
   `PrivateKey` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'PrivateKey',
   `JieMi` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'None' COMMENT '解密方式',
-  `JieMiT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'None' COMMENT '解密方式',
+  `JieMiT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'None' COMMENT '解密方式',
   `KeyOfJieMi` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '盐值',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `Port_Org_No`(`No` ASC) USING BTREE
+  INDEX `Port_Org_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '系统信息' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -11147,7 +11147,7 @@ CREATE TABLE `port_orgadminer`  (
   `FlowSorts` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '管理的流程目录',
   `FrmTrees` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '管理的表单目录',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Port_OrgAdminer_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Port_OrgAdminer_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '组织管理员' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -11165,7 +11165,7 @@ CREATE TABLE `port_orgadminerflowsort`  (
   `RefOrgAdminer` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '组织管理员',
   `FlowSortNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程目录',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Port_OrgAdminerFlowSort_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Port_OrgAdminerFlowSort_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '组织管理员流程目录权限' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -11183,7 +11183,7 @@ CREATE TABLE `port_orgadminerfrmtree`  (
   `RefOrgAdminer` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '组织管理员',
   `FrmTreeNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单目录',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Port_OrgAdminerFrmTree_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Port_OrgAdminerFrmTree_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '表单目录权限' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -11197,7 +11197,7 @@ DROP TABLE IF EXISTS `port_stationtype`;
 CREATE TABLE `port_stationtype`  (
   `No` varchar(5) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号 - 主键',
   `Name` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
-  `Idx` int NULL DEFAULT NULL COMMENT '顺序',
+  `Idx` int(11) NULL DEFAULT NULL COMMENT '顺序',
   `OrgNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '组织机构编号',
   PRIMARY KEY (`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '岗位类型' ROW_FORMAT = COMPACT;
@@ -11217,7 +11217,7 @@ CREATE TABLE `port_team`  (
   `No` varchar(3) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号 - 主键',
   `Name` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   `FK_TeamType` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型,外键:对应物理表:Port_TeamType,表描述:用户组类型',
-  `Idx` int NULL DEFAULT NULL COMMENT '显示顺序',
+  `Idx` int(11) NULL DEFAULT NULL COMMENT '显示顺序',
   PRIMARY KEY (`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '用户组' ROW_FORMAT = COMPACT;
 
@@ -11246,7 +11246,7 @@ DROP TABLE IF EXISTS `port_teamtype`;
 CREATE TABLE `port_teamtype`  (
   `No` varchar(5) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号 - 主键',
   `Name` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
-  `Idx` int NULL DEFAULT NULL COMMENT '顺序',
+  `Idx` int(11) NULL DEFAULT NULL COMMENT '顺序',
   PRIMARY KEY (`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '用户组类型' ROW_FORMAT = COMPACT;
 
@@ -11267,9 +11267,9 @@ CREATE TABLE `port_token`  (
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '组织编号',
   `OrgName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '组织名称',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录日期',
-  `SheBei` int NULL DEFAULT 0 COMMENT '0=PC,1=移动',
+  `SheBei` int(11) NULL DEFAULT 0 COMMENT '0=PC,1=移动',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Port_Token_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Port_Token_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '登录记录' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -11832,9 +11832,9 @@ CREATE TABLE `port_user`  (
   `unionid` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'unionid',
   `OpenID` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '小程序的OpenID',
   `OpenID2` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '公众号的OpenID',
-  `Idx` int NULL DEFAULT 0 COMMENT '序号',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT '序号',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `Port_User_No`(`No` ASC) USING BTREE
+  INDEX `Port_User_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '用户' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -11863,7 +11863,7 @@ CREATE TABLE `pub_ny`  (
   `No` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号',
   `Name` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `Pub_NY_No`(`No` ASC) USING BTREE
+  INDEX `Pub_NY_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '月份' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -11889,9 +11889,9 @@ CREATE TABLE `pub_yf`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `qrtz_blob_triggers`;
 CREATE TABLE `qrtz_blob_triggers`  (
-  `sched_name` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '调度名称',
-  `trigger_name` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'qrtz_triggers表trigger_name的外键',
-  `trigger_group` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'qrtz_triggers表trigger_group的外键',
+  `sched_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '调度名称',
+  `trigger_name` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'qrtz_triggers表trigger_name的外键',
+  `trigger_group` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'qrtz_triggers表trigger_group的外键',
   `blob_data` blob NULL COMMENT '存放持久化Trigger对象',
   PRIMARY KEY (`sched_name`, `trigger_name`, `trigger_group`) USING BTREE,
   CONSTRAINT `qrtz_blob_triggers_ibfk_1` FOREIGN KEY (`sched_name`, `trigger_name`, `trigger_group`) REFERENCES `qrtz_triggers` (`sched_name`, `trigger_name`, `trigger_group`) ON DELETE RESTRICT ON UPDATE RESTRICT
@@ -11907,7 +11907,7 @@ CREATE TABLE `qrtz_blob_triggers`  (
 DROP TABLE IF EXISTS `qrtz_calendars`;
 CREATE TABLE `qrtz_calendars`  (
   `sched_name` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '调度名称',
-  `calendar_name` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '日历名称',
+  `calendar_name` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '日历名称',
   `calendar` blob NOT NULL COMMENT '存放持久化calendar对象',
   PRIMARY KEY (`sched_name`, `calendar_name`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '日历信息表' ROW_FORMAT = DYNAMIC;
@@ -11922,9 +11922,9 @@ CREATE TABLE `qrtz_calendars`  (
 DROP TABLE IF EXISTS `qrtz_cron_triggers`;
 CREATE TABLE `qrtz_cron_triggers`  (
   `sched_name` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '调度名称',
-  `trigger_name` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'qrtz_triggers表trigger_name的外键',
-  `trigger_group` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'qrtz_triggers表trigger_group的外键',
-  `cron_expression` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'cron表达式',
+  `trigger_name` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'qrtz_triggers表trigger_name的外键',
+  `trigger_group` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'qrtz_triggers表trigger_group的外键',
+  `cron_expression` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'cron表达式',
   `time_zone_id` varchar(80) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '时区',
   PRIMARY KEY (`sched_name`, `trigger_name`, `trigger_group`) USING BTREE,
   CONSTRAINT `qrtz_cron_triggers_ibfk_1` FOREIGN KEY (`sched_name`, `trigger_name`, `trigger_group`) REFERENCES `qrtz_triggers` (`sched_name`, `trigger_name`, `trigger_group`) ON DELETE RESTRICT ON UPDATE RESTRICT
@@ -11944,15 +11944,15 @@ DROP TABLE IF EXISTS `qrtz_fired_triggers`;
 CREATE TABLE `qrtz_fired_triggers`  (
   `sched_name` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '调度名称',
   `entry_id` varchar(95) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '调度器实例id',
-  `trigger_name` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'qrtz_triggers表trigger_name的外键',
-  `trigger_group` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'qrtz_triggers表trigger_group的外键',
-  `instance_name` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '调度器实例名',
-  `fired_time` bigint NOT NULL COMMENT '触发的时间',
-  `sched_time` bigint NOT NULL COMMENT '定时器制定的时间',
-  `priority` int NOT NULL COMMENT '优先级',
+  `trigger_name` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'qrtz_triggers表trigger_name的外键',
+  `trigger_group` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT 'qrtz_triggers表trigger_group的外键',
+  `instance_name` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '调度器实例名',
+  `fired_time` bigint(20) NOT NULL COMMENT '触发的时间',
+  `sched_time` bigint(20) NOT NULL COMMENT '定时器制定的时间',
+  `priority` int(11) NOT NULL COMMENT '优先级',
   `state` varchar(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '状态',
-  `job_name` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '任务名称',
-  `job_group` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '任务组名',
+  `job_name` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '任务名称',
+  `job_group` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '任务组名',
   `is_nonconcurrent` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '是否并发',
   `requests_recovery` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '是否接受恢复执行',
   PRIMARY KEY (`sched_name`, `entry_id`) USING BTREE
@@ -11968,8 +11968,8 @@ CREATE TABLE `qrtz_fired_triggers`  (
 DROP TABLE IF EXISTS `qrtz_job_details`;
 CREATE TABLE `qrtz_job_details`  (
   `sched_name` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '调度名称',
-  `job_name` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '任务名称',
-  `job_group` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '任务组名',
+  `job_name` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '任务名称',
+  `job_group` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '任务组名',
   `description` varchar(250) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '相关介绍',
   `job_class_name` varchar(250) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '执行任务类名称',
   `is_durable` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '是否持久化',
@@ -12009,7 +12009,7 @@ INSERT INTO `qrtz_locks` VALUES ('RuoyiScheduler', 'TRIGGER_ACCESS');
 DROP TABLE IF EXISTS `qrtz_paused_trigger_grps`;
 CREATE TABLE `qrtz_paused_trigger_grps`  (
   `sched_name` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '调度名称',
-  `trigger_group` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'qrtz_triggers表trigger_group的外键',
+  `trigger_group` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'qrtz_triggers表trigger_group的外键',
   PRIMARY KEY (`sched_name`, `trigger_group`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '暂停的触发器表' ROW_FORMAT = DYNAMIC;
 
@@ -12023,9 +12023,9 @@ CREATE TABLE `qrtz_paused_trigger_grps`  (
 DROP TABLE IF EXISTS `qrtz_scheduler_state`;
 CREATE TABLE `qrtz_scheduler_state`  (
   `sched_name` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '调度名称',
-  `instance_name` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '实例名称',
-  `last_checkin_time` bigint NOT NULL COMMENT '上次检查时间',
-  `checkin_interval` bigint NOT NULL COMMENT '检查间隔时间',
+  `instance_name` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '实例名称',
+  `last_checkin_time` bigint(20) NOT NULL COMMENT '上次检查时间',
+  `checkin_interval` bigint(20) NOT NULL COMMENT '检查间隔时间',
   PRIMARY KEY (`sched_name`, `instance_name`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '调度器状态表' ROW_FORMAT = DYNAMIC;
 
@@ -12040,11 +12040,11 @@ INSERT INTO `qrtz_scheduler_state` VALUES ('RuoyiScheduler', 'DESKTOP-LKLL87I167
 DROP TABLE IF EXISTS `qrtz_simple_triggers`;
 CREATE TABLE `qrtz_simple_triggers`  (
   `sched_name` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '调度名称',
-  `trigger_name` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'qrtz_triggers表trigger_name的外键',
-  `trigger_group` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'qrtz_triggers表trigger_group的外键',
-  `repeat_count` bigint NOT NULL COMMENT '重复的次数统计',
-  `repeat_interval` bigint NOT NULL COMMENT '重复的间隔时间',
-  `times_triggered` bigint NOT NULL COMMENT '已经触发的次数',
+  `trigger_name` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'qrtz_triggers表trigger_name的外键',
+  `trigger_group` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'qrtz_triggers表trigger_group的外键',
+  `repeat_count` bigint(20) NOT NULL COMMENT '重复的次数统计',
+  `repeat_interval` bigint(20) NOT NULL COMMENT '重复的间隔时间',
+  `times_triggered` bigint(20) NOT NULL COMMENT '已经触发的次数',
   PRIMARY KEY (`sched_name`, `trigger_name`, `trigger_group`) USING BTREE,
   CONSTRAINT `qrtz_simple_triggers_ibfk_1` FOREIGN KEY (`sched_name`, `trigger_name`, `trigger_group`) REFERENCES `qrtz_triggers` (`sched_name`, `trigger_name`, `trigger_group`) ON DELETE RESTRICT ON UPDATE RESTRICT
 ) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '简单触发器的信息表' ROW_FORMAT = DYNAMIC;
@@ -12059,15 +12059,15 @@ CREATE TABLE `qrtz_simple_triggers`  (
 DROP TABLE IF EXISTS `qrtz_simprop_triggers`;
 CREATE TABLE `qrtz_simprop_triggers`  (
   `sched_name` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '调度名称',
-  `trigger_name` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'qrtz_triggers表trigger_name的外键',
-  `trigger_group` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'qrtz_triggers表trigger_group的外键',
+  `trigger_name` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'qrtz_triggers表trigger_name的外键',
+  `trigger_group` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'qrtz_triggers表trigger_group的外键',
   `str_prop_1` varchar(512) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT 'String类型的trigger的第一个参数',
   `str_prop_2` varchar(512) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT 'String类型的trigger的第二个参数',
   `str_prop_3` varchar(512) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT 'String类型的trigger的第三个参数',
-  `int_prop_1` int NULL DEFAULT NULL COMMENT 'int类型的trigger的第一个参数',
-  `int_prop_2` int NULL DEFAULT NULL COMMENT 'int类型的trigger的第二个参数',
-  `long_prop_1` bigint NULL DEFAULT NULL COMMENT 'long类型的trigger的第一个参数',
-  `long_prop_2` bigint NULL DEFAULT NULL COMMENT 'long类型的trigger的第二个参数',
+  `int_prop_1` int(11) NULL DEFAULT NULL COMMENT 'int类型的trigger的第一个参数',
+  `int_prop_2` int(11) NULL DEFAULT NULL COMMENT 'int类型的trigger的第二个参数',
+  `long_prop_1` bigint(20) NULL DEFAULT NULL COMMENT 'long类型的trigger的第一个参数',
+  `long_prop_2` bigint(20) NULL DEFAULT NULL COMMENT 'long类型的trigger的第二个参数',
   `dec_prop_1` decimal(13, 4) NULL DEFAULT NULL COMMENT 'decimal类型的trigger的第一个参数',
   `dec_prop_2` decimal(13, 4) NULL DEFAULT NULL COMMENT 'decimal类型的trigger的第二个参数',
   `bool_prop_1` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT 'Boolean类型的trigger的第一个参数',
@@ -12086,23 +12086,23 @@ CREATE TABLE `qrtz_simprop_triggers`  (
 DROP TABLE IF EXISTS `qrtz_triggers`;
 CREATE TABLE `qrtz_triggers`  (
   `sched_name` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '调度名称',
-  `trigger_name` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '触发器的名字',
-  `trigger_group` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '触发器所属组的名字',
-  `job_name` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'qrtz_job_details表job_name的外键',
-  `job_group` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'qrtz_job_details表job_group的外键',
+  `trigger_name` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '触发器的名字',
+  `trigger_group` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '触发器所属组的名字',
+  `job_name` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'qrtz_job_details表job_name的外键',
+  `job_group` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'qrtz_job_details表job_group的外键',
   `description` varchar(250) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '相关介绍',
-  `next_fire_time` bigint NULL DEFAULT NULL COMMENT '上一次触发时间（毫秒）',
-  `prev_fire_time` bigint NULL DEFAULT NULL COMMENT '下一次触发时间（默认为-1表示不触发）',
-  `priority` int NULL DEFAULT NULL COMMENT '优先级',
+  `next_fire_time` bigint(20) NULL DEFAULT NULL COMMENT '上一次触发时间（毫秒）',
+  `prev_fire_time` bigint(20) NULL DEFAULT NULL COMMENT '下一次触发时间（默认为-1表示不触发）',
+  `priority` int(11) NULL DEFAULT NULL COMMENT '优先级',
   `trigger_state` varchar(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '触发器状态',
   `trigger_type` varchar(8) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '触发器的类型',
-  `start_time` bigint NOT NULL COMMENT '开始时间',
-  `end_time` bigint NULL DEFAULT NULL COMMENT '结束时间',
-  `calendar_name` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '日程表名称',
-  `misfire_instr` smallint NULL DEFAULT NULL COMMENT '补偿执行的策略',
+  `start_time` bigint(20) NOT NULL COMMENT '开始时间',
+  `end_time` bigint(20) NULL DEFAULT NULL COMMENT '结束时间',
+  `calendar_name` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '日程表名称',
+  `misfire_instr` smallint(6) NULL DEFAULT NULL COMMENT '补偿执行的策略',
   `job_data` blob NULL COMMENT '存放持久化job对象',
   PRIMARY KEY (`sched_name`, `trigger_name`, `trigger_group`) USING BTREE,
-  INDEX `sched_name`(`sched_name` ASC, `job_name` ASC, `job_group` ASC) USING BTREE,
+  INDEX `sched_name`(`sched_name`, `job_name`, `job_group`) USING BTREE,
   CONSTRAINT `qrtz_triggers_ibfk_1` FOREIGN KEY (`sched_name`, `job_name`, `job_group`) REFERENCES `qrtz_job_details` (`sched_name`, `job_name`, `job_group`) ON DELETE RESTRICT ON UPDATE RESTRICT
 ) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '触发器详细信息表' ROW_FORMAT = DYNAMIC;
 
@@ -12118,7 +12118,7 @@ INSERT INTO `qrtz_triggers` VALUES ('RuoyiScheduler', 'TASK_CLASS_NAME3', 'DEFAU
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_config`;
 CREATE TABLE `sys_config`  (
-  `config_id` int NOT NULL AUTO_INCREMENT COMMENT '参数主键',
+  `config_id` int(11) NOT NULL AUTO_INCREMENT COMMENT '参数主键',
   `config_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '参数名称',
   `config_key` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '参数键名',
   `config_value` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '参数键值',
@@ -12150,11 +12150,11 @@ INSERT INTO `sys_config` VALUES (10, '主框架页-是否开启页签', 'sys.ind
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_dept`;
 CREATE TABLE `sys_dept`  (
-  `dept_id` bigint NOT NULL AUTO_INCREMENT COMMENT '部门id',
-  `parent_id` bigint NULL DEFAULT 0 COMMENT '父部门id',
+  `dept_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '部门id',
+  `parent_id` bigint(20) NULL DEFAULT 0 COMMENT '父部门id',
   `ancestors` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '祖级列表',
   `dept_name` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '部门名称',
-  `order_num` int NULL DEFAULT 0 COMMENT '显示顺序',
+  `order_num` int(11) NULL DEFAULT 0 COMMENT '显示顺序',
   `leader` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '负责人',
   `phone` varchar(11) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '联系电话',
   `email` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '邮箱',
@@ -12166,7 +12166,7 @@ CREATE TABLE `sys_dept`  (
   `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
   PRIMARY KEY (`dept_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1100 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '部门表' ROW_FORMAT = COMPACT;
+) ENGINE = InnoDB AUTO_INCREMENT = 1102 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '部门表' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_dept
@@ -12194,8 +12194,8 @@ INSERT INTO `sys_dept` VALUES (1101, 100, '0,100', 'dd', 2, 'dd', NULL, NULL, 'd
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_dict_data`;
 CREATE TABLE `sys_dict_data`  (
-  `dict_code` bigint NOT NULL AUTO_INCREMENT COMMENT '字典编码',
-  `dict_sort` int NULL DEFAULT 0 COMMENT '字典排序',
+  `dict_code` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '字典编码',
+  `dict_sort` int(11) NULL DEFAULT 0 COMMENT '字典排序',
   `dict_label` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '字典标签',
   `dict_value` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '字典键值',
   `dict_type` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '字典类型',
@@ -12252,7 +12252,7 @@ INSERT INTO `sys_dict_data` VALUES (32, 3, '基层', '3', 'station_type', NULL, 
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_dict_type`;
 CREATE TABLE `sys_dict_type`  (
-  `dict_id` bigint NOT NULL AUTO_INCREMENT COMMENT '字典主键',
+  `dict_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '字典主键',
   `dict_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '字典名称',
   `dict_type` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '字典类型',
   `status` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '0' COMMENT '状态（0正常 1停用）',
@@ -12262,8 +12262,8 @@ CREATE TABLE `sys_dict_type`  (
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
   `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`dict_id`) USING BTREE,
-  UNIQUE INDEX `dict_type`(`dict_type` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 11 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '字典类型表' ROW_FORMAT = COMPACT;
+  UNIQUE INDEX `dict_type`(`dict_type`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 12 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '字典类型表' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_dict_type
@@ -12286,14 +12286,14 @@ INSERT INTO `sys_dict_type` VALUES (11, '岗位类型', 'station_type', '0', 'ad
 DROP TABLE IF EXISTS `sys_docfile`;
 CREATE TABLE `sys_docfile`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
-  `FileName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
-  `FileSize` int NULL DEFAULT 0 COMMENT '大小',
+  `FileName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
+  `FileSize` int(11) NULL DEFAULT 0 COMMENT '大小',
   `FileType` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '文件类型',
   `D1` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'D1',
   `D2` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'D2',
   `D3` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'D3',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Sys_DocFile_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Sys_DocFile_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '备注字段文件管理者' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -12306,41 +12306,41 @@ CREATE TABLE `sys_docfile`  (
 DROP TABLE IF EXISTS `sys_encfg`;
 CREATE TABLE `sys_encfg`  (
   `No` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '实体名称',
-  `UIRowStyleGlo` int NULL DEFAULT 0 COMMENT '表格数据行风格(应用全局)',
-  `IsEnableDouclickGlo` int NULL DEFAULT 1 COMMENT '是否启动双击打开(应用全局)?',
-  `IsEnableFocusField` int NULL DEFAULT 0 COMMENT '是否启用焦点字段?',
+  `UIRowStyleGlo` int(11) NULL DEFAULT 0 COMMENT '表格数据行风格(应用全局)',
+  `IsEnableDouclickGlo` int(11) NULL DEFAULT 1 COMMENT '是否启动双击打开(应用全局)?',
+  `IsEnableFocusField` int(11) NULL DEFAULT 0 COMMENT '是否启用焦点字段?',
   `FocusField` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '焦点字段',
-  `IsEnableRefFunc` int NULL DEFAULT 0 COMMENT '是否启用相关功能列?',
-  `IsEnableOpenICON` int NULL DEFAULT 0 COMMENT '是否启用打开图标?',
-  `IsJM` int NULL DEFAULT 0 COMMENT '是否是加密存储?',
-  `IsSelectMore` int NULL DEFAULT 0 COMMENT '是否下拉查询条件多选?',
-  `MoveToShowWay` int NULL DEFAULT 0 COMMENT '移动到显示方式',
-  `TableCol` int NULL DEFAULT 0 COMMENT '实体表单显示列数',
-  `IsShowIcon` int NULL DEFAULT 0 COMMENT '是否显示项目图标',
+  `IsEnableRefFunc` int(11) NULL DEFAULT 0 COMMENT '是否启用相关功能列?',
+  `IsEnableOpenICON` int(11) NULL DEFAULT 0 COMMENT '是否启用打开图标?',
+  `IsJM` int(11) NULL DEFAULT 0 COMMENT '是否是加密存储?',
+  `IsSelectMore` int(11) NULL DEFAULT 0 COMMENT '是否下拉查询条件多选?',
+  `MoveToShowWay` int(11) NULL DEFAULT 0 COMMENT '移动到显示方式',
+  `TableCol` int(11) NULL DEFAULT 0 COMMENT '实体表单显示列数',
+  `IsShowIcon` int(11) NULL DEFAULT 0 COMMENT '是否显示项目图标',
   `KeyLabel` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关键字Label',
   `KeyPlaceholder` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关键字提示',
-  `PageSize` int NULL DEFAULT 10 COMMENT '页面显示的条数',
-  `FontSize` int NULL DEFAULT 14 COMMENT '页面字体大小',
-  `EditerType` int NULL DEFAULT 0 COMMENT '大块文本编辑器',
-  `IsCond` int NULL DEFAULT 0 COMMENT '退出后是否清空查询条件?',
+  `PageSize` int(11) NULL DEFAULT 10 COMMENT '页面显示的条数',
+  `FontSize` int(11) NULL DEFAULT 14 COMMENT '页面字体大小',
+  `EditerType` int(11) NULL DEFAULT 0 COMMENT '大块文本编辑器',
+  `IsCond` int(11) NULL DEFAULT 0 COMMENT '退出后是否清空查询条件?',
   `OrderBy` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '查询排序字段',
-  `IsDeSc` int NULL DEFAULT 1 COMMENT '是否降序排序?',
+  `IsDeSc` int(11) NULL DEFAULT 1 COMMENT '是否降序排序?',
   `FJSavePath` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '附加保存路径',
   `FJWebPath` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '附件Web路径',
-  `Datan` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '字段数据分析方式',
+  `Datan` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '字段数据分析方式',
   `UI` varchar(2000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'UI设置',
   `ColorSet` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '颜色设置',
   `FieldSet` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '字段求和/平均设置',
-  `ForamtFunc` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '字段格式化函数',
-  `Drill` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '数据钻取',
-  `MobileFieldShowModel` int NULL DEFAULT 0 COMMENT '移动端列表字段显示方式',
+  `ForamtFunc` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '字段格式化函数',
+  `Drill` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '数据钻取',
+  `MobileFieldShowModel` int(11) NULL DEFAULT 0 COMMENT '移动端列表字段显示方式',
   `MobileShowContent` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '移动端列表字段设置',
-  `BtnsShowLeft` int NULL DEFAULT 0 COMMENT '按钮显示到左边?',
-  `IsImp` int NULL DEFAULT 1 COMMENT '是否显示导入?',
+  `BtnsShowLeft` int(11) NULL DEFAULT 0 COMMENT '按钮显示到左边?',
+  `IsImp` int(11) NULL DEFAULT 1 COMMENT '是否显示导入?',
   `ImpFuncUrl` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '导入功能Url',
-  `IsExp` int NULL DEFAULT 0 COMMENT '是否显示导出',
-  `IsGroup` int NULL DEFAULT 1 COMMENT '是否显示分析按钮（在查询工具栏里）?',
-  `IsEnableLazyload` int NULL DEFAULT 1 COMMENT '是否启用懒加载？（对树结构实体有效）?',
+  `IsExp` int(11) NULL DEFAULT 0 COMMENT '是否显示导出',
+  `IsGroup` int(11) NULL DEFAULT 1 COMMENT '是否显示分析按钮（在查询工具栏里）?',
+  `IsEnableLazyload` int(11) NULL DEFAULT 1 COMMENT '是否启用懒加载？（对树结构实体有效）?',
   `BtnLab1` varchar(70) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '集合:自定义按钮标签1',
   `BtnJS1` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '集合:Url/Javasccript',
   `BtnLab2` varchar(70) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '集合:自定义按钮标签2',
@@ -12351,31 +12351,31 @@ CREATE TABLE `sys_encfg`  (
   `EnBtnJS1` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '实体:Url/Javasccript',
   `EnBtnLab2` varchar(70) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '实体:自定义按钮标签2',
   `EnBtnJS2` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '实体:Url/Javasccript',
-  `SearchUrlOpenType` int NULL DEFAULT 0 COMMENT '双击/单击行打开内容',
-  `IsRefreshParentPage` int NULL DEFAULT 1 COMMENT '关闭后是否刷新本页面',
+  `SearchUrlOpenType` int(11) NULL DEFAULT 0 COMMENT '双击/单击行打开内容',
+  `IsRefreshParentPage` int(11) NULL DEFAULT 1 COMMENT '关闭后是否刷新本页面',
   `UrlExt` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '要打开的Url',
-  `DoubleOrClickModel` int NULL DEFAULT 0 COMMENT '双击/单击行弹窗模式',
-  `OpenModel` int NULL DEFAULT 0 COMMENT '打开方式',
+  `DoubleOrClickModel` int(11) NULL DEFAULT 0 COMMENT '双击/单击行弹窗模式',
+  `OpenModel` int(11) NULL DEFAULT 0 COMMENT '打开方式',
   `OpenModelFunc` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '弹窗方法',
-  `WinCardW` int NULL DEFAULT 0 COMMENT '宽度',
-  `WinCardH` int NULL DEFAULT 2 COMMENT '高度',
+  `WinCardW` int(11) NULL DEFAULT 0 COMMENT '宽度',
+  `WinCardH` int(11) NULL DEFAULT 2 COMMENT '高度',
   `AtPara` varchar(3000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'AtPara',
-  `PanelIconSize` int NULL DEFAULT 1 COMMENT '实体ICON的大小',
-  `IsEnableEnumColor` int NULL DEFAULT 0 COMMENT '是否启用枚举颜色?',
+  `PanelIconSize` int(11) NULL DEFAULT 1 COMMENT '实体ICON的大小',
+  `IsEnableEnumColor` int(11) NULL DEFAULT 0 COMMENT '是否启用枚举颜色?',
   `EnumColorField` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '枚举颜色字段',
-  `FieldGroupDisplayMode` int NULL DEFAULT 1 COMMENT '字段分组显示模式',
-  `ShowColModel` int NULL DEFAULT 0 COMMENT '显示列',
+  `FieldGroupDisplayMode` int(11) NULL DEFAULT 1 COMMENT '字段分组显示模式',
+  `ShowColModel` int(11) NULL DEFAULT 0 COMMENT '显示列',
   `ShowCols` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '显示列s',
-  `HideAttrModel` int NULL DEFAULT 0 COMMENT '字段隐藏规则',
+  `HideAttrModel` int(11) NULL DEFAULT 0 COMMENT '字段隐藏规则',
   `HideAttrs` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '字段隐藏s',
-  `HideMethodModel` int NULL DEFAULT 0 COMMENT '方法隐藏规则',
+  `HideMethodModel` int(11) NULL DEFAULT 0 COMMENT '方法隐藏规则',
   `HideMethods` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '方法隐藏s',
-  `IsRpt` int NULL DEFAULT 1 COMMENT '是否显示报表按钮(在查询工具栏里)?',
-  `IsBigScreen` int NULL DEFAULT 0 COMMENT '是否显示大屏按钮(在查询工具栏里)?',
-  `PosRefFuncMobile` int NULL DEFAULT 0 COMMENT '(移动端)相关功能显示位置',
+  `IsRpt` int(11) NULL DEFAULT 1 COMMENT '是否显示报表按钮(在查询工具栏里)?',
+  `IsBigScreen` int(11) NULL DEFAULT 0 COMMENT '是否显示大屏按钮(在查询工具栏里)?',
+  `PosRefFuncMobile` int(11) NULL DEFAULT 0 COMMENT '(移动端)相关功能显示位置',
   `IconEnumAttr` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'null' COMMENT '枚举Icon图标字段',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `Sys_EnCfg_No`(`No` ASC) USING BTREE
+  INDEX `Sys_EnCfg_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '实体配置' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -12556,14 +12556,14 @@ CREATE TABLE `sys_enum`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
   `Lab` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Lab',
   `EnumKey` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'EnumKey',
-  `IntKey` int NULL DEFAULT 0 COMMENT 'Val',
+  `IntKey` int(11) NULL DEFAULT 0 COMMENT 'Val',
   `Lang` varchar(10) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '语言',
   `OrgNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'OrgNo',
   `StrKey` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'StrKey',
   `RefPK` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'RefPK',
   `ValColor` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '#000' COMMENT '颜色',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Sys_Enum_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Sys_Enum_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '枚举数据' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -13368,9 +13368,9 @@ CREATE TABLE `sys_enummain`  (
   `Lang` varchar(10) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '语言',
   `EnumKey` varchar(40) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'EnumKey',
   `OrgNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'OrgNo',
-  `IsHaveDtl` int NULL DEFAULT 0 COMMENT '是否有子集?',
-  `EnumType` int NULL DEFAULT 0 COMMENT '枚举类型',
-  `AtPara` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'AtPara',
+  `IsHaveDtl` int(11) NULL DEFAULT 0 COMMENT '是否有子集?',
+  `EnumType` int(11) NULL DEFAULT 0 COMMENT '枚举类型',
+  `AtPara` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'AtPara',
   `Idx0` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'EnumKey',
   `Val0` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '枚举值',
   `Idx1` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'EnumKey',
@@ -13432,7 +13432,7 @@ CREATE TABLE `sys_enummain`  (
   `Idx29` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'EnumKey',
   `Val29` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '枚举值',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `Sys_EnumMain_No`(`No` ASC) USING BTREE
+  INDEX `Sys_EnumMain_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '枚举注册' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -13457,14 +13457,14 @@ CREATE TABLE `sys_enver`  (
   `FrmID` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '实体类',
   `Name` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '实体名',
   `EnPKValue` varchar(40) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '主键值',
-  `EnVer` int NULL DEFAULT 0 COMMENT '版本号',
+  `EnVer` int(11) NULL DEFAULT 0 COMMENT '版本号',
   `RecNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '修改人账号',
   `RecName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '修改人名称',
   `MyNote` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '备注',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建日期',
   `DBJSON` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Sys_EnVer_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Sys_EnVer_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '实体版本号' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -13502,15 +13502,15 @@ DROP TABLE IF EXISTS `sys_enverdtl`;
 CREATE TABLE `sys_enverdtl`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
   `RefPK` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联版本主键',
-  `FrmID` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'FrmID',
+  `FrmID` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'FrmID',
   `EnPKValue` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'EnPKValue',
-  `AttrKey` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '字段',
-  `AttrName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '字段名',
-  `LGType` int NULL DEFAULT 0 COMMENT '逻辑类型',
-  `BindKey` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '外部数据源',
+  `AttrKey` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '字段',
+  `AttrName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '字段名',
+  `LGType` int(11) NULL DEFAULT 0 COMMENT '逻辑类型',
+  `BindKey` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '外部数据源',
   `MyVal` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '数据值',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Sys_EnVerDtl_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Sys_EnVerDtl_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '版本明细' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -13522,7 +13522,7 @@ CREATE TABLE `sys_enverdtl`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_filemanager`;
 CREATE TABLE `sys_filemanager`  (
-  `OID` int NOT NULL COMMENT 'OID',
+  `OID` int(11) NOT NULL COMMENT 'OID',
   `AttrFileName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '指定名称',
   `AttrFileNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '指定编号',
   `EnName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联的表',
@@ -13531,14 +13531,14 @@ CREATE TABLE `sys_filemanager`  (
   `MyFileName` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '文件名称',
   `MyFilePath` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'MyFilePath',
   `MyFileExt` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'MyFileExt',
-  `MyFileH` int NULL DEFAULT 0 COMMENT 'MyFileH',
-  `MyFileW` int NULL DEFAULT 0 COMMENT 'MyFileW',
+  `MyFileH` int(11) NULL DEFAULT 0 COMMENT 'MyFileH',
+  `MyFileW` int(11) NULL DEFAULT 0 COMMENT 'MyFileW',
   `MyFileSize` float NULL DEFAULT NULL COMMENT 'MyFileSize',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '上传时间',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '上传人',
   `Doc` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '内容',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Sys_FileManager_OID`(`OID` ASC) USING BTREE
+  INDEX `Sys_FileManager_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '文件管理者' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -13553,12 +13553,12 @@ CREATE TABLE `sys_formtree`  (
   `No` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号',
   `Name` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   `ParentNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父节点编号',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
   `OrgNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '组织编号',
-  `ShortName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '简称',
+  `ShortName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '简称',
   `Domain` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '域/系统编号',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `Sys_FormTree_No`(`No` ASC) USING BTREE
+  INDEX `Sys_FormTree_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '表单树' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -13579,49 +13579,49 @@ CREATE TABLE `sys_frmattachment`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
   `FK_MapData` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单ID',
   `NoOfObj` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '附件编号',
-  `FK_Node` int NULL DEFAULT 0 COMMENT '节点控制(对sln有效)',
-  `AthRunModel` int NULL DEFAULT 0 COMMENT '运行模式',
-  `AthSaveWay` int NULL DEFAULT 0 COMMENT '保存方式',
+  `FK_Node` int(11) NULL DEFAULT 0 COMMENT '节点控制(对sln有效)',
+  `AthRunModel` int(11) NULL DEFAULT 0 COMMENT '运行模式',
+  `AthSaveWay` int(11) NULL DEFAULT 0 COMMENT '保存方式',
   `Name` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
-  `Exts` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '要求上传的格式',
-  `NumOfUpload` int NULL DEFAULT 0 COMMENT '最小上传数量',
-  `TopNumOfUpload` int NULL DEFAULT 99 COMMENT '最大上传数量',
-  `FileMaxSize` int NULL DEFAULT 10240 COMMENT '附件最大限制(KB)',
-  `UploadFileNumCheck` int NULL DEFAULT 0 COMMENT '上传校验方式',
+  `Exts` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '要求上传的格式',
+  `NumOfUpload` int(11) NULL DEFAULT 0 COMMENT '最小上传数量',
+  `TopNumOfUpload` int(11) NULL DEFAULT 99 COMMENT '最大上传数量',
+  `FileMaxSize` int(11) NULL DEFAULT 10240 COMMENT '附件最大限制(KB)',
+  `UploadFileNumCheck` int(11) NULL DEFAULT 0 COMMENT '上传校验方式',
   `Sort` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类别(可为空)',
   `H` float(11, 2) NULL DEFAULT 150.00 COMMENT 'H',
-  `IsUpload` int NULL DEFAULT 1 COMMENT '是否可以上传',
-  `IsVisable` int NULL DEFAULT 1 COMMENT '是否可见',
-  `FileType` int NULL DEFAULT 0 COMMENT '附件类型',
-  `ReadRole` int NULL DEFAULT 0 COMMENT '阅读规则',
-  `PicUploadType` int NULL DEFAULT 0 COMMENT '图片附件上传方式',
-  `DeleteWay` int NULL DEFAULT 1 COMMENT '附件删除规则(0=不能删除1=删除所有2=只能删除自己上传的',
-  `IsDownload` int NULL DEFAULT 1 COMMENT '是否可以下载',
-  `IsAutoSize` int NULL DEFAULT 1 COMMENT '自动控制大小',
-  `IsNote` int NULL DEFAULT 1 COMMENT '是否增加备注',
-  `IsExpCol` int NULL DEFAULT 0 COMMENT '是否启用扩展列',
-  `IsShowTitle` int NULL DEFAULT 1 COMMENT '是否显示标题列',
-  `UploadType` int NULL DEFAULT 0 COMMENT '上传类型0单个1多个2指定',
-  `IsIdx` int NULL DEFAULT 0 COMMENT '是否排序',
-  `CtrlWay` int NULL DEFAULT 4 COMMENT '控制呈现控制方式0=PK,1=FID,2=ParentID',
-  `AthUploadWay` int NULL DEFAULT 0 COMMENT '控制上传控制方式0=继承模式,1=协作模式.',
+  `IsUpload` int(11) NULL DEFAULT 1 COMMENT '是否可以上传',
+  `IsVisable` int(11) NULL DEFAULT 1 COMMENT '是否可见',
+  `FileType` int(11) NULL DEFAULT 0 COMMENT '附件类型',
+  `ReadRole` int(11) NULL DEFAULT 0 COMMENT '阅读规则',
+  `PicUploadType` int(11) NULL DEFAULT 0 COMMENT '图片附件上传方式',
+  `DeleteWay` int(11) NULL DEFAULT 1 COMMENT '附件删除规则(0=不能删除1=删除所有2=只能删除自己上传的',
+  `IsDownload` int(11) NULL DEFAULT 1 COMMENT '是否可以下载',
+  `IsAutoSize` int(11) NULL DEFAULT 1 COMMENT '自动控制大小',
+  `IsNote` int(11) NULL DEFAULT 1 COMMENT '是否增加备注',
+  `IsExpCol` int(11) NULL DEFAULT 0 COMMENT '是否启用扩展列',
+  `IsShowTitle` int(11) NULL DEFAULT 1 COMMENT '是否显示标题列',
+  `UploadType` int(11) NULL DEFAULT 0 COMMENT '上传类型0单个1多个2指定',
+  `IsIdx` int(11) NULL DEFAULT 0 COMMENT '是否排序',
+  `CtrlWay` int(11) NULL DEFAULT 4 COMMENT '控制呈现控制方式0=PK,1=FID,2=ParentID',
+  `AthUploadWay` int(11) NULL DEFAULT 0 COMMENT '控制上传控制方式0=继承模式,1=协作模式.',
   `DataRefNoOfObj` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '数据引用组件ID',
   `AtPara` varchar(3000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'AtPara',
-  `GroupID` int NULL DEFAULT 0 COMMENT 'GroupID',
+  `GroupID` int(11) NULL DEFAULT 0 COMMENT 'GroupID',
   `GUID` varchar(128) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
-  `IsEnableTemplate` int NULL DEFAULT 0 COMMENT '是否启用模板下载?',
-  `AthSingleRole` int NULL DEFAULT 0 COMMENT '模板规则',
-  `AthEditModel` int NULL DEFAULT 0 COMMENT '在线编辑模式',
-  `IsToHeLiuHZ` int NULL DEFAULT 1 COMMENT '该字段单附件是否要汇总到合流节点上去？(对子线程节点有效)',
-  `IsHeLiuHuiZong` int NULL DEFAULT 1 COMMENT '是否是合流节点的汇总字段单附件组件？(对合流节点有效)',
-  `IsTurn2Html` int NULL DEFAULT 0 COMMENT '是否转换成html(方便手机浏览)',
-  `MyFileNum` int NULL DEFAULT 0 COMMENT '附件模板',
+  `IsEnableTemplate` int(11) NULL DEFAULT 0 COMMENT '是否启用模板下载?',
+  `AthSingleRole` int(11) NULL DEFAULT 0 COMMENT '模板规则',
+  `AthEditModel` int(11) NULL DEFAULT 0 COMMENT '在线编辑模式',
+  `IsToHeLiuHZ` int(11) NULL DEFAULT 1 COMMENT '该字段单附件是否要汇总到合流节点上去？(对子线程节点有效)',
+  `IsHeLiuHuiZong` int(11) NULL DEFAULT 1 COMMENT '是否是合流节点的汇总字段单附件组件？(对合流节点有效)',
+  `IsTurn2Html` int(11) NULL DEFAULT 0 COMMENT '是否转换成html(方便手机浏览)',
+  `MyFileNum` int(11) NULL DEFAULT 0 COMMENT '附件模板',
   `Nameen` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '英文',
   `Nameja` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '日文',
-  `AthEditType` int NULL DEFAULT 0 COMMENT '在线编辑方式',
+  `AthEditType` int(11) NULL DEFAULT 0 COMMENT '在线编辑方式',
   `OpenDesc` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '上传说明',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Sys_FrmAttachment_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Sys_FrmAttachment_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '附件' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -13660,9 +13660,9 @@ CREATE TABLE `sys_frmattachmentdb`  (
   `FK_FrmAttachment` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '附件主键',
   `NoOfObj` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '附件标识',
   `RefPKVal` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '实体主键',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
-  `NodeID` int NULL DEFAULT 0 COMMENT '节点ID',
-  `Sort` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类别',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `NodeID` int(11) NULL DEFAULT 0 COMMENT '节点ID',
+  `Sort` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类别',
   `FileFullName` varchar(700) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '文件路径',
   `FileName` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   `FileExts` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '扩展',
@@ -13673,12 +13673,12 @@ CREATE TABLE `sys_frmattachmentdb`  (
   `FK_Dept` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '所在部门',
   `FK_DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '所在部门名称',
   `MyNote` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '备注',
-  `IsRowLock` int NULL DEFAULT 0 COMMENT '是否锁定行',
-  `Idx` int NULL DEFAULT 0 COMMENT '排序',
+  `IsRowLock` int(11) NULL DEFAULT 0 COMMENT '是否锁定行',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT '排序',
   `UploadGUID` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '上传GUID',
   `AtPara` varchar(3000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'AtPara',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Sys_FrmAttachmentDB_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Sys_FrmAttachmentDB_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '附件数据存储' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -13700,18 +13700,18 @@ CREATE TABLE `sys_frmbtn`  (
   `Lab` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '标签',
   `X` float NULL DEFAULT NULL COMMENT 'X',
   `Y` float NULL DEFAULT NULL COMMENT 'Y',
-  `IsView` int NULL DEFAULT 0 COMMENT '是否可见',
-  `IsEnable` int NULL DEFAULT 0 COMMENT '是否起用',
-  `UAC` int NULL DEFAULT 0 COMMENT '控制类型',
+  `IsView` int(11) NULL DEFAULT 0 COMMENT '是否可见',
+  `IsEnable` int(11) NULL DEFAULT 0 COMMENT '是否起用',
+  `UAC` int(11) NULL DEFAULT 0 COMMENT '控制类型',
   `UACContext` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '控制内容',
-  `EventType` int NULL DEFAULT 0 COMMENT '事件类型',
+  `EventType` int(11) NULL DEFAULT 0 COMMENT '事件类型',
   `EventContext` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '事件内容',
   `MsgOK` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '运行成功提示',
   `MsgErr` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '运行失败提示',
   `BtnID` varchar(128) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '按钮ID',
-  `GroupID` int NULL DEFAULT 0 COMMENT '所在分组',
+  `GroupID` int(11) NULL DEFAULT 0 COMMENT '所在分组',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Sys_FrmBtn_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Sys_FrmBtn_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '按钮' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -13732,7 +13732,7 @@ CREATE TABLE `sys_frmdbremark`  (
   `RecName` varchar(60) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '字段',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Sys_FrmDBRemark_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Sys_FrmDBRemark_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '数据批阅' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -13748,15 +13748,15 @@ CREATE TABLE `sys_frmdbver`  (
   `FrmID` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单ID',
   `RefPKVal` varchar(40) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '主键值',
   `ChangeFields` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '修改的字段',
-  `ChangeNum` int NULL DEFAULT 0 COMMENT '修改的字段数量',
+  `ChangeNum` int(11) NULL DEFAULT 0 COMMENT '修改的字段数量',
   `TrackID` varchar(40) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'TrackID',
   `RecNo` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
   `RecName` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '用户名',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
-  `Ver` int NULL DEFAULT 0 COMMENT '版本号',
+  `Ver` int(11) NULL DEFAULT 0 COMMENT '版本号',
   `KeyOfEn` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '章节字段有效',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Sys_FrmDBVer_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Sys_FrmDBVer_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '数据版本' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -13772,7 +13772,7 @@ CREATE TABLE `sys_frmeledb`  (
   `FK_MapData` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'FK_MapData',
   `EleID` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'EleID',
   `RefPKVal` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'RefPKVal',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `Tag1` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag1',
   `Tag2` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag2',
   `Tag3` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag3',
@@ -13780,7 +13780,7 @@ CREATE TABLE `sys_frmeledb`  (
   `Tag5` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag5',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'AtPara',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Sys_FrmEleDB_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Sys_FrmEleDB_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '表单元素扩展DB' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -13793,26 +13793,26 @@ CREATE TABLE `sys_frmeledb`  (
 DROP TABLE IF EXISTS `sys_frmevent`;
 CREATE TABLE `sys_frmevent`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
-  `EventSource` int NULL DEFAULT 0 COMMENT '事件类型',
+  `EventSource` int(11) NULL DEFAULT 0 COMMENT '事件类型',
   `EventID` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '事件标记',
   `RefFlowNo` varchar(10) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联的流程编号',
   `FrmID` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单ID',
   `FK_Flow` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程编号',
-  `FK_Node` int NULL DEFAULT 0 COMMENT '节点ID',
+  `FK_Node` int(11) NULL DEFAULT 0 COMMENT '节点ID',
   `EventDoType` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '事件执行类型',
   `FK_DBSrc` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `DoDoc` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `MsgOK` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '成功执行提示',
   `MsgError` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '异常信息提示',
-  `MsgCtrl` int NULL DEFAULT 0 COMMENT '消息发送控制',
-  `MailEnable` int NULL DEFAULT 1 COMMENT '是否启用邮件发送？(如果启用就要设置邮件模版，支持ccflow表达式。)',
-  `MailTitle` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '邮件标题模版',
+  `MsgCtrl` int(11) NULL DEFAULT 0 COMMENT '消息发送控制',
+  `MailEnable` int(11) NULL DEFAULT 1 COMMENT '是否启用邮件发送？(如果启用就要设置邮件模版，支持ccflow表达式。)',
+  `MailTitle` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '邮件标题模版',
   `MailDoc` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '邮件内容模版',
-  `SMSEnable` int NULL DEFAULT 0 COMMENT '是否启用短信发送？(如果启用就要设置短信模版，支持ccflow表达式。)',
+  `SMSEnable` int(11) NULL DEFAULT 0 COMMENT '是否启用短信发送？(如果启用就要设置短信模版，支持ccflow表达式。)',
   `SMSDoc` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '短信内容模版',
-  `MobilePushEnable` int NULL DEFAULT 1 COMMENT '是否推送到手机、pad端。',
+  `MobilePushEnable` int(11) NULL DEFAULT 1 COMMENT '是否推送到手机、pad端。',
   `PostModel` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '请求模式',
-  `ParaMoel` int NULL DEFAULT 0 COMMENT '参数模式',
+  `ParaMoel` int(11) NULL DEFAULT 0 COMMENT '参数模式',
   `ParaDocs` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `ParaDTModel` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '数据格式',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'AtPara',
@@ -13820,11 +13820,11 @@ CREATE TABLE `sys_frmevent`  (
   `EventName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '事件名称',
   `DoDocT` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '执行内容',
   `EventDoTypeT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '执行类型T',
-  `PostModelT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'Get' COMMENT '请求模式',
-  `ParaMoelT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '参数模式',
-  `ParaDTModelT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '1' COMMENT '数据格式',
+  `PostModelT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'Get' COMMENT '请求模式',
+  `ParaMoelT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '参数模式',
+  `ParaDTModelT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '1' COMMENT '数据格式',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Sys_FrmEvent_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Sys_FrmEvent_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '外部自定义事件(表单,从表,流程,节点)' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -13840,28 +13840,28 @@ INSERT INTO `sys_frmevent` VALUES ('91109151159-215142-413812-11739-113753561574
 DROP TABLE IF EXISTS `sys_frmimg`;
 CREATE TABLE `sys_frmimg`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
-  `FK_MapData` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `KeyOfEn` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `ImgAppType` int NULL DEFAULT 0 COMMENT '应用类型',
+  `FK_MapData` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
+  `KeyOfEn` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
+  `ImgAppType` int(11) NULL DEFAULT 0 COMMENT '应用类型',
   `UIWidth` float NULL DEFAULT NULL COMMENT 'H',
   `UIHeight` float NULL DEFAULT NULL COMMENT 'H',
-  `ImgURL` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'ImgURL',
-  `ImgPath` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'ImgPath',
-  `LinkURL` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'LinkURL',
-  `LinkTarget` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'LinkTarget',
+  `ImgURL` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'ImgURL',
+  `ImgPath` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'ImgPath',
+  `LinkURL` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'LinkURL',
+  `LinkTarget` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'LinkTarget',
   `GUID` varchar(128) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
   `Tag0` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
-  `ImgSrcType` int NULL DEFAULT 0 COMMENT '图片来源0=本地,1=URL',
-  `IsEdit` int NULL DEFAULT 0 COMMENT '是否可以编辑',
+  `ImgSrcType` int(11) NULL DEFAULT 0 COMMENT '图片来源0=本地,1=URL',
+  `IsEdit` int(11) NULL DEFAULT 0 COMMENT '是否可以编辑',
   `Name` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '中文名称',
   `EnPK` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '英文名称',
-  `ColSpan` int NULL DEFAULT 0 COMMENT '单元格数量',
-  `LabelColSpan` int NULL DEFAULT 1 COMMENT '文本单元格数量',
-  `RowSpan` int NULL DEFAULT 1 COMMENT '行数',
-  `GroupID` int NULL DEFAULT 0 COMMENT '显示的分组',
-  `GroupIDText` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '显示的分组',
+  `ColSpan` int(11) NULL DEFAULT 0 COMMENT '单元格数量',
+  `LabelColSpan` int(11) NULL DEFAULT 1 COMMENT '文本单元格数量',
+  `RowSpan` int(11) NULL DEFAULT 1 COMMENT '行数',
+  `GroupID` int(11) NULL DEFAULT 0 COMMENT '显示的分组',
+  `GroupIDText` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '显示的分组',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Sys_FrmImg_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Sys_FrmImg_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '图片' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -13875,20 +13875,20 @@ DROP TABLE IF EXISTS `sys_frmimgath`;
 CREATE TABLE `sys_frmimgath`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
   `FK_MapData` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单ID',
-  `CtrlID` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '控件ID',
-  `Name` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '中文名称',
-  `IsEdit` int NULL DEFAULT 1 COMMENT '是否可编辑',
-  `IsRequired` int NULL DEFAULT 0 COMMENT '是否必填项',
+  `CtrlID` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '控件ID',
+  `Name` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '中文名称',
+  `IsEdit` int(11) NULL DEFAULT 1 COMMENT '是否可编辑',
+  `IsRequired` int(11) NULL DEFAULT 0 COMMENT '是否必填项',
   `GUID` varchar(128) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
   `H` float(11, 2) NULL DEFAULT 200.00 COMMENT 'H',
   `W` float(11, 2) NULL DEFAULT 160.00 COMMENT 'W',
-  `GroupID` int NULL DEFAULT 0 COMMENT '显示的分组',
-  `GroupIDText` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '显示的分组',
-  `ColSpan` int NULL DEFAULT 0 COMMENT '单元格数量',
-  `LabelColSpan` int NULL DEFAULT 1 COMMENT '文本单元格数量',
-  `RowSpan` int NULL DEFAULT 1 COMMENT '行数',
+  `GroupID` int(11) NULL DEFAULT 0 COMMENT '显示的分组',
+  `GroupIDText` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '显示的分组',
+  `ColSpan` int(11) NULL DEFAULT 0 COMMENT '单元格数量',
+  `LabelColSpan` int(11) NULL DEFAULT 1 COMMENT '文本单元格数量',
+  `RowSpan` int(11) NULL DEFAULT 1 COMMENT '行数',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Sys_FrmImgAth_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Sys_FrmImgAth_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '图片附件' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -13915,7 +13915,7 @@ CREATE TABLE `sys_frmimgathdb`  (
   `RecName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人名字',
   `MyNote` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '备注',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Sys_FrmImgAthDB_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Sys_FrmImgAthDB_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '剪切图片附件数据存储' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -13933,13 +13933,13 @@ CREATE TABLE `sys_frmlab`  (
   `Lab` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Label',
   `X` float NULL DEFAULT NULL COMMENT 'X',
   `Y` float NULL DEFAULT NULL COMMENT 'Y',
-  `FontSize` int NULL DEFAULT NULL COMMENT '字体大小',
+  `FontSize` int(11) NULL DEFAULT NULL COMMENT '字体大小',
   `FontColor` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '颜色',
   `FontName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '字体名称',
-  `FontStyle` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '字体风格',
+  `FontStyle` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '字体风格',
   `FontWeight` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '字体宽度',
-  `IsBold` int NULL DEFAULT NULL COMMENT '是否粗体',
-  `IsItalic` int NULL DEFAULT NULL COMMENT '是否斜体',
+  `IsBold` int(11) NULL DEFAULT NULL COMMENT '是否粗体',
+  `IsItalic` int(11) NULL DEFAULT NULL COMMENT '是否斜体',
   `GUID` varchar(128) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
   PRIMARY KEY (`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '标签' ROW_FORMAT = COMPACT;
@@ -14015,15 +14015,15 @@ CREATE TABLE `sys_frmlink`  (
   `Target` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '连接目标(_blank,_parent,_self)',
   `X` float NULL DEFAULT NULL COMMENT 'X',
   `Y` float NULL DEFAULT NULL COMMENT 'Y',
-  `FontSize` int NULL DEFAULT NULL COMMENT 'FontSize',
+  `FontSize` int(11) NULL DEFAULT NULL COMMENT 'FontSize',
   `FontColor` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'FontColor',
   `FontName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'FontName',
   `FontStyle` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'FontStyle',
-  `IsBold` int NULL DEFAULT NULL COMMENT 'IsBold',
-  `IsItalic` int NULL DEFAULT NULL COMMENT 'IsItalic',
+  `IsBold` int(11) NULL DEFAULT NULL COMMENT 'IsBold',
+  `IsItalic` int(11) NULL DEFAULT NULL COMMENT 'IsItalic',
   `GUID` varchar(128) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
-  `GroupID` int NULL DEFAULT NULL COMMENT '显示的分组',
-  `GroupIDText` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '显示的分组',
+  `GroupID` int(11) NULL DEFAULT NULL COMMENT '显示的分组',
+  `GroupIDText` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '显示的分组',
   PRIMARY KEY (`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '超连接' ROW_FORMAT = COMPACT;
 
@@ -14037,20 +14037,20 @@ CREATE TABLE `sys_frmlink`  (
 DROP TABLE IF EXISTS `sys_frmprinttemplate`;
 CREATE TABLE `sys_frmprinttemplate`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
-  `Name` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
-  `TempFilePath` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '模板路径',
-  `NodeID` int NULL DEFAULT 0 COMMENT '节点ID',
-  `FlowNo` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程编号',
+  `Name` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
+  `TempFilePath` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '模板路径',
+  `NodeID` int(11) NULL DEFAULT 0 COMMENT '节点ID',
+  `FlowNo` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程编号',
   `FrmID` varchar(60) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单ID',
-  `TemplateFileModel` int NULL DEFAULT 0 COMMENT '模版模式',
-  `PrintFileType` int NULL DEFAULT 0 COMMENT '生成的文件类型',
-  `PrintOpenModel` int NULL DEFAULT 0 COMMENT '生成的文件打开方式',
-  `AthSaveWay` int NULL DEFAULT 0 COMMENT '实例的保存方式',
-  `QRModel` int NULL DEFAULT 0 COMMENT '二维码生成方式',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
-  `TempalteFile` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '上传模板',
+  `TemplateFileModel` int(11) NULL DEFAULT 0 COMMENT '模版模式',
+  `PrintFileType` int(11) NULL DEFAULT 0 COMMENT '生成的文件类型',
+  `PrintOpenModel` int(11) NULL DEFAULT 0 COMMENT '生成的文件打开方式',
+  `AthSaveWay` int(11) NULL DEFAULT 0 COMMENT '实例的保存方式',
+  `QRModel` int(11) NULL DEFAULT 0 COMMENT '二维码生成方式',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
+  `TempalteFile` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '上传模板',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Sys_FrmPrintTemplate_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Sys_FrmPrintTemplate_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '打印模板' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -14063,19 +14063,19 @@ CREATE TABLE `sys_frmprinttemplate`  (
 DROP TABLE IF EXISTS `sys_frmrb`;
 CREATE TABLE `sys_frmrb`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
-  `FK_MapData` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单ID',
-  `KeyOfEn` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '字段',
+  `FK_MapData` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单ID',
+  `KeyOfEn` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '字段',
   `EnumKey` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '枚举值',
   `Lab` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标签',
   `IntKey` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'IntKey',
-  `UIIsEnable` int NULL DEFAULT 0 COMMENT '是否启用',
+  `UIIsEnable` int(11) NULL DEFAULT 0 COMMENT '是否启用',
   `Script` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '要执行的脚本',
   `FieldsCfg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '配置信息@FieldName=Sta',
-  `SetVal` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '设置的值',
+  `SetVal` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '设置的值',
   `Tip` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '选择后提示的信息',
   `AtPara` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'AtPara',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Sys_FrmRB_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Sys_FrmRB_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '单选框' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -14101,21 +14101,21 @@ DROP TABLE IF EXISTS `sys_frmsln`;
 CREATE TABLE `sys_frmsln`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
   `FK_Flow` varchar(4) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程编号',
-  `FK_Node` int NULL DEFAULT 0 COMMENT '节点',
+  `FK_Node` int(11) NULL DEFAULT 0 COMMENT '节点',
   `FK_MapData` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单ID',
-  `KeyOfEn` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '字段',
+  `KeyOfEn` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '字段',
   `Name` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '字段名',
-  `UIIsEnable` int NULL DEFAULT 1 COMMENT '是否可用',
-  `UIVisible` int NULL DEFAULT 1 COMMENT '是否可见',
-  `IsSigan` int NULL DEFAULT 0 COMMENT '是否签名',
-  `IsNotNull` int NULL DEFAULT 0 COMMENT '是否为空',
+  `UIIsEnable` int(11) NULL DEFAULT 1 COMMENT '是否可用',
+  `UIVisible` int(11) NULL DEFAULT 1 COMMENT '是否可见',
+  `IsSigan` int(11) NULL DEFAULT 0 COMMENT '是否签名',
+  `IsNotNull` int(11) NULL DEFAULT 0 COMMENT '是否为空',
   `RegularExp` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '正则表达式',
   `EleType` varchar(22) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'EleType',
-  `DefVal` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '默认值',
-  `IsWriteToFlowTable` int NULL DEFAULT 0 COMMENT '是否写入流程表',
-  `IsWriteToGenerWorkFlow` int NULL DEFAULT 0 COMMENT '是否写入流程注册表',
+  `DefVal` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '默认值',
+  `IsWriteToFlowTable` int(11) NULL DEFAULT 0 COMMENT '是否写入流程表',
+  `IsWriteToGenerWorkFlow` int(11) NULL DEFAULT 0 COMMENT '是否写入流程注册表',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Sys_FrmSln_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Sys_FrmSln_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '表单字段方案' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -14143,9 +14143,9 @@ CREATE TABLE `sys_glovar`  (
   `Val` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `GroupKey` varchar(120) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '分组值',
   `Note` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '备注',
-  `Idx` int NULL DEFAULT 0 COMMENT '顺序号',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT '顺序号',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `Sys_GloVar_No`(`No` ASC) USING BTREE
+  INDEX `Sys_GloVar_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '全局变量' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -14174,7 +14174,7 @@ INSERT INTO `sys_glovar` VALUES ('FlowDevModel_admin', 'FlowDevModel', '1', NULL
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_groupenstemplate`;
 CREATE TABLE `sys_groupenstemplate`  (
-  `OID` int NOT NULL COMMENT 'OID',
+  `OID` int(11) NOT NULL COMMENT 'OID',
   `EnName` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表称',
   `Name` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '报表名',
   `EnsName` varchar(90) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '报表类名',
@@ -14182,7 +14182,7 @@ CREATE TABLE `sys_groupenstemplate`  (
   `Attrs` varchar(90) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '运算属性',
   `Rec` varchar(90) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Sys_GroupEnsTemplate_OID`(`OID` ASC) USING BTREE
+  INDEX `Sys_GroupEnsTemplate_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '报表模板' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -14194,24 +14194,24 @@ CREATE TABLE `sys_groupenstemplate`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_groupfield`;
 CREATE TABLE `sys_groupfield`  (
-  `OID` int NOT NULL COMMENT 'OID',
+  `OID` int(11) NOT NULL COMMENT 'OID',
   `Lab` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标签',
-  `FrmID` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单ID',
+  `FrmID` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单ID',
   `CtrlType` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '控件类型',
   `CtrlID` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '控件ID',
-  `IsZDMobile` int NULL DEFAULT 0 COMMENT '是否折叠(Mobile)',
-  `ShowType` int NULL DEFAULT 0 COMMENT '分组显示模式',
+  `IsZDMobile` int(11) NULL DEFAULT 0 COMMENT '是否折叠(Mobile)',
+  `ShowType` int(11) NULL DEFAULT 0 COMMENT '分组显示模式',
   `ParentOID` varchar(128) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父级',
-  `Idx` int NULL DEFAULT 99 COMMENT '顺序号',
+  `Idx` int(11) NULL DEFAULT 99 COMMENT '顺序号',
   `GUID` varchar(128) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
   `AtPara` varchar(3000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'AtPara',
-  `NameFT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '繁体',
+  `NameFT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '繁体',
   `Nameen` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `NameJP` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '日文',
+  `NameJP` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '日文',
   `Icon` varchar(128) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'Icon',
   `Nameja` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '日文',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `Sys_GroupField_OID`(`OID` ASC) USING BTREE
+  INDEX `Sys_GroupField_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '傻瓜表单分组' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -14417,7 +14417,7 @@ INSERT INTO `sys_groupfield` VALUES (950, 'wewe', 'Bill_WEWE', '', '', 0, 0, '',
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_job`;
 CREATE TABLE `sys_job`  (
-  `job_id` bigint NOT NULL AUTO_INCREMENT COMMENT '任务ID',
+  `job_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '任务ID',
   `job_name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT '' COMMENT '任务名称',
   `job_group` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'DEFAULT' COMMENT '任务组名',
   `invoke_target` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '调用目标字符串',
@@ -14445,7 +14445,7 @@ INSERT INTO `sys_job` VALUES (3, '系统默认（多参）', 'DEFAULT', 'ryTask.
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_job_log`;
 CREATE TABLE `sys_job_log`  (
-  `job_log_id` bigint NOT NULL AUTO_INCREMENT COMMENT '任务日志ID',
+  `job_log_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '任务日志ID',
   `job_name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '任务名称',
   `job_group` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '任务组名',
   `invoke_target` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '调用目标字符串',
@@ -14454,7 +14454,7 @@ CREATE TABLE `sys_job_log`  (
   `exception_info` varchar(2000) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '异常信息',
   `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
   PRIMARY KEY (`job_log_id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '定时任务调度日志表' ROW_FORMAT = COMPACT;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '定时任务调度日志表' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_job_log
@@ -14468,7 +14468,7 @@ CREATE TABLE `sys_langue`  (
   `MyPK` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK - 主键',
   `Langue` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '语言ID',
   `Model` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '模块',
-  `ModelKey` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '模块实例',
+  `ModelKey` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '模块实例',
   `Sort` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类别',
   `SortKey` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类别PK',
   `Val` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '语言值',
@@ -14484,7 +14484,7 @@ CREATE TABLE `sys_langue`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_logininfor`;
 CREATE TABLE `sys_logininfor`  (
-  `info_id` bigint NOT NULL AUTO_INCREMENT COMMENT '访问ID',
+  `info_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '访问ID',
   `user_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '用户账号',
   `ipaddr` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '登录IP地址',
   `login_location` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '登录地点',
@@ -14494,8 +14494,8 @@ CREATE TABLE `sys_logininfor`  (
   `msg` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '提示消息',
   `login_time` datetime NULL DEFAULT NULL COMMENT '访问时间',
   PRIMARY KEY (`info_id`) USING BTREE,
-  INDEX `idx_sys_logininfor_s`(`status` ASC) USING BTREE,
-  INDEX `idx_sys_logininfor_lt`(`login_time` ASC) USING BTREE
+  INDEX `idx_sys_logininfor_s`(`status`) USING BTREE,
+  INDEX `idx_sys_logininfor_lt`(`login_time`) USING BTREE
 ) ENGINE = InnoDB AUTO_INCREMENT = 706 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '系统访问记录' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
@@ -15113,73 +15113,73 @@ INSERT INTO `sys_logininfor` VALUES (705, 'admin', '127.0.0.1', '内网IP', 'Chr
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_mapattr`;
 CREATE TABLE `sys_mapattr`  (
-  `MyPK` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
+  `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
   `FK_MapData` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '实体标识',
-  `KeyOfEn` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '属性',
+  `KeyOfEn` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '属性',
   `Name` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `DefVal` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
-  `DefValType` int NULL DEFAULT 1 COMMENT '默认值类型',
-  `UIContralType` int NULL DEFAULT 0 COMMENT '控件',
-  `MyDataType` int NULL DEFAULT 1 COMMENT '数据类型',
-  `LGType` int NULL DEFAULT 0 COMMENT '逻辑类型',
+  `DefValType` int(11) NULL DEFAULT 1 COMMENT '默认值类型',
+  `UIContralType` int(11) NULL DEFAULT 0 COMMENT '控件',
+  `MyDataType` int(11) NULL DEFAULT 1 COMMENT '数据类型',
+  `LGType` int(11) NULL DEFAULT 0 COMMENT '逻辑类型',
   `UIWidth` float NULL DEFAULT NULL COMMENT '宽度',
   `UIHeight` float NULL DEFAULT NULL COMMENT '高度',
-  `MinLen` int NULL DEFAULT 0 COMMENT '最小长度',
-  `MaxLen` int NULL DEFAULT 300 COMMENT '最大长度',
+  `MinLen` int(11) NULL DEFAULT 0 COMMENT '最小长度',
+  `MaxLen` int(11) NULL DEFAULT 300 COMMENT '最大长度',
   `UIBindKey` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '绑定的信息',
   `UIRefKey` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '绑定的Key',
   `UIRefKeyText` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '绑定的Text',
-  `ExtIsSum` int NULL DEFAULT 0 COMMENT '是否显示合计(对从表有效)',
-  `UIVisible` int NULL DEFAULT 1 COMMENT '是否可见',
-  `UIIsEnable` int NULL DEFAULT 1 COMMENT '是否启用',
-  `UIIsLine` int NULL DEFAULT 0 COMMENT '是否单独栏显示',
-  `UIIsInput` int NULL DEFAULT 0 COMMENT '是否必填字段',
-  `TextModel` int NULL DEFAULT 0 COMMENT 'TextModel',
-  `IsSupperText` int NULL DEFAULT 0 COMMENT '是否是大文本',
-  `FontSize` int NULL DEFAULT 0 COMMENT '字体大小',
-  `IsSigan` int NULL DEFAULT 0 COMMENT '签字？',
+  `ExtIsSum` int(11) NULL DEFAULT 0 COMMENT '是否显示合计(对从表有效)',
+  `UIVisible` int(11) NULL DEFAULT 1 COMMENT '是否可见',
+  `UIIsEnable` int(11) NULL DEFAULT 1 COMMENT '是否启用',
+  `UIIsLine` int(11) NULL DEFAULT 0 COMMENT '是否单独栏显示',
+  `UIIsInput` int(11) NULL DEFAULT 0 COMMENT '是否必填字段',
+  `TextModel` int(11) NULL DEFAULT 0 COMMENT 'TextModel',
+  `IsSupperText` int(11) NULL DEFAULT 0 COMMENT '是否是大文本',
+  `FontSize` int(11) NULL DEFAULT 0 COMMENT '字体大小',
+  `IsSigan` int(11) NULL DEFAULT 0 COMMENT '签字？',
   `GUID` varchar(128) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
-  `EditType` int NULL DEFAULT 0 COMMENT '编辑类型',
+  `EditType` int(11) NULL DEFAULT 0 COMMENT '编辑类型',
   `Tag` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `Tag1` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '标识1',
   `Tag2` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `Tag3` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标识3',
   `Tip` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
-  `ColSpan` int NULL DEFAULT 1 COMMENT '单元格数量',
-  `LabelColSpan` int NULL DEFAULT 1 COMMENT '文本单元格数量',
-  `RowSpan` int NULL DEFAULT 1 COMMENT '行数',
-  `GroupID` int NULL DEFAULT 0 COMMENT '显示的分组',
-  `IsEnableInAPP` int NULL DEFAULT 1 COMMENT '是否在移动端中显示',
+  `ColSpan` int(11) NULL DEFAULT 1 COMMENT '单元格数量',
+  `LabelColSpan` int(11) NULL DEFAULT 1 COMMENT '文本单元格数量',
+  `RowSpan` int(11) NULL DEFAULT 1 COMMENT '行数',
+  `GroupID` int(11) NULL DEFAULT 0 COMMENT '显示的分组',
+  `IsEnableInAPP` int(11) NULL DEFAULT 1 COMMENT '是否在移动端中显示',
   `CSSCtrl` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'CSSCtrl自定义样式',
   `CSSLabel` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'CSSLabel标签样式',
-  `Idx` int NULL DEFAULT 0 COMMENT '序号',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT '序号',
   `ICON` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'ICON',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'AtPara',
-  `NameFT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '繁体',
+  `NameFT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '繁体',
   `Nameen` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `NameJP` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '日文',
-  `GroupIDText` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '显示的分组',
-  `CSSCtrlText` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '自定义样式',
-  `TagT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '组件类型',
+  `NameJP` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '日文',
+  `GroupIDText` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '显示的分组',
+  `CSSCtrlText` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '自定义样式',
+  `TagT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '组件类型',
   `MyFileName` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '模板',
   `MyFilePath` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'MyFilePath',
   `MyFileExt` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'MyFileExt',
   `WebPath` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'WebPath',
-  `MyFileH` int NULL DEFAULT 0 COMMENT 'MyFileH',
-  `MyFileW` int NULL DEFAULT 0 COMMENT 'MyFileW',
+  `MyFileH` int(11) NULL DEFAULT 0 COMMENT 'MyFileH',
+  `MyFileW` int(11) NULL DEFAULT 0 COMMENT 'MyFileW',
   `MyFileSize` float(11, 2) NULL DEFAULT 0.00 COMMENT 'MyFileSize',
   `ExtDefVal` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '系统默认值',
-  `ExtDefValText` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '系统默认值',
-  `CSSLabelText` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '标签样式',
-  `DefValText` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '默认值(选中)',
-  `RBShowModel` int NULL DEFAULT 3 COMMENT '单选按钮的展现方式',
+  `ExtDefValText` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '系统默认值',
+  `CSSLabelText` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '标签样式',
+  `DefValText` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '默认值(选中)',
+  `RBShowModel` int(11) NULL DEFAULT 3 COMMENT '单选按钮的展现方式',
   `NumMin` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '最小值',
   `NumMax` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '最大值',
   `NumStepLength` float(11, 2) NULL DEFAULT 1.00 COMMENT '步长',
-  `ExtDefValT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '系统默认值',
+  `ExtDefValT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '系统默认值',
   `Nameja` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '日文',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Sys_MapAttr_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Sys_MapAttr_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '流程进度图' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -18993,127 +18993,127 @@ INSERT INTO `sys_mapattr` VALUES ('ViewFrmDtl_ShangPinChanDi_Title', 'ViewFrmDtl
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_mapdata`;
 CREATE TABLE `sys_mapdata`  (
-  `No` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号',
+  `No` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号',
   `Name` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '描述',
   `FormEventEntity` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '事件实体',
-  `EnPK` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '实体主键',
+  `EnPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '实体主键',
   `PTable` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '物理表',
-  `PTableModel` int NULL DEFAULT 0 COMMENT '表存储模式',
+  `PTableModel` int(11) NULL DEFAULT 0 COMMENT '表存储模式',
   `UrlExt` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '连接(对嵌入式表单有效)',
   `Dtls` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从表',
-  `FrmW` int NULL DEFAULT 900 COMMENT 'FrmW',
-  `TableCol` int NULL DEFAULT 0 COMMENT '傻瓜表单显示的列',
+  `FrmW` int(11) NULL DEFAULT 900 COMMENT 'FrmW',
+  `TableCol` int(11) NULL DEFAULT 0 COMMENT '傻瓜表单显示的列',
   `Tag` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag',
   `FK_FormTree` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单树类别',
-  `FrmType` int NULL DEFAULT 0 COMMENT '表单类型',
-  `FrmShowType` int NULL DEFAULT 0 COMMENT '表单展示方式',
-  `EntityType` int NULL DEFAULT 0 COMMENT '业务类型',
-  `IsEnableJs` int NULL DEFAULT 0 COMMENT '是否启用自定义js函数？',
-  `AppType` int NULL DEFAULT 0 COMMENT '应用类型',
+  `FrmType` int(11) NULL DEFAULT 0 COMMENT '表单类型',
+  `FrmShowType` int(11) NULL DEFAULT 0 COMMENT '表单展示方式',
+  `EntityType` int(11) NULL DEFAULT 0 COMMENT '业务类型',
+  `IsEnableJs` int(11) NULL DEFAULT 0 COMMENT '是否启用自定义js函数？',
+  `AppType` int(11) NULL DEFAULT 0 COMMENT '应用类型',
   `DBSrc` varchar(600) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `BodyAttr` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单Body属性',
   `Note` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `Designer` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '设计者',
   `DesignerUnit` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单位',
   `DesignerContact` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '联系方式',
-  `Idx` int NULL DEFAULT 100 COMMENT '顺序号',
+  `Idx` int(11) NULL DEFAULT 100 COMMENT '顺序号',
   `GUID` varchar(128) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
   `Ver` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '版本号',
   `Icon` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Icon',
-  `FlowCtrls` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程控件',
+  `FlowCtrls` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程控件',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'AtPara',
   `OrgNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'OrgNo',
-  `IsTemplate` int NULL DEFAULT 0 COMMENT '是否是表单模版',
-  `DBType` int NULL DEFAULT 0 COMMENT '数据源类型',
+  `IsTemplate` int(11) NULL DEFAULT 0 COMMENT '是否是表单模版',
+  `DBType` int(11) NULL DEFAULT 0 COMMENT '数据源类型',
   `ExpEn` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `ExpList` varchar(600) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '列表数据源',
   `MainTable` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '列表数据源主表',
   `MainTablePK` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '列表数据源主表主键',
   `ExpCount` varchar(600) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '列表总数',
-  `RowOpenModel` int NULL DEFAULT 2 COMMENT '行记录打开模式',
-  `SearchDictOpenType` int NULL DEFAULT 0 COMMENT '双击行打开内容',
-  `PopHeight` int NULL DEFAULT 500 COMMENT '弹窗高度',
-  `PopWidth` int NULL DEFAULT 760 COMMENT '弹窗宽度',
-  `EntityEditModel` int NULL DEFAULT 0 COMMENT '编辑模式',
+  `RowOpenModel` int(11) NULL DEFAULT 2 COMMENT '行记录打开模式',
+  `SearchDictOpenType` int(11) NULL DEFAULT 0 COMMENT '双击行打开内容',
+  `PopHeight` int(11) NULL DEFAULT 500 COMMENT '弹窗高度',
+  `PopWidth` int(11) NULL DEFAULT 760 COMMENT '弹窗宽度',
+  `EntityEditModel` int(11) NULL DEFAULT 0 COMMENT '编辑模式',
   `BillNoFormat` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '实体编号规则',
   `SortColumns` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '排序字段',
   `ColorSet` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '颜色设置',
   `FieldSet` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '字段求和求平均设置',
-  `ForamtFunc` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '字段格式化函数',
-  `IsSelectMore` int NULL DEFAULT 1 COMMENT '是否下拉查询条件多选?',
+  `ForamtFunc` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '字段格式化函数',
+  `IsSelectMore` int(11) NULL DEFAULT 1 COMMENT '是否下拉查询条件多选?',
   `TitleRole` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '标题生成规则',
   `RowColorSet` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '表格行颜色设置',
   `RefDict` varchar(190) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '单据关联的实体',
   `BtnRefBill` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '关联单据' COMMENT '关联单据',
-  `RefBillRole` int NULL DEFAULT 0 COMMENT '关联单据工作模式',
+  `RefBillRole` int(11) NULL DEFAULT 0 COMMENT '关联单据工作模式',
   `RefBill` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '关联单据ID',
   `HidenField` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `Tag0` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'Tag0',
   `Tag1` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Tag1',
   `Tag2` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'Tag2',
-  `EntityShowModel` int NULL DEFAULT 0 COMMENT '展示模式',
+  `EntityShowModel` int(11) NULL DEFAULT 0 COMMENT '展示模式',
   `FK_Flow` varchar(4) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '独立表单属性:FK_Flow',
-  `DBURL` int NULL DEFAULT 0 COMMENT 'DBURL',
+  `DBURL` int(11) NULL DEFAULT 0 COMMENT 'DBURL',
   `URL` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'Url',
   `MyFileName` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '表单模版',
   `MyFilePath` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'MyFilePath',
   `MyFileExt` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'MyFileExt',
   `WebPath` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'WebPath',
-  `MyFileH` int NULL DEFAULT 0 COMMENT 'MyFileH',
-  `MyFileW` int NULL DEFAULT 0 COMMENT 'MyFileW',
+  `MyFileH` int(11) NULL DEFAULT 0 COMMENT 'MyFileH',
+  `MyFileW` int(11) NULL DEFAULT 0 COMMENT 'MyFileW',
   `MyFileSize` float(11, 2) NULL DEFAULT 0.00 COMMENT 'MyFileSize',
-  `RefWorkModel` int NULL DEFAULT 0 COMMENT '工作模式',
+  `RefWorkModel` int(11) NULL DEFAULT 0 COMMENT '工作模式',
   `RefBlurField` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '失去焦点字段',
   `RefUrl` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '连接',
   `RefHtml` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '静态Html脚本',
   `TemplaterVer` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '模版编号',
   `DBSave` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'Word数据文件存储',
-  `RightViewWay` int NULL DEFAULT 0 COMMENT '报表查看权限控制方式',
+  `RightViewWay` int(11) NULL DEFAULT 0 COMMENT '报表查看权限控制方式',
   `RightViewTag` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '报表查看权限控制Tag',
-  `RightDeptWay` int NULL DEFAULT 0 COMMENT '部门数据查看控制方式',
+  `RightDeptWay` int(11) NULL DEFAULT 0 COMMENT '部门数据查看控制方式',
   `RightDeptTag` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '部门数据查看控制Tag',
   `HtmlTemplateFile` longtext CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
-  `ShareSln` int NULL DEFAULT NULL COMMENT '表单共享方案',
-  `ShowColModel` int NULL DEFAULT NULL COMMENT '显示列',
+  `ShareSln` int(11) NULL DEFAULT NULL COMMENT '表单共享方案',
+  `ShowColModel` int(11) NULL DEFAULT NULL COMMENT '显示列',
   `Orgs` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '共享组织',
   `OrgsT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '组织名称',
   `ShowCols` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'ShowCols',
-  `IsSearchKey` int NULL DEFAULT 0 COMMENT 'IsSearchKey',
+  `IsSearchKey` int(11) NULL DEFAULT 0 COMMENT 'IsSearchKey',
   `StringSearchKeys` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'StringSearchKeys',
   `TBSearchKeyPlaceholder` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '查询关键字',
-  `DTSearchWay` int NULL DEFAULT 0 COMMENT 'DTSearchWay',
-  `DTShowWay` int NULL DEFAULT 0 COMMENT 'DTShowWay',
+  `DTSearchWay` int(11) NULL DEFAULT 0 COMMENT 'DTSearchWay',
+  `DTShowWay` int(11) NULL DEFAULT 0 COMMENT 'DTShowWay',
   `DTSearchKey` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'DTSearchKey',
-  `DDLShowWays` int NULL DEFAULT 0 COMMENT 'DDLShowWays',
-  `ListShowWayKey` int NULL DEFAULT 0 COMMENT '展现方式',
+  `DDLShowWays` int(11) NULL DEFAULT 0 COMMENT 'DDLShowWays',
+  `ListShowWayKey` int(11) NULL DEFAULT 0 COMMENT '展现方式',
   `RptSearchKeys` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'RptSearchKeys',
-  `HidenWay` int NULL DEFAULT 0 COMMENT '是否启用隐藏条件?',
+  `HidenWay` int(11) NULL DEFAULT 0 COMMENT '是否启用隐藏条件?',
   `RPWorkModel` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '工作模式',
   `RPBlurField` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '激活字段',
   `RPDoc` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '内容',
   `SortBy` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'ASC' COMMENT '排序方式',
-  `SortByT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'ASC' COMMENT '排序方式',
+  `SortByT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'ASC' COMMENT '排序方式',
   `NewLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '新建' COMMENT '新建标签',
-  `NewEnable` int NULL DEFAULT 1 COMMENT '是否启用',
+  `NewEnable` int(11) NULL DEFAULT 1 COMMENT '是否启用',
   `SaveLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '保存' COMMENT '保存标签',
-  `SaveEnable` int NULL DEFAULT 1 COMMENT '是否启用',
+  `SaveEnable` int(11) NULL DEFAULT 1 COMMENT '是否启用',
   `DeleteLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '删除' COMMENT '删除标签',
-  `DeleteEnable` int NULL DEFAULT 1 COMMENT '是否启用',
+  `DeleteEnable` int(11) NULL DEFAULT 1 COMMENT '是否启用',
   `PrintHtmlLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '打印Html' COMMENT '打印Html标签',
-  `PrintHtmlEnable` int NULL DEFAULT 0 COMMENT '是否启用',
+  `PrintHtmlEnable` int(11) NULL DEFAULT 0 COMMENT '是否启用',
   `PrintPDFLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '打印PDF' COMMENT '打印PDF标签',
-  `PrintPDFEnable` int NULL DEFAULT 1 COMMENT '是否启用',
+  `PrintPDFEnable` int(11) NULL DEFAULT 1 COMMENT '是否启用',
   `PrintZipLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '打包下载' COMMENT '打包下载标签',
-  `PrintZipEnable` int NULL DEFAULT 0 COMMENT '是否启用',
-  `ListDtlShowWay` int NULL DEFAULT 0 COMMENT '从表展现',
-  `ShowColTree` int NULL DEFAULT 0 COMMENT '是否树模式?',
+  `PrintZipEnable` int(11) NULL DEFAULT 0 COMMENT '是否启用',
+  `ListDtlShowWay` int(11) NULL DEFAULT 0 COMMENT '从表展现',
+  `ShowColTree` int(11) NULL DEFAULT 0 COMMENT '是否树模式?',
   `ColTree` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '树字段',
-  `ListShowWay` int NULL DEFAULT 0 COMMENT '列表展现',
+  `ListShowWay` int(11) NULL DEFAULT 0 COMMENT '列表展现',
   `ListShowKey` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '字段',
   `FilingDoneLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '归档' COMMENT '归档标签',
-  `FilingDoneEnable` int NULL DEFAULT 1 COMMENT '是否启用',
+  `FilingDoneEnable` int(11) NULL DEFAULT 1 COMMENT '是否启用',
   `FilingUnLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '撤销归档' COMMENT '撤销归档标签',
-  `FilingUnEnable` int NULL DEFAULT 1 COMMENT '是否启用',
+  `FilingUnEnable` int(11) NULL DEFAULT 1 COMMENT '是否启用',
   `DictID` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '实体ID',
   `DictName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '实体名称',
   `DictDtlID` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '从表ID',
@@ -19121,16 +19121,16 @@ CREATE TABLE `sys_mapdata`  (
   `DtlFields` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '从表字段',
   `ExpEnT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'ExpEn',
   `DtlFieldsT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'DtlFields',
-  `VSTOExcelIsEnableSave` int NULL DEFAULT 0 COMMENT '是否允许保存生成的单据?',
-  `VSTOWordIsEnableSave` int NULL DEFAULT 0 COMMENT '是否允许保存生成的单据?',
-  `BillCheckModel` int NULL DEFAULT 0 COMMENT '审核模式',
+  `VSTOExcelIsEnableSave` int(11) NULL DEFAULT 0 COMMENT '是否允许保存生成的单据?',
+  `VSTOWordIsEnableSave` int(11) NULL DEFAULT 0 COMMENT '是否允许保存生成的单据?',
+  `BillCheckModel` int(11) NULL DEFAULT 0 COMMENT '审核模式',
   `BillCheckFlow` varchar(10) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '审核流程',
   `NewLabEn` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'New' COMMENT '新建标签En',
   `NewLabJP` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '新建' COMMENT '新建标签JP',
   `SaveLabEn` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'Save' COMMENT '保存标签En',
   `SaveLabJP` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '保存' COMMENT '保存标签JP',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `Sys_MapData_No`(`No` ASC) USING BTREE
+  INDEX `Sys_MapData_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '傻瓜表单属性' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -19389,20 +19389,20 @@ INSERT INTO `sys_mapdata` VALUES ('ViewFrmDtl_ShangPinChanDi', '商品产地', '
 DROP TABLE IF EXISTS `sys_mapdataver`;
 CREATE TABLE `sys_mapdataver`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
-  `Ver` int NULL DEFAULT 0 COMMENT '版本号',
-  `IsRel` int NULL DEFAULT 0 COMMENT '是否主版本?',
-  `RowNumExt` int NULL DEFAULT 0 COMMENT '行数',
+  `Ver` int(11) NULL DEFAULT 0 COMMENT '版本号',
+  `IsRel` int(11) NULL DEFAULT 0 COMMENT '是否主版本?',
+  `RowNumExt` int(11) NULL DEFAULT 0 COMMENT '行数',
   `FrmID` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单ID',
-  `AttrsNum` int NULL DEFAULT 0 COMMENT '字段数',
-  `DtlsNum` int NULL DEFAULT 0 COMMENT '从表数',
-  `AthsNum` int NULL DEFAULT 0 COMMENT '附件数',
-  `ExtsNum` int NULL DEFAULT 0 COMMENT '逻辑数',
+  `AttrsNum` int(11) NULL DEFAULT 0 COMMENT '字段数',
+  `DtlsNum` int(11) NULL DEFAULT 0 COMMENT '从表数',
+  `AthsNum` int(11) NULL DEFAULT 0 COMMENT '附件数',
+  `ExtsNum` int(11) NULL DEFAULT 0 COMMENT '逻辑数',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人ID',
   `RecName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人名称',
   `RecNote` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '备注',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Sys_MapDataVer_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Sys_MapDataVer_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '表单模板版本管理' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -19462,77 +19462,77 @@ INSERT INTO `sys_mapdataver` VALUES ('Frm_ZiJinLaiYuanShuoMing.1', 1, 1, 0, 'Frm
 DROP TABLE IF EXISTS `sys_mapdtl`;
 CREATE TABLE `sys_mapdtl`  (
   `No` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号',
-  `Name` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '描述',
-  `Alias` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '别名',
+  `Name` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '描述',
+  `Alias` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '别名',
   `FK_MapData` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '主表',
-  `PTable` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '物理表',
+  `PTable` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '物理表',
   `GroupField` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '分组字段',
   `RefPK` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联的主键',
   `FEBD` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '映射的事件实体类',
-  `Model` int NULL DEFAULT 0 COMMENT '工作模式',
-  `DtlVer` int NULL DEFAULT 0 COMMENT '使用版本',
-  `RowsOfList` int NULL DEFAULT 0 COMMENT '初始化行数',
-  `IsEnableGroupField` int NULL DEFAULT 0 COMMENT '是否启用分组字段',
-  `IsShowSum` int NULL DEFAULT 1 COMMENT '是否显示合计？',
-  `IsShowIdx` int NULL DEFAULT 1 COMMENT '是否显示序号？',
-  `IsCopyNDData` int NULL DEFAULT 1 COMMENT '是否允许Copy数据',
-  `IsHLDtl` int NULL DEFAULT 0 COMMENT '是否是合流汇总',
-  `IsReadonly` int NULL DEFAULT 0 COMMENT '是否只读？',
-  `IsShowTitle` int NULL DEFAULT 1 COMMENT '是否显示标题？',
-  `IsView` int NULL DEFAULT 1 COMMENT '是否可见',
-  `IsInsert` int NULL DEFAULT 1 COMMENT '是否可以插入行？',
-  `IsDelete` int NULL DEFAULT 1 COMMENT '是否可以删除行',
-  `IsUpdate` int NULL DEFAULT 1 COMMENT '是否可以更新？',
-  `IsBatchUpdate` int NULL DEFAULT 1 COMMENT '是否可以批量更新？',
-  `IsEnablePass` int NULL DEFAULT 0 COMMENT '是否启用通过审核功能?',
-  `IsEnableAthM` int NULL DEFAULT 0 COMMENT '是否启用多附件',
-  `IsCopyFirstData` int NULL DEFAULT 0 COMMENT '是否复制第一行数据？',
+  `Model` int(11) NULL DEFAULT 0 COMMENT '工作模式',
+  `DtlVer` int(11) NULL DEFAULT 0 COMMENT '使用版本',
+  `RowsOfList` int(11) NULL DEFAULT 0 COMMENT '初始化行数',
+  `IsEnableGroupField` int(11) NULL DEFAULT 0 COMMENT '是否启用分组字段',
+  `IsShowSum` int(11) NULL DEFAULT 1 COMMENT '是否显示合计？',
+  `IsShowIdx` int(11) NULL DEFAULT 1 COMMENT '是否显示序号？',
+  `IsCopyNDData` int(11) NULL DEFAULT 1 COMMENT '是否允许Copy数据',
+  `IsHLDtl` int(11) NULL DEFAULT 0 COMMENT '是否是合流汇总',
+  `IsReadonly` int(11) NULL DEFAULT 0 COMMENT '是否只读？',
+  `IsShowTitle` int(11) NULL DEFAULT 1 COMMENT '是否显示标题？',
+  `IsView` int(11) NULL DEFAULT 1 COMMENT '是否可见',
+  `IsInsert` int(11) NULL DEFAULT 1 COMMENT '是否可以插入行？',
+  `IsDelete` int(11) NULL DEFAULT 1 COMMENT '是否可以删除行',
+  `IsUpdate` int(11) NULL DEFAULT 1 COMMENT '是否可以更新？',
+  `IsBatchUpdate` int(11) NULL DEFAULT 1 COMMENT '是否可以批量更新？',
+  `IsEnablePass` int(11) NULL DEFAULT 0 COMMENT '是否启用通过审核功能?',
+  `IsEnableAthM` int(11) NULL DEFAULT 0 COMMENT '是否启用多附件',
+  `IsCopyFirstData` int(11) NULL DEFAULT 0 COMMENT '是否复制第一行数据？',
   `InitDBAttrs` varchar(40) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '行初始化字段',
-  `WhenOverSize` int NULL DEFAULT 0 COMMENT '列表数据显示格式',
-  `DtlOpenType` int NULL DEFAULT 1 COMMENT '数据开放类型',
-  `ListShowModel` int NULL DEFAULT 0 COMMENT '列表数据显示格式',
-  `EditModel` int NULL DEFAULT 0 COMMENT '行数据显示格式',
-  `UrlDtl` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '自定义Url',
-  `ColAutoExp` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '列字段计算',
-  `MobileShowModel` int NULL DEFAULT 0 COMMENT '移动端数据显示格式',
+  `WhenOverSize` int(11) NULL DEFAULT 0 COMMENT '列表数据显示格式',
+  `DtlOpenType` int(11) NULL DEFAULT 1 COMMENT '数据开放类型',
+  `ListShowModel` int(11) NULL DEFAULT 0 COMMENT '列表数据显示格式',
+  `EditModel` int(11) NULL DEFAULT 0 COMMENT '行数据显示格式',
+  `UrlDtl` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '自定义Url',
+  `ColAutoExp` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '列字段计算',
+  `MobileShowModel` int(11) NULL DEFAULT 0 COMMENT '移动端数据显示格式',
   `MobileShowField` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '移动端列表显示字段',
   `H` float NULL DEFAULT NULL COMMENT '高度',
   `FrmW` float NULL DEFAULT NULL COMMENT '表单宽度',
   `FrmH` float NULL DEFAULT NULL COMMENT '表单高度',
-  `NumOfDtl` int NULL DEFAULT 0 COMMENT '最小从表集合',
-  `IsEnableLink` int NULL DEFAULT 0 COMMENT '是否启用超链接',
+  `NumOfDtl` int(11) NULL DEFAULT 0 COMMENT '最小从表集合',
+  `IsEnableLink` int(11) NULL DEFAULT 0 COMMENT '是否启用超链接',
   `LinkLabel` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '超连接标签',
   `LinkTarget` varchar(10) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '连接目标',
-  `LinkUrl` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '连接URL',
-  `FilterSQLExp` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `OrderBySQLExp` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `FK_Node` int NULL DEFAULT 0 COMMENT '节点(用户独立表单权限控制)',
+  `LinkUrl` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '连接URL',
+  `FilterSQLExp` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
+  `OrderBySQLExp` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
+  `FK_Node` int(11) NULL DEFAULT 0 COMMENT '节点(用户独立表单权限控制)',
   `ShowCols` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '显示的列',
-  `Btns` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '头部按钮',
-  `IsExp` int NULL DEFAULT 1 COMMENT 'IsExp',
-  `ImpModel` int NULL DEFAULT 0 COMMENT '导入规则',
+  `Btns` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '头部按钮',
+  `IsExp` int(11) NULL DEFAULT 1 COMMENT 'IsExp',
+  `ImpModel` int(11) NULL DEFAULT 0 COMMENT '导入规则',
   `ImpSQLSearch` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `ImpSQLInit` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `ImpSQLFullOneRow` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `ImpSQLNames` varchar(900) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '字段中文名',
-  `IsImp` int NULL DEFAULT 0 COMMENT 'IsImp',
+  `IsImp` int(11) NULL DEFAULT 0 COMMENT 'IsImp',
   `GUID` varchar(128) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
-  `ExcType` int NULL DEFAULT 0 COMMENT '执行类型',
-  `IsEnableLink2` int NULL DEFAULT 0 COMMENT '相关功能2',
+  `ExcType` int(11) NULL DEFAULT 0 COMMENT '执行类型',
+  `IsEnableLink2` int(11) NULL DEFAULT 0 COMMENT '相关功能2',
   `LinkLabel2` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '超连接/功能标签',
-  `ExcType2` int NULL DEFAULT 0 COMMENT '执行类型',
+  `ExcType2` int(11) NULL DEFAULT 0 COMMENT '执行类型',
   `LinkTarget2` varchar(10) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'LinkTarget',
-  `LinkUrl2` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '连接/函数',
+  `LinkUrl2` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '连接/函数',
   `SubThreadWorker` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '子线程处理人字段',
-  `SubThreadWorkerText` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '子线程处理人字段',
-  `SubThreadWorkerT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '子线程处理人字段',
-  `DtlOpenPara` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '人员账号字段',
-  `IsFullShow` int NULL DEFAULT 0 COMMENT '是否可以全屏显示',
+  `SubThreadWorkerText` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '子线程处理人字段',
+  `SubThreadWorkerT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '子线程处理人字段',
+  `DtlOpenPara` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '人员账号字段',
+  `IsFullShow` int(11) NULL DEFAULT 0 COMMENT '是否可以全屏显示',
   `Nameen` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '英文',
   `Nameja` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '日文',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `Sys_MapDtl_No`(`No` ASC) USING BTREE
+  INDEX `Sys_MapDtl_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '明细' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -19581,30 +19581,30 @@ CREATE TABLE `sys_mapext`  (
   `Tag4` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `Tag5` varchar(2000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag5',
   `Tag6` varchar(2000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag5',
-  `H` int NULL DEFAULT 500 COMMENT '高度',
-  `W` int NULL DEFAULT 400 COMMENT '宽度',
-  `DBType` int NULL DEFAULT 0 COMMENT '数据类型',
+  `H` int(11) NULL DEFAULT 500 COMMENT '高度',
+  `W` int(11) NULL DEFAULT 400 COMMENT '宽度',
+  `DBType` int(11) NULL DEFAULT 0 COMMENT '数据类型',
   `FK_DBSrc` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '数据源',
-  `PRI` int NULL DEFAULT 0 COMMENT 'PRI/顺序号',
+  `PRI` int(11) NULL DEFAULT 0 COMMENT 'PRI/顺序号',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
   `RefPKVal` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'RefPKVal',
   `SearchTip` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '搜索提示',
-  `ShowModel` int NULL DEFAULT 0 COMMENT '展示方式',
-  `PopSelectType` int NULL DEFAULT 1 COMMENT '选择类型',
+  `ShowModel` int(11) NULL DEFAULT 0 COMMENT '展示方式',
+  `PopSelectType` int(11) NULL DEFAULT 1 COMMENT '选择类型',
   `Title` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '标题',
   `BtnLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '查找' COMMENT '查找按钮标签',
-  `TagT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '联动的控件',
+  `TagT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '联动的控件',
   `Tag1T` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `DocT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '日期从',
-  `IsFirstLoad` int NULL DEFAULT 1 COMMENT '打开是否直接加载数据',
+  `DocT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '日期从',
+  `IsFirstLoad` int(11) NULL DEFAULT 1 COMMENT '打开是否直接加载数据',
   `Tag2T` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'Tag2',
   `Tag3T` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'Tag3',
-  `OpenPopType` int NULL DEFAULT 1 COMMENT '打开Pop弹出窗的方式',
+  `OpenPopType` int(11) NULL DEFAULT 1 COMMENT '打开Pop弹出窗的方式',
   `Tag6T` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'Tag6',
-  `IsLazy` int NULL DEFAULT 0 COMMENT '是否懒加载?',
-  `NodeCascade` int NULL DEFAULT 1 COMMENT '父子节点是否级联',
+  `IsLazy` int(11) NULL DEFAULT 0 COMMENT '是否懒加载?',
+  `NodeCascade` int(11) NULL DEFAULT 1 COMMENT '父子节点是否级联',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Sys_MapExt_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Sys_MapExt_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '业务逻辑' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -19669,18 +19669,18 @@ DROP TABLE IF EXISTS `sys_mapframe`;
 CREATE TABLE `sys_mapframe`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
   `FK_MapData` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单ID',
-  `Name` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
-  `UrlSrcType` int NULL DEFAULT 0 COMMENT 'URL来源',
+  `Name` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
+  `UrlSrcType` int(11) NULL DEFAULT 0 COMMENT 'URL来源',
   `FrameURL` varchar(3000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'FrameURL',
   `URL` varchar(3000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'URL',
   `W` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '宽度',
   `H` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '高度',
-  `IsAutoSize` int NULL DEFAULT 1 COMMENT '是否自动设置大小',
+  `IsAutoSize` int(11) NULL DEFAULT 1 COMMENT '是否自动设置大小',
   `EleType` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型',
   `GUID` varchar(128) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
-  `Idx` int NULL DEFAULT 0 COMMENT '顺序号',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT '顺序号',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Sys_MapFrame_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Sys_MapFrame_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '框架' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -19692,15 +19692,15 @@ CREATE TABLE `sys_mapframe`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_menu`;
 CREATE TABLE `sys_menu`  (
-  `menu_id` bigint NOT NULL AUTO_INCREMENT COMMENT '菜单ID',
+  `menu_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '菜单ID',
   `menu_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '菜单名称',
-  `parent_id` bigint NULL DEFAULT 0 COMMENT '父菜单ID',
-  `order_num` int NULL DEFAULT 0 COMMENT '显示顺序',
-  `path` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '路由地址',
+  `parent_id` bigint(20) NULL DEFAULT 0 COMMENT '父菜单ID',
+  `order_num` int(11) NULL DEFAULT 0 COMMENT '显示顺序',
+  `path` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '路由地址',
   `component` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '组件路径',
   `query` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '路由参数',
-  `is_frame` int NULL DEFAULT 1 COMMENT '是否为外链（0是 1否）',
-  `is_cache` int NULL DEFAULT 0 COMMENT '是否缓存（0缓存 1不缓存）',
+  `is_frame` int(11) NULL DEFAULT 1 COMMENT '是否为外链（0是 1否）',
+  `is_cache` int(11) NULL DEFAULT 0 COMMENT '是否缓存（0缓存 1不缓存）',
   `menu_type` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '菜单类型（M目录 C菜单 F按钮）',
   `visible` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '0' COMMENT '菜单状态（0显示 1隐藏）',
   `status` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '0' COMMENT '菜单状态（0正常 1停用）',
@@ -19825,7 +19825,7 @@ INSERT INTO `sys_menu` VALUES (2016, '电子签名', 2008, 110, 'workflow/settin
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_notice`;
 CREATE TABLE `sys_notice`  (
-  `notice_id` int NOT NULL AUTO_INCREMENT COMMENT '公告ID',
+  `notice_id` int(11) NOT NULL AUTO_INCREMENT COMMENT '公告ID',
   `notice_title` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '公告标题',
   `notice_type` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '公告类型（1通知 2公告）',
   `notice_content` varchar(2000) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '公告内容',
@@ -19836,7 +19836,7 @@ CREATE TABLE `sys_notice`  (
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
   `remark` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`notice_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 2 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '通知公告表' ROW_FORMAT = COMPACT;
+) ENGINE = InnoDB AUTO_INCREMENT = 3 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '通知公告表' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_notice
@@ -19849,12 +19849,12 @@ INSERT INTO `sys_notice` VALUES (2, '维护通知：2018-07-01 若依系统凌�
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_oper_log`;
 CREATE TABLE `sys_oper_log`  (
-  `oper_id` bigint NOT NULL AUTO_INCREMENT COMMENT '日志主键',
+  `oper_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '日志主键',
   `title` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '模块标题',
-  `business_type` int NULL DEFAULT 0 COMMENT '业务类型（0其它 1新增 2修改 3删除）',
+  `business_type` int(11) NULL DEFAULT 0 COMMENT '业务类型（0其它 1新增 2修改 3删除）',
   `method` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '方法名称',
   `request_method` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '请求方式',
-  `operator_type` int NULL DEFAULT 0 COMMENT '操作类别（0其它 1后台用户 2手机端用户）',
+  `operator_type` int(11) NULL DEFAULT 0 COMMENT '操作类别（0其它 1后台用户 2手机端用户）',
   `oper_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '操作人员',
   `dept_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '部门名称',
   `oper_url` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '请求URL',
@@ -19862,15 +19862,15 @@ CREATE TABLE `sys_oper_log`  (
   `oper_location` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '操作地点',
   `oper_param` varchar(2000) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '请求参数',
   `json_result` varchar(2000) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '返回参数',
-  `status` int NULL DEFAULT 0 COMMENT '操作状态（0正常 1异常）',
+  `status` int(11) NULL DEFAULT 0 COMMENT '操作状态（0正常 1异常）',
   `error_msg` varchar(2000) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '错误消息',
   `oper_time` datetime NULL DEFAULT NULL COMMENT '操作时间',
-  `cost_time` bigint NULL DEFAULT 0 COMMENT '消耗时间',
+  `cost_time` bigint(20) NULL DEFAULT 0 COMMENT '消耗时间',
   PRIMARY KEY (`oper_id`) USING BTREE,
-  INDEX `idx_sys_oper_log_bt`(`business_type` ASC) USING BTREE,
-  INDEX `idx_sys_oper_log_s`(`status` ASC) USING BTREE,
-  INDEX `idx_sys_oper_log_ot`(`oper_time` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 274 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '操作日志记录' ROW_FORMAT = COMPACT;
+  INDEX `idx_sys_oper_log_bt`(`business_type`) USING BTREE,
+  INDEX `idx_sys_oper_log_s`(`status`) USING BTREE,
+  INDEX `idx_sys_oper_log_ot`(`oper_time`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 285 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '操作日志记录' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_oper_log
@@ -20066,19 +20066,19 @@ INSERT INTO `sys_oper_log` VALUES (284, '部门管理', 3, 'com.ruoyi.web.contro
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_post`;
 CREATE TABLE `sys_post`  (
-  `post_id` bigint NOT NULL AUTO_INCREMENT COMMENT '岗位ID',
+  `post_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '岗位ID',
   `post_code` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '岗位编码',
   `post_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '岗位名称',
-  `post_sort` int NOT NULL COMMENT '显示顺序',
+  `post_sort` int(11) NOT NULL COMMENT '显示顺序',
   `status` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '状态（0正常 1停用）',
   `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
   `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
-  `station_type` int NULL DEFAULT 0 COMMENT '类型',
+  `station_type` int(11) NULL DEFAULT 0 COMMENT '类型',
   `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`post_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 12 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '岗位信息表' ROW_FORMAT = COMPACT;
+) ENGINE = InnoDB AUTO_INCREMENT = 13 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '岗位信息表' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_post
@@ -20101,10 +20101,10 @@ INSERT INTO `sys_post` VALUES (12, '12', '外来人员岗', 14, '0', 'admin', '2
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_role`;
 CREATE TABLE `sys_role`  (
-  `role_id` bigint NOT NULL AUTO_INCREMENT COMMENT '角色ID',
+  `role_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '角色ID',
   `role_name` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '角色名称',
   `role_key` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '角色权限字符串',
-  `role_sort` int NOT NULL COMMENT '显示顺序',
+  `role_sort` int(11) NOT NULL COMMENT '显示顺序',
   `data_scope` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '1' COMMENT '数据范围（1：全部数据权限 2：自定数据权限 3：本部门数据权限 4：本部门及以下数据权限）',
   `menu_check_strictly` tinyint(1) NULL DEFAULT 1 COMMENT '菜单树选择项是否关联显示',
   `dept_check_strictly` tinyint(1) NULL DEFAULT 1 COMMENT '部门树选择项是否关联显示',
@@ -20129,8 +20129,8 @@ INSERT INTO `sys_role` VALUES (2, '普通角色', 'common', 2, '2', 1, 1, '0', '
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_role_dept`;
 CREATE TABLE `sys_role_dept`  (
-  `role_id` bigint NOT NULL COMMENT '角色ID',
-  `dept_id` bigint NOT NULL COMMENT '部门ID',
+  `role_id` bigint(20) NOT NULL COMMENT '角色ID',
+  `dept_id` bigint(20) NOT NULL COMMENT '部门ID',
   PRIMARY KEY (`role_id`, `dept_id`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '角色和部门关联表' ROW_FORMAT = COMPACT;
 
@@ -20146,8 +20146,8 @@ INSERT INTO `sys_role_dept` VALUES (2, 105);
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_role_menu`;
 CREATE TABLE `sys_role_menu`  (
-  `role_id` bigint NOT NULL COMMENT '角色ID',
-  `menu_id` bigint NOT NULL COMMENT '菜单ID',
+  `role_id` bigint(20) NOT NULL COMMENT '角色ID',
+  `menu_id` bigint(20) NOT NULL COMMENT '菜单ID',
   PRIMARY KEY (`role_id`, `menu_id`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '角色和菜单关联表' ROW_FORMAT = COMPACT;
 
@@ -20173,7 +20173,7 @@ CREATE TABLE `sys_rptdept`  (
   `FK_Rpt` varchar(15) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '报表',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '部门',
   PRIMARY KEY (`FK_Rpt`, `FK_Dept`) USING BTREE,
-  INDEX `Sys_RptDeptID`(`FK_Rpt` ASC, `FK_Dept` ASC) USING BTREE
+  INDEX `Sys_RptDeptID`(`FK_Rpt`, `FK_Dept`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '报表部门对应信息' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -20188,7 +20188,7 @@ CREATE TABLE `sys_rptemp`  (
   `FK_Rpt` varchar(15) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '报表',
   `FK_Emp` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '人员',
   PRIMARY KEY (`FK_Rpt`, `FK_Emp`) USING BTREE,
-  INDEX `Sys_RptEmpID`(`FK_Rpt` ASC, `FK_Emp` ASC) USING BTREE
+  INDEX `Sys_RptEmpID`(`FK_Rpt`, `FK_Emp`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '报表人员对应信息' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -20203,7 +20203,7 @@ CREATE TABLE `sys_rptstation`  (
   `FK_Rpt` varchar(15) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '报表',
   `FK_Station` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '角色',
   PRIMARY KEY (`FK_Rpt`, `FK_Station`) USING BTREE,
-  INDEX `Sys_RptStationID`(`FK_Rpt` ASC, `FK_Station` ASC) USING BTREE
+  INDEX `Sys_RptStationID`(`FK_Rpt`, `FK_Station`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '报表角色对应信息' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -20222,14 +20222,14 @@ CREATE TABLE `sys_rpttemplate`  (
   `D2` varchar(90) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'D2',
   `D3` varchar(90) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'D3',
   `AlObjs` varchar(90) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '要分析的对象',
-  `Height` int NULL DEFAULT 600 COMMENT 'Height',
-  `Width` int NULL DEFAULT 800 COMMENT 'Width',
-  `IsSumBig` int NULL DEFAULT 0 COMMENT '是否显示大合计',
-  `IsSumLittle` int NULL DEFAULT 0 COMMENT '是否显示小合计',
-  `IsSumRight` int NULL DEFAULT 0 COMMENT '是否显示右合计',
-  `PercentModel` int NULL DEFAULT 0 COMMENT '比率显示方式',
+  `Height` int(11) NULL DEFAULT 600 COMMENT 'Height',
+  `Width` int(11) NULL DEFAULT 800 COMMENT 'Width',
+  `IsSumBig` int(11) NULL DEFAULT 0 COMMENT '是否显示大合计',
+  `IsSumLittle` int(11) NULL DEFAULT 0 COMMENT '是否显示小合计',
+  `IsSumRight` int(11) NULL DEFAULT 0 COMMENT '是否显示右合计',
+  `PercentModel` int(11) NULL DEFAULT 0 COMMENT '比率显示方式',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Sys_RptTemplate_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Sys_RptTemplate_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '报表模板' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -20242,9 +20242,9 @@ CREATE TABLE `sys_rpttemplate`  (
 DROP TABLE IF EXISTS `sys_serial`;
 CREATE TABLE `sys_serial`  (
   `CfgKey` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT 'CfgKey',
-  `IntVal` int NULL DEFAULT 0 COMMENT '属性',
+  `IntVal` int(11) NULL DEFAULT 0 COMMENT '属性',
   PRIMARY KEY (`CfgKey`) USING BTREE,
-  INDEX `Sys_Serial_CfgKey`(`CfgKey` ASC) USING BTREE
+  INDEX `Sys_Serial_CfgKey`(`CfgKey`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '序列号' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -20262,12 +20262,12 @@ INSERT INTO `sys_serial` VALUES ('WorkID', 379);
 DROP TABLE IF EXISTS `sys_sfcolumn`;
 CREATE TABLE `sys_sfcolumn`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
-  `RefPKVal` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '实体主键',
-  `AttrKey` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '列英文名',
-  `AttrName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '列中文名',
-  `DataType` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '数据类型',
+  `RefPKVal` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '实体主键',
+  `AttrKey` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '列英文名',
+  `AttrName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '列中文名',
+  `DataType` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '数据类型',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Sys_SFColumn_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Sys_SFColumn_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '查询列' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -20280,15 +20280,15 @@ CREATE TABLE `sys_sfcolumn`  (
 DROP TABLE IF EXISTS `sys_sfcolumnsln`;
 CREATE TABLE `sys_sfcolumnsln`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
-  `RefPKVal` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '实体主键',
-  `FrmID` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单',
-  `AttrKey` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '列英文名',
-  `AttrName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '列中文名',
-  `IsEnable` int NULL DEFAULT 1 COMMENT '启用?',
-  `DataType` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '列中文名',
-  `ToField` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '转换列名',
+  `RefPKVal` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '实体主键',
+  `FrmID` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单',
+  `AttrKey` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '列英文名',
+  `AttrName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '列中文名',
+  `IsEnable` int(11) NULL DEFAULT 1 COMMENT '启用?',
+  `DataType` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '列中文名',
+  `ToField` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '转换列名',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Sys_SFColumnSln_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Sys_SFColumnSln_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '查询列转换方案' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -20303,14 +20303,14 @@ CREATE TABLE `sys_sfdbsrc`  (
   `No` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号',
   `Name` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   `DBSrcType` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型',
-  `DBSrcTypeT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型',
+  `DBSrcTypeT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型',
   `DBName` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '数据库名称/Oracle保持为空',
   `ConnString` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `AtPara` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'AtPara',
+  `AtPara` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'AtPara',
   `TokenGetWay` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'None' COMMENT 'Token获取方式',
   `TokenPara` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'TokenPara',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `Sys_SFDBSrc_No`(`No` ASC) USING BTREE
+  INDEX `Sys_SFDBSrc_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '数据源' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -20326,15 +20326,15 @@ INSERT INTO `sys_sfdbsrc` VALUES ('WebApi', 'WebApi模式', 'WebApi', NULL, NULL
 DROP TABLE IF EXISTS `sys_sfpara`;
 CREATE TABLE `sys_sfpara`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
-  `RefPKVal` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '实体主键',
-  `ParaKey` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数标记',
-  `ParaName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数名称',
-  `DataType` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '数据类型',
-  `IsSys` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '获取类型',
-  `Exp` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表达式',
-  `Idx` int NULL DEFAULT 0 COMMENT '序号',
+  `RefPKVal` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '实体主键',
+  `ParaKey` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数标记',
+  `ParaName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数名称',
+  `DataType` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '数据类型',
+  `IsSys` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '获取类型',
+  `Exp` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表达式',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT '序号',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Sys_SFPara_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Sys_SFPara_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '参数' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -20346,22 +20346,22 @@ CREATE TABLE `sys_sfpara`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_sfprocedure`;
 CREATE TABLE `sys_sfprocedure`  (
-  `No` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '表英文名称',
-  `Name` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表中文名称',
+  `No` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '表英文名称',
+  `Name` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表中文名称',
   `FK_SFDBSrc` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '数据源',
-  `ConnString` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'ConnString',
-  `IsPara` int NULL DEFAULT 0 COMMENT '参数个数',
+  `ConnString` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'ConnString',
+  `IsPara` int(11) NULL DEFAULT 0 COMMENT '参数个数',
   `ExpDoc` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表达式内容',
   `ExpNote` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表达式说明',
   `RequestMethod` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '请求模式',
-  `RequestMethodT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '请求模式',
+  `RequestMethodT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '请求模式',
   `ColumnsRemark` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '格式备注',
   `Remark` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '备注',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建日期',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '组织编号',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'AtPara',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `Sys_SFProcedure_No`(`No` ASC) USING BTREE
+  INDEX `Sys_SFProcedure_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '过程' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -20373,21 +20373,21 @@ CREATE TABLE `sys_sfprocedure`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_sfsearch`;
 CREATE TABLE `sys_sfsearch`  (
-  `No` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '表英文名称',
-  `Name` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表中文名称',
+  `No` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '表英文名称',
+  `Name` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表中文名称',
   `FK_SFDBSrc` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '数据源',
   `DBSrcType` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '数据源类型',
-  `DBSrcTypeT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '数据源类型',
+  `DBSrcTypeT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '数据源类型',
   `SelectStatement` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表达式',
   `RequestMethod` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '请求模式',
-  `RequestMethodT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '请求模式',
-  `JsonNode` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Json根节点',
+  `RequestMethodT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '请求模式',
+  `JsonNode` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Json根节点',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建日期',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '组织编号',
   `AtPara` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'AtPara',
-  `IsPara` int NULL DEFAULT 0 COMMENT 'IsPara',
+  `IsPara` int(11) NULL DEFAULT 0 COMMENT 'IsPara',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `Sys_SFSearch_No`(`No` ASC) USING BTREE
+  INDEX `Sys_SFSearch_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '查询' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -20399,37 +20399,37 @@ CREATE TABLE `sys_sfsearch`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_sftable`;
 CREATE TABLE `sys_sftable`  (
-  `No` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号',
-  `Name` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
-  `NoGenerModel` int NULL DEFAULT 1 COMMENT '编号生成规则',
-  `CodeStruct` int NULL DEFAULT 0 COMMENT '字典表类型',
-  `DBSrcType` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `DBSrcTypeT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '数据表类型',
-  `FK_Val` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '默认创建的字段名',
-  `TableDesc` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '表描述',
-  `DefVal` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '默认值',
+  `No` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号',
+  `Name` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
+  `NoGenerModel` int(11) NULL DEFAULT 1 COMMENT '编号生成规则',
+  `CodeStruct` int(11) NULL DEFAULT 0 COMMENT '字典表类型',
+  `DBSrcType` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
+  `DBSrcTypeT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '数据表类型',
+  `FK_Val` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '默认创建的字段名',
+  `TableDesc` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '表描述',
+  `DefVal` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '默认值',
   `FK_SFDBSrc` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'local' COMMENT '数据源',
-  `ParentValue` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'Root节点的值(对树结构有效)',
+  `ParentValue` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'Root节点的值(对树结构有效)',
   `SelectStatement` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '查询语句',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `RootVal` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '根节点值',
-  `SrcTable` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '数据源表',
-  `ColumnValue` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '显示的值(编号列)',
-  `ColumnText` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '显示的文字(名称列)',
+  `RootVal` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '根节点值',
+  `SrcTable` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '数据源表',
+  `ColumnValue` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '显示的值(编号列)',
+  `ColumnText` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '显示的文字(名称列)',
   `RequestMethod` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'Get' COMMENT 'RequestMethod',
-  `FieldNo` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'FieldNo',
-  `FieldName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'FieldName',
-  `FieldParentNo` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'FieldParentNo',
-  `JsonNode` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '根节点',
-  `IsPara` int NULL DEFAULT 0 COMMENT 'IsPara',
+  `FieldNo` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'FieldNo',
+  `FieldName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'FieldName',
+  `FieldParentNo` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'FieldParentNo',
+  `JsonNode` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '根节点',
+  `IsPara` int(11) NULL DEFAULT 0 COMMENT 'IsPara',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '组织编号',
   `AtPara` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'AtPara',
-  `ConnString` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'Web服务地址',
-  `Label` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '标签',
+  `ConnString` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'Web服务地址',
+  `Label` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '标签',
   `PostDoc` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'Post内容',
   `Remark` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '参数别名',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `Sys_SFTable_No`(`No` ASC) USING BTREE
+  INDEX `Sys_SFTable_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '字典表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -20461,14 +20461,14 @@ INSERT INTO `sys_sftable` VALUES ('SQL_WoBuMenDeTongShi', '我部门的同事', 
 DROP TABLE IF EXISTS `sys_sftabledtl`;
 CREATE TABLE `sys_sftabledtl`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
-  `FK_SFTable` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '外键表ID',
-  `BH` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'BH',
-  `Name` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
-  `ParentNo` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父节点ID',
+  `FK_SFTable` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '外键表ID',
+  `BH` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'BH',
+  `Name` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
+  `ParentNo` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父节点ID',
   `OrgNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'OrgNo',
-  `Idx` int NULL DEFAULT 0 COMMENT '顺序号',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT '顺序号',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Sys_SFTableDtl_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Sys_SFTableDtl_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '系统字典表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -20490,25 +20490,25 @@ INSERT INTO `sys_sftabledtl` VALUES ('SF_ShengQu_006', 'SF_ShengQu', '006', '新
 DROP TABLE IF EXISTS `sys_sms`;
 CREATE TABLE `sys_sms`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
-  `Sender` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发送人(可以为空)',
-  `SendTo` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发送给(可以为空)',
+  `Sender` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发送人(可以为空)',
+  `SendTo` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发送给(可以为空)',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '写入时间',
   `Mobile` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '手机号(可以为空)',
-  `MobileSta` int NULL DEFAULT 0 COMMENT '消息状态',
+  `MobileSta` int(11) NULL DEFAULT 0 COMMENT '消息状态',
   `MobileInfo` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '短信信息',
-  `Email` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Email(可以为空)',
-  `EmailSta` int NULL DEFAULT 0 COMMENT 'EmaiSta消息状态',
+  `Email` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Email(可以为空)',
+  `EmailSta` int(11) NULL DEFAULT 0 COMMENT 'EmaiSta消息状态',
   `EmailTitle` varchar(3000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `EmailDoc` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '内容',
   `SendDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发送时间',
-  `IsRead` int NULL DEFAULT 0 COMMENT '是否读取?',
-  `IsAlert` int NULL DEFAULT 0 COMMENT '是否提示?',
-  `WorkID` int NULL DEFAULT 0 COMMENT 'WorkID',
-  `MsgFlag` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '消息标记(用于防止发送重复)',
-  `MsgType` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '消息类型(CC抄送,Todolist待办,Return退回,Etc其他消息...)',
+  `IsRead` int(11) NULL DEFAULT 0 COMMENT '是否读取?',
+  `IsAlert` int(11) NULL DEFAULT 0 COMMENT '是否提示?',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT 'WorkID',
+  `MsgFlag` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '消息标记(用于防止发送重复)',
+  `MsgType` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '消息类型(CC抄送,Todolist待办,Return退回,Etc其他消息...)',
   `AtPara` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'AtPara',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Sys_SMS_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Sys_SMS_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '消息' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -20707,8 +20707,8 @@ INSERT INTO `sys_sms` VALUES ('fd9f62b2-233c-47d0-8f82-e6c433ec47c1', '', 'zhang
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_user`;
 CREATE TABLE `sys_user`  (
-  `user_id` bigint NOT NULL AUTO_INCREMENT COMMENT '用户ID',
-  `dept_id` bigint NULL DEFAULT NULL COMMENT '部门ID',
+  `user_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '用户ID',
+  `dept_id` bigint(20) NULL DEFAULT NULL COMMENT '部门ID',
   `user_name` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '用户账号',
   `nick_name` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '用户昵称',
   `user_type` varchar(2) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '00' COMMENT '用户类型（00系统用户）',
@@ -20765,7 +20765,7 @@ CREATE TABLE `sys_user_online`  (
   `status` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '在线状态on_line在线off_line离线',
   `start_timestamp` datetime NULL DEFAULT NULL COMMENT 'session创建时间',
   `last_access_time` datetime NULL DEFAULT NULL COMMENT 'session最后访问时间',
-  `expire_time` int NULL DEFAULT 0 COMMENT '超时时间，单位为分钟',
+  `expire_time` int(11) NULL DEFAULT 0 COMMENT '超时时间，单位为分钟',
   PRIMARY KEY (`sessionId`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '在线用户记录' ROW_FORMAT = COMPACT;
 
@@ -20778,8 +20778,8 @@ CREATE TABLE `sys_user_online`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_user_post`;
 CREATE TABLE `sys_user_post`  (
-  `user_id` bigint NOT NULL COMMENT '用户ID',
-  `post_id` bigint NOT NULL COMMENT '岗位ID',
+  `user_id` bigint(20) NOT NULL COMMENT '用户ID',
+  `post_id` bigint(20) NOT NULL COMMENT '岗位ID',
   PRIMARY KEY (`user_id`, `post_id`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户与岗位关联表' ROW_FORMAT = COMPACT;
 
@@ -20806,8 +20806,8 @@ INSERT INTO `sys_user_post` VALUES (15, 4);
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_user_role`;
 CREATE TABLE `sys_user_role`  (
-  `user_id` bigint NOT NULL COMMENT '用户ID',
-  `role_id` bigint NOT NULL COMMENT '角色ID',
+  `user_id` bigint(20) NOT NULL COMMENT '用户ID',
+  `role_id` bigint(20) NOT NULL COMMENT '角色ID',
   PRIMARY KEY (`user_id`, `role_id`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户和角色关联表' ROW_FORMAT = COMPACT;
 
@@ -20841,7 +20841,7 @@ CREATE TABLE `sys_userloglevel`  (
   `No` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号',
   `Name` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `Sys_UserLogLevel_No`(`No` ASC) USING BTREE
+  INDEX `Sys_UserLogLevel_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '级别' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -20857,12 +20857,12 @@ CREATE TABLE `sys_userlogt`  (
   `EmpNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '用户账号',
   `EmpName` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '用户名',
   `RDT` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录日期',
-  `IP` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'IP',
+  `IP` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'IP',
   `Docs` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '说明',
-  `LogFlag` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型',
-  `LevelText` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '级别',
+  `LogFlag` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型',
+  `LevelText` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '级别',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Sys_UserLogT_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Sys_UserLogT_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '用户日志' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -20880,7 +20880,7 @@ CREATE TABLE `sys_userlogtype`  (
   `No` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号',
   `Name` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `Sys_UserLogType_No`(`No` ASC) USING BTREE
+  INDEX `Sys_UserLogType_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '类型' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -20893,7 +20893,7 @@ CREATE TABLE `sys_userlogtype`  (
 DROP TABLE IF EXISTS `sys_userregedit`;
 CREATE TABLE `sys_userregedit`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
-  `CfgKey` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
+  `CfgKey` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `EnsName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单ID',
   `AttrKey` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '字段',
   `FK_Emp` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '人员',
@@ -20901,7 +20901,7 @@ CREATE TABLE `sys_userregedit`  (
   `EmpNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '工作人员',
   `Attrs` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '属性s',
   `FrmID` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '实体',
-  `LB` int NULL DEFAULT 0 COMMENT '类别',
+  `LB` int(11) NULL DEFAULT 0 COMMENT '类别',
   `CurValue` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '文本',
   `GenerSQL` varchar(2000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'GenerSQL',
   `Paras` varchar(2000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'Paras',
@@ -20910,7 +20910,7 @@ CREATE TABLE `sys_userregedit`  (
   `OrderWay` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'OrderWay',
   `SearchKey` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'SearchKey',
   `MVals` varchar(2000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'MVals',
-  `IsPic` int NULL DEFAULT 0 COMMENT '是否图片',
+  `IsPic` int(11) NULL DEFAULT 0 COMMENT '是否图片',
   `DTFrom` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '查询时间从',
   `DTTo` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '到',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'OrgNo',
@@ -20918,7 +20918,7 @@ CREATE TABLE `sys_userregedit`  (
   `BigDocs` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `DTSearchKey` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'null' COMMENT '日期字段查询',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `Sys_UserRegedit_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `Sys_UserRegedit_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '用户注册表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -21087,8 +21087,8 @@ INSERT INTO `sys_userregedit` VALUES ('zhoutianjiao_Menus', 'Menus', NULL, NULL,
 DROP TABLE IF EXISTS `sys_wfsealdata`;
 CREATE TABLE `sys_wfsealdata`  (
   `MyPK` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK - 主键',
-  `OID` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'OID',
-  `FK_Node` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'FK_Node',
+  `OID` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'OID',
+  `FK_Node` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'FK_Node',
   `FK_MapData` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'FK_MapData',
   `SealData` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'SealData',
   `RDT` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录日期',
@@ -21106,19 +21106,19 @@ DROP TABLE IF EXISTS `ta_node`;
 CREATE TABLE `ta_node`  (
   `No` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号',
   `ParentNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父节点No',
-  `Name` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
-  `TemplateNo` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '模板编号',
-  `DWayFZR` int NULL DEFAULT 0 COMMENT '负责人生成方式',
+  `Name` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
+  `TemplateNo` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '模板编号',
+  `DWayFZR` int(11) NULL DEFAULT 0 COMMENT '负责人生成方式',
   `FZRDeptNos` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '岗位编号',
   `FZRStaNos` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '岗位编号',
   `FZREmpNos` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '人员编号',
-  `DWayXieZhu` int NULL DEFAULT 0 COMMENT '协助人员生成方式',
+  `DWayXieZhu` int(11) NULL DEFAULT 0 COMMENT '协助人员生成方式',
   `StaNos` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '岗位编号',
   `DeptNos` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '部门编号',
   `EmpNos` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '人员编号',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `TA_Node_No`(`No` ASC) USING BTREE
+  INDEX `TA_Node_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '模板节点' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -21133,19 +21133,19 @@ CREATE TABLE `ta_project`  (
   `No` varchar(5) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号',
   `Name` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   `PrjDesc` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '内容描述',
-  `PrjSta` int NULL DEFAULT 0 COMMENT '状态',
-  `PRI` int NULL DEFAULT 0 COMMENT '优先级',
-  `WCL` int NULL DEFAULT 0 COMMENT '完成率',
+  `PrjSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `PRI` int(11) NULL DEFAULT 0 COMMENT '优先级',
+  `WCL` int(11) NULL DEFAULT 0 COMMENT '完成率',
   `Msg` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '消息',
   `StarterNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
   `StarterName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起日期',
   `TemplateNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '模板编号',
   `TemplateName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '模板名称',
-  `NumTasks` int NULL DEFAULT 0 COMMENT '任务数',
-  `NumComplete` int NULL DEFAULT 0 COMMENT '已完成',
+  `NumTasks` int(11) NULL DEFAULT 0 COMMENT '任务数',
+  `NumComplete` int(11) NULL DEFAULT 0 COMMENT '已完成',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `TA_Project_No`(`No` ASC) USING BTREE
+  INDEX `TA_Project_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '項目' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -21159,13 +21159,13 @@ DROP TABLE IF EXISTS `ta_sort`;
 CREATE TABLE `ta_sort`  (
   `No` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号',
   `ParentNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父节点No',
-  `Name` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
-  `ShortName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '简称',
+  `Name` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
+  `ShortName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '简称',
   `OrgNo` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '组织编号(0为系统组织)',
   `Domain` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '域/系统编号',
-  `Idx` int NULL DEFAULT 0 COMMENT '目录显示顺序(发起列表)',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT '目录显示顺序(发起列表)',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `TA_Sort_No`(`No` ASC) USING BTREE
+  INDEX `TA_Sort_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '流程类别' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -21177,29 +21177,29 @@ CREATE TABLE `ta_sort`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `ta_task`;
 CREATE TABLE `ta_task`  (
-  `OID` int NOT NULL AUTO_INCREMENT COMMENT '工作ID',
+  `OID` int(11) NOT NULL AUTO_INCREMENT COMMENT '工作ID',
   `Title` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `EmpNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '负责人',
   `EmpName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
-  `TaskSta` int NULL DEFAULT 0 COMMENT 'Task状态',
-  `IsRead` int NULL DEFAULT 0 COMMENT '是否读取?',
+  `TaskSta` int(11) NULL DEFAULT 0 COMMENT 'Task状态',
+  `IsRead` int(11) NULL DEFAULT 0 COMMENT '是否读取?',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '下达日期',
   `ADT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '活动日期',
   `NowMsg` varchar(600) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '即时消息',
-  `PTaskID` int NULL DEFAULT 0 COMMENT '父节点ID',
+  `PTaskID` int(11) NULL DEFAULT 0 COMMENT '父节点ID',
   `SenderNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '分配人',
   `SenderName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '分配人',
   `PrjNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
   `PrjName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   `StarterNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人编号',
   `StarterName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人名称',
-  `PrjSta` int NULL DEFAULT 0 COMMENT '状态',
-  `PRI` int NULL DEFAULT 0 COMMENT '优先级',
-  `WCL` int NULL DEFAULT 0 COMMENT '完成率',
+  `PrjSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `PRI` int(11) NULL DEFAULT 0 COMMENT '优先级',
+  `WCL` int(11) NULL DEFAULT 0 COMMENT '完成率',
   `NodeNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '节点编号',
   `NodeName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '节点名称',
   PRIMARY KEY (`OID`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '任务' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '任务' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of ta_task
@@ -21214,14 +21214,14 @@ CREATE TABLE `ta_template`  (
   `Name` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   `TaskModel` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '模式',
   `PrjDesc` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '项目描述',
-  `PrjSta` int NULL DEFAULT 0 COMMENT '状态',
-  `PRI` int NULL DEFAULT 0 COMMENT '优先级',
-  `WCL` int NULL DEFAULT 0 COMMENT '完成率',
+  `PrjSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `PRI` int(11) NULL DEFAULT 0 COMMENT '优先级',
+  `WCL` int(11) NULL DEFAULT 0 COMMENT '完成率',
   `StarterNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
   `StarterName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起日期',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `TA_Template_No`(`No` ASC) USING BTREE
+  INDEX `TA_Template_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '項目' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -21234,7 +21234,7 @@ CREATE TABLE `ta_template`  (
 DROP TABLE IF EXISTS `ta_track`;
 CREATE TABLE `ta_track`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
-  `TaskID` int NULL DEFAULT 0 COMMENT 'TaskID',
+  `TaskID` int(11) NULL DEFAULT 0 COMMENT 'TaskID',
   `PrjNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
   `EmpNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '人员编号',
   `EmpName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '人员名称',
@@ -21244,11 +21244,11 @@ CREATE TABLE `ta_track`  (
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录日期',
   `RecNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人编号',
   `RecName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人名称',
-  `WCL` int NULL DEFAULT 0 COMMENT '完成率',
-  `UseHH` int NULL DEFAULT 0 COMMENT 'UseHH',
-  `UseMM` int NULL DEFAULT 0 COMMENT 'UseMM',
+  `WCL` int(11) NULL DEFAULT 0 COMMENT '完成率',
+  `UseHH` int(11) NULL DEFAULT 0 COMMENT 'UseHH',
+  `UseMM` int(11) NULL DEFAULT 0 COMMENT 'UseMM',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `TA_Track_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `TA_Track_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '轨迹' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -21261,12 +21261,12 @@ CREATE TABLE `ta_track`  (
 DROP TABLE IF EXISTS `ta_workerlist`;
 CREATE TABLE `ta_workerlist`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
-  `TaskID` int NULL DEFAULT 0 COMMENT '任务ID',
+  `TaskID` int(11) NULL DEFAULT 0 COMMENT '任务ID',
   `EmpNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '处理人',
   `EmpName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '处理人',
-  `IsPass` int NULL DEFAULT 0 COMMENT '是否完成?',
-  `IsRead` int NULL DEFAULT 0 COMMENT '是否读取?',
-  `WCL` int NULL DEFAULT 0 COMMENT '完成率',
+  `IsPass` int(11) NULL DEFAULT 0 COMMENT '是否完成?',
+  `IsRead` int(11) NULL DEFAULT 0 COMMENT '是否读取?',
+  `WCL` int(11) NULL DEFAULT 0 COMMENT '完成率',
   `TaskDoc` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '工作内容',
   `Title` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `TaskDesc` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '任务描述',
@@ -21274,14 +21274,14 @@ CREATE TABLE `ta_workerlist`  (
   `SenderName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人名称',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录日期',
   `ADT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '活动日期',
-  `PTaskID` int NULL DEFAULT 0 COMMENT 'P任务ID',
+  `PTaskID` int(11) NULL DEFAULT 0 COMMENT 'P任务ID',
   `PrjNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '项目编号',
   `PrjName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
   `StarterNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人编号',
   `StarterName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人名称',
-  `PRI` int NULL DEFAULT 0 COMMENT '优先级',
+  `PRI` int(11) NULL DEFAULT 0 COMMENT '优先级',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `TA_WorkerList_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `TA_WorkerList_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '工作人员' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -21293,7 +21293,7 @@ CREATE TABLE `ta_workerlist`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `test`;
 CREATE TABLE `test`  (
-  `OID` int NOT NULL
+  `OID` int(11) NOT NULL
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -21305,10 +21305,10 @@ CREATE TABLE `test`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `wf_accepterrole`;
 CREATE TABLE `wf_accepterrole`  (
-  `OID` int NOT NULL COMMENT 'OID',
-  `Name` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
+  `OID` int(11) NOT NULL COMMENT 'OID',
+  `Name` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FK_Node` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '节点',
-  `FK_Mode` int NULL DEFAULT 0 COMMENT '模式类型',
+  `FK_Mode` int(11) NULL DEFAULT 0 COMMENT '模式类型',
   `Tag0` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag0',
   `Tag1` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag1',
   `Tag2` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag2',
@@ -21316,7 +21316,7 @@ CREATE TABLE `wf_accepterrole`  (
   `Tag4` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag4',
   `Tag5` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag5',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `WF_AccepterRole_OID`(`OID` ASC) USING BTREE
+  INDEX `WF_AccepterRole_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '接受人规则' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -21331,15 +21331,15 @@ CREATE TABLE `wf_athunreadlog`  (
   `MyPK` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK - 主键',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '部门,外键:对应物理表:Port_Dept,表描述:部门',
   `Title` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
-  `WorkID` int NULL DEFAULT NULL COMMENT 'WorkID',
+  `WorkID` int(11) NULL DEFAULT NULL COMMENT 'WorkID',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `FK_Flow` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程,外键:对应物理表:WF_Flow,表描述:流程',
-  `FK_Node` int NULL DEFAULT NULL COMMENT '节点ID',
+  `FK_Node` int(11) NULL DEFAULT NULL COMMENT '节点ID',
   `NodeName` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '节点名称',
   `FK_Emp` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '人员',
   `FK_EmpDept` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '人员部门',
-  `FK_EmpDeptName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '人员名称',
+  `FK_EmpDeptName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '人员名称',
   `BeiZhu` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '内容',
   `SendDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '日期',
   PRIMARY KEY (`MyPK`) USING BTREE
@@ -21357,7 +21357,7 @@ CREATE TABLE `wf_auth`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
   `Auther` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '授权人编号',
   `AutherName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '授权人',
-  `AuthType` int NULL DEFAULT 0 COMMENT '类型(0=全部流程1=指定流程2=取消)',
+  `AuthType` int(11) NULL DEFAULT 0 COMMENT '类型(0=全部流程1=指定流程2=取消)',
   `AutherToEmpNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '授权给谁?',
   `AutherToEmpName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '授权给谁?',
   `FlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程编号',
@@ -21368,7 +21368,7 @@ CREATE TABLE `wf_auth`  (
   `Depts` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'null' COMMENT '部门',
   `DeptsT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'null' COMMENT 'Depts',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `WF_Auth_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `WF_Auth_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '授权' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -21382,12 +21382,12 @@ DROP TABLE IF EXISTS `wf_autorpt`;
 CREATE TABLE `wf_autorpt`  (
   `No` varchar(2) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号',
   `DTOfExe` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '最近执行时间',
-  `Name` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
-  `StartDT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间点',
+  `Name` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `StartDT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间点',
   `ToEmpOfSQLs` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '通知的人员SQL',
   `Dots` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '执行的时间点(系统写入)',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `WF_AutoRpt_No`(`No` ASC) USING BTREE
+  INDEX `WF_AutoRpt_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '自动报表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -21399,14 +21399,14 @@ CREATE TABLE `wf_autorpt`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `wf_autorptdtl`;
 CREATE TABLE `wf_autorptdtl`  (
-  `OID` int NOT NULL COMMENT 'OID',
+  `OID` int(11) NOT NULL COMMENT 'OID',
   `Name` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `SQLExp` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'SQL表达式(返回一个数字)',
   `UrlExp` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Url表达式',
   `BeiZhu` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '备注',
   `AutoRptNo` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '任务ID',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `WF_AutoRptDtl_OID`(`OID` ASC) USING BTREE
+  INDEX `WF_AutoRptDtl_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '自动报表-数据项' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -21419,8 +21419,8 @@ CREATE TABLE `wf_autorptdtl`  (
 DROP TABLE IF EXISTS `wf_bill`;
 CREATE TABLE `wf_bill`  (
   `MyPK` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK - 主键',
-  `WorkID` int NULL DEFAULT NULL COMMENT '工作ID',
-  `FID` int NULL DEFAULT NULL COMMENT 'FID',
+  `WorkID` int(11) NULL DEFAULT NULL COMMENT '工作ID',
+  `FID` int(11) NULL DEFAULT NULL COMMENT 'FID',
   `FK_Flow` varchar(4) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程',
   `FK_BillType` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据类型',
   `Title` varchar(900) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
@@ -21435,7 +21435,7 @@ CREATE TABLE `wf_bill`  (
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Emps',
   `FK_Node` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '节点',
   `FK_Bill` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'FK_Bill',
-  `MyNum` int NULL DEFAULT NULL COMMENT '个数',
+  `MyNum` int(11) NULL DEFAULT NULL COMMENT '个数',
   PRIMARY KEY (`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '单据' ROW_FORMAT = COMPACT;
 
@@ -21449,15 +21449,15 @@ CREATE TABLE `wf_bill`  (
 DROP TABLE IF EXISTS `wf_billtemplate`;
 CREATE TABLE `wf_billtemplate`  (
   `No` varchar(6) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT 'No - 主键',
-  `Name` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
-  `TempFilePath` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '模板路径',
-  `NodeID` int NULL DEFAULT NULL COMMENT 'NodeID',
+  `Name` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
+  `TempFilePath` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '模板路径',
+  `NodeID` int(11) NULL DEFAULT NULL COMMENT 'NodeID',
   `FK_MapData` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单编号',
-  `BillFileType` int NULL DEFAULT NULL COMMENT '生成的文件类型,枚举类型:0 Word;1 PDF;2 Excel(未完成);3 Html(未完成);',
-  `BillOpenModel` int NULL DEFAULT NULL COMMENT '生成的文件打开方式,枚举类型:0 下载本地;1 在线WebOffice打开;',
-  `QRModel` int NULL DEFAULT NULL COMMENT '二维码生成方式,枚举类型:0 不生成;1 生成二维码;',
-  `TemplateFileModel` int NULL DEFAULT NULL COMMENT '模版模式,枚举类型:0 rtf模版;1 vsto模式的word模版;2 vsto模式的excel模版;',
-  `Idx` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Idx',
+  `BillFileType` int(11) NULL DEFAULT NULL COMMENT '生成的文件类型,枚举类型:0 Word;1 PDF;2 Excel(未完成);3 Html(未完成);',
+  `BillOpenModel` int(11) NULL DEFAULT NULL COMMENT '生成的文件打开方式,枚举类型:0 下载本地;1 在线WebOffice打开;',
+  `QRModel` int(11) NULL DEFAULT NULL COMMENT '二维码生成方式,枚举类型:0 不生成;1 生成二维码;',
+  `TemplateFileModel` int(11) NULL DEFAULT NULL COMMENT '模版模式,枚举类型:0 rtf模版;1 vsto模式的word模版;2 vsto模式的excel模版;',
+  `Idx` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Idx',
   `MyFrmID` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单编号',
   PRIMARY KEY (`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '单据模板' ROW_FORMAT = COMPACT;
@@ -21471,10 +21471,10 @@ CREATE TABLE `wf_billtemplate`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `wf_ccdept`;
 CREATE TABLE `wf_ccdept`  (
-  `FK_Node` int NOT NULL DEFAULT 0 COMMENT '节点',
+  `FK_Node` int(11) NOT NULL DEFAULT 0 COMMENT '节点',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '部门',
   PRIMARY KEY (`FK_Node`, `FK_Dept`) USING BTREE,
-  INDEX `WF_CCDeptID`(`FK_Node` ASC, `FK_Dept` ASC) USING BTREE
+  INDEX `WF_CCDeptID`(`FK_Node`, `FK_Dept`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '抄送部门' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
@@ -21501,10 +21501,10 @@ INSERT INTO `wf_ccdept` VALUES (2001, '1099');
 -- ----------------------------
 DROP TABLE IF EXISTS `wf_ccemp`;
 CREATE TABLE `wf_ccemp`  (
-  `FK_Node` int NOT NULL DEFAULT 0 COMMENT '节点',
+  `FK_Node` int(11) NOT NULL DEFAULT 0 COMMENT '节点',
   `FK_Emp` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '人员',
   PRIMARY KEY (`FK_Node`, `FK_Emp`) USING BTREE,
-  INDEX `WF_CCEmpID`(`FK_Node` ASC, `FK_Emp` ASC) USING BTREE
+  INDEX `WF_CCEmpID`(`FK_Node`, `FK_Emp`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '抄送人员' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
@@ -21518,22 +21518,22 @@ DROP TABLE IF EXISTS `wf_cclist`;
 CREATE TABLE `wf_cclist`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
   `Title` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
-  `Sta` int NULL DEFAULT 0 COMMENT '状态',
+  `Sta` int(11) NULL DEFAULT 0 COMMENT '状态',
   `FlowNo` varchar(5) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程编号',
-  `FlowName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
-  `NodeIDWork` int NULL DEFAULT 0 COMMENT '工作节点',
+  `FlowName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
+  `NodeIDWork` int(11) NULL DEFAULT 0 COMMENT '工作节点',
   `NodeName` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '工作节点名称',
-  `NodeIDCC` int NULL DEFAULT 0 COMMENT '抄送节点ID',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `NodeIDCC` int(11) NULL DEFAULT 0 COMMENT '抄送节点ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `CCTo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '抄送给',
   `CCToName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '抄送给(人员名称)',
   `DeptNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '被抄送人部门',
   `DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '被抄送人部门',
   `ReadDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '阅读时间',
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程WorkID',
-  `InEmpWorks` int NULL DEFAULT 0 COMMENT '是否加入待办列表',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程WorkID',
+  `InEmpWorks` int(11) NULL DEFAULT 0 COMMENT '是否加入待办列表',
   `RecEmpNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '抄送人员',
   `RecEmpName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '抄送人员',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '抄送日期',
@@ -21543,7 +21543,7 @@ CREATE TABLE `wf_cclist`  (
   `CDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FK_Flow` varchar(5) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '流程编号',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `WF_CCList_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `WF_CCList_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '抄送' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -21578,19 +21578,19 @@ INSERT INTO `wf_cclist` VALUES ('378_101_yuwen', '来自福惠的抄送', 0, '00
 DROP TABLE IF EXISTS `wf_ccrole`;
 CREATE TABLE `wf_ccrole`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
-  `NodeID` int NULL DEFAULT 0 COMMENT '节点',
+  `NodeID` int(11) NULL DEFAULT 0 COMMENT '节点',
   `FlowNo` varchar(10) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程编号',
-  `CCRoleExcType` int NULL DEFAULT 0 COMMENT '执行类型',
-  `CCStaWay` int NULL DEFAULT 0 COMMENT 'CCStaWay',
+  `CCRoleExcType` int(11) NULL DEFAULT 0 COMMENT '执行类型',
+  `CCStaWay` int(11) NULL DEFAULT 0 COMMENT 'CCStaWay',
   `EnIDs` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '执行内容1',
   `Tag2` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '执行内容2',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
   `DBSrc` varchar(10) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'DBSrc',
   `EnIDsT` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '执行内容1',
   `Tag2T` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'Tag2',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `WF_CCRole_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `WF_CCRole_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '抄送规则' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -21604,10 +21604,10 @@ INSERT INTO `wf_ccrole` VALUES ('63117-412911-101013', 106, '', 2, 0, '01,03,06'
 -- ----------------------------
 DROP TABLE IF EXISTS `wf_ccstation`;
 CREATE TABLE `wf_ccstation`  (
-  `FK_Node` int NOT NULL DEFAULT 0 COMMENT '节点',
+  `FK_Node` int(11) NOT NULL DEFAULT 0 COMMENT '节点',
   `FK_Station` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '工作角色',
   PRIMARY KEY (`FK_Node`, `FK_Station`) USING BTREE,
-  INDEX `WF_CCStationID`(`FK_Node` ASC, `FK_Station` ASC) USING BTREE
+  INDEX `WF_CCStationID`(`FK_Node`, `FK_Station`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '抄送角色' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
@@ -21620,37 +21620,37 @@ CREATE TABLE `wf_ccstation`  (
 DROP TABLE IF EXISTS `wf_ch`;
 CREATE TABLE `wf_ch`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `Title` varchar(900) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_Flow` varchar(900) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FK_FlowT` varchar(900) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `FK_Node` int NULL DEFAULT 0 COMMENT '节点',
-  `FK_NodeT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '节点名称',
-  `Sender` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发送人',
-  `SenderT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发送人名称',
+  `FK_Node` int(11) NULL DEFAULT 0 COMMENT '节点',
+  `FK_NodeT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '节点名称',
+  `Sender` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发送人',
+  `SenderT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发送人名称',
   `FK_Emp` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '当事人',
   `FK_EmpT` varchar(900) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `GroupEmps` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '相关当事人',
   `GroupEmpsNames` varchar(900) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '相关当事人名称',
-  `GroupEmpsNum` int NULL DEFAULT 1 COMMENT '相关当事人数量',
+  `GroupEmpsNum` int(11) NULL DEFAULT 1 COMMENT '相关当事人数量',
   `DTFrom` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '任务下达时间',
   `DTTo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '任务处理时间',
   `SDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '应完成日期',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FK_DeptT` varchar(900) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FK_NY` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `DTSWay` int NULL DEFAULT 0 COMMENT '考核方式',
+  `DTSWay` int(11) NULL DEFAULT 0 COMMENT '考核方式',
   `TimeLimit` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '规定限期',
   `OverMinutes` float NULL DEFAULT NULL COMMENT '逾期分钟',
   `UseDays` float NULL DEFAULT NULL COMMENT '实际使用天',
   `OverDays` float NULL DEFAULT NULL COMMENT '逾期天',
-  `CHSta` int NULL DEFAULT 0 COMMENT '状态',
-  `WeekNum` int NULL DEFAULT 0 COMMENT '第几周',
+  `CHSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `WeekNum` int(11) NULL DEFAULT 0 COMMENT '第几周',
   `Points` float NULL DEFAULT NULL COMMENT '总扣分',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '组织',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `WF_CH_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `WF_CH_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '时效考核' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -21666,8 +21666,8 @@ CREATE TABLE `wf_cheval`  (
   `Title` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FK_Flow` varchar(4) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程编号',
   `FlowName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程名称',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `FK_Node` int NULL DEFAULT 0 COMMENT '评价节点',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `FK_Node` int(11) NULL DEFAULT 0 COMMENT '评价节点',
   `NodeName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '停留节点',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '评价人',
   `RecName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '评价人名称',
@@ -21680,7 +21680,7 @@ CREATE TABLE `wf_cheval`  (
   `DeptName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '部门名称',
   `FK_NY` varchar(7) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '年月',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `WF_CHEval_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `WF_CHEval_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '工作质量评价' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -21692,21 +21692,21 @@ CREATE TABLE `wf_cheval`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `wf_chnode`;
 CREATE TABLE `wf_chnode`  (
-  `WorkID` int NULL DEFAULT 0 COMMENT 'WorkID',
-  `FK_Node` int NULL DEFAULT 0 COMMENT '节点',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT 'WorkID',
+  `FK_Node` int(11) NULL DEFAULT 0 COMMENT '节点',
   `NodeName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '节点名称',
   `FK_Emp` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '处理人',
-  `FK_EmpT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '处理人名称',
+  `FK_EmpT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '处理人名称',
   `StartDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '计划开始时间',
   `EndDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '计划结束时间',
-  `GT` int NULL DEFAULT 0 COMMENT '工天',
+  `GT` int(11) NULL DEFAULT 0 COMMENT '工天',
   `Scale` float NULL DEFAULT NULL COMMENT '阶段占比',
   `TotalScale` float NULL DEFAULT NULL COMMENT '总进度',
   `ChanZhi` float NULL DEFAULT NULL COMMENT '产值',
   `AtPara` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'AtPara',
   `MyPK` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT 'MyPK',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `WF_CHNode_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `WF_CHNode_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '节点时限' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -21721,15 +21721,15 @@ CREATE TABLE `wf_cond`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
   `RefPKVal` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `RefFlowNo` varchar(5) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程编号',
-  `FK_Node` int NULL DEFAULT 0 COMMENT '节点ID',
-  `CondType` int NULL DEFAULT 0 COMMENT '条件类型',
+  `FK_Node` int(11) NULL DEFAULT 0 COMMENT '节点ID',
+  `CondType` int(11) NULL DEFAULT 0 COMMENT '条件类型',
   `FK_Flow` varchar(10) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `SubFlowNo` varchar(5) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '子流程编号',
-  `ToNodeID` int NULL DEFAULT 0 COMMENT 'ToNodeID（对方向条件有效）',
-  `DataFrom` int NULL DEFAULT 0 COMMENT '条件数据来源',
+  `ToNodeID` int(11) NULL DEFAULT 0 COMMENT 'ToNodeID（对方向条件有效）',
+  `DataFrom` int(11) NULL DEFAULT 0 COMMENT '条件数据来源',
   `DataFromText` varchar(80) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `FK_Attr` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `AttrKey` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
+  `FK_Attr` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
+  `AttrKey` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `AttrName` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '中文名称',
   `FK_Operator` varchar(60) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '运算符号',
   `OperatorValue` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '要运算的值',
@@ -21737,17 +21737,17 @@ CREATE TABLE `wf_cond`  (
   `Note` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '备注',
   `FK_DBSrc` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'SQL的数据来源',
   `AtPara` varchar(2000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'AtPara',
-  `Idx` int NULL DEFAULT 0 COMMENT '优先级',
-  `JSFX` int NULL DEFAULT 0 COMMENT '计算方向',
-  `FrmID` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `FrmName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `SpecOperWay` int NULL DEFAULT 0 COMMENT '指定人员方式',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT '优先级',
+  `JSFX` int(11) NULL DEFAULT 0 COMMENT '计算方向',
+  `FrmID` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
+  `FrmName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
+  `SpecOperWay` int(11) NULL DEFAULT 0 COMMENT '指定人员方式',
   `SpecOperPara` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `Tag1` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag1',
   `ToNodeName` varchar(80) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '到节点',
-  `FK_OperatorT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '=' COMMENT '操作符',
+  `FK_OperatorT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '=' COMMENT '操作符',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `WF_Cond_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `WF_Cond_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '条件' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -21776,7 +21776,7 @@ CREATE TABLE `wf_deptflowsearch`  (
   `FK_Flow` varchar(4) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程编号',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '部门编号',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `WF_DeptFlowSearch_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `WF_DeptFlowSearch_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '流程部门数据查询权限' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -21790,18 +21790,18 @@ DROP TABLE IF EXISTS `wf_direction`;
 CREATE TABLE `wf_direction`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
   `FK_Flow` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `Node` int NULL DEFAULT 0 COMMENT '从节点',
-  `ToNode` int NULL DEFAULT 0 COMMENT '到节点',
+  `Node` int(11) NULL DEFAULT 0 COMMENT '从节点',
+  `ToNode` int(11) NULL DEFAULT 0 COMMENT '到节点',
   `ToNodeName` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到达节点名称',
-  `GateWay` int NULL DEFAULT 0 COMMENT '网关显示?',
-  `NodeType` int NULL DEFAULT 0 COMMENT 'ToNode类型0=工作,1=路由,2=抄送,3=子流程,4=结束',
+  `GateWay` int(11) NULL DEFAULT 0 COMMENT '网关显示?',
+  `NodeType` int(11) NULL DEFAULT 0 COMMENT 'ToNode类型0=工作,1=路由,2=抄送,3=子流程,4=结束',
   `Vertices` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '路径数据',
   `Des` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '描述',
-  `Idx` int NULL DEFAULT 0 COMMENT '计算优先级顺序',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT '计算优先级顺序',
   `FromPort` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '出发点连接桩位置',
   `ToPort` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '到达点连接桩位置',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `WF_Direction_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `WF_Direction_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '节点方向信息' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -21913,10 +21913,10 @@ INSERT INTO `wf_direction` VALUES ('051_5103_5104', '051', 5103, 5104, 'New Node
 -- ----------------------------
 DROP TABLE IF EXISTS `wf_directionstation`;
 CREATE TABLE `wf_directionstation`  (
-  `FK_Direction` int NOT NULL DEFAULT 0 COMMENT '节点',
+  `FK_Direction` int(11) NOT NULL DEFAULT 0 COMMENT '节点',
   `FK_Station` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '工作角色',
   PRIMARY KEY (`FK_Direction`, `FK_Station`) USING BTREE,
-  INDEX `WF_DirectionStationID`(`FK_Direction` ASC, `FK_Station` ASC) USING BTREE
+  INDEX `WF_DirectionStationID`(`FK_Direction`, `FK_Station`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '节点角色' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -21929,12 +21929,12 @@ CREATE TABLE `wf_directionstation`  (
 DROP TABLE IF EXISTS `wf_doctemplate`;
 CREATE TABLE `wf_doctemplate`  (
   `No` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT 'No',
-  `Name` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
-  `FilePath` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '模板路径',
-  `FK_Node` int NULL DEFAULT 0 COMMENT '节点ID',
+  `Name` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
+  `FilePath` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '模板路径',
+  `FK_Node` int(11) NULL DEFAULT 0 COMMENT '节点ID',
   `FK_Flow` varchar(4) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程编号',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `WF_DocTemplate_No`(`No` ASC) USING BTREE
+  INDEX `WF_DocTemplate_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '公文模板' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -21948,26 +21948,26 @@ DROP TABLE IF EXISTS `wf_emp`;
 CREATE TABLE `wf_emp`  (
   `No` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT 'No',
   `Name` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Name',
-  `UseSta` int NULL DEFAULT 1 COMMENT '用户状态0禁用,1正常.',
+  `UseSta` int(11) NULL DEFAULT 1 COMMENT '用户状态0禁用,1正常.',
   `Tel` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tel',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'FK_Dept',
   `Stas` varchar(3000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '角色s',
   `Depts` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '部门s',
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `OrgNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'OrgNo',
-  `SPass` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '图片签名密码',
+  `SPass` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '图片签名密码',
   `Author` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '授权人',
   `AuthorDate` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '授权日期',
   `Token` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Token',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'AtPara',
   `StartFlows` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '可以发起的流程',
   `Email` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '邮件',
-  `FrmStyle` int NULL DEFAULT 0 COMMENT '表单风格',
+  `FrmStyle` int(11) NULL DEFAULT 0 COMMENT '表单风格',
   `SysLang` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'CH' COMMENT '系统语言',
-  `SysLangT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'CH' COMMENT '系统语言',
+  `SysLangT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'CH' COMMENT '系统语言',
   `UserID` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'UserID',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `WF_Emp_No`(`No` ASC) USING BTREE
+  INDEX `WF_Emp_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '操作员' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -21992,17 +21992,17 @@ INSERT INTO `wf_emp` VALUES ('zhoutianjiao', '周天娇', 1, NULL, NULL, NULL, N
 -- ----------------------------
 DROP TABLE IF EXISTS `wf_findworkerrole`;
 CREATE TABLE `wf_findworkerrole`  (
-  `OID` int NOT NULL COMMENT 'OID',
-  `Name` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Name',
-  `FK_Node` int NULL DEFAULT 0 COMMENT '节点ID',
-  `SortVal0` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'SortVal0',
-  `SortText0` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'SortText0',
-  `SortVal1` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'SortVal1',
-  `SortText1` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'SortText1',
-  `SortVal2` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'SortText2',
-  `SortText2` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'SortText2',
-  `SortVal3` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'SortVal3',
-  `SortText3` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'SortText3',
+  `OID` int(11) NOT NULL COMMENT 'OID',
+  `Name` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Name',
+  `FK_Node` int(11) NULL DEFAULT 0 COMMENT '节点ID',
+  `SortVal0` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'SortVal0',
+  `SortText0` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'SortText0',
+  `SortVal1` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'SortVal1',
+  `SortText1` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'SortText1',
+  `SortVal2` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'SortText2',
+  `SortText2` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'SortText2',
+  `SortVal3` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'SortVal3',
+  `SortText3` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'SortText3',
   `TagVal0` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'TagVal0',
   `TagVal1` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'TagVal1',
   `TagVal2` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'TagVal2',
@@ -22011,10 +22011,10 @@ CREATE TABLE `wf_findworkerrole`  (
   `TagText1` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'TagText1',
   `TagText2` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'TagText2',
   `TagText3` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'TagText3',
-  `IsEnable` int NULL DEFAULT 1 COMMENT '是否可用',
-  `Idx` int NULL DEFAULT 0 COMMENT 'IDX',
+  `IsEnable` int(11) NULL DEFAULT 1 COMMENT '是否可用',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'IDX',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `WF_FindWorkerRole_OID`(`OID` ASC) USING BTREE
+  INDEX `WF_FindWorkerRole_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '找人规则' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
@@ -22026,78 +22026,78 @@ CREATE TABLE `wf_findworkerrole`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `wf_flow`;
 CREATE TABLE `wf_flow`  (
-  `No` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
+  `No` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
   `FK_FlowSort` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `FK_FlowSortText` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类别',
+  `FK_FlowSortText` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类别',
   `Name` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FlowMark` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程标记',
   `FlowEventEntity` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程事件实体',
   `TitleRole` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题生成规则',
   `TitleRoleNodes` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '生成标题的节点',
-  `IsCanStart` int NULL DEFAULT 1 COMMENT '可以独立启动否？(独立启动的流程可以显示在发起流程列表里)',
-  `IsFullSA` int NULL DEFAULT 0 COMMENT '是否自动计算未来的处理人？',
-  `GuestFlowRole` int NULL DEFAULT 0 COMMENT '外部用户参与流程规则',
-  `Draft` int NULL DEFAULT 0 COMMENT '草稿规则',
+  `IsCanStart` int(11) NULL DEFAULT 1 COMMENT '可以独立启动否？(独立启动的流程可以显示在发起流程列表里)',
+  `IsFullSA` int(11) NULL DEFAULT 0 COMMENT '是否自动计算未来的处理人？',
+  `GuestFlowRole` int(11) NULL DEFAULT 0 COMMENT '外部用户参与流程规则',
+  `Draft` int(11) NULL DEFAULT 0 COMMENT '草稿规则',
   `SysType` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '系统类型',
   `Tester` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起测试人',
-  `ChartType` int NULL DEFAULT 1 COMMENT '节点图形类型',
-  `Idx` int NULL DEFAULT 0 COMMENT '显示顺序号(在发起列表中)',
+  `ChartType` int(11) NULL DEFAULT 1 COMMENT '节点图形类型',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT '显示顺序号(在发起列表中)',
   `CreateDate` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建日期',
   `Creater` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `IsBatchStart` int NULL DEFAULT 0 COMMENT '是否可以批量发起流程？(如果是就要设置发起的需要填写的字段,多个用逗号分开)',
-  `BatchStartFields` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `IsResetData` int NULL DEFAULT 0 COMMENT '是否启用开始节点数据重置按钮？已经取消)',
-  `IsLoadPriData` int NULL DEFAULT 0 COMMENT '是否自动装载上一笔数据？',
-  `IsDBTemplate` int NULL DEFAULT 1 COMMENT '是否启用数据模版？',
-  `IsStartInMobile` int NULL DEFAULT 1 COMMENT '是否可以在手机里启用？(如果发起表单特别复杂就不要在手机里启用了)',
-  `IsMD5` int NULL DEFAULT 0 COMMENT '是否是数据防止篡改(MD5数据加密防篡改)',
-  `IsJM` int NULL DEFAULT 0 COMMENT '是否是数据加密流程(把所有字段加密存储)',
-  `IsEnableDBVer` int NULL DEFAULT 0 COMMENT '是否是启用数据版本控制',
+  `IsBatchStart` int(11) NULL DEFAULT 0 COMMENT '是否可以批量发起流程？(如果是就要设置发起的需要填写的字段,多个用逗号分开)',
+  `BatchStartFields` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
+  `IsResetData` int(11) NULL DEFAULT 0 COMMENT '是否启用开始节点数据重置按钮？已经取消)',
+  `IsLoadPriData` int(11) NULL DEFAULT 0 COMMENT '是否自动装载上一笔数据？',
+  `IsDBTemplate` int(11) NULL DEFAULT 1 COMMENT '是否启用数据模版？',
+  `IsStartInMobile` int(11) NULL DEFAULT 1 COMMENT '是否可以在手机里启用？(如果发起表单特别复杂就不要在手机里启用了)',
+  `IsMD5` int(11) NULL DEFAULT 0 COMMENT '是否是数据防止篡改(MD5数据加密防篡改)',
+  `IsJM` int(11) NULL DEFAULT 0 COMMENT '是否是数据加密流程(把所有字段加密存储)',
+  `IsEnableDBVer` int(11) NULL DEFAULT 0 COMMENT '是否是启用数据版本控制',
   `PTable` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程数据存储表',
   `BillNoFormat` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号格式',
   `BuessFields` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关键业务字段',
   `AdvEmps` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '高级查询人员',
-  `IsTruckEnable` int NULL DEFAULT 1 COMMENT '是否显示轨迹图',
-  `IsTimeBaseEnable` int NULL DEFAULT 1 COMMENT '是否显示时间轴',
-  `IsTableEnable` int NULL DEFAULT 1 COMMENT '是否显示时间表',
-  `SubFlowShowType` int NULL DEFAULT 0 COMMENT '子流程轨迹图显示模式',
-  `TrackOrderBy` int NULL DEFAULT 0 COMMENT '排序方式',
-  `FlowRunWay` int NULL DEFAULT 0 COMMENT '运行方式',
-  `WorkModel` int NULL DEFAULT 0 COMMENT 'WorkModel',
+  `IsTruckEnable` int(11) NULL DEFAULT 1 COMMENT '是否显示轨迹图',
+  `IsTimeBaseEnable` int(11) NULL DEFAULT 1 COMMENT '是否显示时间轴',
+  `IsTableEnable` int(11) NULL DEFAULT 1 COMMENT '是否显示时间表',
+  `SubFlowShowType` int(11) NULL DEFAULT 0 COMMENT '子流程轨迹图显示模式',
+  `TrackOrderBy` int(11) NULL DEFAULT 0 COMMENT '排序方式',
+  `FlowRunWay` int(11) NULL DEFAULT 0 COMMENT '运行方式',
+  `WorkModel` int(11) NULL DEFAULT 0 COMMENT 'WorkModel',
   `RunObj` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '运行内容',
   `Note` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '备注',
   `RunSQL` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '流程结束执行后执行的SQL',
-  `NumOfBill` int NULL DEFAULT 0 COMMENT '是否有单据',
-  `NumOfDtl` int NULL DEFAULT 0 COMMENT 'NumOfDtl',
-  `FlowAppType` int NULL DEFAULT 0 COMMENT '流程类型',
-  `SDTOfFlowRole` int NULL DEFAULT 0 COMMENT '流程计划完成日期计算规则',
-  `SDTOfFlowRoleSQL` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '流程计划完成日期计算规则SQL',
+  `NumOfBill` int(11) NULL DEFAULT 0 COMMENT '是否有单据',
+  `NumOfDtl` int(11) NULL DEFAULT 0 COMMENT 'NumOfDtl',
+  `FlowAppType` int(11) NULL DEFAULT 0 COMMENT '流程类型',
+  `SDTOfFlowRole` int(11) NULL DEFAULT 0 COMMENT '流程计划完成日期计算规则',
+  `SDTOfFlowRoleSQL` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '流程计划完成日期计算规则SQL',
   `FrmUrl` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '表单Url',
-  `DRCtrlType` int NULL DEFAULT 0 COMMENT '部门查询权限控制方式',
-  `IsToParentNextNode` int NULL DEFAULT 0 COMMENT '子流程运行到该节点时，让父流程自动运行到下一步',
-  `StartLimitRole` int NULL DEFAULT 0 COMMENT '启动限制规则',
+  `DRCtrlType` int(11) NULL DEFAULT 0 COMMENT '部门查询权限控制方式',
+  `IsToParentNextNode` int(11) NULL DEFAULT 0 COMMENT '子流程运行到该节点时，让父流程自动运行到下一步',
+  `StartLimitRole` int(11) NULL DEFAULT 0 COMMENT '启动限制规则',
   `StartLimitPara` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '规则内容',
   `StartLimitAlert` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '限制提示',
-  `StartLimitWhen` int NULL DEFAULT 0 COMMENT '提示时间',
-  `StartGuideWay` int NULL DEFAULT 0 COMMENT '前置导航方式',
-  `StartGuideLink` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '右侧的连接',
-  `StartGuideLab` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '连接标签',
+  `StartLimitWhen` int(11) NULL DEFAULT 0 COMMENT '提示时间',
+  `StartGuideWay` int(11) NULL DEFAULT 0 COMMENT '前置导航方式',
+  `StartGuideLink` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '右侧的连接',
+  `StartGuideLab` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '连接标签',
   `StartGuidePara1` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '参数1',
   `StartGuidePara2` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '参数2',
   `StartGuidePara3` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '参数3',
   `Ver` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '版本号',
   `OrgNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'OrgNo',
-  `DevModelType` int NULL DEFAULT 0 COMMENT '设计模式',
+  `DevModelType` int(11) NULL DEFAULT 0 COMMENT '设计模式',
   `DevModelPara` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '设计模式参数',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
-  `DataDTSWay` int NULL DEFAULT 0 COMMENT '同步方式',
-  `DTSDBSrc` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '数据源',
-  `DTSBTable` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '业务表名',
+  `DataDTSWay` int(11) NULL DEFAULT 0 COMMENT '同步方式',
+  `DTSDBSrc` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '数据源',
+  `DTSBTable` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '业务表名',
   `DTSBTablePK` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '业务表主键',
   `DTSSpecNodes` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '同步字段',
-  `DTSTime` int NULL DEFAULT 0 COMMENT '执行同步时间点',
+  `DTSTime` int(11) NULL DEFAULT 0 COMMENT '执行同步时间点',
   `DTSFields` varchar(900) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '要同步的字段s,中间用逗号分开.',
-  `FlowDevModel` int NULL DEFAULT 0 COMMENT '设计模式',
+  `FlowDevModel` int(11) NULL DEFAULT 0 COMMENT '设计模式',
   `Icon` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `TestSysPara` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '流程系统参数',
   `TestFrmPara` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '表单填充数据',
@@ -22105,44 +22105,44 @@ CREATE TABLE `wf_flow`  (
   `MyFilePath` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'MyFilePath',
   `MyFileExt` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'MyFileExt',
   `WebPath` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'WebPath',
-  `MyFileH` int NULL DEFAULT 0 COMMENT 'MyFileH',
-  `MyFileW` int NULL DEFAULT 0 COMMENT 'MyFileW',
+  `MyFileH` int(11) NULL DEFAULT 0 COMMENT 'MyFileH',
+  `MyFileW` int(11) NULL DEFAULT 0 COMMENT 'MyFileW',
   `MyFileSize` float(11, 2) NULL DEFAULT 0.00 COMMENT 'MyFileSize',
-  `PStarter` int NULL DEFAULT 1 COMMENT '发起人可看(必选)',
-  `PWorker` int NULL DEFAULT 1 COMMENT '参与人可看(必选)',
-  `PCCer` int NULL DEFAULT 1 COMMENT '被抄送人可看(必选)',
-  `PAnyOne` int NULL DEFAULT 0 COMMENT '任何人可见',
-  `PMyDept` int NULL DEFAULT 1 COMMENT '本部门人可看',
-  `PPMyDept` int NULL DEFAULT 1 COMMENT '直属上级部门可看',
-  `PPDept` int NULL DEFAULT 1 COMMENT '上级部门可看',
-  `PSameDept` int NULL DEFAULT 1 COMMENT '平级部门可看',
-  `PSpecDept` int NULL DEFAULT 1 COMMENT '指定部门可看',
-  `PSpecDeptExt` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '部门编号',
-  `PSpecSta` int NULL DEFAULT 1 COMMENT '指定的角色可看',
-  `PSpecStaExt` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '角色编号',
-  `PSpecGroup` int NULL DEFAULT 1 COMMENT '指定的权限组可看',
-  `PSpecGroupExt` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '权限组',
-  `PSpecEmp` int NULL DEFAULT 1 COMMENT '指定的人员可看',
-  `PSpecEmpExt` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '指定的人员编号',
-  `MyDeptRole` int NULL DEFAULT 0 COMMENT '本部门发起的流程',
-  `ShareSln` int NULL DEFAULT NULL COMMENT '流程共享方案',
-  `FK_FlowSortT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '类别',
-  `DTSWay` int NULL DEFAULT 0 COMMENT 'DTSWay',
-  `BatchListCount` int NULL DEFAULT 0 COMMENT 'BatchListCount',
-  `DeadLineRole` int NULL DEFAULT 0 COMMENT 'DeadLineRole',
+  `PStarter` int(11) NULL DEFAULT 1 COMMENT '发起人可看(必选)',
+  `PWorker` int(11) NULL DEFAULT 1 COMMENT '参与人可看(必选)',
+  `PCCer` int(11) NULL DEFAULT 1 COMMENT '被抄送人可看(必选)',
+  `PAnyOne` int(11) NULL DEFAULT 0 COMMENT '任何人可见',
+  `PMyDept` int(11) NULL DEFAULT 1 COMMENT '本部门人可看',
+  `PPMyDept` int(11) NULL DEFAULT 1 COMMENT '直属上级部门可看',
+  `PPDept` int(11) NULL DEFAULT 1 COMMENT '上级部门可看',
+  `PSameDept` int(11) NULL DEFAULT 1 COMMENT '平级部门可看',
+  `PSpecDept` int(11) NULL DEFAULT 1 COMMENT '指定部门可看',
+  `PSpecDeptExt` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '部门编号',
+  `PSpecSta` int(11) NULL DEFAULT 1 COMMENT '指定的角色可看',
+  `PSpecStaExt` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '角色编号',
+  `PSpecGroup` int(11) NULL DEFAULT 1 COMMENT '指定的权限组可看',
+  `PSpecGroupExt` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '权限组',
+  `PSpecEmp` int(11) NULL DEFAULT 1 COMMENT '指定的人员可看',
+  `PSpecEmpExt` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '指定的人员编号',
+  `MyDeptRole` int(11) NULL DEFAULT 0 COMMENT '本部门发起的流程',
+  `ShareSln` int(11) NULL DEFAULT NULL COMMENT '流程共享方案',
+  `FK_FlowSortT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '类别',
+  `DTSWay` int(11) NULL DEFAULT 0 COMMENT 'DTSWay',
+  `BatchListCount` int(11) NULL DEFAULT 0 COMMENT 'BatchListCount',
+  `DeadLineRole` int(11) NULL DEFAULT 0 COMMENT 'DeadLineRole',
   `DesignTime` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `BuessPKFields` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '业务主键字段s',
-  `IsFrmEnable` int NULL DEFAULT 0 COMMENT '是否显示表单',
-  `IsOPEnable` int NULL DEFAULT 0 COMMENT '是否显示操作',
+  `IsFrmEnable` int(11) NULL DEFAULT 0 COMMENT '是否显示表单',
+  `IsOPEnable` int(11) NULL DEFAULT 0 COMMENT '是否显示操作',
   `Orgs` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '共享组织',
   `OrgsT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '组织名称',
-  `BuessFieldRole` int NULL DEFAULT 0 COMMENT '业务字段规则',
+  `BuessFieldRole` int(11) NULL DEFAULT 0 COMMENT '业务字段规则',
   `BuessFieldNames` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '名称',
-  `Days` int NULL DEFAULT 0 COMMENT '天数',
-  `Hours` int NULL DEFAULT 0 COMMENT '小时数',
-  `MM` int NULL DEFAULT 0 COMMENT '分钟数',
+  `Days` int(11) NULL DEFAULT 0 COMMENT '天数',
+  `Hours` int(11) NULL DEFAULT 0 COMMENT '小时数',
+  `MM` int(11) NULL DEFAULT 0 COMMENT '分钟数',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `WF_Flow_No`(`No` ASC) USING BTREE
+  INDEX `WF_Flow_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '流程模版' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -22195,7 +22195,7 @@ CREATE TABLE `wf_floworg`  (
   `FlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程',
   `OrgNo` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到组织',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `WF_FlowOrg_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `WF_FlowOrg_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '流程对应组织' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -22209,42 +22209,43 @@ DROP TABLE IF EXISTS `wf_flowsort`;
 CREATE TABLE `wf_flowsort`  (
   `No` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号',
   `ParentNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父节点No',
-  `Name` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
-  `ShortName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '简称',
+  `Name` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
+  `ShortName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '简称',
   `OrgNo` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '组织编号(0为系统组织)',
   `Domain` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '域/系统编号',
-  `Idx` int NULL DEFAULT 0 COMMENT '目录显示顺序(发起列表)',
-  `WebHost` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '系统根路径',
-  `TokenPiv` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '系统私钥',
-  `TokenPublie` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '系统公钥',
-  `CallBack` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '系统回调审批态的url全路径',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT '目录显示顺序(发起列表)',
+  `WebHost` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '系统根路径',
+  `TokenPiv` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '系统私钥',
+  `TokenPublie` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '系统公钥',
+  `CallBack` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '系统回调审批态的url全路径',
   `RequestMethod` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'POST' COMMENT '请求模式',
-  `RequestMethodT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'POST' COMMENT '请求模式',
+  `RequestMethodT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'POST' COMMENT '请求模式',
   `ParaDTModel` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '1' COMMENT '数据格式',
-  `ParaDTModelT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '1' COMMENT '数据格式',
-  `CallMaxNum` int NULL DEFAULT 5 COMMENT '最大回调次数',
+  `ParaDTModelT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '1' COMMENT '数据格式',
+  `CallMaxNum` int(11) NULL DEFAULT 5 COMMENT '最大回调次数',
   `ApiParas` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数格式',
   `ApiNote` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '备注',
-  `DirType` int NULL DEFAULT NULL COMMENT '目录类型',
-  `MobileColorType` int NULL DEFAULT 0 COMMENT '移动端颜色类型',
+  `DirType` int(11) NULL DEFAULT NULL COMMENT '目录类型',
+  `MobileColorType` int(11) NULL DEFAULT 0 COMMENT '移动端颜色类型',
+  `DomainExt` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `WF_FlowSort_No`(`No` ASC) USING BTREE
+  INDEX `WF_FlowSort_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '流程类别' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of wf_flowsort
 -- ----------------------------
-INSERT INTO `wf_flowsort` VALUES ('1', '0', '流程树', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, NULL, NULL, NULL, 0);
-INSERT INTO `wf_flowsort` VALUES ('101', '1', '流程基础', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, '', '', 0, 0);
-INSERT INTO `wf_flowsort` VALUES ('102', '1', '父子流程', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, '', '', 0, 0);
-INSERT INTO `wf_flowsort` VALUES ('103', '1', '人力资源类', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, NULL, NULL, NULL, 0);
-INSERT INTO `wf_flowsort` VALUES ('10567-411113-115120', '1', '公文类流程', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, '', '', 0, 0);
-INSERT INTO `wf_flowsort` VALUES ('11291-421311-106312', '1', '分合流', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, '', '', 0, 0);
-INSERT INTO `wf_flowsort` VALUES ('117314-46141-8612', '1', '会签加签', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, '', '', 0, 0);
-INSERT INTO `wf_flowsort` VALUES ('133612-4330-92131', '1', '单元测试', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, '', '', 0, 0);
-INSERT INTO `wf_flowsort` VALUES ('3383-4371-11188', '1', '表单权限', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, '', '', 0, 0);
-INSERT INTO `wf_flowsort` VALUES ('61233-4111313-1115715', '1', 'ERP系统', '', '0', 'ERP', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, '', '', 1, 0);
-INSERT INTO `wf_flowsort` VALUES ('81057-4638-81540', '1', 'OA系统', 'OA系统', '0', 'OA', 0, 'http:/xxxx:9090/', 'xxx', 'xxx', 'xxx', 'POST', 'POST', '1', '1', 5, 'xxx', '', 1, 0);
+INSERT INTO `wf_flowsort` VALUES ('1', '0', '流程树', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, NULL, NULL, NULL, 0, NULL);
+INSERT INTO `wf_flowsort` VALUES ('101', '1', '流程基础', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, '', '', 0, 0, NULL);
+INSERT INTO `wf_flowsort` VALUES ('102', '1', '父子流程', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, '', '', 0, 0, NULL);
+INSERT INTO `wf_flowsort` VALUES ('103', '1', '人力资源类', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, NULL, NULL, NULL, 0, NULL);
+INSERT INTO `wf_flowsort` VALUES ('10567-411113-115120', '1', '公文类流程', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, '', '', 0, 0, NULL);
+INSERT INTO `wf_flowsort` VALUES ('11291-421311-106312', '1', '分合流', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, '', '', 0, 0, NULL);
+INSERT INTO `wf_flowsort` VALUES ('117314-46141-8612', '1', '会签加签', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, '', '', 0, 0, NULL);
+INSERT INTO `wf_flowsort` VALUES ('133612-4330-92131', '1', '单元测试', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, '', '', 0, 0, NULL);
+INSERT INTO `wf_flowsort` VALUES ('3383-4371-11188', '1', '表单权限', '', '0', '', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, '', '', 0, 0, NULL);
+INSERT INTO `wf_flowsort` VALUES ('61233-4111313-1115715', '1', 'ERP系统', '', '0', 'ERP', 0, '', '', '', '', 'POST', 'POST', '1', '1', 5, '', '', 1, 0, NULL);
+INSERT INTO `wf_flowsort` VALUES ('81057-4638-81540', '1', 'OA系统', 'OA系统', '0', 'OA', 0, 'http:/xxxx:9090/', 'xxx', 'xxx', 'xxx', 'POST', 'POST', '1', '1', 5, 'xxx', '', 1, 0, NULL);
 
 -- ----------------------------
 -- Table structure for wf_flowtab
@@ -22255,14 +22256,14 @@ CREATE TABLE `wf_flowtab`  (
   `Name` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标签',
   `FK_Flow` varchar(4) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程编号',
   `Mark` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标记',
-  `Tip` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tip',
-  `IsEnable` int NULL DEFAULT 1 COMMENT 'IsEnable',
+  `Tip` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tip',
+  `IsEnable` int(11) NULL DEFAULT 1 COMMENT 'IsEnable',
   `UrlExt` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'url链接',
   `Icon` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Icon',
   `OrgNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'OrgNo',
-  `Idx` int NULL DEFAULT 0 COMMENT 'Idx',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT 'Idx',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `WF_FlowTab_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `WF_FlowTab_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '流程功能' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
@@ -22276,35 +22277,35 @@ DROP TABLE IF EXISTS `wf_frmnode`;
 CREATE TABLE `wf_frmnode`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
   `FK_Frm` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `FK_Node` int NULL DEFAULT 0 COMMENT '节点ID',
-  `IsPrint` int NULL DEFAULT 0 COMMENT '是否可以打印',
-  `IsEnableLoadData` int NULL DEFAULT 0 COMMENT '是否启用装载填充事件',
-  `IsCloseEtcFrm` int NULL DEFAULT 0 COMMENT '打开时是否关闭其它的页面？',
-  `WhoIsPK` int NULL DEFAULT 0 COMMENT '谁是主键?',
-  `FrmSln` int NULL DEFAULT 0 COMMENT '控制方案',
+  `FK_Node` int(11) NULL DEFAULT 0 COMMENT '节点ID',
+  `IsPrint` int(11) NULL DEFAULT 0 COMMENT '是否可以打印',
+  `IsEnableLoadData` int(11) NULL DEFAULT 0 COMMENT '是否启用装载填充事件',
+  `IsCloseEtcFrm` int(11) NULL DEFAULT 0 COMMENT '打开时是否关闭其它的页面？',
+  `WhoIsPK` int(11) NULL DEFAULT 0 COMMENT '谁是主键?',
+  `FrmSln` int(11) NULL DEFAULT 0 COMMENT '控制方案',
   `BillNoField` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号对应字段',
-  `BillNoFieldText` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号对应字段',
+  `BillNoFieldText` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号对应字段',
   `FrmNameShow` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单显示名字',
-  `Is1ToN` int NULL DEFAULT 0 COMMENT '是否1变N？(分流节点有效)',
+  `Is1ToN` int(11) NULL DEFAULT 0 COMMENT '是否1变N？(分流节点有效)',
   `HuiZong` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '汇总的数据表名',
   `TempleteFile` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '模版文件',
-  `Idx` int NULL DEFAULT 0 COMMENT '顺序号',
-  `IsEnableFWC` int NULL DEFAULT 0 COMMENT '是否启用审核组件?',
-  `IsEnableSF` int NULL DEFAULT 0 COMMENT '是否启用父子流程组件?',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT '顺序号',
+  `IsEnableFWC` int(11) NULL DEFAULT 0 COMMENT '是否启用审核组件?',
+  `IsEnableSF` int(11) NULL DEFAULT 0 COMMENT '是否启用父子流程组件?',
   `CheckField` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '签批字段',
-  `CheckFieldText` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '签批字段',
-  `FrmEnableRole` int NULL DEFAULT 0 COMMENT '启用规则',
+  `CheckFieldText` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '签批字段',
+  `FrmEnableRole` int(11) NULL DEFAULT 0 COMMENT '启用规则',
   `FrmEnableExp` varchar(900) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '启用的表达式',
   `FK_Flow` varchar(10) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FrmType` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '表单类型',
-  `IsDefaultOpen` int NULL DEFAULT 0 COMMENT '是否默认打开',
-  `IsEnable` int NULL DEFAULT 1 COMMENT '是否显示',
-  `BillNoFieldT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '单据编号对应字段',
-  `CheckFieldT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '签批字段',
-  `SFSta` int NULL DEFAULT 0 COMMENT '父子流程组件状态',
+  `IsDefaultOpen` int(11) NULL DEFAULT 0 COMMENT '是否默认打开',
+  `IsEnable` int(11) NULL DEFAULT 1 COMMENT '是否显示',
+  `BillNoFieldT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '单据编号对应字段',
+  `CheckFieldT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '签批字段',
+  `SFSta` int(11) NULL DEFAULT 0 COMMENT '父子流程组件状态',
   `AtPara` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'AtPara',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `WF_FrmNode_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `WF_FrmNode_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '节点表单' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -22397,14 +22398,14 @@ INSERT INTO `wf_frmnode` VALUES ('ND901_902_009', 'ND901', 902, 0, 0, 0, 0, 1, '
 DROP TABLE IF EXISTS `wf_frmnodefieldremove`;
 CREATE TABLE `wf_frmnodefieldremove`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
-  `FrmID` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单ID',
-  `NodeID` int NULL DEFAULT 0 COMMENT '节点编号',
+  `FrmID` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单ID',
+  `NodeID` int(11) NULL DEFAULT 0 COMMENT '节点编号',
   `FlowNo` varchar(10) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程编号',
   `Fields` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '字段',
   `ExpType` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表达式类型',
   `Exp` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表达式',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `WF_FrmNodeFieldRemove_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `WF_FrmNodeFieldRemove_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '表单节点排除规则' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -22420,7 +22421,7 @@ CREATE TABLE `wf_frmorg`  (
   `FrmID` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单',
   `OrgNo` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到组织',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `WF_FrmOrg_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `WF_FrmOrg_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '表单对应组织' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -22432,10 +22433,10 @@ CREATE TABLE `wf_frmorg`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `wf_generworkerlist`;
 CREATE TABLE `wf_generworkerlist`  (
-  `WorkID` int NOT NULL DEFAULT 0 COMMENT '工作ID',
+  `WorkID` int(11) NOT NULL DEFAULT 0 COMMENT '工作ID',
   `FK_Emp` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '人员',
-  `FK_Node` int NOT NULL DEFAULT 0 COMMENT '节点ID',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
+  `FK_Node` int(11) NOT NULL DEFAULT 0 COMMENT '节点ID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
   `EmpName` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '人员名称',
   `NodeName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '节点名称',
   `FK_Flow` varchar(5) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程',
@@ -22445,20 +22446,20 @@ CREATE TABLE `wf_generworkerlist`  (
   `DTOfWarning` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '警告日期',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录时间(接受工作日期)',
   `CDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '完成时间',
-  `IsEnable` int NULL DEFAULT 1 COMMENT '是否可用',
-  `IsRead` int NULL DEFAULT 0 COMMENT '是否读取',
-  `IsPass` int NULL DEFAULT 0 COMMENT '是否通过(对合流节点有效)',
-  `WhoExeIt` int NULL DEFAULT 0 COMMENT '谁执行它',
-  `Sender` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发送人',
-  `PRI` int NULL DEFAULT 1 COMMENT '优先级',
+  `IsEnable` int(11) NULL DEFAULT 1 COMMENT '是否可用',
+  `IsRead` int(11) NULL DEFAULT 0 COMMENT '是否读取',
+  `IsPass` int(11) NULL DEFAULT 0 COMMENT '是否通过(对合流节点有效)',
+  `WhoExeIt` int(11) NULL DEFAULT 0 COMMENT '谁执行它',
+  `Sender` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发送人',
+  `PRI` int(11) NULL DEFAULT 1 COMMENT '优先级',
   `DTOfHungup` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '挂起时间',
   `DTOfUnHungup` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '预计解除挂起时间',
   `GuestNo` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '外部用户编号',
   `GuestName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '外部用户名称',
-  `Idx` int NULL DEFAULT 1 COMMENT 'Idx',
+  `Idx` int(11) NULL DEFAULT 1 COMMENT 'Idx',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'AtPara',
   PRIMARY KEY (`WorkID`, `FK_Emp`, `FK_Node`) USING BTREE,
-  INDEX `WF_GenerWorkerlistID`(`WorkID` ASC, `FK_Emp` ASC, `FK_Node` ASC) USING BTREE
+  INDEX `WF_GenerWorkerlistID`(`WorkID`, `FK_Emp`, `FK_Node`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '工作者' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -22854,47 +22855,47 @@ INSERT INTO `wf_generworkerlist` VALUES (2030822686, 'admin', 5102, 0, '驰骋BM
 -- ----------------------------
 DROP TABLE IF EXISTS `wf_generworkflow`;
 CREATE TABLE `wf_generworkflow`  (
-  `WorkID` int NOT NULL DEFAULT 0 COMMENT 'WorkID',
-  `FID` int NULL DEFAULT 0 COMMENT '流程ID',
+  `WorkID` int(11) NOT NULL DEFAULT 0 COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT '流程ID',
   `FK_FlowSort` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `SysType` varchar(10) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '系统类别',
   `FK_Flow` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FlowName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程名称',
   `Title` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
-  `WFSta` int NULL DEFAULT 0 COMMENT '状态',
-  `WFState` int NULL DEFAULT 0 COMMENT '状态',
-  `Starter` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `StarterName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人名称',
-  `Sender` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发送人',
+  `WFSta` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `WFState` int(11) NULL DEFAULT 0 COMMENT '状态',
+  `Starter` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
+  `StarterName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人名称',
+  `Sender` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发送人',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录日期',
   `HungupTime` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '挂起日期',
   `SendDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程活动时间',
-  `FK_Node` int NULL DEFAULT 0 COMMENT '节点',
+  `FK_Node` int(11) NULL DEFAULT 0 COMMENT '节点',
   `NodeName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '节点名称',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '部门',
   `DeptName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '部门名称',
-  `PRI` int NULL DEFAULT 1 COMMENT '优先级',
+  `PRI` int(11) NULL DEFAULT 1 COMMENT '优先级',
   `SDTOfNode` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '节点应完成时间',
   `SDTOfFlow` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程应完成时间',
   `SDTOfFlowWarning` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程预警时间',
   `PFlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '父流程编号',
-  `PWorkID` int NULL DEFAULT 0 COMMENT '父流程ID',
-  `PNodeID` int NULL DEFAULT 0 COMMENT '父流程调用节点',
-  `PFID` int NULL DEFAULT 0 COMMENT '父流程调用的PFID',
+  `PWorkID` int(11) NULL DEFAULT 0 COMMENT '父流程ID',
+  `PNodeID` int(11) NULL DEFAULT 0 COMMENT '父流程调用节点',
+  `PFID` int(11) NULL DEFAULT 0 COMMENT '父流程调用的PFID',
   `PEmp` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '子流程的调用人',
   `GuestNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '客户编号',
   `GuestName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '客户名称',
   `BillNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '单据编号',
   `TodoEmps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '待办人员',
-  `TodoEmpsNum` int NULL DEFAULT 0 COMMENT '待办人员数量',
-  `TaskSta` int NULL DEFAULT 0 COMMENT '共享状态',
+  `TodoEmpsNum` int(11) NULL DEFAULT 0 COMMENT '待办人员数量',
+  `TaskSta` int(11) NULL DEFAULT 0 COMMENT '共享状态',
   `AtPara` varchar(2000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参数',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参与人',
   `GUID` varchar(36) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'GUID',
   `FK_NY` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `WeekNum` int NULL DEFAULT 0 COMMENT '周次',
-  `TSpan` int NULL DEFAULT 0 COMMENT '时间间隔',
-  `TodoSta` int NULL DEFAULT 0 COMMENT '待办状态',
+  `WeekNum` int(11) NULL DEFAULT 0 COMMENT '周次',
+  `TSpan` int(11) NULL DEFAULT 0 COMMENT '时间间隔',
+  `TodoSta` int(11) NULL DEFAULT 0 COMMENT '待办状态',
   `Domain` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '域/系统编号',
   `PrjNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'PrjNo',
   `PrjName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'PrjNo',
@@ -22902,7 +22903,7 @@ CREATE TABLE `wf_generworkflow`  (
   `FlowNote` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程备注',
   `LostTimeHH` float(11, 2) NULL DEFAULT 0.00 COMMENT '耗时',
   PRIMARY KEY (`WorkID`) USING BTREE,
-  INDEX `WF_GenerWorkFlow_WorkID`(`WorkID` ASC) USING BTREE
+  INDEX `WF_GenerWorkFlow_WorkID`(`WorkID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '流程查询' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -23102,9 +23103,9 @@ INSERT INTO `wf_generworkflow` VALUES (2117712931, 0, '11291-421311-106312', '',
 DROP TABLE IF EXISTS `wf_hungup`;
 CREATE TABLE `wf_hungup`  (
   `MyPK` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK - 主键',
-  `FK_Node` int NULL DEFAULT NULL COMMENT '节点ID',
-  `WorkID` int NULL DEFAULT NULL COMMENT 'WorkID',
-  `HungUpWay` int NULL DEFAULT NULL COMMENT '挂起方式,枚举类型:0 无限挂起;1 按指定的时间解除挂起并通知我自己;2 按指定的时间解除挂起并通知所有人;',
+  `FK_Node` int(11) NULL DEFAULT NULL COMMENT '节点ID',
+  `WorkID` int(11) NULL DEFAULT NULL COMMENT 'WorkID',
+  `HungUpWay` int(11) NULL DEFAULT NULL COMMENT '挂起方式,枚举类型:0 无限挂起;1 按指定的时间解除挂起并通知我自己;2 按指定的时间解除挂起并通知所有人;',
   `Note` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '挂起原因(标题与内容支持变量)',
   `Rec` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '挂起人',
   `DTOfHungUp` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '挂起时间',
@@ -23125,10 +23126,10 @@ CREATE TABLE `wf_labnote`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
   `Name` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FK_Flow` varchar(10) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程',
-  `X` int NULL DEFAULT 0 COMMENT 'X坐标',
-  `Y` int NULL DEFAULT 0 COMMENT 'Y坐标',
+  `X` int(11) NULL DEFAULT 0 COMMENT 'X坐标',
+  `Y` int(11) NULL DEFAULT 0 COMMENT 'Y坐标',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `WF_LabNote_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `WF_LabNote_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '标签' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -23142,313 +23143,313 @@ INSERT INTO `wf_labnote` VALUES ('048_282_9_1', '当前节点控制，日期从�
 -- ----------------------------
 DROP TABLE IF EXISTS `wf_node`;
 CREATE TABLE `wf_node`  (
-  `NodeID` int NOT NULL DEFAULT 0 COMMENT '节点ID',
+  `NodeID` int(11) NOT NULL DEFAULT 0 COMMENT '节点ID',
   `Mark` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FK_Flow` varchar(5) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程编号',
-  `FlowName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程名',
-  `Name` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `WhoExeIt` int NULL DEFAULT 0 COMMENT '谁执行它',
-  `ReadReceipts` int NULL DEFAULT 0 COMMENT '已读回执',
+  `FlowName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程名',
+  `Name` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
+  `WhoExeIt` int(11) NULL DEFAULT 0 COMMENT '谁执行它',
+  `ReadReceipts` int(11) NULL DEFAULT 0 COMMENT '已读回执',
   `DeliveryParas` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '访问规则设置',
-  `CancelRole` int NULL DEFAULT 0 COMMENT '撤销规则',
-  `CancelDisWhenRead` int NULL DEFAULT 0 COMMENT '对方已经打开就不能撤销',
-  `IsOpenOver` int NULL DEFAULT 0 COMMENT '已阅即完成?',
-  `IsSendDraftSubFlow` int NULL DEFAULT 0 COMMENT '是否发送草稿子流程?',
-  `IsResetAccepter` int NULL DEFAULT 0 COMMENT '可逆节点时重新计算接收人?',
-  `IsGuestNode` int NULL DEFAULT 0 COMMENT '是否是外部用户执行的节点(非组织结构人员参与处理工作的节点)?',
-  `IsYouLiTai` int NULL DEFAULT 0 COMMENT '该节点是否是游离态',
+  `CancelRole` int(11) NULL DEFAULT 0 COMMENT '撤销规则',
+  `CancelDisWhenRead` int(11) NULL DEFAULT 0 COMMENT '对方已经打开就不能撤销',
+  `IsOpenOver` int(11) NULL DEFAULT 0 COMMENT '已阅即完成?',
+  `IsSendDraftSubFlow` int(11) NULL DEFAULT 0 COMMENT '是否发送草稿子流程?',
+  `IsResetAccepter` int(11) NULL DEFAULT 0 COMMENT '可逆节点时重新计算接收人?',
+  `IsGuestNode` int(11) NULL DEFAULT 0 COMMENT '是否是外部用户执行的节点(非组织结构人员参与处理工作的节点)?',
+  `IsYouLiTai` int(11) NULL DEFAULT 0 COMMENT '该节点是否是游离态',
   `FocusField` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '焦点字段',
-  `FWCSta` int NULL DEFAULT 0 COMMENT '节点状态',
-  `FWCAth` int NULL DEFAULT 0 COMMENT '审核附件是否启用',
-  `DeliveryWay` int NULL DEFAULT 0 COMMENT '接受人规则',
+  `FWCSta` int(11) NULL DEFAULT 0 COMMENT '节点状态',
+  `FWCAth` int(11) NULL DEFAULT 0 COMMENT '审核附件是否启用',
+  `DeliveryWay` int(11) NULL DEFAULT 0 COMMENT '接受人规则',
   `SelfParas` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `Step` int NULL DEFAULT 0 COMMENT '步骤(无计算意义)',
+  `Step` int(11) NULL DEFAULT 0 COMMENT '步骤(无计算意义)',
   `Tip` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作提示',
-  `NodeType` int NULL DEFAULT 0 COMMENT '节点类型',
-  `RunModel` int NULL DEFAULT 0 COMMENT '运行模式',
+  `NodeType` int(11) NULL DEFAULT 0 COMMENT '节点类型',
+  `RunModel` int(11) NULL DEFAULT 0 COMMENT '运行模式',
   `PassRate` float(11, 2) NULL DEFAULT 100.00 COMMENT '通过率',
-  `ThreadIsCanDel` int NULL DEFAULT 1 COMMENT '是否可以删除子线程(当前节点已经发送出去的线程，并且当前节点是分流，或者分合流有效，在子线程退回后的操作)？',
-  `ThreadIsCanAdd` int NULL DEFAULT 1 COMMENT '是否可以增加子线程(当前节点已经发送出去的线程，并且当前节点是分流，或者分合流有效)？',
-  `ThreadIsCanShift` int NULL DEFAULT 0 COMMENT '是否可以移交子线程(当前节点已经发送出去的线程，并且当前节点是分流，或者分合流有效，在子线程退回后的操作)？',
-  `USSWorkIDRole` int NULL DEFAULT 0 COMMENT '异表单子线程WorkID生成规则',
-  `IsSendBackNode` int NULL DEFAULT 0 COMMENT '是否是发送返回节点(发送当前节点,自动发送给该节点的发送人,发送节点.)?',
-  `AutoJumpRole0` int NULL DEFAULT 0 COMMENT '处理人就是发起人',
-  `AutoJumpRole1` int NULL DEFAULT 0 COMMENT '处理人已经出现过',
-  `AutoJumpRole3` int NULL DEFAULT 0 COMMENT '未来节点处理人已经出现过(只针对计算未来处理人的节点使用)',
-  `AutoJumpRole2` int NULL DEFAULT 0 COMMENT '处理人与上一步相同',
-  `WhenNoWorker` int NULL DEFAULT 0 COMMENT '(是)找不到人就跳转,(否)提示错误.',
-  `AutoJumpExp` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表达式',
-  `SkipTime` int NULL DEFAULT 0 COMMENT '执行跳转事件',
+  `ThreadIsCanDel` int(11) NULL DEFAULT 1 COMMENT '是否可以删除子线程(当前节点已经发送出去的线程，并且当前节点是分流，或者分合流有效，在子线程退回后的操作)？',
+  `ThreadIsCanAdd` int(11) NULL DEFAULT 1 COMMENT '是否可以增加子线程(当前节点已经发送出去的线程，并且当前节点是分流，或者分合流有效)？',
+  `ThreadIsCanShift` int(11) NULL DEFAULT 0 COMMENT '是否可以移交子线程(当前节点已经发送出去的线程，并且当前节点是分流，或者分合流有效，在子线程退回后的操作)？',
+  `USSWorkIDRole` int(11) NULL DEFAULT 0 COMMENT '异表单子线程WorkID生成规则',
+  `IsSendBackNode` int(11) NULL DEFAULT 0 COMMENT '是否是发送返回节点(发送当前节点,自动发送给该节点的发送人,发送节点.)?',
+  `AutoJumpRole0` int(11) NULL DEFAULT 0 COMMENT '处理人就是发起人',
+  `AutoJumpRole1` int(11) NULL DEFAULT 0 COMMENT '处理人已经出现过',
+  `AutoJumpRole3` int(11) NULL DEFAULT 0 COMMENT '未来节点处理人已经出现过(只针对计算未来处理人的节点使用)',
+  `AutoJumpRole2` int(11) NULL DEFAULT 0 COMMENT '处理人与上一步相同',
+  `WhenNoWorker` int(11) NULL DEFAULT 0 COMMENT '(是)找不到人就跳转,(否)提示错误.',
+  `AutoJumpExp` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表达式',
+  `SkipTime` int(11) NULL DEFAULT 0 COMMENT '执行跳转事件',
   `SendLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发送按钮标签',
   `SendJS` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '按钮JS函数',
   `DelayedSendLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '延期发送按钮标签',
-  `DelayedSendEnable` int NULL DEFAULT 0 COMMENT '是否启用',
+  `DelayedSendEnable` int(11) NULL DEFAULT 0 COMMENT '是否启用',
   `SaveLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '保存按钮标签',
-  `SaveEnable` int NULL DEFAULT 1 COMMENT '是否启用',
+  `SaveEnable` int(11) NULL DEFAULT 1 COMMENT '是否启用',
   `CCLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '抄送按钮标签',
-  `CCRole` int NULL DEFAULT 0 COMMENT '抄送规则',
+  `CCRole` int(11) NULL DEFAULT 0 COMMENT '抄送规则',
   `QRCodeLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '二维码标签',
-  `QRCodeRole` int NULL DEFAULT 0 COMMENT '二维码规则',
+  `QRCodeRole` int(11) NULL DEFAULT 0 COMMENT '二维码规则',
   `ShiftLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '移交按钮标签',
-  `ShiftEnable` int NULL DEFAULT 0 COMMENT '是否启用',
+  `ShiftEnable` int(11) NULL DEFAULT 0 COMMENT '是否启用',
   `DelLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '删除按钮标签',
-  `DelEnable` int NULL DEFAULT 0 COMMENT '删除规则',
+  `DelEnable` int(11) NULL DEFAULT 0 COMMENT '删除规则',
   `EndFlowLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '结束流程按钮标签',
-  `EndFlowEnable` int NULL DEFAULT 0 COMMENT '是否启用',
+  `EndFlowEnable` int(11) NULL DEFAULT 0 COMMENT '是否启用',
   `ShowParentFormLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '查看父流程按钮标签',
-  `ShowParentFormEnable` int NULL DEFAULT 0 COMMENT '是否启用',
+  `ShowParentFormEnable` int(11) NULL DEFAULT 0 COMMENT '是否启用',
   `OfficeBtnLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '公文按钮标签',
-  `OfficeBtnEnable` int NULL DEFAULT 0 COMMENT '文件状态',
-  `OfficeFileType` int NULL DEFAULT 0 COMMENT '文件类型',
-  `OfficeBtnLocal` int NULL DEFAULT 0 COMMENT '按钮位置',
+  `OfficeBtnEnable` int(11) NULL DEFAULT 0 COMMENT '文件状态',
+  `OfficeFileType` int(11) NULL DEFAULT 0 COMMENT '文件类型',
+  `OfficeBtnLocal` int(11) NULL DEFAULT 0 COMMENT '按钮位置',
   `TrackLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '轨迹按钮标签',
-  `TrackEnable` int NULL DEFAULT 1 COMMENT '是否启用',
+  `TrackEnable` int(11) NULL DEFAULT 1 COMMENT '是否启用',
   `HungLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '挂起按钮标签',
-  `HungEnable` int NULL DEFAULT 0 COMMENT '是否启用',
+  `HungEnable` int(11) NULL DEFAULT 0 COMMENT '是否启用',
   `SearchLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '查询按钮标签',
-  `SearchEnable` int NULL DEFAULT 0 COMMENT '是否启用',
+  `SearchEnable` int(11) NULL DEFAULT 0 COMMENT '是否启用',
   `TCLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流转自定义',
-  `TCEnable` int NULL DEFAULT 0 COMMENT '是否启用',
+  `TCEnable` int(11) NULL DEFAULT 0 COMMENT '是否启用',
   `FrmDBVerLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '数据版本',
-  `FrmDBVerEnable` int NULL DEFAULT 0 COMMENT '是否启用',
+  `FrmDBVerEnable` int(11) NULL DEFAULT 0 COMMENT '是否启用',
   `FrmDBRemarkLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '数据批阅',
-  `FrmDBRemarkEnable` int NULL DEFAULT 0 COMMENT '数据批阅',
+  `FrmDBRemarkEnable` int(11) NULL DEFAULT 0 COMMENT '数据批阅',
   `PRILab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '重要性',
-  `PRIEnable` int NULL DEFAULT 0 COMMENT '重要性规则',
+  `PRIEnable` int(11) NULL DEFAULT 0 COMMENT '重要性规则',
   `CHLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '节点时限',
-  `CHRole` int NULL DEFAULT 0 COMMENT '时限规则',
+  `CHRole` int(11) NULL DEFAULT 0 COMMENT '时限规则',
   `AllotLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '分配按钮标签',
-  `AllotEnable` int NULL DEFAULT 0 COMMENT '是否启用',
+  `AllotEnable` int(11) NULL DEFAULT 0 COMMENT '是否启用',
   `FocusLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关注',
-  `FocusEnable` int NULL DEFAULT 0 COMMENT '是否启用',
+  `FocusEnable` int(11) NULL DEFAULT 0 COMMENT '是否启用',
   `ConfirmLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '确认按钮标签',
-  `ConfirmEnable` int NULL DEFAULT 0 COMMENT '是否启用',
+  `ConfirmEnable` int(11) NULL DEFAULT 0 COMMENT '是否启用',
   `ListLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '列表按钮标签',
-  `ListEnable` int NULL DEFAULT 1 COMMENT '是否启用',
+  `ListEnable` int(11) NULL DEFAULT 1 COMMENT '是否启用',
   `BatchLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '批量审核标签',
-  `BatchEnable` int NULL DEFAULT 0 COMMENT '是否启用',
+  `BatchEnable` int(11) NULL DEFAULT 0 COMMENT '是否启用',
   `NoteLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '备注标签',
-  `NoteEnable` int NULL DEFAULT 0 COMMENT '启用规则',
+  `NoteEnable` int(11) NULL DEFAULT 0 COMMENT '启用规则',
   `HelpLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '帮助标签',
-  `HelpRole` int NULL DEFAULT 0 COMMENT '帮助显示规则',
+  `HelpRole` int(11) NULL DEFAULT 0 COMMENT '帮助显示规则',
   `ScripLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '小纸条标签',
-  `ScripRole` int NULL DEFAULT 0 COMMENT '小纸条显示规则',
+  `ScripRole` int(11) NULL DEFAULT 0 COMMENT '小纸条显示规则',
   `FlowBBSLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '评论标签',
-  `FlowBBSRole` int NULL DEFAULT 0 COMMENT '评论规则',
+  `FlowBBSRole` int(11) NULL DEFAULT 0 COMMENT '评论规则',
   `IMLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '即时通讯标签',
-  `IMEnable` int NULL DEFAULT 0 COMMENT '即时通讯规则',
+  `IMEnable` int(11) NULL DEFAULT 0 COMMENT '即时通讯规则',
   `NextLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '下一条',
-  `NextRole` int NULL DEFAULT 0 COMMENT '获得规则',
+  `NextRole` int(11) NULL DEFAULT 0 COMMENT '获得规则',
   `ThreadLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '子线程按钮标签',
-  `ThreadEnable` int NULL DEFAULT 0 COMMENT '是否启用',
-  `ThreadKillRole` int NULL DEFAULT 0 COMMENT '子线程删除方式',
+  `ThreadEnable` int(11) NULL DEFAULT 0 COMMENT '是否启用',
+  `ThreadKillRole` int(11) NULL DEFAULT 0 COMMENT '子线程删除方式',
   `JumpWayLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '跳转按钮标签',
-  `JumpWay` int NULL DEFAULT 0 COMMENT '跳转规则',
-  `JumpToNodes` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '可跳转的节点',
+  `JumpWay` int(11) NULL DEFAULT 0 COMMENT '跳转规则',
+  `JumpToNodes` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '可跳转的节点',
   `ChangeDeptLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '切换部门标签',
-  `ChangeDeptEnable` int NULL DEFAULT 0 COMMENT '是否启用切换组织/部门',
+  `ChangeDeptEnable` int(11) NULL DEFAULT 0 COMMENT '是否启用切换组织/部门',
   `SubmitSF` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '提交身份',
-  `SubmitSFEnable` int NULL DEFAULT 0 COMMENT '是否启用提交身份?',
+  `SubmitSFEnable` int(11) NULL DEFAULT 0 COMMENT '是否启用提交身份?',
   `TZWorkerLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '调整未来处理人',
-  `TZWorkerEnable` int NULL DEFAULT 0 COMMENT '是否启用调整未来处理人?',
-  `TZWorkerRole` int NULL DEFAULT 0 COMMENT '调整规则',
-  `ShowParentFormEnableMyView` int NULL DEFAULT 0 COMMENT '查看父流程是否启用',
-  `TrackEnableMyView` int NULL DEFAULT 1 COMMENT '轨迹是否启用',
-  `FrmDBVerMyView` int NULL DEFAULT 0 COMMENT '数据版本是否启用',
-  `FrmDBRemarkEnableMyView` int NULL DEFAULT 0 COMMENT '数据批阅',
+  `TZWorkerEnable` int(11) NULL DEFAULT 0 COMMENT '是否启用调整未来处理人?',
+  `TZWorkerRole` int(11) NULL DEFAULT 0 COMMENT '调整规则',
+  `ShowParentFormEnableMyView` int(11) NULL DEFAULT 0 COMMENT '查看父流程是否启用',
+  `TrackEnableMyView` int(11) NULL DEFAULT 1 COMMENT '轨迹是否启用',
+  `FrmDBVerMyView` int(11) NULL DEFAULT 0 COMMENT '数据版本是否启用',
+  `FrmDBRemarkEnableMyView` int(11) NULL DEFAULT 0 COMMENT '数据批阅',
   `PressLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '催办',
-  `PressEnable` int NULL DEFAULT 1 COMMENT '是否启用',
+  `PressEnable` int(11) NULL DEFAULT 1 COMMENT '是否启用',
   `RollbackLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '回滚',
-  `RollbackEnable` int NULL DEFAULT 1 COMMENT '是否启用',
-  `ShowParentFormEnableMyCC` int NULL DEFAULT 0 COMMENT '查看父流程是否启用',
-  `TrackEnableMyCC` int NULL DEFAULT 1 COMMENT '轨迹是否启用',
-  `FrmDBVerMyCC` int NULL DEFAULT 0 COMMENT '数据版本是否启用',
+  `RollbackEnable` int(11) NULL DEFAULT 1 COMMENT '是否启用',
+  `ShowParentFormEnableMyCC` int(11) NULL DEFAULT 0 COMMENT '查看父流程是否启用',
+  `TrackEnableMyCC` int(11) NULL DEFAULT 1 COMMENT '轨迹是否启用',
+  `FrmDBVerMyCC` int(11) NULL DEFAULT 0 COMMENT '数据版本是否启用',
   `ReturnLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '退回按钮标签',
-  `ReturnRole` int NULL DEFAULT 0 COMMENT '退回规则',
+  `ReturnRole` int(11) NULL DEFAULT 0 COMMENT '退回规则',
   `ReturnAlert` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '被退回后信息提示',
-  `IsBackTracking` int NULL DEFAULT 0 COMMENT '是否可以原路返回',
-  `IsBackResetAccepter` int NULL DEFAULT 0 COMMENT '原路返回后是否自动计算接收人.',
-  `IsKillEtcThread` int NULL DEFAULT 0 COMMENT '子线程退回,其它子线程删除规则',
-  `ReturnCHEnable` int NULL DEFAULT 0 COMMENT '是否启用退回考核规则',
-  `ReturnOneNodeRole` int NULL DEFAULT 0 COMMENT '单节点退回规则',
+  `IsBackTracking` int(11) NULL DEFAULT 0 COMMENT '是否可以原路返回',
+  `IsBackResetAccepter` int(11) NULL DEFAULT 0 COMMENT '原路返回后是否自动计算接收人.',
+  `IsKillEtcThread` int(11) NULL DEFAULT 0 COMMENT '子线程退回,其它子线程删除规则',
+  `ReturnCHEnable` int(11) NULL DEFAULT 0 COMMENT '是否启用退回考核规则',
+  `ReturnOneNodeRole` int(11) NULL DEFAULT 0 COMMENT '单节点退回规则',
   `ReturnField` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '退回信息填写字段',
   `ReturnReasonsItems` varchar(999) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '退回原因',
   `PrintHtmlLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '打印Html标签',
-  `PrintHtmlEnable` int NULL DEFAULT 0 COMMENT '(打印Html)是否启用',
-  `PrintHtmlMyView` int NULL DEFAULT 0 COMMENT '(打印Html)显示在查看器工具栏?',
-  `PrintHtmlMyCC` int NULL DEFAULT 0 COMMENT '(打印Html)显示在抄送工具栏?',
+  `PrintHtmlEnable` int(11) NULL DEFAULT 0 COMMENT '(打印Html)是否启用',
+  `PrintHtmlMyView` int(11) NULL DEFAULT 0 COMMENT '(打印Html)显示在查看器工具栏?',
+  `PrintHtmlMyCC` int(11) NULL DEFAULT 0 COMMENT '(打印Html)显示在抄送工具栏?',
   `PrintPDFLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '打印pdf标签',
-  `PrintPDFEnable` int NULL DEFAULT 0 COMMENT '(打印pdf)是否启用',
-  `PrintPDFMyView` int NULL DEFAULT 0 COMMENT '(打印pdf)显示在查看器工具栏?',
-  `PrintPDFMyCC` int NULL DEFAULT 0 COMMENT '(打印pdf)显示在抄送工具栏?',
-  `PrintPDFModle` int NULL DEFAULT 0 COMMENT 'PDF打印规则',
+  `PrintPDFEnable` int(11) NULL DEFAULT 0 COMMENT '(打印pdf)是否启用',
+  `PrintPDFMyView` int(11) NULL DEFAULT 0 COMMENT '(打印pdf)显示在查看器工具栏?',
+  `PrintPDFMyCC` int(11) NULL DEFAULT 0 COMMENT '(打印pdf)显示在抄送工具栏?',
+  `PrintPDFModle` int(11) NULL DEFAULT 0 COMMENT 'PDF打印规则',
   `ShuiYinModle` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'PDF水印内容',
   `PrintZipLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '打包下载zip标签',
-  `PrintZipEnable` int NULL DEFAULT 0 COMMENT '(打包下载zip)是否启用',
-  `PrintZipMyView` int NULL DEFAULT 0 COMMENT '(打包下载zip)显示在查看器工具栏?',
-  `PrintZipMyCC` int NULL DEFAULT 0 COMMENT '(打包下载zip)显示在抄送工具栏?',
+  `PrintZipEnable` int(11) NULL DEFAULT 0 COMMENT '(打包下载zip)是否启用',
+  `PrintZipMyView` int(11) NULL DEFAULT 0 COMMENT '(打包下载zip)显示在查看器工具栏?',
+  `PrintZipMyCC` int(11) NULL DEFAULT 0 COMMENT '(打包下载zip)显示在抄送工具栏?',
   `PrintDocLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '打印rtf按钮标签',
-  `PrintDocEnable` int NULL DEFAULT 0 COMMENT '是否启用',
+  `PrintDocEnable` int(11) NULL DEFAULT 0 COMMENT '是否启用',
   `HuiQianLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '按钮标签',
-  `HuiQianRole` int NULL DEFAULT 0 COMMENT '加签模式',
+  `HuiQianRole` int(11) NULL DEFAULT 0 COMMENT '加签模式',
   `AddLeaderLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '加组长',
-  `AddLeaderEnable` int NULL DEFAULT 0 COMMENT '是否启用',
-  `HuiQianLeaderRole` int NULL DEFAULT 0 COMMENT '组长加签规则',
+  `AddLeaderEnable` int(11) NULL DEFAULT 0 COMMENT '是否启用',
+  `HuiQianLeaderRole` int(11) NULL DEFAULT 0 COMMENT '组长加签规则',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
-  `TAlertRole` int NULL DEFAULT 0 COMMENT '逾期提醒规则',
-  `TAlertWay` int NULL DEFAULT 0 COMMENT '逾期提醒方式',
-  `WAlertRole` int NULL DEFAULT 0 COMMENT '预警提醒规则',
-  `WAlertWay` int NULL DEFAULT 0 COMMENT '预警提醒方式',
+  `TAlertRole` int(11) NULL DEFAULT 0 COMMENT '逾期提醒规则',
+  `TAlertWay` int(11) NULL DEFAULT 0 COMMENT '逾期提醒方式',
+  `WAlertRole` int(11) NULL DEFAULT 0 COMMENT '预警提醒规则',
+  `WAlertWay` int(11) NULL DEFAULT 0 COMMENT '预警提醒方式',
   `TCent` float(11, 2) NULL DEFAULT 2.00 COMMENT '扣分(每延期1小时)',
-  `CHWay` int NULL DEFAULT 0 COMMENT '考核方式',
-  `IsEval` int NULL DEFAULT 0 COMMENT '是否工作质量考核',
-  `OutTimeDeal` int NULL DEFAULT 0 COMMENT '超时处理方式',
+  `CHWay` int(11) NULL DEFAULT 0 COMMENT '考核方式',
+  `IsEval` int(11) NULL DEFAULT 0 COMMENT '是否工作质量考核',
+  `OutTimeDeal` int(11) NULL DEFAULT 0 COMMENT '超时处理方式',
   `FWCLab` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '审核信息' COMMENT '显示标签',
-  `FWCType` int NULL DEFAULT 0 COMMENT '审核组件',
+  `FWCType` int(11) NULL DEFAULT 0 COMMENT '审核组件',
   `FWCNodeName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '节点意见名称',
   `FWCOpLabel` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '审核' COMMENT '操作名词(审核/审阅/批示)',
   `FWCDefInfo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '默认审核信息',
-  `SigantureEnabel` int NULL DEFAULT 0 COMMENT '签名方式',
-  `FWCIsFullInfo` int NULL DEFAULT 1 COMMENT '如果用户未审核是否按照默认意见填充？',
+  `SigantureEnabel` int(11) NULL DEFAULT 0 COMMENT '签名方式',
+  `FWCIsFullInfo` int(11) NULL DEFAULT 1 COMMENT '如果用户未审核是否按照默认意见填充？',
   `FWCFields` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '审批格式字段',
-  `FWCVer` int NULL DEFAULT 1 COMMENT '审核意见保存规则',
+  `FWCVer` int(11) NULL DEFAULT 1 COMMENT '审核意见保存规则',
   `NodeFrmID` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `CheckField` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '签批字段',
-  `CheckFieldText` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '签批字段',
-  `FWCView` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '审核意见立场',
-  `FWCShowModel` int NULL DEFAULT 1 COMMENT '显示方式',
-  `FWCOrderModel` int NULL DEFAULT 0 COMMENT '协作模式下操作员显示顺序',
-  `FWCMsgShow` int NULL DEFAULT 0 COMMENT '审核意见显示方式',
+  `CheckFieldText` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '签批字段',
+  `FWCView` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '审核意见立场',
+  `FWCShowModel` int(11) NULL DEFAULT 1 COMMENT '显示方式',
+  `FWCOrderModel` int(11) NULL DEFAULT 0 COMMENT '协作模式下操作员显示顺序',
+  `FWCMsgShow` int(11) NULL DEFAULT 0 COMMENT '审核意见显示方式',
   `FWC_H` float(11, 2) NULL DEFAULT 0.00 COMMENT '审核组件高度',
-  `FWCIsShowReturnMsg` int NULL DEFAULT 0 COMMENT '退回信息显示规则',
-  `FWCTrackEnable` int NULL DEFAULT 1 COMMENT '轨迹图是否显示？',
-  `FWCListEnable` int NULL DEFAULT 1 COMMENT '历史审核信息是否显示？(否,仅出现意见框)',
-  `FWCIsShowAllStep` int NULL DEFAULT 0 COMMENT '在轨迹表里是否显示所有的步骤？',
-  `FWCIsShowTruck` int NULL DEFAULT 0 COMMENT '是否显示未审核的轨迹？',
+  `FWCIsShowReturnMsg` int(11) NULL DEFAULT 0 COMMENT '退回信息显示规则',
+  `FWCTrackEnable` int(11) NULL DEFAULT 1 COMMENT '轨迹图是否显示？',
+  `FWCListEnable` int(11) NULL DEFAULT 1 COMMENT '历史审核信息是否显示？(否,仅出现意见框)',
+  `FWCIsShowAllStep` int(11) NULL DEFAULT 0 COMMENT '在轨迹表里是否显示所有的步骤？',
+  `FWCIsShowTruck` int(11) NULL DEFAULT 0 COMMENT '是否显示未审核的轨迹？',
   `Icon` varchar(70) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '节点ICON图片路径',
-  `NodeWorkType` int NULL DEFAULT 0 COMMENT '节点类型',
+  `NodeWorkType` int(11) NULL DEFAULT 0 COMMENT '节点类型',
   `FrmAttr` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'FrmAttr',
-  `SFSta` int NULL DEFAULT 0 COMMENT '父子流程组件',
-  `SubFlowX` int NULL DEFAULT 0 COMMENT '子流程设计器位置X',
-  `SubFlowY` int NULL DEFAULT 0 COMMENT '子流程设计器位置Y',
+  `SFSta` int(11) NULL DEFAULT 0 COMMENT '父子流程组件',
+  `SubFlowX` int(11) NULL DEFAULT 0 COMMENT '子流程设计器位置X',
+  `SubFlowY` int(11) NULL DEFAULT 0 COMMENT '子流程设计器位置Y',
   `TimeLimit` float(11, 2) NULL DEFAULT 2.00 COMMENT '限期(天)',
-  `TWay` int NULL DEFAULT 0 COMMENT '时间计算方式',
+  `TWay` int(11) NULL DEFAULT 0 COMMENT '时间计算方式',
   `WarningDay` float(11, 2) NULL DEFAULT 1.00 COMMENT '工作预警(天)',
   `DoOutTime` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '超时处理内容',
-  `DoOutTimeCond` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '执行超时的条件',
+  `DoOutTimeCond` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '执行超时的条件',
   `Doc` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '描述',
-  `CCWriteTo` int NULL DEFAULT 0 COMMENT '抄送数据写入规则',
-  `SaveModel` int NULL DEFAULT 0 COMMENT '保存模式',
-  `IsCanDelFlow` int NULL DEFAULT 0 COMMENT '是否可以删除流程',
-  `TodolistModel` int NULL DEFAULT 0 COMMENT '多人处理规则',
-  `TeamLeaderConfirmRole` int NULL DEFAULT 0 COMMENT '组长确认规则',
+  `CCWriteTo` int(11) NULL DEFAULT 0 COMMENT '抄送数据写入规则',
+  `SaveModel` int(11) NULL DEFAULT 0 COMMENT '保存模式',
+  `IsCanDelFlow` int(11) NULL DEFAULT 0 COMMENT '是否可以删除流程',
+  `TodolistModel` int(11) NULL DEFAULT 0 COMMENT '多人处理规则',
+  `TeamLeaderConfirmRole` int(11) NULL DEFAULT 0 COMMENT '组长确认规则',
   `TeamLeaderConfirmDoc` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '组长确认设置内容',
-  `IsHandOver` int NULL DEFAULT 0 COMMENT '是否可以移交',
-  `BlockModel` int NULL DEFAULT 0 COMMENT '阻塞模式',
-  `BlockExp` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '阻塞表达式',
+  `IsHandOver` int(11) NULL DEFAULT 0 COMMENT '是否可以移交',
+  `BlockModel` int(11) NULL DEFAULT 0 COMMENT '阻塞模式',
+  `BlockExp` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '阻塞表达式',
   `BlockAlert` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '被阻塞提示信息',
-  `CondModel` int NULL DEFAULT 0 COMMENT '方向条件控制规则',
-  `BatchRole` int NULL DEFAULT 0 COMMENT '批处理',
-  `FormType` int NULL DEFAULT 1 COMMENT '表单类型',
+  `CondModel` int(11) NULL DEFAULT 0 COMMENT '方向条件控制规则',
+  `BatchRole` int(11) NULL DEFAULT 0 COMMENT '批处理',
+  `FormType` int(11) NULL DEFAULT 1 COMMENT '表单类型',
   `FormUrl` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'http://' COMMENT '表单URL',
-  `TurnToDeal` int NULL DEFAULT 0 COMMENT '转向处理',
-  `TurnToDealDoc` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '发送后提示信息',
-  `NodePosType` int NULL DEFAULT 0 COMMENT '位置',
+  `TurnToDeal` int(11) NULL DEFAULT 0 COMMENT '转向处理',
+  `TurnToDealDoc` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '发送后提示信息',
+  `NodePosType` int(11) NULL DEFAULT 0 COMMENT '位置',
   `HisStas` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '角色',
   `HisDeptStrs` varchar(600) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '部门',
   `HisToNDs` varchar(80) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '转到的节点',
   `HisBillIDs` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '单据IDs',
   `HisSubFlows` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'HisSubFlows',
   `PTable` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '物理表',
-  `GroupStaNDs` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '角色分组节点',
-  `X` int NULL DEFAULT 0 COMMENT 'X坐标',
-  `Y` int NULL DEFAULT 0 COMMENT 'Y坐标',
-  `UIWidth` int NULL DEFAULT 140 COMMENT '宽度',
-  `UIHeight` int NULL DEFAULT 30 COMMENT '高度',
-  `UIAngle` int NULL DEFAULT 0 COMMENT '旋转角度',
+  `GroupStaNDs` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '角色分组节点',
+  `X` int(11) NULL DEFAULT 0 COMMENT 'X坐标',
+  `Y` int(11) NULL DEFAULT 0 COMMENT 'Y坐标',
+  `UIWidth` int(11) NULL DEFAULT 140 COMMENT '宽度',
+  `UIHeight` int(11) NULL DEFAULT 30 COMMENT '高度',
+  `UIAngle` int(11) NULL DEFAULT 0 COMMENT '旋转角度',
   `RefOneFrmTreeType` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '独立表单类型',
   `SF_H` float(11, 2) NULL DEFAULT 300.00 COMMENT '高度',
-  `IsTask` int NULL DEFAULT 1 COMMENT '允许分配工作否?',
-  `IsExpSender` int NULL DEFAULT 1 COMMENT '本节点接收人不允许包含上一步发送人',
-  `IsRM` int NULL DEFAULT 1 COMMENT '是否启用投递路径自动记忆功能?',
+  `IsTask` int(11) NULL DEFAULT 1 COMMENT '允许分配工作否?',
+  `IsExpSender` int(11) NULL DEFAULT 1 COMMENT '本节点接收人不允许包含上一步发送人',
+  `IsRM` int(11) NULL DEFAULT 1 COMMENT '是否启用投递路径自动记忆功能?',
   `NodeStations` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '绑定的岗位',
-  `NodeStationsT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '绑定的岗位t',
+  `NodeStationsT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '绑定的岗位t',
   `NodeEmps` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '绑定的人员',
-  `NodeEmpsT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '绑定的人员t',
+  `NodeEmpsT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '绑定的人员t',
   `NodeDepts` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '绑定的部门',
-  `NodeDeptsT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '绑定的部门t',
-  `ARDeptModel` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '部门集合范围',
-  `ARStaModel` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '角色集合范围',
-  `ShenFenModel` int NULL DEFAULT 0 COMMENT '身份规则',
-  `FrmTrackLab` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '轨迹' COMMENT '显示标签',
-  `FrmTrackSta` int NULL DEFAULT 0 COMMENT '组件状态',
+  `NodeDeptsT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '绑定的部门t',
+  `ARDeptModel` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '部门集合范围',
+  `ARStaModel` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '角色集合范围',
+  `ShenFenModel` int(11) NULL DEFAULT 0 COMMENT '身份规则',
+  `FrmTrackLab` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '轨迹' COMMENT '显示标签',
+  `FrmTrackSta` int(11) NULL DEFAULT 0 COMMENT '组件状态',
   `FrmTrack_H` float(11, 2) NULL DEFAULT 300.00 COMMENT '高度',
-  `SFLab` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '子流程' COMMENT '显示标签',
-  `SFShowModel` int NULL DEFAULT 0 COMMENT '显示方式',
-  `SFShowCtrl` int NULL DEFAULT 0 COMMENT '显示控制方式',
-  `AllSubFlowOverRole` int NULL DEFAULT 0 COMMENT '所有子流程结束规则',
+  `SFLab` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '子流程' COMMENT '显示标签',
+  `SFShowModel` int(11) NULL DEFAULT 0 COMMENT '显示方式',
+  `SFShowCtrl` int(11) NULL DEFAULT 0 COMMENT '显示控制方式',
+  `AllSubFlowOverRole` int(11) NULL DEFAULT 0 COMMENT '所有子流程结束规则',
   `SFCaption` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '启动子流程' COMMENT '连接标题',
   `SFDefInfo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '可启动的子流程编号(多个用逗号分开)',
   `SFFields` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '审批格式字段',
-  `SFOpenType` int NULL DEFAULT 0 COMMENT '打开子流程显示',
+  `SFOpenType` int(11) NULL DEFAULT 0 COMMENT '打开子流程显示',
   `FTCLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '流转自定义' COMMENT '显示标签',
-  `FTCSta` int NULL DEFAULT 0 COMMENT '组件状态',
-  `FTCWorkModel` int NULL DEFAULT 0 COMMENT '工作模式',
+  `FTCSta` int(11) NULL DEFAULT 0 COMMENT '组件状态',
+  `FTCWorkModel` int(11) NULL DEFAULT 0 COMMENT '工作模式',
   `FTC_H` float(11, 2) NULL DEFAULT 300.00 COMMENT '高度',
-  `SelectorModel` int NULL DEFAULT 0 COMMENT '显示方式',
+  `SelectorModel` int(11) NULL DEFAULT 0 COMMENT '显示方式',
   `FK_SQLTemplate` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'SQL模版',
-  `FK_SQLTemplateText` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'SQL模版',
-  `IsAutoLoadEmps` int NULL DEFAULT 1 COMMENT '是否自动加载上一次选择的人员？',
-  `IsSimpleSelector` int NULL DEFAULT 0 COMMENT '是否单项选择(只能选择一个人)？',
-  `IsEnableDeptRange` int NULL DEFAULT 0 COMMENT '是否启用部门搜索范围限定(对使用通用人员选择器有效)？',
-  `IsEnableStaRange` int NULL DEFAULT 0 COMMENT '是否启用角色搜索范围限定(对使用通用人员选择器有效)？',
+  `FK_SQLTemplateText` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'SQL模版',
+  `IsAutoLoadEmps` int(11) NULL DEFAULT 1 COMMENT '是否自动加载上一次选择的人员？',
+  `IsSimpleSelector` int(11) NULL DEFAULT 0 COMMENT '是否单项选择(只能选择一个人)？',
+  `IsEnableDeptRange` int(11) NULL DEFAULT 0 COMMENT '是否启用部门搜索范围限定(对使用通用人员选择器有效)？',
+  `IsEnableStaRange` int(11) NULL DEFAULT 0 COMMENT '是否启用角色搜索范围限定(对使用通用人员选择器有效)？',
   `SelectorP1` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '分组参数:可以为空,比如:SELECT No,Name,ParentNo FROM  Port_Dept',
   `SelectorP2` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '操作员数据源:比如:SELECT No,Name,FK_Dept FROM  Port_Emp',
   `SelectorP3` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '默认选择的数据源:比如:SELECT FK_Emp FROM  WF_GenerWorkerList WHERE FK_Node=102 AND WorkID=@WorkID',
   `SelectorP4` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '强制选择的数据源:比如:SELECT FK_Emp FROM  WF_GenerWorkerList WHERE FK_Node=102 AND WorkID=@WorkID',
-  `CancelNodes` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '可撤销的节点',
-  `SubThreadType` int NULL DEFAULT 0 COMMENT 'SubThreadType',
-  `IsShowReturnNodeInToolbar` int NULL DEFAULT 0 COMMENT '退回节点是否现在工具栏',
-  `StartLimitRole` int NULL DEFAULT 0 COMMENT 'StartLimitRole',
-  `NodeFrmRef` int NULL DEFAULT 0 COMMENT 'NodeFrmRef',
-  `QiangBanSendAfterRole` int NULL DEFAULT 0 COMMENT '抢办处理',
-  `GenerWorkerListDelRole` int NULL DEFAULT 0 COMMENT '协作模式删除待办',
+  `CancelNodes` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '可撤销的节点',
+  `SubThreadType` int(11) NULL DEFAULT 0 COMMENT 'SubThreadType',
+  `IsShowReturnNodeInToolbar` int(11) NULL DEFAULT 0 COMMENT '退回节点是否现在工具栏',
+  `StartLimitRole` int(11) NULL DEFAULT 0 COMMENT 'StartLimitRole',
+  `NodeFrmRef` int(11) NULL DEFAULT 0 COMMENT 'NodeFrmRef',
+  `QiangBanSendAfterRole` int(11) NULL DEFAULT 0 COMMENT '抢办处理',
+  `GenerWorkerListDelRole` int(11) NULL DEFAULT 0 COMMENT '协作模式删除待办',
   `ShenFenVal` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '身份规则-参数',
-  `ReturnNodes` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '可退回到的节点',
+  `ReturnNodes` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '可退回到的节点',
   `ReturnNodesT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'ReturnNodes',
   `CancelNodesT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'CancelNodes',
   `JumpToNodesT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'JumpToNodes',
-  `FWCTimeModel` int NULL DEFAULT 0 COMMENT '时序模式',
-  `TimeShowRole` int NULL DEFAULT 1 COMMENT '审批时间显示规则',
-  `CheckFieldT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '签批字段',
+  `FWCTimeModel` int(11) NULL DEFAULT 0 COMMENT '时序模式',
+  `TimeShowRole` int(11) NULL DEFAULT 1 COMMENT '审批时间显示规则',
+  `CheckFieldT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '签批字段',
   `NodeFrmIDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '节点表单名',
-  `FrmSummaryFieldRole` int NULL DEFAULT 0 COMMENT '摘要字段规则',
+  `FrmSummaryFieldRole` int(11) NULL DEFAULT 0 COMMENT '摘要字段规则',
   `FrmSummaryFields` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '摘要字段s',
   `FrmSummaryNames` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '字段名称',
-  `SheetTreeModel` int NULL DEFAULT 0 COMMENT '展示方式设置',
-  `IsChangeFWCTime` int NULL DEFAULT 0 COMMENT '是否可以重新编辑审核时间？',
+  `SheetTreeModel` int(11) NULL DEFAULT 0 COMMENT '展示方式设置',
+  `IsChangeFWCTime` int(11) NULL DEFAULT 0 COMMENT '是否可以重新编辑审核时间？',
   `PreplaceWokerLab` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '预置处理人' COMMENT '预置处理人',
-  `PreplaceWokerRole` int NULL DEFAULT 0 COMMENT '规则',
+  `PreplaceWokerRole` int(11) NULL DEFAULT 0 COMMENT '规则',
   `DeliveryParasT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'DeliveryParas',
-  `GovDocSta` int NULL DEFAULT 0 COMMENT '组件状态',
+  `GovDocSta` int(11) NULL DEFAULT 0 COMMENT '组件状态',
   `OfficeTrackLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '公文版本' COMMENT '公文版本',
-  `OfficeTrackEnalbe` int NULL DEFAULT 0 COMMENT '是否启用',
-  `SelfFormEnRoot` int NULL DEFAULT 0 COMMENT '文件根路径',
+  `OfficeTrackEnalbe` int(11) NULL DEFAULT 0 COMMENT '是否启用',
+  `SelfFormEnRoot` int(11) NULL DEFAULT 0 COMMENT '文件根路径',
   `CtrlIDVisable` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '隐藏的ID',
   `CtrlIDReadonly` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '只读的ID',
-  `FrmSln` int NULL DEFAULT 0 COMMENT '表单方案',
-  `FlowNo` int NULL DEFAULT 0 COMMENT '流程编号',
-  `CutEnderEmp` int NULL DEFAULT 0 COMMENT '去掉最后一个接受人',
+  `FrmSln` int(11) NULL DEFAULT 0 COMMENT '表单方案',
+  `FlowNo` int(11) NULL DEFAULT 0 COMMENT '流程编号',
+  `CutEnderEmp` int(11) NULL DEFAULT 0 COMMENT '去掉最后一个接受人',
   `DownVSTOLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '下载VSTO插件' COMMENT '下载VSTO插件',
-  `DownVSTOEnable` int NULL DEFAULT 0 COMMENT '是否启用',
+  `DownVSTOEnable` int(11) NULL DEFAULT 0 COMMENT '是否启用',
   `KKViewLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'KK在线预览' COMMENT 'KK在线预览',
-  `KKViewEnable` int NULL DEFAULT 0 COMMENT '是否启用',
+  `KKViewEnable` int(11) NULL DEFAULT 0 COMMENT '是否启用',
   `DownGovLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '下载公文正文' COMMENT '下载公文正文',
-  `DownGovEnable` int NULL DEFAULT 0 COMMENT '是否启用',
+  `DownGovEnable` int(11) NULL DEFAULT 0 COMMENT '是否启用',
   `AiLab` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'Ai助理' COMMENT 'Ai助理',
-  `AiAssistant` int NULL DEFAULT 0 COMMENT '是否启用',
+  `AiAssistant` int(11) NULL DEFAULT 0 COMMENT '是否启用',
   PRIMARY KEY (`NodeID`) USING BTREE,
-  INDEX `WF_Node_NodeID`(`NodeID` ASC) USING BTREE
+  INDEX `WF_Node_NodeID`(`NodeID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '父子流程' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -23596,10 +23597,10 @@ INSERT INTO `wf_node` VALUES (5104, '5104', '051', '集成测试', 'New Node 4',
 -- ----------------------------
 DROP TABLE IF EXISTS `wf_nodecancel`;
 CREATE TABLE `wf_nodecancel`  (
-  `FK_Node` int NOT NULL DEFAULT 0 COMMENT '节点',
-  `CancelTo` int NOT NULL DEFAULT 0 COMMENT '撤销到',
+  `FK_Node` int(11) NOT NULL DEFAULT 0 COMMENT '节点',
+  `CancelTo` int(11) NOT NULL DEFAULT 0 COMMENT '撤销到',
   PRIMARY KEY (`FK_Node`, `CancelTo`) USING BTREE,
-  INDEX `WF_NodeCancelID`(`FK_Node` ASC, `CancelTo` ASC) USING BTREE
+  INDEX `WF_NodeCancelID`(`FK_Node`, `CancelTo`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '可撤销的节点' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -23612,10 +23613,10 @@ CREATE TABLE `wf_nodecancel`  (
 DROP TABLE IF EXISTS `wf_nodedept`;
 CREATE TABLE `wf_nodedept`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
-  `FK_Node` int NULL DEFAULT 0 COMMENT '节点',
+  `FK_Node` int(11) NULL DEFAULT 0 COMMENT '节点',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '部门',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `WF_NodeDept_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `WF_NodeDept_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '节点部门' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -23636,10 +23637,10 @@ INSERT INTO `wf_nodedept` VALUES ('5104_1099', 5104, '1099');
 DROP TABLE IF EXISTS `wf_nodeemp`;
 CREATE TABLE `wf_nodeemp`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
-  `FK_Node` int NULL DEFAULT 0 COMMENT '节点ID',
+  `FK_Node` int(11) NULL DEFAULT 0 COMMENT '节点ID',
   `FK_Emp` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到人员',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `WF_NodeEmp_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `WF_NodeEmp_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '节点人员' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -23664,10 +23665,10 @@ INSERT INTO `wf_nodeemp` VALUES ('507_yangyilei', 507, 'yangyilei');
 DROP TABLE IF EXISTS `wf_nodereturn`;
 CREATE TABLE `wf_nodereturn`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
-  `FK_Node` int NULL DEFAULT 0 COMMENT '节点',
-  `ReturnTo` int NULL DEFAULT 0 COMMENT '退回到',
+  `FK_Node` int(11) NULL DEFAULT 0 COMMENT '节点',
+  `ReturnTo` int(11) NULL DEFAULT 0 COMMENT '退回到',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `WF_NodeReturn_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `WF_NodeReturn_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -23680,11 +23681,11 @@ CREATE TABLE `wf_nodereturn`  (
 DROP TABLE IF EXISTS `wf_nodestation`;
 CREATE TABLE `wf_nodestation`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
-  `FK_Node` int NULL DEFAULT 0 COMMENT '节点',
+  `FK_Node` int(11) NULL DEFAULT 0 COMMENT '节点',
   `FK_Station` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '工作角色',
   `OrgNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'OrgNo',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `WF_NodeStation_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `WF_NodeStation_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '节点角色' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -23719,56 +23720,56 @@ DROP TABLE IF EXISTS `wf_nodesubflow`;
 CREATE TABLE `wf_nodesubflow`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
   `FK_Flow` varchar(5) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '主流程编号',
-  `FK_Node` int NULL DEFAULT 0 COMMENT '节点',
+  `FK_Node` int(11) NULL DEFAULT 0 COMMENT '节点',
   `SubFlowNo` varchar(10) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '子流程编号',
-  `SubFlowName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '子流程名称',
-  `IsSubFlowGuide` int NULL DEFAULT 0 COMMENT '是否启用子流程批量发起前置导航',
-  `SubFlowGuideSQL` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '子流程前置导航配置SQL',
-  `SubFlowGuideGroup` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '分组的SQL',
+  `SubFlowName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '子流程名称',
+  `IsSubFlowGuide` int(11) NULL DEFAULT 0 COMMENT '是否启用子流程批量发起前置导航',
+  `SubFlowGuideSQL` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '子流程前置导航配置SQL',
+  `SubFlowGuideGroup` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '分组的SQL',
   `SubFlowGuideEnNoFiled` varchar(40) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '实体No字段',
   `SubFlowGuideEnNameFiled` varchar(40) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '实体Name字段',
-  `SubFlowStartModel` int NULL DEFAULT 0 COMMENT '启动模式',
-  `SubFlowShowModel` int NULL DEFAULT 0 COMMENT '展现模式',
-  `SubFlowHidTodolist` int NULL DEFAULT 0 COMMENT '发送后是否隐藏父流程待办',
-  `SubFlowType` int NULL DEFAULT 2 COMMENT '子流程类型',
-  `SubFlowModel` int NULL DEFAULT 0 COMMENT '子流程模式',
-  `SubFlowSta` int NULL DEFAULT 1 COMMENT '状态',
-  `ExpType` int NULL DEFAULT 3 COMMENT '表达式类型',
+  `SubFlowStartModel` int(11) NULL DEFAULT 0 COMMENT '启动模式',
+  `SubFlowShowModel` int(11) NULL DEFAULT 0 COMMENT '展现模式',
+  `SubFlowHidTodolist` int(11) NULL DEFAULT 0 COMMENT '发送后是否隐藏父流程待办',
+  `SubFlowType` int(11) NULL DEFAULT 2 COMMENT '子流程类型',
+  `SubFlowModel` int(11) NULL DEFAULT 0 COMMENT '子流程模式',
+  `SubFlowSta` int(11) NULL DEFAULT 1 COMMENT '状态',
+  `ExpType` int(11) NULL DEFAULT 3 COMMENT '表达式类型',
   `CondExp` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '条件表达式',
   `YanXuToNode` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '延续到的节点',
-  `YBFlowReturnRole` int NULL DEFAULT 0 COMMENT '退回方式',
-  `ReturnToNode` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `ReturnToNodeText` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '要退回的节点',
-  `Idx` int NULL DEFAULT 0 COMMENT '顺序',
+  `YBFlowReturnRole` int(11) NULL DEFAULT 0 COMMENT '退回方式',
+  `ReturnToNode` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
+  `ReturnToNodeText` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '要退回的节点',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT '顺序',
   `SubFlowLab` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '启动文字标签',
-  `ParentFlowSendNextStepRole` int NULL DEFAULT 0 COMMENT '父流程自动运行到下一步规则',
-  `ParentFlowOverRole` int NULL DEFAULT 0 COMMENT '父流程结束规则',
-  `SubFlowNodeID` int NULL DEFAULT 0 COMMENT '指定子流程节点ID',
-  `IsAutoSendSLSubFlowOver` int NULL DEFAULT 0 COMMENT '同级子流程结束规则',
-  `StartOnceOnly` int NULL DEFAULT 0 COMMENT '仅能被调用1次(不能被重复调用).',
-  `CompleteReStart` int NULL DEFAULT 0 COMMENT '该子流程运行结束后才可以重新发起.',
-  `IsEnableSpecFlowStart` int NULL DEFAULT 0 COMMENT '指定的流程启动后,才能启动该子流程(请在文本框配置子流程).',
-  `SpecFlowStart` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '子流程编号',
+  `ParentFlowSendNextStepRole` int(11) NULL DEFAULT 0 COMMENT '父流程自动运行到下一步规则',
+  `ParentFlowOverRole` int(11) NULL DEFAULT 0 COMMENT '父流程结束规则',
+  `SubFlowNodeID` int(11) NULL DEFAULT 0 COMMENT '指定子流程节点ID',
+  `IsAutoSendSLSubFlowOver` int(11) NULL DEFAULT 0 COMMENT '同级子流程结束规则',
+  `StartOnceOnly` int(11) NULL DEFAULT 0 COMMENT '仅能被调用1次(不能被重复调用).',
+  `CompleteReStart` int(11) NULL DEFAULT 0 COMMENT '该子流程运行结束后才可以重新发起.',
+  `IsEnableSpecFlowStart` int(11) NULL DEFAULT 0 COMMENT '指定的流程启动后,才能启动该子流程(请在文本框配置子流程).',
+  `SpecFlowStart` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '子流程编号',
   `SpecFlowStartNote` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '备注',
-  `IsEnableSpecFlowOver` int NULL DEFAULT 0 COMMENT '指定的流程结束后,才能启动该子流程(请在文本框配置子流程).',
-  `SpecFlowOver` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '子流程编号',
+  `IsEnableSpecFlowOver` int(11) NULL DEFAULT 0 COMMENT '指定的流程结束后,才能启动该子流程(请在文本框配置子流程).',
+  `SpecFlowOver` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '子流程编号',
   `SpecFlowOverNote` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '备注',
   `SubFlowCopyFields` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '父流程字段对应子流程字段',
-  `BackCopyRole` int NULL DEFAULT 0 COMMENT '子流程结束后数据字段反填规则',
+  `BackCopyRole` int(11) NULL DEFAULT 0 COMMENT '子流程结束后数据字段反填规则',
   `ParentFlowCopyFields` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '子流程字段对应父流程字段',
-  `InvokeTime` int NULL DEFAULT 0 COMMENT '调用时间',
-  `IsEnableSQL` int NULL DEFAULT 0 COMMENT '按照指定的SQL配置.',
+  `InvokeTime` int(11) NULL DEFAULT 0 COMMENT '调用时间',
+  `IsEnableSQL` int(11) NULL DEFAULT 0 COMMENT '按照指定的SQL配置.',
   `SpecSQL` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'SQL语句',
-  `IsEnableSameLevelNode` int NULL DEFAULT 0 COMMENT '按照指定平级子流程节点完成后启动.',
+  `IsEnableSameLevelNode` int(11) NULL DEFAULT 0 COMMENT '按照指定平级子流程节点完成后启动.',
   `SameLevelNode` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '平级子流程节点',
   `DBSrcDoc` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'SQL内容',
-  `DBSrcType` int NULL DEFAULT 0 COMMENT '数据源类型',
-  `SendModel` int NULL DEFAULT 0 COMMENT '自动发送方式',
-  `X` int NULL DEFAULT 0 COMMENT 'X',
-  `Y` int NULL DEFAULT 0 COMMENT 'Y',
+  `DBSrcType` int(11) NULL DEFAULT 0 COMMENT '数据源类型',
+  `SendModel` int(11) NULL DEFAULT 0 COMMENT '自动发送方式',
+  `X` int(11) NULL DEFAULT 0 COMMENT 'X',
+  `Y` int(11) NULL DEFAULT 0 COMMENT 'Y',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'AtPara',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `WF_NodeSubFlow_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `WF_NodeSubFlow_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '子流程(所有类型子流程属性)' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -23788,10 +23789,10 @@ INSERT INTO `wf_nodesubflow` VALUES ('806_009_0', '008', 806, '009', '编写标�
 DROP TABLE IF EXISTS `wf_nodeteam`;
 CREATE TABLE `wf_nodeteam`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
-  `FK_Node` int NULL DEFAULT 0 COMMENT '节点',
+  `FK_Node` int(11) NULL DEFAULT 0 COMMENT '节点',
   `FK_Team` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '用户组',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `WF_NodeTeam_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `WF_NodeTeam_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '节点权限组' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -23803,28 +23804,28 @@ CREATE TABLE `wf_nodeteam`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `wf_nodetoolbar`;
 CREATE TABLE `wf_nodetoolbar`  (
-  `OID` int NOT NULL COMMENT 'OID',
-  `FK_Node` int NULL DEFAULT 0 COMMENT '节点',
+  `OID` int(11) NOT NULL COMMENT 'OID',
+  `FK_Node` int(11) NULL DEFAULT 0 COMMENT '节点',
   `Title` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
-  `ExcType` int NULL DEFAULT 0 COMMENT '执行类型',
+  `ExcType` int(11) NULL DEFAULT 0 COMMENT '执行类型',
   `UrlExt` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '连接/函数',
   `Target` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '目标',
-  `IsMyFlow` int NULL DEFAULT 0 COMMENT '工作处理器',
-  `IsMyTree` int NULL DEFAULT 0 COMMENT '流程树',
-  `IsMyView` int NULL DEFAULT 0 COMMENT '工作查看器',
-  `IsMyCC` int NULL DEFAULT 0 COMMENT '抄送工具栏',
+  `IsMyFlow` int(11) NULL DEFAULT 0 COMMENT '工作处理器',
+  `IsMyTree` int(11) NULL DEFAULT 0 COMMENT '流程树',
+  `IsMyView` int(11) NULL DEFAULT 0 COMMENT '工作查看器',
+  `IsMyCC` int(11) NULL DEFAULT 0 COMMENT '抄送工具栏',
   `IconPath` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'ICON路径',
-  `Idx` int NULL DEFAULT 0 COMMENT '顺序',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT '顺序',
   `MyFileName` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '图标',
   `MyFilePath` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'MyFilePath',
   `MyFileExt` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'MyFileExt',
   `WebPath` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'WebPath',
-  `MyFileH` int NULL DEFAULT 0 COMMENT 'MyFileH',
-  `MyFileW` int NULL DEFAULT 0 COMMENT 'MyFileW',
+  `MyFileH` int(11) NULL DEFAULT 0 COMMENT 'MyFileH',
+  `MyFileW` int(11) NULL DEFAULT 0 COMMENT 'MyFileW',
   `MyFileSize` float NULL DEFAULT NULL COMMENT 'MyFileSize',
   `Icon` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'ICON',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `WF_NodeToolbar_OID`(`OID` ASC) USING BTREE
+  INDEX `WF_NodeToolbar_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '自定义工具栏' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -23843,20 +23844,20 @@ DROP TABLE IF EXISTS `wf_part`;
 CREATE TABLE `wf_part`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
   `FlowNo` varchar(5) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程编号',
-  `NodeID` int NULL DEFAULT 0 COMMENT '节点ID',
+  `NodeID` int(11) NULL DEFAULT 0 COMMENT '节点ID',
   `PartType` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型',
-  `Tag0` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag0',
-  `Tag1` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag1',
-  `Tag2` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag2',
-  `Tag3` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag3',
-  `Tag4` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag4',
-  `Tag5` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag5',
-  `Tag6` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag6',
-  `Tag7` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag7',
-  `Tag8` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag8',
-  `Tag9` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag9',
+  `Tag0` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag0',
+  `Tag1` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag1',
+  `Tag2` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag2',
+  `Tag3` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag3',
+  `Tag4` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag4',
+  `Tag5` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag5',
+  `Tag6` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag6',
+  `Tag7` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag7',
+  `Tag8` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag8',
+  `Tag9` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag9',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `WF_Part_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `WF_Part_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '配件' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -23872,7 +23873,7 @@ CREATE TABLE `wf_powermodel`  (
   `Model` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '模块',
   `PowerFlag` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '权限标识',
   `PowerFlagName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '权限标记名称',
-  `PowerCtrlType` int NULL DEFAULT 0 COMMENT '控制类型',
+  `PowerCtrlType` int(11) NULL DEFAULT 0 COMMENT '控制类型',
   `EmpNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '人员编号',
   `EmpName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '人员名称',
   `StaNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '角色编号',
@@ -23880,7 +23881,7 @@ CREATE TABLE `wf_powermodel`  (
   `FlowNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程编号',
   `FrmID` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单ID',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `WF_PowerModel_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `WF_PowerModel_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '权限模型' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -23893,15 +23894,15 @@ CREATE TABLE `wf_powermodel`  (
 DROP TABLE IF EXISTS `wf_pushmsg`;
 CREATE TABLE `wf_pushmsg`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
-  `PushWay` int NULL DEFAULT 0 COMMENT '推送方式',
+  `PushWay` int(11) NULL DEFAULT 0 COMMENT '推送方式',
   `PushDoc` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '推送保存内容',
   `Tag` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Tag',
-  `SMSPushWay` int NULL DEFAULT 0 COMMENT '短消息发送方式',
+  `SMSPushWay` int(11) NULL DEFAULT 0 COMMENT '短消息发送方式',
   `SMSField` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '短消息字段',
   `SMSDoc` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '短消息内容模版',
   `SMSNodes` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'SMS节点s',
   `SMSPushModel` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '短消息发送设置',
-  `MailPushWay` int NULL DEFAULT 0 COMMENT '邮件发送方式',
+  `MailPushWay` int(11) NULL DEFAULT 0 COMMENT '邮件发送方式',
   `MailAddress` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '邮件字段',
   `MailTitle` varchar(2000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `MailDoc` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '邮件内容模版',
@@ -23910,22 +23911,22 @@ CREATE TABLE `wf_pushmsg`  (
   `ByEmps` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发送给指定的人员',
   `AtPara` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'AtPara',
   `FlowNo` varchar(5) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '流程',
-  `NodeID` int NULL DEFAULT 0 COMMENT '节点',
+  `NodeID` int(11) NULL DEFAULT 0 COMMENT '节点',
   `EventNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `PushWayNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `PushWayName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '推送方式名称',
-  `IsEnableSMS` int NULL DEFAULT 1 COMMENT '短消息发送方式',
-  `IsEnableEmail` int NULL DEFAULT 1 COMMENT '启用邮件?',
+  `IsEnableSMS` int(11) NULL DEFAULT 1 COMMENT '短消息发送方式',
+  `IsEnableEmail` int(11) NULL DEFAULT 1 COMMENT '启用邮件?',
   `RefPKVal` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '关联的PK',
   `EventName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '事件名称',
   `PushWayExp1` varchar(2000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '表达式1',
   `PushWayExp2` varchar(2000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '表达式2',
-  `DD` int NULL DEFAULT 1 COMMENT '钉钉?',
-  `WeChat` int NULL DEFAULT 1 COMMENT '企业微信?',
-  `Msg` int NULL DEFAULT 1 COMMENT '站内消息?',
-  `WebServices` int NULL DEFAULT 1 COMMENT 'WebServices?',
+  `DD` int(11) NULL DEFAULT 1 COMMENT '钉钉?',
+  `WeChat` int(11) NULL DEFAULT 1 COMMENT '企业微信?',
+  `Msg` int(11) NULL DEFAULT 1 COMMENT '站内消息?',
+  `WebServices` int(11) NULL DEFAULT 1 COMMENT 'WebServices?',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `WF_PushMsg_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `WF_PushMsg_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '消息推送' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -24232,14 +24233,14 @@ INSERT INTO `wf_pushmsg` VALUES ('ffe224f4-3317-4bd4-822d-33452ae16c61', 0, '', 
 DROP TABLE IF EXISTS `wf_rememberme`;
 CREATE TABLE `wf_rememberme`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
-  `FK_Node` int NULL DEFAULT 0 COMMENT '节点',
+  `FK_Node` int(11) NULL DEFAULT 0 COMMENT '节点',
   `FK_Emp` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '当前操作人员',
   `Objs` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '分配人员',
   `ObjsExt` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '分配人员Ext',
   `Emps` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '所有的工作人员',
   `EmpsExt` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '工作人员Ext',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `WF_RememberMe_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `WF_RememberMe_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '记忆我' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -24252,19 +24253,19 @@ CREATE TABLE `wf_rememberme`  (
 DROP TABLE IF EXISTS `wf_returnwork`;
 CREATE TABLE `wf_returnwork`  (
   `MyPK` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
-  `WorkID` int NULL DEFAULT 0 COMMENT 'WorkID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
-  `ReturnNode` int NULL DEFAULT 0 COMMENT '退回节点',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT 'WorkID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
+  `ReturnNode` int(11) NULL DEFAULT 0 COMMENT '退回节点',
   `ReturnNodeName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '退回节点名称',
   `Returner` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '退回人',
   `ReturnerName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '退回人名称',
-  `ReturnToNode` int NULL DEFAULT 0 COMMENT '退回到的节点',
+  `ReturnToNode` int(11) NULL DEFAULT 0 COMMENT '退回到的节点',
   `ReturnToEmp` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '退回给',
   `BeiZhu` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '退回原因',
   `RDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '退回日期',
-  `IsBackTracking` int NULL DEFAULT 0 COMMENT '是否要原路返回',
+  `IsBackTracking` int(11) NULL DEFAULT 0 COMMENT '是否要原路返回',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `WF_ReturnWork_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `WF_ReturnWork_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '退回轨迹' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
@@ -24278,27 +24279,27 @@ INSERT INTO `wf_returnwork` VALUES ('97f466357aaf490aa404a50c590fd57c', 10127014
 DROP TABLE IF EXISTS `wf_selectaccper`;
 CREATE TABLE `wf_selectaccper`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
-  `FK_Node` int NULL DEFAULT 0 COMMENT '接受人节点',
+  `FK_Node` int(11) NULL DEFAULT 0 COMMENT '接受人节点',
   `NodeName` varchar(60) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接受人节点名称',
-  `WorkID` int NULL DEFAULT 0 COMMENT 'WorkID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT 'WorkID',
   `FK_Emp` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'FK_Emp',
   `EmpName` varchar(60) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '接收人名称',
   `FK_Dept` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '部门编号',
   `DeptName` varchar(400) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '部门名称',
-  `AccType` int NULL DEFAULT 0 COMMENT '类型(@0=接受人@1=抄送人)',
+  `AccType` int(11) NULL DEFAULT 0 COMMENT '类型(@0=接受人@1=抄送人)',
   `Rec` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '记录人',
-  `Info` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '办理意见信息',
-  `IsRemember` int NULL DEFAULT 0 COMMENT '以后发送是否按本次计算',
-  `Idx` int NULL DEFAULT 0 COMMENT '顺序号(可以用于流程队列审核模式)',
-  `Tag` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '维度信息Tag',
-  `TimeLimit` int NULL DEFAULT 0 COMMENT '时限-天',
+  `Info` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '办理意见信息',
+  `IsRemember` int(11) NULL DEFAULT 0 COMMENT '以后发送是否按本次计算',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT '顺序号(可以用于流程队列审核模式)',
+  `Tag` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '维度信息Tag',
+  `TimeLimit` int(11) NULL DEFAULT 0 COMMENT '时限-天',
   `TSpanHour` float NULL DEFAULT NULL COMMENT '时限-小时',
-  `NodeIdx` int NULL DEFAULT 0 COMMENT '节点的顺序',
+  `NodeIdx` int(11) NULL DEFAULT 0 COMMENT '节点的顺序',
   `ADT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到达日期(计划)',
   `SDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '应完成日期(计划)',
   `AtPara` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'AtPara',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `WF_SelectAccper_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `WF_SelectAccper_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '选择接受/抄送人信息' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -24334,12 +24335,12 @@ INSERT INTO `wf_selectaccper` VALUES ('302_298_yuwen', 302, NULL, 298, 'yuwen', 
 DROP TABLE IF EXISTS `wf_sqltemplate`;
 CREATE TABLE `wf_sqltemplate`  (
   `No` varchar(3) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '编号',
-  `SQLType` int NULL DEFAULT 0 COMMENT '模版SQL类型',
+  `SQLType` int(11) NULL DEFAULT 0 COMMENT '模版SQL类型',
   `DBSrc` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '数据源',
-  `Name` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'SQL说明',
+  `Name` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'SQL说明',
   `Docs` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'SQL模版',
   PRIMARY KEY (`No`) USING BTREE,
-  INDEX `WF_SQLTemplate_No`(`No` ASC) USING BTREE
+  INDEX `WF_SQLTemplate_No`(`No`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = 'SQL模板' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -24354,7 +24355,7 @@ CREATE TABLE `wf_syncdata`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
   `FlowNo` varchar(10) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程编号',
   `SyncType` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '同步类型',
-  `SyncTypeT` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '同步类型',
+  `SyncTypeT` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '同步类型',
   `Note` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '备注/说明',
   `APIUrl` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `DBSrc` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
@@ -24364,7 +24365,7 @@ CREATE TABLE `wf_syncdata`  (
   `PTable` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '数据表',
   `TablePK` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '表的主键',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `WF_SyncData_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `WF_SyncData_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '流程数据同步' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -24386,10 +24387,10 @@ CREATE TABLE `wf_syncdatafield`  (
   `ToFieldKey` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '同步到字段',
   `ToFieldName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '字段名',
   `ToFieldType` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '类型',
-  `IsSync` int NULL DEFAULT 0 COMMENT '同步?',
+  `IsSync` int(11) NULL DEFAULT 0 COMMENT '同步?',
   `TurnFunc` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '转换函数',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `WF_SyncDataField_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `WF_SyncDataField_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '流程数据同步' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -24403,16 +24404,16 @@ DROP TABLE IF EXISTS `wf_task`;
 CREATE TABLE `wf_task`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
   `FK_Flow` varchar(5) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程编号',
-  `Starter` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
-  `ToNode` int NULL DEFAULT 0 COMMENT '到达的节点',
-  `ToEmps` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到达人员',
+  `Starter` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
+  `ToNode` int(11) NULL DEFAULT 0 COMMENT '到达的节点',
+  `ToEmps` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到达人员',
   `Paras` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '参数',
-  `TaskSta` int NULL DEFAULT 0 COMMENT '任务状态',
+  `TaskSta` int(11) NULL DEFAULT 0 COMMENT '任务状态',
   `Msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '消息',
   `StartDT` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `RDT` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '插入数据时间',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `WF_Task_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `WF_Task_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '任务' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -24489,18 +24490,18 @@ CREATE TABLE `wf_testver`  (
 DROP TABLE IF EXISTS `wf_transfercustom`;
 CREATE TABLE `wf_transfercustom`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
-  `WorkID` int NULL DEFAULT 0 COMMENT 'WorkID',
-  `FK_Node` int NULL DEFAULT 0 COMMENT '节点ID',
-  `NodeName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '节点名称',
-  `Worker` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '处理人(多个人用逗号分开)',
-  `WorkerName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '处理人(多个人用逗号分开)',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT 'WorkID',
+  `FK_Node` int(11) NULL DEFAULT 0 COMMENT '节点ID',
+  `NodeName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '节点名称',
+  `Worker` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '处理人(多个人用逗号分开)',
+  `WorkerName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '处理人(多个人用逗号分开)',
   `SubFlowNo` varchar(3) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '要经过的子流程编号',
   `PlanDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '计划完成日期',
-  `TodolistModel` int NULL DEFAULT 0 COMMENT '多人工作处理模式',
-  `IsEnable` int NULL DEFAULT 0 COMMENT '是否启用',
-  `Idx` int NULL DEFAULT 0 COMMENT '顺序号',
+  `TodolistModel` int(11) NULL DEFAULT 0 COMMENT '多人工作处理模式',
+  `IsEnable` int(11) NULL DEFAULT 0 COMMENT '是否启用',
+  `Idx` int(11) NULL DEFAULT 0 COMMENT '顺序号',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `WF_TransferCustom_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `WF_TransferCustom_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '自定义运行路径' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -24512,24 +24513,24 @@ CREATE TABLE `wf_transfercustom`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `wf_workflowdeletelog`;
 CREATE TABLE `wf_workflowdeletelog`  (
-  `OID` int NOT NULL COMMENT 'OID',
-  `FID` int NULL DEFAULT 0 COMMENT 'FID',
+  `OID` int(11) NOT NULL COMMENT 'OID',
+  `FID` int(11) NULL DEFAULT 0 COMMENT 'FID',
   `FK_Dept` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '部门',
   `Title` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `FlowStarter` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
   `FlowStartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起时间',
   `FK_Flow` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程',
   `FlowEnderRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '最后处理时间',
-  `FlowEndNode` int NULL DEFAULT 0 COMMENT '停留节点',
+  `FlowEndNode` int(11) NULL DEFAULT 0 COMMENT '停留节点',
   `FlowDaySpan` float NULL DEFAULT NULL COMMENT '流程时长(天)',
   `FlowEmps` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '参与人',
   `Oper` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '删除人员',
   `OperDept` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '删除人员部门',
-  `OperDeptName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '删除人员名称',
+  `OperDeptName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '删除人员名称',
   `DeleteNote` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '删除原因',
   `DeleteDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '删除日期',
   PRIMARY KEY (`OID`) USING BTREE,
-  INDEX `WF_WorkFlowDeleteLog_OID`(`OID` ASC) USING BTREE
+  INDEX `WF_WorkFlowDeleteLog_OID`(`OID`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '流程删除日志' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -24542,9 +24543,9 @@ CREATE TABLE `wf_workflowdeletelog`  (
 DROP TABLE IF EXISTS `wf_workopt`;
 CREATE TABLE `wf_workopt`  (
   `MyPK` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '主键MyPK',
-  `WorkID` int NULL DEFAULT 0 COMMENT '工作ID',
-  `NodeID` int NULL DEFAULT 0 COMMENT '节点ID',
-  `ToNodeID` int NULL DEFAULT 0 COMMENT '到达的节点ID',
+  `WorkID` int(11) NULL DEFAULT 0 COMMENT '工作ID',
+  `NodeID` int(11) NULL DEFAULT 0 COMMENT '节点ID',
+  `ToNodeID` int(11) NULL DEFAULT 0 COMMENT '到达的节点ID',
   `EmpNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '操作员',
   `FlowNo` varchar(10) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'FlowNo',
   `SendEmps` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发送到人员',
@@ -24561,12 +24562,12 @@ CREATE TABLE `wf_workopt`  (
   `CCStations` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '抄送到角色',
   `CCStationsT` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '抄送到部门',
   `CCNote` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '抄送说明',
-  `Title` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
+  `Title` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '标题',
   `NodeName` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '当前节点',
   `ToNodeName` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '到达节点',
-  `StarterName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
+  `StarterName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起人',
   `StartRDT` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发起日期',
-  `TodoEmps` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '当前处理人',
+  `TodoEmps` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '当前处理人',
   `SenderName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发送人',
   `SendRDT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '发送日期',
   `SendSDT` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '限期',
@@ -24577,7 +24578,7 @@ CREATE TABLE `wf_workopt`  (
   `UseTimeNode` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '节点耗时',
   `SendDeptLeaders` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '到部门领导',
   `SendDeptLeadersT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'SendDeptLeaders',
-  `IsJiaoJi` int NULL DEFAULT 0 COMMENT '是否求角色与部门的交集?',
+  `IsJiaoJi` int(11) NULL DEFAULT 0 COMMENT '是否求角色与部门的交集?',
   `HQEmps` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '加签到人员',
   `HQDepts` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '加签到部门',
   `HQStas` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '加签到角色',
@@ -24586,7 +24587,7 @@ CREATE TABLE `wf_workopt`  (
   `HQDeptsT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'HQDepts',
   `HQStasT` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '加签到角色',
   PRIMARY KEY (`MyPK`) USING BTREE,
-  INDEX `WF_WorkOpt_MyPK`(`MyPK` ASC) USING BTREE
+  INDEX `WF_WorkOpt_MyPK`(`MyPK`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '工作处理器' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -24729,37 +24730,37 @@ INSERT INTO `wf_workopt` VALUES ('zhoushengyu_2903_2904_304', 304, 2903, 2904, '
 -- ----------------------------
 DROP TABLE IF EXISTS `xs_orderbill`;
 CREATE TABLE `xs_orderbill`  (
-  `FInterID` int NOT NULL,
+  `FInterID` int(11) NOT NULL,
   `FBillNo` varchar(80) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
   `FDate` datetime NOT NULL,
-  `FYear` int NOT NULL,
-  `FPeriod` int NOT NULL,
-  `FDeptID` int NULL DEFAULT NULL,
-  `FEmpID` int NULL DEFAULT NULL,
-  `FCustID` int NOT NULL,
-  `FSettleID` int NOT NULL,
-  `FMakeID` int NOT NULL,
+  `FYear` int(11) NOT NULL,
+  `FPeriod` int(11) NOT NULL,
+  `FDeptID` int(11) NULL DEFAULT NULL,
+  `FEmpID` int(11) NULL DEFAULT NULL,
+  `FCustID` int(11) NOT NULL,
+  `FSettleID` int(11) NOT NULL,
+  `FMakeID` int(11) NOT NULL,
   `FMakeDate` datetime NULL DEFAULT NULL,
-  `FCheckID` int NULL DEFAULT NULL,
+  `FCheckID` int(11) NULL DEFAULT NULL,
   `FCheckDate` datetime NULL DEFAULT NULL,
-  `FCloserID` int NULL DEFAULT NULL,
+  `FCloserID` int(11) NULL DEFAULT NULL,
   `FCloserDate` datetime NULL DEFAULT NULL,
-  `Fstatus` int NOT NULL,
-  `FCloseCause` int NOT NULL,
+  `Fstatus` int(11) NOT NULL,
+  `FCloseCause` int(11) NOT NULL,
   `FNote` varchar(255) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
-  `FProvinceID` int NOT NULL,
+  `FProvinceID` int(11) NOT NULL,
   `FContactPerson` varchar(60) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
   `FAddress` varchar(255) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
   `FPhone` varchar(80) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
   `FCancel` bit(1) NOT NULL,
-  `FCancelBillID` int NOT NULL,
+  `FCancelBillID` int(11) NOT NULL,
   `FCancelDate` datetime NULL DEFAULT NULL,
-  `FCloserStatus` int NULL DEFAULT NULL,
-  `FCash` int NOT NULL,
-  `FSalesType` int NOT NULL,
+  `FCloserStatus` int(11) NULL DEFAULT NULL,
+  `FCash` int(11) NOT NULL,
+  `FSalesType` int(11) NOT NULL,
   `FRemitMoneyID` varchar(80) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
   `FRemitMoney` varchar(20) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
-  `FOutStockModel` int NOT NULL
+  `FOutStockModel` int(11) NOT NULL
 ) ENGINE = InnoDB CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -24771,11 +24772,11 @@ CREATE TABLE `xs_orderbill`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `xs_orderbillentry`;
 CREATE TABLE `xs_orderbillentry`  (
-  `FInterID` int NOT NULL,
-  `FEntryID` int NOT NULL,
-  `FDetailID` int NOT NULL,
-  `FInvModelID` int NOT NULL,
-  `FItemID` int NOT NULL,
+  `FInterID` int(11) NOT NULL,
+  `FEntryID` int(11) NOT NULL,
+  `FDetailID` int(11) NOT NULL,
+  `FInvModelID` int(11) NOT NULL,
+  `FItemID` int(11) NOT NULL,
   `FPrepareDate` datetime NULL DEFAULT NULL,
   `FPieceNum` decimal(18, 4) NOT NULL,
   `FQty` decimal(18, 6) NULL DEFAULT NULL,
@@ -24797,10 +24798,10 @@ CREATE TABLE `xs_orderbillentry`  (
   `FInvoiceMoney` decimal(10, 0) NOT NULL,
   `FReturnMoney` decimal(18, 10) NOT NULL,
   `FNote` varchar(255) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
-  `FCloseStatus` int NULL DEFAULT NULL,
-  `FHookerID` int NULL DEFAULT NULL,
+  `FCloseStatus` int(11) NULL DEFAULT NULL,
+  `FHookerID` int(11) NULL DEFAULT NULL,
   `FHookerDate` datetime NULL DEFAULT NULL,
-  `FHookerFlag` int NOT NULL,
+  `FHookerFlag` int(11) NOT NULL,
   `FHookInterID` varchar(80) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
   `FHookMoney` decimal(18, 2) NOT NULL,
   `FLowPrice` decimal(18, 10) NULL DEFAULT NULL,
@@ -24866,5 +24867,43 @@ CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `v_myflowdata` AS select 
 -- ----------------------------
 DROP VIEW IF EXISTS `wf_empworks`;
 CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `wf_empworks` AS select `a`.`PRI` AS `PRI`,`a`.`WorkID` AS `WorkID`,`b`.`IsRead` AS `IsRead`,`a`.`Starter` AS `Starter`,`a`.`StarterName` AS `StarterName`,`a`.`WFState` AS `WFState`,`a`.`FK_Dept` AS `FK_Dept`,`a`.`DeptName` AS `DeptName`,`b`.`FK_Dept` AS `TodoEmpDeptNo`,`a`.`FK_Flow` AS `FK_Flow`,`a`.`FlowName` AS `FlowName`,`a`.`PWorkID` AS `PWorkID`,`a`.`PFlowNo` AS `PFlowNo`,`b`.`FK_Node` AS `FK_Node`,`b`.`NodeName` AS `NodeName`,`a`.`Title` AS `Title`,`a`.`RDT` AS `RDT`,`b`.`RDT` AS `ADT`,`b`.`SDT` AS `SDT`,`b`.`FK_Emp` AS `FK_Emp`,`b`.`FID` AS `FID`,`a`.`FK_FlowSort` AS `FK_FlowSort`,`a`.`SysType` AS `SysType`,`a`.`SDTOfNode` AS `SDTOfNode`,`a`.`SendDT` AS `SendDT`,`a`.`GuestNo` AS `GuestNo`,`a`.`GuestName` AS `GuestName`,`a`.`BillNo` AS `BillNo`,`a`.`TodoEmps` AS `TodoEmps`,`a`.`TodoEmpsNum` AS `TodoEmpsNum`,`a`.`TodoSta` AS `TodoSta`,`a`.`TaskSta` AS `TaskSta`,`a`.`FlowNote` AS `FlowNote`,0 AS `ListType`,`a`.`Sender` AS `Sender`,`a`.`AtPara` AS `AtPara`,`a`.`Domain` AS `Domain`,`a`.`OrgNo` AS `OrgNo`,`c`.`Idx` AS `FlowIdx`,`d`.`Idx` AS `FlowSortIdx` from (((`wf_generworkflow` `a` join `wf_generworkerlist` `b`) join `wf_flow` `c`) join `wf_flowsort` `d`) where ((`b`.`IsEnable` = 1) and (`b`.`IsPass` = 0) and (`a`.`WorkID` = `b`.`WorkID`) and (`a`.`FK_Node` = `b`.`FK_Node`) and (`a`.`WFState` <> 0) and (`b`.`WhoExeIt` <> 1) and (`a`.`FK_Flow` = `c`.`No`) and (`a`.`FK_FlowSort` = `d`.`No`) and (`c`.`FK_FlowSort` = `d`.`No`)) union select `a`.`PRI` AS `PRI`,`a`.`WorkID` AS `WorkID`,`b`.`Sta` AS `IsRead`,`a`.`Starter` AS `Starter`,`a`.`StarterName` AS `StarterName`,2 AS `WFState`,`a`.`FK_Dept` AS `FK_Dept`,`a`.`DeptName` AS `DeptName`,'' AS `TodoEmpDeptNo`,`a`.`FK_Flow` AS `FK_Flow`,`a`.`FlowName` AS `FlowName`,`a`.`PWorkID` AS `PWorkID`,`a`.`PFlowNo` AS `PFlowNo`,`b`.`NodeIDWork` AS `FK_Node`,`b`.`NodeName` AS `NodeName`,`a`.`Title` AS `Title`,`a`.`RDT` AS `RDT`,`b`.`RDT` AS `ADT`,`b`.`RDT` AS `SDT`,`b`.`CCTo` AS `FK_Emp`,`b`.`FID` AS `FID`,`a`.`FK_FlowSort` AS `FK_FlowSort`,`a`.`SysType` AS `SysType`,`a`.`SDTOfNode` AS `SDTOfNode`,`a`.`SendDT` AS `SendDT`,`a`.`GuestNo` AS `GuestNo`,`a`.`GuestName` AS `GuestName`,`a`.`BillNo` AS `BillNo`,`a`.`TodoEmps` AS `TodoEmps`,`a`.`TodoEmpsNum` AS `TodoEmpsNum`,0 AS `TodoSta`,0 AS `TaskSta`,`a`.`FlowNote` AS `FlowNote`,1 AS `ListType`,`b`.`RecEmpNo` AS `Sender`,((0 <> '@IsCC=1') or (0 <> `a`.`AtPara`)) AS `AtPara`,`a`.`Domain` AS `Domain`,`a`.`OrgNo` AS `OrgNo`,`c`.`Idx` AS `FlowIdx`,`d`.`Idx` AS `FlowSortIdx` from (((`wf_generworkflow` `a` join `wf_cclist` `b`) join `wf_flow` `c`) join `wf_flowsort` `d`) where ((`a`.`WorkID` = `b`.`WorkID`) and (`b`.`Sta` <= 1) and (`b`.`InEmpWorks` = 1) and (`a`.`WFState` <> 0) and (`a`.`FK_Flow` = `c`.`No`) and (`a`.`FK_FlowSort` = `d`.`No`) and (`c`.`FK_FlowSort` = `d`.`No`));
+
+-- ----------------------------
+-- Procedure structure for ModifyTrackMyPK
+-- ----------------------------
+DROP PROCEDURE IF EXISTS `ModifyTrackMyPK`;
+delimiter ;;
+CREATE PROCEDURE `ModifyTrackMyPK`()
+BEGIN
+    DECLARE done INT DEFAULT FALSE;
+    DECLARE alter_sql TEXT;
+
+    DECLARE cursor_sql CURSOR FOR
+SELECT CONCAT('ALTER TABLE ', TABLE_NAME, ' MODIFY MyPK BIGINT;')
+FROM INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_SCHEMA = 'ruoyijflowvue3rel'  -- 替换为你的数据库名
+  AND TABLE_NAME LIKE 'nd%track'
+  AND COLUMN_NAME = 'MyPK';
+
+DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = TRUE;
+
+OPEN cursor_sql;
+
+read_loop: LOOP
+        FETCH cursor_sql INTO alter_sql;
+        IF done THEN
+            LEAVE read_loop;
+END IF;
+        -- 执行 ALTER TABLE 语句
+        SET @sql = alter_sql;
+PREPARE stmt FROM @sql;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+END LOOP;
+
+CLOSE cursor_sql;
+END
+;;
+delimiter ;
 
 SET FOREIGN_KEY_CHECKS = 1;

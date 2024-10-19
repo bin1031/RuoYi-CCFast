@@ -52,6 +52,13 @@ public class Flow extends bp.en.EntityNoName
 	public final void setDTSWay(DataDTSWay value)  {
 		this.SetValByKey(FlowAttr.DataDTSWay, value.getValue());
 	}
+
+	public final int getDTSWayForTS() {
+		return this.GetValIntByKey(FlowAttr.DTSWay);
+	}
+	public final void setDTSWayForTS(int value) {
+		this.SetValByKey(FlowAttr.DTSWay, value);
+	}
 	public final FlowDTSTime getDTSTime() {
 		return FlowDTSTime.forValue(this.GetValIntByKey(FlowAttr.DTSTime));
 	}
@@ -559,6 +566,14 @@ public class Flow extends bp.en.EntityNoName
 				wk.SetValByKey(GERptAttr.FK_NY, DataType.getCurrentYearMonth());
 				wk.SetValByKey(GERptAttr.FK_Dept, emp.getDeptNo());
 				wk.setFID(0);
+				for (Object k : paras.keySet())
+				{
+					if(k == null) continue;
+					if (paras.get(k)==null) continue;
+
+					// String val = ;
+					wk.SetValByKey(k.toString(),paras.get(k) );
+				}
 
 				///#region 写入work 数据.
 				try
@@ -1215,13 +1230,13 @@ public class Flow extends bp.en.EntityNoName
 							{
 								continue;
 							}
-							if (fn.getFKFrm().equals(fnParent.getFKFrm()) == false)
+							if (fn.getFrmID().equals(fnParent.getFrmID()) == false)
 							{
 								continue;
 							}
 
 							//父流程表单.
-							GEEntity geEnFrom = new GEEntity(fnParent.getFKFrm());
+							GEEntityOID geEnFrom = new GEEntityOID(fnParent.getFrmID());
 							geEnFrom.setOID(PWorkID);
 							if (geEnFrom.RetrieveFromDBSources() == 0)
 							{
@@ -2508,11 +2523,20 @@ public class Flow extends bp.en.EntityNoName
 		DataTable dtNodes = nds.ToDataTableField("WF_Node");
 		ds.Tables.add(dtNodes);
 
+		FlowOrgs flowOrgs = new FlowOrgs();
+		flowOrgs.Retrieve(FlowOrgAttr.FlowNo,this.getNo());
+		DataTable dtFlowOrgs = flowOrgs.ToDataTableField("WF_FlowOrg");
+		ds.Tables.add(dtFlowOrgs);
+
 		//节点属性
 		NodeExts ndexts = new NodeExts(this.getNo());
 		DataTable dtNodeExts = ndexts.ToDataTableField("WF_NodeExt");
 		ds.Tables.add(dtNodeExts);
 
+		NodeWorkChecks nodeWorkChecks = new NodeWorkChecks();
+		nodeWorkChecks.Retrieve(NodeAttr.FK_Flow, this.getNo(), NodeAttr.Step);
+		DataTable dtNodeWorkChecks = nodeWorkChecks.ToDataTableField("WF_NodeWorkCheck");
+		ds.Tables.add(dtNodeWorkChecks);
 		//接收人规则
 		Selectors selectors = new Selectors(this.getNo());
 		DataTable dtSelectors = selectors.ToDataTableField("WF_Selector");
@@ -3571,7 +3595,7 @@ public class Flow extends bp.en.EntityNoName
 
 		if (SystemConfig.getAppCenterDBType() == DBType.HGDB || DBAccess.getAppCenterDBType() == DBType.UX)
 		{
-			DBAccess.RunSQL("DELETE FROM Sys_GroupField WHERE FrmID='" + fk_mapData + "' AND  ''||OID NOT IN (SELECT GroupID FROM Sys_MapAttr WHERE FK_MapData = '" + fk_mapData + "')");
+			DBAccess.RunSQL("DELETE FROM Sys_GroupField WHERE FrmID='" + fk_mapData + "' AND  OID NOT IN (SELECT GroupID FROM Sys_MapAttr WHERE FK_MapData = '" + fk_mapData + "')");
 		}
 		else
 		{
@@ -3725,6 +3749,7 @@ public class Flow extends bp.en.EntityNoName
 	 单据格式
 	 */
 	public final String getBillNoFormat() {
+
 		return this.GetValStringByKey(FlowAttr.BillNoFormat);
 	}
 	public final void setBillNoFormat(String value)  {
@@ -3737,6 +3762,21 @@ public class Flow extends bp.en.EntityNoName
 		return this.GetValStringByKey(FlowAttr.FK_FlowSort);
 	}
 	public final void setFlowSortNo(String value)  {
+		if (DataType.IsNullOrEmpty(value) ==true)
+		{
+			if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+			{
+				String sql = "SELECT No FROM WF_FlowSort WHERE ParentNo='0'";
+				String sortNo = DBAccess.RunSQLReturnStringIsNull(sql, "100");
+				this.SetValByKey(FlowAttr.FK_FlowSort, sortNo);
+				return;
+			}
+			else
+			{
+				this.SetValByKey(FlowAttr.FK_FlowSort, WebUser.getOrgNo());
+				return;
+			}
+		}
 		this.SetValByKey(FlowAttr.FK_FlowSort, value);
 	}
 	/**
@@ -3840,6 +3880,10 @@ public class Flow extends bp.en.EntityNoName
 	 */
 	public final FrmEvents getFrmEvents() throws Exception {
 		FrmEvents ens = (FrmEvents) this.GetEntitiesAttrFromAutoNumCache(new FrmEvents(), FrmEventAttr.FK_Flow, this.getNo(), null, null, null);
+		if(ens.size() == 0){
+			ens = (FrmEvents)this.GetEntitiesAttrFromAutoNumCache(new FrmEvents(),
+					FrmEventAttr.RefPKVal, this.getNo());
+		}
 		return ens instanceof FrmEvents ? (FrmEvents)ens : null;
 	}
 	/**
@@ -3982,7 +4026,7 @@ public class Flow extends bp.en.EntityNoName
 		//(启用后,ccflow就会为已知道的节点填充处理人到WF_SelectAccper)
 		map.AddTBInt(FlowAttr.IsFullSA, 0, "是否自动计算未来的处理人？", false, false);
 		map.AddTBInt(FlowAttr.IsMD5, 0, "IsMD5", false, false);
-		//Hongyan
+
 		map.AddTBInt(FlowAttr.IsEnableDBVer, 0, "是否是启用数据版本控制", false, false);
 		map.AddTBInt(FlowAttr.Idx, 0, "显示顺序号(在发起列表中)", true, false);
 
@@ -4057,7 +4101,7 @@ public class Flow extends bp.en.EntityNoName
 		// 改造参数类型.
 		map.AddTBInt(FlowAttr.DevModelType, 0, "设计模式", false, false);
 		map.AddTBString(FlowAttr.DevModelPara, null, "设计模式参数", false, false, 0, 50, 10, false);
-		//  map.AddTBString(FlowAttr.Domain, null, "Domain", true, true, 0, 50, 10);
+		//  map.AddTBString(FlowAttr.DomainExt, null, "DomainExt", true, true, 0, 50, 10);
 		//参数.
 		map.AddTBAtParas(1000);
 
@@ -4065,6 +4109,8 @@ public class Flow extends bp.en.EntityNoName
 		///#region 数据同步方案
 		//数据同步方式.
 		map.AddTBInt(FlowAttr.DataDTSWay, DataDTSWay.None.getValue(), "同步方式", true, true);
+		map.AddTBInt(FlowAttr.DTSWay, 0, "同步方式", true, true);
+
 		map.AddTBString(FlowAttr.DTSDBSrc, null, "数据源", true, false, 0, 200, 100, false);
 		map.AddTBString(FlowAttr.DTSBTable, null, "业务表名", true, false, 0, 200, 100, false);
 		map.AddTBString(FlowAttr.DTSBTablePK, null, "业务表主键", false, false, 0, 32, 10);
@@ -4075,6 +4121,8 @@ public class Flow extends bp.en.EntityNoName
 		map.AddTBString("Icon", null, "Icon", true, true, 0, 50, 10);
 		map.AddTBString("TestSysPara", null, "流程系统参数", false, true, 0, 100, 10);
 		map.AddTBString("TestFrmPara", null, "表单填充数据", false, true, 0, 100, 10);
+
+		map.AddTBInt("ShareSln", 0, "执行同步时间点", true, true);
 
 		///#endregion 数据同步方案
 
@@ -4125,15 +4173,15 @@ public class Flow extends bp.en.EntityNoName
 		String strs = "";
 		for (FrmNode nd : fns.ToJavaList())
 		{
-			if (strs.contains("@" + nd.getFKFrm()) == true)
+			if (strs.contains("@" + nd.getFrmID()) == true)
 			{
 				continue;
 			}
 
-			strs += "@" + nd.getFKFrm() + "@";
+			strs += "@" + nd.getFrmID() + "@";
 			try
 			{
-				MapData md = new MapData(nd.getFKFrm());
+				MapData md = new MapData(nd.getFrmID());
 				DBAccess.RunSQL("DELETE FROM " + md.getPTable() + " WHERE OID in (" + mysql + ")");
 			}
 			catch (java.lang.Exception e)
@@ -4178,8 +4226,11 @@ public class Flow extends bp.en.EntityNoName
 			DBAccess.RunSQL("DELETE FROM " + this.getPTable());
 		}
 
-		DBAccess.RunSQL("DELETE FROM WF_CH WHERE FK_Flow='" + this.getNo() + "'");
+		if (DBAccess.IsExitsTableCol("WF_CH", "FlowNo"))
+			DBAccess.RunSQL("DELETE FROM WF_CH WHERE FK_Flow='" + this.getNo() + "'");
 
+		if (DBAccess.IsExitsTableCol("WF_CH", "FK_Flow"))
+			DBAccess.RunSQL("DELETE FROM WF_CH WHERE FK_Flow='" + this.getNo() + "'");
 		//DBAccess.RunSQL("DELETE FROM Sys_MapExt WHERE FK_MapData LIKE 'ND"+int.Parse(this.getNo())+"%'" );
 
 		//删除节点数据。
@@ -4256,6 +4307,32 @@ public class Flow extends bp.en.EntityNoName
 		{
 			DBAccess.RunSQL("UPDATE  WF_Emp Set StartFlows ='' WHERE OrgNo='" + WebUser.getOrgNo() + "'");
 		}
+
+		//#region 如果不是节点表单，流程表单: 给表单找一个目录 - 放入根目录下.
+		if ( DataType.IsNullOrEmpty(this.getFlowSortNo()) == true)
+		{
+			String treeNo = "";
+			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+				treeNo = WebUser.getOrgNo();
+			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
+			{
+				String sql = "SELECT No FROM WF_FlowSort WHERE OrgNo='" + WebUser.getNo() + "'";
+				treeNo = DBAccess.RunSQLReturnStringIsNull(sql, "");
+				if (DataType.IsNullOrEmpty(treeNo) == true)
+				{
+					sql = "SELECT No FROM WF_FlowSort";
+					treeNo = DBAccess.RunSQLReturnStringIsNull(sql, "");
+				}
+			}
+			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+			{
+				String sql = "SELECT No FROM WF_FlowSort ";
+				treeNo = DBAccess.RunSQLReturnStringIsNull(sql, "");
+			}
+			this.SetValByKey("FK_FlowSort", treeNo);
+		}
+		this.SetValByKey("Icon", "icon-plane");
+        // #endregion 给表单找一个目录.
 
 		return super.beforeInsert();
 	}
@@ -4405,10 +4482,11 @@ public class Flow extends bp.en.EntityNoName
 		//删除权限控制.
 		sql += "@ DELETE FROM Sys_FrmSln WHERE FK_Flow='" + this.getNo() + "'";
 		//考核表
-		sql += "@ DELETE FROM WF_CH WHERE FK_Flow='" + this.getNo() + "'";
+		//sql += "@ DELETE FROM WF_CH WHERE FK_Flow='" + this.getNo() + "'";
 		//删除抄送
 		sql += "@ DELETE FROM WF_CCList WHERE FlowNo='" + this.getNo() + "'";
 
+		sql += "@ DELETE FROM WF_CCRole WHERE FlowNo='" + this.getNo() + "'";
 
 		sql += "@ DELETE  FROM WF_Node WHERE FK_Flow='" + this.getNo() + "'";
 		sql += "@ DELETE  FROM WF_LabNote WHERE FK_Flow='" + this.getNo() + "'";
@@ -4640,5 +4718,6 @@ public class Flow extends bp.en.EntityNoName
 	}
 
 	///#endregion 版本管理.
+
 
 }

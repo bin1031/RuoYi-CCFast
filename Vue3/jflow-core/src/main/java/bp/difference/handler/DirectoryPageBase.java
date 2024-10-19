@@ -109,9 +109,9 @@ public abstract class DirectoryPageBase {
 			return 1;
 		return Integer.parseInt(str);
 	}
-	public String getDomain()throws Exception
+	public String getDomainExt()throws Exception
 	{
-		String str = this.GetRequestVal("Domain");
+		String str = this.GetRequestVal("DomainExt");
 		if (DataType.IsNullOrEmpty(str) == true)
 			return null;
 		return str;
@@ -172,7 +172,7 @@ public abstract class DirectoryPageBase {
 			}
 			tempVar = mp.invoke(myEn, paras);
 		} catch (InvocationTargetException e ) {
-			//e.printStackTrace();
+			e.printStackTrace();
 			String msg = null;
 			if(e.getTargetException()!=null && e.getTargetException().getCause()!=null){
 				msg = e.getTargetException().toString();
@@ -645,6 +645,16 @@ public abstract class DirectoryPageBase {
 			return bp.wf.Dev2Interface.Flow_TurnFlowMark2FlowNo(str);
 		return str;
 	}
+	public String getMsg()
+	{
+		String str = this.GetRequestVal("Msg");
+		if (DataType.IsNullOrEmpty(str) == true)
+		{
+			return null;
+		}
+		return str;
+	}
+
 	/**
 	 人员编号
 	 */
@@ -728,6 +738,10 @@ public abstract class DirectoryPageBase {
 
 		if (str == null || str.equals("") || str.equals("null"))
 			str = this.GetRequestVal("OID");
+
+		// For: QDingShuKe
+		if (str == null || str.equals("") || str.equals("null"))
+			str = this.GetRequestVal("instanceId");
 
 		if (str == null || str.equals("") || str.equals("null"))
 			return 0;
@@ -829,7 +843,7 @@ public abstract class DirectoryPageBase {
 		// String str = this.context.Request.QueryString["RefPKVal");
 		String str = this.getRequest().getParameter("RefPKVal");
 		if (str == null) {
-			return "1";
+			str = "0";
 		}
 		return str;
 	}
@@ -1055,34 +1069,5 @@ public abstract class DirectoryPageBase {
 			return null;
 		return str;
 	}
-
-
-	/**
-	 * 输出Alert
-	 * param response
-	 * param msg
-	 * @throws IOException
-	 */
-	protected void printAlert(HttpServletResponse response, String msg) throws IOException{
-		response.setContentType("text/html; charset=utf-8");
-		PrintWriter out = response.getWriter();
-		out.write("<script language='javascript'>alert('" + msg + "');</script>");
-		out.flush();
-	}
-	protected void printAlertReload(HttpServletResponse response, String msg,String url) throws IOException{
-		response.setContentType("text/html; charset=utf-8");
-		PrintWriter out = response.getWriter();
-		out.write("<script language='javascript'>alert('" + msg + "');window.location.href='"+url+"';</script>");
-		out.flush();
-	}
-
-
-	protected void winClose(HttpServletResponse response) throws IOException{
-		response.setContentType("text/html; charset=utf-8");
-		PrintWriter out = response.getWriter();
-		out.write("<script language='javascript'> window.close();</script>");
-		out.flush();
-	}
-
 
 }

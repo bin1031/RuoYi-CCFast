@@ -123,6 +123,7 @@ public class FrmEvents extends EntitiesMyPK
 		doc = doc.replace("@WebUser.No", WebUser.getNo());
 		doc = doc.replace("@WebUser.Name", WebUser.getName());
 		doc = doc.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
+		doc = doc.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 		doc = doc.replace("@FK_Node", nev.getFrmID().replace("ND", ""));
 		doc = doc.replace("@FrmID", nev.getFrmID());
 		doc = doc.replace("@FK_MapData", nev.getFrmID());

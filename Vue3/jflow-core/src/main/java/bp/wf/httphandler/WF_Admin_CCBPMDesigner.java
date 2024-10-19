@@ -12,15 +12,15 @@ import bp.wf.*;
 import java.util.*;
 import java.time.*;
 
-/** 
- 初始化函数 
+/**
+ 初始化函数
 */
 public class WF_Admin_CCBPMDesigner extends bp.difference.handler.DirectoryPageBase
 {
-	/** 
+	/**
 	 选择器
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String SelectFlows_Init() throws Exception {
 		String fk_flowsort = this.GetRequestVal("FK_FlowSort").substring(1);
@@ -83,11 +83,11 @@ public class WF_Admin_CCBPMDesigner extends bp.difference.handler.DirectoryPageB
 			dtFlows.Columns.get(2).ColumnName = "FK_FlowSort";
 		}
 
-		//转化为 json 
+		//转化为 json
 		return bp.tools.Json.ToJson(ds);
 	}
 
-	/** 
+	/**
 	 按照管理员登录.
 	 @return 登录信息
 	*/
@@ -124,16 +124,16 @@ public class WF_Admin_CCBPMDesigner extends bp.difference.handler.DirectoryPageB
 		return bp.tools.Json.ToJson(dt);
 	}
 
-	/** 
+	/**
 	 构造函数
 	*/
 	public WF_Admin_CCBPMDesigner()
 	{
 	}
-	/** 
+	/**
 	 执行流程设计图的保存.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Designer_Save() throws Exception {
 
@@ -289,7 +289,9 @@ public class WF_Admin_CCBPMDesigner extends bp.difference.handler.DirectoryPageB
 					sql = " UPDATE WF_Direction SET ToNodeName = WF_Node.Name,NodeType=WF_Node.NodeType FROM WF_Node  ";
 					sql += " WHERE WF_Direction.ToNode = WF_Node.NodeID AND WF_Direction.FK_Flow='" + this.getFlowNo() + "'";
 					break;
-				 case Oracle:
+				case Oracle:
+				case DM:
+				case GBASE8CByOracle:
 					 sql = "UPDATE WF_Direction E SET ToNodeName=(SELECT U.Name FROM WF_Node U WHERE E.ToNode=U.NodeID AND U.FK_Flow='" + this.getFlowNo() + "'), NodeType=(SELECT U.NodeType FROM WF_Node U WHERE E.ToNode=U.NodeID AND U.FK_Flow='" + this.getFlowNo() + "') WHERE EXISTS (SELECT 1 FROM WF_Node U WHERE E.ToNode=U.NodeID  AND U.FK_Flow='" + this.getFlowNo() + "')";
 					break;
 				default:
@@ -315,10 +317,10 @@ public class WF_Admin_CCBPMDesigner extends bp.difference.handler.DirectoryPageB
 		}
 	}
 
-	/** 
+	/**
 	 下载流程模版
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String ExpFlowTemplete() throws Exception {
 		Flow flow = new Flow(this.getFlowNo());
@@ -326,10 +328,10 @@ public class WF_Admin_CCBPMDesigner extends bp.difference.handler.DirectoryPageB
 		String docs = DataType.ReadTextFile(fileXml);
 		return docs;
 	}
-	/** 
+	/**
 	 返回临时文件.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DownFormTemplete() throws Exception {
 		DataSet ds = bp.sys.CCFormAPI.GenerHisDataSet_AllEleInfo(this.getFrmID());
@@ -340,18 +342,18 @@ public class WF_Admin_CCBPMDesigner extends bp.difference.handler.DirectoryPageB
 		return docs;
 	}
 
-	/** 
-	 使管理员登录使管理员登录    /// 
-	 @return 
+	/**
+	 使管理员登录使管理员登录    ///
+	 @return
 	*/
 	public final String LetLogin() throws Exception {
 		LetAdminLogin(this.GetRequestVal("UserNo"), true);
 		return "登录成功.";
 	}
-	/** 
+	/**
 	 获得枚举列表的JSON.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Logout() throws Exception {
 		Dev2Interface.Port_SigOut();
@@ -362,10 +364,10 @@ public class WF_Admin_CCBPMDesigner extends bp.difference.handler.DirectoryPageB
 
 
 		///#region 主页.
-	/** 
+	/**
 	 初始化登录界面.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Default_Init()
 	{
@@ -436,10 +438,10 @@ public class WF_Admin_CCBPMDesigner extends bp.difference.handler.DirectoryPageB
 
 		return bp.tools.Json.ToJson(ht);
 	}
-	/** 
+	/**
 	 初始化登录界面.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Login_Init() throws Exception {
 		//检查数据库连接.
@@ -521,20 +523,20 @@ public class WF_Admin_CCBPMDesigner extends bp.difference.handler.DirectoryPageB
 
 		return "url@../../AppClassic/Login.htm?DoType=Logout";
 	}
-	/** 
+	/**
 	初始化当前登录人的下的所有组织
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String SelectOneOrg_Init() throws Exception {
 	   Orgs orgs = new Orgs();
 		orgs.RetrieveInSQL("SELECT OrgNo FROM Port_OrgAdminer WHERE FK_Emp='" + WebUser.getNo() + "'");
 		return orgs.ToJson("dt");
 	}
-	/** 
+	/**
 	选择一个组织
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String SelectOneOrg_Selected() throws Exception {
 		WebUser.setOrgNo(this.getOrgNo());
@@ -577,10 +579,10 @@ public class WF_Admin_CCBPMDesigner extends bp.difference.handler.DirectoryPageB
 		}
 	}
 
-	/** 
+	/**
 	 让admin登录
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String LetAdminLoginByToken()
 	{
@@ -598,7 +600,7 @@ public class WF_Admin_CCBPMDesigner extends bp.difference.handler.DirectoryPageB
 			return "err@登录失败:" + ex.getMessage();
 		}
 	}
-	/** 
+	/**
 	 让admin 登录
 	 @param empNo 当前的语言
 	 @return 成功则为空，有异常时返回异常信息

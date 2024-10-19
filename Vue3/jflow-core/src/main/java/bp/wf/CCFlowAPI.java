@@ -3,13 +3,20 @@ package bp.wf;
 import bp.da.*;
 import bp.difference.handler.CommonUtils;
 import bp.sys.*;
+import bp.tools.JflowThreadPoolTaskExecutor;
 import bp.web.*;
 import bp.en.*;
 import bp.wf.template.*;
 import bp.wf.template.sflow.*;
 import bp.difference.*;
+import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
+import org.springframework.web.context.request.RequestAttributes;
+import org.springframework.web.context.request.RequestContextHolder;
+
 import java.util.*;
 import java.time.*;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Future;
 
 /**
  流程的API.
@@ -85,6 +92,7 @@ public class CCFlowAPI
 
 			//获得表单模版.
 			DataSet myds = bp.sys.CCFormAPI.GenerHisDataSet(frmID, nd.getName(), null);
+
 			//现在版本不是主版本的情况
 			if (frmID.equals(nd.getNodeFrmID()) == false)
 			{
@@ -219,28 +227,49 @@ public class CCFlowAPI
 			{
 				frmNode.setItIsEnableLoadData(true);
 			}
-
 				///#endregion 处理表单权限控制方案: 如果是绑定单个表单的时候.
 
-			//把流程信息表发送过去.
+			RequestAttributes requestAttributes = RequestContextHolder.getRequestAttributes();
 			GenerWorkFlow gwf = new GenerWorkFlow();
-			gwf.setWorkID(realWorkID);
-			gwf.RetrieveFromDBSources();
-			myds.Tables.add(gwf.ToDataTableField("WF_GenerWorkFlow"));
-
-			//加入WF_Node.
-			DataTable WF_Node = nd.ToDataTableField("WF_Node");
-			myds.Tables.add(WF_Node);
-
-
-				///#region 加入组件的状态信息, 在解析表单的时候使用.
-			FrmNodeComponent fnc = new FrmNodeComponent(nd.getNodeID());
-			nd.WorkID = workID; //为获取表单ID提供参数.
-
-
+			//把流程信息表发送过去.
+			ThreadPoolTaskExecutor threadPoolTaskExecutor= JflowThreadPoolTaskExecutor.getInstance();
+			Future<Boolean> futureGenerWorkFlow = threadPoolTaskExecutor.submit(new Callable<Boolean>() {
+				@Override
+				public Boolean call() throws Exception {
+					RequestContextHolder.setRequestAttributes(requestAttributes);
+					gwf.setWorkID(realWorkID);
+					gwf.RetrieveFromDBSources();
+					myds.Tables.add(gwf.ToDataTableField("WF_GenerWorkFlow"));
+					return true;
+				}
+			});
+			Future<Boolean> futureWF_Node = threadPoolTaskExecutor.submit(new Callable<Boolean>() {
+				@Override
+				public Boolean call() throws Exception {
+					RequestContextHolder.setRequestAttributes(requestAttributes);
+					//加入WF_Node.
+					DataTable WF_Node = nd.ToDataTableField("WF_Node");
+					myds.Tables.add(WF_Node);
+					return true;
+				}
+			});
+			Future<Boolean> futureFrmNodeComponent = threadPoolTaskExecutor.submit(new Callable<Boolean>() {
+				@Override
+				public Boolean call() throws Exception {
+					RequestContextHolder.setRequestAttributes(requestAttributes);
+					///#region 加入组件的状态信息, 在解析表单的时候使用.
+					FrmNodeComponent fnc = new FrmNodeComponent(nd.getNodeID());
+					nd.WorkID = workID; //为获取表单ID提供参数.
+					//把审核组件信息，放入ds.
+					myds.Tables.add(fnc.ToDataTableField("WF_FrmNodeComponent"));
+					return true;
+				}
+			});
+			futureGenerWorkFlow.get();
+			futureWF_Node.get();
+			futureFrmNodeComponent.get();
 			boolean isHaveSubFlow = false;
-
-				///#region 没有审核组件分组就增加上审核组件分组.
+			///#region 没有审核组件分组就增加上审核组件分组.
 			if (nd.getNodeFrmID().equals("ND" + nd.getNodeID()) == true || nd.getHisFormType() == NodeFormType.RefNodeFrm || flow.getFlowDevModel() == FlowDevModel.JiJian || (nd.getHisFormType() == NodeFormType.RefOneFrmTree && DataType.IsNullOrEmpty(frmNode.getMyPK()) == false))
 			{
 				boolean isHaveFWC = false;
@@ -315,38 +344,22 @@ public class CCFlowAPI
 					dr.setValue(GroupFieldAttr.Idx, 120);
 					dr.setValue(GroupFieldAttr.Lab, "父子流程");
 					gf.Rows.add(dr);
-
 					myds.Tables.remove("Sys_GroupField");
 					myds.Tables.add(gf);
-
 					//更新,为了让其自动增加审核分组.
 					FrmNodeComponent refFnc = new FrmNodeComponent(nd.getNodeID());
 					refFnc.Update();
 				}
 			}
-
-
-
-				///#endregion 增加父子流程组件
-
-			//把审核组件信息，放入ds.
-			myds.Tables.add(fnc.ToDataTableField("WF_FrmNodeComponent"));
-
-
-				///#endregion 加入组件的状态信息, 在解析表单的时候使用.
-
-
 				///#region 处理累加表单增加 groupfields
 			if (nd.getFormType() == NodeFormType.FoolTruck && nd.getItIsStartNode() == false && DataType.IsNullOrEmpty(wk.HisPassedFrmIDs) == false)
 			{
-
-
 					///#region 处理字段分组排序. groupfields
 				//查询所有的分组, 如果是查看表单的方式，就不应该把当前的表单显示出来.
 				String myFrmIDs = "";
 				if (fromWorkOpt.equals("1") == true)
 				{
-					if (gwf.getWFState() == WFState.Complete)
+					if (gwf.getWFState() == WFState.CompleteEnd)
 					{
 						myFrmIDs = wk.HisPassedFrmIDs + ",'ND" + nd.getNodeID() + "'";
 					}
@@ -366,7 +379,7 @@ public class CCFlowAPI
 				//按照时间的顺序查找出来 ids .
 				String sqlOrder = "SELECT OID FROM  Sys_GroupField WHERE   FrmID IN (" + myFrmIDs + ")";
 				String orderMyFrmIDs = myFrmIDs.replace("'", "");
-				if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+				if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6  || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 				{
 					sqlOrder += " ORDER BY INSTR('" + orderMyFrmIDs + "',FrmID) , Idx";
 				}
@@ -376,7 +389,7 @@ public class CCFlowAPI
 					sqlOrder += " ORDER BY CHARINDEX(FrmID, '" + orderMyFrmIDs + "'), Idx";
 				}
 
-				if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
+				if (SystemConfig.getAppCenterDBType() == DBType.MySQL  || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 				{
 					sqlOrder += " ORDER BY INSTR('" + orderMyFrmIDs + "', FrmID ), Idx";
 				}
@@ -461,9 +474,7 @@ public class CCFlowAPI
 						item.setUIIsEnable(false); //设置为只读的.
 						mattrs.AddEntity(item);
 					}
-
 				}
-
 				//存在表单方案默认
 				sql1 = "Select FK_Frm From WF_FrmNode Where FK_Frm In(" + wk.HisPassedFrmIDs + ") And FrmSln=" + FrmSln.Default.getValue() + " And FK_Node=" + nd.getNodeID();
 				dt1 = DBAccess.RunSQLReturnTable(sql1);
@@ -848,8 +859,6 @@ public class CCFlowAPI
 			DataTable dt = null;
 
 				///#endregion
-
-
 				///#region 把外键表加入 DataSet
 			DataTable dtMapAttr = myds.GetTableByName("Sys_MapAttr");
 
@@ -978,11 +987,6 @@ public class CCFlowAPI
 					}
 				}
 
-				if (fnc.getFWCSta() != FrmWorkCheckSta.Disable)
-				{
-
-				}
-
 			}
 
 				///#endregion 增加流程节点表单绑定信息.
@@ -1013,7 +1017,7 @@ public class CCFlowAPI
 		dtPree.Columns.Add("Msg", String.class);
 
 		DataRow drMsg = null;
-		String sqlPress = "SELECT MobileInfo FROM Sys_SMS WHERE MsgType='DoPress' AND WorkID=" + gwf.getWorkID() + "  AND IsAlert=0 Order By RDT DESC";
+		String sqlPress = "SELECT MobileInfo FROM Sys_SMS WHERE SendTo='" + WebUser.getNo() + "' AND MsgType='DoPress' AND WorkID=" + gwf.getWorkID() + "  AND IsAlert=0 Order By RDT DESC";
 		DataTable dtPress = DBAccess.RunSQLReturnTable(sqlPress);
 		if (dtPress.Rows.size() > 0)
 		{
@@ -1021,7 +1025,7 @@ public class CCFlowAPI
 			drMsg.setValue("Title", "催办信息");
 			drMsg.setValue("Msg", dtPress.Rows.get(0).getValue(0).toString());
 			dtPree.Rows.add(drMsg);
-			DBAccess.RunSQL("UPDATE Sys_SMS SET IsAlert=1  WHERE MsgType='DoPress' AND WorkID=" + gwf.getWorkID() + "  AND IsAlert=0");
+			DBAccess.RunSQL("UPDATE Sys_SMS SET IsAlert=1  WHERE SendTo='" + WebUser.getNo() + "' AND MsgType='DoPress' AND WorkID=" + gwf.getWorkID() + "  AND IsAlert=0");
 		}
 
 		return dtPree;
@@ -1162,7 +1166,7 @@ public class CCFlowAPI
 				if (DataType.IsNullOrEmpty(msgInfo) == false)
 				{
 					String str = nd.getReturnAlert();
-					if (!Objects.equals(str, ""))
+					if (DataType.IsNullOrEmpty(str)==false && str.equals("null")==false)
 					{
 						str = str.replace("~", "'");
 						str = str.replace("@PWorkID", String.valueOf(workID));
@@ -1486,8 +1490,12 @@ public class CCFlowAPI
 						return true;
 					}
 
-					sql = "SELECT Starter, RDT FROM WF_GenerWorkFlow WHERE PWorkID=" + pworkid + " AND FK_Flow='" + flow.getNo() + "'";
-					DataTable dt = DBAccess.RunSQLReturnTable(sql);
+					//sql = "SELECT Starter, RDT FROM WF_GenerWorkFlow WHERE PWorkID=" + pworkid + " AND FK_Flow='" + flow.getNo() + "'";
+					Paras paras = new Paras();
+					paras.SQL="SELECT Starter, RDT FROM WF_GenerWorkFlow WHERE PWorkID=" + SystemConfig.getAppCenterDBVarStr() + "PWorkID AND FK_Flow=" +SystemConfig.getAppCenterDBVarStr() + "FK_Flow";
+					paras.Add("PWorkID",pworkid);
+					paras.Add("FK_Flow",flow.getNo());
+					DataTable dt = DBAccess.RunSQLReturnTable(paras);
 					if (dt.Rows.size() == 0 || dt.Rows.size() == 1)
 					{
 						return true;

@@ -4,6 +4,7 @@ import bp.da.*;
 import bp.difference.handler.CommonUtils;
 import bp.sys.*;
 import bp.tools.AesEncodeUtil;
+import bp.tools.JflowThreadPoolTaskExecutor;
 import bp.web.*;
 import bp.en.*;
 import bp.en.Map;
@@ -19,6 +20,9 @@ import org.apache.commons.lang3.StringUtils;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
+import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
+import org.springframework.web.context.request.RequestAttributes;
+import org.springframework.web.context.request.RequestContextHolder;
 
 import java.net.URLDecoder;
 import java.net.URLEncoder;
@@ -27,6 +31,8 @@ import java.io.*;
 import java.nio.file.*;
 import java.time.*;
 import java.math.*;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Future;
 
 /**
  * 流程处理类
@@ -255,6 +261,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 			sql = sql.replace("@WebUser.No", WebUser.getNo());
 			sql = sql.replace("@WebUser.Name", WebUser.getName());
 			sql = sql.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
+			sql = sql.replace("@WebUser.DeptNo",  WebUser.getDeptNo());
 			sql = sql.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
 
 			if (sql.contains("@") == true) {
@@ -473,18 +480,21 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 	 * @return
 	 */
 	public final String MyFlow_Init() throws Exception {
+		String urlParam="";
 		if (this.getWorkID() == 0 && this.getFID() == 0) {
 			String val = MyFlow_Init_NoWorkID();
 			if (val != null) {
 				return val;
 			}
 		}
+		urlParam+="&PKVal="+this.getWorkID();
+
 
 		// 子线程退回分流节点
 		if (Dev2Interface.Flow_IsCanToFLTread(this.getWorkID(), this.getFID(), this.getNodeID()) == true) {
 			GenerWorkFlow mgwf = new GenerWorkFlow(this.getFID());
 			// 返回子线程综处理页面
-			return "url@MyFLDealThread.htm?WorkID=0&FK_Flow=" + mgwf.getFlowNo() + "&FK_Node=" + this.getNodeID()
+			return "url@MyFLDealThread.htm?WorkID=0&FK_Flow=" + mgwf.getFlowNo() + "&FK_Node=" + mgwf.getNodeID()
 					+ "&PWorkID=" + mgwf.getPWorkID() + "&FID=" + this.getFID();
 		}
 		// 定义变量.
@@ -514,10 +524,19 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 		String todEmps = ";" + gwf.getTodoEmps();
 		boolean isCanDo = false;
 		if (String.valueOf(gwf.getNodeID()).endsWith("01") == true) {
-			if (gwf.getStarter().equals(WebUser.getNo()) == false) {
-				isCanDo = false; // 处理开始节点发送后，撤销的情况，第2个节点打开了，第1个节点撤销了,造成第2个节点也可以发送下去.
-			} else {
-				isCanDo = true; // 开始节点不判断权限.
+			// 处理开始节点发送后，撤销的情况，第2个节点打开了，第1个节点撤销了,造成第2个节点也可以发送下去.
+			if (gwf.getStarter().equals(WebUser.getNo()) == true) {
+				isCanDo = true;
+			}
+			//判断开始节点是否移交
+			if(gwf.getWFState() == WFState.Shift){
+				String dbStr = SystemConfig.getAppCenterDBVarStr();
+				Paras ps = new Paras();
+				ps.SQL = "SELECT EmpTo FROM ND" + Integer.parseInt(gwf.getFlowNo()) + "Track WHERE ActionType="+ActionType.Shift.getValue()+" AND WorkID=" + dbStr + "WorkID  AND NDTo=" + gwf.getNodeID() + "   ORDER BY RDT DESC";
+				ps.Add(TrackAttr.WorkID, gwf.getWorkID());
+				DataTable mydt = DBAccess.RunSQLReturnTable(ps);
+				if(mydt.Rows.size()!=0 && mydt.Rows.get(0).getValue(0).equals(WebUser.getNo())==true)
+					isCanDo = true;
 			}
 		} else {
 			isCanDo = todEmps.contains(";" + WebUser.getNo() + ",");
@@ -780,6 +799,24 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 			url = url.replace("DoType=MyFlow_Init&", "");
 			url = url.replace("&DoWhat=StartClassic", "");
+			url = url + "&DoFlow=1";
+			return "url@" + url;
+		}
+		if (this.getCurrND().getHisFormType() == NodeFormType.EntityTS) {
+			String formUrl = this.getCurrND().getFormUrl();
+			if(DataType.IsNullOrEmpty(formUrl)==true)
+				return "err@请联系管理,配置节点["+this.getCurrND().getName()+"]的高代码TS";
+
+			String url = "MyFlowEntityTS.htm?EnName="+formUrl+"&OID="+this.getWorkID()+urlParam+"&PageType=MyFlow";
+			/*TSEntityOID en = new TSEntityOID(formUrl);
+			en.SetValByKey("OID",this.getWorkID());
+			if(en.RetrieveFromDBSources()==0){
+				en.InsertAsOID(this.getWorkID());
+			}*/
+			// 处理连接.
+			url = this.MyFlow_Init_DealUrl(getCurrND(), url);
+			url = url.replace("DoType=MyFlow_Init&", "");
+			url = url.replace("&DoWhat=StartClassic", "");
 			return "url@" + url;
 		}
 
@@ -829,6 +866,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 				sql = sql.replace("@WebUser.Name", WebUser.getName());
 				sql = sql.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
 				sql = sql.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
+				sql = sql.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 
 				DataTable dt = DBAccess.RunSQLReturnTable(sql);
 				if (dt.Rows.size() == 0) {
@@ -1049,15 +1087,50 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 		dt.Columns.Add("Icon");
 		dt.Columns.Add("AtPara");
 
-		/// #region 处理是否是加签，或者是否是会签模式.
+        /// #region 处理是否是加签，或者是否是会签模式.
 		boolean isAskForOrHuiQian = false;
-		BtnLab btnLab = new BtnLab(this.getNodeID());
-		Node nd = new Node(this.getNodeID());
-		long workId = this.getWorkID();
-		if (workId == 0) {
-			workId = this.getFID();
-		}
-		GenerWorkFlow gwf = new GenerWorkFlow(workId);
+		int nodeId=this.getNodeID();
+
+		RequestAttributes requestAttributes = RequestContextHolder.getRequestAttributes();
+
+		ThreadPoolTaskExecutor threadPoolTaskExecutor= JflowThreadPoolTaskExecutor.getInstance();
+		Future<BtnLab> futureBtnLab = threadPoolTaskExecutor.submit(new Callable<BtnLab>() {
+			@Override
+			public BtnLab call() throws Exception {
+				RequestContextHolder.setRequestAttributes(requestAttributes);
+				BtnLab btnLab = new BtnLab(nodeId);
+				return btnLab;
+			}
+		});
+
+		Future<Node> futureNode = threadPoolTaskExecutor.submit(new Callable<Node>() {
+			@Override
+			public Node call() throws Exception {
+				RequestContextHolder.setRequestAttributes(requestAttributes);
+				Node nd = new Node(nodeId);
+				return nd;
+			}
+		});
+
+		final long workId = this.getWorkID();
+		final long fid=this.getFID();
+		Future<GenerWorkFlow> futureGenerWorkFlow = threadPoolTaskExecutor.submit(new Callable<GenerWorkFlow>() {
+			@Override
+			public GenerWorkFlow call() throws Exception {
+				RequestContextHolder.setRequestAttributes(requestAttributes);
+				GenerWorkFlow gwf=null;
+				if (workId == 0) {
+					gwf = new GenerWorkFlow(fid);
+				}else {
+					gwf = new GenerWorkFlow(workId);
+				}
+				return gwf;
+			}
+		});
+		BtnLab btnLab=futureBtnLab.get();
+		Node nd=futureNode.get();
+		GenerWorkFlow gwf=futureGenerWorkFlow.get();
+
 
 		/// #region 分流点，是否是发送多个子线程，单个子线程退回
 		if (Dev2Interface.Flow_IsCanToFLTread(this.getWorkID(), this.getFID(), this.getNodeID()) == true) {
@@ -1279,13 +1352,13 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 			}
 
 			// 是否启用 挂起.zsy0521取消掉挂起
-//			if (btnLab.getHungEnable() == true) {
-//				dr = dt.NewRow();
-//				dr.setValue("No", "Hungup");
-//				dr.setValue("Name", btnLab.getHungLab()); // 挂起.
-//				dr.setValue("Oper", "");
-//				dt.Rows.add(dr); // 挂起
-//			}
+			if (btnLab.getHungEnable() == true) {
+				dr = dt.NewRow();
+				dr.setValue("No", "Hungup");
+				dr.setValue("Name", btnLab.getHungLab()); // 挂起.
+				dr.setValue("Oper", "");
+				dt.Rows.add(dr); // 挂起
+			}
 
 			// if (btnLab.WorkCheckEnable)
 			// {
@@ -1315,7 +1388,6 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 				dt.Rows.add(dr);
 			}
-
 			if (btnLab.getTCEnable() == true) {
 				/* 流转自定义.. */
 				dr = dt.NewRow();
@@ -1325,7 +1397,31 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 				dt.Rows.add(dr);
 
 			}
+			if (btnLab.getPreplaceWokerEnable() == true) {
+				/* 预置处理人.. */
+				dr = dt.NewRow();
+				dr.setValue("No", "PreplaceWoker");
+				dr.setValue("Name", btnLab.getPreplaceWokerLab());
+				dr.setValue("Oper", "");
+				dt.Rows.add(dr);
 
+			}
+			if (btnLab.GetValBooleanByKey("FixEnable") == true && gwf.getWFState() != WFState.Fix) {
+				/* 冻结.. */
+				dr = dt.NewRow();
+				dr.setValue("No", "FixFlow");
+				dr.setValue("Name", btnLab.GetValStringByKey("FixFlow"));
+				dr.setValue("Oper", "");
+				dt.Rows.add(dr);
+
+			}
+			if(gwf.getWFState() == WFState.Fix){
+				dr = dt.NewRow();
+				dr.setValue("No", "FixFlowUn");
+				dr.setValue("Name", "解冻");
+				dr.setValue("Oper", "");
+				dt.Rows.add(dr);
+			}
 			if (btnLab.getHelpRole() != 0) {
 				dr = dt.NewRow();
 				dr.setValue("No", "Help");
@@ -1346,13 +1442,23 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 			}
 
 			if (btnLab.getReturnEnable()) {
+				String teamReturner = nd.GetValStringByKey("TeamReturner","");
 				/* 退回 */
 				dr = dt.NewRow();
 				dr.setValue("No", "Return");
 				dr.setValue("Name", btnLab.getReturnLab());
 				dr.setValue("Oper", "");
-				dt.Rows.add(dr);
-
+				if(DataType.IsNullOrEmpty(teamReturner) == true)
+					dt.Rows.add(dr);
+				else{
+					if(nd.getTodolistModel()==TodolistModel.Order
+							|| nd.getTodolistModel() == TodolistModel.Teamup
+							||(nd.getTodolistModel()==TodolistModel.TeamupGroupLeader && nd.getHuiQianLeaderRole() != HuiQianLeaderRole.OnlyOne)){
+						teamReturner=","+teamReturner+",";
+						if(teamReturner.contains(","+WebUser.getNo()+","))
+							dt.Rows.add(dr);
+					}
+				}
 			}
 
 			if (btnLab.getShiftEnable()) {
@@ -1799,12 +1905,14 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 					sql = "SELECT  top 1 FK_Dept,StaNo From WF_GenerWorkerList WHERE FK_Emp='" + WebUser.getNo()
 							+ "' AND FK_Node=" + btnLab.getNodeID() + " AND IsPass=1 Order By RDT DESC";
 				} else if (SystemConfig.getAppCenterDBType() == DBType.Oracle
+						|| SystemConfig.getAppCenterDBType() == DBType.DM
 						|| SystemConfig.getAppCenterDBType() == DBType.KingBaseR3
-						|| SystemConfig.getAppCenterDBType() == DBType.KingBaseR6) {
+						|| SystemConfig.getAppCenterDBType() == DBType.KingBaseR6
+						|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle) {
 					sql = "SELECT * FROM (SELECT FK_Dept,StaNo From WF_GenerWorkerList WHERE FK_Emp='" + WebUser.getNo()
 							+ "' AND FK_Node=" + btnLab.getNodeID()
 							+ " AND IsPass=1 Order By RDT DESC ) WHERE ROWNUM =1";
-				} else if (SystemConfig.getAppCenterDBType() == DBType.MySQL) {
+				} else if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A) {
 					sql = "SELECT FK_Dept,StaNo From WF_GenerWorkerList WHERE FK_Emp='" + WebUser.getNo()
 							+ "' AND FK_Node=" + btnLab.getNodeID() + " AND IsPass=1 Order By RDT DESC limit 1,1";
 				} else if (SystemConfig.getAppCenterDBType() == DBType.PostgreSQL
@@ -2040,9 +2148,46 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 	 * @throws Exception
 	 */
 	public final String GetPreplaceWokerFreeNodes() throws Exception {
-		Nodes nodes = bp.wf.Dev2Interface.GetPreplaceWokerFreeNodes(this.getWorkID(), this.getFlowNo(),
-				this.getNodeID());
-		return bp.tools.Json.ToJson(nodes.ToDataTableField());
+		long workID = this.getWorkID();
+		Nodes nodes = bp.wf.Dev2Interface.GetPreplaceWokerFreeNodes(workID, this.getFlowNo(), this.getNodeID());
+		DataTable dt = new DataTable();
+		dt.Columns.Add("NodeID", Integer.class);
+		dt.Columns.Add("Name");
+		dt.Columns.Add("DeliveryWay", Integer.class);
+		dt.Columns.Add("EmpNames");
+		dt.Columns.Add("EmpNos");
+
+		for(Node node : nodes.ToJavaList()){
+			DataRow dr = dt.NewRow();
+			int nodeID = node.getNodeID();
+			dr.setValue("NodeID", nodeID);
+			dr.setValue("Name", node.getName());
+			dr.setValue("DeliveryWay", node.getHisDeliveryWay().getValue());
+
+			//计算处理人
+			SelectAccpers sas = new SelectAccpers();
+			sas.Retrieve(SelectAccperAttr.WorkID, workID, SelectAccperAttr.FK_Node, nodeID, SelectAccperAttr.Idx);
+			StringBuilder empNames = new StringBuilder();
+			StringBuilder empNos = new StringBuilder();
+			for(SelectAccper sa : sas.ToJavaList()){
+				empNames.append(",").append(sa.getEmpName());
+				empNos.append(",").append(sa.getEmpNo());
+			}
+			if(empNames.length() > 0){
+				dr.setValue("EmpNames", empNames.substring(1));
+			}else {
+				dr.setValue("EmpNames", "");
+			}
+
+			if(empNos.length() > 0){
+				dr.setValue("EmpNos", empNos.substring(1));
+			}else {
+				dr.setValue("EmpNos", "");
+			}
+
+			dt.Rows.add(dr);
+		}
+		return bp.tools.Json.ToJson(dt);
 	}
 
 	/**
@@ -2063,7 +2208,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 			if (i == 0) {
 				return "该流程的工作已删除,请联系管理员.WorkID=" + this.getWorkID();
 			}
-			if (gwf.getWFState() == WFState.Complete) {
+			if (gwf.getIsOver() == true) {
 				return "该流程工作已经结束,不需要重复发送";
 			}
 
@@ -2096,9 +2241,18 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 			msg = objs.ToMsgOfHtml();
 
+			// 当前节点.
+			Node currNode = new Node(this.getNodeID());
+
+			if (currNode.getHisFormType() != NodeFormType.SDKForm && currNode.getHisCancelRole() != CancelRole.None)
+				msg="@IsCanUnSend=1"+msg;
+			if (DataType.IsNullOrEmpty(objs.getVarAcceptersID())==false && objs.getVarAcceptersID().split(",").length >= 2 && currNode.getItIsTask())
+				msg="@IsCanTask=1"+msg;
+
+
 			gwf = new GenerWorkFlow();
 			gwf.setWorkID(this.getWorkID());
-			if (gwf.getWFState() == WFState.Complete) {
+			if (gwf.getWFState() == WFState.CompleteEnd || gwf.getWFState()==WFState.CompleteByNode) {
 				bp.wf.Dev2Interface.Port_SendMessage(gwf.getStarter(), gwf.getTitle() + "已审核结束", gwf.getTitle(),
 						"SendSuccess", "WKAlt" + gwf.getNodeID() + "_" + gwf.getWorkID(), WebUser.getNo(), "", "",
 						gwf.getWorkID());
@@ -2113,8 +2267,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 			/// #endregion 处理授权
 
-			// 当前节点.
-			Node currNode = new Node(this.getNodeID());
+
 
 			/// #region 处理发送后转向.
 			/* 处理转向问题. */
@@ -2135,6 +2288,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 					myurl = myurl.replace("@WebUser.No", WebUser.getNo());
 					myurl = myurl.replace("@WebUser.Name", WebUser.getName());
 					myurl = myurl.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
+					myurl = myurl.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 
 					if (myurl.contains("@")) {
 						Dev2Interface.Port_SendMsg("admin",
@@ -2198,6 +2352,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 					msg = msg.replace("@WebUser.No", WebUser.getNo());
 					msg = msg.replace("@WebUser.Name", WebUser.getName());
 					msg = msg.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
+					msg = msg.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 					return msg;
 			}
 
@@ -2345,6 +2500,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 		sql = sql.replace("@WebUser.No", WebUser.getNo());
 		sql = sql.replace("@WebUser.Name", WebUser.getName());
 		sql = sql.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
+		sql = sql.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 		sql = sql.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
 
 		DataTable dt = DBAccess.RunSQLReturnTable(sql);
@@ -2609,7 +2765,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 				// 把有参数的表单插入到数据库里.
 				FrmNode fn = new FrmNode();
-				fn.setFKFrm(str);
+				fn.setFrmID(str);
 				fn.setNodeID(gwf.getNodeID());
 				fn.setFlowNo(gwf.getFlowNo());
 				fn.setFrmEnableRole(FrmEnableRole.WhenHaveFrmPara); // 设置有参数的时候启用.
@@ -2640,7 +2796,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 				case Allways:
 					break;
 				case WhenHaveData: // 判断是否有数据.
-					Object tempVar = mds.GetEntityByKey(frmNode.getFKFrm());
+					Object tempVar = mds.GetEntityByKey(frmNode.getFrmID());
 					MapData mapData = tempVar instanceof MapData ? (MapData) tempVar : null;
 					if (mapData == null) {
 						continue;
@@ -2670,7 +2826,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 					if (DataType.IsNullOrEmpty(frms) == true) {
 						continue;
 					}
-					if (frms.contains("," + frmNode.getFKFrm() + ",") == false) {
+					if (frms.contains("," + frmNode.getFrmID() + ",") == false) {
 						continue;
 					}
 					break;
@@ -2680,9 +2836,9 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 					Object tempVar2 = frmNode.getFrmEnableExp();
 					String mysql = tempVar2 instanceof String ? (String) tempVar2 : null;
 					if (DataType.IsNullOrEmpty(mysql) == true) {
-						Object tempVar3 = mds.GetEntityByKey(frmNode.getFKFrm());
+						Object tempVar3 = mds.GetEntityByKey(frmNode.getFrmID());
 						MapData FrmMd = tempVar3 instanceof MapData ? (MapData) tempVar3 : null;
-						return "err@表单" + frmNode.getFKFrm() + ",[" + FrmMd.getName() + "]在节点[" + frmNode.getNodeID()
+						return "err@表单" + frmNode.getFrmID() + ",[" + FrmMd.getName() + "]在节点[" + frmNode.getNodeID()
 								+ "]启用方式按照sql启用但是您没有给他设置sql表达式.";
 					}
 
@@ -2697,7 +2853,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 					mysql = mysql.replace("@WebUser.No", WebUser.getNo());
 					mysql = mysql.replace("@WebUser.Name", WebUser.getName());
 					mysql = mysql.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
-
+					mysql = mysql.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 					// 替换特殊字符.
 					mysql = mysql.replace("~", "'");
 
@@ -2755,7 +2911,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 			/// #endregion
 
-			Object tempVar6 = mds.GetEntityByKey(frmNode.getFKFrm());
+			Object tempVar6 = mds.GetEntityByKey(frmNode.getFrmID());
 			MapData md = tempVar6 instanceof MapData ? (MapData) tempVar6 : null;
 			if (md == null) {
 				frmNode.Delete();
@@ -2805,7 +2961,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 				}
 			}
 			nodeForm.setName(frmName);
-			nodeForm.setICON(md.getICON());
+			nodeForm.setICON(md.getIcon());
 			nodeForm.setNodeType(IsNotNull ? "form|1" : "form|0");
 			nodeForm.setEdit(String.valueOf(frmNode.getItIsEditInt())); // Convert.ToString(Convert.ToInt32(frmNode.IsEdit));
 			nodeForm.setCloseEtcFrm(String.valueOf(frmNode.getItIsCloseEtcFrmInt()));
@@ -3061,7 +3217,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 		MapDatas mds = new MapDatas();
 		if (frmNodes.size() <= 3) {
 			for (FrmNode fn : frmNodes.ToJavaList()) {
-				MapData md = new MapData(fn.getFKFrm());
+				MapData md = new MapData(fn.getFrmID());
 				mds.AddEntity(md);
 			}
 		} else {
@@ -3084,7 +3240,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 				case Allways:
 					break;
 				case WhenHaveData: // 判断是否有数据.
-					Object tempVar = mds.GetEntityByKey(frmNode.getFKFrm());
+					Object tempVar = mds.GetEntityByKey(frmNode.getFrmID());
 					MapData md = tempVar instanceof MapData ? (MapData) tempVar : null;
 					if (md == null) {
 						continue;
@@ -3120,11 +3276,11 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 						continue;
 					}
 
-					if (frms.contains(",") == false && frms.equals(frmNode.getFKFrm()) == false) {
+					if (frms.contains(",") == false && frms.equals(frmNode.getFrmID()) == false) {
 						continue;
 					}
 
-					if (frms.contains(",") == true && frms.contains(frmNode.getFKFrm() + ",") == false) {
+					if (frms.contains(",") == true && frms.contains(frmNode.getFrmID() + ",") == false) {
 						continue;
 					}
 
@@ -3137,8 +3293,8 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 					String mysql = tempVar2 instanceof String ? (String) tempVar2 : null;
 
 					if (DataType.IsNullOrEmpty(mysql) == true) {
-						MapData FrmMd = new MapData(frmNode.getFKFrm());
-						return "err@表单" + frmNode.getFKFrm() + ",[" + FrmMd.getName() + "]在节点[" + frmNode.getNodeID()
+						MapData FrmMd = new MapData(frmNode.getFrmID());
+						return "err@表单" + frmNode.getFrmID() + ",[" + FrmMd.getName() + "]在节点[" + frmNode.getNodeID()
 								+ "]启用方式按照sql启用但是您没有给他设置sql表达式.";
 					}
 
@@ -3153,7 +3309,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 					mysql = mysql.replace("@WebUser.No", WebUser.getNo());
 					mysql = mysql.replace("@WebUser.Name", WebUser.getName());
 					mysql = mysql.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
-
+					mysql = mysql.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 					// 替换特殊字符.
 					mysql = mysql.replace("~", "'");
 
@@ -3236,7 +3392,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 			/// #endregion 检查是否有没有目录的表单?
 
 			for (MapData md : mds.ToJavaList()) {
-				if (!Objects.equals(frmNode.getFKFrm(), md.getNo())) {
+				if (!Objects.equals(frmNode.getFrmID(), md.getNo())) {
 					continue;
 				}
 
@@ -3283,6 +3439,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 					}
 				}
 				nodeForm.setName(frmName);
+				nodeForm.SetValByKey("Icon", md.getIcon());
 				nodeForm.setNodeType(IsNotNull ? "form|1" : "form|0");
 				nodeForm.setEdit(String.valueOf(frmNode.getItIsEditInt())); // Convert.ToString(Convert.ToInt32(frmNode.IsEdit));
 				nodeForm.setCloseEtcFrm(String.valueOf(frmNode.getItIsCloseEtcFrmInt()));
@@ -3416,7 +3573,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 		/// #region 判断当前的节点类型,获得表单的ID.
 		try {
 			if (this.getCurrND().getHisFormType() == NodeFormType.RefOneFrmTree) {
-				// Hongyan
+
 				MapData md = new MapData(this.getCurrND().getNodeFrmID());
 				if (md.getHisFrmType() == FrmType.ChapterFrm) {
 					String url = "Frm.htm?FK_MapData=" + md.getNo();
@@ -3503,7 +3660,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 		ds.Tables.add(dt);
 		//修改一下嵌入式表单的读取状态
 		boolean isReadonly = this.GetRequestValBoolen("IsReadonly");
-		if(isReadonly == false && gwf.getWFState()!=WFState.Complete)
+		if(isReadonly == false && gwf.getWFState()!=WFState.CompleteEnd && gwf.getWFState()!=WFState.CompleteByNode)
 			Dev2Interface.Node_SetWorkRead(gwf.getNodeID(), this.getWorkID());
 		return bp.tools.Json.ToJson(ds);
 	}
@@ -3555,18 +3712,20 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 		if (nd.getHisRunModel() == RunModel.FL || nd.getHisRunModel() == RunModel.FHL) {
 			// 获取退回信息
 			String trackTable = "ND" + Integer.parseInt(nd.getFlowNo()) + "Track";
-			String sql = "SELECT NDFrom,NDFromT,EmpFrom,EmpFromT,Msg,RDT,NDTo From " + trackTable
+			String sql = "SELECT NDFrom,NDFromT,EmpFrom,EmpFromT,Msg,RDT,NDTo,WorkID From " + trackTable
 					+ " WHERE WorkID IN(SELECT WorkID From WF_GenerWorkFlow WHERE FID=" + this.getFID()
 					+ " AND WFState=5) Order By RDT DESC";
 			DataTable dtt = DBAccess.RunSQLReturnTable(sql);
 			if (SystemConfig.getAppCenterDBFieldCaseModel() != FieldCaseModel.None) {
-				dtt.Columns.get(0).ColumnName = "ReturnNode";
-				dtt.Columns.get(1).ColumnName = "ReturnNodeName";
-				dtt.Columns.get(2).ColumnName = "Returner";
-				dtt.Columns.get(3).ColumnName = "ReturnerName";
-				dtt.Columns.get(4).ColumnName = "BeiZhu";
+				dtt.Columns.get(0).ColumnName = "NDFrom";
+				dtt.Columns.get(1).ColumnName = "NDFromT";
+				dtt.Columns.get(2).ColumnName = "EmpFrom";
+				dtt.Columns.get(3).ColumnName = "EmpFromT";
+				//dtt.Columns.get(4).ColumnName = "BeiZhu";
+				dtt.Columns.get(4).ColumnName = "Msg";
 				dtt.Columns.get(5).ColumnName = "RDT";
-				dtt.Columns.get(6).ColumnName = "ReturnToNode";
+				dtt.Columns.get(6).ColumnName = "NDTo";
+				dtt.Columns.get(7).ColumnName = "WorkID";
 			}
 			dtt.TableName = "WF_ReturnWork";
 			ds.Tables.add(dtt);

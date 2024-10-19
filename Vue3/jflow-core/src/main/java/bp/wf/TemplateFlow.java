@@ -70,7 +70,7 @@ public class TemplateFlow extends bp.en.EntityNoName
 		//(启用后,ccflow就会为已知道的节点填充处理人到WF_SelectAccper)
 		map.AddTBInt(FlowAttr.IsFullSA, 0, "是否自动计算未来的处理人？", false, false);
 		map.AddTBInt(FlowAttr.IsMD5, 0, "IsMD5", false, false);
-		//Hongyan
+
 		map.AddTBInt(FlowAttr.IsEnableDBVer, 0, "是否是启用数据版本控制", false, false);
 		map.AddTBInt(FlowAttr.Idx, 0, "显示顺序号(在发起列表中)", true, false);
 
@@ -141,7 +141,7 @@ public class TemplateFlow extends bp.en.EntityNoName
 		// 改造参数类型.
 		map.AddTBInt(FlowAttr.DevModelType, 0, "设计模式", false, false);
 		map.AddTBString(FlowAttr.DevModelPara, null, "设计模式参数", false, false, 0, 50, 10, false);
-		//  map.AddTBString(FlowAttr.Domain, null, "Domain", true, true, 0, 50, 10);
+		//  map.AddTBString(FlowAttr.DomainExt, null, "DomainExt", true, true, 0, 50, 10);
 		//参数.
 		map.AddTBAtParas(1000);
 

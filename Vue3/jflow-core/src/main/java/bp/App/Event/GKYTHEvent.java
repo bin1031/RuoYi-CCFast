@@ -23,21 +23,45 @@ import java.util.List;
 import java.util.Map;
 
 public class GKYTHEvent extends bp.sys.base.EventBase{
+    //省一体化
+    //"http://172.25.116.26:9009"  测试
+    //"http://172.25.116.26:8087"  正式
+    private static String yt_sheng_url="http://172.25.116.26:9009";
+    //市县一体化
+    //http://172.25.116.26:10891 测试
+    //http://172.25.116.26:10899  正式
+    private static String yt_sx_url="http://172.25.116.26:10891";
+
+    //是否测试环境
+    private static boolean isTest=true;
+    private void urlExt() {
+        if (isTest) {
+            return;
+        }
+        //省一体化
+        yt_sheng_url="http://172.25.116.26:8087";
+        //市县一体化
+        yt_sx_url="http://172.25.116.26:10899";
+    }
+
     public GKYTHEvent() throws Exception{
         this.setTitle("一体化数据推送事件");
     }
 
     @Override
     public void Do() {
+        urlExt();
         try {
             GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
+            this.SucessInfo ="";
             switch (this.getEventSource()) {
                 case EventListNode.SendSuccess://发送成功后
-                    DoEventBase(gwf);
+//                    DoEventBase(gwf);
                     break;
                 case EventListNode.UndoneAfter://撤销发送之后
                     break;
                 case EventListNode.SendWhen://发送前
+//                    DoEventBase(gwf);
                     break;
                 case EventListNode.ReturnAfter://退回后
                     break;
@@ -58,10 +82,10 @@ public class GKYTHEvent extends bp.sys.base.EventBase{
     public String getYTHToken(GERpt rpt){
         try{
             //测试路径
-            String url="http://172.25.116.26:9009/kgsp/getToken/accept";
+            String url=yt_sheng_url+"/kgsp/getToken/accept";
             //如果是县级
             if(rpt.GetValByKey("SFSSJ").toString().equals("0")){
-                url="http://172.25.116.26:10891/kgsp/getToken/accept";
+                url=yt_sx_url+"/kgsp/getToken/accept";
             }
             String data=bp.tools.HttpClientUtil.doPost(url,new HashMap<>(),"operateType","accept");
             bp.da.Log.DefaultLogWriteLine(LogType.Info, "一体化token："+ data);
@@ -75,7 +99,7 @@ public class GKYTHEvent extends bp.sys.base.EventBase{
     /**
      * 事件
      */
-    public void DoEventBase(GenerWorkFlow gwf){
+    private void DoEventBase(GenerWorkFlow gwf){
         try{
             switch (gwf.getFlowNo()) {
                 case "001"://村规数据推送至一体化平台
@@ -291,10 +315,10 @@ public class GKYTHEvent extends bp.sys.base.EventBase{
             String postUrl="";
             //县级推送一体化测试接口,省正式8087,测试9009,市县正式10899,测试10891
             if(rpt.GetValByKey("SFSSJ").toString().equals("0")){
-                postUrl="http://172.25.116.26:10891/kgsp/handleProcessAndFiles";
+                postUrl=yt_sx_url+"/kgsp/handleProcessAndFiles";
             }
             else{
-                postUrl="http://172.25.116.26:9009/kgsp/handleProcessAndFiles";
+                postUrl=yt_sheng_url+"/kgsp/handleProcessAndFiles";
             }
 
             bp.da.Log.DefaultLogWriteLine(LogType.Info, "村规数据一体化推送json："+ bp.tools.Json.ToJson(map));
@@ -1962,10 +1986,10 @@ public class GKYTHEvent extends bp.sys.base.EventBase{
             String postUrl="";
             //县级推送一体化测试接口,省正式8087,测试9009,市县正式10899,测试10891
             if(rpt.GetValByKey("SFSSJ").toString().equals("0")){
-                postUrl="http://172.25.116.26:10891/kgsp/handleProcessAndFiles";
+                postUrl=yt_sx_url+"/kgsp/handleProcessAndFiles";
             }
             else{
-                postUrl="http://172.25.116.26:9009/kgsp/handleProcessAndFiles";
+                postUrl=yt_sheng_url+"/kgsp/handleProcessAndFiles";
             }
 
             bp.da.Log.DefaultLogWriteLine(LogType.Info, "控规数据一体化推送json："+ bp.tools.Json.ToJson(map));

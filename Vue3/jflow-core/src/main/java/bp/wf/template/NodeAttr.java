@@ -100,6 +100,7 @@ public class NodeAttr
 	public static final String IsOpenOver = "IsOpenOver";
 	public static final String FormType = "FormType";
 	public static final String FormUrl = "FormUrl";
+	public static final String FormUrlMobile = "FormUrlMobile";
 	/** 
 	 发送之前的信息提示
 	*/
@@ -367,6 +368,10 @@ public class NodeAttr
 	 自动跳转规则-3 按照SQL
 	*/
 	public static final String AutoJumpExp = "AutoJumpExp";
+	/**
+	 SelfFormEnRoot
+	 */
+	public static final String SelfFormEnRoot = "SelfFormEnRoot";
 	/** 
 	 跳转事件
 	*/

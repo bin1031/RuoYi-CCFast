@@ -1,12 +1,14 @@
 package bp.en;
 
+import java.io.Serializable;
 import java.util.*;
 
-/** 
+/**
  缓存SQL
 */
-public class SQLCache
+public class SQLCache  implements Serializable
 {
+	private static final long serialVersionUID = 1L;
 	public String EnName = null;
 	public String Insert = null;
 	public String Update = null;
@@ -25,12 +27,12 @@ public class SQLCache
 		this.Select = SqlBuilder.RetrieveForPara(en);
 		this._UpdateSQLs=new Hashtable();
 	}
-	/** 
+	/**
 	 获取指定的key, 返回更新的语句。
-	 
+
 	 param keys
-	 @return 
-	 * @throws Exception 
+	 @return
+	 * @throws Exception
 	*/
 	public final String GetUpdateSQL(Entity en, String[] keys) throws Exception
 	{

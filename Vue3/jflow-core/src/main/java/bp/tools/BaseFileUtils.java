@@ -24,16 +24,16 @@ import java.util.jar.JarFile;
 
 /**
  * 文件操作工具类 实现文件的创建、删除、复制、压缩、解压以及目录的创建、删除、复制、压缩解压等功能
- * 
+ *
  * @author fanchengliang
  */
 public class BaseFileUtils extends org.apache.commons.io.FileUtils {
-    
+
     private static Logger logger = LoggerFactory.getLogger(BaseFileUtils.class);
-    
+
     /**
      * 复制单个文件，如果目标文件存在，则不覆盖
-     * 
+     *
      * param srcFileName 待复制的文件名
      * param descFileName 目标文件名
      * @return 如果复制成功，则返回true，否则返回false
@@ -41,10 +41,10 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
     public static boolean copyFile(String srcFileName, String descFileName) {
         return BaseFileUtils.copyFileCover(srcFileName, descFileName, false);
     }
-    
+
     /**
      * 复制单个文件
-     * 
+     *
      * param srcFileName 待复制的文件名
      * param descFileName 目标文件名
      * param coverlay 如果目标文件已存在，是否覆盖
@@ -89,7 +89,7 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
                 }
             }
         }
-        
+
         // 准备复制文件
         // 读取的位数
         int readByte = 0;
@@ -133,10 +133,10 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
             }
         }
     }
-    
+
     /**
      * 复制整个目录的内容，如果目标目录存在，则不覆盖
-     * 
+     *
      * param srcDirName 源目录名
      * param descDirName 目标目录名
      * @return 如果复制成功返回true，否则返回false
@@ -144,10 +144,10 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
     public static boolean copyDirectory(String srcDirName, String descDirName) {
         return BaseFileUtils.copyDirectoryCover(srcDirName, descDirName, false);
     }
-    
+
     /**
      * 复制整个目录的内容
-     * 
+     *
      * param srcDirName 源目录名
      * param descDirName 目标目录名
      * param coverlay 如果目标目录存在，是否覆盖
@@ -193,9 +193,9 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
                 logger.debug("创建目标目录失败!");
                 return false;
             }
-            
+
         }
-        
+
         boolean flag = true;
         // 列出源目录下的所有文件名和子目录名
         File[] files = srcDir.listFiles();
@@ -217,20 +217,20 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
                 }
             }
         }
-        
+
         if (!flag) {
             logger.debug("复制目录 " + srcDirName + " 到 " + descDirName + " 失败!");
             return false;
         }
         logger.debug("复制目录 " + srcDirName + " 到 " + descDirName + " 成功!");
         return true;
-        
+
     }
-    
+
     /**
-     * 
+     *
      * 删除文件，可以删除单个文件或文件夹
-     * 
+     *
      * param fileName 被删除的文件名
      * @return 如果删除成功，则返回true，否是返回false
      */
@@ -249,11 +249,11 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
             }
         }
     }
-    
+
     /**
-     * 
+     *
      * 删除单个文件
-     * 
+     *
      * param fileName 被删除的文件名
      * @return 如果删除成功，则返回true，否则返回false
      */
@@ -274,11 +274,11 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
             return true;
         }
     }
-    
+
     /**
-     * 
+     *
      * 删除目录及目录下的文件
-     * 
+     *
      * param dirName 被删除的目录所在的文件路径
      * @return 如果目录删除成功，则返回true，否则返回false
      */
@@ -313,7 +313,7 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
                 }
             }
         }
-        
+
         if (!flag) {
             logger.debug("删除目录失败!");
             return false;
@@ -327,12 +327,12 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
             logger.debug("删除目录 " + dirName + " 失败!");
             return false;
         }
-        
+
     }
-    
+
     /**
      * 创建单个文件
-     * 
+     *
      * param descFileName 文件名，包含路径
      * @return 如果创建成功，则返回true，否则返回false
      */
@@ -353,7 +353,7 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
                 return false;
             }
         }
-        
+
         // 创建文件
         try {
             if (file.createNewFile()) {
@@ -369,12 +369,12 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
             logger.debug(descFileName + " 文件创建失败!");
             return false;
         }
-        
+
     }
-    
+
     /**
      * 创建目录
-     * 
+     *
      * param descDirName 目录名,包含路径
      * @return 如果创建成功，则返回true，否则返回false
      */
@@ -397,11 +397,11 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
             logger.debug("目录 " + descDirNames + " 创建失败!");
             return false;
         }
-        
+
     }
-    
+
     /**
-     * 
+     *
      * 写入文件. <br/>
      *
      * param fileName 文件名
@@ -417,9 +417,9 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
             logger.debug("文件 " + fileName + " 写入失败! " + e.getMessage());
         }
     }
-    
+
     /**
-     * 
+     *
      * 写入文件. <br/>
      *
      * param fileName 文件名
@@ -436,10 +436,10 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
             logger.debug("文件 " + fileName + " 写入失败! " + e.getMessage());
         }
     }
-    
+
     /**
      * 压缩文件或目录
-     * 
+     *
      * param srcDirName 压缩的根目录
      * param fileName 根目录下的待压缩的文件名或文件夹名，其中*或""表示跟目录下的全部文件
      * param descFileName 目标zip文件
@@ -477,12 +477,12 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
         catch (Exception e) {
             logger.debug("文件压缩失败：" + e.getMessage());
         }
-        
+
     }
-    
+
     /**
      * 解压缩ZIP文件，将ZIP文件里的内容解压到descFileName目录下
-     * 
+     *
      * param zipFileName 需要解压的ZIP文件
      * param descFileName 目标文件
      */
@@ -537,10 +537,10 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
             return false;
         }
     }
-    
+
     /**
      * 将目录压缩到ZIP输出流
-     * 
+     *
      * param dirPath 目录路径
      * param fileDir 文件信息
      * param zouts 输出流
@@ -561,7 +561,7 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
                 }
                 return;
             }
-            
+
             for (int i = 0; i < files.length; i++) {
                 if (files[i].isFile()) {
                     // 如果是文件，则调用文件压缩方法
@@ -574,10 +574,10 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
             }
         }
     }
-    
+
     /**
      * 将文件压缩到ZIP输出流
-     * 
+     *
      * param dirPath 目录路径
      * param file 文件
      * param zouts 输出流
@@ -608,10 +608,10 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
             }
         }
     }
-    
+
     /**
      * 获取待压缩文件在ZIP文件中entry的名字，即相对于根目录的相对路径名
-     * 
+     *
      * param dirPath 目录名
      * param file entry文件名
      * @return 文件在ZIP文件中entry的名字
@@ -627,13 +627,13 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
             filePath += Constant4Comm.STR_SLASH;
         }
         int index = filePath.indexOf(dirPaths);
-        
+
         return filePath.substring(index + dirPaths.length());
     }
-    
+
     /**
      * 根据“文件名的后缀”获取文件内容类型（而非根据File.getContentType()读取的文件类型）
-     * 
+     *
      * param returnFileName 带验证的文件名
      * @return 返回文件类型
      */
@@ -809,10 +809,10 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
         }
         return contentType;
     }
-    
+
     /**
      * 向浏览器发送文件下载，支持断点续传
-     * 
+     *
      * param file 要下载的文件
      * param request 请求对象
      * param response 响应对象
@@ -821,10 +821,10 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
     public static String downFile(File file, HttpServletRequest request, HttpServletResponse response) {
         return downFile(file, request, response, null);
     }
-    
+
     /**
      * 向浏览器发送文件下载，支持断点续传
-     * 
+     *
      * param file 要下载的文件
      * param request 请求对象
      * param response 响应对象
@@ -854,7 +854,7 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
             logger.debug("---------------" + file + " " + error);
             return error;
         }
-        
+
         // 记录文件大小
         long fileLength = file.length();
         // 记录已下载文件大小
@@ -875,7 +875,7 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
         OutputStream out = null;
         // 暂存容器
         byte b[] = new byte[1024];
-        
+
         // 客户端请求的下载的文件块的开始字节
         if (request.getHeader(Constant4Comm.REQ_HEAD_RANGE) != null) {
             response.setStatus(javax.servlet.http.HttpServletResponse.SC_PARTIAL_CONTENT);
@@ -905,8 +905,9 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
             // 客户端要求全文下载
             contentLength = fileLength;
         }
-        
+
         response.reset();
+
         if (pastLength != 0) {
             // 如果是第一次下,还没有断点续传,状态是默认的 200,无需显式设置;响应的格式是:HTTP/1.1 200 OK
             response.setHeader("Accept-Ranges", "bytes");
@@ -921,12 +922,16 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
                         .append(Constant4Comm.STR_SLASH)
                         .append(new Long(fileLength).toString())
                         .toString();
+                    if(contentRange.contains(" ") || contentRange.contains("\t") || contentRange.contains("\r")|| contentRange.contains(":")|| contentRange.contains(";")|| contentRange.contains("="))
+                        throw new RuntimeException("err@contentRange格式不合法:"+contentRange);
                     response.setHeader("Content-Range", contentRange);
                     break;
                 }
                 // 针对 bytes=27000-39000 的请求
                 case 2: {
                     String contentRange = rangeBytes + Constant4Comm.STR_SLASH + new Long(fileLength).toString();
+                    if(contentRange.contains(" ") || contentRange.contains("\t") || contentRange.contains("\r")|| contentRange.contains(":")|| contentRange.contains(";")|| contentRange.contains("="))
+                        throw new RuntimeException("err@contentRange格式不合法:"+contentRange);
                     response.setHeader("Content-Range", contentRange);
                     break;
                 }
@@ -939,7 +944,7 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
             // 是从开始下载
             logger.debug("---------------是从开始进行下载！");
         }
-        
+
         try {
             response.addHeader("Content-Disposition",
                 "attachment; filename=\""
@@ -1025,10 +1030,10 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
         }
         return null;
     }
-    
+
     /**
      * 修正路径，将 \\ 或 / 等替换为 File.separator
-     * 
+     *
      * param path 待修正的路径
      * @return 修正后的路径
      */
@@ -1043,14 +1048,14 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
         }
         if (path != null && path.startsWith(Constant4Comm.STR_SLASH)) {
             // linux下路径
-            p = Constant4Comm.STR_SLASH + p; 
+            p = Constant4Comm.STR_SLASH + p;
         }
         return p;
     }
-    
+
     /**
      * 获目录下的文件列表
-     * 
+     *
      * param dir 搜索目录
      * param searchDirs 是否是搜索目录
      * @return 文件列表
@@ -1067,10 +1072,10 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
         }
         return files;
     }
-    
+
     /**
      * 获取文件扩展名(返回小写)
-     * 
+     *
      * param fileName 文件名
      * @return 例如：test.jpg 返回： jpg
      */
@@ -1081,10 +1086,10 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
         }
         return StringUtils.lowerCase(fileName.substring(fileName.lastIndexOf(Constant4Comm.STR_DOT) + 1));
     }
-    
+
     /**
      * 获取文件名，不包含扩展名
-     * 
+     *
      * param fileName 文件名
      * @return 例如：d:\files\test.jpg 返回：d:\files\test
      */
@@ -1094,7 +1099,7 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
         }
         return fileName.substring(0, fileName.lastIndexOf(Constant4Comm.STR_DOT));
     }
-    
+
     /**
      * 格式化路径分隔符
      * param filePath 路径
@@ -1105,7 +1110,7 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
         filePath = StringUtils.replacePattern(filePath, "//{2,}", "/");
         return filePath;
     }
-    
+
     /**
     * 获取指定文件夹下的所有文件列表
     * param folder

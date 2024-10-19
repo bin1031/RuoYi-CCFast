@@ -14,12 +14,12 @@ import net.sf.json.JSONObject;
 import java.util.*;
 import java.io.*;
 
-/** 
+/**
  页面功能实体
 */
 public class WF_AppClassic extends bp.difference.handler.DirectoryPageBase
 {
-	/** 
+	/**
 	 构造函数
 	*/
 	public WF_AppClassic()
@@ -29,10 +29,10 @@ public class WF_AppClassic extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 执行父类的重写方法.
-	/** 
+	/**
 	 默认执行的方法
-	 
-	 @return 
+
+	 @return
 	*/
 	@Override
 	protected String DoDefaultMethod()
@@ -57,10 +57,10 @@ public class WF_AppClassic extends bp.difference.handler.DirectoryPageBase
 
 		///#endregion xxx 界面方法.
 
-	/** 
+	/**
 	 蓝信登录
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String LanXin_Login() throws Exception {
 		String code = GetRequestVal("code");
@@ -123,10 +123,10 @@ public class WF_AppClassic extends bp.difference.handler.DirectoryPageBase
 		return userNo;
 	}
 
-	/** 
+	/**
 	 初始化Home
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Home_Init() throws Exception {
 		Hashtable ht = new Hashtable();
@@ -198,10 +198,10 @@ public class WF_AppClassic extends bp.difference.handler.DirectoryPageBase
 		}
 
 	}
-	/** 
+	/**
 	 登录.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Login_Submit()
 	{
@@ -295,10 +295,10 @@ public class WF_AppClassic extends bp.difference.handler.DirectoryPageBase
 	}
 
 
-	/** 
+	/**
 	 执行登录
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Login_Init() throws Exception {
 		String doType = GetRequestVal("LoginType");
@@ -374,10 +374,10 @@ public class WF_AppClassic extends bp.difference.handler.DirectoryPageBase
 
 		return bp.tools.Json.ToJson(ht);
 	}
-	/** 
+	/**
 	 流程监控折线图数据获取
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Welcome_EchartDataSet() throws Exception {
 		DataSet ds = new DataSet();
@@ -457,12 +457,12 @@ public class WF_AppClassic extends bp.difference.handler.DirectoryPageBase
 		ds.Tables.add(TodoListReturnByDept);
 
 		//3.逾期的数据
-		if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
+		if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 		{
 			sql = "SELECT B.Name, count(DISTINCT C.WorkID) as Num FROM WF_GenerWorkerlist A,Port_Dept B,WF_GenerWorkFlow C WHERE A.FK_Dept=B.No AND A.WorkID=C.WorkID  and STR_TO_DATE(A.SDT,'%Y-%m-%d %H:%i') <STR_TO_DATE(C.SDTOfNode,'%Y-%m-%d %H:%i') GROUP BY B.Name";
 
 		}
-		else if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+		else if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
 			sql = "SELECT  B.Name, count(DISTINCT C.WorkID) as Num FROM WF_GenerWorkerlist A,Port_Dept B,WF_GenerWorkFlow C WHERE A.FK_Dept=B.No AND A.WorkID=C.WorkID  and REGEXP_LIKE(SDT, '^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}') AND(TO_DATE(C.SDTOfNode, 'yyyy-mm-dd hh24:mi:ss') - TO_DATE(A.SDT, 'yyyy-mm-dd hh24:mi:ss')) > 0 GROUP BY B.Name ";
 			sql += "UNION SELECT  B.Name, count(DISTINCT C.WorkID) as Num FROM WF_GenerWorkerlist A,Port_Dept B,WF_GenerWorkFlow C WHERE A.FK_Dept=B.No AND A.WorkID=C.WorkID and REGEXP_LIKE(SDT, '^[0-9]{4}-[0-9]{2}-[0-9]{2}$') AND (TO_DATE(SDTOfNode, 'yyyy-mm-dd') - TO_DATE(SDT, 'yyyy-mm-dd')) > 0 GROUP BY B.Name";
@@ -525,12 +525,12 @@ public class WF_AppClassic extends bp.difference.handler.DirectoryPageBase
 		ds.Tables.add(TodoListReturnByFlow);
 
 		//3.逾期的数据
-		if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
+		if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 		{
 			sql = "SELECT B.FlowName AS Name, count(DISTINCT A.WorkID) as Num FROM WF_GenerWorkerlist A,WF_GenerWorkFlow B WHERE A.FK_Flow=B.FK_Flow AND A.WorkID=B.WorkID  and STR_TO_DATE(A.SDT,'%Y-%m-%d %H:%i') <STR_TO_DATE(B.SDTOfNode,'%Y-%m-%d %H:%i') GROUP BY B.FlowName";
 
 		}
-		else if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+		else if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
 			sql = "SELECT  B.FlowName AS Name, count(DISTINCT A.WorkID) as Num FROM WF_GenerWorkerlist A,WF_GenerWorkFlow B WHERE A.FK_Flow=B.FK_Flow AND A.WorkID=B.WorkID  and REGEXP_LIKE(SDT, '^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}') AND(TO_DATE(B.SDTOfNode, 'yyyy-mm-dd hh24:mi:ss') - TO_DATE(A.SDT, 'yyyy-mm-dd hh24:mi:ss')) > 0 GROUP BY B.FlowName ";
 			sql += "UNION SELECT  B.FlowName AS Name, count(DISTINCT A.WorkID) as Num FROM WF_GenerWorkerlist A,WF_GenerWorkFlow B WHERE A.FK_Flow=B.FK_Flow AND A.WorkID=B.WorkID and REGEXP_LIKE(SDT, '^[0-9]{4}-[0-9]{2}-[0-9]{2}$') AND (TO_DATE(B.SDTOfNode, 'yyyy-mm-dd') - TO_DATE(SDT, 'yyyy-mm-dd')) > 0 GROUP BY B.FlowName";
@@ -589,12 +589,12 @@ public class WF_AppClassic extends bp.difference.handler.DirectoryPageBase
 		ds.Tables.add(TodoListReturnByEmp);
 
 		//3.逾期的数据
-		if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
+		if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 		{
 			sql = "SELECT A.EmpName AS Name, count( A.WorkID) as Num FROM WF_GenerWorkerlist A,WF_GenerWorkFlow B WHERE  A.FK_Dept='" + WebUser.getDeptNo() + "' AND A.WorkID=B.WorkID  and STR_TO_DATE(A.SDT,'%Y-%m-%d %H:%i') <STR_TO_DATE(B.SDTOfNode,'%Y-%m-%d %H:%i') GROUP BY A.EmpName";
 
 		}
-		else if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+		else if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
 			sql = "SELECT  A.EmpName AS Name, count( A.WorkID) as Num FROM WF_GenerWorkerlist A,WF_GenerWorkFlow B WHERE  A.FK_Dept='" + WebUser.getDeptNo() + "' AND A.WorkID=B.WorkID  and REGEXP_LIKE(SDT, '^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}') AND(TO_DATE(B.SDTOfNode, 'yyyy-mm-dd hh24:mi:ss') - TO_DATE(A.SDT, 'yyyy-mm-dd hh24:mi:ss')) > 0 GROUP BY A.EmpName ";
 			sql += "UNION SELECT A.EmpName AS Name, count(DISTINCT A.WorkID) as Num FROM WF_GenerWorkerlist A,WF_GenerWorkFlow B WHERE A.FK_Dept='" + WebUser.getDeptNo() + "' AND A.WorkID=B.WorkID and REGEXP_LIKE(SDT, '^[0-9]{4}-[0-9]{2}-[0-9]{2}$') AND (TO_DATE(B.SDTOfNode, 'yyyy-mm-dd') - TO_DATE(SDT, 'yyyy-mm-dd')) > 0 GROUP BY A.EmpName";
@@ -627,10 +627,10 @@ public class WF_AppClassic extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 流程监控
-	/** 
+	/**
 	 流程监控的基础数据
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Watchdog_Init()
 	{
@@ -662,10 +662,10 @@ public class WF_AppClassic extends bp.difference.handler.DirectoryPageBase
 
 		return bp.tools.Json.ToJson(ht);
 	}
-	/** 
+	/**
 	 流程监控折线图数据获取
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Watchdog_EchartDataSet() throws Exception {
 		DataSet ds = new DataSet();
@@ -745,12 +745,12 @@ public class WF_AppClassic extends bp.difference.handler.DirectoryPageBase
 		ds.Tables.add(TodoListReturnByDept);
 
 		//3.逾期的数据
-		if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
+		if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 		{
 			sql = "SELECT B.Name, count(DISTINCT C.WorkID) as Num FROM WF_GenerWorkerlist A,Port_Dept B,WF_GenerWorkFlow C WHERE A.FK_Dept=B.No AND A.WorkID=C.WorkID  and STR_TO_DATE(A.SDT,'%Y-%m-%d %H:%i') <STR_TO_DATE(C.SDTOfNode,'%Y-%m-%d %H:%i') GROUP BY B.Name";
 
 		}
-		else if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+		else if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
 			sql = "SELECT  B.Name, count(DISTINCT C.WorkID) as Num FROM WF_GenerWorkerlist A,Port_Dept B,WF_GenerWorkFlow C WHERE A.FK_Dept=B.No AND A.WorkID=C.WorkID  and REGEXP_LIKE(SDT, '^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}') AND(TO_DATE(C.SDTOfNode, 'yyyy-mm-dd hh24:mi:ss') - TO_DATE(A.SDT, 'yyyy-mm-dd hh24:mi:ss')) > 0 GROUP BY B.Name ";
 			sql += "UNION SELECT  B.Name, count(DISTINCT C.WorkID) as Num FROM WF_GenerWorkerlist A,Port_Dept B,WF_GenerWorkFlow C WHERE A.FK_Dept=B.No AND A.WorkID=C.WorkID and REGEXP_LIKE(SDT, '^[0-9]{4}-[0-9]{2}-[0-9]{2}$') AND (TO_DATE(SDTOfNode, 'yyyy-mm-dd') - TO_DATE(SDT, 'yyyy-mm-dd')) > 0 GROUP BY B.Name";
@@ -813,12 +813,12 @@ public class WF_AppClassic extends bp.difference.handler.DirectoryPageBase
 		ds.Tables.add(TodoListReturnByFlow);
 
 		//3.逾期的数据
-		if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
+		if (SystemConfig.getAppCenterDBType() == DBType.MySQL|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 		{
 			sql = "SELECT B.FlowName AS Name, count(DISTINCT A.WorkID) as Num FROM WF_GenerWorkerlist A,WF_GenerWorkFlow B WHERE A.FK_Flow=B.FK_Flow AND A.WorkID=B.WorkID  and STR_TO_DATE(A.SDT,'%Y-%m-%d %H:%i') <STR_TO_DATE(B.SDTOfNode,'%Y-%m-%d %H:%i') GROUP BY B.FlowName";
 
 		}
-		else if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+		else if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
 			sql = "SELECT  B.FlowName AS Name, count(DISTINCT A.WorkID) as Num FROM WF_GenerWorkerlist A,WF_GenerWorkFlow B WHERE A.FK_Flow=B.FK_Flow AND A.WorkID=B.WorkID  and REGEXP_LIKE(SDT, '^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}') AND(TO_DATE(B.SDTOfNode, 'yyyy-mm-dd hh24:mi:ss') - TO_DATE(A.SDT, 'yyyy-mm-dd hh24:mi:ss')) > 0 GROUP BY B.FlowName ";
 			sql += "UNION SELECT  B.FlowName AS Name, count(DISTINCT A.WorkID) as Num FROM WF_GenerWorkerlist A,WF_GenerWorkFlow B WHERE A.FK_Flow=B.FK_Flow AND A.WorkID=B.WorkID and REGEXP_LIKE(SDT, '^[0-9]{4}-[0-9]{2}-[0-9]{2}$') AND (TO_DATE(B.SDTOfNode, 'yyyy-mm-dd') - TO_DATE(SDT, 'yyyy-mm-dd')) > 0 GROUP BY B.FlowName";
@@ -880,12 +880,12 @@ public class WF_AppClassic extends bp.difference.handler.DirectoryPageBase
 		ds.Tables.add(TodoListReturnByEmp);
 
 		//3.逾期的数据
-		if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
+		if (SystemConfig.getAppCenterDBType() == DBType.MySQL|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 		{
 			sql = "SELECT A.EmpName AS Name, count( A.WorkID) as Num FROM WF_GenerWorkerlist A,WF_GenerWorkFlow B WHERE  A.FK_Dept='" + WebUser.getDeptNo() + "' AND A.WorkID=B.WorkID  and STR_TO_DATE(A.SDT,'%Y-%m-%d %H:%i') <STR_TO_DATE(B.SDTOfNode,'%Y-%m-%d %H:%i') GROUP BY A.EmpName";
 
 		}
-		else if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+		else if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
 			sql = "SELECT  A.EmpName AS Name, count( A.WorkID) as Num FROM WF_GenerWorkerlist A,WF_GenerWorkFlow B WHERE  A.FK_Dept='" + WebUser.getDeptNo() + "' AND A.WorkID=B.WorkID  and REGEXP_LIKE(SDT, '^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}') AND(TO_DATE(B.SDTOfNode, 'yyyy-mm-dd hh24:mi:ss') - TO_DATE(A.SDT, 'yyyy-mm-dd hh24:mi:ss')) > 0 GROUP BY A.EmpName ";
 			sql += "UNION SELECT A.EmpName AS Name, count(DISTINCT A.WorkID) as Num FROM WF_GenerWorkerlist A,WF_GenerWorkFlow B WHERE A.FK_Dept='" + WebUser.getDeptNo() + "' AND A.WorkID=B.WorkID and REGEXP_LIKE(SDT, '^[0-9]{4}-[0-9]{2}-[0-9]{2}$') AND (TO_DATE(B.SDTOfNode, 'yyyy-mm-dd') - TO_DATE(SDT, 'yyyy-mm-dd')) > 0 GROUP BY A.EmpName";

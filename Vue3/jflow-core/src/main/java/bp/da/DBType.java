@@ -2,40 +2,40 @@ package bp.da;
 
 
 
-/** 
+/**
  数据库类型
 */
 public enum DBType
 {
-	/** 
+	/**
 	 sqlserver
 	*/
 	MSSQL(0),
-	/** 
-	 oracle  
+	/**
+	 oracle
 	*/
 	Oracle(1),
-	/** 
+	/**
 	 Access
 	*/
 	Access(2),
-	/** 
-	 PostgreSQL 
+	/**
+	 PostgreSQL
 	*/
 	PostgreSQL(3),
-	/** 
+	/**
 	 DB2
 	*/
 	DB2(4),
-	/** 
+	/**
 	 MySQL
 	*/
 	MySQL(5),
-	/** 
+	/**
 	 Informix
 	*/
 	Informix(6),
-	/** 
+	/**
 	 达梦
 	*/
 	DM(7),
@@ -54,7 +54,24 @@ public enum DBType
 	/**
 	 * 瀚高
 	 */
-	HGDB(11);
+	HGDB(11),
+	/**
+	 * 人大金仓R8
+	 */
+	KingBaseR8(12),
+	/**
+	 * 南大通用8c基于oracle
+	 */
+	GBASE8CByOracle(13),
+	/**
+	 * 南大通用8c基于mysql
+	 */
+	GBASE8CByMySQL(14),
+	/**
+	 * 南大通用8a基于oracle
+	 */
+	GBASE8A(15);
+
 
 	public static final int SIZE = java.lang.Integer.SIZE;
 
@@ -84,7 +101,7 @@ public enum DBType
 		return intValue;
 	}
 
-	public static DBType forValue(int value) 
+	public static DBType forValue(int value)
 	{return getMappings().get(value);
 	}
 }

@@ -50,6 +50,7 @@ public class WF_SSO extends bp.difference.handler.DirectoryPageBase
         Hashtable ht = new Hashtable();
         //獲取验证ST路徑
         String SSOPathST = bp.difference.SystemConfig.GetValByKey("SSOPathST", "");
+        String ssoRedirectPath = bp.difference.SystemConfig.GetValByKey("SSORedirectPath", "");
         if (DataType.IsNullOrEmpty(SSOPathST))
         {
             return "err@沒有配置ST验证路径";
@@ -78,6 +79,7 @@ public class WF_SSO extends bp.difference.handler.DirectoryPageBase
                 //登录成功返回的参数
                 ht.put("code", 200);
                 ht.put("Token", token);
+                ht.put("SSORedirectPath", ssoRedirectPath);
                 return bp.tools.Json.ToJson(ht);
             } else
             {

@@ -217,9 +217,9 @@ public class SysDocFile extends EntityMyPK
 	public SysDocFile(String pk) throws Exception {
 		super(pk);
 	}
-	/** 
+	/**
 	 注意不初始化数据。
-	 
+
 	 @param enName
 	 @param key
 	 @param val
@@ -247,7 +247,7 @@ public class SysDocFile extends EntityMyPK
 		map.AddTBString("D3", null, "D3", true, true, 0, 4000, 20);
 
 
-		if (map.getEnDBUrl().getDBType() == DBType.Oracle || map.getEnDBUrl().getDBType() == DBType.KingBaseR3 || map.getEnDBUrl().getDBType() == DBType.KingBaseR6 || map.getEnDBUrl().getDBType() == DBType.MSSQL)
+		if (map.getEnDBUrl().getDBType() == DBType.DM || map.getEnDBUrl().getDBType() == DBType.Oracle || map.getEnDBUrl().getDBType() == DBType.KingBaseR3 || map.getEnDBUrl().getDBType() == DBType.KingBaseR6 || map.getEnDBUrl().getDBType() == DBType.MSSQL | map.getEnDBUrl().getDBType() == DBType.GBASE8CByOracle)
 		{
 			map.AddTBString("D4", null, "D4", true, true, 0, 4000, 20);
 			map.AddTBString("D5", null, "D5", true, true, 0, 4000, 20);

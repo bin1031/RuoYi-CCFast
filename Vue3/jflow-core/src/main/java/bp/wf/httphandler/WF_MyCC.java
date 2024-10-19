@@ -216,6 +216,7 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 			sql = sql.replace("@WebUser.No", WebUser.getNo());
 			sql = sql.replace("@WebUser.Name", WebUser.getName());
 			sql = sql.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
+			sql = sql.replace("@WebUser.DeptNo",WebUser.getDeptNo());
 			sql = sql.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
 			sql = sql.replace("@WebUser.OrgNo", WebUser.getOrgNo());
 
@@ -534,7 +535,6 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 			}
 
 			String url = "MyCCSelfForm.htm";
-
 			//处理连接.
 			url = this.MyCC_Init_DealUrl(getCurrND(), currWK, url);
 
@@ -542,6 +542,23 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 			url = url.replace("&DoWhat=StartClassic", "");
 			return "url@" + url+"&CCNodeID="+ccNodeID;
 		}
+		if (this.getCurrND().getHisFormType() == NodeFormType.EntityTS) {
+			String formUrl = this.getCurrND().getFormUrl();
+			if(DataType.IsNullOrEmpty(formUrl)==true)
+				return "err@请联系管理,配置节点["+this.getCurrND().getName()+"]的高代码TS";
+			String url = "MyFlowEntityTS.htm?EnName="+formUrl+"&OID="+this.getWorkID()+"&PKVal="+this.getWorkID()+"&PageType=MyCC";
+			if (this.getWorkID() == 0)
+			{
+				currWK = this.getCurrFlow().NewWork();
+				this.setWorkID(currWK.getOID());
+			}
+			// 处理连接.
+			url = this.MyCC_Init_DealUrl(getCurrND(),currWK, url);
+			url = url.replace("DoType=MyCC_Init&", "");
+			url = url.replace("&DoWhat=StartClassic", "");
+			return "url@" + url;
+		}
+
 
 		///#endregion 内置表单类型的判断.
 
@@ -754,7 +771,11 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 			}
 
 				///#endregion
-
+			dr = dt.NewRow();
+			dr.setValue("No", "FlowBBS");
+			dr.setValue("Name", btnLab.getFlowBBSLab());
+			dr.setValue("Oper","");
+			dt.Rows.add(dr);
 
 				///#region  加载自定义的button.
 			NodeToolbars bars = new NodeToolbars();
@@ -833,7 +854,7 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 		{
 			for (FrmNode fn : frmNodes.ToJavaList())
 			{
-				MapData md = new MapData(fn.getFKFrm());
+				MapData md = new MapData(fn.getFrmID());
 				mds.AddEntity(md);
 			}
 		}
@@ -864,7 +885,7 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 				case Allways:
 					break;
 				case WhenHaveData: //判断是否有数据.
-					Object tempVar = mds.GetEntityByKey(frmNode.getFKFrm());
+					Object tempVar = mds.GetEntityByKey(frmNode.getFrmID());
 					MapData md = tempVar instanceof MapData ? (MapData)tempVar : null;
 					if (md == null)
 					{
@@ -906,7 +927,7 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 
 					if (frms.contains(",") == false)
 					{
-						if (!Objects.equals(frms, frmNode.getFKFrm()))
+						if (!Objects.equals(frms, frmNode.getFrmID()))
 						{
 							continue;
 						}
@@ -914,7 +935,7 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 
 					if (frms.contains(",") == true)
 					{
-						if (frms.contains(frmNode.getFKFrm() + ",") == false)
+						if (frms.contains(frmNode.getFrmID() + ",") == false)
 						{
 							continue;
 						}
@@ -930,8 +951,8 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 
 					if (DataType.IsNullOrEmpty(mysql) == true)
 					{
-						MapData FrmMd = new MapData(frmNode.getFKFrm());
-						return "err@表单" + frmNode.getFKFrm() + ",[" + FrmMd.getName() +"]在节点[" + frmNode.getNodeID() + "]启用方式按照sql启用但是您没有给他设置sql表达式.";
+						MapData FrmMd = new MapData(frmNode.getFrmID());
+						return "err@表单" + frmNode.getFrmID() + ",[" + FrmMd.getName() +"]在节点[" + frmNode.getNodeID() + "]启用方式按照sql启用但是您没有给他设置sql表达式.";
 					}
 
 
@@ -946,7 +967,7 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 					mysql = mysql.replace("@WebUser.No", WebUser.getNo());
 					mysql = mysql.replace("@WebUser.Name", WebUser.getName());
 					mysql = mysql.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
-
+					mysql = mysql.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 
 					//替换特殊字符.
 					mysql = mysql.replace("~", "'");
@@ -1048,7 +1069,7 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 
 			for (MapData md : mds.ToJavaList())
 			{
-				if (!Objects.equals(frmNode.getFKFrm(), md.getNo()))
+				if (!Objects.equals(frmNode.getFrmID(), md.getNo()))
 					continue;
 
 				if (Objects.equals(md.getFormTreeNo(), ""))

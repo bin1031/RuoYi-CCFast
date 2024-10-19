@@ -8,17 +8,17 @@ import bp.sys.*;
 import bp.difference.*;
 import java.util.*;
 
-/** 
+/**
  知识管理 s
 */
 public class Knowledges extends EntitiesNoName
 {
 
 		///#region 查询.
-	/** 
+	/**
 	 所有的知识管理
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Default_Init() throws Exception {
 
@@ -73,10 +73,10 @@ public class Knowledges extends EntitiesNoName
 
 		return ens.ToJson("dt");
 	}
-	/** 
+	/**
 	 关注的知识点
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Default_KMDtlFoucs() throws Exception {
 		KMDtls dtls = new KMDtls();
@@ -88,14 +88,14 @@ public class Knowledges extends EntitiesNoName
 
 
 		///#region 重写.
-	/** 
+	/**
 	 知识管理
 	*/
 	public Knowledges()
 	{
 	}
-	/** 
-	 得到它的 Entity 
+	/**
+	 得到它的 Entity
 	*/
 	@Override
 	public Entity getNewEntity()
@@ -107,18 +107,18 @@ public class Knowledges extends EntitiesNoName
 
 
 		///#region 为了适应自动翻译成java的需要,把实体转换成List.
-	/** 
+	/**
 	 转化成 java list,C#不能调用.
-	 
+
 	 @return List
 	*/
 	public final java.util.List<Knowledge> ToJavaList()
 	{
 		return (java.util.List<Knowledge>)(Object)this;
 	}
-	/** 
+	/**
 	 转化成list
-	 
+
 	 @return List
 	*/
 	public final ArrayList<Knowledge> Tolist()
@@ -168,14 +168,18 @@ public class Knowledges extends EntitiesNoName
 			case MySQL:
 			case PostgreSQL:
 			case HGDB:
+			case GBASE8CByMySQL:
+			case GBASE8A:
 				sql += " CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + "No,'%') OR A.Name like CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + "Name,'%'))";
 				break;
 			case MSSQL:
 				sql += " '%'+" + SystemConfig.getAppCenterDBVarStr() + "No+'%' OR A.Name like '%'+" + SystemConfig.getAppCenterDBVarStr() + "Name+'%')";
 				break;
 			case Oracle:
+			case DM:
 			case KingBaseR3:
 			case KingBaseR6:
+			case GBASE8CByOracle:
 				sql += " '%'||" + SystemConfig.getAppCenterDBVarStr() + "No||'%' OR A.Name like '%'||" + SystemConfig.getAppCenterDBVarStr() + "Name||'%')";
 				break;
 			default:

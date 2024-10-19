@@ -21,11 +21,14 @@ public class BasicInfoAttr {
     public static final String JYQRJDH = "JYQRJDH";
     public static final String ZZRJDH = "ZZRJDH";
     public static final String CLJH = "CLJH";
-    public static final String DeptsOfQX = "DeptsOfQX";
-    public static final String DeptsOfXZ = "DeptsOfXZ";
     public static final String SHuoShuSX = "ShuoShuSX";
     public static final String ZHMJ = "ZHMJ";
     public static final String JDMC = "JDMC";
     public static final String DKSta = "DKSta";
     public static final String DKStaT = "DKStaT";
+    public static final String JDBH = "JDBH";
+    public static final String JDTBMJ = "JDTBMJ";
+    public static final String HCTBMJ = "HCTBMJ";
+    public static final String TBBH = "TBBH";
+    public static final String OBJECTID = "OBJECTID";
 }

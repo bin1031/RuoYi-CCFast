@@ -246,19 +246,19 @@ public class FrmEvent extends EntityMyPK
 		switch (this.getEventNo())
 		{
 			case EventListNode.SendSuccess:
-				return "新工作@Title,发送人@WebUser.getNo(),@WebUser.Name";
+				return "新工作@Title,发送人@WebUser.No,@WebUser.Name";
 			case EventListNode.ShitAfter:
-				return "移交来的新工作@Title,移交人@WebUser.getNo(),@WebUser.Name";
+				return "移交来的新工作@Title,移交人@WebUser.No,@WebUser.Name";
 			case EventListNode.ReturnAfter:
-				return "被退回来@Title,退回人@WebUser.getNo(),@WebUser.Name";
+				return "被退回来@Title,退回人@WebUser.No,@WebUser.Name";
 			case EventListNode.UndoneAfter:
-				return "工作被撤销@Title,发送人@WebUser.getNo(),@WebUser.Name";
+				return "工作被撤销@Title,发送人@WebUser.No,@WebUser.Name";
 			case EventListNode.AskerReAfter:
-				return "加签新工作@Title,发送人@WebUser.getNo(),@WebUser.Name";
+				return "加签新工作@Title,发送人@WebUser.No,@WebUser.Name";
 			case EventListFlow.AfterFlowDel:
-				return "工作流程被删除@Title,发送人@WebUser.getNo(),@WebUser.Name";
+				return "工作流程被删除@Title,发送人@WebUser.No,@WebUser.Name";
 			case EventListFlow.FlowOverAfter:
-				return "流程结束@Title,发送人@WebUser.getNo(),@WebUser.Name";
+				return "流程结束@Title,发送人@WebUser.No,@WebUser.Name";
 			default:
 				throw new RuntimeException("@该事件类型没有定义默认的消息模版:" + this.getEventNo());
 		}
@@ -297,49 +297,49 @@ public class FrmEvent extends EntityMyPK
 				str += "\t\n您好:";
 				str += "\t\n    有新工作@Title需要您处理, 点击这里打开工作{Url} .";
 				str += "\t\n致! ";
-				str += "\t\n    @WebUser.getNo(), @WebUser.Name";
+				str += "\t\n    @WebUser.No, @WebUser.Name";
 				str += "\t\n    @RDT";
 				break;
 			case EventListNode.ReturnAfter:
 				str += "\t\n您好:";
 				str += "\t\n    工作@Title被退回来了, 点击这里打开工作{Url} .";
 				str += "\t\n 致! ";
-				str += "\t\n    @WebUser.getNo(),@WebUser.Name";
+				str += "\t\n    @WebUser.No,@WebUser.Name";
 				str += "\t\n    @RDT";
 				break;
 			case EventListNode.ShitAfter:
 				str += "\t\n您好:";
 				str += "\t\n    移交给您的工作@Title, 点击这里打开工作{Url} .";
 				str += "\t\n 致! ";
-				str += "\t\n    @WebUser.getNo(),@WebUser.Name";
+				str += "\t\n    @WebUser.No,@WebUser.Name";
 				str += "\t\n    @RDT";
 				break;
 			case EventListNode.UndoneAfter:
 				str += "\t\n您好:";
 				str += "\t\n    移交给您的工作@Title, 点击这里打开工作{Url} .";
 				str += "\t\n 致! ";
-				str += "\t\n    @WebUser.getNo(),@WebUser.Name";
+				str += "\t\n    @WebUser.No,@WebUser.Name";
 				str += "\t\n    @RDT";
 				break;
 			case EventListNode.AskerReAfter: //加签.
 				str += "\t\n您好:";
 				str += "\t\n    移交给您的工作@Title, 点击这里打开工作{Url} .";
 				str += "\t\n 致! ";
-				str += "\t\n    @WebUser.getNo(),@WebUser.Name";
+				str += "\t\n    @WebUser.No,@WebUser.Name";
 				str += "\t\n    @RDT";
 				break;
 			case EventListFlow.AfterFlowDel: //流程删除
 				str += "\t\n您好:";
 				str += "\t\n    被删除的工作@Title.";
 				str += "\t\n 致! ";
-				str += "\t\n    @WebUser.getNo(),@WebUser.Name";
+				str += "\t\n    @WebUser.No,@WebUser.Name";
 				str += "\t\n    @RDT";
 				break;
 			case EventListFlow.FlowOverAfter: //流程结束
 				str += "\t\n您好:";
 				str += "\t\n    工作@Title已经结束，点击这里查看工作{Url}.";
 				str += "\t\n 致! ";
-				str += "\t\n    @WebUser.getNo(),@WebUser.Name";
+				str += "\t\n    @WebUser.No,@WebUser.Name";
 				str += "\t\n    @RDT";
 				break;
 			default:
@@ -379,19 +379,19 @@ public class FrmEvent extends EntityMyPK
 		switch (this.getEventNo())
 		{
 			case EventListNode.SendSuccess:
-				str = "有新工作@Title需要您处理, 发送人:@WebUser.getNo(), @WebUser.Name,打开{Url} .";
+				str = "有新工作@Title需要您处理, 发送人:@WebUser.No, @WebUser.Name,打开{Url} .";
 				break;
 			case EventListNode.ReturnAfter:
-				str = "工作@Title被退回,退回人:@WebUser.getNo(), @WebUser.Name,打开{Url} .";
+				str = "工作@Title被退回,退回人:@WebUser.No, @WebUser.Name,打开{Url} .";
 				break;
 			case EventListNode.ShitAfter:
-				str = "移交工作@Title,移交人:@WebUser.getNo(), @WebUser.Name,打开{Url} .";
+				str = "移交工作@Title,移交人:@WebUser.No, @WebUser.Name,打开{Url} .";
 				break;
 			case EventListNode.UndoneAfter:
-				str = "工作撤销@Title,撤销人:@WebUser.getNo(), @WebUser.Name,打开{Url}.";
+				str = "工作撤销@Title,撤销人:@WebUser.No, @WebUser.Name,打开{Url}.";
 				break;
 			case EventListNode.AskerReAfter: //加签.
-				str = "工作加签@Title,加签人:@WebUser.getNo(), @WebUser.Name,打开{Url}.";
+				str = "工作加签@Title,加签人:@WebUser.No, @WebUser.Name,打开{Url}.";
 				break;
 			default:
 				throw new RuntimeException("@该事件类型没有定义默认的消息模版:" + this.getEventNo());
@@ -476,8 +476,8 @@ public class FrmEvent extends EntityMyPK
 			///#region webApi设置.
 		//@Get=Get模式@POST=Post模式
 		map.AddTBString("PostModel", "Get", "请求模式", true, true, 0, 100, 10);
-		map.AddTBInt("ParaMoel", 0, "参数模式", true, true); //@0=自定义模式@1=全量模式
-		map.AddTBString("ParaDocs", "0", "自定义数据内容", true, true, 0, 100, 10); //@0=自定义模式@1=全量模式
+		map.AddTBString("ParaMoel", "0", "参数模式", true, true, 0, 100, 10);//@0=自定义模式@1=全量模式
+		map.AddTBString("ParaDocs", "0", "自定义数据内容", true, true, 0, 100, 10);
 		map.AddTBString("ParaDTModel", "0", "数据格式", true, true, 0, 100, 10); //@0=From@1=JSON
 
 			///#endregion 消息设置.

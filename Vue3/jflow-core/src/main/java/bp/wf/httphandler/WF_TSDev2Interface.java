@@ -3,6 +3,7 @@ package bp.wf.httphandler;
 import bp.da.*;
 import bp.difference.handler.CommonFileUtils;
 import bp.sys.*;
+import bp.tools.StringUtils;
 import bp.web.*;
 import bp.port.*;
 import bp.en.*; import bp.en.Map;
@@ -84,14 +85,44 @@ public class WF_TSDev2Interface extends bp.difference.handler.DirectoryPageBase
 	}
 	/** 
 	 执行退回操作
-	 
-	 @return 
+	 @return
 	*/
 	public final String Node_ReturnWork() throws Exception {
 		String msg = this.GetRequestVal("Msg");
 		return Dev2Interface.Node_ReturnWork(this.getWorkID(), this.getToNodeID(), msg, false);
 	}
+	/// <summary>
+	/// 
+	/// </summary>
+	/// <returns></returns>
+	public String Port_SendMsg() throws Exception {
+		String title = this.GetRequestVal("Title");
+		String docs = this.GetRequestVal("Docs");
+		String toEmpNos = this.GetRequestVal("ToEmpNos");
 
+		Dev2Interface.Port_SendMsg(toEmpNos, title, docs, "Msg", "Msg", "", 0, 0, 0, null);
+		return "执行成功.";
+	}
+	public String Port_SendMsgByBillInfo() throws Exception {
+		String title = this.GetRequestVal("Title");
+		String docs = this.GetRequestVal("Docs");
+		String toEmpNos = this.GetRequestVal("ToEmpNos");
+		String frmID = this.GetRequestVal("FrmID");
+		long workID = this.GetRequestValInt64("WorkID");
+
+		Dev2Interface.Port_SendMsg(toEmpNos, title, docs, "FrmBill"+workID+frmID, "FrmBill", frmID, workID, 0, 0, null);
+		return "执行成功.";
+	}
+	public String Port_SendMsgByFlowInfo() throws Exception {
+		String title = this.GetRequestVal("Title");
+		String docs = this.GetRequestVal("Docs");
+		String toEmpNos = this.GetRequestVal("ToEmpNos");
+		long workID = this.GetRequestValInt64("WorkID");
+
+		GenerWorkFlow gwf = new GenerWorkFlow(workID);
+		Dev2Interface.Port_SendMsg(toEmpNos, title, docs, "FlowInfo"+workID, "FlowInfo", gwf.getFlowNo(), workID, 0, 0, null);
+		return "执行成功.";
+	}
 	public final String UploadFile()
 	{
 
@@ -105,15 +136,22 @@ public class WF_TSDev2Interface extends bp.difference.handler.DirectoryPageBase
 				return "err@请选择要上传的文件。";
 			}
 
-
+			String fileType = this.GetRequestVal("fileType");
 			String path = SystemConfig.getPathOfDataUser() + "UploadFile";
+			if(StringUtils.isNotEmpty(fileType)) {
+				path = path + "/" + fileType;
+			}
 			if (!(new File(path)).isDirectory())
 			{
 				(new File(path)).mkdirs();
 			}
 
 			String filePath = path + "/" + fileName;
-			String relativePath = "/DataUser/UploadFile/" + fileName;
+			String refFileName = fileName;
+			if(StringUtils.isNotEmpty(fileType)) {
+				refFileName = fileType + "/" + refFileName;
+			}
+			String relativePath = "/DataUser/UploadFile/" + refFileName;
 			File file = new File(filePath);
 			if (file.isFile())
 			{

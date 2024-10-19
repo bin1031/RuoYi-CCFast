@@ -95,12 +95,12 @@ public class WF_CCBill_API extends bp.difference.handler.DirectoryPageBase
 		}
 		AtPara ap = new AtPara(paras);
 
-		GEEntity en = new GEEntity(this.getFrmID());
+		GEEntityOID en = new GEEntityOID(this.getFrmID());
 		int i = en.Retrieve("BillNo", billNo);
 		if (i == 0)
 		{
 			long workid = bp.ccbill.Dev2Interface.CreateBlankBillID(this.getFrmID(), WebUser.getNo(), ap.getHisHT(), billNo);
-			en = new GEEntity(this.getFrmID(), workid);
+			en = new GEEntityOID(this.getFrmID(), workid);
 			if (DataType.IsNullOrEmpty(paras) == false)
 			{
 				en.Copy(ap.getHisHT());

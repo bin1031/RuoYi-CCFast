@@ -7,6 +7,8 @@ import bp.difference.*;
 import net.sf.json.JSONObject;
 
 import java.io.File;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.*;
 
 /**
@@ -345,6 +347,7 @@ public class MapExt extends EntityMyPK
 		String fullSQL = this.getDoc().replace("@WebUser.No", WebUser.getNo());
 		fullSQL = fullSQL.replace("@WebUser.Name", WebUser.getName());
 		fullSQL = fullSQL.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
+		fullSQL = fullSQL.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 		fullSQL = fullSQL.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
 
 		if (fullSQL.contains("@"))
@@ -402,6 +405,7 @@ public class MapExt extends EntityMyPK
 		sql = sql.replace("@WebUser.FK_DeptNameOfFull", WebUser.getDeptNameOfFull());
 		sql = sql.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
 		sql = sql.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
+		sql = sql.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 		return sql;
 	}
 
@@ -412,6 +416,7 @@ public class MapExt extends EntityMyPK
 		sql = sql.replace("@WebUser.FK_DeptNameOfFull", WebUser.getDeptNameOfFull());
 		sql = sql.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
 		sql = sql.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
+		sql = sql.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 		return sql;
 	}
 	public final String getTag()  {
@@ -472,6 +477,7 @@ public class MapExt extends EntityMyPK
 	public final void setTag4(String value){
 		this.SetValByKey("Tag4", value);
 	}
+
 	public final int getH()  {
 		return this.GetValIntByKey(MapExtAttr.H);
 	}
@@ -552,8 +558,12 @@ public class MapExt extends EntityMyPK
 		map.AddTBInt(MapExtAttr.PRI, 0, "PRI/顺序号", false, false);
 		map.AddTBString(MapExtAttr.AtPara, null, "参数", true, false, 0, 3999, 20);
 
+		map.AddTBString("RefPKVal", null, "RefPKVal", true, false, 0, 100, 20);
+
 		map.AddTBString("TagT", null, "Tagt", true, false, 0, 200, 20);
 		map.AddTBString("Tag1T", null, "Tag1", true, false, 0, 200, 20);
+		map.AddBoolean("IsLoadFull", true, "加载页面时是否自动填充", false, false);
+
 		this.set_enMap(map);
 		return this.get_enMap();
 	}
@@ -806,16 +816,24 @@ public class MapExt extends EntityMyPK
 		String tag6 = this.GetValStringByKey(MapExtAttr.Tag6);
 		if (DataType.IsNullOrEmpty(tag6))
 			tag6 = this.getDoc();
-		if (tag5.equals("SFTable"))
+		if (tag5.equals("SFTable") || tag5.equals("2"))
 		{
 			SFSearch sfs = new SFSearch(tag6);
 			return sfs.GenerDataOfJsonUesingSln(paras, this.getMyPK());
 		}
-		if (tag5.equals("Self"))
+		if (tag5.equals("Self") || tag5.equals("1"))
 		{
 			String sql = DealExp(tag6, paras, null);
 			SFDBSrc src = new SFDBSrc(this.getDBSrcNo());
 			DataTable dt = src.RunSQLReturnTable(sql);
+			if(dt.Rows.size() == 0){
+				//如果没查到要填充的数据，添加空行数据（用于前台）
+				DataRow dr = dt.NewRow();
+				for (DataColumn dc : dt.Columns){
+					dr.setValue(dc.ColumnName, "");
+				}
+				dt.Rows.AddRow(dr);
+			}
 			return bp.tools.Json.ToJson(dt);
 		}
 		return "";
@@ -852,7 +870,8 @@ public class MapExt extends EntityMyPK
 				{
 					mydtl.SetValByKey(dc.ColumnName, dr.getValue(dc.ColumnName).toString());
 				}
-				mydtl.setRefPKInt(Integer.parseInt(oid));
+
+				mydtl.setRefPK(oid);
 				if (mydtl.getOID() > 100)
 				{
 					mydtl.InsertAsOID(mydtl.getOID());
@@ -1167,11 +1186,14 @@ public class MapExt extends EntityMyPK
 		}
 
 		GEEntity en = null;
-		if (DataType.IsNullOrEmpty(oid) == false && DataType.IsNumStr(oid))
-		{
-			en = new GEEntity(this.getFrmID(), Long.parseLong(oid));
+		if (sql.contains("@") == true){
+			if (DataType.IsNullOrEmpty(oid) == false && DataType.IsNumStr(oid))
+			{
+				en = new GEEntity(this.getFrmID(), Long.parseLong(oid));
+			}
+			sql = DealExp(sql, paras, en);
 		}
-		sql = DealExp(sql, paras, en);
+
 
 		if (sql.contains("@") == true)
 		{
@@ -1213,6 +1235,10 @@ public class MapExt extends EntityMyPK
 				String val = json.getString(key);
 				if (DataType.IsNullOrEmpty(val))
 					val = "";
+
+				if (DataType.IsNullOrEmpty(this.getDBSrcNo()) == false && this.getDBSrcNo().equals("local") == false){
+					val = URLEncoder.encode(val, StandardCharsets.UTF_8.toString());
+				}
 				sql = sql.replace("@" + key, val);
 			}
 		}
@@ -1366,7 +1392,7 @@ public class MapExt extends EntityMyPK
 			if(isHavePageIdx == false)
 			{
 
-				if (sfdb.getHisDBType().equals(bp.sys.DBSrcType.Oracle) || sfdb.getHisDBType().equals(bp.sys.DBSrcType.KingBaseR3) || sfdb.getHisDBType().equals(bp.sys.DBSrcType.KingBaseR6))
+				if (sfdb.getHisDBType().equals(bp.sys.DBSrcType.Oracle) || sfdb.getHisDBType().equals(bp.sys.DBSrcType.KingBaseR3) || sfdb.getHisDBType().equals(bp.sys.DBSrcType.KingBaseR6) || sfdb.getHisDBType().equals(DBSrcType.GBASE8CByOracle))
 				{
 					int beginIndex = (pageIdx - 1) * pageSize + 1;
 					int endIndex = pageIdx * pageSize;
@@ -1377,7 +1403,7 @@ public class MapExt extends EntityMyPK
 		}
 		else{
 			int fromPage = (pageIdx - 1) * pageSize;
-			if (SystemConfig.getAppCenterDBType() ==DBType.MySQL)
+			if (SystemConfig.getAppCenterDBType() ==DBType.MySQL || SystemConfig.getAppCenterDBType() ==DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() ==DBType.GBASE8A)
 			{
 				sql = "SELECT * From(" + sql + ") A LIMIT " + fromPage + ", " + pageSize;
 			}
@@ -1385,7 +1411,7 @@ public class MapExt extends EntityMyPK
 			if (isHavePageIdx == false)
 			{
 
-				if (SystemConfig.getAppCenterDBType() ==DBType.Oracle || SystemConfig.getAppCenterDBType() ==DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() ==DBType.KingBaseR6)
+				if (SystemConfig.getAppCenterDBType() ==DBType.DM || SystemConfig.getAppCenterDBType() ==DBType.Oracle || SystemConfig.getAppCenterDBType() ==DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() ==DBType.KingBaseR6 || SystemConfig.getAppCenterDBType() ==DBType.GBASE8CByOracle)
 				{
 					int beginIndex = (pageIdx - 1) * pageSize + 1;
 					int endIndex = pageIdx * pageSize;
@@ -1521,7 +1547,7 @@ public class MapExt extends EntityMyPK
 		}
 
 		//首先替换加; 的。
-		exp = exp.replace("@WebUser.getNo();", WebUser.getNo());
+		exp = exp.replace("@WebUser.No;", WebUser.getNo());
 		exp = exp.replace("@WebUser.Name;", WebUser.getName());
 		exp = exp.replace("@WebUser.FK_DeptNameOfFull;", WebUser.getDeptNameOfFull());
 		exp = exp.replace("@WebUser.FK_DeptName;", WebUser.getDeptName());

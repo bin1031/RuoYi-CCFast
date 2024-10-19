@@ -464,7 +464,7 @@ public class WorkUnSend
 		GenerWorkFlow gwf = new GenerWorkFlow(this.WorkID);
 		this.FlowNo = gwf.getFlowNo();
 
-		if (gwf.getWFState() == WFState.Complete)
+		if (gwf.getWFState() == WFState.CompleteByNode)
 		{
 			return "err@该流程已经完成，您不能撤销。";
 		}
@@ -797,7 +797,7 @@ public class WorkUnSend
 			}
 		}
 
-			///#endregion 如果当前是协作组长模式
+				///#endregion 如果当前是协作组长模式
 
 		//记录撤销前的处理人
 		String todoEmps = gwf.getTodoEmps();
@@ -811,7 +811,7 @@ public class WorkUnSend
 				{
 					continue;
 				}
-				todoEmps += str.split("[,]", -1)[0];
+				todoEmps += str.split("[,]", -1)[0] + ",";
 			}
 		}
 

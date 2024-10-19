@@ -7,14 +7,14 @@ import bp.en.*; import bp.en.Map;
 import java.util.*;
 import java.time.*;
 
-/** 
+/**
  流程实例
 */
 public class GenerWorkFlow extends Entity
 {
 
 		///#region 基本属性
-	/** 
+	/**
 	 主键
 	*/
 	@Override
@@ -29,17 +29,22 @@ public class GenerWorkFlow extends Entity
 	{
 		SetValByKey(GenerWorkFlowAttr.OrgNo, value);
 	}
-	/** 
+	/**
 	 所在的域
 	*/
-	public final String getDomain()  {
-		return this.GetValStrByKey(GenerWorkFlowAttr.Domain);
+	public final String getDomainExt()  {
+		return this.GetValStrByKey(GenerWorkFlowAttr.DomainExt);
 	}
-	public final void setDomain(String value) throws Exception
+	public final void setDomainExt(String value) throws Exception
 	{
-		SetValByKey(GenerWorkFlowAttr.Domain, value);
+		SetValByKey(GenerWorkFlowAttr.DomainExt, value);
 	}
+	public final boolean getIsOver()  {
 
+		if (this.getWFState() == WFState.CompleteByNode || this.getWFState() == WFState.CompleteEnd)
+			return true;
+		return false;
+	}
 	public final String getBuessFields() {
 		return this.GetParaString("BuessFields");
 	}
@@ -47,7 +52,7 @@ public class GenerWorkFlow extends Entity
 		this.SetPara("BuessFields", value);
 	}
 
-	/** 
+	/**
 	 工作流程编号
 	*/
 	public final String getFlowNo()  {
@@ -57,7 +62,7 @@ public class GenerWorkFlow extends Entity
 	{
 		SetValByKey(GenerWorkFlowAttr.FK_Flow, value);
 	}
-	/** 
+	/**
 	 BillNo
 	*/
 	public final String getBillNo()  {
@@ -67,7 +72,7 @@ public class GenerWorkFlow extends Entity
 	{
 		SetValByKey(GenerWorkFlowAttr.BillNo, value);
 	}
-	/** 
+	/**
 	 最后的发送人
 	*/
 	public final String getSender()  {
@@ -97,7 +102,7 @@ public class GenerWorkFlow extends Entity
 		//当前日期.
 		this.SetValByKey(GenerWorkFlowAttr.SendDT, DataType.getCurrentDateTime());
 	}
-	/** 
+	/**
 	 发送日期
 	*/
 	public final String getSendDT()  {
@@ -108,7 +113,7 @@ public class GenerWorkFlow extends Entity
 		SetValByKey(GenerWorkFlowAttr.SendDT, value);
 	}
 
-	/** 
+	/**
 	 流程名称
 	*/
 	public final String getFlowName()  {
@@ -118,7 +123,7 @@ public class GenerWorkFlow extends Entity
 	{
 		SetValByKey(GenerWorkFlowAttr.FlowName, value);
 	}
-	/** 
+	/**
 	 优先级
 	*/
 	public final int getPRI()  {
@@ -128,7 +133,7 @@ public class GenerWorkFlow extends Entity
 	{
 		SetValByKey(GenerWorkFlowAttr.PRI, value);
 	}
-	/** 
+	/**
 	 待办人员数量
 	*/
 	public final int getTodoEmpsNum()  {
@@ -138,7 +143,7 @@ public class GenerWorkFlow extends Entity
 	{
 		SetValByKey(GenerWorkFlowAttr.TodoEmpsNum, value);
 	}
-	/** 
+	/**
 	 待办人员列表
 	*/
 	public final String getTodoEmps()  {
@@ -155,7 +160,7 @@ public class GenerWorkFlow extends Entity
 		SetValByKey(GenerWorkFlowAttr.TodoEmps, str);
 	}
 
-	/** 
+	/**
 	 参与人
 	*/
 	public final String getEmps()  {
@@ -164,7 +169,7 @@ public class GenerWorkFlow extends Entity
 	public final void setEmps(String value){
 		this.SetValByKey(GenerWorkFlowAttr.Emps, value);
 	}
-	/** 
+	/**
 	 会签状态
 	*/
 	public final HuiQianTaskSta getHuiQianTaskSta() throws Exception {
@@ -179,7 +184,7 @@ public class GenerWorkFlow extends Entity
 	public final void setHuiQianTaskSta(HuiQianTaskSta value) throws Exception {
 		SetPara(GenerWorkFlowAttr.HuiQianTaskSta, value.getValue());
 	}
-	/** 
+	/**
 	 共享任务池状态
 	*/
 	public final TaskSta getTaskSta() {
@@ -189,7 +194,7 @@ public class GenerWorkFlow extends Entity
 	{
 		SetValByKey(GenerWorkFlowAttr.TaskSta, value.getValue());
 	}
-	/** 
+	/**
 	 类别编号
 	*/
 	public final String getFlowSortNo()  {
@@ -199,7 +204,7 @@ public class GenerWorkFlow extends Entity
 	{
 		SetValByKey(GenerWorkFlowAttr.FK_FlowSort, value);
 	}
-	/** 
+	/**
 	 系统类别
 	*/
 	public final String getSysType()  {
@@ -209,7 +214,7 @@ public class GenerWorkFlow extends Entity
 	{
 		SetValByKey(GenerWorkFlowAttr.SysType, value);
 	}
-	/** 
+	/**
 	 发起人部门
 	*/
 	public final String getDeptNo()  {
@@ -219,7 +224,7 @@ public class GenerWorkFlow extends Entity
 	{
 		SetValByKey(GenerWorkFlowAttr.FK_Dept, value);
 	}
-	/** 
+	/**
 	 标题
 	*/
 	public final String getTitle()  {
@@ -229,7 +234,7 @@ public class GenerWorkFlow extends Entity
 	{
 		SetValByKey(GenerWorkFlowAttr.Title, value);
 	}
-	/** 
+	/**
 	 客户编号
 	*/
 	public final String getGuestNo()  {
@@ -239,7 +244,7 @@ public class GenerWorkFlow extends Entity
 	{
 		SetValByKey(GenerWorkFlowAttr.GuestNo, value);
 	}
-	/** 
+	/**
 	 客户名称
 	*/
 	public final String getGuestName()  {
@@ -249,7 +254,7 @@ public class GenerWorkFlow extends Entity
 	{
 		SetValByKey(GenerWorkFlowAttr.GuestName, value);
 	}
-	/** 
+	/**
 	 年月
 	*/
 	public final String getNY()  {
@@ -259,7 +264,7 @@ public class GenerWorkFlow extends Entity
 	{
 		SetValByKey(GenerWorkFlowAttr.FK_NY, value);
 	}
-	/** 
+	/**
 	 实际开始时间
 	*/
 	public final String getRDT() throws Exception {
@@ -275,7 +280,7 @@ public class GenerWorkFlow extends Entity
 	public final void setHungupTime(String value){
 		this.SetValByKey(GenerWorkFlowAttr.HungupTime, value);
 	}
-	/** 
+	/**
 	 计划开始时间
 	 SDTOfFlow 就是计划完成日期.
 	*/
@@ -290,7 +295,7 @@ public class GenerWorkFlow extends Entity
 	public final void setRDTOfSetting(String value)  {
 		this.SetPara("RDTOfSetting", value);
 	}
-	/** 
+	/**
 	 节点应完成时间
 	*/
 	public final String getSDTOfNode()  {
@@ -300,7 +305,7 @@ public class GenerWorkFlow extends Entity
 	{
 		SetValByKey(GenerWorkFlowAttr.SDTOfNode, value);
 	}
-	/** 
+	/**
 	 流程应完成时间
 	 RDTOfSetting 是计划开始日期，如果为空就是发起日期.
 	*/
@@ -311,7 +316,7 @@ public class GenerWorkFlow extends Entity
 	{
 		SetValByKey(GenerWorkFlowAttr.SDTOfFlow, value);
 	}
-	/** 
+	/**
 	 流程预警时间时间
 	*/
 	public final String getSDTOfFlowWarning()  {
@@ -321,7 +326,7 @@ public class GenerWorkFlow extends Entity
 	{
 		SetValByKey(GenerWorkFlowAttr.SDTOfFlowWarning, value);
 	}
-	/** 
+	/**
 	 流程ID
 	*/
 	public final long getWorkID()  {
@@ -331,7 +336,7 @@ public class GenerWorkFlow extends Entity
 	{
 		SetValByKey(GenerWorkFlowAttr.WorkID, value);
 	}
-	/** 
+	/**
 	 主线程ID
 	*/
 	public final long getFID()  {
@@ -341,7 +346,7 @@ public class GenerWorkFlow extends Entity
 	{
 		SetValByKey(GenerWorkFlowAttr.FID, value);
 	}
-	/** 
+	/**
 	 父节点流程编号.
 	*/
 	public final long getPWorkID()  {
@@ -358,7 +363,7 @@ public class GenerWorkFlow extends Entity
 	{
 		SetValByKey(GenerWorkFlowAttr.PFID, value);
 	}
-	/** 
+	/**
 	 父流程调用的节点
 	*/
 	public final int getPNodeID()  {
@@ -368,7 +373,7 @@ public class GenerWorkFlow extends Entity
 	{
 		SetValByKey(GenerWorkFlowAttr.PNodeID, value);
 	}
-	/** 
+	/**
 	 PFlowNo
 	*/
 	public final String getPFlowNo()  {
@@ -378,7 +383,7 @@ public class GenerWorkFlow extends Entity
 	{
 		SetValByKey(GenerWorkFlowAttr.PFlowNo, value);
 	}
-	/** 
+	/**
 	 项目编号
 	*/
 	public final String getPrjNo()  {
@@ -388,7 +393,7 @@ public class GenerWorkFlow extends Entity
 	{
 		SetValByKey(GenerWorkFlowAttr.PrjNo, value);
 	}
-	/** 
+	/**
 	 项目名称
 	*/
 	public final String getPrjName()  {
@@ -398,7 +403,7 @@ public class GenerWorkFlow extends Entity
 	{
 		SetValByKey(GenerWorkFlowAttr.PrjName, value);
 	}
-	/** 
+	/**
 	 吊起子流程的人员
 	*/
 	public final String getPEmp()  {
@@ -408,7 +413,7 @@ public class GenerWorkFlow extends Entity
 	{
 		SetValByKey(GenerWorkFlowAttr.PEmp, value);
 	}
-	/** 
+	/**
 	 发起人
 	*/
 	public final String getStarter()  {
@@ -418,7 +423,7 @@ public class GenerWorkFlow extends Entity
 	{
 		SetValByKey(GenerWorkFlowAttr.Starter, value);
 	}
-	/** 
+	/**
 	 发起人名称
 	*/
 	public final String getStarterName()  {
@@ -427,7 +432,7 @@ public class GenerWorkFlow extends Entity
 	public final void setStarterName(String value){
 		this.SetValByKey(GenerWorkFlowAttr.StarterName, value);
 	}
-	/** 
+	/**
 	 发起人部门名称
 	*/
 	public final String getDeptName()  {
@@ -436,7 +441,7 @@ public class GenerWorkFlow extends Entity
 	public final void setDeptName(String value){
 		this.SetValByKey(GenerWorkFlowAttr.DeptName, value);
 	}
-	/** 
+	/**
 	 当前节点名称
 	*/
 	public final String getNodeName()  {
@@ -445,7 +450,7 @@ public class GenerWorkFlow extends Entity
 	public final void setNodeName(String value){
 		this.SetValByKey(GenerWorkFlowAttr.NodeName, value);
 	}
-	/** 
+	/**
 	 当前工作到的节点
 	*/
 	public final int getNodeID()  {
@@ -465,7 +470,7 @@ public class GenerWorkFlow extends Entity
 		return WFState.forValue(this.GetValIntByKey(GenerWorkFlowAttr.WFState));
 	}
 	public final void setWFState(WFState value) throws Exception {
-		if (value == bp.wf.WFState.Complete)
+		if (value == bp.wf.WFState.CompleteEnd  || value == WFState.CompleteByNode)
 		{
 			SetValByKey(GenerWorkFlowAttr.WFSta, WFSta.Complete.getValue());
 		}
@@ -484,13 +489,13 @@ public class GenerWorkFlow extends Entity
 		float hour = DataType.GetSpanHours(this.GetValDate(GenerWorkFlowAttr.RDT),new Date());
 		this.SetValByKey(GenerWorkFlowAttr.LostTimeHH, hour);
 	}
-	/** 
+	/**
 	 状态(简单)
 	*/
 	public final WFSta getWFSta() {
 		return WFSta.forValue(this.GetValIntByKey(GenerWorkFlowAttr.WFSta));
 	}
-	/** 
+	/**
 	 是否可以批处理？
 	*/
 	public final boolean getItIsCanBatch() {
@@ -499,15 +504,17 @@ public class GenerWorkFlow extends Entity
 	public final void setItIsCanBatch(boolean value)  {
 		this.SetPara("IsCanBatch", value);
 	}
-	/** 
+	/**
 	 状态
 	*/
 	public final String getWFStateText() throws Exception {
 		WFState ws = this.getWFState();
 		switch (ws)
 		{
-			case Complete:
+			case CompleteEnd:
 				return "已完成";
+			case CompleteByNode:
+				return "已完成(中间节点)";
 			case Runing:
 				return "在运行";
 			case Hungup:
@@ -522,7 +529,7 @@ public class GenerWorkFlow extends Entity
 				return "其他" + ws.toString();
 		}
 	}
-	/** 
+	/**
 	 GUID
 	*/
 	public final String getGUID()  {
@@ -537,7 +544,7 @@ public class GenerWorkFlow extends Entity
 
 
 		///#region 扩展属性
-	/** 
+	/**
 	 它的子流程
 	*/
 	public final GenerWorkFlows getHisSubFlowGenerWorkFlows() throws Exception {
@@ -545,7 +552,7 @@ public class GenerWorkFlow extends Entity
 		ens.Retrieve(GenerWorkFlowAttr.PWorkID, this.getWorkID(), null);
 		return ens;
 	}
-	/** 
+	/**
 	 0=待办中,1=预警中,2=逾期中,3=按期完成,4=逾期完成
 	*/
 	public final int getTodoSta()  {
@@ -556,7 +563,7 @@ public class GenerWorkFlow extends Entity
 
 
 		///#region 参数属性.
-	/** 
+	/**
 	 是否是流程模版?
 	*/
 	public final boolean getParasDBTemplate() {
@@ -565,7 +572,7 @@ public class GenerWorkFlow extends Entity
 	public final void setParasDBTemplate(boolean value)  {
 		this.SetPara("DBTemplate", value);
 	}
-	/** 
+	/**
 	 模版名称
 	*/
 	public final String getParasDBTemplateName() {
@@ -574,7 +581,7 @@ public class GenerWorkFlow extends Entity
 	public final void setParasDBTemplateName(String value)  {
 		this.SetPara("DBTemplateName", value);
 	}
-	/** 
+	/**
 	 选择的表单(用于子流程列表里，打开草稿，记录当初选择的表单.)
 	*/
 	public final String getParasFrms() {
@@ -583,7 +590,7 @@ public class GenerWorkFlow extends Entity
 	public final void setParasFrms(String value)  {
 		this.SetPara("Frms", value);
 	}
-	/** 
+	/**
 	 到达的节点
 	*/
 	public final String getParasToNodes() {
@@ -592,7 +599,7 @@ public class GenerWorkFlow extends Entity
 	public final void setParasToNodes(String value)  {
 		this.SetPara("ToNodes", value);
 	}
-	/** 
+	/**
 	 关注&取消关注
 	*/
 	public final boolean getParasFocus() {
@@ -601,7 +608,7 @@ public class GenerWorkFlow extends Entity
 	public final void setParasFocus(boolean value)  {
 		this.SetPara("F_" + bp.web.WebUser.getNo(), value);
 	}
-	/** 
+	/**
 	 确认与取消确认
 	*/
 	public final boolean getParasConfirm() {
@@ -610,7 +617,7 @@ public class GenerWorkFlow extends Entity
 	public final void setParasConfirm(boolean value)  {
 		this.SetPara("C_" + bp.web.WebUser.getNo(), value);
 	}
-	/** 
+	/**
 	 最后一个执行发送动作的ID.
 	*/
 	public final String getParasLastSendTruckID() throws Exception {
@@ -625,7 +632,7 @@ public class GenerWorkFlow extends Entity
 		this.SetPara("LastTruckID", value);
 	}
 
-	/** 
+	/**
 	 加签信息
 	*/
 	public final String getParasAskForReply() {
@@ -634,7 +641,7 @@ public class GenerWorkFlow extends Entity
 	public final void setParasAskForReply(String value)  {
 		this.SetPara("AskForReply", value);
 	}
-	/** 
+	/**
 	 是否是退回并原路返回.
 	*/
 
@@ -644,7 +651,7 @@ public class GenerWorkFlow extends Entity
 	public final void setParasIsTrackBack(boolean value)  {
 		this.SetPara("IsTrackBack", value);
 	}
-	/** 
+	/**
 	 分组Mark
 	*/
 	public final String getParasGroupMark() {
@@ -653,7 +660,7 @@ public class GenerWorkFlow extends Entity
 	public final void setParasGroupMark(String value)  {
 		this.SetPara(GenerWorkerListAttr.GroupMark, value);
 	}
-	/** 
+	/**
 	 是否是自动运行
 	 0=自动运行(默认,无需人工干涉). 1=手工运行(按照手工设置的模式运行,人工干涉模式).
 	 用于自由流程中.
@@ -664,7 +671,7 @@ public class GenerWorkFlow extends Entity
 	public final void setTransferCustomType(TransferCustomType value)  {
 		this.SetPara("IsAutoRun", value.getValue());
 	}
-	/** 
+	/**
 	 多人待办处理模式
 	*/
 	public final TodolistModel getTodolistModel() {
@@ -673,7 +680,7 @@ public class GenerWorkFlow extends Entity
 	public final void setTodolistModel(TodolistModel value)  {
 		this.SetPara("TodolistModel", value.getValue());
 	}
-	/** 
+	/**
 	 会签到达人员
 	*/
 	public final String getHuiQianSendToEmps() {
@@ -682,7 +689,7 @@ public class GenerWorkFlow extends Entity
 	public final void setHuiQianSendToEmps(String value)  {
 		this.SetPara("HuiQianSendToEmps", value);
 	}
-	/** 
+	/**
 	 会签到达节点: 101@102
 	*/
 	public final String getHuiQianSendToNodeIDStr() {
@@ -691,7 +698,7 @@ public class GenerWorkFlow extends Entity
 	public final void setHuiQianSendToNodeIDStr(String value)  {
 		this.SetPara("HuiQianSendToNodeID", value);
 	}
-	/** 
+	/**
 	 会签主持人
 	*/
 	public final String getHuiQianZhuChiRen() {
@@ -700,7 +707,7 @@ public class GenerWorkFlow extends Entity
 	public final void setHuiQianZhuChiRen(String value)  {
 		this.SetPara("HuiQianZhuChiRen", value);
 	}
-	/** 
+	/**
 	 会签主持人名称
 	*/
 	public final String getHuiQianZhuChiRenName() {
@@ -725,15 +732,15 @@ public class GenerWorkFlow extends Entity
 
 
 		///#region 构造函数
-	/** 
+	/**
 	 产生的工作流程
 	*/
 	public GenerWorkFlow()
 	{
 	}
-	/** 
+	/**
 	 按照WorkID查询.
-	 
+
 	 @param workId
 	*/
 	public GenerWorkFlow(long workId) throws Exception {
@@ -751,9 +758,9 @@ public class GenerWorkFlow extends Entity
 			throw new RuntimeException("工作 GenerWorkFlow [" + workId + "]不存在。");
 		}
 	}
-	/** 
+	/**
 	 按照GUID查询.
-	 
+
 	 @param guid
 	*/
 	public GenerWorkFlow(String guid) throws Exception {
@@ -764,7 +771,7 @@ public class GenerWorkFlow extends Entity
 			throw new RuntimeException("工作 GenerWorkFlow [" + guid + "]不存在。");
 		}
 	}
-	/** 
+	/**
 	 重写基类方法
 	*/
 	@Override
@@ -781,7 +788,7 @@ public class GenerWorkFlow extends Entity
 
 		map.AddTBString(GenerWorkFlowAttr.FK_FlowSort, null, "流程类别", true, false, 0, 10, 10);
 
-		//等于流程类别的Domain字段值.
+		//等于流程类别的DomainExt字段值.
 		map.AddTBString(GenerWorkFlowAttr.SysType, null, "系统类别", true, false, 0, 10, 10);
 
 		map.AddTBString(GenerWorkFlowAttr.FK_Flow, null, "流程", true, false, 0, 5, 10);
@@ -842,11 +849,11 @@ public class GenerWorkFlow extends Entity
 		map.AddTBInt(GenerWorkFlowAttr.WeekNum, 0, "周次", true, true);
 		map.AddTBInt(GenerWorkFlowAttr.TSpan, 0, "时间间隔", true, true);
 
-		//待办状态(0=待办中,1=预警中,2=逾期中,3=按期完成,4=逾期完成) 
+		//待办状态(0=待办中,1=预警中,2=逾期中,3=按期完成,4=逾期完成)
 		map.AddTBInt(GenerWorkFlowAttr.TodoSta, 0, "待办状态", true, true);
 
-		map.AddTBString(GenerWorkFlowAttr.Domain, null, "域/系统编号", true, false, 0, 100, 30);
-		//map.SetHelperAlert(GenerWorkFlowAttr.Domain, "用于区分不同系统的流程,比如:一个集团有多个子系统每个子系统都有自己的流程,就需要标记那些流程是那个子系统的.");
+		map.AddTBString(GenerWorkFlowAttr.DomainExt, null, "域/系统编号", true, false, 0, 100, 30);
+		//map.SetHelperAlert(GenerWorkFlowAttr.DomainExt, "用于区分不同系统的流程,比如:一个集团有多个子系统每个子系统都有自己的流程,就需要标记那些流程是那个子系统的.");
 
 		map.AddTBString(GenerWorkFlowAttr.PrjNo, null, "PrjNo", true, false, 0, 100, 10);
 		map.AddTBString(GenerWorkFlowAttr.PrjName, null, "PrjNo", true, false, 0, 100, 10);
@@ -890,7 +897,7 @@ public class GenerWorkFlow extends Entity
 	/// <returns>执行信息.</returns>
 	public String Shift(String emps, String note)
 	{
-		if(this.getWFState() == WFState.Complete)
+		if(this.getWFState() == WFState.CompleteEnd  || this.getWFState() == WFState.CompleteByNode)
 			return "流程已经完成,不用执行移交功能";
 		try
 		{
@@ -983,7 +990,7 @@ public class GenerWorkFlow extends Entity
 		}
 	}
 		///#region 重载基类方法
-	/** 
+	/**
 	 删除后,需要把工作者列表也要删除.
 	*/
 	@Override
@@ -993,11 +1000,15 @@ public class GenerWorkFlow extends Entity
 		{
 			case MSSQL:
 			case Oracle:
+			case DM:
 			case KingBaseR3:
 			case KingBaseR6:
+			case GBASE8CByOracle:
 				DBAccess.RunSQL("DELETE FROM WF_GenerWorkerlist WHERE WorkID in  ( select WorkID from WF_GenerWorkerlist WHERE WorkID not in (select WorkID from WF_GenerWorkFlow) )");
 				break;
 			case MySQL:
+			case GBASE8CByMySQL:
+			case GBASE8A:
 				DBAccess.RunSQL("DELETE A FROM WF_GenerWorkerlist A, WF_GenerWorkerlist B WHERE A.WorkID = B.WorkID And B.WorkID Not IN(select WorkID from WF_GenerWorkFlow)");
 				break;
 			case PostgreSQL:
@@ -1042,9 +1053,9 @@ public class GenerWorkFlow extends Entity
 
 		///#region 执行诊断
 
-	/** 
+	/**
 	 终止流程
-	 
+
 	 @param msg 终止的信息
 	 @return 终止结果
 	*/
@@ -1055,11 +1066,11 @@ public class GenerWorkFlow extends Entity
 	public final String DoRpt() {
 		return "WFRpt.htm?WorkID=" + this.getWorkID() + "&FID=" + this.getFID() + "&FK_Flow=" + this.getFlowNo();
 	}
-	/** 
+	/**
 	 增加子线程
-	 
+
 	 @param empStrs 要增加的人员多个用都好分开.
-	 @return 
+	 @return
 	*/
 	public final String DoSubFlowAddEmps(String empStrs, int toNodeID) throws Exception {
 		//获得当前的干流程的gwf.
@@ -1070,10 +1081,10 @@ public class GenerWorkFlow extends Entity
 		}
 		return Dev2Interface.Node_FHL_AddSubThread(workID, empStrs, toNodeID);
 	}
-	/** 
+	/**
 	 执行修复
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoRepare() throws Exception {
 		if (Objects.equals(this.DoSelfTestInfo(), "没有发现异常。"))

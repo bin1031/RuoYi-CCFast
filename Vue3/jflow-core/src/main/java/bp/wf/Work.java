@@ -5,15 +5,15 @@ import bp.en.*;
 import bp.sys.*;
 import java.util.*;
 
-/** 
+/**
  WorkBase 的摘要说明。
  工作
 */
 public abstract class Work extends Entity
 {
-	/** 
+	/**
 	 检查MD5值是否通过
-	 
+
 	 @return true/false
 	*/
 	public final boolean ItIsPassCheckMD5() throws Exception {
@@ -28,7 +28,7 @@ public abstract class Work extends Entity
 
 
 		///#region 基本属性(必须的属性)
-	/** 
+	/**
 	 主键
 	*/
 	@Override
@@ -36,14 +36,14 @@ public abstract class Work extends Entity
 	{
 		return "OID";
 	}
-	/** 
+	/**
 	 classID
 	*/
 	@Override
 	public String getClassID(){
 		return "ND" + this.getHisNode().getNodeID();
 	}
-	/** 
+	/**
 	 流程ID
 	*/
 	public long getFID() throws Exception {
@@ -65,8 +65,8 @@ public abstract class Work extends Entity
 			this.SetValByKey(WorkAttr.FID, value);
 		}
 	}
-	/** 
-	 workid,如果是空的就返回 0 . 
+	/**
+	 workid,如果是空的就返回 0 .
 	*/
 	public long getOID() {
 		return this.GetValInt64ByKey(WorkAttr.OID);
@@ -74,7 +74,7 @@ public abstract class Work extends Entity
 	public void setOID(long value)  {
 		this.SetValByKey(WorkAttr.OID, value);
 	}
-	/** 
+	/**
 	 人员emps
 	*/
 	public final String getEmps() {
@@ -97,7 +97,7 @@ public abstract class Work extends Entity
 		}
 		return i;
 	}
-	/** 
+	/**
 	 记录人
 	*/
 	public final String getRec() throws Exception {
@@ -117,7 +117,7 @@ public abstract class Work extends Entity
 		return this.GetParaInt("FrmVer", 0);
 	}
 	private Node _HisNode = null;
-	/** 
+	/**
 	 工作的节点.
 	*/
 	public final Node getHisNode(){
@@ -135,13 +135,13 @@ public abstract class Work extends Entity
 	{
 		_HisNode = value;
 	}
-	/** 
+	/**
 	 从表.
 	*/
 	public final MapDtls getHisMapDtls() throws Exception {
 		return this.getHisNode().getMapData().getMapDtls();
 	}
-	/** 
+	/**
 	 附件.
 	*/
 	public final FrmAttachments getHisFrmAttachments() throws Exception {
@@ -154,16 +154,16 @@ public abstract class Work extends Entity
 
 
 		///#region 构造函数
-	/** 
+	/**
 	 工作
 	*/
 	protected Work()
 	{
 	}
-	/** 
+	/**
 	 工作
-	 
-	 @param oid WFOID		 
+
+	 @param oid WFOID
 	*/
 	protected Work(long oid) throws Exception {
 		this.SetValByKey(EntityOIDAttr.OID, oid);
@@ -174,16 +174,16 @@ public abstract class Work extends Entity
 
 
 		///#region  重写基类的方法。
-	/** 
+	/**
 	 按照指定的OID Insert.
 	*/
 	public final void InsertAsOID(long oid) throws Exception {
 		this.SetValByKey("OID", oid);
 		this.RunSQL(SqlBuilder.Insert(this));
 	}
-	/** 
+	/**
 	 按照指定的OID 保存
-	 
+
 	 @param oid
 	*/
 	public final void SaveAsOID(long oid) throws Exception {
@@ -194,7 +194,7 @@ public abstract class Work extends Entity
 		}
 		this.Update();
 	}
-	/** 
+	/**
 	 保存实体信息
 	*/
 //C# TO JAVA CONVERTER WARNING: There is no Java equivalent to C#'s shadowing via the 'new' keyword:
@@ -242,7 +242,16 @@ public abstract class Work extends Entity
 			{
 				continue;
 			}
-			this.SetValByKey(attr.getKey(), fromEn.GetValByKey(attr.getKey()));
+			if(attr.getUIContralType() == UIContralType.SignCheck)
+			{
+				String checkVal = this.GetValStringByKey(attr.getKey());
+				String copyVal = fromEn.GetValStringByKey(attr.getKey());
+				if (DataType.IsNullOrEmpty(copyVal) || checkVal.contains(copyVal))
+					continue;
+				this.SetValByKey(attr.getKey(), checkVal + copyVal);
+			}
+			else
+				this.SetValByKey(attr.getKey(), fromEn.GetValByKey(attr.getKey()));
 		}
 	}
 	public void CopyByEmpty(Entity fromEn) throws Exception {
@@ -267,7 +276,7 @@ public abstract class Work extends Entity
 
 
 		///#region  公共方法
-	/** 
+	/**
 	 直接的保存
 	*/
 //C# TO JAVA CONVERTER WARNING: There is no Java equivalent to C#'s shadowing via the 'new' keyword:
@@ -298,7 +307,7 @@ public abstract class Work extends Entity
 		}
 		this._nodeID = value;
 	}
-	/** 
+	/**
 	 已经路过的节点
 	*/
 	public String HisPassedFrmIDs = "";

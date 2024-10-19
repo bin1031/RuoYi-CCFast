@@ -3,21 +3,21 @@ package bp.wf.template;
 import bp.en.*; import bp.en.Map;
 import bp.wf.*;
 
-/** 
+/**
  抄送
 */
 public class CCRole extends EntityMyPK
 {
 
 		///#region 属性
-	/** 
+	/**
 	 获得抄送人
-	 
+
 	 @param rpt
-	 @return 
+	 @return
 	*/
 
-	/** 
+	/**
 	节点ID
 	*/
 	public final int getNodeID()  {
@@ -26,7 +26,7 @@ public class CCRole extends EntityMyPK
 	public final void setNodeID(int value){
 		this.SetValByKey(NodeAttr.NodeID, value);
 	}
-	/** 
+	/**
 	 执行类型
 	*/
 	public final CCRoleExcType getCCRoleExcType() {
@@ -39,7 +39,7 @@ public class CCRole extends EntityMyPK
 		return CCStaWay.forValue(this.GetValIntByKey(CCRoleAttr.CCStaWay));
 	}
 
-	/** 
+	/**
 	 多个元素的分割.
 	*/
 	public final String getEnIDs() throws Exception {
@@ -59,7 +59,7 @@ public class CCRole extends EntityMyPK
 		str = str.replace("''", "'");
 		return str;
 	}
-	/** 
+	/**
 	 UI界面上的访问控制
 	*/
 	@Override
@@ -82,22 +82,22 @@ public class CCRole extends EntityMyPK
 
 
 		///#region 构造函数
-	/** 
+	/**
 	 抄送设置
 	*/
 	public CCRole()
 	{
 	}
-	/** 
+	/**
 	 抄送设置
-	 
+
 	 @param nodeid
 	*/
 	public CCRole(int nodeid) throws Exception {
 		this.setNodeID(nodeid);
 		this.Retrieve();
 	}
-	/** 
+	/**
 	 重写基类方法
 	*/
 	@Override
@@ -122,6 +122,10 @@ public class CCRole extends EntityMyPK
 		map.AddTBStringDoc(CCRoleAttr.Tag2, null, "执行内容2", true, false, true, 10);
 
 		map.AddTBInt(CCRoleAttr.Idx, 0, "Idx", false, true);
+
+
+		map.AddTBString("EnIDsT", null, "执行内容1", false, false, 0, 10, 500);
+		map.AddTBString("Tag2T", null, "执行内容1", false, false, 0, 10, 500);
 
 		map.AddTBAtParas(300);
 

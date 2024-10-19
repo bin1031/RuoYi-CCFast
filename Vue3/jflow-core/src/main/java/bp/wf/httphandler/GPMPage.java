@@ -665,7 +665,7 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 
 			idx++;
 			//去的部门编号.
-			String strs = dr.getValue("部门名称") instanceof String ? (String)dr.getValue("部门名称") : null;
+			String strs = dr.getValue("部门名称").toString();
 			if (DataType.IsNullOrEmpty(strs) == true)
 			{
 				return "err@第[" + idx + "]行,人员[" + emp + "]部门不能为空:" + strs + ".";
@@ -695,7 +695,7 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 				isHave = false;
 				for (DataRow drDept : dtDept.Rows)
 				{
-					if (str.equals(drDept.get(0).toString()) == true)
+					if (str.equals(drDept.getValue(0).toString()) == true)
 					{
 						isHave = true;
 						break;
@@ -750,7 +750,7 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 				isHave = false;
 				for (DataRow drSta : dtStation.Rows)
 				{
-					if (str.equals(drSta.get(0).toString()) == true)
+					if (str.equals(drSta.getValue(0).toString()) == true)
 					{
 						isHave = true;
 						break;
@@ -770,7 +770,7 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 		String empStrs = ",";
 		for (DataRow item : dtEmp.Rows)
 		{
-			empStrs += item.get(0).toString() + ",";
+			empStrs += item.getValue(0).toString() + ",";
 		}
 		idx = 0;
 		for (DataRow dr : dtDept.Rows)
@@ -816,7 +816,7 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 		for (DataRow dr : dtStation.Rows)
 		{
 			idx++;
-			String str = dr.getValue(1) instanceof String ? (String)dr.getValue(1) : null;
+			String str = dr.getValue(1).toString();
 
 			//判断是否是空.
 			if (DataType.IsNullOrEmpty(str) == true)
@@ -850,7 +850,7 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 		for (DataRow dr : dtStation.Rows)
 		{
 			idx++;
-			String str = dr.getValue(0) instanceof String ? (String)dr.getValue(0) : null;
+			String str = dr.getValue(0).toString();
 
 			//判断是否是空.
 			if (DataType.IsNullOrEmpty(str) == true)
@@ -901,7 +901,7 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 		for (DataRow dr : dtDept.Rows)
 		{
 			//获得部门名称.
-			String deptName = dr.getValue(0) instanceof String ? (String)dr.getValue(0) : null;
+			String deptName = dr.getValue(0).toString();
 			if (deptName.equals("部门名称") == true)
 			{
 				continue;
@@ -2145,35 +2145,40 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 								.collect(Collectors.toList()).get(0);
 						demp.setOrgNo(drow.getValue(3).toString());
 						demp.setDeptName(drow.getValue(1).toString());
-						demp.setStationNoT(stations[i]);
-						//获取岗位ids
-						String sno = "";
-						for (int j = 0; j < dtStation.Rows.size(); j++) {
-							DataRow dt = dtStation.Rows.get(j);
-							String name = dt.getValue(0).toString();
-							String orgno=dt.getValue(2).toString();
-							if (("," + stations[i] + ",").contains("," + name + ",")
-									&&drow.getValue(3).toString().equals(orgno)) {
-								sno += j + ",";
-							}
-						}
-						demp.setStationNo(sno.equals("") ? sno : sno.substring(0, sno.length() - 1));
 						demp.Delete();
-						demp.Insert();
-						//部门人员岗位表数据插入
-						for (int g = 0; g < sno.split(",").length; g++) {
-							String sindex = sno.split(",")[g];
-							if (sindex == null || sindex.equals("")) {
-								continue;
+						if(stations.length > i){
+							demp.setStationNoT(stations[i]);
+
+							//获取岗位ids
+							String sno = "";
+							for (int j = 0; j < dtStation.Rows.size(); j++) {
+								DataRow dt = dtStation.Rows.get(j);
+								String name = dt.getValue(0).toString();
+								String orgno=dt.getValue(2).toString();
+								if (("," + stations[i] + ",").contains("," + name + ",")
+										&&drow.getValue(3).toString().equals(orgno)) {
+									sno += j + ",";
+								}
 							}
-							DeptEmpStation demps = new DeptEmpStation();
-							demps.setMyPK(str + "_" + em.getNo() + "_" + sindex);
-							demps.setDeptNo(str);
-							demps.setOrgNo(demp.getOrgNo());
-							demps.setStationNo(sindex);
-							demps.setEmpNo(em.getNo());
-							demps.Insert();
+							demp.setStationNo(sno.equals("") ? sno : sno.substring(0, sno.length() - 1));
+
+							//部门人员岗位表数据插入
+							for (int g = 0; g < sno.split(",").length; g++) {
+								String sindex = sno.split(",")[g];
+								if (sindex == null || sindex.equals("")) {
+									continue;
+								}
+								DeptEmpStation demps = new DeptEmpStation();
+								demps.setMyPK(str + "_" + em.getNo() + "_" + sindex);
+								demps.setDeptNo(str);
+								demps.setOrgNo(demp.getOrgNo());
+								demps.setStationNo(sindex);
+								demps.setEmpNo(em.getNo());
+								demps.Insert();
+							}
 						}
+
+						demp.Insert();
 					}
 				}catch (Exception e){
 					e.printStackTrace();

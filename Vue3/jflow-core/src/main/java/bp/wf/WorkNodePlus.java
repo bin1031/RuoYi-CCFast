@@ -14,6 +14,7 @@ import net.sf.json.JSONObject;
 
 import java.util.*;
 import java.time.*;
+import java.util.stream.Collectors;
 
 /**
  WorkNode的附加类: 2020年06月09号
@@ -192,7 +193,7 @@ public class WorkNodePlus
 		String sql = "UPDATE WF_GenerWorkerlist SET Sender='" + sender + "',DTOfWarning='" + DataType.SysDateTimeFormat(dtOfWarning) + "' ";
 		sql += ",SDT='" + sdt + "'";
 		sql += ",FK_Flow='" + currWN.getHisFlow().getNo() + "'";
-		sql += ",RDT='" + DataType.getCurrentDateTime() + "'";
+		sql += ",RDT='" + DataType.getCurrentDateTimess() + "'";
 		sql += ",FID='" + nextUsersFID + "'";
 		sql += ",NodeName='" + town.getHisNode().getName() + "'";
 		sql += ",IsEnable=1,IsRead=0,IsPass=0 ";
@@ -217,6 +218,8 @@ public class WorkNodePlus
 				break;
 			case KingBaseR6:
 			case Oracle:
+			case DM:
+			case GBASE8CByOracle:
 				if (SystemConfig.getCCBPMRunModel()==CCBPMRunModel.SAAS) {
 					updateSQL = "UPDATE WF_GenerWorkerlist E SET (FK_Dept,EmpName)=(SELECT U.FK_Dept,U.Name FROM Port_Emp U WHERE E.FK_Emp=U.UserID AND WorkID IN(" + workids + ") AND FK_Node =" + toNodeId + ") WHERE WorkID IN(" + workids + ") AND FK_Node =" + toNodeId;
 				}else
@@ -266,7 +269,7 @@ public class WorkNodePlus
 				}
 				else
 				{
-					empExts += bp.wf.Glo.DealUserInfoShowModel(mywl.getEmpNo(), mywl.getEmpName());
+					empExts += "~" + bp.wf.Glo.DealUserInfoShowModel(mywl.getEmpNo(), mywl.getEmpName());
 				}
 
 				if (mywl.getItIsEnable() == true)
@@ -276,7 +279,6 @@ public class WorkNodePlus
 				}
 			}
 			rm.setEmpsExt(empExts);
-
 			rm.setObjs(objs);
 			rm.setObjsExt(objsExt);
 			currWN.HisRememberMe = rm;
@@ -397,7 +399,7 @@ public class WorkNodePlus
 					continue;
 				}
 
-				GEEntity ge = new GEEntity(fn.getFKFrm());
+				GEEntityOID ge = new GEEntityOID(fn.getFrmID());
 				ge.setOID(track.getWorkID());
 				if (ge.RetrieveFromDBSources() == 0)
 				{
@@ -406,12 +408,12 @@ public class WorkNodePlus
 				//获取版本号
 				ps = new Paras();
 				ps.SQL = "SELECT MAX(Ver) From Sys_FrmDBVer WHERE FrmID=" + dbstr + "FrmID AND RefPKVal=" + dbstr + "RefPKVal";
-				ps.Add("FrmID", fn.getFKFrm(), false);
+				ps.Add("FrmID", fn.getFrmID(), false);
 				ps.Add("RefPKVal", String.valueOf(track.getWorkID()), false);
 				ver = DBAccess.RunSQLReturnValInt(ps, 0);
 				ver = ver == 0 ? 1 : ver + 1;
 
-				MapData md = new MapData(fn.getFKFrm());
+				MapData md = new MapData(fn.getFrmID());
 				if (md.getHisFrmType() == FrmType.ChapterFrm)
 				{
 					//获取字段
@@ -422,11 +424,11 @@ public class WorkNodePlus
 						{
 							continue;
 						}
-						FrmDBVer.AddKeyOfEnDBTrack(ver, fn.getFKFrm(), String.valueOf(track.getWorkID()), track.getMyPK(), ge.GetValStringByKey(attr.getKeyOfEn()), attr.getKeyOfEn());
+						FrmDBVer.AddKeyOfEnDBTrack(ver, fn.getFrmID(), String.valueOf(track.getWorkID()), track.getMyPK(), ge.GetValStringByKey(attr.getKeyOfEn()), attr.getKeyOfEn());
 					}
-					String json = AddNodeFrmDtlDB(nd.getNodeID(), track.getWorkID(), fn.getFKFrm());
-					String aths = AddNodeFrmAthDB(nd.getNodeID(), track.getWorkID(), fn.getFKFrm());
-					FrmDBVer.AddFrmDBTrack(ver, fn.getFKFrm(), String.valueOf(track.getWorkID()), track.getMyPK(), null, json, aths, true);
+					String json = AddNodeFrmDtlDB(nd.getNodeID(), track.getWorkID(), fn.getFrmID());
+					String aths = AddNodeFrmAthDB(nd.getNodeID(), track.getWorkID(), fn.getFrmID());
+					FrmDBVer.AddFrmDBTrack(ver, fn.getFrmID(), String.valueOf(track.getWorkID()), track.getMyPK(), null, json, aths, true);
 
 					//获取控件类型是ChapterFrmLinkFrm的分组
 					GroupFields groups = new GroupFields();
@@ -447,9 +449,9 @@ public class WorkNodePlus
 					return;
 				}
 
-				String dtlJson = AddNodeFrmDtlDB(nd.getNodeID(), track.getWorkID(), fn.getFKFrm());
-				String athJson = AddNodeFrmAthDB(nd.getNodeID(), track.getWorkID(), fn.getFKFrm());
-				FrmDBVer.AddFrmDBTrack(ver, fn.getFKFrm(), String.valueOf(track.getWorkID()), track.getMyPK(), ge.ToJson(true), dtlJson, athJson, false);
+				String dtlJson = AddNodeFrmDtlDB(nd.getNodeID(), track.getWorkID(), fn.getFrmID());
+				String athJson = AddNodeFrmAthDB(nd.getNodeID(), track.getWorkID(), fn.getFrmID());
+				FrmDBVer.AddFrmDBTrack(ver, fn.getFrmID(), String.valueOf(track.getWorkID()), track.getMyPK(), ge.ToJson(true), dtlJson, athJson, false);
 			}
 			return;
 		}
@@ -676,35 +678,260 @@ public class WorkNodePlus
 	*/
 	public static void DTSData(Flow fl, GenerWorkFlow gwf, GERpt rpt, Node currNode, boolean isStopFlow) throws Exception {
 		//判断同步类型.
-		if (fl.getDTSWay() == DataDTSWay.None)
+		if (fl.getDTSWayForTS() == 0)
 			return;
 
 		boolean isActiveSave = false;
-		// 判断是否符合流程数据同步条件.
-		switch (fl.getDTSTime())
+		bp.wf.template.SyncDatas syncDatas = new SyncDatas(fl.getNo());
+		if (fl.getDTSWayForTS() == 1)
 		{
-			case AllNodeSend: //所有节点发送后
-				isActiveSave = true;
-				break;
-			case SpecNodeSend: //指定节点发送后
-				if (fl.getDTSSpecNodes().contains(String.valueOf(currNode.getNodeID())) == true)
-				{
-					isActiveSave = true;
-				}
-				break;
-			case WhenFlowOver: //流程结束时
-				if (isStopFlow)
-				{
-					isActiveSave = true;
-				}
-				break;
-			default:
-				break;
+			isActiveSave = true;
 		}
+		if (fl.getDTSWayForTS() == 2 && isStopFlow)
+		{
+			isActiveSave = true;
+		}
+		if(fl.getDTSWayForTS() == 3 && fl.getDTSSpecNodes().contains(String.valueOf(currNode.getNodeID()))){
+				isActiveSave = true;
+		}
+
+
+
+		// 判断是否符合流程数据同步条件.
+//		switch (fl.getDTSTime())
+//		{
+//			case AllNodeSend: //所有节点发送后
+//				isActiveSave = true;
+//				break;
+//			case SpecNodeSend: //指定节点发送后
+//				if (fl.getDTSSpecNodes().contains(String.valueOf(currNode.getNodeID())) == true)
+//				{
+//					isActiveSave = true;
+//				}
+//				break;
+//			case WhenFlowOver: //流程结束时
+//				if (isStopFlow)
+//				{
+//					isActiveSave = true;
+//				}
+//				break;
+//			default:
+//				break;
+//		}
 		if (isActiveSave == false)
 			return;
 
+		for (SyncData item : syncDatas.ToJavaList()){
+			if (item.getSyncType().equals("APIOfSelf"))
+			{
+				//推送的数据
+				String info = "{";
+				//推送的主表数据
+				String mainTable = "";
+				mainTable += "\"mainTable\":";
+				mainTable += "{";
+				MapAttrs mattrs = new MapAttrs(currNode.getNodeFrmID());
+				for (MapAttr attr : mattrs.ToJavaList())
+				{
+					if (attr.getKeyOfEn().equals("Title") || attr.getKeyOfEn().equals("BillNo"))
+					{
+						continue;
+					}
+					if (attr.getKeyOfEn().equals("AtPara") || attr.getKeyOfEn().equals("BillState"))
+					{
+						continue;
+					}
+					if (attr.getKeyOfEn().equals("RDT") || attr.getKeyOfEn().equals("OrgNo"))
+					{
+						continue;
+					}
+					if (attr.getKeyOfEn().equals("FK_Dept") || attr.getKeyOfEn().equals("FID"))
+					{
+						continue;
+					}
+					if (attr.getKeyOfEn().equals("Starter") || attr.getKeyOfEn().equals("StarterName"))
+					{
+						continue;
+					}
+					if (attr.getKeyOfEn().equals("OID") || attr.getKeyOfEn().equals("Rec"))
+					{
+						continue;
+					}
+					mainTable += "\"" + attr.getKeyOfEn() + "\":\"" + rpt.GetValStrByKey(attr.getKeyOfEn()) + "\",";
+				}
+				mainTable += "\"oid\":\"" + gwf.getWorkID() + "\"";
+				mainTable += "}";
 
+				//推送的从表数据
+				String dtls = "[";
+				String dtlData = "";
+
+				MapDtls mapDtls = new MapDtls();
+				mapDtls.Retrieve(MapDtlAttr.FK_MapData, currNode.getNodeFrmID(), null);
+				for (MapDtl dtl : mapDtls.ToJavaList())
+				{
+					dtlData += "{";
+					dtlData += "\"dtlNo\":\"" + dtl.getNo() + "\",";
+					//多个从表的数据
+					String dtlList = "[";
+					//每一行数据
+					String dtlOne = "";
+					//每一行的字段数据
+					String dtlKeys = "";
+					//从表附件
+					String dtlAths = "[";
+					String dtlAth = "";
+
+					MapAttrs dtlAttrs = new MapAttrs(dtl.getNo());
+					GEDtls geDtls = new GEDtls(dtl.getNo());
+					geDtls.Retrieve(GEDtlAttr.RefPK, gwf.getWorkID(), null);
+					for (GEDtl geDtl : geDtls.ToJavaList())
+					{
+						dtlKeys = "{";
+						for (MapAttr attr : dtlAttrs.ToJavaList())
+						{
+							if (attr.getKeyOfEn().equals("OID") || attr.getKeyOfEn().equals("RefPK"))
+							{
+								continue;
+							}
+							if (attr.getKeyOfEn().equals("FID") || attr.getKeyOfEn().equals("RDT"))
+							{
+								continue;
+							}
+							if (attr.getKeyOfEn().equals("Rec") || attr.getKeyOfEn().equals("AthNum"))
+							{
+								continue;
+							}
+							dtlKeys += "\"" + attr.getKeyOfEn() + "\":\"" + geDtl.GetValByKey(attr.getKeyOfEn()) + "\",";
+						}
+						if (!DataType.IsNullOrEmpty(dtlKeys))
+						{
+							dtlKeys = dtlKeys.substring(0, dtlKeys.length() - 1);
+						}
+						dtlKeys += "}";
+
+						FrmAttachmentDBs attachmentDBs = new FrmAttachmentDBs();
+						attachmentDBs.Retrieve(FrmAttachmentDBAttr.FK_MapData, dtl.getNo(), FrmAttachmentDBAttr.RefPKVal, geDtl.getOID(), null);
+						for (FrmAttachmentDB frmAttachmentDB : attachmentDBs.ToJavaList())
+						{
+							dtlAth += "{";
+							dtlAth += "\"fileFullName\":\"" + frmAttachmentDB.getFileFullName() + "\",";
+							dtlAth += "\"fileName\":\"" + frmAttachmentDB.getFileName() + "\",";
+							dtlAth += "\"sort\":\"" + frmAttachmentDB.getSort() + "\",";
+							dtlAth += "\"fileExts\":\"" + frmAttachmentDB.getFileExts() + "\",";
+							dtlAth += "\"rdt\":\"" + frmAttachmentDB.getRDT() + "\",";
+							dtlAth += "\"rec\":\"" + frmAttachmentDB.getRec() + "\",";
+							dtlAth += "\"myPK\":\"" + frmAttachmentDB.getMyPK() + "\",";
+							dtlAth += "\"recName\":\"" + frmAttachmentDB.getRecName() + "\",";
+							dtlAth += "\"fk_dept\":\"" + frmAttachmentDB.getDeptNo() + "\",";
+							dtlAth += "\"fk_deptName\":\"" + frmAttachmentDB.getDeptName() + "\"";
+							dtlAth += "},";
+						}
+						if (!DataType.IsNullOrEmpty(dtlAth))
+						{
+							dtlAth = dtlAth.substring(0, dtlAth.length() - 1);
+						}
+						dtlAth += "]";
+						dtlOne += "{";
+						dtlOne += "\"dtlData\":" + dtlKeys + ",";
+						dtlOne += "\"dtlAths\":[" + dtlAth + "";
+						dtlOne += "},";
+					}
+					if (!DataType.IsNullOrEmpty(dtlOne))
+					{
+						dtlOne = dtlOne.substring(0, dtlOne.length() - 1);
+					}
+					dtlList += dtlOne;
+					dtlList += "]";
+
+					dtlData += "\"dtl\":" + dtlList + "";
+					dtlData += "},";
+				}
+				if (!DataType.IsNullOrEmpty(dtlData))
+				{
+					dtlData = dtlData.substring(0, dtlData.length() - 1);
+				}
+				dtls += dtlData;
+				dtls += "]";
+
+				//附件数据
+				String aths = "[";
+				String ath = "";
+
+				FrmAttachments attachments = new FrmAttachments();
+				attachments.Retrieve(FrmAttachmentAttr.FK_MapData, currNode.getNodeFrmID(), FrmAttachmentAttr.FK_Node, 0, null);
+				for (FrmAttachment attachment : attachments.ToJavaList())
+				{
+					FrmAttachmentDBs dbs = new FrmAttachmentDBs();
+					dbs.Retrieve(FrmAttachmentDBAttr.FK_FrmAttachment, attachment.getMyPK(), FrmAttachmentDBAttr.FK_MapData, currNode.getNodeFrmID(), FrmAttachmentDBAttr.RefPKVal, gwf.getWorkID(), null);
+					if (dbs.size() <= 0)
+					{
+						continue;
+					}
+					ath += "{";
+					ath += "\"attachmentid\":\"" + attachment.getMyPK() + "\",";
+
+					String athdb = "";
+					for (FrmAttachmentDB db : dbs.ToJavaList())
+					{
+						athdb += "{";
+						athdb += "\"fileFullName\":\"" + db.getFileFullName() + "\",";
+						athdb += "\"fileName\":\"" + db.getFileName() + "\",";
+						athdb += "\"sort\":\"" + db.getSort() + "\",";
+						athdb += "\"fileExts\":\"" + db.getFileExts() + "\",";
+						athdb += "\"rdt\":\"" + db.getRDT() + "\",";
+						athdb += "\"myPK\":\"" + db.getMyPK() + "\",";
+						athdb += "\"refPKVal\":\"" + db.getRefPKVal() + "\",";
+						athdb += "\"rec\":\"" + db.getRec() + "\",";
+						athdb += "\"recName\":\"" + db.getRecName() + "\",";
+						athdb += "\"fk_dept\":\"" + db.getDeptNo() + "\",";
+						athdb += "\"fk_deptName\":\"" + db.getDeptName() + "\"";
+						athdb += "},";
+					}
+					if (!DataType.IsNullOrEmpty(athdb))
+					{
+						athdb = athdb.substring(0, athdb.length() - 1);
+					}
+					ath += "\"athdb\":" + athdb + "";
+					ath += "},";
+				}
+				if (!DataType.IsNullOrEmpty(ath))
+				{
+					ath = ath.substring(0, ath.length() - 1);
+				}
+				aths += ath;
+				aths += "]";
+
+				info += mainTable;
+				info += ",\"dtls\":" + dtls;
+				info += ",\"aths\":" + aths;
+				info += "}";
+
+				String apiUrl = item.getAPIUrl();
+				Hashtable headerMap = new Hashtable();
+
+				//设置返回值格式
+				headerMap.put("Content-Type", "application/json");
+				//设置token，用于接口校验
+				String token = WebUser.getToken();
+				if (DataType.IsNullOrEmpty(token) == true || token.contains(" "))
+					throw new RuntimeException("err@非法的Token.");
+				if (token.length() <= 6)
+					throw new Exception("err@非法的Token." + token);
+				headerMap.put("Authorization", token);
+				//执行POST
+				String postData = PubGlo.HttpPostConnect(apiUrl,info.toString(),"POST",true);
+				JSONObject res = JSONObject.fromObject(postData);
+				if (!res.get("code").toString().equals("200"))
+				{
+					Log.DebugWriteInfo("同步失败:WebAPI请求地址：" + apiUrl + ",请求内容：" + postData);
+					Log.DebugWriteInfo("失败数据:" + info);
+				}
+				return;
+
+			}
+
+		}
 			///#region zqp, 编写同步的业务逻辑,执行错误就抛出异常.
 		if (fl.getDTSWay() == DataDTSWay.Syn)
 		{
@@ -757,8 +984,10 @@ public class WorkNodePlus
 							case MSSQL:
 								break;
 							case Oracle:
+							case DM:
 							case KingBaseR3:
 							case KingBaseR6:
+							case GBASE8CByOracle:
 								//如果是时间类型，要进行转换
 								if (ywDt.Columns.get(ywArr[i]).DataType == LocalDateTime.class)
 								{
@@ -776,6 +1005,8 @@ public class WorkNodePlus
 								upVal += upVal + ywArr[i] + "='" + lcDt.Rows.get(0).getValue(lcArr[i].toString() + "',");
 								break;
 							case MySQL:
+							case GBASE8CByMySQL:
+							case GBASE8A:
 								break;
 							case Informix:
 								break;
@@ -786,10 +1017,13 @@ public class WorkNodePlus
 					case bp.sys.DBSrcType.MSSQL:
 						break;
 					case bp.sys.DBSrcType.MySQL:
+					case DBSrcType.GBASE8A:
+					case DBSrcType.GBASE8CByMySQL:
 						break;
 					case bp.sys.DBSrcType.Oracle:
 					case bp.sys.DBSrcType.KingBaseR3:
 					case bp.sys.DBSrcType.KingBaseR6:
+					case DBSrcType.GBASE8CByOracle:
 						//如果是时间类型，要进行转换
 						if (ywDt.Columns.get(ywArr[i]).DataType == LocalDateTime.class)
 						{
@@ -1029,7 +1263,12 @@ public class WorkNodePlus
 			//设置返回值格式
 			headerMap.put("Content-Type", "application/json");
 			//设置token，用于接口校验
-			headerMap.put("Authorization", WebUser.getToken());
+			String token = WebUser.getToken();
+			if (DataType.IsNullOrEmpty(token) == true || token.contains(" "))
+				throw new RuntimeException("err@非法的Token.");
+			if (token.length() <= 6)
+				throw new Exception("err@非法的Token." + token);
+			headerMap.put("Authorization", token);
 			//执行POST
 			String postData = PubGlo.HttpPostConnect(apiUrl, headerMap, info.toString());
 			JSONObject res = JSONObject.fromObject(postData);
@@ -1051,10 +1290,11 @@ public class WorkNodePlus
 	 @param nd 节点
 	 @param gwf
 	*/
-	public static void GenerWorkerListDelRole(Node nd, GenerWorkFlow gwf) throws Exception {
+	public static String GenerWorkerListDelRole(Node nd, GenerWorkFlow gwf) throws Exception {
+		String emps="";
 		if (nd.getGenerWorkerListDelRole() == 0)
 		{
-			return;
+			return emps;
 		}
 
 		//按照部门删除,同部门下的人员+兼职部门.
@@ -1082,7 +1322,7 @@ public class WorkNodePlus
 			}
 
 			//获得要删除的人员.
-			String sql = " SELECT FK_Emp FROM WF_GenerWorkerlist WHERE ";
+			String sql = " SELECT FK_Emp,EmpName FROM WF_GenerWorkerlist WHERE ";
 			sql += " WorkID=" + gwf.getWorkID() + " AND FK_Node=" + gwf.getNodeID() + " AND IsPass=0 ";
 			sql += " AND FK_Emp IN (" + sqlUnion + ")";
 
@@ -1095,6 +1335,8 @@ public class WorkNodePlus
 				{
 					continue;
 				}
+				String empName = dt.Rows.get(i).getValue(1).toString();
+				emps+=empNo+","+empName+"@";
 				sql = "UPDATE WF_GenerWorkerlist SET IsPass=1 WHERE WorkID=" + gwf.getWorkID() + " AND FK_Node=" + gwf.getNodeID() + " AND FK_Emp='" + empNo + "'";
 				DBAccess.RunSQL(sql);
 			}
@@ -1137,12 +1379,15 @@ public class WorkNodePlus
 			sqlGroupMy = "SELECT FK_Station FROM Port_DeptEmpStation  WHERE FK_Station IN (" + stasSQLIn + ") AND FK_Emp='" + WebUser.getNo() + "'";
 
 			DataTable dtGroupMy = DBAccess.RunSQLReturnTable(sqlGroupMy);
-
+			if (dtGroupMy.Rows.isEmpty()) {
+				throw new RuntimeException("err@发送失败，当前人员 [" + WebUser.getNo() +  "]， 没有对应岗位 [" + stasSQLIn + "]，请检查配置");
+			}
 			String stasGroupMy = ""; //我使用的岗位.
 			for (DataRow dr : dtGroupMy.Rows)
 			{
 				stasGroupMy += ",'" + dr.getValue(0).toString() + "'";
 			}
+
 			stasGroupMy = stasGroupMy.substring(1);
 
 
@@ -1178,9 +1423,10 @@ public class WorkNodePlus
 				//符合删除的条件.
 				if (isCanDel == true)
 				{
-					item.setItIsEnable(false);
+					//item.setItIsEnable(false);
 					item.setPassInt(1);
 					item.Update();
+					emps+=item.getEmpNo()+","+item.getEmpName()+"@";
 				}
 			}
 
@@ -1227,9 +1473,10 @@ public class WorkNodePlus
 				//符合删除的条件.
 				if (isCanDel == true)
 				{
-					item.setItIsEnable(false);
+					//item.setItIsEnable(false);
 					item.setPassInt(1);
 					item.Update();
+					emps+=item.getEmpNo()+","+item.getEmpName()+"@";
 				}
 			}
 
@@ -1260,6 +1507,7 @@ public class WorkNodePlus
 			    DBAccess.RunSQL(sql);
 			} */
 		}
+		return emps;
 	}
 	/**
 	 处理发送返回，断头路节点.
@@ -1501,7 +1749,7 @@ public class WorkNodePlus
 		}
 		String msg = "";
 		//子流程运行到指定节点后父流程自动运行到下一个节点
-		if (gwf.getWFState() != WFState.Complete)
+		if (gwf.getIsOver()==false)
 		{
 			SubFlows subFlows = new SubFlows();
 			subFlows.Retrieve(SubFlowAttr.FK_Node, gwf.getPNodeID(), SubFlowAttr.SubFlowNo, wn.getHisFlow().getNo(), null);
@@ -1532,7 +1780,7 @@ public class WorkNodePlus
 		}
 
 		//子流程结束后父流程/同级子流程的处理
-		if (gwf.getWFState() == WFState.Complete)
+		if (gwf.getIsOver()==true)
 		{
 			//先判断当前流程是下级子流程还是同级子流程
 			long slworkid = gwf.GetParaInt("SLWorkID", 0);
@@ -1728,7 +1976,7 @@ public class WorkNodePlus
 			return ""; // 父流程被删除了也不能执行。
 		}
 
-		if (pgwf.getWFState() == WFState.Complete)
+		if (pgwf.getIsOver())
 		{
 			return ""; //父流程已经完成也不能执行.
 		}
@@ -1803,7 +2051,7 @@ public class WorkNodePlus
 			}
 		}
 		GenerWorkFlow gwf = new GenerWorkFlow(pworkid);
-		if (gwf.getWFState() == WFState.Complete)
+		if (gwf.getIsOver()==true)
 		{
 			return "";
 		}
@@ -1842,7 +2090,7 @@ public class WorkNodePlus
 		//结束父流程
 		if (subFlow.isAutoSendSLSubFlowOver() == 2)
 		{
-			if (subgwf.getWFState() == WFState.Complete)
+			if (subgwf.getIsOver())
 			{
 				return "";
 			}

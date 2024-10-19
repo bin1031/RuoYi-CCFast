@@ -1,16 +1,16 @@
 package bp.wf.httphandler;
 
 import bp.da.*;
+import bp.gpm.weixin.WeiXinEntity;
 import bp.sys.*;
+import bp.tools.AesEncodeUtil;
 import bp.tools.HttpClientUtil;
 import bp.web.*;
 import bp.port.*;
-import bp.en.*; import bp.en.Map;
-import bp.wf.Glo;
+import bp.en.*;
 import bp.wf.port.admin2group.*;
 import bp.difference.*;
 import bp.ccfast.ccmenu.*;
-import bp.*;
 import bp.wf.*;
 import net.sf.json.JSONObject;
 
@@ -365,12 +365,15 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 			case PostgreSQL:
 			case UX:
 			case HGDB:
+			case GBASE8CByMySQL:
+			case GBASE8A:
 				sql = "SELECT  FK_Flow,F.Name as FlowName,F.Icon FROM WF_GenerWorkFlow G ,WF_Flow F WHERE  F.IsCanStart=1 AND F.No=G.FK_Flow AND Starter='" + WebUser.getNo() + "'  Group By FK_Flow,F.Name,F.Icon  Order By Max(SendDT) DESC limit " + top;
 				break;
 			case Oracle:
 			case DM:
 			case KingBaseR3:
 			case KingBaseR6:
+			case GBASE8CByOracle:
 				sql = " SELECT * FROM (SELECT DISTINCT FK_Flow as \"FK_Flow\",F.Name as \"FlowName\",F.Icon FROM WF_GenerWorkFlow G ,WF_Flow F WHERE F.IsCanStart=1 AND F.No=G.FK_Flow AND Starter='" + WebUser.getNo() + "' GROUP BY FK_Flow,FlowName,ICON Order By SendDT DESC) WHERE  rownum <=" + top;
 				break;
 			default:
@@ -790,7 +793,7 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 		}
 		sqlWhere += "ORDER BY RDT DESC";
 
-		if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+		if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6  || bp.difference.SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
 			sql = "SELECT NVL(WorkID, 0) WorkID,NVL(FID, 0) FID ,FK_Flow,FlowName,Title, NVL(WFSta, 0) WFSta,WFState,  Starter, StarterName,Sender,NVL(RDT, '2018-05-04 19:29') RDT,NVL(FK_Node, 0) FK_Node,NodeName, TodoEmps FROM (select * from WF_GenerWorkFlow where " + sqlWhere + ") where rownum <= 500";
 		}
@@ -798,7 +801,7 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 		{
 			sql = "SELECT  TOP 500 ISNULL(WorkID, 0) WorkID,ISNULL(FID, 0) FID ,FK_Flow,FlowName,Title, ISNULL(WFSta, 0) WFSta,WFState,  Starter, StarterName,Sender,ISNULL(RDT, '2018-05-04 19:29') RDT,ISNULL(FK_Node, 0) FK_Node,NodeName, TodoEmps FROM WF_GenerWorkFlow where " + sqlWhere;
 		}
-		else if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
+		else if (SystemConfig.getAppCenterDBType() == DBType.MySQL  || bp.difference.SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL  || bp.difference.SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 		{
 			sql = "SELECT IFNULL(WorkID, 0) WorkID,IFNULL(FID, 0) FID ,FK_Flow,FlowName,Title, IFNULL(WFSta, 0) WFSta,WFState,  Starter, StarterName,Sender,IFNULL(RDT, '2018-05-04 19:29') RDT,IFNULL(FK_Node, 0) FK_Node,NodeName, TodoEmps FROM WF_GenerWorkFlow where " + sqlWhere + " LIMIT 500";
 		}
@@ -902,7 +905,7 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 		}
 		qo.Top = 50;
 
-		if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.UX || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+		if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.UX || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
 			qo.DoQuery();
 			DataTable dt = gwfs.ToDataTableField("Ens");
@@ -1023,75 +1026,50 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 		}
 	}
 	/**
-	 * WeChatEnterprise自动登录
+	 * 企业微信免登
 	 * @return
 	 * @throws Exception
 	 */
-	public String Auto_Login() throws Exception{
+	public String Auto_Login() throws Exception {
+		final String ERROR_USER_VALIDATION_FAILED = "err@用户验证失败";
 		try {
-			HashMap<String,Object> resultMap=new HashMap<>();
-
 			String code = this.GetRequestVal("dcode");
-			String toPage=this.GetRequestVal("state");
+			String state = this.GetRequestVal("state"); // 执行标记.
+			bp.da.Log.DebugWriteError("参数dcode[" + code + "],state[" + state + "]");
 
-			String url="https://qyapi.weixin.qq.com/cgi-bin/gettoken?corpid="+SystemConfig.getWX_CorpID()+"&corpsecret="+SystemConfig.getWX_AppSecret();
-			String json=HttpClientUtil.doGet(url);
-			JSONObject jsonObject = JSONObject.fromObject(json);
-			if(!jsonObject.getString("errcode").equals("0"))
-				return "err@:获取token失败";
 
-			String access_token = jsonObject.getString("access_token");
-			System.out.println(json);
+			// 获取 AccessToken
+			String accessToken = WeiXinEntity.getAccessToken();
+			bp.da.Log.DebugWriteError("token:" + accessToken);
 
-			// 第四步：拉取用户信息
-			String infoUrl = "https://qyapi.weixin.qq.com/cgi-bin/auth/getuserinfo?access_token=" + access_token
-					+ "&code=" + code;
-			String info=HttpClientUtil.doGet(infoUrl);
-			JSONObject userInfo = JSONObject.fromObject(info);
-			if(!userInfo.getString("errcode").equals("0"))
-				return "err@:获取用户失败";
+			// 获取userid
+			String userInfo = WeiXinEntity.getUserId(code, accessToken);
+			bp.da.Log.DebugWriteError("用户信息:" + userInfo);
 
-			String userid=userInfo.getString("userid");
-			bp.wf.weixin.Emp emp=new bp.wf.weixin.Emp();
-			if(emp.IsExit(EmpAttr.UserID,userid)){
-				String token="";
-				if(SystemConfig.getCCBPMRunModel()== CCBPMRunModel.SAAS){
-					bp.wf.Dev2Interface.Port_Login(emp.getNo());
-					token=bp.wf.Dev2Interface.Port_GenerToken();
-				}else{
-					token=bp.wf.Dev2Interface.Port_GenerToken(emp.getNo());
-					bp.wf.Dev2Interface.Port_Login(emp.getNo());
-				}
-				resultMap.put("token",token);
-				resultMap.put("userNo",emp.getNo());
+			JSONObject userObj = JSONObject.fromObject(userInfo);
+
+			if(!userObj.has("userid")){
+				return "err@企业微信获取用户信息失败，token=["+accessToken+"],userInfo=["+userInfo+"]";
 			}
-			else{
-				String webPath="https://qyapi.weixin.qq.com/cgi-bin/user/get?access_token="+access_token+"&userid="+userid;
-				info=HttpClientUtil.doGet(webPath);
-				System.out.println(info);
-				userInfo = JSONObject.fromObject(info);
-				String tel=userInfo.getString("mobile");
-				if(emp.IsExit(EmpAttr.Tel,tel)){
-					String token="";
-					if(SystemConfig.getCCBPMRunModel()== CCBPMRunModel.SAAS){
-						bp.wf.Dev2Interface.Port_Login(emp.getNo());
-						token=bp.wf.Dev2Interface.Port_GenerToken();
-					}else{
-						token=bp.wf.Dev2Interface.Port_GenerToken(emp.getNo());
-						bp.wf.Dev2Interface.Port_Login(emp.getNo());
-					}
-					resultMap.put("token",token);
-					resultMap.put("userNo",emp.getNo());
+
+			String userIdValue = userObj.getString("userid");
+
+			bp.wf.weixin.Emp emp = new bp.wf.weixin.Emp();
+			// 判断帐号
+			if (emp.IsExit(bp.port.EmpAttr.No, userIdValue)) {
+				bp.wf.Dev2Interface.Port_Login(userIdValue);
+				return bp.wf.Dev2Interface.Port_GenerToken();
+			} else {
+				// 判断userid
+				if (emp.IsExit(bp.port.EmpAttr.UserID, userIdValue)) {
+					bp.wf.Dev2Interface.Port_Login(emp.getNo());
+					return bp.wf.Dev2Interface.Port_GenerToken();
 				}
 			}
-			resultMap.put("page",toPage);
-			System.out.println(resultMap.toString());
-			return bp.tools.Json.ToJson(resultMap);
-		}
-		catch (Exception ex)
-		{
-			System.out.println(ex.getMessage().toString());
-			return "err@"+ex.getMessage();
+			return ERROR_USER_VALIDATION_FAILED + "，用户[" + userIdValue + "] 不存在";
+		} catch (Exception ex) {
+			bp.da.Log.DebugWriteError(ex.getMessage());
+			return "err@" + ex.getMessage();
 		}
 	}
 		///#endregion
@@ -1104,6 +1082,9 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 	public String getWXAppletUserInfo()throws Exception {
 		String Tel = this.GetRequestVal("Tel");
 		try {
+			//AES加密key
+			String  key= SystemConfig.getIsEncryptionKey();
+			Tel= AesEncodeUtil.decryptAES(Tel, key);
 			HashMap<String,Object> resultMap=new HashMap<>();
 			bp.wf.weixin.Emp emp=new bp.wf.weixin.Emp();
 			if (emp.IsExit(EmpAttr.Tel, Tel)) {

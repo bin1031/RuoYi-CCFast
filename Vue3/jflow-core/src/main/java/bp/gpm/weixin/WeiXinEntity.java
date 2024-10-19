@@ -53,6 +53,34 @@ public class WeiXinEntity
 		return accessToken;*/
 	}
 
+	/**
+	 * 获得用户ID
+	 * @param code
+	 * @param accessToken
+	 * @return
+	 */
+	public static String getUserId(String code, String accessToken)
+	{
+		String url = "https://qyapi.weixin.qq.com/cgi-bin/auth/getuserinfo?access_token=" + accessToken + "&code=" + code;
+		return DataType.ReadURLContext(url, 39000);
+
+	}
+
+	/**
+	 * 获取用户详细信息
+	 * @param userid
+	 * @param accessToken
+	 * @return
+	 */
+	public static UserEntity getUserInfo(String userid, String accessToken) throws Exception {
+		bp.da.Log.DebugWriteError("userid:"+userid);
+		String url = "https://qyapi.weixin.qq.com/cgi-bin/user/get?access_token=" + accessToken + "&userid=" + userid;
+		String str= DataType.ReadURLContext(url, 39000);
+		bp.da.Log.DebugWriteError(str);
+		UserEntity user = (UserEntity) FormatToJson.ParseFromJson(str);
+		return user;
+	}
+
 		///#endregion 基本配置.
 
 
@@ -81,8 +109,7 @@ public class WeiXinEntity
 		String str = DataType.ReadURLContext(url, 9999);
 
 		//权限签名算法
-		Ticket ticket = new Ticket();
-		ticket = (Ticket) FormatToJson.<Ticket>ParseFromJson(str);
+		Ticket ticket = (Ticket) FormatToJson.<Ticket>ParseFromJson(str);
 
 		if (Objects.equals(ticket.getErrcode(), "0"))
 		{
@@ -95,7 +122,7 @@ public class WeiXinEntity
 
 		ht.put("timestamp", timestamp);
 		ht.put("nonceStr", nonceStr);
-		//企业微信的corpID
+		//企业微信的corpID 企业标识
 		ht.put("AppID", bp.difference.SystemConfig.getWX_CorpID());
 
 		//生成签名算法
@@ -126,31 +153,22 @@ public class WeiXinEntity
 		///#region 发送微信信息.
 	public final MessageErrorModel PostWeiXinMsg(StringBuilder sb) throws Exception {
 		String wxStr = "";
-		String url = "https://qyapi.weixin.qq.com/cgi-bin/message/send?";
+		String url = "https://qyapi.weixin.qq.com/cgi-bin/message/send?access_token=" + getAccessToken();
 
-		MessageErrorModel m = new MessageErrorModel();
 		wxStr = PostForWeiXin(sb, url);
-		m = (MessageErrorModel) FormatToJson.<MessageErrorModel>ParseFromJson(wxStr);
+		MessageErrorModel m = (MessageErrorModel) FormatToJson.ParseFromJson(wxStr);
 		return m;
 	}
 	/**
 	 POST方式请求 微信返回信息
 
 	 @param parameters 参数
-	 @param URL 请求地址
+	 @param url 请求地址
 	 @return 返回字符
 	*/
-	public final String PostForWeiXin(StringBuilder parameters, String URL) throws Exception {
-		String access_token = getAccessToken();
-		String url = URL + "access_token=" + access_token;
-
+	public final String PostForWeiXin(StringBuilder parameters, String url) throws Exception {
 		//todo:zqp.该方法没有完善.
 		String str = DataType.ReadURLContext(url, 9999);
-
-		//HttpWebResponse response = new HttpWebResponseUtility().WXCreateGetHttpResponse(url, parameters,
-		//    10000, null, Encoding.UTF8, null);
-		//StreamReader reader = new StreamReader(response.GetResponseStream(), Encoding.UTF8);
-		//String str = reader.ReadToEnd();
 
 		Log.DebugWriteInfo(url + "----------------" + parameters + "---------------" + str);
 		return str;

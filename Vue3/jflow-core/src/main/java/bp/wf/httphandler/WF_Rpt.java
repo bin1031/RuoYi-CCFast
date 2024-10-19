@@ -181,12 +181,17 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
             md.RetrieveFromDBSources();
         }
 
+
         String dtFrom = this.GetRequestVal("DTFrom");
         String dtTo = this.GetRequestVal("DTTo");
         String keyWord = this.GetRequestVal("KeyWords");
 
         //数据.
         GEEntitys ges = new GEEntitys(frmID);
+        Attrs attrs = ges.getNewEntity().getEnMap().getAttrs();
+        if(attrs.contains("WFState")==false)
+            SearchFlow_InitFields();
+
 
         //设置查询条件.
         QueryObject qo = new QueryObject(ges);
@@ -200,7 +205,9 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
 
         //进行中的.
         if (this.getWFSta() == 0) {
-            qo.AddWhere(NDXRptBaseAttr.WFState, "=", 2); //必须的条件.
+            qo.AddWhereNotIn(NDXRptBaseAttr.WFState, "3,7,11"); //必须的条件.
+            qo.addAnd();
+            qo.AddWhere(NDXRptBaseAttr.WFState, ">=", 1); //必须的条件.
         }
 
         if (this.getWFSta() == 2) {
@@ -257,6 +264,17 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
         qo.addOrderByDesc("FlowStartRDT");
         DataTable dt = qo.DoQueryToTable();
         dt.TableName = "dt";
+
+        if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase)
+        {
+            dt.Columns.get("oid").ColumnName = "OID";
+            dt.Columns.get("title").ColumnName = "Title";
+            dt.Columns.get("wfstate").ColumnName = "WFState";
+            dt.Columns.get("flowemps").ColumnName = "No";
+            dt.Columns.get("billno").ColumnName = "BillNo";
+            dt.Columns.get("flowstarter").ColumnName = "FlowStarter";
+            dt.Columns.get("flowstartrdt").ColumnName = "FlowStartRDT";
+        }
 
         return bp.tools.Json.ToJson(dt);
     }
@@ -548,7 +566,7 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
         }
 
         //全部的.
-        if (this.getWFSta() == 2) {
+        if (this.getWFSta() == 2 || this.getWFSta() == 3) {
             qo.AddWhere(NDXRptBaseAttr.WFState, ">=", 1); //必须的条件.
         }
         ///#endregion 控制状态.
@@ -612,10 +630,15 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
         for (MapAttr attr : AttrsOfGroup.ToJavaList()) {
             dt.Columns.get(attr.getKeyOfEn()).DataType = String.class;
         }
-//		for (DataRow dr : dt1.Rows)
-//		{
-//			dt.ImportRow(dr);
-//		}
+        DataRow dr1=null;
+		for (DataRow dr : dt1.Rows)
+		{
+            dr1 = dt1.NewRow();
+            for (DataColumn dc : dt2.Columns) {
+                dr1.setValue(dc.ColumnName, dr.getValue(dc.ColumnName));
+            }
+            dt.Rows.add(dr1);
+		}
         ///#endregion
 
         // 处理这个物理表 , 如果有累计字段, 就扩展它的列。
@@ -835,6 +858,8 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
         while (paramNames.hasMoreElements()){
             String key = paramNames.nextElement();
             if (key.equals("FlowNo") || key.equals("DTFrom") || key.equals("DTTo") || key.equals("KeyWords") || key.equals("WFSta") || key.equals("SearchType"))
+                continue;
+            if(key.equals("DoType") || key.equals("DoMethod") || key.equals("HttpHandlerName") || key.equals("t") || key.equals("Token"))
                 continue;
             String val = this.GetRequestVal(key);
             qo.addAnd();

@@ -49,12 +49,12 @@ public class CCListExt extends EntityMyPK
 	/** 
 	 域
 	*/
-	public final String getDomain()  throws Exception
+	public final String getDomainExt()  throws Exception
 	{
-		return this.GetValStringByKey(CCListAttr.Domain);
+		return this.GetValStringByKey(CCListAttr.DomainExt);
 	}
-	public final void setDomain(String value){
-		this.SetValByKey(CCListAttr.Domain, value);
+	public final void setDomainExt(String value){
+		this.SetValByKey(CCListAttr.DomainExt, value);
 	}
 	/** 
 	 抄送给
@@ -243,7 +243,7 @@ public class CCListExt extends EntityMyPK
 		map.AddTBDateTime(CCListAttr.ReadDT, null, "阅读时间", true, true);
 
 		//add by zhoupeng
-		map.AddTBString(CCListAttr.Domain, null, "Domain", false, true, 0, 50, 10, true);
+		map.AddTBString(CCListAttr.DomainExt, null, "DomainExt", false, true, 0, 50, 10, true);
 		map.AddTBString(CCListAttr.OrgNo, null, "OrgNo", false, true, 0, 50, 10, true);
 
          //#region 查询条件.

@@ -3,7 +3,7 @@ package bp.en;
 import bp.da.*;
 import bp.difference.SystemConfig;
 
-/** 
+/**
  QueryObject 的摘要说明。
 */
 public class QueryObject
@@ -31,13 +31,13 @@ public class QueryObject
 	private void setEns(Entities value)
 	{this._ens = value;
 	}
-	/** 
-	 处理Order by , group by . 
+	/**
+	 处理Order by , group by .
 	*/
 	private String _groupBy = "";
-	/** 
+	/**
 	 要得到的查询sql 。
-	 * @throws Exception 
+	 * @throws Exception
 	*/
 	public final String getSQL() throws Exception {
 		String sql = "";
@@ -90,11 +90,11 @@ public class QueryObject
 	{
 		this._sql = this._sql + " " + str;
 	}
-	/** 
-	 修改于2009 -05-12 
+	/**
+	 修改于2009 -05-12
 	*/
 	public int Top = -1;
-	 
+
 	private Paras _Paras = null;
 	public final Paras getMyParas()
 	{
@@ -160,47 +160,47 @@ public class QueryObject
 				return ":";
 		}
 	}
-	/** 
+	/**
 	 增加函数查寻．
-	 
+
 	 param attr 属性
 	 param exp 表达格式 大于，等于，小于
 	 param len 长度
-	 * @throws Exception 
+	 * @throws Exception
 	*/
 	public final void AddWhereLen(String attr, String exp, int len, bp.da.DBType dbtype) throws Exception
 	{
 		this.setSQL("(" + SystemConfig.getAppCenterDBLengthStr() + "(" + attr2Field(attr) + " ) " + exp + " '" + String.valueOf(len) + "')");
 	}
-	/** 
+	/**
 	 增加查询条件，条件用 IN 表示．sql必须是一个列的集合．
-	 
+
 	 param attr 属性
 	 param sql 此sql,必须是有一个列的集合．
-	 * @throws Exception 
+	 * @throws Exception
 	*/
 	public final void AddWhereInSQL(String attr, String sql) throws Exception
 	{
 		this.AddWhere(attr, " IN ", "(" + sql + " )");
 	}
-	/** 
+	/**
 	 增加查询条件，条件用 IN 表示．sql必须是一个列的集合．
-	 
+
 	 param attr 属性
 	 param sql 此sql,必须是有一个列的集合．
-	 * @throws Exception 
+	 * @throws Exception
 	*/
 	public final void AddWhereInSQL(String attr, String sql, String orderBy) throws Exception
 	{
 		this.AddWhere(attr, " IN ", "(" + sql + " )");
 		this.addOrderBy(orderBy);
 	}
-	/** 
+	/**
 	 增加查询条件，条件用 IN 表示．sql必须是一个列的集合．
-	 
+
 	 param attr 属性
 	 param sql 此sql,必须是有一个列的集合．
-	 * @throws Exception 
+	 * @throws Exception
 	*/
 	public final void AddWhereNotInSQL(String attr, String sql) throws Exception
 	{
@@ -210,12 +210,12 @@ public class QueryObject
 	{
 		this.AddWhere(attr, " NOT IN ", " (" + val + " ) ");
 	}
-	/** 
+	/**
 	 增加条件, DataTable 第一列的值．
-	 
+
 	 param attr 属性
 	 param dt 第一列是要组合的values
-	 * @throws Exception 
+	 * @throws Exception
 	*/
 	public final void AddWhereIn(String attr, DataTable dt) throws Exception
 	{
@@ -227,37 +227,37 @@ public class QueryObject
 		strs = strs.substring(0, strs.length() - 1);
 		this.AddWhereIn(attr, "("+strs+")");
 	}
-	/** 
+	/**
 	 增加条件,vals 必须是sql可以识别的字串．
-	 
+
 	 param attr 属性
 	 param vals 用 , 分开的．
-	 * @throws Exception 
+	 * @throws Exception
 	*/
 	public final void AddWhereIn(String attr, String vals) throws Exception
 	{
 		this.AddWhere(attr, " IN ", vals);
 	}
-	/** 
-	 
-	 
+	/**
+
+
 	 param attr
 	 param exp
 	 param val
-	 * @throws Exception 
+	 * @throws Exception
 	*/
 	public final void AddWhere(String attr, String exp, Object val) throws Exception
 	{
 		AddWhere(attr, exp, val, null);
 	}
-	/** 
+	/**
 	 增加条件
-	 
+
 	 param attr 属性
 	 param exp 操作符号（根据不同的数据库）
 	 param val 值
 	 param paraName 参数名称，可以为null, 如果查询中有多个参数中有相同属性名的需要，分别给他们起一个参数名。
-	 * @throws Exception 
+	 * @throws Exception
 	*/
 	public final void AddWhere(String attr, String exp, Object val, String paraName) throws Exception {
 		if (val == null)
@@ -289,8 +289,10 @@ public class QueryObject
 				switch (this.HisDBType)
 				{
 					case Oracle:
+					case DM:
 					case KingBaseR3:
 					case KingBaseR6:
+					case GBASE8CByOracle:
 						this.setSQL("(" + attr2Field(attr) + " " + exp + " '%'||" + this.getHisVarStr() + "FK_Dept||'%' )");
 						this.getMyParas().Add("FK_Dept", valStr);
 						break;
@@ -354,11 +356,11 @@ public class QueryObject
 			this.setSQL("(" + attr2Field(attr) + " " + exp + "  " + val + " )");
 		}
 	}
-	/** 
+	/**
 	 是空的
-	 
+
 	 param attr
-	 * @throws Exception 
+	 * @throws Exception
 	*/
 	public final void AddWhereIsNull(String attr) throws Exception
 	{
@@ -426,13 +428,13 @@ public class QueryObject
 
 		this.getMyParas().Add(attr, val);
 	}
-	/** 
+	/**
 	 增加条件
-	 
+
 	 param attr 属性
 	 param exp 操作符号（根据不同的数据库）
 	 param val 值
-	 * @throws Exception 
+	 * @throws Exception
 	*/
 	public final void AddWhere(String attr, String exp, int val) throws Exception
 	{
@@ -458,17 +460,17 @@ public class QueryObject
 	{
 		this.setSQL("(  1=1 ) ");
 	}
-	/** 
+	/**
 	 非恒等。
-	 * @throws Exception 
+	 * @throws Exception
 	*/
 	public final void AddHD_Not() throws Exception
 	{
 		this.setSQL("(  1=2 ) ");
 	}
-	/** 
+	/**
 	 增加条件
-	 
+
 	 param attr 属性
 	 param exp 操作符号（根据不同的数据库）
 	 param val 值
@@ -485,27 +487,27 @@ public class QueryObject
 			this.setSQL("(" + attr2Field(attr) + " " + exp + " " + this.getHisVarStr() + attr + ")");
 		}
 	}
-	/** 
+	/**
 	 增加条件(默认的是= )
-	 
+
 	 param attr 属性
 	 param val 值
 	*/
 	public final void AddWhere(String attr, String val) throws Exception {
 		this.AddWhere(attr, "=", val);
 	}
-	/** 
+	/**
 	 增加条件(默认的是= )
-	 
+
 	 param attr 属性
 	 param val 值
 	*/
 	public final void AddWhere(String attr, int val) throws Exception {
 		this.AddWhere(attr, "=", val, null);
 	}
-	/** 
+	/**
 	 增加条件
-	 
+
 	 param attr 属性
 	 param val 值 true/false
 	*/
@@ -530,11 +532,11 @@ public class QueryObject
 	}
 	public final void AddWhere(String attr, Object val)throws Exception
 	{
-		if (val == null)		 
+		if (val == null)
 			throw new RuntimeException("Attr=" + attr + ", 值是空 is null");
-		 
 
-		if (val.getClass() == Integer.class || val.getClass() == Long.class)
+
+		if (val.getClass() == Integer.class || val.getClass() == Long.class || val.getClass() == Double.class)
 		{
 			this.AddWhere(attr, "=", val);
 			return;
@@ -592,7 +594,7 @@ public class QueryObject
 		}
 	}
 
-	/** 
+	/**
 
 	*/
 	public final void addOrderByRandom()throws Exception
@@ -606,9 +608,9 @@ public class QueryObject
 			this._orderBy = " ORDER BY NEWID()";
 		}
 	}
-	/** 
+	/**
 	 addOrderByDesc
-	 
+
 	 param attr
 
 	*/
@@ -658,19 +660,19 @@ public class QueryObject
 	public final void setHisMap(Map value)
 	{_HisMap = value;
 	}
-	/** 
+	/**
 	 增加字段.
-	 
+
 	 param attrKey
-	 @return 
+	 @return
 	*/
 	private String attr2Field(String attrKey) throws Exception {
 		Attr attr = this.getHisMap().GetAttrByKey(attrKey);
 		if (attr.getItIsRefAttr()  == true)
 		{
 			//  Entity en = attr.getHisFKEn();
-			if (this.HisDBType == DBType.Oracle ||this.HisDBType == DBType.KingBaseR3 
-					||this.HisDBType == DBType.KingBaseR6)
+			if (this.HisDBType == DBType.Oracle ||this.HisDBType == DBType.KingBaseR3
+					||this.HisDBType == DBType.KingBaseR6 ||this.HisDBType == DBType.DM || this.HisDBType == DBType.GBASE8CByOracle)
 			{
 				return "T" + attr.getKey().replace("Text", "") + ".Name";
 			}
@@ -690,8 +692,10 @@ public class QueryObject
 		switch (en.getEnMap().getEnDBUrl().getDBType())
 		{
 			case Oracle:
+			case DM:
 			case KingBaseR3:
 			case KingBaseR6:
+			case GBASE8CByOracle:
 				return DoGroupReturnTableOracle(en, attrsOfGroupKey, attrGroup, gw, ow);
 			default:
 				return DoGroupReturnTableSqlServer(en, attrsOfGroupKey, attrGroup, gw, ow);
@@ -755,7 +759,7 @@ public class QueryObject
 			by += str;
 		}
 		by = by.substring(1);
-		//String sql 
+		//String sql
 		String sql = "SELECT " + fields.substring(1) + " FROM " + this.getEn().getEnMap().getPhysicsTable() + " WHERE " + this._sql + " Group BY " + by;
 
 			///
@@ -846,7 +850,7 @@ public class QueryObject
 			by += str;
 		}
 		by = by.substring(1);
-		//String sql 
+		//String sql
 		String sql = "SELECT " + fields.substring(1) + " FROM " + this.getEn().getEnMap().getPhysicsTable() + " WHERE " + this._sql + " Group BY " + by;
 
 			///
@@ -879,14 +883,14 @@ public class QueryObject
 		}
 		return this.getEn().RunSQLReturnTable(sql1, this.getMyParas());
 	}
-	/** 
+	/**
 	 分组查询，返回datatable.
-	 
+
 	 param attrsOfGroupKey
 	 param attrGroup
 	 param gw
-	 @return 
-	 * @throws Exception 
+	 @return
+	 * @throws Exception
 	*/
 	public final DataTable DoGroupReturnTable1(Entity en, Attrs attrsOfGroupKey, Attr attrGroup, GroupWay gw, OrderWay ow) throws Exception
 	{
@@ -945,7 +949,7 @@ public class QueryObject
 			by += str;
 		}
 		by = by.substring(1);
-		//String sql 
+		//String sql
 		String sql = "SELECT " + fields.substring(1) + " FROM " + this.getEn().getEnMap().getPhysicsTable() + " WHERE " + this._sql + " Group BY " + by;
 
 			///
@@ -978,11 +982,11 @@ public class QueryObject
 		return this.getEn().RunSQLReturnTable(sql1);
 	}
 	public String[] FullAttrs = null;
-	/** 
+	/**
 	 执行查询
-	 
-	 @return 
-	 * @throws Exception 
+
+	 @return
+	 * @throws Exception
 	*/
 	public final int DoQuery() throws Exception
 	{
@@ -999,15 +1003,17 @@ public class QueryObject
 		}
 		catch (RuntimeException ex)
 		{
+			//如果查询失败，1. 做一次检查.  2.在执行一次查询.
 			if (this._en == null)
-			{
 				this._ens.getNewEntity().CheckPhysicsTable();
-			}
 			else
-			{
 				this._en.CheckPhysicsTable();
-			}
-			throw ex;
+
+			//执行查询.`
+			if (this._en == null)
+				return this.doEntitiesQuery();
+			else
+				return this.doEntityQuery();
 		}
 	}
 	public final int DoQueryBak20111203() throws Exception
@@ -1129,7 +1135,7 @@ public class QueryObject
 		}
 		if (pks.equals(""))
 			return null;
-		
+
 		return pks.substring(0, pks.length() - 1);
 	}
 	public final String GenerPKsByTable(String sql, int from, int to) throws Exception
@@ -1160,7 +1166,7 @@ public class QueryObject
 		}
 		return pks.substring(0, pks.length() - 1);
 	}
-	/** 
+	/**
 	 删除当前查询的排序字段，然后可以再次增加其他的排序字段
 	 <p>added by liuxc,2015.3.18,为解决默认增加的是主键字段排序，但此排序字段未提供删除方法的问题</p>
 	*/
@@ -1168,14 +1174,14 @@ public class QueryObject
 	{
 		this._orderBy = "";
 	}
-	/** 
-	 
-	 
+	/**
+
+
 	 param pk
 	 param pageSize
 	 param pageIdx
-	 @return 
-	 * @throws Exception 
+	 @return
+	 * @throws Exception
 	*/
 	public final int DoQuery(String pk, int pageSize, int pageIdx) throws Exception
 	{
@@ -1188,16 +1194,16 @@ public class QueryObject
 			return DoQuery(pk, pageSize, pageIdx, pk, false);
 		}
 	}
-	/** 
+	/**
 	 分页查询方法
-	 
+
 	 param pk 主键
 	 param pageSize 页面大小
 	 param pageIdx 第x页
 	 param orderBy 排序
 	 param orderWay 排序方式: 两种情况 Down UP
 	 @return 查询结果
-	 * @throws Exception 
+	 * @throws Exception
 	*/
 	public final int DoQuery(String pk, int pageSize, int pageIdx, String orderBy, String orderWay) throws Exception
 	{
@@ -1210,28 +1216,28 @@ public class QueryObject
 			return DoQuery(pk, pageSize, pageIdx, orderBy, true);
 		}
 	}
-	/** 
+	/**
 	 分页查询方法
-	 
+
 	 param pk 主键
 	 param pageSize 页面大小
 	 param pageIdx 第x页
 	 @return 查询结果
-	 * @throws Exception 
+	 * @throws Exception
 	*/
 	public final int DoQuery(String pk, int pageSize, int pageIdx, boolean isDesc) throws Exception
 	{
 		return DoQuery(pk, pageSize, pageIdx, pk, isDesc);
 	}
-	/** 
+	/**
 	 分页查询方法
-	 
+
 	 param pk 主键
 	 param pageSize 页面大小
 	 param pageIdx 第x页
 	 param orderBy 排序
 	 @return 查询结果
-	 * @throws Exception 
+	 * @throws Exception
 	*/
 	public final int DoQuery(String pk, int pageSize, int pageIdx, String orderBy, boolean isDesc) throws Exception
 	{
@@ -1295,8 +1301,10 @@ public class QueryObject
 				switch (map.getEnDBUrl().getDBType())
 				{
 					case Oracle:
+					case DM:
 					case KingBaseR3:
 					case KingBaseR6:
+					case GBASE8CByOracle:
 						toIdx = top + pageSize;
 						if (DataType.IsNullOrEmpty(this._sql)==true)
 						{
@@ -1387,6 +1395,8 @@ public class QueryObject
 						return this.doEntitiesQuery();
 					case MySQL:
 					case HGDB:
+					case GBASE8CByMySQL:
+					case GBASE8A:
 						toIdx = top + pageSize;
 						if (DataType.IsNullOrEmpty(this._sql)==true)
 						{
@@ -1533,11 +1543,11 @@ public class QueryObject
 			throw ex;
 		}
 	}
-	/** 
+	/**
 	 按照
-	 
-	 @return 
-	 * @throws Exception 
+
+	 @return
+	 * @throws Exception
 	*/
 	public final DataTable DoQueryToTable() throws Exception
 	{
@@ -1562,11 +1572,11 @@ public class QueryObject
 		}
 	}
 	private boolean checkedTable = false;
-	/** 
+	/**
 	 得到返回的数量
-	 
+
 	 @return 得到返回的数量
-	 * @throws Exception 
+	 * @throws Exception
 	*/
 	public final int GetCount() throws Exception
 	{
@@ -1577,8 +1587,10 @@ public class QueryObject
 		switch (this.getEn().getEnMap().getEnDBUrl().getDBType())
 		{
 			case Oracle:
+			case DM:
 			case KingBaseR3:
 			case KingBaseR6:
+			case GBASE8CByOracle:
 				if (DataType.IsNullOrEmpty(this._sql)==true)
 				{
 					sql = "SELECT COUNT(" + ptable + "." + pk + ") as C FROM " + ptable;
@@ -1646,8 +1658,10 @@ public class QueryObject
 		switch (this.getEn().getEnMap().getEnDBUrl().getDBType())
 		{
 			case Oracle:
+			case DM:
 			case KingBaseR3:
 			case KingBaseR6:
+			case GBASE8CByOracle:
 				if (DataType.IsNullOrEmpty(this._sql)==true)
 				{
 					sql = "SELECT " + oper + " FROM " + ptable;
@@ -1696,8 +1710,10 @@ public class QueryObject
 		switch (this.getEn().getEnMap().getEnDBUrl().getDBType())
 		{
 			case Oracle:
+			case DM:
 			case KingBaseR3:
 			case KingBaseR6:
+			case GBASE8CByOracle:
 				if (DataType.IsNullOrEmpty(this._sql)==true)
 				{
 					sql = selectSQl + " FROM " + ptable + "WHERE " + groupBy + orderBy;
@@ -1731,12 +1747,12 @@ public class QueryObject
 		return this.getEn().RunSQLReturnTable(sql, this.getMyParas());
 
 	}
-	/** 
+	/**
 	 最大的数量
-	 
+
 	 param topNum 最大的数量
 	 @return 要查询的信息
-	 * @throws Exception 
+	 * @throws Exception
 	*/
 	public final DataTable DoQueryToTable(int topNum) throws Exception
 	{
@@ -1752,8 +1768,10 @@ public class QueryObject
 		switch (this.HisDBType)
 		{
 			case Oracle:
+			case DM:
 			case KingBaseR3:
 			case KingBaseR6:
+			case GBASE8CByOracle:
 				if (this.Top != -1)
 				{
 					this.addAnd();
@@ -1762,19 +1780,21 @@ public class QueryObject
 				break;
 			case MSSQL:
 			case MySQL:
+			case GBASE8CByMySQL:
+			case GBASE8A:
 			default:
 				break;
 		}
 		return EntityDBAccess.Retrieve(this.getEns(), this.getSQL(), this.getMyParas(), this.FullAttrs);
 	}
-	/** 
-	 根据data初始化entiies.   
-	 
+	/**
+	 根据data初始化entiies.
+
 	 param ens 实体s
 	 param dt 数据表
 	 param fullAttrs 要填充的树形
 	 @return 初始化后的ens
-	 * @throws Exception 
+	 * @throws Exception
 	*/
 	public static Entities InitEntitiesByDataTable(Entities ens, DataTable dt, String[] fullAttrs) throws Exception
 	{
@@ -1790,9 +1810,9 @@ public class QueryObject
 					for (Attr attr : attrs) {
 						if (caseModel == FieldCaseModel.UpperCase){
 							if(attr.getMyFieldType() == FieldType.RefText && dt.Columns.containsMatchCase(attr.getKey()))
-								en.SetValByKey(attr.getKey(), dr.getValue(attr.getKey()));
+								row.SetValByKey(attr.getKey(), dr.getValue(attr.getKey()));
 							else
-								en.SetValByKey(attr.getKey(), dr.getValue(attr.getKey().toUpperCase()));
+								row.SetValByKey(attr.getKey(), dr.getValue(attr.getKey().toUpperCase()));
 						}else if(caseModel == FieldCaseModel.Lowercase) {
 							if(attr.getMyFieldType() == FieldType.RefText && dt.Columns.containsMatchCase(attr.getKey()))
 								row.SetValByKey(attr.getKey(), dr.getValue(attr.getKey()));

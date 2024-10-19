@@ -1,6 +1,7 @@
 package bp.wf;
 
 import bp.da.*;
+import bp.web.WebUser;
 import bp.wf.template.*;
 import bp.port.*;
 import java.util.Date;
@@ -95,9 +96,13 @@ public class FullSA
 		this.HisCurrWorkNode = currWorkNode;
 		Node currND = currWorkNode.getHisNode();
 		long workid = currWorkNode.getHisWork().getOID();
-
+		//判断当前节点是否启用流程完成条件
+		if (currWorkNode.getHisNode().getCondsOfFlowComplete().size() >= 1
+				&& currWorkNode.getHisNode().getCondsOfFlowComplete().GenerResult(this.geRpt, currWorkNode.getWebUser())){
+			return;
+		}
 		//获得到达的节点.
-		Node toNode = currWorkNode.NodeSend_GenerNextStepNode(false);
+		Node toNode = currWorkNode.NodeSend_GenerNextStepNode_Ext(currND); //NodeSend_GenerNextStepNode();
 
 		//1.调用处理下一个节点的接收人.
 		WebUserCopy webUser = new WebUserCopy();
@@ -131,13 +136,12 @@ public class FullSA
 		fw.setWebUser(webUser); //设置实体.
 		fw.currWn = currWN;
 		Node toNode = town.getHisNode();
-		//if ((currWN.getHisNode().TodolistModel == TodolistModel.Teamup || currWN.getHisNode().TodolistModel == TodolistModel.TeamupGroupLeader)
-		//    && (toNode.getHisDeliveryWay() == DeliveryWay.ByStation || toNode.getHisDeliveryWay() == DeliveryWay.BySenderParentDeptLeader || toNode.getHisDeliveryWay() == DeliveryWay.BySenderParentDeptStations))
-		//    return Teamup_InitWorkerLists(fw, town);
+		TodolistModel todolistModel = currWN.getHisNode().getTodolistModel();
 		DataTable dt = null;
+
 		try
 		{
-			dt = fw.DoIt(currWN.getHisFlow(), currWN, town);
+			dt = fw.DoIt(currWN.getHisFlow(), currWN, town,true);
 		}
 		catch(Exception ex)
 		{
@@ -145,6 +149,8 @@ public class FullSA
 				throw new Exception(ex.getMessage());
 			dt = new DataTable();
 		}
+
+
 		if (dt == null)
 		{
 			throw new RuntimeException(bp.wf.Glo.multilingual("@没有找到接收人.", "WorkNode", "not_found_receiver"));
@@ -197,10 +203,33 @@ public class FullSA
 		//执行抄送.
 		WorkCC cc = new WorkCC(town, myWebUser);
 		cc.DoCC("FullSA"); //执行抄送动作.
+		//判断当前节点是否启用流程完成条件
+		if (town.getHisNode().getCondsOfFlowComplete().stream().count() >= 1
+				&& town.getHisNode().getCondsOfFlowComplete().GenerResult(this.geRpt, town.getWebUser())){
+			return;
+		}
 		if (toNd.getItIsEndNode() == false)
 		{
 			//计算获得到达的节点.
-			Node toNodeTo = town.NodeSend_GenerNextStepNode();
+			int toNodeToID = 0;
+			Node toNodeTo = null;
+			if (toNode.GetParaBoolen(NodeAttr.IsYouLiTai))
+			{
+				Nodes toNodes = toNode.getHisToNodes();
+				for(Node nd : toNodes.ToJavaList())
+				{
+					if (nd.GetParaBoolen(NodeAttr.IsYouLiTai))
+					{
+						toNodeToID = nd.getNodeID();
+						toNodeTo = new Node(toNodeToID);
+						break;
+					}
+
+				}
+			}
+			if(toNodeToID == 0)
+				toNodeTo = town.NodeSend_GenerNextStepNode_Ext(toNode);
+
 			/*Nodes toNodes = toNode.getHisToNodes();
 
 			//调用到达node.

@@ -275,6 +275,8 @@ public class Menu extends EntityNoName
 
 		map.AddTBString(MenuAttr.OrgNo, null, "OrgNo", true, false, 0, 50, 20);
 		map.AddTBInt(MenuAttr.Idx, 0, "顺序号", true, false);
+		//@0=不共享@1=按照系统权限设置
+		map.AddTBInt("ShareOrgSln", 0, "组织共享方案", true, false);
 		map.AddTBAtParas(500);
 		this.set_enMap(map);
 		return this.get_enMap();
@@ -308,7 +310,7 @@ public class Menu extends EntityNoName
 		String sql = "";
 
 			///#region 删除实体。
-		if (this.getMenuModel().equals("Dict") == true || this.getMenuModel().equals("DBList") == true || this.getMenuModel().equals("Bill") == true)
+		if (this.getMenuModel().equals("Dict") == true || this.getMenuModel().equals("EntityNoName") == true  || this.getMenuModel().equals("DBList") == true || this.getMenuModel().equals("Bill") == true)
 		{
 			String frmID = this.getUrlExt();
 			if (frmID.contains("?") || frmID.contains("="))

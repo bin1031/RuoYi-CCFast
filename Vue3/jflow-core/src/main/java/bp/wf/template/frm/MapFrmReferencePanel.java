@@ -80,10 +80,10 @@ public class MapFrmReferencePanel extends EntityNoName
 
 		map.AddDDLSysEnum(MapFrmReferencePanelAttr.RefWorkModel, 0, "工作模式", true, true, MapFrmReferencePanelAttr.RefWorkModel, "@0=禁用@1=静态Html脚本@2=静态框架Url@3=动态Url@4=动态Html脚本");
 
-		map.AddTBString(MapFrmReferencePanelAttr.RefBlurField, null, "失去焦点字段", true, false, 0, 500, 20, true);
+		map.AddTBString(MapFrmReferencePanelAttr.RefBlurField, null, "失去焦点字段", true, false, 0, 100, 20, true);
 		map.SetHelperAlert(MapFrmReferencePanelAttr.RefBlurField, "配置表单字段名字，对【动态url】有效.");
 
-		map.AddTBString(MapFrmReferencePanelAttr.RefUrl, null, "连接", true, false, 0, 500, 20, true);
+		map.AddTBString(MapFrmReferencePanelAttr.RefUrl, null, "连接", true, false, 0, 100, 20, true);
 		map.AddTBStringDoc(MapFrmReferencePanelAttr.RefHtml, null, "静态Html脚本", true, false, true, 10);
 
 

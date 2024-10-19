@@ -5,9 +5,10 @@ import bp.difference.handler.CommonFileUtils;
 import bp.difference.handler.CommonUtils;
 import bp.sys.*;
 import bp.tools.DateUtils;
+import bp.tools.Word2PdfUtil;
 import bp.web.*;
 import bp.port.*;
-import bp.en.*; import bp.en.Map;
+import bp.en.*;
 import bp.wf.Glo;
 import bp.wf.data.*;
 import bp.wf.template.*;
@@ -15,31 +16,155 @@ import bp.wf.dts.*;
 import bp.difference.*;
 import bp.wf.template.sflow.*;
 import bp.wf.template.frm.*;
-import bp.*;
 import bp.wf.*;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
 import javax.servlet.http.HttpServletRequest;
+import java.net.URLEncoder;
 import java.text.SimpleDateFormat;
 import java.util.*;
 import java.io.*;
 import java.time.*;
+import java.util.Map;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  页面功能实体
-*/
+ */
 public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 {
+
+	//#region 冻结.
+	/// <summary>
+	/// 执行冻结.
+	/// </summary>
+	/// <returns></returns>
+	public String Flow_DoFix() throws Exception {
+		return bp.wf.Dev2Interface.Flow_DoFix(this.getWorkID(), false, this.GetRequestVal("Msg"));
+	}
+	/// <summary>
+	/// 执行解冻.
+	/// </summary>
+	/// <returns></returns>
+	public String Flow_DoUnFix() throws Exception {
+		return bp.wf.Dev2Interface.Flow_DoUnFix(this.getWorkID(),  this.GetRequestVal("Msg"));
+	}
+	/// <summary>
+	/// 获得冻结列表.
+	/// </summary>
+	/// <returns></returns>
+	public String DB_Fix() throws Exception {
+		GenerWorkFlows gwfs = bp.wf.Dev2Interface.DB_Fix();
+		return bp.tools.Json.ToJson(gwfs.ToDataTableField());
+	}
+	//#endregion 冻结
+	///#region 公文模板处理.
+
+	/**
+	 * 开始节点选择公文模板
+	 * @return 返回模板列表或错误信息
+	 */
+	public String GPN_DocTemplates()
+	{
+		try
+		{
+			String flowNo = GetRequestVal("flowNo");
+			String nodeId = GetRequestVal("nodeID");
+			String workID = GetRequestVal("workID");
+			if (DataType.IsNullOrEmpty(flowNo) || DataType.IsNullOrEmpty(nodeId) || DataType.IsNullOrEmpty(workID))
+			{
+				return "err@参数不能为空";
+			}
+			DataTable dt = new DataTable();
+			dt.Columns.Add("Name");
+			dt.Columns.Add("No");
+
+			String frmVSTOFilePath = bp.difference.SystemConfig.getPathOfDataUser() + "DocFlow/";
+			File flowDir = new File(frmVSTOFilePath);
+
+			if (!flowDir.exists() || !flowDir.isDirectory())
+			{
+				return "err@未找到模板";
+			}
+			File[] files = flowDir.listFiles();
+			if (files != null) {
+				for (File file : files) {
+					//获取文件后缀
+					String extension = getExtension(file.getName());
+					//只选择word类型=文件
+					if ("docx".equals(extension) || "doc".equals(extension)) {
+						String fullName = file.getAbsolutePath();
+						int index = fullName.indexOf("DocFlow");
+						String filePath = fullName.substring(index + 7);
+						DataRow drNew = dt.NewRow();
+						drNew.setValue("No", URLEncoder.encode(filePath, "utf-8").toLowerCase());
+						drNew.setValue("Name", URLEncoder.encode(file.getName(), "utf-8").toLowerCase());
+						dt.Rows.add(drNew);
+					}
+				}
+			}
+			return bp.tools.Json.ToJson(dt);
+		}
+		catch (Exception ex)
+		{
+			Log.DebugWriteError(ex);
+			return ex.getMessage();
+		}
+	}
+
+	private String getExtension(String fileName) {
+		int lastIndexOfDot = fileName.lastIndexOf('.');
+		if (lastIndexOfDot > -1 && lastIndexOfDot < fileName.length() - 1) {
+			return fileName.substring(lastIndexOfDot + 1);
+		}
+		return "";
+	}
+
+	/**
+	 * 判断公文是否存在
+	 * @return
+	 */
+	public String IsGongWenByteExist()
+	{
+		try
+		{
+			String nodeId = GetRequestVal("nodeID");
+			String workID = GetRequestVal("workID");
+			if (DataType.IsNullOrEmpty(nodeId) || DataType.IsNullOrEmpty(workID))
+			{
+				return "err@参数不能为空";
+			}
+			//生成文件流
+			byte[] bytes = null;
+			Node nd = new Node(nodeId);
+			Work wk = nd.getHisWork();
+			wk.SetValByKey("OID", Integer.parseInt(workID));
+			wk.RetrieveFromDBSources();
+
+			bytes = wk.GetFileFromDB("DBFile", "");
+			if (bytes == null)
+			{
+				return "公文文件不存在";
+			}
+			return "公文文件存在";
+		}
+		catch (Exception ex)
+		{
+			return "err@" + ex.getMessage();
+		}
+	}
+	///#endregion 公文模板处理.
 	/**
 	 最新的消息
 
 	 @return
-	*/
+	 */
 	public final String GenerMsg_Init()
 	{
 		//生成消息的ID.
@@ -88,20 +213,33 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 删除子线程
 
 	 @return
-	*/
+	 */
 	public final String ThreadDtl_DelSubThread() throws Exception {
 		Dev2Interface.Flow_DeleteSubThread(this.getWorkID(), "手工删除");
+		//删除已经发向合流点的汇总数据.
+		int fNodeID = this.GetRequestValInt("FNodeID");
+		if (fNodeID != 0)
+		{
+			Node nd = new Node(fNodeID);
+			MapDtls dtls = new MapDtls(nd.getNodeFrmID());
+			for(MapDtl dtl : dtls.ToJavaList())
+			{
+				/*如果是合流数据*/
+				if (dtl.getItIsHLDtl())
+					DBAccess.RunSQL("DELETE FROM " + dtl.getPTable() + " WHERE OID=" + this.getWorkID());
+			}
+		}
 		return "删除成功";
 	}
 
 
 
-		///#region 打印 rtf
+	///#region 打印 rtf
 	/**
 	 初始化
 
 	 @return
-	*/
+	 */
 	public final String PrintDoc_Init() throws Exception {
 		String billNo = this.GetRequestVal("FK_Bill");
 		FrmPrintTemplate templete = new FrmPrintTemplate();
@@ -198,7 +336,10 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		{
 			return PrintDoc_FormDoneIt(null, this.getWorkID(), this.getFID(), frmID, templete);
 		}
-
+		if (DataType.IsNullOrEmpty(sourceType) == false && sourceType.equals("EntityNoName"))
+		{
+			return PrintDoc_EntityNoNameDoneIt(this.getNo(), frmID, templete);
+		}
 		if (nd != null && nd.getHisFormType() == NodeFormType.RefOneFrmTree)
 		{
 			return PrintDoc_FormDoneIt(nd, this.getWorkID(), this.getFID(), templete.getFrmID(), templete);
@@ -210,7 +351,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 执行打印
 
 	 @return
-	*/
+	 */
 	public final String PrintDoc_Done() throws Exception {
 		String FrmPrintTemplateNo = this.GetRequestVal("FK_Bill");
 		return PrintDoc_DoneIt(FrmPrintTemplateNo);
@@ -219,7 +360,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	/**
 	 打印pdf.
 	 @return
-	*/
+	 */
 
 	public final String PrintDoc_DoneIt() throws Exception {
 		return PrintDoc_DoneIt(null);
@@ -264,7 +405,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		wk.setOID(this.getWorkID());
 		wk.RetrieveFromDBSources();
 
-			String file = LocalDateTime.now().getYear() + "_" + WebUser.getDeptNo() + "_" + func.getMyPK() + "_" + getWorkID() + ".doc";
+		String file = LocalDateTime.now().getYear() + "_" + WebUser.getDeptNo() + "_" + func.getMyPK() + "_" + getWorkID() + ".doc";
 		bp.pub.RTFEngine rtf = new bp.pub.RTFEngine();
 
 		String[] paths;
@@ -419,25 +560,20 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			String qrUrl = SystemConfig.getHostURL() + "WF/WorkOpt/PrintDocQRGuide.htm?MyPK=" + func.getMyPK();
 			rtf.MakeDoc(tempFile, path, file, qrUrl);
 
-				///#endregion
+			///#endregion
 
 
-				///#region 转化成pdf.
+			///#region 转化成pdf.
 			if (func.getHisPrintFileType() == PrintFileType.PDF)
 			{
 				String rtfPath = path + file;
 				String pdfPath = rtfPath.replace(".doc", ".pdf");
-				try
-				{
-				   // BP.WF.Glo.Rtf2PDF(rtfPath, pdfPath);
-				}
-				catch (RuntimeException ex)
-				{
-					return "err@" + ex.getMessage();
-				}
+				Word2PdfUtil.wordConvertPdfFile(rtfPath,pdfPath);
+				return  "file@pdf@"+pdfPath.substring(pdfPath.indexOf("DataUser"));
+
 			}
 
-				///#endregion
+			///#endregion
 
 			//在线WebOffice打开
 			if (func.getPrintOpenModel() == PrintOpenModel.WebOffice)
@@ -454,7 +590,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		}
 	}
 
-		///#endregion
+	///#endregion
 
 	public final String PrintDoc_FormDoneIt(Node nd, long workID, long fid, String formID, FrmPrintTemplate func) throws Exception {
 		long pkval = workID;
@@ -463,8 +599,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		MapData mapData = new MapData(formID);
 		if (nd != null)
 		{
-			FrmNode fn = new FrmNode();
-			fn = new FrmNode(nd.getNodeID(), formID);
+			FrmNode fn = new FrmNode(nd.getNodeID(), formID);
 			//先判断解决方案
 			if (fn != null && fn.getWhoIsPK() != WhoIsPK.OID)
 			{
@@ -486,7 +621,20 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			return PrintDoc_ChapterFormDoneIt(nd, workID, pkval, formID, func, wk, mapData);
 		}
 		String file = LocalDateTime.now().getYear() + "_" + WebUser.getDeptNo() + "_" + func.getMyPK() + "_" + getWorkID() + ".doc";
-		bp.pub.RTFEngine rtf = new bp.pub.RTFEngine();
+		String atPara = DBAccess.RunSQLReturnString("SELECT TempalteFile FROM Sys_FrmPrintTemplate WHERE MyPK='" + func.getMyPK() + "'");
+		AtPara ap = new AtPara(atPara);
+		String tempFile = ap.GetValStrByKey("FileName");
+		if ( DataType.IsNullOrEmpty(tempFile) != true)
+		{
+			if (tempFile.contains(".rtf") == false)
+				tempFile = tempFile + ".rtf";
+		}
+		else{
+			tempFile = func.getTempFilePath();
+			if (tempFile.contains(".rtf") == false)
+				tempFile = tempFile + ".rtf";
+		}
+		bp.pub.RTFEngine rtf = new bp.pub.RTFEngine(tempFile);
 
 		String[] paths;
 		String path;
@@ -494,7 +642,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		try
 		{
 
-				///#region 生成单据
+			///#region 生成单据
 			rtf.getHisEns().clear();
 			rtf.getEnsDataDtls().clear();
 			if (DataType.IsNullOrEmpty(func.getFrmID()) == false)
@@ -541,6 +689,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				//加入他的明细表.
 				ArrayList<Entities> al = new ArrayList<Entities>();
 				MapDtls mapdtls = mapData.getMapDtls();
+				mapData.getEnMap().setDtls(null);
 				for (MapDtl dtl : mapdtls.ToJavaList())
 				{
 					GEDtls dtls1 = new GEDtls(dtl.getNo());
@@ -642,35 +791,31 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				(new File(path)).mkdirs();
 			}
 
-			String tempFile = func.getTempFilePath();
+			/*String atPara = DBAccess.RunSQLReturnString("SELECT TempalteFile FROM Sys_FrmPrintTemplate WHERE MyPK='" + func.getMyPK() + "'");
+			AtPara ap = new AtPara(atPara);
+//			String tempFile = ap.GetValStrByKey("FileName");
 			if (tempFile.contains(".rtf") == false)
 			{
 				tempFile = tempFile + ".rtf";
 			}
-
+*/
 			//用于扫描打印.
 			String qrUrl = SystemConfig.getHostURL() + "/WF/WorkOpt/PrintDocQRGuide.htm?MyPK=" + func.getMyPK();
 			rtf.MakeDoc(tempFile, path, file, qrUrl);
 
-				///#endregion
+			///#endregion
 
 
-				///#region 转化成pdf.
+			///#region 转化成pdf.
 			if (func.getHisPrintFileType() == PrintFileType.PDF)
 			{
 				String rtfPath = path + file;
 				String pdfPath = rtfPath.replace(".doc", ".pdf");
-				try
-				{
-				   // BP.WF.Glo.Rtf2PDF(rtfPath, pdfPath);
-				}
-				catch (RuntimeException ex)
-				{
-					return "err@" + ex.getMessage();
-				}
+				Word2PdfUtil.wordConvertPdfFile(rtfPath,pdfPath);
+				return  "file@pdf@"+pdfPath.substring(pdfPath.indexOf("DataUser"));
 			}
 
-				///#endregion
+			///#endregion
 
 			//在线WebOffice打开
 			if (func.getPrintOpenModel() == PrintOpenModel.WebOffice)
@@ -687,13 +832,126 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		}
 	}
 
+	public final String PrintDoc_EntityNoNameDoneIt(String pkval, String formID, FrmPrintTemplate func) throws Exception {
+		GEEntityNoName en = new GEEntityNoName(formID,pkval);
+		String billInfo = "";
+		MapData mapData = new MapData(formID);
+
+		String file = LocalDateTime.now().getYear() + "_" + WebUser.getDeptNo() + "_" + func.getMyPK() + "_" + pkval + ".doc";
+		String atPara = DBAccess.RunSQLReturnString("SELECT TempalteFile FROM Sys_FrmPrintTemplate WHERE MyPK='" + func.getMyPK() + "'");
+		AtPara ap = new AtPara(atPara);
+		String tempFile = ap.GetValStrByKey("FileName");
+		if ( DataType.IsNullOrEmpty(tempFile) != true)
+		{
+			if (tempFile.contains(".rtf") == false)
+				tempFile = tempFile + ".rtf";
+		}
+		else{
+			tempFile = func.getTempFilePath();
+			if (tempFile.contains(".rtf") == false)
+				tempFile = tempFile + ".rtf";
+		}
+		bp.pub.RTFEngine rtf = new bp.pub.RTFEngine(tempFile);
+
+		String[] paths;
+		String path;
+		try
+		{
+
+			///#region 生成单据
+			rtf.getHisEns().clear();
+			rtf.getEnsDataDtls().clear();
+			rtf.HisGEEntity = en;
+
+			//加入他的明细表.
+			ArrayList<Entities> al = new ArrayList<Entities>();
+			MapDtls mapdtls = mapData.getMapDtls();
+			mapData.getEnMap().setDtls(null);
+			for (MapDtl dtl : mapdtls.ToJavaList())
+			{
+				GEDtls dtls1 = new GEDtls(dtl.getNo());
+				mapData.getEnMap().AddDtl(dtls1, "RefPK");
+			}
+			al = mapData.GetDtlsDatasOfList(String.valueOf(pkval));
+
+			for (Entities ens : al)
+			{
+				rtf.AddDtlEns(ens);
+			}
+
+			//增加多附件数据
+			FrmAttachments aths = mapData.getFrmAttachments();
+			for (FrmAttachment athDesc : aths.ToJavaList())
+			{
+				FrmAttachmentDBs athDBs = new FrmAttachmentDBs();
+				if (athDBs.Retrieve(FrmAttachmentDBAttr.FK_FrmAttachment, athDesc.getMyPK(), FrmAttachmentDBAttr.RefPKVal, pkval, "RDT") == 0)
+				{
+					continue;
+				}
+
+				rtf.getEnsDataAths().put(athDesc.getNoOfObj(), athDBs);
+			}
+
+			paths = file.split("[_]", -1);
+			path = LocalDateTime.now().getYear() + "/" + WebUser.getDeptNo() + "/" + func.getMyPK() + "/";
+			String fileModelT = "rtf";
+			if (func.getTemplateFileModel().getValue() == 1)
+			{
+				fileModelT = "word";
+			}
+
+			String billUrl = "file@" + fileModelT + "@" + Glo.getCCFlowAppPath() + "DataUser/Bill/" + path + file;
+
+			if (func.getHisPrintFileType() == PrintFileType.PDF)
+			{
+				billUrl = billUrl.replace(".doc", ".pdf");
+			}
+			path = Glo.getFlowFileBill() + LocalDateTime.now().getYear() + "/" + WebUser.getDeptNo() + "/" + func.getMyPK() + "/";
+			if ((new File(path)).isDirectory() == false)
+			{
+				(new File(path)).mkdirs();
+			}
+
+			//用于扫描打印.
+			String qrUrl = SystemConfig.getHostURL() + "/WF/WorkOpt/PrintDocQRGuide.htm?MyPK=" + func.getMyPK();
+			rtf.MakeDoc(tempFile, path, file, qrUrl);
+
+			if (func.getHisPrintFileType() == PrintFileType.PDF)
+			{
+				String rtfPath = path + file;
+				String pdfPath = rtfPath.replace(".doc", ".pdf");
+				Word2PdfUtil.wordConvertPdfFile(rtfPath,pdfPath);
+				return  "file@pdf@"+pdfPath.substring(pdfPath.indexOf("DataUser"));
+			}
+
+			if (func.getPrintOpenModel() == PrintOpenModel.WebOffice)
+			{
+				return "err@【/WF/WebOffice/PrintOffice.htm】该文件没有重构好,您可以找到旧版本解决，或者自己开发。";
+			}
+			return billUrl;
+		}
+		catch (RuntimeException ex)
+		{
+			path = Glo.getFlowFileBill() + LocalDateTime.now().getYear() + "/" + WebUser.getDeptNo() + "/" + func.getMyPK() + "/";
+			String msgErr = "@" + String.format("生成单据失败，请让管理员检查目录设置") + "[" + Glo.getFlowFileBill() + "]。err@" + ex.getMessage() + " @File=" + file + " @Path:" + path;
+			return "err@<font color=red>" + msgErr + "</font>" + ex.getMessage();
+		}
+	}
 	public final String PrintDoc_ChapterFormDoneIt(Node nd, long workID, long pkval, String formID, FrmPrintTemplate func, Work wk, MapData mapData) throws Exception {
 		String billInfo = "";
 		String file = LocalDateTime.now().getYear() + "_" + WebUser.getDeptNo() + "_" + func.getMyPK() + "_" + getWorkID() + ".doc";
-		String tempFile = func.getTempFilePath();
-		if (tempFile.contains(".rtf") == false)
+		String atPara = DBAccess.RunSQLReturnString("SELECT TempalteFile FROM Sys_FrmPrintTemplate WHERE MyPK='" + func.getMyPK() + "'");
+		AtPara ap = new AtPara(atPara);
+		String tempFile = ap.GetValStrByKey("FileName");
+		if ( DataType.IsNullOrEmpty(tempFile) != true)
 		{
-			tempFile = tempFile + ".rtf";
+			if (tempFile.contains(".rtf") == false)
+				tempFile = tempFile + ".rtf";
+		}
+		else{
+			tempFile = func.getTempFilePath();
+			if (tempFile.contains(".rtf") == false)
+				tempFile = tempFile + ".rtf";
 		}
 		bp.pub.RTFEngine rtf = new bp.pub.RTFEngine(tempFile);
 		String rtfStr = rtf._rtfStr;
@@ -758,7 +1016,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		try
 		{
 
-				///#region 生成单据
+			///#region 生成单据
 			rtf.getHisEns().clear();
 			rtf.getEnsDataDtls().clear();
 			if (DataType.IsNullOrEmpty(func.getFrmID()) == false)
@@ -902,10 +1160,10 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			String qrUrl = SystemConfig.getHostURL() + "WF/WorkOpt/PrintDocQRGuide.htm?MyPK=" + func.getMyPK();
 			rtf.MakeDoc(tempFile, path, file, qrUrl);
 
-				///#endregion
+			///#endregion
 
 
-				///#region 转化成pdf.
+			///#region 转化成pdf.
 			if (func.getHisPrintFileType() == PrintFileType.PDF)
 			{
 				String rtfPath = path + file;
@@ -920,7 +1178,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				}
 			}
 
-				///#endregion
+			///#endregion
 
 			//在线WebOffice打开
 			if (func.getPrintOpenModel() == PrintOpenModel.WebOffice)
@@ -945,7 +1203,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 @param formID
 	 @param func
 	 @return
-	*/
+	 */
 	public final String PrintDoc_WpsWord(Node nd, long workID, long fid, String formID, FrmPrintTemplate func) throws Exception {
 		DataSet ds = new DataSet();
 		DataTable dt = func.ToDataTableField("Sys_FrmPrintTemplate");
@@ -1055,8 +1313,8 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		int idx = 0;
 		for (GroupField gf : gfs.ToJavaList())
 		{
-		   if (gf.GetValIntByKey("ParentOID") == parentID)
-		   {
+			if (gf.GetValIntByKey("ParentOID") == parentID)
+			{
 
 				if (hidegroup.contains(gf.getOID() + ",") == false)
 				{
@@ -1091,7 +1349,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 						row_end = rtfStr.substring(pos_rowKey).indexOf("\\par") + 6;
 						if (row_start != -1 && row_end != -1)
 						{
-						rtfStr = rtfStr.substring(0, row_start) + rtfStr.substring(pos_rowKey).substring(row_end);
+							rtfStr = rtfStr.substring(0, row_start) + rtfStr.substring(pos_rowKey).substring(row_end);
 						}
 					}
 					else
@@ -1108,7 +1366,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				{
 
 				}
-		   }
+			}
 		}
 		return rtfStr;
 	}
@@ -1146,7 +1404,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 执行挂起
 
 	 @return
-	*/
+	 */
 	public final String Hungup_Save() throws Exception {
 		int delayWay = this.GetRequestValInt("DelayWay");
 		String strRelDate = this.GetRequestVal("RelDate");
@@ -1179,7 +1437,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 	/**
 	 构造函数
-	*/
+	 */
 	public WF_WorkOpt()
 	{
 	}
@@ -1187,7 +1445,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 打包下载
 
 	 @return
-	*/
+	 */
 	public final String Packup_Init()
 	{
 		try
@@ -1198,6 +1456,10 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			if (DataType.IsNullOrEmpty(sourceType) == false && sourceType.equals("Bill"))
 			{
 				return MakeForm2Html.MakeBillToPDF(this.GetRequestVal("FrmID"), this.getWorkID(), null, null, basePath);
+			}
+			if (DataType.IsNullOrEmpty(sourceType) == false && sourceType.equals("EntityNoName"))
+			{
+				return MakeForm2Html.MakeEntityNoNameToPDF(this.GetRequestVal("FrmID"), this.getNo(), null, null, basePath);
 			}
 			int nodeID = this.getNodeID();
 			if (this.getNodeID() == 0)
@@ -1236,7 +1498,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			String workIds = this.GetRequestVal("workids");
 			String flowNo = this.GetRequestVal("FlowNo");
 
-      return MakeForm2Html.MakeBatchPDFZip(workIds,flowNo);
+			return MakeForm2Html.MakeBatchPDFZip(workIds,flowNo);
 
 
 		}
@@ -1273,7 +1535,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 扫描二维码获得文件.
 
 	 @return
-	*/
+	 */
 	public final String PrintDocQRGuide_Init()
 	{
 		try
@@ -1299,7 +1561,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 选择表单,发起前置导航.
 
 	 @return
-	*/
+	 */
 	public final String StartGuideFrms_Init() throws Exception {
 		String sql = "SELECT No,Name From Sys_MapData A,WF_FrmNode B WHERE A.No=B.FK_Frm AND B.FK_Node=" + SystemConfig.getAppCenterDBVarStr() + "FK_Node AND FrmEnableRole=" + FrmEnableRole.WhenHaveFrmPara.getValue();
 		Paras ps = new Paras();
@@ -1315,12 +1577,12 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	}
 
 
-		///#region 公文处理.
+	///#region 公文处理.
 	/**
 	 直接下载
 
 	 @return
-	*/
+	 */
 	public final String DocWord_OpenByHttp() throws Exception {
 		String DocName = this.GetRequestVal("DocName"); //获取上传的公文模板名称
 		//生成文件.
@@ -1336,7 +1598,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 重置公文文件.
 
 	 @return
-	*/
+	 */
 	public final String DocWord_ResetFile() throws Exception {
 		Flow fl = new Flow(this.getFlowNo());
 		String sql = "UPDATE " + fl.getPTable() + " SET DocWordFile=NULL WHERE OID=" + this.getWorkID();
@@ -1347,7 +1609,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 生成文件模版
 
 	 @return
-	*/
+	 */
 	public final String DocWord_Init() throws Exception {
 		BtnLab lab = new BtnLab(this.getNodeID());
 		if (lab.getOfficeBtnEnableInt() == 0)
@@ -1393,7 +1655,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 上传
 
 	 @return
-	*/
+	 */
 	public final String DocWord_Upload() throws Exception {
 
 		String path = SystemConfig.getPathOfTemp() + DBAccess.GenerGUID() + ".docx";
@@ -1429,7 +1691,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 选择一个模版
 
 	 @return
-	*/
+	 */
 	public final String DocWordSelectDocTemp_Imp() throws Exception {
 		Node node = new Node(this.getNodeID());
 		if (node.getItIsStartNode() == false)
@@ -1449,10 +1711,10 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		return "模板导入成功.";
 	}
 
-		///#endregion
+	///#endregion
 
 
-		///#region 通用人员选择器.
+	///#region 通用人员选择器.
 	public final String AccepterOfGener_Init() throws Exception {
 		SelectAccpers ens = AccepterOfGener_Init_Ext();
 		return ens.ToJson("dt");
@@ -1466,7 +1728,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 通用人员选择器Init
 
 	 @return
-	*/
+	 */
 	public final SelectAccpers AccepterOfGener_Init_Ext() throws Exception {
 		/* 获得上一次发送的人员列表. */
 		int toNodeID = this.GetRequestValInt("ToNode");
@@ -1491,14 +1753,14 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				ps.Add("NDTo", toNodeID);
 				ps.Add("EmpFrom", WebUser.getNo(), false);
 			}
-			else if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+			else if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 			{
 				ps.SQL = "SELECT * FROM (SELECT  Tag,EmpTo,WorkID FROM " + trackTable + " A WHERE A.EmpFrom=" + SystemConfig.getAppCenterDBVarStr() + "EmpFrom AND A.NDFrom=" + SystemConfig.getAppCenterDBVarStr() + "NDFrom AND A.NDTo=" + SystemConfig.getAppCenterDBVarStr() + "NDTo AND (ActionType=0 OR ActionType=1) AND EmpFrom=" + SystemConfig.getAppCenterDBVarStr() + "EmpFrom ORDER BY WorkID DESC ) WHERE ROWNUM =1";
 				ps.Add("EmpFrom", WebUser.getNo(), false);
 				ps.Add("NDFrom", this.getNodeID());
 				ps.Add("NDTo", toNodeID);
 			}
-			else if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
+			else if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 			{
 				ps.SQL = "SELECT Tag,EmpTo FROM " + trackTable + " A WHERE A.NDFrom=" + SystemConfig.getAppCenterDBVarStr() + "NDFrom AND A.NDTo=" + SystemConfig.getAppCenterDBVarStr() + "NDTo AND (ActionType=0 OR ActionType=1) AND EmpFrom=" + SystemConfig.getAppCenterDBVarStr() + "EmpFrom ORDER BY WorkID  DESC limit 1,1 ";
 				ps.Add("NDFrom", this.getNodeID());
@@ -1612,7 +1874,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 增加接收人.
 
 	 @return
-	*/
+	 */
 	public final String AccepterOfGener_AddEmps()
 	{
 		try
@@ -1644,7 +1906,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 执行发送.
 
 	 @return
-	*/
+	 */
 	public final String AccepterOfGener_Send()
 	{
 		try
@@ -1680,7 +1942,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			String strs = objs.ToMsgOfHtml();
 			strs = strs.replace("@", "<br>@");
 
-				///#region 处理发送后转向.
+			///#region 处理发送后转向.
 			//当前节点.
 			Node currNode = new Node(this.getNodeID());
 			/*处理转向问题.*/
@@ -1705,6 +1967,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					myurl = myurl.replace("@WebUser.No", WebUser.getNo());
 					myurl = myurl.replace("@WebUser.Name", WebUser.getName());
 					myurl = myurl.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
+					myurl = myurl.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 
 					if (myurl.contains("@"))
 					{
@@ -1727,6 +1990,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					strs = strs.replace("@WebUser.No", WebUser.getNo());
 					strs = strs.replace("@WebUser.Name", WebUser.getName());
 					strs = strs.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
+					strs = strs.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 					return strs;
 			}
 		}
@@ -1737,7 +2001,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		}
 	}
 
-		///#endregion
+	///#endregion
 
 	// 查询select集合
 	public final String AccepterOfGener_SelectEmps() throws Exception {
@@ -1745,7 +2009,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		String emp = this.GetRequestVal("TB_Emps");
 
 
-			///#region 保障查询语句的安全.
+		///#region 保障查询语句的安全.
 		emp = emp.toLowerCase();
 		emp = emp.replace("'", "");
 		emp = emp.replace("&", "&amp");
@@ -1755,7 +2019,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		emp = emp.replace("update", "");
 		emp = emp.replace("insert", "");
 
-			///#endregion 保障查询语句的安全.
+		///#endregion 保障查询语句的安全.
 
 		boolean isPinYin = DBAccess.IsExitsTableCol("Port_Emp", "PinYin");
 		if (isPinYin == true)
@@ -1794,11 +2058,11 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 						sql = "SELECT TOP 12 a.No,a.Name +'/'+b.Name as Name FROM Port_Emp a,Port_Dept b  WHERE  (a.FK_Dept=b.getNo()) and (a.No like '%" + emp + "%' OR a.NAME  LIKE '%" + emp + "%'  OR a.PinYin LIKE '%," + emp.toLowerCase() + "%') ";
 					}
 				}
-				if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+				if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 				{
 					sql = "SELECT a.No,a.Name || '/' || b.name as Name FROM Port_Emp a,Port_Dept b  WHERE  (a.fk_dept=b.no) and (a.No like '%" + emp + "%' OR a.NAME  LIKE '%" + emp + "%'  OR a.PinYin LIKE '%," + emp.toLowerCase() + "%') AND rownum<=12 ";
 				}
-				if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.UX)
+				if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.UX || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 				{
 					sql = "SELECT a.No,CONCAT(a.Name,'/',b.name) as Name FROM Port_Emp a,Port_Dept b  WHERE  (a.fk_dept=b.no) and (a.No like '%" + emp + "%' OR a.NAME  LIKE '%" + emp + "%'  OR a.PinYin LIKE '%," + emp.toLowerCase() + "%') LIMIT 12";
 				}
@@ -1817,11 +2081,11 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 						sql = "SELECT TOP 12 a.No,a.Name +'/'+b.name as Name FROM Port_Emp a,Port_Dept b  WHERE  (a.fk_dept=b.no) and (a.No like '%" + emp + "%' OR a.NAME  LIKE '%" + emp + "%'  OR  a.PinYin LIKE '%," + emp.toLowerCase() + "%')";
 					}
 				}
-				if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+				if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 				{
 					sql = "SELECT a.No,a.Name || '/' || b.name as Name FROM Port_Emp a,Port_Dept b  WHERE  (a.fk_dept=b.no) and ( a.No like '%" + emp + "%' OR a.NAME  LIKE '%" + emp + "%'  OR  a.PinYin LIKE '%," + emp.toLowerCase() + "%') AND rownum<=12 ";
 				}
-				if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.UX)
+				if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.UX || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 				{
 					if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
 					{
@@ -1848,11 +2112,11 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					sql = "SELECT TOP 12 a.No,a.Name +'/'+b.Name as Name FROM Port_Emp a,Port_Dept b  WHERE  (a.fk_dept=b.no) and (a.No like '%" + emp + "%' OR a.NAME  LIKE '%" + emp + "%')";
 				}
 			}
-			if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+			if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 			{
 				sql = "SELECT a.No,a.Name || '/' || b.name as Name FROM Port_Emp a,Port_Dept b  WHERE  (a.fk_dept=b.no) and (a.No like '%" + emp + "%' OR a.NAME  LIKE '%" + emp + "%') and rownum<=12 ";
 			}
-			if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.UX)
+			if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.UX || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 			{
 				//@lyc
 				if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
@@ -1876,7 +2140,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 获取本组织之外的联络人员
 
 	 @return
-	*/
+	 */
 	public final String AccepterOfOfficer_Init()
 	{
 		Paras paras = new Paras();
@@ -1902,12 +2166,12 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		return bp.tools.Json.ToJson(dt);
 	}
 
-		///#region 会签.
+	///#region 会签.
 	/**
 	 会签
 
 	 @return
-	*/
+	 */
 	public final String HuiQian_Init() throws Exception {
 
 		DataSet ds = Dev2Interface.Node_HuiQian_Init(this.getWorkID());
@@ -1917,7 +2181,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 移除
 
 	 @return
-	*/
+	 */
 	public final String HuiQian_Delete() throws Exception {
 		Dev2Interface.Node_HuiQian_Delete(this.getWorkID(), this.GetRequestVal("FK_Emp"));
 		return HuiQian_Init();
@@ -1926,15 +2190,15 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 增加审核人员
 
 	 @return
-	*/
+	 */
 	public final String HuiQian_AddEmps() throws Exception {
 		return Dev2Interface.Node_HuiQian_AddEmps(this.getWorkID(), this.GetRequestVal("HuiQianType"), this.GetRequestVal("AddEmps"));
 	}
 
-		///#endregion
+	///#endregion
 
 
-		///#region 与会签相关的.
+	///#region 与会签相关的.
 	// 查询select集合
 	public final String HuiQian_SelectEmps() throws Exception {
 		return AccepterOfGener_SelectEmps();
@@ -1943,7 +2207,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 增加主持人
 
 	 @return
-	*/
+	 */
 	public final String HuiQian_AddLeader() throws Exception {
 		return Dev2Interface.Node_HuiQian_AddLeader(this.getWorkID());
 	}
@@ -1951,21 +2215,21 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 保存并关闭
 
 	 @return
-	*/
+	 */
 	public final String HuiQian_SaveAndClose() throws Exception {
 		return Dev2Interface.Node_HuiQianDone(this.getWorkID(), this.getToNodeID());
 
 	}
 
-		///#endregion
+	///#endregion
 
 
-		///#region 审核组件.
+	///#region 审核组件.
 	/**
 	 校验密码
 
 	 @return
-	*/
+	 */
 	public final String WorkCheck_CheckPass() throws Exception {
 		String sPass = this.GetRequestVal("SPass");
 		bp.wf.port.WFEmp emp = new bp.wf.port.WFEmp(WebUser.getNo());
@@ -1979,7 +2243,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 修改密码
 
 	 @return
-	*/
+	 */
 	public final String WorkCheck_ChangePass() throws Exception {
 		String sPass = this.GetRequestVal("SPass");
 		String sPass1 = this.GetRequestVal("SPass1");
@@ -2004,7 +2268,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 初始化审核组件数据.
 
 	 @return
-	*/
+	 */
 	public final String WorkCheck_Init() throws Exception {
 		if (WebUser.getNo() == null)
 		{
@@ -2028,7 +2292,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		int nodeID = this.getNodeID();
 		if(nodeID == 0)
 			nodeID= gwf.getNodeID();
-			///#region 定义变量.
+		///#region 定义变量.
 
 		//查询审核意见的表名
 		String trackTable = "ND" + Integer.parseInt(this.getFlowNo()) + "Track";
@@ -2076,7 +2340,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 		//审核意见存储集合
 		DataTable tkDt = new DataTable("Tracks");
-		tkDt.Columns.Add("MyPk", String.class);
+		tkDt.Columns.Add("MyPK", String.class);
 		tkDt.Columns.Add("NodeID", Integer.class);
 		tkDt.Columns.Add("NodeName", String.class);
 		tkDt.Columns.Add("Msg", String.class);
@@ -2151,7 +2415,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		 * 12 为芒果增加一个非正常完成状态.
 		 * */
 		String checkerPassed = ",";
-		if (gwf.getWFState() != WFState.Complete && gwf.getWFState().getValue() != 12)
+		if (gwf.getIsOver()==false)
 		{
 			Paras ps = new Paras();
 			ps.SQL = "SELECT FK_Emp FROM WF_GenerWorkerlist WHERE WorkID=" + SystemConfig.getAppCenterDBVarStr() + "WorkID AND IsPass=1 AND FK_Node=" + SystemConfig.getAppCenterDBVarStr() + "FK_Node Order By RDT,CDT";
@@ -2165,10 +2429,10 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		}
 
 
-			///#endregion 定义变量.
+		///#endregion 定义变量.
 
 
-			///#region 判断是否显示 - 历史审核信息显示
+		///#region 判断是否显示 - 历史审核信息显示
 		boolean isDoc = false;
 		Tracks tks = null;
 		if (wcDesc.getFWCListEnable() == true)
@@ -2210,14 +2474,14 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				}
 
 
-					///#region 多人处理（协作，会签，队列）
+				///#region 多人处理（协作，会签，队列）
 				//如果是多人处理，流程未运行完成，就让其显示已经审核过的意见.
-				if (tk.getNDFrom() == this.getNodeID() && checkerPassed.contains("," + tk.getEmpFrom()  + ",") == false && (gwf.getWFState() != WFState.Complete && gwf.getWFState().getValue() != 12))
+				if (tk.getNDFrom() == this.getNodeID() && checkerPassed.contains("," + tk.getEmpFrom()  + ",") == false && (gwf.getIsOver()==false  && gwf.getWFState().getValue() != 12))
 				{
 					continue;
 				}
 
-				if (gwf.getNodeID() == tk.getNDFrom() && checkerPassed.contains("," + tk.getEmpFrom()  + ",") == false && (gwf.getWFState() != WFState.Complete && gwf.getWFState().getValue() != 12))
+				if (gwf.getNodeID() == tk.getNDFrom() && checkerPassed.contains("," + tk.getEmpFrom()  + ",") == false && (gwf.getIsOver()==false && gwf.getWFState().getValue() != 12))
 				{
 					continue;
 				}
@@ -2231,7 +2495,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
  */
 
 
-					///#endregion 多人处理（协作，会签，队列）
+				///#endregion 多人处理（协作，会签，队列）
 				//为false可能为子流程数据
 				if (String.valueOf(tk.getNDFrom()).startsWith(Integer.parseInt(this.getFlowNo()) + "") == true)
 				{
@@ -2244,7 +2508,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					}
 				}
 				row = tkDt.NewRow();
-				row.setValue("MyPk", tk.getMyPK());
+				row.setValue("MyPK", tk.getMyPK());
 				row.setValue("NodeID", tk.getNDFrom());
 				row.setValue("NodeName", tk.getNDFromT());
 				bp.en.Entity tempVar2 = fwcs.GetEntityByKey(tk.getNDFrom());
@@ -2277,7 +2541,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 						}
 					}
 
-					if (isLast && isDoc == false && gwf.getWFState() != WFState.Complete)
+					if (isLast && isDoc == false && gwf.getIsOver()==false)
 					{
 						isExitTb_doc = false;
 						row.setValue("IsDoc", true);
@@ -2348,7 +2612,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				tkDt.Rows.add(row);
 
 
-					///#region //审核组件附件数据
+				///#region //审核组件附件数据
 				athDBs = new FrmAttachmentDBs();
 				QueryObject obj_Ath = new QueryObject(athDBs);
 				obj_Ath.AddWhere(FrmAttachmentDBAttr.FK_FrmAttachment, "ND" + tk.getNDFrom() + "_FrmWorkCheck");
@@ -2372,10 +2636,10 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					athDt.Rows.add(row);
 				}
 
-					///#endregion
+				///#endregion
 
 
-					///#region //子流程的审核组件数据
+				///#region //子流程的审核组件数据
 				if (tk.getFID() != 0 && tk.getHisActionType() == ActionType.StartChildenFlow && tkDt.Select("ParentNode=" + tk.getNDFrom()).length == 0)
 				{
 					String[] paras = tk.getTag().split("[@]", -1);
@@ -2460,15 +2724,15 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					}
 				}
 
-					///#endregion
+				///#endregion
 
 			}
 		}
 
-			///#endregion 判断是否显示 - 历史审核信息显示
+		///#endregion 判断是否显示 - 历史审核信息显示
 
 
-			///#region 审核意见默认填写
+		///#region 审核意见默认填写
 
 		//首先判断当前是否有此意见? 如果是退回的该信息已经存在了.
 		boolean isHaveMyInfo = false;
@@ -2595,15 +2859,15 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			}
 		}
 
-			///#endregion
+		///#endregion
 
 
-			///#region 显示有审核组件，但还未审核的节点. 包括退回后的.
+		///#region 显示有审核组件，但还未审核的节点. 包括退回后的.
 		if (tks == null)
 		{
 			tks = wc.getHisWorkChecks();
 		}
-		if(gwf.getWFState()!=WFState.Complete && wcDesc.getFWCIsShowTruck() == true){
+		if(gwf.getWFState()!=WFState.CompleteEnd && gwf.getWFState()!=WFState.CompleteByNode && wcDesc.getFWCIsShowTruck() == true){
 			WF_WorkOpt_OneWork oneWork = new WF_WorkOpt_OneWork();
 			String nodeIDs = oneWork.GetFutureNodeNotContainsEmps();
 			for (NodeWorkCheck item : fwcs.ToJavaList())
@@ -2650,7 +2914,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 		}
 
-			///#endregion 增加空白.
+		///#endregion 增加空白.
 
 		ds.Tables.add(tkDt);
 
@@ -2679,7 +2943,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 初始化审核组件数据.
 
 	 @return
-	*/
+	 */
 	public final String WorkCheck_Init2019() throws Exception {
 		if (WebUser.getNo() == null)
 		{
@@ -2692,7 +2956,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			gwf.Retrieve();
 		}
 
-			///#region 定义变量.
+		///#region 定义变量.
 		String trackTable = "ND" + Integer.parseInt(this.getFlowNo()) + "Track";
 		int nodeID = this.getNodeID();
 		if(nodeID == 0)
@@ -2730,7 +2994,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 		//审核意见的存储集合
 		DataTable tkDt = new DataTable("Tracks");
-		tkDt.Columns.Add("MyPk", String.class);
+		tkDt.Columns.Add("MyPK", String.class);
 		tkDt.Columns.Add("NodeID", Integer.class);
 		tkDt.Columns.Add("NodeName", String.class);
 		tkDt.Columns.Add("Msg", String.class);
@@ -2814,7 +3078,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		 * 12 为芒果增加一个非正常完成状态.
 		 * */
 		String checkerPassed = ",";
-		if (gwf.getWFState() != WFState.Complete && gwf.getWFState().getValue() != 12)
+		if (gwf.getIsOver()==false  && gwf.getWFState().getValue() != 12)
 		{
 			//Paras ps = new Paras();
 			//ps.SQL = "SELECT FK_Emp FROM WF_GenerWorkerlist WHERE WorkID=" + SystemConfig.getAppCenterDBVarStr() + "WorkID AND IsPass=1 AND FK_Node=" + SystemConfig.getAppCenterDBVarStr() + "FK_Node  Order By RDT,CDT";
@@ -2830,9 +3094,9 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		}
 
 		Tracks tracks = new Tracks();
-			///#endregion 定义变量.
+		///#endregion 定义变量.
 
-			///#region 判断是否显示 - 历史审核信息显示
+		///#region 判断是否显示 - 历史审核信息显示
 		boolean isDoc = false;
 		if (wcDesc.getFWCListEnable() == true)
 		{
@@ -2859,6 +3123,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					case Forward:
 					case StartChildenFlow:
 					case ForwardHL:
+					case SubThreadForward:
 						if (nodes.contains(tk.getNDFrom() + ",") == false)
 						{
 							nodes += tk.getNDFrom() + ",";
@@ -2944,7 +3209,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					}
 				}
 				//如果是多人处理，就让其显示已经审核过的意见.
-				//if (tk.getNDFrom() == this.getNodeID()&& checkerPassed.IndexOf("," + tk.getEmpFrom()  + ",") < 0 && (gwf.WFState != WFState.Complete && (int)gwf.WFState != 12))
+				//if (tk.getNDFrom() == this.getNodeID()&& checkerPassed.IndexOf("," + tk.getEmpFrom()  + ",") < 0 && (gwf.WFState != WFState.CompleteEnd && (int)gwf.WFState != 12))
 				//    continue;
 
 				bp.en.Entity tempVar = fwcs.GetEntityByKey(tk.getNDFrom());
@@ -2960,9 +3225,9 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					case Forward:
 					case ForwardAskfor:
 					case Start:
-					//case UnSend:
+						//case UnSend:
 					case ForwardFL:
-					//case ForwardHL:
+						//case ForwardHL:
 					case SubThreadForward:
 					case TeampUp:
 					case Return:
@@ -2972,7 +3237,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					case Skip:
 					case Order:
 						row = tkDt.NewRow();
-						row.setValue("MyPk", tk.getMyPK());
+						row.setValue("MyPK", tk.getMyPK());
 						row.setValue("NodeID", tk.getNDFrom());
 						row.setValue("NodeName", tk.getNDFromT());
 						// zhoupeng 增加了判断，在会签的时候最后会签人发送前不能填写意见.
@@ -3045,7 +3310,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 						tkDt.Rows.add(row);
 
 
-							///#region 审核组件附件数据
+						///#region 审核组件附件数据
 
 						//athDBs = new FrmAttachmentDBs();
 						//QueryObject obj_Ath = new QueryObject(athDBs);
@@ -3070,10 +3335,10 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 						//    athDt.Rows.add(row);
 						//}
 
-							///#endregion
+						///#endregion
 
 
-							///#region //子流程的审核组件数据
+						///#region //子流程的审核组件数据
 						if (tk.getFID() != 0 && tk.getHisActionType() == ActionType.StartChildenFlow && tkDt.Select("ParentNode=" + tk.getNDFrom()).length == 0)
 						{
 							String[] paras = tk.getTag().split("[@]", -1);
@@ -3160,7 +3425,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 							}
 						}
 
-							///#endregion
+						///#endregion
 						break;
 					default:
 						break;
@@ -3168,10 +3433,10 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			}
 		}
 
-			///#endregion 判断是否显示 - 历史审核信息显示
+		///#endregion 判断是否显示 - 历史审核信息显示
 
 
-			///#region 审核意见默认填写
+		///#region 审核意见默认填写
 
 		//首先判断当前是否有此意见? 如果是退回的该信息已经存在了.
 		boolean isHaveMyInfo = false;
@@ -3308,10 +3573,10 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			}
 		}
 
-			///#endregion
+		///#endregion
 
 
-			///#region 显示有审核组件，但还未审核的节点. 包括退回后的.
+		///#region 显示有审核组件，但还未审核的节点. 包括退回后的.
 		if (tks == null)
 		{
 			tks = wc.getHisWorkChecks();
@@ -3364,7 +3629,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		}
 
 
-			///#endregion 增加空白.
+		///#endregion 增加空白.
 
 		ds.Tables.add(tkDt);
 
@@ -3391,8 +3656,9 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		return str;
 	}
 	public final String WorkTrack_Init() throws Exception {
-		if (DataType.IsNullOrEmpty(WebUser.getNo()) == true)
+		if (DataType.IsNullOrEmpty(WebUser.getNo()))
 			return "err@登录信息丢失,请重新登录.";
+
 		DataSet ds = new DataSet();
 		//流程实例信息
 		GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
@@ -3406,12 +3672,10 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		//当前节点的审核组件
 		NodeWorkCheck wcDesc = new NodeWorkCheck(curNodeID);
 		ds.Tables.add(wcDesc.ToDataTableField("WF_FrmWorkCheck"));
-
-
 		//已经运行过的节点
 		String runNodes = "";
-		if(gwf.getWFState() != WFState.Complete){
-			String sql="SELECT DISTINCT(FK_Node) From(SELECT FK_Node From WF_GenerWorkerList WHERE WorkID="+this.getWorkID()+"  ORDER BY RDT) A";
+		if(gwf.getIsOver()==false){
+			String sql="SELECT DISTINCT(FK_Node) From(SELECT FK_Node From WF_GenerWorkerList WHERE WorkID="+this.getWorkID()+") A";
 			DataTable dt = DBAccess.RunSQLReturnTable(sql);
 			for(DataRow dr : dt.Rows){
 				runNodes+=dr.getValue(0).toString()+",";
@@ -3439,7 +3703,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		 * 用于处理在审核列表中屏蔽临时的保存的审核信息.
 		 * */
 		String checkerPassed = ",";
-		if (gwf.getWFState() != WFState.Complete && gwf.getWFState().getValue() != 12)
+		if (gwf.getIsOver()==false)
 		{
 			Paras ps = new Paras();
 			ps.SQL = "SELECT FK_Emp FROM WF_GenerWorkerlist WHERE WorkID=" + SystemConfig.getAppCenterDBVarStr() + "WorkID AND IsPass=1 AND FK_Node=" + SystemConfig.getAppCenterDBVarStr() + "FK_Node Order By RDT,CDT";
@@ -3456,15 +3720,14 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		DataRow row = null;
 		DataTable dt = null;
 
-
 		//审核意见的存储集合
 		DataTable tkDt = new DataTable("Tracks");
-		tkDt.Columns.Add("MyPk", String.class);
+		tkDt.Columns.Add("MyPK", String.class);
 		tkDt.Columns.Add("NodeID", Integer.class);
 		//从节点来
-		tkDt.Columns.Add("NDFrom", String.class);
+		tkDt.Columns.Add("NDFrom", Integer.class);
 		//到某节点
-		tkDt.Columns.Add("NDTo", String.class);
+		tkDt.Columns.Add("NDTo", Integer.class);
 		tkDt.Columns.Add("NodeName", String.class);
 		tkDt.Columns.Add("Msg", String.class);
 		tkDt.Columns.Add("EmpFrom", String.class);
@@ -3482,6 +3745,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		tkDt.Columns.Add("SigantureEnabel", Integer.class); //签名方式
 		tkDt.Columns.Add("FWCAth", Integer.class); //签名方式
 		tkDt.Columns.Add("Exer", String.class); //执行人
+		tkDt.Columns.Add("Step", Integer.class);	// 步骤
 		//流程附件.
 		DataTable athDt = new DataTable("Aths");
 		athDt.Columns.Add("NodeID", Integer.class);
@@ -3516,19 +3780,18 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			wc = new WorkCheck(this.getFlowNo(), this.getNodeID(), this.getWorkID(), 0,wcDesc.GetValIntByKey("FWCTimeModel",0));
 
 		//获取运行过的所有历史审核信息
-		String nodes = "";
+		StringBuilder nodes = new StringBuilder();
 		Tracks tks = wc.getHisWorkChecks();
 		Tracks tracks = new Tracks();
 		for (Track tk : tks.ToJavaList()) {
-			if(tk.getHisActionType()!=ActionType.WorkCheck && tk.getHisActionType()!=ActionType.AutoWorkCheck)
+			ActionType actionType = tk.getHisActionType();
+			if(actionType != ActionType.WorkCheck && actionType != ActionType.AutoWorkCheck)
 				tracks.add(tk);
-
-			if (tk.getHisActionType() == ActionType.FlowBBS)
+			if (actionType == ActionType.FlowBBS)
 				continue;
-
-			if (wcDesc.getFWCMsgShow() == 1 && tk.getEmpFrom().equals(WebUser.getNo()) == false)
+			if (wcDesc.getFWCMsgShow() == 1 && !tk.getEmpFrom().equals(WebUser.getNo()))
 				continue;
-			switch (tk.getHisActionType()) {
+			switch (actionType) {
 				case WorkCheck:
 				case AutoWorkCheck:
 				case Forward:
@@ -3537,21 +3800,22 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				case Return:
 				case ReturnAndBackWay:
 				case CC:
-					if(tk.getHisActionType() == ActionType.CC && tk.getNDFrom()!=tk.getNDTo()){
-						if (nodes.contains(tk.getNDTo() + ",") == false)
-							nodes += tk.getNDTo() + ",";
+				case Skip:
+					if(actionType == ActionType.CC && tk.getNDFrom()!=tk.getNDTo()){
+						if (!nodes.toString().contains(tk.getNDTo() + ","))
+							nodes.append(tk.getNDTo()).append(",");
 					}
-					if (nodes.contains(tk.getNDFrom() + ",") == false)
-						nodes += tk.getNDFrom() + ",";
+					if (!nodes.toString().contains(tk.getNDFrom() + ","))
+						nodes.append(tk.getNDFrom()).append(",");
 					break;
-				default:
-					continue;
 			}
 		}
 
 		int trackIdx = 0;
+		String curTrackEmpNos =",";
 		for (Track tk : tracks.ToJavaList())
 		{
+			ActionType actionType = tk.getHisActionType();
 			//倒叙
 			if(wc.FWCTimeModel == 0){
 				if((trackIdx-1)>=0){
@@ -3561,7 +3825,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 						continue;
 					}
 				}
-			}else{
+			} else {
 				if(tracks.size()>(trackIdx+1)){
 					Track track = (Track)tracks.get(trackIdx+1) ;
 					if(track.getHisActionType()==ActionType.UnSend){
@@ -3572,23 +3836,22 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			}
 
 			trackIdx++;
-			if (nodes.contains(tk.getNDFrom() + ",") == false)
+			if (!nodes.toString().contains(tk.getNDFrom() + ","))
 				continue;
-
 			//退回
-			if (tk.getHisActionType() == ActionType.Return || tk.getHisActionType() == ActionType.ReturnAndBackWay)
-			{
-				//0.不显示退回意见
-				if (wcDesc.getFWCIsShowReturnMsg() == 0)
-					continue;
-				//1.退回到的节点显示
-				//zsy5.23修改为无论任何节点都正常展示
-				if (wcDesc.getFWCIsShowReturnMsg() == 1 && tk.getNDTo() != this.getNodeID())
-					continue;
-			}
+//			if (actionType == ActionType.Return || actionType == ActionType.ReturnAndBackWay)
+//			{
+//				//0.不显示退回意见
+//				if (wcDesc.getFWCIsShowReturnMsg() == 0)
+//					continue;
+//				//1.退回到的节点显示
+//				//zsy5.23修改为无论任何节点都正常展示
+//				if (wcDesc.getFWCIsShowReturnMsg() == 1 && tk.getNDTo() != this.getNodeID())
+//					continue;
+//			}
 
 			// 如果是当前的节点.当前人员可以处理, 已经审批通过的人员.
-			if (tk.getHisActionType() !=ActionType.Shift&&tk.getNDFrom() == this.getNodeID() && isCanDo == true && tk.getEmpFrom() .equals(WebUser.getNo()) == false && checkerPassed.contains("," + tk.getEmpFrom()  + ",") == false)
+			if (actionType !=ActionType.Shift && tk.getNDFrom() == this.getNodeID() && isCanDo == true && tk.getEmpFrom() .equals(WebUser.getNo()) == false && checkerPassed.contains("," + tk.getEmpFrom()  + ",") == false)
 				continue;
 
 			if (tk.getNDFrom() == this.getNodeID() && gwf.getHuiQianTaskSta() != HuiQianTaskSta.None)
@@ -3598,12 +3861,13 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					continue;
 			}
 
-            //手动抄送也需要展示track信息
+			//手动抄送也需要展示track信息
 //			if(tk.getHisActionType() == ActionType.CC && tk.getNDFrom()==tk.getNDTo())
 //				continue;
 			//历史审核信息现在存放在流程前进的节点中
-			switch (tk.getHisActionType())
+			switch (actionType)
 			{
+				case AutoWorkCheck:
 				case Forward:
 				case ForwardAskfor:
 				case Start:
@@ -3618,8 +3882,10 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				case CC:
 				case Skip:
 				case Shift:
+					if(tk.getNDFrom() == curNodeID && actionType != ActionType.Return && actionType != ActionType.ReturnAndBackWay)
+						curTrackEmpNos += tk.getEmpTo()+",";
 					row = tkDt.NewRow();
-					row.setValue("MyPk", tk.getMyPK());
+					row.setValue("MyPK", tk.getMyPK());
 					row.setValue("NDFrom",tk.getNDFrom());
 					row.setValue("NDTo",tk.getNDTo());
 					if(tk.getHisActionType() == ActionType.CC){
@@ -3637,7 +3903,6 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 						row.setValue("EmpTo", tk.getEmpTo() );
 						row.setValue("EmpToT", tk.getEmpToT() );
 					}
-
 					row.setValue("ParentNode", 0);
 					row.setValue("RDT", DataType.IsNullOrEmpty(tk.getRDT()) ? "" : tk.getNDFrom() == tk.getNDTo() && DataType.IsNullOrEmpty(tk.getMsg()) ? "" : tk.getRDT());
 					row.setValue("Msg", tk.getMsgHtml());
@@ -3684,11 +3949,33 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 					//@0=不签名@1=图片签名@2=写字板@3=电子签名@4=电子盖章@5=电子签名+盖章
 
-					if ("2".equals(sigantureEnabel) == true)  //写字板
+					if ("2".equals(sigantureEnabel))  //写字板
 						row.setValue("WritImg", DBAccess.GetBigTextFromDB(trackTable, "MyPK", tk.getMyPK(), "WriteDB"));
 
-					if ("4".equals(sigantureEnabel) == true && "5".equals(sigantureEnabel) == true)  //电子盖章  电子签名+盖章
+					if ("4".equals(sigantureEnabel) || "5".equals(sigantureEnabel))  //电子盖章  电子签名+盖章
 						row.setValue("WriteStamp", DBAccess.GetBigTextFromDB(trackTable, "MyPK", tk.getMyPK(), "FrmDB"));
+					if(tk.getHisActionType() == ActionType.Skip){
+						//如果是跳转，当前节点的功能是发送成功，下一个节点被跳转
+						row.setValue("ActionType",ActionType.Forward.getValue());
+
+						DataRow nextrow = tkDt.NewRow();
+						for(DataColumn col :tkDt.Columns){
+							nextrow.setValue(col.ColumnName,row.getValue(col.ColumnName));
+						}
+						row.setValue("ActionType", ActionType.Skip.getValue());
+						row.setValue("NDFrom",tk.getNDTo());
+						row.setValue("NDTo",tk.getNDTo());
+						row.setValue("NodeID", tk.getNDTo());
+						row.setValue("NodeName", tk.getNDToT());
+						row.setValue("EmpFrom", tk.getEmpTo() );
+						row.setValue("EmpFromT", tk.getEmpToT() );
+						row.setValue("EmpTo", tk.getEmpTo() );
+						row.setValue("EmpToT", tk.getEmpToT() );
+						tkDt.Rows.add(nextrow);
+						tkDt.Rows.add(row);
+						continue;
+					}
+
 
 					tkDt.Rows.add(row);
 
@@ -3780,25 +4067,83 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					break;
 			}
 		}
+		//增加当前审核的节点
+		Node nodeInfo = new Node(curNodeID);
+		//if(wcDesc.getHisFrmWorkCheckSta() == FrmWorkCheckSta.Enable && isCanDo && isReadonly == false){
+		row = tkDt.NewRow();
+		row.setValue("NodeID", nodeInfo.getNodeID());
+		row.setValue("NDFrom",  "0");
+		row.setValue("NodeName", nodeInfo.getFWCNodeName());
+		row.setValue("ParentNode", 0);
+		row.setValue("RDT", "");
+		row.setValue("Msg", "审批中");
+		String todoEmps = gwf.getTodoEmps();
+		String empNos = "";
+		String empNames = "";
+		String regex = "(.*?),(.*?)(?=;)";
+
+		Pattern pattern = Pattern.compile(regex);
+		Matcher matcher = pattern.matcher(todoEmps);
+
+		while (matcher.find()) {
+			if(curTrackEmpNos.contains(","+matcher.group(1)+",") == false){
+				empNos+= matcher.group(1)+",";
+				empNames+= matcher.group(2)+",";
+			}
+		}
+		if(empNos.endsWith(","))  empNos = empNos.substring(0,empNos.length()-1);
+		if(empNames.endsWith(","))  empNames = empNames.substring(0,empNames.length()-1);
+		row.setValue("EmpFrom",empNos);
+		row.setValue("EmpFromT", empNames);
+		row.setValue("EmpTo", empNos);
+		row.setValue("EmpToT", empNames);
+		row.setValue("DeptName", "");
+		if(nodeInfo.getItIsStartNode())
+			row.setValue("ActionType", ActionType.Forward.getValue());
+		if(wcDesc.GetValIntByKey("FWCTimeModel",0)==0)
+			tkDt.Rows.add(0,row);
+		else
+			tkDt.Rows.add(row);
+		//}
+
+
 		//获取未来运算到的节点
-		if(gwf.getWFState()!=WFState.Complete && wcDesc.getFWCIsShowTruck() == true){
+		if(gwf.getIsOver()==false && wcDesc.getFWCIsShowTruck() == true){
 			Nodes nds = new Nodes(this.getFlowNo());
 			WF_WorkOpt_OneWork oneWork = new WF_WorkOpt_OneWork();
 			String nodeIDs = oneWork.GetFutureNodeNotContainsEmps();
 			SelectAccpers sas = new SelectAccpers();
 			sas.Retrieve(SelectAccperAttr.WorkID,this.getWorkID());
 
+			List<String> idsList = new ArrayList<>(Arrays.asList(nodeIDs.split(",")));
+			List<String> runIds = new ArrayList<>(Arrays.asList(runNodes.split(",")));
+			//MyView增加当前节点
+			if(isReadonly){
+				String nd = String.valueOf(this.getNodeID());
+				if(!idsList.contains(nd)){
+					idsList.add(nd);
+				}
+				if(runIds.contains(nd)){
+					runIds.remove(nd);
+				}
+				//未来节点集合排序
+				//Collections.sort(idsList);
+			}
+
 			SelectAccpers csa = null;
-			for(String nodeID : nodeIDs.split(",")){
+			for(String nodeID : idsList){
+				if(nodeID.equals(String.valueOf(nodeInfo.getNodeID()))){
+					continue;
+				}
 				if(DataType.IsNullOrEmpty(nodeID) == true)
 					continue;
 				//是否已审核.
-				if(runNodes.contains(nodeID+",") == true)
+				if(runIds.contains(nodeID) == true)
 					continue;
 				//获取处理人
 				Entities ens = sas.GetEntitiesByKey(SelectAccperAttr.FK_Node,nodeID);
-				String empNos="";
-				String empNames="";
+				empNos="";
+				empNames="";
 				if(ens!=null){
 					csa = (SelectAccpers) ens;
 					for(SelectAccper sa :csa.ToJavaList()){
@@ -3810,6 +4155,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				}
 				row = tkDt.NewRow();
 				row.setValue("NodeID", nodeID);
+				row.setValue("NDFrom",  "0");
 				Node mynd = (Node)nds.GetEntityByKey(nodeID);
 				row.setValue("NodeName", mynd.getFWCNodeName());
 				row.setValue("ParentNode", 0);
@@ -3832,11 +4178,10 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 		//判断当前节点的是否可以审批
 		if(wcDesc.getHisFrmWorkCheckSta() == FrmWorkCheckSta.Enable && isCanDo && isReadonly == false){
-			Node nd = new Node(this.getNodeID());
 			DataTable dtt = tkDt.clone();
 			row = dtt.NewRow();
 			row.setValue("NodeID", this.getNodeID());
-			row.setValue("NodeName", nd.getFWCNodeName());
+			row.setValue("NodeName", nodeInfo.getFWCNodeName());
 			row.setValue("IsDoc", true);
 			row.setValue("ParentNode", 0);
 			row.setValue("RDT", "");
@@ -3903,13 +4248,36 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			ds.Tables.add(dtt);
 		}
 
+		DataRowCollection rowList = tkDt.Rows;
+		Map<Object,Integer> nodeSort = new HashMap<>();
+		int _idx = 0;
+		List<Integer> filterActionType= new ArrayList<>();
+		filterActionType.add(2);
+		filterActionType.add(21);
+		filterActionType.add(201);
+		for(DataRow dataRow : rowList){
+			Object actionType = dataRow.getValue("ActionType");
+			if(filterActionType.contains(actionType)){
+				continue;
+			}
+			Object nodeId = dataRow.getValue("NodeID");
+			Integer idx = nodeSort.get(nodeId);
+			if(idx != null) {
+				dataRow.setValue("Step", idx);
+			} else {
+				nodeSort.put(nodeId, _idx);
+				dataRow.setValue("Step", _idx);
+				_idx++;
+			}
+		}
+
 		String str = bp.tools.Json.ToJson(ds);
 		return str;
 	}
 	/**
 	 获取审核组件中刚上传的附件列表信息
 	 @return
-	*/
+	 */
 	public final String WorkCheck_GetNewUploadedAths() throws Exception {
 		DataRow row = null;
 		String athNames = GetRequestVal("Names");
@@ -3964,7 +4332,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 	 @param athDB
 	 @return
-	*/
+	 */
 	private String GetFileAction(FrmAttachmentDB athDB) throws Exception {
 		if (athDB == null || Objects.equals(athDB.getFileExts(), ""))
 		{
@@ -3998,7 +4366,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 审核信息保存.
 
 	 @return
-	*/
+	 */
 	public final String WorkCheck_Save() throws Exception {
 		//设计的时候,workid=0,不让其存储.
 		if (this.getWorkID() == 0)
@@ -4106,7 +4474,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		}
 
 
-			///#region 根据类型写入数据  qin
+		///#region 根据类型写入数据  qin
 		if (wcDesc.getHisFrmWorkCheckType() == FWCType.Check) //审核组件
 		{
 			//判断是否审核组件中"协作模式下操作员显示顺序”设置为"按照接受人员列表先后顺序(官职大小)"，删除原有的空审核信息
@@ -4132,7 +4500,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			Dev2Interface.WriteTrackMonthLog(this.getFlowNo(), this.getNodeID(), wcDesc.getName(), this.getWorkID(), this.getFID(), msg, wcDesc.getFWCOpLabel());
 		}
 
-			///#endregion
+		///#endregion
 
 		sql = "SELECT MyPK,RDT FROM ND" + Integer.parseInt(this.getFlowNo()) + "Track WHERE WorkID=" + this.getWorkID() + " AND NDFrom = " + this.getNodeID() + " AND ActionType = " + ActionType.WorkCheck.getValue() + " AND EmpFrom = '" + WebUser.getNo() + "'";
 		DataTable dt = DBAccess.RunSQLReturnTable(sql, 1, 1, "MyPK", "RDT", "DESC");
@@ -4150,15 +4518,15 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		return dt.Rows.size() > 0 ? dt.Rows.get(0).getValue("RDT").toString() : "";
 	}
 
-		///#endregion
+	///#endregion
 
 
-		///#region 工作分配.
+	///#region 工作分配.
 	/**
 	 分配工作
 
 	 @return
-	*/
+	 */
 	public final String AllotTask_Init() throws Exception {
 		GenerWorkerLists wls = new GenerWorkerLists(this.getWorkID(), this.getNodeID(), true);
 		return wls.ToJson("dt");
@@ -4167,21 +4535,21 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 分配工作
 
 	 @return
-	*/
+	 */
 	public final String AllotTask_Save()
 	{
 		return "";
 	}
 
-		///#endregion
+	///#endregion
 
 
-		///#region 执行跳转.
+	///#region 执行跳转.
 	/**
 	 返回可以跳转的节点.
 
 	 @return
-	*/
+	 */
 	public final String FlowSkip_Init() throws Exception {
 		Node nd = new Node(this.getNodeID());
 		BtnLab lab = new BtnLab(this.getNodeID());
@@ -4203,6 +4571,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				sql = sql.replace("@WebUser.No", WebUser.getNo());
 				sql = sql.replace("@WebUser.Name", WebUser.getName());
 				sql = sql.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
+				sql = sql.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 				if (sql.contains("@"))
 				{
 					Work wk = nd.getHisWork();
@@ -4245,7 +4614,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 执行跳转
 
 	 @return
-	*/
+	 */
 	public final String FlowSkip_Do()
 	{
 		try
@@ -4261,15 +4630,15 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		}
 	}
 
-		///#endregion 执行跳转.
+	///#endregion 执行跳转.
 
 
-		///#region 执行父类的重写方法.
+	///#region 执行父类的重写方法.
 	/**
 	 默认执行的方法
 
 	 @return
-	*/
+	 */
 	@Override
 	protected String DoDefaultMethod()
 	{
@@ -4286,15 +4655,15 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		throw new RuntimeException("@标记[" + this.getDoType() + "]，没有找到.");
 	}
 
-		///#endregion 执行父类的重写方法.
+	///#endregion 执行父类的重写方法.
 
 
-		///#region 抄送Adv.
+	///#region 抄送Adv.
 	/**
 	 选择权限组
 
 	 @return
-	*/
+	 */
 	public final String CCAdv_SelectGroups()
 	{
 		String sql = "SELECT NO,NAME FROM GPM_Group ORDER BY IDX";
@@ -4305,7 +4674,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 抄送初始化.
 
 	 @return
-	*/
+	 */
 	public final String CCAdv_Init() throws Exception {
 		GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
 		Hashtable ht = new Hashtable();
@@ -4342,7 +4711,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 选择部门呈现信息.
 
 	 @return
-	*/
+	 */
 	public final String CCAdv_SelectDepts() throws Exception {
 		Depts depts = new Depts();
 		depts.RetrieveAll();
@@ -4352,7 +4721,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 选择部门呈现信息.
 
 	 @return
-	*/
+	 */
 	public final String CCAdv_SelectStations() throws Exception {
 		//角色类型.
 		String sql = "SELECT NO,NAME FROM Port_StationType ORDER BY NO";
@@ -4372,7 +4741,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 抄送发送.
 
 	 @return
-	*/
+	 */
 	public final String CCAdv_Send() throws Exception {
 		//人员信息. 格式 zhangsan,张三;lisi,李四;
 		String emps = this.GetRequestVal("Emps");
@@ -4410,10 +4779,10 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		//return "执行抄送成功.emps=(" + emps + ")  depts=(" + depts + ") stas=(" + stations + ") 标题:" + title + " ,抄送内容:" + doc;
 	}
 
-		///#endregion 抄送Adv.
+	///#endregion 抄送Adv.
 
 
-		///#region 抄送普通的抄送.
+	///#region 抄送普通的抄送.
 	public final String CC_AddEmps() throws Exception {
 		String toEmpStrs = this.GetRequestVal("AddEmps");
 		toEmpStrs = toEmpStrs.replace(",", ";");
@@ -4445,7 +4814,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 抄送发送.
 
 	 @return
-	*/
+	 */
 	public final String CC_Send() throws Exception {
 		//人员信息. 格式 zhangsan,张三;lisi,李四;
 		String emps = this.GetRequestVal("Emps");
@@ -4489,7 +4858,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		//return "执行抄送成功.emps=(" + emps + ")  depts=(" + depts + ") stas=(" + stations + ") 标题:" + title + " ,抄送内容:" + doc;
 	}
 
-		///#endregion 抄送普通的抄送.
+	///#endregion 抄送普通的抄送.
 
 
 	public final String DeleteFlowInstance_Init() throws Exception {
@@ -4551,7 +4920,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 获得节点表单数据.
 
 	 @return
-	*/
+	 */
 	//public String ViewWorkNodeFrm()
 	//{
 	//    Node nd = new Node(this.getNodeID());
@@ -4586,7 +4955,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 回复加签信息.
 
 	 @return
-	*/
+	 */
 	public final String AskForRe() throws Exception {
 		String note = this.GetRequestVal("Note"); //原因.
 		return Dev2Interface.Node_AskforReply(this.getWorkID(), note);
@@ -4595,7 +4964,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 执行加签
 
 	 @return 执行信息
-	*/
+	 */
 	public final String Askfor() throws Exception {
 		long workID = Integer.parseInt(this.GetRequestVal("WorkID")); //工作ID
 		String toEmp = this.GetRequestVal("ToEmp"); //让谁加签?
@@ -4614,7 +4983,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 人员选择器
 
 	 @return
-	*/
+	 */
 	public final String SelectEmps_Init() throws Exception {
 		String fk_dept = this.getDeptNo();
 		if (DataType.IsNullOrEmpty(fk_dept) == true || fk_dept.equals("undefined") == true)
@@ -4693,7 +5062,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 处理发送初始化已经选择的人员信息.
 
 	 @return
-	*/
+	 */
 	public final String SendWorkOpt_Init() throws Exception {
 		String sql = "";
 		switch (SystemConfig.getAppCenterDBType())
@@ -4705,11 +5074,15 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			case UX:
 			case PostgreSQL:
 			case HGDB:
+			case GBASE8CByMySQL:
+			case GBASE8A:
 				sql = "SELECT MyPK FROM WF_WorkOpt WHERE NodeID=" + this.getNodeID() + " AND ToNodeID=" + this.getToNodeID() + " AND EmpNo='" + WebUser.getNo() + "' AND WorkID!=" + this.getWorkID() + " ORDER BY StartRDT DESC  limit 1";
 				break;
 			case Oracle:
+			case DM:
 			case KingBaseR3:
 			case KingBaseR6:
+			case GBASE8CByOracle:
 				sql = "SELECT MyPK FROM WF_WorkOpt WHERE NodeID=" + this.getNodeID() + " AND ToNodeID=" + this.getToNodeID() + " AND EmpNo='" + WebUser.getNo() + "' AND WorkID!=" + this.getWorkID() + " AND  ROWNUM = 1 ORDER BY StartRDT DESC";
 				break;
 			default:
@@ -4787,12 +5160,12 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	}
 
 
-		///#region 选择接受人.
+	///#region 选择接受人.
 	/**
 	 初始化接受人.
 
 	 @return
-	*/
+	 */
 	public final String Accepter_Init() throws Exception {
 		/*如果是协作模式, 就要检查当前是否主持人, 当前是否是会签模式. */
 		GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
@@ -4887,7 +5260,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		//}
 
 
-			///#region 计算上一次选择的结果, 并把结果返回过去.
+		///#region 计算上一次选择的结果, 并把结果返回过去.
 		String sql = "";
 		DataTable dt = new DataTable();
 		dt.Columns.Add("No", String.class);
@@ -4917,11 +5290,11 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				{
 					sql = "SELECT  top 1 Tag,EmpTo FROM ND" + Integer.parseInt(nd.getFlowNo()) + "Track A WHERE A.NDFrom=" + this.getNodeID() + " AND A.NDTo=" + toNodeID + " AND ActionType=1 ORDER BY WorkID DESC";
 				}
-				else if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+				else if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 				{
 					sql = "SELECT * FROM (SELECT  Tag,EmpTo,WorkID FROM ND" + Integer.parseInt(nd.getFlowNo()) + "Track A WHERE A.NDFrom=" + this.getNodeID() + " AND A.NDTo=" + toNodeID + " AND ActionType=1 ORDER BY WorkID DESC ) WHERE ROWNUM =1";
 				}
-				else if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
+				else if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 				{
 					sql = "SELECT  Tag,EmpTo FROM ND" + Integer.parseInt(nd.getFlowNo()) + "Track A WHERE A.NDFrom=" + this.getNodeID() + " AND A.NDTo=" + toNodeID + " AND ActionType=1 ORDER BY WorkID  DESC limit 1,1 ";
 				}
@@ -4967,7 +5340,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		//增加一个table.
 		ds.Tables.add(dt);
 
-			///#endregion 计算上一次选择的结果, 并把结果返回过去.
+		///#endregion 计算上一次选择的结果, 并把结果返回过去.
 
 		//返回json.
 		return bp.tools.Json.ToJson(ds);
@@ -4976,7 +5349,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 保存.
 
 	 @return
-	*/
+	 */
 	public final String Accepter_Save()
 	{
 		try
@@ -5027,7 +5400,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 执行保存并发送.
 
 	 @return 返回发送的结果.
-	*/
+	 */
 	private String Accepter_SendExt(long workid, int toNodeID, String selectEmps, String Auther)
 	{
 		try
@@ -5044,7 +5417,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			selectEmps = selectEmps.replace(";", ",");
 
 
-				///#region 处理授权人.
+			///#region 处理授权人.
 			//授权人
 			String auther = this.GetRequestVal("Auther");
 			if (DataType.IsNullOrEmpty(auther) == false)
@@ -5060,7 +5433,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				WebUser.setAuthName(""); // BP.DA.DBAccess.RunSQLReturnString("SELECT Name FROM Port_Emp WHERE No='" + auther + "'");
 			}
 
-				///#endregion 处理授权人.
+			///#endregion 处理授权人.
 
 
 			//执行发送.
@@ -5068,7 +5441,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 			String msg = objs.ToMsgOfHtml();
 
-				///#region 处理授权
+			///#region 处理授权
 			gwf = new GenerWorkFlow(workid);
 			if (DataType.IsNullOrEmpty(auther) == false)
 			{
@@ -5076,13 +5449,16 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				gwf.Update();
 			}
 
-				///#endregion 处理授权
+			///#endregion 处理授权
 
 			//当前节点.
 			Node currNode = new Node(currNodeID);
+			if (currNode.getHisFormType() != NodeFormType.SDKForm && currNode.getHisCancelRole() != CancelRole.None)
+				msg="@IsCanUnSend=1"+msg;
+			if (DataType.IsNullOrEmpty(objs.getVarAcceptersID())==false && objs.getVarAcceptersID().split(",").length >= 2 && currNode.getItIsTask())
+				msg="@IsCanTask=1"+msg;
 
-
-				///#region 处理发送后转向.
+			///#region 处理发送后转向.
 			/*处理转向问题.*/
 			switch (currNode.getHisTurnToDeal())
 			{
@@ -5105,7 +5481,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					myurl = myurl.replace("@WebUser.No", WebUser.getNo());
 					myurl = myurl.replace("@WebUser.Name", WebUser.getName());
 					myurl = myurl.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
-
+					myurl = myurl.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 					if (myurl.contains("@"))
 					{
 						Dev2Interface.Port_SendMsg("admin", currNode.getFlowName() + "在" + currNode.getName() + "节点处，出现错误", "流程设计错误，在节点转向url中参数没有被替换下来。Url:" + myurl, "Err" + currNode.getNo() + "_" + gwf.getWorkID(), SMSMsgType.Err, gwf.getFlowNo(), gwf.getNodeID(), gwf.getWorkID(), gwf.getFID());
@@ -5132,6 +5508,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					msg = msg.replace("@WebUser.No", WebUser.getNo());
 					msg = msg.replace("@WebUser.Name", WebUser.getName());
 					msg = msg.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
+					msg = msg.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 					return msg;
 			}
 		}
@@ -5142,15 +5519,15 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		}
 	}
 
-		///#endregion
+	///#endregion
 
 
-		///#region 回滚.
+	///#region 回滚.
 	/**
 	 回滚操作.
 
 	 @return
-	*/
+	 */
 	public final String Rollback_Init()
 	{
 		String andsql = " ";
@@ -5192,21 +5569,21 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 执行回滚操作
 
 	 @return
-	*/
+	 */
 	public final String Rollback_Done() throws Exception {
 		FlowExt flow = new FlowExt(this.getFlowNo());
 		return flow.DoRebackFlowData(this.getWorkID(), this.getNodeID(), this.GetRequestVal("Msg"));
 	}
 
-		///#endregion 回滚.
+	///#endregion 回滚.
 
 
-		///#region 工作退回.
+	///#region 工作退回.
 	/**
 	 获得可以退回的节点.
 
 	 @return 退回信息
-	*/
+	 */
 	public final String Return_Init()
 	{
 		try
@@ -5261,7 +5638,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 执行退回,返回退回信息.
 
 	 @return
-	*/
+	 */
 	public final String DoReturnWork() throws Exception {
 		String returnToNode = this.GetRequestVal("ReturnToNode");
 		String[] vals = returnToNode.split("=>");
@@ -5291,13 +5668,13 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		return Dev2Interface.Node_ReturnWork(this.getWorkID(), toNodeID, toEmp, reMesage, isBackBoolen, pageData, isKill);
 	}
 
-		///#endregion
+	///#endregion
 
 	/**
 	 执行移交.
 
 	 @return
-	*/
+	 */
 	public final String Shift_Save() throws Exception {
 		String msg = this.GetRequestVal("Message");
 		String toEmp = this.GetRequestVal("ToEmp");
@@ -5307,7 +5684,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 撤销移交
 
 	 @return
-	*/
+	 */
 	public final String UnShift() throws Exception {
 		return Dev2Interface.Node_ShiftUn(this.getWorkID());
 	}
@@ -5315,7 +5692,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 执行催办
 
 	 @return
-	*/
+	 */
 	public final String Press() throws Exception {
 		String msg = this.GetRequestVal("Msg");
 		//调用API.
@@ -5323,12 +5700,12 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	}
 
 
-		///#region 流程数据模版. for 浙商银行 by zhoupeng.
+	///#region 流程数据模版. for 浙商银行 by zhoupeng.
 	/**
 	 流程数据模版
 
 	 @return
-	*/
+	 */
 	public final String DBTemplate_Init() throws Exception {
 		DataSet ds = new DataSet();
 
@@ -5367,13 +5744,13 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			ps.Add("FK_Flow", this.getFlowNo(), false);
 			ps.Add("Starter", WebUser.getNo(), false);
 		}
-		if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+		if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
 			ps.SQL = "SELECT WorkID,Title FROM WF_GenerWorkFlow WHERE FK_Flow=" + SystemConfig.getAppCenterDBVarStr() + "FK_Flow AND WFState=3 AND Starter=" + SystemConfig.getAppCenterDBVarStr() + "Starter AND ATPARA NOT LIKE '%@DBTemplate=1%' AND rownum<=30 ORDER BY RDT ";
 			ps.Add("FK_Flow", this.getFlowNo(), false);
 			ps.Add("Starter", WebUser.getNo(), false);
 		}
-		if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.UX)
+		if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.UX || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 		{
 			ps.SQL = "SELECT WorkID,Title FROM WF_GenerWorkFlow WHERE FK_Flow=" + SystemConfig.getAppCenterDBVarStr() + "FK_Flow AND WFState=3 AND Starter=" + SystemConfig.getAppCenterDBVarStr() + "Starter AND ATPARA NOT LIKE '%@DBTemplate=1%' ORDER BY RDT LIMIT 30";
 			ps.Add("FK_Flow", this.getFlowNo(), false);
@@ -5413,15 +5790,15 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		return "设置成功";
 	}
 
-		///#endregion 流程数据模版.
+	///#endregion 流程数据模版.
 
 
-		///#region tonodes
+	///#region tonodes
 	/**
 	 初始化.
 
 	 @return
-	*/
+	 */
 	public final String ToNodes_Init() throws Exception {
 		//获取到下一个节点的节点Nodes
 
@@ -5469,7 +5846,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 发送
 
 	 @return
-	*/
+	 */
 	public final String ToNodes_Send() throws Exception {
 		String toNodes = this.GetRequestVal("ToNodes");
 		// 执行发送.
@@ -5526,7 +5903,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		Flow currFlow = new Flow(this.getFlowNo());
 
 
-			///#region 处理发送后转向.
+		///#region 处理发送后转向.
 		try
 		{
 			/*处理转向问题.*/
@@ -5551,6 +5928,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					myurl = myurl.replace("@WebUser.No", WebUser.getNo());
 					myurl = myurl.replace("@WebUser.Name", WebUser.getName());
 					myurl = myurl.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
+					myurl = myurl.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 
 					if (myurl.contains("@"))
 					{
@@ -5572,10 +5950,11 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					msg = msg.replace("@WebUser.No", WebUser.getNo());
 					msg = msg.replace("@WebUser.Name", WebUser.getName());
 					msg = msg.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
+					msg = msg.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 					return msg;
 			}
 
-				///#endregion
+			///#endregion
 
 		}
 		catch (RuntimeException ex)
@@ -5634,15 +6013,15 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		}
 	}
 
-		///#endregion tonodes
+	///#endregion tonodes
 
 
-		///#region 自定义.
+	///#region 自定义.
 	/**
 	 初始化
 
 	 @return
-	*/
+	 */
 	public final String TransferCustom_Init() throws Exception {
 		DataSet ds = new DataSet();
 
@@ -5681,7 +6060,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		if (tcs.size() == 0)
 		{
 
-				///#region 执行计算未来处理人.
+			///#region 执行计算未来处理人.
 
 			Work wk = currNode.getHisWork();
 			wk.setOID(this.getWorkID());
@@ -5693,7 +6072,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			FullSA fsa = new FullSA();
 			fsa.DoIt2023(wn);
 
-				///#endregion 执行计算未来处理人.
+			///#endregion 执行计算未来处理人.
 
 			for (Node nd : nds.ToJavaList())
 			{
@@ -5715,7 +6094,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					tc.setNodeName(nd.getName());
 
 
-						///#region 计算出来当前节点的工作人员.
+					///#region 计算出来当前节点的工作人员.
 					SelectAccpers sas = new SelectAccpers();
 					sas.Retrieve(SelectAccperAttr.WorkID, this.getWorkID(), SelectAccperAttr.FK_Node, nd.getNodeID(), null);
 
@@ -5727,7 +6106,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 						workerName += sa.getEmpName() + ",";
 					}
 
-						///#endregion 计算出来当前节点的工作人员.
+					///#endregion 计算出来当前节点的工作人员.
 
 					tc.setWorker(workerID);
 					tc.setWorkerName(workerName);
@@ -5748,10 +6127,10 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		return bp.tools.Json.ToJson(ds);
 	}
 
-		///#endregion 自定义.
+	///#endregion 自定义.
 
 
-		///#region 时限初始化数据
+	///#region 时限初始化数据
 	public final String CH_Init() throws Exception {
 		DataSet ds = new DataSet();
 
@@ -5907,7 +6286,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 		}
 
-			///#endregion 流程节点信息
+		///#endregion 流程节点信息
 
 		ds.Tables.add(chNodes.ToDataTableField("WF_CHNode"));
 		//获取当前节点信息
@@ -5954,7 +6333,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		dt.Rows.add(dr);
 		ds.Tables.add(dt);
 
-			///#endregion 获取剩余天数
+		///#endregion 获取剩余天数
 
 		return bp.tools.Json.ToJson(ds);
 	}
@@ -5992,10 +6371,10 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		return DateUtils.format(SDTOfNode, DataType.getSysDateTimeFormat());
 	}
 
-		///#endregion 时限初始化数据
+	///#endregion 时限初始化数据
 
 
-		///#region 节点时限重新设置
+	///#region 节点时限重新设置
 	public final String CH_Save() throws Exception {
 		GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
 		//获取流程应完成时间
@@ -6038,10 +6417,10 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		return "保存成功";
 	}
 
-		///#endregion 节点时限重新设置
+	///#endregion 节点时限重新设置
 
 
-		///#region 节点备注的设置
+	///#region 节点备注的设置
 	public final String Note_Init()
 	{
 		Paras ps = new Paras();
@@ -6076,7 +6455,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 保存备注.
 
 	 @return
-	*/
+	 */
 	public final String Note_Save() throws Exception {
 		String msg = this.GetRequestVal("Msg");
 		//需要删除track表中的数据是否存在备注
@@ -6112,7 +6491,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	}
 
 
-		///#endregion 节点备注的设置
+	///#endregion 节点备注的设置
 
 	private static String GetSpanTime(Date t1, Date t2, int day) {
 		Date span = new Date(t2.getTime() - t1.getTime());
@@ -6151,7 +6530,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 流程的常用语
 
 	 @return
-	*/
+	 */
 	public final String UsefulExpresFlow_Init() throws Exception {
 		//AttrKey =WorkCheck, FlowBBS, WorkReturn
 		String attrKey = this.GetRequestVal("AttrKey");
@@ -6228,12 +6607,12 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	}
 
 
-		///#region
+	///#region
 	/**
 	 批量发起子流程.
 
 	 @return
-	*/
+	 */
 	public final String SubFlowGuid_Send() throws Exception {
 		//获得选择的实体信息. 格式为: 001@运输司,002@法制司
 		String selectNos = GetRequestVal("SelectNos");
@@ -6358,7 +6737,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 会签子流程-删除草稿
 
 	 @return
-	*/
+	 */
 	public final String SubFlowGuid_DeleteSubFlowDraf() throws Exception {
 		Node nd = new Node(Integer.parseInt(this.getFlowNo() + "01"));
 		String sql = "SELECT PTable FROM Sys_MapData WHERE No='" + nd.getNodeFrmID() + "'";
@@ -6370,7 +6749,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		return "删除成功";
 	}
 
-		///#endregion 会签.
+	///#endregion 会签.
 
 
 	public final String JumpWay_Init() throws Exception {
@@ -6394,6 +6773,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				sql = sql.replace("@WebUser.No", WebUser.getNo());
 				sql = sql.replace("@WebUser.Name", WebUser.getName());
 				sql = sql.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
+				sql = sql.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 				if (sql.contains("@"))
 				{
 					Work wk = node.getHisWork();
@@ -6451,7 +6831,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			strs = strs.replace("@", "<br>@");
 
 
-				///#region 处理发送后转向.
+			///#region 处理发送后转向.
 			//当前节点.
 			Node currNode = new Node(this.getNodeID());
 			/*处理转向问题.*/
@@ -6476,7 +6856,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					myurl = myurl.replace("@WebUser.No", WebUser.getNo());
 					myurl = myurl.replace("@WebUser.Name", WebUser.getName());
 					myurl = myurl.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
-
+					myurl = myurl.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 					if (myurl.contains("@"))
 					{
 						Dev2Interface.Port_SendMsg("admin", currNode.getName() + "在" + currNode.getName() + "节点处，出现错误", "流程设计错误，在节点转向url中参数没有被替换下来。Url:" + myurl, "Err" + currNode.getNo() + "_" + this.getWorkID(), SMSMsgType.Err, this.getFlowNo(), this.getNodeID(), this.getWorkID(), this.getFID());
@@ -6497,6 +6877,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					strs = strs.replace("@WebUser.No", WebUser.getNo());
 					strs = strs.replace("@WebUser.Name", WebUser.getName());
 					strs = strs.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
+					strs = strs.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 					return strs;
 			}
 		}
@@ -6514,7 +6895,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 发送抄送审核处理
 
 	 @return
-	*/
+	 */
 	public final String TS_Send() throws Exception {
 		//操作类型 发送，抄送（不做处理），发送+审核，发送+抄送+审核
 		String operType = this.GetRequestVal("OperType");
@@ -6524,9 +6905,11 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			return "err@不可能存在的错误,没有获取到参数:" + operType;
 		}
 
-			///#region 执行发送.
+		///#region 执行发送.
 		//组合要发送到的人员编号：把部门人员，三者相加进来.
 		String emps = workOpt.getSendEmps();
+		if(DataType.IsNullOrEmpty(emps)==false && emps.startsWith(","))
+			emps = emps.substring(1);
 		//判断是否按交集计算.
 		if (this.GetRequestValBoolen("IsJiaoJi") == false)
 		{
@@ -6535,16 +6918,16 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		}
 		else
 		{
-            if(!DataType.IsNullOrEmpty(workOpt.getSendDepts()) && !DataType.IsNullOrEmpty(workOpt.getSendStas())){
-                String sql = "SELECT FK_Emp FROM Port_DeptEmpStation WHERE FK_Dept IN (" + bp.port.Glo.GenerWhereInSQL(workOpt.getSendDepts()) + ") AND FK_Station  IN (" + bp.port.Glo.GenerWhereInSQL(workOpt.getSendStas()) + ") ";
-                DataTable dt = DBAccess.RunSQLReturnTable(sql);
-                String strs = "";
-                for (DataRow dr : dt.Rows)
-                    strs += dr.getValue(0) + ",";
-                emps += "," + strs;
-            }
+			if(!DataType.IsNullOrEmpty(workOpt.getSendDepts()) && !DataType.IsNullOrEmpty(workOpt.getSendStas())){
+				String sql = "SELECT FK_Emp FROM Port_DeptEmpStation WHERE FK_Dept IN (" + bp.port.Glo.GenerWhereInSQL(workOpt.getSendDepts()) + ") AND FK_Station  IN (" + bp.port.Glo.GenerWhereInSQL(workOpt.getSendStas()) + ") ";
+				DataTable dt = DBAccess.RunSQLReturnTable(sql);
+				String strs = "";
+				for (DataRow dr : dt.Rows)
+					strs += dr.getValue(0) + ",";
+				emps += "," + strs;
+			}
 
-        }
+		}
 
 		emps += bp.port.Glo.GenerEmpNosByDeptLeadersNos(workOpt.GetValStringByKey("SendDeptLeaders")); //获得部门领导.
 
@@ -6565,21 +6948,32 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			gwf.Update();
 		}
 
-			///#endregion 执行发送.
+		///#endregion 执行发送.
 
 
-			///#region 执行抄送.
+		///#region 执行抄送.
 		/*//组合要发送到的人员编号：把部门人员，三者相加进来.
 		emps = workOpt.getCCEmps();
 		emps += bp.port.Glo.GenerEmpNosByDeptNos(workOpt.getCCDepts());
 		emps += bp.port.Glo.GenerEmpNosByStationNos(workOpt.getCCStations());
 		String ccMsg = Dev2Interface.Node_CCToEmps(workOpt.getNodeID(), workOpt.getWorkID(), emps, "来自" + WebUser.getName() + "的抄送", workOpt.getCCNote());
 		*/
-			///#endregion 执行抄送.
+		///#endregion 执行抄送.
 
 		return sendStr;
 	}
 
+	public final String TS_CC() throws Exception {
+		WorkOpt workOpt = new WorkOpt();
+		workOpt.setMyPK(WebUser.getNo()+"_"+this.getNodeID()+"_"+this.getWorkID());
+		if(workOpt.RetrieveFromDBSources()==1){
+			String emps = workOpt.getCCEmps();
+			emps +=","+ bp.port.Glo.GenerEmpNosByDeptNos(workOpt.getCCDepts());
+			emps +=","+ bp.port.Glo.GenerEmpNosByStationNos(workOpt.getCCStations());
+			return Dev2Interface.Node_CCToEmps(workOpt.getNodeID(), workOpt.getWorkID(), emps, "来自" + WebUser.getName() + "的抄送", workOpt.getCCNote());
+		}
+		return "err@没有配置接收抄送人";
+	}
 
 
 	private void SaveWorkCheck(WorkOpt workOpt)

@@ -281,7 +281,7 @@ public class GenerWorkFlowView extends Entity
 		return WFState.forValue(this.GetValIntByKey(GenerWorkFlowViewAttr.WFState));
 	}
 	public final void setWFState(WFState value)throws Exception
-	{if (value == bp.wf.WFState.Complete)
+	{if (value == bp.wf.WFState.CompleteEnd)
 		{
 			SetValByKey(GenerWorkFlowViewAttr.WFSta, WFSta.Complete.getValue());
 		}
@@ -309,7 +309,7 @@ public class GenerWorkFlowView extends Entity
 		WFState ws = this.getWFState();
 		switch (ws)
 		{
-			case Complete:
+			case CompleteEnd:
 				return "已完成";
 			case Runing:
 				return "在运行";
@@ -454,7 +454,7 @@ public class GenerWorkFlowView extends Entity
 		rm.Title = "回滚";
 		rm.ClassMethodName = this.toString() + ".DoRollback";
 
-		rm.getHisAttrs().AddDDLSQL("NodeID", "0", "回滚到节点", "SELECT NodeID+'' as No,Name FROM WF_Node WHERE FK_Flow='@FK_Flow'", true);
+		rm.getHisAttrs().AddDDLSQL("NodeID", "0", "回滚到节点", "SELECT NodeID as No,Name FROM WF_Node WHERE FK_Flow='@FK_Flow'", true);
 		rm.getHisAttrs().AddTBString("Note", null, "回滚原因", true, false, 0, 100, 100);
 		map.AddRefMethod(rm);
 

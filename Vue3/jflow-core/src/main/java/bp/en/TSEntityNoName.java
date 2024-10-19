@@ -120,15 +120,17 @@ public class TSEntityNoName extends EntityNoName
 			//密码修改
 			String no=this.getNo();
 			Emp em= new Emp(no);
-			String pass = em.getPass();
-			if (DataType.IsNullOrEmpty(pass) == true){
-				pass = SystemConfig.getUserDefaultPass();
-			}
-			if (SystemConfig.getIsPasswordEncryptionType().equals("1")){
-				pass = bp.tools.MD5Utill.MD5Encode(pass, "UTF8");
-			}else  if (SystemConfig.getIsPasswordEncryptionType().equals("2")){
+			String pass = SystemConfig.getUserDefaultPass();
+			String type = SystemConfig.getIsPasswordEncryptionType();
+			//BCrypt加密类型
+			if (type != null && type.equals("2")) {
 				pass = bp.tools.BCryptUtils.hashpw(pass);
 			}
+			//MD5加密类型
+			if (type != null && type.equals("1")) {
+				pass = bp.tools.MD5Utill.MD5Encode(pass, "UTF8");
+			}
+
 			em.setPass(pass); //设置密码.
 
 		}

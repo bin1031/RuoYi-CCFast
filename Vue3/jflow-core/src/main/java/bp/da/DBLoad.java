@@ -8,18 +8,7 @@ import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 
-import org.apache.poi.hssf.usermodel.HSSFCell;
-import org.apache.poi.hssf.usermodel.HSSFRow;
-import org.apache.poi.hssf.usermodel.HSSFSheet;
-import org.apache.poi.hssf.usermodel.HSSFWorkbook;
-import org.apache.poi.ss.usermodel.CellType;
-import org.apache.poi.ss.usermodel.DateUtil;
-import org.apache.poi.ss.usermodel.Workbook;
-import org.apache.poi.ss.usermodel.WorkbookFactory;
-import org.apache.poi.xssf.usermodel.XSSFCell;
-import org.apache.poi.xssf.usermodel.XSSFRow;
-import org.apache.poi.xssf.usermodel.XSSFSheet;
-import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import org.apache.poi.ss.usermodel.*;
 
 /**
  * DBLoad 的摘要说明。
@@ -82,24 +71,22 @@ public class DBLoad
 	/**
 	 * 得到Excel表中的值
 	 *
-	 * @param xssfCell
+	 * @param cell
 	 *            Excel中的每一个格子
 	 * @return Excel中每一个格子中的值
 	 */
-	@SuppressWarnings("static-access")
-	private static String getValue(XSSFCell xssfCell)
-	{
-		if (xssfCell.getCellType() == CellType.BOOLEAN)
+	private static String getValue(Cell cell){
+		if (cell.getCellType() == CellType.BOOLEAN)
 		{
 			// 返回布尔类型的值
-			return String.valueOf(xssfCell.getBooleanCellValue());
+			return String.valueOf(cell.getBooleanCellValue());
 		}
-		if(xssfCell.getCellType() == CellType.NUMERIC){
+		if(cell.getCellType() == CellType.NUMERIC){
 			// 获取单元格的样式值，即获取单元格格式对应的数值
-			int style = xssfCell.getCellStyle().getDataFormat();
+			int style = cell.getCellStyle().getDataFormat();
 			// 判断是否是日期格式
-			if (XSSFDateUtil.isCellDateFormatted(xssfCell)) {
-				Date date = xssfCell.getDateCellValue();
+			if (XSSFDateUtil.isCellDateFormatted(cell)) {
+				Date date = cell.getDateCellValue();
 				// 对不同格式的日期类型做不同的输出，与单元格格式保持一致
 				switch (style) {
 					case 178:
@@ -124,84 +111,26 @@ public class DBLoad
 				switch (style) {
 					// 单元格格式为百分比，不格式化会直接以小数输出
 					case 9:
-						return  new DecimalFormat("0.00%").format(xssfCell.getNumericCellValue());
+						return  new DecimalFormat("0.00%").format(cell.getNumericCellValue());
 
 					// DateUtil判断其不是日期格式，在这里也可以设置其输出类型
 					case 57:
-						return new SimpleDateFormat(" yyyy'年'MM'月' ").format(xssfCell.getDateCellValue());
+						return new SimpleDateFormat(" yyyy'年'MM'月' ").format(cell.getDateCellValue());
 
 					default:
-						xssfCell.setCellType(CellType.STRING);
-						return String.valueOf(xssfCell.getStringCellValue());
+						cell.setCellType(CellType.STRING);
+						return String.valueOf(cell.getStringCellValue());
 				}
 			}
 
 
 		}
 		//其余的格式设置成String，返回String
-		xssfCell.setCellType(CellType.STRING);
+		cell.setCellType(CellType.STRING);
 		// 返回字符串类型的值
-		return String.valueOf(xssfCell.getStringCellValue());
-
+		return String.valueOf(cell.getStringCellValue());
 	}
 
-	private static String getValue(HSSFCell xssfCell)
-	{
-		if (xssfCell.getCellType() == CellType.BOOLEAN)
-		{
-			// 返回布尔类型的值
-			return String.valueOf(xssfCell.getBooleanCellValue());
-		}
-		if(xssfCell.getCellType() == CellType.NUMERIC){
-			// 获取单元格的样式值，即获取单元格格式对应的数值
-			int style = xssfCell.getCellStyle().getDataFormat();
-			// 判断是否是日期格式
-			if (XSSFDateUtil.isCellDateFormatted(xssfCell)) {
-				Date date = xssfCell.getDateCellValue();
-				// 对不同格式的日期类型做不同的输出，与单元格格式保持一致
-				switch (style) {
-					case 178:
-						return new SimpleDateFormat("yyyy'年'M'月'd'日'").format(date);
-
-					case 14:
-						return new SimpleDateFormat("yyyy/MM/dd").format(date);
-
-					case 179:
-						return new SimpleDateFormat("yyyy/MM/dd HH:mm").format(date);
-
-					case 181:
-						return new SimpleDateFormat("yyyy/MM/dd HH:mm a ").format(date);
-
-					case 22:
-						return new SimpleDateFormat(" yyyy/MM/dd HH:mm:ss ").format(date);
-
-					default:
-						break;
-				}
-			} else {
-				switch (style) {
-					// 单元格格式为百分比，不格式化会直接以小数输出
-					case 9:
-						return  new DecimalFormat("0.00%").format(xssfCell.getNumericCellValue());
-
-					// DateUtil判断其不是日期格式，在这里也可以设置其输出类型
-					case 57:
-						return new SimpleDateFormat(" yyyy'年'MM'月' ").format(xssfCell.getDateCellValue());
-
-					default:
-						xssfCell.setCellType(CellType.STRING);
-						return String.valueOf(xssfCell.getStringCellValue());
-				}
-			}
-
-
-		}
-		//其余的格式设置成String，返回String
-		xssfCell.setCellType(CellType.STRING);
-		// 返回字符串类型的值
-		return String.valueOf(xssfCell.getStringCellValue());
-
-	}
 
 	@SuppressWarnings("resource")
 	public static DataTable ReadExcelFileToDataTable(InputStream is)throws Exception
@@ -209,11 +138,12 @@ public class DBLoad
 		DataTable Tb = new DataTable("Tb");
 		Tb.Rows.clear();
 		DataColumnCollection collection = new DataColumnCollection(Tb);
-		XSSFWorkbook xssfWorkbook = null;
+		Workbook wb = null;
 
 		try
 		{
-			xssfWorkbook = new XSSFWorkbook(is);
+			wb = WorkbookFactory.create(is);
+
 		} catch (IOException e)
 		{
 			e.printStackTrace();
@@ -221,34 +151,34 @@ public class DBLoad
 
 		// 循环工作表Sheet , 目前支持一个
 		// for (int i = 0; i < hssfWorkbook.getNumberOfSheets(); i++) {
-		XSSFSheet xssfSheet = xssfWorkbook.getSheetAt(0);
-		if (xssfSheet == null)
+		Sheet sheet = wb.getSheetAt(0);
+		if (sheet == null)
 		{
 			return null;
 		}
 		// 循环行Row
-		int row_size = xssfSheet.getPhysicalNumberOfRows();
+		int row_size = sheet.getPhysicalNumberOfRows();
 		for (int j = 0; j < row_size; j++)
 		{
-			XSSFRow xssfRow = xssfSheet.getRow(j);
-			if (xssfRow == null)
+			Row row = sheet.getRow(j);
+			if (row == null)
 			{
 				continue;
 			}
 
 			// 循环列Cell
-			int call_num = xssfRow.getPhysicalNumberOfCells();
+			int call_num = row.getPhysicalNumberOfCells();
 			// title
 			if (0 == j)
 			{
 				for (int k = 0; k < call_num; k++)
 				{
-					XSSFCell xssfCell = xssfRow.getCell(k);
-					if (null == xssfCell)
+					Cell cell = row.getCell(k);
+					if (null == cell)
 					{
 						continue;
 					}
-					DataColumn column = new DataColumn(getValue(xssfCell));
+					DataColumn column = new DataColumn(getValue(cell));
 					collection.Add(column);
 				}
 			} else
@@ -256,12 +186,12 @@ public class DBLoad
 				DataRow dataRow = new DataRow(Tb);
 				for (int k = 0; k < call_num; k++)
 				{
-					XSSFCell xssfCell = xssfRow.getCell(k);
-					if (null == xssfCell)
+					Cell cell = row.getCell(k);
+					if (null == cell)
 					{
 						continue;
 					}
-					dataRow.setValue(collection.get(k), getValue(xssfCell));
+					dataRow.setValue(collection.get(k), getValue(cell));
 				}
 				Tb.Rows.add(dataRow);
 			}
@@ -275,11 +205,11 @@ public class DBLoad
 		DataTable Tb = new DataTable("Tb");
 		Tb.Rows.clear();
 		DataColumnCollection collection = new DataColumnCollection(Tb);
-		XSSFWorkbook xssfWorkbook = null;
+		Workbook wb = null;
 
 		try
 		{
-			xssfWorkbook = new XSSFWorkbook(is);
+			wb = WorkbookFactory.create(is);
 		} catch (IOException e)
 		{
 			e.printStackTrace();
@@ -287,7 +217,7 @@ public class DBLoad
 
 		// 循环工作表Sheet , 目前支持一个
 		// for (int i = 0; i < hssfWorkbook.getNumberOfSheets(); i++) {
-		XSSFSheet xssfSheet = xssfWorkbook.getSheetAt(sheetIndex);
+		Sheet xssfSheet = wb.getSheetAt(sheetIndex);
 		if (xssfSheet == null)
 		{
 			return null;
@@ -296,7 +226,7 @@ public class DBLoad
 		int row_size = xssfSheet.getPhysicalNumberOfRows();
 		for (int j = 0; j < row_size; j++)
 		{
-			XSSFRow xssfRow = xssfSheet.getRow(j);
+			Row xssfRow = xssfSheet.getRow(j);
 			if (xssfRow == null)
 			{
 				continue;
@@ -305,11 +235,11 @@ public class DBLoad
 			// 循环列Cell
 			int call_num = xssfRow.getPhysicalNumberOfCells();
 			// title
-			if (0 == j)
+			if (1 == j)
 			{
 				for (int k = 0; k < call_num; k++)
 				{
-					XSSFCell xssfCell = xssfRow.getCell(k);
+					Cell xssfCell = xssfRow.getCell(k);
 					String cellstr="";
 					if (null != xssfCell)
 					{
@@ -318,12 +248,12 @@ public class DBLoad
 					DataColumn column = new DataColumn(cellstr.replace(" ","").replace("*",""));
 					collection.Add(column);
 				}
-			} else
+			} else if(j>1)
 			{ // 内容
 				DataRow dataRow = new DataRow(Tb);
 				for (int k = 0; k < call_num; k++)
 				{
-					XSSFCell xssfCell = xssfRow.getCell(k);
+					Cell xssfCell = xssfRow.getCell(k);
 					String cellstr="";
 					if (null != xssfCell)
 					{
@@ -457,37 +387,37 @@ public class DBLoad
 			Tb.Columns = collection;
 		} catch (IOException e)
 		{*/
-			HSSFWorkbook xssfWorkbook = new HSSFWorkbook(is);
+			Workbook wb = WorkbookFactory.create(is);
 			// 循环工作表Sheet , 目前支持一个
 			// for (int i = 0; i < hssfWorkbook.getNumberOfSheets(); i++) {
-			HSSFSheet hssfSheet = xssfWorkbook.getSheetAt(0);
-			if (hssfSheet == null)
+			Sheet sheet = wb.getSheetAt(0);
+			if (sheet == null)
 			{
 				return null;
 			}
 			// 循环行Row
-			int row_size = hssfSheet.getPhysicalNumberOfRows();
+			int row_size = sheet.getPhysicalNumberOfRows();
 			for (int j = 0; j < row_size; j++)
 			{
-				HSSFRow xssfRow = hssfSheet.getRow(j);
-				if (xssfRow == null)
+				Row row = sheet.getRow(j);
+				if (row == null)
 				{
 					continue;
 				}
 
 				// 循环列Cell
-				int call_num = xssfRow.getPhysicalNumberOfCells();
+				int call_num = row.getPhysicalNumberOfCells();
 				// title
 				if (0 == j)
 				{
 					for (int k = 0; k < call_num; k++)
 					{
-						HSSFCell xssfCell = xssfRow.getCell(k);
-						if (null == xssfCell)
+						Cell cell = row.getCell(k);
+						if (null == cell)
 						{
 							continue;
 						}
-						DataColumn column = new DataColumn(getValue(xssfCell));
+						DataColumn column = new DataColumn(getValue(cell));
 						collection.Add(column);
 					}
 				} else
@@ -495,12 +425,12 @@ public class DBLoad
 					DataRow dataRow = new DataRow(Tb);
 					for (int k = 0; k < call_num; k++)
 					{
-						HSSFCell xssfCell = xssfRow.getCell(k);
-						if (null == xssfCell)
+						Cell cell = row.getCell(k);
+						if (null == cell)
 						{
 							continue;
 						}
-						dataRow.setValue(collection.get(k), getValue(xssfCell));
+						dataRow.setValue(collection.get(k), getValue(cell));
 					}
 					Tb.Rows.add(dataRow);
 				}

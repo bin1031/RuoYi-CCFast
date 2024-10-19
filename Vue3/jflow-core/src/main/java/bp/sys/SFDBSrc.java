@@ -24,6 +24,8 @@ public class SFDBSrc extends EntityNoName
 		switch (this.getDBSrcType())
 		{
 			case Oracle:
+			case bp.sys.DBSrcType.DM:
+			case DBSrcType.GBASE8CByOracle:
 				return FieldCaseModel.UpperCase;
 			case bp.sys.DBSrcType.PostgreSQL:
 			case bp.sys.DBSrcType.UX:
@@ -98,6 +100,8 @@ public class SFDBSrc extends EntityNoName
 				return MSSQL;
 			case Oracle:
 				return DBType.Oracle;
+			case bp.sys.DBSrcType.DM:
+				return DM;
 			case bp.sys.DBSrcType.KingBaseR3:
 				return KingBaseR3;
 			case bp.sys.DBSrcType.KingBaseR6:
@@ -110,6 +114,12 @@ public class SFDBSrc extends EntityNoName
 				return PostgreSQL;
 			case bp.sys.DBSrcType.HGDB:
 				return HGDB;
+			case DBSrcType.GBASE8CByOracle:
+				return GBASE8CByOracle;
+			case DBSrcType.GBASE8CByMySQL:
+				return GBASE8CByMySQL;
+			case DBSrcType.GBASE8A:
+				return GBASE8A;
 			default:
 				throw new RuntimeException("err@HisDBType没有判断的数据库类型.");
 		}
@@ -177,11 +187,15 @@ public class SFDBSrc extends EntityNoName
 			switch (this.getDBSrcType())
 			{
 				case Oracle:
+				case bp.sys.DBSrcType.DM:
 				case bp.sys.DBSrcType.KingBaseR3:
 				case bp.sys.DBSrcType.KingBaseR6:
+				case DBSrcType.GBASE8CByOracle:
 					mysql = "SELECT * FROM (" + sql + " AND ROWNUM<=" + max + ") temp WHERE temp.rn>=" + top;
 					break;
 				case bp.sys.DBSrcType.MySQL:
+				case DBSrcType.GBASE8A:
+				case DBSrcType.GBASE8CByMySQL:
 					mysql = sql + " LIMIT " + pageSize * (pageIdx - 1) + "," + pageSize;
 					break;
 				case bp.sys.DBSrcType.PostgreSQL:
@@ -371,10 +385,14 @@ public class SFDBSrc extends EntityNoName
 			case bp.sys.DBSrcType.local:
 				return DBAccess.RunSQL(sql);
 			case Oracle:
+			case bp.sys.DBSrcType.DM:
 			case bp.sys.DBSrcType.KingBaseR3:
 			case bp.sys.DBSrcType.KingBaseR6:
 			case bp.sys.DBSrcType.MySQL:
 			case bp.sys.DBSrcType.MSSQL:
+			case DBSrcType.GBASE8CByOracle:
+			case DBSrcType.GBASE8CByMySQL:
+			case DBSrcType.GBASE8A:
 				conn =this.getConnection();
 				try{
 					stmt = conn.createStatement();// 创建用于执行静态sql语句的Statement对象，st属局部变量
@@ -466,6 +484,27 @@ public class SFDBSrc extends EntityNoName
 					e.printStackTrace() ;
 				}
 				url="jdbc:mysql://"+ip+":"+port+"/"+dbname+"?useUnicode=true&characterEncoding=utf-8&useOldAliasMetadataBehavior=true&allowMultiQueries=true";
+				break;
+			case DBSrcType.GBASE8CByOracle:
+			case DBSrcType.GBASE8CByMySQL:
+				try{
+					//加载GBASE8C的驱动类
+					Class.forName("org.opengauss.Driver") ;
+				}catch(ClassNotFoundException e){
+					System.out.println("找不到驱动程序类 ，加载驱动失败！");
+					e.printStackTrace() ;
+				}
+				url="jdbc.opengauss://" + ip+":"+port+"/"+dbname;
+				break;
+			case DBSrcType.GBASE8A:
+				try{
+					//加载GBASE8C的驱动类
+					Class.forName("com.gbase.jdbc.Driver") ;
+				}catch(ClassNotFoundException e){
+					System.out.println("找不到驱动程序类 ，加载驱动失败！");
+					e.printStackTrace() ;
+				}
+				url="jdbc.gbase://" + ip+":"+port+"/"+dbname;
 				break;
 			case bp.sys.DBSrcType.KingBaseR3:
 			case bp.sys.DBSrcType.KingBaseR6:
@@ -612,6 +651,9 @@ public class SFDBSrc extends EntityNoName
 			case DBSrcType.KingBaseR6:
 			case DBSrcType.MySQL:
 			case DBSrcType.MSSQL:
+			case DBSrcType.GBASE8CByOracle:
+			case DBSrcType.GBASE8CByMySQL:
+			case DBSrcType.GBASE8A:
 				conn =this.getConnection();
 				try{
 					DataTable oratb = new DataTable("otb");
@@ -695,7 +737,8 @@ public class SFDBSrc extends EntityNoName
 				//执行Url
 				try
 				{
-					String json = bp.tools.PubGlo.HttpGet(runObj);
+					String host = this.getConnString();
+					String json = bp.tools.PubGlo.HttpGet(host + runObj);
 					if (DataType.IsNullOrEmpty(json))
 						return new DataTable();
 					return bp.tools.Json.ToDataTable(json);
@@ -767,6 +810,9 @@ public class SFDBSrc extends EntityNoName
 			case DBSrcType.KingBaseR6:
 			case DBSrcType.MySQL:
 			case DBSrcType.MSSQL:
+			case DBSrcType.GBASE8CByOracle:
+			case DBSrcType.GBASE8CByMySQL:
+			case DBSrcType.GBASE8A:
 				conn =this.getConnection();
 				try{
 					DataTable oratb = new DataTable("otb");
@@ -842,6 +888,7 @@ public class SFDBSrc extends EntityNoName
 				dt = RunSQLReturnTable(sql);
 				break;
 			case Oracle:
+			case bp.sys.DBSrcType.DM:
 				sql = GetIsExitsSQL(DBType.Oracle, objName, this.getDBName());
 				dt = RunSQLReturnTable(sql);
 				break;
@@ -856,6 +903,18 @@ public class SFDBSrc extends EntityNoName
 				break;
 			case bp.sys.DBSrcType.Informix:
 				sql = GetIsExitsSQL(Informix, objName, this.getDBName());
+				dt = RunSQLReturnTable(sql);
+				break;
+			case DBSrcType.GBASE8CByOracle:
+				sql = GetIsExitsSQL(GBASE8CByOracle, objName, this.getDBName());
+				dt = RunSQLReturnTable(sql);
+				break;
+			case DBSrcType.GBASE8CByMySQL:
+				sql = GetIsExitsSQL(GBASE8CByMySQL, objName, this.getDBName());
+				dt = RunSQLReturnTable(sql);
+				break;
+			case DBSrcType.GBASE8A:
+				sql = GetIsExitsSQL(GBASE8A, objName, this.getDBName());
 				dt = RunSQLReturnTable(sql);
 				break;
 			default:
@@ -883,10 +942,14 @@ public class SFDBSrc extends EntityNoName
 			case HGDB:
 				return String.format("SELECT (CASE s.xtype WHEN 'U' THEN 'TABLE' WHEN 'V' THEN 'VIEW' WHEN 'P' THEN 'PROCEDURE' ELSE 'OTHER' END) OTYPE FROM sysobjects s WHERE s.name = '%1$s'", objName);
 			case Oracle:
+			case DM:
 			case KingBaseR3:
 			case KingBaseR6:
+			case GBASE8CByOracle:
 				return String.format("SELECT uo.OBJECT_TYPE OTYPE FROM user_objects uo WHERE uo.OBJECT_NAME = '%1$s'", objName.toUpperCase());
 			case MySQL:
+			case GBASE8CByMySQL:
+			case GBASE8A:
 				return String.format("SELECT (CASE t.TABLE_TYPE WHEN 'BASE TABLE' THEN 'TABLE' ELSE 'VIEW' END) OTYPE FROM information_schema.tables t WHERE t.TABLE_SCHEMA = '%2$s' AND t.TABLE_NAME = '%1$s'", objName, dbName);
 			case Informix:
 				return String.format("SELECT (CASE s.tabtype WHEN 'T' THEN 'TABLE' WHEN 'V' THEN 'VIEW' ELSE 'OTHER' END) OTYPE FROM systables s WHERE s.tabname = '%1$s'", objName);
@@ -1025,6 +1088,9 @@ public class SFDBSrc extends EntityNoName
 				case Oracle:
 					dbType = Oracle;
 					break;
+				case DM:
+					dbType = bp.sys.DBSrcType.DM;
+					break;
 				case MySQL:
 					dbType = bp.sys.DBSrcType.MySQL;
 					break;
@@ -1046,6 +1112,15 @@ public class SFDBSrc extends EntityNoName
 				case HGDB:
 					dbType = bp.sys.DBSrcType.HGDB;
 					break;
+				case GBASE8CByOracle:
+					dbType = bp.sys.DBSrcType.GBASE8CByOracle;
+					break;
+				case GBASE8CByMySQL:
+					dbType = bp.sys.DBSrcType.GBASE8CByMySQL;
+					break;
+				case GBASE8A:
+					dbType = bp.sys.DBSrcType.GBASE8A;
+					break;
 				default:
 					throw new RuntimeException("没有涉及到的连接测试类型...");
 			}
@@ -1062,8 +1137,10 @@ public class SFDBSrc extends EntityNoName
 				sql.append("       Name" + "\r\n");
 				break;
 			case Oracle:
+			case bp.sys.DBSrcType.DM:
 			case bp.sys.DBSrcType.KingBaseR3:
 			case bp.sys.DBSrcType.KingBaseR6:
+			case DBSrcType.GBASE8CByOracle:
 				sql.append("SELECT uo.OBJECT_NAME No," + "\r\n");
 				sql.append("       uo.OBJECT_NAME Name" + "\r\n");
 				sql.append("  FROM user_objects uo" + "\r\n");
@@ -1071,6 +1148,8 @@ public class SFDBSrc extends EntityNoName
 				sql.append(" ORDER BY uo.OBJECT_NAME" + "\r\n");
 				break;
 			case bp.sys.DBSrcType.MySQL:
+			case DBSrcType.GBASE8CByMySQL:
+			case DBSrcType.GBASE8A:
 				sql.append("SELECT " + "\r\n");
 				sql.append("    table_name No," + "\r\n");
 				sql.append("    table_name Name" + "\r\n");
@@ -1142,6 +1221,9 @@ public class SFDBSrc extends EntityNoName
 				case Oracle:
 					dbType = Oracle;
 					break;
+				case DM:
+					dbType = bp.sys.DBSrcType.DM;
+					break;
 				case MySQL:
 					dbType = bp.sys.DBSrcType.MySQL;
 					break;
@@ -1162,6 +1244,15 @@ public class SFDBSrc extends EntityNoName
 					break;
 				case HGDB:
 					dbType = bp.sys.DBSrcType.HGDB;
+					break;
+				case GBASE8CByOracle:
+					dbType = bp.sys.DBSrcType.GBASE8CByOracle;
+					break;
+				case GBASE8CByMySQL:
+					dbType = bp.sys.DBSrcType.GBASE8CByMySQL;
+					break;
+				case GBASE8A:
+					dbType = bp.sys.DBSrcType.GBASE8A;
 					break;
 				default:
 					throw new RuntimeException("没有涉及到的连接测试类型...");
@@ -1187,8 +1278,10 @@ public class SFDBSrc extends EntityNoName
 				sql.append("       NAME" + "\r\n");
 				break;
 			case Oracle:
+			case bp.sys.DBSrcType.DM:
 			case bp.sys.DBSrcType.KingBaseR3:
 			case bp.sys.DBSrcType.KingBaseR6:
+			case DBSrcType.GBASE8CByOracle:
 				sql.append("SELECT uo.OBJECT_NAME AS No," + "\r\n");
 				sql.append("       '[' || (CASE uo.OBJECT_TYPE" + "\r\n");
 				sql.append("         WHEN 'TABLE' THEN" + "\r\n");
@@ -1212,6 +1305,8 @@ public class SFDBSrc extends EntityNoName
 				sql.append(" ORDER BY uo.OBJECT_TYPE, uo.OBJECT_NAME" + "\r\n");
 				break;
 			case bp.sys.DBSrcType.MySQL:
+			case DBSrcType.GBASE8CByMySQL:
+			case DBSrcType.GBASE8A:
 				sql.append("SELECT " + "\r\n");
 				sql.append("    table_name AS No," + "\r\n");
 				sql.append("    CONCAT('['," + "\r\n");
@@ -1395,6 +1490,9 @@ public class SFDBSrc extends EntityNoName
 				case Oracle:
 					dbType = Oracle;
 					break;
+				case DM:
+					dbType = bp.sys.DBSrcType.DM;
+					break;
 				case MySQL:
 					dbType = bp.sys.DBSrcType.MySQL;
 					break;
@@ -1406,6 +1504,15 @@ public class SFDBSrc extends EntityNoName
 					break;
 				case KingBaseR6:
 					dbType = bp.sys.DBSrcType.KingBaseR6;
+					break;
+				case GBASE8CByOracle:
+					dbType = bp.sys.DBSrcType.GBASE8CByOracle;
+					break;
+				case GBASE8CByMySQL:
+					dbType = bp.sys.DBSrcType.GBASE8CByMySQL;
+					break;
+				case GBASE8A:
+					dbType = bp.sys.DBSrcType.GBASE8A;
 					break;
 				default:
 					throw new RuntimeException("@没有涉及到的连接测试类型。");
@@ -1425,8 +1532,10 @@ public class SFDBSrc extends EntityNoName
 				}
 				break;
 			case Oracle:
+			case bp.sys.DBSrcType.DM:
 			case bp.sys.DBSrcType.KingBaseR3:
 			case bp.sys.DBSrcType.KingBaseR6:
+			case DBSrcType.GBASE8CByOracle:
 				if (Objects.equals(objType.toLowerCase(), "column"))
 				{
 					RunSQL(String.format("ALTER TABLE %1$s RENAME COLUMN %2$s TO %3$s", tableName, oldName, newName));
@@ -1445,6 +1554,8 @@ public class SFDBSrc extends EntityNoName
 				}
 				break;
 			case bp.sys.DBSrcType.MySQL:
+			case DBSrcType.GBASE8CByMySQL:
+			case DBSrcType.GBASE8A:
 				if (Objects.equals(objType.toLowerCase(), "column"))
 				{
 					String sql = String.format("SELECT c.COLUMN_TYPE FROM information_schema.columns c WHERE c.TABLE_SCHEMA = '%1$s' AND c.TABLE_NAME = '%2$s' AND c.COLUMN_NAME = '%3$s'", GetTableSchema(), tableName, oldName);
@@ -1507,6 +1618,9 @@ public class SFDBSrc extends EntityNoName
 				case Oracle:
 					dbType = Oracle;
 					break;
+				case DM:
+					dbType = bp.sys.DBSrcType.DM;
+					break;
 				case MySQL:
 					dbType = bp.sys.DBSrcType.MySQL;
 					break;
@@ -1519,6 +1633,15 @@ public class SFDBSrc extends EntityNoName
 				case KingBaseR6:
 					dbType = bp.sys.DBSrcType.KingBaseR6;
 					break;
+				case GBASE8CByOracle:
+					dbType = bp.sys.DBSrcType.GBASE8CByOracle;
+					break;
+				case GBASE8CByMySQL:
+					dbType = bp.sys.DBSrcType.GBASE8CByMySQL;
+					break;
+				case GBASE8A:
+					dbType = bp.sys.DBSrcType.GBASE8A;
+					break;
 				default:
 					throw new RuntimeException("没有涉及到的连接测试类型...");
 			}
@@ -1528,8 +1651,12 @@ public class SFDBSrc extends EntityNoName
 			case bp.sys.DBSrcType.MSSQL:
 				return " ISNULL(" + expression + "," + isNullBack + ")";
 			case Oracle:
+			case bp.sys.DBSrcType.DM:
+			case DBSrcType.GBASE8CByOracle:
 				return " NVL(" + expression + "," + isNullBack + ")";
 			case bp.sys.DBSrcType.MySQL:
+			case DBSrcType.GBASE8CByMySQL:
+			case DBSrcType.GBASE8A:
 				return " IFNULL(" + expression + "," + isNullBack + ")";
 			case bp.sys.DBSrcType.PostgreSQL:
 			case bp.sys.DBSrcType.UX:
@@ -1589,9 +1716,12 @@ public class SFDBSrc extends EntityNoName
 			case DM:
 			case KingBaseR3:
 			case KingBaseR6:
+			case GBASE8CByOracle:
 				sql = "SELECT COLUMN_NAME as FNAME,DATA_TYPE as FTYPE,DATA_LENGTH as FLEN,COLUMN_NAME as FDESC FROM all_tab_columns WHERE table_name = upper('" + tableName + "')";
 				break;
 			case MySQL:
+			case GBASE8CByMySQL:
+			case GBASE8A:
 				sql = "SELECT COLUMN_NAME FNAME,DATA_TYPE FTYPE,CHARACTER_MAXIMUM_LENGTH FLEN,COLUMN_COMMENT FDESC FROM information_schema.columns WHERE table_name='" + tableName + "' and TABLE_SCHEMA='" + GetTableSchema() + "'";
 				break;
 			default:
@@ -1641,6 +1771,9 @@ public class SFDBSrc extends EntityNoName
 				case Oracle:
 					dbType = Oracle;
 					break;
+				case DM:
+					dbType = bp.sys.DBSrcType.DM;
+					break;
 				case MySQL:
 					dbType = bp.sys.DBSrcType.MySQL;
 					break;
@@ -1652,6 +1785,15 @@ public class SFDBSrc extends EntityNoName
 					break;
 				case KingBaseR6:
 					dbType = bp.sys.DBSrcType.KingBaseR6;
+					break;
+				case GBASE8CByOracle:
+					dbType = bp.sys.DBSrcType.GBASE8CByOracle;
+					break;
+				case GBASE8CByMySQL:
+					dbType = bp.sys.DBSrcType.GBASE8CByMySQL;
+					break;
+				case GBASE8A:
+					dbType = bp.sys.DBSrcType.GBASE8A;
 					break;
 				default:
 					throw new RuntimeException("没有涉及到的连接测试类型...");
@@ -1683,8 +1825,10 @@ public class SFDBSrc extends EntityNoName
 				sql.append(String.format("WHERE  sc.id = OBJECT_ID('dbo.%1$s')", tableName) + "\r\n");
 				break;
 			case Oracle:
+			case bp.sys.DBSrcType.DM:
 			case bp.sys.DBSrcType.KingBaseR3:
 			case bp.sys.DBSrcType.KingBaseR6:
+			case DBSrcType.GBASE8CByOracle:
 				sql.append("SELECT utc.COLUMN_NAME AS No," + "\r\n");
 				sql.append("       utc.DATA_TYPE   AS DBType," + "\r\n");
 				sql.append("       utc.CHAR_LENGTH AS DBLength," + "\r\n");
@@ -1699,6 +1843,8 @@ public class SFDBSrc extends EntityNoName
 
 				break;
 			case bp.sys.DBSrcType.MySQL:
+			case DBSrcType.GBASE8CByMySQL:
+			case DBSrcType.GBASE8A:
 				//分别代表字段名,类型，描述，类型加长度（char（11））
 				sql.append("SELECT " + "\r\n");
 				sql.append("    column_name AS 'No'," + "\r\n");

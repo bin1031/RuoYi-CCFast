@@ -111,14 +111,17 @@ public class WorkCheck
 					qo.AddWhere(TrackAttr.FID, this.WorkID);
 				}
 			}
-
+			// 如果存在旧数据，还是按照时间排序，否则按照主键排序
+			String tableName = "ND" + Integer.parseInt(this.FlowNo) + "Track";
+			String strPK = DBAccess.RunSQLReturnString("SELECT MIN(MyPK) FROM " + tableName + " WHERE WorkID = " + this.WorkID);
 			if(this.FWCTimeModel == 0)
-				qo.addOrderByDesc(TrackAttr.RDT);
+				if(strPK.length() < 18) qo.addOrderByDesc(TrackAttr.RDT);
+				else qo.addOrderByDesc(TrackAttr.MyPK);
 			if(this.FWCTimeModel == 1)
-				qo.addOrderBy(TrackAttr.RDT);
-
+				if(strPK.length() < 18) qo.addOrderBy(TrackAttr.RDT);
+				else qo.addOrderBy(TrackAttr.MyPK);
 			String sql = qo.getSQL();
-			sql = sql.replace("WF_Track", "ND" + Integer.parseInt(this.FlowNo) + "Track");
+			sql = sql.replace("WF_Track", tableName);
 			DataTable dt = null;
 
 			//修复track 表.

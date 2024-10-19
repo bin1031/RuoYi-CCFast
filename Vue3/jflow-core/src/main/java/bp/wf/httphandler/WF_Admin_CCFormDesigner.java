@@ -217,7 +217,7 @@ public class WF_Admin_CCFormDesigner extends bp.difference.handler.DirectoryPage
 
 
         FrmDict entityDict = new FrmDict(md.getNo());
-        entityDict.CheckEnityTypeAttrsFor_EntityNoName();
+        entityDict.CheckEnityTypeAttrsFor_Dict();
         entityDict.InsertToolbarBtns();
 
 
@@ -272,7 +272,15 @@ public class WF_Admin_CCFormDesigner extends bp.difference.handler.DirectoryPage
             }
 
             if (DataType.IsNullOrEmpty(sort) == true) {
-                return "err@没有采集到表单存放目录.";
+                if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+                {
+                    sort = DBAccess.RunSQLReturnStringIsNull("SELECT No FROM Sys_FormTree WHERE ParentNo='0'", "100");
+                }
+                else
+                {
+                    sort = WebUser.getOrgNo();
+                }
+                //return "err@没有采集到表单存放目录.";
             }
 
             //    md.FK_FrmSort = sort;
@@ -307,14 +315,15 @@ public class WF_Admin_CCFormDesigner extends bp.difference.handler.DirectoryPage
             }
             md.Insert();
 
-            //增加上OID字段.
-            CCFormAPI.RepareCCForm(md.getNo());
-
             EntityType entityType = EntityType.forValue(this.GetRequestValInt("EntityType"));
-
+            md.setEntityType(entityType);  //设置类型.
 
             ///#region 如果是单据.
             if (entityType == EntityType.FrmBill) {
+
+                //增加上OID字段.
+                CCFormAPI.RepareCCForm(md.getNo());
+
                 FrmBill bill = new FrmBill(md.getNo());
                 bill.setEntityType(EntityType.FrmBill);
                 bill.setBillNoFormat("ccbpm{yyyy}-{MM}-{dd}-{LSH4}");
@@ -335,8 +344,11 @@ public class WF_Admin_CCFormDesigner extends bp.difference.handler.DirectoryPage
             ///#endregion 如果是单据.
 
 
-            ///#region 如果是实体 EnityNoName .
-            if (entityType == EntityType.FrmDict) {
+            ///#region 如果是实体 EnityNoName .FrmDict,FrmAsk
+            if (entityType == EntityType.FrmDict || entityType == EntityType.FrmAsk) {
+                //增加上OID字段.
+                CCFormAPI.RepareCCForm(md);
+
                 FrmDict entityDict = new FrmDict(md.getNo());
                 entityDict.setBillNoFormat("3"); //编码格式.001,002,003.
                 entityDict.setBtnNewModel(0);
@@ -348,11 +360,41 @@ public class WF_Admin_CCFormDesigner extends bp.difference.handler.DirectoryPage
                 entityDict.setEntityType(EntityType.FrmDict);
 
                 entityDict.Update();
-                entityDict.CheckEnityTypeAttrsFor_EntityNoName();
+                entityDict.CheckEnityTypeAttrsFor_Dict();
                 entityDict.InsertToolbarBtns();
             }
 
-            ///#endregion 如果是实体 EnityNoName .
+            ///#endregion 如果是实体 EnityNoName .FrmDict,FrmAsk
+            //#region 如果是实体 FrmEntityNoName
+            if ( entityType == EntityType.FrmEntityNoName)
+            {
+                FrmEntityNoName entityDict = new FrmEntityNoName(md.getNo());
+                entityDict.setBillNoFormat("3"); //编码格式.001,002,003.
+                //entityDict.setBtnNewModel(0);
+                //设置默认的查询条件.
+                entityDict.SetPara("IsSearchKey", 1);
+                entityDict.SetPara("DTSearchWay", 0);
+
+                entityDict.setEntityType(entityType);
+                entityDict.SetValByKey("EntityType", 5);
+
+                entityDict.Update();
+                entityDict.CheckEnityTypeAttrsFor_EntityNoName();
+
+                //生成按钮.
+                FrmDict frmDict = new FrmDict(md.getNo());
+                frmDict.InsertToolbarBtns();
+
+                md.SetValByKey("EnPK", "No");
+                md.Update();
+                //  entityDict.InsertToolbarBtns();
+
+                return "info@实体EntityNoName创建成功.";
+            }
+            //    #endregion 如果是实体  FrmEntityNoName
+
+            //增加上OID字段.
+            bp.sys.CCFormAPI.RepareCCForm(md);
 
             //创建表与字段.
             GEEntity en = new GEEntity(md.getNo());

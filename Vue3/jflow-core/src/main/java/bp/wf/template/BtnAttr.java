@@ -465,4 +465,17 @@ public class BtnAttr
 	*/
 	public static final String DelayedSendLab = "DelayedSendLab";
 	public static final String DelayedSendEnable = "DelayedSendEnable";
+
+	/**
+	 * 撤销规则
+	 */
+	public static final String CancelRole = "CancelRole";
+
+	/**
+	 * 预置处理人
+	 */
+	public static final String PreplaceWokerLab = "PreplaceWokerLab";
+	public static final String PreplaceWokerEnable = "PreplaceWokerEnable";
+
+
 }

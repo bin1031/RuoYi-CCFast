@@ -13,6 +13,7 @@ import bp.sys.OSModel;
 import bp.tools.AesEncodeUtil;
 import org.slf4j.LoggerFactory;
 import org.apache.commons.io.IOUtils;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.system.ApplicationHome;
 
 import javax.servlet.http.HttpServletRequest;
@@ -21,7 +22,7 @@ import javax.servlet.http.HttpServletRequest;
  * 系统配置
  *
  * @author thinkpad
- * 
+ *
  */
 public class SystemConfig {
     public static String AppCenterDBFieldCaseModel;
@@ -230,6 +231,7 @@ public class SystemConfig {
     // rtf打印单条审核信息
     // 0相关审核信息展示到同一个地方，
     // 1按配置的审核标签展示(默认为1).
+    // 2输出指定的节点指定审核人的信息
     public static int getWorkCheckShow() {
         return SystemConfig.GetValByKeyInt("WorkCheckShow", 1);
     }
@@ -823,7 +825,7 @@ public class SystemConfig {
      * @return
      */
     public static String getCustomerNo() {
-        return getAppSettings().get("CustomerNo").toString();
+        return GetValByKey("CustomerNo", "ccflow");
     }
 
     /**
@@ -832,7 +834,7 @@ public class SystemConfig {
      * @return
      */
     public static String getCustomerName() {
-        return getAppSettings().get("CustomerName").toString();
+        return GetValByKey("CustomerName", "济南驰骋信息技术有限公司");
     }
 
     public static String getCustomerURL() {
@@ -871,28 +873,39 @@ public class SystemConfig {
     /// 企业标识
     /// </summary>
     public static String getWX_CorpID() {
-        return getAppSettings().get("CorpID").toString();
+        return GetValByKey("CorpID", "");
+    }
+
+    /// <summary>
+    /// 是否使用微信企业号中的通讯录帐号登录
+    /// </summary>
+    public static String getOZType() {
+        return GetValByKey("OZType", "");
+    }
+
+    public static String getOZParentNo() {
+        return GetValByKey("OZParentNo", "");
     }
 
     /// <summary>
     /// 帐号钥匙
     /// </summary>
     public static String getWX_AppSecret() {
-        return getAppSettings().get("AppSecret").toString();
+        return GetValByKey("AppSecret", "");
     }
 
     /// <summary>
     /// 应用令牌
     /// </summary>
     public static String getWX_WeiXinToken() {
-        return getAppSettings().get("WeiXinToken").toString();
+        return GetValByKey("WeiXinToken", "");
     }
 
     /// <summary>
     /// 应用加密所用的秘钥
     /// </summary>
     public static String getWX_EncodingAESKey() {
-        return getAppSettings().get("EncodingAESKey").toString();
+        return GetValByKey("EncodingAESKey", "");
     }
 
     /// <summary>
@@ -906,23 +919,23 @@ public class SystemConfig {
     /// 应用ID
     /// </summary>
     public static String getWX_AgentID() {
-        return getAppSettings().get("AgentID").toString();
+        return GetValByKey("AgentID", "");
     }
 
     /// <summary>
     /// 消息链接网址
     /// </summary>
     public static String getWX_MessageUrl() {
-        return getAppSettings().get("WeiXin_MessageUrl").toString();
+        return GetValByKey("WeiXin_MessageUrl", "");
     }
 
     /// #endregion
     public static String getWXGZH_WeiXinToken() {
-        return getAppSettings().get("GZHToKen").toString();
+        return GetValByKey("GZHToKen", "");
     }
 
     public static String getWXGZH_Appid() {
-        return getAppSettings().get("GZHAppid").toString();
+        return GetValByKey("GZHAppid", "");
     }
 
     public static boolean getMessageIsEnableDingDing() {
@@ -935,6 +948,10 @@ public class SystemConfig {
 
     public static boolean getMessageIsEnableSelf() {
         return GetValByKeyBoolen("MessageIsEnableSelf", false);
+    }
+
+    public static boolean getMessageIsEnableRabbitMQ() {
+        return GetValByKeyBoolen("MessageIsEnableRabbitMQ", false);
     }
 
     public static boolean getMessageIsEnableEmail() {
@@ -1057,7 +1074,12 @@ public class SystemConfig {
      * @return
      * @throws Exception
      */
+    @Value("spring.datasource.name")
+    public static String name;
     public static String getUser() {
+    if (SystemConfig.getAppCenterDBType() == DBType.DM){
+        return getAppCenterDBDatabase();
+    }
 
         if (SystemConfig.getCustomerNo().equals("BWDA")) {
             String user = getAppSettings().get("JflowUser.encryption").toString();
@@ -1066,6 +1088,7 @@ public class SystemConfig {
         }
 
         return getAppSettings().get("JflowUser").toString();
+
     }
 
     public static String getPassword() throws Exception {
@@ -1110,6 +1133,12 @@ public class SystemConfig {
                 return DBType.HGDB;
             } else if (dbType.equalsIgnoreCase("PostgreSQL") || dbType.equalsIgnoreCase("PGSQL")) {
                 return DBType.PostgreSQL;
+            }else if(dbType.equalsIgnoreCase("GBASE8CByOracle")){
+                return DBType.GBASE8CByOracle;
+            }else if(dbType.equalsIgnoreCase("GBASE8CByMySQL")){
+                return DBType.GBASE8CByMySQL;
+            }else if(dbType.equalsIgnoreCase("GBASE8A")){
+                return DBType.GBASE8A;
             }
         }
         throw new RuntimeException("位置的数据库类型，请配置AppCenterDBType属性。");
@@ -1130,6 +1159,9 @@ public class SystemConfig {
             case HGDB:
             case PostgreSQL:
             case MySQL:
+            case GBASE8CByOracle:
+            case GBASE8CByMySQL:
+            case GBASE8A:
                 return ":";
             case Informix:
                 return "?";
@@ -1146,6 +1178,7 @@ public class SystemConfig {
             case DM:
             case HGDB:
             case PostgreSQL:
+            case GBASE8CByOracle:
                 return "Length";
             case MSSQL:
                 return "LEN";
@@ -1169,6 +1202,7 @@ public class SystemConfig {
             case KingBaseR3:
             case KingBaseR6:
             case DM:
+            case GBASE8CByOracle:
                 return "substr";
             case MSSQL:
                 return "substring";
@@ -1204,6 +1238,9 @@ public class SystemConfig {
             case MySQL:
             case DM:
             case Informix:
+            case GBASE8CByOracle:
+            case GBASE8CByMySQL:
+            case GBASE8A:
                 return "||";
             default:
                 return "+";
@@ -1263,12 +1300,11 @@ public class SystemConfig {
      * 加密方式
      */
     public static String getIsPasswordEncryptionType() {
-        String s = (String) ((SystemConfig.getAppSettings().get("IsPasswordEncryptionType") instanceof String)
-                ? SystemConfig.getAppSettings().get("IsPasswordEncryptionType") : null);
-        if (s == null) {
-            return "0";
-        }
-        return s;
+        return SystemConfig.GetValByKey("IsPasswordEncryptionType", "0");
+    }
+
+    public static String getIsEncryptionKey() {
+        return SystemConfig.GetValByKey("IsEncryptionKey", "lCCqkL1BfSwt2M@5");
     }
 
     /**
@@ -1416,6 +1452,7 @@ public class SystemConfig {
         return SystemConfig.GetValByKey("AppID", "");
     }
 
+
     public static String getSaasHost() throws Exception {
         String str = bp.difference.SystemConfig.getAppSettings().get("SaasHost").toString();
         if (DataType.IsNullOrEmpty(str) == true) {
@@ -1453,7 +1490,10 @@ public class SystemConfig {
             case KingBaseR6:
             case PostgreSQL:
             case HGDB:
+            case GBASE8CByOracle:
                 return FieldCaseModel.Lowercase;
+//            case Oracle:
+            case DM:
             default:
                 return FieldCaseModel.None;
         }
@@ -1486,8 +1526,11 @@ public class SystemConfig {
         return SystemConfig.GetValByKeyBoolen("RedisIsEnable", true);
     }
 
-    public static String getOZType() {
-        return SystemConfig.GetValByKey("OZType", "");
+
+    public static String DeptDefaultNo() {
+        String str = getAppSettings().get("DeptDefaultNo").toString();
+        return str;
     }
+
 
 }

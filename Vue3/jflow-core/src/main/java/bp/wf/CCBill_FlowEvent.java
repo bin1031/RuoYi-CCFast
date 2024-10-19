@@ -31,7 +31,7 @@ public class CCBill_FlowEvent
 			Row row = wn.rptGe.getRow();
 
 			//创建实体.
-			GEEntity geEn = new GEEntity(dictFrmID, dictWorkID);
+			GEEntityOID geEn = new GEEntityOID(dictFrmID, dictWorkID);
 			for (String key : row.keySet())
 			{
 				if (key.indexOf("bak") == 0)

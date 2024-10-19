@@ -377,7 +377,7 @@ public abstract class FlowEventBase
 	/** 
 	 发送成功时
 	*/
-	public String SendSuccess() {
+	public String SendSuccess() throws Exception {
 		return null;
 	}
 	/** 

@@ -125,10 +125,56 @@ public class WF_CCBill_Admin_Method extends bp.difference.handler.DirectoryPageB
 		//   handler.AddPara
 		handlerFrm.Imp_CopyFrm("ND" + Integer.parseInt(flowNo + "01"), this.getFrmID());
 
+		//把Title,BillNo隐藏
+		String newFrmID = "ND" + Integer.parseInt(flowNo + "01");
+		MapAttr mapAttrT = new MapAttr(newFrmID, "Title");
 
+		MapAttr mapAttrB = new MapAttr(newFrmID, "BillNo");
 
-			///#endregion 把表单导入到流程上去.
+		//增加DictNo,DictName
+		MapAttr mapAttr = new MapAttr();
+		mapAttr.setFrmID(newFrmID);
+		mapAttr.setEditType(EditType.UnDel);
+		mapAttr.setKeyOfEn("DictNo");
+		mapAttr.setName(mapAttrB.getName()); // "流程标题";
+		mapAttr.setMyDataType(DataType.AppString);
+		mapAttr.setUIContralType(UIContralType.TB);
+		mapAttr.setLGType(FieldTypeS.Normal);
+		mapAttr.setUIVisible(true);
+		mapAttr.setUIIsEnable(false);
+		mapAttr.setUIIsLine(mapAttrB.getUIIsLine());
+		mapAttr.setUIWidth(251);
+		mapAttr.setMinLen(0);
+		mapAttr.setMaxLen(200);
+		mapAttr.setIdx(-100);
+		mapAttr.Insert();
 
+		mapAttr = new MapAttr();
+		mapAttr.setFrmID(newFrmID);
+		mapAttr.setEditType(EditType.UnDel);
+		mapAttr.setKeyOfEn("DictName");
+		mapAttr.setName(mapAttrT.getName()); // "流程标题";
+		mapAttr.setMyDataType(DataType.AppString);
+		mapAttr.setUIContralType(UIContralType.TB);
+		mapAttr.setLGType(FieldTypeS.Normal);
+		mapAttr.setUIVisible(true);
+		mapAttr.setUIIsEnable(false);
+		mapAttr.setUIIsLine(mapAttrT.getUIIsLine());
+		mapAttr.setUIWidth(251);
+		mapAttr.setMinLen(0);
+		mapAttr.setMaxLen(200);
+		mapAttr.setIdx(-100);
+		mapAttr.Insert();
+
+		mapAttrT.setUIVisible(false);
+		mapAttrT.setName("标题");
+		mapAttrT.Update();
+
+		mapAttrB.setUIVisible(false);
+		mapAttrB.setName("单据编号");
+		mapAttrB.Update();
+
+        //#endregion 把表单导入到流程上去.
 		//创建方法.
 		Method en = new Method();
 		en.setFrmID(this.getFrmID());
@@ -145,7 +191,6 @@ public class WF_CCBill_Admin_Method extends bp.difference.handler.DirectoryPageB
 		en.setFlowNo(flowNo);
 		en.SetPara("EnName", "TS.CCBill.MethodFlowEtc"); //新增.
 		en.Insert();
-
 
 	 //   //创建查询菜单.放入到与该实体平行的位置.
 	 //   BP.CCFast.CCMenu.Menu menu = new BP.CCFast.CCMenu.Menu();

@@ -482,6 +482,7 @@ public class CCMobile_CCForm extends bp.difference.handler.DirectoryPageBase
 			while ((line = in.readLine()) != null) {
 				result += line;
 			}
+			return result;
 		} catch (Exception e) {
 			System.err.printf("获取token失败！");
 			e.printStackTrace(System.err);

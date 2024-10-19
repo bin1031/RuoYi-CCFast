@@ -285,4 +285,172 @@ public class Dept extends EntityTree
 		//InitFlowSortTree();
 		//return "设置成功,[" + ad.getNo() + "," + ad.getName() +"]重新登录就可以看到.";
 	}
+	public final String SetDept2Org2024(String adminer, String depts) throws Exception {
+		if (WebUser.getNo().equals("admin") == false)
+		{
+			return "err@非admin管理员，您无法执行该操作.";
+		}
+
+		//检查是否有该用户.
+		Emp emp = new Emp();
+		emp.setUserID(adminer);
+		if (emp.RetrieveFromDBSources() == 0)
+		{
+			return "err@用户编号错误:" + adminer;
+		}
+		//检查该部门是否是独立组织.
+		bp.wf.port.admin2group.Org org = new bp.wf.port.admin2group.Org();
+		org.setNo(this.getNo());
+		if (org.RetrieveFromDBSources() == 1)
+		{
+			return "err@当前已经是独立组织.";
+		}
+
+		org.setName(this.getName()); //把部门名字改为组织名字.
+
+		//设置管理员信息.
+		org.setAdminer(emp.getUserID());
+		org.setAdminerName(emp.getName());
+		//设置级联关系.
+		org.setParentNo(DBAccess.RunSQLReturnString("SELECT ParentNo FROM Port_Dept WHERE No='" + org.getNo() + "'"));
+		org.setParentName(DBAccess.RunSQLReturnString("SELECT Name FROM Port_Dept WHERE No='" + org.getNo() + "'"));
+
+		org.Insert();
+
+		//增加到管理员.
+		OrgAdminer oa = new OrgAdminer();
+		oa.setEmpNo(emp.getUserID());
+		oa.setEmpName(emp.getName());
+		oa.setOrgNo(this.getNo());
+		oa.Insert();
+		//设置部门编号.
+		this.setOrgNo(this.getNo());
+		this.DirectUpdate();
+
+		DeptEmp deptEmp = new DeptEmp();
+		deptEmp.setMyPK(this.getNo() + "_" + adminer);
+		if (deptEmp.RetrieveFromDBSources() == 0)
+		{
+			deptEmp.SetValByKey("FK_Dept", this.getNo());
+			deptEmp.SetValByKey("FK_Emp", adminer);
+			deptEmp.SetValByKey("OrgNo", this.getNo());
+			deptEmp.Insert();
+		}
+		else
+		{
+			deptEmp.SetValByKey("OrgNo", this.getNo());
+			deptEmp.Update(); //更新.
+		}
+
+		//更新主部门.
+		WebUser.ChangeMainDept(adminer, this.getNo());
+		emp.SetValByKey("FK_Dept", this.getNo());
+
+		//设置组织ID.
+		String[] ids = depts.split(java.util.regex.Pattern.quote(","), -1);
+		for (int i = 0; i < ids.length; i++)
+		{
+			String deptID = ids[i];
+			DBAccess.RunSQL("UPDATE Port_Dept SET OrgNo='" + this.getNo() + "' WHERE No='" + deptID + "'");
+			DBAccess.RunSQL("UPDATE Port_DeptEmp SET OrgNo='" + this.getNo() + "' WHERE FK_Dept='" + deptID + "'");
+			DBAccess.RunSQL("UPDATE Port_DeptEmpStation SET OrgNo='" + this.getNo() + "' WHERE FK_Dept='" + deptID + "'");
+		}
+
+		//如果不是视图. 所有的组织都有自己的岗位体系.
+		if (DBAccess.IsView("Port_StationType") == false && bp.difference.SystemConfig.getGroupStationModel() == 0)
+		{
+			StationTypes sts = new StationTypes();
+			sts.Retrieve("OrgNo", this.getNo());
+			if (sts.size() == 0)
+			{
+
+//C# TO JAVA CONVERTER TASK: There is no preprocessor in Java:
+				///#region 高层角色.
+				StationType st = new StationType();
+				st.setNo(DBAccess.GenerGUID(0, null, null));
+				st.setName("高层岗");
+				st.setOrgNo(this.getNo());
+				st.DirectInsert();
+
+				Station sta = new Station();
+				sta.setNo(DBAccess.GenerGUID(0, null, null));
+				sta.setName("总经理");
+				sta.setOrgNo(this.getNo());
+				sta.setFKStationType(st.getNo());
+				sta.DirectInsert();
+				///#endregion 高层角色.
+
+				///#region 中层岗.
+				st = new StationType();
+				st.setNo(DBAccess.GenerGUID(0, null, null));
+				st.setName("中层岗");
+				st.setOrgNo(this.getNo());
+				st.DirectInsert();
+
+				sta = new Station();
+				sta.setNo(DBAccess.GenerGUID(0, null, null));
+				sta.setName("财务部经理");
+				sta.setOrgNo(this.getNo());
+				sta.setFKStationType(st.getNo());
+				sta.DirectInsert();
+
+				sta = new Station();
+				sta.setNo(DBAccess.GenerGUID(0, null, null));
+				sta.setName("研发部经理");
+				sta.setOrgNo(this.getNo());
+				sta.setFKStationType(st.getNo());
+				sta.DirectInsert();
+
+				sta = new Station();
+				sta.setNo(DBAccess.GenerGUID(0, null, null));
+				sta.setName("市场部经理");
+				sta.setOrgNo(this.getNo());
+				sta.setFKStationType(st.getNo());
+				sta.DirectInsert();
+				///#endregion 中层岗.
+
+				///#region 基层岗.
+				st = new StationType();
+				st.setNo(DBAccess.GenerGUID(0, null, null));
+				st.setName("基层岗");
+				st.setOrgNo(this.getNo());
+				st.DirectInsert();
+
+				sta = new Station();
+				sta.setNo(DBAccess.GenerGUID(0, null, null));
+				sta.setName("会计岗");
+				sta.setOrgNo(this.getNo());
+				sta.setFKStationType(st.getNo());
+				sta.DirectInsert();
+
+				sta = new Station();
+				sta.setNo(DBAccess.GenerGUID(0, null, null));
+				sta.setName("销售岗");
+				sta.setOrgNo(this.getNo());
+				sta.setFKStationType(st.getNo());
+				sta.DirectInsert();
+
+				sta = new Station();
+				sta.setNo(DBAccess.GenerGUID(0, null, null));
+				sta.setName("程序员岗");
+				sta.setOrgNo(this.getNo());
+				sta.setFKStationType(st.getNo());
+				sta.DirectInsert();
+                //    #endregion 基层岗.
+			}
+		}
+
+		// 返回他的检查信息，这个方法里，已经包含了自动创建独立组织的，表单树，流程树。
+		// 自动他创建，角色类型，角色信息.
+		String info = org.DoCheck();
+
+		if (info.indexOf("err@") == 0)
+			return info;
+
+		return "设置成功.";
+		//初始化表单树，流程树.
+		//InitFlowSortTree();
+		//return "设置成功,[" + ad.No + "," + ad.Name + "]重新登录就可以看到.";
+	}
 }
+

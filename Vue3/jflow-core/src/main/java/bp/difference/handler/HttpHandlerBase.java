@@ -12,7 +12,7 @@ import bp.tools.StringHelper;
 
 public abstract class HttpHandlerBase
 {
-	/** 
+	/**
 	 * 获取 "Handler业务处理类"的Type
 	 * 注意： "Handler业务处理类"必须继承自bp.wf.httphandler.WebContralBase</p>
 	*/
@@ -22,27 +22,27 @@ public abstract class HttpHandlerBase
 	{
 		return false;
 	}
-	
+
 	public void ProcessRequestPost(Object mycontext)
-	{	
+	{
 		PrintWriter out =null;
 		//创建 ctrl 对象.
 		Object tempVar = mycontext;
-		
+
 		DirectoryPageBase ctrl = (DirectoryPageBase)((tempVar instanceof DirectoryPageBase) ? tempVar : null);
-		
-		
-		String mName=ctrl.GetRequestVal("DoMethod");			
-		String msg="";			
-		if (mName==null || mName=="null")		
+
+
+		String mName=ctrl.GetRequestVal("DoMethod");
+		String msg="";
+		if (mName==null || mName=="null")
 			msg ="方法[" + ctrl.getDoType() + "]类[" + this.getCtrlType().toString() + "]";
 		else
-			msg ="方法[" + mName+ "]类[" + this.getCtrlType().toString() + "]，";	 
-		
+			msg ="方法[" + mName+ "]类[" + this.getCtrlType().toString() + "]，";
+
 		bp.da.Log.DebugWriteInfo(msg);
 	//	out.write(msg);
-		
-		   
+
+
 		try
 		{
 			//执行方法返回json.
@@ -61,13 +61,13 @@ public abstract class HttpHandlerBase
 		}
 		catch (Exception ex)
 		{
-			
-			String err=ex.getMessage();	
-			
-			String paras="";	
-			 
+
+			String err=ex.getMessage();
+
+			String paras="";
+
 			paras+= ctrl.GetRequestVal("DoMethod");
-			 
+
 			//返回执行错误的结果.
 			if (ex.getCause() != null)
 			{
@@ -77,12 +77,12 @@ public abstract class HttpHandlerBase
 			{
 				err+="err@在执行类[" + this.getCtrlType().toString() + "]，方法[" + ctrl.getDoType() + "]["+paras+"]错误 \t\n @" + ex.getMessage() + " \t\n @技术信息:" + ex.getStackTrace();
 			}
-			
+
 			bp.da.Log.DebugWriteError(err);
-			
+
 			out.write(err);
-			
-			
+
+
 		}finally{
 			if(null !=out){
 				out.close();
@@ -304,85 +304,7 @@ public abstract class HttpHandlerBase
 //		//setMyPK(request.getParameter("MyPK"));
 //	}
 
-    /**
-     * 输出Alert
-     * param response
-     * param msg
-     * @throws IOException
-     */
-    protected void printAlert(HttpServletResponse response, String msg) throws IOException{
-        response.setContentType("text/html; charset=utf-8");
-        PrintWriter out = response.getWriter();
-        out.write("<script language='javascript'>alert('" + msg + "');</script>");
-        out.flush();
-    }
-    protected void printAlertReload(HttpServletResponse response, String msg,String url) throws IOException{
-        response.setContentType("text/html; charset=utf-8");
-        PrintWriter out = response.getWriter();
-        out.write("<script language='javascript'>alert('" + msg + "');window.location.href='"+url+"';</script>");
-        out.flush();
-    }
-    protected void windowReload(HttpServletResponse response, String url) throws IOException{
-        response.setContentType("text/html; charset=utf-8");
-        PrintWriter out = response.getWriter();
-        out.write("<script language='javascript'>window.location.href='"+url+"';</script>");
-        out.flush();
-    }
-    protected void wirteMsg(HttpServletResponse response, String msg) throws IOException{
-        if(null == msg){
-            return;
-        }
-        response.setContentType("text/html; charset=utf-8");
-        PrintWriter out = response.getWriter();
-        out.write(msg);
-        out.flush();
-    }
-    protected void winCloseWithMsg(HttpServletResponse response, String mess) throws IOException
-    {
-        //this.ResponseWriteRedMsg(mess);
-        //return;
-        mess = mess.replace("'", "＇");
 
-        mess = mess.replace("\"", "＂");
-
-        mess = mess.replace(";", "；");
-        mess = mess.replace(")", "）");
-        mess = mess.replace("(", "（");
-
-        mess = mess.replace(",", "，");
-        mess = mess.replace(":", "：");
-
-
-        mess = mess.replace("<", "［");
-        mess = mess.replace(">", "］");
-
-        mess = mess.replace("[", "［");
-        mess = mess.replace("]", "］");
-
-
-        mess = mess.replace("@", "\\n@");
-
-        mess = mess.replace("\r\n", "");
-
-        response.setContentType("text/html; charset=utf-8");
-        PrintWriter out = response.getWriter();
-        out.write("<script language='javascript'>alert('" + mess + "'); window.close()</script>");
-        out.flush();
-    }
-
-    protected void winCloseWithMsg1(HttpServletResponse response,String val) throws IOException{
-        response.setContentType("text/html; charset=utf-8");
-        PrintWriter out = response.getWriter();
-        out.write("<script language='javascript'> if(window.opener != undefined){window.top.returnValue = '" + val + "';} else { window.returnValue = '" + val + "';} window.close(); </script>");
-        out.flush();
-    }
-
-    protected void winClose(HttpServletResponse response) throws IOException{
-        response.setContentType("text/html; charset=utf-8");
-        PrintWriter out = response.getWriter();
-        out.write("<script language='javascript'> window.close();</script>");
-        out.flush();
-    }
     public int getFK_Node() {
         String str = ContextHolderUtils.getRequest().getParameter("FK_Node");
         if (str == null || str.equals("")||str.equals("null"))
@@ -390,9 +312,6 @@ public abstract class HttpHandlerBase
         return Integer.parseInt(str);
     }
 
-//	public void setNodeID(String fK_Node) {
-//		FK_Node = fK_Node;
-//	}
 
     public long getFID() {
         String str = ContextHolderUtils.getRequest().getParameter("FID");

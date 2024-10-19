@@ -31,11 +31,18 @@ public class ND10Rpt  extends EntityOID {
     public final void setDKSta(int value){this.SetValByKey(ND10RptAttr.DKSta, value);
     }
 
-    public final String getHCQSMM()  {
-        return this.GetValStringByKey(ND10RptAttr.HCQSMM);
+    public final String getSQL_HeChaQiShu()  {
+        return this.GetValStringByKey(ND10RptAttr.SQL_HeChaQiShu);
     }
-    public final void setHCQSMM(String value){
-        this.SetValByKey(ND10RptAttr.HCQSMM, value);
+    public final void setSQL_HeChaQiShu(String value){
+        this.SetValByKey(ND10RptAttr.SQL_HeChaQiShu, value);
+    }
+
+    public final String getSQL_HeChaQiShuT()  {
+        return this.GetValStringByKey(ND10RptAttr.SQL_HeChaQiShuT);
+    }
+    public final void setSQL_HeChaQiShuT(String value){
+        this.SetValByKey(ND10RptAttr.SQL_HeChaQiShuT, value);
     }
 
     public final String getGEOMETRY()  {
@@ -76,6 +83,34 @@ public class ND10Rpt  extends EntityOID {
     public final void setSHuoShuSX(String value){
         this.SetValByKey(BasicInfoAttr.SHuoShuSX, value);
     }
+    public final String getJDBH()  {
+        return this.GetValStrByKey(ND10RptAttr.JDBH);
+    }
+    public final void setJDBH(String value){
+        this.SetValByKey(ND10RptAttr.JDBH, value);
+    }
+
+    public final String getJDMC()  {
+        return this.GetValStrByKey(ND10RptAttr.JDMC);
+    }
+    public final void setJDMC(String value){
+        this.SetValByKey(ND10RptAttr.JDMC, value);
+    }
+
+    public final String getJDTBMJ()  {
+        return this.GetValStrByKey(ND10RptAttr.JDTBMJ);
+    }
+    public final void setJDTBMJ(String value){
+        this.SetValByKey(ND10RptAttr.JDTBMJ, value);
+    }
+
+    public final String getHCTBMJ()  {
+        return this.GetValStrByKey(ND10RptAttr.HCTBMJ);
+    }
+    public final void setHCTBMJ(String value){
+        this.SetValByKey(ND10RptAttr.HCTBMJ, value);
+    }
+
     /**
      * 重写基类方法
      */
@@ -92,9 +127,11 @@ public class ND10Rpt  extends EntityOID {
 
         map.AddTBString(ND10RptAttr.HCTBBH, null, "核查图斑编号", true, false, 0, 200, 100);
         map.AddTBInt(ND10RptAttr.BatchNum, 0, "拆分号", true, false);
+        map.AddTBInt(ND10RptAttr.ObjectId, 0, ND10RptAttr.ObjectId, true, false);
         map.AddTBString(ND10RptAttr.SCJDTBBH, null, "蔬菜基地图斑编号", true, false, 0, 200, 100);
-        map.AddTBDate(ND10RptAttr.HCQSMM, null, "核查期数", true, false);
-        map.AddTBInt(ND10RptAttr.JDBH, 0, "基地编号", true, true);
+        map.AddDDLEntities(ND10RptAttr.SQL_HeChaQiShu, null, "核查期数", new HeChaQiShus(), true);
+        map.AddTBString(ND10RptAttr.SQL_HeChaQiShuT, null, "核查期数", false, true, 0, 200, 100);
+        map.AddTBString(ND10RptAttr.JDBH, null, "基地编号", true, false, 0, 200, 100);
         map.AddTBString(ND10RptAttr.JDMC, null, "基地名称", true, false, 0, 200, 100);
         map.AddTBString(ND10RptAttr.GEOMETRY, null, "基地坐标", true, false, 0, 5000, 100);
         map.AddTBFloat(ND10RptAttr.JDTBMJ, 0, "基地图斑面积(亩)", true, true);

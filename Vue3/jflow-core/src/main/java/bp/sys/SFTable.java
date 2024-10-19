@@ -169,6 +169,10 @@ public class SFTable extends EntityNoName
 					{
 						pa[1] = pa[1].replace("@WebUser.FK_Dept", WebUser.getDeptNo());
 					}
+					if (pa[1].contains("@WebUser.DeptNo"))
+					{
+						pa[1] = pa[1].replace("@WebUser.DeptNo", WebUser.getDeptNo());
+					}
 				}
 				catch (java.lang.Exception e)
 				{
@@ -478,11 +482,11 @@ public class SFTable extends EntityNoName
 			String sql = "";
 			if (this.getCodeStruct() == CodeStruct.NoName)
 			{
-				sql = "SELECT MyPK, BH AS No, Name FROM Sys_SFTableDtl WHERE FK_SFTable='" + this.getNo() + "'";
+				sql = "SELECT BH AS No, Name FROM Sys_SFTableDtl WHERE FK_SFTable='" + this.getNo() + "'";
 			}
 			else
 			{
-				sql = "SELECT MyPK, BH AS No, Name,ParentNo FROM Sys_SFTableDtl WHERE FK_SFTable='" + this.getNo() + "'";
+				sql = "SELECT BH AS No, Name,ParentNo FROM Sys_SFTableDtl WHERE FK_SFTable='" + this.getNo() + "'";
 			}
 			DataTable dt = src.RunSQLReturnTable(sql);
 
@@ -556,20 +560,23 @@ public class SFTable extends EntityNoName
 			///#endregion
 		throw new RuntimeException("err@没有判断的类型." + this.getSrcTable());
 	}
+	public String SaveData(String no, String name, String fk_SFTable) throws Exception {
+		return InsertData(no, name, fk_SFTable);
+	}
 	/**
 	 修改外键数据
 
 	 @return
 	*/
-	public final void UpdateData(String No, String Name, String FK_SFTable) throws Exception {
+	public final void UpdateData(String no, String name, String FK_SFTable) throws Exception {
 		String sql = "";
 		if (Objects.equals(this.getSrcType(), DictSrcType.SysDict))
 		{
-			sql = "UPDATE Sys_SFTableDtl SET Name = '" + Name + "' WHERE MyPK='" + FK_SFTable + "_" + No + "'";
+			sql = "UPDATE Sys_SFTableDtl SET Name = '" + name + "' WHERE MyPK='" + FK_SFTable + "_" + no + "'";
 		}
 		else
 		{
-			sql = "UPDATE " + FK_SFTable + " SET Name = '" + Name + "' WHERE No = '" + No + "'";
+			sql = "UPDATE " + FK_SFTable + " SET Name = '" + name + "' WHERE No = '" + no + "'";
 		}
 		DBAccess.RunSQL(sql);
 	}
@@ -578,17 +585,42 @@ public class SFTable extends EntityNoName
 
 	 @return
 	*/
-	public final void InsertData(String No, String Name, String FK_SFTable) throws Exception {
-		String sql = "";
+	public final String InsertData(String no, String name, String fk_SFTable) throws Exception {
+
 		if (Objects.equals(this.getSrcType(), bp.sys.DictSrcType.SysDict))
 		{
-			sql = "insert into  Sys_SFTableDtl(MyPK,FK_SFTable,BH,Name) values('" + FK_SFTable + "_" + No + "','" + FK_SFTable + "','" + No + "','" + Name + "')";
+			String mypk = fk_SFTable + "_" + no;
+			SFTableDtl dtl = new SFTableDtl();
+			dtl.setMyPK(mypk);
+			if (dtl.RetrieveFromDBSources() == 0)
+			{
+				dtl.setBH(no);
+				dtl.setName(name);
+				dtl.setFKSFTable(fk_SFTable);
+				dtl.Insert();//插入.
+			}
+			else
+			{
+				dtl.setBH(no);
+				dtl.setName(name);
+				dtl.setFKSFTable(fk_SFTable);
+				dtl.Update();//插入.
+			}
+			return "执行成功.";
+			//  sql = "insert into  Sys_SFTableDtl(MyPK,FK_SFTable,BH,Name) values('" + FK_SFTable + "_" + No + "','" + FK_SFTable + "','" + No + "','" + Name + "')";
 		}
 		else
 		{
-			sql = "insert into  " + FK_SFTable + "(No,Name) values('" + No + "','" + Name + "')";
+			String sql = "SELECT No,Name FROM " + fk_SFTable + " WHERE No='" + no + "'";
+			DataTable dt = DBAccess.RunSQLReturnTable(sql);
+			if (dt.Rows.size() == 0)
+				sql = "insert into  " + fk_SFTable + "(No,Name) values('" + this.getNo() + "','" + this.getName() + "')";
+			else
+				sql = "UPDATE " + fk_SFTable + " SET Name = '" + this.getName() + "' WHERE No = '" + this.getNo() + "'";
+			DBAccess.RunSQL(sql);
+			return "执行成功.";
+
 		}
-		DBAccess.RunSQL(sql);
 	}
 
 	/**
@@ -632,11 +664,15 @@ public class SFTable extends EntityNoName
 							sql = "SELECT to_number( MAX(" + field + ") ,'99999999')+1   FROM Sys_SFTableDtl where FK_SFTable='" + table + "'";
 							break;
 						case Oracle:
+						case DM:
 						case KingBaseR3:
 						case KingBaseR6:
+						case GBASE8CByOracle:
 							sql = "SELECT MAX(" + field + ") +1 AS No FROM Sys_SFTableDtl where FK_SFTable='" + table + "'";
 							break;
 						case MySQL:
+						case GBASE8A:
+						case GBASE8CByMySQL:
 							sql = "SELECT CONVERT(MAX(CAST(" + field + " AS SIGNED INTEGER)),SIGNED) +1 AS No FROM Sys_SFTableDtl where FK_SFTable='" + table + "'";
 							break;
 						case Informix:
@@ -676,11 +712,15 @@ public class SFTable extends EntityNoName
 						sql = "SELECT to_number( MAX(" + field + ") ,'99999999')+1   FROM " + table;
 						break;
 					case Oracle:
+					case DM:
 					case KingBaseR3:
 					case KingBaseR6:
+					case GBASE8CByOracle:
 						sql = "SELECT MAX(" + field + ") +1 AS No FROM " + table;
 						break;
 					case MySQL:
+					case GBASE8CByMySQL:
+					case GBASE8A:
 						sql = "SELECT CONVERT(MAX(CAST(" + field + " AS SIGNED INTEGER)),SIGNED) +1 AS No FROM " + table;
 						break;
 					case Informix:

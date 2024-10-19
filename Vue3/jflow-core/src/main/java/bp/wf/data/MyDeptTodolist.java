@@ -331,7 +331,7 @@ public class MyDeptTodolist extends Entity
 		return WFState.forValue(this.GetValIntByKey(MyDeptTodolistAttr.WFState));
 	}
 	public final void setWFState(WFState value) throws Exception {
-		if (value == WFState.Complete)
+		if (value == WFState.CompleteEnd  || value == WFState.CompleteByNode)
 		{
 			SetValByKey(MyDeptTodolistAttr.WFSta, WFSta.Complete.getValue());
 		}
@@ -362,7 +362,9 @@ public class MyDeptTodolist extends Entity
 		WFState ws = this.getWFState();
 		switch (ws)
 		{
-			case Complete:
+			case CompleteByNode:
+				return "已完成（非正常）";
+			case CompleteEnd:
 				return "已完成";
 			case Runing:
 				return "在运行";

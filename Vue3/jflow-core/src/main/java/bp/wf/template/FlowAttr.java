@@ -309,6 +309,10 @@ public class FlowAttr
 	 数据同步方式.
 	*/
 	public static final String DataDTSWay = "DataDTSWay";
+	/**
+	 数据同步方式.DTSWay
+	 */
+	public static final String DTSWay = "DTSWay";
 	/** 
 	 业务表主键
 	*/

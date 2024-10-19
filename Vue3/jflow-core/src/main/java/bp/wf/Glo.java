@@ -1,5 +1,6 @@
 package bp.wf;
 
+import bp.ccbill.FrmBill;
 import bp.difference.StringHelper;
 import bp.difference.handler.CommonUtils;
 import bp.sys.*;
@@ -39,12 +40,12 @@ import java.util.regex.Pattern;
 
 /**
  全局(方法处理)
-*/
+ */
 public class Glo
 {
 	/**
 	 单据编号对应字段SQL
-	*/
+	 */
 	public static String getSQLOfBillNo()
 	{
 		String sql = "";
@@ -52,11 +53,15 @@ public class Glo
 		{
 			case MSSQL:
 			case MySQL:
+			case GBASE8CByMySQL:
+			case GBASE8A:
 				sql = "SELECT '' AS No, '-请选择-' as Name ";
 				break;
 			case Oracle:
+			case DM:
 			case KingBaseR3:
 			case KingBaseR6:
+			case GBASE8CByOracle:
 				sql = "SELECT '' AS No, '-请选择-' as Name FROM DUAL ";
 				break;
 			case PostgreSQL:
@@ -72,7 +77,7 @@ public class Glo
 	}
 	/**
 	 签批组件SQL
-	*/
+	 */
 	public static String getSQLOfCheckField()
 	{
 		String sql = "";
@@ -80,11 +85,15 @@ public class Glo
 		{
 			case MSSQL:
 			case MySQL:
+			case GBASE8CByMySQL:
+			case GBASE8A:
 				sql = "SELECT '' AS No, '-请选择-' as Name ";
 				break;
 			case Oracle:
+			case DM:
 			case KingBaseR3:
 			case KingBaseR6:
+			case GBASE8CByOracle:
 				sql = "SELECT '' AS No, '-请选择-' as Name FROM DUAL ";
 				break;
 			case PostgreSQL:
@@ -100,20 +109,20 @@ public class Glo
 	}
 
 
-		///#region 获取[新建-节点-流程]默认值.
+	///#region 获取[新建-节点-流程]默认值.
 	/**
 	 新建节点的审核意见默认值.
-	*/
+	 */
 	public static String getDefValWFNodeFWCDefInfo()
 	{
 		return SystemConfig.GetValByKey("DefVal_WF_Node_FWCDefInfo", "同意");
 	}
 
-		///#endregion 获取[新建流程]默认值.
+	///#endregion 获取[新建流程]默认值.
 
 
 
-		///#region 多语言处理.
+	///#region 多语言处理.
 	private static Hashtable _Multilingual_Cache = null;
 	public static DataTable getMultilingual_DT(String className)
 	{
@@ -134,7 +143,7 @@ public class Glo
 	}
 	/**
 	 转换语言.
-	*/
+	 */
 
 	public static String multilingual(String defaultMsg, String className, String key, String p0, String p1, String p2)
 	{
@@ -188,7 +197,7 @@ public class Glo
 	 @param key
 	 @param paramList
 	 @return
-	*/
+	 */
 	public static String multilingual(String defaultMsg, String className, String key, String[] paramList)
 	{
 		if (WebUser.getSysLang().equals("zh-cn") || WebUser.getSysLang().equals("CH"))
@@ -237,7 +246,7 @@ public class Glo
 	///#region 公共属性.
 	/**
 	 打印文件
-	*/
+	 */
 	public static String getPrintBackgroundWord() throws Exception {
 		String s = SystemConfig.GetValByKey("PrintBackgroundWord","");
 		if (DataType.IsNullOrEmpty(s))
@@ -248,7 +257,7 @@ public class Glo
 	}
 	/**
 	 运行平台.
-	*/
+	 */
 	public static Platform getPlatform()
 	{
 		return Platform.CCFlow;
@@ -256,14 +265,14 @@ public class Glo
 
 	/**
 	 短消息写入类型
-	*/
+	 */
 	public static ShortMessageWriteTo getShortMessageWriteTo()
 	{
 		return ShortMessageWriteTo.forValue(SystemConfig.GetValByKeyInt("ShortMessageWriteTo", 0));
 	}
 	/**
 	 当前选择的流程.
-	*/
+	 */
 	public static String getCurrFlow() throws Exception {
 		Object tempVar = bp.sys.Glo.getRequest().getSession().getAttribute("CurrFlow");
 		return tempVar instanceof String ? (String) tempVar : null;
@@ -274,42 +283,125 @@ public class Glo
 	}
 	/**
 	 用户编号.
-	*/
+	 */
 	public static String UserNo = null;
 	/**
 	 运行平台(用于处理不同的平台，调用不同的URL)
-	*/
+	 */
 	public static Plant Plant = bp.wf.Plant.CCFlow;
 
-		///#endregion 公共属性.
+	///#endregion 公共属性.
 
 	/**
 	 CCBPMRunModel
-	*/
+	 */
 	public static CCBPMRunModel getCCBPMRunModel()
 	{
 		return SystemConfig.getCCBPMRunModel();
 	}
 
 
-		///#region 执行安装/升级.
+	///#region 执行安装/升级.
 	/**
 	 当前版本号-为了升级使用.
-	*/
-	public static int Ver = 20231227;
+	 */
+	public static int Ver = 2024090503;
 	/**
 	 执行升级
 
 	 @return 执行升级的结果
-	*/
+	 */
 	public static String UpdataCCFlowVer() throws Exception {
 		if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 		{
 			return "info@SAAS模式需要手工升级.";
 		}
+		//   #region 导入数据错误的问题.
+		String sql1 = "SELECT No FROM Sys_MapData WHERE EnPK='No' AND No LIKE 'ND%'";
+		DataTable dt23 = DBAccess.RunSQLReturnTable(sql1);
+		for (DataRow dr : dt23.Rows)
+		{
+			String frmID = dr.get(0).toString();
+			MapData md = new MapData(frmID);
+			md.setEnPK("OID");
+			md.setEntityType(EntityType.SingleFrm);
+			md.Update();
 
+			sql1 = "DELETE FROM Sys_MapAttr WHERE FK_Mapdata='" + md.getNo() + "' AND KeyOfEn IN('No','Name','EntityState','RecNo','RecName','OrgNo','DeptNo')";
+			DBAccess.RunSQL(sql1);
+		}
+//		return "";
+		//    #endregion
+		//#region 单据，字典找不到目录.
+		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+		{
+			DataTable dtFrms = DBAccess.RunSQLReturnTable("SELECT No,Name,FK_FormTree FROM Sys_MapData WHERE EntityType in (1,2,5)  AND FK_FormTree NOT IN (SELECT no from Sys_FormTree  )");
+			String treeNo = DBAccess.RunSQLReturnString("SELECT NO FROM Sys_FormTree WHERE ParentNo='0'");
+			for (DataRow dr : dtFrms.Rows)
+			{
+				String no = dr.getValue(0)==null?"":dr.getValue(0).toString();
+				if(DataType.IsNullOrEmpty(no) == false)
+					DBAccess.RunSQL("update Sys_MapData set FK_FormTree='" + treeNo + "' where No='" + no + "' ");
+			}
+		}
+		//    #endregion
+		FrmBill bill = new FrmBill();
+		bill.CheckPhysicsTable();
+		// #region 升级FK_Dept 转换到 DeptNo.
+		MapDatas md44s = new MapDatas();
+		md44s.RetrieveIn("EntityType","2,1"); //frmDict类型的实体.
+		for (MapData md : md44s.ToJavaList())
+		{
+			MapAttr attr = new MapAttr();
+			attr.setMyPK (md.getNo() + "_FK_Dept");
+			if (attr.RetrieveFromDBSources() == 1)
+			{
+				attr.Delete(); //删除.
+				attr.setKeyOfEn ("DeptNo");
+				attr.setMyPK(md.getNo() + "_" + attr.getKeyOfEn());
+				try
+				{
+					attr.DirectInsert();
+				}
+				catch (Exception ex)
+				{
+				}
+				//处理数据.
+				if (DBAccess.IsExitsTableCol(md.getPTable(), "DeptNo") == false)
+				{
+					if (DBAccess.IsExitsTableCol(md.getPTable(), "FK_Dept") == true)
+						DBAccess.RenameTableField(md.getPTable(), "FK_Dept", "DeptNo");
+					else
+						DBAccess.CreateTableColumn(md.getPTable(), "DeptNo", DataType.AppString, "", "");
+				}
+			}
+			//  item.Turn2EntityNoName();
+		}
+		//   #endregion 升级FK_Dept 转换到 DeptNo.
+		//升级:FrmDict
+//		MapDatas mds = new MapDatas();
+//		mds.Retrieve("EntityType", 2); //frmDict类型的实体.
+//		for (MapData item : mds.ToJavaList())
+//			item.Turn2EntityNoName();
 
-			///#region 检查是否需要升级，并更新升级的业务逻辑.
+		//处理升级失败，修复菜单问题.
+		MapDatas mds = new MapDatas();
+		mds.Retrieve("EntityType", 5); //frmDict类型的实体.
+		for(MapData md : mds.ToJavaList())
+		{
+			//修改菜单.
+			String sq1l = "UPDATE GPM_Menu SET MenuModel='EntityNoName', AtPara='@EnName=TS.CCBill.FrmEntityNoName@EnPKVal=" + md.getNo() + "', UrlPath ='/src/CCFast/CCBill/SearchEntityNoName.vue' WHERE FrmID='" + md.getNo() + "'";
+			DBAccess.RunSQL(sq1l);
+			// md.Turn2EntityNoName();
+
+			//删除描述字段.
+			DBAccess.RunSQL("DELETE FROM  Sys_MapAttr WHERE KeyOfEn IN ('Title','BillNo','OID','FID') AND FK_MapData='" + md.getNo() + "'");
+
+			//删除描述字段.
+			DBAccess.RunSQL("DELETE FROM  Sys_MapAttr WHERE KeyOfEn IN ('BillState','Starter','StarterName','FK_Dept','EnOID') AND FK_MapData='" + md.getNo() + "'");
+		}
+
+		///#region 检查是否需要升级，并更新升级的业务逻辑.
 		String updataNote = "";
 		/*
 		 * 升级版本记录:
@@ -348,7 +440,7 @@ public class Glo
 				mapAttr.Insert();
 			}
 		}
-          //endregion Sys_MapExt的pop弹窗的升级
+		//endregion Sys_MapExt的pop弹窗的升级
 
 		//判断数据库的版本.
 		String sql = "SELECT IntVal FROM Sys_Serial WHERE CfgKey='Ver'";
@@ -358,9 +450,9 @@ public class Glo
 			return null; //不需要升级.
 		}
 
-			///#endregion 检查是否需要升级，并更新升级的业务逻辑.
+		///#endregion 检查是否需要升级，并更新升级的业务逻辑.
 
-			///#region 2023.07.25 - 翻译java的兼容性.
+		///#region 2023.07.25 - 翻译java的兼容性.
 		if (DBAccess.IsExitsTableCol("WF_GenerWorkerList", "FK_NodeText") == true)
 		{
 			DBAccess.RenameTableField("WF_GenerWorkerList", "FK_NodeText", "NodeName");
@@ -368,19 +460,19 @@ public class Glo
 			DBAccess.RenameTableField("WF_GenerWorkerList", "FK_DeptT", "DeptName");
 		}
 
-			///#endregion 2023.07.25
-		        // #region 升级枚举值 - 兼容H5版本.
-				DBAccess.RunSQL("UPDATE Sys_EnumMain SET AtPara ='@EnName=TS.FrmUI.SysEnumMainInt' WHERE AtPara IS NULL OR AtPara =''");
+		///#endregion 2023.07.25
+		// #region 升级枚举值 - 兼容H5版本.
+		DBAccess.RunSQL("UPDATE Sys_EnumMain SET AtPara ='@EnName=TS.FrmUI.SysEnumMainInt' WHERE AtPara IS NULL OR AtPara =''");
 		DBAccess.RunSQL("UPDATE Sys_EnumMain SET EnumKey =No WHERE EnumKey IS NULL OR EnumKey =''");
 
 		SysEnumMains mains = new SysEnumMains();
 		mains.RetrieveInSQL("No", "SELECT no FROM Sys_EnumMain WHERE Val0 = '' OR Val0 IS NULL ");
 		for (SysEnumMain en : mains.ToJavaList())
 			en.DoInitDtls();
-        // #endregion
+		// #endregion
 
 
-			///#region 2023.07.02 升级字典表,查询.
+		///#region 2023.07.02 升级字典表,查询.
 		SFSearch search = new SFSearch();
 		search.CheckPhysicsTable();
 		bp.sys.SFTable table = new bp.sys.SFTable();
@@ -388,10 +480,10 @@ public class Glo
 		SFProcedure enProduce = new SFProcedure();
 		enProduce.CheckPhysicsTable();
 
-			///#endregion 2023.07.02
+		///#endregion 2023.07.02
 
 
-			///#region 升级SFTable中SrcType为DBSrcType
+		///#region 升级SFTable中SrcType为DBSrcType
 		if (DBAccess.IsExitsTableCol("Sys_SFTable", "SrcType") == true)
 		{
 			if (DBAccess.IsExitsTableCol("Sys_SFTable", "DBSrcType") == false)
@@ -402,15 +494,19 @@ public class Glo
 						DBAccess.RunSQL("ALTER TABLE Sys_SFTable ADD DBSrcType NVARCHAR(20) DEFAULT 'BPClass' NULL");
 						break;
 					case Oracle:
+					case DM:
 					case Informix:
 					case PostgreSQL:
 					case HGDB:
 					case UX:
 					case KingBaseR3:
 					case KingBaseR6:
+					case GBASE8CByOracle:
 						DBAccess.RunSQL("ALTER TABLE Sys_SFTable ADD DBSrcType VARCHAR(20) DEFAULT 'BPClass' NULL");
 						break;
 					case MySQL:
+					case GBASE8CByMySQL:
+					case GBASE8A:
 						DBAccess.RunSQL("ALTER TABLE Sys_SFTable ADD DBSrcType NVARCHAR(20) DEFAULT 'BPClass' NULL");
 						break;
 					default:
@@ -438,7 +534,7 @@ public class Glo
 		///#endregion 升级SFTable中SrcType为DBSrcType
 
 
-			///#region 升级流程模式的存储方式
+		///#region 升级流程模式的存储方式
 		if (DBAccess.IsExitsTableCol("WF_Flow", "FlowDevModel") == false)
 		{
 			switch (SystemConfig.getAppCenterDBType())
@@ -447,15 +543,19 @@ public class Glo
 					DBAccess.RunSQL("ALTER TABLE WF_Flow ADD FlowDevModel INT NULL");
 					break;
 				case Oracle:
+				case DM:
 				case Informix:
 				case PostgreSQL:
 				case HGDB:
 				case UX:
 				case KingBaseR3:
 				case KingBaseR6:
+				case GBASE8CByOracle:
 					DBAccess.RunSQL("ALTER TABLE WF_Flow ADD FlowDevModel INTEGER NULL");
 					break;
 				case MySQL:
+				case GBASE8CByMySQL:
+				case GBASE8A:
 					DBAccess.RunSQL("ALTER TABLE WF_Flow ADD FlowDevModel INT NULL");
 					break;
 				default:
@@ -476,10 +576,10 @@ public class Glo
 			flow.DirectUpdate();
 		}
 
-			///#endregion 升级流程模式的存储方式
+		///#endregion 升级流程模式的存储方式
 
 
-			///#region 升级文本框字段类型.  TextModel=0普通文本，1密码，2=TextArea,3=富文本.
+		///#region 升级文本框字段类型.  TextModel=0普通文本，1密码，2=TextArea,3=富文本.
 		//说明没有升级. TextModel=0
 		if (DBAccess.IsExitsTableCol("Sys_MapAttr", "IsRichText") == true)
 		{
@@ -499,10 +599,10 @@ public class Glo
 			DBAccess.DropTableColumn("Sys_MapAttr", "IsSecret");
 		}
 
-			///#endregion 升级文本框字段类型
+		///#endregion 升级文本框字段类型
 
 
-			///#region 统一升级主键. 给多对多的实体增加主键.
+		///#region 统一升级主键. 给多对多的实体增加主键.
 		if (DBAccess.IsExitsTableCol("WF_NodeStation", "MyPK") == false)
 		{
 			//1.首先要删除主键.
@@ -516,8 +616,8 @@ public class Glo
 			{
 				if (Objects.equals(SystemConfig.getAppCenterDBType().toString(), "MSSQL"))
 				{
-				DBAccess.RunSQL("ALTER TABLE WF_NodeStation ADD  MyPK VARCHAR(100)");
-				DBAccess.RunSQL("UPDATE WF_NodeStation SET MyPK= CONVERT(varchar,FK_Node)+'_'+FK_Station");
+					DBAccess.RunSQL("ALTER TABLE WF_NodeStation ADD  MyPK VARCHAR(100)");
+					DBAccess.RunSQL("UPDATE WF_NodeStation SET MyPK= CONVERT(varchar,FK_Node)+'_'+FK_Station");
 				}
 			}
 
@@ -559,12 +659,12 @@ public class Glo
 			}
 			else
 			{
-	   if (Objects.equals(SystemConfig.getAppCenterDBType().toString(), "MSSQL"))
-	   {
+				if (Objects.equals(SystemConfig.getAppCenterDBType().toString(), "MSSQL"))
+				{
 
-				DBAccess.RunSQL("ALTER TABLE WF_NodeEmp ADD  MyPK VARCHAR(100)");
-				DBAccess.RunSQL("UPDATE WF_NodeEmp SET MyPK= CONVERT(varchar,FK_Node)+'_'+FK_Emp");
-	   }
+					DBAccess.RunSQL("ALTER TABLE WF_NodeEmp ADD  MyPK VARCHAR(100)");
+					DBAccess.RunSQL("UPDATE WF_NodeEmp SET MyPK= CONVERT(varchar,FK_Node)+'_'+FK_Emp");
+				}
 			}
 			NodeEmp ne1 = new NodeEmp();
 			ne1.CheckPhysicsTable();
@@ -572,10 +672,10 @@ public class Glo
 
 		}
 
-			///#endregion 统一升级主键.
+		///#endregion 统一升级主键.
 
 
-			///#region 系统更新.
+		///#region 系统更新.
 		//升级支持ts.
 		// UpdataTSModel();
 		//升级日志.
@@ -609,10 +709,10 @@ public class Glo
 		Direction dir = new Direction();
 		dir.CheckPhysicsTable();
 
-			///#endregion 系统更新.
+		///#endregion 系统更新.
 
 
-			///#region 升级优化集团版的应用. 2020.04.03
+		///#region 升级优化集团版的应用. 2020.04.03
 
 		//--2020.05.28 升级方向条件;
 		Cond cond = new Cond();
@@ -643,6 +743,8 @@ public class Glo
 		switch (SystemConfig.getAppCenterDBType())
 		{
 			case Oracle:
+			case DM:
+			case GBASE8CByOracle:
 				DBAccess.RunSQL("UPDATE Sys_MapAttr set tag=''");
 				break;
 			default:
@@ -717,10 +819,10 @@ public class Glo
 		gf.CheckPhysicsTable();
 
 
-			///#endregion 升级优化集团版的应用
+		///#endregion 升级优化集团版的应用
 
 
-			///#region 升级子流程.
+		///#region 升级子流程.
 		//检查子流程表.
 		if (DBAccess.IsExitsObject("WF_NodeSubFlow") == true)
 		{
@@ -732,10 +834,10 @@ public class Glo
 			}
 		}
 
-			///#endregion 升级子流程.
+		///#endregion 升级子流程.
 
 
-			///#region 升级方向条件. 2020.06.02
+		///#region 升级方向条件. 2020.06.02
 		if (DBAccess.IsExitsTableCol("WF_Cond", "CondOrAnd") == true)
 		{
 			DataTable dt = DBAccess.RunSQLReturnTable("SELECT DISTINCT FK_Node, toNodeID, CondOrAnd, CondType  FROM wf_cond WHERE DataFrom!=100 ");
@@ -821,10 +923,10 @@ public class Glo
 			DBAccess.DropTableColumn("WF_Cond", "NodeID");
 		}
 
-			///#endregion 升级方向条件.
+		///#endregion 升级方向条件.
 
 
-			///#region 升级视图. 解决厦门信息港的 - 流程监控与授权.
+		///#region 升级视图. 解决厦门信息港的 - 流程监控与授权.
 		if (DBAccess.IsExitsObject("V_MyFlowData") == false)
 		{
 			PowerModel pm11 = new PowerModel();
@@ -857,7 +959,7 @@ public class Glo
 		//    DBAccess.RunSQL(sql);
 		//}
 
-			///#endregion 升级视图.
+		///#endregion 升级视图.
 
 		//升级从表的 fk_node .
 		//获取需要修改的从表
@@ -872,7 +974,7 @@ public class Glo
 		nff.CheckPhysicsTable();
 
 
-			///#region 更新节点名称.
+		///#region 更新节点名称.
 		switch (SystemConfig.getAppCenterDBType())
 		{
 			case MSSQL:
@@ -884,6 +986,8 @@ public class Glo
 				sql += " WHERE WF_Direction.ToNode = WF_Node.NodeID ";
 				break;
 			case Oracle:
+			case DM:
+			case GBASE8CByOracle:
 				sql = "UPDATE WF_Direction E SET ToNodeName=(SELECT U.Name FROM WF_Node U WHERE E.ToNode=U.NodeID) WHERE EXISTS (SELECT 1 FROM WF_Node U WHERE E.ToNode=U.NodeID)";
 				break;
 			default:
@@ -896,9 +1000,13 @@ public class Glo
 		switch (SystemConfig.getAppCenterDBType())
 		{
 			case MySQL:
+			case GBASE8CByMySQL:
+			case GBASE8A:
 				sql = "UPDATE Sys_MapDtl, Sys_GroupField B SET Sys_MapDtl.GroupField=B.OID WHERE Sys_MapDtl.No=B.CtrlID AND Sys_MapDtl.GroupField=''";
 				break;
 			case Oracle:
+			case DM:
+			case GBASE8CByOracle:
 				sql = "UPDATE Sys_MapDtl E SET GroupField=(SELECT U.OID FROM Sys_GroupField U WHERE E.No=U.CtrlID) WHERE EXISTS (SELECT 1 FROM Sys_GroupField U WHERE E.No=U.CtrlID AND E.GroupField='')";
 				DBAccess.RunSQL("UPDATE Sys_MapAttr set tag=''");
 				break;
@@ -909,11 +1017,11 @@ public class Glo
 		}
 		DBAccess.RunSQL(sql);
 
-			///#endregion 更新节点名称.
+		///#endregion 更新节点名称.
 
 
-			///#region 升级审核组件
-		if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
+		///#region 升级审核组件
+		if (SystemConfig.getAppCenterDBType() == DBType.MySQL  ||  SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL  ||  SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 		{
 			sql = "UPDATE WF_FrmNode F INNER JOIN(SELECT FWCSta,NodeID FROM WF_Node ) N on F.FK_Node = N.NodeID and  F.IsEnableFWC =1 SET F.IsEnableFWC = N.FWCSta;";
 		}
@@ -921,7 +1029,7 @@ public class Glo
 		{
 			sql = "UPDATE    F SET IsEnableFWC = N. FWCSta  FROM WF_FrmNode F,WF_Node N    WHERE F.FK_Node = N.NodeID AND F.IsEnableFWC =1";
 		}
-		if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+		if (SystemConfig.getAppCenterDBType() == DBType.DM ||SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 ||  SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
 			sql = "UPDATE WF_FrmNode F  SET (IsEnableFWC)=(SELECT FWCSta FROM WF_Node N WHERE F.FK_Node = N.NodeID AND F.IsEnableFWC =1)";
 		}
@@ -932,10 +1040,10 @@ public class Glo
 
 		DBAccess.RunSQL(sql);
 
-			///#endregion 升级审核组件
+		///#endregion 升级审核组件
 
 
-			///#region 升级填充数据.
+		///#region 升级填充数据.
 		//pop自动填充
 		MapExts exts = new MapExts();
 		qo = new QueryObject(exts);
@@ -1124,14 +1232,14 @@ public class Glo
 			ext.Update();
 		}
 
-			///#endregion 升级 填充数据.
+		///#endregion 升级 填充数据.
 
 		String msg = "";
 		try
 		{
 
 
-				///#region 升级事件.
+			///#region 升级事件.
 			if (DBAccess.IsExitsTableCol("Sys_FrmEvent", "DoType") == true)
 			{
 				FrmEvent frmevent = new FrmEvent();
@@ -1141,10 +1249,10 @@ public class Glo
 				DBAccess.RunSQL("ALTER TABLE Sys_FrmEvent  DROP COLUMN	DoType  ");
 			}
 
-				///#endregion
+			///#endregion
 
 
-				///#region 修复丢失的发起人.
+			///#region 修复丢失的发起人.
 			Flows fls = new Flows();
 			fls.getNewEntity().CheckPhysicsTable();
 
@@ -1164,10 +1272,10 @@ public class Glo
 				}
 			}
 
-				///#endregion 修复丢失的发起人.
+			///#endregion 修复丢失的发起人.
 
 
-				///#region 给city 设置拼音.
+			///#region 给city 设置拼音.
 			if (DBAccess.IsExitsObject("CN_City") == true && 1 == 2)
 			{
 				if (DBAccess.IsExitsTableCol("CN_City", "PinYin") == true)
@@ -1188,7 +1296,7 @@ public class Glo
 				}
 			}
 
-				///#endregion 给city 设置拼音.
+			///#endregion 给city 设置拼音.
 
 			//增加列FlowStars
 			bp.wf.port.WFEmp wfemp = new bp.wf.port.WFEmp();
@@ -1231,7 +1339,7 @@ public class Glo
 			mff.CheckPhysicsTable();
 
 
-				///#region 表单方案中的不可编辑, 旧版本如果包含了这个列.
+			///#region 表单方案中的不可编辑, 旧版本如果包含了这个列.
 			if (DBAccess.IsExitsTableCol("WF_FrmNode", "IsEdit") == true)
 			{
 				/*如果存在这个列,就查询出来=0的设置，就让其设置为不可以编辑的。*/
@@ -1242,14 +1350,14 @@ public class Glo
 				DBAccess.RunSQL(sql);
 			}
 
-				///#endregion
+			///#endregion
 
 			//执行升级 2016.04.08
 			Cond cnd = new Cond();
 			cnd.CheckPhysicsTable();
 
 
-				///#region  增加week字段,方便按周统计.
+			///#region  增加week字段,方便按周统计.
 			sql = "SELECT WorkID,RDT FROM WF_GenerWorkFlow WHERE WeekNum=0 or WeekNum is null ";
 			DataTable dt = DBAccess.RunSQLReturnTable(sql);
 			for (DataRow dr : dt.Rows)
@@ -1270,10 +1378,10 @@ public class Glo
 				DBAccess.RunSQL(sql);
 			}
 
-				///#endregion  增加week字段.
+			///#endregion  增加week字段.
 
 
-				///#region 检查数据源.
+			///#region 检查数据源.
 			SFDBSrc src = new SFDBSrc();
 			src.setNo("local");
 			src.setName("本机数据源");
@@ -1282,10 +1390,10 @@ public class Glo
 				src.Insert();
 			}
 
-				///#endregion 检查数据源.
+			///#endregion 检查数据源.
 
 
-				///#region 20170613.增加审核组件配置项"是否显示退回的审核信息”对应字段 by:liuxianchen
+			///#region 20170613.增加审核组件配置项"是否显示退回的审核信息”对应字段 by:liuxianchen
 			try
 			{
 				if (DBAccess.IsExitsTableCol("WF_Node", "FWCIsShowReturnMsg") == false)
@@ -1296,15 +1404,19 @@ public class Glo
 							DBAccess.RunSQL("ALTER TABLE WF_Node ADD FWCIsShowReturnMsg INT NULL");
 							break;
 						case Oracle:
+						case DM:
 						case Informix:
 						case PostgreSQL:
 						case HGDB:
 						case UX:
 						case KingBaseR3:
 						case KingBaseR6:
+						case GBASE8CByOracle:
 							DBAccess.RunSQL("ALTER TABLE WF_Node ADD FWCIsShowReturnMsg INTEGER NULL");
 							break;
 						case MySQL:
+						case GBASE8CByMySQL:
+						case GBASE8A:
 							DBAccess.RunSQL("ALTER TABLE WF_Node ADD FWCIsShowReturnMsg INT NULL");
 							break;
 						default:
@@ -1318,10 +1430,10 @@ public class Glo
 			{
 			}
 
-				///#endregion
+			///#endregion
 
 
-				///#region 20170522.增加SL表单设计器中对单选/复选按钮进行字体大小调节的功能 by:liuxianchen
+			///#region 20170522.增加SL表单设计器中对单选/复选按钮进行字体大小调节的功能 by:liuxianchen
 
 			FrmRB frmRB = new FrmRB();
 			frmRB.CheckPhysicsTable();
@@ -1337,8 +1449,10 @@ public class Glo
 							DBAccess.RunSQL("ALTER TABLE Sys_FrmRB ADD AtPara NVARCHAR(1000) NULL");
 							break;
 						case Oracle:
+						case DM:
 						case KingBaseR3:
 						case KingBaseR6:
+						case GBASE8CByOracle:
 							DBAccess.RunSQL("ALTER TABLE Sys_FrmRB ADD AtPara NVARCHAR2(1000) NULL");
 							break;
 						case PostgreSQL:
@@ -1348,6 +1462,8 @@ public class Glo
 							break;
 						case MySQL:
 						case Informix:
+						case GBASE8CByMySQL:
+						case GBASE8A:
 							DBAccess.RunSQL("ALTER TABLE Sys_FrmRB ADD AtPara TEXT NULL");
 							break;
 						default:
@@ -1359,20 +1475,20 @@ public class Glo
 			{
 			}
 
-				///#endregion
+			///#endregion
 
 
-				///#region 其他.
+			///#region 其他.
 			// 更新 PassRate.
 			sql = "UPDATE WF_Node SET PassRate=100 WHERE PassRate IS NULL";
 			DBAccess.RunSQL(sql);
 
-				///#endregion 其他.
+			///#endregion 其他.
 
 
-				///#region 升级统一规则.
+			///#region 升级统一规则.
 
-				///#region 检查必要的升级。
+			///#region 检查必要的升级。
 			NodeWorkCheck fwc = new NodeWorkCheck();
 			fwc.CheckPhysicsTable();
 
@@ -1386,7 +1502,7 @@ public class Glo
 			SFDBSrc sfDBSrc = new SFDBSrc();
 			sfDBSrc.CheckPhysicsTable();
 
-				///#endregion 检查必要的升级。
+			///#endregion 检查必要的升级。
 			MapExt mapExt = new MapExt();
 			mapExt.CheckPhysicsTable();
 
@@ -1394,14 +1510,14 @@ public class Glo
 			{
 				String sqls = "";
 
-				if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.UX || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+				if (SystemConfig.getAppCenterDBType() == DBType.DM ||SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.UX || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6||  SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 				{
 					sqls += "UPDATE Sys_MapExt SET MyPK= ExtType||'_'||FK_Mapdata||'_'||AttrOfOper WHERE ExtType='" + MapExtXmlList.TBFullCtrl + "'";
 					sqls += "@UPDATE Sys_MapExt SET MyPK= ExtType||'_'||FK_Mapdata||'_'||AttrOfOper WHERE ExtType='" + MapExtXmlList.PopVal + "'";
 					sqls += "@UPDATE Sys_MapExt SET MyPK= ExtType||'_'||FK_Mapdata||'_'||AttrOfOper WHERE ExtType='" + MapExtXmlList.DDLFullCtrl + "'";
 					sqls += "@UPDATE Sys_MapExt SET MyPK= ExtType||'_'||FK_Mapdata||'_'||AttrsOfActive WHERE ExtType='" + MapExtXmlList.ActiveDDL + "'";
 				}
-				else if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
+				else if (SystemConfig.getAppCenterDBType() == DBType.MySQL ||  SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL  ||  SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 				{
 					sqls += "UPDATE Sys_MapExt SET MyPK=CONCAT(ExtType,'_',FK_Mapdata,'_',AttrOfOper) WHERE ExtType='" + MapExtXmlList.TBFullCtrl + "'";
 					sqls += "@UPDATE Sys_MapExt SET MyPK=CONCAT(ExtType,'_',FK_Mapdata,'_',AttrOfOper) WHERE ExtType='" + MapExtXmlList.PopVal + "'";
@@ -1424,10 +1540,10 @@ public class Glo
 				Log.DebugWriteError(ex.getMessage());
 			}
 
-				///#endregion
+			///#endregion
 
 
-				///#region 其他.
+			///#region 其他.
 			//升级表单树. 2015.10.05
 			SysFormTree sft = new SysFormTree();
 			sft.CheckPhysicsTable();
@@ -1444,18 +1560,18 @@ public class Glo
 			CCList cc = new CCList();
 			cc.CheckPhysicsTable();
 
-				///#endregion 其他.
+			///#endregion 其他.
 
 
-				///#region 升级sys_sftable
+			///#region 升级sys_sftable
 			//升级
 			SFTable tab = new SFTable();
 			tab.CheckPhysicsTable();
 
-				///#endregion
+			///#endregion
 
 
-				///#region 基础数据更新.
+			///#region 基础数据更新.
 			Node wf_Node = new Node();
 			wf_Node.CheckPhysicsTable();
 			// 设置节点ICON.
@@ -1466,18 +1582,18 @@ public class Glo
 			nodeSheet.CheckPhysicsTable();
 
 
-				///#endregion 基础数据更新.
+			///#endregion 基础数据更新.
 
 
-				///#region 升级SelectAccper
+			///#region 升级SelectAccper
 
 			SelectAccper selectAccper = new SelectAccper();
 			selectAccper.CheckPhysicsTable();
 
-				///#endregion
+			///#endregion
 
 
-				///#region  升级 NodeToolbar
+			///#region  升级 NodeToolbar
 			FrmField ff = new FrmField();
 			ff.CheckPhysicsTable();
 
@@ -1490,10 +1606,10 @@ public class Glo
 			FrmField ffs = new FrmField();
 			ffs.CheckPhysicsTable();
 
-				///#endregion
+			///#endregion
 
 
-				///#region 执行sql．
+			///#region 执行sql．
 			DBAccess.RunSQL("delete  from " + bp.sys.base.Glo.SysEnum() + " WHERE EnumKey in ('PrintFileType','EventDoType','FormType','BatchRole','StartGuideWay','NodeFormType')");
 			DBAccess.RunSQL("UPDATE Sys_FrmSln SET FK_Flow =(SELECT FK_FLOW FROM WF_Node WHERE NODEID=Sys_FrmSln.FK_Node) WHERE FK_Flow IS NULL");
 
@@ -1502,21 +1618,21 @@ public class Glo
 				DBAccess.RunSQL("UPDATE WF_FrmNode SET MyPK=FK_Frm+'_'+convert(varchar,FK_Node )+'_'+FK_Flow");
 			}
 
-			if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.UX || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+			if (SystemConfig.getAppCenterDBType() == DBType.DM ||SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.UX || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6||  SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 			{
 				DBAccess.RunSQL("UPDATE WF_FrmNode SET MyPK=FK_Frm||'_'||FK_Node||'_'||FK_Flow");
 			}
 
-			if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
+			if (SystemConfig.getAppCenterDBType() == DBType.MySQL ||  SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL  ||  SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 			{
 				DBAccess.RunSQL("UPDATE WF_FrmNode SET MyPK=CONCAT(FK_Frm,'_',FK_Node,'_',FK_Flow)");
 			}
 
 
-				///#endregion
+			///#endregion
 
 
-				///#region 执行更新.wf_node
+			///#region 执行更新.wf_node
 			sql = "UPDATE WF_Node SET FWCType=0 WHERE FWCType IS NULL";
 			sql += "@UPDATE WF_Node SET FWC_H=0 WHERE FWC_H IS NULL";
 			DBAccess.RunSQLs(sql);
@@ -1525,17 +1641,17 @@ public class Glo
 			sql += "@UPDATE WF_Node SET SF_H=0 WHERE SF_H IS NULL";
 			DBAccess.RunSQLs(sql);
 
-				///#endregion 执行更新.
+			///#endregion 执行更新.
 
 
-				///#region 升级站内消息表 2013-10-20
+			///#region 升级站内消息表 2013-10-20
 			bp.wf.SMS sms = new SMS();
 			sms.CheckPhysicsTable();
 
-				///#endregion
+			///#endregion
 
 
-				///#region 重新生成view WF_EmpWorks,  2013-08-06.
+			///#region 重新生成view WF_EmpWorks,  2013-08-06.
 			if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
 			{
 				if (DBAccess.IsExitsObject("WF_EmpWorks") == true)
@@ -1567,14 +1683,20 @@ public class Glo
 				{
 					DBAccess.RunSQL("DROP VIEW V_WF_Delay");
 				}
+				if (DBAccess.IsExitsObject("WF_Todolist") == true)
+				{
+					DBAccess.RunSQL("DROP VIEW WF_Todolist");
+				}
 
 				String sqlscript = "";
 				//执行必须的sql.
 				switch (SystemConfig.getAppCenterDBType())
 				{
 					case Oracle:
+					case DM:
 					case KingBaseR3:
 					case KingBaseR6:
+					case GBASE8CByOracle:
 						sqlscript = SystemConfig.getPathOfData() + "Install/SQLScript/InitView_Ora.sql";
 						break;
 					case MSSQL:
@@ -1582,6 +1704,8 @@ public class Glo
 						sqlscript = SystemConfig.getPathOfData() + "Install/SQLScript/InitView_SQL.sql";
 						break;
 					case MySQL:
+					case GBASE8CByMySQL:
+					case GBASE8A:
 						sqlscript = SystemConfig.getPathOfData() + "Install/SQLScript/InitView_MySQL.sql";
 						break;
 					case PostgreSQL:
@@ -1595,10 +1719,10 @@ public class Glo
 				DBAccess.RunSQLScript(sqlscript);
 			}
 
-				///#endregion
+			///#endregion
 
 
-				///#region 升级Img
+			///#region 升级Img
 			FrmImg img = new FrmImg();
 			img.CheckPhysicsTable();
 
@@ -1610,15 +1734,17 @@ public class Glo
 				DBAccess.RunSQL("UPDATE Sys_FrmImg SET ImgSrcType = 0 WHERE ImgSrcType IS NULL");
 			}
 
-				///#endregion
+			///#endregion
 
 
-				///#region 修复 mapattr UIHeight, UIWidth 类型错误.
+			///#region 修复 mapattr UIHeight, UIWidth 类型错误.
 			switch (SystemConfig.getAppCenterDBType())
 			{
 				case Oracle:
+				case DM:
 				case KingBaseR3:
 				case KingBaseR6:
+				case GBASE8CByOracle:
 					msg = "@Sys_MapAttr 修改字段";
 					break;
 				case MSSQL:
@@ -1630,15 +1756,17 @@ public class Glo
 					break;
 			}
 
-				///#endregion
+			///#endregion
 
 
-				///#region 升级常用词汇
+			///#region 升级常用词汇
 			switch (SystemConfig.getAppCenterDBType())
 			{
 				case Oracle:
+				case DM:
 				case KingBaseR3:
 				case KingBaseR6:
+				case GBASE8CByOracle:
 					int i = DBAccess.RunSQLReturnCOUNT("SELECT * FROM USER_TAB_COLUMNS WHERE TABLE_NAME = 'SYS_DEFVAL' AND COLUMN_NAME = 'PARENTNO'");
 					if (i == 0)
 					{
@@ -1670,17 +1798,17 @@ public class Glo
 					break;
 			}
 
-				///#endregion
+			///#endregion
 
 
-				///#region 登录更新错误
+			///#region 登录更新错误
 			msg = "@登录时错误。";
 			DBAccess.RunSQL("DELETE FROM " + bp.sys.base.Glo.SysEnum() + " WHERE EnumKey IN ('DeliveryWay','RunModel','OutTimeDeal','FlowAppType')");
 
-				///#endregion 登录更新错误
+			///#endregion 登录更新错误
 
 
-				///#region 升级表单树
+			///#region 升级表单树
 			// 首先检查是否升级过.
 			//sql = "SELECT * FROM Sys_FormTree WHERE No = '1'";
 			//DataTable formTree_dt = DBAccess.RunSQLReturnTable(sql);
@@ -1715,10 +1843,10 @@ public class Glo
 			//    DBAccess.RunSQL(sql);
 			//}
 
-				///#endregion
+			///#endregion
 
 
-				///#region 执行admin登录. 2012-12-25 新版本.
+			///#region 执行admin登录. 2012-12-25 新版本.
 			Emp emp = new Emp("admin");
 			if (emp.RetrieveFromDBSources() == 1)
 			{
@@ -1735,15 +1863,17 @@ public class Glo
 				//throw new Exception("admin 用户丢失，请注意大小写。");
 			}
 
-				///#endregion 执行admin登录.
+			///#endregion 执行admin登录.
 
 
-				///#region 修复 Sys_FrmImg 表字段 ImgAppType Tag0
+			///#region 修复 Sys_FrmImg 表字段 ImgAppType Tag0
 			switch (SystemConfig.getAppCenterDBType())
 			{
 				case Oracle:
+				case DM:
 				case KingBaseR3:
 				case KingBaseR6:
+				case GBASE8CByOracle:
 					int i = DBAccess.RunSQLReturnCOUNT("SELECT * FROM USER_TAB_COLUMNS WHERE TABLE_NAME = 'SYS_FRMIMG' AND COLUMN_NAME = 'TAG0'");
 					if (i == 0)
 					{
@@ -1779,7 +1909,7 @@ public class Glo
 			catch (java.lang.Exception e3)
 			{
 			}
-				///#region 密码加密
+			///#region 密码加密
 			if (SystemConfig.getIsEnablePasswordEncryption() == true && DBAccess.IsView("Port_Emp", SystemConfig.getAppCenterDBType()) == false)
 			{
 				Emps emps = new Emps();
@@ -1794,7 +1924,7 @@ public class Glo
 				}
 			}
 
-				///#endregion
+			///#endregion
 
 			// 最后更新版本号，然后返回.
 			sql = "UPDATE Sys_Serial SET IntVal=" + Ver + " WHERE CfgKey='Ver'";
@@ -1818,7 +1948,7 @@ public class Glo
 	/**
 	 如果发现升级sql文件日期变化了，就自动升级.
 	 就是说该文件如果被修改了就会自动升级.
-	*/
+	 */
 	public static void UpdataCCFlowVerSQLScript()
 	{
 
@@ -1855,14 +1985,14 @@ public class Glo
 	}
 	/**
 	 CCFlowAppPath
-	*/
+	 */
 	public static String getCCFlowAppPath()
 	{
 		return SystemConfig.GetValByKey("CCFlowAppPath", "/");
 	}
 	/**
 
-	*/
+	 */
 	public static boolean isEnableHuiQianList()
 	{
 		if (Objects.equals(SystemConfig.getCustomerNo(), "TianYe"))
@@ -1876,7 +2006,7 @@ public class Glo
 	 检查是否可以安装驰骋BPM系统
 
 	 @return
-	*/
+	 */
 	public static boolean IsCanInstall() throws Exception {
 		if (SystemConfig.getRunOnPlant().equals("JFlow") == true)
 		{
@@ -2007,7 +2137,7 @@ public class Glo
 
 	 @param lang 语言
 	 @param demoType 0安装Demo, 1 不安装Demo.
-	*/
+	 */
 	public static void DoInstallDataBase(String lang, int demoType) throws Exception {
 		boolean isInstallFlowDemo = true;
 		if (demoType == 2)
@@ -2016,7 +2146,7 @@ public class Glo
 		}
 
 
-			///#region 首先创建Port类型的表, 让admin登录.
+		///#region 首先创建Port类型的表, 让admin登录.
 
 		SFDBSrc sf = new SFDBSrc();
 		sf.CheckPhysicsTable();
@@ -2067,15 +2197,16 @@ public class Glo
 			//增加StartFlows这个字段
 			switch (SystemConfig.getAppCenterDBType())
 			{
-				case MSSQL:
-					sql = "ALTER TABLE WF_Emp ADD StartFlows Text DEFAULT  NULL";
-					break;
 				case Oracle:
+				case DM:
 				case KingBaseR3:
 				case KingBaseR6:
 					sql = "ALTER TABLE  WF_EMP add StartFlows BLOB";
 					break;
 				case MySQL:
+				case GBASE8CByMySQL:
+				case GBASE8CByOracle:
+				case GBASE8A:
 					sql = "ALTER TABLE WF_Emp ADD StartFlows TEXT COMMENT '可以发起的流程'";
 					break;
 				case Informix:
@@ -2084,6 +2215,7 @@ public class Glo
 				case PostgreSQL:
 				case UX:
 				case HGDB:
+				case MSSQL:
 					sql = "ALTER TABLE WF_Emp ADD StartFlows Text DEFAULT  NULL";
 					break;
 				default:
@@ -2092,10 +2224,10 @@ public class Glo
 			DBAccess.RunSQL(sql);
 		}
 
-			///#endregion 首先创建Port类型的表.
+		///#endregion 首先创建Port类型的表.
 
 
-			///#region 3, 执行基本的 sql
+		///#region 3, 执行基本的 sql
 		String sqlscript = "";
 
 		Emp empGPM = new Emp();
@@ -2107,7 +2239,7 @@ public class Glo
 
 		if (DBAccess.IsExitsTableCol("Port_Emp", "Pass") == false)
 		{
-			if (SystemConfig.getAppCenterDBType() == DBType.Oracle)
+			if (SystemConfig.getAppCenterDBType() == DBType.DM ||SystemConfig.getAppCenterDBType() == DBType.Oracle ||  SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 			{
 				DBAccess.RunSQL("ALTER TABLE Port_Emp ADD Pass VARCHAR(90) DEFAULT '123' NULL ");
 			}
@@ -2122,34 +2254,77 @@ public class Glo
 		}
 		if (DBAccess.IsExitsTableCol("Port_Emp", "LeaderT") == false)
 		{
-			if (SystemConfig.getAppCenterDBType() == DBType.Oracle)
+			if (SystemConfig.getAppCenterDBType() == DBType.DM ||SystemConfig.getAppCenterDBType()  == DBType.Oracle||  SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 			{
-				DBAccess.RunSQL("ALTER TABLE Port_Emp ADD LeaderT VARCHAR(300) DEFAULT '' NULL COMMENT '直接主管' ");
+				DBAccess.RunSQL("ALTER TABLE Port_Emp ADD LeaderT VARCHAR(300) DEFAULT '' NULL  ");
 			}
-			else if (SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB)
+			else if (SystemConfig.getAppCenterDBType()  == DBType.PostgreSQL || SystemConfig.getAppCenterDBType()  == DBType.HGDB)
 			{
-				DBAccess.RunSQL("ALTER TABLE Port_Emp ADD LeaderT VARCHAR(300) DEFAULT '' NULL ");
+				DBAccess.RunSQL("ALTER TABLE Port_Emp ADD LeaderT VARCHAR(300) DEFAULT '' NULL   ");
+			}
+			else if (SystemConfig.getAppCenterDBType()  == DBType.MSSQL)
+			{
+
+				DBAccess.RunSQL("ALTER TABLE [dbo].[Port_Emp] ADD [LeaderT] nvarchar(300)  DEFAULT ''  NULL");
+
+				//添加字段注释
+				DBAccess.RunSQL("EXEC sp_addextendedproperty 'MS_Description', N'直接主管','SCHEMA', N'dbo','TABLE', N'Port_Emp','COLUMN', N'LeaderT'");
+			}
+			// 处理人大金仓字段问题
+			else if (SystemConfig.getAppCenterDBType()  == DBType.KingBaseR6)
+			{
+				DBAccess.RunSQL("ALTER TABLE Port_Emp ADD LeaderT NVARCHAR(300) DEFAULT '' NULL");
+				//添加字段注释
+				DBAccess.RunSQL("COMMENT ON COLUMN Port_Emp.LeaderT IS '直接主管'");
 			}
 			else
 			{
-				DBAccess.RunSQL("ALTER TABLE Port_Emp ADD LeaderT NVARCHAR(300) DEFAULT '' NULL COMMENT '直接主管' ");
+				DBAccess.RunSQL("ALTER TABLE Port_Emp ADD LeaderT NVARCHAR(300) DEFAULT '' NULL  ");
 			}
 		}
 		if (DBAccess.IsExitsTableCol("Port_Dept", "LinkMan") == false)
 		{
-			if (SystemConfig.getAppCenterDBType() == DBType.Oracle)
+			if (SystemConfig.getAppCenterDBType() == DBType.Oracle ||  SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 			{
-				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD LinkMan VARCHAR(50) DEFAULT '' NULL COMMENT '部门联络员' ");
-				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD PrjNo VARCHAR(50) DEFAULT '' NULL COMMENT '项目编号' ");
-				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD PrjName VARCHAR(50) DEFAULT '' NULL COMMENT '项目名称' ");
-				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD PrjShortName VARCHAR(50) DEFAULT '' NULL COMMENT '项目简称' ");
+				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD LinkMan VARCHAR(50) DEFAULT '' NULL  ");
+				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD PrjNo VARCHAR(50) DEFAULT '' NULL   ");
+				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD PrjName VARCHAR(50) DEFAULT '' NULL  ");
+				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD PrjShortName VARCHAR(50) DEFAULT '' NULL ");
 			}
 			else if (SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB)
 			{
 				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD LinkMan VARCHAR(50) DEFAULT '' NULL  ");
 				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD PrjNo VARCHAR(50) DEFAULT '' NULL  ");
-				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD PrjName VARCHAR(50) DEFAULT '' NULL ");
-				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD PrjShortName VARCHAR(50) DEFAULT '' NULL  ");
+				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD PrjName VARCHAR(50) DEFAULT '' NULL   ");
+				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD PrjShortName VARCHAR(50) DEFAULT ''   ");
+			}
+			else if (SystemConfig.getAppCenterDBType() == DBType.MSSQL)
+			{
+				DBAccess.RunSQL("ALTER TABLE [dbo].[Port_Dept] ADD [LinkMan] nvarchar(50) DEFAULT '' NULL ");
+				DBAccess.RunSQL("EXEC sp_addextendedproperty 'MS_Description', N'部门联络员', 'SCHEMA', N'dbo','TABLE', N'Port_Dept','COLUMN', N'LinkMan'");
+
+				DBAccess.RunSQL("ALTER TABLE [dbo].[Port_Dept] ADD [PrjNo] nvarchar(50) DEFAULT '' NULL ");
+				DBAccess.RunSQL("EXEC sp_addextendedproperty 'MS_Description', N'项目编号', 'SCHEMA', N'dbo','TABLE', N'Port_Dept','COLUMN', N'PrjNo'");
+
+				//添加注释
+				DBAccess.RunSQL("ALTER TABLE [dbo].[Port_Dept] ADD [PrjName] nvarchar(50) DEFAULT '' NULL ");
+				DBAccess.RunSQL("EXEC sp_addextendedproperty 'MS_Description', N'项目名称', 'SCHEMA', N'dbo','TABLE', N'Port_Dept','COLUMN', N'PrjName'");
+
+				DBAccess.RunSQL("ALTER TABLE [dbo].[Port_Dept] ADD [PrjShortName] nvarchar(50) DEFAULT '' NULL ");
+				DBAccess.RunSQL("EXEC sp_addextendedproperty 'MS_Description', N'项目简称', 'SCHEMA', N'dbo','TABLE', N'Port_Dept','COLUMN', N'PrjShortName'");
+
+			}
+			// 处理人大金仓字段问题
+			else if (SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || SystemConfig.getAppCenterDBType() == DBType.DM)
+			{
+				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD LinkMan NVARCHAR(50) DEFAULT '' NULL  ");
+				DBAccess.RunSQL("COMMENT ON COLUMN Port_Dept.LinkMan IS '部门联络员'");
+				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD PrjNo NVARCHAR(50) DEFAULT '' NULL ");
+				DBAccess.RunSQL("COMMENT ON COLUMN Port_Dept.PrjNo IS '项目编号'");
+				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD PrjName NVARCHAR(50) DEFAULT '' NULL ");
+				DBAccess.RunSQL("COMMENT ON COLUMN Port_Dept.PrjName IS '项目名称'");
+				DBAccess.RunSQL("ALTER TABLE Port_Dept ADD PrjShortName NVARCHAR(50) DEFAULT '' NULL ");
+				DBAccess.RunSQL("COMMENT ON COLUMN Port_Dept.PrjShortName IS '项目简称'");
 			}
 			else
 			{
@@ -2181,13 +2356,13 @@ public class Glo
 			bp.wf.Dev2Interface.Port_Login("admin", "100", null);
 		}
 
-			///#endregion 执行基本的 sql
+		///#endregion 执行基本的 sql
 
 		String info = "BP.En.Entity";
 		ArrayList al = ClassFactory.GetObjects(info);
 
 
-			///#region 先创建表，否则列的顺序就会变化.
+		///#region 先创建表，否则列的顺序就会变化.
 		FlowExt fe = new FlowExt();
 		fe.CheckPhysicsTable();
 
@@ -2216,10 +2391,10 @@ public class Glo
 		ch.CheckPhysicsTable();
 
 
-			///#endregion 先创建表，否则列的顺序就会变化.
+		///#endregion 先创建表，否则列的顺序就会变化.
 
 
-			///#region 1, 创建or修复表
+		///#region 1, 创建or修复表
 		for (Object obj : al)
 		{
 			Entity en = obj instanceof Entity ? (Entity)obj : null;
@@ -2315,10 +2490,10 @@ public class Glo
 			}
 		}
 
-			///#endregion 修复
+		///#endregion 修复
 
 
-			///#region 2, 注册枚举类型 SQL
+		///#region 2, 注册枚举类型 SQL
 		// 2, 注册枚举类型。
 		bp.sys.xml.EnumInfoXmls xmls = new bp.sys.xml.EnumInfoXmls();
 		xmls.RetrieveAll();
@@ -2333,10 +2508,10 @@ public class Glo
 			ses.RegIt(xml.getKey(), xml.getVals());
 		}
 
-			///#endregion 注册枚举类型
+		///#endregion 注册枚举类型
 
 
-			///#region 2.1 重新构建视图. //删除视图.
+		///#region 2.1 重新构建视图. //删除视图.
 		if (DBAccess.IsExitsObject("WF_EmpWorks") == true)
 		{
 			DBAccess.RunSQL("DROP VIEW WF_EmpWorks");
@@ -2372,10 +2547,10 @@ public class Glo
 			DBAccess.RunSQL("DROP VIEW V_TotalCHWeek");
 		}
 
-			///#endregion 重新构建视图. //删除视图.
+		///#endregion 重新构建视图. //删除视图.
 
 
-			///#region 4, 创建视图与数据.
+		///#region 4, 创建视图与数据.
 		String prix = "";
 		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 		{
@@ -2388,15 +2563,20 @@ public class Glo
 		switch (SystemConfig.getAppCenterDBType())
 		{
 			case Oracle:
+			case DM:
 			case KingBaseR3:
 			case KingBaseR6:
+			case GBASE8CByOracle:
 				sqlscript = SystemConfig.getCCFlowAppPath() + "WF/Data/Install/SQLScript/InitView_Ora" + prix + ".sql";
 				break;
+
 			case MSSQL:
 			case Informix:
 				sqlscript = SystemConfig.getCCFlowAppPath() + "WF/Data/Install/SQLScript/InitView_SQL" + prix + ".sql";
 				break;
 			case MySQL:
+			case GBASE8CByMySQL:
+			case GBASE8A:
 				sqlscript = SystemConfig.getCCFlowAppPath() + "WF/Data/Install/SQLScript/InitView_MySQL" + prix + ".sql";
 				break;
 			case PostgreSQL:
@@ -2409,10 +2589,10 @@ public class Glo
 		}
 		DBAccess.RunSQLScript(sqlscript);
 
-			///#endregion 创建视图与数据
+		///#endregion 创建视图与数据
 
 
-			///#region 5, 初始化数据.
+		///#region 5, 初始化数据.
 		if (isInstallFlowDemo)
 		{
 			// sqlscript =  bp.difference.SystemConfig.getPathOfData() + "Install/SQLScript/InitPublicData.sql";
@@ -2427,10 +2607,10 @@ public class Glo
 		// fs.DirectInsert();
 		// }
 
-			///#endregion 初始化数据
+		///#endregion 初始化数据
 
 
-			///#region 6, 生成临时的 wf_emp 数据。
+		///#region 6, 生成临时的 wf_emp 数据。
 		if (isInstallFlowDemo == true)
 		{
 			Emps emps = new Emps();
@@ -2498,10 +2678,10 @@ public class Glo
 			DBAccess.RunSQLs(sqls);
 		}
 
-			///#endregion 初始化数据
+		///#endregion 初始化数据
 
 
-			///#region 7, 装载 demo.flow
+		///#region 7, 装载 demo.flow
 		if (isInstallFlowDemo == true && SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
 		{
 			Emp emp = new Emp("admin");
@@ -2518,9 +2698,6 @@ public class Glo
 		if (isInstallFlowDemo == false && SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
 		{
 			//创建一个空白的流程，不然，整个结构就出问题。
-			//    FlowSorts fss = new FlowSorts();
-			// fss.RetrieveAll();
-			//  fss.Delete();
 			DBAccess.RunSQL("DELETE FROM WF_FlowSort ");
 			FlowSort fs = new FlowSort();
 			fs.setName("流程树");
@@ -2578,10 +2755,10 @@ public class Glo
 			subFrmTree.Insert();
 		}
 
-			///#endregion 装载demo.flow
+		///#endregion 装载demo.flow
 
 
-			///#region 增加图片签名
+		///#region 增加图片签名
 		if (isInstallFlowDemo == true)
 		{
 			try
@@ -2595,21 +2772,21 @@ public class Glo
 			}
 		}
 
-			///#endregion 增加图片签名.
+		///#endregion 增加图片签名.
 
 		//生成拼音，以方便关键字查找.
 		bp.wf.dts.GenerPinYinForEmp pinyin = new bp.wf.dts.GenerPinYinForEmp();
 		pinyin.Do();
 
 
-			///#region 执行补充的sql, 让外键的字段长度都设置成100.
+		///#region 执行补充的sql, 让外键的字段长度都设置成100.
 		DBAccess.RunSQL("UPDATE Sys_MapAttr SET maxlen=100 WHERE LGType=2 AND MaxLen<100");
 		DBAccess.RunSQL("UPDATE Sys_MapAttr SET maxlen=100 WHERE KeyOfEn='FK_Dept'");
 
-			///#endregion 执行补充的sql, 让外键的字段长度都设置成100.
+		///#endregion 执行补充的sql, 让外键的字段长度都设置成100.
 
 
-			///#region 如果是第一次运行，就执行检查。
+		///#region 如果是第一次运行，就执行检查。
 		if (isInstallFlowDemo == true)
 		{
 			Flows fls = new Flows();
@@ -2627,15 +2804,19 @@ public class Glo
 			}
 		}
 
-			///#endregion 如果是第一次运行，就执行检查。
+		///#endregion 如果是第一次运行，就执行检查。
 
 
-			///#region 增加大文本字段列.
+		///#region 增加大文本字段列.
 		try
 		{
 			if (DBAccess.IsExitsTableCol("Sys_MapData", "HtmlTemplateFile") == false)
 			{
 				String sql = "ALTER TABLE Sys_MapData ADD  HtmlTemplateFile TEXT ";
+				if (SystemConfig.getAppCenterDBType() == DBType.Oracle){
+					sql="ALTER TABLE Sys_MapData ADD  HtmlTemplateFile CLOB ";
+				}
+
 				DBAccess.RunSQL(sql);
 			}
 			DBAccess.GetBigTextFromDB("Sys_MapData", "No", "001", "HtmlTemplateFile");
@@ -2645,7 +2826,7 @@ public class Glo
 			throw new Exception("err@增加大文本字段列时出现异常;@异常信息:" + e.getMessage());
 		}
 
-			///#endregion 增加大文本字段列.
+		///#endregion 增加大文本字段列.
 
 		///#region 检查工作处理器的ShiftTo和ShiftNote字段是否存在
 		try
@@ -2658,6 +2839,9 @@ public class Glo
 			if (DBAccess.IsExitsTableCol("WF_WorkOpt", "ShiftNote") == false)
 			{
 				String sql = "ALTER TABLE WF_WorkOpt ADD  ShiftNote  text ";
+				if (SystemConfig.getAppCenterDBType() == DBType.Oracle){
+					sql="ALTER TABLE WF_WorkOpt ADD  HtmlTemplateFile CLOB ";
+				}
 				DBAccess.RunSQL(sql);
 			}
 		}
@@ -2665,89 +2849,83 @@ public class Glo
 		{
 			throw new Exception("err@检查工作处理器表的ShiftTo和ShiftNote字段时出现异常;@异常信息:" + e.getMessage());
 		}
-        ///#endregion 检查工作处理器的ShiftTo和ShiftNote字段是否存在
+		///#endregion 检查工作处理器的ShiftTo和ShiftNote字段是否存在
 
-        ///#region 检查菜单表的UrlPath，path，Alias，IframeOpenType等字段是否存在
+		///#region 检查菜单表的UrlPath，path，Alias，IframeOpenType等字段是否存在
 		try
 		{
-			if (DBAccess.IsExitsTableCol("GPM_Menu", "UrlPath") == false)
-			{
-				String sql = "ALTER TABLE GPM_Menu ADD  UrlPath VARCHAR(500) COMMENT 'Vue文件路径'";
-				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
-					sql="ALTER TABLE GPM_Menu ADD  UrlPath VARCHAR(500)";
-				DBAccess.RunSQL(sql);
+			switch(SystemConfig.getAppCenterDBType()){
+				case PostgreSQL:
+				case MSSQL:
+				case DM:
+				case Oracle:
+				case GBASE8CByOracle:
+					if (DBAccess.IsExitsTableCol("GPM_Menu", "UrlPath") == false)
+						DBAccess.RunSQL("ALTER TABLE GPM_Menu ADD  UrlPath VARCHAR(500)");
+
+					if (DBAccess.IsExitsTableCol("GPM_Menu", "path") == false)
+						DBAccess.RunSQL("ALTER TABLE GPM_Menu ADD  path VARCHAR(50)");
+
+					if (DBAccess.IsExitsTableCol("GPM_Menu", "Alias") == false)
+						DBAccess.RunSQL("ALTER TABLE GPM_Menu ADD  Alias VARCHAR(500)");
+
+					if (DBAccess.IsExitsTableCol("GPM_Menu", "IframeOpenType") == false)
+						DBAccess.RunSQL("ALTER TABLE GPM_Menu ADD  IframeOpenType VARCHAR(50)");
+					if (DBAccess.IsExitsTableCol("GPM_Menu", "IframeOpenTypeT") == false)
+						DBAccess.RunSQL("ALTER TABLE GPM_Menu ADD  IframeOpenTypeT VARCHAR(200)");
+					if (DBAccess.IsExitsTableCol("GPM_Menu", "IframeOpenTypeT") == false)
+						DBAccess.RunSQL("ALTER TABLE GPM_Menu ADD  IframeOpenTypeT VARCHAR(200)");
+					if (DBAccess.IsExitsTableCol("GPM_Menu", "ModuleNoT") == false)
+						DBAccess.RunSQL("ALTER TABLE GPM_Menu ADD  ModuleNoT VARCHAR(200)");
+					if (DBAccess.IsExitsTableCol("GPM_Menu", "EnName") == false)
+						DBAccess.RunSQL("ALTER TABLE GPM_Menu ADD  EnName VARCHAR(300)");
+					break;
+				default:
+					if (DBAccess.IsExitsTableCol("GPM_Menu", "UrlPath") == false)
+						DBAccess.RunSQL("ALTER TABLE GPM_Menu ADD  UrlPath VARCHAR(500) COMMENT 'Vue文件路径'");
+					if (DBAccess.IsExitsTableCol("GPM_Menu", "path") == false)
+						DBAccess.RunSQL("ALTER TABLE GPM_Menu ADD  path VARCHAR(50) COMMENT 'path'");
+					if (DBAccess.IsExitsTableCol("GPM_Menu", "Alias") == false)
+						DBAccess.RunSQL("ALTER TABLE GPM_Menu ADD  Alias VARCHAR(500) COMMENT '别名'");
+					if (DBAccess.IsExitsTableCol("GPM_Menu", "IframeOpenType") == false)
+						DBAccess.RunSQL( "ALTER TABLE GPM_Menu ADD  IframeOpenType VARCHAR(50) COMMENT 'iframe打开方式'");
+
+					if (DBAccess.IsExitsTableCol("GPM_Menu", "IframeOpenTypeT") == false)
+						DBAccess.RunSQL("ALTER TABLE GPM_Menu ADD  IframeOpenTypeT VARCHAR(200) COMMENT 'iframe打开方式'");
+
+					if (DBAccess.IsExitsTableCol("GPM_Menu", "IframeOpenTypeT") == false)
+						DBAccess.RunSQL("ALTER TABLE GPM_Menu ADD  IframeOpenTypeT VARCHAR(200) COMMENT 'iframe打开方式'");
+
+					if (DBAccess.IsExitsTableCol("GPM_Menu", "ModuleNoT") == false)
+						DBAccess.RunSQL("ALTER TABLE GPM_Menu ADD  ModuleNoT VARCHAR(200) COMMENT '隶属模块编号'");
+
+					if (DBAccess.IsExitsTableCol("GPM_Menu", "EnName") == false)
+						DBAccess.RunSQL("ALTER TABLE GPM_Menu ADD  EnName VARCHAR(300) COMMENT '对应的实体类'");
+					break;
 			}
-			if (DBAccess.IsExitsTableCol("GPM_Menu", "path") == false)
-			{
-				String sql = "ALTER TABLE GPM_Menu ADD  path VARCHAR(50) COMMENT 'path'";
-				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
-					sql="ALTER TABLE GPM_Menu ADD  path VARCHAR(50)";
-				DBAccess.RunSQL(sql);
-			}
-			if (DBAccess.IsExitsTableCol("GPM_Menu", "Alias") == false)
-			{
-				String sql = "ALTER TABLE GPM_Menu ADD  Alias VARCHAR(500) COMMENT '别名'";
-				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
-					sql="ALTER TABLE GPM_Menu ADD  Alias VARCHAR(500)";
-				DBAccess.RunSQL(sql);
-			}
-			if (DBAccess.IsExitsTableCol("GPM_Menu", "IframeOpenType") == false)
-			{
-				String sql = "ALTER TABLE GPM_Menu ADD  IframeOpenType VARCHAR(50) COMMENT 'iframe打开方式'";
-				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
-					sql="ALTER TABLE GPM_Menu ADD  IframeOpenType VARCHAR(50)";
-				DBAccess.RunSQL(sql);
-			}
-			if (DBAccess.IsExitsTableCol("GPM_Menu", "IframeOpenTypeT") == false)
-			{
-				String sql = "ALTER TABLE GPM_Menu ADD  IframeOpenTypeT VARCHAR(200) COMMENT 'iframe打开方式'";
-				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
-					sql="ALTER TABLE GPM_Menu ADD  IframeOpenTypeT VARCHAR(200)";
-				DBAccess.RunSQL(sql);
-			}
-			if (DBAccess.IsExitsTableCol("GPM_Menu", "IframeOpenTypeT") == false)
-			{
-				String sql = "ALTER TABLE GPM_Menu ADD  IframeOpenTypeT VARCHAR(200) COMMENT 'iframe打开方式'";
-				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
-					sql="ALTER TABLE GPM_Menu ADD  IframeOpenTypeT VARCHAR(200)";
-				DBAccess.RunSQL(sql);
-			}
-			if (DBAccess.IsExitsTableCol("GPM_Menu", "ModuleNoT") == false)
-			{
-				String sql = "ALTER TABLE GPM_Menu ADD  ModuleNoT VARCHAR(200) COMMENT '隶属模块编号'";
-				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
-					sql="ALTER TABLE GPM_Menu ADD  ModuleNoT VARCHAR(200)";
-				DBAccess.RunSQL(sql);
-			}
-			if (DBAccess.IsExitsTableCol("GPM_Menu", "EnName") == false)
-			{
-				String sql = "ALTER TABLE GPM_Menu ADD  EnName VARCHAR(300) COMMENT '对应的实体类'";
-				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
-					sql="ALTER TABLE GPM_Menu ADD  EnName VARCHAR(300)";
-				DBAccess.RunSQL(sql);
-			}
+
 		}
 		catch (Exception e)
 		{
 			throw new Exception("err@检查菜单表的字段时出现异常;@异常信息:" + e.getMessage());
 		}
-        ///#endregion 检查菜单表的UrlPath，path，Alias，IframeOpenType等字段是否存在
+		///#endregion 检查菜单表的UrlPath，path，Alias，IframeOpenType等字段是否存在
 
-        ///#region 检查表单树的字段是否存在
+		///#region 检查表单树的字段是否存在
 		try
 		{
 			if (DBAccess.IsExitsTableCol("Sys_FormTree", "ShortName") == false)
 			{
 				String sql = "ALTER TABLE Sys_FormTree ADD  ShortName VARCHAR(200) COMMENT '简称'";
-				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
+				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 					sql="ALTER TABLE Sys_FormTree ADD  ShortName VARCHAR(200)";
 				DBAccess.RunSQL(sql);
 			}
-			if (DBAccess.IsExitsTableCol("Sys_FormTree", "Domain") == false)
+			if (DBAccess.IsExitsTableCol("Sys_FormTree", "DomainExt") == false)
 			{
-				String sql = "ALTER TABLE Sys_FormTree ADD  Domain  VARCHAR(100) COMMENT '域/系统编号'";
-				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
-					sql="ALTER TABLE Sys_FormTree ADD  Domain  VARCHAR(100)";
+				String sql = "ALTER TABLE Sys_FormTree ADD  DomainExt  VARCHAR(100) COMMENT '域/系统编号'";
+				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
+					sql="ALTER TABLE Sys_FormTree ADD  DomainExt  VARCHAR(100)";
 				DBAccess.RunSQL(sql);
 			}
 		}
@@ -2755,7 +2933,7 @@ public class Glo
 		{
 			throw new Exception("err@检查表单树的字段时出现异常;@异常信息:" + e.getMessage());
 		}
-        ///#endregion 检查表单树的字段是否存在
+		///#endregion 检查表单树的字段是否存在
 
 		///#region 检查流程类别表的字段是否存在
 		try
@@ -2763,7 +2941,10 @@ public class Glo
 			if (DBAccess.IsExitsTableCol("Sys_FormTree", "DirType") == false)
 			{
 				String sql = "ALTER TABLE Sys_FormTree ADD  DirType Int(11) COMMENT '目录类型'";
-				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
+				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL
+						|| SystemConfig.getAppCenterDBType() == DBType.DM
+						|| SystemConfig.getAppCenterDBType() == DBType.Oracle
+						|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 					sql="ALTER TABLE Sys_FormTree ADD  DirType INTEGER";
 				DBAccess.RunSQL(sql);
 			}
@@ -2772,7 +2953,7 @@ public class Glo
 		{
 			throw new Exception("err@检查流程类别表的字段时出现异常;@异常信息:" + e.getMessage());
 		}
-        ///#endregion 检查流程类别表的字段是否存在
+		///#endregion 检查流程类别表的字段是否存在
 
 		///#region 检查表单共享、流程共享字段是否存在
 		try
@@ -2781,7 +2962,10 @@ public class Glo
 			if (DBAccess.IsExitsTableCol("WF_Flow", "ShareSln") == false)
 			{
 				String sql = "ALTER TABLE WF_Flow ADD  ShareSln Int(11) COMMENT '流程共享方案'";
-				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
+				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL
+						|| SystemConfig.getAppCenterDBType() == DBType.DM
+						|| SystemConfig.getAppCenterDBType() == DBType.Oracle
+						|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 					sql="ALTER TABLE WF_Flow ADD  ShareSln INTEGER";
 				DBAccess.RunSQL(sql);
 			}
@@ -2789,7 +2973,10 @@ public class Glo
 			if (DBAccess.IsExitsTableCol("Sys_MapData", "ShareSln") == false)
 			{
 				String sql = "ALTER TABLE Sys_MapData ADD  ShareSln Int(11) COMMENT '表单共享方案'";
-				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
+				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL
+						|| SystemConfig.getAppCenterDBType() == DBType.DM
+						|| SystemConfig.getAppCenterDBType() == DBType.Oracle
+						|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 					sql="ALTER TABLE Sys_MapData ADD  ShareSln INTEGER";
 				DBAccess.RunSQL(sql);
 			}
@@ -2797,7 +2984,10 @@ public class Glo
 			if (DBAccess.IsExitsTableCol("Sys_MapData", "ShowColModel") == false)
 			{
 				String sql = "ALTER TABLE Sys_MapData ADD  ShowColModel Int(11) COMMENT '显示列'";
-				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
+				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL
+						|| SystemConfig.getAppCenterDBType() == DBType.DM
+						|| SystemConfig.getAppCenterDBType() == DBType.Oracle
+						|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 					sql="ALTER TABLE Sys_MapData ADD  ShowColModel INTEGER";
 				DBAccess.RunSQL(sql);
 			}
@@ -2806,7 +2996,7 @@ public class Glo
 		{
 			throw new Exception("err@检查表单共享、流程共享字段时出现异常;@异常信息:" + e.getMessage());
 		}
-        ///#endregion 检查表单共享、流程共享字段是否存在
+		///#endregion 检查表单共享、流程共享字段是否存在
 
 		///#region 检查SQL、JS、TS字段是否存在
 		try
@@ -2815,31 +3005,40 @@ public class Glo
 			if (DBAccess.IsExitsTableCol("Frm_Method", "SQLScript") == false)
 			{
 				String sql = "ALTER TABLE Frm_Method ADD  SQLScript TEXT COMMENT 'SQL脚本内容'";
-				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
+				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.DM)
 					sql="ALTER TABLE Frm_Method ADD  SQLScript TEXT";
+				if(SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
+					sql="ALTER TABLE Frm_Method ADD  SQLScript CLOB";
 				DBAccess.RunSQL(sql);
 			}
 			//JS脚本内容
 			if (DBAccess.IsExitsTableCol("Frm_Method", "JSScript") == false)
 			{
 				String sql = "ALTER TABLE Frm_Method ADD  JSScript TEXT COMMENT 'JS脚本内容'";
-				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
+				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.DM)
 					sql="ALTER TABLE Frm_Method ADD  JSScript TEXT ";
+				if(SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
+					sql="ALTER TABLE Frm_Method ADD  JSScript CLOB ";
 				DBAccess.RunSQL(sql);
 			}
 			//TS脚本内容
 			if (DBAccess.IsExitsTableCol("Frm_Method", "TSScript") == false)
 			{
 				String sql = "ALTER TABLE Frm_Method ADD  TSScript TEXT COMMENT 'TS脚本内容'";
-				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
+				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.DM)
 					sql="ALTER TABLE Frm_Method ADD  TSScript TEXT";
+				if(SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
+					sql="ALTER TABLE Frm_Method ADD  TSScript CLOB";
 				DBAccess.RunSQL(sql);
 			}
 			//执行按钮
 			if (DBAccess.IsExitsTableCol("Frm_Method", "BtnDoneText") == false)
 			{
 				String sql = "ALTER TABLE Frm_Method ADD  BtnDoneText VARCHAR(100) COMMENT '执行按钮'";
-				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
+				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL
+						|| SystemConfig.getAppCenterDBType() == DBType.DM
+						|| SystemConfig.getAppCenterDBType() == DBType.Oracle
+						|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 					sql="ALTER TABLE Frm_Method ADD  BtnDoneText VARCHAR(100)";
 				DBAccess.RunSQL(sql);
 			}
@@ -2848,7 +3047,7 @@ public class Glo
 		{
 			throw new Exception("err@检查检查SQL、JS、TS字段时出现异常;@异常信息:" + e.getMessage());
 		}
-        ///#endregion 检查SQL、JS、TS字段是否存在
+		///#endregion 检查SQL、JS、TS字段是否存在
 
 		///#region 检查WF_Node
 		try
@@ -2856,7 +3055,10 @@ public class Glo
 			if (DBAccess.IsExitsTableCol("WF_Node", "CancelNodes") == false)
 			{
 				String sql = "ALTER TABLE WF_Node ADD  CancelNodes VARCHAR(200) COMMENT '可撤销的节点'";
-				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
+				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL
+						|| SystemConfig.getAppCenterDBType() == DBType.DM
+						|| SystemConfig.getAppCenterDBType() == DBType.Oracle
+						|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 					sql="ALTER TABLE WF_Node ADD  CancelNodes VARCHAR(200)";
 				DBAccess.RunSQL(sql);
 			}
@@ -2866,7 +3068,7 @@ public class Glo
 			throw new Exception("err@检查WF_Node的字段时出现异常;@异常信息:" + e.getMessage());
 		}
 
-        ///#endregion 检查WF_Node
+		///#endregion 检查WF_Node
 
 		//#region 处理密码加密.
 		String pass = SystemConfig.getUserDefaultPass();
@@ -2877,7 +3079,7 @@ public class Glo
 		}
 
 		DBAccess.RunSQL("UPDATE Port_Emp SET Pass='" + pass + "'");
-        //#endregion 处理密码加密.
+		//#endregion 处理密码加密.
 	}
 
 	public static void KillProcess(String processName) //杀掉进程的方法
@@ -2908,10 +3110,10 @@ public class Glo
 		}
 	}
 
-		///#endregion 执行安装.
+	///#endregion 执行安装.
 
 
-		///#region 流程模版的ftp服务器配置.
+	///#region 流程模版的ftp服务器配置.
 	public static String getTemplateFTPHost()
 	{
 		return SystemConfig.GetValByKey("TemplateFTPHost", "116.239.32.14");
@@ -2929,16 +3131,16 @@ public class Glo
 		return SystemConfig.GetValByKey("TemplateFTPPassword", "Jszx1234");
 	}
 
-		///#endregion 流程模版的ftp服务器配置.
+	///#endregion 流程模版的ftp服务器配置.
 
 
-		///#region 全局的方法处理
+	///#region 全局的方法处理
 	/**
 	 流程数据表系统字段,中间用,分开.
-	*/
+	 */
 	public static String getFlowFields()
 	{
-		String str = "";
+		String str = ",";
 		str += GERptAttr.OID + ",";
 		str += GERptAttr.AtPara + ",";
 		str += GERptAttr.BillNo + ",";
@@ -2973,17 +3175,17 @@ public class Glo
 		return str;
 	}
 
-		///#endregion 全局的方法处理
+	///#endregion 全局的方法处理
 
 
-		///#region 与流程事件实体相关.
+	///#region 与流程事件实体相关.
 	private static Hashtable Htable_FlowFEE = null;
 	/**
 	 获得节点事件实体
 
 	 @param enName 实例名称
 	 @return 获得节点事件实体,如果没有就返回为空.
-	*/
+	 */
 	public static FlowEventBase GetFlowEventEntityByEnName(String enName)
 	{
 		if (Htable_FlowFEE == null || Htable_FlowFEE.isEmpty())
@@ -2999,7 +3201,7 @@ public class Glo
 				{
 					continue;
 				}
-				Htable_FlowFEE.put(en.toString(), en);
+				Htable_FlowFEE.put(en.getClass().getName(), en);
 			}
 		}
 		FlowEventBase myen = Htable_FlowFEE.get(enName) instanceof FlowEventBase ? (FlowEventBase)Htable_FlowFEE.get(enName) : null;
@@ -3016,7 +3218,7 @@ public class Glo
 
 	 @param flowMark 流程标记
 	 @return null, 或者流程实体.
-	*/
+	 */
 	public static String GetFlowEventEntityStringByFlowMark(String flowMark)
 	{
 		FlowEventBase en = GetFlowEventEntityByFlowMark(flowMark);
@@ -3031,7 +3233,7 @@ public class Glo
 
 	 @param flowMark 流程标记
 	 @return null, 或者流程实体.
-	*/
+	 */
 	public static FlowEventBase GetFlowEventEntityByFlowMark(String flowMark)
 	{
 
@@ -3067,10 +3269,10 @@ public class Glo
 		return null;
 	}
 
-		///#endregion 与流程事件实体相关.
+	///#endregion 与流程事件实体相关.
 
 
-		///#region web.config 属性.
+	///#region web.config 属性.
 	public static boolean isEnableTrackRec()
 	{
 		String s = SystemConfig.GetValByKey("IsEnableTrackRec", "");
@@ -3094,10 +3296,10 @@ public class Glo
 	}
 
 
-		///#endregion webconfig属性.
+	///#endregion webconfig属性.
 
 
-		///#region 常用方法
+	///#region 常用方法
 	/**
 	 加入track
 
@@ -3115,7 +3317,7 @@ public class Glo
 	 @param toEmpName 到人员名称
 	 @param note 消息
 	 @param tag 参数用@分开
-	*/
+	 */
 	public static String AddToTrack(ActionType at, String flowNo, long workID, long fid, int fromNodeID, String fromNodeName, String fromEmpID, String fromEmpName, int toNodeID, String toNodeName, String toEmpID, String toEmpName, String note, String tag) throws Exception {
 		if (toNodeID == 0)
 		{
@@ -3137,6 +3339,7 @@ public class Glo
 
 		t.setNDTo(toNodeID);
 		t.setNDToT(toNodeName);
+
 		t.FlowNo = flowNo;
 
 		String[] empNos = toEmpID.split(",");
@@ -3180,13 +3383,14 @@ public class Glo
 	 @param sqlExp
 	 @param ht
 	 @return
-	*/
+	 */
 	public static boolean CondExpSQL(String sqlExp, Hashtable ht, long myWorkID) throws Exception {
 		String sql = sqlExp;
 		sql = sql.replace("~", "'");
 		sql = sql.replace("@WebUser.No", WebUser.getNo());
 		sql = sql.replace("@WebUser.Name", WebUser.getName());
 		sql = sql.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
+		sql = sql.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 
 		for (Object key : ht.keySet())
 		{
@@ -3223,7 +3427,7 @@ public class Glo
 	 @param exp 表达式
 	 @param ht 变量
 	 @return 是否成立
-	*/
+	 */
 	public static boolean CondExpPara(String exp, Hashtable ht, long myWorkID)
 	{
 		try
@@ -3287,7 +3491,7 @@ public class Glo
 			}
 
 
-				///#region 开始执行判断.
+			///#region 开始执行判断.
 			if (Objects.equals(oper, "="))
 			{
 				if (Objects.equals(valPara, val))
@@ -3387,7 +3591,7 @@ public class Glo
 			}
 			throw new RuntimeException("@参数格式错误:" + exp + " Key=" + key + " oper=" + oper + " Val=" + val);
 
-				///#endregion 开始执行判断.
+			///#endregion 开始执行判断.
 
 		}
 		catch (RuntimeException ex)
@@ -3403,7 +3607,7 @@ public class Glo
 	 @param exp
 	 @param en
 	 @return
-	*/
+	 */
 
 	public static String DealExp(String exp, Entity en) throws Exception {
 		return DealExp(exp, en, "");
@@ -3514,7 +3718,7 @@ public class Glo
 	 @param en 数据源
 	 @param errInfo 错误
 	 @return
-	*/
+	 */
 	public static String DealSQLExp(String exp, Entity en, String errInfo) throws Exception {
 		//替换字符
 		exp = exp.replace("~~", "\"");
@@ -3613,7 +3817,7 @@ public class Glo
 
 
 
-				///#region 解决排序问题.
+			///#region 解决排序问题.
 			Attrs attrs = en.getEnMap().getAttrs();
 			String mystrs = "";
 			for (Attr attr : attrs)
@@ -3642,10 +3846,10 @@ public class Glo
 				dt.Rows.add(dr);
 			}
 
-				///#endregion  解决排序问题.
+			///#endregion  解决排序问题.
 
 
-				///#region 替换变量.
+			///#region 替换变量.
 			for (DataRow dr : dt.Rows)
 			{
 				String key = dr.getValue(0).toString();
@@ -3663,7 +3867,7 @@ public class Glo
 				exp = exp.replace("@" + key, en.GetValStrByKey(key));
 			}
 
-				///#endregion
+			///#endregion
 
 			if (exp.contains("@") == false)
 			{
@@ -3693,7 +3897,7 @@ public class Glo
 
 	 @param wk
 	 @return
-	*/
+	 */
 	public static String GenerMD5(bp.wf.Work wk) throws Exception {
 		String s = null;
 		for (Attr attr : wk.getEnMap().getAttrs())
@@ -3703,9 +3907,9 @@ public class Glo
 				case WorkAttr.MD5:
 				case WorkAttr.Rec:
 				case GERptAttr.Title:
-				// case GERptAttr.Emps:
+					// case GERptAttr.Emps:
 				case GERptAttr.FK_Dept:
-				//case GERptAttr.PRI:
+					//case GERptAttr.PRI:
 				case GERptAttr.FID:
 					continue;
 				default:
@@ -3732,7 +3936,7 @@ public class Glo
 
 	 @param input 源明文字符串
 	 @return 密文字符串
-	*/
+	 */
 	public static String GetMD5Hash(String input)
 	{
 		/*System.Security.Cryptography.MD5CryptoServiceProvider md5 = new System.Security.Cryptography.MD5CryptoServiceProvider();
@@ -3763,10 +3967,10 @@ public class Glo
 		}
 	}
 
-		///#endregion 常用方法
+	///#endregion 常用方法
 
 
-		///#region 其他配置.
+	///#region 其他配置.
 	public static String getFlowFileBill()
 	{
 		if(SystemConfig.isJarRun() == false)
@@ -3776,18 +3980,18 @@ public class Glo
 
 	/**
 	 语言
-	*/
+	 */
 	public static String Language = "CH";
 	/**
 	 是否启用共享任务池？
-	*/
+	 */
 	public static boolean isEnableTaskPool()
 	{
 		return SystemConfig.GetValByKeyBoolen("IsEnableTaskPool", false);
 	}
 	/**
 	 用户信息显示格式
-	*/
+	 */
 	public static UserInfoShowModel getUserInfoShowModel()
 	{
 		return UserInfoShowModel.forValue(SystemConfig.GetValByKeyInt("UserInfoShowModel", 0));
@@ -3798,7 +4002,7 @@ public class Glo
 	 @param no
 	 @param name
 	 @return 现实格式
-	*/
+	 */
 	public static String DealUserInfoShowModel(String no, String name)
 	{
 		switch (bp.wf.Glo.getUserInfoShowModel())
@@ -3817,7 +4021,7 @@ public class Glo
 	}
 	/**
 	 钉钉是否启用
-	*/
+	 */
 	public static boolean isEnableDingDing()
 	{
 		//如果两个参数都不为空说明启用
@@ -3832,7 +4036,7 @@ public class Glo
 	}
 	/**
 	 微信是否启用
-	*/
+	 */
 	public static boolean isEnableWeiXin()
 	{
 		//如果两个参数都不为空说明启用
@@ -3847,14 +4051,14 @@ public class Glo
 	}
 	/**
 	 是否启用消息系统消息。
-	*/
+	 */
 	public static boolean isEnableSysMessage()
 	{
 		return SystemConfig.GetValByKeyBoolen("IsEnableSysMessage", true);
 	}
 	/**
 	 主机
-	*/
+	 */
 	public static String getHostURL()
 	{
 		if (SystemConfig.isBSsystem())
@@ -3875,16 +4079,16 @@ public class Glo
 		return baseUrl;
 	}
 
-		///#endregion
+	///#endregion
 
 
-		///#region 时间计算.
+	///#region 时间计算.
 	/**
 	 设置成工作时间
 
 	 @param dt
 	 @return
-	*/
+	 */
 	public static Date SetToWorkTime(Date dt) throws Exception {
 		if (bp.sys.GloVar.getHolidays().contains(DateUtils.format(dt, "MM-dd")))
 		{
@@ -3929,7 +4133,7 @@ public class Glo
 	 @param hh
 	 @param minutes
 	 @return
-	*/
+	 */
 	private static Date AddMinutes (Date dt,int hh, int minutes) throws Exception {
 		if (1 == 1) {
 			Calendar c = Calendar.getInstance();
@@ -4063,7 +4267,7 @@ public class Glo
 	 @param sysdt
 	 @param minutes
 	 @return
-	*/
+	 */
 	public static Date AddMinutes (String sysdt,int minutes) throws Exception {
 		Date dt = DataType.ParseSysDate2DateTime(sysdt);
 		return AddMinutes(dt, 0, minutes);
@@ -4075,7 +4279,7 @@ public class Glo
 	 @param day 天数
 	 @param minutes 分钟数
 	 @return 返回计算后的日期
-	*/
+	 */
 	public static Date AddDayHoursSpan (String specDT,int day, int hh, int minutes, TWay tway) throws Exception {
 		Date mydt = DataType.AddDays(specDT, day, tway);
 		return Glo.AddMinutes(mydt, hh, minutes);
@@ -4087,17 +4291,17 @@ public class Glo
 	 @param day 天数
 	 @param minutes 分钟数
 	 @return 返回计算后的日期
-	*/
+	 */
 	public static Date AddDayHoursSpan (Date specDT,int day, int hh, int minutes, TWay tway) throws Exception {
 		Date mydt = bp.da.DataType.AddDays(specDT, day, tway);
 		mydt = AddMinutes(mydt, 0, minutes);
 		return mydt;
 	}
 
-		///#endregion ssxxx.
+	///#endregion ssxxx.
 
 
-		///#region 与考核相关.
+	///#region 与考核相关.
 	/**
 	 当流程发送下去以后，就开始执行考核。
 
@@ -4106,7 +4310,7 @@ public class Glo
 	 @param workid
 	 @param fid
 	 @param title
-	*/
+	 */
 
 	public static void InitCH(Flow fl, Node nd, long workid, long fid, String title) throws Exception {
 		InitCH(fl, nd, workid, fid, title, null);
@@ -4126,7 +4330,7 @@ public class Glo
 	 @param prvRDT 上一个时间点
 	 @param sdt 应完成日期
 	 @param dtNow 当前日期
-	*/
+	 */
 	private static void InitCH2017(Flow fl, Node nd, long workid, long fid, String title, String prvRDT, String sdt, Date dtNow, GenerWorkerList gwl) throws Exception {
 
 		// 开始节点不考核.
@@ -4147,7 +4351,7 @@ public class Glo
 		}
 
 
-			///#region 求参与人员 todoEmps ，应完成日期 sdt ，与工作派发日期 prvRDT.
+		///#region 求参与人员 todoEmps ，应完成日期 sdt ，与工作派发日期 prvRDT.
 		//参与人员.
 		String todoEmps = "";
 		String dbstr = SystemConfig.getAppCenterDBVarStr();
@@ -4156,7 +4360,7 @@ public class Glo
 			/* 如果是最后一个节点，可以使用这样的方式来求人员信息 , */
 
 
-				///#region 求应完成日期，与参与的人集合.
+			///#region 求应完成日期，与参与的人集合.
 			Paras ps = new Paras();
 			switch (SystemConfig.getAppCenterDBType())
 			{
@@ -4189,10 +4393,10 @@ public class Glo
 			sdt = dt.Rows.get(0).getValue("SDTOfNode").toString(); //应完成日期.
 			todoEmps = dt.Rows.get(0).getValue("TodoEmps").toString(); //参与人员.
 
-				///#endregion 求应完成日期，与参与的人集合.
+			///#endregion 求应完成日期，与参与的人集合.
 
 
-				///#region 求上一个节点的日期.
+			///#region 求上一个节点的日期.
 			dt = Dev2Interface.Flow_GetPreviousNodeTrack(workid, nd.getNodeID());
 			if (dt.Rows.size() == 0)
 			{
@@ -4201,7 +4405,7 @@ public class Glo
 			//上一个节点的活动日期.
 			prvRDT = dt.Rows.get(0).getValue("RDT").toString();
 
-				///#endregion
+			///#endregion
 		}
 
 
@@ -4218,10 +4422,10 @@ public class Glo
 			todoEmps = WebUser.getNo() + "," + WebUser.getName() + ";";
 		}
 
-			///#endregion 求参与人员，应完成日期，与工作派发日期.
+		///#endregion 求参与人员，应完成日期，与工作派发日期.
 
 
-			///#region 求 preSender上一个发送人，preSenderText 发送人姓名
+		///#region 求 preSender上一个发送人，preSenderText 发送人姓名
 		String preSender = "";
 		String preSenderText = "";
 		DataTable dt_Sender = Dev2Interface.Flow_GetPreviousNodeTrack(workid, nd.getNodeID());
@@ -4231,10 +4435,10 @@ public class Glo
 			preSenderText = dt_Sender.Rows.get(0).getValue("EmpFromT").toString();
 		}
 
-			///#endregion
+		///#endregion
 
 
-			///#region 初始化基础数据.
+		///#region 初始化基础数据.
 		CH ch = new CH();
 		ch.setWorkID(workid);
 		ch.setFID(fid);
@@ -4291,10 +4495,10 @@ public class Glo
 		// mypk.
 		ch.setMyPK(nd.getNodeID()+ "_" + workid + "_" + fid + "_" + WebUser.getNo());
 
-			///#endregion 初始化基础数据.
+		///#endregion 初始化基础数据.
 
 
-			///#region 求计算属性.
+		///#region 求计算属性.
 		//求出是第几个周.
 		ch.setWeekNum(DataType.WeekOfYear(dtNow));
 
@@ -4337,7 +4541,7 @@ public class Glo
 		}
 
 
-			///#endregion 求计算属性.
+		///#endregion 求计算属性.
 		if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
 		{
 			ch.SetValByKey(CHAttr.OrgNo, WebUser.getOrgNo());
@@ -4363,14 +4567,14 @@ public class Glo
 	}
 	/**
 	 中午时间从
-	*/
+	 */
 	public static String getAMFrom()
 	{
 		return SystemConfig.GetValByKey("AMFrom", "08:30");
 	}
 	/**
 	 中午时间从
-	*/
+	 */
 	public static int getAMFromInt()
 	{
 		return Integer.parseInt(Glo.getAMFrom().replace(":", ""));
@@ -4378,69 +4582,69 @@ public class Glo
 	/**
 	 一天有效的工作小时数
 	 是中午工作小时+下午工作小时.
-	*/
+	 */
 	public static float getAMPMHours()
 	{
 		return SystemConfig.GetValByKeyFloat("AMPMHours", 8);
 	}
 	/**
 	 中午间隔的小时数
-	*/
+	 */
 	public static float getAMPMTimeSpan()
 	{
 		return SystemConfig.GetValByKeyFloat("AMPMTimeSpan", 1);
 	}
 	/**
 	 中午时间到
-	*/
+	 */
 	public static String getAMTo()
 	{
 		return SystemConfig.GetValByKey("AMTo", "11:30");
 	}
 	/**
 	 中午时间到
-	*/
+	 */
 	public static int getAMToInt()
 	{
 		return Integer.parseInt(Glo.getAMTo().replace(":", ""));
 	}
 	/**
 	 下午时间从
-	*/
+	 */
 	public static String getPMFrom()
 	{
 		return SystemConfig.GetValByKey("PMFrom", "13:30");
 	}
 	/**
 	 到
-	*/
+	 */
 	public static int getPMFromInt()
 	{
 		return Integer.parseInt(Glo.getPMFrom().replace(":", ""));
 	}
 	/**
 	 到
-	*/
+	 */
 	public static String getPMTo()
 	{
 		return SystemConfig.GetValByKey("PMTo", "17:30");
 	}
 	/**
 	 到
-	*/
+	 */
 	public static int getPMToInt()
 	{
 		return Integer.parseInt(Glo.getPMTo().replace(":", ""));
 	}
 
-		///#endregion 与考核相关.
+	///#endregion 与考核相关.
 
 
-		///#region 其他方法。
+	///#region 其他方法。
 
 	/**
 	 删除临时文件
-	*/
+	 */
 	public static void DeleteTempFiles()
 	{
 		try
@@ -4477,10 +4681,10 @@ public class Glo
 	 @param frmID 表单ID
 	 @param currNodeID 当前节点
 	 @param fromNodeID 从节点
-	*/
+	 */
 	public static void CopyFrmSlnFromNodeToNode(String fk_flow, String frmID, int currNodeID, int fromNodeID) throws Exception {
 
-			///#region 处理字段.
+		///#region 处理字段.
 		//删除现有的.
 		FrmFields frms = new FrmFields();
 		frms.Delete(FrmFieldAttr.FK_Node, currNodeID, FrmFieldAttr.FrmID, frmID);
@@ -4496,11 +4700,11 @@ public class Glo
 			item.Insert(); // 插入数据库.
 		}
 
-			///#endregion 处理字段.
+		///#endregion 处理字段.
 
 		//没有考虑到附件的权限 20161020 hzm
 
-			///#region 附件权限
+		///#region 附件权限
 
 		FrmAttachments fas = new FrmAttachments();
 		//删除现有节点的附件权限
@@ -4525,7 +4729,7 @@ public class Glo
 
 	 @param KeyWord 需要检查的字符串
 	 @return
-	*/
+	 */
 	public static String CheckKeyWord(String KeyWord)
 	{
 		//特殊符号
@@ -4546,7 +4750,7 @@ public class Glo
 
 	 @param _sWord 需要检查的字符串
 	 @return 存在SQL注入关键字时返回 true，否则返回 false
-	*/
+	 */
 	public static boolean CheckKeyWordInSql(String _sWord)
 	{
 		boolean result = false;
@@ -4565,7 +4769,7 @@ public class Glo
 		return result;
 	}
 
-		///#endregion 其他方法。
+	///#endregion 其他方法。
 	/**
 	 * 获得ftp连接对象
 	 *

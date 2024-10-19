@@ -8,6 +8,8 @@ import java.net.URI;
 import java.net.URL;
 import java.util.*;
 
+import bp.da.Log;
+import bp.da.LogType;
 import bp.sys.SFDBSrc;
 import org.apache.http.Consts;
 import org.apache.http.Header;
@@ -61,9 +63,9 @@ public class HttpClientUtil {
             response = httpClient.execute(httpGet, context);  
             resultString = EntityUtils.toString(response.getEntity(), Consts.UTF_8);
         }catch (Exception e){
-			String aa=e.getMessage();
+			Log.DebugWriteError(e.getMessage());
 		}
-        return resultString;  
+        return resultString;
     }
 	public static String doGetSSL(String url, Map<String, String> headerMap,Map<String, String> param) {
 
@@ -256,7 +258,8 @@ public class HttpClientUtil {
 		
 			resultString = EntityUtils.toString(response.getEntity(), Consts.UTF_8);
 		} catch (Exception e) {
-			e.printStackTrace();
+			System.out.println(e.getMessage());
+			bp.da.Log.DefaultLogWriteLine(LogType.Info, "调用HTTPClient出错："+ e.getMessage());
 		} finally {
 			try {
 				response.close();
@@ -323,8 +326,8 @@ public class HttpClientUtil {
 	}
 
 	/**
-	 * 请求的参数类型为json 
-	 * 
+	 * 请求的参数类型为json
+	 *
 	 * param url
 	 * param json
 	 * @return {username:"",pass:""} 1
@@ -356,7 +359,7 @@ public class HttpClientUtil {
 	}
 
 	public static void HttpDownloadFile(String urlPath,String toPath) {
-		 
+
 		InputStream inputStream = getInputStream(urlPath);
 		byte[] data = new byte[1024];
 		int len = 0;
@@ -365,13 +368,13 @@ public class HttpClientUtil {
 			fileOutputStream = new FileOutputStream(toPath);
 			while ((len = inputStream.read(data)) != -1) {
 				fileOutputStream.write(data, 0, len);
- 
+
 			}
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		} finally {
- 
+
 			if (inputStream != null) {
 				try {
 					inputStream.close();
@@ -388,9 +391,9 @@ public class HttpClientUtil {
 					e.printStackTrace();
 				}
 			}
- 
+
 		}
- 
+
 	}
 
 
@@ -458,4 +461,15 @@ public class HttpClientUtil {
 		return doPostJson(apiHost, apiParams);
 	}
 
+	public static void main(String[] args) {
+		String eurl="http://59.212.37.97:85/encrypt/decryptVal";
+		String durl="http://59.212.37.97:85/encrypt/encryptVal";
+		Map<String, String> param=new HashMap<>();
+//		param.put("val","13225315328");
+		param.put("val","AdzygP/rjzIf98CS+DWuyw==");
+
+        String r=doPost(eurl,param,"AppNo","gjpt");
+//		String r=doGet1("http://172.25.116.26:9009", param);
+		System.out.println(r);
+	}
 }

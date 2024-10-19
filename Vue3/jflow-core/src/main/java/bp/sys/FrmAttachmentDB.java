@@ -496,6 +496,10 @@ public class FrmAttachmentDB extends EntityMyPK
 			return tempFile;
 
 		}
+		if(saveWay == AthSaveWay.Minio){
+			String tempFile=this.MakeFullFileFromFtp();
+			return  tempFile;
+		}
 
 		if (saveWay == bp.sys.AthSaveWay.OSS)
 		{

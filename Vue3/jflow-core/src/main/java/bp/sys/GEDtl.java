@@ -6,7 +6,7 @@ import bp.en.Map;
 import java.util.*;
 import java.math.*;
 
-/** 
+/**
  通用从表
 */
 public class GEDtl extends EntityOID
@@ -34,7 +34,7 @@ public class GEDtl extends EntityOID
 	public final void setRec(String value){
 		this.SetValByKey(GEDtlAttr.Rec, value);
 	}
-	/** 
+	/**
 	 关联的PK值
 	*/
 	public final String getRefPK()  {
@@ -49,7 +49,7 @@ public class GEDtl extends EntityOID
 	public final void setRefPKInt64(long value){
 		this.SetValByKey(GEDtlAttr.RefPK, value);
 	}
-	/** 
+	/**
 	 行是否锁定
 	*/
 	public final boolean getItIsRowLock()  {
@@ -58,7 +58,7 @@ public class GEDtl extends EntityOID
 	public final void setItIsRowLock(boolean value){
 		this.SetValByKey(GEDtlAttr.IsRowLock, value);
 	}
-	/** 
+	/**
 	 关联的PKint
 	*/
 	public final int getRefPKInt()  {
@@ -73,28 +73,28 @@ public class GEDtl extends EntityOID
 	public final void setFID(long value){
 		this.SetValByKey(GEDtlAttr.FID, value);
 	}
-	/** 
+	/**
 	 主键
 	*/
 	public String MapDtlNo = null;
-	/** 
+	/**
 	 通用从表
 	*/
 	public GEDtl()
 	{
 	}
-	/** 
+	/**
 	 通用从表
-	 
+
 	 @param fk_mapdtl 节点ID
 	*/
 	public GEDtl(String fk_mapdtl)
 	{
 		this.MapDtlNo = fk_mapdtl;
 	}
-	/** 
+	/**
 	 通用从表
-	 
+
 	 @param fk_mapdtl 节点ID
 	 @param _oid OID
 	*/
@@ -103,7 +103,7 @@ public class GEDtl extends EntityOID
 		this.setOID(_oid);
 	}
 
-	/** 
+	/**
 	 重写基类方法
 	*/
 	@Override
@@ -127,7 +127,7 @@ public class GEDtl extends EntityOID
 		}
 		return this.get_enMap();
 	}
-	/** 
+	/**
 	 GEDtls
 	*/
 	@Override
@@ -160,10 +160,10 @@ public class GEDtl extends EntityOID
 	{
 		return super.beforeUpdate();
 	}
-	/** 
+	/**
 	 记录人
-	 
-	 @return 
+
+	 @return
 	*/
 	@Override
 	protected boolean beforeInsert() throws Exception
@@ -192,6 +192,7 @@ public class GEDtl extends EntityOID
 						{
 							this.SetValByKey(mattr.getKeyOfEn(), mattr.getDefVal());
 							s = mattr.getDefVal().toString();
+							continue;
 						}
 						s = s.replace("￥", "");
 						s = s.replace(",", "");

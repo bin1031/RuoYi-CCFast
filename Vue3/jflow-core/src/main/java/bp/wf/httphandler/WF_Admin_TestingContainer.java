@@ -10,22 +10,22 @@ import bp.difference.*;
 import bp.*;
 import bp.wf.*;
 
-/** 
+/**
  页面功能实体
 */
 public class WF_Admin_TestingContainer extends bp.difference.handler.DirectoryPageBase
 {
-	/** 
+	/**
 	 构造函数
 	*/
 	public WF_Admin_TestingContainer()
 	{
 	}
 
-	/** 
+	/**
 	 测试页面初始化
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Default_Init() throws Exception {
 		String testerNo = this.GetRequestVal("TesterNo");
@@ -57,10 +57,10 @@ public class WF_Admin_TestingContainer extends bp.difference.handler.DirectoryPa
 		}
 		return String.valueOf(workid);
 	}
-	/** 
+	/**
 	 数据库信息
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DBInfo_Init() throws Exception {
 		//数据容器，用于盛放数据，并返回json.
@@ -118,27 +118,31 @@ public class WF_Admin_TestingContainer extends bp.difference.handler.DirectoryPa
 		//转化为json ,返回出去.
 		return bp.tools.Json.ToJson(ds);
 	}
-	/** 
+	/**
 	 SelectOneUser_Init
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String SelectOneUser_Init() throws Exception {
 		GenerWorkerLists ens = new GenerWorkerLists();
 		QueryObject qo = new QueryObject(ens);
+		qo.AddWhere("IsEnable",1);
+		qo.addAnd();
+		qo.addLeftBracket();
 		qo.AddWhere("WorkID", this.getWorkID());
 		qo.addOr();
 		qo.AddWhere("FID", this.getWorkID());
+		qo.addRightBracket();
 		qo.addOrderBy(" RDT,CDT,FK_Node ");
 		qo.DoQuery();
 
 		return ens.ToJson("dt");
 	}
 
-	/** 
+	/**
 	 让adminer登录.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Default_LetAdminerLogin() throws Exception {
 		try
@@ -162,10 +166,10 @@ public class WF_Admin_TestingContainer extends bp.difference.handler.DirectoryPa
 			return ex.getMessage();
 		}
 	}
-	/** 
+	/**
 	 切换用户
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String SelectOneUser_ChangUser()
 	{
@@ -201,23 +205,23 @@ public class WF_Admin_TestingContainer extends bp.difference.handler.DirectoryPa
 
 
 		///#region TestFlow2020_Init
-	/** 
+	/**
 	 发起.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String TestFlow2020_StartIt() throws Exception {
 		//此SID是管理员的SID.
 		String testerNo = this.GetRequestVal("TesterNo");
-		String orgNo = this.GetRequestVal("OrgNo"); //@lyc
+		String orgNo = this.GetRequestVal("OrgNo");
 
 		FlowExt fl = new FlowExt(this.getFlowNo());
 		fl.setTester(testerNo);
 		fl.Update();
-		//选择的人员登录 @lyc
+		//选择的人员登录
 		Dev2Interface.Port_Login(testerNo, orgNo);
 		String token = Dev2Interface.Port_GenerToken(testerNo);
-		//@lyc
+
 		int model = SystemConfig.getCCBPMRunModel().getValue();
 
 		//组织url发起该流程.
@@ -227,10 +231,10 @@ public class WF_Admin_TestingContainer extends bp.difference.handler.DirectoryPa
 		url += "&Token=" + token;
 		return url;
 	}
-	/** 
+	/**
 	 初始化
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String TestFlow2020_Init() throws Exception {
 		//清除缓存.
@@ -341,7 +345,7 @@ public class WF_Admin_TestingContainer extends bp.difference.handler.DirectoryPa
 					sql += " WHERE A.No=C.FK_Emp AND B.FK_Team=C.FK_Team AND B.FK_Node=" + nd.getNodeID() + " AND A.FK_Dept=D.No";
 					break;
 				case ByDept:
-					sql += "  A." + bp.sys.base.Glo.getUserNo() + ",A.Name,C.Name AS FK_DeptText FROM Port_Emp A, WF_NodeDept B,Port_Dept C WHERE A.FK_Dept=B.FK_Dept AND B.FK_Node=" + nodeid + " AND A.FK_Dept=C.No AND B.FK_Dept=C.No";
+					sql += "  A." + bp.sys.base.Glo.getUserNo() + ",A.Name,C.Name AS FK_DeptText FROM Port_Emp A, WF_NodeDept B,Port_Dept C,Port_DeptEmp D WHERE D.FK_Emp=A.No AND D.FK_Dept=C.No  AND B.FK_Node=" + nodeid + "  AND B.FK_Dept=C.No";
 					break;
 				case ByBindEmp:
 					if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
@@ -354,7 +358,7 @@ public class WF_Admin_TestingContainer extends bp.difference.handler.DirectoryPa
 					}
 					break;
 				case ByDeptAndStation:
-					sql += "  pdes.EmpNo AS No,A.Name AS Name,B.Name AS FK_DeptText  FROM  Port_DeptEmpStation pdes, WF_NodeDept wnd,WF_NodeStation wns,Port_Emp A,Port_Dept B WHERE pdes.EmpNo=A.No AND pdes.FK_Dept=B.No AND A.FK_Dept=B.NO AND  wnd.FK_Dept = pdes.FK_Dept  AND wnd.NodeID = " + nodeid + " AND  wns.FK_Station = pdes.StationNo  AND wnd.NodeID =" + nodeid + " ORDER BY" + "  pdes.EmpNo";
+					sql += "  pdes.FK_Emp AS No,A.Name AS Name,B.Name AS FK_DeptText  FROM  Port_DeptEmpStation pdes, WF_NodeDept wnd,WF_NodeStation wns,Port_Emp A,Port_Dept B WHERE pdes.FK_Emp=A.No AND pdes.FK_Dept=B.No AND A.FK_Dept=B.NO AND  wnd.FK_Dept = pdes.FK_Dept  AND wnd.NodeID = " + nodeid + " AND  wns.FK_Station = pdes.StationNo  AND wnd.NodeID =" + nodeid + " ORDER BY" + "  pdes.FK_Emp";
 					break;
 				case BySelected: //所有的人员多可以启动, 2016年11月开始约定此规则.
 					if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.Single)

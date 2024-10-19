@@ -126,14 +126,14 @@ public class GroupField extends EntityOID
 
 		map.AddTBString(GroupFieldAttr.CtrlID, null, "控件ID", true, false, 0, 500, 20);
 
-		//map.AddBoolean(GroupFieldAttr.IsZDPC, false, "是否折叠(PC)", true, true);
+		map.AddBoolean(GroupFieldAttr.IsZDPC, false, "是否折叠(PC)", false, true);
 		map.AddBoolean(GroupFieldAttr.IsZDMobile, false, "是否折叠(Mobile)", true, true);
 		map.AddDDLSysEnum(GroupFieldAttr.ShowType, 0, "分组显示模式", true, true, GroupFieldAttr.ShowType, "@0=显示@1=PC折叠@2=隐藏");
 
 		map.AddTBString("ParentOID", null, "父级", true, false, 0, 128, 20, false);
 		map.SetHelperAlert("ParentOID", "对章节表单有效:章节表单的目录父子关系,默认为0,就是跟目录.");
 
-
+		map.AddTBString("Icon", null, "图标", true, true, 0, 128, 20, true);
 		map.AddTBInt(GroupFieldAttr.Idx, 99, "顺序号", true, false);
 		map.AddTBString(MapAttrAttr.GUID, null, "GUID", true, true, 0, 128, 20, true);
 		map.AddTBAtParas(3000);

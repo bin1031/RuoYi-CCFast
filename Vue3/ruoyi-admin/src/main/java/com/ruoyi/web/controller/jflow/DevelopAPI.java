@@ -5,17 +5,18 @@ import bp.da.*;
 import bp.difference.ContextHolderUtils;
 import bp.difference.SystemConfig;
 import bp.difference.handler.HttpHandlerBase;
+import bp.en.Entities;
 import bp.en.QueryObject;
-import bp.en.Row;
-import bp.sys.CCBPMRunModel;
+import bp.sys.*;
 import bp.tools.Json;
 import bp.tools.StringUtils;
 import bp.web.WebUser;
 import bp.wf.*;
-import bp.wf.data.GERpt;
 import bp.wf.httphandler.WF;
 import bp.wf.httphandler.WF_CCForm;
-import bp.wf.template.Directions;
+import bp.wf.httphandler.WF_WorkOpt_OneWork;
+import bp.wf.template.*;
+import com.alibaba.fastjson.JSONObject;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
@@ -27,8 +28,7 @@ import org.springframework.web.context.request.ServletRequestAttributes;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.servlet.http.HttpServletRequest;
-import java.io.File;
-import java.io.IOException;
+import java.io.*;
 import java.text.SimpleDateFormat;
 import java.util.*;
 import java.util.concurrent.ArrayBlockingQueue;
@@ -71,6 +71,99 @@ public class DevelopAPI extends HttpHandlerBase {
         }
     }
 
+    /**
+     * 获取流程时间轴，包含了分合流流程，父子流程，延续子流程
+     * @param token
+     * @param fk_flow
+     * @param workID
+     * @param fid
+     * @return
+     */
+    @RequestMapping(value = "/Flow_TrackInfo")
+    @ApiOperation("获得流程流转信息")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name="token",value="token",paramType = "query",required = true),
+            @ApiImplicitParam(name="fk_flow",value="流程编号",dataType = "String" ,required = true),
+            @ApiImplicitParam(name="workID",value="流程实例ID",dataType = "Long" ,required = true),
+            @ApiImplicitParam(name="fid",value="传0",dataType = "Long" ,required = true)
+    })
+    public final Object  Flow_TrackInfo(String token, String fk_flow, long workID, long fid) {
+        if(DataType.IsNullOrEmpty(token) == true){
+            return Return_Info(500,"没有获取到Token","");
+        }
+        if(DataType.IsNullOrEmpty(fk_flow) == true){
+            return Return_Info(500,"没有获取到流程ID","");
+        }
+        if(DataType.IsNullOrEmpty(workID) == true){
+            return Return_Info(500,"没有获取到workID实例ID","");
+        }
+        if(DataType.IsNullOrEmpty(fid) == true){
+            return Return_Info(500,"没有获取到fid，传0","");
+        }
+        DataSet ds = new DataSet();
+        try{
+            Dev2Interface.Port_LoginByToken(token);
+
+            return Return_Info(200, "获得整体流程信息成功", Json.ToJson(Dev2Interface.DB_GenerTrackTable( fk_flow,  workID, fid)));
+
+        }catch(Exception e){
+            return Return_Info(500,"获得整体流程信息失败",e.getMessage());
+        }
+    }
+    /**
+     * 根据父流程ID获取子流程ID
+     * @param token
+     * @return
+     */
+    @RequestMapping(value = "/Flow_SubGenerWorkFlows")
+    @ApiOperation("根据父流程ID获取子流程ID")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name="token",value="验证码",paramType = "query",required = true),
+            @ApiImplicitParam(name="workID",value="父流程实例workID",dataType = "Long" ,required = true),
+    })
+    public final Object Flow_SubGenerWorkFlows(String token,  long pworkID) {
+        if (DataType.IsNullOrEmpty(token) == true) {
+            return Return_Info(500, "没有获取到Token", "");
+        }
+        if (DataType.IsNullOrEmpty(pworkID) == true) {
+            return Return_Info(500, "没有获取到父流程实例ID", "");
+        }
+
+        return Return_Info(200, "获取子流程ID信息成功", Json.ToJson(getSubWrokId(pworkID)));
+    }
+
+    public DataTable getSubWrokId(long pworkID){
+
+        String subWorkId="";
+        String sql="select  workid,pworkid,pnodeid,fk_flow from wf_generworkflow where pworkid=";
+        DataTable dtRe=new DataTable();
+        dtRe.Columns.Add("workid", String.class);
+        dtRe.Columns.Add("pworkid", String.class);
+        dtRe.Columns.Add("pnodeid", String.class);
+        dtRe.Columns.Add("fk_flow", String.class);
+
+        DataTable dt = DBAccess.RunSQLReturnTable(sql+pworkID);
+
+        for(DataRow dr : dt.Rows){
+            DataRow reRow = dtRe.NewRow();
+            reRow.setValue("workid", dr.getValue("workid"));
+            reRow.setValue("pworkid", dr.getValue("pworkid"));
+            reRow.setValue("pnodeid", dr.getValue("pnodeid"));
+            reRow.setValue("fk_flow", dr.getValue("fk_flow"));
+            dtRe.Rows.add(reRow);
+            //dtRe.Rows.AddRow(dr);
+            DataTable dt2 = DBAccess.RunSQLReturnTable(sql+dr.getValue(0));
+            for(DataRow dr2 : dt2.Rows) {
+                DataRow reRow2 = dtRe.NewRow();
+                reRow2.setValue("workid", dr2.getValue("workid"));
+                reRow2.setValue("pworkid", dr2.getValue("pworkid"));
+                reRow2.setValue("pnodeid", dr2.getValue("pnodeid"));
+                reRow2.setValue("fk_flow", dr2.getValue("fk_flow"));
+                dtRe.Rows.add(reRow2);
+            }
+        }
+        return dtRe;
+    }
     /**
      * 获得整体流程信息
      * @param token
@@ -136,9 +229,9 @@ public class DevelopAPI extends HttpHandlerBase {
     }
     /**
      * 获得流程中每个节点的相关时间
-     * 第一个节点要有创建时间，发送时间
+     * 第一个节点要有创建时间（与接收时间同字段），发送时间
      * 其它节点要有接收，发送时间
-     * 结束节点还要提供办结时间
+     * 结束节点还要提供办结时间（与发送时间同字段）
      * @param token
      * @param flowID
      * @param workID
@@ -146,8 +239,8 @@ public class DevelopAPI extends HttpHandlerBase {
      *    "NodeID":""  ,                 节点id
      * 	  "ActionType": "" ,             节点状态
      * 	  "ActionTypeText":"" ,          节点状态描述
-     * 	  "ReceiveTime":"" ,             节点接收时间
-     * 	  "RDT": ""                      节点完成时间(ActionType==8时，RDT即为完结时间)
+     * 	  "ReceiveTime":"" ,             节点接收时间（第一个节点为创建时间）
+     * 	  "RDT": ""                      节点发送时间(ActionType==8时，RDT即为完结时间)
      *  }]
      */
     @RequestMapping(value = "/Work_NodeInfo")
@@ -166,33 +259,33 @@ public class DevelopAPI extends HttpHandlerBase {
         DataSet ds = new DataSet();
         try{
             Dev2Interface.Port_LoginByToken(token);
-            String tableName = "ND" + flowID + "Rpt";
-            GERpt rpt = new GERpt(tableName, workID);
-            Row row= rpt.getRow();
-            String atpara=row.get("AtPara").toString();
+            GenerWorkFlow gwf = new GenerWorkFlow(workID);
+            String atpara=gwf.getRow().get("AtPara").toString();
             //第一个节点创建时间
             String createTime="";
-            if(atpara.contains("@RDT")){
+            if(atpara.contains("@CreateRDT")){
                 String [] arr=atpara.split("@");
                 for(String str:arr){
-                    if(str.contains("RDT")){
+                    if(str.contains("CreateRDT")){
                         createTime=str.split("=")[1];
                     }
                 }
             }
-            tableName = "ND" + flowID + "track";
+            String tableName = "ND" + flowID + "track";
             Paras pens = new Paras();
             //轨迹表
             StringBuilder sql=new StringBuilder("");
 //            sql.append(" select ActionType,NDfrom,NDfromT,NdTo,NdToT,EmpFrom,EmpFromT,EmpTo,EmpToT,RDT,'' ReceiveTime from ")
             sql.append(" select NDfrom NodeID,ActionType,ActionTypeText,'' ReceiveTime ,RDT from ")
-               .append(tableName).append(" where ActionType in(1,2,8) ");
+                    .append(tableName).append(" where ActionType not in(21,22,26,32) ");  //21:抄送  22:审核 26:跳转  32:信息Route
+            sql.append(" and workID =").append(SystemConfig.getAppCenterDBVarStr()).append("v");
+            pens.Add("v",workID);
             if(StringUtils.isNotEmpty(NodeID)){
-                sql.append(" and NDfrom =").append(SystemConfig.getAppCenterDBVarStr()).append("v");
-                pens.Add("v",NodeID);
+                sql.append(" and NDfrom =").append(SystemConfig.getAppCenterDBVarStr()).append("v1");
+                pens.Add("v1",NodeID);
             }
             pens.SQL=sql.toString();
-            DataTable dt= DBAccess.RunSQLReturnTable(sql.toString());
+            DataTable dt= DBAccess.RunSQLReturnTable(pens);
             for(int i=0;i<dt.Rows.size();i++){
                 DataRow dr= dt.Rows.get(i);
                if(i==0 && StringUtils.isEmpty(NodeID)){
@@ -253,7 +346,7 @@ public class DevelopAPI extends HttpHandlerBase {
     @ApiImplicitParams({
             @ApiImplicitParam(name="privateKey",value="密钥",paramType = "query",required = true),
             @ApiImplicitParam(name="userNo",value="用户编号",required = true),
-            @ApiImplicitParam(name="orgNo",value="租户/组织编号（集团版和SaaS版需要填写）",required = false),
+            @ApiImplicitParam(name="orgNo",value="租户/组织编号（SaaS版需要填写）",required = false),
     })
     public final Object Port_Login_Submit(String privateKey, String userNo, String orgNo) throws Exception {
         if(DataType.IsNullOrEmpty(privateKey) == true){
@@ -280,9 +373,18 @@ public class DevelopAPI extends HttpHandlerBase {
 
         try{
             String Token = "";
+            if(SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc && DataType.IsNullOrEmpty(orgNo) == true){
+                String sql = "SELECT No,OrgNo FROM port_Emp WHERE no = " + userNo + "'";
+                DataTable dt = DBAccess.RunSQLReturnTable(sql);
+                if (dt.Rows.size() != 1)
+                {
+                    throw new RuntimeException("err@用户名不存在." );
+                }
+                orgNo = dt.Rows.get(0).getValue(1) != null ? dt.Rows.get(0).getValue(1).toString() : "";
+            }
            // if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS){
             Dev2Interface.Port_Login(userNo,orgNo);
-            Token = Dev2Interface.Port_GenerToken(userNo);
+            Token = Dev2Interface.Port_GenerToken("PC");
             /*}else{
                 Token = Dev2Interface.Port_GenerToken(userNo);
                 Dev2Interface.Port_Login(userNo,orgNo);
@@ -908,6 +1010,159 @@ public class DevelopAPI extends HttpHandlerBase {
             return Return_Info(500,"保存工作失败","保存工作失败:"+e.getMessage());
         }
     }
+    @RequestMapping(value = "/Node_OnlySaveAth")
+    @ApiOperation("补充上传节点附件数据")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "token", value = "Token", paramType = "query", required = true),
+            @ApiImplicitParam(name = "workID", value = "流程实例workID", dataType = "Long", required = true),
+            @ApiImplicitParam(name = "athJSON", value = "附件数据: 表名与附件的ID(短号NoOfObj标记)，列表格式：FileName(文件名), FileUrl(下载地址), 顺序不能变化, 文件名(包含文件后缀),下载地址(http:/xxxx/xxx.docx) ." +
+                    "{\"Ath1\":[{\"FileName\":\"我的附件1.doc\",\"FileUrl\":\"http://localst:9003:/xxx.docx\"},{\"FileName\":\"我的附件2.doc\",\"FileUrl\":\"http://localst:9003:/xxx.docx\"}],\"Ath2\":[{\"FileName\":\"我的附件3.doc\",\"FileUrl\":\"http://localst:9003:/xxx.docx\"},{\"FileName\":\"我的附件4.doc\",\"FileUrl\":\"http://localst:9003:/xxx.docx\"}]}", required = true),
+
+    })
+    public final Object Node_OnlySaveAth(String token,Long workID,String athJSON) throws Exception {
+        if(DataType.IsNullOrEmpty(token))
+            return Return_Info(500,"保存工作失败","用户的 Token 值不能为空");
+        if(DataType.IsNullOrEmpty(workID))
+            return Return_Info(500,"保存工作失败","流程实例 WorkID值不能为空");
+
+        Dev2Interface.Port_LoginByToken(token);
+        try{
+            DataSet dsAths = null;
+            if (athJSON != null)
+                dsAths = Json.ToDataSet(athJSON);
+
+            GenerWorkFlow gwf = new GenerWorkFlow(workID);
+            Node nd = new Node(gwf.getNodeID());
+            Work wk = nd.getHisWork();
+
+            if (dsAths != null)
+            {
+                //定义对象.
+                FrmAttachmentDBs dbs = new FrmAttachmentDBs();
+                //保存从表
+                for(DataTable dt : dsAths.Tables)
+                {
+                    for (FrmAttachment ath : wk.getHisFrmAttachments().ToJavaList())
+                    {
+                        if (dt.TableName.equals(ath.getNoOfObj()) == false)
+                            continue;
+
+                        //临时路径
+                        String rootTempPath = SystemConfig.getPathOfTemp() + workID;
+                        if ((new File(rootTempPath)).isDirectory() == false)
+                        {
+                            (new File(rootTempPath)).mkdirs();
+                        }
+
+                        String pkval = String.valueOf(gwf.getWorkID());
+                        if(ath.getAthSaveWay() == AthSaveWay.SaveLink)
+                        {
+                            //求主键. 如果该表单挂接到流程上.
+                            if (gwf.getNodeID() != 0)
+                            {
+                                //判断表单方案。
+                                FrmNode fn = new FrmNode(gwf.getNodeID(), ath.getFrmID());
+                                if (fn.getFrmSln() == FrmSln.Readonly)
+                                    return "err@"+ath.getName()+"不允许上传附件.";
+                                //是默认的方案的时候.
+                                if (fn.getFrmSln() == FrmSln.Default)
+                                {
+                                    //判断当前方案设置的whoIsPk ，让附件集成 whoIsPK 的设置。
+                                    if (fn.getWhoIsPK() == WhoIsPK.FID)
+                                        pkval = String.valueOf(gwf.getFID());
+
+                                    if (fn.getWhoIsPK() == WhoIsPK.PWorkID)
+                                        pkval = String.valueOf(gwf.getPWorkID());
+                                }
+                                //自定义方案.
+                                if (fn.getFrmSln() == FrmSln.Self)
+                                {
+                                    FrmAttachment athDesc = new FrmAttachment(ath.getMyPK() + "_" + gwf.getNodeID());
+                                    if (athDesc.getHisCtrlWay() == AthCtrlWay.FID)
+                                        pkval = String.valueOf(gwf.getFID());
+
+                                    if (athDesc.getHisCtrlWay() == AthCtrlWay.PWorkID)
+                                        pkval =  String.valueOf(gwf.getPWorkID());
+                                }
+                            }
+                        }
+
+                        // 复制数据.
+                        for(DataRow dr : dt.Rows)
+                        {
+                            String fileName = dr.getValue(0)==null?"" :dr.getValue(0).toString(); //文件名称.
+                            String fileUrl = dr.getValue(1)==null?"":dr.getValue(1).toString();  //文件路径. http://xxx.xxx.xxx/myfile.doc;
+                            if (DataType.IsNullOrEmpty(fileUrl) == true || DataType.IsNullOrEmpty(fileName)==true)
+                                return "err@附件的存储的URL或者附件名称不能为空";
+                            try
+                            {
+                                //1.下载文件到本机.
+
+                                String tempPath = rootTempPath + "/" + fileName;
+                                java.net.URL url = new java.net.URL(fileUrl);
+                                java.net.HttpURLConnection con = (java.net.HttpURLConnection) url.openConnection();
+                                con.setRequestMethod(con.getRequestMethod());
+                                con.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
+                                con.setRequestProperty("User-Agent", "Mozilla/4.76");
+                                con.setRequestProperty("connection", "keep-alive");
+                                con.setDoOutput(true);
+                                BufferedInputStream out = new BufferedInputStream(con.getInputStream());
+                                File file = new File(tempPath);
+                                file.createNewFile();
+                                BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream(tempPath));
+                                try {
+                                    int bytes = 0;
+                                    byte[] bufferOut = new byte[1024];
+                                    while ((bytes = out.read(bufferOut)) != -1) {
+                                        bos.write(bufferOut, 0, bytes);
+                                    }
+                                } catch (Exception e) {
+                                    throw e;
+                                } finally {
+                                    out.close();
+                                    bos.close();
+                                }
+                                //保存数据.
+                                if(ath.getAthSaveWay() == AthSaveWay.SaveLink)
+                                {
+                                    FrmAttachmentDB athDB = new FrmAttachmentDB();
+                                    athDB.setMyPK(DBAccess.GenerGUID());
+                                    athDB.setSort("");
+                                    athDB.setNodeID(gwf.getNodeID());
+                                    athDB.setRefPKVal(pkval);
+                                    athDB.setFrmID(ath.getFrmID());
+                                    athDB.setFKFrmAttachment(ath.getMyPK());
+                                    athDB.setFileName(fileName);
+                                    athDB.setFileExts(fileName.substring(fileName.lastIndexOf(".")));
+                                    File info = new File(tempPath);
+                                    athDB.setFileSize((float)info.length());
+                                    athDB.setFileFullName(fileUrl);
+                                    athDB.setRDT(DataType.getCurrentDateTimess());
+                                    athDB.setRec(WebUser.getNo());
+                                    athDB.setRecName(WebUser.getName());
+                                    athDB.setDeptNo(WebUser.getDeptNo());
+                                    athDB.setDeptName(WebUser.getDeptName());
+                                    athDB.Insert();
+                                    info.delete();
+                                    continue;
+                                }
+                                //保存附件到服务器
+                                Dev2Interface.CCForm_AddAth(gwf.getNodeID(), gwf.getFlowNo(), workID, ath.getMyPK(), ath.getFrmID(), tempPath, fileName, null,"", gwf.getFID(), gwf.getPWorkID());
+
+                            }
+                            catch (Exception ex)
+                            {
+                            }
+                        }
+                    }
+                }
+            }
+            //#endregion 保存附件.
+            return Return_Info(200, "保存工作成功", "");
+        }catch(Exception e){
+            return Return_Info(500,"保存工作失败","保存工作失败:"+e.getMessage());
+        }
+    }
     @RequestMapping(value = "/Flow_SetTitle")
     @ApiOperation("设置标题:流程实例的标题,也可以使用流程属性的标题生成规则生成.")
     @ApiImplicitParams({
@@ -1044,7 +1299,7 @@ public class DevelopAPI extends HttpHandlerBase {
             @ApiImplicitParam(name = "token", value = "Token", paramType = "query", required = true),
             @ApiImplicitParam(name = "workID", value = "流程实例workID", required = true),
             @ApiImplicitParam(name = "returnToNodeIDStr", value = "退回到节点ID，空时传0", required = false),
-            @ApiImplicitParam(name = "returnToEmp", value = "退回到人员编号", required = false),
+            @ApiImplicitParam(name = "returnToEmp", value = "退回到人员编号,标记:退回当前节点的所有人：AllEmps", required = false),
             @ApiImplicitParam(name = "msg", value = "退回原因", required = true),
             @ApiImplicitParam(name = "isBackToThisNode", value = "退回到某个节点后再次发送时是否直接发送给退回的节点, true/false", dataType = "Boolean", required = false)
     })
@@ -1066,13 +1321,18 @@ public class DevelopAPI extends HttpHandlerBase {
 
             if(returnToNodeID == 0)
             {
+                String empstr ="";
                 DataTable dt = Dev2Interface.DB_GenerWillReturnNodes(workID);
                 if (dt.Rows.size() == 1)
                 {
                     returnToNodeID = Integer.parseInt(dt.Rows.get(0).getValue("No").toString());
                     returnToEmp = dt.Rows.get(0).getValue("Rec").toString();
                 }
+                else {
+                    returnToNodeID = Integer.parseInt(dt.Rows.get(0).getValue("No").toString());
+                }
             }
+
             return  Return_Info(200,"执行退回成功",
                     Dev2Interface.Node_ReturnWork(workID,  returnToNodeID, returnToEmp, msg, isBackToThisNode));
         }catch(Exception e){
@@ -1129,9 +1389,9 @@ public class DevelopAPI extends HttpHandlerBase {
     @ApiOperation("获得可发起的流程:一个可以发起的流程由他的身份决定的,在开始节点的右键属性里设置.")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "token", value = "Token", paramType = "query", required = true),
-            @ApiImplicitParam(name = "domain", value = "域:可传空,比如:CRM,OA,ERP等,配置在流程目录属性上.", required = false)
+            @ApiImplicitParam(name = "domainExt", value = "域:可传空,比如:CRM,OA,ERP等,配置在流程目录属性上.", required = false)
     })
-    public final Object DB_Start(String token,String domain) throws Exception {
+    public final Object DB_Start(String token,String domainExt) throws Exception {
 
         Dev2Interface.Port_LoginByToken(token);
         try{
@@ -1139,7 +1399,7 @@ public class DevelopAPI extends HttpHandlerBase {
             if(SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS){
                 userNo = WebUser.getOrgNo() + "_" + WebUser.getNo();;
             }
-            DataTable dtStrat = Dev2Interface.DB_StarFlows(userNo,domain);
+            DataTable dtStrat = Dev2Interface.DB_StarFlows(userNo,domainExt);
             return  Return_Info(200,"流程实例查询成功", Json.ToJson(dtStrat));
         }catch(Exception e){
             return Return_Info(500,"获取可以发起的流程列表失败",e.getMessage());
@@ -1151,13 +1411,13 @@ public class DevelopAPI extends HttpHandlerBase {
     @ApiImplicitParams({
             @ApiImplicitParam(name = "token", value = "Token", paramType = "query", required = true),
             @ApiImplicitParam(name = "flowNo", value = "流程模板编号", required = false),
-            @ApiImplicitParam(name = "domain", value = "域:可传空,比如:CRM,OA,ERP等,配置在流程目录属性上.", required = false)
+            @ApiImplicitParam(name = "domainExt", value = "域:可传空,比如:CRM,OA,ERP等,配置在流程目录属性上.", required = false)
     })
-    public final Object DB_Draft(String token,String flowNo,String domain) throws Exception {
+    public final Object DB_Draft(String token,String flowNo,String domainExt) throws Exception {
 
         Dev2Interface.Port_LoginByToken(token);
         try{
-            DataTable dtDraft = Dev2Interface.DB_GenerDraftDataTable(flowNo,domain);
+            DataTable dtDraft = Dev2Interface.DB_GenerDraftDataTable(flowNo,domainExt);
             return  Return_Info(200,"获取草稿列表成功", Json.ToJson(dtDraft));
         }catch(Exception e){
             return Return_Info(500,"获取草稿列表失败",e.getMessage());
@@ -1170,14 +1430,14 @@ public class DevelopAPI extends HttpHandlerBase {
             @ApiImplicitParam(name = "token", value = "Token", paramType = "query", required = true),
             @ApiImplicitParam(name = "flowNo", value = "流程模板编号:要取得指定流程的待办就传入.", required = false),
             @ApiImplicitParam(name = "nodeID", value = "节点ID:要取得指定节点的待办就传入,默认为0.", dataType = "Int", required = false),
-            @ApiImplicitParam(name = "domain", value = "域:可传空,比如:CRM,OA,ERP等,配置在流程目录属性上.", required = false)
+            @ApiImplicitParam(name = "domainExt", value = "域:可传空,比如:CRM,OA,ERP等,配置在流程目录属性上.", required = false)
     })
 
-    public final Object DB_Todolist(String token,String domain ,String flowNo,Integer nodeID) throws Exception {
+    public final Object DB_Todolist(String token,String domainExt ,String flowNo,Integer nodeID) throws Exception {
 
         Dev2Interface.Port_LoginByToken(token);
         try{
-            DataTable dtTodolist = Dev2Interface.DB_GenerEmpWorksOfDataTable(WebUser.getNo(), 0,null, domain,null,null);
+            DataTable dtTodolist = Dev2Interface.DB_GenerEmpWorksOfDataTable(WebUser.getNo(), 0,null, domainExt,flowNo,null);
             return  Return_Info(200,"获取待办列表成功",  Json.ToJson(dtTodolist));
         }catch(Exception e){
             return Return_Info(500,"获取待办列表失败",e.getMessage());
@@ -1190,13 +1450,13 @@ public class DevelopAPI extends HttpHandlerBase {
     @ApiImplicitParams({
             @ApiImplicitParam(name = "token", value = "Token", paramType = "query", required = true),
             @ApiImplicitParam(name = "isRead", value = "0=待阅，1=已阅", required = true),
-            @ApiImplicitParam(name = "domain", value = "域:可传空,比如:CRM,OA,ERP等,配置在流程目录属性上.", required = false)
+            @ApiImplicitParam(name = "domainExt", value = "域:可传空,比如:CRM,OA,ERP等,配置在流程目录属性上.", required = false)
     })
-    public final Object DB_TodolistByIsRead(String token, String isRead, String domain ) throws Exception {
+    public final Object DB_TodolistByIsRead(String token, String isRead, String domainExt ) throws Exception {
 
         Dev2Interface.Port_LoginByToken(token);
         try{
-            DataTable dtTodolist = Dev2Interface.DB_GenerEmpWorksOfDataTable(WebUser.getNo(), 0,null, domain, null, isRead, null);
+            DataTable dtTodolist = Dev2Interface.DB_GenerEmpWorksOfDataTable(WebUser.getNo(), 0,null, domainExt, null, isRead, null);
             return  Return_Info(200,"获取待办列表成功",  Json.ToJson(dtTodolist));
         }catch(Exception e){
             return Return_Info(500,"获取待办列表失败",e.getMessage());
@@ -1208,13 +1468,13 @@ public class DevelopAPI extends HttpHandlerBase {
     @ApiOperation("在途:我参与的流程但是该流程没有走完,可以执行催办与撤销操作.")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "token", value = "Token", paramType = "query", required = true),
-            @ApiImplicitParam(name = "domain", value = "域:可传空,比如:CRM,OA,ERP等,配置在流程目录属性上.", required = false)
+            @ApiImplicitParam(name = "domainExt", value = "域:可传空,比如:CRM,OA,ERP等,配置在流程目录属性上.", required = false)
     })
-    public final Object DB_Runing(String token,String domain) throws Exception {
+    public final Object DB_Runing(String token,String domainExt) throws Exception {
 
         Dev2Interface.Port_LoginByToken(token);
         try{
-            DataTable dtRuing = Dev2Interface.DB_GenerRuning(WebUser.getNo(), false, domain);
+            DataTable dtRuing = Dev2Interface.DB_GenerRuning(WebUser.getNo(), false, domainExt);
             return  Return_Info(200,"获取在途列表成功", Json.ToJson(dtRuing));
         }catch(Exception e){
             return Return_Info(500,"获取在途列表失败",e.getMessage());
@@ -1287,13 +1547,13 @@ public class DevelopAPI extends HttpHandlerBase {
     @ApiOperation("抄送:发送给别人,知会给我的工作.")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "token", value = "Token", paramType = "query", required = true),
-            @ApiImplicitParam(name = "domain", value = "域:可传空,比如:CRM,OA,ERP等,配置在流程目录属性上.", required = false)
+            @ApiImplicitParam(name = "domainExt", value = "域:可传空,比如:CRM,OA,ERP等,配置在流程目录属性上.", required = false)
     })
-    public final Object DB_CCList(String token,String domain) throws Exception {
+    public final Object DB_CCList(String token,String domainExt) throws Exception {
 
         Dev2Interface.Port_LoginByToken(token);
         try{
-            DataTable dtCC = Dev2Interface.DB_CCList(domain);
+            DataTable dtCC = Dev2Interface.DB_CCList(domainExt);
             return  Return_Info(200,"获取抄送列表成功", Json.ToJson(dtCC));
         }catch(Exception e){
             return Return_Info(500,"获取抄送列表失败",e.getMessage());
@@ -1305,14 +1565,14 @@ public class DevelopAPI extends HttpHandlerBase {
     @ApiImplicitParams({
             @ApiImplicitParam(name = "token", value = "Token", paramType = "query", required = true),
             @ApiImplicitParam(name = "sta", value = "状态,枚举类型:0 未读;1 已读;2 已回复;3 删除;", dataType = "Int", required = false),
-            @ApiImplicitParam(name = "domain", value = "域:可传空,比如:CRM,OA,ERP等,配置在流程目录属性上.", required = false)
+            @ApiImplicitParam(name = "domainExt", value = "域:可传空,比如:CRM,OA,ERP等,配置在流程目录属性上.", required = false)
     })
-    public final Object DB_CCListBySta(String token,Integer sta, String domain) throws Exception {
+    public final Object DB_CCListBySta(String token,Integer sta, String domainExt) throws Exception {
         if(DataType.IsNullOrEmpty(token) == true)
             return Return_Info(500,"根据抄送状态获取抄送列表失败","用户的Token值不能为空");
         Dev2Interface.Port_LoginByToken(token);
         try{
-            DataTable dtCC = Dev2Interface.DB_CCList(CCSta.forValue(sta==null?0:sta.intValue()),domain);
+            DataTable dtCC = Dev2Interface.DB_CCList(CCSta.forValue(sta==null?0:sta.intValue()),domainExt);
 
             return  Return_Info(200,"根据抄送状态获取抄送列表成功", Json.ToJson(dtCC));
         }catch(Exception e){
@@ -1558,7 +1818,7 @@ public class DevelopAPI extends HttpHandlerBase {
             {
                 if (DataType.IsNullOrEmpty(workIDStr) == true)
                     continue;
-                Dev2Interface.Flow_DoFlowOver(Long.parseLong(workIDStr), "批量结束", 1);
+                Dev2Interface.Flow_DoFlowOver(Long.parseLong(workIDStr), "批量结束",WFState.CompleteEnd);
             }
             return Return_Info(200,"执行成功","执行成功");
         }catch(Exception e){
@@ -1751,6 +2011,473 @@ public class DevelopAPI extends HttpHandlerBase {
         return Return_Info(200,"获取成功",  gwf.ToJson());
 
     }
+
+    @RequestMapping(value = "/WorkTrack")
+    @ApiOperation("根据WorkID获取全流程轨迹(配置计算未来接收人)")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "token", value = "Token", paramType = "query", required = true),
+            @ApiImplicitParam(name = "WorkID", value = "流程实例ID", dataType = "Long", required = true)
+    })
+    public final Object  WorkTrack(String token,Long WorkID) throws Exception {
+        if(DataType.IsNullOrEmpty(token) == true)
+            return Return_Info(500,"根据WorkID获取流程轨迹失败","用户的Token值不能为空");
+        if(DataType.IsNullOrEmpty(WorkID) == true)
+            return Return_Info(500,"根据WorkID获取流程轨迹失败","流程实例workID不能为空");
+
+        Dev2Interface.Port_LoginByToken(token);
+
+        GenerWorkFlow gwf = new GenerWorkFlow(WorkID);
+        Nodes nds = new Nodes(gwf.getFlowNo());
+        int curNodeID =gwf.getNodeID();
+        String checkerPassed = ",";
+        String trackTable = "ND" + Integer.parseInt(gwf.getFlowNo()) + "Track";
+        boolean isShowCurrNodeInfo = true;
+
+        if ((gwf.getWFState() != WFState.CompleteEnd && gwf.getWFState() != WFState.CompleteByNode )&& gwf.getWFState().getValue() != 12)
+        {
+            Paras ps = new Paras();
+            ps.SQL = "SELECT FK_Emp FROM WF_GenerWorkerlist WHERE WorkID=" + SystemConfig.getAppCenterDBVarStr() + "WorkID AND IsPass=1 AND FK_Node=" + SystemConfig.getAppCenterDBVarStr() + "FK_Node Order By RDT,CDT";
+            ps.Add("WorkID", this.getWorkID());
+            ps.Add("FK_Node", gwf.getNodeID());
+            DataTable checkerPassedDt = DBAccess.RunSQLReturnTable(ps);
+            for (DataRow dr : checkerPassedDt.Rows)
+            {
+                checkerPassed += dr.getValue("FK_Emp") + ",";
+            }
+        }
+        //已经运行过的节点
+        String runNodes = "";
+        if(gwf.getWFState() != WFState.CompleteEnd && gwf.getWFState() != WFState.CompleteByNode){
+            String sql="SELECT DISTINCT(FK_Node) From(SELECT FK_Node From WF_GenerWorkerList WHERE WorkID="+gwf.getWorkID()+"  ORDER BY RDT) A";
+            DataTable dt = DBAccess.RunSQLReturnTable(sql);
+            for(DataRow dr : dt.Rows){
+                runNodes+=dr.getValue(0).toString()+",";
+            }
+        }
+        //是否可以编辑审核意见
+        boolean isCanDo = Dev2Interface.Flow_IsCanDoCurrentWork(this.getWorkID(), WebUser.getNo());
+
+        DataSet ds = new DataSet();
+        DataRow row = null;
+
+        DataTable tkDt = new DataTable("Tracks");
+        tkDt.Columns.Add("MyPk", String.class);
+        tkDt.Columns.Add("NodeID", Integer.class);
+        //从节点来
+        tkDt.Columns.Add("NDFrom", String.class);
+        tkDt.Columns.Add("NDFromT", String.class);
+
+        //到某节点
+        tkDt.Columns.Add("NDTo", String.class);
+        tkDt.Columns.Add("NDToT", String.class);
+
+        tkDt.Columns.Add("NodeName", String.class);
+        tkDt.Columns.Add("Msg", String.class);
+        tkDt.Columns.Add("EmpFrom", String.class);
+        tkDt.Columns.Add("EmpFromT", String.class);
+        tkDt.Columns.Add("EmpTo", String.class);
+        tkDt.Columns.Add("EmpToT", String.class);
+        tkDt.Columns.Add("DeptName", String.class);
+        tkDt.Columns.Add("RDT", String.class);
+        tkDt.Columns.Add("ParentNode", Integer.class);
+        tkDt.Columns.Add("ActionType", Integer.class);
+        tkDt.Columns.Add("Tag", String.class);
+        tkDt.Columns.Add("FWCView", String.class);
+        tkDt.Columns.Add("WritImg", String.class);
+        tkDt.Columns.Add("WriteStamp", String.class);
+        tkDt.Columns.Add("SigantureEnabel", Integer.class); //签名方式
+        tkDt.Columns.Add("FWCAth", Integer.class); //签名方式
+        tkDt.Columns.Add("Exer", String.class); //执行人
+        //流程附件.
+        DataTable athDt = new DataTable("Aths");
+        athDt.Columns.Add("NodeID", Integer.class);
+        athDt.Columns.Add("MyPK", String.class);
+        athDt.Columns.Add("FK_FrmAttachment", String.class);
+        athDt.Columns.Add("FK_MapData", String.class);
+        athDt.Columns.Add("FileName", String.class);
+        athDt.Columns.Add("FileExts", String.class);
+        athDt.Columns.Add("CanDelete", Boolean.class);
+
+
+        DataTable historyTracks = new DataTable("historyTracks");
+        historyTracks.Columns.Add("MyPk", String.class);
+        historyTracks.Columns.Add("NodeID", Integer.class);
+        //从节点来
+        historyTracks.Columns.Add("NDFrom", String.class);
+        historyTracks.Columns.Add("NDFromT", String.class);
+
+        //到某节点
+        historyTracks.Columns.Add("NDTo", String.class);
+        historyTracks.Columns.Add("NDToT", String.class);
+
+        historyTracks.Columns.Add("NodeName", String.class);
+        historyTracks.Columns.Add("Msg", String.class);
+        historyTracks.Columns.Add("EmpFrom", String.class);
+        historyTracks.Columns.Add("EmpFromT", String.class);
+        historyTracks.Columns.Add("EmpTo", String.class);
+        historyTracks.Columns.Add("EmpToT", String.class);
+        historyTracks.Columns.Add("DeptName", String.class);
+        historyTracks.Columns.Add("RDT", String.class);
+        historyTracks.Columns.Add("ParentNode", Integer.class);
+        historyTracks.Columns.Add("ActionType", Integer.class);
+        historyTracks.Columns.Add("Tag", String.class);
+        historyTracks.Columns.Add("FWCView", String.class);
+        historyTracks.Columns.Add("WritImg", String.class);
+        historyTracks.Columns.Add("WriteStamp", String.class);
+        historyTracks.Columns.Add("SigantureEnabel", Integer.class); //签名方式
+        historyTracks.Columns.Add("FWCAth", Integer.class); //签名方式
+        historyTracks.Columns.Add("Exer", String.class); //执行人
+
+        //审核组件的定义
+        WorkCheck wc = null;
+        NodeWorkCheck wcDesc = new NodeWorkCheck(curNodeID);
+        if (gwf.getFID() != 0)
+            wc = new WorkCheck(gwf.getFlowNo(), gwf.getNodeID(), gwf.getWorkID(), gwf.getFID(),wcDesc.GetValIntByKey("FWCTimeModel",0));
+        else
+            wc = new WorkCheck(gwf.getFlowNo(), gwf.getNodeID(), gwf.getWorkID(), 0,wcDesc.GetValIntByKey("FWCTimeModel",0));
+        //获取运行过的所有历史审核信息
+        String nodes = "";
+        Tracks tks = wc.getHisWorkChecks();
+        Tracks tracks = new Tracks();
+        for (Track tk : tks.ToJavaList()) {
+            if(tk.getHisActionType()!=ActionType.WorkCheck && tk.getHisActionType()!=ActionType.AutoWorkCheck)
+                tracks.add(tk);
+
+            if (tk.getHisActionType() == ActionType.FlowBBS)
+                continue;
+
+            if (wcDesc.getFWCMsgShow() == 1 && tk.getEmpFrom().equals(WebUser.getNo()) == false)
+                continue;
+            switch (tk.getHisActionType()) {
+                case WorkCheck:
+                case AutoWorkCheck:
+                case Forward:
+                case StartChildenFlow:
+                case ForwardHL:
+                case Return:
+                case ReturnAndBackWay:
+                case CC:
+                    if(tk.getHisActionType() == ActionType.CC && tk.getNDFrom()!=tk.getNDTo()){
+                        if (nodes.contains(tk.getNDTo() + ",") == false)
+                            nodes += tk.getNDTo() + ",";
+                    }
+                    if (nodes.contains(tk.getNDFrom() + ",") == false)
+                        nodes += tk.getNDFrom() + ",";
+                    break;
+                default:
+                    continue;
+            }
+        }
+
+        int trackIdx = 0;
+        for (Track tk : tracks.ToJavaList())
+        {
+            //倒叙
+            if(wc.FWCTimeModel == 0){
+                if((trackIdx-1)>=0){
+                    Track track = (Track)tracks.get(trackIdx-1) ;
+                    if(track.getHisActionType()==ActionType.UnSend){
+                        trackIdx++;
+                        continue;
+                    }
+                }
+            }else{
+                if(tracks.size()>(trackIdx+1)){
+                    Track track = (Track)tracks.get(trackIdx+1) ;
+                    if(track.getHisActionType()==ActionType.UnSend){
+                        trackIdx++;
+                        continue;
+                    }
+                }
+            }
+
+            trackIdx++;
+            if (nodes.contains(tk.getNDFrom() + ",") == false)
+                continue;
+
+            //退回
+            if (tk.getHisActionType() == ActionType.Return || tk.getHisActionType() == ActionType.ReturnAndBackWay)
+            {
+                //0.不显示退回意见
+                if (wcDesc.getFWCIsShowReturnMsg() == 0)
+                    continue;
+                //1.退回到的节点显示
+                //zsy5.23修改为无论任何节点都正常展示
+                if (wcDesc.getFWCIsShowReturnMsg() == 1 && tk.getNDTo() != gwf.getNodeID())
+                    continue;
+            }
+
+            // 如果是当前的节点.当前人员可以处理, 已经审批通过的人员.
+            if (tk.getHisActionType() !=ActionType.Shift&&tk.getNDFrom() == gwf.getNodeID() && isCanDo == true && tk.getEmpFrom() .equals(WebUser.getNo()) == false && checkerPassed.contains("," + tk.getEmpFrom()  + ",") == false)
+                continue;
+
+            if (tk.getNDFrom() == gwf.getNodeID() && gwf.getHuiQianTaskSta() != HuiQianTaskSta.None)
+            {
+                //判断会签, 去掉正在审批的节点.
+            }
+
+            //手动抄送也需要展示track信息
+//			if(tk.getHisActionType() == ActionType.CC && tk.getNDFrom()==tk.getNDTo())
+//				continue;
+            //历史审核信息现在存放在流程前进的节点中
+            switch (tk.getHisActionType())
+            {
+                case Forward:
+                case ForwardAskfor:
+                case Start:
+                case ForwardHL:
+                case SubThreadForward:
+                case TeampUp:
+                case Return:
+                case ReturnAndBackWay:
+                case StartChildenFlow:
+                case FlowOver:
+                case Order:
+                case CC:
+                case Skip:
+                case Shift:
+                    row = historyTracks.NewRow();
+                    row.setValue("MyPk", tk.getMyPK());
+                    row.setValue("NDFrom",tk.getNDFrom());
+                    row.setValue("NDTo",tk.getNDTo());
+                    row.setValue("NDFromT",tk.getNDFromT());
+                    row.setValue("NDToT",tk.getNDToT());
+                    if(tk.getHisActionType() == ActionType.CC){
+                        row.setValue("NodeID", tk.getNDTo());
+                        row.setValue("NodeName", tk.getNDToT());
+                        row.setValue("EmpFrom", tk.getEmpTo() );
+                        row.setValue("EmpFromT", tk.getEmpToT() );
+                        row.setValue("EmpTo", tk.getEmpTo() );
+                        row.setValue("EmpToT", tk.getEmpToT() );
+                    }else{
+                        row.setValue("NodeID", tk.getNDFrom());
+                        row.setValue("NodeName", tk.getNDFromT());
+                        row.setValue("EmpFrom", tk.getEmpFrom() );
+                        row.setValue("EmpFromT", tk.getEmpFromT() );
+                        row.setValue("EmpTo", tk.getEmpTo() );
+                        row.setValue("EmpToT", tk.getEmpToT() );
+                    }
+
+                    row.setValue("ParentNode", 0);
+                    row.setValue("RDT", DataType.IsNullOrEmpty(tk.getRDT()) ? "" : tk.getNDFrom() == tk.getNDTo() && DataType.IsNullOrEmpty(tk.getMsg()) ? "" : tk.getRDT());
+                    row.setValue("Msg", tk.getMsgHtml());
+
+                    //获取部门
+                    String DeptName = "";
+                    String[] Arrays = tk.getNodeData().split("[@]", -1);
+                    for (String i : Arrays)
+                    {
+                        if (i.contains("DeptName="))
+                        {
+                            DeptName = i.split("[=]", -1)[1];
+                        }
+                    }
+                    row.setValue("DeptName", DeptName);
+                    row.setValue("ActionType", tk.getHisActionType().getValue());
+                    row.setValue("Tag", tk.getTag());
+
+
+                    //获取每个节点的签名方式
+                    String sql = "SELECT SigantureEnabel FROM WF_Node WHERE NodeID=" + tk.getNDFrom();
+                    String sigantureEnabel = DBAccess.RunSQLReturnString(sql);
+                    if (DataType.IsNullOrEmpty(sigantureEnabel) == true)
+                    {
+                        sigantureEnabel = "0";
+                    }
+                    row.setValue("SigantureEnabel", sigantureEnabel);
+
+                    //获取每个节点的附件上传
+                    sql = "SELECT FWCAth FROM WF_Node WHERE NodeID=" + tk.getNDFrom();
+                    String fwcAth = DBAccess.RunSQLReturnString(sql);
+                    if (DataType.IsNullOrEmpty(fwcAth) == true)
+                    {
+                        fwcAth = "0";
+                    }
+
+                    //添加执行人，前端须查询执行人的附件
+                    row.setValue("Exer", tk.getExer());
+
+                    row.setValue("FWCAth", fwcAth);
+
+                    row.setValue("WritImg", "");
+                    row.setValue("WriteStamp", "");
+
+                    //@0=不签名@1=图片签名@2=写字板@3=电子签名@4=电子盖章@5=电子签名+盖章
+
+                    if ("2".equals(sigantureEnabel) == true)  //写字板
+                        row.setValue("WritImg", DBAccess.GetBigTextFromDB(trackTable, "MyPK", tk.getMyPK(), "WriteDB"));
+
+                    if ("4".equals(sigantureEnabel) == true && "5".equals(sigantureEnabel) == true)  //电子盖章  电子签名+盖章
+                        row.setValue("WriteStamp", DBAccess.GetBigTextFromDB(trackTable, "MyPK", tk.getMyPK(), "FrmDB"));
+
+                    historyTracks.Rows.add(row);
+
+                    ///#region //子流程的审核组件数据
+                    if (tk.getFID() != 0 && tk.getHisActionType() == ActionType.StartChildenFlow && historyTracks.Select("ParentNode=" + tk.getNDFrom()).length == 0)
+                    {
+                        String[] paras = tk.getTag().split("[@]", -1);
+                        String[] p1 = paras[1].split("[=]", -1);
+                        String fk_flow = p1[1]; //子流程编号
+
+                        String[] p2 = paras[2].split("[=]", -1);
+                        String workId = p2[1]; //子流程ID.
+                        int biaoji = 0;
+
+                        WorkCheck subwc = new WorkCheck(fk_flow, Integer.parseInt(fk_flow + "01"), Long.parseLong(workId), 0,wcDesc.GetValIntByKey("FWCTimeModel",0));
+                        String subtrackTable = "ND" + Integer.parseInt(fk_flow) + "Track";
+                        Tracks subtks = subwc.getHisWorkChecks();
+                        //取出来子流程的所有的节点。
+                        Nodes subNds = new Nodes(fk_flow);
+                        for (Node item : subNds.ToJavaList()) //主要按顺序显示
+                        {
+                            for (Track mysubtk : subtks.ToJavaList())
+                            {
+                                if (item.getNodeID() != mysubtk.getNDFrom())
+                                    continue;
+
+                                /*输出该子流程的审核信息，应该考虑子流程的子流程信息, 就不考虑那样复杂了.*/
+                                if (mysubtk.getHisActionType() == ActionType.WorkCheck)
+                                {
+                                    // 发起多个子流程时，发起人只显示一次
+                                    if (mysubtk.getNDFrom() == Integer.parseInt(fk_flow + "01") && biaoji == 1)
+                                    {
+                                        continue;
+                                    }
+                                    NodeWorkCheck subFrmCheck = new NodeWorkCheck("ND" + mysubtk.getNDFrom());
+                                    row = historyTracks.NewRow();
+                                    row.setValue("NodeID", mysubtk.getNDFrom());
+                                    row.setValue("NodeName", String.format("(子流程)%1$s", mysubtk.getNDFromT()));
+                                    row.setValue("Msg", mysubtk.getMsgHtml());
+                                    row.setValue("EmpFrom", mysubtk.getEmpFrom() );
+                                    row.setValue("EmpFromT", mysubtk.getEmpFromT() );
+                                    row.setValue("EmpTo", mysubtk.getEmpTo() );
+                                    row.setValue("EmpToT", mysubtk.getEmpToT() );
+
+                                    //获取部门
+                                    DeptName = "";
+                                    Arrays = mysubtk.getNodeData().split("[@]", -1);
+                                    for (String i : Arrays)
+                                    {
+                                        if (i.contains("DeptName="))
+                                        {
+                                            DeptName = i.split("[=]", -1)[1];
+                                        }
+                                    }
+                                    row.setValue("DeptName", DeptName);
+                                    row.setValue("RDT", mysubtk.getRDT());
+                                    row.setValue("ParentNode", tk.getNDFrom());
+                                    row.setValue("ActionType", mysubtk.getHisActionType().getValue());
+                                    row.setValue("Tag", mysubtk.getTag());
+                                    if (subFrmCheck.getSigantureEnabel() != 2 && subFrmCheck.getSigantureEnabel() != 3 && subFrmCheck.getSigantureEnabel() != 5)
+                                    {
+                                        row.setValue("WritImg", "");
+                                    }
+                                    else
+                                    {
+                                        row.setValue("WritImg", DBAccess.GetBigTextFromDB(subtrackTable, "MyPK", mysubtk.getMyPK(), "WriteDB"));
+                                    }
+                                    if (subFrmCheck.getSigantureEnabel() != 4 && subFrmCheck.getSigantureEnabel() != 5)
+                                    {
+                                        row.setValue("WriteStamp", "");
+                                    }
+                                    else
+                                    {
+                                        row.setValue("WriteStamp", DBAccess.GetBigTextFromDB(subtrackTable, "MyPK", mysubtk.getMyPK(), "FrmDB"));
+                                    }
+
+                                    historyTracks.Rows.add(row);
+
+                                    if (mysubtk.getNDFrom() == Integer.parseInt(fk_flow + "01"))
+                                    {
+                                        biaoji = 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
+        ds.Tables.add(historyTracks);
+
+        WF_WorkOpt_OneWork oneWork = new WF_WorkOpt_OneWork();
+        String nodeIDs = oneWork.GetFutureNodeNotContainsEmps();
+        SelectAccpers sas = new SelectAccpers();
+        sas.Retrieve(SelectAccperAttr.WorkID,this.getWorkID());
+
+        SelectAccpers csa = null;
+        for(String nodeID : nodeIDs.split(",")){
+            if(DataType.IsNullOrEmpty(nodeID) == true)
+                continue;
+            //是否已审核.
+            if(runNodes.contains(nodeID+",") == true)
+                continue;
+            //获取处理人
+            Entities ens = sas.GetEntitiesByKey(SelectAccperAttr.FK_Node,nodeID);
+            String empNos="";
+            String empNames="";
+            if(ens!=null){
+                csa = (SelectAccpers) ens;
+                for(SelectAccper sa :csa.ToJavaList()){
+                    empNos +=sa.getEmpNo()+",";
+                    empNames +=sa.getEmpName()+",";
+                }
+                empNos = empNos.substring(0, empNos.length()-1);
+                empNames = empNames.substring(0, empNames.length()-1);
+            }
+            row = tkDt.NewRow();
+            row.setValue("NodeID", nodeID);
+            Node mynd = (Node)nds.GetEntityByKey(nodeID);
+            row.setValue("NodeName", mynd.getFWCNodeName());
+            row.setValue("ParentNode", 0);
+            row.setValue("RDT", "");
+            row.setValue("Msg", "未审批");
+            row.setValue("EmpFrom", empNos);
+            row.setValue("EmpFromT", empNames);
+            row.setValue("EmpTo", "");
+            row.setValue("EmpToT", "");
+            row.setValue("DeptName", "");
+            if(mynd.getHisNodeType()==NodeType.CCNode)
+                row.setValue("ActionType", ActionType.CC.getValue());
+            if(wcDesc.GetValIntByKey("FWCTimeModel",0)==0)
+                tkDt.Rows.add(0,row);
+            else
+                tkDt.Rows.add(row);
+        }
+        ds.Tables.add(tkDt);
+
+        //判断当前节点的是否可以审批
+        if(wcDesc.getHisFrmWorkCheckSta() == FrmWorkCheckSta.Enable ){
+            Node nd = new Node(gwf.getNodeID());
+            DataTable dtt = tkDt.clone();
+            row = dtt.NewRow();
+            row.setValue("NodeID", gwf.getNodeID());
+            row.setValue("NodeName", nd.getFWCNodeName());
+            row.setValue("IsDoc", true);
+            row.setValue("ParentNode", 0);
+            row.setValue("RDT", "");
+
+            row.setValue("Msg", Dev2Interface.GetCheckInfo(gwf.getFlowNo(), this.getWorkID(), gwf.getNodeID(), wcDesc.getFWCDefInfo()));
+            row.setValue("EmpFrom", WebUser.getNo());
+            row.setValue("EmpFromT", WebUser.getName());
+            row.setValue("EmpTo", WebUser.getNo());
+            row.setValue("EmpToT", WebUser.getName());
+            row.setValue("DeptName", WebUser.getDeptName());
+            row.setValue("ActionType", ActionType.Forward.getValue());
+            row.setValue("Tag", Dev2Interface.GetCheckTag(gwf.getFlowNo(), this.getWorkID(), gwf.getNodeID(), WebUser.getNo()));
+
+            dtt.Rows.add(row);
+            dtt.TableName="MyTrack";
+            ds.Tables.add(dtt);
+        }
+
+        String str = Json.ToJson(ds);
+        return Return_Info(200,"获取成功", str);
+
+    }
+
     public String Search_Init(String scop,String key,String dtFrom,String dtTo,Integer pageIdx) throws Exception {
         GenerWorkFlows gwfs = new GenerWorkFlows();
 
@@ -1845,7 +2572,7 @@ public class DevelopAPI extends HttpHandlerBase {
                 workID = Dev2Interface.Node_CreateBlankWork(fk_flow, WebUser.getNo());
 
             String url = "";
-            bp.wf.Node nd = new bp.wf.Node(nodeID);
+            Node nd = new Node(nodeID);
             if (nd.getFormType() == NodeFormType.SDKForm || nd.getFormType() == NodeFormType.SelfForm)
             {
                 url = nd.getFormUrl();
@@ -2066,6 +2793,40 @@ public class DevelopAPI extends HttpHandlerBase {
             return Return_Info(500, "执行失败", ex.getMessage());
         }
     }
+    @GetMapping(value = "/Frm_InitByFlowNo")
+    @ApiOperation("获得表单的数据[入参说明：token是登录凭证、FlowNo是流程ID（流程所使用的表单）、WFState是流程实例状态(0为空白，2为运行中，3为已办结)]")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "token", value = "Token", paramType = "query", required = true),
+            @ApiImplicitParam(name = "flowNo", value = "流程ID", paramType = "query", required = true),
+            @ApiImplicitParam(name = "WFState", value = "流程实例状态", dataType = "Int", required = true)
+    })
+    public Object Frm_InitByFlowNo(String token, String flowNo, Integer WFState)
+    {
+        try
+        {
+            String str = "";
+            JSONObject jsonNew = new JSONObject();
+            Flow fl = new Flow(flowNo);
+            String sql = "SELECT OID FROM " + fl.getPTable() + " WHERE WFState =" + WFState;
+            DataTable dt = DBAccess.RunSQLReturnTable(sql);
+            for (DataRow dr : dt.Rows)
+            {
+                Integer workid = Integer.parseInt(dr.getValue("OID").toString());
+                WF_CCForm handle = new WF_CCForm();
+                handle.AddPara("FrmID", fl.getPTable());
+                handle.AddPara("OID", workid.toString());
+                handle.AddPara("WorkID", workid.toString());
+
+                str = handle.FrmGener_Init();
+                jsonNew.putAll(JSONObject.parseObject(str));
+            }
+            return Return_Info(200, "执行成功", jsonNew);
+        }
+        catch (Exception ex)
+        {
+            return Return_Info(500, "执行失败", ex.getMessage());
+        }
+    }
 
 
     /**
@@ -2166,7 +2927,8 @@ public class DevelopAPI extends HttpHandlerBase {
         {
             throw new RuntimeException("err@ token 过期或失效.");
         }
-        return Return_Info(200,"根据Token获取人员信息成功", Json.ToJson(tk));
+        DataTable dt = tk.ToDataTableField();
+        return Return_Info(200,"根据Token获取人员信息成功", Json.ToJson(dt));
     }
     /**
      *蓝色大屏- 获取项目列表
@@ -2177,19 +2939,20 @@ public class DevelopAPI extends HttpHandlerBase {
     })
     @ApiOperation("蓝色大屏-项目列表")
 	public Object projectList(String token){
-    	
+
 		if (token != null) {
             Dev2Interface.Port_LoginByToken(token);
 		}
-		String userName = WebUser.getName();
-    	
+		//String userName = WebUser.getName();
+		String userName  = WebUser.getUserID();
+
 		String execSql = "select mypk as id , ProjectName as projectName,CreateTime as createTime,"
 				+ "CreateUserId as createUserId,State as state,isDelete,indexImage,Remarks from goview_projects t "
 				+ " where 1=1 and createUserId = '"+userName+"'  and isTemplate=-1 ";
 		DataTable dt = DBAccess.RunSQLReturnTable(execSql);
 		int count = dt.Rows.size();
-		
-		
+
+
         Hashtable ht = new Hashtable();
         ht.put("code", 200);
         ht.put("message", "获取成功");
@@ -2206,19 +2969,19 @@ public class DevelopAPI extends HttpHandlerBase {
     })
     @ApiOperation("蓝色大屏-模板列表")
 	public Object projectTemplateListApi(String token){
-    	
+
 		if (token != null) {
             Dev2Interface.Port_LoginByToken(token);
 		}
-		String userName = WebUser.getName();
-    	
+		String userName = WebUser.getUserID();
+
 		String execSql = "select mypk as id , ProjectName as projectName,CreateTime as createTime,"
 				+ "CreateUserId as createUserId,State as state,isDelete,indexImage,Remarks from goview_projects t "
 				+ " where 1=1 and createUserId = '"+userName+"' and isTemplate=1 ";
 		DataTable dt = DBAccess.RunSQLReturnTable(execSql);
 		int count = dt.Rows.size();
-		
-		
+
+
         Hashtable ht = new Hashtable();
         ht.put("code", 200);
         ht.put("message", "获取成功");
@@ -2226,10 +2989,10 @@ public class DevelopAPI extends HttpHandlerBase {
         ht.put("count", count);
         return ht;
 	}
-    
+
 	/**
      * 蓝色大屏-新增保存项目信息
-     * @param 
+     * @param
      * @return
      */
 	@ApiOperation(value = "蓝色大屏-新增保存项目", notes = "蓝色大屏-新增保存项目")
@@ -2245,7 +3008,7 @@ public class DevelopAPI extends HttpHandlerBase {
 		goviewProject.setCreateuserid(goviewProjectVo.getCreateUserId());
 		goviewProject.setState(-1);
 		goviewProject.setIsTemplate(-1);
-		
+
 		try {
 			int b = goviewProject.Insert();
 			if(b>0){
@@ -2259,12 +3022,12 @@ public class DevelopAPI extends HttpHandlerBase {
 			e.printStackTrace();
 		     return  Return_Info(500,"创建失败","");
 		}
-		
-		
+
+
 	}
 	/**
      * 蓝色大屏-通过模板创建项目
-     * @param 
+     * @param
      * @return
      */
 	@ApiOperation(value = "蓝色大屏-通过模板创建项目", notes = "蓝色大屏-通过模板创建项目")
@@ -2281,13 +3044,13 @@ public class DevelopAPI extends HttpHandlerBase {
 		goviewProject.setCreateuserid(goviewProjectVo.getCreateUserId());
 		goviewProject.setState(-1);
 		goviewProject.setIsTemplate(-1);
-		
+
 		try {
 			int b = goviewProject.Insert();
 			if(b>0){
 				goviewProjectVo.setState(-1);
 				goviewProjectVo.setCreateTime(dateString);
-				
+
 				//GoviewProjectData goviewProjectData= new GoviewProjectData();
 				String execSql = "select mypk as id , projectid ,Content from goview_projectdatas where projectid = '"+goviewProjectVo.getTemplateID()+"'";
 				DataTable dt = DBAccess.RunSQLReturnTable(execSql);
@@ -2302,7 +3065,7 @@ public class DevelopAPI extends HttpHandlerBase {
 					 goviewProjectData.setCreateTime(dateString);
 					 goviewProjectData.setProjectId(goviewProjectVo.getProjectName());
 					 goviewProjectData.setContent(content);
-					
+
 					goviewProjectData.SaveBigTxtToDB("Content", content);
 					goviewProjectData.Save();
 					//goviewProjectData.Update();
@@ -2312,8 +3075,8 @@ public class DevelopAPI extends HttpHandlerBase {
 					 goviewProjectData.setCreateTime(dateString);
 					 goviewProjectData.Save();
 				}
-				
-				
+
+
                 return Return_Info(200,"创建成功",goviewProjectVo);
 			}else{
 			     return Return_Info(500,"创建失败","");
@@ -2322,11 +3085,11 @@ public class DevelopAPI extends HttpHandlerBase {
 			e.printStackTrace();
 		     return  Return_Info(500,"创建失败","");
 		}
-		
-		
+
+
 	}
-	
-	
+
+
 	/**
 	 * 蓝色大屏-项目表删除
 	 * @param ids
@@ -2335,7 +3098,6 @@ public class DevelopAPI extends HttpHandlerBase {
 	@ApiOperation(value = "蓝色大屏-项目表删除", notes = "蓝色大屏-项目表删除")
 	@DeleteMapping("/goView/delete")
 	public Object remove(String ids){
-
 		try {
 			GoviewProject goviewProject = new GoviewProject(ids);
 			//goviewProject.setMyPK(ids);
@@ -2347,7 +3109,7 @@ public class DevelopAPI extends HttpHandlerBase {
 	     return Return_Info(200,"删除成功","");
 	 }
 
-	
+
 	@ApiOperation(value = "蓝色大屏-修改项目", notes = "蓝色大屏-修改项目")
     @ApiImplicitParams({
         @ApiImplicitParam(name="id",value="项目ID",required = false),
@@ -2361,30 +3123,30 @@ public class DevelopAPI extends HttpHandlerBase {
 			//goviewProject.Save();
 			GoviewProject goviewProject = new GoviewProject(goviewProjectVo.getId());
 			//goviewProject.setMyPK(goviewProjectVo.getId());
-			
+
 			if(goviewProjectVo.getProjectName()!=null) {
 				goviewProject.setProjectname(goviewProjectVo.getProjectName());
 			}
 			if(goviewProjectVo.getIndexImage()!=null) {
 				goviewProject.setIndeximage(goviewProjectVo.getIndexImage());
 			}
-			
+
 			//goviewProject.
 			goviewProject.Update();
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
 	     return Return_Info(200,"获取成功","");
-        
+
     }
-	
-	
+
+
 	@ApiOperation(value = "蓝色大屏-项目重命名", notes = "蓝色大屏-项目重命名")
     @PostMapping("/goView/rename")
     @ResponseBody
     public Object rename(@RequestBody GoviewProjectVo goviewProjectVo)
     {
-		
+
 		GoviewProject goviewProject = new GoviewProject();
 		goviewProject.setMyPK(goviewProjectVo.getId());
 		goviewProject.setProjectname(goviewProjectVo.getProjectName());
@@ -2397,8 +3159,8 @@ public class DevelopAPI extends HttpHandlerBase {
 		}
        return Return_Info(200,"重命名成功","");
     }
-//	
-	
+//
+
 	//发布/取消项目状态
     @PutMapping("/goView/publish")
     @ApiOperation(value = "蓝色大屏-发布项目", notes = "蓝色大屏-发布项目")
@@ -2408,7 +3170,7 @@ public class DevelopAPI extends HttpHandlerBase {
     		try {
         		GoviewProject goviewProject = new GoviewProject(goviewProjectVo.getId());
         		goviewProject.setMyPK(goviewProjectVo.getId());
-        		goviewProject.setState(goviewProjectVo.getState());    		
+        		goviewProject.setState(goviewProjectVo.getState());
         		goviewProject.Update();
     		} catch (Exception e) {
     			e.printStackTrace();
@@ -2435,9 +3197,9 @@ public class DevelopAPI extends HttpHandlerBase {
     	}
 	      return Return_Info(200,"设置模板成功","");
 	}
-	
 
-    
+
+
     @ApiOperation(value = "蓝色大屏-获取项目数据", notes = "蓝色大屏-获取项目数据")
     @ApiImplicitParams({
         @ApiImplicitParam(name="projectId",value="项目ID",required = true),
@@ -2445,10 +3207,10 @@ public class DevelopAPI extends HttpHandlerBase {
 	@GetMapping("/goView/getData")
     public Object getData(String projectId)
     {
-    	
+
     	GoviewProjectVo goviewProjectVo=new GoviewProjectVo();
-    	
-    	
+
+
 		try {
 			GoviewProject goviewProject = new GoviewProject(projectId);
 	    	goviewProjectVo.setId(projectId);
@@ -2456,7 +3218,7 @@ public class DevelopAPI extends HttpHandlerBase {
 	    	goviewProjectVo.setIndexImage(goviewProject.getIndeximage());
 	    	goviewProjectVo.setRemarks(goviewProject.getRemarks());
 	    	goviewProjectVo.setState(goviewProject.getState());
-	    	
+
             Paras pens = new Paras();
             pens.SQL="select mypk as id , projectid ,Content from goview_projectdatas where projectid = "+SystemConfig.getAppCenterDBVarStr() + "v";
             pens.Add("v",projectId);
@@ -2473,13 +3235,13 @@ public class DevelopAPI extends HttpHandlerBase {
 		} catch (Exception e) {
 	        return Return_Info(500,"无数据","");
 		}
-        
+
 
        // return Return_Info(200,"获取成功",bp.tools.Json.ToJson(goviewProjectVo));
-        
+
     }
-	
-	
+
+
 	@ApiOperation(value = "蓝色大屏-保存设计信息", notes = "蓝色大屏-保存设计信息")
 	@PostMapping("/goView/save/data")
 	public Object saveData(GoviewProjectDataVo data) {
@@ -2495,7 +3257,7 @@ public class DevelopAPI extends HttpHandlerBase {
 			String execSql = "select mypk as id , projectid ,Content from goview_projectdatas where projectid = '"+data.getProjectId()+"'";
 			DataTable dt = DBAccess.RunSQLReturnTable(execSql);
 			int count = dt.Rows.size();
-			
+
 			if(count>0) {
 				//String content = (String) dt.getValue(0, "Content");
 				//goviewProjectData.
@@ -2508,7 +3270,7 @@ public class DevelopAPI extends HttpHandlerBase {
 				 goviewProjectData.setMyPK(ids);
 				 goviewProjectData.setProjectId(projectid);
 				goviewProjectData.setContent(data.getContent());
-				
+
 				goviewProjectData.SaveBigTxtToDB("Content", data.getContent());
 				goviewProjectData.Save();
 				//goviewProjectData.Update();
@@ -2521,12 +3283,12 @@ public class DevelopAPI extends HttpHandlerBase {
 				 goviewProjectData.setCreateTime(dateString);
 				goviewProjectData.Save();
 			}
-			
+
 		} catch (Exception e) {
 			e.printStackTrace();
 	        return Return_Info(500,"保存数据失败","");
 	    }
-		
+
         json.put("msg", "保存数据成功");
         json.put("code", 200);
         return Return_Info(200,"保存数据成功","");
@@ -2561,16 +3323,16 @@ public class DevelopAPI extends HttpHandlerBase {
         	user.setNickname(WebUser.getName());
         	user.setPassword(null);
         	user.setId(WebUser.getNo());
-        	
+
         	Token token2 = new Token();
         	token2.setTokenName("satoken");
         	//token2.setIsLogin(bp.web.WebUser.);
         	token2.setTokenValue(WebUser.getToken());
-        	
+
 			Map<String, Object> map = new HashMap<String, Object>();
 			map.put("userinfo", user);
 			map.put("token", token2);
-        	
+
             return Return_Info(200,"登录成功",map);
         }catch(Exception e){
         	 return Return_Info(500,"登录有错误！","");
@@ -2579,17 +3341,17 @@ public class DevelopAPI extends HttpHandlerBase {
     @ApiOperation(value = "蓝色大屏-上传文件", notes = "蓝色大屏-上传文件")
 	@PostMapping("/goView/upload")
 	public Object uploadFile(@RequestBody MultipartFile object) throws IOException{
-		
+
        // HttpServletRequest request = ContextHolderUtils.getRequest();
        // String contentType = request.getContentType();
-		
+
         String fileName = "";
         String basePath = SystemConfig.getPathOfDataUser();
         if (SystemConfig.isJarRun() == true)
             basePath = SystemConfig.getPhysicalPath() + "DataUser" + File.separator;
         //上传附件
         String filepath = "";
-        
+
         if (object == null)
         	return Return_Info(500,"获取附件信息有误", "失败");
         filepath = "UploadFile/goview";
@@ -2604,9 +3366,9 @@ public class DevelopAPI extends HttpHandlerBase {
             fileName = fileName.replace(" ", "");
         }
         filepath = filepath + "/" + DBAccess.GenerGUID() + fileName;
-        
 
-        
+
+
         try {
             //CommonFileUtils.upload(request, "file", new File(basePath + filepath));
         	File desc = new File(basePath + filepath);
@@ -2616,9 +3378,9 @@ public class DevelopAPI extends HttpHandlerBase {
             e.printStackTrace();
             return Return_Info(500, e.getMessage(), "失败");
         }
-		
+
 		//GoviewProjectData
-        
+
 		try {
 			String fileName1 = fileName.substring(0, fileName.lastIndexOf("."));
 //			GoviewProject goviewProject = new GoviewProject(projectId);
@@ -2626,20 +3388,101 @@ public class DevelopAPI extends HttpHandlerBase {
 //	        // knowledge.SetValByKey("MyFileName", fileName1);
 //	         goviewProject.setIndeximage("/DataUser/" + filepath);
 //	         goviewProject.Update();
-	         
+
 	         SysFileVo sysFileVo= new SysFileVo();
 	         sysFileVo.setFileName(fileName1);
 	         sysFileVo.setFileurl(filepath);
 	         sysFileVo.setFileSize(String.valueOf(object.getSize()));
-	         
+
 		     return Return_Info(200,"创建成功",sysFileVo);
-	         
+
 		} catch (Exception e) {
 			e.printStackTrace();
             return Return_Info(500,"创建失败","");
 		}
 
 	}
+    /**
+     * 蓝色大屏-动态数据测试1
+     * @return
+     * @throws Exception
+     */
+    @RequestMapping(value = "/goView/test1")
+    public final Object goView_test1(String key) {
+        try{
+            System.out.println("test1:"+key);
+            String p="";
+            String rstr="默认文本";
+            if(key!=null && !key.equals("")){
+                System.out.println("key:"+key);
+                p=key;
+            }
+            if(p.equals("1")){
+                rstr="选项1";
+            }else if(p.equals("2")){
+                rstr="选项2";
+            }
+            return Return_Info(0,"",rstr);
+        }catch(Exception e){
+            e.printStackTrace();
+        }
+        return null;
+    }
+    /**
+     * 蓝色大屏-动态数据测试2
+     * @return
+     * @throws Exception
+     */
+    @RequestMapping(value = "/goView/test2")
+    public final Object goView_test2(String key) {
+        try{
+            System.out.println("test2："+key);
+            String p="";
+            String rstr="{\"dimensions\":[\"product\",\"data1\"],\"source\":[{\"product\":\"Sat\",\"data1\":110},{\"product\":\"Sun\",\"data1\":130},{\"product\":\"Wed\",\"data1\":150},{\"product\":\"Thu\",\"data1\":80}]}";
+            if(key!=null && !key.equals("")){
+                System.out.println("key:"+key);
+                p=key;
+            }
+            if(p.equals("1")){
+                rstr="{\"dimensions\":[\"product\",\"data1\"],\"source\":[{\"product\":\"Mon\",\"data1\":120},{\"product\":\"Tue\",\"data1\":200},{\"product\":\"Wed\",\"data1\":150}]}";
+            }else if(p.equals("2")){
+                rstr="{\"dimensions\":[\"product\",\"data1\"],\"source\":[{\"product\":\"Thu\",\"data1\":80},{\"product\":\"Fri\",\"data1\":70}]}";
+            }
+            return Return_Info(0,"", JSONObject.parseObject(rstr));
+        }catch(Exception e){
+            e.printStackTrace();
+        }
+        return null;
+    }
+    /**
+     * 蓝色大屏-动态数据测试3
+     * sql传输
+     * @return
+     * @throws Exception
+     */
+    @RequestMapping(value = "/goView/sql")
+    public final Object goView_test3(String key,  @RequestBody String sql) {
+        try{
+            System.out.println("test3："+key);
+            System.out.println("sql:"+sql);
+            String p="";
+            String rstr="sql默认文本";
+            if(key!=null && !key.equals("")){
+                System.out.println("key:"+key);
+                p=key;
+            }
+
+            if(p.equals("1")){
+                rstr="sql选项1";
+            }else if(p.equals("2")){
+                rstr="sql选项2";
+            }
+            return Return_Info(0,"",rstr);
+        }catch(Exception e){
+            e.printStackTrace();
+        }
+        return null;
+    }
     //获取部门列表
     @RequestMapping(value = "/queryDeptByWebApi")
     @ApiOperation("获取部门列表")

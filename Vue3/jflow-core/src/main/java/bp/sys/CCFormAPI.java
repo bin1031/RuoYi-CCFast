@@ -3,15 +3,21 @@ package bp.sys;
 import bp.difference.StringHelper;
 import bp.en.*;
 import bp.da.*;
+import bp.tools.JflowThreadPoolTaskExecutor;
 import bp.tools.Json;
+import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
+import org.springframework.web.context.request.RequestAttributes;
+import org.springframework.web.context.request.RequestContextHolder;
 
 import java.util.*;
 import java.io.*;
 import java.nio.file.*;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Future;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/** 
+/**
  表单API
 */
 public class CCFormAPI
@@ -161,9 +167,9 @@ public class CCFormAPI
 	//#endregion 智能判断字段类型.
 
 		///#region 创建修改字段.
-	/** 
+	/**
 	 创建通用组件入口
-	 
+
 	 @param fk_mapdata 表单ID
 	 @param ctrlType 控件类型
 	 @param no 编号
@@ -205,7 +211,7 @@ public class CCFormAPI
 				break;
 
 			case "HandSiganture": //签字版
-				//检查是否可以创建字段? 
+				//检查是否可以创建字段?
 				MapData md = new MapData(fk_mapdata);
 				md.CheckPTableSaveModel(no);
 
@@ -226,9 +232,9 @@ public class CCFormAPI
 				throw new RuntimeException("@没有判断的存储控件:" + ctrlType + ",存储该控件前,需要做判断.");
 		}
 	}
-	/** 
+	/**
 	 创建/修改-图片附件
-	 
+
 	 @param fk_mapdata 表单ID
 	 @param no 明细表编号
 	 @param name 名称
@@ -248,9 +254,9 @@ public class CCFormAPI
 		//ath.Y = y;
 		ath.Insert();
 	}
-	/** 
+	/**
 	 创建/修改-多附件
-	 
+
 	 @param fk_mapdata 表单ID
 	 @param no 明细表编号
 	 @param name 名称
@@ -268,9 +274,9 @@ public class CCFormAPI
 		ath.setName(name);
 		ath.Save();
 	}
-	/** 
+	/**
 	 创建/修改-多附件
-	 
+
 	 @param fk_mapdata 表单ID
 	 @param no 明细表编号
 	 @param name 名称
@@ -296,9 +302,9 @@ public class CCFormAPI
 		ath.SetPara("IsShowMobile", 1);
 		ath.Save();
 	}
-	/** 
+	/**
 	 创建/修改一个明细表
-	 
+
 	 @param fk_mapdata 表单ID
 	 @param dtlNo 明细表编号
 	 @param dtlName 名称
@@ -328,9 +334,9 @@ public class CCFormAPI
 		//初始化他的map.
 		dtl.IntMapAttrs();
 	}
-	/** 
+	/**
 	 创建一个外部数据字段
-	 
+
 	 @param fk_mapdata 表单ID
 	 @param fieldName 字段名
 	 @param fieldDesc 字段中文名
@@ -344,7 +350,7 @@ public class CCFormAPI
 	}
 
 	public static void SaveFieldSFTable(String fk_mapdata, String fieldName, String fieldDesc, String fk_SFTable, float x, float y, int colSpan) throws Exception {
-		//检查是否可以创建字段? 
+		//检查是否可以创建字段?
 		MapData md = new MapData();
 		md.setNo(fk_mapdata);
 		if (md.RetrieveFromDBSources() == 1)
@@ -439,7 +445,7 @@ public class CCFormAPI
 			}
 		}
 	}
-	/** 
+	/**
 	 保存枚举字段
 	 @param fk_mapdata 表单ID
 	 @param fieldName 字段名
@@ -520,7 +526,7 @@ public class CCFormAPI
 	}
 
 	public static void NewField(String frmID, String field, String fieldDesc, int mydataType, float x, float y, int colSpan) throws Exception {
-		//检查是否可以创建字段? 
+		//检查是否可以创建字段?
 		MapData md = new MapData(frmID);
 		md.CheckPTableSaveModel(field);
 
@@ -547,7 +553,7 @@ public class CCFormAPI
 	}
 
 	public static void NewEnumField(String fk_mapdata, String field, String fieldDesc, String enumKey, UIContralType ctrlType, int colSpan) throws Exception {
-		//检查是否可以创建字段? 
+		//检查是否可以创建字段?
 		MapData md = new MapData(fk_mapdata);
 		md.CheckPTableSaveModel(field);
 
@@ -598,13 +604,13 @@ public class CCFormAPI
 			rb.Insert();
 		}
 	}
-	/** 
+	/**
 	 创建字段分组
-	 
+
 	 @param frmID
 	 @param gKey
 	 @param gName
-	 @return 
+	 @return
 	*/
 	public static String NewCheckGroup(String frmID, String gKey, String gName) throws Exception {
 		MapAttr attrN = new MapAttr();
@@ -686,9 +692,9 @@ public class CCFormAPI
 
 
 		///#region 模版操作.
-	/** 
+	/**
 	 创建一个审核分组
-	 
+
 	 @param frmID 表单ID
 	 @param groupName 分组名称
 	 @param prx 前缀
@@ -754,9 +760,9 @@ public class CCFormAPI
 		attr.Insert();
 		attr.Update("Idx", 3);
 	}
-	/** 
+	/**
 	 创建表单
-	 
+
 	 @param frmID 表单ID
 	 @param frmName 表单名称
 	 @param frmTreeID 表单类别编号（表单树ID）
@@ -778,9 +784,9 @@ public class CCFormAPI
 		md.setHisFrmType(frmType);
 		md.Insert();
 	}
-	/** 
+	/**
 	 一键设置元素只读
-	 
+
 	 @param frmID 要设置的表单.
 	*/
 	public static void OneKeySetFrmEleReadonly(String frmID) throws Exception {
@@ -806,12 +812,22 @@ public class CCFormAPI
 		}
 
 	}
-	/** 
-	 修复表单.
-	 
-	 @param frmID
-	*/
+
 	public static void RepareCCForm(String frmID) throws Exception {
+		MapData md = new MapData(frmID);
+		RepareCCForm(md);
+	}
+
+	/**
+	 修复表单.
+
+	 @param md
+	*/
+	public static void RepareCCForm(MapData md) throws Exception {
+
+		if (md.getEntityType() == EntityType.FrmEntityNoName || md.getEntityType() == EntityType.EntityTree)
+			return;
+		String frmID = md.getNo();
 		MapAttr attr = new MapAttr();
 		if (attr.IsExit(MapAttrAttr.KeyOfEn, "OID", MapAttrAttr.FK_MapData, frmID) == false)
 		{
@@ -864,9 +880,9 @@ public class CCFormAPI
 	}
 
 
-	/** 
+	/**
 	 复制表单
-	 
+
 	 @param srcFrmID 源表单ID
 	 @param copyToFrmID copy到表单ID
 	 @param copyFrmName 新实体表单名称
@@ -921,9 +937,9 @@ public class CCFormAPI
 
 		return "表单复制成功,您需要重新登录，或者刷新才能看到。";
 	}
-	/** 
+	/**
 	 导入表单API
-	 
+
 	 @param toFrmID 要导入的表单ID
 	 @param fromds 数据源
 	 @param isSetReadonly 是否把空间设置只读？
@@ -931,9 +947,9 @@ public class CCFormAPI
 	public static void ImpFrmTemplate(String toFrmID, DataSet fromds, boolean isSetReadonly) throws Exception {
 		MapData.ImpMapData(toFrmID, fromds);
 	}
-	/** 
+	/**
 	 修改frm的事件
-	 
+
 	 @param frmID
 	*/
 	public static void AfterFrmEditAction(String frmID) throws Exception {
@@ -951,11 +967,11 @@ public class CCFormAPI
 		mapdata.CleanObject();
 		return;
 	}
-	/** 
+	/**
 	 获得表单信息.
-	 
+
 	 @param frmID 表单
-	 @return 
+	 @return
 	*/
 
 	public static DataSet GenerHisDataSet(String frmID, String frmName) throws Exception {
@@ -973,80 +989,234 @@ public class CCFormAPI
 //		{
 //			return dsFrm;
 //		}
+		RequestAttributes requestAttributes = RequestContextHolder.getRequestAttributes();
+		ThreadPoolTaskExecutor threadPoolTaskExecutor= JflowThreadPoolTaskExecutor.getInstance();
 
 		DataSet ds = new DataSet();
 
-		//创建实体对象.
-		if (md == null)
-		{
-			md = new MapData(frmID);
-		}
+		Future<Boolean> futureSys_MapData = threadPoolTaskExecutor.submit(new Callable<Boolean>() {
+			@Override
+			public Boolean call() throws Exception {
+				RequestContextHolder.setRequestAttributes(requestAttributes);
+				MapData mapData=new MapData(frmID);
 
-		if (DataType.IsNullOrEmpty(md.getName()) == true && frmName != null)
-		{
-			md.setName(frmName);
-		}
+				if (DataType.IsNullOrEmpty(mapData.getName()) == true && frmName != null)
+				{
+					mapData.setName(frmName);
+				}
+				//加入主表信息.
+				DataTable Sys_MapData = mapData.ToDataTableField("Sys_MapData");
+				ds.Tables.add(Sys_MapData);
+				return true;
+			}
+		});
 
-		//加入主表信息.
-		DataTable Sys_MapData = md.ToDataTableField("Sys_MapData");
-		ds.Tables.add(Sys_MapData);
-
-
-		DataTable Sys_GroupField = md.getGroupFields().ToDataTableField("Sys_GroupField");
-		ds.Tables.add(Sys_GroupField);
-
-		//加入明细表.
-		DataTable Sys_MapDtl = md.getOrigMapDtls().ToDataTableField("Sys_MapDtl");
-		ds.Tables.add(Sys_MapDtl);
-
-		//加入枚举表.
-		DataTable Sys_Menu = md.getSysEnums().ToDataTableField("Sys_Enum");
-		ds.Tables.add(Sys_Menu);
-
-		//加入外键属性.
-		DataTable Sys_MapAttr = md.getMapAttrs().ToDataTableField("Sys_MapAttr");
-		ds.Tables.add(Sys_MapAttr);
-
-		//加入扩展属性.
-		DataTable Sys_MapExt = md.getMapExts().ToDataTableField("Sys_MapExt");
-		ds.Tables.add(Sys_MapExt);
-
-		//Sys_FrmRB.
-		DataTable Sys_FrmRB = md.getFrmRBs().ToDataTableField("Sys_FrmRB");
-		ds.Tables.add(Sys_FrmRB);
+		Future<Boolean> futureSys_GroupField = threadPoolTaskExecutor.submit(new Callable<Boolean>() {
+			@Override
+			public Boolean call() throws Exception {
+				RequestContextHolder.setRequestAttributes(requestAttributes);
+				MapData mapData=new MapData(frmID);
+				if (DataType.IsNullOrEmpty(mapData.getName()) == true && frmName != null)
+				{
+					mapData.setName(frmName);
+				}
+				//加入主表信息.
+				DataTable Sys_GroupField = mapData.getGroupFields().ToDataTableField("Sys_GroupField");
+				ds.Tables.add(Sys_GroupField);
+				return true;
+			}
+		});
 
 
-		//img.
-		DataTable Sys_FrmImg = md.getFrmImgs().ToDataTableField("Sys_FrmImg");
-		ds.Tables.add(Sys_FrmImg);
 
-		//Sys_MapFrame.
-		DataTable Sys_MapFrame = md.getMapFrames().ToDataTableField("Sys_MapFrame");
-		ds.Tables.add(Sys_MapFrame);
+		Future<Boolean> futureSys_MapDtl = threadPoolTaskExecutor.submit(new Callable<Boolean>() {
+			@Override
+			public Boolean call() throws Exception {
+				RequestContextHolder.setRequestAttributes(requestAttributes);
+				MapData mapData=new MapData(frmID);
 
-		//Sys_FrmAttachment.
-		DataTable Sys_FrmAttachment = md.getFrmAttachments().ToDataTableField("Sys_FrmAttachment");
-		ds.Tables.add(Sys_FrmAttachment);
+				if (DataType.IsNullOrEmpty(mapData.getName()) == true && frmName != null)
+				{
+					mapData.setName(frmName);
+				}
+				//加入明细表.
+				DataTable Sys_MapDtl = mapData.getOrigMapDtls().ToDataTableField("Sys_MapDtl");
+				ds.Tables.add(Sys_MapDtl);
+				return true;
+			}
+		});
 
-		//FrmImgAths. 上传图片附件.
-		DataTable Sys_FrmImgAth = md.getFrmImgAths().ToDataTableField("Sys_FrmImgAth");
-		ds.Tables.add(Sys_FrmImgAth);
+		Future<Boolean> futureSys_Menu = threadPoolTaskExecutor.submit(new Callable<Boolean>() {
+			@Override
+			public Boolean call() throws Exception {
+				RequestContextHolder.setRequestAttributes(requestAttributes);
+				MapData mapData=new MapData(frmID);
 
+				if (DataType.IsNullOrEmpty(mapData.getName()) == true && frmName != null)
+				{
+					mapData.setName(frmName);
+				}
+				//加入枚举表.
+				DataTable Sys_Menu = mapData.getSysEnums().ToDataTableField("Sys_Enum");
+				ds.Tables.add(Sys_Menu);
+				return true;
+			}
+		});
+
+		Future<Boolean> futureSys_MapAttr = threadPoolTaskExecutor.submit(new Callable<Boolean>() {
+			@Override
+			public Boolean call() throws Exception {
+				RequestContextHolder.setRequestAttributes(requestAttributes);
+				MapData mapData=new MapData(frmID);
+
+				if (DataType.IsNullOrEmpty(mapData.getName()) == true && frmName != null)
+				{
+					mapData.setName(frmName);
+				}
+
+				//加入外键属性.
+				DataTable Sys_MapAttr = mapData.getMapAttrs().ToDataTableField("Sys_MapAttr");
+				ds.Tables.add(Sys_MapAttr);
+				return true;
+			}
+		});
+
+
+		Future<Boolean> futureSys_MapExt = threadPoolTaskExecutor.submit(new Callable<Boolean>() {
+			@Override
+			public Boolean call() throws Exception {
+				RequestContextHolder.setRequestAttributes(requestAttributes);
+				MapData mapData=new MapData(frmID);
+
+				if (DataType.IsNullOrEmpty(mapData.getName()) == true && frmName != null)
+				{
+					mapData.setName(frmName);
+				}
+
+				//加入扩展属性.
+				DataTable Sys_MapExt = mapData.getMapExts().ToDataTableField("Sys_MapExt");
+				ds.Tables.add(Sys_MapExt);
+				return true;
+			}
+		});
+
+
+		Future<Boolean> futureSys_FrmRB = threadPoolTaskExecutor.submit(new Callable<Boolean>() {
+			@Override
+			public Boolean call() throws Exception {
+				RequestContextHolder.setRequestAttributes(requestAttributes);
+				MapData mapData=new MapData(frmID);
+
+				if (DataType.IsNullOrEmpty(mapData.getName()) == true && frmName != null)
+				{
+					mapData.setName(frmName);
+				}
+
+				//加入扩展属性.
+				//Sys_FrmRB.
+				DataTable Sys_FrmRB = mapData.getFrmRBs().ToDataTableField("Sys_FrmRB");
+				ds.Tables.add(Sys_FrmRB);
+				return true;
+			}
+		});
+
+		Future<Boolean> futureSys_FrmImg = threadPoolTaskExecutor.submit(new Callable<Boolean>() {
+			@Override
+			public Boolean call() throws Exception {
+				RequestContextHolder.setRequestAttributes(requestAttributes);
+				MapData mapData=new MapData(frmID);
+
+				if (DataType.IsNullOrEmpty(mapData.getName()) == true && frmName != null)
+				{
+					mapData.setName(frmName);
+				}
+
+				//img.
+				DataTable Sys_FrmImg = mapData.getFrmImgs().ToDataTableField("Sys_FrmImg");
+				ds.Tables.add(Sys_FrmImg);
+				return true;
+			}
+		});
+
+		Future<Boolean> futureSys_MapFrame = threadPoolTaskExecutor.submit(new Callable<Boolean>() {
+			@Override
+			public Boolean call() throws Exception {
+				RequestContextHolder.setRequestAttributes(requestAttributes);
+				MapData mapData=new MapData(frmID);
+				if (DataType.IsNullOrEmpty(mapData.getName()) == true && frmName != null)
+				{
+					mapData.setName(frmName);
+				}
+
+				//Sys_MapFrame.
+				DataTable Sys_MapFrame = mapData.getMapFrames().ToDataTableField("Sys_MapFrame");
+				ds.Tables.add(Sys_MapFrame);
+				return true;
+			}
+		});
+
+
+		Future<Boolean> futureSys_FrmAttachment = threadPoolTaskExecutor.submit(new Callable<Boolean>() {
+			@Override
+			public Boolean call() throws Exception {
+				RequestContextHolder.setRequestAttributes(requestAttributes);
+				MapData mapData=new MapData(frmID);
+
+				if (DataType.IsNullOrEmpty(mapData.getName()) == true && frmName != null)
+				{
+					mapData.setName(frmName);
+				}
+
+				//Sys_FrmAttachment.
+				DataTable Sys_FrmAttachment = mapData.getFrmAttachments().ToDataTableField("Sys_FrmAttachment");
+				ds.Tables.add(Sys_FrmAttachment);
+				return true;
+			}
+		});
+
+		Future<Boolean> futureSys_FrmImgAth = threadPoolTaskExecutor.submit(new Callable<Boolean>() {
+			@Override
+			public Boolean call() throws Exception {
+				RequestContextHolder.setRequestAttributes(requestAttributes);
+				MapData mapData=new MapData(frmID);
+
+				if (DataType.IsNullOrEmpty(mapData.getName()) == true && frmName != null)
+				{
+					mapData.setName(frmName);
+				}
+				//FrmImgAths. 上传图片附件.
+				DataTable Sys_FrmImgAth = mapData.getFrmImgAths().ToDataTableField("Sys_FrmImgAth");
+				ds.Tables.add(Sys_FrmImgAth);
+				return true;
+			}
+		});
+
+		futureSys_MapData.get();
+		futureSys_GroupField.get();
+		futureSys_MapDtl.get();
+		futureSys_Menu.get();
+		futureSys_MapAttr.get();
+		futureSys_MapExt.get();
+		futureSys_FrmRB.get();
+		futureSys_FrmImg.get();
+		futureSys_MapFrame.get();
+		futureSys_FrmAttachment.get();
+		futureSys_FrmImgAth.get();
 		//放入缓存.
-		CacheFrmTemplate.Put(frmID, ds);
+		//CacheFrmTemplate.Put(frmID, ds);
 
 		return ds;
 	}
-	/** 
+	/**
 	 获得表单字段信息字段.
-	 
+
 	 @param fk_mapdata
-	 @return 
+	 @return
 	*/
 	public static DataSet GenerHisDataSet_AllEleInfo(String fk_mapdata) throws Exception {
 		MapData md = new MapData(fk_mapdata);
 
-		//求出 frmIDs 
+		//求出 frmIDs
 		String frmIDs = "'" + fk_mapdata + "'";
 		MapDtls mdtls = new MapDtls(md.getNo());
 		for (MapDtl item : mdtls.ToJavaList())
@@ -1144,9 +1314,9 @@ public class CCFormAPI
 
 		return ds;
 	}
-	/** 
+	/**
 	 获得表单模版dataSet格式.
-	 
+
 	 @param fk_mapdata 表单ID
 	 @return DataSet
 	*/
@@ -1254,7 +1424,7 @@ public class CCFormAPI
 		sql = "@SELECT * FROM Sys_MapFrame WHERE " + where;
 		sqls += sql;
 
-		// Sys_FrmAttachment. 
+		// Sys_FrmAttachment.
 		listNames.add("Sys_FrmAttachment");
 		/* 20150730 小周鹏修改 添加AtPara 参数 START */
 		//sql = "@SELECT  MyPK,FK_MapData,UploadType,X,Y,W,H,NoOfObj,Name,Exts,SaveTo,IsUpload,IsDelete,IsDownload "
@@ -1312,41 +1482,41 @@ public class CCFormAPI
 
 
 		///#region 模版操作 2020.
-	/** 
+	/**
 	 A:从一个表单导入另外一个表单模版:
 	 1.向已经存在的表单上导入模版.
 	 2.用于节点表单的导入,设计表单的时候，新建一个表单后在导入的情况.
-	 
+
 	 @param frmID
 	 @param specImpFrmID
-	 @return 
+	 @return
 	*/
 	public static MapData Template_ImpFromSpecFrmID(String frmID, String specImpFrmID)
 	{
 		return null;
 	}
 
-	/** 
+	/**
 	 B:复制表单模版到指定的表单ID.
 	 用于复制一个表单，到另外一个表单ID上去.用于表单树的上的表单Copy.
-	 
+
 	 @param fromFrmID 要copy的表单ID
 	 @param copyToFrmID copy到的表单ID
 	 @param copyToFrmName 表单名称
-	 @return 
+	 @return
 	*/
 	public static MapData Template_CopyFrmToFrmIDAsNewFrm(String fromFrmID, String copyToFrmID, String copyToFrmName)
 	{
 
 		return null;
 	}
-	/** 
+	/**
 	 C:导入模版xml文件..
 	 导入一个已经存在的表单,如果这个表单ID已经存在就提示错误..
-	 
+
 	 @param  ds 表单元素
 	 @param  frmSort 表单类别
-	 @return 
+	 @return
 	*/
 	public static MapData Template_LoadXmlTemplateAsNewFrm(DataSet ds, String frmSort) throws Exception {
 		MapData md = MapData.ImpMapData(ds);
@@ -1367,9 +1537,9 @@ public class CCFormAPI
 
 
 		///#region 其他功能.
-	/** 
+	/**
 	 保存枚举
-	 
+
 	 @param enumKey 键值对
 	 @param enumLab 标签
 	 @param cfg 配置 @0=xxx@1=yyyy@n=xxxxxc
@@ -1429,9 +1599,9 @@ public class CCFormAPI
 		}
 		return "保存成功.";
 	}
-	/** 
+	/**
 	 转拼音方法
-	 
+
 	 @param name 字段中文名称
 	 @param isQuanPin 是否转换全拼
 	 @return 转化后的拼音，不成功则抛出异常.
@@ -1485,10 +1655,10 @@ public class CCFormAPI
 			throw new RuntimeException(ex.getMessage());
 		}
 	}
-	/** 
+	/**
 	 转拼音全拼/简写方法(若转换后以数字开头，则前面加F)
 	 <p>added by liuxc,2017-9-25</p>
-	 
+
 	 @param name 中文字符串
 	 @param isQuanPin 是否转换全拼
 	 @param removeSpecialSymbols 是否去除特殊符号，仅保留汉字、数字、字母、下划线
@@ -1546,9 +1716,9 @@ public class CCFormAPI
 			throw new RuntimeException(ex.getMessage());
 		}
 	}
-	/** 
+	/**
 	 多音字转拼音
-	 
+
 	 @param charT 单个汉字
 	 @return 包含返回拼音，否则返回null
 	*/
@@ -1572,9 +1742,9 @@ public class CCFormAPI
 		return null;
 	}
 
-	/** 
+	/**
 	 获得外键表
-	 
+
 	 @param pageNumber 第几页
 	 @param pageSize 每页大小
 	 @return json
@@ -1592,11 +1762,11 @@ public class CCFormAPI
 		return bp.tools.Json.ToJson(sftables.ToDataTableField());
 		// return BP.Tools.Entitis2Json.ConvertEntitis2GridJsonOnlyData(sftables, RowCount);
 	}
-	/** 
+	/**
 	 获得隐藏字段集合.
-	 
+
 	 @param fk_mapdata
-	 @return 
+	 @return
 	*/
 	public static String DB_Hiddenfielddata(String fk_mapdata) throws Exception {
 		MapAttrs mapAttrs = new MapAttrs();

@@ -1,12 +1,14 @@
 package bp.en;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
  查询属性s
 */
-public class SearchFKEnums extends ArrayList<SearchFKEnum>
+public class SearchFKEnums extends ArrayList<SearchFKEnum> implements Serializable
 {
+	private static final long serialVersionUID = 1L;
 	public SearchFKEnums()
 	{
 	}

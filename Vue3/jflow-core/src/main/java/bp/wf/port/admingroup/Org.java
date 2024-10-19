@@ -215,6 +215,9 @@ public class Org extends EntityNoName {
             }
         }
 
+        Org oa = new Org();
+        oa.Delete(OrgAttr.No, this.getNo());
+
         OrgAdminers oas = new OrgAdminers();
         oas.Delete(OrgAdminerAttr.OrgNo, this.getNo());
 

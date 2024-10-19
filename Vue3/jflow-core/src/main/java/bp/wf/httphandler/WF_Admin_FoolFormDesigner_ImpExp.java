@@ -25,7 +25,7 @@ import java.util.Map;
 
 public class WF_Admin_FoolFormDesigner_ImpExp extends bp.difference.handler.DirectoryPageBase
 {
-	/** 
+	/**
 	 构造函数
 	*/
 	public WF_Admin_FoolFormDesigner_ImpExp()
@@ -34,10 +34,10 @@ public class WF_Admin_FoolFormDesigner_ImpExp extends bp.difference.handler.Dire
 
 
 		///#region 导出.
-	/** 
+	/**
 	下载
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Exp_DownFormTemplete() throws Exception {
 		bp.wf.httphandler.WF_Admin_CCBPMDesigner en = new WF_Admin_CCBPMDesigner();
@@ -48,10 +48,10 @@ public class WF_Admin_FoolFormDesigner_ImpExp extends bp.difference.handler.Dire
 
 
 		///#region 导入
-	/** 
+	/**
 	 初始化 导入的界面 .
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Imp_Init() throws Exception {
 		DataSet ds = new DataSet();
@@ -516,9 +516,9 @@ public class WF_Admin_FoolFormDesigner_ImpExp extends bp.difference.handler.Dire
 		try
 		{
 			String fk_mapData = this.getFrmID();
-			MapData mapData = new MapData(fk_mapData);
 			DataSet ds = new DataSet();
 			ds.readXml(xmlFile.getAbsolutePath());
+
 			//执行装载.
 			MapData.ImpMapData(fk_mapData, ds);
 			if (this.getNodeID() != 0)
@@ -538,14 +538,13 @@ public class WF_Admin_FoolFormDesigner_ImpExp extends bp.difference.handler.Dire
 				//设置默认的查询条件.
 				bill.SetPara("IsSearchKey", 1);
 				bill.SetPara("DTSearchWay", 0);
-
 				bill.Update();
 				bill.CheckEnityTypeAttrsFor_Bill();
 			}
 
 
 				///#region 如果是实体 EnityNoName .
-			if (mymd.getHisEntityType() == EntityType.FrmDict.getValue())
+			if (mymd.getEntityType() == EntityType.FrmDict)
 			{
 				FrmDict entityDict = new FrmDict(mymd.getNo());
 				entityDict.setBillNoFormat("3"); //编码格式.001,002,003.
@@ -558,7 +557,22 @@ public class WF_Admin_FoolFormDesigner_ImpExp extends bp.difference.handler.Dire
 				entityDict.setEntityType(EntityType.FrmDict);
 
 				entityDict.Update();
-				entityDict.CheckEnityTypeAttrsFor_EntityNoName();
+				entityDict.CheckEnityTypeAttrsFor_Dict();
+			}
+			if (mymd.getEntityType() == EntityType.FrmEntityNoName)
+			{
+				FrmEntityNoName entity = new FrmEntityNoName(mymd.getNo());
+				entity.setBillNoFormat("4"); //编码格式.001,002,003.
+				entity.setBtnNewModel(0);
+
+				//设置默认的查询条件.
+				entity.SetPara("IsSearchKey", 1);
+				entity.SetPara("DTSearchWay", 0);
+
+				entity.setEntityType(EntityType.FrmEntityNoName);
+
+				entity.Update();
+				entity.CheckEnityTypeAttrsFor_EntityNoName();
 			}
 			SystemConfig.DoClearCache();
 			return "执行成功.";
@@ -618,7 +632,22 @@ public class WF_Admin_FoolFormDesigner_ImpExp extends bp.difference.handler.Dire
 					entityDict.setEntityType(EntityType.FrmDict);
 
 					entityDict.Update();
-					entityDict.CheckEnityTypeAttrsFor_EntityNoName();
+					entityDict.CheckEnityTypeAttrsFor_Dict();
+				}
+				if (mymd.getEntityType() == EntityType.FrmEntityNoName)
+				{
+					FrmEntityNoName entity = new FrmEntityNoName(mymd.getNo());
+					entity.setBillNoFormat("4"); //编码格式.001,002,003.
+					entity.setBtnNewModel(0);
+
+					//设置默认的查询条件.
+					entity.SetPara("IsSearchKey", 1);
+					entity.SetPara("DTSearchWay", 0);
+
+					entity.setEntityType(EntityType.FrmEntityNoName);
+
+					entity.Update();
+					entity.CheckEnityTypeAttrsFor_EntityNoName();
 				}
 				SystemConfig.DoClearCache();
 				return "执行成功.";
@@ -630,11 +659,11 @@ public class WF_Admin_FoolFormDesigner_ImpExp extends bp.difference.handler.Dire
 		}
 	}
 
-	/** 
+	/**
 	 从流程上copy表单
 	 @徐彪来调用.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Imp_CopyFromFlow() throws Exception {
 		String ndfrm = "ND" + Integer.parseInt(this.getFlowNo()) + "01";
@@ -663,16 +692,16 @@ public class WF_Admin_FoolFormDesigner_ImpExp extends bp.difference.handler.Dire
 		return this.getEnsName() + "的属性导入[" + this.getFrmID() + "]成功.";
 	}
 
-	/** 
+	/**
 	 从表单库导入
 	 从节点导入
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Imp_FromsCopyFrm() throws Exception {
 		return Imp_CopyFrm();
 	}
-	 
+
 
 	public final String Imp_CopyFrm(String toFrmID) throws Exception {
 		return Imp_CopyFrm(toFrmID, null);
@@ -720,7 +749,7 @@ public class WF_Admin_FoolFormDesigner_ImpExp extends bp.difference.handler.Dire
 			mymd = new MapData(toFrmID);
 
 			// 如果是节点表单，就要执行一次修复，以免漏掉应该有的系统字段。
-			if (toFrmID.contains("ND") == true)
+			if (toFrmID.startsWith("ND") == true)
 			{
 				String fk_node = toFrmID.replace("ND", "");
 				Node nd = new Node(Integer.parseInt(fk_node));
@@ -779,7 +808,22 @@ public class WF_Admin_FoolFormDesigner_ImpExp extends bp.difference.handler.Dire
 				entityDict.setEntityType(EntityType.FrmDict);
 
 				entityDict.Update();
-				entityDict.CheckEnityTypeAttrsFor_EntityNoName();
+				entityDict.CheckEnityTypeAttrsFor_Dict();
+			}
+			if (mymd.getEntityType() == EntityType.FrmEntityNoName)
+			{
+				FrmEntityNoName entity = new FrmEntityNoName(mymd.getNo());
+				entity.setBillNoFormat("4"); //编码格式.001,002,003.
+				entity.setBtnNewModel(0);
+
+				//设置默认的查询条件.
+				entity.SetPara("IsSearchKey", 1);
+				entity.SetPara("DTSearchWay", 0);
+
+				entity.setEntityType(EntityType.FrmEntityNoName);
+
+				entity.Update();
+				entity.CheckEnityTypeAttrsFor_EntityNoName();
 			}
 			///#endregion
 
@@ -809,10 +853,10 @@ public class WF_Admin_FoolFormDesigner_ImpExp extends bp.difference.handler.Dire
 
 
 		///#region 04.从外部数据源导入
-	/** 
+	/**
 	 选择一个数据源，进入步骤2
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Imp_Src_Step2_Init() throws Exception {
 		SFDBSrc src = new SFDBSrc(this.GetRequestVal("FK_SFDBSrc"));
@@ -823,10 +867,10 @@ public class WF_Admin_FoolFormDesigner_ImpExp extends bp.difference.handler.Dire
 		return bp.tools.FormatToJson.ToJson(dtTables);
 	}
 
-	/** 
+	/**
 	 获取表字段
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Imp_Src_Step2_GetColumns() throws Exception {
 		DataSet ds = new DataSet();

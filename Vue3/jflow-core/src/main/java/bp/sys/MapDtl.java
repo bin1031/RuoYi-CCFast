@@ -771,7 +771,7 @@ public class MapDtl extends EntityNoName
 		map.AddBoolean(MapDtlAttr.IsDelete, true, "是否可以删除行", false, false);
 		map.AddBoolean(MapDtlAttr.IsUpdate, true, "是否可以更新？", false, false);
 		map.AddBoolean(MapDtlAttr.IsBatchUpdate, true, "是否可以批量更新？", false, false);
-
+		map.AddBoolean("IsCopyThisData", false, "是否可以复制行数据？", false, false);
 		map.AddBoolean(MapDtlAttr.IsEnablePass, false, "是否启用通过审核功能?", false, false);
 		map.AddBoolean(MapDtlAttr.IsEnableAthM, false, "是否启用多附件", false, false);
 
@@ -805,7 +805,12 @@ public class MapDtl extends EntityNoName
 		map.AddTBString(MapDtlAttr.LinkTarget, null, "连接目标", true, false, 0, 10, 100);
 		map.AddTBString(MapDtlAttr.LinkUrl, null, "连接URL", true, false, 0, 200, 200, true);
 
-			///#endregion 超链接.
+		map.AddBoolean(MapDtlAttr.IsEnableLink2, false, "是否启用超链接", true, true);
+		map.AddTBString(MapDtlAttr.LinkLabel2, "", "超连接标签", true, false, 0, 50, 100);
+		map.AddTBString(MapDtlAttr.LinkTarget2, null, "连接目标", true, false, 0, 10, 100);
+		map.AddTBString(MapDtlAttr.LinkUrl2, null, "连接URL", true, false, 0, 200, 200, true);
+
+		///#endregion 超链接.
 
 		//SQL过滤表达式.
 		map.AddTBString(MapDtlAttr.FilterSQLExp, null, "过滤SQL表达式", true, false, 0, 70, 20, true);
@@ -1065,6 +1070,7 @@ public class MapDtl extends EntityNoName
 			gf.setLab(this.getName());
 			gf.setIdx(0);
 			gf.Insert(); //插入.
+			this.setGroupField(String.valueOf(gf.getOID()));
 		}
 
 		if (DataType.IsNullOrEmpty(this.getPTable()) == true && this.getNo().contains("ND") == true)

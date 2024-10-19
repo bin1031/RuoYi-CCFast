@@ -153,10 +153,7 @@ public class PubGlo {
                         } else {
                             exp = exp.replace("@" + key, row.get(key).toString());
                         }
-                        ;
                     }
-
-
                 }
 
                 //不包含@则返回SQL语句

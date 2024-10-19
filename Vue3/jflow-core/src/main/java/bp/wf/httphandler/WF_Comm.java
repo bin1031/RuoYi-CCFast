@@ -2,6 +2,8 @@ package bp.wf.httphandler;
 
 import bp.ccbill.FrmBill;
 import bp.da.*;
+import bp.da.DataTableConvertJson;
+import bp.difference.StringHelper;
 import bp.difference.handler.CommonUtils;
 import bp.difference.handler.DirectoryPageBase;
 import bp.en.*;
@@ -10,22 +12,16 @@ import bp.sys.xml.ActiveAttrAttr;
 import bp.sys.xml.ActiveAttrs;
 import bp.sys.xml.EnumInfoXml;
 import bp.sys.xml.SQLList;
-import bp.tools.AuthV3Util;
-import bp.tools.DateUtils;
-import bp.tools.HttpUtil;
-import bp.tools.Json;
+import bp.tools.*;
 import bp.web.GuestUser;
 import bp.web.WebUser;
 import bp.wf.*;
 
 import java.net.URLDecoder;
-import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.security.NoSuchAlgorithmException;
 import java.util.*;
 import java.io.*;
-import java.nio.file.*;
-import java.time.*;
 import java.math.*;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -816,19 +812,23 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		en.RetrieveFromDBSources();
 
 		String methodName = this.GetRequestVal("MethodName");
-
 		String paras = this.GetRequestVal("paras");
 		if(DataType.IsNullOrEmpty(paras)){
 			paras = this.GetRequestVal("Paras");
 		}
-
 		java.lang.Class tp = en.getClass();
 		java.lang.reflect.Method mp = null;
 		for (java.lang.reflect.Method m : tp.getMethods()) {
+			//找出名称和参数个数相同的方法
 			if (m.getName().equals(methodName)==true) {
 				String[] str =new String[0];
 				if (DataType.IsNullOrEmpty(paras) == false) {
-					 str = paras.split("～");
+					//前台传入的参数以 ～  进行分隔，如果以～ 结尾，则必须追加一个空参数（和前端对应）
+					str = paras.split("\\[～\\]");
+					if(paras.endsWith("[～]")){
+						str = Arrays.copyOf(str, str.length + 1);
+						str[str.length - 1] = "";
+					}
 				}
 				Class[] paramTypes =m.getParameterTypes();
 				if(paramTypes.length==str.length){
@@ -843,21 +843,17 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		}
 
 
+
 		//执行该方法.
 		Object[] myparas = new Object[0];
 
 		if (DataType.IsNullOrEmpty(paras) == false)
 		{
-			String[] str = paras.split("～");
+			String[] str = paras.split("\\[～\\]");
 
 
 			int idx = 0;
 			Class[] paramTypes =mp.getParameterTypes();
-
-			if(str.length!=paramTypes.length){
-
-
-		    }
 			myparas = new Object[paramTypes.length];
 
 			for (Class paramInfo : paramTypes)
@@ -1727,6 +1723,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 
 		//获取配置信息
 		EnCfg encfg = new EnCfg();
+		// 如果开启了收藏功能
+//		if(encfg.GetValBooleanByKey("EnableFavorite")) {
+//
+//		}
 		encfg.setNo(this.getEnsName());
 		encfg.RetrieveFromDBSources();
 
@@ -1905,6 +1905,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		//获得关键字.
 		AtPara ap = new AtPara(ur.getVals());
 
+
 		//关键字.
 		String keyWord = ur.getSearchKey();
 		QueryObject qo = new QueryObject(ens);
@@ -2014,53 +2015,54 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 				}
 				int i = 0;
 				String enumKey = ","; //求出枚举值外键.
-				keyWord = keyWord.replace(",", ";").replace(" ", ";");
+				//keyWord = keyWord.replace(",", ";").replace(" ", ";");
 				String[] strVals = keyWord.split("[;]", -1);
-				if (strVals.length > 1)
-				{
-					//判断是否存在SKeWord
-					Attr keyAttr = attrs.GetAttrByKeyOfEn("SKeyWords");
-					if (keyAttr == null)
-					{
-						throw new RuntimeException("err@没有关键字SKeyWords不能按照多关键字查询");
-					}
-					for (String val : strVals)
-					{
-						i++;
-						if (i == 1)
-						{
-							isFirst = false;
-							/* 第一次进来。 */
-							qo.addLeftBracket();
-							if (Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?"))
-							{
-								qo.AddWhere("SKeyWords", " LIKE ", SystemConfig.getAppCenterDBType() == DBType.MySQL ? (" CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + "SKeyWords" + i + ", '%')") : (" '%'+" + SystemConfig.getAppCenterDBVarStr() + "SKeyWords" + i + "+'%'"));
-							}
-							else
-							{
-								qo.AddWhere("SKeyWords", " LIKE ", " '%'||" + SystemConfig.getAppCenterDBVarStr() + "SKeyWords" + i + "|| '%'");
-							}
 
-							qo.getMyParas().Add("SKeyWords" + i, val, false);
-
-							continue;
-						}
-						qo.addAnd();
-
-						if (Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?"))
-						{
-							qo.AddWhere("SKeyWords", " LIKE ", SystemConfig.getAppCenterDBType() == DBType.MySQL ? ("CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + "SKeyWords" + i + ", '%')") : ("'%'+" + SystemConfig.getAppCenterDBVarStr() + "SKeyWords" + i + "+'%'"));
-						}
-						else
-						{
-							qo.AddWhere("SKeyWords", " LIKE ", "'%'||" + SystemConfig.getAppCenterDBVarStr() + "SKeyWords" + i + "|| '%'");
-						}
-
-						qo.getMyParas().Add("SKeyWords" + i, val, false);
-					}
-				}
-				else
-				{
+//				if (strVals.length > 1)
+//				{
+//					//判断是否存在SKeWord
+//					Attr keyAttr = attrs.GetAttrByKeyOfEn("SKeyWords");
+//					if (keyAttr == null)
+//					{
+//						throw new RuntimeException("err@没有关键字SKeyWords不能按照多关键字查询");
+//					}
+//					for (String val : strVals)
+//					{
+//						i++;
+//						if (i == 1)
+//						{
+//							isFirst = false;
+//							/* 第一次进来。 */
+//							qo.addLeftBracket();
+//							if (Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?"))
+//							{
+//								qo.AddWhere("SKeyWords", " LIKE ", SystemConfig.getAppCenterDBType() == DBType.MySQL ? (" CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + "SKeyWords" + i + ", '%')") : (" '%'+" + SystemConfig.getAppCenterDBVarStr() + "SKeyWords" + i + "+'%'"));
+//							}
+//							else
+//							{
+//								qo.AddWhere("SKeyWords", " LIKE ", " '%'||" + SystemConfig.getAppCenterDBVarStr() + "SKeyWords" + i + "|| '%'");
+//							}
+//
+//							qo.getMyParas().Add("SKeyWords" + i, val, false);
+//
+//							continue;
+//						}
+//						qo.addAnd();
+//
+//						if (Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?"))
+//						{
+//							qo.AddWhere("SKeyWords", " LIKE ", SystemConfig.getAppCenterDBType() == DBType.MySQL ? ("CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + "SKeyWords" + i + ", '%')") : ("'%'+" + SystemConfig.getAppCenterDBVarStr() + "SKeyWords" + i + "+'%'"));
+//						}
+//						else
+//						{
+//							qo.AddWhere("SKeyWords", " LIKE ", "'%'||" + SystemConfig.getAppCenterDBVarStr() + "SKeyWords" + i + "|| '%'");
+//						}
+//
+//						qo.getMyParas().Add("SKeyWords" + i, val, false);
+//					}
+//				}
+//				else
+//				{
 					for (Attr attr : map.getAttrs())
 					{
 						switch (attr.getMyFieldType())
@@ -2132,7 +2134,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 						}
 
 					}
-				}
+				//}
 				qo.addRightBracket();
 
 			}
@@ -2943,7 +2945,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			//替换默认值的@的
 			else
 			{
-				if (v.equals("@WebUser.getNo()"))
+				if (v.equals("@WebUser.No"))
 				{
 					mydrMain.setValue(item.getKeyOfEn(), WebUser.getNo());
 				}
@@ -2951,7 +2953,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 				{
 					mydrMain.setValue(item.getKeyOfEn(), WebUser.getName());
 				}
-				else if (v.equals("@WebUser.FK_Dept"))
+				else if (v.equals("@WebUser.FK_Dept")  || v.equals("@WebUser.DeptNo"))
 				{
 					mydrMain.setValue(item.getKeyOfEn(), WebUser.getDeptNo());
 				}
@@ -3956,6 +3958,11 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 	*/
 	public final String DBAccess_RunSQLReturnTable() throws Exception{
 		String sql = this.GetRequestVal("SQL");
+
+        String aesKey = SystemConfig.getIsEncryptionKey();
+        String uriComponent = AesEncodeUtil.decryptAES(sql, aesKey);
+        sql = URLDecoder.decode(uriComponent, StandardCharsets.UTF_8.name());
+
 		//判断是否是标记,没有空格.
 		if (sql.contains(" ") == false)
 			sql = bp.wf.SQLManager.GenerSQLByMark(sql);
@@ -3992,6 +3999,8 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			//获取SQL的字段
 			//获取 from 的位置
 			sql = sql.replace(" ", "");
+			if(sql.startsWith("\n"))
+				sql = sql.replace("\n","");
 			int index = sql.toUpperCase().indexOf("FROM");
 			int indexAs = 0;
 			sql = sql.substring(6, index);
@@ -4022,6 +4031,8 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			//获取SQL的字段
 			//获取 from 的位置
 			sql = sql.replace(" ", "");
+			if(sql.startsWith("\n"))
+				sql = sql.replace("\n","");
 			int index = sql.toUpperCase().indexOf("FROM");
 			int indexAs = 0;
 			sql = sql.substring(6, index);
@@ -4060,7 +4071,6 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 	}
 	/**
 	 通过接口返回JSON数据
-
 	 @return
 	*/
 	public final String RunWebAPIReturnString() throws Exception
@@ -4070,8 +4080,14 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 
 		//设置返回值格式
 		headerMap.put("Content-Type", "application/json");
+
 		//设置token，用于接口校验
-		headerMap.put("Authorization", WebUser.getToken());
+		String token = WebUser.getToken();
+		if (DataType.IsNullOrEmpty(token) == true || token.contains(" "))
+			throw new RuntimeException("err@非法的Token.");
+		if (token.length() <= 6)
+			throw new Exception("err@非法的Token." + token);
+		headerMap.put("Authorization", token);
 
 		String url = this.GetRequestVal("url");
 	   String postData = bp.tools.HttpClientUtil.doPost(url,null, headerMap);
@@ -4121,7 +4137,6 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 	}
 	/**
 	 当前登录人员信息
-
 	 @return
 	*/
 	public final String GuestUser_Init()
@@ -4189,6 +4204,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		ht.put("OrgNo", WebUser.getOrgNo());
 		ht.put("OrgName", WebUser.getOrgName());
 		ht.put("IsFirstLogin", WebUser.getIsFirstLogin());
+		ht.put("Roles", WebUser.getRoles());
 
 		//检查是否是授权状态.
 		if (WebUser.getIsAuthorize() == true)
@@ -5079,6 +5095,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 	///#region 前台SQL转移处理
 	public final String RunSQL_Init() throws Exception {
 		String sql = GetRequestVal("SQL");
+		sql= AesEncodeUtil.decryptAES(sql, "lCCqkL1BfSwt2M@5");
 		String dbSrc = this.GetRequestVal("DBSrc");
 		DataTable dt = null;
 		if (DataType.IsNullOrEmpty(dbSrc) == false && dbSrc.equals("local") == false)
@@ -5105,7 +5122,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		// 添加鉴权相关参数
 		AuthV3Util.addAuthParams(APP_KEY, APP_SECRET, params);
 		// 请求api服务
-		byte[] result = HttpUtil.doPost("https://openapi.youdao.com/api", null, params, "application/json");
+		byte[] result = OkHttpUtil.doPost("https://openapi.youdao.com/api", null, params, "application/json");
 		// 打印返回结果
 		if (result != null) {
 			return new String(result, StandardCharsets.UTF_8);

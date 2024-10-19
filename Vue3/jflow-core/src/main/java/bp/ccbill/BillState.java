@@ -1,11 +1,6 @@
 package bp.ccbill;
 
-import bp.en.*; import bp.en.Map;
-import bp.wf.*;
-import bp.*;
-import java.util.*;
-
-/** 
+/**
  单据状态
 */
 public enum BillState
@@ -13,7 +8,7 @@ public enum BillState
 	/** 
 	 空白
 	*/
-	None(0),
+	Blank(0),
 	/** 
 	 草稿
 	*/
@@ -22,6 +17,14 @@ public enum BillState
 	 编辑中
 	*/
 	Editing(2),
+	/**
+      开始审核
+	 */
+	Checking ( 3),
+	/**
+	 退回中
+	 */
+	ReturnSta(5),
 	/** 
 	 归档
 	*/

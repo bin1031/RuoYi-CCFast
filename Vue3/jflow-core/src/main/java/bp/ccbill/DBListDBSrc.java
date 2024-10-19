@@ -1,8 +1,10 @@
 package bp.ccbill;
 
-import bp.en.*; import bp.en.Map;
+import bp.en.EntityNoName;
 import bp.en.Map;
-import bp.sys.*;
+import bp.en.UAC;
+import bp.sys.MapDataAttr;
+import bp.sys.SFDBSrcs;
 
 /** 
  数据源实体

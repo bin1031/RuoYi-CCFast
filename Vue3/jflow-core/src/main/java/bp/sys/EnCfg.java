@@ -164,6 +164,10 @@ public class EnCfg extends EntityNoName
 		map.AddBoolean("IsEnableRefFunc", false, "是否启用相关功能列?", true, true);
 		map.AddBoolean("IsEnableOpenICON", false, "是否启用打开图标?", true, true);
 
+
+		map.AddDDLSysEnum("PosRefFuncMobile", 0, "(移动端)相关功能显示位置", true, true, "PosRefFuncMobile", "@0=不显示@1=显示底部@2=显示左");
+		map.SetHelperAlert("PosRefFuncMobile", "移动端列表页，相关功能显示的位置?");
+
 		//数据加密存储.
 		map.AddBoolean(EnCfgAttr.IsJM, false, "是否是加密存储?", true, true);
 		map.AddBoolean(EnCfgAttr.IsSelectMore, false, "是否下拉查询条件多选?", true, true);

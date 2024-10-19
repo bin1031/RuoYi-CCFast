@@ -9,7 +9,7 @@ import bp.web.*;
 import bp.wf.*;
 import java.util.*;
 
-/** 
+/**
  选择器
 */
 public class Selector extends Entity
@@ -21,7 +21,7 @@ public class Selector extends Entity
 	{
 		return "NodeID";
 	}
-	/** 
+	/**
 	 选择模式
 	*/
 	public final SelectorModel getSelectorModel() {
@@ -30,7 +30,7 @@ public class Selector extends Entity
 	public final void setSelectorModel(SelectorModel value){
 		this.SetValByKey(SelectorAttr.SelectorModel, value.getValue());
 	}
-	/** 
+	/**
 	 分组数据源
 	*/
 	public final String getSelectorP1() throws Exception {
@@ -41,7 +41,7 @@ public class Selector extends Entity
 	public final void setSelectorP1(String value){
 		this.SetValByKey(SelectorAttr.SelectorP1, value);
 	}
-	/** 
+	/**
 	 实体数据源
 	*/
 	public final String getSelectorP2() throws Exception {
@@ -52,7 +52,7 @@ public class Selector extends Entity
 	public final void setSelectorP2(String value){
 		this.SetValByKey(SelectorAttr.SelectorP2, value);
 	}
-	/** 
+	/**
 	 默认选择数据源
 	*/
 	public final String getSelectorP3() throws Exception {
@@ -63,7 +63,7 @@ public class Selector extends Entity
 	public final void setSelectorP3(String value){
 		this.SetValByKey(SelectorAttr.SelectorP3, value);
 	}
-	/** 
+	/**
 	 强制选择数据源
 	*/
 	public final String getSelectorP4() throws Exception {
@@ -74,7 +74,7 @@ public class Selector extends Entity
 	public final void setSelectorP4(String value){
 		this.SetValByKey(SelectorAttr.SelectorP3, value);
 	}
-	/** 
+	/**
 	 是否自动装载上一笔加载的数据
 	*/
 	public final boolean getItIsAutoLoadEmps()  {
@@ -83,7 +83,7 @@ public class Selector extends Entity
 	public final void setItIsAutoLoadEmps(boolean value){
 		this.SetValByKey(SelectorAttr.IsAutoLoadEmps, value);
 	}
-	/** 
+	/**
 	 是否单选？
 	*/
 	public final boolean getItIsSimpleSelector()  {
@@ -92,7 +92,7 @@ public class Selector extends Entity
 	public final void setItIsSimpleSelector(boolean value){
 		this.SetValByKey(SelectorAttr.IsSimpleSelector, value);
 	}
-	/** 
+	/**
 	 是否启用部门搜索范围限定
 	*/
 	public final boolean getItIsEnableDeptRange()  {
@@ -101,7 +101,7 @@ public class Selector extends Entity
 	public final void setItIsEnableDeptRange(boolean value){
 		this.SetValByKey(SelectorAttr.IsEnableDeptRange, value);
 	}
-	/** 
+	/**
 	 是否启用角色搜索范围限定
 	*/
 	public final boolean getItIsEnableStaRange()  {
@@ -110,7 +110,7 @@ public class Selector extends Entity
 	public final void setItIsEnableStaRange(boolean value){
 		this.SetValByKey(SelectorAttr.IsEnableStaRange, value);
 	}
-	/** 
+	/**
 	 节点ID
 	*/
 	public final int getNodeID()  {
@@ -119,7 +119,7 @@ public class Selector extends Entity
 	public final void setNodeID(int value){
 		this.SetValByKey(SelectorAttr.NodeID, value);
 	}
-	/** 
+	/**
 	 UI界面上的访问控制
 	*/
 	@Override
@@ -143,22 +143,22 @@ public class Selector extends Entity
 
 
 		///#region 构造方法
-	/** 
+	/**
 	 接受人选择器
 	*/
 	public Selector()
 	{
 	}
-	/** 
+	/**
 	 接受人选择器
-	 
+
 	 @param nodeid
 	*/
 	public Selector(int nodeid) throws Exception {
 		this.setNodeID(nodeid);
 		this.Retrieve();
 	}
-	/** 
+	/**
 	 重写基类方法
 	*/
 	@Override
@@ -209,7 +209,8 @@ public class Selector extends Entity
 		map.getAttrsOfOneVSM().AddGroupListModel(new bp.wf.template.NodeStations(), new Stations(), bp.wf.template.NodeStationAttr.FK_Node, bp.wf.template.NodeStationAttr.FK_Station, "绑定角色(树)", StationAttr.FK_StationType, "Name", "No");
 
 		//节点绑定部门. 节点绑定部门.
-		map.getAttrsOfOneVSM().AddBranches(new bp.wf.template.NodeDepts(), new Depts(), bp.wf.template.NodeDeptAttr.FK_Node, bp.wf.template.NodeDeptAttr.FK_Dept, "绑定部门", EmpAttr.Name, EmpAttr.No, "@WebUser.FK_Dept", null);
+		//map.getAttrsOfOneVSM().AddBranches(new bp.wf.template.NodeDepts(), new Depts(), bp.wf.template.NodeDeptAttr.FK_Node, bp.wf.template.NodeDeptAttr.FK_Dept, "绑定部门", EmpAttr.Name, EmpAttr.No, "@WebUser.FK_Dept", null);
+		map.getAttrsOfOneVSM().AddBranches(new bp.wf.template.NodeDepts(), new Depts(), bp.wf.template.NodeDeptAttr.FK_Node, bp.wf.template.NodeDeptAttr.FK_Dept, "绑定部门", EmpAttr.Name, EmpAttr.No, "@WebUser.DeptNo");
 
 		//节点绑定人员. 使用树杆与叶子的模式绑定.
 		map.getAttrsOfOneVSM().AddBranchesAndLeaf(new bp.wf.template.NodeEmps(), new Emps(), bp.wf.template.NodeEmpAttr.FK_Node, bp.wf.template.NodeEmpAttr.FK_Emp, "绑定接受人", EmpAttr.FK_Dept, EmpAttr.Name, EmpAttr.No, "@WebUser.FK_Dept", null);
@@ -223,10 +224,10 @@ public class Selector extends Entity
 
 		///#endregion
 
-	/** 
+	/**
 	 产生数据.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final DataSet GenerDataSet(int nodeid, Entity en) throws Exception {
 		DataSet ds = null;
@@ -313,10 +314,10 @@ public class Selector extends Entity
 
 		return ds;
 	}
-	/** 
+	/**
 	 通用
-	 
-	 @return 
+
+	 @return
 	*/
 	private DataSet ByGenerUserSelecter()
 	{
@@ -345,12 +346,12 @@ public class Selector extends Entity
 
 		return ds;
 	}
-	/** 
+	/**
 	 按照模版
-	 
+
 	 @param nodeID 节点ID
 	 @param en
-	 @return 
+	 @return
 	*/
 	private DataSet SQLTemplate(int nodeID, Entity en) throws Exception {
 		//设置他的模版.
@@ -362,9 +363,9 @@ public class Selector extends Entity
 		return BySQL(nodeID, en);
 	}
 
-	/** 
+	/**
 	 按照SQL计算.
-	 
+
 	 @param nodeID 节点ID
 	 @return 返回值
 	*/
@@ -461,7 +462,7 @@ public class Selector extends Entity
 			sqlDB = sqlDB.replace("@WebUser.No", WebUser.getNo());
 			sqlDB = sqlDB.replace("@WebUser.Name", WebUser.getName());
 			sqlDB = sqlDB.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
-
+			sqlDB = sqlDB.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 			sqlDB = sqlDB.replace("@WorkID", en.GetValStringByKey("OID"));
 			sqlDB = sqlDB.replace("@OID", en.GetValStringByKey("OID"));
 
@@ -493,9 +494,9 @@ public class Selector extends Entity
 		return ds;
 	}
 
-	/** 
+	/**
 	 按照部门获取部门人员树.
-	 
+
 	 @param nodeID 节点ID
 	 @return 返回数据源dataset
 	*/
@@ -540,9 +541,9 @@ public class Selector extends Entity
 		dtEmp.setTableName("Emps");
 		return ds;
 	}
-	/** 
+	/**
 	 按照Emp获取部门人员树.
-	 
+
 	 @param nodeID 节点ID
 	 @return 返回数据源dataset
 	*/
@@ -566,7 +567,7 @@ public class Selector extends Entity
 		ds.Tables.add(dtEmp);
 		return ds;
 	}
-	/** 
+	/**
 	 按照Emp获取部门人员树.
 	 @return 返回数据源dataset
 	*/
@@ -590,12 +591,12 @@ public class Selector extends Entity
 		ds.Tables.add(dtEmp);
 		return ds;
 	}
-	/** 
-	 
-	 
+	/**
+
+
 	 @param nodeID
 	 @param en
-	 @return 
+	 @return
 	*/
 	private DataSet AccepterOfDeptStationOfCurrentOper(int nodeID, Entity en) throws Exception {
 		// 定义数据容器.
@@ -607,7 +608,7 @@ public class Selector extends Entity
 		DataTable dt = DBAccess.RunSQLReturnTable(sql);
 
 		//人员.
-		if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.Oracle || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+		if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.DM || bp.difference.SystemConfig.getAppCenterDBType() == DBType.Oracle || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR6  || bp.difference.SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
 			sql = "SELECT * FROM (SELECT distinct a.No,a.Name, a.FK_Dept FROM Port_Emp a,  WF_NodeStation b, Port_DeptEmpStation c WHERE a.No=c.FK_Emp AND B.FK_Station=C.FK_Station AND C.FK_Dept='" + WebUser.getDeptNo() + "' AND b.FK_Node=" + nodeID + ")  ORDER BY A.Idx ";
 		}
@@ -649,11 +650,11 @@ public class Selector extends Entity
 		}
 		return ds;
 	}
-	/** 
-	 部门于角色的交集 @zkr. 
-	 
+	/**
+	 部门于角色的交集 @zkr.
+
 	 @param nodeID
-	 @return 
+	 @return
 	*/
 	private DataSet DeptAndStation(int nodeID)
 	{
@@ -676,12 +677,12 @@ public class Selector extends Entity
 		return ds;
 	}
 
-	/** 
+	/**
 	 按用户组计算
-	 
+
 	 @param nodeID
 	 @param en
-	 @return 
+	 @return
 	*/
 	private DataSet ByTeam(int nodeID, Entity en, SelectorModel sm) throws Exception {
 		// 定义数据容器.
@@ -708,7 +709,7 @@ public class Selector extends Entity
 		ds.Tables.add(dt);
 
 		//人员.
-		if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.Oracle || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || bp.difference.SystemConfig.getAppCenterDBType() == DBType.HGDB || DBAccess.getAppCenterDBType() == DBType.UX)
+		if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.DM ||bp.difference.SystemConfig.getAppCenterDBType() == DBType.Oracle || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || bp.difference.SystemConfig.getAppCenterDBType() == DBType.HGDB || DBAccess.getAppCenterDBType() == DBType.UX  || bp.difference.SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
 			if (sm == SelectorModel.TeamDeptOnly)
 			{
@@ -760,7 +761,7 @@ public class Selector extends Entity
 		ds.Tables.add(dt);
 
 		//人员.
-		if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.Oracle || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || bp.difference.SystemConfig.getAppCenterDBType() == DBType.HGDB || DBAccess.getAppCenterDBType() == DBType.UX)
+		if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.DM ||bp.difference.SystemConfig.getAppCenterDBType() == DBType.Oracle || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || bp.difference.SystemConfig.getAppCenterDBType() == DBType.HGDB || DBAccess.getAppCenterDBType() == DBType.UX  || bp.difference.SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
 			if (DBAccess.IsExitsTableCol("Port_Emp", "Idx") == true)
 			{
@@ -790,7 +791,7 @@ public class Selector extends Entity
 		//如果按照上一个节点的操作员身份计算.
 		if (ShenFenModel == 0)
 		{
-			return ByStationAI(en, WebUser.getDeptNo(), WebUser.getNo());
+			return ByStationAI(en, WebUser.getDeptNo(), WebUser.getNo(),nd);
 		}
 
 		//如果按照指定节点的操作员身份计算.
@@ -820,7 +821,7 @@ public class Selector extends Entity
 				deptNo = dt.Rows.get(0).getValue(1).toString();
 			}
 
-			return ByStationAI(en, deptNo, empNo);
+			return ByStationAI(en, deptNo, empNo,nd);
 		}
 
 		//如果按指定字段的身份计算.
@@ -828,13 +829,60 @@ public class Selector extends Entity
 		{
 			String empNo = nd.GetParaString("ShenFenVal");
 			Emp emp = new Emp(empNo);
-			return ByStationAI(en, emp.getDeptNo(), emp.getNo());
+			return ByStationAI(en, emp.getDeptNo(), emp.getNo(),nd);
 		}
 
 		throw new RuntimeException("err@没有判断的身份模式." + ShenFenModel);
 	}
 
-	private DataSet ByStationAI(Entity en, String deptNo, String userID) throws Exception {
+	private DataSet ByStationAI(Entity en, String deptNo, String userID, Node nd) throws Exception {
+		///#region 按角色智能计算, 切片模式. 需要对每个角色都要找到接受人，然后把这些接受人累加起来.
+		if (nd.getDeliveryStationReqEmpsWay() == 1 || nd.getDeliveryStationReqEmpsWay() == 2)
+		{
+			DataSet ds = new DataSet();
+			DataTable dt = new DataTable();
+			dt.Columns.Add("No");
+			dt.Columns.Add("Name");
+			dt.TableName="Depts";
+
+			DataTable edt = new DataTable();
+			edt.TableName="Emps";
+			edt.Columns.Add("No");
+			edt.Columns.Add("Name");
+			edt.Columns.Add("FK_Dept");
+			DataTable staDT = DBAccess.RunSQLReturnTable("SELECT FK_Station From WF_NodeStation WHERE FK_Node="+nd.getNodeID());
+			String stas="";
+			for(DataRow dr : staDT.Rows){
+				stas+=dr.getValue(0)+",";
+			}
+			String[] temps = stas.split("[,]", -1);
+			for (String str : temps)
+			{
+				if(DataType.IsNullOrEmpty(str))
+					continue;
+				//求一个角色下的人员.
+				DataTable mydt1 = FindWorker_GetEmpsByDeptAI(str, deptNo,dt);
+
+				//如果是严谨模式.
+				if (nd.getDeliveryStationReqEmpsWay() == 1 && mydt1.Rows.size() == 0)
+				{
+					Station st = new Station(str);
+					throw new RuntimeException("@角色[" + st.getName() +"]下，没有找到人不能发送下去，请检查组织结构是否完整。");
+				}
+				//累加.
+				for (DataRow dr : mydt1.Rows)
+				{
+					DataRow mydr = edt.NewRow();
+					mydr.setValue(0, dr.getValue(0).toString());
+					mydr.setValue(1, dr.getValue(1).toString());
+					mydr.setValue(2, dr.getValue(2).toString());
+					edt.Rows.add(mydr);
+				}
+			}
+			ds.Tables.add(dt);
+			ds.Tables.add(edt);
+			return ds;
+		}
 		//第一次计算.
 		DataSet ds = ByStationAI_Ext(en, deptNo, userID);
 
@@ -883,25 +931,13 @@ public class Selector extends Entity
 
 		return ds;
 
-		////如果人员为空.
-		//while (ds.Tables[1].Rows.size() == 0)
-		//{
-		//    GPM.Dept mydept = new GPM.Dept(deptNo);
-
-		//    //首先扫描平级部门.
-		//    bp.port.Depts depts = new GPM.Depts();
-		//    depts.Retrieve(bp.port.DeptAttr.ParentNo, mydept.getParentNo());
-		//    bp.port.Dept dept = new bp.port.Dept(WebUser.getDeptNo());
-		//    ds = ByStationAI_Ext(nodeID, en, dept.ParentNo, bp.web.WebUser.getNo());
-		//}
-		//return ds;
 	}
-	/** 
+	/**
 	 指定部门下的，角色人员的数据。
 	 @param en
 	 @param deptNo
 	 @param userNo
-	 @return 
+	 @return
 	*/
 	private DataSet ByStationAI_Ext(Entity en, String deptNo, String userNo) throws Exception {
 		// 定义数据容器.
@@ -927,9 +963,106 @@ public class Selector extends Entity
 		ds.Tables.add(dtEmp);
 		return ds;
 	}
-	/** 
+	private  DataTable FindWorker_GetEmpsByDeptAI(String stas, String deptNo,DataTable dtt) throws Exception {
+		DataTable dt = FindWorker_GetEmpsByStationsAndDepts(stas, deptNo);
+		if (dt.Rows.size() == 0)
+		{
+			//本部门的父级.
+			Dept deptMy = new Dept(deptNo);
+			dt = FindWorker_GetEmpsByStationsAndDepts(stas, deptMy.getParentNo());
+
+			//本级部门的祖父级,不在向上判断了.
+			if (dt.Rows.size() == 0 && deptMy.getParentNo().equals("0") == false)
+			{
+				Dept deptParent = new Dept(deptMy.getParentNo());
+				dt = FindWorker_GetEmpsByStationsAndDepts(stas, deptParent.getParentNo());
+				if (dt.Rows.size() != 0){
+					DataRow dr = dtt.NewRow();
+					Dept dept = new Dept(deptParent.getParentNo());
+					dr.setValue("No",dept.getNo());
+					dr.setValue("Name",dept.getName());
+					dtt.Rows.add(dr);
+				}
+			}else{
+				DataRow dr = dtt.NewRow();
+				Dept dept = new Dept(deptMy.getParentNo());
+				dr.setValue("No",dept.getNo());
+				dr.setValue("Name",dept.getName());
+				dtt.Rows.add(dr);
+			}
+
+			//扫描评级部门.
+			/*if (dt.Rows.size() == 0)
+			{
+				String deptNos = "";
+				Depts depts = new Depts();
+				depts.Retrieve(DeptAttr.ParentNo, deptMy.getParentNo());
+				for (Dept mydept : depts.ToJavaList())
+					deptNos += "," + mydept.getNo();
+
+				dt = FindWorker_GetEmpsByStationsAndDepts(stas, deptNos);
+			}*/
+			return dt;
+		}
+		DataRow dr = dtt.NewRow();
+		Dept dept = new Dept(deptNo);
+		dr.setValue("No",dept.getNo());
+		dr.setValue("Name",dept.getName());
+		dtt.Rows.add(dr);
+		return dt;
+	}
+
+
+	/**
+	 获取部门与角色的交集.
+
+	 @param stas 角色集合s
+	 @param depts 部门集合s
+	 @return
+	 */
+	private  DataTable FindWorker_GetEmpsByStationsAndDepts(String stas, String depts)
+	{
+		String sqlEnd = "";
+		if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
+			sqlEnd = " AND OrgNo='" + bp.web.WebUser.getOrgNo() + "'";
+
+		//是单个的.
+		if (stas.contains(",") == false && depts.contains(",") == false)
+		{
+			String sql1 = "SELECT B.No AS No,B.Name AS Name,A.FK_Dept FROM Port_DeptEmpStation A,Port_Emp B WHERE A.FK_Emp=B.No AND A.FK_Station='" + stas + "' AND A.FK_Dept='" + depts + "' "; // + sqlEnd;
+			return DBAccess.RunSQLReturnTable(sql1);
+		}
+
+		//处理合法的 in 字段.
+		if (stas.contains("'") == false)
+		{
+			String[] temps = stas.split("[,]",-1);
+			String mystrs = "";
+			for (String temp : temps)
+				mystrs += ",'" + temp + "'";
+
+			mystrs = mystrs.substring(1);
+			stas = mystrs;
+		}
+
+		//处理合法的in 字段.
+		if (depts.contains("'") == false)
+		{
+			String[] temps = depts.split("[,]",-1);
+			String mystrs = "";
+			for (String temp : temps)
+				mystrs += ",'" + temp + "'";
+
+			mystrs = mystrs.substring(1);
+			depts = mystrs;
+		}
+
+		String sql = "SELECT B.No AS No,B.Name AS Name,A.FK_Dept FROM Port_DeptEmpStation A, Port_Emp B WHERE A.FK_Emp AND B.No AND A.FK_Station IN(" + stas + ") AND A.FK_Dept IN (" + depts + ") "; // + sqlEnd;
+		return DBAccess.RunSQLReturnTable(sql);
+	}
+	/**
 	 按照Station获取部门人员树.
-	 
+
 	 @param nodeID 节点ID
 	 @return 返回数据源dataset
 	*/
@@ -950,7 +1083,7 @@ public class Selector extends Entity
 			ds.Tables.add(dt);
 
 			//人员.
-			if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.Oracle || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || bp.difference.SystemConfig.getAppCenterDBType() == DBType.HGDB || DBAccess.getAppCenterDBType() == DBType.UX)
+			if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.DM ||bp.difference.SystemConfig.getAppCenterDBType() == DBType.Oracle || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || bp.difference.SystemConfig.getAppCenterDBType() == DBType.HGDB || DBAccess.getAppCenterDBType() == DBType.UX  || bp.difference.SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 			{
 				if (DBAccess.IsExitsTableCol("Port_Emp", "Idx") == true)
 				{
@@ -980,7 +1113,7 @@ public class Selector extends Entity
 		ds.Tables.add(dt);
 
 		//人员.
-		if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.Oracle || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || bp.difference.SystemConfig.getAppCenterDBType() == DBType.HGDB || DBAccess.getAppCenterDBType() == DBType.UX)
+		if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.DM ||bp.difference.SystemConfig.getAppCenterDBType() == DBType.Oracle || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || bp.difference.SystemConfig.getAppCenterDBType() == DBType.HGDB || DBAccess.getAppCenterDBType() == DBType.UX  || bp.difference.SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
 			if (DBAccess.IsExitsTableCol("Port_Emp", "Idx") == true)
 			{
@@ -1023,7 +1156,7 @@ public class Selector extends Entity
 		if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 		{
 			//获取系统编号
-			//String systemNo = BP.DA.DBAccess.RunSQLReturnStringIsNull("select No from port_domain where No=(select domain from port_org where No=(select orgNo from port_emp where No='" + WebUser.getNo() + "'))", "");
+			//String systemNo = BP.DA.DBAccess.RunSQLReturnStringIsNull("select No from port_domainExt where No=(select domainExt from port_org where No=(select orgNo from port_emp where No='" + WebUser.getNo() + "'))", "");
 			//headerMap.Add("systemNo", systemNo);
 			//headerMap.Add("orgNo", WebUser.getOrgNo());
 		}
@@ -1036,7 +1169,12 @@ public class Selector extends Entity
 
 		//加入token
 		headerMap.put("Content-Type", "application/json");
-		headerMap.put("Authorization", WebUser.getToken());
+		String token = WebUser.getToken();
+		if (DataType.IsNullOrEmpty(token) == true || token.contains(" "))
+			throw new RuntimeException("err@非法的Token.");
+		if (token.length() <= 6)
+			throw new Exception("err@非法的Token." + token);
+		headerMap.put("Authorization", token);
 
 
 

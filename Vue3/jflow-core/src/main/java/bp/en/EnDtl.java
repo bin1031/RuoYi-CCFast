@@ -2,11 +2,14 @@ package bp.en;
 
 import bp.da.*;
 
+import java.io.Serializable;
+
 /**
  EnDtl 的摘要说明。
  */
-public class EnDtl
+public class EnDtl  implements Serializable
 {
+	private static final long serialVersionUID = 1L;
 	/**
 	 明细
 	 */

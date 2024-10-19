@@ -143,6 +143,7 @@ public class ShiftWork
 			{
 				pm.DoSendMessage(nd, nd.getHisWork(), null, null, null, emp.getUserID());
 			}
+
 			if(gwf.getWFState()!=WFState.Runing)
 				gwf.SetPara("WFState",gwf.getWFState().getValue());
 			gwf.setWFState(WFState.Shift);
@@ -167,13 +168,17 @@ public class ShiftWork
 		gwl.Insert();
 		if(gwf.getWFState()!=WFState.Runing)
 			gwf.SetPara("WFState",gwf.getWFState().getValue());
+		if(nd.getItIsStartNode() == true){
+			gwf.setStarter(emp.getUserID());
+			gwf.setStarterName(emp.getName());
+		}
 		gwf.setWFState(WFState.Shift);
-		gwf.setTodoEmpsNum(1);
+		//gwf.setTodoEmpsNum(1);
 		gwf.setTodoEmps(gwf.getTodoEmps().replace(femp.getUserID()+","+femp.getName()+";","")+ emp.getUserID() + "," + emp.getName() + ";");
 		gwf.Update();
 
 		//记录日志.
-		Glo.AddToTrack(ActionType.Shift, nd.getFlowNo(), workID, gwf.getFID(), nd.getNodeID(), nd.getName(), femp.getNo(), femp.getName(), nd.getNodeID(), nd.getName(), toEmp, emp.getName(), msg, null);
+		Glo.AddToTrack(ActionType.Shift, nd.getFlowNo(), workID, gwf.getFID(), nd.getNodeID(), nd.getName(), femp.getUserID(), femp.getName(), nd.getNodeID(), nd.getName(), toEmp, emp.getName(), msg, null);
 
 		String inf1o = "@工作移交成功。@您已经成功的把工作移交给：" + emp.getUserID() + " , " + emp.getName();
 		//移交后事件

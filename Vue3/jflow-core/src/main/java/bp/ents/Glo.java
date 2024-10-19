@@ -1,12 +1,12 @@
 package bp.ents;
 
 import bp.da.*;
-import bp.en.*; import bp.en.Map;
+import bp.en.*;
+import bp.en.Map;
 import bp.sys.*;
 import bp.tools.StringUtils;
-import net.sf.json.JSONObject;
+import com.alibaba.fastjson2.JSONObject;
 
-import java.sql.Array;
 
 public class Glo
 {
@@ -19,12 +19,12 @@ public class Glo
 	{
 		return Cache.IsExitMapTS(classID);
 	}
-	public static void SetMap(String classID, String mapData) throws Exception {
+	public static Map SetMap(String classID, String mapData) throws Exception {
 		if (mapData == null)
 		{
 			throw new RuntimeException("err@classID=[" + classID + "]的mapData不能为空.");
 		}
-		JSONObject json = JSONObject.fromObject(mapData);
+		JSONObject json = JSONObject.parseObject(mapData);
 
 		Map myMap = new Map();
 
@@ -38,7 +38,7 @@ public class Glo
 		{
 			myMap.ParaFields = null; //参数字段.
 		}
-
+		myMap.FJSavePath = json.get("FJSavePath").toString();
 			///#endregion 主表信息.
 
 
@@ -99,6 +99,15 @@ public class Glo
 		//数值类型的范围.
 		myMap.SearchFieldsOfNum = json.get("SearchFieldsOfNum").toString();
 
+		//字段查询条件
+		String fields = json.get("searchFields").toString();
+		DataTable dt = bp.tools.Json.ToDataTable(fields);
+		String searchFields="";
+		for (DataRow dr : dt.Rows)
+		{
+			searchFields+="@"+dr.getValue("label").toString()+"="+dr.getValue("searchKey").toString();
+		}
+		myMap.SearchFields=searchFields;
 		//查询条件 - 枚举外键的集合.
 		String ass = json.get("searchFKEnums").toString();
 		DataTable dtAss = bp.tools.Json.ToDataTable(ass);
@@ -141,7 +150,7 @@ public class Glo
 			}
 		}
 
-		Cache.SetMapTS(classID, myMap);
+		return myMap;
 
 		//移除该en的缓存
 //		Cache.ClearSQL(classID);
@@ -157,13 +166,10 @@ public class Glo
 	{
 		if (tsClassID == null)
 			throw new RuntimeException("err@错误：tsClassID 不能为null. ");
-
 		String caseTsClassID = tsClassID;
-
 		Map map = Cache.GetMapTS(caseTsClassID);
 		if (map != null)
 			return map;
-
 		throw new RuntimeException("err@没有找到 " + tsClassID + " 的map。");
 	}
 

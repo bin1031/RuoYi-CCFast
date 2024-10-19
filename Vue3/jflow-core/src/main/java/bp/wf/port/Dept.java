@@ -168,7 +168,7 @@ public class Dept extends EntityNoName
 			bp.en.EntityTree tempVar = fs.DoCreateSubNode(null);
 			FlowSort en = tempVar instanceof FlowSort ? (FlowSort)tempVar : null;
 			en.setName("日常办公类");
-			en.setDomain("");
+			en.setDomainExt("");
 			en.DirectUpdate();
 		}
 

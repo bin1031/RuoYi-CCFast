@@ -28,10 +28,10 @@ public class BasicInfo extends EntityNoName {
         this.SetValByKey(BasicInfoAttr.HCQS, value);
     }
 
-    public final String getISHC()  {
-        return this.GetValStrByKey(BasicInfoAttr.ISHC);
+    public final int getISHC()  {
+        return this.GetValIntByKey(BasicInfoAttr.ISHC);
     }
-    public final void setISHC(String value)  {
+    public final void setISHC(int value)  {
         this.SetValByKey(BasicInfoAttr.ISHC, value);
     }
 
@@ -68,26 +68,51 @@ public class BasicInfo extends EntityNoName {
     public final void setXiangZhenNoT(String value){
         this.SetValByKey(BasicInfoAttr.XiangZhenNoT, value);
     }
-
-    public final String getDeptOfXZ()  {
-        return this.GetValStrByKey(BasicInfoAttr.DeptsOfXZ);
-    }
-    public final void setDeptOfXZ(String value){
-        this.SetValByKey(BasicInfoAttr.DeptsOfXZ, value);
-    }
-
-    public final String getDeptsOfQX()  {
-        return this.GetValStrByKey(BasicInfoAttr.DeptsOfQX);
-    }
-    public final void setDeptsOfQX(String value){
-        this.SetValByKey(BasicInfoAttr.DeptsOfQX, value);
-    }
-
     public final String getSHuoShuSX()  {
         return this.GetValStrByKey(BasicInfoAttr.SHuoShuSX);
     }
     public final void setSHuoShuSX(String value){
         this.SetValByKey(BasicInfoAttr.SHuoShuSX, value);
+    }
+    public final String getJDBH()  {
+        return this.GetValStrByKey(BasicInfoAttr.JDBH);
+    }
+    public final void setJDBH(String value){
+        this.SetValByKey(BasicInfoAttr.JDBH, value);
+    }
+
+    public final String getJDMC()  {
+        return this.GetValStrByKey(BasicInfoAttr.JDMC);
+    }
+    public final void setJDMC(String value){
+        this.SetValByKey(BasicInfoAttr.JDMC, value);
+    }
+
+    public final String getJDMJ()  {
+        return this.GetValStrByKey(BasicInfoAttr.JDMJ);
+    }
+    public final void setJDMJ(String value){
+        this.SetValByKey(BasicInfoAttr.JDMJ, value);
+    }
+    public final String getTXMJ()  {
+        return this.GetValStrByKey(BasicInfoAttr.TXMJ);
+    }
+    public final void setTXMJ(String value){
+        this.SetValByKey(BasicInfoAttr.TXMJ, value);
+    }
+
+    public final String getTBBH()  {
+        return this.GetValStrByKey(BasicInfoAttr.TBBH);
+    }
+    public final void setTBBH(String value){
+        this.SetValByKey(BasicInfoAttr.TBBH, value);
+    }
+
+    public final int getOBJECTID()  {
+        return this.GetValIntByKey(BasicInfoAttr.OBJECTID);
+    }
+    public final void setOBJECTID(int value){
+        this.SetValByKey(BasicInfoAttr.OBJECTID, value);
     }
     public BasicInfo() {
 
@@ -106,11 +131,13 @@ public class BasicInfo extends EntityNoName {
         map.setItIsAutoGenerNo(true);
 
         map.AddTBStringPK(EntityNoAttr.No, null, "图斑编号", true, false, 0, 200, 100);
-        map.AddTBString(BasicInfoAttr.HCQS, null, "核查期数", true, false, 0, 200, 100);
-        map.AddDDLStringEnum(BasicInfoAttr.ISHC, "0", "是否核查", "@0=否@1=是@2=审核中", true);
+        map.AddTBString(BasicInfoAttr.TBBH, null, "图斑编号", true, false, 0, 200, 100);
+        map.AddTBInt(BasicInfoAttr.OBJECTID, 0, "objectid", true, false);
+        map.AddDDLEntities(BasicInfoAttr.HCQS, null, "核查期数", new HeChaQiShus(), true);
+        map.AddDDLSysEnum(BasicInfoAttr.ISHC, 0, "是否核查", true, true, BasicInfoAttr.ISHC, "@0=未核查123@1=已核查");
         //map.AddDDLEntities(BasicInfoAttr.QuXianNo, null, "市县", new QuXians(), true);
        // map.AddDDLStringEnum(BasicInfoAttr.DKSta, "0", "图斑状态", "@0=未提交@1=已提交@2=已审核", true);
-        map.AddDDLStringEnum(BasicInfoAttr.DKSta, "0", "图斑状态", "@0=未提交@1=已提交@2=已审核", true);
+        //map.AddDDLStringEnum(BasicInfoAttr.DKSta, "0", "图斑状态", "@0=未提交@1=已提交@2=已审核", true);
         map.AddTBString(BasicInfoAttr.DKStaT, null, "图斑状态", true, false, 0, 200, 100);
         map.AddTBString(BasicInfoAttr.QuXianNo, null, "市区县", true, false, 0, 200, 100);
         map.AddTBString(BasicInfoAttr.QuXianNoT, null, "市区县名称", true, false, 0, 200, 100);
@@ -125,7 +152,8 @@ public class BasicInfo extends EntityNoName {
         map.AddTBFloat(BasicInfoAttr.TXMJ, 0, "图形面积(亩)", true, false);
         map.AddTBFloat(BasicInfoAttr.JDMJ, 0, "基地面积(亩)", true, false);
         map.AddTBFloat(BasicInfoAttr.ZHMJ, 0, "种植(亩)", true, false);
-        map.AddTBString(BasicInfoAttr.JDMJ, null, "基地名称", true, false, 0, 200, 100);
+        map.AddTBString(BasicInfoAttr.JDMC, null, "基地名称", true, false, 0, 200, 100);
+        map.AddTBString(BasicInfoAttr.JDBH , null, "基地编号", true, false, 0, 200, 100);
         map.AddTBString(BasicInfoAttr.JDFZE, null, "基地负责人", true, false, 0, 200, 100);
         map.AddTBString(BasicInfoAttr.LXFS, null, "联系方式", true, false, 0, 200, 100);
         map.AddTBString(BasicInfoAttr.JDZB, null, "基地坐标", true, false, 0, 200, 100);
@@ -134,8 +162,6 @@ public class BasicInfo extends EntityNoName {
         map.AddTBString(BasicInfoAttr.JYQRJDH, null, "经营权人及电话", true, false, 0, 200, 100);
         map.AddTBString(BasicInfoAttr.ZZRJDH, null, "种植人及电话", true, false, 0, 200, 100);
         map.AddTBFloat(BasicInfoAttr.CLJH, 0, "产量计划", true, false);
-        map.AddTBString(BasicInfoAttr.DeptsOfQX, null, "DeptsOfQX", true, false, 0, 5000, 100);
-        map.AddTBString(BasicInfoAttr.DeptsOfXZ, null, "DeptsOfXZ", true, false, 0, 5000, 100);
         map.AddTBString(BasicInfoAttr.SHuoShuSX, null, "所属市县", true, false, 0, 5000, 100);
 
 

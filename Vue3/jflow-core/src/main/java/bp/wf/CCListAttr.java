@@ -89,9 +89,9 @@ public class CCListAttr extends EntityMyPKAttr
 	*/
 	public static final String InEmpWorks = "InEmpWorks";
 	/** 
-	 domain
+	 domainExt
 	*/
-	public static final String Domain = "Domain";
+	public static final String DomainExt = "DomainExt";
 	/** 
 	 组织编号
 	*/

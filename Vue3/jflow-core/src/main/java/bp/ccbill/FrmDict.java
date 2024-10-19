@@ -10,7 +10,7 @@ import bp.ccbill.template.*;
 import bp.*;
 import java.util.*;
 
-/** 
+/**
  实体表单
 */
 public class FrmDict extends EntityNoName
@@ -31,7 +31,7 @@ public class FrmDict extends EntityNoName
 
 
 		///#region 属性
-	/** 
+	/**
 	 物理表
 	*/
 	public final String getPTable() throws Exception {
@@ -45,7 +45,7 @@ public class FrmDict extends EntityNoName
 	public final void setPTable(String value)  {
 		this.SetValByKey(MapDataAttr.PTable, value);
 	}
-	/** 
+	/**
 	 实体类型：@0=单据@1=编号名称实体@2=树结构实体
 	*/
 	public final EntityType getEntityType() {
@@ -54,7 +54,7 @@ public class FrmDict extends EntityNoName
 	public final void setEntityType(EntityType value)  {
 		this.SetValByKey(FrmDictAttr.EntityType, value.getValue());
 	}
-	/** 
+	/**
 	 表单类型 (0=傻瓜，2=自由 ...)
 	*/
 	public final FrmType getFrmType() {
@@ -63,7 +63,7 @@ public class FrmDict extends EntityNoName
 	public final void setFrmType(FrmType value)  {
 		this.SetValByKey(MapDataAttr.FrmType, value.getValue());
 	}
-	/** 
+	/**
 	 表单树
 	*/
 	public final String getFKFormTree()  {
@@ -72,7 +72,7 @@ public class FrmDict extends EntityNoName
 	public final void setFKFormTree(String value)  {
 		this.SetValByKey(MapDataAttr.FK_FormTree, value);
 	}
-	/** 
+	/**
 	 新建模式 @0=表格模式@1=卡片模式@2=不可用
 	*/
 	public final int getBtnNewModel() {
@@ -81,71 +81,72 @@ public class FrmDict extends EntityNoName
 	public final void setBtnNewModel(int value)  {
 		this.SetValByKey(FrmDictAttr.BtnNewModel, value);
 	}
-	/** 
+	/**
 	 单据格式(流水号4)
 	*/
 	public final String getBillNoFormat() throws Exception {
-		String str = this.GetValStrByKey(FrmDictAttr.BillNoFormat);
+		return "4";
+		/*String str = this.GetValStrByKey(FrmDictAttr.BillNoFormat);
 		if (DataType.IsNullOrEmpty(str) == true)
 		{
 			str = "{LSH4}";
 		}
-		return str;
+		return str;*/
 	}
 	public final void setBillNoFormat(String value)  {
 		this.SetValByKey(FrmDictAttr.BillNoFormat, value);
 	}
-	/** 
+	/**
 	 单据编号生成规则
 	*/
 	public final String getTitleRole() throws Exception {
 		String str = this.GetValStrByKey(FrmDictAttr.TitleRole);
 		if (DataType.IsNullOrEmpty(str) == true)
 		{
-			str = "@WebUser.FK_DeptName @WebUser.Name @RDT";
+			str = "@WebUser.DeptName @WebUser.Name @RDT";
 		}
 		return str;
 	}
 	public final void setTitleRole(String value)  {
 		this.SetValByKey(FrmDictAttr.BillNoFormat, value);
 	}
-	/** 
+	/**
 	 新建标签
 	*/
 	public final String getBtnNewLable()  {
 		return this.GetValStrByKey(FrmDictAttr.BtnNewLable);
 	}
-	/** 
+	/**
 	 删除标签
 	*/
 	public final String getBtnDelLable()  {
 		return this.GetValStrByKey(FrmDictAttr.BtnDelLable);
 	}
-	/** 
+	/**
 	 保存标签
 	*/
 	public final String getBtnSaveLable()  {
 		return this.GetValStrByKey(FrmDictAttr.BtnSaveLable);
 	}
-	/** 
+	/**
 	 提交标签
 	*/
 	public final String getBtnSubmitLable()  {
 		return this.GetValStrByKey(FrmDictAttr.BtnSubmitLable);
 	}
-	/** 
+	/**
 	 查询标签
 	*/
 	public final String getBtnSearchLabel()  {
 		return this.GetValStrByKey(FrmDictAttr.BtnSearchLabel);
 	}
-	/** 
+	/**
 	 数据快照
 	*/
 	public final String getBtnDataVer()  {
 		return this.GetValStrByKey(FrmDictAttr.BtnDataVer);
 	}
-	/** 
+	/**
 	 分组按钮
 	*/
 	public final boolean getBtnGroupEnable() {
@@ -154,7 +155,7 @@ public class FrmDict extends EntityNoName
 	public final String getBtnGroupLabel()  {
 		return this.GetValStrByKey(FrmDictAttr.BtnGroupLabel);
 	}
-	/** 
+	/**
 	 打印HTML按钮
 	*/
 	public final boolean getBtnPrintHtmlEnable() {
@@ -163,7 +164,7 @@ public class FrmDict extends EntityNoName
 	public final String getBtnPrintHtml()  {
 		return this.GetValStrByKey(FrmDictAttr.BtnPrintHtml);
 	}
-	/** 
+	/**
 	 打印PDF按钮
 	*/
 	public final boolean getBtnPrintPDFEnable() {
@@ -172,7 +173,7 @@ public class FrmDict extends EntityNoName
 	public final String getBtnPrintPDF()  {
 		return this.GetValStrByKey(FrmDictAttr.BtnPrintPDF);
 	}
-	/** 
+	/**
 	 打印RTF按钮
 	*/
 	public final boolean getBtnPrintRTFEnable() {
@@ -181,7 +182,7 @@ public class FrmDict extends EntityNoName
 	public final String getBtnPrintRTF()  {
 		return this.GetValStrByKey(FrmDictAttr.BtnPrintRTF);
 	}
-	/** 
+	/**
 	 打印CCWord按钮
 	*/
 	public final boolean getBtnPrintCCWordEnable() {
@@ -190,7 +191,7 @@ public class FrmDict extends EntityNoName
 	public final String getBtnPrintCCWord()  {
 		return this.GetValStrByKey(FrmDictAttr.BtnPrintCCWord);
 	}
-	/** 
+	/**
 	 打印ZIP按钮
 	*/
 	public final boolean getBtnExpZipEnable() {
@@ -205,22 +206,22 @@ public class FrmDict extends EntityNoName
 
 
 		///#region 构造方法
-	/** 
+	/**
 	 实体表单
 	*/
 	public FrmDict()
 	{
 	}
-	/** 
+	/**
 	 实体表单
-	 
+
 	 @param no 映射编号
 	*/
 	public FrmDict(String no) throws Exception
 	{
 		super(no);
 	}
-	/** 
+	/**
 	 EnMap
 	*/
 	@Override
@@ -297,6 +298,7 @@ public class FrmDict extends EntityNoName
 		msg += "\t\n 4. 函数写入到 /DataUser/JSLibData/SearchSelf.js";
 		map.SetHelperAlert("ForamtFunc", msg);
 
+		map.AddTBInt(FrmBillAttr.TableStyle, 0, "表格内容展示类型", false, false);
 			///#endregion 实体表单.
 
 		///#region MyBill - 按钮权限.
@@ -371,8 +373,9 @@ public class FrmDict extends EntityNoName
 		map.AddTBString(FrmDictAttr.Tag0, null, "Tag0", false, false, 0, 500, 20);
 		map.AddTBString(FrmDictAttr.Tag1, null, "Tag1", false, false, 0, 4000, 20);
 		map.AddTBString(FrmDictAttr.Tag2, null, "Tag2", false, false, 0, 500, 20);
+		map.AddTBInt("ShowColModel", 0, "显示列", false, false);
 
-			///#endregion 扩展参数.
+		///#endregion 扩展参数.
 
 
 			///#region 基本功能.
@@ -549,13 +552,13 @@ public class FrmDict extends EntityNoName
 
 		///#endregion
 
-	/** 
+	/**
 	 执行模板复制
-	 
+
 	 @param newFrmID
 	 @param frmName
 	 @param ptable
-	 @return 
+	 @return
 	*/
 	public final String DoCopyTemplate(String newFrmID, String frmName, String ptable) throws Exception {
 		boolean isSetReadonly = true;
@@ -598,9 +601,12 @@ public class FrmDict extends EntityNoName
 	}
 
 	public final void InsertToolbarBtns() throws Exception {
+		//删除已经存在的.
+		DBAccess.RunSQL("DELETE FROM Frm_Collection WHERE FrmID='" + this.getNo() + "'");
+		DBAccess.RunSQL("DELETE FROM Frm_ToolbarBtn WHERE FrmID='" + this.getNo() + "'");
 		//表单的工具栏权限
 		ToolbarBtn btn = new ToolbarBtn();
-		if (this.getEntityType() == EntityType.FrmDict)
+		if (this.getEntityType() == EntityType.FrmDict || this.getEntityType() == EntityType.FrmEntityNoName)
 		{
 			btn.setFrmID(this.getNo());
 			btn.setBtnID("New");
@@ -686,7 +692,7 @@ public class FrmDict extends EntityNoName
 		collection.SetValByKey("Idx", 0);
 		collection.Insert();
 
-		if (this.getEntityType() == EntityType.FrmDict)
+		if (this.getEntityType() == EntityType.FrmDict || this.getEntityType() == EntityType.FrmEntityNoName)
 		{
 			//新建
 			collection = new Collection();
@@ -708,6 +714,7 @@ public class FrmDict extends EntityNoName
 			collection.setMark("Delete");
 			collection.setNo(collection.getFrmID() + "_" + collection.getMethodID());
 			collection.SetValByKey("Idx", 2);
+			collection.SetPara("EnName","TS.CCBill.CollectionDelete");
 			collection.Insert();
 
 			//导入
@@ -754,15 +761,15 @@ public class FrmDict extends EntityNoName
 	protected void afterInsert() throws Exception
 	{
 		InsertToolbarBtns();
-		CheckEnityTypeAttrsFor_EntityNoName();
+		CheckEnityTypeAttrsFor_Dict();
 
 		super.afterInsertUpdateAction();
 	}
 
-	/** 
+	/**
 	 检查enittyNoName类型的实体
 	*/
-	public final void CheckEnityTypeAttrsFor_EntityNoName() throws Exception {
+	public final void CheckEnityTypeAttrsFor_Dict() throws Exception {
 		//取出来全部的属性.
 		MapAttrs attrs = new MapAttrs(this.getNo());
 
@@ -937,13 +944,13 @@ public class FrmDict extends EntityNoName
 			attr.setGroupID(groupID);
 			attr.Insert();
 		}
-		if (attrs.contains(this.getNo() + "_FK_Dept") == false)
+		if (attrs.contains(this.getNo() + "_DeptNo") == false)
 		{
 			/* 创建人部门 */
 			MapAttr attr = new MapAttr();
 			attr.setFrmID( this.getNo());
 			attr.setHisEditType(EditType.UnDel);
-			attr.setKeyOfEn("FK_Dept");
+			attr.setKeyOfEn("_DeptNo");
 			attr.setName("创建人部门");
 			attr.setMyDataType(DataType.AppString);
 			attr.setUIContralType(UIContralType.TB);
@@ -1001,34 +1008,34 @@ public class FrmDict extends EntityNoName
 
 
 		///#region 报表定义
-	/** 
+	/**
 	 选择显示的列
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoRpt_ColsChose() {
 		return "../../CCBill/Admin/ColsChose.htm?FrmID=" + this.getNo();
 	}
-	/** 
+	/**
 	 设置多表头
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoRptMTitle() {
 		return "../../Comm/Sys/MultiTitle.htm?EnsName=" + this.getNo() + "&DoType=Bill";
 	}
-	/** 
+	/**
 	 列的顺序
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoRpt_ColsIdxAndLabel() {
 		return "../../CCBill/Admin/ColsIdxAndLabel.htm?FrmID=" + this.getNo();
 	}
-	/** 
+	/**
 	 查询条件
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoRpt_SearchCond() throws Exception {
 		//  http://localhost:2296/WF/CCBill/Admin/Collection/SearchCond.htm?FrmID=Dict_XueShengTaiZhang&ModuleNo=0d5b6b0b-9051-44cf-b989-7e9d802f01af
@@ -1039,59 +1046,59 @@ public class FrmDict extends EntityNoName
 
 
 		///#region 权限控制.
-	/** 
+	/**
 	 保存权限规则
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoSaveRole() {
 		return "../../CCBill/Admin/BillRole.htm?s=34&FrmID=" + this.getNo() + "&CtrlObj=BtnSave";
 	}
-	/** 
+	/**
 	 数据版本权限规则.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoBtnDataVer() {
 		return "../../CCBill/Admin/DataVerRole.htm?s=34&FrmID=" + this.getNo() + "&CtrlObj=BtnSave";
 	}
 
-	/** 
+	/**
 	 提交权限规则
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoSubmitRole() {
 		return "../../CCBill/Admin/BillRole.htm?s=34&FrmID=" + this.getNo() + "&CtrlObj=BtnSubmit";
 	}
-	/** 
+	/**
 	 新增权限规则
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoCreateRole() {
 		return "../../CCBill/Admin/BillRole.htm?s=34&FrmID=" + this.getNo() + "&CtrlObj=BtnNew";
 	}
-	/** 
+	/**
 	 删除权限规则
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoDeleteRole() {
 		return "../../CCBill/Admin/BillRole.htm?s=34&FrmID=" + this.getNo() + "&CtrlObj=BtnDelete";
 	}
-	/** 
+	/**
 	 查询权限
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoSearchRole() {
 		return "../../CCBill/Admin/BillRole.htm?s=34&FrmID=" + this.getNo() + "&CtrlObj=BtnSearch";
 	}
-	/** 
+	/**
 	 数据查询权限规则
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoSearchDataRole() {
 		return "../../CCBill/Admin/SearchDataRole.htm?s=34&FrmID=" + this.getNo();
@@ -1105,17 +1112,17 @@ public class FrmDict extends EntityNoName
 	public final String DoPageLoadFull() {
 		return "../../Admin/FoolFormDesigner/MapExt/PageLoadFull.htm?s=34&FK_MapData=" + this.getNo() + "&ExtType=PageLoadFull&RefNo=";
 	}
-	/** 
+	/**
 	 表单事件
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoEvent() {
 		return "../../Admin/CCFormDesigner/Action.htm?FK_MapData=" + this.getNo() + "&T=sd&FK_Node=0";
 	}
-	/** 
+	/**
 	 绑定菜单树
-	 
+
 	 @return 返回执行结果.
 	*/
 	public final String DoBindMenu(String menumDirNo, String menuName) throws Exception {
@@ -1144,10 +1151,10 @@ public class FrmDict extends EntityNoName
 
 
 		///#region 方法操作.
-	/** 
+	/**
 	 打开单据
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoOpenBillDict() {
 		return "../../CCBill/SearchDict.htm?FrmID=" + this.getNo() + "&t=" + DataType.getCurrentDateTime();
