@@ -1,0 +1,1 @@
+import{ap as e,aq as n}from"./entry/index-DP0_HBWS-1729348513419.js";import"./vue-DGeTOT5N.js";import"./antd-DTUppLOT.js";const t=Symbol();function c(o){return n(o,t)}function i(){return e(t)}export{c as createModalContext,i as useModalContext};

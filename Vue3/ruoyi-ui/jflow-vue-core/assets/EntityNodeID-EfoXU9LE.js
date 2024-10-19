@@ -1,0 +1,1 @@
+import{aT as o,aU as r}from"./entry/index-DP0_HBWS-1729348513419.js";import"./vue-DGeTOT5N.js";import"./antd-DTUppLOT.js";class a extends o{constructor(t,s){super(t,s)}get PK(){return"NodeID"}get PKVal(){return this.NodeID}get NodeID(){return this.GetValIntByKey("NodeID")}set NodeID(t){this.SetValByKey("NodeID",t)}}class I extends r{}export{I as EntitiesNodeID,a as EntityNodeID};

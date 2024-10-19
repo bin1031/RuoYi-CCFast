@@ -1,0 +1,1 @@
+import{a6 as r}from"./entry/index-DP0_HBWS-1729348513419.js";import{Z as e,_ as t}from"./vue-DGeTOT5N.js";import"./antd-DTUppLOT.js";const n={};function o(c,a){return e(),t("div",null,"开发中")}const f=r(n,[["render",o]]);export{f as default};

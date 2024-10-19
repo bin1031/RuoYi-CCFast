@@ -1,0 +1,1 @@
+import{m as i}from"./entry/index-DP0_HBWS-1729348513419.js";import"./vue-DGeTOT5N.js";import"./antd-DTUppLOT.js";function p(){const{VITE_GLOB_API_URL:o}=i();let t=o;return/^\/.*\/$/.test(t)&&(t=window.location.origin+t),t}export{p as getVstoHost};

@@ -1,0 +1,11 @@
+var k=Object.defineProperty;var R=(o,t,e)=>t in o?k(o,t,{enumerable:!0,configurable:!0,writable:!0,value:e}):o[t]=e;var l=(o,t,e)=>R(o,typeof t!="symbol"?t+"":t,e);var N=(o,t,e)=>new Promise((w,a)=>{var F=r=>{try{i(e.next(r))}catch(s){a(s)}},T=r=>{try{i(e.throw(r))}catch(s){a(s)}},i=r=>r.done?w(r.value):Promise.resolve(r.value).then(F,T);i((e=e.apply(o,t)).next())});import{b3 as P,G as u,l as p,H as y}from"./entry/index-DP0_HBWS-1729348513419.js";import f from"./Dev2Interface-C59JtLUx.js";import{ND101Dtl1s as X}from"./ND101Dtl1-BT2KHrPm.js";import"./vue-DGeTOT5N.js";import"./antd-DTUppLOT.js";import"./EntityOID-C9DlF4yb.js";class M extends P{constructor(){super("GPN_StartFlow001");l(this,"fNam");l(this,"Imp",`
+  #### 帮助
+   - 从其他部门的人员里导入人员，放入本部门中.
+   - 一个人拥有多个部门.
+  `);l(this,"ImpExcel",`
+  #### 帮助
+   - 从excel导入数据.
+   - 按照ccbpm的excel格式要求.
+   - 格式文件位于 . 完善测试该方法.
+
+  `);this.PageTitle="新建项目",this.ForEntityClassID="TS.PM.Prj"}Init(){return N(this,null,function*(){const e=[{No:"0",Name:"房建"},{No:"1",Name:"市政"},{No:"2",Name:"燃气"},{No:"4",Name:"敞口"}];this.AddGroup("A","选择方式"),this.TextBox1_Name("Track0","立项流程-当轨道",this.HelpUn,"项目名称","我的项目-当轨道","请输入您的项目名称"),this.TextBox1_Name("Track1","立项流程-当非轨道",this.HelpUn,"项目名称","我的项目-当非轨道","请输入您的项目名称"),this.SelectItemsByList("Track1.Track2","项目类型",this.Imp,!1,JSON.stringify(e))})}GenerSorts(){return N(this,null,function*(){return Promise.resolve([])})}Save_TextBox_X(e,w,a,F,T){return N(this,null,function*(){const r=yield new y("BP.App.NetCore.GZSZ.GZ_CommTS").DoMethodReturnJson("GetFuWuRY"),s=r.split(",")[0],c=r.split(",")[1];if(e=="Track0"){const n=yield f.Node_CreateBlank("001"),h="/#/WF/MyFlow?FlowNo=001&PrjName="+a+"&WorkID="+n+"&XMLX=3&ShouRuZiXiangMuLeiXi=1&FuZeRen="+s+"&FuZeRenT="+c;return new u(p.OpenUrlByDrawer90,h,"流程")}else if(e=="Track1")this.fNam=a;else if(e=="Track1.Track2"){const n=yield f.Node_CreateBlank("001");if(yield new X().Retrieve("RefPK",n),a=="4"){const m="/#/WF/MyFlow?FlowNo=001&PrjName="+this.fNam+"&WorkID="+n+"&XMLX="+a+"&ShouRuZiXiangMuLeiXi=2&FuZeRen="+s+"&FuZeRenT="+c;return new u(p.OpenUrlByDrawer90,m,"流程")}else{const m="/#/WF/MyFlow?FlowNo=001&PrjName="+this.fNam+"&WorkID="+n+"&XMLX="+a+"&ShouRuZiXiangMuLeiXi=0&FuZeRen="+s+"&FuZeRenT="+c;return new u(p.OpenUrlByDrawer90,m,"流程")}}})}}export{M as GPN_StartFlow001};

@@ -1,1 +1,0 @@
-var i=(o,r,c)=>new Promise((e,l)=>{var n=t=>{try{a(c.next(t))}catch(s){l(s)}},k=t=>{try{a(c.throw(t))}catch(s){l(s)}},a=t=>t.done?e(t.value):Promise.resolve(t.value).then(n,k);a((c=c.apply(o,r)).next())});class y{constructor(){}static TableTopBtnClick(r,c,e,l,n){return i(this,null,function*(){})}}export{y as FrmDtlBtnClick};

@@ -1,0 +1,1 @@
+import{useDesignerTheme as e}from"./form-BDuC2mcV.js";import"./vue-DGeTOT5N.js";const r=e(),i={barColor:r.primaryColor,tabTextColorHoverLine:r.primaryColor,tabTextColorActiveLine:r.primaryColor};export{i as default};

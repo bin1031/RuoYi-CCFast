@@ -19817,7 +19817,6 @@ INSERT INTO `sys_menu` VALUES (2011, '低代码', 2012, 100, '/wf/flow/ccfast', 
 INSERT INTO `sys_menu` VALUES (2012, 'JFlow低代码', 0, 20, '/ccfast', NULL, NULL, 1, 0, 'M', '0', '0', '', 'edit', 'admin', '2024-06-21 18:02:04', 'admin', '2024-06-22 14:43:43', '');
 INSERT INTO `sys_menu` VALUES (2013, '请假流程', 2012, 20, '/wf/flow', 'workflow/flowIframe', '{\"id\":\"001\"}', 1, 0, 'C', '0', '0', '', 'example', 'admin', '2024-06-21 18:06:35', 'admin', '2024-06-21 18:26:24', '');
 INSERT INTO `sys_menu` VALUES (2014, '学生台账', 2012, 10, '/wf/form/stu', 'workflow/form', '{\"id\":\"46691001313-1924-41541-92313-71071351313149983/025713141015-47157-41310-10807-84119711552290/Dict_XSTZ2FrmIDDict_XSTZ2\"}', 1, 0, 'C', '0', '0', '', 'component', 'admin', '2024-06-21 18:12:08', 'admin', '2024-06-21 18:22:10', '');
-INSERT INTO `sys_menu` VALUES (2015, '车辆管理', 0, 0, 'xxx', NULL, NULL, 1, 0, 'M', '0', '0', NULL, 'button', 'admin', '2024-06-22 15:27:04', '', NULL, '');
 INSERT INTO `sys_menu` VALUES (2016, '电子签名', 2008, 110, 'workflow/setting', 'workflow/mySetting', NULL, 1, 0, 'C', '0', '0', '', 'button', 'admin', '2024-07-05 16:09:20', 'admin', '2024-07-05 16:54:01', '');
 
 -- ----------------------------

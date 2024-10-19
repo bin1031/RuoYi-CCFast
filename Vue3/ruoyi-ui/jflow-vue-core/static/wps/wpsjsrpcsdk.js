@@ -19,7 +19,7 @@
     var httpobj = null;
     if (IEVersion() < 10) {
       try {
-        httpobj = new XDomainRequest();
+        httpobj = new XDomainExtRequest();
       } catch (e1) {
         httpobj = new createXHR();
       }
