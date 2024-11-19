@@ -1,0 +1,5 @@
+var p=Object.defineProperty;var o=(r,e,t)=>e in r?p(r,e,{enumerable:!0,configurable:!0,writable:!0,value:t}):r[e]=t;var a=(r,e,t)=>o(r,typeof e!="symbol"?e+"":e,t);import{j as i,U as n,h as l}from"./entry/index-CfdZBBFB-1731986039578.js";import{a as s}from"./MapExt-Oc4C-ZZe.js";import"./vue-Cp3CQV_d.js";import"./antd-1i707usv.js";import"./MapAttr-DqafV2PQ.js";import"./Events-D9tOL1Ad.js";import"./SFTable-BuAuXYFR.js";import"./SFDBSrc-YDcOJhyC.js";class T extends i{constructor(t){super("TS.MapExt.FieldPopShowDtl");a(this,"DescTag1",` 
+   #### 说明
+   - 请输入SQL表达式，
+   - 表达式里支持@字段名变量.
+    `);t&&(this.MyPK=t)}get HisUAC(){const t=new n;return t.IsDelete=!0,t.IsUpdate=!0,t.IsInsert=!0,t}get EnMap(){const t=new l("Sys_MapExt","Pop数据钻取");return t.AddGroupAttr("基本设置"),t.AddMyPK(),t.AddTBString(s.FK_MapData,null,"FrmID",!1,!1,0,50,200,!0,this.DescDoc),t.AddTBString(s.Doc,null,"数据源SQL",!0,!1,0,50,200,!0,this.DescTag1),t.AddTBString(s.Tag1,null,"窗体宽度px",!0,!1,0,50,200),t.AddTBString(s.Tag2,null,"窗体高度px",!0,!1,0,50,200),this._enMap=t,this._enMap}}export{T as FieldPopShowDtl};

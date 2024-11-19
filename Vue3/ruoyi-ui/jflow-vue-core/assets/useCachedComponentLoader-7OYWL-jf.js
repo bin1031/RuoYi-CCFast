@@ -1,0 +1,1 @@
+import{q as a}from"./entry/index-CfdZBBFB-1731986039578.js";import"./vue-Cp3CQV_d.js";import"./antd-1i707usv.js";const i=new Map;function u(t){const{loadComponent:s}=a(),o=t.split("?")[0],r=o.lastIndexOf("/"),e=o.substring(r+1);if(!e.endsWith(".vue"))throw new Error("路径需要以.vue结尾");const n=i.get(e);return n||s(t)}export{u as default};

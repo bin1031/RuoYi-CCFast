@@ -1,1 +1,0 @@
-import{q as a}from"./entry/index-DP0_HBWS-1729348513419.js";import"./vue-DGeTOT5N.js";import"./antd-DTUppLOT.js";const i=new Map;function u(t){const{loadComponent:s}=a(),o=t.split("?")[0],r=o.lastIndexOf("/"),e=o.substring(r+1);if(!e.endsWith(".vue"))throw new Error("路径需要以.vue结尾");const n=i.get(e);return n||s(t)}export{u as default};

@@ -1,0 +1,7 @@
+var p=Object.defineProperty;var c=(a,r,e)=>r in a?p(a,r,{enumerable:!0,configurable:!0,writable:!0,value:e}):a[r]=e;var n=(a,r,e)=>c(a,typeof r!="symbol"?r+"":r,e);import{E as m,f as d,W as s,U as i,h as T,i as f}from"./entry/index-CfdZBBFB-1731986039578.js";import"./vue-Cp3CQV_d.js";import"./antd-1i707usv.js";class O extends m{constructor(e){super("TS.Frm.VSTOExcel");n(this,"HelpVSTOIsEnableSave",`
+  #### 帮助
+  - 是否允许保存？
+  - 把vsto的表单作为打印模板的时候，用户打开文件，该文件是数据+模板文件.
+  - 如果允许保存：用户修改后，就可以保存.
+    
+  `);e&&this.setPKVal(e)}get HisUAC(){const e=new i;return e.IsDelete=!1,e.IsUpdate=!0,e.IsInsert=!1,e}get EnMap(){const e=new T("Sys_MapData","VSTOExcel表单模板");e.GroupBarShowModel=1,e.AddGroupAttr("基本属性"),e.AddTBStringPK("No",null,"表单编号",!0,!0,1,190,20),e.AddTBString("Name",null,"名称",!0,!1,0,500,20,!0),e.AddBoolean("VSTOExcelIsEnableSave",!1,"是否允许保存生成的单据?",!0,!0,!0,this.HelpVSTOIsEnableSave);const o=new f;return o.Title="VSTOExcel设计器",o.RefMethodType=d.FuncToolbar,o.ClassMethod="DoOpenIt",e.AddRefMethod(o),this._enMap=e,this._enMap}DoOpenIt(e=0){var l;const o=this.No;let t="";return e==0?t="excelform://-fromccflow,App=FrmExcel,operateTag=OnLineEditFrmVSTOTemplate,mapDataFrmId=":t="excelform://-fromccflow,App=FrmWord,operateTag=OnLineEditFrmVSTOTemplate,mapDataFrmId=",t+=o+",Token="+((l=s.Token)==null?void 0:l.replace(",,","")),t+=",backUrl="+window.location.href,t+=",UserNo="+s.No,t+=",SID="+s.Token,t+=",FrmID="+o,t+=",FK_MapData="+o,t+=",EnName="+o,t+=",WSUrl="+"http://localhost:8080/",t+=",WorkID=0",window.location.href=t,t}}export{O as VSTOExcel};
