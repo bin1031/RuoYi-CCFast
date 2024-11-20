@@ -1,1 +1,0 @@
-import{useDesignerTheme as o}from"./form-DusR_12x.js";import"./vue-Cp3CQV_d.js";const r=o(),m={peers:{Input:{borderFocus:r.primaryColor,caretColor:r.primaryColor,borderHover:r.primaryColor,boxShadowFocus:`inset 0 0 0 1px ${r.primaryColor}, 0 0 0 2px ${r.primaryColorRgba}`}}};export{m as default};

@@ -1,0 +1,1 @@
+import{d as e,aa as o,o as t,Z as a,_ as s}from"./vue-DzcqfZyh.js";import{a6 as r}from"./entry/index-ytfanBXK-1732083987494.js";import"./antd-BwNFthHA.js";const c={class:"wrapper"},n=e({__name:"Welcome",setup(_){return o().query.FrmID,t(()=>{}),(m,u)=>(a(),s("div",c))}}),f=r(n,[["__scopeId","data-v-01ea642e"]]);export{f as default};

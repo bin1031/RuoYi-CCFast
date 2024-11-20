@@ -1,0 +1,1 @@
+import{m as i}from"./entry/index-ytfanBXK-1732083987494.js";import"./vue-DzcqfZyh.js";import"./antd-BwNFthHA.js";function p(){const{VITE_GLOB_API_URL:o}=i();let t=o;return/^\/.*\/$/.test(t)&&(t=window.location.origin+t),t}export{p as getVstoHost};

@@ -1,0 +1,1 @@
+import{br as n,bs as r,bt as h,bu as u}from"./entry/index-ytfanBXK-1732083987494.js";import{f as c,o as f,y as s,w as p}from"./vue-DzcqfZyh.js";const m=(i,a)=>{const o=c(),t=()=>{o.value=u(i).height};return f(()=>{if(s(t),a)for(let e=1;e<=3;e++)setTimeout(t,100*e)}),n(()=>s(t)),p([r,h],t),o};export{m as u};
