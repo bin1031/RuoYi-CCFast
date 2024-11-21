@@ -1,1 +1,0 @@
-import{s as r}from"./entry/index-ytfanBXK-1732083987494.js";import"./vue-DzcqfZyh.js";import"./antd-BwNFthHA.js";function F(e,t,o,n){return r.get(`/WF/FRECKLE/SplitFreckle?no=${e}&splitCount=${t}&geometry=${o}&token=${n}`)}function $(e,t){return r.get(`/WF/FRECKLE/DropTable?sql=${e}&token=${t}`)}export{$ as DropTable,F as SplitFreckle};

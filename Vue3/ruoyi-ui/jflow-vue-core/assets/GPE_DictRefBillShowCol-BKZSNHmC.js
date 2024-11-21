@@ -1,9 +1,0 @@
-var h=Object.defineProperty;var f=(e,i,t)=>i in e?h(e,i,{enumerable:!0,configurable:!0,writable:!0,value:t}):e[i]=t;var p=(e,i,t)=>f(e,typeof i!="symbol"?i+"":i,t);var a=(e,i,t)=>new Promise((o,r)=>{var l=s=>{try{m(t.next(s))}catch(n){r(n)}},c=s=>{try{m(t.throw(s))}catch(n){r(n)}},m=s=>s.done?o(s.value):Promise.resolve(s.value).then(l,c);m((t=t.apply(e,i)).next())});import{MethodDictRefBill as w}from"./MethodDictRefBill-BFkcN1uk.js";import{PageBaseGroupEdit as d}from"./PageBaseGroupEdit-D6R4gV51.js";import{MapAttrs as y}from"./MapAttr-DUPVKZz0.js";import"./entry/index-ytfanBXK-1732083987494.js";import"./vue-DzcqfZyh.js";import"./antd-BwNFthHA.js";import"./Method-D0oq9pUP.js";import"./GroupMethod-Do8NJVmn.js";import"./DBAccess-DEWvn078.js";import"./SFTable-BWyQeNc0.js";import"./SFDBSrc-BDKpuJyk.js";import"./SFPara-D50YYHlb.js";import"./SFColumn-DAhqq_ze.js";import"./PCenter-BUxPazO9.js";import"./PowerCenter-C8AorwEM.js";import"./Events-D9tOL1Ad.js";import"./Help-D0bDMZWg.js";class x extends d{constructor(){super("GPE_DictRefBillShowCol");p(this,"Desc0",`
-  #### 帮助
-   - 显示所有的列.
-   - 这些列是按照实体的Attr是否可见与顺序决定的.
-`);p(this,"Desc1",`
-  #### 帮助
-  - 选择要显示的列.
-  - 系统列出的是所有可以显示的列.
-  `);this.PageTitle="显示列"}Init(){return a(this,null,function*(){this.entity=new w,this.KeyOfEn="Tag3",this.AddGroup("A","显示列"),this.Blank("0","所有的列",this.Desc0),this.SelectItemsByList("1","指定的选择列",this.Desc1,!0,yield this.GenerAttrs(),"Docs")})}GenerAttrs(){return a(this,null,function*(){const t=new y;yield t.Retrieve("FK_MapData",this.PKVal);const o=t.filter(r=>!!r.UIVisible).map(r=>({Name:r.Name,No:r.KeyOfEn}));return JSON.stringify(o)})}AfterSave(t,o){if(t==o)throw new Error("Method not implemented.")}BtnClick(t,o,r){if(t==o||t===r)throw new Error("Method not implemented.")}}export{x as GPE_DictRefBillShowCol};
