@@ -9,7 +9,7 @@ import bp.difference.*;
 import java.util.*;
 import java.math.*;
 
-/** 
+/**
  撤销发送
 */
 public class WorkUnSend
@@ -17,7 +17,7 @@ public class WorkUnSend
 
 		///#region 属性.
 	private String _AppType = null;
-	/** 
+	/**
 	 虚拟目录的路径
 	*/
 	public final String getAppType()
@@ -46,7 +46,7 @@ public class WorkUnSend
 		return _AppType;
 	}
 	private String _VirPath = null;
-	/** 
+	/**
 	 虚拟目录的路径
 	*/
 	public final String getVirPath()
@@ -73,15 +73,15 @@ public class WorkUnSend
 		}
 		return this._HisFlow;
 	}
-	/** 
+	/**
 	 工作ID
 	*/
 	public long WorkID = 0;
-	/** 
+	/**
 	 FID
 	*/
 	public long FID = 0;
-	/** 
+	/**
 	 是否是干流
 	*/
 	public final boolean getItIsMainFlow()
@@ -98,7 +98,7 @@ public class WorkUnSend
 
 		///#endregion
 
-	/** 
+	/**
 	 撤销发送
 	*/
 
@@ -120,10 +120,10 @@ public class WorkUnSend
 		this.UnSendToNode = unSendToNode; //撤销到节点.
 	}
 	public int UnSendToNode = 0;
-	/** 
+	/**
 	 得到当前的进行中的工作。
-	 
-	 @return 		 
+
+	 @return
 	*/
 	public final WorkNode GetCurrentWorkNode() throws Exception {
 		int currNodeID = 0;
@@ -157,10 +157,10 @@ public class WorkUnSend
 		WorkNode wn = new WorkNode(work, nd);
 		return wn;
 	}
-	/** 
+	/**
 	 执行子线程的撤销.
-	 
-	 @return 
+
+	 @return
 	*/
 	private String DoThreadUnSend() throws Exception {
 		//定义当前的节点.
@@ -384,7 +384,7 @@ public class WorkUnSend
 			///#region 计算完成率。
 		boolean isSetEnable = false; //是否关闭合流节点待办.
 		String mysql = "SELECT COUNT(DISTINCT WorkID) FROM WF_GenerWorkerlist WHERE FID=" + this.FID + " AND IsPass=1 AND FK_Node IN (SELECT Node FROM WF_Direction WHERE ToNode=" + wn.getHisNode().getNodeID() + ")";
-		BigDecimal numOfPassed = DBAccess.RunSQLReturnValDecimal(mysql, BigDecimal.valueOf(0), 1);
+		int numOfPassed = DBAccess.RunSQLReturnValInt(mysql);
 
 		if (nd.getPassRate().compareTo(new BigDecimal("100")) == 0)
 		{
@@ -393,9 +393,8 @@ public class WorkUnSend
 		else
 		{
 			mysql = "SELECT COUNT(DISTINCT WorkID) FROM WF_GenerWorkFlow WHERE FID=" + this.FID;
-			BigDecimal numOfAll = DBAccess.RunSQLReturnValDecimal(mysql, BigDecimal.valueOf(0), 1);
-
-			BigDecimal rate = numOfPassed.divide(numOfAll.multiply(BigDecimal.valueOf(100)));
+			int numOfAll = DBAccess.RunSQLReturnValInt(mysql);
+			BigDecimal rate = new BigDecimal(numOfPassed).divide(new BigDecimal(numOfAll),4,BigDecimal.ROUND_CEILING).multiply(new BigDecimal(100));
 			if (nd.getPassRate().compareTo(rate) > 0)
 			{
 				isSetEnable = true;
@@ -403,7 +402,7 @@ public class WorkUnSend
 		}
 
 		GenerWorkFlow maingwf = new GenerWorkFlow(this.FID);
-		maingwf.SetPara("ThreadCount", numOfPassed.toString());
+		maingwf.SetPara("ThreadCount", String.valueOf(numOfPassed));
 		maingwf.Update();
 
 		//是否关闭合流节点待办.
@@ -428,10 +427,10 @@ public class WorkUnSend
 
 //		return "工作已经被您撤销到:" + cancelToNode.getName();
 	}
-	/** 
-	 
-	 
-	 @return 
+	/**
+
+
+	 @return
 	*/
 	public final String DoUnSend() throws Exception {
 		String str = DoUnSendIt();
@@ -457,7 +456,7 @@ public class WorkUnSend
 
 		return str;
 	}
-	/** 
+	/**
 	 执行撤消
 	*/
 	private String DoUnSendIt() throws Exception {
@@ -678,7 +677,7 @@ public class WorkUnSend
 			}
 		}
 
-		//求出来要撤销到的节点. 
+		//求出来要撤销到的节点.
 		Node cancelToNode = new Node(cancelToNodeID);
 
 			///#endregion 求的撤销的节点.
@@ -1000,13 +999,13 @@ public class WorkUnSend
 		}
 //		return "工作已经被您撤销到:" + cancelToNode.getName();
 	}
-	/** 
+	/**
 	 撤消分流点
 	 1, 把分流节点的人员设置成待办。
 	 2，删除所有该分流点发起的子线程。
-	 
+
 	 @param gwf
-	 @return 
+	 @return
 	*/
 	private String DoUnSendFeiLiu(GenerWorkFlow gwf) throws Exception {
 		//首先要检查，当前的处理人是否是分流节点的处理人？如果是，就要把，未走完的所有子线程都删除掉。
@@ -1065,11 +1064,11 @@ public class WorkUnSend
 
 		return "@撤消执行成功." + msg;
 	}
-	/** 
+	/**
 	 分合流的撤销发送.
-	 
+
 	 @param gwf
-	 @return 
+	 @return
 	*/
 	private String DoUnSendInFeiLiuHeiliu(GenerWorkFlow gwf) throws Exception {
 		//首先要检查，当前的处理人是否是分流节点的处理人？如果是，就要把，未走完的所有子线程都删除掉。
@@ -1155,11 +1154,11 @@ public class WorkUnSend
 
 		}
 	}
-	/** 
+	/**
 	 执行撤销发送
-	 
+
 	 @param gwf
-	 @return 
+	 @return
 	*/
 	public final String DoUnSendHeiLiu_Main(GenerWorkFlow gwf) throws Exception {
 		Node currNode = new Node(gwf.getNodeID());
@@ -1332,7 +1331,7 @@ public class WorkUnSend
 	}
 
 
-	/** 
+	/**
 	 删除两个节点之间的业务数据与流程引擎控制数据.
 	*/
 	private void DeleteSpanNodesGenerWorkerListData() throws Exception {

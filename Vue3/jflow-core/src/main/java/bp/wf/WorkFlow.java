@@ -1198,6 +1198,7 @@ public class WorkFlow
 		work.setFID(gwf.getFID());
 
 		WorkNode wn = new WorkNode(work, nd);
+		wn.setHisGenerWorkFlow(gwf);
 		return wn;
 	}
 	/**

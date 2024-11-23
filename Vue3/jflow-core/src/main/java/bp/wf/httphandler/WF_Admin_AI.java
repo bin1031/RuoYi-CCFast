@@ -21,14 +21,11 @@ import dm.jdbc.util.StringUtil;
 import net.sf.json.JSONArray;
 import net.sf.json.JSONNull;
 import net.sf.json.JSONObject;
-import net.sf.json.JSONArray;
-import org.apache.xmlbeans.impl.jam.JProperty;
 
-import javax.swing.plaf.nimbus.AbstractRegionPainter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.util.Arrays;
+
 import java.util.Hashtable;
 import java.util.Iterator;
 import java.util.Objects;
@@ -137,10 +134,10 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
             //DataTable columnsdt = convert(jsonArray2);
 
             DataRow dr = dt.NewRow();
-            dr.set("No", no);
-            dr.set("Name", cnname);
-            dr.set("字段", fields);
-            dr.set("JSON", columnsJson);
+            dr.setValue("No", no);
+            dr.setValue("Name", cnname);
+            dr.setValue("字段", fields);
+            dr.setValue("JSON", columnsJson);
             dt.Rows.add(dr);
         }
 
@@ -223,11 +220,11 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
 
         for (int i = 0; i < 3; i++) {
             DataRow dr = dt.NewRow();
-            dr.set("No", "xx" + i);
-            dr.set("Name", "xx" + i);
-            dr.set("No", "xx" + i);
-            dr.set("字段", "xx" + i);
-            dr.set("JSON", "xx" + i);
+            dr.setValue("No", "xx" + i);
+            dr.setValue("Name", "xx" + i);
+            dr.setValue("No", "xx" + i);
+            dr.setValue("字段", "xx" + i);
+            dr.setValue("JSON", "xx" + i);
             dt.Rows.add(dr);
         }
 
@@ -241,9 +238,9 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
         DataTable dt = bp.tools.Json.ToDataTable(json);
         String dtlID = this.GetRequestVal("DtlID");
         for (DataRow dr : dt.Rows) {
-            String no = dr.get("No").toString();
+            String no = dr.getValue("No").toString();
             if (no.equals(dtlID) == true) {
-                json = dr.get("JSON").toString();
+                json = dr.getValue("JSON").toString();
                 WebUser.TempValSaveByKey("FrmDtlAttrs" + this.getFrmID(), json);
                 return json;
 
@@ -406,15 +403,15 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
 //C# TO JAVA CONVERTER TASK: There is no preprocessor in Java:
             ///#region  AutoFull . 运算表达式..
             if (relType.equals("AutoFull") == true) {
-                dr.set("Name", fieldDesc); //"字段公式";
-                dr.set("Note", "发现:" + fieldName + "," + fieldKey + "可以使用表达式:" + fieldEx); //"系统发现：{小计=单价等于金额} 的公式？";
-                dr.set("AttrOfOper", fieldKey); // "XioJi"; //操作的字段.
-                dr.set("Tag", fieldEx); // "@DanJia*@ShuLiang";
-                dr.set("Tag1", fieldEx); // "单价*数量";
-                dr.set("ExtModel", "AutoFull");
-                dr.set("ExtType", "AutoFull");
+                dr.setValue("Name", fieldDesc); //"字段公式";
+                dr.setValue("Note", "发现:" + fieldName + "," + fieldKey + "可以使用表达式:" + fieldEx); //"系统发现：{小计=单价等于金额} 的公式？";
+                dr.setValue("AttrOfOper", fieldKey); // "XioJi"; //操作的字段.
+                dr.setValue("Tag", fieldEx); // "@DanJia*@ShuLiang";
+                dr.setValue("Tag1", fieldEx); // "单价*数量";
+                dr.setValue("ExtModel", "AutoFull");
+                dr.setValue("ExtType", "AutoFull");
                 //主键格式: 操作字段+标记+表达式
-                dr.set("No", dr.get("AttrOfOper") + "_AutoFull_" + dr.get("Tag").toString());
+                dr.setValue("No", dr.getValue("AttrOfOper") + "_AutoFull_" + dr.getValue("Tag").toString());
                 dt.Rows.add(dr);
                 continue;
             }
@@ -423,16 +420,16 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
             ///#region  DateFieldInputRole1 . 不能输入历史日期.
             if (relType.equals("DateFieldInputRole1") == true) {
                 dr = dt.NewRow();
-                dr.set("Name", "不能输入历史日期.");
-                dr.set("Note", "系统发现字段[" + fieldName + fieldKey + "],不能输入历史日期.");
-                dr.set("AttrOfOper", fieldKey); //操作的字段.
-                dr.set("Tag", fieldKey);
-                dr.set("Tag1", fieldName);
-                dr.set("ExtModel", "DateFieldInputRole");
-                dr.set("ExtType", "DateFieldInputRole");
-                dr.set("DoWay", "1");
-                dr.set("No", DBAccess.GenerGUID());
-                dr.set("MyPK", this.getFrmID() + "_" + dr.get("AttrOfOper").toString() + "_DateFieldInputRole");
+                dr.setValue("Name", "不能输入历史日期.");
+                dr.setValue("Note", "系统发现字段[" + fieldName + fieldKey + "],不能输入历史日期.");
+                dr.setValue("AttrOfOper", fieldKey); //操作的字段.
+                dr.setValue("Tag", fieldKey);
+                dr.setValue("Tag1", fieldName);
+                dr.setValue("ExtModel", "DateFieldInputRole");
+                dr.setValue("ExtType", "DateFieldInputRole");
+                dr.setValue("DoWay", "1");
+                dr.setValue("No", DBAccess.GenerGUID());
+                dr.setValue("MyPK", this.getFrmID() + "_" + dr.getValue("AttrOfOper").toString() + "_DateFieldInputRole");
                 dt.Rows.add(dr);
                 continue;
             }
@@ -460,18 +457,18 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
                 }
 
                 dr = dt.NewRow();
-                dr.set("Name", "大于等于指定的日期.");
-                dr.set("Note", "AI发现日期字段[" + fieldName + fieldKey + "],需要增加大于等于日期字段:[" + relFields + "," + attr.getName() + "]的控制");
-                dr.set("AttrOfOper", fieldKey); //操作的字段.
-                dr.set("Tag", "GTE");
-                dr.set("Tag1", relFields);
-                dr.set("DoWay", "2");
-                dr.set("ExtModel", "DateFieldInputRole");
-                dr.set("ExtType", "DateFieldInputRole");
-                dr.set("TagT","大于等于"); //大于等于.
-                dr.set("Tag1T",attr.getName());
-                dr.set("No", DBAccess.GenerGUID());
-                dr.set("MyPK", this.getFrmID() + "_" + dr.get("AttrOfOper").toString() + "_DateFieldInputRole");
+                dr.setValue("Name", "大于等于指定的日期.");
+                dr.setValue("Note", "AI发现日期字段[" + fieldName + fieldKey + "],需要增加大于等于日期字段:[" + relFields + "," + attr.getName() + "]的控制");
+                dr.setValue("AttrOfOper", fieldKey); //操作的字段.
+                dr.setValue("Tag", "GTE");
+                dr.setValue("Tag1", relFields);
+                dr.setValue("DoWay", "2");
+                dr.setValue("ExtModel", "DateFieldInputRole");
+                dr.setValue("ExtType", "DateFieldInputRole");
+                dr.setValue("TagT","大于等于"); //大于等于.
+                dr.setValue("Tag1T",attr.getName());
+                dr.setValue("No", DBAccess.GenerGUID());
+                dr.setValue("MyPK", this.getFrmID() + "_" + dr.getValue("AttrOfOper").toString() + "_DateFieldInputRole");
                 dt.Rows.add(dr);
                 continue;
             }
@@ -481,21 +478,21 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
             if (relType.equals("BindFunction") == true)
             {
                 dr = dt.NewRow();
-                dr.set("Name", "正则表达式.");
-                dr.set("Note", "系统发现字段[" + fieldName + fieldKey + "],需要增加正则表达式.");
-                dr.set("AttrOfOper", fieldKey); //操作的字段.
-                dr.set("Tag", "blur");
-                dr.set("Tag1", "blur失去焦点");
-                dr.set("Tag2", "提示信息:必须以数字开头，除数字外，可含有“-” ");
-                dr.set("Doc", fieldEx);
-                dr.set("ExtModel", "BindFunction");//绑定函数.
-                dr.set("ExtType", "RegularExpression");//正则表达式.
-                dr.set("No",DBAccess.GenerGUID());
-                dr.set("DoWay", "2");
-                dr.set("No", DBAccess.GenerGUID());
-                dr.set("MyPK", dr.get("AttrOfOper") + "_BindFunction_" + dr.get("Tag").toString());
-                dr.set("RefPKVal",this.getFrmID() + "_" + dr.get("AttrOfOper")); //大于等于.
-                dr.set("AtPara","@EnName=TS.MapExt.RegularExpression");
+                dr.setValue("Name", "正则表达式.");
+                dr.setValue("Note", "系统发现字段[" + fieldName + fieldKey + "],需要增加正则表达式.");
+                dr.setValue("AttrOfOper", fieldKey); //操作的字段.
+                dr.setValue("Tag", "blur");
+                dr.setValue("Tag1", "blur失去焦点");
+                dr.setValue("Tag2", "提示信息:必须以数字开头，除数字外，可含有“-” ");
+                dr.setValue("Doc", fieldEx);
+                dr.setValue("ExtModel", "BindFunction");//绑定函数.
+                dr.setValue("ExtType", "RegularExpression");//正则表达式.
+                dr.setValue("No",DBAccess.GenerGUID());
+                dr.setValue("DoWay", "2");
+                dr.setValue("No", DBAccess.GenerGUID());
+                dr.setValue("MyPK", dr.getValue("AttrOfOper") + "_BindFunction_" + dr.getValue("Tag").toString());
+                dr.setValue("RefPKVal",this.getFrmID() + "_" + dr.getValue("AttrOfOper")); //大于等于.
+                dr.setValue("AtPara","@EnName=TS.MapExt.RegularExpression");
                 dt.Rows.add(dr);
                 continue;
             }
@@ -523,7 +520,7 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
         String frmID = this.getFrmID();
         for (DataRow dr : fxDT.Rows)
         {
-            String id = dr.get("No").toString();
+            String id = dr.getValue("No").toString();
             if (selectVals.contains(id + ",") == false)
             {
                 continue;
@@ -532,20 +529,20 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
 //C# TO JAVA CONVERTER TASK: There is no preprocessor in Java:
             ///#region 设置初始值.
             MapExt ext = new MapExt();
-            String mypk = dr.get("MyPK").toString();
+            String mypk = dr.getValue("MyPK").toString();
 
-            ext.SetValByKey("MyPK", dr.get("MyPK").toString());
-            ext.SetValByKey("AttrOfOper", dr.get("AttrOfOper").toString());
-            ext.SetValByKey("ExtModel", dr.get("ExtModel").toString());
-            ext.SetValByKey("ExtType", dr.get("ExtType").toString());
-            ext.SetValByKey("Doc", dr.get("Doc").toString());
-            ext.SetValByKey("DoWay", dr.get("DoWay").toString());
+            ext.SetValByKey("MyPK", dr.getValue("MyPK").toString());
+            ext.SetValByKey("AttrOfOper", dr.getValue("AttrOfOper").toString());
+            ext.SetValByKey("ExtModel", dr.getValue("ExtModel").toString());
+            ext.SetValByKey("ExtType", dr.getValue("ExtType").toString());
+            ext.SetValByKey("Doc", dr.getValue("Doc").toString());
+            ext.SetValByKey("DoWay", dr.getValue("DoWay").toString());
 
-            ext.SetValByKey("Tag", dr.get("Tag").toString());
-            ext.SetValByKey("Tag1", dr.get("Tag1").toString());
-            ext.SetValByKey("Tag2", dr.get("Tag2").toString());
-            ext.SetValByKey("Tag3", dr.get("Tag3").toString());
-            ext.SetValByKey("Tag4", dr.get("Tag4").toString());
+            ext.SetValByKey("Tag", dr.getValue("Tag").toString());
+            ext.SetValByKey("Tag1", dr.getValue("Tag1").toString());
+            ext.SetValByKey("Tag2", dr.getValue("Tag2").toString());
+            ext.SetValByKey("Tag3", dr.getValue("Tag3").toString());
+            ext.SetValByKey("Tag4", dr.getValue("Tag4").toString());
 
             ext.SetValByKey("FK_MapData", this.getFrmID());
 //C# TO JAVA CONVERTER TASK: There is no preprocessor in Java:
@@ -650,25 +647,25 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
         int groupID = DBAccess.RunSQLReturnValInt("SELECT  MAX(OID) as Num  FROM Sys_GroupField WHERE FrmID ='" + frmID + "' AND CtrlType=''", 0);
         for (DataRow dr : dtAttrs.Rows)
         {
-            String no = dr.get(0).toString();
+            String no = dr.getValue(0).toString();
             if (!selectedAttrsArray.toString().contains(no))
             {
                 continue;
             }
 
-            String cnName = dr.get("Name").toString();
-            String attrKey = dr.get("KeyOfEn").toString();
+            String cnName = dr.getValue("Name").toString();
+            String attrKey = dr.getValue("KeyOfEn").toString();
 
-            String note = dr.get("Note").toString();
+            String note = dr.getValue("Note").toString();
             idx++;
             if (attrKey.equals("name") == true || attrKey.endsWith("_id") == true)
             {
                 continue;
             }
 
-            int dataType = Integer.parseInt(dr.get("DataType").toString());
-            int minLen = Integer.parseInt(dr.get("MinLen").toString());
-            int maxLen = Integer.parseInt(dr.get("MaxLen").toString());
+            int dataType = Integer.parseInt(dr.getValue("DataType").toString());
+            int minLen = Integer.parseInt(dr.getValue("MinLen").toString());
+            int maxLen = Integer.parseInt(dr.getValue("MaxLen").toString());
             if (dataType == 1)
             {
                 if (maxLen == 0)
@@ -921,10 +918,10 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
             String icon = jsonObject.get("icon").toString();
 
             DataRow dr = dt.NewRow();
-            dr.set("No", name + "$" + icon); //"$icon-drop";
-            dr.set("KeyOfEn", name);
-            dr.set("Name", cnname);
-            dr.set("Icon", icon);
+            dr.setValue("No", name + "$" + icon); //"$icon-drop";
+            dr.setValue("KeyOfEn", name);
+            dr.setValue("Name", cnname);
+            dr.setValue("Icon", icon);
             dt.Rows.add(dr);
         }
         return bp.tools.Json.ToJson(dt);
@@ -1027,13 +1024,13 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
 
             DataRow dr = dt.NewRow();
             String no = name + "*" + cnname + "*" + datatypeInt + "*0*" + maxLen + "*" + note;
-            dr.set("No", no);
-            dr.set("Name", cnname);
-            dr.set("KeyOfEN", name);
-            dr.set("DataType", datatypeInt);
-            dr.set("MinLen", 0);
-            dr.set("MaxLen", maxLen);
-            dr.set("Note", note);
+            dr.setValue("No", no);
+            dr.setValue("Name", cnname);
+            dr.setValue("KeyOfEN", name);
+            dr.setValue("DataType", datatypeInt);
+            dr.setValue("MinLen", 0);
+            dr.setValue("MaxLen", maxLen);
+            dr.setValue("Note", note);
             dt.Rows.add(dr);
         }
         return dt;
@@ -1072,10 +1069,10 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
         for (Node item : nds.ToJavaList())
         {
             DataRow dr = dt.NewRow();
-            dr.set("No", item.getNodeID());
-            dr.set("Name", item.getName());
-            dr.set("接受人规则", item.getHisDeliveryWayText());
-            dr.set("相关属性", "无");
+            dr.setValue("No", item.getNodeID());
+            dr.setValue("Name", item.getName());
+            dr.setValue("接受人规则", item.getHisDeliveryWayText());
+            dr.setValue("相关属性", "无");
             if (item.getHisDeliveryWay() == DeliveryWay.ByBindEmp)
             {
                 NodeEmps nes = new NodeEmps(item.getNodeID());
@@ -1084,7 +1081,7 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
                 {
                     str += nd.getEmpName() + ",";
                 }
-                dr.set("相关属性", str);
+                dr.setValue("相关属性", str);
             }
 
             if (item.getHisDeliveryWay() == DeliveryWay.ByDept)
@@ -1095,7 +1092,7 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
                 {
                     str += nd.GetValRefTextByKey("FK_Dept") + ",";
                 }
-                dr.set("相关属性", str);
+                dr.setValue("相关属性", str);
             }
             if (item.getHisDeliveryWay() == DeliveryWay.ByStation || item.getHisDeliveryWay() == DeliveryWay.ByStationOnly)
             {
@@ -1105,7 +1102,7 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
                 {
                     str += nd.getStationT() + ",";
                 }
-                dr.set("相关属性", str);
+                dr.setValue("相关属性", str);
             }
             //dr["AI建议"] = "无";
             //dr["AI接受人规则"] = "无";
@@ -1167,10 +1164,10 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
         for (int i = 0; i < dt.Rows.size(); i++)
         {
             DataRow dr = dt.Rows.get(i);
-            String nodeNo = dr.get(0).toString(); //编号序号.
-            String name = dr.get(1).toString(); //节点名称.
-            String stationName = dr.get(2).toString(); //岗位名称.
-            String desc = dr.get(3).toString(); //备注.
+            String nodeNo = dr.getValue(0).toString(); //编号序号.
+            String name = dr.getValue(1).toString(); //节点名称.
+            String stationName = dr.getValue(2).toString(); //岗位名称.
+            String desc = dr.getValue(3).toString(); //备注.
             if (i == 0)
             {
                 Node nd1 = new Node(nodeIDStart);
@@ -1221,7 +1218,7 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
         String attrs = "";
         for (DataRow dr : mydt.Rows)
         {
-            attrs += dr.get(0).toString() + ",";
+            attrs += dr.getValue(0).toString() + ",";
         }
 
         this.AddPara("SelectedAttrs", attrs); //增加选择的值.
@@ -1310,9 +1307,9 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
             }
 
             DataRow dr = dt.NewRow();
-            dr.set("No", String.valueOf(i));
-            dr.set("Name", "第" + i + "条");
-            dr.set("TestSQL", item); // "INSERT INTO XXXX " + i;
+            dr.setValue("No", String.valueOf(i));
+            dr.setValue("Name", "第" + i + "条");
+            dr.setValue("TestSQL", item); // "INSERT INTO XXXX " + i;
             dt.Rows.add(dr);
             i++;
         }
@@ -1327,7 +1324,7 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
         DataTable dt = bp.tools.Json.ToDataTable(json);
         for (DataRow dr : dt.Rows)
         {
-            String sql = dr.get("TestSQL").toString();
+            String sql = dr.getValue("TestSQL").toString();
             if (!StringUtils.isEmpty(sql))
             {
                 String[] wavearray = sql.split("[~]", -1);
@@ -1509,27 +1506,27 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
 
             DataRow mydr = dt.NewRow();
             //格式:  No$Name$SystemName
-            mydr.set("No", moduleNo + "$" + moduleName + "$" + systemName);
-            mydr.set("Name", "(+)" + moduleName);
-            mydr.set("Note", "模块");
+            mydr.setValue("No", moduleNo + "$" + moduleName + "$" + systemName);
+            mydr.setValue("Name", "(+)" + moduleName);
+            mydr.setValue("Note", "模块");
             dt.Rows.add(mydr);
 
             for (DataRow drMenu : menus.Rows)
             {
-                String myModuleNo = drMenu.get("ModuleNo").toString();
+                String myModuleNo = drMenu.getValue("ModuleNo").toString();
                 if (myModuleNo.equals(moduleNo) == false)
                 {
                     continue;
                 }
 
-                String menuNo = drMenu.get("MenuNo").toString();
-                String menuName = drMenu.get("MenuName").toString();
-                String menuType = drMenu.get("MenuType").toString();
+                String menuNo = drMenu.getValue("MenuNo").toString();
+                String menuName = drMenu.getValue("MenuName").toString();
+                String menuType = drMenu.getValue("MenuType").toString();
 
                 DataRow mydr2 = dt.NewRow();
                 //格式: No*+Name*Type*SortNo
-                mydr2.set("No", menuNo + "*" + menuName + "*" + menuType + "*" + moduleNo);
-                mydr2.set("MenuType", menuType); //菜单类型.
+                mydr2.setValue("No", menuNo + "*" + menuName + "*" + menuType + "*" + moduleNo);
+                mydr2.setValue("MenuType", menuType); //菜单类型.
                 if (Objects.equals(menuType, "Dict"))
                 {
                     menuType = "实体";
@@ -1542,10 +1539,10 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
                 {
                     menuType = "报表";
                 }
-                mydr2.set("Note", "菜单"); //菜单类型.
-                mydr2.set("Name", "----" + menuName); //类型名称.
-                mydr2.set("ModuleNo", mydr.get("No")); //模块名称.
-                mydr2.set("ModuleName", mydr.get("Name"));
+                mydr2.setValue("Note", "菜单"); //菜单类型.
+                mydr2.setValue("Name", "----" + menuName); //类型名称.
+                mydr2.setValue("ModuleNo", mydr.getValue("No")); //模块名称.
+                mydr2.setValue("ModuleName", mydr.getValue("Name"));
                 dt.Rows.add(mydr2);
             }
         }
@@ -1599,8 +1596,8 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
             {
                 String[] vals = str.split(java.util.regex.Pattern.quote("$"), -1);
                 DataRow dr = modules.NewRow();
-                dr.set("ModuleNo", vals[0]);
-                dr.set("ModuleName", vals[1]);
+                dr.setValue("ModuleNo", vals[0]);
+                dr.setValue("ModuleName", vals[1]);
                 systemName = vals[2];
                 modules.Rows.add(dr);
             }
@@ -1610,10 +1607,10 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
             {
                 String[] vals = str.split(java.util.regex.Pattern.quote("*"), -1);
                 DataRow dr = menus.NewRow();
-                dr.set("MenuNo", vals[0]);
-                dr.set("MenuName", vals[1]);
-                dr.set("MenuType", vals[2]);
-                dr.set("ModuleNo", vals[3]);
+                dr.setValue("MenuNo", vals[0]);
+                dr.setValue("MenuName", vals[1]);
+                dr.setValue("MenuType", vals[2]);
+                dr.setValue("ModuleNo", vals[3]);
                 menus.Rows.add(dr);
             }
         }
@@ -1648,8 +1645,8 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
         for (DataRow dr : modules.Rows)
         {
             //创建模块.
-            String sortNo = dr.get(0).toString();
-            String sortName = dr.get(1).toString();
+            String sortNo = dr.getValue(0).toString();
+            String sortName = dr.getValue(1).toString();
             bp.ccfast.ccmenu.Module enModule = new bp.ccfast.ccmenu.Module();
             enModule.setName(sortName);
             enModule.SetValByKey("Icon", "icon-layers");
@@ -1881,14 +1878,14 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
         String ids = this.getVals();
         for (DataRow dr : dataTable.Rows)
         {
-            String no = dr.get(0).toString();
+            String no = dr.getValue(0).toString();
             if (ids.contains(no) == false)
             {
                 continue;
             }
-            String name = dr.get(1).toString();
-            String chartType = dr.get(3).toString();
-            String SQLExp = dr.get(4).toString();
+            String name = dr.getValue(1).toString();
+            String chartType = dr.getValue(3).toString();
+            String SQLExp = dr.getValue(4).toString();
             String En0Exp = "";
             if (DataType.IsNullOrEmpty(En0Exp) == true)
             {

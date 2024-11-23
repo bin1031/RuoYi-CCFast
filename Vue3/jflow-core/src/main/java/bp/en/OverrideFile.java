@@ -103,8 +103,9 @@ public class OverrideFile
 	 param frmID
 	 param en
 	*/
-	public static void FrmEvent_LoadBefore(String frmID, Entity en)
+	public static String FrmEvent_LoadBefore(String frmID, Entity en)
 	{
+		return null;
 	}
 	/**
 	 装载填充的事件.
@@ -112,9 +113,9 @@ public class OverrideFile
 	 param frmID
 	 param en
 	*/
-	public static void FrmEvent_FrmLoadAfter(String frmID, Entity en)
+	public static String FrmEvent_FrmLoadAfter(String frmID, Entity en)
 	{
-
+		return null;
 	}
 	/**
 	 保存前事件
@@ -122,9 +123,9 @@ public class OverrideFile
 	 param frmID
 	 param en
 	*/
-	public static void FrmEvent_SaveBefore(String frmID, Entity en)
+	public static String FrmEvent_SaveBefore(String frmID, Entity en)
 	{
-
+		return null;
 	}
 	/**
 	 保存后事件
@@ -132,8 +133,52 @@ public class OverrideFile
 	 param frmID
 	 param en
 	*/
-	public static void FrmEvent_SaveAfter(String frmID, Entity en)
+	public static String FrmEvent_SaveAfter(String frmID, Entity en)
 	{
+		return null;
+	}
+
+	public static String FrmBill_CheckStart(String frmID, Entity en)
+	{
+		return null;
+	}
+	/**
+	 单据实体审核结束以后
+
+	 @param frmID 单据ID
+	 @param en 实体
+	 */
+	public static String FrmBill_CheckOver(String frmID, Entity en)
+	{
+		return null;
+	}
+	/// <summary>
+	/// 单据重新审核(回滚)
+	/// </summary>
+	/// <param name="frmID"></param>
+	/// <param name="en"></param>
+	/// <returns></returns>
+	public static String FrmBill_Reback(String frmID, Entity en)
+	{
+		return null;
+	}
+	/**
+	 单据实体撤销审核
+
+	 @param frmID
+	 @param en
+	 */
+	public static String FrmBill_UnSend(String frmID, Entity en)
+	{
+		return null;
+	}
+	public static String FrmBill_OverBefore(String frmID, Entity en)
+	{
+		return null;
+	}
+	public static String FrmBill_OverAfter(String frmID, Entity en)
+	{
+		return null;
 	}
 
 		/// 可以重写的表单事件.

@@ -317,6 +317,7 @@ public class ShiftWork
 			gwl.setSender(femp.getUserID() + "," + femp.getName());
 
 			gwl.Insert();
+			info += "info@成功移交给:" + emp.getUserID() + "," + emp.getName();
 		}
 
 		//重新查询.

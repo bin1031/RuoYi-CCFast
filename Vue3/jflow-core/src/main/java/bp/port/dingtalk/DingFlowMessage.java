@@ -53,7 +53,7 @@ public class DingFlowMessage
 			{
 				toUsers += "|";
 			}
-			toUsers += dr.get("FK_Emp").toString();
+			toUsers += dr.getValue("FK_Emp").toString();
 		}
 		if (toUsers.length() == 0)
 		{

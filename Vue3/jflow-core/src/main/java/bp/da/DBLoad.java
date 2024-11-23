@@ -224,6 +224,7 @@ public class DBLoad
 		}
 		// 循环行Row
 		int row_size = xssfSheet.getPhysicalNumberOfRows();
+		int call_num=0;
 		for (int j = 0; j < row_size; j++)
 		{
 			Row xssfRow = xssfSheet.getRow(j);
@@ -232,11 +233,10 @@ public class DBLoad
 				continue;
 			}
 
-			// 循环列Cell
-			int call_num = xssfRow.getPhysicalNumberOfCells();
 			// title
-			if (1 == j)
+			if (0 == j)
 			{
+				call_num = xssfRow.getPhysicalNumberOfCells();
 				for (int k = 0; k < call_num; k++)
 				{
 					Cell xssfCell = xssfRow.getCell(k);
@@ -248,7 +248,7 @@ public class DBLoad
 					DataColumn column = new DataColumn(cellstr.replace(" ","").replace("*",""));
 					collection.Add(column);
 				}
-			} else if(j>1)
+			} else
 			{ // 内容
 				DataRow dataRow = new DataRow(Tb);
 				for (int k = 0; k < call_num; k++)
@@ -447,8 +447,7 @@ public class DBLoad
 	 * @param filePath
 	 * @return
 	 */
-	public static DataTable GetTableByExt(String filePath)
-	{
+	public static DataTable GetTableByExt(String filePath) throws IOException {
 		FileInputStream stream = null;
 		DataTable dataTable = null;
 		try
@@ -459,7 +458,15 @@ public class DBLoad
 
 		} catch (IOException e)
 		{
-			e.printStackTrace();
+			if(e.getMessage() != null){
+				String errmsg = "Your InputStream was neither an OLE2 stream, nor an OOXML stream";
+				if(errmsg.equals(e.getMessage())){
+					Log.DebugWriteError(e);
+					throw new IllegalArgumentException("您上传的文件不是一个标准的Excel文件（既不是OLE2流也不是OOXML流）。系统无法解析，请检查您的文件后重新上传。");
+				}
+			} else {
+				throw e;
+			}
 		}finally{
 			if(stream!=null){
 				try {

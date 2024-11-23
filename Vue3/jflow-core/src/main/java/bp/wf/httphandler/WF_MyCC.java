@@ -782,7 +782,18 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 			bars.Retrieve(NodeToolbarAttr.FK_Node, this.getNodeID(), NodeToolbarAttr.IsMyCC, 1, NodeToolbarAttr.Idx);
 			for (NodeToolbar bar : bars.ToJavaList())
 			{
-
+				String pageFrom = this.GetRequestVal("PageFrom");
+				if(DataType.IsNullOrEmpty(pageFrom)==false && pageFrom.equals("Vue3")){
+					dr = dt.NewRow();
+					dr.setValue("No", "NodeToolBar");
+					dr.setValue("Name", bar.getTitle());
+					dr.setValue("Oper", bar.getUrl());
+					dr.setValue("AtPara","@ExcType="+bar.getExcType()+"@Target="+bar.getTarget());
+					// 判断按钮图片路径是否有值
+					dr.setValue("Icon", bar.getIconPath());
+					dt.Rows.add(dr);
+					continue;
+				}
 				if (bar.getExcType() == 1 || (!DataType.IsNullOrEmpty(bar.getTarget()) == false && Objects.equals(bar.getTarget().toLowerCase(), "javascript")))
 				{
 					dr = dt.NewRow();

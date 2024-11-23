@@ -1826,6 +1826,20 @@ public class SqlBuilder  implements Serializable {
                             }
                         }
                     }
+                    if ((attr.getMyFieldType() == FieldType.Enum || attr.getMyFieldType() == FieldType.PKEnum)&& attr.getUIContralType()!=UIContralType.CheckBok) {
+                        if (DataType.IsNullOrEmpty(attr.getUIBindKey())) {
+                            throw new RuntimeException("@" + en.toString() + " key=" + attr.getKey() + " UITag=" + attr.UITag + "");
+                        }
+
+
+///#warning 20111-12-03 不应出现异常。
+                        if (attr.getUIBindKey().contains(".")) {
+                            throw new RuntimeException("@" + en.toString() + " &UIBindKey=" + attr.getUIBindKey() + " @Key=" + attr.getKey());
+                        }
+
+                        SysEnums ses = new SysEnums(attr.getUIBindKey(), attr.UITag);
+                        val = val + "," + ses.GenerCaseWhenForOracle(mainTable, attr.getKey(), attr.getField(), attr.getUIBindKey(), attr.getDefaultVal().toString());
+                    }
                     break;
                 case DataType.AppInt:
                     if (attr.getDefaultVal() == null) {
@@ -1957,6 +1971,18 @@ public class SqlBuilder  implements Serializable {
                                 throw new RuntimeException(attr.getUIBindKey() + "的实体类不存在");
                             }
                         }
+                    }
+                    if ((attr.getMyFieldType() == FieldType.Enum || attr.getMyFieldType() == FieldType.PKEnum) && attr.getUIContralType()!=UIContralType.CheckBok) {
+                        if (DataType.IsNullOrEmpty(attr.getUIBindKey())) {
+                            throw new RuntimeException("@" + en.toString() + " key=" + attr.getKey() + " UITag=" + attr.UITag);
+                        }
+
+                        if (attr.getUIBindKey().contains(".")) {
+                            throw new RuntimeException("@" + en.toString() + " &UIBindKey=" + attr.getUIBindKey() + " @Key=" + attr.getKey());
+                        }
+
+                        SysEnums ses = new SysEnums(attr.getUIBindKey(), attr.UITag);
+                        val = val + "," + ses.GenerCaseWhenForOracle(mainTable, attr.getKey(), attr.getField(), attr.getUIBindKey(), attr.getDefaultVal().toString());
                     }
                     break;
                 case DataType.AppInt:

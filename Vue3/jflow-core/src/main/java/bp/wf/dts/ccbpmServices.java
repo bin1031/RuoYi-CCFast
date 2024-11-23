@@ -12,12 +12,12 @@ import bp.wf.*;
 import java.util.*;
 import java.time.*;
 
-/** 
+/**
  ccbpm服务
 */
 public class ccbpmServices extends Method
 {
-	/** 
+	/**
 	 ccbpm服务
 	*/
 	public ccbpmServices()
@@ -32,7 +32,7 @@ public class ccbpmServices extends Method
 	public void Init()
 	{
 	}
-	/** 
+	/**
 	 当前的操纵员是否可以执行这个方法
 	*/
 	@Override
@@ -40,10 +40,10 @@ public class ccbpmServices extends Method
 	{
 		return true;
 	}
-	/** 
+	/**
 	 开始执行方法.
-	 
-	 @return 
+
+	 @return
 	*/
 	@Override
 	public Object Do() throws Exception {
@@ -85,7 +85,7 @@ public class ccbpmServices extends Method
 
 		return "执行完成...";
 	}
-	/** 
+	/**
 	 逾期流程
 	*/
 	private void DoOverDueFlow() throws Exception {
@@ -164,12 +164,12 @@ public class ccbpmServices extends Method
 		generTab = DBAccess.RunSQLReturnTable(sql);
 		for (DataRow row : generTab.Rows)
 		{
-			String fk_flow = row.get("FK_Flow") + "";
-			int fk_node = Integer.parseInt(row.get("FK_Node") + "");
-			long workid = Long.parseLong(row.get("WorkID") + "");
-			String title = row.get("Title") + "";
-			String compleateTime = row.get("SDTOfNode") + "";
-			String starter = row.get("Starter") + "";
+			String fk_flow = row.getValue("FK_Flow") + "";
+			int fk_node = Integer.parseInt(row.getValue("FK_Node") + "");
+			long workid = Long.parseLong(row.getValue("WorkID") + "");
+			String title = row.getValue("Title") + "";
+			String compleateTime = row.getValue("SDTOfNode") + "";
+			String starter = row.getValue("Starter") + "";
 			Node node = new Node(fk_node);
 			if (node.getItIsStartNode())
 			{
@@ -243,12 +243,12 @@ public class ccbpmServices extends Method
 		String info = "";
 		for (DataRow row : generTab.Rows)
 		{
-			String fk_flow = row.get("FK_Flow") + "";
-			int fk_node = Integer.parseInt(row.get("FK_Node") + "");
-			long workid = Long.parseLong(row.get("WorkID") + "");
-			String title = row.get("Title") + "";
-			String compleateTime = row.get("SDTOfNode") + "";
-			String starter = row.get("Starter") + "";
+			String fk_flow = row.getValue("FK_Flow") + "";
+			int fk_node = Integer.parseInt(row.getValue("FK_Node") + "");
+			long workid = Long.parseLong(row.getValue("WorkID") + "");
+			String title = row.getValue("Title") + "";
+			String compleateTime = row.getValue("SDTOfNode") + "";
+			String starter = row.getValue("Starter") + "";
 
 			GenerWorkerLists gwls = new GenerWorkerLists();
 			gwls.Retrieve(GenerWorkerListAttr.WorkID, workid, GenerWorkerListAttr.FK_Node, fk_node, null);
@@ -463,7 +463,7 @@ public class ccbpmServices extends Method
 		}
 		Log.DebugWriteInfo("结束扫描逾期流程数据.");
 	}
-	/** 
+	/**
 	 特殊处理天津的流程
 	 当指定的节点，到了10号，15号自动向下发送.
 	*/
@@ -504,12 +504,12 @@ public class ccbpmServices extends Method
 		String msg = "";
 		for (DataRow row : generTab.Rows)
 		{
-			String fk_flow = row.get("FK_Flow") + "";
-			String fk_node = row.get("FK_Node") + "";
-			long workid = Long.parseLong(row.get("WorkID") + "");
-			String title = row.get("Title") + "";
-			String compleateTime = row.get("SDTOfNode") + "";
-			String starter = row.get("Starter") + "";
+			String fk_flow = row.getValue("FK_Flow") + "";
+			String fk_node = row.getValue("FK_Node") + "";
+			long workid = Long.parseLong(row.getValue("WorkID") + "");
+			String title = row.getValue("Title") + "";
+			String compleateTime = row.getValue("SDTOfNode") + "";
+			String starter = row.getValue("Starter") + "";
 			try
 			{
 				Node node = new Node(Integer.parseInt(fk_node));
@@ -543,7 +543,7 @@ public class ccbpmServices extends Method
 		}
 		Log.DebugWriteInfo("结束扫描逾期流程数据.");
 	}
-	/** 
+	/**
 	 发送消息
 	*/
 	private void DoSendMsg() throws Exception {
@@ -573,9 +573,9 @@ public class ccbpmServices extends Method
 
 			///#endregion 发送消息
 	}
-	/** 
+	/**
 	 发送邮件。
-	 
+
 	 @param sms
 	*/
 	public final void SendMail(SMS sms) throws Exception {

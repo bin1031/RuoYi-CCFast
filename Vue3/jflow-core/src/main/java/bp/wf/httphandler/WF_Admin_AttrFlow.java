@@ -699,7 +699,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		try {
 			String billNos="";
 			for (DataRow dr : dt.Rows) {
-				String billNo = dr.get("审批编号").toString();
+				String billNo = dr.getValue("审批编号").toString();
 				if(billNos.contains(billNo+"@")){
 					continue;
 				}
@@ -708,7 +708,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 				gwf.Retrieve(GenerWorkFlowAttr.BillNo, billNo, GenerWorkFlowAttr.FK_Flow, flowNo);
 				if(gwf!=null)
 				{
-					String checkLog = dr.get("审批记录(含处理人UserID)").toString();
+					String checkLog = dr.getValue("审批记录(含处理人UserID)").toString();
 					if (DataType.IsNullOrEmpty(checkLog) == true)
 						return "err@excel模板错误:您需要将[审批记录(含处理人UserID)] 列设置为文本类型,导入不进来.";
 
@@ -870,10 +870,10 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 			String billNos="";
 			for (DataRow dr: dt.Rows)
 			{
-				String title = dr.get("标题").toString();
-				String billNo = dr.get("审批编号").toString();
-				String endRDT=dr.get("完成时间").toString();
-				String startRDT=dr.get("发起时间").toString();
+				String title = dr.getValue("标题").toString();
+				String billNo = dr.getValue("审批编号").toString();
+				String endRDT=dr.getValue("完成时间").toString();
+				String startRDT=dr.getValue("发起时间").toString();
 				String mapDtl="";
 
 				if(billNos.contains(billNo+"@")){
@@ -900,8 +900,8 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 					billNos+=billNo+"@";
 
 				//处理用户信息.
-				String starterID = dr.get("发起人UserID").toString();
-				String checkLog = dr.get("审批记录(含处理人UserID)").toString();
+				String starterID = dr.getValue("发起人UserID").toString();
+				String checkLog = dr.getValue("审批记录(含处理人UserID)").toString();
 
 				if (DataType.IsNullOrEmpty(checkLog) == true)
 					return "err@excel模板错误:您需要将[审批记录(含处理人UserID)] 列设置为文本类型,导入不进来.";
@@ -939,7 +939,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 									if(!ath.getName().equals(colName))
 										continue;
 									//获得附件内容.
-									String docs = dr.get(colName).toString();
+									String docs = dr.getValue(colName).toString();
 									if (DataType.IsNullOrEmpty(docs) == true)
 										continue;
 
@@ -988,12 +988,12 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 					||colName.equals("审批结果")||colName.equals("耗时(时:分:秒)")||colName.equals("历史审批人姓名"))
 						continue;
 					if(colName.equals("完成时间")) {
-						ndrpt.SetValByKey("FlowEnderRDT", dr.get(colName).toString());
+						ndrpt.SetValByKey("FlowEnderRDT", dr.getValue(colName).toString());
 						continue;
 					}
 					if(colName.equals("发起时间")) {
-						ndrpt.SetValByKey("RDT", dr.get(colName).toString());
-						ndrpt.SetValByKey("FlowStartRDT", dr.get(colName).toString());
+						ndrpt.SetValByKey("RDT", dr.getValue(colName).toString());
+						ndrpt.SetValByKey("FlowStartRDT", dr.getValue(colName).toString());
 						continue;
 					}
 					for (MapAttr attr:attrs.ToJavaList()){
@@ -1020,13 +1020,13 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 									|| attr.getUIContralType()==UIContralType.CheckBok)
 									&&attr.getMyDataType()==DataType.AppInt
 									&&attr.getLGType()== FieldTypeS.Enum){
-								if(DataType.IsNullOrEmpty(dr.get(colName).toString().replaceAll("\n", "")))
+								if(DataType.IsNullOrEmpty(dr.getValue(colName).toString().replaceAll("\n", "")))
 									ndrpt.SetValByKey(attr.getKeyOfEn(), "-1");
 								else {
 									SysEnums sysEnums = new SysEnums();
 									sysEnums.Retrieve(SysEnumAttr.EnumKey, attr.getUIBindKey());
 									for (SysEnum sysEnum : sysEnums.ToJavaList()) {
-										if (sysEnum.getLab().equals(dr.get(colName).toString()))
+										if (sysEnum.getLab().equals(dr.getValue(colName).toString()))
 											ndrpt.SetValByKey(attr.getKeyOfEn(), sysEnum.getIntKey());
 									}
 								}
@@ -1034,21 +1034,21 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 							else if(attr.getUIContralType()== UIContralType.DDL
 									&&attr.getMyDataType()==DataType.AppString
 									&&attr.getLGType()== FieldTypeS.Normal){
-								if(DataType.IsNullOrEmpty(dr.get(colName).toString()))
+								if(DataType.IsNullOrEmpty(dr.getValue(colName).toString()))
 									ndrpt.SetValByKey(attr.getKeyOfEn(), "-1");
 								else{
 									SFTable sfTable=new SFTable(attr.getUIBindKey());
 									DataTable sdDt=sfTable.GenerHisDataTable();
 									for (DataRow row: sdDt.Rows){
-										if(row.get("Name").toString().equals(dr.get(colName).toString().replaceAll("\n", ""))) {
-											ndrpt.SetValByKey(attr.getKeyOfEn(), row.get("No").toString());
-											ndrpt.SetValByKey(attr.getKeyOfEn()+"T", row.get("Name").toString());
+										if(row.getValue("Name").toString().equals(dr.getValue(colName).toString().replaceAll("\n", ""))) {
+											ndrpt.SetValByKey(attr.getKeyOfEn(), row.getValue("No").toString());
+											ndrpt.SetValByKey(attr.getKeyOfEn()+"T", row.getValue("Name").toString());
 										}
 									}
 								}
 							}
 							else{
-								ndrpt.SetValByKey(attr.getKeyOfEn(), dr.get(colName).toString());
+								ndrpt.SetValByKey(attr.getKeyOfEn(), dr.getValue(colName).toString());
 							}
 						}
 						catch (Exception ex)
@@ -1281,7 +1281,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		if(DataType.IsNullOrEmpty(mapData))
 			return "";
 		boolean isHaveDtl=false;
-		String fqsj=dr.get("发起时间").toString();
+		String fqsj=dr.getValue("发起时间").toString();
 		GEDtl dtl = new GEDtl(mapData);
 		dtl.setOID(DBAccess.GenerOID("Dtl"));
 		dtl.setRec(Rec);
@@ -1314,7 +1314,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 							if(!ath.getName().equals(attrName))
 								continue;
 							//获得附件内容.
-							String docs = dr.get(dc.ColumnName).toString();
+							String docs = dr.getValue(dc.ColumnName).toString();
 							if (DataType.IsNullOrEmpty(docs) == true)
 								continue;
 
@@ -1362,13 +1362,13 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 							if(mapAttr.getUIContralType()== UIContralType.DDL
 									&&mapAttr.getMyDataType()==DataType.AppInt
 									&&mapAttr.getLGType()== FieldTypeS.Enum){
-								if(DataType.IsNullOrEmpty(dr.get(colName).toString()))
+								if(DataType.IsNullOrEmpty(dr.getValue(colName).toString()))
 									dtl.SetValByKey(mapAttr.getKeyOfEn(), "-1");
 								else {
 									SysEnums sysEnums = new SysEnums();
 									sysEnums.Retrieve(SysEnumAttr.EnumKey, mapAttr.getUIBindKey());
 									for (SysEnum sysEnum : sysEnums.ToJavaList()) {
-										if (sysEnum.getLab().equals(dr.get(colName).toString().replaceAll("\n", ""))) {
+										if (sysEnum.getLab().equals(dr.getValue(colName).toString().replaceAll("\n", ""))) {
 											dtl.SetValByKey(mapAttr.getKeyOfEn(), sysEnum.getIntKey());
 
 										}
@@ -1378,21 +1378,21 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 							else if(mapAttr.getUIContralType()== UIContralType.DDL
 									&&mapAttr.getMyDataType()==DataType.AppString
 									&&mapAttr.getLGType()== FieldTypeS.Normal){
-								if(DataType.IsNullOrEmpty(dr.get(colName).toString()))
+								if(DataType.IsNullOrEmpty(dr.getValue(colName).toString()))
 									dtl.SetValByKey(mapAttr.getKeyOfEn(), "-1");
 								else{
 									SFTable sfTable=new SFTable(mapAttr.getUIBindKey());
 									DataTable sdDt=sfTable.GenerHisDataTable();
 									for (DataRow row: sdDt.Rows){
-										if(row.get("Name").toString().equals(dr.get(colName).toString().replaceAll("\n", ""))) {
-											dtl.SetValByKey(mapAttr.getKeyOfEn(), row.get("No").toString());
-											dtl.SetValByKey(mapAttr.getKeyOfEn() + "T", row.get("Name").toString());
+										if(row.getValue("Name").toString().equals(dr.getValue(colName).toString().replaceAll("\n", ""))) {
+											dtl.SetValByKey(mapAttr.getKeyOfEn(), row.getValue("No").toString());
+											dtl.SetValByKey(mapAttr.getKeyOfEn() + "T", row.getValue("Name").toString());
 										}
 									}
 								}
 							}
 							else{
-								dtl.SetValByKey(mapAttr.getKeyOfEn(), dr.get(colName).toString());
+								dtl.SetValByKey(mapAttr.getKeyOfEn(), dr.getValue(colName).toString());
 								isHaveDtl=true;
 							}
 						}

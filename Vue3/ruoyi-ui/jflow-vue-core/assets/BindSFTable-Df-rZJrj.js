@@ -1,0 +1,1 @@
+import{a6 as e}from"./entry/index-BZw8_39J-1732326510411.js";const t={name:"BindSFTable"};function o(n,r,a,c,l,s){return null}const _=e(t,[["render",o]]),p=Object.freeze(Object.defineProperty({__proto__:null,default:_},Symbol.toStringTag,{value:"Module"}));export{p as _};

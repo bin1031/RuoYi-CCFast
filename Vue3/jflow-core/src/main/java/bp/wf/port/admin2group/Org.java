@@ -111,7 +111,7 @@ public class Org extends EntityNoName {
 
         map.AddTBString(OrgAttr.ParentNo, null, "ParentNo", false, false, 0, 60, 200, false);
         map.AddTBString(OrgAttr.ParentName, null, "ParentName", false, false, 0, 60, 200, false);
-        
+
         map.AddTBInt("FlowNums", 0, "流程数", true, true);
         map.AddTBInt("FrmNums", 0, "表单数", true, true);
         map.AddTBInt("Users", 0, "用户数", true, true);

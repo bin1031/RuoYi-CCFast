@@ -451,30 +451,30 @@ public class WF_Admin_AI_Client {
         dt.Columns.Add("ModuelNo"); //模块的编号.
 
         dr = dt.NewRow();
-        dr.set("No", "001");
-        dr.set("Name", "车辆台账");
-        dr.set("MenuType", "Dict");
-        dr.set("ModuelNo", "001"); //模块编号.
+        dr.setValue("No", "001");
+        dr.setValue("Name", "车辆台账");
+        dr.setValue("MenuType", "Dict");
+        dr.setValue("ModuelNo", "001"); //模块编号.
         dt.Rows.add(dr);
 
         dr = dt.NewRow();
-        dr.set("No", "002");
-        dr.set("Name", "加油记录列表");
-        dr.set("MenuType", "Bill");
-        dr.set("ModuelNo", "002"); //模块编号.
+        dr.setValue("No", "002");
+        dr.setValue("Name", "加油记录列表");
+        dr.setValue("MenuType", "Bill");
+        dr.setValue("ModuelNo", "002"); //模块编号.
         dt.Rows.add(dr);
 
         dr = dt.NewRow();
-        dr.set("No", "005");
-        dr.set("Name", "车辆使用报告");
-        dr.set("MenuType", "Rpt");
-        dr.set("ModuelNo", "003"); //模块编号.
+        dr.setValue("No", "005");
+        dr.setValue("Name", "车辆使用报告");
+        dr.setValue("MenuType", "Rpt");
+        dr.setValue("ModuelNo", "003"); //模块编号.
 
         dr = dt.NewRow();
-        dr.set("No", "005");
-        dr.set("Name", "加油费用统计");
-        dr.set("MenuType", "Rpt");
-        dr.set("ModuelNo", "003"); //模块编号.
+        dr.setValue("No", "005");
+        dr.setValue("Name", "加油费用统计");
+        dr.setValue("MenuType", "Rpt");
+        dr.setValue("ModuelNo", "003"); //模块编号.
         dt.Rows.add(dr);
         ds.Tables.add(dt);
 //C# TO JAVA CONVERTER TASK: There is no preprocessor in Java:

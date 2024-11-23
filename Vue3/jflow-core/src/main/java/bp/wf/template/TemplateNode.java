@@ -251,7 +251,7 @@ public class TemplateNode extends Entity
 			map.AddBoolean("CanCelEnable", false, "是否启用", true, true);
 		}
 		map.AddTBString("TZWorkerLab", "调整未来处理人", "调整未来处理人", true, false, 0, 50, 10);
-		map.AddTBInt("TZWorkerEnable", 0, "是否启用", true, true);
+		map.AddBoolean("TZWorkerEnable", false, "是否启用调整未来处理人?", true, true);
 
 		map.AddTBInt("TZWorkerRole", 0, "调整规则",false,true);
 		map.AddTBString("DownGovPDFLab", "下载公文正文(pdf)", "下载公文正文(pdf)", true, false, 0, 50, 10);

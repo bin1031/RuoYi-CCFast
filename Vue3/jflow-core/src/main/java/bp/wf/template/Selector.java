@@ -373,8 +373,49 @@ public class Selector extends Entity
 		// 定义数据容器.
 		DataSet ds = new DataSet();
 
+
 		//求部门.
 		String sqlGroup = this.getSelectorP1(); // @sly
+		String sqlDB = this.getSelectorP2(); //人员
+
+		if(DataType.IsNullOrEmpty(sqlGroup) && DataType.IsNullOrEmpty(sqlDB)){
+			String sql = this.GetValStringByKey(NodeAttr.DeliveryParas);
+			if(DataType.IsNullOrEmpty(sql))
+				throw new RuntimeException("接收人配置的固定范围选择按SQL计算时为空");
+			//设置空的部门
+			DataTable dtDept = new DataTable();
+			dtDept.Columns.Add("No");
+			dtDept.Columns.Add("Name");
+			dtDept.setTableName("Depts");
+			ds.Tables.add(dtDept);
+			sql = bp.wf.Glo.DealSQLExp(sql,en,null);
+			DataTable dt = DBAccess.RunSQLReturnTable(sql);
+			dt.setTableName("Emps");
+			ds.Tables.add(dt);
+			//转换大小写
+			for (DataColumn col : dt.Columns)
+			{
+				String colName = col.ColumnName;
+				switch (colName)
+				{
+					case "no":
+					case "NO":
+						col.ColumnName = "No";
+						break;
+					case "name":
+					case "NAME":
+						col.ColumnName = "Name";
+						break;
+					case "fk_dept":
+					case "FK_DEPT":
+						col.ColumnName = "FK_Dept";
+						break;
+					default:
+						break;
+				}
+			}
+			return ds;
+		}
 		if (DataType.IsNullOrEmpty(sqlGroup) == false && sqlGroup.length() > 6)
 		{
 			sqlGroup = bp.wf.Glo.DealExp(sqlGroup, en, null); //@祝梦娟
@@ -400,7 +441,7 @@ public class Selector extends Entity
 		}
 
 		//求人员范围.
-		String sqlDB = this.getSelectorP2();
+
 		sqlDB = bp.wf.Glo.DealExp(sqlDB, en, null); //@祝梦娟
 
 		DataTable dtEmp = DBAccess.RunSQLReturnTable(sqlDB);

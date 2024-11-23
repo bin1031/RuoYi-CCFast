@@ -3,6 +3,7 @@ package bp.ccbill;
 import bp.en.EntityMyPK;
 import bp.en.Map;
 import bp.en.UAC;
+import bp.sys.CCBPMRunModel;
 import bp.sys.FrmBtnAttr;
 
 /** 
@@ -131,9 +132,21 @@ public class GenerWorker extends EntityMyPK
 		map.AddTBString("CheckerNote", null, "审核意见", true, false, 0, 500, 10);
 		//参数.
 		map.AddTBString(GenerBillAttr.AtPara, null, "参数", true, false, 0, 2000, 10);
+		map.AddTBString("OrgNo", null, "OrgNo", true, false, 0, 500, 10);
 		this.set_enMap(map);
 		return this.get_enMap();
 	}
 
 		///#endregion
+
+	@Override
+	protected boolean beforeInsert() throws Exception {
+		if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
+		{
+			this.SetValByKey("OrgNo", bp.web.WebUser.getOrgNo());
+		}
+
+		return super.beforeInsert();
+	}
+
 }

@@ -1,1 +1,0 @@
-import{I as e,d as o,av as a}from"./antd-BwNFthHA.js";import{f as l}from"./vue-DzcqfZyh.js";const s={props:{dataModel:{type:Object,default:()=>({})}},components:{AntInput:e,AntSelect:o,AntSelectOption:a},setup(t){return{modelVal:l(t.dataModel)}},template:"#form-html-content"};export{s as default};

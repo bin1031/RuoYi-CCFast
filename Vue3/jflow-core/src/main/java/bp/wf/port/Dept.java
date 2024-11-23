@@ -7,7 +7,7 @@ import bp.*;
 import bp.wf.*;
 import java.util.*;
 
-/** 
+/**
  部门(即将弃用)
 */
 public class Dept extends EntityNoName
@@ -20,7 +20,7 @@ public class Dept extends EntityNoName
 	public final void setIdx(int value){
 		this.SetValByKey(DeptAttr.Idx, value);
 	}
-	/** 
+	/**
 	 父节点编号
 	*/
 	public final String getParentNo()  {
@@ -46,15 +46,15 @@ public class Dept extends EntityNoName
 
 
 		///#region 构造函数
-	/** 
+	/**
 	 部门
 	*/
 	public Dept()
 	{
 	}
-	/** 
+	/**
 	 部门
-	 
+
 	 @param no 编号
 	*/
 	public Dept(String no) throws Exception
@@ -66,7 +66,7 @@ public class Dept extends EntityNoName
 
 
 		///#region 重写方法
-	/** 
+	/**
 	 UI界面上的访问控制
 	*/
 	@Override
@@ -77,7 +77,7 @@ public class Dept extends EntityNoName
 		uac.IsInsert = false;
 		return uac;
 	}
-	/** 
+	/**
 	 Map
 	*/
 	@Override
@@ -119,23 +119,23 @@ public class Dept extends EntityNoName
 
 		return super.beforeDelete();
 	}
-	/** 
+	/**
 	 跳转到单机版二级管理员设置
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String ToSetAdminer() {
 		return "../../../GPM/SetAdminer.htm?FK_Dept=" + this.getNo();
 	}
-	/** 
+	/**
 	 设置单机版二级管理员
-	 
+
 	 @param adminer
-	 @return 
+	 @return
 	*/
 	public final String DoSetAdminer(String adminer, String userName) throws Exception {
 		GloVar gloVar = new GloVar();
-		gloVar.setNo(this.getNo() + "_" + adminer + "_Adminer");
+		gloVar.setNo(adminer + "_Adminer");
 		if (gloVar.RetrieveFromDBSources() == 1)
 		{
 			return userName + "已经设置成部门[" + this.getName() + "]的二级管理员";
@@ -159,7 +159,7 @@ public class Dept extends EntityNoName
 
 			//设置流程树权限.
 			fs.setNo(this.getNo());
-			fs.setName("流程树");
+			fs.setName(this.getName());
 			fs.setParentNo(root.getNo());
 			fs.setIdx(999);
 			fs.DirectInsert();
@@ -202,7 +202,7 @@ public class Dept extends EntityNoName
 		ft.setNo(this.getNo());
 		if (ft.RetrieveFromDBSources() == 0)
 		{
-			ft.setName("表单树");
+			ft.setName(this.getName());
 			ft.setParentNo(ftRoot.getNo());
 			ft.setIdx(999);
 			ft.DirectInsert();

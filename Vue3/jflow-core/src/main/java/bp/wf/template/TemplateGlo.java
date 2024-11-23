@@ -135,6 +135,27 @@ public class TemplateGlo
 					continue;
 				case "name":
 					break;
+				case "atpara":
+					if(DataType.IsNullOrEmpty(val)==false){
+						AtPara atPara = new AtPara(val);
+						String item = atPara.GetValStrByKey("DTSSpecNodes");
+						if(DataType.IsNullOrEmpty(item) == false){
+							String[] nodeIDs = item.split(",");
+							String nodeIDStr = "";
+							for(String nodeID : nodeIDs){
+								//节点编号长度小于流程编号长度则为异常数据，异常数据不进行处理
+								if (nodeID.length() < iOldFlowLength)
+									throw new RuntimeException("@导入模板名称：" + oldFlowName + "；节点WF_Flow下DTSSpecNodes值错误:" + val);
+								nodeIDStr += flowID + nodeID.substring(iOldFlowLength)+",";
+							}
+							if(nodeIDStr.endsWith(","))
+								nodeIDStr = nodeIDStr.substring(0,nodeIDStr.length()-1);
+							atPara.SetVal("DTSSpecNodes",nodeIDStr);
+							val = atPara.GenerAtParaStrs();
+						}
+
+					}
+					break;
 				default:
 					break;
 			}
@@ -280,7 +301,48 @@ public class TemplateGlo
 			switch (dt.TableName)
 			{
 				case "WF_Flow": //模版文件。
+				case "WF_SyncDataField":
 					continue;
+				case "WF_SyncData":
+					DataTable fieldDt = ds.GetTableByName("WF_SyncDataField");
+					SyncDataField syncDataField = null;
+					for(DataRow dr:dt.Rows){
+						SyncData syncData = new SyncData();
+						for(DataColumn dc :dt.Columns){
+							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
+							if (val == null)
+								continue;
+							if(dc.ColumnName.toLowerCase().equals("flowno"))
+								val = fl.getNo();
+							syncData.SetValByKey(dc.ColumnName, val);
+						}
+						String mypk = syncData.getMyPK();
+						String newMyPK = DBAccess.GenerGUID(0, null, null);
+						//判断是否有SyncDataField
+						for(DataRow drr : fieldDt.Rows){
+							String refPKVal = drr.getValue("RefPKVal").toString();
+							if(refPKVal.equals(mypk)==false)
+								continue;
+							syncDataField = new SyncDataField();
+							for(DataColumn dc :fieldDt.Columns){
+								String val = drr.getValue(dc.ColumnName) == null ? null: drr.getValue(dc.ColumnName).toString();
+								if (val == null)
+									continue;
+								if(dc.ColumnName.toLowerCase().equals("refpkval"))
+									val = mypk;
+								if(dc.ColumnName.toLowerCase().equals("flowno"))
+									val = fl.getNo();
+								syncDataField.SetValByKey(dc.ColumnName, val);
+							}
+							syncDataField.setMyPK(syncDataField.getRefPKVal()+"_"+syncDataField.getAttrKey());
+							syncDataField.Insert();
+							continue;
+						}
+						syncData.setMyPK(newMyPK);
+						syncData.Insert();
+					}
+					break;
+
 				case "WF_NodeSubFlow": //延续子流程.
 					for (DataRow dr : dt.Rows)
 					{
@@ -1433,6 +1495,7 @@ public class TemplateGlo
 							}
 							ccRole.SetValByKey(dc.ColumnName, val);
 						}
+						ccRole.SetValByKey(CCRoleAttr.FlowNo,flowID);
 						ccRole.setMyPK(DBAccess.GenerGUID());
 						ccRole.Insert();
 					}

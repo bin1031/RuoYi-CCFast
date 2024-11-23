@@ -726,7 +726,15 @@ public class BtnLab extends Entity
 	public final int getCancelRole()  {
 		return this.GetValIntByKey(BtnAttr.CancelRole);
 	}
-
+	public final String getTZWorkerLab(){
+		return this.GetValStringByKey("TZWorkerLab");
+	}
+	public final boolean getTZWorkerEnable(){
+		return this.GetValBooleanByKey("TZWorkerEnable");
+	}
+	public final int getTZWorkerRole(){
+		return this.GetValIntByKey("TZWorkerRole");
+	}
 		///#endregion
 
 		///#region 构造方法
@@ -761,6 +769,8 @@ public class BtnLab extends Entity
 		map.AddGroupAttr("处理器按钮权限", "");
 		map.AddTBIntPK(BtnAttr.NodeID, 0, "节点ID", true, true);
 		map.AddTBString(BtnAttr.Name, null, "节点名称", true, true, 0, 200, 10);
+		map.AddTBString(NodeAttr.FK_Flow, null, "流程编号", false, false, 0, 5, 10);
+		map.AddTBString(NodeAttr.FlowName, null, "流程名", false, true, 0, 200, 10);
 
 
 			///#region  功能按钮状态
@@ -985,6 +995,10 @@ public class BtnLab extends Entity
 		map.AddBoolean(BtnAttr.ChangeDeptEnable, false, "是否启用切换组织/部门", true, true);
 		map.AddTBString("SubmitSF", "提交身份", "提交身份", true, false, 0, 50, 10);
 		map.AddDDLSysEnum("SubmitSFEnable", 0, "提交身份", true, true, "SubmitSFEnable", "@0=禁用@1=部门身份@2=部门与角色身份");
+
+		map.AddTBString("TZWorkerLab", "调整未来处理人", "调整未来处理人", true, false, 0, 50, 10);
+		map.AddBoolean("TZWorkerEnable", false, "是否启用调整未来处理人?", true, true);
+		map.AddDDLSysEnum("TZWorkerRole", 0, "调整规则", true, true, BtnAttr.NextRole, "@0=禁用@1=可移除计算的处理人@2=不可移除计算的处理人", false);
 
 		map.AddTBString(BtnAttr.PreplaceWokerLab, "预置处理人", "预置处理人", true, false, 0, 20, 10);
 		map.AddDDLSysEnum(BtnAttr.PreplaceWokerEnable, 0, "规则", true, true, "PreplaceWokerEnable", "@0=不启用@1=单独启用@2=发送前打开@3=发送于单独启用");

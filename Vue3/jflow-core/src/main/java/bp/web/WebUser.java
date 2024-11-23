@@ -292,17 +292,19 @@ public class WebUser {
      * 退回
      */
     public static void Exit() throws Exception {
+        String guid = DBAccess.GenerGUID();
+        /*Paras paras = new Paras();
+        String dbStr = SystemConfig.getAppCenterDBVarStr();
+        paras.SQL="UPDATE WF_Emp SET AtPara=REPLACE(AtPara,'@Token_PC="+dbStr+"Token1', '@Token_PC="+dbStr+"Token2') WHERE No="+dbStr+"UserNo";
+        paras.Add("Token1",WebUser.getToken());
+        paras.Add("Token2",guid);
+        paras.Add("UserNo",WebUser.getNo());*/
+        String sql = "UPDATE WF_Emp SET AtPara = REPLACE(AtPara, '@Token_PC=" + WebUser.getToken() + "', '@Token_PC=" + guid + "') WHERE No = '" + WebUser.getNo() + "'";
+        DBAccess.RunSQL( sql);
+
         if(SystemConfig.getRedisIsEnable()){
             String token = getIp();
             if(DataType.IsNullOrEmpty(token)==false && WebUser.getIsAdmin()==false) {
-                String guid = DBAccess.GenerGUID();
-                Paras paras = new Paras();
-                String dbStr = SystemConfig.getAppCenterDBVarStr();
-                paras.SQL="UPDATE WF_Emp SET AtPara=REPLACE(AtPara,'@Token_PC="+dbStr+"Token1', '@Token_PC="+dbStr+"Token2) WHERE No ="+dbStr+"No";
-                paras.Add("Token1",WebUser.getToken());
-                paras.Add("Token2",guid);
-                paras.Add("No",WebUser.getNo());
-                DBAccess.RunSQL( paras.SQL);
                 getWebUser_Redis().remove("WebUser_" + token);
             }
         }
@@ -593,7 +595,7 @@ public class WebUser {
         try{
             if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single) {
                 GloVar gloVar = new GloVar();
-                gloVar.setNo(WebUser.getDeptNo() + "_" + WebUser.getNo() + "_Adminer");
+                gloVar.setNo(WebUser.getNo() + "_Adminer");
                 if(gloVar.RetrieveFromDBSources()==0)
                     return false; //单机版.
                 return true;
@@ -615,6 +617,22 @@ public class WebUser {
         return false;
     }
 
+    public static String getRootNo() throws Exception {
+        if (WebUser.getNo().equals("Admin"))
+            return "0";
+        if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+        {
+            if (WebUser.getIsAdmin())
+            {
+                GloVar gloVar = new GloVar();
+                gloVar.setNo(WebUser.getNo() + "_Adminer");
+                if (gloVar.RetrieveFromDBSources() == 1)
+                    return gloVar.getNote(); //单机版.
+            }
+            return "0";
+        }
+        return WebUser.getOrgNo();
+    }
     /**
      * 编号
      */

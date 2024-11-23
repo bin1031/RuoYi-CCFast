@@ -145,9 +145,12 @@ public class FullSA
 		}
 		catch(Exception ex)
 		{
-			if (ex.getMessage().contains("url@") == false)
+			if (ex.getMessage().contains("@没有找到可接受的工作人员") == true)
+				dt = new DataTable();
+			else if (ex.getMessage().contains("url@") == false)
 				throw new Exception(ex.getMessage());
-			dt = new DataTable();
+			else dt = new DataTable();
+
 		}
 
 
@@ -155,45 +158,50 @@ public class FullSA
 		{
 			throw new RuntimeException(bp.wf.Glo.multilingual("@没有找到接收人.", "WorkNode", "not_found_receiver"));
 		}
-
-		//删除可能有的数据.
-		DBAccess.RunSQL("DELETE FROM WF_SelectAccper WHERE WorkID=" + this.WorkID + " AND FK_Node =" + toNode.getNodeID());
-
-		//把人员保存进去.
 		SelectAccper sa = new SelectAccper();
-		String empNo=",";
-		for (DataRow dr : dt.Rows)
-		{
-			String no = dr.getValue(0).toString();
-			String name = "";
-			if (dt.Columns.size()== 2)
+		if(dt.Rows.size()!=0){
+			//删除可能有的数据.
+			DBAccess.RunSQL("DELETE FROM WF_SelectAccper WHERE WorkID=" + this.WorkID + " AND FK_Node =" + toNode.getNodeID());
+			//把人员保存进去.
+			String empNo=",";
+			for (DataRow dr : dt.Rows)
 			{
-				name = dr.getValue(0).toString();
-			}
-			if(empNo.contains(","+no+","))
-				continue;
-			empNo+=no+",";
-			sa = new SelectAccper();
-			sa.setEmpNo(no);
-			sa.setEmpName(name);
-			sa.setNodeID(toNd.getNodeID());
-			sa.setNodeName(toNd.getName());
-			sa.setNodeIdx(toNd.getStep()); //步骤.
+				String no = dr.getValue(0).toString();
+				String name = "";
+				if (dt.Columns.size()== 2)
+				{
+					name = dr.getValue(1).toString();
+				}
+				if(empNo.contains(","+no+","))
+					continue;
+				empNo+=no+",";
+				sa = new SelectAccper();
+				sa.setEmpNo(no);
+				sa.setEmpName(name);
+				sa.setNodeID(toNd.getNodeID());
+				sa.setNodeName(toNd.getName());
+				sa.setNodeIdx(toNd.getStep()); //步骤.
 
-			sa.setWorkID(this.WorkID);
-			sa.setInfo("无");
-			sa.setAccType(0);
-			sa.ResetPK();
-			if (sa.getIsExits())
-			{
-				continue;
+				sa.setWorkID(this.WorkID);
+				sa.setInfo("无");
+				sa.setAccType(0);
+				sa.ResetPK();
+				if (sa.getIsExits())
+				{
+					continue;
+				}
+				//计算接受任务时间与应该完成任务时间.
+				InitDT(sa, toNode);
+				sa.SetPara("IsFullSA", 0);//IsFullSA是否是计算出的处理人，0表示是，1表示否
+				sa.Insert();
 			}
-			//计算接受任务时间与应该完成任务时间.
-			InitDT(sa, toNode);
-			sa.SetPara("IsFullSA", 0);//IsFullSA是否是计算出的处理人，0表示是，1表示否
-			sa.Insert();
+
+		}else{
+			SelectAccpers sas = new SelectAccpers();
+			sas.Retrieve("WorkID",this.WorkID,"FK_Node",toNode.getNodeID());
+			if(sas.size()>0)
+				sa = (SelectAccper)sas.get(0);
 		}
-
 		//定义变量.
 		WebUserCopy myWebUser = new WebUserCopy();
 		if (DataType.IsNullOrEmpty(sa.getEmpNo()) == true)

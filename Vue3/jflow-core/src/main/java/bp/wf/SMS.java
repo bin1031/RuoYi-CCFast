@@ -9,16 +9,16 @@ import bp.wf.template.PushMsg;
 import bp.wf.template.PushMsgAttr;
 import bp.wf.template.PushMsgs;
 
-/** 
+/**
  消息
 */
 public class SMS extends EntityMyPK
 {
 
 		///#region 新方法 2013
-	/** 
+	/**
 	 发送消息
-	 
+
 	 @param userNo 接受人
 	 @param msgTitle 标题
 	 @param msgDoc 内容
@@ -81,7 +81,7 @@ public class SMS extends EntityMyPK
 
 
 		///#region 手机短信属性
-	/** 
+	/**
 	 手机号码
 	*/
 	public final String getMobile() {
@@ -90,7 +90,7 @@ public class SMS extends EntityMyPK
 	public final void setMobile(String value) throws Exception {
 		SetValByKey(SMSAttr.Mobile, value);
 	}
-	/** 
+	/**
 	 手机状态
 	*/
 	public final MsgSta getHisMobileSta() {
@@ -99,7 +99,7 @@ public class SMS extends EntityMyPK
 	public final void setHisMobileSta(MsgSta value) throws Exception {
 		SetValByKey(SMSAttr.MobileSta, value.getValue());
 	}
-	/** 
+	/**
 	 手机信息
 	*/
 	public final String getMobileInfo() {
@@ -116,7 +116,7 @@ public class SMS extends EntityMyPK
 	public final String getPushModel() {
 		return this.GetParaString(SMSAttr.PushModel);
 	}
-	/** 
+	/**
 	 参数
 	*/
 	public final String getAtPara()  {
@@ -125,7 +125,7 @@ public class SMS extends EntityMyPK
 	public final void setAtPara(String value)  {
 		this.SetValByKey("AtPara", value);
 	}
-	/** 
+	/**
 	 邮件状态
 	*/
 	public final MsgSta getHisEmailSta() {
@@ -134,7 +134,7 @@ public class SMS extends EntityMyPK
 	public final void setHisEmailSta(MsgSta value)  {
 		this.SetValByKey(SMSAttr.EmailSta, value.getValue());
 	}
-	/** 
+	/**
 	 Email
 	*/
 	public final String getEmail() {
@@ -143,7 +143,7 @@ public class SMS extends EntityMyPK
 	public final void setEmail(String value) throws Exception {
 		SetValByKey(SMSAttr.Email, value);
 	}
-	/** 
+	/**
 	 发送给
 	*/
 	public final String getSendToEmpNo() {
@@ -164,7 +164,7 @@ public class SMS extends EntityMyPK
 	public final void setItIsAlert(int value)  {
 		this.SetValByKey(SMSAttr.IsAlert, (int)value);
 	}
-	/** 
+	/**
 	 消息标记(可以用它来避免发送重复)
 	*/
 	public final String getMsgFlag() {
@@ -173,7 +173,7 @@ public class SMS extends EntityMyPK
 	public final void setMsgFlag(String value) throws Exception {
 		SetValByKey(SMSAttr.MsgFlag, value);
 	}
-	/** 
+	/**
 	 类型
 	*/
 	public final String getMsgType() {
@@ -182,7 +182,7 @@ public class SMS extends EntityMyPK
 	public final void setMsgType(String value) throws Exception {
 		SetValByKey(SMSAttr.MsgType, value);
 	}
-	/** 
+	/**
 	 工作ID
 	*/
 	public final long getWorkID() {
@@ -191,7 +191,7 @@ public class SMS extends EntityMyPK
 	public final void setWorkID(long value) throws Exception {
 		SetValByKey(SMSAttr.WorkID, value);
 	}
-	/** 
+	/**
 	 发送人
 	*/
 	public final String getSender() {
@@ -200,7 +200,7 @@ public class SMS extends EntityMyPK
 	public final void setSender(String value) throws Exception {
 		SetValByKey(SMSAttr.Sender, value);
 	}
-	/** 
+	/**
 	 记录日期
 	*/
 	public final String getRDT() {
@@ -209,7 +209,7 @@ public class SMS extends EntityMyPK
 	public final void setRDT(String value)  {
 		this.SetValByKey(SMSAttr.RDT, value);
 	}
-	/** 
+	/**
 	 标题
 	*/
 	public final String getTitle() {
@@ -218,7 +218,7 @@ public class SMS extends EntityMyPK
 	public final void setTitle(String value) throws Exception {
 		SetValByKey(SMSAttr.EmailTitle, value);
 	}
-	/** 
+	/**
 	 邮件内容
 	*/
 	public final String getDocOfEmail() throws Exception {
@@ -233,7 +233,7 @@ public class SMS extends EntityMyPK
 	public final void setDocOfEmail(String value) throws Exception {
 		SetValByKey(SMSAttr.EmailDoc, value);
 	}
-	/** 
+	/**
 	 邮件内容.
 	*/
 	public final String getDoc() throws Exception {
@@ -248,7 +248,7 @@ public class SMS extends EntityMyPK
 	public final void setDoc(String value) throws Exception {
 		SetValByKey(SMSAttr.EmailDoc, value);
 	}
-	/** 
+	/**
 	 打开的连接
 	*/
 	public final String getOpenURL() {
@@ -262,7 +262,7 @@ public class SMS extends EntityMyPK
 
 
 		///#region 构造函数
-	/** 
+	/**
 	 UI界面上的访问控制
 	*/
 	@Override
@@ -272,13 +272,13 @@ public class SMS extends EntityMyPK
 		uac.OpenAll();
 		return uac;
 	}
-	/** 
+	/**
 	 消息
 	*/
 	public SMS()
 	{
 	}
-	/** 
+	/**
 	 Map
 	*/
 	@Override
@@ -328,16 +328,16 @@ public class SMS extends EntityMyPK
 
 		///#endregion
 
-	/** 
+	/**
 	 发送邮件
-	 
+
 	 @param mail
 	 @param mailTitle
 	 @param mailDoc
-	 @return 
+	 @return
 	*/
-//	public static boolean SendEmailNowAsync(String mail, String mailTitle, String mailDoc)
-//	{
+	public static boolean SendEmailNowAsync(String mail, String mailTitle, String mailDoc)
+	{
 //		try
 //		{
 //			System.Net.Mail.MailMessage myEmail = new System.Net.Mail.MailMessage();
@@ -397,9 +397,9 @@ public class SMS extends EntityMyPK
 //			Log.DebugWriteError(e.getMessage());
 //			return false;
 //		}
-//		return true;
-//	}
-	/** 
+		return true;
+}
+	/**
 	 SAAS发送.
 	*/
 	public final void SendMsgToSAAS() throws Exception {
@@ -448,7 +448,7 @@ public class SMS extends EntityMyPK
 			bp.tools.HttpClientUtil.doPost(httpUrl, json,null);
 		}
 	}
-	/** 
+	/**
 	 插入之后执行的方法.
 	*/
 	@Override
@@ -542,15 +542,15 @@ public class SMS extends EntityMyPK
 		}
 		// 自定义
 		if (bp.difference.SystemConfig.getMessageIsEnableSelf()) {
-			bp.wf.OverrideEvent.MessageIsEnableSelf(this);
+			//bp.wf.OverrideEvent.MessageIsEnableSelf(this);
 		}
 		// 发送RabbitMQ消息
 		if (bp.difference.SystemConfig.getMessageIsEnableRabbitMQ() == true){
-			bp.wf.OverrideEvent.SendToRabbitMQ(this);
+			//bp.wf.OverrideEvent.SendToRabbitMQ(this);
 		}
 	}
 
-	/** 
+	/**
 	 设置已读
 	*/
 	public final void DoRead() throws Exception {

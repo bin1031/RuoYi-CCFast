@@ -114,7 +114,7 @@ public class GKSJZJEvent extends bp.sys.base.EventBase{
     private void DoEventBase(GenerWorkFlow gwf){
         switch (gwf.getNodeID()) {
             case 101://入临时库
-                Cg_ImportData(gwf,false);
+//                Cg_ImportData(gwf,false);
                 break;
             case 112://村规数据正式入库
                 Cg_ImportData(gwf,true);
@@ -125,8 +125,9 @@ public class GKSJZJEvent extends bp.sys.base.EventBase{
             case 202://专题规范数据质检
                 ZT_Checked(gwf);
                 break;
-            case 302://控规数据质检
-                Kg_Checked(gwf);
+            case 301://控规数据质检
+//                Kg_Checked(gwf);
+//                KG_ZSRK(gwf);
                 break;
             case 310://控规数据质检
                 Kg_Checked(gwf);
@@ -628,7 +629,8 @@ public class GKSJZJEvent extends bp.sys.base.EventBase{
                 //行政区代码
                 hashMap.put("XZQDM", empStr(rpt.GetValByKey("SQL_SX")));
                 //行政区名称
-                hashMap.put("XZQMC", empStr(rpt.GetValByKey("SQL_SXT")));
+                hashMap.put("XZQMC", rpt.GetValByKey("SQL_SX") + "+" + rpt.GetValByKey("SZXZ") + "+" + rpt.GetValByKey("SZXZT"));
+//                hashMap.put("XZQMC", empStr(rpt.GetValByKey("SQL_SX")));
                 //方案名称
                 hashMap.put("FAMC", empStr(rpt.GetValByKey("GHFAMC")));
                 //备案号
@@ -664,16 +666,28 @@ public class GKSJZJEvent extends bp.sys.base.EventBase{
                         hashMap.put("SFPFCPKFFA", sysEnum.getLab());
                 }
                 //规划分类标准
+                if (Integer.parseInt(rpt.GetValByKey("GHFLBZ").toString()) == 0)
+                    hashMap.put("GHYDFLBZ", "1990");
+                if (Integer.parseInt(rpt.GetValByKey("GHFLBZ").toString()) == 1)
+                    hashMap.put("GHYDFLBZ", "镇规划标准2007");
+                if (Integer.parseInt(rpt.GetValByKey("GHFLBZ").toString()) == 2)
+                    hashMap.put("GHYDFLBZ", "2011");
+                if (Integer.parseInt(rpt.GetValByKey("GHFLBZ").toString()) == 3)
+                    hashMap.put("GHYDFLBZ", "用地用海分类");
+                if (Integer.parseInt(rpt.GetValByKey("GHFLBZ").toString()) == 4)
+                    hashMap.put("GHYDFLBZ", "用地用海分类");
+
+                //入库成果类型
                 enums = new SysEnums();
-                enums.Retrieve(SysEnumAttr.EnumKey, "GHFLBZ");
+                enums.Retrieve(SysEnumAttr.EnumKey, "KGRKLX");
                 for (SysEnum sysEnum : enums.ToJavaList()) {
-                    if (sysEnum.getIntKey() == Integer.parseInt(rpt.GetValByKey("GHFLBZ").toString()))
-                        hashMap.put("GHYDFLBZ", sysEnum.getLab());
+                    if (sysEnum.getIntKey() == Integer.parseInt(rpt.GetValByKey("KGRKLX").toString()))
+                        hashMap.put("RKTYPE", sysEnum.getLab());
                 }
                 //附件类型（base64/file）
                 hashMap.put("DATATYPE", "base64");
                 //所处阶段
-                hashMap.put("PERIOD", 3);
+                hashMap.put("PERIOD", "3");
                 //文件类型ID列表
                 hashMap.put("FileTypeIdList", fileTypeIdList);
                 //附件列表
@@ -844,15 +858,15 @@ public class GKSJZJEvent extends bp.sys.base.EventBase{
         importJsonMap.put("sgstage", String.valueOf(Integer.parseInt(rpt.GetValByKey("JD").toString())+1));
         //规划分类标准
         if (Integer.parseInt(rpt.GetValByKey("GHFLBZ").toString()) == 0)
-            importJsonMap.put("GHYDFLBZ", "1990");
+            importJsonMap.put("GHFLBZ", "1990");
         if (Integer.parseInt(rpt.GetValByKey("GHFLBZ").toString()) == 1)
-            importJsonMap.put("GHYDFLBZ", "镇规划标准2007");
+            importJsonMap.put("GHFLBZ", "镇规划标准2007");
         if (Integer.parseInt(rpt.GetValByKey("GHFLBZ").toString()) == 2)
-            importJsonMap.put("GHYDFLBZ", "2011");
+            importJsonMap.put("GHFLBZ", "2011");
         if (Integer.parseInt(rpt.GetValByKey("GHFLBZ").toString()) == 3)
-            importJsonMap.put("GHYDFLBZ", "用地用海分类");
+            importJsonMap.put("GHFLBZ", "用地用海分类");
         if (Integer.parseInt(rpt.GetValByKey("GHFLBZ").toString()) == 4)
-            importJsonMap.put("GHYDFLBZ", "用地用海分类");
+            importJsonMap.put("GHFLBZ", "用地用海分类");
 
         //调整类型
         String KGRKLX=rpt.GetValByKey("KGRKLX").toString();
@@ -882,9 +896,9 @@ public class GKSJZJEvent extends bp.sys.base.EventBase{
         //入临时库之前，先删除原有的数据，避免重复
         String deleteDataUrl=gk_rk_test_del_url;
         Map<String, String> deleteMap = new HashMap<>();
-        importMap.put("BAH", rpt.GetValByKey("BillNo").toString());
-        importMap.put("PlanType", "KG");
-        importMap.put("sgstage", String.valueOf(Integer.parseInt(rpt.GetValByKey("JD").toString())+1));
+        deleteMap.put("bah", rpt.GetValByKey("BillNo").toString());
+        deleteMap.put("plantype", "KG");
+        deleteMap.put("sgstage", String.valueOf(Integer.parseInt(rpt.GetValByKey("JD").toString())+1));
         String deleteData = HttpClientUtil.doPost(deleteDataUrl, deleteMap, null, null);
         bp.da.Log.DefaultLogWriteLine(LogType.Info, "删除控规数据临时入库参数："+ bp.tools.Json.ToJson(deleteMap));
         bp.da.Log.DefaultLogWriteLine(LogType.Info, "删除控规数据临时入库返回结果："+ deleteData);
@@ -1006,18 +1020,15 @@ public class GKSJZJEvent extends bp.sys.base.EventBase{
         }else if(url.contains("控")){
             a = url.indexOf("控");
         }
-        String newUrl = url.substring(0,a)+URLEncoder.encode(url.substring(a,url.indexOf("_")),"utf-8")+url.substring(url.indexOf("_"));
+        String newUrl = url.substring(0,a)+URLEncoder.encode(url.substring(a),"utf-8");
         return newUrl;
     }
 
 //    public static void main(String[] args) throws Exception {
-//        String url="http://59.212.37.75:88/tool/pdfReport/专题数据质检_-_ZT_XZSQ202408230001_8c861e26-b931-459c-8822-6311d8e1ce7d.pdf";
-//        int a = url.indexOf("专");
-//        String b = url.substring(0,a)+URLEncoder.encode(url.substring(a,url.indexOf("_")),"utf-8")+url.substring(url.indexOf("_"));
-////        String chinese = extractChinese(url);8
-//        System.out.println(b);
-////        String url="http://59.212.37.75:88/tool/pdfReport/"+URLEncoder.encode("专题数据质检","utf-8")+"_-_ZT_XZSQ202408230001_8c861e26-b931-459c-8822-6311d8e1ce7d.pdf";
+////        String fileName = "控规质检_个个都是_KG_CJXDKDZ202410290002_8c5bdd15-92b7-480b-911d-f1b1b1528104.pdf";
+//        String url="http://59.212.37.75:88/tool/pdfReport/控规质检_个个都是_KG_CJXDKDZ202410290002_8c5bdd15-92b7-480b-911d-f1b1b1528104.pdf";
+//        url = handleUrl(url);
 //        String myfilePath="D:\\Download\\a.pdf";
-////        bp.da.DataType.HttpDownloadFile(url, myfilePath);
+//        bp.da.DataType.HttpDownloadFile(url, myfilePath);
 //    }
 }

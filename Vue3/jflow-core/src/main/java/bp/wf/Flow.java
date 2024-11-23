@@ -47,18 +47,12 @@ public class Flow extends bp.en.EntityNoName
 	 同步方式
 	 */
 	public final DataDTSWay getDTSWay() {
-		return DataDTSWay.forValue(this.GetValIntByKey(FlowAttr.DataDTSWay));
+		return DataDTSWay.forValue(this.GetValIntByKey(FlowAttr.DTSWay));
 	}
 	public final void setDTSWay(DataDTSWay value)  {
-		this.SetValByKey(FlowAttr.DataDTSWay, value.getValue());
+		this.SetValByKey(FlowAttr.DTSWay, value.getValue());
 	}
 
-	public final int getDTSWayForTS() {
-		return this.GetValIntByKey(FlowAttr.DTSWay);
-	}
-	public final void setDTSWayForTS(int value) {
-		this.SetValByKey(FlowAttr.DTSWay, value);
-	}
 	public final FlowDTSTime getDTSTime() {
 		return FlowDTSTime.forValue(this.GetValIntByKey(FlowAttr.DTSTime));
 	}
@@ -2277,8 +2271,8 @@ public class Flow extends bp.en.EntityNoName
 			DataTable dt_Fields = DBAccess.RunSQLReturnTable(checkSQL);
 			for (DataRow row : dt_Fields.Rows)
 			{
-				String keyOfEn = row.get("KEYOFEN").toString();
-				String myNum = row.get("MYNUM").toString();
+				String keyOfEn = row.getValue("KEYOFEN").toString();
+				String myNum = row.getValue("MYNUM").toString();
 				int iMyNum = 0;
 				if (DataType.IsNullOrEmpty(myNum) == false)
 					iMyNum = Integer.parseInt(myNum);
@@ -2513,6 +2507,16 @@ public class Flow extends bp.en.EntityNoName
 		dtFlow.Rows.get(0).setValue("FlowMark","");
 		dtFlow.TableName = "WF_Flow";
 		ds.Tables.add(dtFlow);
+
+		//增加同步信息
+		SyncDatas syncDatas = new SyncDatas(this.getNo());
+		DataTable syncDataDt = syncDatas.ToDataTableField("WF_SyncData");
+		ds.Tables.add(syncDataDt);
+
+		SyncDataFields syncDataFields = new SyncDataFields();
+		syncDataFields.Retrieve(SyncDataFieldAttr.FlowNo,this.getNo());
+		DataTable syncDataFieldDt = syncDataFields.ToDataTableField("WF_SyncDataField");
+		ds.Tables.add(syncDataFieldDt);
 
 		// 节点信息
 		TemplateNodes tempNds = new TemplateNodes(this.getNo());
@@ -4027,6 +4031,11 @@ public class Flow extends bp.en.EntityNoName
 		map.AddTBInt(FlowAttr.IsFullSA, 0, "是否自动计算未来的处理人？", false, false);
 		map.AddTBInt(FlowAttr.IsMD5, 0, "IsMD5", false, false);
 
+//		map.AddBoolean(FlowAttr.IsWaterMark, false, "表单是否启用水印", true, true,false);
+//		//水印展示内容
+//		map.AddDDLSysEnum(FlowAttr.WaterMarkText,0, "'水印默认展示'", true, true, "WaterMarkText","@0=系统默认值@1=登录人员账号@2=登录人员名称@3=当前日期(yyyy年MM月dd日)@4=当前日期(yyyy年MM月dd日HH时mm分)@5=登录人员名称+当前日期(yyyy年MM月dd日)@6=登录人员名称+当前日期(yyyy年MM月dd日HH时mm分)");
+
+
 		map.AddTBInt(FlowAttr.IsEnableDBVer, 0, "是否是启用数据版本控制", false, false);
 		map.AddTBInt(FlowAttr.Idx, 0, "显示顺序号(在发起列表中)", true, false);
 
@@ -4040,6 +4049,7 @@ public class Flow extends bp.en.EntityNoName
 		// add 2019.11.07
 		map.AddTBInt(FlowAttr.FlowDevModel, 0, "设计模式", true, false);
 		map.AddTBString(FlowAttr.FrmUrl, null, "表单信息", true, false, 0, 150, 10, true);
+
 
 
 		// 草稿规则 "@0=无(不设草稿)@1=保存到待办@2=保存到草稿箱"
@@ -4105,25 +4115,19 @@ public class Flow extends bp.en.EntityNoName
 		//参数.
 		map.AddTBAtParas(1000);
 
-
 		///#region 数据同步方案
 		//数据同步方式.
-		map.AddTBInt(FlowAttr.DataDTSWay, DataDTSWay.None.getValue(), "同步方式", true, true);
 		map.AddTBInt(FlowAttr.DTSWay, 0, "同步方式", true, true);
-
-		map.AddTBString(FlowAttr.DTSDBSrc, null, "数据源", true, false, 0, 200, 100, false);
-		map.AddTBString(FlowAttr.DTSBTable, null, "业务表名", true, false, 0, 200, 100, false);
-		map.AddTBString(FlowAttr.DTSBTablePK, null, "业务表主键", false, false, 0, 32, 10);
 		map.AddTBString(FlowAttr.DTSSpecNodes, null, "同步字段", false, false, 0, 4000, 10);
 
-		map.AddTBInt(FlowAttr.DTSTime, FlowDTSTime.AllNodeSend.getValue(), "执行同步时间点", true, true);
-		map.AddTBString(FlowAttr.DTSFields, null, "要同步的字段s,中间用逗号分开.", false, false, 0, 900, 100, false);
+		//map.AddTBString(FlowAttr.DTSDBSrc, null, "数据源", true, false, 0, 200, 100, false);
+		//map.AddTBString(FlowAttr.DTSBTable, null, "业务表名", true, false, 0, 200, 100, false);
+		//map.AddTBString(FlowAttr.DTSBTablePK, null, "业务表主键", false, false, 0, 32, 10);
+		//   map.AddTBInt(FlowAttr.DTSTime, FlowDTSTime.AllNodeSend.getValue(), "执行同步时间点", true, true);
+		//map.AddTBString(FlowAttr.DTSFields, null, "要同步的字段s,中间用逗号分开.", false, false, 0, 900, 100, false);
 		map.AddTBString("Icon", null, "Icon", true, true, 0, 50, 10);
 		map.AddTBString("TestSysPara", null, "流程系统参数", false, true, 0, 100, 10);
 		map.AddTBString("TestFrmPara", null, "表单填充数据", false, true, 0, 100, 10);
-
-		map.AddTBInt("ShareSln", 0, "执行同步时间点", true, true);
-
 		///#endregion 数据同步方案
 
 
@@ -4135,7 +4139,7 @@ public class Flow extends bp.en.EntityNoName
 		rm.GroupName = "流程维护";
 		map.AddRefMethod(rm);
 
-		map.AddMyFile("sss", null, null);
+		map.AddMyFile("sss");
 
 
 		this.set_enMap(map);
@@ -4488,6 +4492,8 @@ public class Flow extends bp.en.EntityNoName
 
 		sql += "@ DELETE FROM WF_CCRole WHERE FlowNo='" + this.getNo() + "'";
 
+		sql += "@ DELETE FROM WF_CCRole WHERE NodeID in (SELECT NodeID FROM WF_Node WHERE FK_Flow='" + this.getNo() + "')";
+
 		sql += "@ DELETE  FROM WF_Node WHERE FK_Flow='" + this.getNo() + "'";
 		sql += "@ DELETE  FROM WF_LabNote WHERE FK_Flow='" + this.getNo() + "'";
 
@@ -4576,7 +4582,7 @@ public class Flow extends bp.en.EntityNoName
 			Flow newFlow = TemplateGlo.LoadFlowTemplate(this.getFlowSortNo(), file, ImpFlowTempleteModel.AsNewFlow);
 
 			newFlow.setPTable(this.getPTable());
-			newFlow.setFlowSortNo(""); //不能显示流程树上.
+			newFlow.SetValByKey(FlowAttr.FK_FlowSort, ""); //不能显示流程树上.
 			newFlow.setName(this.getName());
 			newFlow.SetValByKey(FlowAttr.CreateDate,DataType.getCurrentDateTime());
 			newFlow.setVer(DataType.getCurrentDateTime());
@@ -4625,13 +4631,18 @@ public class Flow extends bp.en.EntityNoName
 			return "err@如下流程标记与此重复:" + msg;
 		}
 
-
 		return "info@流程标记无重复.";
 	}
 	public String ClearStartFlows()
 	{
 		DBAccess.RunSQL("UPDATE  WF_Emp Set StartFlows =''");
 		return "";
+	}
+
+	public String DoSetFlowEventEntity() throws Exception {
+		this.setFlowEventEntity(Glo.GetFlowEventEntityStringByFlowMark(this.getFlowMark()));
+		this.Update();
+		return "设置成功";
 	}
 	/**
 	 设置当前的版本为新版本.

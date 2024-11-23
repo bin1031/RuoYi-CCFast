@@ -673,616 +673,309 @@ public class WorkNodePlus
 	 数据需要同步到不同的表里去.
 
 	 @param fl 流程
-	 @param gwf 实体
-	 @param rpt 实体
+	 @param gwf 待办数据
+	 @param rpt 业务数据
+	 @param currNode 当前节点
+	 @param isStopFlow 是否流程结束
 	*/
-	public static void DTSData(Flow fl, GenerWorkFlow gwf, GERpt rpt, Node currNode, boolean isStopFlow) throws Exception {
+	public static String DTSData(Flow fl, GenerWorkFlow gwf, GERpt rpt, Node currNode, boolean isStopFlow) throws Exception {
+		String msg = "";
+
 		//判断同步类型.
-		if (fl.getDTSWayForTS() == 0)
-			return;
+		if (fl.getDTSWay() == DataDTSWay.None)
+			return msg;
 
-		boolean isActiveSave = false;
-		bp.wf.template.SyncDatas syncDatas = new SyncDatas(fl.getNo());
-		if (fl.getDTSWayForTS() == 1)
+		//流程结束时候同步，但是流程没有结束.
+		if (fl.getDTSWay() == DataDTSWay.WhenStopFlow && isStopFlow)
+			return msg;
+
+		//按照指定的节点同步.
+		if (fl.getDTSWay() == DataDTSWay.AfterSpecifiedNode && fl.getDTSSpecNodes().equals(String.valueOf(currNode.getNodeID())) == false)
+			return msg;
+
+		SyncDatas ens = new SyncDatas();
+		ens.Retrieve("FlowNo", fl.getNo());
+
+		for (SyncData item : ens.ToJavaList())
 		{
-			isActiveSave = true;
+			if (item.getSyncType().equals("DBSrc") == true) { // 数据源
+				msg += DTSData_DBSrc(item, fl, gwf, rpt, currNode, isStopFlow);
+			}
+			if (item.getSyncType().equals("APIOfSelf") == true) // 同步到API接口
+			{
+				msg += DTSData_APIOfSelf(item, fl, gwf, rpt, currNode, isStopFlow);
+			}
 		}
-		if (fl.getDTSWayForTS() == 2 && isStopFlow)
+		return msg;
+	}
+
+	public static String DTSData_APIOfSelf(SyncData sd, Flow fl, GenerWorkFlow gwf, GERpt rpt, Node currNode, boolean isStopFlow) throws Exception {
+		long workID = gwf.getWorkID();
+		String nodeFrmID = currNode.getNodeFrmID();
+		//推送的数据
+		String info = "{";
+		//推送的主表数据
+		String mainTable = "";
+		mainTable += "\"mainTable\":";
+		mainTable += "{";
+		MapAttrs mattrs = new MapAttrs(nodeFrmID);
+		for (MapAttr attr : mattrs.ToJavaList())
 		{
-			isActiveSave = true;
-		}
-		if(fl.getDTSWayForTS() == 3 && fl.getDTSSpecNodes().contains(String.valueOf(currNode.getNodeID()))){
-				isActiveSave = true;
-		}
-
-
-
-		// 判断是否符合流程数据同步条件.
-//		switch (fl.getDTSTime())
-//		{
-//			case AllNodeSend: //所有节点发送后
-//				isActiveSave = true;
-//				break;
-//			case SpecNodeSend: //指定节点发送后
-//				if (fl.getDTSSpecNodes().contains(String.valueOf(currNode.getNodeID())) == true)
-//				{
-//					isActiveSave = true;
-//				}
-//				break;
-//			case WhenFlowOver: //流程结束时
-//				if (isStopFlow)
-//				{
-//					isActiveSave = true;
-//				}
-//				break;
-//			default:
-//				break;
-//		}
-		if (isActiveSave == false)
-			return;
-
-		for (SyncData item : syncDatas.ToJavaList()){
-			if (item.getSyncType().equals("APIOfSelf"))
+			String keyOfEn = attr.getKeyOfEn();
+			if (keyOfEn.equals("Title") || keyOfEn.equals("BillNo"))
 			{
-				//推送的数据
-				String info = "{";
-				//推送的主表数据
-				String mainTable = "";
-				mainTable += "\"mainTable\":";
-				mainTable += "{";
-				MapAttrs mattrs = new MapAttrs(currNode.getNodeFrmID());
-				for (MapAttr attr : mattrs.ToJavaList())
-				{
-					if (attr.getKeyOfEn().equals("Title") || attr.getKeyOfEn().equals("BillNo"))
-					{
-						continue;
-					}
-					if (attr.getKeyOfEn().equals("AtPara") || attr.getKeyOfEn().equals("BillState"))
-					{
-						continue;
-					}
-					if (attr.getKeyOfEn().equals("RDT") || attr.getKeyOfEn().equals("OrgNo"))
-					{
-						continue;
-					}
-					if (attr.getKeyOfEn().equals("FK_Dept") || attr.getKeyOfEn().equals("FID"))
-					{
-						continue;
-					}
-					if (attr.getKeyOfEn().equals("Starter") || attr.getKeyOfEn().equals("StarterName"))
-					{
-						continue;
-					}
-					if (attr.getKeyOfEn().equals("OID") || attr.getKeyOfEn().equals("Rec"))
-					{
-						continue;
-					}
-					mainTable += "\"" + attr.getKeyOfEn() + "\":\"" + rpt.GetValStrByKey(attr.getKeyOfEn()) + "\",";
-				}
-				mainTable += "\"oid\":\"" + gwf.getWorkID() + "\"";
-				mainTable += "}";
-
-				//推送的从表数据
-				String dtls = "[";
-				String dtlData = "";
-
-				MapDtls mapDtls = new MapDtls();
-				mapDtls.Retrieve(MapDtlAttr.FK_MapData, currNode.getNodeFrmID(), null);
-				for (MapDtl dtl : mapDtls.ToJavaList())
-				{
-					dtlData += "{";
-					dtlData += "\"dtlNo\":\"" + dtl.getNo() + "\",";
-					//多个从表的数据
-					String dtlList = "[";
-					//每一行数据
-					String dtlOne = "";
-					//每一行的字段数据
-					String dtlKeys = "";
-					//从表附件
-					String dtlAths = "[";
-					String dtlAth = "";
-
-					MapAttrs dtlAttrs = new MapAttrs(dtl.getNo());
-					GEDtls geDtls = new GEDtls(dtl.getNo());
-					geDtls.Retrieve(GEDtlAttr.RefPK, gwf.getWorkID(), null);
-					for (GEDtl geDtl : geDtls.ToJavaList())
-					{
-						dtlKeys = "{";
-						for (MapAttr attr : dtlAttrs.ToJavaList())
-						{
-							if (attr.getKeyOfEn().equals("OID") || attr.getKeyOfEn().equals("RefPK"))
-							{
-								continue;
-							}
-							if (attr.getKeyOfEn().equals("FID") || attr.getKeyOfEn().equals("RDT"))
-							{
-								continue;
-							}
-							if (attr.getKeyOfEn().equals("Rec") || attr.getKeyOfEn().equals("AthNum"))
-							{
-								continue;
-							}
-							dtlKeys += "\"" + attr.getKeyOfEn() + "\":\"" + geDtl.GetValByKey(attr.getKeyOfEn()) + "\",";
-						}
-						if (!DataType.IsNullOrEmpty(dtlKeys))
-						{
-							dtlKeys = dtlKeys.substring(0, dtlKeys.length() - 1);
-						}
-						dtlKeys += "}";
-
-						FrmAttachmentDBs attachmentDBs = new FrmAttachmentDBs();
-						attachmentDBs.Retrieve(FrmAttachmentDBAttr.FK_MapData, dtl.getNo(), FrmAttachmentDBAttr.RefPKVal, geDtl.getOID(), null);
-						for (FrmAttachmentDB frmAttachmentDB : attachmentDBs.ToJavaList())
-						{
-							dtlAth += "{";
-							dtlAth += "\"fileFullName\":\"" + frmAttachmentDB.getFileFullName() + "\",";
-							dtlAth += "\"fileName\":\"" + frmAttachmentDB.getFileName() + "\",";
-							dtlAth += "\"sort\":\"" + frmAttachmentDB.getSort() + "\",";
-							dtlAth += "\"fileExts\":\"" + frmAttachmentDB.getFileExts() + "\",";
-							dtlAth += "\"rdt\":\"" + frmAttachmentDB.getRDT() + "\",";
-							dtlAth += "\"rec\":\"" + frmAttachmentDB.getRec() + "\",";
-							dtlAth += "\"myPK\":\"" + frmAttachmentDB.getMyPK() + "\",";
-							dtlAth += "\"recName\":\"" + frmAttachmentDB.getRecName() + "\",";
-							dtlAth += "\"fk_dept\":\"" + frmAttachmentDB.getDeptNo() + "\",";
-							dtlAth += "\"fk_deptName\":\"" + frmAttachmentDB.getDeptName() + "\"";
-							dtlAth += "},";
-						}
-						if (!DataType.IsNullOrEmpty(dtlAth))
-						{
-							dtlAth = dtlAth.substring(0, dtlAth.length() - 1);
-						}
-						dtlAth += "]";
-						dtlOne += "{";
-						dtlOne += "\"dtlData\":" + dtlKeys + ",";
-						dtlOne += "\"dtlAths\":[" + dtlAth + "";
-						dtlOne += "},";
-					}
-					if (!DataType.IsNullOrEmpty(dtlOne))
-					{
-						dtlOne = dtlOne.substring(0, dtlOne.length() - 1);
-					}
-					dtlList += dtlOne;
-					dtlList += "]";
-
-					dtlData += "\"dtl\":" + dtlList + "";
-					dtlData += "},";
-				}
-				if (!DataType.IsNullOrEmpty(dtlData))
-				{
-					dtlData = dtlData.substring(0, dtlData.length() - 1);
-				}
-				dtls += dtlData;
-				dtls += "]";
-
-				//附件数据
-				String aths = "[";
-				String ath = "";
-
-				FrmAttachments attachments = new FrmAttachments();
-				attachments.Retrieve(FrmAttachmentAttr.FK_MapData, currNode.getNodeFrmID(), FrmAttachmentAttr.FK_Node, 0, null);
-				for (FrmAttachment attachment : attachments.ToJavaList())
-				{
-					FrmAttachmentDBs dbs = new FrmAttachmentDBs();
-					dbs.Retrieve(FrmAttachmentDBAttr.FK_FrmAttachment, attachment.getMyPK(), FrmAttachmentDBAttr.FK_MapData, currNode.getNodeFrmID(), FrmAttachmentDBAttr.RefPKVal, gwf.getWorkID(), null);
-					if (dbs.size() <= 0)
-					{
-						continue;
-					}
-					ath += "{";
-					ath += "\"attachmentid\":\"" + attachment.getMyPK() + "\",";
-
-					String athdb = "";
-					for (FrmAttachmentDB db : dbs.ToJavaList())
-					{
-						athdb += "{";
-						athdb += "\"fileFullName\":\"" + db.getFileFullName() + "\",";
-						athdb += "\"fileName\":\"" + db.getFileName() + "\",";
-						athdb += "\"sort\":\"" + db.getSort() + "\",";
-						athdb += "\"fileExts\":\"" + db.getFileExts() + "\",";
-						athdb += "\"rdt\":\"" + db.getRDT() + "\",";
-						athdb += "\"myPK\":\"" + db.getMyPK() + "\",";
-						athdb += "\"refPKVal\":\"" + db.getRefPKVal() + "\",";
-						athdb += "\"rec\":\"" + db.getRec() + "\",";
-						athdb += "\"recName\":\"" + db.getRecName() + "\",";
-						athdb += "\"fk_dept\":\"" + db.getDeptNo() + "\",";
-						athdb += "\"fk_deptName\":\"" + db.getDeptName() + "\"";
-						athdb += "},";
-					}
-					if (!DataType.IsNullOrEmpty(athdb))
-					{
-						athdb = athdb.substring(0, athdb.length() - 1);
-					}
-					ath += "\"athdb\":" + athdb + "";
-					ath += "},";
-				}
-				if (!DataType.IsNullOrEmpty(ath))
-				{
-					ath = ath.substring(0, ath.length() - 1);
-				}
-				aths += ath;
-				aths += "]";
-
-				info += mainTable;
-				info += ",\"dtls\":" + dtls;
-				info += ",\"aths\":" + aths;
-				info += "}";
-
-				String apiUrl = item.getAPIUrl();
-				Hashtable headerMap = new Hashtable();
-
-				//设置返回值格式
-				headerMap.put("Content-Type", "application/json");
-				//设置token，用于接口校验
-				String token = WebUser.getToken();
-				if (DataType.IsNullOrEmpty(token) == true || token.contains(" "))
-					throw new RuntimeException("err@非法的Token.");
-				if (token.length() <= 6)
-					throw new Exception("err@非法的Token." + token);
-				headerMap.put("Authorization", token);
-				//执行POST
-				String postData = PubGlo.HttpPostConnect(apiUrl,info.toString(),"POST",true);
-				JSONObject res = JSONObject.fromObject(postData);
-				if (!res.get("code").toString().equals("200"))
-				{
-					Log.DebugWriteInfo("同步失败:WebAPI请求地址：" + apiUrl + ",请求内容：" + postData);
-					Log.DebugWriteInfo("失败数据:" + info);
-				}
-				return;
-
+				continue;
 			}
-
+			if (keyOfEn.equals("AtPara") || keyOfEn.equals("BillState"))
+			{
+				continue;
+			}
+			if (keyOfEn.equals("RDT") || keyOfEn.equals("OrgNo"))
+			{
+				continue;
+			}
+			if (keyOfEn.equals("FK_Dept") || keyOfEn.equals("FID"))
+			{
+				continue;
+			}
+			if (keyOfEn.equals("Starter") || keyOfEn.equals("StarterName"))
+			{
+				continue;
+			}
+			if (keyOfEn.equals("OID") || keyOfEn.equals("Rec"))
+			{
+				continue;
+			}
+			mainTable += "\"" + keyOfEn + "\":\"" + rpt.GetValStrByKey(keyOfEn) + "\",";
 		}
-			///#region zqp, 编写同步的业务逻辑,执行错误就抛出异常.
-		if (fl.getDTSWay() == DataDTSWay.Syn)
+		mainTable += "\"oid\":\"" + workID + "\"";
+		mainTable += "}";
+
+		//推送的从表数据
+		String dtls = "[";
+		String dtlData = "";
+
+		MapDtls mapDtls = new MapDtls();
+		mapDtls.Retrieve(MapDtlAttr.FK_MapData, nodeFrmID, null);
+		for (MapDtl dtl : mapDtls.ToJavaList())
 		{
-			//获取同步字段
-			String[] dtsArray = fl.getDTSFields().split("[@]", -1);
-			//本系统字段
-			String lcAttrs = "";
-			//业务系统字段
-			String ywAttrs = "";
+			String dtlNo = dtl.getNo();
+			dtlData += "{";
+			dtlData += "\"dtlNo\":\"" + dtlNo + "\",";
+			//多个从表的数据
+			String dtlList = "[";
+			//每一行数据
+			String dtlOne = "";
+			//每一行的字段数据
+			String dtlKeys = "";
+			//从表附件
+			String dtlAths = "[";
+			String dtlAth = "";
 
-			for (int i = 0; i < dtsArray.length; i++)
+			MapAttrs dtlAttrs = new MapAttrs(dtlNo);
+			GEDtls geDtls = new GEDtls(dtlNo);
+			geDtls.Retrieve(GEDtlAttr.RefPK, workID, null);
+			for (GEDtl geDtl : geDtls.ToJavaList())
 			{
-				//获取本系统字段
-				lcAttrs += dtsArray[i].split("[=]", -1)[0] + ",";
-				//获取业务系统字段
-				ywAttrs += dtsArray[i].split("[=]", -1)[1] + ",";
-			}
-
-			String[] lcArr = StringHelper.trimEnd(lcAttrs, ',').split("[,]", -1); //取出对应的主表字段
-			String[] ywArr = StringHelper.trimEnd(ywAttrs, ',').split("[,]", -1); //取出对应的业务表字段
-
-			//判断本系统表是否存在
-			String sql = "SELECT " + StringHelper.trimEnd(lcAttrs, ',') + " FROM " + fl.getPTable().toUpperCase() + " WHERE OID=" + rpt.getOID();
-			DataTable lcDt = DBAccess.RunSQLReturnTable(sql);
-			if (lcDt.Rows.size() == 0)
-			{
-				throw new RuntimeException("没有找到业务表数据.");
-			}
-
-			//获取配置的，要同步的业务表
-			SFDBSrc src = new SFDBSrc(fl.getDTSDBSrc());
-			sql = "SELECT " + StringHelper.trimEnd(ywAttrs, ',') + " FROM " + fl.getDTSBTable().toUpperCase();
-			//获取业务表，是否有数据
-			DataTable ywDt = src.RunSQLReturnTable(sql);
-
-			//插入字段字符串
-			String values = "";
-			//更新字段字符串
-			String upVal = "";
-
-			//循环本系统表，组织同步语句
-			for (int i = 0; i < lcArr.length; i++)
-			{
-				//系统类别
-				switch (src.getDBSrcType())
+				dtlKeys = "{";
+				for (MapAttr attr : dtlAttrs.ToJavaList())
 				{
-					case bp.sys.DBSrcType.local:
-						switch (SystemConfig.getAppCenterDBType())
-						{
-							case MSSQL:
-								break;
-							case Oracle:
-							case DM:
-							case KingBaseR3:
-							case KingBaseR6:
-							case GBASE8CByOracle:
-								//如果是时间类型，要进行转换
-								if (ywDt.Columns.get(ywArr[i]).DataType == LocalDateTime.class)
-								{
-									if (!DataType.IsNullOrEmpty(lcDt.Rows.get(0).getValue(lcArr[i].toString()).toString()) && !lcDt.Rows.get(0).getValue(lcArr[i].toString()).equals("@RDT"))
-									{
-										values += "to_date('" + lcDt.Rows.get(0).getValue(lcArr[i].toString()) + "','YYYY-MM-DD'),";
-									}
-									else
-									{
-										values += "'',";
-									}
-									continue;
-								}
-								values += "'" + lcDt.Rows.get(0).getValue(lcArr[i].toString() + "',");
-								upVal += upVal + ywArr[i] + "='" + lcDt.Rows.get(0).getValue(lcArr[i].toString() + "',");
-								break;
-							case MySQL:
-							case GBASE8CByMySQL:
-							case GBASE8A:
-								break;
-							case Informix:
-								break;
-							default:
-								throw new RuntimeException("没有涉及到的连接测试类型...");
-						}
-						break;
-					case bp.sys.DBSrcType.MSSQL:
-						break;
-					case bp.sys.DBSrcType.MySQL:
-					case DBSrcType.GBASE8A:
-					case DBSrcType.GBASE8CByMySQL:
-						break;
-					case bp.sys.DBSrcType.Oracle:
-					case bp.sys.DBSrcType.KingBaseR3:
-					case bp.sys.DBSrcType.KingBaseR6:
-					case DBSrcType.GBASE8CByOracle:
-						//如果是时间类型，要进行转换
-						if (ywDt.Columns.get(ywArr[i]).DataType == LocalDateTime.class)
-						{
-							if (!DataType.IsNullOrEmpty(lcDt.Rows.get(0).getValue(lcArr[i].toString()).toString()) && !lcDt.Rows.get(0).getValue(lcArr[i].toString()).equals("@RDT"))
-							{
-								values += "to_date('" + lcDt.Rows.get(0).getValue(lcArr[i].toString()) + "','YYYY-MM-DD'),";
-							}
-							else
-							{
-								values += "'',";
-							}
-							continue;
-						}
-						values += "'" + lcDt.Rows.get(0).getValue(lcArr[i].toString()) + "',";
-						upVal += upVal + ywArr[i] + "='" + lcDt.Rows.get(0).getValue(lcArr[i].toString()) + "',";
+					String keyOfEn = attr.getKeyOfEn();
+					if (keyOfEn.equals("OID") || keyOfEn.equals("RefPK"))
+					{
 						continue;
-					default:
-						throw new RuntimeException("暂时不支您所使用的数据库类型!");
+					}
+					if (keyOfEn.equals("FID") || keyOfEn.equals("RDT"))
+					{
+						continue;
+					}
+					if (keyOfEn.equals("Rec") || keyOfEn.equals("AthNum"))
+					{
+						continue;
+					}
+					dtlKeys += "\"" + keyOfEn + "\":\"" + geDtl.GetValByKey(keyOfEn) + "\",";
 				}
-				values += "'" + lcDt.Rows.get(0).getValue(lcArr[i].toString()) + "',";
+				if (!DataType.IsNullOrEmpty(dtlKeys))
+				{
+					dtlKeys = dtlKeys.substring(0, dtlKeys.length() - 1);
+				}
+				dtlKeys += "}";
 
+				FrmAttachmentDBs attachmentDBs = new FrmAttachmentDBs();
+				attachmentDBs.Retrieve(FrmAttachmentDBAttr.FK_MapData, dtlNo, FrmAttachmentDBAttr.RefPKVal, geDtl.getOID(), null);
+				for (FrmAttachmentDB frmAttachmentDB : attachmentDBs.ToJavaList())
+				{
+					dtlAth += "{";
+					dtlAth += "\"fileFullName\":\"" + frmAttachmentDB.getFileFullName() + "\",";
+					dtlAth += "\"fileName\":\"" + frmAttachmentDB.getFileName() + "\",";
+					dtlAth += "\"sort\":\"" + frmAttachmentDB.getSort() + "\",";
+					dtlAth += "\"fileExts\":\"" + frmAttachmentDB.getFileExts() + "\",";
+					dtlAth += "\"rdt\":\"" + frmAttachmentDB.getRDT() + "\",";
+					dtlAth += "\"rec\":\"" + frmAttachmentDB.getRec() + "\",";
+					dtlAth += "\"myPK\":\"" + frmAttachmentDB.getMyPK() + "\",";
+					dtlAth += "\"recName\":\"" + frmAttachmentDB.getRecName() + "\",";
+					dtlAth += "\"fk_dept\":\"" + frmAttachmentDB.getDeptNo() + "\",";
+					dtlAth += "\"fk_deptName\":\"" + frmAttachmentDB.getDeptName() + "\"";
+					dtlAth += "},";
+				}
+				if (!DataType.IsNullOrEmpty(dtlAth))
+				{
+					dtlAth = dtlAth.substring(0, dtlAth.length() - 1);
+				}
+				dtlAth += "]";
+				dtlOne += "{";
+				dtlOne += "\"dtlData\":" + dtlKeys + ",";
+				dtlOne += "\"dtlAths\":[" + dtlAth + "";
+				dtlOne += "},";
 			}
-
-			values = values.substring(0, values.length() - 1);
-			upVal = upVal.substring(0, upVal.length() - 1);
-
-			//查询对应的业务表中是否存在这条记录
-			sql = "SELECT * FROM " + fl.getDTSBTable().toUpperCase() + " WHERE " + fl.getDTSBTablePK()+ "='" + lcDt.Rows.get(0).getValue(fl.getDTSBTablePK()) + "'";
-			DataTable dt = src.RunSQLReturnTable(sql);
-			//如果存在，执行更新，如果不存在，执行插入
-			if (dt.Rows.size() > 0)
+			if (!DataType.IsNullOrEmpty(dtlOne))
 			{
-				sql = "UPDATE " + fl.getDTSBTable().toUpperCase() + " SET " + upVal + " WHERE " + fl.getDTSBTablePK() + "='" + lcDt.Rows.get(0).getValue(fl.getDTSBTablePK()) + "'";
+				dtlOne = dtlOne.substring(0, dtlOne.length() - 1);
 			}
+			dtlList += dtlOne;
+			dtlList += "]";
+
+			dtlData += "\"dtl\":" + dtlList + "";
+			dtlData += "},";
+		}
+		if (!DataType.IsNullOrEmpty(dtlData))
+		{
+			dtlData = dtlData.substring(0, dtlData.length() - 1);
+		}
+		dtls += dtlData;
+		dtls += "]";
+
+		//附件数据
+		String aths = "[";
+		String ath = "";
+
+		FrmAttachments attachments = new FrmAttachments();
+		attachments.Retrieve(FrmAttachmentAttr.FK_MapData, nodeFrmID, FrmAttachmentAttr.FK_Node, 0, null);
+		for (FrmAttachment attachment : attachments.ToJavaList())
+		{
+			FrmAttachmentDBs dbs = new FrmAttachmentDBs();
+			dbs.Retrieve(FrmAttachmentDBAttr.FK_FrmAttachment, attachment.getMyPK(), FrmAttachmentDBAttr.FK_MapData, nodeFrmID, FrmAttachmentDBAttr.RefPKVal, workID, null);
+			if (dbs.size() <= 0)
+			{
+				continue;
+			}
+			ath += "{";
+			ath += "\"attachmentid\":\"" + attachment.getMyPK() + "\",";
+
+			String athdb = "";
+			for (FrmAttachmentDB db : dbs.ToJavaList())
+			{
+				athdb += "{";
+				athdb += "\"fileFullName\":\"" + db.getFileFullName() + "\",";
+				athdb += "\"fileName\":\"" + db.getFileName() + "\",";
+				athdb += "\"sort\":\"" + db.getSort() + "\",";
+				athdb += "\"fileExts\":\"" + db.getFileExts() + "\",";
+				athdb += "\"rdt\":\"" + db.getRDT() + "\",";
+				athdb += "\"myPK\":\"" + db.getMyPK() + "\",";
+				athdb += "\"refPKVal\":\"" + db.getRefPKVal() + "\",";
+				athdb += "\"rec\":\"" + db.getRec() + "\",";
+				athdb += "\"recName\":\"" + db.getRecName() + "\",";
+				athdb += "\"fk_dept\":\"" + db.getDeptNo() + "\",";
+				athdb += "\"fk_deptName\":\"" + db.getDeptName() + "\"";
+				athdb += "},";
+			}
+			if (!DataType.IsNullOrEmpty(athdb))
+			{
+				athdb = athdb.substring(0, athdb.length() - 1);
+			}
+			ath += "\"athdb\":" + athdb + "";
+			ath += "},";
+		}
+		if (!DataType.IsNullOrEmpty(ath))
+		{
+			ath = ath.substring(0, ath.length() - 1);
+		}
+		aths += ath;
+		aths += "]";
+
+		info += mainTable;
+		info += ",\"dtls\":" + dtls;
+		info += ",\"aths\":" + aths;
+		info += "}";
+
+		String apiUrl = sd.getAPIUrl();
+		Hashtable headerMap = new Hashtable();
+
+		//设置返回值格式
+		headerMap.put("Content-Type", "application/json");
+		//设置token，用于接口校验
+		String token = WebUser.getToken();
+		if (DataType.IsNullOrEmpty(token) == true || token.contains(" "))
+			throw new Exception("err@当前Token无效，请重新登录。");
+
+		if (token.length() <= 6)
+			throw new Exception("err@非法的Token. [Token:" + token + "]");
+
+		headerMap.put("Authorization", token);
+		//执行POST
+		String postData = PubGlo.HttpPostConnect(apiUrl, info, "POST", true);
+		JSONObject res = JSONObject.fromObject(postData);
+		if (!res.get("code").toString().equals("200"))
+		{
+			Log.DebugWriteInfo("同步失败:WebAPI请求地址：" + apiUrl + ",请求内容：" + postData);
+			Log.DebugWriteInfo("失败数据:" + info);
+			throw new Exception("err@执行API接口失败，接口URL[" + apiUrl + "]，请求方式[POST]，请求数据[" + info + "]，响应数据[" + postData + "]");
+		}
+
+		return "同步流程数据到API接口[" + apiUrl + "]成功.";
+
+	}
+
+	public static String DTSData_DBSrc(SyncData sd, Flow fl, GenerWorkFlow gwf, GERpt rpt, Node currNode, boolean isStopFlow) throws Exception {
+		//获取同步的字段.
+		SyncDataFields sfs = new SyncDataFields();
+		sfs.Retrieve("RefPKVal", sd.getMyPK());
+
+		String ptbale = sd.getPTable();
+		String tablePKName = sd.getTablePKName();
+		long workID = gwf.getWorkID();
+
+		String sql = "SELECT count(*) as Num  FROM " + ptbale + " WHERE " + tablePKName + "='" + workID + "'";
+		SFDBSrc src = new SFDBSrc(sd.getDBSrc());
+		int num = src.RunSQLReturnInt(sql, 0);
+		if (num == 0)
+		{
+			if (sd.getTablePKType().toLowerCase().contains("char"))
+				sql = "INSERT INTO " + ptbale + " (" + tablePKName + ") VALUES('" + workID + "')";
+			else
+				sql = "INSERT INTO " + ptbale + " (" + tablePKName + ") VALUES(" + workID + ")";
+			src.RunSQL(sql);
+		}
+		Entity frmData = null;
+		if (sd.getFrmID().equals(rpt.getClassID()) == true)
+			frmData = rpt;
+
+		sql = "UPDATE " + ptbale + " SET ";
+		for (SyncDataField sf : sfs.ToJavaList())
+		{
+			String toFieldKey = sf.getToFieldKey();
+			String attrKey = sf.getAttrKey();
+			if (DataType.IsNullOrEmpty(toFieldKey) == true)
+				continue;
+			//获得数据.
+			String str = frmData.GetValStringByKey(toFieldKey);
+			if (sf.GetValStringByKey("AttrType").equals("1") == true)
+				sql += attrKey + "= '" + str + "',"; //string类型的.
 			else
 			{
-				sql = "INSERT INTO " + fl.getDTSBTable().toUpperCase() + "(" + StringHelper.trimEnd(ywAttrs, ',') + ") VALUES(" + values + ")";
-			}
-
-			try
-			{
-				src.RunSQL(sql);
-			}
-			catch (RuntimeException ex)
-			{
-				throw new RuntimeException(ex.getMessage());
+				if (DataType.IsNullOrEmpty(str) == true)
+					continue;
+				sql += attrKey + "= " + str + ",";
 			}
 		}
-		if (fl.getDTSWay() == DataDTSWay.WebAPI)
-		{
-			//推送的数据
-			String info = "{";
-			//推送的主表数据
-			String mainTable = "";
-			mainTable += "\"mainTable\":";
-			mainTable += "{";
-			MapAttrs mattrs = new MapAttrs(currNode.getNodeFrmID());
-			for (MapAttr attr : mattrs.ToJavaList())
-			{
-				if (attr.getKeyOfEn().equals("Title") || attr.getKeyOfEn().equals("BillNo"))
-				{
-					continue;
-				}
-				if (attr.getKeyOfEn().equals("AtPara") || attr.getKeyOfEn().equals("BillState"))
-				{
-					continue;
-				}
-				if (attr.getKeyOfEn().equals("RDT") || attr.getKeyOfEn().equals("OrgNo"))
-				{
-					continue;
-				}
-				if (attr.getKeyOfEn().equals("FK_Dept") || attr.getKeyOfEn().equals("FID"))
-				{
-					continue;
-				}
-				if (attr.getKeyOfEn().equals("Starter") || attr.getKeyOfEn().equals("StarterName"))
-				{
-					continue;
-				}
-				if (attr.getKeyOfEn().equals("OID") || attr.getKeyOfEn().equals("Rec"))
-				{
-					continue;
-				}
-				mainTable += "\"" + attr.getKeyOfEn() + "\":\"" + rpt.GetValStrByKey(attr.getKeyOfEn()) + "\",";
-			}
-			mainTable += "\"oid\":\"" + gwf.getWorkID() + "\"";
-			mainTable += "}";
-
-			//推送的从表数据
-			String dtls = "[";
-			String dtlData = "";
-
-			MapDtls mapDtls = new MapDtls();
-			mapDtls.Retrieve(MapDtlAttr.FK_MapData, currNode.getNodeFrmID(), null);
-			for (MapDtl dtl : mapDtls.ToJavaList())
-			{
-				dtlData += "{";
-				dtlData += "\"dtlNo\":\"" + dtl.getNo() + "\",";
-				//多个从表的数据
-				String dtlList = "[";
-				//每一行数据
-				String dtlOne = "";
-				//每一行的字段数据
-				String dtlKeys = "";
-				//从表附件
-				String dtlAths = "[";
-				String dtlAth = "";
-
-				MapAttrs dtlAttrs = new MapAttrs(dtl.getNo());
-				GEDtls geDtls = new GEDtls(dtl.getNo());
-				geDtls.Retrieve(GEDtlAttr.RefPK, gwf.getWorkID(), null);
-				for (GEDtl geDtl : geDtls.ToJavaList())
-				{
-					dtlKeys = "{";
-					for (MapAttr attr : dtlAttrs.ToJavaList())
-					{
-						if (attr.getKeyOfEn().equals("OID") || attr.getKeyOfEn().equals("RefPK"))
-						{
-							continue;
-						}
-						if (attr.getKeyOfEn().equals("FID") || attr.getKeyOfEn().equals("RDT"))
-						{
-							continue;
-						}
-						if (attr.getKeyOfEn().equals("Rec") || attr.getKeyOfEn().equals("AthNum"))
-						{
-							continue;
-						}
-						dtlKeys += "\"" + attr.getKeyOfEn() + "\":\"" + geDtl.GetValByKey(attr.getKeyOfEn()) + "\",";
-					}
-					if (!DataType.IsNullOrEmpty(dtlKeys))
-					{
-						dtlKeys = dtlKeys.substring(0, dtlKeys.length() - 1);
-					}
-					dtlKeys += "}";
-
-					FrmAttachmentDBs attachmentDBs = new FrmAttachmentDBs();
-					attachmentDBs.Retrieve(FrmAttachmentDBAttr.FK_MapData, dtl.getNo(), FrmAttachmentDBAttr.RefPKVal, geDtl.getOID(), null);
-					for (FrmAttachmentDB frmAttachmentDB : attachmentDBs.ToJavaList())
-					{
-						dtlAth += "{";
-						dtlAth += "\"fileFullName\":\"" + frmAttachmentDB.getFileFullName() + "\",";
-						dtlAth += "\"fileName\":\"" + frmAttachmentDB.getFileName() + "\",";
-						dtlAth += "\"sort\":\"" + frmAttachmentDB.getSort() + "\",";
-						dtlAth += "\"fileExts\":\"" + frmAttachmentDB.getFileExts() + "\",";
-						dtlAth += "\"rdt\":\"" + frmAttachmentDB.getRDT() + "\",";
-						dtlAth += "\"rec\":\"" + frmAttachmentDB.getRec() + "\",";
-						dtlAth += "\"myPK\":\"" + frmAttachmentDB.getMyPK() + "\",";
-						dtlAth += "\"recName\":\"" + frmAttachmentDB.getRecName() + "\",";
-						dtlAth += "\"fk_dept\":\"" + frmAttachmentDB.getDeptNo() + "\",";
-						dtlAth += "\"fk_deptName\":\"" + frmAttachmentDB.getDeptName() + "\"";
-						dtlAth += "},";
-					}
-					if (!DataType.IsNullOrEmpty(dtlAth))
-					{
-						dtlAth = dtlAth.substring(0, dtlAth.length() - 1);
-					}
-					dtlAth += "]";
-					dtlOne += "{";
-					dtlOne += "\"dtlData\":" + dtlKeys + ",";
-					dtlOne += "\"dtlAths\":[" + dtlAth + "";
-					dtlOne += "},";
-				}
-				if (!DataType.IsNullOrEmpty(dtlOne))
-				{
-					dtlOne = dtlOne.substring(0, dtlOne.length() - 1);
-				}
-				dtlList += dtlOne;
-				dtlList += "]";
-
-				dtlData += "\"dtl\":" + dtlList + "";
-				dtlData += "},";
-			}
-			if (!DataType.IsNullOrEmpty(dtlData))
-			{
-				dtlData = dtlData.substring(0, dtlData.length() - 1);
-			}
-			dtls += dtlData;
-			dtls += "]";
-
-			//附件数据
-			String aths = "[";
-			String ath = "";
-
-			FrmAttachments attachments = new FrmAttachments();
-			attachments.Retrieve(FrmAttachmentAttr.FK_MapData, currNode.getNodeFrmID(), FrmAttachmentAttr.FK_Node, 0, null);
-			for (FrmAttachment attachment : attachments.ToJavaList())
-			{
-				FrmAttachmentDBs dbs = new FrmAttachmentDBs();
-				dbs.Retrieve(FrmAttachmentDBAttr.FK_FrmAttachment, attachment.getMyPK(), FrmAttachmentDBAttr.FK_MapData, currNode.getNodeFrmID(), FrmAttachmentDBAttr.RefPKVal, gwf.getWorkID(), null);
-				if (dbs.size() <= 0)
-				{
-					continue;
-				}
-				ath += "{";
-				ath += "\"attachmentid\":\"" + attachment.getMyPK() + "\",";
-
-				String athdb = "";
-				for (FrmAttachmentDB db : dbs.ToJavaList())
-				{
-					athdb += "{";
-					athdb += "\"fileFullName\":\"" + db.getFileFullName() + "\",";
-					athdb += "\"fileName\":\"" + db.getFileName() + "\",";
-					athdb += "\"sort\":\"" + db.getSort() + "\",";
-					athdb += "\"fileExts\":\"" + db.getFileExts() + "\",";
-					athdb += "\"rdt\":\"" + db.getRDT() + "\",";
-					athdb += "\"myPK\":\"" + db.getMyPK() + "\",";
-					athdb += "\"refPKVal\":\"" + db.getRefPKVal() + "\",";
-					athdb += "\"rec\":\"" + db.getRec() + "\",";
-					athdb += "\"recName\":\"" + db.getRecName() + "\",";
-					athdb += "\"fk_dept\":\"" + db.getDeptNo() + "\",";
-					athdb += "\"fk_deptName\":\"" + db.getDeptName() + "\",";
-					athdb += "},";
-				}
-				if (!DataType.IsNullOrEmpty(athdb))
-				{
-					athdb = athdb.substring(0, athdb.length() - 1);
-				}
-				ath += "\"athdb\":" + athdb + "";
-				ath += "},";
-			}
-			if (!DataType.IsNullOrEmpty(ath))
-			{
-				ath = ath.substring(0, ath.length() - 1);
-			}
-			aths += ath;
-			aths += "]";
-
-			info += mainTable;
-			info += ",\"dtls\":" + dtls;
-			info += ",\"aths\":" + aths;
-			info += "}";
-
-			String apiUrl = fl.getDTSWebAPI();
-			Hashtable headerMap = new Hashtable();
-
-			//设置返回值格式
-			headerMap.put("Content-Type", "application/json");
-			//设置token，用于接口校验
-			String token = WebUser.getToken();
-			if (DataType.IsNullOrEmpty(token) == true || token.contains(" "))
-				throw new RuntimeException("err@非法的Token.");
-			if (token.length() <= 6)
-				throw new Exception("err@非法的Token." + token);
-			headerMap.put("Authorization", token);
-			//执行POST
-			String postData = PubGlo.HttpPostConnect(apiUrl, headerMap, info.toString());
-			JSONObject res = JSONObject.fromObject(postData);
-			if (!res.get("code").toString().equals("200"))
-			{
-				Log.DebugWriteInfo("同步失败:WebAPI请求地址：" + apiUrl + ",请求内容：" + postData);
-				Log.DebugWriteInfo("失败数据:" + info);
-			}
-			return;
-
-		}
-
-			///#endregion zqp, 编写同步的业务逻辑,执行错误就抛出异常.
-		return;
+		
+		sql = sql.substring(0, sql.length() - 1);
+		if (sd.getTablePKType().contains("char") == true || sd.getTablePKType().equals("1") == true)
+			sql += " WHERE " + sd.GetValStrByKey("TablePKName") + " ='" + workID + "'";
+		else
+			sql += " WHERE " + sd.GetValStrByKey("TablePKName") + "=" + workID;
+		src.RunSQL(sql);
+		return "同步流程数据到:" + sd.getNote() + ",成功.";
 	}
 	/**
 	 处理协作模式下的删除规则
@@ -1482,30 +1175,6 @@ public class WorkNodePlus
 
 				///#endregion  检查同角色的人员是否有交集: 潘茄的人,马铃薯的人，都分别审批了，需要删除 潘茄+马铃薯角色的人.
 
-			/* 以下方法有问题.
-			NodeStations nss = new NodeStations();
-			nss.Retrieve(NodeStationAttr.FK_Node, gwf.getNodeID());
-			if (nss.size()== 0)
-			    throw new Exception("err@流程设计错误: 您设置了待办按照角色删除的规则,但是在当前节点上，您没有设置角色。");
-			//定义角色人员
-			String station = "SELECT FK_Station FROM Port_DeptEmpStation WHERE FK_Emp='" + WebUser.getNo() + "'";
-			station = DBAccess.RunSQLReturnString(station);
-			String stationEmp = "SELECT FK_Emp FROM Port_DeptEmpStation WHERE FK_Station ='" + station + "'";
-			//获得要删除的人员.
-			String sql = " SELECT FK_Emp FROM WF_GenerWorkerlist WHERE ";
-			sql += " WorkID=" + gwf.WorkID + " AND FK_Node=" + gwf.getNodeID() + " AND IsPass=0 ";
-			sql += " AND FK_Emp IN (" + stationEmp + ")";
-			//获得要删除的数据.
-
-			DataTable dt = DBAccess.RunSQLReturnTable(sql);
-			for (int i = 0; i < dt.Rows.size(); i++)
-			{
-			    String empNo = dt.Rows[i][0).toString();
-			    if (empNo == WebUser.getNo())
-			        continue;
-			    sql = "UPDATE WF_GenerWorkerlist SET IsPass=1 WHERE WorkID=" + gwf.WorkID + " AND FK_Node=" + gwf.getNodeID() + " AND FK_Emp='" + empNo + "'";
-			    DBAccess.RunSQL(sql);
-			} */
 		}
 		return emps;
 	}

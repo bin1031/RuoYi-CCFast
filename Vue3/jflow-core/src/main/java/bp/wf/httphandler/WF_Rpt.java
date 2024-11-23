@@ -253,9 +253,9 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
         ///#region 关键字..
         if (DataType.IsNullOrEmpty(keyWord) == false) {
             qo.addAnd();
-            qo.AddWhere(bp.wf.GERptAttr.Title, " LIKE ", "%" + keyWord + "%");
+            qo.AddWhere(bp.wf.GERptAttr.Title, " LIKE ", "'%" + keyWord + "%'");
             qo.addOr();
-            qo.AddWhere(GERptAttr.BillNo, " LIKE ", "%" + keyWord + "%");
+            qo.AddWhere(GERptAttr.BillNo, " LIKE ", "'%" + keyWord + "%'");
         }
         ///#endregion 关键字..
 

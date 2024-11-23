@@ -3160,7 +3160,7 @@ public abstract class Entity extends EnObj implements Serializable
 			if (pkconut == 1)
 			{
 				DBAccess.CreatePK(this.getEnMap().getPhysicsTable(), this.getPKField(), this.getEnMap().getEnDBUrl().getDBType());
-				DBAccess.CreatIndex(this.getEnMap().getPhysicsTable(), this.getPKField());
+				DBAccess.CreatIndex(this.getEnMap().getPhysicsTable(), this.getPKField(),this.getEnMap().getEnDBUrl().getDBType());
 			}
 			else if (pkconut == 2)
 			{
@@ -3481,7 +3481,7 @@ public abstract class Entity extends EnObj implements Serializable
 			if (pkconut == 1)
 			{
 				DBAccess.CreatePK(this.getEnMap().getPhysicsTable(), this.getPKField(), this.getEnMap().getEnDBUrl().getDBType());
-				DBAccess.CreatIndex(this.getEnMap().getPhysicsTable(), this.getPKField());
+				DBAccess.CreatIndex(this.getEnMap().getPhysicsTable(), this.getPKField(), this.getEnMap().getEnDBUrl().getDBType());
 			}
 			else if (pkconut == 2)
 			{
@@ -3812,7 +3812,7 @@ public abstract class Entity extends EnObj implements Serializable
 			if (pkconut == 1)
 			{
 				DBAccess.CreatePK(this.getEnMap().getPhysicsTable(), this.getPKField(), this.getEnMap().getEnDBUrl().getDBType());
-				DBAccess.CreatIndex(this.getEnMap().getPhysicsTable(), this.getPKField());
+				DBAccess.CreatIndex(this.getEnMap().getPhysicsTable(), this.getPKField(), this.getEnMap().getEnDBUrl().getDBType());
 			}
 			else if (pkconut == 2)
 			{
@@ -3836,13 +3836,13 @@ public abstract class Entity extends EnObj implements Serializable
 			///创建索引.
 		if (this.getEnMap().IndexField != null)
 		{
-			DBAccess.CreatIndex(this.getEnMap().getPhysicsTable(), this.getEnMap().IndexField);
+			DBAccess.CreatIndex(this.getEnMap().getPhysicsTable(), this.getEnMap().IndexField, this.getEnMap().getEnDBUrl().getDBType());
 		}
 
 		int pkconut22 = this.getPKCount();
 		if (pkconut22 == 1)
 		{
-			DBAccess.CreatIndex(this.getEnMap().getPhysicsTable(), this.getPKField());
+			DBAccess.CreatIndex(this.getEnMap().getPhysicsTable(), this.getPKField(), this.getEnMap().getEnDBUrl().getDBType());
 		}
 		else if (pkconut22 == 2)
 		{
@@ -3994,15 +3994,44 @@ public abstract class Entity extends EnObj implements Serializable
 			return;
 		}
 
-
-
 		//检查是否有对应的主键.
 		String pk = this.getPK();
-		if (pk.contains(",") == false)
+		if (pk.contains(",") == false && enMap.getAttrs().contains(pk) == false)
 		{
-			if (enMap.getAttrs().contains(pk) == false)
+			if (this.toString().contains(".") == true)
 			{
-				throw new RuntimeException("err@Entity" + this.toString() + "," + enMap.getEnDesc() + "的Map设置错误主键为【" + pk + "】但是没有" + pk + "的属性.");
+				throw new RuntimeException("err@Entity " + this.toString() + "," + enMap.getEnDesc() + "的Map设置错误主键为【" + pk + "】但是没有这个字段，请检查Map。");
+			}
+			else
+			{
+				if (pk.equals("OID") == true)
+				{
+					MapAttr attr = new MapAttr();
+					attr.setFrmID(this.toString());
+					attr.setKeyOfEn("OID");
+					attr.setMyPK(attr.getFrmID() + "_" + attr.getKeyOfEn());
+					attr.setMyDataType(DataType.AppInt);
+					attr.setEditType(EditType.UnDel);
+					attr.setName("OID");
+					attr.setUIVisible(false);
+					attr.Insert();
+				}
+				else if (pk.equals("No") == true)
+				{
+					MapAttr attr = new MapAttr();
+					attr.setFrmID(this.toString());
+					attr.setKeyOfEn("No");
+					attr.setMyPK(attr.getFrmID() + "_" + attr.getKeyOfEn());
+					attr.setMyDataType(DataType.AppString);
+					attr.setEditType(EditType.UnDel);
+					attr.setName("编号");
+					attr.setUIVisible(false);
+					attr.Insert();
+				}
+				else
+				{
+					throw new RuntimeException("err@Entity " + this.toString() + "," + enMap.getEnDesc() + "的Map设置错误主键为【" + pk + "】但是没有这个字段，请检查:  SELECT * FROM Sys_MapAttr WHERE FK_MapData='" + this.toString() + "'");
+				}
 			}
 		}
 
@@ -4211,6 +4240,8 @@ public abstract class Entity extends EnObj implements Serializable
 		//如果不存在.
 		for (Attr attr : this.getEnMap().getAttrs())
 		{
+			if (DataType.IsNullOrEmpty(attr.getField()) == true)
+				continue;
 			if (attr.getMyFieldType() == FieldType.RefText)
 			{
 				continue;
@@ -4504,6 +4535,9 @@ public abstract class Entity extends EnObj implements Serializable
 		//如果不存在.
 		for (Attr attr : this.getEnMap().getAttrs())
 		{
+			if (DataType.IsNullOrEmpty(attr.getField()) == true)
+				continue;
+
 			if (attr.getMyFieldType() == FieldType.RefText)
 			{
 				continue;
@@ -4708,6 +4742,8 @@ public abstract class Entity extends EnObj implements Serializable
 		//如果不存在.
 		for (Attr attr : this.getEnMap().getAttrs())
 		{
+			if (DataType.IsNullOrEmpty(attr.getField()) == true)
+				continue;
 			if (attr.getMyFieldType() == FieldType.RefText)
 			{
 				continue;

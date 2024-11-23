@@ -11,14 +11,14 @@ import bp.wf.*;
 
 import java.io.*;
 
-/** 
+/**
  系统
 */
 public class MySystem extends EntityNoName
 {
 
 		///#region 属性
-	/** 
+	/**
 	 打开方式
 	*/
 	public final String getOpenWay() throws Exception {
@@ -34,13 +34,13 @@ public class MySystem extends EntityNoName
 				return "";
 		}
 	}
-	/** 
+	/**
 	 路径
 	*/
 	public final String getWebPath() {
 		return this.GetValStringByKey("WebPath");
 	}
-	/** 
+	/**
 	 是否启用
 	*/
 	public final boolean getItIsEnable() {
@@ -49,7 +49,7 @@ public class MySystem extends EntityNoName
 	public final void setItIsEnable(boolean value)  {
 		this.SetValByKey(MySystemAttr.IsEnable, value);
 	}
-	/** 
+	/**
 	 顺序
 	*/
 	public final int getIdx() {
@@ -58,7 +58,7 @@ public class MySystem extends EntityNoName
 	public final void setIdx(int value)  {
 		this.SetValByKey(MySystemAttr.Idx, value);
 	}
-	/** 
+	/**
 	 Icon
 	*/
 	public final String getIcon()  {
@@ -199,15 +199,15 @@ public class MySystem extends EntityNoName
 
 
 		///#region 构造方法
-	/** 
+	/**
 	 系统
 	*/
 	public MySystem()
 	{
 	}
-	/** 
+	/**
 	 系统
-	 
+
 	 @param no
 	*/
 	public MySystem(String no) throws Exception
@@ -246,6 +246,9 @@ public class MySystem extends EntityNoName
 		map.AddTBInt(MySystemAttr.Todolist_HungupNum, 0, "挂起", true, false);
 		//@0=不共享@1=按照系统权限设置
 		map.AddTBInt("ShareOrgSln", 0, "组织共享方案", true, false);
+		map.AddTBString(MySystemAttr.FK_Stations, null, "角色ids", false, true, 0, 200, 30, true);
+		map.AddTBString("AtPara", null, "AtPara", false, true, 0, 200, 30, true);
+
 		RefMethod rm = new RefMethod();
 		rm.Title = "导出应用模板";
 		rm.ClassMethodName = this.toString() + ".DoExpAppModel";
@@ -258,10 +261,10 @@ public class MySystem extends EntityNoName
 
 		///#endregion
 
-	/** 
+	/**
 	 导出
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoExp() throws Exception {
 		String path = bp.difference.SystemConfig.getPathOfWebApp() + "CCFast/SystemTemplete/" + this.getName() + "/";
@@ -331,10 +334,10 @@ public class MySystem extends EntityNoName
 		ds.WriteXml(path + en.getUrlExt() + ".xml", XmlWriteMode.WriteSchema, ds);
 		return "";
 	}
-	/** 
+	/**
 	 导出字典.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Dict(Menu en, String path) throws Exception {
 		//获得表单的ID.
@@ -419,19 +422,19 @@ public class MySystem extends EntityNoName
 
 		return "实体导出成功";
 	}
-	/** 
+	/**
 	 导出应用模板
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoExpAppModel() {
 		return "../../GPM/PowerCenter.htm?CtrlObj=System&CtrlPKVal=" + this.getNo() + "&CtrlGroup=System";
 	}
 
-	/** 
+	/**
 	 业务处理.
-	 
-	 @return 
+
+	 @return
 	*/
 	@Override
 	protected boolean beforeInsert() throws Exception
@@ -474,7 +477,7 @@ public class MySystem extends EntityNoName
 
 
 		///#region 移动方法.
-	/** 
+	/**
 	 向上移动
 	*/
 	public final void DoUp() throws Exception {
@@ -487,7 +490,7 @@ public class MySystem extends EntityNoName
 			this.DoOrderUp(MySystemAttr.Idx);
 		}
 	}
-	/** 
+	/**
 	 向下移动
 	*/
 	public final void DoDown() throws Exception

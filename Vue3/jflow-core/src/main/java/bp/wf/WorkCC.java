@@ -136,6 +136,7 @@ public class WorkCC
 					}
 				}
 			}
+
 			if(type.equals("WorkNode") && DataType.IsNullOrEmpty(emps) == false)
 			{
 				emps = emps.substring(0,emps.length()-1);
@@ -224,7 +225,7 @@ public class WorkCC
 				break;
 		}
 		DBAccess.RunSQL(updateSQL);
-		if(type.equals("WorkNode")){
+		if(type.equals("WorkNode") ){
 			this.currWN.addMsg("CC", bp.wf.Glo.multilingual("@自动抄送给:{0}.", "WorkNode", "cc", empNames));
 		}
 
@@ -258,9 +259,6 @@ public class WorkCC
 			}catch(Exception e){
 				return mydt;
 			}
-
-
-
 		}
 
 		String sql = "";

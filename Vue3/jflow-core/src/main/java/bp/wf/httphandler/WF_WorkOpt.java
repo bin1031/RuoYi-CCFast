@@ -3322,7 +3322,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 						//obj_Ath.addOrderBy(FrmAttachmentDBAttr.RDT);
 						//obj_Ath.DoQuery();
 
-						//foreach (FrmAttachmentDB athDB in athDBs)
+						//for (FrmAttachmentDB athDB : athDBs)
 						//{
 						//    row = athDt.NewRow();
 						//    row["NodeID"] = tk.getNDFrom();
@@ -3440,7 +3440,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 		//首先判断当前是否有此意见? 如果是退回的该信息已经存在了.
 		boolean isHaveMyInfo = false;
-		//foreach (DataRow dr in tkDt.Rows)
+		//for (DataRow dr : tkDt.Rows)
 		//{
 		//    String fk_node = dr["NodeID").toString();
 		//    String empFrom = dr["EmpFrom").toString();
@@ -3801,6 +3801,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				case ReturnAndBackWay:
 				case CC:
 				case Skip:
+				case FlowOver:
 					if(actionType == ActionType.CC && tk.getNDFrom()!=tk.getNDTo()){
 						if (!nodes.toString().contains(tk.getNDTo() + ","))
 							nodes.append(tk.getNDTo()).append(",");
@@ -3851,7 +3852,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 //			}
 
 			// 如果是当前的节点.当前人员可以处理, 已经审批通过的人员.
-			if (actionType !=ActionType.Shift && tk.getNDFrom() == this.getNodeID() && isCanDo == true && tk.getEmpFrom() .equals(WebUser.getNo()) == false && checkerPassed.contains("," + tk.getEmpFrom()  + ",") == false)
+			if (actionType !=ActionType.Shift && actionType !=ActionType.Return && actionType !=ActionType.ReturnAndBackWay && tk.getNDFrom() == this.getNodeID() && isCanDo == true && tk.getEmpFrom() .equals(WebUser.getNo()) == false && checkerPassed.contains("," + tk.getEmpFrom()  + ",") == false)
 				continue;
 
 			if (tk.getNDFrom() == this.getNodeID() && gwf.getHuiQianTaskSta() != HuiQianTaskSta.None)
@@ -3882,6 +3883,8 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				case CC:
 				case Skip:
 				case Shift:
+				case RebackOverFlow:
+				case Adjust:
 					if(tk.getNDFrom() == curNodeID && actionType != ActionType.Return && actionType != ActionType.ReturnAndBackWay)
 						curTrackEmpNos += tk.getEmpTo()+",";
 					row = tkDt.NewRow();
@@ -4067,45 +4070,65 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					break;
 			}
 		}
-		//增加当前审核的节点
 		Node nodeInfo = new Node(curNodeID);
-		//if(wcDesc.getHisFrmWorkCheckSta() == FrmWorkCheckSta.Enable && isCanDo && isReadonly == false){
-		row = tkDt.NewRow();
-		row.setValue("NodeID", nodeInfo.getNodeID());
-		row.setValue("NDFrom",  "0");
-		row.setValue("NodeName", nodeInfo.getFWCNodeName());
-		row.setValue("ParentNode", 0);
-		row.setValue("RDT", "");
-		row.setValue("Msg", "审批中");
-		String todoEmps = gwf.getTodoEmps();
 		String empNos = "";
 		String empNames = "";
-		String regex = "(.*?),(.*?)(?=;)";
+		//增加当前审核的节点
+		if(gwf.getIsOver()==false){
 
-		Pattern pattern = Pattern.compile(regex);
-		Matcher matcher = pattern.matcher(todoEmps);
+			//if(wcDesc.getHisFrmWorkCheckSta() == FrmWorkCheckSta.Enable && isCanDo && isReadonly == false){
+			row = tkDt.NewRow();
+			row.setValue("NodeID", nodeInfo.getNodeID());
+			row.setValue("NDFrom",  "0");
+			row.setValue("NodeName", nodeInfo.getFWCNodeName());
+			row.setValue("ParentNode", 0);
+			row.setValue("RDT", "");
+			row.setValue("Msg", "审批中");
+			String todoEmps = gwf.getTodoEmps();
+			/*
+			if(todoEmps.contains(";")==false){
+				String[] strs = todoEmps.split(",");
+				empNos = strs[0];
+				if(strs.length>1) empNames=strs[1];
 
-		while (matcher.find()) {
-			if(curTrackEmpNos.contains(","+matcher.group(1)+",") == false){
-				empNos+= matcher.group(1)+",";
-				empNames+= matcher.group(2)+",";
+			}else{
+				String regex = "(.*?),(.*?)(?=;)";
+
+				Pattern pattern = Pattern.compile(regex);
+				Matcher matcher = pattern.matcher(todoEmps);
+
+				while (matcher.find()) {
+					if(curTrackEmpNos.contains(","+matcher.group(1)+",") == false){
+						empNos+= matcher.group(1)+",";
+						empNames+= matcher.group(2)+",";
+					}
+				}
+				if(empNos.endsWith(","))  empNos = empNos.substring(0,empNos.length()-1);
+				if(empNames.endsWith(","))  empNames = empNames.substring(0,empNames.length()-1);
+			}*/
+			DataTable gwlDT = DBAccess.RunSQLReturnTable("SELECT FK_Emp,EmpName From WF_GenerWorkerList WHERE WorkID="+gwf.getWorkID()+" AND FK_Node="+nodeInfo.getNodeID()+" And IsPass!=1");
+			for(DataRow dr :gwlDT.Rows){
+				String empNo = dr.getValue(0).toString();
+				if(todoEmps.contains(empNo+",")==true){
+					empNos+=empNo+",";
+					empNames+=dr.getValue(1).toString()+",";
+				}
+				continue;
 			}
+			if(empNos.endsWith(","))  empNos = empNos.substring(0,empNos.length()-1);
+			if(empNames.endsWith(","))  empNames = empNames.substring(0,empNames.length()-1);
+			row.setValue("EmpFrom",empNos);
+			row.setValue("EmpFromT", empNames);
+			row.setValue("EmpTo", empNos);
+			row.setValue("EmpToT", empNames);
+			row.setValue("DeptName", "");
+			if(nodeInfo.getItIsStartNode())
+				row.setValue("ActionType", ActionType.Forward.getValue());
+			if(wcDesc.GetValIntByKey("FWCTimeModel",0)==0)
+				tkDt.Rows.add(0,row);
+			else
+				tkDt.Rows.add(row);
 		}
-		if(empNos.endsWith(","))  empNos = empNos.substring(0,empNos.length()-1);
-		if(empNames.endsWith(","))  empNames = empNames.substring(0,empNames.length()-1);
-		row.setValue("EmpFrom",empNos);
-		row.setValue("EmpFromT", empNames);
-		row.setValue("EmpTo", empNos);
-		row.setValue("EmpToT", empNames);
-		row.setValue("DeptName", "");
-		if(nodeInfo.getItIsStartNode())
-			row.setValue("ActionType", ActionType.Forward.getValue());
-		if(wcDesc.GetValIntByKey("FWCTimeModel",0)==0)
-			tkDt.Rows.add(0,row);
-		else
-			tkDt.Rows.add(row);
-		//}
-
 
 		//获取未来运算到的节点
 		if(gwf.getIsOver()==false && wcDesc.getFWCIsShowTruck() == true){
@@ -4153,10 +4176,15 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					empNos = empNos.substring(0, empNos.length()-1);
 					empNames = empNames.substring(0, empNames.length()-1);
 				}
+				Node mynd = (Node)nds.GetEntityByKey(nodeID);
+				if(DataType.IsNullOrEmpty(empNos) && mynd.GetParaBoolen("IsOpenSelecter")) {
+					empNos ="手工选择处理人";
+					empNames="手工选择处理人";
+				}
 				row = tkDt.NewRow();
 				row.setValue("NodeID", nodeID);
 				row.setValue("NDFrom",  "0");
-				Node mynd = (Node)nds.GetEntityByKey(nodeID);
+
 				row.setValue("NodeName", mynd.getFWCNodeName());
 				row.setValue("ParentNode", 0);
 				row.setValue("RDT", "");
@@ -4931,15 +4959,15 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	//    ht.Add("Url", nd.FormUrl + "&WorkID=" + this.WorkID + "&FK_Flow=" + this.FlowNo + "&FK_Node=" + this.getNodeID());
 
 	//    if (nd.getFormType() == NodeFormType.SDKForm)
-	//        return BP.Tools.Json.ToJsonEntityModel(ht);
+	//        return bp.tools.Json.ToJsonEntityModel(ht);
 
 	//    if (nd.getFormType() == NodeFormType.SelfForm)
-	//        return BP.Tools.Json.ToJsonEntityModel(ht);
+	//        return bp.tools.Json.ToJsonEntityModel(ht);
 
 	//    //表单模版.
 	//    DataSet myds = BP.Sys.CCFormAPI.GenerHisDataSet(nd.getNodeFrmID());
 	//    String json = BP.WF.Dev2Interface.CCFrom_GetFrmDBJson(this.FlowNo, this.MyPK);
-	//    DataTable mainTable = BP.Tools.Json.ToDataTableOneRow(json);
+	//    DataTable mainTable = bp.tools.Json.ToDataTableOneRow(json);
 	//    mainTable.TableName = "MainTable";
 	//    myds.Tables.add(mainTable);
 
@@ -4948,7 +4976,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	//    //dtMapExt.TableName = "Sys_MapExt";
 	//    //myds.Tables.add(dtMapExt);
 
-	//    return BP.Tools.Json.ToJson(myds);
+	//    return bp.tools.Json.ToJson(myds);
 	//}
 
 	/**
@@ -5154,7 +5182,18 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			en.SetValByKey(WorkOptAttr.SendSDT, "无"); //节点应完成时间.
 			en.SetValByKey(WorkOptAttr.SendRDT, "无"); //发送日期.
 		}
-
+		String sendEmps = en.getSendEmps();
+		if (DataType.IsNullOrEmpty(sendEmps) == false)
+		{
+			DataTable dt =DBAccess.RunSQLReturnTable("SELECT Name From Port_Emp WHERE No IN("+ DataType.DealFromatSQLWhereIn(sendEmps) +")");
+			String sendEmpTs = "";
+			for (DataRow dr : dt.Rows)
+			{
+				sendEmpTs += dr.getValue(0).toString()+",";
+			}
+			if (sendEmpTs.endsWith(",")) sendEmpTs = sendEmpTs.substring(0, sendEmpTs.length() - 1);
+			en.SetValByKey("SendEmpsT", sendEmpTs);
+		}
 		en.Update();
 		return "info@执行成功.";
 	}
@@ -5216,8 +5255,14 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		}
 
 		Work wk = nd.getHisWork();
-		wk.setOID(this.getWorkID());
-		wk.Retrieve();
+		try{
+			wk.setOID(this.getWorkID());
+			wk.Retrieve();
+		}catch(Exception e){
+			wk.setOID(this.getPWorkID());
+			wk.Retrieve();
+		}
+
 
 		Selector select = new Selector();
 		select.setNodeID(toNodeID);
@@ -6017,6 +6062,156 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 
 	///#region 自定义.
+	public String TZWorkerRole_Init() throws Exception {
+		DataSet ds = new DataSet();
+
+		GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
+		/*if (gwf.getTransferCustomType() != TransferCustomType.ByWorkerSet)
+		{
+			gwf.setTransferCustomType(TransferCustomType.ByWorkerSet);
+			gwf.Update();
+		}
+		*/
+		ds.Tables.add(gwf.ToDataTableField("WF_GenerWorkFlow"));
+
+		//当前运行到的节点
+		Node currNode = new Node(gwf.getNodeID());
+
+		//所有的节点s.
+		BtnLabs nds = new BtnLabs();
+		nds.Retrieve("FK_Flow", this.getFlowNo(), "NodeID");
+		ds.Tables.add(nds.ToDataTableField("WF_Node"));
+
+		//工作人员列表.已经走完的节点与人员.
+		GenerWorkerLists gwls = new GenerWorkerLists(this.getWorkID());
+		GenerWorkerList gwln = (GenerWorkerList)gwls.GetEntityByKey(GenerWorkerListAttr.FK_Node, this.getNodeID());
+		if (gwln == null)
+		{
+			gwln = new GenerWorkerList();
+			gwln.setNodeID(currNode.getNodeID());
+			gwln.setNodeName(currNode.getName());
+			gwln.setEmpNo(WebUser.getNo());
+			gwln.setEmpName(WebUser.getName());
+			gwls.AddEntity(gwln);
+		}
+		ds.Tables.add(gwls.ToDataTableField("WF_GenerWorkerlist"));
+
+		SelectAccpers accpers = new SelectAccpers();
+		accpers.Retrieve("WorkID", this.getWorkID(), "FK_Node");
+
+		ds.Tables.add(accpers.ToDataTableField("WF_SelectAccpers"));
+
+		DataTable dtsa = ds.get("WF_SelectAccpers");
+		if (dtsa.Rows.size() > 0)
+		{
+			// 创建一个用于存储匹配行的列表
+			List<DataRow> matchedRows = new ArrayList<>();
+
+			// 遍历第一个DataTable的行
+			DataTable dtgwf = ds.get("WF_GenerWorkFlow");
+			for (DataRow row1 : dtgwf.Rows)
+			{
+				String kf_node_row1 = row1.getValue("FK_Node") == null ? "0" : row1.getValue("FK_Node").toString();
+				long fkNodeValue1 = Long.parseLong(kf_node_row1);
+
+				// 遍历第二个DataTable的行
+				for (DataRow row2 : dtsa.Rows)
+				{
+					String kf_node_row2 = row2.getValue("FK_Node") == null ? "0" : row2.getValue("FK_Node").toString();
+					long fkNodeValue2 = Long.parseLong(kf_node_row2);
+
+					// 检查FK_Node字段值是否相同
+					if (fkNodeValue1 != fkNodeValue2)
+					{
+						// 将匹配的行添加到列表中
+						matchedRows.add(row2);
+					}
+				}
+			}
+			if (matchedRows.size() > 0)
+			{
+				return bp.tools.Json.ToJson(ds);
+			}
+		}
+
+        ///#region 执行计算未来处理人.
+
+		Work wk = currNode.getHisWork();
+		wk.setOID(this.getWorkID());
+		wk.Retrieve();
+		WorkNode wn = new WorkNode(wk, currNode);
+		boolean isFullSA = wn.getHisFlow().getItIsFullSA();
+		wn.getHisFlow().setItIsFullSA(true);
+
+		//执行计算未来处理人.
+		FullSA fsa = new FullSA();
+		fsa.DoIt2023(wn);
+        ///#endregion 执行计算未来处理人
+		if(isFullSA == false)
+		{
+			wn.getHisFlow().setItIsFullSA(false);
+		}
+
+		return bp.tools.Json.ToJson(ds);
+	}
+	/// <summary>
+	/// 重置未来计算人
+	/// </summary>
+	/// <returns></returns>
+	public String TZWorkerRole_Reset() throws Exception {
+		DataSet ds = new DataSet();
+
+		long workID = this.getWorkID();
+		GenerWorkFlow gwf = new GenerWorkFlow(workID);
+		if (gwf.getTransferCustomType() != TransferCustomType.ByWorkerSet)
+		{
+			gwf.setTransferCustomType(TransferCustomType.ByWorkerSet);
+			gwf.Update();
+		}
+
+		ds.Tables.add(gwf.ToDataTableField("WF_GenerWorkFlow"));
+
+		//当前运行到的节点
+		Node currNode = new Node(gwf.getNodeID());
+
+		//所有的节点s.
+		BtnLabs nds = new BtnLabs();
+		nds.Retrieve("FK_Flow", this.getFlowNo(), "NodeID");
+		ds.Tables.add(nds.ToDataTableField("WF_Node"));
+
+		//工作人员列表.已经走完的节点与人员.
+		GenerWorkerLists gwls = new GenerWorkerLists(workID);
+		GenerWorkerList gwln = (GenerWorkerList)gwls.GetEntityByKey(GenerWorkerListAttr.FK_Node, this.getNodeID());
+		if (gwln == null)
+		{
+			gwln = new GenerWorkerList();
+			gwln.setNodeID(currNode.getNodeID());
+			gwln.setNodeName(currNode.getName());
+			gwln.setEmpNo(WebUser.getNo());
+			gwln.setEmpName(WebUser.getName());
+			gwls.AddEntity(gwln);
+		}
+		ds.Tables.add(gwls.ToDataTableField("WF_GenerWorkerlist"));
+        ///#region 执行计算未来处理人.
+
+		Work wk = currNode.getHisWork();
+		wk.setOID(workID);
+		wk.Retrieve();
+		WorkNode wn = new WorkNode(wk, currNode);
+		wn.getHisFlow().setItIsFullSA(true);
+
+		//执行计算未来处理人.
+		FullSA fsa = new FullSA();
+		fsa.DoIt2023(wn);
+        ///#endregion 执行计算未来处理人.
+
+		SelectAccpers accpers = new SelectAccpers();
+		accpers.Retrieve("WorkID", workID, "FK_Node");
+
+		ds.Tables.add(accpers.ToDataTableField("WF_SelectAccpers"));
+
+		return bp.tools.Json.ToJson(ds);
+	}
 	/**
 	 初始化
 

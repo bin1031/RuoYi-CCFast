@@ -1358,14 +1358,14 @@ public class CCFormAPI extends Dev2Interface
 		FrmAttachmentDBs dbs = new FrmAttachmentDBs();
 		//查询使用的workId
 		String ctrlWayId = "";
-		if (FK_FrmAttachment.contains("AthMDtl") == true || athDesc.GetParaBoolen("IsDtlAth") == true)
+		if (FK_FrmAttachment.contains("AthMDtl") == true || athDesc.GetParaBoolen("IsDtlAth") == true || athDesc.getFrmID().startsWith("TS."))
 		{
 			ctrlWayId = pkval;
 		}
 		else
 		{
 			MapData mapData = new MapData(athDesc.getFrmID());
-			if (mapData.getEntityType() == EntityType.FrmDict || mapData.getEntityType() == EntityType.FrmBill || mapData.getEntityType() == EntityType.FrmEntityNoName)
+			if (fk_node == 0 && (mapData.getEntityType() == EntityType.FrmDict || mapData.getEntityType() == EntityType.FrmBill || mapData.getEntityType() == EntityType.FrmEntityNoName))
 			{
 				ctrlWayId = pkval;
 			}
@@ -1384,7 +1384,7 @@ public class CCFormAPI extends Dev2Interface
 
 		QueryObject qo = new QueryObject(dbs);
 		//从表附件
-		if (FK_FrmAttachment.contains("AthMDtl") || athDesc.GetParaBoolen("IsDtlAth") == true)
+		if (FK_FrmAttachment.contains("AthMDtl") || athDesc.GetParaBoolen("IsDtlAth") == true || athDesc.getFrmID().startsWith("TS."))
 		{
 			/*如果是一个明细表的多附件，就直接按照传递过来的PK来查询.*/
 			qo.AddWhere(FrmAttachmentDBAttr.RefPKVal, pkval);
@@ -1457,17 +1457,24 @@ public class CCFormAPI extends Dev2Interface
 		{
 			en = new GEEntityNoName(frmID);
 			en.SetValByKey("No", pkval);
+			if (en.RetrieveFromDBSources() == 0)
+			{
+				en.SetValByKey("No", dtlRefPKVal);
+				en.RetrieveFromDBSources();
+			}
 		}
 		else
 		{
 			en = new GEEntity(frmID);
 			en.SetValByKey("OID", Integer.parseInt(pkval));
+			if (en.RetrieveFromDBSources() == 0)
+			{
+				en.SetValByKey("OID", Integer.parseInt(dtlRefPKVal));
+				en.RetrieveFromDBSources();
+			}
 		}
 
-		if (en.RetrieveFromDBSources() == 0)
-		{
-			en.Insert();
-		}
+
 
 		//把参数放入到 En 的 Row 里面。
 		if (DataType.IsNullOrEmpty(atParas) == false)
@@ -1766,38 +1773,20 @@ public class CCFormAPI extends Dev2Interface
 			//2.从表装载填充
 			Object tempVar3 = mes.GetEntityByKey("ExtModel", MapExtXmlList.PageLoadFullDtl);
 			me = tempVar3 instanceof MapExt ? (MapExt)tempVar3 : null;
-			if (me != null && me.getDoWay().equals("1") && DataType.IsNullOrEmpty(me.getDoc()) == false)
+			if (me != null && me.getDoWay().equals("None")==false && DataType.IsNullOrEmpty(me.getDoc()) == false)
 			{
-				String sql = Glo.DealSQLExp(me.getDoc(), en, null);
-				int num = sql.toUpperCase().split("WHERE").length - 1;
-				if (num == 1)
+				String paras = "";
+				bp.en.Row row = en.getRow();
+				for (String key : row.keySet())
 				{
-					String sqlext = sql.substring(0, sql.toUpperCase().indexOf("WHERE"));
-					sqlext = sql.substring(sqlext.length() + 1);
-					if (sqlext.contains("@"))
-					{
-						throw new RuntimeException("设置的sql有错误可能有没有替换的变量:" + sql);
-					}
+					//值为空或者null不替换
+					if (row.get(key) == null || row.get(key).equals("") == true || key.equals("OID"))
+						continue;
+					paras += "@"+key+"=" + row.GetValStrByKey(key);
 				}
-				if (num > 1 && sql.contains("@"))
-				{
-					throw new RuntimeException("设置的sql有错误可能有没有替换的变量:" + sql);
-				}
-				DataTable dt = DBAccess.RunSQLReturnTable(sql);
-				for (DataRow dr : dt.Rows)
-				{
-					endtl = new GEDtl(dtl.getNo());
-					for (DataColumn dc : dt.Columns)
-					{
-						endtl.SetValByKey(dc.ColumnName, dr.getValue(dc.ColumnName).toString());
-					}
-					endtl.setRefPK(dtlRefPKVal);
-					endtl.setFID(fid);
-
-					endtl.setRDT(DataType.getCurrentDateTime());
-					endtl.setRec(WebUser.getNo());
-					endtl.Insert();
-				}
+				me.SetValByKey("Tag5", me.getDoWay());
+				me.SetValByKey("Tag1", dtl.getNo());
+				me.GetFullDataDtl(paras, en.GetValStringByKey("OID"));
 			}
 
 		   dtDtl = GetDtlInfo(dtl, en, dtlRefPKVal);
@@ -1909,7 +1898,7 @@ public class CCFormAPI extends Dev2Interface
 			//放入一个空白的实体，用与获取默认值.
 			GEDtl dtlBlank = new GEDtl(dtl.getNo());
 			dtlBlank.ResetDefaultVal();
-			if ( dtl.getInitDBAttrs() !="" && dtl.getRowsOfList() != 0 && dtl.getItIsInsert() == true)
+			if ( DataType.IsNullOrEmpty(dtl.getInitDBAttrs())==true && dtl.getRowsOfList() != 0 && dtl.getItIsInsert() == true)
 			{
 				for (int i = 0; i < dtl.getRowsOfList(); i++)
 				{

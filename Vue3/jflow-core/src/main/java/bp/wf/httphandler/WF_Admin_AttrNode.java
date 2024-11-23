@@ -64,7 +64,7 @@ public class WF_Admin_AttrNode extends bp.difference.handler.DirectoryPageBase
 		for (BuessUnitBase en : al)
 		{
 			DataRow dr = dtBuess.NewRow();
-			dr.setValue("No", en.toString());
+			dr.setValue("No",en.getClass().getName());
 			dr.setValue("Name", en.getTitle());
 			dtBuess.Rows.add(dr);
 		}
@@ -87,7 +87,7 @@ public class WF_Admin_AttrNode extends bp.difference.handler.DirectoryPageBase
 		for (EventBase en : al)
 		{
 			DataRow dr = dtBuess.NewRow();
-			dr.setValue("No", en.toString());
+			dr.setValue("No", en.getClass().getName());
 			dr.setValue("Name", en.getTitle());
 			dtBuess.Rows.add(dr);
 		}

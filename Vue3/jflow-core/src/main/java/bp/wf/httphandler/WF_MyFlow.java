@@ -892,9 +892,9 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 							break;
 						default:
 							if (ht.containsKey(row.getTable().Columns.get(i).ColumnName) == true) {
-								ht.put(row.getTable().Columns.get(i).ColumnName, row.get(i)); // @李国文.
+								ht.put(dt.Columns.get(i).ColumnName, row.getValue(i)); // @李国文.
 							} else {
-								ht.put(row.getTable().Columns.get(i).ColumnName, row.get(i));
+								ht.put(dt.Columns.get(i).ColumnName, row.getValue(i));
 							}
 							break;
 					}
@@ -1847,6 +1847,18 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 			NodeToolbars bars = new NodeToolbars();
 			bars.Retrieve(NodeToolbarAttr.FK_Node, this.getNodeID(), NodeToolbarAttr.IsMyFlow, 1, NodeToolbarAttr.Idx);
 			for (NodeToolbar bar : bars.ToJavaList()) {
+				 String pageFrom = this.GetRequestVal("PageFrom");
+				 if(DataType.IsNullOrEmpty(pageFrom)==false && pageFrom.equals("Vue3")){
+					 dr = dt.NewRow();
+					 dr.setValue("No", "NodeToolBar");
+					 dr.setValue("Name", bar.getTitle());
+					 dr.setValue("Oper", bar.getUrl());
+					 dr.setValue("AtPara","@ExcType="+bar.getExcType()+"@Target="+bar.getTarget());
+					 // 判断按钮图片路径是否有值
+					 dr.setValue("Icon", bar.getIconPath());
+					 dt.Rows.add(dr);
+					 continue;
+				 }
 				if (bar.getExcType() == 1 || (!DataType.IsNullOrEmpty(bar.getTarget()) == false
 						&& Objects.equals(bar.getTarget().toLowerCase(), "javascript"))) {
 					dr = dt.NewRow();
@@ -1890,6 +1902,19 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 			ds.Tables.add(dt);
 
 			/// #endregion //加载自定义的button.
+
+			//#region 调整未来处理人
+			 if (btnLab.GetValBooleanByKey(BtnAttr.TZWorkerEnable) == true)
+			 {
+			 dr = dt.NewRow();
+			 dr.setValue("No", "TZWorkerEnable");
+			 dr.setValue("Name", btnLab.GetValStringByKey("TZWorkerLab"));
+			 dr.setValue("Oper", "");
+			 dt.Rows.add(dr);
+			 }
+			//#endregion 调整未来处理人
+
+
 
 			// 启用提交身份
 			int submitSFEnable = btnLab.GetValIntByKey("SubmitSFEnable");
@@ -2511,7 +2536,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 		String Nos = "";
 		for (int i = 0; i < drArr.length; i++) {
 			DataRow row = drArr[i];
-			Nos += row.get("No") + ",";
+			Nos += row.getValue("No") + ",";
 		}
 		return StringHelper.trimEnd(Nos, ',');
 	}
@@ -3026,7 +3051,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 					break;
 				}
 				drMsg = dtAlert.NewRow();
-				drMsg.set("Title", "挂起信息");
+				drMsg.setValue("Title", "挂起信息");
 				if (sta == 0) {
 					drMsg.setValue("Msg", "您的工单在挂起状态，等待审批，挂起原因：" + gwf.GetParaString("HungupNote"));
 				}

@@ -478,4 +478,6 @@ public class BtnAttr
 	public static final String PreplaceWokerEnable = "PreplaceWokerEnable";
 
 
+	public static final String TZWorkerEnable = "TZWorkerEnable";
+
 }

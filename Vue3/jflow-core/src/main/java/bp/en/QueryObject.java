@@ -583,6 +583,8 @@ public class QueryObject
 	private String _orderBy = "";
 	public final void addOrderBy(String attr)
 	{
+		if (DataType.IsNullOrEmpty(attr) == true)
+			return;
 
 		if (this._orderBy.indexOf("ORDER BY") != -1)
 		{

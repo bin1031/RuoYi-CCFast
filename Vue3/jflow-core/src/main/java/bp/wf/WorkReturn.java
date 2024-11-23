@@ -382,12 +382,14 @@ public class WorkReturn
 		}
 		//退回后事件
 		atPara += "@SendToEmpIDs=" + this.ReturnToEmp;
+		msg = ExecEvent.DoNode(EventListNode.ReturnThisNode, this.ReturnToNode, work, null, atPara);
+		if (DataType.IsNullOrEmpty(msg)) msg = "";
 		String text = ExecEvent.DoNode(EventListNode.ReturnAfter, this.HisNode, work, null, atPara);
 		if (text != null && text.length() > 1000)
 		{
 			text = "退回事件:无返回信息.";
 		}
-
+		text = msg + text;
 		// 返回退回信息.
 		if (this.ReturnToNode.getItIsGuestNode())
 		{
@@ -497,11 +499,15 @@ public class WorkReturn
 		}
 		//如果事件返回的信息不是 null，就终止执行。
 		atPara += "@SendToEmpIDs=" + returnEmps;
-		msg = ExecEvent.DoNode(EventListNode.ReturnAfter, this.HisNode, work, null, atPara);
-		if (DataType.IsNullOrEmpty(msg) == true) //  如果有消息，就返回消息.
+		msg = ExecEvent.DoNode(EventListNode.ReturnThisNode, this.ReturnToNode, work, null, atPara);
+		if (DataType.IsNullOrEmpty(msg)) msg = "";
+
+		String text = ExecEvent.DoNode(EventListNode.ReturnAfter, this.HisNode, work, null, atPara);
+		if (DataType.IsNullOrEmpty(text) == true) //  如果有消息，就返回消息.
 		{
-			msg = "";
+			text = "";
 		}
+		msg+=text;
 		//返回退回信息.
 		return "成功的退回到[" + gwfP.getFlowName() + " - " + this.ReturnToNode.getName() + "],退回给[" + toEmps + "].\n\r" + msg;
 	}
@@ -584,6 +590,9 @@ public class WorkReturn
 		this.AddToTrack(ActionType.Return, WebUser.getNo(), WebUser.getName(), this.ReturnToNode.getNodeID(), this.ReturnToNode.getName(), Msg);
 
 		//如果事件返回的信息不是 null，就终止执行。.
+		msg = ExecEvent.DoNode(EventListNode.ReturnThisNode, this.ReturnToNode, HisWork, null, atPara);
+		if (DataType.IsNullOrEmpty(msg)) msg = "";
+
 		msg = ExecEvent.DoNode(EventListNode.ReturnAfter, this.HisNode, this.HisWork, null, atPara);
 		if (DataType.IsNullOrEmpty(msg) == false) //  如果有消息，就返回消息.
 		{
@@ -870,6 +879,9 @@ public class WorkReturn
 		}
 		//退回后事件
 		atPara += "@SendToEmpIDs=" + returnEmp;
+		msg = ExecEvent.DoNode(EventListNode.ReturnThisNode, this.ReturnToNode, HisWork, null, atPara);
+		if (DataType.IsNullOrEmpty(msg)) msg = "";
+
 		String text = ExecEvent.DoNode(EventListNode.ReturnAfter, this.HisNode, this.HisWork, null, atPara);
 		if (text != null && text.length() > 1000)
 		{
@@ -879,7 +891,7 @@ public class WorkReturn
 		{
 			text = "";
 		}
-		return "成功的把信息退回到：" + this.ReturnToNode.getName() + " , 退回给:(" + this.ReturnToEmp + ").\n\r" + text;
+		return "成功的把信息退回到：" + this.ReturnToNode.getName() + " , 退回给:(" + this.ReturnToEmp + ").\n\r" + msg + text;
 	}
 	/**
 	 子线程退回给分流点
@@ -1009,6 +1021,9 @@ public class WorkReturn
 		}
 		//退回后事件
 		atPara += "@SendToEmpIDs=" + toEmp;
+		msg = ExecEvent.DoNode(EventListNode.ReturnThisNode, this.ReturnToNode, this.HisWork, null, atPara);
+		if (DataType.IsNullOrEmpty(msg)) msg = "";
+
 		String text = ExecEvent.DoNode(EventListNode.ReturnAfter, this.HisNode, this.HisWork, null, atPara);
 		if (text != null && text.length() > 1000)
 		{
@@ -1019,7 +1034,7 @@ public class WorkReturn
 			text = "";
 		}
 		// 返回退回信息.
-		return info + ".\n\r" + text;
+		return info + ".\n\r" + msg+ text;
 	}
 	/**
 	 合流点向子线程退回
@@ -1118,6 +1133,9 @@ public class WorkReturn
 		}
 		//退回后事件
 		atPara += "@SendToEmpIDs=" + toEmp;
+		msg = ExecEvent.DoNode(EventListNode.ReturnThisNode, this.ReturnToNode, this.HisWork, null, atPara);
+		if (DataType.IsNullOrEmpty(msg)) msg = "";
+
 		String text = ExecEvent.DoNode(EventListNode.ReturnAfter, this.HisNode, this.HisWork, null, atPara);
 		if (text != null && text.length() > 1000)
 		{
@@ -1128,7 +1146,7 @@ public class WorkReturn
 			text = "";
 		}
 		// 返回退回信息.
-		return info + ".\n\r" + text;
+		return info + ".\n\r" + msg + text;
 	}
 	/**
 	 合流点向分流点退回
@@ -1426,7 +1444,8 @@ public class WorkReturn
 
 		// 把消息
 		atPara += "@SendToEmpIDs=" + returnToEmpNo;
-
+		msg = ExecEvent.DoNode(EventListNode.ReturnThisNode, this.ReturnToNode, this.HisWork, null, atPara);
+		if (DataType.IsNullOrEmpty(msg)) msg = "";
 		String text = ExecEvent.DoNode(EventListNode.ReturnAfter, this.HisNode, this.HisWork, null, atPara);
 		if (text == null)
 		{
@@ -1441,11 +1460,11 @@ public class WorkReturn
 		// 返回退回信息.
 		if (this.ReturnToNode.getItIsGuestNode())
 		{
-			return "工作已经被您退回到(" + this.ReturnToNode.getName() + "),退回给(" + gwf.getGuestNo() + "," + gwf.getGuestName() + ").\n\r" + text;
+			return "工作已经被您退回到(" + this.ReturnToNode.getName() + "),退回给(" + gwf.getGuestNo() + "," + gwf.getGuestName() + ").\n\r" + msg + text;
 		}
 		else
 		{
-			return "工作已经被您退回到(" + this.ReturnToNode.getName() + "),退回给(" + returnToEmpNo + "," + returnToEmpName + ").\n\r" + text;
+			return "工作已经被您退回到(" + this.ReturnToNode.getName() + "),退回给(" + returnToEmpNo + "," + returnToEmpName + ").\n\r" + msg + text;
 		}
 	}
 	/**

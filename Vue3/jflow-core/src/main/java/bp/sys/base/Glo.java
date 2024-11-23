@@ -7,7 +7,7 @@ import bp.tools.FtpUtil;
 import bp.tools.SftpUtil;
 import bp.tools.StringUtils;
 import bp.web.*;
-import bp.en.*; 
+import bp.en.*;
 import bp.difference.*;
 import net.sf.json.JSONObject;
 import org.springframework.web.context.request.RequestAttributes;
@@ -173,7 +173,11 @@ public class Glo
 				{
 					return 0;
 				}
-				val = Integer.parseInt(val.toString());
+				try{
+					val=Integer.parseInt(val.toString());
+				}catch (Exception ex){
+					val=0;
+				}
 				break;
 			case DataType.AppFloat:
 				val = Float.parseFloat(val.toString());
@@ -207,7 +211,7 @@ public class Glo
 			ArrayList<BuessUnitBase> al = ClassFactory.GetObjects("BP.Sys.BuessUnitBase");
 			for (BuessUnitBase en : al)
 			{
-				Htable_BuessUnit.put(en.toString(), en);
+				Htable_BuessUnit.put(en.getClass().getName(), en);
 			}
 		}
 

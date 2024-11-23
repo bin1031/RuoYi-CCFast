@@ -48,7 +48,7 @@ public class CCMobileSSO extends bp.difference.handler.DirectoryPageBase {
     public final String getUserInfo() throws Exception {
         String ticket = this.GetRequestVal("Ticket");
         // TODO 测试时使用
-        //ticket = "e220619ec21a4305a81d7106ac9153ba";
+        ticket = "e220619ec21a4305a81d7106ac9153ba";
         if (DataType.IsNullOrEmpty(ticket) == true) {
             return "err@ticket未传值，请联系管理员。";
         }

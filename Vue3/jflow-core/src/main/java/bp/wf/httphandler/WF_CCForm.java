@@ -3,6 +3,7 @@ package bp.wf.httphandler;
 import bp.ccbill.DBList;
 import bp.da.*;
 import bp.difference.handler.CommonFileUtils;
+import bp.pub.PubClass;
 import bp.sys.*;
 import bp.tools.*;
 import bp.web.*;
@@ -129,9 +130,9 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             //{
             //    if (this.WorkID != 0
             //        && DataType.IsNullOrEmpty(this.FlowNo) == false
-            //        && this.NodeID != 0)
+            //        && this.getNodeID() != 0)
             //    {
-            //        isDel = BP.WF.Dev2Interface.Flow_IsCanDoCurrentWork(this.FlowNo, this.NodeID, this.WorkID, WebUser.getNo());
+            //        isDel = BP.WF.Dev2Interface.Flow_IsCanDoCurrentWork(this.FlowNo, this.getNodeID(), this.WorkID, WebUser.getNo());
             //        if (isDel == false)
             //            isUpdate = false;
             //    }
@@ -146,7 +147,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 DataTable dt = DBAccess.RunSQLReturnTable(sql);
                 String strs = "";
                 for (DataRow dr : dt.Rows) {
-                    strs += dr.get(0) + ",";
+                    strs += dr.getValue(0) + ",";
                 }
                 athDesc.setSort(strs);
             }
@@ -295,7 +296,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                                     for (DataRow dr : dt.Rows) {
                                         GEDtl mydtl = new GEDtl(dtl.getNo());
                                         for (DataColumn dc : dt.Columns) {
-                                            mydtl.SetValByKey(dc.ColumnName, dr.get(dc.ColumnName).toString());
+                                            mydtl.SetValByKey(dc.ColumnName, dr.getValue(dc.ColumnName).toString());
                                         }
                                         mydtl.setRefPKInt(Integer.parseInt(oid));
                                         if (mydtl.getOID() > 100) {
@@ -376,7 +377,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                                 //  mydtl.OID = dtls.Count + 1;
                                 dtls.AddEntity(mydtl);
                                 for (DataColumn dc : dtDtlFull.Columns) {
-                                    mydtl.SetValByKey(dc.ColumnName, dr.get(dc.ColumnName).toString());
+                                    mydtl.SetValByKey(dc.ColumnName, dr.getValue(dc.ColumnName).toString());
                                 }
                                 mydtl.setRefPKInt(Integer.parseInt(oid));
                                 if (mydtl.getOID() > 100) {
@@ -1134,25 +1135,25 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             DataTable ddlTable = new DataTable();
             ddlTable.Columns.Add("No");
             for (DataRow dr : dtMapAttr.Rows) {
-                String lgType = dr.get("LGType").toString();
+                String lgType = dr.getValue("LGType").toString();
                 if (lgType.equals("2") == false) {
                     continue;
                 }
 
-                String UIIsEnable = dr.get("UIVisible").toString();
+                String UIIsEnable = dr.getValue("UIVisible").toString();
                 if (Objects.equals(UIIsEnable, "0")) {
                     continue;
                 }
-                String uiBindKey = dr.get("UIBindKey").toString();
+                String uiBindKey = dr.getValue("UIBindKey").toString();
                 if (DataType.IsNullOrEmpty(uiBindKey) == true) {
-                    String myPK = dr.get("MyPK").toString();
+                    String myPK = dr.getValue("MyPK").toString();
                     /*如果是空的*/
                     //   throw new Exception("@属性字段数据不完整，流程:" + fl.No + fl.Name + ",节点:" + nd.NodeID + nd.Name + ",属性:" + myPK + ",的UIBindKey IsNull ");
                 }
 
                 // 检查是否有下拉框自动填充。
-                String keyOfEn = dr.get("KeyOfEn").toString();
-                String fk_mapData = dr.get("FK_MapData").toString();
+                String keyOfEn = dr.getValue("KeyOfEn").toString();
+                String fk_mapData = dr.getValue("FK_MapData").toString();
 
                 ///#region 处理下拉框数据范围. for 小杨.
                 Object tempVar2 = mes.GetEntityByKey(MapExtAttr.ExtType, MapExtXmlList.AutoFullDLL, MapExtAttr.AttrOfOper, keyOfEn);
@@ -1318,26 +1319,26 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             DataTable ddlTable = new DataTable();
             ddlTable.Columns.Add("No");
             for (DataRow dr : dtMapAttr.Rows) {
-                String lgType = dr.get("LGType").toString();
+                String lgType = dr.getValue("LGType").toString();
                 if (lgType.equals("2") == false) {
                     continue;
                 }
 
-                String UIIsEnable = dr.get("UIVisible").toString();
+                String UIIsEnable = dr.getValue("UIVisible").toString();
                 if (Objects.equals(UIIsEnable, "0")) {
                     continue;
                 }
 
 
-                String uiBindKey = dr.get("UIBindKey").toString();
+                String uiBindKey = dr.getValue("UIBindKey").toString();
                 if (DataType.IsNullOrEmpty(uiBindKey) == true) {
-                    String myPK = dr.get("MyPK").toString();
+                    String myPK = dr.getValue("MyPK").toString();
 
                 }
 
                 // 检查是否有下拉框自动填充。
-                String keyOfEn = dr.get("KeyOfEn").toString();
-                String fk_mapData = dr.get("FK_MapData").toString();
+                String keyOfEn = dr.getValue("KeyOfEn").toString();
+                String fk_mapData = dr.getValue("FK_MapData").toString();
 
 
                 ///#region 处理下拉框数据范围. for 小杨.
@@ -1512,10 +1513,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             ddlTable.Columns.Add("No");
             for (DataRow dr : dtMapAttr.Rows)
             {
-                String lgType = dr.get("LGType").toString();
-                String uiBindKey = dr.get("UIBindKey").toString();
+                String lgType = dr.getValue("LGType").toString();
+                String uiBindKey = dr.getValue("UIBindKey").toString();
 
-                String uiVisible = dr.get("UIVisible").toString();
+                String uiVisible = dr.getValue("UIVisible").toString();
                 if (uiVisible.equals("0") == true)
                     continue;
 
@@ -1525,7 +1526,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 if (lgType.equals("1") == true)
                     continue; //枚举值就continue;
 
-                String uiIsEnable = dr.get("UIIsEnable").toString();
+                String uiIsEnable = dr.getValue("UIIsEnable").toString();
                 if (uiIsEnable.equals("0") == true && lgType.equals("1") == true)
                     continue; //如果是外键，并且是不可以编辑的状态.
 
@@ -1533,8 +1534,8 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                     continue; //如果是外部数据源，并且是不可以编辑的状态.
 
                 // 检查是否有下拉框自动填充。
-                String keyOfEn = dr.get("KeyOfEn").toString();
-                String fk_mapData = dr.get("FK_MapData").toString();
+                String keyOfEn = dr.getValue("KeyOfEn").toString();
+                String fk_mapData = dr.getValue("FK_MapData").toString();
 
                 //   #region 处理下拉框数据范围. for 小杨.
                 me = (MapExt) mes.GetEntityByKey(MapExtAttr.ExtType, MapExtXmlList.AutoFullDLL, MapExtAttr.AttrOfOper, keyOfEn);
@@ -1581,7 +1582,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 else
                 {
                     DataRow ddldr = ddlTable.NewRow();
-                    ddldr.set("No",uiBindKey);
+                    ddldr.setValue("No",uiBindKey);
                     ddlTable.Rows.add(ddldr);
                 }
             }
@@ -1710,11 +1711,11 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                     if (frmVer != 0 && athdt.Rows.size() != 0) {
                         DataTable gfdt = ds.GetTableByName("Sys_GroupField");
                         for (DataRow dr : athdt.Rows) {
-                            DataRow[] gfr = gfdt.Select("CtrlID='" + dr.get("MyPK") + "'");
+                            DataRow[] gfr = gfdt.Select("CtrlID='" + dr.getValue("MyPK") + "'");
                             if (gfr.length != 0) {
-                                gfr[0].setValue("CtrlID", md.getNo() + "_" + dr.get("NoOfObj"));
+                                gfr[0].setValue("CtrlID", md.getNo() + "_" + dr.getValue("NoOfObj"));
                             }
-                            dr.setValue("MyPK", md.getNo() + "_" + dr.get("NoOfObj"));
+                            dr.setValue("MyPK", md.getNo() + "_" + dr.getValue("NoOfObj"));
 
                         }
 
@@ -1791,10 +1792,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             DataTable ddlTable = new DataTable();
             ddlTable.Columns.Add("No");
             for (DataRow dr : dtMapAttr.Rows) {
-                String lgType = dr.get("LGType").toString();
-                String uiBindKey = dr.get("UIBindKey").toString();
+                String lgType = dr.getValue("LGType").toString();
+                String uiBindKey = dr.getValue("UIBindKey").toString();
 
-                String uiVisible = dr.get("UIVisible").toString();
+                String uiVisible = dr.getValue("UIVisible").toString();
                 if (uiVisible.equals("0") == true) {
                     continue;
                 }
@@ -1807,7 +1808,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                     continue; //枚举值就continue;
                 }
 
-                String uiIsEnable = dr.get("UIIsEnable").toString();
+                String uiIsEnable = dr.getValue("UIIsEnable").toString();
                 if (uiIsEnable.equals("0") == true && lgType.equals("1") == true) {
                     continue; //如果是外键，并且是不可以编辑的状态.
                 }
@@ -1817,8 +1818,8 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 }
 
                 // 检查是否有下拉框自动填充。
-                String keyOfEn = dr.get("KeyOfEn").toString();
-                String fk_mapData = dr.get("FK_MapData").toString();
+                String keyOfEn = dr.getValue("KeyOfEn").toString();
+                String fk_mapData = dr.getValue("FK_MapData").toString();
 
                 ///#region 处理下拉框数据范围. for 小杨.
                 Object tempVar5 = mes.GetEntityByKey(MapExtAttr.ExtType, MapExtXmlList.AutoFullDLL, MapExtAttr.AttrOfOper, keyOfEn);
@@ -1904,7 +1905,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                         DataTable gf = ds.GetTableByName("Sys_GroupField");
                         boolean isHave = false;
                         for (DataRow dr : gf.Rows) {
-                            String cType = dr.get("CtrlType") instanceof String ? (String) dr.get("CtrlType") : null;
+                            String cType = dr.getValue("CtrlType") instanceof String ? (String) dr.getValue("CtrlType") : null;
                             if (cType == null) {
                                 continue;
                             }
@@ -1943,7 +1944,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                         DataTable gf = ds.GetTableByName("Sys_GroupField");
                         boolean isHave = false;
                         for (DataRow dr : gf.Rows) {
-                            String cType = dr.get("CtrlType") instanceof String ? (String) dr.get("CtrlType") : null;
+                            String cType = dr.getValue("CtrlType") instanceof String ? (String) dr.getValue("CtrlType") : null;
                             if (cType == null) {
                                 continue;
                             }
@@ -2037,7 +2038,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                             attr.setDefaultValOfReal(ff.getDefVal());
                             attr.setKey(ff.getKeyOfEn());
 
-                            if (Objects.equals(dr.get(MapAttrAttr.UIIsEnable).toString(), "0")) {
+                            if (Objects.equals(dr.getValue(MapAttrAttr.UIIsEnable).toString(), "0")) {
                                 attr.setUIIsReadonly(true);
                             } else {
                                 attr.setUIIsReadonly(false);
@@ -2050,7 +2051,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                             }
 
                             //数据类型.
-                            attr.setMyDataType(Integer.parseInt(dr.get(MapAttrAttr.MyDataType).toString()));
+                            attr.setMyDataType(Integer.parseInt(dr.getValue(MapAttrAttr.MyDataType).toString()));
                             String v = ff.getDefVal();
 
                             //设置默认值.
@@ -2565,8 +2566,9 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         if (result.contains("error_code"))
         {
             JSONObject resultObj = JSONObject.fromObject(result);
+            String code = resultObj.getString("error_code");
             String msg = resultObj.getString("error_msg");
-            return "err@发票识别错误:" + msg;
+            return "err@发票识别错误，错误码：" + code + "错误信息：" + msg + "，请您在[百度云官方API](https://cloud.baidu.com/doc/OCR/s/dk3h7y5vr)中根据错误码查询错误原因";
         }
         //#endregion 百度云识别发票
 
@@ -4153,32 +4155,40 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         }
         // 多附件描述.
         FrmAttachment athDesc = new FrmAttachment(attachPk);
-        MapData mapData = new MapData(athDesc.getFrmID());
+        MapData mapData = null;
+        GEEntity en =null;
         String msg = "";
-        //求出来实体记录，方便执行事件.
-        GEEntity en = new GEEntity(athDesc.getFrmID());
-        en.setPKVal(pkVal);
-        if (en.RetrieveFromDBSources() == 0) {
-            en.setPKVal(this.getFID());
+        if(athDesc.getFrmID().startsWith("TS.")==true)
+            pkVal = this.getPKVal();
+        else{
+            mapData= new MapData(athDesc.getFrmID());
+            //求出来实体记录，方便执行事件.
+            en = new GEEntity(athDesc.getFrmID());
+            en.setPKVal(pkVal);
             if (en.RetrieveFromDBSources() == 0) {
-                en.setPKVal(this.getPWorkID());
-                en.RetrieveFromDBSources();
+                en.setPKVal(this.getFID());
+                if (en.RetrieveFromDBSources() == 0) {
+                    en.setPKVal(this.getPWorkID());
+                    en.RetrieveFromDBSources();
+                }
+            }
+
+            //求主键. 如果该表单挂接到流程上.
+            if (this.getNodeID() != 0 && !(athDesc.getNoOfObj().contains("AthMDtl") == true || athDesc.GetParaBoolen("IsDtlAth") == true)) {
+                //判断表单方案。
+                FrmNode fn = new FrmNode(this.getNodeID(), this.getFrmID());
+                if (fn.getFrmSln() == FrmSln.Self) {
+                    FrmAttachment myathDesc = new FrmAttachment();
+                    myathDesc.setMyPK(attachPk + "_" + this.getNodeID());
+                    if (myathDesc.RetrieveFromDBSources() != 0) {
+                        athDesc.setHisCtrlWay(myathDesc.getHisCtrlWay());
+                    }
+                }
+                pkVal = Dev2Interface.GetAthRefPKVal(this.getWorkID(), this.getPWorkID(), this.getFID(), this.getNodeID(), this.getFrmID(), athDesc);
             }
         }
 
-        //求主键. 如果该表单挂接到流程上.
-        if (this.getNodeID() != 0 && !(athDesc.getNoOfObj().contains("AthMDtl") == true || athDesc.GetParaBoolen("IsDtlAth") == true)) {
-            //判断表单方案。
-            FrmNode fn = new FrmNode(this.getNodeID(), this.getFrmID());
-            if (fn.getFrmSln() == FrmSln.Self) {
-                FrmAttachment myathDesc = new FrmAttachment();
-                myathDesc.setMyPK(attachPk + "_" + this.getNodeID());
-                if (myathDesc.RetrieveFromDBSources() != 0) {
-                    athDesc.setHisCtrlWay(myathDesc.getHisCtrlWay());
-                }
-            }
-            pkVal = Dev2Interface.GetAthRefPKVal(this.getWorkID(), this.getPWorkID(), this.getFID(), this.getNodeID(), this.getFrmID(), athDesc);
-        }
+
 
         bp.da.Log.DefaultLogWriteLine(LogType.Info, "开始上传");
 
@@ -4288,7 +4298,8 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 }
 
                 //执行附件上传前事件，added by liuxc,2017-7-15
-                msg = ExecEvent.DoFrm(mapData, EventListFrm.AthUploadeBefore, en, "@FK_FrmAttachment=" + athDesc.getMyPK() + "@FileFullName=" + realSaveTo);
+                if(mapData!=null)
+                    msg = ExecEvent.DoFrm(mapData, EventListFrm.AthUploadeBefore, en, "@FK_FrmAttachment=" + athDesc.getMyPK() + "@FileFullName=" + realSaveTo);
                 if (!DataType.IsNullOrEmpty(msg)) {
                     bp.sys.base.Glo.WriteLineError("@AthUploadeBefore事件返回信息，文件：" + file.getName() + "，" + msg);
 
@@ -4361,7 +4372,8 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 }
 
                 //执行附件上传后事件，added by liuxc,2017-7-15
-                msg = ExecEvent.DoFrm(mapData, EventListFrm.AthUploadeAfter, en, "@FK_FrmAttachment=" + dbUpload.getFKFrmAttachment() + "@FK_FrmAttachmentDB=" + dbUpload.getMyPK() + "@FileFullName=" + dbUpload.getFileFullName());
+                if(mapData!=null)
+                    msg = ExecEvent.DoFrm(mapData, EventListFrm.AthUploadeAfter, en, "@FK_FrmAttachment=" + dbUpload.getFKFrmAttachment() + "@FK_FrmAttachmentDB=" + dbUpload.getMyPK() + "@FileFullName=" + dbUpload.getFileFullName());
                 if (!DataType.IsNullOrEmpty(msg)) {
                     bp.sys.base.Glo.WriteLineError("@AthUploadeAfter事件返回信息，文件：" + dbUpload.getFileName() + "，" + msg);
                 }
@@ -4438,7 +4450,8 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 }
 
                 // 执行附件上传前事件，added by liuxc,2017-7-15
-                msg = ExecEvent.DoFrm(mapData, EventListFrm.AthUploadeBefore, en, "@FK_FrmAttachment=" + athDesc.getMyPK() + "@FileFullName=" + temp);
+                if(mapData!=null)
+                    msg = ExecEvent.DoFrm(mapData, EventListFrm.AthUploadeBefore, en, "@FK_FrmAttachment=" + athDesc.getMyPK() + "@FileFullName=" + temp);
 
                 if (DataType.IsNullOrEmpty(msg) == false) {
                     bp.sys.base.Glo.WriteLineError("@AthUploadeBefore事件返回信息，文件：" + fileName + "，" + msg);
@@ -4572,7 +4585,8 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 //#endregion 文件上传到OSS服务器上
 
                 // 执行附件上传后事件，added by liuxc,2017-7-15
-                msg = ExecEvent.DoFrm(mapData, EventListFrm.AthUploadeAfter, en, "@FK_FrmAttachment=" + dbUpload.getFKFrmAttachment() + "@FK_FrmAttachmentDB=" + dbUpload.getMyPK()
+                if(mapData!=null)
+                    msg = ExecEvent.DoFrm(mapData, EventListFrm.AthUploadeAfter, en, "@FK_FrmAttachment=" + dbUpload.getFKFrmAttachment() + "@FK_FrmAttachmentDB=" + dbUpload.getMyPK()
                         + "@FileFullName=" + temp);
 
                 if (DataType.IsNullOrEmpty(msg) == false)
@@ -4584,7 +4598,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 
         }
         //需要判断是否存在AthNum字段
-        if (en.getRow().get("AthNum") != null) {
+        if (en!=null && en.getRow().get("AthNum") != null) {
             int athNum = Integer.parseInt(en.getRow().get("AthNum").toString());
             en.getRow().SetValByKey("AthNum", athNum + 1);
             en.Update();
@@ -4891,7 +4905,6 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
     public final String DtlImpByExcel_Imp() throws Exception {
         String tempPath = SystemConfig.getPathOfTemp();
         try {
-            MapDtl dtl = new MapDtl(this.getFK_MapDtl());
             HttpServletRequest request = getRequest();
             String flieName = "File_Upload";
             String pageType = this.GetRequestVal("PageType");
@@ -4899,7 +4912,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 flieName = "file";
             }
             if (CommonFileUtils.getFilesSize(request, flieName) == 0) {
-                return "err@请选择要导入的数据信息。";
+                return "err@请选择要上传的从表模版。";
             }
 
             String fileName = CommonFileUtils.getOriginalFilename(request, flieName);
@@ -4914,7 +4927,6 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             if (fileName.contains(".xlsx")) {
                 ext = ".xlsx";
             }
-
 
             //设置文件名
             String fileNewName = DateUtils.format(new Date(), "yyyyMMddHHmmss");
@@ -4934,6 +4946,36 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 
             GEDtls dtls = new GEDtls(this.getFK_MapDtl());
             DataTable dt = DBLoad.GetTableByExt(file.getAbsolutePath());
+
+            String FK_MapDtl = this.getMapDtlNo();
+            if (FK_MapDtl.contains("BP") == true)
+            {
+                return BPDtlImpByExcel_Imp(dt, FK_MapDtl);
+            }
+            MapDtl dtl = new MapDtl(this.getMapDtlNo());
+
+             ///#region 处理权限方案。
+            if (this.getNodeID() != 0 && this.getNodeID() != 999999)
+            {
+                Node nd = new Node(this.getNodeID());
+                if (nd.getHisFormType() == NodeFormType.SheetTree || nd.getHisFormType() == NodeFormType.RefOneFrmTree)
+                {
+                    FrmNode fn = new FrmNode(nd.getNodeID(), this.getFrmID());
+                    if (fn.getFrmSln() == FrmSln.Self)
+                    {
+                        String no = this.getMapDtlNo() + "_" + nd.getNodeID();
+                        MapDtl mdtlSln = new MapDtl();
+                        mdtlSln.setNo(no);
+                        int result = mdtlSln.RetrieveFromDBSources();
+                        if (result != 0)
+                        {
+                            dtl = mdtlSln;
+                            //fk_mapDtl = no;
+                        }
+                    }
+                }
+            }
+            ///#endregion 处理权限方案。
 
             /// #region 检查两个文件是否一致。 生成要导入的属性
             Attrs attrs = dtls.getNewEntity().getEnMap().getAttrs();
@@ -4960,19 +5002,55 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             /// #endregion
 
             /// #region 执行导入数据.
+            String refPK = this.GetRequestVal("WorkID");
 
             if (this.GetRequestValInt("DDL_ImpWay") == 0)
-                DBAccess.RunSQL("DELETE FROM " + dtl.getPTable() + " WHERE RefPK='" + this.getWorkID() + "'");
+                DBAccess.RunSQL("DELETE FROM " + dtl.getPTable() + " WHERE RefPK='" + refPK + "'");
 
             int i = 0;
-            int oid = (int) DBAccess.GenerOID("Dtl", dt.Rows.size());
+            long oid = DBAccess.GenerOID("Dtl", dt.Rows.size());
             String rdt = DataType.getCurrentDate();
 
+            //获取枚举
+            SysEnums enums = new SysEnums();
+            enums.RetrieveInSQL(SysEnumAttr.EnumKey, "SELECT UIBindKey From Sys_MapAttr WHERE FK_MapData='" + dtl.getNo() + "' AND LGType=1");
+            DataTable dtt = null;
+            //获取外键、外部数据源
+            DataSet ds = new DataSet();
+            String treeKey = dtl.getInitDBAttrs();
+            Attr attrKey = null;
+            for (Attr attr : attrs.ToJavaList())
+            {
+                if (DataType.IsNullOrEmpty(attr.getUIBindKey()) == true)
+                {
+                    continue;
+                }
+                if (attr.getMyFieldType() == FieldType.Enum || attr.getMyFieldType() == FieldType.PKEnum)
+                {
+                    continue;
+                }
+                if (ds.Tables.contains(attr.getUIBindKey()) == true)
+                {
+                    continue;
+                }
+                dtt = PubClass.GetDataTableByUIBineKey(attr.getUIBindKey());
+
+                dtt.TableName = attr.getUIBindKey();
+                ds.Tables.add(dtt);
+                if (DataType.IsNullOrEmpty(treeKey) == false && attr.getKey().equals(treeKey))
+                {
+                    attrKey = attr;
+                }
+            }
+
             String errMsg = "";
+            String treeNames = ",";
+            int errIdx = 0;
+
             for (DataRow dr : dt.Rows) {
                 GEDtl dtlEn = (GEDtl) dtls.getNewEntity();
                 dtlEn.ResetDefaultVal();
-
+                String rowMsg = "";
                 for (Attr attr : attrsExp) {
                     if (attr.getUIVisible() == false || dr.getValue(attr.getDesc()) == "")
                         continue;
@@ -4980,6 +5058,8 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                     if (val == null)
                         continue;
                     val = val.trim();
+                    if (attrKey != null && attr.getKey().equals(treeKey))
+                        treeNames += val + ",";
                     switch (attr.getMyFieldType()) {
                         case Enum:
                         case PKEnum:
@@ -5008,40 +5088,59 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 
                             for (SysEnum se : ses.ToJavaList()) {
                                 if (val.equals(se.getLab())) {
-                                    val = String.valueOf(se.getIntKey());
+                                    if (DataType.IsNullOrEmpty(se.getStrKey()) == false)
+                                        val = se.getStrKey();
+                                    else
+                                        val = String.valueOf(se.getIntKey());
                                     isHavel = true;
                                     break;
                                 }
                             }
 
                             if (isHavel == false) {
-                                errMsg += "@数据格式不规范,第(" + i + ")行，列(" + attr.getDesc() + ")，数据(" + val
+                                rowMsg += "@数据格式不规范,第(" + i + ")行，列(" + attr.getDesc() + ")，数据(" + val
                                         + ")不符合格式,该值没有在枚举列表里.";
                                 val = attr.getDefaultVal().toString();
                             }
                             break;
                         case FK:
                         case PKFK:
-                            Entities ens = null;
-                            if (attr.getUIBindKey().contains("."))
-                                ens = ClassFactory.GetEns(attr.getUIBindKey());
-                            else
-                                ens = new GENoNames(attr.getUIBindKey(), "desc");
-
-                            ens.RetrieveAll();
+                            dtt = ds.GetTableByName(attr.getUIBindKey());
                             boolean isHavelIt = false;
-                            for (Entity en : ens) {
-                                if (val == en.GetValStrByKey("Name")) {
-                                    val = en.GetValStrByKey("No");
+                            for (DataRow drr : dtt.Rows)
+                            {
+                                if (val.equals(drr.getValue("Name").toString()))
+                                {
+                                    val = drr.getValue("No").toString();
                                     isHavelIt = true;
                                     break;
                                 }
                             }
                             if (isHavelIt == false)
-                                errMsg += "@数据格式不规范,第(" + i + ")行，列(" + attr.getDesc() + ")，数据(" + val
-                                        + ")不符合格式,该值没有在外键数据列表里.";
+                            {
+                                rowMsg += "@数据格式不规范,第(" + i + ")行，列(" + attr.getDesc() + ")，数据(" + val + ")不符合格式,改值没有在外键数据列表里.";
+                            }
+
                             break;
                         default:
+                            if (attr.getUIContralType() == UIContralType.DDL)
+                            {
+                                dtt = ds.GetTableByName(attr.getUIBindKey());
+                                boolean isHaveIt = false;
+                                for (DataRow drr : dtt.Rows)
+                                {
+                                    if (val.equals(drr.getValue("Name").toString()))
+                                    {
+                                        val = drr.getValue("No").toString();
+                                        isHaveIt = true;
+                                        dtlEn.SetValByKey(attr.getKey() + "T", drr.getValue("Name").toString());
+                                        break;
+                                    }
+                                }
+                                if (isHaveIt == false)
+                                    rowMsg += "@数据格式不规范,第(" + i + ")行，列(" + attr.getDesc() + ")，数据(" + val + ")不符合格式,改值没有在外键数据列表里.";
+                                break;
+                            }
                             break;
                     }
 
@@ -5055,18 +5154,24 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 
                     dtlEn.SetValByKey(attr.getKey(), val);
                 }
-                // dtlEn.RefPKInt = (int)this.getWorkID();
+                if (DataType.IsNullOrEmpty(rowMsg) == false)
+                {
+                    errMsg += rowMsg;
+                    errIdx++;
+                    continue;
+                }
+                dtlEn.setRefPKInt(Integer.valueOf(this.getRefPKVal()));
                 // 关联主赋值.
                 switch (dtl.getDtlOpenType()) {
                     case ForEmp: // 按人员来控制.
-                        dtlEn.setRefPKInt((int) this.getWorkID());
+                        dtlEn.setRefPK(refPK);
                         break;
                     case ForWorkID: // 按工作ID来控制
-                        dtlEn.setRefPKInt((int) this.getWorkID());
-                        dtl.SetValByKey("FID", this.getWorkID());
+                        dtlEn.setRefPK(refPK);
+                        dtl.SetValByKey("FID", refPK);
                         break;
                     case ForFID: // 按流程ID来控制.
-                        dtlEn.setRefPKInt((int) this.getWorkID());
+                        dtlEn.setRefPK(refPK);
                         dtl.SetValByKey("FID", this.getFID());
                         break;
                 }
@@ -5075,15 +5180,53 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 dtlEn.SetValByKey("Rec", WebUser.getNo());
                 i++;
 
-                dtlEn.InsertAsOID(oid);
+                dtlEn.SaveAsOID(oid);
                 oid++;
             }
             /// #endregion 执行导入数据.
 
+            //如果从表是损溢表展示，需要把其他的数据插入
+            if (dtl.GetValIntByKey(MapDtlAttr.ListShowModel) == 6 && DataType.IsNullOrEmpty(treeKey) == false)
+            {
+                dtt = ds.GetTableByName(attrKey.getUIBindKey());
+                for (DataRow dr : dtt.Rows)
+                {
+                    if (treeNames.contains("," + dr.getValue(1).toString() + ","))
+                    {
+                        continue;
+                    }
+                    GEDtl dtlEn = dtls.getNewEntity() instanceof GEDtl ? (GEDtl)dtls.getNewEntity() : null;
+                    dtlEn.ResetDefaultVal();
+                    dtlEn.SetValByKey(attrKey.getKey(), dr.getValue(0));
+                    if (attrs.contains(attrKey.getKey() + "T"))
+                    {
+                        dtlEn.SetValByKey(attrKey.getKey() + "T", dr.getValue(1));
+                    }
+                    dtlEn.setRefPK(this.getRefPKVal());
+                    switch (dtl.getDtlOpenType())
+                    {
+                        case ForEmp: // 按人员来控制.
+                            dtlEn.setRefPK(refPK);
+                            break;
+                        case ForWorkID: // 按工作ID来控制
+                            dtlEn.setRefPK(refPK);
+                            dtlEn.SetValByKey("FID", refPK);
+                            break;
+                        case ForFID: // 按流程ID来控制.
+                            dtlEn.setRefPK(refPK);
+                            dtlEn.SetValByKey("FID", this.getFID());
+                            break;
+                    }
+                    dtlEn.SetValByKey("RDT", rdt);
+                    dtlEn.SetValByKey("Rec", WebUser.getNo());
+                    dtlEn.Insert();
+                }
+            }
+
             if (StringUtils.isEmpty(errMsg) == true)
                 return "info@共有(" + i + ")条数据导入成功。";
             else
-                return "共有(" + i + ")条数据导入成功，但是出现如下错误:" + errMsg;
+                return "共有(" + errIdx + ")条数据导入成功，但是出现如下错误:" + errMsg;
 
         } catch (Exception ex) {
             String msg = ex.getMessage().replace("'", "‘");
@@ -5363,8 +5506,14 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             DBAccess.GetFileFromDB(filepath, "Sys_FrmAttachmentDB", "MyPK", downDB.getMyPK(), "FileDB");
 
         }
+
+        if(!new File(filepath).exists()){
+            return "err@下载附件报错，信息：文件不存在，文件路径" + filepath;
+        }
+
         HttpHandlerGlo.DownloadFile(filepath, downDB.getFileName());
-        return DataType.PraseStringToUrlFileName(filepath);
+
+        return "请求成功";
     }
 
 

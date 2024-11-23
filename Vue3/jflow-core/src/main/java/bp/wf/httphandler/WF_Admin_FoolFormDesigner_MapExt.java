@@ -876,8 +876,8 @@ public class WF_Admin_FoolFormDesigner_MapExt extends bp.difference.handler.Dire
 					FrmRB rb = new FrmRB();
 					rb.setFrmID(this.getFrmID());
 					rb.setKeyOfEn(this.getKeyOfEn());
-					rb.setIntKey(row.get("No").toString());
-					rb.setLab(row.get("Name").toString());
+					rb.setIntKey(row.getValue("No").toString());
+					rb.setLab(row.getValue("Name").toString());
 					rb.setEnumKey(attr.getUIBindKey());
 					rb.Insert(); //插入数据.
 				}
@@ -935,6 +935,9 @@ public class WF_Admin_FoolFormDesigner_MapExt extends bp.difference.handler.Dire
 						rb.setEnumKey(attr.getUIBindKey());
 						rb.Insert(); //插入数据.
 
+					}else{
+						rb.setLab(se.getLab());
+						rb.Update();
 					}
 				}
 				//删除已经不存在的枚举值

@@ -8,24 +8,25 @@ import java.net.URL;
 
 public class BaiDu {
     /**
-     获取百度APIKey
-
+     * 获取百度APIKey
      */
-    public static String getBaiDu_APIKey()
-    {
-        return bp.difference.SystemConfig.getAPIKey();
+    public static String getBaiDu_APIKey() {
+        return bp.difference.SystemConfig.getBaiDuAPIKey();
     }
-    ///// <summary>
-    ///// 获取百度SecretKey
-    ///// </summary>
-    public static String getBaiDu_SecretKey()
-    {
-        return bp.difference.SystemConfig.getSecretKey();
-    }
-    /**
-     获取百度云token
 
-     @return
+    /**
+     * 获取百度SecretKey
+     *
+     * @return
+     */
+    public static String getBaiDu_SecretKey() {
+        return bp.difference.SystemConfig.getBaiDuSecretKey();
+    }
+
+    /**
+     * 获取百度云token
+     *
+     * @return
      */
     public static String getAccessToken() throws IOException {
         //百度云应用获取token

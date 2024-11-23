@@ -166,8 +166,8 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 				for (DataRow dllRow : dt.Rows)
 				{
 					DataRow drDll = dt_FK_Dll.NewRow();
-					drDll.setValue("No", dllRow.get("No"));
-					drDll.setValue("Name", dllRow.get("Name"));
+					drDll.setValue("No", dllRow.getValue("No"));
+					drDll.setValue("Name", dllRow.getValue("Name"));
 					dt_FK_Dll.Rows.add(drDll);
 				}
 				myds.Tables.add(dt_FK_Dll);
@@ -1132,7 +1132,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		/* 如果不是删除流程注册表. */
 		Paras ps = new Paras();
 		String dbstr = SystemConfig.getAppCenterDBVarStr();
-		String flowNo = this.GetRequestVal("FK_Flow");
+		String flowNo = this.getFlowNo();
 		if(DataType.IsNullOrEmpty(flowNo) == false)
 		{
 			//如果存在flowNo表示中间件模式的分流程查询接口
@@ -3106,28 +3106,11 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			}
 		}
 
-		//以下接口中如果没有FlowNo会自动计算FlowNo
-		long workid = this.getWorkID();
-		if (workid == 0){
-			return "err@参数 WorkID 为Null 。";
-		}
-		String flowNo = this.getFlowNo();
-		if (DataType.IsNullOrEmpty(flowNo)){
-			// 如果没有FlowNo，计算FlowNo
-			GenerWorkFlow gwf = new GenerWorkFlow();
-			gwf.setWorkID(workid);
-			int i = gwf.RetrieveFromDBSources();
-			if (i == 0){
-				return "err@计算FlowNo出错，没有GenerWorkFlow数据。";
-			}
-			flowNo = gwf.getFlowNo();
-		}
 
-		//打开工作轨迹。
-		if (this.getDoWhat().equals(DoWhatList.OneWork) == true)
-		{
-			return "url@MyView.htm?FK_Flow=" + flowNo +"&WorkID=" + workid + "&o2=1" + paras;
-		}
+		String flowNo = this.getFlowNo();
+
+
+
 		// 近期处理
 		if (this.getDoWhat().equals(DoWhatList.RecentWork) == true)
 			return "url@RecentWork.htm?Token=" + token +"&FK_Flow=" + flowNo;
@@ -3212,27 +3195,6 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			return "url@/WF/CCForm/Frm.htm?FrmID=" + this.getFrmID() + "&OID=" + oid + paras  + "&UserNo=" + getUserNo();
 		}
 
-		//vue移动端-处理工作
-		if (this.getDoWhat().equals(DoWhatList.CCMobileDealWork) == true)
-		{
-			if (DataType.IsNullOrEmpty(this.getFlowNo()) || this.getWorkID() == 0)
-			{
-				return "err@参数 FK_Flow 或者 WorkID 为Null 。";
-			}
-			return "url@CCMobileMyFlow.htm?FK_Flow=" + flowNo + "&WorkID=" + workid + "&o2=1" + paras;
-		}
-
-		//处理工作.
-		if (this.getDoWhat().equals(DoWhatList.DealWork) == true || this.getDoWhat().equals(DoWhatList.MyFlow) == true)
-		{
-			return "url@MyFlow.htm?FK_Flow=" + flowNo + "&WorkID=" + workid + "&o2=1" + paras;
-		}
-		//我的抄送.
-		if (this.getDoWhat().equals(DoWhatList.MyCC) == true)
-		{
-			return "url@MyCC.htm?FK_Flow=" + flowNo + "&WorkID=" + workid + "&o2=1" + paras + "&FK_Node=" + nodeID;
-		}
-
 		// 抄送列表
 		if (this.getDoWhat().equals(DoWhatList.CCList) == true)
 			return "url@CC.htm?Token=" + token + "&UserNo=" + WebUser.getNo();
@@ -3277,7 +3239,6 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			return "url@Home.htm?FK_Flow=" + flowNo;
 		}
 
-
 		//批处理。
 		if (this.getDoWhat().equals("Batch") == true)
 		{
@@ -3288,7 +3249,6 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		{
 			return "url@Draft.htm?FK_Flow=" + flowNo;
 		}
-
 
         //我发起的
         if (this.getDoWhat().equals(DoWhatList.MyStartFlows) == true)
@@ -3371,8 +3331,6 @@ public class WF extends bp.difference.handler.DirectoryPageBase
         if (this.getDoWhat().equals(DoWhatList.GenerWorkFlowViews) == true)
             return "url@./Comm/Search.htm?EnsName=BP.WF.Data.GenerWorkFlowViews&WFSta=all&Token=" + token;
 
-
-
 		//打开消息.
 		if (this.getDoWhat().equals(DoWhatList.DealMsg) == true)
 		{
@@ -3413,9 +3371,49 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		{
 			return "url@/CCMobile/MyFlow.htm?From=Start&FK_Flow=" + flowNo;
 		}
+
+		//以下接口中如果没有FlowNo会自动计算FlowNo
+		long workid = this.getWorkID();
+		if (workid == 0){
+			return "err@参数 WorkID 为Null 。";
+		}
+		if (DataType.IsNullOrEmpty(flowNo)){
+			// 如果没有FlowNo，计算FlowNo
+			GenerWorkFlow gwf = new GenerWorkFlow();
+			gwf.setWorkID(workid);
+			int i = gwf.RetrieveFromDBSources();
+			if (i == 0){
+				return "err@计算FlowNo出错，没有GenerWorkFlow数据。";
+			}
+			flowNo = gwf.getFlowNo();
+		}
 		if (this.getDoWhat().equals(DoWhatList.Vue3Track) == true)
 		{
 			return "url@/Track.htm?FK_Flow=" + flowNo + "&WorkID=" + workid + "&Token=" + token;
+		}
+		//打开工作轨迹。
+		if (this.getDoWhat().equals(DoWhatList.OneWork) == true)
+		{
+			return "url@MyView.htm?FK_Flow=" + flowNo +"&WorkID=" + workid + "&o2=1" + paras;
+		}
+		//vue移动端-处理工作
+		if (this.getDoWhat().equals(DoWhatList.CCMobileDealWork) == true)
+		{
+			if (DataType.IsNullOrEmpty(this.getFlowNo()) || this.getWorkID() == 0)
+			{
+				return "err@参数 FK_Flow 或者 WorkID 为Null 。";
+			}
+			return "url@CCMobileMyFlow.htm?FK_Flow=" + flowNo + "&WorkID=" + workid + "&o2=1" + paras;
+		}
+		//处理工作.
+		if (this.getDoWhat().equals(DoWhatList.DealWork) == true || this.getDoWhat().equals(DoWhatList.MyFlow) == true)
+		{
+			return "url@MyFlow.htm?FK_Flow=" + flowNo + "&WorkID=" + workid + "&o2=1" + paras;
+		}
+		//我的抄送.
+		if (this.getDoWhat().equals(DoWhatList.MyCC) == true)
+		{
+			return "url@MyCC.htm?FK_Flow=" + flowNo + "&WorkID=" + workid + "&o2=1" + paras + "&FK_Node=" + nodeID;
 		}
 		return "warning@没有约定的标记:DoWhat=" + this.getDoWhat();
 	}
@@ -3509,10 +3507,9 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		long worid = this.GetRequestValInt64("WorkID");
 		boolean isCan = bp.wf.Dev2Interface.Flow_IsCanDoCurrentWork(worid, WebUser.getNo());
 		bp.da.Log.DefaultLogWriteLine(LogType.Info, "Flow_IsCanDo:" + isCan);
-		if(isCan)
-			return "CanDo";
-		else
-			return "CanNot";
+		Hashtable ht = new Hashtable();
+		ht.put("isCanDo", isCan);
+		return bp.tools.Json.ToJson(ht);
 	}
 	public String getLinkFlowInfo() throws Exception{
 		String billNo=this.GetRequestVal("BillNo");

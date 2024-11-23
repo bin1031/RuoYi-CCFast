@@ -100,14 +100,16 @@ public class Glo
 		myMap.SearchFieldsOfNum = json.get("SearchFieldsOfNum").toString();
 
 		//字段查询条件
-		String fields = json.get("searchFields").toString();
-		DataTable dt = bp.tools.Json.ToDataTable(fields);
-		String searchFields="";
-		for (DataRow dr : dt.Rows)
-		{
-			searchFields+="@"+dr.getValue("label").toString()+"="+dr.getValue("searchKey").toString();
+		String fields = json.get("searchFields")==null?null:json.get("searchFields").toString();
+		if(fields!=null){
+			DataTable dt = bp.tools.Json.ToDataTable(fields);
+			String searchFields="";
+			for (DataRow dr : dt.Rows)
+			{
+				searchFields+="@"+dr.getValue("label").toString()+"="+dr.getValue("searchKey").toString();
+			}
+			myMap.SearchFields=searchFields;
 		}
-		myMap.SearchFields=searchFields;
 		//查询条件 - 枚举外键的集合.
 		String ass = json.get("searchFKEnums").toString();
 		DataTable dtAss = bp.tools.Json.ToDataTable(ass);

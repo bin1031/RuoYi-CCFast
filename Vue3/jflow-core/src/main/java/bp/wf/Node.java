@@ -291,6 +291,7 @@ public class Node extends Entity
 		this.getRow().SetValByKey("NodeDepts", null);
 		this.getRow().SetValByKey("NodeEmps", null);
 		this.getRow().SetValByKey("MapData", null);
+		this.getRow().SetValByKey("HisToNodes", null);
 		Directions mydirs = new Directions(this.getNodeID());
 		String strs = "";
 		for(Direction dir : mydirs.ToJavaList())
@@ -642,11 +643,13 @@ public class Node extends Entity
 	 获得事件
 	*/
 	public final FrmEvents getFrmEvents() throws Exception {
-		FrmEvents ens = (FrmEvents) this.GetEntitiesAttrFromAutoNumCache(new FrmEvents(), FrmEventAttr.RefPKVal, this.getNodeID(), null, null, null);
-		if(ens.size() == 0){
-			ens = (FrmEvents)this.GetEntitiesAttrFromAutoNumCache(new FrmEvents(),
-					FrmEventAttr.FK_Node, this.getNodeID());
-		}
+		FrmEvents ens = (FrmEvents) this.GetEntitiesAttrFromAutoNumCache(new FrmEvents(),
+				FrmEventAttr.RefPKVal, String.valueOf(this.getNodeID()), null, null, null);
+		//如果没有找到，就修改，写入数据的方法。
+//		if(ens.size() == 0){
+//			ens = (FrmEvents)this.GetEntitiesAttrFromAutoNumCache(new FrmEvents(),
+//					FrmEventAttr.FK_Node, this.getNodeID());
+//		}
 		return ens instanceof FrmEvents ? (FrmEvents)ens : null;
 	}
 

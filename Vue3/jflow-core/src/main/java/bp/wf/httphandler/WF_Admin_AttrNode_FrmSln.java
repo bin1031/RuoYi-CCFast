@@ -95,6 +95,7 @@ public class WF_Admin_AttrNode_FrmSln extends bp.difference.handler.DirectoryPag
 			jsNode.setFormType(currNode.getFormType());
 
 			jsNode.setNodeFrmID( currNode.getNodeFrmID());
+			jsNode.SetValByKey(NodeAttr.NodeFrmIDT,currNode.GetValStringByKey(NodeAttr.NodeFrmIDT));
 			jsNode.Update();
 
 			//节点表单属性

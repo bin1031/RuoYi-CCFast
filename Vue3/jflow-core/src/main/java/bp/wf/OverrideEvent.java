@@ -581,6 +581,15 @@ public class OverrideEvent {
 
         return null;
     }
+    public static String ShitAfter(WorkNode wn) throws Exception {
+        GEEntityOID ge = new GEEntityOID("Frm_XXX", 199);
+
+        return null;
+    }
+    public static String UndoneAfter(WorkNode wn)
+    {
+        return null;
+    }
 
     private static final String DBVARSTR = SystemConfig.getAppCenterDBVarStr();
     private static final String CUSTOMER_NO = "JiaoTong"; //太原交通
@@ -699,26 +708,43 @@ public class OverrideEvent {
      * @return
      */
     public static String SendSuccess(WorkNode wn) throws Exception {
+        // #region 把消息推送到待办中心.
+        if (SystemConfig.getTodoCenter().equals("ccbpm") == true)
+        {
+            //Node toND = wn.town.HisNode;
+            //BP.TodoAPI.Dev2InterfaceRestfulAPI.Send("ccbpm", wn.HisWork.OID.ToString(), WebUser.No, toND.NodeID.ToString(), toND.Name,
+            //    wn.HisGenerWorkFlow.TodoEmps, "http://mywork/WF/MyFlow.vue?WorkID=" + wn.HisWork.OID, wn.HisGenerWorkFlow.SDTOfNode);
+        }
+         //   #endregion 把消息推送到待办中心.
         if (SystemConfig.getCustomerNo().equals("NingBoGang") == true) {
             // 新增待办待阅信息接口地址
             String newToDoUrl = SystemConfig.getAppSettings().get("NewToDoUrl").toString();
             // 待办待阅转已读接口接口地址
             String toDoConReadUrl = SystemConfig.getAppSettings().get("ToDoConReadUrl").toString();
+            //获取临时调用接口凭证accessToken接口地址
+            String accessTokenUrl = SystemConfig.getAppSettings().get("AccessTokenUrl").toString();
+            //业务系统id
+            String centerPushAppId=SystemConfig.getAppSettings().get("CenterPushAppId").toString();
+            //获取临时调用接口凭证 accessToken 接口使用的systemcode
+            String centerPushSystemCode=SystemConfig.getAppSettings().get("CenterPushSystemCode").toString();
+
+            //获取临时调用接口凭证 accessToken 接口
+            String accessToken = nbgGetAccessToken(centerPushAppId,centerPushSystemCode,accessTokenUrl);
+
             String[] todoemps = wn.getHisGenerWorkFlow().getTodoEmps().split(";");
             for (String todoemp : todoemps) {
                 //如果是开始节点，调用新增待办待阅信息接口
                 if (wn.getHisNode().getItIsStartNode() == true) {
                     // 调用新增待办待阅信息接口
-                    nbgStartInt(wn, todoemp, newToDoUrl);
-
+                    nbgStartInt(wn, todoemp, newToDoUrl,accessToken,centerPushAppId);
                 } else if (wn.getHisNode().getItIsEndNode() == true) {
                     // 如果是结束节点,调用待办待阅转已读接口
-                    nbgEndInt(wn, todoemp, toDoConReadUrl, "1");
+                    nbgEndInt(wn, todoemp, toDoConReadUrl, "1",accessToken,centerPushAppId);
                 } else {
                     // 调用待办待阅转已读接口
-                    nbgEndInt(wn, todoemp, toDoConReadUrl, "1");
+                    nbgEndInt(wn, todoemp, toDoConReadUrl, "1",accessToken,centerPushAppId);
                     //调用新增待办待阅信息接口
-                    nbgStartInt(wn, todoemp, newToDoUrl);
+                    nbgStartInt(wn, todoemp, newToDoUrl,accessToken,centerPushAppId);
                 }
             }
         }
@@ -760,21 +786,31 @@ public class OverrideEvent {
             String newToDoUrl = SystemConfig.getAppSettings().get("NewToDoUrl").toString();
             // 待办待阅转已读接口接口地址
             String toDoConReadUrl = SystemConfig.getAppSettings().get("ToDoConReadUrl").toString();
+            //获取临时调用接口凭证accessToken接口地址
+            String accessTokenUrl = SystemConfig.getAppSettings().get("AccessTokenUrl").toString();
+            //业务系统id
+            String centerPushAppId=SystemConfig.getAppSettings().get("CenterPushAppId").toString();
+            //获取临时调用接口凭证 accessToken 接口使用的systemcode
+            String centerPushSystemCode=SystemConfig.getAppSettings().get("CenterPushSystemCode").toString();
+
+            //获取临时调用接口凭证 accessToken 接口
+            String accessToken = nbgGetAccessToken(centerPushAppId,centerPushSystemCode,accessTokenUrl);
+
             String[] todoemps = wn.getHisGenerWorkFlow().getTodoEmps().split(";");
             for (String todoemp : todoemps) {
                 //如果是开始节点，调用新增待办待阅信息接口
                 if (wn.getHisNode().getItIsStartNode() == true) {
                     // 调用新增待办待阅信息接口
-                    nbgStartInt(wn, todoemp, newToDoUrl);
+                    nbgStartInt(wn, todoemp, newToDoUrl,accessToken,centerPushAppId);
 
                 } else if (wn.getHisNode().getItIsEndNode() == true) {
                     // 如果是结束节点,调用待办待阅转已读接口
-                    nbgEndInt(wn, todoemp, toDoConReadUrl, "2");
+                    nbgEndInt(wn, todoemp, toDoConReadUrl, "2",accessToken,centerPushAppId);
                 } else {
                     // 调用待办待阅转已读接口
-                    nbgEndInt(wn, todoemp, toDoConReadUrl, "2");
+                    nbgEndInt(wn, todoemp, toDoConReadUrl, "2",accessToken,centerPushAppId);
                     //调用新增待办待阅信息接口
-                    nbgStartInt(wn, todoemp, newToDoUrl);
+                    nbgStartInt(wn, todoemp, newToDoUrl,accessToken,centerPushAppId);
                 }
             }
         }
@@ -802,6 +838,29 @@ public class OverrideEvent {
             DoPost("ReturnAfter", wn, system);
         }
         return null;
+    }
+
+    public static String nbgGetAccessToken(String centerPushAppId,String centerPushSystemCode,String accessTokenUrl) throws Exception {
+        java.util.Map<String, String> headerMap = new Hashtable<String, String>();
+
+        headerMap.put("Content-Type", "application/json");
+        String param = "";
+        param += "{";
+        param += "\"systemCode\":\""+centerPushAppId+",";
+        param += "\"appId\":\"" + centerPushAppId + "\",";
+        param += "\"timeStamp\":\"" +  System.currentTimeMillis() + "\"";
+        param += "}";
+
+        String redata = HttpClientUtil.doPost(accessTokenUrl, param, headerMap);
+        net.sf.json.JSONObject j = net.sf.json.JSONObject.fromObject(redata);
+
+        //请求成功
+        if (j.get("code") != null && "0000".equals(j.get("code").toString())) {
+            return j.get("result").toString();
+        } else {
+            //code不等于0000时返回响应结果
+            throw new Exception("获取临时token失败：code:"+j.get("code")+",message:"+j.get("message")+",result:"+j.get("result")) ;
+        }
     }
 
     public static String FlowOverAfter(WorkNode wn) throws Exception {
@@ -836,15 +895,18 @@ public class OverrideEvent {
      * @return
      * @throws Exception
      */
-    public static String nbgStartInt(WorkNode wn, String todoemp, String newToDoUrl) throws Exception {
+    public static String nbgStartInt(WorkNode wn, String todoemp, String newToDoUrl,String accessToken,String centerPushAppId) throws Exception {
         java.util.Map<String, String> headerMap = new Hashtable<String, String>();
         //Base64 base64 = new Base64();
         String[] sendArr = wn.getHisGenerWorkFlow().getSender().replace(";", "").split(",");
         String[] todoArr = todoemp.split(",");
+
         headerMap.put("Content-Type", "application/json");
         String param = "";
         param += "{";
-        param += "\"systemCode\":\"3ed0bed623d6d594bed9a90b0caaef3c\",";
+        param += "\"systemCode\":\""+accessToken+"\",";
+        param += "\"appId\":\""+centerPushAppId+"\",";
+        param += "\"timeStamp\":\""+  System.currentTimeMillis()+"\",";
         param += "\"contentId\":\"" + wn.getWorkID() + "_" + wn.getHisNode().getNodeID() + "\",";
         param += "\"messageTitle\":\"" + wn.getHisWork().GetValByKey("Title") + "\",";
         param += "\"messageSenderId\":\"" + sendArr[0] + "\",";
@@ -857,7 +919,8 @@ public class OverrideEvent {
         param += "\"messageStatus\":\"0\",";
         param += "\"messageType\":\"28\",";
         param += "\"contentType\":\"\",";
-        param += "\"step\":\"\"";
+        param += "\"step\":\"\",";
+        param += "\"messageInfo\":\"\"";
         param += "}";
 
         String redata = HttpClientUtil.doPost(newToDoUrl, param, headerMap);
@@ -887,7 +950,7 @@ public class OverrideEvent {
      * @return
      * @throws Exception
      */
-    public static String nbgEndInt(WorkNode wn, String todoemp, String newToDoUrl, String actionType) throws Exception {
+    public static String nbgEndInt(WorkNode wn, String todoemp, String newToDoUrl, String actionType,String accessToken,String centerPushAppId) throws Exception {
         //从轨迹表中查询节点编号,接收人手机号（从哪个节点发送过来的）
         String dbStr = bp.difference.SystemConfig.getAppCenterDBVarStr();
         Paras ps = new Paras();
@@ -908,10 +971,13 @@ public class OverrideEvent {
         headerMap.put("Content-Type", "application/json");
         String param = "";
         param += "{";
-        param += "\"systemCode\":\"3ed0bed623d6d594bed9a90b0caaef3c\",";
-        param += "\"userId\":\"" + empTo + "\",";
+        param += "\"systemCode\":\""+accessToken+"\",";
+        param += "\"appId\":\""+centerPushAppId+"\",";
+        param += "\"timeStamp\":\""+  System.currentTimeMillis()+"\",";
+        param += "\"messageType\":\"28\",";
         param += "\"messageId\":\"" + wn.getWorkID() + "_" + ndFrom + "\",";
-        param += "\"action\":\"" + actionType + "\"";
+        param += "\"action\":\"" + actionType + "\",";
+        param += "\"userId\":\"" + empTo + "\"";
         param += "}";
 
         String redata = HttpClientUtil.doPost(newToDoUrl, param, headerMap);

@@ -426,8 +426,11 @@ public class GenerBill extends Entity
 
 		///#endregion
 
-
 		///#region 方法操作.
-
+		@Override
+		protected  boolean beforeUpdateInsertAction() throws Exception {
+			this.SetValByKey(GenerBillAttr.SendDT, bp.da.DataType.getCurrentDateTime());
+			return super.beforeUpdateInsertAction();
+		}
 		///#endregion 方法操作.
 }

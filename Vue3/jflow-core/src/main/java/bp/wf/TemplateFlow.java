@@ -3,7 +3,7 @@ package bp.wf;
 import bp.da.*;
 import bp.en.Map;
 import bp.wf.template.*;
-/** 
+/**
  流程
  记录了流程的信息．
  流程的编号，名称，建立时间．
@@ -13,14 +13,19 @@ public class TemplateFlow extends bp.en.EntityNoName
 
 
 		///#region 构造方法
-	/** 
+	/**
 	 流程
 	*/
 	 public TemplateFlow(){
 		this.setNo("");
 	 }
+	public TemplateFlow(String _No) throws Exception {
+		this.setNo(_No);
+		this.Retrieve();
+	}
 
-	/** 
+
+	/**
 	 重写基类方法
 	*/
 	@Override
@@ -77,10 +82,10 @@ public class TemplateFlow extends bp.en.EntityNoName
 		map.AddTBInt(FlowAttr.SDTOfFlowRole, 0, "流程计划完成日期计算规则", true, false);
 		map.AddTBString(FlowAttr.SDTOfFlowRoleSQL, null, "流程计划完成日期计算规则SQL", false, false, 0, 200, 10);
 
-		// add 2013-01-01. 
+		// add 2013-01-01.
 		map.AddTBString(FlowAttr.PTable, null, "流程数据存储主表", true, false, 0, 50, 10);
 
-		// add 2019.11.07   
+		// add 2019.11.07
 		map.AddTBString(FlowAttr.FrmUrl, null, "表单Url", true, false, 0, 150, 10, true);
 
 		// 草稿规则 "@0=无(不设草稿)@1=保存到待办@2=保存到草稿箱"
@@ -89,7 +94,7 @@ public class TemplateFlow extends bp.en.EntityNoName
 		// add 2013-02-05.
 		map.AddTBString(FlowAttr.TitleRole, null, "标题生成规则", true, false, 0, 90, 10, true);
 		map.AddTBString(FlowAttr.TitleRoleNodes, null, "生成标题的节点", true, false, 0, 300, 10, true);
-		// add 2013-02-14 
+		// add 2013-02-14
 		map.AddTBString(FlowAttr.FlowMark, null, "流程标记", true, false, 0, 50, 10);
 		map.AddTBString(FlowAttr.FlowEventEntity, null, "FlowEventEntity", true, false, 0, 100, 10, true);
 		map.AddTBInt(FlowAttr.GuestFlowRole, 0, "是否是客户参与流程？", true, false);
@@ -127,7 +132,7 @@ public class TemplateFlow extends bp.en.EntityNoName
 
 		map.AddTBInt(FlowAttr.IsDBTemplate, 0, "是否启用数据模版？", true, false);
 
-		//批量发起 add 2013-12-27. 
+		//批量发起 add 2013-12-27.
 		map.AddTBInt(FlowAttr.IsBatchStart, 0, "是否可以批量发起", true, false);
 		map.AddTBString(FlowAttr.BatchStartFields, null, "批量发起字段(用逗号分开)", true, false, 0, 200, 10, true);
 		//map.AddTBInt(FlowAttr.IsAutoSendSubFlowOver, 0, "(当前节点为子流程时)是否检查所有子流程完成后父流程自动发送", true, true);
@@ -148,20 +153,25 @@ public class TemplateFlow extends bp.en.EntityNoName
 
 			///#region 数据同步方案
 		//数据同步方式.
-		map.AddTBInt(FlowAttr.DataDTSWay, DataDTSWay.None.getValue(), "同步方式", true, true);
-		map.AddTBString(FlowAttr.DTSDBSrc, null, "数据源", true, false, 0, 200, 100, false);
-		map.AddTBString(FlowAttr.DTSBTable, null, "业务表名", true, false, 0, 200, 100, false);
-		map.AddTBString(FlowAttr.DTSBTablePK, null, "业务表主键", false, false, 0, 32, 10);
-		map.AddTBString(FlowAttr.DTSSpecNodes, null, "同步字段", false, false, 0, 4000, 10);
+		map.AddTBInt(FlowAttr.DTSWay, DataDTSWay.None.getValue(), "同步方式", true, true);
+		//map.AddTBString(FlowAttr.DTSSpecNodes, null, "同步字段", false, false, 0, 4000, 10);
 
-		map.AddTBInt(FlowAttr.DTSTime, FlowDTSTime.AllNodeSend.getValue(), "执行同步时间点", true, true);
-		map.AddTBString(FlowAttr.DTSFields, null, "要同步的字段s,中间用逗号分开.", false, false, 0, 900, 100, false);
+		//map.AddTBString(FlowAttr.DTSDBSrc, null, "数据源", true, false, 0, 200, 100, false);
+		//map.AddTBString(FlowAttr.DTSBTable, null, "业务表名", true, false, 0, 200, 100, false);
+		//map.AddTBString(FlowAttr.DTSBTablePK, null, "业务表主键", false, false, 0, 32, 10);
 
+		//map.AddTBInt(FlowAttr.DTSTime, FlowDTSTime.AllNodeSend.getValue(), "执行同步时间点", true, true);
+		//map.AddTBString(FlowAttr.DTSFields, null, "要同步的字段s,中间用逗号分开.", false, false, 0, 900, 100, false);
+
+		map.AddTBString("Icon", null, "Icon", true, true, 0, 50, 10);
+		map.AddTBString("TestSysPara", null, "流程系统参数", false, true, 0, 100, 10);
+		map.AddTBString("TestFrmPara", null, "表单填充数据", false, true, 0, 100, 10);
 			///#endregion 数据同步方案
 
 		this.set_enMap(map);
 		return this.get_enMap();
 	}
+
 
 		///#endregion
 }

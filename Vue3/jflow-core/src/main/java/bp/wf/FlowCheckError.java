@@ -790,8 +790,8 @@ public class FlowCheckError
 			DataTable dt_Fields = DBAccess.RunSQLReturnTable(checkSQL);
 			for (DataRow row : dt_Fields.Rows)
 			{
-				String keyOfEn = row.get("KEYOFEN").toString();
-				String myNum = row.get("MYNUM").toString();
+				String keyOfEn = row.getValue("KEYOFEN").toString();
+				String myNum = row.getValue("MYNUM").toString();
 				int iMyNum = 0;
 				if (DataType.IsNullOrEmpty(myNum) == false)
 					iMyNum = Integer.parseInt(myNum);
@@ -883,8 +883,8 @@ public class FlowCheckError
 			dt_Fields = DBAccess.RunSQLReturnTable(checkSQL);
 			for (DataRow row : dt_Fields.Rows)
 			{
-				String keyOfEn = row.get("KEYOFEN").toString();
-				String myNum = row.get("MYNUM").toString();
+				String keyOfEn = row.getValue("KEYOFEN").toString();
+				String myNum = row.getValue("MYNUM").toString();
 				int iMyNum = 0;
 				if (DataType.IsNullOrEmpty(myNum) == false)
 					iMyNum = Integer.parseInt(myNum);

@@ -179,7 +179,15 @@ public abstract class Work extends Entity
 	*/
 	public final void InsertAsOID(long oid) throws Exception {
 		this.SetValByKey("OID", oid);
-		this.RunSQL(SqlBuilder.Insert(this));
+		try
+		{
+			this.RunSQL(SqlBuilder.Insert(this));
+		}
+		catch(Exception e)
+		{
+			this.CheckPhysicsTable();
+			this.RunSQL(SqlBuilder.Insert(this));
+		}
 	}
 	/**
 	 按照指定的OID 保存

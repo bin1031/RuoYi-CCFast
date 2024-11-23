@@ -71,7 +71,8 @@ public abstract class EntityOID extends Entity
 	@Override
 	public int DirectInsert() throws Exception
 	{
-		this.setOID(DBAccess.GenerOID());
+		if(this.getOID() == 0)
+			this.setOID(DBAccess.GenerOID());
 		return super.DirectInsert();
 	}
 	public final void InsertAsNew() throws Exception

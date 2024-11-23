@@ -90,6 +90,12 @@ public class FastInputs extends EntitiesMyPK
 			}
 			dt = DBAccess.RunSQLReturnTable(sql);
 		}
+		dt.Columns.get("mypk").ColumnName = "MyPK";
+		dt.Columns.get("cfgkey").ColumnName = "CfgKey";
+		dt.Columns.get("ensname").ColumnName = "EnsName";
+		dt.Columns.get("attrkey").ColumnName = "AttrKey";
+		dt.Columns.get("fk_emp").ColumnName = "FK_Emp";
+		dt.Columns.get("vals").ColumnName = "Vals";
 
 		return bp.tools.Json.ToJson(dt);
 	}

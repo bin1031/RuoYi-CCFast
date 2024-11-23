@@ -456,8 +456,8 @@ public class CCMobile_CCForm extends bp.difference.handler.DirectoryPageBase
 	 @return
 	*/
 	public final String getAccessToken()  {
-		String ak = SystemConfig.getAPIKey();
-		String sk = SystemConfig.getSecretKey();
+		String ak = SystemConfig.getBaiDuAPIKey();
+		String sk = SystemConfig.getBaiDuSecretKey();
 
 		// 获取token地址
 		String authHost = "https://aip.baidubce.com/oauth/2.0/token?";

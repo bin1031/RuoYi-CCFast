@@ -5,9 +5,9 @@ import bp.en.*;
 import bp.en.Map;
 import java.util.*;
 
-/** 
+/**
  事件
- 节点的节点保存事件有两部分组成.	 
+ 节点的节点保存事件有两部分组成.
  记录了从一个节点到其他的多个节点.
  也记录了到这个节点的其他的节点.
 */
@@ -15,7 +15,7 @@ public class FrmEvent extends EntityMyPK
 {
 
 		///#region 参数属性.
-	/** 
+	/**
 	 名称
 	*/
 	public final String getMonthedDLL() {
@@ -25,7 +25,7 @@ public class FrmEvent extends EntityMyPK
 	public final void setMonthedDLL(String value)  {
 		this.SetPara(FrmEventAttr.MonthedDLL, value);
 	}
-	/** 
+	/**
 	 类名
 	*/
 	public final String getMonthedClass() {
@@ -35,7 +35,7 @@ public class FrmEvent extends EntityMyPK
 	public final void setMonthedClass(String value)  {
 		this.SetPara(FrmEventAttr.MonthedClass, value);
 	}
-	/** 
+	/**
 	 方法名
 	*/
 	public final String getMonthedName() {
@@ -45,7 +45,7 @@ public class FrmEvent extends EntityMyPK
 	public final void setMonthedName(String value)  {
 		this.SetPara(FrmEventAttr.MonthedName, value);
 	}
-	/** 
+	/**
 	 方法参数.
 	*/
 	public final String getMonthedParas() {
@@ -74,7 +74,7 @@ public class FrmEvent extends EntityMyPK
 		uac.IsUpdate = true;
 		return uac;
 	}
-	/** 
+	/**
 	 节点ID
 	*/
 	public final int getNodeID()  {
@@ -83,7 +83,7 @@ public class FrmEvent extends EntityMyPK
 	public final void setNodeID(int value){
 		this.SetValByKey(FrmEventAttr.FK_Node, value);
 	}
-	/** 
+	/**
 	 关联的流程编号
 	*/
 	public final String getRefFlowNo()  {
@@ -110,7 +110,7 @@ public class FrmEvent extends EntityMyPK
 	public final void setFlowNo(String value){
 		this.SetValByKey(FrmEventAttr.FK_Flow, value);
 	}
-	/** 
+	/**
 	 节点
 	*/
 	public final String getFrmID()  {
@@ -126,7 +126,7 @@ public class FrmEvent extends EntityMyPK
 		String doc = value.replace("'", "~");
 		this.SetValByKey(FrmEventAttr.DoDoc, doc);
 	}
-	/** 
+	/**
 	 执行成功提示
 	*/
 	public final String MsgOK(Entity en) throws Exception {
@@ -159,11 +159,11 @@ public class FrmEvent extends EntityMyPK
 	public final void setMsgErrorString(String value){
 		this.SetValByKey(FrmEventAttr.MsgError, value);
 	}
-	/** 
+	/**
 	 错误或异常提示
-	 
+
 	 @param en
-	 @return 
+	 @return
 	*/
 	public final String MsgError(Entity en) throws Exception {
 		String val = this.GetValStringByKey(FrmEventAttr.MsgError);
@@ -190,7 +190,7 @@ public class FrmEvent extends EntityMyPK
 	public final void setEventNo(String value){
 		this.SetValByKey(FrmEventAttr.FK_Event, value);
 	}
-	/** 
+	/**
 	 执行类型
 	*/
 	public final EventDoType getHisDoType() {
@@ -210,7 +210,7 @@ public class FrmEvent extends EntityMyPK
 
 
 		///#region 事件消息.
-	/** 
+	/**
 	 消息控制类型.
 	*/
 	public final MsgCtrl getMsgCtrl() {
@@ -219,7 +219,7 @@ public class FrmEvent extends EntityMyPK
 	public final void setMsgCtrl(MsgCtrl value){
 		this.SetValByKey(FrmEventAttr.MsgCtrl, value.getValue());
 	}
-	/** 
+	/**
 	 是否手机推送？
 	*/
 	public final boolean getMobilePushEnable()  {
@@ -234,7 +234,7 @@ public class FrmEvent extends EntityMyPK
 	public final void setMailEnable(boolean value){
 		this.SetValByKey(FrmEventAttr.MailEnable, value);
 	}
-	/** 
+	/**
 	 邮件标题
 	*/
 	public final String getMailTitle() throws Exception {
@@ -263,7 +263,7 @@ public class FrmEvent extends EntityMyPK
 				throw new RuntimeException("@该事件类型没有定义默认的消息模版:" + this.getEventNo());
 		}
 	}
-	/** 
+	/**
 	 邮件标题
 	*/
 	public final String getMailTitleReal() throws Exception {
@@ -273,7 +273,7 @@ public class FrmEvent extends EntityMyPK
 	public final void setMailTitleReal(String value){
 		this.SetValByKey(FrmEventAttr.MailTitle, value);
 	}
-	/** 
+	/**
 	 邮件内容
 	*/
 	public final String getMailDocReal()  {
@@ -282,7 +282,7 @@ public class FrmEvent extends EntityMyPK
 	public final void setMailDocReal(String value){
 		this.SetValByKey(FrmEventAttr.MailDoc, value);
 	}
-	/** 
+	/**
 	 邮件内容模版
 	*/
 	public final String getMailDoc() throws Exception {
@@ -347,7 +347,7 @@ public class FrmEvent extends EntityMyPK
 		}
 		return str;
 	}
-	/** 
+	/**
 	 是否启用短信发送
 	*/
 	public final boolean getSMSEnable()  {
@@ -356,7 +356,7 @@ public class FrmEvent extends EntityMyPK
 	public final void setSMSEnable(boolean value){
 		this.SetValByKey(FrmEventAttr.SMSEnable, value);
 	}
-	/** 
+	/**
 	 短信模版内容
 	*/
 	public final String getSMSDocReal() throws Exception {
@@ -366,7 +366,7 @@ public class FrmEvent extends EntityMyPK
 	public final void setSMSDocReal(String value){
 		this.SetValByKey(FrmEventAttr.SMSDoc, value);
 	}
-	/** 
+	/**
 	 短信模版内容
 	*/
 	public final String getSMSDoc() throws Exception {
@@ -406,7 +406,7 @@ public class FrmEvent extends EntityMyPK
 
 
 		///#region 构造方法
-	/** 
+	/**
 	 事件
 	*/
 	public FrmEvent()
@@ -422,7 +422,7 @@ public class FrmEvent extends EntityMyPK
 		this.setMyPK(this.getFrmID() + "_" + this.getEventNo());
 		this.RetrieveFromDBSources();
 	}
-	/** 
+	/**
 	 重写基类方法
 	*/
 	@Override
@@ -442,15 +442,16 @@ public class FrmEvent extends EntityMyPK
 		map.AddTBInt(FrmEventAttr.EventSource, 0, "事件类型", true, true);
 		map.AddTBString(FrmEventAttr.FK_Event, null, "事件标记", true, true, 0, 400, 10);
 		map.AddTBString(FrmEventAttr.RefFlowNo, null, "关联的流程编号", true, true, 0, 10, 10);
-		map.AddTBString(FrmEventAttr.RefPKVal, null, "关联NodeID", true, true, 0, 10, 10);
+		map.AddTBString(FrmEventAttr.RefPKVal, null, "关联主键", true, true, 0, 10, 10);
 
 		//事件类型的主键.
 		map.AddTBString(FrmEventAttr.FrmID, null, "表单ID", true, true, 0, 100, 10);
 		map.AddTBString(FrmEventAttr.FK_Flow, null, "流程编号", true, true, 0, 100, 10);
 		map.AddTBInt(FrmEventAttr.FK_Node, 0, "节点ID", true, true);
 
-		//执行内容. EventDoType 0=SQL,1=URL....  
+		//执行内容. EventDoType 0=SQL,1=URL....
 		map.AddTBString(FrmEventAttr.EventDoType, null, "事件执行类型", true, true,0,100,100);
+		map.AddTBString("EventDoTypeT", null, "事件执行类型T", true, false, 0, 100, 100);
 		map.AddTBString(FrmEventAttr.FK_DBSrc, "local", "数据源", true, false, 0, 100, 20);
 		map.AddTBString(FrmEventAttr.DoDoc, null, "执行内容", true, true, 0, 400, 10);
 		map.AddTBString(FrmEventAttr.MsgOK, null, "成功执行提示", true, true, 0, 400, 10);

@@ -84,9 +84,9 @@ public class Cache  implements Serializable {
         if (_Bill_Cache != null) {
             _Bill_Cache.clear();
         }
-        if (_Map_CacheTS != null) {
-            _Map_CacheTS.clear();
-        }
+//        if (_Map_CacheTS != null) {
+//            _Map_CacheTS.clear();
+//        }
     }
     public static void ClearCache(String enName) {
         if(SystemConfig.getRedisIsEnable()){

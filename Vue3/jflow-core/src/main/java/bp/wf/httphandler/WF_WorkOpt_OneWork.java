@@ -226,7 +226,10 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
 
         //获取当前流程的待办信息 WF_GenerWorkFlow
         GenerWorkFlow gwf = new GenerWorkFlow();
-        gwf.setWorkID(this.getWorkID());
+        if (this.getWorkID() == 0)
+            gwf.setWorkID(this.getFID());
+        else
+            gwf.setWorkID(this.getWorkID());
         gwf.RetrieveFromDBSources();
         ds.Tables.add(gwf.ToDataTableField("WF_GenerWorkFlow"));
 
@@ -1127,22 +1130,11 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
 
             } else {
                 String trackTable = "ND" + Integer.parseInt(fk_flow) + "Track";
-                sql = "SELECT NDFrom as \"NDFrom\", NDTo as \"NDTo\",ActionType as \"ActionType\",ActionTypeText as \"ActionTypeText\",Msg as \"Msg\",RDT as \"RDT\",EmpFrom as \"EmpFrom\",EmpFromT as \"EmpFromT\",EmpToT as \"EmpToT\",EmpTo as \"EmpTo\" FROM " + trackTable + " WHERE WorkID=0 ORDER BY RDT ASC";
+                sql = "SELECT NDFrom as \"NDFrom\", NDTo as \"NDTo\",ActionType as \"ActionType\",ActionTypeText as \"ActionTypeText\",Msg as \"Msg\",RDT as \"RDT\",EmpFrom as \"EmpFrom\",EmpFromT as \"EmpFromT\",EmpToT as \"EmpToT\",EmpTo as \"EmpTo\" FROM " + trackTable + " WHERE WorkID="+this.getFID()+" OR FID="+this.getFID()+" ORDER BY RDT ASC";
                 dt = DBAccess.RunSQLReturnTable(sql);
-                dt.TableName = "TRACK";
+                dt.TableName = "Track";
                 ds.Tables.add(dt);
             }
-
-            //for (int i = 0; i < ds.Tables.Count; i++)
-            //{
-            //    dt = ds.Tables[i];
-            //    dt.TableName = dt.TableName.ToUpper();
-            //    for (int j = 0; j < dt.Columns.Count; j++)
-            //    {
-            //        dt.Columns.get(j).ColumnName = dt.Columns.get(j].ColumnName.ToUpper();
-            //    }
-            //}
-
             //获取子流程
             SubFlows subFlows = new SubFlows(this.getFlowNo());
             ds.Tables.add(subFlows.ToDataTableField("WF_NodeSubFlow"));
@@ -1252,19 +1244,22 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
      * @throws Exception
      */
     public String GetFutureNodes() throws Exception {
+        long workid = this.getWorkID();
+        if(workid == 0)
+            workid = this.getFID();
         DataSet ds = new DataSet();
-        GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
+        GenerWorkFlow gwf = new GenerWorkFlow(workid);
         if (gwf.getIsOver()==true)
             return bp.tools.Json.ToJson(ds);
 
         SelectAccpers accpers = new SelectAccpers();
-        accpers.Retrieve(SelectAccperAttr.WorkID, this.getWorkID());
+        accpers.Retrieve(SelectAccperAttr.WorkID, workid);
         SelectAccpers selectAccpers = new SelectAccpers();
         int currNodeID = gwf.getNodeID();
         //获取未来处理人的节点
         Node nd = new Node(currNodeID);
         GERpt rptGe = nd.getHisFlow().getHisGERpt();
-        rptGe.setOID(this.getWorkID());
+        rptGe.setOID(workid);
         rptGe.RetrieveFromDBSources();
         SelectAccpers curaccpers = null;
         SelectAccper accper = null;
@@ -1276,7 +1271,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
             if (nd == null)
                 break;
             nds.AddEntity(nd);
-            curaccpers = (SelectAccpers)accpers.GetEntitiesByKey(SelectAccperAttr.WorkID, this.getWorkID(), SelectAccperAttr.FK_Node, nd.getNodeID());
+            curaccpers = (SelectAccpers)accpers.GetEntitiesByKey(SelectAccperAttr.WorkID, workid, SelectAccperAttr.FK_Node, nd.getNodeID());
             if (curaccpers != null)
             {
                 selectAccpers.AddEntities(curaccpers);
@@ -1292,7 +1287,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
             {
                 accper = new SelectAccper();
                 accper.setNodeID(nd.getNodeID());
-                accper.setWorkID(this.getWorkID());
+                accper.setWorkID(workid);
                 selectAccpers.AddEntity(accper);
             }
         }

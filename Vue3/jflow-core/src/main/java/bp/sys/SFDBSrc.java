@@ -1339,31 +1339,12 @@ public class SFDBSrc extends EntityNoName
 			case bp.sys.DBSrcType.PostgreSQL:
 			case bp.sys.DBSrcType.UX:
 			case bp.sys.DBSrcType.HGDB:
-				sql.append("SELECT " + "\r\n");
-				sql.append("    table_name AS No," + "\r\n");
-				sql.append("    CONCAT('['," + "\r\n");
-				sql.append("            CASE table_type" + "\r\n");
-				sql.append("                WHEN 'BASE TABLE' THEN '表'" + "\r\n");
-				sql.append("                ELSE '视图'" + "\r\n");
-				sql.append("            END," + "\r\n");
-				sql.append("            '] '," + "\r\n");
-				sql.append("            table_name) AS Name," + "\r\n");
-				sql.append("    CASE table_type" + "\r\n");
-				sql.append("        WHEN 'BASE TABLE' THEN 'U'" + "\r\n");
-				sql.append("        ELSE 'V'" + "\r\n");
-				sql.append("    END AS xtype" + "\r\n");
-				sql.append("FROM" + "\r\n");
-				sql.append("    information_schema.tables" + "\r\n");
-				sql.append("WHERE" + "\r\n");
-				sql.append(String.format("    table_schema = '%1$s'", GetTableSchema()) + "\r\n");
-				sql.append("        AND (table_type = 'BASE TABLE'" + "\r\n");
-				sql.append("        OR table_type = 'VIEW')" + "\r\n");
-				//   sql.AppendLine("       AND (table_name NOT LIKE 'ND%'");
-				sql.append("        AND table_name NOT LIKE 'Demo_%'" + "\r\n");
-				sql.append("        AND table_name NOT LIKE 'Sys_%'" + "\r\n");
-				sql.append("        AND table_name NOT LIKE 'WF_%'" + "\r\n");
-				sql.append("        AND table_name NOT LIKE 'GPM_%'" + "\r\n");
-				sql.append("ORDER BY table_type , table_name;" + "\r\n");
+				sql.append("SELECT table_name AS No,CONCAT('[',CASE table_type WHEN 'BASE TABLE' THEN '表'ELSE '视图'END,'] ',table_name) " +
+						"AS Name,CASE table_type WHEN 'BASE TABLE' THEN 'U'ELSE 'V' END AS xtype");
+				sql.append(" FROM information_schema.tables");
+				sql.append(String.format("  WHERE  table_catalog = '%1$s'", GetTableSchema()));
+				sql.append(" AND (table_type = 'BASE TABLE'OR table_type = 'VIEW')AND table_name NOT LIKE 'Demo_%'AND table_name NOT LIKE 'Sys_%'");
+				sql.append(" AND table_name NOT LIKE 'WF_%' AND table_name NOT LIKE 'GPM_%' AND TABLE_NAME NOT LIKE'port_%' and  table_schema NOT IN ('pg_catalog', 'information_schema')AND table_name NOT LIKE 'pg_%' AND table_name NOT LIKE 'sql_%' GROUP BY no ORDER BY table_type , table_name;");
 				break;
 			default:
 				break;
@@ -1724,6 +1705,9 @@ public class SFDBSrc extends EntityNoName
 			case GBASE8A:
 				sql = "SELECT COLUMN_NAME FNAME,DATA_TYPE FTYPE,CHARACTER_MAXIMUM_LENGTH FLEN,COLUMN_COMMENT FDESC FROM information_schema.columns WHERE table_name='" + tableName + "' and TABLE_SCHEMA='" + GetTableSchema() + "'";
 				break;
+			case HGDB:
+				sql="SELECT c.column_name as FNAME,c.data_type as FTYPE,c.character_maximum_length as FLEN,t.description as FDESC FROM    pg_class as  p LEFT JOIN information_schema.columns as c ON  p.relname=c.table_name  " +
+						"LEFT  JOIN  pg_description as t ON   t.objoid=p.oid and  c.ordinal_position=t.objsubid WHERE p.relname = '"+tableName+"'";
 			default:
 				break;
 		}

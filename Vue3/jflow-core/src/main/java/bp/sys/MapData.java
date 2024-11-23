@@ -2485,8 +2485,8 @@ public class MapData extends EntityNoName
 		FrmAttachments aths = new FrmAttachments(this.getNo());
 		for (DataRow dr : dt.Rows)
 		{
-			String billNo = (String) dr.get(0);
-			String oid = (String) dr.get(1);
+			String billNo = (String) dr.getValue(0);
+			String oid = (String) dr.getValue(1);
 			for (MapDtl dtl : dtls.ToJavaList())
 			{
 				String sql1 = "UPDATE " + dtl.getPTable() + " SET RefPK='" + oid + "' WHERE RefPK='" + billNo + "'";
@@ -2505,7 +2505,7 @@ public class MapData extends EntityNoName
 		dt = DBAccess.RunSQLReturnTable(sql);
 		for (DataRow dr : dt.Rows)
 		{
-			String billNo = dr.get(0).toString();
+			String billNo = dr.getValue(0).toString();
 			String oid = String.valueOf(DBAccess.GenerOID());
 			DBAccess.RunSQL("UPDATE " + this.getPTable() + " SET OID=" + oid + " WHERE BillNo='" + billNo + "'");
 

@@ -313,7 +313,7 @@ public class Dept extends EntityTree
 		org.setAdminerName(emp.getName());
 		//设置级联关系.
 		org.setParentNo(DBAccess.RunSQLReturnString("SELECT ParentNo FROM Port_Dept WHERE No='" + org.getNo() + "'"));
-		org.setParentName(DBAccess.RunSQLReturnString("SELECT Name FROM Port_Dept WHERE No='" + org.getNo() + "'"));
+		org.setParentName(DBAccess.RunSQLReturnString("SELECT Name FROM Port_Dept WHERE No=(SELECT ParentNo FROM Port_Dept WHERE No='" + org.getNo() + "')"));
 
 		org.Insert();
 
@@ -452,5 +452,87 @@ public class Dept extends EntityTree
 		//InitFlowSortTree();
 		//return "设置成功,[" + ad.No + "," + ad.Name + "]重新登录就可以看到.";
 	}
+	/**
+	 更新组织的部门.
+
+	 @param adminer 管理员
+	 @param depts 部门IDs
+	 @return 执行结果
+	 */
+	public final String EditDept2Org2024(String adminer, String depts) throws Exception {
+		//检查是否有该用户.
+		Emp emp = new Emp();
+		emp.setUserID(adminer);
+		if (emp.RetrieveFromDBSources() == 0)
+		{
+			return "err@用户编号错误:" + adminer;
+		}
+
+		//检查该部门是否是独立组织.
+		bp.wf.port.admin2group.Org org = new bp.wf.port.admin2group.Org(this.getNo());
+		org.setName(this.getName()); //把部门名字改为组织名字.
+
+		//设置管理员信息.
+		org.setAdminer(emp.getUserID());
+		org.setAdminerName(emp.getName());
+		//设置级联关系.
+		org.setParentNo(DBAccess.RunSQLReturnString("SELECT ParentNo FROM Port_Dept WHERE No='" + org.getNo() + "'"));
+		org.setParentName(DBAccess.RunSQLReturnString("SELECT Name FROM Port_Dept WHERE No=(SELECT ParentNo FROM Port_Dept WHERE No='" + org.getNo() + "')"));
+		org.Update();
+
+		//增加到管理员.
+		OrgAdminer oa = new OrgAdminer();
+		oa.setMyPK (this.getNo() + "_" + emp.getUserID());
+		if (oa.RetrieveFromDBSources() == 0)
+		{
+			oa.setOrgNo (this.getNo());
+			oa.setEmpNo ( emp.getUserID());
+			oa.Insert();
+		}
+		oa.setEmpName (emp.getName());
+		oa.Update();
+
+		//设置部门编号.
+		this.setOrgNo(this.getNo());
+		this.setICON( "icon-home");
+		this.DirectUpdate();
+
+		DeptEmp deptEmp = new DeptEmp();
+		deptEmp.setMyPK(this.getNo() + "_" + adminer);
+		if (deptEmp.RetrieveFromDBSources() == 0)
+		{
+			deptEmp.SetValByKey("FK_Dept", this.getNo());
+			deptEmp.SetValByKey("FK_Emp", adminer);
+			deptEmp.SetValByKey("OrgNo", this.getNo());
+			deptEmp.Insert();
+		}
+		else
+		{
+			deptEmp.SetValByKey("OrgNo", this.getNo());
+			deptEmp.Update(); //更新.
+		}
+
+		//更新主部门.
+		bp.web.WebUser.ChangeMainDept(adminer, this.getNo());
+		emp.SetValByKey("FK_Dept", this.getNo());
+
+		//设置组织ID.
+		String[] ids = depts.split(java.util.regex.Pattern.quote(","), -1);
+		for (int i = 0; i < ids.length; i++)
+		{
+			String deptID = ids[i];
+			DBAccess.RunSQL("UPDATE Port_Dept SET OrgNo='" + this.getNo() + "' WHERE No='" + deptID + "'");
+			DBAccess.RunSQL("UPDATE Port_DeptEmp SET OrgNo='" + this.getNo() + "' WHERE FK_Dept='" + deptID + "'");
+			DBAccess.RunSQL("UPDATE Port_DeptEmpStation SET OrgNo='" + this.getNo() + "' WHERE FK_Dept='" + deptID + "'");
+		}
+		// 自动他创建，角色类型，角色信息.
+		String info = org.DoCheck();
+		if (info.indexOf("err@") == 0)
+		{
+			return info;
+		}
+		return "设置成功.";
+	}
+
 }
 

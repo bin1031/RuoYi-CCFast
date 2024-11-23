@@ -21,6 +21,31 @@ public class DBRole extends EntityMyPK {
         this.SetValByKey(DBRoleAttr.FrmID, value);
     }
 
+    public final String getDBRole1()
+    {
+        return this.GetValStringByKey(DBRoleAttr.DBRole);
+    }
+    public final void setDBRole(String value)
+    {
+        this.SetValByKey(DBRoleAttr.DBRole, value);
+    }
+    public final String getMarkID()
+    {
+        return this.GetValStringByKey(DBRoleAttr.MarkID);
+    }
+    public final void setMarkID(String value)
+    {
+        this.SetValByKey(DBRoleAttr.MarkID, value);
+    }
+    public final String getDocs()
+    {
+        return this.GetValStringByKey(DBRoleAttr.Docs);
+    }
+    public final void setDocs(String value)
+    {
+        this.SetValByKey(DBRoleAttr.Docs, value);
+    }
+
     /**
      * 顺序号
      */

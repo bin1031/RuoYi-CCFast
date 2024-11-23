@@ -203,7 +203,7 @@ public abstract class EnObj implements Serializable {
 
         DataTable dt = null;
         if (fk_node != 0 && fk_node != 999999 && fk_flow != null) {
-            String sql2 = "SELECT MyPK,DefVal,UIIsEnable FROM Sys_FrmSln WHERE FK_MapData = '" + fk_mapdata + "' and FK_Flow = '" + fk_flow + "' AND FK_Node = " + fk_node;
+            String sql2 = "SELECT MyPK,DefVal,UIIsEnable FROM Sys_FrmSln WHERE FK_MapData = '" + fk_mapdata + "'  AND FK_Node = " + fk_node;
             dt = DBAccess.RunSQLReturnTable(sql2);
         }
 
@@ -257,6 +257,15 @@ public abstract class EnObj implements Serializable {
                     } else {
                         if (DataType.IsNullOrEmpty(myval) || v.equals(myval)) {
                             this.SetValByKey(attr.getKey(), WebUser.getName());
+                        }
+                    }
+                    continue;
+                case "@WebUser.Tel":
+                    if (isReadonly == true) {
+                        this.SetValByKey(attr.getKey(), WebUser.getTel());
+                    } else {
+                        if (DataType.IsNullOrEmpty(myval) || v.equals(myval)) {
+                            this.SetValByKey(attr.getKey(), WebUser.getTel());
                         }
                     }
                     continue;

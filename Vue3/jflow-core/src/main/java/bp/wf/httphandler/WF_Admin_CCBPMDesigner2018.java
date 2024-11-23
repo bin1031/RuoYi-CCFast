@@ -59,6 +59,17 @@ public class WF_Admin_CCBPMDesigner2018 extends bp.difference.handler.DirectoryP
 			return "err@" + ex.getMessage();
 		}
 	}
+	/// <summary>
+	/// 同步
+	/// </summary>
+	/// <returns></returns>
+	public String UpdateNodePosType()
+	{
+		int ndFrom = this.GetRequestValInt("NodeID");
+		DBAccess.RunSQL("UPDATE WF_Node SET NodePosType=1 WHERE NodeID=" + ndFrom);
+		return "更新成功";
+	}
+
 	public final String CreateSubFlowNode() throws Exception {
 		try
 		{

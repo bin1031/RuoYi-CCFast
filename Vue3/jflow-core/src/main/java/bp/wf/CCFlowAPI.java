@@ -80,7 +80,9 @@ public class CCFlowAPI
 			String billNoField = null; //定义单据编号字段.
 
 			// 第1.2: 调用,处理用户定义的业务逻辑.
-			String sendWhen = ExecEvent.DoNode(EventListNode.FrmLoadBefore, nd, wk, null);
+			WorkNode wn = new WorkNode(wk, nd);
+			wn.setWorkID(realWorkID);
+			String sendWhen = ExecEvent.DoNode(EventListNode.FrmLoadBefore,wn, null);
 
 			if(nd.getHisNodeType()==NodeType.CCNode){
 				frmID="ND"+Integer.parseInt(nd.getFlowNo()+"01");
@@ -844,14 +846,16 @@ public class CCFlowAPI
 			{
 				if (wk.getRow().contains("AtPara") == false)
 					wk.getRow().SetValByKey("AtPara", DBAccess.RunSQLReturnString("SELECT AtPara From " + wk.getEnMap().getPhysicsTable() + " WHERE OID=" + wk.getOID()));
-
-				GERpt rpt = null;
-				try{
-					rpt= new GERpt("ND" + Integer.parseInt(nd.getFlowNo()) + "Rpt", workID);
-				}catch (Exception e){
-					rpt= new GERpt("ND" + Integer.parseInt(nd.getFlowNo()) + "Rpt", fid);
+				if(workID ==realWorkID){
+					GERpt rpt = null;
+					try{
+						rpt= new GERpt("ND" + Integer.parseInt(nd.getFlowNo()) + "Rpt", workID);
+					}catch (Exception e){
+						rpt= new GERpt("ND" + Integer.parseInt(nd.getFlowNo()) + "Rpt", fid);
+					}
+					wk.CopyByEmpty(rpt);
 				}
-				wk.CopyByEmpty(rpt);
+
 				DataTable rptdt = wk.ToDataTableField("MainTable");
 				myds.Tables.add(rptdt);
 			}
@@ -912,16 +916,34 @@ public class CCFlowAPI
 					fullSQL = fullSQL.replace("~", "'");
 					fullSQL = bp.wf.Glo.DealExp(fullSQL, wk, null);
 						dt = DBAccess.RunSQLReturnTable(fullSQL);
+					if (SystemConfig.getAppCenterDBFieldCaseModel() != FieldCaseModel.None)
+					{
+						String columnName = "";
+						for (DataColumn col : dt.Columns)
+						{
+							columnName = col.ColumnName.toUpperCase();
+							switch (columnName)
+							{
+								case "NO":
+									col.ColumnName = "No";
+									break;
+								case "NAME":
+									col.ColumnName = "Name";
+									break;
+							}
+						}
+					}
 					//重构新表
 					DataTable dt_FK_Dll = new DataTable();
 					dt_FK_Dll.TableName = keyOfEn; //可能存在隐患，如果多个字段，绑定同一个表，就存在这样的问题.
 					dt_FK_Dll.Columns.Add("No", String.class);
 					dt_FK_Dll.Columns.Add("Name", String.class);
+
 					for (DataRow dllRow : dt.Rows)
 					{
 						DataRow drDll = dt_FK_Dll.NewRow();
-						drDll.setValue("No", dllRow.get("No"));
-						drDll.setValue("Name", dllRow.get("Name"));
+						drDll.setValue("No", dllRow.getValue("No"));
+						drDll.setValue("Name", dllRow.getValue("Name"));
 						dt_FK_Dll.Rows.add(drDll);
 					}
 					myds.Tables.add(dt_FK_Dll);

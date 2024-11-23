@@ -32,8 +32,9 @@ public class SystemConfig {
 
     public static String getUserLockTimeSeconds() {
 
-        return SystemConfig.getAppSettings().get("UserLockTimeSeconds").toString();
+        return SystemConfig.GetValByKey("UserLockTimeSeconds", "");
     }
+
 
     /**
      * OSS服务器的Endpoint
@@ -87,15 +88,22 @@ public class SystemConfig {
 
     public static String getFTPServerType() {
 
-        return SystemConfig.getAppSettings().get("FTPServerType").toString();
+        return SystemConfig.GetValByKey("FTPServerType", "");
+    }
+    /**
+     待办中心平台：没有设置则为空.
+     */
+    public static String getTodoCenter()
+    {
+        return GetValByKey("TodoCenter", "");
     }
 
     public static String getFTPServerIP() {
-        return SystemConfig.getAppSettings().get("FTPServerIP").toString();
+        return SystemConfig.GetValByKey("FTPServerIP", "");
     }
 
     public static String getVstoExtensionVersion() {
-        return SystemConfig.getAppSettings().get("VstoExtensionVersion").toString();
+        return SystemConfig.GetValByKey("VstoExtensionVersion", "");
     }
 
     public static int getFTPServerPort() {
@@ -103,22 +111,16 @@ public class SystemConfig {
     }
 
     public static String getFTPUserNo() {
-
-        String str = SystemConfig.getAppSettings().get("FTPUserNo").toString();
-        return str;
+        return SystemConfig.GetValByKey("FTPUserNo", "");
 
     }
 
     public static String getAdmins() {
-        Object obj = getAppSettings().get("admins");
-        if (obj == null)
-            return "";
-        return getAppSettings().get("admins").toString();
+        return SystemConfig.GetValByKey("admins", "");
     }
 
     public static String getFTPUserPassword() {
-        String str = SystemConfig.getAppSettings().get("FTPUserPassword").toString();
-        return str;
+        return SystemConfig.GetValByKey("FTPUserPassword", "");
     }
 
     public static bp.sys.Plant Plant = bp.sys.Plant.Java;
@@ -127,19 +129,7 @@ public class SystemConfig {
     /// 附件上传加密
     /// </summary>
     public static boolean isEnableAthEncrypt() {
-        Object isEnableAthEncryptObj = SystemConfig.getAppSettings().get("IsEnableAthEncrypt");
-        if (isEnableAthEncryptObj == null) {
-            return false;
-        }
-
-        String IsEnableAthEncrypt = isEnableAthEncryptObj.toString();
-
-        if (DataType.IsNullOrEmpty(IsEnableAthEncrypt) == true)
-            return false;
-
-        if (SystemConfig.getAppSettings().get("IsEnableAthEncrypt").toString().equals("1"))
-            return true;
-        return false;
+        return SystemConfig.GetValByKeyBoolen("IsEnableAthEncrypt", false);
 
     }
 
@@ -147,18 +137,11 @@ public class SystemConfig {
     /// 附件上传位置
     /// </summary>
     public static boolean isUploadFileToFTP() {
-        String IsUploadFileToFTP = SystemConfig.getAppSettings().get("IsUploadFileToFTP").toString();
-
-        if (DataType.IsNullOrEmpty(IsUploadFileToFTP) == true)
-            return false;
-
-        if (SystemConfig.getAppSettings().get("IsUploadFileToFTP").toString().equals("1"))
-            return true;
-        return false;
+        return SystemConfig.GetValByKeyBoolen("IsUploadFileToFTP", false);
     }
 
     public static String getAttachWebSite() {
-        return SystemConfig.getAppSettings().get("AttachWebSite").toString();
+        return SystemConfig.GetValByKey("AttachWebSite", "");
     }
 
     /**
@@ -287,35 +270,21 @@ public class SystemConfig {
      * @return
      */
     public static String getVer() {
-        try {
-            return getAppSettings().get("Ver").toString();
-        } catch (java.lang.Exception e) {
-            return "1.0.0";
-        }
+        return SystemConfig.GetValByKey("Ver", "1.0.0");
     }
 
     public static String getTouchWay() {
-        try {
-            return getAppSettings().get("TouchWay").toString();
-        } catch (java.lang.Exception e) {
-            return SystemConfig.getCustomerTel() + " 地址:" + SystemConfig.getCustomerAddr();
-        }
+        String defaultVal = SystemConfig.getCustomerTel() + " 地址:" + SystemConfig.getCustomerAddr();
+        return SystemConfig.GetValByKey("TouchWay", defaultVal);
     }
 
     public static String getCopyRight() {
-        try {
-            return getAppSettings().get("CopyRight").toString();
-        } catch (java.lang.Exception e) {
-            return "版权所有@" + getCustomerName();
-        }
+        String defaultVal = "版权所有@" + getCustomerName();
+        return SystemConfig.GetValByKey("CopyRight", defaultVal);
     }
 
     public static String getCompanyID() {
-        String s = getAppSettings().get("CompanyID").toString();
-        if (DataType.IsNullOrEmpty(s)) {
-            return "CCFlow";
-        }
-        return s;
+        return SystemConfig.GetValByKey("CompanyID", "CCFlow");
     }
 
     /**
@@ -324,7 +293,7 @@ public class SystemConfig {
      * @return
      */
     public static String getDeveloperName() {
-        return getAppSettings().get("DeveloperName").toString();
+        return SystemConfig.GetValByKey("DeveloperName", "");
     }
 
     /**
@@ -333,7 +302,7 @@ public class SystemConfig {
      * @return
      */
     public static String getDeveloperShortName() {
-        return getAppSettings().get("DeveloperShortName").toString();
+        return SystemConfig.GetValByKey("DeveloperShortName", "");
     }
 
     /**
@@ -342,7 +311,7 @@ public class SystemConfig {
      * @return
      */
     public static String getDeveloperTel() {
-        return getAppSettings().get("DeveloperTel").toString();
+        return SystemConfig.GetValByKey("DeveloperTel", "");
     }
 
     /**
@@ -351,7 +320,7 @@ public class SystemConfig {
      * @return
      */
     public static String getDeveloperAddr() {
-        return (String) getAppSettings().get("DeveloperAddr");
+        return SystemConfig.GetValByKey("DeveloperAddr", "");
 
     }
 
@@ -449,10 +418,7 @@ public class SystemConfig {
      * @return
      */
     public static String getWebApiHost() {
-        if (SystemConfig.getAppSettings().get("WebApiHost") != null) {
-            return SystemConfig.getAppSettings().get("WebApiHost").toString();
-        }
-        return "";
+        return SystemConfig.GetValByKey("WebApiHost", "");
     }
 
     /**
@@ -619,7 +585,7 @@ public class SystemConfig {
      * @return
      */
     public static String getSysNo() {
-        return getAppSettings().get("SysNo").toString();
+        return SystemConfig.GetValByKey("SysNo", "");
     }
 
     /**
@@ -628,40 +594,23 @@ public class SystemConfig {
      * @return
      */
     public static String getSysName() {
-        String s = getAppSettings().get("SysName").toString();
-
-        if (s == null) {
-            s = "请在web.propertoes中配置SysName名称";
-        }
-        return s;
+        return SystemConfig.GetValByKey("SysName", "请在web.propertoes中配置SysName名称");
     }
 
     public static String getOrderWay() {
-        return getAppSettings().get("OrderWay").toString();
+        return SystemConfig.GetValByKey("OrderWay", "");
     }
 
     public static int getPageSize() {
-        try {
-            return Integer.parseInt(getAppSettings().get("PageSize").toString());
-        } catch (java.lang.Exception e) {
-            return 99999;
-        }
+        return SystemConfig.GetValByKeyInt("PageSize", 99999);
     }
 
     public static int getMaxDDLNum() {
-        try {
-            return Integer.parseInt(getAppSettings().get("MaxDDLNum").toString());
-        } catch (java.lang.Exception e) {
-            return 50;
-        }
+        return SystemConfig.GetValByKeyInt("MaxDDLNum", 50);
     }
 
     public static int getPageSpan() {
-        try {
-            return Integer.parseInt(getAppSettings().get("PageSpan").toString());
-        } catch (java.lang.Exception e) {
-            return 20;
-        }
+        return SystemConfig.GetValByKeyInt("PageSpan", 20);
     }
 
 
@@ -672,7 +621,7 @@ public class SystemConfig {
      */
     public static String getPageOfLostSession() {
         return bp.sys.base.Glo.class.getClass().getResource("/").getPath() + ""
-                + getAppSettings().get("PageOfLostSession").toString();
+                + SystemConfig.GetValByKey("PageOfLostSession", "");
     }
 
     /**
@@ -690,11 +639,7 @@ public class SystemConfig {
      * @return
      */
     public static int getTopNum() {
-        try {
-            return Integer.parseInt(getAppSettings().get("TopNum").toString());
-        } catch (java.lang.Exception e) {
-            return 99999;
-        }
+        return SystemConfig.GetValByKeyInt("TopNum", 99999);
     }
 
     /**
@@ -703,7 +648,7 @@ public class SystemConfig {
      * @return
      */
     public static String getServiceTel() {
-        return getAppSettings().get("ServiceTel").toString();
+        return SystemConfig.GetValByKey("ServiceTel", "");
     }
 
     /**
@@ -712,7 +657,7 @@ public class SystemConfig {
      * @return
      */
     public static String getServiceMail() {
-        return getAppSettings().get("ServiceMail").toString();
+        return SystemConfig.GetValByKey("ServiceMail", "");
     }
 
     /**
@@ -721,23 +666,11 @@ public class SystemConfig {
      * @return
      */
     public static String getThirdPartySoftWareKey() {
-        return getAppSettings().get("ThirdPartySoftWareKey").toString();
-    }
-
-    public static boolean sEnableNull() {
-        if (getAppSettings().get("IsEnableNull").toString().equals("1")) {
-            return true;
-        } else {
-            return false;
-        }
+        return SystemConfig.GetValByKey("ThirdPartySoftWareKey", "");
     }
 
     public static boolean isEnableNull() {
-        if (getAppSettings().get("IsEnableNull").toString().equals("1")) {
-            return true;
-        } else {
-            return false;
-        }
+        return SystemConfig.GetValByKeyBoolen("IsEnableNull", false);
     }
 
     /**
@@ -746,11 +679,7 @@ public class SystemConfig {
      * @return
      */
     public static boolean isDebug() {
-        if (getAppSettings().get("IsDebug").toString().equals("1")) {
-            return true;
-        } else {
-            return false;
-        }
+        return SystemConfig.GetValByKeyBoolen("IsDebug", false);
     }
 
     /**
@@ -760,11 +689,7 @@ public class SystemConfig {
      * @return
      */
     public static boolean isDisHelp() {
-        String isDisHelp = SystemConfig.getAppSettings().get("IsDisHelp") == null ? "0" : SystemConfig.getAppSettings().get("IsDisHelp").toString();
-        if (isDisHelp.equals("1")) {
-            return true;
-        }
-        return false;
+        return SystemConfig.GetValByKeyBoolen("IsDisHelp", false);
     }
 
     /**
@@ -773,11 +698,7 @@ public class SystemConfig {
      * @return
      */
     public static boolean isMultiSys() {
-        if (getAppSettings().get("IsMultiSys").toString().equals("1")) {
-            return true;
-        } else {
-            return false;
-        }
+        return SystemConfig.GetValByKeyBoolen("IsMultiSys", false);
     }
 
     /**
@@ -786,11 +707,7 @@ public class SystemConfig {
      * @return
      */
     public static boolean isMultiThread_del() {
-        if (getAppSettings().get("IsMultiThread").toString().equals("1")) {
-            return true;
-        } else {
-            return false;
-        }
+        return SystemConfig.GetValByKeyBoolen("IsMultiThread", false);
     }
 
     /**
@@ -799,11 +716,7 @@ public class SystemConfig {
      * @return
      */
     public static boolean isMultiLanguageSys() {
-        if (getAppSettings().get("IsMultiLanguageSys").toString().equals("1")) {
-            return true;
-        } else {
-            return false;
-        }
+        return SystemConfig.GetValByKeyBoolen("IsMultiLanguageSys", false);
     }
 
     /**
@@ -838,7 +751,7 @@ public class SystemConfig {
     }
 
     public static String getCustomerURL() {
-        return getAppSettings().get("CustomerURL").toString();
+        return SystemConfig.GetValByKey("CustomerURL", "");
     }
 
     /**
@@ -847,7 +760,7 @@ public class SystemConfig {
      * @return
      */
     public static String getCustomerShortName() {
-        return getAppSettings().get("CustomerShortName").toString();
+        return SystemConfig.GetValByKey("CustomerShortName", "");
     }
 
     /**
@@ -856,7 +769,7 @@ public class SystemConfig {
      * @return
      */
     public static String getCustomerAddr() {
-        return getAppSettings().get("CustomerAddr").toString();
+        return SystemConfig.GetValByKey("CustomerAddr", "");
     }
 
     /**
@@ -865,7 +778,7 @@ public class SystemConfig {
      * @return
      */
     public static String getCustomerTel() {
-        return getAppSettings().get("CustomerTel").toString();
+        return SystemConfig.GetValByKey("CustomerTel", "");
     }
 
     /// #region 微信相关配置信息
@@ -963,11 +876,11 @@ public class SystemConfig {
     }
 
     public static String getWXGZH_AppSecret() {
-        return getAppSettings().get("GZHAppSecret").toString();
+        return SystemConfig.GetValByKey("GZHAppSecret", "");
     }
 
     public static String getWeiXin_TemplateId() {
-        return getAppSettings().get("WeiXin_TemplateId").toString();
+        return SystemConfig.GetValByKey("WeiXin_TemplateId", "");
     }
 
     /// #region 钉钉配置相关
@@ -975,7 +888,7 @@ public class SystemConfig {
     /// 企业标识
     /// </summary>
     public static String getDing_CorpID() {
-        return getAppSettings().get("Ding_CorpID").toString();
+        return SystemConfig.GetValByKey("Ding_CorpID", "");
 
     }
 
@@ -983,32 +896,28 @@ public class SystemConfig {
     /// 密钥
     /// </summary>
     public static String getDing_CorpSecret() {
-        return getAppSettings().get("Ding_CorpSecret").toString();
-
+        return SystemConfig.GetValByKey("Ding_CorpSecret", "");
     }
 
     /// <summary>
     /// 登录验证密钥
     /// </summary>
     public static String getDing_SSOsecret() {
-        return getAppSettings().get("Ding_SSOsecret").toString();
-
+        return SystemConfig.GetValByKey("Ding_SSOsecret", "");
     }
 
     /// <summary>
     /// 消息超链接服务器地址
     /// </summary>
     public static String getDing_MessageUrl() {
-        return getAppSettings().get("Ding_MessageUrl").toString();
-
+        return SystemConfig.GetValByKey("Ding_MessageUrl", "");
     }
 
     /// <summary>
     /// 企业应用编号
     /// </summary>
     public static String getDing_AgentID() {
-        return getAppSettings().get("Ding_AgentID").toString();
-
+        return SystemConfig.GetValByKey("Ding_AgentID", "");
     }
     /// #endregion
 
@@ -1064,8 +973,7 @@ public class SystemConfig {
      * @return
      */
     public static String getAppCenterDSN() {
-        String dsn = getAppSettings().get("AppCenterDSN").toString();
-        return dsn;
+        return SystemConfig.GetValByKey("AppCenterDSN", "");
     }
 
     /**
@@ -1074,8 +982,6 @@ public class SystemConfig {
      * @return
      * @throws Exception
      */
-    @Value("spring.datasource.name")
-    public static String name;
     public static String getUser() {
     if (SystemConfig.getAppCenterDBType() == DBType.DM){
         return getAppCenterDBDatabase();
@@ -1248,8 +1154,7 @@ public class SystemConfig {
     }
 
     public static String getAppSavePath() {
-        String savePath = getAppSettings().get("SavaPath").toString();
-        return savePath;
+        return SystemConfig.GetValByKey("SavaPath", "");
     }
 
     public static Hashtable<String, Object> CS_DBConnctionDic;
@@ -1277,23 +1182,14 @@ public class SystemConfig {
      * @return
      */
     public static boolean getIsEnableCCIM() {
-        if ("1".equals(getAppSettings().get("IsEnableCCIM"))) {
-            return true;
-        } else {
-            return false;
-        }
+        return SystemConfig.GetValByKeyBoolen("IsEnableCCIM", false);
     }
 
     /**
      * 是否启用密码加密
      */
     public static boolean getIsEnablePasswordEncryption() {
-        String s = (String) ((SystemConfig.getAppSettings().get("IsEnablePasswordEncryption") instanceof String)
-                ? SystemConfig.getAppSettings().get("IsEnablePasswordEncryption") : null);
-        if (s == null || s.equals("0")) {
-            return false;
-        }
-        return true;
+        return SystemConfig.GetValByKeyBoolen("IsEnablePasswordEncryption", false);
     }
 
     /**
@@ -1311,31 +1207,18 @@ public class SystemConfig {
      * 密码组合类型
      */
     public static String getPassWordComposeType() {
-        String s = (String) ((SystemConfig.getAppSettings().get("PassWordComposeType") instanceof String)
-                ? SystemConfig.getAppSettings().get("PassWordComposeType") : null);
-        if (s == null) {
-            return "0";
-        }
-        return s;
+        return SystemConfig.GetValByKey("PassWordComposeType", "0");
     }
 
     /**
      * 第一次登录时是否要求修改密码
      */
     public static String getIsPassWordChangeBYFirstLogin() {
-        String s = (String) ((SystemConfig.getAppSettings().get("IsPassWordChangeBYFirstLogin") instanceof String)
-                ? SystemConfig.getAppSettings().get("IsPassWordChangeBYFirstLogin") : null);
-        if (s == null) {
-            return "0";
-        }
-        return s;
+        return SystemConfig.GetValByKey("IsPassWordChangeBYFirstLogin", "0");
     }
 
     public static String getHostURL() {
-        if (DataType.IsNullOrEmpty(SystemConfig.getAppSettings().get("HostURL")) == false) {
-            return (String) SystemConfig.getAppSettings().get("HostURL");
-        }
-        return getHostURLOfBS();
+        return SystemConfig.GetValByKey("HostURL", getHostURLOfBS());
     }
 
     public static String getHostURLVue3() {
@@ -1343,7 +1226,7 @@ public class SystemConfig {
     }
 
     public static String getAPIHostURL() {
-        return getAppSettings().get("APIHostURL").toString();
+        return SystemConfig.GetValByKey("APIHostURL", "");
     }
 
     public static String getHostURLOfBS() {
@@ -1355,10 +1238,7 @@ public class SystemConfig {
     }
 
     public static String getMobileURL() {
-        if (DataType.IsNullOrEmpty(SystemConfig.getAppSettings().get("MobileURL")) == false) {
-            return (String) SystemConfig.getAppSettings().get("MobileURL");
-        }
-        return getHostURLOfBS();
+        return SystemConfig.GetValByKey("MobileURL", getHostURLOfBS());
     }
 
 
@@ -1366,31 +1246,23 @@ public class SystemConfig {
      * 是否多语言
      */
     public static boolean isMultilingual() {
-        if (getAppSettings().get("IsMultilingual").toString().equals("1"))
-            return true;
-        return false;
+        return SystemConfig.GetValByKeyBoolen("IsMultilingual", false);
     }
 
     /// <summary>
     /// 使用的语言
     /// </summary>
     public static String getLangue() {
-
-        String str = getAppSettings().get("Langue").toString();
-        if (DataType.IsNullOrEmpty(str))
-            return "CN";
-        return str;
+        return SystemConfig.GetValByKey("Langue", "CN");
 
     }
 
     public static String getDing_AppKey() {
-        String str = getAppSettings().get("Ding_AppKey").toString();
-        return str;
+        return SystemConfig.GetValByKey("Ding_AppKey", "");
     }
 
     public static String getDing_AppSecret() {
-        String str = getAppSettings().get("Ding_AppSecret").toString();
-        return str;
+        return SystemConfig.GetValByKey("Ding_AppSecret", "");
     }
 
     /**
@@ -1399,49 +1271,32 @@ public class SystemConfig {
      * @return
      */
     public static String getHandlerOfMessage() {
-        Object obj = getAppSettings().get("HandlerOfMessage");
-        if (obj == null)
-            return "";
-        return obj.toString();
+        return SystemConfig.GetValByKey("HandlerOfMessage", "");
     }
 
     public static String getSecondAppAdmins() {
-        String str = getAppSettings().get("SecondAppAdmins").toString();
-        return str;
+        return SystemConfig.GetValByKey("SecondAppAdmins", "");
     }
 
     /// <summary>
     /// 百度云应用AK
     /// </summary>
-    public static String getAPIKey() {
-        Object obj = getAppSettings().get("APIKey");
-        if (obj == null)
-            return "";
-        return obj.toString();
-
+    public static String getBaiDuAPIKey() {
+        return SystemConfig.GetValByKey("APIKey", "");
     }
 
     /// <summary>
     /// 百度云应用SK
     /// </summary>
-    public static String getSecretKey() {
-        Object obj = getAppSettings().get("SecretKey");
-        if (obj == null)
-            return "";
-        return obj.toString();
-
+    public static String getBaiDuSecretKey() {
+        return SystemConfig.GetValByKey("SecretKey", "");
     }
 
     /**
      * 组织结构集成模式
      */
     public static boolean getOrganizationIsView() throws Exception {
-        String val = SystemConfig.GetValByKey("OrganizationIsView", "0");
-        if (val.equals("0")) {
-            return false;
-        } else {
-            return true;
-        }
+        return SystemConfig.GetValByKeyBoolen("OrganizationIsView", false);
     }
 
     public static String getDateType() throws Exception {
@@ -1454,11 +1309,7 @@ public class SystemConfig {
 
 
     public static String getSaasHost() throws Exception {
-        String str = bp.difference.SystemConfig.getAppSettings().get("SaasHost").toString();
-        if (DataType.IsNullOrEmpty(str) == true) {
-            return "ccbpm.cn";
-        }
-        return str;
+        return SystemConfig.GetValByKey("SaasHost", "ccbpm.cn");
     }
 
 
@@ -1528,8 +1379,7 @@ public class SystemConfig {
 
 
     public static String DeptDefaultNo() {
-        String str = getAppSettings().get("DeptDefaultNo").toString();
-        return str;
+        return SystemConfig.GetValByKey("DeptDefaultNo", "");
     }
 
 

@@ -25,6 +25,8 @@ import java.util.*;
 import java.io.*;
 import java.time.*;
 
+import static bp.web.WebUser.*;
+
 /**
  页面功能实体
 */
@@ -45,7 +47,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 	/// </summary>
 	/// <returns></returns>
 	public String My_Depts() throws Exception {
-		bp.port.Emp myemp = new bp.port.Emp(WebUser.getUserID());
+		bp.port.Emp myemp = new bp.port.Emp(getUserID());
 
 		DeptEmp de = new DeptEmp();
 		de.setMyPK(myemp.getDeptNo() + "_" + myemp.getNo());
@@ -108,13 +110,13 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		String deptNo = this.getRefNo();
 
 		// 换掉主部门.
-		WebUser.ChangeMainDept(WebUser.getNo(), deptNo);
+		ChangeMainDept(WebUser.getNo(), deptNo);
 
 		// 初始化实例.
 		Emp emp = new Emp(WebUser.getNo());
 
 		// 登陆.
-		WebUser.SignInOfGener(emp, "CH", false, false);
+		SignInOfGener(emp, "CH", false, false);
 
 		return "切换成功.";
 
@@ -233,7 +235,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		if (DataType.IsNullOrEmpty(doType) == false && doType.equals("Out") == true)
 		{
 			//清空cookie
-			WebUser.Exit();
+			Exit();
 			return "成功退出.";
 		}
 
@@ -254,7 +256,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		ht.put("SysNo", SystemConfig.getSysNo());
 		ht.put("ServiceTel", SystemConfig.getServiceTel());
 		ht.put("CustomerName", SystemConfig.getCustomerName());
-		if (WebUser.getNoOfRel() == null)
+		if (getNoOfRel() == null)
 		{
 			ht.put("UserNo", "");
 			ht.put("UserName", "");
@@ -378,7 +380,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 			}
 
 			String userNo = this.GetRequestVal("TB_No");
-			WebUser.setCurrentUser(userNo);
+			setCurrentUser(userNo);
 			if (this.isBeenLock(userNo))
 			{
 				return "err@账号已被锁定";
@@ -561,9 +563,9 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 			}
 
 			//设置他的组织，信息.
-			WebUser.setNo(emp.getUserID()); //登录帐号.
-			WebUser.setDeptNo(emp.getDeptNo());
-			WebUser.setDeptName(emp.getDeptText());
+			setNo(emp.getUserID()); //登录帐号.
+			setDeptNo(emp.getDeptNo());
+			setDeptName(emp.getDeptText());
 
 			//执行登录.
 
@@ -770,9 +772,9 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 			}
 
 			//设置他的组织，信息.
-			WebUser.setNo(emp.getUserID()); //登录帐号.
-			WebUser.setDeptNo(emp.getDeptNo());
-			WebUser.setDeptName(emp.getDeptText());
+			setNo(emp.getUserID()); //登录帐号.
+			setDeptNo(emp.getDeptNo());
+			setDeptName(emp.getDeptText());
 
 			//执行登录.
 			String token = Dev2Interface.Port_GenerToken(emp.getNo(),"PC");
@@ -858,7 +860,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 					SysFormTree formTree = new SysFormTree();
 					formTree.setNo(WebUser.getDeptNo());
 					formTree.setParentNo(WebUser.getOrgNo());
-					formTree.setName(WebUser.getDeptName());
+					formTree.setName(getDeptName());
 					formTree.setOrgNo(WebUser.getOrgNo());
 					formTree.DirectInsert();
 				}
@@ -1205,76 +1207,49 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 
 	 @return
 	*/
-	public final String Default_InitExt() throws Exception {
-		String pkval = WebUser.getNo() + "_Menus";
-		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
-		{
-			pkval += "_" + WebUser.getOrgNo();
-		}
-
-		//String docs = DBAccess.GetBigTextFromDB("Sys_UserRegedit", "MyPK", pkval, "BigDocs");
-		//if (DataType.IsNullOrEmpty(docs) == false)
-		//    return docs;
-
+	public final String Default_Init_GroupInc_Menums() throws Exception {
+		//#region 0.权限准备.
 		//系统.
 		MySystems systems = new MySystems();
-		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
-			systems.RetrieveAll();
-		else
-			systems.Retrieve("OrgNo", WebUser.getOrgNo(), "Idx");
-		MySystems systemsCopy = new MySystems();
+		systems.Retrieve("OrgNo", WebUser.getOrgNo(), "Idx");
 
 		//模块.
 		Modules modules = new Modules();
-		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
-			modules.RetrieveAll();
-		else
-			modules.Retrieve("OrgNo", WebUser.getOrgNo(), "Idx");
-		Modules modulesCopy = new Modules();
+		modules.RetrieveAll("Idx");
 
 		//菜单.
 		Menus menus = new Menus();
-		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
-			menus.RetrieveAll();
-		else
-			menus.Retrieve("OrgNo", WebUser.getOrgNo(), "Idx");
+		menus.RetrieveAll("Idx");
 
+		//定义容器
+		MySystems systemsCopy = new MySystems();
+		Modules modulesCopy = new Modules();
 		Menus menusCopy = new Menus();
 
 		//权限中心.
 		PowerCenters pcs = new PowerCenters();
-		if(SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
-			pcs.RetrieveAll();
-		else {
-			QueryObject qo = new QueryObject(pcs);
-			qo.AddWhere(PowerCenterAttr.OrgNo, bp.web.WebUser.getOrgNo());
-			qo.addAnd();
-			qo.AddWhere(PowerCenterAttr.CtrlObj,"!=","System");
-			qo.DoQuery();
-		}
+		pcs.RetrieveIn("CtrlObj", "'System','Module','Menu'");
 
-
+		//求出来当前登录人员的身份信息.
 		String mydepts = "" + WebUser.getDeptNo() + ","; //我的部门.
 		String mystas = ""; //我的角色.
 
-		DataTable mydeptsDT = DBAccess.RunSQLReturnTable("SELECT FK_Dept,FK_Station FROM Port_DeptEmpStation WHERE FK_Emp='" + WebUser.getUserID() + "'");
+		DataTable mydeptsDT = DBAccess.RunSQLReturnTable("SELECT FK_Dept,FK_Station FROM Port_DeptEmpStation WHERE FK_Emp='" + getUserID() + "'");
 		for (DataRow dr : mydeptsDT.Rows)
 		{
 			mydepts += dr.getValue(0).toString() + ",";
 			mystas += dr.getValue(1).toString() + ",";
 		}
+ 		//#endregion 0.权限准备.
 
-
-			///#region 1.0 首先解决系统权限问题.
+		//#region 1.处理本组织:系统..
 		//首先解决系统的权限.
-		String ids = "";
+		String ids = "";//求本组织的数据.
 		for (MySystem item : systems.ToJavaList())
 		{
 			//如果被禁用了.
 			if (item.getItIsEnable() == false)
-			{
 				continue;
-			}
 
 			//找到关于系统的控制权限集合.
 			bp.en.Entities tempVar = pcs.GetEntitiesByKey(PowerCenterAttr.CtrlPKVal, item.getNo());
@@ -1289,7 +1264,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 			//控制遍历权限.
 			for (PowerCenter pc : mypcs.ToJavaList())
 			{
-				if (pc.getCtrlModel().equals("Anyone") == true)
+				if (pc.getCtrlModel().equals("AnyOrgs") == true || pc.getCtrlModel().equals("Anyone") == true)
 				{
 					systemsCopy.AddEntity(item);
 					break;
@@ -1300,7 +1275,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 					break;
 				}
 
-				if (pc.getCtrlModel().equals("AdminerAndAdmin2") == true && WebUser.getIsAdmin() == true)
+				if (pc.getCtrlModel().equals("AdminerAndAdmin2") == true && getIsAdmin() == true)
 				{
 					systemsCopy.AddEntity(item);
 					break;
@@ -1338,129 +1313,135 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 				}
 			}
 		}
-
-		///#region 查询出来共享的系统或者菜单.
-		bp.ccfast.ccmenu.PowerCenters pcsOrgs = null;
-		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
+ 		//#endregion 1.处理本组织的数据.
+		//#region 2.处理共享组织:系统.
+		MySystems systemOrgs = new MySystems();
+		systemOrgs.Retrieve("ShareOrgSln", 1, "Idx");
+		for (MySystem systemOrg : systemOrgs.ToJavaList())
 		{
-			//查询
-			MySystems systemOrgs = new MySystems();
-			systemOrgs.Retrieve("ShareOrgSln", 1, "Idx");
-			//权限中心.
-			String sql = "SELECT A.MyPK FROM GPM_PowerCenter A, GPM_System B WHERE A.CtrlPKVal=B.No  AND a.CtrlObj='System' AND B.ShareOrgSln=1 AND A.OrgNo!='" + WebUser.getOrgNo() + "'";
-			pcsOrgs = new bp.ccfast.ccmenu.PowerCenters();
-			pcsOrgs.RetrieveInSQL(sql);
-
-			for (MySystem systemOrg : systemOrgs.ToJavaList())
+			if (systemOrg.getOrgNo().equals(WebUser.getOrgNo()))
 			{
-				boolean isHave = false;
-				for (PowerCenter pc : pcsOrgs.ToJavaList())
-				{
-					if (pc.getCtrlObj().equals("System") == false)
-					{
-						continue;
-					}
-					if(pc.getCtrlPKVal().equals(systemOrg.getNo())==false)
-						continue;
-					//任何组织.
-					if (pc.getCtrlModel().equals("AnyOrgs") == true)
-					{
-						systemsCopy.AddEntity(systemOrg);
-						break;
-					}
-					//指定组织.
-					ids = "," + pc.getIDs() + ",";
-					if (pc.getCtrlModel().equals("SpecOrgs") == true && ids.contains("," + WebUser.getOrgNo() + ",") == true)
-					{
-						systemsCopy.AddEntity(systemOrg);
-						break;
-					}
-
-					//指定的部门s
-					if (pc.getCtrlModel().equals("SpecOrgDepts") == true && bp.da.DataType.IsHaveIt(pc.getIDs(), mydepts) == true)
-					{
-						systemsCopy.AddEntity(systemOrg);
-						break;
-					}
-
-					//是否包含角色？
-					if (pc.getCtrlModel().equals("SpecOrgStations") == true && bp.da.DataType.IsHaveIt(pc.getIDs(), mystas) == true)
-					{
-						systemsCopy.AddEntity(systemOrg);
-						break;
-					}
-				}
+				continue; //排除自己的组织.
 			}
-			//systemOrgs.RetrieveInSQL("No", "SELECT CtrlPKVal FROM GPM_PowerCenter WHERE (CtrlModel='AnyOrgs' ) AND CtrlObj='System' AND OrgNo!='" + WebUser.OrgNo + "'");
-		}
-		///#endregion 查询出来共享的系统或者菜单.
-		///#endregion 首先解决系统权限问题.
 
-		///#region 2.0 根据求出的系统集合处理权限， 求出模块权限..
-		for (MySystem item : systemsCopy.ToJavaList())
-		{
-			for (Module module_Keyword : modules.ToJavaList())
+			//按照权限处理.
+			for (PowerCenter pc : pcs.ToJavaList())
 			{
-				//如果被禁用了.
-				if (module_Keyword.getItIsEnable() == false)
+				if (pc.getCtrlPKVal().equals(systemOrg.getNo()) == false)
 				{
 					continue;
 				}
 
+				//管理员+二级管理员..
+				if (pc.getCtrlModel().equals("Adminer") == true && WebUser.getNo().equals("admin") == true)
+				{
+					systemsCopy.AddEntity(systemOrg);
+					break;
+				}
+				if (pc.getCtrlModel().equals("AdminerAndAmin2") == true && getIsAdmin() == true)
+				{
+					systemsCopy.AddEntity(systemOrg);
+					break;
+				}
 
-				if (module_Keyword.getSystemNo().equals(item.getNo()) == false)
+				//任何组织,任何人.
+				if (pc.getCtrlModel().equals("AnyOrgs") == true || pc.getCtrlModel().equals("AnyOne") == true)
+				{
+					systemsCopy.AddEntity(systemOrg);
+					break;
+				}
+				//指定组织.
+				ids = "," + pc.getIDs() + ",";
+				if (pc.getCtrlModel().equals("SpecOrgs") == true && ids.contains("," + WebUser.getOrgNo() + ",") == true)
+				{
+					systemsCopy.AddEntity(systemOrg);
+					break;
+				}
+
+				//指定的部门s
+				if (pc.getCtrlModel().equals("SpecOrgDepts") == true && bp.da.DataType.IsHaveIt(pc.getIDs(), mydepts) == true)
+				{
+					systemsCopy.AddEntity(systemOrg);
+					break;
+				}
+				//是否包含角色？
+				if (pc.getCtrlModel().equals("SpecOrgStations") == true && bp.da.DataType.IsHaveIt(pc.getIDs(), mystas) == true)
+				{
+					systemsCopy.AddEntity(systemOrg);
+					break;
+				}
+			}
+		}
+		///#endregion  2.处理共享组织的数据.
+
+		//#region 3.根据系统求出模块权限.
+		for (MySystem item : systemsCopy.ToJavaList())
+		{
+			for (Module module : modules.ToJavaList())
+			{
+				//如果被禁用了.
+				if (module.getItIsEnable() == false)
+				{
+					continue;
+				}
+
+				if (module.getSystemNo().equals(item.getNo()) == false)
 				{
 					continue;
 				}
 
 				//找到关于系统的控制权限集合.
-				bp.en.Entities tempVar2 = pcs.GetEntitiesByKey(PowerCenterAttr.CtrlPKVal, module_Keyword.getNo());
+				bp.en.Entities tempVar2 = pcs.GetEntitiesByKey(PowerCenterAttr.CtrlPKVal, module.getNo());
 				PowerCenters mypcs = tempVar2 instanceof PowerCenters ? (PowerCenters)tempVar2 : null;
 				//如果没有权限控制的描述，就默认有权限.
 				if (mypcs == null)
 				{
-					modulesCopy.AddEntity(module_Keyword);
+					modulesCopy.AddEntity(module);
 					continue;
 				}
 
 				//控制遍历权限.
 				for (PowerCenter pc : mypcs.ToJavaList())
 				{
-					if (pc.getCtrlModel().equals("Anyone") == true)
+					if (pc.getCtrlPKVal().equals(module.getNo()) == false)
+						continue;
+
+					//任何组织、任何人
+					if (pc.getCtrlModel().equals("AnyOrgs") == true || pc.getCtrlModel().equals("Anyone") == true)
 					{
-						modulesCopy.AddEntity(module_Keyword);
+						modulesCopy.AddEntity(module);
 						break;
 					}
 					if (pc.getCtrlModel().equals("Adminer") == true && WebUser.getNo().equals("admin") == true)
 					{
-						modulesCopy.AddEntity(module_Keyword);
+						modulesCopy.AddEntity(module);
 						break;
 					}
 
-					if (pc.getCtrlModel().equals("AdminerAndAdmin2") == true && WebUser.getIsAdmin() == true)
+					if (pc.getCtrlModel().equals("AdminerAndAdmin2") == true && getIsAdmin() == true)
 					{
-						modulesCopy.AddEntity(module_Keyword);
+						modulesCopy.AddEntity(module);
 						break;
 					}
 
 					ids = "," + pc.getIDs() + ",";
 					if (pc.getCtrlModel().equals("Emps") == true && ids.contains("," + WebUser.getNo() + ",") == true)
 					{
-						modulesCopy.AddEntity(module_Keyword);
+						modulesCopy.AddEntity(module);
 						break;
 					}
 
 					//是否包含部门？
 					if (pc.getCtrlModel().equals("Depts") == true && this.IsHaveIt(pc.getIDs(), mydepts) == true)
 					{
-						modulesCopy.AddEntity(module_Keyword);
+						modulesCopy.AddEntity(module);
 						break;
 					}
 
 					//是否包含角色？
 					if (pc.getCtrlModel().equals("Stations") == true && this.IsHaveIt(pc.getIDs(), mystas) == true)
 					{
-						modulesCopy.AddEntity(module_Keyword);
+						modulesCopy.AddEntity(module);
 						break;
 					}
 					if (pc.getCtrlModel().equals("SQL") == true)
@@ -1468,120 +1449,41 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 						String sql = bp.wf.Glo.DealExp(pc.getIDs(), null, "");
 						if (DBAccess.RunSQLReturnValFloat(sql) > 0)
 						{
-							modulesCopy.AddEntity(module_Keyword);
+							modulesCopy.AddEntity(module);
 						}
 						break;
 					}
-				}
-			}
-		}
-		///#region 查询出来共享的系统或者菜单.
-		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
-		{
-			String systemNos = "";
-			for (MySystem item : systemsCopy.ToJavaList())
-			{
-				if (item.getOrgNo().equals(WebUser.getOrgNo()) == true)
-				{
-					continue;
-				}
-				systemNos += ",'" + item.getNo() + "'";
-			}
-			if (DataType.IsNullOrEmpty(systemNos) == false)
-			{
-				systemNos = systemNos.substring(1); //获得组织.
-				//查询出来所有的模块.
-				Modules modulesOrg = new Modules();
-				modulesOrg.RetrieveIn("SystemNo", systemNos, "Idx"); //查询出来外部组织下所有的模块.
 
-				for (Module module : modulesOrg.ToJavaList())
-				{
-					//如果被禁用了.
-					if (module.getItIsEnable() == false)
-					{
-						continue;
-					}
-
-//C# TO JAVA CONVERTER TASK: There is no preprocessor in Java:
-					///#region 判断是否有权限控制记录?
-					boolean isHave = false;
-					for (PowerCenter pc : pcsOrgs.ToJavaList())
-					{
-						if (pc.getCtrlObj().equals("Module") == false)
-						{
-							continue;
-						}
-						if (pc.getCtrlPKVal().equals(module.getNo()) == false)
-						{
-							continue;
-						}
-						isHave = true;
-						break;
-					}
-					//没有权限控制，就默认为有权限.
-					if (isHave == false)
+					//指定组织.
+					ids = "," + pc.getIDs() + ",";
+					if (pc.getCtrlModel().equals("SpecOrgs") == true && ids.contains("," + WebUser.getOrgNo() + ",") == true)
 					{
 						modulesCopy.AddEntity(module);
-						continue;
+						break;
 					}
-//C# TO JAVA CONVERTER TASK: There is no preprocessor in Java:
-					///#endregion 判断是否有权限控制记录?
 
-					//开始判断权限.
-					for (PowerCenter pc : pcsOrgs.ToJavaList())
+					//指定的部门s
+					if (pc.getCtrlModel().equals("SpecOrgDepts") == true && bp.da.DataType.IsHaveIt(pc.getIDs(), mydepts) == true)
 					{
-						if (pc.getCtrlObj().equals("Module") == false)
-						{
-							continue;
-						}
-						if (pc.getCtrlPKVal().equals(module.getNo()) == false)
-						{
-							continue;
-						}
-
-						//任何组织.
-						if (pc.getCtrlModel().equals("AnyOrgs") == true)
-						{
-							modulesCopy.AddEntity(module);
-							break;
-						}
-						//指定组织.
-						ids = "," + pc.getIDs() + ",";
-						if (pc.getCtrlModel().equals("SpecOrgs") == true && ids.contains("," + WebUser.getOrgNo() + ",") == true)
-						{
-							modulesCopy.AddEntity(module);
-							break;
-						}
-
-						//指定的部门s
-						if (pc.getCtrlModel().equals("SpecOrgDepts") == true && bp.da.DataType.IsHaveIt(pc.getIDs(), mydepts) == true)
-						{
-							modulesCopy.AddEntity(module);
-							break;
-						}
-
-						//是否包含角色？
-						if (pc.getCtrlModel().equals("SpecOrgStations") == true && bp.da.DataType.IsHaveIt(pc.getIDs(), mystas) == true)
-						{
-							modulesCopy.AddEntity(module);
-							break;
-						}
-					} //结束判断权限.
+						modulesCopy.AddEntity(module);
+						break;
+					}
+					//是否包含角色？
+					if (pc.getCtrlModel().equals("SpecOrgStations") == true && bp.da.DataType.IsHaveIt(pc.getIDs(), mystas) == true)
+					{
+						modulesCopy.AddEntity(module);
+						break;
+					}
 				}
 			}
-			//systemOrgs.RetrieveInSQL("No", "SELECT CtrlPKVal FROM GPM_PowerCenter WHERE (CtrlModel='AnyOrgs' ) AND CtrlObj='System' AND OrgNo!='" + WebUser.OrgNo + "'");
 		}
-		///#endregion 查询出来共享的系统或者菜单.
+		 //#endregion  3. 根据系统求出模块权限.
 
-		///#endregion 2.0 根据求出的系统集合处理权限,求出模块权限.
-
-
-		///#region 3.0 根据求出的模块集合处理权限， 求出菜单权限..
+        // #region 4.求出菜单权限.
 		for (Module item : modulesCopy.ToJavaList())
 		{
 			for (Menu menu : menus.ToJavaList())
 			{
-
 				//如果被禁用了.
 				if (menu.getItIsEnable() == false)
 				{
@@ -1606,7 +1508,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 				//控制遍历权限.
 				for (PowerCenter pc : mypcs.ToJavaList())
 				{
-					if (pc.getCtrlModel().equals("Anyone") == true)
+					if (pc.getCtrlModel().equals("AnyOrgs") == true || pc.getCtrlModel().equals("Anyone") == true)
 					{
 						menusCopy.AddEntity(menu);
 						break;
@@ -1617,7 +1519,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 						break;
 					}
 
-					if (pc.getCtrlModel().equals("AdminerAndAdmin2") == true && WebUser.getIsAdmin() == true)
+					if (pc.getCtrlModel().equals("AdminerAndAdmin2") == true && getIsAdmin() == true)
 					{
 						menusCopy.AddEntity(menu);
 						break;
@@ -1663,103 +1565,8 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 				}
 			}
 		}
-
-		///#region 查询出来共享 菜单.
-		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
-		{
-			String modusNos = "";
-			for (Module item : modulesCopy.ToJavaList())
-			{
-				if (item.getOrgNo().equals(WebUser.getOrgNo()) == true)
-				{
-					continue;
-				}
-				modusNos += ",'" + item.getNo() + "'";
-			}
-			if (DataType.IsNullOrEmpty(modusNos) == false)
-			{
-				modusNos = modusNos.substring(1); //获得菜单.
-
-				//查询出来所有的菜单.
-				Menus menusOrg = new Menus();
-				menusOrg.RetrieveIn(MenuAttr.ModuleNo, modusNos, "Idx"); //获得菜单
-
-				for (Menu menu : menusOrg.ToJavaList())
-				{
-					if (menu.getItIsEnable() == false)
-					{
-						continue; //如果禁用了.
-					}
-
-//C# TO JAVA CONVERTER TASK: There is no preprocessor in Java:
-					///#region 判断是否有权限控制记录?
-					boolean isHave = false;
-					for (PowerCenter pc : pcsOrgs.ToJavaList())
-					{
-						if (pc.getCtrlObj().equals("Menu") == false)
-						{
-							continue;
-						}
-						if (pc.getCtrlPKVal().equals(menu.getNo()) == false)
-						{
-							continue;
-						}
-						isHave = true;
-						break;
-					}
-					//没有权限控制，就默认为有权限.
-					if (isHave == false)
-					{
-						menusCopy.AddEntity(menu);
-						continue;
-					}
-					///#endregion 判断是否有权限控制记录?
-
-					//遍历权限.
-					for (PowerCenter pc : pcsOrgs.ToJavaList())
-					{
-						if (pc.getCtrlObj().equals("Menu") == false)
-						{
-							continue;
-						}
-						//任何组织.
-						if (pc.getCtrlModel().equals("AnyOrgs") == true)
-						{
-							menusCopy.AddEntity(menu);
-							break;
-						}
-						//指定组织.
-						ids = "," + pc.getIDs() + ",";
-						if (pc.getCtrlModel().equals("SpecOrgs") == true && ids.contains("," + WebUser.getOrgNo() + ",") == true)
-						{
-							menusCopy.AddEntity(menu);
-							break;
-						}
-
-						//指定的部门s
-						if (pc.getCtrlModel().equals("SpecOrgDepts") == true && bp.da.DataType.IsHaveIt(pc.getIDs(), mydepts) == true)
-						{
-							menusCopy.AddEntity(menu);
-							break;
-						}
-
-						//是否包含角色？
-						if (pc.getCtrlModel().equals("SpecOrgStations") == true && bp.da.DataType.IsHaveIt(pc.getIDs(), mystas) == true)
-						{
-							menusCopy.AddEntity(menu);
-							break;
-						}
-					}
-				}
-			}
-			//systemOrgs.RetrieveInSQL("No", "SELECT CtrlPKVal FROM GPM_PowerCenter WHERE (CtrlModel='AnyOrgs' ) AND CtrlObj='System' AND OrgNo!='" + WebUser.OrgNo + "'");
-		}
-		///#endregion 查询出来共享的系统或者菜单.
-
-			///#endregion 2.0 根据求出的系统集合处理权限,求出模块权限.
-
-
-			///#region 组装数据.
+		//#endregion 4.求出菜单权限.
+		//#region 5. 组装数据.
 		DataSet ds = new DataSet();
 		DataTable dtSystem = systemsCopy.ToDataTableField("System");
 		dtSystem.Columns.Add("IsOpen");
@@ -1790,22 +1597,19 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		dtMenu.Columns.get("UrlExt").ColumnName = "Url";
 		ds.Tables.add(dtMenu);
 
-			///#endregion 组装数据.
-
-
-		String json = Json.ToJson(ds);
+		String pkval = WebUser.getNo() + "_Menus";
+		String json = bp.tools.Json.ToJson(ds);
 		DBAccess.SaveBigTextToDB(json, "Sys_UserRegedit", "MyPK", pkval, "BigDocs");
-
 		try
 		{
 			DBAccess.RunSQL("UPDATE Sys_UserRegedit SET FK_Emp='" + WebUser.getNo() + "', CfgKey='Menus',OrgNo='" + WebUser.getOrgNo() + "' WHERE MyPK='" + pkval + "'");
 		}
-		catch (RuntimeException ex)
+		catch(Exception ex)
 		{
 			UserRegedit ur = new UserRegedit();
 			ur.CheckPhysicsTable();
 		}
-
+		//endregion 5. 组装数据.
 		return json;
 
 	}
@@ -1855,9 +1659,9 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 	public final String Default_LogOut() throws Exception {
 
 		String orgNo = WebUser.getOrgNo();
-		WebUser.setOrgName("");//退出登录时，清理组织名称
-		WebUser.setOrgNo("");//退出登录时，清理组织名称
-		WebUser.Exit();
+		setOrgName("");//退出登录时，清理组织名称
+		setOrgNo("");//退出登录时，清理组织名称
+		Exit();
 
 		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 		{
@@ -2048,31 +1852,32 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 
 	/**
 	 返回构造的JSON.
-
 	 @return
 	*/
 	public final String Default_Init() throws Exception {
-		//如果是admin.
-		if (WebUser.getNo().toLowerCase().equals("admin") == true && this.getItIsMobile() == false)
-		{
-		}
-		else
-		{
-			return Default_InitExt();
-		}
-
-		DataSet myds = new DataSet();
-
 		String isVue3 = this.GetRequestVal("isVue3");
 
+		//如果是admin.
+		if (WebUser.getNo().toLowerCase().equals("admin") == true && this.getItIsMobile() == false)
+			return Default_Init_Admin_Menums(isVue3);
 
-			///#region 构造数据容器.
+		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
+			return Default_Init_GroupInc_Menums();
+
+		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+			return Default_Init_SaaS_Menums();
+
+		return Default_Init_Single_Menums();
+	}
+	public String Default_Init_Admin_Menums(String isVue3) throws Exception {
+		DataSet myds = new DataSet();
+
+		///#region 构造数据容器.
 		//系统表.
 		MySystems systems = new MySystems();
 		systems.RetrieveAll();
 		DataTable dtSys = systems.ToDataTableField("System");
 		dtSys.Columns.Add("IsOpen");
-
 
 		//模块.
 		Modules modules = new Modules();
@@ -2086,21 +1891,16 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		DataTable dtMenu = menus.ToDataTableField("Menu");
 		dtMenu.Columns.get("UrlExt").ColumnName = "Url";
 
-			///#endregion 构造数据容器.
-
-
-			///#region 把数据加入里面去.
+		///#endregion 构造数据容器.
+		///#region 把数据加入里面去.
 		myds.Tables.add(dtSys);
 		myds.Tables.add(dtModule);
 		myds.Tables.add(dtMenu);
 
-			///#endregion 把数据加入里面去.
-
-
-			///#region 如果是admin.
-		if (WebUser.getIsAdmin() == true && this.getItIsMobile() == false && SystemConfig.getCCBPMRunModel() != CCBPMRunModel.SAAS)
+		///#endregion 把数据加入里面去.
+		///#region 如果是admin.
+		if (getIsAdmin() == true && this.getItIsMobile() == false && SystemConfig.getCCBPMRunModel() != CCBPMRunModel.SAAS)
 		{
-
 			if(isVue3 == null) {
 				///#region 增加默认的系统.
 				DataRow dr = dtSys.NewRow();
@@ -2121,8 +1921,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 				dr.setValue("Icon", "");
 				dtSys.Rows.add(dr);
 			}
-				///#endregion 增加默认的系统.
-
+			///#endregion 增加默认的系统.
 			String sqlWhere = "";
 			if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
 			{
@@ -2132,7 +1931,6 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 			DataSet dsAdminMenus = new DataSet();
 			AdminMenus mymenus = new AdminMenus();
 			dsAdminMenus.readXml(mymenus.getFile());
-
 
 			//增加模块.
 			DataTable dtGroup = dsAdminMenus.GetTableByName("Group");
@@ -2160,12 +1958,9 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 				dtMenu.Rows.add(drMenu);
 			}
 		}
-
-			///#endregion 如果是admin.
+		///#endregion 如果是admin.
 
 		//   myds.WriteXml("c:/11.xml");
-
-
 			///#region 让第一个系统的第1个模块的默认打开的.
 		if (myds.GetTableByName("System").Rows.size() != 0)
 		{
@@ -2183,18 +1978,653 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 				break;
 			}
 		}
-		else
-		{
-		}
-
-			///#endregion 让第一个系统的第1个模块的第一个菜单打开.
-
-
+		//#endregion 让第一个系统的第1个模块的第一个菜单打开.
 		return Json.ToJson(myds);
 	}
+	///#endregion   加载菜单.
+	public final String Default_Init_Single_Menums() throws Exception {
+		///#region 0.权限准备.
+		//系统.
+		MySystems systems = new MySystems();
+		systems.RetrieveAll();
 
-		///#endregion   加载菜单.
+		//模块.
+		Modules modules = new Modules();
+		modules.RetrieveAll("Idx");
+		//菜单.
+		Menus menus = new Menus();
+		menus.RetrieveAll("Idx");
 
+		//定义容器
+		MySystems systemsCopy = new MySystems();
+		Modules modulesCopy = new Modules();
+		Menus menusCopy = new Menus();
+
+		//权限中心.
+		PowerCenters pcs = new PowerCenters();
+		pcs.RetrieveIn("CtrlObj", "'System','Module','Menu'");
+
+		//求出来当前登录人员的身份信息.
+		String mydepts = "" + WebUser.getDeptNo() + ","; //我的部门.
+		String mystas = ""; //我的角色.
+		DataTable mydeptsDT = DBAccess.RunSQLReturnTable("SELECT FK_Dept,FK_Station FROM Port_DeptEmpStation WHERE FK_Emp='" + getUserID() + "'");
+		for (DataRow dr : mydeptsDT.Rows)
+		{
+			mydepts += dr.getValue(0).toString() + ",";
+			mystas += dr.getValue(1).toString() + ",";
+		}
+		///#endregion 0.权限准备.
+
+		///#region 1.处理系统权限.
+		//首先解决系统的权限.
+		String ids = ""; //求本组织的数据.
+		for (MySystem item : systems.ToJavaList())
+		{
+			//如果被禁用了.
+			if (item.getItIsEnable() == false)
+			{
+				continue;
+			}
+
+			//找到关于系统的控制权限集合.
+			Object tempVar = pcs.GetEntitiesByKey(PowerCenterAttr.CtrlPKVal, item.getNo());
+			PowerCenters mypcs = tempVar instanceof PowerCenters ? (PowerCenters)tempVar : null;
+			//如果没有权限控制的描述，就默认有权限.
+			if (mypcs == null)
+			{
+				systemsCopy.AddEntity(item);
+				continue;
+			}
+
+			//控制遍历权限.
+			for (PowerCenter pc : mypcs.ToJavaList())
+			{
+				if (pc.getCtrlModel().equals("Anyone") == true)
+				{
+					systemsCopy.AddEntity(item);
+					break;
+				}
+				if (pc.getCtrlModel().equals("Adminer") == true && WebUser.getNo().equals("admin") == true)
+				{
+					systemsCopy.AddEntity(item);
+					break;
+				}
+
+				if (pc.getCtrlModel().equals("AdminerAndAdmin2") == true && getIsAdmin() == true)
+				{
+					systemsCopy.AddEntity(item);
+					break;
+				}
+				ids = "," + pc.getIDs() + ",";
+				if (pc.getCtrlModel().equals("Emps") == true && ids.contains("," + WebUser.getNo() + ",") == true)
+				{
+					systemsCopy.AddEntity(item);
+					break;
+				}
+				//是否包含部门？
+				if (pc.getCtrlModel().equals("Depts") == true && DataType.IsHaveIt(pc.getIDs(), mydepts) == true)
+				{
+					systemsCopy.AddEntity(item);
+					break;
+				}
+				//是否包含角色？
+				if (pc.getCtrlModel().equals("Stations") == true && DataType.IsHaveIt(pc.getIDs(), mystas) == true)
+				{
+					systemsCopy.AddEntity(item);
+					break;
+				}
+				//SQL？
+				if (pc.getCtrlModel().equals("SQL") == true)
+				{
+					String sql = Glo.DealExp(pc.getIDs(), null, "");
+					if (DBAccess.RunSQLReturnValFloat(sql) > 0)
+					{
+						systemsCopy.AddEntity(item);
+					}
+					break;
+				}
+			}
+		}
+		///#endregion 1.处理系统权限.
+
+		///#region 2.根据系统求出模块权限.
+		for (MySystem item : systemsCopy.ToJavaList())
+		{
+			for (Module module_Keyword : modules.ToJavaList())
+			{
+				//如果被禁用了.
+				if (module_Keyword.getItIsEnable() == false)
+				{
+					continue;
+				}
+				if (module_Keyword.getSystemNo().equals(item.getNo()) == false)
+				{
+					continue;
+				}
+
+				//找到关于系统的控制权限集合.
+				Object tempVar2 = pcs.GetEntitiesByKey(PowerCenterAttr.CtrlPKVal, module_Keyword.getNo());
+				PowerCenters mypcs = tempVar2 instanceof PowerCenters ? (PowerCenters)tempVar2 : null;
+				//如果没有权限控制的描述，就默认有权限.
+				if (mypcs == null)
+				{
+					modulesCopy.AddEntity(module_Keyword);
+					continue;
+				}
+
+				//控制遍历权限.
+				for (PowerCenter pc : mypcs.ToJavaList())
+				{
+					if (pc.getCtrlPKVal().equals(module_Keyword.getNo()) == false)
+					{
+						continue;
+					}
+
+					if (pc.getCtrlModel().equals("Anyone") == true)
+					{
+						modulesCopy.AddEntity(module_Keyword);
+						break;
+					}
+					if (pc.getCtrlModel().equals("Adminer") == true && WebUser.getNo().equals("admin") == true)
+					{
+						modulesCopy.AddEntity(module_Keyword);
+						break;
+					}
+
+					if (pc.getCtrlModel().equals("AdminerAndAdmin2") == true && getIsAdmin() == true)
+					{
+						modulesCopy.AddEntity(module_Keyword);
+						break;
+					}
+
+					ids = "," + pc.getIDs() + ",";
+					if (pc.getCtrlModel().equals("Emps") == true && ids.contains("," + WebUser.getNo() + ",") == true)
+					{
+						modulesCopy.AddEntity(module_Keyword);
+						break;
+					}
+
+					//是否包含部门？
+					if (pc.getCtrlModel().equals("Depts") == true && this.IsHaveIt(pc.getIDs(), mydepts) == true)
+					{
+						modulesCopy.AddEntity(module_Keyword);
+						break;
+					}
+
+					//是否包含角色？
+					if (pc.getCtrlModel().equals("Stations") == true && this.IsHaveIt(pc.getIDs(), mystas) == true)
+					{
+						modulesCopy.AddEntity(module_Keyword);
+						break;
+					}
+					if (pc.getCtrlModel().equals("SQL") == true)
+					{
+						String sql = Glo.DealExp(pc.getIDs(), null, "");
+						if (DBAccess.RunSQLReturnValFloat(sql) > 0)
+						{
+							modulesCopy.AddEntity(module_Keyword);
+						}
+						break;
+					}
+				}
+			}
+		}
+		///#endregion  2. 根据系统求出模块权限.
+		///#region 3.求出菜单权限.
+		for (Module item : modulesCopy.ToJavaList())
+		{
+			for (Menu menu : menus.ToJavaList())
+			{
+				//如果被禁用了.
+				if (menu.getItIsEnable() == false)
+				{
+					continue;
+				}
+				if (menu.getModuleNo().equals(item.getNo()) == false)
+				{
+					continue;
+				}
+
+				//找到关于系统的控制权限集合.
+				Object tempVar = pcs.GetEntitiesByKey(PowerCenterAttr.CtrlPKVal, menu.getNo());
+				PowerCenters mypcs = tempVar instanceof PowerCenters ? (PowerCenters)tempVar : null;
+				//如果没有权限控制的描述，就默认有权限.
+				if (mypcs == null)
+				{
+					menusCopy.AddEntity(menu);
+					continue;
+				}
+
+				//控制遍历权限.
+				for (PowerCenter pc : mypcs.ToJavaList())
+				{
+					if (pc.getCtrlModel().equals("Anyone") == true)
+					{
+						menusCopy.AddEntity(menu);
+						break;
+					}
+					if (pc.getCtrlModel().equals("Adminer") == true && WebUser.getNo().equals("admin") == true)
+					{
+						menusCopy.AddEntity(menu);
+						break;
+					}
+
+					if (pc.getCtrlModel().equals("AdminerAndAdmin2") == true && getIsAdmin() == true)
+					{
+						menusCopy.AddEntity(menu);
+						break;
+					}
+
+					ids = "," + pc.getIDs() + ",";
+					if (pc.getCtrlModel().equals("Emps") == true && ids.contains("," + WebUser.getNo() + ",") == true)
+					{
+						menusCopy.AddEntity(menu);
+						break;
+					}
+
+					//是否包含部门？
+					if (pc.getCtrlModel().equals("Depts") == true && this.IsHaveIt(pc.getIDs(), mydepts) == true)
+					{
+						menusCopy.AddEntity(menu);
+						break;
+					}
+
+					//是否包含角色？
+					if (pc.getCtrlModel().equals("Stations") == true && this.IsHaveIt(pc.getIDs(), mystas) == true)
+					{
+						menusCopy.AddEntity(menu);
+						break;
+					}
+
+					//按照SQL语句
+					if (pc.getCtrlModel().equals("SQL") == true)
+					{
+						String sql = pc.getIDs();
+						if (DataType.IsNullOrEmpty(sql) == true)
+						{
+							menusCopy.AddEntity(menu);
+							break;
+						}
+						sql = Glo.DealExp(sql, null);
+						if (DBAccess.RunSQLReturnValInt(sql, 0) > 0)
+						{
+							menusCopy.AddEntity(menu);
+							break;
+						}
+					}
+				}
+			}
+		}
+		///#endregion 3.求出菜单权限.
+		///#region 4.组装数据.
+		DataSet ds = new DataSet();
+		DataTable dtSystem = systemsCopy.ToDataTableField("System");
+		dtSystem.Columns.Add("IsOpen");
+
+		//给第1个系统，第1个模块设置打开状态.
+		DataTable dtModule = modulesCopy.ToDataTableField("Module");
+		dtModule.Columns.Add("IsOpen");
+		if (dtSystem.Rows.size() > 0)
+		{
+			dtSystem.Rows.get(0).setValue("IsOpen" , "true");
+			String systemNo = dtSystem.Rows.get(0).get("No").toString();
+			for (DataRow dr : dtModule.Rows)
+			{
+				if (dr.get("SystemNo").toString().equals(systemNo) == false)
+				{
+					continue;
+				}
+
+				dr.setValue("IsOpen", "true");
+				break;
+			}
+		}
+		ds.Tables.add(dtSystem);
+		ds.Tables.add(dtModule);
+		DataTable dtMenu = menusCopy.ToDataTableField("Menu");
+		dtMenu.Columns.get("UrlExt").ColumnName = "Url";
+		ds.Tables.add(dtMenu);
+
+		String pkval =WebUser.getNo() + "_Menus";
+		String json = Json.ToJson(ds);
+		DBAccess.SaveBigTextToDB(json, "Sys_UserRegedit", "MyPK", pkval, "BigDocs");
+		try
+		{
+			DBAccess.RunSQL("UPDATE Sys_UserRegedit SET FK_Emp='" + WebUser.getNo() + "', CfgKey='Menus',OrgNo='" + WebUser.getOrgNo() + "' WHERE MyPK='" + pkval + "'");
+		}
+		catch (java.lang.Exception e)
+		{
+			UserRegedit ur = new UserRegedit();
+			ur.CheckPhysicsTable();
+		}
+		///#endregion 4.组装数据.
+
+		return json;
+	}
+	public final String Default_Init_SaaS_Menums() throws Exception {
+		///#region 0.权限准备.
+		//系统.
+		MySystems systems = new MySystems();
+		systems.Retrieve("OrgNo",WebUser.getOrgNo(),"Idx");
+
+		//模块.
+		Modules modules = new Modules();
+		modules.Retrieve("OrgNo", WebUser.getOrgNo(), "Idx");
+		//菜单.
+		Menus menus = new Menus();
+		menus.Retrieve("OrgNo", WebUser.getOrgNo(), "Idx");
+
+		//定义容器
+		MySystems systemsCopy = new MySystems();
+		Modules modulesCopy = new Modules();
+		Menus menusCopy = new Menus();
+
+		//权限中心.
+		PowerCenters pcs = new PowerCenters();
+		QueryObject qo = new QueryObject(pcs);
+		qo.AddWhere("OrgNo", WebUser.getOrgNo());
+		qo.addAnd();
+		qo.AddWhereIn("CtrlObj", "('System','Module','Menus')");
+		qo.addOrderBy("Idx");
+		qo.DoQuery();
+
+		//求出来当前登录人员的身份信息.
+		String mydepts = "" + WebUser.getDeptNo() + ","; //我的部门.
+		String mystas = ""; //我的角色.
+		DataTable mydeptsDT = DBAccess.RunSQLReturnTable("SELECT FK_Dept,FK_Station FROM Port_DeptEmpStation WHERE FK_Emp='" + getUserID() + "'");
+		for (DataRow dr : mydeptsDT.Rows)
+		{
+			mydepts += dr.getValue(0).toString() + ",";
+			mystas += dr.getValue(1).toString() + ",";
+		}
+		///#endregion 0.权限准备.
+
+		///#region 1.处理系统权限.
+		//首先解决系统的权限.
+		String ids = ""; //求本组织的数据.
+		for (MySystem item : systems.ToJavaList())
+		{
+			//如果被禁用了.
+			if (item.getItIsEnable() == false)
+			{
+				continue;
+			}
+
+			//找到关于系统的控制权限集合.
+			Object tempVar = pcs.GetEntitiesByKey(PowerCenterAttr.CtrlPKVal, item.getNo());
+			PowerCenters mypcs = tempVar instanceof PowerCenters ? (PowerCenters)tempVar : null;
+			//如果没有权限控制的描述，就默认有权限.
+			if (mypcs == null)
+			{
+				systemsCopy.AddEntity(item);
+				continue;
+			}
+
+			//控制遍历权限.
+			for (PowerCenter pc : mypcs.ToJavaList())
+			{
+				if (pc.getCtrlModel().equals("Anyone") == true)
+				{
+					systemsCopy.AddEntity(item);
+					break;
+				}
+				if (pc.getCtrlModel().equals("Adminer") == true && WebUser.getNo().equals("admin") == true)
+				{
+					systemsCopy.AddEntity(item);
+					break;
+				}
+
+				if (pc.getCtrlModel().equals("AdminerAndAdmin2") == true && getIsAdmin() == true)
+				{
+					systemsCopy.AddEntity(item);
+					break;
+				}
+				ids = "," + pc.getIDs() + ",";
+				if (pc.getCtrlModel().equals("Emps") == true && ids.contains("," + WebUser.getNo() + ",") == true)
+				{
+					systemsCopy.AddEntity(item);
+					break;
+				}
+				//是否包含部门？
+				if (pc.getCtrlModel().equals("Depts") == true && DataType.IsHaveIt(pc.getIDs(), mydepts) == true)
+				{
+					systemsCopy.AddEntity(item);
+					break;
+				}
+				//是否包含角色？
+				if (pc.getCtrlModel().equals("Stations") == true && DataType.IsHaveIt(pc.getIDs(), mystas) == true)
+				{
+					systemsCopy.AddEntity(item);
+					break;
+				}
+				//SQL？
+				if (pc.getCtrlModel().equals("SQL") == true)
+				{
+					String sql = Glo.DealExp(pc.getIDs(), null, "");
+					if (DBAccess.RunSQLReturnValFloat(sql) > 0)
+					{
+						systemsCopy.AddEntity(item);
+					}
+					break;
+				}
+			}
+		}
+		///#endregion 1.处理系统权限.
+
+		///#region 2.根据系统求出模块权限.
+		for (MySystem item : systemsCopy.ToJavaList())
+		{
+			for (Module module : modules.ToJavaList())
+			{
+				//如果被禁用了.
+				if (module.getItIsEnable() == false)
+				{
+					continue;
+				}
+				if (module.getSystemNo().equals(item.getNo()) == false)
+				{
+					continue;
+				}
+
+				//找到关于系统的控制权限集合.
+				Object tempVar2 = pcs.GetEntitiesByKey(PowerCenterAttr.CtrlPKVal, module.getNo());
+				PowerCenters mypcs = tempVar2 instanceof PowerCenters ? (PowerCenters)tempVar2 : null;
+				//如果没有权限控制的描述，就默认有权限.
+				if (mypcs == null)
+				{
+					modulesCopy.AddEntity(module);
+					continue;
+				}
+
+				//控制遍历权限.
+				for (PowerCenter pc : mypcs.ToJavaList())
+				{
+					if (pc.getCtrlPKVal().equals(module.getNo()) == false)
+					{
+						continue;
+					}
+
+					if (pc.getCtrlModel().equals("Anyone") == true)
+					{
+						modulesCopy.AddEntity(module);
+						break;
+					}
+					if (pc.getCtrlModel().equals("Adminer") == true && WebUser.getNo().equals("admin") == true)
+					{
+						modulesCopy.AddEntity(module);
+						break;
+					}
+
+					if (pc.getCtrlModel().equals("AdminerAndAdmin2") == true && getIsAdmin() == true)
+					{
+						modulesCopy.AddEntity(module);
+						break;
+					}
+
+					ids = "," + pc.getIDs() + ",";
+					if (pc.getCtrlModel().equals("Emps") == true && ids.contains("," + WebUser.getNo() + ",") == true)
+					{
+						modulesCopy.AddEntity(module);
+						break;
+					}
+
+					//是否包含部门？
+					if (pc.getCtrlModel().equals("Depts") == true && this.IsHaveIt(pc.getIDs(), mydepts) == true)
+					{
+						modulesCopy.AddEntity(module);
+						break;
+					}
+
+					//是否包含角色？
+					if (pc.getCtrlModel().equals("Stations") == true && this.IsHaveIt(pc.getIDs(), mystas) == true)
+					{
+						modulesCopy.AddEntity(module);
+						break;
+					}
+					if (pc.getCtrlModel().equals("SQL") == true)
+					{
+						String sql = Glo.DealExp(pc.getIDs(), null, "");
+						if (DBAccess.RunSQLReturnValFloat(sql) > 0)
+						{
+							modulesCopy.AddEntity(module);
+						}
+						break;
+					}
+				}
+			}
+		}
+		///#endregion  2. 根据系统求出模块权限.
+		///#region 3.求出菜单权限.
+		for (Module item : modulesCopy.ToJavaList())
+		{
+			for (Menu menu : menus.ToJavaList())
+			{
+				//如果被禁用了.
+				if (menu.getItIsEnable() == false)
+				{
+					continue;
+				}
+				if (menu.getModuleNo().equals(item.getNo()) == false)
+				{
+					continue;
+				}
+
+				//找到关于系统的控制权限集合.
+				Object tempVar = pcs.GetEntitiesByKey(PowerCenterAttr.CtrlPKVal, menu.getNo());
+				PowerCenters mypcs = tempVar instanceof PowerCenters ? (PowerCenters)tempVar : null;
+				//如果没有权限控制的描述，就默认有权限.
+				if (mypcs == null)
+				{
+					menusCopy.AddEntity(menu);
+					continue;
+				}
+
+				//控制遍历权限.
+				for (PowerCenter pc : mypcs.ToJavaList())
+				{
+					if (pc.getCtrlModel().equals("Anyone") == true)
+					{
+						menusCopy.AddEntity(menu);
+						break;
+					}
+					if (pc.getCtrlModel().equals("Adminer") == true && WebUser.getNo().equals("admin") == true)
+					{
+						menusCopy.AddEntity(menu);
+						break;
+					}
+
+					if (pc.getCtrlModel().equals("AdminerAndAdmin2") == true && getIsAdmin() == true)
+					{
+						menusCopy.AddEntity(menu);
+						break;
+					}
+
+					ids = "," + pc.getIDs() + ",";
+					if (pc.getCtrlModel().equals("Emps") == true && ids.contains("," + WebUser.getNo() + ",") == true)
+					{
+						menusCopy.AddEntity(menu);
+						break;
+					}
+
+					//是否包含部门？
+					if (pc.getCtrlModel().equals("Depts") == true && this.IsHaveIt(pc.getIDs(), mydepts) == true)
+					{
+						menusCopy.AddEntity(menu);
+						break;
+					}
+
+					//是否包含角色？
+					if (pc.getCtrlModel().equals("Stations") == true && this.IsHaveIt(pc.getIDs(), mystas) == true)
+					{
+						menusCopy.AddEntity(menu);
+						break;
+					}
+
+					//按照SQL语句
+					if (pc.getCtrlModel().equals("SQL") == true)
+					{
+						String sql = pc.getIDs();
+						if (DataType.IsNullOrEmpty(sql) == true)
+						{
+							menusCopy.AddEntity(menu);
+							break;
+						}
+						sql = Glo.DealExp(sql, null);
+						if (DBAccess.RunSQLReturnValInt(sql, 0) > 0)
+						{
+							menusCopy.AddEntity(menu);
+							break;
+						}
+					}
+				}
+			}
+		}
+		///#endregion 3.求出菜单权限.
+		///#region 4.组装数据.
+		DataSet ds = new DataSet();
+		DataTable dtSystem = systemsCopy.ToDataTableField("System");
+		dtSystem.Columns.Add("IsOpen");
+
+		//给第1个系统，第1个模块设置打开状态.
+		DataTable dtModule = modulesCopy.ToDataTableField("Module");
+		dtModule.Columns.Add("IsOpen");
+		if (dtSystem.Rows.size() > 0)
+		{
+			dtSystem.Rows.get(0).setValue("IsOpen" , "true");
+			String systemNo = dtSystem.Rows.get(0).get("No").toString();
+			for (DataRow dr : dtModule.Rows)
+			{
+				if (dr.get("SystemNo").toString().equals(systemNo) == false)
+				{
+					continue;
+				}
+
+				dr.setValue("IsOpen", "true");
+				break;
+			}
+		}
+		ds.Tables.add(dtSystem);
+		ds.Tables.add(dtModule);
+		DataTable dtMenu = menusCopy.ToDataTableField("Menu");
+		dtMenu.Columns.get("UrlExt").ColumnName = "Url";
+		ds.Tables.add(dtMenu);
+
+		String pkval =WebUser.getNo() + "_Menus";
+		String json = Json.ToJson(ds);
+		DBAccess.SaveBigTextToDB(json, "Sys_UserRegedit", "MyPK", pkval, "BigDocs");
+		try
+		{
+			DBAccess.RunSQL("UPDATE Sys_UserRegedit SET FK_Emp='" + WebUser.getNo() + "', CfgKey='Menus',OrgNo='" + WebUser.getOrgNo() + "' WHERE MyPK='" + pkval + "'");
+		}
+		catch (java.lang.Exception e)
+		{
+			UserRegedit ur = new UserRegedit();
+			ur.CheckPhysicsTable();
+		}
+		///#endregion 4.组装数据.
+
+		return json;
+	}
 
 	/**
 	 生成页面

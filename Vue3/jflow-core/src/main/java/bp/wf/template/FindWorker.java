@@ -43,6 +43,8 @@ public class FindWorker
 	private int JumpToNode = 0;
 	private long WorkID = 0;
 
+	private boolean isFullSA = false;
+
 	///#endregion 变量
 
 	public FindWorker()
@@ -59,12 +61,15 @@ public class FindWorker
 		String sql;
 		String FK_Emp;
 
-		// 如果执行了两次发送，那前一次的轨迹就需要被删除,这里是为了避免错误。
-		ps = new Paras();
-		ps.Add("WorkID", this.WorkID);
-		ps.Add("FK_Node", town.getHisNode().getNodeID());
-		ps.SQL = "DELETE FROM WF_GenerWorkerlist WHERE WorkID=" + dbStr + "WorkID AND FK_Node =" + dbStr + "FK_Node";
-		DBAccess.RunSQL(ps);
+		// 如果执行了两次发送，那前一次的轨迹就需要被删除,这里是为了避免错误。 , //防止未来计算处理人时会把原路返回的信息删除掉
+		if(isFullSA == false){
+			ps = new Paras();
+			ps.Add("WorkID", this.WorkID);
+			ps.Add("FK_Node", town.getHisNode().getNodeID());
+			ps.SQL = "DELETE FROM WF_GenerWorkerlist WHERE WorkID=" + dbStr + "WorkID AND FK_Node =" + dbStr + "FK_Node";
+			DBAccess.RunSQL(ps);
+		}
+
 
 		// 如果指定特定的人员处理。
 		if (DataType.IsNullOrEmpty(JumpToEmp) == false)
@@ -120,9 +125,9 @@ public class FindWorker
 			sql = sql.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 
 
-			if (this.town.getHisNode().getFormType() == NodeFormType.RefOneFrmTree)
+			if (this.currWn.getHisNode().getFormType() == NodeFormType.RefOneFrmTree)
 			{
-				GEEntity en = new GEEntity(this.town.getHisNode().getNodeFrmID(), this.currWn.getHisWork().getOID());
+				GEEntity en = new GEEntity(this.currWn.getHisNode().getNodeFrmID(), this.currWn.getHisWork().getOID());
 				sql = bp.wf.Glo.DealExp(sql, en, null);
 			}
 			else
@@ -516,7 +521,7 @@ public class FindWorker
 					for (DataRow row : dt_ND.Rows)
 					{
 						DataRow dr = dt.NewRow();
-						dr.setValue(0, row.get(0).toString());
+						dr.setValue(0, row.getValue(0).toString());
 						dt.Rows.add(dr);
 					}
 					continue;
@@ -535,7 +540,7 @@ public class FindWorker
 					for (DataRow row : dt_ND.Rows)
 					{
 						DataRow dr = dt.NewRow();
-						dr.setValue(0, row.get(0).toString());
+						dr.setValue(0, row.getValue(0).toString());
 						dt.Rows.add(dr);
 					}
 					//此节点已找到数据则不向下找，继续下个节点
@@ -580,7 +585,7 @@ public class FindWorker
 						for (DataRow row : dt_PWork.Rows)
 						{
 							DataRow dr = dt.NewRow();
-							dr.setValue(0, row.get(0).toString());
+							dr.setValue(0, row.getValue(0).toString());
 							dt.Rows.add(dr);
 						}
 						//此节点已找到数据则不向下找，继续下个节点
@@ -613,7 +618,7 @@ public class FindWorker
 						for (DataRow row : dt_PWork.Rows)
 						{
 							DataRow dr = dt.NewRow();
-							dr.setValue(0, row.get(0).toString());
+							dr.setValue(0, row.getValue(0).toString());
 							dt.Rows.add(dr);
 						}
 					}
@@ -780,7 +785,7 @@ public class FindWorker
 
 			for (DataRow dr : dt.Rows)
 			{
-				String deptNo = dr.get(0).toString();
+				String deptNo = dr.getValue(0).toString();
 				dr.setValue(0,DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Dept WHERE No='" + deptNo + "'"));
 			}
 			return dt;
@@ -814,7 +819,7 @@ public class FindWorker
 
 			for (DataRow dr : dt.Rows)
 			{
-				String deptNo = dr.get(0).toString();
+				String deptNo = dr.getValue(0).toString();
 				DataTable dtTemp = DBAccess.RunSQLReturnTable("SELECT FK_Emp FROM Port_TeamEmp WHERE FK_Teamp='" + deptNo + "'");
 			}
 			return dt;
@@ -1844,11 +1849,10 @@ public class FindWorker
 			/* 没有查询到的情况下, 先按照本部门计算。添加FK_Dept*/
 
 
-			sql = "SELECT FK_Emp as No,FK_Dept FROM Port_DeptEmpStation A, WF_NodeStation B         WHERE A.FK_Station=B.FK_Station AND B.FK_Node=" + dbStr + "FK_Node AND A.FK_Dept=" + dbStr + "FK_Dept";
+			sql = "SELECT FK_Emp as No,FK_Dept FROM Port_DeptEmpStation A, WF_NodeStation B         WHERE A.FK_Station=B.FK_Station AND B.FK_Node=" + dbStr + "FK_Node AND A.FK_Dept IN(" + DataType.DealFromatSQLWhereIn(empDept) + ")";
 			ps = new Paras();
 			ps.SQL = sql;
 			ps.Add("FK_Node", town.getHisNode().getNodeID());
-			ps.Add("FK_Dept", empDept);
 
 			dt = DBAccess.RunSQLReturnTable(ps);
 			if (dt.Rows.size() == 0)
@@ -1886,38 +1890,15 @@ public class FindWorker
 		/* 没有查询到的情况下, 按照最大匹配数 提高一个级别计算，递归算法未完成。
 		 * 因为:以上已经做的角色的判断，就没有必要在判断其它类型的节点处理了。
 		 * */
+		String[] deptNos = empDept.split(",");
+		for(String deptNo : deptNos){
+			if(DataType.IsNullOrEmpty(deptNo))
+				continue;
+			Object tempVar = deptNo;
+			String nowDeptID = tempVar instanceof String ? (String)tempVar : null;
+			//获取当前节点的岗位
 
-		Object tempVar = empDept;
-		String nowDeptID = tempVar instanceof String ? (String)tempVar : null;
-		//获取当前节点的岗位
-
-		//第1步:直线父级寻找.
-		while (true)
-		{
-			Dept myDept = new Dept(nowDeptID);
-			nowDeptID = myDept.getParentNo();
-			if (Objects.equals(nowDeptID, "-1") || Objects.equals(nowDeptID.toString(), "0"))
-			{
-				break; //一直找到了最高级仍然没有发现，就跳出来循环从当前操作员人部门向下找。
-				//throw new RuntimeException("@按角色计算没有找到(" + town.getHisNode().getName() + ")接受人.");
-			}
-
-			//检查指定的父部门下面是否有该人员.
-			DataTable mydtTemp = this.Func_GenerWorkerList_SpecDept(nowDeptID, empNo);
-			if (mydtTemp.Rows.size() != 0)
-			{
-				return mydtTemp;
-			}
-
-			continue;
-		}
-
-		//第2步：父级的平级.如果是0查找，1不查找父级的平级
-		int StationFindWay = town.getHisNode().GetParaInt("StationFindWay", 0);
-		if (StationFindWay == 0)
-		{
-			Object tempVar2 = empDept;
-			nowDeptID = tempVar2 instanceof String ? (String)tempVar2 : null;
+			//第1步:直线父级寻找.
 			while (true)
 			{
 				Dept myDept = new Dept(nowDeptID);
@@ -1928,81 +1909,100 @@ public class FindWorker
 					//throw new RuntimeException("@按角色计算没有找到(" + town.getHisNode().getName() + ")接受人.");
 				}
 
-				//该部门下的所有子部门是否有人员.
-				DataTable mydtTemp = Func_GenerWorkerList_SpecDept_SameLevel(nowDeptID, empNo);
+				//检查指定的父部门下面是否有该人员.
+				DataTable mydtTemp = this.Func_GenerWorkerList_SpecDept(nowDeptID, empNo);
 				if (mydtTemp.Rows.size() != 0)
 				{
 					return mydtTemp;
 				}
+
 				continue;
 			}
-		}
-//向下级寻找.
-		if (StationFindWay == 2)
-		{
-			//nowDeptID = empDept.Clone() as string;
-			Object tempVar2 = empDept;
-			nowDeptID = tempVar2 instanceof String ? (String)tempVar2 : null;
 
-
-			//找下级1，2,3 级.
-			Depts subDepts = new Depts();
-			subDepts.Retrieve("ParentNo", nowDeptID); //1级子部门集合.
-			for (Dept sbDept : subDepts.ToJavaList())
+			//第2步：父级的平级.如果是0查找，1不查找父级的平级
+			int StationFindWay = town.getHisNode().GetParaInt("StationFindWay", 0);
+			if (StationFindWay == 0)
 			{
-				//该部门下的所有子部门是否有人员.
-				DataTable mydtTemp = Func_GenerWorkerList_SpecDept_SameLevel(sbDept.getNo(), empNo);
-				if (mydtTemp.Rows.size() != 0)
-					return mydtTemp;
-
-				//找下级1，2级.
-				Depts subSubDepts = new Depts();
-				subSubDepts.Retrieve("ParentNo", sbDept.getNo());
-				for (Dept subSubDept : subSubDepts.ToJavaList())  //2级子部门集合.
+				Object tempVar2 = deptNo;
+				nowDeptID = tempVar2 instanceof String ? (String)tempVar2 : null;
+				while (true)
 				{
-					//该部门下的所有子部门是否有人员.
-					DataTable mydtTemp1 = Func_GenerWorkerList_SpecDept_SameLevel(subSubDept.getNo(), empNo);
-					if (mydtTemp1.Rows.size() != 0)
-						return mydtTemp1;
-
-					//找下级1，2级.
-					Depts sub3Depts = new Depts();
-					sub3Depts.Retrieve("ParentNo", subSubDept.getNo());
-					for (Dept sub3Dept : sub3Depts.ToJavaList())  //3级子部门集合.
+					Dept myDept = new Dept(nowDeptID);
+					nowDeptID = myDept.getParentNo();
+					if (Objects.equals(nowDeptID, "-1") || Objects.equals(nowDeptID.toString(), "0"))
 					{
-						//该部门下的所有子部门是否有人员.
-						DataTable mydtTemp2 = Func_GenerWorkerList_SpecDept_SameLevel(sub3Dept.getNo(), empNo);
-						if (mydtTemp2.Rows.size() != 0)
-							return mydtTemp2;
+						break; //一直找到了最高级仍然没有发现，就跳出来循环从当前操作员人部门向下找。
+						//throw new RuntimeException("@按角色计算没有找到(" + town.getHisNode().getName() + ")接受人.");
+					}
+
+					//该部门下的所有子部门是否有人员.
+					DataTable mydtTemp = Func_GenerWorkerList_SpecDept_SameLevel(nowDeptID, empNo);
+					if (mydtTemp.Rows.size() != 0)
+					{
+						return mydtTemp;
 					}
 				}
 			}
-		}
-		/*如果向上找没有找到，就考虑从本级部门上向下找。只找一级下级的平级 */
-		Object tempVar3 = empDept;
-		nowDeptID = tempVar3 instanceof String ? (String)tempVar3 : null;
-
-		//递归出来子部门下有该角色的人员 返回数据添加FK_Dept
-		DataTable mydt = Func_GenerWorkerList_SpecDept_SameLevel(nowDeptID, empNo);
-
-		if ((mydt == null || mydt.Rows.size() == 0) && this.town.getHisNode().getHisWhenNoWorker() == false)
-		{
-			//如果递归没有找到人,就全局搜索角色.
-			sql = "SELECT A.FK_Emp,FK_Dept FROM  Port_DeptEmpStation A, WF_NodeStation B WHERE A.FK_Station=B.FK_Station AND B.FK_Node=" + dbStr + "FK_Node ORDER BY A.FK_Emp";
-			ps = new Paras();
-			ps.Add("FK_Node", town.getHisNode().getNodeID());
-			ps.SQL = sql;
-			dt = DBAccess.RunSQLReturnTable(ps);
-
-			if (dt.Rows.size() > 0)
+			//向下级寻找.
+			if (StationFindWay == 2)
 			{
-				return dt;
+				Object tempVar2 = deptNo;
+				nowDeptID = tempVar2 instanceof String ? (String)tempVar2 : null;
+
+				//找下级1，2,3 级.
+				Depts subDepts = new Depts();
+				subDepts.Retrieve("ParentNo", nowDeptID); //1级子部门集合.
+				for (Dept sbDept : subDepts.ToJavaList())
+				{
+					//该部门下的所有子部门是否有人员.
+					DataTable mydtTemp = Func_GenerWorkerList_SpecDept_SameLevel(sbDept.getNo(), empNo);
+					if (mydtTemp.Rows.size() != 0)
+						return mydtTemp;
+
+					//找下级1，2级.
+					Depts subSubDepts = new Depts();
+					subSubDepts.Retrieve("ParentNo", sbDept.getNo());
+					for (Dept subSubDept : subSubDepts.ToJavaList())  //2级子部门集合.
+					{
+						//该部门下的所有子部门是否有人员.
+						DataTable mydtTemp1 = Func_GenerWorkerList_SpecDept_SameLevel(subSubDept.getNo(), empNo);
+						if (mydtTemp1.Rows.size() != 0)
+							return mydtTemp1;
+
+						//找下级1，2级.
+						Depts sub3Depts = new Depts();
+						sub3Depts.Retrieve("ParentNo", subSubDept.getNo());
+						for (Dept sub3Dept : sub3Depts.ToJavaList())  //3级子部门集合.
+						{
+							//该部门下的所有子部门是否有人员.
+							DataTable mydtTemp2 = Func_GenerWorkerList_SpecDept_SameLevel(sub3Dept.getNo(), empNo);
+							if (mydtTemp2.Rows.size() != 0)
+								return mydtTemp2;
+						}
+					}
+				}
 			}
+			/*如果向上找没有找到，就考虑从本级部门上向下找。只找一级下级的平级 */
+			Object tempVar3 = deptNo;
+			nowDeptID = tempVar3 instanceof String ? (String)tempVar3 : null;
 
-			throw new Exception("@没有找到可接受的工作人员@按角色智能计算没有找到(" + town.getHisNode().getName() + ")接受人 @当前工作人员:" + getWebUser().getNo() + ",名称:" + getWebUser().getName() +" , 部门编号:" + getWebUser().getDeptNo() + " 部门名称：" + getWebUser().DeptName);
+			//递归出来子部门下有该角色的人员 返回数据添加FK_Dept
+			DataTable mydt = Func_GenerWorkerList_SpecDept_SameLevel(nowDeptID, empNo);
+			if(mydt.Rows.size()!=0)
+				return mydt;
 		}
+		//如果递归没有找到人,就全局搜索角色.
+		sql = "SELECT A.FK_Emp,FK_Dept FROM  Port_DeptEmpStation A, WF_NodeStation B WHERE A.FK_Station=B.FK_Station AND B.FK_Node=" + dbStr + "FK_Node ORDER BY A.FK_Emp";
+		ps = new Paras();
+		ps.Add("FK_Node", town.getHisNode().getNodeID());
+		ps.SQL = sql;
+		dt = DBAccess.RunSQLReturnTable(ps);
 
-		return mydt;
+		if (dt.Rows.size() > 0)
+			return dt;
+
+		throw new Exception("@没有找到可接受的工作人员@按角色智能计算没有找到(" + town.getHisNode().getName() + ")接受人 @当前工作人员:" + getWebUser().getNo() + ",名称:" + getWebUser().getName() +" , 部门编号:" + getWebUser().getDeptNo() + " 部门名称：" + getWebUser().DeptName);
+
 
 		///#endregion  按照角色来执行。
 	}
@@ -2059,35 +2059,16 @@ public class FindWorker
 				}
 				leader = DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Emp WHERE No='" + fromUserNo + "'");
 				//没有直属领导就到，部门领导去找.
-				if(DataType.IsNullOrEmpty(emp.getUserID()) == false){
-					if (DataType.IsNullOrEmpty(leader) == true){
-						leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No='" + emp.getDeptNo() + "' AND B.Leader IS  Not null  ");
-					}
-
-					if (fromUserNo.equals(leader)){
-						leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from port_dept where No='" + emp.getDeptNo() + "') AND B.Leader IS  Not null");
-					};
-
-					if (leader == null)
-					{
-						throw new Exception("err@组织结构配置不完善,没有为[" + emp.getNo()  + "," + emp.getName() + "] 配置他的直属领导或部门领导.");
-					}
-				}else{
-					if (DataType.IsNullOrEmpty(leader) == true)
-						leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No='" + empDept + "' AND B.Leader IS  Not null  ");
-
-					if (fromUserNo.equals(leader)){
-						leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from port_dept where No='" + empDept + "') AND B.Leader IS  Not null");
-					};
-
-					if (leader == null)
-					{
-						throw new Exception("err@组织结构配置不完善,没有为[" + emp.getNo() + "," + emp.getName() + "] 配置他的直属领导或部门领导.");
-					}
-
+				if (DataType.IsNullOrEmpty(leader) == true){
+					leader = DBAccess.RunSQLReturnString("SELECT A."+  bp.sys.base.Glo.getUserNo()+",A.Name FROM Port_Emp A, Port_Dept B WHERE A."+  bp.sys.base.Glo.getUserNoWhitOutAS()+"=B.Leader AND B.No='" + emp.getDeptNo() + "' AND B.Leader IS  Not null  ");
 				}
 
-				//if (fromUserNo.equals(leader)) break;
+				if (fromUserNo.equals(leader)){
+					leader = DBAccess.RunSQLReturnString("SELECT A."+bp.sys.base.Glo.getUserNo()+",A.Name FROM Port_Emp A, Port_Dept B WHERE A."+  bp.sys.base.Glo.getUserNoWhitOutAS()+"=B.Leader AND B.No=(select ParentNo from port_dept where No='" + emp.getDeptNo() + "') AND B.Leader IS  Not null");
+				}
+
+				if (leader == null)
+					throw new Exception("err@组织结构配置不完善,没有为[" + emp.getNo()  + "," + emp.getName() + "] 配置他的直属领导或部门领导.");
 
 				Emp empLeader = new Emp(leader);
 
@@ -2525,13 +2506,17 @@ public class FindWorker
 			if (dt.Rows.size() == 0) {
 				//如果启用了计算未来处理人
 				if(currWn.getHisNode().getHisFlow().getItIsFullSA() == true){
-					String sql = "SELECT FK_Emp,FK_Dept FROM WF_SelectAccper WHERE FK_Node=" + Integer.parseInt(sfVal) + "  AND WorkID=" + this.WorkID;
-					dt = DBAccess.RunSQLReturnTable(sql);
+					ps.SQL = "SELECT FK_Emp,FK_Dept FROM WF_SelectAccper WHERE FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "OID";
+					dt = DBAccess.RunSQLReturnTable(ps);
 					if (dt.Rows.size() == 0) {
-						throw new Exception("err@不符合常理，没有找到数据，到达节点[" + this.town.getHisNode().getNodeID() + "," + town.getHisNode().getName() + "]");
+						throw new Exception("err@未找到接收人，到达节点[" + this.town.getHisNode().getNodeID() + "," + town.getHisNode().getName() + "]，" +
+								"流程编号["+currWn.getHisNode().getHisFlow().getNo()+"]，WorkID["+this.WorkID+"]，" +
+								"身份模式["+sfModel+"]，身份参数["+sfVal+"]，请查询数据表WF_GenerWorkerlist、WF_SelectAccper");
 					}
 				}else {
-					throw new Exception("err@不符合常理，没有找到数据，到达节点[" + this.town.getHisNode().getNodeID() + "," + town.getHisNode().getName() + "]");
+					throw new Exception("err@未找到接收人，到达节点[" + this.town.getHisNode().getNodeID() + "," + town.getHisNode().getName() + "]，" +
+							"流程编号["+currWn.getHisNode().getHisFlow().getNo()+"]，WorkID["+this.WorkID+"]，" +
+							"身份模式["+sfModel+"]，身份参数["+sfVal+"]，请查询数据表WF_GenerWorkerlist、WF_SelectAccper");
 				}
 			}
 			ht.put("EmpNo", dt.Rows.get(0).getValue(0).toString());
@@ -2878,6 +2863,7 @@ public class FindWorker
 		this.currWn = currWn;
 		this.town = toWn;
 		this.WorkID = currWn.getWorkID();
+		this.isFullSA = isFromFullSA;
 
 		if (this.town.getHisNode().getItIsGuestNode())
 		{
@@ -2908,12 +2894,12 @@ public class FindWorker
 				String backMsg = msg.replace("@没有找到可接受的工作人员@","@");
 				if (isFromFullSA)
 				{
-					if (msg.contains("@没有找到可接受的工作人员") == true && town.getHisNode().getHisWhenNoWorker() == true)
+					if (msg.contains("@没有找到可接受的工作人员") == true && (town.getHisNode().getHisWhenNoWorker() == true))
 					{
 						re_dt = new DataTable();
 						return re_dt;
 					}
-					throw new Exception(backMsg);
+					throw new Exception(msg);
 				}
 
 

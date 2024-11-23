@@ -35,7 +35,15 @@ public class FlowAttr
 	 创建人
 	*/
 	public static final String Creater = "Creater";
-	/** 
+	/**
+	 表单水印
+	 */
+	public static final String IsWaterMark = "IsWaterMark";
+	/**
+	 表单水印展示内容
+	 */
+	public static final String WaterMarkText = "WaterMarkText";
+	/**
 	 BillTable
 	*/
 	public static final String BillTable = "BillTable";
@@ -305,10 +313,6 @@ public class FlowAttr
 
 
 		///#region 数据同步方式.
-	/** 
-	 数据同步方式.
-	*/
-	public static final String DataDTSWay = "DataDTSWay";
 	/**
 	 数据同步方式.DTSWay
 	 */

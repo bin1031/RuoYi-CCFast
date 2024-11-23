@@ -1,6 +1,8 @@
 package bp.wf;
 
 import bp.ccbill.FrmBill;
+import bp.ccbill.GenerBill;
+import bp.ccbill.GenerWorker;
 import bp.difference.StringHelper;
 import bp.difference.handler.CommonUtils;
 import bp.sys.*;
@@ -306,6 +308,7 @@ public class Glo
 	 当前版本号-为了升级使用.
 	 */
 	public static int Ver = 2024090503;
+
 	/**
 	 执行升级
 
@@ -316,12 +319,99 @@ public class Glo
 		{
 			return "info@SAAS模式需要手工升级.";
 		}
+		DBAccess.RunSQL("UPDATE GPM_PowerCenter SET CtrlModel='AdminerAndAdmin2' where CtrlModel='AdminerAndAmin2'");
+
+		//如果存在这个列.
+		/*if (DBAccess.IsExitsTableCol("Sys_MapData", "BillCheckModel") == true)
+			DBAccess.RunSQL("ALTER TABLE Sys_Mapdata MODIFY COLUMN BillCheckModel VARCHAR(20)");*/
+		///#region 检查是否需要升级，并更新升级的业务逻辑.
+		String updataNote = "";
+		/*
+		 * 升级版本记录:
+		 * 20150330: 优化发起列表的效率, by:zhoupeng.
+		 * 2, 升级表单树,支持动态表单树.
+		 * 1, 执行一次Sender发送人的升级，原来由GenerWorkerList 转入WF_GenerWorkFlow.
+		 * 0, 静默升级启用日期.2014-12
+		 */
+		if (DBAccess.IsExitsObject("Sys_Serial") == false)
+		{
+			return "";
+		}
+		//升级SQL
+		UpdataCCFlowVerSQLScript();
+
+		//判断数据库的版本.
+		String sql = "SELECT IntVal FROM Sys_Serial WHERE CfgKey='Ver'";
+		int currDBVer = DBAccess.RunSQLReturnValInt(sql, 0);
+		if (currDBVer != 0 && currDBVer >= Ver)
+		{
+			return null; //不需要升级.
+		}
+		///#endregion 检查是否需要升级，并更新升级的业务逻辑.
+ 		//#region 升级track表.
+		DataTable dtFlows = DBAccess.RunSQLReturnTable("SELECT No FROM WF_Flow ");
+		for (DataRow dr : dtFlows.Rows)
+		{
+			String flowNo = dr.getValue(0).toString();
+			String tableTrack = "ND" + Integer.valueOf(flowNo) + "Track";
+			switch (SystemConfig.getAppCenterDBType())
+			{
+				case MySQL:
+				case DM:
+					DBAccess.RunSQL("ALTER TABLE " + tableTrack + " MODIFY MyPK BIGINT");
+					break;
+				case MSSQL:
+					//DBAccess.DropTablePK(tableTrack);
+					//DBAccess.DropTableIndex(tableTrack);
+					DBAccess.RunSQL("ALTER TABLE " + tableTrack + " ALTER COLUMN MyPK BIGINT");
+					//DBAccess.CreatIndex(tableTrack,"MyPK"); //创建索引.
+					//DBAccess.CreatIndex(tableTrack, "WorkID"); //创建索引.
+					break;
+				case PostgreSQL:
+				case KingBaseR3:
+				case KingBaseR6:
+				case KingBaseR8:
+				case HGDB:
+					DBAccess.RunSQL("ALTER TABLE " + tableTrack + " ALTER COLUMN MyPK TYPE BIGINT");
+					break;
+				case Oracle:
+					DBAccess.RunSQL("ALTER TABLE " + tableTrack + " MODIFY (MyPK BIGINT)");
+					break;
+				default:
+					break;
+			}
+		}
+		//#endregion 升级track表.
+		///#region 为科伦修复字段.
+		if (DBAccess.IsExitsTableCol("WF_PushMsg", "FlowNo") == false)
+		{
+			DBAccess.RenameTableField("WF_PushMsg", "FK_Flow", "FlowNo");
+		}
+		if (DBAccess.IsExitsTableCol("WF_GenerWorkerList", "NodeName") == false)
+		{
+			GenerWorkerList wl = new GenerWorkerList();
+			wl.CheckPhysicsTable();
+		}
+		CCList listcc = new CCList();
+		listcc.CheckPhysicsTable();
+		///#endregion 为科伦修复字段.
+		GenerWorker gw = new GenerWorker();
+		gw.CheckPhysicsTable();
+		///#region 升级单据 .2024.09.
+		//升级单据.
+		GenerBill gb = new GenerBill();
+		gb.CheckPhysicsTable();
+		FrmBill fbill = new FrmBill();
+		fbill.CheckPhysicsTable();
+		FrmBill bill = new FrmBill();
+		bill.CheckPhysicsTable();
+
 		//   #region 导入数据错误的问题.
 		String sql1 = "SELECT No FROM Sys_MapData WHERE EnPK='No' AND No LIKE 'ND%'";
 		DataTable dt23 = DBAccess.RunSQLReturnTable(sql1);
 		for (DataRow dr : dt23.Rows)
 		{
-			String frmID = dr.get(0).toString();
+			String frmID = dr.getValue(0).toString();
 			MapData md = new MapData(frmID);
 			md.setEnPK("OID");
 			md.setEntityType(EntityType.SingleFrm);
@@ -345,8 +435,6 @@ public class Glo
 			}
 		}
 		//    #endregion
-		FrmBill bill = new FrmBill();
-		bill.CheckPhysicsTable();
 		// #region 升级FK_Dept 转换到 DeptNo.
 		MapDatas md44s = new MapDatas();
 		md44s.RetrieveIn("EntityType","2,1"); //frmDict类型的实体.
@@ -401,25 +489,27 @@ public class Glo
 			DBAccess.RunSQL("DELETE FROM  Sys_MapAttr WHERE KeyOfEn IN ('BillState','Starter','StarterName','FK_Dept','EnOID') AND FK_MapData='" + md.getNo() + "'");
 		}
 
-		///#region 检查是否需要升级，并更新升级的业务逻辑.
-		String updataNote = "";
-		/*
-		 * 升级版本记录:
-		 * 20150330: 优化发起列表的效率, by:zhoupeng.
-		 * 2, 升级表单树,支持动态表单树.
-		 * 1, 执行一次Sender发送人的升级，原来由GenerWorkerList 转入WF_GenerWorkFlow.
-		 * 0, 静默升级启用日期.2014-12
-		 */
-		if (DBAccess.IsExitsObject("Sys_Serial") == false)
-			return "";
-
-		//升级SQL
-		UpdataCCFlowVerSQLScript();
-
 		//执行sql.升级节点高度.
 		if (DBAccess.IsExitsTableCol("WF_Node", "UIWidth") == true)
 			DBAccess.RunSQL("UPDATE WF_Node SET UIWidth=120,UIHeight=60 WHERE UIWidth=0 OR UIWidth Is Null ");
 
+		if (DBAccess.IsExitsTableCol("WF_Node", "NodeType") == true)
+		{
+			DBAccess.RunSQL("UPDATE WF_Node SET NodeType=0 WHERE NodeType IS NULL ");
+			//UIContralType.Score
+		}
+		else
+		{
+			Node nd = new Node();
+			nd.CheckPhysicsTable();
+			DBAccess.RunSQL("UPDATE WF_Node SET NodeType=0 WHERE NodeType IS NULL ");
+		}
+
+
+       // #region 升级枚举值 - 兼容H5版本.
+		DBAccess.RunSQL("UPDATE Sys_EnumMain SET AtPara ='@EnName=TS.FrmUI.SysEnumMainInt' WHERE AtPara IS NULL OR AtPara =''");
+		DBAccess.RunSQL("UPDATE Sys_EnumMain SET EnumKey =No WHERE EnumKey IS NULL OR EnumKey =''");
+        //#endregion
 
 		// Sys_MapExt的pop弹窗的升级
 		MapExts mapExts = new MapExts();
@@ -441,16 +531,6 @@ public class Glo
 			}
 		}
 		//endregion Sys_MapExt的pop弹窗的升级
-
-		//判断数据库的版本.
-		String sql = "SELECT IntVal FROM Sys_Serial WHERE CfgKey='Ver'";
-		int currDBVer = DBAccess.RunSQLReturnValInt(sql, 0);
-		if (currDBVer != 0 && currDBVer != 0 && currDBVer >= Ver)
-		{
-			return null; //不需要升级.
-		}
-
-		///#endregion 检查是否需要升级，并更新升级的业务逻辑.
 
 		///#region 2023.07.25 - 翻译java的兼容性.
 		if (DBAccess.IsExitsTableCol("WF_GenerWorkerList", "FK_NodeText") == true)
@@ -481,7 +561,6 @@ public class Glo
 		enProduce.CheckPhysicsTable();
 
 		///#endregion 2023.07.02
-
 
 		///#region 升级SFTable中SrcType为DBSrcType
 		if (DBAccess.IsExitsTableCol("Sys_SFTable", "SrcType") == true)
@@ -2058,7 +2137,7 @@ public class Glo
 			DBAccess.CreatePK("AA", "OID", SystemConfig.getAppCenterDBType());
 
 			errInfo = " 当前用户没有[创建索引]的权限. ";
-			DBAccess.CreatIndex("AA", "OID"); //可否创建索引.
+			DBAccess.CreatIndex("AA", "OID",SystemConfig.getAppCenterDBType()); //可否创建索引.
 
 			errInfo = " 当前用户没有[查询数据表]的权限. ";
 			sql = "select * from AA "; //检查是否有查询的权限.
@@ -3434,6 +3513,8 @@ public class Glo
 		{
 			String[] strs = exp.trim().split("[ ]", -1);
 
+			if(strs.length<3)
+				throw new RuntimeException("计算参数计算出现错误:参数["+exp+"],操作符前后需要增加空格");
 			String key = strs[0].trim();
 			String oper = strs[1].trim();
 			String val = strs[2].trim();
@@ -4565,6 +4646,43 @@ public class Glo
 			}
 		}
 	}
+	/**
+	 处理异常
+
+	 @param errInfo
+	 @param srcUrl
+	 @param srcPage
+	 @param hanlerPage
+	 @param etc
+	 */
+	public static void DealErrInfo(String errInfo, String srcUrl, String srcPage, String hanlerPage)
+	{
+		DealErrInfo(errInfo, srcUrl, srcPage, hanlerPage, "");
+	}
+
+	public static void DealErrInfo(String errInfo, String srcUrl, String srcPage)
+	{
+		DealErrInfo(errInfo, srcUrl, srcPage, "", "");
+	}
+
+	public static void DealErrInfo(String errInfo, String srcUrl)
+	{
+		DealErrInfo(errInfo, srcUrl, "", "", "");
+	}
+
+	public static void DealErrInfo(String errInfo, String srcUrl, String srcPage, String hanlerPage, String etc)
+	{
+		String title = "ccbpm错误:" + srcUrl;
+
+		String msg = "ErrInfo:" + errInfo;
+		msg += "\t\n url:" + srcUrl;
+		msg += "\t\n srcPage:" + srcPage;
+		msg += "\t\n hanlerPage:" + hanlerPage;
+		msg += "\t\n etc:" + etc;
+
+		Dev2Interface.Port_SendEmail("ccbpm@ccbpm.cn", title, msg);
+	}
+
 	/**
 	 中午时间从
 	 */

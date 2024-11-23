@@ -1126,6 +1126,9 @@ public class DBAccess {
 			case MySQL:
 				sql = "ALTER TABLE " + tab + " ADD CONSTRAINT  " + tab + "px PRIMARY KEY(" + pk + ")";
 				break;
+			case HGDB:
+				sql="ALTER TABLE " + tab.toUpperCase() + " ADD  PRIMARY KEY (" + pk.toUpperCase() + ")";
+				break;
 			default:
 				sql = "ALTER TABLE " + tab.toUpperCase() + " ADD CONSTRAINT " + tab + "pk PRIMARY KEY(" + pk.toUpperCase() + ")";
 				break;
@@ -1168,7 +1171,7 @@ public class DBAccess {
 	}
 
 	// index
-	public static void CreatIndex(String table, String fields) {
+	public static void CreatIndex(String table, String fields, DBType db) {
 
 		String myFields = fields.replace(",", "_");
 		String idxName = table + "_" + myFields;
@@ -1177,7 +1180,17 @@ public class DBAccess {
 		} catch (Exception ex) {
 			Log.DebugWriteError(ex);
 		}
-		String sql = "CREATE INDEX " + idxName + " ON " + table + " (" + fields + ")";
+		String sql="";
+		switch (db)
+		{
+			case HGDB:
+				sql="CREATE INDEX ON " + table+ " USING btree (" + fields + ")";
+				break;
+			default:
+				 sql = "CREATE INDEX " + idxName + " ON " + table + " (" + fields + ")";
+				break;
+		}
+
 		DBAccess.RunSQL(sql);
 
 	}

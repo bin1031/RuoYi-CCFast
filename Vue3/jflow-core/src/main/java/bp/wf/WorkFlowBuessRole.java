@@ -14,7 +14,7 @@ import java.util.*;
 import java.time.*;
 import java.util.Map;
 
-/** 
+/**
  工作流程业务规则
 */
 public class WorkFlowBuessRole
@@ -63,9 +63,9 @@ public class WorkFlowBuessRole
 	}
 
 	///#region 生成标题的方法.
-	/** 
+	/**
 	 生成标题
-	 
+
 	 @param wk 工作
 	 @param emp 人员
 	 @param rdt 日期
@@ -163,11 +163,11 @@ public class WorkFlowBuessRole
 		wk.SetValByKey("Title", titleRole);
 		return titleRole;
 	}
-	/** 
+	/**
 	 生成标题
-	 
+
 	 @param wk
-	 @return 
+	 @return
 	*/
 	public static String GenerTitle(Flow fl, Work wk) throws Exception {
 		String titleRole = fl.getTitleRole();
@@ -292,12 +292,12 @@ public class WorkFlowBuessRole
 
 		return titleRole;
 	}
-	/** 
+	/**
 	 生成标题
-	 
+
 	 @param fl
 	 @param wk
-	 @return 
+	 @return
 	*/
 	public static String GenerTitle(Flow fl, GERpt wk) throws Exception {
 		String titleRole = fl.getTitleRole();
@@ -399,9 +399,9 @@ public class WorkFlowBuessRole
 		wk.SetValByKey("Title", titleRole);
 		return titleRole;
 	}
-	/** 
+	/**
 	 如果从节点表单上没有替换下来，就考虑独立表单的替换.
-	 
+
 	 @param fl 流程
 	 @param workid 工作ID
 	 @return 返回生成的标题
@@ -478,14 +478,14 @@ public class WorkFlowBuessRole
 
 
 		///#region 产生单据编号
-	/** 
+	/**
 	 产生单据编号
-	 
+
 	 @param billNo
 	 @param workid
 	 @param en
 	 @param flowPTable
-	 @return 
+	 @return
 	*/
 	public static String GenerBillNo(String billNo, long workid, Entity en, String flowPTable) throws Exception {
 		if (DataType.IsNullOrEmpty(billNo))
@@ -663,7 +663,7 @@ public class WorkFlowBuessRole
 	}
 	/**
 	 找到下一个节点的接受人员
-	 
+
 	 @param fl 流程
 	 @param currNode 当前节点
 	 @param toNode 到达节点
@@ -840,7 +840,7 @@ public class WorkFlowBuessRole
 					{
 						if (currNode.getCondModel() != DirCondModel.ByPopSelect)
 						{
-							// 2020.08.17 这里注释掉了， 有可能是到达的节点是，按照弹出窗体计算的. 
+							// 2020.08.17 这里注释掉了， 有可能是到达的节点是，按照弹出窗体计算的.
 							// 不做强制修改.
 							//currNode.getCondModel() = DirCondModel.SendButtonSileSelect;
 							//currNode.Update();
@@ -932,7 +932,7 @@ public class WorkFlowBuessRole
 					for (DataRow row : dt_ND.Rows)
 					{
 						DataRow dr = dt.NewRow();
-						dr.setValue(0, row.get(0).toString());
+						dr.setValue(0, row.getValue(0).toString());
 						dt.Rows.add(dr);
 					}
 					//此节点已找到数据则不向下找，继续下个节点
@@ -956,7 +956,7 @@ public class WorkFlowBuessRole
 					for (DataRow row : dt_ND.Rows)
 					{
 						DataRow dr = dt.NewRow();
-						dr.setValue(0, row.get(0).toString());
+						dr.setValue(0, row.getValue(0).toString());
 						dt.Rows.add(dr);
 					}
 				}
@@ -997,7 +997,7 @@ public class WorkFlowBuessRole
 						for (DataRow row : dt_PWork.Rows)
 						{
 							DataRow dr = dt.NewRow();
-							dr.setValue(0, row.get(0).toString());
+							dr.setValue(0, row.getValue(0).toString());
 							dt.Rows.add(dr);
 						}
 						//此节点已找到数据则不向下找，继续下个节点
@@ -1029,7 +1029,7 @@ public class WorkFlowBuessRole
 						for (DataRow row : dt_PWork.Rows)
 						{
 							DataRow dr = dt.NewRow();
-							dr.setValue(0, row.get(0).toString());
+							dr.setValue(0, row.getValue(0).toString());
 							dt.Rows.add(dr);
 						}
 					}
@@ -1062,7 +1062,7 @@ public class WorkFlowBuessRole
 				throw new RuntimeException("@您设置的接受人规则是按照表单指定的字段，决定下一步的接受人员，该字段{" + specEmpFields + "}已经删除或者丢失。");
 			}
 
-			//获取接受人并格式化接受人, 
+			//获取接受人并格式化接受人,
 			String emps = enParas.GetValStringByKey(specEmpFields);
 			emps = emps.replace(" ", "");
 			if (emps.contains(",") && emps.contains(";"))
@@ -1137,7 +1137,7 @@ public class WorkFlowBuessRole
 			}
 
 			String stas = "";
-			//获取接受人并格式化接受人, 
+			//获取接受人并格式化接受人,
 			String emps = enParas.GetValStringByKey(specEmpFields);
 			emps = emps.replace(" ", "");
 			if (emps.contains(",") && emps.contains(";"))

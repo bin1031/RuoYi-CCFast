@@ -7,6 +7,7 @@ import bp.sys.CCBPMRunModel;
 import bp.tools.AesEncodeUtil;
 import bp.tools.BCryptUtils;
 import bp.tools.MD5Utill;
+import bp.tools.StringUtils;
 
 /** 
  组织接口API
@@ -221,8 +222,11 @@ public class OrganizationAPI
 				des.DirectInsert();
 			}
 
-			de.setStationNo(stats);
-			de.setStationNoT(staNames);
+			if(!StringUtils.isEmpty(stats)){
+				de.setStationNo(stats);
+				de.setStationNoT(staNames);
+			}
+
 			de.DirectInsert();
 
 			String sql = "UPDATE Port_Emp SET OrgNo='" + orgNo + "' WHERE No='" + emp.getNo() + "'";

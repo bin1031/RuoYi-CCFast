@@ -973,7 +973,7 @@ public class MapExt extends EntityMyPK
 		String sql = this.GetValStringByKey(field); //获得SQL.
 		if (DataType.IsNullOrEmpty(sql) == true)
 		{
-			return "err@字段" + field + "执行的SQL为空,或者没有配置字典.";
+			return "err@【"+this.getAttrOfOper()+"】配置的扩展属性【"+this.getExtModel()+"】的字段" + field + "执行的SQL为空,或者没有配置字典.";
 		}
 
 		//判断是不是使用字典表中的数据
@@ -1355,10 +1355,9 @@ public class MapExt extends EntityMyPK
 					sql = sql.replace(key + "=@" + key, "1=1");
 					sql = sql.replace(key + "='@" + key + "'", "1=1");
 				}
-				if (val.equals("")==false)
-				{
-					sql = sql.replace("@" + key, val);
-				}
+
+				sql = sql.replace("@" + key, val);
+
 			}
 		}
 		if (DataType.IsNullOrEmpty(params) == false) {
@@ -1511,10 +1510,9 @@ public class MapExt extends EntityMyPK
 					sql = sql.replace(key + "=@" + key, "1=1");
 					sql = sql.replace(key + "='@" + key + "'", "1=1");
 				}
-				if (val.equals("") == false)
-				{
-					sql = sql.replace("@" + key, val);
-				}
+
+				sql = sql.replace("@" + key, val);
+
 			}
 		}
 
@@ -1588,6 +1586,13 @@ public class MapExt extends EntityMyPK
 					if(DataType.IsNullOrEmpty(val)==false)
 						val = val.replace("~", "@");
 					exp = exp.replace("@" + attrKeyOfEn, val);
+					if (attrKeyOfEn.toLowerCase().equals("key"))
+					{
+						exp = exp.replace("@Key", val);
+						exp = exp.replace("@key", val);
+						exp = exp.replace("@KEY", val);
+					}
+
 					if (exp.contains("@") == false)
 					{
 						break;

@@ -39,6 +39,14 @@ public class WF_TSDev2Interface extends bp.difference.handler.DirectoryPageBase
 		bp.wf.httphandler.WF_MyFlow hand = new WF_MyFlow();
 		return hand.MyFlow_Init();
 	}
+	/// <summary>
+	/// 设置流程全局参数
+	/// </summary>
+	/// <returns></returns>
+	public final String Flow_SetFlowParas() throws Exception {
+		bp.wf.Dev2Interface.Flow_SetFlowParas( this.getWorkID(), this.getParas());
+		return "设置成功.";
+	}
 	/** 
 	 创建空白的WorkID.
 	 
@@ -56,9 +64,21 @@ public class WF_TSDev2Interface extends bp.difference.handler.DirectoryPageBase
 		long workid = Dev2Interface.Node_CreateBlankWork(this.getFlowNo(), ap.getHisHT());
 		return String.valueOf(workid);
 	}
-
+	/// <summary>
+	/// 设置草稿
+	/// </summary>
+	/// <returns></returns>
 	public String Node_SetDraft() throws Exception {
 		Dev2Interface.Node_SetDraft(this.getWorkID());
+		return "执行成功";
+	}
+	/// <summary>
+	/// 移交
+	/// </summary>
+	/// <returns></returns>
+	public String Node_ShiftWork() throws Exception {
+		String toEmps = this.GetRequestVal("ToEmps");
+	    Dev2Interface.Node_Shift(this.getWorkID(), toEmps,this.getMsg());
 		return "执行成功";
 	}
 	/** 
@@ -70,6 +90,26 @@ public class WF_TSDev2Interface extends bp.difference.handler.DirectoryPageBase
 		String toEmps = this.GetRequestVal("ToEmps");
 		return Dev2Interface.Node_SendWork(this.getFlowNo(), this.getWorkID(), this.getToNodeID(), toEmps).ToMsgOfText();
 	}
+	/// <summary>
+	/// 保存工作
+	/// </summary>
+	/// <returns></returns>
+	public String Node_SaveWork() throws Exception {
+		String paras = this.GetRequestVal("Paras"); //主表.
+		AtPara atPara = new AtPara(paras);
+
+		String dtls = this.GetRequestVal("Dtls"); //从表.
+		DataSet dsDtls = new DataSet();
+
+		String aths = this.GetRequestVal("Aths"); //附件.
+		DataSet dsAths = new DataSet();
+
+		return Dev2Interface.Node_SaveWork(this.getWorkID(), atPara.getHisHT(), dsDtls, dsAths);
+	}
+	/// <summary>
+	/// 删除流程
+	/// </summary>
+	/// <returns></returns>
 	public final String Flow_DeleteFlow()
 	{
 		return Dev2Interface.Flow_DoDeleteFlowByReal(this.getWorkID(), false);

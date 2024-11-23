@@ -1057,6 +1057,76 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 
 		throw new RuntimeException("err@没有判断的 entity 类型. Entities_Retrieve ");
 	}
+
+	public final String Entities_RetrieveOR() throws Exception {
+		String retrieveKey = this.GetRequestVal("Key");
+		String retrieveVal = this.GetRequestVal("Val");
+		String key1 = this.GetRequestVal("Key1");
+		String val1 = this.GetRequestVal("Val1");
+		String orderBy = this.GetRequestVal("OrderBy");
+		if (this.getPK().equals("No") == true)
+		{
+			TSEntitiesNoName ens = new TSEntitiesNoName(this.getClassID());
+			QueryObject qo = new QueryObject(ens);
+			qo.AddWhere(retrieveKey, retrieveVal);
+			qo.addOr();
+			qo.AddWhere(key1, val1);
+			qo.addOrderBy(orderBy);
+			qo.DoQuery();
+			return ens.ToJson("dt");
+		}
+
+		if (this.getPK().equals("MyPK") == true)
+		{
+			TSEntitiesMyPK ens = new TSEntitiesMyPK(this.getClassID());
+			QueryObject qo = new QueryObject(ens);
+			qo.AddWhere(retrieveKey, retrieveVal);
+			qo.addOr();
+			qo.AddWhere(key1, val1);
+			qo.addOrderBy(orderBy);
+			qo.DoQuery();
+			return ens.ToJson("dt");
+		}
+
+		if (this.getPK().equals("NodeID") == true)
+		{
+			TSEntitiesNodeID ens = new TSEntitiesNodeID(this.getClassID());
+			QueryObject qo = new QueryObject(ens);
+			qo.AddWhere(retrieveKey, retrieveVal);
+			qo.addOr();
+			qo.AddWhere(key1, val1);
+			qo.addOrderBy(orderBy);
+			qo.DoQuery();
+			return ens.ToJson("dt");
+		}
+
+
+		if (this.getPK().equals("WorkID") == true)
+		{
+			TSEntitiesWorkID ens = new TSEntitiesWorkID(this.getClassID());
+			QueryObject qo = new QueryObject(ens);
+			qo.AddWhere(retrieveKey, retrieveVal);
+			qo.addOr();
+			qo.AddWhere(key1, val1);
+			qo.addOrderBy(orderBy);
+			qo.DoQuery();
+			return ens.ToJson("dt");
+		}
+
+		if (this.getPK().equals("OID") == true)
+		{
+			TSEntitiesOID ens = new TSEntitiesOID(this.getClassID());
+			QueryObject qo = new QueryObject(ens);
+			qo.AddWhere(retrieveKey, retrieveVal);
+			qo.addOr();
+			qo.AddWhere(key1, val1);
+			qo.addOrderBy(orderBy);
+			qo.DoQuery();
+			return ens.ToJson("dt");
+		}
+		throw new RuntimeException("err@没有判断的 entity 类型. Entities_Retrieve ");
+	}
+
 	public final String Entities_Delete() throws Exception {
 		Entities ens = ClassFactory.GetEns(this.getClassID());
         if (ens != null) {
@@ -1146,13 +1216,75 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 			qo.DoQuery();
 			return ens.ToJson("dt");
 		}
+		if (this.getPK().equals("MyPK") == true)
+		{
+			TSEntitiesMyPK ens = new TSEntitiesMyPK(this.getClassID());
+			QueryObject qo = new QueryObject(ens);
 
-		return "err@没有判断的类型Entities_RetrieveLikeKey:" + this.getPKVal();
+			String[] strs = attrsScop.split("[,]", -1);
+
+			qo.addLeftBracket();
+			for (String str : strs)
+			{
+				if (DataType.IsNullOrEmpty(str) == true || str.equals("MyPK"))
+				{
+					continue;
+				}
+				qo.AddWhere(str, " LIKE ", "'%" + searchKey + "%'");
+				qo.addOr();
+			}
+			qo.AddWhere(" 1=2 ");
+			qo.addRightBracket();
+
+			if (DataType.IsNullOrEmpty(condAttr) == false)
+			{
+				qo.addAnd();
+				qo.AddWhere(condAttr, "=", condVal);
+			}
+			if (DataType.IsNullOrEmpty(orderBy) == false)
+			{
+				qo.addOrderBy(orderBy);
+			}
+			qo.DoQuery();
+			return ens.ToJson("dt");
+		}
+		if (this.getPK().equals("OID") == true)
+		{
+			TSEntitiesOID ens = new TSEntitiesOID(this.getClassID());
+			QueryObject qo = new QueryObject(ens);
+
+			String[] strs = attrsScop.split("[,]", -1);
+
+			qo.addLeftBracket();
+			for (String str : strs)
+			{
+				if (DataType.IsNullOrEmpty(str) == true)
+				{
+					continue;
+				}
+				qo.AddWhere(str, " LIKE ", "'%" + searchKey + "%'");
+				qo.addOr();
+			}
+			qo.AddWhere(" 1=2 ");
+			qo.addRightBracket();
+
+			if (DataType.IsNullOrEmpty(condAttr) == false)
+			{
+				qo.addAnd();
+				qo.AddWhere(condAttr, "=", condVal);
+			}
+			if (DataType.IsNullOrEmpty(orderBy) == false)
+			{
+				qo.addOrderBy(orderBy);
+			}
+			qo.DoQuery();
+			return ens.ToJson("dt");
+		}
+		return "err@没有判断的类型Entities_RetrieveLikeKey:" + this.getPK();
 	}
 
 	/**
 	 执行删除
-
 	 @return
 	*/
 	public final String Entity_Delete() throws Exception {

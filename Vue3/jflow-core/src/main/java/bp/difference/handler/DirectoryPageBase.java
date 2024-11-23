@@ -746,7 +746,7 @@ public abstract class DirectoryPageBase {
 		if (str == null || str.equals("") || str.equals("null"))
 			return 0;
 
-		return Integer.parseInt(str);
+		return Long.parseLong(str);
 	}
 	public void setWorkID(long value){
 		_workID = value;

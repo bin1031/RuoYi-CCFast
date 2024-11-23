@@ -27,34 +27,58 @@ public class ExecEvent
 
 	public static String DoFrm(MapData md, String eventType, Entity en, String atParas) throws Exception {
 
+		String msg = "";
 			///#region 首先执行通用的事件重载方法.
 		if (EventListFrm.FrmLoadBefore.equals(eventType) == true)
 		{
-			OverrideFile.FrmEvent_LoadBefore(md.getNo(), en);
+			msg=OverrideFile.FrmEvent_LoadBefore(md.getNo(), en);
 		}
 
 		//装载之后.
 		if (EventListFrm.FrmLoadAfter.equals(eventType) == true)
 		{
-			OverrideFile.FrmEvent_FrmLoadAfter(md.getNo(), en);
+			msg=OverrideFile.FrmEvent_FrmLoadAfter(md.getNo(), en);
 		}
 
 		/**保存之前.
 		*/
 		if (EventListFrm.SaveBefore.equals(eventType) == true)
 		{
-			OverrideFile.FrmEvent_SaveBefore(md.getNo(), en);
+			msg=OverrideFile.FrmEvent_SaveBefore(md.getNo(), en);
 		}
 
 		//保存之后.
 		if (EventListFrm.SaveAfter.equals(eventType) == true)
 		{
-			OverrideFile.FrmEvent_SaveAfter(md.getNo(), en);
+			msg=OverrideFile.FrmEvent_SaveAfter(md.getNo(), en);
 		}
+		//启动审核.
+		if (EventListFrm.CheckStart.equals(eventType) == true)
+			msg=OverrideFile.FrmBill_CheckStart(md.getNo(), en);
 
-			///#endregion 首先执行通用的事件重载方法.
+		//审核完成之后.
+		if (EventListFrm.CheckOver.equals(eventType) == true)
+			msg=OverrideFile.FrmBill_CheckOver(md.getNo(), en);
 
-		String str = md.getFrmEvents().DoEventNode(eventType, en);
+		//单据回滚.
+		if (EventListFrm.Reback.equals(eventType) == true)
+			msg = OverrideFile.FrmBill_Reback(md.getNo(), en);
+
+		//撤销发送
+		if (EventListFrm.UnSend.equals(eventType) == true)
+			msg=OverrideFile.FrmBill_UnSend(md.getNo(), en);
+
+		//归档前
+		if (EventListFrm.OverBefore.equals(eventType) == true)
+			msg=OverrideFile.FrmBill_OverBefore(md.getNo(), en);
+
+		//归档后
+		if (EventListFrm.OverAfter.equals(eventType) == true)
+			msg=OverrideFile.FrmBill_OverAfter(md.getNo(), en);
+		///#endregion 首先执行通用的事件重载方法.
+		if (msg == null)
+			msg = "";
+		String str = md.getFrmEvents().DoEventNode(eventType, en)+msg;
 
 		String mystrs = null;
 		if (md.getHisFEB() != null)
@@ -348,7 +372,8 @@ public class ExecEvent
 		//执行的参数.
 		bp.wf.CCBill_FlowEvent.DoFlow(doType, wn, atPara);
 
-
+		//执行:全局的重写的方法事件.
+		String mymsg1 = bp.wf.OverrideEvent.DoIt(doType, wn, atPara, null, 0, null, null);
 			///#region 写入消息之前,删除消息,不让其在提醒.
 		if (bp.wf.Glo.isEnableSysMessage() == true)
 		{
