@@ -1,0 +1,1 @@
+import{q as s}from"./entry/index-Co02YvdY-1732759190516.js";import"./vue-Gs2A-FTJ.js";import"./antd-CjGRpSY6.js";function l(t){if(typeof t!="string")return null;const{loadComponent:o}=s(),e=t.split("?")[0],n=e.lastIndexOf("/");return e.substring(n+1).endsWith(".vue")?o(t):null}export{l as default};

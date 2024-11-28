@@ -1,1 +1,0 @@
-import e from"./Comm-CcXl1-9B.js";import{d as o,l as t}from"./vue-DVVmW_Fd.js";const n=o({name:"UniversalOptions",setup(){return()=>t(e)}}),m=Object.freeze(Object.defineProperty({__proto__:null,default:n},Symbol.toStringTag,{value:"Module"}));export{m as _};
