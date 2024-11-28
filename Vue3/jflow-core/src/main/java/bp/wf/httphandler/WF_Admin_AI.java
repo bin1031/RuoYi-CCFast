@@ -280,6 +280,7 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
 
     public String AiFrm_GenerAttrs() throws Exception {
         String words = this.GetRequestVal("Words");
+        words = java.net.URLEncoder.encode(words);
         DataTable dt = AiFrm_GenerAttrsExt(this.getFrmID(), words);
         dt.TableName = "Attrs";
         String json = bp.tools.Json.ToJson(dt);
@@ -619,7 +620,7 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
             throw new RuntimeException("err@AI没有返回表单结果，请换一个提示词.");
         }
 
-        return bp.tools.Json.ToDataTable(json);
+        return convert(dt, jsonArray);
     }
     public final String AiFrm_SaveAttrs() throws Exception {
         String frmID = this.GetRequestVal("FrmID"); //所有的字段.
@@ -634,7 +635,7 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
     }
 
     public final String AiFrm_SaveAttrsExt(String frmID, String selectedAttrs, String json, String frmType) throws Exception {
-        String[] selectedAttrsArray = selectedAttrs.split("[,]", -1);
+        String[] selectedAttrsArray = selectedAttrs.split(",");
         if (DataType.IsNullOrEmpty(frmType) == true)
         {
             frmType = "FrmAttr";
@@ -648,7 +649,7 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
         for (DataRow dr : dtAttrs.Rows)
         {
             String no = dr.getValue(0).toString();
-            if (!selectedAttrsArray.toString().contains(no))
+            if (!selectedAttrs.contains(no))
             {
                 continue;
             }
@@ -1142,12 +1143,13 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
 //C# TO JAVA CONVERTER TASK: There is no preprocessor in Java:
         ///#region 设置流程.
         //DataTable dt = bp.wf.httphandler.WF_Admin_AI_Client.AIFlow_GenerFlow_ByWords(flowWords, "", true, true);
+        flowWords = java.net.URLEncoder.encode(flowWords);
         DataTable dt = bp.wf.httphandler.WF_Admin_AI_Client.AIFlow_GenerFlow_ByWords(flowWords, "");
 
         String flowName = "我的AI流程";
         if (dt.Rows.size() > 1)
         {
-            flowName = dt.Rows.get(0).getValue(4).toString();
+            flowName = dt.Rows.get(0).getValue("flowName").toString();
         }
 
         //创建流程.
@@ -1164,10 +1166,10 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
         for (int i = 0; i < dt.Rows.size(); i++)
         {
             DataRow dr = dt.Rows.get(i);
-            String nodeNo = dr.getValue(0).toString(); //编号序号.
-            String name = dr.getValue(1).toString(); //节点名称.
-            String stationName = dr.getValue(2).toString(); //岗位名称.
-            String desc = dr.getValue(3).toString(); //备注.
+            String nodeNo = dr.getValue("nodeNo").toString(); //编号序号.
+            String name = dr.getValue("nodeName").toString(); //节点名称.
+            String stationName = dr.getValue("nodeRole").toString(); //岗位名称.
+            String desc = dr.getValue("nodeDesc").toString(); //备注.
             if (i == 0)
             {
                 Node nd1 = new Node(nodeIDStart);
@@ -1207,10 +1209,8 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
                 nd.Update();
             }
         }
-//C# TO JAVA CONVERTER TASK: There is no preprocessor in Java:
         ///#endregion 设置流程.
 
-//C# TO JAVA CONVERTER TASK: There is no preprocessor in Java:
         ///#region 设置表单.
         //设置表单.
         String frmID = "ND" + nodeIDStart;
@@ -1227,7 +1227,6 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
         //保存数据到临时变量.
         WebUser.TempValSaveByKey("FrmAttr" + this.getFrmID(), bp.tools.Json.ToJson(mydt));
         this.AiFrm_SaveAttrs(); //保存到表单.
-//C# TO JAVA CONVERTER TASK: There is no preprocessor in Java:
         ///#endregion 设置表单.
         return fl.getNo();
     }
@@ -2252,8 +2251,8 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
 
      @param jsonArray
      @return
-     *//*
-    private DataTable convert(JArray jsonArray)
+     */
+    private DataTable convert(JSONArray jsonArray)
     {
         DataTable columnsdt = new DataTable();
         columnsdt.Columns.Add("No");
@@ -2270,12 +2269,12 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
     }
 
 
-    *//**
+    /**
      将json字段转换为dt
 
      @param jsonArray
      @return
-     *//*
+     */
     private DataTable convert(DataTable dt, JSONArray jsonArray)
     {
         for (int i =0;i<jsonArray.size();i++)
@@ -2314,9 +2313,10 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
                     datatypeInt = DataType.AppString;
                     if (lengthArray.length == 1)
                     {
-                        OutObject<Integer> tempOut_maxLen = new OutObject<Integer>();
-                        tangible.TryParseHelper.tryParseInt(lengthArray[0], tempOut_maxLen);
-                        maxLen = tempOut_maxLen.outArgValue;
+                        //int.TryParse(lengthArray[0], out maxLen);
+                        if(!StringUtils.isEmpty(lengthArray[0]) ){
+                            maxLen = Integer.parseInt(lengthArray[0]);
+                        }
                     }
                     break;
                 case "DATE":
@@ -2339,12 +2339,14 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
                     if (lengthArray.length == 2)
                     {
                         //金额类型10,2，表示2为小数
-                        tangible.OutObject<Integer> tempOut_maxLen2 = new tangible.OutObject<Integer>();
-                        tangible.TryParseHelper.tryParseInt(lengthArray[0], tempOut_maxLen2);
-                        maxLen = tempOut_maxLen2.outArgValue;
-                        tangible.OutObject<Integer> tempOut_minLen = new tangible.OutObject<Integer>();
-                        tangible.TryParseHelper.tryParseInt(lengthArray[1], tempOut_minLen);
-                        minLen = tempOut_minLen.outArgValue;
+                        if(!StringUtils.isEmpty(lengthArray[0]) ){
+                            maxLen = Integer.parseInt(lengthArray[0]);
+                        }
+                        if(!StringUtils.isEmpty(lengthArray[1]) ){
+                            minLen = Integer.parseInt(lengthArray[1]);
+                        }
+//                        int.TryParse(lengthArray[0], out maxLen);
+//                        int.TryParse(lengthArray[1], out minLen);
                     }
                     break;
                 case "FLOAT":
@@ -2356,8 +2358,8 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
                     if (enumval != null)
                     {
                         String str = enumval.toString();
-                        String[] array = str.split(java.util.regex.Pattern.quote(","), -1);
-                        note = array.Join("|");
+                        String[] array = str.split(",");
+                        note = String.join("|",array);
                     }
                     break;
                 default:
@@ -2366,13 +2368,13 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
 
             DataRow dr = dt.NewRow();
             //  string no = name + "*" + cnname + "*" + datatypeInt + "*0*" + maxLen + "*" + note;
-            dr.set("No", DBAccess.GenerGUID()); // no;
-            dr.set("Name", cnname);
-            dr.set("KeyOfEn", name);
-            dr.set("DataType", datatypeInt);
-            dr.set("MinLen", minLen);
-            dr.set("MaxLen", maxLen);
-            dr.set("Note", note);
+            dr.setValue("No", DBAccess.GenerGUID()); // no;
+            dr.setValue("Name", cnname);
+            dr.setValue("KeyOfEn", name);
+            dr.setValue("DataType", datatypeInt);
+            dr.setValue("MinLen", minLen);
+            dr.setValue("MaxLen", maxLen);
+            dr.setValue("Note", note);
 
             String typeStr = "文本";
             if (datatypeInt == 1)
@@ -2417,8 +2419,5 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
         }
 
         return dt;
-    }*/
-
-
-
+    }
 }

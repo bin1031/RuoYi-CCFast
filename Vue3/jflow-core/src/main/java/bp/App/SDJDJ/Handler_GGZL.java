@@ -210,14 +210,14 @@ public class Handler_GGZL {
    private static String empt(JSONObject jsonObject, String key, boolean isint){
         if(jsonObject.containsKey(key)){
             if(jsonObject.getString(key).equals("")){
-             return "无";
+             return " ";
             }
             return jsonObject.getString(key);
         }else{
             if(isint){
                 return "0";
             }else{
-                return "无";
+                return " ";
             }
         }
    }

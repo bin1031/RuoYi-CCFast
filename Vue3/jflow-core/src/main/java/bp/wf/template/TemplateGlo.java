@@ -1371,6 +1371,7 @@ public class TemplateGlo
 
 							switch (dc.ColumnName.toLowerCase())
 							{
+								case "refpkval":
 								case "fk_node":
 									if (val.equals("0") == false)
 									{

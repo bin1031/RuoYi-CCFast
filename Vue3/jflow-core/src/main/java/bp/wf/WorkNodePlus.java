@@ -1,6 +1,5 @@
 package bp.wf;
 
-import bp.difference.StringHelper;
 import bp.en.*;
 import bp.da.*;
 import bp.port.*;
@@ -13,8 +12,6 @@ import bp.difference.*;
 import net.sf.json.JSONObject;
 
 import java.util.*;
-import java.time.*;
-import java.util.stream.Collectors;
 
 /**
  WorkNode的附加类: 2020年06月09号
@@ -806,7 +803,7 @@ public class WorkNodePlus
 				for (FrmAttachmentDB frmAttachmentDB : attachmentDBs.ToJavaList())
 				{
 					dtlAth += "{";
-					dtlAth += "\"fileFullName\":\"" + frmAttachmentDB.getFileFullName() + "\",";
+					dtlAth += "\"fileFullName\":\"" + Encodes.urlEncode(frmAttachmentDB.getFileFullName()) + "\",";
 					dtlAth += "\"fileName\":\"" + frmAttachmentDB.getFileName() + "\",";
 					dtlAth += "\"sort\":\"" + frmAttachmentDB.getSort() + "\",";
 					dtlAth += "\"fileExts\":\"" + frmAttachmentDB.getFileExts() + "\",";
@@ -866,7 +863,7 @@ public class WorkNodePlus
 			for (FrmAttachmentDB db : dbs.ToJavaList())
 			{
 				athdb += "{";
-				athdb += "\"fileFullName\":\"" + db.getFileFullName() + "\",";
+				athdb += "\"fileFullName\":\"" + Encodes.urlEncode(db.getFileFullName()) + "\",";
 				athdb += "\"fileName\":\"" + db.getFileName() + "\",";
 				athdb += "\"sort\":\"" + db.getSort() + "\",";
 				athdb += "\"fileExts\":\"" + db.getFileExts() + "\",";

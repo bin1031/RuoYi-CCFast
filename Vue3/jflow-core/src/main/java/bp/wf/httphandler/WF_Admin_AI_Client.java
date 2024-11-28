@@ -24,8 +24,6 @@ import java.util.concurrent.atomic.AtomicReference;
  */
 public class WF_Admin_AI_Client {
     //#region 公共变量.
-    //BPM服务器地址.
-    public static String BPMHost_Local = bp.difference.SystemConfig.getAppSettings().get("HostURLAI").toString();
     //public static string BPMHost = "http://shengchan.ccflow.org";
     public static String BPMHost = "http://101.43.32.218:8616";
     // + "/WF/API";
@@ -81,10 +79,7 @@ public class WF_Admin_AI_Client {
     {
         String subPath = "/copilot/cmd";
         webPath = BPMHost + subPath;
-        if (localMode && !StringUtils.isEmpty(BPMHost_Local))
-        {
-            webPath = BPMHost_Local + subPath;
-        }
+
         String debugCmd = debugMode ? "&debug=1" : "";
         String postData = HttpClientUtil.doPost(webPath + "?token=xxx&Words=" + words + "&names=" + names + debugCmd, null,null,"");
         return postData;
@@ -114,10 +109,6 @@ public class WF_Admin_AI_Client {
     public static String AIFrm_GenerCode(String words, String ddl, String codefomat, boolean debugMode, boolean localMode) throws Exception {
         String subPath = "/generate/code";
         webPath = BPMHost + subPath;
-        if (localMode && !StringUtils.isEmpty(BPMHost_Local))
-        {
-            webPath = BPMHost_Local + subPath;
-        }
 
         String debugCmd = debugMode ? "&debug=1" : "";
         //如果debug=1，则AIHost不调用大模型，直接返回一个预置的json。用于调试json格式目的，如果调试业务请debug=0
@@ -145,10 +136,6 @@ public class WF_Admin_AI_Client {
     public static String AIFrm_GenerCode_0(String words, String ddl, String codefomat, boolean debugMode, boolean localMode) throws Exception {
         String subPath = "/generate/code";
         webPath = BPMHost + subPath;
-        if (localMode && !StringUtils.isEmpty(BPMHost_Local))
-        {
-            webPath = BPMHost_Local + subPath;
-        }
 
         //String postData = HttpClientUtil.doPost(webPath + "?token=xxx", json, "POST",true);
         String debugCmd = debugMode ? "&debug=1" : "";
@@ -177,10 +164,6 @@ public class WF_Admin_AI_Client {
     public static String AIFrm_GenerFX(String frmID, String words, boolean debugMode, boolean localMode) throws Exception {
         String subPath = "/find/rules";
         webPath = BPMHost + subPath;
-        if (localMode && !StringUtils.isEmpty(BPMHost_Local))
-        {
-            webPath = BPMHost_Local + subPath;
-        }
 
         //String postData = HttpClientUtil.doPost(webPath + "?token=xxx", json, "POST",true);
         String debugCmd = debugMode ? "&debug=1" : "";
@@ -215,10 +198,6 @@ public class WF_Admin_AI_Client {
     public static String AIFrm_GenerAttrs_ByWords(String frmID, String words, String names, boolean debugMode, boolean localMode) throws Exception {
         String subPath = "/generate/attrs";
         webPath = BPMHost + subPath;
-        if (localMode && !StringUtils.isEmpty(BPMHost_Local))
-        {
-            webPath = BPMHost_Local + subPath;
-        }
 
         //String postData = HttpClientUtil.doPost(webPath + "?token=xxx", json, "POST",true);
         String debugCmd = debugMode ? "&debug=1" : "";
@@ -248,10 +227,6 @@ public class WF_Admin_AI_Client {
     public static String AIFrm_GenerDetails_ByWord(String words, String names, boolean debugMode, boolean localMode) throws Exception {
         String subPath = "/generate/details";
         webPath = BPMHost + subPath;
-        if (localMode && !StringUtils.isEmpty(BPMHost_Local))
-        {
-            webPath = BPMHost_Local + subPath;
-        }
 
         //String postData = HttpClientUtil.doPost(webPath + "?token=xxx", json, "POST",true);
         String debugCmd = debugMode ? "&debug=1" : "";
@@ -290,12 +265,10 @@ public class WF_Admin_AI_Client {
     public static DataTable AIFlow_GenerFlow_ByWords(String words, String existnodes, boolean debugMode, boolean localMode) throws Exception {
         String subPath = "/generate/nodes";
         webPath = BPMHost + subPath;
-        if (localMode && !StringUtils.isEmpty(BPMHost_Local))
-        {
-            webPath = BPMHost_Local + subPath;
-        }
 
         words = words.trim();
+        words = words.replaceAll("：",":");
+        words = words.replaceAll("，",",");
         //String postData = HttpClientUtil.doPost(webPath + "?token=xxx", json, "POST",true);
         String debugCmd = debugMode ? "&debug=1" : "";
         //如果debug=1，则AIHost不调用大模型，直接返回一个预置的json。用于调试json格式目的，如果调试业务请debug=0
@@ -369,10 +342,6 @@ public class WF_Admin_AI_Client {
     public static String AIFlow_GenerApp_ByWords(String words, String existmenus, boolean debugMode, boolean localMode) throws Exception {
         String subPath = "/generate/menus";
         webPath = BPMHost + subPath;
-        if (localMode && !StringUtils.isEmpty(BPMHost_Local))
-        {
-            webPath = BPMHost_Local + subPath;
-        }
 
         words = words.trim();
         //String postData = HttpClientUtil.doPost(webPath + "?token=xxx", json, "POST",true);
@@ -579,10 +548,6 @@ public class WF_Admin_AI_Client {
     public static String AIFrm_MatchIcons_ByWords(String words, boolean debugMode, boolean localMode) throws Exception {
         String subPath = "/match/icons";
         webPath = BPMHost + subPath;
-        if (localMode && !StringUtils.isEmpty(BPMHost_Local))
-        {
-            webPath = BPMHost_Local + subPath;
-        }
 
         //String postData = HttpClientUtil.doPost(webPath + "?token=xxx", json, "POST",true);
         String debugCmd = debugMode ? "&debug=1" : "";
@@ -611,10 +576,6 @@ public class WF_Admin_AI_Client {
     public static String AiFrm_GenerTestDB_ByWords(String words, boolean debugMode, boolean localMode) throws Exception {
         String subPath = "/generate/testdata";
         webPath = BPMHost + subPath;
-        if (localMode && !StringUtils.isEmpty(BPMHost_Local))
-        {
-            webPath = BPMHost_Local + subPath;
-        }
 
         //String postData = HttpClientUtil.doPost(webPath + "?token=xxx", json, "POST",true);
         String debugCmd = debugMode ? "&debug=1" : "";
@@ -644,10 +605,6 @@ public class WF_Admin_AI_Client {
     public static String AiFrm_GenerWindows_ByWords(String words, boolean debugMode, boolean localMode) throws Exception {
         String subPath = "/generate/chartsql";
         webPath = BPMHost + subPath;
-        if (localMode && !StringUtils.isEmpty(BPMHost_Local))
-        {
-            webPath = BPMHost_Local + subPath;
-        }
 
         //String postData = HttpPostConnect(webPath + "?token=xxx", json, "POST",true);
         String debugCmd = debugMode ? "&debug=1" : "";
@@ -730,4 +687,21 @@ public class WF_Admin_AI_Client {
         return data;
     }*/
 
+//    public static void main(String[] args) {
+//
+//        String words = "我要创建一个请假流程 包括但不限于：填写申请单，部门审批，人力资源审批等节点。";
+////        String words = "我要创建一个请假流程";
+//        words = java.net.URLEncoder.encode(words);
+//
+//                DataTable dt = null;
+//        try {
+//            dt = AIFlow_GenerFlow_ByWords( words, "", true, true);
+//        }
+//        catch ( Exception ex)
+//        {
+//            System.out.println(ex.getMessage());
+//        }
+//
+//        System.out.println(dt==null?"":dt.Rows.toString());
+//    }
 }

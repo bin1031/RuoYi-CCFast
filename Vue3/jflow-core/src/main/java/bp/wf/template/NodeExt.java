@@ -290,6 +290,9 @@ public class NodeExt extends Entity
 		map.SetHelperUrl(NodeAttr.IsYouLiTai, "https://gitee.com/opencc/JFlow/wikis/pages/preview?sort_id=3653664&doc_id=31094");
 		map.AddTBString(NodeAttr.FocusField, null, "焦点字段", true, false, 0, 50, 10, true, "https://gitee.com/opencc/JFlow/wikis/pages/preview?sort_id=3653665&doc_id=31094");
 
+		map.AddBoolean(NodeAttr.WaitIframeMsg, false, "是否等待嵌入式表单消息", true, true, true);
+		map.SetHelperUrl(NodeAttr.WaitIframeMsg, "[适用于嵌入式表单]如果集成的页面需要预处理部分逻辑，那么需要开启此项，等待集成的页面处理完成后，才继续执行工具栏按钮");
+
 		//节点业务类型.
 		// map.AddTBInt("NodeAppType", 0, "节点业务类型", false, false);
 		map.AddTBInt("FWCSta", 0, "节点状态", false, false);

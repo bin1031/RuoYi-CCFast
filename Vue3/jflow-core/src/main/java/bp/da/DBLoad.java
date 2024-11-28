@@ -1,5 +1,7 @@
 package bp.da;
 
+import org.apache.poi.ss.usermodel.*;
+
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -7,8 +9,6 @@ import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
-
-import org.apache.poi.ss.usermodel.*;
 
 /**
  * DBLoad 的摘要说明。
@@ -397,7 +397,9 @@ public class DBLoad
 			}
 			// 循环行Row
 			int row_size = sheet.getPhysicalNumberOfRows();
-			for (int j = 0; j < row_size; j++)
+		    // 循环列Cell
+		    int call_num = 0;
+		    for (int j = 0; j < row_size; j++)
 			{
 				Row row = sheet.getRow(j);
 				if (row == null)
@@ -405,11 +407,10 @@ public class DBLoad
 					continue;
 				}
 
-				// 循环列Cell
-				int call_num = row.getPhysicalNumberOfCells();
 				// title
 				if (0 == j)
 				{
+					call_num = row.getPhysicalNumberOfCells(); //获取标题列数
 					for (int k = 0; k < call_num; k++)
 					{
 						Cell cell = row.getCell(k);
@@ -428,6 +429,7 @@ public class DBLoad
 						Cell cell = row.getCell(k);
 						if (null == cell)
 						{
+							dataRow.setValue(collection.get(k), "");
 							continue;
 						}
 						dataRow.setValue(collection.get(k), getValue(cell));

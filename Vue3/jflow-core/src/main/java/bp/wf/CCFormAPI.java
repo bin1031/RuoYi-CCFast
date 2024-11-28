@@ -1681,11 +1681,9 @@ public class CCFormAPI extends Dev2Interface
 		ddlTable.TableName = "UIBindKey";
 		myds.Tables.add(ddlTable);
 
-			///#endregion 把从表的- 外键表/枚举 加入 DataSet.
+		///#endregion 把从表的- 外键表/枚举 加入 DataSet.
 
-
-			///#region 把主表数据放入.
-
+		///#region 把主表数据放入.
 		//重设默认值.
 		en.ResetDefaultVal(null, null, 0);
 
@@ -1827,7 +1825,6 @@ public class CCFormAPI extends Dev2Interface
 		GEDtl dtlBlank = new GEDtl(dtl.getNo());
 		dtlBlank.ResetDefaultVal(null, null, 0);
 		myds.Tables.add(dtlBlank.ToDataTableField("Blank"));
-
 		return myds;
 	}
 
@@ -1891,10 +1888,13 @@ public class CCFormAPI extends Dev2Interface
 			else
 			{
 				//增加排序.
-				qo.addOrderBy("Idx");
+				qo.addOrderBy("Idx,OID");
 			}
-
-			qo.DoQuery();
+			int pageSize = dtl.GetParaInt("PageSize");
+			if(pageSize == 0)
+				qo.DoQuery();
+			else
+				qo.DoQuery("OID",pageSize,1);
 			//放入一个空白的实体，用与获取默认值.
 			GEDtl dtlBlank = new GEDtl(dtl.getNo());
 			dtlBlank.ResetDefaultVal();
@@ -1928,7 +1928,107 @@ public class CCFormAPI extends Dev2Interface
 		}
 
 	}
-	public static int GetDtlCount(MapDtl dtl, Entity en, String dtlRefPKVal, boolean isReload) throws Exception {
+
+	public static DataTable GetDtlInfoByPage(MapDtl dtl, Entity en, String dtlRefPKVal, int pageIdx,String paras) throws Exception {
+		GEDtls dtls = new GEDtls(dtl.getNo());
+		QueryObject qo = new QueryObject(dtls);
+		switch (dtl.getDtlOpenType())
+		{
+			case ForEmp: // 按人员来控制.
+				qo.AddWhere(GEDtlAttr.RefPK, dtlRefPKVal);
+				qo.addAnd();
+				qo.AddWhere(GEDtlAttr.Rec, WebUser.getNo());
+				break;
+			case ForWorkID: // 按工作ID来控制
+			case ForPWorkID:
+				qo.AddWhere(GEDtlAttr.RefPK, dtlRefPKVal);
+
+				break;
+			case ForFID: // 按工作ID来控制
+				qo.AddWhere(GEDtlAttr.FID, dtlRefPKVal);
+				break;
+			case ForWorkIDAndSpecEmpNo: // 按工作ID来控制
+				qo.AddWhere(GEDtlAttr.RefPK, dtlRefPKVal);
+				qo.addAnd();
+				String attr = dtl.GetParaString("DtlOpenPara");
+				if (DataType.IsNullOrEmpty(attr) == true)
+					throw new Exception("err@当前数据显示规则按照ForWorkIDAndSpecEmpNo计算，但是您没有设置人员账号字段名称,");
+				qo.AddWhere(attr, WebUser.getNo());
+				break;
+			default:
+				qo.AddWhere(GEDtlAttr.RefPK, dtlRefPKVal);
+				break;
+		}
+
+		if(DataType.IsNullOrEmpty(paras)==false){
+			JSONObject object = JSONObject.fromObject(paras);
+			MapAttrs attrs = new MapAttrs(dtl.getNo());
+			String dtSearchKey = object.get("DTSearchKey")==null?"":object.getString("DTSearchKey");
+			String searchKey = object.get("SearchKey")==null?"":object.getString("SearchKey");
+			for(MapAttr attr : attrs.ToJavaList()){
+				if(attr.getUIContralType() == UIContralType.DDL || attr.getLGType() == FieldTypeS.Enum){
+					Object val = object.get(attr.getKeyOfEn());
+					if(val == null || DataType.IsNullOrEmpty(val.toString()))
+						continue;
+					qo.addAnd();
+					qo.AddWhere(attr.getKeyOfEn(), val);
+					continue;
+				}
+				if(DataType.IsNullOrEmpty(dtSearchKey)==false && attr.getKeyOfEn().equals(dtSearchKey)){
+					String dtFrom = object.get("DTFrom")==null?"":object.getString("DTFrom");
+					String dtTo = object.get("DTTo")==null?"":object.getString("DTTo");
+					continue;
+				}
+				//文本
+				if(DataType.IsNullOrEmpty(searchKey)==false){
+					continue;
+				}
+				String val = object.get(attr.getKeyOfEn())==null?"":object.getString(attr.getKeyOfEn());
+				if(DataType.IsNullOrEmpty(val) == false){
+					qo.addAnd();
+					if (SystemConfig.getAppCenterDBVarStr().equals("@") || SystemConfig.getAppCenterDBType( ) == DBType.MySQL || SystemConfig.getAppCenterDBType( ) == DBType.MSSQL)
+					{
+						qo.AddWhere(attr.getKeyOfEn(), " LIKE ", SystemConfig.getAppCenterDBType( ) == DBType.MySQL ? ("CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() +  attr.getKeyOfEn() + ", '%')") : ("'%'+" + SystemConfig.getAppCenterDBVarStr()  + attr.getKeyOfEn() + "+'%'"));
+					}
+					else
+					{
+						qo.AddWhere(attr.getKeyOfEn(), " LIKE ", "'%'||" + SystemConfig.getAppCenterDBVarStr()  + attr.getKeyOfEn() + "|| '%'");
+					}
+					qo.getMyParas().Add(attr.getKeyOfEn(), val, false);
+					continue;
+				}
+			}
+		}
+
+		//条件过滤.
+		String exp = dtl.getFilterSQLExp();
+		if (DataType.IsNullOrEmpty(exp) == false)
+		{
+			exp = bp.wf.Glo.DealExp(exp, en);
+			exp = exp.replace("''", "'");
+
+			if (exp.substring(0, 5).toLowerCase().contains("and") == false)
+			{
+				exp = " AND " + exp;
+			}
+			qo.setSQL(exp);
+		}
+
+		//排序.
+		if (DataType.IsNullOrEmpty(dtl.getOrderBySQLExp()) == false)
+		{
+			qo.addOrderBy(dtl.getOrderBySQLExp());
+		}
+		else
+		{
+			//增加排序.
+			qo.addOrderBy("Idx,OID");
+		}
+
+		qo.DoQuery("OID",dtl.GetParaInt("PageSize"),pageIdx);
+		return dtls.ToDataTableField("dt");
+	}
+	public static int GetDtlCount(MapDtl dtl, Entity en, String dtlRefPKVal, boolean isReload,String paras) throws Exception {
 		QueryObject qo = null;
 		GEDtls dtls = new GEDtls(dtl.getNo());
 		try
@@ -1962,6 +2062,46 @@ public class CCFormAPI extends Dev2Interface
 					break;
 			}
 
+			if(DataType.IsNullOrEmpty(paras)==false){
+				JSONObject object = JSONObject.fromObject(paras);
+				MapAttrs attrs = new MapAttrs(dtl.getNo());
+				String dtSearchKey = object.get("DTSearchKey")==null?"":object.getString("DTSearchKey");
+				String searchKey = object.get("SearchKey")==null?"":object.getString("SearchKey");
+				for(MapAttr attr : attrs.ToJavaList()){
+					if(attr.getUIContralType() == UIContralType.DDL || attr.getLGType() == FieldTypeS.Enum){
+						Object val = object.get(attr.getKeyOfEn());
+						if(val == null || DataType.IsNullOrEmpty(val.toString()))
+							continue;
+						qo.addAnd();
+						qo.AddWhere(attr.getKeyOfEn(), val);
+						continue;
+					}
+					if(DataType.IsNullOrEmpty(dtSearchKey)==false && attr.getKeyOfEn().equals(dtSearchKey)){
+						String dtFrom = object.get("DTFrom")==null?"":object.getString("DTFrom");
+						String dtTo = object.get("DTTo")==null?"":object.getString("DTTo");
+						continue;
+					}
+					//文本
+					if(DataType.IsNullOrEmpty(searchKey)==false){
+						continue;
+					}
+					String val = object.get(attr.getKeyOfEn())==null?"":object.getString(attr.getKeyOfEn());
+					if(DataType.IsNullOrEmpty(val) == false){
+						qo.addAnd();
+						if (SystemConfig.getAppCenterDBVarStr().equals("@") || SystemConfig.getAppCenterDBType( ) == DBType.MySQL || SystemConfig.getAppCenterDBType( ) == DBType.MSSQL)
+						{
+							qo.AddWhere(attr.getKeyOfEn(), " LIKE ", SystemConfig.getAppCenterDBType( ) == DBType.MySQL ? ("CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() +  attr.getKeyOfEn() + ", '%')") : ("'%'+" + SystemConfig.getAppCenterDBVarStr()  + attr.getKeyOfEn() + "+'%'"));
+						}
+						else
+						{
+							qo.AddWhere(attr.getKeyOfEn(), " LIKE ", "'%'||" + SystemConfig.getAppCenterDBVarStr()  + attr.getKeyOfEn() + "|| '%'");
+						}
+						qo.getMyParas().Add(attr.getKeyOfEn(), val, false);
+						continue;
+					}
+				}
+			}
+
 			//条件过滤.
 			String exp = dtl.getFilterSQLExp();
 			if (DataType.IsNullOrEmpty(exp) == false)
@@ -1989,7 +2129,7 @@ public class CCFormAPI extends Dev2Interface
 			Cache.getSQL_Cache().remove(dtl.getNo());
 			if (isReload == false)
 			{
-				return GetDtlCount(dtl, en, dtlRefPKVal, true);
+				return GetDtlCount(dtl, en, dtlRefPKVal, true,paras);
 			}
 			else
 			{

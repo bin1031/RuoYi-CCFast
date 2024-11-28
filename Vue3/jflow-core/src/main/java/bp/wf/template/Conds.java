@@ -48,15 +48,13 @@ public class Conds extends Entities
 			}
 
 			//给条件赋值.
-			if (en != null)
+			for (Cond cd : this.ToJavaList())
 			{
-				for (Cond cd : this.ToJavaList())
-				{
-					cd.setWorkID(en.getOID());
-					cd.en = en;
-					cd.setWebUser(webUser);
-					cd.setNode(nd);
-				}
+				cd.setWorkID(en.getOID());
+				cd.en = en;
+				cd.setWebUser(webUser);
+				cd.setNode(nd);
+				cd.setNodeID(nd.getNodeID());
 			}
 
 
@@ -64,7 +62,7 @@ public class Conds extends Entities
 			//如果只有一个条件,就直接范围该条件的执行结果.
 			if (this.size() == 1)
 			{
-				Cond cond = this.get(0) instanceof Cond ? (Cond)this.get(0) : null;
+				Cond cond = (Cond)this.get(0);
 				return cond.isPassed();
 			}
 

@@ -58,12 +58,6 @@ public class ccbpmServices extends Method
 		AutoRun_WhoExeIt myen = new AutoRun_WhoExeIt();
 		myen.Do();
 
-		//扫描触发式自动发起流程表.
-		//自动发起流程.
-		AutoRunWF_Task wf_task = new AutoRunWF_Task();
-		wf_task.Do();
-
-
 		//扫描消息表,想外发送消息.
 		DoSendMsg();
 

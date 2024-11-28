@@ -2984,6 +2984,11 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 
 			///#region 安全性校验. SID 模式.
 		String token = this.GetRequestVal("Token");
+		String enName = this.GetRequestVal("EnName");
+		String pkval = this.GetRequestVal("PKVal");
+		String sortNo = this.GetRequestVal("SortNo");
+
+
 		if (DataType.IsNullOrEmpty(token) == false)
 		{
 			Dev2Interface.Port_LoginByToken(token);
@@ -3096,14 +3101,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		//流程查询小页面.
 		if (this.getDoWhat().equals(DoWhatList.FlowSearchSmall) == true)
 		{
-			if (this.getFlowNo() == null)
-			{
-				return "url@./RptSearch/Default.htm";
-			}
-			else
-			{
-				return "url@./Comm/Search.htm?EnsName=ND" + Integer.parseInt(this.getFlowNo()) + "Rpt" + paras;
-			}
+			return "url@./Comm/Search.htm";
 		}
 
 
@@ -3216,15 +3214,30 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 				return "url@Watchdog.htm?" + paras.substring(1);
 		}
 
-		//流程设计器
+		//流程树
 		if (this.getDoWhat().equals(DoWhatList.Flows) == true)
 		{
 			return "url@Portal/FlowTree.htm?Token=" + token + "&UserNo=" + WebUser.getNo();
 		}
-		//表单设计器
+		//表单树
 		if (this.getDoWhat().equals(DoWhatList.Frms) == true)
 		{
 			return "url@Portal/FrmTree.htm?Token=" + token + "&UserNo=" + WebUser.getNo();
+		}
+		//组织树
+		if (this.getDoWhat().equals(DoWhatList.Orgs) == true)
+		{
+			return "url@GPM/Organization.htm?Token="+token + "&UserNo=" + WebUser.getNo();
+		}
+		//流程设计器
+		if (this.getDoWhat().equals(DoWhatList.FlowDesign) == true || this.getDoWhat().equals(DoWhatList.FlowDesigner) == true)
+		{
+			return "url@/WF/Admin/CCBPMDesigner/Designer.htm?Token="+token + "&UserNo=" + WebUser.getNo() +"&FlowNo="+this.getFlowNo();
+		}
+		//表单设计器
+		if (this.getDoWhat().equals(DoWhatList.FrmDesign) == true ||this.getDoWhat().equals(DoWhatList.FrmDesigner) == true)
+		{
+			return "url@/WF/Admin/FoolFormDesigner/Designer.htm?Token="+token + "&UserNo=" + WebUser.getNo()+"&FK_MapData="+this.getFrmID()+"&FrmID=" + this.getFrmID();
 		}
 
 		//请求在途.
@@ -3305,6 +3318,14 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		//我的设置
 		if (this.getDoWhat().equals(DoWhatList.MySetting) == true)
 			return "url@./Comm/RefFunc/En.htm?EnName=BP.Port.Emp&No=" + WebUser.getNo() + "&Token=" + token;
+
+		//实体组件
+		if (this.getDoWhat().equals(DoWhatList.En) == true)
+			return "url@./Comm/RefFunc/En.htm?EnName="+ enName +"&PKVal=" + pkval+"&No=" + WebUser.getNo() + "&Token=" + token;
+
+		//新建组件 GPN
+		if (this.getDoWhat().equals(DoWhatList.GPN) == true)
+			return "url@/WF/Comm/UIEntity/GroupPageNew.htm?EnName="+ enName +"&SortNo=" + sortNo +"&No=" + WebUser.getNo() + "&Token=" + token;
 
 		//我的关注
 		if (this.getDoWhat().equals(DoWhatList.MyFocus) == true)

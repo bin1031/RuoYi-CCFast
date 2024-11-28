@@ -32,13 +32,13 @@ import javax.imageio.stream.ImageInputStream;
 import javax.servlet.http.HttpServletRequest;
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.math.BigDecimal;
 import java.net.URLEncoder;
 import java.nio.channels.FileChannel;
 import java.text.SimpleDateFormat;
 import java.util.*;
 import java.io.*;
 import java.nio.file.*;
-import java.time.*;
 import java.util.List;
 
 /**
@@ -54,6 +54,65 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         ArrayList<String> arrayList = new ArrayList<>();
         arrayList.add(this.GetRequestVal("name"));
         return bp.sys.CCFormAPI.GenerDataTypeByCHName(arrayList);
+    }
+
+    public String FrmGL_InitData() throws Exception {
+        if (bp.da.DataType.IsNullOrEmpty(this.getFrmID()) || bp.da.DataType.IsNullOrEmpty(this.getRefNo())) {
+            return "err@参数不能为空";
+        }
+        String pk = this.getFrmID() + "_" + this.getRefNo() + "_FieldPopShowDtl";
+        MapExt me = new MapExt(pk);
+        String sql = me.getDoc();
+        if (bp.da.DataType.IsNullOrEmpty(sql)) {
+            return "err@请先配置数据源sql";
+
+        }
+        GEEntity en = new GEEntity(this.getFrmID(), this.getPKVal());
+
+        sql= Glo.DealSQLExp(sql,en,null);
+
+        DataTable dt = DBAccess.RunSQLReturnTable(sql);
+        dt.TableName = "Data";
+        DataTable dtAttrs = new DataTable("Attrs");
+        dtAttrs.Columns.Add("Key", String.class);
+        dtAttrs.Columns.Add("Name", String.class);
+        dtAttrs.Columns.Add("IsShow", boolean.class);
+        dtAttrs.Columns.Add("DataType", int.class);
+        for (DataColumn dc : dt.Columns) {
+             DataRow dataRow = dtAttrs.NewRow();
+             dataRow.setValue("Key", dc.ColumnName);
+            dataRow.setValue("Name", dc.ColumnName);
+            dataRow.setValue("IsShow", true);
+           Object dataType = dc.DataType;
+        if (dataType == String.class)
+        {
+            dataRow.setValue("DataType", DataType.AppString);
+        }
+        else if (dataType == Integer.class)
+        {
+            dataRow.setValue("DataType", DataType.AppInt);
+        }
+        else if (dataType==boolean.class) {
+            dataRow.setValue("DataType", DataType.AppBoolean);
+        }
+        else if (dataType==double.class) {
+            dataRow.setValue("DataType", DataType.AppDouble);
+        }
+        else if (dataType== BigDecimal.class) {
+            dataRow.setValue("DataType", DataType.AppDouble);
+        }
+        else
+        {
+            dataRow.setValue("DataType", DataType.AppString);
+        }
+
+        dtAttrs.Rows.add(dataRow);
+    }
+        DataSet ds = new DataSet();
+        ds.Tables.add(dt);
+        ds.Tables.add(dtAttrs);
+
+        return Json.ToJson(ds);
     }
 
     /**
@@ -662,13 +721,13 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                     }
                 }
 
-                if (md.getHisFrmType() == FrmType.VSTOForExcel || md.getHisFrmType() == FrmType.ExcelFrm) {
-                    if (this.GetRequestValBoolen("Readonly") == true || this.GetRequestValBoolen("IsEdit") == false) {
-                        return "url@FrmVSTO.htm?1=2" + paras;
-                    } else {
-                        return "url@FrmVSTO.htm?1=2" + paras;
-                    }
-                }
+//                if (md.getHisFrmType() == FrmType.VSTOForExcel || md.getHisFrmType() == FrmType.ExcelFrm) {
+//                    if (this.GetRequestValBoolen("Readonly") == true || this.GetRequestValBoolen("IsEdit") == false) {
+//                        return "url@FrmVSTO.htm?1=2" + paras;
+//                    } else {
+//                        return "url@FrmVSTO.htm?1=2" + paras;
+//                    }
+//                }
 
                 if (IsMobile == true) {
                     return "url@../FrmView.htm?1=2" + paras;
@@ -710,7 +769,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             }
         }
 
-        if (md.getHisFrmType() == FrmType.FoolForm) {
+        if (md.getHisFrmType() == FrmType.FoolForm ||md.getHisFrmType() == FrmType.VSTOForExcel ) {
             if (IsMobile == true) {
                 return "url@../FrmView.htm?1=2" + paras;
             }
@@ -730,13 +789,13 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             }
         }
 
-        if (md.getHisFrmType() == FrmType.VSTOForExcel || md.getHisFrmType() == FrmType.ExcelFrm) {
-            if ((fn != null && fn.getFrmSln() == FrmSln.Readonly) || this.GetRequestValBoolen("Readonly") == true) {
-                return "url@FrmVSTO.htm?1=2" + paras;
-            } else {
-                return "url@FrmVSTO.htm?1=2" + paras;
-            }
-        }
+//        if (md.getHisFrmType() == FrmType.VSTOForExcel || md.getHisFrmType() == FrmType.ExcelFrm) {
+//            if ((fn != null && fn.getFrmSln() == FrmSln.Readonly) || this.GetRequestValBoolen("Readonly") == true) {
+//                return "url@FrmVSTO.htm?1=2" + paras;
+//            } else {
+//                return "url@FrmVSTO.htm?1=2" + paras;
+//            }
+//        }
 
         if (IsMobile == true) {
             return "url@../FrmView.htm?1=2" + paras;
@@ -786,7 +845,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         int zoomW = this.GetRequestValInt("zoomW");
         int zoomH = this.GetRequestValInt("zoomH");
         String myName = "";
-        String fk_mapData = this.getFK_MapData();
+        String fk_mapData = this.getFrmID();
         if (fk_mapData.contains("ND") == true)
             myName = CtrlID + "_" + this.getRefPKVal();
         else
@@ -801,11 +860,11 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 
         // 如果路径不存在就创建,否则拷贝文件报异常
         File sPath = new File(saveToPath);
-        File uPath = new File(fileUPloadPath);
-        if (!sPath.isDirectory()) {
+        if (!sPath.exists()) {
             sPath.mkdirs();
         }
-        if (!uPath.isDirectory()) {
+        File uPath = new File(fileUPloadPath);
+        if (!uPath.exists()) {
             uPath.mkdirs();
         }
 
@@ -831,15 +890,29 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         try {
             copyFileUsingFileChannels(sFile, uFile);
         } catch (IOException e) {
-            // TODO Auto-generated catch block
             e.printStackTrace();
+            return "err@复制文件出现异常，保存地址[" + saveToPath + "],上传地址[" + fileUPloadPath + "]";
         }
         // 获取文件大小;
         long fileSize = uFile.length();
         if (fileSize > 0) {
             return "{\"SourceImage\":\"" + webPath + "\"}";
         }
-        return "@err没有选择文件";
+        //更新数据表
+        FrmImgAthDB imgAthDB = new FrmImgAthDB();
+        imgAthDB.setMyPK(myName);
+        imgAthDB.setFrmID(this.getFrmID());
+        imgAthDB.setFKFrmImgAth(CtrlID);
+        imgAthDB.setRefPKVal(this.getRefPKVal());
+        imgAthDB.setFileFullName(webPath);
+        imgAthDB.setFileName(myName + ".png");
+        imgAthDB.setFileExts("png");
+        imgAthDB.setFileSize(fileSize);
+        imgAthDB.setRDT(DataType.getCurrentDateTime());
+        imgAthDB.setRec(WebUser.getNo());
+        imgAthDB.setRecName(WebUser.getName());
+        imgAthDB.Save();
+        return "{\"SourceImage\":\"" + webPath + "\"}";
     }
 
     public static void copyFileUsingFileChannels(File source, File dest) throws IOException {
@@ -2528,6 +2601,53 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         return ds;
     }
 
+    public String Dtl_DataOfPage() throws Exception {
+        MapDtl mapDtl = new MapDtl(this.getEnsName());
+        String frmID = mapDtl.getFrmID();
+        String dtlRefPKVal = this.getRefPKVal(); //从表的RefPK
+        if (this.getNodeID() != 0) {
+            frmID = frmID.replace("_" + this.getNodeID(), "");
+            Node nd = new Node(this.getNodeID());
+            FrmNode fn = new FrmNode(nd.getNodeID(), frmID);
+            if (fn.getFrmSln() == FrmSln.Self) {
+                mapDtl.setNo(this.getEnsName() + "_" + this.getNodeID());
+                if (mapDtl.RetrieveFromDBSources() == 0) {
+                    mapDtl.setNo(this.getEnsName());
+                    mapDtl.RetrieveFromDBSources();
+                }
+            }
+            dtlRefPKVal = Dev2Interface.GetDtlRefPKVal(this.getWorkID(), this.getPWorkID(), this.getFID(), this.getNodeID(), frmID, mapDtl);
+            if (dtlRefPKVal.equals("0") == true || DataType.IsNullOrEmpty(dtlRefPKVal)) {
+                dtlRefPKVal = this.getRefPKVal();
+            }
+        }
+        //实体.
+        Entity en = null;
+        MapData mapData = new MapData(frmID);
+        if (mapData.getEntityType() == EntityType.FrmEntityNoName)
+        {
+            en = new GEEntityNoName(frmID);
+            en.SetValByKey("No",  this.getRefPKVal());
+            if (en.RetrieveFromDBSources() == 0)
+            {
+                en.SetValByKey("No", dtlRefPKVal);
+                en.RetrieveFromDBSources();
+            }
+        }
+        else
+        {
+            en = new GEEntity(frmID);
+            en.SetValByKey("OID", Integer.parseInt( this.getRefPKVal()));
+            if (en.RetrieveFromDBSources() == 0)
+            {
+                en.SetValByKey("OID", Integer.parseInt(dtlRefPKVal));
+                en.RetrieveFromDBSources();
+            }
+        }
+        DataTable dt = bp.wf.CCFormAPI.GetDtlInfoByPage(mapDtl,en,dtlRefPKVal,this.getPageIdx(),this.GetRequestVal("paras"));
+        return bp.tools.Json.ToJson(dt);
+    }
+
     /**
      * 识别发票
      * @return
@@ -3672,7 +3792,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 || DataType.IsNullOrEmpty(dtlRefPKVal))
             dtlRefPKVal = this.getRefPKVal();
         //获取初始化数据，不存在就创建
-        return String.valueOf(bp.wf.CCFormAPI.GetDtlCount(mapDtl, en, dtlRefPKVal, false));
+        return String.valueOf(bp.wf.CCFormAPI.GetDtlCount(mapDtl, en, dtlRefPKVal, false,this.GetRequestVal("paras")));
     }
 
     /**

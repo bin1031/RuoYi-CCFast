@@ -1156,10 +1156,35 @@ public class Cond extends EntityMyPK
 		{
 			//获取当前节点的审核组件信息
 			String tag = Dev2Interface.GetCheckTag(this.getFlowNo(), this.getWorkID(), this.getNodeID(), getWebUser().getNo());
-			if (tag.contains("@FWCView=" + this.getOperatorValue()) == true)
+			NodeWorkCheck check = new NodeWorkCheck(this.getNodeID());
+			String strs = check.getFWCView(); //配置的审核数据.
+			if (strs.contains("=") == true)
 			{
-				return true;
+				AtPara ap = new AtPara(strs);
+				String exp = "";
+				for (String key : ap.getHisHT().keySet())
+				{
+					String val = ap.getHisHT().get(key).toString();
+					if(val.equals(this.getOperatorValueStr())){
+						exp = "@FWCView=" + key;
+						break;
+					}
+				}
+				if(DataType.IsNullOrEmpty(exp) == false){
+					return tag.contains(exp);
+				}
 			}
+			else
+			{
+				if (tag.contains("@FWCView=" + this.getOperatorValue()) == true)
+				{
+					return true;
+				}
+			}
+			//if (tag.contains("@FWCView=" + this.getOperatorValue()) == true)
+			//{
+			//	return true;
+			//}
 			return false;
 		}
 

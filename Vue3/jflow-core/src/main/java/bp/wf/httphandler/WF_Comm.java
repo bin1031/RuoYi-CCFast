@@ -2122,6 +2122,36 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		wk.SaveFileToDB("DBFile",bytes);
 		return "已成功保存到服务器";
 	}
+
+	/// <summary>
+	/// 获取frmvsto表单物理文件
+	/// </summary>
+	/// <returns></returns>
+	public String GetFrmVstoFile() throws Exception {
+
+		String nodeId = this.GetRequestVal("nodeId");
+		if(DataType.IsNullOrEmpty(nodeId)){
+			return "err@参数不能为空";
+		}
+		int workId = this.GetValIntFromFrmByKey("workId");
+		Node nd = new Node(nodeId);
+		Work wk = nd.getHisWork();
+		wk.setOID(workId);
+		int count=wk.RetrieveFromDBSources();
+		if(count<1){
+			return "err@表单数据不存在";
+		}
+		byte[]  bytes = wk.GetFileFromDB("DBFile", "");
+		if (bytes == null) {
+			return "请先填写表单";
+		}
+		String fileName = DBAccess.GenerGUID() + ".xlsx";
+
+		String frmVSTOTemplateFilePath = SystemConfig.getPathOfTemp() + "" + fileName;
+		DataType.getFileByBytes(bytes,frmVSTOTemplateFilePath);
+		return frmVSTOTemplateFilePath;
+
+	}
 	/**
 	 执行查询.这个方法也会被导出调用.
 

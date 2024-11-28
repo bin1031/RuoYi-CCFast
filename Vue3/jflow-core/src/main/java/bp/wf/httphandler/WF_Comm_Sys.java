@@ -12,15 +12,15 @@ import java.util.*;
 import java.io.*;
 import java.time.*;
 
-/** 
+/**
  页面功能实体
 */
 public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase
 {
-	/** 
+	/**
 	 加密字符串
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String JiaMi_Init() throws Exception {
 		String str = "ssss";
@@ -94,22 +94,34 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase
 
 		return "errInfo=" + errInfo + "@Split" + "count=" + count + "@Split" + "successInfo=" + successInfo + "@Split" + "changeCount=" + changeCount;
 	}
-	/** 
+	/**
 	 执行导入
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String ImpData_Done() throws Exception {
 
 		HttpServletRequest request = getRequest();
-		long filesSize = CommonFileUtils.getFilesSize(request, "File_Upload");
-		if (filesSize == 0) {
-			return "err@请选择要导入的数据信息。";
+		long filesSize = 0;
+		try{
+			filesSize =  CommonFileUtils.getFilesSize(request, "File_Upload");
+			if (filesSize == 0)
+				return "err@请选择要导入的数据信息。";
+		}catch(Exception ex){
+			filesSize = CommonFileUtils.getFilesSize(request, "file");
+			if(filesSize == 0)
+				return "err@请选择要导入的数据信息。";
 		}
+
 		String errInfo = "";
 
 		String ext = ".xls";
-		String fileName = CommonFileUtils.getOriginalFilename(request, "File_Upload");
+		String fileName = "";
+		try{
+			fileName = CommonFileUtils.getOriginalFilename(request, "File_Upload");
+		}catch(Exception ex){
+			fileName = CommonFileUtils.getOriginalFilename(request, "file");
+		}
 		if (fileName.contains(".xlsx"))
 			ext = ".xlsx";
 
@@ -191,9 +203,10 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase
 				String name = dr.getValue(nameColName).toString();
 
 				//判断是否是自增序列，序列的格式
-				if (!DataType.IsNullOrEmpty(codeStruct))
-				{
+				if(DataType.IsNullOrEmpty(codeStruct)==false && DataType.IsNullOrEmpty(no) == false)
 					no = StringHelper.padLeft(no, Integer.parseInt(codeStruct), '0');
+				if(DataType.IsNullOrEmpty(no)){
+					no = en.GenerNewNoByKey("No");
 				}
 
 				bp.en.Entity tempVar = ens.getNewEntity();
@@ -228,9 +241,10 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase
 				String no = dr.getValue(noColName).toString();
 				String name = dr.getValue(nameColName).toString();
 				//判断是否是自增序列，序列的格式
-				if (!DataType.IsNullOrEmpty(codeStruct))
-				{
+				if(DataType.IsNullOrEmpty(codeStruct)==false && DataType.IsNullOrEmpty(no) == false)
 					no = StringHelper.padLeft(no, Integer.parseInt(codeStruct), '0');
+				if(DataType.IsNullOrEmpty(no)){
+					no = en.GenerNewNoByKey("No");
 				}
 				bp.en.Entity tempVar2 = ens.getNewEntity();
 				EntityNoName myen = tempVar2 instanceof EntityNoName ? (EntityNoName)tempVar2 : null;
@@ -363,16 +377,16 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase
 	}
 
 
-	/** 
+	/**
 	 构造函数
 	*/
 	public WF_Comm_Sys()
 	{
 	}
-	/** 
+	/**
 	 函数库
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String SystemClass_FuncLib() throws Exception {
 		String expFileName = "all-wcprops,dir-prop-base,entries";
@@ -771,10 +785,10 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase
 		return html;
 	}
 
-	/** 
+	/**
 	 系统日志
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String SystemLog_Init() throws Exception {
 		DataTable dt = new DataTable();
@@ -908,10 +922,10 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 执行父类的重写方法.
-	/** 
+	/**
 	 默认执行的方法
-	 
-	 @return 
+
+	 @return
 	*/
 	@Override
 	protected String DoDefaultMethod()

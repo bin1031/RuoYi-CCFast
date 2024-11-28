@@ -1356,6 +1356,8 @@ public class Dev2Interface
 	 @return
 	 */
 	private static String MyBill_DeleteExt(FrmBill fb, DBRoles dbRols, GEEntityOID billEn, String mydepts, String mystas) throws Exception {
+		BillState billState = BillState.forValue(billEn.GetValIntByKey("BillState"));
+
 		if (dbRols.size() == 0)
 		{
 			billEn.Delete();
@@ -1442,8 +1444,7 @@ public class Dev2Interface
 		}
 		else
 		{
-			String sqls = "DELETE FROM Frm_GenerBill WHERE WorkID=" + billEn.getOID();
-			sqls += "@DELETE FROM Frm_GenerWorker WHERE WorkID=" + billEn.getOID();
+			String sqls = "UPDATE Frm_GenerBill SET BillState=-1  WHERE WorkID=" + billEn.getOID();
 			sqls += "@UPDATE " + fb.getPTable() + " SET BillState=-1  WHERE OID=" + billEn.getOID();
 			DBAccess.RunSQLs(sqls);
 		}

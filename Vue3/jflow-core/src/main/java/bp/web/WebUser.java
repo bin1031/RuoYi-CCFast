@@ -46,17 +46,24 @@ public class WebUser {
      */
     public static void ChangeMainDept(String empNo, String fk_dept) {
         //这里要考虑集成的模式下，更新会出现是.
-
-        String sql = SystemConfig.GetValByKey("UpdataMainDeptSQL", "");
-        if (sql.equals("")) {
-            /*如果没有配置, 就取默认的配置.*/
-            sql = "UPDATE Port_Emp SET FK_Dept=@FK_Dept WHERE No=@No";
-        }
-
-        sql = sql.replace("@FK_Dept", "'" + fk_dept + "'");
-        sql = sql.replace("@No", "'" + empNo + "'");
-
         try {
+            Dept dept = new Dept(fk_dept);
+            dept.Retrieve();
+
+            String sql = SystemConfig.GetValByKey("UpdataMainDeptSQL", "");
+            if (sql.equals("")) {
+                if(SystemConfig.getCCBPMRunModel()==CCBPMRunModel.Single){
+                    /*如果没有配置, 就取默认的配置.*/
+                    sql = "UPDATE Port_Emp SET FK_Dept=@FK_Dept WHERE No=@No";
+                }else {
+                    sql = "UPDATE Port_Emp SET OrgNo='"+dept.getOrgNo()+"',FK_Dept=@FK_Dept WHERE No=@No";
+                }
+            }
+
+            sql = sql.replace("@FK_Dept", "'" + fk_dept + "'");
+            sql = sql.replace("@No", "'" + empNo + "'");
+
+
             if (sql.contains("UPDATE Port_Emp SET FK_Dept=") == true) {
                 if (DBAccess.IsView("Port_Emp", SystemConfig.getAppCenterDBType()) == true) {
                     return;
@@ -64,12 +71,14 @@ public class WebUser {
             }
             DBAccess.RunSQL(sql);
 
-            sql = "UPDATE WF_Emp SET OrgNo=@FK_Dept,FK_Dept=@FK_Dept WHERE No=@No";
+            sql = "UPDATE WF_Emp SET OrgNo='"+dept.getOrgNo()+"',FK_Dept=@FK_Dept WHERE No=@No";
             sql = sql.replace("@FK_Dept", "'" + fk_dept + "'");
             sql = sql.replace("@No", "'" + empNo + "'");
             DBAccess.RunSQL(sql);
         } catch (RuntimeException ex) {
             throw new RuntimeException("@执行更改当前操作员的主部门的时候错误,请检查SQL配置:" + ex.getMessage());
+        } catch (Exception e) {
+            throw new RuntimeException(e);
         }
     }
 

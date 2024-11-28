@@ -1121,6 +1121,17 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             return String.valueOf(bp.ccbill.Dev2Interface.CreateBlankDictID(this.getFrmID(), null, null));
     }
 
+
+    /**
+     * vsto 保存
+     * @return msg
+     * @throws Exception rte
+     */
+    public final String MyBill_SetEditing() throws Exception {
+        return Dev2Interface.SaveBillWork(this.getFrmID(), this.getWorkID());
+    }
+
+
     /**
      * 执行保存
      *
@@ -1696,7 +1707,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
     }
     public String MyEntityNoName_FilingDone() throws Exception {
         GEEntityNoName rpt = new GEEntityNoName(this.getFrmID(), this.getNo());
-        rpt.SetValByKey("EntityState", DictState.Filing); //设置编辑中.
+        rpt.SetValByKey("EntityState", DictState.Filing.getValue()); //设置编辑中.
         rpt.Update();
         return "设置成功.";
     }
@@ -2390,9 +2401,13 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         QueryObject qo = new QueryObject(mapExts);
         qo.AddWhere(MapExtAttr.FK_MapData, this.getFrmID());
         qo.addAnd();
-        qo.AddWhereIn(MapExtAttr.ExtType, "('MultipleChoiceSmall','SingleChoiceSmall')");
+        qo.AddWhereIn(MapExtAttr.ExtType, "('MultipleChoiceSmall','SingleChoiceSmall','FieldPopShowDtl')");
         qo.DoQuery();
         for (MapExt mapExt : mapExts.ToJavaList()) {
+
+            if (mapExt.getExtType().equals("FieldPopShowDtl")) {
+                continue;
+            }
             //获取mapAttr
             Object tempVar = mattrs.GetEntityByKey(this.getFrmID() + "_" + mapExt.getAttrOfOper());
             MapAttr mapAttr = tempVar instanceof MapAttr ? (MapAttr) tempVar : null;
@@ -2409,6 +2424,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             mapAttr.SetPara("SearchVisable", 1);
             mapAttr.Update();
         }
+        List<MapExt> mapextList=mapExts.Tolist();
         DataRow row = null;
         DataTable dt = new DataTable("Attrs");
         dt.Columns.Add("KeyOfEn", String.class);
@@ -2420,6 +2436,11 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         dt.Columns.Add("UIBindKey", String.class);
         dt.Columns.Add("AtPara", String.class);
         dt.Columns.Add("IsRichText", Integer.class);
+        dt.Columns.Add("IsFieldPopShowDtl", int.class);
+        dt.Columns.Add("FieldPopShowDtlDoc", String.class);
+        dt.Columns.Add("MyFieldType", int.class);
+        dt.Columns.Add("Tag1Width", String.class);
+        dt.Columns.Add("Tag2Height", String.class);
         int showColModel = frmDict.GetValIntByKey("ShowColModel");
         //设置标题、单据号位于开始位置
         for (MapAttr attr : mattrs.ToJavaList()) {
@@ -2445,6 +2466,20 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             row.setValue("UIBindKey", attr.getUIBindKey());
             row.setValue("AtPara", attr.GetValStringByKey("AtPara"));
             row.setValue("IsRichText", attr.getTextModel() == 3 ? 1 : 0);
+            row.setValue("MyFieldType", attr.getLGType());
+            MapExt mapext = mapextList.stream().filter(m -> m.GetValByKey(MapExtAttr.AttrOfOper).equals(attr.getKeyOfEn()) && !m.getDoWay().equals("0") && m.GetValByKey(MapExtAttr.ExtType).equals("FieldPopShowDtl")).findFirst().orElse(null);
+
+            if (mapext!=null)
+            {
+                row.setValue("Tag1Width", mapext.getTag1());
+                row.setValue("Tag2Height", mapext.getTag2());
+                row.setValue("IsFieldPopShowDtl", mapext.getDoWay());
+                row.setValue("FieldPopShowDtlDoc", mapext.getDoc());
+            }
+            else {
+                row.setValue("IsFieldPopShowDtl", 0);
+            }
+
             dt.Rows.add(row);
         }
 
@@ -3067,7 +3102,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                 int idx = 0;
 
                 //获取查询的字段
-                String[] searchFields = md.GetParaString("StringSearchKeys").split("\\*");
+                String[] searchFields = md.GetParaString("StringSearchKeys").split(",");
                 for (String str : searchFields) {
                     if (DataType.IsNullOrEmpty(str)) {
                         continue;
@@ -3422,6 +3457,18 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             } else {
                 qo.DoQuery(pkVal, this.getPageSize(), this.getPageIdx());
             }
+
+            ///#region 处理图片附件
+            for (Entity rpt : rpts)
+            {
+                String rptPKVal = rpt.getPKVal().toString();
+                FrmImgAthDBs imgAthDBs = new FrmImgAthDBs();
+                imgAthDBs.Retrieve(FrmImgAthDBAttr.FK_MapData, this.getFrmID(), FrmImgAthDBAttr.RefPKVal, rptPKVal);
+                if(imgAthDBs.size() > 0) {
+                    rpt.SetValByKey(imgAthDBs.get(0).GetValByKey("FK_FrmImgAth").toString(), imgAthDBs.get(0).GetValByKey("FileFullName"));
+                }
+            }
+            ///#endregion 处理图片附件
 
             DataTable mydt = rpts.ToDataTableField("dt");
             mydt.TableName = "DT";

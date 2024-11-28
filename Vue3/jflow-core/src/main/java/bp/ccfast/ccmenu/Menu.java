@@ -5,7 +5,7 @@ import bp.en.*; import bp.en.Map;
 import bp.en.Map;
 import bp.sys.*;
 
-/** 
+/**
  菜单
 */
 public class Menu extends EntityNoName
@@ -29,7 +29,7 @@ public class Menu extends EntityNoName
 		}
 		return uac;
 	}
-	/** 
+	/**
 	 系统编号
 	*/
 	public final String getSystemNo() {
@@ -38,7 +38,7 @@ public class Menu extends EntityNoName
 	public final void setSystemNo(String value)  {
 		this.SetValByKey(MenuAttr.SystemNo, value);
 	}
-	/** 
+	/**
 	 组织编号
 	*/
 	public final String getOrgNo() {
@@ -47,7 +47,7 @@ public class Menu extends EntityNoName
 	public final void setOrgNo(String value)  {
 		this.SetValByKey(MenuAttr.OrgNo, value);
 	}
-	/** 
+	/**
 	 标记
 	*/
 	public final String getMark() {
@@ -56,7 +56,7 @@ public class Menu extends EntityNoName
 	public final void setMark(String value)  {
 		this.SetValByKey(MenuAttr.Mark, value);
 	}
-	/** 
+	/**
 	 Tag 1
 	*/
 	public final String getTag1() {
@@ -76,7 +76,7 @@ public class Menu extends EntityNoName
 	//        this.SetValByKey(MenuAttr.CtrlWay, (int)value);
 	//    }
 	//}
-	/** 
+	/**
 	 功能
 	*/
 	public final MenuType getHisMenuType() {
@@ -86,7 +86,7 @@ public class Menu extends EntityNoName
 		this.SetValByKey(MenuAttr.MenuType, value.getValue());
 	}
 
-	/** 
+	/**
 	 是否启用
 	*/
 	public final boolean getItIsEnable() {
@@ -95,7 +95,7 @@ public class Menu extends EntityNoName
 	public final void setItIsEnable(boolean value)  {
 		this.SetValByKey(MenuAttr.IsEnable, value);
 	}
-	/** 
+	/**
 	 是否是ccSytem
 	*/
 	//public MenuType MenuType
@@ -109,7 +109,7 @@ public class Menu extends EntityNoName
 	//        this.SetValByKey(MenuAttr.MenuType, (int)value);
 	//    }
 	//}
-	/** 
+	/**
 	 类别编号
 	*/
 	public final String getModuleNo() {
@@ -118,7 +118,7 @@ public class Menu extends EntityNoName
 	public final void setModuleNo(String value)  {
 		this.SetValByKey(MenuAttr.ModuleNo, value);
 	}
-	/** 
+	/**
 	 模式
 	*/
 	public final String getMenuModel() {
@@ -133,7 +133,7 @@ public class Menu extends EntityNoName
 	public final void setIcon(String value)  {
 		this.SetValByKey(MenuAttr.Icon, value);
 	}
-	/** 
+	/**
 	 菜单工作类型 0=自定义菜单， 1=系统菜单，不可以删除.
 	*/
 	public final int getWorkType() {
@@ -155,7 +155,7 @@ public class Menu extends EntityNoName
 		this.SetValByKey(MenuAttr.MobileUrlExt, value);
 	}
 	public boolean ItIsCheck = false;
-	/** 
+	/**
 	 标记
 	*/
 	public final int getIdx() {
@@ -169,17 +169,17 @@ public class Menu extends EntityNoName
 
 
 		///#region 构造方法
-	/** 
+	/**
 	 菜单
 	*/
 	public Menu()
 	{
 	}
 
-	/** 
+	/**
 	 业务处理.
-	 
-	 @return 
+
+	 @return
 	*/
 	@Override
 	protected boolean beforeInsert() throws Exception
@@ -312,7 +312,9 @@ public class Menu extends EntityNoName
 			///#region 删除实体。
 		if (this.getMenuModel().equals("Dict") == true || this.getMenuModel().equals("EntityNoName") == true  || this.getMenuModel().equals("DBList") == true || this.getMenuModel().equals("Bill") == true)
 		{
-			String frmID = this.getUrlExt();
+			String frmID = this.GetValStringByKey("FrmID");
+			if(DataType.IsNullOrEmpty(frmID) == true)
+				frmID = this.getUrlExt();
 			if (frmID.contains("?") || frmID.contains("="))
 			{
 				frmID = this.GetParaString("EnPKVal");
@@ -349,13 +351,13 @@ public class Menu extends EntityNoName
 
 
 		///#region 移动方法.
-	/** 
+	/**
 	 向上移动
 	*/
 	public final void DoUp() throws Exception {
 		this.DoOrderUp(MenuAttr.ModuleNo, this.getModuleNo(), ModuleAttr.Idx);
 	}
-	/** 
+	/**
 	 向下移动
 	*/
 	public final void DoDown() throws Exception

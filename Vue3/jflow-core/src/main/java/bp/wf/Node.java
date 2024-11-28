@@ -2643,6 +2643,9 @@ public class Node extends Entity
 		//map.AddTBInt(NodeAttr.BatchListCount, 12, "批处理数量", true, true);
 		//map.AddTBString(NodeAttr.BatchParas, null, "参数", true, false, 0, 500, 10);
 
+		//是否等待嵌入式表单消息
+		map.AddTBInt(NodeAttr.WaitIframeMsg, 0, "是否等待嵌入式表单消息", false, false);
+
 		map.AddTBInt(NodeAttr.PrintDocEnable, 0, "打印方式", true, true);
 		//打印PDF的处理
 		map.AddTBInt(BtnAttr.PrintPDFModle, 0, "PDF打印规则", true, true);

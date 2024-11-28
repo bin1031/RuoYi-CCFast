@@ -1350,6 +1350,37 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 					systemsCopy.AddEntity(systemOrg);
 					break;
 				}
+				ids = "," + pc.getIDs() + ",";
+				if (pc.getCtrlModel().equals("Emps") == true && ids.contains("," + WebUser.getNo() + ",") == true)
+				{
+					systemsCopy.AddEntity(systemOrg);
+					break;
+				}
+
+				//是否包含部门？
+				if (pc.getCtrlModel().equals("Depts") == true && DataType.IsHaveIt(pc.getIDs(), mydepts) == true)
+				{
+					systemsCopy.AddEntity(systemOrg);
+					break;
+				}
+
+				//是否包含角色？
+				if (pc.getCtrlModel().equals("Stations") == true && DataType.IsHaveIt(pc.getIDs(), mystas) == true)
+				{
+					systemsCopy.AddEntity(systemOrg);
+					break;
+				}
+
+				//SQL？
+				if (pc.getCtrlModel().equals("SQL") == true)
+				{
+					String sql = bp.wf.Glo.DealExp(pc.getIDs(), null, "");
+					if (DBAccess.RunSQLReturnValFloat(sql) > 0)
+					{
+						systemsCopy.AddEntity(systemOrg);
+					}
+					break;
+				}
 				//指定组织.
 				ids = "," + pc.getIDs() + ",";
 				if (pc.getCtrlModel().equals("SpecOrgs") == true && ids.contains("," + WebUser.getOrgNo() + ",") == true)

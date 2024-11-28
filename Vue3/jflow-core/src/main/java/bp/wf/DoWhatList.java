@@ -48,6 +48,9 @@ public class DoWhatList
 	public static final String MyStartFlowsForVue3 = "MyStartFlowsForVue3";
 	public static final String MyJoinFlows = "MyJoinFlows";
 	public static final String GenerWorkFlowViews = "GenerWorkFlowViews";
+	public static final String En = "En";
+	public static final String GPN = "GPN";
+
 	/**
 	 处理消息连接
 	*/
@@ -61,7 +64,16 @@ public class DoWhatList
 	*/
 	public static final String Flows = "Flows";
 	public static final String Frms = "Frms";
-	/** 
+	public static final String Orgs = "Orgs";
+
+	/**
+	 流程/表单 设计器
+	 */
+	public static final String FlowDesign = "FlowDesign";
+	public static final String FrmDesign = "FrmDesign";
+	public static final String FlowDesigner = "FlowDesigner";
+	public static final String FrmDesigner = "FrmDesigner";
+	/**
 	 工作处理器
 	*/
 

@@ -2106,6 +2106,7 @@ public class Dev2Interface
 			//workid创建时间
 			String createTime=queryWorkIDCreateTime(FK_Flow, Long.valueOf(WorkID));
 			dt.Rows.get(j).put("RDT",createTime);
+
 		}
 
 		// #region 加入单据的待办.

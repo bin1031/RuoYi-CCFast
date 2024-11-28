@@ -486,6 +486,9 @@ public class NodeAttr
 	public static final String ShenFenModel="ShenFenModel";
 	///#endregion 对应关系
 
-
+	/**
+	 是否等待嵌入式表单消息
+	 */
+	public static final String WaitIframeMsg = "WaitIframeMsg";
 
 }

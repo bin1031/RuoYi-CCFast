@@ -10021,7 +10021,7 @@ public class WorkNode
 				return;
 			}
 
-			if (this.getHisNode().getCondsOfFlowComplete().size()>= 1 && this.getHisNode().getCondsOfFlowComplete().GenerResult(this.rptGe, this.getWebUser()))
+			if (this.getHisNode().getCondsOfFlowComplete().size()>= 1 && this.getHisNode().getCondsOfFlowComplete().GenerResult(this.rptGe, this.getWebUser(), this.getHisNode()))
 			{
 
 				String stopMsg = this.getHisFlow().getCondsOfFlowComplete().getConditionDesc();
@@ -10665,25 +10665,22 @@ public class WorkNode
 		Work wk = nd.getHisWork();
 		wk.setOID(workId);
 		int i = wk.RetrieveFromDBSources();
-		if (i == 0)
+		this.rptGe = nd.getHisFlow().getHisGERpt();
+		if (wk.getFID() != 0)
 		{
-			this.rptGe = nd.getHisFlow().getHisGERpt();
-			if (wk.getFID() != 0)
-			{
-				this.rptGe.setOID(wk.getFID());
-			}
-			else
-			{
-				this.rptGe.setOID(this.getWorkID());
-			}
-
-			try {
-				this.rptGe.RetrieveFromDBSources();
-			} catch (Exception e) {
-				throw new RuntimeException(e);
-			}
-			wk.setRow(rptGe.getRow());
+			this.rptGe.setOID(wk.getFID());
 		}
+		else
+		{
+			this.rptGe.setOID(this.getWorkID());
+		}
+
+		try {
+			this.rptGe.RetrieveFromDBSources();
+		} catch (Exception e) {
+			throw new RuntimeException(e);
+		}
+		wk.setRow(rptGe.getRow());
 		this._HisWork = wk;
 		this._HisNode = nd;
 		this._SkipNode = nd;
@@ -10799,7 +10796,7 @@ public class WorkNode
 			}
 
 			if (this.getHisNode().getCondsOfFlowComplete().stream().count() >= 1
-					&& this.getHisNode().getCondsOfFlowComplete().GenerResult(this.rptGe, this.getWebUser()))
+					&& this.getHisNode().getCondsOfFlowComplete().GenerResult(this.rptGe, this.getWebUser(), this.getHisNode()))
 			{
 				/*如果有流程完成条件，并且流程完成条件是通过的。*/
 				String stopMsg = this.getHisNode().getCondsOfFlowComplete().getConditionDesc();

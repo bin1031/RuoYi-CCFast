@@ -811,6 +811,8 @@ public class MapExt extends EntityMyPK
 		return;
 	}
 
+	//验证paras参数
+
 	public final String GetFullData(String paras, String oid) throws Exception {
 		String tag5 = this.GetValStringByKey(MapExtAttr.Tag5);
 		String tag6 = this.GetValStringByKey(MapExtAttr.Tag6);
@@ -1515,7 +1517,22 @@ public class MapExt extends EntityMyPK
 
 			}
 		}
-
+		if (DataType.IsNullOrEmpty(params) == false) {
+			JSONObject json = JSONObject.fromObject(params);
+			for (Object item : json.keySet()) {
+				if(sql.contains("@")==false)
+					break;
+				if (item == null)
+					continue;
+				String key = item.toString();
+				String val = json.getString(key);
+				if (DataType.IsNullOrEmpty(val))
+					val = "";
+				if (val.equals("") == false) {
+					sql = sql.replace("@" + key, val);
+				}
+			}
+		}
 		sql = DealExp(sql, "", null);
 		int count = 0;
 		if (DataType.IsNullOrEmpty(this.getDBSrcNo()) == false && this.getDBSrcNo().equals("local") == false)
@@ -1533,6 +1550,14 @@ public class MapExt extends EntityMyPK
 		dtCount.Rows.add(dr);
 		ds.Tables.add(dtCount);
 		return bp.tools.Json.ToJson(ds);
+	}
+	private final String validatePara(String value){
+		char[] forbiddenChars= (";*\\'\"").toCharArray();
+		for(char c : forbiddenChars){
+			value = value.replace(String.valueOf(c),"");
+		}
+		value = value.replace("--","");
+		return value;
 	}
 	private String DealExp(String exp, String paras, Entity en) throws Exception {
 		//替换字符
@@ -1585,11 +1610,12 @@ public class MapExt extends EntityMyPK
 					String val = key.split("[=]", -1).length == 1 ? "" : key.split("[=]", -1)[1];
 					if(DataType.IsNullOrEmpty(val)==false)
 						val = val.replace("~", "@");
+
 					exp = exp.replace("@" + attrKeyOfEn, val);
 					if (attrKeyOfEn.toLowerCase().equals("key"))
 					{
 						exp = exp.replace("@Key", val);
-						exp = exp.replace("@key", val);
+						exp = exp.replace("@key",val);
 						exp = exp.replace("@KEY", val);
 					}
 

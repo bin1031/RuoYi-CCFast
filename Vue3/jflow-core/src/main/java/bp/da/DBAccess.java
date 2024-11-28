@@ -877,6 +877,21 @@ public class DBAccess {
 		return oid;
 	}
 
+
+	public static long GenerOID(long len){
+		long oid = 0;
+		while(lock_OID){
+			lock_OID = false;
+			if (DBAccess.RunSQL("UPDATE Sys_Serial SET IntVal=IntVal+"+len+" WHERE CfgKey='OID'") == 0) {
+				DBAccess.RunSQL("INSERT INTO Sys_Serial (CfgKey,IntVal) VALUES ('OID',100)");
+			}
+			oid = DBAccess.RunSQLReturnValInt("SELECT  IntVal FROM Sys_Serial WHERE CfgKey='OID'");
+
+		}
+		lock_OID = true;
+		return oid-len;
+	}
+
 	// 第二版本的生成 OID。
 	/**
 	 * 锁
@@ -3732,7 +3747,18 @@ public class DBAccess {
 			case KingBaseR3:
 			case KingBaseR6:
 			case GBASE8CByOracle:
-				sql = "ALTER TABLE " + table + " MODIFY " + fieldName + " NUMBER";
+				//判断是否有索引
+				sql="SELECT i.name AS IndexName FROM  sys.indexes i " +
+						" INNER JOIN sys.index_columns ic ON i.object_id = ic.object_id AND i.index_id = ic.index_id " +
+						" INNER JOIN  sys.columns c ON ic.object_id = c.object_id AND ic.column_id = c.column_id " +
+						" WHERE  i.object_id = OBJECT_ID('"+table+"')   AND c.name = '"+fieldName+"'" +
+						" ORDER BY  i.name, ic.key_ordinal";
+				DataTable dt = DBAccess.RunSQLReturnTable(sql);
+				if(dt.Rows.size()!=0){
+					String indexName = dt.Rows.get(0).getValue(0).toString();
+					DBAccess.RunSQL("DROP INDEX "+indexName+" ON "+table);
+				}
+				sql = "ALTER TABLE " + table + " ALTER COLUMN " + fieldName + " bigint";
 				break;
 			case PostgreSQL:
 			case HGDB:
