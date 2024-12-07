@@ -349,7 +349,6 @@ public class WF_Setting extends bp.difference.handler.DirectoryPageBase
 
 		Dept dept = new Dept(deptNo);
 
-		// @honygan.
 		DBAccess.RunSQL("UPDATE Port_Emp SET OrgNo='" + dept.getOrgNo() + "', FK_Dept='" + dept.getNo() + "' WHERE No='" + WebUser.getNo() + "'");
 
 		WebUser.setDeptNo(dept.getNo());

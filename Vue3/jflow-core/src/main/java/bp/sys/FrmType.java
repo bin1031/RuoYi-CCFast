@@ -26,6 +26,10 @@ public enum FrmType
 	 VSTOExccel模式.
 	*/
 	VSTOForExcel(6),
+	/// <summary>
+	/// VSTOWord模式
+	/// </summary>
+	VSTOForWord (61),
 	/** 
 	 实体类
 	*/

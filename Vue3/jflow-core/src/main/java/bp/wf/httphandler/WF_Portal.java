@@ -1163,7 +1163,20 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 			infos.Columns.get("isread").ColumnName = "IsRead";
 			infos.Columns.get("name").ColumnName = "Name";
 		}
-
+		// 更新
+		if (SystemConfig.getAppCenterDBFieldCaseModel()  == FieldCaseModel.UpperCase)
+		{
+			infos.Columns.get("MYPK").ColumnName = "MyPK";
+			infos.Columns.get("EMAILTITLE").ColumnName = "EmailTitle";
+			infos.Columns.get("EMAILDOC").ColumnName = "EmailDoc";
+			infos.Columns.get("EMAILSTA").ColumnName = "EmailSta";
+			infos.Columns.get("RDT").ColumnName = "RDT";
+			infos.Columns.get("SENDER").ColumnName = "Sender";
+			infos.Columns.get("ATPARA").ColumnName = "AtPara";
+			infos.Columns.get("MSGTYPE").ColumnName = "MsgType";
+			infos.Columns.get("ISREAD").ColumnName = "IsRead";
+			infos.Columns.get("NAME").ColumnName = "Name";
+		}
 		DataSet ds = new DataSet();
 		ds.Tables.add(groups);
 		ds.Tables.add(infos);

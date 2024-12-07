@@ -3,11 +3,10 @@ package bp.wf.httphandler;
 import bp.da.*;
 import bp.sys.*;
 import bp.web.*;
-import bp.en.*; import bp.en.Map;
+import bp.en.*;
 import bp.wf.template.*;
 import bp.difference.*;
 import bp.wf.template.sflow.*;
-import bp.*;
 import bp.wf.*;
 import java.util.*;
 
@@ -241,7 +240,7 @@ public class CCMobile_MyFlow extends bp.difference.handler.DirectoryPageBase
 
 
 					///#region 增加到达延续子流程节点。
-				if (nd.getSubFlowYanXuNum() >= 0)
+				if (nd.getSubFlowYanXuNum() > 0)
 				{
 					SubFlowYanXus ygflows = new SubFlowYanXus(this.getNodeID());
 					for (SubFlowYanXu item : ygflows.ToJavaList())

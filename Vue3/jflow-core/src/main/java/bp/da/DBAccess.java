@@ -3744,8 +3744,6 @@ public class DBAccess {
 			case Oracle:
 			case DM:
 			case MSSQL:
-			case KingBaseR3:
-			case KingBaseR6:
 			case GBASE8CByOracle:
 				//判断是否有索引
 				sql="SELECT i.name AS IndexName FROM  sys.indexes i " +
@@ -3759,6 +3757,11 @@ public class DBAccess {
 					DBAccess.RunSQL("DROP INDEX "+indexName+" ON "+table);
 				}
 				sql = "ALTER TABLE " + table + " ALTER COLUMN " + fieldName + " bigint";
+				break;
+			case KingBaseR3:
+			case KingBaseR6:
+			case KingBaseR8:
+				sql = "ALTER TABLE " + table + " ALTER COLUMN " + fieldName + " TYPE bigint USING " + fieldName + "::bigint";
 				break;
 			case PostgreSQL:
 			case HGDB:

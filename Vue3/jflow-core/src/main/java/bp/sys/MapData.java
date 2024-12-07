@@ -1099,12 +1099,8 @@ public class MapData extends EntityNoName
 		{
 			ImpMapData(ds);
 		}
-
-
-			///#region 检查导入的数据是否完整.
+		///#region 检查导入的数据是否完整.
 		String errMsg = "";
-		//if (ds.Tables[0].TableName != "Sys_MapData")
-		//    errMsg += "@非表单模板。";
 
 		if (ds.contains("WF_Flow") == true)
 		{
@@ -1120,6 +1116,9 @@ public class MapData extends EntityNoName
 		{
 			errMsg += "@缺少表:Sys_MapData";
 		}
+		if(ds.GetTableByName("Sys_MapData").Rows.size()>1){
+			errMsg += "@表单模板包含多条Sys_MapData属性";
+		}
 		MapData mdOld = new MapData();
 		mdOld.setNo(specFrmID);
 		int count = mdOld.RetrieveFromDBSources();
@@ -1128,29 +1127,9 @@ public class MapData extends EntityNoName
 			mdOld.Delete();
 		}
 
-		DataTable dtCheck = ds.GetTableByName("Sys_MapAttr");
-		boolean isHave = false;
-		if(mdOld.getEntityType()!=EntityType.FrmEntityNoName){
-			for (DataRow dr : dtCheck.Rows)
-			{
-				if (Objects.equals(dr.getValue("KeyOfEn").toString(), "OID"))
-				{
-					isHave = true;
-					break;
-				}
-			}
 
-			if (isHave == false)
-			{
-				errMsg += "@表单模版缺少列:OID";
-			}
-		}
-
-
-		if (!Objects.equals(errMsg, ""))
-		{
+		if (DataType.IsNullOrEmpty(errMsg) == false)
 			throw new RuntimeException("@以下错误不可导入，可能的原因是非表单模板文件:" + errMsg);
-		}
 
 			///#endregion
 

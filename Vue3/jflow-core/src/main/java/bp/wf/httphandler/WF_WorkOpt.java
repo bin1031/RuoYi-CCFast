@@ -5,6 +5,7 @@ import bp.difference.handler.CommonFileUtils;
 import bp.difference.handler.CommonUtils;
 import bp.sys.*;
 import bp.tools.DateUtils;
+import bp.tools.Encodes;
 import bp.tools.Word2PdfUtil;
 import bp.web.*;
 import bp.port.*;
@@ -103,8 +104,8 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 						int index = fullName.indexOf("DocFlow");
 						String filePath = fullName.substring(index + 7);
 						DataRow drNew = dt.NewRow();
-						drNew.setValue("No", URLEncoder.encode(filePath, "utf-8").toLowerCase());
-						drNew.setValue("Name", URLEncoder.encode(file.getName(), "utf-8").toLowerCase());
+						drNew.setValue("No", Encodes.urlEncode(filePath).toLowerCase());//URLEncoder.encode(filePath, "utf-8").toLowerCase());
+						drNew.setValue("Name", Encodes.urlEncode(file.getName()).toLowerCase());//URLEncoder.encode(file.getName(), "utf-8").toLowerCase());
 						dt.Rows.add(drNew);
 					}
 				}
@@ -5270,6 +5271,48 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 		if (select.getSelectorModel() == SelectorModel.GenerUserSelecter)
 		{
+			///#region 增加是否加载默认的人员解析
+			boolean isEnableLoadDefaultEmps = select.GetValBooleanByKey(SelectorAttr.IsEnableLoadDefaulEmps);
+			if(isEnableLoadDefaultEmps){
+				String mypk = WebUser.getNo() + "_" + gwf.getNodeID() + "_" + toNodeID+ "_" + this.getWorkID();
+				WorkOpt workOpt = new WorkOpt();
+				workOpt.setMyPK(mypk);
+				int isExist = workOpt.RetrieveFromDBSources();
+
+				workOpt.setEmpNo(WebUser.getNo());
+				workOpt.setNodeID(gwf.getNodeID());
+				workOpt.setToNodeID(toNodeID);
+				workOpt.setWorkID(this.getWorkID());
+
+				String oldSendEmps = workOpt.GetValStrByKey(WorkOptAttr.SendEmps); // 旧数据
+				String oldSendEmpsNames = workOpt.GetValStrByKey(WorkOptAttr.SendEmps + "T"); // 旧数据
+
+				Node toNode = new Node(toNodeID);
+				NodeEmps nodeEmps = toNode.getNodeEmps();
+				StringBuilder empNos = new StringBuilder();
+				StringBuilder empNames = new StringBuilder();
+				for(NodeEmp ne : nodeEmps.ToJavaList()){
+					empNos.append(",").append(ne.getEmpNo());
+					empNames.append(",").append(ne.getEmpName());
+				}
+
+				if (!empNos.toString().isEmpty() && !empNames.toString().isEmpty()) {
+					String newSendEmps = empNos.substring(1);
+					String newSendEmpsNames = empNames.substring(1);
+
+					workOpt.SetValByKey(WorkOptAttr.SendEmps, newSendEmps);
+					workOpt.SetValByKey(WorkOptAttr.SendEmps + "T", newSendEmpsNames);
+
+					if (isExist > 0) {
+						if ((!newSendEmps.equals(oldSendEmps) || !newSendEmpsNames.equals(oldSendEmpsNames))){
+							workOpt.Update(); // 默认接收人发生改变时执行更新
+						}
+					} else {
+						workOpt.Insert(); // 插入一条数据，加载默认接收人
+					}
+				}
+			}
+			///#endregion 增加是否加载默认的人员解析
 			return "url@AccepterOfGener.htm?WorkID=" + this.getWorkID() + "&FK_Node=" + gwf.getNodeID() + "&FK_Flow=" + nd.getFlowNo() + "&ToNode=" + toNodeID + "&PWorkID=" + gwf.getPWorkID() + "&PageName=AccepterOfGener";
 		}
 

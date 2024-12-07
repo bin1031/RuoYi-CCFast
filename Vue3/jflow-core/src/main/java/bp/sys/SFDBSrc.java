@@ -1013,7 +1013,7 @@ public class SFDBSrc extends EntityNoName
 
 		Map map = new Map("Sys_SFDBSrc", "数据源");
 
-		map.AddTBStringPK(SFDBSrcAttr.No, null, "编号", true, false, 1, 20, 20);
+		map.AddTBStringPK(SFDBSrcAttr.No, null, "编号", true, false, 1, 50, 20);
 		map.AddTBString(SFDBSrcAttr.Name, null, "名称", true, false, 0, 30, 20);
 		//String cfg = "@0=应用系统主数据库(默认)@1=SQLServer数据库@2=Oracle数据库@3=MySQL数据库@4=Informix数据库@50=Dubbo服务@100=WebService数据源";
 		//map.AddDDLSysEnum(SFDBSrcAttr.DBSrcType, 0, "数据源类型", true, true,

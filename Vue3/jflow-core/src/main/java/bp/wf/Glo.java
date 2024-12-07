@@ -361,11 +361,8 @@ public class Glo
 					DBAccess.RunSQL("ALTER TABLE " + tableTrack + " MODIFY MyPK BIGINT");
 					break;
 				case MSSQL:
-					//DBAccess.DropTablePK(tableTrack);
-					//DBAccess.DropTableIndex(tableTrack);
-					DBAccess.RunSQL("ALTER TABLE " + tableTrack + " ALTER COLUMN MyPK BIGINT");
-					//DBAccess.CreatIndex(tableTrack,"MyPK"); //创建索引.
-					//DBAccess.CreatIndex(tableTrack, "WorkID"); //创建索引.
+					DBAccess.DropTablePK(tableTrack);
+                        DBAccess.AlterColumnToBigInt(tableTrack, "MyPK");
 					break;
 				case PostgreSQL:
 				case KingBaseR3:
@@ -420,9 +417,9 @@ public class Glo
 			sql1 = "DELETE FROM Sys_MapAttr WHERE FK_Mapdata='" + md.getNo() + "' AND KeyOfEn IN('No','Name','EntityState','RecNo','RecName','OrgNo','DeptNo')";
 			DBAccess.RunSQL(sql1);
 		}
-//		return "";
-		//    #endregion
-		//#region 单据，字典找不到目录.
+
+		///#endregion
+		///#region 单据，字典找不到目录.
 		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
 		{
 			DataTable dtFrms = DBAccess.RunSQLReturnTable("SELECT No,Name,FK_FormTree FROM Sys_MapData WHERE EntityType in (1,2,5)  AND FK_FormTree NOT IN (SELECT no from Sys_FormTree  )");
@@ -434,8 +431,8 @@ public class Glo
 					DBAccess.RunSQL("update Sys_MapData set FK_FormTree='" + treeNo + "' where No='" + no + "' ");
 			}
 		}
-		//    #endregion
-		// #region 升级FK_Dept 转换到 DeptNo.
+		///#endregion
+		///#region 升级FK_Dept 转换到 DeptNo.
 		MapDatas md44s = new MapDatas();
 		md44s.RetrieveIn("EntityType","2,1"); //frmDict类型的实体.
 		for (MapData md : md44s.ToJavaList())
@@ -465,7 +462,7 @@ public class Glo
 			}
 			//  item.Turn2EntityNoName();
 		}
-		//   #endregion 升级FK_Dept 转换到 DeptNo.
+		///#endregion 升级FK_Dept 转换到 DeptNo.
 		//升级:FrmDict
 //		MapDatas mds = new MapDatas();
 //		mds.Retrieve("EntityType", 2); //frmDict类型的实体.
@@ -506,7 +503,7 @@ public class Glo
 		}
 
 
-       // #region 升级枚举值 - 兼容H5版本.
+       ///#region 升级枚举值 - 兼容H5版本.
 		DBAccess.RunSQL("UPDATE Sys_EnumMain SET AtPara ='@EnName=TS.FrmUI.SysEnumMainInt' WHERE AtPara IS NULL OR AtPara =''");
 		DBAccess.RunSQL("UPDATE Sys_EnumMain SET EnumKey =No WHERE EnumKey IS NULL OR EnumKey =''");
         //#endregion
@@ -530,7 +527,7 @@ public class Glo
 				mapAttr.Insert();
 			}
 		}
-		//endregion Sys_MapExt的pop弹窗的升级
+		///#endregion Sys_MapExt的pop弹窗的升级
 
 		///#region 2023.07.25 - 翻译java的兼容性.
 		if (DBAccess.IsExitsTableCol("WF_GenerWorkerList", "FK_NodeText") == true)
@@ -541,7 +538,7 @@ public class Glo
 		}
 
 		///#endregion 2023.07.25
-		// #region 升级枚举值 - 兼容H5版本.
+		///#region 升级枚举值 - 兼容H5版本.
 		DBAccess.RunSQL("UPDATE Sys_EnumMain SET AtPara ='@EnName=TS.FrmUI.SysEnumMainInt' WHERE AtPara IS NULL OR AtPara =''");
 		DBAccess.RunSQL("UPDATE Sys_EnumMain SET EnumKey =No WHERE EnumKey IS NULL OR EnumKey =''");
 
@@ -549,7 +546,7 @@ public class Glo
 		mains.RetrieveInSQL("No", "SELECT no FROM Sys_EnumMain WHERE Val0 = '' OR Val0 IS NULL ");
 		for (SysEnumMain en : mains.ToJavaList())
 			en.DoInitDtls();
-		// #endregion
+		///#endregion
 
 
 		///#region 2023.07.02 升级字典表,查询.
@@ -2212,6 +2209,15 @@ public class Glo
 	}
 
 	/**
+	 * 支持字段注释的数据库类型
+	 * @return
+	 */
+	private static boolean supportsComments() {
+		DBType dbType = SystemConfig.getAppCenterDBType();
+		return dbType == DBType.MySQL || dbType == DBType.GBASE8CByMySQL || dbType == DBType.GBASE8CByOracle || dbType == DBType.GBASE8A;
+	}
+
+	/**
 	 安装包
 
 	 @param lang 语言
@@ -2938,6 +2944,9 @@ public class Glo
 				case MSSQL:
 				case DM:
 				case Oracle:
+				case KingBaseR3:
+				case KingBaseR6:
+				case KingBaseR8:
 				case GBASE8CByOracle:
 					if (DBAccess.IsExitsTableCol("GPM_Menu", "UrlPath") == false)
 						DBAccess.RunSQL("ALTER TABLE GPM_Menu ADD  UrlPath VARCHAR(500)");
@@ -2995,16 +3004,16 @@ public class Glo
 		{
 			if (DBAccess.IsExitsTableCol("Sys_FormTree", "ShortName") == false)
 			{
-				String sql = "ALTER TABLE Sys_FormTree ADD  ShortName VARCHAR(200) COMMENT '简称'";
-				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
-					sql="ALTER TABLE Sys_FormTree ADD  ShortName VARCHAR(200)";
+				String sql = "ALTER TABLE Sys_FormTree ADD  ShortName VARCHAR(200)";
+				if(supportsComments())
+					sql += " COMMENT '简称'";
 				DBAccess.RunSQL(sql);
 			}
 			if (DBAccess.IsExitsTableCol("Sys_FormTree", "DomainExt") == false)
 			{
-				String sql = "ALTER TABLE Sys_FormTree ADD  DomainExt  VARCHAR(100) COMMENT '域/系统编号'";
-				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
-					sql="ALTER TABLE Sys_FormTree ADD  DomainExt  VARCHAR(100)";
+				String sql = "ALTER TABLE Sys_FormTree ADD  DomainExt  VARCHAR(100) ";
+				if(supportsComments())
+					sql += " COMMENT '域/系统编号'";
 				DBAccess.RunSQL(sql);
 			}
 		}
@@ -3019,12 +3028,9 @@ public class Glo
 		{
 			if (DBAccess.IsExitsTableCol("Sys_FormTree", "DirType") == false)
 			{
-				String sql = "ALTER TABLE Sys_FormTree ADD  DirType Int(11) COMMENT '目录类型'";
-				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL
-						|| SystemConfig.getAppCenterDBType() == DBType.DM
-						|| SystemConfig.getAppCenterDBType() == DBType.Oracle
-						|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
-					sql="ALTER TABLE Sys_FormTree ADD  DirType INTEGER";
+				String sql = "ALTER TABLE Sys_FormTree ADD  DirType INTEGER";
+				if(supportsComments())
+					sql += " COMMENT '目录类型'";
 				DBAccess.RunSQL(sql);
 			}
 		}
@@ -3040,34 +3046,25 @@ public class Glo
 			//流程共享
 			if (DBAccess.IsExitsTableCol("WF_Flow", "ShareSln") == false)
 			{
-				String sql = "ALTER TABLE WF_Flow ADD  ShareSln Int(11) COMMENT '流程共享方案'";
-				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL
-						|| SystemConfig.getAppCenterDBType() == DBType.DM
-						|| SystemConfig.getAppCenterDBType() == DBType.Oracle
-						|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
-					sql="ALTER TABLE WF_Flow ADD  ShareSln INTEGER";
+				String sql = "ALTER TABLE WF_Flow ADD  ShareSln INTEGER";
+				if(supportsComments())
+					sql += " COMMENT '流程共享方案'";
 				DBAccess.RunSQL(sql);
 			}
 			//表单共享
 			if (DBAccess.IsExitsTableCol("Sys_MapData", "ShareSln") == false)
 			{
-				String sql = "ALTER TABLE Sys_MapData ADD  ShareSln Int(11) COMMENT '表单共享方案'";
-				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL
-						|| SystemConfig.getAppCenterDBType() == DBType.DM
-						|| SystemConfig.getAppCenterDBType() == DBType.Oracle
-						|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
-					sql="ALTER TABLE Sys_MapData ADD  ShareSln INTEGER";
+				String sql = "ALTER TABLE Sys_MapData ADD  ShareSln INTEGER";
+				if(supportsComments())
+					sql += " COMMENT '表单共享方案'";
 				DBAccess.RunSQL(sql);
 			}
 			//显示列
 			if (DBAccess.IsExitsTableCol("Sys_MapData", "ShowColModel") == false)
 			{
-				String sql = "ALTER TABLE Sys_MapData ADD  ShowColModel Int(11) COMMENT '显示列'";
-				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL
-						|| SystemConfig.getAppCenterDBType() == DBType.DM
-						|| SystemConfig.getAppCenterDBType() == DBType.Oracle
-						|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
-					sql="ALTER TABLE Sys_MapData ADD  ShowColModel INTEGER";
+				String sql = "ALTER TABLE Sys_MapData ADD  ShowColModel INTEGER";
+				if(supportsComments())
+					sql += " COMMENT '显示列'";
 				DBAccess.RunSQL(sql);
 			}
 		}
@@ -3077,48 +3074,62 @@ public class Glo
 		}
 		///#endregion 检查表单共享、流程共享字段是否存在
 
+		///#region 检查WF_Node
+		try
+		{
+			if (DBAccess.IsExitsTableCol("WF_Node", "CancelNodes") == false)
+			{
+				String sql = "ALTER TABLE WF_Node ADD  CancelNodes VARCHAR(200)";
+				if(supportsComments())
+					sql += " COMMENT '可撤销的节点'";
+				DBAccess.RunSQL(sql);
+			}
+		}
+		catch (Exception e)
+		{
+			throw new Exception("err@检查WF_Node表中[CancelNodes]字段时出现异常;@异常信息:" + e.getMessage());
+		}
+		///#endregion 检查WF_Node
+
 		///#region 检查SQL、JS、TS字段是否存在
 		try
 		{
 			//SQL脚本内容
 			if (DBAccess.IsExitsTableCol("Frm_Method", "SQLScript") == false)
 			{
-				String sql = "ALTER TABLE Frm_Method ADD  SQLScript TEXT COMMENT 'SQL脚本内容'";
-				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.DM)
-					sql="ALTER TABLE Frm_Method ADD  SQLScript TEXT";
+				String sql = "ALTER TABLE Frm_Method ADD  SQLScript TEXT";
 				if(SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 					sql="ALTER TABLE Frm_Method ADD  SQLScript CLOB";
+				if(supportsComments())
+					sql += " COMMENT 'SQL脚本内容'";
 				DBAccess.RunSQL(sql);
 			}
 			//JS脚本内容
 			if (DBAccess.IsExitsTableCol("Frm_Method", "JSScript") == false)
 			{
-				String sql = "ALTER TABLE Frm_Method ADD  JSScript TEXT COMMENT 'JS脚本内容'";
-				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.DM)
-					sql="ALTER TABLE Frm_Method ADD  JSScript TEXT ";
+				String sql = "ALTER TABLE Frm_Method ADD  JSScript TEXT";
 				if(SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 					sql="ALTER TABLE Frm_Method ADD  JSScript CLOB ";
+				if(supportsComments())
+					sql += " COMMENT 'JS脚本内容'";
 				DBAccess.RunSQL(sql);
 			}
 			//TS脚本内容
 			if (DBAccess.IsExitsTableCol("Frm_Method", "TSScript") == false)
 			{
-				String sql = "ALTER TABLE Frm_Method ADD  TSScript TEXT COMMENT 'TS脚本内容'";
-				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.DM)
-					sql="ALTER TABLE Frm_Method ADD  TSScript TEXT";
+				String sql = "ALTER TABLE Frm_Method ADD  TSScript TEXT";
 				if(SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 					sql="ALTER TABLE Frm_Method ADD  TSScript CLOB";
+				if(supportsComments())
+					sql += " COMMENT 'TS脚本内容'";
 				DBAccess.RunSQL(sql);
 			}
 			//执行按钮
 			if (DBAccess.IsExitsTableCol("Frm_Method", "BtnDoneText") == false)
 			{
-				String sql = "ALTER TABLE Frm_Method ADD  BtnDoneText VARCHAR(100) COMMENT '执行按钮'";
-				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL
-						|| SystemConfig.getAppCenterDBType() == DBType.DM
-						|| SystemConfig.getAppCenterDBType() == DBType.Oracle
-						|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
-					sql="ALTER TABLE Frm_Method ADD  BtnDoneText VARCHAR(100)";
+				String sql = "ALTER TABLE Frm_Method ADD  BtnDoneText VARCHAR(100)";
+				if(supportsComments())
+					sql += " COMMENT '执行按钮'";
 				DBAccess.RunSQL(sql);
 			}
 		}
@@ -3127,27 +3138,6 @@ public class Glo
 			throw new Exception("err@检查检查SQL、JS、TS字段时出现异常;@异常信息:" + e.getMessage());
 		}
 		///#endregion 检查SQL、JS、TS字段是否存在
-
-		///#region 检查WF_Node
-		try
-		{
-			if (DBAccess.IsExitsTableCol("WF_Node", "CancelNodes") == false)
-			{
-				String sql = "ALTER TABLE WF_Node ADD  CancelNodes VARCHAR(200) COMMENT '可撤销的节点'";
-				if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL
-						|| SystemConfig.getAppCenterDBType() == DBType.DM
-						|| SystemConfig.getAppCenterDBType() == DBType.Oracle
-						|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
-					sql="ALTER TABLE WF_Node ADD  CancelNodes VARCHAR(200)";
-				DBAccess.RunSQL(sql);
-			}
-		}
-		catch (Exception e)
-		{
-			throw new Exception("err@检查WF_Node的字段时出现异常;@异常信息:" + e.getMessage());
-		}
-
-		///#endregion 检查WF_Node
 
 		//#region 处理密码加密.
 		String pass = SystemConfig.getUserDefaultPass();
@@ -4653,7 +4643,6 @@ public class Glo
 	 @param srcUrl
 	 @param srcPage
 	 @param hanlerPage
-	 @param etc
 	 */
 	public static void DealErrInfo(String errInfo, String srcUrl, String srcPage, String hanlerPage)
 	{

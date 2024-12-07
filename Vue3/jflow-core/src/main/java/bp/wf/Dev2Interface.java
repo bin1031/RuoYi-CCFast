@@ -14205,7 +14205,7 @@ c	*/
 		String msg = null;
 
 
-			///#region 获取表单方案
+		///#region 获取表单方案
 		//求主键. 如果该表单挂接到流程上.
 		if (nodeid != 0)
 		{
@@ -14245,289 +14245,29 @@ c	*/
 				}
 			}
 		}
-
-
-			///#endregion 获取表单方案
-
-		//获取上传文件是否需要加密
-		boolean fileEncrypt = SystemConfig.isEnableAthEncrypt();
-
-
-			///#region 文件上传的iis服务器上 or db数据库里.
-		if (athDesc.getAthSaveWay() == AthSaveWay.IISServer)
-		{
-			String savePath = athDesc.getSaveTo();
-
-			if (savePath.contains("@") == true || savePath.contains("*") == true)
-			{
-				/*如果有变量*/
-				savePath = savePath.replace("*", "@");
-
-				if (savePath.contains("@") && nodeid != 0)
-				{
-					/*如果包含 @ */
-					bp.wf.Flow flow = new bp.wf.Flow(flowNo);
-					bp.wf.GERpt myen = flow.getHisGERpt();
-					myen.setOID(workid);
-					myen.RetrieveFromDBSources();
-					savePath = bp.wf.Glo.DealExp(savePath, myen, null);
-				}
-				if (savePath.contains("@") == true)
-				{
-					throw new RuntimeException("@路径配置错误,变量没有被正确的替换下来." + savePath);
-				}
-			}
-			else
-			{
-				savePath = athDesc.getSaveTo() + "/" + pkVal;
-			}
-
-			//替换关键的字串.
-			savePath = savePath.replace("\\\\", "/");
-
-			try
-			{
-				if ((new File(savePath)).isDirectory() == false)
-				{
-					(new File(savePath)).mkdirs();
-				}
-			}
-			catch (RuntimeException ex)
-			{
-				throw new RuntimeException("err@创建路径出现错误，可能是没有权限或者路径配置有问题:" + savePath + "@异常信息:" + ex.getMessage());
-			}
-
-			String guid = DBAccess.GenerGUID(0, null, null);
-			String ext = fileName.substring(fileName.lastIndexOf("."));
-			String realSaveTo = savePath + "/" + guid + "." + fileName;
-			realSaveTo = realSaveTo.replace("~", "-");
-			realSaveTo = realSaveTo.replace("'", "-");
-			realSaveTo = realSaveTo.replace("*", "-");
-			if (fileEncrypt == true)
-			{
-				String strtmp = realSaveTo + ".tmp";
-				if ((new File(filePath)).isFile() == true)
-				{
-					try {
-						Files.copy(Paths.get(filePath), Paths.get(strtmp), StandardCopyOption.COPY_ATTRIBUTES); //先明文保存到本地(加个后缀名.tmp)
-					} catch (IOException e) {
-						throw new RuntimeException(e);
-					}
-				}
-				else
-				{
-					return "err@需要保存的文件不存在";
-				}
-
-				AesEncodeUtil.encryptFile(strtmp, strtmp.replace(".tmp", "")); //加密
-				(new File(strtmp)).delete(); //删除临时文件
-			}
-			else
-			{
-				//文件保存的路径
-				if ((new File(filePath)).isFile() == true)
-				{
-					try {
-						Files.copy(Paths.get(filePath), Paths.get(realSaveTo), StandardCopyOption.COPY_ATTRIBUTES);
-					} catch (IOException e) {
-						throw new RuntimeException(e);
-					}
-				}
-				else
-				{
-					return "err@需要保存的文件不存在";
-				}
-			}
-
-			File info = new File(realSaveTo);
-			FrmAttachmentDB dbUpload = new FrmAttachmentDB();
-			dbUpload.setMyPK(guid); // athDesc.getFrmID() + oid.ToString();
-			dbUpload.setNodeID(nodeid);
-			dbUpload.setSort(sort);
-			dbUpload.setFrmID(athDesc.getFrmID());
-			dbUpload.setFKFrmAttachment(athNo);
-
-			dbUpload.setFileExts(ext);
-			dbUpload.setFID(fid);
-			if (fileEncrypt == true)
-			{
-				dbUpload.SetPara("IsEncrypt", 1);
-			}
-
-
-				///#region 处理文件路径，如果是保存到数据库，就存储pk.
-			if (athDesc.getAthSaveWay() == AthSaveWay.IISServer)
-			{
-				//文件方式保存
-				dbUpload.setFileFullName(realSaveTo);
-			}
-
-			if (athDesc.getAthSaveWay() == AthSaveWay.FTPServer)
-			{
-				//保存到数据库
-				dbUpload.setFileFullName(dbUpload.getMyPK());
-			}
-
-				///#endregion 处理文件路径，如果是保存到数据库，就存储pk.
-
-			dbUpload.setFileName(fileName);
-			dbUpload.setFileSize((float)info.length());
-			dbUpload.setRDT(DataType.getCurrentDateTimess());
-			dbUpload.setRec(WebUser.getNo());
-			dbUpload.setRecName(WebUser.getName());
-			dbUpload.setDeptNo(WebUser.getDeptNo());
-			dbUpload.setDeptName(WebUser.getDeptName());
-			dbUpload.setRefPKVal(pkVal);
-			dbUpload.setMyNote(myNote);
-
-			dbUpload.SetValByKey(FrmAttachmentDBAttr.NoOfObj, athDesc.getNoOfObj());
-			dbUpload.Insert();
-
-			if (athDesc.getAthSaveWay() == AthSaveWay.DB)
-			{
-				//执行文件保存.
-				DBAccess.SaveFileToDB(realSaveTo, dbUpload.getEnMap().getPhysicsTable(), "MyPK", dbUpload.getMyPK(), "FDB");
-			}
-		}
-
-			///#endregion 文件上传的iis服务器上 or db数据库里.
-
-
-		//#region 保存到数据库 / FTP服务器上 / OSS服务器上.
-		if (athDesc.getAthSaveWay() == AthSaveWay.DB || athDesc.getAthSaveWay() == AthSaveWay.FTPServer || athDesc.getAthSaveWay() == AthSaveWay.OSS)
-		{
-			String guid = DBAccess.GenerGUID(0, null, null);
-
-			//把文件临时保存到一个位置.
-			String temp = SystemConfig.getPathOfTemp() + "" + guid + ".tmp";
-
-			if (fileEncrypt == true)
-			{
-
-				String strtmp = SystemConfig.getPathOfTemp() + "" + guid + "_Desc" + ".tmp";
-				if ((new File(filePath)).isFile() == true)
-				{
-					Files.copy(Paths.get(filePath), Paths.get(strtmp), StandardCopyOption.COPY_ATTRIBUTES); //先明文保存到本地(加个后缀名.tmp)
-				}
-				else
-				{
-					return "err@需要保存的文件不存在";
-				}
-
-				AesEncodeUtil.encryptFile(strtmp, temp); //加密
-				(new File(strtmp)).delete(); //删除临时文件
-			}
-			else
-			{
-				//文件保存的路径
-				if ((new File(filePath)).isFile() == true)
-				{
-					try {
-						Files.copy(Paths.get(filePath), Paths.get(temp), StandardCopyOption.COPY_ATTRIBUTES);
-					} catch (IOException e) {
-						throw new RuntimeException(e);
-					}
-				}
-				else
-				{
-					return "err@需要保存的文件不存在";
-				}
-			}
-			String ext = fileName.substring(fileName.lastIndexOf("."));
-
-			File info = new File(temp);
-			FrmAttachmentDB dbUpload = new FrmAttachmentDB();
-			dbUpload.setMyPK(DBAccess.GenerGUID(0, null, null));
-			dbUpload.setSort(sort);
-			dbUpload.setNodeID(nodeid);
-			dbUpload.setFrmID(athDesc.getFrmID());
-
-			dbUpload.setFKFrmAttachment(athDesc.getMyPK());
-			dbUpload.setFileExts(ext);
-			dbUpload.setFID(fid); //流程id.
-			if (fileEncrypt == true)
-			{
-				dbUpload.SetPara("IsEncrypt", 1);
-			}
-
-			if (athDesc.getAthUploadWay() == AthUploadWay.Inherit)
-			{
-				/*如果是继承，就让他保持本地的PK. */
-				dbUpload.setRefPKVal( pkVal.toString());
-			}
-
-			if (athDesc.getAthUploadWay() == AthUploadWay.Interwork)
-			{
-				/*如果是协同，就让他是PWorkID. */
-				Paras ps = new Paras();
-				ps.SQL = "SELECT PWorkID FROM WF_GenerWorkFlow WHERE WorkID=" + SystemConfig.getAppCenterDBVarStr() + "WorkID";
-				ps.Add("WorkID", pkVal, false);
-				String pWorkID = String.valueOf(DBAccess.RunSQLReturnValInt(ps, 0));
-				if (pWorkID == null || Objects.equals(pWorkID, "0"))
-				{
-					pWorkID = pkVal;
-				}
-
-				dbUpload.setRefPKVal( pWorkID);
-			}
-
-			dbUpload.setFrmID(athDesc.getFrmID());
-			dbUpload.setFKFrmAttachment(athDesc.getMyPK());
-			dbUpload.setFileName(fileName);
-			dbUpload.setFileSize((float)info.length());
-			dbUpload.setRDT(DataType.getCurrentDateTimess());
-			dbUpload.setRec(WebUser.getNo());
-			dbUpload.setRecName(WebUser.getName());
-			dbUpload.setDeptNo(WebUser.getDeptNo());
-			dbUpload.setDeptName(WebUser.getDeptName());
-			dbUpload.setUploadGUID(guid);
-			dbUpload.setMyNote(myNote);
-
-			if (athDesc.getAthSaveWay() == AthSaveWay.DB)
-			{
-				dbUpload.Insert();
-				//把文件保存到指定的字段里.
-				dbUpload.SaveFileToDB("FileDB", temp);
-			}
-
-			if (athDesc.getAthSaveWay() == AthSaveWay.FTPServer)
-			{
-				/*保存到fpt服务器上.*/
-				SimpleDateFormat sdf = new SimpleDateFormat("yyyy_MM");
-				String ny = sdf.format(new Date());
-				String workDir = ny + "/" + athDesc.getFrmID() + "/";
-				FtpUtil ftpUtil = bp.wf.Glo.getFtpUtil();
-
-				ftpUtil.changeWorkingDirectory(workDir, true);
-
-				// 把文件放在FTP服务器上去.
-				ftpUtil.uploadFile(guid + "." + dbUpload.getFileExts(), temp);
-
-				ftpUtil.releaseConnection();
-				//设置路径.
-				dbUpload.setFileFullName(ny + "//" + athDesc.getFrmID() + "//" + guid + "." + dbUpload.getFileExts());
-				dbUpload.Insert();
-				(new File(temp)).delete();
-			}
-			// 文件上传到OSS服务器上
-			if(athDesc.getAthSaveWay() == AthSaveWay.OSS)
-			{
-				SimpleDateFormat sdf = new SimpleDateFormat("yyyy_MM");
-				String ny = sdf.format(new Date());
-				String fName = ny + File.separator + athDesc.getFrmID() + File.separator + guid + "." + dbUpload.getFileExts();
-				//调用OSS工具类上传
-				OSSUploadFileUtils.uploadFile(fName, Files.newInputStream(new File(temp).toPath()));
-				//设置路径.
-				dbUpload.setFileFullName(fName);
-				dbUpload.Insert();
-				(new File(temp)).delete();
-			}
-
-		}
-
-			///#endregion 保存到数据库.
-
-		return "";
+		String guid = DBAccess.GenerGUID();
+		String exts = fileName.substring(fileName.lastIndexOf("."));
+		//保存到临时文件
+		File info = new File(filePath);
+		FrmAttachmentDB dbUpload = new FrmAttachmentDB();
+		dbUpload.setMyPK(guid);
+		dbUpload.setRefPKVal(pkVal);
+		dbUpload.setFID(fid);
+		dbUpload.setSort(sort);
+		dbUpload.setNodeID(nodeid);
+		dbUpload.setFrmID(athDesc.getFrmID());
+		dbUpload.setFKFrmAttachment(athDesc.getMyPK());
+		dbUpload.setFileName(fileName);
+		dbUpload.setFileSize((float)info.length());
+		dbUpload.setFileExts(exts);
+		dbUpload.setRDT(DataType.getCurrentDateTimess());
+		dbUpload.setRec(WebUser.getNo());
+		dbUpload.setRecName(WebUser.getName());
+		dbUpload.setDeptNo(WebUser.getDeptNo());
+		dbUpload.setDeptName(WebUser.getDeptName());
+		dbUpload.SetPara("IsEncrypt", bp.difference.SystemConfig.isEnableAthEncrypt() ? 1 : 0);
+		dbUpload.GenerFileUpload(filePath, athDesc,false);
+		return "成功添加附件";
 	}
 		///#endregion 页面.
 

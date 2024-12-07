@@ -1929,7 +1929,7 @@ public class CCFormAPI extends Dev2Interface
 
 	}
 
-	public static DataTable GetDtlInfoByPage(MapDtl dtl, Entity en, String dtlRefPKVal, int pageIdx,String paras) throws Exception {
+	public static String GetDtlInfoByPage(MapDtl dtl, Entity en, String dtlRefPKVal, int pageIdx,String paras) throws Exception {
 		GEDtls dtls = new GEDtls(dtl.getNo());
 		QueryObject qo = new QueryObject(dtls);
 		switch (dtl.getDtlOpenType())
@@ -2024,9 +2024,31 @@ public class CCFormAPI extends Dev2Interface
 			//增加排序.
 			qo.addOrderBy("Idx,OID");
 		}
+		DataTable dt = null;
+		int pageSize = dtl.GetParaInt("PageSize");
+		if(SystemConfig.getAppCenterDBType() == DBType.MSSQL){
+			String sql = qo.getSQL();
+			int top = pageSize * (pageIdx - 1);
+			sql = sql.replace("TOP 99999"," ");
+			sql+="  offset "+top+" rows fetch next "+pageSize+" rows only";
+			Paras myParas = qo.getMyParas();
+			myParas.SQL = sql;
+			dt = DBAccess.RunSQLReturnTable(myParas);
+			dt.TableName="DT";
+		}else{
+			qo.DoQuery("OID",pageSize,pageIdx);
+			dt = dtls.ToDataTableField("DT");
+		}
+		DataTable dtCount = new DataTable("Count");
+		dtCount.Columns.Add("Number");
+		DataRow dr = dtCount.NewRow();
+		dr.setValue(0,qo.GetCount());
+		dtCount.Rows.add(dr);
+		DataSet ds = new DataSet();
+		ds.Tables.add(dt);
+		ds.Tables.add(dtCount);
+		return bp.tools.Json.ToJson(ds);
 
-		qo.DoQuery("OID",dtl.GetParaInt("PageSize"),pageIdx);
-		return dtls.ToDataTableField("dt");
 	}
 	public static int GetDtlCount(MapDtl dtl, Entity en, String dtlRefPKVal, boolean isReload,String paras) throws Exception {
 		QueryObject qo = null;

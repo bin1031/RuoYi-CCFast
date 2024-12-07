@@ -7,6 +7,7 @@ import bp.port.Dept;
 import bp.port.DeptAttr;
 import bp.port.Depts;
 import bp.tools.FileAccess;
+import bp.tools.StringUtils;
 import bp.web.*;
 import bp.sys.*;
 import bp.en.*;
@@ -2466,11 +2467,28 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 
 						String sno="";
 						String snoT="";
+						String statem="";
 						for (int j = 0; j < stations.length; j++) {
-							String sql ="select no  from port_station where name = '"+stations[j]+"' and orgno ='"+OrgNo+"'";
-							String stationNo = DBAccess.RunSQLReturnString(sql);
-							sno += stationNo + ",";
-							snoT += stations[j] + ",";
+							String[] statStr= new String[]{};
+							statStr= stations[j].split(",");
+							for(int k = 0; k < statStr.length; k++){
+								statem = statStr[k];
+								String sql ="select no  from port_station where name = '"+statem+"' and orgno ='"+OrgNo+"'";
+
+								String stationNo = DBAccess.RunSQLReturnString(sql);
+								if(StringUtils.isEmpty(stationNo)){
+									Station st = new Station();
+									st.setNo(DBAccess.GenerGUID());
+									st.setOrgNo(OrgNo);
+									st.setName(statem);
+									st.setFKStationType("1");
+									st.Insert();
+									stationNo=st.getNo();
+								}
+
+								sno += stationNo + ",";
+								snoT += statem + ",";
+							}
 						}
 						demp.setStationNoT(snoT.equals("") ? snoT : snoT.substring(0, snoT.length() - 1));
 						demp.setStationNo(sno.equals("") ? sno : sno.substring(0, sno.length() - 1));

@@ -8,6 +8,9 @@ import java.util.Hashtable;
 public class Glo {
 
     public static String DealSQLStringEnumFormat(String cfgString) {
+        if (cfgString.contains("@") == false)
+            return cfgString;
+
         //把这个string,转化SQL. @tuanyuan=团员@dangyuan=党员
         AtPara ap = new AtPara(cfgString);
         String sql = "";

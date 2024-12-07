@@ -3,7 +3,6 @@ package bp.wf.httphandler;
 import bp.da.*;
 import bp.difference.StringHelper;
 import bp.difference.handler.CommonUtils;
-import bp.en.UIContralType;
 import bp.sys.*;
 import bp.sys.CCFormAPI;
 import bp.web.*;
@@ -2924,6 +2923,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			}
 		}
 
+
 		//流程查询小页面.
 		if (this.getDoWhat().equals(DoWhatList.FlowSearchSmall) == true)
 		{
@@ -2987,6 +2987,12 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		String enName = this.GetRequestVal("EnName");
 		String pkval = this.GetRequestVal("PKVal");
 		String sortNo = this.GetRequestVal("SortNo");
+		String isReadonly = this.GetRequestVal("isReadonly");
+		String examineMode = this.GetRequestVal("examineMode");
+		if(DataType.IsNullOrEmpty(examineMode)==true){
+			examineMode = "trackTimeMode";
+		}
+
 
 
 		if (DataType.IsNullOrEmpty(token) == false)
@@ -3261,6 +3267,39 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		if (this.getDoWhat().equals(DoWhatList.Draft) == true)
 		{
 			return "url@Draft.htm?FK_Flow=" + flowNo;
+		}
+
+		//vue3-查询EnName
+		if (this.getDoWhat().equals(DoWhatList.EntitySearch) == true)
+		{
+			if(DataType.IsNullOrEmpty(enName)){
+				return "err@执行 EntitySearch 需要EnName参数。";
+			}
+			return "url@./Comm/Search.htm?EnName=" + enName + "&Token=" + token;
+		}
+		//vue3-低代码 NoName类型实体
+		if(this.getDoWhat().equals(DoWhatList.EntityNoName) == true){
+			if(DataType.IsNullOrEmpty(this.getFrmID())){
+				return "err@执行 EntityNoName 需要FrmID参数。";
+			}
+			return "url@CCFast/CCBill/SearchEntityNoName.htm?displayMode=table&FrmID=" + this.getFrmID() +"&Token=" + token;
+		}
+		//vue3-低代码 Bill类型单据
+		if(this.getDoWhat().equals(DoWhatList.EntityBill) == true){
+			if(DataType.IsNullOrEmpty(this.getFrmID())){
+				return "err@执行 EntityBill 需要FrmID参数。";
+			}
+			return "url@CCFast/CCBill/SearchBill.htm?displayMode=table&FrmID=" + this.getFrmID() +"&Token=" + token;
+		}
+		//vue3-审核组件
+		if(this.getDoWhat().equals(DoWhatList.WorkCheck) == true){
+
+			long workID = this.GenerWorkIDByEntityPK();
+			if (workID == 0)
+			{
+				return "err@执行 WorkCheck 需要WorkID/NodeID参数.";
+			}
+			return "url@WF/WorkOpt/WorkCheck.htm?WorkID=" + workID + "&NodeID=" + this.getNodeID()  + "&Token=" + token;
 		}
 
         //我发起的

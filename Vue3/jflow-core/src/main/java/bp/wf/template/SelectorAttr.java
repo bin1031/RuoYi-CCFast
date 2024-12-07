@@ -52,4 +52,8 @@ public class SelectorAttr extends EntityNoNameAttr
 	 是否启用角色搜索范围限定
 	*/
 	public static final String IsEnableStaRange = "IsEnableStaRange";
+	/**
+	 * 是否加载默认的人员(对使用通用人员选择器有效)？
+	 */
+	public static final String IsEnableLoadDefaulEmps = "IsEnableLoadDefaulEmps";
 }

@@ -17,6 +17,10 @@ public class DoWhatList
 	public static final String FlowSearch = "FlowSearch";
 	public static final String FlowSearchSmall = "FlowSearchSmall";
 	public static final String FlowSearchSmallSingle = "FlowSearchSmallSingle";
+	public static final String EntitySearch = "EntitySearch";
+	public static final String EntityNoName = "EntityNoName";
+	public static final String EntityBill = "EntityBill";
+	public static final String WorkCheck = "WorkCheck";
 	public static final String Emps = "Emps";
 	public static final String EmpWorks = "EmpWorks";
 	public static final String MyFlow = "MyFlow";

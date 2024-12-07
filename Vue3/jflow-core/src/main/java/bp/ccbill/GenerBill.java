@@ -1,5 +1,7 @@
 package bp.ccbill;
 
+import bp.da.DataRow;
+import bp.da.DataTable;
 import bp.en.*; import bp.en.Map;
 import bp.wf.*;
 import bp.*;
@@ -427,10 +429,75 @@ public class GenerBill extends Entity
 		///#endregion
 
 		///#region 方法操作.
-		@Override
+
+	public final DataTable GenerToolbar()
+{
+	///#region 单据功能.
+	DataTable dt = new DataTable();
+	dt.Columns.Add("No");
+	dt.Columns.Add("Name");
+	dt.Columns.Add("Icon");
+	dt.Columns.Add("GroupID");
+
+	DataRow dr = dt.NewRow();
+
+	if (this.getBillState() == BillState.Draft || this.getBillState() == BillState.Blank || this.getBillState() == BillState.Editing)
+	{
+		dr.setValue("No", "Save");
+		dr.setValue("Name", "保存表单");
+		dr.setValue("Icon", "Save");
+		dr.setValue("GroupID", "MyBill");
+		dt.Rows.add(dr);
+
+		dr = dt.NewRow();
+		dr.setValue("No", "SaveAndFrmOver");
+		dr.setValue("Name", "保存并归档");
+		dr.setValue("Icon", "Save");
+		dr.setValue("GroupID", "MyBill");
+		dt.Rows.add(dr);
+
+		dr = dt.NewRow();
+		dr.setValue("No", "FrmOver");
+		dr.setValue("Name", "归档");
+		dr.setValue("Icon", "New");
+		dr.setValue("GroupID", "MyBill");
+		dt.Rows.add(dr);
+
+		dr = dt.NewRow();
+		dr.setValue("No", "Delete");
+		dr.setValue("Name", "删除");
+		dr.setValue("Icon", "Delete");
+		dr.setValue("GroupID", "MyBill");
+		dt.Rows.add(dr);
+	}
+
+	//归档
+	if (this.getBillState() == BillState.FrmOver)
+	{
+		dr = dt.NewRow();
+		dr.setValue("No", "ArchiveUn");
+		dr.setValue("Name", "撤销归档");
+		dr.setValue("Icon", "Redo");
+		dr.setValue("GroupID", "MyBill");
+		dt.Rows.add(dr);
+	}
+
+	dr = dt.NewRow();
+	dr.setValue("No", "MyBill");
+	dr.setValue("Name", "原始表单");
+	dr.setValue("Icon", "Call");
+	dr.setValue("GroupID", "MyBill");
+	dt.Rows.add(dr);
+	///#endregion 单据功能.
+
+	return dt;
+}
+
+	@Override
 		protected  boolean beforeUpdateInsertAction() throws Exception {
 			this.SetValByKey(GenerBillAttr.SendDT, bp.da.DataType.getCurrentDateTime());
 			return super.beforeUpdateInsertAction();
 		}
+
 		///#endregion 方法操作.
 }

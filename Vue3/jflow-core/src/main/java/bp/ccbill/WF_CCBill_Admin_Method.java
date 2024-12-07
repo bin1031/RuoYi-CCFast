@@ -8,14 +8,14 @@ import bp.wf.*;
 import bp.wf.httphandler.*;
 import bp.ccbill.template.*;
 
-/** 
+/**
  页面功能实体
 */
 public class WF_CCBill_Admin_Method extends bp.difference.handler.DirectoryPageBase
 {
 
 		///#region 属性.
-	/** 
+	/**
 	 模块编号
 	*/
 	public final String getModuleNo()
@@ -23,7 +23,7 @@ public class WF_CCBill_Admin_Method extends bp.difference.handler.DirectoryPageB
 		String str = this.GetRequestVal("ModuleNo");
 		return str;
 	}
-	/** 
+	/**
 	 菜单ID.
 	*/
 	public final String getMenuNo()
@@ -75,22 +75,22 @@ public class WF_CCBill_Admin_Method extends bp.difference.handler.DirectoryPageB
 		//return "复制成功.";
 	}
 
-	/** 
+	/**
 	 构造函数
 	*/
 	public WF_CCBill_Admin_Method()
 	{
 
 	}
-	/** 
+	/**
 	 其他业务流程
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String FlowEtc_Save() throws Exception {
 		//当前表单的信息
 		MapData mapData = new MapData(this.getFrmID());
-
+		String flowModel= this.GetRequestVal("FlowModel");
 
 			///#region 第1步: 创建一个流程.
 		//首先创建流程. 参数都通过 httrp传入了。
@@ -116,13 +116,12 @@ public class WF_CCBill_Admin_Method extends bp.difference.handler.DirectoryPageB
 		nd.Update();
 
 
-			///#endregion 创建一个流程.
+		///#endregion 创建一个流程.
 
 
-			///#region 第2步 把表单导入到流程上去.
+		///#region 第2步 把表单导入到流程上去.
 		//如果是发起流程的方法，就要表单的字段复制到，流程的表单上去.
 		WF_Admin_FoolFormDesigner_ImpExp handlerFrm = new WF_Admin_FoolFormDesigner_ImpExp();
-		//   handler.AddPara
 		handlerFrm.Imp_CopyFrm("ND" + Integer.parseInt(flowNo + "01"), this.getFrmID());
 
 		//把Title,BillNo隐藏
@@ -174,6 +173,61 @@ public class WF_CCBill_Admin_Method extends bp.difference.handler.DirectoryPageB
 		mapAttrB.setName("单据编号");
 		mapAttrB.Update();
 
+		//#region 增加单次流程.
+		if (flowModel.equals("FlowSingleRefData") == true || flowModel.equals("FlowSingleCopyData")==true)
+		{
+			mapAttr.setFrmID(this.getFrmID());
+			mapAttr.setKeyOfEn("WFState" + flowNo);
+			mapAttr.setName("状态");
+			mapAttr.setUIBindKey("FlowSingleState"); //未审核,审核中,成功完成,中间完成.
+			mapAttr.setUIContralType(UIContralType.DDL);
+			mapAttr.setUIVisible(false);
+			mapAttr.setLGType(FieldTypeS.Enum);
+			mapAttr.setMyDataType(DataType.AppInt);
+			mapAttr.Insert();
+
+			mapAttr.setFrmID(this.getFrmID());
+			mapAttr.setKeyOfEn("Stater" + flowNo);
+			mapAttr.setName("发起人");
+			mapAttr.setUIContralType( UIContralType.TB);
+			mapAttr.setUIVisible(false);
+			mapAttr.setMyDataType(DataType.AppString);
+			mapAttr.Insert();
+
+			mapAttr.setFrmID(this.getFrmID());
+			mapAttr.setKeyOfEn("StaterName" + flowNo);
+			mapAttr.setName("发起人名称");
+			mapAttr.setUIContralType(UIContralType.TB);
+			mapAttr.setUIVisible(false);
+			mapAttr.setMyDataType(DataType.AppString);
+			mapAttr.Insert();
+
+			mapAttr.setFrmID(this.getFrmID());
+			mapAttr.setKeyOfEn("RDT" + flowNo);
+			mapAttr.setName("发起日期");
+			mapAttr.setUIContralType(UIContralType.TB);
+			mapAttr.setUIVisible(false);
+			mapAttr.setMyDataType(DataType.AppDateTime);
+			mapAttr.Insert();
+
+			mapAttr.setFrmID(this.getFrmID());
+			mapAttr.setKeyOfEn("FlowEndNode" + flowNo);
+			mapAttr.setName("停留节点");
+			mapAttr.setUIContralType(UIContralType.TB);
+			mapAttr.setUIVisible(false);
+			mapAttr.setMyDataType(DataType.AppInt);
+			mapAttr.Insert();
+
+			mapAttr.setFrmID(this.getFrmID());
+			mapAttr.setKeyOfEn("FlowEndNodeName" + flowNo);
+			mapAttr.setName("节点名称");
+			mapAttr.setUIContralType(UIContralType.TB);
+			mapAttr.setUIVisible(false);
+			mapAttr.setMyDataType(DataType.AppString);
+			mapAttr.Insert();
+		}
+		//#endregion 增加单次流程.
+
         //#endregion 把表单导入到流程上去.
 		//创建方法.
 		Method en = new Method();
@@ -189,39 +243,15 @@ public class WF_CCBill_Admin_Method extends bp.difference.handler.DirectoryPageB
 		en.setTag1(flowNo); //标记为空.
 		en.setMethodID(flowNo); // 就是流程编号.
 		en.setFlowNo(flowNo);
-		en.SetPara("EnName", "TS.CCBill.MethodFlowEtc"); //新增.
+		en.SetPara("EnName", "TS.CCBill.Method"+flowModel); //新增.
 		en.Insert();
-
-	 //   //创建查询菜单.放入到与该实体平行的位置.
-	 //   BP.CCFast.CCMenu.Menu menu = new BP.CCFast.CCMenu.Menu();
-	 //   menu.ModuleNo = this.ModuleNo; //隶属与实体一个模块.
-	 //   menu.setName(this.Name;
-	 //   menu.setIdx(0;
-	 ////   menu.MenuModel = "FlowEtc"; //
-	 //   menu.MenuModel = MethodModelClass.FlowEtc; //其他类型的业务流程..
-
-	 //   menu.Mark = "Search"; //流程查询.
-	 //   menu.setTag1(flowNo; //流程编号.
-	 //   menu.setNo(this.getFrmID() + "_" + flowNo;
-	 //   menu.Icon = "icon-paper-plane";
-	 //   menu.Insert();
-
 		//返回方法编号。
 		return en.getNo();
-
-
-		//// 第4步: 创建实体分组的方法.
-		//CrateFlowMenu_4_GroupMethod(MethodModelClass.FlowEtc, flowNo);
-
-		////创建流程目录与流程菜单.
-		//CrateFlow_5_Module(MethodModelClass.FlowEtc, flowNo);
-
-		//return this.getFrmID() + "_" + flowNo; //返回的方法ID;
 	}
-	/** 
+	/**
 	 创建基础信息变更流程
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String FlowBaseData_Save() throws Exception {
 
@@ -358,9 +388,9 @@ public class WF_CCBill_Admin_Method extends bp.difference.handler.DirectoryPageB
 	}
 
 
-	/** 
+	/**
 	 创建方法分组.
-	 
+
 	 @param menuModel
 	 @param flowNo
 	*/
@@ -419,9 +449,9 @@ public class WF_CCBill_Admin_Method extends bp.difference.handler.DirectoryPageB
 
 			///#endregion 第4步 创建方法.
 	}
-	/** 
+	/**
 	 创建菜单分组
-	 
+
 	 @param menuModel
 	 @param flowNo
 	*/

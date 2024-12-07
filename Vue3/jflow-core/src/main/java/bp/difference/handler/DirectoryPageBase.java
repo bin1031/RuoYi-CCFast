@@ -269,7 +269,7 @@ public abstract class DirectoryPageBase {
 		try{
 			if (ht != null && ht.containsKey(param))
 			{
-				String myval = ht.get(param) instanceof String ? (String)ht.get(param) : null;
+				String myval = ht.get(param) instanceof String ? ht.get(param).toString() : null;
 				if(myval == null)
 					return null;
 				try{

@@ -98,7 +98,7 @@ public class GEDtl extends EntityOID
 	 @param fk_mapdtl 节点ID
 	 @param _oid OID
 	*/
-	public GEDtl(String fk_mapdtl, int _oid) throws Exception {
+	public GEDtl(String fk_mapdtl, long _oid) throws Exception {
 		this.MapDtlNo = fk_mapdtl;
 		this.setOID(_oid);
 	}

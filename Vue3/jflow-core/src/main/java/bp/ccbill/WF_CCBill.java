@@ -1104,6 +1104,11 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         ht.put("DeleteEnable", DeleteEnable.toString());
         ht.put("FilingDoneEnable", FilingDoneEnable.toString());
         ht.put("FilingUnEnable", FilingUnEnable.toString());
+
+        //是否启用数据篡改？
+        if (dictState == 3 && CheckRoles(rols, "RecJuggle", mydepts, mystas) == true)
+            ht.put("RecJuggle", "1");
+
         return bp.tools.Json.ToJson(ht);
     }
 
@@ -1128,7 +1133,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
      * @throws Exception rte
      */
     public final String MyBill_SetEditing() throws Exception {
-        return Dev2Interface.SaveBillWork(this.getFrmID(), this.getWorkID());
+        return Dev2Interface.SaveBillWork( this.getWorkID());
     }
 
 
@@ -1165,7 +1170,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             rpt.setOID(this.getWorkID());
             //rpt.SetValByKey("BillState", BillState.Editing.getValue());
             rpt.Update();
-            String str = bp.ccbill.Dev2Interface.SaveBillWork(this.getFrmID(), this.getWorkID());
+            String str = bp.ccbill.Dev2Interface.SaveBillWork( this.getWorkID());
             return str;
         } catch (RuntimeException ex) {
             return "err@方法：MyBill_SaveIt 错误，在执行 SaveWork 期间出现错误:" + ex.getMessage();
@@ -1186,7 +1191,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         rpt.SetValByKey("BillState", BillState.FrmOver.getValue());
         rpt.Update();
 
-        String str = bp.ccbill.Dev2Interface.SubmitWork(this.getFrmID(), this.getWorkID());
+        String str = bp.ccbill.Dev2Interface.SubmitWork( this.getWorkID());
         return str;
     }
     /// <summary>
@@ -1194,23 +1199,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
     /// </summary>
     /// <returns></returns>
     public final String MyBill_ArchiveUn() throws Exception {
-        FrmBill fb = new FrmBill(this.getFrmID());
-
-        GenerBill gb = new GenerBill();
-        gb.setWorkID(this.getWorkID());
-        int i = gb.RetrieveFromDBSources();
-        if (i == 0)
-            return "err@信息丢失";
-
-        //设置为归档状态.
-        gb.setBillState(BillState.Editing);
-        gb.Update();
-        GEEntityOID rpt = new GEEntityOID(this.getFrmID(), this.getWorkID());
-        rpt.setOID(this.getWorkID());
-        rpt.SetValByKey("BillState", BillState.Editing.getValue());
-        rpt.Update();
-
-        bp.ccbill.Dev2Interface.WriteTrack(gb.getFrmID(), String.valueOf(this.getWorkID()), FrmActionType.UnArchive, "撤销归档成功.");
+        Dev2Interface.MyBill_ArchiveUn(this.getWorkID());
         return "撤销归档成功";
     }
     /// <summary>
@@ -1241,55 +1230,12 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         String str = bp.ccbill.Dev2Interface.Bill_UnSend(this.getFrmID(), this.getWorkID());
         return str;
     }
-
+    /// <summary>
+    /// 回滚重新审核
+    /// </summary>
+    /// <returns></returns>
     public final String MyBill_RebackFlow() throws Exception {
-        //处理单据审核回滚.
-        GenerBill gb = new GenerBill(this.getWorkID());
-        MapData md = new MapData(gb.getFrmID());
-        GEEntity ge = new GEEntity(gb.getFrmID(), this.getWorkID());
-        //执行回滚
-        String frmEvent = ExecEvent.DoFrm(md, EventListFrm.Reback, ge);
-        if (DataType.IsNullOrEmpty(frmEvent) == false && frmEvent.contains("err@") == true)
-            return frmEvent;
-
-        gb.setBillState(BillState.ReturnSta);
-        gb.SetValByKey("SDTOfFlow", "无");
-        gb.SetValByKey("SDTOfNode", "无");
-        gb.SetValByKey("Idx", 0);
-        gb.SetValByKey("CurrIdx", 0); //当前的步骤.
-
-        //设置当前处理人.
-        gb.SetValByKey("CurrCheckerNos", gb.getStarter());
-        gb.SetValByKey("CurrCheckerNames", gb.getStarterName());
-
-        String info2 = "回滚审批成功:发起人[" + gb.getStarter() + "," + gb.getStarterName() + "] \t\n 原因:" + this.getMsg()
-                + "\t\n 执行人:" + WebUser.getNo() + "," + WebUser.getName() + " 日期:" + DataType.getCurrentDateTime();
-        gb.SetValByKey("Msg", info2); //消息.
-        gb.Update();
-
-        GenerWorkers wks = new GenerWorkers();
-        wks.Retrieve("WorkID", this.getWorkID(), "Idx");
-        for (GenerWorker wk : wks.ToJavaList())
-        {
-            if (wk.getIdx() == 100)
-            {
-                wk.Delete();
-                continue; //删除最后的一个通知节点.
-            }
-            wk.setRDT(DataType.getCurrentDateTime());
-            if (wk.getIdx() == 0)
-            {
-                wk.setPassSta(PassSta.ReturnSta.getValue()); //退回状态.
-                wk.Update();
-            }
-            else
-            {
-                wk.setPassSta(PassSta.UnPass.getValue()); //未通过.
-            }
-            wk.setSendDT("无");
-            wk.Update();
-        }
-        return info2 + frmEvent ;
+        return Dev2Interface.MyBill_RebackFlow(this.getWorkID(), this.getMsg());
     }
     /**
      删除按钮是否可用?
@@ -1469,6 +1415,9 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
     }
 
     public String WriteTrack() throws Exception {
+        String at = this.GetRequestVal("ActionType");
+        if (DataType.IsNullOrEmpty(at) == true)
+            at = "Info";
         bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(), this.getPKVal().toString(), "Info", this.getMsg());
         return "写入成功.";
     }
@@ -1948,7 +1897,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
     }
 
     public final String MyBill_SaveAsDraft() throws Exception {
-        String str = bp.ccbill.Dev2Interface.SaveBillWork(this.getFrmID(), this.getWorkID());
+        String str = bp.ccbill.Dev2Interface.SaveBillWork( this.getWorkID());
         return str;
     }
 
@@ -2645,7 +2594,8 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         return CheckRoles(rols,dbRole,strDepps,strStas,"");
     }
     public Boolean CheckRoles(DBRoles rols, String dbRole, String strDepps, String strStas,String starter) throws Exception {
-        if (rols.GetCountByKey("DBRole", dbRole) == 0)
+        //RecJuggle： 数据篡改除外,默认不显示.
+        if (rols.GetCountByKey("DBRole", dbRole) == 0 && dbRole.equals("RecJuggle") == false)
             return true;
 
         int num = 0;
@@ -5536,4 +5486,54 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
     }
 
     ///#endregion 外部流程网页授权URL
+    //数据纂改功能
+    public final String MyBill_UpdateMainInfo() throws Exception {
+        GEEntityOID en = new GEEntityOID(this.getFrmID(),this.getOID());
+        String keyOfEn = this.GetRequestVal("KeyOfEn");
+        String name = this.GetRequestVal("Name");
+        String oldVal = en.GetValStrByKey(keyOfEn);
+        try{
+            String newVal = this.GetRequestVal("Val");
+            en.SetValByKey(keyOfEn,newVal);
+            en.Update();
+            //增加日志
+            String msg = "字段["+keyOfEn+"]["+name+"]数据由["+oldVal+"]到["+newVal+"]";
+            bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(), String.valueOf(this.getOID()), "RecMainUpdate",  msg,this.GetRequestVal("Msg"));
+            return msg;
+        }catch(Exception e){
+            //还原修改的数据
+            en.SetValByKey(keyOfEn,oldVal);
+            en.Update();
+            throw new RuntimeException(e.getMessage());
+        }
+
+    }
+    public final String MyBill_GetDtlInfo() throws Exception {
+        GEDtls dtls = new GEDtls(this.GetRequestVal("DtlNo"));
+        dtls.Retrieve(GEDtlAttr.RefPK,this.getRefPK(),"OID");
+        return bp.tools.Json.ToJson(dtls.ToDataTableField());
+    }
+    public final String MyBill_UpdateDtlInfo() throws Exception {
+        String dtlNo = this.GetRequestVal("DtlNo");
+        GEDtl dtl = new GEDtl(dtlNo, this.getOID());
+        dtl.RetrieveFromDBSources();
+        String keyOfEn = this.GetRequestVal("KeyOfEn");
+        String name = this.GetRequestVal("Name");
+        String oldVal = dtl.GetValStrByKey(keyOfEn);
+        String dtlName = this.GetRequestVal("DtlName");
+        try{
+            String newVal = this.GetRequestVal("Val");
+            dtl.SetValByKey(keyOfEn,newVal);
+            dtl.Update();
+            //增加日志
+            String msg = "从表["+dtlName+"("+dtlNo+")],主键["+this.getOID()+"]字段["+keyOfEn+"]["+name+"]数据由["+oldVal+"]到]"+newVal+"]";
+            bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(), this.getRefPK(), "RecDtlUpdate",  msg,this.GetRequestVal("Msg"));
+            return msg;
+        }catch(Exception e){
+            //还原修改的数据
+            dtl.SetValByKey(keyOfEn,oldVal);
+            dtl.Update();
+            throw new RuntimeException(e.getMessage());
+        }
+    }
 }

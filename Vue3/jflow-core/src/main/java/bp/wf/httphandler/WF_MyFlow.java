@@ -4297,5 +4297,40 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 		}
 		return sb.toString();
 	}
+// #region vsto表单.
+	public String MyFlow_CheckVSTOFrm()
+	{
+		try
+		{
+			int nodeID = Integer.valueOf(this.getFlowNo() + "01");
+			Node nd = new Node(nodeID);
 
+			String frmID = nd.getNodeFrmID();
+			MapData md = new MapData(frmID);
+			if (md.getHisFrmType() == FrmType.VSTOForExcel)
+			{
+				long workID = bp.wf.Dev2Interface.Node_CreateBlankWork(this.getFlowNo(), WebUser.getNo());
+				GenerWorkFlow gwf = new GenerWorkFlow(workID);
+				gwf.SetPara("AppID", "MyFlowExcel");
+				gwf.Update();
+				String url = "excelform://-fromccflow,AppID=MyFlowExcel,FlowNo=" + this.getFlowNo() + ",FrmID=" + frmID + ",UserNo=" + WebUser.getNo() + ",WorkID=" + workID + ",Token=" + WebUser.getToken() + "";
+				return url;
+			}
+			if (md.getHisFrmType() == FrmType.VSTOForWord)
+			{
+				long workID = bp.wf.Dev2Interface.Node_CreateBlankWork(this.getFlowNo(), WebUser.getNo());
+				GenerWorkFlow gwf = new GenerWorkFlow(workID);
+				gwf.SetPara("AppID", "MyFlowWord");
+				gwf.Update();
+				String url = "excelform://-fromccflow,AppID=MyFlowWord,FlowNo=" + this.getFlowNo() + ",FrmID=" + frmID + ",UserNo=" + WebUser.getNo() + ",WorkID=" + workID + ",Token=" + WebUser.getToken() + "";
+				return url;
+			}
+			return "0";
+		}
+		catch (Exception ex)
+		{
+			return "err@" + ex.getMessage();
+		}
+	}
+// #endregion vsto表单.
 }

@@ -90,6 +90,12 @@ public class Dev2Interface
 			case "Info":
 				tk.setActionTypeText("信息"); //@gaoxin.
 				break;
+			case "RecMainUpdate":
+				tk.setActionTypeText("纂改主表字段信息"); //@gaoxin.
+				break;
+			case "RecDtlUpdate":
+				tk.setActionTypeText("纂改从表字段信息"); //@gaoxin.
+				break;
 			default:
 				tk.setActionTypeText("其他");
 				break;
@@ -762,21 +768,16 @@ public class Dev2Interface
 
 	/**
 	 保存
-
-	 @param frmID 表单ID
 	 @param workID 工作ID
 	 @return 返回保存结果
 	*/
-	public static String SaveBillWork(String frmID, long workID) throws Exception {
-		FrmBill fb = new FrmBill(frmID);
-
+	public static String SaveBillWork(long workID) throws Exception {
 		GenerBill gb = new GenerBill();
 		gb.setWorkID(workID);
 		int i = gb.RetrieveFromDBSources();
 		if (i == 0)
-		{
-			return "";
-		}
+			throw new Exception("err@");
+		FrmBill fb = new FrmBill(gb.getFrmID());
 		if (DataType.IsNullOrEmpty(fb.getBillCheckModel()) == true || fb.getBillCheckModel().equals("None") || gb.getBillState() == BillState.Blank
 				|| gb.getBillState() == BillState.Draft)
 			gb.setBillState(BillState.Editing);
@@ -822,7 +823,7 @@ public class Dev2Interface
 		rpt.SetValByKey("BillState", gb.getBillState().getValue());
 		rpt.Update();
 
-		bp.ccbill.Dev2Interface.WriteTrack(frmID, String.valueOf(rpt.getOID()), FrmActionType.Save, "保存");
+		bp.ccbill.Dev2Interface.WriteTrack(gb.getFrmID(), String.valueOf(rpt.getOID()), FrmActionType.Save, "保存");
 
 		return "保存成功...";
 	}
@@ -1019,6 +1020,7 @@ public class Dev2Interface
 		GEEntityOID ge = new GEEntityOID(gb.getFrmID(), gb.getWorkID());
 		ge.SetValByKey("BillState", BillState.Checking.getValue());
 		ge.Update();
+		Dev2Interface.WriteTrack(gb.getFrmID(), String.valueOf(workID), "SetChecking", "提交审核");
 	}
 	/**
 	 设置单据流程完成
@@ -1033,6 +1035,7 @@ public class Dev2Interface
 		GEEntityOID ge = new GEEntityOID(gb.getFrmID(), gb.getWorkID());
 		ge.SetValByKey("BillState", BillState.FrmOver.getValue());
 		ge.Update();
+		Dev2Interface.WriteTrack(gb.getFrmID(), String.valueOf(workID), "SetFrmOver", "设置归档");
 	}
 	public static void MyBill_SetEditing(long workID) throws Exception {
 		GenerBill gb = new GenerBill(workID);
@@ -1042,8 +1045,67 @@ public class Dev2Interface
 		GEEntityOID ge = new GEEntityOID(gb.getFrmID(), gb.getWorkID());
 		ge.SetValByKey("BillState", BillState.Editing.getValue());
 		ge.Update();
+		Dev2Interface.WriteTrack(gb.getFrmID(), String.valueOf(workID), "SetEditing", "设置编辑");
 	}
+	public static void MyBill_ArchiveUn(long workID) throws Exception {
+		GenerBill gb = new GenerBill(workID);
+		gb.setBillState (BillState.Editing);
+		gb.Update();
 
+		GEEntityOID ge = new GEEntityOID(gb.getFrmID(), gb.getWorkID());
+		ge.SetValByKey("BillState", BillState.Editing.getValue());
+		ge.Update();
+		Dev2Interface.WriteTrack(gb.getFrmID(), String.valueOf(workID), "ArchiveUn", "撤销归档");
+	}
+	public static String MyBill_RebackFlow(long workID, String msg) throws Exception {
+		//处理单据审核回滚.
+		GenerBill gb = new GenerBill(workID);
+		MapData md = new MapData(gb.getFrmID());
+		GEEntity ge = new GEEntity(gb.getFrmID(), workID);
+		//执行回滚
+		String frmEvent = ExecEvent.DoFrm(md, EventListFrm.Reback, ge);
+		if (DataType.IsNullOrEmpty(frmEvent) == false && frmEvent.contains("err@") == true)
+			return frmEvent;
+
+		gb.setBillState(BillState.ReturnSta);
+		gb.SetValByKey("SDTOfFlow", "无");
+		gb.SetValByKey("SDTOfNode", "无");
+		gb.SetValByKey("Idx", 0);
+		gb.SetValByKey("CurrIdx", 0); //当前的步骤.
+
+		//设置当前处理人.
+		gb.SetValByKey("CurrCheckerNos", gb.getStarter());
+		gb.SetValByKey("CurrCheckerNames", gb.getStarterName());
+
+		String info2 = "回滚审批成功:发起人[" + gb.getStarter() + "," + gb.getStarterName() + "] \t\n 原因:" + msg + "\t\n 执行人:" + WebUser.getNo() + "," + WebUser.getName() + " 日期:" + DataType.getCurrentDateTime();
+		gb.SetValByKey("Msg", info2); //消息.
+		gb.Update();
+
+		GenerWorkers wks = new GenerWorkers();
+		wks.Retrieve("WorkID", workID, "Idx");
+		for (GenerWorker wk : wks.ToJavaList())
+		{
+			if (wk.getIdx() == 100)
+			{
+				wk.Delete();
+				continue; //删除最后的一个通知节点.
+			}
+
+			wk.setRDT(DataType.getCurrentDateTime());
+			if (wk.getIdx() == 0)
+			{
+				wk.setPassSta(PassSta.ReturnSta.getValue()); //退回状态.
+				wk.Update();
+			}
+			else
+			{
+				wk.setPassSta(PassSta.UnPass.getValue()); //未通过.
+			}
+			wk.setSendDT("无");
+			wk.Update();
+		}
+		return "执行成功:"+ frmEvent;
+	}
 	/// <summary>
 	/// 撤销发送:简易审核的撤销发送.
 	/// </summary>
@@ -1185,26 +1247,16 @@ public class Dev2Interface
 		return "提交成功...";
 	}
 	/**
-	 提交
-
-	 @param frmID 表单ID
+	 提交归档
 	 @param workID 工作ID
 	 @return 返回保存结果
 	*/
-	public static String SubmitWork(String frmID, long workID) throws Exception {
-		FrmBill fb = new FrmBill(frmID);
+	public static String SubmitWork(long workID) throws Exception {
 
-		GenerBill gb = new GenerBill();
-		gb.setWorkID(workID);
-		int i = gb.RetrieveFromDBSources();
-		if (i == 0)
-		{
-			return "";
-		}
-
+		GenerBill gb = new GenerBill(workID);
 		//设置为归档状态.
 		gb.setBillState(BillState.FlowOver);
-
+		FrmBill fb = new FrmBill(gb.getFrmID());
 		//创建rpt.
 		GERpt rpt = new GERpt(gb.getFrmID(), workID);
 
@@ -1244,8 +1296,7 @@ public class Dev2Interface
 		rpt.setBillNo(gb.getBillNo());
 		rpt.Update();
 
-		bp.ccbill.Dev2Interface.WriteTrack(frmID, String.valueOf(workID), FrmActionType.Submit, "执行提交.");
-
+		bp.ccbill.Dev2Interface.WriteTrack(gb.getFrmID(), String.valueOf(workID), FrmActionType.Submit, "执行提交.");
 
 		return "提交成功...";
 	}
@@ -1826,7 +1877,14 @@ public class Dev2Interface
 	*/
 	public static DataTable DB_Todolist(String empID) throws Exception {
 		GenerBills gbs = new GenerBills();
-		gbs.RetrieveAll();
+		try{
+			gbs.RetrieveAll();
+			return gbs.ToDataTableField();
+		}catch(Exception e){
+			gbs.getNewEntity().CheckPhysicsTable();
+			gbs.RetrieveAll();
+
+		}
 		return gbs.ToDataTableField();
 	}
 	/// <summary>

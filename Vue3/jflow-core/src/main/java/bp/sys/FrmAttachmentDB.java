@@ -4,22 +4,33 @@ import bp.da.*;
 import bp.difference.*;
 import bp.en.*;
 import bp.en.Map;
+import bp.tools.AesEncodeUtil;
 import bp.tools.FtpUtil;
+import bp.tools.OSSUploadFileUtils;
+import bp.tools.SftpUtil;
+import bp.wf.minio.MinioHelper;
 import com.aliyun.oss.OSS;
 import com.aliyun.oss.OSSClientBuilder;
 import com.aliyun.oss.OSSException;
 import com.aliyun.oss.model.OSSObject;
+import org.apache.commons.beanutils.converters.FileConverter;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 
-/** 
+/**
  附件数据存储
 */
 public class FrmAttachmentDB extends EntityMyPK
 {
 
 		///#region 属性
-	/** 
+	/**
 	 类别
 	*/
 	public final String getSort()  {
@@ -28,7 +39,7 @@ public class FrmAttachmentDB extends EntityMyPK
 	public final void setSort(String value){
 		this.SetValByKey(FrmAttachmentDBAttr.Sort, value);
 	}
-	/** 
+	/**
 	 记录日期
 	*/
 	public final String getRDT() throws Exception {
@@ -38,7 +49,7 @@ public class FrmAttachmentDB extends EntityMyPK
 	public final void setRDT(String value){
 		this.SetValByKey(FrmAttachmentDBAttr.RDT, value);
 	}
-	/** 
+	/**
 	 文件
 	*/
 	public final String getFileFullName()  {
@@ -51,7 +62,7 @@ public class FrmAttachmentDB extends EntityMyPK
 		str = str.replace("*", "-");
 		this.SetValByKey(FrmAttachmentDBAttr.FileFullName, str);
 	}
-	/** 
+	/**
 	 上传GUID
 	*/
 	public final String getUploadGUID()  {
@@ -60,14 +71,14 @@ public class FrmAttachmentDB extends EntityMyPK
 	public final void setUploadGUID(String value){
 		this.SetValByKey(FrmAttachmentDBAttr.UploadGUID, value);
 	}
-	/** 
+	/**
 	 附件路径
 	*/
 	public final String getFilePathName() throws Exception {
 
 		return this.getFileFullName().substring(this.getFileFullName().lastIndexOf('/') + 1);
 	}
-	/** 
+	/**
 	 附件名称
 	*/
 	public final String getFileName()  {
@@ -85,7 +96,7 @@ public class FrmAttachmentDB extends EntityMyPK
 		//后缀名.
 		this.SetValByKey(FrmAttachmentDBAttr.FileExts, fileExt);
 	}
-	/** 
+	/**
 	 附件扩展名
 	*/
 	public final String getFileExts()  {
@@ -105,7 +116,7 @@ public class FrmAttachmentDB extends EntityMyPK
 
 		}
 	}
-	/** 
+	/**
 	 相关附件
 	*/
 	public final String getFKFrmAttachment()  {
@@ -124,7 +135,7 @@ public class FrmAttachmentDB extends EntityMyPK
 		String val = value.replace(this.getFrmID() + "_", "");
 		this.SetValByKey(FrmAttachmentDBAttr.NoOfObj, val);
 	}
-	/** 
+	/**
 	 主键值
 	*/
 	public final String getRefPKVal()  {
@@ -133,7 +144,7 @@ public class FrmAttachmentDB extends EntityMyPK
 	public final void setRefPKVal(String value){
 		this.SetValByKey(FrmAttachmentDBAttr.RefPKVal, value);
 	}
-	/** 
+	/**
 	 工作ID.
 	*/
 	public final long getFID()  {
@@ -142,7 +153,7 @@ public class FrmAttachmentDB extends EntityMyPK
 	public final void setFID(long value){
 		this.SetValByKey(FrmAttachmentDBAttr.FID, value);
 	}
-	/** 
+	/**
 	 MyNote
 	*/
 	public final String getMyNote()  {
@@ -157,7 +168,7 @@ public class FrmAttachmentDB extends EntityMyPK
 	public final void setNoOfObj(String value){
 		this.SetValByKey(FrmAttachmentDBAttr.NoOfObj, value);
 	}
-	/** 
+	/**
 	 记录人
 	*/
 	public final String getRec()  {
@@ -166,7 +177,7 @@ public class FrmAttachmentDB extends EntityMyPK
 	public final void setRec(String value){
 		this.SetValByKey(FrmAttachmentDBAttr.Rec, value);
 	}
-	/** 
+	/**
 	 记录人名称
 	*/
 	public final String getRecName()  {
@@ -176,7 +187,7 @@ public class FrmAttachmentDB extends EntityMyPK
 		this.SetValByKey(FrmAttachmentDBAttr.RecName, value);
 	}
 
-	/** 
+	/**
 	 所在部门
 	*/
 	public final String getDeptNo()  {
@@ -185,7 +196,7 @@ public class FrmAttachmentDB extends EntityMyPK
 	public final void setDeptNo(String value){
 		this.SetValByKey(FrmAttachmentDBAttr.FK_Dept, value);
 	}
-	/** 
+	/**
 	 所在部门名称
 	*/
 	public final String getDeptName()  {
@@ -194,7 +205,7 @@ public class FrmAttachmentDB extends EntityMyPK
 	public final void setDeptName(String value){
 		this.SetValByKey(FrmAttachmentDBAttr.FK_DeptName, value);
 	}
-	/** 
+	/**
 	 附件编号
 	*/
 	public final String getFrmID()  {
@@ -203,7 +214,7 @@ public class FrmAttachmentDB extends EntityMyPK
 	public final void setFrmID(String value){
 		this.SetValByKey(FrmAttachmentDBAttr.FK_MapData, value);
 	}
-	/** 
+	/**
 	 文件大小
 	*/
 	public final float getFileSize()  {
@@ -212,7 +223,7 @@ public class FrmAttachmentDB extends EntityMyPK
 	public final void setFileSize(float value){
 		this.SetValByKey(FrmAttachmentDBAttr.FileSize, Float.parseFloat(String.format("%.2f", value/1024)));
 	}
-	/** 
+	/**
 	 是否锁定行?
 	*/
 	public final boolean getItIsRowLock()  {
@@ -221,7 +232,7 @@ public class FrmAttachmentDB extends EntityMyPK
 	public final void setItIsRowLock(boolean value){
 		this.SetValByKey(FrmAttachmentDBAttr.IsRowLock, value);
 	}
-	/** 
+	/**
 	 显示顺序
 	*/
 	public final int getIdx()  {
@@ -230,7 +241,7 @@ public class FrmAttachmentDB extends EntityMyPK
 	public final void setIdx(int value){
 		this.SetValByKey(FrmAttachmentDBAttr.Idx, value);
 	}
-	/** 
+	/**
 	 附件扩展名
 	*/
 	public final int getNodeID()  {
@@ -239,7 +250,7 @@ public class FrmAttachmentDB extends EntityMyPK
 	public final void setNodeID(int value){
 		this.SetValByKey(FrmAttachmentDBAttr.NodeID, value);
 	}
-	/** 
+	/**
 	 附件类型
 	*/
 	public final AttachmentUploadType getHisAttachmentUploadType() throws Exception {
@@ -257,22 +268,22 @@ public class FrmAttachmentDB extends EntityMyPK
 
 
 		///#region 构造方法
-	/** 
+	/**
 	 附件数据存储
 	*/
 	public FrmAttachmentDB()
 	{
 	}
-	/** 
+	/**
 	 附件数据存储
-	 
+
 	 @param mypk
 	*/
 	public FrmAttachmentDB(String mypk) throws Exception {
 		this.setMyPK(mypk);
 		this.Retrieve();
 	}
-	/** 
+	/**
 	 EnMap
 	*/
 	@Override
@@ -390,10 +401,10 @@ public class FrmAttachmentDB extends EntityMyPK
 		return tempFile;
 	}
 
-	/** 
+	/**
 	 生成文件.
-	 
-	 @return 
+
+	 @return
 	*/
 	private String MakeFullFileFromFtp() throws Exception {
 		String pathOfTemp = SystemConfig.getPathOfTemp();
@@ -415,10 +426,10 @@ public class FrmAttachmentDB extends EntityMyPK
 		return "执行成功.";
 	}
 
-	/** 
+	/**
 	 重写
-	 
-	 @return 
+
+	 @return
 	*/
 	@Override
 	protected boolean beforeInsert() throws Exception
@@ -463,10 +474,10 @@ public class FrmAttachmentDB extends EntityMyPK
 
 		///#endregion
 
-	/** 
+	/**
 	 获得临时文件
-	 
-	 @return 
+
+	 @return
 	*/
 
 	public final String GenerTempFile() throws Exception {
@@ -516,14 +527,146 @@ public class FrmAttachmentDB extends EntityMyPK
 
 		throw new RuntimeException("@尚未处理存储到db里面的文件.");
 	}
+	public String GenerFileUpload(String fileFullPath) throws Exception {
+		return GenerFileUpload(fileFullPath,null);
+	}
+	public String GenerFileUpload(String fileFullPath,FrmAttachment frmAth) throws Exception {
+		return GenerFileUpload(fileFullPath,frmAth,true);
+	}
+	public String GenerFileUpload(String fileFullPath,FrmAttachment frmAth,boolean isDeleteDB) throws Exception {
+		return GenerFileUpload(fileFullPath,frmAth,isDeleteDB,"text/plain");
+	}
+	public String GenerFileUpload(String fileFullPath, FrmAttachment frmAth, boolean isDeleteDB,String contentType) throws Exception {
+		if (frmAth == null)
+			frmAth = new FrmAttachment(this.getFKFrmAttachment());
+		boolean fileEncrypt = bp.difference.SystemConfig.isEnableAthEncrypt();
+		try
+		{
+			switch (frmAth.getAthSaveWay())
+			{
+				case IISServer: //保存到服务器
+					String savePath = frmAth.getSaveTo() + "/" + this.getRefPKVal();
+					savePath = savePath.replace("\\\\", "/");
+					if (savePath.contains(bp.difference.SystemConfig.getPathOfWebApp()) == false)
+						savePath = bp.difference.SystemConfig.getPathOfWebApp() + savePath;
+					try
+					{
+						File fileInfo = new File(savePath);
+						if (fileInfo.exists() == false)
+							fileInfo.mkdirs();
+					}
+					catch (Exception ex)
+					{
+						throw new Exception("err@创建路径出现错误，可能是没有权限或者路径配置有问题:" + savePath + "@异常信息:" + ex.getMessage());
+					}
+					String realSaveTo = savePath + "/" + this.getMyPK() + "." + this.getFileExts();
+					realSaveTo = realSaveTo.replace("~", "-").replace("'", "-").replace("*", "-");
+					if (fileEncrypt == true)
+						AesEncodeUtil.encryptFile(fileFullPath, realSaveTo);
+					else
+						Files.copy(Paths.get(fileFullPath), Paths.get(realSaveTo), StandardCopyOption.COPY_ATTRIBUTES, StandardCopyOption.REPLACE_EXISTING);
+					this.setFileFullName(realSaveTo);
+					break;
+				case FTPServer://保存到FTP服务器
+					if(fileEncrypt == true)
+					{
+						String copyFilePath = fileFullPath;
+						String tempPath = bp.difference.SystemConfig.getPathOfTemp() + this.getMyPK() + "_Desc" + ".tmp";
+						AesEncodeUtil.encryptFile(fileFullPath, tempPath);//加密
+						fileFullPath = tempPath;
+						new File(copyFilePath).delete();
+					}
+					String ny = DataType.getCurrentDateByFormart("yyyy_MM");
+					String workDir = ny + "/" + frmAth.getFrmID() + "/";
+					boolean isOK = false;
 
-	/** 
+					if (SystemConfig.getFTPServerType().equals("FTP")) {
+
+						FtpUtil ftpUtil = bp.wf.Glo.getFtpUtil();
+						ftpUtil.openConnection();
+						ftpUtil.changeWorkingDirectory(workDir, true);
+
+						// 把文件放在FTP服务器上去.
+						isOK = ftpUtil.uploadFile(this.getMyPK() + "." + this.getFileExts(), fileFullPath);
+
+						ftpUtil.releaseConnection();
+					}
+
+					if (SystemConfig.getFTPServerType().equals("SFTP")) {
+
+						SftpUtil ftpUtil = bp.wf.Glo.getSftpUtil();
+
+						ftpUtil.changeWorkingDirectory(workDir, true);
+						// 把文件放在FTP服务器上去.
+						isOK = ftpUtil.uploadFile(this.getMyPK() + "." + this.getFileExts(), fileFullPath);
+						ftpUtil.releaseConnection();
+					}
+					if(isOK == false)
+						throw new RuntimeException("err@附件上传失败");
+					this.setFileFullName(workDir+ this.getMyPK() + "." + this.getFileExts());
+					break;
+				case OSS://保存到OSS
+					String subDir = "";
+					//判断是否有子目录路径
+					if (DataType.IsNullOrEmpty(bp.difference.SystemConfig.getBucketSubPath()) == false && "/".equals(bp.difference.SystemConfig.getBucketSubPath()) == false) {
+						subDir = bp.difference.SystemConfig.getBucketSubPath() + "/";
+					}
+					String workPath = subDir + DataType.getCurrentDateByFormart("yyyy_MM") + File.separator + this.getFrmID() + File.separator;
+					// 构造临时对象
+					String fileNameU = workPath + this.getMyPK() + "." + this.getFileExts();
+
+					OSSUploadFileUtils.uploadFile(fileNameU, Files.newInputStream(new File(fileFullPath).toPath()) );
+					this.setFileFullName(fileNameU);
+					break;
+				case DB://保存到数据库中
+					if (fileEncrypt == true)
+					{
+						String filePath = bp.difference.SystemConfig.getPathOfTemp() + this.getMyPK() + "_Desc" + ".tmp";
+						AesEncodeUtil.encryptFile(fileFullPath, filePath);//加密
+						DBAccess.SaveFileToDB(filePath, this.getEnMap().getPhysicsTable(), "MyPK", this.getMyPK(), "FDB");
+						new File(filePath).delete();
+					}
+					else{
+						DBAccess.SaveFileToDB(fileFullPath, this.getEnMap().getPhysicsTable(), "MyPK", this.getMyPK(), "FDB");
+					}
+					break;
+				case Minio:
+					String saveToPath = frmAth.getSaveTo()+"/"+this.getRefPKVal()+"/"+this.getFileName();
+					// 替换关键的字串.
+					saveToPath = saveToPath.replace("\\\\", "/");
+					File file = new File(fileFullPath);
+					String  previewUrl= MinioHelper.putObject(file,saveToPath,(long)this.getFileSize(),contentType);
+					this.setFileFullName(previewUrl);
+					break;
+				case SaveLink://只在数据库中保存链接
+					break;
+				default:break;
+			}
+			File file = new File(fileFullPath);//删除临时文件
+			if(file.exists())
+				file.delete();
+			if (this.getIsExits()==true)
+				this.Update();
+			else
+				this.Insert();
+		}
+		catch(Exception ex)
+		{
+			//删除数据
+			if (isDeleteDB)
+				this.Delete();
+			throw new Exception(ex.getMessage());
+		}
+		return "上传成功";
+	}
+
+	/**
 	 向下移動
 	*/
 	public final void DoDownTabIdx() throws Exception {
 		this.DoOrderDown(FrmAttachmentDBAttr.RefPKVal, this.getRefPKVal(), FrmAttachmentDBAttr.FK_FrmAttachment, this.getFKFrmAttachment(), FrmAttachmentDBAttr.Idx);
 	}
-	/** 
+	/**
 	 向上移動
 	*/
 	public final void DoUpTabIdx() throws Exception {

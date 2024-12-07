@@ -4251,7 +4251,8 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		} else {
 			dt = DBAccess.RunSQLReturnTable(sql);
 		}
-
+		//判断是否包含Port_Emp中的pass
+		String passField = "";
 		//暂定
 		if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase) {
 			//获取SQL的字段
@@ -4275,8 +4276,12 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 							realkey = strs[1];
 						else
 							realkey = key;
+						if (strs[0].toUpperCase().equals("PASS"))
+							passField = realkey;
 					}else{
 						realkey = key;
+						if (key.toUpperCase().equals("PASS"))
+							passField = realkey;
 					}
 				}
 				if (dt.Columns.get(realkey.toUpperCase()) != null) {
@@ -4307,8 +4312,12 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 							realkey = strs[1];
 						else
 							realkey = key;
+						if (strs[0].toUpperCase().equals("PASS"))
+							passField = realkey;
 					}else{
 						realkey = key;
+						if (key.toUpperCase().equals("PASS"))
+							passField = realkey;
 					}
 
 				}
@@ -4318,6 +4327,8 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			}
 
 		}
+		if(sql.toUpperCase().contains("PORT_EMP")== true && DataType.IsNullOrEmpty(passField)==false)
+			return "";
 
 		return bp.tools.Json.ToJson(dt);
 	}
@@ -5364,6 +5375,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		else
 		{
 			dt = DBAccess.RunSQLReturnTable(sql);
+		}
+		if (sql.toUpperCase().contains("PORT_EMP") == true && (dt.Columns.contains("Pass") || dt.Columns.contains("PASS") || dt.Columns.contains("pass") || dt.Columns.contains("PWS")))
+		{
+			return "";
 		}
 		return bp.tools.Json.ToJson(dt);
 	}

@@ -12,11 +12,13 @@ import io.minio.errors.InvalidPortException;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.servlet.http.HttpServletResponse;
+import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.URLDecoder;
 import java.net.URLEncoder;
+import java.nio.file.Files;
 
 public class MinioHelper {
 
@@ -54,21 +56,21 @@ public class MinioHelper {
             }
         }
     }
-    public static   String putObject(MultipartFile multipartFile,String savePath) throws Exception {
+    public static   String putObject(File file, String savePath,long fileSize,String fileType) throws Exception {
         // bucket 不存在，创建
         if (!minioClient.bucketExists(bucket)) {
             minioClient.makeBucket(bucket);
         }
-        try (InputStream inputStream = multipartFile.getInputStream()) {
+        try (InputStream inputStream =  Files.newInputStream(file.toPath())) {
             // 上传文件的名称
-            String fileName = savePath+multipartFile.getOriginalFilename();
+            //String fileName = savePath+multipartFile.getOriginalFilename();
             // PutObjectOptions，上传配置(文件大小，内存中文件分片大小)
-            PutObjectOptions putObjectOptions = new PutObjectOptions(multipartFile.getSize(), PutObjectOptions.MIN_MULTIPART_SIZE);
+            PutObjectOptions putObjectOptions = new PutObjectOptions(fileSize, PutObjectOptions.MIN_MULTIPART_SIZE);
             // 文件的ContentType
-            putObjectOptions.setContentType(multipartFile.getContentType());
-            minioClient.putObject(bucket, fileName, inputStream, putObjectOptions);
+            putObjectOptions.setContentType(fileType);
+            minioClient.putObject(bucket, savePath, inputStream, putObjectOptions);
             // 返回访问路径
-            return URLDecoder.decode(getObjectUrl(bucket,fileName)).replace(host+"/"+bucket+"/","");
+            return URLDecoder.decode(getObjectUrl(bucket,savePath)).replace(host+"/"+bucket+"/","");
 
         }catch (Exception ex){
             System.out.println(ex);
