@@ -1111,7 +1111,12 @@ public class Dev2Interface
 			dt.Columns.get("ICON").ColumnName = "Icon";
 			dt.Columns.get("FK_FLOWSORT").ColumnName = "FK_FlowSort";
 			dt.Columns.get("FK_FLOWSORTTEXT").ColumnName = "FK_FlowSortText";
-			dt.Columns.get("DOMAINEXT").ColumnName = "DomainExt";
+			if(dt.Columns.contains("DOMAIN")){
+				dt.Columns.get("DOMAIN").ColumnName = "Domain";
+			}
+			if(dt.Columns.contains("DOMAINEXT")) {
+				dt.Columns.get("DOMAINEXT").ColumnName = "DomainExt";
+			}
 			dt.Columns.get("ISSTARTINMOBILE").ColumnName = "IsStartInMobile";
 			dt.Columns.get("IDX").ColumnName = "Idx";
 			dt.Columns.get("WORKMODEL").ColumnName = "WorkModel";
@@ -1126,7 +1131,12 @@ public class Dev2Interface
 			dt.Columns.get("icon").ColumnName = "Icon";
 			dt.Columns.get("fk_flowsort").ColumnName = "FK_FlowSort";
 			dt.Columns.get("fk_flowsorttext").ColumnName = "FK_FlowSortText";
-			dt.Columns.get("domainext").ColumnName = "DomainExt";
+			if(dt.Columns.contains("domain")) {
+				dt.Columns.get("domain").ColumnName = "Domain";
+			}
+			if(dt.Columns.contains("domainext")) {
+				dt.Columns.get("domainext").ColumnName = "DomainExt";
+			}
 			dt.Columns.get("isstartinmobile").ColumnName = "IsStartInMobile";
 			dt.Columns.get("idx").ColumnName = "Idx";
 			dt.Columns.get("workmodel").ColumnName = "WorkModel";

@@ -7,6 +7,8 @@ import bp.sys.*;
 import bp.tools.StringUtils;
 import com.alibaba.fastjson2.JSONObject;
 
+import java.util.Locale;
+
 
 public class Glo
 {
@@ -30,7 +32,8 @@ public class Glo
 
 
 			///#region 主表信息.
-		myMap.setPhysicsTable(json.get("PhysicsTable").toString());
+		String physicsTable = json.get("PhysicsTable").toString();
+		myMap.setPhysicsTable(physicsTable);
 		myMap.setEnDesc(json.get("EnDesc").toString());
 		myMap.setCodeStruct(json.get("CodeStruct").toString());
 		myMap.ParaFields = json.get("ParaFields").toString();
@@ -51,7 +54,8 @@ public class Glo
 			FieldType myFieldType = FieldType.forValue(Integer.parseInt(dr.getValue("MyFieldType").toString()));
 
 			Attr attr = new Attr();
-			attr.setKey(dr.getValue("Key").toString());
+			String key = dr.getValue("Key").toString();
+			attr.setKey(key);
 			attr.setDesc(dr.getValue("Desc").toString());
 			attr.setField(dr.getValue("Field").toString());
 			attr.HelperUrl = dr.getValue("HelperUrl").toString();
@@ -80,7 +84,11 @@ public class Glo
 			}
 
 			attr.HelperUrl = dr.getValue("HelperUrl").toString();
-			attr.setMyDataType( myDataType); //类型.
+			key = key.toUpperCase();
+			if(physicsTable.toUpperCase().equals("SYS_MAPEXT") == true &&(key.equals("TAG1") || key.equals("TAG2") || key.equals("TAG3") || key.equals("TAG4")))
+				attr.setMyDataType( DataType.AppString);
+			else
+				attr.setMyDataType( myDataType); //类型.
 			attr.setMyFieldType( myFieldType);
 			attr.setUIContralType(UIContralType.forValue(Integer.parseInt(dr.getValue("UIContralType").toString())));
 			myMap.AddAttr(attr);

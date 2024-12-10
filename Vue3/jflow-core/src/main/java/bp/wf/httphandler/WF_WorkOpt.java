@@ -5195,7 +5195,10 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			if (sendEmpTs.endsWith(",")) sendEmpTs = sendEmpTs.substring(0, sendEmpTs.length() - 1);
 			en.SetValByKey("SendEmpsT", sendEmpTs);
 		}
-		en.Update();
+		int i = en.Update();
+		if (i == 0)
+			en.Insert();
+		
 		return "info@执行成功.";
 	}
 

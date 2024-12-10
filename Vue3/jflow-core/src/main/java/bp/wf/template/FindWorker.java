@@ -1420,6 +1420,20 @@ public class FindWorker
 		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByFromDeptToEmp)
 		{
 			String[] fromto = town.getHisNode().getDeliveryParas().split("@");
+			String sqlDepts = this.town.getHisNode().ARDeptModelDeptsSQL(this.town.getWorkID()); // 获得部门的sqls.
+			DataTable dtDepts = DBAccess.RunSQLReturnTable(sqlDepts);
+
+			DataTable dtDept = new DataTable();
+			dtDept.Columns.Add("No");
+			dtDept.Columns.Add("Name");
+
+			String depts = "";
+			for (DataRow dr : dtDepts.Rows) {
+				depts += dr.getValue(0).toString() + ",";
+			}
+			depts = bp.port.Glo.GenerWhereInSQL(depts);
+
+
 			String defUser = "";
 			for (String str : fromto)
 			{
@@ -1434,7 +1448,7 @@ public class FindWorker
 				}
 
 				//如果碰到了当前的人员部门.
-				if (kv[0].equals(WebUser.getDeptNo()) == true)
+				if (depts.contains(kv[0]) == true)
 				{
 					String empTo = kv[1];
 					//BP.Port.Emp emp = new BP.Port.Emp(empTo);

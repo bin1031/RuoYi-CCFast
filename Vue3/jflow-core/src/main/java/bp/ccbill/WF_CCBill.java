@@ -5515,7 +5515,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
     }
     public final String MyBill_UpdateDtlInfo() throws Exception {
         String dtlNo = this.GetRequestVal("DtlNo");
-        GEDtl dtl = new GEDtl(dtlNo, this.getOID());
+        GEDtl dtl = new GEDtl(dtlNo, (int) this.getOID());
         dtl.RetrieveFromDBSources();
         String keyOfEn = this.GetRequestVal("KeyOfEn");
         String name = this.GetRequestVal("Name");

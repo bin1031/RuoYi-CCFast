@@ -20,6 +20,7 @@ public class DoWhatList
 	public static final String EntitySearch = "EntitySearch";
 	public static final String EntityNoName = "EntityNoName";
 	public static final String EntityBill = "EntityBill";
+	public static final String SearchFlow = "SearchFlow";
 	public static final String WorkCheck = "WorkCheck";
 	public static final String Emps = "Emps";
 	public static final String EmpWorks = "EmpWorks";

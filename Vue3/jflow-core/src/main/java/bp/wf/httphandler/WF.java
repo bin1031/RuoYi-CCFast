@@ -3291,6 +3291,14 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			}
 			return "url@CCFast/CCBill/SearchBill.htm?displayMode=table&FrmID=" + this.getFrmID() +"&Token=" + token;
 		}
+		//vue3-流程二开 查询
+		if(this.getDoWhat().equals(DoWhatList.SearchFlow) == true){
+			if(DataType.IsNullOrEmpty(flowNo)){
+				return "err@执行 SearchFlow 需要FlowNo参数。";
+			}
+			return "url@WF/Rpt/SearchFlow.htm?FlowNo=" + flowNo + "&Token=" + token;
+		}
+
 		//vue3-审核组件
 		if(this.getDoWhat().equals(DoWhatList.WorkCheck) == true){
 
