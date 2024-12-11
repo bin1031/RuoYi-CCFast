@@ -1186,12 +1186,17 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                 continue;
             rpt.SetValByKey(item.toString(), ht.get(item));
         }
-
+        //归档前事件
+        MapData md = new MapData(this.getFrmID());
+        String msg = ExecEvent.DoFrm(md, EventListFrm.OverBefore, rpt);
+        if (DataType.IsNullOrEmpty(msg) == false)
+            return "err@错误:" + msg;
         rpt.setOID(this.getWorkID());
         rpt.SetValByKey("BillState", BillState.FrmOver.getValue());
         rpt.Update();
 
         String str = bp.ccbill.Dev2Interface.SubmitWork( this.getWorkID());
+
         return str;
     }
     /// <summary>

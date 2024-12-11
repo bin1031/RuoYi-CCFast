@@ -1,1 +1,0 @@
-import{ar as r}from"./entry/index-Co02YvdY-1732759190516.js";import{Z as t,_ as e}from"./vue-Gs2A-FTJ.js";import"./antd-CjGRpSY6.js";const o={};function c(n,a){return t(),e("p",null,"开发中")}const m=r(o,[["render",c]]);export{m as default};

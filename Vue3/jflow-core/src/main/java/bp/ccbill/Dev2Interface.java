@@ -1139,7 +1139,7 @@ public class Dev2Interface
 			//执行撤销审核.
 			MapData md1 = new MapData(frmID);
 			GEEntity en1 = new GEEntity(frmID, workID);
-			String msg1 = ExecEvent.DoFrm(md1, "UnSend", en1);
+			String msg1 = ExecEvent.DoFrm(md1, EventListFrm.UnSend, en1);
 			bp.ccbill.Dev2Interface.WriteTrack(frmID, String.valueOf(workID), FrmActionType.UnSubmit, "发起人撤销提交，重新编辑。");
 			if (DataType.IsNullOrEmpty(msg1) == true)
 				return "撤销成功，您是发起人可以继续编辑，然后提交。" + msg1;
@@ -1191,7 +1191,7 @@ public class Dev2Interface
 		//执行撤销审核.
 		MapData md = new MapData(frmID);
 		GEEntity en = new GEEntity(frmID, workID);
-		String msg = ExecEvent.DoFrm(md, "UnSend", en);
+		String msg = ExecEvent.DoFrm(md, EventListFrm.UnSend, en);
 
 		bp.ccbill.Dev2Interface.WriteTrack(frmID, String.valueOf(workID), FrmActionType.UnSubmit, "撤销提交");
 		if (DataType.IsNullOrEmpty(msg) == true)
@@ -1254,6 +1254,7 @@ public class Dev2Interface
 	public static String SubmitWork(long workID) throws Exception {
 
 		GenerBill gb = new GenerBill(workID);
+		BillState state = gb.getBillState();
 		//设置为归档状态.
 		gb.setBillState(BillState.FlowOver);
 		FrmBill fb = new FrmBill(gb.getFrmID());
@@ -1295,7 +1296,17 @@ public class Dev2Interface
 		rpt.setTitle(gb.getTitle());
 		rpt.setBillNo(gb.getBillNo());
 		rpt.Update();
-
+		MapData md = new MapData(gb.getFrmID());
+		//归档后事件
+		String msg = ExecEvent.DoFrm(md, EventListFrm.OverAfter, rpt);
+		if (DataType.IsNullOrEmpty(msg) == false){
+			//如果失败就还原
+			gb.setBillState(state);
+			gb.Update();
+			rpt.SetValByKey("BillState", state.getValue());
+			rpt.Update();
+			return "err@错误:" + msg;
+		}
 		bp.ccbill.Dev2Interface.WriteTrack(gb.getFrmID(), String.valueOf(workID), FrmActionType.Submit, "执行提交.");
 
 		return "提交成功...";

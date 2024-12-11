@@ -3207,6 +3207,14 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		if (this.getDoWhat().equals(DoWhatList.Complete) == true)
 			return "url@Complete.htm?Token=" + token + "&UserNo=" + WebUser.getNo();
 
+		//GenerList
+		if (this.getDoWhat().equals(DoWhatList.GenerList) == true)
+			return "url@GenerList.htm?Token=" + token + "&EnName=" +enName;
+
+		//TreeEns
+		if (this.getDoWhat().equals(DoWhatList.TreeEns) == true)
+			return "url@TreeEns.htm?Token=" + token + "&EnName=" +enName;
+
 		// 最近发起
 		if (this.getDoWhat().equals(DoWhatList.StartEarlyer) == true)
 			return "url@StartEarlyer.htm?Token=" + token + "&UserNo=" + WebUser.getNo();

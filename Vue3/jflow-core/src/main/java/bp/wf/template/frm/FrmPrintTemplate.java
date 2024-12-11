@@ -9,14 +9,14 @@ import bp.wf.template.*;
 import java.util.*;
 import java.io.*;
 
-/** 
+/**
  打印模板
 */
 public class FrmPrintTemplate extends EntityMyPK
 {
 
 		///#region  属性
-	/** 
+	/**
 	 UI界面上的访问控制
 	*/
 	@Override
@@ -26,7 +26,7 @@ public class FrmPrintTemplate extends EntityMyPK
 		uac.OpenForSysAdmin();
 		return uac;
 	}
-	/** 
+	/**
 	 编号
 	*/
 	public final String getMyPK()  {
@@ -39,7 +39,7 @@ public class FrmPrintTemplate extends EntityMyPK
 		this.SetValByKey("MyPK", value);
 		this.SetValByKey(FrmPrintTemplateAttr.TempFilePath, value);
 	}
-	/** 
+	/**
 	 生成的单据类型
 	*/
 	public final PrintFileType getHisPrintFileType() {
@@ -48,7 +48,7 @@ public class FrmPrintTemplate extends EntityMyPK
 	public final void setHisPrintFileType(PrintFileType value){
 		this.SetValByKey(FrmPrintTemplateAttr.PrintFileType, value.getValue());
 	}
-	/** 
+	/**
 	 二维码生成方式
 	*/
 	public final QRModel getQRModel() {
@@ -64,7 +64,7 @@ public class FrmPrintTemplate extends EntityMyPK
 		this.SetValByKey(FrmPrintTemplateAttr.TemplateFileModel, value.getValue());
 	}
 
-	/** 
+	/**
 	 生成的单据打开方式
 	*/
 	public final PrintOpenModel getPrintOpenModel() {
@@ -73,7 +73,7 @@ public class FrmPrintTemplate extends EntityMyPK
 	public final void setPrintOpenModel(PrintOpenModel value){
 		this.SetValByKey(FrmPrintTemplateAttr.PrintOpenModel, value.getValue());
 	}
-	/** 
+	/**
 	 打开的连接
 	*/
 	public final String getTempFilePath() throws Exception {
@@ -87,14 +87,14 @@ public class FrmPrintTemplate extends EntityMyPK
 	public final void setTempFilePath(String value){
 		this.SetValByKey(FrmPrintTemplateAttr.TempFilePath, value);
 	}
-	/** 
+	/**
 	 节点名称
 	*/
 	public final String getNodeName() throws Exception {
 		Node nd = new Node(this.getNodeID());
 		return nd.getName();
 	}
-	/** 
+	/**
 	 节点ID
 	*/
 	public final int getNodeID()  {
@@ -120,24 +120,24 @@ public class FrmPrintTemplate extends EntityMyPK
 
 
 		///#region 构造函数
-	/** 
+	/**
 	 打印模板
 	*/
 	public FrmPrintTemplate()
 	{
 	}
-	/** 
+	/**
 	 打印模板
-	 
+
 	 @param mypk 主键
 	*/
 	public FrmPrintTemplate(String mypk) throws Exception
 	{
 		super(mypk.replace("\n", "").trim());
 	}
-	/** 
+	/**
 	 获得单据文件流
-	 @return 
+	 @return
 	*/
 	public final byte[] GenerTemplateFile() throws Exception {
 		byte[] bytes = DBAccess.GetByteFromDB(this.getEnMap().getPhysicsTable(), "MyPK", this.getMyPK(), "DBFile");
@@ -156,7 +156,7 @@ public class FrmPrintTemplate extends EntityMyPK
 		bytes = DataType.ConvertFileToByte(tempExcel);
 		return bytes;
 	}
-	/** 
+	/**
 	 重写基类方法
 	*/
 	@Override
@@ -177,6 +177,8 @@ public class FrmPrintTemplate extends EntityMyPK
 		map.AddTBString(FrmPrintTemplateAttr.FlowNo, null, "流程编号", true, false, 0, 200, 20);
 
 		map.AddTBString(FrmPrintTemplateAttr.FrmID, null, "表单ID", false, false, 0, 60, 60);
+
+		map.AddTBString("FileModel", null, "模板类型", false, false, 0, 60, 60);
 
 		map.AddDDLSysEnum(FrmPrintTemplateAttr.TemplateFileModel, 0, "模版模式", true, false, FrmPrintTemplateAttr.TemplateFileModel, "@0=rtf模版@1=VSTO模式的word模版@2=VSTO模式的Excel模版@3=Wps模板");
 

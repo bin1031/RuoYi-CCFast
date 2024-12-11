@@ -2761,7 +2761,7 @@ public class FindWorker
 			if (DataType.IsNullOrEmpty(myEmpNo) == true)
 			{
 				Dept mydept = new Dept(empDept);
-				throw new Exception("@流程设计错误:下一个节点(" + town.getHisNode().getName() +")设置的按照部门负责人计算，当前您的部门(" + mydept.getNo() + "," + mydept.getName() +")没有维护负责人 . ");
+				throw new Exception("@没有找到可接受的工作人员。@流程设计错误:下一个节点(" + town.getHisNode().getName() +")设置的按照部门负责人计算，当前您的部门(" + mydept.getNo() + "," + mydept.getName() +")没有维护负责人 . ");
 			}
 		}
 
@@ -2773,7 +2773,7 @@ public class FindWorker
 			if (DataType.IsNullOrEmpty(myEmpNo) == true)
 			{
 				Dept mydept = new Dept(empDept);
-				throw new Exception("@流程设计错误:下一个节点(" + town.getHisNode().getName() +")设置的按照部门负责人计算，当前您的部门(" + mydept.getName() +")上级没有维护负责人 . ");
+				throw new Exception("@没有找到可接受的工作人员。@流程设计错误:下一个节点(" + town.getHisNode().getName() +")设置的按照部门负责人计算，当前您的部门(" + mydept.getName() +")上级没有维护负责人 . ");
 			}
 		}
 		return DBAccess.RunSQLReturnTable(sql);

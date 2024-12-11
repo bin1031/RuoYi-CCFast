@@ -247,6 +247,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 			switch (gwf.getWFState())
 			{
 				case Runing: // 运行时
+				case Hungup:
 					/*删除流程.*/
 					if (powers.contains("FlowDataDelete") == true || (Dev2Interface.Flow_IsCanDeleteFlowInstance(this.getFlowNo(), this.getWorkID(), WebUser.getNo()) == true && btnLab.getDeleteEnable() != 0))
 					{

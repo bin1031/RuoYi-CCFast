@@ -313,7 +313,7 @@ public class FrmEvents extends EntitiesMyPK
 				}
 				catch (RuntimeException ex)
 				{
-					throw new RuntimeException(nev.MsgError(en) + ",异常信息:" + ex.getMessage());
+					throw new RuntimeException(nev.MsgError(en) + ",执行的SQL:"+doc+",异常信息:" + ex.getMessage());
 				}
 			case URLOfSelf:
 				Object tempVar2 = doc;

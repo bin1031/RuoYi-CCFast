@@ -2,6 +2,7 @@ package bp.da;
 
 import java.io.File;
 import java.io.Serializable;
+import java.nio.charset.StandardCharsets;
 import java.util.Hashtable;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -501,7 +502,6 @@ public class Cache  implements Serializable {
         }
 
     }
-
     /**
      * 读取单据RTF模板文件
      * @param cfile 模板文件全路径
@@ -509,7 +509,7 @@ public class Cache  implements Serializable {
      * @return  RTF内容字符
      * @throws Exception
      */
-    public static String GetBillStr(String cfile, boolean isCheckCache) throws Exception {
+    public static String GetBillStr(String cfile, boolean isCheckCache,String templateMyPK) throws Exception {
         String val = "";
          Object obj = GetBillCache(cfile);
          if(obj == null) val = "";
@@ -528,23 +528,27 @@ public class Cache  implements Serializable {
             try {
                 val = ConvertTools.StreamReaderToStringConvert(file, "us-ascii");
             } catch (Exception ex) {
-                throw new RuntimeException("@读取单据模板时出现错误。cfile=" + cfile + " @Ex=" + ex.getMessage());
+                try {
+                    //判断文件是否存储到数据库表中
+                    byte[] bytes = DBAccess.GetByteFromDB("Sys_FrmPrintTemplate", "MyPK", templateMyPK, "DBFile");
+                    if(bytes == null )
+                        throw new RuntimeException("@读取单据模板时出现错误。cfile=" + cfile + " @Ex=" + ex.getMessage());
+                    val = new String(bytes, StandardCharsets.UTF_8);
+                }catch(Exception e){
+                    throw new RuntimeException("@读取单据模板时出现错误。" + ex.getMessage());
+                }
+
             }
             setBill_Cache(cfile, val);
         }
         return val.substring(0);
     }
 
-    public static String[] GetBillParas(String cfile, String ensStrs, Entities ens) throws Exception {
+    public static String[] GetBillParas(String cfile, String ensStrs, Entities ens,String templateMyPK) throws Exception {
         Object obj = GetBillCache(cfile + "Para");
         if(obj!=null){
             return (String[])obj;
         }
-      /*  String[] paras = (String[]) ((getBill_Cache().get(cfile + "Para") instanceof String[])
-                ? getBill_Cache().get(cfile + "Para") : null);
-        if (paras != null) {
-            return paras;
-        }*/
         Attrs attrs = new Attrs();
         for (Entity en : Entities.convertEntities(ens)) {
             String perKey = en.toString();
@@ -564,29 +568,24 @@ public class Cache  implements Serializable {
             }
         }
 
-        String [] paras = Cache.GetBillParas_Gener(cfile, attrs);
+        String [] paras = Cache.GetBillParas_Gener(cfile, attrs,templateMyPK);
         setBill_Cache(cfile + "Para", paras);
         return paras;
     }
 
-    public static String[] GetBillParas(String cfile, String ensStrs, Entity en) throws Exception {
+    public static String[] GetBillParas(String cfile, String ensStrs, Entity en,String templateMyPK) throws Exception {
         Object obj = GetBillCache(cfile + "Para");
         if(obj!=null){
             return (String[])obj;
         }
-        /*String[] paras = (String[]) ((getBill_Cache().get(cfile + "Para") instanceof String[])
-                ? getBill_Cache().get(cfile + "Para") : null);
-        if (paras != null) {
-            return paras;
-        }*/
-        String[] paras = Cache.GetBillParas_Gener(cfile, en.getEnMap().getAttrs());
+        String[] paras = Cache.GetBillParas_Gener(cfile, en.getEnMap().getAttrs(),templateMyPK);
         setBill_Cache(cfile + "Para", paras);
         return paras;
     }
     //获取rtf打印中替换的字段
-    public static String[] GetBillParas_Gener(String cfile, Attrs attrs) throws Exception {
+    public static String[] GetBillParas_Gener(String cfile, Attrs attrs,String templateMyPK) throws Exception {
         String[] paras = new String[300];
-        String Billstr = Cache.GetBillStr(cfile, true);
+        String Billstr = Cache.GetBillStr(cfile, true,templateMyPK);
         int i = 0;
         boolean haveError = false;
         String msg = "";

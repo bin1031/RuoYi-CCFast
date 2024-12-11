@@ -559,7 +559,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 			//用于扫描打印.
 			String qrUrl = SystemConfig.getHostURL() + "WF/WorkOpt/PrintDocQRGuide.htm?MyPK=" + func.getMyPK();
-			rtf.MakeDoc(tempFile, path, file, qrUrl);
+			rtf.MakeDoc(tempFile, path, file, qrUrl,func.getMyPK());
 
 			///#endregion
 
@@ -635,7 +635,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			if (tempFile.contains(".rtf") == false)
 				tempFile = tempFile + ".rtf";
 		}
-		bp.pub.RTFEngine rtf = new bp.pub.RTFEngine(tempFile);
+		bp.pub.RTFEngine rtf = new bp.pub.RTFEngine(tempFile,func.getMyPK());
 
 		String[] paths;
 		String path;
@@ -802,7 +802,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 */
 			//用于扫描打印.
 			String qrUrl = SystemConfig.getHostURL() + "/WF/WorkOpt/PrintDocQRGuide.htm?MyPK=" + func.getMyPK();
-			rtf.MakeDoc(tempFile, path, file, qrUrl);
+			rtf.MakeDoc(tempFile, path, file, qrUrl,func.getMyPK());
 
 			///#endregion
 
@@ -852,7 +852,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			if (tempFile.contains(".rtf") == false)
 				tempFile = tempFile + ".rtf";
 		}
-		bp.pub.RTFEngine rtf = new bp.pub.RTFEngine(tempFile);
+		bp.pub.RTFEngine rtf = new bp.pub.RTFEngine(tempFile,func.getMyPK());
 
 		String[] paths;
 		String path;
@@ -915,7 +915,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 			//用于扫描打印.
 			String qrUrl = SystemConfig.getHostURL() + "/WF/WorkOpt/PrintDocQRGuide.htm?MyPK=" + func.getMyPK();
-			rtf.MakeDoc(tempFile, path, file, qrUrl);
+			rtf.MakeDoc(tempFile, path, file, qrUrl,func.getMyPK());
 
 			if (func.getHisPrintFileType() == PrintFileType.PDF)
 			{
@@ -954,7 +954,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			if (tempFile.contains(".rtf") == false)
 				tempFile = tempFile + ".rtf";
 		}
-		bp.pub.RTFEngine rtf = new bp.pub.RTFEngine(tempFile);
+		bp.pub.RTFEngine rtf = new bp.pub.RTFEngine(tempFile,func.getMyPK());
 		String rtfStr = rtf._rtfStr;
 		String hidegroup = wk.GetParaString("HideGroup", "");
 		String hideAttrs = wk.GetParaString("HideAttrs", "");
@@ -1159,7 +1159,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 			//用于扫描打印.
 			String qrUrl = SystemConfig.getHostURL() + "WF/WorkOpt/PrintDocQRGuide.htm?MyPK=" + func.getMyPK();
-			rtf.MakeDoc(tempFile, path, file, qrUrl);
+			rtf.MakeDoc(tempFile, path, file, qrUrl,func.getMyPK());
 
 			///#endregion
 
@@ -1432,8 +1432,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			relDate = "";
 		}
 
-		Dev2Interface.Node_HungupWork(this.getWorkID(), delayWay, relDate, this.GetRequestVal("Doc"));
-		return "挂起成功.";
+		return Dev2Interface.Node_HungupWork(this.getWorkID(), delayWay, relDate, this.GetRequestVal("Doc"));
 	}
 
 	/**
@@ -5198,7 +5197,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		int i = en.Update();
 		if (i == 0)
 			en.Insert();
-		
+
 		return "info@执行成功.";
 	}
 

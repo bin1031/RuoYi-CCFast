@@ -2104,19 +2104,21 @@ public class WorkFlow
 
 		/* 获取它的工作者，向他们发送消息。*/
 		GenerWorkerLists wls = new GenerWorkerLists(this.getWorkID(), this.getHisFlow().getNo());
-		//String mailDoc = "详细信息:<A href='" + url + "'>打开流程轨迹</A>.";
 		String title = "工作:" + this.getHisGenerWorkFlow().getTitle() + " 被" + WebUser.getName() + "挂起" + hungNote;
 		String emps = "";
-
+		int startNodeID = Integer.parseInt(Integer.parseInt(this.getHisFlow().getNo())+"01");
 		GenerWorkerList gwl = null;
 		for (GenerWorkerList wl : wls.ToJavaList())
 		{
-			if (wl.getItIsEnable() == false)
-			{
-				continue; //不发送给禁用的人。
-			}
+			if (wl.getItIsEnable() == false)//不发送给禁用的人。
+				continue;
+			//不发送给开始节点
+			if(wl.getNodeID() == startNodeID)
+				continue;
 
-			//BP.WF.Port.WFEmp emp = new bp.port.WFEmp(wl.EmpNo);
+			if(wl.getEmpNo().equals(WebUser.getNo()))
+				continue;
+
 			emps += wl.getEmpNo() + "," + wl.getEmpName() + ";";
 
 			gwl = wl;
@@ -2131,7 +2133,7 @@ public class WorkFlow
 
 
 		//发送人.
-		String[] sender = this.getHisGenerWorkFlow().getSender().split("[,]", -1);
+		/*String[] sender = this.getHisGenerWorkFlow().getSender().split("[,]", -1);
 		gwl.setEmpNo(sender[0]);
 		gwl.setEmpName(sender[1]);
 		gwl.setWorkID(this.getHisGenerWorkFlow().getWorkID());
@@ -2141,7 +2143,7 @@ public class WorkFlow
 		gwl.setSDT("2030-01-01 10:00");
 		gwl.setRDT(DataType.getCurrentDateTimess());
 		//   gwl.setFID(this.HisGenerWorkFlow.FID;
-		gwl.Save();
+		gwl.Save();*/
 
 		//更新挂起状态.
 		this.getHisGenerWorkFlow().setWFState(WFState.Hungup);

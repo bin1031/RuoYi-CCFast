@@ -194,7 +194,7 @@ public class MapData extends EntityNoName
 		{
 			ens = new SysEnums();
 
-			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+			if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
 			{
 				String enumKeySQL = "SELECT UIBindKey FROM Sys_MapAttr WHERE FK_MapData = '" + this.getNo() + "' AND LGType = 1 ";
 				String sqlWhere = " EnumKey IN (" + enumKeySQL + ") AND OrgNo='" + WebUser.getOrgNo() + "'";
@@ -1472,7 +1472,7 @@ public class MapData extends EntityNoName
 					}
 					break;
 				case "Sys_MapAttr":
-					String systemFields=",OID,FID,EnOID,EntityState,BillState,RecNo,RecName,No,Name,BillNo,BillState,DeptNo,Starter,StarterName,";
+					String systemFields=",OID,FID,EnOID,EntityState,BillState,RecNo,RecName,No,Name,BillState,DeptNo,Starter,StarterName,";
 					for (DataRow dr : dt.Rows)
 					{
 						MapAttr en = new MapAttr();

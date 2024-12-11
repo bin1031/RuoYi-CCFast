@@ -1221,19 +1221,6 @@ public class RTFEngine
 		throw new RuntimeException("参数设置错误 GetValueByKey ：" + key);
 	}
 
-		///#endregion
-
-
-		///#region 生成单据
-	/**
-	 生成单据
-
-	 @param cfile 模板文件
-	*/
-	public final void MakeDoc(String cfile) throws Exception {
-		String file = PubClass.GenerTempFileName("doc");
-		this.MakeDoc(cfile, SystemConfig.getPathOfTemp(), file);
-	}
 	public String ensStrs = "";
 	/**
 	 轨迹表（用于输出打印审核轨迹,审核信息.）
@@ -1243,26 +1230,24 @@ public class RTFEngine
 	public DataTable subFlows = null;
 
 	/**
-	 单据生成
-
-	 @param templateRtfFile 模板文件
-	 @param path 生成路径
-	 @param file 生成文件
-	*/
-
-	public final void MakeDoc(String templateRtfFile, String path, String file) throws Exception {
-		MakeDoc(templateRtfFile, path, file, null);
-	}
-
-	public final void MakeDoc(String templateRtfFile, String path, String file, String billUrl) throws Exception {
+	 * RTF模板替换
+	 * @param templateRtfFile 模板路径
+	 * @param path
+	 * @param file
+	 * @param billUrl
+	 * @param templateMyPK
+	 * @throws Exception
+	 */
+	public final void MakeDoc(String templateRtfFile, String path, String file, String billUrl,String templateMyPK) throws Exception {
 		templateRtfFile = templateRtfFile.replace(".rtf.rtf", ".rtf");
 
 		if ((new File(path)).isDirectory() == false)
 		{
 			(new File(path)).mkdirs();
 		}
-		if(DataType.IsNullOrEmpty(this._rtfStr))
-			this._rtfStr =Cache.GetBillStr(templateRtfFile, false).substring(0);
+		if(DataType.IsNullOrEmpty(this._rtfStr)){
+			this._rtfStr =Cache.GetBillStr(templateRtfFile, false,templateMyPK).substring(0);
+		}
 		StringBuilder str = new StringBuilder(this._rtfStr);
 
 		if (this.getHisEns().size()== 0)
@@ -1290,11 +1275,11 @@ public class RTFEngine
 		String[] paras = null;
 		if (this.HisGEEntity != null)
 		{
-			paras = Cache.GetBillParas(templateRtfFile, ensStrs, this.HisGEEntity);
+			paras = Cache.GetBillParas(templateRtfFile, ensStrs, this.HisGEEntity,templateMyPK);
 		}
 		else
 		{
-			paras = Cache.GetBillParas(templateRtfFile, ensStrs, this.getHisEns());
+			paras = Cache.GetBillParas(templateRtfFile, ensStrs, this.getHisEns(),templateMyPK);
 		}
 
 		this.TempFilePath = path + file;
@@ -2081,21 +2066,6 @@ public class RTFEngine
 				}
 				str = new StringBuilder(str.toString().replace("<", ""));
 				str = new StringBuilder(str.toString().replace(">", ""));
-
-				/*String filePath =SystemConfig.getPathOfDataUser()+"/Temp/"+DBAccess.GenerGUID()+".docx";
-				boolean flag = ConvertTools.streamWriteConvertGBK(str.toString(), filePath);
-				InputStream inputStream = new FileInputStream(new File(filePath));
-				//InputStream stream = new ByteArrayInputStream(str.toString().getBytes());
-				XWPFDocument doc = new XWPFDocument(inputStream);
-				XWPFDocument document = new XWPFDocument(inputStream);
-				List<XWPFTable> tables = document.getTables();
-				for(int i = 0; i<tables.size();i++){
-					XWPFTable table = tables.get(i);
-					setTableProperties(table);
-
-				}
-
-*/
 				ConvertTools.streamWriteConvertGBK(str.toString(), TempFilePath);
 			} catch (Exception e) {
 				e.printStackTrace();
@@ -2109,7 +2079,7 @@ public class RTFEngine
 				try
 				{
 					this.CyclostyleFilePath = SystemConfig.getPathOfDataUser() + "CyclostyleFile/" + templateRtfFile;
-					str = new StringBuilder(Cache.GetBillStr(templateRtfFile, false));
+					str = new StringBuilder(Cache.GetBillStr(templateRtfFile, false,templateMyPK));
 					msg = "@已经成功的执行修复线  RepairLineV2，您重新发送一次或者，退后重新在发送一次，是否可以解决此问题";
 				}
 				catch (RuntimeException ex1)
@@ -2350,23 +2320,10 @@ public class RTFEngine
 		this._HisEns = null;
 	}
 
-	public RTFEngine(String rtfFile) throws Exception {
+	public RTFEngine(String rtfFile,String templateMyPK) throws Exception {
 		this._EnsDataDtls = null;
 		this._HisEns = null;
-		this._rtfStr = Cache.GetBillStr(rtfFile, false).substring(0);
+		this._rtfStr = Cache.GetBillStr(rtfFile, false,templateMyPK).substring(0);
 	}
 
-	/**
-	 传入的是单个实体
-
-	 @param en
-	*/
-	public RTFEngine(Entity en)
-	{
-		this._EnsDataDtls = null;
-		this._HisEns = null;
-		this.HisGEEntity = en;
-	}
-
-		///#endregion
 }

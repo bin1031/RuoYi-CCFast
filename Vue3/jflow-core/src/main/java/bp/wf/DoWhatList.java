@@ -28,6 +28,8 @@ public class DoWhatList
 	public static final String MyCC = "MyCC";
 	public static final String CCList = "CCList";
 	public static final String Complete = "Complete";
+	public static final String GenerList = "GenerList";
+	public static final String TreeEns = "TreeEns";
 	public static final String StartEarlyer = "StartEarlyer";
 	public static final String Watchdog = "Watchdog";
 	public static final String DistributedOfMy = "DistributedOfMy";
