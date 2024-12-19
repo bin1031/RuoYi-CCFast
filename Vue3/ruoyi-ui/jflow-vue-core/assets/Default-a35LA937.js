@@ -1,0 +1,1 @@
+import{as as t}from"./entry/index-Bd4KPsjM-1734602840581.js";import{Z as e,_ as o}from"./vue-CFLg8W-6.js";import"./antd-CqfG1Rgm.js";const r={},c={class:"rpt3d"};function s(a,n){return e(),o("div",c)}const m=t(r,[["render",s]]);export{m as default};
