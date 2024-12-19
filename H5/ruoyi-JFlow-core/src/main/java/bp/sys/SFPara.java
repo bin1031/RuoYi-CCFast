@@ -24,41 +24,26 @@ public class SFPara extends EntityMyPK
 	public final String getExpVal() throws Exception {
 		String exp = this.GetValStrByKey("Exp");
 
-		if (exp.equals("@WebUser.No"))
-		{
-			return bp.web.WebUser.getNo();
-		}
-		if (exp.equals("@WebUser.Name"))
-		{
-			return bp.web.WebUser.getName();
-		}
+        switch (exp) {
+            case "@WebUser.No":
+                return bp.web.WebUser.getNo();
+            case "@WebUser.Name":
+                return bp.web.WebUser.getName();
+            case "@WebUser.FK_Dept":
+                return bp.web.WebUser.getDeptNo();
+            case "@WebUser.DeptNo":
+                return bp.web.WebUser.getDeptNo();
+            case "@WebUser.FK_DeptName":
+                return bp.web.WebUser.getDeptName();
+            case "@WebUser.OrgNo":
+                return bp.web.WebUser.getOrgNo();
+            case "@WebUser.OrgName":
+                return bp.web.WebUser.getOrgName();
+            case "@Token":
+                return "xxxxxx";
+        }
 
-		if (exp.equals("@WebUser.FK_Dept"))
-		{
-			return bp.web.WebUser.getDeptNo();
-		}
-
-		if (exp.equals("@WebUser.FK_DeptName"))
-		{
-			return bp.web.WebUser.getDeptName();
-		}
-
-		if (exp.equals("@WebUser.OrgNo"))
-		{
-			return bp.web.WebUser.getOrgNo();
-		}
-
-		if (exp.equals("@WebUser.OrgName"))
-		{
-			return bp.web.WebUser.getOrgName();
-		}
-
-		if (exp.equals("@Token"))
-		{
-			return "xxxxxx";
-		}
-
-		return exp;
+        return exp;
 	}
 
 

@@ -9,7 +9,7 @@ import bp.*;
 import bp.wf.*;
 import java.util.*;
 
-/** 
+/**
  条件s
 */
 public class Conds extends Entities
@@ -20,7 +20,7 @@ public class Conds extends Entities
 	{
 		return "";
 	}
-	/** 
+	/**
 	 获得Entity
 	*/
 	@Override
@@ -32,10 +32,10 @@ public class Conds extends Entities
 
 		return GenerResult(en,webUser,null);
 	}
-	/** 
+	/**
 	 执行计算
 	 @param en 模式
-	 @return 
+	 @return
 	*/
 	public final boolean GenerResult(GERpt en, WebUserCopy webUser,Node nd)
 	{
@@ -48,14 +48,14 @@ public class Conds extends Entities
 			}
 
 			//给条件赋值.
-			if (en != null)
+			for (Cond cd : this.ToJavaList())
 			{
-				for (Cond cd : this.ToJavaList())
-				{
-					cd.setWorkID(en.getOID());
-					cd.en = en;
-					cd.setWebUser(webUser);
+				cd.setWorkID(en.getOID());
+				cd.en = en;
+				cd.setWebUser(webUser);
+				if (nd != null){
 					cd.setNode(nd);
+					cd.setNodeID(nd.getNodeID());
 				}
 			}
 
@@ -64,7 +64,7 @@ public class Conds extends Entities
 			//如果只有一个条件,就直接范围该条件的执行结果.
 			if (this.size() == 1)
 			{
-				Cond cond = this.get(0) instanceof Cond ? (Cond)this.get(0) : null;
+				Cond cond = (Cond)this.get(0);
 				return cond.isPassed();
 			}
 
@@ -102,12 +102,15 @@ public class Conds extends Entities
 				case PostgreSQL:
 				case UX:
 				case HGDB:
+				case GBASE8CByMySQL:
+				case GBASE8A:
 					sql = " SELECT No FROM WF_Emp WHERE " + exp + "    limit 1 ";
 					break;
 				case Oracle:
 				case KingBaseR3:
 				case KingBaseR6:
 				case DM:
+				case GBASE8CByOracle:
 					sql = " SELECT No FROM WF_Emp WHERE " + exp + "  AND  rownum <=1 ";
 					break;
 				default:
@@ -130,7 +133,7 @@ public class Conds extends Entities
 			throw new RuntimeException(e);
 		}
 	}
-	/** 
+	/**
 	 描述
 	*/
 	public final String getMsgOfDesc()
@@ -148,21 +151,21 @@ public class Conds extends Entities
 
 
 		///#region 构造
-	/** 
+	/**
 	 条件
 	*/
 	public Conds()
 	{
 	}
-	/** 
+	/**
 	 条件
-	 
+
 	 @param fk_flow 流程编号
 	*/
 	public Conds(String fk_flow) throws Exception {
 		this.Retrieve(CondAttr.FK_Flow, fk_flow, null);
 	}
-	/** 
+	/**
 	 条件
 	 @param ct 类型
 	 @param nodeID 节点
@@ -176,9 +179,9 @@ public class Conds extends Entities
 			en.en = enData;
 		}
 	}
-	/** 
+	/**
 	 条件 - 配置信息
-	 
+
 	 @param ct
 	 @param nodeID
 	*/
@@ -190,18 +193,18 @@ public class Conds extends Entities
 
 
 		///#region 为了适应自动翻译成java的需要,把实体转换成List.
-	/** 
+	/**
 	 转化成 java list,C#不能调用.
-	 
+
 	 @return List
 	*/
 	public final java.util.List<Cond> ToJavaList()
 	{
 		return (java.util.List<Cond>)(Object)this;
 	}
-	/** 
+	/**
 	 转化成list
-	 
+
 	 @return List
 	*/
 	public final ArrayList<Cond> Tolist()

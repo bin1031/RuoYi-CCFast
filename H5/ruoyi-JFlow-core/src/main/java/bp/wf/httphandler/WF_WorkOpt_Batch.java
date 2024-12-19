@@ -45,9 +45,86 @@ public class WF_WorkOpt_Batch extends bp.difference.handler.DirectoryPageBase {
         } else {
             sql = "SELECT a.*, b.Starter,b.StarterName,b.ADT,b.WorkID FROM " + fl.getPTable() + " a , WF_EmpWorks b WHERE a.OID=B.WorkID AND b.WFState Not IN (7) AND b.FK_Node=" + nd.getNodeID() + " AND b.FK_Emp='" + WebUser.getNo() + "'";
         }
+        //按接受日期降序排列
+        sql += " ORDER BY ADT DESC";
 
         //获取待审批的流程信息集合
         DataTable dt = DBAccess.RunSQLReturnTable(sql);
+        //判断大小写，并转换
+        if (bp.difference.SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase)
+        {
+            dt.Columns.get("PNODEID").ColumnName = "PNodeID";
+            dt.Columns.get("PWORKID").ColumnName = "PWorkID";
+            dt.Columns.get("FLOWDAYSPAN").ColumnName = "FlowDaySpan";
+            dt.Columns.get("FLOWENDNODE").ColumnName = "FlowEndNode";
+            dt.Columns.get("FLOWENDERRDT").ColumnName = "FlowEnderRDT";
+            dt.Columns.get("FLOWSTARTRDT").ColumnName = "FlowStartRDT";
+            dt.Columns.get("GUID").ColumnName = "GUID";
+            dt.Columns.get("PEMP").ColumnName = "PEmp";
+            dt.Columns.get("BILLNO").ColumnName = "BillNo";
+            dt.Columns.get("ATPARA").ColumnName = "AtPara";
+            dt.Columns.get("PRJNO").ColumnName = "PrjNo";
+            dt.Columns.get("PRJNAME").ColumnName = "PrjName";
+            dt.Columns.get("FLOWEMPS").ColumnName = "FlowEmps";
+            dt.Columns.get("PFLOWNO").ColumnName = "PFlowNo";
+            dt.Columns.get("FLOWENDER").ColumnName = "FlowEnder";
+            dt.Columns.get("WFSTATE").ColumnName = "WFState";
+            dt.Columns.get("FLOWSTARTER").ColumnName = "FlowStarter";
+            dt.Columns.get("WFSTA").ColumnName = "WFSta";
+            dt.Columns.get("OID").ColumnName = "OID";
+            dt.Columns.get("FID").ColumnName = "FID";
+            dt.Columns.get("RDT").ColumnName = "RDT";
+            dt.Columns.get("REC").ColumnName = "Rec";
+            dt.Columns.get("EMPS").ColumnName = "Emps";
+            dt.Columns.get("FK_DEPT").ColumnName = "FK_Dept";
+            dt.Columns.get("FK_DEPTNAME").ColumnName = "FK_DeptName";
+            dt.Columns.get("TITLE").ColumnName = "Title";
+            dt.Columns.get("FK_NY").ColumnName = "FK_NY";
+            dt.Columns.get("SQR").ColumnName = "SQR";
+            dt.Columns.get("SQRQ").ColumnName = "SQRQ";
+            dt.Columns.get("SQDEPT").ColumnName = "SQDept";
+            dt.Columns.get("STARTER").ColumnName = "Starter";
+            dt.Columns.get("STARTERNAME").ColumnName = "StarterName";
+            dt.Columns.get("ADT").ColumnName = "ADT";
+            dt.Columns.get("WORKID").ColumnName = "WorkID";
+        }
+        if (bp.difference.SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase)
+        {
+            dt.Columns.get("pnodeid").ColumnName = "PNodeID";
+            dt.Columns.get("pworkid").ColumnName = "PWorkID";
+            dt.Columns.get("flowdayspan").ColumnName = "FlowDaySpan";
+            dt.Columns.get("flowendnode").ColumnName = "FlowEndNode";
+            dt.Columns.get("flowenderrdt").ColumnName = "FlowEnderRDT";
+            dt.Columns.get("flowstartrdt").ColumnName = "FlowStartRDT";
+            dt.Columns.get("guid").ColumnName = "GUID";
+            dt.Columns.get("pemp").ColumnName = "PEmp";
+            dt.Columns.get("billno").ColumnName = "BillNo";
+            dt.Columns.get("atpara").ColumnName = "AtPara";
+            dt.Columns.get("prjno").ColumnName = "PrjNo";
+            dt.Columns.get("prjname").ColumnName = "PrjName";
+            dt.Columns.get("flowemps").ColumnName = "FlowEmps";
+            dt.Columns.get("pflowno").ColumnName = "PFlowNo";
+            dt.Columns.get("flowender").ColumnName = "FlowEnder";
+            dt.Columns.get("wfstate").ColumnName = "WFState";
+            dt.Columns.get("flowstarter").ColumnName = "FlowStarter";
+            dt.Columns.get("wfsta").ColumnName = "WFSta";
+            dt.Columns.get("oid").ColumnName = "OID";
+            dt.Columns.get("fid").ColumnName = "FID";
+            dt.Columns.get("rdt").ColumnName = "RDT";
+            dt.Columns.get("rec").ColumnName = "Rec";
+            dt.Columns.get("emps").ColumnName = "Emps";
+            dt.Columns.get("fk_dept").ColumnName = "FK_Dept";
+            dt.Columns.get("fk_deptname").ColumnName = "FK_DeptName";
+            dt.Columns.get("title").ColumnName = "Title";
+            dt.Columns.get("fk_ny").ColumnName = "FK_NY";
+            dt.Columns.get("sqr").ColumnName = "SQR";
+            dt.Columns.get("sqrq").ColumnName = "SQRQ";
+            dt.Columns.get("sqdept").ColumnName = "SQDept";
+            dt.Columns.get("starter").ColumnName = "Starter";
+            dt.Columns.get("startername").ColumnName = "StarterName";
+            dt.Columns.get("adt").ColumnName = "ADT";
+            dt.Columns.get("workid").ColumnName = "WorkID";
+        }
         dt.TableName = "Works";
         ds.Tables.add(dt);
 
@@ -159,7 +236,7 @@ public class WF_WorkOpt_Batch extends bp.difference.handler.DirectoryPageBase {
     public String WorkCheckModel_Send() throws Exception {
         //审核批量发送.
         bp.wf.Node nd = new bp.wf.Node(this.getNodeID());
-        String workIDs = this.GetRequestVal("WorkIDs")+",";
+
         //获取要批处理数据
         String sql = String.format("SELECT WorkID, FID,Title FROM WF_EmpWorks WHERE FK_Emp='%1$s' and FK_Node='%2$s'", WebUser.getNo(), this.getFK_Node());
         DataTable dt = DBAccess.RunSQLReturnTable(sql);
@@ -205,8 +282,8 @@ public class WF_WorkOpt_Batch extends bp.difference.handler.DirectoryPageBase {
             List<CompletableFuture<Hashtable>> futures = new ArrayList<CompletableFuture<Hashtable>>();
             for (DataRow dr : dt.Rows) {
                 long workid = Long.parseLong(dr.getValue(0).toString());
-                //String cb = this.GetValFromFrmByKey("CB_" + workid, "0");
-                if (workIDs.indexOf(workid+",")==-1)
+                String cb = this.GetValFromFrmByKey("CB_" + workid, "0");
+                if (cb.equals("on") == false)
                     continue;
                 count++;
                 SystemConfig.setIsBSsystem(false);
@@ -216,7 +293,7 @@ public class WF_WorkOpt_Batch extends bp.difference.handler.DirectoryPageBase {
                         if (nd.getFrmWorkCheckSta() == FrmWorkCheckSta.Enable) {
                             //绑定多表单，获取启用审核组件的表单
                             if (myFrmNode != null) {
-                                GEEntity en = new GEEntity(myFrmNode.getFKFrm(), workid);
+                                GEEntity en = new GEEntity(myFrmNode.getFrmID(), workid);
                                 en.SetValByKey(myFrmNode.getCheckField(), en.GetValStrByKey(myFrmNode.getCheckField()) + "," + nd.getNodeID());
                                 en.Update();
                             } else {
@@ -300,7 +377,7 @@ public class WF_WorkOpt_Batch extends bp.difference.handler.DirectoryPageBase {
         if (successCout != 0)
             msg += "@发送成功" + successCout + "条";
         if (errorCount != 0)
-            msg += ",发送失败。" + errorCount + "条";
+            msg += "@发送失败" + errorCount + "条";
         if (successCout != 0)
             msg += "@发送成功信息如下:" + (((successMsg == null ||successMsg.equals("null")))? "":successMsg);
         if (errorCount != 0)
@@ -376,7 +453,7 @@ public class WF_WorkOpt_Batch extends bp.difference.handler.DirectoryPageBase {
                         if (nd.getFrmWorkCheckSta() == FrmWorkCheckSta.Enable) {
                             //绑定多表单，获取启用审核组件的表单
                             if (myFrmNode != null) {
-                                GEEntity en = new GEEntity(myFrmNode.getFKFrm(), workid);
+                                GEEntity en = new GEEntity(myFrmNode.getFrmID(), workid);
                                 en.SetValByKey(myFrmNode.getCheckField(), en.GetValStrByKey(myFrmNode.getCheckField()) + "," + nd.getNodeID());
                                 en.Update();
                             } else {
@@ -606,7 +683,11 @@ public class WF_WorkOpt_Batch extends bp.difference.handler.DirectoryPageBase {
         //return "err@没有选择需要处理的工作";
         String msg = "";
 
-        String[] vals = this.GetRequestVal("ReturnToNode").split("@");
+        String returnToNode = this.GetRequestVal("ReturnToNode");
+        String[] vals = returnToNode.split("=>");
+        if(vals.length < 2)
+            vals = this.GetRequestVal("ReturnToNode").split("[@]", -1);
+
         int toNodeID = Integer.parseInt(vals[0]);
 
         String toEmp = vals[1];

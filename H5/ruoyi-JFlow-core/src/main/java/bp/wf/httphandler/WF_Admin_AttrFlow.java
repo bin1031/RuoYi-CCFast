@@ -1,21 +1,32 @@
 package bp.wf.httphandler;
 
 import bp.difference.handler.CommonFileUtils;
+import bp.en.FieldTypeS;
+import bp.en.UIContralType;
+import bp.port.Emp;
+import bp.port.EmpAttr;
 import bp.sys.*;
 import bp.da.*;
+import bp.tools.DateUtils;
+import bp.web.WebUser;
 import bp.wf.Glo;
 import bp.wf.template.*;
 import bp.difference.*;
 import bp.wf.*;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.multipart.MultipartHttpServletRequest;
 
 import javax.servlet.http.HttpServletRequest;
+import java.text.SimpleDateFormat;
 import java.util.*;
 import java.io.*;
 import java.time.*;
 
+import static bp.difference.handler.CommonFileUtils.getMultipartHttpServletRequest;
+
 public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 {
-	/** 
+	/**
 	 构造函数
 	*/
 	public WF_Admin_AttrFlow()
@@ -49,10 +60,10 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region APICodeFEE_Init.
-	/** 
+	/**
 	 代码生成器.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String APICodeFEE_Init() throws Exception {
 		if (this.getFlowNo() == null || this.getFlowNo().isEmpty())
@@ -95,12 +106,12 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 
 		return msg;
 	}
-	/** 
+	/**
 	 获取重要行的标号连接字符串，如3,6,8
-	 
+
 	 @param lineInStrings 重要行中包含的字符串数组，只要行中包含其中的一项字符串，则这行就是重要行
 	 @param str 要检索的字符串，使用Environment.NewLine分行
-	 @return 
+	 @return
 	*/
 	private String APICodeFEE_Init_GetImportantLinesNumbers(String[] lineInStrings, String str)
 	{
@@ -126,10 +137,10 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 节点属性（列表）的操作
-	/** 
+	/**
 	 初始化节点属性列表.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String NodeAttrs_Init() throws Exception {
 		String strFlowId = GetRequestVal("FK_Flow");
@@ -256,10 +267,10 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		return bp.tools.Json.ToJson(ds);
 	}
 
-	/** 
+	/**
 	 与业务表数据同步
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DTSBTable_Save() throws Exception {
 		//获取流程属性
@@ -293,7 +304,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		///#region 数据同步数据源变化时，关联表的列表发生变化
 	public final String DTSBTable_DBSrcChange() throws Exception {
 		String dbsrc = this.GetRequestVal("DDL_DBSrc");
-		//绑定表. 
+		//绑定表.
 		SFDBSrc src = new SFDBSrc(dbsrc);
 		DataTable dt = src.GetTables(false);
 		if (src.getFieldCaseModel() == FieldCaseModel.UpperCase)
@@ -436,10 +447,10 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 前置导航save
-	/** 
+	/**
 	 前置导航save
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String StartGuide_Save()
 	{
@@ -521,10 +532,10 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 流程轨迹查看权限
-	/** 
+	/**
 	 流程轨迹查看权限
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String TruckViewPower_Save()
 	{
@@ -549,10 +560,10 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 数据导入.
-	/** 
-	 导入bpmn2.0 @hongyan. 这个方法翻译过去.
-	 
-	 @return 
+	/**
+	 导入bpmn2.0
+
+	 @return
 	*/
 	public final String Imp_DoneBPMN() throws Exception {
 
@@ -598,6 +609,8 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 
 		//执行导入
 		Flow flow = TemplateGlo.NewFlowByBPMN(FK_FlowSort, filePath);
+		flow.setPTable("ND"+Integer.parseInt(flow.getNo())+"Rpt");
+		flow.Update();
 		flow.DoCheck(); //要执行一次检查.
 
 		Hashtable ht = new Hashtable();
@@ -607,10 +620,814 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		ht.put("Msg", "导入成功,流程编号为:" + flow.getNo() + "名称为:" + flow.getName());
 		return bp.tools.Json.ToJson(ht);
 	}
-	/** 
+	public String DingDing_ImpAths() throws Exception
+	{
+		try {
+			String FlowNo = this.GetRequestVal("FlowNo");
+			String athName = this.GetRequestVal("AthName");
+			bp.da.Log.DefaultLogWriteLine(LogType.Info, "FlowNo:" + FlowNo);
+			bp.da.Log.DefaultLogWriteLine(LogType.Info, "AthName:" + athName);
+			HttpServletRequest request = getRequest();
+			MultipartHttpServletRequest mrequest = getMultipartHttpServletRequest(request);
+			List<MultipartFile> multipartFiles = mrequest.getFiles("file");
+			if (multipartFiles.size() <= 0)
+				return "";
+			else {
+				for (MultipartFile file : multipartFiles) {
+					String fileName = file.getOriginalFilename();
+					bp.da.Log.DefaultLogWriteLine(LogType.Info, "fileName:" + fileName);
+					fileName=fileName.split("/")[1];
+					String[] strs = fileName.split("_");
+					String BillNo = strs[0];
+					bp.da.Log.DefaultLogWriteLine(LogType.Info, "BillNo:" + BillNo);
+					GenerWorkFlow gwf = new GenerWorkFlow();
+					gwf.Retrieve(GenerWorkFlowAttr.BillNo, BillNo);
+					if(gwf.getWorkID()==0)
+						continue;
+
+					FrmAttachments aths = new FrmAttachments();
+					aths.Retrieve(FrmAttachmentAttr.FK_MapData, "ND" + Integer.parseInt(FlowNo) + "01");
+					if (aths.size() > 0) {
+						for (FrmAttachment ath : aths.ToJavaList()) {
+							if (!ath.getName().equals(athName))
+								continue;
+
+							String myfilePath = ath.getSaveTo() + gwf.getWorkID() + "/";
+							myfilePath = myfilePath.replace("\\\\", "/");
+							if ((new File(myfilePath)).isDirectory() == false)
+							{
+								(new File(myfilePath)).mkdirs();
+							}
+
+							file.transferTo(new File(myfilePath + "/" + fileName));
+
+							FrmAttachmentDB dbUpload = new FrmAttachmentDB();
+							String guid = DBAccess.GenerGUID();
+							dbUpload.setMyPK(guid); // athDesc.getFrmID() + oid.ToString();
+							dbUpload.setNodeID(Integer.parseInt(gwf.getFlowNo() + "01"));
+							//dbUpload.setSort(sort);
+							dbUpload.setFrmID(ath.getFrmID());
+							dbUpload.setFKFrmAttachment(ath.getMyPK());
+
+							dbUpload.setFileExts(fileName.substring(fileName.lastIndexOf(".") + 1));
+							dbUpload.setFID(gwf.getFID());
+							dbUpload.setFileFullName(myfilePath + "/" + fileName);
+							dbUpload.setFileName(fileName);
+							dbUpload.setFileSize(file.getSize());
+							dbUpload.setRDT(gwf.getRDT());
+							dbUpload.setRec(gwf.getStarter());
+							dbUpload.setRecName(gwf.getStarterName());
+							dbUpload.setDeptNo(gwf.getDeptNo());
+							dbUpload.setDeptName(gwf.getDeptName());
+							dbUpload.setRefPKVal(String.valueOf(gwf.getWorkID()));
+
+							dbUpload.setUploadGUID(guid);
+							dbUpload.Insert();
+						}
+					}
+				}
+			}
+		}
+		catch (Exception ex){
+			String msg=ex.getMessage();
+			bp.da.Log.DefaultLogWriteLine(LogType.Info, "附件上传错误:" + msg);
+		}
+		return "";
+	}
+	public String DingDing_ImpDataTrack(DataTable dt,String flowNo) throws Exception{
+		String adminer = WebUser.getNo();
+		try {
+			String billNos="";
+			for (DataRow dr : dt.Rows) {
+				String billNo = dr.getValue("审批编号").toString();
+				if(billNos.contains(billNo+"@")){
+					continue;
+				}
+				billNos+=billNo+"@";
+				GenerWorkFlow gwf = new GenerWorkFlow();
+				gwf.Retrieve(GenerWorkFlowAttr.BillNo, billNo, GenerWorkFlowAttr.FK_Flow, flowNo);
+				if(gwf!=null)
+				{
+					String checkLog = dr.getValue("审批记录(含处理人UserID)").toString();
+					if (DataType.IsNullOrEmpty(checkLog) == true)
+						return "err@excel模板错误:您需要将[审批记录(含处理人UserID)] 列设置为文本类型,导入不进来.";
+
+					String[] strs = checkLog.split(";");
+					if (DataType.IsNullOrEmpty(strs[0]) == true)
+						continue;
+					for (String str : strs){
+						if (DataType.IsNullOrEmpty(str) == true)
+							continue;
+
+						String[] mystrs = str.split("[|]");
+						if (str.contains("抄送") == true)
+						{
+							if (str.contains("已离职")){
+								if(mystrs[0].contains("已离职")){
+									if(mystrs[0].split(",").length<=0)
+										DealEmpID(mystrs[1], mystrs[0]);
+								}
+							}
+							//抄送人
+							String pl_UserID = mystrs[1];
+							String pl_Label = "抄送";
+							String pl_Date = mystrs[3];
+							String pl_Oper = mystrs[4];
+							String pl_note = "";
+							//String pl_note = pl_Oper;
+							//抄送人执行登录
+							bp.wf.Dev2Interface.Port_Login(pl_UserID);
+							String empNames=mystrs[0]+",";
+							String[] emps=empNames.split(",");
+							for (String emp:emps){
+								if(DataType.IsNullOrEmpty(emp))
+									continue;
+								Emp emp1=new Emp();
+								if(emp1.IsExit(EmpAttr.Name,emp.replaceAll("\n", ""))){
+									CCList list = new CCList();
+									//list.setMyPK(DBAccess.GenerOIDByGUID().ToString(); // workID + "_" + fk_node + "_" + empNo;
+									list.setMyPK(gwf.getWorkID() + "_" + gwf.getNodeID() + "_" + emp1.getNo());
+									list.setFID(gwf.getFID());
+									list.setFlowNo(gwf.getFlowNo());
+									list.setFlowName(gwf.getFlowName());
+									list.setNodeIDWork(gwf.getNodeID());
+									list.setNodeName(gwf.getNodeName());
+									list.setTitle(gwf.getTitle());
+									list.setDoc("");
+									list.setCCTo(emp1.getNo());
+									list.setCCToName(emp1.getName());
+									list.setInEmpWorks(false); //added by liuxc,2015.7.6
+									list.setHisSta(CCSta.Read);
+									list.setRDT(pl_Date); //抄送日期.
+									list.setRecEmpNo(WebUser.getNo());
+									list.setRecEmpName(WebUser.getName());
+									list.setWorkID(gwf.getWorkID());
+									list.setDomainExt(gwf.getDomainExt());
+									list.setOrgNo(gwf.getOrgNo()); //设置组织编号.
+
+									try
+									{
+										list.Insert();
+									}
+									catch (java.lang.Exception e)
+									{
+										// list.CheckPhysicsTable();
+										try {
+											list.Update();
+										} catch (Exception ex) {
+											throw new RuntimeException(ex);
+										}
+									}
+									pl_note = "抄送给:"+emp.replaceAll("\n", "");
+									if(str.contains("抄送或签"))
+										pl_Label="抄送或签";
+									else
+										pl_Label="抄送";
+									String pk_mypk = bp.wf.Dev2Interface.WriteTrackInfo(flowNo, gwf.getNodeID(), pl_Label, gwf.getWorkID(), 0, pl_note, pl_Oper);
+
+									String pl_sql = "@UPDATE ND" + Integer.parseInt(flowNo) + "Track SET RDT='" + pl_Date + "' ,EmpTo='"+emp1.getNo()+"',EmpToT='"+emp1.getName()+"' WHERE MyPK='" + pk_mypk + "'";
+									DBAccess.RunSQLs(pl_sql);
+								}
+								else{
+									pl_note = "抄送给:"+emp.replaceAll("\n", "");
+									if(str.contains("抄送或签"))
+										pl_Label="抄送或签";
+									else
+										pl_Label="抄送";
+									String pk_mypk = bp.wf.Dev2Interface.WriteTrackInfo(flowNo, gwf.getNodeID(), pl_Label, gwf.getWorkID(), 0, pl_note, pl_Oper);
+									String pl_sql = "@UPDATE ND" + Integer.parseInt(flowNo) + "Track SET RDT='" + pl_Date + "',EmpToT='"+emp+"' WHERE MyPK='" + pk_mypk + "'";
+									DBAccess.RunSQLs(pl_sql);
+								}
+							}
+						}
+					}
+				}
+			}
+			bp.wf.Dev2Interface.Port_Login(adminer);
+		}
+		catch (Exception ex){
+			bp.wf.Dev2Interface.Port_Login(adminer);
+		}
+
+		return "";
+	}
+	/**
+	 * 导入钉钉历史数据
+	 * @return
+	 */
+	public String DingDing_ImpDataFile()
+	{
+		String adminer = WebUser.getNo();
+		try {
+			HttpServletRequest request = getRequest();
+			if (CommonFileUtils.getFilesSize(request, "file") == 0) {
+				return "err@请选择要导入的数据信息。";
+			}
+
+			String fileName = CommonFileUtils.getOriginalFilename(request, "file");
+			String prefix = fileName.substring(fileName.lastIndexOf(".") + 1);
+			if (!prefix.equals("xls") && !prefix.equals("xlsx")) {
+
+				return "err@上传的文件必须是Excel文件.";
+			}
+
+			String errInfo = "";
+			String ext = ".xls";
+			if (fileName.contains(".xlsx")) {
+				ext = ".xlsx";
+			}
+
+
+			//设置文件名
+			String fileNewName = DateUtils.format(new Date(), "yyyyMMddHHmmss");
+			File file = null;
+			try {
+				file = File.createTempFile(fileNewName, ext);
+			} catch (IOException e1) {
+				file = new File(System.getProperty("java.io.tmpdir"), fileNewName + ext);
+			}
+			file.deleteOnExit();
+			try {
+				CommonFileUtils.upload(request, "file", file);
+			} catch (Exception e) {
+				e.printStackTrace();
+				return "err@执行失败";
+			}
+			DataTable dt = DBLoad.GetTableByExt(file.getAbsolutePath());
+			String flowNo = this.getFlowNo();
+
+			//return DingDing_ImpDataTrack(dt,flowNo);
+
+
+			int node01 = Integer.parseInt(flowNo + "01");
+			Node startNode = new Node(node01);
+
+			MapAttrs attrs=new MapAttrs();
+			attrs.Retrieve(MapAttrAttr.FK_MapData,"ND"+Integer.parseInt(flowNo) + "Rpt");
+
+			String msg = "导人数据信息如下:";
+			GEEntityOID ndrpt = new GEEntityOID("ND" + Integer.parseInt(flowNo) + "Rpt");
+			String billNos="";
+			for (DataRow dr: dt.Rows)
+			{
+				String title = dr.getValue("标题").toString();
+				String billNo = dr.getValue("审批编号").toString();
+				String endRDT=dr.getValue("完成时间").toString();
+				String startRDT=dr.getValue("发起时间").toString();
+				String mapDtl="";
+
+				if(billNos.contains(billNo+"@")){
+					GenerWorkFlow gwf=new GenerWorkFlow();
+					gwf.Retrieve(GenerWorkFlowAttr.BillNo,billNo);
+					if(gwf!=null)
+					{
+						for (DataColumn dc : dt.Columns) {
+							String colName = dc.ColumnName;
+							if (colName.contains("Dtl@")) {
+								String[] dtlStr = colName.split("@");
+								String[] colStr = dtlStr[1].split("[.]");
+								//从表FK_MapData
+								mapDtl = colStr[0];
+								break;
+							}
+						}
+						//执行从表数据载入
+						Imp_DingDingDtl(mapDtl,dr,dt.Columns,gwf.getWorkID(),WebUser.getNo(),flowNo);
+					}
+					continue;
+				}
+				else
+					billNos+=billNo+"@";
+
+				//处理用户信息.
+				String starterID = dr.getValue("发起人UserID").toString();
+				String checkLog = dr.getValue("审批记录(含处理人UserID)").toString();
+
+				if (DataType.IsNullOrEmpty(checkLog) == true)
+					return "err@excel模板错误:您需要将[审批记录(含处理人UserID)] 列设置为文本类型,导入不进来.";
+
+				String[] strs = checkLog.split(";");
+				if (DataType.IsNullOrEmpty(strs[0]) == true)
+					continue;
+
+				//判断申请人是否已经离职
+				String[] starterstrs = strs[0].split("[|]");
+				if (starterstrs[0].contains("已离职"))
+					DealEmpID(starterstrs[1], starterstrs[0]);
+				//用发起人登录.
+				bp.wf.Dev2Interface.Port_Login(starterID);
+
+				//创建workid.
+				long workid = bp.wf.Dev2Interface.Node_CreateBlankWork(flowNo, WebUser.getNo());
+				ndrpt.setOID(workid);
+				ndrpt.RetrieveFromDBSources();
+
+				for (DataColumn dc : dt.Columns)
+				{
+					String colName = dc.ColumnName;
+					if (DataType.IsNullOrEmpty(colName) == true)
+						continue;
+
+
+					if (colName.contains("Dtl@")==false&(colName.contains("附件") == true||colName.contains("图片") == true))
+					{
+						FrmAttachments aths=new FrmAttachments();
+						aths.Retrieve(FrmAttachmentAttr.FK_MapData,"ND"+node01);
+						if(aths.size()>0){
+							for (FrmAttachment ath:aths.ToJavaList()){
+								try{
+									if(!ath.getName().equals(colName))
+										continue;
+									//获得附件内容.
+									String docs = dr.getValue(colName).toString();
+									if (DataType.IsNullOrEmpty(docs) == true)
+										continue;
+
+									if (docs.contains("http") == false)
+										continue;
+
+									String[] fjs=docs.split(";");
+									for (String item:fjs){
+										if(DataType.IsNullOrEmpty(item))
+											continue;
+										//获得附件ID.
+										String fjID = ath.getNoOfObj();
+										//获得附件的后缀.
+										String fileExt = item.substring(item.lastIndexOf('.'));
+										String myfilePath = SystemConfig.getPathOfTemp() + DBAccess.GenerGUID() + fileExt;
+										try
+										{
+											bp.da.DataType.HttpDownloadFile(item, myfilePath);
+										}
+										catch (Exception ex)
+										{
+											msg += "@获取远程数据错误:[" + item + "],技术信息:" + ex.getMessage();
+											continue;
+										}
+										String frmID = ath.getFrmID();
+										File file1=new File(myfilePath);
+										bp.wf.Dev2Interface.CCForm_AddAth(Integer.parseInt(flowNo + "01"), flowNo, workid, ath.getMyPK(), frmID, myfilePath, file1.getName());
+									}
+								}
+								catch (Exception ex){}
+
+							}
+						}
+						continue;
+					}
+
+					if(colName.contains("Dtl@")){
+						String [] dtlStr=colName.split("@");
+						String[] colStr=dtlStr[1].split("[.]");
+						//从表FK_MapData
+						mapDtl=colStr[0];
+						continue;
+					}
+
+					if(colName.equals("审批编号")||colName.equals("标题")||colName.equals("审批状态")
+					||colName.equals("审批结果")||colName.equals("耗时(时:分:秒)")||colName.equals("历史审批人姓名"))
+						continue;
+					if(colName.equals("完成时间")) {
+						ndrpt.SetValByKey("FlowEnderRDT", dr.getValue(colName).toString());
+						continue;
+					}
+					if(colName.equals("发起时间")) {
+						ndrpt.SetValByKey("RDT", dr.getValue(colName).toString());
+						ndrpt.SetValByKey("FlowStartRDT", dr.getValue(colName).toString());
+						continue;
+					}
+					for (MapAttr attr:attrs.ToJavaList()){
+						if(attr.getKeyOfEn().equals("WorkID")
+						||attr.getKeyOfEn().equals("OID")||attr.getKeyOfEn().equals("AtPara")
+								||attr.getKeyOfEn().equals("FlowEmps")
+								||attr.getKeyOfEn().equals("GUID")||attr.getKeyOfEn().equals("PEmp")
+								||attr.getKeyOfEn().equals("PFlowNo")||attr.getKeyOfEn().equals("PNodeID")
+								||attr.getKeyOfEn().equals("PrjName")||attr.getKeyOfEn().equals("PrjNo")
+								||attr.getKeyOfEn().equals("PWorkID")||attr.getKeyOfEn().equals("Rec")
+								||attr.getKeyOfEn().equals("Title")||attr.getKeyOfEn().equals("WFSta"))
+						{
+							continue;
+						}
+
+						if(!colName.equals(attr.getName()))
+							continue;
+
+						try
+						{
+							//枚举
+							if((attr.getUIContralType()== UIContralType.DDL
+								|| attr.getUIContralType()==UIContralType.RadioBtn
+									|| attr.getUIContralType()==UIContralType.CheckBok)
+									&&attr.getMyDataType()==DataType.AppInt
+									&&attr.getLGType()== FieldTypeS.Enum){
+								if(DataType.IsNullOrEmpty(dr.getValue(colName).toString().replaceAll("\n", "")))
+									ndrpt.SetValByKey(attr.getKeyOfEn(), "-1");
+								else {
+									SysEnums sysEnums = new SysEnums();
+									sysEnums.Retrieve(SysEnumAttr.EnumKey, attr.getUIBindKey());
+									for (SysEnum sysEnum : sysEnums.ToJavaList()) {
+										if (sysEnum.getLab().equals(dr.getValue(colName).toString()))
+											ndrpt.SetValByKey(attr.getKeyOfEn(), sysEnum.getIntKey());
+									}
+								}
+							}//外键
+							else if(attr.getUIContralType()== UIContralType.DDL
+									&&attr.getMyDataType()==DataType.AppString
+									&&attr.getLGType()== FieldTypeS.Normal){
+								if(DataType.IsNullOrEmpty(dr.getValue(colName).toString()))
+									ndrpt.SetValByKey(attr.getKeyOfEn(), "-1");
+								else{
+									SFTable sfTable=new SFTable(attr.getUIBindKey());
+									DataTable sdDt=sfTable.GenerHisDataTable();
+									for (DataRow row: sdDt.Rows){
+										if(row.getValue("Name").toString().equals(dr.getValue(colName).toString().replaceAll("\n", ""))) {
+											ndrpt.SetValByKey(attr.getKeyOfEn(), row.getValue("No").toString());
+											ndrpt.SetValByKey(attr.getKeyOfEn()+"T", row.getValue("Name").toString());
+										}
+									}
+								}
+							}
+							else{
+								ndrpt.SetValByKey(attr.getKeyOfEn(), dr.getValue(colName).toString());
+							}
+						}
+						catch (Exception ex)
+						{
+							msg=ex.getMessage();
+						}
+					}
+				}
+				//发起年月
+				SimpleDateFormat sdft = new SimpleDateFormat("yyyy-MM"); // 定义日期格式
+				Date s = sdft.parse(startRDT);
+				ndrpt.SetValByKey("SDTOfNode",sdft.format(s));
+				ndrpt.Update(); //执行更新
+
+				//执行从表数据载入
+				Imp_DingDingDtl(mapDtl,dr,dt.Columns,workid,WebUser.getNo(),flowNo);
+				// 处理审批记录.
+
+				int idx = -1; //执行步骤.
+				String endTime="";
+				String endEmp="";
+				for (String str : strs)
+				{
+					if (DataType.IsNullOrEmpty(str) == true)
+						continue;
+
+					String[] mystrs = str.split("[|]");
+
+					if (str.contains("提交申请") == true)
+					{
+						if (str.contains("已离职"))
+							DealEmpID(mystrs[1], mystrs[0]);
+
+						String rdt = str.split("[|]")[3]; //流程的发起日期.
+
+						//发起年月
+						SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM"); // 定义日期格式
+						Date date = sdf.parse(rdt);
+
+						//用发起人登录.
+						bp.wf.Dev2Interface.Port_Login(starterID);
+
+						endEmp=starterID;
+
+						bp.wf.Dev2Interface.WriteTrackInfo(flowNo, node01, startNode.getName(), workid, 0, "提交申请", "发起流程");
+
+						//更新处理日期.
+						String sqls = "@UPDATE WF_GenerWorkFlow SET RDT='" + rdt + "',FK_NY='"+sdf.format(date)+"',SDTOfNode='"+endRDT+"' WHERE WorkID=" + workid;
+						sqls += "@UPDATE ND" + Integer.parseInt(flowNo) + "Track SET RDT='" + rdt + "' WHERE WorkID=" + workid;
+						DBAccess.RunSQLs(sqls);
+						continue;
+					}
+					else if (str.contains("评论") == true
+							||str.contains("转交") == true
+							||str.contains("退回") == true)
+					{
+						String pl_UserID = mystrs[1];
+						String pl_Label = mystrs[2];
+						String pl_Date = mystrs[3];
+						String pl_Oper = mystrs[4];
+						String pl_note ="";
+						try{
+							pl_note=pl_Oper + ":" + mystrs[5];
+						}catch (Exception ex){}
+
+						if (str.contains("已离职"))
+							DealEmpID(mystrs[1], mystrs[0]);
+
+
+						bp.wf.Dev2Interface.Port_Login(pl_UserID);
+
+						String pk_mypk = bp.wf.Dev2Interface.WriteTrackInfo(flowNo, node01, pl_Label, workid, 0, pl_note, pl_Oper);
+
+						String pl_sql = "@UPDATE ND" + Integer.parseInt(flowNo) + "Track SET RDT='" + pl_Date + "' WHERE MyPK='" + pk_mypk + "'";
+						DBAccess.RunSQLs(pl_sql);
+					}
+					else if (str.contains("抄送") == true)
+					{
+						GenerWorkFlow gwf=new GenerWorkFlow(workid);
+						String pl_UserID = mystrs[1];
+						String pl_Label = "抄送";
+						String pl_Date = mystrs[3];
+						String pl_Oper = mystrs[4];
+						String pl_note = "";
+						//String pl_note = pl_Oper;
+						//抄送人执行登录
+						bp.wf.Dev2Interface.Port_Login(pl_UserID);
+						String empNames=mystrs[0]+",";
+						String[] emps=empNames.split(",");
+						for (String emp:emps){
+							if(DataType.IsNullOrEmpty(emp))
+								continue;
+							Emp emp1=new Emp();
+							if(emp1.IsExit(EmpAttr.Name,emp.replaceAll("\n", ""))){
+								CCList list = new CCList();
+								//list.setMyPK(DBAccess.GenerOIDByGUID().ToString(); // workID + "_" + fk_node + "_" + empNo;
+								list.setMyPK(gwf.getWorkID() + "_" + gwf.getNodeID() + "_" + emp1.getNo());
+								list.setFID(gwf.getFID());
+								list.setFlowNo(gwf.getFlowNo());
+								list.setFlowName(gwf.getFlowName());
+								list.setNodeIDWork(gwf.getNodeID());
+								list.setNodeName(gwf.getNodeName());
+								list.setTitle(gwf.getTitle());
+								list.setDoc("");
+								list.setCCTo(emp1.getNo());
+								list.setCCToName(emp1.getName());
+								list.setInEmpWorks(false); //added by liuxc,2015.7.6
+								list.setHisSta(CCSta.Read);
+								list.setRDT(pl_Date); //抄送日期.
+								list.setRecEmpNo(WebUser.getNo());
+								list.setRecEmpName(WebUser.getName());
+								list.setWorkID(gwf.getWorkID());
+								list.setDomainExt(gwf.getDomainExt());
+								list.setOrgNo(gwf.getOrgNo()); //设置组织编号.
+
+								try
+								{
+									list.Insert();
+								}
+								catch (java.lang.Exception e)
+								{
+									// list.CheckPhysicsTable();
+									try {
+										list.Update();
+									} catch (Exception ex) {
+										throw new RuntimeException(ex);
+									}
+								}
+								pl_note = "抄送给:"+emp.replaceAll("\n", "");
+								if(str.contains("抄送或签"))
+									pl_Label="抄送或签";
+								else
+									pl_Label="抄送";
+								String pk_mypk = bp.wf.Dev2Interface.WriteTrackInfo(flowNo, gwf.getNodeID(), pl_Label, gwf.getWorkID(), 0, pl_note, pl_Oper);
+
+								String pl_sql = "@UPDATE ND" + Integer.parseInt(flowNo) + "Track SET RDT='" + pl_Date + "' ,EmpTo='"+emp1.getNo()+"',EmpToT='"+emp1.getName()+"' WHERE MyPK='" + pk_mypk + "'";
+								DBAccess.RunSQLs(pl_sql);
+							}
+							else{
+								pl_note = "抄送给:"+emp.replaceAll("\n", "");
+								if(str.contains("抄送或签"))
+									pl_Label="抄送或签";
+								else
+									pl_Label="抄送";
+								String pk_mypk = bp.wf.Dev2Interface.WriteTrackInfo(flowNo, gwf.getNodeID(), pl_Label, gwf.getWorkID(), 0, pl_note, pl_Oper);
+								String pl_sql = "@UPDATE ND" + Integer.parseInt(flowNo) + "Track SET RDT='" + pl_Date + "',EmpToT='"+emp+"' WHERE MyPK='" + pk_mypk + "'";
+								DBAccess.RunSQLs(pl_sql);
+							}
+						}
+//						String pk_mypk = bp.wf.Dev2Interface.WriteTrackInfo(flowNo, node01, pl_Label, workid, 0, pl_note, pl_Oper);
+//
+//						String pl_sql = "@UPDATE ND" + Integer.parseInt(flowNo) + "Track SET RDT='" + pl_Date + "',EmpToT='"+emp+"' WHERE MyPK='" + pk_mypk + "'";
+//						DBAccess.RunSQLs(pl_sql);
+					}
+					else {
+						//处理普通发送节点.
+						String userId = mystrs[1];
+						String nodeName = mystrs[2];
+						String dtTime = mystrs[3];
+						String note = "";
+						if (str.contains("终止流程实例")) {
+							dtTime = mystrs[2];
+							nodeName = "终止流程实例";
+							note = "终止流程实例";
+						}else if (str.contains("拒绝")) {
+							dtTime = mystrs[3];
+							nodeName = "拒绝";
+							try{
+								note = mystrs[5];
+							}
+							catch (Exception ex){
+								note = "";
+							}
+
+						} else
+							note = mystrs[4];
+
+						if (str.contains("已离职"))
+							DealEmpID(mystrs[1], mystrs[0]);
+
+						//用人员等.
+						bp.wf.Dev2Interface.Port_Login(userId);
+						endEmp=starterID;
+
+						//记录信息.
+						String send_mypk = bp.wf.Dev2Interface.WriteTrackInfo(flowNo, node01, nodeName, workid, 0, note, "信息");
+						String sql = "UPDATE ND" + Integer.parseInt(flowNo) + "Track SET RDT='" + dtTime + "' WHERE MyPK='" + send_mypk + "'";
+						DBAccess.RunSQLs(sql);
+						endTime = dtTime;
+					}
+				}
+
+				//bp.wf.Nodes nds = new Nodes();
+				//nds.Retrieve("FK_Flow", flowNo);
+//				for (Node nd : nds.ToJavaList())
+//				{
+//					DBAccess.RunSQL("UPDATE ND" + Integer.parseInt(flowNo) + "Track SET NDFrom='" + nd.getNodeID() + "',ActionType=1 WHERE WorkID=" + workid + " AND NDFromT='" + nd.getName() + "'");
+//					DBAccess.RunSQL("UPDATE ND" + Integer.parseInt(flowNo) + "Track SET NDTo='" + nd.getNodeID() + "',ActionType=1 WHERE WorkID=" + workid + " AND NDToT='" + nd.getName() + "'");
+//				}
+
+				//更新发送.
+				//DBAccess.RunSQL("UPDATE ND" + Integer.parseInt(flowNo) + "Track SET ActionType=1 WHERE WorkID=" + workid + " AND ActionType=100");
+
+				bp.wf.Dev2Interface.Port_Login(endEmp);
+
+				//设置单据编号..
+				bp.wf.Dev2Interface.SetBillNo(flowNo, workid, billNo);
+
+				//设置标题.
+				bp.wf.Dev2Interface.Flow_SetFlowTitle(flowNo, workid, title);
+
+				//设置流程结束.
+				bp.wf.Dev2Interface.Flow_DoFlowOver(workid, "流程结束.", WFState.CompleteEnd);
+
+				DBAccess.RunSQL("UPDATE ND" + Integer.parseInt(flowNo) + "Track SET NDFromT='流程结束' ,NDToT='流程结束',RDT='"+endTime+"' WHERE WorkID=" + workid + " AND ActionType='8'");
+				msg += " @标题：[" + title + "] - 成功导入, WorkID=" + workid;
+			}
+
+			bp.wf.Dev2Interface.Port_Login(adminer);
+			//return "info@" + msg;
+			return "成功";
+		}
+		catch (Exception ex){
+			return ex.getMessage();
+		}
+	}
+	public final String Imp_DingDingDtl(String mapData,DataRow dr,DataColumnCollection cols
+			,Long refPK,String Rec,String fk_flow) throws Exception{
+
+		if(DataType.IsNullOrEmpty(mapData))
+			return "";
+		boolean isHaveDtl=false;
+		String fqsj=dr.getValue("发起时间").toString();
+		GEDtl dtl = new GEDtl(mapData);
+		dtl.setOID(DBAccess.GenerOID("Dtl"));
+		dtl.setRec(Rec);
+		dtl.setRDT(fqsj);
+
+		for (DataColumn dc : cols)
+		{
+			String colName = dc.ColumnName;
+			if (DataType.IsNullOrEmpty(colName) == true)
+				continue;
+
+
+			if (colName.contains("Dtl@")==false)
+				continue;
+
+			if(colName.contains("Dtl@")){
+				String [] dtlStr=colName.split("@");
+				String[] colStr=dtlStr[1].split("[.]");
+				//从表FK_MapData
+				String mapDtl=colStr[0];
+				//字段名称
+				String attrName=colStr[1];
+
+				if (attrName.contains("附件") == true||attrName.contains("图片") == true)
+				{
+					FrmAttachments aths=new FrmAttachments();
+					aths.Retrieve(FrmAttachmentAttr.FK_MapData,mapDtl);
+					if(aths.size()>0){
+						for (FrmAttachment ath:aths.ToJavaList()){
+							if(!ath.getName().equals(attrName))
+								continue;
+							//获得附件内容.
+							String docs = dr.getValue(dc.ColumnName).toString();
+							if (DataType.IsNullOrEmpty(docs) == true)
+								continue;
+
+							if (docs.contains("http") == false)
+								continue;
+
+							String[] fjs=docs.split(";");
+							for (String item:fjs){
+								if(DataType.IsNullOrEmpty(item))
+									continue;
+								//获得附件ID.
+								String fjID = ath.getNoOfObj();
+								//获得附件的后缀.
+								String fileExt = item.substring(item.lastIndexOf('.'));
+								String myfilePath = SystemConfig.getPathOfTemp() + DBAccess.GenerGUID() + fileExt;
+								String filePath="";
+								try
+								{
+									filePath=bp.da.DataType.HttpDownloadFile(item, myfilePath);
+								}
+								catch (Exception ex)
+								{
+									continue;
+								}
+								File file=new File(filePath);
+								isHaveDtl=true;
+								bp.wf.Dev2Interface.CCForm_AddAth(Integer.parseInt(fk_flow + "01"), fk_flow, refPK, ath.getMyPK(), ath.getFrmID(), myfilePath, file.getName());
+							}
+
+						}
+					}
+
+				}else {
+					MapAttrs dtlAttrs = new MapAttrs();
+					dtlAttrs.Retrieve(MapAttrAttr.FK_MapData, mapDtl);
+					for (MapAttr mapAttr : dtlAttrs.ToJavaList()) {
+						if (mapAttr.getKeyOfEn().equals("OID")
+								|| mapAttr.getKeyOfEn().equals("RDT")
+								|| mapAttr.getKeyOfEn().equals("Rec")
+								|| mapAttr.getKeyOfEn().equals("RefPK")) {
+							continue;
+						}
+						if (mapAttr.getName().equals(attrName)) {
+							//枚举
+							if(mapAttr.getUIContralType()== UIContralType.DDL
+									&&mapAttr.getMyDataType()==DataType.AppInt
+									&&mapAttr.getLGType()== FieldTypeS.Enum){
+								if(DataType.IsNullOrEmpty(dr.getValue(colName).toString()))
+									dtl.SetValByKey(mapAttr.getKeyOfEn(), "-1");
+								else {
+									SysEnums sysEnums = new SysEnums();
+									sysEnums.Retrieve(SysEnumAttr.EnumKey, mapAttr.getUIBindKey());
+									for (SysEnum sysEnum : sysEnums.ToJavaList()) {
+										if (sysEnum.getLab().equals(dr.getValue(colName).toString().replaceAll("\n", ""))) {
+											dtl.SetValByKey(mapAttr.getKeyOfEn(), sysEnum.getIntKey());
+
+										}
+									}
+								}
+							}//外键
+							else if(mapAttr.getUIContralType()== UIContralType.DDL
+									&&mapAttr.getMyDataType()==DataType.AppString
+									&&mapAttr.getLGType()== FieldTypeS.Normal){
+								if(DataType.IsNullOrEmpty(dr.getValue(colName).toString()))
+									dtl.SetValByKey(mapAttr.getKeyOfEn(), "-1");
+								else{
+									SFTable sfTable=new SFTable(mapAttr.getUIBindKey());
+									DataTable sdDt=sfTable.GenerHisDataTable();
+									for (DataRow row: sdDt.Rows){
+										if(row.getValue("Name").toString().equals(dr.getValue(colName).toString().replaceAll("\n", ""))) {
+											dtl.SetValByKey(mapAttr.getKeyOfEn(), row.getValue("No").toString());
+											dtl.SetValByKey(mapAttr.getKeyOfEn() + "T", row.getValue("Name").toString());
+										}
+									}
+								}
+							}
+							else{
+								dtl.SetValByKey(mapAttr.getKeyOfEn(), dr.getValue(colName).toString());
+								isHaveDtl=true;
+							}
+						}
+					}
+				}
+			}
+		}
+		try{
+			if(isHaveDtl){
+				dtl.setRefPK(String.valueOf(refPK));
+				dtl.DirectInsert();
+			}
+		}
+		catch (Exception ex){
+			String msg=ex.getMessage();
+		}
+		return "";
+	}
+	public void DealEmpID(String empID, String empName) throws Exception
+	{
+		Emp emp = new Emp();
+		emp.setNo(empID);
+		if (emp.RetrieveFromDBSources() == 0)
+		{
+			emp.setName(empName.replaceAll("\n", ""));
+			emp.setDeptNo(WebUser.getDeptNo());
+			bp.wf.Dev2Interface.Port_Login("admin");
+			emp.DirectInsert();
+		}
+
+	}
+	/**
 	 流程模版导入.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Imp_Done() throws Exception {
 		File xmlFile = null;
@@ -623,10 +1440,14 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		xmlFile.deleteOnExit();
 		HttpServletRequest request = ContextHolderUtils.getRequest();
 		try{
-			CommonFileUtils.upload(request,"File_Upload", xmlFile);
+			CommonFileUtils.upload(request,"file", xmlFile);
 		}catch(Exception e){
-			e.printStackTrace();
-			return "err@执行失败";
+			try{
+				CommonFileUtils.upload(request,"File_Upload", xmlFile);
+			}catch(Exception ex){
+                ex.printStackTrace();
+				return "err@执行失败";
+			}
 		}
 
 		String flowNo = this.getFlowNo();
@@ -661,6 +1482,10 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 
 		//执行导入
 		Flow flow = TemplateGlo.LoadFlowTemplate(FK_FlowSort, xmlFile.getAbsolutePath(), model, flowNo);
+		flow.setPTable("ND"+Integer.parseInt(flow.getNo())+"Rpt");
+		flow.SetValByKey(FlowAttr.CreateDate,DataType.getCurrentDateTime());
+		flow.setVer(DataType.getCurrentDateTime());
+		flow.Update();
 		flow.DoCheck(); //要执行一次检查.
 
 		Hashtable ht = new Hashtable();
@@ -675,10 +1500,10 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 修改node Icon.
-	/** 
+	/**
 	 修改节点ICON
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String NodesIcon_Init() throws Exception {
 		DataSet ds = new DataSet();
@@ -711,10 +1536,10 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 
 		///#endregion 修改node Icon.
 
-	/** 
+	/**
 	 流程时限消息设置
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String PushMsgEntity_Init() throws Exception {
 		DataSet ds = new DataSet();
@@ -724,7 +1549,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		attrs.Retrieve(MapAttrAttr.FK_MapData, "ND" + Integer.parseInt(this.getFlowNo()) + "rpt", "LGType", 0, "MyDataType", 1, null);
 		ds.Tables.add(attrs.ToDataTableField("FrmFields"));
 
-		//节点 
+		//节点
 		Nodes nds = new Nodes(this.getFlowNo());
 		ds.Tables.add(nds.ToDataTableField("Nodes"));
 
@@ -737,20 +1562,34 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		return bp.tools.Json.ToJson(ds);
 	}
 
-	/** 
+	/**
 	 流程时限消息设置
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String PushMsg_Save() throws Exception {
 		PushMsg msg = new PushMsg();
 		msg.setMyPK(this.getMyPK());
 		msg.RetrieveFromDBSources();
 
-		msg.setFKEvent(this.getFK_Event()); //流程时限规则
-		msg.setFK_Flow(this.getFlowNo());
+		msg.setEventNo(this.getEventNo()); //流程时限规则
+		msg.setFlowNo(this.getFlowNo());
 
 		Nodes nds = new Nodes(this.getFlowNo());
+		int rbSMS = this.GetRequestValInt("RB_SMS");
+		if (rbSMS == 1)
+			msg.setPushWayNo("TodoEmps");
+		if (rbSMS == 2)
+			msg.setPushWayNo("Field");
+		if (rbSMS == 3)
+			msg.setPushWayNo("NodeWorker");
+		if (rbSMS == 4)
+			msg.setPushWayNo("BySQL");
+		if (rbSMS == 5)
+			msg.setPushWayNo("SpecEmpNo");
+		if (rbSMS == 6)
+			msg.setPushWayNo("Starter");
+		msg.SetPara("SMSPushWay", rbSMS);
 
 			///#region 其他节点的处理人方式（求选择的节点）
 		String nodesOfSMS = "";
@@ -798,10 +1637,10 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 欢迎页面初始化.
-	/** 
+	/**
 	 欢迎页面初始化-获得数量.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String GraphicalAnalysis_Init()
 	{
@@ -820,12 +1659,12 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		ht.put("ReturnNum", DBAccess.RunSQLReturnValInt("SELECT COUNT(WorkID) FROM WF_GenerWorkFlow WHERE WFState=5 AND Fk_flow = '" + fk_flow + "'"));
 
 		//说有逾期的数量.
-		if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
+		if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 		{
 			ht.put("OverTimeNum", DBAccess.RunSQLReturnValInt("SELECT COUNT(*) FROM WF_EMPWORKS where STR_TO_DATE(SDT,'%Y-%m-%d %H:%i') < now() AND Fk_flow = '" + fk_flow + "'"));
 
 		}
-		else if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+		else if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
 			String sql = "SELECT COUNT(*) from (SELECT *  FROM WF_EMPWORKS WHERE  REGEXP_LIKE(SDT, '^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}') AND(sysdate - TO_DATE(SDT, 'yyyy-mm-dd hh24:mi:ss')) > 0 AND Fk_flow = '" + fk_flow + "'";
 
@@ -844,10 +1683,10 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 
 		return bp.tools.Json.ToJson(ht);
 	}
-	/** 
+	/**
 	 获得数量  流程饼图，部门柱状图，月份折线图.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String GraphicalAnalysis_DataSet() throws Exception {
 		DataSet ds = new DataSet();
@@ -893,12 +1732,12 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		ds.Tables.add(TodolistByDept);
 
 		//逾期的 - 人员分组.
-		if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
+		if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 		{
 			sql = "SELECT  p.name,COUNT (w.WorkID) AS Num from Port_Emp p,WF_EmpWorks w  WHERE p. NO = w.FK_Emp AND WFState >1 and STR_TO_DATE(SDT,'%Y-%m-%d %H:%i') < now() AND Fk_flow = '" + fk_flow + "' GROUP BY p.name,w.FK_Emp";
 
 		}
-		else if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+		else if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
 			sql = "SELECT  p.name,COUNT (w.WorkID) AS Num from Port_Emp p,WF_EmpWorks w  WHERE p. NO = w.FK_Emp AND WFState >1 and REGEXP_LIKE(SDT, '^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}') AND(sysdate - TO_DATE(SDT, 'yyyy-mm-dd hh24:mi:ss')) > 0 AND Fk_flow = '" + fk_flow + "' GROUP BY p.name,w.FK_Emp ";
 			sql += "UNION SELECT  p.name,COUNT (w.WorkID) AS Num from Port_Emp p,WF_EmpWorks w  WHERE p. NO = w.FK_Emp AND WFState >1 and REGEXP_LIKE(SDT, '^[0-9]{4}-[0-9]{2}-[0-9]{2}$') AND (sysdate - TO_DATE(SDT, 'yyyy-mm-dd')) > 0 AND Fk_flow = '" + fk_flow + "' GROUP BY p.name,w.FK_Emp";
@@ -920,12 +1759,12 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		}
 		ds.Tables.add(OverTimeByEmp);
 		//逾期的 - 部门分组.
-		if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
+		if (SystemConfig.getAppCenterDBType() == DBType.MySQL|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 		{
 			sql = "SELECT DeptName, count(WorkID) as Num FROM WF_EmpWorks WHERE WFState >1 and STR_TO_DATE(SDT,'%Y-%m-%d %H:%i') < now() AND Fk_flow = '" + fk_flow + "' GROUP BY DeptName";
 
 		}
-		else if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+		else if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
 			sql = "SELECT DeptName, count(WorkID) as Num FROM WF_EmpWorks WHERE WFState >1 and REGEXP_LIKE(SDT, '^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}') AND(sysdate - TO_DATE(SDT, 'yyyy-mm-dd hh24:mi:ss')) > 0 AND Fk_flow = '" + fk_flow + "' GROUP BY DeptName ";
 			sql += "UNION SELECT DeptName, count(WorkID) as Num FROM WF_EmpWorks WHERE WFState >1 and REGEXP_LIKE(SDT, '^[0-9]{4}-[0-9]{2}-[0-9]{2}$') AND (sysdate - TO_DATE(SDT, 'yyyy-mm-dd')) > 0 AND Fk_flow = '" + fk_flow + "' GROUP BY DeptName";
@@ -947,12 +1786,12 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		}
 		ds.Tables.add(OverTimeByDept);
 		//逾期的 - 节点分组.
-		if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
+		if (SystemConfig.getAppCenterDBType() == DBType.MySQL|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 		{
 			sql = "Select NodeName,count(*) as Num from WF_EmpWorks WHERE WFState >1 and STR_TO_DATE(SDT,'%Y-%m-%d %H:%i') < now() AND Fk_flow = '" + fk_flow + "' GROUP BY NodeName";
 
 		}
-		else if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+		else if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
 			sql = "Select NodeName,count(*) as Num from WF_EmpWorks WHERE WFState >1 and REGEXP_LIKE(SDT, '^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}') AND(sysdate - TO_DATE(SDT, 'yyyy-mm-dd hh24:mi:ss')) > 0 AND Fk_flow = '" + fk_flow + "' GROUP BY NodeName ";
 			sql += "UNION Select NodeName,count(*) as Num from WF_EmpWorks WHERE WFState >1 and REGEXP_LIKE(SDT, '^[0-9]{4}-[0-9]{2}-[0-9]{2}$') AND (sysdate - TO_DATE(SDT, 'yyyy-mm-dd')) > 0 AND Fk_flow = '" + fk_flow + "' GROUP BY NodeName";

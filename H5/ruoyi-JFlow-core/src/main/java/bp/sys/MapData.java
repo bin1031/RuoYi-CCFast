@@ -1,7 +1,9 @@
 package bp.sys;
 
+import bp.ccbill.FrmEntityNoName;
 import bp.da.*;
 import bp.difference.RefObject;
+import bp.difference.SystemConfig;
 import bp.en.Map;
 import bp.sys.base.*;
 import bp.en.*; import bp.en.Map;
@@ -13,14 +15,14 @@ import java.io.*;
 import java.nio.file.*;
 import java.time.*;
 
-/** 
+/**
  映射基础
 */
 public class MapData extends EntityNoName
 {
 
 		///#region entity 相关属性(参数属性)
-	/** 
+	/**
 	 属性ens
 	*/
 	public final String getEnsName()  {
@@ -29,7 +31,7 @@ public class MapData extends EntityNoName
 	public final void setEnsName(String value)  {
 		this.SetPara(MapDataAttr.EnsName, value);
 	}
-	/** 
+	/**
 	 是不是加密，为铁路局增加.
 	*/
 	public final boolean getItIsJM() {
@@ -43,7 +45,7 @@ public class MapData extends EntityNoName
 
 
 		///#region 报表属性(参数方式存储).
-	/** 
+	/**
 	 是否关键字查询
 	*/
 	public final boolean getItIsSearchKey() {
@@ -52,7 +54,7 @@ public class MapData extends EntityNoName
 	public final void setItIsSearchKey(boolean value)  {
 		this.SetPara(MapDataAttr.IsSearchKey, value);
 	}
-	/** 
+	/**
 	 时间段查询方式
 	*/
 	public final DTSearchWay getDTSearchWay() {
@@ -61,7 +63,7 @@ public class MapData extends EntityNoName
 	public final void setDTSearchWay(DTSearchWay value)  {
 		this.SetPara(MapDataAttr.DTSearchWay, value.getValue());
 	}
-	/** 
+	/**
 	 查询外键枚举字段
 	*/
 	public final String getRptSearchKeys() {
@@ -70,7 +72,7 @@ public class MapData extends EntityNoName
 	public final void setRptSearchKeys(String value)  {
 		this.SetPara(MapDataAttr.RptSearchKeys, value);
 	}
-	/** 
+	/**
 	 查询key.
 	*/
 	public final String getDTSearchKey() {
@@ -84,7 +86,7 @@ public class MapData extends EntityNoName
 
 
 		///#region 外键属性
-	/** 
+	/**
 	 版本号
 	*/
 	public final int getVer2022() {
@@ -99,7 +101,7 @@ public class MapData extends EntityNoName
 	public final void setOrgNo(String value){
 		this.SetValByKey(MapDataAttr.OrgNo, value);
 	}
-	/** 
+	/**
 	 顺序号
 	*/
 	public final int getIdx()  {
@@ -109,7 +111,7 @@ public class MapData extends EntityNoName
 		this.SetValByKey(MapDataAttr.Idx, value);
 	}
 
-	/** 
+	/**
 	 框架
 	*/
 	public final MapFrames getMapFrames() throws Exception {
@@ -117,20 +119,21 @@ public class MapData extends EntityNoName
 		return ens instanceof MapFrames ? (MapFrames)ens : null;
 
 	}
-	/** 
+	/**
 	 分组字段
 	*/
 	public final GroupFields getGroupFields() throws Exception {
-		Object tempVar = this.GetRefObject("GroupFields");
+		return new GroupFields(this.getNo());
+		/*Object tempVar = this.GetRefObject("GroupFields");
 		GroupFields obj = tempVar instanceof GroupFields ? (GroupFields)tempVar : null;
 		if (obj == null)
 		{
 			obj = new GroupFields(this.getNo());
 			this.SetRefObject("GroupFields", obj);
 		}
-		return obj;
+		return obj;*/
 	}
-	/** 
+	/**
 	 逻辑扩展
 	*/
 	public final MapExts getMapExts() throws Exception {
@@ -145,23 +148,27 @@ public class MapData extends EntityNoName
 		//}
 		//return obj;
 	}
-	/** 
+	/**
 	 事件:
 	 1.该事件与Node,Flow,MapDtl,MapData一样的算法.
 	 2.如果一个业务逻辑有变化，其他的也要变化.
 	*/
 	public final FrmEvents getFrmEvents() throws Exception {
 		Entities ens = this.GetEntitiesAttrFromAutoNumCache(new FrmEvents(), FrmEventAttr.FrmID, this.getNo());
+		if(ens.size() == 0){
+			ens = (FrmEvents)this.GetEntitiesAttrFromAutoNumCache(new FrmEvents(),
+					FrmEventAttr.RefPKVal, this.getNo());
+		}
 		return ens instanceof FrmEvents ? (FrmEvents)ens : null;
 	}
-	/** 
+	/**
 	 从表原始属性的获取
 	*/
 	public final MapDtls getOrigMapDtls() throws Exception {
 		Entities ens = this.GetEntitiesAttrFromAutoNumCache(new MapDtls(), MapDtlAttr.FK_MapData, this.getNo(), MapDtlAttr.FK_Node, 0);
 		return ens instanceof MapDtls ? (MapDtls)ens : null;
 	}
-	/** 
+	/**
 	 查询给MapData下的所有从表数据
 	*/
 	public final MapDtls getMapDtls() throws Exception {
@@ -176,69 +183,52 @@ public class MapData extends EntityNoName
 		//}
 		//return obj;
 	}
-	/** 
+	/**
 	 枚举值
 	*/
 	public final SysEnums getSysEnums() throws Exception {
-		Object tempVar = this.GetRefObject("SysEnums");
-		SysEnums obj = tempVar instanceof SysEnums ? (SysEnums)tempVar : null;
-		obj = null;
-		if (obj == null)
+		//Object tempVar = this.GetRefObject("SysEnums");
+		//SysEnums ens = tempVar instanceof SysEnums ? (SysEnums)tempVar : null;
+		SysEnums ens = null;
+		if (ens == null)
 		{
-			obj = new SysEnums();
-			if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.MySQL)
+			ens = new SysEnums();
+
+			if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
 			{
-				String strs = "";
-				Paras ps = new Paras();
-				ps.SQL = "SELECT UIBindKey FROM Sys_MapAttr WHERE FK_MapData=" + ps.getDBStr() + "FK_MapData AND LGType=1";
-				ps.Add("FK_MapData", this.getNo());
+				String enumKeySQL = "SELECT UIBindKey FROM Sys_MapAttr WHERE FK_MapData = '" + this.getNo() + "' AND LGType = 1 ";
+				String sqlWhere = " EnumKey IN (" + enumKeySQL + ") AND OrgNo='" + WebUser.getOrgNo() + "'";
+				String sqlEnum = "SELECT * FROM " + bp.sys.base.Glo.SysEnum() + " WHERE " + sqlWhere;
+				sqlEnum += " UNION ";
+				sqlEnum += "SELECT * FROM " + bp.sys.base.Glo.SysEnum() + " WHERE EnumKey IN (" + enumKeySQL + ") AND EnumKey NOT IN (SELECT EnumKey FROM Sys_Enum WHERE " + sqlWhere + ") AND (OrgNo Is Null Or OrgNo='')";
 
-				DataTable dt = DBAccess.RunSQLReturnTable(ps);
-				for (DataRow dr : dt.Rows)
-				{
-					strs += "'" + dr.getValue(0).toString() + "',";
+				if (SystemConfig.getAppCenterDBType() == DBType.Oracle){
+					sqlEnum = "SELECT * FROM ("+sqlEnum+") ";
 				}
+				sqlEnum += "Order By IntKey";
+				DataTable dt = DBAccess.RunSQLReturnTable(sqlEnum);
 
-				if (dt.Rows.size() >= 1)
-				{
-					strs += "'ssss'";
-					obj.RetrieveInOrderBy("EnumKey", strs, SysEnumAttr.IntKey);
-				}
+				QueryObject.InitEntitiesByDataTable(ens, dt, null);
 			}
 			else
 			{
-				if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
-				{
-
-					String enumKeySQL = "SELECT UIBindKey FROM Sys_MapAttr WHERE FK_MapData = '" + this.getNo() + "' AND LGType = 1 ";
-					String sqlWhere = " EnumKey IN (" + enumKeySQL + ") AND OrgNo='" + WebUser.getOrgNo() + "'";
-					String sqlEnum = "SELECT * FROM " + bp.sys.base.Glo.SysEnum() + " WHERE " + sqlWhere;
-					sqlEnum += " UNION ";
-					sqlEnum += "SELECT * FROM " + bp.sys.base.Glo.SysEnum() + " WHERE EnumKey IN (" + enumKeySQL + ") AND EnumKey NOT IN (SELECT EnumKey FROM Sys_Enum WHERE " + sqlWhere + ") AND (OrgNo Is Null Or OrgNo='')";
-					sqlEnum += "Order By IntKey";
-					DataTable dt = DBAccess.RunSQLReturnTable(sqlEnum);
-					QueryObject.InitEntitiesByDataTable(obj, dt, null);
-				}
-				else
-				{
-					obj.RetrieveInSQL(SysEnumAttr.EnumKey, "SELECT UIBindKey FROM Sys_MapAttr WHERE FK_MapData='" + this.getNo() + "' AND LGType=1 ", SysEnumAttr.IntKey);
-				}
+				ens.RetrieveInSQL(SysEnumAttr.EnumKey, "SELECT UIBindKey FROM Sys_MapAttr WHERE FK_MapData='" + this.getNo() + "' AND LGType=1 ", SysEnumAttr.IntKey);
 			}
-			this.SetRefObject("SysEnums", obj);
 
+			this.SetRefObject("SysEnums", ens);
 		}
-		return obj;
+		return ens;
 	}
 
 
-	/** 
+	/**
 	 图片
 	*/
 	public final FrmImgs getFrmImgs() throws Exception {
 		Entities ens = this.GetEntitiesAttrFromAutoNumCache(new FrmImgs(), FrmImgAttr.FrmID, this.getNo());
 		return ens instanceof FrmImgs ? (FrmImgs)ens : null;
 	}
-	/** 
+	/**
 	 附件
 	*/
 	public final FrmAttachments getFrmAttachments() throws Exception {
@@ -246,7 +236,7 @@ public class MapData extends EntityNoName
 		return ens instanceof FrmAttachments ? (FrmAttachments)ens : null;
 	}
 
-	/** 
+	/**
 	 附件模板列表
 	*/
 	// public SysFileManagers sysFileManagers
@@ -259,7 +249,7 @@ public class MapData extends EntityNoName
 	//     }
 	// }
 
-	/** 
+	/**
 	 图片附件
 	*/
 	public final FrmImgAths getFrmImgAths() throws Exception {
@@ -268,25 +258,26 @@ public class MapData extends EntityNoName
 
 	}
 
-	/** 
+	/**
 	 单选按钮
 	*/
 	public final FrmRBs getFrmRBs() throws Exception {
 		Entities ens = this.GetEntitiesAttrFromAutoNumCache(new FrmRBs(), FrmRBAttr.FrmID, this.getNo());
 		return ens instanceof FrmRBs ? (FrmRBs)ens : null;
 	}
-	/** 
+	/**
 	 属性
 	*/
 	public final MapAttrs getMapAttrs() throws Exception {
-		Object tempVar = this.GetRefObject("MapAttrs");
+		return new MapAttrs(this.getNo());
+		/*Object tempVar = this.GetRefObject("MapAttrs");
 		MapAttrs obj = tempVar instanceof MapAttrs ? (MapAttrs)tempVar : null;
 		if (obj == null)
 		{
 			obj = new MapAttrs(this.getNo());
 			this.SetRefObject("MapAttrs", obj);
 		}
-		return obj;
+		return obj;*/
 	}
 
 		///#endregion
@@ -313,7 +304,7 @@ public class MapData extends EntityNoName
 		this.getRow().SetValByKey("MapAttrs", null);
 		return;
 	}
-	/** 
+	/**
 	 清空缓存
 	*/
 	public final String ClearCache() throws Exception {
@@ -321,14 +312,39 @@ public class MapData extends EntityNoName
 		Cache.SetMap(this.getNo(), null);
 		CleanObject();
 		Cache.getSQL_Cache().remove(this.getNo());
+		bp.sys.CCFormAPI.AfterFrmEditAction(this.getNo());
+		MapDtls mapDtls = new MapDtls(this.getNo());
+		for(MapDtl dtl : mapDtls.ToJavaList())
+		{
+			Cache.SetMap(dtl.getNo(), null);
+			dtl.IntMapAttrs();
+			GEDtl en = new GEDtl(dtl.getNo());
+			en.CheckPhysicsTable();
+			SQLCache _SQLCache = new SQLCache(en);
+			en.setSQLCache(_SQLCache);
+			Cache.SetSQL(en.toString(), _SQLCache);
+		}
 		return "执行成功.";
+	}
+	public final void Check() throws Exception {
+
+		if (this.getEntityType() == EntityType.FrmEntityNoName)
+		{
+			GEEntityNoName entity = new GEEntityNoName(this.getNo());
+			entity.CheckPhysicsTable();
+		}
+		else
+		{
+			GEEntity entity = new GEEntity(this.getNo());
+			entity.CheckPhysicsTable();
+		}
 	}
 
 		///#endregion 缓存方法.
 
 
 		///#region 基本属性.
-	/** 
+	/**
 	 事件实体
 	*/
 	public final String getFormEventEntity()  {
@@ -355,7 +371,7 @@ public class MapData extends EntityNoName
 		WebUser.SetSessionByKey("IsEditDtlModel", "1");
 	}
 
-	public final String getICON()  {
+	public final String getIcon()  {
 		return this.GetValStringByKey(MapDataAttr.Icon);
 	}
 
@@ -363,7 +379,7 @@ public class MapData extends EntityNoName
 
 
 		///#region 属性
-	/** 
+	/**
 	 物理表
 	*/
 	public final String getPTable() throws Exception {
@@ -377,7 +393,7 @@ public class MapData extends EntityNoName
 	public final void setPTable(String value){
 		this.SetValByKey(MapDataAttr.PTable, value);
 	}
-	/** 
+	/**
 	 表存储模式0=自定义表,1,指定的表,2=指定的表不能修改表结构.
 	 @周朋
 	*/
@@ -387,7 +403,7 @@ public class MapData extends EntityNoName
 	public final void setPTableModel(int value){
 		this.SetValByKey(MapDataAttr.PTableModel, value);
 	}
-	/** 
+	/**
 	 URL
 	*/
 	public final String getUrlExt()  {
@@ -421,7 +437,7 @@ public class MapData extends EntityNoName
 	public final void setHisEntityType(int value){
 		this.SetValByKey(MapDataAttr.EntityType, value);
 	}
-	/** 
+	/**
 	 表单类型名称
 	*/
 	public final String getHisFrmTypeText() {
@@ -430,7 +446,7 @@ public class MapData extends EntityNoName
 		//  SysEnum se = new SysEnum("FrmType", this.HisFrmTypeInt);
 		// return se.Lab;
 	}
-	/** 
+	/**
 	 备注
 	*/
 	public final String getNote()  {
@@ -439,7 +455,7 @@ public class MapData extends EntityNoName
 	public final void setNote(String value){
 		this.SetValByKey(MapDataAttr.Note, value);
 	}
-	/** 
+	/**
 	 是否有CA.
 	*/
 	public final boolean getItIsHaveCA() {
@@ -450,7 +466,7 @@ public class MapData extends EntityNoName
 		this.SetPara("IsHaveCA", value);
 	}
 
-	/** 
+	/**
 	是否启用装载填充
 	*/
 	public final boolean getItIsPageLoadFull() {
@@ -461,7 +477,7 @@ public class MapData extends EntityNoName
 		this.SetPara("IsPageLoadFull", value);
 	}
 
-	/** 
+	/**
 	 数据源
 	*/
 	public final String getDBSrc()  {
@@ -471,7 +487,7 @@ public class MapData extends EntityNoName
 		this.SetValByKey(MapDataAttr.DBSrc, value);
 	}
 
-	/** 
+	/**
 	 类别，可以为空.
 	*/
 	public final String getFormTreeNo()  {
@@ -480,13 +496,13 @@ public class MapData extends EntityNoName
 	public final void setFormTreeNo(String value){
 		this.SetValByKey(MapDataAttr.FK_FormTree, value);
 	}
-	/** 
+	/**
 	 类别名称
 	*/
 	public final String getFormTreeText() {
 		return DBAccess.RunSQLReturnStringIsNull("SELECT Name FROM Sys_FormTree WHERE No='" + this.getFormTreeNo() + "'", "目录错误");
 	}
-	/** 
+	/**
 	 从表集合.
 	*/
 	public final String getDtls()  {
@@ -495,7 +511,7 @@ public class MapData extends EntityNoName
 	public final void setDtls(String value){
 		this.SetValByKey(MapDataAttr.Dtls, value);
 	}
-	/** 
+	/**
 	 主键
 	*/
 	public final String getEnPK() throws Exception {
@@ -527,7 +543,7 @@ public class MapData extends EntityNoName
 		this.SetValByKey(MapDataAttr.FrmW, value);
 	}
 
-	/** 
+	/**
 	 应用类型.  0独立表单.1节点表单
 	*/
 	public final String getAppType()  {
@@ -536,7 +552,7 @@ public class MapData extends EntityNoName
 	public final void setAppType(String value){
 		this.SetValByKey(MapDataAttr.AppType, value);
 	}
-	/** 
+	/**
 	 表单body属性.
 	*/
 	public final String getBodyAttr() throws Exception {
@@ -547,7 +563,7 @@ public class MapData extends EntityNoName
 	public final void setBodyAttr(String value){
 		this.SetValByKey(MapDataAttr.BodyAttr, value);
 	}
-	/** 
+	/**
 	 流程控件s.
 	*/
 	public final String getFlowCtrls()  {
@@ -563,7 +579,7 @@ public class MapData extends EntityNoName
 	public final void setTableCol(int value){
 		this.SetValByKey(MapDataAttr.TableCol, value);
 	}
-	/** 
+	/**
 	 实体表单类型.@0=独立表单@1=单据@2=编号名称实体@3=树结构实体
 	*/
 	public final EntityType getEntityType() {
@@ -591,6 +607,15 @@ public class MapData extends EntityNoName
 		for (MapAttr mapAttr : mapAttrs.ToJavaList())
 		{
 			map.AddAttr(mapAttr.getHisAttr());
+			//如果是strin类型的枚举.
+			//if (mapAttr.getLGType() == FieldTypeS.Enum && mapAttr.getMyDataType() == DataType.AppString
+				//	&& DataType.IsNullOrEmpty(mapAttr.getUIBindKey()) == false)
+			//{
+			//	Attr attr = mapAttr.getHisAttr();
+			//	attr.setUIVisible(false);
+				//attr.setKey(attr.getKey() + "Text");
+			//	map.AddAttr(attr);
+		//	}
 		}
 
 		// 产生从表。
@@ -608,7 +633,7 @@ public class MapData extends EntityNoName
 		map.DTSearchWay = this.getDTSearchWay(); //日期查询方式.
 		map.DTSearchKey = this.getDTSearchKey(); //日期字段.
 
-		//是否是加密 
+		//是否是加密
 		map.ItIsJM = this.getItIsJM();
 
 		//加入外键查询字段.
@@ -632,23 +657,23 @@ public class MapData extends EntityNoName
 
 		return map;
 	}
-	private GEEntity _HisEn = null;
-	public final GEEntity getHisGEEn() throws Exception {
+	private GEEntityOID _HisEn = null;
+	public final GEEntityOID getHisGEEn() throws Exception {
 		if (this._HisEn == null)
 		{
-			_HisEn = new GEEntity(this.getNo());
+			_HisEn = new GEEntityOID(this.getNo());
 		}
 		return _HisEn;
 	}
-	/** 
+	/**
 	 生成实体
-	 
+
 	 @param ds
-	 @return 
+	 @return
 	*/
-	public final GEEntity GenerGEEntityByDataSet(DataSet ds) throws Exception {
+	public final GEEntityOID GenerGEEntityByDataSet(DataSet ds) throws Exception {
 		// New 它的实例.
-		GEEntity en = this.getHisGEEn();
+		GEEntityOID en = this.getHisGEEn();
 
 		// 它的table.
 		DataTable dt = ds.GetTableByName(this.getNo());
@@ -677,11 +702,11 @@ public class MapData extends EntityNoName
 		}
 		return en;
 	}
-	/** 
+	/**
 	 生成map.
-	 
+
 	 @param no
-	 @return 
+	 @return
 	*/
 	public static Map GenerHisMap(String no) throws Exception  {
 		if (bp.difference.SystemConfig.isDebug())
@@ -705,22 +730,22 @@ public class MapData extends EntityNoName
 			return map;
 		}
 	}
-	/** 
+	/**
 	 映射基础
 	*/
 	public MapData()
 	{
 	}
-	/** 
+	/**
 	 映射基础
-	 
+
 	 @param no 映射编号
 	*/
 	public MapData(String no) throws Exception  {
 		this.setNo(no);
 		this.Retrieve();
 	}
-	/** 
+	/**
 	 EnMap
 	*/
 	@Override
@@ -734,34 +759,34 @@ public class MapData extends EntityNoName
 
 
 			///#region 基础信息.
-		map.AddTBStringPK(MapDataAttr.No, null, "编号", true, false, 1, 200, 100);
-		map.AddTBString(MapDataAttr.Name, null, "描述", true, false, 0, 500, 20);
+		map.AddTBStringPK(MapDataAttr.No, null, "编号", true, false, 1, 150, 100);
+		map.AddTBString(MapDataAttr.Name, null, "描述", true, false, 0, 100, 20);
 		map.AddTBString(MapDataAttr.FormEventEntity, null, "事件实体", true, true, 0, 100, 20, true);
 
-		map.AddTBString(MapDataAttr.EnPK, null, "实体主键", true, false, 0, 200, 20);
-		map.AddTBString(MapDataAttr.PTable, null, "物理表", true, false, 0, 500, 20);
+		map.AddTBString(MapDataAttr.EnPK, null, "实体主键", true, false, 0, 20, 20);
+		map.AddTBString(MapDataAttr.PTable, null, "物理表", true, false, 0, 100, 20);
 
 		//@周朋 表存储格式0=自定义表,1=指定表,可以修改字段2=执行表不可以修改字段.
 		map.AddTBInt(MapDataAttr.PTableModel, 0, "表存储模式", true, true);
 
-		map.AddTBString(MapDataAttr.UrlExt, null, "连接(对嵌入式表单有效)", true, false, 0, 500, 20);
-		map.AddTBString(MapDataAttr.Dtls, null, "从表", true, false, 0, 500, 20);
+		map.AddTBString(MapDataAttr.UrlExt, null, "连接(对嵌入式表单有效)", true, false, 0, 100, 20);
+		map.AddTBString(MapDataAttr.Dtls, null, "从表", true, false, 0, 100, 20);
 
 		//格式为: @1=方案名称1@2=方案名称2@3=方案名称3
 		//map.AddTBString(MapDataAttr.Slns, null, "表单控制解决方案", true, false, 0, 500, 20);
 		map.AddTBInt(MapDataAttr.FrmW, 900, "FrmW", true, true);
 
 		// @0=4列, @1=6 列.
-		map.AddTBInt(MapDataAttr.TableCol, 0, "傻瓜表单显示的列", true, true);
+		map.AddTBInt(MapDataAttr.TableCol, 0, "经典表单显示的列", true, true);
 
 		//Tag
-		map.AddTBString(MapDataAttr.Tag, null, "Tag", true, false, 0, 500, 20);
+		map.AddTBString(MapDataAttr.Tag, null, "Tag", true, false, 0, 50, 20);
 
 		// 可以为空这个字段。
 		//map.AddTBString(MapDataAttr.FK_FrmSort, null, "表单类别", true, false, 0, 500, 20);
-		map.AddTBString(MapDataAttr.FK_FormTree, null, "表单树类别", true, false, 0, 500, 20);
+		map.AddTBString(MapDataAttr.FK_FormTree, null, "表单树类别", true, false, 0, 30, 20);
 
-		// enumFrmType  @自由表单，@傻瓜表单，@嵌入式表单.  
+		// enumFrmType  @自由表单，@经典表单，@嵌入式表单.
 		map.AddDDLSysEnum(MapDataAttr.FrmType, bp.sys.FrmType.FoolForm.getValue(), "表单类型", true, false, MapDataAttr.FrmType);
 
 		map.AddTBInt(MapDataAttr.FrmShowType, 0, "表单展示方式", true, true);
@@ -780,47 +805,46 @@ public class MapData extends EntityNoName
 
 
 			///#region 设计者信息.
-		map.AddTBString(MapDataAttr.Note, null, "备注", true, false, 0, 500, 20);
-		map.AddTBString(MapDataAttr.Designer, null, "设计者", true, false, 0, 500, 20);
-		map.AddTBString(MapDataAttr.DesignerUnit, null, "单位", true, false, 0, 500, 20);
-		map.AddTBString(MapDataAttr.DesignerContact, null, "联系方式", true, false, 0, 500, 20);
+		map.AddTBString(MapDataAttr.Note, null, "备注", true, false, 0, 30, 20);
+		map.AddTBString(MapDataAttr.Designer, null, "设计者", true, false, 0, 30, 20);
+		map.AddTBString(MapDataAttr.DesignerUnit, null, "单位", true, false, 0, 30, 20);
+		map.AddTBString(MapDataAttr.DesignerContact, null, "联系方式", true, false, 0, 30, 20);
 		map.AddTBInt(MapDataAttr.Idx, 100, "顺序号", true, true);
-		map.AddTBString(MapDataAttr.GUID, null, "GUID", true, false, 0, 128, 20);
+		map.AddTBString(MapDataAttr.GUID, null, "GUID", true, false, 0, 30, 20);
 		map.AddTBString(MapDataAttr.Ver, null, "版本号", true, false, 0, 30, 20);
-		map.AddTBString(MapDataAttr.Icon, null, "Icon", true, false, 0, 100, 20, true);
-
+		map.AddTBString(MapDataAttr.Icon, null, "Icon", true, false, 0, 20, 20, true);
 		//流程控件.
-		map.AddTBString(MapDataAttr.FlowCtrls, null, "流程控件", true, true, 0, 200, 20);
+		map.AddTBString(MapDataAttr.FlowCtrls, null, "流程控件", true, true, 0, 20, 20);
 
 		//增加参数字段.
 		map.AddTBAtParas(4000);
 
 			///#endregion
 
-		map.AddTBString(MapDataAttr.OrgNo, null, "OrgNo", true, false, 0, 50, 20);
+		map.AddTBString(MapDataAttr.OrgNo, "", "OrgNo", true, false, 0, 34, 20);
 
 		this.set_enMap(map);
 		return this.get_enMap();
 	}
-	/** 
+	/**
 	 执行复制.
-	 
+
 	 @param copyToFrmID
 	 @param frmName
-	 @return 
+	 @return
 	*/
 	public final String DoCopy(String copyToFrmID, String frmName) throws Exception {
 		bp.sys.CCFormAPI.CopyFrm(this.getNo(), copyToFrmID, frmName, this.getFormTreeNo());
 		return "执行成功";
 	}
 
-	/** 
+	/**
 	 上移
 	*/
 	public final void DoUp() throws Exception {
 		this.DoOrderUp(MapDataAttr.FK_FormTree, this.getFormTreeNo(), MapDataAttr.Idx);
 	}
-	/** 
+	/**
 	 下移
 	*/
 	public final void DoOrderDown() throws Exception {
@@ -838,11 +862,11 @@ public class MapData extends EntityNoName
 			}
 		}
 	}
-	/** 
+	/**
 	 获得PTableModel=2模式下的表单，没有被使用的字段集合.
-	 
+
 	 @param frmID
-	 @return 
+	 @return
 	*/
 	public static DataTable GetFieldsOfPTableMode2(String frmID) throws Exception {
 		String pTable = "";
@@ -912,12 +936,12 @@ public class MapData extends EntityNoName
 
 		if (_HisFEB == null)
 		{
-			_HisFEB = Glo.GetFormEventBaseByEnName(this.getNo());
+			_HisFEB = bp.sys.base.Glo.GetFormEventBaseByEnName(this.getNo());
 		}
 
 		return _HisFEB;
 	}
-	/** 
+	/**
 	 升级逻辑.
 	*/
 	public final void Upgrade() throws Exception {
@@ -947,11 +971,11 @@ public class MapData extends EntityNoName
 
 			///#endregion 升级ccform控件.
 	}
-	/** 
+	/**
 	 导入数据
-	 
+
 	 @param ds
-	 @return 
+	 @return
 	*/
 	public static MapData ImpMapData(DataSet ds) throws Exception {
 		String errMsg = "";
@@ -990,9 +1014,9 @@ public class MapData extends EntityNoName
 		//导入.
 		return ImpMapData(fk_mapData, ds);
 	}
-	/** 
+	/**
 	 设置表单为只读属性
-	 
+
 	 @param fk_mapdata 表单ID
 	*/
 	public static void SetFrmIsReadonly(String fk_mapdata) throws Exception {
@@ -1063,9 +1087,9 @@ public class MapData extends EntityNoName
 	}
 
 
-	/** 
+	/**
 	 导入表单
-	 
+
 	 @param specFrmID 指定的表单ID
 	 @param ds 表单数据
 	 @return
@@ -1075,12 +1099,8 @@ public class MapData extends EntityNoName
 		{
 			ImpMapData(ds);
 		}
-
-
-			///#region 检查导入的数据是否完整.
+		///#region 检查导入的数据是否完整.
 		String errMsg = "";
-		//if (ds.Tables[0].TableName != "Sys_MapData")
-		//    errMsg += "@非表单模板。";
 
 		if (ds.contains("WF_Flow") == true)
 		{
@@ -1096,33 +1116,9 @@ public class MapData extends EntityNoName
 		{
 			errMsg += "@缺少表:Sys_MapData";
 		}
-
-		DataTable dtCheck = ds.GetTableByName("Sys_MapAttr");
-		boolean isHave = false;
-		for (DataRow dr : dtCheck.Rows)
-		{
-			if (Objects.equals(dr.getValue("KeyOfEn").toString(), "OID"))
-			{
-				isHave = true;
-				break;
-			}
+		if(ds.GetTableByName("Sys_MapData").Rows.size()>1){
+			errMsg += "@表单模板包含多条Sys_MapData属性";
 		}
-
-		if (isHave == false)
-		{
-			errMsg += "@表单模版缺少列:OID";
-		}
-
-		if (!Objects.equals(errMsg, ""))
-		{
-			throw new RuntimeException("@以下错误不可导入，可能的原因是非表单模板文件:" + errMsg);
-		}
-
-			///#endregion
-
-		// 定义在最后执行的sql.
-		String endDoSQL = "";
-
 		MapData mdOld = new MapData();
 		mdOld.setNo(specFrmID);
 		int count = mdOld.RetrieveFromDBSources();
@@ -1130,6 +1126,16 @@ public class MapData extends EntityNoName
 		{
 			mdOld.Delete();
 		}
+
+
+		if (DataType.IsNullOrEmpty(errMsg) == false)
+			throw new RuntimeException("@以下错误不可导入，可能的原因是非表单模板文件:" + errMsg);
+
+			///#endregion
+
+		// 定义在最后执行的sql.
+		String endDoSQL = "";
+
 
 
 		// 求出dataset的map.
@@ -1155,8 +1161,6 @@ public class MapData extends EntityNoName
 
 		//现在表单的类型
 		FrmType frmType = mdOld.getHisFrmType();
-		//业务类型
-		int entityType = mdOld.getHisEntityType();
 
 		//mdOld.Delete();
 			///#region 表单元素
@@ -1177,10 +1181,10 @@ public class MapData extends EntityNoName
 								continue;
 							}
 
-							//编号列. 
+							//编号列.
 							String colName = dc.ColumnName.toLowerCase();
 
-							if (colName.equals("no") || colName.equals("name") || colName.equals("fk_mapdata") || colName.equals("ptable"))
+							if (colName.equals("no") || colName.equals("name") || colName.equals("fk_mapdata"))
 							{
 								dtl.SetValByKey(dc.ColumnName, val.toString().replace(oldMapID, specFrmID));
 							}
@@ -1244,16 +1248,11 @@ public class MapData extends EntityNoName
 						if (count == 1)
 						{
 							md.setHisFrmType(mdOld.getHisFrmType());
+							md.setHisEntityType(mdOld.getHisEntityType());
 						}
 						else
 						{
 							frmType = md.getHisFrmType();
-						}
-
-
-						if (entityType != md.getHisEntityType())
-						{
-							md.setHisEntityType(entityType);
 						}
 
 						//表单应用类型保持不变
@@ -1473,6 +1472,7 @@ public class MapData extends EntityNoName
 					}
 					break;
 				case "Sys_MapAttr":
+					String systemFields=",OID,FID,EnOID,EntityState,BillState,RecNo,RecName,No,Name,BillState,DeptNo,Starter,StarterName,";
 					for (DataRow dr : dt.Rows)
 					{
 						MapAttr en = new MapAttr();
@@ -1486,9 +1486,10 @@ public class MapData extends EntityNoName
 
 							en.SetValByKey(dc.ColumnName, val.toString().replace(oldMapID, specFrmID));
 						}
+						if(systemFields.contains(","+en.getKeyOfEn()+","))
+							continue;
 
 						en.setMyPK(en.getFrmID() + "_" + en.getKeyOfEn());
-
 						//直接插入.
 						try
 						{
@@ -1498,7 +1499,7 @@ public class MapData extends EntityNoName
 							{
 								//判断原文件是否存在
 								String file = bp.difference.SystemConfig.getPathOfDataUser() + "CCForm/BigNoteHtmlText/" + oldMapID + ".htm";
-								//若文件存在，则复制                                  
+								//若文件存在，则复制
 								if ((new File(file)).isFile() == true)
 								{
 									String newFile = bp.difference.SystemConfig.getPathOfDataUser() + "CCForm/BigNoteHtmlText/" + specFrmID + ".htm";
@@ -1553,24 +1554,35 @@ public class MapData extends EntityNoName
 							String val = dr.getValue(dc.ColumnName).toString(); // as string;
 							se.SetValByKey(dc.ColumnName, val);
 						}
-						if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+						// 首先处理公共的逻辑部分
+						String baseKey = se.getEnumKey() + "_" + se.getLang();
+
+						if (DataType.IsNullOrEmpty(se.getStrKey()) == false)
 						{
-							se.setOrgNo(WebUser.getOrgNo());
-							//  se.setRefPK(se.OrgNo + "_" + se.EnumKey;
-							se.setMyPK(se.getEnumKey() + "_" + se.getLang() + "_" + se.getIntKey() + "_" + se.getOrgNo());
-							if (se.getIsExits())
-							{
-								continue;
-							}
+							baseKey += "_" + se.getStrKey();
 						}
 						else
 						{
-							se.setMyPK(se.getEnumKey() + "_" + se.getLang() + "_" + se.getIntKey());
-							if (se.getIsExits())
-							{
-								continue;
-							}
+							baseKey += "_" + se.getIntKey();
 						}
+
+						// 根据不同的模式设置不同的主键
+						if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS ||bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
+						{
+							se.setOrgNo(bp.web.WebUser.getOrgNo());
+							se.setMyPK(baseKey+"_"+se.getOrgNo());
+						}
+						else
+						{
+							se.setMyPK(baseKey);
+						}
+
+						// 检查并决定是否继续
+						if (se.getIsExits())
+						{
+							continue;
+						}
+
 						se.Insert();
 					}
 					break;
@@ -1624,6 +1636,10 @@ public class MapData extends EntityNoName
 		DBAccess.RunSQLs(endDoSQL);
 
 		MapData mdNew = new MapData(specFrmID);
+		if(mdNew.getEntityType() == EntityType.FrmEntityNoName)
+			mdNew.setEnPK("No");
+		else
+			mdNew.setEnPK("OID");
 		mdNew.RepairMap();
 
 		if (mdNew.getNo().indexOf("ND") == 0)
@@ -1631,14 +1647,19 @@ public class MapData extends EntityNoName
 			mdNew.setFormTreeNo("");
 		}
 
+
 		mdNew.Update();
 		return mdNew;
 	}
-	/** 
+	/**
 	 修复map.
 	*/
 	public final void RepairMap() throws Exception {
-		GroupFields gfs = new GroupFields(this.getNo());
+		RepairMap(false);
+	}
+	public final void RepairMap(boolean isDtl) throws Exception {
+		GroupFields gfs = new GroupFields();
+		gfs.Retrieve(GroupFieldAttr.FrmID, this.getNo(), GroupFieldAttr.Idx);
 		if (gfs.size() == 0)
 		{
 			GroupField gf = new GroupField();
@@ -1647,7 +1668,6 @@ public class MapData extends EntityNoName
 			gf.Insert();
 
 			String sqls = "";
-			sqls += "@UPDATE Sys_MapDtl SET GroupID=" + gf.getOID() + " WHERE FK_MapData='" + this.getNo() + "'";
 			sqls += "@UPDATE Sys_MapAttr SET GroupID=" + gf.getOID() + " WHERE FK_MapData='" + this.getNo() + "'";
 			//sqls += "@UPDATE Sys_MapFrame SET GroupID=" + gf.getOID() + " WHERE FK_MapData='" + this.getNo() + "'";
 			sqls += "@UPDATE Sys_FrmAttachment SET GroupID=" + gf.getOID() + " WHERE FK_MapData='" + this.getNo() + "'";
@@ -1655,12 +1675,14 @@ public class MapData extends EntityNoName
 		}
 		else
 		{
-			if (bp.difference.SystemConfig.getAppCenterDBType() != DBType.Oracle)
+			if (bp.difference.SystemConfig.getAppCenterDBType() != DBType.Oracle || bp.difference.SystemConfig.getAppCenterDBType() != DBType.DM)
 			{
 				GroupField gfFirst = gfs.get(0) instanceof GroupField ? (GroupField)gfs.get(0) : null;
 
 				String sqls = "";
-				//   sqls += "@UPDATE Sys_MapAttr SET GroupID=" + gfFirst.OID + "       WHERE  MyPK IN (SELECT X.MyPK FROM (SELECT MyPK FROM Sys_MapAttr       WHERE GroupID NOT IN (SELECT OID FROM Sys_GroupField WHERE FrmID='" + this.getNo() + "') or GroupID is null) AS X) AND FK_MapData='" + this.getNo() + "' ";
+				if(isDtl == true){
+					sqls += "@UPDATE Sys_MapAttr SET GroupID=" + gfFirst.getOID() + " WHERE  MyPK IN (SELECT X.MyPK FROM (SELECT MyPK FROM Sys_MapAttr WHERE GroupID NOT IN (SELECT OID FROM Sys_GroupField WHERE FrmID='" + this.getNo() + "') or GroupID is null) AS X) AND FK_MapData='" + this.getNo() + "' ";
+				}
 				sqls += "@UPDATE Sys_FrmAttachment SET GroupID=" + gfFirst.getOID() + " WHERE  MyPK IN (SELECT X.MyPK FROM (SELECT MyPK FROM Sys_FrmAttachment WHERE GroupID NOT IN (SELECT OID FROM Sys_GroupField WHERE FrmID='" + this.getNo() + "')) AS X) AND FK_MapData='" + this.getNo() + "' ";
 
 
@@ -1676,7 +1698,7 @@ public class MapData extends EntityNoName
 		}
 
 		bp.sys.MapAttr attr = new bp.sys.MapAttr();
-		if (Objects.equals(this.getEnPK(), "OID"))
+		if (this.getEntityType()!=EntityType.FrmEntityNoName && Objects.equals(this.getEnPK(), "OID"))
 		{
 			if (attr.IsExit(MapAttrAttr.KeyOfEn, "OID", MapAttrAttr.FK_MapData, this.getNo()) == false)
 			{
@@ -1699,11 +1721,11 @@ public class MapData extends EntityNoName
 			{
 				attr.setFrmID(this.getNo());
 				attr.setKeyOfEn(this.getEnPK());
-				attr.setName(this.getEnPK());
+				attr.setName(this.getEnPK().equals("No")?"编码":this.getEnPK());
 				attr.setMyDataType(DataType.AppInt);
 				attr.setUIContralType(UIContralType.TB);
 				attr.setLGType(FieldTypeS.Normal);
-				attr.SetValByKey(MapAttrAttr.UIVisible, false);
+				attr.SetValByKey(MapAttrAttr.UIVisible, this.getEnPK().equals("No")?true:false);
 				attr.SetValByKey(MapAttrAttr.UIIsEnable, false);
 				attr.setDefVal("0");
 				attr.setHisEditType(EditType.Readonly);
@@ -1758,9 +1780,35 @@ public class MapData extends EntityNoName
 			this.setPTable(PubClass.DealToFieldOrTableNames(this.getPTable()));
 		}
 
+		//#region 如果不是节点表单，流程表单: 给表单找一个目录 - 放入根目录下.
+		if (this.getNo().indexOf("ND") != 0 && this.getNo().indexOf("FlowRpt") != 0 && DataType.IsNullOrEmpty(this.getFormTreeNo()) == true)
+		{
+			String treeNo = "";
+			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+				treeNo = WebUser.getOrgNo();
+			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
+			{
+				String sql = "SELECT No FROM Sys_FormTree WHERE OrgNo='" + WebUser.getNo() + "'";
+				treeNo = DBAccess.RunSQLReturnStringIsNull(sql, "");
+				if (DataType.IsNullOrEmpty(treeNo) == true)
+				{
+					sql = "SELECT No FROM Sys_FormTree";
+					treeNo = DBAccess.RunSQLReturnStringIsNull(sql, "");
+				}
+			}
+			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+			{
+				String sql = "SELECT No FROM Sys_FormTree ";
+				treeNo = DBAccess.RunSQLReturnStringIsNull(sql, "");
+			}
+			this.SetValByKey("FK_FormTree", treeNo);
+		}
+         //   #endregion 给表单找一个目录.
+		if (DataType.IsNullOrEmpty(this.getIcon()) == true)
+			this.SetValByKey("Icon", "icon-doc");
 
 		//写入日志.
-		if (this.getNo().startsWith("ND") == false)
+		if (this.getNo().startsWith("ND") == false && this.getNo().startsWith("FlowRpt") == false)
 		{
 			Glo.WriteUserLog("新建表单：" + this.getNo() + " - " + this.getName(),null,null);
 		}
@@ -1768,7 +1816,7 @@ public class MapData extends EntityNoName
 		this.setVer2022(1);
 		return super.beforeInsert();
 	}
-	/** 
+	/**
 	 创建MapData后插入一条版本数据
 	*/
 	@Override
@@ -1782,21 +1830,22 @@ public class MapData extends EntityNoName
 
 		MapDataVer ver = new MapDataVer();
 		ver.setMyPK(this.getNo() + ".1");
+		if(ver.RetrieveFromDBSources() == 0){
+			ver.setVer(1); //设置当前为主版本.
+			ver.setFrmID(this.getNo()); //设置表单ID.
+			ver.setItIsRel(1); //设置为主版本.
 
-		ver.setVer(1); //设置当前为主版本.
-		ver.setFrmID(this.getNo()); //设置表单ID.
-		ver.setItIsRel(1); //设置为主版本.
+			ver.setRec(WebUser.getNo());
+			ver.setRecName(WebUser.getName());
+			ver.setRDT(DataType.getCurrentDateTime());
 
-		ver.setRec(WebUser.getNo());
-		ver.setRecName(WebUser.getName());
-		ver.setRDT(DataType.getCurrentDateTime());
-
-		//设置数量.
-		ver.setAttrsNum(0);
-		ver.setAthsNum(0);
-		ver.setDtlsNum(0);
-		ver.setExtsNum(0);
-		ver.Insert();
+			//设置数量.
+			ver.setAttrsNum(0);
+			ver.setAthsNum(0);
+			ver.setDtlsNum(0);
+			ver.setExtsNum(0);
+			ver.Insert();
+		}
 		super.afterInsert();
 	}
 
@@ -1864,7 +1913,7 @@ public class MapData extends EntityNoName
 		}
 		return msg;
 	}
-	/** 
+	/**
 	 更新版本
 	*/
 	public final void UpdateVer() throws Exception {
@@ -1954,7 +2003,6 @@ public class MapData extends EntityNoName
 		sql = "DELETE FROM Sys_MapDtl WHERE FK_MapData='" + this.getNo() + "'";
 		//  sql += "@DELETE FROM Sys_FrmLine WHERE " + whereFK_MapData;
 
-		//@hongyan.
 		if (DBAccess.IsExitsTableCol("Sys_FrmEvent", "FrmID"))
 		{
 			DBAccess.RunSQL("DELETE FROM Sys_FrmEvent WHERE " + whereEnsName);
@@ -2051,11 +2099,11 @@ public class MapData extends EntityNoName
 
 
 		///#region 与Excel相关的操作 .
-	/** 
+	/**
 	 获得Excel文件流
-	 
+
 	 @param pkValue
-	 @return 
+	 @return
 	*/
 	public final boolean ExcelGenerFile(String pkValue, RefObject<byte[]> bytes, String saveTo)
 	{
@@ -2090,9 +2138,9 @@ public class MapData extends EntityNoName
 		}
 		return true;
 	}
-	/** 
+	/**
 	 保存excel文件
-	 
+
 	 @param pkValue
 	 @param bty
 	 @param saveTo
@@ -2105,11 +2153,11 @@ public class MapData extends EntityNoName
 
 
 		///#region 与Word相关的操作 .
-	/** 
+	/**
 	 获得Excel文件流
-	 
+
 	 @param pkValue
-	 @return 
+	 @return
 	*/
 	public final void WordGenerFile(String pkValue, RefObject<byte[]> bytes, String saveTo) throws Exception {
 
@@ -2132,9 +2180,9 @@ public class MapData extends EntityNoName
 			return;
 		}
 	}
-	/** 
+	/**
 	 保存excel文件
-	 
+
 	 @param pkValue
 	 @param bty
 	*/
@@ -2144,7 +2192,7 @@ public class MapData extends EntityNoName
 
 		///#endregion 与Excel相关的操作 .
 
-	/** 
+	/**
 	 创建版本
 	*/
 	public final String CreateMapDataVer() throws Exception {
@@ -2191,7 +2239,8 @@ public class MapData extends EntityNoName
 
 			//执行复制,表单.
 			bp.sys.CCFormAPI.CopyFrm(this.getNo(), this.getNo() + "." + this.getVer2022(), this.getName() + "." + ver.getVer(), this.getFormTreeNo());
-
+			//把当前表单对应数据改成当前的版本
+			DBAccess.RunSQL("UPDATE " + this.getPTable() + " SET AtPara=CONCAT(AtPara,'@FrmVer=" + this.getVer2022() + "') WHERE AtPara NOT LIKE '%@FrmVer=%'");
 			return "创建成功." + ver.GetValByKey(MapDataVerAttr.Ver);
 		}
 
@@ -2292,5 +2341,455 @@ public class MapData extends EntityNoName
 			///#endregion 3. 更新当前版本号.
 
 		return "创建成功，版本号:" + ver.getVer();
+	}
+	/// <summary>
+	/// 转化为单据
+	/// </summary>
+	/// <returns></returns>
+	public String Turn2EntityNoName_To_FrmBill() throws Exception {
+		if (this.getEntityType() != EntityType.FrmEntityNoName)
+			return "当前不是 FrmEntityNoName 不能转换.";
+
+		String mypk = this.getNo() + "_No";
+		MapAttr mapAttr = new MapAttr();
+		mapAttr.setMyPK(mypk);
+		if (mapAttr.RetrieveFromDBSources() == 1)
+		{
+			mapAttr.SetValByKey("KeyOfEn", "BillNo");
+			mapAttr.Insert();
+			mapAttr.setIdx(0);
+			mapAttr.Update();
+		}
+
+		mypk = this.getNo() + "_EnOID"; //创建临时字段.
+		mapAttr = new MapAttr();
+		mapAttr.setMyPK(mypk);
+		if (mapAttr.RetrieveFromDBSources() == 1)
+		{
+			mapAttr.SetValByKey("KeyOfEn", "OID");
+			mapAttr.SetValByKey("Name", "OID");
+			mapAttr.setUIVisible(false);
+			mapAttr.setMyDataType(DataType.AppInt);
+			mapAttr.Insert();
+			mapAttr.setIdx(1);
+			mapAttr.Update();
+		}
+		else
+		{
+			mapAttr.SetValByKey("KeyOfEn", "OID");
+			mapAttr.SetValByKey("FK_MapData", this.getNo());
+			mapAttr.SetValByKey("Name", "OID");
+			mapAttr.setUIVisible(false);
+
+			mapAttr.setMyDataType(DataType.AppInt);
+			mapAttr.Insert();
+			mapAttr.setIdx(1);
+		}
+
+		mypk = this.getNo() + "_Name";
+		mapAttr = new MapAttr();
+		mapAttr.setMyPK(mypk);
+		if (mapAttr.RetrieveFromDBSources() == 1)
+		{
+			mapAttr.SetValByKey("KeyOfEn", "Title");
+			mapAttr.Insert();
+			mapAttr.setIdx(1);
+			mapAttr.Update();
+		}
+
+		mypk = this.getNo() + "_EntityState";
+		mapAttr = new MapAttr();
+		mapAttr.setMyPK(mypk);
+		if (mapAttr.RetrieveFromDBSources() == 1)
+		{
+			mapAttr.SetValByKey("KeyOfEn", "BillState");
+			mapAttr.Insert();
+			mapAttr.setIdx(1);
+			mapAttr.Update();
+		}
+
+		mypk = this.getNo() + "_RecNo";
+		mapAttr = new MapAttr();
+		mapAttr.setMyPK(mypk);
+		if (mapAttr.RetrieveFromDBSources() == 1)
+		{
+			mapAttr.SetValByKey("KeyOfEn", "Starter");
+			mapAttr.Insert();
+			mapAttr.setIdx(1);
+			mapAttr.Update();
+		}
+
+		mypk = this.getNo() + "_RecName";
+		mapAttr = new MapAttr();
+		mapAttr.setMyPK(mypk);
+		if (mapAttr.RetrieveFromDBSources() == 1)
+		{
+			mapAttr.SetValByKey("KeyOfEn", "StarterName");
+			mapAttr.Insert();
+			mapAttr.setIdx(1);
+			mapAttr.Update();
+		}
+
+		//GEEntityOID rpt = new GEEntityOID(this.No);
+		// rpt.CheckPhysicsTable();
+
+		//删除相关字段.
+		DBAccess.RunSQL("DELETE FROM Sys_MapAttr WHERE KeyOfEn IN ('Name','No','RecNo','RecName','EntityState','EnOID') AND FK_MapData='" + this.getNo() + "'");
+
+		//设置属性.
+		this.SetValByKey("EnPK", "OID");
+		this.SetValByKey("EntityType", 1); //设置为单据.
+		this.Update();
+
+		//做字段检查.
+		DBAccess.RenameTableField(this.getPTable(), "No", "BillNo");
+		//   DBAccess.RenameTableField(this.PTable, "FK_Dept", "DeptNo");
+		DBAccess.RenameTableField(this.getPTable(), "Name", "Title");
+		DBAccess.RenameTableField(this.getPTable(), "RecNo", "Starter");
+		DBAccess.RenameTableField(this.getPTable(), "RecName", "StarterName");
+		DBAccess.RenameTableField(this.getPTable(), "EntityState", "BillState");
+
+		if (DBAccess.IsExitsTableCol(this.getPTable(), "EnOID") == true)
+			DBAccess.RenameTableField(this.getPTable(), "EnOID", "OID");
+		else
+			DBAccess.CreateTableColumn(this.getPTable(), "OID", DataType.AppInt, "OID", "0");
+		//删除主键.
+		DBAccess.DropTablePK(this.getPTable());
+		// DBAccess.IsExitsTableIndex(this.PTable,"BillNo");
+
+		//更新从表附件的主键.
+		String sql = " SELECT BillNo,OID FROM " + this.getPTable() + " WHERE OID >0 ";
+		DataTable dt = DBAccess.RunSQLReturnTable(sql);
+		MapDtls dtls = new MapDtls(this.getNo());
+		FrmAttachments aths = new FrmAttachments(this.getNo());
+		for (DataRow dr : dt.Rows)
+		{
+			String billNo = (String) dr.getValue(0);
+			String oid = (String) dr.getValue(1);
+			for (MapDtl dtl : dtls.ToJavaList())
+			{
+				String sql1 = "UPDATE " + dtl.getPTable() + " SET RefPK='" + oid + "' WHERE RefPK='" + billNo + "'";
+				DBAccess.RunSQL(sql1);
+			}
+			for (FrmAttachment ath : aths.ToJavaList())
+			{
+				String sql1 = "UPDATE  Sys_FrmAttachmentDB  SET RefPKVal='" + oid + "' WHERE RefPKVal='" + billNo + "' AND FK_FrmAttachment='" + ath.getMyPK()  + "' AND FK_MapData='" + this.getNo() + "'";
+				DBAccess.RunSQL(sql1);
+			}
+		}
+
+
+		//更新EnOID= 0 的数据.
+		sql = " SELECT BillNo FROM " + this.getPTable() + " WHERE OID IS NULL OR OID=0";
+		dt = DBAccess.RunSQLReturnTable(sql);
+		for (DataRow dr : dt.Rows)
+		{
+			String billNo = dr.getValue(0).toString();
+			String oid = String.valueOf(DBAccess.GenerOID());
+			DBAccess.RunSQL("UPDATE " + this.getPTable() + " SET OID=" + oid + " WHERE BillNo='" + billNo + "'");
+
+			for (MapDtl dtl : dtls.ToJavaList())
+			{
+				String sql1 = "UPDATE " + dtl.getPTable() + " SET RefPK='" + oid + "' WHERE RefPK='" + billNo + "'";
+				DBAccess.RunSQL(sql1);
+			}
+
+			for (FrmAttachment ath : aths.ToJavaList())
+			{
+				String sql1 = "UPDATE  Sys_FrmAttachmentDB  SET RefPKVal='" + oid + "' WHERE RefPKVal='" + billNo + "' AND FK_FrmAttachment='" + ath.getMyPK() + "' AND FK_MapData='" + this.getNo() + "'";
+				DBAccess.RunSQL(sql1);
+			}
+		}
+
+		//删除PK.
+		DBAccess.DropTablePK(this.getPTable());
+		//创建主键.
+		DBAccess.CreatePK(this.getPTable(), "OID", SystemConfig.getAppCenterDBType());
+
+		DBAccess.RunSQL("UPDATE " + this.getPTable() + " SET BillState=2 WHERE BillState IS NULL");
+		return "执行成功.";
+	}
+	/// <summary>
+	/// 翻译
+	/// </summary>
+	/// <returns></returns>
+	public String Turn2EntityNoName() throws Exception {
+		if (this.getEntityType() != EntityType.FrmDict)
+			return "当前不是FrmDict不用转换.";
+
+
+		bp.wf.Dev2Interface.Port_Login("admin");
+
+//		this.setEntityType(EntityType.FrmEntityNoName);
+//		this.SetValByKey("EnPK", "No");
+//		this.Update();
+
+		String mypk = this.getNo() + "_BillNo";
+		MapAttr mapAttr = new MapAttr();
+		mapAttr.setMyPK(mypk);
+		if (mapAttr.RetrieveFromDBSources() == 1)
+		{
+			mapAttr.SetValByKey("KeyOfEn", "No");
+			mapAttr.Insert();
+			mapAttr.setIdx(0);
+			mapAttr.Update();
+		}
+
+		mypk = this.getNo() + "_OID"; //创建临时字段.
+		mapAttr = new MapAttr();
+		mapAttr.setMyPK(mypk);
+		if (mapAttr.RetrieveFromDBSources() == 1)
+		{
+			mapAttr.SetValByKey("KeyOfEn", "EnOID");
+			mapAttr.Insert();
+			mapAttr.setIdx(1);
+			mapAttr.Update();
+
+		}
+
+		mypk = this.getNo() + "_Title";
+		mapAttr = new MapAttr();
+		mapAttr.setMyPK(mypk);
+		if (mapAttr.RetrieveFromDBSources() == 1)
+		{
+			mapAttr.SetValByKey("KeyOfEn", "Name");
+			mapAttr.Insert();
+			mapAttr.setIdx(1);
+			mapAttr.Update();
+		}
+
+		mypk = this.getNo() + "_BillState";
+		mapAttr = new MapAttr();
+		mapAttr.setMyPK(mypk);
+		if (mapAttr.RetrieveFromDBSources() == 1)
+		{
+			mapAttr.SetValByKey("KeyOfEn", "EntityState");
+			mapAttr.Insert();
+			mapAttr.setIdx(1);
+			mapAttr.Update();
+		}
+
+		mypk = this.getNo() + "_FK_Dept";
+		mapAttr = new MapAttr();
+		mapAttr.setMyPK(mypk);
+		if (mapAttr.RetrieveFromDBSources() == 1)
+		{
+			mapAttr.SetValByKey("KeyOfEn", "DeptNo");
+			mapAttr.Insert();
+			mapAttr.setIdx(1);
+			mapAttr.Update();
+		}
+
+		mypk = this.getNo() + "_Starter";
+		mapAttr = new MapAttr();
+		mapAttr.setMyPK(mypk);
+		if (mapAttr.RetrieveFromDBSources() == 1)
+		{
+			mapAttr.SetValByKey("KeyOfEn", "RecNo");
+			mapAttr.Insert();
+			mapAttr.setIdx(1);
+			mapAttr.Update();
+		}
+
+		mypk = this.getNo() + "_StarterName";
+		mapAttr = new MapAttr();
+		mapAttr.setMyPK(mypk);
+		if (mapAttr.RetrieveFromDBSources() == 1)
+		{
+			mapAttr.SetValByKey("KeyOfEn", "RecName");
+			mapAttr.Insert();
+			mapAttr.setIdx(1);
+			mapAttr.Update();
+			//DBAccess.CreateTableColumn(this.getPTable(),DataType.AppString,);
+		}
+
+		//GEEntityOID rpt = new GEEntityOID(this.getNo());
+		//	rpt.CheckPhysicsTable();
+
+		//删除主键.
+		DBAccess.RunSQL("DELETE FROM  Sys_MapAttr WHERE KeyOfEn IN ('Title','BillNo','OID','FID') AND FK_MapData='" + this.getNo() + "'");
+
+		//设置属性.
+		this.SetValByKey("EnPK", "No");
+		this.SetValByKey("EntityType", 5);
+		this.Update();
+
+		FrmEntityNoName frm = new FrmEntityNoName(this.getNo());
+		frm.CheckEnityTypeAttrsFor_EntityNoName();
+
+		DBAccess.RenameTableField(this.getPTable(),"BillNo","No");
+		DBAccess.RenameTableField(this.getPTable(),"FK_Dept","DeptNo");
+		DBAccess.RenameTableField(this.getPTable(),"Title","Name");
+		DBAccess.RenameTableField(this.getPTable(),"Starter","RecNo");
+		DBAccess.RenameTableField(this.getPTable(),"StarterName","RecName");
+		DBAccess.RenameTableField(this.getPTable(),"BillState","EntityState");
+		if(DBAccess.IsExitsObject(this.getPTable())==false){
+			GEEntityNoName en = new GEEntityNoName(this.getNo());
+			en.CheckPhysicsTable();
+		}
+		if (DBAccess.IsExitsTableCol(this.getPTable(),"EnOID")==false){
+			DBAccess.CreateTableColumn(this.getPTable(),"EnOID",DataType.AppInt,"EnOID","0");
+			DBAccess.RunSQL("UPDATE " + frm.getPTable() + " SET EnOID=OID");
+		}
+
+
+		//修改菜单.
+		String sql = "UPDATE GPM_Menu SET MenuModel='EntityNoName', AtPara='@EnName=TS.CCBill.FrmEntityNoName@EnPKVal=" + this.getNo() + "', UrlPath ='/src/CCFast/CCBill/SearchEntityNoName.vue' WHERE FrmID='" + this.getNo() + "'";
+		DBAccess.RunSQL(sql);
+
+		//删除PK.
+		DBAccess.DropTablePK(this.getPTable());
+		//创建主键.
+		DBAccess.CreateTableColumn(this.getPTable(), "No", DataType.AppString, "编号", "");
+		//创建主键.
+		DBAccess.CreatePK(this.getPTable(), "No", SystemConfig.getAppCenterDBType());
+
+		//删除主键.
+		DBAccess.DropTablePK(frm.getPTable());
+		//删除OID列.
+		//DBAccess.DropTableColumn(frm.getPTable(), "OID");
+
+		GEEntityNoName rpt1 = new GEEntityNoName(this.getNo());
+		rpt1.CheckPhysicsTable();
+
+		//删除描述字段.
+		DBAccess.RunSQL("DELETE FROM  Sys_MapAttr WHERE KeyOfEn IN ('Title','BillNo','OID','FID') AND FK_MapData='" + this.getNo() + "'");
+		//删除描述字段.
+		DBAccess.RunSQL("DELETE FROM  Sys_MapAttr WHERE KeyOfEn IN ('BillState','Starter','StarterName','FK_Dept','EnOID') AND FK_MapData='" + this.getNo() + "'");
+		return "执行成功.";
+	}
+	/// <summary>
+	/// 单据转化为实体
+	/// </summary>
+	/// <returns></returns>
+	public String FrmBillTurn2EntityNoName() throws Exception {
+		if (this.getEntityType() != EntityType.FrmBill)
+			return "当前不是 FrmBill 不用转换.";
+
+		String mypk = this.getNo() + "_BillNo";
+		MapAttr mapAttr = new MapAttr();
+		mapAttr.setMyPK(mypk);
+		if (mapAttr.RetrieveFromDBSources() == 1)
+		{
+			mapAttr.SetValByKey("KeyOfEn", "No");
+			mapAttr.Insert();
+			mapAttr.setIdx(0);
+			mapAttr.Update();
+		}
+
+		mypk = this.getNo() + "_OID"; //创建临时字段.
+		mapAttr = new MapAttr();
+		mapAttr.setMyPK(mypk);
+		if (mapAttr.RetrieveFromDBSources() == 1)
+		{
+			mapAttr.SetValByKey("KeyOfEn", "EnOID");
+			mapAttr.Insert();
+			mapAttr.setIdx(1);
+			mapAttr.Update();
+		}
+
+		mypk = this.getNo() + "_Title";
+		mapAttr = new MapAttr();
+		mapAttr.setMyPK(mypk);
+		if (mapAttr.RetrieveFromDBSources() == 1)
+		{
+			mapAttr.SetValByKey("KeyOfEn", "Name");
+			mapAttr.Insert();
+			mapAttr.setIdx(1);
+			mapAttr.Update();
+		}
+
+		mypk = this.getNo() + "_BillState";
+		mapAttr = new MapAttr();
+		mapAttr.setMyPK(mypk);
+		if (mapAttr.RetrieveFromDBSources() == 1)
+		{
+			mapAttr.SetValByKey("KeyOfEn", "EntityState");
+			mapAttr.Insert();
+			mapAttr.setIdx(1);
+			mapAttr.Update();
+		}
+
+		mypk = this.getNo() + "_Starter";
+		mapAttr = new MapAttr();
+		mapAttr.setMyPK(mypk);
+		if (mapAttr.RetrieveFromDBSources() == 1)
+		{
+			mapAttr.SetValByKey("KeyOfEn", "RecNo");
+			mapAttr.Insert();
+			mapAttr.setIdx(1);
+			mapAttr.Update();
+		}
+
+		mypk = this.getNo() + "_StarterName";
+		mapAttr = new MapAttr();
+		mapAttr.setMyPK(mypk);
+		if (mapAttr.RetrieveFromDBSources() == 1)
+		{
+			mapAttr.SetValByKey("KeyOfEn", "RecName");
+			mapAttr.Insert();
+			mapAttr.setIdx(1);
+			mapAttr.Update();
+		}
+
+
+		//删除主键.
+		DBAccess.RunSQL("DELETE FROM  Sys_MapAttr WHERE KeyOfEn IN ('Title','BillNo','OID','FID') AND FK_MapData='" + this.getNo() + "'");
+
+		//设置属性.
+		this.SetValByKey("EnPK", "No");
+		this.SetValByKey("EntityType", 5);
+		this.Update();
+
+		//做字段检查.
+		FrmEntityNoName frm = new FrmEntityNoName(this.getNo());
+		frm.CheckEnityTypeAttrsFor_EntityNoName();
+
+		DBAccess.RenameTableField(this.getPTable(), "BillNo", "No");
+		DBAccess.RenameTableField(this.getPTable(), "Title", "Name");
+		DBAccess.RenameTableField(this.getPTable(), "Starter", "RecNo");
+		DBAccess.RenameTableField(this.getPTable(), "StarterName", "RecName");
+		DBAccess.RenameTableField(this.getPTable(), "BillState", "EntityState");
+		if (DBAccess.IsExitsObject(this.getPTable()) == false)
+		{
+			GEEntityNoName en = new GEEntityNoName(this.getNo());
+			en.CheckPhysicsTable();
+		}
+		if (DBAccess.IsExitsTableCol(this.getPTable(), "EnOID") == false)
+		{
+			DBAccess.CreateTableColumn(this.getPTable(), "EnOID", DataType.AppInt, "EnOID", "0");
+			DBAccess.RunSQL("UPDATE " + frm.getPTable() + " SET EnOID=OID");
+		}
+
+		//修改菜单.
+		String sql = "UPDATE GPM_Menu SET MenuModel='EntityNoName', AtPara='@EnName=TS.CCBill.FrmEntityNoName@EnPKVal=" + this.getNo() + "', UrlPath ='/src/CCFast/CCBill/SearchEntityNoName.vue' WHERE FrmID='" + this.getNo() + "'";
+		DBAccess.RunSQL(sql);
+
+		//删除PK.
+		DBAccess.DropTablePK(this.getPTable());
+		//创建主键.
+		DBAccess.CreateTableColumn(this.getPTable(), "No", DataType.AppString, "编号", "");
+		//创建主键.
+		DBAccess.CreatePK(this.getPTable(), "No", SystemConfig.getAppCenterDBType());
+
+		//删除主键.
+		DBAccess.DropTablePK(frm.getPTable());
+		//删除OID列.
+		//DBAccess.DropTableColumn(frm.PTable, "OID");
+		//DBAccess.DropTableColumn(frm.PTable, "Starter");
+		//DBAccess.DropTableColumn(frm.PTable, "StarterName");
+		//DBAccess.DropTableColumn(frm.PTable, "FK_Dept");
+		//DBAccess.DropTableColumn(frm.PTable, "BillState");
+
+		GEEntityNoName rpt1 = new GEEntityNoName(this.getNo());
+		rpt1.CheckPhysicsTable();
+
+		//删除描述字段.
+		DBAccess.RunSQL("DELETE FROM  Sys_MapAttr WHERE KeyOfEn IN ('Title','BillNo','OID','FID') AND FK_MapData='" + this.getNo() + "'");
+
+
+		//删除描述字段.
+		DBAccess.RunSQL("DELETE FROM  Sys_MapAttr WHERE KeyOfEn IN ('BillState','Starter','StarterName') AND FK_MapData='" + this.getNo() + "'");
+		return "执行成功.";
 	}
 }

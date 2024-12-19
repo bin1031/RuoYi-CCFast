@@ -8,12 +8,12 @@ import bp.*;
 import bp.wf.*;
 import java.time.*;
 
-/** 
+/**
  Method 的摘要说明
 */
 public class AutoRunOverTimeFlow extends Method
 {
-	/** 
+	/**
 	 不带有参数的方法
 	*/
 	public AutoRunOverTimeFlow()
@@ -23,16 +23,16 @@ public class AutoRunOverTimeFlow extends Method
 		this.GroupName = "流程自动执行定时任务";
 
 	}
-	/** 
+	/**
 	 设置执行变量
-	 
-	 @return 
+
+	 @return
 	*/
 	@Override
 	public void Init()
 	{
 	}
-	/** 
+	/**
 	 当前的操纵员是否可以执行这个方法
 	*/
 	@Override
@@ -40,9 +40,9 @@ public class AutoRunOverTimeFlow extends Method
 	{
 		return true;
 	}
-	/** 
+	/**
 	 执行
-	 
+
 	 @return 返回执行结果
 	*/
 	@Override
@@ -64,12 +64,12 @@ public class AutoRunOverTimeFlow extends Method
 		String info = "";
 		for (DataRow row : generTab.Rows)
 		{
-			String fk_flow = row.get("FK_Flow") + "";
-			int fk_node = Integer.parseInt(row.get("FK_Node") + "");
-			long workid = Long.parseLong(row.get("WorkID") + "");
-			String title = row.get("Title") + "";
-			String compleateTime = row.get("SDTOfNode") + "";
-			String starter = row.get("Starter") + "";
+			String fk_flow = row.getValue("FK_Flow") + "";
+			int fk_node = Integer.parseInt(row.getValue("FK_Node") + "");
+			long workid = Long.parseLong(row.getValue("WorkID") + "");
+			String title = row.getValue("Title") + "";
+			String compleateTime = row.getValue("SDTOfNode") + "";
+			String starter = row.getValue("Starter") + "";
 
 			GenerWorkerLists gwls = new GenerWorkerLists();
 			gwls.Retrieve(GenerWorkerListAttr.WorkID, workid, GenerWorkerListAttr.FK_Node, fk_node, null);

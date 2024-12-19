@@ -14,24 +14,70 @@ import java.util.*;
 import java.time.*;
 import java.util.Map;
 
-/** 
+/**
  工作流程业务规则
 */
 public class WorkFlowBuessRole
 {
 
-		///#region 生成标题的方法.
-	/** 
+	/**
+	 * 处理流程标题生成规则[@AtPara.参数Key]
+	 * 按照参数字段替换标题
+	 * 如: @AtPara.xxTitle会获取GenerWorkFlow的AtPara字段@xxTitle=XXX的标题
+	 * tip:如果没有获取到标题,就使用系统默认标题
+	 * @param titleRole
+	 * @param workID
+	 * @return
+	 */
+	public static String processAtPara(String titleRole, long workID){
+		// 求出GenerWorkFlow
+		GenerWorkFlow gwf = new GenerWorkFlow();
+		int i = 0;
+		try {
+			gwf.setWorkID(workID);
+			i = gwf.RetrieveFromDBSources();
+		}catch (Exception ex){
+			Log.DebugWriteError(ex);
+		}
+		// 如果没有数据就不执行替换
+		if (i > 0) {
+			// 标题生成规则必须为 @AtPara.参数Key
+			String key = titleRole.split("@AtPara.")[1];
+			if(!DataType.IsNullOrEmpty(key)){
+				AtPara atPara = gwf.getatPara();
+				// 判断键是否存在
+				if(!atPara.getHisHT().containsKey(key)){
+					Log.DebugWriteError("err@您设置的标题生成规则=[" + titleRole + "]，在AtPara没有找到键=[" + key + "].");
+					return "";
+				}
+				// 获取AtPara中的键值
+				String val = atPara.GetValStrByKey(key);
+				if(DataType.IsNullOrEmpty(val)){
+					Log.DebugWriteError("err@AtPara键=[" + key + "],值=[" + val + "],值为空,当前WorkID[" + workID + "]");
+					return "";
+				}
+				return val;
+			}
+		}
+		return "";
+	}
+
+	///#region 生成标题的方法.
+	/**
 	 生成标题
-	 
+
 	 @param wk 工作
 	 @param emp 人员
 	 @param rdt 日期
 	 @return 生成string.
 	*/
 	public static String GenerTitle(Flow fl, Work wk, Emp emp, String rdt) throws Exception {
-		Object tempVar = fl.getTitleRole();
-		String titleRole = tempVar instanceof String ? (String)tempVar : null;
+		String titleRole = fl.getTitleRole();
+		// 判斷是否存在@AtPara需要替換
+		if (titleRole.contains("@AtPara"))
+		{
+			titleRole = processAtPara(titleRole, wk.getOID());
+		}
 		if (DataType.IsNullOrEmpty(titleRole))
 		{
 			// 为了保持与ccflow4.5的兼容,从开始节点属性里获取.
@@ -48,16 +94,16 @@ public class WorkFlowBuessRole
 
 			if (DataType.IsNullOrEmpty(titleRole) || titleRole.contains("@") == false)
 			{
-				titleRole = "@WebUser.FK_DeptName-@WebUser.getNo(),@WebUser.Name在@RDT发起.";
+				titleRole = "@WebUser.FK_DeptName-@WebUser.No,@WebUser.Name在@RDT发起.";
 			}
 		}
-
 
 		titleRole = titleRole.replace("@WebUser.No", emp.getUserID());
 		titleRole = titleRole.replace("@WebUser.Name", emp.getName());
 		titleRole = titleRole.replace("@WebUser.FK_DeptNameOfFull", WebUser.getDeptNameOfFull());
 		titleRole = titleRole.replace("@WebUser.FK_DeptName", emp.getDeptText());
 		titleRole = titleRole.replace("@WebUser.FK_Dept", emp.getDeptNo());
+		titleRole = titleRole.replace("@WebUser.DeptNo", emp.getDeptNo());
 		titleRole = titleRole.replace("@RDT", rdt);
 		if (titleRole.contains("@") == true)
 		{
@@ -117,15 +163,19 @@ public class WorkFlowBuessRole
 		wk.SetValByKey("Title", titleRole);
 		return titleRole;
 	}
-	/** 
+	/**
 	 生成标题
-	 
+
 	 @param wk
-	 @return 
+	 @return
 	*/
 	public static String GenerTitle(Flow fl, Work wk) throws Exception {
-		Object tempVar = fl.getTitleRole();
-		String titleRole = tempVar instanceof String ? (String)tempVar : null;
+		String titleRole = fl.getTitleRole();
+		// 判斷是否存在@AtPara需要替換
+		if (titleRole.contains("@AtPara"))
+		{
+			titleRole = processAtPara(titleRole, wk.getOID());
+		}
 		if (DataType.IsNullOrEmpty(titleRole))
 		{
 			// 为了保持与ccflow4.5的兼容,从开始节点属性里获取.
@@ -142,13 +192,13 @@ public class WorkFlowBuessRole
 
 			if (DataType.IsNullOrEmpty(titleRole) || titleRole.contains("@") == false)
 			{
-				titleRole = "@WebUser.FK_DeptName-@WebUser.getNo(),@WebUser.Name在@RDT发起.";
+				titleRole = "@WebUser.FK_DeptName-@WebUser.No,@WebUser.Name在@RDT发起.";
 			}
 		}
 
 		if (Objects.equals(titleRole, "@OutPara") || DataType.IsNullOrEmpty(titleRole) == true)
 		{
-			titleRole = "@WebUser.FK_DeptName-@WebUser.getNo(),@WebUser.Name在@RDT发起.";
+			titleRole = "@WebUser.FK_DeptName-@WebUser.No,@WebUser.Name在@RDT发起.";
 		}
 
 		titleRole = titleRole.replace("@WebUser.No", WebUser.getNo());
@@ -157,7 +207,9 @@ public class WorkFlowBuessRole
 
 		titleRole = titleRole.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
 		titleRole = titleRole.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
+		titleRole = titleRole.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 		titleRole = titleRole.replace("@RDT", DataType.getCurrentDateTime());
+		titleRole = titleRole.replace("@FlowName", fl.getName());
 
 
 		if (titleRole.contains("@"))
@@ -175,16 +227,7 @@ public class WorkFlowBuessRole
 				{
 					continue;
 				}
-
-				String temp = wk.GetValStrByKey(attr.getKey());
-				if (DataType.IsNullOrEmpty(temp))
-				{
-
-///#warning 为什么，加这个代码？牺牲了很多效率，我注销了. by zhoupeng 2016.8.15
-					//  wk.DirectUpdate();
-					// wk.RetrieveFromDBSources();
-				}
-				titleRole = titleRole.replace("@" + attr.getKey(), temp);
+				titleRole = titleRole.replace("@" + attr.getKey(), wk.GetValStrByKey(attr.getKey()));
 			}
 
 			//在考虑其它的字段替换.
@@ -202,6 +245,32 @@ public class WorkFlowBuessRole
 				if (attr.getMyDataType() == DataType.AppString && attr.getUIContralType() == UIContralType.DDL && attr.getMyFieldType() == FieldType.Normal)
 				{
 					titleRole = titleRole.replace("@" + attr.getKey(), wk.GetValStrByKey(attr.getKey() + "T"));
+					titleRole = titleRole.replace("@" + attr.getKey(), wk.GetValStrByKey(attr.getKey()));
+				}
+				//复选框
+				if (attr.getMyFieldType() == FieldType.Enum && titleRole.contains("Checkboxs"))
+				{
+					String content = wk.GetValStrByKey(attr.getKey());
+					if (DataType.IsNullOrEmpty(attr.getUIBindKey()) == true)
+					{
+						titleRole = titleRole.replace("@" + attr.getKey() + "Checkboxs", content);
+						continue;
+					}
+					SysEnums enums = new SysEnums(attr.getUIBindKey());
+					String str = "";
+					for (SysEnum en : enums.ToJavaList())
+					{
+						if ((content + ",").contains(en.getIntKey() + ",") == true)
+						{
+							str += en.getLab() + ",";
+						}
+					}
+					titleRole = titleRole.replace("@" + attr.getKey() + "Checkboxs", str);
+
+				}
+				if (attr.getMyFieldType() == FieldType.Enum || attr.getMyFieldType() == FieldType.PKEnum)
+				{
+					titleRole = titleRole.replace("@" + attr.getKey(), wk.GetValStrByKey(attr.getKey() + "Text"));
 					titleRole = titleRole.replace("@" + attr.getKey(), wk.GetValStrByKey(attr.getKey()));
 				}
 				else
@@ -223,16 +292,20 @@ public class WorkFlowBuessRole
 
 		return titleRole;
 	}
-	/** 
+	/**
 	 生成标题
-	 
+
 	 @param fl
 	 @param wk
-	 @return 
+	 @return
 	*/
 	public static String GenerTitle(Flow fl, GERpt wk) throws Exception {
-		Object tempVar = fl.getTitleRole();
-		String titleRole = tempVar instanceof String ? (String)tempVar : null;
+		String titleRole = fl.getTitleRole();
+		// 判斷是否存在@AtPara需要替換
+		if (titleRole.contains("@AtPara"))
+		{
+			titleRole = processAtPara(titleRole, wk.getOID());
+		}
 		if (DataType.IsNullOrEmpty(titleRole))
 		{
 			// 为了保持与ccflow4.5的兼容,从开始节点属性里获取.
@@ -249,13 +322,13 @@ public class WorkFlowBuessRole
 
 			if (DataType.IsNullOrEmpty(titleRole) || titleRole.contains("@") == false)
 			{
-				titleRole = "@WebUser.FK_DeptName-@WebUser.getNo(),@WebUser.Name在@RDT发起.";
+				titleRole = "@WebUser.FK_DeptName-@WebUser.No,@WebUser.Name在@RDT发起.";
 			}
 		}
 
 		if (Objects.equals(titleRole, "@OutPara") || DataType.IsNullOrEmpty(titleRole) == true)
 		{
-			titleRole = "@WebUser.FK_DeptName-@WebUser.getNo(),@WebUser.Name在@RDT发起.";
+			titleRole = "@WebUser.FK_DeptName-@WebUser.No,@WebUser.Name在@RDT发起.";
 		}
 
 
@@ -264,6 +337,7 @@ public class WorkFlowBuessRole
 		titleRole = titleRole.replace("@WebUser.FK_DeptNameOfFull", WebUser.getDeptNameOfFull());
 		titleRole = titleRole.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
 		titleRole = titleRole.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
+		titleRole = titleRole.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 		titleRole = titleRole.replace("@RDT", wk.getFlowStartRDT());
 		if (titleRole.contains("@"))
 		{
@@ -325,9 +399,9 @@ public class WorkFlowBuessRole
 		wk.SetValByKey("Title", titleRole);
 		return titleRole;
 	}
-	/** 
+	/**
 	 如果从节点表单上没有替换下来，就考虑独立表单的替换.
-	 
+
 	 @param fl 流程
 	 @param workid 工作ID
 	 @return 返回生成的标题
@@ -339,7 +413,7 @@ public class WorkFlowBuessRole
 			GEEntity en = null;
 			try
 			{
-				en = new GEEntity(item.getFKFrm());
+				en = new GEEntity(item.getFrmID());
 				en.setPKVal(workid);
 				if (en.RetrieveFromDBSources() == 0)
 				{
@@ -404,14 +478,14 @@ public class WorkFlowBuessRole
 
 
 		///#region 产生单据编号
-	/** 
+	/**
 	 产生单据编号
-	 
+
 	 @param billNo
 	 @param workid
 	 @param en
 	 @param flowPTable
-	 @return 
+	 @return
 	*/
 	public static String GenerBillNo(String billNo, long workid, Entity en, String flowPTable) throws Exception {
 		if (DataType.IsNullOrEmpty(billNo))
@@ -589,7 +663,7 @@ public class WorkFlowBuessRole
 	}
 	/**
 	 找到下一个节点的接受人员
-	 
+
 	 @param fl 流程
 	 @param currNode 当前节点
 	 @param toNode 到达节点
@@ -649,6 +723,7 @@ public class WorkFlowBuessRole
 			//特殊的变量.
 			sql = sql.replace("@FK_Node", String.valueOf(toNode.getNodeID()));
 			sql = sql.replace("@NodeID", String.valueOf(toNode.getNodeID()));
+			sql = sql.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 
 			sql = bp.wf.Glo.DealExp(sql, enParas, null);
 
@@ -765,7 +840,7 @@ public class WorkFlowBuessRole
 					{
 						if (currNode.getCondModel() != DirCondModel.ByPopSelect)
 						{
-							// 2020.08.17 这里注释掉了， 有可能是到达的节点是，按照弹出窗体计算的. 
+							// 2020.08.17 这里注释掉了， 有可能是到达的节点是，按照弹出窗体计算的.
 							// 不做强制修改.
 							//currNode.getCondModel() = DirCondModel.SendButtonSileSelect;
 							//currNode.Update();
@@ -776,7 +851,7 @@ public class WorkFlowBuessRole
 					}
 					else
 					{
-						throw new RuntimeException("@流程设计错误，请重写FEE，然后为节点(" + toNode.getName() + ")设置接受人员，详细请参考cc流程设计手册。");
+						throw new RuntimeException("@流程设计错误，请重写FEE，然后为节点(" + toNode.getNo() + "," + 	toNode.getName() + ",接收人规则:"+ toNode.getHisDeliveryWay().toString() + "," + toNode.getHisDeliveryWayText() + ")设置接受人员，详细请参考cc流程设计手册。");
 					}
 				}
 
@@ -857,7 +932,7 @@ public class WorkFlowBuessRole
 					for (DataRow row : dt_ND.Rows)
 					{
 						DataRow dr = dt.NewRow();
-						dr.setValue(0, row.get(0).toString());
+						dr.setValue(0, row.getValue(0).toString());
 						dt.Rows.add(dr);
 					}
 					//此节点已找到数据则不向下找，继续下个节点
@@ -881,7 +956,7 @@ public class WorkFlowBuessRole
 					for (DataRow row : dt_ND.Rows)
 					{
 						DataRow dr = dt.NewRow();
-						dr.setValue(0, row.get(0).toString());
+						dr.setValue(0, row.getValue(0).toString());
 						dt.Rows.add(dr);
 					}
 				}
@@ -922,7 +997,7 @@ public class WorkFlowBuessRole
 						for (DataRow row : dt_PWork.Rows)
 						{
 							DataRow dr = dt.NewRow();
-							dr.setValue(0, row.get(0).toString());
+							dr.setValue(0, row.getValue(0).toString());
 							dt.Rows.add(dr);
 						}
 						//此节点已找到数据则不向下找，继续下个节点
@@ -954,7 +1029,7 @@ public class WorkFlowBuessRole
 						for (DataRow row : dt_PWork.Rows)
 						{
 							DataRow dr = dt.NewRow();
-							dr.setValue(0, row.get(0).toString());
+							dr.setValue(0, row.getValue(0).toString());
 							dt.Rows.add(dr);
 						}
 					}
@@ -987,7 +1062,7 @@ public class WorkFlowBuessRole
 				throw new RuntimeException("@您设置的接受人规则是按照表单指定的字段，决定下一步的接受人员，该字段{" + specEmpFields + "}已经删除或者丢失。");
 			}
 
-			//获取接受人并格式化接受人, 
+			//获取接受人并格式化接受人,
 			String emps = enParas.GetValStringByKey(specEmpFields);
 			emps = emps.replace(" ", "");
 			if (emps.contains(",") && emps.contains(";"))
@@ -1062,7 +1137,7 @@ public class WorkFlowBuessRole
 			}
 
 			String stas = "";
-			//获取接受人并格式化接受人, 
+			//获取接受人并格式化接受人,
 			String emps = enParas.GetValStringByKey(specEmpFields);
 			emps = emps.replace(" ", "");
 			if (emps.contains(",") && emps.contains(";"))

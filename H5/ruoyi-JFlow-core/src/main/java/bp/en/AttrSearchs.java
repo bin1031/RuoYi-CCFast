@@ -1,11 +1,12 @@
 package bp.en;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
-/** 
+/**
  查询属性s
 */
-public class AttrSearchs extends ArrayList<AttrSearch>
+public class AttrSearchs extends ArrayList<AttrSearch> implements Serializable
 {
 	private static final long serialVersionUID = 1L;
 

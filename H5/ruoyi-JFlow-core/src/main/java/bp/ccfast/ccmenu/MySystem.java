@@ -11,14 +11,14 @@ import bp.wf.*;
 
 import java.io.*;
 
-/** 
+/**
  系统
 */
 public class MySystem extends EntityNoName
 {
 
 		///#region 属性
-	/** 
+	/**
 	 打开方式
 	*/
 	public final String getOpenWay() throws Exception {
@@ -34,13 +34,13 @@ public class MySystem extends EntityNoName
 				return "";
 		}
 	}
-	/** 
+	/**
 	 路径
 	*/
 	public final String getWebPath() {
 		return this.GetValStringByKey("WebPath");
 	}
-	/** 
+	/**
 	 是否启用
 	*/
 	public final boolean getItIsEnable() {
@@ -49,7 +49,7 @@ public class MySystem extends EntityNoName
 	public final void setItIsEnable(boolean value)  {
 		this.SetValByKey(MySystemAttr.IsEnable, value);
 	}
-	/** 
+	/**
 	 顺序
 	*/
 	public final int getIdx() {
@@ -58,7 +58,7 @@ public class MySystem extends EntityNoName
 	public final void setIdx(int value)  {
 		this.SetValByKey(MySystemAttr.Idx, value);
 	}
-	/** 
+	/**
 	 Icon
 	*/
 	public final String getIcon()  {
@@ -82,6 +82,106 @@ public class MySystem extends EntityNoName
 		this.SetValByKey(MySystemAttr.RefMenuNo, value);
 	}
 
+	/**
+	 系统类型
+	 */
+	public final int getSystemType() {
+		return this.GetValIntByKey(MySystemAttr.SystemType);
+	}
+	public final void setSystemType(int value)  {
+		this.SetValByKey(MySystemAttr.SystemType, value);
+	}
+
+	/**
+	 尾部内容
+	 */
+	public final String getDocs() {
+		return this.GetValStringByKey(MySystemAttr.Docs);
+	}
+	public final void setDocs(String value)  {
+		this.SetValByKey(MySystemAttr.Docs, value);
+	}
+
+	/**
+	 待办
+	 */
+	public final int getTodolist_EmpWorks() {
+		return this.GetValIntByKey(MySystemAttr.Todolist_EmpWorks);
+	}
+	public final void setTodolist_EmpWorks(int value)  {
+		this.SetValByKey(MySystemAttr.Todolist_EmpWorks, value);
+	}
+
+	/**
+	 草稿
+	 */
+	public final int getTodolist_Draft() {
+		return this.GetValIntByKey(MySystemAttr.Todolist_Draft);
+	}
+	public final void setTodolist_Draft(int value)  {
+		this.SetValByKey(MySystemAttr.Todolist_Draft, value);
+	}
+
+	/**
+	 已完成
+	 */
+	public final int getTodolist_Complete() {
+		return this.GetValIntByKey(MySystemAttr.Todolist_Complete);
+	}
+	public final void setTodolist_Complete(int value)  {
+		this.SetValByKey(MySystemAttr.Todolist_Complete, value);
+	}
+
+	/**
+	 退回
+	 */
+	public final int getTodolist_ReturnNum() {
+		return this.GetValIntByKey(MySystemAttr.Todolist_ReturnNum);
+	}
+	public final void setTodolist_ReturnNum(int value)  {
+		this.SetValByKey(MySystemAttr.Todolist_ReturnNum, value);
+	}
+
+	/**
+	 抄送
+	 */
+	public final int getTodolist_CCWorks() {
+		return this.GetValIntByKey(MySystemAttr.Todolist_CCWorks);
+	}
+	public final void setTodolist_CCWorks(int value)  {
+		this.SetValByKey(MySystemAttr.Todolist_CCWorks, value);
+	}
+
+	/**
+	 * 逾期
+	 */
+	public final int getTodolist_OverWorkNum() {
+		return this.GetValIntByKey(MySystemAttr.Todolist_OverWorkNum);
+	}
+	public final void setTodolist_OverWorkNum(int value)  {
+		this.SetValByKey(MySystemAttr.Todolist_OverWorkNum, value);
+	}
+
+	/**
+	 未阅
+	 */
+	public final int getTodolist_UnRead() {
+		return this.GetValIntByKey(MySystemAttr.Todolist_UnRead);
+	}
+	public final void setTodolist_UnRead(int value)  {
+		this.SetValByKey(MySystemAttr.Todolist_UnRead, value);
+	}
+
+	/**
+	 挂起
+	 */
+	public final int getTodolist_HungupNum() {
+		return this.GetValIntByKey(MySystemAttr.Todolist_HungupNum);
+	}
+	public final void setTodolist_HungupNum(int value)  {
+		this.SetValByKey(MySystemAttr.Todolist_HungupNum, value);
+	}
+
 		///#endregion
 
 
@@ -99,15 +199,15 @@ public class MySystem extends EntityNoName
 
 
 		///#region 构造方法
-	/** 
+	/**
 	 系统
 	*/
 	public MySystem()
 	{
 	}
-	/** 
+	/**
 	 系统
-	 
+
 	 @param no
 	*/
 	public MySystem(String no) throws Exception
@@ -134,6 +234,21 @@ public class MySystem extends EntityNoName
 		map.AddTBString(MenuAttr.OrgNo, null, "组织编号", true, false, 0, 50, 20);
 		map.AddTBInt(MySystemAttr.Idx, 0, "顺序", true, false);
 
+		map.AddTBInt(MySystemAttr.SystemType, 0, "系统类型", true, false);
+		map.AddTBString(MySystemAttr.Docs, null, "尾部内容", true, false, 0, 50, 20);
+		map.AddTBInt(MySystemAttr.Todolist_EmpWorks, 0, "待办", true, false);
+		map.AddTBInt(MySystemAttr.Todolist_Draft, 0, "草稿", true, false);
+		map.AddTBInt(MySystemAttr.Todolist_Complete, 0, "已完成", true, false);
+		map.AddTBInt(MySystemAttr.Todolist_ReturnNum, 0, "退回", true, false);
+		map.AddTBInt(MySystemAttr.Todolist_CCWorks, 0, "抄送", true, false);
+		map.AddTBInt(MySystemAttr.Todolist_OverWorkNum, 0, "逾期", true, false);
+		map.AddTBInt(MySystemAttr.Todolist_UnRead, 0, "未阅", true, false);
+		map.AddTBInt(MySystemAttr.Todolist_HungupNum, 0, "挂起", true, false);
+		//@0=不共享@1=按照系统权限设置
+		map.AddTBInt("ShareOrgSln", 0, "组织共享方案", true, false);
+		map.AddTBString(MySystemAttr.FK_Stations, null, "角色ids", false, true, 0, 200, 30, true);
+		map.AddTBString("AtPara", null, "AtPara", false, true, 0, 200, 30, true);
+
 		RefMethod rm = new RefMethod();
 		rm.Title = "导出应用模板";
 		rm.ClassMethodName = this.toString() + ".DoExpAppModel";
@@ -146,10 +261,10 @@ public class MySystem extends EntityNoName
 
 		///#endregion
 
-	/** 
+	/**
 	 导出
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoExp() throws Exception {
 		String path = bp.difference.SystemConfig.getPathOfWebApp() + "CCFast/SystemTemplete/" + this.getName() + "/";
@@ -219,10 +334,10 @@ public class MySystem extends EntityNoName
 		ds.WriteXml(path + en.getUrlExt() + ".xml", XmlWriteMode.WriteSchema, ds);
 		return "";
 	}
-	/** 
+	/**
 	 导出字典.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Dict(Menu en, String path) throws Exception {
 		//获得表单的ID.
@@ -307,19 +422,19 @@ public class MySystem extends EntityNoName
 
 		return "实体导出成功";
 	}
-	/** 
+	/**
 	 导出应用模板
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoExpAppModel() {
 		return "../../GPM/PowerCenter.htm?CtrlObj=System&CtrlPKVal=" + this.getNo() + "&CtrlGroup=System";
 	}
 
-	/** 
+	/**
 	 业务处理.
-	 
-	 @return 
+
+	 @return
 	*/
 	@Override
 	protected boolean beforeInsert() throws Exception
@@ -362,7 +477,7 @@ public class MySystem extends EntityNoName
 
 
 		///#region 移动方法.
-	/** 
+	/**
 	 向上移动
 	*/
 	public final void DoUp() throws Exception {
@@ -375,7 +490,7 @@ public class MySystem extends EntityNoName
 			this.DoOrderUp(MySystemAttr.Idx);
 		}
 	}
-	/** 
+	/**
 	 向下移动
 	*/
 	public final void DoDown() throws Exception

@@ -7,17 +7,19 @@ import bp.tools.DateUtils;
 import bp.web.*;
 import bp.sys.*;
 import bp.wf.*;
+import bp.wf.Glo;
+
 import java.util.*;
 import java.time.*;
 
-/** 
+/**
  流程
 */
 public class FlowSheet extends EntityNoName
 {
 
 		///#region 属性.
-	/** 
+	/**
 	 流程事件实体
 	*/
 	public final String getFlowEventEntity()  {
@@ -26,7 +28,7 @@ public class FlowSheet extends EntityNoName
 	public final void setFlowEventEntity(String value){
 		this.SetValByKey(FlowAttr.FlowEventEntity, value);
 	}
-	/** 
+	/**
 	 流程标记
 	*/
 	public final String getFlowMark() throws Exception {
@@ -43,7 +45,7 @@ public class FlowSheet extends EntityNoName
 
 
 		///#region   前置导航
-	/** 
+	/**
 	 前置导航方式
 	*/
 	public final StartGuideWay getStartGuideWay() {
@@ -54,7 +56,7 @@ public class FlowSheet extends EntityNoName
 		this.SetValByKey(FlowAttr.StartGuideWay, value.getValue());
 	}
 
-	/** 
+	/**
 	 前置导航参数1
 	*/
 	public final String getStartGuidePara1() throws Exception {
@@ -65,7 +67,7 @@ public class FlowSheet extends EntityNoName
 		this.SetValByKey(FlowAttr.StartGuidePara1, value);
 	}
 
-	/** 
+	/**
 	 前置导航参数2
 	*/
 
@@ -77,7 +79,7 @@ public class FlowSheet extends EntityNoName
 		this.SetValByKey(FlowAttr.StartGuidePara2, value);
 	}
 
-	/** 
+	/**
 	 前置导航参数3
 	*/
 
@@ -89,7 +91,7 @@ public class FlowSheet extends EntityNoName
 	}
 
 
-	/** 
+	/**
 	 启动方式
 	*/
 	public final FlowRunWay getFlowRunWay() {
@@ -101,7 +103,7 @@ public class FlowSheet extends EntityNoName
 	}
 
 
-	/** 
+	/**
 	 运行内容
 	*/
 
@@ -113,7 +115,7 @@ public class FlowSheet extends EntityNoName
 	}
 
 
-	/** 
+	/**
 	 是否启用开始节点数据重置按钮
 	*/
 
@@ -124,7 +126,7 @@ public class FlowSheet extends EntityNoName
 		this.SetValByKey(FlowAttr.IsResetData, value);
 	}
 
-	/** 
+	/**
 	 是否自动装载上一笔数据
 	*/
 
@@ -138,7 +140,7 @@ public class FlowSheet extends EntityNoName
 		///#endregion
 
 
-	/** 
+	/**
 	 编号生成格式
 	*/
 	public final String getBillNoFormat()  {
@@ -152,7 +154,7 @@ public class FlowSheet extends EntityNoName
 
 
 		///#region 构造方法
-	/** 
+	/**
 	 UI界面上的访问控制
 	*/
 	@Override
@@ -165,22 +167,22 @@ public class FlowSheet extends EntityNoName
 		}
 		return uac;
 	}
-	/** 
+	/**
 	 流程
 	*/
 	public FlowSheet()
 	{
 	}
-	/** 
+	/**
 	 流程
-	 
+
 	 @param _No 编号
 	*/
 	public FlowSheet(String _No) throws Exception {
 		this.setNo(_No);
 			this.Retrieve();
 	}
-	/** 
+	/**
 	 重写基类方法
 	*/
 	@Override
@@ -228,6 +230,9 @@ public class FlowSheet extends EntityNoName
 		map.AddBoolean(FlowAttr.IsMD5, false, "是否是数据加密流程(MD5数据加密防篡改)", true, true, true);
 		map.SetHelperUrl(FlowAttr.IsMD5, "http://ccbpm.mydoc.io/?v=5404&t=17028");
 
+		map.AddBoolean(FlowAttr.IsWaterMark, false, "表单是否启用水印", true, true,true);
+		map.AddDDLSysEnum(FlowAttr.WaterMarkText,0, "'水印默认展示'", true, true, "WaterMarkText","@0=系统默认值@1=登录人员账号@2=登录人员名称@3=当前日期(yyyy年MM月dd日)@4=当前日期(yyyy年MM月dd日HH时mm分)@5=登录人员名称+当前日期(yyyy年MM月dd日)@6=登录人员名称+当前日期(yyyy年MM月dd日HH时mm分)");
+
 		map.AddBoolean(FlowAttr.IsFullSA, false, "是否自动计算未来的处理人？", true, true, true);
 		map.SetHelperUrl(FlowAttr.IsFullSA, "http://ccbpm.mydoc.io/?v=5404&t=17034");
 
@@ -236,7 +241,7 @@ public class FlowSheet extends EntityNoName
 		map.AddBoolean(FlowAttr.GuestFlowRole, false, "是否外部用户参与流程(非组织结构人员参与的流程)", true, true, false);
 		map.AddDDLSysEnum(FlowAttr.GuestFlowRole, GuestFlowRole.None.getValue(), "外部用户参与流程规则", true, true, "GuestFlowRole", "@0=不参与@1=开始节点参与@2=中间节点参与");
 
-		//批量发起 add 2013-12-27. 
+		//批量发起 add 2013-12-27.
 		map.AddBoolean(FlowAttr.IsBatchStart, false, "是否可以批量发起流程？(如果是就要设置发起的需要填写的字段,多个用逗号分开)", true, true, true);
 		map.AddTBString(FlowAttr.BatchStartFields, null, "发起字段s", true, false, 0, 500, 10, true);
 		map.SetHelperUrl(FlowAttr.IsBatchStart, "http://ccbpm.mydoc.io/?v=5404&t=17047");
@@ -266,10 +271,10 @@ public class FlowSheet extends EntityNoName
 
 
 		///#region  公共方法
-	/** 
+	/**
 	 事件
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoAction() {
 		return "../../Admin/AttrNode/Action.htm?NodeID=0&FK_Flow=" + this.getNo() + "&tk=" + (new Random()).nextDouble();
@@ -283,33 +288,35 @@ public class FlowSheet extends EntityNoName
 	public final String DoBindFlowSheet() {
 		return "../../Admin/Sln/BindFrms.htm?s=d34&ShowType=FlowFrms&FK_Node=0&FK_Flow=" + this.getNo() + "&ExtType=StartFlow&RefNo=" + DataType.getCurrentDateTime();
 	}
-	/** 
+	/**
 	 批量发起字段
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoBatchStartFields() {
 		return "../../Admin/AttrFlow/BatchStartFields.htm?s=d34&FK_Flow=" + this.getNo() + "&ExtType=StartFlow&RefNo=" + DataType.getCurrentDateTime();
 	}
-	/** 
+	/**
 	 执行流程数据表与业务表数据手工同步
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoBTableDTS() throws Exception {
 		Flow fl = new Flow(this.getNo());
 		return fl.DoBTableDTS();
 
 	}
-	/** 
+	public final String DoRebackFlowData(long workid, int backToNodeID, String note) throws Exception {
+		return DoRebackFlowData(workid, backToNodeID,note,"");
+	}
+	/**
 	 回滚已完成的流程数据到指定的节点，如果节点为0就恢复到最后一个完成的节点上去.
-	 
 	 @param workid 要恢复的workid
 	 @param backToNodeID 恢复到的节点编号，如果是0，标示回复到流程最后一个节点上去.
 	 @param note
-	 @return 
+	 @return
 	*/
-	public final String DoRebackFlowData(long workid, int backToNodeID, String note) throws Exception {
+	public final String DoRebackFlowData(long workid, int backToNodeID, String note,String empNo) throws Exception {
 		if (DataType.IsNullOrEmpty(note) == true)
 		{
 			return "请填写恢复已完成的流程原因.";
@@ -337,6 +344,30 @@ public class FlowSheet extends EntityNoName
 
 		// 最后一个节点.
 		Node endN = new Node(backToNodeID);
+		Date dtOfShould = new Date(); // LocalDateTime.MIN;
+		//增加天数. 考虑到了节假日.
+		if (endN.getHisCHWay() == CHWay.ByTime) {
+			//按天、小时考核
+			if (endN.GetParaInt("CHWayOfTimeRole", 0) == 0) {
+				//增加天数. 考虑到了节假日.
+				//判断是修改了节点期限的天数
+				int timeLimit = endN.getTimeLimit();
+				dtOfShould = Glo.AddDayHoursSpan(new Date(), timeLimit, endN.getTimeLimitHH(), endN.getTimeLimitMM(), endN.getTWay());
+			}
+			//按照节点字段设置
+			if (endN.GetParaInt("CHWayOfTimeRole", 0) == 1) {
+				//获取设置的字段、
+				String keyOfEn = endN.GetParaString("CHWayOfTimeRoleField");
+				if (DataType.IsNullOrEmpty(keyOfEn) == true) {
+					endN.setHisCHWay(CHWay.None);
+				} else {
+					dtOfShould = DataType.ParseSysDateTime2DateTime(rpt.GetValByKey(keyOfEn).toString());
+				}
+			}
+		}
+
+		// 应完成日期.
+		String sdt = endN.getHisCHWay() == CHWay.None ? "无" : DataType.SysDateTimeFormat(dtOfShould);
 		GenerWorkFlow gwf = null;
 		try
 		{
@@ -349,7 +380,7 @@ public class FlowSheet extends EntityNoName
 				return "err@丢失了 GenerWorkFlow 数据,无法回滚.";
 			}
 
-			if (gwf.getWFState() != WFState.Complete)
+			if (gwf.getIsOver()==false)
 			{
 				return "err@仅仅能对已经完成的流程才能回滚,当前流程走到了[" + gwf.getNodeName() + "]工作人员[" + gwf.getTodoEmps() + "].";
 			}
@@ -387,7 +418,7 @@ public class FlowSheet extends EntityNoName
 				///#endregion 创建流程引擎主表数据
 
 			String ndTrack = "ND" + Integer.parseInt(this.getNo()) + "Track";
-			String actionType = ActionType.Forward.getValue() + "," + ActionType.FlowOver.getValue() + "," + ActionType.ForwardFL.getValue() + "," + ActionType.ForwardHL.getValue();
+			String actionType = ActionType.Forward.getValue() + "," + ActionType.FlowOver.getValue() + "," + ActionType.ForwardFL.getValue() + "," + ActionType.ForwardHL.getValue()+","+ActionType.TeampUp.getValue()+","+ActionType.Skip.getValue();
 			String sql = "SELECT  * FROM " + ndTrack + " WHERE   ActionType IN (" + actionType + ")  and WorkID=" + workid + " ORDER BY RDT DESC, NDFrom ";
 			DataTable dt = DBAccess.RunSQLReturnTable(sql);
 			if (dt.Rows.size() == 0)
@@ -408,6 +439,7 @@ public class FlowSheet extends EntityNoName
 				String ndFromT = dr.getValue("NDFromT").toString();
 				String EmpFrom = dr.getValue(TrackAttr.EmpFrom).toString();
 				String EmpFromT = dr.getValue(TrackAttr.EmpFromT).toString();
+				String nodeData = dr.getValue(TrackAttr.NodeData).toString();
 
 				// 增加上 工作人员的信息.
 				GenerWorkerList gwl = new GenerWorkerList();
@@ -416,10 +448,23 @@ public class FlowSheet extends EntityNoName
 
 				gwl.setNodeID(ndFrom);
 				gwl.setNodeName(ndFromT);
-				gwl.setItIsPass(true);
+				if (gwf.getNodeID() == backToNodeID){
+					gwl.setItIsPass(false);
+					gwl.setSDT(sdt);
+					gwl.setRDT(DataType.getCurrentDateTimess());
+				}
+				else {
+					gwl.setItIsPass(true);
+					gwl.setSDT(dr.getValue("RDT").toString());
+				}
+
 				if (gwl.getNodeID() == backToNodeID)
 				{
-					gwl.setItIsPass(false);
+					if(DataType.IsNullOrEmpty(empNo) == false){
+						if(EmpFrom.equals(empNo))
+							gwl.setItIsPass(false);
+					}else
+						gwl.setItIsPass(false);
 					currWl = gwl;
 				}
 
@@ -431,19 +476,31 @@ public class FlowSheet extends EntityNoName
 				}
 
 				Emp emp = new Emp(gwl.getEmpNo());
-				gwl.setDeptNo(emp.getDeptNo());
-				gwl.setDeptName(emp.getDeptText());
-
+				String deptNo = emp.getDeptNo();
+				String deptName = emp.getDeptText();
+				if(DataType.IsNullOrEmpty(nodeData) == false){
+					AtPara atPara = new AtPara(nodeData);
+					deptNo = atPara.GetValStrByKey("DeptNo");
+					if(DataType.IsNullOrEmpty(deptNo))
+						deptNo = emp.getDeptNo();
+					deptName = atPara.GetValStrByKey("DeptName");
+					if(DataType.IsNullOrEmpty(deptName))
+						deptName = emp.getDeptNo();
+				}
+				gwl.setDeptNo(deptNo);
+				gwl.setDeptName(deptName);
 
 				todoEmps += emp.getUserID() + "," + emp.getName() + ";";
 				num++;
 
-				gwl.setSDT(dr.getValue("RDT").toString());
+				//gwl.setSDT(dr.getValue("RDT").toString());
 				gwl.setDTOfWarning(gwf.getSDTOfNode());
-				//gwl.WarningHour = nd.WarningHour;
 				gwl.setItIsEnable(true);
 				gwl.setWhoExeIt(nd.getWhoExeIt());
 				gwl.Insert();
+
+				if (gwl.getNodeID() == backToNodeID)
+					break;
 			}
 
 			//设置当前处理人员.
@@ -472,14 +529,15 @@ public class FlowSheet extends EntityNoName
 			//gwf.Delete();
 			GenerWorkerList wl = new GenerWorkerList();
 			wl.Delete(GenerWorkerListAttr.WorkID, workid);
-
+			gwf.setWFState(WFState.CompleteEnd);
+			gwf.Update();
 			String sqls = "";
-			sqls += "@UPDATE " + fl.getPTable() + " SET WFState=" + WFState.Complete.getValue() + " WHERE OID=" + workid;
+			sqls += "@UPDATE " + fl.getPTable() + " SET WFState=" + WFState.CompleteEnd.getValue() + " WHERE OID=" + workid;
 			DBAccess.RunSQLs(sqls);
-			return "<font color=red>会滚期间出现错误</font><hr>" + ex.getMessage();
+			return "<font color=red>回滚期间出现错误</font><hr>" + ex.getMessage();
 		}
 	}
-	/** 
+	/**
 	 重新产生标题，根据新的规则.
 	*/
 	public final String DoGenerFlowEmps() throws Exception {
@@ -558,7 +616,7 @@ public class FlowSheet extends EntityNoName
 		return "全部生成成功,影响数据(" + wks.size() + ")条";
 	}
 
-	/** 
+	/**
 	 重新产生标题，根据新的规则.
 	*/
 	public final String DoGenerTitle() throws Exception {
@@ -610,20 +668,20 @@ public class FlowSheet extends EntityNoName
 
 		return "全部生成成功,影响数据(" + wks.size() + ")条";
 	}
-	/** 
+	/**
 	 流程监控
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoDataManger() throws Exception {
 		//PubClass.WinOpen(Glo.CCFlowAppPath + "WF/Rpt/OneFlow.htm?FK_Flow=" + this.getNo() + "&ExtType=StartFlow&RefNo=", 700, 500);
 		return "../../Comm/Search.htm?s=d34&EnsName=BP.WF.Data.GenerWorkFlowViews&FK_Flow=" + this.getNo() + "&ExtType=StartFlow&RefNo=";
 	}
 
-	/** 
+	/**
 	 定义报表
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoAutoStartIt() throws Exception {
 		Flow fl = new Flow();
@@ -631,12 +689,12 @@ public class FlowSheet extends EntityNoName
 		fl.RetrieveFromDBSources();
 		return fl.DoAutoStartIt();
 	}
-	/** 
+	/**
 	 删除流程
-	 
+
 	 @param workid
 	 @param note
-	 @return 
+	 @return
 	*/
 	public final String DoDelDataOne(int workid, String note)
 	{
@@ -652,18 +710,18 @@ public class FlowSheet extends EntityNoName
 	}
 
 
-	/** 
+	/**
 	 执行运行
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoRunIt() {
 		return "../../Admin/TestFlow.htm?FK_Flow=" + this.getNo() + "&Lang=CH";
 	}
-	/** 
+	/**
 	 执行检查
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoCheck() throws Exception {
 		//Flow fl = new Flow();
@@ -675,10 +733,10 @@ public class FlowSheet extends EntityNoName
 		//return fl.DoCheck();
 	}
 
-	/** 
+	/**
 	 删除数据.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoDelData() throws Exception {
 		Flow fl = new Flow();

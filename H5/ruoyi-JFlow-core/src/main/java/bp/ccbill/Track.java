@@ -176,22 +176,22 @@ public class Track extends EntityMyPK {
     /**
      * 流程编号
      */
-    public final String getFlowNo() throws Exception {
+    public final String getFuncNo() throws Exception {
         return this.GetValStringByKey(TrackAttr.FlowNo);
     }
 
-    public final void setFlowNo(String value) throws Exception {
+    public final void setFuncNo(String value) throws Exception {
         this.SetValByKey(TrackAttr.FlowNo, value);
     }
 
     /**
      * 流程名称
      */
-    public final String getFlowName() throws Exception {
+    public final String getFuncName() throws Exception {
         return this.GetValStringByKey(TrackAttr.FlowName);
     }
 
-    public final void setFlowName(String value) throws Exception {
+    public final void setFuncName(String value) throws Exception {
         this.SetValByKey(TrackAttr.FlowName, value);
     }
 

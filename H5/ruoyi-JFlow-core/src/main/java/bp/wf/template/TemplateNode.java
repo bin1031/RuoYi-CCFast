@@ -1,25 +1,26 @@
 package bp.wf.template;
 
+import bp.difference.SystemConfig;
 import bp.en.*; import bp.en.Map;
 import bp.wf.template.sflow.*;
 import bp.wf.*;
 
 import java.math.BigDecimal;
 
-/** 
- 这里存放每个节点的信息.	 
+/**
+ 这里存放每个节点的信息.
 */
 public class TemplateNode extends Entity
 {
 
 		///#region 构造函数
-	/** 
+	/**
 	 节点
 	*/
 	public TemplateNode()
 	{
 	}
-	/** 
+	/**
 	 重写基类方法
 	*/
 	@Override
@@ -36,11 +37,14 @@ public class TemplateNode extends Entity
 			///#region 基本属性.
 		map.AddTBIntPK(NodeAttr.NodeID, 0, "节点ID", true, true);
 		map.AddTBString(NodeAttr.Name, null, "名称", true, false, 0, 150, 10);
+
 		map.AddTBString(NodeAttr.Tip, null, "操作提示", true, true, 0, 100, 10, false);
 		map.AddTBInt(NodeAttr.Step, NodeWorkType.Work.getValue(), "流程步骤", true, false);
 		map.AddTBString(NodeAttr.Icon, null, "节点ICON图片路径", true, false, 0, 70, 10);
 		map.AddTBInt(NodeAttr.NodeWorkType, 0, "节点类型", false, false);
 		map.AddTBString(NodeAttr.FK_Flow, null, "FK_Flow", false, false, 0, 3, 10);
+		map.AddTBString(NodeAttr.FlowName, null, "流程名", false, true, 0, 200, 10);
+
 		map.AddTBInt(NodeAttr.IsGuestNode, 0, "是否是客户执行节点", false, false);
 		map.AddTBString(NodeAttr.FlowName, null, "流程名", false, true, 0, 200, 10);
 
@@ -60,6 +64,7 @@ public class TemplateNode extends Entity
 		map.AddTBInt("FWCAth", 0, "审核附件是否启用", false, false);
 		map.AddTBString(NodeWorkCheckAttr.CheckField, null, "签批字段", true, false, 0, 50, 10, false);
 		map.AddTBString(NodeWorkCheckAttr.FWCDefInfo, null, "默认意见", true, false, 0, 50, 10);
+
 
 			///#endregion 审核组件.
 
@@ -149,6 +154,7 @@ public class TemplateNode extends Entity
 		map.AddTBInt(NodeAttr.IsBackResetAccepter, 0, "原路返回后是否自动计算接收人", true, true);
 		map.AddTBInt(BtnAttr.ThreadIsCanDel, 0, "是否可以删除子线程(当前节点已经发送出去的线程，并且当前节点是分流，或者分合流有效，在子线程退回后的操作)？", true, true);
 		map.AddTBInt(BtnAttr.ThreadIsCanAdd, 0, "是否可以增加子线程(当前节点已经发送出去的线程，并且当前节点是分流，或者分合流有效)？", true, true);
+		map.AddBoolean(BtnAttr.ThreadIsCanShift, false, "是否可以移交子线程(当前节点已经发送出去的线程，并且当前节点是分流，或者分合流有效，在子线程退回后的操作)？", true, true, true);
 
 		map.AddTBInt(NodeAttr.IsKillEtcThread, 0, "是否允许删除所有的子线程(对于子线程向分流节点退回有效)", true, true);
 
@@ -169,7 +175,7 @@ public class TemplateNode extends Entity
 		map.AddTBInt(NodeAttr.AutoJumpRole0, 0, "处理人就是提交人0", false, false);
 		map.AddTBInt(NodeAttr.AutoJumpRole1, 0, "处理人已经出现过1", false, false);
 		map.AddTBInt(NodeAttr.AutoJumpRole2, 0, "处理人与上一步相同2", false, false);
-
+		map.AddTBInt(NodeAttr.AutoJumpRole3, 0, "未来节点处理人已经出现过(只针对计算未来处理人的节点使用)", false, false);
 		map.AddTBString(NodeAttr.AutoJumpExp, null, "表达式", true, false, 0, 200, 10, true);
 		//@0=上一个节点发送时@1=当前节点工作打开时.
 		map.AddTBInt(NodeAttr.SkipTime, 0, "执行跳转事件", false, false);
@@ -190,6 +196,7 @@ public class TemplateNode extends Entity
 		//表单相关.
 		map.AddTBInt(NodeAttr.FormType, 1, "表单类型", false, false);
 		map.AddTBString(NodeAttr.FormUrl, "http://", "表单URL", true, false, 0, 300, 10);
+		map.AddTBString(NodeAttr.FormUrlMobile, "http://", "表单URL(移动端)", true, false, 0, 300, 10);
 		map.AddTBInt(NodeAttr.TurnToDeal, 0, "转向处理", false, false);
 		map.AddTBString(NodeAttr.TurnToDealDoc, null, "发送后提示信息", true, false, 0, 200, 10, true);
 		map.AddTBInt(NodeAttr.NodePosType, 0, "位置", false, false);
@@ -231,7 +238,29 @@ public class TemplateNode extends Entity
 		map.AddTBString(NodeAttr.NodeDepts, null, "绑定的部门", false, false, 0, 100, 100);
 		map.AddTBString(NodeAttr.NodeDeptsT, null, "绑定的部门t", false, false, 0, 200, 100);
 
-			///#endregion 兼容版本.
+		map.AddTBString(NodeAttr.ARDeptModel, null, "部门集合范围", false, false, 0, 200, 100);
+		map.AddTBString(NodeAttr.ARStaModel, null, "角色集合范围", false, false, 0, 200, 100);
+		map.AddTBInt(NodeAttr.ShenFenModel, 0, "身份规则", false, false);
+
+		///#endregion 兼容版本.
+		map.AddTBInt(NodeAttr.CutEnderEmp, 0, "去掉最后一个接受人", false, false);
+		map.AddTBString("AiLab", "Ai助理", "Ai助理", true, false, 0, 50, 10);
+		map.AddBoolean("AiAssistant", false, "是否启用", true, true);
+		if (SystemConfig.getCustomerNo() == "TianYu") {
+			map.AddTBString("CanCelLab", "作废", "作废按钮标签", true, false, 0, 50, 10);
+			map.AddBoolean("CanCelEnable", false, "是否启用", true, true);
+		}
+		map.AddTBString("TZWorkerLab", "调整未来处理人", "调整未来处理人", true, false, 0, 50, 10);
+		map.AddBoolean("TZWorkerEnable", false, "是否启用调整未来处理人?", true, true);
+
+		map.AddTBInt("TZWorkerRole", 0, "调整规则",false,true);
+		map.AddTBString("DownGovPDFLab", "下载公文正文(pdf)", "下载公文正文(pdf)", true, false, 0, 50, 10);
+		map.AddBoolean("DownGovPDFEnable", false, "是否启用", true, true);
+		map.AddTBString("FrmSummaryNames", null, "字段名称", false, false, 0, 50, 200);
+
+		map.AddTBInt(BtnAttr.TCEnable, 0, "TCEnable", true, false);
+		map.AddTBInt("GovDocSta", 0, "公文组件", false, true);
+		map.AddBoolean("WaitIframeMsg", false, "是否等待嵌入式表单消息", true, true, true);
 
 
 		map.AddTBAtParas(500);

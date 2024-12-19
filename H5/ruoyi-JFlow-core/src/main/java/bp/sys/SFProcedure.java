@@ -10,7 +10,7 @@ import net.sf.json.JSONObject;
 
 import java.util.*;
 
-/** 
+/**
  用户自定义表
 */
 public class SFProcedure extends EntityNoName
@@ -24,7 +24,7 @@ public class SFProcedure extends EntityNoName
 
 
 		///#region 数据源属性.
-	/** 
+	/**
 	 获得外部数据表
 	*/
 
@@ -103,6 +103,9 @@ public class SFProcedure extends EntityNoName
 			runObj = runObj.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
 		}
 
+		if (runObj.contains("@WebUser.DeptNo"))
+			runObj = runObj.replace("@WebUser.DeptNo", WebUser.getDeptNo());
+
 		if (runObj.contains("@") == true && ht != null)
 		{
 			for (Object key : ht.keySet())
@@ -174,7 +177,7 @@ public class SFProcedure extends EntityNoName
 		uac.Readonly();
 		return uac;
 	}
-	/** 
+	/**
 	 用户自定义表
 	*/
 	public SFProcedure()
@@ -184,7 +187,7 @@ public class SFProcedure extends EntityNoName
 		this.setNo(no);
 		this.Retrieve();
 	}
-	/** 
+	/**
 	 EnMap
 	*/
 	@Override
@@ -200,13 +203,22 @@ public class SFProcedure extends EntityNoName
 
 		map.AddDDLEntities(SFTableAttr.FK_SFDBSrc, "local", "数据源", new bp.sys.SFDBSrcs(), true);
 
-		map.AddTBString("ConnString", null, "ConnString", true, false, 0, 200, 150, true);
-		map.AddDDLSysEnum("IsPara", 0, "参数个数", true, true, "IsPara", "@0=无参数@1=有参数");
-
-		map.AddTBString("ExpDoc", null, "表达式内容", true, false, 0, 1000, 600, true);
-		map.AddTBString("ExpNote", null, "表达式说明", true, false, 0, 1000, 600, true);
 		map.AddDDLStringEnum("RequestMethod", "Get", "请求模式", "@Get=Get@POST=POST", true);
-		map.AddTBStringDoc("ColumnsRemark", "", "格式备注", true, false, true);
+
+		map.AddTBString("ConnString", null, "Host", true, false, 0, 200, 150, true);
+		map.AddTBStringDoc("SelectStatement", "", "表达式", true, false, true);
+
+		//map.AddDDLSysEnum("IsPara", 0, "参数个数", true, true, "IsPara", "@0=无参数@1=有参数");
+
+		map.AddTBString("PostDoc", null, "表达式内容", true, false, 0, 1000, 600, true);
+		map.AddTBString("ExpNote", null, "表达式说明", true, false, 0, 1000, 600, true);
+		map.AddTBStringDoc("ParamAlia", "", "参数别名", true, false, true);
+
+		map.AddGroupAttr("POST方式");
+		//map.AddDDLStringEnum("ParaModel", "", "参数方式", "@0=主表参数@1=主从表参数@2=其他格式", true, "", false);
+		map.AddTBString("TestParas", null, "测试用例", true, false, 0, 500, 600, true);
+		map.AddTBString("MsOfOK", null, "执行成功提示", true, false, 0, 500, 600, true);
+		map.AddTBString("MsOfErr", null, "执行失败提示", true, false, 0, 500, 600, true);
 
 		// 创建信息
 		map.AddGroupAttr("创建信息");
@@ -222,11 +234,28 @@ public class SFProcedure extends EntityNoName
 		return this.get_enMap();
 	}
 
-		///#endregion
+	public final String TS_WebApi_Test() throws Exception {
+		SFDBSrc mysrc = new SFDBSrc(this.getFKSFDBSrc());
+		String tsUrl = this.GetParaString("Test1");
+		String requestMethod = this.GetValStringByKey("RequestMethod");
+		if (requestMethod.toUpperCase().equals("GET") == true)
+		{
+			tsUrl = mysrc.getConnString() + tsUrl;
+			return bp.tools.HttpClientUtil.doGet(tsUrl);
+		}
+		if (tsUrl.startsWith("http") == false)
+			tsUrl = mysrc.getConnString() + tsUrl;
+		String paramData = this.GetParaString("Test2");
+		if (DataType.IsNullOrEmpty(paramData))
+			paramData = "";
+		paramData = paramData.replace("~~", "\"");
+		paramData = paramData.replace("~", "\"");
+		return bp.tools.HttpClientUtil.doPostJson(tsUrl,paramData);
+	}
 
-	/** 
+	/**
 	 执行SQL
-	 
+
 	 @param ht 参数
 	 @return 返回执行结果
 	*/
@@ -235,118 +264,70 @@ public class SFProcedure extends EntityNoName
 		try
 		{
 			sql = bp.difference.Glo.DealExp(sql, ht); //处理sql.
+			String remark = this.GetValStringByKey("ParamAlia");
+			if(sql.contains("@")==true && DataType.IsNullOrEmpty(remark)==false){
+				//别名的替换
+				AtPara atpara = new AtPara(remark);
+				for(String key : atpara.getHisHT().keySet())
+				{
+					String alias = atpara.GetValStrByKey(key);
+					String[] strs = alias.split(",");
+					for(String str: strs)
+					{
+						if (DataType.IsNullOrEmpty(str) == true)
+							continue;
+						sql = sql.replace("@" + key, ht.get(key).toString());
+					}
+				}
+			}
 
 			int num = src.RunSQL(sql);
 			if (num == 0)
 			{
-				return "执行失败:" + this.GetValStrByKey("MsgOfErr") + "，返回结果为0";
+				throw new RuntimeException( "执行失败:" + this.GetValStrByKey("MsgOfErr") + "，返回结果为0");
 			}
 			return "执行成功:" + this.GetValStrByKey("MsgOfOK") + "，返回结果为" + num;
 		}
 		catch (RuntimeException ex)
 		{
-			return "执行错误:" + this.GetValStrByKey("MsgOfErr") + "，请检查配置的SQL是否正确:[" + sql + "]";
+			throw new RuntimeException("执行错误:" + this.GetValStrByKey("MsgOfErr") + "，请检查配置的SQL是否正确:[" + sql + "]");
 		}
 	}
-	public final String Exec(String paras) throws Exception {
+	public final String Exec(Hashtable ht) throws Exception {
 		SFDBSrc src = new SFDBSrc();
 		src.setNo(this.getFKSFDBSrc());
 		src.RetrieveFromDBSources();
 
-		Hashtable ht = DataType.ParseParasToHT(paras);
 		if (src.getDBSrcType().equals("WebApi") == true)
 		{
-			return ExecWebApi(ht, src);
+			return ExecWebApi(ht);
 		}
 		return ExecSQL(ht, src);
 	}
 
-	public final String ExecWebApi(Hashtable ht, SFDBSrc src) throws Exception {
+	public final String ExecWebApi(Hashtable ht) throws Exception {
 		try
 		{
-			String postData = SFTable.Data_WebApi(ht, this.GetValStringByKey("RequestMethod"), this.getFKSFDBSrc(), this.getSelectStatement());
-			return "" + this.GetValByKey("MsgOfOK") + " -:" + postData;
+			String postData = bp.en.OverrideFile.Data_WebApi(ht, this.GetValStringByKey("RequestMethod"), this.getFKSFDBSrc(), this.getSelectStatement(), this.GetValStringByKey("PostDoc"), this.GetValStringByKey("ParamAlia"));
+			//数据序列化
+			JSONObject jsonData = JSONObject.fromObject(postData);
+			//code=200，表示请求成功，否则失败
+			String msg = jsonData.get("msg") != null ? jsonData.get("msg").toString() : "";
+			if (!jsonData.get("code").toString().equals("200"))
+			{
+				throw new RuntimeException( msg);
+			}
+			return msg;
 		}
 		catch (RuntimeException ex)
 		{
 			return "err@[" + this.GetValByKey("MsgOfErr") + "]:失败信息" + ex.getMessage();
 		}
-
-		//// 需要替换的参数
-		//String fieldNo = this.GetValStringByKey("FieldNo");
-		//if (DataType.IsNullOrEmpty(fieldNo))
-		//    fieldNo = "No";
-
-		//String fieldName = this.GetValStringByKey("FieldName");
-		//if (DataType.IsNullOrEmpty(fieldName))
-		//    fieldName = "Name";
-
-		//String fieldParentNo = this.GetValStringByKey("FieldParentNo");
-		//if (DataType.IsNullOrEmpty(fieldParentNo))
-		//    fieldParentNo = "ParentNo";
-
-		//// 根节点
-		//String jsonNode = this.GetValStringByKey("JsonNode");
-
-		//JToken jToken = JToken.Parse(postData);
-		//// 如果是JSON数组
-		//if (jToken.Type == JTokenType.Array)
-		//{
-		//    // 新的对象，用来删除原对象无用字段
-		//    JArray newJsonArr = new JArray();
-		//    JArray arr = (JArray)jToken;
-		//    JObject firstItem = (JObject)arr[0];
-		//    checkJsonField(firstItem, fieldNo, fieldName, fieldParentNo);
-		//    foreach (JObject obj in arr)
-		//    {
-		//        newJsonArr.Add(getJSONByTargetName(obj, fieldNo, fieldName, fieldParentNo));
-		//    }
-		//    return BP.Tools.Json.ConvertToDataTable(newJsonArr);
-		//}
-		//// 如果是JSON对象
-		//if (jToken.Type == JTokenType.Object)
-		//{
-		//    JObject jsonItem = (JObject)jToken;
-		//    // 判断是不是有根节点
-		//    // 如果有
-		//    if (!DataType.IsNullOrEmpty(jsonNode) && jsonItem.containsKey(jsonNode))
-		//    {
-		//        // 新的对象，用来删除原对象无用字段
-		//        JArray newJsonArr = new JArray();
-		//        JToken jToken1 = jsonItem[jsonNode];
-		//        // 判断当前是不是数组或者
-		//        if (jToken1.Type == JTokenType.Array)
-		//        {
-		//            JObject firstItem = (JObject)jToken1[0];
-		//            checkJsonField(firstItem, fieldNo, fieldName, fieldParentNo);
-		//            foreach (JObject obj in jToken1)
-		//            {
-		//                newJsonArr.Add(getJSONByTargetName(obj, fieldNo, fieldName, fieldParentNo));
-		//            }
-		//            return BP.Tools.Json.ToDataTable(newJsonArr.ToString());
-		//        }
-		//        if (jToken1.Type == JTokenType.Object)
-		//        {
-		//            JObject targetObj = (JObject)jToken;
-		//            checkJsonField(targetObj, fieldNo, fieldName, fieldParentNo);
-		//            JObject itemOfRootNode = getJSONByTargetName(targetObj, fieldNo, fieldName, fieldParentNo);
-		//            return BP.Tools.Json.ToDataTable(itemOfRootNode.ToString());
-		//        }
-		//        throw new Exception("指定的RootNode下不是JSON数组 或 JSON对象");
-
-		//    }
-		//    // 如果没有配置rootNode，检查他本身有没有所需属性
-		//    JObject currObj = (JObject)jToken;
-		//    checkJsonField(currObj, fieldNo, fieldName, fieldParentNo);
-		//    JObject itemOfResponse = getJSONByTargetName(currObj, fieldNo, fieldName, fieldParentNo);
-		//    return BP.Tools.Json.ToDataTable(itemOfResponse.ToString());
-		//}
-		//throw new Exception("Web_API 没有正确返回JSON字符串");
 	}
-	/** 
+	/**
 	 检查是否有依赖的引用？
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String IsCanDelete() throws Exception {
 		MapAttrs mattrs = new MapAttrs();

@@ -31,22 +31,27 @@ public class DBAccess {
 		String sql = "";
 
 		//是否存在该列?
-		if (DBAccess.IsExitsTableCol(table, colName) == false)
-		{
+		if (DBAccess.IsExitsTableCol(table, colName) == false || DBAccess.IsView(table) == true)
 			return;
-		}
 
 		switch (SystemConfig.getAppCenterDBType())
 		{
 			case MySQL:
 			case KingBaseR3:
 			case KingBaseR6:
+			case PostgreSQL:
+			case UX:
+			case HGDB:
+			case GBASE8CByMySQL:
+			case GBASE8A:
 				if (defaultVal.getClass() == Integer.class || defaultVal.getClass() == Float.class || defaultVal.getClass() == BigDecimal.class)
 					sql = "ALTER TABLE " + table + " ALTER COLUMN " + colName + " SET DEFAULT " + defaultVal.toString();
 				else
 					sql = "ALTER TABLE " + table + " ALTER COLUMN " + colName + " SET DEFAULT '" + defaultVal.toString() + "'";
 				break;
 			case Oracle:
+			case DM:
+			case GBASE8CByOracle:
 				if (defaultVal.getClass() == Integer.class || defaultVal.getClass() == Float.class || defaultVal.getClass() == BigDecimal.class)
 					sql = "ALTER TABLE " + table + " MODIFY " + colName + " DEFAULT " + defaultVal.toString();
                 else
@@ -81,8 +86,8 @@ public class DBAccess {
 		//设置默认值.
 		bp.da.DBAccess.RunSQL(sql);
 	}
-	
-	/** 
+
+	/**
 	 获得数据表字段描述的SQL
 	*/
 	public static String SQLOfTableFieldDesc(String table)
@@ -95,11 +100,12 @@ public class DBAccess {
 		if (SystemConfig.getAppCenterDBType() == DBType.Oracle
 				|| SystemConfig.getAppCenterDBType() == DBType.KingBaseR3
 				|| SystemConfig.getAppCenterDBType() == DBType.KingBaseR6
-				|| SystemConfig.getAppCenterDBType() == DBType.DM)
+				|| SystemConfig.getAppCenterDBType() == DBType.DM
+				|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
 		}
 
-		if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
+		if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 		{
 
 		}
@@ -110,9 +116,9 @@ public class DBAccess {
 		}
 		throw new RuntimeException("@没有涉及到的数据库类型");
 	}
-	/** 
+	/**
 	 删除指定字段的约束
-	 
+
 	 param table 表名
 	 param colName 列名
 	 @return 返回删除约束的个数
@@ -139,11 +145,11 @@ public class DBAccess {
 
 		return 0;
 	}
-	/** 
+	/**
 	 获得约束
-	 
+
 	 param table
-	 @return 
+	 @return
 	*/
 	public static String SQLOfTableFieldYueShu(String table)
 	{
@@ -152,15 +158,16 @@ public class DBAccess {
 			return "SELECT b.name, a.name FName from sysobjects b join syscolumns a on b.id = a.cdefault where a.id = object_id('" + table + "') ";
 		}
 
-		if (SystemConfig.getAppCenterDBType() == DBType.Oracle 
+		if (SystemConfig.getAppCenterDBType() == DBType.Oracle
 				|| SystemConfig.getAppCenterDBType() == DBType.DM
 				|| SystemConfig.getAppCenterDBType() == DBType.KingBaseR3
-				|| SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+				|| SystemConfig.getAppCenterDBType() == DBType.KingBaseR6
+				|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
 
 		}
 
-		if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
+		if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 		{
 
 		}
@@ -174,7 +181,7 @@ public class DBAccess {
 	}
 
 
-	
+
 	 /// <summary>
     /// 是否大小写敏感
     /// </summary>
@@ -182,11 +189,11 @@ public class DBAccess {
     {
     	if (DBAccess.IsExitsObject("TEST") == true)
             DBAccess.RunSQL("DROP TABLE TEST ");
-        
-   	 
+
+
    		if (DBAccess.IsExitsObject("test") == true)
             DBAccess.RunSQL("DROP TABLE test ");
-        
+
             String mysql = "CREATE TABLE TEST(OID int NOT NULL )";
             DBAccess.RunSQL(mysql);
             if (DBAccess.IsExitsObject("test") == false)
@@ -202,12 +209,12 @@ public class DBAccess {
 
             return false;
 
-        
+
     }
-	
+
 	public static void SaveBytesToDB(byte[] bytes, String tableName, String tablePK, String pkVal,
 			String saveToFileField) throws Exception {
-		 
+
 		// 更新文件数据到库
 		ResultSet rs = null;
 		Connection conn = null;
@@ -222,13 +229,16 @@ public class DBAccess {
 				pstmt = conn.prepareStatement(sql);
 			} else if (SystemConfig.getAppCenterDBType() == DBType.Oracle
 					|| SystemConfig.getAppCenterDBType() == DBType.KingBaseR3
-					|| SystemConfig.getAppCenterDBType() == DBType.KingBaseR6) {
+					|| SystemConfig.getAppCenterDBType() == DBType.KingBaseR6
+					|| SystemConfig.getAppCenterDBType() == DBType.DM
+					|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle
+			) {
 				conn = DBAccess.getGetAppCenterDBConn_Oracle();
 				pstmt = conn.prepareStatement(sql);
-			} else if (SystemConfig.getAppCenterDBType() == DBType.MySQL) {
+			} else if (SystemConfig.getAppCenterDBType() == DBType.MySQL  || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A) {
 				conn = DBAccess.getGetAppCenterDBConn_MySQL();
 				pstmt = conn.prepareStatement(sql);
-			} else if (SystemConfig.getAppCenterDBType() == DBType.PostgreSQL) {
+			} else if (SystemConfig.getAppCenterDBType() == DBType.PostgreSQL ||SystemConfig.getAppCenterDBType() == DBType.HGDB) {
 				conn = DBAccess.getGetAppCenterDBConn_PSQL();
 				pstmt = conn.prepareStatement(sql);
 			}
@@ -236,8 +246,10 @@ public class DBAccess {
 			// 数据库字段类型不一致增加判断
 
 			pstmt.setBytes(1, bytes);
-
-			pstmt.setString(2, pkVal);
+			if(DataType.IsNumStr(pkVal))
+				pstmt.setInt(2, Integer.parseInt(pkVal));
+			else
+				pstmt.setString(2, pkVal);
 			pstmt.execute();
 		} catch (Exception ex) {
 			if (SystemConfig.getAppCenterDBType().getValue() == DBType.MSSQL.getValue()){
@@ -250,7 +262,7 @@ public class DBAccess {
 					return;
 				}
 			}
-			if (SystemConfig.getAppCenterDBType().getValue() == DBType.PostgreSQL.getValue()){
+			if (SystemConfig.getAppCenterDBType().getValue() == DBType.PostgreSQL.getValue() || SystemConfig.getAppCenterDBType().getValue() == DBType.HGDB.getValue()){
 				if (DBAccess.IsExitsTableCol(tableName, saveToFileField) == false)
 				{
 					/*如果没有此列，就自动创建此列.*/
@@ -260,7 +272,7 @@ public class DBAccess {
 					return;
 				}
 			}
-			if (SystemConfig.getAppCenterDBType().getValue() == DBType.Oracle.getValue()){
+			if (SystemConfig.getAppCenterDBType() == DBType.Oracle|| SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle ){
 				if (DBAccess.IsExitsTableCol(tableName, saveToFileField) == false)
 				{
 
@@ -287,7 +299,7 @@ public class DBAccess {
 
 				}
 			}
-			if (SystemConfig.getAppCenterDBType().getValue() == DBType.MySQL.getValue()){
+			if (SystemConfig.getAppCenterDBType().getValue() == DBType.MySQL.getValue()  || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A){
 				if (DBAccess.IsExitsTableCol(tableName, saveToFileField) == false)
 				{
 					/*如果没有此列，就自动创建此列.*/
@@ -313,13 +325,13 @@ public class DBAccess {
 				ex.printStackTrace();
 			}
 		}
-		
-		return; 
+
+		return;
 	}
 
 	/**
 	 * 保存文件到数据库
-	 * 
+	 *
 	 * param fullFileName
 	 *            完成的文件路径
 	 * param tableName
@@ -406,7 +418,7 @@ public class DBAccess {
 
 	/**
 	 * 从数据库里提取文件
-	 * 
+	 *
 	 * param fullFileName
 	 *            要存储的文件路径
 	 * param tableName
@@ -436,11 +448,12 @@ public class DBAccess {
 			||SystemConfig.getAppCenterDBType() == DBType.KingBaseR3
 			||SystemConfig.getAppCenterDBType() == DBType.KingBaseR6
 			||SystemConfig.getAppCenterDBType() == DBType.PostgreSQL
-			|| SystemConfig.getAppCenterDBType() == DBType.DM) {
+			|| SystemConfig.getAppCenterDBType() == DBType.DM
+			|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle) {
 			strSQL = strSQL.replace("[", "").replace("]", "");
 		}
 
-		if (SystemConfig.getAppCenterDBType() == DBType.MySQL) {
+		if (SystemConfig.getAppCenterDBType() == DBType.MySQL  || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A) {
 			strSQL = strSQL.replace("[", "`").replace("]", "`");
 		}
 
@@ -480,7 +493,7 @@ public class DBAccess {
 
 	/**
 	 * 从数据库一个表里把img字段读取出来，转化成string返回.
-	 * 
+	 *
 	 * param fullFileName
 	 *            要存储的文件路径名称
 	 * param tableName
@@ -502,7 +515,7 @@ public class DBAccess {
 
 	/**
 	 * 从数据库一个表里把img字段读取出来，转化成string返回.
-	 * 
+	 *
 	 * param fullFileName
 	 *            要存储的文件路径名称
 	 * param tableName
@@ -544,7 +557,7 @@ public class DBAccess {
 
 	/**
 	 * 运行存储过程
-	 * 
+	 *
 	 * param spName
 	 *            名称
 	 * @return 返回影响的行数
@@ -558,6 +571,7 @@ public class DBAccess {
 		case Oracle:
 		case KingBaseR3:
 		case KingBaseR6:
+		case GBASE8CByOracle:
 			throw new RuntimeException("@没有实现...");
 		case Informix:
 			throw new RuntimeException("@没有实现...");
@@ -573,6 +587,8 @@ public class DBAccess {
 		case MSSQL:
 			throw new RuntimeException("@没有实现...");
 		case MySQL:
+		case GBASE8CByMySQL:
+		case GBASE8A:
 			throw new RuntimeException("@没有实现...");
 		case Informix:
 			throw new RuntimeException("@没有实现...");
@@ -580,6 +596,7 @@ public class DBAccess {
 		case Oracle:
 		case KingBaseR3:
 		case KingBaseR6:
+		case GBASE8CByOracle:
 			throw new RuntimeException("@没有实现...");
 		case DM:
 			throw new RuntimeException("@没有实现...");
@@ -590,7 +607,7 @@ public class DBAccess {
 
 	/**
 	 * 运行存储过程
-	 * 
+	 *
 	 * param spName
 	 *            名称
 	 * param paras
@@ -603,12 +620,14 @@ public class DBAccess {
 		case MSSQL:
 			throw new RuntimeException("@没有实现...");
 		case MySQL:
-
+		case GBASE8CByMySQL:
+		case GBASE8A:
 			throw new RuntimeException("@没有实现...");
 		case Oracle:
 		case KingBaseR3:
 		case KingBaseR6:
 		case DM:
+		case GBASE8CByOracle:
 			throw new RuntimeException("@没有实现...");
 		case Informix:
 			throw new RuntimeException("@没有实现...");
@@ -620,7 +639,7 @@ public class DBAccess {
 	// 运行存储过程返回 DataTable
 	/**
 	 * 运行存储过程
-	 * 
+	 *
 	 * param spName
 	 *            名称
 	 * @return DataTable
@@ -629,11 +648,14 @@ public class DBAccess {
 		switch (SystemConfig.getAppCenterDBType()) {
 		case MSSQL:
 		case Access:
+		case GBASE8CByMySQL:
+		case GBASE8A:
 			throw new RuntimeException("@没有实现...");
 		case Oracle:
 		case KingBaseR3:
 		case KingBaseR6:
 		case DM:
+		case GBASE8CByOracle:
 			throw new RuntimeException("@没有实现...");
 		case Informix:
 			throw new RuntimeException("@没有实现...");
@@ -645,7 +667,7 @@ public class DBAccess {
 
 	/**
 	 * 运行存储过程
-	 * 
+	 *
 	 * param spName
 	 *            名称
 	 * param paras
@@ -660,6 +682,7 @@ public class DBAccess {
 		case KingBaseR3:
 		case KingBaseR6:
 		case DM:
+		case GBASE8CByOracle:
 			throw new RuntimeException("@没有实现...");
 		case Informix:
 			throw new RuntimeException("@没有实现...");
@@ -712,7 +735,7 @@ public class DBAccess {
 
 	/**
 	 * 根据标识产生的序列号
-	 * 
+	 *
 	 * param type
 	 *            OID
 	 * @return
@@ -765,7 +788,7 @@ public class DBAccess {
 
 	/**
 	 * 通过table的第1列，组成一个查询的where in 字符串.
-	 * 
+	 *
 	 * param dt
 	 * @return
 	 */
@@ -781,7 +804,7 @@ public class DBAccess {
 
 	/**
 	 * 生成 GenerOIDByGUID.
-	 * 
+	 *
 	 * @return
 	 */
 	public static int GenerOIDByGUID() {
@@ -797,7 +820,7 @@ public class DBAccess {
 
 	/**
 	 * 生成 GenerOIDByGUID.
-	 * 
+	 *
 	 * @return
 	 */
 	public static int GenerOIDByGUID(String strs) {
@@ -810,7 +833,7 @@ public class DBAccess {
 
 	/**
 	 * 生成 GenerGUID
-	 * 
+	 *
 	 * @return
 	 */
 	public static String GenerGUID() {
@@ -838,17 +861,13 @@ public class DBAccess {
 	 * 锁定OID
 	 */
 	private static boolean lock_OID = false;
-
 	/**
 	 * 产生一个OID
-	 * 
+	 *
 	 * @return
 	 * @throws Exception
 	 */
 	public static int GenerOID() {
-		//while (lock_OID) {
-		//}
-
 		lock_OID = true;
 		if (DBAccess.RunSQL("UPDATE Sys_Serial SET IntVal=IntVal+1 WHERE CfgKey='OID'") == 0) {
 			DBAccess.RunSQL("INSERT INTO Sys_Serial (CfgKey,IntVal) VALUES ('OID',100)");
@@ -856,6 +875,21 @@ public class DBAccess {
 		int oid = DBAccess.RunSQLReturnValInt("SELECT  IntVal FROM Sys_Serial WHERE CfgKey='OID'");
 		lock_OID = false;
 		return oid;
+	}
+
+
+	public static long GenerOID(long len){
+		long oid = 0;
+		while(lock_OID){
+			lock_OID = false;
+			if (DBAccess.RunSQL("UPDATE Sys_Serial SET IntVal=IntVal+"+len+" WHERE CfgKey='OID'") == 0) {
+				DBAccess.RunSQL("INSERT INTO Sys_Serial (CfgKey,IntVal) VALUES ('OID',100)");
+			}
+			oid = DBAccess.RunSQLReturnValInt("SELECT  IntVal FROM Sys_Serial WHERE CfgKey='OID'");
+
+		}
+		lock_OID = true;
+		return oid-len;
 	}
 
 	// 第二版本的生成 OID。
@@ -867,7 +901,7 @@ public class DBAccess {
 
 	/**
 	 * 生成唯一的序列号
-	 * 
+	 *
 	 * param cfgKey
 	 *            配置信息
 	 * @return 唯一的序列号
@@ -925,7 +959,7 @@ public class DBAccess {
 	/**
 	 * 获取一个从OID, 更新到OID. 用例: 我已经明确知道要用到260个OID, 但是为了避免多次取出造成效率浪费，就可以一次性取出
 	 * 260个OID.
-	 * 
+	 *
 	 * param cfgKey
 	 * param getOIDNum
 	 *            要获取的OID数量.
@@ -960,11 +994,11 @@ public class DBAccess {
 			sql = "INSERT INTO Sys_Serial (CFGKEY,INTVAL) VALUES (" + SystemConfig.getAppCenterDBVarStr()
 					+ "CfgKey,'100')";
 			DBAccess.RunSQL(sql, ps);
-			return Integer.parseInt(intKey + "100");
+			return Integer.parseInt("100");
 		}
 		sql = "SELECT IntVal FROM Sys_Serial WHERE CfgKey=" + SystemConfig.getAppCenterDBVarStr() + "CfgKey";
 		int val = DBAccess.RunSQLReturnValInt(sql, ps);
-		return Integer.parseInt(intKey + (new Integer(val)).toString());
+		return val;
 	}
 
 	public static long GenerOID(String table, String intKey) throws Exception {
@@ -1024,10 +1058,10 @@ public class DBAccess {
 		/*
 		 * String id= WebUser.getNoOfRel(); if (id==null) return
 		 * ContextHolderUtils.getInstance().getDataSource().getConnection();
-		 * 
+		 *
 		 * Connection conn= GetConn(id); if (conn==null) return
 		 * ContextHolderUtils.getInstance().getDataSource().getConnection();
-		 * 
+		 *
 		 * return conn;
 		 */
 
@@ -1042,6 +1076,10 @@ public class DBAccess {
 		return ContextHolderUtils.getInstance().getDataSource().getConnection();
 	}
 
+	public static Connection getGetAppCenterDBConn_GBASE8CByOracle() throws Exception {
+
+		return ContextHolderUtils.getInstance().getDataSource().getConnection();
+	}
 	// 取得连接对象 ，CS、BS共用属性
 
 	/**
@@ -1050,10 +1088,10 @@ public class DBAccess {
 	public static DBType getAppCenterDBType() {
 		return SystemConfig.getAppCenterDBType();
 	}
-	
-	
+
+
 	public static String _connectionUserID = null;
-	/** 
+	/**
 	 连接用户的ID
 	*/
 	public static String getConnectionUserID()throws Exception
@@ -1080,7 +1118,7 @@ public class DBAccess {
 	// pk
 	/**
 	 * 建立主键
-	 * 
+	 *
 	 * param tab
 	 *            物理表
 	 * param pk
@@ -1102,6 +1140,9 @@ public class DBAccess {
 				break;
 			case MySQL:
 				sql = "ALTER TABLE " + tab + " ADD CONSTRAINT  " + tab + "px PRIMARY KEY(" + pk + ")";
+				break;
+			case HGDB:
+				sql="ALTER TABLE " + tab.toUpperCase() + " ADD  PRIMARY KEY (" + pk.toUpperCase() + ")";
 				break;
 			default:
 				sql = "ALTER TABLE " + tab.toUpperCase() + " ADD CONSTRAINT " + tab + "pk PRIMARY KEY(" + pk.toUpperCase() + ")";
@@ -1145,21 +1186,51 @@ public class DBAccess {
 	}
 
 	// index
-	public static void CreatIndex(String table, String pk) {
-		return;
+	public static void CreatIndex(String table, String fields, DBType db) {
+
+		String myFields = fields.replace(",", "_");
+		String idxName = table + "_" + myFields;
+		try {
+			if (DBAccess.IsExitsTableIndex(table, idxName)) return;
+		} catch (Exception ex) {
+			Log.DebugWriteError(ex);
+		}
+		String sql="";
+		switch (db)
+		{
+			case HGDB:
+				sql="CREATE INDEX ON " + table+ " USING btree (" + fields + ")";
+				break;
+			default:
+				 sql = "CREATE INDEX " + idxName + " ON " + table + " (" + fields + ")";
+				break;
+		}
+
+		DBAccess.RunSQL(sql);
 
 	}
 
 	public static void CreatIndex(String table, String pk1, String pk2) {
-
+		String idxName = table + "_" + pk1+"_"+pk2;
+		try {
+			if (DBAccess.IsExitsTableIndex(table, idxName)) return;
+		} catch (Exception ex) {
+			Log.DebugWriteError(ex);
+		}
+		DBAccess.RunSQL("CREATE INDEX " + idxName + " ON " + table + " (" + pk1 + "," + pk2 + ")");
 	}
 
 	public static void CreatIndex(String table, String pk1, String pk2, String pk3) {
+		String idxName = table + "_" + pk1 + "_" + pk2+"_"+pk3;
+		try {
+			if (DBAccess.IsExitsTableIndex(table, idxName)) return;
+		} catch (Exception ex) {
+			Log.DebugWriteError(ex);
+		}
+		DBAccess.RunSQL("CREATE INDEX " + idxName + " ON " + table + " (" + pk1 + "," + pk2 + "," + pk3 + ")");
 	}
 
-	public static void CreatIndex(String table, String pk1, String pk2, String pk3, String pk4) {
 
-	}
 
 
 	public static DataTable ReadProText(String proName) throws Exception {
@@ -1169,6 +1240,7 @@ public class DBAccess {
 		case KingBaseR3:
 		case KingBaseR6:
 		case DM:
+		case GBASE8CByOracle:
 			sql = "SELECT text FROM user_source WHERE name=UPPER('" + proName + "') ORDER BY LINE ";
 			break;
 		default:
@@ -1211,7 +1283,7 @@ public class DBAccess {
 
 	/**
 	 * 执行具有Go的sql 文本。
-	 * 
+	 *
 	 * param sqlOfScriptFilePath
 	 * @throws IOException
 	 * @throws Exception
@@ -1261,7 +1333,7 @@ public class DBAccess {
 				continue;
 			}
 
-			if (str.contains("--") || str.contains("/*")) {
+			if (str.trim().startsWith("--") || str.trim().startsWith("/*")){
 				continue;
 			}
 
@@ -1271,7 +1343,7 @@ public class DBAccess {
 
 	/**
 	 * 运行带有参数的sql
-	 * 
+	 *
 	 * param ps
 	 * @return
 	 * @throws Exception
@@ -1282,7 +1354,7 @@ public class DBAccess {
 
 	/**
 	 * 运行sql
-	 * 
+	 *
 	 * param sql
 	 * @return
 	 * @throws Exception
@@ -1325,7 +1397,7 @@ public class DBAccess {
 
 	/**
 	 * 执行sql
-	 * 
+	 *
 	 * param sql
 	 * param paras
 	 * @return
@@ -1345,9 +1417,12 @@ public class DBAccess {
 				result = RunSQL_200705_SQL(sql, paras);
 				break;
 			case Oracle:
+			case GBASE8CByOracle:
 				result = RunSQL_200705_Ora(sql.replace("]", "").replace("[", ""), paras);
 				break;
 			case MySQL:
+			case GBASE8A:
+			case GBASE8CByMySQL:
 				result = RunSQL_200705_MySQL(sql, paras);
 				break;
 			case PostgreSQL:
@@ -1374,7 +1449,7 @@ public class DBAccess {
 
 	/**
 	 * 运行sql返回结果
-	 * 
+	 *
 	 * param sql
 	 *            sql
 	 * param paras
@@ -1474,7 +1549,7 @@ public class DBAccess {
 
 	/**
 	 * RunSQL_200705_MySQL
-	 * 
+	 *
 	 * param sql
 	 * param paras
 	 * @return
@@ -1529,7 +1604,8 @@ public class DBAccess {
 
 				if (isTtrack == false && conn != null)
 					conn.close();
-
+				String msg = " @SQL: " + sql + "\n  @Param: " + (paras == null ? "" : paras.getDebugInfo());
+				Log.DefaultLogWriteLineInfo(msg);
 			} catch (SQLException ex) {
 				ex.printStackTrace();
 			}
@@ -1639,8 +1715,11 @@ public class DBAccess {
 			case Oracle:
 			case KingBaseR3:
 			case KingBaseR6:
+			case GBASE8CByOracle:
 				return RunSQLReturnResultSet_201809_Ora(sql, paras, en, attrs);
 			case MySQL:
+			case GBASE8A:
+			case GBASE8CByMySQL:
 				return RunSQLReturnResultSet_201809_MySQL(sql, paras, en, attrs);
 			case DM:
 				return RunSQLReturnResultSet_201809_DM(sql, paras, en, attrs);
@@ -1669,8 +1748,11 @@ public class DBAccess {
 			case Oracle:
 			case KingBaseR3:
 			case KingBaseR6:
+			case GBASE8CByOracle:
 				return RunSQLReturnResultSet_201809_Ora(sql, paras, ens, attrs);
 			case MySQL:
+			case GBASE8A:
+			case GBASE8CByMySQL:
 				return RunSQLReturnResultSet_201809_MySQL(sql, paras, ens, attrs);
 			case DM:
 			case HGDB:
@@ -1698,9 +1780,12 @@ public class DBAccess {
 			case Oracle:
 			case KingBaseR3:
 			case KingBaseR6:
+			case GBASE8CByOracle:
 				dt = RunSQLReturnTable_200705_Ora(sql, paras);
 				break;
 			case MySQL:
+			case GBASE8A:
+			case GBASE8CByMySQL:
 				dt = RunSQLReturnTable_200705_MySQL(sql, paras);
 				break;
 			case DM:
@@ -1748,9 +1833,12 @@ public class DBAccess {
 							if (dr.columns.get(i).DataType.toString().contains("Integer")
 									|| dr.columns.get(i).DataType.toString().contains("Double")) {
 								if (val == null) {
-									dr.setValue(i, 0);
+									dr.setValue(i, null);
 								} else {
-									dr.setValue(i, val);
+									if(dr.columns.get(i).DataType.toString().contains("Integer"))
+										dr.setValue(i, rs.getLong(i+1));
+									if(dr.columns.get(i).DataType.toString().contains("Double"))
+										dr.setValue(i, rs.getBigDecimal(i+1));
 								}
 
 							} else {
@@ -1779,9 +1867,12 @@ public class DBAccess {
 							if (dr.columns.get(i).DataType.toString().contains("Integer")
 									|| dr.columns.get(i).DataType.toString().contains("Double")) {
 								if (val == null) {
-									dr.setValue(i, 0);
+									dr.setValue(i, null);
 								} else {
-									dr.setValue(i, val);
+									if(dr.columns.get(i).DataType.toString().contains("Integer"))
+										dr.setValue(i, rs.getLong(i+1));
+									if(dr.columns.get(i).DataType.toString().contains("Double"))
+										dr.setValue(i, rs.getBigDecimal(i+1));
 								}
 
 							} else {
@@ -1851,7 +1942,7 @@ public class DBAccess {
 
 				if (val == null) {
 					if (attr.getItIsNum() == true)
-						val = 0;
+						val = "";
 					else
 						val = "";
 				}
@@ -1920,9 +2011,9 @@ public class DBAccess {
 					attr = attrs.get(idx);
 					Object val = rs.getObject(idx + 1);
 					if (val == null) {
-						if (attr.getItIsNum() == true)
+						/*if (attr.getItIsNum() == true)
 							val = 0;
-						else
+						else*/
 							val = "";
 					}
 					ht.put(attr.getKey(), val);
@@ -1984,7 +2075,7 @@ public class DBAccess {
 						Object val = rs.getObject(i + 1);
 						if (SystemConfig.getAppCenterDBType()==DBType.KingBaseR3 &&(rsmd.getColumnType(i + 1)==2 ||rsmd.getColumnType(i + 1)==3)) {
 							if (val == null) {
-								dr.setValue(i, 0);
+								dr.setValue(i, null);
 							} else {
 								if(val.toString().indexOf(".")!=-1)
 									dr.setValue(i, rs.getBigDecimal(i+1));
@@ -2014,7 +2105,7 @@ public class DBAccess {
 						Object val = rs.getObject(i + 1);
 						if (SystemConfig.getAppCenterDBType()==DBType.KingBaseR3 &&(rsmd.getColumnType(i + 1)==2 ||rsmd.getColumnType(i + 1)==3)) {
 							if (val == null) {
-								dr.setValue(i, 0);
+								dr.setValue(i, null);
 							} else {
 								if(val.toString().indexOf(".")!=-1)
 									dr.setValue(i, rs.getBigDecimal(i+1));
@@ -2084,9 +2175,9 @@ public class DBAccess {
 				Object val = rs.getObject(idx + 1);
 
 				if (val == null) {
-					if (attr.getItIsNum() == true)
+					/*if (attr.getItIsNum() == true)
 						val = 0;
-					else
+					else*/
 						val = "";
 				}
 				if(SystemConfig.getAppCenterDBType() == DBType.KingBaseR3)
@@ -2150,9 +2241,9 @@ public class DBAccess {
 				Object val = rs.getObject(idx + 1);
 
 				if (val == null) {
-					if (attr.getItIsNum() == true)
+					/*if (attr.getItIsNum() == true)
 						val = 0;
-					else
+					else*/
 						val = "";
 				}
 
@@ -2214,9 +2305,9 @@ public class DBAccess {
 				Object val = rs.getObject(idx + 1);
 
 				if (val == null) {
-					if (attr.getItIsNum() == true)
+					/*if (attr.getItIsNum() == true)
 						val = 0;
-					else
+					else*/
 						val = "";
 				}
 
@@ -2282,9 +2373,9 @@ public class DBAccess {
 					attr = attrs.get(idx);
 					Object val = rs.getObject(idx + 1);
 					if (val == null) {
-						if (attr.getItIsNum() == true)
+						/*if (attr.getItIsNum() == true)
 							val = 0;
-						else
+						else*/
 							val = "";
 					}
 					if(SystemConfig.getAppCenterDBType() == DBType.KingBaseR3)
@@ -2357,9 +2448,9 @@ public class DBAccess {
 					attr = attrs.get(idx);
 					Object val = rs.getObject(idx + 1);
 					if (val == null) {
-						if (attr.getItIsNum() == true)
+						/*if (attr.getItIsNum() == true)
 							val = 0;
-						else
+						else*/
 							val = "";
 					}
 					ht.put(attr.getKey(), val);
@@ -2396,7 +2487,7 @@ public class DBAccess {
 
 	/**
 	 * RunSQLReturnTable_200705_MySQL
-	 * 
+	 *
 	 * param sql
 	 *            要执行的sql
 	 * @return 返回table
@@ -2434,7 +2525,7 @@ public class DBAccess {
 							if (dr.columns.get(i).DataType.toString().contains("Integer")
 									|| dr.columns.get(i).DataType.toString().contains("Float")) {
 								if (val == null) {
-									dr.setValue(i, 0);
+									dr.setValue(i, null);
 								} else {
 									dr.setValue(i, val);
 								}
@@ -2449,13 +2540,13 @@ public class DBAccess {
 					oratb.Rows.add(dr);// DataTable加入此DataRow
 				}
 			} else {
-				
+
 				if("bp".equals(SystemConfig.getRunOnPlant())) {
 					stmt = conn.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
 				}else { // jeesite平台时
 					stmt = conn.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_READ_ONLY);
 				}
-				
+
 				rs = stmt.executeQuery(sql);
 				ResultSetMetaData rsmd = rs.getMetaData();
 				int size = rsmd.getColumnCount();
@@ -2474,7 +2565,7 @@ public class DBAccess {
 							if (dr.columns.get(i).DataType.toString().contains("Integer")
 									|| dr.columns.get(i).DataType.toString().contains("Float")) {
 								if (val == null) {
-									dr.setValue(i, 0);
+									dr.setValue(i, null);
 								} else {
 									dr.setValue(i, val);
 								}
@@ -2542,7 +2633,11 @@ public class DBAccess {
 				ResultSetMetaData rsmd = rs.getMetaData();
 				int size = rsmd.getColumnCount();
 				for (int i = 0; i < size; i++) {
-					oratb.Columns.Add(rsmd.getColumnName(i + 1), Para.getDAType(rsmd.getColumnType(i + 1)));
+					String s = rsmd.getColumnLabel(i + 1);
+					if ("NO".equals(s) && SystemConfig.getAppCenterDBType() == DBType.DM){
+						s="No";
+					}
+					oratb.Columns.Add(s, Para.getDAType(rsmd.getColumnType(i + 1)));
 				}
 				while (rs.next()) {
 					DataRow dr = oratb.NewRow();// 產生一列DataRow
@@ -2553,7 +2648,7 @@ public class DBAccess {
 						}
 						if (dr.columns.get(i).DataType.toString().contains("BigDecimal")) {
 							if (val == null) {
-								dr.setValue(i, 0);
+								dr.setValue(i, null);
 							} else {
 								dr.setValue(i, val);
 							}
@@ -2570,7 +2665,11 @@ public class DBAccess {
 				ResultSetMetaData rsmd = rs.getMetaData();
 				int size = rsmd.getColumnCount();
 				for (int i = 0; i < size; i++) {
-					oratb.Columns.Add(rsmd.getColumnName(i + 1), Para.getDAType(rsmd.getColumnType(i + 1)));
+					String s = rsmd.getColumnLabel(i + 1);
+					if ("NO".equals(s) && SystemConfig.getAppCenterDBType() == DBType.DM){
+						s="No";
+					}
+					oratb.Columns.Add(s, Para.getDAType(rsmd.getColumnType(i + 1)));
 				}
 				while (rs.next()) {
 					DataRow dr = oratb.NewRow();// 產生一列DataRow
@@ -2583,7 +2682,7 @@ public class DBAccess {
 						}
 						if (dr.columns.get(i).DataType.toString().contains("BigDecimal")) {
 							if (val == null) {
-								dr.setValue(i, 0);
+								dr.setValue(i, null);
 							} else {
 								dr.setValue(i, val);
 							}
@@ -2631,7 +2730,6 @@ public class DBAccess {
 		}
 		try {
 			conn = DBAccess.getGetAppCenterDBConn_PSQL();
-
 			DataTable oratb = new DataTable("otb");
 			if (null != paras && paras.size() > 0) {
 				pstmt = new NamedParameterStatement(conn, sql);
@@ -2651,7 +2749,7 @@ public class DBAccess {
 						}
 						if (dr.columns.get(i).DataType.toString().contains("BigDecimal")) {
 							if (val == null) {
-								dr.setValue(i, 0);
+								dr.setValue(i, null);
 							} else {
 								dr.setValue(i, val);
 							}
@@ -2681,7 +2779,7 @@ public class DBAccess {
 						}
 						if (dr.columns.get(i).DataType.toString().contains("BigDecimal")) {
 							if (val == null) {
-								dr.setValue(i, 0);
+								dr.setValue(i, null);
 							} else {
 								dr.setValue(i, val);
 							}
@@ -2752,9 +2850,9 @@ public class DBAccess {
 					attr = attrs.get(idx);
 					Object val = rs.getObject(idx + 1);
 					if (val == null) {
-						if (attr.getItIsNum() == true)
+						/*if (attr.getItIsNum() == true)
 							val = 0;
-						else
+						else*/
 							val = "";
 					}
 					ht.put(attr.getKey(), val);
@@ -2783,6 +2881,8 @@ public class DBAccess {
 					pstmt.close();
 				if (conn != null)
 					conn.close();
+				String msg = "@SQL: " + sql + "\n  @Param: " + (paras == null ? "" : paras.getDebugInfo());
+				Log.DefaultLogWriteLineInfo(msg);
 			} catch (SQLException ex) {
 				ex.printStackTrace();
 			}
@@ -2818,9 +2918,9 @@ public class DBAccess {
 				Object val = rs.getObject(idx + 1);
 
 				if (val == null) {
-					if (attr.getItIsNum() == true)
+					/*if (attr.getItIsNum() == true)
 						val = 0;
-					else
+					else*/
 						val = "";
 				}
 
@@ -2852,6 +2952,8 @@ public class DBAccess {
 					pstmt.close();
 				if (conn != null)
 					conn.close();
+				String msg = "@SQL: " + sql + "\n  @Param: " + (paras == null ? "" : paras.getDebugInfo());
+				Log.DefaultLogWriteLineInfo(msg);
 			} catch (SQLException ex) {
 				ex.printStackTrace();
 			}
@@ -2958,7 +3060,7 @@ public class DBAccess {
 
 	/**
 	 * 传递一个select 语句返回一个查询结果集合。
-	 * 
+	 *
 	 * param sql
 	 *            select sql
 	 * @return 查询结果集合DataTable
@@ -3021,7 +3123,7 @@ public class DBAccess {
 
 	/**
 	 * 运行sql返回float
-	 * 
+	 *
 	 * param sql
 	 *            要执行的sql,返回一行一列.
 	 * param isNullAsVal
@@ -3153,7 +3255,12 @@ public class DBAccess {
 
 	public static int RunSQLReturnValInt(String sql, Paras paras, int isNullAsVal) {
 		try {
-			return Integer.parseInt(DBAccess.RunSQLReturnVal(sql, paras).toString());
+			Object obj = DBAccess.RunSQLReturnVal(sql, paras);
+			if (obj == null ) {
+				return isNullAsVal;
+			} else {
+				return Integer.parseInt(obj.toString());
+			}
 		} catch (java.lang.Exception e) {
 			return isNullAsVal;
 		}
@@ -3173,7 +3280,7 @@ public class DBAccess {
 
 	/**
 	 * 执行查询返回结果,如果为dbNull 返回 null.
-	 * 
+	 *
 	 * param sql
 	 *            will run sql.
 	 * @return ,如果为dbNull 返回 null.
@@ -3195,7 +3302,7 @@ public class DBAccess {
 
 	/**
 	 * 运行sql返回一个值
-	 * 
+	 *
 	 * @param sql
 	 * @param isNullAsVal
 	 * @return
@@ -3227,12 +3334,15 @@ public class DBAccess {
 			case Oracle:
 			case KingBaseR3:
 			case KingBaseR6:
+			case GBASE8CByOracle:
 				dt = DBAccess.RunSQLReturnTable_200705_Ora(sql, paras);
 				break;
 			case MSSQL:
 				dt = DBAccess.RunSQLReturnTable_200705_SQL(sql, paras);
 				break;
 			case MySQL:
+			case GBASE8CByMySQL:
+			case GBASE8A:
 				dt = DBAccess.RunSQLReturnTable_200705_MySQL(sql, paras);
 				break;
 			case DM:
@@ -3263,12 +3373,15 @@ public class DBAccess {
 		case Oracle:
 		case KingBaseR3:
 		case KingBaseR6:
+		case GBASE8CByOracle:
 			dt = DBAccess.RunSQLReturnTable_200705_Ora(sql, new Paras());
 			break;
 		case MSSQL:
 			dt = DBAccess.RunSQLReturnTable_200705_SQL(sql, new Paras());
 			break;
 		case MySQL:
+		case GBASE8CByMySQL:
+		case GBASE8A:
 			dt = DBAccess.RunSQLReturnTable_200705_MySQL(sql, new Paras());
 			break;
 		case DM:
@@ -3290,7 +3403,7 @@ public class DBAccess {
 	// 检查是不是存在
 	/**
 	 * 检查是不是存在
-	 * 
+	 *
 	 * param sql
 	 *            sql
 	 * @return 检查是不是存在
@@ -3312,7 +3425,7 @@ public class DBAccess {
 
 	/**
 	 * 判断是否存在主键pk .
-	 * 
+	 *
 	 * param tab
 	 *            物理表
 	 * @return 是否存在
@@ -3370,79 +3483,137 @@ public class DBAccess {
 
 	/**
 	 * 判断系统中是否存在对象.
-	 * 
+	 *
 	 * param obj
 	 * @return
 	 * @throws Exception
 	 */
-	public static boolean IsExitsObject(String obj)
-	{
+	public static boolean IsExitsObject(String obj) throws Exception {
 		return IsExitsObject(new DBUrl(DBUrlType.AppCenterDSN), obj);
 	}
 
-	/** 
+	/**
 	 判断系统中是否存在对象.
-	 
+
 	 param
-	 @return 
+	 @return
 	*/
-	public static boolean IsExitsObject(DBUrl dburl, String obj)
-	{
+	public static boolean IsExitsObject(DBUrl dburl, String obj) throws Exception {
 		//有的同事写的表名包含dbo.导致创建失败.
 		obj = obj.replace("dbo.", "");
-		obj=obj.trim(); 
- 
+		obj=obj.trim();
+
 		// 增加参数.
 		Paras ps = new Paras();
 		ps.Add("obj", obj);
-
-		switch (getAppCenterDBType())
+		try
 		{
-			case Oracle:
-			case DM:
-				if (obj.indexOf(".") != -1)
-				{
-					obj = obj.split("[.]", -1)[1];
-				}
-				return IsExits("select object_name from all_objects WHERE  object_name = upper(:obj) and OWNER='" + SystemConfig.getUser().toUpperCase() + "' ", ps);
+			switch (getAppCenterDBType())
+			{
+				case Oracle:
+				case DM:
+					if (obj.indexOf(".") != -1)
+					{
+						obj = obj.split("[.]", -1)[1];
+					}
+					return IsExits("select object_name from all_objects WHERE  object_name = upper(:obj) and OWNER='" + SystemConfig.getUser().toUpperCase() + "' ", ps);
+//				case DM:
+//					if (obj.indexOf(".") != -1)
+//					{
+//						obj = obj.split("[.]", -1)[1];
+//					}
+//					return IsExits("select object_name from all_objects WHERE  object_name = upper(:obj) and OWNER='" + SystemConfig.getUser().toUpperCase() + "' ", ps);
+				case MSSQL:
+					return IsExits("SELECT name FROM sysobjects WHERE name = '" + obj + "'");
+				case PostgreSQL:
+				case HGDB:
+				case GBASE8CByOracle:
+					return IsExits("SELECT relname FROM pg_class WHERE relname = '" + obj.toLowerCase() + "'");
+				case Informix:
+					return IsExits("select tabname from systables where tabname = '" + obj.toLowerCase() + "'");
+				case MySQL:
+				case GBASE8A:
+				case GBASE8CByMySQL:
+					/*如果不是检查的PK.*/
+					if (obj.indexOf(".") != -1)
+					{
+						obj = obj.split("[.]", -1)[1];
+					}
+
+					// *** 屏蔽到下面的代码, 不需要从那个数据库里取，jflow 发现的bug  edit by :zhoupeng   2016.01.26 for fuzhou.
+					return IsExits("SELECT table_name, table_type FROM information_schema.tables  WHERE  table_name = '" + obj + "' AND TABLE_SCHEMA='" + SystemConfig.getAppCenterDBDatabase() + "' ");
+
+				case Access:
+					//return false ; //IsExits("SELECT * FROM MSysObjects WHERE (((MSysObjects.getName()) =  '"+obj+"' ))");
+					return IsExits("SELECT * FROM MSysObjects WHERE Name =  '" + obj + "'");
+				case KingBaseR3:
+				case KingBaseR6:
+					if (obj.indexOf(".") != -1)
+					{
+						obj = obj.split("[.]", -1)[1];
+					}
+					return IsExits("select object_name from all_objects WHERE  object_name = :obj ", ps);
+
+				default:
+					throw new RuntimeException("没有识别的数据库编号");
+			}
+		}catch (Exception ex)
+		{
+			throw new Exception("err@判断对象是否存在出现错误,请检查数据库设置不能区分大消息,参考:https://gitee.com/opencc/JFlow/wikis/pages/preview?sort_id=9400758&doc_id=31094, 详细信息:" + ex.getMessage());
+		}
+	}
+
+	/**
+	 * 是否存在索引？
+	 * @param table 表名称
+	 * @param indexName 索引名称
+	 * @return 是否存在索引？
+	 */
+	public static Boolean IsExitsTableIndex(String table, String indexName) throws Exception {
+		String sql = "";
+
+		int i = 0;
+		switch (DBAccess.getAppCenterDBType())
+		{
 			case MSSQL:
-				return IsExits("SELECT name FROM sysobjects WHERE name = '" + obj + "'");
-			case PostgreSQL:
-			case HGDB:
-				return IsExits("SELECT relname FROM pg_class WHERE relname = '" + obj.toLowerCase() + "'");
-			case Informix:
-				return IsExits("select tabname from systables where tabname = '" + obj.toLowerCase() + "'");
+				i = DBAccess.RunSQLReturnValInt("SELECT COUNT(*) FROM sys.indexes  WHERE object_id=OBJECT_ID('" + table + "', N'U') and NAME='" + indexName + "'", 0);
+				break;
 			case MySQL:
-
-				/*如果不是检查的PK.*/
-				if (obj.indexOf(".") != -1)
-				{
-					obj = obj.split("[.]", -1)[1];
-				}
-
-				// *** 屏蔽到下面的代码, 不需要从那个数据库里取，jflow 发现的bug  edit by :zhoupeng   2016.01.26 for fuzhou.
-				return IsExits("SELECT table_name, table_type FROM information_schema.tables  WHERE  table_name = '" + obj + "' AND TABLE_SCHEMA='" + SystemConfig.getAppCenterDBDatabase() + "' ");
-
-			case Access:
-				//return false ; //IsExits("SELECT * FROM MSysObjects WHERE (((MSysObjects.getName()) =  '"+obj+"' ))");
-				return IsExits("SELECT * FROM MSysObjects WHERE Name =  '" + obj + "'");
+			case GBASE8CByMySQL:
+			case GBASE8A:
+				sql = "SELECT count(*) FROM information_schema.statistics WHERE table_schema='" + bp.difference.SystemConfig.getAppCenterDBDatabase() + "' AND table_name = '" + table + "' AND index_name = '" + indexName + "' ";
+				i = DBAccess.RunSQLReturnValInt(sql);
+				break;
+			case PostgreSQL:
+			case UX:
+			case HGDB:
+				sql = "SELECT count(*) FROM pg_indexes WHERE  tablename = '" + table.toLowerCase() + "' and indexname = '" + indexName.toLowerCase() + "'";
+				//string sql1 = "select count(*) from information_schema.statistics where   table_name ='" + table.ToLower() + "' and  index_name='" + indexName.ToLower() + "'";
+				i = DBAccess.RunSQLReturnValInt(sql);
+				break;
+			case DM:
+				if (table.indexOf(".") != -1)
+					table = table.split(".")[1];
+				i = DBAccess.RunSQLReturnValInt("SELECT COUNT(*) from user_indexes   WHERE table_name= upper('" + table + "') ");
+				break;
+			case Oracle:
 			case KingBaseR3:
 			case KingBaseR6:
-				if (obj.indexOf(".") != -1)
-				{
-					obj = obj.split("[.]", -1)[1];
-				}
-				return IsExits("select object_name from all_objects WHERE  object_name = upper(:obj) ", ps);
-			
-			default:
-				throw new RuntimeException("没有识别的数据库编号");
-		}
+			case GBASE8CByOracle:
+				if (table.indexOf(".") != -1)
+					table = table.split(".")[1];
+				i = DBAccess.RunSQLReturnValInt("SELECT COUNT(*) from user_indexes   WHERE table_name= upper('" + table + "') ");
+				break;
 
+			default:
+				throw new Exception("err@IsExitsTableCol没有判断的数据库类型.");
+		}
+        return i >= 1;
 	}
-	
+
 	/**
 	 * 表中是否存在指定的列
-	 * 
+	 *
 	 * param table
 	 *            表名
 	 * param col
@@ -3465,6 +3636,8 @@ public class DBAccess {
 					+ table + "' AND COLUMN_NAME='" + col + "'", 0);
 			break;
 		case MySQL:
+		case GBASE8CByMySQL:
+		case GBASE8A:
 			String sql = "select count(*) FROM information_schema.columns WHERE TABLE_SCHEMA='"
 					+ SystemConfig.getAppCenterDBDatabase() + "' AND table_name ='" + table
 					+ "' and column_Name='" + col + "'";
@@ -3473,6 +3646,7 @@ public class DBAccess {
 		case Oracle:
 		case KingBaseR3:
 		case KingBaseR6:
+		case GBASE8CByOracle:
 			if (table.indexOf(".") != -1) {
 				table = table.split("[.]", -1)[1];
 			}
@@ -3485,7 +3659,7 @@ public class DBAccess {
 				table = table.split("[.]", -1)[1];
 			}
 			i = DBAccess.RunSQLReturnValInt(
-					"SELECT COUNT(*) from user_tab_columns  WHERE table_name= upper(:tab) AND column_name= upper(:col) ",
+					"SELECT COUNT(*) AS CNT  FROM DBA_TAB_COLUMNS where TABLE_NAME=upper(:tab) and COLUMN_NAME = upper(:col) AND OWNER='" + SystemConfig.getUser().toUpperCase() + "'",
 					ps);
 			break;
 		case PostgreSQL:
@@ -3505,7 +3679,7 @@ public class DBAccess {
 
 	/**
 	 * 获得表的基础信息，返回如下列: 1, 字段名称，字段描述，字段类型，字段长度.
-	 * 
+	 *
 	 * param tableName
 	 *            表名
 	 */
@@ -3520,14 +3694,17 @@ public class DBAccess {
 		case KingBaseR3:
 		case KingBaseR6:
 		case DM:
+		case GBASE8CByOracle:
 			sql = "SELECT COLUMN_NAME as FName,DATA_TYPE as FType,DATA_LENGTH as FLen,COLUMN_NAME as FDesc FROM all_tab_columns WHERE table_name = upper('"
 					+ tableName + "')";
 			break;
 		case MySQL:
+		case GBASE8CByMySQL:
+		case GBASE8A:
 			sql = "SELECT COLUMN_NAME FName,DATA_TYPE FType,CHARACTER_MAXIMUM_LENGTH FLen,COLUMN_COMMENT FDesc FROM information_schema.columns WHERE table_name='"
 					+ tableName + "' and TABLE_SCHEMA='" + SystemConfig.getAppCenterDBDatabase() + "'";
 			break;
-		
+
 		default:
 			break;
 		}
@@ -3544,7 +3721,7 @@ public class DBAccess {
 
 	/**
 	 * 安装前检查数据库用户权限
-	 * 
+	 *
 	 * @return
 	 */
 	public static boolean isCanInstall() {
@@ -3567,9 +3744,51 @@ public class DBAccess {
 		return true;
 	}
 
+	public static void AlterColumnToBigInt(String table, String fieldName) {
+		String sql = "";
+		switch (SystemConfig.getAppCenterDBType()) {
+			case Oracle:
+			case DM:
+			case MSSQL:
+			case GBASE8CByOracle:
+				//判断是否有索引
+				sql="SELECT i.name AS IndexName FROM  sys.indexes i " +
+						" INNER JOIN sys.index_columns ic ON i.object_id = ic.object_id AND i.index_id = ic.index_id " +
+						" INNER JOIN  sys.columns c ON ic.object_id = c.object_id AND ic.column_id = c.column_id " +
+						" WHERE  i.object_id = OBJECT_ID('"+table+"')   AND c.name = '"+fieldName+"'" +
+						" ORDER BY  i.name, ic.key_ordinal";
+				DataTable dt = DBAccess.RunSQLReturnTable(sql);
+				if(dt.Rows.size()!=0){
+					String indexName = dt.Rows.get(0).getValue(0).toString();
+					DBAccess.RunSQL("DROP INDEX "+indexName+" ON "+table);
+				}
+				sql = "ALTER TABLE " + table + " ALTER COLUMN " + fieldName + " bigint";
+				break;
+			case KingBaseR3:
+			case KingBaseR6:
+			case KingBaseR8:
+				sql = "ALTER TABLE " + table + " ALTER COLUMN " + fieldName + " TYPE bigint USING " + fieldName + "::bigint";
+				break;
+			case PostgreSQL:
+			case HGDB:
+				sql = "ALTER TABLE " + table.toLowerCase() + " ALTER COLUMN " + fieldName.toLowerCase() + " SET DATA TYPE BIGINT";
+				break;
+			case MySQL:
+			case GBASE8CByMySQL:
+			case GBASE8A:
+				sql = "ALTER TABLE " + table + " MODIFY " + fieldName + " bigint(64)";
+				break;
+
+			default:
+				Log.DebugWriteError("修改MyPK类型错误： " + "@不支持的数据库类型." + SystemConfig.getAppCenterDBType());
+				throw new RuntimeException("@不支持的数据库类型." + SystemConfig.getAppCenterDBType());
+		}
+		DBAccess.RunSQL(sql);
+	}
+
 	/**
 	 * 删除表的主键
-	 * 
+	 *
 	 * param table
 	 *            表名称
 	 */
@@ -3586,6 +3805,7 @@ public class DBAccess {
 		case MSSQL:
 		case KingBaseR3:
 		case KingBaseR6:
+		case GBASE8CByOracle:
 			sql = "ALTER TABLE " + table + " DROP CONSTRAINT " + pkName;
 			break;
 		case PostgreSQL:
@@ -3593,9 +3813,11 @@ public class DBAccess {
 				sql = "ALTER TABLE " + table.toLowerCase() + " DROP CONSTRAINT " + pkName.toLowerCase();
 				break;
 		case MySQL:
+		case GBASE8CByMySQL:
+		case GBASE8A:
 			sql = "ALTER TABLE " + table + " DROP primary key";
 			break;
-		
+
 		default:
 			Log.DebugWriteError("DBAccess DropTablePK " + "@不支持的数据库类型." + SystemConfig.getAppCenterDBType());
 			throw new RuntimeException("@不支持的数据库类型." + SystemConfig.getAppCenterDBType());
@@ -3605,7 +3827,7 @@ public class DBAccess {
 
 	/**
 	 * 获得table的主键
-	 * 
+	 *
 	 * param table
 	 *            表名称
 	 * @return 主键名称、没有返回为空.
@@ -3627,7 +3849,10 @@ public class DBAccess {
 					+ table + "') AND constraint_type = 'P'";
 			break;
 		case MySQL:
-			sql = "SELECT CONSTRAINT_NAME , column_name, table_name CONSTRAINT_NAME from INFORMATION_SCHEMA.KEY_COLUMN_USAGE WHERE table_name ='"
+		case GBASE8CByMySQL:
+		case GBASE8A:
+		case GBASE8CByOracle:
+				sql = "SELECT CONSTRAINT_NAME , column_name, table_name CONSTRAINT_NAME from INFORMATION_SCHEMA.KEY_COLUMN_USAGE WHERE table_name ='"
 					+ table + "' and table_schema='" + SystemConfig.getAppCenterDBDatabase() + "' ";
 			break;
 		case Informix:
@@ -3701,7 +3926,7 @@ public class DBAccess {
 
 	/**
 	 * 从数据库里提取文件
-	 * 
+	 *
 	 * param tableName
 	 *            表名
 	 * param tablePK
@@ -3714,8 +3939,10 @@ public class DBAccess {
 	public static byte[] GetByteFromDB(String tableName, String tablePK, String pkVal, String fileSaveField)  throws Exception {
         //增加对oracle数据库的逻辑 qin
         if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.Oracle
+				|| SystemConfig.getAppCenterDBType() == DBType.DM
         		|| SystemConfig.getAppCenterDBType() == DBType.KingBaseR3
-        		|| SystemConfig.getAppCenterDBType() == DBType.KingBaseR6) {
+        		|| SystemConfig.getAppCenterDBType() == DBType.KingBaseR6
+				|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle) {
             Connection conn = DBAccess.getGetAppCenterDBConn_Oracle();
             String strSQL = "SELECT " + fileSaveField + " FROM " + tableName + " WHERE " + tablePK + "='" + pkVal + "'";
             PreparedStatement pstmt = conn.prepareStatement(strSQL);
@@ -3780,7 +4007,7 @@ public class DBAccess {
 					conn.close();
 			}
 		}
-		if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.MySQL) {
+		if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A) {
 			Connection conn = DBAccess.getGetAppCenterDBConn_MySQL();
 			String strSQL = "SELECT " + fileSaveField + " FROM " + tableName + " WHERE " + tablePK + "='" + pkVal + "'";
 			PreparedStatement pstmt = conn.prepareStatement(strSQL);
@@ -3797,6 +4024,35 @@ public class DBAccess {
 				if (DBAccess.IsExitsTableCol(tableName, fileSaveField) == false) {
 					/*如果没有此列，就自动创建此列.*/
 					String sql = "ALTER TABLE " + tableName + " ADD  " + fileSaveField + " longblob ";
+					DBAccess.RunSQL(sql);
+				}
+				throw new Exception("@缺少此字段,有可能系统自动修复." + ex.getMessage());
+			} finally {
+				if (rs != null)
+					rs.close();
+				if (pstmt != null)
+					pstmt.close();
+				if (conn != null)
+					conn.close();
+			}
+		}
+		if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.PostgreSQL ||bp.difference.SystemConfig.getAppCenterDBType() == DBType.HGDB) {
+			Connection conn = DBAccess.getGetAppCenterDBConn_PSQL();
+			String strSQL = "SELECT " + fileSaveField + " FROM " + tableName + " WHERE " + tablePK + "='" + pkVal + "'";
+			PreparedStatement pstmt = conn.prepareStatement(strSQL);
+			ResultSet rs = null;
+			// 执行它.
+			try {
+				rs = pstmt.executeQuery();
+				byte[] byteFile = null;
+				if (rs.next()) {
+					byteFile = rs.getBytes(fileSaveField);
+				}
+				return byteFile;
+			} catch (Exception ex) {
+				if (DBAccess.IsExitsTableCol(tableName, fileSaveField) == false) {
+					/*如果没有此列，就自动创建此列.*/
+					String sql = "ALTER TABLE " + tableName + " ADD  " + fileSaveField + " bytea  ";
 					DBAccess.RunSQL(sql);
 				}
 				throw new Exception("@缺少此字段,有可能系统自动修复." + ex.getMessage());
@@ -3858,7 +4114,7 @@ public class DBAccess {
 
 	/**
 	 * 检查是否连接成功.
-	 * 
+	 *
 	 * @return
 	 */
 	public static boolean TestIsConnection() {
@@ -3874,6 +4130,9 @@ public class DBAccess {
 			case KingBaseR6:
 			case DM:
 			case MySQL:
+			case GBASE8CByOracle:
+			case GBASE8CByMySQL:
+			case GBASE8A:
 				DBAccess.RunSQLReturnString("SELECT 1+2 FROM DUAL ");
 				break;
 			case Informix:
@@ -3890,7 +4149,7 @@ public class DBAccess {
 
 	/**
 	 * 通用SQL查询分页返回DataTable
-	 * 
+	 *
 	 * param sql
 	 *            SQL语句，不带排序（Order By）语句
 	 * param pageSize
@@ -3913,8 +4172,11 @@ public class DBAccess {
 		case Oracle:
 		case KingBaseR3:
 		case KingBaseR6:
+		case GBASE8CByOracle:
 			return RunSQLReturnTable_201612_Ora(sql, pageSize, pageIdx, orderKey, orderType);
 		case MySQL:
+		case GBASE8CByMySQL:
+		case GBASE8A:
 			return RunSQLReturnTable_201612_MySql(sql, pageSize, pageIdx, key, orderKey, orderType);
 		case DM:
 			return RunSQLReturnTable_201612_DM(sql, pageSize, pageIdx, orderKey, orderType);
@@ -3928,7 +4190,7 @@ public class DBAccess {
 
 	/**
 	 * 通用SqlServer查询分页返回DataTable
-	 * 
+	 *
 	 * param sql
 	 *            SQL语句，不带排序（Order By）语句
 	 * param pageSize
@@ -3972,7 +4234,7 @@ public class DBAccess {
 
 	/**
 	 * 通用Oracle查询分页返回DataTable
-	 * 
+	 *
 	 * param sql
 	 *            SQL语句，不带排序（Order By）语句
 	 * param pageSize
@@ -4071,7 +4333,7 @@ public class DBAccess {
 	}
 	/**
 	 * 通用MySql查询分页返回DataTable
-	 * 
+	 *
 	 * param sql
 	 *            SQL语句，不带排序（Order By）语句
 	 * param pageSize
@@ -4114,7 +4376,7 @@ public class DBAccess {
 	}
 	/**
 	 * 是否是view
-	 * 
+	 *
 	 * param tabelOrViewName
 	 * @return
 	 */
@@ -4179,6 +4441,8 @@ public class DBAccess {
 				return false;
 			}
 		case MySQL:
+		case GBASE8CByMySQL:
+		case GBASE8A:
 			sql = "SELECT Table_Type FROM information_schema.TABLES WHERE UPPER(table_name)='" + tabelOrViewName.toUpperCase()
 					+ "' and table_schema='" + SystemConfig.getAppCenterDBDatabase() + "'";
 			DataTable dt2 = DBAccess.RunSQLReturnTable(sql);
@@ -4198,7 +4462,7 @@ public class DBAccess {
 			if (dt3.Rows.size() == 0) {
 				throw new RuntimeException("@表不存在[" + tabelOrViewName + "]KingBase");
 			}
-		
+
 			if (dt3.Rows.get(0).getValue(0).toString().toUpperCase().trim().equals("VIEW")) {
 				return true;
 			} else {
@@ -4206,7 +4470,9 @@ public class DBAccess {
 			}
 		case HGDB:
 		case PostgreSQL:
-			sql="SELECT relkind FROM pg_class WHERE relname='"+tabelOrViewName.toLowerCase()+"'";
+		case GBASE8CByOracle:
+
+				sql="SELECT relkind FROM pg_class WHERE relname='"+tabelOrViewName.toLowerCase()+"'";
 			DataTable dt4 = DBAccess.RunSQLReturnTable(sql);
 			if (dt4.Rows.size() == 0) {
 				throw new RuntimeException("@表不存在[" + tabelOrViewName + "]");
@@ -4225,12 +4491,12 @@ public class DBAccess {
 		 * DataTable dt = DBAccess.RunSQLReturnTable(sql, "v",
 		 * tabelOrViewName.toUpperCase()); if (dt.Rows.size() == 0) { throw new
 		 * RuntimeException("@表不存在[" + tabelOrViewName + "]"); }
-		 * 
+		 *
 		 * if (dt.Rows.get(0).getValue(0).toString().equals("VIEW")) { return
 		 * true; } else { return false; } return true;
 		 */
 	}
-	
+
 	 public static void DropTableColumn(String table, String columnName)
      {
          try
@@ -4239,7 +4505,7 @@ public class DBAccess {
 
              String sql = "ALTER TABLE " + table + " DROP COLUMN " + columnName;
              DBAccess.RunSQL(sql);
-         }catch(Exception ex) 
+         }catch(Exception ex)
          {
 
          }
@@ -4261,6 +4527,8 @@ public class DBAccess {
 					dt = RunProcReturnTable_SQL(sql, paras);
 					break;
 				case MySQL:
+				case GBASE8CByMySQL:
+				case GBASE8A:
 					dt = RunProcReturnTable_MySQL(sql, paras);
 					break;
 				case Oracle:
@@ -4270,6 +4538,7 @@ public class DBAccess {
 				case KingBaseR3:
 				case KingBaseR6:
 				case HGDB:
+				case GBASE8CByOracle:
 					throw new RuntimeException("err@RunProcReturnTable数据库类型还未处理！");
 
 				default:
@@ -4311,7 +4580,7 @@ public class DBAccess {
 						if (dr.columns.get(i).DataType.toString().contains("Integer")
 								|| dr.columns.get(i).DataType.toString().contains("Double")) {
 							if (val == null) {
-								dr.setValue(i, 0);
+								dr.setValue(i, null);
 							} else {
 								dr.setValue(i, val);
 							}
@@ -4385,7 +4654,7 @@ public class DBAccess {
 						if (dr.columns.get(i).DataType.toString().contains("Integer")
 								|| dr.columns.get(i).DataType.toString().contains("Float")) {
 							if (val == null) {
-								dr.setValue(i, 0);
+								dr.setValue(i, null);
 							} else {
 								dr.setValue(i, val);
 							}
@@ -4422,6 +4691,46 @@ public class DBAccess {
 			}
 		}
 	}
+
+	/***
+	 * 创建字段
+	 * @param tableName
+	 * @param columnName
+	 * @param attrMyDataType
+	 * @param desc
+	 * @param defaultVal
+	 */
+	public static void CreateTableColumn(String tableName, String columnName,int attrMyDataType,String desc,String defaultVal) throws Exception {
+		if (DBAccess.IsExitsTableCol(tableName, columnName))
+			return;
+
+		/*不存在此列 , 就增加此列。*/
+		switch (attrMyDataType)
+		{
+			case DataType.AppString:
+				DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " NVARCHAR(" + 300 + ") DEFAULT '" + defaultVal + "' NULL ");
+				break;
+			case DataType.AppDate:
+			case DataType.AppDateTime:
+				DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " NVARCHAR(20) DEFAULT '" + defaultVal + "' NULL ");
+				break;
+			case DataType.AppInt:
+			case DataType.AppBoolean:
+				DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " INT DEFAULT '" + defaultVal + "' NULL ");
+				break;
+			case DataType.AppFloat:
+				DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " FLOAT (11,2) DEFAULT '" + defaultVal + "' NULL ");
+				break;
+			case DataType.AppMoney:
+				DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DECIMAL (20,4) DEFAULT '" + defaultVal + "' NULL ");
+				break;
+			case DataType.AppDouble:
+				DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DOUBLE DEFAULT '" + defaultVal + "' NULL ");
+				break;
+			default:
+				throw new Exception("error MyFieldType= " + attrMyDataType + " key=" + columnName);
+		}
+	}
 	public static void RenameTableField(String table, String oldfield, String newfield) throws Exception {
 		if (oldfield.equals(newfield) == true)
 		{
@@ -4443,6 +4752,8 @@ public class DBAccess {
 			case KingBaseR3:
 			case KingBaseR6:
 			case PostgreSQL:
+			case HGDB:
+			case GBASE8CByOracle:
 				sql = "alter table " + table + " rename column " + oldfield + " to " + newfield;
 				break;
 			case MSSQL:
@@ -4451,6 +4762,8 @@ public class DBAccess {
 
 			case MySQL:
 			case DM:
+			case GBASE8CByMySQL:
+			case GBASE8A:
 				sql = "select COLUMN_TYPE, COLUMN_DEFAULT  FROM information_schema.columns WHERE TABLE_SCHEMA='" + SystemConfig.getAppCenterDBDatabase() + "' AND table_name='" + table + "' AND  column_Name='" + oldfield + "'";
 				dt = DBAccess.RunSQLReturnTable(sql);
 				sql = "ALTER TABLE " + table + " CHANGE " + oldfield + " " + newfield + " " + dt.Rows.get(0).getValue(0);

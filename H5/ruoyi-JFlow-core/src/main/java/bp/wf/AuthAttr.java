@@ -18,6 +18,7 @@ public class AuthAttr
 	 授权人
 	*/
 	public static final String Auther = "Auther";
+	public static final String AutherName="AutherName";
 	/** 
 	 流程编号
 	*/
@@ -26,6 +27,7 @@ public class AuthAttr
 	 流程名称
 	*/
 	public static final String FlowName = "FlowName";
+	public static final String FlowNoT="FlowNoT";
 	/** 
 	 取回日期
 	*/

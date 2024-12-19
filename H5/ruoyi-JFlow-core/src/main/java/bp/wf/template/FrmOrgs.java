@@ -6,7 +6,7 @@ import java.util.*;
 /** 
  表单对应组织
 */
-public class FrmOrgs extends EntitiesMM
+public class FrmOrgs extends EntitiesMyPK
 {
 	/** 
 	 表单对应组织

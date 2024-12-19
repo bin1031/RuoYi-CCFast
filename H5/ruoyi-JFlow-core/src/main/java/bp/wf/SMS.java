@@ -5,14 +5,17 @@ import bp.difference.SystemConfig;
 import bp.en.*; import bp.en.Map;
 import bp.web.*;
 import bp.sys.*;
+import bp.wf.template.PushMsg;
+import bp.wf.template.PushMsgAttr;
+import bp.wf.template.PushMsgs;
 
 /**
  消息
- */
+*/
 public class SMS extends EntityMyPK
 {
 
-	///#region 新方法 2013
+		///#region 新方法 2013
 	/**
 	 发送消息
 
@@ -22,7 +25,7 @@ public class SMS extends EntityMyPK
 	 @param msgFlag 标记
 	 @param msgType 类型
 	 @param paras 扩展参数
-	 */
+	*/
 
 	public static void SendMsg(String userNo, String msgTitle, String msgDoc, String msgFlag, String msgType, String paras, long workid, String pushModel) throws Exception {
 		SendMsg(userNo, msgTitle, msgDoc, msgFlag, msgType, paras, workid, pushModel, null);
@@ -56,7 +59,7 @@ public class SMS extends EntityMyPK
 		sms.setWorkID(workid);
 
 		/**如果没有设置模式，就设置邮件.
-		 */
+		*/
 		if (pushModel == null)
 		{
 			pushModel = "Email";
@@ -74,13 +77,13 @@ public class SMS extends EntityMyPK
 		sms.Insert();
 	}
 
-	///#endregion 新方法
+		///#endregion 新方法
 
 
-	///#region 手机短信属性
+		///#region 手机短信属性
 	/**
 	 手机号码
-	 */
+	*/
 	public final String getMobile() {
 		return this.GetValStringByKey(SMSAttr.Mobile);
 	}
@@ -89,7 +92,7 @@ public class SMS extends EntityMyPK
 	}
 	/**
 	 手机状态
-	 */
+	*/
 	public final MsgSta getHisMobileSta() {
 		return MsgSta.forValue(this.GetValIntByKey(SMSAttr.MobileSta));
 	}
@@ -98,7 +101,7 @@ public class SMS extends EntityMyPK
 	}
 	/**
 	 手机信息
-	 */
+	*/
 	public final String getMobileInfo() {
 		return this.GetValStringByKey(SMSAttr.MobileInfo);
 	}
@@ -106,16 +109,16 @@ public class SMS extends EntityMyPK
 		SetValByKey(SMSAttr.MobileInfo, value);
 	}
 
-	///#endregion
+		///#endregion
 
 
-	///#region  邮件属性
+		///#region  邮件属性
 	public final String getPushModel() {
 		return this.GetParaString(SMSAttr.PushModel);
 	}
 	/**
 	 参数
-	 */
+	*/
 	public final String getAtPara()  {
 		return this.GetValStrByKey("AtPara", "");
 	}
@@ -124,7 +127,7 @@ public class SMS extends EntityMyPK
 	}
 	/**
 	 邮件状态
-	 */
+	*/
 	public final MsgSta getHisEmailSta() {
 		return MsgSta.forValue(this.GetValIntByKey(SMSAttr.EmailSta));
 	}
@@ -133,7 +136,7 @@ public class SMS extends EntityMyPK
 	}
 	/**
 	 Email
-	 */
+	*/
 	public final String getEmail() {
 		return this.GetValStringByKey(SMSAttr.Email);
 	}
@@ -142,7 +145,7 @@ public class SMS extends EntityMyPK
 	}
 	/**
 	 发送给
-	 */
+	*/
 	public final String getSendToEmpNo() {
 		return this.GetValStringByKey(SMSAttr.SendTo);
 	}
@@ -163,7 +166,7 @@ public class SMS extends EntityMyPK
 	}
 	/**
 	 消息标记(可以用它来避免发送重复)
-	 */
+	*/
 	public final String getMsgFlag() {
 		return this.GetValStringByKey(SMSAttr.MsgFlag);
 	}
@@ -172,7 +175,7 @@ public class SMS extends EntityMyPK
 	}
 	/**
 	 类型
-	 */
+	*/
 	public final String getMsgType() {
 		return this.GetValStringByKey(SMSAttr.MsgType);
 	}
@@ -181,7 +184,7 @@ public class SMS extends EntityMyPK
 	}
 	/**
 	 工作ID
-	 */
+	*/
 	public final long getWorkID() {
 		return this.GetValInt64ByKey(SMSAttr.WorkID);
 	}
@@ -190,7 +193,7 @@ public class SMS extends EntityMyPK
 	}
 	/**
 	 发送人
-	 */
+	*/
 	public final String getSender() {
 		return this.GetValStringByKey(SMSAttr.Sender);
 	}
@@ -199,7 +202,7 @@ public class SMS extends EntityMyPK
 	}
 	/**
 	 记录日期
-	 */
+	*/
 	public final String getRDT() {
 		return this.GetValStringByKey(SMSAttr.RDT);
 	}
@@ -208,7 +211,7 @@ public class SMS extends EntityMyPK
 	}
 	/**
 	 标题
-	 */
+	*/
 	public final String getTitle() {
 		return this.GetValStringByKey(SMSAttr.EmailTitle);
 	}
@@ -217,7 +220,7 @@ public class SMS extends EntityMyPK
 	}
 	/**
 	 邮件内容
-	 */
+	*/
 	public final String getDocOfEmail() throws Exception {
 		String doc = this.GetValStringByKey(SMSAttr.EmailDoc);
 		if (DataType.IsNullOrEmpty(doc))
@@ -232,7 +235,7 @@ public class SMS extends EntityMyPK
 	}
 	/**
 	 邮件内容.
-	 */
+	*/
 	public final String getDoc() throws Exception {
 		String doc = this.GetValStringByKey(SMSAttr.EmailDoc);
 		if (DataType.IsNullOrEmpty(doc))
@@ -247,7 +250,7 @@ public class SMS extends EntityMyPK
 	}
 	/**
 	 打开的连接
-	 */
+	*/
 	public final String getOpenURL() {
 		return this.GetParaString(SMSAttr.OpenUrl);
 	}
@@ -255,13 +258,13 @@ public class SMS extends EntityMyPK
 		this.SetPara(SMSAttr.OpenUrl, value);
 	}
 
-	///#endregion
+		///#endregion
 
 
-	///#region 构造函数
+		///#region 构造函数
 	/**
 	 UI界面上的访问控制
-	 */
+	*/
 	@Override
 	public UAC getHisUAC()
 	{
@@ -271,13 +274,13 @@ public class SMS extends EntityMyPK
 	}
 	/**
 	 消息
-	 */
+	*/
 	public SMS()
 	{
 	}
 	/**
 	 Map
-	 */
+	*/
 	@Override
 	public Map getEnMap() {
 		if (this.get_enMap() != null)
@@ -290,10 +293,10 @@ public class SMS extends EntityMyPK
 		map.AddMyPK(true);
 
 		map.AddTBString(SMSAttr.Sender, null, "发送人(可以为空)", false, true, 0, 200, 20);
-		map.AddTBString(SMSAttr.SendTo, null, "发送给(可以为空)", false, true, 0, 200, 20);
+		map.AddTBString(SMSAttr.SendTo, null, "发送给(可以为空)", false, true, 0, 1000, 20);
 		map.AddTBDateTime(SMSAttr.RDT, "写入时间", true, false);
 
-		map.AddTBString(SMSAttr.Mobile, null, "手机号(可以为空)", false, true, 0, 30, 20);
+		map.AddTBString(SMSAttr.Mobile, null, "手机号(可以为空)", false, true, 0, 50, 20);
 		map.AddTBInt(SMSAttr.MobileSta, MsgSta.UnRun.getValue(), "消息状态", true, true);
 		map.AddTBString(SMSAttr.MobileInfo, null, "短信信息", false, true, 0, 1000, 20);
 
@@ -323,11 +326,82 @@ public class SMS extends EntityMyPK
 		return this.get_enMap();
 	}
 
-	///#endregion
+		///#endregion
 
 	/**
+	 发送邮件
+
+	 @param mail
+	 @param mailTitle
+	 @param mailDoc
+	 @return
+	*/
+	public static boolean SendEmailNowAsync(String mail, String mailTitle, String mailDoc)
+	{
+//		try
+//		{
+//			System.Net.Mail.MailMessage myEmail = new System.Net.Mail.MailMessage();
+//
+//			//邮件地址.
+//			String emailAddr = bp.difference.SystemConfig.GetValByKey("SendEmailAddress", null);
+//			if (emailAddr == null)
+//			{
+//				return false;
+//				//emailAddr = "ccbpmtester@tom.com";
+//			}
+//
+//			String emailPassword = bp.difference.SystemConfig.GetValByKey("SendEmailPass", null);
+//			if (emailPassword == null)
+//			{
+//				return false;
+//				emailPassword = "ccbpm123";
+//			}
+//
+//			mailDoc = DataType.ParseText2Html(mailDoc);
+//
+//			String displayName = bp.difference.SystemConfig.GetValByKey("SendEmailDisplayName", "驰骋BPM");
+//			myEmail.From = new System.Net.Mail.MailAddress(emailAddr, displayName, System.Text.Encoding.UTF8);
+//
+//			myEmail.To.Add(mail);
+//			myEmail.setSubject(mailTitle);
+//			myEmail.setSubjectEncoding(System.Text.Encoding.UTF8); //邮件标题编码
+//			myEmail.setIsBodyHtml(true);
+//			myEmail.setBody(mailDoc);
+//			myEmail.setBodyEncoding(System.Text.Encoding.UTF8); //邮件内容编码
+//			myEmail.setIsBodyHtml(true); //是否是HTML邮件
+//			myEmail.setPriority(MailPriority.High); // 邮件优先级
+//
+//			SmtpClient client = new SmtpClient();
+//			client.setUseDefaultCredentials(true);
+//			if (bp.difference.SystemConfig.GetValByKeyInt("SendEmailEnableSsl", 1) == 1)
+//			{
+//				client.setEnableSsl(true); //经过ssl加密.
+//			}
+//			else
+//			{
+//				client.setEnableSsl(false);
+//			}
+//
+//			client.Credentials = new System.Net.NetworkCredential(emailAddr, emailPassword);
+//			client.Port = bp.difference.SystemConfig.GetValByKeyInt("SendEmailPort", 587); //使用的端口
+//			client.Host = bp.difference.SystemConfig.GetValByKey("SendEmailHost", "smtp.gmail.com");
+//
+//			Object userState = myEmail;
+//			//调用自带的异步方法
+//			client.Send(myEmail);
+//		   /* client.SendMailAsync(myEmail);
+//		    client.SendAsync(myEmail, userState);*/
+//		}
+//		catch (RuntimeException e)
+//		{
+//			Log.DebugWriteError(e.getMessage());
+//			return false;
+//		}
+		return true;
+}
+	/**
 	 SAAS发送.
-	 */
+	*/
 	public final void SendMsgToSAAS() throws Exception {
 		//获取设置.
 		String messageUrl = bp.difference.SystemConfig.getAppSettings().get("HandlerOfMessage").toString();
@@ -369,89 +443,52 @@ public class SMS extends EntityMyPK
 			json += " \"Url\":\"" + this.getOpenURL() + " \"}";
 		}
 		{
-			//微信
+		//微信
 			//注册到url里面去.
 			bp.tools.HttpClientUtil.doPost(httpUrl, json,null);
 		}
 	}
 	/**
 	 插入之后执行的方法.
-	 */
+	*/
 	@Override
 	protected void afterInsert() throws Exception
 	{
 		try
 		{
-			//如果是SAAS模式.
-			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
-			{
-				SendMsgToSAAS();
+			bp.da.Log.DefaultLogWriteLine(LogType.Info, "发送消息");
+
+			// 检查是否为SAAS模式并提前返回
+			if (isSaasMode()) {
+				bp.da.Log.DebugWriteInfo("SAAS模式不发送消息。");
 				return;
 			}
 
-
-			if (this.getHisEmailSta() != MsgSta.UnRun)
-			{
+			if (this.getHisEmailSta() != MsgSta.UnRun){
 				return;
-			}
-
-
-			///#region 发送邮件
-			if (this.getPushModel().contains("Email") == true && DataType.IsNullOrEmpty(this.getEmail()) == false)
-			{
-				String emailStrs = this.getEmail();
-				emailStrs = emailStrs.replace(",", ";");
-				emailStrs = emailStrs.replace("，", ";");
 
 			}
 
-			///#endregion 发送邮件
+			// 解析参数并获取节点信息
+			String fkFlow = extractParameter("FK_Flow");
+			int nodeId = Integer.parseInt(extractParameter("NodeID"));
 
-
-			///#region 发送短消息 调用接口
-			String messageUrl = bp.difference.SystemConfig.getAppSettings().get("HandlerOfMessage").toString();
-			if (DataType.IsNullOrEmpty(messageUrl) == true)
-			{
-				return;
+			// 获取节点消息配置
+			PushMsg pm = getPushMsgConfig(fkFlow, nodeId);
+			if (pm == null) {
+				return; // 或抛出异常，取决于业务需求
 			}
 
-			String httpUrl = "";
-			String json = "{";
-			json += " \"sender\": \"" + WebUser.getNo() + "\",";
-			json += " \"sendTo\": \"" + this.getSendToEmpNo() + "\",";
-			json += " \"tel\": \"" + this.getMobile() + "\",";
-			json += " \"title\":\"" + this.getTitle() + "\",";
-			json += " \"oid\":\"" + this.getWorkID() + "\",";
-			json += " \"msgFlag\":\"" + this.getMsgFlag().replace("WKAlt", "") + "\",";
-			json += " \"content\":\"" + this.getMobileInfo() + " \",";
-			json += " \"openUrl\":\"" + this.getOpenURL() + " \"}";
+			try {
+				// 发送消息
+				sendMessage(pm);
 
-			//soap = BP.WF.Glo.GetPortalInterfaceSoapClient();
-			//邮件
-			if (SystemConfig.getMessageIsEnableEmail() == true)
-			{
-				bp.wf.OverrideEvent.SendToEmail(this);
-				//soap.SendToCCMSG(this.MyPK, WebUser.getNo(), this.SendToEmpNo, this.Mobile, this.MobileInfo, this.Title, this.OpenURL);
+				// 记录日志
+				bp.da.Log.DebugWriteInfo("消息发送成功");
+			}catch (Exception ex){
+				bp.da.Log.DebugWriteError(ex);
 			}
 
-			//钉钉
-			if (SystemConfig.getMessageIsEnableDingDing() == true)
-			{
-				bp.wf.OverrideEvent.SendToDingDing(this);
-			}
-
-			//微信
-			if (SystemConfig.getMessageIsEnableWeiXin() == true)
-			{
-				bp.wf.OverrideEvent.SendToWeiXin(this);
-			}
-			//url
-			if (SystemConfig.getMessageIsEnableSelf() == true)
-			{
-				bp.wf.OverrideEvent.MessageIsEnableSelf(this);
-			}
-
-			///#endregion 发送短消息 调用接口
 		}
 		catch (RuntimeException ex)
 		{
@@ -459,9 +496,63 @@ public class SMS extends EntityMyPK
 		}
 		super.afterInsert();
 	}
+
+	private boolean isSaasMode() {
+		return bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS;
+	}
+
+	private String extractParameter(String key) {
+		if(DataType.IsNullOrEmpty(this.getAtPara())){
+			return "";
+		}
+		String[] atPara = this.getAtPara().split("@");
+		for (String str : atPara) {
+			if (str.startsWith(key + "=")) {
+				return str.split("=")[1];
+			}
+		}
+		return "";
+	}
+
+	private PushMsg getPushMsgConfig(String fkFlow, int nodeId) throws Exception {
+		PushMsgs pms = new PushMsgs();
+		// 判断是否存在
+		if (pms.Retrieve(PushMsgAttr.FlowNo, fkFlow, PushMsgAttr.NodeID, nodeId, PushMsgAttr.EventNo, "SendSuccess") != 0) {
+			return pms.ToJavaList().get(0);
+		}
+		return null;
+	}
+
+	private void sendMessage(PushMsg pm) throws Exception {
+		// 邮件
+		if (pm.getIsEnableEmail() == 1) {
+			bp.wf.OverrideEvent.SendToEmail(this);
+		}
+		// 短信
+		if (pm.getIsEnableSMS() == 1) {
+			bp.wf.OverrideEvent.SendToMobile(this);
+		}
+		// 钉钉
+		if (bp.difference.SystemConfig.getMessageIsEnableDingDing()) {
+			bp.wf.OverrideEvent.SendToDingDing(this);
+		}
+		// 企业微信
+		if (bp.difference.SystemConfig.getMessageIsEnableWeiXin()) {
+			bp.wf.OverrideEvent.SendToWeiXin(this);
+		}
+		// 自定义
+		if (bp.difference.SystemConfig.getMessageIsEnableSelf()) {
+			//bp.wf.OverrideEvent.MessageIsEnableSelf(this);
+		}
+		// 发送RabbitMQ消息
+		if (bp.difference.SystemConfig.getMessageIsEnableRabbitMQ() == true){
+			//bp.wf.OverrideEvent.SendToRabbitMQ(this);
+		}
+	}
+
 	/**
 	 设置已读
-	 */
+	*/
 	public final void DoRead() throws Exception {
 
 		this.setItIsRead(1);

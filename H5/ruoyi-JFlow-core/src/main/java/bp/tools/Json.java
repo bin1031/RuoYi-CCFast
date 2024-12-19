@@ -13,13 +13,16 @@ import com.google.gson.stream.JsonWriter;
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 
+import java.awt.geom.Arc2D;
 import java.awt.geom.Arc2D.Float;
 import java.io.IOException;
 import java.math.BigDecimal;
-import java.util.Enumeration;
-import java.util.HashMap;
-import java.util.Hashtable;
-import java.util.Iterator;
+import java.util.*;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 
 
 public class Json
@@ -300,80 +303,99 @@ public class Json
 	 *
 	 * param table DataTable对象
 	 */
-	public static String ToJson(DataTable table)
-	{
+	public static String ToJson(DataTable table)   {
 		StringBuilder jsonString = new StringBuilder("[");
-
 		//先给 oldName 给值.
 		for (DataColumn column : table.Columns)
 		{
 			if (column.oldColumnName==null  )
 				column.oldColumnName=column.ColumnName;
 		}
+		//定义线程大小,用多线程转换DataTable(row多时很耗时)
+		ExecutorService executorService = Executors.newFixedThreadPool(5);
 
-
-		DataRowCollection drc = table.Rows;
-		for (int i = 0; i < drc.size(); i++)
-		{
-			jsonString.append("{");
-			for (DataColumn column : table.Columns)
-			{
-				jsonString.append("\"" +  column.ColumnName + "\":");
-
-				Object obj = drc.get(i).getValue(column.oldColumnName);
-
-				if (DataType.IsNullOrEmpty(obj)==true)
-				{
-					obj = drc.get(i).getValue(column.ColumnName);	//解决构造tabele的问题.
-					if (obj==null)
-					{
-						jsonString.append("\"\",");
-						continue;
+		// 使用lambda表达式提交任务
+		List<Future<String>> futures = table.Rows.stream()
+				.map(item -> executorService.submit(() -> dxc(table,item)))
+				.collect(Collectors.toList());
+		// 获取结果
+		List<String> results = futures.stream()
+				.map(future -> {
+					try {
+						return future.get(); // 阻塞获取每个任务的结果
+					} catch (Exception e) {
+						throw new RuntimeException(e);
 					}
-				}
-
-
-				if (column.DataType == Integer.class
-						|| column.DataType == Long.class
-						|| column.DataType == long.class
-						|| column.DataType == Float.class
-						|| column.DataType == java.lang.Float.class
-						|| column.DataType == float.class
-						|| column.DataType == Double.class
-						|| column.DataType == double.class
-				)
-				{
-					if(obj.equals(""))
-						jsonString.append("\"\",");
-					else
-
-						//Long型测试 问题待定
-						if( column.DataType == Long.class
-								|| column.DataType == long.class)
-							jsonString.append("\"" + obj.toString() + "\",");
-						else
-							jsonString.append("" + obj.toString() + ",");
-					continue;
-				}
-
-
-				String str=obj.toString();
-				if (str.equals("true") || str.equals("false"))
-				{
-					jsonString.append(str + ",");
-					continue;
-				}else{
-
-					jsonString.append("\"" + ToJsonStr(str) + "\",");
-					continue;
-				}
-
-
-			}
-			jsonString = new StringBuilder(DeleteLast(jsonString.toString()) + "},");
+				})
+				.collect(Collectors.toList());
+		executorService.shutdown();
+		try{
+			executorService.awaitTermination(1, TimeUnit.DAYS);
+		}catch (Exception e){
+			e.printStackTrace();
 		}
-
+		results.stream().forEach(i->{jsonString.append(i);});
 		return DeleteLast(jsonString.toString()) + "]";
+	}
+	//处理DataRow 转json
+	private static String dxc(DataTable table,DataRow drc){
+		StringBuilder jsonString = new StringBuilder("");
+		jsonString.append("{");
+
+		for (DataColumn column : table.Columns)
+		{
+			jsonString.append("\"" +  column.ColumnName + "\":");
+
+			Object obj = drc.getValue(column.oldColumnName);
+
+			if (DataType.IsNullOrEmpty(obj)==true)
+			{
+				obj = drc.getValue(column.ColumnName);	//解决构造tabele的问题.
+				if (obj==null)
+				{
+					jsonString.append("\"\",");
+					continue;
+				}
+			}
+			if (column.DataType == Integer.class
+					|| column.DataType == Long.class
+					|| column.DataType == long.class
+					|| column.DataType == Arc2D.Float.class
+					|| column.DataType == java.lang.Float.class
+					|| column.DataType == float.class
+					|| column.DataType == Double.class
+					|| column.DataType == double.class
+			)
+			{
+				if(obj.equals(""))
+					jsonString.append("\"\",");
+				else
+
+					//Long型测试 问题待定
+					if( column.DataType == Long.class
+							|| column.DataType == long.class)
+						jsonString.append("\"" + obj.toString() + "\",");
+					else
+						jsonString.append("" + obj.toString() + ",");
+				continue;
+			}
+
+
+			String str=obj.toString();
+			if (str.equals("true") || str.equals("false"))
+			{
+				jsonString.append(str + ",");
+				continue;
+			}else{
+
+				jsonString.append("\"" + ToJsonStr(str) + "\",");
+				continue;
+			}
+
+
+		}
+		jsonString = new StringBuilder(DeleteLast(jsonString.toString()) + "},");
+		return jsonString.toString();
 	}
 
 

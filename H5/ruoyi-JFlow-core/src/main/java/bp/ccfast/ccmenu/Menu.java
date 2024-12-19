@@ -5,7 +5,7 @@ import bp.en.*; import bp.en.Map;
 import bp.en.Map;
 import bp.sys.*;
 
-/** 
+/**
  菜单
 */
 public class Menu extends EntityNoName
@@ -29,7 +29,7 @@ public class Menu extends EntityNoName
 		}
 		return uac;
 	}
-	/** 
+	/**
 	 系统编号
 	*/
 	public final String getSystemNo() {
@@ -38,7 +38,7 @@ public class Menu extends EntityNoName
 	public final void setSystemNo(String value)  {
 		this.SetValByKey(MenuAttr.SystemNo, value);
 	}
-	/** 
+	/**
 	 组织编号
 	*/
 	public final String getOrgNo() {
@@ -47,7 +47,7 @@ public class Menu extends EntityNoName
 	public final void setOrgNo(String value)  {
 		this.SetValByKey(MenuAttr.OrgNo, value);
 	}
-	/** 
+	/**
 	 标记
 	*/
 	public final String getMark() {
@@ -56,7 +56,7 @@ public class Menu extends EntityNoName
 	public final void setMark(String value)  {
 		this.SetValByKey(MenuAttr.Mark, value);
 	}
-	/** 
+	/**
 	 Tag 1
 	*/
 	public final String getTag1() {
@@ -76,7 +76,7 @@ public class Menu extends EntityNoName
 	//        this.SetValByKey(MenuAttr.CtrlWay, (int)value);
 	//    }
 	//}
-	/** 
+	/**
 	 功能
 	*/
 	public final MenuType getHisMenuType() {
@@ -86,7 +86,7 @@ public class Menu extends EntityNoName
 		this.SetValByKey(MenuAttr.MenuType, value.getValue());
 	}
 
-	/** 
+	/**
 	 是否启用
 	*/
 	public final boolean getItIsEnable() {
@@ -95,7 +95,7 @@ public class Menu extends EntityNoName
 	public final void setItIsEnable(boolean value)  {
 		this.SetValByKey(MenuAttr.IsEnable, value);
 	}
-	/** 
+	/**
 	 是否是ccSytem
 	*/
 	//public MenuType MenuType
@@ -109,7 +109,7 @@ public class Menu extends EntityNoName
 	//        this.SetValByKey(MenuAttr.MenuType, (int)value);
 	//    }
 	//}
-	/** 
+	/**
 	 类别编号
 	*/
 	public final String getModuleNo() {
@@ -118,7 +118,7 @@ public class Menu extends EntityNoName
 	public final void setModuleNo(String value)  {
 		this.SetValByKey(MenuAttr.ModuleNo, value);
 	}
-	/** 
+	/**
 	 模式
 	*/
 	public final String getMenuModel() {
@@ -133,7 +133,7 @@ public class Menu extends EntityNoName
 	public final void setIcon(String value)  {
 		this.SetValByKey(MenuAttr.Icon, value);
 	}
-	/** 
+	/**
 	 菜单工作类型 0=自定义菜单， 1=系统菜单，不可以删除.
 	*/
 	public final int getWorkType() {
@@ -155,7 +155,7 @@ public class Menu extends EntityNoName
 		this.SetValByKey(MenuAttr.MobileUrlExt, value);
 	}
 	public boolean ItIsCheck = false;
-	/** 
+	/**
 	 标记
 	*/
 	public final int getIdx() {
@@ -169,17 +169,17 @@ public class Menu extends EntityNoName
 
 
 		///#region 构造方法
-	/** 
+	/**
 	 菜单
 	*/
 	public Menu()
 	{
 	}
 
-	/** 
+	/**
 	 业务处理.
-	 
-	 @return 
+
+	 @return
 	*/
 	@Override
 	protected boolean beforeInsert() throws Exception
@@ -231,7 +231,7 @@ public class Menu extends EntityNoName
 		Map map = new Map("GPM_Menu", "菜单"); // 类的基本属性.
 		map.setEnType(EnType.Sys);
 
-		map.AddTBStringPK(MenuAttr.No, null, "编号", false, false, 1, 90, 50);
+		map.AddTBStringPK(MenuAttr.No, null, "编号", false, false, 1, 150, 50);
 		map.AddTBString(MenuAttr.Name, null, "名称", true, false, 0, 300, 200, true);
 
 		map.AddTBString(MenuAttr.MenuModel, null, "菜单模式", true, true, 0, 50, 50);
@@ -244,15 +244,25 @@ public class Menu extends EntityNoName
 
 		// @0=系统根目录@1=系统类别@2=系统.
 		map.AddDDLSysEnum(MenuAttr.OpenWay, 1, "打开方式", true, true, MenuAttr.OpenWay, "@0=新窗口@1=本窗口@2=覆盖新窗口");
-
-		map.AddTBString(MenuAttr.UrlExt, null, "PC端连接", true, false, 0, 500, 200, true);
+		// --- 添加vue3路由支持 ---
+		// --- 23-11-19
+		String PCLinkHelpDocs = "如果是菜单对应的是Vue组件，需要配置此项和Vue文件地址，此项可以自定义，但是需要携带url参数";
+		PCLinkHelpDocs += "\n例如/StudentSearch?EnName=TS.Demo.Student";
+		PCLinkHelpDocs += "\n也支持url连接，以http/https开头，例如https://www.baidu.com";
+		map.AddTBString(MenuAttr.UrlExt, null, "路由配置", true, false, 0, 500, 200, false, PCLinkHelpDocs);
+//		map.AddTBString(MenuAttr.UrlExt, null, "PC端连接", true, false, 0, 500, 200, true);
+		map.AddTBString(MenuAttr.Alias, null, "别名", false, false, 0, 500, 300);
+		map.AddTBString(MenuAttr.path, null, "path", false, false, 0, 50, 50);
+		map.AddTBString(MenuAttr.UrlPath, null, "vue文件路径", false, false, 0, 50, 50);
+		map.AddDDLStringEnum(MenuAttr.IframeOpenType,"inner","iframe打开方式","@inner=内嵌@outer=外部",true,"iframe打开方式，可以为项目内打开或者新窗口打开,<p style='color:red'>仅当链接为url时有效<p>",false);
+		// --- end -----------
 		map.AddTBString(MenuAttr.MobileUrlExt, null, "移动端连接", true, false, 0, 500, 200, true);
 
 		map.AddBoolean(MenuAttr.IsEnable, true, "是否启用?", true, true);
 
 		map.AddTBString(MenuAttr.Icon, null, "Icon", true, false, 0, 50, 50, true);
 		//  map.AddTBString(MenuAttr.ModuleNo, null, "ModuleNo", false, false, 0, 50, 50);
-		map.AddTBString(MenuAttr.SystemNo, null, "SystemNo", false, false, 0, 50, 50);
+		map.AddTBString(MenuAttr.SystemNo, null, "SystemNo", false, false, 0, 150, 50);
 
 		//隶属模块，可以让用户编辑。
 		map.AddDDLSQL(MenuAttr.ModuleNo, null, "隶属模块编号", "SELECT No,Name FROM GPM_Module WHERE SystemNo='@SystemNo'", true);
@@ -265,6 +275,8 @@ public class Menu extends EntityNoName
 
 		map.AddTBString(MenuAttr.OrgNo, null, "OrgNo", true, false, 0, 50, 20);
 		map.AddTBInt(MenuAttr.Idx, 0, "顺序号", true, false);
+		//@0=不共享@1=按照系统权限设置
+		map.AddTBInt("ShareOrgSln", 0, "组织共享方案", true, false);
 		map.AddTBAtParas(500);
 		this.set_enMap(map);
 		return this.get_enMap();
@@ -298,9 +310,11 @@ public class Menu extends EntityNoName
 		String sql = "";
 
 			///#region 删除实体。
-		if (this.getMenuModel().equals("Dict") == true || this.getMenuModel().equals("DBList") == true || this.getMenuModel().equals("Bill") == true)
+		if (this.getMenuModel().equals("Dict") == true || this.getMenuModel().equals("EntityNoName") == true  || this.getMenuModel().equals("DBList") == true || this.getMenuModel().equals("Bill") == true)
 		{
-			String frmID = this.getUrlExt();
+			String frmID = this.GetValStringByKey("FrmID");
+			if(DataType.IsNullOrEmpty(frmID) == true)
+				frmID = this.getUrlExt();
 			if (frmID.contains("?") || frmID.contains("="))
 			{
 				frmID = this.GetParaString("EnPKVal");
@@ -337,13 +351,13 @@ public class Menu extends EntityNoName
 
 
 		///#region 移动方法.
-	/** 
+	/**
 	 向上移动
 	*/
 	public final void DoUp() throws Exception {
 		this.DoOrderUp(MenuAttr.ModuleNo, this.getModuleNo(), ModuleAttr.Idx);
 	}
-	/** 
+	/**
 	 向下移动
 	*/
 	public final void DoDown() throws Exception

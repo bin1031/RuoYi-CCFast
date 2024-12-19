@@ -16,16 +16,21 @@ public class WorkCheck
 	 节点ID
 	*/
 	public int NodeID = 0;
+	/**
+	 * 时序模式 0 倒序 1正序
+	 */
+	public int FWCTimeModel = 0;
 	/** 
 	 流程编号
 	*/
 	public String FlowNo = null;
-	public WorkCheck(String flowNo, int nodeID, long workid, long fid)
+	public WorkCheck(String flowNo, int nodeID, long workid, long fid,int fwcTimeModel)
 	{
 		this.FlowNo= flowNo;
 		this.NodeID = nodeID;
 		this.WorkID = workid;
 		this.FID = fid;
+		this.FWCTimeModel = fwcTimeModel;
 	}
 	/** 
 	 获取主键32位
@@ -93,7 +98,8 @@ public class WorkCheck
 			{
 				qo.AddWhere(TrackAttr.WorkID, this.FID);
 				qo.addOr();
-				qo.AddWhere(TrackAttr.WorkID, this.WorkID);
+				//qo.AddWhere(TrackAttr.WorkID, this.WorkID);
+				qo.addSQL(TrackAttr.WorkID + "=" + this.WorkID);
 			}
 			else
 			{
@@ -105,11 +111,17 @@ public class WorkCheck
 					qo.AddWhere(TrackAttr.FID, this.WorkID);
 				}
 			}
-
-			qo.addOrderByDesc(TrackAttr.RDT);
-
+			// 如果存在旧数据，还是按照时间排序，否则按照主键排序
+			String tableName = "ND" + Integer.parseInt(this.FlowNo) + "Track";
+			String strPK = DBAccess.RunSQLReturnString("SELECT MIN(MyPK) FROM " + tableName + " WHERE WorkID = " + this.WorkID);
+			if(this.FWCTimeModel == 0)
+				if(strPK.length() < 18) qo.addOrderByDesc(TrackAttr.RDT);
+				else qo.addOrderByDesc(TrackAttr.MyPK);
+			if(this.FWCTimeModel == 1)
+				if(strPK.length() < 18) qo.addOrderBy(TrackAttr.RDT);
+				else qo.addOrderBy(TrackAttr.MyPK);
 			String sql = qo.getSQL();
-			sql = sql.replace("WF_Track", "ND" + Integer.parseInt(this.FlowNo) + "Track");
+			sql = sql.replace("WF_Track", tableName);
 			DataTable dt = null;
 
 			//修复track 表.

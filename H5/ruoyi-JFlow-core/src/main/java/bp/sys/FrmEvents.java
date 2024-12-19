@@ -11,34 +11,34 @@ import net.sf.json.JSONObject;
 
 import java.util.*;
 
-/** 
+/**
  事件
 */
 public class FrmEvents extends EntitiesMyPK
 {
-	/** 
+	/**
 	 执行事件
-	 
+
 	 @param dotype 执行类型
 	 @param en 数据实体
 	 @return null 没有事件，其他为执行了事件。
 	*/
 	public final String DoEventNode(String dotype, Entity en) throws Exception {
-		// return null; // 2019-08-27 取消节点事件 zl 
+		// return null; // 2019-08-27 取消节点事件 zl
 		return DoEventNode(dotype, en, null);
 	}
-	/** 
+	/**
 	 执行事件
-	 
+
 	 @param dotype 执行类型
 	 @param en 数据实体
 	 @param atPara 参数
 	 @return null 没有事件，其他为执行了事件。
-	 
+
 	 不再使用节点事件 2019-08-27 zl
 	 原调用点有两处：（1）FrmEvent.cs 中的DoEventNode()； （2）Flow.cs中的DoFlowEventEntity()方法中，3973行 fes.DoEventNode(doType, en, atPara)。
 	 现在都已经取消调用
-	 
+
 	*/
 	public final String DoEventNode(String dotype, Entity en, String atPara) throws Exception {
 		if (this.size()== 0)
@@ -61,13 +61,13 @@ public class FrmEvents extends EntitiesMyPK
 		}
 	}
 
-	/** 
+	/**
 	 执行事件，事件标记是 EventList.
-	 
+
 	 @param dotype 执行类型
 	 @param en 数据实体
 	 @param atPara 特殊的参数格式@key=value 方式.
-	 @return 
+	 @return
 	*/
 	private String _DoEventNode(String dotype, Entity en, String atPara) throws Exception {
 		if (this.size()== 0)
@@ -89,6 +89,8 @@ public class FrmEvents extends EntitiesMyPK
 		{
 			/* 获得业务单元，开始执行他 */
 			BuessUnitBase enBuesss = bp.sys.base.Glo.GetBuessUnitEntityByEnName(nev.getDoDoc());
+			if (enBuesss==null)
+				return null;
 			enBuesss.WorkID = Long.parseLong(en.getPKVal().toString());
 			return enBuesss.DoIt();
 		}
@@ -121,9 +123,11 @@ public class FrmEvents extends EntitiesMyPK
 		doc = doc.replace("@WebUser.No", WebUser.getNo());
 		doc = doc.replace("@WebUser.Name", WebUser.getName());
 		doc = doc.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
+		doc = doc.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 		doc = doc.replace("@FK_Node", nev.getFrmID().replace("ND", ""));
 		doc = doc.replace("@FrmID", nev.getFrmID());
 		doc = doc.replace("@FK_MapData", nev.getFrmID());
+		doc = doc.replace("@RDT", DataType.getCurrentDateTime());
 
 		doc = doc.replace("@WorkID", en.GetValStrByKey("OID", "@WorkID"));
 		doc = doc.replace("@WebUser.OrgNo", WebUser.getOrgNo());
@@ -309,7 +313,7 @@ public class FrmEvents extends EntitiesMyPK
 				}
 				catch (RuntimeException ex)
 				{
-					throw new RuntimeException(nev.MsgError(en) + ",异常信息:" + ex.getMessage());
+					throw new RuntimeException(nev.MsgError(en) + ",执行的SQL:"+doc+",异常信息:" + ex.getMessage());
 				}
 			case URLOfSelf:
 				Object tempVar2 = doc;
@@ -483,7 +487,13 @@ public class FrmEvents extends EntitiesMyPK
 				}
 				catch (RuntimeException ex)
 				{
-					throw new RuntimeException("@执行事件(" + ev.getTitle() + ")期间出现错误:" + ex.getMessage());
+					//增加判断，可自定义事件返回信息
+					if(DataType.IsNullOrEmpty(ex.getMessage())) {
+						throw new RuntimeException("@执行事件(" + ev.getTitle() + ")期间出现错误:" + ex.getMessage());
+					}
+					else{
+						throw new RuntimeException("@"+ex.getMessage());
+					}
 				}
 			case WebApi:
 				try
@@ -503,7 +513,7 @@ public class FrmEvents extends EntitiesMyPK
 					if (urlExt.contains("@WebApiHost"))//可以替换配置文件中配置的webapi地址
 						urlExt = urlExt.replace("@WebApiHost", bp.difference.SystemConfig.GetValByKey("WebApiHost",""));
 					String urlUodel = nev.GetValStringByKey("PostModel"); //模式. Post,Get
-					int paraMode = nev.GetValIntByKey("ParaModel"); //参数模式. 0=自定义模式， 1=全量模式.
+					int paraMode = nev.GetValIntByKey("ParaMoel"); //参数模式. 0=自定义模式， 1=全量模式.
 					String pdocs = nev.GetValStringByKey("ParaDocs"); //参数内容.  对自定义模式有效.
 					String paraDTModel = nev.GetValStringByKey("ParaDTModel"); //参数内容.  对自定义模式有效.
 					boolean isJson = false;
@@ -511,11 +521,38 @@ public class FrmEvents extends EntitiesMyPK
 					{
 						isJson = true;
 					}
-
-					//全量参数模式. 
+					//全量参数模式.
 					if (paraMode == 1)
 					{
-						pdocs = en.ToJson(false);
+						Hashtable hashtableJson=new Hashtable();
+						hashtableJson.put("MainTable",en.ToJson(false));
+						//从表数据
+						ArrayList<Entities> entitiesArrayList=en.GetDtlsDatasOfList();
+						//多个从表的情况下
+						for(Entities  entities : entitiesArrayList){
+							GEDtls geDtls=(GEDtls)entities;
+							Entity entity=geDtls.getNewEntity();
+							GEDtl geDtl=(GEDtl) entity;
+							QueryObject queryObject=new QueryObject(geDtls);
+							queryObject.AddWhere(MapDtlAttr.RefPK,en.getPKVal());
+							queryObject.DoQuery();
+							hashtableJson.put(geDtl.MapDtlNo,geDtls.ToJson());
+							if(geDtls.size()>0){
+								//查找从表字段附件信息
+								//一个从表多个数据
+								for(Entity geDtlFrm :geDtls) {
+									GEDtl geDtlFrmDB=(GEDtl) geDtlFrm;
+									FrmAttachmentDBs frmAttachmentDBs=new FrmAttachmentDBs();
+									QueryObject queryObject1Frm=new QueryObject(frmAttachmentDBs);
+									queryObject1Frm.AddWhere(FrmAttachmentDBAttr.RefPKVal,geDtlFrm.getPKVal());
+									queryObject1Frm.addAnd();
+									queryObject1Frm.AddWhere(FrmAttachmentDBAttr.FK_MapData,geDtl.MapDtlNo);
+									queryObject1Frm.DoQuery();
+									hashtableJson.put(geDtl.MapDtlNo+"_Ath_"+geDtlFrm.getPKVal(),frmAttachmentDBs.ToJson());
+								}
+							}
+					   }
+						pdocs=bp.tools.Json.ToJson(hashtableJson);
 					}
 					else
 					{
@@ -539,16 +576,26 @@ public class FrmEvents extends EntitiesMyPK
 						}
 					}
 
+
+					if (DataType.IsNullOrEmpty(pdocs) == true)
+						pdocs = en.ToJson();
+
+					//保障数据的安全问题.
+					if (urlExt.contains("Token=") == false)
+						urlExt += "&Token=" + WebUser.getToken() + "&UserNo=" + WebUser.getNo();
+
 					//判断提交模式.
 					String result = "";
 					if (urlUodel.toLowerCase().equals("get") == true)
-						result = HttpClientUtil.doGet(urlExt); //返回字符串.
+						result = DataType.ReadURLContextByGET(urlExt, 9000); //返回字符串.
 					else
-						result = HttpClientUtil.doPostJson(urlExt, pdocs);
+						result = bp.tools.HttpClientUtil.doPostJson(urlExt, pdocs);
 					if (DataType.IsNullOrEmpty(result) == true)
 					{
 						throw new RuntimeException("@执行WebAPI[" + urlExt + "]没有返回结果值");
 					}
+					if (result.equals("0") == true)
+						throw new Exception("@执行["+dotype+"]WebAPI[" + urlExt + "]链接异常...");
 					//数据序列化
 					JSONObject jsonData = JSONObject.fromObject(result);
 					//code=200，表示请求成功，否则失败
@@ -565,20 +612,35 @@ public class FrmEvents extends EntitiesMyPK
 				}
 			case SFProcedure:
 				///#endregion 自定义存储过程
-				return "";
+				String doDoc = nev.getDoDoc();
+				SFProcedure pro = new SFProcedure();
+				pro.setNo(doDoc);
+				if(pro.RetrieveFromDBSources()!=0){
+					Hashtable ht = en.getRow();
+					if (atPara != null){
+						AtPara ap = new AtPara(atPara);
+						for (String s : ap.getHisHT().keySet())
+						{
+							if(ht.containsKey(s) == false)
+								ht.put(s,ap.GetValStrByKey(s));
+						}
+					}
+					return pro.Exec(ht);
+				}
+				throw new RuntimeException("@自定义过程[" + doDoc+"]信息丢失,请联系管理员");
 			default:
 				throw new RuntimeException("@no such way." + nev.getHisDoType().toString());
 		}
 	}
-	/** 
+	/**
 	 事件
 	*/
 	public FrmEvents()
 	{
 	}
-	/** 
+	/**
 	 事件
-	 
+
 	 @param fk_MapData FK_MapData
 	*/
 	public FrmEvents(String fk_MapData) throws Exception {
@@ -586,9 +648,9 @@ public class FrmEvents extends EntitiesMyPK
 		qo.AddWhere(FrmEventAttr.FrmID, fk_MapData);
 		qo.DoQuery();
 	}
-	/** 
+	/**
 	 事件
-	 
+
 	 @param nodeID 按节点ID查询
 	*/
 	public FrmEvents(int nodeID) throws Exception {
@@ -608,8 +670,8 @@ public class FrmEvents extends EntitiesMyPK
 		qo.DoQuery();
 	}
 
-	/** 
-	 得到它的 Entity 
+	/**
+	 得到它的 Entity
 	*/
 	@Override
 	public Entity getNewEntity()
@@ -619,18 +681,18 @@ public class FrmEvents extends EntitiesMyPK
 
 
 		///#region 为了适应自动翻译成java的需要,把实体转换成List.
-	/** 
+	/**
 	 转化成 java list,C#不能调用.
-	 
+
 	 @return List
 	*/
 	public final java.util.List<FrmEvent> ToJavaList()
 	{
 		return (java.util.List<FrmEvent>)(Object)this;
 	}
-	/** 
+	/**
 	 转化成list
-	 
+
 	 @return List
 	*/
 	public final ArrayList<FrmEvent> Tolist()

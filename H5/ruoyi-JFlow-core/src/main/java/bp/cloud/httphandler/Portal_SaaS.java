@@ -6,6 +6,7 @@ import bp.port.Emp;
 import bp.port.EmpAttr;
 import bp.port.Emps;
 import bp.cloud.*;
+import net.sf.json.JSONObject;
 
 import java.util.Hashtable;
 
@@ -40,6 +41,11 @@ public class Portal_SaaS extends bp.difference.handler.DirectoryPageBase
 		return bp.tools.Json.ToJson(dt);
 	}
 
+	/**
+	 * JFlow要用到，根据OrgNo获取对应的组织数据
+	 * @return
+	 * @throws Exception
+	 */
 	public final String GetOrgByNo() throws Exception {
 		String no = this.GetRequestVal("OrgNo");
 		if(DataType.IsNullOrEmpty(no)){
@@ -52,30 +58,60 @@ public class Portal_SaaS extends bp.difference.handler.DirectoryPageBase
 		}
 		return org.ToJson();
 	}
-	public String User_OrgNos()
-	{
-		String userId = this.GetRequestVal("UserID");
-		String pass = this.GetRequestVal("pass");
+
+	/**
+	 * JFlow要用到，根据UserID获取对应的组织集合
+	 * @return
+	 * @throws Exception
+	 */
+	public String GetOrgs() throws Exception {
+		DataTable orgs = new DataTable();
+		orgs.Columns.Add("no");	//组织编号
+		orgs.Columns.Add("name"); //组织名称
+		String userNo = this.GetRequestVal("UserID");
+		bp.cloud.Emps emps = new bp.cloud.Emps();
+		emps.Retrieve("UserID", userNo);
+		DataTable dt = emps.ToDataTableField();
+		for (int i = 0; i < dt.Rows.size(); i++)
+		{
+			DataRow emp = dt.Rows.get(i);
+			String orgNo = emp.getValue("OrgNo").toString();
+			bp.cloud.Org org = new bp.cloud.Org();
+			org.setNo(orgNo);
+			if (org.RetrieveFromDBSources() == 0)
+			{
+				return "err@组织不存在.组织编号["+ orgNo + "]";
+			}
+
+			DataRow dr = orgs.NewRow();
+			dr.setValue("no", org.getNo());
+			dr.setValue("name", org.getName());
+			orgs.Rows.add(dr);
+		}
+		return bp.tools.Json.ToJson(orgs);
+	}
+	public String User_OrgNos() throws Exception {
+		String userId = this.GetRequestVal("TB_No");
+		String pass = this.GetRequestVal("TB_PW");
 		if (DataType.IsNullOrEmpty(userId) == true)
 			return "err@请输入用户的登录账号";
 
-		String sql = " SELECT A.OrgNo as No,B.Name,B.OrgSta From Port_Emp A ,Port_Org B Where  A.OrgNo=B.No  " +
-				"AND UserID=" + SystemConfig.getAppCenterDBVarStr() + "UserID and A.pass=" + SystemConfig.getAppCenterDBVarStr() + "pass and OrgSta='1'";
 		Paras ps = new Paras();
+		String sql = " SELECT A.OrgNo as No,B.Name,B.OrgSta From Port_Emp A ,Port_Org B Where  A.OrgNo=B.No  " +
+				"AND UserID=" + SystemConfig.getAppCenterDBVarStr() + "UserID and pass= " + SystemConfig.getAppCenterDBVarStr() + "Pass" +
+				" and OrgSta='1'";
 		ps.Add("UserID", userId);
-		ps.Add("pass", pass);
+		ps.Add("Pass", pass.toLowerCase());
 		DataTable dt = DBAccess.RunSQLReturnTable(sql, ps);
-		if (dt.Rows.size() == 0)
-			return "err@账号输入错误或者该组织已经被禁用";
+		if(dt.Rows.size() == 0){
+			return "err@用户名不存在或密码错误.";
+		}
+		/*if ((dt.Rows.get(0).getValue("pass")).toString().toLowerCase().equals(pass.toLowerCase()) == false) {
+			return "err@用户名或者密码错误.";
+		}*/
+		DataTable dtorg = DBAccess.RunSQLReturnTable(sql, ps);
 
-		ps = new Paras();
-		sql = "select UseSta from WF_Emp where No=" + SystemConfig.getAppCenterDBVarStr() + "No";
-		ps.Add("No", userId);
-		DataTable wfempDt = DBAccess.RunSQLReturnTable(sql, ps);
-		if (wfempDt.Rows.size() != 0 && wfempDt.Rows.get(0).get("usesta").toString() == "0")
-			return "err@账号输入错误或者该用户已经被禁用";
-
-		return bp.tools.Json.ToJson(dt);
+		return bp.tools.Json.ToJson(dtorg);
 	}
 	public final String Login_Submit()
 	{
@@ -104,6 +140,13 @@ public class Portal_SaaS extends bp.difference.handler.DirectoryPageBase
 			//BP.Cloud.Emp emp2 = new BP.Cloud.Emp(emp.getNo());
 			bp.wf.Dev2Interface.Port_Login(userNo, this.getOrgNo());
 			String token = bp.wf.Dev2Interface.Port_GenerToken();
+			// log
+			JSONObject log = new JSONObject();
+			log.put("userID", emp.getUserID());
+			log.put("deptText", emp.getDeptText());
+			log.put("orgNo", orgNo);
+			bp.sys.base.Glo.WriteUserLog(log.toString(), "用户登录[Saas]");
+			// end
 			/*Hashtable ht = new Hashtable();
             ht.Add("No", emp.No);
             ht.Add("Name", emp.Name);

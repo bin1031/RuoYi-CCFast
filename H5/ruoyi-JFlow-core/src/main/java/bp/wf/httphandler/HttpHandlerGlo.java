@@ -1,13 +1,15 @@
 package bp.wf.httphandler;
 
 import bp.difference.*;
+import org.apache.commons.io.IOUtils;
 
+import javax.servlet.http.HttpServletResponse;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.net.MalformedURLException;
 import java.net.URLConnection;
+import java.net.URLEncoder;
 import java.util.*;
 
 public class HttpHandlerGlo
@@ -17,6 +19,21 @@ public class HttpHandlerGlo
 	public static void DownloadFile(String filepath, String tempName) throws IOException {
 
 		ContextHolderUtils.ResponseWriteFile(filepath, tempName, "application/octet-stream");
+	}
+
+	/**
+	 * 下载文件通过bytes
+	 * @param response
+	 * @param bytes
+	 * @throws IOException
+	 */
+	public  static void DownLoadFileByBytes(HttpServletResponse response,byte[] bytes,String fileName) throws IOException {
+
+		response.reset();
+		response.setHeader("Content-Disposition", "attachment; filename=" + 	URLEncoder.encode(fileName, "UTF-8"));
+		response.setHeader("Content-Length", "" + bytes.length);
+		response.setContentType("application/octet-stream;charset=UTF-8");
+		IOUtils.write(bytes, response.getOutputStream());
 	}
 
 	/** 

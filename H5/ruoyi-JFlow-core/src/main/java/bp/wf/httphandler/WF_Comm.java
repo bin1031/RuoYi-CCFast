@@ -1,18 +1,23 @@
 package bp.wf.httphandler;
 
+import bp.ccbill.FrmBill;
+import bp.ccfast.ccmenu.Module;
+import bp.ccfast.ccmenu.MySystem;
+import bp.ccfast.ccmenu.MySystemAttr;
 import bp.da.*;
+import bp.da.DataTableConvertJson;
+import bp.difference.StringHelper;
+import bp.difference.handler.CommonFileUtils;
 import bp.difference.handler.CommonUtils;
 import bp.difference.handler.DirectoryPageBase;
 import bp.en.*;
+import bp.port.*;
 import bp.sys.*;
 import bp.sys.xml.ActiveAttrAttr;
 import bp.sys.xml.ActiveAttrs;
 import bp.sys.xml.EnumInfoXml;
 import bp.sys.xml.SQLList;
-import bp.tools.AuthV3Util;
-import bp.tools.DateUtils;
-import bp.tools.HttpUtil;
-import bp.tools.Json;
+import bp.tools.*;
 import bp.web.GuestUser;
 import bp.web.WebUser;
 import bp.wf.*;
@@ -22,26 +27,34 @@ import java.nio.charset.StandardCharsets;
 import java.security.NoSuchAlgorithmException;
 import java.util.*;
 import java.io.*;
-import java.nio.file.*;
-import java.time.*;
 import java.math.*;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import bp.en.Map;
 import bp.wf.Glo;
 import bp.difference.*;
+import bp.wf.template.FlowSort;
+import bp.wf.template.FlowSortAttr;
+import bp.wf.template.SysFormTree;
+import com.aspose.words.FieldNext;
 import net.sf.json.JSONObject;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.multipart.MultipartHttpServletRequest;
 
-/** 
+import javax.servlet.http.HttpServletRequest;
+
+/**
  页面功能实体
 */
 public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 {
 		///#region 树的实体.
-	/** 
+	/**
 	 获得树的结构
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Tree_Init() throws Exception {
 		Object tempVar = ClassFactory.GetEns(this.getEnsName());
@@ -71,10 +84,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		return bp.tools.Json.ToJson(ht);
 	}
 
-	/** 
+	/**
 	 获得树的结构
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String TreeEn_Init() throws Exception {
 		Object tempVar = ClassFactory.GetEns(this.getTreeEnsName());
@@ -83,10 +96,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		return ens.ToJsonOfTree("0");
 	}
 
-	/** 
+	/**
 	 获取树关联的集合
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String TreeEmp_Init() throws Exception {
 		DataSet ds = new DataSet();
@@ -142,14 +155,14 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		return bp.tools.Json.ToJson(ds);
 	}
 		///#endregion 部门-人员关系
-	/** 
+	/**
 	 构造函数
 	*/
 	public WF_Comm()
 	{
 	}
 
-	
+
 	public final void setDeptNo(String value)
 	{
 		String val = value;
@@ -168,10 +181,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 
 //C# TO JAVA CONVERTER TASK: There is no preprocessor in Java:
 		///#region 统计分析组件.
-	/** 
+	/**
 	 初始化数据
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String ContrastDtl_Init() throws Exception {
 		//获得.
@@ -194,7 +207,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		ur.RetrieveFromDBSources();
 		AtPara ap = new AtPara(ur.getVals());
 		String vals = "";
-		for (String str : ap.getHisHT().keySet())
+		for(String str : ap.getHisHT().keySet())
 		{
 			String val = this.GetRequestVal(str);
 			if (DataType.IsNullOrEmpty(val) == false)
@@ -208,7 +221,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		}
 		ur.SetValByKey(UserRegeditAttr.Vals, vals);
 		//查询结果
-		QueryObject qo = Search_Data(ens, en, map, ur);
+		QueryObject qo = Search_Data(ens, en, map, ur, "ContrastDtl");
 		//获取配置信息
 		EnCfg encfg = new EnCfg();
 		encfg.setNo(this.getEnsName());
@@ -263,10 +276,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		return bp.tools.Json.ToJson(ds);
 	}
 
-	/** 
+	/**
 	 执行导出
-	 
-	 @return 
+
+	 @return
 	*/
 	//public string GroupDtl_Exp()
 	//{
@@ -406,17 +419,17 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 
 //C# TO JAVA CONVERTER TASK: There is no preprocessor in Java:
 		///#region Entity 公共类库.
-	/** 
+	/**
 	 实体类名
 	*/
 	public final String getEnName()
 	{
 		return this.GetRequestVal("EnName");
 	}
-	/** 
+	/**
 	 获得实体
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Entity_Init() throws Exception {
 		Entity en = ClassFactory.GetEn(this.getEnName());
@@ -455,10 +468,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			return "err@" + ex.getMessage();
 		}
 	}
-	/** 
+	/**
 	 删除
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Entity_Delete()
 	{
@@ -543,10 +556,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			return "err@" + ex.getMessage();
 		}
 	}
-	/** 
+	/**
 	 更新
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Entity_Update()
 	{
@@ -565,6 +578,16 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			{
 				en.SetValByKey(attr.getKey(), this.GetRequestVal(attr.getKey()));
 			}
+			//对于字段附件需要更新附件秒速表的名称字段
+			if(String.valueOf(en.GetValByKey(MapAttrAttr.UIContralType)).equals(String.valueOf(UIContralType.AthShow.getValue()))){
+				FrmAttachment athDesc = new FrmAttachment();
+				athDesc.setMyPK(this.GetRequestVal("MyPK"));
+				int count=athDesc.RetrieveFromDBSources();
+				if(count>0){
+					athDesc.SetValByKey(FrmAttachmentAttr.Name,this.GetRequestVal(FrmAttachmentAttr.Name));
+					athDesc.Update();
+				}
+			}
 
 			//返回数据.
 			//return en.ToJson(false);
@@ -577,10 +600,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			return "err@" + ex.getMessage();
 		}
 	}
-	/** 
+	/**
 	 从数据源查询.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Entity_RetrieveFromDBSources()
 	{
@@ -616,10 +639,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			return "err@" + ex.getMessage();
 		}
 	}
-	/** 
+	/**
 	 从数据源查询.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Entity_Retrieve()
 	{
@@ -651,10 +674,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			return "err@" + ex.getMessage();
 		}
 	}
-	/** 
+	/**
 	 是否存在
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Entity_IsExits()
 	{
@@ -679,9 +702,9 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			return "err@" + ex.getMessage();
 		}
 	}
-	/** 
+	/**
 	 执行保存
-	 
+
 	 @return 返回保存影响的行数
 	*/
 	public final String Entity_Save()
@@ -721,10 +744,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			return "err@保存错误:" + ex.getMessage();
 		}
 	}
-	/** 
+	/**
 	 执行插入.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Entity_Insert()
 	{
@@ -754,10 +777,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		}
 	}
 
-	/** 
+	/**
 	 执行插入.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Entity_DirectInsert()
 	{
@@ -790,10 +813,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		}
 	}
 
-	/** 
+	/**
 	 查询
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Entity_DoMethodReturnString() throws Exception {
 		//创建类实体.
@@ -804,13 +827,29 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		en.RetrieveFromDBSources();
 
 		String methodName = this.GetRequestVal("MethodName");
-
+		String paras = this.GetRequestVal("paras");
+		if(DataType.IsNullOrEmpty(paras)){
+			paras = this.GetRequestVal("Paras");
+		}
 		java.lang.Class tp = en.getClass();
 		java.lang.reflect.Method mp = null;
 		for (java.lang.reflect.Method m : tp.getMethods()) {
+			//找出名称和参数个数相同的方法
 			if (m.getName().equals(methodName)==true) {
-				mp = m;
-				break;
+				String[] str =new String[0];
+				if (DataType.IsNullOrEmpty(paras) == false) {
+					//前台传入的参数以 ～  进行分隔，如果以～ 结尾，则必须追加一个空参数（和前端对应）
+					str = paras.split("\\[～\\]");
+					if(paras.endsWith("[～]")){
+						str = Arrays.copyOf(str, str.length + 1);
+						str[str.length - 1] = "";
+					}
+				}
+				Class[] paramTypes =m.getParameterTypes();
+				if(paramTypes.length==str.length){
+					mp = m;
+					break;
+				}
 			}
 		}
 		if (mp == null)
@@ -818,18 +857,14 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			return "err@没有找到类[" + this.getEnName() + "]方法[" + methodName + "].";
 		}
 
-		String paras = this.GetRequestVal("paras");
 
-		if(DataType.IsNullOrEmpty(paras)){
-			paras = this.GetRequestVal("Paras");
-		}
 
 		//执行该方法.
 		Object[] myparas = new Object[0];
 
 		if (DataType.IsNullOrEmpty(paras) == false)
 		{
-			String[] str = paras.split("~");
+			String[] str = paras.split("\\[～\\]");
 
 
 			int idx = 0;
@@ -876,17 +911,17 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		return result;
 	}
 	///#region Entities 公共类库.
-	/** 
+	/**
 	 调用参数.
 	*/
 	public final String getParas()
 	{
 		return this.GetRequestVal("Paras");
 	}
-	/** 
+	/**
 	 查询全部
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Entities_RetrieveAll() throws Exception {
 		try
@@ -904,10 +939,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			return "err@[Entities_RetrieveAll][" + this.getEnsName() + "]类名错误，或者其他异常:" + e.getMessage();
 		}
 	}
-	/** 
+	/**
 	 获得实体集合s
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Entities_Init()
 	{
@@ -948,7 +983,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			String[] strs = para.split("[=]", -1);
 			String key = strs[0];
 			String val = strs[1];
-
+			val = val.replace("~","@");
 
 			if (key.toLowerCase().equals("orderby") == true)
 			{
@@ -995,6 +1030,9 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 				continue;
 			}
 
+			Attr attr= attrs.GetAttrByKey(key);
+			if (attr == null)
+				continue;
 			Object valObj = val;
 
 			if (SystemConfig.getAppCenterDBFieldIsParaDBType() == true)
@@ -1002,14 +1040,23 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 				valObj = bp.sys.base.Glo.GenerRealType(en.getEnMap().getAttrs(), key, val);
 			}
 
-			if (idx == 0)
-			{
-				qo.AddWhere(key, valObj);
-			}
-			else
-			{
+			if (idx != 0)
 				qo.addAnd();
-				qo.AddWhere(key, valObj);
+
+			switch (attr.getMyDataType())
+			{
+				case DataType.AppBoolean:
+				case DataType.AppInt:
+					qo.AddWhere(key, Integer.parseInt(valObj.toString()));
+					break;
+				case DataType.AppMoney:
+				case DataType.AppFloat:
+				case DataType.AppDouble:
+					qo.AddWhere(key, Float.parseFloat(valObj.toString()));
+					break;
+				default:
+					qo.AddWhere(key,  valObj);
+					break;
 			}
 			idx++;
 		}
@@ -1027,10 +1074,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		return ens.ToJson("dt");
 	}
 
-	/** 
+	/**
 	 获得实体集合s
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Entities_RetrieveCond()
 	{
@@ -1120,10 +1167,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		qo.DoQuery();
 		return ens.ToJson("dt");
 	}
-	/** 
+	/**
 	 执行方法
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Entities_DoMethodReturnString() throws Exception {
 
@@ -1235,10 +1282,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		return result;
 
 	}
-	/** 
+	/**
 	 初始化.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Method_Init() throws Exception {
 		String ensName = this.GetRequestVal("M");
@@ -1402,10 +1449,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 
 		return bp.tools.Json.ToJson(dt);
 	}
-	/** 
+	/**
 	 获得查询的基本信息.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Search_MapBaseInfo() throws Exception {
 		//获得
@@ -1473,14 +1520,14 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		//    //设置值.
 		//    ht.Add(key, cfg.GetValByKey(key));
 		//}
-		///#endregion 把配置的信息增加里面去. 
+		///#endregion 把配置的信息增加里面去.
 
 		return bp.tools.Json.ToJson(ht);
 	}
-	/** 
+	/**
 	 外键或者枚举的查询.
-	   
-	 @return 
+
+	 @return
 	*/
 	public final String Search_SearchAttrs() throws Exception {
 		//获得
@@ -1602,10 +1649,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 
 		return bp.tools.Json.ToJson(ds);
 	}
-	/** 
+	/**
 	 执行查询 - 初始化查找数据
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Search_SearchIt() throws Exception {
 		//取出来查询条件.
@@ -1658,7 +1705,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			{
 				continue;
 			}
-			if ((count != 0 && DataType.IsNullOrEmpty(searchVisable)) || (count == 0 && attr.getUIVisible()== false))
+			if ((count != 0 && DataType.IsNullOrEmpty(searchVisable)) || (count == 0 && !attr.getUIVisible()))
 			{
 				continue;
 			}
@@ -1684,13 +1731,14 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 
 		ds.Tables.add(md.ToDataTableField("Sys_MapData"));
 
-		QueryObject qo = Search_Data(ens, en, map, ur);
-		//获得行数.
-		ur.SetPara("RecCount", qo.GetCount());
-		ur.Save();
+		QueryObject qo = Search_Data(ens, en, map, ur, "CommSearch");
 
 		//获取配置信息
 		EnCfg encfg = new EnCfg();
+		// 如果开启了收藏功能
+//		if(encfg.GetValBooleanByKey("EnableFavorite")) {
+//
+//		}
 		encfg.setNo(this.getEnsName());
 		encfg.RetrieveFromDBSources();
 
@@ -1751,16 +1799,16 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		//增加排序
 		String orderBy = "";
 		boolean isDesc = false;
-		if (DataType.IsNullOrEmpty(ur.getOrderBy()) == false)
+		if (!DataType.IsNullOrEmpty(ur.getOrderBy()))
 		{
 			orderBy = ur.getOrderBy();
-			isDesc = ur.getOrderWay().equals("desc") == true ? true : false;
+			isDesc = ur.getOrderWay().equals("desc");
 		}
 
-		if (DataType.IsNullOrEmpty(ur.getOrderBy()) == true && encfg != null)
+		if (DataType.IsNullOrEmpty(ur.getOrderBy()))
 		{
 			orderBy = encfg.GetValStrByKey("OrderBy");
-			if (orderBy.indexOf(",") != -1)
+			if (orderBy.contains(","))
 			{
 				String[] str = orderBy.split("[,]", -1);
 				orderBy = str[0];
@@ -1768,7 +1816,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			isDesc = encfg.GetValBooleanByKey("IsDeSc");
 		}
 
-		if (DataType.IsNullOrEmpty(orderBy) == false)
+		if (!DataType.IsNullOrEmpty(orderBy))
 		{
 			try
 			{
@@ -1787,8 +1835,14 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			}
 		}
 
+
+		///#endregion 获得查询数据.
+
+		//获得行数.
+		ur.SetPara("RecCount", qo.GetCount());
+		ur.Save();
+
 		qo.DoQuery(en.getPK(), this.getPageSize(), this.getPageIdx());
-			///#endregion 获得查询数据.
 
 		DataTable mydt = ens.ToDataTableField("dt");
 		mydt.TableName = "DT";
@@ -1859,15 +1913,255 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 
 		return bp.tools.Json.ToJson(ds);
 	}
+
+	/**
+	 * 新建系统
+	 * @return
+	 * @throws Exception
+	 */
+	public String createMySystem() throws Exception {
+
+		int systemType = this.GetRequestValInt("systemType");
+		String name = this.GetRequestVal("name");
+		//计算角色
+		DeptEmpStations deptEmpStations = new DeptEmpStations();
+		deptEmpStations.Retrieve(DeptEmpStationAttr.FK_Emp, WebUser.getNo());
+		List<DeptEmpStation> deptEmpStationList = deptEmpStations.ToJavaList();
+		String strs = deptEmpStationList.stream().map(m -> m.getStationNo()).collect(Collectors.joining(","));
+
+		MySystem mySystem = new MySystem();
+		mySystem.setSystemType(systemType);
+		mySystem.setName(name);
+		mySystem.setNo(DBAccess.GenerGUID());
+		mySystem.SetValByKey(MySystemAttr.FK_Stations, strs);
+		mySystem.setIcon("icon-user");
+		if (systemType == 0) {
+			mySystem.SetPara("EnName", "TS.GPM.MySystem");
+
+			if (systemType == 0) {
+				//循环创建模块.
+				for (int index = 0; index < 2; index++) {
+
+					Module model = new Module();
+					model.setNo(DBAccess.GenerGUID());
+					model.setName("模块" + index);
+					model.setIcon("icon-fire");
+					model.setSystemNo(mySystem.getNo());
+					model.Insert();
+				}
+			}
+		}
+		if (systemType == 1) {
+			mySystem.SetPara("EnName", "TS.GPM.SystemPortal");
+			mySystem.setIcon("icon-chart");
+		}
+		if (systemType == 2) {
+			mySystem.SetPara("EnName", "TS.GPM.SystemSkip");
+		}
+		mySystem.Insert();
+		return mySystem.getNo();
+	}
+
+
+	/**
+	 * 设置单机版二级管理员
+	 * @throws Exception
+	 */
+	public final String DoSetSecondAdminer() throws Exception {
+
+		String stationIds=this.GetRequestVal("stationIds");
+		String deptNo=this.GetRequestVal("deptNo");
+		String empNo=this.GetRequestVal("empNo");
+		if (DataType.IsNullOrEmpty(empNo)|| DataType.IsNullOrEmpty(stationIds)) {
+			return "err@参数不能为空";
+		}
+		Emp emp=new Emp(empNo);
+		String[] strs = stationIds.split(",");
+		StationTypes stationTypes = new StationTypes();
+		stationTypes.RetrieveAll();
+		List<StationType> stationTypeList = stationTypes.ToJavaList();
+		Optional<StationType> stationTypeOptional = stationTypeList.stream().filter(m -> m.GetValByKey(StationTypeAttr.Name).equals("系统管理员")).findFirst();
+
+		Stations stations = new Stations();
+		stations.RetrieveAll();
+		List<Station> stationList = stations.ToJavaList();
+
+		//计算出来系统管理员角色
+		List<Station> stationListSystem = new ArrayList<>();
+		if (stationTypeOptional.isPresent()) {
+			StationType stationTypeGet = stationTypeOptional.get();
+			stationListSystem = stationList.stream().filter(m -> m.getFKStationType().equals(stationTypeGet.getNo())).collect(Collectors.toList());
+		}
+		List<String> stationListSystemIds=stationListSystem.stream().map(m->m.getNo()).collect(Collectors.toList());
+		DeptEmpStations deptEmpStations = new DeptEmpStations();
+		deptEmpStations.Delete(DeptEmpAttr.FK_Dept, deptNo, DeptEmpAttr.FK_Emp, empNo);
+
+		//先将此人管理员账号删除
+		GloVar gloVar = new GloVar();
+		gloVar.setNo(empNo + "_Adminer");
+		gloVar.Delete();
+
+		for (String stationNo : strs) {
+
+			DeptEmpStation deptEmpStation = new DeptEmpStation();
+			deptEmpStation.setDeptNo(deptNo);
+			deptEmpStation.setEmpNo(empNo);
+			deptEmpStation.setStationNo(stationNo);
+			deptEmpStation.setOrgNo(WebUser.getOrgNo());
+			deptEmpStation.setMyPK(deptNo+"_"+empNo+"_"+stationNo);
+
+			if (stationListSystemIds.contains(stationNo)) {
+				String stationName=null;
+				Optional<Station> stationNameOptional = stationListSystem.stream().filter(m -> m.getNo().equals(stationNo)).findFirst();
+				if(stationNameOptional.isPresent()){
+					stationName=stationNameOptional.get().getName();
+				}
+				if (gloVar.RetrieveFromDBSources() == 0) {
+					gloVar.setName(emp.getName());
+					gloVar.setVal(empNo);
+					gloVar.setNote(stationNo);
+					gloVar.setGroupKey("Adminer");
+					gloVar.Insert();
+
+					///#region 检查流程树.
+					FlowSort fs = new bp.wf.template.FlowSort();
+					fs.setNo(stationNo);
+					if (fs.RetrieveFromDBSources() == 0) {
+						//获得根目录节点.
+						FlowSort root = new FlowSort();
+						int i = root.Retrieve(FlowSortAttr.ParentNo, "0");
+
+						//设置流程树权限.
+						fs.setNo(stationNo);
+						fs.setName(stationName);
+						fs.setParentNo(root.getNo());
+						fs.setIdx(999);
+						fs.DirectInsert();
+
+						//创建下一级目录.
+						bp.en.EntityTree tempVar = fs.DoCreateSubNode(null);
+						FlowSort en = tempVar instanceof FlowSort ? (FlowSort) tempVar : null;
+						en.setName("日常办公类");
+						en.setDomainExt("");
+						en.DirectUpdate();
+					}
+
+					///#endregion 检查流程树.
+
+					///#region 检查表单树.
+					//表单根目录.
+					SysFormTree ftRoot = new SysFormTree();
+					int val = ftRoot.Retrieve(FlowSortAttr.ParentNo, "0");
+					if (val == 0) {
+						val = ftRoot.Retrieve(FlowSortAttr.No, "100");
+						if (val == 0) {
+							ftRoot.setNo("100");
+							ftRoot.setName("表单库");
+							ftRoot.setParentNo("0");
+							ftRoot.Insert();
+						} else {
+							ftRoot.setParentNo("0");
+							ftRoot.setName("表单库");
+							ftRoot.Update();
+						}
+					}
+
+					//设置表单树权限.
+					SysFormTree ft = new SysFormTree();
+					ft.setNo(stationNo);
+					if (ft.RetrieveFromDBSources() == 0) {
+						ft.setName(stationName);
+						ft.setParentNo(ftRoot.getNo());
+						ft.setIdx(999);
+						ft.DirectInsert();
+
+						//创建两个目录.
+						bp.en.EntityTree tempVar2 = ft.DoCreateSubNode(null);
+						SysFormTree mySubFT = tempVar2 instanceof SysFormTree ? (SysFormTree) tempVar2 : null;
+						mySubFT.setName("日常办公类");
+						mySubFT.DirectUpdate();
+					}
+					///#endregion 检查表单树.
+				}else{
+					return "err@已设置为:"+stationName+"管理员";
+				}
+			}
+			deptEmpStation.Insert();
+		}
+
+		return "设置成功";
+	}
+
+	/***
+	 * 保存公文模板
+	 * @return
+	 * @throws Exception
+	 */
+	public synchronized String SaveGongWenWord() throws Exception {
+
+		String token = this.GetRequestVal("token");
+		String fkNodeId = this.GetRequestVal("fkNodeId");
+		String workId = this.GetRequestVal("workId");
+		HttpServletRequest request = ContextHolderUtils.getRequest();
+		String contentType = request.getContentType();
+		MultipartHttpServletRequest multipartRequest = null;
+		if (contentType != null && contentType.indexOf("multipart/form-data") != -1)
+			multipartRequest = CommonFileUtils.getMultipartHttpServletRequest(request);
+		if (multipartRequest == null)
+			return "err@请求出错";
+		List<MultipartFile> items = multipartRequest.getFiles("file");
+		if (items.size() < 0 || DataType.IsNullOrEmpty(token) || DataType.IsNullOrEmpty(fkNodeId)) {
+			return "err@参数不能为空";
+		}
+		MultipartFile file=items.get(0);
+		byte[] bytes = file.getBytes();
+
+		Node nd = new Node(Integer.parseInt(fkNodeId));
+		Work wk = nd.getHisWork();
+		wk.setOID(Integer.parseInt(workId));
+		wk.SaveFileToDB("DBFile",bytes);
+		return "已成功保存到服务器";
+	}
+
+	/// <summary>
+	/// 获取frmvsto表单物理文件
+	/// </summary>
+	/// <returns></returns>
+	public String GetFrmVstoFile() throws Exception {
+
+		String nodeId = this.GetRequestVal("nodeId");
+		if(DataType.IsNullOrEmpty(nodeId)){
+			return "err@参数不能为空";
+		}
+		int workId = this.GetValIntFromFrmByKey("workId");
+		Node nd = new Node(nodeId);
+		Work wk = nd.getHisWork();
+		wk.setOID(workId);
+		int count=wk.RetrieveFromDBSources();
+		if(count<1){
+			return "err@表单数据不存在";
+		}
+		byte[]  bytes = wk.GetFileFromDB("DBFile", "");
+		if (bytes == null) {
+			return "请先填写表单";
+		}
+		String fileName = DBAccess.GenerGUID() + ".xlsx";
+
+		String frmVSTOTemplateFilePath = SystemConfig.getPathOfTemp() + "" + fileName;
+		DataType.getFileByBytes(bytes,frmVSTOTemplateFilePath);
+		return frmVSTOTemplateFilePath;
+
+	}
 	/**
 	 执行查询.这个方法也会被导出调用.
 
 	 @return
 	*/
-	public final QueryObject Search_Data(Entities ens, Entity en, Map map, UserRegedit ur) throws Exception {
+	public final QueryObject Search_Data(Entities ens, Entity en, Map map, UserRegedit ur, String action) throws Exception {
 
 		//获得关键字.
 		AtPara ap = new AtPara(ur.getVals());
+
 
 		//关键字.
 		String keyWord = ur.getSearchKey();
@@ -1978,53 +2272,54 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 				}
 				int i = 0;
 				String enumKey = ","; //求出枚举值外键.
-				keyWord = keyWord.replace(",", ";").replace(" ", ";");
+				//keyWord = keyWord.replace(",", ";").replace(" ", ";");
 				String[] strVals = keyWord.split("[;]", -1);
-				if (strVals.length > 1)
-				{
-					//判断是否存在SKeWord
-					Attr keyAttr = attrs.GetAttrByKeyOfEn("SKeyWords");
-					if (keyAttr == null)
-					{
-						throw new RuntimeException("err@没有关键字SKeyWords不能按照多关键字查询");
-					}
-					for (String val : strVals)
-					{
-						i++;
-						if (i == 1)
-						{
-							isFirst = false;
-							/* 第一次进来。 */
-							qo.addLeftBracket();
-							if (Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?"))
-							{
-								qo.AddWhere("SKeyWords", " LIKE ", SystemConfig.getAppCenterDBType() == DBType.MySQL ? (" CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + "SKeyWords" + i + ", '%')") : (" '%'+" + SystemConfig.getAppCenterDBVarStr() + "SKeyWords" + i + "+'%'"));
-							}
-							else
-							{
-								qo.AddWhere("SKeyWords", " LIKE ", " '%'||" + SystemConfig.getAppCenterDBVarStr() + "SKeyWords" + i + "|| '%'");
-							}
 
-							qo.getMyParas().Add("SKeyWords" + i, val, false);
-
-							continue;
-						}
-						qo.addAnd();
-
-						if (Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?"))
-						{
-							qo.AddWhere("SKeyWords", " LIKE ", SystemConfig.getAppCenterDBType() == DBType.MySQL ? ("CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + "SKeyWords" + i + ", '%')") : ("'%'+" + SystemConfig.getAppCenterDBVarStr() + "SKeyWords" + i + "+'%'"));
-						}
-						else
-						{
-							qo.AddWhere("SKeyWords", " LIKE ", "'%'||" + SystemConfig.getAppCenterDBVarStr() + "SKeyWords" + i + "|| '%'");
-						}
-
-						qo.getMyParas().Add("SKeyWords" + i, val, false);
-					}
-				}
-				else
-				{
+//				if (strVals.length > 1)
+//				{
+//					//判断是否存在SKeWord
+//					Attr keyAttr = attrs.GetAttrByKeyOfEn("SKeyWords");
+//					if (keyAttr == null)
+//					{
+//						throw new RuntimeException("err@没有关键字SKeyWords不能按照多关键字查询");
+//					}
+//					for (String val : strVals)
+//					{
+//						i++;
+//						if (i == 1)
+//						{
+//							isFirst = false;
+//							/* 第一次进来。 */
+//							qo.addLeftBracket();
+//							if (Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?"))
+//							{
+//								qo.AddWhere("SKeyWords", " LIKE ", SystemConfig.getAppCenterDBType() == DBType.MySQL ? (" CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + "SKeyWords" + i + ", '%')") : (" '%'+" + SystemConfig.getAppCenterDBVarStr() + "SKeyWords" + i + "+'%'"));
+//							}
+//							else
+//							{
+//								qo.AddWhere("SKeyWords", " LIKE ", " '%'||" + SystemConfig.getAppCenterDBVarStr() + "SKeyWords" + i + "|| '%'");
+//							}
+//
+//							qo.getMyParas().Add("SKeyWords" + i, val, false);
+//
+//							continue;
+//						}
+//						qo.addAnd();
+//
+//						if (Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?"))
+//						{
+//							qo.AddWhere("SKeyWords", " LIKE ", SystemConfig.getAppCenterDBType() == DBType.MySQL ? ("CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + "SKeyWords" + i + ", '%')") : ("'%'+" + SystemConfig.getAppCenterDBVarStr() + "SKeyWords" + i + "+'%'"));
+//						}
+//						else
+//						{
+//							qo.AddWhere("SKeyWords", " LIKE ", "'%'||" + SystemConfig.getAppCenterDBVarStr() + "SKeyWords" + i + "|| '%'");
+//						}
+//
+//						qo.getMyParas().Add("SKeyWords" + i, val, false);
+//					}
+//				}
+//				else
+//				{
 					for (Attr attr : map.getAttrs())
 					{
 						switch (attr.getMyFieldType())
@@ -2096,7 +2391,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 						}
 
 					}
-				}
+				//}
 				qo.addRightBracket();
 
 			}
@@ -2169,9 +2464,31 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 
 
 		}
-			///#endregion
+		///#endregion
+		///#region 设置隐藏字段的过滤查询
+		if(action.equals("CommSearch") ==false && action.equals("ContrastDtl") ==false && action.equals("GroupSearch") ==false) {
+			FrmBill frmBill = new FrmBill(this.getFrmID());
+			String hidenField = frmBill.GetParaString("HidenField");
+			if (DataType.IsNullOrEmpty(hidenField) == false) {
+				hidenField = hidenField.replace("_WebUser.No", WebUser.getNo());
+				hidenField = hidenField.replace("_WebUser.Name", WebUser.getName());
+				hidenField = hidenField.replace("_WebUser.FK_DeptName", WebUser.getDeptName());
+				hidenField = hidenField.replace("_WebUser.FK_Dept", WebUser.getDeptNo());
+				hidenField = hidenField.replace("_WebUser.OrgNo", WebUser.getOrgNo());
+				if (isFirst == false) {
+					qo.addAnd();
+				} else {
+					isFirst = false;
+				}
+				qo.addSQL(hidenField);
+			}
+		}
+		///#endregion 设置隐藏字段的查询
 
-		if (map.DTSearchWay != DTSearchWay.None && DataType.IsNullOrEmpty(ur.getDTFrom()) == false)
+		if (map.DTSearchWay != DTSearchWay.None
+				&& DataType.IsNullOrEmpty(ur.getDTSearchKey()) == false
+				&& DataType.IsNullOrEmpty(ur.getDTFrom()) == false
+				&& DataType.IsNullOrEmpty(ur.getDTTo()) == false)
 		{
 			String dtFrom = ur.getDTFrom();
 			String dtTo = ur.getDTTo();
@@ -2210,7 +2527,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 				if (DataType.IsNullOrEmpty(dtFrom) == true)
 				{
 					qo.addLeftBracket();
-					qo.setSQL(map.getPhysicsTable() + "." + map.DTSearchKey + " <= '" + dtTo + "'");
+					qo.setSQL(map.getPhysicsTable() + "." + ur.getDTSearchKey() + " <= '" + dtTo + "'");
 					qo.addRightBracket();
 				}
 				else
@@ -2219,9 +2536,9 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 					qo.addLeftBracket();
 					dtFrom += " 00:00";
 					dtTo += " 23:59:59";
-					qo.setSQL(map.getPhysicsTable() + "." + map.DTSearchKey + " >= '" + dtFrom + "'");
+					qo.setSQL(map.getPhysicsTable() + "." + ur.getDTSearchKey() + " >= '" + dtFrom + "'");
 					qo.addAnd();
-					qo.setSQL(map.getPhysicsTable() + "." + map.DTSearchKey + " <= '" + dtTo + "'");
+					qo.setSQL(map.getPhysicsTable() + "." + ur.getDTSearchKey() + " <= '" + dtTo + "'");
 					qo.addRightBracket();
 
 				}
@@ -2255,15 +2572,15 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 				if (DataType.IsNullOrEmpty(dtFrom) == true)
 				{
 					qo.addLeftBracket();
-					qo.setSQL(map.DTSearchKey + " <= '" + dtTo + "'");
+					qo.setSQL(ur.getDTSearchKey() + " <= '" + dtTo + "'");
 					qo.addRightBracket();
 				}
 				else
 				{
 					qo.addLeftBracket();
-					qo.setSQL(map.DTSearchKey + " >= '" + dtFrom + "'");
+					qo.setSQL(ur.getDTSearchKey()+ " >= '" + dtFrom + "'");
 					qo.addAnd();
-					qo.setSQL(map.DTSearchKey + " <= '" + dtTo + "'");
+					qo.setSQL(ur.getDTSearchKey() + " <= '" + dtTo + "'");
 					qo.addRightBracket();
 				}
 
@@ -2454,10 +2771,6 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 
 		for (Attr attr : map.getAttrs())
 		{
-//			if (1 == 1)
-//			{
-//				continue;
-//			}
 			if(DataType.IsNullOrEmpty(attr.getField()))
 				continue;
 			String val = this.GetRequestVal(attr.getField());
@@ -2644,7 +2957,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		ur.RetrieveFromDBSources();
 		Entities ens = ClassFactory.GetEns(this.getEnsName());
 		Entity en = ens.getNewEntity();
-		QueryObject qo = Search_Data(ens, en, en.getEnMap(), ur);
+		QueryObject qo = Search_Data(ens, en, en.getEnMap(), ur, "CommSearch");
 		EnCfg encfg = new EnCfg();
 		encfg.setNo(this.getEnsName());
 		//增加排序
@@ -2889,7 +3202,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			//替换默认值的@的
 			else
 			{
-				if (v.equals("@WebUser.getNo()"))
+				if (v.equals("@WebUser.No"))
 				{
 					mydrMain.setValue(item.getKeyOfEn(), WebUser.getNo());
 				}
@@ -2897,7 +3210,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 				{
 					mydrMain.setValue(item.getKeyOfEn(), WebUser.getName());
 				}
-				else if (v.equals("@WebUser.FK_Dept"))
+				else if (v.equals("@WebUser.FK_Dept")  || v.equals("@WebUser.DeptNo"))
 				{
 					mydrMain.setValue(item.getKeyOfEn(), WebUser.getDeptNo());
 				}
@@ -2938,29 +3251,29 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		///#region 加入该方法的外键.
 		for (DataRow dr : attrDt.Rows)
 		{
-			String lgType = dr.get("LGType").toString();
+			String lgType = dr.getValue("LGType").toString();
 			if (lgType.equals("2") == false)
 			{
 				continue;
 			}
 
-			String UIIsEnable = dr.get("UIVisible").toString();
+			String UIIsEnable = dr.getValue("UIVisible").toString();
 			if (Objects.equals(UIIsEnable, "0"))
 			{
 				continue;
 			}
 
-			String uiBindKey = dr.get("UIBindKey").toString();
+			String uiBindKey = dr.getValue("UIBindKey").toString();
 			if (DataType.IsNullOrEmpty(uiBindKey) == true)
 			{
-				String myPK = dr.get("MyPK").toString();
+				String myPK = dr.getValue("MyPK").toString();
 				/*如果是空的*/
 				//   throw new Exception("@属性字段数据不完整，流程:" + fl.No + fl.Name + ",节点:" + nd.NodeID + nd.Name + ",属性:" + myPK + ",的UIBindKey IsNull ");
 			}
 
 			// 检查是否有下拉框自动填充。
-			String keyOfEn = dr.get("KeyOfEn").toString();
-			String fk_mapData = dr.get("FK_MapData").toString();
+			String keyOfEn = dr.getValue("KeyOfEn").toString();
+			String fk_mapData = dr.getValue("FK_MapData").toString();
 			if (ds.Tables.contains(uiBindKey) == false)
 			{
 				ds.Tables.add(bp.pub.PubClass.GetDataTableByUIBineKey(uiBindKey, null));
@@ -3241,6 +3554,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 				}
 
 				String[] strs = para.split("[=]", -1);
+				strs[1] = strs[1].replace("~","@");
 				paras.add(strs);
 			}
 
@@ -3729,10 +4043,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		DataTable dt = sftable.GenerHisDataTable(null);
 		return bp.tools.Json.ToJson(dt);
 	}
-	/** 
+	/**
 	 获得一个实体的数据
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String EnsData() throws Exception {
 		Entities ens = ClassFactory.GetEns(this.getEnsName());
@@ -3752,11 +4066,11 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		}
 		return ens.ToJson("dt");
 	}
-	/** 
+	/**
 	 执行一个SQL，然后返回一个列表.
 	 用于gener.js 的公共方法.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String SQLList() throws Exception {
 		String sqlKey = this.GetRequestVal("SQLKey"); //SQL的key.
@@ -3800,9 +4114,9 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		return ses.ToJson("dt");
 	}
 		///#region 执行方法.
-	/** 
+	/**
 	 执行方法
-	 
+
 	 @param clsName 类名称
 	 @param methodName 方法名称
 	 @return 执行结果
@@ -3870,9 +4184,9 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			return "err@执行实体类的方法错误:" + ex.getMessage();
 		}
 	}
-	/** 
+	/**
 	 运行SQL
-	 
+
 	 @return 返回影响行数
 	*/
 	public final String DBAccess_RunSQL() throws Exception {
@@ -3881,6 +4195,12 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		sql = sql.replace("~~", "\"");
 		sql = sql.replace("~", "'");
 		sql = sql.replace("[%]", "%"); //防止URL编码
+		sql = sql.replace("@WebUser.No", WebUser.getNo()); //替换变量.
+		sql = sql.replace("@WebUser.Name", WebUser.getName()); //替换变量.
+		sql = sql.replace("@WebUser.FK_Dept", WebUser.getDeptNo()); //替换变量.
+		sql = sql.replace("@WebUser.DeptNo", WebUser.getDeptNo()); //替换变量.
+		sql = sql.replace("@WebUser.DeptParentNo", WebUser.getDeptParentNo()); //替换变量.
+		sql = sql.replace("@WebUser.OrgNo", WebUser.getOrgNo()); //替换变量.
 		if (DataType.IsNullOrEmpty(dbSrc) == false && dbSrc.equals("local") == false)
 		{
 			SFDBSrc sfdb = new SFDBSrc(dbSrc);
@@ -3889,89 +4209,126 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 
 		return String.valueOf(DBAccess.RunSQL(sql));
 	}
-	/** 
+	/**
 	 运行SQL返回DataTable
-	 
+
 	 @return DataTable转换的json
 	*/
-	public final String DBAccess_RunSQLReturnTable() throws Exception {
+	public final String DBAccess_RunSQLReturnTable() throws Exception{
 		String sql = this.GetRequestVal("SQL");
+
+        String aesKey = SystemConfig.getIsEncryptionKey();
+        String uriComponent = AesEncodeUtil.decryptAES(sql, aesKey);
+        sql = URLDecoder.decode(uriComponent, StandardCharsets.UTF_8.name());
+
+		//判断是否是标记,没有空格.
+		if (sql.contains(" ") == false)
+			sql = bp.wf.SQLManager.GenerSQLByMark(sql);
+
 		String dbSrc = this.GetRequestVal("DBSrc");
 		sql = sql.replace("~", "'");
 		sql = sql.replace("[%]", "%"); //防止URL编码
 
-		sql = sql.replace("@WebUser.getNo()", WebUser.getNo()); //替换变量.
-		sql = sql.replace("@WebUser.getName()", WebUser.getName()); //替换变量.
+		sql = sql.replace("@WebUser.No", WebUser.getNo()); //替换变量.
+		sql = sql.replace("@WebUser.Name", WebUser.getName()); //替换变量.
 		sql = sql.replace("@WebUser.FK_Dept", WebUser.getDeptNo()); //替换变量.
-		sql = sql.replace("@WebUser.DeptParentNo)", WebUser.getDeptParentNo()); //替换变量.
+		sql = sql.replace("@WebUser.DeptNo", WebUser.getDeptNo()); //替换变量.
+		sql = sql.replace("@WebUser.DeptParentNo", WebUser.getDeptParentNo()); //替换变量.
+		sql = sql.replace("@WebUser.OrgNo", WebUser.getOrgNo()); //替换变量.
 
 		sql = sql.replace("/#", "+"); //为什么？
 		sql = sql.replace("/$", "-"); //为什么？
+		sql = sql.replace("‘", "'");
+		sql = sql.replace("’", "'");
 
-		if (Objects.equals(null, sql) || Objects.equals("", sql))
-		{
+		if (Objects.equals(null, sql) || Objects.equals("", sql)) {
 			return "err@查询sql为空";
 		}
 		DataTable dt = null;
-		if (DataType.IsNullOrEmpty(dbSrc) == false && dbSrc.equals("local") == false)
-		{
+		if (DataType.IsNullOrEmpty(dbSrc) == false && dbSrc.equals("local") == false) {
 			SFDBSrc sfdb = new SFDBSrc(dbSrc);
 			dt = sfdb.RunSQLReturnTable(sql);
-		}
-		else
-		{
+		} else {
 			dt = DBAccess.RunSQLReturnTable(sql);
 		}
-
+		//判断是否包含Port_Emp中的pass
+		String passField = "";
 		//暂定
-		if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase)
-		{
+		if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase) {
 			//获取SQL的字段
 			//获取 from 的位置
 			sql = sql.replace(" ", "");
+			if(sql.startsWith("\n"))
+				sql = sql.replace("\n","");
 			int index = sql.toUpperCase().indexOf("FROM");
 			int indexAs = 0;
 			sql = sql.substring(6, index);
 			String[] keys = sql.split("[,]", -1);
-			for (String key : keys)
-			{
+			for (String key : keys) {
 				String realkey = key.replace("Case", "").replace("case", "").replace("CASE", "");
 				indexAs = realkey.toUpperCase().indexOf("AS");
-				if (indexAs != -1)
-				{
+				if (indexAs != -1) {
 					realkey = realkey.substring(indexAs + 2);
+				}else{
+					if(key.indexOf(".")!=-1){
+						String[] strs = key.split("[.]");
+						if(strs.length==2)
+							realkey = strs[1];
+						else
+							realkey = key;
+						if (strs[0].toUpperCase().equals("PASS"))
+							passField = realkey;
+					}else{
+						realkey = key;
+						if (key.toUpperCase().equals("PASS"))
+							passField = realkey;
+					}
 				}
-				if (dt.Columns.get(realkey.toUpperCase()) != null)
-				{
+				if (dt.Columns.get(realkey.toUpperCase()) != null) {
 					dt.Columns.get(realkey.toUpperCase()).ColumnName = realkey;
 				}
 			}
 
 		}
-		if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase)
-		{
+		if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase) {
 			//获取SQL的字段
 			//获取 from 的位置
 			sql = sql.replace(" ", "");
+			if(sql.startsWith("\n"))
+				sql = sql.replace("\n","");
 			int index = sql.toUpperCase().indexOf("FROM");
 			int indexAs = 0;
 			sql = sql.substring(6, index);
 			String[] keys = sql.split("[,]", -1);
-			for (String key : keys)
-			{
+			for (String key : keys) {
 				String realkey = key.replace("Case", "").replace("case", "").replace("CASE", "");
 				indexAs = realkey.toUpperCase().indexOf("AS");
-				if (indexAs != -1)
-				{
+				if (indexAs != -1) {
 					realkey = realkey.substring(indexAs + 2);
+				}else{
+					if(key.indexOf(".")!=-1){
+						String[] strs = key.split("[.]");
+						if(strs.length==2)
+							realkey = strs[1];
+						else
+							realkey = key;
+						if (strs[0].toUpperCase().equals("PASS"))
+							passField = realkey;
+					}else{
+						realkey = key;
+						if (key.toUpperCase().equals("PASS"))
+							passField = realkey;
+					}
+
 				}
-				if (dt.Columns.get(realkey.toLowerCase()) != null)
-				{
+				if (dt.Columns.get(realkey.toLowerCase()) != null) {
 					dt.Columns.get(realkey.toLowerCase()).ColumnName = realkey;
 				}
 			}
 
 		}
+		if(sql.toUpperCase().contains("PORT_EMP")== true && DataType.IsNullOrEmpty(passField)==false)
+			return "";
 
 		return bp.tools.Json.ToJson(dt);
 	}
@@ -3981,20 +4338,25 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		String strs = DataType.ReadURLContext(url, 9999);
 		return strs;
 	}
-	/** 
+	/**
 	 通过接口返回JSON数据
-	 
-	 @return 
+	 @return
 	*/
-	public final String RunWebAPIReturnString()
+	public final String RunWebAPIReturnString() throws Exception
 	{
 		//设置请求头
 		Hashtable headerMap = new Hashtable();
 
 		//设置返回值格式
 		headerMap.put("Content-Type", "application/json");
+
 		//设置token，用于接口校验
-		headerMap.put("Authorization", WebUser.getToken());
+		String token = WebUser.getToken();
+		if (DataType.IsNullOrEmpty(token) == true || token.contains(" "))
+			throw new RuntimeException("err@非法的Token.");
+		if (token.length() <= 6)
+			throw new Exception("err@非法的Token." + token);
+		headerMap.put("Authorization", token);
 
 		String url = this.GetRequestVal("url");
 	   String postData = bp.tools.HttpClientUtil.doPost(url,null, headerMap);
@@ -4042,10 +4404,9 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		}
 		return en.DoMethod(en, methodName);
 	}
-	/** 
+	/**
 	 当前登录人员信息
-	 
-	 @return 
+	 @return
 	*/
 	public final String GuestUser_Init()
 	{
@@ -4064,10 +4425,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		return bp.tools.Json.ToJson(ht);
 	}
 
-	/** 
+	/**
 	 当前登录人员信息
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String WebUser_Init() throws Exception {
 		Hashtable ht = new Hashtable();
@@ -4111,7 +4472,9 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		ht.put("Tel", WebUser.getTel());
 		ht.put("OrgNo", WebUser.getOrgNo());
 		ht.put("OrgName", WebUser.getOrgName());
-
+		ht.put("IsFirstLogin", WebUser.getIsFirstLogin());
+		ht.put("Roles", WebUser.getRoles());
+		ht.put("RootNo", WebUser.getRootNo());
 		//检查是否是授权状态.
 		if (WebUser.getIsAuthorize() == true)
 		{
@@ -4140,10 +4503,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		return "登录成功";
 	}
 	///#region 分组统计.
-	/** 
+	/**
 	 获得分组统计的查询条件.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Group_MapBaseInfo() throws Exception {
 		//获得
@@ -4226,10 +4589,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		return bp.tools.Json.ToJson(ht);
 	}
 
-	/** 
+	/**
 	 外键或者枚举的分组查询条件.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Group_SearchAttrs() throws Exception {
 		//获得
@@ -4329,10 +4692,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		return bp.tools.Json.ToJson(ds);
 	}
 
-	/** 
+	/**
 	获取分组的外键、枚举
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Group_ContentAttrs() throws Exception {
 		//获得
@@ -4343,7 +4706,13 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		}
 
 		Entity en = ens.getNewEntity();
-		Map map = ens.getNewEntity().getEnMapInTime();
+		Map map = null;
+		if (this.getEnsName().indexOf("TS.") == 0)
+			map = en.getEnMap();
+		else
+			map = en.getEnMapInTime();
+
+		//Map map = ens.getNewEntity().getEnMapInTime();
 		Attrs attrs = map.getAttrs();
 		DataTable dt = new DataTable();
 		dt.Columns.Add("Field");
@@ -4358,7 +4727,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		boolean contentFlag = false;
 		for (Attr attr : attrs)
 		{
-			if (attr.getUIContralType() == UIContralType.DDL || attr.getUIContralType() == UIContralType.RadioBtn)
+			if (attr.getItIsEnum() == true || attr.getMyDataType() == DataType.AppBoolean ||attr.getUIContralType() == UIContralType.DDL || attr.getUIContralType() == UIContralType.RadioBtn)
 			{
 				DataRow dr = dt.NewRow();
 				dr.setValue("Field", attr.getKey());
@@ -4392,7 +4761,12 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		}
 
 		Entity en = ens.getNewEntity();
-		Map map = ens.getNewEntity().getEnMapInTime();
+		Map map = null;
+		if (this.getEnsName().indexOf("TS.") == 0)
+			map = en.getEnMap();
+		else
+			map = en.getEnMapInTime();
+		//Map map = ens.getNewEntity().getEnMapInTime();
 		DataSet ds = new DataSet();
 
 
@@ -4455,6 +4829,8 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			{
 				continue;
 			}
+			if (attr.getMyDataType() == DataType.AppBoolean)
+				continue;
 			if (Objects.equals(attr.getKey(), "OID") || Objects.equals(attr.getKey(), "WorkID") || Objects.equals(attr.getKey(), "MID"))
 			{
 				continue;
@@ -4529,7 +4905,12 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		}
 
 		Entity en = ens.getNewEntity();
-		Map map = ens.getNewEntity().getEnMapInTime();
+		//Map map = ens.getNewEntity().getEnMapInTime();
+		Map map = null;
+		if (this.getEnsName().indexOf("TS.") == 0)
+			map = en.getEnMap();
+		else
+			map = en.getEnMapInTime();
 		DataSet ds = new DataSet();
 
 		//获取注册信息表
@@ -4617,24 +4998,27 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 					}
 
 					SysEnums ses = new SysEnums(attr.getUIBindKey(), attr.UITag);
-					selectSQL += ses.GenerCaseWhenForOracle(en.getEnMap().getPhysicsTable() + ".", attr.getKey(), attr.getField(), attr.getUIBindKey(), attr.getDefaultVal().toString().equals("") == true ? 0 : Integer.parseInt(attr.getDefaultVal().toString())) + ",";
+					selectSQL += ses.GenerCaseWhenForOracle(en.getEnMap().getPhysicsTable() + ".", attr.getKey(), attr.getField(), attr.getUIBindKey(), attr.getDefaultVal().toString().equals("") == true ? "0" : attr.getDefaultVal().toString()) + ",";
+					continue;
+				}
+				if(attr.getMyDataType() == DataType.AppBoolean)
+				{
+					selectSQL += " CASE " + en.getEnMap().getPhysicsTable() + "." + attr.getKey();
+					selectSQL += " WHEN 0 THEN '否'";
+					selectSQL += " WHEN 1 THEN '是'";
+					selectSQL += " END \""+ attr.getKey() + "T\",";
 					continue;
 				}
 
 				//不是外键、枚举，就是外部数据源
 				selectSQL += map.getPhysicsTable() + "." + key + "T" + " \"" + key + "T\",";
 				groupBySQL += map.getPhysicsTable() + "." + key + "T,";
-
-
-
 			}
 		}
-//C# TO JAVA CONVERTER TASK: There is no preprocessor in Java:
-			///#endregion 分组条件的整合
-
-//C# TO JAVA CONVERTER TASK: There is no preprocessor in Java:
-			///#region 分析项的整合
+		///#endregion 分组条件的整合
+		///#region 分析项的整合
 		Attrs AttrsOfNum = new Attrs();
+		Attrs attrs = map.getAttrs();
 		String[] analyKeys = analyKey.split("[,]", -1);
 		for (String key : analyKeys)
 		{
@@ -4658,7 +5042,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			}
 
 			//判断分析项的数据类型
-			Attr attr = map.GetAttrByKey(strs[0]);
+			Attr attr =attrs.GetAttrByKeyOfEn(strs[0]);
 			AttrsOfNum.Add(attr, false);
 
 			int dataType = attr.getMyDataType();
@@ -4680,7 +5064,8 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 							selectSQL += " round ( SUM(" + map.getPhysicsTable() + "." + strs[0] + "), 4) \"" + strs[0] + "\",";
 						}
 					}
-					attr.setDesc(attr.getDesc() + "(合计)");
+					if(attr.getDesc().contains("(合计)") == false)
+						attr.setDesc(attr.getDesc() + "(合计)");
 
 					break;
 				case "AVG":
@@ -4692,7 +5077,8 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 					{
 						selectSQL += " round (AVG(" + map.getPhysicsTable() + "." + strs[0] + "), 4)  \"" + strs[0] + "\",";
 					}
-					attr.setDesc(attr.getDesc() + "(平均)");
+					if(attr.getDesc().contains("(平均)") == false)
+						attr.setDesc(attr.getDesc() + "(平均)");
 					break;
 				case "AMOUNT":
 					if (dataType == 2)
@@ -4710,7 +5096,8 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 							selectSQL += " round ( SUM(" + map.getPhysicsTable() + "." + strs[0] + "), 4) \"" + strs[0] + "\",";
 						}
 					}
-					attr.setDesc(attr.getDesc() + "(累计)");
+					if(attr.getDesc().contains("(累计)") == false)
+						attr.setDesc(attr.getDesc() + "(累计)");
 					break;
 				default:
 					throw new RuntimeException("没有判断的情况.");
@@ -4731,7 +5118,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		searchUr.setMyPK(WebUser.getNo() + "_" + this.getEnsName() + "_SearchAttrs");
 		searchUr.RetrieveFromDBSources();
 
-		QueryObject qo = Search_Data(ens, en, map, searchUr);
+		QueryObject qo = Search_Data(ens, en, map, searchUr, "GroupSearch");
 
 		String whereSQL = " " + qo.getSQL().substring(qo.getSQL().indexOf("FROM "));
 
@@ -4783,10 +5170,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		}
 	}
 		///#region 常用词汇功能开始
-	/** 
+	/**
 	 常用词汇
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String HelperWordsData() throws Exception {
 
@@ -4889,10 +5276,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		return DataTableConvertJson.DataTable2Json(ds.GetTableByName("MainTable"), Integer.parseInt(ds.GetTableByName("DataCount").Rows.get(0).getValue(0).toString()));
 	}
 
-	/** 
+	/**
 	 注意特殊字符的处理
-	 
-	 @return 
+
+	 @return
 	*/
 	private String readTxt() throws Exception {
 		try
@@ -4977,6 +5364,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 	///#region 前台SQL转移处理
 	public final String RunSQL_Init() throws Exception {
 		String sql = GetRequestVal("SQL");
+		sql= AesEncodeUtil.decryptAES(sql, "lCCqkL1BfSwt2M@5");
 		String dbSrc = this.GetRequestVal("DBSrc");
 		DataTable dt = null;
 		if (DataType.IsNullOrEmpty(dbSrc) == false && dbSrc.equals("local") == false)
@@ -4987,6 +5375,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		else
 		{
 			dt = DBAccess.RunSQLReturnTable(sql);
+		}
+		if (sql.toUpperCase().contains("PORT_EMP") == true && (dt.Columns.contains("Pass") || dt.Columns.contains("PASS") || dt.Columns.contains("pass") || dt.Columns.contains("PWS")))
+		{
+			return "";
 		}
 		return bp.tools.Json.ToJson(dt);
 	}
@@ -5003,7 +5395,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		// 添加鉴权相关参数
 		AuthV3Util.addAuthParams(APP_KEY, APP_SECRET, params);
 		// 请求api服务
-		byte[] result = HttpUtil.doPost("https://openapi.youdao.com/api", null, params, "application/json");
+		byte[] result = OkHttpUtil.doPost("https://openapi.youdao.com/api", null, params, "application/json");
 		// 打印返回结果
 		if (result != null) {
 			return new String(result, StandardCharsets.UTF_8);

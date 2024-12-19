@@ -2,7 +2,12 @@ package bp.port;
 
 import bp.da.*;
 import bp.*;
+import bp.difference.SystemConfig;
 import bp.sys.CCBPMRunModel;
+import bp.tools.*;
+import net.sf.json.JSONArray;
+import net.sf.json.JSONException;
+import net.sf.json.JSONObject;
 
 /** 
  组织接口API
@@ -57,7 +62,10 @@ public class OrganizationAPI
 	}
 	/** 
 	 保存用户数据, 如果有此数据则修改，无此数据则增加.
-	 
+	  注意:
+	  1. 该方法允许多次调用.
+	  2  比如一个人一个部门的时候，就调用一次即可,传入部门编号, 与该部门下的岗位编号集合001,003,004.
+	  3  比如一个人n个部门的时候，就调用n次,传入部门编号, 与该部门下的岗位编号集合001,002,003.
 	 @param orgNo 组织编号
 	 @param userNo 用户编号,如果是saas版本就是orgNo_userID
 	 @param userName 用户名称
@@ -131,6 +139,9 @@ public class OrganizationAPI
 				{
 					continue;
 				}
+				if ("Pass".equals(key)){
+					continue;
+				}
 				emp.SetValByKey(key, ap.GetValStrByKey(key));
 			}
 			emp.setDeptNo(deptNo);
@@ -138,15 +149,33 @@ public class OrganizationAPI
 			emp.setOrgNo(orgNo);
 			emp.Update();
 
+			/// #region 处理用户密码
+			String pass = ap.GetValStrByKey("Pass");
+			if (!DataType.IsNullOrEmpty(pass)){
+				String type = SystemConfig.getIsPasswordEncryptionType();
+				String encodPass = pass;
+				//BCrypt加密类型
+				if(type.equals("2")){
+					encodPass = BCryptUtils.hashpw(pass);
+				}
+				//MD5加密类型
+				if(type.equals("1")){
+					encodPass = MD5Utill.MD5Encode(pass, "UTF8");
+				}
+				emp.setPass(encodPass);
+			}
+			/// #endregion 处理用户密码
+
 			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
 			{
-				DBAccess.RunSQL("DELETE FROM Port_DeptEmp WHERE FK_Emp='" + userNo + "'");
-				DBAccess.RunSQL("DELETE FROM Port_DeptEmpStation WHERE FK_Emp='" + userNo + "'");
+				DBAccess.RunSQL("DELETE FROM Port_DeptEmp WHERE FK_Emp='" + userNo + "' AND FK_Dept='"+emp.getDeptNo()+"'");
+				DBAccess.RunSQL("DELETE FROM Port_DeptEmpStation WHERE FK_Emp='" + userNo + "' AND FK_Dept='"+emp.getDeptNo()+"'");
+
 			}
 			else
 			{
-				DBAccess.RunSQL("DELETE FROM Port_DeptEmp WHERE FK_Emp='" + userNo + "' AND OrgNo='" + orgNo + "'");
-				DBAccess.RunSQL("DELETE FROM Port_DeptEmpStation WHERE FK_Emp='" + userNo + "' AND OrgNo='" + orgNo + "'");
+				DBAccess.RunSQL("DELETE FROM Port_DeptEmp WHERE FK_Emp='" + userNo + "' AND FK_Dept='"+emp.getDeptNo()+"' AND OrgNo='" + orgNo + "'");
+				DBAccess.RunSQL("DELETE FROM Port_DeptEmpStation WHERE FK_Emp='" + userNo + "' AND FK_Dept='"+emp.getDeptNo()+"' AND OrgNo='" + orgNo + "'");
 			}
 
 			//插入部门.
@@ -172,12 +201,14 @@ public class OrganizationAPI
 					continue;
 				}
 
+				if (bp.difference.SystemConfig.getCCBPMRunModel()== CCBPMRunModel.SAAS)
+					str= orgNo + "_" + str;
+
+
 				Station st = new Station();
 				st.setNo(str);
 				if (st.RetrieveFromDBSources() == 0)
-				{
-					throw new RuntimeException("err@角色编号错误." + str);
-				}
+					throw new RuntimeException("err@角色编号错误." + str+"，请检查角色是否同步？");
 
 				staNames += st.getName() +",";
 
@@ -195,7 +226,236 @@ public class OrganizationAPI
 			de.setStationNoT(staNames);
 			de.DirectInsert();
 
-			DBAccess.RunSQL("UPDATE Port_Emp SET OrgNo='" + orgNo + "' WHERE No='" + emp.getNo() + "'");
+			String sql = "UPDATE Port_Emp SET OrgNo='" + orgNo + "' WHERE No='" + emp.getNo() + "'";
+
+			DBAccess.RunSQL(sql);
+
+			return "人员信息保存成功";
+		}
+		catch (RuntimeException ex)
+		{
+			return "err@" + ex.getMessage();
+		}
+	}
+
+	/**
+	 保存用户数据, 如果有此数据则修改，无此数据则增加.
+	 注意:
+	 1. 该方法允许多次调用.
+	 2  比如一个人一个部门的时候，就调用一次即可,传入部门编号, 与该部门下的岗位编号集合001,003,004.
+	 3  比如一个人n个部门的时候，就调用n次,传入部门编号, 与该部门下的岗位编号集合001,002,003.
+	 @param orgNo 组织编号
+	 @param userNo 用户编号,如果是saas版本就是orgNo_userID
+	 @param userName 用户名称
+	 @param deptNo 部门编号
+	 @param kvs 属性值，比如: @Name=张三@Tel=18778882345@Pass=123, 如果是saas模式：就必须有@UserID=xxxx
+	 @param stats 角色编号：比如:001,002,003,
+	 @param deptSta  兼职部门岗位对应关系，json格式:[{"deptNo":"1002","staNo":"02"},{"deptNo":"1002","staNo":"05"},{"deptNo":"1001","staNo":"01"},{"deptNo":"1001","staNo":"04"}]
+	 @return 执行信息.
+	 */
+	public static String Port_Emp_Many_DeptSta_Save(String orgNo, String userNo, String userName, String deptNo, String kvs, String stats,String deptSta) throws Exception {
+		if (bp.web.WebUser.getIsAdmin() == false)
+		{
+			return "err@[" + bp.web.WebUser.getName() + "]不是管理员不能维护人员信息";
+		}
+
+		if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+		{
+			if (kvs == null || kvs.indexOf("@UserID=") == -1)
+			{
+				return "err@saas模式下，需要在kvs参数里，增加@UserID=xxxx 属性.";
+			}
+		}
+
+		if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
+		{
+			if (DataType.IsNullOrEmpty(orgNo) == true)
+			{
+				return "err@组织编号不能为空.";
+			}
+
+			bp.wf.port.admingroup.Org org = new bp.wf.port.admingroup.Org();
+			org.setNo(orgNo);
+			if (org.RetrieveFromDBSources() == 0)
+			{
+				return "err@组织编号错误:" + orgNo;
+			}
+		}
+		else
+		{
+			orgNo = "";
+		}
+
+		if (DataType.IsNullOrEmpty(userNo) || DataType.IsNullOrEmpty(userName) || DataType.IsNullOrEmpty(deptNo) == true)
+		{
+			throw new RuntimeException("err@用户编号，名称，部门不能为空.");
+		}
+
+		bp.port.Dept dept = new bp.port.Dept();
+		dept.setNo(deptNo);
+		if (dept.RetrieveFromDBSources() == 0)
+		{
+			throw new RuntimeException("err@部门编号错误:" + deptNo);
+		}
+
+		try
+		{
+			//增加人员信息.
+			bp.port.Emp emp = new bp.port.Emp();
+			emp.setNo(userNo);
+			if (emp.RetrieveFromDBSources() == 0)
+			{
+				emp.setName(userName);
+				emp.setDeptNo(deptNo);
+				emp.setOrgNo(orgNo);
+				emp.Insert();
+			}
+
+			AtPara ap = new AtPara(kvs);
+			for (String key : ap.getHisHT().keySet())
+			{
+				if (DataType.IsNullOrEmpty(key) == true)
+				{
+					continue;
+				}
+				if ("Pass".equals(key)){
+					continue;
+				}
+				emp.SetValByKey(key, ap.GetValStrByKey(key));
+			}
+			emp.setDeptNo(deptNo);
+			emp.setName(userName);
+			emp.setOrgNo(orgNo);
+			emp.Update();
+
+			/// #region 处理用户密码
+			String pass = ap.GetValStrByKey("Pass");
+			if (!DataType.IsNullOrEmpty(pass)){
+				String type = SystemConfig.getIsPasswordEncryptionType();
+				String encodPass = pass;
+				//BCrypt加密类型
+				if(type.equals("2")){
+					encodPass = BCryptUtils.hashpw(pass);
+				}
+				//MD5加密类型
+				if(type.equals("1")){
+					encodPass = MD5Utill.MD5Encode(pass, "UTF8");
+				}
+				emp.setPass(encodPass);
+			}
+			/// #endregion 处理用户密码
+
+			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+			{
+				DBAccess.RunSQL("DELETE FROM Port_DeptEmp WHERE FK_Emp='" + userNo + "'");
+				DBAccess.RunSQL("DELETE FROM Port_DeptEmpStation WHERE FK_Emp='" + userNo+ "'");
+			}
+			else
+			{
+				DBAccess.RunSQL("DELETE FROM Port_DeptEmp WHERE FK_Emp='" + userNo + "' AND OrgNo='" + orgNo + "'");
+				DBAccess.RunSQL("DELETE FROM Port_DeptEmpStation WHERE FK_Emp='" + userNo +"' AND OrgNo='" + orgNo + "'");
+			}
+
+			//插入部门.
+			bp.port.DeptEmp de = new bp.port.DeptEmp();
+			de.setDeptNo(deptNo);
+			de.setEmpNo(userNo);
+			de.setOrgNo(orgNo);
+			de.setDeptName(dept.getName());
+			de.setMyPK(de.getDeptNo() + "_" + userNo);
+
+			//更新角色.
+			if (stats == null)
+			{
+				stats = "";
+			}
+			String[] strs = stats.split("[,]", -1);
+			String staNames = "";
+			for (int i = 0; i < strs.length; i++)
+			{
+				String str = strs[i];
+				if (DataType.IsNullOrEmpty(str))
+				{
+					continue;
+				}
+
+				if (bp.difference.SystemConfig.getCCBPMRunModel()== CCBPMRunModel.SAAS)
+					str= orgNo + "_" + str;
+
+
+				Station st = new Station();
+				st.setNo(str);
+				if (st.RetrieveFromDBSources() == 0)
+					throw new RuntimeException("err@角色编号错误." + str+"，请检查角色是否同步？");
+
+				staNames += st.getName() +",";
+
+				//插入部门.
+				DeptEmpStation des = new DeptEmpStation();
+				des.setDeptNo(deptNo);
+				des.setEmpNo(userNo);
+				des.setStationNo(str);
+				des.setOrgNo(orgNo);
+				des.setMyPK(de.getDeptNo() + "_" + des.getEmpNo() + "_" + des.getStationNo());
+				des.DirectInsert();
+			}
+
+			de.setStationNo(stats);
+			de.setStationNoT(staNames);
+			de.DirectInsert();
+
+			//start兼职部门岗位插入
+			if(!StringUtils.isEmpty(deptSta)){
+				try {
+					JSONArray jsonArray = JSONArray.fromObject(deptSta);
+					for (int i = 0; i < jsonArray.size(); i++) {
+						JSONObject jsonObj = jsonArray.getJSONObject(i);
+						String pdeptNo = jsonObj.getString("deptNo");
+						String staNo = jsonObj.getString("staNo");
+						bp.port.Dept pdept = new bp.port.Dept();
+						pdept.setNo(pdeptNo);
+						if (pdept.RetrieveFromDBSources() == 0)
+						{
+							throw new RuntimeException("err@部门编号错误:" + pdeptNo);
+						}
+
+						//插入port_deptemp部门人员表
+						bp.port.DeptEmp pde = new bp.port.DeptEmp();
+						pde.setMyPK(pdeptNo + "_" + userNo);
+						if(pde.RetrieveFromDBSources() == 0){
+							pde.setDeptNo(pdeptNo);
+							pde.setEmpNo(userNo);
+							pde.setOrgNo(orgNo);
+							pde.setDeptName(pdept.getName());
+							pde.DirectInsert();
+						}
+
+						if(StringUtils.isEmpty(staNo)){
+							continue;
+						}
+						//插入port_deptempstation部门人员岗位表
+						DeptEmpStation pdes = new DeptEmpStation();
+						pdes.setMyPK(pdeptNo + "_" + userNo + "_" + staNo);
+						if(pdes.RetrieveFromDBSources() == 0){
+							pdes.setDeptNo(pdeptNo);
+							pdes.setEmpNo(userNo);
+							pdes.setStationNo(staNo);
+							pdes.setOrgNo(orgNo);
+
+							pdes.DirectInsert();
+						}
+					}
+				} catch (JSONException e) {
+					e.printStackTrace();
+				}
+			}
+
+			//end兼职部门岗位插入
+
+			String sql = "UPDATE Port_Emp SET OrgNo='" + orgNo + "' WHERE No='" + emp.getNo() + "'";
+
+			DBAccess.RunSQL(sql);
+
 			return "人员信息保存成功";
 		}
 		catch (RuntimeException ex)
@@ -271,9 +531,6 @@ public class OrganizationAPI
 
 		try
 		{
-			//增加人员信息.
-			bp.port.Dept deptP = new bp.port.Dept(parntNo);
-
 			AtPara ap = new AtPara(keyVals);
 			//增加部门.
 			bp.port.Dept dept = new bp.port.Dept();
@@ -355,9 +612,6 @@ public class OrganizationAPI
 
 		try
 		{
-			//增加人员信息.
-			bp.port.Dept deptP = new bp.port.Dept(parntNo);
-
 			AtPara ap = new AtPara(keyVals);
 			//增加部门.
 			bp.port.Dept dept = new bp.port.Dept();
@@ -461,7 +715,7 @@ public class OrganizationAPI
 	 @param name 名称
 	 @return return 1 增加成功，其他的增加失败.
 	*/
-	public static String Port_Station_Save(String orgNo, String no, String name, String keyVals) throws Exception
+	public static String Port_Station_Save(String orgNo, String no, String name,String stationTypeNo, String keyVals) throws Exception
 	{
 		if (bp.web.WebUser.getIsAdmin() == false)
 		{
@@ -470,6 +724,7 @@ public class OrganizationAPI
 
 		if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
 		{
+			//组织结构部分.
 			if (DataType.IsNullOrEmpty(orgNo) == true)
 			{
 				return "err@组织编号不能为空.";
@@ -481,35 +736,44 @@ public class OrganizationAPI
 			{
 				return "err@组织编号错误:" + orgNo;
 			}
+
+			//如果是个SAAS版本.
+			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+			{
+				no = orgNo + "_" + no;
+				stationTypeNo = orgNo + "_" + stationTypeNo;
+			}
 		}
 
 		try
 		{
 			AtPara ap = new AtPara(keyVals);
 
-			//增加部门.
+			//增加角色.
 			bp.port.Station en = new bp.port.Station();
 			en.setNo(no);
-			for (String item : ap.getHisHT().keySet())
-			{
-				if (DataType.IsNullOrEmpty(item) == true)
-				{
-					continue;
-				}
-				en.SetValByKey(item, ap.GetValStrByKey(item));
-			}
+
 			if (en.RetrieveFromDBSources() == 0)
 			{
 				en.setName(name);
 				en.setOrgNo(orgNo);
+				en.setFKStationType(stationTypeNo);
 				en.Insert();
+			//	return "[" + name + "]保存成功";
 			}
 
+			for (String item : ap.getHisHT().keySet())
+			{
+				if (DataType.IsNullOrEmpty(item) == true)
+					continue;
+				en.SetValByKey(item, ap.GetValStrByKey(item));
+			}
 			en.setName(name);
 			en.setOrgNo(orgNo);
+			en.setFKStationType(stationTypeNo);
 			en.Update();
 
-			DBAccess.RunSQL("UPDATE Port_Station SET OrgNo='" + orgNo + "' WHERE No='" + no + "'");
+		//	DBAccess.RunSQL("UPDATE Port_Station SET OrgNo='" + orgNo + "' WHERE No='" + no + "'");
 			return "[" + name + "]保存成功";
 		}
 		catch (RuntimeException ex)
@@ -523,7 +787,7 @@ public class OrganizationAPI
 	 @param no 删除指定的部门编号
 	 @return 
 	*/
-	public static String Port_Station_Delete(String no) throws Exception
+	public static String Port_Station_Delete(String no,String orgNo) throws Exception
 	{
 		try
 		{
@@ -531,6 +795,9 @@ public class OrganizationAPI
 			{
 				return "err@[" + bp.web.WebUser.getName() + "]不是管理员不能删除岗位信息";
 			}
+
+			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+				no = orgNo + "_" + no; //@gaoxi
 			//删除部门.
 			bp.port.Station dept = new bp.port.Station(no);
 			dept.Delete();
@@ -563,7 +830,7 @@ public class OrganizationAPI
 		}
 	}
 
-	public static String Port_Team_Save(String orgNo, String no, String name, String keyVals) throws Exception {
+	public static String Port_Team_Save(String orgNo, String typeno, String no, String name, String keyVals) throws Exception {
 		if (bp.web.WebUser.getIsAdmin() == false)
 		{
 			return "err@[" + bp.web.WebUser.getName() + "]不是管理员不能维护岗位信息";
@@ -594,6 +861,7 @@ public class OrganizationAPI
 			if (en.RetrieveFromDBSources() == 0)
 			{
 				en.setName(name);
+				en.SetValByKey(TeamAttr.FK_TeamType,typeno);
 				en.SetValByKey("OrgNo", orgNo);
 				en.Insert();
 			}
@@ -606,6 +874,7 @@ public class OrganizationAPI
 				en.SetValByKey(item, ap.GetValStrByKey(item));
 			}
 			en.setName(name);
+			en.SetValByKey(TeamAttr.FK_TeamType,typeno);
 			en.SetValByKey("OrgNo", orgNo);
 			en.Update();
 
@@ -695,7 +964,7 @@ public class OrganizationAPI
 
 
 		///#region 岗位类型
-	public static String Port_StationType_Delete(String no) throws Exception
+	public static String Port_StationType_Delete(String no,String orgNo) throws Exception
 	{
 		try
 		{
@@ -703,6 +972,10 @@ public class OrganizationAPI
 			{
 				return "err@[" + bp.web.WebUser.getName() + "]不是管理员不能删除岗位信息";
 			}
+
+			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+				no = orgNo + "_" + no;
+
 			//删除部门.
 			bp.port.StationType dept = new bp.port.StationType(no);
 			dept.Delete();
@@ -734,6 +1007,9 @@ public class OrganizationAPI
 			{
 				return "err@组织编号错误:" + orgNo;
 			}
+			//如果是个SAAS版本.
+			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+				no = orgNo + "_" + no;
 		}
 
 		try

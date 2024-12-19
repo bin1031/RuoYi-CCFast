@@ -5,7 +5,7 @@ import bp.en.*; import bp.en.Map;
 /** 
  流程对应组织
 */
-public class FlowOrg extends EntityMM
+public class FlowOrg extends EntityMyPK
 {
 
 		///#region 基本属性
@@ -54,8 +54,10 @@ public class FlowOrg extends EntityMM
 		Map map = new Map("WF_FlowOrg", "流程对应组织");
 		map.IndexField = FlowOrgAttr.FlowNo;
 
-		map.AddTBStringPK(FlowOrgAttr.FlowNo,null,"流程",true,true,1,100,100);
-		map.AddDDLEntitiesPK(FlowOrgAttr.OrgNo, null, "到组织", new bp.wf.port.admin2group.Orgs(), true);
+		map.AddMyPK(false);
+
+		map.AddTBString(FlowOrgAttr.FlowNo,null,"流程",true,true,1,100,100);
+		map.AddTBString(FlowOrgAttr.OrgNo, null, "到组织", true, true, 1, 150, 150);
 
 		this.set_enMap(map);
 		return this.get_enMap();

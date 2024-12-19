@@ -3,6 +3,7 @@ package bp.wf.httphandler;
 import bp.da.*;
 import bp.difference.handler.CommonFileUtils;
 import bp.sys.*;
+import bp.tools.StringUtils;
 import bp.web.*;
 import bp.port.*;
 import bp.en.*; import bp.en.Map;
@@ -38,6 +39,14 @@ public class WF_TSDev2Interface extends bp.difference.handler.DirectoryPageBase
 		bp.wf.httphandler.WF_MyFlow hand = new WF_MyFlow();
 		return hand.MyFlow_Init();
 	}
+	/// <summary>
+	/// 设置流程全局参数
+	/// </summary>
+	/// <returns></returns>
+	public final String Flow_SetFlowParas() throws Exception {
+		bp.wf.Dev2Interface.Flow_SetFlowParas( this.getWorkID(), this.getParas());
+		return "设置成功.";
+	}
 	/** 
 	 创建空白的WorkID.
 	 
@@ -55,6 +64,23 @@ public class WF_TSDev2Interface extends bp.difference.handler.DirectoryPageBase
 		long workid = Dev2Interface.Node_CreateBlankWork(this.getFlowNo(), ap.getHisHT());
 		return String.valueOf(workid);
 	}
+	/// <summary>
+	/// 设置草稿
+	/// </summary>
+	/// <returns></returns>
+	public String Node_SetDraft() throws Exception {
+		Dev2Interface.Node_SetDraft(this.getWorkID());
+		return "执行成功";
+	}
+	/// <summary>
+	/// 移交
+	/// </summary>
+	/// <returns></returns>
+	public String Node_ShiftWork() throws Exception {
+		String toEmps = this.GetRequestVal("ToEmps");
+	    Dev2Interface.Node_Shift(this.getWorkID(), toEmps,this.getMsg());
+		return "执行成功";
+	}
 	/** 
 	 执行发送动作.
 	 
@@ -64,6 +90,26 @@ public class WF_TSDev2Interface extends bp.difference.handler.DirectoryPageBase
 		String toEmps = this.GetRequestVal("ToEmps");
 		return Dev2Interface.Node_SendWork(this.getFlowNo(), this.getWorkID(), this.getToNodeID(), toEmps).ToMsgOfText();
 	}
+	/// <summary>
+	/// 保存工作
+	/// </summary>
+	/// <returns></returns>
+	public String Node_SaveWork() throws Exception {
+		String paras = this.GetRequestVal("Paras"); //主表.
+		AtPara atPara = new AtPara(paras);
+
+		String dtls = this.GetRequestVal("Dtls"); //从表.
+		DataSet dsDtls = new DataSet();
+
+		String aths = this.GetRequestVal("Aths"); //附件.
+		DataSet dsAths = new DataSet();
+
+		return Dev2Interface.Node_SaveWork(this.getWorkID(), atPara.getHisHT(), dsDtls, dsAths);
+	}
+	/// <summary>
+	/// 删除流程
+	/// </summary>
+	/// <returns></returns>
 	public final String Flow_DeleteFlow()
 	{
 		return Dev2Interface.Flow_DoDeleteFlowByReal(this.getWorkID(), false);
@@ -79,14 +125,44 @@ public class WF_TSDev2Interface extends bp.difference.handler.DirectoryPageBase
 	}
 	/** 
 	 执行退回操作
-	 
-	 @return 
+	 @return
 	*/
 	public final String Node_ReturnWork() throws Exception {
 		String msg = this.GetRequestVal("Msg");
 		return Dev2Interface.Node_ReturnWork(this.getWorkID(), this.getToNodeID(), msg, false);
 	}
+	/// <summary>
+	/// 
+	/// </summary>
+	/// <returns></returns>
+	public String Port_SendMsg() throws Exception {
+		String title = this.GetRequestVal("Title");
+		String docs = this.GetRequestVal("Docs");
+		String toEmpNos = this.GetRequestVal("ToEmpNos");
 
+		Dev2Interface.Port_SendMsg(toEmpNos, title, docs, "Msg", "Msg", "", 0, 0, 0, null);
+		return "执行成功.";
+	}
+	public String Port_SendMsgByBillInfo() throws Exception {
+		String title = this.GetRequestVal("Title");
+		String docs = this.GetRequestVal("Docs");
+		String toEmpNos = this.GetRequestVal("ToEmpNos");
+		String frmID = this.GetRequestVal("FrmID");
+		long workID = this.GetRequestValInt64("WorkID");
+
+		Dev2Interface.Port_SendMsg(toEmpNos, title, docs, "FrmBill"+workID+frmID, "FrmBill", frmID, workID, 0, 0, null);
+		return "执行成功.";
+	}
+	public String Port_SendMsgByFlowInfo() throws Exception {
+		String title = this.GetRequestVal("Title");
+		String docs = this.GetRequestVal("Docs");
+		String toEmpNos = this.GetRequestVal("ToEmpNos");
+		long workID = this.GetRequestValInt64("WorkID");
+
+		GenerWorkFlow gwf = new GenerWorkFlow(workID);
+		Dev2Interface.Port_SendMsg(toEmpNos, title, docs, "FlowInfo"+workID, "FlowInfo", gwf.getFlowNo(), workID, 0, 0, null);
+		return "执行成功.";
+	}
 	public final String UploadFile()
 	{
 
@@ -100,15 +176,22 @@ public class WF_TSDev2Interface extends bp.difference.handler.DirectoryPageBase
 				return "err@请选择要上传的文件。";
 			}
 
-
+			String fileType = this.GetRequestVal("fileType");
 			String path = SystemConfig.getPathOfDataUser() + "UploadFile";
+			if(StringUtils.isNotEmpty(fileType)) {
+				path = path + "/" + fileType;
+			}
 			if (!(new File(path)).isDirectory())
 			{
 				(new File(path)).mkdirs();
 			}
 
 			String filePath = path + "/" + fileName;
-			String relativePath = "/DataUser/UploadFile/" + fileName;
+			String refFileName = fileName;
+			if(StringUtils.isNotEmpty(fileType)) {
+				refFileName = fileType + "/" + refFileName;
+			}
+			String relativePath = "/DataUser/UploadFile/" + refFileName;
 			File file = new File(filePath);
 			if (file.isFile())
 			{

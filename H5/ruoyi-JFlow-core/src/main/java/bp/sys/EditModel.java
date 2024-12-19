@@ -10,7 +10,7 @@ public enum EditModel
 	*/
 	TableModel,
 	/** 
-	 傻瓜表单模式
+	 经典表单模式
 	*/
 	FoolModel,
 	/** 

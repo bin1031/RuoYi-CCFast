@@ -8,8 +8,7 @@ import bp.en.Map;
 */
 public class ChartLine extends EntityNoName
 {
-
-		///#region 权限控制.
+	///#region 权限控制.
 	/** 
 	 控制权限
 	*/

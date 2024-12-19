@@ -3,7 +3,6 @@ package bp.wf.httphandler;
 import bp.da.*;
 import bp.difference.StringHelper;
 import bp.difference.handler.CommonUtils;
-import bp.en.UIContralType;
 import bp.sys.*;
 import bp.sys.CCFormAPI;
 import bp.web.*;
@@ -15,11 +14,45 @@ import bp.tools.*;
 import bp.wf.*;
 import net.sf.json.JSONObject;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.io.*;
 
 public class WF extends bp.difference.handler.DirectoryPageBase
 {
+
+	///#region 确认&未确认工作.
+
+	/**
+	 * 已经确认的工作. GL_TodolistConfimTrue
+	 * @return
+	 */
+	public String Confim_True_Init() throws Exception {
+		return bp.tools.Json.ToJson(Dev2Interface.DB_Todolist_Confim(true));
+	}
+
+	/**
+	 * 未确认的工作:GL_TodolistConfimFalse
+	 * @return
+	 */
+	public String Confim_False_Init() throws Exception {
+		return bp.tools.Json.ToJson(Dev2Interface.DB_Todolist_Confim(false));
+	}
+
+	/**
+	 * 执行批量移交
+	 * @return
+	 * @throws Exception
+	 */
+	public String Batch_Shift() throws Exception {
+		String fromOneUserNo = this.GetRequestVal("FromOneUserNo");
+		String workIDs = this.GetRequestVal("WorkIDs");
+		String toOneUserNo = this.GetRequestVal("ToOneUserNo");
+		return Dev2Interface.Flow_Batch_Shift(fromOneUserNo, workIDs, toOneUserNo);
+	}
+    ///#endregion 确认&未确认工作.
+
 	public final String DealErrInfo_Save()
 	{
 		return "";
@@ -27,10 +60,10 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 单表单查看.
-	/** 
+	/**
 	 流程单表单查看
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String FrmView_Init() throws Exception {
 		Node nd = new Node(this.getNodeID());
@@ -132,8 +165,8 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 				for (DataRow dllRow : dt.Rows)
 				{
 					DataRow drDll = dt_FK_Dll.NewRow();
-					drDll.setValue("No", dllRow.get("No"));
-					drDll.setValue("Name", dllRow.get("Name"));
+					drDll.setValue("No", dllRow.getValue("No"));
+					drDll.setValue("Name", dllRow.getValue("Name"));
 					dt_FK_Dll.Rows.add(drDll);
 				}
 				myds.Tables.add(dt_FK_Dll);
@@ -173,10 +206,10 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 综合查询
-	/** 
+	/**
 	 综合查询
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String SearchZongHe_Init()
 	{
@@ -274,10 +307,10 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 
 		///#endregion
 
-	/** 
+	/**
 	 流程数据
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Watchdog_Init()
 	{
@@ -293,10 +326,10 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		}
 		return Json.ToJson(dt);
 	}
-	/** 
+	/**
 	 流程数据初始化
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Watchdog_InitFlows()
 	{
@@ -393,17 +426,17 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		}
 		return Json.ToJson(dt);
 	}
-	/** 
+	/**
 	 构造函数
 	*/
 	public WF()
 	{
 
 	}
-	/** 
+	/**
 	 为宁海特殊处理
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String GoToMyFlow_Init() throws Exception {
 		String userNo = this.GetRequestVal("UserNo");
@@ -438,10 +471,10 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		}
 		return "";
 	}
-	/** 
+	/**
 	 执行的方法.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Do_Init()
 	{
@@ -639,11 +672,10 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		return "";
 	}
 
-	/** 
+	/**
 	 获取设置的PC端和移动端URL
-	 @hongyan
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Do_PCAndMobileUrl()
 	{
@@ -653,10 +685,10 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		return Json.ToJson(ht);
 	}
 
-	/** 
+	/**
 	 页面调整移动端OR手机端
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Do_Direct()
 	{
@@ -676,18 +708,18 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 我的关注流程.
-	/** 
+	/**
 	 我的关注流程
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Focus_Init() throws Exception {
 		String flowNo = this.GetRequestVal("FK_Flow");
-		String domain = this.GetRequestVal("Domain");
+		String domainExt = this.GetRequestVal("DomainExt");
 
 		int idx = 0;
 		//获得关注的数据.
-		DataTable dt = Dev2Interface.DB_Focus(flowNo, WebUser.getNo(), domain);
+		DataTable dt = Dev2Interface.DB_Focus(flowNo, WebUser.getNo(), domainExt);
 		SysEnums stas = new SysEnums("WFSta");
 		String[] tempArr;
 		for (DataRow dr : dt.Rows)
@@ -719,10 +751,10 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		}
 		return Json.ToJson(dt);
 	}
-	/** 
+	/**
 	 取消关注
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Focus_Delete() throws Exception {
 		Dev2Interface.Flow_Focus(this.getWorkID());
@@ -731,33 +763,33 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 
 		///#endregion 我的关注.
 
-	/** 
+	/**
 	 方法
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String HandlerMapExt() throws Exception {
 		WF_CCForm wf = new WF_CCForm();
 		return wf.HandlerMapExt();
 	}
-	/** 
+	/**
 	 最近发起的流程.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String StartEaryer_Init() throws Exception {
 		//定义容器.
 		DataSet ds = new DataSet();
 
 		//获得能否发起的流程.
-		String sql = "SELECT FK_Flow as No,FlowName as Name, FK_FlowSort,B.Name as FK_FlowSortText,B.Domain, COUNT(WorkID) as Num ";
+		String sql = "SELECT FK_Flow as No,FlowName as Name, FK_FlowSort,B.Name as FK_FlowSortText,B.DomainExt, COUNT(WorkID) as Num ";
 		sql += " FROM WF_GenerWorkFlow A, WF_FlowSort B  ";
 		sql += " WHERE Starter='" + WebUser.getNo() + "'  AND A.FK_FlowSort=B.No  ";
 		if (DataType.IsNullOrEmpty(this.getFlowNo()) == false)
 		{
 			sql += " AND A.FK_Flow='" + this.getFlowNo() + "'";
 		}
-		sql += " GROUP BY FK_Flow, FlowName, FK_FlowSort, B.Name,B.Domain ";
+		sql += " GROUP BY FK_Flow, FlowName, FK_FlowSort, B.Name,B.DomainExt ";
 
 		DataTable dtStart = DBAccess.RunSQLReturnTable(sql);
 		dtStart.TableName = "Start";
@@ -767,7 +799,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			dtStart.Columns.get(1).ColumnName = "Name";
 			dtStart.Columns.get(2).ColumnName = "FK_FlowSort";
 			dtStart.Columns.get(3).ColumnName = "FK_FlowSortText";
-			dtStart.Columns.get(4).ColumnName = "Domain";
+			dtStart.Columns.get(4).ColumnName = "DomainExt";
 			dtStart.Columns.get(5).ColumnName = "Num";
 		}
 		ds.Tables.add(dtStart);
@@ -775,7 +807,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		DataTable dtSort = new DataTable("Sort");
 		dtSort.Columns.Add("No", String.class);
 		dtSort.Columns.Add("Name", String.class);
-		dtSort.Columns.Add("Domain", String.class);
+		dtSort.Columns.Add("DomainExt", String.class);
 
 		String nos = "";
 		for (DataRow dr : dtStart.Rows)
@@ -787,14 +819,14 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			}
 
 			String name = dr.getValue("FK_FlowSortText").toString();
-			String domain = dr.getValue("Domain").toString();
+			String domainExt = dr.getValue("DomainExt").toString();
 
 			nos += "," + no;
 
 			DataRow mydr = dtSort.NewRow();
 			mydr.setValue(0, no);
 			mydr.setValue(1, name);
-			mydr.setValue(2, domain);
+			mydr.setValue(2, domainExt);
 			dtSort.Rows.add(mydr);
 		}
 
@@ -807,16 +839,21 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		long workid = Dev2Interface.Node_CreateBlankWork(this.getFlowNo(), null, this.getWorkID());
 		return String.valueOf(workid);
 	}
-	/** 
-	 获得发起列表 
-	 
-	 @return 
+	/**
+	 获得发起列表
+
+	 @return
 	*/
 	public final String Start_Init() throws Exception {
 		String json = "";
 
 		WFEmp em = new WFEmp();
-		em.setNo(WebUser.getNo());
+		String userNo = WebUser.getNo();
+		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+		{
+			userNo = WebUser.getOrgNo() + "_" + WebUser.getNo();
+		}
+		em.setNo(userNo);
 		if (DataType.IsNullOrEmpty(em.getNo()) == true)
 		{
 			return "err@登录信息丢失,请重新登录.";
@@ -826,15 +863,13 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		{
 			em.setDeptNo(WebUser.getDeptNo());
 			em.setName(WebUser.getName());
-			//  em.setOrgNo(Web.WebUser.getOrgNo();
+			if(DataType.IsNullOrEmpty(WebUser.getOrgNo()) == false){
+				em.setOrgNo(WebUser.getOrgNo());
+			}
 			em.Insert();
 		}
-		String userNo = WebUser.getNo();
-		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
-		{
-			userNo = WebUser.getOrgNo() + "_" + WebUser.getNo();
-		}
-		json = DBAccess.GetBigTextFromDB("WF_Emp", "No", userNo, "StartFlows");
+
+		//json = DBAccess.GetBigTextFromDB("WF_Emp", "No", userNo, "StartFlows");
 		if (DataType.IsNullOrEmpty(json) == false)
 		{
 			return json;
@@ -853,7 +888,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			dtStart.Columns.get("ISBATCHSTART").ColumnName = "IsBatchStart";
 			dtStart.Columns.get("FK_FLOWSORT").ColumnName = "FK_FlowSort";
 			dtStart.Columns.get("FK_FLOWSORTTEXT").ColumnName = "FK_FlowSortText";
-			dtStart.Columns.get("DOMAIN").ColumnName = "Domain";
+			dtStart.Columns.get("doMainExt").ColumnName = "DomainExt";
 			dtStart.Columns.get("ISSTARTINMOBILE").ColumnName = "IsStartInMobile";
 			dtStart.Columns.get("IDX").ColumnName = "Idx";
 			dtStart.Columns.get("WORKMODEL").ColumnName = "WorkModel";
@@ -866,7 +901,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			dtStart.Columns.get("ISBATCHSTART").ColumnName = "IsBatchStart";
 			dtStart.Columns.get("FK_FLOWSORT").ColumnName = "FK_FlowSort";
 			dtStart.Columns.get("FK_FLOWSORTTEXT").ColumnName = "FK_FlowSortText";
-			dtStart.Columns.get("DOMAIN").ColumnName = "Domain";
+			dtStart.Columns.get("doMainExt").ColumnName = "DomainExt";
 			dtStart.Columns.get("ISSTARTINMOBILE").ColumnName = "IsStartInMobile";
 			dtStart.Columns.get("IDX").ColumnName = "Idx";
 			dtStart.Columns.get("WORKMODEL").ColumnName = "WorkModel";
@@ -878,7 +913,8 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		DataTable dtSort = new DataTable("Sort");
 		dtSort.Columns.Add("No", String.class);
 		dtSort.Columns.Add("Name", String.class);
-		dtSort.Columns.Add("Domain", String.class);
+		dtSort.Columns.Add("DomainExt", String.class);
+		dtSort.Columns.Add("MobileColorType", Integer.class);
 
 		String nos = "";
 		for (DataRow dr : dtStart.Rows)
@@ -890,14 +926,16 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			}
 
 			String name = dr.getValue("FK_FlowSortText").toString();
-			String domain = dr.getValue("Domain").toString();
+			String domainExt = dr.getValue("DomainExt").toString();
+			String mobileColorType = dr.getValue("MobileColorType").toString();
 
 			nos += "," + no;
 
 			DataRow mydr = dtSort.NewRow();
 			mydr.setValue(0, no);
 			mydr.setValue(1, name);
-			mydr.setValue(2, domain);
+			mydr.setValue(2, domainExt);
+			mydr.setValue(3, DataType.IsNullOrEmpty(mobileColorType)== true?0:Integer.parseInt(mobileColorType));
 			dtSort.Rows.add(mydr);
 		}
 
@@ -918,10 +956,10 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		//返回组合
 		return json;
 	}
-	/** 
+	/**
 	 获得发起列表
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String FlowSearch_Init() throws Exception {
 		DataSet ds = new DataSet();
@@ -957,14 +995,14 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 	}
 
 		///#region 获得列表.
-	/** 
+	/**
 	 运行
 	 @return 运行中的流程
 	*/
 	public final String Runing_Init() throws Exception {
 		DataTable dt = null;
 		boolean isContainFuture = this.GetRequestValBoolen("IsContainFuture");
-		dt = Dev2Interface.DB_GenerRuning(WebUser.getNo(), this.getFlowNo(), false, this.getDomain(), isContainFuture); //获得指定域的在途.
+		dt = Dev2Interface.DB_GenerRuning(WebUser.getNo(), this.getFlowNo(), false, this.getDomainExt(), isContainFuture); //获得指定域的在途.
 		return Json.ToJson(dt);
 	}
 	//近期工作
@@ -1026,7 +1064,10 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			dt.Columns.get("FK_FLOW").ColumnName = "FK_Flow";
 			dt.Columns.get("FK_DEPT").ColumnName = "FK_Dept";
 			dt.Columns.get("EMPS").ColumnName = "Emps";
-			dt.Columns.get("DOMAIN").ColumnName = "Domain";
+			if(dt.Columns.contains("DOMAIN"))
+				dt.Columns.get("DOMAIN").ColumnName = "Domain";
+			if (dt.Columns.contains("DOMAINEXT"))
+				dt.Columns.get("DOMAINEXT").ColumnName = "DomainExt";
 			dt.Columns.get("DEPTNAME").ColumnName = "DeptName";
 			dt.Columns.get("BILLNO").ColumnName = "BillNo";
 		}
@@ -1070,24 +1111,37 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			dt.Columns.get("fk_flow").ColumnName = "FK_Flow";
 			dt.Columns.get("fk_dept").ColumnName = "FK_Dept";
 			dt.Columns.get("emps").ColumnName = "Emps";
-			dt.Columns.get("domain").ColumnName = "Domain";
+			if (dt.Columns.contains("domain"))
+				dt.Columns.get("domain").ColumnName = "Domain";
+			if (dt.Columns.contains("domainext"))
+				dt.Columns.get("domainext").ColumnName = "DomainExt";
 			dt.Columns.get("deptname").ColumnName = "DeptName";
 			dt.Columns.get("billno").ColumnName = "BillNo";
 		}
 		return Json.ToJson(dt);
 	}
 
-	/** 
+	/**
 	 我参与的已经完成的工作.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Complete_Init()
 	{
 		/* 如果不是删除流程注册表. */
 		Paras ps = new Paras();
 		String dbstr = SystemConfig.getAppCenterDBVarStr();
-		ps.SQL = "SELECT  * FROM WF_GenerWorkFlow  WHERE (Emps LIKE '%@" + WebUser.getNo() + "@%' OR Emps LIKE '%@" + WebUser.getNo() + ",%' OR Emps LIKE '%," + WebUser.getNo() + "@%') and WFState=" + WFState.Complete.getValue() + " ORDER BY  RDT DESC";
+		String flowNo = this.getFlowNo();
+		if(DataType.IsNullOrEmpty(flowNo) == false)
+		{
+			//如果存在flowNo表示中间件模式的分流程查询接口
+			ps.SQL = "SELECT  * FROM WF_GenerWorkFlow  WHERE (Emps LIKE '%@" + WebUser.getNo() + "@%' OR Emps LIKE '%@" + WebUser.getNo() + ",%' OR Emps LIKE '%," + WebUser.getNo() + "@%') AND (WFState=3 OR WFState=11) AND FK_Flow=" + dbstr + "FK_Flow ORDER BY  RDT DESC";
+			ps.Add("FK_Flow", flowNo);
+		}
+		else
+		{
+			ps.SQL = "SELECT  * FROM WF_GenerWorkFlow  WHERE (Emps LIKE '%@" + WebUser.getNo() + "@%' OR Emps LIKE '%@" + WebUser.getNo() + ",%' OR Emps LIKE '%," + WebUser.getNo() + "@%') AND (WFState=3 OR WFState=11) ORDER BY  RDT DESC";
+		}
 		DataTable dt = DBAccess.RunSQLReturnTable(ps);
 		//添加oracle的处理
 		if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase)
@@ -1131,9 +1185,19 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			dt.Columns.get("FK_FLOW").ColumnName = "FK_Flow";
 			dt.Columns.get("FK_DEPT").ColumnName = "FK_Dept";
 			dt.Columns.get("EMPS").ColumnName = "Emps";
-			dt.Columns.get("DOMAIN").ColumnName = "Domain";
+			if(dt.Columns.contains("DOMAIN"))
+				dt.Columns.get("DOMAIN").ColumnName = "Domain";
+			if (dt.Columns.contains("DOMAINEXT"))
+				dt.Columns.get("DOMAINEXT").ColumnName = "DomainExt";
 			dt.Columns.get("DEPTNAME").ColumnName = "DeptName";
 			dt.Columns.get("BILLNO").ColumnName = "BillNo";
+			dt.Columns.get("ATPARA").ColumnName = "AtPara";
+			dt.Columns.get("HUNGUPTIME").ColumnName = "HungupTime";
+			dt.Columns.get("ORGNO").ColumnName = "OrgNo";
+			dt.Columns.get("PNODEID").ColumnName = "PNodeID";
+			dt.Columns.get("PRJNAME").ColumnName = "PrjName";
+			dt.Columns.get("PRJNO").ColumnName = "PrjNo";
+			dt.Columns.get("SDTOFFLOWWARNING").ColumnName = "SDTOfFlowWarning";
 		}
 
 		if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase)
@@ -1175,18 +1239,29 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			dt.Columns.get("fk_flow").ColumnName = "FK_Flow";
 			dt.Columns.get("fk_dept").ColumnName = "FK_Dept";
 			dt.Columns.get("emps").ColumnName = "Emps";
-			dt.Columns.get("domain").ColumnName = "Domain";
+			if (dt.Columns.contains("domain"))
+				dt.Columns.get("domain").ColumnName = "Domain";
+			if (dt.Columns.contains("domainext"))
+				dt.Columns.get("domainext").ColumnName = "DomainExt";
 			dt.Columns.get("deptname").ColumnName = "DeptName";
 			dt.Columns.get("billno").ColumnName = "BillNo";
+			dt.Columns.get("atpara").ColumnName = "AtPara";
+			dt.Columns.get("hunguptime").ColumnName = "HungupTime";
+			dt.Columns.get("orgno").ColumnName = "OrgNo";
+			dt.Columns.get("pnodeid").ColumnName = "PNodeID";
+			dt.Columns.get("prjname").ColumnName = "PrjName";
+			dt.Columns.get("prjno").ColumnName = "PrjNo";
+			dt.Columns.get("sdtofflowwarning").ColumnName = "SDTOfFlowWarning";
+
 		}
 
 		return Json.ToJson(dt);
 	}
 
-	/** 
+	/**
 	 执行撤销
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Runing_UnSend()
 	{
@@ -1201,10 +1276,10 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			return "err@" + ex.getMessage();
 		}
 	}
-	/** 
+	/**
 	 撤销发送
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Runing_UnSendCC() throws Exception {
 		String checkboxs = GetRequestVal("CCPKs");
@@ -1213,10 +1288,10 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		ccs.Delete();
 		return "撤销抄送成功";
 	}
-	/** 
+	/**
 	 执行催办
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Runing_Press()
 	{
@@ -1229,10 +1304,10 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			return "err@" + ex.getMessage();
 		}
 	}
-	/** 
+	/**
 	 打开表单
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Runing_OpenFrm() throws Exception {
 		int nodeID = this.getNodeID();
@@ -1422,32 +1497,32 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			return "url@/jflow-web/WF/MyView.htm?FK_MapData=" + nd.getNodeFrmID()+ "&OID=" + wk.getOID() + "&FK_Flow=" + this.getFlowNo() + "&FK_Node=" + nd.getNodeID() + "&PK=OID&PKVal=" + wk.getOID() + "&IsEdit=0&IsLoadData=0&IsReadonly=1" + endUrl + "&CCSta=" + this.GetRequestValInt("CCSta");
 		}
 	}
-	/** 
+	/**
 	 草稿
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Draft_Init()
 	{
 		DataTable dt = null;
-		String domain = this.GetRequestVal("Domain");
+		String domainExt = this.GetRequestVal("DomainExt");
 		String flowNo = this.GetRequestVal("FK_Flow");
 
-		dt = Dev2Interface.DB_GenerDraftDataTable(flowNo, domain);
+		dt = Dev2Interface.DB_GenerDraftDataTable(flowNo, domainExt);
 		return Json.ToJson(dt);
 	}
-	/** 
+	/**
 	 删除草稿.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Draft_Delete() throws Exception {
 		return Dev2Interface.Flow_DoDeleteDraft(this.getFlowNo(), this.getWorkID(), false);
 	}
-	/** 
+	/**
 	 获得会签列表
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String HuiQianList_Init()
 	{
@@ -1495,10 +1570,10 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		}
 		return Json.ToJson(dt);
 	}
-	/** 
+	/**
 	 协作模式待办
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String TeamupList_Init()
 	{
@@ -1546,11 +1621,11 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		}
 		return Json.ToJson(dt);
 	}
-	/** 
+	/**
 	 获得加签人的待办
-	 @LQ 
-	 
-	 @return 
+	 @LQ
+
+	 @return
 	*/
 	public final String HuiQianAdderList_Init()
 	{
@@ -1600,15 +1675,16 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		}
 		return Json.ToJson(dt);
 	}
-	/** 
+	/**
 	 初始化待办.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Todolist_Init() throws Exception {
 		String wfState = this.GetRequestVal("ShowWhat"); //比如：WFSTate=1,状态.
 		String orderBy = this.GetRequestVal("OrderBy");
-		DataTable dt = Dev2Interface.DB_GenerEmpWorksOfDataTable(WebUser.getNo(), this.getNodeID(), wfState, this.getDomain(), this.getFlowNo(), orderBy);
+		String isRead = this.GetRequestVal("IsRead");
+		DataTable dt = Dev2Interface.DB_GenerEmpWorksOfDataTable(WebUser.getNo(), this.getNodeID(), wfState, this.getDomainExt(), this.getFlowNo(), isRead, orderBy);
 		return Json.ToJson(dt);
 	}
 	public final String Todolist_ABC()
@@ -1616,10 +1692,10 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		// BP.WF.Dev2Interface.
 		return "xxxx";
 	}
-	/** 
+	/**
 	 逾期工作
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Timeout_Init()
 	{
@@ -1628,19 +1704,19 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		DataTable dt = Dev2Interface.DB_Timeout();
 		return Json.ToJson(dt);
 	}
-	/** 
+	/**
 	 近期发起
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String RecentStart_Init() throws Exception {
 		DataTable dt = Dev2Interface.DB_RecentStart(this.getFlowNo());
 		return Json.ToJson(dt);
 	}
-	/** 
+	/**
 	 获得授权人的待办.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Todolist_Author() throws Exception {
 		DataTable dt = null;
@@ -1649,35 +1725,35 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		//转化大写的toJson.
 		return Json.ToJson(dt);
 	}
-	/** 
+	/**
 	 初始化
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String TodolistOfAuth_Init()
 	{
 		return "err@尚未重构完成.";
 	}
-	/** 
+	/**
 	 获得挂起列表
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String HungupList_Init() throws Exception {
 		return Dev2Interface.DB_GenerHungupList();
 	}
-	/** 
+	/**
 	 同意挂起
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String HungupList_Agree() throws Exception {
 		return Dev2Interface.Node_HungupWorkAgree(this.getWorkID());
 	}
-	/** 
+	/**
 	 拒绝挂起
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String HungupList_Reject() throws Exception {
 		return Dev2Interface.Node_HungupWorkReject(this.getWorkID(), this.GetRequestVal("Msg"));
@@ -1699,10 +1775,10 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 共享任务池.
-	/** 
+	/**
 	 初始化共享任务
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String TaskPoolSharing_Init()
 	{
@@ -1710,10 +1786,10 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 
 		return Json.ToJson(dt);
 	}
-	/** 
+	/**
 	 申请任务.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String TaskPoolSharing_Apply() throws Exception {
 		boolean b = Dev2Interface.Node_TaskPoolTakebackOne(this.getWorkID());
@@ -1726,10 +1802,10 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			return "err@申请失败...";
 		}
 	}
-	/** 
+	/**
 	 我申请下来的任务
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String TaskPoolApply_Init()
 	{
@@ -1746,12 +1822,12 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 登录相关.
-	/** 
+	/**
 	 返回当前会话信息.
 	 1. token 用于ccflow内部访问.
 	 2. sid 用于集成.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Login_Init() throws Exception {
 
@@ -1776,10 +1852,10 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		}
 		return Json.ToJson(ht);
 	}
-	/** 
+	/**
 	 执行登录.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String LoginSubmit() throws Exception {
 		bp.port.Emp emp = new bp.port.Emp();
@@ -1801,10 +1877,10 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 
 		return "登录成功.";
 	}
-	/** 
+	/**
 	 执行授权登录
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String AuthorList_LoginAs() throws Exception {
 		WFEmp wfemp = new WFEmp(this.getNo());
@@ -1817,16 +1893,16 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 
 		return "授权登录成功！";
 	}
-	/** 
+	/**
 	 批处理审批
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Batch_Init()
 	{
-		String sql = "SELECT a.NodeID, a.Name,a.FlowName, a.BatchRole, COUNT(WorkID) AS NUM  FROM  WF_Node a, WF_EmpWorks b ";
-		sql += " WHERE A.NodeID=b.FK_Node AND B.FK_Emp='" + WebUser.getNo() + "' AND a.BatchRole!=0 ";
-		sql += " AND b.WFState!=7 GROUP BY A.NodeID, a.Name,a.FlowName,a.BatchRole ";
+		String sql = "SELECT a.NodeID, a.Name,a.FlowName, a.BatchRole, COUNT(WorkID) AS Num  FROM  WF_Node a, WF_EmpWorks b ";
+		sql += " WHERE a.NodeID=b.FK_Node AND b.FK_Emp='" + WebUser.getNo() + "' AND a.BatchRole!=0 ";
+		sql += " AND b.WFState!=7 GROUP BY a.NodeID,a.Name,a.FlowName,a.BatchRole ";
 		//sql += " AND b.WFState NOT IN (7) AND a.BatchRole!=0 GROUP BY A.NodeID, a.Name,a.FlowName,a.BatchRole ";
 
 		DataTable dt = DBAccess.RunSQLReturnTable(sql);
@@ -1836,37 +1912,159 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			dt.Columns.get(1).ColumnName = "Name";
 			dt.Columns.get(2).ColumnName = "FlowName";
 			dt.Columns.get(3).ColumnName = "BatchRole";
-			dt.Columns.get(4).ColumnName = "NUM";
+			dt.Columns.get(4).ColumnName = "Num";
 		}
 		return Json.ToJson(dt);
 	}
-	/** 
+	/**
 	 授权列表
-	 
-	 @return 
-	*/
-	public final String AuthorTodolist_Init()
-	{
 
-		return "";
+	 @return
+	*/
+	public final String AuthorTodolist_Init() throws Exception {
+		String refNo = this.GetRequestVal("RefNo");
+		if(DataType.IsNullOrEmpty(refNo)){
+			return "";
+		}
+		DataTable dt = null;
+		Auth auth = new Auth()	;
+		auth.setMyPK(refNo);
+		if(auth.RetrieveFromDBSources()==0)
+			return "err@获取授权信息失败："+refNo+"信息丢失";
+		int authType = auth.GetValIntByKey(AuthAttr.AuthType,0);
+
+		String todata = auth.getTakeBackDT().replace("-", "");
+		if (DataType.IsNullOrEmpty(auth.getTakeBackDT()) == false) {
+			int mydt = Integer.parseInt(todata);
+			int nodt = Integer.parseInt(LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd")));
+			if (mydt < nodt)
+				return "err@授权已经到期不能再查看待办";
+		}
+
+		if(authType == 0){
+			//获取指定人的所有待办
+			DataTable dtt = Dev2Interface.DB_GenerEmpWorksOfDataTable(auth.getAuther());
+			List<DataRow> drr = dtt.select("WFState>1");
+			dt = dtt.clone();
+			for(DataRow dr : drr){
+				dt.Rows.AddRow(dr);
+			}
+ 		}
+		//获取指定人的指订流程的待办
+		if(authType == 1){
+			String flowNo=auth.getFlowNo();
+			if(DataType.IsNullOrEmpty(flowNo)){
+				dt = Dev2Interface.DB_GenerEmpWorksOfDataTable(auth.getAuther());
+			}else{
+				if(flowNo.endsWith(","))
+					flowNo = flowNo.substring(0,flowNo.length()-1);
+				flowNo="'"+flowNo.replace(",","','")+"'";
+				String sql="SELECT * FROM WF_EmpWorks WHERE  FK_Emp='" + auth.getAuther() + "' AND  FK_Flow IN( " + flowNo + ") AND WFState >1";
+				dt = DBAccess.RunSQLReturnTable(sql);
+				if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase)
+				{
+					dt.Columns.get("PRI").ColumnName = "PRI";
+					dt.Columns.get("WORKID").ColumnName = "WorkID";
+					dt.Columns.get("ISREAD").ColumnName = "IsRead";
+					dt.Columns.get("STARTER").ColumnName = "Starter";
+					dt.Columns.get("STARTERNAME").ColumnName = "StarterName";
+					dt.Columns.get("WFSTATE").ColumnName = "WFState";
+					dt.Columns.get("FK_DEPT").ColumnName = "FK_Dept";
+					dt.Columns.get("DEPTNAME").ColumnName = "DeptName";
+					dt.Columns.get("FK_FLOW").ColumnName = "FK_Flow";
+					dt.Columns.get("FLOWNAME").ColumnName = "FlowName";
+					dt.Columns.get("PWORKID").ColumnName = "PWorkID";
+					dt.Columns.get("PFLOWNO").ColumnName = "PFlowNo";
+					dt.Columns.get("FK_NODE").ColumnName = "FK_Node";
+					dt.Columns.get("NODENAME").ColumnName = "NodeName";
+					//dt.Columns.get("WORKERDEPT").ColumnName = "WorkerDept";
+					dt.Columns.get("TITLE").ColumnName = "Title";
+					dt.Columns.get("RDT").ColumnName = "RDT";
+					dt.Columns.get("ADT").ColumnName = "ADT";
+					dt.Columns.get("SDT").ColumnName = "SDT";
+					dt.Columns.get("FK_EMP").ColumnName = "FK_Emp";
+					dt.Columns.get("FID").ColumnName = "FID";
+					dt.Columns.get("FK_FLOWSORT").ColumnName = "FK_FlowSort";
+					dt.Columns.get("SYSTYPE").ColumnName = "SysType";
+					dt.Columns.get("SDTOFNODE").ColumnName = "SDTOfNode";
+					dt.Columns.get("SENDDT").ColumnName = "SendDT";
+					//dt.Columns.get("PRESSTIMES").ColumnName = "PressTimes";
+					dt.Columns.get("GUESTNO").ColumnName = "GuestNo";
+					dt.Columns.get("GUESTNAME").ColumnName = "GuestName";
+					dt.Columns.get("BILLNO").ColumnName = "BillNo";
+					//dt.Columns.get("FLOWNOTE").ColumnName = "FlowNote";
+					dt.Columns.get("TODOEMPS").ColumnName = "TodoEmps";
+					dt.Columns.get("TODOEMPSNUM").ColumnName = "TodoEmpsNum";
+					dt.Columns.get("TODOSTA").ColumnName = "TodoSta";
+					dt.Columns.get("TASKSTA").ColumnName = "TaskSta";
+					dt.Columns.get("LISTTYPE").ColumnName = "ListType";
+					dt.Columns.get("SENDER").ColumnName = "Sender";
+					dt.Columns.get("ATPARA").ColumnName = "AtPara";
+				}
+
+				if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase)
+				{
+					dt.Columns.get("pri").ColumnName = "PRI";
+					dt.Columns.get("workid").ColumnName = "WorkID";
+					dt.Columns.get("isread").ColumnName = "IsRead";
+					dt.Columns.get("starter").ColumnName = "Starter";
+					dt.Columns.get("startername").ColumnName = "StarterName";
+					dt.Columns.get("wfstate").ColumnName = "WFState";
+					dt.Columns.get("fk_dept").ColumnName = "FK_Dept";
+					dt.Columns.get("deptname").ColumnName = "DeptName";
+					dt.Columns.get("fk_flow").ColumnName = "FK_Flow";
+					dt.Columns.get("flowname").ColumnName = "FlowName";
+					dt.Columns.get("pworkid").ColumnName = "PWorkID";
+					dt.Columns.get("pflowno").ColumnName = "PFlowNo";
+					dt.Columns.get("fk_node").ColumnName = "FK_Node";
+					dt.Columns.get("nodename").ColumnName = "NodeName";
+					//  dt.Columns.get("workerdept").ColumnName = "WorkerDept";
+					dt.Columns.get("title").ColumnName = "Title";
+					dt.Columns.get("rdt").ColumnName = "RDT";
+					dt.Columns.get("adt").ColumnName = "ADT";
+					dt.Columns.get("sdt").ColumnName = "SDT";
+					dt.Columns.get("fk_emp").ColumnName = "FK_Emp";
+					dt.Columns.get("fid").ColumnName = "FID";
+					dt.Columns.get("fk_flowsort").ColumnName = "FK_FlowSort";
+					dt.Columns.get("systype").ColumnName = "SysType";
+					dt.Columns.get("sdtofnode").ColumnName = "SDTOfNode";
+					dt.Columns.get("senddt").ColumnName = "SendDT";
+					//dt.Columns.get("presstimes").ColumnName = "PressTimes";
+					dt.Columns.get("guestno").ColumnName = "GuestNo";
+					dt.Columns.get("guestname").ColumnName = "GuestName";
+					dt.Columns.get("billno").ColumnName = "BillNo";
+					//dt.Columns.get("flownote").ColumnName = "FlowNote";
+					dt.Columns.get("todoemps").ColumnName = "TodoEmps";
+					dt.Columns.get("todoempsnum").ColumnName = "TodoEmpsNum";
+					dt.Columns.get("todosta").ColumnName = "TodoSta";
+					dt.Columns.get("tasksta").ColumnName = "TaskSta";
+					dt.Columns.get("listtype").ColumnName = "ListType";
+					dt.Columns.get("sender").ColumnName = "Sender";
+					dt.Columns.get("atpara").ColumnName = "AtPara";
+
+				}
+
+			}
+		}
+		return bp.tools.Json.ToJson(dt);
 	}
 
-	/** 
+	/**
 	 授权列表
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String AuthorTodolist_Todolist()
 	{
 
 		return "";
 	}
-	/** 
+	/**
 	 退出登录
-	 
+
 	 @param UserNo
 	 @param Author
-	 @return 
+	 @return
 	*/
 	public final String AuthExitAndLogin(String UserNo, String Author)
 	{
@@ -1886,10 +2084,10 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		}
 		return msg;
 	}
-	/** 
+	/**
 	 获取授权人列表
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String AuthorList_Init() throws Exception {
 		try
@@ -1924,10 +2122,25 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			throw new RuntimeException("err@系统异常，请在执行一次:" + ex.getMessage());
 		}
 	}
-	/** 
-	 当前登陆人是否有授权
-	 
-	 @return 
+
+	public final String AuthorListMy_Init() throws Exception {
+		try
+		{
+			Auths ens = new Auths();
+			ens.Retrieve(AuthAttr.Auther, WebUser.getNo(), null);
+			return ens.ToJson("dt");
+		}
+		catch (Exception ex)
+		{
+			WFEmp en = new WFEmp();
+			en.CheckPhysicsTable();
+			throw new RuntimeException("err@系统异常，请在执行一次:" + ex.getMessage());
+		}
+	}
+	/**
+	 当前登录人是否有授权
+
+	 @return
 	*/
 	public final String IsHaveAuthor() throws Exception {
 		Auths ens = new Auths();
@@ -1938,19 +2151,19 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		}
 		return "err@没有授权";
 	}
-	/** 
+	/**
 	 退出.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String LoginExit() throws Exception {
 		Dev2Interface.Port_SigOut();
 		return null;
 	}
-	/** 
+	/**
 	 授权退出.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String AuthExit() throws Exception {
 		return this.AuthExitAndLogin(this.getNo(), WebUser.getAuth());
@@ -1958,10 +2171,10 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 
 		///#endregion 登录相关.
 
-	/** 
+	/**
 	 获得抄送列表
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String CC_Init()
 	{
@@ -2012,10 +2225,10 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		return Json.ToJson(dt);
 	}
 
-	/** 
+	/**
 	 我的流程的查询条件
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Search_Conds() throws Exception {
 		if (WebUser.getNo() == null)
@@ -2088,10 +2301,10 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			///#endregion
 		return Json.ToJson(ds);
 	}
-	/** 
+	/**
 	 查询总条数
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Search_Count()
 	{
@@ -2130,10 +2343,10 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		int totalNum = DBAccess.RunSQLReturnValInt(totalNumSql);
 		return String.valueOf(totalNum);
 	}
-	/** 
+	/**
 	 初始化
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Search_Data() throws Exception {
 		if (WebUser.getNo() == null)
@@ -2179,7 +2392,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		}
 
 		sqlWhere += " ORDER BY RDT DESC ";
-		if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+		if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
 			sql = "SELECT NVL(WorkID, 0) WorkID,NVL(FID, 0) FID ,FK_Flow,FlowName,Title, NVL(WFSta, 0) WFSta,WFState,  Starter, StarterName,Sender,NVL(RDT, '2018-05-04 19:29') RDT,NVL(FK_Node, 0) FK_Node,NodeName, TodoEmps " + "FROM (select A.*, rownum r from (select * from WF_GenerWorkFlow where " + sqlWhere + ") A) where r between " + (pageIdx * pageSize - pageSize + 1) + " and " + (pageIdx * pageSize);
 		}
@@ -2187,7 +2400,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		{
 			sql = "SELECT  TOP " + pageSize + " ISNULL(WorkID, 0) WorkID,ISNULL(FID, 0) FID ,FK_Flow,FlowName,Title, ISNULL(WFSta, 0) WFSta,WFState,  Starter, StarterName,Sender,ISNULL(RDT, '2018-05-04 19:29') RDT,ISNULL(FK_Node, 0) FK_Node,NodeName, TodoEmps FROM WF_GenerWorkFlow " + "where WorkID not in (select top(" + num + ") WorkID from WF_GenerWorkFlow where " + sqlWhere + ") AND" + sqlWhere;
 		}
-		else if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
+		else if (SystemConfig.getAppCenterDBType() == DBType.MySQL  || bp.difference.SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL  || bp.difference.SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 		{
 			sql = "SELECT IFNULL(WorkID, 0) WorkID,IFNULL(FID, 0) FID ,FK_Flow,FlowName,Title, IFNULL(WFSta, 0) WFSta,WFState,  Starter, StarterName,Sender,IFNULL(RDT, '2018-05-04 19:29') RDT,IFNULL(FK_Node, 0) FK_Node,NodeName, TodoEmps FROM WF_GenerWorkFlow where (1=1) AND " + sqlWhere + " LIMIT " + startIndex + "," + pageSize;
 		}
@@ -2270,7 +2483,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 	}
 
 		///#region 处理page接口.
-	/** 
+	/**
 	 执行的内容
 	*/
 	public final String getDoWhat()
@@ -2282,7 +2495,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		}
 		return str;
 	}
-	/** 
+	/**
 	 当前的用户
 	*/
 	public final String getUserNo()
@@ -2295,7 +2508,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		}
 		return str;
 	}
-	/** 
+	/**
 	 用户的安全校验码(请参考集成章节)
 	*/
 	public final String getSID()
@@ -2375,10 +2588,10 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 
 		return rpt.getOID();
 	}
-	/** 
+	/**
 	 用户登录.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Port_Login() throws Exception {
 
@@ -2424,7 +2637,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		String url = org.GetValStringByKey("SSOUrl", ""); // 格式: https:/xxxx.xxx.xxx.xx/xx.do?xxxxx={$Token}
 		if (DataType.IsNullOrEmpty(url) == true || url.contains("{$Token}") == false)
 		{
-			return "err@组织信息配置错误,没有配置回调访问验证的token的服务地址，请让组织管理员登陆系统在=》组织管理=》组织属性=》SSOUrl进行设置。";
+			return "err@组织信息配置错误,没有配置回调访问验证的token的服务地址，请让组织管理员登录系统在=》组织管理=》组织属性=》SSOUrl进行设置。";
 		}
 		String ticket = this.GetRequestVal("ticket");
 		//根据配置的地址，获得token.
@@ -2460,14 +2673,14 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			return "err@用户错误:" + emp.getNo();
 		}
 
-		//执行登陆.
+		//执行登录.
 		Dev2Interface.Port_Login(userNo, this.getOrgNo());
 		token = Dev2Interface.Port_GenerToken();
 			///#endregion 获得token.
 
 		if (this.getDoWhat().equals("PortLogin") == true)
 		{
-			return "登陆成功";
+			return "登录成功";
 		}
 
 
@@ -2610,7 +2823,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			long oid = this.getOID();
 			if (oid == 0)
 			{
-				GEEntity gn = new GEEntity(this.getFrmID());
+				GEEntityOID gn = new GEEntityOID(this.getFrmID());
 				oid = DBAccess.GenerOIDByGUID();
 				try
 				{
@@ -2629,11 +2842,22 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		//处理工作.
 		if (this.getDoWhat().equals(DoWhatList.DealWork) == true || this.getDoWhat().equals(DoWhatList.MyFlow) == true)
 		{
-			if (DataType.IsNullOrEmpty(this.getFlowNo()) || this.getWorkID() == 0)
-			{
-				return "err@参数 FK_Flow 或者 WorkID 为Null 。";
+			long workid = this.getWorkID();
+			if (workid == 0){
+				return "err@参数 WorkID 为Null 。";
 			}
-			return "url@MyFlow.htm?FK_Flow=" + this.getFlowNo() + "&WorkID=" + this.getWorkID() + "&o2=1" + paras;
+			String flowNo = this.getFlowNo();
+			if (DataType.IsNullOrEmpty(flowNo)){
+				// 如果没有FlowNo，计算FlowNo
+				GenerWorkFlow gwf = new GenerWorkFlow();
+				gwf.setWorkID(workid);
+				int i = gwf.RetrieveFromDBSources();
+				if (i == 0){
+					return "err@计算FlowNo出错，没有GenerWorkFlow数据。";
+				}
+				flowNo = gwf.getFlowNo();
+			}
+			return "url@MyFlow.htm?FK_Flow=" + flowNo + "&WorkID=" + workid + "&o2=1" + paras;
 		}
 		//我的抄送.
 		if (this.getDoWhat().equals(DoWhatList.MyCC) == true)
@@ -2699,6 +2923,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			}
 		}
 
+
 		//流程查询小页面.
 		if (this.getDoWhat().equals(DoWhatList.FlowSearchSmall) == true)
 		{
@@ -2749,11 +2974,9 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		//  return "warning@没有约定的标记:DoWhat=" + this.DoWhat;
 	}
 
-	/** 
+	/**
 	 调用页面入口
-	 @hongyan, 这里等待需要在翻译吧，还会有变动.
-	 
-	 @return 
+	 @return
 	*/
 	public final String Port_Init() throws Exception {
 		if (this.getDoWhat() == null)
@@ -2761,6 +2984,20 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 
 			///#region 安全性校验. SID 模式.
 		String token = this.GetRequestVal("Token");
+		String enName = this.GetRequestVal("EnName");
+		String pkval = this.GetRequestVal("PKVal");
+		String sortNo = this.GetRequestVal("SortNo");
+		String relainEnName = this.GetRequestVal("RelainEnName");
+		String refPK = this.GetRequestVal("RefPK");
+		String examineMode = this.GetRequestVal("examineMode");
+		String isMove = this.GetRequestVal("IsMove");
+		String showAttrs = this.GetRequestVal("ShowAttrs");
+		if(DataType.IsNullOrEmpty(examineMode)==true){
+			examineMode = "trackTimeMode";
+		}
+
+
+
 		if (DataType.IsNullOrEmpty(token) == false)
 		{
 			Dev2Interface.Port_LoginByToken(token);
@@ -2775,7 +3012,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 
 		if (this.getDoWhat().equals("PortLogin") == true)
 		{
-			return "登陆成功";
+			return "登录成功";
 		}
 
 
@@ -2824,6 +3061,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			}
 		}
 		paras += "&Token=" + token;
+
 		String nodeID = "0";
 		if(DataType.IsNullOrEmpty(this.getFlowNo())==false)
 			nodeID = String.valueOf(Integer.parseInt(this.getFlowNo() + "01"));
@@ -2843,21 +3081,49 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			}
 		}
 
-		//打开工作轨迹。
-		if (this.getDoWhat().equals(DoWhatList.OneWork) == true)
+		//请求待办。
+		if (this.getDoWhat().equals(DoWhatList.EmpWorks) == true || this.getDoWhat().equals("Todolist") == true)
 		{
-			if ( this.getWorkID() == 0)
+			if (DataType.IsNullOrEmpty(this.getFlowNo()))
 			{
-				throw new RuntimeException("@参数   WorkID 为 Null 。");
+				return "url@Todolist.htm";
 			}
-			return "url@MyView.htm?WorkID=" + this.getWorkID() + "&o2=1" + paras;
+			else
+			{
+				return "url@Todolist.htm?FK_Flow=" + this.getFlowNo() + "&Token=" + token;
+			}
 		}
 
+		//请求流程查询。
+		if (this.getDoWhat().equals(DoWhatList.FlowSearch) == true)
+		{
+			if (DataType.IsNullOrEmpty(this.getFlowNo()))
+			{
+				return "url@./RptSearch/Default.htm";
+			}
+			else
+			{
+				return "url@./RptDfine/Search.htm?2=1&FK_Flow=" + this.getFlowNo() + "&EnsName=ND" + Integer.parseInt(this.getFlowNo()) + "Rpt" + paras;
+			}
+		}
+
+		//流程查询小页面.
+		if (this.getDoWhat().equals(DoWhatList.FlowSearchSmall) == true)
+		{
+			return "url@./Comm/Search.htm";
+		}
+
+
+		String flowNo = this.getFlowNo();
+
+
+
+		// 近期处理
+		if (this.getDoWhat().equals(DoWhatList.RecentWork) == true)
+			return "url@RecentWork.htm?Token=" + token +"&FK_Flow=" + flowNo;
 		//查看表单不需要FK_Node参数。
 		if (this.getDoWhat().equals("MyView") == true)
 		{
-			//if (this.getNodeID() != 0)
-			//    return "err@执行MyView不需要NodeID/FK_Node参数.";
 			long workID = this.GenerWorkIDByEntityPK();
 			if (workID == 0)
 			{
@@ -2888,7 +3154,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 				return "err@执行MyView不需要NodeID/FK_Node参数.";
 			}
 
-			return "url@MyFrm.htm?FK_Flow=" + this.getFlowNo() + "&FK_Node=" + this.getNodeID() + "&WorkID=" + workID + "&o2=1" + paras;
+			return "url@MyFrm.htm?FK_Flow=" + flowNo + "&FK_Node=" + this.getNodeID() + "&WorkID=" + workID + "&o2=1" + paras;
 		}
 
 		//发起页面,或者调用发起流程.
@@ -2896,23 +3162,23 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		{
 			if (this.getFlowNo() == null)
 			{
-				return "url@Start.htm";
+				return "url@Start.htm?Token=" + token;
 			}
 
 			//实体编号,启动指定实体编号隶属的工作流程ID.
 			long workID = this.GenerWorkIDByEntityPK();
 			if (workID == 0)
 			{
-				return "url@MyFlow.htm?FK_Flow=" + this.getFlowNo() + paras + "&FK_Node=" + nodeID;
+				return "url@MyFlow.htm?FK_Flow=" + flowNo + paras + "&FK_Node=" + nodeID;
 			}
 
 			// 是否可以执行当前的工作.
 			if (Dev2Interface.Flow_IsCanDoCurrentWork(workID, WebUser.getNo()) == true)
 			{
-				return "url@MyFlow.htm?FK_Flow=" + this.getFlowNo() + paras + "&WorkID=" + workID;
+				return "url@MyFlow.htm?FK_Flow=" + flowNo + paras + "&WorkID=" + workID;
 			}
 
-			return "url@MyView.htm?FK_Flow=" + this.getFlowNo() + paras + "&WorkID=" + workID;
+			return "url@MyView.htm?FK_Flow=" + flowNo + paras + "&WorkID=" + workID;
 		}
 
 		//发起表单.
@@ -2921,7 +3187,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			long oid = this.getOID();
 			if (oid == 0)
 			{
-				GEEntity gn = new GEEntity(this.getFrmID());
+				GEEntityOID gn = new GEEntityOID(this.getFrmID());
 				oid = DBAccess.GenerOIDByGUID();
 				try
 				{
@@ -2933,90 +3199,231 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 					gn.SaveAsOID(oid);
 				}
 			}
-			return "url@/WF/CCForm/Frm.htm?FrmID=" + this.getFrmID() + "&OID=" + oid + "" + paras + "&Token=" + token + "&UserNo=" + getUserNo();
+			return "url@/WF/CCForm/Frm.htm?FrmID=" + this.getFrmID() + "&OID=" + oid + paras  + "&UserNo=" + getUserNo();
 		}
 
-		//处理工作.
-		if (this.getDoWhat().equals(DoWhatList.DealWork) == true || this.getDoWhat().equals(DoWhatList.MyFlow) == true)
+		// 抄送列表
+		if (this.getDoWhat().equals(DoWhatList.CCList) == true)
+			return "url@CC.htm?Token=" + token + "&UserNo=" + WebUser.getNo();
+
+		//已完成
+		if (this.getDoWhat().equals(DoWhatList.Complete) == true)
+			return "url@Complete.htm?Token=" + token + "&UserNo=" + WebUser.getNo();
+
+		//GenerList
+		if (this.getDoWhat().equals(DoWhatList.GenerList) == true)
+			return "url@GenerList.htm?Token=" + token + "&EnName=" +enName;
+
+		//TreeEns
+		if (this.getDoWhat().equals(DoWhatList.TreeEns) == true)
+			return "url@TreeEns.htm?Token=" + token + "&EnName=" +enName;
+
+		// 最近发起
+		if (this.getDoWhat().equals(DoWhatList.StartEarlyer) == true)
+			return "url@StartEarlyer.htm?Token=" + token + "&UserNo=" + WebUser.getNo();
+
+		//监控
+		if (this.getDoWhat().equals(DoWhatList.Watchdog) == true)
 		{
-			if (DataType.IsNullOrEmpty(this.getFlowNo()) || this.getWorkID() == 0)
-			{
-				return "err@参数 FK_Flow 或者 WorkID 为Null 。";
-			}
-			return "url@MyFlow.htm?FK_Flow=" + this.getFlowNo() + "&WorkID=" + this.getWorkID() + "&o2=1" + paras;
+			if (DataType.IsNullOrEmpty(this.getEnsName()))
+				return "url@Watchdog.htm?Token=" + token + "&UserNo=" + WebUser.getNo();
+			else
+				return "url@Watchdog.htm?" + paras.substring(1);
 		}
-		//我的抄送.
-		if (this.getDoWhat().equals(DoWhatList.MyCC) == true)
-		{
-			if (DataType.IsNullOrEmpty(this.getFlowNo()) || this.getWorkID() == 0)
-				return "err@参数 FK_Flow 或者 WorkID 为Null 。";
-			return "url@MyCC.htm?FK_Flow=" + this.getFlowNo() + "&WorkID=" + this.getWorkID() + "&o2=1" + paras + "&FK_Node=" + nodeID;
-		}
-		//流程设计器
+
+		//流程树
 		if (this.getDoWhat().equals(DoWhatList.Flows) == true)
 		{
 			return "url@Portal/FlowTree.htm?Token=" + token + "&UserNo=" + WebUser.getNo();
 		}
-		//表单设计器
+		//表单树
 		if (this.getDoWhat().equals(DoWhatList.Frms) == true)
 		{
 			return "url@Portal/FrmTree.htm?Token=" + token + "&UserNo=" + WebUser.getNo();
+		}
+		//组织树
+		if (this.getDoWhat().equals(DoWhatList.Orgs) == true)
+		{
+			return "url@GPM/Organization.htm?Token="+token + "&UserNo=" + WebUser.getNo();
+		}
+		//流程设计器
+		if (this.getDoWhat().equals(DoWhatList.FlowDesign) == true || this.getDoWhat().equals(DoWhatList.FlowDesigner) == true)
+		{
+			return "url@/WF/Admin/CCBPMDesigner/Designer.htm?Token="+token + "&UserNo=" + WebUser.getNo() +"&FlowNo="+this.getFlowNo();
+		}
+		//表单设计器
+		if (this.getDoWhat().equals(DoWhatList.FrmDesign) == true ||this.getDoWhat().equals(DoWhatList.FrmDesigner) == true)
+		{
+			return "url@/WF/Admin/FoolFormDesigner/Designer.htm?Token="+token + "&UserNo=" + WebUser.getNo()+"&FK_MapData="+this.getFrmID()+"&FrmID=" + this.getFrmID();
 		}
 
 		//请求在途.
 		if (this.getDoWhat().equals(DoWhatList.Runing) == true)
 		{
-			return "url@Runing.htm?FK_Flow=" + this.getFlowNo();
+			return "url@Runing.htm?FK_Flow=" + flowNo;
 		}
 
 		//请求首页.
 		if (this.getDoWhat().equals("Home") == true)
 		{
-			return "url@Home.htm?FK_Flow=" + this.getFlowNo();
+			return "url@Home.htm?FK_Flow=" + flowNo;
 		}
 
-		//请求待办。
-		if (this.getDoWhat().equals(DoWhatList.EmpWorks) == true || this.getDoWhat().equals("Todolist") == true)
+		//批处理。
+		if (this.getDoWhat().equals("Batch") == true)
 		{
-			if (DataType.IsNullOrEmpty(this.getFlowNo()))
-			{
-				return "url@Todolist.htm";
-			}
-			else
-			{
-				return "url@Todolist.htm?FK_Flow=" + this.getFlowNo();
-			}
+			return "url@Batch.htm?Token=" + token;
 		}
 		//草稿
 		if (this.getDoWhat().equals(DoWhatList.Draft) == true)
 		{
-			return "url@Draft.htm?FK_Flow=" + this.getFlowNo();
-		}
-		//请求流程查询。
-		if (this.getDoWhat().equals(DoWhatList.FlowSearch) == true)
-		{
-			if (DataType.IsNullOrEmpty(this.getFlowNo()))
-			{
-				return "url@./RptSearch/Default.htm";
-			}
-			else
-			{
-				return "url@./RptDfine/Search.htm?2=1&FK_Flow=" + this.getFlowNo() + "&EnsName=ND" + Integer.parseInt(this.getFlowNo()) + "Rpt" + paras;
-			}
+			return "url@Draft.htm?FK_Flow=" + flowNo;
 		}
 
-		//流程查询小页面.
-		if (this.getDoWhat().equals(DoWhatList.FlowSearchSmall) == true)
+		//vue3-查询EnName
+		if (this.getDoWhat().equals(DoWhatList.EntitySearch) == true)
 		{
-			if (this.getFlowNo() == null)
-			{
-				return "url@./RptSearch/Default.htm";
+			if(DataType.IsNullOrEmpty(enName)){
+				return "err@执行 EntitySearch 需要EnName参数。";
 			}
-			else
-			{
-				return "url@./Comm/Search.htm?EnsName=ND" + Integer.parseInt(this.getFlowNo()) + "Rpt" + paras;
-			}
+			return "url@./Comm/Search.htm?EnName=" + enName + "&Token=" + token;
 		}
+		//vue3-低代码 NoName类型实体
+		if(this.getDoWhat().equals(DoWhatList.EntityNoName) == true){
+			if(DataType.IsNullOrEmpty(this.getFrmID())){
+				return "err@执行 EntityNoName 需要FrmID参数。";
+			}
+			return "url@CCFast/CCBill/SearchEntityNoName.htm?displayMode=table&FrmID=" + this.getFrmID() +"&Token=" + token;
+		}
+		//vue3-低代码 Bill类型单据
+		if(this.getDoWhat().equals(DoWhatList.EntityBill) == true){
+			if(DataType.IsNullOrEmpty(this.getFrmID())){
+				return "err@执行 EntityBill 需要FrmID参数。";
+			}
+			return "url@CCFast/CCBill/SearchBill.htm?displayMode=table&FrmID=" + this.getFrmID() +"&Token=" + token;
+		}
+		//vue3-流程二开 查询
+		if(this.getDoWhat().equals(DoWhatList.SearchFlow) == true){
+			if(DataType.IsNullOrEmpty(flowNo)){
+				return "err@执行 SearchFlow 需要FlowNo参数。";
+			}
+			return "url@WF/Rpt/SearchFlow.htm?FlowNo=" + flowNo + "&Token=" + token;
+		}
+
+		//vue3-审核组件
+		if(this.getDoWhat().equals(DoWhatList.WorkCheck) == true){
+
+			long workID = this.GenerWorkIDByEntityPK();
+			if (workID == 0)
+			{
+				return "err@执行 WorkCheck 需要WorkID/NodeID参数.";
+			}
+			return "url@WF/WorkOpt/WorkCheck.htm?WorkID=" + workID + "&NodeID=" + this.getNodeID()  + "&Token=" + token;
+		}
+		//vue3-Component
+		if (this.getDoWhat().equals(DoWhatList.Component) == true)
+		{
+			return "url@Component.htm?EnName=" + enName +"&SortNo=" + sortNo +"&PKVal=" + pkval + "&Token=" + token;
+		}
+		//vue3-DtlSearch
+		if (this.getDoWhat().equals(DoWhatList.DtlSearch) == true)
+		{
+			return "url@WF/Comm/Dtl/DtlSearch.htm?EnName=" + enName + "&RelainEnName="+ relainEnName +"&RefPK="+ refPK + "&PKVal=" + pkval +"&IsMove="+isMove+"&ShowAttrs="+showAttrs+"&Token=" + token;
+		}
+		//vue3-DtlBatch
+		if (this.getDoWhat().equals(DoWhatList.DtlBatch) == true)
+		{
+			return "url@WF/Comm/Dtl/DtlBatch.htm?EnName=" + enName + "&RelainEnName="+ relainEnName+"&RefPK="+ refPK +"&PKVal=" + pkval+ "&Token=" + token;
+		}
+
+        //我发起的
+        if (this.getDoWhat().equals(DoWhatList.MyStartFlows) == true)
+            return "url@./Comm/Search.htm?EnsName=BP.WF.Data.MyStartFlows&Token=" + token;
+
+		//我发起的ForVue3
+		if (this.getDoWhat().equals(DoWhatList.MyStartFlowsForVue3) == true)
+			return "url@./MyStartFlows?Token=" + token;
+
+        //我审批的（当前登录人处理的所有流程）。
+        if (this.getDoWhat().equals(DoWhatList.MyJoinFlows) == true)
+            return "url@./Comm/Search.htm?EnsName=BP.WF.Data.MyJoinFlows&WFSta=all&Token=" + token;
+
+        //我的流程分布
+        if (this.getDoWhat().equals(DoWhatList.DistributedOfMy) == true)
+            return "url@./RptSearch/DistributedOfMy.htm?Token=" + token + "&UserNo=" + WebUser.getNo();
+
+        //我的流程
+        if (this.getDoWhat().equals(DoWhatList.SearchDataGrid) == true)
+            return "url@SearchDataGrid.htm?Token=" + token + "&UserNo=" + WebUser.getNo();
+
+        //逾期流程
+        if (this.getDoWhat().equals(DoWhatList.SearchDelays) == true)
+            return "url@./Comm/Search.htm?EnsName=BP.WF.Data.Delays&Token=" + token;
+
+        //会签主持人待办
+        if (this.getDoWhat().equals(DoWhatList.HuiQianList) == true)
+            return "url@HuiQianList.htm?Token=" + token + "&UserNo=" + WebUser.getNo();
+
+        //协作待办
+        if (this.getDoWhat().equals(DoWhatList.TeamupList) == true)
+            return "url@TeamupList.htm?Token=" + token + "&UserNo=" + WebUser.getNo();
+
+        //授权待办
+        if (this.getDoWhat().equals(DoWhatList.AuthorList) == true)
+            return "url@AuthorList.htm?Token=" + token + "&UserNo=" + WebUser.getNo();
+
+        //工作委托2019
+        if (this.getDoWhat().equals(DoWhatList.AuthorTodolist2019) == true)
+            return "url@AuthorTodolist2019.htm?Token=" + token + "&UserNo=" + WebUser.getNo();
+
+        //共享任务
+        if (this.getDoWhat().equals(DoWhatList.TaskPoolSharing) == true)
+            return "url@TaskPoolSharing.htm?Token=" + token + "&UserNo=" + WebUser.getNo();
+
+        //申请下来的任务
+        if (this.getDoWhat().equals(DoWhatList.TaskPoolApply) == true)
+            return "url@TaskPoolApply.htm?Token=" + token + "&UserNo=" + WebUser.getNo();
+
+        //未来任务
+        if (this.getDoWhat().equals(DoWhatList.FutureTodolist) == true)
+            return "url@FutureTodolist.htm?Token=" + token + "&UserNo=" + WebUser.getNo();
+
+		//我的设置
+		if (this.getDoWhat().equals(DoWhatList.MySetting) == true)
+			return "url@./Comm/RefFunc/En.htm?EnName=BP.Port.Emp&No=" + WebUser.getNo() + "&Token=" + token;
+
+		//实体组件
+		if (this.getDoWhat().equals(DoWhatList.En) == true)
+			return "url@./Comm/RefFunc/En.htm?EnName="+ enName +"&PKVal=" + pkval+"&No=" + WebUser.getNo() + "&Token=" + token;
+
+		//新建组件 GPN
+		if (this.getDoWhat().equals(DoWhatList.GPN) == true)
+			return "url@/WF/Comm/UIEntity/GroupPageNew.htm?EnName="+ enName +"&SortNo=" + sortNo +"&No=" + WebUser.getNo() + "&Token=" + token;
+
+		//我的关注
+		if (this.getDoWhat().equals(DoWhatList.MyFocus) == true)
+			return "url@Focus.htm?Token=" + token + "&UserNo=" + WebUser.getNo();
+
+		if (this.getDoWhat().equals(DoWhatList.Message) == true)
+		{
+			return "url@Portal/Message.htm?Token=" + token;
+		}
+
+		//挂起的工作
+		if (this.getDoWhat().equals(DoWhatList.HungupList) == true)
+			return "url@HungupList.htm?Token=" + token + "&UserNo=" + WebUser.getNo();
+
+		//任务
+		if (this.getDoWhat().equals(DoWhatList.Task) == true)
+			return "url@/CCFast/Task/Task.htm?Token=" + token + "&UserNo=" + WebUser.getNo();
+
+		//知识库
+		if (this.getDoWhat().equals(DoWhatList.Knowledge) == true)
+			return "url@/CCFast/KnowledgeManagement/Default.htm?Token=" + token + "&UserNo=" + WebUser.getNo();
+
+        //admin查看处理的所有流程。
+        if (this.getDoWhat().equals(DoWhatList.GenerWorkFlowViews) == true)
+            return "url@./Comm/Search.htm?EnsName=BP.WF.Data.GenerWorkFlowViews&WFSta=all&Token=" + token;
 
 		//打开消息.
 		if (this.getDoWhat().equals(DoWhatList.DealMsg) == true)
@@ -3050,7 +3457,58 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 					return "url@MyView.htm?FK_Flow=" + ap.GetValStrByKey("FK_Flow") + "&WorkID=" + ap.GetValStrByKey("WorkID") + "&o2=1" + paras;
 			}
 		}
-		//  return "err@没有判断的标记.";
+		if (this.getDoWhat().equals(DoWhatList.CCMobileHome) == true)
+		{
+			return "url@/FastMobilePortal/Default.htm";
+		}
+		if (this.getDoWhat().equals(DoWhatList.CCMobileStart) == true)
+		{
+			return "url@/CCMobile/MyFlow.htm?From=Start&FK_Flow=" + flowNo;
+		}
+
+		//以下接口中如果没有FlowNo会自动计算FlowNo
+		long workid = this.getWorkID();
+		if (workid == 0){
+			return "err@参数 WorkID 为Null 。";
+		}
+		if (DataType.IsNullOrEmpty(flowNo)){
+			// 如果没有FlowNo，计算FlowNo
+			GenerWorkFlow gwf = new GenerWorkFlow();
+			gwf.setWorkID(workid);
+			int i = gwf.RetrieveFromDBSources();
+			if (i == 0){
+				return "err@计算FlowNo出错，没有GenerWorkFlow数据。";
+			}
+			flowNo = gwf.getFlowNo();
+		}
+		if (this.getDoWhat().equals(DoWhatList.Vue3Track) == true)
+		{
+			return "url@/Track.htm?FK_Flow=" + flowNo + "&WorkID=" + workid + "&Token=" + token;
+		}
+		//打开工作轨迹。
+		if (this.getDoWhat().equals(DoWhatList.OneWork) == true)
+		{
+			return "url@MyView.htm?FK_Flow=" + flowNo +"&WorkID=" + workid + "&o2=1" + paras;
+		}
+		//vue移动端-处理工作
+		if (this.getDoWhat().equals(DoWhatList.CCMobileDealWork) == true)
+		{
+			if (DataType.IsNullOrEmpty(this.getFlowNo()) || this.getWorkID() == 0)
+			{
+				return "err@参数 FK_Flow 或者 WorkID 为Null 。";
+			}
+			return "url@CCMobileMyFlow.htm?FK_Flow=" + flowNo + "&WorkID=" + workid + "&o2=1" + paras;
+		}
+		//处理工作.
+		if (this.getDoWhat().equals(DoWhatList.DealWork) == true || this.getDoWhat().equals(DoWhatList.MyFlow) == true)
+		{
+			return "url@MyFlow.htm?FK_Flow=" + flowNo + "&WorkID=" + workid + "&o2=1" + paras;
+		}
+		//我的抄送.
+		if (this.getDoWhat().equals(DoWhatList.MyCC) == true)
+		{
+			return "url@MyCC.htm?FK_Flow=" + flowNo + "&WorkID=" + workid + "&o2=1" + paras + "&FK_Node=" + nodeID;
+		}
 		return "warning@没有约定的标记:DoWhat=" + this.getDoWhat();
 	}
 
@@ -3133,5 +3591,27 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			}
 		}
 		return Json.ToJson(dt);
+	}
+
+	/**
+	 * 检查当前人员是否有权限处理当前工作
+	 * @return
+	 */
+	public String Flow_IsCanDo() throws Exception {
+		long worid = this.GetRequestValInt64("WorkID");
+		boolean isCan = bp.wf.Dev2Interface.Flow_IsCanDoCurrentWork(worid, WebUser.getNo());
+		bp.da.Log.DefaultLogWriteLine(LogType.Info, "Flow_IsCanDo:" + isCan);
+		Hashtable ht = new Hashtable();
+		ht.put("isCanDo", isCan);
+		return bp.tools.Json.ToJson(ht);
+	}
+	public String getLinkFlowInfo() throws Exception{
+		String billNo=this.GetRequestVal("BillNo");
+		GenerWorkFlow gwf=new GenerWorkFlow();
+		gwf.Retrieve(GenerWorkFlowAttr.BillNo,billNo);
+		Hashtable ht=new Hashtable();
+		ht.put("FlowNo",gwf.getFlowNo());
+		ht.put("WorkID",gwf.getWorkID());
+		return bp.tools.Json.ToJson(ht,false);
 	}
 }

@@ -14,8 +14,8 @@ public class CreateIndex extends Method
 	*/
 	public CreateIndex()
 	{
-		this.Title = "创建索引（为所有的流程,NDxxxTrack, NDxxRpt, 创建索引.）";
-		this.Help = "创建索引字段,调高流程的运行效率.";
+		this.Title = "创建索引,优化效率.";
+		this.Help = "创建索引字段,调高流程的运行效率.（流程,NDxxxTrack, NDxxRpt. 流程引擎表、组织结构表） 。";
 	}
 	/** 
 	 设置执行变量

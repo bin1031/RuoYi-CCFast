@@ -3,22 +3,29 @@ package bp.wf;
 import bp.da.*;
 import bp.difference.handler.CommonUtils;
 import bp.sys.*;
+import bp.tools.JflowThreadPoolTaskExecutor;
 import bp.web.*;
 import bp.en.*;
 import bp.wf.template.*;
 import bp.wf.template.sflow.*;
 import bp.difference.*;
+import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
+import org.springframework.web.context.request.RequestAttributes;
+import org.springframework.web.context.request.RequestContextHolder;
+
 import java.util.*;
 import java.time.*;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Future;
 
-/** 
+/**
  流程的API.
 */
 public class CCFlowAPI
 {
-	/** 
+	/**
 	 产生一个 WorkNode
-	 
+
 	 @param fk_flow 流程编号
 	 @param nd 节点
 	 @param workID 工作ID
@@ -48,7 +55,7 @@ public class CCFlowAPI
 
 			Work wk = nd.getHisWork();
 			wk.setOID(workID);
-			wk.RetrieveFromDBSources();
+			int wkCount = wk.RetrieveFromDBSources();
 
 			String frmID = nd.getNodeFrmID();
 			//根据表单存储的数据获取获取使用表单的版本号
@@ -63,7 +70,7 @@ public class CCFlowAPI
 					{
 						wk = new GEWork(nd.getNodeID(), frmID);
 						wk.setOID(workID);
-						wk.RetrieveFromDBSources();
+						wkCount = wk.RetrieveFromDBSources();
 					}
 				}
 			}
@@ -73,10 +80,21 @@ public class CCFlowAPI
 			String billNoField = null; //定义单据编号字段.
 
 			// 第1.2: 调用,处理用户定义的业务逻辑.
-			String sendWhen = ExecEvent.DoNode(EventListNode.FrmLoadBefore, nd, wk, null);
+			WorkNode wn = new WorkNode(wk, nd);
+			wn.setWorkID(realWorkID);
+			String sendWhen = ExecEvent.DoNode(EventListNode.FrmLoadBefore,wn, null);
+
+			if(nd.getHisNodeType()==NodeType.CCNode){
+				frmID="ND"+Integer.parseInt(nd.getFlowNo()+"01");
+				Node node=new Node(Integer.parseInt(nd.getFlowNo()+"01"));
+				wk = node.getHisWork();
+				wk.setOID(workID);
+				wkCount = wk.RetrieveFromDBSources();
+			}
 
 			//获得表单模版.
 			DataSet myds = bp.sys.CCFormAPI.GenerHisDataSet(frmID, nd.getName(), null);
+
 			//现在版本不是主版本的情况
 			if (frmID.equals(nd.getNodeFrmID()) == false)
 			{
@@ -121,10 +139,12 @@ public class CCFlowAPI
 			Flow flow = new Flow(fk_flow);
 			myds.Tables.add(flow.ToDataTableField("WF_Flow"));
 
-			if (nd.getHisFormType() == NodeFormType.RefOneFrmTree || nd.getHisFormType() == NodeFormType.FoolTruck || flow.getFlowDevModel() == FlowDevModel.JiJian)
+			if (nd.getHisFormType() == NodeFormType.RefOneFrmTree
+					|| nd.getHisFormType() == NodeFormType.FoolTruck
+					|| nd.getHisFormType() == NodeFormType.RefNodeFrm
+					|| flow.getFlowDevModel() == FlowDevModel.JiJian)
 			{
-
-				 int count = frmNode.Retrieve(FrmNodeAttr.FK_Frm, nd.getNodeFrmID(), FrmNodeAttr.FK_Node, nd.getNodeID());
+				int count = frmNode.Retrieve(FrmNodeAttr.FK_Frm, nd.getNodeFrmID(), FrmNodeAttr.FK_Node, nd.getNodeID());
 				if (count == 0)
 				{
 					frmNode.setItIsEnableLoadData(true);
@@ -144,7 +164,7 @@ public class CCFlowAPI
 
 							if (item.getItIsSigan() == true)
 							{
-								item.setUIIsEnable(false);
+								dr.setValue("UIIsEnable",0);
 							}
 
 							if (item.getUIIsEnable() == true)
@@ -209,40 +229,61 @@ public class CCFlowAPI
 			{
 				frmNode.setItIsEnableLoadData(true);
 			}
-
 				///#endregion 处理表单权限控制方案: 如果是绑定单个表单的时候.
 
-			//把流程信息表发送过去.
+			RequestAttributes requestAttributes = RequestContextHolder.getRequestAttributes();
 			GenerWorkFlow gwf = new GenerWorkFlow();
-			gwf.setWorkID(realWorkID);
-			gwf.RetrieveFromDBSources();
-			myds.Tables.add(gwf.ToDataTableField("WF_GenerWorkFlow"));
-
-			//加入WF_Node.
-			DataTable WF_Node = nd.ToDataTableField("WF_Node");
-			myds.Tables.add(WF_Node);
-
-
-				///#region 加入组件的状态信息, 在解析表单的时候使用.
-			FrmNodeComponent fnc = new FrmNodeComponent(nd.getNodeID());
-			nd.WorkID = workID; //为获取表单ID提供参数.
-
-
+			//把流程信息表发送过去.
+			ThreadPoolTaskExecutor threadPoolTaskExecutor= JflowThreadPoolTaskExecutor.getInstance();
+			Future<Boolean> futureGenerWorkFlow = threadPoolTaskExecutor.submit(new Callable<Boolean>() {
+				@Override
+				public Boolean call() throws Exception {
+					RequestContextHolder.setRequestAttributes(requestAttributes);
+					gwf.setWorkID(realWorkID);
+					gwf.RetrieveFromDBSources();
+					myds.Tables.add(gwf.ToDataTableField("WF_GenerWorkFlow"));
+					return true;
+				}
+			});
+			Future<Boolean> futureWF_Node = threadPoolTaskExecutor.submit(new Callable<Boolean>() {
+				@Override
+				public Boolean call() throws Exception {
+					RequestContextHolder.setRequestAttributes(requestAttributes);
+					//加入WF_Node.
+					DataTable WF_Node = nd.ToDataTableField("WF_Node");
+					myds.Tables.add(WF_Node);
+					return true;
+				}
+			});
+			Future<Boolean> futureFrmNodeComponent = threadPoolTaskExecutor.submit(new Callable<Boolean>() {
+				@Override
+				public Boolean call() throws Exception {
+					RequestContextHolder.setRequestAttributes(requestAttributes);
+					///#region 加入组件的状态信息, 在解析表单的时候使用.
+					FrmNodeComponent fnc = new FrmNodeComponent(nd.getNodeID());
+					nd.WorkID = workID; //为获取表单ID提供参数.
+					//把审核组件信息，放入ds.
+					myds.Tables.add(fnc.ToDataTableField("WF_FrmNodeComponent"));
+					return true;
+				}
+			});
+			futureGenerWorkFlow.get();
+			futureWF_Node.get();
+			futureFrmNodeComponent.get();
 			boolean isHaveSubFlow = false;
-
-				///#region 没有审核组件分组就增加上审核组件分组.
-			if (nd.getNodeFrmID().equals("ND" + nd.getNodeID()) == true || flow.getFlowDevModel() == FlowDevModel.JiJian || (nd.getHisFormType() == NodeFormType.RefOneFrmTree && DataType.IsNullOrEmpty(frmNode.getMyPK()) == false))
+			///#region 没有审核组件分组就增加上审核组件分组.
+			if (nd.getNodeFrmID().equals("ND" + nd.getNodeID()) == true || nd.getHisFormType() == NodeFormType.RefNodeFrm || flow.getFlowDevModel() == FlowDevModel.JiJian || (nd.getHisFormType() == NodeFormType.RefOneFrmTree && DataType.IsNullOrEmpty(frmNode.getMyPK()) == false))
 			{
 				boolean isHaveFWC = false;
 				//绑定表单库中的表单
-				if ((DataType.IsNullOrEmpty(frmNode.getMyPK()) == false && frmNode.isEnableFWC() != FrmWorkCheckSta.Disable) || ((nd.getNodeFrmID().equals("ND" + nd.getNodeID()) || flow.getFlowDevModel() == FlowDevModel.JiJian) && nd.getFrmWorkCheckSta() != FrmWorkCheckSta.Disable))
+				if ((DataType.IsNullOrEmpty(frmNode.getMyPK()) == false && frmNode.isEnableFWC() != FrmWorkCheckSta.Disable) || ((nd.getNodeFrmID().equals("ND" + nd.getNodeID()) ||  nd.getHisFormType() == NodeFormType.RefNodeFrm || flow.getFlowDevModel() == FlowDevModel.JiJian) && nd.getFrmWorkCheckSta() != FrmWorkCheckSta.Disable))
 				{
 					isHaveFWC = true;
 				}
 
-				if ((nd.getFormType() == NodeFormType.FoolForm || frmNode.getHisFrmType() == FrmType.FoolForm) && isHaveFWC == true)
+				if ((nd.getFormType() == NodeFormType.FoolForm ||  nd.getHisFormType() == NodeFormType.RefNodeFrm || frmNode.getHisFrmType() == FrmType.FoolForm) && isHaveFWC == true)
 				{
-					//判断是否是傻瓜表单，如果是，就要判断该傻瓜表单是否有审核组件groupfield ,没有的话就增加上.
+					//判断是否是经典表单，如果是，就要判断该经典表单是否有审核组件groupfield ,没有的话就增加上.
 					DataTable gf = myds.GetTableByName("Sys_GroupField");
 					boolean isHave = false;
 					for (DataRow dr : gf.Rows)
@@ -305,38 +346,22 @@ public class CCFlowAPI
 					dr.setValue(GroupFieldAttr.Idx, 120);
 					dr.setValue(GroupFieldAttr.Lab, "父子流程");
 					gf.Rows.add(dr);
-
 					myds.Tables.remove("Sys_GroupField");
 					myds.Tables.add(gf);
-
 					//更新,为了让其自动增加审核分组.
 					FrmNodeComponent refFnc = new FrmNodeComponent(nd.getNodeID());
 					refFnc.Update();
 				}
 			}
-
-
-
-				///#endregion 增加父子流程组件
-
-			//把审核组件信息，放入ds.
-			myds.Tables.add(fnc.ToDataTableField("WF_FrmNodeComponent"));
-
-
-				///#endregion 加入组件的状态信息, 在解析表单的时候使用.
-
-
 				///#region 处理累加表单增加 groupfields
 			if (nd.getFormType() == NodeFormType.FoolTruck && nd.getItIsStartNode() == false && DataType.IsNullOrEmpty(wk.HisPassedFrmIDs) == false)
 			{
-
-
 					///#region 处理字段分组排序. groupfields
 				//查询所有的分组, 如果是查看表单的方式，就不应该把当前的表单显示出来.
 				String myFrmIDs = "";
 				if (fromWorkOpt.equals("1") == true)
 				{
-					if (gwf.getWFState() == WFState.Complete)
+					if (gwf.getWFState() == WFState.CompleteEnd)
 					{
 						myFrmIDs = wk.HisPassedFrmIDs + ",'ND" + nd.getNodeID() + "'";
 					}
@@ -356,7 +381,7 @@ public class CCFlowAPI
 				//按照时间的顺序查找出来 ids .
 				String sqlOrder = "SELECT OID FROM  Sys_GroupField WHERE   FrmID IN (" + myFrmIDs + ")";
 				String orderMyFrmIDs = myFrmIDs.replace("'", "");
-				if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+				if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6  || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 				{
 					sqlOrder += " ORDER BY INSTR('" + orderMyFrmIDs + "',FrmID) , Idx";
 				}
@@ -366,7 +391,7 @@ public class CCFlowAPI
 					sqlOrder += " ORDER BY CHARINDEX(FrmID, '" + orderMyFrmIDs + "'), Idx";
 				}
 
-				if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
+				if (SystemConfig.getAppCenterDBType() == DBType.MySQL  || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 				{
 					sqlOrder += " ORDER BY INSTR('" + orderMyFrmIDs + "', FrmID ), Idx";
 				}
@@ -451,9 +476,7 @@ public class CCFlowAPI
 						item.setUIIsEnable(false); //设置为只读的.
 						mattrs.AddEntity(item);
 					}
-
 				}
-
 				//存在表单方案默认
 				sql1 = "Select FK_Frm From WF_FrmNode Where FK_Frm In(" + wk.HisPassedFrmIDs + ") And FrmSln=" + FrmSln.Default.getValue() + " And FK_Node=" + nd.getNodeID();
 				dt1 = DBAccess.RunSQLReturnTable(sql1);
@@ -622,7 +645,7 @@ public class CCFlowAPI
 				///#endregion 增加 groupfields
 
 
-				///#region 处理节点表单是傻瓜表单的特定用户特定权限
+				///#region 处理节点表单是经典表单的特定用户特定权限
 			MapExts nexts = (MapExts)md.getMapExts().GetEntitiesByKey(MapExtAttr.ExtType, "SepcFieldsSepcUsers");
 			GroupFields groupFields = md.getGroupFields();
 			//加入分组表.
@@ -690,7 +713,7 @@ public class CCFlowAPI
 				}
 			}
 
-				///#endregion 处理节点表单是傻瓜表单的特定用户特定权限
+				///#endregion 处理节点表单是经典表单的特定用户特定权限
 
 
 
@@ -703,6 +726,9 @@ public class CCFlowAPI
 				{
 					if (gwf.getTodoEmps().contains(WebUser.getNo() + ",") == false)
 					{
+						if(Dev2Interface.Flow_IsCanDoCurrentWork(gwf.getWorkID(), WebUser.getNo())==false)
+							throw new RuntimeException("err@您[" + WebUser.getNo() + "," + WebUser.getName() + "]不能执行当前工作, 当前工作已经运转到[" + gwf.getNodeName()
+									+ "],处理人[" + gwf.getTodoEmps() + "]。");
 						gwf.setTodoEmps(gwf.getTodoEmps() + WebUser.getNo() + "," + WebUser.getName() + ";");
 						gwf.Update();
 					}
@@ -747,7 +773,10 @@ public class CCFlowAPI
 				}
 
 				//更新到数据库里.
-				wk.DirectUpdate();
+				if(wkCount==0)
+					wk.DirectInsert();
+				else
+					wk.DirectUpdate();
 			}
 
 			//执行表单事件
@@ -800,29 +829,40 @@ public class CCFlowAPI
 				}
 
 			}
-
 			//如果是累加表单，就把整个rpt数据都放入里面去.
 			if (nd.getFormType() == NodeFormType.FoolTruck && nd.getItIsStartNode() == false && DataType.IsNullOrEmpty(wk.HisPassedFrmIDs) == false)
 			{
-				GERpt rpt = new GERpt("ND" + Integer.parseInt(nd.getFlowNo()) + "Rpt", workID);
-				rpt.Copy(wk);
-
-				DataTable rptdt = rpt.ToDataTableField("MainTable");
+				GERpt rpt = null;
+				try{
+					rpt= new GERpt("ND" + Integer.parseInt(nd.getFlowNo()) + "Rpt", workID);
+				}catch (Exception e){
+					rpt= new GERpt("ND" + Integer.parseInt(nd.getFlowNo()) + "Rpt", fid);
+				}
+				wk.CopyByEmpty(rpt);
+				DataTable rptdt = wk.ToDataTableField("MainTable");
 				myds.Tables.add(rptdt);
 			}
 			else
 			{
 				if (wk.getRow().contains("AtPara") == false)
 					wk.getRow().SetValByKey("AtPara", DBAccess.RunSQLReturnString("SELECT AtPara From " + wk.getEnMap().getPhysicsTable() + " WHERE OID=" + wk.getOID()));
-				DataTable mainTable = wk.ToDataTableField("MainTable");
-				myds.Tables.add(mainTable);
+				if(workID ==realWorkID){
+					GERpt rpt = null;
+					try{
+						rpt= new GERpt("ND" + Integer.parseInt(nd.getFlowNo()) + "Rpt", workID);
+					}catch (Exception e){
+						rpt= new GERpt("ND" + Integer.parseInt(nd.getFlowNo()) + "Rpt", fid);
+					}
+					wk.CopyByEmpty(rpt);
+				}
+
+				DataTable rptdt = wk.ToDataTableField("MainTable");
+				myds.Tables.add(rptdt);
 			}
 			String sql = "";
 			DataTable dt = null;
 
 				///#endregion
-
-
 				///#region 把外键表加入 DataSet
 			DataTable dtMapAttr = myds.GetTableByName("Sys_MapAttr");
 
@@ -843,7 +883,7 @@ public class CCFlowAPI
 				{
 					continue; //枚举值就continue;
 				}
-				//@liuqiang, 
+				//@liuqiang,
 				String uiIsEnable = dr.getValue("UIIsEnable").toString();
 				if (uiIsEnable.equals("0") == true && lgType.equals("2") == true)
 				{
@@ -875,17 +915,35 @@ public class CCFlowAPI
 
 					fullSQL = fullSQL.replace("~", "'");
 					fullSQL = bp.wf.Glo.DealExp(fullSQL, wk, null);
-					dt = DBAccess.RunSQLReturnTable(fullSQL);
+						dt = DBAccess.RunSQLReturnTable(fullSQL);
+					if (SystemConfig.getAppCenterDBFieldCaseModel() != FieldCaseModel.None)
+					{
+						String columnName = "";
+						for (DataColumn col : dt.Columns)
+						{
+							columnName = col.ColumnName.toUpperCase();
+							switch (columnName)
+							{
+								case "NO":
+									col.ColumnName = "No";
+									break;
+								case "NAME":
+									col.ColumnName = "Name";
+									break;
+							}
+						}
+					}
 					//重构新表
 					DataTable dt_FK_Dll = new DataTable();
 					dt_FK_Dll.TableName = keyOfEn; //可能存在隐患，如果多个字段，绑定同一个表，就存在这样的问题.
 					dt_FK_Dll.Columns.Add("No", String.class);
 					dt_FK_Dll.Columns.Add("Name", String.class);
+
 					for (DataRow dllRow : dt.Rows)
 					{
 						DataRow drDll = dt_FK_Dll.NewRow();
-						drDll.setValue("No", dllRow.get("No"));
-						drDll.setValue("Name", dllRow.get("Name"));
+						drDll.setValue("No", dllRow.getValue("No"));
+						drDll.setValue("Name", dllRow.getValue("Name"));
 						dt_FK_Dll.Rows.add(drDll);
 					}
 					myds.Tables.add(dt_FK_Dll);
@@ -925,7 +983,10 @@ public class CCFlowAPI
 			}
 			else
 			{
+				//退回消息提示
 				myds.Tables.add(GetFlowAlertMsg(gwf, nd, fk_flow, realWorkID, fid));
+				//催办消息提示
+				myds.Tables.add(GetFlowPressMsg(gwf));
 			}
 
 				///#endregion
@@ -948,11 +1009,6 @@ public class CCFlowAPI
 					}
 				}
 
-				if (fnc.getFWCSta() != FrmWorkCheckSta.Disable)
-				{
-
-				}
-
 			}
 
 				///#endregion 增加流程节点表单绑定信息.
@@ -967,9 +1023,35 @@ public class CCFlowAPI
 			throw new RuntimeException("generoWorkNode@" + ex.getMessage());
 		} catch (CloneNotSupportedException e) {
 			throw new RuntimeException(e);
-		} 
+		}
 	}
 
+	/**
+	 * 获取流程催办消息
+	 * @param gwf
+	 * @return
+	 */
+	public static DataTable GetFlowPressMsg(GenerWorkFlow gwf)
+	{
+		DataTable dtPree = new DataTable();
+		dtPree.TableName = "PressMsg";
+		dtPree.Columns.Add("Title", String.class);
+		dtPree.Columns.Add("Msg", String.class);
+
+		DataRow drMsg = null;
+		String sqlPress = "SELECT MobileInfo FROM Sys_SMS WHERE SendTo='" + WebUser.getNo() + "' AND MsgType='DoPress' AND WorkID=" + gwf.getWorkID() + "  AND IsAlert=0 Order By RDT DESC";
+		DataTable dtPress = DBAccess.RunSQLReturnTable(sqlPress);
+		if (dtPress.Rows.size() > 0)
+		{
+			drMsg = dtPree.NewRow();
+			drMsg.setValue("Title", "催办信息");
+			drMsg.setValue("Msg", dtPress.Rows.get(0).getValue(0).toString());
+			dtPree.Rows.add(drMsg);
+			DBAccess.RunSQL("UPDATE Sys_SMS SET IsAlert=1  WHERE SendTo='" + WebUser.getNo() + "' AND MsgType='DoPress' AND WorkID=" + gwf.getWorkID() + "  AND IsAlert=0");
+		}
+
+		return dtPree;
+	}
 
 	public static DataTable GetFlowAlertMsg(GenerWorkFlow gwf, Node nd, String fk_flow, long workID, long fid) throws Exception {
 		String sql = "";
@@ -1106,7 +1188,7 @@ public class CCFlowAPI
 				if (DataType.IsNullOrEmpty(msgInfo) == false)
 				{
 					String str = nd.getReturnAlert();
-					if (!Objects.equals(str, ""))
+					if (DataType.IsNullOrEmpty(str)==false && str.equals("null")==false)
 					{
 						str = str.replace("~", "'");
 						str = str.replace("@PWorkID", String.valueOf(workID));
@@ -1177,20 +1259,20 @@ public class CCFlowAPI
 				break;
 		}
 		//获取催办信息
-		PushMsgs pms = new PushMsgs();
-		if (pms.Retrieve(PushMsgAttr.FK_Node, gwf.getNodeID(), PushMsgAttr.FK_Event, EventListNode.PressAfter, null) > 0)
-		{
-			String sqlPress = "SELECT MobileInfo FROM Sys_SMS WHERE MsgType='DoPress' AND WorkID=" + gwf.getWorkID() + "  AND IsAlert=0 Order By RDT DESC";
-			DataTable dtPress = DBAccess.RunSQLReturnTable(sqlPress);
-			if (dtPress.Rows.size() > 0)
-			{
-				drMsg = dtAlert.NewRow();
-				drMsg.setValue("Title", "催办信息");
-				drMsg.setValue("Msg", dtPress.Rows.get(0).getValue(0).toString());
-				dtAlert.Rows.add(drMsg);
-			}
-			DBAccess.RunSQL("UPDATE Sys_SMS SET IsAlert=1  WHERE MsgType='DoPress' AND WorkID=" + gwf.getWorkID() + "  AND IsAlert=0");
-		}
+		//PushMsgs pms = new PushMsgs();
+		//if (pms.Retrieve(PushMsgAttr.NodeID, gwf.getNodeID(), PushMsgAttr.EventNo, EventListNode.PressAfter, null) > 0)
+		//{
+		//	String sqlPress = "SELECT MobileInfo FROM Sys_SMS WHERE MsgType='DoPress' AND WorkID=" + gwf.getWorkID() + "  AND IsAlert=0 Order By RDT DESC";
+		//	DataTable dtPress = DBAccess.RunSQLReturnTable(sqlPress);
+		//	if (dtPress.Rows.size() > 0)
+		//	{
+		//		drMsg = dtAlert.NewRow();
+		//		drMsg.setValue("Title", "催办信息");
+		//		drMsg.setValue("Msg", dtPress.Rows.get(0).getValue(0).toString());
+		//		dtAlert.Rows.add(drMsg);
+		//	}
+		//	DBAccess.RunSQL("UPDATE Sys_SMS SET IsAlert=1  WHERE MsgType='DoPress' AND WorkID=" + gwf.getWorkID() + "  AND IsAlert=0");
+		//}
 		//拒绝挂起
 		String sqlRejectHungup = "SELECT MobileInfo FROM Sys_SMS WHERE MsgType='RejectHungup' and WorkID=" + gwf.getWorkID() + "  AND IsAlert=0";
 		DataTable dtRejectHungup = DBAccess.RunSQLReturnTable(sqlRejectHungup);
@@ -1200,7 +1282,7 @@ public class CCFlowAPI
 			drMsg.setValue("Title", "拒绝挂起信息");
 			for (DataRow item : dtRejectHungup.Rows)
 			{
-				drMsg.setValue("Msg", drMsg.get("Msg") + "<hr/> " + item.get(0).toString());
+				drMsg.setValue("Msg", drMsg.getValue("Msg") + "<hr/> " + item.getValue(0).toString());
 			}
 			dtAlert.Rows.add(drMsg);
 		}
@@ -1209,9 +1291,9 @@ public class CCFlowAPI
 		return dtAlert;
 	}
 
-	/** 
+	/**
 	 检查流程发起限制
-	 
+
 	 @param flow 流程
 	 @return
 	*/
@@ -1275,7 +1357,7 @@ public class CCFlowAPI
 						return true; //如果没有时间的限制.
 					}
 
-					//判断时间是否在设置的发起范围内. 
+					//判断时间是否在设置的发起范围内.
 					// 配置的格式为 @Sunday,11:00-12:00@Monday,15:00-13:45, 意思是.周日，周一的指定的时间点范围内可以启动流程.
 
 					String[] strs = flow.getStartLimitPara().split("[@]", -1);
@@ -1430,8 +1512,12 @@ public class CCFlowAPI
 						return true;
 					}
 
-					sql = "SELECT Starter, RDT FROM WF_GenerWorkFlow WHERE PWorkID=" + pworkid + " AND FK_Flow='" + flow.getNo() + "'";
-					DataTable dt = DBAccess.RunSQLReturnTable(sql);
+					//sql = "SELECT Starter, RDT FROM WF_GenerWorkFlow WHERE PWorkID=" + pworkid + " AND FK_Flow='" + flow.getNo() + "'";
+					Paras paras = new Paras();
+					paras.SQL="SELECT Starter, RDT FROM WF_GenerWorkFlow WHERE PWorkID=" + SystemConfig.getAppCenterDBVarStr() + "PWorkID AND FK_Flow=" +SystemConfig.getAppCenterDBVarStr() + "FK_Flow";
+					paras.Add("PWorkID",pworkid);
+					paras.Add("FK_Flow",flow.getNo());
+					DataTable dt = DBAccess.RunSQLReturnTable(paras);
 					if (dt.Rows.size() == 0 || dt.Rows.size() == 1)
 					{
 						return true;

@@ -5,20 +5,29 @@ import java.util.*;
 
 public class AtPara  implements Serializable
 {
-	/** 
+	/**
 	 工作
 	*/
 	public AtPara()throws Exception
 	{
 	}
-	/** 
+	/**
 	 执行一个para
-	 
+
 	 param para
 	*/
 	public AtPara(String para)  {
 		if (para == null)
 		{
+			return;
+		}
+
+		if (para.contains("@") == false)
+		{
+			if(DataType.IsNullOrEmpty(para) == true)
+				this._HisHT = new Hashtable();
+			else
+				this._HisHT = bp.tools.Json.JsonToHashtable(para);
 			return;
 		}
 

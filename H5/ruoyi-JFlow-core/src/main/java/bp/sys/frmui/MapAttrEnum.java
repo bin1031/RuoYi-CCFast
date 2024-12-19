@@ -9,14 +9,14 @@ import bp.sys.*;
 import java.util.*;
 import java.time.*;
 
-/** 
+/**
  枚举字段
 */
 public class MapAttrEnum extends EntityMyPK
 {
 
 		///#region 文本字段参数属性.
-	/** 
+	/**
 	 表单ID
 	*/
 	public final String getFrmID()  {
@@ -25,7 +25,7 @@ public class MapAttrEnum extends EntityMyPK
 	public final void setFrmID(String value){
 		this.SetValByKey(MapAttrAttr.FK_MapData, value);
 	}
-	/** 
+	/**
 	 字段
 	*/
 	public final String getKeyOfEn()  {
@@ -34,7 +34,7 @@ public class MapAttrEnum extends EntityMyPK
 	public final void setKeyOfEn(String value){
 		this.SetValByKey(MapAttrAttr.KeyOfEn, value);
 	}
-	/** 
+	/**
 	 绑定的枚举ID
 	*/
 	public final String getUIBindKey()  {
@@ -43,7 +43,7 @@ public class MapAttrEnum extends EntityMyPK
 	public final void setUIBindKey(String value){
 		this.SetValByKey(MapAttrAttr.UIBindKey, value);
 	}
-	/** 
+	/**
 	 默认值
 	*/
 	public final String getDefVal()  {
@@ -53,7 +53,7 @@ public class MapAttrEnum extends EntityMyPK
 		this.SetValByKey(MapAttrAttr.DefVal, value);
 	}
 
-	/** 
+	/**
 	 控件类型
 	*/
 	public final UIContralType getUIContralType() {
@@ -67,7 +67,7 @@ public class MapAttrEnum extends EntityMyPK
 
 
 		///#region 构造方法
-	/** 
+	/**
 	 控制权限
 	*/
 	@Override
@@ -79,13 +79,13 @@ public class MapAttrEnum extends EntityMyPK
 		uac.IsDelete = true;
 		return uac;
 	}
-	/** 
+	/**
 	 枚举字段
 	*/
 	public MapAttrEnum()
 	{
 	}
-	/** 
+	/**
 	 EnMap
 	*/
 	@Override
@@ -111,15 +111,18 @@ public class MapAttrEnum extends EntityMyPK
 		{
 			case MSSQL:
 			case MySQL:
+			case PostgreSQL:
+			case GBASE8A:
+			case GBASE8CByMySQL:
 				sql = "SELECT -1 AS No, '-无(不选择)-' as Name ";
 				break;
 			case Oracle:
+			case DM:
 			case KingBaseR3:
 			case KingBaseR6:
+			case GBASE8CByOracle:
 				sql = "SELECT -1 AS No, '-无(不选择)-' as Name FROM DUAL ";
 				break;
-
-			case PostgreSQL:
 			case UX:
 			case HGDB:
 			default:
@@ -146,7 +149,7 @@ public class MapAttrEnum extends EntityMyPK
 
 		map.AddDDLSysEnum("RBShowModel", 3, "单选按钮的展现方式", true, true, "RBShowModel", "@0=竖向@3=横向");
 
-		//map.AddDDLSysEnum(MapAttrAttr.LGType, 0, "逻辑类型", true, false, MapAttrAttr.LGType, 
+		//map.AddDDLSysEnum(MapAttrAttr.LGType, 0, "逻辑类型", true, false, MapAttrAttr.LGType,
 		// "@0=普通@1=枚举@2=外键@3=打开系统页面");
 
 		map.AddBoolean(MapAttrAttr.UIVisible, true, "是否可见?", true, true);
@@ -156,8 +159,8 @@ public class MapAttrEnum extends EntityMyPK
 			///#endregion 基本属性.
 
 
-			///#region 傻瓜表单。
-		map.AddGroupAttr("傻瓜表单");
+			///#region 经典表单。
+		map.AddGroupAttr("经典表单");
 		//单元格数量 2013-07-24 增加。
 		map.AddDDLSysEnum(MapAttrAttr.ColSpan, 1, "单元格数量", true, true, "ColSpanAttrDT", "@1=跨1个单元格@2=跨2个单元格@3=跨3个单元格@4=跨4个单元格");
 
@@ -175,7 +178,7 @@ public class MapAttrEnum extends EntityMyPK
 		//CCS样式
 		map.AddDDLSQL(MapAttrAttr.CSSCtrl, "0", "自定义样式", MapAttrString.getSQLOfCSSAttr(), true);
 
-			///#endregion 傻瓜表单。
+			///#endregion 经典表单。
 
 
 			///#region 基本功能.
@@ -230,10 +233,10 @@ public class MapAttrEnum extends EntityMyPK
 		return "../../Admin/FoolFormDesigner/MapExt/FieldNameLink.htm?FK_MapData=" + this.getFrmID() + "&KeyOfEn=" + this.getKeyOfEn();
 	}
 
-	/** 
+	/**
 	 处理业务逻辑.
-	 
-	 @return 
+
+	 @return
 	*/
 	@Override
 	protected boolean beforeUpdateInsertAction() throws Exception
@@ -246,9 +249,16 @@ public class MapAttrEnum extends EntityMyPK
 		//单选按钮的展现方式.
 		attr.setRBShowModel(this.GetValIntByKey("RBShowModel"));
 
+		//获取枚举
+		SysEnumMain sysEnumMain = new SysEnumMain(this.getUIBindKey());
+		int enumType = sysEnumMain.GetValIntByKey(SysEnumMainAttr.EnumType);
+
 		if (this.getUIContralType() == UIContralType.DDL || this.getUIContralType() == UIContralType.RadioBtn)
 		{
-			attr.setMyDataType(DataType.AppInt);
+			if(enumType==1)
+				attr.setMyDataType(DataType.AppString);
+			else
+				attr.setMyDataType(DataType.AppInt);
 		}
 		else
 		{
@@ -270,7 +280,10 @@ public class MapAttrEnum extends EntityMyPK
 		if (md.RetrieveFromDBSources() == 1)
 		{
 			//修改默认值.
-			DBAccess.UpdateTableColumnDefaultVal(md.getPTable(), this.getKeyOfEn(), Integer.parseInt(this.getDefVal()));
+			if(enumType==0)
+				DBAccess.UpdateTableColumnDefaultVal(md.getPTable(), this.getKeyOfEn(), Integer.parseInt(this.getDefVal()));
+			else
+				DBAccess.UpdateTableColumnDefaultVal(md.getPTable(), this.getKeyOfEn(), this.getDefVal());
 		}
 
 			///#endregion 修改默认值.
@@ -311,8 +324,10 @@ public class MapAttrEnum extends EntityMyPK
 						this.RunSQL("alter table  " + en.getEnMap().getPhysicsTable() + " ALTER column " + this.getKeyOfEn() + " VARCHAR(20)");
 						break;
 					case Oracle:
+					case DM:
 					case KingBaseR3:
 					case KingBaseR6:
+					case GBASE8CByOracle:
 						//判断数据库当前字段的类型
 						String sql = "SELECT DATA_TYPE FROM ALL_TAB_COLUMNS WHERE upper(TABLE_NAME)='" + en.getEnMap().getPhysicsTable().toUpperCase() + "' AND UPPER(COLUMN_NAME)='" + this.getKeyOfEn().toUpperCase() + "' ";
 						String val = DBAccess.RunSQLReturnString(sql);
@@ -337,6 +352,8 @@ public class MapAttrEnum extends EntityMyPK
 						}
 						break;
 					case MySQL:
+					case GBASE8A:
+					case GBASE8CByMySQL:
 						this.RunSQL("alter table  " + en.getEnMap().getPhysicsTable() + " modify " + this.getKeyOfEn() + " NVARCHAR(20)");
 						break;
 					case PostgreSQL:
@@ -378,10 +395,10 @@ public class MapAttrEnum extends EntityMyPK
 
 
 		///#region 基本功能.
-	/** 
+	/**
 	 绑定函数
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String BindFunction() {
 		return "../../Admin/FoolFormDesigner/MapExt/BindFunction.htm?FK_MapData=" + this.getFrmID() + "&KeyOfEn=" + this.getKeyOfEn() + "&T=" + LocalDateTime.now().toString();
@@ -391,10 +408,10 @@ public class MapAttrEnum extends EntityMyPK
 
 
 		///#region 方法执行.
-	/** 
+	/**
 	 编辑枚举值
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoSysEnum() throws Exception {
 		if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
@@ -410,26 +427,26 @@ public class MapAttrEnum extends EntityMyPK
 	public final String DoDDLFullCtrl2019() {
 		return "../../Admin/FoolFormDesigner/MapExt/DDLFullCtrl2019.htm?FK_MapData=" + this.getFrmID() + "&ExtType=AutoFull&KeyOfEn=" + this.getKeyOfEn() + "&RefNo=" + this.getMyPK();
 	}
-	/** 
+	/**
 	 设置自动填充
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoAutoFull() {
 		return "../../Admin/FoolFormDesigner/MapExt/AutoFullDLL.htm?FK_MapData=" + this.getFrmID() + "&ExtType=AutoFull&KeyOfEn=" + this.getKeyOfEn() + "&RefNo=" + this.getMyPK();
 	}
-	/** 
+	/**
 	 高级设置
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoRadioBtns() {
 		return "../../Admin/FoolFormDesigner/MapExt/RadioBtns.htm?FK_MapData=" + this.getFrmID() + "&ExtType=AutoFull&KeyOfEn=" + this.getKeyOfEn() + "&RefNo=" + this.getMyPK();
 	}
-	/** 
+	/**
 	 设置级联
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoActiveDDL() {
 		return "../../Admin/FoolFormDesigner/MapExt/ActiveDDL.htm?FK_MapData=" + this.getFrmID() + "&ExtType=AutoFull&KeyOfEn=" + this.getKeyOfEn() + "&RefNo=" + this.getMyPK();

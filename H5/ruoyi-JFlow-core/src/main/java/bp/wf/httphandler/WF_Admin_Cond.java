@@ -10,12 +10,12 @@ import bp.wf.*;
 
 import java.net.URLDecoder;
 
-/** 
+/**
  页面功能实体
 */
 public class WF_Admin_Cond extends bp.difference.handler.DirectoryPageBase
 {
-	/** 
+	/**
 	 构造函数
 	*/
 	public WF_Admin_Cond()
@@ -24,10 +24,10 @@ public class WF_Admin_Cond extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 方向优先级.
-	/** 
+	/**
 	 初始化
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String CondPRI_Init() throws Exception {
 		Directions dirs = new Directions();
@@ -49,10 +49,10 @@ public class WF_Admin_Cond extends bp.difference.handler.DirectoryPageBase
 
 		return cds.ToJson("dt");*/
 	}
-	/** 
+	/**
 	 移动.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String CondPRI_Move()
 	{
@@ -69,10 +69,10 @@ public class WF_Admin_Cond extends bp.difference.handler.DirectoryPageBase
 		///#endregion 方向优先级.
 
 	private Paras ps = new Paras();
-	/** 
+	/**
 	 初始化Init.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Condition_Init() throws Exception {
 		String toNodeID = this.GetRequestVal("ToNodeID");
@@ -83,11 +83,11 @@ public class WF_Admin_Cond extends bp.difference.handler.DirectoryPageBase
 		return cond.ToJson(true);
 	}
 
-	/** 
+	/**
 	 打开方向条件的初始化.
 	 到达的节点.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String ConditionLine_Init()
 	{
@@ -102,10 +102,10 @@ public class WF_Admin_Cond extends bp.difference.handler.DirectoryPageBase
 	}
 
 		///#region 方向条件-审核组件
-	/** 
+	/**
 	 保存
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String CondByWorkCheck_Save() throws Exception {
 
@@ -140,10 +140,10 @@ public class WF_Admin_Cond extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 方向条件URL
-	/** 
+	/**
 	 保存
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String CondByUrl_Save() throws Exception {
 
@@ -182,10 +182,10 @@ public class WF_Admin_Cond extends bp.difference.handler.DirectoryPageBase
 
 		///#region WebApi
 
-	/** 
+	/**
 	 保存
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String CondByWebApi_Save() throws Exception {
 
@@ -240,10 +240,10 @@ public class WF_Admin_Cond extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 方向条件 Frm 模版
-	/** 
+	/**
 	 初始化
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String CondByFrm_Init() throws Exception {
 		DataSet ds = new DataSet();
@@ -270,13 +270,13 @@ public class WF_Admin_Cond extends bp.difference.handler.DirectoryPageBase
 
 		//增加字段集合.
 		String sql = "";
-		if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.UX)
+		if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.UX || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
 			sql = "SELECT KeyOfEn as No, KeyOfEn||' - '||Name as Name FROM Sys_MapAttr WHERE FK_MapData='" + frmID + "'";
 			sql += " AND KeyOfEn Not IN (" + noteIn + ") ";
 			sql += " AND MyDataType NOT IN (6,7) ";
 		}
-		else if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
+		else if (SystemConfig.getAppCenterDBType() == DBType.MySQL|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 		{
 			sql = "SELECT KeyOfEn as No, CONCAT(KeyOfEn,' - ', Name ) as Name FROM Sys_MapAttr WHERE FK_MapData='" + frmID + "'";
 			sql += " AND KeyOfEn Not IN (" + noteIn + ") ";
@@ -310,10 +310,10 @@ public class WF_Admin_Cond extends bp.difference.handler.DirectoryPageBase
 		attr.Retrieve();
 		return AttrCond(attr);
 	}
-	/** 
+	/**
 	 保存
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String CondByFrm_Save() throws Exception {
 		//定义变量.
@@ -360,7 +360,7 @@ public class WF_Admin_Cond extends bp.difference.handler.DirectoryPageBase
 		//{
 		//    qo.addAnd();
 		//    qo.AddWhere(CondAttr.ToNodeID, toNodeID);
-		//} 
+		//}
 		//int num = qo.DoQuery();
 		///#endregion
 
@@ -394,10 +394,10 @@ public class WF_Admin_Cond extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 独立表单的方向条件.
-	/** 
+	/**
 	 初始化
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String StandAloneFrm_Init() throws Exception {
 		ps = new Paras();
@@ -408,7 +408,7 @@ public class WF_Admin_Cond extends bp.difference.handler.DirectoryPageBase
 		dt.Columns.get(0).ColumnName = "No";
 		dt.Columns.get(1).ColumnName = "Name";
 
-		//@gaoxin. 
+		//@gaoxin.
 		DataRow dr = dt.NewRow();
 		dr.setValue(0, "ND" + Integer.parseInt(this.getFlowNo()) + "Rpt");
 		dr.setValue(1, "节点表单(内置表单)");
@@ -429,10 +429,10 @@ public class WF_Admin_Cond extends bp.difference.handler.DirectoryPageBase
 
 		return bp.tools.Json.ToJson(ds);
 	}
-	/** 
+	/**
 	 获得一个表单的字段.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String StandAloneFrm_InitFrmAttr() throws Exception {
 		String frmID = this.GetRequestVal("FrmID");
@@ -638,10 +638,10 @@ public class WF_Admin_Cond extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 方向条件SQL 模版
-	/** 
+	/**
 	 保存
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String CondBySQLTemplate_Save() throws Exception {
 
@@ -681,8 +681,8 @@ public class WF_Admin_Cond extends bp.difference.handler.DirectoryPageBase
 		///#region 方向条件SQL
 
 	/** 保存
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String CondBySQL_Save() throws Exception {
 		CondType condTypeEnum = CondType.forValue(this.GetRequestValInt("CondType"));
@@ -722,10 +722,10 @@ public class WF_Admin_Cond extends bp.difference.handler.DirectoryPageBase
 
 		///#region 方向条件角色
 
-	/** 
+	/**
 	 保存
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String CondByStation_Save() throws Exception {
 
@@ -832,7 +832,7 @@ public class WF_Admin_Cond extends bp.difference.handler.DirectoryPageBase
 		}
 		return fk_mainNode;
 	}
-	/** 
+	/**
 	 类型
 	*/
 	public final int getCondType()
@@ -842,10 +842,10 @@ public class WF_Admin_Cond extends bp.difference.handler.DirectoryPageBase
 	}
 		///#region 方向条件Para
 
-	/** 
+	/**
 	 保存
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String CondByPara_Save() throws Exception {
 

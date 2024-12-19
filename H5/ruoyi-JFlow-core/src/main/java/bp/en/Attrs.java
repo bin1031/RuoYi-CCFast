@@ -8,7 +8,7 @@ import java.util.Date;
 import java.util.List;
 import java.math.*;
 
-/** 
+/**
  属性集合
 */
 public class Attrs extends ArrayList<Attr> implements Serializable
@@ -63,9 +63,9 @@ public class Attrs extends ArrayList<Attr> implements Serializable
 		attr.setUIHeight(rows);
 		this.Add(attr);
 	}
-	/** 
+	/**
 	 增加附件
-	 
+
 	 param fileDesc
 	 * @
 	*/
@@ -86,9 +86,9 @@ public class Attrs extends ArrayList<Attr> implements Serializable
 
 		///关于属性的增加 Int
 
-	/** 
+	/**
 	 增加一个普通的类型。
-	 
+
 	 param key 键
 	 param _Field 字段
 	 param defaultVal 默认值
@@ -109,9 +109,9 @@ public class Attrs extends ArrayList<Attr> implements Serializable
 		attr.setUIIsReadonly(isReadonly);
 		this.Add(attr);
 	}
-	/** 
+	/**
 	 增加一个普通的类型。字段值与属性相同。
-	 
+
 	 param key 键
 	 param defaultVal 默认值
 	 param desc 描述
@@ -202,9 +202,9 @@ public class Attrs extends ArrayList<Attr> implements Serializable
 	public final void AddTBDate(String key, String defaultVal, String desc, boolean uiVisable, boolean isReadonly)  {
 		this.AddTBDate(key, key, defaultVal, desc, uiVisable, isReadonly);
 	}
-	/** 
+	/**
 	 增加日期类型的控健(默认日期是当前日期)
-	 
+
 	 param key key
 	 param desc desc
 	 param uiVisable uiVisable
@@ -218,9 +218,9 @@ public class Attrs extends ArrayList<Attr> implements Serializable
 
 
 	///日期时间类型。
-	/** 
+	/**
 	 增加日期类型的控健
-	 
+
 	 param key 健值
 	 param defaultVal 默认值
 	 param desc 描述
@@ -254,9 +254,9 @@ public class Attrs extends ArrayList<Attr> implements Serializable
 	public final void AddDDLSysEnum(String key, int defaultVal, String desc, boolean isUIVisable, boolean isUIEnable, String sysEnumKey)  {
 		this.AddDDLSysEnum(key, key, defaultVal, desc, isUIVisable, isUIEnable, sysEnumKey, null);
 	}
-	/** 
+	/**
 	 /
-	 
+
 	 param key
 	 param field
 	 param defaultVal
@@ -269,9 +269,9 @@ public class Attrs extends ArrayList<Attr> implements Serializable
 	public final void AddDDLSysEnum(String key, String field, int defaultVal, String desc, boolean isUIVisable, boolean isUIEnable, String sysEnumKey)  {
 		this.AddDDLSysEnum(key, field, defaultVal, desc, isUIVisable, isUIEnable, sysEnumKey, null);
 	}
-	/** 
+	/**
 	 自定义枚举类型
-	 
+
 	 param key 键
 	 param field 字段
 	 param defaultVal 默认
@@ -294,9 +294,9 @@ public class Attrs extends ArrayList<Attr> implements Serializable
 		attr.setUIIsReadonly(!isUIEnable);
 		this.Add(attr);
 	}
-	/** 
+	/**
 	 自定义枚举类型
-	 
+
 	 param key 键
 	 param defaultVal 默认
 	 param desc 描述
@@ -314,9 +314,9 @@ public class Attrs extends ArrayList<Attr> implements Serializable
 
 
 		///entities
-	/** 
+	/**
 	 于实体有关系的操作。
-	 
+
 	 param key 健值
 	 param field 字段
 	 param defaultVal 默认值
@@ -409,9 +409,9 @@ public class Attrs extends ArrayList<Attr> implements Serializable
 	public final void AddDDLEntities(String key, String field, Object defaultVal, int dataType, String desc, Entities ens, String refKey, String refText, boolean uiIsEnable)  {
 		AddDDLEntities(key, field, defaultVal, dataType, FieldType.FK, desc, ens, refKey, refText, uiIsEnable);
 	}
-	/** 
+	/**
 	 于实体有关系的操作。字段与属性名称相同。
-	 
+
 	 param key 健值
 	 param defaultVal 默认值
 	 param dataType DataType类型
@@ -464,11 +464,11 @@ public class Attrs extends ArrayList<Attr> implements Serializable
 		}
 		return attrs;
 	}
-	/** 
+	/**
 	 下一个Attr 是否是 Doc 类型.
-	 
+
 	 param CurrentKey
-	 @return 
+	 @return
 	*/
 	public final Attr NextAttr(String CurrentKey)  {
 		int i = this.GetIndexByKey(CurrentKey);
@@ -490,11 +490,11 @@ public class Attrs extends ArrayList<Attr> implements Serializable
 
 		return this.get(i - 1) instanceof Attr ? (Attr)this.get(i - 1) : null;
 	}
-	/** 
+	/**
 	 是否包含属性key。
-	 
+
 	 param key
-	 @return 
+	 @return
 	*/
 	public final boolean contains(String key)  {
 		for (Attr attr : this)
@@ -516,7 +516,7 @@ public class Attrs extends ArrayList<Attr> implements Serializable
 		}
 		return false;
 	}
-	/** 
+	/**
 	 物理字段Num
 	*/
 	public final int getConutOfPhysicsFields()
@@ -532,10 +532,10 @@ public class Attrs extends ArrayList<Attr> implements Serializable
 		return i;
 	}
 
-	
-	/** 
+
+	/**
 	 通过Key ， 取出他的Index.
-	 
+
 	 param key Key
 	 @return index
 	*/
@@ -571,9 +571,9 @@ public class Attrs extends ArrayList<Attr> implements Serializable
 		}
 		return null;
 	}
-	/** 
+	/**
 	 属性集合
-	 
+
 	 param cfgKeys 约定的字段格式
 	 * @
 	*/
@@ -581,7 +581,7 @@ public class Attrs extends ArrayList<Attr> implements Serializable
 
 		/**
 		 *  根据约定的格式的字符串生成集合.
-			 @Key=MyStringField;Name=我的中文字段;Type=String;DefVal=默认值;AppType=Normal;IsLine=1             
+			 @Key=MyStringField;Name=我的中文字段;Type=String;DefVal=默认值;AppType=Normal;IsLine=1
 			 @Key=MyIntField;Name=我的数字字段;Type=Int;DefVal=12;AppType=Normal;IsLine=false
 			 @Key=MyFloatField;Name=我的浮点字段;Type=Float;DefVal=12.0;AppType=Normal;IsLine=false
 			 @Key=MyEnumField;Name=我的枚举字段;Type=Int;DefVal=0;AppType=Enum;IsLine=false;BindKey=[0=Yes,1=No,2=Unhnow]
@@ -622,14 +622,14 @@ public class Attrs extends ArrayList<Attr> implements Serializable
 			}
 		}
 	}
-	/** 
+	/**
 	 属性集合
 	*/
 	public Attrs()
 	{
 	}
 
-	/** 
+	/**
 	 转换为mapattrs
 	 * @
 	*/
@@ -681,7 +681,7 @@ public class Attrs extends ArrayList<Attr> implements Serializable
 			mattr.setUIRefKeyText(item.getUIRefKeyText());
 			mattr.setUIRefKey(item.getUIRefKeyValue());
 
-	
+
 			if (item.getMyFieldType() == FieldType.Enum)
 			{
 				mattr.setLGType(FieldTypeS.Enum);
@@ -711,9 +711,9 @@ public class Attrs extends ArrayList<Attr> implements Serializable
 		}
 		this.Add(attr, true, false, isClearGroupName);
 	}
-	/** 
+	/**
 	 加入一个属性。
-	 
+
 	 param attr attr
 	 param isAddHisRefText isAddHisRefText
 	 * @
@@ -746,7 +746,7 @@ public class Attrs extends ArrayList<Attr> implements Serializable
 		}
 	}
 	private void AddRefAttrText(Attr attr)  {
-		if (attr.getMyFieldType() == FieldType.Enum && attr.getMyDataType() == DataType.AppString)
+		if (attr.getMyFieldType() == FieldType.Enum && attr.getMyDataType() == DataType.AppString && attr.getUIContralType() == UIContralType.CheckBok)
 		{
 			return;
 		}

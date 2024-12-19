@@ -9,7 +9,7 @@ import bp.sys.*;
 import java.util.*;
 import java.time.*;
 
-/** 
+/**
  实体属性
 */
 public class MapAttrString extends EntityMyPK
@@ -29,7 +29,7 @@ public class MapAttrString extends EntityMyPK
 		this.SetValByKey(MapAttrAttr.TextModel, value);
 	}
 
-	/** 
+	/**
 	 表单ID
 	*/
 	public final String getFrmID()  {
@@ -38,10 +38,21 @@ public class MapAttrString extends EntityMyPK
 	public final void setFrmID(String value){
 		this.SetValByKey(MapAttrAttr.FK_MapData, value);
 	}
+
+	/**
+	 * 名称
+	 */
+	public final String getName()  {
+		return this.GetValStringByKey(MapAttrAttr.Name);
+	}
+
+	public final void setName(String value){
+		this.SetValByKey(MapAttrAttr.Name, value);
+	}
 	public final void setFK_MapData(String val){
 		this.SetValByKey(MapAttrAttr.FK_MapData, val);
 	}
-	/** 
+	/**
 	 最大长度
 	*/
 	public final int getMaxLen()  {
@@ -51,7 +62,7 @@ public class MapAttrString extends EntityMyPK
 		this.SetValByKey(MapAttrAttr.MaxLen, value);
 	}
 
-	/** 
+	/**
 	 字段
 	*/
 	public final String getKeyOfEn()  {
@@ -60,7 +71,7 @@ public class MapAttrString extends EntityMyPK
 	public final void setKeyOfEn(String value){
 		this.SetValByKey(MapAttrAttr.KeyOfEn, value);
 	}
-	/** 
+	/**
 	 控件类型
 	*/
 	public final UIContralType getUIContralType() {
@@ -69,7 +80,7 @@ public class MapAttrString extends EntityMyPK
 	public final void setUIContralType(UIContralType value){
 		this.SetValByKey(MapAttrAttr.UIContralType, value.getValue());
 	}
-	/** 
+	/**
 	 是否可见
 	*/
 	public final boolean getUIVisible()  {
@@ -92,7 +103,7 @@ public class MapAttrString extends EntityMyPK
 
 
 		///#region 构造方法
-	/** 
+	/**
 	 控制权限
 	*/
 	@Override
@@ -104,13 +115,13 @@ public class MapAttrString extends EntityMyPK
 		uac.IsDelete = true;
 		return uac;
 	}
-	/** 
+	/**
 	 实体属性
 	*/
 	public MapAttrString()
 	{
 	}
-	/** 
+	/**
 	 实体属性
 	*/
 	public MapAttrString(String myPK) throws Exception {
@@ -118,7 +129,7 @@ public class MapAttrString extends EntityMyPK
 		this.Retrieve();
 
 	}
-	/** 
+	/**
 	 EnMap
 	*/
 	@Override
@@ -178,16 +189,16 @@ public class MapAttrString extends EntityMyPK
 			///#endregion 基本字段信息.
 
 
-			///#region 傻瓜表单
-		map.AddGroupAttr("傻瓜表单");
+			///#region 经典表单
+		map.AddGroupAttr("经典表单");
 
 		//单元格数量 2013-07-24 增加
 		map.AddDDLSysEnum(MapAttrAttr.ColSpan, 1, "TextBox单元格数量", true, true, "ColSpanAttrDT", "@1=跨1个单元格@2=跨2个单元格@3=跨3个单元格@4=跨4个单元格@5=跨5个单元格@6=跨6个单元格");
-		map.SetHelperAlert(MapAttrAttr.ColSpan, "对于傻瓜表单有效: 标识该字段TextBox横跨的宽度,占的单元格数量.");
+		map.SetHelperAlert(MapAttrAttr.ColSpan, "对于经典表单有效: 标识该字段TextBox横跨的宽度,占的单元格数量.");
 
 		//文本占单元格数量
 		map.AddDDLSysEnum(MapAttrAttr.LabelColSpan, 1, "Label单元格数量", true, true, "ColSpanAttrString", "@1=跨1个单元格@2=跨2个单元格@3=跨3个单元格@4=跨4个单元格@5=跨6个单元格@6=跨6个单元格");
-		map.SetHelperAlert(MapAttrAttr.LabelColSpan, "对于傻瓜表单有效: 标识该字段Lable，标签横跨的宽度,占的单元格数量.");
+		map.SetHelperAlert(MapAttrAttr.LabelColSpan, "对于经典表单有效: 标识该字段Lable，标签横跨的宽度,占的单元格数量.");
 
 		//文本跨行
 		map.AddTBInt(MapAttrAttr.RowSpan, 1, "行数", true, false);
@@ -196,7 +207,7 @@ public class MapAttrString extends EntityMyPK
 		map.AddDDLSQL(MapAttrAttr.GroupID, 0, "显示的分组", MapAttrString.getSQLOfGroupAttr(), true);
 
 		map.AddTBInt(MapAttrAttr.Idx, 0, "顺序号", true, false);
-		map.SetHelperAlert(MapAttrAttr.Idx, "对傻瓜表单有效:用于调整字段在同一个分组中的顺序.");
+		map.SetHelperAlert(MapAttrAttr.Idx, "对经典表单有效:用于调整字段在同一个分组中的顺序.");
 
 		map.AddTBString(MapAttrAttr.ICON, null, "图标", true, false, 0, 50, 20, true);
 
@@ -205,7 +216,7 @@ public class MapAttrString extends EntityMyPK
 
 
 		map.AddDDLSysEnum(MapAttrAttr.IsSigan, 0, "签名模式", true, true, MapAttrAttr.IsSigan, "@0=无@1=图片签名@2=山东CA@3=广东CA@4=图片盖章");
-		map.SetHelperAlert(MapAttrAttr.IsSigan, "图片签名,需要的是当前是只读的并且默认值为@WebUser.getNo(),其他签名需要个性化的编写数字签章的集成代码.");
+		map.SetHelperAlert(MapAttrAttr.IsSigan, "图片签名,需要的是当前是只读的并且默认值为@WebUser.No,其他签名需要个性化的编写数字签章的集成代码.");
 
 		//map.AddTBString("CSSLabel", null, "标签样式css", true, false, 0, 400, 20, true);
 		//map.AddTBString("CSSCtrl", null, "控件样式css", true, false, 0, 400, 20, true);
@@ -215,7 +226,7 @@ public class MapAttrString extends EntityMyPK
 		map.AddDDLSQL("CSSLabel", "0", "标签样式", MapAttrString.getSQLOfCSSAttr(), true);
 		map.AddDDLSQL(MapAttrAttr.CSSCtrl, "0", "控件样式", MapAttrString.getSQLOfCSSAttr(), true);
 
-			///#endregion 傻瓜表单.
+			///#endregion 经典表单.
 
 
 			///#region 基本功能.
@@ -416,10 +427,10 @@ public class MapAttrString extends EntityMyPK
 		this.set_enMap(map);
 		return this.get_enMap();
 	}
-	/** 
+	/**
 	 移动端扫码录入
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoQRCode() {
 		return "../../Admin/FoolFormDesigner/MapExt/QRCode.htm?FrmID=" + this.getFrmID() + "&MyPK=" + this.getMyPK();
@@ -427,14 +438,14 @@ public class MapAttrString extends EntityMyPK
 	public final String DoGloValStyles() {
 		return "../../Admin/FoolFormDesigner/StyletDfine/GloValStyles.htm?FK_MapData=" + this.getFrmID() + "&KeyOfEn=" + this.getKeyOfEn() + "&MyPK=" + this.getMyPK();
 	}
-	/** 
+	/**
 	 字段分组查询语句
 	*/
 	public static String getSQLOfGroupAttr()
 	{
 		return "SELECT OID as No, Lab as Name FROM Sys_GroupField WHERE FrmID='@FK_MapData'  AND (CtrlType IS NULL OR CtrlType='')  ";
 	}
-	/** 
+	/**
 	 字段自定义样式查询
 	*/
 	public static String getSQLOfCSSAttr()
@@ -446,11 +457,12 @@ public class MapAttrString extends EntityMyPK
 				sql = "SELECT '' AS No, '默认风格' as Name ";
 				break;
 			case Oracle:
-			case PostgreSQL:
+			case DM:
 			case UX:
 			case KingBaseR3:
 			case KingBaseR6:
 			case HGDB:
+			case GBASE8CByOracle:
 				sql = "SELECT '' AS No, '默认风格' as Name FROM DUAL ";
 				break;
 			default:
@@ -462,7 +474,7 @@ public class MapAttrString extends EntityMyPK
 		mysql += " SELECT No,Name FROM Sys_GloVar WHERE GroupKey='CSS' OR GroupKey='css' ";
 		return mysql;
 	}
-	/** 
+	/**
 	 删除
 	*/
 	@Override
@@ -520,10 +532,10 @@ public class MapAttrString extends EntityMyPK
 
 
 		///#region 基本功能.
-	/** 
+	/**
 	 全局样式定义工具
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoStyleEditer() {
 		return "../../Admin/FoolFormDesigner/StyletDfine/GloValStyles.htm?FK_MapData=" + this.getFrmID() + "&KeyOfEn=" + this.getKeyOfEn();
@@ -579,11 +591,36 @@ public class MapAttrString extends EntityMyPK
 
 		return "err@输入的类型错误:" + type;
 	}
-	/** 
+
+	/**
+	 * 修改字段中文名
+	 * @param newField
+	 * @return
+	 */
+	public String DoRenameCH(String newField) throws Exception {
+
+		this. setName(newField);
+		this.Update();
+
+		//判断是否是节点表单.
+		if (this.getFrmID().indexOf("ND") < 0)
+			return "更新成功.";
+
+		String nodeID = this.getFrmID().replace("ND", "");
+		String flowNo = DBAccess.RunSQLReturnStringIsNull("SELECT FK_Flow FROM WF_Node WHERE NodeID=" + nodeID, null);
+		if (flowNo == null)
+			return "更新失败";
+
+		String frmID = "ND" + Integer.parseInt(flowNo) + "Rpt";
+
+		DBAccess.RunSQL("UPDATE Sys_MapAttr SET Name='" + this.getName() + "' WHERE MyPK='" + frmID + "_" + this.getKeyOfEn() + "'");
+		return "更新成功";
+	}
+	/**
 	 字段重命名
-	 
+
 	 @param newField
-	 @return 
+	 @return
 	*/
 	public final String DoRenameField(String newField) throws Exception {
 
@@ -671,21 +708,21 @@ public class MapAttrString extends EntityMyPK
 		}
 
 
-		//自由表单模板的替换 
+		//自由表单模板的替换
 		return "重名称成功,如果是自由表单，请关闭表单设计器重新打开.";
 	}
-	/** 
+	/**
 	 绑定函数
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String BindFunction() {
 		return "../../Admin/FoolFormDesigner/MapExt/BindFunction.htm?FK_MapData=" + this.getFrmID() + "&KeyOfEn=" + this.getKeyOfEn() + "&T=" + LocalDateTime.now().toString();
 	}
-	/** 
+	/**
 	 快速录入
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoFastEnter() {
 		return "../../Admin/FoolFormDesigner/MapExt/FastInput.htm?FK_MapData=" + this.getFrmID() + "&KeyOfEn=" + this.getKeyOfEn();
@@ -697,26 +734,26 @@ public class MapAttrString extends EntityMyPK
 		return "../../Admin/FoolFormDesigner/MapExt/ReadOnlyLink.htm?FK_MapData=" + this.getFrmID() + "&KeyOfEn=" + this.getKeyOfEn();
 
 	}
-	/** 
+	/**
 	 快速录入
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoPop2019() {
 		return "../../Admin/FoolFormDesigner/Pop/Default.htm?FK_MapData=" + this.getFrmID() + "&KeyOfEn=" + this.getKeyOfEn();
 	}
-	/** 
+	/**
 	 设置常用字段
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoGeneralField() {
 		return "../../Admin/FoolFormDesigner/General/GeneralField.htm?FrmID=" + this.getFrmID() + "&KeyOfEn=" + this.getKeyOfEn();
 	}
-	/** 
+	/**
 	 全局默认值
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoDefVal() {
 		return "../../Admin/FoolFormDesigner/DefVal.htm?FK_MapData=" + this.getFrmID() + "&KeyOfEn=" + this.getKeyOfEn();
@@ -726,26 +763,26 @@ public class MapAttrString extends EntityMyPK
 
 
 		///#region 方法执行 Pop自动完成.
-	/** 
+	/**
 	 自动计算
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String StringJoint() {
 		return "../../Admin/FoolFormDesigner/MapExt/StringJoint.htm?FK_MapData=" + this.getFrmID() + "&KeyOfEn=" + this.getKeyOfEn();
 	}
-	/** 
+	/**
 	 简单列表模式
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoPopFullCtrl() {
 		return "../../Admin/FoolFormDesigner/MapExt/PopFullCtrl.htm?FK_MapData=" + this.getFrmID() + "&KeyOfEn=" + this.getKeyOfEn() + "&MyPK=TBFullCtrl_" + this.getMyPK();
 	}
-	/** 
+	/**
 	 多条件查询列表模式
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoPopFullCtrlAdv() {
 		return "../../Admin/FoolFormDesigner/MapExt/PopFullCtrl.htm?FK_MapData=" + this.getFrmID() + "&KeyOfEn=" + this.getKeyOfEn() + "&MyPK=TBFullCtrl_" + this.getMyPK();
@@ -755,9 +792,9 @@ public class MapAttrString extends EntityMyPK
 
 
 		///#region 方法执行.
-	/** 
+	/**
 	 设置签批组件
-	 
+
 	 @return 执行结果
 	*/
 	public final String DoSetCheck() throws Exception {
@@ -782,19 +819,19 @@ public class MapAttrString extends EntityMyPK
 
 		return "表单中只能存在一个评论组件，表单" + this.getFrmID() + "已经存在评论组件不能再增加";
 	}
-	/** 
+	/**
 	 批处理
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoEleBatch() throws Exception {
 		//return "../../Admin/FoolFormDesigner/EleBatch.aspx?EleType=MapAttr&KeyOfEn=" + this.getKeyOfEn() + "&FType=1&MyPK=" + this.MyPK + "&FK_MapData=" + this.FrmID;
 		return "../../Admin/FoolFormDesigner/EleBatch.htm?EleType=MapAttr&KeyOfEn=" + this.getKeyOfEn() + "&FType=1&MyPK=" + this.getMyPK() + "&FK_MapData=" + this.getFrmID();
 	}
-	/** 
+	/**
 	 小范围多选
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoMultipleChoiceSmall() {
 		return "../../Admin/FoolFormDesigner/MapExt/MultipleChoiceSmall/Default.htm?FK_MapData=" + this.getFrmID() + "&KeyOfEn=" + this.getKeyOfEn() + "&m=s";
@@ -805,10 +842,10 @@ public class MapAttrString extends EntityMyPK
 		return "../../Admin/FoolFormDesigner/MapExt/SingleChoiceSmall/Default.htm?FK_MapData=" + this.getFrmID() + "&KeyOfEn=" + this.getKeyOfEn() + "&m=s";
 
 	}
-	/** 
+	/**
 	 大范围多选
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoMultipleChoiceSearch() {
 		return "../../Admin/FoolFormDesigner/MapExt/MultipleChoiceSearch.htm?FK_MapData=" + this.getFrmID() + "&KeyOfEn=" + this.getKeyOfEn() + "&m=s";
@@ -818,60 +855,60 @@ public class MapAttrString extends EntityMyPK
 		return "../../Admin/FoolFormDesigner/MapExt/MultipleInputSearch.htm?FK_MapData=" + this.getFrmID() + "&KeyOfEn=" + this.getKeyOfEn() + "&m=s";
 
 	}
-	/** 
+	/**
 	 超链接
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoLink() {
 		return "../../Admin/FoolFormDesigner/MapExt/Link.htm?FK_MapData=" + this.getFrmID() + "&KeyOfEn=" + this.getKeyOfEn() + "&MyPK=" + this.getMyPK() + "&FK_MapExt=Link_" + this.getFrmID() + "_" + this.getKeyOfEn();
 	}
-	/** 
+	/**
 	 设置开窗返回值
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoPopVal() {
 		return "../../Admin/FoolFormDesigner/MapExt/PopVal.htm?FK_MapData=" + this.getFrmID() + "&KeyOfEn=" + this.getKeyOfEn() + "&MyPK=" + this.getMyPK() + "&FK_MapExt=PopVal_" + this.getFrmID() + "_" + this.getKeyOfEn();
 	}
-	/** 
+	/**
 	 正则表达式
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoRegularExpression() {
 		return "../../Admin/FoolFormDesigner/MapExt/RegularExpression.htm?FK_MapData=" + this.getFrmID() + "&KeyOfEn=" + this.getKeyOfEn() + "&MyPK=" + this.getMyPK();
 	}
 
-	/** 
+	/**
 	 文本框自动完成
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoTBFullCtrl2019() {
 		return "../../Admin/FoolFormDesigner/TBFullCtrl/Default.htm?FK_MapData=" + this.getFrmID() + "&KeyOfEn=" + this.getKeyOfEn() + "&MyPK=TBFullCtrl_" + this.getMyPK();
 	}
 
-	/** 
+	/**
 	 设置级联
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoInputCheck() {
 		return "../../Admin/FoolFormDesigner/MapExt/InputCheck.htm?FK_MapData=" + this.getFrmID() + "&OperAttrKey=" + this.getKeyOfEn() + "&RefNo=" + this.getMyPK() + "&DoType=New&ExtType=InputCheck";
 	}
-	/** 
+	/**
 	 扩展控件
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoEditFExtContral() {
 		return "../../Admin/FoolFormDesigner/EditFExtContral.htm?FK_MapData=" + this.getFrmID() + "&KeyOfEn=" + this.getKeyOfEn() + "&MyPK=" + this.getMyPK();
 	}
-	/** 
+	/**
 	 扩展控件2019
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoEditFExtContral2019() {
 		return "../../Admin/FoolFormDesigner/EditFExtContral/Default.htm?FK_MapData=" + this.getFrmID() + "&KeyOfEn=" + this.getKeyOfEn() + "&MyPK=" + this.getMyPK();
@@ -912,7 +949,7 @@ public class MapAttrString extends EntityMyPK
 			md.setNo(this.getFrmID());
 			if (md.RetrieveFromDBSources() == 1)
 			{
-				if (DBAccess.IsExitsTableCol(md.getPTable(), this.getKeyOfEn()) == true)
+				if (DBAccess.IsExitsTableCol(md.getPTable(), this.getKeyOfEn()) == true && DBAccess.IsView(md.getPTable())==false)
 				{
 					switch (bp.difference.SystemConfig.getAppCenterDBType())
 					{
@@ -920,10 +957,13 @@ public class MapAttrString extends EntityMyPK
 							sql = "ALTER TABLE " + md.getPTable() + " ALTER column " + attr.getField() + " NVARCHAR(" + attr.getMaxLen() + ")";
 							break;
 						case MySQL:
+						case GBASE8CByMySQL:
+						case GBASE8A:
 							sql = "ALTER table " + md.getPTable() + " modify " + attr.getField() + " NVARCHAR(" + attr.getMaxLen() + ")";
 							break;
 						case Oracle:
 						case DM:
+						case GBASE8CByOracle:
 							sql = "ALTER table " + md.getPTable() + " modify " + attr.getField() + " VARCHAR2(" + attr.getMaxLen() + ")";
 							break;
 						case KingBaseR3:

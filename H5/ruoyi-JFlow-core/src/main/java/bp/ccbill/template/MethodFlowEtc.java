@@ -324,7 +324,7 @@ public class MethodFlowEtc extends EntityNoName
 	protected void afterInsertUpdateAction() throws Exception
 	{
 		String flowNo = this.GetValStringByKey(MethodAttr.FlowNo);
-		//@hongyan
+
 		if (DataType.IsNullOrEmpty(flowNo) == false)
 		{
 			//修改流程的名称

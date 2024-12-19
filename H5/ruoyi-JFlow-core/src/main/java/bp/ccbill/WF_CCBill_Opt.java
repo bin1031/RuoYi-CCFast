@@ -4,20 +4,27 @@ import bp.da.*;
 import bp.sys.*;
 import bp.en.*; import bp.en.Map;
 import bp.tools.DateUtils;
+import bp.web.WebUser;
 import bp.wf.*;
 import bp.wf.httphandler.*;
 import bp.*;
+import bp.wf.template.Printer.FrmPrintDB;
+import bp.wf.template.Printer.FrmPrintDBs;
+import bp.wf.template.Printer.FrmPrintTemplate;
+import bp.wf.template.Printer.FrmPrintTemplates;
+import bp.wf.template.frm.TemplateFileModel;
+
 import java.util.*;
 import java.time.*;
 
-/** 
+/**
  页面功能实体
 */
 public class WF_CCBill_Opt extends bp.difference.handler.DirectoryPageBase
 {
 
 		///#region 构造方法.
-	/** 
+	/**
 	 构造函数
 	*/
 	public WF_CCBill_Opt()
@@ -28,10 +35,10 @@ public class WF_CCBill_Opt extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 关联单据.
-	/** 
+	/**
 	 设置父子关系.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String RefBill_Done() throws Exception {
 		try
@@ -62,10 +69,10 @@ public class WF_CCBill_Opt extends bp.difference.handler.DirectoryPageBase
 			return "err@" + ex.getMessage();
 		}
 	}
-	/** 
+	/**
 	 单据初始化
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String RefBill_Init() throws Exception {
 		DataSet ds = new DataSet();
@@ -203,5 +210,123 @@ public class WF_CCBill_Opt extends bp.difference.handler.DirectoryPageBase
 		return bp.tools.Json.ToJson(ds);
 	}
 
-		///#endregion 关联单据.
+	/**
+	 * 获得打印列表
+	 * @return
+	 */
+	public String Printer_Init() throws Exception {
+		//1. 获得打印记录.
+		FrmPrintDBs dbs = new FrmPrintDBs();
+		dbs.Retrieve("FrmID", this.getFrmID(),"WorkID",this.getWorkID());
+		//2. 获得打印模版.
+		FrmPrintTemplates templates = new FrmPrintTemplates();
+		try
+		{
+			templates.Retrieve("FrmID", this.getFrmID(), "IsEnable", 1);
+		}catch(Exception e)
+		{
+			templates.getNewEntity().CheckPhysicsTable();
+			templates.Retrieve("FrmID", this.getFrmID(), "IsEnable", 1);
+		}
+
+		FrmPrintDB db = null;
+		//3. 组织数据.
+		for(FrmPrintTemplate template : templates.ToJavaList())
+		{
+			Entity en = dbs.GetEntityByKey("FrmPrintTemplateID", template.getMyPK());
+			if(en == null)
+			{
+				db = new FrmPrintDB();
+				db.SetValByKey("FrmPrintTemplateID", template.getMyPK());
+				db.SetValByKey("FrmPrintTemplateName", template.getName());
+				db.SetValByKey("FrmID", template.getFrmID());
+				db.SetValByKey("WorkID", this.getWorkID());
+				dbs.AddEntity(db);
+			}
+
+		}
+		return bp.tools.Json.ToJson(dbs.ToDataTableField());
+	}
+
+	public String Printer_SelectOne() throws Exception {
+		String templateID = this.GetRequestVal("TemplateID");
+		String dbMyPK = this.GetRequestVal("DBMyPK");
+		FrmPrintTemplate template = new FrmPrintTemplate(templateID);
+
+		FrmPrintDB db = new FrmPrintDB();
+
+		if (DataType.IsNullOrEmpty(dbMyPK) == false)
+		{
+			db.setMyPK(dbMyPK);
+			db.Retrieve();
+
+			String fileName = DBAccess.GenerGUID() + "." + db.GetValByKey("FileExt");
+
+			//1. 生成文件下载.
+			String file = bp.difference.SystemConfig.getPathOfTemp() + "//" + fileName;
+			DBAccess.GetFileFromDB(file, "Sys_FrmPrintDB", "MyPK", db.getMyPK(), "DBFile");
+
+			//2. 记录下载日志.
+			bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(),"", this.getWorkIDStr(), "Printer", "打印:" + template.getName());
+			return "/DataUser/Temp/" + fileName;
+		}
+		db.SetValByKey("FrmID",this.getFrmID());
+		db.SetValByKey("WorkID", this.getWorkIDStr());
+		db.SetValByKey("RecNo", WebUser.getNo());
+		db.SetValByKey("RecName", WebUser.getName());
+		db.SetValByKey("RDT", DataType.getCurrentDateTime());
+		db.SetValByKey("FrmPrintTemplateID", template.getMyPK());
+		db.SetValByKey("FrmPrintTemplateName", template.getName());
+		db.SetValByKey("MyPK",DBAccess.GenerGUID());
+
+		if (template.getTemplateFileModel() == TemplateFileModel.RTF)
+		{
+			MapData mapdata = new MapData(this.getFrmID());
+
+			WF_WorkOpt wkOpt = new WF_WorkOpt();
+			String billUrl = "";
+			if(mapdata.getEntityType()== EntityType.FrmEntityNoName)
+				billUrl = wkOpt.PrintDoc_EntityNoNameDoneIt(this.getWorkIDStr(),this.getFrmID(),template);
+			else
+				billUrl = wkOpt.PrintDoc_FormDoneIt(null, this.getWorkID(), this.getFID(), this.getFrmID(), template);
+			billUrl = billUrl.replace("file@rtf@", "");
+			if (billUrl.endsWith(".doc"))
+				db.SetValByKey("FileExt", "doc");
+			if (billUrl.endsWith(".pdf"))
+				db.SetValByKey("FileExt", "pdf");
+			db.Insert();
+			DBAccess.SaveFileToDB(bp.difference.SystemConfig.getPathOfDataUser() + billUrl.replace("/DataUser",""), "Sys_FrmPrintDB", "MyPK", db.getMyPK(), "DBFile");
+			return billUrl;
+		}
+
+		//
+		if (template.getTemplateFileModel() == TemplateFileModel.VSTOForExcel)
+		{
+			String file = DBAccess.GenerGUID() + ".xlsx";
+			DBAccess.GetFileFromDB(bp.difference.SystemConfig.getPathOfTemp() + "//" + file, "Sys_FrmPrintTemplate", "MyPK", templateID, "DBFile");
+			//@zsy. 根据模版数据生成文件.
+
+
+			//保存文件到数据库.
+			db.SetValByKey("FileExt", "xlsx");
+			db.Insert();
+			DBAccess.SaveFileToDB(bp.difference.SystemConfig.getPathOfTemp() + "//" + file, "Sys_FrmPrintDB", "MyPK", db.getMyPK(), "DBFile");
+			return "/DataUser/Temp/" + file;
+		}
+
+		if (template.getTemplateFileModel() == TemplateFileModel.VSTOForWord)
+		{
+			String file = DBAccess.GenerGUID() + ".xlsx";
+			DBAccess.GetFileFromDB(bp.difference.SystemConfig.getPathOfTemp() + "//" + file, "Sys_FrmPrintTemplate", "MyPK", templateID, "DBFile");
+			//@zsy. 根据模版数据生成文件.
+
+			//保存文件到数据库.
+			db.SetValByKey("FileExt", "docx");
+			db.Insert();
+			DBAccess.SaveFileToDB(bp.difference.SystemConfig.getPathOfTemp() + "//" + file, "Sys_FrmPrintDB", "MyPK", db.getMyPK(), "DBFile");
+			return "/DataUser/Temp/" + file;
+		}
+
+		throw new Exception("err@没有判断的类型:" + template.getTemplateFileModel());
+	}
 }

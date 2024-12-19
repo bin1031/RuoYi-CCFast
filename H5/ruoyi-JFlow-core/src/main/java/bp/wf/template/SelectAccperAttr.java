@@ -14,7 +14,8 @@ public class SelectAccperAttr
 	 节点
 	*/
 	public static final String FK_Node = "FK_Node";
-	/** 
+	public static final String NodeName = "NodeName";
+	/**
 	 到人员
 	*/
 	public static final String FK_Emp = "FK_Emp";

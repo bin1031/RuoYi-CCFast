@@ -2,7 +2,9 @@ package bp.wf.httphandler;
 
 import bp.da.*;
 import bp.difference.handler.CommonFileUtils;
+import bp.pub.PubClass;
 import bp.wf.template.*;
+import bp.wf.template.Printer.FrmPrintTemplate;
 import bp.wf.template.frm.*;
 import bp.difference.*;
 import bp.*;
@@ -17,25 +19,17 @@ import java.io.FileInputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
 
-/** 
+/**
  页面功能实体
 */
 public class WF_Admin_FoolFormDesigner_PrintTemplate extends bp.difference.handler.DirectoryPageBase
 {
-	/** 
+	/**
 	 构造函数
 	*/
 	public WF_Admin_FoolFormDesigner_PrintTemplate()
 	{
 	}
-
-
-		///#region  单据模版维护
-	/** 
-	 @李国文.
-	 
-	 @return 
-	*/
 	public final String Bill_Save() throws Exception {
 		FrmPrintTemplate bt = new FrmPrintTemplate();
 		HttpServletRequest request = getRequest();
@@ -43,7 +37,7 @@ public class WF_Admin_FoolFormDesigner_PrintTemplate extends bp.difference.handl
 		MultipartHttpServletRequest mrequest = CommonFileUtils.getMultipartHttpServletRequest(request);
 		MultipartFile item = mrequest.getFile("file");
 		String fileName = item.getOriginalFilename();
-		String filepath = SystemConfig.getPathOfDataUser() + "CyclostyleFile/" + fileName;
+		String filepath = SystemConfig.getPathOfCyclostyleFile() + fileName;
 		filepath = filepath.replace("\\", "/");
 		File tempFile = new File(filepath);
 		MultipartFile multipartFile = mrequest.getFile("File");
@@ -82,38 +76,39 @@ public class WF_Admin_FoolFormDesigner_PrintTemplate extends bp.difference.handl
 
 		return "保存成功.";
 	}
-	private HttpServletResponse response;
-	public void setHttpServletResp(HttpServletResponse response) {
-
-		this.response = response;
+	public final String PrintTemplate_Save() throws Exception {
+		FrmPrintTemplate bt = new FrmPrintTemplate();
+		HttpServletRequest request = getRequest();
+		// 上传附件
+		MultipartHttpServletRequest mrequest = CommonFileUtils.getMultipartHttpServletRequest(request);
+		MultipartFile item = mrequest.getFile("file");
+		String fileName = item.getOriginalFilename();
+		String filepath = SystemConfig.getPathOfTemp() + fileName;
+		filepath = filepath.replace("\\", "/");
+		File tempFile = new File(filepath);
+		MultipartFile multipartFile = mrequest.getFile("File");
+		CommonFileUtils.upload(request,"file",tempFile);
+		bt.setMyPK(this.getMyPK());
+		bt.RetrieveFromDBSources();
+		bt.SaveFileToDB("DBFile", filepath); //把文件保存到数据库里.
+		tempFile.delete();
+		Cache.ClearCache(fileName);
+		Cache.ClearCache(fileName+ "Para");
+		//DBAccess.RunSQL("UPDATE Sys_FrmPrintDB SET Ver=(Select Max(Ver)+1 From Sys_FrmPrintDB Where FrmPrintTemplateID='"+bt.getMyPK()+"' AND FrmID = '"+bt.getFrmID()+"') Where FrmPrintTemplateID='"+bt.getMyPK()+"' AND FrmID = '"+bt.getFrmID()+"'");
+		return "保存成功.";
 	}
-	/** 
+	/**
 	 下载文件.
 	*/
-	public final void Bill_Download() throws Exception {
-		FrmPrintTemplate en = new FrmPrintTemplate(this.getNo());
-		String MyFilePath = en.getTempFilePath();
-		String fileName = MyFilePath.substring(MyFilePath.lastIndexOf("/") + 1);
-
-		// 设置响应头和客户端保存文件名
-		response.setCharacterEncoding("utf-8");
-		response.setContentType("multipart/form-data");
-		response.setHeader("Content-Disposition", "attachment;fileName=" + fileName);
-
-		InputStream inputStream = new FileInputStream(MyFilePath);
-
-		OutputStream os = response.getOutputStream();
-
-		long downloadedLength = 0l;
-		byte[] b = new byte[2048];
-		int length;
-		while ((length = inputStream.read(b)) > 0) {
-			os.write(b, 0, length);
-			downloadedLength += b.length;
-		}
-
-		os.close();
-		inputStream.close();
+	public final String PrintTemplate_Download() throws Exception {
+		FrmPrintTemplate en = new FrmPrintTemplate(this.getMyPK());
+		String subFix = ".rtf";
+		String fileModel = en.GetValStringByKey("FileModel");
+		if(fileModel.equals("VSTOExcel")) subFix=".xls";
+		if(fileModel.equals("VSTOWord")) subFix=".doc";
+		String filepath = SystemConfig.getPathOfTemp() + en.getName()+subFix;
+		DBAccess.GetFileFromDB(filepath,"Sys_FrmPrintTemplate","MyPK",this.getMyPK(),"DBFile");
+		return "/DataUser/Temp/"+ en.getName()+subFix;
 	}
 		///#endregion
 

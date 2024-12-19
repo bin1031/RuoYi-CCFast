@@ -19,15 +19,15 @@ import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import java.util.*;
 
-/** 
+/**
  用户自定义表
 */
 public class SFTable extends EntityNoName
 {
 
 		///#region 数据源属性.
-	/** 
-	 判断是否存在 @honyan. 
+	/**
+	 判断是否存在 @honyan.
 	*/
 	@Override
 	public boolean getIsExits() throws Exception {
@@ -40,60 +40,10 @@ public class SFTable extends EntityNoName
 		return super.getIsExits();
 	}
 
-	/** 
-	 获得webApi数据
-	 
-	 @param ht 参数
-	 @param requestMethod POST/GET
-	 @param sfDBSrcNo 数据源
-	 @param SelectStatement 执行部分
-	 @return 返回的数据
-	*/
-	public static String Data_WebApi(Hashtable ht, String requestMethod, String sfDBSrcNo, String SelectStatement) throws Exception {
-		//返回值
-		//用户输入的webAPI地址
-		String apiUrl = SelectStatement;
-		if (apiUrl.contains("@WebApiHost")) //可以替换配置文件中配置的webapi地址
-		{
-			apiUrl = apiUrl.replace("@WebApiHost", SystemConfig.getWebApiHost());
-		}
 
-		SFDBSrc mysrc = new SFDBSrc(sfDBSrcNo);
-
-
-			///#region  GET 解析路径变量 /{xxx}/{yyy} ? xxx=xxx
-		if (requestMethod.toUpperCase().equals("GET") == true)
-		{
-			if (apiUrl.contains("{") == true)
-			{
-				if (ht != null)
-				{
-					for (Object key : ht.keySet())
-					{
-						apiUrl = apiUrl.replace("{" + key + "}", ht.get(key).toString());
-					}
-				}
-				apiUrl = mysrc.getConnString() + apiUrl;
-			}
-			else
-			{
-				apiUrl = mysrc.getConnString() + apiUrl;
-			}
-			return bp.tools.HttpClientUtil.doGet(apiUrl);
-		}
-
-			///#endregion
-
-		if (apiUrl.startsWith("http") == false)
-		{
-			apiUrl = mysrc.getConnString() + apiUrl;
-		}
-
-		return bp.tools.HttpClientUtil.doPost(apiUrl);
-	}
-	/** 
+	/**
 	 判断json 是否符合要求
-	 
+
 	 @param jsonItem
 	 @param fieldNo
 	 @param fieldName
@@ -126,14 +76,14 @@ public class SFTable extends EntityNoName
 			}
 		}
 	}
-	/** 
+	/**
 	 过滤出新的json对象
-	 
+
 	 @param source
 	 @param fieldNo
 	 @param fieldName
 	 @param fieldParentNo
-	 @return 
+	 @return
 	*/
 	private JSONObject getJSONByTargetName(JSONObject source, String fieldNo, String fieldName, String fieldParentNo) throws Exception {
 		JSONObject nObj = new JSONObject();
@@ -156,7 +106,7 @@ public class SFTable extends EntityNoName
 		return nObj;
 	}
 
-	/** 
+	/**
 	 获得外部数据表
 	*/
 
@@ -179,7 +129,7 @@ public class SFTable extends EntityNoName
 
 
 			///#region  WebServices
-		// this.SrcType == BP.Sys.SrcType.WebServices，by liuxc 
+		// this.SrcType == BP.Sys.SrcType.WebServices，by liuxc
 		//暂只考虑No,Name结构的数据源，2015.10.04，added by liuxc
 		if (Objects.equals(this.getSrcType(), DictSrcType.WebServices))
 		{
@@ -218,6 +168,10 @@ public class SFTable extends EntityNoName
 					if (pa[1].contains("@WebUser.FK_Dept"))
 					{
 						pa[1] = pa[1].replace("@WebUser.FK_Dept", WebUser.getDeptNo());
+					}
+					if (pa[1].contains("@WebUser.DeptNo"))
+					{
+						pa[1] = pa[1].replace("@WebUser.DeptNo", WebUser.getDeptNo());
 					}
 				}
 				catch (java.lang.Exception e)
@@ -317,7 +271,7 @@ public class SFTable extends EntityNoName
 			///#region WebApi接口
 		if (Objects.equals(this.getSrcType(), DictSrcType.WebApi))
 		{
-			String postData = Data_WebApi(ht, this.GetValStringByKey("RequestMethod"), this.getSFDBSrcNo(), this.getSelectStatement());
+			String postData = bp.en.OverrideFile.Data_WebApi(ht, this.GetValStringByKey("RequestMethod"), this.getSFDBSrcNo(), this.getSelectStatement(), this.GetValStringByKey("PostDoc"), this.GetValStringByKey("Remark"));
 
 			// 需要替换的参数
 			String fieldNo = this.GetValStringByKey("FieldNo");
@@ -459,7 +413,24 @@ public class SFTable extends EntityNoName
 			runObj = bp.difference.Glo.DealExp(runObj, ht);
 			if (runObj.contains("@") == true)
 			{
-				throw new RuntimeException("@外键类型SQL错误," + runObj + "部分查询条件没有被替换.");
+				String remark=this.GetValStringByKey("Remark");
+				if(DataType.IsNullOrEmpty(remark)==false){
+					AtPara atpara = new AtPara(remark);
+					for(String key : atpara.getHisHT().keySet())
+					{
+						String alias = atpara.GetValStrByKey(key);
+						String[] strs = alias.split(",");
+						for(String str: strs)
+						{
+							if (DataType.IsNullOrEmpty(str) == true)
+								continue;
+							runObj = runObj.replace("@" + key, ht.get(key).toString());
+						}
+					}
+				}
+
+				if (runObj.contains("@") == true)
+					throw new RuntimeException("@外键类型SQL错误," + runObj + "部分查询条件没有被替换.");
 			}
 
 			DataTable dt = null;
@@ -511,11 +482,11 @@ public class SFTable extends EntityNoName
 			String sql = "";
 			if (this.getCodeStruct() == CodeStruct.NoName)
 			{
-				sql = "SELECT MyPK, BH AS No, Name FROM Sys_SFTableDtl WHERE FK_SFTable='" + this.getNo() + "'";
+				sql = "SELECT BH AS No, Name FROM Sys_SFTableDtl WHERE FK_SFTable='" + this.getNo() + "'";
 			}
 			else
 			{
-				sql = "SELECT MyPK, BH AS No, Name,ParentNo FROM Sys_SFTableDtl WHERE FK_SFTable='" + this.getNo() + "'";
+				sql = "SELECT BH AS No, Name,ParentNo FROM Sys_SFTableDtl WHERE FK_SFTable='" + this.getNo() + "'";
 			}
 			DataTable dt = src.RunSQLReturnTable(sql);
 
@@ -589,54 +560,82 @@ public class SFTable extends EntityNoName
 			///#endregion
 		throw new RuntimeException("err@没有判断的类型." + this.getSrcTable());
 	}
-	/** 
+	public String SaveData(String no, String name, String fk_SFTable) throws Exception {
+		return InsertData(no, name, fk_SFTable);
+	}
+	/**
 	 修改外键数据
-	 
-	 @return 
+
+	 @return
 	*/
-	public final void UpdateData(String No, String Name, String FK_SFTable) throws Exception {
+	public final void UpdateData(String no, String name, String FK_SFTable) throws Exception {
 		String sql = "";
 		if (Objects.equals(this.getSrcType(), DictSrcType.SysDict))
 		{
-			sql = "UPDATE Sys_SFTableDtl SET Name = '" + Name + "' WHERE MyPK='" + FK_SFTable + "_" + No + "'";
+			sql = "UPDATE Sys_SFTableDtl SET Name = '" + name + "' WHERE MyPK='" + FK_SFTable + "_" + no + "'";
 		}
 		else
 		{
-			sql = "UPDATE " + FK_SFTable + " SET Name = '" + Name + "' WHERE No = '" + No + "'";
+			sql = "UPDATE " + FK_SFTable + " SET Name = '" + name + "' WHERE No = '" + no + "'";
 		}
 		DBAccess.RunSQL(sql);
 	}
-	/** 
+	/**
 	 新增外键数据
-	 
-	 @return 
+
+	 @return
 	*/
-	public final void InsertData(String No, String Name, String FK_SFTable) throws Exception {
-		String sql = "";
+	public final String InsertData(String no, String name, String fk_SFTable) throws Exception {
+
 		if (Objects.equals(this.getSrcType(), bp.sys.DictSrcType.SysDict))
 		{
-			sql = "insert into  Sys_SFTableDtl(MyPK,FK_SFTable,BH,Name) values('" + FK_SFTable + "_" + No + "','" + FK_SFTable + "','" + No + "','" + Name + "')";
+			String mypk = fk_SFTable + "_" + no;
+			SFTableDtl dtl = new SFTableDtl();
+			dtl.setMyPK(mypk);
+			if (dtl.RetrieveFromDBSources() == 0)
+			{
+				dtl.setBH(no);
+				dtl.setName(name);
+				dtl.setFKSFTable(fk_SFTable);
+				dtl.Insert();//插入.
+			}
+			else
+			{
+				dtl.setBH(no);
+				dtl.setName(name);
+				dtl.setFKSFTable(fk_SFTable);
+				dtl.Update();//插入.
+			}
+			return "执行成功.";
+			//  sql = "insert into  Sys_SFTableDtl(MyPK,FK_SFTable,BH,Name) values('" + FK_SFTable + "_" + No + "','" + FK_SFTable + "','" + No + "','" + Name + "')";
 		}
 		else
 		{
-			sql = "insert into  " + FK_SFTable + "(No,Name) values('" + No + "','" + Name + "')";
+			String sql = "SELECT No,Name FROM " + fk_SFTable + " WHERE No='" + no + "'";
+			DataTable dt = DBAccess.RunSQLReturnTable(sql);
+			if (dt.Rows.size() == 0)
+				sql = "insert into  " + fk_SFTable + "(No,Name) values('" + this.getNo() + "','" + this.getName() + "')";
+			else
+				sql = "UPDATE " + fk_SFTable + " SET Name = '" + this.getName() + "' WHERE No = '" + this.getNo() + "'";
+			DBAccess.RunSQL(sql);
+			return "执行成功.";
+
 		}
-		DBAccess.RunSQL(sql);
 	}
 
-	/** 
+	/**
 	 修改了名字.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String GenerJson() throws Exception {
 		return bp.tools.Json.ToJson(this.GenerHisDataTable());
 	}
 
-	/** 
+	/**
 	 自动生成编号
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String GenerSFTableNewNo() throws Exception {
 		String table = this.getSrcTable();
@@ -665,11 +664,15 @@ public class SFTable extends EntityNoName
 							sql = "SELECT to_number( MAX(" + field + ") ,'99999999')+1   FROM Sys_SFTableDtl where FK_SFTable='" + table + "'";
 							break;
 						case Oracle:
+						case DM:
 						case KingBaseR3:
 						case KingBaseR6:
+						case GBASE8CByOracle:
 							sql = "SELECT MAX(" + field + ") +1 AS No FROM Sys_SFTableDtl where FK_SFTable='" + table + "'";
 							break;
 						case MySQL:
+						case GBASE8A:
+						case GBASE8CByMySQL:
 							sql = "SELECT CONVERT(MAX(CAST(" + field + " AS SIGNED INTEGER)),SIGNED) +1 AS No FROM Sys_SFTableDtl where FK_SFTable='" + table + "'";
 							break;
 						case Informix:
@@ -709,11 +712,15 @@ public class SFTable extends EntityNoName
 						sql = "SELECT to_number( MAX(" + field + ") ,'99999999')+1   FROM " + table;
 						break;
 					case Oracle:
+					case DM:
 					case KingBaseR3:
 					case KingBaseR6:
+					case GBASE8CByOracle:
 						sql = "SELECT MAX(" + field + ") +1 AS No FROM " + table;
 						break;
 					case MySQL:
+					case GBASE8CByMySQL:
+					case GBASE8A:
 						sql = "SELECT CONVERT(MAX(CAST(" + field + " AS SIGNED INTEGER)),SIGNED) +1 AS No FROM " + table;
 						break;
 					case Informix:
@@ -742,9 +749,9 @@ public class SFTable extends EntityNoName
 			return "";
 		}
 	}
-	/** 
+	/**
 	 实例化 WebServices
-	 
+
 	 @param url WebServices地址
 	 @param methodname 调用的方法
 	 @param args 把webservices里需要的参数按顺序放到这个object[]里
@@ -756,7 +763,7 @@ public class SFTable extends EntityNoName
 
 
 		///#region 链接到其他系统获取数据的属性
-	/** 
+	/**
 	 组织编号
 	*/
 	public final String getOrgNo()  {
@@ -765,7 +772,7 @@ public class SFTable extends EntityNoName
 	public final void setOrgNo(String value){
 		this.SetValByKey(SFTableAttr.OrgNo, value);
 	}
-	/** 
+	/**
 	 数据源
 	*/
 	public final String getSFDBSrcNo()  {
@@ -777,7 +784,7 @@ public class SFTable extends EntityNoName
 	public final String getSFDBSrcT()  {
 		return this.GetValRefTextByKey(SFTableAttr.FK_SFDBSrc);
 	}
-	/** 
+	/**
 	 数据缓存时间
 	*/
 	public final String getRootVal()  {
@@ -786,7 +793,7 @@ public class SFTable extends EntityNoName
 	public final void setRootVal(String value){
 		this.SetValByKey(SFTableAttr.RootVal, value);
 	}
-	/** 
+	/**
 	 同步间隔
 	*/
 	public final int getCacheMinute()  {
@@ -796,7 +803,7 @@ public class SFTable extends EntityNoName
 		this.SetValByKey(SFTableAttr.CacheMinute, value);
 	}
 
-	/** 
+	/**
 	 物理表名称
 	*/
 	public final String getSrcTable() throws Exception {
@@ -810,7 +817,7 @@ public class SFTable extends EntityNoName
 	public final void setSrcTable(String value){
 		this.SetValByKey(SFTableAttr.SrcTable, value);
 	}
-	/** 
+	/**
 	 值/主键字段名
 	*/
 	public final String getColumnValue()  {
@@ -819,7 +826,7 @@ public class SFTable extends EntityNoName
 	public final void setColumnValue(String value){
 		this.SetValByKey(SFTableAttr.ColumnValue, value);
 	}
-	/** 
+	/**
 	 显示字段/显示字段名
 	*/
 	public final String getColumnText()  {
@@ -828,7 +835,7 @@ public class SFTable extends EntityNoName
 	public final void setColumnText(String value){
 		this.SetValByKey(SFTableAttr.ColumnText, value);
 	}
-	/** 
+	/**
 	 父结点字段名
 	*/
 	public final String getParentValue()  {
@@ -837,7 +844,7 @@ public class SFTable extends EntityNoName
 	public final void setParentValue(String value){
 		this.SetValByKey(SFTableAttr.ParentValue, value);
 	}
-	/** 
+	/**
 	 查询语句
 	*/
 	public final String getSelectStatement()  {
@@ -846,7 +853,7 @@ public class SFTable extends EntityNoName
 	public final void setSelectStatement(String value){
 		this.SetValByKey(SFTableAttr.SelectStatement, value);
 	}
-	/** 
+	/**
 	 加入日期
 	*/
 	public final String getRDT()  {
@@ -860,7 +867,7 @@ public class SFTable extends EntityNoName
 
 
 		///#region 属性
-	/** 
+	/**
 	 是否是类
 	*/
 	public final boolean getItIsClass() throws Exception {
@@ -873,7 +880,7 @@ public class SFTable extends EntityNoName
 			return false;
 		}
 	}
-	/** 
+	/**
 	 是否是树形实体?
 	*/
 	public final boolean getItIsTree() throws Exception {
@@ -883,7 +890,7 @@ public class SFTable extends EntityNoName
 		}
 		return true;
 	}
-	/** 
+	/**
 	 数据源类型
 	*/
 	public final String getSrcType() throws Exception {
@@ -904,7 +911,7 @@ public class SFTable extends EntityNoName
 	public final void setSrcType(String value){
 		this.SetValByKey(SFTableAttr.DictSrcType, value);
 	}
-	/** 
+	/**
 	 数据源类型名称
 	*/
 	public final String getSrcTypeText() throws Exception {
@@ -929,7 +936,7 @@ public class SFTable extends EntityNoName
 				return "";
 		}
 	}
-	/** 
+	/**
 	 字典表类型
 	 <p>0：NoName类型</p>
 	 <p>1：NoNameTree类型</p>
@@ -941,7 +948,7 @@ public class SFTable extends EntityNoName
 	public final void setCodeStruct(CodeStruct value){
 		this.SetValByKey(SFTableAttr.CodeStruct, value.getValue());
 	}
-	/** 
+	/**
 	编号生成规则
 	*/
 	public final NoGenerModel getNoGenerModel() {
@@ -950,13 +957,13 @@ public class SFTable extends EntityNoName
 	public final void setNoGenerModel(NoGenerModel value){
 		this.SetValByKey(SFTableAttr.NoGenerModel, value.getValue());
 	}
-	/** 
+	/**
 	 编码类型
 	*/
 	public final String getCodeStructT()  {
 		return this.GetValRefTextByKey(SFTableAttr.CodeStruct);
 	}
-	/** 
+	/**
 	 值
 	*/
 	public final String getFKVal()  {
@@ -965,7 +972,7 @@ public class SFTable extends EntityNoName
 	public final void setFKVal(String value){
 		this.SetValByKey(SFTableAttr.FK_Val, value);
 	}
-	/** 
+	/**
 	 描述
 	*/
 	public final String getTableDesc()  {
@@ -974,7 +981,7 @@ public class SFTable extends EntityNoName
 	public final void setTableDesc(String value){
 		this.SetValByKey(SFTableAttr.TableDesc, value);
 	}
-	/** 
+	/**
 	 默认值
 	*/
 	public final String getDefVal()  {
@@ -1005,10 +1012,10 @@ public class SFTable extends EntityNoName
 	{
 		UAC uac = new UAC();
 		//   uac.OpenForSysAdmin();
-		uac.Readonly(); //@hongyan.
+		uac.Readonly();
 		return uac;
 	}
-	/** 
+	/**
 	 用户自定义表
 	*/
 	public SFTable()
@@ -1049,7 +1056,7 @@ public class SFTable extends EntityNoName
 			}
 		}
 	}
-	/** 
+	/**
 	 EnMap
 	*/
 	@Override
@@ -1067,7 +1074,7 @@ public class SFTable extends EntityNoName
 		map.AddDDLStringEnum(SFTableAttr.DictSrcType, "BPClass", "数据表类型", SFTableAttr.DictSrcType, false);
 		//map.AddDDLSysEnum(SFTableAttr.DictSrcType, 0, "数据表类型", true, false, SFTableAttr.DictSrcType);
 
-		map.AddDDLSysEnum(SFTableAttr.CodeStruct, 0, "字典表类型", true, false, SFTableAttr.CodeStruct);
+		map.AddDDLSysEnum(SFTableAttr.CodeStruct, 0, "字典表类型", true, false, SFTableAttr.CodeStruct, "@0=编号名称类型@1=树结构类型");
 		map.AddTBString(SFTableAttr.RootVal, null, "根节点值", false, false, 0, 200, 20);
 
 		map.AddTBString(SFTableAttr.FK_Val, null, "默认创建的字段名", true, false, 0, 200, 20);
@@ -1083,6 +1090,8 @@ public class SFTable extends EntityNoName
 		map.AddTBString(SFTableAttr.ParentValue, null, "父级值(父级列)", false, false, 0, 200, 20);
 		map.AddTBString(SFTableAttr.SelectStatement, null, "查询语句", true, false, 0, 1000, 600, true);
 
+		map.AddTBString("PostDoc", null, "Post内容", true, false, 0, 1000, 600, true);
+		map.AddTBString("Remark", null, "参数别名", true, false, 0, 1000, 600, true);
 		map.AddTBString("RequestMethod", "Get", "RequestMethod", true, false, 0, 100, 600, true);
 		map.AddTBString("FieldNo", "", "FieldNo", true, false, 0, 200, 600, true);
 		map.AddTBString("FieldName", "", "FieldName", true, false, 0, 200, 600, true);
@@ -1090,7 +1099,7 @@ public class SFTable extends EntityNoName
 		map.AddTBString("JsonNode", "", "根节点", true, false, 0, 200, 600, true);
 
 		//是否有参数
-		map.AddTBInt("IsPara", 0, "IsPara", false, false);
+		//map.AddTBInt("IsPara", 0, "IsPara", false, false);
 		map.AddTBDateTime(SFTableAttr.RDT, null, "加入日期", false, false);
 		map.AddTBString(SFTableAttr.OrgNo, null, "组织编号", false, false, 0, 100, 20);
 		map.AddTBString(SFTableAttr.AtPara, null, "AtPara", false, false, 0, 50, 20);
@@ -1166,28 +1175,28 @@ public class SFTable extends EntityNoName
 		}
 		return SystemConfig.getHostURLOfBS() + projectName + "/WF/Admin/FoolFormDesigner/SFTable/Default.htm?DoType=New&FromApp=SL&s=0.3256071044807922";
 	}
-	/** 
+	/**
 	 数据源管理
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoMangDBSrc()
 	{
 		return "../../Comm/Sys/SFDBSrcNewGuide.htm";
 	}
-	/** 
+	/**
 	 创建表向导
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoGuide()
 	{
 		return "../../Admin/FoolFormDesigner/CreateSFGuide.htm";
 	}
-	/** 
+	/**
 	 编辑数据
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoEdit() throws Exception {
 		if (this.getItIsClass())
@@ -1213,10 +1222,10 @@ public class SFTable extends EntityNoName
 
 
 		///#region 重写方法.
-	/** 
+	/**
 	 检查是否有依赖的引用？
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String IsCanDelete() throws Exception {
 		MapAttrs mattrs = new MapAttrs();
@@ -1373,11 +1382,11 @@ public class SFTable extends EntityNoName
 		DataTable dt = this.GenerHisDataTable(ht);
 		return bp.tools.Json.ToJson(dt);
 	}
-	/** 
+	/**
 	 根据参数获得json.
-	 
+
 	 @param paras
-	 @return 
+	 @return
 	*/
 	public final String GenerJsonByPara(String paras) throws Exception {
 		int isPara = this.GetValIntByKey("IsPara");
@@ -1409,19 +1418,126 @@ public class SFTable extends EntityNoName
 			return ex.getMessage();
 		}
 	}
-	/** 
+
+	public String TS_YuanShi_Data_WebApi_Test() throws Exception {
+		SFDBSrc mysrc = new SFDBSrc(this.getSFDBSrcNo());
+		String tsUrl = this.GetParaString("Test1");
+		//string apiUrl = this.SelectStatement;
+		String requestMethod = this.GetValStringByKey("RequestMethod");
+		if (requestMethod.toUpperCase().equals("GET") == true)
+		{
+			tsUrl = mysrc.getConnString() + tsUrl;
+			return bp.tools.HttpClientUtil.doGet(tsUrl);
+		}
+		if (tsUrl.startsWith("http") == false)
+			tsUrl = mysrc.getConnString() + tsUrl;
+		String paramData = this.GetParaString("Test2");
+		if (DataType.IsNullOrEmpty(paramData))
+			paramData = "";
+		paramData = paramData.replace("~~", "\"");
+		paramData = paramData.replace("~", "\"");
+		return bp.tools.HttpClientUtil.doPostJson(tsUrl, paramData);
+
+	}
+	public String TS_YuanShi_Data_WebApi_CodeStruct_Test() throws Exception {
+		String fieldNo = this.GetValStringByKey("FieldNo");
+		if (DataType.IsNullOrEmpty(fieldNo))
+			fieldNo = "No";
+
+		String fieldName = this.GetValStringByKey("FieldName");
+		if (DataType.IsNullOrEmpty(fieldName))
+			fieldName = "Name";
+
+		String fieldParentNo = this.GetValStringByKey("FieldParentNo");
+		if (DataType.IsNullOrEmpty(fieldParentNo))
+			fieldParentNo = "ParentNo";
+
+		// 根节点
+		String jsonNode = this.GetValStringByKey("JsonNode");
+		String postData = this.TS_YuanShi_Data_WebApi_Test();
+		// 根节点
+		ObjectMapper objectMapper = new ObjectMapper();
+		JsonNode jToken = objectMapper.readTree(postData);
+
+		//JToken jToken = JToken.Parse(postData);
+		// 如果是JSON数组
+		if (jToken.getNodeType() == JsonNodeType.ARRAY)
+		{
+			// 新的对象，用来删除原对象无用字段
+			JSONArray newJsonArr = new JSONArray();
+			JSONArray arr = JSONArray.fromObject(postData);
+			if (!arr.isEmpty())
+			{
+				JSONObject firstItem = arr.getJSONObject(0);
+				checkJsonField(firstItem, fieldNo, fieldName, fieldParentNo);
+			}
+			for (int i = 0; i < arr.size(); i++){
+				// 获取当前元素
+				JSONObject obj = arr.getJSONObject(i);
+				newJsonArr.add(getJSONByTargetName(obj, fieldNo, fieldName, fieldParentNo));
+			}
+			return bp.tools.Json.ToJson(bp.tools.Json.ConvertToDataTable(newJsonArr));
+		}
+		// 如果是JSON对象
+		if (jToken.getNodeType() == JsonNodeType.OBJECT)
+		{
+			JSONObject jsonItem =JSONObject.fromObject(postData);
+			// 判断是不是有根节点
+			// 如果有
+			if (!DataType.IsNullOrEmpty(jsonNode) && jsonItem.containsKey(jsonNode))
+			{
+				// 新的对象，用来删除原对象无用字段
+				JSONArray newJsonArr = new JSONArray();
+				ObjectMapper objectMapper1= new ObjectMapper();
+				JsonNode jToken1 = objectMapper.readTree(jsonItem.getString(jsonNode));
+				// 判断当前是不是数组或者
+				if (jToken1.getNodeType() == JsonNodeType.ARRAY)
+				{
+					JSONArray arr = JSONArray.fromObject(jsonItem.getString(jsonNode));
+					if (!arr.isEmpty())
+					{
+						JSONObject firstItem = arr.getJSONObject(0);
+						checkJsonField(firstItem, fieldNo, fieldName, fieldParentNo);
+					}
+
+					for (int i = 0; i < arr.size(); i++){
+						JSONObject obj = arr.getJSONObject(i);
+						newJsonArr.add(getJSONByTargetName(obj, fieldNo, fieldName, fieldParentNo));
+					}
+					return bp.tools.Json.ToJson(bp.tools.Json.ToDataTable(newJsonArr.toString()));
+				}
+				if (jToken1.getNodeType() == JsonNodeType.OBJECT)
+				{
+					JSONObject targetObj = JSONObject.fromObject(jsonItem.getString(jsonNode));
+					checkJsonField(targetObj, fieldNo, fieldName, fieldParentNo);
+					JSONObject itemOfRootNode = getJSONByTargetName(targetObj, fieldNo, fieldName, fieldParentNo);
+					return bp.tools.Json.ToJson(bp.tools.Json.ToDataTable(itemOfRootNode.toString()));
+				}
+				throw new RuntimeException("指定的RootNode下不是JSON数组 或 JSON对象");
+
+			}
+			// 如果没有配置rootNode，检查他本身有没有所需属性
+			JSONObject currObj = JSONObject.fromObject(postData);
+			checkJsonField(currObj, fieldNo, fieldName, fieldParentNo);
+			JSONObject itemOfResponse = getJSONByTargetName(currObj, fieldNo, fieldName, fieldParentNo);
+			return bp.tools.Json.ToJson(bp.tools.Json.ToDataTable(itemOfResponse.toString()));
+		}
+
+		return "";
+	}
+	/**
 	 获得原始的数据
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String TS_YuanShi_Data_WebApi() throws Exception {
-		return Data_WebApi(null, this.GetValStringByKey("RequestMethod"), this.getSFDBSrcNo(), this.getSelectStatement());
+		return bp.en.OverrideFile.Data_WebApi(null, this.GetValStringByKey("RequestMethod"), this.getSFDBSrcNo(), this.getSelectStatement(), this.GetValStringByKey("PostDoc"), this.GetValStringByKey("Remark"));
 	}
-	/** 
+	/**
 	 获得原始的数据
-	 
+
 	 @param paras
-	 @return 
+	 @return
 	*/
 	public final String TS_YuanShi_Data_WebApi_Para(String paras) throws Exception {
 		//把参数转化为ht.
@@ -1429,7 +1545,7 @@ public class SFTable extends EntityNoName
 
 		//获取参数.
 		SFParas ens = new SFParas();
-		ens.Retrieve("RefPK", this.getNo());
+		ens.Retrieve("RefPKVal", this.getNo());
 		//遍历它.
 		for (SFPara item : ens.ToJavaList())
 		{
@@ -1456,19 +1572,19 @@ public class SFTable extends EntityNoName
 			}
 			ht.put(item.getParaKey(), key);
 		}
-		return Data_WebApi(ht, this.GetValStringByKey("RequestMethod"), this.getSFDBSrcNo(), this.getSelectStatement());
+		return bp.en.OverrideFile.Data_WebApi(ht, this.GetValStringByKey("RequestMethod"), this.getSFDBSrcNo(), this.getSelectStatement(), this.GetValStringByKey("PostDoc"), this.GetValStringByKey("Remark"));
 	}
-	/** 
+	/**
 	 返回json.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String GenerDataOfJson() throws Exception {
 		DataTable dt = this.GenerHisDataTable();
 		String json = bp.tools.Json.ToJson(dt);
 		return json;
 	}
-	/** 
+	/**
 	 初始化数据.
 	*/
 	public final void InitDataTable() throws Exception {
@@ -1508,11 +1624,11 @@ public class SFTable extends EntityNoName
 
 		///#endregion 执行方法.
 
-	/** 
+	/**
 	 获得数据
-	 
+
 	 @param paras @Key=xxx@xxx=xxx
-	 @return 
+	 @return
 	*/
 	public final String Vue3_GenerJsonByParas(String paras) throws Exception {
 		//获取参数,.

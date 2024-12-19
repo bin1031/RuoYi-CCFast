@@ -65,7 +65,11 @@ public class CondAttr
 	 对方向条件有效
 	*/
 	public static final String ToNodeID = "ToNodeID";
-	/** 
+	/**
+	 * 到节点名称
+	 */
+	public static final String ToNodeName = "ToNodeName";
+	/**
 	 备注
 	*/
 	public static final String Note = "Note";
@@ -79,6 +83,10 @@ public class CondAttr
 	public static final String FK_DBSrc = "FK_DBSrc";
 	public static final String Tag1 = "Tag1";
 	public static final String JSFX = "JSFX";
+	public static final String FrmID="FrmID";
+	public static final String FrmName="FrmName";
+
+
 
 		///#endregion 属性.
 

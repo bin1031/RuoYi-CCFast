@@ -5,7 +5,7 @@ import bp.port.*;
 import bp.en.*;
 import bp.en.Map;
 
-/** 
+/**
  流程监控
 */
 public class Monitor extends Entity
@@ -13,13 +13,13 @@ public class Monitor extends Entity
 
 		///#region 基本属性
 	@Override
-	public UAC getHisUAC() 
+	public UAC getHisUAC()
 	{
 		UAC uac = new UAC();
 		uac.Readonly();
 		return uac;
 	}
-	/** 
+	/**
 	 主键
 	*/
 	@Override
@@ -27,7 +27,7 @@ public class Monitor extends Entity
 	{
 		return MonitorAttr.WorkID;
 	}
-	/** 
+	/**
 	 工作流程编号
 	*/
 	public final String getFK_Flow()  throws Exception
@@ -38,7 +38,7 @@ public class Monitor extends Entity
 	{
 		SetValByKey(MonitorAttr.FK_Flow, value);
 	}
-	/** 
+	/**
 	 BillNo
 	*/
 	public final String getBillNo()  throws Exception
@@ -49,7 +49,7 @@ public class Monitor extends Entity
 	{
 		SetValByKey(MonitorAttr.BillNo, value);
 	}
-	/** 
+	/**
 	 流程名称
 	*/
 	public final String getFlowName()  throws Exception
@@ -60,7 +60,7 @@ public class Monitor extends Entity
 	{
 		SetValByKey(MonitorAttr.FlowName, value);
 	}
-	/** 
+	/**
 	 优先级
 	*/
 	public final int getPRI()  throws Exception
@@ -71,7 +71,7 @@ public class Monitor extends Entity
 	{
 		SetValByKey(MonitorAttr.PRI, value);
 	}
-	/** 
+	/**
 	 待办人员数量
 	*/
 	public final int getTodoEmpsNum()  throws Exception
@@ -82,7 +82,7 @@ public class Monitor extends Entity
 	{
 		SetValByKey(MonitorAttr.TodoEmpsNum, value);
 	}
-	/** 
+	/**
 	 待办人员列表
 	*/
 	public final String getTodoEmps()  throws Exception
@@ -93,7 +93,7 @@ public class Monitor extends Entity
 	{
 		SetValByKey(MonitorAttr.TodoEmps, value);
 	}
-	/** 
+	/**
 	 参与人
 	*/
 	public final String getEmps()  throws Exception
@@ -104,7 +104,7 @@ public class Monitor extends Entity
 	{
 		SetValByKey(MonitorAttr.Emps, value);
 	}
-	/** 
+	/**
 	 状态
 	*/
 	public final TaskSta getTaskSta()throws Exception
@@ -115,7 +115,7 @@ public class Monitor extends Entity
 	{
 		SetValByKey(MonitorAttr.TaskSta, value.getValue());
 	}
-	/** 
+	/**
 	 类别编号
 	*/
 	public final String getFK_Emp()  throws Exception
@@ -126,7 +126,7 @@ public class Monitor extends Entity
 	{
 		SetValByKey(MonitorAttr.FK_Emp, value);
 	}
-	/** 
+	/**
 	 部门编号
 	*/
 	public final String getFK_Dept()  throws Exception
@@ -137,7 +137,7 @@ public class Monitor extends Entity
 	{
 		SetValByKey(MonitorAttr.FK_Dept, value);
 	}
-	/** 
+	/**
 	 标题
 	*/
 	public final String getTitle()  throws Exception
@@ -148,7 +148,7 @@ public class Monitor extends Entity
 	{
 		SetValByKey(MonitorAttr.Title, value);
 	}
-	/** 
+	/**
 	 客户编号
 	*/
 	public final String getGuestNo()  throws Exception
@@ -159,7 +159,7 @@ public class Monitor extends Entity
 	{
 		SetValByKey(MonitorAttr.GuestNo, value);
 	}
-	/** 
+	/**
 	 客户名称
 	*/
 	public final String getGuestName()  throws Exception
@@ -170,7 +170,7 @@ public class Monitor extends Entity
 	{
 		SetValByKey(MonitorAttr.GuestName, value);
 	}
-	/** 
+	/**
 	 产生时间
 	*/
 	public final String getRDT()  throws Exception
@@ -181,7 +181,7 @@ public class Monitor extends Entity
 	{
 		SetValByKey(MonitorAttr.RDT, value);
 	}
-	/** 
+	/**
 	 节点应完成时间
 	*/
 	public final String getSDTOfNode()  throws Exception
@@ -192,7 +192,7 @@ public class Monitor extends Entity
 	{
 		SetValByKey(MonitorAttr.SDTOfNode, value);
 	}
-	/** 
+	/**
 	 流程应完成时间
 	*/
 	public final String getSDTOfFlow()  throws Exception
@@ -203,7 +203,7 @@ public class Monitor extends Entity
 	{
 		SetValByKey(MonitorAttr.SDTOfFlow, value);
 	}
-	/** 
+	/**
 	 流程ID
 	*/
 	public final long getWorkID()  throws Exception
@@ -214,7 +214,7 @@ public class Monitor extends Entity
 	{
 		SetValByKey(MonitorAttr.WorkID, value);
 	}
-	/** 
+	/**
 	 主线程ID
 	*/
 	public final long getFID()  throws Exception
@@ -225,7 +225,7 @@ public class Monitor extends Entity
 	{
 		SetValByKey(MonitorAttr.FID, value);
 	}
-	/** 
+	/**
 	 父节点流程编号.
 	*/
 	public final long getPWorkID()  throws Exception
@@ -236,7 +236,7 @@ public class Monitor extends Entity
 	{
 		SetValByKey(MonitorAttr.PWorkID, value);
 	}
-	/** 
+	/**
 	 父流程调用的节点
 	*/
 	public final int getPNodeID()  throws Exception
@@ -247,7 +247,7 @@ public class Monitor extends Entity
 	{
 		SetValByKey(MonitorAttr.PNodeID, value);
 	}
-	/** 
+	/**
 	 PFlowNo
 	*/
 	public final String getPFlowNo()  throws Exception
@@ -258,7 +258,7 @@ public class Monitor extends Entity
 	{
 		SetValByKey(MonitorAttr.PFlowNo, value);
 	}
-	/** 
+	/**
 	 吊起子流程的人员
 	*/
 	public final String getPEmp()  throws Exception
@@ -269,7 +269,7 @@ public class Monitor extends Entity
 	{
 		SetValByKey(MonitorAttr.PEmp, value);
 	}
-	/** 
+	/**
 	 发起人
 	*/
 	public final String getStarter()  throws Exception
@@ -280,7 +280,7 @@ public class Monitor extends Entity
 	{
 		SetValByKey(MonitorAttr.Starter, value);
 	}
-	/** 
+	/**
 	 发起人名称
 	*/
 	public final String getStarterName()  throws Exception
@@ -290,7 +290,7 @@ public class Monitor extends Entity
 	public final void setStarterName(String value){
 		this.SetValByKey(MonitorAttr.StarterName, value);
 	}
-	/** 
+	/**
 	 发起人部门名称
 	*/
 	public final String getDeptName()  throws Exception
@@ -300,7 +300,7 @@ public class Monitor extends Entity
 	public final void setDeptName(String value){
 		this.SetValByKey(MonitorAttr.DeptName, value);
 	}
-	/** 
+	/**
 	 当前节点名称
 	*/
 	public final String getNodeName()  throws Exception
@@ -310,7 +310,7 @@ public class Monitor extends Entity
 	public final void setNodeName(String value){
 		this.SetValByKey(MonitorAttr.NodeName, value);
 	}
-	/** 
+	/**
 	 当前工作到的节点
 	*/
 	public final int getFK_Node()  throws Exception
@@ -321,7 +321,7 @@ public class Monitor extends Entity
 	{
 		SetValByKey(MonitorAttr.FK_Node, value);
 	}
-	/** 
+	/**
 	 工作流程状态
 	*/
 	public final WFState getWFState()throws Exception
@@ -329,7 +329,7 @@ public class Monitor extends Entity
 		return WFState.forValue(this.GetValIntByKey(MonitorAttr.WFState));
 	}
 	public final void setWFState(WFState value) throws Exception {
-		if (value == WFState.Complete)
+		if (value == WFState.CompleteEnd  || value == WFState.CompleteByNode)
 		{
 			SetValByKey(MonitorAttr.WFSta, WFSta.Complete.getValue());
 		}
@@ -344,7 +344,7 @@ public class Monitor extends Entity
 
 		SetValByKey(MonitorAttr.WFState, value.getValue());
 	}
-	/** 
+	/**
 	 状态(简单)
 	*/
 	public final WFSta getWFSta()throws Exception
@@ -360,7 +360,7 @@ public class Monitor extends Entity
 		WFState ws = this.getWFState();
 		switch (ws)
 		{
-			case Complete:
+			case CompleteEnd:
 				return "已完成";
 			case Runing:
 				return "在运行";
@@ -371,7 +371,7 @@ public class Monitor extends Entity
 				return "未判断";
 		}
 	}
-	/** 
+	/**
 	 GUID
 	*/
 	public final String getGUID()  throws Exception
@@ -392,7 +392,7 @@ public class Monitor extends Entity
 
 
 		///#region 构造函数
-	/** 
+	/**
 	 工作实例
 	*/
 	public Monitor()
@@ -406,13 +406,13 @@ public class Monitor extends Entity
 			throw new RuntimeException("工作 WF_GenerWorkFlow [" + workId + "]不存在。");
 		}
 	}
-	/** 
+	/**
 	 执行修复
 	*/
 	public final void DoRepair()throws Exception
 	{
 	}
-	/** 
+	/**
 	 重写基类方法
 	*/
 	@Override
@@ -441,7 +441,7 @@ public class Monitor extends Entity
 
 		map.AddTBInt(MonitorAttr.FK_Node, 0, "FK_Node", false, false);
 
-			//map.AddTBString(MonitorAttr.WorkerDept, null, "工作人员部门编号", 
+			//map.AddTBString(MonitorAttr.WorkerDept, null, "工作人员部门编号",
 			//    false, false, 0, 30, 10);
 
 			//查询条件.
@@ -496,12 +496,12 @@ public class Monitor extends Entity
 	{
 		return "../../WFRpt.htm?WorkID=" + this.getWorkID() + "&FID=" + this.getFID() + "&FK_Flow=" + this.getFK_Flow();
 	}
-	/** 
+	/**
 	 执行移交
-	 
+
 	 param ToEmp
 	 param Note
-	 @return 
+	 @return
 	*/
 	public final String DoShift(String ToEmp, String Note) throws Exception {
 		if (Dev2Interface.Flow_IsCanViewTruck(this.getFK_Flow(), this.getWorkID()) == false)
@@ -519,10 +519,10 @@ public class Monitor extends Entity
 			return "移交失败@" + ex.getMessage();
 		}
 	}
-	/** 
+	/**
 	 执行删除
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoDelete()throws Exception
 	{
@@ -542,9 +542,9 @@ public class Monitor extends Entity
 		}
 	}
 
-	/** 
+	/**
 	 回滚
-	 
+
 	 param nodeid 节点ID
 	 param note 回滚原因
 	 @return 回滚的结果

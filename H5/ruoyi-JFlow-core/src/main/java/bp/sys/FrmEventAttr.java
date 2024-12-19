@@ -88,6 +88,10 @@ public class FrmEventAttr
 	 DLL中所选的类名
 	*/
 	public static final String MonthedClass = "MonthedClass";
+	/// <summary>
+	/// nodeID
+	/// </summary>
+	public static final String RefPKVal = "RefPKVal";
 	/** 
 	 DLL中所选类中的方法字符串
 	*/

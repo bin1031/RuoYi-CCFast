@@ -3,6 +3,7 @@ package bp.difference;
 import java.util.Enumeration;
 import java.util.Properties;
 
+import bp.tools.AesEncodeUtil;
 import org.springframework.beans.factory.config.ConfigurableListableBeanFactory;
 import org.springframework.beans.factory.config.PropertyPlaceholderConfigurer;
 
@@ -25,6 +26,8 @@ public class GvtvPropertyPlaceholderConfigurer extends PropertyPlaceholderConfig
 				}
 				props.setProperty(key, value);
 			}
+			value=AesEncodeUtil.decEnvValue(value.toString());
+			props.setProperty(key, value);
 			System.setProperty(key, value);
 		}
 

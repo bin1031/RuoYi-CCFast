@@ -46,11 +46,11 @@ public class CCList extends EntityMyPK
 	/** 
 	 域
 	*/
-	public final String getDomain() {
-		return this.GetValStringByKey(CCListAttr.Domain);
+	public final String getDomainExt() {
+		return this.GetValStringByKey(CCListAttr.DomainExt);
 	}
-	public final void setDomain(String value)  {
-		this.SetValByKey(CCListAttr.Domain, value);
+	public final void setDomainExt(String value)  {
+		this.SetValByKey(CCListAttr.DomainExt, value);
 	}
 	/** 
 	 抄送给
@@ -277,8 +277,11 @@ public class CCList extends EntityMyPK
 		map.AddTBDateTime(CCListAttr.RDT, null, "抄送日期", true, false);
 
 		//add by zhoupeng  
-		map.AddTBString(CCListAttr.Domain, null, "Domain", true, true, 0, 50, 10, true);
+		map.AddTBString(CCListAttr.DomainExt, null, "DomainExt", true, true, 0, 50, 10, true);
 		map.AddTBString(CCListAttr.OrgNo, null, "OrgNo", true, true, 0, 50, 10, true);
+
+		map.AddTBInt(CCListAttr.NodeIDCC, 0, "抄送到节点ID", true, true); //工作节点.
+		map.AddTBString(CCListAttr.NodeIDCCName, null, "抄送到节点名称", true, true, 0, 50, 10, true);
 
 		this.set_enMap(map);
 		return this.get_enMap();

@@ -10,10 +10,14 @@ public enum FrmWorkShowModel
 	 表格
 	*/
 	Table,
-	/** 
+	/**
 	 自由显示
-	*/
-	Free;
+	 */
+	Free,
+	/**
+	 轨迹时间轴模式
+	 */
+	TrackTime;
 
 	public static final int SIZE = java.lang.Integer.SIZE;
 

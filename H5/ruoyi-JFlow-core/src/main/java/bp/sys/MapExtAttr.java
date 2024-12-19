@@ -103,4 +103,8 @@ public class MapExtAttr extends EntityNoNameAttr
 	 排序
 	*/
 	public static final String Idx = "Idx";
+	/**
+	 关了
+	 */
+	public static final String RefPKVal = "RefPKVal";
 }

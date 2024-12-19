@@ -12,15 +12,13 @@ import bp.difference.*;
 public class UserLog extends EntityMyPK
 {
 	@Override
-	public UAC getHisUAC()
-	{
+	public UAC getHisUAC() {
 		UAC uac = new UAC();
 		uac.Readonly();
 		return uac;
 	}
 
-
-		///#region 基本属性
+	///#region 基本属性
 	public final String getIP()  {
 		return this.GetValStringByKey(UserLogAttr.IP);
 	}
@@ -116,21 +114,16 @@ public class UserLog extends EntityMyPK
 		///#endregion
 
 	@Override
-	protected boolean beforeInsert() throws Exception
-	{
+	protected boolean beforeInsert() throws Exception {
 		this.setMyPK(DBAccess.GenerGUID());
 		this.setRDT(DataType.getCurrentDateTime());
-		if (SystemConfig.isBSsystem())
-		{
+		if (SystemConfig.isBSsystem()) {
 			this.setIP(bp.difference.Glo.getIP());
 		}
-
-		if (DataType.IsNullOrEmpty(this.getEmpNo()) == true)
-		{
+		if (DataType.IsNullOrEmpty(this.getEmpNo())) {
 			this.setEmpNo(bp.web.WebUser.getNo());
 			this.setEmpName(bp.web.WebUser.getName());
 		}
-
 		return super.beforeInsert();
 	}
 

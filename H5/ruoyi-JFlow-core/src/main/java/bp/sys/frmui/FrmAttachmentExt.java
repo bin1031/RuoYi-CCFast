@@ -10,12 +10,12 @@ import bp.tools.FtpUtil;
 
 import java.util.*;
 
-/** 
+/**
  附件
 */
 public class FrmAttachmentExt extends EntityMyPK
 {
-	/** 
+	/**
 	 访问权限.
 	*/
 	@Override
@@ -35,7 +35,7 @@ public class FrmAttachmentExt extends EntityMyPK
 
 
 		///#region 参数属性.
-	/** 
+	/**
 	 是否可见？
 	*/
 	public final boolean getItIsVisable() {
@@ -44,7 +44,7 @@ public class FrmAttachmentExt extends EntityMyPK
 	public final void setItIsVisable(boolean value)  {
 		this.SetPara(FrmAttachmentAttr.IsVisable, value);
 	}
-	/** 
+	/**
 	 附件类型
 	*/
 	public final int getFileType() {
@@ -53,7 +53,7 @@ public class FrmAttachmentExt extends EntityMyPK
 	public final void setFileType(int value)  {
 		this.SetPara(FrmAttachmentAttr.FileType, value);
 	}
-	/** 
+	/**
 	 使用上传附件的 - 控件类型
 	 0=批量.
 	 1=单个。
@@ -64,7 +64,7 @@ public class FrmAttachmentExt extends EntityMyPK
 	public final void setUploadCtrl(int value)  {
 		this.SetPara(FrmAttachmentAttr.UploadCtrl, value);
 	}
-	/** 
+	/**
 	 上传校验
 	 0=不校验.
 	 1=不能为空.
@@ -82,7 +82,7 @@ public class FrmAttachmentExt extends EntityMyPK
 
 
 		///#region 属性
-	/** 
+	/**
 	 节点编号
 	*/
 	public final int getNodeID()  {
@@ -91,7 +91,7 @@ public class FrmAttachmentExt extends EntityMyPK
 	public final void setNodeID(int value){
 		this.SetValByKey(FrmAttachmentAttr.FK_Node, value);
 	}
-	/** 
+	/**
 	 上传类型（单个的，多个，指定的）
 	*/
 	public final AttachmentUploadType getUploadType() {
@@ -100,7 +100,7 @@ public class FrmAttachmentExt extends EntityMyPK
 	public final void setUploadType(AttachmentUploadType value){
 		this.SetValByKey(FrmAttachmentAttr.UploadType, value.getValue());
 	}
-	/** 
+	/**
 	 类型名称
 	*/
 	public final String getUploadTypeT() throws Exception {
@@ -118,7 +118,7 @@ public class FrmAttachmentExt extends EntityMyPK
 		}
 		return "XXXXX";
 	}
-	/** 
+	/**
 	 是否可以上传
 	*/
 	public final boolean getItIsUpload()  {
@@ -127,7 +127,7 @@ public class FrmAttachmentExt extends EntityMyPK
 	public final void setItIsUpload(boolean value){
 		this.SetValByKey(FrmAttachmentAttr.IsUpload, value);
 	}
-	/** 
+	/**
 	 是否可以下载
 	*/
 	public final boolean getItIsDownload()  {
@@ -136,7 +136,7 @@ public class FrmAttachmentExt extends EntityMyPK
 	public final void setItIsDownload(boolean value){
 		this.SetValByKey(FrmAttachmentAttr.IsDownload, value);
 	}
-	/** 
+	/**
 	 附件删除方式
 	*/
 	public final AthDeleteWay getHisDeleteWay() {
@@ -147,7 +147,7 @@ public class FrmAttachmentExt extends EntityMyPK
 	}
 
 
-	/** 
+	/**
 	 自动控制大小
 	*/
 	public final boolean getItIsAutoSize()  {
@@ -156,7 +156,7 @@ public class FrmAttachmentExt extends EntityMyPK
 	public final void setItIsAutoSize(boolean value){
 		this.SetValByKey(FrmAttachmentAttr.IsAutoSize, value);
 	}
-	/** 
+	/**
 	 IsShowTitle
 	*/
 	public final boolean getItIsShowTitle()  {
@@ -165,7 +165,7 @@ public class FrmAttachmentExt extends EntityMyPK
 	public final void setItIsShowTitle(boolean value){
 		this.SetValByKey(FrmAttachmentAttr.IsShowTitle, value);
 	}
-	/** 
+	/**
 	 是否是节点表单.
 	*/
 	public final boolean getItIsNodeSheet() throws Exception {
@@ -175,7 +175,7 @@ public class FrmAttachmentExt extends EntityMyPK
 		}
 		return false;
 	}
-	/** 
+	/**
 	 备注列
 	*/
 	public final boolean getItIsNote()  {
@@ -184,7 +184,7 @@ public class FrmAttachmentExt extends EntityMyPK
 	public final void setItIsNote(boolean value){
 		this.SetValByKey(FrmAttachmentAttr.IsNote, value);
 	}
-	/** 
+	/**
 	 附件名称
 	*/
 	public final String getName() throws Exception {
@@ -198,7 +198,7 @@ public class FrmAttachmentExt extends EntityMyPK
 	public final void setName(String value){
 		this.SetValByKey(FrmAttachmentAttr.Name, value);
 	}
-	/** 
+	/**
 	 类别
 	*/
 	public final String getSort()  {
@@ -207,7 +207,7 @@ public class FrmAttachmentExt extends EntityMyPK
 	public final void setSort(String value){
 		this.SetValByKey(FrmAttachmentAttr.Sort, value);
 	}
-	/** 
+	/**
 	 要求的格式
 	*/
 	public final String getExts()  {
@@ -217,7 +217,7 @@ public class FrmAttachmentExt extends EntityMyPK
 		this.SetValByKey(FrmAttachmentAttr.Exts, value);
 	}
 
-	/** 
+	/**
 	 附件标识
 	*/
 	public final String getNoOfObj()  {
@@ -225,7 +225,7 @@ public class FrmAttachmentExt extends EntityMyPK
 	}
 
 
-	/** 
+	/**
 	 H
 	*/
 	public final float getH()  {
@@ -234,7 +234,7 @@ public class FrmAttachmentExt extends EntityMyPK
 	public final void setH(float value){
 		this.SetValByKey(FrmAttachmentAttr.H, value);
 	}
-	/** 
+	/**
 	 数据控制方式
 	*/
 	public final AthCtrlWay getHisCtrlWay() {
@@ -243,7 +243,7 @@ public class FrmAttachmentExt extends EntityMyPK
 	public final void setHisCtrlWay(AthCtrlWay value){
 		this.SetValByKey(FrmAttachmentAttr.CtrlWay, value.getValue());
 	}
-	/** 
+	/**
 	 是否是合流汇总多附件？
 	*/
 	public final boolean getItIsHeLiuHuiZong()  {
@@ -252,7 +252,7 @@ public class FrmAttachmentExt extends EntityMyPK
 	public final void setItIsHeLiuHuiZong(boolean value){
 		this.SetValByKey(FrmAttachmentAttr.IsHeLiuHuiZong, value);
 	}
-	/** 
+	/**
 	 该附件是否汇总到合流节点上去？
 	*/
 	public final boolean getItIsToHeLiuHZ()  {
@@ -261,7 +261,7 @@ public class FrmAttachmentExt extends EntityMyPK
 	public final void setItIsToHeLiuHZ(boolean value){
 		this.SetValByKey(FrmAttachmentAttr.IsToHeLiuHZ, value);
 	}
-	/** 
+	/**
 	 文件展现方式
 	*/
 	public final FileShowWay getFileShowWay() {
@@ -270,7 +270,7 @@ public class FrmAttachmentExt extends EntityMyPK
 	public final void setFileShowWay(FileShowWay value)  {
 		this.SetPara(FrmAttachmentAttr.FileShowWay, value.getValue());
 	}
-	/** 
+	/**
 	 上传方式（对于父子流程有效）
 	*/
 	public final AthUploadWay getAthUploadWay() {
@@ -279,7 +279,7 @@ public class FrmAttachmentExt extends EntityMyPK
 	public final void setAthUploadWay(AthUploadWay value){
 		this.SetValByKey(FrmAttachmentAttr.AthUploadWay, value.getValue());
 	}
-	/** 
+	/**
 	 FK_MapData
 	*/
 	public final String getFrmID()  {
@@ -289,7 +289,7 @@ public class FrmAttachmentExt extends EntityMyPK
 		this.SetValByKey(FrmAttachmentAttr.FK_MapData, value);
 	}
 
-	/** 
+	/**
 	 是否要转换成html
 	*/
 	public final boolean getItIsTurn2Html()  {
@@ -300,7 +300,7 @@ public class FrmAttachmentExt extends EntityMyPK
 
 
 		///#region 快捷键
-	/** 
+	/**
 	 是否启用快捷键
 	*/
 	public final boolean getFastKeyIsEnable() {
@@ -309,7 +309,7 @@ public class FrmAttachmentExt extends EntityMyPK
 	public final void setFastKeyIsEnable(boolean value)  {
 		this.SetPara(FrmAttachmentAttr.FastKeyIsEnable, value);
 	}
-	/** 
+	/**
 	 启用规则
 	*/
 	public final String getFastKeyGenerRole() {
@@ -323,22 +323,22 @@ public class FrmAttachmentExt extends EntityMyPK
 
 
 		///#region 构造方法
-	/** 
+	/**
 	 附件
 	*/
 	public FrmAttachmentExt()
 	{
 	}
-	/** 
+	/**
 	 附件
-	 
+
 	 @param mypk 主键
 	*/
 	public FrmAttachmentExt(String mypk) throws Exception {
 		this.setMyPK(mypk);
 		this.Retrieve();
 	}
-	/** 
+	/**
 	 EnMap
 	*/
 	@Override
@@ -378,6 +378,8 @@ public class FrmAttachmentExt extends EntityMyPK
 
 
 		map.AddBoolean(FrmAttachmentAttr.IsIdx, false, "是否排序?", true, true);
+		map.AddTBString("OpenDesc", null, "上传说明", false, false, 0, 500, 20, true, null);
+
 
 
 		map.AddTBString(FrmAttachmentAttr.Sort, null, "类别", true, false, 0, 500, 20, true, null);
@@ -434,7 +436,7 @@ public class FrmAttachmentExt extends EntityMyPK
 
 			///#region 流程相关
 		map.AddGroupAttr("流程相关");
-		//map.AddDDLSysEnum(FrmAttachmentAttr.DtlOpenType, 0, "附件删除规则", true, true, FrmAttachmentAttr.DeleteWay, 
+		//map.AddDDLSysEnum(FrmAttachmentAttr.DtlOpenType, 0, "附件删除规则", true, true, FrmAttachmentAttr.DeleteWay,
 		//    "@0=不能删除@1=删除所有@2=只能删除自己上传的");
 		map.AddBoolean(FrmAttachmentAttr.IsToHeLiuHZ, true, "该附件是否要汇总到合流节点上去？(对子线程节点有效)", true, true, true);
 		map.AddBoolean(FrmAttachmentAttr.IsHeLiuHuiZong, true, "是否是合流节点的汇总附件组件？(对合流节点有效)", true, true, true);
@@ -521,11 +523,11 @@ public class FrmAttachmentExt extends EntityMyPK
 
 		///#endregion
 
-	/** 
+	/**
 	 重命名表单标记.
-	 
+
 	 @param fname
-	 @return 
+	 @return
 	*/
 	public final String ResetAthName(String fname) throws Exception {
 		//检查一下是否有重名的？
@@ -561,10 +563,10 @@ public class FrmAttachmentExt extends EntityMyPK
 	}
 
 
-	/** 
+	/**
 	 编辑分组属性
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoGroup() throws Exception {
 		GroupField gf = new GroupField();
@@ -582,10 +584,10 @@ public class FrmAttachmentExt extends EntityMyPK
 		return url;
 	}
 
-	/** 
+	/**
 	 测试连接
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoTestFTPHost() throws Exception {
 		FtpUtil ftpUtil;
@@ -598,18 +600,18 @@ public class FrmAttachmentExt extends EntityMyPK
 		}
 		return ftpUtil.openConnection();
 	}
-	/** 
+	/**
 	 固定模式类别设置
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoSettingSort() {
 		return "../../Admin/FoolFormDesigner/AttachmentSortSetting.htm?FK_MapData=" + this.getFrmID() + "&MyPK=" + this.getMyPK() + "&Ath=" + this.getNoOfObj();
 	}
-	/** 
+	/**
 	 执行高级设置.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoAdv() {
 		return "/WF/Admin/FoolFormDesigner/Attachment.aspx?FK_MapData=" + this.getFrmID() + "&MyPK=" + this.getMyPK() + "&Ath=" + this.getNoOfObj();
@@ -621,7 +623,7 @@ public class FrmAttachmentExt extends EntityMyPK
 	{
 		if (this.getNodeID() == 0)
 		{
-			//适应设计器新的规则 by dgq 
+			//适应设计器新的规则 by dgq
 			if (!DataType.IsNullOrEmpty(this.getNoOfObj()) && this.getNoOfObj().contains(this.getFrmID()))
 			{
 				this.setMyPK(this.getNoOfObj());
@@ -648,7 +650,7 @@ public class FrmAttachmentExt extends EntityMyPK
 		}
 
 
-		//如果是pworkid. 就不让其删除或者上传. 
+		//如果是pworkid. 就不让其删除或者上传.
 		if (this.getHisCtrlWay() == AthCtrlWay.PWorkID || this.getHisCtrlWay() == AthCtrlWay.PWorkID || this.getHisCtrlWay() == AthCtrlWay.P2WorkID || this.getHisCtrlWay() == AthCtrlWay.P3WorkID || this.getHisCtrlWay() == AthCtrlWay.RootFlowWorkID)
 		{
 			this.SetValByKey(FrmAttachmentAttr.DeleteWay, 0);
@@ -710,7 +712,7 @@ public class FrmAttachmentExt extends EntityMyPK
 
 		return super.beforeInsert();
 	}
-	/** 
+	/**
 	 插入之后
 	*/
 	@Override
@@ -764,7 +766,7 @@ public class FrmAttachmentExt extends EntityMyPK
 		super.afterInsertUpdateAction();
 	}
 
-	/** 
+	/**
 	 删除之后.
 	*/
 	@Override

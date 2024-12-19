@@ -17,6 +17,12 @@ public class Emp extends EntityNoName
 	public final void setOpenID(String value){
 		this.SetValByKey(EmpAttr.OpenID, value);
 	}
+	public final String getUserID()  {
+		return this.GetValStrByKey(EmpAttr.UserID);
+	}
+	public final void setUserID(String value){
+		this.SetValByKey(EmpAttr.UserID, value);
+	}
 	public final String getDeptNo()  {
 		return this.GetValStrByKey(EmpAttr.FK_Dept);
 	}
@@ -72,7 +78,7 @@ public class Emp extends EntityNoName
 		map.AddTBStringPK(EmpAttr.No, null, "编号", true, false, 1, 50, 100);
 		map.AddTBString(EmpAttr.Name, null, "名称", true, false, 0, 100, 100);
 		map.AddTBString(EmpAttr.OpenID, null, "OpenID", true, false, 0, 100, 100);
-
+		map.AddTBString(EmpAttr.UserID, null, "UserID", true, false, 0, 100, 100);
 		map.AddDDLEntities(EmpAttr.FK_Dept, null, "部门", new Depts(), true);
 		map.AddTBString(EmpAttr.Tel, null, "手机号码", false, false, 0, 11, 30);
 

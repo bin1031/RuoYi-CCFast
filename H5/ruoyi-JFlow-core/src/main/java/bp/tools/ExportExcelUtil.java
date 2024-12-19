@@ -43,7 +43,7 @@ public class ExportExcelUtil
 		///#region 生成导出文件
 		try
 		{
-			
+
 			objStreamWriter.write(tab + title + tab + System.lineSeparator());
 			String strLine = "序号" + tab;
 			//生成文件标题
@@ -60,16 +60,16 @@ public class ExportExcelUtil
 			strLine = "";
 			for (DataRow dr : dt.Rows)
 			{
-				strLine = strLine + dr.get("IDX") + tab;
+				strLine = strLine + dr.getValue("IDX") + tab;
 				for (DataRow attr : AttrsOfGroup.Rows)
 				{
-					strLine = strLine + dr.get(attr.get("KeyOfEn") + "T") + tab;
+					strLine = strLine + dr.getValue(attr.get("KeyOfEn") + "T") + tab;
 
 				}
 				for (DataRow attr : AttrsOfNum.Rows)
 				{
 
-					strLine = strLine + dr.get(attr.get("KeyOfEn").toString()) + tab;
+					strLine = strLine + dr.getValue(attr.get("KeyOfEn").toString()) + tab;
 				}
 
 				objStreamWriter.write(strLine + System.lineSeparator());
@@ -323,27 +323,27 @@ public class ExportExcelUtil
 
 					if (attr.getMyDataType() == DataType.AppBoolean)
 					{
-						strLine += "<td>" + (dr.get(attr.getKey()).equals(1) ? "是" : "否") + tab + "</td>";
+						strLine += "<td>" + (dr.getValue(attr.getKey()).equals(1) ? "是" : "否") + tab + "</td>";
 					}
 					else
 					{
 						String text = "";
 						if (attr.getItIsFKorEnum() || attr.getItIsFK())
 						{
-							text = dr.get(attr.getKey() + "Text").toString();
+							text = dr.getValue(attr.getKey() + "Text").toString();
 						}
 						else if (dt.Columns.contains(attr.getKey() + "T") == true)
 						{
-							text = dr.get(attr.getKey() + "T").toString();
+							text = dr.getValue(attr.getKey() + "T").toString();
 						}
 						else
 						{
-							text = dr.get(attr.getKey()).toString();
+							text = dr.getValue(attr.getKey()).toString();
 						}
 
 						if (attr.getKey().equals("FK_NY") && DataType.IsNullOrEmpty(text) == true)
 						{
-							text = dr.get(attr.getKey()).toString();
+							text = dr.getValue(attr.getKey()).toString();
 						}
 						if (DataType.IsNullOrEmpty(text) == false && (text.contains("\n") == true || text.contains("\r") == true))
 						{

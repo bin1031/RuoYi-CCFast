@@ -151,7 +151,7 @@ public class SysEnum extends EntityMyPK
 		*/
 
 		map.AddMyPK();
-		map.AddTBString(SysEnumAttr.Lab, null, "Lab", true, false, 1, 300, 8);
+		map.AddTBString(SysEnumAttr.Lab, null, "标签", true, false, 1, 300, 8);
 
 		//不管是那个模式  就是短号. 
 		map.AddTBString(SysEnumAttr.EnumKey, null, "EnumKey", true, false, 1, 100, 8);
@@ -160,7 +160,8 @@ public class SysEnum extends EntityMyPK
 
 		map.AddTBString(SysEnumMainAttr.OrgNo, null, "OrgNo", true, false, 0, 50, 8);
 		map.AddTBString(SysEnumAttr.StrKey, null, "StrKey", true, false, 1, 100, 8);
-
+		//新增属性
+		map.AddTBString(SysEnumAttr.RefPK, null, "RefPK", true, false, 0, 100, 8);
 		this.set_enMap(map);
 		return this.get_enMap();
 	}
@@ -173,12 +174,12 @@ public class SysEnum extends EntityMyPK
 			this.setLang(bp.web.WebUser.getSysLang());
 		}
 
-		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS || SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
 		{
 			this.setMyPK(this.getEnumKey() + "_" + this.getLang() + "_" + this.getIntKey() + "_" + bp.web.WebUser.getOrgNo()); //关联的主键.
 		}
 
-		if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.SAAS)
+		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
 		{
 			this.setMyPK(this.getEnumKey() + "_" + this.getLang() + "_" + this.getIntKey());
 		}
