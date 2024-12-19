@@ -1,9 +1,0 @@
-var c=Object.defineProperty;var w=(i,r,t)=>r in i?c(i,r,{enumerable:!0,configurable:!0,writable:!0,value:t}):i[r]=t;var p=(i,r,t)=>w(i,typeof r!="symbol"?r+"":r,t);var a=(i,r,t)=>new Promise((e,o)=>{var h=s=>{try{m(t.next(s))}catch(n){o(n)}},l=s=>{try{m(t.throw(s))}catch(n){o(n)}},m=s=>s.done?e(s.value):Promise.resolve(s.value).then(h,l);m((t=t.apply(i,r)).next())});import{aL as f}from"./entry/index-Bd4KPsjM-1734602840581.js";import{E as d}from"./EnCfg-B0xSraY9.js";import{PageBaseGroupEdit as E}from"./PageBaseGroupEdit-BkMiEOXT.js";import"./vue-CFLg8W-6.js";import"./antd-CqfG1Rgm.js";import"./GL_UIContralSetting-oFKEZPX9.js";import"./PageBaseGenerList-BkhL814m.js";import"./FrmAttachment-stclR_mP.js";import"./GloComm-DoqtT3fh.js";import"./FrmTrack-Ch93Yoqo.js";import"./DBAccess-DrIh8LQs.js";import"./SFTable-zVhdtbbM.js";import"./SFDBSrc-CRJ9ALeC.js";import"./SFPara-Ch4bj9lq.js";import"./SFColumn-DTWk1klX.js";import"./MapAttr-CN-wlggi.js";import"./Events-D9tOL1Ad.js";import"./AttrString-CNQXLvZP.js";import"./AttrNum-BhIAfwp3.js";import"./Help-D0bDMZWg.js";class v extends E{constructor(){super("GPE_ShowCol");p(this,"Desc0",`
-  #### 帮助
-   - 显示所有的列.
-   - 这些列是按照实体的Attr是否可见与顺序决定的.
-`);p(this,"Desc1",`
-  #### 帮助
-  - 选择要显示的列.
-  - 系统列出的是所有可以显示的列.
-  `);this.PageTitle="显示列"}Init(){return a(this,null,function*(){this.entity=new d,this.KeyOfEn="ShowColModel",this.AddGroup("A","显示列"),this.Blank("0","所有的列",this.Desc0),this.SelectItemsByList("1","指定的选择列",this.Desc1,!0,yield this.GenerAttrs(),"ShowCols")})}GenerAttrs(){return a(this,null,function*(){const e=(yield f.GetEn(this.PKVal))._enMap.attrs.filter(o=>!!o.UIVisible).map(o=>({Name:o.Desc,No:o.Key}));return JSON.stringify(e)})}AfterSave(t,e){if(t==e)throw new Error("Method not implemented.")}BtnClick(t,e,o){if(t==e||t===o)throw new Error("Method not implemented.")}}export{v as GPE_ShowCol};

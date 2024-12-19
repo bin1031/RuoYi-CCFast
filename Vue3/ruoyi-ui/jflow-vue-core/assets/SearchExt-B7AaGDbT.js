@@ -1,0 +1,1 @@
+var r=(n,o,c)=>new Promise((l,s)=>{var _=t=>{try{a(c.next(t))}catch(e){s(e)}},b=t=>{try{a(c.throw(t))}catch(e){s(e)}},a=t=>t.done?l(t.value):Promise.resolve(t.value).then(_,b);a((c=c.apply(n,o)).next())});class m{constructor(){}static BtnClick(o,c,l,s){return r(this,null,function*(){})}}export{m as SearchExt};
