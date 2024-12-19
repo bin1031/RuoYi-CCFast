@@ -1,13 +1,12 @@
 package bp.wf;
 
 import bp.da.DataRow;
-import bp.da.DataType;
 import bp.en.*;
 import bp.en.Map;
 import bp.sys.*;
 import java.util.*;
 
-/**
+/** 
  报表
 */
 public class GERpt extends bp.en.EntityOID
@@ -21,7 +20,7 @@ public class GERpt extends bp.en.EntityOID
 	public final void setFlowDaySpan(float value)  {
 		this.SetValByKey(GERptAttr.FlowDaySpan, value);
 	}
-	/**
+	/** 
 	 主流程ID
 	*/
 	public final long getFID() {
@@ -36,7 +35,7 @@ public class GERpt extends bp.en.EntityOID
 	public final void setGUID(String value)  {
 		this.SetValByKey(GERptAttr.GUID, value);
 	}
-	/**
+	/** 
 	 流程参与人员
 	*/
 	public final String getFlowEmps() {
@@ -46,7 +45,7 @@ public class GERpt extends bp.en.EntityOID
 		this.SetValByKey(GERptAttr.FlowEmps, value);
 	}
 
-	/**
+	/** 
 	 客户编号
 	*/
 	public final String getGuestNo() {
@@ -55,7 +54,7 @@ public class GERpt extends bp.en.EntityOID
 	public final void setGuestNo(String value)  {
 		this.SetValByKey(GERptAttr.GuestNo, value);
 	}
-	/**
+	/** 
 	 客户名称
 	*/
 	public final String getGuestName() {
@@ -78,7 +77,7 @@ public class GERpt extends bp.en.EntityOID
 	public final void setBillNo(String value)  {
 		this.SetValByKey(GERptAttr.BillNo, value);
 	}
-	/**
+	/** 
 	 流程发起人
 	*/
 	public final String getFlowStarter() {
@@ -87,8 +86,7 @@ public class GERpt extends bp.en.EntityOID
 	public final void setFlowStarter(String value)  {
 		this.SetValByKey(GERptAttr.FlowStarter, value);
 	}
-
-	/**
+	/** 
 	 流程发起时间
 	*/
 	public final String getFlowStartRDT() {
@@ -97,7 +95,7 @@ public class GERpt extends bp.en.EntityOID
 	public final void setFlowStartRDT(String value)  {
 		this.SetValByKey(GERptAttr.FlowStartRDT, value);
 	}
-	/**
+	/** 
 	 流程结束者
 	*/
 	public final String getFlowEnder() {
@@ -106,7 +104,7 @@ public class GERpt extends bp.en.EntityOID
 	public final void setFlowEnder(String value)  {
 		this.SetValByKey(GERptAttr.FlowEnder, value);
 	}
-	/**
+	/** 
 	 流程最后处理时间
 	*/
 	public final String getFlowEnderRDT() {
@@ -125,7 +123,7 @@ public class GERpt extends bp.en.EntityOID
 	public final void setFlowEndNode(int value)  {
 		this.SetValByKey(GERptAttr.FlowEndNode, value);
 	}
-	/**
+	/** 
 	 流程标题
 	*/
 	public final String getTitle() {
@@ -134,7 +132,7 @@ public class GERpt extends bp.en.EntityOID
 	public final void setTitle(String value)  {
 		this.SetValByKey(GERptAttr.Title, value);
 	}
-	/**
+	/** 
 	 隶属年月
 	*/
 	public final String getNY() {
@@ -143,7 +141,7 @@ public class GERpt extends bp.en.EntityOID
 	public final void setNY(String value)  {
 		this.SetValByKey(GERptAttr.FK_NY, value);
 	}
-	/**
+	/** 
 	 发起人部门
 	*/
 	public final String getDeptNo() {
@@ -158,7 +156,7 @@ public class GERpt extends bp.en.EntityOID
 	public final void setDeptName(String value)  {
 		this.SetValByKey(GERptAttr.FK_DeptName, value);
 	}
-	/**
+	/** 
 	 流程状态
 	*/
 	public final WFState getWFState() {
@@ -171,8 +169,7 @@ public class GERpt extends bp.en.EntityOID
 		// 设置 WFSta 的值.
 		switch (value)
 		{
-			case CompleteEnd:
-			case CompleteByNode:
+			case Complete:
 				SetValByKey(bp.wf.GenerWorkFlowAttr.WFSta, WFSta.Complete.getValue());
 				break;
 			case Delete:
@@ -185,7 +182,7 @@ public class GERpt extends bp.en.EntityOID
 		}
 
 	}
-	/**
+	/** 
 	 父流程WorkID
 	*/
 	public final long getPWorkID() {
@@ -194,7 +191,7 @@ public class GERpt extends bp.en.EntityOID
 	public final void setPWorkID(long value)  {
 		this.SetValByKey(GERptAttr.PWorkID, value);
 	}
-	/**
+	/** 
 	 发出的节点
 	*/
 	public final int getPNodeID() {
@@ -203,7 +200,7 @@ public class GERpt extends bp.en.EntityOID
 	public final void setPNodeID(int value)  {
 		this.SetValByKey(GERptAttr.PNodeID, value);
 	}
-	/**
+	/** 
 	 父流程流程编号
 	*/
 	public final String getPFlowNo() {
@@ -218,7 +215,7 @@ public class GERpt extends bp.en.EntityOID
 	public final void setPEmp(String value)  {
 		this.SetValByKey(GERptAttr.PEmp, value);
 	}
-	/**
+	/** 
 	 项目编号
 	*/
 	public final String getPrjNo() {
@@ -233,12 +230,7 @@ public class GERpt extends bp.en.EntityOID
 	public final void setPrjName(String value)  {
 		this.SetValByKey(GERptAttr.PrjName, value);
 	}
-	public final String getAtPara() {
-		return this.GetValStringByKey(GERptAttr.AtPara);
-	}
-	public final void setAtPara(String value)  {
-		this.SetValByKey(GERptAttr.AtPara, value);
-	}
+
 		///#endregion attrs
 
 
@@ -277,16 +269,9 @@ public class GERpt extends bp.en.EntityOID
 			{
 				continue;
 			}
-			if(attr.getUIContralType() == UIContralType.SignCheck)
-			{
-				String checkVal = this.GetValStringByKey(attr.getKey());
-				String copyVal = fromEn.GetValStringByKey(attr.getKey());
-				if (DataType.IsNullOrEmpty(copyVal) || checkVal.contains(copyVal))
-					continue;
-				this.SetValByKey(attr.getKey(), checkVal + copyVal);
-			}
-			else
-				this.SetValByKey(attr.getKey(), fromEn.GetValByKey(attr.getKey()));
+
+
+			this.SetValByKey(attr.getKey(), fromEn.GetValByKey(attr.getKey()));
 		}
 	}
 
@@ -321,7 +306,7 @@ public class GERpt extends bp.en.EntityOID
 	{
 		return "OID";
 	}
-	/**
+	/** 
 	 Map
 	*/
 	@Override
@@ -344,9 +329,9 @@ public class GERpt extends bp.en.EntityOID
 
 		return this.get_enMap();
 	}
-	/**
+	/** 
 	 报表
-
+	 
 	 @param rptName
 	*/
 	public GERpt(String rptName) throws Exception {
@@ -356,9 +341,9 @@ public class GERpt extends bp.en.EntityOID
 	{
 
 	}
-	/**
+	/** 
 	 报表
-
+	 
 	 @param rptName
 	 @param oid
 	*/

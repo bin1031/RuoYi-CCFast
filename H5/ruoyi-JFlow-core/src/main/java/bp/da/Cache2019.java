@@ -4,8 +4,6 @@ import bp.difference.ContextHolderUtils;
 import bp.difference.SystemConfig;
 import bp.en.Row;
 import bp.tools.StringUtils;
-import org.redisson.api.RMapCache;
-import org.redisson.api.RedissonClient;
 
 import java.util.Hashtable;
 
@@ -20,11 +18,8 @@ import java.util.Hashtable;
 */
 public class Cache2019
 {
-	 public static String redisKey = SystemConfig.getRedisCacheKey("RowCache");
-	private static RMapCache<Object, Object> mapCache;
-	//缓存ht
-	private static Hashtable _hts;
-	private static RedissonClient redisson = ContextHolderUtils.getRedisson();
+
+	 public static String redisKey = SystemConfig.getRedisCacheKey("Case2019");
 	/**
 	 清除所有的实体缓存.
 	*/
@@ -32,32 +27,33 @@ public class Cache2019
 	{
 		_hts = null;
 		if(SystemConfig.getRedisIsEnable())
-			mapCache.clear();
+			ContextHolderUtils.getRedisUtils().del(false,redisKey);
 	}
 
-	public static RMapCache<Object, Object> getHts_Redis(String enName){
-		if(mapCache == null)
-			mapCache = redisson.getMapCache(redisKey+":"+enName);
-		return mapCache;
-	}
+	//缓存ht
+	private static Hashtable _hts;
 	public static Hashtable getHts()
 	{
 		if (_hts == null)
+		{
 			_hts = new Hashtable();
+		}
 		return _hts;
 	}
-	/**
+	///对实体的操作.
+	/** 
 	 把实体放入缓存里面
+	 
 	 param enName
 	 param pkVal
 	 param row
 	*/
 	public static void PutRow(String enName, String pkVal, Row row)  {
-		/*if(SystemConfig.getRedisIsEnable()){
+		if(SystemConfig.getRedisIsEnable()){
 			if(StringUtils.isBlank(pkVal)) return;
-			getHts_Redis(enName).put(pkVal,row);
+			ContextHolderUtils.getRedisUtils().set(false, SystemConfig.getRedisCacheKey(enName + "_"+pkVal), row);
 			return;
-		}*/
+		}
 		synchronized (lockObj)
 		{
 			Object tempVar = getHts().get(enName);
@@ -73,11 +69,11 @@ public class Cache2019
 
 	}
 	public static void UpdateRow(String enName, String pkVal, Row row)  {
-		/*if(SystemConfig.getRedisIsEnable()){
+		if(SystemConfig.getRedisIsEnable()){
 			if(StringUtils.isBlank(pkVal)) return;
-			getHts_Redis(enName).put(pkVal,row);
+			ContextHolderUtils.getRedisUtils().set(false, SystemConfig.getRedisCacheKey(enName + "_"+pkVal), row);
 			return;
-		}*/
+		}
 		synchronized (lockObj)
 		{
 			Object tempVar = getHts().get(enName);
@@ -92,10 +88,10 @@ public class Cache2019
 
 	}
 	public static void DeleteRow(String enName, String pkVal)  {
-		/*if(SystemConfig.getRedisIsEnable()){
-			getHts_Redis(enName).remove(pkVal);
+		if(SystemConfig.getRedisIsEnable()){
+			ContextHolderUtils.getRedisUtils().del(false, SystemConfig.getRedisCacheKey(enName + "_"+pkVal));
 			return;
-		}*/
+		}
 		synchronized (lockObj)
 		{
 			Object tempVar = getHts().get(enName);
@@ -109,18 +105,18 @@ public class Cache2019
 		}
 	}
 	private static final Object lockObj = new Object();
-	/**
+	/** 
 	 获得实体类
-
+	 
 	 param enName 实体名字
 	 param pkVal 键
 	 @return row
 	*/
 	public static Row GetRow(String enName, String pkVal)  {
-		/*if(SystemConfig.getRedisIsEnable()){
-			Object obj = getHts_Redis(enName).get(pkVal);
+		if(SystemConfig.getRedisIsEnable()){
+			Object obj = ContextHolderUtils.getRedisUtils().get(false,SystemConfig.getRedisCacheKey(enName + "_"+pkVal));
 			return obj==null ? null : (Row) obj;
-		}*/
+		}
 		synchronized (lockObj)
 		{
 			Object tempVar = getHts().get(enName);

@@ -29,9 +29,6 @@ public class NodeDept extends EntityMyPK
 	public final String getDeptNo()  {
 		return this.GetValStringByKey(NodeDeptAttr.FK_Dept);
 	}
-	public final String getDeptName()  {
-		return this.GetValRefTextByKey(NodeDeptAttr.FK_Dept);
-	}
 	public final void setDeptNo(String value){
 		this.SetValByKey(NodeDeptAttr.FK_Dept, value);
 	}

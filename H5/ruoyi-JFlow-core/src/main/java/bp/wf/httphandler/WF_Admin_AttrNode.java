@@ -4,7 +4,6 @@ import bp.difference.handler.CommonFileUtils;
 import bp.sys.*;
 import bp.da.*;
 import bp.en.*; import bp.en.Map;
-import bp.sys.base.EventBase;
 import bp.wf.template.*;
 import bp.difference.*;
 import bp.tools.*;
@@ -17,7 +16,7 @@ import java.io.*;
 
 public class WF_Admin_AttrNode extends bp.difference.handler.DirectoryPageBase
 {
-	/**
+	/** 
 	 构造函数
 	*/
 	public WF_Admin_AttrNode()
@@ -26,7 +25,7 @@ public class WF_Admin_AttrNode extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 事件基类.
-	/**
+	/** 
 	 事件类型
 	*/
 	public final String getShowType()
@@ -48,10 +47,10 @@ public class WF_Admin_AttrNode extends bp.difference.handler.DirectoryPageBase
 
 		return "Node";
 	}
-	/**
+	/** 
 	 获得该节点下已经绑定该类型的实体.
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String ActionDtl_Init()
 	{
@@ -64,30 +63,7 @@ public class WF_Admin_AttrNode extends bp.difference.handler.DirectoryPageBase
 		for (BuessUnitBase en : al)
 		{
 			DataRow dr = dtBuess.NewRow();
-			dr.setValue("No",en.getClass().getName());
-			dr.setValue("Name", en.getTitle());
-			dtBuess.Rows.add(dr);
-		}
-
-		return Json.ToJson(dtBuess);
-	}
-
-	/**
-	 * 获取eventbase类
-	 * @return
-	 */
-	public final String ActionEventBase_Init()
-	{
-		//业务单元集合.
-		DataTable dtBuess = new DataTable();
-		dtBuess.Columns.Add("No", String.class);
-		dtBuess.Columns.Add("Name", String.class);
-		dtBuess.TableName = "EventBase";
-		ArrayList<EventBase> al = ClassFactory.GetObjects("BP.Sys.Base.EventBase");
-		for (EventBase en : al)
-		{
-			DataRow dr = dtBuess.NewRow();
-			dr.setValue("No", en.getClass().getName());
+			dr.setValue("No", en.toString());
 			dr.setValue("Name", en.getTitle());
 			dtBuess.Rows.add(dr);
 		}
@@ -99,10 +75,10 @@ public class WF_Admin_AttrNode extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region   公文维护
-	/**
+	/** 
 	 选择一个模版
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String SelectDocTemp_Save() throws Exception {
 		String docTempNo = this.GetRequestVal("no");
@@ -218,10 +194,10 @@ public class WF_Admin_AttrNode extends bp.difference.handler.DirectoryPageBase
 		return bp.tools.Json.ToJson(msg);
 	}
 
-	/**
+	/** 
 	 删除
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String DocTemp_Del() throws Exception {
 		int no = Integer.parseInt(this.GetRequestVal("no"));
@@ -232,7 +208,7 @@ public class WF_Admin_AttrNode extends bp.difference.handler.DirectoryPageBase
 
 		return "操作成功";
 	}
-	/**
+	/** 
 	 模版文件上传
 	 @return
 	*/
@@ -295,28 +271,15 @@ public class WF_Admin_AttrNode extends bp.difference.handler.DirectoryPageBase
 		msg.setMyPK(this.getMyPK());
 		msg.RetrieveFromDBSources();
 
-		msg.setEventNo(this.getEventNo());
-		msg.setNodeID(this.getNodeID());
+		msg.setFKEvent(this.getFK_Event());
+		msg.setFK_Node(this.getNodeID());
 
 		Node nd = new Node(this.getNodeID());
 		Nodes nds = new Nodes(nd.getFlowNo());
-		msg.setFlowNo(nd.getFlowNo());
-
-		int rbSMS = this.GetRequestValInt("RB_SMS");
-		if (rbSMS == 2)
-			msg.setPushWayNo("Field");
-		if (rbSMS == 3)
-			msg.setPushWayNo("NodeWorker");
-		if (rbSMS == 4)
-			msg.setPushWayNo("BySQL");
-		if (rbSMS == 5)
-			msg.setPushWayNo("SpecEmpNo");
-		if (rbSMS == 6)
-			msg.setPushWayNo("Starter");
-		msg.SetPara("SMSPushWay", rbSMS);
+		msg.setFK_Flow(nd.getFlowNo());
 
 		//推送方式。
-		msg.setIsEnableSMS(Integer.parseInt(ContextHolderUtils.getRequest().getParameter("RB_SMS").replace("RB_SMS_", "")));
+		msg.setSMSPushWay(Integer.parseInt(ContextHolderUtils.getRequest().getParameter("RB_SMS").replace("RB_SMS_", "")));
 
 		//表单字段作为接收人.
 		msg.setSMSField(ContextHolderUtils.getRequest().getParameter("DDL_SMS_Fields"));
@@ -356,7 +319,7 @@ public class WF_Admin_AttrNode extends bp.difference.handler.DirectoryPageBase
 		msg.setSMSDocReal(ContextHolderUtils.getRequest().getParameter("TB_SMS"));
 
 		//节点预警
-		if (Objects.equals(this.getEventNo(), EventListNode.NodeWarning))
+		if (Objects.equals(this.getFK_Event(), EventListNode.NodeWarning))
 		{
 			int noticeType = Integer.parseInt(ContextHolderUtils.getRequest().getParameter("RB_NoticeType").replace("RB_NoticeType", ""));
 			msg.SetPara("NoticeType", noticeType);
@@ -365,7 +328,7 @@ public class WF_Admin_AttrNode extends bp.difference.handler.DirectoryPageBase
 		}
 
 		//节点逾期
-		if (Objects.equals(this.getEventNo(), EventListNode.NodeOverDue))
+		if (Objects.equals(this.getFK_Event(), EventListNode.NodeOverDue))
 		{
 			int noticeType = Integer.parseInt(ContextHolderUtils.getRequest().getParameter("RB_NoticeType").replace("RB_NoticeType", ""));
 			msg.SetPara("NoticeType", noticeType);
@@ -397,7 +360,7 @@ public class WF_Admin_AttrNode extends bp.difference.handler.DirectoryPageBase
 		attrs.Retrieve(MapAttrAttr.FK_MapData, "ND" + this.getNodeID(), "LGType", 0, "MyDataType", 1, null);
 		ds.Tables.add(attrs.ToDataTableField("FrmFields"));
 
-		//节点
+		//节点 
 		//TODO 数据太多优化一下
 		Node nd = new Node(this.getNodeID());
 		Nodes nds = new Nodes(nd.getFlowNo());
@@ -418,10 +381,10 @@ public class WF_Admin_AttrNode extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 表单模式
-	/**
+	/** 
 	 表单模式
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String NodeFromWorkModel_Init() throws Exception {
 		//数据容器.
@@ -449,10 +412,10 @@ public class WF_Admin_AttrNode extends bp.difference.handler.DirectoryPageBase
 
 		return Json.ToJson(ds);
 	}
-	/**
+	/** 
 	 表单模式
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String NodeFromWorkModel_Save() throws Exception {
 		Node nd = new Node(this.getNodeID());
@@ -478,7 +441,7 @@ public class WF_Admin_AttrNode extends bp.difference.handler.DirectoryPageBase
 			}
 			else
 			{
-				//经典表单
+				//傻瓜表单
 				nd.setFormType(NodeFormType.FoolForm);
 				nd.DirectUpdate();
 
@@ -566,10 +529,10 @@ public class WF_Admin_AttrNode extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 节点属性（列表）的操作
-	/**
+	/** 
 	 初始化节点属性列表.
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String NodeAttrs_Init() throws Exception {
 		String strFlowId = GetRequestVal("FK_Flow");

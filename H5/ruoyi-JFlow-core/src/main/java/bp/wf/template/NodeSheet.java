@@ -108,9 +108,9 @@ public class NodeSheet extends Entity
 
 		map.AddDtl(new NodeToolbars(), NodeToolbarAttr.FK_Node);
 
-		// 经典表单可以调用的子流程. 2014.10.19 去掉.
+		// 傻瓜表单可以调用的子流程. 2014.10.19 去掉.
 		//map.getAttrsOfOneVSM().Add(new BP.WF.NodeFlows(), new Flows(), NodeFlowAttr.FK_Node, NodeFlowAttr.FK_Flow, DeptAttr.Name, DeptAttr.No,
-		//    "经典表单可调用的子流程");
+		//    "傻瓜表单可调用的子流程");
 
 			///#endregion
 

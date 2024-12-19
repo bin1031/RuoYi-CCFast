@@ -1,11 +1,12 @@
 package bp.ccbill;
 
-import bp.da.DataType;
+import bp.da.*;
 import bp.en.*;
+import bp.en.Map;
+import bp.wf.*;
 import bp.sys.*;
-import bp.wf.GERptAttr;
 
-/**
+/** 
  数据源实体
 */
 public class DBList extends EntityNoName
@@ -24,7 +25,7 @@ public class DBList extends EntityNoName
 
 		///#endregion 权限控制.
 		///#region 属性
-	/**
+	/** 
 	 物理表
 	*/
 	public final String getPTable() throws Exception {
@@ -38,7 +39,7 @@ public class DBList extends EntityNoName
 	public final void setPTable(String value)  {
 		this.SetValByKey(MapDataAttr.PTable, value);
 	}
-	/**
+	/** 
 	 实体类型：@0=单据@1=编号名称实体@2=树结构实体
 	*/
 	public final EntityType getEntityType() {
@@ -47,7 +48,7 @@ public class DBList extends EntityNoName
 	public final void setEntityType(EntityType value)  {
 		this.SetValByKey(DBListAttr.EntityType, value.getValue());
 	}
-	/**
+	/** 
 	 表单类型 (0=傻瓜，2=自由 ...)
 	*/
 	public final FrmType getFrmType() {
@@ -56,7 +57,7 @@ public class DBList extends EntityNoName
 	public final void setFrmType(FrmType value)  {
 		this.SetValByKey(MapDataAttr.FrmType, value.getValue());
 	}
-	/**
+	/** 
 	 表单树
 	*/
 	public final String getFKFormTree()  {
@@ -65,7 +66,7 @@ public class DBList extends EntityNoName
 	public final void setFKFormTree(String value)  {
 		this.SetValByKey(MapDataAttr.FK_FormTree, value);
 	}
-	/**
+	/** 
 	 新建模式 @0=表格模式@1=卡片模式@2=不可用
 	*/
 	public final int getBtnNewModel() {
@@ -74,7 +75,7 @@ public class DBList extends EntityNoName
 	public final void setBtnNewModel(int value)  {
 		this.SetValByKey(DBListAttr.BtnNewModel, value);
 	}
-	/**
+	/** 
 	 单据格式(流水号4)
 	*/
 	public final String getBillNoFormat() throws Exception {
@@ -88,7 +89,7 @@ public class DBList extends EntityNoName
 	public final void setBillNoFormat(String value)  {
 		this.SetValByKey(DBListAttr.BillNoFormat, value);
 	}
-	/**
+	/** 
 	 单据编号生成规则
 	*/
 	public final String getTitleRole() throws Exception {
@@ -99,43 +100,43 @@ public class DBList extends EntityNoName
 		}
 		return str;
 	}
-	/**
+	/** 
 	 新建标签
 	*/
 	public final String getBtnNewLable()  {
 		return this.GetValStrByKey(DBListAttr.BtnNewLable);
 	}
-	/**
+	/** 
 	 删除标签
 	*/
 	public final String getBtnDelLable()  {
 		return this.GetValStrByKey(DBListAttr.BtnDelLable);
 	}
-	/**
+	/** 
 	 保存标签
 	*/
 	public final String getBtnSaveLable()  {
 		return this.GetValStrByKey(DBListAttr.BtnSaveLable);
 	}
-	/**
+	/** 
 	 提交标签
 	*/
 	public final String getBtnSubmitLable()  {
 		return this.GetValStrByKey(DBListAttr.BtnSubmitLable);
 	}
-	/**
+	/** 
 	 查询标签
 	*/
 	public final String getBtnSearchLabel()  {
 		return this.GetValStrByKey(DBListAttr.BtnSearchLabel);
 	}
-	/**
+	/** 
 	 数据快照
 	*/
 	public final String getBtnDataVer()  {
 		return this.GetValStrByKey(DBListAttr.BtnDataVer);
 	}
-	/**
+	/** 
 	 分组按钮
 	*/
 	public final boolean getBtnGroupEnable() {
@@ -144,7 +145,7 @@ public class DBList extends EntityNoName
 	public final String getBtnGroupLabel()  {
 		return this.GetValStrByKey(DBListAttr.BtnGroupLabel);
 	}
-	/**
+	/** 
 	 打印HTML按钮
 	*/
 	public final boolean getBtnPrintHtmlEnable() {
@@ -153,7 +154,7 @@ public class DBList extends EntityNoName
 	public final String getBtnPrintHtml()  {
 		return this.GetValStrByKey(DBListAttr.BtnPrintHtml);
 	}
-	/**
+	/** 
 	 打印PDF按钮
 	*/
 	public final boolean getBtnPrintPDFEnable() {
@@ -162,7 +163,7 @@ public class DBList extends EntityNoName
 	public final String getBtnPrintPDF()  {
 		return this.GetValStrByKey(DBListAttr.BtnPrintPDF);
 	}
-	/**
+	/** 
 	 打印RTF按钮
 	*/
 	public final boolean getBtnPrintRTFEnable() {
@@ -171,7 +172,7 @@ public class DBList extends EntityNoName
 	public final String getBtnPrintRTF()  {
 		return this.GetValStrByKey(DBListAttr.BtnPrintRTF);
 	}
-	/**
+	/** 
 	 打印CCWord按钮
 	*/
 	public final boolean getBtnPrintCCWordEnable() {
@@ -180,14 +181,11 @@ public class DBList extends EntityNoName
 	public final String getBtnPrintCCWord()  {
 		return this.GetValStrByKey(DBListAttr.BtnPrintCCWord);
 	}
-	/**
+	/** 
 	 数据源类型
 	*/
 	public final int getDBType() {
 		return this.GetValIntByKey(MapDataAttr.DBType);
-	}
-	public final void  setDBType(int value) {
-		this.SetValByKey(MapDataAttr.DBType,value);
 	}
 	public final String getDBSrc()  {
 		return this.GetValStrByKey(MapDataAttr.DBSrc);
@@ -230,15 +228,15 @@ public class DBList extends EntityNoName
 
 
 		///#region 构造方法
-	/**
+	/** 
 	 数据源实体
 	*/
 	public DBList()
 	{
 	}
-	/**
+	/** 
 	 数据源实体
-
+	 
 	 @param no 映射编号
 	*/
 	public DBList(String no) throws Exception
@@ -261,7 +259,7 @@ public class DBList extends EntityNoName
 		map.AddTBStringPK(MapDataAttr.No, null, "表单编号", true, true, 1, 190, 20);
 		map.SetHelperAlert(MapDataAttr.No, "也叫表单ID,系统唯一.");
 
-		map.AddDDLSysEnum(MapDataAttr.FrmType, 0, "表单类型", true, true, "BillFrmType", "@0=经典表单@1=自由表单@8=开发者表单");
+		map.AddDDLSysEnum(MapDataAttr.FrmType, 0, "表单类型", true, true, "BillFrmType", "@0=傻瓜表单@1=自由表单@8=开发者表单");
 		//  map.AddTBString(MapDataAttr.PTable, null, "存储表", false, false, 0, 500, 20, true);
 		// map.SetHelperAlert(MapDataAttr.PTable, "存储的表名,如果您修改一个不存在的系统将会自动创建一个表.");
 		map.AddTBString(MapDataAttr.Name, null, "表单名称", true, false, 0, 200, 20, true);
@@ -293,7 +291,7 @@ public class DBList extends EntityNoName
 		map.AddTBInt(FrmAttr.PopHeight, 500, "弹窗高度", true, false);
 		map.AddTBInt(FrmAttr.PopWidth, 760, "弹窗宽度", true, false);
 
-		map.AddDDLSysEnum(MapDataAttr.TableCol, 0, "表单显示列数", true, true, "经典表单显示方式", "@0=4列@1=6列@2=上下模式3列");
+		map.AddDDLSysEnum(MapDataAttr.TableCol, 0, "表单显示列数", true, true, "傻瓜表单显示方式", "@0=4列@1=6列@2=上下模式3列");
 
 		map.AddDDLSysEnum(FrmAttr.EntityEditModel, 0, "编辑模式", true, true, FrmAttr.EntityEditModel, "@0=表格@1=行编辑");
 		map.SetHelperAlert(FrmAttr.EntityEditModel, "用什么方式打开实体列表进行编辑0=只读查询模式SearchDict.htm,1=行编辑模式SearchEditer.htm");
@@ -430,7 +428,7 @@ public class DBList extends EntityNoName
 		super.afterInsertUpdateAction();
 	}
 
-	/**
+	/** 
 	 检查enittyNoName类型的实体
 	*/
 	public final void CheckEnityTypeAttrsFor_EntityNoName() throws Exception {

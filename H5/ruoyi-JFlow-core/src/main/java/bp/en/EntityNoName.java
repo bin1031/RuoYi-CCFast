@@ -1,7 +1,7 @@
 package bp.en;
 
 
-/**
+/** 
  具有编号名称的基类实体
 */
 public abstract class 	EntityNoName extends EntityNo
@@ -16,16 +16,16 @@ public abstract class 	EntityNoName extends EntityNo
 	public final void setName(String value){
 		this.SetValByKey(EntityNoNameAttr.Name, value);
 	}
-
-	/**
-
+		
+	/** 
+	 
 	*/
 	public EntityNoName()
 	{
 	}
-	/**
+	/** 
 	 param _No
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 	protected EntityNoName(String _No) throws Exception {
 		super(_No);
@@ -35,11 +35,11 @@ public abstract class 	EntityNoName extends EntityNo
 
 
 		///业务逻辑处理
-	/**
+	/** 
 	 检查名称的问题.
-
-	 @return
-	 * @throws Exception
+	 
+	 @return 
+	 * @throws Exception 
 	*/
 	@Override
 	protected boolean beforeInsert() throws Exception {
@@ -47,7 +47,7 @@ public abstract class 	EntityNoName extends EntityNo
 		{
 			if (this.getEnMap().getItIsAutoGenerNo())
 			{
-				this.setNo(this.GenerNewNo());
+				this.setNo(this.getGenerNewNo());
 			}
 			else
 			{
@@ -94,7 +94,7 @@ public abstract class 	EntityNoName extends EntityNo
 		{
 			if (this.getEnMap().getItIsAutoGenerNo()
 					&& this.getEnMap().GetAttrByKey("No").getUIIsReadonly())
-				this.setNo(this.GenerNewNo());
+				this.setNo(this.getGenerNewNo());
 
 			this.Insert();
 			return 0;

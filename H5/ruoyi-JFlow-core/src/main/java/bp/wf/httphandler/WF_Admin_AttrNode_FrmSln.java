@@ -10,65 +10,25 @@ import bp.*;
 import bp.wf.*;
 import java.util.*;
 
-/**
+/** 
  页面功能实体
 */
 public class WF_Admin_AttrNode_FrmSln extends bp.difference.handler.DirectoryPageBase
 {
-	/**
+	/** 
 	 构造函数
 	*/
 	public WF_Admin_AttrNode_FrmSln()
 	{
 
 	}
-
-	/**
-	 嵌入式表单-设置该流程的所有节点都是用该方案。
-
-	 @return
-	 */
-	public final String SelfForm_SetAllNodeFrmUseThisSln() throws Exception {
-		String nodeID = GetRequestVal("FK_Node");
-		Node currNode = new Node(this.getNodeID());
-		BtnLab btn  = new BtnLab(this.getNodeID());
-		String flowNo = currNode.getFlowNo();
-		Nodes nds = new Nodes();
-		nds.Retrieve("FK_Flow", flowNo, null);
-
-		for (int i = 0; i < nds.size(); i++)
-		{
-
-			Node jsNode = nds.get(i) instanceof Node ? (Node)nds.get(i) : null;
-			if (jsNode.getNodeID() == currNode.getNodeID())
-			{
-				continue;
-			}
-			BtnLab jsonBtn  = new BtnLab(jsNode.getNodeID());
-
-			//修改按钮 保存，轨迹，回滚
-			DBAccess.RunSQL("UPDATE WF_Node SET SaveEnable="+btn.getSaveEnable()+" WHERE NodeID ='"+jsNode.getNodeID()+"'");
-			DBAccess.RunSQL("UPDATE WF_Node SET TrackEnable="+btn.getTrackEnable()+" WHERE NodeID ='"+jsNode.getNodeID()+"'");
-			DBAccess.RunSQL("UPDATE WF_Node SET RollbackEnable="+btn.getRollbackEnable()+" WHERE NodeID ='"+jsNode.getNodeID()+"'");
-
-			//修改表单
-			jsNode.setFormType(currNode.getFormType());
-			jsNode.setFormUrl( currNode.getFormUrl());
-			jsNode.SetValByKey(NodeAttr.FormUrlMobile, currNode.GetValStringByKey(NodeAttr.FormUrlMobile));
-			jsNode.SetPara("SelfFormEnRoot", currNode.GetParaInt("SelfFormEnRoot"));
-			jsNode.Update();
-		}
-
-		return "执行成功.";
-	}
-
-	/**
+	/** 
 	 设置该流程的所有节点都是用该方案。
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String RefOneFrmTree_SetAllNodeFrmUseThisSln() throws Exception {
-
+		String nodeID = GetRequestVal("FK_Node");
 		Node currNode = new Node(this.getNodeID());
 		String flowNo = currNode.getFlowNo();
 		Nodes nds = new Nodes();
@@ -95,7 +55,6 @@ public class WF_Admin_AttrNode_FrmSln extends bp.difference.handler.DirectoryPag
 			jsNode.setFormType(currNode.getFormType());
 
 			jsNode.setNodeFrmID( currNode.getNodeFrmID());
-			jsNode.SetValByKey(NodeAttr.NodeFrmIDT,currNode.GetValStringByKey(NodeAttr.NodeFrmIDT));
 			jsNode.Update();
 
 			//节点表单属性
@@ -108,7 +67,7 @@ public class WF_Admin_AttrNode_FrmSln extends bp.difference.handler.DirectoryPag
 			for (int idx = 0; idx < ens.size(); idx++)
 			{
 				FrmNode en = ens.get(idx) instanceof FrmNode ? (FrmNode)ens.get(idx) : null;
-				if (!Objects.equals(en.getFrmID(), currNode.getNodeFrmID()))
+				if (!Objects.equals(en.getFKFrm(), currNode.getNodeFrmID()))
 				{
 					FrmNode Frm = new FrmNode(en.getMyPK());
 					Frm.Delete();
@@ -125,7 +84,7 @@ public class WF_Admin_AttrNode_FrmSln extends bp.difference.handler.DirectoryPag
 			frmNode.setMyPK(jsNode.getNodeFrmID() + "_" + jsNode.getNodeID() + "_" + jsNode.getFlowNo());
 			frmNode.setNodeID(jsNode.getNodeID());
 			frmNode.setFlowNo(jsNode.getFlowNo());
-			frmNode.setFrmID(jsNode.getNodeFrmID());
+			frmNode.setFKFrm(jsNode.getNodeFrmID());
 
 			//判断是否为开始节点
 			String nodeID1 = String.valueOf(jsNode.getNodeID());
@@ -156,18 +115,12 @@ public class WF_Admin_AttrNode_FrmSln extends bp.difference.handler.DirectoryPag
 			}
 		}
 
-		//更新模式.
-		Flow flow = new Flow(currNode.getFlowNo());
-		flow.setFrmUrl(currNode.getNodeFrmID());
-		flow.setFlowDevModel(FlowDevModel.RefOneFrmTree);
-		flow.Update();
-
-		return "执行成功,建议您关闭浏览器重新打卡.";
+		return "执行成功.";
 	}
-	/**
+	/** 
 	 获得下拉框的值.
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String BatchEditSln_InitDDLData() throws Exception {
 		DataSet ds = new DataSet();
@@ -195,10 +148,10 @@ public class WF_Admin_AttrNode_FrmSln extends bp.difference.handler.DirectoryPag
 		return bp.tools.Json.ToJson(ds);
 	}
 
-	/**
+	/** 
 	 返回
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String RefOneFrmTreeFrms_Init()
 	{

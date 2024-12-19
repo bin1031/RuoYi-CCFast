@@ -46,15 +46,6 @@ public enum ConnDataFrom
 	 按照审核组件立场
 	*/
 	WorkCheck(9),
-	/// <summary>
-	/// 按部门负责人
-	/// </summary>
-	CondLeaderOfDept(10),
-	/**
-	 按照人员
-	*/
-	CondEmp(11),
-
 	/** 
 	 操作符
 	*/

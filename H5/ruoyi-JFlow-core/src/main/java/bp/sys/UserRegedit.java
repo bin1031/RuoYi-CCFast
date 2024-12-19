@@ -178,12 +178,6 @@ public class UserRegedit extends EntityMyPK
 	public final String getVals()  {
 		return this.GetValStringByKey(UserRegeditAttr.Vals);
 	}
-	/**
-	 Vals
-	 */
-	public final String getDTSearchKey()  {
-		return this.GetValStringByKey("DTSearchKey");
-	}
 
 	public final String getMVals()  {
 		return this.GetValStringByKey(UserRegeditAttr.MVals);
@@ -262,11 +256,8 @@ public class UserRegedit extends EntityMyPK
 		map.AddTBString(UserRegeditAttr.SearchKey, null, "SearchKey", true, false, 0, 300, 20);
 		map.AddTBString(UserRegeditAttr.MVals, null, "MVals", true, false, 0, 2000, 20);
 		map.AddBoolean(UserRegeditAttr.IsPic, false, "是否图片", true, false);
-
 		map.AddTBString(UserRegeditAttr.DTFrom, null, "查询时间从", true, false, 0, 20, 20);
 		map.AddTBString(UserRegeditAttr.DTTo, null, "到", true, false, 0, 20, 20);
-		map.AddTBString("DTSearchKey", null, "日期查询字段", true, false, 0, 20, 20);
-
 
 		map.AddTBString("OrgNo", null, "OrgNo", true, false, 0, 100, 32);
 

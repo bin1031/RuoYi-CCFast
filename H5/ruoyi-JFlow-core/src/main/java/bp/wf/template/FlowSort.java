@@ -24,11 +24,11 @@ public class FlowSort extends EntityTree
 	public final void setOrgNo(String value){
 		this.SetValByKey(FlowSortAttr.OrgNo, value);
 	}
-	public final String getDomainExt()  {
-		return this.GetValStrByKey(FlowSortAttr.DomainExt);
+	public final String getDomain()  {
+		return this.GetValStrByKey(FlowSortAttr.Domain);
 	}
-	public final void setDomainExt(String value){
-		this.SetValByKey(FlowSortAttr.DomainExt, value);
+	public final void setDomain(String value){
+		this.SetValByKey(FlowSortAttr.Domain, value);
 	}
 
 		///#endregion 属性.
@@ -82,11 +82,9 @@ public class FlowSort extends EntityTree
 		map.AddTBString(FlowSortAttr.OrgNo, "0", "组织编号(0为系统组织)", false, false, 0, 150, 30);
 		map.SetHelperAlert(FlowSortAttr.OrgNo, "用于区分不同组织的的流程,比如:一个集团有多个子公司,每个子公司都有自己的业务流程.");
 
-		map.AddTBString(FlowSortAttr.DomainExt, null, "域/系统编号", true, false, 0, 100, 30);
-		map.SetHelperAlert(FlowSortAttr.DomainExt, "用于区分不同系统的流程,比如:一个集团有多个子系统每个子系统都有自己的流程,就需要标记那些流程是那个子系统的.");
+		map.AddTBString(FlowSortAttr.Domain, null, "域/系统编号", true, false, 0, 100, 30);
+		map.SetHelperAlert(FlowSortAttr.Domain, "用于区分不同系统的流程,比如:一个集团有多个子系统每个子系统都有自己的流程,就需要标记那些流程是那个子系统的.");
 		map.AddTBInt(FlowSortAttr.Idx, 0, "目录显示顺序(发起列表)", true, false);
-		map.AddDDLSysEnum("DirType", 0, "目录类型", true, false, "DirType", "@0=目录@1=系统");
-		map.AddDDLSysEnum("MobileColorType", 0, "移动端颜色类型", true, false, "MobileColorType", "@0=蓝色@1=橙色@2=绿色");
 
 		this.set_enMap(map);
 		return this.get_enMap();
@@ -176,10 +174,10 @@ public class FlowSort extends EntityTree
 	protected boolean beforeUpdate() throws Exception
 	{
 		//更新流程引擎控制表.
-		String sql = "UPDATE WF_GenerWorkFlow SET DomainExt='" + this.getDomainExt() + "' WHERE FK_FlowSort='" + this.getNo() + "'";
+		String sql = "UPDATE WF_GenerWorkFlow SET Domain='" + this.getDomain() + "' WHERE FK_FlowSort='" + this.getNo() + "'";
 		DBAccess.RunSQL(sql);
 
-		// sql = "UPDATE WF_Flow SET DomainExt='" + this.DomainExt + "' WHERE FK_FlowSort='" + this.getNo() + "'";
+		// sql = "UPDATE WF_Flow SET Domain='" + this.Domain + "' WHERE FK_FlowSort='" + this.getNo() + "'";
 		//DBAccess.RunSQL(sql);
 
 		if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.Single)

@@ -1,7 +1,5 @@
 package bp.ccbill;
 
-import bp.da.DataRow;
-import bp.da.DataTable;
 import bp.en.*; import bp.en.Map;
 import bp.wf.*;
 import bp.*;
@@ -77,27 +75,6 @@ public class GenerBill extends Entity
 	public final void setTodoEmpsNum(int value) throws Exception {
 		SetValByKey(GenerBillAttr.TodoEmpsNum, value);
 	}
-	/// <summary>
-	/// 当前工作到的节点
-	/// </summary>
-	public final int getCurrIdx() {
-		return this.GetValIntByKey(GenerBillAttr.CurrIdx);
-	}
-	public final void setCurrIdx(int value) throws Exception {
-		SetValByKey(GenerBillAttr.CurrIdx, value);
-	}
-	public final String getCurrCheckerNos()  {
-		return this.GetValStrByKey(GenerBillAttr.CurrCheckerNos);
-	}
-	public final void setCurrCheckerNos(String value) throws Exception {
-		SetValByKey(GenerBillAttr.CurrCheckerNos, value);
-	}
-	public final String getCurrCheckerNames()  {
-		return this.GetValStrByKey(GenerBillAttr.CurrCheckerNames);
-	}
-	public final void setCurrCheckerNames(String value) throws Exception {
-		SetValByKey(GenerBillAttr.CurrCheckerNames, value);
-	}
 	/** 
 	 待办人员列表
 	*/
@@ -138,10 +115,10 @@ public class GenerBill extends Entity
 	 部门编号
 	*/
 	public final String getDeptNo()  {
-		return this.GetValStrByKey(GenerBillAttr.DeptNo);
+		return this.GetValStrByKey(GenerBillAttr.FK_Dept);
 	}
 	public final void setDeptNo(String value) throws Exception {
-		SetValByKey(GenerBillAttr.DeptNo, value);
+		SetValByKey(GenerBillAttr.FK_Dept, value);
 	}
 	/** 
 	 标题
@@ -281,22 +258,21 @@ public class GenerBill extends Entity
 	/** 
 	 当前节点名称
 	*/
-	public final String getIdxName()  {
-		return this.GetValStrByKey(GenerBillAttr.IdxName);
+	public final String getNDStepName()  {
+		return this.GetValStrByKey(GenerBillAttr.NDStepName);
 	}
-	public final void setIdxName(String value)  {
-		this.SetValByKey(GenerBillAttr.IdxName, value);
+	public final void setNDStepName(String value)  {
+		this.SetValByKey(GenerBillAttr.NDStepName, value);
 	}
 	/** 
 	 当前工作到的节点
 	*/
-	public final int getIdx() {
-		return this.GetValIntByKey(GenerBillAttr.Idx);
+	public final int getNDStep() {
+		return this.GetValIntByKey(GenerBillAttr.NDStep);
 	}
-	public final void setIdx(int value) throws Exception {
-		SetValByKey(GenerBillAttr.Idx, value);
+	public final void setNDStep(int value) throws Exception {
+		SetValByKey(GenerBillAttr.NDStep, value);
 	}
-
 	/** 
 	 工作单据状态
 	*/
@@ -380,7 +356,7 @@ public class GenerBill extends Entity
 
 		map.AddTBIntPK(GenerBillAttr.WorkID, 0, "WorkID", true, true);
 
-		map.AddTBString(GenerBillAttr.FK_FrmTree, null, "单据类别", true, false, 0, 100, 10);
+		map.AddTBString(GenerBillAttr.FK_FrmTree, null, "单据类别", true, false, 0, 10, 10);
 		map.AddTBString(GenerBillAttr.FrmID, null, "单据ID", true, false, 0, 100, 10);
 		map.AddTBString(GenerBillAttr.FrmName, null, "单据名称", true, false, 0, 200, 10);
 
@@ -393,15 +369,12 @@ public class GenerBill extends Entity
 		map.AddTBString(GenerBillAttr.StarterName, null, "创建人名称", true, false, 0, 200, 10);
 		map.AddTBString(GenerBillAttr.Sender, null, "发送人", true, false, 0, 200, 10);
 
-		map.AddTBString(GenerBillAttr.CurrCheckerNos, null, "当前审核人编号s", true, false, 0, 200, 10);
-		map.AddTBString(GenerBillAttr.CurrCheckerNames, null, "当前审核人名称s", true, false, 0, 200, 10);
-		map.AddTBInt(GenerBillAttr.CurrIdx, 0, "当前审核人步骤", true, false);
-
-		map.AddTBString("Msg", null, "信息", true, false, 0, 300, 10);
-
 		map.AddTBDateTime(GenerBillAttr.RDT, "记录日期", true, true);
 		map.AddTBDateTime(GenerBillAttr.SendDT, "单据活动时间", true, true);
-		map.AddTBString(GenerBillAttr.DeptNo, null, "部门", true, false, 0, 100, 10);
+		map.AddTBInt(GenerBillAttr.NDStep, 0, "步骤", true, false);
+		map.AddTBString(GenerBillAttr.NDStepName, null, "步骤名称", true, false, 0, 100, 10);
+
+		map.AddTBString(GenerBillAttr.FK_Dept, null, "部门", true, false, 0, 100, 10);
 		map.AddTBString(GenerBillAttr.DeptName, null, "部门名称", true, false, 0, 100, 10);
 		map.AddTBInt(GenerBillAttr.PRI, 1, "优先级", true, true);
 
@@ -416,88 +389,18 @@ public class GenerBill extends Entity
 		//参数.
 		map.AddTBString(GenerBillAttr.AtPara, null, "参数(单据运行设置临时存储的参数)", true, false, 0, 2000, 10);
 		map.AddTBString(GenerBillAttr.Emps, null, "参与人", true, false, 0, 4000, 10);
-		map.AddTBString(GenerBillAttr.EmpOfAll, null, "所有人员", true, false, 0, 4000, 10);
 		map.AddTBString(GenerBillAttr.GUID, null, "GUID", false, false, 0, 36, 10);
 		map.AddTBString(GenerBillAttr.FK_NY, null, "年月", false, false, 0, 7, 7);
 
-		//设置参数.
-		map.AddTBAtParas(3000);
+
 		this.set_enMap(map);
 		return this.get_enMap();
 	}
 
 		///#endregion
 
+
 		///#region 方法操作.
-
-	public final DataTable GenerToolbar()
-{
-	///#region 单据功能.
-	DataTable dt = new DataTable();
-	dt.Columns.Add("No");
-	dt.Columns.Add("Name");
-	dt.Columns.Add("Icon");
-	dt.Columns.Add("GroupID");
-
-	DataRow dr = dt.NewRow();
-
-	if (this.getBillState() == BillState.Draft || this.getBillState() == BillState.Blank || this.getBillState() == BillState.Editing)
-	{
-		dr.setValue("No", "Save");
-		dr.setValue("Name", "保存表单");
-		dr.setValue("Icon", "Save");
-		dr.setValue("GroupID", "MyBill");
-		dt.Rows.add(dr);
-
-		dr = dt.NewRow();
-		dr.setValue("No", "SaveAndFrmOver");
-		dr.setValue("Name", "保存并归档");
-		dr.setValue("Icon", "Save");
-		dr.setValue("GroupID", "MyBill");
-		dt.Rows.add(dr);
-
-		dr = dt.NewRow();
-		dr.setValue("No", "FrmOver");
-		dr.setValue("Name", "归档");
-		dr.setValue("Icon", "New");
-		dr.setValue("GroupID", "MyBill");
-		dt.Rows.add(dr);
-
-		dr = dt.NewRow();
-		dr.setValue("No", "Delete");
-		dr.setValue("Name", "删除");
-		dr.setValue("Icon", "Delete");
-		dr.setValue("GroupID", "MyBill");
-		dt.Rows.add(dr);
-	}
-
-	//归档
-	if (this.getBillState() == BillState.FrmOver)
-	{
-		dr = dt.NewRow();
-		dr.setValue("No", "ArchiveUn");
-		dr.setValue("Name", "撤销归档");
-		dr.setValue("Icon", "Redo");
-		dr.setValue("GroupID", "MyBill");
-		dt.Rows.add(dr);
-	}
-
-	dr = dt.NewRow();
-	dr.setValue("No", "MyBill");
-	dr.setValue("Name", "原始表单");
-	dr.setValue("Icon", "Call");
-	dr.setValue("GroupID", "MyBill");
-	dt.Rows.add(dr);
-	///#endregion 单据功能.
-
-	return dt;
-}
-
-	@Override
-		protected  boolean beforeUpdateInsertAction() throws Exception {
-			this.SetValByKey(GenerBillAttr.SendDT, bp.da.DataType.getCurrentDateTime());
-			return super.beforeUpdateInsertAction();
-		}
 
 		///#endregion 方法操作.
 }

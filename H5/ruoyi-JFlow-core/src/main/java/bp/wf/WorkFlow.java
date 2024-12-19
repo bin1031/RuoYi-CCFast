@@ -13,7 +13,7 @@ import java.util.*;
 import java.time.*;
 import java.math.*;
 
-/**
+/** 
  WF 的摘要说明。
  工作流
  这里包含了两个方面
@@ -24,7 +24,7 @@ public class WorkFlow
 {
 
 		///#region 当前工作统计信息
-	/**
+	/** 
 	 正常范围的运行的个数。
 	*/
 	public static int NumOfRuning(String FK_Emp)
@@ -32,7 +32,7 @@ public class WorkFlow
 		String sql = "SELECT COUNT(*) FROM V_WF_CURRWROKS WHERE FK_Emp='" + FK_Emp + "' AND WorkTimeState=0";
 		return DBAccess.RunSQLReturnValInt(sql);
 	}
-	/**
+	/** 
 	 进入警告期限的个数
 	*/
 	public static int NumOfAlert(String FK_Emp)
@@ -40,7 +40,7 @@ public class WorkFlow
 		String sql = "SELECT COUNT(*) FROM V_WF_CURRWROKS WHERE FK_Emp='" + FK_Emp + "' AND WorkTimeState=1";
 		return DBAccess.RunSQLReturnValInt(sql);
 	}
-	/**
+	/** 
 	 逾期
 	*/
 	public static int NumOfTimeout(String FK_Emp)
@@ -53,9 +53,9 @@ public class WorkFlow
 
 
 		///#region  权限管理
-	/**
+	/** 
 	 是不是能够作当前的工作。
-
+	 
 	 @param empId 工作人员ID
 	 @return 是不是能够作当前的工作
 	*/
@@ -100,14 +100,14 @@ public class WorkFlow
 
 
 		///#region 流程公共方法
-	/**
+	/** 
 	 执行驳回
 	 应用场景:子流程向分合点驳回时
-
+	 
 	 @param fid
 	 @param fk_node 被驳回的节点
 	 @param msg
-	 @return
+	 @return 
 	*/
 	public final String DoHungupReject(long fid, int fk_node, String msg) throws Exception {
 		GenerWorkerList wl = new GenerWorkerList();
@@ -136,9 +136,9 @@ public class WorkFlow
 		return "工作已经驳回到(" + wl.getEmpNo() + " , " + wl.getEmpName() + ")";
 		// wl.HisNode
 	}
-	/**
+	/** 
 	 逻辑删除流程
-
+	 
 	 @param msg 逻辑删除流程原因，可以为空。
 	*/
 	public final void DoDeleteWorkFlowByFlag(String msg)
@@ -161,7 +161,7 @@ public class WorkFlow
 			//记录日志 感谢 itdos and 888 , 提出了这个问题..
 			wn.AddToTrack(ActionType.DeleteFlowByFlag, WebUser.getNo(), WebUser.getName(), wn.getHisNode().getNodeID(), wn.getHisNode().getName(), msg);
 
-			//更新-流程数据表的状态.
+			//更新-流程数据表的状态. 
 			String sql = "UPDATE  " + this.getHisFlow().getPTable() + " SET WFState=" + WFState.Delete.getValue() + " WHERE OID=" + this.getWorkID();
 			DBAccess.RunSQL(sql);
 
@@ -185,9 +185,9 @@ public class WorkFlow
 			throw new RuntimeException(e);
 		}
 	}
-	/**
+	/** 
 	 恢复逻辑删除流程
-
+	 
 	 @param msg 回复原因,可以为空.
 	*/
 	public final void DoUnDeleteWorkFlowByFlag(String msg)
@@ -213,9 +213,9 @@ public class WorkFlow
 			throw new RuntimeException(e);
 		}
 	}
-	/**
+	/** 
 	 删除已经完成的流程
-
+	 
 	 @param flowNo 流程编号
 	 @param workID 工作ID
 	 @param isDelSubFlow 是否要删除子流程
@@ -322,14 +322,14 @@ public class WorkFlow
 		Log.DebugWriteInfo("@[" + fl.getName() + "]流程被[" + WebUser.getNo() + WebUser.getName() + "]删除，WorkID[" + workID + "]。");
 		return "已经完成的流程被您删除成功.";
 	}
-	/**
+	/** 
 	 执行驳回
 	 应用场景:子流程向分合点驳回时
-
+	 
 	 @param fid
 	 @param fk_node 被驳回的节点
 	 @param msg
-	 @return
+	 @return 
 	*/
 	public final String DoReject(long fid, int fk_node, String msg) throws Exception {
 		GenerWorkerList wl = new GenerWorkerList();
@@ -358,9 +358,9 @@ public class WorkFlow
 		return "工作已经驳回到(" + wl.getEmpNo() + " , " + wl.getEmpName() + ")";
 		// wl.HisNode
 	}
-	/**
+	/** 
 	 删除子线程
-
+	 
 	 @return 返回删除结果.
 	*/
 	private String DoDeleteSubThread() throws Exception {
@@ -416,7 +416,7 @@ public class WorkFlow
 		{
 			/* 目前还没有必要，因为在分流点,才有计算完成率的需求. */
 			String sql = "";
-			/*
+			/* 
 			 * 取出来获取停留点,没有获取到说明没有任何子线程到达合流点的位置.
 			 */
 			sql = "SELECT FK_Node FROM WF_GenerWorkerlist WHERE WorkID=" + this.getFID() + " AND IsPass=3";
@@ -448,7 +448,7 @@ public class WorkFlow
 						WorkFlow wf = new WorkFlow(this.getHisFlow(), this.getFID());
 						info += "@所有的子线程已经结束。";
 						info += "@结束主流程信息。";
-						info += "@" + wf.DoFlowOver(ActionType.FlowOver, "合流点流程结束", null, null, WFState.CompleteEnd);
+						info += "@" + wf.DoFlowOver(ActionType.FlowOver, "合流点流程结束", null, null);
 					}
 
 					BigDecimal passRate = ok.divide(all).multiply(new BigDecimal("100"));
@@ -498,9 +498,9 @@ public class WorkFlow
 
 		return "子线程被删除成功.";
 	}
-	/**
+	/** 
 	 删除已经完成的流程
-
+	 
 	 @param workid 工作ID
 	 @param isDelSubFlow 是否删除子流程
 	 @return 删除错误会抛出异常
@@ -519,12 +519,12 @@ public class WorkFlow
 		String toEmps = gwf.getEmps().replace('@', ','); //流程的所有处理人
 		if (i != 0)
 		{
-			if (gwf.getIsOver()==false)
+			if (gwf.getWFState() != WFState.Complete)
 			{
 				WorkFlow wf = new WorkFlow(workid);
-				//发送退回消息
+				//发送退回消息 
 				PushMsgs pms1 = new PushMsgs();
-				pms1.Retrieve(PushMsgAttr.NodeID, gwf.getNodeID(), PushMsgAttr.EventNo, EventListFlow.AfterFlowDel, null);
+				pms1.Retrieve(PushMsgAttr.FK_Node, gwf.getNodeID(), PushMsgAttr.FK_Event, EventListFlow.AfterFlowDel, null);
 				Node node = new Node(gwf.getNodeID());
 				for (PushMsg pm : pms1.ToJavaList())
 				{
@@ -547,15 +547,15 @@ public class WorkFlow
 		String strs = "";
 		for (FrmNode frmNode : fns.ToJavaList())
 		{
-			if (strs.contains("@" + frmNode.getFrmID()) == true)
+			if (strs.contains("@" + frmNode.getFKFrm()) == true)
 			{
 				continue;
 			}
 
-			strs += "@" + frmNode.getFrmID() + "@";
+			strs += "@" + frmNode.getFKFrm() + "@";
 			try
 			{
-				MapData md = new MapData(frmNode.getFrmID());
+				MapData md = new MapData(frmNode.getFKFrm());
 				DBAccess.RunSQL("DELETE FROM " + md.getPTable() + " WHERE OID=" + workid);
 			}
 			catch (java.lang.Exception e)
@@ -579,9 +579,9 @@ public class WorkFlow
 		// 删除单据信息.
 		DBAccess.RunSQL("DELETE FROM WF_CCList WHERE WorkID=" + workid);
 
-		//发送退回消息
+		//发送退回消息 
 		PushMsgs pms = new PushMsgs();
-		pms.Retrieve(PushMsgAttr.NodeID, gwf.getNodeID(), PushMsgAttr.EventNo, EventListFlow.AfterFlowDel, null);
+		pms.Retrieve(PushMsgAttr.FK_Node, gwf.getNodeID(), PushMsgAttr.FK_Event, EventListFlow.AfterFlowDel, null);
 		Node pnd = new Node(gwf.getNodeID());
 		for (PushMsg pm : pms.ToJavaList())
 		{
@@ -620,7 +620,7 @@ public class WorkFlow
 			{
 				try
 				{
-					DBAccess.RunSQL("DELETE FROM " + dtl.getPTable() + " WHERE RefPK = " + workid );
+					DBAccess.RunSQL("DELETE FROM " + dtl.getPTable());
 				}
 				catch (java.lang.Exception e2)
 				{
@@ -633,7 +633,7 @@ public class WorkFlow
 		{
 			try
 			{
-				DBAccess.RunSQL("DELETE FROM " + dtl.getPTable() + " WHERE RefPK = " + workid );
+				DBAccess.RunSQL("DELETE FROM " + dtl.getPTable());
 			}
 			catch (java.lang.Exception e3)
 			{
@@ -648,9 +648,9 @@ public class WorkFlow
 
 			///#endregion 正常的删除信息.
 	}
-	/**
+	/** 
 	 删除子线程
-
+	 
 	 @return 删除的消息
 	*/
 	public final String DoDeleteSubThread2015() throws Exception {
@@ -718,7 +718,7 @@ public class WorkFlow
 
 			/* 目前还没有必要，因为在分流点,才有计算完成率的需求. */
 			String sql = "";
-			/*
+			/* 
 			 * 取出来获取停留点,没有获取到说明没有任何子线程到达合流点的位置.
 			 */
 
@@ -751,7 +751,7 @@ public class WorkFlow
 						WorkFlow wf = new WorkFlow(this.getHisFlow(), this.getFID());
 						info += "@所有的子线程已经结束。";
 						info += "@结束主流程信息。";
-						info += "@" + wf.DoFlowOver(ActionType.FlowOver, "合流点流程结束", null, null, WFState.CompleteEnd);
+						info += "@" + wf.DoFlowOver(ActionType.FlowOver, "合流点流程结束", null, null);
 					}
 
 					BigDecimal passRate = ok.divide(all.multiply(BigDecimal.valueOf(100)));
@@ -820,14 +820,14 @@ public class WorkFlow
 				if (ndMain.getItIsHL() == true)
 				{
 					/* 有可能是当前节点已经到了合流节点上去了, 要判断合流节点是否有代办？如果没有代办，就撤销到分流节点上去.
-					 *
+					 * 
 					 * 就要检查他是否有代办.
 					 */
 					mysql = "SELECT COUNT(*)  as Num FROM WF_GenerWorkerlist WHERE IsPass=0 AND FK_Node=" + gwfMain.getNodeID();
 					num = DBAccess.RunSQLReturnValInt(mysql);
 					if (num == 0)
 					{
-						/*如果没有待办，就说明，当前节点已经运行到合流节点，但是不符合合流节点的完成率，导致合流节点上的人员看不到待办.
+						/*如果没有待办，就说明，当前节点已经运行到合流节点，但是不符合合流节点的完成率，导致合流节点上的人员看不到待办. 
 						 * 这种情况，就需要让当前分流节点产生待办.
 						 */
 
@@ -865,9 +865,9 @@ public class WorkFlow
 		return "子线程被删除成功.";
 	}
 
-	/**
+	/** 
 	 彻底的删除流程
-
+	 
 	 @param isDelSubFlow 是否要删除子流程
 	 @return 删除的消息
 	*/
@@ -897,15 +897,15 @@ public class WorkFlow
 		String strs = "";
 		for (FrmNode nd : fns.ToJavaList())
 		{
-			if (strs.contains("@" + nd.getFrmID()) == true)
+			if (strs.contains("@" + nd.getFKFrm()) == true)
 			{
 				continue;
 			}
 
-			strs += "@" + nd.getFrmID() + "@";
+			strs += "@" + nd.getFKFrm() + "@";
 			try
 			{
-				MapData md = new MapData(nd.getFrmID());
+				MapData md = new MapData(nd.getFKFrm());
 				DBAccess.RunSQL("DELETE FROM " + md.getPTable() + " WHERE OID=" + this.getWorkID());
 			}
 			catch (java.lang.Exception e)
@@ -994,7 +994,7 @@ public class WorkFlow
 		if (this.getFID() != 0)
 		{
 			String sql = "";
-			/*
+			/* 
 			 * 取出来获取停留点,没有获取到说明没有任何子线程到达合流点的位置.
 			 */
 			sql = "SELECT FK_Node FROM WF_GenerWorkerlist WHERE WorkID=" + wn.getHisWork().getFID() + " AND IsPass=3";
@@ -1089,11 +1089,11 @@ public class WorkFlow
 		return info;
 	}
 
-	/**
+	/** 
 	 删除工作流程记录日志，并保留运动轨迹.
-
+	 
 	 @param isDelSubFlow 是否要删除子流程
-	 @return
+	 @return 
 	*/
 	public final String DoDeleteWorkFlowByWriteLog(String info, boolean isDelSubFlow) throws Exception {
 		GERpt rpt = new GERpt("ND" + Integer.parseInt(this.getHisFlow().getNo()) + "Rpt", this.getWorkID());
@@ -1124,9 +1124,9 @@ public class WorkFlow
 
 
 		///#region 流程的强制终止\删除 或者恢复使用流程,
-	/**
+	/** 
 	 恢复流程.
-
+	 
 	 @param msg 回复流程的原因
 	*/
 	public final void DoComeBackWorkFlow(String msg)
@@ -1138,7 +1138,7 @@ public class WorkFlow
 			gwf.setWFState(WFState.Runing);
 			gwf.DirectUpdate();
 
-			// 增加消息
+			// 增加消息 
 			WorkNode wn = this.GetCurrentWorkNode();
 			GenerWorkerLists wls = new GenerWorkerLists(wn.getHisWork().getOID(), String.valueOf(wn.getHisNode().getNodeID()));
 			if (wls.size() == 0)
@@ -1162,10 +1162,10 @@ public class WorkFlow
 
 		///#endregion
 
-	/**
+	/** 
 	 得到当前的进行中的工作。
-
-	 @return
+	 
+	 @return 		 
 	*/
 	public final WorkNode GetCurrentWorkNode() throws Exception {
 		int currNodeID = 0;
@@ -1198,14 +1198,13 @@ public class WorkFlow
 		work.setFID(gwf.getFID());
 
 		WorkNode wn = new WorkNode(work, nd);
-		wn.setHisGenerWorkFlow(gwf);
 		return wn;
 	}
-	/**
+	/** 
 	 结束分流的节点
-
+	 
 	 @param gwf
-	 @return
+	 @return 
 	*/
 	public final String DoFlowOverFeiLiu(GenerWorkFlow gwf) throws Exception {
 		// 查询出来有少没有完成的流程。
@@ -1229,10 +1228,10 @@ public class WorkFlow
 				return "@当前的工作已经完成。";
 		}
 	}
-	/**
+	/** 
 	 处理子线程完成.
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String DoFlowThreadOver() throws Exception {
 		GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
@@ -1257,41 +1256,34 @@ public class WorkFlow
 	}
 
 
-	/// <summary>
-	/// 执行流程完成
-	/// </summary>
-	/// <param name="at"></param>
-	/// <param name="stopMsg"></param>
-	/// <param name="currNode"></param>
-	/// <param name="rpt"></param>
-	/// <param name="wfStateOver">结束类型:自定义参数</param>
-	/// <param name="empNo"></param>
-	/// <param name="empName"></param>
-	/// <returns></returns>
-	public final String DoFlowOver(ActionType at, String stopMsg, Node currNode, GERpt rpt, String empNo) throws Exception {
-		return DoFlowOver(at, stopMsg, currNode, rpt, null, empNo, "");
+	/** 
+	 执行流程完成
+	 
+	 @param at
+	 @param stopMsg
+	 @param currNode
+	 @param rpt
+	 @param stopFlowType 结束类型:自定义参数
+	 @param empNo
+	 @return
+	*/
+
+	public final String DoFlowOver(ActionType at, String stopMsg, Node currNode, GERpt rpt, int stopFlowType, String empNo) throws Exception {
+		return DoFlowOver(at, stopMsg, currNode, rpt, stopFlowType, empNo, "");
 	}
-	public final String DoFlowOver(ActionType at, String stopMsg, Node currNode, GERpt rpt, String empNo, String empName) throws Exception {
-		return DoFlowOver(at, stopMsg, currNode, rpt, WFState.CompleteEnd, empNo, empName);
-	}
-	public final String DoFlowOver(ActionType at, String stopMsg, Node currNode, GERpt rpt, WFState wfStateOver) throws Exception {
-		return DoFlowOver(at, stopMsg, currNode, rpt, wfStateOver, "", "");
+
+	public final String DoFlowOver(ActionType at, String stopMsg, Node currNode, GERpt rpt, int stopFlowType) throws Exception {
+		return DoFlowOver(at, stopMsg, currNode, rpt, stopFlowType, "", "");
 	}
 
 	public final String DoFlowOver(ActionType at, String stopMsg, Node currNode, GERpt rpt) throws Exception {
-		return DoFlowOver(at, stopMsg, currNode, rpt, WFState.CompleteEnd, "", "");
+		return DoFlowOver(at, stopMsg, currNode, rpt, 1, "", "");
 	}
-	public int _IsComplete = 0;
 
-	public final String DoFlowOver(ActionType at, String stopMsg, Node currNode, GERpt rpt, WFState wfStateOver, String empNo, String empName) throws Exception {
+	public final String DoFlowOver(ActionType at, String stopMsg, Node currNode, GERpt rpt, int stopFlowType, String empNo, String empName) throws Exception {
 		if (null == currNode)
 		{
 			return "err@当前节点为空..";
-		}
-
-		if (wfStateOver != WFState.CompleteEnd && wfStateOver != WFState.CompleteByNode)
-		{
-			throw new Exception("err@流程状态设置错误,不是结束状态:CompleteEnd/CompleteByNode");
 		}
 
 		if (DataType.IsNullOrEmpty(stopMsg))
@@ -1301,17 +1293,6 @@ public class WorkFlow
 
 		//获得当前的节点.
 		WorkNode wn = this.GetCurrentWorkNode();
-		if(rpt == null)
-		{
-			GERpt rptGe = this.getHisFlow().getHisGERpt();
-			if (wn.getHisNode().getItIsSubThread() == true)
-				rptGe.SetValByKey("OID", this.getHisGenerWorkFlow().getFID());
-			else
-				rptGe.SetValByKey("OID", this.getWorkID());
-
-			rptGe.RetrieveFromDBSources();
-			rpt = rptGe;
-		}
 		wn.rptGe = rpt;
 
 		//调用结束前事件.
@@ -1381,13 +1362,11 @@ public class WorkFlow
 
 		// 设置流程完成状态.
 		ps = new Paras();
-		if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3
-				|| SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB
-				|| SystemConfig.getAppCenterDBType() == DBType.UX || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
+		if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.UX)
 		{
 			ps.SQL = "UPDATE " + this.getHisFlow().getPTable() + " SET  FlowEmps= FlowEmps ||'" + emps + "', WFState=:WFState,WFSta=:WFSta WHERE OID=" + dbstr + "OID";
 		}
-		else if (SystemConfig.getAppCenterDBType() == DBType.MySQL  ||  SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL  ||  SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
+		else if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
 		{
 			ps.SQL = "UPDATE " + this.getHisFlow().getPTable() + " SET FlowEmps= CONCAT(FlowEmps ,'" + emps + "'), WFState=" + dbstr + "WFState,WFSta=" + dbstr + "WFSta WHERE OID=" + dbstr + "OID";
 		}
@@ -1396,7 +1375,7 @@ public class WorkFlow
 			ps.SQL = "UPDATE " + this.getHisFlow().getPTable() + " SET FlowEmps= FlowEmps + '" + emps + "', WFState=" + dbstr + "WFState,WFSta=" + dbstr + "WFSta WHERE OID=" + dbstr + "OID";
 		}
 
-		ps.Add("WFState", wfStateOver.getValue());
+		ps.Add("WFState", WFState.Complete.getValue());
 		ps.Add("WFSta", WFSta.Complete.getValue());
 		ps.Add("OID", this.getWorkID());
 		DBAccess.RunSQL(ps);
@@ -1417,11 +1396,8 @@ public class WorkFlow
 			gwf.setEmps(gwf.getEmps() + "@" + WebUser.getNo() + "," + WebUser.getName());
 		}
 
-		gwf.setWFState(wfStateOver);
-		if (wfStateOver == WFState.CompleteByNode)
-			gwf.SetPara("StopFlowType", 1); //结束流程类型.
-		else
-			gwf.SetPara("StopFlowType", 0); //结束流程类型.
+		gwf.setWFState(WFState.Complete);
+		gwf.SetPara("StopFlowType", stopFlowType); //结束流程类型.
 		gwf.Update();
 
 		//生成关键字.
@@ -1430,26 +1406,9 @@ public class WorkFlow
 		String sendSuccess = ExecEvent.DoNode(EventListNode.SendSuccess, wn);
 
 		//调用结束后事件.
-		String result = ExecEvent.DoFlow(EventListFlow.FlowOverAfter, wn, null);
-		if(result!=null)
-			stopMsg +=result;
+		stopMsg += ExecEvent.DoFlow(EventListFlow.FlowOverAfter, wn, null);
 
-		//处理单据实体.
-		if (DataType.IsNullOrEmpty(gwf.GetParaString("BillFrmID")) == false)
-		{
-			String frmID = gwf.GetParaString("BillFrmID");
-			GEEntityOID gE = new GEEntityOID(frmID, gwf.getWorkID()); //设置完成.
-			gE.SetValByKey("BillState", 100); //设置已完成.
-			gE.Update(); //更新.
-		}
-		if (DataType.IsNullOrEmpty(gwf.GetParaString("EntityNoNameFrmID")) == false)
-		{
-			//string frmID = gwf.GetParaString("EntityNoNameFrmID");
-			//GEEntityNoName gE = new GEEntityNoName(frmID); //设置完成.
-			//gE.SetValByKey("BillState", 3); //设置已完成.
-			//gE.Update(); //更新.
-		}
-				///#endregion 处理后续的业务.
+			///#endregion 处理后续的业务.
 
 		//执行最后一个子流程发送后的检查，不管是否成功，都要结束该流程。
 		stopMsg += WorkNodePlus.SubFlowEvent(wn);
@@ -1484,21 +1443,6 @@ public class WorkFlow
 				DBAccess.RunSQL("UPDATE " + rpt.getEnMap().getPhysicsTable() + " SET BillState=100 WHERE OID=" + this.getWorkID());
 			}
 		}
-		//修改绑定表单中BillState的状态
-		if(wn.getHisNode().getHisFormType() == NodeFormType.RefOneFrmTree){
-			Work wk = wn.getHisNode().getHisWork();
-			String table = wk.getEnMap().getPhysicsTable();
-			if(DBAccess.IsExitsTableCol(table,"BillState") == true){
-				DBAccess.RunSQL("UPDATE "+table+" SET BillState=100 WHERE OID="+this.getWorkID());
-			}
-			/*Work wk = wn.getHisNode().getHisWork();
-			wk.setOID(this.getWorkID());
-			if(wk.RetrieveFromDBSources()==1 && wk.getEnMap().getAttrs().contains("BillState") == true){
-				wk.SetValByKey("BillState", 100);
-				wk.DirectUpdate();
-			}*/
-		}
-
 		if (sendSuccess != null)
 		{
 			return "@" + sendSuccess + stopMsg;
@@ -1506,9 +1450,9 @@ public class WorkFlow
 
 		return stopMsg;
 	}
-	/**
+	/** 
 	 归档关键字查询
-
+	 
 	 @param gwf
 	 @param en
 	*/
@@ -1565,9 +1509,9 @@ public class WorkFlow
 		return Integer.parseInt(this.getHisFlow().getNo() + "01");
 	}
 
-	/**
+	/** 
 	 执行冻结
-
+	 
 	 @param fixMsg 冻结原因
 	*/
 	public final String DoFix(String fixMsg) throws Exception {
@@ -1606,25 +1550,14 @@ public class WorkFlow
 	ps.Add(GenerWorkFlowAttr.WorkID, this.getWorkID());
 		DBAccess.RunSQL(ps);
 
-		Node nd = new Node(this.getHisGenerWorkFlow().getNodeID());
-		if(nd.getTodolistModel() == TodolistModel.Order || nd.getTodolistModel() == TodolistModel.Teamup || nd.getTodolistModel() == TodolistModel.TeamupGroupLeader){
-			ps = new Paras();
-			ps.SQL = "UPDATE WF_GenerWorkerlist SET IsPass=" + dbstr + "IsPass WHERE WorkID=" + dbstr + "WorkID AND FK_Node=" + this.getHisGenerWorkFlow().getNodeID()+" AND FK_Emp="+dbstr+"FK_Emp";
-			ps.Add(GenerWorkerListAttr.IsPass, 9);
-			ps.Add(GenerWorkerListAttr.WorkID, this.getWorkID());
-			ps.Add(GenerWorkerListAttr.FK_Emp, WebUser.getNo());
-			DBAccess.RunSQL(ps);
-		}else{
-			ps = new Paras();
-			ps.SQL = "UPDATE WF_GenerWorkerlist SET IsPass=" + dbstr + "IsPass WHERE WorkID=" + dbstr + "WorkID AND FK_Node=" + this.getHisGenerWorkFlow().getNodeID();
-			ps.Add(GenerWorkerListAttr.IsPass, 9);
-			ps.Add(GenerWorkerListAttr.WorkID, this.getWorkID());
-			DBAccess.RunSQL(ps);
-		}
+		ps = new Paras();
+		ps.SQL = "UPDATE WF_GenerWorkerlist SET IsPass=" + dbstr + "IsPass WHERE WorkID=" + dbstr + "WorkID AND FK_Node=" + this.getHisGenerWorkFlow().getNodeID();
+		ps.Add(GenerWorkerListAttr.IsPass, 9);
+	ps.Add(GenerWorkerListAttr.WorkID, this.getWorkID());
+		DBAccess.RunSQL(ps);
 
 
-
-		// 更新流程报表的状态。
+		// 更新流程报表的状态。 
 		ps = new Paras();
 		ps.SQL = "UPDATE " + this.getHisFlow().getPTable() + " SET WFState=" + dbstr + "WFState WHERE OID=" + dbstr + "OID";
 		ps.Add(GERptAttr.WFState, sta);
@@ -1637,9 +1570,9 @@ public class WorkFlow
 
 		return this.getWorkID() + "-" + this.getHisFlow().getName() + "已经成功执行冻结";
 	}
-	/**
+	/** 
 	 执行解除冻结
-
+	 
 	 @param unFixMsg 冻结原因
 	*/
 	public final String DoUnFix(String unFixMsg) throws Exception {
@@ -1679,31 +1612,15 @@ public class WorkFlow
 		Paras ps = new Paras();
 		ps.SQL = "UPDATE WF_GenerWorkFlow SET WFState=" + dbstr + "WFState WHERE WorkID=" + dbstr + "WorkID";
 		ps.Add(GenerWorkFlowAttr.WFState, sta);
-		ps.Add(GenerWorkFlowAttr.WorkID, this.getWorkID());
+	ps.Add(GenerWorkFlowAttr.WorkID, this.getWorkID());
 		DBAccess.RunSQL(ps);
 
-		// 更新流程报表的状态。
+		// 更新流程报表的状态。 
 		ps = new Paras();
 		ps.SQL = "UPDATE " + this.getHisFlow().getPTable() + " SET WFState=" + dbstr + "WFState WHERE OID=" + dbstr + "OID";
 		ps.Add(GERptAttr.WFState, sta);
 		ps.Add(GERptAttr.OID, this.getWorkID());
 		DBAccess.RunSQL(ps);
-		Node nd = new Node(this.getHisGenerWorkFlow().getNodeID());
-		if(nd.getTodolistModel() == TodolistModel.Order || nd.getTodolistModel() == TodolistModel.Teamup || nd.getTodolistModel() == TodolistModel.TeamupGroupLeader){
-			ps = new Paras();
-			ps.SQL = "UPDATE WF_GenerWorkerlist SET IsPass=" + dbstr + "IsPass WHERE WorkID=" + dbstr + "WorkID AND FK_Node=" + this.getHisGenerWorkFlow().getNodeID()+" AND FK_Emp="+dbstr+"FK_Emp";
-			ps.Add(GenerWorkerListAttr.IsPass, 0);
-			ps.Add(GenerWorkerListAttr.WorkID, this.getWorkID());
-			ps.Add(GenerWorkerListAttr.FK_Emp, WebUser.getNo());
-			DBAccess.RunSQL(ps);
-		}else{
-			ps = new Paras();
-			ps.SQL = "UPDATE WF_GenerWorkerlist SET IsPass=" + dbstr + "IsPass WHERE WorkID=" + dbstr + "WorkID AND FK_Node=" + this.getHisGenerWorkFlow().getNodeID();
-			ps.Add(GenerWorkerListAttr.IsPass, 0);
-			ps.Add(GenerWorkerListAttr.WorkID, this.getWorkID());
-			DBAccess.RunSQL(ps);
-		}
-
 
 		// 记录日志..
 		WorkNode wn = new WorkNode(this.getWorkID(), this.getHisGenerWorkFlow().getNodeID());
@@ -1716,11 +1633,11 @@ public class WorkFlow
 
 
 		///#region 基本属性
-	/**
+	/** 
 	 他的节点
 	*/
 	private Nodes _HisNodes = null;
-	/**
+	/** 
 	 节点s
 	*/
 	public final Nodes getHisNodes() throws Exception {
@@ -1730,11 +1647,11 @@ public class WorkFlow
 		}
 		return this._HisNodes;
 	}
-	/**
+	/** 
 	 工作节点s(普通的工作节点)
 	*/
 	private WorkNodes _HisWorkNodesOfWorkID = null;
-	/**
+	/** 
 	 工作节点s
 	*/
 	public final WorkNodes getHisWorkNodesOfWorkID() throws Exception {
@@ -1745,11 +1662,11 @@ public class WorkFlow
 		}
 		return this._HisWorkNodesOfWorkID;
 	}
-	/**
+	/** 
 	 工作节点s
 	*/
 	private WorkNodes _HisWorkNodesOfFID = null;
-	/**
+	/** 
 	 工作节点s
 	*/
 	public final WorkNodes getHisWorkNodesOfFID() throws Exception {
@@ -1760,11 +1677,11 @@ public class WorkFlow
 		}
 		return this._HisWorkNodesOfFID;
 	}
-	/**
+	/** 
 	 工作流程
 	*/
 	private Flow _HisFlow = null;
-	/**
+	/** 
 	 工作流程
 	*/
 	public final Flow getHisFlow()
@@ -1783,22 +1700,22 @@ public class WorkFlow
 	{
 		_HisGenerWorkFlow = value;
 	}
-	/**
+	/** 
 	 工作ID
 	*/
 	private long _WorkID = 0;
-	/**
+	/** 
 	 工作ID
 	*/
 	public final long getWorkID()
 	{
 		return this._WorkID;
 	}
-	/**
+	/** 
 	 工作ID
 	*/
 	private long _FID = 0;
-	/**
+	/** 
 	 工作ID
 	*/
 	public final long getFID()
@@ -1809,7 +1726,7 @@ public class WorkFlow
 	{
 		this._FID = value;
 	}
-	/**
+	/** 
 	 是否是干流
 	*/
 	public final boolean getItIsMainFlow()
@@ -1857,9 +1774,9 @@ public class WorkFlow
 		this._HisFlow = flow;
 		this._WorkID = wkid;
 	}
-	/**
+	/** 
 	 建立一个工作流事例
-
+	 
 	 @param flow 流程No
 	 @param wkid 工作ID
 	*/
@@ -1890,51 +1807,51 @@ public class WorkFlow
 		///#endregion
 
 
-//		///#region 运算属性
-//	public int _IsComplete = -1;
-//	/**
-//	 是不是完成
-//	*/
-//	public final boolean getItIsComplete() throws Exception {
-//
-//		//  bool s = !DBAccess.IsExits("select workid from WF_GenerWorkFlow WHERE WorkID=" + this.WorkID + " AND FK_Flow='" + this.HisFlow.getNo() + "'");
-//
-//		GenerWorkFlow generWorkFlow = new GenerWorkFlow(this.getWorkID());
-//		if (generWorkFlow.getWFState() == WFState.CompleteEnd)
-//		{
-//			return true;
-//		}
-//		else
-//		{
-//			return false;
-//		}
-//
-//	}
-//	/**
-//	 是不是完成
-//	*/
-//	public final String isCompleteStr() throws Exception {
-//		if (this.getItIsComplete())
-//		{
-//			return "已";
-//		}
-//		else
-//		{
-//			return "未";
-//		}
-//	}
-//
-//		///#endregion
+		///#region 运算属性
+	public int _IsComplete = -1;
+	/** 
+	 是不是完成
+	*/
+	public final boolean getItIsComplete() throws Exception {
+
+		//  bool s = !DBAccess.IsExits("select workid from WF_GenerWorkFlow WHERE WorkID=" + this.WorkID + " AND FK_Flow='" + this.HisFlow.getNo() + "'");
+
+		GenerWorkFlow generWorkFlow = new GenerWorkFlow(this.getWorkID());
+		if (generWorkFlow.getWFState() == WFState.Complete)
+		{
+			return true;
+		}
+		else
+		{
+			return false;
+		}
+
+	}
+	/** 
+	 是不是完成
+	*/
+	public final String isCompleteStr() throws Exception {
+		if (this.getItIsComplete())
+		{
+			return "已";
+		}
+		else
+		{
+			return "未";
+		}
+	}
+
+		///#endregion
 
 
 		///#region 静态方法
 
-	/**
+	/** 
 	 是否这个工作人员能执行这个工作
-
+	 
 	 @param nodeId 节点
 	 @param empId 工作人员
-	 @return 能不能执行
+	 @return 能不能执行 
 	*/
 	public static boolean IsCanDoWorkCheckByEmpStation(int nodeId, String empId)
 	{
@@ -1950,12 +1867,12 @@ public class WorkFlow
 		sql = "select FK_Node from WF_NodeStation WHERE FK_Node=" + nodeId + " AND ( FK_Station in (select FK_Station from Port_DeptEmpStation WHERE FK_Emp='" + empId + "') ) ";
 		return DBAccess.IsExits(sql);
 	}
-	/**
+	/** 
 	 是否这个工作人员能执行这个工作
-
+	 
 	 @param nodeId 节点
 	 @param dutyNo 工作人员
-	 @return 能不能执行
+	 @return 能不能执行 
 	*/
 	public static boolean IsCanDoWorkCheckByEmpDuty(int nodeId, String dutyNo)
 	{
@@ -1969,22 +1886,22 @@ public class WorkFlow
 			return true;
 		}
 	}
-	/**
+	/** 
 	 在物理上能构作这项工作的人员。
-
-	 @param nodeId 节点ID
-	 @return
+	 
+	 @param nodeId 节点ID		 
+	 @return 
 	*/
 	public static DataTable CanDoWorkEmps(int nodeId)
 	{
 		String sql = "select a.FK_Node, b.EmpID from WF_NodeStation  a,  Port_DeptEmpStation b WHERE (a.FK_Station=b.FK_Station) AND (a.FK_Node=" + nodeId + " )";
 		return DBAccess.RunSQLReturnTable(sql);
 	}
-	/**
+	/** 
 	 GetEmpsBy
-
+	 
 	 @param dt
-	 @return
+	 @return 
 	*/
 	public final Emps GetEmpsBy(DataTable dt) throws Exception {
 		// 形成能够处理这件事情的用户几何。
@@ -2003,7 +1920,7 @@ public class WorkFlow
 		///#region 流程方法
 
 	private String _AppType = null;
-	/**
+	/** 
 	 虚拟目录的路径
 	*/
 	public final String getAppType()
@@ -2025,7 +1942,7 @@ public class WorkFlow
 		return _AppType;
 	}
 	private String _VirPath = null;
-	/**
+	/** 
 	 虚拟目录的路径
 	*/
 	public final String getVirPath()
@@ -2043,10 +1960,10 @@ public class WorkFlow
 		}
 		return _VirPath;
 	}
-	/**
+	/** 
 	 撤销挂起
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String DoHungupWork_Un() throws Exception {
 
@@ -2067,19 +1984,15 @@ public class WorkFlow
 
 		return "成功撤销.";
 	}
-	/**
+	/** 
 	 执行挂起
-
+	 
 	 @param way 挂起方式
 	 @param relData 释放日期
 	 @param hungNote 挂起原因
-	 @return
+	 @return 
 	*/
 	public final String DoHungup(HungupWay way, String relData, String hungNote) throws Exception {
-		Node nd = new Node(this.getHisGenerWorkFlow().getNodeID());
-		if(nd.getItIsStartNode())
-			return "err@开始节点不能启用挂起状态";
-
 		if (this.getHisGenerWorkFlow().getWFState() == WFState.Hungup)
 		{
 			return "err@当前已经是挂起的状态您不能执行在挂起.";
@@ -2104,21 +2017,19 @@ public class WorkFlow
 
 		/* 获取它的工作者，向他们发送消息。*/
 		GenerWorkerLists wls = new GenerWorkerLists(this.getWorkID(), this.getHisFlow().getNo());
+		//String mailDoc = "详细信息:<A href='" + url + "'>打开流程轨迹</A>.";
 		String title = "工作:" + this.getHisGenerWorkFlow().getTitle() + " 被" + WebUser.getName() + "挂起" + hungNote;
 		String emps = "";
-		int startNodeID = Integer.parseInt(Integer.parseInt(this.getHisFlow().getNo())+"01");
+
 		GenerWorkerList gwl = null;
 		for (GenerWorkerList wl : wls.ToJavaList())
 		{
-			if (wl.getItIsEnable() == false)//不发送给禁用的人。
-				continue;
-			//不发送给开始节点
-			if(wl.getNodeID() == startNodeID)
-				continue;
+			if (wl.getItIsEnable() == false)
+			{
+				continue; //不发送给禁用的人。
+			}
 
-			if(wl.getEmpNo().equals(WebUser.getNo()))
-				continue;
-
+			//BP.WF.Port.WFEmp emp = new bp.port.WFEmp(wl.EmpNo);
 			emps += wl.getEmpNo() + "," + wl.getEmpName() + ";";
 
 			gwl = wl;
@@ -2133,7 +2044,7 @@ public class WorkFlow
 
 
 		//发送人.
-		/*String[] sender = this.getHisGenerWorkFlow().getSender().split("[,]", -1);
+		String[] sender = this.getHisGenerWorkFlow().getSender().split("[,]", -1);
 		gwl.setEmpNo(sender[0]);
 		gwl.setEmpName(sender[1]);
 		gwl.setWorkID(this.getHisGenerWorkFlow().getWorkID());
@@ -2143,7 +2054,7 @@ public class WorkFlow
 		gwl.setSDT("2030-01-01 10:00");
 		gwl.setRDT(DataType.getCurrentDateTimess());
 		//   gwl.setFID(this.HisGenerWorkFlow.FID;
-		gwl.Save();*/
+		gwl.Save();
 
 		//更新挂起状态.
 		this.getHisGenerWorkFlow().setWFState(WFState.Hungup);
@@ -2158,7 +2069,7 @@ public class WorkFlow
 		this.getHisGenerWorkFlow().setHungupTime(DataType.getCurrentDateTime());
 		this.getHisGenerWorkFlow().Update();
 
-		// 更新流程报表的状态。
+		// 更新流程报表的状态。 
 		Paras ps = new Paras();
 		ps.SQL = "UPDATE " + this.getHisFlow().getPTable() + " SET WFState=" + dbstr + "WFState WHERE OID=" + dbstr + "OID";
 		ps.Add(GERptAttr.WFState, hungSta);
@@ -2171,10 +2082,10 @@ public class WorkFlow
 
 		return "已经成功执行挂起,并且已经通知给:" + emps;
 	}
-	/**
+	/** 
 	 同意挂起
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String HungupWorkAgree() throws Exception {
 		if (this.getHisGenerWorkFlow().getWFState() != WFState.Hungup)
@@ -2205,10 +2116,10 @@ public class WorkFlow
 		return "已经同意挂起.";
 	}
 
-	/**
+	/** 
 	 新增取消挂起的API
-
-	 @return
+	 
+	 @return 
 	 @exception Exception
 	*/
 	public final String CancelHungupWork() throws Exception {
@@ -2221,7 +2132,7 @@ public class WorkFlow
 		this.getHisGenerWorkFlow().setWFState(WFState.Runing); //这里仅仅更新大的状态就好，不在处理AtPara的参数状态.
 		this.getHisGenerWorkFlow().Update();
 
-		// 更新流程报表的状态。
+		// 更新流程报表的状态。 
 		String dbstr = SystemConfig.getAppCenterDBVarStr();
 		Paras ps = new Paras();
 		ps = new Paras();
@@ -2242,10 +2153,10 @@ public class WorkFlow
 		wn.AddToTrack(ActionType.UnHungup, WebUser.getNo(), WebUser.getName(), wn.getHisNode().getNodeID(), wn.getHisNode().getName(), "");
 		return "您已经取消挂起，该流程实例已经进入了正常运行状态.";
 	}
-	/**
+	/** 
 	 拒绝挂起 @wwh
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String HungupWorkReject(String msg) throws Exception {
 		if (this.getHisGenerWorkFlow().getWFState() != WFState.Hungup)
@@ -2261,7 +2172,7 @@ public class WorkFlow
 		this.getHisGenerWorkFlow().SetPara("HungupCheckMsg", msg); //拒绝原因.
 		this.getHisGenerWorkFlow().Update();
 
-		// 更新流程报表的状态。
+		// 更新流程报表的状态。 
 		String dbstr = SystemConfig.getAppCenterDBVarStr();
 		Paras ps = new Paras();
 		ps = new Paras();

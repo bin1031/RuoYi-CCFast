@@ -7,22 +7,18 @@ import bp.port.Dept;
 import bp.port.DeptAttr;
 import bp.port.Depts;
 import bp.tools.FileAccess;
-import bp.tools.StringUtils;
+import bp.wf.port.*;
 import bp.web.*;
 import bp.sys.*;
 import bp.en.*;
 import bp.difference.*;
 import bp.port.*;
-import bp.wf.port.admin2group.OrgAdminer;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.multipart.MultipartHttpServletRequest;
 
 import javax.servlet.http.HttpServletRequest;
 import java.util.*;
 import java.io.*;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 
 /** 
  页面功能实体
@@ -480,9 +476,9 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 	}
 
 		///#endregion
-    //单组织版组织结构导入
+
 	public final String Template_Save() throws Exception {
-		if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
+		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 		{
 			throw new RuntimeException("err@仅仅导入单组织版.");
 		}
@@ -505,7 +501,7 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 			ext = ".xlsx";
 		//设置文件名
 		String fileNewName = DataType.getCurrentDateByFormart("yyyyMMddHHmmss") + ext;
-		String filePath =  SystemConfig.getPathOfTemp() +  fileNewName;
+		String filePath =  bp.difference.SystemConfig.getPathOfTemp() +  fileNewName;
 		File tempFile = new File(filePath);
 		CommonFileUtils.upload(request, "file", tempFile);
 
@@ -530,7 +526,7 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 		}
 
 		//获得角色数据.
-		DataTable dtStation = DBLoad.ReadExcelFileToDataTable(filePath, sheetNameList.indexOf("岗位"));
+		DataTable dtStation = DBLoad.ReadExcelFileToDataTable(filePath, sheetNameList.indexOf("角色"));
 		for (int i = 0; i < dtStation.Columns.size(); i++)
 		{
 			String name = dtStation.Columns.get(i).ColumnName;
@@ -666,7 +662,7 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 
 			idx++;
 			//去的部门编号.
-			String strs = dr.getValue("部门名称").toString();
+			String strs = dr.getValue("部门名称") instanceof String ? (String)dr.getValue("部门名称") : null;
 			if (DataType.IsNullOrEmpty(strs) == true)
 			{
 				return "err@第[" + idx + "]行,人员[" + emp + "]部门不能为空:" + strs + ".";
@@ -696,7 +692,7 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 				isHave = false;
 				for (DataRow drDept : dtDept.Rows)
 				{
-					if (str.equals(drDept.getValue(0).toString()) == true)
+					if (str.equals(drDept.get(0).toString()) == true)
 					{
 						isHave = true;
 						break;
@@ -751,7 +747,7 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 				isHave = false;
 				for (DataRow drSta : dtStation.Rows)
 				{
-					if (str.equals(drSta.getValue(0).toString()) == true)
+					if (str.equals(drSta.get(0).toString()) == true)
 					{
 						isHave = true;
 						break;
@@ -771,7 +767,7 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 		String empStrs = ",";
 		for (DataRow item : dtEmp.Rows)
 		{
-			empStrs += item.getValue(0).toString() + ",";
+			empStrs += item.get(0).toString() + ",";
 		}
 		idx = 0;
 		for (DataRow dr : dtDept.Rows)
@@ -817,7 +813,7 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 		for (DataRow dr : dtStation.Rows)
 		{
 			idx++;
-			String str = dr.getValue(1).toString();
+			String str = dr.getValue(1) instanceof String ? (String)dr.getValue(1) : null;
 
 			//判断是否是空.
 			if (DataType.IsNullOrEmpty(str) == true)
@@ -851,7 +847,7 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 		for (DataRow dr : dtStation.Rows)
 		{
 			idx++;
-			String str = dr.getValue(0).toString();
+			String str = dr.getValue(0) instanceof String ? (String)dr.getValue(0) : null;
 
 			//判断是否是空.
 			if (DataType.IsNullOrEmpty(str) == true)
@@ -902,7 +898,7 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 		for (DataRow dr : dtDept.Rows)
 		{
 			//获得部门名称.
-			String deptName = dr.getValue(0).toString();
+			String deptName = dr.getValue(0) instanceof String ? (String)dr.getValue(0) : null;
 			if (deptName.equals("部门名称") == true)
 			{
 				continue;
@@ -1081,7 +1077,7 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 			ext = ".xlsx";
 		//设置文件名
 		String fileNewName = DataType.getCurrentDateByFormart("yyyyMMddHHmmss") + ext;
-		String filePath =  SystemConfig.getPathOfTemp() +  fileNewName;
+		String filePath =  bp.difference.SystemConfig.getPathOfTemp() +  fileNewName;
 		File tempFile = new File(filePath);
 		CommonFileUtils.upload(request, "file", tempFile);
 
@@ -1322,7 +1318,7 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 				}
 
 				//先看看数据是否有?
-				Station stationEn = new Station();
+				bp.port.Station stationEn = new bp.port.Station();
 				if (stationEn.Retrieve("Name", str) == 1)
 				{
 					continue;
@@ -1415,7 +1411,7 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 			str = str.trim();
 
 			//看看数据库是否存在.
-			StationType st = new StationType();
+			bp.port.StationType st = new bp.port.StationType();
 			if (st.IsExit("Name", str, "OrgNo", orgNo) == false)
 			{
 				st.setName(str);
@@ -1447,14 +1443,14 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 
 			//获得类型的外键的编号.
 			String stationTypeName = dr.getValue(dtStation.Columns.get(1).toString()).toString().trim();
-			StationType st = new StationType();
+			bp.port.StationType st = new bp.port.StationType();
 			if (st.Retrieve("Name", stationTypeName, "OrgNo", orgNo) == 0)
 			{
 				return "err@系统出现错误,没有找到岗位类型[" + stationTypeName + "]的数据.";
 			}
 
 			//看看数据库是否存在.
-			Station sta = new Station();
+			bp.port.Station sta = new bp.port.Station();
 			sta.setName(str);
 			sta.setOrgNo(orgNo);
 			sta.setIdx(idx);
@@ -1564,7 +1560,7 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 				//直属主管
 				String leader = dr.getValue(dtEmp.Columns.get(6)).toString(); //部门领导.
 
-				Emp emp = new Emp();
+				bp.port.Emp emp = new bp.port.Emp();
 				int i = emp.Retrieve("No", orgNo + "_" + empNo, "OrgNo", orgNo);
 				if (i >= 1)
 				{
@@ -1591,7 +1587,7 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 						return "err@部门名称不存在." + deptName;
 					}
 
-					DeptEmp de = new DeptEmp();
+					bp.port.DeptEmp de = new bp.port.DeptEmp();
 					de.setDeptNo(dept.getNo());
 					de.setDeptName(dept.getName());
 					de.setEmpNo(orgNo + "_" + empNo);
@@ -1603,7 +1599,7 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 
 				//插入岗位.
 				String[] staNames = stationNames.split("[,]", -1);
-				Station sta = new Station();
+				bp.port.Station sta = new bp.port.Station();
 				for (String staName : staNames)
 				{
 					if (DataType.IsNullOrEmpty(staName) == true)
@@ -1617,7 +1613,7 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 						return "err@岗位名称不存在." + staName;
 					}
 
-					DeptEmpStation des = new DeptEmpStation();
+					bp.port.DeptEmpStation des = new bp.port.DeptEmpStation();
 					des.setDeptNo(dept.getNo());
 					des.setEmpNo(orgNo + "_" + empNo);
 					des.setStationNo(sta.getNo());
@@ -1652,10 +1648,10 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 					emp.DirectUpdate();
 				}
 
-				emp.setPass(SystemConfig.getUserDefaultPass());
-				if(SystemConfig.getIsEnablePasswordEncryption())
+				emp.setPass(bp.difference.SystemConfig.getUserDefaultPass());
+				if(bp.difference.SystemConfig.getIsEnablePasswordEncryption())
 				{
-					String pass = bp.tools.MD5Utill.MD5Encode(SystemConfig.getUserDefaultPass(),"UTF8");
+					String pass = bp.tools.MD5Utill.MD5Encode(bp.difference.SystemConfig.getUserDefaultPass(),"UTF8");
 					emp.setPass(pass);
 				}
 
@@ -1678,7 +1674,6 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 
 		return "执行完成.";
 	}
-
 	public final String EmpDepts_Init() throws Exception {
 		String empNo = this.getEmpNo();
 		if (DataType.IsNullOrEmpty(empNo) == true)
@@ -1805,721 +1800,5 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 			dt.Rows.add(dr);
 		}
 		return bp.tools.Json.ToJson(dt);
-	}
-	//集团版组织结构导入，先清除再插入
-	public final String Template_SaveGroupIncByClear() throws Exception {
-
-		//获取数据
-		if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.GroupInc) {
-			return "err@必须是集团模式才能使用此接口导入组织结构.";
-		}
-
-		if(WebUser.getIsAdmin() == false){
-			return "err@必须是管理员账号才可以导入组织.";
-		}
-
-		HttpServletRequest request = getRequest();
-		String contentType = request.getContentType();
-		if (contentType == null || contentType.indexOf("multipart/form-data") == -1) {
-			throw new RuntimeException("ContentType不符合要求[ContentType=" + contentType + "]");
-		}
-
-		MultipartHttpServletRequest mrequest = CommonFileUtils.getMultipartHttpServletRequest(request);
-		MultipartFile requestFile = mrequest.getFile("file");
-		if (requestFile == null) {
-			return "err@没有获取到文件.";
-		}
-		String ext = ".xls";
-		String fileNmae = requestFile.getOriginalFilename();
-		if(fileNmae.endsWith(".xlsx"))
-			ext = ".xlsx";
-		//设置文件名
-		String fileNewName = DataType.getCurrentDateByFormart("yyyyMMddHHmmss") + ext;
-		String filePath =  SystemConfig.getPathOfTemp() +  fileNewName;
-		File tempFile = new File(filePath);
-		CommonFileUtils.upload(request, "file", tempFile);
-		//region 获得数据源.
-		List sheetNameList = Arrays.asList(DBLoad.GenerTableNames(filePath));
-		if (sheetNameList.size() < 5
-				|| sheetNameList.contains("组织") == false
-				|| sheetNameList.contains("部门") == false
-				|| sheetNameList.contains("岗位") == false
-				|| sheetNameList.contains("人员") == false
-				|| sheetNameList.contains("岗位类型") == false)
-		{
-			return "err@excel不符合要求，需要包含Sheet(组织、部门、人员、岗位、岗位类型).";
-		}
-		//获得组织数据.
-		DataTable dtOrg = DBLoad.ReadExcelFileToDataTable(filePath, sheetNameList.indexOf("组织"));
-		//获得部门数据.
-		DataTable dtDept = DBLoad.ReadExcelFileToDataTable(filePath, sheetNameList.indexOf("部门"));
-		//获得人员数据.
-		DataTable dtEmp = DBLoad.ReadExcelFileToDataTable(filePath, sheetNameList.indexOf("人员"));
-		//获得岗位数据.
-		DataTable dtStation = DBLoad.ReadExcelFileToDataTable(filePath, sheetNameList.indexOf("岗位"));
-		//获得岗位类型数据.
-		DataTable dtStationType = DBLoad.ReadExcelFileToDataTable(filePath, sheetNameList.indexOf("岗位类型"));
-		if (dtOrg==null || dtDept==null || dtEmp==null || dtStation==null || dtStationType==null
-				|| dtOrg.Rows.size() <= 0 || dtDept.Rows.size()<=0 || dtEmp.Rows.size()<=0
-				|| dtStation.Rows.size()<=0 || dtStationType.Rows.size()<=0) {
-			return "err@组织、部门、人员、岗位、岗位类型必须都要有数据";
-		}
-
-		//检测第一个组织id是否=100
-//		DataRow dOrg=dtOrg.Rows.get(0);
-//		if(!dOrg.getValue(0).toString().equals("100")){
-//			return "err@组织中第一行的组织ID必须是100";
-//		}
-		/*************部门数据校验*************************/
-		//检测第一个部门父id是否=0
-		DataRow dDept=dtDept.Rows.get(0);
-		if(!dDept.getValue(2).toString().equals("0")){
-			Log.DebugWriteInfo("集团组织数据导入错误 : err@部门中第一行的父部门ID必须是0" );
-			return "err@部门中第一行的父部门ID必须是0";
-		}
-		//检测部门id不重复
-		//检测父id是否存在
-		StringBuilder estr=new StringBuilder("err@");
-		AtomicInteger num= new AtomicInteger(2);
-       dtDept.Rows.stream().forEach(i->{
-            String deptID=i.getValue(0).toString();
-			String parentID=i.getValue(2).toString();
-			if(deptID.equals("") &&parentID.equals("")){
-				return;
-			}
-			if(deptID.equals(parentID)){
-				estr.append("部门数据错误：第").append(num.intValue()).append("行 部门ID和父ID不能相等;");
-			}
-		   List<DataRow> drc= dtDept.Rows.stream().filter(j->
-			    j.getValue(0).toString().equals(deptID)	||   j.getValue(0).toString().equals(parentID)
-		   ).collect(Collectors.toList());
-			if(drc.size()!=2 && !parentID.equals("0")){
-				estr.append("部门数据错误：第").append(num.intValue()).append("行 部门ID不唯一或父ID不存在、不唯一;");
-			}
-		   num.getAndIncrement();
-	   });
-      if(!estr.toString().equals("err@")){
-		  Log.DebugWriteInfo("集团组织数据导入错误 : " + estr.toString());
-		  return  estr.toString();
-	  }
-
-
-		/*************人员数据校验*************************/
-		//检测第一个人员是否是admin
-		DataRow dEmp=dtEmp.Rows.get(0);
-		if(!dEmp.getValue(0).toString().equals("admin")){
-			Log.DebugWriteInfo("集团组织数据导入错误 : err@人员中第一行的账号必须是admin" );
-			return "err@人员中第一行的账号必须是admin";
-		}
-		//检测人员id不重复
-		//检测部门id是否存在
-		//检测岗位是否存在
-		num.set(2);
-		dtEmp.Rows.stream().forEach(i->{
-			String empID=i.getValue(0).toString();
-			String deptID=i.getValue(2).toString();
-			String stationName=i.getValue(3).toString();
-			String orgNo=i.getValue(7).toString();
-			if(empID.equals("") &&deptID.equals("")){
-				return;
-			}
-			if(empID.equals("admin")){
-				num.getAndIncrement();
-				return;
-			}
-			List<DataRow> drc= dtEmp.Rows.stream().filter(j->
-					j.getValue(0).toString().equals(empID)
-			).collect(Collectors.toList());
-			if(drc.size()>1 ){
-				estr.append("人员数据错误：第").append(num.intValue()).append("行,"+empID+" 人员ID不唯一;");
-			}
-			drc= dtDept.Rows.stream().filter(j->
-					(","+deptID+",").contains(","+j.getValue(0).toString()+",")
-			).collect(Collectors.toList());
-			if(drc==null || drc.size()==0 || drc.size()<deptID.split(",").length){
-				estr.append("人员数据错误：第").append(num.intValue()).append("行, "+deptID+"部门ID不存在;");
-			}
-			//岗位可以空
-            if(stationName==null ||stationName.equals("")){
-				num.getAndIncrement();
-				return;
-			}
-			StringBuilder stations=new StringBuilder(",");
-			for(String str:stationName.split(";")){
-				for(String astr:str.split(",")){
-					stations.append(astr).append(",");
-				}
-			}
-			drc= dtStation.Rows.stream().filter(j->
-							stations.toString().contains(j.getValue(0).toString())
-			).collect(Collectors.toList());
-			if(drc==null || drc.size()==0){
-				estr.append("人员数据错误：第").append(num.intValue()).append("行,"+stations.toString()+" 岗位不存在;");
-			}
-			num.getAndIncrement();
-		});
-
-		if(!estr.toString().equals("err@")){
-			Log.DebugWriteInfo("集团组织数据导入错误 : " + estr.toString());
-			return  estr.toString();
-		}
-		/*************岗位数据校验*************************/
-		num.set(2);
-		StringBuilder ss=new StringBuilder(",");
-		dtStationType.Rows.stream().forEach(i->{
-			String type=i.getValue(0).toString();
-			if(type.equals("") ){
-				return;
-			}
-			ss.append(type).append(",");
-		});
-		//检测岗位类型是否存在
-		dtStation.Rows.stream().forEach(i->{
-			String type=i.getValue(1).toString();
-			String name=i.getValue(0).toString();
-			if(type.equals("") && name.equals("")){
-				return;
-			}
-			if(!ss.toString().contains(type)){
-				estr.append("岗位数据错误：第").append(num.intValue()).append("行 岗位类型不存在;");
-			}
-			num.getAndIncrement();
-		});
-		if(!estr.toString().equals("err@")){
-			Log.DebugWriteInfo("集团组织数据导入错误 : " + estr.toString());
-			return  estr.toString();
-		}
-
-		//数据操作
-		try {
-			//数据操作顺序
-//			1.组织：			port_org  port_orgadmin
-//			2.岗位：			port_station  port_stationtype
-//			3.部门：			port_dept
-//			4.人员：			port_emp
-//			5.人员  部门：	port_deptemp port_deptempstation
-//			业务：
-//			  1）人员数据中：  多个部门用英文逗号分隔（第一个部门为主部门）,
-//			  2）人员数据中：  部门下的多个岗位用英文逗号分隔，不同部门的岗位用英文分号分隔
-//	          根据以上2点，数据插入到以下2个表中
-//	          port_deptemp        （人员和部门是一对多的情况，部门下的岗位用逗号分隔）
-//	          port_deptempstation  （部门和岗位是一对多的情况）
-
-			/*************组织数据处理*************************/
-			//删除数据
-			delGroupIncData(new String[]{"port_org","port_orgadminer"});
-			for (DataRow dr : dtOrg.Rows)
-			{
-				try {
-					if (dr == null || dr.getValue(0).toString().equals("")) {
-						continue;
-					}
-					Org org = new Org();
-					org.setNo(dr.getValue(0).toString());
-					org.setName(dr.getValue(1).toString());
-					org.setAdminer(dr.getValue(2).toString());
-					org.setAdminerName(dr.getValue(3).toString());
-					org.Insert();
-					String Admine = dr.getValue(2).toString();
-					String AdmineName = dr.getValue(3).toString();
-					String[] arr = Admine.split(",");
-					for (int i = 0; i < arr.length; i++) {
-						OrgAdminer oad = new OrgAdminer();
-						oad.setMyPK(org.getNo() + "_" + arr[i]);
-						oad.setOrgNo(org.getNo());
-						oad.setEmpNo(arr[i]);
-						oad.setEmpName(AdmineName.split(",")[i]);
-						oad.Insert();
-					}
-				}catch (Exception e){
-					e.printStackTrace();
-				}
-			}
-
-
-          /*************岗位数据处理*************************/
-			delGroupIncData(new String[]{"port_station","port_stationtype"});
-			for (int i=0;i<dtStationType.Rows.size();i++)
-			{
-				try {
-					DataRow dr = dtStationType.Rows.get(i);
-					if (dr == null || dr.getValue(0).toString().equals("")) {
-						continue;
-					}
-					StationType st = new StationType();
-					st.setNo(String.valueOf(i));
-					st.setOrgNo(dr.getValue(1).toString());
-					st.setName(dr.getValue(0).toString());
-					st.Insert();
-				}catch (Exception e){
-					e.printStackTrace();
-				}
-			}
-			for (int i=0;i<dtStation.Rows.size();i++)
-			{
-				try {
-					DataRow dr = dtStation.Rows.get(i);
-					if (dr == null || dr.getValue(0).toString().equals("")) {
-						continue;
-					}
-					Station st = new Station();
-					st.setNo(String.valueOf(i));
-					st.setOrgNo(dr.getValue(2).toString());
-					st.setName(dr.getValue(0).toString());
-					List<Integer> sIndex =
-							IntStream.range(0, dtStationType.Rows.size())
-									.filter(item ->
-											dtStationType.Rows.get(item).getValue(0).toString().equals(dr.getValue(1).toString())
-													&& dtStationType.Rows.get(item).getValue(1).toString().equals(dr.getValue(2).toString())
-									)
-									.boxed()
-									.collect(Collectors.toList());
-					st.setFKStationType(sIndex != null ? sIndex.get(0).toString() : "");
-					st.Insert();
-					String webUserOrgNo = WebUser.getOrgNo();
-					if (!webUserOrgNo.equals(dr.getValue(2).toString())) {
-						Paras ps = new Paras();
-						ps.SQL = "update port_station set OrgNo=" + ps.getDBStr() + "v1 where No=" + ps.getDBStr() + "v2";
-						ps.Add("v1", dr.getValue(2).toString());
-						ps.Add("v2", String.valueOf(i));
-						DBAccess.RunSQL(ps);
-					}
-				}catch(Exception es){
-					es.printStackTrace();
-				}
-			}
-
-			/*************部门数据处理*************************/
-			delGroupIncData(new String[]{"port_dept"});
-			for (int i=0;i<dtDept.Rows.size();i++)
-			{
-				try{
-					DataRow dr=dtDept.Rows.get(i);
-					if(dr==null || dr.getValue(0).toString().equals("")){
-						continue;
-					}
-					Dept st=new Dept();
-					st.setNo(dr.getValue(0).toString());
-					st.setOrgNo(dr.getValue(3).toString());
-					st.setName(dr.getValue(1).toString());
-					st.setParentNo(dr.getValue(2).toString());
-					st.setLeader(dr.getValue(4).toString());
-					st.Insert();
-				}catch (Exception e){
-					e.printStackTrace();;
-				}
-			}
-
-            /*************人员数据处理*************************/
-			delGroupIncData(new String[]{"port_emp","port_deptemp","port_deptempstation"});
-			//人员表数据插入
-			for (DataRow dr : dtEmp.Rows)
-			{
-				try {
-					if (dr == null || dr.getValue(0).toString().equals("")) {
-						continue;
-					}
-					String[] depts = dr.getValue(2).toString().split(",");
-					String[] stations = dr.getValue(3).toString().split(";");
-					Emp em = new Emp();
-					em.setNo(dr.getValue(0).toString());
-					em.setOrgNo(dr.getValue(7).toString());
-					em.setName(dr.getValue(1).toString());
-					em.setEmail(dr.getValue(5).toString());
-					em.setTel(dr.getValue(4).toString());
-					//首部门
-					em.setDeptNo(depts[0]);
-					em.SetValByKey("Leader", dr.getValue(6).toString());
-					em.Insert();
-					//部门人员表数据插入
-					for (int i = 0; i < depts.length; i++) {
-						String str = depts[i];
-						if (str == null || str.equals("")) {
-							continue;
-						}
-						DeptEmp demp = new DeptEmp();
-						demp.setMyPK(str + "_" + em.getNo());
-						demp.SetValByKey("FK_Dept", str);
-						demp.SetValByKey("FK_Emp", em.getNo());
-						//获取部门对应的组织和名称
-						DataRow drow = dtDept.Rows.stream().filter(j -> j.getValue(0).toString().equals(str))
-								.collect(Collectors.toList()).get(0);
-						demp.setOrgNo(drow.getValue(3).toString());
-						demp.setDeptName(drow.getValue(1).toString());
-						demp.Delete();
-						if(stations.length > i){
-							demp.setStationNoT(stations[i]);
-
-							//获取岗位ids
-							String sno = "";
-							for (int j = 0; j < dtStation.Rows.size(); j++) {
-								DataRow dt = dtStation.Rows.get(j);
-								String name = dt.getValue(0).toString();
-								String orgno=dt.getValue(2).toString();
-								if (("," + stations[i] + ",").contains("," + name + ",")
-										&&drow.getValue(3).toString().equals(orgno)) {
-									sno += j + ",";
-								}
-							}
-							demp.setStationNo(sno.equals("") ? sno : sno.substring(0, sno.length() - 1));
-
-							//部门人员岗位表数据插入
-							for (int g = 0; g < sno.split(",").length; g++) {
-								String sindex = sno.split(",")[g];
-								if (sindex == null || sindex.equals("")) {
-									continue;
-								}
-								DeptEmpStation demps = new DeptEmpStation();
-								demps.setMyPK(str + "_" + em.getNo() + "_" + sindex);
-								demps.setDeptNo(str);
-								demps.setOrgNo(demp.getOrgNo());
-								demps.setStationNo(sindex);
-								demps.setEmpNo(em.getNo());
-								demps.Insert();
-							}
-						}
-
-						demp.Insert();
-					}
-				}catch (Exception e){
-					e.printStackTrace();
-				}
-			}
-		}catch (Exception e){
-			e.printStackTrace();
-			return "info@导入失败:" + e.getMessage();
-		}
-		//删除临时文件
-		tempFile.delete();
-		return "执行完成";
-	}
-	private void delGroupIncData(String[]tablesName){
-		StringBuilder sql=new StringBuilder("");
-		for(String str:tablesName){
-			sql.append("DELETE FROM ").append(str).append(";");
-		}
-		DBAccess.RunSQLs(sql.toString());
-
-	}
-	//集团版组织结构导入，更新或追加
-	public final String Template_SaveGroupIncByAppend() throws Exception {
-//获取数据
-		if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.GroupInc) {
-			return "err@必须是集团模式才能使用此接口导入组织结构.";
-		}
-
-		if(WebUser.getIsAdmin() == false){
-			return "err@必须是管理员账号才可以导入组织.";
-		}
-
-		HttpServletRequest request = getRequest();
-		String contentType = request.getContentType();
-		if (contentType == null || contentType.indexOf("multipart/form-data") == -1) {
-			throw new RuntimeException("ContentType不符合要求[ContentType=" + contentType + "]");
-		}
-
-		MultipartHttpServletRequest mrequest = CommonFileUtils.getMultipartHttpServletRequest(request);
-		MultipartFile requestFile = mrequest.getFile("file");
-		if (requestFile == null) {
-			return "err@没有获取到文件.";
-		}
-		String ext = ".xls";
-		String fileNmae = requestFile.getOriginalFilename();
-		if(fileNmae.endsWith(".xlsx"))
-			ext = ".xlsx";
-		//设置文件名
-		String fileNewName = DataType.getCurrentDateByFormart("yyyyMMddHHmmss") + ext;
-		String filePath =  SystemConfig.getPathOfTemp() +  fileNewName;
-		File tempFile = new File(filePath);
-		CommonFileUtils.upload(request, "file", tempFile);
-		//region 获得数据源.
-		List sheetNameList = Arrays.asList(DBLoad.GenerTableNames(filePath));
-		if (sheetNameList.size() < 5
-				|| sheetNameList.contains("组织") == false
-				|| sheetNameList.contains("部门") == false
-				|| sheetNameList.contains("岗位") == false
-				|| sheetNameList.contains("人员") == false
-				|| sheetNameList.contains("岗位类型") == false)
-		{
-			return "err@excel不符合要求，需要包含Sheet(组织、部门、人员、岗位、岗位类型).";
-		}
-		//获得组织数据.
-		DataTable dtOrg = DBLoad.ReadExcelFileToDataTable(filePath, sheetNameList.indexOf("组织"));
-		//获得部门数据.
-		DataTable dtDept = DBLoad.ReadExcelFileToDataTable(filePath, sheetNameList.indexOf("部门"));
-		//获得人员数据.
-		DataTable dtEmp = DBLoad.ReadExcelFileToDataTable(filePath, sheetNameList.indexOf("人员"));
-		//获得岗位数据.
-		DataTable dtStation = DBLoad.ReadExcelFileToDataTable(filePath, sheetNameList.indexOf("岗位"));
-		//获得岗位类型数据.
-		DataTable dtStationType = DBLoad.ReadExcelFileToDataTable(filePath, sheetNameList.indexOf("岗位类型"));
-		//追加时组织、岗位、岗位类型可以为空
-		if ( dtDept==null && dtEmp==null && dtStation==null || (dtDept.Rows.size()<=0 && dtEmp.Rows.size()<=0 && dtStation.Rows.size()<=0)) {
-			return "err@部门、人员、岗位必须都要有一个sheet有追加数据";
-		}
-
-		//数据操作
-		try {
-			//数据操作顺序
-//			1.组织：			port_org  port_orgadmin
-//			2.岗位：			port_station  port_stationtype
-//			3.部门：			port_dept
-//			4.人员：			port_emp
-//			5.人员  部门：	port_deptemp port_deptempstation
-//			业务：
-//			  1）人员数据中：  多个部门用英文逗号分隔（第一个部门为主部门）,
-//			  2）人员数据中：  部门下的多个岗位用英文逗号分隔，不同部门的岗位用英文分号分隔
-//	          根据以上2点，数据插入到以下2个表中
-//	          port_deptemp        （人员和部门是一对多的情况，部门下的岗位用逗号分隔）
-//	          port_deptempstation  （部门和岗位是一对多的情况）
-
-			/*************组织数据处理*************************/
-			for (DataRow dr : dtOrg.Rows)
-			{
-				try {
-					if (dr == null || dr.getValue(0).toString().equals("")) {
-						continue;
-					}
-					Org org = new Org();
-					org.setNo(dr.getValue(0).toString());
-					if(org.RetrieveFromDBSources()> 0 ){
-						org.setName(dr.getValue(1).toString());
-						org.setAdminer(dr.getValue(2).toString());
-						org.setAdminerName(dr.getValue(3).toString());
-						org.Update();
-					}else {
-						org.setName(dr.getValue(1).toString());
-						org.setAdminer(dr.getValue(2).toString());
-						org.setAdminerName(dr.getValue(3).toString());
-						org.Insert();
-					}
-					String Admine = dr.getValue(2).toString();
-					String AdmineName = dr.getValue(3).toString();
-					String[] arr = Admine.split(",");
-					for (int i = 0; i < arr.length; i++) {
-						OrgAdminer oad = new OrgAdminer();
-						oad.setMyPK(org.getNo() + "_" + arr[i]);
-						if(oad.RetrieveFromDBSources()> 0 ){
-							oad.setOrgNo(org.getNo());
-							oad.setEmpNo(arr[i]);
-							oad.setEmpName(AdmineName.split(",")[i]);
-							oad.Update();
-						}else {
-							oad.setOrgNo(org.getNo());
-							oad.setEmpNo(arr[i]);
-							oad.setEmpName(AdmineName.split(",")[i]);
-							oad.Insert();
-						}
-					}
-				}catch (Exception e){
-					e.printStackTrace();
-				}
-			}
-
-			/*************岗位数据处理*************************/
-			for (int i=0;i<dtStationType.Rows.size();i++)
-			{
-				try {
-					DataRow dr = dtStationType.Rows.get(i);
-					if (dr == null || dr.getValue(0).toString().equals("")) {
-						continue;
-					}
-					String stationTypeName = dr.getValue(0).toString();
-					String orgNo = dr.getValue(1).toString();
-
-					StationType st = new StationType();
-					String sql ="select count(*)  from port_stationtype where name = '"+stationTypeName+"' and orgno ='"+orgNo+"'";
-					int count=DBAccess.RunSQLReturnValInt(sql);
-					if(count >0 ){
-						st.setOrgNo(orgNo);
-						st.setName(stationTypeName);
-						st.Update();
-					}else {
-						st.setNo(DBAccess.GenerGUID());
-						st.setOrgNo(orgNo);
-						st.setName(stationTypeName);
-						st.Insert();
-					}
-				}catch (Exception e){
-					e.printStackTrace();
-				}
-			}
-			for (int i=0;i<dtStation.Rows.size();i++)
-			{
-				try {
-					DataRow dr = dtStation.Rows.get(i);
-					if (dr == null || dr.getValue(0).toString().equals("")) {
-						continue;
-					}
-					String stationName = dr.getValue(0).toString();
-					String stationTypeName = dr.getValue(1).toString();
-					String orgNo = dr.getValue(2).toString();
-					Station st = new Station();
-
-					String sql ="select no  from port_stationtype where name = '"+stationTypeName+"' and orgno ='"+orgNo+"'";
-					String fkStationType = DBAccess.RunSQLReturnString(sql);
-
-					String sqlStation ="select count(*)  from port_station where name = '"+stationName+"' and orgno ='"+orgNo+"'";
-					int count=DBAccess.RunSQLReturnValInt(sqlStation);
-					if(count >0 ){
-						st.setOrgNo(orgNo);
-						st.setName(stationName);
-						st.setFKStationType(fkStationType);
-						st.Update();
-					}else {
-						st.setNo(DBAccess.GenerGUID());
-						st.setOrgNo(orgNo);
-						st.setName(stationName);
-						st.setFKStationType(fkStationType);
-						st.Insert();
-					}
-				}catch(Exception es){
-					es.printStackTrace();
-				}
-			}
-
-			/*************部门数据处理*************************/
-			for (int i=0;i<dtDept.Rows.size();i++)
-			{
-				try{
-					DataRow dr=dtDept.Rows.get(i);
-					if(dr==null || dr.getValue(0).toString().equals("")){
-						continue;
-					}
-					Dept dept=new Dept();
-					dept.setNo(dr.getValue(0).toString());
-					if(dept.RetrieveFromDBSources()> 0 ){
-						dept.setOrgNo(dr.getValue(3).toString());
-						dept.setName(dr.getValue(1).toString());
-						dept.setParentNo(dr.getValue(2).toString());
-						dept.setLeader(dr.getValue(4).toString());
-						dept.Update();
-					}else{
-						dept.setOrgNo(dr.getValue(3).toString());
-						dept.setName(dr.getValue(1).toString());
-						dept.setParentNo(dr.getValue(2).toString());
-						dept.setLeader(dr.getValue(4).toString());
-						dept.Insert();
-					}
-
-				}catch (Exception e){
-					e.printStackTrace();;
-				}
-			}
-
-			/*************人员数据处理*************************/
-			//人员表数据插入
-			for (DataRow dr : dtEmp.Rows)
-			{
-				try {
-					if (dr == null || dr.getValue(0).toString().equals("")) {
-						continue;
-					}
-					String[] depts = dr.getValue(2).toString().split(",");
-					String[] stations = new String[]{};
-					if(!DataType.IsNullOrEmpty(dr.getValue(3).toString().trim())){
-						stations= dr.getValue(3).toString().split(";");
-					}
-
-					String OrgNo = dr.getValue(7).toString();
-					Emp em = new Emp();
-					em.setNo(dr.getValue(0).toString());
-					if(em.RetrieveFromDBSources()> 0 ){
-						em.setOrgNo(OrgNo);
-						em.setName(dr.getValue(1).toString());
-						em.setEmail(dr.getValue(5).toString());
-						em.setTel(dr.getValue(4).toString());
-						//首部门
-						em.setDeptNo(depts[0]);
-						em.SetValByKey("Leader", dr.getValue(6).toString());
-						em.Update();
-					}else{
-						em.setOrgNo(OrgNo);
-						em.setName(dr.getValue(1).toString());
-						em.setEmail(dr.getValue(5).toString());
-						em.setTel(dr.getValue(4).toString());
-						//首部门
-						em.setDeptNo(depts[0]);
-						em.SetValByKey("Leader", dr.getValue(6).toString());
-						em.Insert();
-					}
-
-					DBAccess.RunSQL("DELETE FROM Port_DeptEmp WHERE FK_Emp='" + dr.getValue(0).toString() + "' AND FK_Dept='"+depts[0]+"' AND OrgNo='" + OrgNo + "'");
-					DBAccess.RunSQL("DELETE FROM Port_DeptEmpStation WHERE FK_Emp='" + dr.getValue(0).toString() + "' AND FK_Dept='"+depts[0]+"' AND OrgNo='" + OrgNo + "'");
-
-					//部门人员表数据插入
-					for (int i = 0; i < depts.length; i++) {
-						String str = depts[i];
-						if (str == null || str.equals("")) {
-							continue;
-						}
-						DeptEmp demp = new DeptEmp();
-						demp.setMyPK(str + "_" + em.getNo());
-
-						demp.SetValByKey("FK_Dept", str);
-						demp.SetValByKey("FK_Emp", em.getNo());
-						//获取部门对应的组织和名称
-						String sqlDept ="select name  from port_dept where no = '"+str+"' and orgno ='"+OrgNo+"'";
-						String deptName = DBAccess.RunSQLReturnString(sqlDept);
-
-						demp.setOrgNo(OrgNo);
-						demp.setDeptName(deptName);
-
-						String sno="";
-						String snoT="";
-						String statem="";
-						for (int j = 0; j < stations.length; j++) {
-							String[] statStr= new String[]{};
-							statStr= stations[j].split(",");
-							for(int k = 0; k < statStr.length; k++){
-								statem = statStr[k];
-								String sql ="select no  from port_station where name = '"+statem+"' and orgno ='"+OrgNo+"'";
-
-								String stationNo = DBAccess.RunSQLReturnString(sql);
-								if(StringUtils.isEmpty(stationNo)){
-									Station st = new Station();
-									st.setNo(DBAccess.GenerGUID());
-									st.setOrgNo(OrgNo);
-									st.setName(statem);
-									st.setFKStationType("1");
-									st.Insert();
-									stationNo=st.getNo();
-								}
-
-								sno += stationNo + ",";
-								snoT += statem + ",";
-							}
-						}
-						demp.setStationNoT(snoT.equals("") ? snoT : snoT.substring(0, snoT.length() - 1));
-						demp.setStationNo(sno.equals("") ? sno : sno.substring(0, sno.length() - 1));
-						demp.Insert();
-						//部门人员岗位表数据插入
-						if(!DataType.IsNullOrEmpty(sno)){
-							for (int g = 0; g < sno.split(",").length; g++) {
-								String sindex = sno.split(",")[g];
-								if (sindex == null || sindex.equals("")) {
-									continue;
-								}
-								DeptEmpStation demps = new DeptEmpStation();
-								demps.setMyPK(str + "_" + em.getNo() + "_" + sindex);
-								demps.setDeptNo(str);
-								demps.setOrgNo(demp.getOrgNo());
-								demps.setStationNo(sindex);
-								demps.setEmpNo(em.getNo());
-								demps.Insert();
-							}
-						}
-					}
-				}catch (Exception e){
-					e.printStackTrace();
-				}
-			}
-		}catch (Exception e){
-			e.printStackTrace();
-			return "info@导入失败:" + e.getMessage();
-		}
-		//删除临时文件
-		tempFile.delete();
-		return "执行完成";
 	}
 }

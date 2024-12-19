@@ -1,23 +1,22 @@
 package bp.en;
 
-import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
-
-
+/** 
+ 
+ 
 */
-public class RefMethods extends ArrayList<RefMethod> implements Serializable
+public class RefMethods extends ArrayList<RefMethod>
 {
 	/**
-	 *
+	 * 
 	 */
 	private static final long serialVersionUID = 1L;
-
+	
 	/**
 	 * 加入
-	 *
+	 * 
 	 * param en
 	 *            attr
 	 */
@@ -31,10 +30,10 @@ public class RefMethods extends ArrayList<RefMethod> implements Serializable
 		this.add(en);
 
 	}
-
+	
 	/**
 	 * 是不是存在集合里面
-	 *
+	 * 
 	 * param en
 	 *            要检查的RefMethod
 	 * @return true/false
@@ -50,7 +49,7 @@ public class RefMethods extends ArrayList<RefMethod> implements Serializable
 		}
 		return false;
 	}
-
+	
 	/**
 	 * 能够看到的属性
 	 */
@@ -66,7 +65,7 @@ public class RefMethods extends ArrayList<RefMethod> implements Serializable
 		}
 		return i;
 	}
-
+	
 	/**
 	 * 根据索引访问集合内的元素Attr。
 	 */
@@ -77,7 +76,7 @@ public class RefMethods extends ArrayList<RefMethod> implements Serializable
 		 * warning return (RefMethod)this.get(index);
 		 */
 	}
-
+	
 	public List<RefMethod> ToJavaList()throws Exception
 	{
 		return (List<RefMethod>)(Object)(Object)this;

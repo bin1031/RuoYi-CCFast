@@ -23,7 +23,7 @@ public class SysEnums extends Entities
 		}
 		return strs;
 	}
-	public final String GenerCaseWhenForOracle(String enName, String mTable, String key, String field, String enumKey, String def) throws Exception {
+	public final String GenerCaseWhenForOracle(String enName, String mTable, String key, String field, String enumKey, int def) throws Exception {
 		String sql = (String)Cache.GetObjFormApplication("ESQL" + enName + mTable + key + "_" + enumKey, null);
 		// String sql = "";
 		if (sql != null)
@@ -31,21 +31,10 @@ public class SysEnums extends Entities
 			return sql;
 		}
 
-		sql = " SELECT EnumType,CfgVal FROM Sys_EnumMain WHERE No='" + enumKey + "'";
-		DataTable dt = DBAccess.RunSQLReturnTable(sql);
-		int enumType = 0;
-		if (dt.Rows.size() != 0)
-		{
-			enumType = Integer.parseInt(dt.Rows.get(0).getValue(0).toString());
-		}
-
 		if (this.size()== 0)
 		{
-			if (dt.Rows.size() == 0)
-			{
-				throw new Exception("@枚举值（" + enumKey + "）已被删除，无法形成期望的SQL。");
-			}
-			RegIt(enumKey, dt.Rows.get(0).getValue(1).toString());
+			SysEnumMain enumMain = new SysEnumMain(enumKey);
+			RegIt(enumKey, enumMain.getCfgVal());
 			new SysEnums(enumKey);
 
 			if (this.size()== 0)
@@ -54,35 +43,14 @@ public class SysEnums extends Entities
 			}
 		}
 
-		if(enumType == 0 && DataType.IsNumStr(def))
-		{
-			sql = " CASE NVL(" + mTable + field + "," + Integer.parseInt(def) + ")";
-		}
-		else
-		{
-			sql = " CASE NVL(" + mTable + field + ",'" + def + "')";
-		}
+
+		sql = " CASE NVL(" + mTable + field + "," + def + ")";
 		for (SysEnum se1 : this.ToJavaList())
 		{
-			if(DataType.IsNullOrEmpty(se1.getStrKey()))
-			{
-				sql += " WHEN " + se1.getIntKey() + " THEN '" + se1.getLab() + "'";
-			}
-			else
-			{
-				sql += " WHEN '" + se1.getStrKey() + "' THEN '" + se1.getLab() + "'";
-			}
+			sql += " WHEN " + se1.getIntKey() + " THEN '" + se1.getLab() + "'";
 		}
 
-		SysEnum se = null;
-		if (enumType == 0 && DataType.IsNumStr(def))
-		{
-			se = (SysEnum)this.GetEntityByKey(SysEnumAttr.IntKey, Integer.parseInt(def));
-		}
-		else if (enumType == 1 && DataType.IsNullOrEmpty(def) == false)
-		{
-			se = (SysEnum)this.GetEntityByKey(SysEnumAttr.StrKey, def);
-		}
+		SysEnum se = (SysEnum)this.GetEntityByKey(SysEnumAttr.IntKey, def);
 		if (se == null)
 		{
 			sql += " END \"" + key + "Text\"";
@@ -96,27 +64,11 @@ public class SysEnums extends Entities
 		return sql;
 	}
 
-	public final String GenerCaseWhenForOracle(String mTable, String key, String field, String enumKey, String def) throws Exception {
-		String sql = "";
-		sql = " SELECT EnumType,CfgVal From Sys_EnumMain WHERE No='" + enumKey + "'";
-		DataTable dt = DBAccess.RunSQLReturnTable(sql);
-		int enumType = 0;
-		if (dt.Rows.size() != 0)
-		{
-			String val = dt.Rows.get(0).getValue(0).toString();
-			if (val == null)
-			{
-				val = "0";
-			}
-			enumType = Integer.parseInt(val); //@lyc.
-		}
+	public final String GenerCaseWhenForOracle(String mTable, String key, String field, String enumKey, int def) throws Exception {
 		if (this.size()== 0)
 		{
-			if(dt.Rows.size() == 0)
-			{
-				throw new Exception("@枚举值（" + enumKey + "）已被删除，无法形成期望的SQL。");
-			}
-			RegIt(enumKey, dt.Rows.get(0).getValue(1).toString());
+			SysEnumMain enumMain = new SysEnumMain(enumKey);
+			RegIt(enumKey, enumMain.getCfgVal());
 			new SysEnums(enumKey);
 
 			if (this.size()== 0)
@@ -125,30 +77,14 @@ public class SysEnums extends Entities
 			}
 		}
 
-
-
+		String sql = "";
 		sql = " CASE " + mTable + field;
 		for (SysEnum se1 : this.ToJavaList())
 		{
-			if(DataType.IsNullOrEmpty(se1.getStrKey()))
-			{
-				sql += " WHEN " + se1.getIntKey() + " THEN '" + se1.getLab() + "'";
-			}
-			else
-			{
-				sql += " WHEN '" + se1.getStrKey() + "' THEN '" + se1.getLab() + "'";
-			}
+			sql += " WHEN " + se1.getIntKey() + " THEN '" + se1.getLab() + "'";
 		}
 
-		SysEnum se = null;
-		if (enumType == 0 && DataType.IsNumStr(def))
-		{
-			se = (SysEnum)this.GetEntityByKey(SysEnumAttr.IntKey, Integer.parseInt(def));
-		}
-		else if (enumType == 1 && DataType.IsNullOrEmpty(def) == false)
-		{
-			se = (SysEnum)this.GetEntityByKey(SysEnumAttr.StrKey, def);
-		}
+		SysEnum se = (SysEnum)this.GetEntityByKey(SysEnumAttr.IntKey, def);
 		if (se == null)
 		{
 			sql += " END \"" + key + "Text\"";
@@ -212,17 +148,12 @@ public class SysEnums extends Entities
 	public final void RegIt(String EnumKey, String vals) throws Exception {
 		try
 		{
-			if (DataType.IsNullOrEmpty(vals))
-			{
-				throw new Exception("err@EnumKey="+ EnumKey + "的错误vals是空值.");
-			}
-
 			vals = vals.replace(" ", "");
 			vals = vals.replace(" ", "");
 			vals = vals.replace(" ", "");
 			vals = vals.replace("\n", "");
 
-			String[] strs = vals.split("@");
+			String[] strs = vals.split("[@]", -1);
 			SysEnums ens = new SysEnums();
 			ens.Delete(SysEnumAttr.EnumKey, EnumKey);
 			this.clear();
@@ -231,7 +162,7 @@ public class SysEnums extends Entities
 			{
 				if (DataType.IsNullOrEmpty(s) == true)
 					continue;
-				String[] vk = s.split("=");
+				String[] vk = s.split("[=]", -1);
 				SysEnum se = new SysEnum();
 				se.setIntKey(Integer.parseInt(vk[0]));
 				//杨玉慧

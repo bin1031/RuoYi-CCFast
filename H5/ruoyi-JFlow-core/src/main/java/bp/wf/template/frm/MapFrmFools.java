@@ -9,14 +9,14 @@ import bp.wf.template.*;
 import java.util.*;
 
 /** 
- 经典表单属性s
+ 傻瓜表单属性s
 */
 public class MapFrmFools extends EntitiesNoName
 {
 
 		///#region 构造
 	/** 
-	 经典表单属性s
+	 傻瓜表单属性s
 	*/
 	public MapFrmFools()
 	{

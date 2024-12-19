@@ -12,12 +12,12 @@ import bp.wf.*;
 import java.util.*;
 import java.time.*;
 
-/**
+/** 
  ccbpm服务
 */
 public class ccbpmServices extends Method
 {
-	/**
+	/** 
 	 ccbpm服务
 	*/
 	public ccbpmServices()
@@ -32,7 +32,7 @@ public class ccbpmServices extends Method
 	public void Init()
 	{
 	}
-	/**
+	/** 
 	 当前的操纵员是否可以执行这个方法
 	*/
 	@Override
@@ -40,10 +40,10 @@ public class ccbpmServices extends Method
 	{
 		return true;
 	}
-	/**
+	/** 
 	 开始执行方法.
-
-	 @return
+	 
+	 @return 
 	*/
 	@Override
 	public Object Do() throws Exception {
@@ -57,6 +57,12 @@ public class ccbpmServices extends Method
 		//执行自动任务,机器执行的节点.
 		AutoRun_WhoExeIt myen = new AutoRun_WhoExeIt();
 		myen.Do();
+
+		//扫描触发式自动发起流程表.
+		//自动发起流程.
+		AutoRunWF_Task wf_task = new AutoRunWF_Task();
+		wf_task.Do();
+
 
 		//扫描消息表,想外发送消息.
 		DoSendMsg();
@@ -79,7 +85,7 @@ public class ccbpmServices extends Method
 
 		return "执行完成...";
 	}
-	/**
+	/** 
 	 逾期流程
 	*/
 	private void DoOverDueFlow() throws Exception {
@@ -108,7 +114,7 @@ public class ccbpmServices extends Method
 
 			//判断流程是否设置逾期消息
 			PushMsg pushMsg = new PushMsg();
-			int count = pushMsg.Retrieve(PushMsgAttr.FlowNo, fk_flow, PushMsgAttr.NodeID, 0, PushMsgAttr.EventNo, EventListNode.FlowOverDue);
+			int count = pushMsg.Retrieve(PushMsgAttr.FK_Flow, fk_flow, PushMsgAttr.FK_Node, 0, PushMsgAttr.FK_Event, EventListNode.FlowOverDue);
 			if (count != 0)
 			{
 				Node node = new Node(fk_node);
@@ -136,7 +142,7 @@ public class ccbpmServices extends Method
 			String title = dr.getValue("Title") + "";
 			//判断流程是否设置逾期消息
 			PushMsg pushMsg = new PushMsg();
-			int count = pushMsg.Retrieve(PushMsgAttr.FlowNo, fk_flow, PushMsgAttr.NodeID, 0, PushMsgAttr.EventNo, EventListNode.FlowWarning);
+			int count = pushMsg.Retrieve(PushMsgAttr.FK_Flow, fk_flow, PushMsgAttr.FK_Node, 0, PushMsgAttr.FK_Event, EventListNode.FlowWarning);
 			if (count != 0)
 			{
 				Node node = new Node(fk_node);
@@ -158,19 +164,19 @@ public class ccbpmServices extends Method
 		generTab = DBAccess.RunSQLReturnTable(sql);
 		for (DataRow row : generTab.Rows)
 		{
-			String fk_flow = row.getValue("FK_Flow") + "";
-			int fk_node = Integer.parseInt(row.getValue("FK_Node") + "");
-			long workid = Long.parseLong(row.getValue("WorkID") + "");
-			String title = row.getValue("Title") + "";
-			String compleateTime = row.getValue("SDTOfNode") + "";
-			String starter = row.getValue("Starter") + "";
+			String fk_flow = row.get("FK_Flow") + "";
+			int fk_node = Integer.parseInt(row.get("FK_Node") + "");
+			long workid = Long.parseLong(row.get("WorkID") + "");
+			String title = row.get("Title") + "";
+			String compleateTime = row.get("SDTOfNode") + "";
+			String starter = row.get("Starter") + "";
 			Node node = new Node(fk_node);
 			if (node.getItIsStartNode())
 			{
 				continue;
 			}
 			PushMsgs pushMsgs = new PushMsgs();
-			int count = pushMsgs.Retrieve(PushMsgAttr.FlowNo, node.getFlowNo(), PushMsgAttr.NodeID, node.getNodeID(), PushMsgAttr.EventNo, EventListNode.NodeWarning, null);
+			int count = pushMsgs.Retrieve(PushMsgAttr.FK_Flow, node.getFlowNo(), PushMsgAttr.FK_Node, node.getNodeID(), PushMsgAttr.FK_Event, EventListNode.NodeWarning, null);
 			int maxHour = 0;
 			int minHour = 0;
 			if (count != 0)
@@ -237,12 +243,12 @@ public class ccbpmServices extends Method
 		String info = "";
 		for (DataRow row : generTab.Rows)
 		{
-			String fk_flow = row.getValue("FK_Flow") + "";
-			int fk_node = Integer.parseInt(row.getValue("FK_Node") + "");
-			long workid = Long.parseLong(row.getValue("WorkID") + "");
-			String title = row.getValue("Title") + "";
-			String compleateTime = row.getValue("SDTOfNode") + "";
-			String starter = row.getValue("Starter") + "";
+			String fk_flow = row.get("FK_Flow") + "";
+			int fk_node = Integer.parseInt(row.get("FK_Node") + "");
+			long workid = Long.parseLong(row.get("WorkID") + "");
+			String title = row.get("Title") + "";
+			String compleateTime = row.get("SDTOfNode") + "";
+			String starter = row.get("Starter") + "";
 
 			GenerWorkerLists gwls = new GenerWorkerLists();
 			gwls.Retrieve(GenerWorkerListAttr.WorkID, workid, GenerWorkerListAttr.FK_Node, fk_node, null);
@@ -276,7 +282,7 @@ public class ccbpmServices extends Method
 
 					///#region 启动逾期消息设置
 				PushMsgs pushMsgs = new PushMsgs();
-				int count = pushMsgs.Retrieve(PushMsgAttr.FlowNo, node.getFlowNo(), PushMsgAttr.NodeID, node.getNodeID(), PushMsgAttr.EventNo, EventListNode.NodeOverDue, null);
+				int count = pushMsgs.Retrieve(PushMsgAttr.FK_Flow, node.getFlowNo(), PushMsgAttr.FK_Node, node.getNodeID(), PushMsgAttr.FK_Event, EventListNode.NodeOverDue, null);
 				int maxDay = 0;
 				int minDay = 0;
 				if (count != 0)
@@ -457,7 +463,7 @@ public class ccbpmServices extends Method
 		}
 		Log.DebugWriteInfo("结束扫描逾期流程数据.");
 	}
-	/**
+	/** 
 	 特殊处理天津的流程
 	 当指定的节点，到了10号，15号自动向下发送.
 	*/
@@ -498,12 +504,12 @@ public class ccbpmServices extends Method
 		String msg = "";
 		for (DataRow row : generTab.Rows)
 		{
-			String fk_flow = row.getValue("FK_Flow") + "";
-			String fk_node = row.getValue("FK_Node") + "";
-			long workid = Long.parseLong(row.getValue("WorkID") + "");
-			String title = row.getValue("Title") + "";
-			String compleateTime = row.getValue("SDTOfNode") + "";
-			String starter = row.getValue("Starter") + "";
+			String fk_flow = row.get("FK_Flow") + "";
+			String fk_node = row.get("FK_Node") + "";
+			long workid = Long.parseLong(row.get("WorkID") + "");
+			String title = row.get("Title") + "";
+			String compleateTime = row.get("SDTOfNode") + "";
+			String starter = row.get("Starter") + "";
 			try
 			{
 				Node node = new Node(Integer.parseInt(fk_node));
@@ -537,7 +543,7 @@ public class ccbpmServices extends Method
 		}
 		Log.DebugWriteInfo("结束扫描逾期流程数据.");
 	}
-	/**
+	/** 
 	 发送消息
 	*/
 	private void DoSendMsg() throws Exception {
@@ -567,9 +573,9 @@ public class ccbpmServices extends Method
 
 			///#endregion 发送消息
 	}
-	/**
+	/** 
 	 发送邮件。
-
+	 
 	 @param sms
 	*/
 	public final void SendMail(SMS sms) throws Exception {

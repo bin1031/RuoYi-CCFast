@@ -13,7 +13,7 @@ import net.sf.json.JSONObject;
 
 import java.util.*;
 
-/**
+/** 
  用户自定义表
 */
 public class SFSearch extends EntityNoName
@@ -27,7 +27,7 @@ public class SFSearch extends EntityNoName
 
 
 		///#region 数据源属性.
-	/**
+	/** 
 	 获得外部数据表
 	*/
 
@@ -39,11 +39,13 @@ public class SFSearch extends EntityNoName
 		//创建数据源.
 		SFDBSrc src = new SFDBSrc(this.getFKSFDBSrc());
 		DataTable dt = null;
+
+
 			///#region WebApi接口
 		if (src.getDBSrcType().equals("WebApi") == true)
 		{
 			//执行POST
-			String postData = bp.en.OverrideFile.Data_WebApi(ht,this.GetValStringByKey("RequestMethod"), this.getFKSFDBSrc(), this.getSelectStatement(), this.GetValStringByKey("PostDoc"), this.GetValStringByKey("ParamAlia"));
+			String postData = Data_WebApi(ht);
 			String jsonNode = this.GetValStringByKey("JsonNode"); //json的节点.
 			ObjectMapper objectMapper = new ObjectMapper();
 
@@ -136,9 +138,6 @@ public class SFSearch extends EntityNoName
 		{
 			runObj = runObj.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
 		}
-
-		if (runObj.contains("@WebUser.DeptNo"))
-			runObj = runObj.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 
 		if (runObj.contains("@") == true && ht != null)
 		{
@@ -237,7 +236,7 @@ public class SFSearch extends EntityNoName
 		uac.OpenForAdmin();
 		return uac;
 	}
-	/**
+	/** 
 	 用户自定义表
 	*/
 	public SFSearch()
@@ -247,7 +246,7 @@ public class SFSearch extends EntityNoName
 		this.setNo(no);
 		this.Retrieve();
 	}
-	/**
+	/** 
 	 EnMap
 	*/
 	@Override
@@ -263,23 +262,14 @@ public class SFSearch extends EntityNoName
 
 		map.AddDDLEntities(SFTableAttr.FK_SFDBSrc, "local", "数据源", new bp.sys.SFDBSrcs(), true);
 		map.AddDDLStringEnum(SFTableAttr.DictSrcType, "SQL", "数据源类型", "@SQL=SQL@WebApi=WebApi", false);
-		map.AddDDLSysEnum("ResultNum", 0, "返回行数", true, true, "ResultNum", "@0=多行@1=单行");
-		map.AddTBString("ConnString", null, "ConnString", true, false, 0, 200, 110, true);
 		map.AddTBString(SFTableAttr.SelectStatement, null, "表达式", true, false, 0, 1000, 600, true);
-		map.AddTBString("ExpNote", null, "表达式说明", true, false, 0, 1000, 200, true);
-		map.AddTBStringDoc("TestParas", null, "测试用例", true, false, true);
-
-		map.AddTBStringDoc("ParamAlia", null, "参数别名", true, false, true);
 		map.AddDDLStringEnum("RequestMethod", "Get", "请求模式", "@Get=Get@POST=POST", true);
-		map.AddTBStringDoc("PostDoc", null, "POST内容", true, false, true);
-
 		map.AddTBString("JsonNode", "", "Json根节点", true, false, 0, 200, 600, true);
 
 		map.AddTBDateTime(SFTableAttr.RDT, null, "创建日期", false, false);
 		map.AddTBString(SFTableAttr.OrgNo, null, "组织编号", false, false, 0, 100, 20);
-		map.AddTBAtParas();
-		//是否有参数
-		//map.AddTBInt("IsPara", 0, "IsPara", false, false);
+		map.AddTBString(SFTableAttr.AtPara, null, "AtPara", false, false, 0, 50, 20);
+
 		//查找.
 		map.AddSearchAttr(SFTableAttr.FK_SFDBSrc);
 
@@ -288,44 +278,10 @@ public class SFSearch extends EntityNoName
 	}
 
 		///#endregion
-	public final String TS_SFSearch_Test() throws Exception {
-		SFDBSrc src = new SFDBSrc();
-		src.setNo(this.getFKSFDBSrc());
-		src.RetrieveFromDBSources();
 
-		if (src.getDBSrcType().equals("WebApi") == true)
-		{
-			String tsUrl = this.GetParaString("Test1");
-			//string apiUrl = this.SelectStatement;
-			String requestMethod = this.GetValStringByKey("RequestMethod");
-			if (requestMethod.toUpperCase().equals("GET") == true)
-			{
-				tsUrl = src.getConnString() + tsUrl;
-				return  bp.tools.HttpClientUtil.doGet(tsUrl);
-			}
-			if (tsUrl.startsWith("http") == false)
-				tsUrl = src.getConnString() + tsUrl;
-			String paramData = this.GetParaString("Test2");
-			if (DataType.IsNullOrEmpty(paramData))
-				paramData = "";
-			paramData = paramData.replace("~~", "\"");
-			paramData = paramData.replace("~", "\"");
-			return bp.tools.HttpClientUtil.doPostJson(tsUrl, paramData);
-		}
-		String testParas = this.GetValStringByKey("TestParas") ;
-
-		AtPara at = new AtPara(testParas);
-
-		String sql = this.getSelectStatement();
-		sql = bp.difference.Glo.DealExp(sql, at.getHisHT());
-
-		DataTable dt = src.RunSQLReturnTable(sql);
-
-		return bp.tools.Json.ToJson(dt);
-	}
-	/**
+	/** 
 	 通过webapi获得json数据.
-
+	 
 	 @param paras 参数:@Key=val@Key2=Val2
 	 @return json
 	 @exception Exception
@@ -341,9 +297,9 @@ public class SFSearch extends EntityNoName
 		DataTable dt = this.GenerHisDataTable(ht);
 		return bp.tools.Json.ToJson(dt);
 	}
-	/**
+	/** 
 	 获得数据
-
+	 
 	 @param paras 参数
 	 @param slnNo 方案编号：也就是mapExt的MyPK
 	 @return 转换的json
@@ -378,10 +334,10 @@ public class SFSearch extends EntityNoName
 		}
 		return bp.tools.Json.ToJson(dt);
 	}
-	/**
+	/** 
 	 检查是否有依赖的引用？
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String IsCanDelete() throws Exception {
 		MapAttrs mattrs = new MapAttrs();

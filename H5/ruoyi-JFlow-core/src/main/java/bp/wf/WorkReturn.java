@@ -11,38 +11,38 @@ import bp.*;
 import java.time.*;
 import java.util.Date;
 
-/**
+/** 
  处理工作退回
 */
 public class WorkReturn
 {
 
 		///#region 变量
-	/**
+	/** 
 	 从节点
 	*/
 	private Node HisNode = null;
-	/**
+	/** 
 	 退回到节点
 	*/
 	private Node ReturnToNode = null;
-	/**
+	/** 
 	 工作ID
 	*/
 	private long WorkID = 0;
-	/**
+	/** 
 	 流程ID
 	*/
 	private long FID = 0;
-	/**
+	/** 
 	 是否按原路返回?
 	*/
 	private boolean IsBackTrack = false;
-	/**
+	/** 
 	 退回原因
 	*/
 	private String Msg = "退回原因未填写.";
-	/**
+	/** 
 	 当前节点
 	*/
 	private Work HisWork = null;
@@ -50,7 +50,7 @@ public class WorkReturn
 	{
 		return this.HisWork;
 	}
-	/**
+	/** 
 	 退回到节点
 	*/
 	private Work ReurnToWork = null;
@@ -58,16 +58,16 @@ public class WorkReturn
 	private Paras ps;
 	public String ReturnToEmp = null;
 	public int ReturnToNodeID = 0;
-	/**
+	/** 
 	 退回考核规则字段
 	*/
 	public String ReturnCHDatas = null;
 
 		///#endregion
 
-	/**
+	/** 
 	 工作退回
-
+	 
 	 @param fk_flow 流程编号
 	 @param workID WorkID
 	 @param fid 流程ID
@@ -130,7 +130,7 @@ public class WorkReturn
 		//退回考核规则
 		this.ReturnCHDatas = pageData;
 	}
-	/**
+	/** 
 	 删除两个节点之间的业务数据与流程引擎控制数据.
 	*/
 	private void DeleteSpanNodesGenerWorkerListData() throws Exception {
@@ -142,7 +142,6 @@ public class WorkReturn
 			{
 				throw new Exception("@删除两个节点之间的业务数据错误,没有找到要更新的目标数据.技术信息:" + sql);
 			}
-			return;
 		}
 
 		Paras ps = new Paras();
@@ -154,9 +153,6 @@ public class WorkReturn
 		/*如果不是退回并原路返回，就需要清除 两个节点之间的数据, 包括WF_GenerWorkerlist的数据.*/
 		if (this.ReturnToNode.getItIsStartNode() == true)
 		{
-			//删除抄送信息
-			DBAccess.RunSQL("DELETE FROM WF_WorkOpt WHERE WorkID IN(SELECT WorkID FROM WF_GenerWorkFlow WHERE FID="+this.WorkID+") OR WorkID="+this.WorkID);
-
 			// 删除其子线程流程.
 			ps.clear();
 			ps.SQL = "DELETE FROM WF_GenerWorkFlow WHERE FID=" + dbStr + "FID ";
@@ -170,8 +166,6 @@ public class WorkReturn
 			ps.Add("WorkID1", this.WorkID);
 			ps.Add("WorkID2", this.WorkID);
 			DBAccess.RunSQL(ps);
-
-
 			return;
 		}
 
@@ -217,9 +211,6 @@ public class WorkReturn
 				ps.Add("WorkID1", this.WorkID);
 				ps.Add("WorkID2", this.WorkID);
 				DBAccess.RunSQL(ps);
-
-				//删除抄送信息
-				DBAccess.RunSQL("DELETE FROM WF_WorkOpt WHERE WorkID="+this.WorkID+" AND NodeID="+nodeid);
 			}
 		}
 
@@ -232,15 +223,13 @@ public class WorkReturn
 		ps.Add("WorkID2", this.WorkID);
 		DBAccess.RunSQL(ps);
 
-		//删除抄送信息
-		DBAccess.RunSQL("DELETE FROM WF_WorkOpt WHERE WorkID="+this.WorkID+" AND NodeID="+this.HisNode.getNodeID());
 		//  String sql = "SELECT * FROM ND" + int.Parse(this.HisNode.getFlowNo()) + "Track WHERE  NDTo='"+this.ReturnToNode.getNodeID()+" AND WorkID="+this.WorkID;
 		//  ActionType
 	}
-	/**
+	/** 
 	 队列节点上一个人退回另外一个人.
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String DoOrderReturn() throws Exception {
 		//退回前事件
@@ -374,7 +363,7 @@ public class WorkReturn
 		work.RetrieveFromDBSources();
 		// 退回后发送的消息事件
 		PushMsgs pms = new PushMsgs();
-		pms.Retrieve(PushMsgAttr.NodeID, this.ReturnToNode.getNodeID(), PushMsgAttr.EventNo, EventListNode.ReturnAfter, null);
+		pms.Retrieve(PushMsgAttr.FK_Node, this.ReturnToNode.getNodeID(), PushMsgAttr.FK_Event, EventListNode.ReturnAfter, null);
 		work.setNodeID(this.HisNode.getNodeID());
 		for (PushMsg pm : pms.ToJavaList())
 		{
@@ -382,14 +371,12 @@ public class WorkReturn
 		}
 		//退回后事件
 		atPara += "@SendToEmpIDs=" + this.ReturnToEmp;
-		msg = ExecEvent.DoNode(EventListNode.ReturnThisNode, this.ReturnToNode, work, null, atPara);
-		if (DataType.IsNullOrEmpty(msg)) msg = "";
 		String text = ExecEvent.DoNode(EventListNode.ReturnAfter, this.HisNode, work, null, atPara);
 		if (text != null && text.length() > 1000)
 		{
 			text = "退回事件:无返回信息.";
 		}
-		text = msg + text;
+
 		// 返回退回信息.
 		if (this.ReturnToNode.getItIsGuestNode())
 		{
@@ -401,10 +388,10 @@ public class WorkReturn
 			return "工作已经被您退回到(" + this.ReturnToNode.getName() + "),退回给(" + returnToEmp.getUserID() + "," + returnToEmp.getName() + ").\n\r" + text;
 		}
 	}
-	/**
+	/** 
 	 要退回到父流程上去
-
-	 @return
+	 
+	 @return 
 	*/
 	private String ReturnToParentFlow() throws Exception {
 		//退回前事件
@@ -486,9 +473,9 @@ public class WorkReturn
 		//设置当前为未读的状态.
 		bp.wf.Dev2Interface.Node_SetWorkUnRead(gwfP.getWorkID());
 
-		//退回后发送的消息事件
+		//退回后发送的消息事件 
 		PushMsgs pms = new PushMsgs();
-		pms.Retrieve(PushMsgAttr.NodeID, this.ReturnToNode.getNodeID(), PushMsgAttr.EventNo, EventListNode.ReturnAfter, null);
+		pms.Retrieve(PushMsgAttr.FK_Node, this.ReturnToNode.getNodeID(), PushMsgAttr.FK_Event, EventListNode.ReturnAfter, null);
 		Work work = this.HisWork;
 		work.setOID(gwfP.getWorkID());
 		work.RetrieveFromDBSources();
@@ -499,22 +486,18 @@ public class WorkReturn
 		}
 		//如果事件返回的信息不是 null，就终止执行。
 		atPara += "@SendToEmpIDs=" + returnEmps;
-		msg = ExecEvent.DoNode(EventListNode.ReturnThisNode, this.ReturnToNode, work, null, atPara);
-		if (DataType.IsNullOrEmpty(msg)) msg = "";
-
-		String text = ExecEvent.DoNode(EventListNode.ReturnAfter, this.HisNode, work, null, atPara);
-		if (DataType.IsNullOrEmpty(text) == true) //  如果有消息，就返回消息.
+		msg = ExecEvent.DoNode(EventListNode.ReturnAfter, this.HisNode, work, null, atPara);
+		if (DataType.IsNullOrEmpty(msg) == true) //  如果有消息，就返回消息.
 		{
-			text = "";
+			msg = "";
 		}
-		msg+=text;
 		//返回退回信息.
 		return "成功的退回到[" + gwfP.getFlowName() + " - " + this.ReturnToNode.getName() + "],退回给[" + toEmps + "].\n\r" + msg;
 	}
-	/**
+	/** 
 	 执行退回到分流节点，完全退回.
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String DoItOfKillEtcThread() throws Exception {
 		//干流程的gwf.
@@ -568,7 +551,7 @@ public class WorkReturn
 		//删除子线程的工作.
 		DBAccess.RunSQL("DELETE FROM WF_GenerWorkFlow WHERE FID=" + gwf.getWorkID());
 
-		//记录退回轨迹.
+		//记录退回轨迹. 
 		/*ReturnWork rw = new ReturnWork();
 		rw.WorkID = gwf.WorkID;
 
@@ -590,9 +573,6 @@ public class WorkReturn
 		this.AddToTrack(ActionType.Return, WebUser.getNo(), WebUser.getName(), this.ReturnToNode.getNodeID(), this.ReturnToNode.getName(), Msg);
 
 		//如果事件返回的信息不是 null，就终止执行。.
-		msg = ExecEvent.DoNode(EventListNode.ReturnThisNode, this.ReturnToNode, HisWork, null, atPara);
-		if (DataType.IsNullOrEmpty(msg)) msg = "";
-
 		msg = ExecEvent.DoNode(EventListNode.ReturnAfter, this.HisNode, this.HisWork, null, atPara);
 		if (DataType.IsNullOrEmpty(msg) == false) //  如果有消息，就返回消息.
 		{
@@ -601,9 +581,9 @@ public class WorkReturn
 
 		return "子线程退回成功, 一共删除了(" + gwfs.size() + ")个其他的子线程:" + delSubThreadInfo;
 	}
-	/**
+	/** 
 	 执行退回.
-
+	 
 	 @return 返回退回信息
 	*/
 	public final String DoIt() throws Exception {
@@ -632,14 +612,14 @@ public class WorkReturn
 		}
 
 		/* 删除退回选择的信息, forzhuhai: 退回后，删除发送人上次选择的信息.
-		 *
+		 * 
 		 * 场景:
 		 * 1, a b c d 节点 d节点退回给c 如果d的接收人是c来选择的, 他退回后要把d的选择信息删除掉.
 		 * 2, a b c d 节点 d节点退回给a 如果 b c d 的任何一个接受人的范围是有上一步发送人来选择的，就要删除选择人的信息.
-		 *
+		 * 
 		 * */
 
-		//是否需要删除中间点.
+		//是否需要删除中间点. 
 		boolean isNeedDeleteSpanNodes = true;
 		String sql = "";
 		for (Node nd : this.ReturnToNode.getHisToNodes().ToJavaList())
@@ -677,9 +657,6 @@ public class WorkReturn
 			// 删除当前节点信息.
 			sql = "DELETE FROM WF_SelectAccper WHERE FK_Node=" + this.HisNode.getNodeID() + " AND WorkID=" + this.WorkID;
 			DBAccess.RunSQL(sql);
-
-			//删除抄送信息
-			DBAccess.RunSQL("DELETE FROM WF_WorkOpt WHERE NodeID="+this.ReturnToNode.getNodeID()+" AND WorkID="+this.WorkID);
 		}
 
 		//删除.
@@ -783,10 +760,10 @@ public class WorkReturn
 				throw new RuntimeException("@没有判断的退回类型:" + this.HisNode.getHisRunModel());
 		}
 	}
-	/**
+	/** 
 	 分流点退回给子线程
-
-	 @return
+	 
+	 @return 
 	*/
 	private String ExeReturn2_4() throws Exception {
 		//退回前事件
@@ -832,7 +809,7 @@ public class WorkReturn
 			item.Update();
 		}
 
-		//把分流节点的待办去掉.
+		//把分流节点的待办去掉. 
 		gwls = new GenerWorkerLists();
 		gwls.Retrieve(GenerWorkerListAttr.WorkID, this.WorkID, GenerWorkerListAttr.FID, this.FID, GenerWorkerListAttr.FK_Emp, WebUser.getNo(), null);
 		for (GenerWorkerList item : gwls.ToJavaList())
@@ -870,18 +847,15 @@ public class WorkReturn
 		this.AddToTrack(ActionType.Return, returnEmp, ReturnToEmp, this.ReturnToNode.getNodeID(), this.ReturnToNode.getName(), Msg);
 
 
-		//退回消息事件
+		//退回消息事件 
 		PushMsgs pms = new PushMsgs();
-		pms.Retrieve(PushMsgAttr.NodeID, this.HisNode.getNodeID(), PushMsgAttr.EventNo, EventListNode.UndoneAfter, null);
+		pms.Retrieve(PushMsgAttr.FK_Node, this.HisNode.getNodeID(), PushMsgAttr.FK_Event, EventListNode.UndoneAfter, null);
 		for (PushMsg pm : pms.ToJavaList())
 		{
 			pm.DoSendMessage(this.HisNode, this.HisNode.getHisWork(), null, null, null, returnEmp);
 		}
 		//退回后事件
 		atPara += "@SendToEmpIDs=" + returnEmp;
-		msg = ExecEvent.DoNode(EventListNode.ReturnThisNode, this.ReturnToNode, HisWork, null, atPara);
-		if (DataType.IsNullOrEmpty(msg)) msg = "";
-
 		String text = ExecEvent.DoNode(EventListNode.ReturnAfter, this.HisNode, this.HisWork, null, atPara);
 		if (text != null && text.length() > 1000)
 		{
@@ -891,12 +865,12 @@ public class WorkReturn
 		{
 			text = "";
 		}
-		return "成功的把信息退回到：" + this.ReturnToNode.getName() + " , 退回给:(" + this.ReturnToEmp + ").\n\r" + msg + text;
+		return "成功的把信息退回到：" + this.ReturnToNode.getName() + " , 退回给:(" + this.ReturnToEmp + ").\n\r" + text;
 	}
-	/**
+	/** 
 	 子线程退回给分流点
-
-	 @return
+	 
+	 @return 
 	*/
 	private String ExeReturn5_2() throws Exception {
 		//退回前事件
@@ -1014,16 +988,13 @@ public class WorkReturn
 
 		//退回消息事件
 		PushMsgs pms = new PushMsgs();
-		pms.Retrieve(PushMsgAttr.NodeID, this.HisNode.getNodeID(), PushMsgAttr.EventNo, EventListNode.ReturnAfter, null);
+		pms.Retrieve(PushMsgAttr.FK_Node, this.HisNode.getNodeID(), PushMsgAttr.FK_Event, EventListNode.ReturnAfter, null);
 		for (PushMsg pm : pms.ToJavaList())
 		{
 			pm.DoSendMessage(this.HisNode, this.HisWork, null, null, null, toEmp);
 		}
 		//退回后事件
 		atPara += "@SendToEmpIDs=" + toEmp;
-		msg = ExecEvent.DoNode(EventListNode.ReturnThisNode, this.ReturnToNode, this.HisWork, null, atPara);
-		if (DataType.IsNullOrEmpty(msg)) msg = "";
-
 		String text = ExecEvent.DoNode(EventListNode.ReturnAfter, this.HisNode, this.HisWork, null, atPara);
 		if (text != null && text.length() > 1000)
 		{
@@ -1034,9 +1005,9 @@ public class WorkReturn
 			text = "";
 		}
 		// 返回退回信息.
-		return info + ".\n\r" + msg+ text;
+		return info + ".\n\r" + text;
 	}
-	/**
+	/** 
 	 合流点向子线程退回
 	*/
 	private String ExeReturn3_4() throws Exception {
@@ -1126,16 +1097,13 @@ public class WorkReturn
 
 		//退回消息事件
 		PushMsgs pms = new PushMsgs();
-		pms.Retrieve(PushMsgAttr.NodeID, this.HisNode.getNodeID(), PushMsgAttr.EventNo, EventListNode.ReturnAfter, null);
+		pms.Retrieve(PushMsgAttr.FK_Node, this.HisNode.getNodeID(), PushMsgAttr.FK_Event, EventListNode.ReturnAfter, null);
 		for (PushMsg pm : pms.ToJavaList())
 		{
 			pm.DoSendMessage(this.HisNode, this.HisWork, null, null, null, toEmp);
 		}
 		//退回后事件
 		atPara += "@SendToEmpIDs=" + toEmp;
-		msg = ExecEvent.DoNode(EventListNode.ReturnThisNode, this.ReturnToNode, this.HisWork, null, atPara);
-		if (DataType.IsNullOrEmpty(msg)) msg = "";
-
 		String text = ExecEvent.DoNode(EventListNode.ReturnAfter, this.HisNode, this.HisWork, null, atPara);
 		if (text != null && text.length() > 1000)
 		{
@@ -1146,9 +1114,9 @@ public class WorkReturn
 			text = "";
 		}
 		// 返回退回信息.
-		return info + ".\n\r" + msg + text;
+		return info + ".\n\r" + text;
 	}
-	/**
+	/** 
 	 合流点向分流点退回
 	*/
 	private String ExeReturn3_2() throws Exception {
@@ -1170,6 +1138,7 @@ public class WorkReturn
 
 			for (GenerWorkerList item : gwls.ToJavaList())
 			{
+//C# TO JAVA CONVERTER TASK: The following System.String compare method is not converted:
 				if (item.getRDT().compareTo(toWL.getRDT()) == -1)
 				{
 					continue;
@@ -1186,22 +1155,14 @@ public class WorkReturn
 
 			//删除流程控制数据。
 			DBAccess.RunSQL("DELETE FROM WF_GenerWorkFlow WHERE FID=" + this.WorkID);
-			//获取当前从表的汇总数据
-			MapDtls dtls = new MapDtls(this.HisNode.getNodeFrmID());
-			for(MapDtl dtl : dtls.ToJavaList())
-			{
-				/*如果是合流数据*/
-				if (dtl.getItIsHLDtl())
-					DBAccess.RunSQL("DELETE FROM " + dtl.getPTable() + " WHERE RefPK=" + this.WorkID);
-			}
 		}
 
 		return ExeReturn1_1();
 	}
-	/**
+	/** 
 	 普通节点到普通节点的退回
-
-	 @return
+	 
+	 @return 
 	*/
 	private String ExeReturn1_1() throws Exception {
 		//为软通小杨处理rpt变量不能替换的问题.
@@ -1239,11 +1200,8 @@ public class WorkReturn
 					focusField = focusFields[0];
 				}
 
-				//if(!DataType.IsNullOrEmpty(focusField) && !focusField.equals("null")){
-					// 把数据更新它。
-					this.getHisWork().Update(focusField, "");
-				//}
-
+				// 把数据更新它。
+				this.getHisWork().Update(focusField, "");
 			}
 			catch (RuntimeException ex)
 			{
@@ -1252,13 +1210,11 @@ public class WorkReturn
 		}
 
 
-		// 计算出来 退回到节点的应完成时间.
+		// 计算出来 退回到节点的应完成时间. 
 		GenerWorkFlow gwf = new GenerWorkFlow(this.WorkID);
-		//更新节点设置他的状态.
-		bp.da.DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET IsPass=1 WHERE WorkID =" + gwf.getWorkID() + "  AND FK_Node=" + gwf.getNodeID());
 		Date dtOfShould = new Date(); // LocalDateTime.MIN;
 
-		//增加天数. 考虑到了节假日.
+		//增加天数. 考虑到了节假日.             
 		dtOfShould = Glo.AddDayHoursSpan(new Date(), this.ReturnToNode.getTimeLimit(),
 				this.ReturnToNode.getTimeLimitHH(), this.ReturnToNode.getTimeLimitMM(), this.ReturnToNode.getTWay());
 
@@ -1284,36 +1240,21 @@ public class WorkReturn
 		{
 			throw new RuntimeException("err@没有找到要退回到节点的数据,请与管理员联系[WorkID=" + this.WorkID + ",ReturnToNode.getNodeID()=" + this.ReturnToNode.getNodeID() + "]");
 		}
-		if (this.ReturnToEmp.equals("AllEmps") == true)
-		{
-			String sql = "SELECT FK_Emp,EmpName FROM WF_GenerWorkerList WHERE WorkID=" + this.WorkID + " AND FK_Node=" + this.ReturnToNodeID;
-			DataTable mydt = DBAccess.RunSQLReturnTable(sql);
 
-			String strs = "";
-			for(DataRow dr : mydt.Rows)
-			{
-				strs += dr.getValue(0).toString() + "," + dr.getValue(1).toString() + ";";
-			}
-
-			gwf.setTodoEmps(strs);
-		}
-		else
-		{
-			//退回到人.
-			Emp empReturn = new Emp(this.ReturnToEmp);
-			gwf.setTodoEmps(empReturn.getUserID() + "," + empReturn.getName() + ";");
-		}
+		//退回到人.
+		Emp empReturn = new Emp(this.ReturnToEmp);
+		gwf.setTodoEmps(empReturn.getUserID() + "," + empReturn.getName() + ";");
 		gwf.setTodoEmpsNum(1);
 		gwf.SetPara("IsBackTracking", this.IsBackTrack);
 		gwf.Update();
 
-		//更新待办状态.
+		//更新待办状态. 
 		boolean isHave = false; // 在计算中心项目上，没有找到要更新的gwl. 出现不应该的异常.
 		GenerWorkerList mygwl = null;
 		for (GenerWorkerList item : gwls.ToJavaList())
 		{
 			mygwl = item;
-			if (item.getEmpNo().equals(this.ReturnToEmp) == false  && this.ReturnToEmp.equals("AllEmps") == false)
+			if (item.getEmpNo().equals(this.ReturnToEmp) == false)
 			{
 				item.Delete();
 				continue;
@@ -1363,11 +1304,11 @@ public class WorkReturn
 		rw.ReturnNode = this.HisNode.getNodeID(); // 当前退回节点.
 		rw.ReturnToEmp = this.ReturnToEmp; //退回给。
 		rw.BeiZhu = Msg;*/
-		//杨玉慧
+		//杨玉慧 
 
 		if (this.HisNode.getTodolistModel() == TodolistModel.Order || this.HisNode.getTodolistModel() == TodolistModel.Sharing || this.HisNode.getTodolistModel() == TodolistModel.TeamupGroupLeader || this.HisNode.getTodolistModel() == TodolistModel.Teamup)
 		{
-			// 为软通小杨屏蔽， 共享，顺序，协作模式的退回并原路返回的 问题.
+			// 为软通小杨屏蔽， 共享，顺序，协作模式的退回并原路返回的 问题. 
 			//rw.IsBackTracking = true; /*如果是共享，顺序，协作模式，都必须是退回并原路返回.*/
 
 			// 需要更新当前人待办的状态, 把1000作为特殊标记，让其发送时可以找到他.
@@ -1404,48 +1345,39 @@ public class WorkReturn
 		rw.setMyPK(DBAccess.GenerGUID());
 		rw.Insert();*/
 
-		ActionType at = ActionType.Return;
 		// 为电建增加一个退回并原路返回的日志类型.
 		if (IsBackTrack == true)
-			at = ActionType.ReturnAndBackWay;
-		String returnToEmpNo = this.ReturnToEmp;
-		String returnToEmpName = this.ReturnToEmp;
-
-		if (this.ReturnToEmp.equals("AllEmps") == true)
 		{
-			String empNos = "";
-			String empNames = "";
-			for (GenerWorkerList item : gwls.ToJavaList())
-			{
-				empNos += item.getEmpNo() + ",";
-				empNames += item.getEmpName() + ",";
-			}
-			returnToEmpNo = empNos;
-			returnToEmpName = empNames;
 			// 加入track.
-			this.AddToTrack(at, empNos, empNames,this.ReturnToNode.getNodeID(), this.ReturnToNode.getName(), Msg);
+			this.AddToTrack(ActionType.ReturnAndBackWay, empReturn.getUserID(), empReturn.getName(), this.ReturnToNode.getNodeID(), this.ReturnToNode.getName(), Msg);
 		}
 		else
 		{
-			Emp empReturn = new Emp(this.ReturnToEmp);
-			returnToEmpNo = empReturn.getNo();
-			returnToEmpName = empReturn.getName();
 			// 加入track.
-			this.AddToTrack(at, empReturn.getUserID(), empReturn.getName(), this.ReturnToNode.getNodeID(), this.ReturnToNode.getName(), Msg);
+			this.AddToTrack(ActionType.Return, empReturn.getUserID(), empReturn.getName(), this.ReturnToNode.getNodeID(), this.ReturnToNode.getName(), Msg);
 		}
+
+		/*try
+		{
+		    // 记录退回日志. this.HisNode, this.ReturnToNode
+		    ReorderLog(this.ReturnToNode, this.HisNode, rw);
+		}
+		catch (Exception ex)
+		{
+		    BP.DA.Log.DebugWriteError(ex.Message);
+		}*/
 
 		// 退回后发送的消息事件
 		PushMsgs pms = new PushMsgs();
-		pms.Retrieve(PushMsgAttr.NodeID, this.ReturnToNode.getNodeID(), PushMsgAttr.EventNo, EventListNode.ReturnAfter, null);
+		pms.Retrieve(PushMsgAttr.FK_Node, this.ReturnToNode.getNodeID(), PushMsgAttr.FK_Event, EventListNode.ReturnAfter, null);
 		for (PushMsg pm : pms.ToJavaList())
 		{
 			pm.DoSendMessage(this.ReturnToNode, this.HisWork, null, null, null, this.ReturnToEmp);
 		}
 
 		// 把消息
-		atPara += "@SendToEmpIDs=" + returnToEmpNo;
-		msg = ExecEvent.DoNode(EventListNode.ReturnThisNode, this.ReturnToNode, this.HisWork, null, atPara);
-		if (DataType.IsNullOrEmpty(msg)) msg = "";
+		atPara += "@SendToEmpIDs=" + this.ReturnToEmp;
+
 		String text = ExecEvent.DoNode(EventListNode.ReturnAfter, this.HisNode, this.HisWork, null, atPara);
 		if (text == null)
 		{
@@ -1460,16 +1392,16 @@ public class WorkReturn
 		// 返回退回信息.
 		if (this.ReturnToNode.getItIsGuestNode())
 		{
-			return "工作已经被您退回到(" + this.ReturnToNode.getName() + "),退回给(" + gwf.getGuestNo() + "," + gwf.getGuestName() + ").\n\r" + msg + text;
+			return "工作已经被您退回到(" + this.ReturnToNode.getName() + "),退回给(" + gwf.getGuestNo() + "," + gwf.getGuestName() + ").\n\r" + text;
 		}
 		else
 		{
-			return "工作已经被您退回到(" + this.ReturnToNode.getName() + "),退回给(" + returnToEmpNo + "," + returnToEmpName + ").\n\r" + msg + text;
+			return "工作已经被您退回到(" + this.ReturnToNode.getName() + "),退回给(" + empReturn.getUserID() + "," + empReturn.getName() + ").\n\r" + text;
 		}
 	}
-	/**
+	/** 
 	 增加日志
-
+	 
 	 @param at 类型
 	 @param toEmp 到人员
 	 @param toEmpName 到人员名称
@@ -1510,9 +1442,9 @@ public class WorkReturn
 	private String infoLog = "";
 
 
-	/**
+	/** 
 	 递归删除两个节点之间的数据
-
+	 
 	 @param nds 到达的节点集合
 	*/
 	public final void DeleteToNodesData(Nodes nds) throws Exception {

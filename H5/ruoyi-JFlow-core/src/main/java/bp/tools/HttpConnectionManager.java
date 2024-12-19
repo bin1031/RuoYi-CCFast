@@ -1,9 +1,6 @@
 package bp.tools;
 import java.security.NoSuchAlgorithmException;
 import javax.net.ssl.SSLContext;
-
-import org.apache.http.client.config.CookieSpecs;
-import org.apache.http.client.config.RequestConfig;
 import org.apache.http.config.Registry;
 import org.apache.http.config.RegistryBuilder;
 import org.apache.http.conn.socket.ConnectionSocketFactory;
@@ -33,8 +30,8 @@ public class HttpConnectionManager {
 	}
 
 	public static CloseableHttpClient getHttpClient() {
-		RequestConfig defaultConfig = RequestConfig.custom().setCookieSpec(CookieSpecs.STANDARD).build();
-		CloseableHttpClient httpClient = HttpClients.custom().setConnectionManager(cm).setDefaultRequestConfig(defaultConfig).build();
+		CloseableHttpClient httpClient = HttpClients.custom().setConnectionManager(cm).build();
+
 
 		return httpClient;
 	}

@@ -41,12 +41,4 @@ public class DirectionAttr
 	 * 路径变量
 	 */
 	public static final String Vertices = "Vertices";
-	/**
-	 * 出发点连接桩位置
-	 */
-	public static final String FromPort = "FromPort";
-	/**
-	 * 到达点连接桩位置
-	 */
-	public static final String ToPort = "ToPort";
 }

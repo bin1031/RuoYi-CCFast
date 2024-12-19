@@ -107,7 +107,7 @@ public class FrmNodes extends EntitiesMyPK
 		Nodes ens = new Nodes();
 		for (FrmNode en : this.ToJavaList())
 		{
-			ens.AddEntity(new Node(en.getFrmID()));
+			ens.AddEntity(new Node(en.getFKFrm()));
 		}
 		return ens;
 	}

@@ -38,31 +38,10 @@ public class Admin extends bp.difference.handler.DirectoryPageBase
 
 	public final String Organization_CreateOrg()
 	{
-		//判断是否在根目录中创建组织
-		String sortNo = this.GetRequestVal("SortNo");
-		if (DataType.IsNullOrEmpty(sortNo)){
-			return "err@根目录编号不存在";
-		}
-		if (!SystemConfig.DeptDefaultNo().equals(sortNo)){
-			return "err@仅可在根目录下创建组织";
-		}
 		String orgNo = this.GetRequestVal("OrgNo");
 		String orgName = this.GetRequestVal("OrgName");
 
-		String msg = Dev2Interface.Port_CreateOrg(orgNo, orgName);
-
-		try{
-			//更新ParentNo
-			bp.wf.port.admingroup.Org org = new bp.wf.port.admingroup.Org();
-			org.SetValByKey("No", orgNo);
-			org.RetrieveFromDBSources();
-			org.setParentNo(sortNo);
-			org.DirectUpdate();
-		} catch (Exception e) {
-			throw new RuntimeException(e);
-		}
-
-		return msg;
+		return Dev2Interface.Port_CreateOrg(orgNo, orgName);
 	}
 
 	public final String CheckEncryptEnable()
@@ -83,7 +62,7 @@ public class Admin extends bp.difference.handler.DirectoryPageBase
 	{
 		if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.SAAS)
 		{
-			return "err@必须是saas模式才能使用此接口登录.";
+			return "err@必须是saas模式才能使用此接口登陆.";
 		}
 
 		try
@@ -111,7 +90,7 @@ public class Admin extends bp.difference.handler.DirectoryPageBase
 			{
 				return "err@用户名密码错误.";
 			}
-			bp.wf.Dev2Interface.Port_Login("admin", SystemConfig.DeptDefaultNo());
+			bp.wf.Dev2Interface.Port_Login("admin", "100");
 
 
 			String token = bp.wf.Dev2Interface.Port_GenerToken();

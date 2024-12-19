@@ -1,8 +1,6 @@
 package bp.en;
 
-import bp.da.DataType;
-
-/**
+/** 
  NoEntity 的摘要说明。
 */
 public abstract class EntityNo extends Entity
@@ -14,7 +12,7 @@ public abstract class EntityNo extends Entity
 	{
 		return "No";
 	}
-	/**
+	/** 
 	 编号
 	*/
 	public String getNo()
@@ -30,31 +28,36 @@ public abstract class EntityNo extends Entity
 
 
 		///与编号有关的逻辑操作(这个属性只与dict EntityNo, 基类有关系。)
-	/**
+	/** 
 	 Insert 之前的操作。
-
-	 @return
-	 * @throws Exception
+	 
+	 @return 
+	 * @throws Exception 
 	*/
 	@Override
 	protected boolean beforeInsert() throws Exception {
-		if(this.getNo().trim().isEmpty()) {
-			this.setNo(this.GenerNewNo());
+
+		Attr attr = this.getEnMap().GetAttrByKey("No");
+		if (attr.getUIVisible() == true && attr.getUIIsReadonly() && this.getEnMap().getItIsAutoGenerNo() && this.getNo().length() == 0)
+		{
+			this.setNo(this.getGenerNewNo());
 		}
+
 		return super.beforeInsert();
+	
 	}
 
-	/**
+	/** 
 	 事例化一个实体
 	*/
 	public EntityNo()
 	{
 	}
-	/**
+	/** 
 	 通过编号得到实体。
-
+	 
 	 param _no 编号
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 	public EntityNo(String _no) throws Exception {
 		if (_no == null || _no.equals(""))
@@ -84,7 +87,7 @@ public abstract class EntityNo extends Entity
 		{
 			if (this.getEnMap().getItIsAutoGenerNo() && this.getEnMap().GetAttrByKey("No").getUIIsReadonly())
 			{
-				this.setNo(this.GenerNewNo());
+				this.setNo(this.getGenerNewNo());
 			}
 
 			this.Insert();
@@ -96,29 +99,29 @@ public abstract class EntityNo extends Entity
 
 
 		///提供的查寻方法
-	/**
+	/** 
 	 生成一个编号
-	 * @throws Exception
+	 * @throws Exception 
 	*/
-	public final String GenerNewNo() throws Exception
+	public final String getGenerNewNo() throws Exception
 	{
 		return this.GenerNewNoByKey("No");
 	}
-	/**
+	/** 
 	 生成编号
-
-	 @return
-	 * @throws Exception
+	 
+	 @return 
+	 * @throws Exception 
 	*/
 	public final String GenerNewEntityNo() throws Exception
 	{
 		return this.GenerNewNoByKey("No");
 	}
-	/**
+	/** 
 	 按 No 查询。
-
-	 @return
-	 * @throws Exception
+	 
+	 @return 
+	 * @throws Exception 
 	*/
 	public final int RetrieveByNo() throws Exception
 	{
@@ -126,12 +129,12 @@ public abstract class EntityNo extends Entity
 		qo.AddWhere(EntityNoAttr.No, this.getNo());
 		return qo.DoQuery();
 	}
-	/**
+	/** 
 	 按 No 查询。
-
+	 
 	 param _No No
-	 @return
-	 * @throws Exception
+	 @return 
+	 * @throws Exception 
 	*/
 	public final int RetrieveByNo(String _No) throws Exception
 	{

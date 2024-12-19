@@ -13,18 +13,18 @@ public class CacheEntity
 	private static String dCacheKey = SystemConfig.getRedisCacheKey("DCache");
 	public static  Hashtable<String, Object> getDCache()throws Exception
 	{
-		/*if(SystemConfig.getRedisIsEnable())
-			_Cache = ContextHolderUtils.getRedisUtils().hget(false,dCacheKey);*/
+		if(SystemConfig.getRedisIsEnable())
+			_Cache = ContextHolderUtils.getRedisUtils().hget(false,dCacheKey);
 		if (_Cache == null)
 			_Cache = new Hashtable();
 		return _Cache;
 	}
-	/**
+	/** 
 	 把实体放入缓存里面
 	 param enName
 	 param ens
 	 param enPK
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 	public static void PubEns(String enName, Entities ens, String enPK) throws Exception
 	{
@@ -40,16 +40,17 @@ public class CacheEntity
 		}
 		// 把实体集合放入.
 		CacheEntity.getDCache().put(enName + "Ens", ens);
-
+		if(SystemConfig.getRedisIsEnable())
+			ContextHolderUtils.getRedisUtils().hset(false,dCacheKey,enName + "Ens",ens);
 	}
 	public static Entities GetEns(String enName) throws Exception {
 		Object tempVar = CacheEntity.getDCache().get(enName + "Ens");
 		Entities ens = tempVar instanceof Entities ? (Entities)tempVar : null;
 		return ens;
 	}
-	/**
+	/** 
 	 更新对象
-
+	 
 	 param enName
 	 param key
 	 param en
@@ -65,11 +66,12 @@ public class CacheEntity
 		ht.put(key, en);
 		//清除集合.
 		CacheEntity.getDCache().remove(enName + "Ens");
-
+		if(SystemConfig.getRedisIsEnable())
+			ContextHolderUtils.getRedisUtils().hdel(false,dCacheKey,enName + "Ens");
 	}
-	/**
+	/** 
 	 获取一个实体
-
+	 
 	 param enName 实体Name
 	 param pkVal 主键值
 	 @return 返回这个实体
@@ -84,9 +86,9 @@ public class CacheEntity
 
 		return ht.get(pkVal) instanceof Entity ? (Entity)ht.get(pkVal) : null;
 	}
-	/**
+	/** 
 	 删除
-
+	 
 	 param enName
 	 param pkVal
 	*/
@@ -101,11 +103,14 @@ public class CacheEntity
 		ht.remove(pkVal);
 		//清除集合.
 		CacheEntity.getDCache().remove(enName + "Ens");
-
+		if(SystemConfig.getRedisIsEnable()){
+			ContextHolderUtils.getRedisUtils().hset(false,dCacheKey,enName,ht);
+			ContextHolderUtils.getRedisUtils().hdel(false,dCacheKey,enName + "Ens");
+		}
 	}
-	/**
+	/** 
 	 插入
-
+	 
 	 param enName
 	 param en
 	 param pkVal
@@ -129,6 +134,9 @@ public class CacheEntity
 
 		//清除集合.
 		CacheEntity.getDCache().remove(enName + "Ens");
-
+		if(SystemConfig.getRedisIsEnable()){
+			ContextHolderUtils.getRedisUtils().hset(false,dCacheKey,enName,ht);
+			ContextHolderUtils.getRedisUtils().hdel(false,dCacheKey,enName + "Ens");
+		}
 	}
 }

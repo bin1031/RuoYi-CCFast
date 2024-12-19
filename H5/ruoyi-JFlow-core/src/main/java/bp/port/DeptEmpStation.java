@@ -107,14 +107,14 @@ public class DeptEmpStation extends EntityMyPK
 	@Override
 	protected boolean beforeUpdateInsertAction() throws Exception
 	{
-		if (bp.difference.SystemConfig.getCCBPMRunModel() == bp.sys.CCBPMRunModel.SAAS)
-		{
-			this.setMyPK(this.getDeptNo() + "_" + this.getEmpNo().replace(this.getOrgNo() + "_","") + "_" + this.getStationNo());
-		}
-		else
-		{
+//		if (bp.difference.SystemConfig.getCCBPMRunModel() == bp.sys.CCBPMRunModel.SAAS)
+//		{
+//			this.setMyPK(this.getDeptNo() + "_" + this.getEmpNo().replace(this.getOrgNo() + "_","") + "_" + this.getStationNo());
+//		}
+//		else
+//		{
 			this.setMyPK(this.getDeptNo() + "_" + this.getEmpNo() + "_" + this.getStationNo());
-		}
+//		}
 		return super.beforeUpdateInsertAction();
 	}
 }

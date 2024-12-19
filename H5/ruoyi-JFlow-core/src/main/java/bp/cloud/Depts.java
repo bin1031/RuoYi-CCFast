@@ -19,6 +19,7 @@ public class Depts extends EntitiesTree
 	}
 	/** 
 	 部门集合
+	 
 	 @param parentNo 父部门No
 	*/
 	public Depts(String parentNo) throws Exception {
@@ -37,6 +38,7 @@ public class Depts extends EntitiesTree
 
 	/** 
 	 转化成 java list,C#不能调用.
+	 
 	 @return List
 	*/
 	public final java.util.List<Dept> ToJavaList()
@@ -45,6 +47,7 @@ public class Depts extends EntitiesTree
 	}
 	/** 
 	 转化成list
+	 
 	 @return List
 	*/
 	public final ArrayList<Dept> Tolist()

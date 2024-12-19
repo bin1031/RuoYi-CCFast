@@ -54,7 +54,7 @@ public class DataTableConvertJson
 	public static String DataTable2Json(DataTable dt, int totalRows)
 	{
 		StringBuilder jsonBuilder = new StringBuilder();
-		
+
 		jsonBuilder.append("{rows:[");
 		for (int i = 0; i < dt.Rows.size(); i++)
 		{

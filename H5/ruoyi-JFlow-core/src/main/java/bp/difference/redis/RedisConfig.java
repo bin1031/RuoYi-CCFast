@@ -1,117 +1,205 @@
 package bp.difference.redis;
 
-import bp.tools.StringUtils;
-import org.redisson.Redisson;
-import org.redisson.api.RedissonClient;
-import org.redisson.config.ReadMode;
+import com.fasterxml.jackson.annotation.JsonAutoDetect;
+import com.fasterxml.jackson.annotation.PropertyAccessor;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.apache.commons.pool2.impl.GenericObjectPoolConfig;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.cache.CacheManager;
+import org.springframework.cache.annotation.CachingConfigurerSupport;
+import org.springframework.cache.annotation.EnableCaching;
+import org.springframework.cache.interceptor.KeyGenerator;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.redisson.config.Config;
+import org.springframework.context.annotation.Scope;
 import org.springframework.core.env.Environment;
+import org.springframework.data.redis.cache.RedisCacheConfiguration;
+import org.springframework.data.redis.cache.RedisCacheManager;
+import org.springframework.data.redis.connection.RedisPassword;
+import org.springframework.data.redis.connection.RedisStandaloneConfiguration;
+import org.springframework.data.redis.connection.lettuce.LettuceClientConfiguration;
+import org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory;
+import org.springframework.data.redis.connection.lettuce.LettucePoolingClientConfiguration;
+import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.data.redis.serializer.*;
+
+import java.lang.reflect.Method;
+import java.time.Duration;
 
 @Configuration
 @ConditionalOnProperty(name="spring.data.redis.repositories.enabled", havingValue="true", matchIfMissing=false)
-public class RedisConfig
+public class RedisConfig extends CachingConfigurerSupport
 {
     @Autowired
     Environment env;
 
-
-    private int timeout = 2000;
-    private int scanInterval = 60000;
-    private static String ADDRESS_PREFIX = "redis://";
+    private Duration timeToLive = Duration.ofSeconds(600);
 
     /**
-     * 单机模式
+     * 在没有指定缓存Key的情况下，key生成策略
      */
     @Bean
-    public RedissonClient initBean() {
-        String host =  env.getProperty("spring.redis.host");
-        String port =  env.getProperty("spring.redis.port");
-        String password =  env.getProperty("spring.redis.password");
-        int database = Integer.parseInt(env.getProperty("spring.redis.database"));
-        String sentinel = env.getProperty("spring.redis.sentinel.nodes");
-        String cluster = env.getProperty("spring.redis.cluster");
-        String master = env.getProperty("spring.redis.master");
-        // 哨兵模式
-        if (StringUtils.isNotBlank(sentinel)) {
-            bp.da.Log.DebugWriteInfo("redis is sentinel mode");
-            return redissonSentinel(sentinel,master,password);
-        }
-        // 集群模式
-        if (StringUtils.isNotBlank(cluster)) {
-            bp.da.Log.DebugWriteInfo("redis is cluster mode");
-            return redissonCluster(cluster,password);
-        }
-        // 单机模式
-        if (StringUtils.isNotBlank(host)) {
-            bp.da.Log.DebugWriteInfo("redis is single mode");
-            return redissonSingle(host,port,password,database);
-        }
+    public KeyGenerator keyGenerator()
+    {
+        return new KeyGenerator()
+        {
+            @Override
+            public Object generate(Object target, Method method, Object... params)
+            {
+                StringBuffer sb = new StringBuffer();
+                sb.append(target.getClass().getName());
+                sb.append(method.getName());
+                for (Object obj : params)
+                {
+                    sb.append(obj.toString());
+                }
+                return sb.toString();
+            }
+        };
+    }
 
-        bp.da.Log.DebugWriteInfo("redisson config can not support this redis mode");
-        return null;
+    // 缓存管理器 使用Lettuce，和jedis有很大不同LettuceConnectionFactory lettuceConnectionFactory
+    @Bean
+    public CacheManager cacheManager()
+    {
+        // 关键点，spring cache的注解使用的序列化都从这来，没有这个配置的话使用的jdk自己的序列化，实际上不影响使用，只是打印出来不适合人眼识别
+        RedisCacheConfiguration redisCacheConfiguration = RedisCacheConfiguration.defaultCacheConfig()
+                .serializeKeysWith(RedisSerializationContext.SerializationPair.fromSerializer(keySerializer()))// key序列化方式
+                .serializeValuesWith(RedisSerializationContext.SerializationPair.fromSerializer(getValueSerializer()))// value序列化方式
+                .disableCachingNullValues().entryTtl(timeToLive).disableCachingNullValues();
+        ;// 缓存过期时间
+
+        RedisCacheManager.RedisCacheManagerBuilder builder = RedisCacheManager.RedisCacheManagerBuilder
+                .fromConnectionFactory(lettuceConnectionFactory())// 默认有锁 等待锁时间为0
+                .cacheDefaults(redisCacheConfiguration).transactionAware();
+        return builder.build();
     }
 
     /**
-     * 单机模式
+     * RedisTemplate配置 使用自定义redisTemplate的时候 重新定义序列化方式 LettuceConnectionFactory lettuceConnectionFactory
      */
-    private RedissonClient redissonSingle(String host,String port,String password,int database) {
-        Config config = new Config();
-        String address = ADDRESS_PREFIX+host+":"+port;
-        //设置
-        config
-                //这是用的集群server
-                .useSingleServer()
-                .setAddress(address)
-                .setTimeout(timeout)
-                .setDatabase(database)
-                .setPassword(password);
-        return Redisson.create(config);
+    @Bean
+    public RedisTemplate<String, Object> redisTemplate()
+    {
+        // 配置redisTemplate
+        RedisTemplate<String, Object> redisTemplate = new RedisTemplate<String, Object>();
+        redisTemplate.setConnectionFactory(lettuceConnectionFactory());
+
+        RedisSerializer<?> stringSerializer = new StringRedisSerializer();
+
+        redisTemplate.setKeySerializer(stringSerializer);// key序列化
+        redisTemplate.setValueSerializer(getValueSerializer());// value序列化new LZ4Serializer(getValueSerializer())
+        GenericJackson2JsonRedisSerializer genericJackson2JsonRedisSerializer = new GenericJackson2JsonRedisSerializer();
+        redisTemplate.setHashKeySerializer(genericJackson2JsonRedisSerializer);// Hash key序列化
+        redisTemplate.setHashValueSerializer(getValueSerializer());// Hash value序列化
+        redisTemplate.afterPropertiesSet();
+
+        return redisTemplate;
+    }
+
+    /**
+     * shiroRedisTemplate配置 使用自定义shiroRedisTemplate的时候 重新定义序列化方式
+     */
+    @Bean
+    public RedisTemplate<String, Object> shiroRedisTemplate()
+    {
+        // 配置redisTemplate
+        RedisTemplate<String, Object> shiroRedisTemplate = new RedisTemplate<String, Object>();
+        shiroRedisTemplate.setConnectionFactory(lettuceConnectionFactory());
+
+        RedisSerializer<?> stringSerializer = new StringRedisSerializer();
+
+        shiroRedisTemplate.setKeySerializer(stringSerializer);// key序列化
+        shiroRedisTemplate.setValueSerializer(new SerializeUtils<Object>());// value序列化
+        shiroRedisTemplate.setHashKeySerializer(stringSerializer);// Hash key序列化
+        shiroRedisTemplate.setHashValueSerializer(new SerializeUtils<Object>());// Hash value序列化
+        shiroRedisTemplate.afterPropertiesSet();
+
+        return shiroRedisTemplate;
+    }
+
+
+    private RedisSerializer<String> keySerializer()
+    {
+        return new StringRedisSerializer();
+    }
+
+    private RedisSerializer<Object> getValueSerializer()
+    {
+        // 设置序列化
+        Jackson2JsonRedisSerializer<Object> jackson2JsonRedisSerializer = new Jackson2JsonRedisSerializer<Object>(
+                Object.class);
+        ObjectMapper om = new ObjectMapper();
+        om.setVisibility(PropertyAccessor.ALL, JsonAutoDetect.Visibility.ANY);
+        om.enableDefaultTyping(ObjectMapper.DefaultTyping.NON_FINAL);
+        jackson2JsonRedisSerializer.setObjectMapper(om);
+        return jackson2JsonRedisSerializer;
+    }
+
+    // 单机版配置连接参数
+    @Bean
+    public RedisStandaloneConfiguration redisStandaloneConfiguration()
+    {
+        RedisStandaloneConfiguration redisStandaloneConfiguration = new RedisStandaloneConfiguration();
+        redisStandaloneConfiguration.setDatabase(Integer.parseInt(env.getProperty("spring.redis.database")));
+        redisStandaloneConfiguration.setHostName(env.getProperty("spring.redis.host"));
+        redisStandaloneConfiguration.setPort(Integer.parseInt(env.getProperty("spring.redis.port")));
+        redisStandaloneConfiguration.setPassword(RedisPassword.of(env.getProperty("spring.redis.password")));
+
+        // 集群版配置
+        // RedisClusterConfiguration redisClusterConfiguration = new RedisClusterConfiguration();
+        // String[] serverArray = clusterNodes.split(",");
+        // Set<RedisNode> nodes = new HashSet<RedisNode>();
+        // for (String ipPort : serverArray) {
+        // String[] ipAndPort = ipPort.split(":");
+        // nodes.add(new RedisNode(ipAndPort[0].trim(), Integer.valueOf(ipAndPort[1])));
+        // }
+        // redisClusterConfiguration.setPassword(RedisPassword.of(password));
+        // redisClusterConfiguration.setClusterNodes(nodes);
+        // redisClusterConfiguration.setMaxRedirects(maxRedirects);
+
+        return redisStandaloneConfiguration;
+    }
+
+    /**
+     * 配置LettuceClientConfiguration 包括线程池配置和安全项配置 genericObjectPoolConfig common-pool2线程池GenericObjectPoolConfig
+     * genericObjectPoolConfig
+     *
+     * @return lettuceClientConfiguration
+     */
+    @Bean
+    public LettuceClientConfiguration lettuceClientConfiguration()
+    {
+        LettuceClientConfiguration lettuceClientConfiguration = LettucePoolingClientConfiguration.builder()
+                .commandTimeout(Duration.ofMillis(Long.parseLong(env.getProperty("spring.redis.timeout")))).shutdownTimeout(Duration.ofMillis(200))
+                .poolConfig(genericObjectPoolConfig()).build();
+        /*if (env.getProperty("spring.redis.ssl"))
+        {
+            lettuceClientConfiguration.isUseSsl();
+        }*/
+        return lettuceClientConfiguration;
+    }
+
+    // 设置连接工厂
+    @Bean
+    public LettuceConnectionFactory lettuceConnectionFactory()
+    {
+        return new LettuceConnectionFactory(redisStandaloneConfiguration(), lettuceClientConfiguration());
     }
 
 
     /**
-     * 哨兵模式
+     * GenericObjectPoolConfig 连接池配置
      */
-   private RedissonClient redissonSentinel(String sentinel,String masterName,String password ) {
-
-        String[] nodes = sentinel.split(",");
-        //redisson版本是3.5，集群的ip前面要加上“redis://”，不然会报错，3.2版本可不加
-        for(int i=0;i<nodes.length;i++){
-            nodes[i] = ADDRESS_PREFIX+nodes[i];
-        }
-        Config config = new Config();
-        //设置
-        config.useSentinelServers()
-                .setMasterName(masterName)
-                .setPassword(password)
-                .setTimeout(timeout)
-                .addSentinelAddress(nodes)
-                // 在Redisson启动期间启用sentinels列表检查,默认为true,这里我们设置为false,不检查
-                .setCheckSentinelsList(false);
-        return Redisson.create(config);
-    }
-
-    /**
-     * 集群模式
-     */
-    private RedissonClient redissonCluster(String cluster,String password) {
-        String[] nodes = cluster.split(",");
-        //redisson版本是3.5，集群的ip前面要加上“redis://”，不然会报错，3.2版本可不加
-        for(int i=0;i<nodes.length;i++){
-            nodes[i] = ADDRESS_PREFIX+nodes[i];
-        }
-        Config config = new Config();
-        //设置
-        config.useClusterServers()
-                //设置集群状态扫描时间
-                .setScanInterval(scanInterval)
-                .addNodeAddress(nodes)
-                .setPassword(password)
-                .setReadMode(ReadMode.MASTER);;
-        return Redisson.create(config);
+    @Bean
+    @ConfigurationProperties(prefix = "redis.lettuce.pool")
+    @Scope(value = "prototype")
+    @SuppressWarnings("rawtypes")
+    public GenericObjectPoolConfig genericObjectPoolConfig()
+    {
+        return new GenericObjectPoolConfig();
     }
 }

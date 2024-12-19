@@ -143,7 +143,7 @@ public class Station extends EntityNoName
 			throw new RuntimeException("请选择类型");
 		}
 
-		if (DataType.IsNullOrEmpty(this.getOrgNo()) && SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
+		if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
 		{
 			this.setOrgNo(bp.web.WebUser.getOrgNo());
 		}

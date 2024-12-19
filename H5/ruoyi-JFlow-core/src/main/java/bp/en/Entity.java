@@ -6,7 +6,6 @@ import bp.sys.*;
 import bp.sys.xml.XmlEn;
 import bp.tools.StringHelper;
 import bp.web.WebUser;
-import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -15,16 +14,17 @@ import java.util.Date;
 import java.util.Hashtable;
 import java.util.Set;
 
-/**
+/** 
  Entity 的摘要说明。
 */
 public abstract class Entity extends EnObj implements Serializable
 {
+
 	private static final long serialVersionUID = 1L;
 	///自动标记获取属性实体方法.
-	/**
+	/** 
 	 从AutoNum缓存中获取实体s
-
+	 
 	 param ens 实体集合
 	 param refKey 查询的外键
 	 param refVal 外键值
@@ -42,10 +42,10 @@ public abstract class Entity extends EnObj implements Serializable
 
 	public final Entities GetEntitiesAttrFromAutoNumCache(Entities ens, String refKey, Object refVal, String refKey2, Object refVal2,String orderBy) throws Exception {
 		//获得段类名.
-		String clsName = ens.GetClassIDOfShort();
+		String clsName = ens.getClassIDOfShort();
 
 		//判断内存是否有？
-		/*Object tempVar = this.GetRefObject(clsName);
+		Object tempVar = this.GetRefObject(clsName);
 		Entities objs = tempVar instanceof Entities ? (Entities)tempVar : null;
 		if (objs != null)
 		{
@@ -53,7 +53,7 @@ public abstract class Entity extends EnObj implements Serializable
 		}
 
 		int count = this.GetParaInt(clsName + "_AutoNum", -1);
-		if (count == -1)
+		/*if (count == -1)
 		{
 			if (refKey2 == null)
 			{
@@ -107,7 +107,7 @@ public abstract class Entity extends EnObj implements Serializable
 		this.SetRefObject(clsName, ens);
 		return ens;
 	}
-	/**
+	/** 
 	 清除缓存记录
 	 把值设置为 -1,执行的时候，让其重新获取.
 	 * @
@@ -183,24 +183,23 @@ public abstract class Entity extends EnObj implements Serializable
 			throw new RuntimeException(e);
 		}
 	}
-	/**
+	/** 
 	 类名
 	 * @
 	*/
 	public String getClassID() {
 		return this.toString();
 	}
-	/**
+	/** 
 	 短类名
 	*/
-	public String GetClassIDOfShort() throws Exception {
+	public String getClassIDOfShort() throws Exception {
 		String clsID = this.getClassID();
 		return clsID.substring(clsID.lastIndexOf('.') + 1);
 	}
 
 
 	protected SQLCache _SQLCache = null;
-	@JsonIgnore
 	public SQLCache getSQLCache() throws Exception {
 		if (_SQLCache == null)
 		{
@@ -217,10 +216,10 @@ public abstract class Entity extends EnObj implements Serializable
 	{
 		_SQLCache = value;
 	}
-	/**
+	/** 
 	 转化成
-
-	 @return
+	 
+	 @return 
 	 * @
 	*/
 	public final String ToStringAtParas() throws Exception {
@@ -240,7 +239,7 @@ public abstract class Entity extends EnObj implements Serializable
 		return kvs;
 	}
 
-	/**
+	/** 
 	 把一个实体转化成Json.
 	 @return 返回该实体的单个json
 	 * @
@@ -280,11 +279,11 @@ public abstract class Entity extends EnObj implements Serializable
 		return bp.tools.Json.ToJson(ht);
 	}
 
-	/**
+	/** 
 	 转化成json字符串，包含外键与枚举，主表使用Main命名。
 	 外键使用外键表命名，枚举值使用枚举值命名。
-
-	 @return
+	 
+	 @return 
 	 * @
 	*/
 	public final String ToJsonIncludeEnumAndForeignKey() throws Exception {
@@ -330,11 +329,11 @@ public abstract class Entity extends EnObj implements Serializable
 		}
 		return bp.tools.Json.ToJson(ds);
 	}
-	/**
+	/** 
 	 创建一个空的表
-
+	 
 	 param
-	 @return
+	 @return 
 	*/
 
 	public final DataTable ToEmptyTableField() {
@@ -438,13 +437,13 @@ public abstract class Entity extends EnObj implements Serializable
 				Object obj = this.GetValByKey(attr.getKey());
 				if (obj == null && attr.getItIsNum())
 				{
-					dr.setValue(attr.getKey(), (Object)null);
+					dr.setValue(attr.getKey(), 0);
 					continue;
 				}
 
 				if (attr.getItIsNum() == true && DataType.IsNumStr(obj.toString()) == false)
 				{
-					dr.setValue(attr.getKey(), (Object)null);
+					dr.setValue(attr.getKey(), 0);
 				}
 				else
 				{
@@ -481,9 +480,9 @@ public abstract class Entity extends EnObj implements Serializable
 		ps.SQL=sql;
 		return this.RunSQL(ps);
 	}
-	/**
+	/** 
 	 在此实体是运行sql 返回结果集合
-
+	 
 	 param ps 要运行的sql
 	 @return 执行的结果
 	*/
@@ -492,7 +491,7 @@ public abstract class Entity extends EnObj implements Serializable
 		{
 			case AppCenterDSN:
 				return DBAccess.RunSQL(ps);
-
+			
 			case DBSrc:
 				return this.getEnMap().getEnDBUrl().getHisDBSrc().RunSQL(ps.SQL, ps);
 			default:
@@ -504,16 +503,16 @@ public abstract class Entity extends EnObj implements Serializable
 		{
 			case AppCenterDSN:
 				return DBAccess.RunSQL(sql, paras);
-
+			
 			case DBSrc:
 				return this.getEnMap().getEnDBUrl().getHisDBSrc().RunSQL(sql, paras);
 			default:
 				throw new RuntimeException("@没有设置类型。");
 		}
 	}
-	/**
+	/** 
 	 在此实体是运行sql 返回结果集合
-
+	 
 	 param sql 要运行的 select sql
 	 @return 执行的查询结果
 	*/
@@ -529,7 +528,7 @@ public abstract class Entity extends EnObj implements Serializable
 		{
 			case AppCenterDSN:
 				return DBAccess.RunSQLReturnTable(sql, paras);
-
+			
 			case DBSrc:
 				return this.getEnMap().getEnDBUrl().getHisDBSrc().RunSQLReturnTable(sql);
 			default:
@@ -537,9 +536,9 @@ public abstract class Entity extends EnObj implements Serializable
 		}
 	}
 
-	/**
+	/** 
 	 查询SQL返回int
-
+	 
 	 param sql
 	 @return
 	*/
@@ -560,7 +559,7 @@ public abstract class Entity extends EnObj implements Serializable
 		{
 			case AppCenterDSN:
 				return DBAccess.RunSQLReturnValInt(paras, 0);
-
+			
 			case DBSrc:
 				return this.getEnMap().getEnDBUrl().getHisDBSrc().RunSQLReturnValInt(sql);
 			default:
@@ -591,9 +590,9 @@ public abstract class Entity extends EnObj implements Serializable
 		}
 		return ensOfM;
 	}
-	/**
+	/** 
 	 取得实体集合多对多的实体集合.
-
+	 
 	 param ensOfMMclassName 实体集合的类名称
 	 @return 数据实体
 	 * @
@@ -611,11 +610,11 @@ public abstract class Entity extends EnObj implements Serializable
 
 
 		///关于明细的操作
-	/**
+	/** 
 	 得到他的数据实体
-
+	 
 	 param EnsName 类名称
-	 @return
+	 @return 
 	 * @
 	*/
 	public final Entities GetDtlEnsDa(String EnsName) throws Exception {
@@ -623,9 +622,9 @@ public abstract class Entity extends EnObj implements Serializable
 		return GetDtlEnsDa(ens);
 
 	}
-	/**
+	/** 
 	 取出他的数据实体
-
+	 
 	 param ens 集合
 	 @return 执行后的实体信息
 	 * @
@@ -667,7 +666,7 @@ public abstract class Entity extends EnObj implements Serializable
 				return dtl.getEns();
 			}
 
-			//如果是freefrm 就考虑他的权限控制问题.
+			//如果是freefrm 就考虑他的权限控制问题. 
 			switch (md.getDtlOpenType())
 			{
 				case ForEmp: // 按人员来控制.
@@ -679,7 +678,7 @@ public abstract class Entity extends EnObj implements Serializable
 					qo.AddWhere(GEDtlAttr.RefPK, pkval);
 					break;
 				case ForFID: // 按流程ID来控制.这里不允许修改，如需修改则加新case.
-
+				
 					qo.AddWhere(GEDtlAttr.FID, pkval);
 					break;
 			}
@@ -703,11 +702,11 @@ public abstract class Entity extends EnObj implements Serializable
 		return dtl.getEns();
 	}
 
-
-	/**
+	
+	/** 
 	 取出他的明细集合。
-
-	 @return
+	 
+	 @return 
 	 * @
 	*/
 	public final ArrayList GetDtlsDatasOfArrayList() throws Exception {
@@ -737,13 +736,13 @@ public abstract class Entity extends EnObj implements Serializable
 
 
 		///检查一个属性值是否存在于实体集合中
-	/**
+	/** 
 	 检查一个属性值是否存在于实体集合中
 	 这个方法经常用到在beforeinsert中。
-
+	 
 	 param key 要检查的key.
 	 param val 要检查的key.对应的val
-	 @return
+	 @return 
 	*/
 	protected final int ExitsValueNum(String key, String val) throws Exception {
 		String field = this.getEnMap().GetFieldByKey(key);
@@ -758,11 +757,11 @@ public abstract class Entity extends EnObj implements Serializable
 
 
 		///于编号有关系的处理。
-	/**
+	/** 
 	 这个方法是为不分级字典，生成一个编号。根据制订的 属性.
-
+	 
 	 param attrKey 属性
-	 @return 产生的序号
+	 @return 产生的序号 
 	 * @
 	*/
 
@@ -796,12 +795,9 @@ public abstract class Entity extends EnObj implements Serializable
 				case KingBaseR3:
 				case KingBaseR6:
 				case DM:
-				case GBASE8CByOracle:
 					sql = "SELECT MAX(" + field + ") +1 AS No FROM " + this.getEnMap().getPhysicsTable();
 					break;
 				case MySQL:
-				case GBASE8CByMySQL:
-				case GBASE8A:
 					sql = "SELECT CONVERT(MAX(CAST(" + field + " AS SIGNED INTEGER)),SIGNED) +1 AS No FROM " + this.getEnMap().getPhysicsTable();
 					break;
 				case Informix:
@@ -826,13 +822,13 @@ public abstract class Entity extends EnObj implements Serializable
 			throw ex;
 		}
 	}
-	/**
+	/** 
 	 按照一列产生顺序号码。
-
+	 
 	 param attrKey 要产生的列
 	 param attrGroupKey 分组的列名
 	 param attrGroupVal 分组的主键
-	 @return
+	 @return 		
 	*/
 	public final String GenerNewNoByKey(int nolength, String attrKey, String attrGroupKey, String attrGroupVal) throws Exception {
 		if (attrGroupKey == null || attrGroupVal == null)
@@ -858,12 +854,9 @@ public abstract class Entity extends EnObj implements Serializable
 			case KingBaseR6:
 			case DM:
 			case Informix:
-			case GBASE8CByOracle:
 				sql = "SELECT MAX( :f )+1 AS No FROM " + this.getEnMap().getPhysicsTable() + " WHERE " + this.getHisDBVarStr() + "groupKey=" + this.getHisDBVarStr() + "groupVal ";
 				break;
 			case MySQL:
-			case GBASE8CByMySQL:
-			case GBASE8A:
 				sql = "SELECT MAX(" + field + ") +1 AS Num FROM " + this.getEnMap().getPhysicsTable() + " WHERE " + attrGroupKey + "='" + attrGroupVal + "'";
 				break;
 			case Access:
@@ -891,15 +884,15 @@ public abstract class Entity extends EnObj implements Serializable
 	public final String GenerNewNoByKey(String attrKey, String attrGroupKey, String attrGroupVal) throws Exception {
 		return this.GenerNewNoByKey(Integer.parseInt(this.getEnMap().getCodeStruct()), attrKey, attrGroupKey, attrGroupVal);
 	}
-	/**
+	/** 
 	 按照两列查生顺序号码。
-
+	 
 	 param attrKey
 	 param attrGroupKey1
 	 param attrGroupKey2
 	 param attrGroupVal1
 	 param attrGroupVal2
-	 @return
+	 @return 
 	 * @
 	*/
 	public final String GenerNewNoByKey(String attrKey, String attrGroupKey1, String attrGroupKey2, Object attrGroupVal1, Object attrGroupVal2) throws Exception {
@@ -915,7 +908,6 @@ public abstract class Entity extends EnObj implements Serializable
 			case KingBaseR6:
 			case DM:
 			case Informix:
-			case GBASE8CByOracle:
 				sql = "SELECT   MAX(" + f + ") +1 AS No FROM " + this.getEnMap().getPhysicsTable();
 				break;
 			case MSSQL:
@@ -936,9 +928,9 @@ public abstract class Entity extends EnObj implements Serializable
 		}
 		return StringHelper.padLeft(str, Integer.parseInt(this.getEnMap().getCodeStruct()), '0');
 	}
-	/**
+	/** 
 	 按照两列查生顺序号码。
-
+	 
 	 param attrKey 字段
 	 param attrGroupKey1
 	 param attrGroupKey2
@@ -946,7 +938,7 @@ public abstract class Entity extends EnObj implements Serializable
 	 param attrGroupVal1
 	 param attrGroupVal2
 	 param attrGroupVal3
-	 @return
+	 @return 
 	 * @
 	*/
 	public final String GenerNewNoByKey(String attrKey, String attrGroupKey1, String attrGroupKey2, String attrGroupKey3, Object attrGroupVal1, Object attrGroupVal2, Object attrGroupVal3) throws Exception {
@@ -962,7 +954,6 @@ public abstract class Entity extends EnObj implements Serializable
 			case KingBaseR6:
 			case DM:
 			case Informix:
-			case GBASE8CByOracle:
 				sql = "SELECT   MAX(" + f + ") +1 AS No FROM " + this.getEnMap().getPhysicsTable();
 				break;
 			case MSSQL:
@@ -1092,9 +1083,9 @@ public abstract class Entity extends EnObj implements Serializable
 		DBAccess.RunSQL("UPDATE " + table + " SET " + idxAttr + "=" + idxAttr + "+1 WHERE " + pk + "='" + beforeNo + "'");
 		DBAccess.RunSQL("UPDATE " + table + " SET " + idxAttr + "=" + idxAttr + "-1 WHERE " + pk + "='" + pkval + "'");
 	}
-	/**
+	/** 
 	 上移
-
+	 
 	 param groupKeyAttr
 	 param gVal1
 	 param gKey2
@@ -1137,7 +1128,7 @@ public abstract class Entity extends EnObj implements Serializable
 		DBAccess.RunSQL("UPDATE " + table + " SET " + idxAttr + "=" + idxAttr + "+1 WHERE " + pk + "='" + beforeNo + "'");
 		DBAccess.RunSQL("UPDATE " + table + " SET " + idxAttr + "=" + idxAttr + "-1 WHERE " + pk + "='" + pkval + "'");
 	}
-
+	
 	protected final void DoOrderUp(String groupKeyAttr, Object gVal1, String gKey2, Object gVal2, String gKey3, Object gVal3,  String gKey4, Object gVal4,String idxAttr) throws Exception {
 		//  String pkval = this.PKVal as string;
 		String pkval = this.getPKVal().toString();
@@ -1171,9 +1162,9 @@ public abstract class Entity extends EnObj implements Serializable
 		DBAccess.RunSQL("UPDATE " + table + " SET " + idxAttr + "=" + idxAttr + "+1 WHERE " + pk + "='" + beforeNo + "'");
 		DBAccess.RunSQL("UPDATE " + table + " SET " + idxAttr + "=" + idxAttr + "-1 WHERE " + pk + "='" + pkval + "'");
 	}
-	/**
+	/** 
 	 插队
-
+	 
 	 param idxAttr Idx列
 	 param entityPKVal 要插入的指定实体主键值
 	 param groupKey 列名
@@ -1196,9 +1187,9 @@ public abstract class Entity extends EnObj implements Serializable
 		sql = "UPDATE " + ptable + " SET " + idxAttr + "=" + idxFirst + "-1, " + groupKey + "='" + groupValFirst + "' WHERE " + this.getPK() + "='" + this.getPKVal() + "'";
 		DBAccess.RunSQL(sql);
 	}
-	/**
+	/** 
 	 排序
-
+	 
 	 param idxAttr
 	 * @
 	*/
@@ -1274,9 +1265,9 @@ public abstract class Entity extends EnObj implements Serializable
 
 		DBAccess.RunSQLs(sqls);
 	}
-	/**
+	/** 
 	 下移
-
+	 
 	 param groupKeyAttr 分组字段1
 	 param val1 值1
 	 param gKeyAttr2 字段2
@@ -1320,9 +1311,9 @@ public abstract class Entity extends EnObj implements Serializable
 
 		DBAccess.RunSQLs(sqls);
 	}
-	/**
+	/** 
 	 下移
-
+	 
 	 param groupKeyAttr 字段1
 	 param val1 值1
 	 param gKeyAttr2 字段2
@@ -1409,7 +1400,7 @@ public abstract class Entity extends EnObj implements Serializable
 
 
 		///直接操作
-	/**
+	/** 
 	 直接更新
 	 * @
 	*/
@@ -1437,9 +1428,9 @@ public abstract class Entity extends EnObj implements Serializable
 			throw ex;
 		}
 	}
-	/**
+	/** 
 	 直接的Insert
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 	public int DirectInsert() throws Exception
 	{
@@ -1473,9 +1464,9 @@ public abstract class Entity extends EnObj implements Serializable
 			throw ex;
 		}
 	}
-	/**
+	/** 
 	 直接的Delete
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 	public final void DirectDelete() throws Exception
 	{
@@ -1496,13 +1487,13 @@ public abstract class Entity extends EnObj implements Serializable
 
 
 		///Retrieve
-	/**
+	/** 
 	 按照属性查询
-
+	 
 	 param attr1 属性名称
 	 param val1 值
 	 @return 是否查询到
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 	public final boolean RetrieveByAttrAnd(String attr1, Object val1, String attr2, Object val2) throws Exception
 	{
@@ -1520,13 +1511,13 @@ public abstract class Entity extends EnObj implements Serializable
 			return false;
 		}
 	}
-	/**
+	/** 
 	 按照属性查询
-
+	 
 	 param attr1 属性名称
 	 param val1 值
 	 @return 是否查询到
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 	public final boolean RetrieveByAttrOr(String attr1, Object val1, String attr2, Object val2) throws Exception
 	{
@@ -1545,13 +1536,13 @@ public abstract class Entity extends EnObj implements Serializable
 		}
 	}
 
-	/**
+	/** 
 	 按照属性查询
-
+	 
 	 param attr 属性名称
 	 param val 值
 	 @return 是否查询到
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 	public final boolean RetrieveByAttr(String attr, Object val) throws Exception
 	{
@@ -1567,11 +1558,11 @@ public abstract class Entity extends EnObj implements Serializable
 			return false;
 		}
 	}
-	/**
+	/** 
 	 从DBSources直接查询
-
+	 
 	 @return 查询的个数
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 	public int RetrieveFromDBSources() throws Exception
 	{
@@ -1590,13 +1581,13 @@ public abstract class Entity extends EnObj implements Serializable
 			return EntityDBAccess.Retrieve(this, this.getSQLCache().Select, SqlBuilder.GenerParasPK(this));
 		}
 	}
-	/**
+	/** 
 	 查询
-
+	 
 	 param key
 	 param val
-	 @return
-	 * @throws Exception
+	 @return 
+	 * @throws Exception 
 	*/
 	public final int Retrieve(String key, Object val) throws Exception
 	{
@@ -1623,25 +1614,25 @@ public abstract class Entity extends EnObj implements Serializable
 		qo.AddWhere(key3, val3);
 		return qo.DoQuery();
 	}
-	/**
+	/** 
 	 按主键查询，返回查询出来的个数。
-	 如果查询出来的是多个实体，那把第一个实体给值。
-
+	 如果查询出来的是多个实体，那把第一个实体给值。	 
+	 
 	 @return 查询出来的个数
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 	public int Retrieve() throws Exception {
 		/*如果是没有放入缓存的实体. @wangyanyan */
-//        if (this.getEnMap().getDepositaryOfEntity() == Depositary.Application)
-//        {
-//        	Row row = bp.da.Cache2019.GetRow(this.toString(), this.getPKVal().toString());
-//            if (row != null)
-//            {
-//                this.setRow(row);
-//                return 1;
-//            }
-//        }
-
+        if (this.getEnMap().getDepositaryOfEntity() == Depositary.Application)
+        {
+        	Row row = bp.da.Cache2019.GetRow(this.toString(), this.getPKVal().toString());
+            if (row != null)
+            {
+                this.setRow(row);
+                return 1;
+            }
+        }
+		
 		// 如果是没有放入缓存的实体.
 		try {
 
@@ -1658,11 +1649,7 @@ public abstract class Entity extends EnObj implements Serializable
 		} catch (RuntimeException ex) {
 
 			String msg = ex.getMessage() == null ? "" : ex.getMessage();
-			if (msg.contains("does not exist")
-					|| (msg.contains("不存在") && msg.contains("记录[枚举注册  Sys_EnumMain,") == false)
-					|| msg.contains("doesn't exist") //@wwh.
-					|| msg.contains("无效")
-					|| msg.contains("field list")) {
+			if (msg.contains("无效") || msg.contains("field list")) {
 				try {
 
 					this.CheckPhysicsTable();
@@ -1681,59 +1668,53 @@ public abstract class Entity extends EnObj implements Serializable
 		String msg = "";
 		String pk = this.getPK();
 
-        switch (pk) {
-            case "OID":
-                msg += "[ 主键=OID 值=" + this.GetValStrByKey("OID") + " ]";
-                break;
-            case "No":
-                msg += "[ 主键=No 值=" + this.GetValStrByKey("No") + " ]";
-                break;
-            case "MyPK":
-                msg += "[ 主键=MyPK 值=" + this.GetValStrByKey("MyPK") + " ]";
-                break;
-            case "NodeID":
-                msg += "[ 主键=NodeID 值=" + this.GetValStrByKey("NodeID") + " ]";
-                break;
-            case "WorkID":
-                msg += "[ 主键=WorkID 值=" + this.GetValStrByKey("WorkID") + " ]";
-                break;
-            default:
-                Hashtable ht = this.getPKVals(); /*
-                 * warning for (Object key : ht.keySet())
-                 */
-                Set<String> keys = ht.keySet();
-                for (Object key : keys) {
-                    msg += "[ 主键=" + key + " 值=" + ht.get(key) + " ]";
-                }
+		if (pk.equals("OID")) {
+			msg += "[ 主键=OID 值=" + this.GetValStrByKey("OID") + " ]";
+		} else if (pk.equals("No")) {
+			msg += "[ 主键=No 值=" + this.GetValStrByKey("No") + " ]";
+		} else if (pk.equals("MyPK")) {
+			msg += "[ 主键=MyPK 值=" + this.GetValStrByKey("MyPK") + " ]";
+		} else if (pk.equals("NodeID")) {
+			msg += "[ 主键=NodeID 值=" + this.GetValStrByKey("NodeID") + " ]";
+		} else if (pk.equals("WorkID")) {
+			msg += "[ 主键=WorkID 值=" + this.GetValStrByKey("WorkID") + " ]";
+		} else {
+			Hashtable ht = this.getPKVals(); /*
+									 * warning for (Object key : ht.keySet())
+									 */
+			Set<String> keys = ht.keySet();
+			for (Object key : keys) {
+				msg += "[ 主键=" + key + " 值=" + ht.get(key) + " ]";
+			}
 
-                throw new RuntimeException("@没有[" + this.getEnMap().getEnDesc() + "  " + this.getEnMap().getPhysicsTable()
-                        + ", 类[" + this.toString() + "], 物理表[" + this.getEnMap().getPhysicsTable() + "] 实例。" + msg);
+			throw new RuntimeException("@没有[" + this.getEnMap().getEnDesc() + "  " + this.getEnMap().getPhysicsTable()
+					+ ", 类[" + this.toString() + "], 物理表[" + this.getEnMap().getPhysicsTable() + "] 实例。" + msg);
 
-        }
+		}
 
 		Log.DefaultLogWriteLine(LogType.Error, "@没有[" + this.getEnMap().getEnDesc() + "  " + this.getEnMap().getPhysicsTable() + ", 类[" + this.toString() + "], 物理表[" + this.getEnMap().getPhysicsTable() + "] 实例。PK = " + this.GetValByKey(this.getPK()));
 		throw new RuntimeException("@记录[" + this.getEnMap().getEnDesc() + "  " + this.getEnMap().getPhysicsTable() + ", " + msg + "不存在.");
 	}
 	public boolean IsExits() throws Exception {
-		return	getIsExits();
+	return	getIsExits();
 	}
-	/**
+	/** 
 	 判断是不是存在的方法.
-
-	 @return
-	 * @throws Exception
+	 
+	 @return 
+	 * @throws Exception 
 	*/
 	public boolean getIsExits() throws Exception
 	{
 		try
 		{
-			if (this.getPKField().contains(","))
+			if (this.getPK_Field().contains(","))
 			{
 				Attrs attrs = this.getEnMap().getAttrs();
 
 					/*说明多个主键*/
 				QueryObject qo = new QueryObject(this);
-				String[] pks = this.getPKField().split("[,]", -1);
+				String[] pks = this.getPK_Field().split("[,]", -1);
 
 				boolean isNeedAddAnd = false;
 				for (String pk : pks)
@@ -1793,7 +1774,7 @@ public abstract class Entity extends EnObj implements Serializable
 			}
 
 				// 生成数据库判断语句。
-			String selectSQL = "SELECT " + this.getPKField() + " FROM " + this.getEnMap().getPhysicsTable() + " WHERE ";
+			String selectSQL = "SELECT " + this.getPK_Field() + " FROM " + this.getEnMap().getPhysicsTable() + " WHERE ";
 			switch (this.getEnMap().getEnDBUrl().getDBType())
 			{
 				case MSSQL:
@@ -1805,15 +1786,12 @@ public abstract class Entity extends EnObj implements Serializable
 				case DM:
 				case PostgreSQL:
 				case HGDB:
-				case GBASE8CByOracle:
 					selectSQL += SqlBuilder.GetKeyConditionOfOraForPara(this);
 					break;
 				case Informix:
 					selectSQL += SqlBuilder.GetKeyConditionOfInformixForPara(this);
 					break;
 				case MySQL:
-				case GBASE8CByMySQL:
-				case GBASE8A:
 					selectSQL += SqlBuilder.GetKeyConditionOfMS(this);
 					break;
 				case Access:
@@ -1847,11 +1825,11 @@ public abstract class Entity extends EnObj implements Serializable
 			throw ex;
 		}
 	}
-	/**
+	/** 
 	 按照主键查询，查询出来的结果不赋给当前的实体。
-
+	 
 	 @return 查询出来的个数
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 	public final DataTable RetrieveNotSetValues() throws Exception
 	{
@@ -1861,13 +1839,13 @@ public abstract class Entity extends EnObj implements Serializable
 
         return this.RunSQLReturnTable(ps.SQL,ps);
 	}
-	/**
+	/** 
 	 这个表里是否存在
-
+	 
 	 param pk
 	 param val
-	 @return
-	 * @throws Exception
+	 @return 
+	 * @throws Exception 
 	*/
 	public final boolean IsExit(String pk, Object val) throws Exception
 	{
@@ -1941,7 +1919,7 @@ public abstract class Entity extends EnObj implements Serializable
 		//CheckDatas  ens=new CheckDatas(this.getEnMap().getPhysicsTable());
 		//foreach(CheckData en in ens)
 		//{
-		//    String sql="DELETE  FROM "+en.RefTBName+"   WHERE  "+en.RefTBFK+" ='"+this.GetValByKey(en.MainTBPK) +"' ";
+		//    String sql="DELETE  FROM "+en.RefTBName+"   WHERE  "+en.RefTBFK+" ='"+this.GetValByKey(en.MainTBPK) +"' ";	
 		//    DBAccess.RunSQL(sql);
 		//}
 
@@ -1951,11 +1929,11 @@ public abstract class Entity extends EnObj implements Serializable
 			///判断是否有明细
 		for (bp.en.EnDtl dtl : this.getEnMap().getDtls())
 		{
-			//String sql = "DELETE  FROM  " + dtl.getEns().getNewEntity().getEnMap().getPhysicsTable() + "   WHERE  " + dtl.getRefKey() + " ='" + this.getPKVal().toString() + "' ";
+			String sql = "DELETE  FROM  " + dtl.getEns().getNewEntity().getEnMap().getPhysicsTable() + "   WHERE  " + dtl.getRefKey() + " ='" + this.getPKVal().toString() + "' ";
 			//DBAccess.RunSQL(sql);
 			/*
-			//String sql="SELECT "+dtl.RefKey+" FROM  "+dtl.getEns().getNewEntity().getEnMap().getPhysicsTable()+"   WHERE  "+dtl.RefKey+" ='"+this.PKVal.ToString() +"' ";
-			DataTable dt= DBAccess.RunSQLReturnTable(sql);
+			//String sql="SELECT "+dtl.RefKey+" FROM  "+dtl.getEns().getNewEntity().getEnMap().getPhysicsTable()+"   WHERE  "+dtl.RefKey+" ='"+this.PKVal.ToString() +"' ";	
+			DataTable dt= DBAccess.RunSQLReturnTable(sql); 
 			if(dt.Rows.size()==0)
 			    continue;
 			else
@@ -1967,19 +1945,19 @@ public abstract class Entity extends EnObj implements Serializable
 
 		return true;
 	}
-	/**
+	/** 
 	 删除之前要做的工作
-
-	 @return
-	 * @throws Exception
+	 
+	 @return 
+	 * @throws Exception 
 	*/
 	protected boolean beforeDelete() throws Exception {
 		this.CheckDB();
 		return true;
 	}
-	/**
+	/** 
 	 删除它关连的实体．
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 	public final void DeleteHisRefEns() throws Exception
 	{
@@ -1988,8 +1966,8 @@ public abstract class Entity extends EnObj implements Serializable
 		//			CheckDatas  ens=new CheckDatas(this.getEnMap().getPhysicsTable());
 		//			foreach(CheckData en in ens)
 		//			{
-		//				String sql="DELETE  FROM "+en.RefTBName+"   WHERE  "+en.RefTBFK+" ='"+this.GetValByKey(en.MainTBPK) +"' ";
-		//				DBAccess.RunSQL(sql);
+		//				String sql="DELETE  FROM "+en.RefTBName+"   WHERE  "+en.RefTBFK+" ='"+this.GetValByKey(en.MainTBPK) +"' ";	
+		//				DBAccess.RunSQL(sql); 
 		//			}
 
 			///
@@ -2014,9 +1992,9 @@ public abstract class Entity extends EnObj implements Serializable
 
 			///
 	}
-	/**
+	/** 
 	 把缓存删除
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 	public final void DeleteDataAndCache() throws Exception
 	{
@@ -2057,11 +2035,11 @@ public abstract class Entity extends EnObj implements Serializable
 		this.afterDelete();
 		return i;
 	}
-	/**
+	/** 
 	 直接删除指定的
-
+	 
 	 param pk
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 	public final int Delete(Object pk) throws Exception
 	{
@@ -2075,20 +2053,17 @@ public abstract class Entity extends EnObj implements Serializable
 			case DM:
 			case MSSQL:
 			case MySQL:
-			case GBASE8CByOracle:
-			case GBASE8CByMySQL:
-			case GBASE8A:
 				return DBAccess.RunSQL("DELETE FROM " + this.getEnMap().getPhysicsTable() + " WHERE " + this.getPK() + " =" + this.getHisDBVarStr() + pk);
 			default:
 				throw new RuntimeException("没有涉及到的类型。");
 		}
 	}
-	/**
+	/** 
 	 删除指定的数据
-
+	 
 	 param attr
 	 param val
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 	public final int Delete(String attr, Object val) throws Exception
 	{
@@ -2201,23 +2176,23 @@ public abstract class Entity extends EnObj implements Serializable
 		}
 	}
 
-	/**
+	/** 
 	 获取参数
-
+	 
 	 param key
-	 @return
+	 @return 
 	 * @
 	*/
 	public final String GetParaString(String key)  {
 		removeATObj(key);
 		return getatPara().GetValStrByKey(key);
 	}
-	/**
+	/** 
 	 获取参数
-
+	 
 	 param key
 	 param isNullAsVal
-	 @return
+	 @return 
 	 * @
 	*/
 	public final String GetParaString(String key, String isNullAsVal)  {
@@ -2229,11 +2204,11 @@ public abstract class Entity extends EnObj implements Serializable
 		}
 		return str;
 	}
-	/**
+	/** 
 	 获取参数Init值
-
+	 
 	 param key
-	 @return
+	 @return 
 	 * @
 	*/
 
@@ -2256,23 +2231,23 @@ public abstract class Entity extends EnObj implements Serializable
 		removeATObj(key);
 		return getatPara().GetValFloatByKey(key, isNullAsVal);
 	}
-	/**
+	/** 
 	 获取参数boolen值
-
+	 
 	 param key
-	 @return
+	 @return 
 	 * @
 	*/
 	public final boolean GetParaBoolen(String key) {
 		removeATObj(key);
 		return getatPara().GetValBoolenByKey(key);
 	}
-	/**
+	/** 
 	 获取参数boolen值
-
+	 
 	 param key
 	 param IsNullAsVal
-	 @return
+	 @return 
 	 * @
 	*/
 	public final boolean GetParaBoolen(String key, boolean IsNullAsVal) {
@@ -2284,9 +2259,9 @@ public abstract class Entity extends EnObj implements Serializable
 		if(para.getHisHT().contains(key)==false)
 			this.getRow().remove("_ATObj_");
 	}
-	/**
+	/** 
 	 设置参数
-
+	 
 	 param key
 	 param obj
 	 * @
@@ -2331,9 +2306,9 @@ public abstract class Entity extends EnObj implements Serializable
 
 
 		///通用方法
-	/**
+	/** 
 	 获取实体
-
+	 
 	 param key
 	 * @
 	*/
@@ -2348,9 +2323,9 @@ public abstract class Entity extends EnObj implements Serializable
 		//}
 		//return obj;
 	}
-	/**
+	/** 
 	 设置实体
-
+	 
 	 param key
 	 param obj
 	 * @
@@ -2372,10 +2347,10 @@ public abstract class Entity extends EnObj implements Serializable
 		}
 		this.getRow().put("_" + key, obj);*/
 	}
-	/**
+	/** 
 	 在插入之前要做的工作。
-
-	 @return
+	 
+	 @return 
 	 * @
 	*/
 	protected boolean beforeInsert() throws Exception{
@@ -2389,7 +2364,7 @@ public abstract class Entity extends EnObj implements Serializable
 	{
 		this.RunSQL(SqlBuilder.Insert(this));
 	}
-	/**
+	/** 
 	 Insert .
 	 * @throws Exception
 	*/
@@ -2442,7 +2417,7 @@ public abstract class Entity extends EnObj implements Serializable
 	protected void afterInsert() throws Exception
 	{
 		//added by liuxc,2016-02-19,新建时，新增一个版本记录
-		/*if (this.getEnMap().ItIsEnableVer)
+		if (this.getEnMap().ItIsEnableVer)
 		{
 			//增加版本为1的版本历史记录
 			String enName = this.toString();
@@ -2474,7 +2449,7 @@ public abstract class Entity extends EnObj implements Serializable
 				{
 					continue;
 				}
-				*//*EnVerDtl dtl = new EnVerDtl();
+				/*EnVerDtl dtl = new EnVerDtl();
 				dtl.setEnVerPK(ver.getMyPK());
 				dtl.setEnVer(ver.getEVer());
 				dtl.setEnName(ver.getNo());
@@ -2485,15 +2460,15 @@ public abstract class Entity extends EnObj implements Serializable
 				dtl.setRec(WebUser.getName());
 				dtl.setNewVal(this.GetValStrByKey(attr.getKey()));
 				dtl.setMyPK(ver.getMyPK() + "_" + attr.getKey() + "_" + dtl.getEnVer());
-				dtl.Insert();*//*
+				dtl.Insert();*/
 			}
-		}*/
+		}
 
 		return;
 	}
-	/**
+	/** 
 	 在更新与插入之后要做的工作.
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 	protected void afterInsertUpdateAction() throws Exception
 	{
@@ -2509,12 +2484,12 @@ public abstract class Entity extends EnObj implements Serializable
 		}
 		return;
 	}
-	/**
+	/** 
 	 从一个副本上copy.
-	 用于两个数性基本相近的 实体 copy.
-
+	 用于两个数性基本相近的 实体 copy. 
+	 
 	 param fromEn
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 	public void Copy(Entity fromEn) throws Exception
 	{
@@ -2529,11 +2504,11 @@ public abstract class Entity extends EnObj implements Serializable
 			this.SetValByKey(attr.getKey(), obj);
 		}
 	}
-	/**
+	/** 
 	 从一个副本上
-
+	 
 	 param fromRow
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 	public void Copy(Row fromRow) throws Exception
 	{
@@ -2571,11 +2546,11 @@ public abstract class Entity extends EnObj implements Serializable
 			this.SetValByKey(attr.getKey(), xmlen.GetValByKey(attr.getKey()));
 		}
 	}
-	/**
+	/** 
 	 复制 Hashtable
-
+	 
 	 param ht
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 	public void Copy(Hashtable ht) throws Exception
 	{
@@ -2649,10 +2624,14 @@ public abstract class Entity extends EnObj implements Serializable
 		}
 	}
 
-	/**
-	 校验数据
+		///
 
-	 @return
+
+		///verify
+	/** 
+	 校验数据
+	 
+	 @return 
 	*/
 	public final boolean verifyData()throws Exception
 	{
@@ -2679,24 +2658,28 @@ public abstract class Entity extends EnObj implements Serializable
 		return true;
 	}
 
-	/**
+		/// 更新，插入之前的工作。
+
+
+		///更新操作
+	/** 
 	 更新
 	*/
 
-	/** @return
-	 * @throws Exception
+	/** @return 
+	 * @throws Exception 
 	*/
 	public int Update() throws Exception
 	{
-		return this.Update(null, 0);
+		return this.Update(null);
 	}
-	/**
+	/** 
 	 仅仅更新一个属性
-
+	 
 	 param key1 key1
 	 param val1 val1
 	 @return 更新的个数
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 	public final int Update(String key1, Object val1) throws Exception {
 		this.SetValByKey(key1, val1);
@@ -2719,7 +2702,7 @@ public abstract class Entity extends EnObj implements Serializable
 		this.SetValByKey(key2, val2);
 
 		key1 = key1 + "," + key2;
-		return this.Update(key1.split("[,]", -1), 0);
+		return this.Update(key1.split("[,]", -1));
 	}
 	public final int Update(String key1, Object val1, String key2, Object val2, String key3, Object val3) throws Exception {
 		this.SetValByKey(key1, val1);
@@ -2727,7 +2710,7 @@ public abstract class Entity extends EnObj implements Serializable
 		this.SetValByKey(key3, val3);
 
 		key1 = key1 + "," + key2 + "," + key3;
-		return this.Update(key1.split("[,]", -1), 0);
+		return this.Update(key1.split("[,]", -1));
 	}
 	public final int Update(String key1, Object val1, String key2, Object val2, String key3, Object val3, String key4, Object val4) throws Exception {
 		this.SetValByKey(key1, val1);
@@ -2735,7 +2718,7 @@ public abstract class Entity extends EnObj implements Serializable
 		this.SetValByKey(key3, val3);
 		this.SetValByKey(key4, val4);
 		key1 = key1 + "," + key2 + "," + key3 + "," + key4;
-		return this.Update(key1.split("[,]", -1), 0);
+		return this.Update(key1.split("[,]", -1));
 	}
 	public final int Update(String key1, Object val1, String key2, Object val2, String key3, Object val3, String key4, Object val4, String key5, Object val5) throws Exception {
 		this.SetValByKey(key1, val1);
@@ -2745,7 +2728,7 @@ public abstract class Entity extends EnObj implements Serializable
 		this.SetValByKey(key5, val5);
 
 		key1 = key1 + "," + key2 + "," + key3 + "," + key4 + "," + key5;
-		return this.Update(key1.split("[,]", -1), 0);
+		return this.Update(key1.split("[,]", -1));
 	}
 	public final int Update(String key1, Object val1, String key2, Object val2, String key3, Object val3, String key4, Object val4, String key5, Object val5, String key6, Object val6) throws Exception {
 		this.SetValByKey(key1, val1);
@@ -2755,30 +2738,32 @@ public abstract class Entity extends EnObj implements Serializable
 		this.SetValByKey(key5, val5);
 		this.SetValByKey(key6, val6);
 		key1 = key1 + "," + key2 + "," + key3 + "," + key4 + "," + key5 + "," + key6;
-		return this.Update(key1.split("[,]", -1), 0);
+		return this.Update(key1.split("[,]", -1));
 	}
 	protected boolean beforeUpdate() throws Exception
 	{
 		return true;
 	}
-
-	private static final int MAX_RECURSION_DEPTH = 2; // 限制重试次数，防止递归
-
-	/**
+	/** 
 	 更新实体
-	 * @throws Exception
+	 * @throws Exception 
 	*/
-	public final int Update(String[] keys, int depth) throws Exception
+	public final int Update(String[] keys) throws Exception
 	{
 		String str = "";
 		try
 		{
 			str = "@更新之前出现错误 ";
 			if (this.beforeUpdate() == false)
+			{
 				return 0;
+			}
+
 			str = "@更新插入之前出现错误";
 			if (this.beforeUpdateInsertAction() == false)
+			{
 				return 0;
+			}
 			// 判断是否有参数字段.
 			if (this.get_enMap().ParaFields != null)
 			{
@@ -2787,9 +2772,9 @@ public abstract class Entity extends EnObj implements Serializable
 				{
 					if (DataType.IsNullOrEmpty(key) == true)
 						continue;
-					if (this.getRow().containsKey(key) == false){
-						continue;
-					}
+					if (this.getRow().containsKey(key) == false)
+						throw new Exception("err@类[" + this.toString() + "]参数字段[" + key + "]的值不存在,您在ParaFields配置的参数字段列表,它们不在attrs集合里面.");
+
 					String val = this.getRow().get(key).toString(); // as string;
 					this.SetPara(key, val);
 				}
@@ -2802,11 +2787,13 @@ public abstract class Entity extends EnObj implements Serializable
 			switch (this.getEnMap().getDepositaryOfEntity())
 			{
 				case Application:
+					//this.DeleteFromCache();
 					CacheEntity.Update(this.toString(), this.getPKVal().toString(), this);
 					break;
 				case None:
 					break;
 			}
+
 			//更新缓存. @wangyanyan
 			if (this.getEnMap().getDepositaryOfEntity() == Depositary.Application)
 			{
@@ -2825,19 +2812,16 @@ public abstract class Entity extends EnObj implements Serializable
 					|| ex.getMessage().contains("缺少") || ex.getMessage().contains("的值太大")
 					|| ex.getMessage().contains("Parameter not found"))
 			{
-				if (depth >= MAX_RECURSION_DEPTH) {
-					throw ex;
-				}
 				/*说明字符串长度有问题.*/
 				this.CheckPhysicsTable();
 				if(ex.getMessage().contains("Parameter not found")==true){
 					this.setSQLCache(null);
-					return this.Update(null, depth + 1);
+					return this.Update();
 				}
 				//执行字段扩充检查.
 				boolean isCheck = CheckPhysicsTableAutoExtFieldLength(ex);
-				if (isCheck)
-					return this.Update(null, depth + 1);
+				if (isCheck == true)
+					return this.Update();
 			}
 
 			Log.DefaultLogWriteLine(LogType.Error, ex.getMessage());
@@ -2924,12 +2908,12 @@ public abstract class Entity extends EnObj implements Serializable
 		DBAccess.SaveBigTextToDB(bigTxt, this.getEnMap().getPhysicsTable(), this.getPK(), this.getPKVal().toString(), saveToField);
 
 	}
-	/**
+	/** 
 	 保存文件到数据库
-
+	 
 	 param saveToField 要保存的字段
 	 param bytesOfFile 文件流
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 	public final void SaveFileToDB(String saveToField, byte[] bytesOfFile) throws Exception
 	{
@@ -2947,15 +2931,13 @@ public abstract class Entity extends EnObj implements Serializable
 			}
 
 			if (DBAccess.getAppCenterDBType() == DBType.Oracle
-					|| SystemConfig.getAppCenterDBType() == DBType.DM
 					|| SystemConfig.getAppCenterDBType() == bp.da.DBType.KingBaseR3
-					|| SystemConfig.getAppCenterDBType() == bp.da.DBType.KingBaseR6
-					|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
+					|| SystemConfig.getAppCenterDBType() == bp.da.DBType.KingBaseR6)
 			{
 				sql = "ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + saveToField + " Image NULL ";
 			}
 
-			if (DBAccess.getAppCenterDBType() == DBType.MySQL || DBAccess.getAppCenterDBType() == DBType.GBASE8CByMySQL || DBAccess.getAppCenterDBType() == DBType.GBASE8A)
+			if (DBAccess.getAppCenterDBType() == DBType.MySQL)
 			{
 				sql = "ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + saveToField + " Image NULL ";
 			}
@@ -2966,12 +2948,12 @@ public abstract class Entity extends EnObj implements Serializable
 		}
 	}
 
-	/**
+	/** 
 	 保存文件到数据库
-
+	 
 	 param saveToField 要保存的字段
 	 param fileFullName 文件路径
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 	public final void SaveFileToDB(String saveToField, String fileFullName) throws Exception
 	{
@@ -2989,15 +2971,13 @@ public abstract class Entity extends EnObj implements Serializable
 			}
 
 			if (DBAccess.getAppCenterDBType() == DBType.Oracle
-					|| SystemConfig.getAppCenterDBType() == DBType.DM
 					|| SystemConfig.getAppCenterDBType() == bp.da.DBType.KingBaseR3
-					|| SystemConfig.getAppCenterDBType() == bp.da.DBType.KingBaseR6
-					|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
+					|| SystemConfig.getAppCenterDBType() == bp.da.DBType.KingBaseR6)
 			{
 				sql = "ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + saveToField + " Blob NULL ";
 			}
 
-			if (DBAccess.getAppCenterDBType() == DBType.MySQL || DBAccess.getAppCenterDBType() == DBType.GBASE8CByMySQL  || DBAccess.getAppCenterDBType() == DBType.GBASE8A)
+			if (DBAccess.getAppCenterDBType() == DBType.MySQL)
 			{
 				sql = "ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + saveToField + " MediumBlob NULL ";
 			}
@@ -3007,24 +2987,24 @@ public abstract class Entity extends EnObj implements Serializable
 			throw new RuntimeException("@保存文件期间出现错误，有可能该字段没有被自动创建，现在已经执行创建修复数据表，请重新执行一次." + ex.getMessage());
 		}
 	}
-	/**
+	/** 
 	 从表的字段里读取文件
-
+	 
 	 param saveToField 字段
 	 param filefullName 文件路径,如果为空怎不保存直接返回文件流，如果不为空则创建文件。
 	 @return 返回文件流
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 	public final byte[] GetFileFromDB(String saveToField, String filefullName) throws Exception
 	{
 		return DBAccess.GetByteFromDB(this.getEnMap().getPhysicsTable(), this.getPK(), this.getPKVal().toString(), saveToField);
 	}
-	/**
+	/** 
 	 从表的字段里读取string
-
+	 
 	 param imgFieldName 字段名
 	 @return 大文本数据
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 	public final String GetBigTextFromDB(String imgFieldName) throws Exception {
 		return DBAccess.GetBigTextFromDB(this.getEnMap().getPhysicsTable(), this.getPK(), this.getPKVal().toString(), imgFieldName);
@@ -3032,11 +3012,11 @@ public abstract class Entity extends EnObj implements Serializable
 
 		/// 对文件的处理.
 
-	/**
+	/** 
 	 执行保存
-
-	 @return
-	 * @throws Exception
+	 
+	 @return 
+	 * @throws Exception 
 	*/
 	public int Save() throws Exception
 	{
@@ -3088,9 +3068,9 @@ public abstract class Entity extends EnObj implements Serializable
 
 
 		///关于数据库的处理
-	/**
+	/** 
 	 检查是否是日期
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 	protected final void CheckDateAttr() throws Exception
 	{
@@ -3103,9 +3083,9 @@ public abstract class Entity extends EnObj implements Serializable
 			}
 		}
 	}
-	/**
+	/** 
 	 创建物理表
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 	protected final void CreatePhysicsTable() throws Exception
 	{
@@ -3118,7 +3098,6 @@ public abstract class Entity extends EnObj implements Serializable
 				case KingBaseR3:
 				case KingBaseR6:
 				case DM:
-				case GBASE8CByOracle:
 					sql = SqlBuilder.GenerCreateTableSQLOfOra(this);
 					break;
 				case Informix:
@@ -3132,8 +3111,6 @@ public abstract class Entity extends EnObj implements Serializable
 					sql = SqlBuilder.GenerCreateTableSQLOfMS(this);
 					break;
 				case MySQL:
-				case GBASE8CByMySQL:
-				case GBASE8A:
 					sql = SqlBuilder.GenerCreateTableSQLOfMySQL(this);
 					break;
 				case Access:
@@ -3142,9 +3119,7 @@ public abstract class Entity extends EnObj implements Serializable
 				default:
 					throw new RuntimeException("@未判断的数据库类型。");
 			}
-			if (SystemConfig.getAppCenterDBType() == DBType.Oracle){
-				sql = sql.replace("5000","4000");
-			}
+
 			DBAccess.RunSQL(sql);
 			this.CreateIndexAndPK();
 			return;
@@ -3159,8 +3134,8 @@ public abstract class Entity extends EnObj implements Serializable
 			int pkconut = this.getPKCount();
 			if (pkconut == 1)
 			{
-				DBAccess.CreatePK(this.getEnMap().getPhysicsTable(), this.getPKField(), this.getEnMap().getEnDBUrl().getDBType());
-				DBAccess.CreatIndex(this.getEnMap().getPhysicsTable(), this.getPKField(),this.getEnMap().getEnDBUrl().getDBType());
+				DBAccess.CreatePK(this.getEnMap().getPhysicsTable(), this.getPK_Field(), this.getEnMap().getEnDBUrl().getDBType());
+				DBAccess.CreatIndex(this.getEnMap().getPhysicsTable(), this.getPK_Field());
 			}
 			else if (pkconut == 2)
 			{
@@ -3182,10 +3157,10 @@ public abstract class Entity extends EnObj implements Serializable
 
 
 	}
-	/**
+	/** 
 	 如果一个属性是外键，并且它还有一个字段存储它的名称。
 	 设置这个外键名称的属性。
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 	protected final void ReSetNameAttrVal() throws Exception
 	{
@@ -3276,10 +3251,7 @@ public abstract class Entity extends EnObj implements Serializable
 						}
 						continue;
 					case DataType.AppInt:
-						if(attr.getDefaultVal() == null)
-							DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT NULL");
-						else
-							DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT '" + attr.getDefaultVal() + "' NULL");
+						DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT '" + attr.getDefaultVal() + "' NULL");
 						continue;
 					case DataType.AppBoolean:
 						DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT '" + attr.getDefaultVal() + "' NULL");
@@ -3287,10 +3259,7 @@ public abstract class Entity extends EnObj implements Serializable
 					case DataType.AppFloat:
 					case DataType.AppMoney:
 					case DataType.AppDouble:
-						if(attr.getDefaultVal() == null)
-							DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " FLOAT DEFAULT  NULL");
-						else
-							DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " FLOAT DEFAULT '" + attr.getDefaultVal() + "' NULL");
+						DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " FLOAT DEFAULT '" + attr.getDefaultVal() + "' NULL");
 						continue;
 					default:
 						throw new RuntimeException("error MyFieldType= " + attr.getMyFieldType() + " key=" + attr.getKey());
@@ -3480,8 +3449,8 @@ public abstract class Entity extends EnObj implements Serializable
 			int pkconut = this.getPKCount();
 			if (pkconut == 1)
 			{
-				DBAccess.CreatePK(this.getEnMap().getPhysicsTable(), this.getPKField(), this.getEnMap().getEnDBUrl().getDBType());
-				DBAccess.CreatIndex(this.getEnMap().getPhysicsTable(), this.getPKField(), this.getEnMap().getEnDBUrl().getDBType());
+				DBAccess.CreatePK(this.getEnMap().getPhysicsTable(), this.getPK_Field(), this.getEnMap().getEnDBUrl().getDBType());
+				DBAccess.CreatIndex(this.getEnMap().getPhysicsTable(), this.getPK_Field());
 			}
 			else if (pkconut == 2)
 			{
@@ -3517,37 +3486,16 @@ public abstract class Entity extends EnObj implements Serializable
 				continue;
 			}
 
-			boolean isHave = false;
-			for (DataRow dr : dtAttr.Rows)
-			{
-				String fName = dr.getValue("FName").toString();
-				if (fName.equals(item.getKey()) == true)
-				{
-					isHave = true;
-					break;
-				}
-			}
-
-			//如果字段有大小写的变化,就修正过来.
-			if (isHave == false)
-			{
-				try{
-					sql = "exec sp_rename '" + ptable + ".[" + item.getKey() + "]','" + item.getKey() + "','column';";
-					DBAccess.RunSQL(sql);
-				}catch(Exception e){
-
-				}
-
-			}
-
+			sql = "exec sp_rename '" + ptable + ".[" + item.getKey() + "]','" + item.getKey() + "','column';";
+			DBAccess.RunSQL(sql);
 		}
 
 			/// 重命名表名字段名.
 
 	}
-	/**
+	/** 
 	 PostgreSQL 检查.
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 	private void CheckPhysicsTable_PostgreSQL() throws Exception
 	{
@@ -3648,10 +3596,7 @@ public abstract class Entity extends EnObj implements Serializable
 						}
 						continue;
 					case DataType.AppInt:
-						if(attr.getDefaultVal() == null)
-							DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT  NULL");
-						else
-							DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT '" + attr.getDefaultVal() + "' NULL");
+						DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT '" + attr.getDefaultVal() + "' NULL");
 						continue;
 					case DataType.AppBoolean:
 						DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT '" + attr.getDefaultVal() + "' NULL");
@@ -3659,10 +3604,7 @@ public abstract class Entity extends EnObj implements Serializable
 					case DataType.AppFloat:
 					case DataType.AppMoney:
 					case DataType.AppDouble:
-						if(attr.getDefaultVal() == null)
-							DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " FLOAT DEFAULT  NULL");
-						else
-							DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " FLOAT DEFAULT '" + attr.getDefaultVal() + "' NULL");
+						DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " FLOAT DEFAULT '" + attr.getDefaultVal() + "' NULL");
 						continue;
 					default:
 						throw new RuntimeException("err@MyFieldType= " + attr.getMyFieldType() + " key=" + attr.getKey());
@@ -3728,20 +3670,19 @@ public abstract class Entity extends EnObj implements Serializable
 						// throw new Exception();
 
 						/***如果类型不匹配，就删除它在重新建, 先删除约束，在删除列，在重建。*/
-						String atlerSql="ALTER TABLE "+this.getEnMap().getPhysicsTable()+" ALTER COLUMN "+attr.getField()+"  TYPE varchar("+attr.getMaxLength()+");";
-						String alterSqlDefault="ALTER TABLE "+this.getEnMap().getPhysicsTable()+" ALTER COLUMN "+attr.getField()+" set DEFAULT '" + attr.getDefaultVal() + "'";
-						DBAccess.RunSQL(atlerSql+alterSqlDefault);
+						
+						DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " VARCHAR(" + attr.getMaxLength() + ") DEFAULT '" + attr.getDefaultVal() + "' NULL");
 						continue;
 					}
 					break;
 				case DataType.AppInt:
 				case DataType.AppBoolean:
-
+					
 					break;
 				case DataType.AppFloat:
 				case DataType.AppMoney:
 				case 9:
-
+					
 					break;
 				default:
 					//  throw new Exception("error MyFieldType= " + attr.getMyFieldType() + " key=" + attr.getKey());
@@ -3811,8 +3752,8 @@ public abstract class Entity extends EnObj implements Serializable
 			int pkconut = this.getPKCount();
 			if (pkconut == 1)
 			{
-				DBAccess.CreatePK(this.getEnMap().getPhysicsTable(), this.getPKField(), this.getEnMap().getEnDBUrl().getDBType());
-				DBAccess.CreatIndex(this.getEnMap().getPhysicsTable(), this.getPKField(), this.getEnMap().getEnDBUrl().getDBType());
+				DBAccess.CreatePK(this.getEnMap().getPhysicsTable(), this.getPK_Field(), this.getEnMap().getEnDBUrl().getDBType());
+				DBAccess.CreatIndex(this.getEnMap().getPhysicsTable(), this.getPK_Field());
 			}
 			else if (pkconut == 2)
 			{
@@ -3836,13 +3777,13 @@ public abstract class Entity extends EnObj implements Serializable
 			///创建索引.
 		if (this.getEnMap().IndexField != null)
 		{
-			DBAccess.CreatIndex(this.getEnMap().getPhysicsTable(), this.getEnMap().IndexField, this.getEnMap().getEnDBUrl().getDBType());
+			DBAccess.CreatIndex(this.getEnMap().getPhysicsTable(), this.getEnMap().IndexField);
 		}
 
 		int pkconut22 = this.getPKCount();
 		if (pkconut22 == 1)
 		{
-			DBAccess.CreatIndex(this.getEnMap().getPhysicsTable(), this.getPKField(), this.getEnMap().getEnDBUrl().getDBType());
+			DBAccess.CreatIndex(this.getEnMap().getPhysicsTable(), this.getPK_Field());
 		}
 		else if (pkconut22 == 2)
 		{
@@ -3859,9 +3800,9 @@ public abstract class Entity extends EnObj implements Serializable
 		}
 
 	}
-	/**
+	/** 
 	 自动扩展长度
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 	public final boolean CheckPhysicsTableAutoExtFieldLength(RuntimeException ex) throws Exception
 	{
@@ -3882,11 +3823,8 @@ public abstract class Entity extends EnObj implements Serializable
 			case KingBaseR3:
 			case KingBaseR6:
 			case DM:
-			case GBASE8CByOracle:
 				break;
 			case MySQL:
-			case GBASE8CByMySQL:
-			case GBASE8A:
 				break;
 			case Informix:
 				break;
@@ -3970,9 +3908,9 @@ public abstract class Entity extends EnObj implements Serializable
 		//返回是否检测到。
 		return isCheckIt;
 	}
-	/**
+	/** 
 	 检查物理表
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 	public final void CheckPhysicsTable() throws Exception
 	{
@@ -3994,44 +3932,15 @@ public abstract class Entity extends EnObj implements Serializable
 			return;
 		}
 
+
+
 		//检查是否有对应的主键.
 		String pk = this.getPK();
-		if (pk.contains(",") == false && enMap.getAttrs().contains(pk) == false)
+		if (pk.contains(",") == false)
 		{
-			if (this.toString().contains(".") == true)
+			if (enMap.getAttrs().contains(pk) == false)
 			{
-				throw new RuntimeException("err@Entity " + this.toString() + "," + enMap.getEnDesc() + "的Map设置错误主键为【" + pk + "】但是没有这个字段，请检查Map。");
-			}
-			else
-			{
-				if (pk.equals("OID") == true)
-				{
-					MapAttr attr = new MapAttr();
-					attr.setFrmID(this.toString());
-					attr.setKeyOfEn("OID");
-					attr.setMyPK(attr.getFrmID() + "_" + attr.getKeyOfEn());
-					attr.setMyDataType(DataType.AppInt);
-					attr.setEditType(EditType.UnDel);
-					attr.setName("OID");
-					attr.setUIVisible(false);
-					attr.Insert();
-				}
-				else if (pk.equals("No") == true)
-				{
-					MapAttr attr = new MapAttr();
-					attr.setFrmID(this.toString());
-					attr.setKeyOfEn("No");
-					attr.setMyPK(attr.getFrmID() + "_" + attr.getKeyOfEn());
-					attr.setMyDataType(DataType.AppString);
-					attr.setEditType(EditType.UnDel);
-					attr.setName("编号");
-					attr.setUIVisible(false);
-					attr.Insert();
-				}
-				else
-				{
-					throw new RuntimeException("err@Entity " + this.toString() + "," + enMap.getEnDesc() + "的Map设置错误主键为【" + pk + "】但是没有这个字段，请检查:  SELECT * FROM Sys_MapAttr WHERE FK_MapData='" + this.toString() + "'");
-				}
+				throw new RuntimeException("err@Entity" + this.toString() + "," + enMap.getEnDesc() + "的Map设置错误主键为【" + pk + "】但是没有" + pk + "的属性.");
 			}
 		}
 
@@ -4052,8 +3961,6 @@ public abstract class Entity extends EnObj implements Serializable
 				this.CheckPhysicsTable_Ora();
 				break;
 			case MySQL:
-			case GBASE8CByMySQL:
-			case GBASE8A:
 				this.CheckPhysicsTable_MySQL();
 				break;
 			case Informix:
@@ -4061,7 +3968,6 @@ public abstract class Entity extends EnObj implements Serializable
 				break;
 			case PostgreSQL:
 			case HGDB:
-			case GBASE8CByOracle:
 				this.CheckPhysicsTable_PostgreSQL();
 				break;
 			case KingBaseR3:
@@ -4187,7 +4093,7 @@ public abstract class Entity extends EnObj implements Serializable
 
 			///检查枚举类型字段是否是INT 类型
 		Attrs attrs = this.getEnMap().getHisEnumAttrs();
-
+		
 		attrs = this.getEnMap().getHisEnumAttrs();
 		for (Attr attr : attrs)
 		{
@@ -4240,8 +4146,6 @@ public abstract class Entity extends EnObj implements Serializable
 		//如果不存在.
 		for (Attr attr : this.getEnMap().getAttrs())
 		{
-			if (DataType.IsNullOrEmpty(attr.getField()) == true)
-				continue;
 			if (attr.getMyFieldType() == FieldType.RefText)
 			{
 				continue;
@@ -4279,10 +4183,7 @@ public abstract class Entity extends EnObj implements Serializable
 					}
 					else
 					{
-						if(SystemConfig.getAppCenterDBType() == DBType.GBASE8A && (attr.getField().equals("Sort") ||attr.getField().equals("Target")))
-							DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD \"" + attr.getField() + "\" NVARCHAR(" + len + ") DEFAULT '" + attr.getDefaultVal() + "' NULL COMMENT '" + attr.getDesc() + "'");
-						else
-							DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " NVARCHAR(" + len + ") DEFAULT '" + attr.getDefaultVal() + "' NULL COMMENT '" + attr.getDesc() + "'");
+						DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " NVARCHAR(" + len + ") DEFAULT '" + attr.getDefaultVal() + "' NULL COMMENT '" + attr.getDesc() + "'");
 					}
 					break;
 				case DataType.AppDate:
@@ -4291,105 +4192,23 @@ public abstract class Entity extends EnObj implements Serializable
 					break;
 				case DataType.AppInt:
 				case DataType.AppBoolean:
-					if( attr.getDefaultVal() == null)
-						DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT  NULL COMMENT '" + attr.getDesc() + "'");
-					else
-						DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT '" + attr.getDefaultVal() + "' NULL COMMENT '" + attr.getDesc() + "'");
+					DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT '" + attr.getDefaultVal() + "' NULL COMMENT '" + attr.getDesc() + "'");
 					break;
 				case DataType.AppFloat:
-					if( attr.getDefaultVal() == null)
-						DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " FLOAT (11,2) DEFAULT  NULL COMMENT '" + attr.getDesc() + "'");
-					else
-						DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " FLOAT (11,2) DEFAULT '" + attr.getDefaultVal() + "' NULL COMMENT '" + attr.getDesc() + "'");
+					DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " FLOAT (11,2) DEFAULT '" + attr.getDefaultVal() + "' NULL COMMENT '" + attr.getDesc() + "'");
 					break;
 				case DataType.AppMoney:
-					if( attr.getDefaultVal() == null)
-						DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " DECIMAL (20,"+attr.getDefaultDecimalLen()+") DEFAULT  NULL COMMENT '" + attr.getDesc() + "'");
-					else
-						DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " DECIMAL (20,"+attr.getDefaultDecimalLen()+") DEFAULT '" + attr.getDefaultVal() + "' NULL COMMENT '" + attr.getDesc() + "'");
+					DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " DECIMAL (20,4) DEFAULT '" + attr.getDefaultVal() + "' NULL COMMENT '" + attr.getDesc() + "'");
 					break;
 				case DataType.AppDouble:
-					if( attr.getDefaultVal() == null)
-						DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " DOUBLE DEFAULT  NULL COMMENT '" + attr.getDesc() + "'");
-					else
-						DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " DOUBLE DEFAULT '" + attr.getDefaultVal() + "' NULL COMMENT '" + attr.getDesc() + "'");
+					DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " DOUBLE DEFAULT '" + attr.getDefaultVal() + "' NULL COMMENT '" + attr.getDesc() + "'");
 					break;
 				default:
 					throw new RuntimeException("error MyFieldType= " + attr.getMyFieldType() + " key=" + attr.getKey());
 			}
 		}
 
-		//字段类型不一致
-		for (Attr attr : this.getEnMap().getAttrs()){
-			if (attr.getMyFieldType() == FieldType.RefText)
-				continue;
-			DataColumn dc = dt.Columns.get(attr.getField());
-			if(dc==null)
-				continue;
-			if(SystemConfig.getAppCenterDBType() == DBType.GBASE8A){
-				if(attr.getMyDataType()==DataType.AppString && dc.DataType == String.class)
-					continue;
-				if((attr.getMyDataType()==DataType.AppInt || attr.getMyDataType()==DataType.AppBoolean) && dc.DataType == Integer.class)
-					continue;
-				if((attr.getMyDataType()==DataType.AppFloat || attr.getMyDataType()==DataType.AppDouble || attr.getMyDataType()==DataType.AppMoney)&& dc.DataType == Float.class)
-					continue;
-				//不能直接改类型，需要删除后重新创建
-				//暂时不能修改类型
-				continue;
-			}
-			//数字类型转字符类型
-			if(attr.getMyDataType()==DataType.AppString) {
-				if (dc.DataType == Integer.class || dc.DataType == Float.class || dc.DataType == Double.class) {
-					//修改字段类型
-					int len = attr.getMaxLength();
-					if (len == 0) {
-						len = 200;
-					}
-					if (len > 3000) {
-						DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " MODIFY " + attr.getField() + " TEXT COMMENT '" + attr.getDesc() + "'");
-					} else {
-						DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " MODIFY " + attr.getField() + " NVARCHAR(" + len + ") DEFAULT '" + attr.getDefaultVal() + "' NULL COMMENT '" + attr.getDesc() + "'");
-					}
-					break;
-				}
-				continue;
-			}
-			//字符类型转数字
-			if(attr.getMyDataType() == DataType.AppInt || attr.getMyDataType() == DataType.AppBoolean){
-				if(dc.DataType != Integer.class){
-					if(attr.getDefaultVal() == null)
-						DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " MODIFY " + attr.getField() + " INT DEFAULT  NULL COMMENT '" + attr.getDesc() + "'");
-					else
-						DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " MODIFY " + attr.getField() + " INT DEFAULT '" + attr.getDefaultVal() + "' NULL COMMENT '" + attr.getDesc() + "'");
-				}
-				continue;
-			}
-			if (attr.getMyDataType() == DataType.AppFloat) {
-				if(attr.getDefaultVal() == null)
-					DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " MODIFY " + attr.getField() + " FLOAT (11,2) DEFAULT  NULL COMMENT '" + attr.getDesc() + "'");
-				else
-					DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " MODIFY " + attr.getField() + " FLOAT (11,2) DEFAULT '" + attr.getDefaultVal() + "' NULL COMMENT '" + attr.getDesc() + "'");
-				continue;
-			}
-			if(attr.getMyDataType() == DataType.AppDouble ){
-				if(dc.DataType != Float.class){
-					if(attr.getDefaultVal() == null)
-						DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " MODIFY " + attr.getField() + " DOUBLE DEFAULT  NULL COMMENT '" + attr.getDesc() + "'");
-					else
-						DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " MODIFY " + attr.getField() + " DOUBLE DEFAULT '" + attr.getDefaultVal() + "' NULL COMMENT '" + attr.getDesc() + "'");
-				}
-				continue;
-			}
-			if(attr.getMyDataType() == DataType.AppMoney ){
-				if(dc.DataType != Float.class){
-					if(attr.getDefaultVal() == null)
-						DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " MODIFY " + attr.getField() + " DECIMAL (20,"+attr.getDefaultDecimalLen()+") DEFAULT  NULL COMMENT '" + attr.getDesc() + "'");
-					else
-						DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " MODIFY " + attr.getField() + " DECIMAL (20,"+attr.getDefaultDecimalLen()+") DEFAULT '" + attr.getDefaultVal() + "' NULL COMMENT '" + attr.getDesc() + "'");
-				}
-				continue;
-			}
-		}
+			///
 
 
 			///检查字段长度是否符合最低要求
@@ -4512,19 +4331,13 @@ public abstract class Entity extends EnObj implements Serializable
 
 		this.CreateIndexAndPK();
 	}
-
 	private void CheckPhysicsTable_Ora() throws Exception
 	{
-		DataTable dt = new DataTable();
-		String sql = "SELECT LISTAGG(DISTINCT(column_name),',') AS Column_Name  FROM all_tab_cols WHERE table_name = '" + this.getEnMap().getPhysicsTable().toUpperCase() + "' AND owner='" +  SystemConfig.getUser().toUpperCase() + "'";
-		try{
-			if(SystemConfig.getAppCenterDBType() != DBType.Oracle){
-				sql = "SELECT WMSYS.WM_CONCAT(DISTINCT(column_name)) AS Column_Name  FROM all_tab_cols WHERE table_name = '" + this.getEnMap().getPhysicsTable().toUpperCase() + "' AND owner='" +  SystemConfig.getUser().toUpperCase() + "'";
-			}
-			dt = DBAccess.RunSQLReturnTable(sql);
-		}catch(Exception e){
-			Log.DebugWriteError("err@ORACLE执行SQL出错，SQL=[" + sql + "]");
-		}
+
+
+		//String sql = "SELECT WMSYS.WM_CONCAT(DISTINCT(column_name)) AS Column_Name  FROM all_tab_cols WHERE table_name = '" + this.getEnMap().getPhysicsTable().toUpperCase() + "' AND owner='" + SystemConfig.getAppCenterDBDatabase().toUpperCase() + "'";
+		String sql = "SELECT WMSYS.WM_CONCAT(DISTINCT(column_name)) AS Column_Name  FROM all_tab_cols WHERE table_name = '" + this.getEnMap().getPhysicsTable().toUpperCase() + "' AND owner='" +  SystemConfig.getUser().toUpperCase() + "'";
+		DataTable dt = DBAccess.RunSQLReturnTable(sql);
 		if (dt.Rows.size() == 0)
 		{
 			return;
@@ -4535,9 +4348,6 @@ public abstract class Entity extends EnObj implements Serializable
 		//如果不存在.
 		for (Attr attr : this.getEnMap().getAttrs())
 		{
-			if (DataType.IsNullOrEmpty(attr.getField()) == true)
-				continue;
-
 			if (attr.getMyFieldType() == FieldType.RefText)
 			{
 				continue;
@@ -4587,19 +4397,13 @@ public abstract class Entity extends EnObj implements Serializable
 					}
 					else
 					{
-						if(attr.getDefaultVal() == null)
-							DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT   NULL");
-						else
-							DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT '" + attr.getDefaultVal() + "'   NULL");
+						DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT '" + attr.getDefaultVal() + "'   NULL");
 					}
 					break;
 				case DataType.AppFloat:
 				case DataType.AppMoney:
 				case DataType.AppDouble:
-					if(attr.getDefaultVal() == null)
-						DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " FLOAT DEFAULT NULL");
-					else
-						DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " FLOAT DEFAULT '" + attr.getDefaultVal() + "' NULL");
+					DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " FLOAT DEFAULT '" + attr.getDefaultVal() + "' NULL");
 					break;
 				default:
 					throw new RuntimeException("error MyFieldType= " + attr.getMyFieldType() + " Key=" + attr.getKey());
@@ -4623,7 +4427,7 @@ public abstract class Entity extends EnObj implements Serializable
 
 			int maxLen = attr.getMaxLength();
 			dt = new DataTable();
-			//sql = "SELECT DATA_LENGTH AS LEN, OWNER FROM ALL_TAB_COLUMNS WHERE upper(TABLE_NAME)='" + this.getEnMap().getPhysicsTable()Ext.ToUpper()
+			//sql = "SELECT DATA_LENGTH AS LEN, OWNER FROM ALL_TAB_COLUMNS WHERE upper(TABLE_NAME)='" + this.getEnMap().getPhysicsTable()Ext.ToUpper() 
 			//    + "' AND UPPER(COLUMN_NAME)='" + attr.Field.ToUpper() + "' AND DATA_LENGTH < " + attr.getMaxLength();
 
 			//update dgq 2016-5-24 不取所有用户的表列名，只要取自己的就可以了
@@ -4742,8 +4546,6 @@ public abstract class Entity extends EnObj implements Serializable
 		//如果不存在.
 		for (Attr attr : this.getEnMap().getAttrs())
 		{
-			if (DataType.IsNullOrEmpty(attr.getField()) == true)
-				continue;
 			if (attr.getMyFieldType() == FieldType.RefText)
 			{
 				continue;
@@ -4793,19 +4595,13 @@ public abstract class Entity extends EnObj implements Serializable
 					}
 					else
 					{
-						if(attr.getDefaultVal() == null)
-							DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT    NULL");
-						else
-							DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT '" + attr.getDefaultVal() + "'   NULL");
+						DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT '" + attr.getDefaultVal() + "'   NULL");
 					}
 					break;
 				case DataType.AppFloat:
 				case DataType.AppMoney:
 				case DataType.AppDouble:
-					if(attr.getDefaultVal() == null)
-						DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " FLOAT DEFAULT  NULL");
-					else
-						DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " FLOAT DEFAULT '" + attr.getDefaultVal() + "' NULL");
+					DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " FLOAT DEFAULT '" + attr.getDefaultVal() + "' NULL");
 					break;
 				default:
 					throw new RuntimeException("error MyFieldType= " + attr.getMyFieldType() + " Key=" + attr.getKey());
@@ -4826,7 +4622,7 @@ public abstract class Entity extends EnObj implements Serializable
 
 			int maxLen = attr.getMaxLength();
 			dt = new DataTable();
-			//sql = "SELECT DATA_LENGTH AS LEN, OWNER FROM ALL_TAB_COLUMNS WHERE upper(TABLE_NAME)='" + this.getEnMap().getPhysicsTable()Ext.ToUpper()
+			//sql = "SELECT DATA_LENGTH AS LEN, OWNER FROM ALL_TAB_COLUMNS WHERE upper(TABLE_NAME)='" + this.getEnMap().getPhysicsTable()Ext.ToUpper() 
 			//    + "' AND UPPER(COLUMN_NAME)='" + attr.Field.ToUpper() + "' AND DATA_LENGTH < " + attr.getMaxLength();
 
 			//update dgq 2016-5-24 不取所有用户的表列名，只要取自己的就可以了
@@ -4916,9 +4712,9 @@ public abstract class Entity extends EnObj implements Serializable
 	}
 
 
-	/**
+	/** 
 	 把entity的实体属性调度到en里面去.
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 
 	public final MapData DTSMapToSys_MapData() throws Exception
@@ -4989,21 +4785,21 @@ public abstract class Entity extends EnObj implements Serializable
 			mdtl.Update();
 
 			//同步字段.
-			DTSMapToSys_MapData_InitMapAttr(enDtl.getEnMap().getAttrs(), enDtl.GetClassIDOfShort());
+			DTSMapToSys_MapData_InitMapAttr(enDtl.getEnMap().getAttrs(), enDtl.getClassIDOfShort());
 		}
 
 			/// 同步从表.
 
 		return md;
 	}
-	/**
+	/** 
 	 同步字段属性
-
+	 
 	 param attrs
 	 param fk_mapdata
-	 * @throws Exception
+	 * @throws Exception 
 	*/
-	private void DTSMapToSys_MapData_InitMapAttr(Attrs attrs, String frmID) throws Exception
+	private void DTSMapToSys_MapData_InitMapAttr(Attrs attrs, String fk_mapdata) throws Exception
 	{
 		for (Attr attr : attrs)
 		{
@@ -5014,7 +4810,7 @@ public abstract class Entity extends EnObj implements Serializable
 
 			MapAttr mattr = new MapAttr();
 			mattr.setKeyOfEn(attr.getKey());
-			mattr.setFrmID(frmID);
+			mattr.setFrmID(fk_mapdata);
 			mattr.setMyPK(mattr.getFrmID() + "_" + mattr.getKeyOfEn());
 			mattr.RetrieveFromDBSources();
 

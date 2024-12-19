@@ -5,21 +5,16 @@ import bp.da.*;
 import bp.tools.Cryptos;
 import bp.tools.FtpUtil;
 import bp.tools.SftpUtil;
-import bp.tools.StringUtils;
 import bp.web.*;
-import bp.en.*;
+import bp.en.*; import bp.en.Map;
 import bp.difference.*;
-import net.sf.json.JSONObject;
-import org.springframework.web.context.request.RequestAttributes;
-import org.springframework.web.context.request.RequestContextHolder;
+import bp.*;
+import bp.sys.*;
 
 import javax.servlet.http.HttpServletRequest;
-import java.net.URLDecoder;
 import java.util.*;
 import java.io.*;
 import java.math.*;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
 /**
  公用的静态方法.
@@ -173,11 +168,7 @@ public class Glo
 				{
 					return 0;
 				}
-				try{
-					val=Integer.parseInt(val.toString());
-				}catch (Exception ex){
-					val=0;
-				}
+				val = Integer.parseInt(val.toString());
 				break;
 			case DataType.AppFloat:
 				val = Float.parseFloat(val.toString());
@@ -211,7 +202,7 @@ public class Glo
 			ArrayList<BuessUnitBase> al = ClassFactory.GetObjects("BP.Sys.BuessUnitBase");
 			for (BuessUnitBase en : al)
 			{
-				Htable_BuessUnit.put(en.getClass().getName(), en);
+				Htable_BuessUnit.put(en.toString(), en);
 			}
 		}
 
@@ -289,7 +280,7 @@ public class Glo
 		{
 			Htable_FormFEE = new Hashtable();
 
-			ArrayList<FormEventBase> al = ClassFactory.GetObjects("bp.sys.base.FormEventBase");
+			ArrayList<FormEventBase> al = ClassFactory.GetObjects("BP.Sys.Base.FormEventBase");
 			Htable_FormFEE.clear();
 
 			for (FormEventBase en : al)
@@ -431,47 +422,35 @@ public class Glo
 	 写入用户日志
 	 @param msg 消息
 	 */
-	private static final ExecutorService es = Executors.newFixedThreadPool(Runtime.getRuntime().availableProcessors());
-	public static void WriteEntityLog(String logType) throws Exception {
-		String ClassID = getRequest().getParameter("ClassID");
-		if(ClassID.equals("TS.Sys.UserRegedit") || ClassID.equals("bp.sys.MapData")) return;
-		String row = getRequest().getParameter("Row");
-		JSONObject log = new JSONObject();
-		log.put("ClassID", getRequest().getParameter("ClassID"));
-		log.put("PK", getRequest().getParameter("PK"));
-		log.put("PKVal", getRequest().getParameter("PKVal"));
-		if(StringUtils.isNotEmpty(row)) {
-			log.put("data", URLDecoder.decode(row, "UTF-8"));
-		}
-		WriteUserLog(log.toString(), logType);
-	}
 
 	public static void WriteUserLog(String msg) throws Exception {
 		WriteUserLog(msg, "通用操作");
 	}
-
 	public static void WriteUserLog(String msg, String logType) throws Exception {
-		if (!SystemConfig.GetValByKeyBoolen("IsEnableLog", false)) {
+		if (SystemConfig.GetValByKeyBoolen("IsEnableLog", false) == false)
+		{
 			return;
 		}
-		RequestAttributes requestAttributes = RequestContextHolder.getRequestAttributes();
-		es.submit(() -> {
-			RequestContextHolder.setRequestAttributes(requestAttributes);
-			UserLog ul = new UserLog();
-			ul.setMyPK(DBAccess.GenerGUID());
-			ul.setEmpNo(WebUser.getNo());
-			ul.setEmpName(WebUser.getName());
 
-			ul.setLogFlag(logType);
-			ul.setDocs(msg);
-			ul.setRDT(DataType.getCurrentDateTime());
-			try {
-				if (SystemConfig.isBSsystem()) {
-					ul.setIP(getRequest().getRemoteAddr());
-					ul.Insert();
-				}
-			} catch (java.lang.Exception ignored) {}
-		});
+		UserLog ul = new UserLog();
+		ul.setMyPK(DBAccess.GenerGUID());
+		ul.setEmpNo(WebUser.getNo());
+		ul.setEmpName(WebUser.getName());
+
+		ul.setLogFlag(logType);
+		ul.setDocs(msg);
+		ul.setRDT(DataType.getCurrentDateTime());
+		try
+		{
+			if (SystemConfig.isBSsystem())
+			{
+				ul.setIP(getRequest().getRemoteAddr());
+			}
+		}
+		catch (java.lang.Exception e)
+		{
+		}
+		ul.Insert();
 	}
 
 	///#endregion 写入用户日志.

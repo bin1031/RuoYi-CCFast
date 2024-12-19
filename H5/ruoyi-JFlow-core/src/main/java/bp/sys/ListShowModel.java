@@ -12,7 +12,7 @@ public enum ListShowModel
 	*/
 	Table,
 	/** 
-	 经典表单模式
+	 傻瓜表单模式
 	*/
 	Card;
 

@@ -246,27 +246,27 @@ public class GenerWorkFlowView extends Entity
 	}
 	public final void setNodeID(int value) throws Exception {SetValByKey(GenerWorkFlowViewAttr.FK_Node, value);
 	}
-//	/**
-//	 工作流程状态
-//	*/
-//	public final WFState getWFState() {
-//		return WFState.forValue(this.GetValIntByKey(GenerWorkFlowViewAttr.WFState));
-//	}
-//	public final void setWFState(WFState value) throws Exception {if (value == bp.wf.WFState.CompleteEnd)
-//		{
-//			SetValByKey(GenerWorkFlowViewAttr.WFSta, WFSta.Complete.getValue());
-//		}
-//		else if (value == bp.wf.WFState.Delete)
-//		{
-//			SetValByKey(GenerWorkFlowViewAttr.WFSta, WFSta.Etc.getValue());
-//		}
-//		else
-//		{
-//			SetValByKey(GenerWorkFlowViewAttr.WFSta, WFSta.Runing.getValue());
-//		}
-//
-//		SetValByKey(GenerWorkFlowViewAttr.WFState, value.getValue());
-//	}
+	/** 
+	 工作流程状态
+	*/
+	public final WFState getWFState() {
+		return WFState.forValue(this.GetValIntByKey(GenerWorkFlowViewAttr.WFState));
+	}
+	public final void setWFState(WFState value) throws Exception {if (value == bp.wf.WFState.Complete)
+		{
+			SetValByKey(GenerWorkFlowViewAttr.WFSta, WFSta.Complete.getValue());
+		}
+		else if (value == bp.wf.WFState.Delete)
+		{
+			SetValByKey(GenerWorkFlowViewAttr.WFSta, WFSta.Etc.getValue());
+		}
+		else
+		{
+			SetValByKey(GenerWorkFlowViewAttr.WFSta, WFSta.Runing.getValue());
+		}
+
+		SetValByKey(GenerWorkFlowViewAttr.WFState, value.getValue());
+	}
 	/** 
 	 状态(简单)
 	*/
@@ -275,34 +275,34 @@ public class GenerWorkFlowView extends Entity
 	}
 	public final void setWFSta(WFSta value) throws Exception {SetValByKey(GenerWorkFlowViewAttr.WFSta, value.getValue());
 	}
-//	public final String getWFStateText() throws Exception {
-//		WFState ws = this.getWFState();
-//		switch (ws)
-//		{
-//			case CompleteEnd:
-//				return "已完成";
-//			case Runing:
-//				return "在运行";
-//			case Hungup:
-//				return "挂起";
-//			case Askfor:
-//				return "加签";
-//			case ReturnSta:
-//				return "退回";
-//			case Draft:
-//				return "草稿";
-//			default:
-//				return "未判断";
-//		}
-//	}
+	public final String getWFStateText() throws Exception {
+		WFState ws = this.getWFState();
+		switch (ws)
+		{
+			case Complete:
+				return "已完成";
+			case Runing:
+				return "在运行";
+			case Hungup:
+				return "挂起";
+			case Askfor:
+				return "加签";
+			case ReturnSta:
+				return "退回";
+			case Draft:
+				return "草稿";
+			default:
+				return "未判断";
+		}
+	}
 	/** 
 	 GUID
 	*/
-//	public final String getGUID()  {
-//		return this.GetValStrByKey(GenerWorkFlowViewAttr.GUID);
-//	}
-//	public final void setGUID(String value) throws Exception {SetValByKey(GenerWorkFlowViewAttr.GUID, value);
-//	}
+	public final String getGUID()  {
+		return this.GetValStrByKey(GenerWorkFlowViewAttr.GUID);
+	}
+	public final void setGUID(String value) throws Exception {SetValByKey(GenerWorkFlowViewAttr.GUID, value);
+	}
 
 		///#endregion
 
@@ -412,7 +412,7 @@ public class GenerWorkFlowView extends Entity
 		rm.Title = "回滚";
 		rm.ClassMethodName = this.toString() + ".DoRollback";
 
-		rm.getHisAttrs().AddDDLSQL("NodeID", "0", "回滚到节点", "SELECT NodeID as No,Name FROM WF_Node WHERE FK_Flow='@FK_Flow'", true);
+		rm.getHisAttrs().AddDDLSQL("NodeID", "0", "回滚到节点", "SELECT NodeID+'' as No,Name FROM WF_Node WHERE FK_Flow='@FK_Flow'", true);
 		rm.getHisAttrs().AddTBString("Note", null, "回滚原因", true, false, 0, 100, 100);
 		map.AddRefMethod(rm);
 

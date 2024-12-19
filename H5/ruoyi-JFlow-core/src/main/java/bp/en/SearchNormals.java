@@ -1,12 +1,11 @@
 package bp.en;
 
-import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
  * SearchKey 集合
  */
-public class SearchNormals extends ArrayList<SearchNormal>  implements Serializable {
+public class SearchNormals extends ArrayList<SearchNormal> {
     private static final long serialVersionUID = 1L;
 
     ///构造

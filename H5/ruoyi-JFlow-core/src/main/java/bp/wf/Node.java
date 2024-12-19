@@ -1,7 +1,6 @@
 package bp.wf;
 
 import bp.da.*;
-import bp.difference.SystemConfig;
 import bp.sys.*;
 import bp.en.*; import bp.en.Map;
 import bp.wf.template.*;
@@ -11,30 +10,30 @@ import bp.*;
 import java.util.*;
 import java.math.*;
 
-/**
- 这里存放每个节点的信息.
+/** 
+ 这里存放每个节点的信息.	 
 */
 public class Node extends Entity
 {
 
 		///#region 参数属性-AR 部门集合与岗位集合.
-	/**
+	/** 
 	 模式.
 	*/
 	public final int getARStaModel() {
 		return this.GetParaInt("ARStaModel", 0);
 	}
-	/**
+	/** 
 	 参数
 	*/
 	public final String getARStaPara() {
 		return this.GetParaString("ARStaPara");
 	}
-	/**
+	/** 
 	 生成SQL
-
+	 
 	 @param workID
-	 @return
+	 @return 
 	 @exception Exception
 	*/
 	public final String ARStaModelStasSQL(long workID) throws Exception {
@@ -83,48 +82,41 @@ public class Node extends Entity
 
 
 		///#region 参数属性-AR 部门集合与岗位集合.
-	/**
+	/** 
 	 模式.
 	*/
 	public final int getARDeptModel() {
 		return this.GetParaInt("ARDeptModel", 0);
 	}
-	/**
+	/** 
 	 参数
 	*/
 	public final String getARDeptPara() {
 		return this.GetParaString("ARDeptPara");
 	}
-	/**
+	/** 
 	 生成SQL
-
+	 
 	 @param workID
-	 @return
+	 @return 
 	 @exception Exception
 	*/
 	public final String ARDeptModelDeptsSQL(long workID) throws Exception {
 		String sql = "";
 		String ARDeptPara = this.getARDeptPara(); //参数.
 		String ARDeptModel = this.GetParaString("ARDeptModel");
-//		if(DataType.IsNullOrEmpty(ARDeptModel)==true || DataType.IsNumStr(ARDeptModel) == false)
-//			throw new RuntimeException("err@节点["+this.getName()+"]请检查接受人规则中部门集合范围配置是否正确");
-		String empNo=WebUser.getNo();
-		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
-			empNo= WebUser.getOrgNo() + "_" + empNo;
-
+		if(DataType.IsNullOrEmpty(ARDeptModel)==true || DataType.IsNumStr(ARDeptModel) == false)
+			throw new RuntimeException("err@节点["+this.getName()+"]请检查接受人规则中部门集合范围配置是否正确");
 		switch (this.getARDeptModel())
 		{
 			case 0: //提交人所有的部门.
-				sql = "SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Emp='" + empNo + "'";
+				sql = "SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Emp='" + WebUser.getNo() + "'";
 				break;
-			case 1: //提交人登录部门.
-				sql = "SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Emp='" + empNo + "' AND FK_Dept='" + WebUser.getDeptNo() + "'";
+			case 1: //提交人登陆部门.
+				sql = "SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Emp='" + WebUser.getNo() + "' AND FK_Dept='" + WebUser.getDeptNo() + "'";
 				break;
 			case 2: //提交人使用部门.
-				sql = "SELECT FK_Dept FROM WF_GenerWorkerList WHERE FK_Emp='" + empNo + "' AND WorkID=" + workID;
-				break;
-			case 3:// 发起人使用的部门
-				sql = "SELECT FK_Dept FROM WF_GenerWorkerList WHERE  FK_Node=" + Integer.parseInt(this.getFlowNo())+"01 AND WorkID=" + workID;
+				sql = "SELECT FK_Dept FROM WF_GenerWorkerList WHERE FK_Emp='" + WebUser.getNo() + "' AND WorkID=" + workID;
 				break;
 			case 10: //指定节点提交人的使用部门.
 				sql = "SELECT FK_Dept FROM WF_GenerWorkerList WHERE  FK_Node=" + ARDeptPara + " AND WorkID=" + workID;
@@ -181,7 +173,7 @@ public class Node extends Entity
 
 
 		///#region 参数属性
-	/**
+	/** 
 	 方向条件控制规则
 	*/
 	public final DirCondModel getCondModel() throws Exception {
@@ -201,13 +193,13 @@ public class Node extends Entity
 
 		this.SetValByKey(NodeAttr.CondModel, value.getValue());
 	}
-	/**
+	/** 
 	 抢办发送后处理规则
 	*/
 	public final QiangBanSendAfterRole getQiangBanSendAfterRole() {
 		return QiangBanSendAfterRole.forValue(this.GetParaInt(NodeAttr.QiangBanSendAfterRole, 0));
 	}
-	/**
+	/** 
 	 超时处理方式
 	*/
 	public final OutTimeDeal getHisOutTimeDeal() {
@@ -222,7 +214,7 @@ public class Node extends Entity
 	public final void setDoOutTimeCond(String value){
 		this.SetValByKey(NodeAttr.DoOutTimeCond, value);
 	}
-	/**
+	/** 
 	 待办删除规则
 	*/
 	public final int getGenerWorkerListDelRole() {
@@ -231,7 +223,7 @@ public class Node extends Entity
 	public final void setGenerWorkerListDelRole(int value)  {
 		this.SetPara("GenerWorkerListDelRole", value);
 	}
-	/**
+	/** 
 	 超时处理内容.
 	*/
 	public final String getDoOutTime()  {
@@ -240,13 +232,13 @@ public class Node extends Entity
 	public final void setDoOutTime(String value){
 		this.SetValByKey(NodeAttr.DoOutTime, value);
 	}
-	/**
+	/** 
 	 手工启动的子流程个数
 	*/
 	public final int getSubFlowHandNum() {
 		return this.GetParaInt("SubFlowHandNum", 0);
 	}
-	/**
+	/** 
 	 是否是发送返回节点？
 	*/
 	public final boolean getItIsSendBackNode() {
@@ -255,19 +247,19 @@ public class Node extends Entity
 	public final void setItIsSendBackNode(boolean value)  {
 		this.SetPara(NodeAttr.IsSendBackNode, value);
 	}
-	/**
+	/** 
 	 抄送数量
 	*/
 	public final int getCCRoleNum() {
 		return this.GetParaInt("CCRoleNum", 0);
 	}
-	/**
+	/** 
 	 自动启动的子流程个数
 	*/
 	public final int getSubFlowAutoNum() {
 		return this.GetParaInt("SubFlowAutoNum", 0);
 	}
-	/**
+	/** 
 	 延续子流程个数
 	*/
 	public final int getSubFlowYanXuNum() {
@@ -291,7 +283,6 @@ public class Node extends Entity
 		this.getRow().SetValByKey("NodeDepts", null);
 		this.getRow().SetValByKey("NodeEmps", null);
 		this.getRow().SetValByKey("MapData", null);
-		this.getRow().SetValByKey("HisToNodes", null);
 		Directions mydirs = new Directions(this.getNodeID());
 		String strs = "";
 		for(Direction dir : mydirs.ToJavaList())
@@ -306,14 +297,14 @@ public class Node extends Entity
 
 		///#region 外键属性.
 
-	/**
+	/** 
 	 流程完成条件
 	*/
 	public final Conds getCondsOfFlowComplete() throws Exception {
 		Conds ens = (Conds) this.GetEntitiesAttrFromAutoNumCache(new Conds(), CondAttr.FK_Node, this.getNodeID(), CondAttr.CondType, CondType.Flow.getValue(), CondAttr.Idx);
 		return ens instanceof Conds ? (Conds)ens : null;
 	}
-	/**
+	/** 
 	 他的将要转向的方向集合
 	 如果他没有到转向方向,他就是结束节点.
 	 没有生命周期的概念,全部的节点.
@@ -394,7 +385,7 @@ public class Node extends Entity
 		}
 		return obj;
 	}
-	/**
+	/** 
 	 他的工作
 	*/
 	public final Work getHisWork() throws Exception {
@@ -475,7 +466,7 @@ public class Node extends Entity
 		return wk;
 
 	}
-	/**
+	/** 
 	 他的工作s
 	*/
 	public final Works getHisWorks() throws Exception {
@@ -484,7 +475,7 @@ public class Node extends Entity
 		obj.clear();
 		return obj;
 	}
-	/**
+	/** 
 	 流程
 	*/
 	public final FrmNodes getHisFrmNodes() throws Exception {
@@ -497,7 +488,7 @@ public class Node extends Entity
 		}
 		return obj;
 	}
-	/**
+	/** 
 	 流程
 	*/
 	public final Flow getHisFlow() throws Exception {
@@ -510,7 +501,7 @@ public class Node extends Entity
 		}
 		return obj;
 	}
-	/**
+	/** 
 	 消息推送.
 	*/
 	public final PushMsgs getHisPushMsgs() throws Exception {
@@ -518,24 +509,24 @@ public class Node extends Entity
 		PushMsgs obj = tempVar instanceof PushMsgs ? (PushMsgs)tempVar : null;
 		if (obj == null)
 		{
-			Object ens = this.GetEntitiesAttrFromAutoNumCache(new PushMsgs(), PushMsgAttr.NodeID, this.getNodeID(), null, null, null);
+			Object ens = this.GetEntitiesAttrFromAutoNumCache(new PushMsgs(), PushMsgAttr.FK_Node, this.getNodeID(), null, null, null);
 
 			obj = ens instanceof PushMsgs ? (PushMsgs)ens : null;
 
-//			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
-//			{
+			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+			{
 
 				//检查是否有默认的发送？如果没有就增加上他。
 				boolean isHaveSend = false;
 				boolean isHaveReturn = false;
 				for (PushMsg item : obj.ToJavaList())
 				{
-					if (Objects.equals(item.getEventNo(), EventListNode.SendSuccess))
+					if (Objects.equals(item.getFK_Event(), EventListNode.SendSuccess))
 					{
 						isHaveSend = true;
 					}
 
-					if (Objects.equals(item.getEventNo(), EventListNode.ReturnAfter))
+					if (Objects.equals(item.getFK_Event(), EventListNode.ReturnAfter))
 					{
 						isHaveReturn = true;
 					}
@@ -544,8 +535,8 @@ public class Node extends Entity
 				if (isHaveSend == false)
 				{
 					PushMsg pm = new PushMsg();
-					pm.setEventNo(EventListNode.SendSuccess);
-					pm.setIsEnableSMS(1); //*默认:让其使用短消息提醒.
+					pm.setFKEvent(EventListNode.SendSuccess);
+					pm.setSMSPushWay(1); //*默认:让其使用短消息提醒.
 					pm.setSMSPushModel("Email");
 					obj.AddEntity(pm);
 				}
@@ -553,18 +544,18 @@ public class Node extends Entity
 				if (isHaveReturn == false)
 				{
 					PushMsg pm = new PushMsg();
-					pm.setEventNo(EventListNode.ReturnAfter);
-					//pm.setSMSPushWay(1); //*默认:让其使用短消息提醒.
+					pm.setFKEvent(EventListNode.ReturnAfter);
+					pm.setSMSPushWay(1); //*默认:让其使用短消息提醒.
 					pm.setSMSPushModel("Email");
 					obj.AddEntity(pm);
 				}
-//			}
+			}
 
 			this.SetRefObject("PushMsg", obj);
 		}
 		return obj;
 	}
-	/**
+	/** 
 	 他的将要来自的方向集合
 	 如果他没有到来的方向,他就是开始节点.
 	*/
@@ -639,17 +630,11 @@ public class Node extends Entity
 		}
 		return obj;
 	}
-	/**
+	/** 
 	 获得事件
 	*/
 	public final FrmEvents getFrmEvents() throws Exception {
-		FrmEvents ens = (FrmEvents) this.GetEntitiesAttrFromAutoNumCache(new FrmEvents(),
-				FrmEventAttr.RefPKVal, String.valueOf(this.getNodeID()), null, null, null);
-		//如果没有找到，就修改，写入数据的方法。
-//		if(ens.size() == 0){
-//			ens = (FrmEvents)this.GetEntitiesAttrFromAutoNumCache(new FrmEvents(),
-//					FrmEventAttr.FK_Node, this.getNodeID());
-//		}
+		FrmEvents ens = (FrmEvents) this.GetEntitiesAttrFromAutoNumCache(new FrmEvents(), FrmEventAttr.FK_Node, this.getNodeID(), null, null, null);
 		return ens instanceof FrmEvents ? (FrmEvents)ens : null;
 	}
 
@@ -663,7 +648,7 @@ public class Node extends Entity
 	{
 		return "NodeID";
 	}
-	/**
+	/** 
 	 UI界面上的访问控制
 	*/
 	@Override
@@ -676,10 +661,10 @@ public class Node extends Entity
 		}
 		return uac;
 	}
-	/**
+	/** 
 	 初试化全局的
-
-	 @return
+	 
+	 @return 
 	*/
 	public final NodePosType GetHisNodePosType() {
 		if (this.getItIsSendBackNode())
@@ -727,7 +712,7 @@ public class Node extends Entity
 		this.SetValByKey(NodeWorkCheckAttr.FWCAth, value.getValue());
 	}
 
-	/**
+	/** 
 	 检查流程，修复必要的计算字段信息.
 	 @param nds
 	 @param flowNo 流程
@@ -846,7 +831,7 @@ public class Node extends Entity
 						String sql = "";
 						sql = "ALTER TABLE WF_Emp ADD StartFlows text ";
 
-						if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.DM ||bp.difference.SystemConfig.getAppCenterDBType() == DBType.Oracle || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+						if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.Oracle || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
 						{
 							sql = "ALTER TABLE WF_Emp ADD StartFlows blob";
 						}
@@ -861,7 +846,7 @@ public class Node extends Entity
 
 				}
 			}
-			//清空WF_Emp中的StartFlow
+			//清空WF_Emp中的StartFlow 
 			DBAccess.RunSQL("UPDATE  WF_Emp Set StartFlows =''");
 
 		}
@@ -1043,7 +1028,7 @@ public class Node extends Entity
 
 
 		///#region 基本属性
-	/**
+	/** 
 	 审核组件
 	*/
 	public final FrmWorkCheckSta getFrmWorkCheckSta() {
@@ -1059,7 +1044,7 @@ public class Node extends Entity
 	public final void setSFSta(FrmSubFlowSta value){
 		this.SetValByKey(FrmSubFlowAttr.SFSta, value.getValue());
 	}
-	/**
+	/** 
 	 审核组件版本
 	*/
 	public final int getFWCVer()  {
@@ -1068,7 +1053,7 @@ public class Node extends Entity
 	public final void setFWCVer(int value){
 		this.SetValByKey(NodeWorkCheckAttr.FWCVer, value);
 	}
-	/**
+	/** 
 	 内部编号
 	*/
 	public final String getNo() {
@@ -1082,7 +1067,7 @@ public class Node extends Entity
 			throw new RuntimeException("@没有获取到它的NodeID = " + this.getNodeID());
 		}
 	}
-	/**
+	/** 
 	 自动跳转规则0-处理人就是提交人
 	*/
 	public final boolean getAutoJumpRole0()  {
@@ -1091,38 +1076,32 @@ public class Node extends Entity
 	public final void setAutoJumpRole0(boolean value){
 		this.SetValByKey(NodeAttr.AutoJumpRole0, value);
 	}
-	/**
+	/** 
 	 自动跳转规则1-处理人已经出现过
 	*/
 	public final boolean getAutoJumpRole1()  {
 		return this.GetValBooleanByKey(NodeAttr.AutoJumpRole1);
 	}
 
-	/**
+	/** 
 	 自动跳转规则2-处理人与上一步相同
 	*/
 	public final boolean getAutoJumpRole2()  {
 		return this.GetValBooleanByKey(NodeAttr.AutoJumpRole2);
 	}
-	/**
-	 自动跳转规则2-未来节点处理人已出现
-	 */
-	public final boolean getAutoJumpRole3()  {
-		return this.GetValBooleanByKey(NodeAttr.AutoJumpRole3);
-	}
-	/**
+	/** 
 	 跳转的表达式.
 	*/
 	public final String getAutoJumpExp()  {
 		return this.GetValStringByKey(NodeAttr.AutoJumpExp);
 	}
-	/**
+	/** 
 	 执行跳转时间 0=上节点发送时，1=打开时.
 	*/
 	public final int getSkipTime()  {
 		return this.GetValIntByKey(NodeAttr.SkipTime);
 	}
-	/**
+	/** 
 	 是不是节点表单.
 	*/
 	public final boolean getItIsNodeFrm() throws Exception {
@@ -1133,7 +1112,7 @@ public class Node extends Entity
 
 		return false;
 	}
-	/**
+	/** 
 	 表单方案类型
 	*/
 	public final NodeFormType getHisFormType() {
@@ -1155,7 +1134,7 @@ public class Node extends Entity
 
 		if (this.getHisFormType() == NodeFormType.FoolForm)
 		{
-			return "经典表单";
+			return "傻瓜表单";
 		}
 
 		if (this.getHisFormType() == NodeFormType.FoolTruck)
@@ -1190,7 +1169,7 @@ public class Node extends Entity
 
 		return "未知";
 	}
-	/**
+	/** 
 	 节点编号
 	*/
 	public final int getNodeID()  {
@@ -1209,7 +1188,7 @@ public class Node extends Entity
 			return false;
 		}
 	}
-	/**
+	/** 
 	 节点头像
 	*/
 	public final String getIcon() throws Exception {
@@ -1230,8 +1209,8 @@ public class Node extends Entity
 	public final void setIcon(String value){
 		this.SetValByKey(NodeAttr.Icon, value);
 	}
-	/**
-	 FormUrl
+	/** 
+	 FormUrl 
 	*/
 	public final String getFormUrl() throws Exception {
 		String str = this.GetValStrByKey(NodeAttr.FormUrl);
@@ -1241,7 +1220,7 @@ public class Node extends Entity
 	public final void setFormUrl(String value){
 		this.SetValByKey(NodeAttr.FormUrl, value);
 	}
-	/**
+	/** 
 	 表单类型
 	*/
 	public final NodeFormType getFormType() {
@@ -1251,7 +1230,7 @@ public class Node extends Entity
 		this.SetValByKey(NodeAttr.FormType, value.getValue());
 	}
 
-	/**
+	/** 
 	 名称
 	*/
 	public final String getName()  {
@@ -1260,7 +1239,7 @@ public class Node extends Entity
 	public final void setName(String value){
 		this.SetValByKey(EntityOIDNameAttr.Name, value);
 	}
-	/**
+	/** 
 	 限期天
 	*/
 	public final int getTimeLimit() throws Exception
@@ -1270,7 +1249,7 @@ public class Node extends Entity
 	public final void setTimeLimit(int value){
 		this.SetValByKey(NodeAttr.TimeLimit, value);
 	}
-	/**
+	/** 
 	 限期小时
 	*/
 	public final int getTimeLimitHH() {
@@ -1279,7 +1258,7 @@ public class Node extends Entity
 	public final void setTimeLimitHH(int value)  {
 		this.SetPara("TimeLimitHH", value);
 	}
-	/**
+	/** 
 	 限期分钟
 	*/
 	public final int getTimeLimitMM() {
@@ -1289,7 +1268,7 @@ public class Node extends Entity
 		this.SetPara("TimeLimitMM", value);
 	}
 
-	/**
+	/** 
 	 逾期提醒规则
 	*/
 	public final CHAlertRole getTAlertRole() {
@@ -1298,7 +1277,7 @@ public class Node extends Entity
 	public final void setTAlertRole(CHAlertRole value){
 		this.SetValByKey(NodeAttr.TAlertRole, value.getValue());
 	}
-	/**
+	/** 
 	 时间计算方式
 	*/
 	public final TWay getTWay() {
@@ -1307,7 +1286,7 @@ public class Node extends Entity
 	public final void setTWay(TWay value){
 		this.SetValByKey(NodeAttr.TWay, value.getValue());
 	}
-	/**
+	/** 
 	 逾期 - 提醒方式
 	*/
 	public final CHAlertWay getTAlertWay() {
@@ -1316,7 +1295,7 @@ public class Node extends Entity
 	public final void setTAlertWay(CHAlertWay value){
 		this.SetValByKey(NodeAttr.TAlertWay, value.getValue());
 	}
-	/**
+	/** 
 	 预警天
 	*/
 	public final float getWarningDay() throws Exception {
@@ -1331,7 +1310,7 @@ public class Node extends Entity
 		this.SetValByKey(NodeAttr.WarningDay, value);
 	}
 
-	/**
+	/** 
 	 预警 - 提醒规则
 	*/
 	public final CHAlertRole getWAlertRole() {
@@ -1340,7 +1319,7 @@ public class Node extends Entity
 	public final void setWAlertRole(CHAlertRole value){
 		this.SetValByKey(NodeAttr.WAlertRole, value.getValue());
 	}
-	/**
+	/** 
 	 预警 - 提醒方式
 	*/
 	public final CHAlertWay getWAlertWay() {
@@ -1349,7 +1328,7 @@ public class Node extends Entity
 	public final void setWAlertWay(CHAlertWay value){
 		this.SetValByKey(NodeAttr.WAlertWay, value.getValue());
 	}
-	/**
+	/** 
 	 保存方式 @0=仅节点表 @1=节点与NDxxxRtp表.
 	*/
 	public final SaveModel getSaveModel() {
@@ -1358,7 +1337,7 @@ public class Node extends Entity
 	public final void setSaveModel(SaveModel value){
 		this.SetValByKey(NodeAttr.SaveModel, value.getValue());
 	}
-	/**
+	/** 
 	 流程步骤
 	*/
 	public final int getStep()  {
@@ -1369,7 +1348,7 @@ public class Node extends Entity
 	}
 
 
-	/**
+	/** 
 	 扣分率（分/天）
 	*/
 	public final float getTCent()  {
@@ -1378,7 +1357,7 @@ public class Node extends Entity
 	public final void setTCent(float value){
 		this.SetValByKey(NodeAttr.TCent, value);
 	}
-	/**
+	/** 
 	 是否是客户执行节点？
 	*/
 	public final boolean getItIsGuestNode()  {
@@ -1389,7 +1368,7 @@ public class Node extends Entity
 	}
 
 
-	/**
+	/** 
 	 是否是开始节点
 	*/
 	public final boolean getItIsStartNode()  {
@@ -1404,7 +1383,7 @@ public class Node extends Entity
 		//else
 		//    return false;
 	}
-	/**
+	/** 
 	 x
 	*/
 	public final int getX()  {
@@ -1420,7 +1399,7 @@ public class Node extends Entity
 			this.SetValByKey(NodeAttr.X, value);
 		}
 	}
-	/**
+	/** 
 	 y
 	*/
 	public final int getY()  {
@@ -1436,13 +1415,13 @@ public class Node extends Entity
 			this.SetValByKey(NodeAttr.Y, value);
 		}
 	}
-	/**
+	/** 
 	 水执行它？
 	*/
 	public final int getWhoExeIt()  {
 		return this.GetValIntByKey(NodeAttr.WhoExeIt);
 	}
-	/**
+	/** 
 	 位置
 	*/
 	public final NodePosType getNodePosType() {
@@ -1451,7 +1430,7 @@ public class Node extends Entity
 	public final void setNodePosType(NodePosType value){
 		this.SetValByKey(NodeAttr.NodePosType, value.getValue());
 	}
-	/**
+	/** 
 	 运行模式
 	*/
 	public final RunModel getHisRunModel() {
@@ -1466,7 +1445,7 @@ public class Node extends Entity
 	public final void setHisNodeType(NodeType value){
 		this.SetValByKey(NodeAttr.NodeType, value.getValue());
 	}
-	/**
+	/** 
 	 是不是子线程?
 	*/
 	public final boolean getItIsSubThread() throws Exception {
@@ -1476,7 +1455,7 @@ public class Node extends Entity
 		}
 		return false;
 	}
-	/**
+	/** 
 	 操纵提示
 	*/
 	public final String getTip()  {
@@ -1485,7 +1464,7 @@ public class Node extends Entity
 	public final void setTip(String value){
 		this.SetValByKey(NodeAttr.Tip, value);
 	}
-	/**
+	/** 
 	 焦点字段
 	*/
 	public final String getFocusField()  {
@@ -1494,7 +1473,7 @@ public class Node extends Entity
 	public final void setFocusField(String value){
 		this.SetValByKey(NodeAttr.FocusField, value);
 	}
-	/**
+	/** 
 	 被退回节点退回信息地步.
 	*/
 	public final String getReturnAlert()  {
@@ -1510,13 +1489,13 @@ public class Node extends Entity
 	public final void setReturnCHEnable(boolean value){
 		this.SetValByKey(NodeAttr.ReturnCHEnable, value);
 	}
-	/**
+	/** 
 	 退回原因
 	*/
 	public final String getReturnReasonsItems()  {
 		return this.GetValStrByKey(NodeAttr.ReturnReasonsItems);
 	}
-	/**
+	/** 
 	 节点的事务编号
 	*/
 	public final String getFlowNo()  {
@@ -1526,7 +1505,7 @@ public class Node extends Entity
 	{
 		SetValByKey(NodeAttr.FK_Flow, value);
 	}
-	/**
+	/** 
 	 获取它的上一步的分流点
 	*/
 	private Node _GetHisPriFLNode(Nodes nds) throws Exception {
@@ -1543,7 +1522,7 @@ public class Node extends Entity
 		}
 		return null;
 	}
-	/**
+	/** 
 	 它的上一步分流节点
 	*/
 	public final Node getHisPriFLNode() throws Exception {
@@ -1573,7 +1552,7 @@ public class Node extends Entity
 	{
 		SetValByKey(NodeAttr.TurnToDealDoc, value);
 	}
-	/**
+	/** 
 	 可跳转的节点
 	*/
 	public final String getJumpToNodes()  {
@@ -1587,18 +1566,18 @@ public class Node extends Entity
 	public final JumpWay getJumpWay() {
 		return JumpWay.forValue(this.GetValIntByKey(NodeAttr.JumpWay));
 	}
-	/**
+	/** 
 	 工作ID
 	*/
 	public long WorkID = 0;
-	/**
+	/** 
 	 节点表单ID
 	*/
 	public final String getNodeFrmID() throws Exception {
 
 		if (this.getHisFlow().getFlowDevModel() != FlowDevModel.JiJian && this.getHisFormType() == NodeFormType.FoolForm || this.getHisFormType() == NodeFormType.ChapterFrm || this.getHisFormType() == NodeFormType.FoolTruck || this.getHisFormType() == NodeFormType.Develop)
 		{
-			return "ND" + this.getNodeID();
+			return "ND" + this.getNodeID(); //@hongyan.
 		}
 
 
@@ -1613,7 +1592,7 @@ public class Node extends Entity
 			return "ND" + this.getNodeID();
 		}
 
-		//与指定的节点相同 =  Pri
+		//与指定的节点相同 =  Pri 
 		if (str.equals("Pri") == true && (this.getHisFormType() == NodeFormType.FoolForm || this.getHisFormType() == NodeFormType.Develop))
 		{
 			if (this.WorkID == 0)
@@ -1648,14 +1627,6 @@ public class Node extends Entity
 		SetValByKey(NodeAttr.NodeFrmID, value);
 	}
 
-	public final String getNodeFrmIDT()  {
-		return this.GetValStrByKey(NodeAttr.NodeFrmIDT);
-	}
-	public final void setNodeFrmIDT(String value) throws Exception
-	{
-		SetValByKey(NodeAttr.NodeFrmIDT, value);
-	}
-
 	public final String getFlowName()  {
 		return this.GetValStrByKey(NodeAttr.FlowName);
 	}
@@ -1663,7 +1634,7 @@ public class Node extends Entity
 	{
 		SetValByKey(NodeAttr.FlowName, value);
 	}
-	/**
+	/** 
 	 打印方式
 	*/
 	public final boolean getHisPrintDocEnable()  {
@@ -1674,7 +1645,7 @@ public class Node extends Entity
 	}
 
 
-	/**
+	/** 
 	 PDF打印规则
 	*/
 	public final int getHisPrintPDFModle()  {
@@ -1683,7 +1654,7 @@ public class Node extends Entity
 	public final void setHisPrintPDFModle(int value){
 		this.SetValByKey(BtnAttr.PrintPDFModle, (int)value);
 	}
-	/**
+	/** 
 	 打印水印设置规则
 	*/
 	public final String getShuiYinModle()  {
@@ -1692,7 +1663,7 @@ public class Node extends Entity
 	public final void setShuiYinModle(String value){
 		this.SetValByKey(BtnAttr.ShuiYinModle, value);
 	}
-	/**
+	/** 
 	 批处理规则
 	*/
 	public final BatchRole getHisBatchRole() {
@@ -1701,7 +1672,7 @@ public class Node extends Entity
 	public final void setHisBatchRole(BatchRole value){
 		this.SetValByKey(NodeAttr.BatchRole, value.getValue());
 	}
-	/**
+	/** 
 	 批量处理规则
 	 @显示的字段.
 	*/
@@ -1711,7 +1682,7 @@ public class Node extends Entity
 	public final void setBatchParas(String value)  {
 		this.SetPara("BatchFields", value);
 	}
-	/**
+	/** 
 	 批量审核数量
 	*/
 	public final int getBatchListCount() {
@@ -1729,7 +1700,7 @@ public class Node extends Entity
 		SetValByKey(NodeAttr.PTable, value);
 	}
 
-	/**
+	/** 
 	 Doc
 	*/
 	public final String getDoc()  {
@@ -1745,14 +1716,14 @@ public class Node extends Entity
 	public final void setGroupStaNDs(String value){
 		this.SetValByKey(NodeAttr.GroupStaNDs, value);
 	}
-	/**
+	/** 
 	 到达的节点数量.
 	*/
 	public final int getHisToNDNum()  {
 		String[] strs = this.getHisToNDs().split("[@]", -1);
 		return strs.length - 1;
 	}
-	/**
+	/** 
 	 到达的节点
 	*/
 	public final String getHisToNDs()  {
@@ -1761,7 +1732,7 @@ public class Node extends Entity
 	public final void setHisToNDs(String value){
 		this.SetValByKey(NodeAttr.HisToNDs, value);
 	}
-	/**
+	/** 
 	 部门Strs
 	*/
 	public final String getHisDeptStrs()  {
@@ -1776,7 +1747,7 @@ public class Node extends Entity
 	public final void setHisStas(String value){
 		this.SetValByKey(NodeAttr.HisStas, value);
 	}
-	/**
+	/** 
 	 单据IDs
 	*/
 	public final String getHisBillIDs()  {
@@ -1796,7 +1767,7 @@ public class Node extends Entity
 	public final void setReturnField(String value){
 		this.SetValByKey(BtnAttr.ReturnField, value);
 	}
-	/**
+	/** 
 	 单节点退回规则
 	*/
 	public final int getReturnOneNodeRole()  {
@@ -1811,9 +1782,9 @@ public class Node extends Entity
 
 
 		///#region 公共方法
-	/**
+	/** 
 	 得到一个工作data实体
-
+	 
 	 @param workId 工作ID
 	 @return 如果没有就返回null
 	*/
@@ -1835,7 +1806,7 @@ public class Node extends Entity
 
 
 		///#region 节点的工作类型
-	/**
+	/** 
 	 转向处理
 	*/
 	public final TurnToDeal getHisTurnToDeal() {
@@ -1844,7 +1815,7 @@ public class Node extends Entity
 	public final void setHisTurnToDeal(TurnToDeal value){
 		this.SetValByKey(NodeAttr.TurnToDeal, value.getValue());
 	}
-	/**
+	/** 
 	 访问规则
 	*/
 	public final DeliveryWay getHisDeliveryWay() {
@@ -1853,16 +1824,14 @@ public class Node extends Entity
 	public final void setHisDeliveryWay(DeliveryWay value){
 		this.SetValByKey(NodeAttr.DeliveryWay, value.getValue());
 	}
-	/**
+	/** 
 	 访问规则Text
 	*/
 	public final String getHisDeliveryWayText() throws Exception {
-		//没有枚举DeliveryWay
-		//SysEnum se = new SysEnum("DeliveryWay", this.getHisDeliveryWay().getValue());
-		//return se.getLab();
-		return "";
+		SysEnum se = new SysEnum("DeliveryWay", this.getHisDeliveryWay().getValue());
+		return se.getLab();
 	}
-	/**
+	/** 
 	 考核规则
 	*/
 	public final CHWay getHisCHWay() {
@@ -1871,7 +1840,7 @@ public class Node extends Entity
 	public final void setHisCHWay(CHWay value){
 		this.SetValByKey(NodeAttr.CHWay, value.getValue());
 	}
-	/**
+	/** 
 	 抄送规则
 	*/
 	public final CCRoleEnum getHisCCRole() {
@@ -1884,13 +1853,13 @@ public class Node extends Entity
 		SysEnum se = new SysEnum(NodeAttr.CCRole, this.getHisCCRole().getValue());
 		return se.getLab();
 	}
-	/**
+	/** 
 	 删除流程规则
 	*/
 	public final DelWorkFlowRole getHisDelWorkFlowRole() {
 		return DelWorkFlowRole.forValue(this.GetValIntByKey(BtnAttr.DelEnable));
 	}
-	/**
+	/** 
 	 未找到处理人时是否跳转.
 	*/
 	public final boolean getHisWhenNoWorker()  {
@@ -1899,7 +1868,7 @@ public class Node extends Entity
 	public final void setHisWhenNoWorker(boolean value){
 		this.SetValByKey(NodeAttr.WhenNoWorker, value);
 	}
-	/**
+	/** 
 	 撤销规则
 	*/
 	public final CancelRole getHisCancelRole() {
@@ -1908,7 +1877,7 @@ public class Node extends Entity
 	public final void setHisCancelRole(CancelRole value){
 		this.SetValByKey(NodeAttr.CancelRole, value.getValue());
 	}
-	/**
+	/** 
 	 对方已读不能撤销
 	*/
 	public final boolean getCancelDisWhenRead()  {
@@ -1917,7 +1886,7 @@ public class Node extends Entity
 	public final void setCancelDisWhenRead(boolean value){
 		this.SetValByKey(NodeAttr.CancelDisWhenRead, value);
 	}
-	/**
+	/** 
 	 数据写入规则
 	*/
 	public final CCWriteTo getCCWriteTo() {
@@ -1926,7 +1895,7 @@ public class Node extends Entity
 	public final void setCCWriteTo(CCWriteTo value){
 		this.SetValByKey(NodeAttr.CCWriteTo, value.getValue());
 	}
-	/**
+	/** 
 	 Int type
 	*/
 	public final NodeWorkType getHisNodeWorkType() {
@@ -1974,7 +1943,7 @@ public class Node extends Entity
 
 
 		///#region 推算属性 (对于节点位置的判断)
-	/**
+	/** 
 	 类型
 	*/
 	public final NodePosType getHisNodePosType()  {
@@ -1992,7 +1961,7 @@ public class Node extends Entity
 
 		this.SetValByKey(NodeAttr.NodePosType, value.getValue());
 	}
-	/**
+	/** 
 	 是不是结束节点
 	*/
 	public final boolean getItIsEndNode() throws Exception {
@@ -2010,7 +1979,7 @@ public class Node extends Entity
 			return false;
 		}
 	}
-	/**
+	/** 
 	 异表单子线程WorkID生成规则
 	*/
 	public final int getUSSWorkIDRole()  {
@@ -2019,13 +1988,13 @@ public class Node extends Entity
 	public final void setUSSWorkIDRole(int value){
 		this.SetValByKey(NodeAttr.USSWorkIDRole, value);
 	}
-	/**
+	/** 
 	 是否可以在退回后原路返回？
 	*/
 	public final boolean getItIsBackTracking()  {
 		return this.GetValBooleanByKey(NodeAttr.IsBackTracking);
 	}
-	/**
+	/** 
 	 原路返回后是否自动计算接收人
 	*/
 	public final boolean getItIsBackResetAccepter()  {
@@ -2034,7 +2003,7 @@ public class Node extends Entity
 	public final boolean getItIsSendDraftSubFlow()  {
 		return this.GetValBooleanByKey(NodeAttr.IsSendDraftSubFlow);
 	}
-	/**
+	/** 
 	 是否杀掉全部的子线程
 	*/
 	public final boolean getThreadIsCanDel()  {
@@ -2044,7 +2013,7 @@ public class Node extends Entity
 	public final boolean getThreadIsCanAdd()  {
 		return this.GetValBooleanByKey(BtnAttr.ThreadIsCanAdd);
 	}
-	/**
+	/** 
 	 是否启用自动记忆功能
 	*/
 	public final boolean getItIsRememberMe() {
@@ -2057,7 +2026,7 @@ public class Node extends Entity
 	public final void setMark(String value){
 		this.SetValByKey(NodeAttr.Mark, value);
 	}
-	/**
+	/** 
 	 是否打开即审批
 	*/
 	public final boolean getItIsOpenOver()  {
@@ -2066,13 +2035,13 @@ public class Node extends Entity
 	public final void setItIsOpenOver(boolean value){
 		this.SetValByKey(NodeAttr.IsOpenOver, value);
 	}
-	/**
+	/** 
 	 是否可以删除
 	*/
 	public final boolean getItIsCanDelFlow()  {
 		return this.GetValBooleanByKey(NodeAttr.IsCanDelFlow);
 	}
-	/**
+	/** 
 	 普通工作节点处理模式
 	*/
 	public final TodolistModel getTodolistModel() throws Exception {
@@ -2086,7 +2055,7 @@ public class Node extends Entity
 	public final void setTodolistModel(TodolistModel value){
 		this.SetValByKey(NodeAttr.TodolistModel, value.getValue());
 	}
-	/**
+	/** 
 	 组长确认规则
 	*/
 	public final TeamLeaderConfirmRole getTeamLeaderConfirmRole() {
@@ -2095,7 +2064,7 @@ public class Node extends Entity
 	public final void setTeamLeaderConfirmRole(TeamLeaderConfirmRole value){
 		this.SetValByKey(NodeAttr.TeamLeaderConfirmRole, value.getValue());
 	}
-	/**
+	/** 
 	 组长确认规则内容.
 	*/
 	public final String getTeamLeaderConfirmDoc()  {
@@ -2110,7 +2079,7 @@ public class Node extends Entity
 	public final void setHuiQianLeaderRole(HuiQianLeaderRole value){
 		this.SetValByKey(BtnAttr.HuiQianLeaderRole, value.getValue());
 	}
-	/**
+	/** 
 	 阻塞模式
 	*/
 	public final BlockModel getBlockModel() {
@@ -2119,7 +2088,7 @@ public class Node extends Entity
 	public final void setBlockModel(BlockModel value){
 		this.SetValByKey(NodeAttr.BlockModel, value.getValue());
 	}
-	/**
+	/** 
 	 阻塞的表达式
 	*/
 	public final String getBlockExp() throws Exception {
@@ -2142,7 +2111,7 @@ public class Node extends Entity
 	public final void setBlockExp(String value){
 		this.SetValByKey(NodeAttr.BlockExp, value);
 	}
-	/**
+	/** 
 	 被阻塞时提示信息
 	*/
 	public final String getBlockAlert()  {
@@ -2151,7 +2120,7 @@ public class Node extends Entity
 	public final void setBlockAlert(String value){
 		this.SetValByKey(NodeAttr.BlockAlert, value);
 	}
-	/**
+	/** 
 	 子线程删除规则
 	*/
 	public final ThreadKillRole getThreadKillRole() {
@@ -2168,7 +2137,7 @@ public class Node extends Entity
 		}
 		return val;
 	}
-	/**
+	/** 
 	 是否允许分配工作
 	*/
 	public final boolean getItIsTask() {
@@ -2177,7 +2146,7 @@ public class Node extends Entity
 	public final void setItIsTask(boolean value)  {
 		this.SetPara(NodeAttr.IsTask, value);
 	}
-	/**
+	/** 
 	 是否可以移交
 	*/
 	public final boolean getItIsHandOver() throws Exception {
@@ -2191,7 +2160,7 @@ public class Node extends Entity
 	public final void setItIsHandOver(boolean value){
 		this.SetValByKey(NodeAttr.IsHandOver, value);
 	}
-	/**
+	/** 
 	 是否可以退回？
 	*/
 	public final boolean getItIsCanReturn() throws Exception {
@@ -2201,7 +2170,7 @@ public class Node extends Entity
 		}
 		return true;
 	}
-	/**
+	/** 
 	 已读回执
 	*/
 	public final ReadReceipts getReadReceipts() {
@@ -2210,7 +2179,7 @@ public class Node extends Entity
 	public final void setReadReceipts(ReadReceipts value){
 		this.SetValByKey(NodeAttr.ReadReceipts, value.getValue());
 	}
-	/**
+	/** 
 	 退回规则
 	*/
 	public final ReturnRole getHisReturnRole() {
@@ -2219,7 +2188,7 @@ public class Node extends Entity
 	public final void setHisReturnRole(ReturnRole value){
 		this.SetValByKey(NodeAttr.ReturnRole, value.getValue());
 	}
-	/**
+	/** 
 	 是不是中间节点
 	*/
 	public final boolean getItIsMiddleNode() throws Exception {
@@ -2232,7 +2201,7 @@ public class Node extends Entity
 			return false;
 		}
 	}
-	/**
+	/** 
 	 是否是工作质量考核点
 	*/
 	public final boolean getItIsEval()  {
@@ -2263,7 +2232,7 @@ public class Node extends Entity
 				return false;
 		}
 	}
-	/**
+	/** 
 	 是否是分流
 	*/
 	public final boolean getItIsFL()  {
@@ -2277,7 +2246,7 @@ public class Node extends Entity
 				return false;
 		}
 	}
-	/**
+	/** 
 	 是否分流合流
 	*/
 	public final boolean getItIsFLHL() throws Exception {
@@ -2292,15 +2261,15 @@ public class Node extends Entity
 				return false;
 		}
 	}
-	/**
-	 按照角色智能获取人员模式
+	/** 
+	 按照角色智能获取人员模式 
 	 0=集合模式,1=切片-严谨模式. 2=切片-宽泛模式
 	*/
 	public final int getDeliveryStationReqEmpsWay() throws Exception {
 		int val = this.GetParaInt("StationReqEmpsWay", 0);
 		return val;
 	}
-	/**
+	/** 
 	 接受人sql
 	*/
 	public final String getDeliveryParas() throws Exception {
@@ -2316,23 +2285,23 @@ public class Node extends Entity
 	public final void setDeliveryParas(String value){
 		this.SetValByKey(NodeAttr.DeliveryParas, value);
 	}
-	/**
+	/** 
 	 接受人员集合里,是否排除当前操作员?
 	*/
 	public final boolean getItIsExpSender() {
-		return this.GetParaBoolen(NodeAttr.IsExpSender);
+		return this.GetParaBoolen(NodeAttr.IsExpSender, true);
 	}
 	public final void setItIsExpSender(boolean value)  {
 		this.SetPara(NodeAttr.IsExpSender, value);
 	}
-	/**
+	/** 
 	 是不是PC工作节点
 	*/
 	public final boolean getItIsPCNode()
 	{
 		return false;
 	}
-	/**
+	/** 
 	 工作性质
 	*/
 	public final String getNodeWorkTypeText() {
@@ -2351,9 +2320,9 @@ public class Node extends Entity
 
 
 		///#region 公共方法 (用户执行动作之后,所要做的工作)
-	/**
-	 用户执行动作之后,所要做的工作
-
+	/** 
+	 用户执行动作之后,所要做的工作		 
+	 
 	 @return 返回消息,运行的消息
 	*/
 	public final String AfterDoTask()
@@ -2365,16 +2334,16 @@ public class Node extends Entity
 
 
 		///#region 构造函数
-	/**
+	/** 
 	 节点
 	*/
 	public Node()
 	{
 	}
-	/**
+	/** 
 	 节点
-
-	 @param _oid 节点ID
+	 
+	 @param _oid 节点ID	
 	*/
 	public Node(int _oid) throws Exception {
 		this.setNodeID(_oid);
@@ -2401,14 +2370,14 @@ public class Node extends Entity
 		//    //    throw new Exception("Node Retrieve 错误没有ID=" + _oid);
 		//}
 	}
-	/**
-
-
+	/** 
+	 
+	 
 	 @param ndName 表单ID,或者是Mark标记.
 	 @exception Exception
 	*/
 	public Node(String ndName) throws Exception {
-		if (ndName.indexOf("ND") == 0  || DataType.IsNumStr(ndName) == true)
+		if (ndName.indexOf("ND") == 0)
 		{
 			ndName = ndName.replace("ND", "");
 			this.setNodeID(Integer.parseInt(ndName));
@@ -2432,7 +2401,7 @@ public class Node extends Entity
 	public final String getEnsName() {
 		return "ND" + this.getNodeID() + "s";
 	}
-	/**
+	/** 
 	 节点意见名称，如果为空则取节点名称.
 	*/
 	public final String getFWCNodeName() throws Exception {
@@ -2443,7 +2412,7 @@ public class Node extends Entity
 		}
 		return str;
 	}
-	/**
+	/** 
 	 审核组件里面的工作人员先后顺序排列模式
 	 0= 按照审批时间.
 	 1= 按照接受人员列表(官职大小)
@@ -2465,7 +2434,7 @@ public class Node extends Entity
 		return this.GetValBooleanByKey(NodeAttr.IsResetAccepter);
 	}
 
-	/**
+	/** 
 	 重写基类方法
 	*/
 	@Override
@@ -2495,7 +2464,6 @@ public class Node extends Entity
 
 		map.AddTBInt(NodeAttr.NodeWorkType, 0, "节点类型", false, false);
 		// map.AddTBInt(NodeAttr.SubThreadType, 0, "子线程ID", false, false);
-		map.AddTBInt(NodeAttr.SubThreadType, 0, "SubThreadType", false, false);
 
 		map.AddTBString(NodeAttr.FK_Flow, null, "FK_Flow", false, false, 0, 3, 10);
 		map.AddTBInt(NodeAttr.IsGuestNode, 0, "是否是客户执行节点", false, false);
@@ -2572,7 +2540,6 @@ public class Node extends Entity
 
 		map.AddTBInt(NodeAttr.ReturnOneNodeRole, 0, "单节点退回规则", true, true);
 		map.AddTBString(BtnAttr.ReturnField, null, "退回信息填写字段", true, false, 0, 50, 10, true);
-		map.AddTBString("TeamReturner", null, "协作退回人", false, false, 0, 200, 10);
 
 		map.AddTBInt(NodeAttr.DeliveryWay, 0, "访问规则", true, true);
 
@@ -2582,7 +2549,6 @@ public class Node extends Entity
 		map.AddTBInt(NodeAttr.WhenNoWorker, 0, "未找到处理人时", true, true);
 		map.AddTBString(NodeAttr.DeliveryParas, null, "访问规则设置", true, false, 0, 300, 10);
 		map.AddTBString(NodeAttr.NodeFrmID, null, "节点表单ID", true, false, 0, 50, 10);
-		map.AddTBString(NodeAttr.NodeFrmIDT, null, "节点表单名", true, false, 0, 50, 10);
 
 		map.AddTBInt(NodeAttr.CCRole, 0, "抄送规则", true, true);
 		map.AddTBInt(NodeAttr.CCWriteTo, 0, "抄送数据写入规则", true, true);
@@ -2595,7 +2561,6 @@ public class Node extends Entity
 		map.AddTBInt(NodeAttr.ThreadKillRole, 0, "子线程删除方式", true, true);
 
 		map.AddTBInt(NodeAttr.TodolistModel, 0, "多人处理规则", true, true);
-		map.AddTBInt("SubmitSFEnable", 0, "是否启用提交身份?", true, true);
 
 		//add.
 		map.AddTBInt(BtnAttr.HuiQianRole, 0, "会签模式", true, true);
@@ -2630,7 +2595,6 @@ public class Node extends Entity
 		map.AddTBInt(NodeAttr.AutoJumpRole0, 0, "处理人就是提交人0", false, false);
 		map.AddTBInt(NodeAttr.AutoJumpRole1, 0, "处理人已经出现过1", false, false);
 		map.AddTBInt(NodeAttr.AutoJumpRole2, 0, "处理人与上一步相同2", false, false);
-		map.AddTBInt(NodeAttr.AutoJumpRole3, 0, "未来节点处理人已经出现过", false, false);
 
 		map.AddTBString(NodeAttr.AutoJumpExp, null, "表达式", true, false, 0, 200, 10, true);
 		//@0=上一个节点发送时@1=当前节点工作打开时.
@@ -2642,9 +2606,6 @@ public class Node extends Entity
 
 		//map.AddTBInt(NodeAttr.BatchListCount, 12, "批处理数量", true, true);
 		//map.AddTBString(NodeAttr.BatchParas, null, "参数", true, false, 0, 500, 10);
-
-		//是否等待嵌入式表单消息
-		map.AddTBInt(NodeAttr.WaitIframeMsg, 0, "是否等待嵌入式表单消息", false, false);
 
 		map.AddTBInt(NodeAttr.PrintDocEnable, 0, "打印方式", true, true);
 		//打印PDF的处理
@@ -2660,7 +2621,6 @@ public class Node extends Entity
 		//表单相关.
 		map.AddTBInt(NodeAttr.FormType, 1, "表单类型", false, false);
 		map.AddTBString(NodeAttr.FormUrl, "http://", "表单URL", true, false, 0, 300, 10);
-		map.AddTBString(NodeAttr.FormUrlMobile, "http://", "表单URL(移动端)", true, false, 0, 300, 10);
 		map.AddTBInt(NodeAttr.TurnToDeal, 0, "转向处理", false, false);
 		map.AddTBString(NodeAttr.TurnToDealDoc, null, "发送后提示信息", true, false, 0, 200, 10, true);
 		map.AddTBInt(NodeAttr.NodePosType, 0, "位置", false, false);
@@ -2696,11 +2656,9 @@ public class Node extends Entity
 		//map.AddTBString(NodeAttr.AutoRunParas, null, "自动运行参数", true, false, 0, 100, 10);
 		map.AddTBString(NodeAttr.SelfParas, null, "自定义参数(如果太小可以手动扩大)", true, false, 0, 1000, 10);
 
-		map.AddDDLSysEnum(BtnAttr.OfficeBtnEnable, 0, "文件状态", true, true, BtnAttr.OfficeBtnEnable,
-				"@0=不可用@1=可编辑@2=不可编辑", false);
+
 			///#region 与参数有关系的属性。
-		//连续多级主管模式，去掉最后一个接受人
-		map.AddTBInt(NodeAttr.CutEnderEmp, 0, "去掉最后一个接受人", false, false);
+
 
 			///#region 子流程相关的参数
 		map.AddTBFloat(FrmSubFlowAttr.SF_H, 300, "高度", true, false);
@@ -2727,10 +2685,10 @@ public class Node extends Entity
 
 		///#endregion
 
-	/**
+	/** 
 	 删除前的逻辑处理.
-
-	 @return
+	 
+	 @return 
 	*/
 	@Override
 	protected boolean beforeDelete() throws Exception {
@@ -2756,7 +2714,7 @@ public class Node extends Entity
 		//        }
 		//    }
 		//}
-		// 判断是否可以被删除.
+		// 判断是否可以被删除. 
 		num = DBAccess.RunSQLReturnValInt("SELECT COUNT(*) FROM WF_GenerWorkerlist WHERE FK_Node=" + this.getNodeID() + " AND IsPass=0 ");
 		if (num != 0)
 		{
@@ -2804,7 +2762,7 @@ public class Node extends Entity
 		return super.beforeDelete();
 	}
 
-	/**
+	/** 
 	 修复map
 	*/
 	public final String RepareMap(Flow fl) throws Exception {
@@ -2982,23 +2940,6 @@ public class Node extends Entity
 			attr.setIdx(-1);
 			attr.Insert();
 		}
-		if(attrs.contains(MapAttrAttr.KeyOfEn, GERptAttr.AtPara, MapAttrAttr.FK_MapData, md.getNo()) == false){
-			attr = new bp.sys.MapAttr();
-			attr.SetValByKey(MapAttrAttr.FK_MapData, md.getNo());
-			attr.setEditType(EditType.UnDel);
-			attr.setKeyOfEn(GERptAttr.AtPara);
-			attr.setName("参数");
-			attr.setMyDataType(DataType.AppString);
-			attr.setUIContralType(UIContralType.TB);
-			attr.setLGType(FieldTypeS.Normal);
-			attr.setUIVisible(false);
-			attr.setUIIsEnable(false);
-			attr.setUIIsLine(false);
-			attr.setMinLen(0);
-			attr.setMaxLen(4000);
-			attr.setIdx(-100);
-			attr.Insert();
-		}
 
 		if (this.getNodePosType() == NodePosType.Start)
 		{
@@ -3043,7 +2984,7 @@ public class Node extends Entity
 
 		return msg;
 	}
-	/**
+	/** 
 	 建立map
 	*/
 	public final void CreateMap() throws Exception {
@@ -3202,22 +3143,6 @@ public class Node extends Entity
 		attr.setLGType(FieldTypeS.Normal);
 		attr.SetValByKey(MapAttrAttr.MinLen, 0);
 		attr.SetValByKey(MapAttrAttr.MaxLen, 50);
-		attr.Insert();
-
-		attr = new bp.sys.MapAttr();
-		attr.SetValByKey(MapAttrAttr.FK_MapData, md.getNo());
-		attr.setEditType(EditType.UnDel);
-		attr.setKeyOfEn(GERptAttr.AtPara);
-		attr.setName("参数");
-		attr.setMyDataType(DataType.AppString);
-		attr.setUIContralType(UIContralType.TB);
-		attr.setLGType(FieldTypeS.Normal);
-		attr.setUIVisible(false);
-		attr.setUIIsEnable(false);
-		attr.setUIIsLine(false);
-		attr.setMinLen(0);
-		attr.setMaxLen(4000);
-		attr.setIdx(-100);
 		attr.Insert();
 
 		if (this.getNodePosType() == NodePosType.Start)

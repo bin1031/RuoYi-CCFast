@@ -3,8 +3,6 @@ package bp.sys;
 import bp.da.*;
 import bp.en.*;
 import bp.en.Map;
-import com.aspose.slides.exceptions.NotImplementedException;
-
 import java.util.*;
 
 /** 
@@ -13,7 +11,33 @@ import java.util.*;
 public class GEEntity extends Entity
 {
 
-	/**
+		///#region 构造函数
+	/** 
+	 设置或者获取主键值.
+	*/
+	public final long getOID()  {
+		return this.GetValInt64ByKey("OID");
+	}
+	public final void setOID(long value){
+		this.SetValByKey("OID", value);
+	}
+	/** 
+	 主键值
+	*/
+	@Override
+	public String getPK()
+	{
+		return "OID";
+	}
+	/** 
+	  主键字段
+	*/
+	@Override
+	public String getPKField()
+	{
+		return "OID";
+	}
+	/** 
 	 转化为类.
 	 
 	 @return 
@@ -41,11 +65,11 @@ public class GEEntity extends Entity
 	/** 
 	 通用OID实体
 	 
-	 @param frmID 节点ID
+	 @param fk_mapdata 节点ID
 	*/
-	public GEEntity(String frmID)
+	public GEEntity(String fk_mapdata)
 	{
-		this.FrmID =frmID;
+		this.FrmID =fk_mapdata;
 		this.set_enMap(null);
 	}
 	/** 
@@ -110,12 +134,12 @@ public class GEEntity extends Entity
 	*/
 	public final void CopyFromFrm(GEEntity en) throws Exception {
 		//先求出来旧的OID.
-		Object oldOID = this.getPKVal();
+		long oldOID = this.getOID();
 
 		//复制主表数据.
 		this.Copy(en);
 		this.Save();
-		this.SetValByKey(this.getPK(),  oldOID);
+		this.setOID(oldOID);
 
 		//复制从表数据.
 		MapDtls dtls = new MapDtls(this.FrmID);
@@ -133,7 +157,7 @@ public class GEEntity extends Entity
 		for (MapDtl dtl : dtls.ToJavaList())
 		{
 			//删除旧的数据.
-			DBAccess.RunSQL("DELETE FROM " + dtl.getPTable() + " WHERE RefPK='" + this.getPKVal() + "'");
+			DBAccess.RunSQL("DELETE FROM " + dtl.getPTable() + " WHERE RefPK='" + this.getOID() + "'");
 
 			//求对应的Idx的，从表配置.
 			MapDtl dtlFrom = dtlsFrom.get(i) instanceof MapDtl ? (MapDtl)dtlsFrom.get(i) : null;
@@ -147,7 +171,7 @@ public class GEEntity extends Entity
 			for (GEDtl enDtlFrom : ensDtlFrom.ToJavaList())
 			{
 				dtlEnBlank.Copy(enDtlFrom);
-				dtlEnBlank.setRefPK(String.valueOf(this.getPKVal()));
+				dtlEnBlank.setRefPK(String.valueOf(this.getOID()));
 				dtlEnBlank.SaveAsNew();
 			}
 			i++;
@@ -159,7 +183,7 @@ public class GEEntity extends Entity
 		for (FrmAttachment ath : aths.ToJavaList())
 		{
 			//删除数据,防止copy重复
-			DBAccess.RunSQL("DELETE FROM Sys_FrmAttachmentDB WHERE frmID='" + this.FrmID + "' AND RefPKVal='" + this.getPKVal() + "'");
+			DBAccess.RunSQL("DELETE FROM Sys_FrmAttachmentDB WHERE FK_MapData='" + this.FrmID + "' AND RefPKVal='" + this.getOID() + "'");
 
 			for (FrmAttachment athFrom : athsFrom.ToJavaList())
 			{
@@ -169,13 +193,13 @@ public class GEEntity extends Entity
 				}
 
 				FrmAttachmentDBs athDBsFrom = new FrmAttachmentDBs();
-				athDBsFrom.Retrieve(FrmAttachmentDBAttr.FK_FrmAttachment, athFrom.getMyPK(), FrmAttachmentDBAttr.RefPKVal, String.valueOf(en.getPKVal()));
+				athDBsFrom.Retrieve(FrmAttachmentDBAttr.FK_FrmAttachment, athFrom.getMyPK(), FrmAttachmentDBAttr.RefPKVal, String.valueOf(en.getOID()));
 				for (FrmAttachmentDB athDBFrom : athDBsFrom.ToJavaList())
 				{
 					athDBFrom.setMyPK(DBAccess.GenerGUID());
 					athDBFrom.setFrmID(this.FrmID);
 					athDBFrom.setFKFrmAttachment(ath.getMyPK());
-					athDBFrom.setRefPKVal(String.valueOf(this.getPKVal()));
+					athDBFrom.setRefPKVal(String.valueOf(this.getOID()));
 					athDBFrom.Insert();
 				}
 
@@ -189,8 +213,8 @@ public class GEEntity extends Entity
 	*/
 	public final void CopyToOID(long oid) throws Exception {
 		//实例化历史数据表单entity.
-		Object oidOID = this.getPKVal();
-		this.SetValByKey(this.getPK(),  oid);
+		long oidOID = this.getOID();
+		this.setOID(oid);
 		this.Save();
 
 		//复制从表数据.
@@ -198,7 +222,7 @@ public class GEEntity extends Entity
 		for (MapDtl dtl : dtls.ToJavaList())
 		{
 			//删除旧的数据.
-			DBAccess.RunSQL("DELETE FROM " + dtl.getPTable() + " WHERE RefPK='" + this.getPKVal() + "'");
+			DBAccess.RunSQL("DELETE FROM " + dtl.getPTable() + " WHERE RefPK='" + this.getOID() + "'");
 
 			GEDtls ensDtl = new GEDtls(dtl.getNo());
 
@@ -208,7 +232,7 @@ public class GEEntity extends Entity
 
 			for (GEDtl enDtl : ensDtl.ToJavaList())
 			{
-				enDtl.setRefPK(String.valueOf(this.getPKVal()));
+				enDtl.setRefPK(String.valueOf(this.getOID()));
 				enDtl.InsertAsNew();
 			}
 		}
@@ -218,7 +242,7 @@ public class GEEntity extends Entity
 		for (FrmAttachment ath : aths.ToJavaList())
 		{
 			//删除可能存在的新oid数据。
-			DBAccess.RunSQL("DELETE FROM Sys_FrmAttachmentDB WHERE frmID='" + this.FrmID + "' AND RefPKVal='" + this.getPKVal() + "'");
+			DBAccess.RunSQL("DELETE FROM Sys_FrmAttachmentDB WHERE FK_MapData='" + this.FrmID + "' AND RefPKVal='" + this.getOID() + "'");
 
 			//找出旧数据.
 			FrmAttachmentDBs athDBs = new FrmAttachmentDBs(this.FrmID, String.valueOf(oidOID));
@@ -228,12 +252,12 @@ public class GEEntity extends Entity
 				athDB_N.Copy(athDB);
 
 				athDB_N.setFrmID(this.FrmID);
-				athDB_N.setRefPKVal(String.valueOf(this.getPKVal()));
+				athDB_N.setRefPKVal(String.valueOf(this.getOID()));
 
 				if (athDB_N.getHisAttachmentUploadType() == AttachmentUploadType.Single)
 				{
 					/*如果是单附件.*/
-					athDB_N.setMyPK(athDB_N.getFKFrmAttachment() + "_" + this.getPKVal());
+					athDB_N.setMyPK(athDB_N.getFKFrmAttachment() + "_" + this.getOID());
 					if (athDB_N.getIsExits() == true)
 					{
 						continue; //说明上一个节点或者子线程已经copy过了, 但是还有子线程向合流点传递数据的可能，所以不能用break.
@@ -272,21 +296,8 @@ public class GEEntity extends Entity
 	public final void SaveAsNew() throws Exception {
 		try
 		{
-			String oidOID = this.getPKVal().toString();
-			this.SetValByKey(this.getPK(),DBAccess.GenerOIDByKey32(this.getSerialKey()));
+			this.setOID(DBAccess.GenerOIDByKey32(this.getSerialKey()));
 			this.RunSQL(SqlBuilder.Insert(this));
-
-			String ptable = this.getEnMap().getPhysicsTable();
-
-			//判断有没有DBFile文件.
-			if (DBAccess.IsExitsTableCol(ptable, "DBFile") == true)
-			{
-				//获取旧数据bye.
-				byte[] val = DBAccess.GetByteFromDB(ptable, "OID", String.valueOf(oidOID), "DBFile");
-
-				//保存到新记录里面.
-				DBAccess.SaveBytesToDB(val, ptable, "OID", String.valueOf(this.getPKVal()), "DBFile");
-			}
 		}
 		catch (Exception ex)
 		{
@@ -297,7 +308,7 @@ public class GEEntity extends Entity
 	/** 
 	 按照指定的OID Insert.
 	*/
-	/*public final void InsertAsOID(int oid) throws Exception {
+	public final void InsertAsOID(int oid) throws Exception {
 		this.SetValByKey("OID", oid);
 		try
 		{
@@ -331,22 +342,19 @@ public class GEEntity extends Entity
 			throw ex;
 		}
 	}
-	*//**
+	/** 
 	 按照指定的OID 保存
 	 
 	 @param oid
-	*//*
+	*/
 	public final void SaveAsOID(long oid) throws Exception {
 		this.SetValByKey("OID", oid);
 		if (this.Update() == 0)
 		{
 			this.InsertAsOID(oid);
 		}
-	}*/
-	public void GEEntity(GEEntityOID v)
-	{
-		throw new NotImplementedException();
 	}
+
 		///#endregion
 
 }

@@ -40,7 +40,7 @@ public class FrmNode extends EntityMyPK
 	public final CCFrm getHisFrm() throws Exception {
 		if (this._hisFrm == null)
 		{
-			this._hisFrm = new CCFrm(this.getFrmID());
+			this._hisFrm = new CCFrm(this.getFKFrm());
 			this._hisFrm.HisFrmNode = this;
 		}
 		return this._hisFrm;
@@ -145,10 +145,10 @@ public class FrmNode extends EntityMyPK
 	/** 
 	 表单ID
 	*/
-	public final String getFrmID()  {
+	public final String getFKFrm()  {
 		return this.GetValStringByKey(FrmNodeAttr.FK_Frm);
 	}
-	public final void setFrmID(String value){
+	public final void setFKFrm(String value){
 		this.SetValByKey(FrmNodeAttr.FK_Frm, value);
 	}
 	/** 
@@ -158,7 +158,7 @@ public class FrmNode extends EntityMyPK
 		String str = this.GetValStringByKey(FrmNodeAttr.TempleteFile);
 		if (DataType.IsNullOrEmpty(str))
 		{
-			return this.getFrmID() + ".xls";
+			return this.getFKFrm() + ".xls";
 		}
 		return str;
 	}
@@ -221,7 +221,7 @@ public class FrmNode extends EntityMyPK
 	 启用规则.
 	*/
 	public final String getFrmEnableRoleText() throws Exception {
-		if (this.getFrmEnableRole() == FrmEnableRole.WhenHaveFrmPara && Objects.equals(this.getFrmID(), "ND" + this.getNodeID()))
+		if (this.getFrmEnableRole() == FrmEnableRole.WhenHaveFrmPara && Objects.equals(this.getFKFrm(), "ND" + this.getNodeID()))
 		{
 			return "不启用";
 		}
@@ -348,7 +348,7 @@ public class FrmNode extends EntityMyPK
 	public FrmNode(int fk_node, String fk_frm) throws Exception {
 		//设置属性.
 		this.setNodeID(fk_node);
-		this.setFrmID(fk_frm);
+		this.setFKFrm(fk_frm);
 
 		int i = this.Retrieve(FrmNodeAttr.FK_Node, fk_node, FrmNodeAttr.FK_Frm, fk_frm);
 
@@ -441,7 +441,7 @@ public class FrmNode extends EntityMyPK
 	@Override
 	protected boolean beforeUpdateInsertAction() throws Exception
 	{
-		if (this.getFrmID().length() == 0)
+		if (this.getFKFrm().length() == 0)
 		{
 			throw new RuntimeException("@表单编号为空");
 		}
@@ -457,11 +457,11 @@ public class FrmNode extends EntityMyPK
 		}
 
 
-		this.setMyPK(this.getFrmID() + "_" + this.getNodeID() + "_" + this.getFlowNo());
+		this.setMyPK(this.getFKFrm() + "_" + this.getNodeID() + "_" + this.getFlowNo());
 
 		//获取表单的类型
 		MapData mapData = new MapData();
-		mapData.setNo(this.getFrmID());
+		mapData.setNo(this.getFKFrm());
 		if (mapData.RetrieveFromDBSources() == 1)
 		{
 			this.setHisFrmType(mapData.getHisFrmType());

@@ -21,7 +21,7 @@ import bp.da.DataTable;
 import bp.da.DataType;
 
 public class FormatToJson {
-
+	
 	public final boolean getIsReusable() {
 		return false;
 	}
@@ -29,10 +29,10 @@ public class FormatToJson {
 	/**
 	 * 将JSON解析成DataSet只限标准的JSON数据 例如：Json＝{t1:[{name:'数据name',type:'数据type'}]} 或 Json＝{t1:[{name:
 	 * '数据name',type:'数据type'}],t2:[{id:'数据id',gx:'数据gx',val:'数据val'}]}
-	 *
+	 * 
 	 * param Json Json字符串
 	 * @return DataSet
-	 * @throws Exception
+	 * @throws Exception 
 	 */
 	public static DataSet JsonToDataSet(String json) throws Exception {
 
@@ -78,7 +78,7 @@ public class FormatToJson {
 
 	/**
 	 * Json 字符串 转换为 DataTable数据集合
-	 *
+	 * 
 	 * param json
 	 * @return
 	 */
@@ -110,9 +110,9 @@ public class FormatToJson {
 
 	/**
 	 * List转成json
-	 *
+	 * 
 	 * <typeparam name="T"></typeparam>
-	 *
+	 * 
 	 * param jsonName
 	 * param list
 	 * @return
@@ -131,9 +131,9 @@ public class FormatToJson {
 
 	/**
 	 * List转成json
-	 *
+	 * 
 	 * <typeparam name="T"></typeparam>
-	 *
+	 * 
 	 * param list
 	 * @return
 	 */
@@ -194,7 +194,7 @@ public class FormatToJson {
 
 	/**
 	 * 对象集合转换Json
-	 *
+	 * 
 	 * param array 集合对象
 	 * @return Json字符串
 	 */
@@ -213,7 +213,7 @@ public class FormatToJson {
 
 	/**
 	 * 普通集合转换Json
-	 *
+	 * 
 	 * param array 集合对象
 	 * @return Json字符串
 	 */
@@ -232,7 +232,7 @@ public class FormatToJson {
 
 	/**
 	 * Datatable转换为Json
-	 *
+	 * 
 	 * param table Datatable对象
 	 * @return Json字符串
 	 */
@@ -268,7 +268,7 @@ public class FormatToJson {
 	}
 	/**
 	 * Datatable转换为Json
-	 *
+	 * 
 	 * param table Datatable对象
 	 * @return Json字符串
 	 */
@@ -304,7 +304,7 @@ public class FormatToJson {
 	}
 	/**
 	 * DataTable转成Json
-	 *
+	 * 
 	 * param jsonName
 	 * param dt
 	 * @return
@@ -337,7 +337,7 @@ public class FormatToJson {
 
 	/**
 	 * DataSet转换为Json
-	 *
+	 * 
 	 * param dataSet DataSet对象
 	 * @return Json字符串
 	 */
@@ -393,7 +393,6 @@ public class FormatToJson {
 		case KingBaseR3:
 		case KingBaseR6:
 		case DM:
-		case GBASE8CByOracle:
 			for (int j = 0; j < dataSet.Tables.size(); j++) {
 				DataTable table = dataSet.getTables().get(j);
 				jsonString.append("\"" + table.TableName.toUpperCase() + "\":");
@@ -438,8 +437,6 @@ public class FormatToJson {
 			jsonString.append("}");
 			break;
 		case MySQL:
-		case GBASE8A:
-		case GBASE8CByMySQL:
 			for (int j = 0; j < dataSet.Tables.size(); j++) {
 				DataTable table = dataSet.getTables().get(j);
 				jsonString.append("\"" + table.TableName.toUpperCase() + "\":");
@@ -490,12 +487,12 @@ public class FormatToJson {
 
 		return jsonString.toString();
 	}
-
-	/**
-	 DataSet转换为Json
-
+	
+	/**  
+	 DataSet转换为Json 
+	  
 	 param dataSet DataSet对象
-	 @return Json字符串
+	 @return Json字符串 
 	*/
 	public static String ToJson1(DataSet dataSet) {
 		String jsonString = "{";
@@ -509,7 +506,7 @@ public class FormatToJson {
 
 	/**
 	 * String转换为Json
-	 *
+	 * 
 	 * param value String对象
 	 * @return Json字符串
 	 */
@@ -532,7 +529,7 @@ public class FormatToJson {
 
 	/**
 	 * 过滤特殊字符
-	 *
+	 * 
 	 * param s
 	 * @return
 	 */
@@ -576,7 +573,7 @@ public class FormatToJson {
 
 	/**
 	 * 格式化字符型、日期型、布尔型
-	 *
+	 * 
 	 * param str
 	 * param type
 	 * @return
@@ -628,7 +625,7 @@ public class FormatToJson {
 		}
 		return list;
 	}
-
+	
 	public static Object ParseFromJson(String szJson) throws Exception
 	{
 		com.fasterxml.jackson.databind.ObjectMapper mapper = new com.fasterxml.jackson.databind.ObjectMapper();
@@ -640,8 +637,8 @@ public class FormatToJson {
 
 
 	/**
-	 *测试方法
-	 *
+	 *测试方法 
+	 * 
 	 */
 	//	public static void main(String[] args)
 	//	{
@@ -660,7 +657,7 @@ public class FormatToJson {
 	//		Iterator it = jsonObject.keys();
 	//		while (it.hasNext())
 	//		{
-	//
+	//			
 	//			String key = String.valueOf(it.next());
 	//			System.out.println(key);
 	//			Object value = jsonObject.get(key);
@@ -670,7 +667,7 @@ public class FormatToJson {
 	//						.toList((JSONArray) value);
 	//				for (Map<String, Object> map : jsonObjList)
 	//				{
-	//
+	//					
 	//					for (Map.Entry<String, Object> entry : map.entrySet())
 	//					{
 	//						System.out.println(entry.getKey() + ": " + entry.getValue());

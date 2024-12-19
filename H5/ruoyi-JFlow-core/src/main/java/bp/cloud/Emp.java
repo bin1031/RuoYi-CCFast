@@ -124,7 +124,12 @@ public class Emp extends EntityNoName
 	public final void setPass(String value) throws Exception {
 		DBAccess.RunSQL("UPDATE Port_Emp SET Pass='" + value + "' WHERE No='" + this.getNo() + "'");
 	}
-	/**
+
+		///#endregion
+
+
+		///#region 构造函数
+	/** 
 	 操作员
 	*/
 	public Emp()
@@ -167,7 +172,7 @@ public class Emp extends EntityNoName
 		{
 			uac.Readonly();
 		}
-		uac.IsInsert = false;
+		uac.IsInsert = false; //@hongyan.
 		return uac;
 	}
 	/**
@@ -189,12 +194,12 @@ public class Emp extends EntityNoName
 			///#region 字段
 		/*关于字段属性的增加 */
 		map.AddTBStringPK(EmpAttr.No, null, "手机号/ID", false, false, 1, 500, 90);
-		map.AddTBString(EmpAttr.UserID, null, "登录ID", true, true, 0, 100, 10);
+		map.AddTBString(EmpAttr.UserID, null, "登陆ID", true, true, 0, 100, 10);
 		map.AddTBString(EmpAttr.Name, null, "姓名", true, false, 0, 500, 130);
 		map.AddTBString(EmpAttr.FK_Dept, null, "当前登录的部门", true, false, 0, 500, 130);
 
 		//状态. 0=启用，1=禁用.
-		map.AddTBInt(EmpAttr.EmpSta, 0, "状态(0=启用，1=禁用)", false, false);
+		map.AddTBInt(EmpAttr.EmpSta, 0, "EmpSta", false, false);
 		map.AddTBString(EmpAttr.Leader, null, "部门领导", false, false, 0, 100, 10);
 		map.AddTBString(EmpAttr.Tel, null, "电话", true, false, 0, 20, 130, true);
 		map.AddTBString(EmpAttr.Email, null, "邮箱", true, false, 0, 100, 132, true);

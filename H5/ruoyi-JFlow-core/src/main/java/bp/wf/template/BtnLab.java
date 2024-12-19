@@ -3,12 +3,12 @@ package bp.wf.template;
 import bp.en.*; import bp.en.Map;
 import bp.wf.*;
 
-/**
+/** 
  节点按钮权限
 */
 public class BtnLab extends Entity
 {
-	/**
+	/** 
 	 访问控制
 	*/
 	@Override
@@ -23,14 +23,14 @@ public class BtnLab extends Entity
 
 
 		///#region 基本属性
-	/**
+	/** 
 	 but
 	*/
 	public static String getBtns()
 	{
 		return "Send,Save,Thread,Return,CC,Shift,Del,Rpt,Ath,Track,Opt,EndFlow,SubFlow";
 	}
-	/**
+	/** 
 	 PK
 	*/
 	@Override
@@ -38,7 +38,7 @@ public class BtnLab extends Entity
 	{
 		return NodeAttr.NodeID;
 	}
-	/**
+	/** 
 	 节点ID
 	*/
 	public final int getNodeID()  {
@@ -47,7 +47,7 @@ public class BtnLab extends Entity
 	public final void setNodeID(int value){
 		this.SetValByKey(BtnAttr.NodeID, value);
 	}
-	/**
+	/** 
 	 名称
 	*/
 	public final String getName()  {
@@ -56,7 +56,7 @@ public class BtnLab extends Entity
 	public final void setName(String value){
 		this.SetValByKey(BtnAttr.Name, value);
 	}
-	/**
+	/** 
 	 查询标签
 	*/
 	public final String getSearchLab()  {
@@ -65,7 +65,7 @@ public class BtnLab extends Entity
 	public final void setSearchLab(String value){
 		this.SetValByKey(BtnAttr.SearchLab, value);
 	}
-	/**
+	/** 
 	 查询是否可用
 	*/
 	public final boolean getSearchEnable()  {
@@ -74,7 +74,7 @@ public class BtnLab extends Entity
 	public final void setSearchEnable(boolean value){
 		this.SetValByKey(BtnAttr.SearchEnable, value);
 	}
-	/**
+	/** 
 	 移交
 	*/
 	public final String getShiftLab()  {
@@ -83,7 +83,7 @@ public class BtnLab extends Entity
 	public final void setShiftLab(String value){
 		this.SetValByKey(BtnAttr.ShiftLab, value);
 	}
-	/**
+	/** 
 	 是否启用移交
 	*/
 	public final boolean getShiftEnable()  {
@@ -92,13 +92,13 @@ public class BtnLab extends Entity
 	public final void setShiftEnable(boolean value){
 		this.SetValByKey(BtnAttr.ShiftEnable, value);
 	}
-	/**
+	/** 
 	 选择接受人
 	*/
 	public final String getSelectAccepterLab()  {
 		return this.GetValStringByKey(BtnAttr.SelectAccepterLab);
 	}
-	/**
+	/** 
 	 选择接受人类型
 	*/
 	public final int getSelectAccepterEnable()  {
@@ -107,68 +107,49 @@ public class BtnLab extends Entity
 	public final void setSelectAccepterEnable(int value){
 		this.SetValByKey(BtnAttr.SelectAccepterEnable, value);
 	}
-	/**
+	/** 
 	 保存
 	*/
 	public final String getSaveLab()  {
 		return this.GetValStringByKey(BtnAttr.SaveLab);
 	}
-	/**
+	/** 
 	 是否启用保存
 	*/
 	public final boolean getSaveEnable()  {
 		return this.GetValBooleanByKey(BtnAttr.SaveEnable);
 	}
-	/**
-	 是否启用保存
-	 */
-	public final void setSaveEnable(boolean value){
-		this.SetValByKey(BtnAttr.SaveEnable, value);
-	}
-
-	/**
-	 是否启用回滚
-	 */
-	public final boolean getRollbackEnable()  {
-		return this.GetValBooleanByKey(BtnAttr.RollbackEnable);
-	}
-	/**
-	 是否启用回滚
-	 */
-	public final void setRollbackEnable(boolean value){
-		this.SetValByKey(BtnAttr.RollbackEnable, value);
-	}
-	/**
+	/** 
 	 子线程按钮标签
 	*/
 	public final String getThreadLab()  {
 		return this.GetValStringByKey(BtnAttr.ThreadLab);
 	}
-	/**
+	/** 
 	 子线程按钮是否启用
 	*/
 	public final boolean getThreadEnable()  {
 		return this.GetValBooleanByKey(BtnAttr.ThreadEnable);
 	}
-	/**
+	/** 
 	 是否可以删除（当前分流，分合流节点发送出去的）子线程.
 	*/
 	public final boolean getThreadIsCanDel()  {
 		return this.GetValBooleanByKey(BtnAttr.ThreadIsCanDel);
 	}
-	/**
+	/** 
 	 是否可以移交.
 	*/
 	public final boolean getThreadIsCanShift()  {
 		return this.GetValBooleanByKey(BtnAttr.ThreadIsCanShift);
 	}
-	/**
+	/** 
 	 子流程按钮标签
 	*/
 	public final String getSubFlowLab()  {
 		return this.GetValStringByKey(BtnAttr.SubFlowLab);
 	}
-	/**
+	/** 
 	 跳转标签
 	*/
 	public final String getJumpWayLab()  {
@@ -177,55 +158,55 @@ public class BtnLab extends Entity
 	public final JumpWay getJumpWayEnum() {
 		return JumpWay.forValue(this.GetValIntByKey(NodeAttr.JumpWay));
 	}
-	/**
+	/** 
 	 是否启用跳转
 	*/
 	public final boolean getJumpWayEnable()  {
 		return this.GetValBooleanByKey(NodeAttr.JumpWay);
 	}
-	/**
+	/** 
 	 退回标签
 	*/
 	public final String getReturnLab()  {
 		return this.GetValStringByKey(BtnAttr.ReturnLab);
 	}
-	/**
+	/** 
 	 退回字段
 	*/
 	public final String getReturnField()  {
 		return this.GetValStringByKey(BtnAttr.ReturnField);
 	}
-	/**
+	/** 
 	 退回是否启用
 	*/
 	public final boolean getReturnEnable()  {
 		return this.GetValBooleanByKey(BtnAttr.ReturnRole);
 	}
-	/**
+	/** 
 	 挂起标签
 	*/
 	public final String getHungLab()  {
 		return this.GetValStringByKey(BtnAttr.HungLab);
 	}
-	/**
+	/** 
 	 是否启用挂起
 	*/
 	public final boolean getHungEnable()  {
 		return this.GetValBooleanByKey(BtnAttr.HungEnable);
 	}
-	/**
+	/** 
 	 打印标签
 	*/
 	public final String getPrintDocLab()  {
 		return this.GetValStringByKey(BtnAttr.PrintDocLab);
 	}
-	/**
+	/** 
 	 是否启用打印
 	*/
 	public final boolean getPrintDocEnable()  {
 		return this.GetValBooleanByKey(BtnAttr.PrintDocEnable);
 	}
-	/**
+	/** 
 	 发送标签
 	*/
 	public final String getSendLab()  {
@@ -234,14 +215,14 @@ public class BtnLab extends Entity
 	public final void setSendLab(String value){
 		this.SetValByKey(BtnAttr.SendLab, value);
 	}
-	/**
+	/** 
 	 是否启用发送?
 	*/
 	public final boolean getSendEnable()
 	{
 		return true;
 	}
-	/**
+	/** 
 	 发送的Js代码
 	*/
 	public final String getSendJS() throws Exception {
@@ -252,87 +233,87 @@ public class BtnLab extends Entity
 		}
 		return str;
 	}
-	/**
+	/** 
 	 轨迹标签
 	*/
 	public final String getTrackLab()  {
 		return this.GetValStringByKey(BtnAttr.TrackLab);
 	}
-	/**
+	/** 
 	 是否启用轨迹
 	*/
 	public final boolean getTrackEnable()  {
 		return this.GetValBooleanByKey(BtnAttr.TrackEnable);
 	}
-	/**
+	/** 
 	 查看父流程标签
 	*/
 	public final String getShowParentFormLab()  {
 		return this.GetValStringByKey(BtnAttr.ShowParentFormLab);
 	}
 
-	/**
+	/** 
 	 是否启用查看父流程
 	*/
 	public final boolean getShowParentFormEnable()  {
 		return this.GetValBooleanByKey(BtnAttr.ShowParentFormEnable);
 	}
-	/**
+	/** 
 	 数据批阅标签
 	*/
 	public final String getFrmDBRemarkLab()  {
 		return this.GetValStringByKey(BtnAttr.FrmDBRemarkLab);
 	}
-	/**
+	/** 
 	 数据批阅规则
 	*/
 	public final int getFrmDBRemarkEnable()  {
 		return this.GetValIntByKey(BtnAttr.FrmDBRemarkEnable);
 	}
 
-	/**
+	/** 
 	 抄送标签
 	*/
 	public final String getCCLab()  {
 		return this.GetValStringByKey(BtnAttr.CCLab);
 	}
-	/**
+	/** 
 	 抄送规则
 	*/
 	public final CCRoleEnum getCCRole() {
 		return CCRoleEnum.forValue(this.GetValIntByKey(BtnAttr.CCRole));
 	}
-	/**
+	/** 
 	 删除标签
 	*/
 	public final String getDeleteLab()  {
 		return this.GetValStringByKey(BtnAttr.DelLab);
 	}
-	/**
+	/** 
 	 删除类型
 	*/
 	public final int getDeleteEnable()  {
 		return this.GetValIntByKey(BtnAttr.DelEnable);
 	}
-	/**
+	/** 
 	 结束流程
 	*/
 	public final String getEndFlowLab()  {
 		return this.GetValStringByKey(BtnAttr.EndFlowLab);
 	}
-	/**
+	/** 
 	 是否启用结束流程
 	*/
 	public final boolean getEndFlowEnable()  {
 		return this.GetValBooleanByKey(BtnAttr.EndFlowEnable);
 	}
-	/**
+	/** 
 	 是否启用流转自定义
 	*/
 	public final String getTCLab()  {
 		return this.GetValStringByKey(BtnAttr.TCLab);
 	}
-	/**
+	/** 
 	 是否启用流转自定义
 	*/
 	public final boolean getTCEnable()  {
@@ -342,21 +323,6 @@ public class BtnLab extends Entity
 		this.SetValByKey(BtnAttr.TCEnable, value);
 	}
 
-	/**
-	 是否启用预置处理人
-	 */
-	public final String getPreplaceWokerLab()  {
-		return this.GetValStringByKey(BtnAttr.PreplaceWokerLab);
-	}
-	/**
-	 是否启用预置处理人
-	 */
-	public final boolean getPreplaceWokerEnable()  {
-		return this.GetValBooleanByKey(BtnAttr.PreplaceWokerEnable);
-	}
-	public final void setPreplaceWokerEnable(boolean value){
-		this.SetValByKey(BtnAttr.PreplaceWokerEnable, value);
-	}
 	public final int getHelpRole()  {
 		return this.GetValIntByKey(BtnAttr.HelpRole);
 	}
@@ -365,13 +331,13 @@ public class BtnLab extends Entity
 		return this.GetValStringByKey(BtnAttr.HelpLab);
 	}
 
-	/**
+	/** 
 	 审核标签
 	*/
 	public final String getWorkCheckLab()  {
 		return this.GetValStringByKey(BtnAttr.WorkCheckLab);
 	}
-	/**
+	/** 
 	 标签是否启用？
 	*/
 	//public bool SubFlowEnable111
@@ -385,7 +351,7 @@ public class BtnLab extends Entity
 	//        this.SetValByKey(BtnAttr.SubFlowEnable, value);
 	//    }
 	//}
-	/**
+	/** 
 	 审核是否可用
 	*/
 	public final boolean getWorkCheckEnable()  {
@@ -394,70 +360,70 @@ public class BtnLab extends Entity
 	public final void setWorkCheckEnable(boolean value){
 		this.SetValByKey(BtnAttr.WorkCheckEnable, value);
 	}
-	/**
+	/** 
 	 考核 是否可用
 	*/
 	public final int getCHRole()  {
 		return this.GetValIntByKey(BtnAttr.CHRole);
 	}
-	/**
+	/** 
 	 考核 标签
 	*/
 	public final String getCHLab()  {
 		return this.GetValStringByKey(BtnAttr.CHLab);
 	}
-	/**
+	/** 
 	 重要性 是否可用
 	*/
 	public final int getPRIEnable()  {
 		return this.GetValIntByKey(BtnAttr.PRIEnable);
 	}
-	/**
+	/** 
 	 重要性 标签
 	*/
 	public final String getPRILab()  {
 		return this.GetValStringByKey(BtnAttr.PRILab);
 	}
-	/**
+	/** 
 	 关注 是否可用
 	*/
 	public final boolean getFocusEnable()  {
 		return this.GetValBooleanByKey(BtnAttr.FocusEnable);
 	}
-	/**
+	/** 
 	 关注 标签
 	*/
 	public final String getFocusLab()  {
 		return this.GetValStringByKey(BtnAttr.FocusLab);
 	}
 
-	/**
+	/** 
 	 分配 是否可用
 	*/
 	public final boolean getAllotEnable()  {
 		return this.GetValBooleanByKey(BtnAttr.AllotEnable);
 	}
-	/**
+	/** 
 	 分配 标签
 	*/
 	public final String getAllotLab()  {
 		return this.GetValStringByKey(BtnAttr.AllotLab);
 	}
 
-	/**
+	/** 
 	 确认 是否可用
 	*/
 	public final boolean getConfirmEnable()  {
 		return this.GetValBooleanByKey(BtnAttr.ConfirmEnable);
 	}
-	/**
+	/** 
 	 确认标签
 	*/
 	public final String getConfirmLab()  {
 		return this.GetValStringByKey(BtnAttr.ConfirmLab);
 	}
 
-	/**
+	/** 
 	 打包下载 是否可用
 	*/
 	public final boolean getPrintZipEnable()  {
@@ -469,13 +435,13 @@ public class BtnLab extends Entity
 	public final boolean getPrintZipMyView()  {
 		return this.GetValBooleanByKey(BtnAttr.PrintZipMyView);
 	}
-	/**
+	/** 
 	 打包下载 标签
 	*/
 	public final String getPrintZipLab()  {
 		return this.GetValStringByKey(BtnAttr.PrintZipLab);
 	}
-	/**
+	/** 
 	 pdf 是否可用
 	*/
 	public final boolean getPrintPDFEnable()  {
@@ -487,14 +453,14 @@ public class BtnLab extends Entity
 	public final boolean getPrintPDFMyView()  {
 		return this.GetValBooleanByKey(BtnAttr.PrintPDFMyView);
 	}
-	/**
+	/** 
 	 打包下载 标签
 	*/
 	public final String getPrintPDFLab()  {
 		return this.GetValStringByKey(BtnAttr.PrintPDFLab);
 	}
 
-	/**
+	/** 
 	 html 是否可用
 	*/
 	public final boolean getPrintHtmlEnable()  {
@@ -508,7 +474,7 @@ public class BtnLab extends Entity
 	public final boolean getPrintHtmlMyView()  {
 		return this.GetValBooleanByKey(BtnAttr.PrintHtmlMyView);
 	}
-	/**
+	/** 
 	 html 标签
 	*/
 	public final String getPrintHtmlLab()  {
@@ -516,37 +482,37 @@ public class BtnLab extends Entity
 	}
 
 
-	/**
+	/** 
 	 批量处理是否可用
 	*/
 	public final boolean getBatchEnable()  {
 		return this.GetValBooleanByKey(BtnAttr.BatchEnable);
 	}
-	/**
+	/** 
 	 批处理标签
 	*/
 	public final String getBatchLab()  {
 		return this.GetValStringByKey(BtnAttr.BatchLab);
 	}
-	/**
+	/** 
 	 加签
 	*/
 	public final boolean getAskforEnable()  {
 		return this.GetValBooleanByKey(BtnAttr.AskforEnable);
 	}
-	/**
+	/** 
 	 加签
 	*/
 	public final String getAskforLab()  {
 		return this.GetValStringByKey(BtnAttr.AskforLab);
 	}
-	/**
+	/** 
 	 会签规则
 	*/
 	public final HuiQianRole getHuiQianRole() {
 		return HuiQianRole.forValue(this.GetValIntByKey(BtnAttr.HuiQianRole));
 	}
-	/**
+	/** 
 	 会签标签
 	*/
 	public final String getHuiQianLab()  {
@@ -572,14 +538,14 @@ public class BtnLab extends Entity
 		return this.GetValBooleanByKey(BtnAttr.AddLeaderEnable);
 	}
 
-	/**
+	/** 
 	是否启用文档,@0=不启用@1=按钮方式@2=公文在前@3=表单在前
 	*/
 	private int getWebOfficeEnable()  {
 		return this.GetValIntByKey(BtnAttr.WebOfficeEnable);
 	}
 
-	/**
+	/** 
 	 文档按钮标签
 	*/
 	public final String getWebOfficeLab()  {
@@ -587,81 +553,35 @@ public class BtnLab extends Entity
 	}
 
 
-	/**
+	/** 
 	 公文标签
 	*/
 	public final String getOfficeBtnLab()  {
 		return this.GetValStringByKey(BtnAttr.OfficeBtnLab);
 	}
-	/**
+	/** 
 	 公文标签
 	*/
 	public final boolean getOfficeBtnEnable()  {
 		return this.GetValBooleanByKey(BtnAttr.OfficeBtnEnable);
 	}
-
-	/**
-	 * 是否启用公文版本
-	 * @return
-	 */
-	public final boolean getOfficeTrackEnalbe()  {return this.GetValBooleanByKey(BtnAttr.OfficeTrackEnalbe);}
-	/**
-	 * 是否启用下载公文正文
-	 * @return
-	 */
-	public final boolean getDownGovEnable()  {return this.GetValBooleanByKey(BtnAttr.DownGovEnable);}
-
-	/**
-	 * kkfile公文在线预览是否启用
-	 * @return
-	 */
-	public final boolean getKKViewEnable()  {return this.GetValBooleanByKey(BtnAttr.KKViewEnable);}
-
-	/**
-	 * vsto插件下载是否启用
-	 * @return
-	 */
-	public final boolean getDownVSTOEnable()  {return this.GetValBooleanByKey(BtnAttr.DownVSTOEnable);}
-	/**
-	 * 公文版本
-	 * @return
-	 */
-	public final String getOfficeTrackLab()  {return this.GetValStringByKey(BtnAttr.OfficeTrackLab);}
-
-	/**
-	 * 下载公文正文标签
-	 * @return
-	 */
-	public final String getDownGovLab()  {return this.GetValStringByKey(BtnAttr.DownGovLab);}
-
-	/**
-	 * kk公文在线预览标签
-	 * @return
-	 */
-	public final String getKKViewLab()  {return this.GetValStringByKey(BtnAttr.KKViewLab);}
-
-	/**
-	 * vsto插件下载标签
-	 * @return
-	 */
-	public final String getDownVSTOLab()  {return this.GetValStringByKey(BtnAttr.DownVSTOLab);}
 	public final int getOfficeBtnEnableInt()  {
 		return this.GetValIntByKey(BtnAttr.OfficeBtnEnable);
 	}
-	/**
+	/** 
 	 备注标签
 	*/
 	public final String getNoteLab()  {
 		return this.GetValStringByKey(BtnAttr.NoteLab);
 	}
-	/**
+	/** 
 	备注标签
 	*/
 	public final int getNoteEnable()  {
 		return this.GetValIntByKey(BtnAttr.NoteEnable);
 	}
 
-	/**
+	/** 
 	 公文显示的位置
 	*/
 	public final int getOfficeBtnLocal()  {
@@ -672,7 +592,7 @@ public class BtnLab extends Entity
 	public final String getQRCodeLab()  {
 		return this.GetValStrByKey(BtnAttr.QRCodeLab);
 	}
-	/**
+	/** 
 	 二维码规则
 	*/
 	public final int getQRCodeRole()  {
@@ -682,7 +602,7 @@ public class BtnLab extends Entity
 	public final boolean getFrmDBVerEnable()  {
 		return this.GetValBooleanByKey(BtnAttr.FrmDBVerEnable);
 	}
-	/**
+	/** 
 	 数据版本
 	*/
 	public final boolean getFrmDBVerMyCC()  {
@@ -694,7 +614,7 @@ public class BtnLab extends Entity
 	public final String getFrmDBVerLab()  {
 		return this.GetValStringByKey(BtnAttr.FrmDBVerLab);
 	}
-	/**
+	/** 
 	 小纸条
 	*/
 	public final String getScripLab()  {
@@ -703,7 +623,7 @@ public class BtnLab extends Entity
 	public final int getScripRole()  {
 		return this.GetValIntByKey(BtnAttr.ScripRole);
 	}
-	/**
+	/** 
 	 评论
 	*/
 	public final String getFlowBBSLab()  {
@@ -723,37 +643,28 @@ public class BtnLab extends Entity
 	public final boolean getPressEnable()  {
 		return this.GetValBooleanByKey(BtnAttr.PressEnable);
 	}
-	public final int getCancelRole()  {
-		return this.GetValIntByKey(BtnAttr.CancelRole);
-	}
-	public final String getTZWorkerLab(){
-		return this.GetValStringByKey("TZWorkerLab");
-	}
-	public final boolean getTZWorkerEnable(){
-		return this.GetValBooleanByKey("TZWorkerEnable");
-	}
-	public final int getTZWorkerRole(){
-		return this.GetValIntByKey("TZWorkerRole");
-	}
+
+
 		///#endregion
 
+
 		///#region 构造方法
-	/**
+	/** 
 	 Btn
 	*/
 	public BtnLab()
 	{
 	}
-	/**
+	/** 
 	 节点按钮权限
-
+	 
 	 @param nodeid 节点ID
 	*/
 	public BtnLab(int nodeid) throws Exception {
 		this.setNodeID(nodeid);
 		this.RetrieveFromDBSources();
 	}
-	/**
+	/** 
 	 重写基类方法
 	*/
 	@Override
@@ -769,8 +680,6 @@ public class BtnLab extends Entity
 		map.AddGroupAttr("处理器按钮权限", "");
 		map.AddTBIntPK(BtnAttr.NodeID, 0, "节点ID", true, true);
 		map.AddTBString(BtnAttr.Name, null, "节点名称", true, true, 0, 200, 10);
-		map.AddTBString(NodeAttr.FK_Flow, null, "流程编号", false, false, 0, 5, 10);
-		map.AddTBString(NodeAttr.FlowName, null, "流程名", false, true, 0, 200, 10);
 
 
 			///#region  功能按钮状态
@@ -820,8 +729,7 @@ public class BtnLab extends Entity
 		map.AddBoolean(BtnAttr.ShowParentFormEnable, false, "是否启用", true, true);
 		map.SetHelperUrl(BtnAttr.ShowParentFormLab, "https://gitee.com/opencc/JFlow/wikis/pages/preview?sort_id=3979871&doc_id=31094"); //增加帮助
 
-		map.AddTBString("FixFlow", "冻结", "冻结按钮标签", false, false, 0, 50, 10);
-		map.AddBoolean("FixEnable", false, "是否启用", false, true);
+
 
 			///#region 公文相关.
 		// add 2019.1.9 for 东孚.
@@ -833,30 +741,20 @@ public class BtnLab extends Entity
 		map.AddDDLSysEnum(BtnAttr.OfficeFileType, 0, "文件类型", true, true, BtnAttr.OfficeFileType, "@0=word文件@1=WPS文件", false);
 
 		map.AddDDLSysEnum(BtnAttr.OfficeBtnLocal, 0, "按钮位置", true, true, BtnAttr.OfficeBtnLocal, "@0=工具栏上@1=表单标签(divID=GovDocFile)", false);
-		map.AddTBString(BtnAttr.OfficeTrackLab, "公文版本", "公文版本", true, false, 0, 50, 10);
-		map.AddTBString(BtnAttr.DownVSTOLab, "下载VSTO插件", "下载VSTO插件", true, false, 0, 50, 10);
-		map.AddBoolean(BtnAttr.DownVSTOEnable, false, "是否启用", true, true);
-		map.AddBoolean(BtnAttr.OfficeTrackEnalbe, false, "是否启用", true, true);
-		map.AddTBString(BtnAttr.DownGovLab, "下载公文", "下载公文", true, false, 0, 50, 10);
-		map.AddBoolean(BtnAttr.DownGovEnable, false, "是否启用", true, true);
-		map.AddTBString(BtnAttr.KKViewLab, "KK在线预览", "KK在线预览", true, false, 0, 50, 10);
-		map.AddBoolean(BtnAttr.KKViewEnable, false, "是否启用", true, true);
+
 			///#endregion 公文相关.
+
 		//map.AddTBString(BtnAttr.OfficeBtnLab, "公文主文件", "公文按钮标签", true, false, 0, 50, 10);
 		//map.AddBoolean(BtnAttr.OfficeBtnEnable, false, "是否启用", true, true);
 
 		//map.AddBoolean(BtnAttr.PrintDocEnable, false, "是否启用", true, true);
 		//map.AddTBString(BtnAttr.AthLab, "附件", "附件按钮标签", true, false, 0, 50, 10);
-		//map.AddDDLSysEnum(NodeAttr.FJOpen, 0, this.ToE("FJOpen", "附件权限"), true, true,
+		//map.AddDDLSysEnum(NodeAttr.FJOpen, 0, this.ToE("FJOpen", "附件权限"), true, true, 
 		//NodeAttr.FJOpen, "@0=关闭附件@1=操作员@2=工作ID@3=流程ID");
 
 		map.AddTBString(BtnAttr.TrackLab, "轨迹", "轨迹按钮标签", true, false, 0, 50, 10);
 		map.AddBoolean(BtnAttr.TrackEnable, true, "是否启用", true, true);
 		map.SetHelperUrl(BtnAttr.TrackLab, "https://gitee.com/opencc/JFlow/wikis/pages/preview?sort_id=3579860&doc_id=31094"); //增加帮助
-
-		map.AddTBString(BtnAttr.HungLab, "挂起", "挂起按钮标签", true, false, 0, 50, 10);
-		map.AddBoolean(BtnAttr.HungEnable, false, "是否启用", true, true);
-		map.SetHelperUrl(BtnAttr.HungLab, "https://gitee.com/opencc/JFlow/wikis/pages/preview?sort_id=5169441&doc_id=31094"); //增加帮助.
 
 		//map.SetHelperUrl(BtnAttr.TrackLab, this[SYS_CCFLOW, "轨迹"]); //增加帮助
 		//map.SetHelperUrl(BtnAttr.TrackLab, "http://ccbpm.mydoc.io/?v=5404&t=24369");
@@ -994,14 +892,7 @@ public class BtnLab extends Entity
 		map.AddTBString(BtnAttr.ChangeDeptLab, "切换部门", "切换部门标签", true, false, 0, 50, 10);
 		map.AddBoolean(BtnAttr.ChangeDeptEnable, false, "是否启用切换组织/部门", true, true);
 		map.AddTBString("SubmitSF", "提交身份", "提交身份", true, false, 0, 50, 10);
-		map.AddDDLSysEnum("SubmitSFEnable", 0, "提交身份", true, true, "SubmitSFEnable", "@0=禁用@1=部门身份@2=部门与角色身份");
-
-		map.AddTBString("TZWorkerLab", "调整未来处理人", "调整未来处理人", true, false, 0, 50, 10);
-		map.AddBoolean("TZWorkerEnable", false, "是否启用调整未来处理人?", true, true);
-		map.AddDDLSysEnum("TZWorkerRole", 0, "调整规则", true, true, BtnAttr.NextRole, "@0=禁用@1=可移除计算的处理人@2=不可移除计算的处理人", false);
-
-		map.AddTBString(BtnAttr.PreplaceWokerLab, "预置处理人", "预置处理人", true, false, 0, 20, 10);
-		map.AddDDLSysEnum(BtnAttr.PreplaceWokerEnable, 0, "规则", true, true, "PreplaceWokerEnable", "@0=不启用@1=单独启用@2=发送前打开@3=发送于单独启用");
+		map.AddBoolean("SubmitSFEnable", false, "是否启用提交身份?", true, true);
 
 
 		map.AddGroupAttr("查看器按钮权限", "");
@@ -1032,7 +923,7 @@ public class BtnLab extends Entity
 		map.AddGroupAttr("退回规则", "");
 		map.AddTBString(BtnAttr.ReturnLab, "退回", "退回按钮标签", true, false, 0, 50, 10);
 
-		String returnRole = "@0=不能退回@1=只能退回上一个节点@2=可以退回任意节点@3=退回指定的节点@4=只能退回开始节点";
+		String returnRole = "@0=不能退回@1=只能退回上一个节点@2=可以退回任意节点@3=退回指定的节点";
 		map.AddDDLSysEnum(NodeAttr.ReturnRole, 0, "退回规则", true, true, NodeAttr.ReturnRole, returnRole);
 
 	   // map.AddDDLSysEnum(NodeAttr.ReturnRole, 0, "退回规则", true, true, NodeAttr.ReturnRole);
@@ -1116,7 +1007,7 @@ public class BtnLab extends Entity
 		map.AddTBString(BtnAttr.AddLeaderLab, "加组长", "加组长", true, false, 0, 50, 10);
 		map.AddBoolean(BtnAttr.AddLeaderEnable, false, "是否启用", true, true);
 		map.AddDDLSysEnum(BtnAttr.HuiQianLeaderRole, 0, "组长加签规则", true, true, BtnAttr.HuiQianLeaderRole, "0=只有一个组长@1=最后一个组长发送@2=任意组长可以发送");
-		map.AddTBInt(BtnAttr.CancelRole, 0, "撤销规则", true, true);
+
 			///#endregion
 
 		this.set_enMap(map);

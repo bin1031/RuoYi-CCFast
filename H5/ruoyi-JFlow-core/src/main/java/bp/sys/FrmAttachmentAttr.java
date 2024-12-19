@@ -174,11 +174,7 @@ public class FrmAttachmentAttr extends EntityMyPKAttr
 	 数据引用
 	*/
 	public static final String DataRefNoOfObj = "DataRefNoOfObj";
-	/***
-	 * 在线编辑方式
-	 */
-	public static final String AthEditType = "AthEditType";
-	/**
+	/** 
 	 阅读规则
 	*/
 	public static final String ReadRole = "ReadRole";

@@ -1,6 +1,5 @@
 package bp.en;
 
-import java.io.Serializable;
 import java.lang.reflect.Method;
 
 import bp.da.DataType;
@@ -9,11 +8,11 @@ import bp.tools.StringHelper;
 /**
  * RefMethod 的摘要说明。
  */
-public class RefMethod implements Serializable
+public class RefMethod
 {
-
-	private static final long serialVersionUID = 1L;
-
+	
+	 
+	
 	// 与窗口有关的方法.
 	/**
 	 * 高度
@@ -37,33 +36,33 @@ public class RefMethod implements Serializable
 	 * 连接标签
 	 */
 	public String RefAttrLinkLabel = null;
-	/**
+	/** 
 	 * 分组名称
 	 */
 	public String GroupName = null;
-
-
+	
+	
     public String IsShowForEnsCondtion = null;
 
 
-
+	
 	/**
 	 * 是否显示在Ens中?
 	 */
 	public boolean ItIsForEns = false;
-
+	
 	/**
 	 * 相关功能
 	 */
 	public RefMethod()
 	{
 	}
-
+	
 	/**
 	 * 参数
 	 */
 	private Attrs _HisAttrs = null;
-
+	
 	/**
 	 * 参数
 	 */
@@ -75,11 +74,11 @@ public class RefMethod implements Serializable
 		}
 		return _HisAttrs;
 	}
-
+	
 	public final void setHisAttrs(Attrs value)
 	{_HisAttrs = value;
 	}
-
+	
 	/**
 	 * 索引位置，用它区分实体.
 	 */
@@ -109,7 +108,7 @@ public class RefMethod implements Serializable
 	 * 图标
 	 */
 	public String Icon = null;
-
+	
 	public final String GetIcon(String path)
 	{
 		if (this.Icon == null)
@@ -126,33 +125,33 @@ public class RefMethod implements Serializable
 				Icon = path + Icon;
 				// url = url.replace("//", "/");
 			}
-
+			
 			return "<img src='" + url + "'  border=0 />";
 		}
 	}
-
+	
 	/**
 	 * 提示信息
 	 */
 	public String ToolTip = null;
-
+	
 	/**
 	 * PKVal
 	 */
 	public Object PKVal = "PKVal";
-	/**
-
-
+	/** 
+	 
+	 
 	*/
 	public Entity HisEn = null;
 	/**
 	 * 实体PK
 	 */
 	public String[] PKs = (new String("")).split("[.]", -1);
-
+	
 	/**
 	 * 执行
-	 *
+	 * 
 	 * param paras
 	 * @return
 	 * @throws NoSuchMethodException
@@ -161,7 +160,7 @@ public class RefMethod implements Serializable
 	public final Object Do(Object[] paras) throws Exception
 	{
 		// throw new RuntimeException("编译不通过");
-
+		
 		String str = StringHelper.trim(this.ClassMethodName, ' ', ';', '.');
 		int pos = str.lastIndexOf(".");
 		String clas = this.HisEn.toString();
@@ -189,7 +188,7 @@ public class RefMethod implements Serializable
 //			System.out.println(mps[i].getName());
 			if (mps[i].getName().equals(meth))
 			{
-
+				
 				mp = mps[i];
 				break;
 			}
@@ -227,12 +226,12 @@ public class RefMethod implements Serializable
 				throw new Exception(cause + "  more info:" + strs);
 			}
 		}
-
+		
 
 	}
 
 
 
-
+	
 
 }

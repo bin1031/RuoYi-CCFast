@@ -41,7 +41,7 @@ public class SFTableDict extends EntityNoName
 		//map.AddBoolean(SFTableAttr.IsAutoGenerNo, true, "是否自动生成编号", true, true);
 		map.AddDDLSysEnum(SFTableAttr.NoGenerModel, 1, "编号生成规则", true, true, SFTableAttr.NoGenerModel, "@0=自定义@1=流水号@2=标签的全拼@3=标签的简拼@4=按GUID生成");
 
-		map.AddDDLSysEnum(SFTableAttr.CodeStruct, 0, "字典表类型", true, false, SFTableAttr.CodeStruct, "@0=编号名称类型@1=树结构类型");
+		map.AddDDLSysEnum(SFTableAttr.CodeStruct, 0, "字典表类型", true, false, SFTableAttr.CodeStruct);
 		map.AddDDLStringEnum(SFTableAttr.DictSrcType, "SysDict", "数据表类型", SFTableAttr.DictSrcType, false);
 
 

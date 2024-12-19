@@ -142,7 +142,7 @@ public class SftpUtil {
 			} else {
 				sshSession.connect(this.timeout);
 			}
-			logger.info("SFTP Server:{},Port{},MSG:{}", this.ip, String.valueOf(this.port), "SFTP登录成功");
+			logger.info("SFTP Server:{},Port{},MSG:{}", this.ip, String.valueOf(this.port), "SFTP登陆成功");
 			Channel channel = sshSession.openChannel("sftp");
 			if (this.timeout <= 0) {
 				channel.connect();
@@ -173,7 +173,7 @@ public class SftpUtil {
 	}
 
 	/**
-	 * 设置登录后转到的目标文件夹
+	 * 设置登陆后转到的目标文件夹
 	 * 
 	 * param strWorkingDirectory
 	 *            工作目录路径
@@ -444,7 +444,7 @@ public class SftpUtil {
 			this.openConnection();
 			vector = this.sftp.ls(sftp.pwd());
 			if (vector == null || vector.isEmpty()) {
-				logger.info("当前登录用户：{},目录：{},下面文件夹和文件数目为空", this.user, this.workingDirectory);
+				logger.info("当前登陆用户：{},目录：{},下面文件夹和文件数目为空", this.user, this.workingDirectory);
 			} else {
 				logger.info("ftpFileArray!=null");
 				for (LsEntry lsEntry : vector) {

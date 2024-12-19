@@ -346,7 +346,7 @@ public class MapDataExt extends EntityNoName
 		//map.AddRefMethod(rm);
 
 		//rm = new RefMethod();
-		//rm.Title = "设计经典表单"; // "设计表单";
+		//rm.Title = "设计傻瓜表单"; // "设计表单";
 		//rm.ClassMethodName = this.ToString() + ".DoDFromCol4";
 		//rm.Icon = ../../Img/Form.png";
 		//rm.Visable = true;
@@ -393,7 +393,7 @@ public class MapDataExt extends EntityNoName
 
 
 		rm = new RefMethod();
-		rm.Title = "经典表单设计器";
+		rm.Title = "傻瓜表单设计器";
 		rm.ClassMethodName = this.toString() + ".DoDesignerFool";
 		rm.Icon = "../../WF/Img/FileType/xlsx.gif";
 		rm.Visable = true;
@@ -538,7 +538,7 @@ public class MapDataExt extends EntityNoName
 
 		///#region 基本方法.
 	/** 
-	 经典表单设计器
+	 傻瓜表单设计器
 	 
 	 @return 
 	*/
@@ -697,7 +697,7 @@ public class MapDataExt extends EntityNoName
 		return "../../Admin/FoolFormDesigner/CCForm/Frm.htm?FK_MapData=" + this.getNo() + "&UserNo=" + bp.web.WebUser.getNo() + "&Token=" + bp.web.WebUser.getToken() + "&AppCenterDBType=" + DBAccess.getAppCenterDBType() + "&CustomerNo=" + bp.difference.SystemConfig.getCustomerNo();
 	}
 	/** 
-	 设计经典表单
+	 设计傻瓜表单
 	 
 	 @return 
 	*/

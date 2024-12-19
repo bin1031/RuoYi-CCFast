@@ -6,7 +6,7 @@ import bp.en.*; import bp.en.Map;
 /** 
  表单对应组织
 */
-public class FrmOrg extends EntityMyPK
+public class FrmOrg extends EntityMM
 {
 
 		///#region 基本属性
@@ -56,10 +56,8 @@ public class FrmOrg extends EntityMyPK
 		Map map = new Map("WF_FrmOrg", "表单对应组织");
 		map.IndexField = FrmOrgAttr.FrmID;
 
-		map.AddMyPK(false);
-
 		map.AddTBStringPK(FrmOrgAttr.FrmID,null,"表单",true,true,1,100,100);
-		map.AddTBString(FlowOrgAttr.OrgNo, null, "到组织", true, true, 1, 150, 150);
+		map.AddDDLEntitiesPK(FrmOrgAttr.OrgNo, null, "到组织", new bp.wf.port.admin2group.Orgs(), true);
 
 		this.set_enMap(map);
 		return this.get_enMap();

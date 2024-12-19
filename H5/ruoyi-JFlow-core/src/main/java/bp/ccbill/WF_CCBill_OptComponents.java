@@ -232,32 +232,13 @@ public class WF_CCBill_OptComponents extends bp.difference.handler.DirectoryPage
 
             String msg = "字段：[" + dtl.getAttrKey() + "],已经修改为:" + dtl.getMyVal();
 
-            bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(),"", String.valueOf(this.getWorkID()), FrmActionType.DataVerReback, msg);
+            bp.ccbill.Dev2Interface.Dict_AddTrack(this.getFrmID(), String.valueOf(this.getWorkID()), FrmActionType.DataVerReback, msg);
             return msg;
         } catch (RuntimeException ex) {
             return "err@" + ex.getMessage();
         }
     }
 
-    public String Track_Init() throws Exception {
-        String workid = this.GetRequestVal("WorkID");
-
-        bp.ccbill.Tracks ens = new bp.ccbill.Tracks();
-        QueryObject qo = new QueryObject(ens);
-        qo.AddWhere("WorkID", workid);
-        qo.addAnd();
-        qo.addLeftBracket();
-        qo.AddWhere("FrmID", this.getFrmID());
-        qo.addOr();
-        qo.AddWhere("FrmID", this.GetRequestVal("PTable"));
-        qo.addRightBracket();
-        qo.addOrderBy("RDT");
-
-        qo.Top = 200;
-        qo.DoQuery();
-
-        return ens.ToJson();
-    }
     /**
      * 回滚数据
      *
@@ -276,7 +257,7 @@ public class WF_CCBill_OptComponents extends bp.difference.handler.DirectoryPage
             }
 
             //外键枚举存储的格式为 [0][女]    [01][山东]
-            String val = item.getMyVal();
+            String val = item.getMyVal().substring(1, item.getMyVal().indexOf(']'));
             ge.SetValByKey(item.getAttrKey(), val);
 
         }
@@ -284,14 +265,14 @@ public class WF_CCBill_OptComponents extends bp.difference.handler.DirectoryPage
 
         // BP.CCBill.Dev2Interface.MyEntityTree_Delete
 
-        bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(),"", String.valueOf(this.getWorkID()), FrmActionType.DataVerReback, "数据回滚");
+        bp.ccbill.Dev2Interface.Dict_AddTrack(this.getFrmID(), String.valueOf(this.getWorkID()), FrmActionType.DataVerReback, "数据回滚");
         return "已经成功还原...";
     }
 
     public final String DataVer_NewVer() throws Exception {
         GEEntity en = new GEEntity(this.getFrmID(), this.getWorkID());
         EnVer.NewVer(en);
-        bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(),"", String.valueOf(this.getWorkID()), FrmActionType.DataVerReback, "创建数据版本.");
+        bp.ccbill.Dev2Interface.Dict_AddTrack(this.getFrmID(), String.valueOf(this.getWorkID()), FrmActionType.DataVerReback, "创建数据版本.");
         return "创建成功.";
 
         ////创建实体.
@@ -380,18 +361,6 @@ public class WF_CCBill_OptComponents extends bp.difference.handler.DirectoryPage
         String workIDStr = this.GetRequestVal("WorkID");
 
         String url = SystemConfig.getHostURL()+ "/WF/CCBill/OptComponents/QRCode.htm?DoType=MyDict&WorkID=" + workIDStr + "&FrmID=" + this.getFrmID() + "&MethodNo=" + this.GetRequestVal("MethodNo");
-
-        bp.tools.QrCodeUtil.createQrCode(url,SystemConfig.getPathOfTemp(),workIDStr+".png","png");
-
-        //返回url.
-        return url;
-    }
-
-    public final String QRCode_Init_Vue3() throws Exception {
-        String workIDStr = this.GetRequestVal("WorkID");
-        String menuNo = this.GetRequestVal("MenuNo");
-
-        String url = bp.difference.SystemConfig.getHostURLVue3() + "/#/CCMobile/ScanGuide?DoType=MyDict&WorkID=" + workIDStr + "&FrmID=" + this.getFrmID() + "&MethodNo=" + this.GetRequestVal("MethodNo") + "&MenuNo=" + menuNo;
 
         bp.tools.QrCodeUtil.createQrCode(url,SystemConfig.getPathOfTemp(),workIDStr+".png","png");
 

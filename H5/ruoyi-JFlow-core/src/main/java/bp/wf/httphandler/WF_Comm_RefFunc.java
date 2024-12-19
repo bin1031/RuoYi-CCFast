@@ -14,7 +14,7 @@ public class WF_Comm_RefFunc extends bp.difference.handler.DirectoryPageBase
 {
 
 
-	/**
+	/** 
 	 构造函数
 	*/
 	public WF_Comm_RefFunc()
@@ -24,10 +24,10 @@ public class WF_Comm_RefFunc extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region Dot2DotTreeDeptEmpModel.htm（部门人员选择）
-	/**
+	/** 
 	 保存节点绑定人员信息
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String Dot2DotTreeDeptEmpModel_SaveNodeEmps()throws Exception
 	{
@@ -133,10 +133,10 @@ public class WF_Comm_RefFunc extends bp.difference.handler.DirectoryPageBase
 	}
 
 
-	/**
+	/** 
 	 保存节点绑定部门信息
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String Dot2DotTreeDeptModel_SaveNodeDepts()throws Exception
 	{
@@ -243,10 +243,10 @@ public class WF_Comm_RefFunc extends bp.difference.handler.DirectoryPageBase
 	}
 
 
-	/**
+	/** 
 	 获取节点绑定人员信息列表
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String Dot2DotTreeDeptModel_GetNodeDepts()
 	{
@@ -262,7 +262,7 @@ public class WF_Comm_RefFunc extends bp.difference.handler.DirectoryPageBase
 
 		for (DataRow row : dt.Rows)
 		{
-			row.setValue("Code", bp.tools.chs2py.ConvertStr2Code(row.getValue("Name") instanceof String ? (String)row.getValue("Name") : null));
+			row.setValue("Code", bp.tools.chs2py.ConvertStr2Code(row.get("Name") instanceof String ? (String)row.get("Name") : null));
 			row.setValue("Checked", true);
 		}
 
@@ -301,10 +301,10 @@ public class WF_Comm_RefFunc extends bp.difference.handler.DirectoryPageBase
 
 		///#region Dot2DotStationModel.htm（角色选择）
 
-	/**
+	/** 
 	 保存节点绑定角色信息
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String Dot2DotStationModel_SaveNodeStations()throws Exception
 	{
@@ -409,10 +409,10 @@ public class WF_Comm_RefFunc extends bp.difference.handler.DirectoryPageBase
 
 		return bp.tools.Json.ToJson(jr);
 	}
-	/**
+	/** 
 	 获取部门树根结点
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String Dot2DotStationModel_GetStructureTreeRoot() throws Exception {
 		JsonResultInnerData jr = new JsonResultInnerData();
@@ -503,10 +503,10 @@ public class WF_Comm_RefFunc extends bp.difference.handler.DirectoryPageBase
 		return  bp.tools.Json.ToJson(jr);
 	}
 
-	/**
+	/** 
 	 获取指定部门下一级子部门及人员列表
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String Dot2DotStationModel_GetSubUnits() throws Exception {
 		String parentid = this.GetRequestVal("parentid");
@@ -632,10 +632,10 @@ public class WF_Comm_RefFunc extends bp.difference.handler.DirectoryPageBase
 		return  bp.tools.Json.ToJson(d);
 	}
 
-	/**
+	/** 
 	 获取节点绑定人员信息列表
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String Dot2DotStationModel_GetNodeStations()throws Exception {
 		JsonResultInnerData jr = new JsonResultInnerData();
@@ -664,7 +664,7 @@ public class WF_Comm_RefFunc extends bp.difference.handler.DirectoryPageBase
 		}
 
 		//对Oracle数据库做兼容性处理
-		if (DBAccess.getAppCenterDBType() == DBType.DM ||DBAccess.getAppCenterDBType() == DBType.Oracle) {
+		if (DBAccess.getAppCenterDBType() == DBType.Oracle) {
 			for (DataColumn col : dt.Columns) {
 				switch (col.ColumnName) {
 					case "NO":
@@ -696,10 +696,10 @@ public class WF_Comm_RefFunc extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region Methods
-	/**
+	/** 
 	 判断Port_StationType表中是否含有Idx字段
-
-	 @return
+	 
+	 @return 
 	*/
 	public final boolean CheckStationTypeIdxExists() throws Exception {
 		if (DBAccess.IsExitsTableCol("Port_StationType", "Idx") == false)
@@ -724,7 +724,7 @@ public class WF_Comm_RefFunc extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 辅助实体定义
-	/**
+	/** 
 	 Eayui tree node对象
 	 <p>主要用于数据的JSON化组织</p>
 	*/

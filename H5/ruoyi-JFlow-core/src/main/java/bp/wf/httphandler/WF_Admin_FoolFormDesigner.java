@@ -251,9 +251,6 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 	 @return 
 	*/
 	public final String Designer_Init() throws Exception {
-		//删除垃圾数据.
-		DBAccess.RunSQL("DELETE FROM Sys_GroupField where oid not in (select groupID from Sys_MapAttr ) and ctrlType='' and lab=''");
-
 		DataSet ds = new DataSet();
 		//如果是第一次进入，就执行旧版本的升级检查.
 		if (this.getItIsFirst() == true)
@@ -262,22 +259,7 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 		}
 
 		//把表单属性放入里面去.
-		MapData md = new MapData();
-		md.setNo(this.getFrmID());
-		int i = md.RetrieveFromDBSources();
-		MapDtl mapDtl = new MapDtl();
-		mapDtl.setNo(this.getFrmID());
-		int count = mapDtl.RetrieveFromDBSources();
-		boolean isDtlMapData = count == 0 ? false : true;
-		if(i == 0){
-			if(count == 1){
-				md.setName(mapDtl.getName());
-				md.setFormEventEntity("");
-				md.setEnPK("");
-				md.Insert();
-			}
-		}
-		md.RepairMap(isDtlMapData);
+		MapData md = new MapData(this.getFrmID());
 		//清缓存
 		md.ClearCache();
 		ds.Tables.add(md.ToDataTableField("Sys_MapData").copy());

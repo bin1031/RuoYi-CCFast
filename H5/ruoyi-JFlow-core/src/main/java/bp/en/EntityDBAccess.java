@@ -14,12 +14,12 @@ public class EntityDBAccess
 {
 
 		///对实体的基本操作
-	/**
+	/** 
 	 删除
-
+	 
 	 param en
-	 @return
-	 * @throws Exception
+	 @return 
+	 * @throws Exception 
 	*/
 	public static int Delete(Entity en) throws Exception
 	{
@@ -36,13 +36,13 @@ public class EntityDBAccess
 				throw new RuntimeException("@没有设置类型。");
 		}
 	}
-	/**
+	/** 
 	 更新
-
+	 
 	 param en 产生要更新的语句
 	 param keys 要更新的属性(null,认为更新全部)
 	 @return sql
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 	public static int Update(Entity en, String[] keys) throws Exception
 	{
@@ -62,15 +62,11 @@ public class EntityDBAccess
 					{
 						case MSSQL:
 						case Oracle:
-						case DM:
 						case KingBaseR3:
 						case KingBaseR6:
 						case MySQL:
 						case PostgreSQL:
 						case HGDB:
-						case GBASE8CByOracle:
-						case GBASE8CByMySQL:
-						case GBASE8A:
 							return DBAccess.RunSQL(sql, paras);
 						case Informix:
 							return DBAccess.RunSQL(en.getSQLCache().GetUpdateSQL(en, keys), SqlBuilder.GenerParas_Update_Informix(en, keys));
@@ -102,7 +98,7 @@ public class EntityDBAccess
 							}
 
 					}
-
+			
 				default:
 					throw new RuntimeException("@没有设置类型。");
 			}
@@ -141,12 +137,12 @@ public class EntityDBAccess
 		dt.Clear();
 		return num;
 	}
-	/**
+	/** 
 	 查询
-
+	 
 	 param en 实体
 	 param sql 组织的查询语句
-	 @return
+	 @return 
 	*/
 	public static int Retrieve(Entity en, String sql)throws Exception
 	{
@@ -158,7 +154,7 @@ public class EntityDBAccess
 				case AppCenterDSN:
 					dt = DBAccess.RunSQLReturnTable(sql);
 					break;
-
+	
 				default:
 					throw new RuntimeException("@没有设置DB类型。");
 			}
@@ -179,60 +175,12 @@ public class EntityDBAccess
 	}
 	private static void fullDate(DataTable dt, Entity en, Attrs attrs)throws Exception
 	{
-		//判断是否加密.
-		if (en.getEnMap().ItIsJM == false)
-		{
-			String parafields = en.getEnMap().ParaFields;
-			if (parafields == null)
-			{
-				for (Attr attr : attrs)
-				{
-					en.getRow().SetValByKey(attr.getKey(), dt.Rows.get(0).getValue(attr.getKey()));
-				}
-				return;
-			}
-
-			if (dt.Columns.contains("AtPara") == false)
-				throw new Exception("err@实体类[" + en.getEnMap().getEnDesc() + "_" + en.toString() + "] 缺少AtPara字段.");
-
-			AtPara ap = new AtPara(dt.Rows.get(0).getValue("AtPara").toString());
-			parafields = "," + en.getEnMap().ParaFields+",";
-			for (Attr attr : attrs)
-			{
-				//如果是参数字段.
-				if (parafields.contains("," + attr.getKey() + ",") == true)
-				{
-					en.getRow().SetValByKey(attr.getKey(), ap.GetValStrByKey(attr.getKey()));
-					continue;
-				}
-
-				//判断枚举字段是否是参数字段.
-				if (attr.getItIsRefAttr() == true && dt.Columns.contains(attr.getKey()) == false)
-				{
-					String key = attr.getKey().replace("Text", "");
-					Attr enumAttr = attrs.GetAttrByKey(key);
-
-					AtPara apcfg = new AtPara(enumAttr.UITag);
-					String enumVal = en.getRow().get(key).toString();
-					en.getRow().SetValByKey(attr.getKey(), apcfg.GetValStrByKey(enumVal));
-					continue;
-				}
-
-				en.getRow().SetValByKey(attr.getKey(), dt.Rows.get(0).getValue(attr.getKey()));
-			}
-			return;
-		}
-
-		//执行解密.
+		Row row = en.getRow();
 		for (Attr attr : attrs)
 		{
-			Object val = dt.Rows.get(0).getValue(attr.getKey());
-
-			if (attr.getItIsPK() == false && attr.getMyDataType() == DataType.AppString)
-				val = val;
-
-			en.getRow().SetValByKey(attr.getKey(), val);
+			row.SetValByKey(attr.getKey(), dt.Rows.get(0).getValue(attr.getKey()));
 		}
+		en.setRow(row);
 	}
 	public static int Retrieve(Entities ens, String sql)throws Exception
 	{
@@ -244,7 +192,7 @@ public class EntityDBAccess
 				case AppCenterDSN:
 					dt = DBAccess.RunSQLReturnTable(sql);
 					break;
-
+			
 				default:
 					throw new RuntimeException("@没有设置DB类型。");
 			}
@@ -269,7 +217,7 @@ public class EntityDBAccess
 				ens.AddEntity(en);
 			}
 			int i = dt.Rows.size();
-
+			
 			return i;
 		}
 		catch (RuntimeException ex)
@@ -285,7 +233,7 @@ public class EntityDBAccess
 			case AppCenterDSN:
 				dt = DBAccess.RunSQLReturnTable(sql, paras);
 				break;
-
+		
 			default:
 				throw new RuntimeException("@没有设置DB类型。");
 		}

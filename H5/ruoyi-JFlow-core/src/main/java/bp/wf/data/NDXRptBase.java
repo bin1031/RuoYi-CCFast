@@ -177,9 +177,7 @@ public abstract class NDXRptBase extends bp.en.EntityOID
 	{
 		switch (this.getWFState())
 		{
-			case CompleteByNode:
-				return "已完成（非正常）";
-			case CompleteEnd:
+			case Complete:
 				return "已完成";
 			case Delete:
 				return "已删除";

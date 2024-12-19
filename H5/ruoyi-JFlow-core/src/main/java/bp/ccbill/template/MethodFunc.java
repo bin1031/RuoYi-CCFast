@@ -84,16 +84,6 @@ public class MethodFunc extends EntityNoName
 	/** 
 	 获得该实体的demo.
 	*/
-	public final String getMethodDocTypeScriptDemo() throws Exception {
-		String file = bp.difference.SystemConfig.getCCFlowAppPath() + "WF/CCBill/Admin/MethodDoc/MethodDocDemoTS.txt";
-		String doc = DataType.ReadTextFile(file); //读取文件.
-		doc = doc.replace("/#", "+"); //为什么？
-		doc = doc.replace("/$", "-"); //为什么？
-
-		doc = doc.replace("@FrmID", this.getFrmID());
-
-		return doc;
-	}
 	public final String getMethodDocJavaScriptDemo() throws Exception {
 		String file = bp.difference.SystemConfig.getCCFlowAppPath() + "WF/CCBill/Admin/MethodDoc/MethodDocDemoJS.txt";
 		String doc = DataType.ReadTextFile(file); //读取文件.
@@ -144,16 +134,6 @@ public class MethodFunc extends EntityNoName
 	public final String Gener_MethodDoc_SQL() throws Exception {
 		return this.getMethodDocSQL();
 	}
-
-	/**
-	 * 获得SQL脚本
-	 * @return
-	 */
-	public String SaveSQLScript(String sql) throws Exception
-	{
-		this.setMethodDocSQL(sql);
-		return "保存成功.";
-	}
 	/** 
 	 获得或者设置js脚本.
 	*/
@@ -171,26 +151,6 @@ public class MethodFunc extends EntityNoName
 	public final void setMethodDocJavaScript(String value) throws Exception {
 
 		this.SaveBigTxtToDB("JSScript", value);
-
-	}
-
-	/**
-	 获得或者设置ts脚本.
-	 */
-	public final String getMethodDocTypeScript() throws Exception {
-		String strs = this.GetBigTextFromDB("TSScript");
-		if (DataType.IsNullOrEmpty(strs) == true)
-		{
-			return this.getMethodDocTypeScriptDemo();
-		}
-
-		strs = strs.replace("/#", "+");
-		strs = strs.replace("/$", "-");
-		return strs;
-	}
-	public final void setMethodDocTypeScript(String value) throws Exception {
-
-		this.SaveBigTxtToDB("TSScript", value);
 
 	}
 

@@ -3,38 +3,39 @@ package bp.wf.httphandler;
 import bp.da.*;
 import bp.sys.*;
 import bp.web.*;
-import bp.en.*;
+import bp.en.*; import bp.en.Map;
 import bp.wf.template.*;
 import bp.difference.*;
 import bp.wf.template.sflow.*;
+import bp.*;
 import bp.wf.*;
 import java.util.*;
 
-/**
+/** 
  页面功能实体
 */
 public class CCMobile_MyFlow extends bp.difference.handler.DirectoryPageBase
 {
-	/**
+	/** 
 	 构造函数
 	*/
 	public CCMobile_MyFlow() throws Exception {
 		WebUser.setSheBei("Mobile");
 	}
-	/**
+	/** 
 	 获得工作节点
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String GenerWorkNode() throws Exception {
 
 		WF_MyFlow en = new WF_MyFlow();
 		return en.GenerWorkNode();
 	}
-	/**
+	/** 
 	 绑定多表单中获取节点表单的数据
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String GetNoteValue() throws Exception {
 		int fk_node = this.getNodeID();
@@ -131,10 +132,10 @@ public class CCMobile_MyFlow extends bp.difference.handler.DirectoryPageBase
 
 		return bp.tools.Json.ToJson(dt);
 	}
-	/**
+	/** 
 	 获得toolbar
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String InitToolBar() throws Exception {
 		DataSet ds = new DataSet();
@@ -240,7 +241,7 @@ public class CCMobile_MyFlow extends bp.difference.handler.DirectoryPageBase
 
 
 					///#region 增加到达延续子流程节点。
-				if (nd.getSubFlowYanXuNum() > 0)
+				if (nd.getSubFlowYanXuNum() >= 0)
 				{
 					SubFlowYanXus ygflows = new SubFlowYanXus(this.getNodeID());
 					for (SubFlowYanXu item : ygflows.ToJavaList())
@@ -268,11 +269,11 @@ public class CCMobile_MyFlow extends bp.difference.handler.DirectoryPageBase
 					{
 						mysql = "SELECT  top 1 NDTo FROM ND" + Integer.parseInt(nd.getFlowNo()) + "Track A WHERE A.NDFrom=" + this.getNodeID() + " AND ActionType=1 ORDER BY WorkID DESC";
 					}
-					else if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
+					else if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
 					{
 						mysql = "SELECT * FROM ( SELECT  NDTo FROM ND" + Integer.parseInt(nd.getFlowNo()) + "Track A WHERE A.NDFrom=" + this.getNodeID() + " AND ActionType=1 ORDER BY WorkID DESC ) WHERE ROWNUM =1";
 					}
-					else if (SystemConfig.getAppCenterDBType() == DBType.MySQL || bp.difference.SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL  || bp.difference.SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
+					else if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
 					{
 						mysql = "SELECT  NDTo FROM ND" + Integer.parseInt(nd.getFlowNo()) + "Track A WHERE A.NDFrom=" + this.getNodeID() + " AND ActionType=1 ORDER BY WorkID  DESC limit 1,1";
 					}
@@ -392,7 +393,6 @@ public class CCMobile_MyFlow extends bp.difference.handler.DirectoryPageBase
 		gwf.setWorkID(this.getWorkID());
 		int i = gwf.RetrieveFromDBSources();
 		gwf.setTitle(title); //标题.
-		gwf.setNodeName(nd.getFWCNodeName()); //节点意见名称
 		gwf.Update();
 
 
@@ -422,9 +422,9 @@ public class CCMobile_MyFlow extends bp.difference.handler.DirectoryPageBase
 		WF_CCForm ccform = new WF_CCForm();
 		return ccform.AttachmentUpload_Down();
 	}
-	/**
+	/** 
 	 查询
-	 @return
+	 @return 
 	*/
 	public final String RetrieveFieldGroup() throws Exception {
 		String FrmID = this.GetRequestVal("FrmID");

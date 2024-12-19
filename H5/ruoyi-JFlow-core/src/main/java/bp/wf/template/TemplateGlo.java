@@ -6,7 +6,6 @@ import bp.web.*;
 import bp.en.*; import bp.en.Map;
 import bp.difference.*;
 import bp.wf.Glo;
-import bp.wf.template.Printer.FrmPrintTemplate;
 import bp.wf.template.sflow.*;
 import bp.wf.template.frm.*;
 import bp.*;
@@ -26,17 +25,17 @@ import java.util.concurrent.ConcurrentLinkedDeque;
 
 import static bp.tools.StringHelper.padLeft;
 
-/**
+/** 
  流程模版的操作
 */
 public class TemplateGlo
 {
-	/**
+	/** 
 	 装载流程模板
-
+	 
 	 @param fk_flowSort 流程类别
 	 @param path 流程名称
-	 @return
+	 @return 
 	*/
 
 	public static Flow LoadFlowTemplate(String fk_flowSort, String path, ImpFlowTempleteModel model, String SpecialFlowNo) throws Exception {
@@ -79,7 +78,7 @@ public class TemplateGlo
 		switch (model)
 		{
 			case AsNewFlow: //做为一个新流程.
-				fl.setNo(fl.GenerNewNo());
+				fl.setNo(fl.getGenerNewNo());
 				fl.DoDelData();
 				fl.DoDelete(); //删除可能存在的垃圾.
 				fl.Insert();
@@ -136,47 +135,21 @@ public class TemplateGlo
 					continue;
 				case "name":
 					break;
-				case "atpara":
-					if(DataType.IsNullOrEmpty(val)==false){
-						AtPara atPara = new AtPara(val);
-						String item = atPara.GetValStrByKey("DTSSpecNodes");
-						if(DataType.IsNullOrEmpty(item) == false){
-							String[] nodeIDs = item.split(",");
-							String nodeIDStr = "";
-							for(String nodeID : nodeIDs){
-								//节点编号长度小于流程编号长度则为异常数据，异常数据不进行处理
-								if (nodeID.length() < iOldFlowLength)
-									throw new RuntimeException("@导入模板名称：" + oldFlowName + "；节点WF_Flow下DTSSpecNodes值错误:" + val);
-								nodeIDStr += flowID + nodeID.substring(iOldFlowLength)+",";
-							}
-							if(nodeIDStr.endsWith(","))
-								nodeIDStr = nodeIDStr.substring(0,nodeIDStr.length()-1);
-							atPara.SetVal("DTSSpecNodes",nodeIDStr);
-							val = atPara.GenerAtParaStrs();
-						}
-
-					}
-					break;
 				default:
 					break;
 			}
 			fl.SetValByKey(dc.ColumnName, val);
 		}
 		fl.setFlowSortNo(fk_flowSort);
-		if (DBAccess.IsExitsObject(fl.getPTable()) == true)
-			fl.setPTable(null);
+		//if (DBAccess.IsExitsObject(fl.getPTable()) == true)
+		fl.setPTable("ND"+Integer.parseInt(fl.getNo())+"Rpt");
 
-		//修改成当前登录人所在的组织
+		//修改成当前登陆人所在的组织
 		fl.setOrgNo(WebUser.getOrgNo());
 		fl.SetValByKey("Creater",WebUser.getNo());
 		if (DataType.IsNullOrEmpty(flowName) == false)
 			fl.setName(flowName);
-		if(fl.getFlowDevModel() == FlowDevModel.JiJian){
-			//修改FrmUrl的值
-			fl.setFrmUrl("ND"+Integer.parseInt(fl.getNo())+"01");
-		}
 		fl.Update();
-
 		//判断该流程是否是公文流程，存在BuessFields、FlowBuessType、FK_DocType=01
 		Attrs attrs = fl.getEnMap().getAttrs();
 		if (attrs.contains("FlowBuessType") == true)
@@ -207,8 +180,8 @@ public class TemplateGlo
 				{
 					case "enname":
 					case "keyofen":
-					case "ctrlid": //升级经典表单的时候,新增加的字段 add by zhoupeng 2016.11.21
-					case "frmid": //升级经典表单的时候,新增加的字段 add by zhoupeng 2016.11.21
+					case "ctrlid": //升级傻瓜表单的时候,新增加的字段 add by zhoupeng 2016.11.21
+					case "frmid": //升级傻瓜表单的时候,新增加的字段 add by zhoupeng 2016.11.21
 						val = val.replace("ND" + oldFlowID, "ND" + flowID);
 						break;
 					default:
@@ -302,48 +275,7 @@ public class TemplateGlo
 			switch (dt.TableName)
 			{
 				case "WF_Flow": //模版文件。
-				case "WF_SyncDataField":
 					continue;
-				case "WF_SyncData":
-					DataTable fieldDt = ds.GetTableByName("WF_SyncDataField");
-					SyncDataField syncDataField = null;
-					for(DataRow dr:dt.Rows){
-						SyncData syncData = new SyncData();
-						for(DataColumn dc :dt.Columns){
-							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
-							if (val == null)
-								continue;
-							if(dc.ColumnName.toLowerCase().equals("flowno"))
-								val = fl.getNo();
-							syncData.SetValByKey(dc.ColumnName, val);
-						}
-						String mypk = syncData.getMyPK();
-						String newMyPK = DBAccess.GenerGUID(0, null, null);
-						//判断是否有SyncDataField
-						for(DataRow drr : fieldDt.Rows){
-							String refPKVal = drr.getValue("RefPKVal").toString();
-							if(refPKVal.equals(mypk)==false)
-								continue;
-							syncDataField = new SyncDataField();
-							for(DataColumn dc :fieldDt.Columns){
-								String val = drr.getValue(dc.ColumnName) == null ? null: drr.getValue(dc.ColumnName).toString();
-								if (val == null)
-									continue;
-								if(dc.ColumnName.toLowerCase().equals("refpkval"))
-									val = mypk;
-								if(dc.ColumnName.toLowerCase().equals("flowno"))
-									val = fl.getNo();
-								syncDataField.SetValByKey(dc.ColumnName, val);
-							}
-							syncDataField.setMyPK(syncDataField.getRefPKVal()+"_"+syncDataField.getAttrKey());
-							syncDataField.Insert();
-							continue;
-						}
-						syncData.setMyPK(newMyPK);
-						syncData.Insert();
-					}
-					break;
-
 				case "WF_NodeSubFlow": //延续子流程.
 					for (DataRow dr : dt.Rows)
 					{
@@ -543,7 +475,7 @@ public class TemplateGlo
 
 						try
 						{
-							//Files.copy(Paths.get(info.getParent() + "/" + bt.getMyPK() + ".rtf"), Paths.get(SystemConfig.getPathOfWebApp() + "/DataUser/CyclostyleFile/" + bt.getMyPK() + ".rtf"), StandardCopyOption.COPY_ATTRIBUTES, StandardCopyOption.REPLACE_EXISTING);
+							Files.copy(Paths.get(info.getParent() + "/" + bt.getMyPK() + ".rtf"), Paths.get(SystemConfig.getPathOfWebApp() + "/DataUser/CyclostyleFile/" + bt.getMyPK() + ".rtf"), StandardCopyOption.COPY_ATTRIBUTES, StandardCopyOption.REPLACE_EXISTING);
 						}
 						catch (RuntimeException ex)
 						{
@@ -588,9 +520,9 @@ public class TemplateGlo
 							fn.SetValByKey(dc.ColumnName, val);
 						}
 						// 开始插入。
-						if (fn.getFrmID().equals(""))
+						if (fn.getFKFrm().equals(""))
 							continue;
-						fn.setMyPK(fn.getFrmID() + "_" + fn.getNodeID()+"_"+fl.getNo());
+						fn.setMyPK(fn.getFKFrm() + "_" + fn.getNodeID()+"_"+fl.getNo());
 						try{
 							fn.Insert();
 						}catch(Exception e){
@@ -633,17 +565,8 @@ public class TemplateGlo
 							}
 							cd.SetValByKey(dc.ColumnName, val);
 						}
-						if(cd.getCondType() !=CondType.Flow){
-							cd.setRefPKVal(fl.getNo()+"_"+cd.getNodeID()+"_"+cd.getToNodeID());
-						}
-						if (cd.getCondType() == CondType.Flow)
-							cd.setRefPKVal(String.valueOf(cd.getNodeID()));
+						cd.setRefPKVal(fl.getNo()+"_"+cd.getNodeID()+"_"+cd.getToNodeID());
 						cd.setFlowNo(fl.getNo());
-						cd.setRefFlowNo(fl.getNo());
-						int specOperWay = cd.GetValIntByKey("SpecOperWay");
-						if(specOperWay == 10 || specOperWay == 11 ||specOperWay==24){
-							cd.SetValByKey(CondAttr.SpecOperPara,flowID + cd.getSpecOperPara().substring(iOldFlowLength));
-						}
 						cd.setMyPK(DBAccess.GenerGUID(0, null, null));
 						cd.DirectInsert();
 					}
@@ -766,7 +689,7 @@ public class TemplateGlo
 						}
 						try
 						{
-							//如果部门不属于本组织的，就要删除.
+							//如果部门不属于本组织的，就要删除.  
 							if (bp.wf.Glo.getCCBPMRunModel() != CCBPMRunModel.Single)
 							{
 								bp.wf.port.admin2group.Dept dept = new bp.wf.port.admin2group.Dept(dp.getDeptNo());
@@ -780,83 +703,6 @@ public class TemplateGlo
 						catch (RuntimeException ex)
 						{
 						}
-					}
-					break;
-				case "WF_TemplateNode":
-					for (DataRow dr : dt.Rows)
-					{
-						bp.wf.template.TemplateNode nd = new bp.wf.template.TemplateNode();
-						nd.SetValByKey(NodeAttr.NodeID,Integer.parseInt(flowID + dr.getValue(NodeAttr.NodeID).toString().substring(iOldFlowLength)));
-						nd.RetrieveFromDBSources();
-						for (DataColumn dc : dt.Columns)
-						{
-							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
-							switch (dc.ColumnName.toLowerCase())
-							{
-								case "nodeid":
-									if (val.length() < iOldFlowLength)
-									{
-										//节点编号长度小于流程编号长度则为异常数据，异常数据不进行处理
-										throw new RuntimeException("@导入模板名称：" + oldFlowName + "；节点WF_Node下nodeid值错误:" + val);
-									}
-									val = flowID + val.substring(iOldFlowLength);
-									break;
-								case "fk_flow":
-								case "fk_flowsort":
-									continue;
-								case "showsheets":
-								case "histonds":
-								case "groupstands": //去除不必要的替换
-									String key = "@" + flowID;
-									val = val.replace(key, "@");
-									break;
-								default:
-									break;
-							}
-							nd.SetValByKey(dc.ColumnName, val);
-						}
-						nd.SetValByKey(NodeAttr.FK_Flow,fl.getNo());
-						nd.DirectInsert();
-					}
-					break;
-				case "WF_NodeWorkCheck":
-					for (DataRow dr : dt.Rows)
-					{
-						bp.wf.template.NodeWorkCheck nd = new bp.wf.template.NodeWorkCheck();
-						nd.SetValByKey(NodeAttr.NodeID,Integer.parseInt(flowID + dr.getValue(NodeAttr.NodeID).toString().substring(iOldFlowLength)));
-						int i=nd.RetrieveFromDBSources();
-						for (DataColumn dc : dt.Columns)
-						{
-							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
-							switch (dc.ColumnName.toLowerCase())
-							{
-								case "nodeid":
-									if (val.length() < iOldFlowLength)
-									{
-										//节点编号长度小于流程编号长度则为异常数据，异常数据不进行处理
-										throw new RuntimeException("@导入模板名称：" + oldFlowName + "；节点WF_Node下nodeid值错误:" + val);
-									}
-									val = flowID + val.substring(iOldFlowLength);
-									break;
-								case "fk_flow":
-								case "fk_flowsort":
-									continue;
-								case "showsheets":
-								case "histonds":
-								case "groupstands": //去除不必要的替换
-									String key = "@" + flowID;
-									val = val.replace(key, "@");
-									break;
-								default:
-									break;
-							}
-							nd.SetValByKey(dc.ColumnName, val);
-						}
-						nd.SetValByKey(NodeAttr.FK_Flow,fl.getNo());
-						if(i==0)
-							nd.DirectInsert();
-						else
-							nd.DirectUpdate();
 					}
 					break;
 				case "WF_Node": //导入节点信息.
@@ -900,13 +746,6 @@ public class TemplateGlo
 
 						nd.setFlowNo(fl.getNo());
 						nd.setFlowName(fl.getName());
-						//处理AtPara
-						AtPara ap = nd.getatPara();
-						if (ap.getHisHT().containsKey("ARDeptPara") && !DataType.IsNullOrEmpty(ap.GetValStrByKey("ARDeptPara"))){
-							String ardept = ap.GetValStrByKey("ARDeptPara");
-							ap.SetVal("ARDeptPara", flowID + ardept.substring(iOldFlowLength));
-							nd.SetValByKey("AtPara", ap.GenerAtParaStrs());
-						}
 						try
 						{
 
@@ -920,18 +759,11 @@ public class TemplateGlo
 
 							try
 							{
-								if(nd.RetrieveFromDBSources() == 0)
-								{
-									nd.DirectInsert();
-								}
-								else
-								{
-									nd.DirectUpdate();
-								}
+								nd.DirectInsert();
 							}
 							catch (RuntimeException ex)
 							{
-								// var i2 = 11;
+								// var i2 = 11; 
 							}
 
 							//把抄送的信息也导入里面去.
@@ -1006,7 +838,7 @@ public class TemplateGlo
 						newNode.DirectUpdate();
 					}
 
-					//更新 GroupStaNDs . HisToND
+					//更新 GroupStaNDs . HisToND 
 					String sql = "UPDATE WF_Node SET GroupStaNDs=Replace(GroupStaNDs,'@" + Integer.parseInt(oldFlowNo) + "','@" + Integer.parseInt(fl.getNo()) + "'), HisToNDs=Replace(HisToNDs,'@" + Integer.parseInt(oldFlowNo) + "','@" + Integer.parseInt(fl.getNo()) + "') WHERE FK_Flow='" + fl.getNo() + "'";
 					DBAccess.RunSQL(sql);
 					break;
@@ -1269,17 +1101,11 @@ public class TemplateGlo
 					for (DataRow dr : dt.Rows)
 					{
 						MapExt md = new bp.sys.MapExt();
-						String text = "";
 						for (DataColumn dc : dt.Columns)
 						{
 							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
 							if (val == null)
 							{
-								continue;
-							}
-							if (dc.ColumnName.equals("HtmlText") == true)
-							{
-								text = dr.getValue(dc.ColumnName) == null ? "": dr.getValue(dc.ColumnName).toString();
 								continue;
 							}
 
@@ -1290,10 +1116,6 @@ public class TemplateGlo
 						//调整他的PK.
 						//md.InitPK();
 						md.Save(); //执行保存.
-						if (md.getExtType().equals("HtmlText") == true && DataType.IsNullOrEmpty(text) == false)
-						{
-							md.SaveBigNoteHtmlText(text);
-						}
 					}
 					break;
 				case "Sys_FrmImg":
@@ -1379,7 +1201,6 @@ public class TemplateGlo
 
 							switch (dc.ColumnName.toLowerCase())
 							{
-								case "refpkval":
 								case "fk_node":
 									if (val.equals("0") == false)
 									{
@@ -1402,7 +1223,7 @@ public class TemplateGlo
 							en.SetValByKey(dc.ColumnName, val);
 						}
 
-						//解决保存错误问题.
+						//解决保存错误问题. 
 						en.setMyPK(DBAccess.GenerGUID(0, null, null));
 						en.Insert();
 					}
@@ -1477,41 +1298,6 @@ public class TemplateGlo
 						ne.Insert();
 					}
 					break;
-				case "WF_CCRole": //FAppSets.xml。
-					//清空旧数据
-					String sqlDelete = "DELETE FROM WF_CCRole WHERE NodeID IN (SELECT NodeID FROM WF_Node WHERE FK_Flow='" + flowID + "')";
-					DBAccess.RunSQL(sqlDelete);
-					for (DataRow dr : dt.Rows)
-					{
-						CCRole ccRole = new CCRole();
-						for (DataColumn dc : dt.Columns)
-						{
-							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
-							if (val == null)
-							{
-								continue;
-							}
-
-							switch (dc.ColumnName.toLowerCase())
-							{
-								case "nodeid":
-									if (val.length() < iOldFlowLength)
-									{
-										//节点编号长度小于流程编号长度则为异常数据，异常数据不进行处理
-										throw new RuntimeException("@导入模板名称：" + oldFlowName + "；节点WF_CCRole下NodeID值错误:" + val);
-									}
-									val = flowID + val.substring(iOldFlowLength);
-									break;
-								default:
-									break;
-							}
-							ccRole.SetValByKey(dc.ColumnName, val);
-						}
-						ccRole.SetValByKey(CCRoleAttr.FlowNo,fl.getNo());
-						ccRole.setMyPK(String.valueOf(ccRole.getNodeID()));
-						ccRole.Insert();
-					}
-					break;
 				case "Sys_GroupField":
 					//foreach (DataRow dr in dt.Rows)
 					//{
@@ -1525,8 +1311,8 @@ public class TemplateGlo
 					//        {
 					//            case "enname":
 					//            case "keyofen":
-					//            case "ctrlid": //升级经典表单的时候,新增加的字段 add by zhoupeng 2016.11.21
-					//            case "frmid": //升级经典表单的时候,新增加的字段 add by zhoupeng 2016.11.21
+					//            case "ctrlid": //升级傻瓜表单的时候,新增加的字段 add by zhoupeng 2016.11.21
+					//            case "frmid": //升级傻瓜表单的时候,新增加的字段 add by zhoupeng 2016.11.21
 					//                val = val.replace("ND" + oldFlowID, "ND" + flowID);
 					//                break;
 					//            default:
@@ -1688,23 +1474,23 @@ public class TemplateGlo
 		//增加了两个默认值值 . 2016.11.15. 目的是让创建的节点，就可以使用.
 		nd.setCondModel(DirCondModel.ByDDLSelected); //默认的发送方向.
 		nd.setHisDeliveryWay(DeliveryWay.BySelected); //上一步发送人来选择.
-		nd.setFormType(NodeFormType.FoolForm); //设置为经典表单.
+		nd.setFormType(NodeFormType.FoolForm); //设置为傻瓜表单.
 		nd.setMark(String.valueOf(nodeID)); //类别
 		//如果是极简模式.
 		if (flow.getFlowDevModel() == FlowDevModel.JiJian)
 		{
 			nd.setFlowNo(flowNo);
-			nd.setFormType(NodeFormType.FoolForm); //设置为经典表单.
+			nd.setFormType(NodeFormType.FoolForm); //设置为傻瓜表单.
 			nd.setNodeFrmID( "ND" + Integer.parseInt(flow.getNo()) + "01");
 			nd.setFrmWorkCheckSta(FrmWorkCheckSta.Enable);
 			nd.DirectUpdate();
 			FrmNode fn = new FrmNode();
-			fn.setFrmID(nd.getNodeFrmID());
+			fn.setFKFrm(nd.getNodeFrmID());
 			fn.setEnableFWC(FrmWorkCheckSta.Enable);
 			fn.setNodeID(nd.getNodeID());
 			fn.setFlowNo(flowNo);
 			fn.setFrmSln(FrmSln.Readonly);
-			fn.setMyPK(fn.getFrmID() + "_" + fn.getNodeID() + "_" + fn.getFlowNo());
+			fn.setMyPK(fn.getFKFrm() + "_" + fn.getNodeID() + "_" + fn.getFlowNo());
 			//执行保存.
 			fn.Save();
 			//MapData md = new MapData();
@@ -1716,7 +1502,7 @@ public class TemplateGlo
 		//如果是累加.
 		if (flow.getFlowDevModel() == FlowDevModel.FoolTruck)
 		{
-			nd.setFormType(NodeFormType.FoolTruck); //设置为经典表单.
+			nd.setFormType(NodeFormType.FoolTruck); //设置为傻瓜表单.
 			nd.setNodeFrmID( "ND" + nodeID);
 			nd.setFrmWorkCheckSta (FrmWorkCheckSta.Disable);
 			nd.DirectUpdate();
@@ -1725,17 +1511,17 @@ public class TemplateGlo
 		//如果是绑定表单库的表单
 		if (flow.getFlowDevModel() == FlowDevModel.RefOneFrmTree)
 		{
-			nd.setFormType(NodeFormType.RefOneFrmTree); //设置为经典表单.
+			nd.setFormType(NodeFormType.RefOneFrmTree); //设置为傻瓜表单.
 			nd.setNodeFrmID( flow.getFrmUrl());
 			nd.setFrmWorkCheckSta(FrmWorkCheckSta.Enable);
 			nd.DirectUpdate();
 			FrmNode fn = new FrmNode();
-			fn.setFrmID(nd.getNodeFrmID());
+			fn.setFKFrm(nd.getNodeFrmID());
 			fn.setEnableFWC(FrmWorkCheckSta.Enable);
 			fn.setNodeID(nd.getNodeID());
 			fn.setFlowNo(flowNo);
 			fn.setFrmSln(FrmSln.Readonly);
-			fn.setMyPK(fn.getFrmID() + "_" + fn.getNodeID() + "_" + fn.getFlowNo());
+			fn.setMyPK(fn.getFKFrm() + "_" + fn.getNodeID() + "_" + fn.getFlowNo());
 			//执行保存.
 			fn.Save();
 
@@ -1754,24 +1540,6 @@ public class TemplateGlo
 			nd.setHisFormType (NodeFormType.SelfForm);
 			nd.setFormUrl (flow.getFrmUrl());
 			nd.DirectUpdate();
-		}
-		//如果是绑定表单库的表单
-		if (flow.getFlowDevModel() == FlowDevModel.EntityTS)
-		{
-			nd.setFormType(NodeFormType.EntityTS); //设置为经典表单.
-			nd.setFormUrl( flow.getFrmUrl());
-			nd.setFrmWorkCheckSta(FrmWorkCheckSta.Enable);
-			nd.DirectUpdate();
-			FrmNode fn = new FrmNode();
-			fn.setFrmID(flow.getFrmUrl());
-			fn.setEnableFWC(FrmWorkCheckSta.Enable);
-			fn.setNodeID(nd.getNodeID());
-			fn.setFlowNo(flowNo);
-			fn.setFrmSln(FrmSln.Readonly);
-			fn.setMyPK(fn.getFrmID() + "_" + fn.getNodeID() + "_" + fn.getFlowNo());
-			//执行保存.
-			fn.Save();
-
 		}
 		nd.setFlowNo(flowNo);
 		nd.Insert();
@@ -1846,41 +1614,41 @@ public class TemplateGlo
 		return nd;
 	}
 	private static void CreatePushMsg(Node nd) throws Exception {
-		// 创建发送短消息,为默认的消息.
+		/*创建发送短消息,为默认的消息.*/
 		bp.wf.template.PushMsg pm = new bp.wf.template.PushMsg();
-		pm.Delete(PushMsgAttr.NodeID, nd.getNodeID()); //删除已经存在的.
+		int i = pm.Retrieve(PushMsgAttr.FK_Event, EventListNode.SendSuccess, PushMsgAttr.FK_Node, nd.getNodeID(), PushMsgAttr.FK_Flow, nd.getFlowNo());
+		if (i == 0)
+		{
+			pm.setFKEvent(EventListNode.SendSuccess);
+			pm.setFK_Node(nd.getNodeID());
+			pm.setFK_Flow(nd.getFlowNo());
 
-		//设置节点发送成功消息提醒.
-		pm.setEventNo(EventListNode.SendSuccess);
-		pm.setNodeID(nd.getNodeID());
-		pm.setFlowNo(nd.getFlowNo());
-		pm.setPushWayNo("TodoEmps");
-		pm.setSMSPushModel("Email");
-		pm.setMyPK(DBAccess.GenerGUID(0, null, null));
-		pm.Insert();
+			pm.setSMSPushWay(1); // 发送短消息.
+			pm.setSMSPushModel("Email");
+			pm.setMyPK(DBAccess.GenerGUID(0, null, null));
+			pm.Insert();
+		}
 
 		//设置退回消息提醒.
-		pm.setEventNo(EventListNode.ReturnAfter);
-		pm.setNodeID(nd.getNodeID());
-		pm.setFlowNo(nd.getFlowNo());
-		pm.setPushWayNo("TodoEmps");
-		pm.setMyPK(DBAccess.GenerGUID(0, null, null));
-		pm.Insert();
+		i = pm.Retrieve(PushMsgAttr.FK_Event, EventListNode.ReturnAfter, PushMsgAttr.FK_Node, nd.getNodeID(), PushMsgAttr.FK_Flow, nd.getFlowNo());
+		if (i == 0)
+		{
+			pm.setFKEvent(EventListNode.ReturnAfter);
+			pm.setFK_Node(nd.getNodeID());
+			pm.setFK_Flow(nd.getFlowNo());
 
-		//设置撤销消息提醒.
-		pm.setEventNo(EventListNode.UndoneAfter);
-		pm.setNodeID(nd.getNodeID());
-		pm.setFlowNo(nd.getFlowNo());
-		pm.setPushWayNo("TodoEmps");
-		pm.setMyPK(DBAccess.GenerGUID(0, null, null));
-		pm.Insert();
+			pm.setSMSPushWay(1); // 发送短消息.
+			pm.setMailPushWay(0); //不发送邮件消息.
+			pm.setMyPK(DBAccess.GenerGUID(0, null, null));
+			pm.Insert();
+		}
 	}
 
-	/**
+	/** 
 	 检查当前人员是否有修改该流程模版的权限.
-
+	 
 	 @param flowNo
-	 @return
+	 @return 
 	*/
 	public static boolean CheckPower(String flowNo)
 	{
@@ -1897,11 +1665,11 @@ public class TemplateGlo
 		return doc;
 	}
 
-	/**
+	/** 
 	 创建流程.
 	 @param flowSort
 	 @param filePath
-	 @return
+	 @return 
 	 @exception Exception
 	*/
 	public static Flow NewFlowByBPMN(String flowSort, String filePath) throws Exception {
@@ -2128,9 +1896,9 @@ public class TemplateGlo
 
 		return fl;
 	}
-	/**
+	/** 
 	 创建一个流程模版
-
+	 
 	 @param flowSort 流程类别
 	 @param flowName 名称
 	 @param dsm 存储方式
@@ -2153,7 +1921,6 @@ public class TemplateGlo
 				}
 			}
 
-			flow.SetValByKey("PTable",  ptable);
 			flow.setPTable(ptable);
 			flow.setFlowSortNo(flowSort);
 			flow.setFlowMark(flowMark);
@@ -2218,15 +1985,15 @@ public class TemplateGlo
 			nd.setX(200);
 			nd.setY(150);
 			nd.setNodePosType(NodePosType.Start);
-			nd.setHisReturnRole(ReturnRole.CanNotReturn); //不能退回.
+			nd.setHisReturnRole(ReturnRole.CanNotReturn); //不能退回. @hongyan.
 			nd.setIcon("前台");
 			nd.setMark(flow.getNo() + "01");
 			//增加了两个默认值值 . 2016.11.15. 目的是让创建的节点，就可以使用.
 			nd.setCondModel(DirCondModel.ByDDLSelected); //默认的发送方向.
 			nd.setHisDeliveryWay(DeliveryWay.BySelected); //上一步发送人来选择.
-			nd.setFormType(NodeFormType.FoolForm); //设置为经典表单.
+			nd.setFormType(NodeFormType.FoolForm); //设置为傻瓜表单.
 
-			//如果是集团模式.
+			//如果是集团模式.   
 			if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
 			{
 				if (DataType.IsNullOrEmpty(WebUser.getOrgNo()) == true)
@@ -2238,9 +2005,7 @@ public class TemplateGlo
 
 				//把本组织加入进去.
 				FlowOrg fo = new FlowOrg();
-				String mypk = WebUser.getOrgNo() + "_" + nd.getFlowNo();
-				fo.Delete("MyPK", mypk);
-				fo.SetValByKey("MyPK", mypk);
+				fo.Delete(FlowOrgAttr.FlowNo, nd.getFlowNo());
 				fo.setFlowNo(nd.getFlowNo());
 				fo.setOrgNo(WebUser.getOrgNo());
 				fo.Insert();
@@ -2263,7 +2028,7 @@ public class TemplateGlo
 
 			nd = new Node();
 
-			//为创建节点设置默认值
+			//为创建节点设置默认值 
 			String fileNewNode = SystemConfig.getPathOfDataUser() + "XML/DefaultNewNodeAttr.xml";
 			if ((new File(fileNewNode)).isFile() == true && 1 == 2)
 			{
@@ -2287,7 +2052,7 @@ public class TemplateGlo
 				//增加了两个默认值值 . 2016.11.15. 目的是让创建的节点，就可以使用.
 				nd.setCondModel(DirCondModel.ByDDLSelected); //默认的发送方向.
 				nd.setHisDeliveryWay(DeliveryWay.BySelected); //上一步发送人来选择.
-				nd.setFormType(NodeFormType.FoolForm); //设置为经典表单.
+				nd.setFormType(NodeFormType.FoolForm); //设置为傻瓜表单.
 			}
 
 			nd.setNodeID(Integer.parseInt(flow.getNo() + "02"));
@@ -2296,7 +2061,7 @@ public class TemplateGlo
 			nd.setFlowNo(flow.getNo());
 			nd.setFlowName(flow.getName());
 			nd.setHisDeliveryWay(DeliveryWay.BySelected); //上一步发送人来选择.
-			nd.setFormType(NodeFormType.FoolForm); //设置为经典表单.
+			nd.setFormType(NodeFormType.FoolForm); //设置为傻瓜表单.
 			nd.setCondModel(DirCondModel.ByDDLSelected);
 
 			nd.setX(200);
@@ -2324,7 +2089,7 @@ public class TemplateGlo
 			String file = SystemConfig.getPathOfDataUser() + "XML/TempleteSheetOfStartNode.xml";
 			if ((new File(file)).isFile() == true && 1 == 2)
 			{
-				//throw new Exception("@开始节点表单模版丢失" + file);
+				//throw new Exception("@开始节点表单模版丢失" + file); 
 				/*如果存在开始节点表单模版*/
 				DataSet ds = new DataSet();
 				ds.readXml(file);
@@ -2337,16 +2102,6 @@ public class TemplateGlo
 			if (1 == 1)
 			{
 				String frmID = "ND" + Integer.parseInt(flow.getNo() + "01");
-				//创建表单ID。
-				int groupID = DBAccess.RunSQLReturnValInt("SELECT MAX(GroupID) FROM Sys_MapAttr WHERE FK_MapData='" + frmID + "'", 0);
-				if (groupID == 0)
-				{
-					GroupField gf = new GroupField();
-					gf.setLab("基本信息");
-					gf.setFrmID(frmID);
-					gf.Insert();
-					groupID = (int) gf.getOID();
-				}
 
 				MapAttr attr = new MapAttr();
 				attr.setMyPK(frmID + "_SQR");
@@ -2355,9 +2110,8 @@ public class TemplateGlo
 				attr.setDefValReal("@WebUser.Name");
 				attr.setUIVisible(true);
 				attr.setUIIsEnable(false);
-				attr.setFrmID(frmID);
+				attr.setFrmID( frmID);
 				attr.setColSpan(1);
-				attr.setGroupID(groupID);
 				attr.Insert();
 
 				attr = new MapAttr();
@@ -2367,10 +2121,9 @@ public class TemplateGlo
 				attr.setDefValReal("@RDT");
 				attr.setUIVisible(true);
 				attr.setUIIsEnable(false);
-				attr.setFrmID(frmID);
+				attr.setFrmID( frmID);
 				attr.setMyDataType(DataType.AppDateTime);
 				attr.setColSpan(1);
-				attr.setGroupID(groupID);
 				attr.Insert();
 
 				attr = new MapAttr();
@@ -2380,9 +2133,8 @@ public class TemplateGlo
 				attr.setDefValReal("@WebUser.FK_DeptName");
 				attr.setUIVisible(true);
 				attr.setUIIsEnable(false);
-				attr.setFrmID(frmID);
+				attr.setFrmID( frmID);
 				attr.setColSpan(3);
-				attr.setGroupID(groupID);
 				attr.Insert();
 			}
 
@@ -2437,9 +2189,9 @@ public class TemplateGlo
 
 		return flow.getNo();
 	}
-	/**
+	/** 
 	 删除节点.
-
+	 
 	 @param nodeid
 	*/
 	public static void DeleteNode(int nodeid) throws Exception {

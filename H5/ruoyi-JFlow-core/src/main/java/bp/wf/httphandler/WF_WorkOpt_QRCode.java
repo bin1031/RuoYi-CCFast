@@ -127,13 +127,16 @@ public class WF_WorkOpt_QRCode extends bp.difference.handler.DirectoryPageBase
 		{
 			url = bp.difference.SystemConfig.getHostURL() + "/WF/WorkOpt/QRCode/ScanGuide.htm?WorkID=" + this.getWorkID() + "&FK_Node=" + this.getNodeID() + "&FK_Flow=" + this.getFlowNo();
 		}
-		String tempPath = bp.difference.SystemConfig.getPathOfTemp();
+		String tempPath = "";
 
+		if (this.getWorkID() == 0)
+			tempPath = bp.difference.SystemConfig.getPathOfTemp() + this.getFlowNo() + ".png";
+		else
+			tempPath = bp.difference.SystemConfig.getPathOfTemp() + this.getWorkID() + ".png";
 		String fileName =  this.getFK_Flow() + ".png";
 		if(this.getWorkID()!=0)
 			fileName = this.getWorkID()+".png";
-
-		QrCodeUtil.createQrCode(url, tempPath, fileName, "png");
+		QrCodeUtil.createQrCode(url,tempPath,fileName,"png");
 		//返回url.
 		return url;
 	}
@@ -191,97 +194,6 @@ public class WF_WorkOpt_QRCode extends bp.difference.handler.DirectoryPageBase
 
 		return "err@没有判断的模式.";
 
-	}
-
-	/**
-	 * vue3 二维码扫描接口
-	 */
-	public final String GenerCode_Init_Vue3()
-	{
-		String url = bp.difference.SystemConfig.getHostURLVue3() + "/#/CCMobile/ScanGuide?WorkID=" + this.getWorkID() + "&FK_Node=" + this.getNodeID() + "&FK_Flow=" + this.getFlowNo();
-		String tempPath = bp.difference.SystemConfig.getPathOfTemp();
-
-		String fileName =  this.getFK_Flow() + ".png";
-		if(this.getWorkID()!=0)
-			fileName = this.getWorkID()+".png";
-
-		QrCodeUtil.createQrCode(url, tempPath, fileName, "png");
-		//返回url.
-		return url;
-	}
-	public final String ScanGuide_Init_Vue3() throws Exception {
-		if(this.getNodeID() == 0){
-			return ScanGuide_Init_Dict();
-		}
-		NodeExt ne = new NodeExt(this.getNodeID());
-		int val = ne.GetValIntByKey(BtnAttr.QRCodeRole);
-
-		if (val == 0)
-		{
-			return "err@流程表单扫描已经关闭不允许扫描.";
-		}
-
-		// 如果不需要权限 就可以查看表单.
-		if (val == 1)
-		{
-			if (DataType.IsNullOrEmpty(WebUser.getNo()) == true)
-			{
-				Dev2Interface.Port_Login("Guest");
-			}
-			String token = bp.wf.Dev2Interface.Port_GenerToken();
-
-			return "url@/CCMobile/MyView.htm?WorkID=" + this.getWorkID() + "&FK_Flow=" + this.getFlowNo() + "&FK_Node=" + this.getNodeID() + "&Token=" + token;
-		}
-
-		// 如果需要权限才能查看表单.
-		if (val == 2)
-		{
-			//判断是否登录?
-			if (DataType.IsNullOrEmpty(WebUser.getNo()) == true)
-			{
-				return "url@Login.htm?WorkID=" + this.getWorkID() + "&FK_Flow=" + this.getFlowNo() + "&FK_Node=" + this.getNodeID() + "&QRCodeRole=2";
-			}
-
-			return "url@/CCMobile/MyView.htm?WorkID=" + this.getWorkID() + "&FK_Flow=" + this.getFlowNo() + "&FK_Node=" + this.getNodeID();
-		}
-
-		//外部账户协作模式处理工作.
-		if (val == 3)
-		{
-			if (DataType.IsNullOrEmpty(GuestUser.getNo()) == true)
-			{
-				return "url@Login.htm?WorkID=" + this.getWorkID() + "&FK_Flow=" + this.getFlowNo() + "&FK_Node=" + this.getNodeID() + "&QRCodeRole=2";
-			}
-
-			GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
-			if (gwf.getNodeID() != this.getNodeID())
-			{
-				return "err@二维码过期";
-			}
-
-			HuiQian_AddGuest(this.getWorkID(), this.getNodeID());
-
-
-			return "url@/CCMobile/MyFlowView.htm?WorkID=" + this.getWorkID() + "&FK_Flow=" + this.getFlowNo() + "&FK_Node=" + this.getNodeID();
-		}
-
-		return "err@没有判断的模式.";
-
-	}
-
-	/**
-	 * 实体的二维码扫描初始化
-	 * @return
-	 * @throws Exception
-	 */
-	public final String ScanGuide_Init_Dict() throws Exception {
-		if (DataType.IsNullOrEmpty(WebUser.getNo()) == true)
-		{
-			Dev2Interface.Port_Login("Guest");
-		}
-		String token = bp.wf.Dev2Interface.Port_GenerToken();
-
-		return "url@/WF/CCBill/MyDictFrameWork.htm?MethodNo=" + this.GetRequestVal("MethodNo") + "&WorkID=" + this.getWorkID() + "&FrmID=" + this.getFrmID() +"&MenuNo="+this.GetRequestVal("MenuNo")+ "&Token=" + token;
 	}
 
 	private void HuiQian_AddGuest(long workid, int fk_node) throws Exception {

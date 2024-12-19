@@ -6,12 +6,10 @@ import bp.en.*; import bp.en.Map;
 import bp.port.*;
 import bp.difference.*;
 import bp.*;
-import bp.tools.Json;
-import bp.web.WebUser;
 import bp.wf.*;
 import java.util.*;
 
-/**
+/** 
  条件
 */
 public class Cond extends EntityMyPK
@@ -63,40 +61,38 @@ public class Cond extends EntityMyPK
 
 
 		///#region 参数属性.
-	/**
+	/** 
 	 指定人员方式
 	*/
 	public final SpecOperWay getSpecOperWay() {
-		return SpecOperWay.forValue(this.GetValIntByKey(CondAttr.SpecOperWay, 0));
+		return SpecOperWay.forValue(this.GetParaInt(CondAttr.SpecOperWay, 0));
 	}
 	public final void setSpecOperWay(SpecOperWay value)  {
-		this.SetValByKey(CondAttr.SpecOperWay, value.getValue());
+		this.SetPara(CondAttr.SpecOperWay, value.getValue());
 	}
-	/**
+	/** 
 	 指定人员参数
 	*/
-	// Vue3 从Row中读写 @wanglu
 	public final String getSpecOperPara() {
-		return this.GetValStringByKey(CondAttr.SpecOperPara);
+		return this.GetParaString(CondAttr.SpecOperPara);
 	}
 	public final void setSpecOperPara(String value)  {
-		this.SetValByKey(CondAttr.SpecOperPara, value);
+		this.SetPara(CondAttr.SpecOperPara, value);
 	}
-	// end
-	/**
+	/** 
 	 求指定的人员.
 	*/
 	public final String getSpecOper() throws Exception {
-		int specOperWay  = this.GetValIntByKey(CondAttr.SpecOperWay,0);
-		if (specOperWay == 0 || specOperWay == 1 || specOperWay==2)
+		SpecOperWay way = this.getSpecOperWay();
+		if (way == SpecOperWay.CurrOper)
 		{
 			return bp.web.WebUser.getNo();
 		}
 
 
-		if (specOperWay == SpecOperWay.SpecNodeOper.getValue())
+		if (way == SpecOperWay.SpecNodeOper)
 		{
-			String sql = "SELECT FK_Emp FROM WF_GenerWorkerlist WHERE FK_Node=" + this.getSpecOperPara() + " AND WorkID=" + this.getWorkID();
+			String sql = "SELECT FK_Emp FROM WF_GenerWorkerlist WHERE NodeID=" + this.getSpecOperPara() + " AND WorkID=" + this.getWorkID();
 			String fk_emp = DBAccess.RunSQLReturnStringIsNull(sql, null);
 			if (fk_emp == null)
 			{
@@ -105,19 +101,9 @@ public class Cond extends EntityMyPK
 			return fk_emp;
 		}
 
-		if (specOperWay == SpecOperWay.SpecSheetField.getValue())
+		if (way == SpecOperWay.SpecSheetField)
 		{
-			if (this.en.getRow().containsKey(this.getSpecOperPara().replace("@", "").replace(this.en.getRptName()+"_","")) == false)
-			{
-				throw new RuntimeException("@您在配置方向条件时错误，求指定的人员的时候，按照指定的字段[" + this.getSpecOperPara() + "]作为处理人，但是该字段不存在。");
-			}
-
-			return this.en.GetValStringByKey(this.getSpecOperPara().replace("@", "").replace(this.en.getRptName()+"_",""));
-		}
-
-		if (specOperWay == SpecOperWay.CurrOper.getValue())
-		{
-			if (this.en.getRow().containsKey(this.getSpecOperPara().replace("@", "").replace(this.en.getRptName()+"_","")) == false)
+			if (this.en.getRow().containsKey(this.getSpecOperPara().replace("@", "")) == false)
 			{
 				throw new RuntimeException("@您在配置方向条件时错误，求指定的人员的时候，按照指定的字段[" + this.getSpecOperPara() + "]作为处理人，但是该字段不存在。");
 			}
@@ -125,7 +111,17 @@ public class Cond extends EntityMyPK
 			return this.en.GetValStringByKey(this.getSpecOperPara().replace("@", ""));
 		}
 
-		if (specOperWay == SpecOperWay.SpenEmpNo.getValue())
+		if (way == SpecOperWay.CurrOper)
+		{
+			if (this.en.getRow().containsKey(this.getSpecOperPara().replace("@", "")) == false)
+			{
+				throw new RuntimeException("@您在配置方向条件时错误，求指定的人员的时候，按照指定的字段[" + this.getSpecOperPara() + "]作为处理人，但是该字段不存在。");
+			}
+
+			return this.en.GetValStringByKey(this.getSpecOperPara().replace("@", ""));
+		}
+
+		if (way == SpecOperWay.SpenEmpNo)
 		{
 			if (DataType.IsNullOrEmpty(this.getSpecOperPara()) == false)
 			{
@@ -134,7 +130,7 @@ public class Cond extends EntityMyPK
 			return this.getSpecOperPara();
 		}
 
-		return "";
+		throw new RuntimeException("@配置异常，没有判断的条件类型。");
 	}
 
 		///#endregion 参数属性.
@@ -142,7 +138,7 @@ public class Cond extends EntityMyPK
 
 		///#region 基本属性.
 	public GERpt en = null;
-	/**
+	/** 
 	 数据来源
 	*/
 	public final ConnDataFrom getHisDataFrom() {
@@ -202,7 +198,7 @@ public class Cond extends EntityMyPK
 	public final void setDataFromText(String value){
 		this.SetValByKey(CondAttr.DataFromText, value);
 	}
-	/**
+	/** 
 	 流程编号
 	*/
 	public final String getFlowNo()  {
@@ -211,7 +207,7 @@ public class Cond extends EntityMyPK
 	public final void setFlowNo(String value){
 		this.SetValByKey(CondAttr.FK_Flow, value);
 	}
-	/**
+	/** 
 	 隶属流程编号，用于备份删除.
 	*/
 	public final String getRefFlowNo()  {
@@ -220,7 +216,7 @@ public class Cond extends EntityMyPK
 	public final void setRefFlowNo(String value){
 		this.SetValByKey(CondAttr.RefFlowNo, value);
 	}
-	/**
+	/** 
 	 数据源
 	*/
 	public final String getDBSrcNo()  {
@@ -229,7 +225,7 @@ public class Cond extends EntityMyPK
 	public final void setDBSrcNo(String value){
 		this.SetValByKey(CondAttr.FK_DBSrc, value);
 	}
-	/**
+	/** 
 	 备注
 	*/
 	public final String getNote()  {
@@ -238,7 +234,7 @@ public class Cond extends EntityMyPK
 	public final void setNote(String value){
 		this.SetValByKey(CondAttr.Note, value);
 	}
-	/**
+	/** 
 	 条件类型(表单条件，角色条件，部门条件，开发者参数)
 	*/
 	public final CondType getCondType() {
@@ -253,7 +249,7 @@ public class Cond extends EntityMyPK
 	public final void setCondTypeInt(int value){
 		this.SetValByKey(CondAttr.CondType, value);
 	}
-	/**
+	/** 
 	 节点ID
 	*/
 	public final int getNodeID()  {
@@ -262,7 +258,7 @@ public class Cond extends EntityMyPK
 	public final void setNodeID(int value){
 		this.SetValByKey(CondAttr.FK_Node, value);
 	}
-	/**
+	/** 
 	 对方向条件有效
 	*/
 	public final int getToNodeID()  {
@@ -311,7 +307,7 @@ public class Cond extends EntityMyPK
 		this.setMyPK(DBAccess.GenerGUID(0, null, null));
 		return super.beforeInsert();
 	}
-	/**
+	/** 
 	 清除数据缓存
 	*/
 	@Override
@@ -324,7 +320,6 @@ public class Cond extends EntityMyPK
 	@Override
 	protected void afterDelete() throws Exception
 	{
-		Log.DebugWriteInfo("用户[" + WebUser.getNo() + "]，执行删除方向条件，数据=" + bp.tools.Json.ToJson(this.ToDataTableField()));
 		Flow flow = new Flow(this.getFlowNo());
 		flow.ClearAutoNumCache(true);
 		super.afterDelete();
@@ -334,7 +329,7 @@ public class Cond extends EntityMyPK
 
 
 		///#region 实现基本的方方法
-	/**
+	/** 
 	 属性
 	*/
 	public final String getAttrNo()  {
@@ -362,7 +357,7 @@ public class Cond extends EntityMyPK
 		this.SetValByKey(CondAttr.AttrKey, attr.getKeyOfEn());
 		this.SetValByKey(CondAttr.AttrName, attr.getName());
 	}
-	/**
+	/** 
 	 要运算的实体属性
 	*/
 	public final String getAttrKey()  {
@@ -371,7 +366,7 @@ public class Cond extends EntityMyPK
 	public final void setAttrKey(String value){
 		this.SetValByKey(CondAttr.AttrKey, value);
 	}
-	/**
+	/** 
 	 属性名称
 	*/
 	public final String getAttrName()  {
@@ -380,7 +375,7 @@ public class Cond extends EntityMyPK
 	public final void setAttrName(String value){
 		this.SetValByKey(CondAttr.AttrName, value);
 	}
-	/**
+	/** 
 	 Idx
 	*/
 	public final int getIdx()  {
@@ -389,13 +384,13 @@ public class Cond extends EntityMyPK
 	public final void setIdx(int value){
 		this.SetValByKey(CondAttr.Idx, value);
 	}
-	/**
+	/** 
 	 计算方向
 	*/
 	public final boolean getJSFX()  {
 		return this.GetValBooleanByKey(CondAttr.JSFX);
 	}
-	/**
+	/** 
 	 操作的值
 	*/
 	public final String getOperatorValueT()  {
@@ -404,7 +399,7 @@ public class Cond extends EntityMyPK
 	public final void setOperatorValueT(String value){
 		this.SetValByKey(CondAttr.OperatorValueT, value);
 	}
-	/**
+	/** 
 	 运算符号
 	*/
 	public final String getOperatorNo() throws Exception {
@@ -447,7 +442,7 @@ public class Cond extends EntityMyPK
 
 		this.SetValByKey(CondAttr.FK_Operator, val);
 	}
-	/**
+	/** 
 	 运算值
 	*/
 	public final Object getOperatorValue() throws Exception {
@@ -464,7 +459,7 @@ public class Cond extends EntityMyPK
 			{
 				return getWebUser().Name;
 			}
-			if (s.equals("@WebUser.FK_Dept") == true || s.equals("@WebUser.DeptNo") == true)
+			if (s.equals("@WebUser.FK_Dept") == true)
 			{
 				return getWebUser().DeptNo;
 			}
@@ -478,7 +473,7 @@ public class Cond extends EntityMyPK
 	public final void setOperatorValue(Object value){
 		this.SetValByKey(CondAttr.OperatorValue, value instanceof String ? (String)value : null);
 	}
-	/**
+	/** 
 	 操作值Str
 	*/
 	public final String getOperatorValueStr() throws Exception {
@@ -486,13 +481,13 @@ public class Cond extends EntityMyPK
 		sql = sql.replace("~", "'");
 		return sql;
 	}
-	/**
+	/** 
 	 操作值int
 	*/
 	public final int getOperatorValueInt()  {
 		return this.GetValIntByKey(CondAttr.OperatorValue);
 	}
-	/**
+	/** 
 	 操作值boolen
 	*/
 	public final boolean getOperatorValueBool()  {
@@ -508,7 +503,7 @@ public class Cond extends EntityMyPK
 		_FID = value;
 	}
 
-	/**
+	/** 
 	 workid
 	*/
 	private long _WorkID = 0;
@@ -520,29 +515,29 @@ public class Cond extends EntityMyPK
 	{
 		_WorkID = value;
 	}
-	/**
+	/** 
 	 条件消息
 	*/
 	public String MsgOfCond = "";
-	/**
+	/** 
 	 上移
-
+	 
 	 @param fk_node 节点ID
 	*/
 	public final void DoUp(int fk_node) throws Exception {
 		int condtypeInt = this.getCondType().getValue();
 		this.DoOrderUp(CondAttr.FK_Node, String.valueOf(fk_node), CondAttr.CondType, String.valueOf(condtypeInt), CondAttr.Idx);
 	}
-	/**
+	/** 
 	 下移
-
+	 
 	 @param fk_node 节点ID
 	*/
 	public final void DoDown(int fk_node) throws Exception {
 		int condtypeInt = this.getCondType().getValue();
 		this.DoOrderDown(CondAttr.FK_Node, String.valueOf(fk_node), CondAttr.CondType, String.valueOf(condtypeInt), CondAttr.Idx);
 	}
-	/**
+	/** 
 	 方向条件-下移
 	*/
 	public final void DoDown2020Cond() throws Exception {
@@ -566,7 +561,7 @@ public class Cond extends EntityMyPK
 			this.DoOrderDown(CondAttr.FK_Node, this.getNodeID(), CondAttr.CondType, CondType.Node.getValue(), CondAttr.Idx);
 		}
 	}
-	/**
+	/** 
 	 方向条件-上移
 	*/
 	public final void DoUp2020Cond() throws Exception {
@@ -595,15 +590,15 @@ public class Cond extends EntityMyPK
 
 
 		///#region 构造方法
-	/**
+	/** 
 	 条件
 	*/
 	public Cond()
 	{
 	}
-	/**
+	/** 
 	 条件
-
+	 
 	 @param mypk
 	*/
 	public Cond(String mypk) throws Exception
@@ -616,7 +611,7 @@ public class Cond extends EntityMyPK
 
 
 		///#region 公共方法
-	/**
+	/** 
 	 这个条件能不能通过
 	*/
 	public boolean isPassed() throws Exception {
@@ -630,7 +625,7 @@ public class Cond extends EntityMyPK
 			{
 				en.SetValByKey("OID", this.getWorkID());
 				en.Retrieve();
-				en.ResetDefaultVal();
+				en.ResetDefaultVal(null, null, 0);
 				this.en = en;
 			}
 			catch (RuntimeException ex)
@@ -642,27 +637,7 @@ public class Cond extends EntityMyPK
 
 				///#endregion
 		}
-		if (this.getHisDataFrom()  == ConnDataFrom.CondEmp)
-		{
-			// region 按人员控制
-			String strs ="," + this.getOperatorValue().toString() + ",";
-			if (strs.contains("," + WebUser.getNo() + ",") == true)
-			{
-				//处理计算方向.
-				if (this.getJSFX() == false)
-					return true;
-				else
-					return false;
-			}else{
-				//处理计算方向.
-				if (this.getJSFX() == true)
-					return true;
-				else
-					return false;
 
-			}
-
-		}
 		if (this.getHisDataFrom() == ConnDataFrom.Stas)
 		{
 
@@ -719,18 +694,26 @@ public class Cond extends EntityMyPK
 			String subDeptStr = "";
 			if (this.getItIsSubDept())
 			{
-				String[] splitStrs = strs.split(",");
-				for (String str : splitStrs)
+				for (String str : strs.split("[,]", -1))
 				{
-					if(DataType.IsNullOrEmpty(str))
-						continue;
 					subDeptStr = GenerDeptNosString(str, subDeptStr);
 				}
 			}
 			strs += subDeptStr + ",";
 
 			//计算出来当前人员的所有部门.
-			DeptEmps sts = GetCondShengFenDepts();
+			DeptEmps sts = new DeptEmps();
+			sts.Retrieve(DeptEmpAttr.FK_Emp, this.getSpecOper(), null);
+			Emp emp = new Emp(this.getSpecOper());
+			emp.setUserID(this.getSpecOper());
+			if (emp.RetrieveFromDBSources() == 1)
+			{
+				DeptEmp de = new DeptEmp();
+				de.setDeptNo(emp.getDeptNo());
+				sts.AddEntity(de);
+			}
+
+
 			String strs1 = "";
 			for (DeptEmp st : sts.ToJavaList())
 			{
@@ -748,6 +731,8 @@ public class Cond extends EntityMyPK
 						return false;
 					}
 				}
+
+
 
 				strs1 += st.getDeptNo();
 			}
@@ -778,7 +763,6 @@ public class Cond extends EntityMyPK
 			sql = sql.replace("@WebUser.Name", bp.web.WebUser.getName());
 			sql = sql.replace("@WebUser.FK_DeptName", bp.web.WebUser.getDeptName());
 			sql = sql.replace("@WebUser.FK_Dept", bp.web.WebUser.getDeptNo());
-			sql = sql.replace("@WebUser.DeptNo", bp.web.WebUser.getDeptNo());
 
 			sql = sql.replace("@WebUser.OrgNo", bp.web.WebUser.getOrgNo());
 			//获取参数值
@@ -847,7 +831,7 @@ public class Cond extends EntityMyPK
 			sql = sql.replace("@WebUser.No", bp.web.WebUser.getNo());
 			sql = sql.replace("@WebUser.Name", bp.web.WebUser.getName());
 			sql = sql.replace("@WebUser.FK_Dept", bp.web.WebUser.getDeptNo());
-			sql = sql.replace("@WebUser.DeptNo", bp.web.WebUser.getDeptNo());
+
 			if (en.getItIsOIDEntity() == true)
 			{
 				sql = sql.replace("@WorkID", en.GetValStrByKey("OID"));
@@ -888,44 +872,7 @@ public class Cond extends EntityMyPK
 
 				///#endregion
 		}
-		if (this.getHisDataFrom() == ConnDataFrom.CondLeaderOfDept) {
-			//按部门控制
-			String strs = "," + this.getOperatorValue().toString() + ",";
-			strs = strs.replace("@", "");
-			//需递归计算
-			String subDeptStr = "";
-			if (this.getItIsSubDept()) {
-				for (String str : strs.split(",")) {
-					subDeptStr = str+GenerDeptNosString(str, subDeptStr);
-				}
-			}
-			strs += subDeptStr + ",";
-			String sql = "SELECT Leader FROM Port_Dept WHERE No IN (" + bp.port.Glo.GenerWhereInSQL(strs) + ")";
-			DataTable dtLeader = DBAccess.RunSQLReturnTable(sql);
-			String empNosOfLeader = ",";
-			for (DataRow dr : dtLeader.Rows) {
-				empNosOfLeader += dr.getValue(0) + ",";
-			}
 
-			//计算出来当前节点人员的所有部门
-			bp.port.DeptEmps sts = GetCondShengFenDepts();
-			for (bp.port.DeptEmp st : sts.ToJavaList()) {
-				if (empNosOfLeader.contains("," + st.getEmpNo() + ",") == true) {
-					this.MsgOfCond = "@判断部门领导，条件为true: 部门集合" + strs + ",操作员(" + bp.web.WebUser.getNo() + "),部门：" + st.getDeptNo();
-					//处理计算方向
-					if (this.getJSFX() == false)
-						return true;
-					else
-						return false;
-				}
-			}
-			this.MsgOfCond = "@判断部门领导，条件为false:部门集合" + strs + ",操作员(" + bp.web.WebUser.getNo() + ")";
-			//计算方向B
-			if(this.getJSFX() == false)
-				return false;
-			else
-				return true;
-		}
 		if (this.getHisDataFrom() == ConnDataFrom.Url)
 		{
 
@@ -986,10 +933,10 @@ public class Cond extends EntityMyPK
 				}
 
 				myurl = myurl.replace("?", "&");
-				String[] paras = myurl.split("&");
+				String[] paras = myurl.split("[&]", -1);
 				for (String s : paras)
 				{
-					String[] strs = s.split("=");
+					String[] strs = s.split("[=]", -1);
 
 					//如果已经有了这个参数.
 					if (url.contains(strs[0] + "=") == true)
@@ -1117,9 +1064,9 @@ public class Cond extends EntityMyPK
 			if (apiUrl.contains("?"))
 			{
 				//api接口地址
-				String apiHost = apiUrl.split("\\?")[0];
+				String apiHost = apiUrl.split("[?]", -1)[0];
 				//api参数
-				String apiParams = apiUrl.split("\\?")[1];
+				String apiParams = apiUrl.split("[?]", -1)[1];
 				//参数替换
 				apiParams = bp.wf.Glo.DealExp(apiParams, this.en);
 				//执行POST
@@ -1156,35 +1103,10 @@ public class Cond extends EntityMyPK
 		{
 			//获取当前节点的审核组件信息
 			String tag = Dev2Interface.GetCheckTag(this.getFlowNo(), this.getWorkID(), this.getNodeID(), getWebUser().getNo());
-			NodeWorkCheck check = new NodeWorkCheck(this.getNodeID());
-			String strs = check.getFWCView(); //配置的审核数据.
-			if (strs.contains("=") == true)
+			if (tag.contains("@FWCView=" + this.getOperatorValue()) == true)
 			{
-				AtPara ap = new AtPara(strs);
-				String exp = "";
-				for (String key : ap.getHisHT().keySet())
-				{
-					String val = ap.getHisHT().get(key).toString();
-					if(val.equals(this.getOperatorValueStr())){
-						exp = "@FWCView=" + key;
-						break;
-					}
-				}
-				if(DataType.IsNullOrEmpty(exp) == false){
-					return tag.contains(exp);
-				}
+				return true;
 			}
-			else
-			{
-				if (tag.contains("@FWCView=" + this.getOperatorValue()) == true)
-				{
-					return true;
-				}
-			}
-			//if (tag.contains("@FWCView=" + this.getOperatorValue()) == true)
-			//{
-			//	return true;
-			//}
 			return false;
 		}
 
@@ -1223,99 +1145,7 @@ public class Cond extends EntityMyPK
 		}
 		return false;
 	}
-	private DeptEmps GetCondShengFenDepts() throws Exception {
-		int specOperWay = this.GetValIntByKey(CondAttr.SpecOperWay,0);
-		String specOperPara = this.getSpecOperPara();
-		DeptEmps des = new DeptEmps();
-		String userNo = this.getSpecOper();
-		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS && this.getSpecOper().startsWith(getWebUser().OrgNo) == false)
-			userNo = getWebUser().OrgNo + "_" + this.getSpecOper();
-		GenerWorkerList gwl = new GenerWorkerList();
-		int i = 0;
-		switch(specOperWay){
-			case 0://发送人登录部门
-				des.Retrieve(DeptEmpAttr.FK_Dept, WebUser.getDeptNo(),DeptEmpAttr.FK_Emp,userNo);
-				break;
-			case 1: //发送人的所有部门
-			case 33: //指定操作员编号
-				des.Retrieve("FK_Emp", userNo);
-				break;
-			case 2: //发送人使用的部门
-			case 3: //发送人使用部门的父级
-				int nodeID = this.getNode().getNodeID();
-				i = gwl.Retrieve(GenerWorkerListAttr.WorkID,this.getWorkID(),GenerWorkerListAttr.FK_Node,nodeID,GenerWorkerListAttr.FK_Emp,this.getSpecOper());
-				if(i == 0)
-					throw new RuntimeException("err@不可能出现的错误");
-				if(specOperWay == 2)
-					des.Retrieve(DeptEmpAttr.FK_Emp, userNo,DeptEmpAttr.FK_Dept,gwl.getDeptNo());
-				if(specOperWay == 3){
-					Dept dept = new Dept();
-					dept.setNo(gwl.getDeptNo());
-					if(dept.Retrieve() ==1 )
-						des.Retrieve(DeptEmpAttr.FK_Emp, userNo,DeptEmpAttr.FK_Dept,dept.getNo());
-				}
 
-				break;
-
-			case 10://指定节点提交人的使用部门
-			case 11: //指定节点提交人的所有部门
-			case 12: //指定节点提交人的主部门
-			case 13:
-				if(DataType.IsNullOrEmpty(specOperPara) == true)
-					throw new RuntimeException("err@方向条件，人员身份按指定节点提交人计算时请选择节点");
-				GenerWorkerLists gwls = new GenerWorkerLists();
-				i = gwls.Retrieve(GenerWorkerListAttr.WorkID,this.getWorkID(),GenerWorkerListAttr.FK_Node,specOperPara);
-				if(i == 0)
-					throw new RuntimeException("err@不可能出现的错误");
-				gwl = (GenerWorkerList) gwls.get(0);
-				String empNo = gwl.getEmpNo();
-				if(SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS){
-					empNo = getWebUser().OrgNo + "_" + gwl.getEmpNo();
-				}
-				if(specOperWay == 10) {
-					des.Retrieve("FK_Emp", empNo, "FK_Dept", gwl.getDeptNo());
-				}
-				if(specOperWay == 11) {
-					des.Retrieve("FK_Emp", empNo);
-				}
-				if(specOperWay == 13){
-					Emp emp = new Emp(empNo);
-					des.Retrieve("FK_Emp", empNo,"FK_Dept",emp.getDeptNo());
-				}
-				break;
-			case 20: //字段(参数)人员的主部门
-			case 21: //字段(参数)人员的所有部门
-			case 22: //字段(参数)就是部门编号
-				if(DataType.IsNullOrEmpty(specOperPara) == true)
-					throw new RuntimeException("err@方向条件，人员身份按表单字段人员计算时请选择表单字段");
-				String val = this.en.GetValStringByKey(specOperPara.replace(this.en.getRptName()+"_",""));
-				if(DataType.IsNullOrEmpty(val))
-					throw new RuntimeException("err@方向条件，人员身份按表单字段人员计算时字段["+specOperPara+"]的值为空");
-				if(specOperWay == 20){
-					Emp emp = new Emp();
-					emp.setUserID(val);
-					if(emp.RetrieveFromDBSources()==0)
-						throw new RuntimeException("err@方向条件，人员身份按表单字段人员计算时未找到人员编号=["+val+"]");
-					des.Retrieve("FK_Emp", val,"FK_Dept",emp.getDeptNo());
-				}
-				if(specOperWay == 21){
-					des.Retrieve("FK_Emp", val);
-				}
-				if(specOperWay == 22)
-					des.Retrieve("FK_Dept", val);
-				break;
-			case 23: //系统(参数)就是部门编号
-				GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
-				String val1 = gwf.GetParaString(specOperPara);
-				if(DataType.IsNullOrEmpty(val1))
-					throw new RuntimeException("err@方向条件，人员身份按表单字段人员计算时字段["+specOperPara+"]的值为空");
-				des.Retrieve("FK_Dept", val1);
-				break;
-			default:
-				throw new RuntimeException("err@部门人员身份["+specOperWay+"]未解析");
-		}
-		return des;
-	}
 	/**
 	 * 岗位人员身份
 	 * @return
@@ -1334,79 +1164,35 @@ public class Cond extends EntityMyPK
 			case 0://发送人登录部门下所有岗位
 			case 2: //发送人选择部门+岗位
 				int nodeID = this.getNode().getNodeID();
-				String deptNo="";
-				String staNo1="";
 				i = gwl.Retrieve(GenerWorkerListAttr.WorkID,this.getWorkID(),GenerWorkerListAttr.FK_Node,nodeID,GenerWorkerListAttr.FK_Emp,this.getSpecOper());
-				if(i == 0){
-					//有可能是审核组件计算未来处理人
-					SelectAccpers acpers = new SelectAccpers();
-					i = acpers.Retrieve(SelectAccperAttr.WorkID,this.getWorkID(),SelectAccperAttr.FK_Node,nodeID);
-					if(i==0)
-						throw new RuntimeException("err@不可能出现的错误");
-					SelectAccper acper = (SelectAccper)acpers.get(0);
-					deptNo = acper.getDeptNo();
-
-				}else{
-					deptNo = gwl.getDeptNo();
-					staNo1 = gwl.GetValStrByKey("StaNo");
-				}
-
+				if(i == 0)
+					throw new RuntimeException("err@不可能出现的错误");
 				if(specOperWay == 0)
-					sts.Retrieve("FK_Emp", userNo,"FK_Dept",deptNo);
+					sts.Retrieve("FK_Emp", userNo,"FK_Dept",gwl.getDeptNo());
 				if(specOperWay == 2)
-					sts.Retrieve("FK_Emp", userNo,"FK_Station",staNo1);
+					sts.Retrieve("FK_Emp", userNo,"FK_Station",gwl.GetValStrByKey("StaNo"));
 				break;
 			case 1: //发送人的所有部门的岗位
 				sts.Retrieve("FK_Emp", userNo);
 				break;
 			case 10://指定节点提交人的使用部门下所有岗位
 			case 11: //指定节点提交人的所有部门的岗位
-			case 24: //指定节点提交人的使用部门所使用的岗位
 				if(DataType.IsNullOrEmpty(specOperPara) == true)
 					throw new RuntimeException("err@方向条件，人员身份按指定节点提交人计算时请选择节点");
 				GenerWorkerLists gwls = new GenerWorkerLists();
 				i = gwls.Retrieve(GenerWorkerListAttr.WorkID,this.getWorkID(),GenerWorkerListAttr.FK_Node,specOperPara);
 				if(i == 0)
-					sts.Retrieve("FK_Emp", gwl.getEmpNo(),"FK_Dept",WebUser.getDeptNo());
-				//	throw new RuntimeException("err@不可能出现的错误");
+					throw new RuntimeException("err@不可能出现的错误");
 				gwl = (GenerWorkerList) gwls.get(0);
 				if(specOperWay == 10)
 					sts.Retrieve("FK_Emp", gwl.getEmpNo(),"FK_Dept",gwl.getDeptNo());
 				if(specOperWay == 11)
 					sts.Retrieve("FK_Emp", gwl.getEmpNo());
-				if (specOperWay == 24)
-				{
-					String dbStr = bp.difference.SystemConfig.getAppCenterDBVarStr();
-					Paras ps = new Paras();
-					ps.SQL = "SELECT NodeData,RDT FROM ND" + Integer.parseInt(this.getFlowNo())+ "Track WHERE ActionType=" + dbStr + "ActionType AND NDFrom=" + dbStr + "NDFrom AND WorkID=" + dbStr + "WorkID ORDER BY RDT DESC";
-					ps.Add("ActionType", 1);
-					ps.Add("NDFrom", specOperPara);
-					ps.Add("WorkID", this.getWorkID());
-					DataTable dt = DBAccess.RunSQLReturnTable(ps);
-					if(dt.Rows.size() > 0){
-						String[] splitNodeData = dt.Rows.get(0).getValue("NodeData").toString().split("@");
-						String staNo = "";
-						for (String str : splitNodeData)
-						{
-							if (str.contains("StaNo="))
-							{
-								staNo = str.split("=")[1];
-								break;
-							}
-						}
-						if(DataType.IsNullOrEmpty(staNo)){
-							//没有找到设置的岗位数据
-							throw new RuntimeException("err@没有找到设置的岗位数据。SQL=" + ps.getSQLNoPara() + ", 数据库=" + Json.ToJson(dt));
-						}
-						sts.Retrieve("FK_Emp", gwl.getEmpNo(), "FK_Dept", gwl.getDeptNo(), "FK_Station", staNo);
-					}
-				}
-
 				break;
 			case 20: //字段(参数)人员的主部门下所有的岗位
 			case 21: //字段(参数)人员的所有部门的岗位
 			case 22: //字段(参数)就是岗位编号
-				if(DataType.IsNullOrEmpty(specOperPara))
+				if(DataType.IsNullOrEmpty(specOperPara) == true)
 					throw new RuntimeException("err@方向条件，人员身份按表单字段人员计算时请选择表单字段");
 				String val = this.en.GetValStringByKey(specOperPara);
 				if(DataType.IsNullOrEmpty(val))
@@ -1533,7 +1319,7 @@ public class Cond extends EntityMyPK
 			throw new RuntimeException("@判断条件:Node=[" + this.getNodeID() + "," + nd23.getEnDesc() + "], 出现错误。@" + ex.getMessage() + "。有可能您设置了非法的条件判断方式。");
 		}
 	}
-	/**
+	/** 
 	 属性
 	*/
 	@Override
@@ -1557,6 +1343,7 @@ public class Cond extends EntityMyPK
 		map.AddTBString(CondAttr.RefFlowNo, null, "流程编号", true, true, 0, 5, 20);
 		map.AddTBInt(CondAttr.FK_Node, 0, "节点ID", true, true);
 
+
 		//@0=节点完成条件@1=流程条件@2=方向条件@3=启动子流程.
 		map.AddTBInt(CondAttr.CondType, 0, "条件类型", true, true);
 		map.AddTBString(CondAttr.FK_Flow, null, "流程", true, true, 0, 4, 20);
@@ -1566,13 +1353,13 @@ public class Cond extends EntityMyPK
 
 		//对方向条件有效. *************************************
 		map.AddTBInt(CondAttr.ToNodeID, 0, "ToNodeID（对方向条件有效）", true, true);
-		map.AddTBString(CondAttr.ToNodeName, "", "到节点", true, true, 0, 200, 20, true);
+
 
 		//条件字段. *************************************
 		//@0=NodeForm表单数据,1=StandAloneFrm独立表单,2=Stas角色数据,3=Depts,4=按sql计算.
 		//5,按sql模版计算.6,按参数,7=按Url @=100条件表达式.
 		map.AddTBInt(CondAttr.DataFrom, 0, "条件数据来源", true, true);
-		map.AddTBString(CondAttr.DataFromText, null, "条件数据来源T", true, true, 0, 80, 100);
+		map.AddTBString(CondAttr.DataFromText, null, "条件数据来源T", true, true, 0, 4, 20);
 		map.AddTBString(CondAttr.FK_Attr, null, "属性", true, true, 0, 80, 20);
 		map.AddTBString(CondAttr.AttrKey, null, "属性键", true, true, 0, 60, 20);
 		map.AddTBString(CondAttr.AttrName, null, "中文名称", true, true, 0, 500, 20);
@@ -1586,15 +1373,12 @@ public class Cond extends EntityMyPK
 		map.AddTBInt(CondAttr.Idx, 0, "优先级", true, true);
 		map.AddTBInt(CondAttr.JSFX, 0, "计算方向", true, true);
 
-		map.AddTBString(CondAttr.FrmID, "", "表单ID", true, true, 0, 100, 20);
-		map.AddTBString(CondAttr.FrmName, "", "表单名称", true, true, 0, 100, 20);
-
 		map.AddTBInt(CondAttr.SpecOperWay, 0, "指定人员方式", false, true);
-		// map.AddTBString(CondAttr.SpecOperWay, null, "指定人员方式", true, true, 0, 10, 20);
 		map.AddTBString(CondAttr.SpecOperPara, null, " 指定人员方式的参数", false, true, 0, 50, 20);
 
 		//用到了UIBindKey的存储.
 		map.AddTBString(CondAttr.Tag1, null, "Tag1", true, true, 0, 100, 20);
+
 		this.set_enMap(map);
 		return this.get_enMap();
 	}
@@ -1608,14 +1392,12 @@ public class Cond extends EntityMyPK
 		for (Dept en : ens.ToJavaList())
 		{
 			deptNos += "," + en.getNo();
-			deptNos = GenerDeptNosString(en.getNo(), deptNos);
+			GenerDeptNosString(en.getNo(), deptNos);
 		}
 		return deptNos;
 	}
 
-
-
-	/**
+	/** 
 	 是否递归子部门 - 对部门条件计算有效.
 	*/
 	public final boolean getItIsSubDept() throws Exception {

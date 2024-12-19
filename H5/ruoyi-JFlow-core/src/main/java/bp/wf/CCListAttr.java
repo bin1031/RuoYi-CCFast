@@ -26,7 +26,6 @@ public class CCListAttr extends EntityMyPKAttr
 	 工作节点
 	*/
 	public static final String NodeIDCC = "NodeIDCC";
-	public static final String NodeIDCCName = "NodeIDCCName";
 	public static final String NodeIDWork = "NodeIDWork"; //抄送节点.
 	/**
 	 从节点
@@ -89,9 +88,9 @@ public class CCListAttr extends EntityMyPKAttr
 	*/
 	public static final String InEmpWorks = "InEmpWorks";
 	/** 
-	 domainExt
+	 domain
 	*/
-	public static final String DomainExt = "DomainExt";
+	public static final String Domain = "Domain";
 	/** 
 	 组织编号
 	*/

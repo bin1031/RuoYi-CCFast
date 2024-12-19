@@ -42,17 +42,6 @@ public class SelectAccper extends EntityMyPK
 	public final void setNodeID(int value){
 		this.SetValByKey(SelectAccperAttr.FK_Node, value);
 	}
-
-	/**
-	 * 节点名称
-	 * @return
-	 */
-	public final String getNodeName()  {
-		return this.GetValStringByKey(SelectAccperAttr.NodeName);
-	}
-	public final void setNodeName(String value){
-		this.SetValByKey(SelectAccperAttr.NodeName, value);
-	}
 	/** 
 	 节点步骤-
 	*/
@@ -216,7 +205,6 @@ public class SelectAccper extends EntityMyPK
 		Map map = new Map("WF_SelectAccper", "选择接受/抄送人信息");
 		map.AddMyPK(true);
 		map.AddTBInt(SelectAccperAttr.FK_Node, 0, "接受人节点", true, false);
-		map.AddTBString(SelectAccperAttr.NodeName, null, "接受人节点名称", true, true, 0, 60, 10);
 		map.AddTBInt(SelectAccperAttr.WorkID, 0, "WorkID", true, false);
 		map.AddTBString(SelectAccperAttr.FK_Emp, null, "FK_Emp", true, false, 0, 100, 10);
 		map.AddTBString(SelectAccperAttr.EmpName, null, "接收人名称", true, false, 0, 60, 10);
@@ -245,7 +233,6 @@ public class SelectAccper extends EntityMyPK
 		//应该完成日期，为了自动计算未来的日期.
 		map.AddTBDateTime(SelectAccperAttr.PlanADT, null, "到达日期(计划)", true, false);
 		map.AddTBDateTime(SelectAccperAttr.PlanSDT, null, "应完成日期(计划)", true, false);
-		map.AddTBAtParas();
 
 		this.set_enMap(map);
 		return this.get_enMap();

@@ -9,8 +9,6 @@ import bp.web.*;
 import bp.port.*;
 import bp.wf.rpt.*;
 import bp.wf.template.*;
-import com.alibaba.fastjson2.JSONWriter;
-import org.apache.commons.lang3.StringUtils;
 import org.apache.pdfbox.multipdf.PDFMergerUtility;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
@@ -24,7 +22,6 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
 import java.nio.file.Files;
-import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.text.SimpleDateFormat;
@@ -34,17 +31,14 @@ import java.util.regex.Pattern;
 
 public class MakeForm2Html
 {
-	private static StringBuilder GenerHtmlOfFool(MapData mapData, String frmID, String workid, Entity en, String path, String flowNo, String FK_Node, NodeFormType formType) throws Exception
+	private static StringBuilder GenerHtmlOfFool(MapData mapData, String frmID, long workid, Entity en, String path, String flowNo, String FK_Node, NodeFormType formType) throws Exception
 	{
 		StringBuilder sb = new StringBuilder();
 
 		//审核意见
-		DataTable dt = new DataTable();
-		String sql = "";
-		if(flowNo != null) {
-			sql = "SELECT NDFromT,Msg,RDT,EmpFromT,EmpFrom,NDFrom FROM ND" + Integer.parseInt(flowNo) + "Track WHERE WorkID=" + Long.parseLong(workid) + " AND ActionType=" + ActionType.WorkCheck.getValue() + "  ORDER BY RDT ";
-			dt = DBAccess.RunSQLReturnTable(sql);
-		}
+		String sql = "SELECT NDFromT,Msg,RDT,EmpFromT,EmpFrom,NDFrom FROM ND" + Integer.parseInt(flowNo) + "Track WHERE WorkID=" + workid + " AND ActionType=" + ActionType.WorkCheck.getValue() + " ORDER BY RDT ";
+		DataTable dt = DBAccess.RunSQLReturnTable(sql);
+
 		//字段集合.
 		MapAttrs mapAttrs = new MapAttrs(frmID);
 		//获取当前表单的联动项
@@ -55,7 +49,7 @@ public class MakeForm2Html
 		{
 			Node nd = new Node(FK_Node);
 			Work wk = nd.getHisWork();
-			wk.setOID(Long.parseLong(workid));
+			wk.setOID(workid);
 			wk.RetrieveFromDBSources();
 
 			// 求出来走过的表单集合
@@ -89,7 +83,7 @@ public class MakeForm2Html
 				frmIDs = frmIDs.substring(0, frmIDs.length() - 1);
 
 			GenerWorkFlow gwf = new GenerWorkFlow(workid);
-			if (gwf.getIsOver()==true)
+			if (gwf.getWFState() == WFState.Complete)
 				frmIDs = frmIDs + ",'" + FK_Node + "'";
 			gfs = new GroupFields();
 			gfs.RetrieveIn(GroupFieldAttr.FrmID, "(" + frmIDs + ")");
@@ -138,7 +132,7 @@ public class MakeForm2Html
 
 		//生成表头.
 		String frmName = mapData.getName();
-		sb.append(" <table style='width:950px;height:auto;border:1px solid #cacaca;' >");
+		sb.append(" <table style='width:950px;height:auto;' >");
 
 		///#region 生成头部信息.
 		sb.append("<tr>");
@@ -151,14 +145,14 @@ public class MakeForm2Html
 
 		//二维码显示
 		boolean IsHaveQrcode = true;
-//		if (SystemConfig.GetValByKeyBoolen("IsShowQrCode", false) == false)
-//			IsHaveQrcode = false;
+		if (SystemConfig.GetValByKeyBoolen("IsShowQrCode", false) == false)
+			IsHaveQrcode = false;
 
 		//判断当前文件是否存在图片
 		boolean IsHaveImg = false;
 		String IconPath = path + "/icon.png";
 		if (new File(IconPath).exists()== true)
-			IsHaveImg = false;
+			IsHaveImg = true;
 		if (IsHaveImg == true)
 		{
 			sb.append("<td>");
@@ -166,40 +160,22 @@ public class MakeForm2Html
 			sb.append("</td>");
 		}
 		if (IsHaveImg == false && IsHaveQrcode == false)
-			sb.append("<td style='text-align: center;' colspan=6>");
+			sb.append("<td  colspan=6>");
 		else if ((IsHaveImg == true && IsHaveQrcode == false) || (IsHaveImg == false && IsHaveQrcode == true))
-			sb.append("<td style='text-align: center;' colspan=5>");
+			sb.append("<td  colspan=5>");
 		else
-			sb.append("<td style='text-align: center;' colspan=4>");
+			sb.append("<td  colspan=4>");
 
-		for (DataRow dr : dt.Rows){
-			String step=dr.getValue("NDFromT").toString();
-			if(step.equals("拒绝")||step.equals("终止流程实例")){
-				IsHaveQrcode=false;
-				break;
-			}
-		}
+		sb.append("<br><h2><b>" + frmName + "</b></h2>");
+		sb.append("</td>");
 
 		if (IsHaveQrcode == true)
 		{
-//			sb.append("<td>");
-//			sb.append(" <img src='QR.png' style='height:100px;'  />");
-//			sb.append("</td>");
-			sb.append("<h2><b>" + frmName + " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src='icon.png' style='height:100px;border:0px;' /></b></h2>");
-			sb.append("</td>");
-		}
-		else{
-			sb.append("<h2><b>" + frmName + " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</b></h2>");
+			sb.append("<td>");
+			sb.append(" <img src='QR.png' style='height:100px;'  />");
 			sb.append("</td>");
 		}
 
-
-		sb.append("</tr>");
-		sb.append("<tr>");
-		sb.append("<td colspan=6>");
-//		成都同步新创科技股份有限公司&nbsp;&nbsp;&nbsp;&nbsp;
-		sb.append(" <b>创建时间："+en.GetValStrByKey("RDT")+"</b>");
-		sb.append("</td>");
 		sb.append("</tr>");
 		sb.append("</table>");
 
@@ -228,11 +204,11 @@ public class MakeForm2Html
 
 		}
 
-		boolean isHaveFWC = false;
+
 		for (GroupField gf : gfs.ToJavaList())
 		{
 			//输出标题.
-			if ( ! gf.getCtrlType().equals("Ath") && gf.getCtrlType().equals("FWC") == false)
+			if ( ! gf.getCtrlType().equals("Ath"))
 			{
 				sb.append(" <tr>");
 				sb.append("  <th colspan=4><b>" + gf.getLab() + "</b></th>");
@@ -260,10 +236,13 @@ public class MakeForm2Html
 						case Normal: // 输出普通类型字段.
 							if (attr.getMyDataType() == 1 && attr.getUIContralType() == UIContralType.DDL)
 							{
-								text = en.GetValStrByKey(attr.getKeyOfEn()+"Text");
+
+								if (attrs.contains(attr.getKeyOfEn() + "Text") == true)
+									text = en.GetValRefTextByKey(attr.getKeyOfEn());
 								if (DataType.IsNullOrEmpty(text))
 								{
-									text = en.GetValStrByKey(attr.getKeyOfEn() + "T");
+									if (attrs.contains(attr.getKeyOfEn() + "T") == true)
+										text = en.GetValStrByKey(attr.getKeyOfEn() + "T");
 								}
 							}
 							else
@@ -275,113 +254,29 @@ public class MakeForm2Html
 									String src = SystemConfig.getHostURL() + "/DataUser/Siganture/";
 									text = "<img src='" + src + SigantureNO + ".jpg' title='" + SigantureNO + "' onerror='this.src=\"" + src + "Siganture.jpg\"' style='height:50px;'  alt='图片丢失' /> ";
 								} else if (attr.getUIContralType() == UIContralType.SignCheck)//是不是签批字段
+							{
+								//获取当前节点的审核意见
+								DataTable mydt = GetWorkcheckInfoByNodeIDs(dt, en.GetValStrByKey(attr.getKeyOfEn()));
+								text = "<div style='min-height:17px;'>";
+								text += "<table style='width:100%'><tbody>";
+								for (DataRow dr : mydt.Rows)
 								{
-									//获取当前节点的审核意见
-									DataTable mydt = GetWorkcheckInfoByNodeIDs(dt, en.GetValStrByKey(attr.getKeyOfEn()));
-									text = "<div style='min-height:17px;'>";
-									text += "<table style='width:100%'><tbody>";
-									for (DataRow dr : mydt.Rows)
-									{
-										text += "<tr><td style='border: 1px solid #D6DDE6;'>";
-										text += "<div style='word-wrap: break-word;line-height:20px;padding:5px;padding-left:50px;'><font color='#999'>" + dr.getValue(1).toString() + "</font></div>";
-										text += "<div style='text-align:right;padding-right:5px'>" + dr.getValue(3).toString() + "(" + dr.getValue(2).toString() + ")</div>";
-										text += "</td></tr>";
-									}
-									text += "</tbody></table></div>";
-								} else{
-									text = en.GetValStrByKey(attr.getKeyOfEn()+"T");
-									if (DataType.IsNullOrEmpty(text))
-										text = en.GetValStrByKey(attr.getKeyOfEn());
+									text += "<tr><td style='border: 1px solid #D6DDE6;'>";
+									text += "<div style='word-wrap: break-word;line-height:20px;padding:5px;padding-left:50px;'><font color='#999'>" + dr.getValue(1).toString() + "</font></div>";
+									text += "<div style='text-align:right;padding-right:5px'>" + dr.getValue(3).toString() + "(" + dr.getValue(2).toString() + ")</div>";
+									text += "</td></tr>";
 								}
-
-
-								String ctrlType = attr.getatPara().GetValStrByKey("CtrlType");
-								//如果是关联流程
-								if (!DataType.IsNullOrEmpty(ctrlType) && "FlowRefLink".equals(ctrlType))
-								{
+								text += "</tbody></table></div>";
+							} else
 									text = en.GetValStrByKey(attr.getKeyOfEn());
-									String str = text.split("[,]")[0];
-									if(str.split("=").length>1)
-										text = str.split("=")[1];
-
-								}
-
 								if (attr.getTextModel() == 3)
 									text = text.replace("white-space: nowrap;", "");
 
 								if (attr.getUIContralType() == UIContralType.AthShow)
 								{
 									FrmAttachmentDBs athDBsFrom = new FrmAttachmentDBs();
-
 									int i=athDBsFrom.Retrieve(FrmAttachmentDBAttr.NoOfObj, attr.getKeyOfEn(), FrmAttachmentDBAttr.RefPKVal, workid);
 									text = "附件("+i+"个)";
-									//把附件拷贝指定的位置
-									if (new File(path + "/pdf/").exists() == false)
-									{
-										new File(path + "/pdf/").mkdir();
-									}
-									FrmAttachment ath = new FrmAttachment();
-									ath.setMyPK(attr.getMyPK());
-									if (ath.RetrieveFromDBSources() != 0){
-										for (FrmAttachmentDB item : athDBsFrom.ToJavaList())
-										{
-											String fileTo = path + "/pdf/" + item.getFileName();
-											//加密信息
-											boolean fileEncrypt = SystemConfig.isEnableAthEncrypt();
-											boolean isEncrypt = item.GetParaBoolen("IsEncrypt");
-											///#region 从ftp服务器上下载.
-											if (ath.getAthSaveWay() == AthSaveWay.FTPServer)
-											{
-												try
-												{
-													if (new File(fileTo).exists() == true)
-														new File(fileTo).delete();
-
-													//把文件copy到,
-													String file = item.GenerTempFile(ath.getAthSaveWay());
-
-													String fileTempDecryPath = file;
-													if (fileEncrypt == true && isEncrypt == true)
-													{
-														fileTempDecryPath = file + ".tmp";
-														AesEncodeUtil.decryptFile(file, fileTempDecryPath);
-
-													}
-													Files.copy(Paths.get(fileTempDecryPath), Paths.get(fileTo), StandardCopyOption.COPY_ATTRIBUTES, StandardCopyOption.REPLACE_EXISTING);
-
-												}
-												catch (RuntimeException ex)
-												{
-												}
-											}
-											///#endregion 从ftp服务器上下载.
-
-
-											///#region 从iis服务器上下载.
-											if (ath.getAthSaveWay() == AthSaveWay.IISServer)
-											{
-												try {
-
-													String fileTempDecryPath = item.getFileFullName();
-													if (fileEncrypt == true && isEncrypt == true) {
-														fileTempDecryPath = item.getFileFullName() + ".tmp";
-														AesEncodeUtil.decryptFile(item.getFileFullName(), fileTempDecryPath);
-
-													}
-
-													//把文件copy到,
-													Files.copy(Paths.get(fileTempDecryPath), Paths.get(fileTo), StandardCopyOption.COPY_ATTRIBUTES, StandardCopyOption.REPLACE_EXISTING);
-
-												}
-												catch (RuntimeException ex)
-												{
-												}
-											}
-
-										}
-
-									}
-
 								}
 							}
 
@@ -443,9 +338,9 @@ public class MakeForm2Html
 					if (attr.getMyDataType() == DataType.AppBoolean)
 					{
 						if (DataType.IsNullOrEmpty(text) || text.equals("0"))
-							text = "否";//text = "[&#10005]";
+							text = "[&#10005]" + attr.getName();
 						else
-							text = "是";//text = "[&#10004]";
+							text = "[&#10004]" + attr.getName();
 					}
 
 					//线性展示并且colspan=3
@@ -510,7 +405,6 @@ public class MakeForm2Html
 				{
 					continue;
 				}
-				MapDtl mapdtl = new MapDtl(gf.getCtrlID());
 				// 如果是从表
 				MapAttrs attrsOfDtls = null;
 				try
@@ -535,110 +429,20 @@ public class MakeForm2Html
 				}
 				int columWidth = (int)100 / columNum;
 				///#region 输出标题.
-				// 判断是否存在二级表头，三级表头
-				String secondHeader = mapdtl.GetParaString("MultiTitle",""); //二级表头
-				String gradeHeader = mapdtl.GetParaString("MultiTitle1",""); //三级表头
-				boolean isHaveGradeHeader = DataType.IsNullOrEmpty(gradeHeader)==true?false:true;
-				boolean isSecondHeader = DataType.IsNullOrEmpty(secondHeader)==true?false:true;
 				sb.append("<tr><td valign=top colspan=4 >");
-				sb.append("<table style='width:950px'>");
-				//不存在二级表头，三级表头
-				if(isHaveGradeHeader == false && isSecondHeader == false){
-					sb.append("<tr style='page-break-before: always;page-break-after: always;page-break-inside: avoid;'>");
-					for (MapAttr item : attrsOfDtls.ToJavaList())
-					{
-						if (item.getKeyOfEn().equals("OID"))
-							continue;
-						if (item.getUIVisible()== false)
-							continue;
 
-						sb.append("<th style='width:" + columWidth + "%;text-align:center;white-space: normal !important;'>" + item.getName() + "</th>");
-					}
-					sb.append("</tr>");
-					//不存在三级表头
-				}else if(isHaveGradeHeader == false && isSecondHeader == true){
-					StringBuilder firstStr = new StringBuilder("<tr style='page-break-before: always;page-break-after: always;page-break-inside: avoid;'>");
-					StringBuilder secondStr = new StringBuilder("<tr style='page-break-before: always;page-break-after: always;page-break-inside: avoid;'>");
-					String userFields="";
-					for (MapAttr item : attrsOfDtls.ToJavaList())
-					{
-						if (item.getKeyOfEn().equals("OID"))
-							continue;
-						if (item.getUIVisible()== false)
-							continue;
-						String[] fields = GetMulitFields(item.getKeyOfEn(),secondHeader);
-						if(fields==null){
-							firstStr.append("<th style='width:" + columWidth + "%;text-align:center;white-space: normal !important;' rowspan=2>" + item.getName() + "</th>");
-						}else{
-							if(userFields.indexOf(fields[0]+",") ==-1){
-								firstStr.append("<th style='text-align:center;white-space: normal !important;' colspan="+(fields.length-1)+" rowspan=1>" + fields[0] + "</th>");
-								userFields+=fields[0]+",";
-							}
-							secondStr.append("<th style='width:" + columWidth + "%;text-align:center;white-space: normal !important;' rowspan=1>" + item.getName() + "</th>");
-						}
-					}
-					secondStr.append("</tr>");
-					firstStr.append("</tr>");
-					sb.append(firstStr.toString());
-					sb.append(secondStr.toString());
-				}else if(isHaveGradeHeader == true && isSecondHeader == true){
-					StringBuilder firstStr = new StringBuilder("<tr style='page-break-before: always;page-break-after: always;page-break-inside: avoid;'>");
-					StringBuilder secondStr = new StringBuilder("<tr style='page-break-before: always;page-break-after: always;page-break-inside: avoid;'>");
-					StringBuilder threeStr = new StringBuilder("<tr style='page-break-before: always;page-break-after: always;page-break-inside: avoid;'>");
-					String userSecondFields="";
-					String userThreeFields="";
-					for (MapAttr item : attrsOfDtls.ToJavaList())
-					{
-						if (item.getKeyOfEn().equals("OID"))
-							continue;
-						if (item.getUIVisible()== false)
-							continue;
-						String[] fields = GetMulitFields(item.getKeyOfEn(),gradeHeader);
+				sb.append("<table style='wdith:100%' >");
+				sb.append("<tr>");
+				for (MapAttr item : attrsOfDtls.ToJavaList())
+				{
+					if (item.getKeyOfEn().equals("OID"))
+						continue;
+					if (item.getUIVisible()== false)
+						continue;
 
-						if(fields==null){
-							String[] sfields = GetMulitFields(item.getKeyOfEn(),secondHeader);
-							if(sfields==null){
-								firstStr.append("<th style='width:" + columWidth + "%;text-align:center;white-space: normal !important;' rowspan=3>" + item.getName() + "</th>");
-							}else{
-								String[] tfields = GetMulitFields(sfields[0],gradeHeader);
-								if(tfields == null){
-									if(userSecondFields.indexOf(sfields[0]+",") ==-1){
-										firstStr.append("<th style='text-align:center;white-space: normal !important;' colspan="+(sfields.length-1)+" rowspan=1>" + sfields[0] + "</th>");
-										userSecondFields+=sfields[0]+",";
-									}
-									secondStr.append("<th style='width:" + columWidth + "%;text-align:center;white-space: normal !important;' rowspan=2>" + item.getName() + "</th>");
-
-								}else{
-									if(userThreeFields.indexOf(tfields[0]+",") ==-1){
-										int colSpan = GetColSpan(tfields[0],tfields,secondHeader);
-										firstStr.append("<th style='text-align:center;white-space: normal !important;' colspan="+colSpan+" rowspan=1>" + tfields[0] + "</th>");
-										userThreeFields+=tfields[0]+",";
-									}
-									if(userSecondFields.indexOf(sfields[0]+",") ==-1){
-										secondStr.append("<th style='text-align:center;white-space: normal !important;' colspan="+(sfields.length-1)+" rowspan=1>" + sfields[0] + "</th>");
-										userSecondFields+=sfields[0]+",";
-									}
-									threeStr.append("<th style='width:" + columWidth + "%;text-align:center;white-space: normal !important;' >" + item.getName() + "</th>");
-
-								}
-							}
-						}else{
-							if(userThreeFields.indexOf(fields[0]+",") ==-1){
-								int colSpan = GetColSpan(fields[0],fields,secondHeader);
-								firstStr.append("<th style='text-align:center;white-space: normal !important;' colspan="+colSpan+" rowspan=1>" + fields[0] + "</th>");
-								userThreeFields+=fields[0]+",";
-							}
-							secondStr.append("<th style='width:" + columWidth + "%;text-align:center;white-space: normal !important;' rowspan=2>" + item.getName() + "</th>");
-						}
-					}
-					threeStr.append("</tr>");
-					secondStr.append("</tr>");
-					firstStr.append("</tr>");
-					sb.append(firstStr.toString());
-					sb.append(secondStr.toString());
-					sb.append(threeStr.toString());
+					sb.append("<th stylle='width:" + columWidth + "%;'>" + item.getName() + "</th>");
 				}
-
+				sb.append("</tr>");
 				///#endregion 输出标题.
 
 
@@ -663,13 +467,13 @@ public class MakeForm2Html
 								if (item.getMyDataType() == 1 && item.getUIContralType() == UIContralType.DDL)
 								{
 
-									if (attrsOfDtls.contains("KeyOfEn",item.getKeyOfEn() + "Text") == true)
+									if (attrs.contains(item.getKeyOfEn() + "Text") == true)
 									{
 										text = dtl.GetValRefTextByKey(item.getKeyOfEn());
 									}
 									if (DataType.IsNullOrEmpty(text))
 									{
-										if (attrsOfDtls.contains("KeyOfEn",item.getKeyOfEn() + "T") == true)
+										if (attrs.contains(item.getKeyOfEn() + "T") == true)
 										{
 											text = dtl.GetValStrByKey(item.getKeyOfEn() + "T");
 										}
@@ -678,9 +482,7 @@ public class MakeForm2Html
 								else
 								{
 
-									text = dtl.GetValStrByKey(item.getKeyOfEn()+"T");
-									if(DataType.IsNullOrEmpty(text))
-										text = dtl.GetValStrByKey(item.getKeyOfEn());
+									text = dtl.GetValStrByKey(item.getKeyOfEn());
 
 									if (item.getTextModel() == 3)
 									{
@@ -720,7 +522,7 @@ public class MakeForm2Html
 							sb.append("<td>" + text + "</td>");
 							continue;
 						}
-
+						//Hongyan
 						if (item.getMyDataType() == DataType.AppBoolean)
 						{
 							if (DataType.IsNullOrEmpty(text) || text.equals("0"))
@@ -772,9 +574,17 @@ public class MakeForm2Html
 				sb.append("  <th colspan=4><b>" + gf.getLab() + "</b></th>");
 				sb.append(" </tr>");
 
-				FrmAttachmentDBs athDBs = bp.wf.CCFormAPI.GenerFrmAttachmentDBs(ath, workid, ath.getMyPK(), DataType.IsNumStr(workid)?Long.parseLong(workid):0);
+				FrmAttachmentDBs athDBs = bp.wf.CCFormAPI.GenerFrmAttachmentDBs(ath, (new Long(workid)).toString(), ath.getMyPK(), workid);
 
-				if (ath.getUploadType() == AttachmentUploadType.Multi || ath.getUploadType() == AttachmentUploadType.Single )
+
+				if (ath.getUploadType() == AttachmentUploadType.Single)
+				{
+					// 单个文件
+					sb.append("<tr><td colspan=4>单附件没有转化:" + ath.getMyPK() + "</td></td>");
+					continue;
+				}
+
+				if (ath.getUploadType() == AttachmentUploadType.Multi)
 				{
 					sb.append("<tr><td valign=top colspan=4 >");
 					sb.append("<ul>");
@@ -874,7 +684,7 @@ public class MakeForm2Html
 				url = url.replace("@WebUser.Name;", WebUser.getName());
 				url = url.replace("@WebUser.FK_DeptName;", WebUser.getDeptName());
 				url = url.replace("@WebUser.FK_Dept;", WebUser.getDeptNo());
-				url = url.replace("@WebUser.DeptNo;", WebUser.getDeptNo());
+
 				//替换参数
 				if (url.indexOf("?") > 0)
 				{
@@ -903,15 +713,39 @@ public class MakeForm2Html
 				sb.append("</td>");
 				sb.append("</tr>");
 			}
-			if(gf.getCtrlType().equals("FWC") && flowNo!=null){
-				isHaveFWC = true;
-				if(dt.Rows.size()>0){
-					sb.append(" <tr>");
-					sb.append("  <th colspan=4><b>" + gf.getLab() + "</b></th>");
-					sb.append(" </tr>");
-				}
+
+
+			///#region 审核组件
+			if (gf.getCtrlType().equals("FWC") && flowNo != null)
+			{
 				NodeWorkCheck fwc = new NodeWorkCheck(frmID);
 
+				DataTable dtTrack = null;
+				boolean bl = false;
+				try
+				{
+					bl = DBAccess.IsExitsTableCol("Port_Emp", "SignType");
+				}
+				catch (RuntimeException ex)
+				{
+
+				}
+				if (bl)
+				{
+					String tTable = "ND" + Integer.parseInt(flowNo) + "Track";
+					sql = "SELECT a." + bp.sys.base.Glo.getUserNo() + ", a.SignType FROM Port_Emp a, " + tTable + " b WHERE a." + Glo.UserNo + "=b.EmpFrom AND B.WorkID=" + workid;
+
+					dtTrack = DBAccess.RunSQLReturnTable(sql);
+					dtTrack.TableName = "SignType";
+					if (dtTrack.Columns.contains("No") == false)
+					{
+						dtTrack.Columns.Add("No");
+					}
+					if (dtTrack.Columns.contains("SignType") == false)
+					{
+						dtTrack.Columns.Add("SignType");
+					}
+				}
 
 				String html = ""; // "<table style='width:100%;valign:middle;height:auto;' >";
 
@@ -949,49 +783,47 @@ public class MakeForm2Html
 						}
 					}
 					///#endregion 排除正在审批的人员.
-					if(dr.getValue("NDFromT").equals("结束"))
-						continue;
+
 
 					html += "<tr>";
 					html += " <td valign=middle class='FContext'>" + dr.getValue("NDFromT") + "</td>";
 
-					String msg = dr.getValue("Msg").toString().replace("@.","");
-					msg = dr.getValue("Msg").toString().replace(".","");
+					String msg = dr.getValue("Msg").toString();
 
 					msg += "<br>";
 					msg += "<br>";
 
 					String empStrs = "";
-					int singType = fwc.getSigantureEnabel();
-					if(singType == 0){
+					if (dtTrack == null)
+					{
 						empStrs = dr.getValue("EmpFromT").toString();
 					}
-					if (singType == 1)
-					{
-						String src = SystemConfig.getHostURL() + "/DataUser/Siganture/"+dr.getValue("EmpFrom")+ ".jpg" ;
-						empStrs = "<img src='" + src + "' title='" + dr.getValue("EmpFromT")+ "' style='height:60px;'  alt='图片丢失' /> ";
-					}
-
-					if(dr.getValue("NDFromT").equals("抄送"))
-						msg += "抄送人:" + empStrs + " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;日期:" + dr.getValue("RDT").toString();
-
-					else if(dr.getValue("NDFromT").equals("提交申请"))
-						msg += "发起人:" + empStrs + " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;日期:" + dr.getValue("RDT").toString();
-
-					else if(dr.getValue("NDFromT").equals("评论"))
-						msg += "评论人:" + empStrs + " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;日期:" + dr.getValue("RDT").toString();
-
-					else if(dr.getValue("NDFromT").equals("流程结束"))
-						msg += "处理人:" + empStrs + " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;日期:" + dr.getValue("RDT").toString();
-
-					else if(dr.getValue("NDFromT").equals("拒绝"))
-						msg += "处理人:" + empStrs + " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;日期:" + dr.getValue("RDT").toString();
-
-					else if(dr.getValue("NDFromT").equals("终止流程实例"))
-						msg += "处理人:" + empStrs + " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;日期:" + dr.getValue("RDT").toString();
 					else
-						msg += "审核人:" + empStrs + " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;日期:" + dr.getValue("RDT").toString();
+					{
+						String singType = "0";
+						for (DataRow drTrack : dtTrack.Rows)
+						{
+							if (drTrack.getValue("No").toString().equals(dr.getValue("EmpFrom").toString()))
+							{
+								singType = drTrack.getValue("SignType").toString();
+								break;
+							}
+						}
 
+						if (singType.equals("0") || singType.equals("2"))
+						{
+							empStrs = dr.getValue("EmpFromT").toString();
+						}
+
+
+						if (singType.equals("1"))
+						{
+							String src = SystemConfig.getHostURL() + "/DataUser/Siganture/";
+							empStrs = "<img src='" + src + dr.getValue("EmpFrom") + ".jpg' title='" + dr.getValue("EmpFromT")+ "' style='height:60px;'  alt='图片丢失' /> ";
+						}
+
+					}
+					msg += "审核人:" + empStrs + " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;日期:" + dr.getValue("RDT").toString();
 
 					html += " <td colspan=3 valign=middle style='font-size:18px'>" + msg + "</td>";
 					html += " </tr>";
@@ -1000,148 +832,13 @@ public class MakeForm2Html
 
 				sb.append(" " + html);
 			}
+
 		}
-		///#region 审核组件
-		if (flowNo != null && isHaveFWC== false)
-		{
-			if(dt.Rows.size()>0){
-				sb.append(" <tr>");
-				sb.append("  <th colspan=4><b>审核记录</b></th>");
-				sb.append(" </tr>");
-			}
-			NodeWorkCheck fwc = new NodeWorkCheck(frmID);
 
-
-			String html = ""; // "<table style='width:100%;valign:middle;height:auto;' >";
-
-			///#region 生成审核信息.
-
-			//获得当前待办的人员,把当前审批的人员排除在外,不然就有默认同意的意见可以打印出来.
-			sql = "SELECT FK_Emp, FK_Node FROM WF_GenerWorkerList WHERE IsPass!=1 AND WorkID=" + workid;
-			DataTable dtOfTodo = DBAccess.RunSQLReturnTable(sql);
-
-			for (DataRow dr : dt.Rows)
-			{
-				///#region 排除正在审批的人员.
-				String nodeID = dr.getValue("NDFrom").toString();
-				String empFrom = dr.getValue("EmpFrom").toString();
-				if (dtOfTodo.Rows.size() != 0)
-				{
-					boolean isHave = false;
-					for (DataRow mydr : dtOfTodo.Rows)
-					{
-						if (!mydr.getValue("FK_Node").toString().equals(nodeID))
-						{
-							continue;
-						}
-
-						if (!mydr.getValue("FK_Emp").toString().equals(empFrom))
-						{
-							continue;
-						}
-						isHave = true;
-					}
-
-					if (isHave == true)
-					{
-						continue;
-					}
-				}
-				///#endregion 排除正在审批的人员.
-				if(dr.getValue("NDFromT").equals("结束"))
-					continue;
-
-				html += "<tr>";
-				html += " <td valign=middle class='FContext'>" + dr.getValue("NDFromT") + "</td>";
-
-				String msg = dr.getValue("Msg").toString().replace("@.","");
-				msg = dr.getValue("Msg").toString().replace(".","");
-
-				msg += "<br>";
-				msg += "<br>";
-
-				String empStrs = "";
-				int singType = fwc.getSigantureEnabel();
-				if(singType == 0){
-					empStrs = dr.getValue("EmpFromT").toString();
-				}
-				if (singType == 1)
-				{
-					String src = SystemConfig.getHostURL() + "/DataUser/Siganture/"+dr.getValue("EmpFrom")+ ".jpg" ;
-						empStrs = "<img src='" + src + "' title='" + dr.getValue("EmpFromT")+ "' style='height:60px;'  alt='图片丢失' /> ";
-				}
-
-				if(dr.getValue("NDFromT").equals("抄送"))
-					msg += "抄送人:" + empStrs + " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;日期:" + dr.getValue("RDT").toString();
-
-				else if(dr.getValue("NDFromT").equals("提交申请"))
-					msg += "发起人:" + empStrs + " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;日期:" + dr.getValue("RDT").toString();
-
-				else if(dr.getValue("NDFromT").equals("评论"))
-					msg += "评论人:" + empStrs + " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;日期:" + dr.getValue("RDT").toString();
-
-				else if(dr.getValue("NDFromT").equals("流程结束"))
-					msg += "处理人:" + empStrs + " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;日期:" + dr.getValue("RDT").toString();
-
-				else if(dr.getValue("NDFromT").equals("拒绝"))
-					msg += "处理人:" + empStrs + " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;日期:" + dr.getValue("RDT").toString();
-
-				else if(dr.getValue("NDFromT").equals("终止流程实例"))
-					msg += "处理人:" + empStrs + " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;日期:" + dr.getValue("RDT").toString();
-				else
-					msg += "审核人:" + empStrs + " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;日期:" + dr.getValue("RDT").toString();
-
-
-				html += " <td colspan=3 valign=middle style='font-size:18px'>" + msg + "</td>";
-				html += " </tr>";
-			}
-			///#endregion 生成审核信息.
-
-			sb.append(" " + html);
-		}
 		sb.append("</table>");
 		return sb;
 	}
 
-	private static String[] GetMulitFields(String keyOfEn, String multi){
-		String[] fields = multi.split(";");
-		for (int i = 0; i < fields.length; i++) {
-			String str = fields[i];
-			if (DataType.IsNullOrEmpty(str) == true)
-				continue;
-			if (str.indexOf(keyOfEn + ",") == -1)
-				continue;
-			return str.substring(0, str.length() - 1).split(",");
-		}
-		return null;
-	}
-
-	/**
-	 * 获取表头占的列
-	 * @param keyOfEn
-	 * @param fields
-	 * @param secondHeader
-	 * @return
-	 */
-
-	private static int GetColSpan(String keyOfEn,String[] fields,String secondHeader){
-		int count = 0;
-		for (int i = 0; i < fields.length; i++) {
-			String str = fields[i];
-			if (DataType.IsNullOrEmpty(str) == true)
-				continue;
-			if (str.equals(keyOfEn) ==true)
-				continue;
-			if(secondHeader.indexOf(str+",")==-1){
-				count++;
-				continue;
-			}
-			String[] strs = GetMulitFields(str,secondHeader);
-			if(strs!=null)
-				count+=strs.length-1;
-		}
-		return count;
-	}
 	/**
 	 这里做了一些不为空的判断，获得document的元素的时候.
 	 注意同步.
@@ -1155,7 +852,7 @@ public class MakeForm2Html
 	 @param flowNo
 	 @param FK_Node
 	 */
-	private static void GenerHtmlOfDevelop(MapData mapData, String frmID, String workid, Entity en, String path, String indexFile, String flowNo, String FK_Node) throws Exception
+	private static void GenerHtmlOfDevelop(MapData mapData, String frmID, long workid, Entity en, String path, String indexFile, String flowNo, String FK_Node) throws Exception
 	{
 		String htmlString = DataType.ReadTextFile(indexFile);
 		// 解析字符串
@@ -1165,7 +862,7 @@ public class MakeForm2Html
 		MapAttrs mapAttrs = new MapAttrs(frmID);
 
 		//获取审核组件的信息
-		String sql = "SELECT NDFromT,Msg,RDT,EmpFromT,EmpFrom,NDFrom FROM ND" + Integer.parseInt(flowNo) + "Track WHERE WorkID=" + Long.parseLong(workid) + " AND ActionType=" + ActionType.WorkCheck.getValue() + " ORDER BY RDT ";
+		String sql = "SELECT NDFromT,Msg,RDT,EmpFromT,EmpFrom,NDFrom FROM ND" + Integer.parseInt(flowNo) + "Track WHERE WorkID=" + workid + " AND ActionType=" + ActionType.WorkCheck.getValue() + " ORDER BY RDT ";
 		DataTable dt = DBAccess.RunSQLReturnTable(sql);
 
 		Element el = null;
@@ -1468,7 +1165,7 @@ public class MakeForm2Html
 		return mydt;
 	}
 
-	private static String GetDtlHtmlByID(MapDtl dtl, String workid, float width)throws Exception
+	private static String GetDtlHtmlByID(MapDtl dtl, long workid, float width)throws Exception
 	{
 		StringBuilder sb = new StringBuilder();
 		MapAttrs attrsOfDtls = new MapAttrs(dtl.getNo());
@@ -1639,7 +1336,7 @@ public class MakeForm2Html
 		return sb.toString();
 	}
 
-	private static String GetAthHtmlByID(FrmAttachment ath, String workid, String path) throws Exception {
+	private static String GetAthHtmlByID(FrmAttachment ath, long workid, String path) throws Exception {
 		StringBuilder sb = new StringBuilder();
 
 		if (ath.getUploadType() == AttachmentUploadType.Multi)
@@ -1654,7 +1351,7 @@ public class MakeForm2Html
 
 			//文件加密
 			boolean fileEncrypt = SystemConfig.isEnableAthEncrypt();
-			FrmAttachmentDBs athDBs = bp.wf.CCFormAPI.GenerFrmAttachmentDBs(ath, workid, ath.getMyPK(), DataType.IsNumStr(workid)?Long.parseLong(workid):0);
+			FrmAttachmentDBs athDBs = bp.wf.CCFormAPI.GenerFrmAttachmentDBs(ath, (new Long(workid)).toString(), ath.getMyPK(), workid);
 			sb.append("<table id = 'ShowTable' class='table' style='width:100%'>");
 			sb.append("<thead><tr style = 'border:0px;'>");
 			sb.append("<th style='width:50px; border: 1px solid #ddd;padding:8px;background-color:white' nowrap='true'>序</th>");
@@ -1751,16 +1448,12 @@ public class MakeForm2Html
 	 @return
 	 @exception Exception
 	 */
-	public static String MakeCCFormToPDF(Node node, long workid, String flowNo, String pdfName, String filePath, String basePath) throws Exception {
+	public static String MakeCCFormToPDF(Node node, long workid, String flowNo, String pdfName, String filePath) throws Exception {
 		//根据节点信息获取表单方案
-
 		MapData md = new MapData("ND" + node.getNodeID());
 		String resultMsg = "";
 		GenerWorkFlow gwf = null;
-		// 处理路径
-		if(StringUtils.isEmpty(basePath)) {
-			basePath =  SystemConfig.GetValByKey("HostURL", "");
-		}
+
 		//获取主干流程信息
 		if (flowNo != null)
 		{
@@ -1791,7 +1484,7 @@ public class MakeForm2Html
 		///#region 单表单打印
 		if (node.getHisFormType() == NodeFormType.FoolForm || node.getHisFormType() == NodeFormType.RefOneFrmTree || node.getHisFormType() == NodeFormType.FoolTruck || node.getHisFormType() == NodeFormType.Develop)
 		{
-			resultMsg = setPDFPath("ND" + node.getNodeID(), String.valueOf(workid), flowNo, gwf);
+			resultMsg = setPDFPath("ND" + node.getNodeID(), workid, flowNo, gwf);
 			if (resultMsg.indexOf("err@") != -1)
 			{
 				return resultMsg;
@@ -1818,17 +1511,10 @@ public class MakeForm2Html
 
 			String pdfFile = pdfPath + "/" + pdfName + ".pdf";
 			String pdfFileExe ="";
-			if(SystemConfig.isJarRun()==false){
+			if(SystemConfig.isJarRun()==false)
 				pdfFileExe = SystemConfig.getPathOfDataUser() + "ThirdpartySoftware/wkhtmltox/wkhtmltopdf.exe";
-			}
-			else{
+			else
 				pdfFileExe = SystemConfig.getPhysicalPath() + "DataUser/ThirdpartySoftware/wkhtmltox/wkhtmltopdf.exe";
-			}
-
-			if(!new File(pdfFileExe).exists()){
-				throw new RuntimeException("err@第三方插件wkhtmltopdf不存在");
-			}
-
 			try
 			{
 				Html2Pdf(pdfFileExe, billUrl, pdfFile);
@@ -1855,7 +1541,7 @@ public class MakeForm2Html
 				// 执行压缩.
 				ZipCompress fz = new ZipCompress(zipFile, pdfPath);
 				fz.zip();
-				ht.put("zip", basePath + "/DataUser/InstancePacketOfData/" + "ND" + node.getNodeID() + "/" + workid + "/" +  pdfName + ".zip");
+				ht.put("zip", SystemConfig.GetValByKey("HostURL","") + "/DataUser/InstancePacketOfData/" + "ND" + node.getNodeID() + "/" + workid + "/" +  pdfName + ".zip");
 			} catch (Exception ex) {
 				ht.put("zip","err@执行压缩出现错误:" + ex.getMessage() + ",路径tempPath:" + pdfPath + ",zipFile=" + finfo.getName());
 			}
@@ -1880,7 +1566,7 @@ public class MakeForm2Html
 			String pdfTempPath = path + "/pdfTemp";
 
 			DataRow dr = null;
-			resultMsg = setPDFPath("ND" + node.getNodeID(), String.valueOf(workid), flowNo, gwf);
+			resultMsg = setPDFPath("ND" + node.getNodeID(), workid, flowNo, gwf);
 			if (resultMsg.indexOf("err@") != -1)
 			{
 				return resultMsg;
@@ -1898,15 +1584,15 @@ public class MakeForm2Html
 				if (flowNo != null && item.getWhoIsPK() == WhoIsPK.PWorkID) //如果是父子流程
 					workid = gwf.getPWorkID();
 				//获取表单的信息执行打印
-				String billUrl = SystemConfig.getPathOfInstancePacketOfData() +  "ND" + node.getNodeID() + "/" + workid + "/" + item.getFrmID() + "index.htm";
-				resultMsg = MakeHtmlDocument(item.getFrmID(), workid, flowNo, path, billUrl, "ND" + node.getNodeID());
+				String billUrl = SystemConfig.getPathOfInstancePacketOfData() +  "ND" + node.getNodeID() + "/" + workid + "/" + item.getFKFrm() + "index.htm";
+				resultMsg = MakeHtmlDocument(item.getFKFrm(), workid, flowNo, path, billUrl, "ND" + node.getNodeID());
 
 				if (resultMsg.indexOf("err@") != -1)
 				{
 					return resultMsg;
 				}
 
-				ht.put("htm_" + item.getFrmID(), SystemConfig.GetValByKey("HostURLOfBS", "../../DataUser/") + "/InstancePacketOfData/" + "ND" + node.getNodeID() + "/" + workid + "/" + item.getFrmID() + "index.htm");
+				ht.put("htm_" + item.getFKFrm(), SystemConfig.GetValByKey("HostURLOfBS", "../../DataUser/") + "/InstancePacketOfData/" + "ND" + node.getNodeID() + "/" + workid + "/" + item.getFKFrm() + "index.htm");
 
 				///#region 把所有的文件做成一个zip文件.
 				if (new File(pdfTempPath).exists() == false)
@@ -1914,7 +1600,7 @@ public class MakeForm2Html
 					new File(pdfTempPath).mkdir();
 				}
 
-				String pdfFormFile = pdfTempPath + "/" + item.getFrmID() + ".pdf";
+				String pdfFormFile = pdfTempPath + "/" + item.getFKFrm() + ".pdf";
 				String pdfFileExe = SystemConfig.getPathOfDataUser() + "ThirdpartySoftware/wkhtmltox/wkhtmltopdf.exe";
 				try
 				{
@@ -1947,7 +1633,7 @@ public class MakeForm2Html
 				ht.put("pdf", pdfPath + "/" + pdfName + ".pdf");
 			}
 			//生成压缩文件
-			String zipFile = pdfPath + "/../" + pdfName + ".zip";
+			String zipFile = path + "/../" + pdfName + ".zip";
 
 			File finfo = new File(zipFile);
 			ZipFilePath =finfo.getName();
@@ -1960,7 +1646,7 @@ public class MakeForm2Html
 				// 执行压缩.
 				ZipCompress fz = new ZipCompress(zipFile, pdfPath);
 				fz.zip();
-				ht.put("zip", basePath + "/DataUser/InstancePacketOfData/" + frmID + "/" + workid + "/" + pdfName + ".zip");
+				ht.put("zip", SystemConfig.GetValByKey("HostURL","") + "/DataUser/InstancePacketOfData/" + frmID + "/" + workid + "/" + pdfName + ".zip");
 			} catch (Exception ex) {
 				ht.put("zip","err@执行压缩出现错误:" + ex.getMessage() + ",路径tempPath:" + pdfPath + ",zipFile=" + finfo.getName());
 			}
@@ -1974,134 +1660,6 @@ public class MakeForm2Html
 		return "warning@不存在需要打印的表单";
 
 	}
-
-	public static boolean deleteContents(File dir) {
-		File[] files = dir.listFiles();
-		boolean success = true;
-		if (files != null) {
-			for (File file : files) {
-				if (file.isDirectory()) {
-					success &= deleteContents(file);
-				}
-				if (!file.delete()) {
-					System.out.println("Failed to delete " + file);
-					success = false;
-				}
-			}
-		}
-		return success;
-	}
-
-	/**
-	 批量打印下载pdf zip包
-	 //多表单合并PDF打印 未处理
-	 @param workIds 流程实例WorkID
-	 @param flowNo 流程编号
-	 @return
-	 @exception Exception
-	 */
-	public static String MakeBatchPDFZip(String workIds, String flowNo) throws Exception {
-
-		String[]  workflowIds = workIds.split(",");
-		java.util.Hashtable ht = new java.util.Hashtable();
-
-		String zipFilePath = SystemConfig.getPathOfInstancePacketOfData() +  flowNo;
-		if ((new File(zipFilePath)).isDirectory() == false) {
-			(new File(zipFilePath)).mkdirs();
-		}
-		deleteContents(new File(zipFilePath));
-
-		for(int i=0;i<workflowIds.length;i++)
-		{
-			Long workid = Long.parseLong(workflowIds[i]);
-			GenerWorkFlow gwf = new GenerWorkFlow( workid );
-			int nodeID = gwf.getNodeID();
-			Node node = new Node(nodeID);
-			MapData md = new MapData("ND" + node.getNodeID());
-			String resultMsg = "";
-			//存放信息地址
-			String path = SystemConfig.getPathOfInstancePacketOfData() + "ND" + node.getNodeID() + "/" + workid;
-			String frmID = node.getNodeFrmID();
-			//处理正确的文件名.
-			String 	pdfName = DBAccess.RunSQLReturnStringIsNull("SELECT Title FROM WF_GenerWorkFlow WHERE WorkID=" + workid, (new Long(workid)).toString());
-			pdfName = DataType.PraseStringToFileName(pdfName);
-			pdfName=gwf.getWorkID()+"_"+gwf.getBillNo()+"_"+pdfName;
-
-			resultMsg = setPDFPath("ND" + node.getNodeID(), String.valueOf(workid), flowNo, gwf);
-			if (resultMsg.indexOf("err@") != -1)
-			{
-				return resultMsg;
-			}
-
-			String billUrl = SystemConfig.getPathOfInstancePacketOfData() +"ND" + node.getNodeID() + "/" + workid + "/index.htm";
-
-			resultMsg = MakeHtmlDocument(frmID, workid, flowNo, path, billUrl, "ND" + node.getNodeID());
-
-			if (resultMsg.indexOf("err@") != -1)
-			{
-				return resultMsg;
-			}
-
-			//ht.put("htm", SystemConfig.GetValByKey("HostURLOfBS", "../../DataUser") + "/InstancePacketOfData/" + "ND" + node.getNodeID() + "/" + workid + "/index.htm");
-			//生成pdf文件
-			String pdfPath = "";
-			if (DataType.IsNullOrEmpty(pdfPath) == true)
-				pdfPath = path + "/pdf";
-			if ((new File(pdfPath)).isDirectory() == false) {
-				(new File(pdfPath)).mkdirs();
-			}
-
-			String pdfFile = pdfPath + "/" + pdfName + ".pdf";
-			String pdfFileExe ="";
-			if(SystemConfig.isJarRun()==false)
-				pdfFileExe = SystemConfig.getPathOfDataUser() + "ThirdpartySoftware/wkhtmltox/wkhtmltopdf.exe";
-			else
-				pdfFileExe = SystemConfig.getPhysicalPath() + "DataUser/ThirdpartySoftware/wkhtmltox/wkhtmltopdf.exe";
-			try
-			{
-				Html2Pdf(pdfFileExe, billUrl, pdfFile);
-			//	ht.put("pdf", SystemConfig.GetValByKey("HostURLOfBS", "../../DataUser/") + "InstancePacketOfData/" + "ND" + node.getNodeID() + "/" + workid + "/pdf/" + pdfName + ".pdf");
-				Path sourcePath = Paths.get(pdfFile);
-				Path targetPath = Paths.get(zipFilePath);
-				Files.copy(sourcePath,targetPath.resolve(sourcePath.getFileName()),StandardCopyOption.REPLACE_EXISTING);
-
-			}
-			catch (RuntimeException ex)
-			{
-				throw new RuntimeException("err@html转PDF错误:PDF的路径" + pdfPath + "可能抛的异常" + ex.getMessage());
-			}
-
-		}
-
-
-		//生成压缩文件
-		String zipFile = SystemConfig.getPathOfInstancePacketOfData() + flowNo + ".zip";
-
-		File finfo = new File(zipFile);
-		ZipFilePath = finfo.getPath(); //文件路径.
-		File zipFileFile = new File(zipFile);
-		try {
-			while (zipFileFile.exists() == true) {
-				zipFileFile.delete();
-			}
-			// 执行压缩.
-			ZipCompress fz = new ZipCompress(zipFile, zipFilePath);
-			fz.zip();
-			ht.put("zip", SystemConfig.GetValByKey("HostURL","") + "DataUser/InstancePacketOfData/"  +  flowNo + ".zip");
-		} catch (Exception ex) {
-			ht.put("zip","err@执行压缩出现错误:" + ex.getMessage() + ",路径tempPath:" + zipFilePath + ",zipFile=" + finfo.getName());
-		}
-
-		if (zipFileFile.exists() == false)
-			ht.put("zip","err@压缩文件未生成成功,请在点击一次.");
-		//把所有的文件做成一个zip文件.
-
-		return bp.tools.Json.ToJsonEntitiesNoNameMode(ht);
-
-		//return "warning@不存在需要打印的表单";
-
-	}
-
 	/**
 	 单据打印
 
@@ -2111,12 +1669,9 @@ public class MakeForm2Html
 	 @param pdfName PDF名称
 	 @return
 	 */
-	public static String MakeBillToPDF(String frmId, long workid, String filePath, String pdfName, String basePath) throws Exception {
+	public static String MakeBillToPDF(String frmId, long workid, String filePath, String pdfName) throws Exception {
 		String resultMsg = "";
-		// 处理路径
-		if(StringUtils.isEmpty(basePath)) {
-			basePath =  SystemConfig.GetValByKey("HostURL", "");
-		}
+
 		//  获取单据的属性信息
 		bp.ccbill.FrmBill bill = new bp.ccbill.FrmBill(frmId);
 
@@ -2138,7 +1693,7 @@ public class MakeForm2Html
 			pdfPath = path + "/pdf";
 		}
 		DataRow dr = null;
-		resultMsg = setPDFPath(frmId, String.valueOf(workid), null, null);
+		resultMsg = setPDFPath(frmId, workid, null, null);
 		if (resultMsg.indexOf("err@") != -1)
 		{
 			return resultMsg;
@@ -2199,7 +1754,7 @@ public class MakeForm2Html
 			ZipCompress fz = new ZipCompress(zipFile, pdfPath);
 			fz.zip();
 
-			ht.put("zip",  basePath + "/DataUser/InstancePacketOfData/" + frmId + "/" + pdfName + ".zip");
+			ht.put("zip",  SystemConfig.getHostURLOfBS() + "/DataUser/InstancePacketOfData/" + frmId + "/" + pdfName + ".zip");
 		}
 		catch (RuntimeException ex)
 		{
@@ -2207,216 +1762,12 @@ public class MakeForm2Html
 		}
 		return bp.tools.Json.ToJsonEntitiesNoNameMode(ht);
 	}
-
-	/**
-	 EntityNoName打印
-
-	 @param frmId 表单ID
-	 @param pkVal 实体主键值
-	 @param filePath PDF路径
-	 @param pdfName PDF名称
-	 @return
-	 */
-	public static String MakeEntityNoNameToPDF(String frmId, String pkVal, String filePath, String pdfName, String basePath) throws Exception {
-		String resultMsg = "";
-		// 处理路径
-		if(StringUtils.isEmpty(basePath)) {
-			basePath =  SystemConfig.GetValByKey("HostURL", "");
-		}
-		//  获取单据的属性信息
-		bp.ccbill.FrmBill bill = new bp.ccbill.FrmBill(frmId);
-
-		//存放信息地址
-		String path = SystemConfig.getPathOfInstancePacketOfData() + bill.getNo() + "/" + pkVal;
-
-		if (DataType.IsNullOrEmpty(pdfName) == true)
-		{
-			pdfName = pkVal;
-		}
-
-		pdfName = DataType.PraseStringToFileName(pdfName);
-
-		java.util.Hashtable ht = new java.util.Hashtable();
-		String pdfPath = filePath;
-		//生成pdf文件
-		if (DataType.IsNullOrEmpty(pdfPath) == true)
-		{
-			pdfPath = path + "/pdf";
-		}
-		DataRow dr = null;
-		resultMsg = setPDFPath(frmId, pkVal, null, null);
-		if (resultMsg.indexOf("err@") != -1)
-		{
-			return resultMsg;
-		}
-
-		//获取表单的信息执行打印
-		String billUrl = SystemConfig.getPathOfInstancePacketOfData() + bill.getNo() + "/" + pkVal + "/" + "index.htm";
-		resultMsg = MakeHtmlNoNameDocument(bill.getNo(), pkVal, path, billUrl);
-
-		if (resultMsg.indexOf("err@") != -1)
-		{
-			return resultMsg;
-		}
-
-		ht.put("htm", SystemConfig.GetValByKey("HostURLOfBS", "../../DataUser/") + "InstancePacketOfData/" + frmId + "/" + pkVal + "/" + "index.htm");
-
-		///#region 把所有的文件做成一个zip文件.
-		if (new File(pdfPath).exists()== false)
-		{
-			new File(pdfPath).mkdir();
-		}
-
-		String pdfFormFile = pdfPath + "/" + pdfName + ".pdf"; //生成的路径.
-		String pdfFileExe = SystemConfig.getPathOfDataUser() + "ThirdpartySoftware/wkhtmltox/wkhtmltopdf.exe";
-		try
-		{
-			Html2Pdf(pdfFileExe, resultMsg, pdfFormFile);
-			if (DataType.IsNullOrEmpty(filePath) == true)
-			{
-				ht.put("pdf", SystemConfig.GetValByKey("HostURLOfBS", "../../DataUser/") + "InstancePacketOfData/" + frmId + "/" + pkVal + "/pdf/" + pdfName + ".pdf");
-			}
-			else
-			{
-				ht.put("pdf", pdfPath + "/" + pdfName + ".pdf");
-			}
-		}
-		catch (RuntimeException ex)
-		{
-
-			pdfFormFile = pdfPath + "/" + pdfName + ".pdf";
-
-			Html2Pdf(pdfFileExe, resultMsg, pdfFormFile);
-			ht.put("pdf", SystemConfig.GetValByKey("HostURLOfBS", "") + "/InstancePacketOfData/" + frmId + "/" + pkVal + "/pdf/" + bill.getName() + ".pdf");
-		}
-
-		//生成压缩文件
-		String zipFile = path + "/../" + pdfName + ".zip";
-
-		File finfo = new File(zipFile);
-		ZipFilePath = finfo.getPath(); //文件路径.
-		File zipFileFile = new File(zipFile);
-		try
-		{
-			while (zipFileFile.exists() == true) {
-				zipFileFile.delete();
-			}
-			// 执行压缩.
-			ZipCompress fz = new ZipCompress(zipFile, pdfPath);
-			fz.zip();
-
-			ht.put("zip",  basePath + "/DataUser/InstancePacketOfData/" + frmId + "/" + pdfName + ".zip");
-		}
-		catch (RuntimeException ex)
-		{
-			ht.put("zip", "err@生成zip文件遇到权限问题:" + ex.getMessage() + " @Path:" + pdfPath);
-		}
-		return bp.tools.Json.ToJsonEntitiesNoNameMode(ht);
-	}
-	public static String MakeHtmlNoNameDocument(String frmID, String pkVal, String path, String indexFile) throws Exception {
-		try
-		{
-			GEEntityNoName en = new GEEntityNoName(frmID, pkVal);
-
-			MapData mapData = new MapData(frmID);
-
-			if (mapData.getHisFrmType() == FrmType.Develop)
-			{
-				String ddocs = DataType.ReadTextFile(SystemConfig.getPathOfInstancePacketOfData()+"Template/indexDevelop.htm");
-				String htmlString = DBAccess.GetBigTextFromDB("Sys_MapData", "No", mapData.getNo(), "HtmlTemplateFile");
-
-
-				htmlString = htmlString.replace("../../DataUser", SystemConfig.getHostURLOfBS() + "/DataUser");
-				htmlString = htmlString.replace("../DataUser", SystemConfig.getHostURLOfBS() + "/DataUser");
-				ddocs = ddocs.replace("@Docs", htmlString);
-
-				ddocs = ddocs.replace("@Title", mapData.getName());
-
-				DataType.WriteFile(indexFile, ddocs);
-				GenerHtmlOfDevelop(mapData, mapData.getNo(), pkVal, en, path, indexFile, null, null);
-				return indexFile;
-			}
-
-
-			if (mapData.getHisFrmType() == FrmType.ChapterFrm)
-			{
-				String ddocs = DataType.ReadTextFile(SystemConfig.getPathOfInstancePacketOfData()+"Template/indexChapterFrm.htm");
-				String htmlString = DBAccess.GetBigTextFromDB("Sys_MapData", "No",mapData.getNo(), "HtmlTemplateFile");
-
-
-				htmlString = htmlString.replace("../../DataUser", SystemConfig.getHostURLOfBS() + "/DataUser");
-				htmlString = htmlString.replace("../DataUser", SystemConfig.getHostURLOfBS() + "/DataUser");
-				ddocs = ddocs.replace("@Docs", htmlString);
-
-				ddocs = ddocs.replace("@Title", mapData.getName());
-
-				DataType.WriteFile(indexFile, ddocs);
-				GenerHtmlOfDevelop(mapData,mapData.getNo(), pkVal, en, path, indexFile, null, null);
-				return indexFile;
-			}
-
-			String rdt = "";
-			if (en.getEnMap().getAttrs().contains("RDT"))
-			{
-				rdt = en.GetValStringByKey("RDT");
-				if (rdt.length() > 10)
-				{
-					rdt = rdt.substring(0, 10);
-				}
-			}
-			//先判断节点中水印的设置
-			//判断是否打印水印
-			boolean isPrintShuiYin = SystemConfig.GetValByKeyBoolen("IsPrintBackgroundWord", false);
-			if (isPrintShuiYin == true)
-			{
-				String words = Glo.getPrintBackgroundWord();
-
-				words = words.replace("@RDT", rdt);
-
-				if (words.contains("@") == true)
-				{
-					words = Glo.DealExp(words, en);
-				}
-
-				String templateFilePathMy = SystemConfig.getPathOfInstancePacketOfData()+"Template/";
-				paintWaterMarkPhoto(templateFilePathMy + "ShuiYin.png", words,  path + "/ShuiYin.png");
-			}
-			//生成 表单的 html.
-			StringBuilder sb = new StringBuilder();
-			//首先判断是否有约定的文件.
-			String docs = "";
-			String tempFile = SystemConfig.getPathOfInstancePacketOfData()+"Template/" +mapData.getNo() + ".htm";
-			if ((new File(tempFile)).isFile() == false)
-			{
-				if (mapData.getHisFrmType() == FrmType.FoolForm)
-				{
-					docs = DataType.ReadTextFile(SystemConfig.getPathOfInstancePacketOfData()+"Template/indexFool.htm");
-					sb = GenerHtmlOfFool(mapData, frmID, pkVal, en, path, null, null,null);
-					docs = docs.replace("@Width", mapData.getFrmW() + "px");
-				}
-			}
-			docs = docs.replace("@Docs", sb.toString());
-			docs = docs.replace("@PrintDT", DataType.getCurrentDateByFormart("yyyy年MM月dd日 HH时mm分ss秒"));
-			DataType.WriteFile(indexFile, docs);
-
-			return indexFile;
-		}
-		catch (RuntimeException ex)
-		{
-			return "err@报表生成错误:" + ex.getStackTrace();
-		}
-	}
-
 
 	public static String MakeFormToPDF(String frmId, String frmName, Node node, long workid, String flowNo, String fileNameFormat, boolean urlIsHostUrl, String basePath) throws Exception {
 
 		String resultMsg = "";
 		GenerWorkFlow gwf = null;
 
-		// 处理路径
-		if(StringUtils.isEmpty(basePath)) {
-			basePath =  SystemConfig.GetValByKey("HostURL", "");
-		}
 		//获取主干流程信息
 		if (flowNo != null)
 		{
@@ -2454,7 +1805,7 @@ public class MakeForm2Html
 
 
 		DataRow dr = null;
-		resultMsg = setPDFPath("ND" + node.getNodeID(), String.valueOf(workid), flowNo, gwf);
+		resultMsg = setPDFPath("ND" + node.getNodeID(), workid, flowNo, gwf);
 		if (resultMsg.indexOf("err@") != -1)
 		{
 			return resultMsg;
@@ -2477,15 +1828,15 @@ public class MakeForm2Html
 		}
 
 		//获取表单的信息执行打印
-		String billUrl = SystemConfig.getPathOfInstancePacketOfData() + "ND" + node.getNodeID() + "/" + workid + "/" + frmNode.getFrmID() + "index.htm";
-		resultMsg = MakeHtmlDocument(frmNode.getFrmID(), workid, flowNo, path, billUrl, "ND" + node.getNodeID());
+		String billUrl = SystemConfig.getPathOfInstancePacketOfData() + "ND" + node.getNodeID() + "/" + workid + "/" + frmNode.getFKFrm() + "index.htm";
+		resultMsg = MakeHtmlDocument(frmNode.getFKFrm(), workid, flowNo, path, billUrl, "ND" + node.getNodeID());
 
 		if (resultMsg.indexOf("err@") != -1)
 		{
 			return resultMsg;
 		}
 
-		// ht.Add("htm", SystemConfig.GetValByKey("HostURLOfBS", "../../DataUser/") + "/InstancePacketOfData/" + "ND" + node.getNodeID() + "/" + workid + "/" + frmNode.getFrmID() + "index.htm");
+		// ht.Add("htm", SystemConfig.GetValByKey("HostURLOfBS", "../../DataUser/") + "/InstancePacketOfData/" + "ND" + node.getNodeID() + "/" + workid + "/" + frmNode.getFKFrm() + "index.htm");
 
 		///#region 把所有的文件做成一个zip文件.
 		if (new File(pdfPath).exists() == false)
@@ -2494,18 +1845,18 @@ public class MakeForm2Html
 		}
 
 		fileNameFormat = fileNameFormat.substring(0, fileNameFormat.length() - 1);
-		String pdfFormFile = pdfPath + "/" + frmNode.getFrmID() + ".pdf";
+		String pdfFormFile = pdfPath + "/" + frmNode.getFKFrm() + ".pdf";
 		String pdfFileExe = SystemConfig.getPathOfDataUser() + "ThirdpartySoftware/wkhtmltox/wkhtmltopdf.exe";
 		try
 		{
 			Html2Pdf(pdfFileExe, resultMsg, pdfFormFile);
 			if (urlIsHostUrl == false)
 			{
-				ht.put("pdf", SystemConfig.GetValByKey("HostURLOfBS", "../../DataUser/") + "InstancePacketOfData/" + "ND" + node.getNodeID() + "/" + workid + "/pdf/" + frmNode.getFrmID() + ".pdf");
+				ht.put("pdf", SystemConfig.GetValByKey("HostURLOfBS", "../../DataUser/") + "InstancePacketOfData/" + "ND" + node.getNodeID() + "/" + workid + "/pdf/" + frmNode.getFKFrm() + ".pdf");
 			}
 			else
 			{
-				ht.put("pdf", SystemConfig.GetValByKey("HostURL", "") + "/DataUser/InstancePacketOfData/" + "ND" + node.getNodeID() + "/" + workid + "/pdf/" + frmNode.getFrmID() + ".pdf");
+				ht.put("pdf", SystemConfig.GetValByKey("HostURL", "") + "/DataUser/InstancePacketOfData/" + "ND" + node.getNodeID() + "/" + workid + "/pdf/" + frmNode.getFKFrm() + ".pdf");
 			}
 
 
@@ -2517,7 +1868,7 @@ public class MakeForm2Html
 			pdfFormFile = pdfPath + "/" + fileNameFormat + ".pdf";
 
 			Html2Pdf(pdfFileExe, resultMsg, pdfFormFile);
-			ht.put("pdf", SystemConfig.GetValByKey("HostURLOfBS", "") + "/InstancePacketOfData/" + "ND" + node.getNodeID() + "/" + workid + "/pdf/" + frmNode.getFrmID() + ".pdf");
+			ht.put("pdf", SystemConfig.GetValByKey("HostURLOfBS", "") + "/InstancePacketOfData/" + "ND" + node.getNodeID() + "/" + workid + "/pdf/" + frmNode.getFKFrm() + ".pdf");
 		}
 
 		return bp.tools.Json.ToJsonEntitiesNoNameMode(ht);
@@ -2543,34 +1894,25 @@ public class MakeForm2Html
 
 
 	//前期文件的准备
-	private static String setPDFPath(String frmID, String workid, String flowNo, GenerWorkFlow gwf) throws Exception {
+	private static String setPDFPath(String frmID, long workid, String flowNo, GenerWorkFlow gwf) throws Exception {
 		// 准备目录文件.
 		String path = "";
 		try {
 
 			path = SystemConfig.getPathOfInstancePacketOfData() + frmID + "/";
-			bp.da.Log.DefaultLogWriteLine(LogType.Info, "path:" + path);
 			if ((new File(path)).isDirectory() == false) {
 				(new File(path)).mkdirs();
 			}
 
 			path = SystemConfig.getPathOfInstancePacketOfData() + frmID + "/" + workid;
-			bp.da.Log.DefaultLogWriteLine(LogType.Info, "path2:" + path);
 			if ((new File(path)).isDirectory() == false) {
 				(new File(path)).mkdirs();
 			}
 
 			// 把模版文件copy过去.
 			String templateFilePath = SystemConfig.getPathOfInstancePacketOfData() + "Template/";
-			bp.da.Log.DefaultLogWriteLine(LogType.Info, "templateFilePath:" + templateFilePath);
 			File dir = new File(templateFilePath);
-			if(!dir.exists()){
-				return "err@模板文件不存在，请将源代码中的DataUser/InstacePacketOfData目录中的Template文件拷贝到服务器。";
-			}
-			dir.setWritable(true);
-			bp.da.Log.DefaultLogWriteLine(LogType.Info, "读取文件夹:" + templateFilePath);
 			File[] finfos = dir.listFiles();
-			bp.da.Log.DefaultLogWriteLine(LogType.Info, "读取文件夹中的文件:" + finfos.length);
 			if (finfos.length == 0) {
 				return "err@不存在模板文件";
 			}
@@ -2582,13 +1924,9 @@ public class MakeForm2Html
 				if (fl.getName().contains("htm")) {
 					continue;
 				}
-				bp.da.Log.DefaultLogWriteLine(LogType.Info, "文件夹中的文件:" + path + "/" + fl.getPath());
 				if ((new File(path + "/" + fl.getPath())).isFile() == true) {
 					(new File(path + "/" + fl.getPath())).delete();
 				}
-				bp.da.Log.DefaultLogWriteLine(LogType.Info, "templateFile:" + path + "/" + fl.getPath());
-				bp.da.Log.DefaultLogWriteLine(LogType.Info, "templateFile1:" + Paths.get(fl.getPath()));
-				bp.da.Log.DefaultLogWriteLine(LogType.Info, "templateFile2:" + Paths.get(path + "/" + fl.getName()));
 				Files.copy(Paths.get(fl.getPath()), Paths.get(path + "/" + fl.getName()),
 						StandardCopyOption.COPY_ATTRIBUTES, StandardCopyOption.REPLACE_EXISTING);
 			}
@@ -2634,7 +1972,7 @@ public class MakeForm2Html
 			GenerWorkFlow gwf = null;
 
 			if ((new File(path)).isDirectory() == false) {
-				setPDFPath(frmID,String.valueOf(workid),flowNo,gwf);
+				setPDFPath(frmID,workid,flowNo,gwf);
 			}
 
 			if (flowNo != null)
@@ -2653,7 +1991,7 @@ public class MakeForm2Html
 				url = url.replace("@WebUser.Name;", WebUser.getName());
 				url = url.replace("@WebUser.FK_DeptName;", WebUser.getDeptName());
 				url = url.replace("@WebUser.FK_Dept;", WebUser.getDeptNo());
-				url = url.replace("@WebUser.DeptNo;", WebUser.getDeptNo());
+
 				//替换参数
 				if (url.indexOf("?") > 0)
 				{
@@ -2706,7 +2044,7 @@ public class MakeForm2Html
 				ddocs = ddocs.replace("@Title", mapData.getName());
 
 				DataType.WriteFile(indexFile, ddocs);
-				GenerHtmlOfDevelop(mapData, mapData.getNo(), String.valueOf(workid), enn, path, indexFile, flowNo, nodeID);
+				GenerHtmlOfDevelop(mapData, mapData.getNo(), workid, enn, path, indexFile, flowNo, nodeID);
 				return indexFile;
 			}
 
@@ -2725,12 +2063,12 @@ public class MakeForm2Html
 				ddocs = ddocs.replace("@Title", mapData.getName());
 
 				DataType.WriteFile(indexFile, ddocs);
-				GenerHtmlOfDevelop(mapData,mapData.getNo(), String.valueOf(workid), enn, path, indexFile, flowNo, nodeID);
+				GenerHtmlOfDevelop(mapData,mapData.getNo(), workid, enn, path, indexFile, flowNo, nodeID);
 				return indexFile;
 			}
 
 
-			//以下就是经典表单.
+			//以下就是傻瓜表单.
 
 			GEEntity en = new GEEntity(frmID, workid);
 
@@ -2807,7 +2145,7 @@ public class MakeForm2Html
 				if (mapData.getHisFrmType() == FrmType.FoolForm)
 				{
 					docs = DataType.ReadTextFile(SystemConfig.getPathOfInstancePacketOfData()+"Template/indexFool.htm");
-					sb = GenerHtmlOfFool(mapData, frmID, String.valueOf(workid), en, path, flowNo, nodeID, nd == null ? null : nd.getHisFormType());
+					sb = GenerHtmlOfFool(mapData, frmID, workid, en, path, flowNo, nodeID, nd.getHisFormType());
 					docs = docs.replace("@Width", mapData.getFrmW() + "px");
 				}
 			}
@@ -2834,7 +2172,7 @@ public class MakeForm2Html
 					pathInfo = SystemConfig.getPathOfInstancePacketOfData()+"Template/EndInfo/Default.txt";
 				}
 
-				//docs = docs.replace("@EndInfo", DataType.ReadTextFile(pathInfo));
+				docs = docs.replace("@EndInfo", DataType.ReadTextFile(pathInfo));
 			}
 
 			DataType.WriteFile(indexFile, docs);
@@ -2935,11 +2273,9 @@ public class MakeForm2Html
 			output.start();
 			proc.waitFor();
 		} catch (Exception e) {
-			Log.DebugWriteInfo("Exception："+e.getMessage());
 			result = false;
 			e.printStackTrace();
 		}
-		Log.DebugWriteInfo("linux生成结果："+result);
 		return result;
 	}
 	/**

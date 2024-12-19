@@ -20,30 +20,6 @@ public class EventListFrm
 	 表单保存后
 	*/
 	public static final String SaveAfter = "SaveAfter";
-	/// <summary>
-	/// 单据审核回滚
-	/// </summary>
-	public static final String Reback = "Reback";
-	/// <summary>
-	/// 启动审核
-	/// </summary>
-	public static final String CheckStart = "CheckStart";
-	/// <summary>
-	/// 撤销发送.
-	/// </summary>
-	public static final String UnSend = "UnSend";
-	/// <summary>
-	/// 归档前
-	/// </summary>
-	public static final String OverBefore = "OverBefore";
-	/// <summary>
-	/// 归档后
-	/// </summary>
-	public static final String OverAfter = "OverAfter";
-	/// <summary>
-	/// 审核结束
-	/// </summary>
-	public static final String CheckOver = "CheckOver";
 	/** 
 	 创建OID
 	*/

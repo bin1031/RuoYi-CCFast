@@ -1,38 +1,31 @@
 package bp.ccbill;
 
-/**
+import bp.en.*; import bp.en.Map;
+import bp.wf.*;
+import bp.*;
+import java.util.*;
+
+/** 
  单据状态
 */
 public enum BillState
 {
 	/** 
-	 空白(公用)
+	 空白
 	*/
-	Blank(0),
+	None(0),
 	/** 
-	 草稿(公用)
+	 草稿
 	*/
 	Draft(1),
 	/** 
-	 编辑中(公用)
+	 编辑中
 	*/
 	Editing(2),
-	/**
-      开始审核
-	 */
-	Checking ( 3),
-	/**
-	 退回中(流程)
-	 */
-	ReturnSta(5),
-	/**
-	 单据归档
+	/** 
+	 归档
 	*/
-	FrmOver(100),
-	/**
-	 流程审核结束
-	 */
-	FlowOver(200);
+	Over(100);
 
 	public static final int SIZE = java.lang.Integer.SIZE;
 

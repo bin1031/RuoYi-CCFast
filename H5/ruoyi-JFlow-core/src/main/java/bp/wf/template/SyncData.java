@@ -19,25 +19,32 @@ public class SyncData extends EntityMyPK
 		this.SetValByKey(SyncDataAttr.FlowNo, value);
 	}
 
-	/**
+	/** 
+	 字段
+	*/
+	public final String getSQLFields()  {
+		return this.GetValStringByKey(SyncDataAttr.SQLFields);
+	}
+	public final void setSQLFields(String value){
+		this.SetValByKey(SyncDataAttr.SQLFields, value);
+	}
+	/** 
+	 表集合
+	*/
+	public final String getSQLTables()  {
+		return this.GetValStringByKey(SyncDataAttr.SQLTables);
+	}
+	public final void setSQLTables(String value){
+		this.SetValByKey(SyncDataAttr.SQLTables, value);
+	}
+	/** 
 	 表主键
 	*/
-	public final String getTablePKName()  {
-		return this.GetValStringByKey(SyncDataAttr.TablePKName);
+	public final int getTablePK()  {
+		return this.GetValIntByKey(SyncDataAttr.TablePK);
 	}
-	public final void setTablePKName(String value){
-		this.SetValByKey(SyncDataAttr.TablePKName, value);
-	}
-
-	/**
-	 * 主键类型
-	 * @return
-	 */
-	public final String getTablePKType()  {
-		return this.GetValStringByKey(SyncDataAttr.TablePKType);
-	}
-	public final void setTablePKType(String value){
-		this.SetValByKey(SyncDataAttr.TablePKType, value);
+	public final void setTablePK(int value){
+		this.SetValByKey(SyncDataAttr.TablePK, value);
 	}
 	/** 
 	 表
@@ -85,13 +92,6 @@ public class SyncData extends EntityMyPK
 		this.SetValByKey(SyncDataAttr.SyncType, value);
 	}
 
-	public final String getFrmID()  {
-		return this.GetValStringByKey(SyncDataAttr.FrmID);
-	}
-	public final void setFrmID(String value){
-		this.SetValByKey(SyncDataAttr.FrmID, value);
-	}
-
 
 		///#endregion
 
@@ -120,21 +120,10 @@ public class SyncData extends EntityMyPK
 		map.AddDDLStringEnum(SyncDataAttr.SyncType, "DBSrc", "同步类型", val, true, "", false);
 		map.AddTBStringDoc(SyncDataAttr.Note, null, "备注/说明", true, true, true, 10);
 
-		map.AddTBString(SyncDataAttr.APIUrl, null, "API链接URL", false, false, 0, 300, 50, true);
-		map.AddTBString(SyncDataAttr.DBSrc, null, "数据库链接URL", false, false, 0, 300, 50, true);
-		map.AddTBString(SyncDataAttr.DBSrcT, null, "数据源", false, false, 0, 200, 50, true);
-
-		map.AddTBString(SyncDataAttr.PTable, null, "数据表", true, true, 0, 100, 50);
-		map.AddTBString(SyncDataAttr.PTableName, null, "表名", true, true, 0, 100, 50);
-
-		map.AddTBString(SyncDataAttr.TablePKName, null, "主键", true, true, 0, 300, 50);
-		map.AddTBString(SyncDataAttr.TablePKType, null, "主键类型", true, true, 0, 300, 50);
-
-		map.AddTBString(SyncDataAttr.FrmID, null, "源表单ID", true, true, 0, 300, 50);
-		map.AddTBString(SyncDataAttr.FrmName, null, "名称", true, true, 0, 300, 50);
-
-		//map.AddTBString(SyncDataAttr.SQLTables, null, "查询表的集合SQL", false, false, 0, 100, 50);
-		//map.AddTBString(SyncDataAttr.SQLFields, null, "查询表字段的SQL", false, false, 0, 100, 50);
+		map.AddTBString(SyncDataAttr.APIUrl, null, "APIUrl", false, false, 0, 10, 50, true);
+		map.AddTBString(SyncDataAttr.DBSrc, null, "数据库链接ID", false, false, 0, 10, 50, true);
+		map.AddTBString(SyncDataAttr.SQLTables, null, "查询表的集合SQL", false, false, 0, 100, 50);
+		map.AddTBString(SyncDataAttr.SQLFields, null, "查询表字段的SQL", false, false, 0, 100, 50);
 
 		map.AddTBAtParas(4000);
 

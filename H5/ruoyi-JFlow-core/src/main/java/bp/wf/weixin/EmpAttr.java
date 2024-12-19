@@ -12,13 +12,9 @@ public class EmpAttr extends bp.en.EntityNoNameAttr
 	*/
 	public static final String FK_Dept = "FK_Dept";
 	/** 
-	 公众号，OpenID
+	 SID
 	*/
 	public static final String OpenID = "OpenID";
-	/**
-	 企业微信，UserID
-	 */
-	public static final String UserID = "UserID";
 	/** 
 	 手机号码
 	*/

@@ -47,7 +47,7 @@ import bp.web.WebUser;
 @Controller
 @RequestMapping("/WF/Ath")
 @ResponseBody
-public class AttachmentUploadController extends DirectoryPageBase {
+public class AttachmentUploadController extends BaseController {
 
 	private String getFK_FrmAttachment() {
 		return ContextHolderUtils.getRequest().getParameter("FK_FrmAttachment");
@@ -59,10 +59,10 @@ public class AttachmentUploadController extends DirectoryPageBase {
 	}
 
 
-	/*private String getPKVal() {
+	private String getPKVal() {
 		return ContextHolderUtils.getRequest().getParameter("PKVal");
 	}
-*/
+
 	private String getParasData() {
 		return ContextHolderUtils.getRequest().getParameter("parasData");
 	}
@@ -73,9 +73,9 @@ public class AttachmentUploadController extends DirectoryPageBase {
 		return sort;
 	}
 
-	/*private String getPWorkID() {
+	private String getPWorkID() {
 		return ContextHolderUtils.getRequest().getParameter("PWorkID");
-	}*/
+	}
 
 	@RequestMapping(value = "/AttachmentUpload.do")
 	public void AttachmentUpload(@RequestParam("Filedata") MultipartFile multiFile, HttpServletRequest request,

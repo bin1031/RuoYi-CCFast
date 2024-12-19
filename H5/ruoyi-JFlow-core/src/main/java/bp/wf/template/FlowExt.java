@@ -60,13 +60,7 @@ public class FlowExt extends EntityNoName
 	public final void setFlowEventEntity(String value){
 		this.SetValByKey(FlowAttr.FlowEventEntity, value);
 	}
-	public final String getPTable()  {
-		return this.GetValStringByKey(FlowAttr.PTable);
-	}
-	public final void setPTable(String value){
-		this.SetValByKey(FlowAttr.PTable, value);
-	}
-	/**
+	/** 
 	 流程标记
 	*/
 	public final String getFlowMark() throws Exception {
@@ -224,7 +218,6 @@ public class FlowExt extends EntityNoName
 		map.SetHelperUrl(FlowAttr.ChartType, "https://gitee.com/opencc/JFlow/wikis/pages/preview?sort_id=3661883&doc_id=31094");
 		map.AddTBInt(FlowAttr.Idx, 0, "显示顺序号(在发起列表中)", true, false);
 		// map.AddTBString(FlowAttr.HostRun, null, "运行主机(IP+端口)", true, false, 0, 40, 10, true);
-		map.AddTBString("Icon", "icon-doc", "图标", true, false, 0, 100, 100, true);
 		map.AddTBDateTime(FlowAttr.CreateDate, null, "创建日期", true, true);
 		map.AddTBString(FlowAttr.Creater, null, "创建人", true, true, 0, 100, 10, true);
 
@@ -254,7 +247,7 @@ public class FlowExt extends EntityNoName
 		map.AddBoolean(FlowAttr.IsEnableDBVer, false, "是否是启用数据版本控制", true, true, true);
 
 
-		map.AddTBString(FlowAttr.PTable, null, "流程数据存储表", true, false, 0, 100, 10);
+		map.AddTBString(FlowAttr.PTable, null, "流程数据存储表", true, true, 0, 100, 10);
 		map.SetHelperUrl(FlowAttr.PTable, "https://gitee.com/opencc/JFlow/wikis/pages/preview?sort_id=4000827&doc_id=31094");
 
 
@@ -555,7 +548,7 @@ public class FlowExt extends EntityNoName
 		rm.Icon = "../../WF/Img/Btn/Back.png";
 		rm.ClassMethodName = this.toString() + ".DoRebackFlowData()";
 		// rm.Warning = "您确定要回滚它吗？";
-		rm.getHisAttrs().AddTBInt("workid", 0, "请输入要回滚的WorkID", true, false);
+		rm.getHisAttrs().AddTBInt("workid", 0, "请输入要会滚WorkID", true, false);
 		rm.getHisAttrs().AddTBInt("nodeid", 0, "回滚到的节点ID", true, false);
 		rm.getHisAttrs().AddTBString("note", null, "回滚原因", true, false, 0, 600, 200);
 		rm.Icon = "icon-briefcase";
@@ -781,7 +774,7 @@ public class FlowExt extends EntityNoName
 		String sql = "";
 		if (isDelCurrFlow == true)
 		{
-			sql = "SELECT WorkID, FK_Flow FROM WF_GenerWorkFlow  WHERE RDT >= '" + dtFrom + "' AND RDT <= '" + dtTo + "' AND FK_Node IN (SELECT NodeID From WF_Node WHERE FK_Flow='" + this.getNo() + "') ";
+			sql = "SELECT WorkID, FK_Flow FROM WF_GenerWorkFlow  WHERE RDT >= '" + dtFrom + "' AND RDT <= '" + dtTo + "'  AND FK_Flow='" + this.getNo() + "' ";
 		}
 		else
 		{
@@ -796,45 +789,27 @@ public class FlowExt extends EntityNoName
 			long workid = Long.parseLong(dr.getValue("WorkID").toString());
 			String fk_flow = dr.getValue("FK_Flow").toString();
 			DoDelFlowByWorkID(workid, fk_flow);
-			//删除指定日期范围内的流程并删除消息
-			String delSms = "DELETE FROM Sys_SMS WHERE WorkID=" + workid;
-			DBAccess.RunSQL(delSms);
-
-			msg += " " + workid;
-		}
-
-		sql = "SELECT WorkID, FK_Flow FROM WF_GenerWorkerlist  WHERE RDT >= '" + dtFrom + "' AND RDT <= '" + dtTo + "' AND FK_Node IN (SELECT NodeID From WF_Node WHERE FK_Flow='" + this.getNo() + "')";
-
-		dt = DBAccess.RunSQLReturnTable(sql);
-
-		for (DataRow dr : dt.Rows)
-		{
-			long workid = Long.parseLong(dr.getValue("WorkID").toString());
-			String fk_flow = dr.getValue("FK_Flow").toString();
-			DoDelFlowByWorkID(workid, fk_flow);
 			msg += " " + workid;
 		}
 		return msg;
 	}
 	public final void DoDelFlowByWorkID(long workid, String fk_flow) throws Exception {
-		if (DataType.IsNullOrEmpty(fk_flow))
-		{
-			fk_flow = this.getNo();
-		}
+		Flow flow = new Flow(fk_flow);
+
 			///#region 删除独立表单数据
 		FrmNodes fns = new FrmNodes();
 		fns.Retrieve(FrmNodeAttr.FK_Flow, fk_flow, null);
 		String strs = "";
 		for (FrmNode frmNode : fns.ToJavaList())
 		{
-			if (strs.contains("@" + frmNode.getFrmID()) == true)
+			if (strs.contains("@" + frmNode.getFKFrm()) == true)
 			{
 				continue;
 			}
-			strs += "@" + frmNode.getFrmID() + "@";
+			strs += "@" + frmNode.getFKFrm() + "@";
 			try
 			{
-				MapData md = new MapData(frmNode.getFrmID());
+				MapData md = new MapData(frmNode.getFKFrm());
 				DBAccess.RunSQL("DELETE FROM " + md.getPTable() + " WHERE OID=" + workid);
 			}
 			catch (java.lang.Exception e)
@@ -871,9 +846,9 @@ public class FlowExt extends EntityNoName
 		}
 
 		//删除表单信息
-		if (DataType.IsNullOrEmpty(this.getPTable()) == false && DBAccess.IsExitsObject(this.getPTable()) == true)
+		if (DataType.IsNullOrEmpty(flow.getPTable()) == false && DBAccess.IsExitsObject(flow.getPTable()) == true)
 		{
-			DBAccess.RunSQL("DELETE FROM " + this.getPTable() + " Where OID=" + workid);
+			DBAccess.RunSQL("DELETE FROM " + flow.getPTable() + " Where OID=" + workid);
 		}
 		//删除节点信息
 		Nodes nds = new Nodes(fk_flow);
@@ -1147,7 +1122,7 @@ public class FlowExt extends EntityNoName
 			{
 				isHaveGener = true;
 				//判断状态
-				if (gwf.getIsOver()==false)
+				if (gwf.getWFState() != WFState.Complete)
 				{
 					throw new RuntimeException("@当前工作ID为:" + workid + "的流程没有结束,不能采用此方法恢复。");
 				}
@@ -1250,12 +1225,7 @@ public class FlowExt extends EntityNoName
 
 				gwl.setItIsEnable(true);
 				gwl.setWhoExeIt(nd.getWhoExeIt());
-				try{
-					gwl.Insert();
-				}catch(Exception e){
-					gwl.Update();
-				}
-
+				gwl.Insert();
 			}
 			//更新流程表的状态.
 			rpt.setFlowEnder(currWl.getEmpNo());
@@ -1280,9 +1250,9 @@ public class FlowExt extends EntityNoName
 			wl.Delete(GenerWorkerListAttr.WorkID, workid);
 
 			String sqls = "";
-			sqls += "@UPDATE " + fl.getPTable() + " SET WFState=" + WFState.CompleteEnd.getValue() + " WHERE OID=" + workid;
+			sqls += "@UPDATE " + fl.getPTable() + " SET WFState=" + WFState.Complete.getValue() + " WHERE OID=" + workid;
 			DBAccess.RunSQLs(sqls);
-			return "<font color=red>回滚期间出现错误</font><hr>" + ex.getMessage();
+			return "<font color=red>会滚期间出现错误</font><hr>" + ex.getMessage();
 		}
 	}
 
@@ -1686,10 +1656,7 @@ public class FlowExt extends EntityNoName
 
 
 			///#region StartFlows的清缓存
-		if (fl.getItIsStartInMobile() != this.getItIsStartInMobile()
-				|| fl.getItIsCanStart() != this.getItIsCanStart()
-				|| fl.getName().equals(this.getName()) == false
-				|| fl.GetValByKey("Icon").equals(this.GetValByKey("Icon")) == false)
+		if (fl.getItIsStartInMobile() != this.getItIsStartInMobile() || fl.getItIsCanStart() != this.getItIsCanStart() || fl.getName().equals(this.getName()) == false)
 		{
 			//清空WF_Emp 的StartFlows
 			DBAccess.RunSQL("UPDATE  WF_Emp Set StartFlows =''");
@@ -1799,7 +1766,7 @@ public class FlowExt extends EntityNoName
 		// 同步流程数据表.
 		String ndxxRpt = "ND" + Integer.parseInt(this.getNo()) + "Rpt";
 		Flow fl = new Flow(this.getNo());
-		//判断流程是不是有对应的实体绑定的流程,不同步修改低代码导出系统导入时报错
+		//判断流程是不是有对应的实体绑定的流程,不同步修改低代码导出系统导入时报错 @hongyan
 		if (DBAccess.IsExitsObject("Frm_Method") == true)
 		{
 			String dbstr = SystemConfig.getAppCenterDBVarStr();

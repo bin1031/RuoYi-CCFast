@@ -1,11 +1,9 @@
 package bp.sys;
 
 import bp.da.*;
-import bp.difference.SystemConfig;
 import bp.en.*; import bp.en.Map;
-import bp.web.WebUser;
 
-/**
+/** 
  枚举注册
 */
 public class SysEnumMain extends EntityNoName
@@ -18,13 +16,7 @@ public class SysEnumMain extends EntityNoName
 	public final void setHaveDtl(int value){
 		this.SetValByKey(SysEnumMainAttr.IsHaveDtl, value);
 	}
-	public final int getEnumType()  {
-		return this.GetValIntByKey(SysEnumMainAttr.EnumType);
-	}
-	public final void setEnumType(int value){
-		this.SetValByKey(SysEnumMainAttr.EnumType, value);
-	}
-	/**
+	/** 
 	 组织编号
 	*/
 	public final String getOrgNo()  {
@@ -33,7 +25,7 @@ public class SysEnumMain extends EntityNoName
 	public final void setOrgNo(String value){
 		this.SetValByKey(SysEnumMainAttr.OrgNo, value);
 	}
-	/**
+	/** 
 	 配置的值
 	*/
 	public final String getCfgVal()  {
@@ -42,7 +34,7 @@ public class SysEnumMain extends EntityNoName
 	public final void setCfgVal(String value){
 		this.SetValByKey(SysEnumMainAttr.CfgVal, value);
 	}
-	/**
+	/** 
 	 语言
 	*/
 	public final String getLang()  {
@@ -51,7 +43,7 @@ public class SysEnumMain extends EntityNoName
 	public final void setLang(String value){
 		this.SetValByKey(SysEnumMainAttr.Lang, value);
 	}
-	/**
+	/** 
 	 枚举值
 	*/
 	public final String getEnumKey()  {
@@ -73,15 +65,15 @@ public class SysEnumMain extends EntityNoName
 		return uac;
 	}
 
-	/**
+	/** 
 	 SysEnumMain
 	*/
 	public SysEnumMain()
 	{
 	}
-	/**
+	/** 
 	 SysEnumMain
-
+	 
 	 @param no
 	*/
 	public SysEnumMain(String no) throws Exception  {
@@ -92,29 +84,21 @@ public class SysEnumMain extends EntityNoName
 		}
 		catch (RuntimeException ex)
 		{
-			if(SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single){
-				if(no.contains(WebUser.getOrgNo()) == false){
-					no = WebUser.getOrgNo()+"_"+no;
-					this.setNo(no);
-					this.Retrieve();
-				}
-			}else{
-				SysEnums ses = new SysEnums(no);
-				if (ses.size()== 0)
-				{
-					throw ex;
-				}
-
-				this.setNo(no);
-				this.setName("未命名");
-				String cfgVal = "";
-				for (SysEnum item : ses.ToJavaList())
-				{
-					cfgVal += "@" + item.getIntKey() + "=" + item.getLab();
-				}
-				this.setCfgVal(cfgVal);
-				this.Insert();
+			SysEnums ses = new SysEnums(no);
+			if (ses.size()== 0)
+			{
+				throw ex;
 			}
+
+			this.setNo(no);
+			this.setName("未命名");
+			String cfgVal = "";
+			for (SysEnum item : ses.ToJavaList())
+			{
+				cfgVal += "@" + item.getIntKey() + "=" + item.getLab();
+			}
+			this.setCfgVal(cfgVal);
+			this.Insert();
 		}
 	}
 	@Override
@@ -144,7 +128,7 @@ public class SysEnumMain extends EntityNoName
 		return super.beforeDelete();
 	}
 
-	/**
+	/** 
 	 Map
 	*/
 	@Override
@@ -174,7 +158,6 @@ public class SysEnumMain extends EntityNoName
 		map.AddTBString(SysEnumMainAttr.OrgNo, null, "OrgNo", true, false, 0, 50, 8);
 
 		map.AddTBInt(SysEnumMainAttr.IsHaveDtl, 0, "是否有子集?", true, false);
-		map.AddDDLSysEnum(SysEnumMainAttr.EnumType, 0, "枚举类型", true, false, "EnumType", "@0=Int类型枚举@1=String类型枚举");
 
 		//参数.
 		map.AddTBString(SysEnumMainAttr.AtPara, null, "AtPara", true, false, 0, 200, 8);
@@ -242,9 +225,8 @@ public class SysEnumMain extends EntityNoName
 		///#endregion
 
 
-	///#region 业务操作。
-	public final String DoInitDtls() throws Exception
-	{
+		///#region 业务操作。
+	public final String DoInitDtls() throws Exception {
 		if (DataType.IsNullOrEmpty(this.getCfgVal()) == true)
 		{
 			return "err@没有cfg数据.";
@@ -255,46 +237,29 @@ public class SysEnumMain extends EntityNoName
 		ses.Delete(SysEnumAttr.EnumKey, this.getNo());
 
 		//创建对象.
-		SysEnum se = null;
+		SysEnum se = new SysEnum();
 
 		//CfgVal = @0=病假@1=事假
 		String[] strs = this.getCfgVal().split("[@]", -1);
-		int idx = 0;
 		for (String str : strs)
 		{
 			if (DataType.IsNullOrEmpty(str))
+			{
 				continue;
-			se = new SysEnum();
+			}
+
 			String[] kvs = str.split("[=]", -1);
 
 			se.setEnumKey(this.getNo());
+			se.setIntKey(Integer.parseInt(kvs[0]));
 			se.setLab(kvs[1].trim());
 			se.setLang("CH");
-			if(DataType.IsNumStr(kvs[0])) {
-				se.setIntKey(Integer.parseInt(kvs[0]));
-			} else {
-				se.setStrKey(kvs[0]);
-				se.setIntKey(idx);
-			}
-
-
 			se.Insert();
-			if(DataType.IsNumStr(kvs[0]))
-				idx = Integer.parseInt(kvs[0]);
-			//序号.
-			this.SetValByKey("Idx" + idx , se.getIntKey());
-			this.SetValByKey("Val" + idx , se.getLab());
-			idx++;
 		}
 
 		return "执行成功.";
 	}
 
-	public String ClearCache(){
-		Cache.RemoveObj("EnumOf" + this.getNo() + bp.web.WebUser.getSysLang());
-		return "";
-	}
-
-	///#endregion 业务操作。
+		///#endregion 业务操作。
 
 }

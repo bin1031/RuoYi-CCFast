@@ -20,15 +20,7 @@ public enum AthSaveWay
 	/**
 	 * OSS
 	 */
-	OSS,
-	/**
-	 * 保存链接
-	 */
-	SaveLink,
-	/**
-	 * minio
-	 */
-	Minio;
+	OSS;
 
 	public static final int SIZE = java.lang.Integer.SIZE;
 

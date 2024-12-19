@@ -4,14 +4,14 @@ import bp.da.*;
 import bp.en.*; import bp.en.Map;
 import bp.en.Map;
 
-/**
+/** 
  实体方法
 */
 public class Method extends EntityNoName
 {
 
 		///#region 基本属性
-	/**
+	/** 
 	 表单ID
 	*/
 	public final String getFrmID() {
@@ -20,7 +20,7 @@ public class Method extends EntityNoName
 	public final void setFrmID(String value)  {
 		this.SetValByKey(MethodAttr.FrmID, value);
 	}
-	/**
+	/** 
 	 方法分组ID
 	*/
 	public final String getGroupID() {
@@ -36,7 +36,7 @@ public class Method extends EntityNoName
 		this.SetValByKey(MethodAttr.Icon, value);
 	}
 
-	/**
+	/** 
 	 方法ID
 	*/
 	public final String getMethodID() {
@@ -53,7 +53,7 @@ public class Method extends EntityNoName
 		this.SetValByKey(MethodAttr.FlowNo, value);
 	}
 
-	/**
+	/** 
 	 方法类型
 	*/
 	public final RefMethodType getRefMethodType() {
@@ -62,7 +62,7 @@ public class Method extends EntityNoName
 	public final void setRefMethodType(RefMethodType value)  {
 		this.SetValByKey(MethodAttr.RefMethodType, value.getValue());
 	}
-	/**
+	/** 
 	 模式
 	*/
 	public final String getMethodModel() {
@@ -71,7 +71,7 @@ public class Method extends EntityNoName
 	public final void setMethodModel(String value)  {
 		this.SetValByKey(MethodAttr.MethodModel, value);
 	}
-	/**
+	/** 
 	 标记
 	*/
 	public final String getMark() {
@@ -80,7 +80,7 @@ public class Method extends EntityNoName
 	public final void setMark(String value)  {
 		this.SetValByKey(MethodAttr.Mark, value);
 	}
-	/**
+	/** 
 	 tag1
 	*/
 	public final String getTag1() {
@@ -94,15 +94,15 @@ public class Method extends EntityNoName
 
 
 		///#region 构造方法
-	/**
+	/** 
 	 实体方法
 	*/
 	public Method()
 	{
 	}
-	/**
+	/** 
 	 实体方法
-
+	 
 	 @param no
 	*/
 	public Method(String no) throws Exception  {
@@ -196,14 +196,7 @@ public class Method extends EntityNoName
 		map.AddTBInt(MethodAttr.IsList, 0, "是否显示在列表?", true, false);
 		map.AddTBInt(MethodAttr.IsHavePara, 0, "是否含有参数?", true, false);
 		map.AddTBInt(MethodAttr.Idx, 0, "Idx", true, false);
-		map.AddTBInt("PrintFileType",0,"打印方式",false,false);
-		try{
-			map.AddMyFile();
-		}catch(Exception e){
 
-		}
-
-		map.AddTBAtParas();
 		this.set_enMap(map);
 		return this.get_enMap();
 	}

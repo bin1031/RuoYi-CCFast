@@ -119,7 +119,7 @@ public class MapDataURL extends EntityNoName
 
 
 		RefMethod rm = new RefMethod();
-		rm.Title = "经典表单设计";
+		rm.Title = "傻瓜表单设计";
 		rm.ClassMethodName = this.toString() + ".DoDesignerFool";
 		rm.Icon = "icon-note";
 		rm.Visable = true;
@@ -146,7 +146,7 @@ public class MapDataURL extends EntityNoName
 		return "../../Admin/FoolFormDesigner/Designer.htm?FK_MapData=" + this.getNo() + "&MyPK=" + this.getNo() + "&IsFirst=1&IsEditMapData=True";
 	}
 	/** 
-	 经典表单设计器
+	 傻瓜表单设计器
 	 
 	 @return 
 	*/

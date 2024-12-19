@@ -9,7 +9,7 @@ import bp.difference.*;
 import java.util.*;
 import java.math.*;
 
-/**
+/** 
  撤销发送
 */
 public class WorkUnSend
@@ -17,7 +17,7 @@ public class WorkUnSend
 
 		///#region 属性.
 	private String _AppType = null;
-	/**
+	/** 
 	 虚拟目录的路径
 	*/
 	public final String getAppType()
@@ -46,7 +46,7 @@ public class WorkUnSend
 		return _AppType;
 	}
 	private String _VirPath = null;
-	/**
+	/** 
 	 虚拟目录的路径
 	*/
 	public final String getVirPath()
@@ -73,15 +73,15 @@ public class WorkUnSend
 		}
 		return this._HisFlow;
 	}
-	/**
+	/** 
 	 工作ID
 	*/
 	public long WorkID = 0;
-	/**
+	/** 
 	 FID
 	*/
 	public long FID = 0;
-	/**
+	/** 
 	 是否是干流
 	*/
 	public final boolean getItIsMainFlow()
@@ -98,7 +98,7 @@ public class WorkUnSend
 
 		///#endregion
 
-	/**
+	/** 
 	 撤销发送
 	*/
 
@@ -117,13 +117,13 @@ public class WorkUnSend
 		this.FlowNo= flowNo;
 		this.WorkID = workID;
 		this.FID = fid;
-		this.UnSendToNode = unSendToNode; //撤销到节点.
+		this.UnSendToNode = UnSendToNode; //撤销到节点.
 	}
 	public int UnSendToNode = 0;
-	/**
+	/** 
 	 得到当前的进行中的工作。
-
-	 @return
+	 
+	 @return 		 
 	*/
 	public final WorkNode GetCurrentWorkNode() throws Exception {
 		int currNodeID = 0;
@@ -157,10 +157,10 @@ public class WorkUnSend
 		WorkNode wn = new WorkNode(work, nd);
 		return wn;
 	}
-	/**
+	/** 
 	 执行子线程的撤销.
-
-	 @return
+	 
+	 @return 
 	*/
 	private String DoThreadUnSend() throws Exception {
 		//定义当前的节点.
@@ -384,7 +384,7 @@ public class WorkUnSend
 			///#region 计算完成率。
 		boolean isSetEnable = false; //是否关闭合流节点待办.
 		String mysql = "SELECT COUNT(DISTINCT WorkID) FROM WF_GenerWorkerlist WHERE FID=" + this.FID + " AND IsPass=1 AND FK_Node IN (SELECT Node FROM WF_Direction WHERE ToNode=" + wn.getHisNode().getNodeID() + ")";
-		int numOfPassed = DBAccess.RunSQLReturnValInt(mysql);
+		BigDecimal numOfPassed = DBAccess.RunSQLReturnValDecimal(mysql, BigDecimal.valueOf(0), 1);
 
 		if (nd.getPassRate().compareTo(new BigDecimal("100")) == 0)
 		{
@@ -393,8 +393,9 @@ public class WorkUnSend
 		else
 		{
 			mysql = "SELECT COUNT(DISTINCT WorkID) FROM WF_GenerWorkFlow WHERE FID=" + this.FID;
-			int numOfAll = DBAccess.RunSQLReturnValInt(mysql);
-			BigDecimal rate = new BigDecimal(numOfPassed).divide(new BigDecimal(numOfAll),4,BigDecimal.ROUND_CEILING).multiply(new BigDecimal(100));
+			BigDecimal numOfAll = DBAccess.RunSQLReturnValDecimal(mysql, BigDecimal.valueOf(0), 1);
+
+			BigDecimal rate = numOfPassed.divide(numOfAll.multiply(BigDecimal.valueOf(100)));
 			if (nd.getPassRate().compareTo(rate) > 0)
 			{
 				isSetEnable = true;
@@ -402,7 +403,7 @@ public class WorkUnSend
 		}
 
 		GenerWorkFlow maingwf = new GenerWorkFlow(this.FID);
-		maingwf.SetPara("ThreadCount", String.valueOf(numOfPassed));
+		maingwf.SetPara("ThreadCount", numOfPassed.toString());
 		maingwf.Update();
 
 		//是否关闭合流节点待办.
@@ -427,43 +428,30 @@ public class WorkUnSend
 
 //		return "工作已经被您撤销到:" + cancelToNode.getName();
 	}
-	/**
-
-
-	 @return
+	/** 
+	 
+	 
+	 @return 
 	*/
 	public final String DoUnSend() throws Exception {
 		String str = DoUnSendIt();
-		if(str.contains("err@") == false){
-			String table = "ND" + Integer.parseInt(FlowNo) + "Track";
-			String dbStr = SystemConfig.getAppCenterDBVarStr();
-			int nodeID = DBAccess.RunSQLReturnValInt("SELECT FK_Node FROM WF_GenerWorkFlow WHERE WorkID=" + this.WorkID, 0);
 
-			//2. 检查是否原路返回? 如果有，撤销后改变为 退回状态. for:北科大.
-			/* 检查该退回是否是原路返回 ? */
-			Paras ps = new Paras();
-			ps.SQL = "SELECT NDFrom,EmpFrom,EmpFromT FROM "+ table + " WHERE ActionType IN(2,201) AND WorkID=" + dbStr + "WorkID  AND NDTo=" +  nodeID + "   ORDER BY RDT DESC";
-			ps.Add(TrackAttr.WorkID, this.WorkID);
-			DataTable mydt = DBAccess.RunSQLReturnTable(ps);
-			if (mydt.Rows.size() != 0)
-				DBAccess.RunSQL("UPDATE WF_GenerWorkFlow SET WFState=5 WHERE WorkID="+this.WorkID);
+		int fk_node = DBAccess.RunSQLReturnValInt("SELECT FK_Node FROM WF_GenerWorkFlow WHERE WorkID=" + this.WorkID, 0);
 
-			/*int fk_node = DBAccess.RunSQLReturnValInt("SELECT FK_Node FROM WF_GenerWorkFlow WHERE WorkID=" + this.WorkID, 0);
-			//将自己审核的信息和保存的历史审核信息都删除.（历史审核信息保存在ActionType=1的Msg字段中以'WorkCheck@XXX'的形式保存）
-			String sql = "DELETE FROM ND" + Integer.parseInt(FlowNo) + "Track WHERE WorkID = " + this.WorkID + " AND ActionType IN (" + ActionType.WorkCheck.getValue() + "," + ActionType.Forward.getValue() + ") AND NDFrom = " + fk_node + " AND EmpFrom = '" + WebUser.getNo() + "'";
-			DBAccess.RunSQL(sql);*/
-		}
+		//删除自己审核的信息.
+		String sql = "DELETE FROM ND" + Integer.parseInt(FlowNo) + "Track WHERE WorkID = " + this.WorkID + " AND ActionType = " + ActionType.WorkCheck.getValue() + " AND NDFrom = " + fk_node + " AND EmpFrom = '" + WebUser.getNo() + "'";
+		DBAccess.RunSQL(sql);
 
 		return str;
 	}
-	/**
+	/** 
 	 执行撤消
 	*/
 	private String DoUnSendIt() throws Exception {
 		GenerWorkFlow gwf = new GenerWorkFlow(this.WorkID);
 		this.FlowNo = gwf.getFlowNo();
 
-		if (gwf.getWFState() == WFState.CompleteByNode)
+		if (gwf.getWFState() == WFState.Complete)
 		{
 			return "err@该流程已经完成，您不能撤销。";
 		}
@@ -556,12 +544,6 @@ public class WorkUnSend
 			}
 		}
 
-		//对方已审批就不能撤销
-		int count = DBAccess.RunSQLReturnValInt("SELECT SUM(IsPass) AS Num FROM WF_GenerWorkerlist WHERE IsPass=1 AND (WorkID=" + this.WorkID + " OR WorkID="+this.FID+") AND FK_Node=" + gwf.getNodeID()+" AND FK_Emp!='"+WebUser.getNo()+"'", 0);
-		if (count >= 1)
-		{
-			return "err@当前待办已经有[" + count + "]个工作人员处理了该工作,您不能撤销.";
-		}
 
 
 			///#region 如果是越轨流程状态 .
@@ -593,8 +575,8 @@ public class WorkUnSend
 			///#region 判断是否是会签状态,是否是会签人做的撤销. 主持人是不能撤销的.
 		if (gwf.getHuiQianTaskSta() != HuiQianTaskSta.None)
 		{
-			boolean IsEnableUnSendWhenHuiQian = SystemConfig.GetValByKeyBoolen("IsEnableUnSendWhenHuiQian",false);
-			if (IsEnableUnSendWhenHuiQian == false)
+			String IsEnableUnSendWhenHuiQian = SystemConfig.getAppSettings().get("IsEnableUnSendWhenHuiQian").toString();
+			if (DataType.IsNullOrEmpty(IsEnableUnSendWhenHuiQian) == false && IsEnableUnSendWhenHuiQian.equals("0"))
 			{
 				return "info@当前节点是会签状态，您不能执行撤销.";
 			}
@@ -677,7 +659,7 @@ public class WorkUnSend
 			}
 		}
 
-		//求出来要撤销到的节点.
+		//求出来要撤销到的节点. 
 		Node cancelToNode = new Node(cancelToNodeID);
 
 			///#endregion 求的撤销的节点.
@@ -796,7 +778,7 @@ public class WorkUnSend
 			}
 		}
 
-				///#endregion 如果当前是协作组长模式
+			///#endregion 如果当前是协作组长模式
 
 		//记录撤销前的处理人
 		String todoEmps = gwf.getTodoEmps();
@@ -810,7 +792,7 @@ public class WorkUnSend
 				{
 					continue;
 				}
-				todoEmps += str.split("[,]", -1)[0] + ",";
+				todoEmps += str.split("[,]", -1)[0];
 			}
 		}
 
@@ -999,13 +981,13 @@ public class WorkUnSend
 		}
 //		return "工作已经被您撤销到:" + cancelToNode.getName();
 	}
-	/**
+	/** 
 	 撤消分流点
 	 1, 把分流节点的人员设置成待办。
 	 2，删除所有该分流点发起的子线程。
-
+	 
 	 @param gwf
-	 @return
+	 @return 
 	*/
 	private String DoUnSendFeiLiu(GenerWorkFlow gwf) throws Exception {
 		//首先要检查，当前的处理人是否是分流节点的处理人？如果是，就要把，未走完的所有子线程都删除掉。
@@ -1064,11 +1046,11 @@ public class WorkUnSend
 
 		return "@撤消执行成功." + msg;
 	}
-	/**
+	/** 
 	 分合流的撤销发送.
-
+	 
 	 @param gwf
-	 @return
+	 @return 
 	*/
 	private String DoUnSendInFeiLiuHeiliu(GenerWorkFlow gwf) throws Exception {
 		//首先要检查，当前的处理人是否是分流节点的处理人？如果是，就要把，未走完的所有子线程都删除掉。
@@ -1154,11 +1136,11 @@ public class WorkUnSend
 
 		}
 	}
-	/**
+	/** 
 	 执行撤销发送
-
+	 
 	 @param gwf
-	 @return
+	 @return 
 	*/
 	public final String DoUnSendHeiLiu_Main(GenerWorkFlow gwf) throws Exception {
 		Node currNode = new Node(gwf.getNodeID());
@@ -1331,7 +1313,7 @@ public class WorkUnSend
 	}
 
 
-	/**
+	/** 
 	 删除两个节点之间的业务数据与流程引擎控制数据.
 	*/
 	private void DeleteSpanNodesGenerWorkerListData() throws Exception {

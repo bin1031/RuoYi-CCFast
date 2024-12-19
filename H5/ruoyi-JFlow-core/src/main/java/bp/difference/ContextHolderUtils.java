@@ -6,10 +6,8 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import javax.sql.DataSource;
 
-import bp.da.DataType;
-import bp.difference.rabbitMQ.RabbitUtils;
+import bp.difference.redis.RedisUtils;
 import bp.pub.PubClass;
-import org.redisson.api.RedissonClient;
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.DisposableBean;
 import org.springframework.context.ApplicationContext;
@@ -22,9 +20,6 @@ import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
 import java.io.*;
-import java.util.Base64;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 /**
  * JFlow上下文工具类
@@ -34,12 +29,12 @@ public class ContextHolderUtils implements ApplicationContextAware, DisposableBe
 
 	private static ContextHolderUtils contextHolder;
 	private static ApplicationContext springContext;
-
+	
 	// 数据源设置
 	private DataSource dataSource;
 
-	private static RedissonClient redisson;
-
+	private static RedisUtils redisUtils;
+	
 	// 第三方系统session中的用户编码，设置后将不用再调用登录方法，直接获取当前session进行登录。
 	private static String userNoSessionKey;
 
@@ -49,7 +44,7 @@ public class ContextHolderUtils implements ApplicationContextAware, DisposableBe
 				ApplicationContext ctx = new ClassPathXmlApplicationContext("classpath:spring-context.xml");
 				springContext = ctx;
 			}
-
+				
 			contextHolder = springContext.getBean(ContextHolderUtils.class);
 		}
 		return contextHolder;
@@ -57,7 +52,7 @@ public class ContextHolderUtils implements ApplicationContextAware, DisposableBe
 
 	/**
 	 * SpringMvc下获取request
-	 *
+	 * 
 	 * @return
 	 */
 	public static HttpServletRequest getRequest() {
@@ -114,13 +109,8 @@ public class ContextHolderUtils implements ApplicationContextAware, DisposableBe
 
 	public static void addCookie(String name, String value)  {
 		int expiry = 60 * 60 * 24 * 8;
-		Pattern p = Pattern.compile("[\u4e00-\u9fa5]");
-		Matcher m = p.matcher(value);
-		if(m.find()) {
-			value = "base64:" + Base64.getEncoder().encodeToString(value.getBytes());
-		}
 		if(getRequest()!= null){
-			Cookie[] cookies = getRequest().getCookies() ;
+			Cookie cookies[] = getRequest().getCookies() ;
 			if (cookies == null) {
 				Cookie cookie = new Cookie(name, value);
 				cookie.setPath("/");
@@ -147,16 +137,10 @@ public class ContextHolderUtils implements ApplicationContextAware, DisposableBe
 
 	public static Cookie getCookie(String name) {
 		Cookie cookies[] = getRequest().getCookies();
-		if (cookies == null || name == null || name.isEmpty())
+		if (cookies == null || name == null || name.length() == 0)
 			return null;
 		for (Cookie cookie : cookies) {
 			if (name.equals(cookie.getName())) {
-				String val = cookie.getValue();
-				if(val.startsWith("base64:")) {
-					byte[] result = Base64.getDecoder().decode(val.replace("base64:", ""));
-					val = new String(result);
-					return new Cookie(cookie.getName(), val);
-				}
 				return cookie;
 			}
 		}
@@ -202,14 +186,20 @@ public class ContextHolderUtils implements ApplicationContextAware, DisposableBe
 		this.dataSource = dataSource;
 	}
 
-
-
-	public void setRedisson(RedissonClient redission){
-		this.redisson = redission;
+	/**
+	 * 获取数据源
+	 */
+	public static RedisUtils getRedisUtils() {
+		return redisUtils;
 	}
-	public static RedissonClient getRedisson() {
-		return redisson;
+
+	/**
+	 * 获取数据源
+	 */
+	public void setRedisUtils(RedisUtils redisUtils) {
+		this.redisUtils = redisUtils;
 	}
+
 	/**
 	 * 获取第三方系统session中的用户编码
 	 * @return
@@ -273,9 +263,6 @@ public class ContextHolderUtils implements ApplicationContextAware, DisposableBe
 	public static void ResponseWriteFile(String filePath, String fileName, String contentType) throws IOException {
 		HttpServletResponse response = getResponse();
 		response.setContentType(contentType+";charset=utf8");
-		String name = PubClass.toUtf8String(getRequest(),fileName);
-		if(DataType.IsNullOrEmpty(name) || name.contains(" "))
-			throw new RuntimeException("文件名字不合法，含有空字符");
 		response.setHeader("Content-Disposition",
 				"attachment;filename=" + PubClass.toUtf8String(getRequest(),fileName));
 		response.setHeader("Connection", "close");
@@ -292,11 +279,4 @@ public class ContextHolderUtils implements ApplicationContextAware, DisposableBe
 
 	}
 
-	private static RabbitUtils rabbitUtils;
-	public void setRabbitUtils(RabbitUtils rabbitUtils) {
-		this.rabbitUtils = rabbitUtils;
-	}
-	public static RabbitUtils getRabbitUtils(){
-		return rabbitUtils;
-	}
 }

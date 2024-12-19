@@ -9,14 +9,14 @@ import bp.wf.*;
 import bp.wf.template.*;
 import java.util.*;
 
-/**
- 经典表单属性
+/** 
+ 傻瓜表单属性
 */
 public class MapFrmFool extends EntityNoName
 {
 
 		///#region 属性
-	/**
+	/** 
 	 是否是节点表单?
 	*/
 	public final boolean getItIsNodeFrm() throws Exception {
@@ -37,7 +37,7 @@ public class MapFrmFool extends EntityNoName
 
 		return false;
 	}
-	/**
+	/** 
 	 物理存储表
 	*/
 	public final String getPTable()  {
@@ -46,7 +46,7 @@ public class MapFrmFool extends EntityNoName
 	public final void setPTable(String value){
 		this.SetValByKey(MapDataAttr.PTable, value);
 	}
-	/**
+	/** 
 	 节点ID.
 	*/
 	public final int getNodeID()  {
@@ -57,7 +57,7 @@ public class MapFrmFool extends EntityNoName
 		return Integer.parseInt(this.getNo().replace("ND", ""));
 	}
 
-	/**
+	/** 
 	 表格显示的列
 	*/
 	public final int getTableCol() {
@@ -109,22 +109,22 @@ public class MapFrmFool extends EntityNoName
 
 
 		///#region 构造方法
-	/**
-	 经典表单属性
+	/** 
+	 傻瓜表单属性
 	*/
 	public MapFrmFool()
 	{
 	}
-	/**
-	 经典表单属性
-
+	/** 
+	 傻瓜表单属性
+	 
 	 @param no 表单ID
 	*/
 	public MapFrmFool(String no) throws Exception
 	{
 		super(no);
 	}
-	/**
+	/** 
 	 EnMap
 	*/
 	@Override
@@ -134,7 +134,7 @@ public class MapFrmFool extends EntityNoName
 			return this.get_enMap();
 		}
 
-		Map map = new Map("Sys_MapData", "经典表单属性");
+		Map map = new Map("Sys_MapData", "傻瓜表单属性");
 
 
 			///#region 基本属性.
@@ -342,7 +342,7 @@ public class MapFrmFool extends EntityNoName
 		map.AddRefMethod(rm);
 
 		rm = new RefMethod();
-		rm.Title = "经典表单设计";
+		rm.Title = "傻瓜表单设计";
 	   // rm.GroupName = "高级功能";
 		rm.ClassMethodName = this.toString() + ".DoDesignerFool";
 		//rm.Icon = "../../WF/Img/FileType/xlsx.gif";
@@ -435,7 +435,7 @@ public class MapFrmFool extends EntityNoName
 		this.set_enMap(map);
 		return this.get_enMap();
 	}
-	/**
+	/** 
 	 删除后清缓存
 	*/
 	@Override
@@ -450,20 +450,20 @@ public class MapFrmFool extends EntityNoName
 
 
 		///#region 高级设置.
-	/**
+	/** 
 	 一键设置为只读.
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String DoOneKeySetReadonly() throws Exception {
 		CCFormAPI.OneKeySetFrmEleReadonly(this.getNo());
 		return "设置成功.";
 	}
-	/**
+	/** 
 	 改变表单类型 @李国文 ，需要搬到jflow.并测试.
-
+	 
 	 @param val 要改变的类型
-	 @return
+	 @return 
 	*/
 	public final String DoChangeFrmType(int val) throws Exception {
 		MapData md = new MapData(this.getNo());
@@ -521,61 +521,61 @@ public class MapFrmFool extends EntityNoName
 
 
 		///#region 节点表单方法.
-	/**
+	/** 
 	 版本管理
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String DoMapDataVer() {
 		return "../../Admin/FoolFormDesigner/MapDataVer.htm?FK_MapData=" + this.getNo() + "&FrmID=" + this.getNo();
 	}
-	/**
+	/** 
 	 顺序
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String DoTabIdx() {
 		return "../../Admin/FoolFormDesigner/TabIdx.htm?FK_MapData=" + this.getNo();
 	}
-	/**
+	/** 
 	 单据打印
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String DoBill() {
 		return "../../Admin/FoolFormDesigner/PrintTemplate/Default.htm?FK_MapData=" + this.getNo() + "&FrmID=" + this.getNo() + "&NodeID=" + this.getNodeID() + "&FK_Node=" + this.getNodeID();
 
 	}
-	/**
+	/** 
 	 隐藏字段.
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String FrmHiddenField() {
 		return "../../Admin/CCFormDesigner/DialogCtr/FrmHiddenField.htm?FK_MapData=" + this.getNo() + "&NodeID=" + this.getNodeID() + "&FK_Node=" + this.getNodeID();
 	}
-	/**
+	/** 
 	 单据打印
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String DoBill2019() {
 		return "../../Admin/AttrNode/Bill2019.htm?FK_MapData=" + this.getNo() + "&FrmID=" + this.getNo() + "&NodeID=" + this.getNodeID() + "&FK_Node=" + this.getNodeID();
 	}
 
-	/**
-	 经典表单设计器
-
-	 @return
+	/** 
+	 傻瓜表单设计器
+	 
+	 @return 
 	*/
 	public final String DoDesignerFool() {
 		return "../../Admin/FoolFormDesigner/Designer.htm?FK_MapData=" + this.getNo() + "&MyPK=" + this.getNo() + "&IsFirst=1&IsEditMapData=True";
 	}
 
-	/**
+	/** 
 	 节点表单组件
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String DoNodeFrmCompent() throws Exception {
 		if (this.getNo().contains("ND") == true)
@@ -587,7 +587,7 @@ public class MapFrmFool extends EntityNoName
 			return "../../Admin/FoolFormDesigner/Do.htm&DoType=FWCShowError";
 		}
 	}
-	/**
+	/** 
 	 执行旧版本的兼容性检查.
 	*/
 	public final String DoCheckFixFrmForUpdateVer() throws Exception {
@@ -602,13 +602,9 @@ public class MapFrmFool extends EntityNoName
 		switch (bp.difference.SystemConfig.getAppCenterDBType())
 		{
 			case MySQL:
-			case GBASE8A:
-			case GBASE8CByMySQL:
 				sql = "UPDATE Sys_MapDtl, Sys_GroupField B SET Sys_MapDtl.GroupField=B.OID WHERE Sys_MapDtl.No=B.CtrlID AND Sys_MapDtl.GroupField=''";
 				break;
 			case Oracle:
-			case DM:
-			case GBASE8CByOracle:
 				sql = "UPDATE Sys_MapDtl E SET GroupField=(SELECT U.OID FROM Sys_GroupField U WHERE E.No=U.CtrlID) WHERE EXISTS (SELECT 1 FROM Sys_GroupField U WHERE E.No=U.CtrlID AND E.GroupField='')";
 				break;
 			case MSSQL:
@@ -627,14 +623,14 @@ public class MapFrmFool extends EntityNoName
 
 		String str = "";
 
-		//处理失去分组的字段.
+		//处理失去分组的字段. 
 		String sqlOfOID = " CAST(OID as VARCHAR(50)) ";
 		if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.MySQL)
 		{
 			sqlOfOID = " CAST(OID as CHAR) ";
 		}
 
-		sql = "SELECT MyPK FROM Sys_MapAttr WHERE FK_MapData='" + this.getNo() + "' AND GroupID NOT IN (SELECT OID FROM Sys_GroupField WHERE FrmID='" + this.getNo() + "' AND ( CtrlType='' OR CtrlType IS NULL)  )  OR GroupID IS NULL ";
+		sql = "SELECT MyPK FROM Sys_MapAttr WHERE FK_MapData='" + this.getNo() + "' AND GroupID NOT IN (SELECT " + sqlOfOID + " FROM Sys_GroupField WHERE FrmID='" + this.getNo() + "' AND ( CtrlType='' OR CtrlType IS NULL)  )  OR GroupID IS NULL ";
 
 		DataTable dt = DBAccess.RunSQLReturnTable(sql);
 		if (dt.Rows.size() != 0)
@@ -744,7 +740,7 @@ public class MapFrmFool extends EntityNoName
 
 
 		//删除重复的数据, 比如一个从表显示了多个分组里. 增加此部分.
-		if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.DM ||bp.difference.SystemConfig.getAppCenterDBType() == DBType.Oracle || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR6  || bp.difference.SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
+		if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.Oracle || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
 		{
 			sql = "SELECT * FROM (SELECT FrmID,CtrlID,CtrlType, count(*) as Num FROM sys_groupfield WHERE CtrlID!='' GROUP BY FrmID,CtrlID,CtrlType ) WHERE Num > 1";
 		}
@@ -786,13 +782,13 @@ public class MapFrmFool extends EntityNoName
 
 
 		///#region 通用方法.
-	/**
+	/** 
 	 替换名称
-
+	 
 	 @param fieldOld 旧名称
 	 @param newField 新字段
 	 @param newFieldName 新字段名称(可以为空)
-	 @return
+	 @return 
 	*/
 	public final String DoChangeFieldName(String fieldOld, String newField, String newFieldName) throws Exception {
 		MapAttr attrOld = new MapAttr();
@@ -941,76 +937,76 @@ public class MapFrmFool extends EntityNoName
 		}
 		return "执行成功";
 	}
-	/**
+	/** 
 	 批量设置正则表达式规则.
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String DoRegularExpressionBatch() {
 		return "../../Admin/FoolFormDesigner/MapExt/RegularExpressionBatch.htm?FK_Flow=&FK_MapData=" + this.getNo() + "&t=" + DataType.getCurrentDateTime();
 	}
-	/**
+	/** 
 	 批量修改字段
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String DoBatchEditAttr() {
 		return "../../Admin/FoolFormDesigner/FieldTypeListBatch.htm?FK_MapData=" + this.getNo() + "&t=" + DataType.getCurrentDateTime();
 	}
-	/**
+	/** 
 	 排序字段顺序
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String MobileFrmDesigner() {
 		return "../../Admin/MobileFrmDesigner/Default.htm?FK_Flow=&FK_MapData=" + this.getNo() + "&t=" + DataType.getCurrentDateTime();
 	}
-	/**
+	/** 
 	 设计表单
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String DoDFrom() throws Exception {
 		String url = "../../Admin/FoolFormDesigner/CCForm/Frm.htm?FK_MapData=" + this.getNo() + "&UserNo=" + bp.web.WebUser.getNo() + "&Token=" + bp.web.WebUser.getToken() + "&AppCenterDBType=" + DBAccess.getAppCenterDBType() + "&CustomerNo=" + bp.difference.SystemConfig.getCustomerNo();
 		return url;
 	}
-	/**
-	 设计经典表单
-
-	 @return
+	/** 
+	 设计傻瓜表单
+	 
+	 @return 
 	*/
 	public final String DoDFromCol4() throws Exception {
 		String url = "../../Admin/FoolFormDesigner/Designer.htm?FK_MapData=" + this.getNo() + "&UserNo=" + bp.web.WebUser.getNo() + "&Token=" + bp.web.WebUser.getToken() + "&IsFirst=1&AppCenterDBType=" + DBAccess.getAppCenterDBType() + "&CustomerNo=" + bp.difference.SystemConfig.getCustomerNo();
 		return url;
 	}
-	/**
+	/** 
 	 查询
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String DoSearch() {
 		return "../../Comm/Search.htm?s=34&FK_MapData=" + this.getNo() + "&EnsName=" + this.getNo();
 	}
-	/**
+	/** 
 	 参考面板
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String DoRefPanel() {
 		return "../../Comm/RefFunc/EnOnly.htm?EnName=BP.WF.Template.Frm.MapFrmReferencePanel&PKVal=" + this.getNo();
 	}
-	/**
+	/** 
 	 调用分析API
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String DoGroup() {
 		return "../../Comm/Group.htm?s=34&FK_MapData=" + this.getNo() + "&EnsName=" + this.getNo();
 	}
-	/**
+	/** 
 	 数据源管理
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String DoDBSrc() {
 		return "../../Comm/Search.htm?s=34&FK_MapData=" + this.getNo() + "&EnsName=BP.Sys.SFDBSrcs";
@@ -1026,27 +1022,27 @@ public class MapFrmFool extends EntityNoName
 	public final String DoSpecFieldsSpecUsers() {
 		return "../../Admin/FoolFormDesigner/SepcFiledsSepcUsers.htm?FrmID=" + this.getNo() + "&t=" + DataType.getCurrentDateTime();
 	}
-	/**
-	 经典表单属性.
-
-	 @return
+	/** 
+	 傻瓜表单属性.
+	 
+	 @return 
 	*/
 	public final String DoBodyAttr() {
 		return "../../Admin/FoolFormDesigner/MapExt/BodyAttr.htm?s=34&FK_MapData=" + this.getNo() + "&ExtType=BodyAttr&RefNo=";
 	}
-	/**
+	/** 
 	 表单事件
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String DoEvent() {
 		return "../../Admin/CCFormDesigner/Action.htm?FK_MapData=" + this.getNo() + "&T=sd&FK_Node=0";
 	}
 
-	/**
+	/** 
 	 导出表单
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String DoExp() {
 		return "../../Admin/FoolFormDesigner/ImpExp/Exp.htm?FK_MapData=" + this.getNo();

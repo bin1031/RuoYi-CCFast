@@ -151,9 +151,6 @@ public class Collection extends EntityNoName
 
 			///#endregion 对功能有效
 
-		//增加参数字段.
-		map.AddTBAtParas(4000);
-
 		this.set_enMap(map);
 		return this.get_enMap();
 	}

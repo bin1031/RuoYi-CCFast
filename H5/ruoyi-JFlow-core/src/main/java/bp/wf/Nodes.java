@@ -33,7 +33,7 @@ public class Nodes extends EntitiesOID
 	/** 
 	 节点集合.
 	 
-	 @param fk_flow
+	 @param FlowNo
 	*/
 	public Nodes(String fk_flow) throws Exception {
 		//   Nodes nds = new Nodes();

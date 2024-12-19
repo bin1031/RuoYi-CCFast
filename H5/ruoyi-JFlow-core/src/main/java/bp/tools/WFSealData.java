@@ -12,52 +12,52 @@ import bp.en.Map;
 public class WFSealData extends EntityMyPK
 {
 	// 用户日志信息键值列表
-
+	
 	// 基本属性
 	public final String getSealData()  {
 		return this.GetValStringByKey(WFSealDataAttr.SealData);
 	}
-
+	
 	public final void setSealData(String value){
 		this.SetValByKey(WFSealDataAttr.SealData, value);
 	}
-
+	
 	/**
 	 * FK_Emp
-	 * @throws Exception
+	 * @throws Exception 
 	 */
 	public final String getFK_Node()  {
 		return this.GetValStringByKey(WFSealDataAttr.FK_Node);
 	}
-
+	
 	public final void setNodeID(String value){
 		this.SetValByKey(WFSealDataAttr.FK_Node, value);
 	}
-
+	
 	public final String getRDT()  {
 		return this.GetValStringByKey(WFSealDataAttr.RDT);
 	}
-
+	
 	public final void setRDT(String value){
 		this.SetValByKey(WFSealDataAttr.RDT, value);
 	}
-
+	
 	public final String getFK_MapData()  {
 		return this.GetValStringByKey(WFSealDataAttr.FK_MapData);
 	}
-
+	
 	public final void setFK_MapData(String value){
 		this.SetValByKey(WFSealDataAttr.FK_MapData, value);
 	}
-
+	
 	public final String getOID()  {
 		return this.GetValStringByKey(WFSealDataAttr.OID);
 	}
-
+	
 	public final void setOID(String value){
 		this.SetValByKey(WFSealDataAttr.OID, value);
 	}
-
+	
 	// 构造方法
 	/**
 	 * 签名信息
@@ -65,22 +65,21 @@ public class WFSealData extends EntityMyPK
 	public WFSealData()
 	{
 	}
-
+	
 	/**
 	 * 特殊处理 将SealData 字段变为大文本存储
-	 *
+	 * 
 	 * @return
 	 */
 	public final void UpdateColumn()throws Exception
 	{
-
+		
 		String sql = "";
-
+		
 		switch (DBAccess.getAppCenterDBType())
 		{
 			case Oracle:
 			case DM:
-			case GBASE8CByOracle:
 				sql = String.format("ALTER TABLE %1$s modify(%2$s %3$s)",
 						"Sys_WFSealData", WFSealDataAttr.SealData, "CLOB");
 				break;
@@ -94,8 +93,6 @@ public class WFSealData extends EntityMyPK
 						"Sys_WFSealData", WFSealDataAttr.SealData, "text");
 				break;
 			case MySQL:
-			case GBASE8A:
-			case GBASE8CByMySQL:
 				sql = String.format("ALTER TABLE %1$s MODIFY COLUMN %2$s %3$s",
 						"Sys_WFSealData", WFSealDataAttr.SealData, "text");
 				break;
@@ -110,7 +107,7 @@ public class WFSealData extends EntityMyPK
 			DBAccess.RunSQL(sql);
 		}
 	}
-
+	
 	/**
 	 * EnMap
 	 */
@@ -124,7 +121,7 @@ public class WFSealData extends EntityMyPK
 		Map map = new Map("Sys_WFSealData");
 		map.setDepositaryOfEntity(Depositary.None);
 		map.setDepositaryOfMap(Depositary.Application);
-
+		
 		map.setEnDesc("签名信息");
 		map.setEnType(EnType.Sys);
 		map.AddMyPK();
@@ -141,7 +138,7 @@ public class WFSealData extends EntityMyPK
 		this.set_enMap(map);
 		return this.get_enMap();
 	}
-
+	
 	// 重写
 	@Override
 	public Entities GetNewEntities()

@@ -7,7 +7,6 @@ import bp.en.Map;
 import bp.en.Map;
 import bp.sys.*;
 import bp.sys.base.Glo;
-import bp.tools.*;
 import bp.web.*;
 
 import java.io.*;
@@ -41,7 +40,6 @@ public class Emp extends EntityNoName {
     public final String getAppUserID() throws Exception {
         return this.GetValStringByKey(EmpAttr.UserID);
     }
-
     public final void setUserID(String value) throws Exception {
         this.SetValByKey(EmpAttr.UserID, value);
 
@@ -146,37 +144,12 @@ public class Emp extends EntityNoName {
      * @return 是否匹配成功
      */
     public final boolean CheckPass(String pass) throws Exception {
-        String type = SystemConfig.getIsPasswordEncryptionType();
-        String key = SystemConfig.getIsEncryptionKey();
-        String sqlPass = this.getPass();
-        pass= AesEncodeUtil.decryptAES(pass, key);
-        //BCrypt加密类型
-        if(type.equals("2")){
-            return BCryptUtils.checkpw(pass,sqlPass);
-        }
-        //MD5加密类型
-        if(type.equals("1")){
-            pass= MD5Utill.MD5Encode(pass, "UTF8");
-        }
-        if (sqlPass.equals(pass) == true) {
+        if (this.getPass().toLowerCase().equals(pass.toLowerCase()) == true) {
             return true;
         }
         return false;
     }
-    /**
-     * 密码强度:0  无    1：8-20位字符,必须包含大小写字母、数字。在密码中不得包含用户名
-     */
-    public final boolean isCharacterAndNumber(String password) {
-        String type=SystemConfig.getPassWordComposeType();
-        //8-20位字符,必须包含大小写字母、数字。在密码中不得包含用户名
-        if(type.equals("1")){
-            String pattern = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{8,20}$";
-            if(password.contains(getNo()) || !Pattern.matches(pattern, password)){
-                return  false;
-            }
-        }
-        return true;
-    }
+
     //C# TO JAVA CONVERTER WARNING: Unsigned integer types have no direct equivalent in Java:
 //ORIGINAL LINE: private static byte[] Keys = { 0x12, 0xCD, 0x3F, 0x34, 0x78, 0x90, 0x56, 0x7B };
     private static byte[] Keys = {0x12, (byte) 0xCD, 0x3F, 0x34, 0x78, (byte) 0x90, 0x56, 0x7B};
@@ -274,10 +247,11 @@ public class Emp extends EntityNoName {
         //map.IsEnableVer = true;
         map.AddTBStringPK(EmpAttr.No, null, "编号", true, false, 1, 50, 30);
         //如果是集团模式或者是SAAS模式.
-//        if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS) {
+        //        if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS) {
 //
 //        }
         map.AddTBString(EmpAttr.UserID, null, "用户ID", true, false, 0, 50, 30);
+
         map.AddTBString(EmpAttr.Name, null, "名称", true, false, 0, 200, 30);
         map.AddTBString(EmpAttr.PinYin, null, "拼音", false, false, 0, 200, 30);
         map.AddDDLEntities(EmpAttr.FK_Dept, null, "部门", new bp.port.Depts(), false);
@@ -287,7 +261,7 @@ public class Emp extends EntityNoName {
         map.SetHelperAlert(EmpAttr.Leader, "这里是领导的登录帐号，不是中文名字，用于流程的接受人规则中。");
         map.AddTBString(EmpAttr.LeaderName, null, "领导名", true, true, 0, 20, 130);
         map.AddTBString(EmpAttr.OrgNo, null, "组织编号", true, true, 0, 50, 50);
-        map.AddTBInt(EmpAttr.EmpSta, 0, "状态(0=启用，1=禁用)", false, false);
+        map.AddTBInt(EmpAttr.EmpSta, 0, "状态", false, false);
         //if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
         //   map.AddBoolean(EmpAttr.IsOfficer, false, "是否是联络员", true, true);
         map.AddTBInt(EmpAttr.Idx, 0, "Idx", false, false);
@@ -318,7 +292,7 @@ public class Emp extends EntityNoName {
         map.AddRefMethod(rm);
 
         //节点绑定部门. 节点绑定部门.
-        map.getAttrsOfOneVSM().AddBranches(new DeptEmps(), new bp.port.Depts(), bp.port.DeptEmpAttr.FK_Emp, bp.port.DeptEmpAttr.FK_Dept, "部门维护", EmpAttr.Name, EmpAttr.No, "@WebUser.DeptNo");
+        map.getAttrsOfOneVSM().AddBranches(new DeptEmps(), new bp.port.Depts(), bp.port.DeptEmpAttr.FK_Emp, bp.port.DeptEmpAttr.FK_Dept, "部门维护", EmpAttr.Name, EmpAttr.No, "@WebUser.FK_Dept");
 
 
         rm = new RefMethod();
@@ -386,10 +360,7 @@ public class Emp extends EntityNoName {
             Dept dept = new Dept();
             dept.setNo(this.getNo());
             dept.RetrieveFromDBSources();
-            if(DataType.IsNullOrEmpty(this.getOrgNo())){
-                this.setOrgNo(dept.getOrgNo());
-            }
-
+            this.setOrgNo(dept.getOrgNo());
         }
 
         return super.beforeInsert();
@@ -414,18 +385,12 @@ public class Emp extends EntityNoName {
         if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single) {
             //不是超级管理员.
             if (WebUser.getNo().equals("admin") == false) {
-                if(DataType.IsNullOrEmpty(this.getOrgNo())){
-                    this.setOrgNo(WebUser.getOrgNo());
-                }
-
+                this.setOrgNo(WebUser.getOrgNo());
             }
 
             if (WebUser.getNo().equals("admin") == true) {
                 Dept dept = new Dept(this.getDeptNo());
-                if(DataType.IsNullOrEmpty(this.getOrgNo())){
-                    this.setOrgNo(dept.getOrgNo());
-                }
-
+                this.setOrgNo(dept.getOrgNo());
             }
         }
 
@@ -435,7 +400,7 @@ public class Emp extends EntityNoName {
         }
 
         if (WebUser.getIsAdmin() == false && this.getNo().equals(WebUser.getNo()) == false) {
-         //   throw new RuntimeException("err@非管理员无法操作.");
+            throw new RuntimeException("err@非管理员无法操作.");
         }
 
         if (DataType.IsNullOrEmpty(this.getEmail()) == false) {
@@ -444,7 +409,7 @@ public class Emp extends EntityNoName {
             Pattern pattern = Pattern.compile("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$");
             Matcher matcher = pattern.matcher(this.getEmail());
             if (matcher.matches() == false) {
-                throw new RuntimeException("err@邮箱格式不正确,无效的邮箱."+this.getEmail());
+                throw new RuntimeException("err@邮箱格式不正确,无效的邮箱.");
             }
         }
 
@@ -680,25 +645,11 @@ public class Emp extends EntityNoName {
     }
 
     /**
-     * 密码重置（根据用户配置的默认密码进行重置）
+     * 测试
      *
      * @return
      */
-    public final String ResetPass() throws Exception {
-        //用户默认密码
-        String defaultPass = SystemConfig.getUserDefaultPass();
-        //加密类型
-        String type = SystemConfig.getIsPasswordEncryptionType();
-        String encodPass = defaultPass;
-        //BCrypt加密类型
-        if(type.equals("2")){
-            encodPass = BCryptUtils.hashpw(defaultPass);
-        }
-        //MD5加密类型
-        if(type.equals("1")){
-            encodPass = MD5Utill.MD5Encode(defaultPass, "UTF8");
-        }
-        this.setPass(encodPass);
+    public final String ResetPass() {
         return "执行成功.";
     }
 
@@ -711,28 +662,10 @@ public class Emp extends EntityNoName {
      * @return
      */
     public final String ChangePass(String oldpass, String pass1, String pass2) throws Exception {
-        if (this.CheckPass(oldpass) == false)
-            return "err@旧密码错误.";
+        if (WebUser.getNo().equals(this.getUserID()) == false) {
+            return "err@sss";
+        }
 
-        if (pass1.equals(pass2) == false)
-            return "err@两次密码不一致.";
-
-        String type= SystemConfig.getIsPasswordEncryptionType();
-        String key= SystemConfig.getIsEncryptionKey();
-        pass1 = AesEncodeUtil.decryptAES(pass1, key);
-        if(!isCharacterAndNumber(pass1)){
-            return "err@新密码必须含大小写字母及数字;不得含用户名;长度限制8-20个字符";
-        }
-        //BCrypt加密类型
-        if(type.equals("2")){
-            pass1 = BCryptUtils.hashpw(pass1);
-        }
-        //MD5加密类型
-        if(type.equals("1")){
-            pass1= MD5Utill.MD5Encode(pass1, "UTF8");
-        }
-        DBAccess.RunSQL("UPDATE Port_Emp SET Pass='"+ pass1 + "' WHERE No='"+this.getNo()+"'");
-        WebUser.setIsFirstLogin("0");
         return "执行成功.";
     }
 

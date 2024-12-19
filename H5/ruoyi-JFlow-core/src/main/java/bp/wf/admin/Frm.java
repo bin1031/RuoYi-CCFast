@@ -60,7 +60,7 @@ public class Frm extends EntityNoName
 		}
 
 
-		Map map = new Map("Sys_MapData", "经典表单属性");
+		Map map = new Map("Sys_MapData", "傻瓜表单属性");
 
 
 			///#region 基本属性.

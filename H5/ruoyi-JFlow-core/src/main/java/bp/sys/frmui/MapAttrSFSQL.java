@@ -114,7 +114,7 @@ public class MapAttrSFSQL extends EntityMyPK
 			///#endregion 基本信息.
 
 
-			///#region 经典表单。
+			///#region 傻瓜表单。
 		map.AddDDLSysEnum(MapAttrAttr.ColSpan, 1, "单元格数量", true, true, "ColSpanAttrDT", "@1=跨1个单元格@2=跨2个单元格@3=跨3个单元格@4=跨4个单元格");
 
 		//文本占单元格数量
@@ -126,7 +126,7 @@ public class MapAttrSFSQL extends EntityMyPK
 		map.AddDDLSQL(MapAttrAttr.GroupID, 0, "显示的分组", MapAttrString.getSQLOfGroupAttr(), true);
 		map.AddTBInt(MapAttrAttr.Idx, 0, "顺序号", true, false); //@李国文
 
-			///#endregion 经典表单。
+			///#endregion 傻瓜表单。
 
 
 			///#region 执行的方法.

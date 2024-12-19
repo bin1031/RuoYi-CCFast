@@ -90,14 +90,14 @@ public class WF_Admin_Sln extends bp.difference.handler.DirectoryPageBase
 					frmNode.setMyPK(frm + "_" + nodeid + "_" + this.getFlowNo());
 					frmNode.setFlowNo(this.getFlowNo());
 					frmNode.setNodeID(nodeid);
-					frmNode.setFrmID(frm);
+					frmNode.setFKFrm(frm);
 				}
 				else
 				{
 					frmNode.setMyPK(frm + "_" + nodeid + "_" + this.getFlowNo());
 					frmNode.setFlowNo(this.getFlowNo());
 					frmNode.setNodeID(nodeid);
-					frmNode.setFrmID(frm);
+					frmNode.setFKFrm(frm);
 				}
 
 				frmNode.Insert();
@@ -121,7 +121,7 @@ public class WF_Admin_Sln extends bp.difference.handler.DirectoryPageBase
 			//删除已经删除的。
 			for (FrmNode fn : fns.ToJavaList())
 			{
-				if (formNos.contains("," + fn.getFrmID() + ",") == false)
+				if (formNos.contains("," + fn.getFKFrm() + ",") == false)
 				{
 					fn.Delete();
 					continue;
@@ -142,11 +142,11 @@ public class WF_Admin_Sln extends bp.difference.handler.DirectoryPageBase
 				}
 
 				FrmNode fn = new FrmNode();
-				fn.setFrmID(s);
+				fn.setFKFrm(s);
 				fn.setFlowNo(this.getFlowNo());
 				fn.setNodeID(this.getNodeID());
 
-				fn.setMyPK(fn.getFrmID() + "_" + fn.getNodeID() + "_" + fn.getFlowNo());
+				fn.setMyPK(fn.getFKFrm() + "_" + fn.getNodeID() + "_" + fn.getFlowNo());
 
 				fn.Save();
 			}
@@ -234,7 +234,7 @@ public class WF_Admin_Sln extends bp.difference.handler.DirectoryPageBase
 		//设置选中
 		for (FrmNode frmNode : frmNodes.ToJavaList())
 		{
-			strCheckedNos += "," + frmNode.getFrmID() + ",";
+			strCheckedNos += "," + frmNode.getFKFrm() + ",";
 		}
 		//重置
 		appendMenus.setLength(0);
@@ -360,7 +360,7 @@ public class WF_Admin_Sln extends bp.difference.handler.DirectoryPageBase
 		boolean isHaveNDFrm = false;
 		for (FrmNode fn : fns.ToJavaList())
 		{
-			if (Objects.equals(fn.getFrmID(), "ND" + this.getNodeID()))
+			if (Objects.equals(fn.getFKFrm(), "ND" + this.getNodeID()))
 			{
 				isHaveNDFrm = true;
 				break;
@@ -371,7 +371,7 @@ public class WF_Admin_Sln extends bp.difference.handler.DirectoryPageBase
 		{
 			FrmNode fn = new FrmNode();
 			fn.setFlowNo(this.getFlowNo());
-			fn.setFrmID("ND" + this.getNodeID());
+			fn.setFKFrm("ND" + this.getNodeID());
 			fn.setNodeID(this.getNodeID());
 
 			fn.setFrmEnableRole(FrmEnableRole.Disable); //就是默认不启用.
@@ -388,7 +388,7 @@ public class WF_Admin_Sln extends bp.difference.handler.DirectoryPageBase
 		for (FrmNode fn : fns.ToJavaList())
 		{
 			MapData md = new MapData();
-			md.setNo(fn.getFrmID());
+			md.setNo(fn.getFKFrm());
 			if (md.getIsExits()==false)
 			{
 				fn.Delete(); //说明该表单不存在了，就需要把这个删除掉.

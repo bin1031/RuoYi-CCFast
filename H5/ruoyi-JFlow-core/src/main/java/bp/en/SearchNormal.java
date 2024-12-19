@@ -2,7 +2,6 @@ package bp.en;
 
 import bp.web.*;
 
-import java.io.Serializable;
 import java.util.Enumeration;
 
 
@@ -12,9 +11,8 @@ import bp.da.DataType;
  * SearchKey 的摘要说明。
  * 用来处理一条记录的存放，问题。
  */
-public class SearchNormal implements Serializable {
+public class SearchNormal {
 
-    private static final long serialVersionUID = 1L;
     ///基本属性
     /**
      * 是否隐藏
@@ -102,14 +100,6 @@ public class SearchNormal implements Serializable {
             if (_DefaultVal.contains("@WebUser.FK_Dept")) {
                 return _DefaultVal.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
             }
-
-            if (_DefaultVal.contains("@WebUser.DeptNo"))
-                return _DefaultVal.replace("@WebUser.DeptNo", WebUser.getDeptNo());
-
-            if (_DefaultVal.contains("@WebUser.DeptNo")) {
-                return _DefaultVal.replace("@WebUser.DeptNo", WebUser.getDeptNo());
-            }
-
 
             if (_DefaultVal.contains("@WebUser.DeptParentNo")) {
                 return _DefaultVal.replace("@WebUser.DeptParentNo", WebUser.getDeptParentNo());

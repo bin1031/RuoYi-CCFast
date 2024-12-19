@@ -2,9 +2,6 @@ package bp.en;
 
 import bp.da.*;
 import bp.*;
-import bp.difference.SystemConfig;
-import bp.port.Emp;
-
 import java.util.*;
 
 /** 
@@ -112,30 +109,6 @@ public class TSEntityNoName extends EntityNoName
 			throw new RuntimeException("没有给 _TSclassID 值，您不能获取它的 Entities。");
 		}
 		return new TSEntitiesNoName(this._TSclassID);
-	}
-	@Override
-	protected void afterInsert() throws Exception {
-		String tsid=this._TSclassID;
-		if(tsid.equals("TS.Port.Emp")){
-			//密码修改
-			String no=this.getNo();
-			Emp em= new Emp(no);
-			String pass = SystemConfig.getUserDefaultPass();
-			String type = SystemConfig.getIsPasswordEncryptionType();
-			//BCrypt加密类型
-			if (type != null && type.equals("2")) {
-				pass = bp.tools.BCryptUtils.hashpw(pass);
-			}
-			//MD5加密类型
-			if (type != null && type.equals("1")) {
-				pass = bp.tools.MD5Utill.MD5Encode(pass, "UTF8");
-			}
-
-			em.setPass(pass); //设置密码.
-
-		}
-
-		super.afterInsert();
 	}
 
 		///#endregion

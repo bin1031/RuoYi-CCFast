@@ -21,14 +21,6 @@ public enum EntityType
 	 实体树
 	*/
 	EntityTree(3),
-	/**
-	 调查问卷
-	 */
-	FrmAsk(4),
-	/**
-	 entityNoName实体
-	 */
-	FrmEntityNoName(5),
 	/** 
 	 数据源类型
 	*/

@@ -197,8 +197,6 @@ public class FlowCheckError
 		}
 		catch (RuntimeException ex)
 		{
-			Log.DebugWriteError(ex);
-			ex.printStackTrace();
 			this.AddMsgError("系统异常", ex.getMessage(),null);
 			return bp.tools.Json.ToJson(dt);
 		}
@@ -305,12 +303,7 @@ public class FlowCheckError
 				dtl.getHisGEDtl().CheckPhysicsTable();
 			}
 
-			String mapDataNo = "ND" + nd.getNodeID();
-			if (nd.getHisFormType() == NodeFormType.RefOneFrmTree || nd.getHisFormType() == NodeFormType.RefNodeFrm)
-				mapDataNo = nd.getNodeFrmID();
-			if(nd.getHisFlow().getFlowDevModel() == FlowDevModel.JiJian && nd.getItIsStartNode() == false)
-				mapDataNo = nd.getNodeFrmID();
-			MapAttrs mattrs = new MapAttrs(mapDataNo);
+			MapAttrs mattrs = new MapAttrs("ND" + nd.getNodeID());
 
 			///#region 对节点的访问规则进行检查
 
@@ -390,13 +383,13 @@ public class FlowCheckError
 						sql = sql.replace("@WebUser.Name", "'ss'");
 						sql = sql.replace("@WebUser.FK_DeptName", "'ss'");
 						sql = sql.replace("@WebUser.FK_Dept", "'ss'");
-						sql = sql.replace("@WebUser.DeptNo", "'ss'");
+
 
 						sql = sql.replace("''''", "''"); //出现双引号的问题.
 
 						if (sql.contains("@"))
 						{
-							this.AddMsgError("接收人规则", "您编写的sql变量填写不正确，实际执行中，没有被完全替换下来，确认是否是系统变量.:" + sql, nd);
+							this.AddMsgError("接收人规则", "您编写的sql变量填写不正确，实际执行中，没有被完全替换下来" + sql, nd);
 							continue;
 						}
 
@@ -407,7 +400,7 @@ public class FlowCheckError
 						}
 						catch (RuntimeException ex)
 						{
-							//this.AddMsgError("接收人规则", "您设置了该节点的访问规则是按SQL查询,执行此语句错误." + sql + " err:" + ex.getMessage(), nd);
+							this.AddMsgError("接收人规则", "您设置了该节点的访问规则是按SQL查询,执行此语句错误." + sql + " err:" + ex.getMessage(), nd);
 							break;
 						}
 
@@ -468,15 +461,10 @@ public class FlowCheckError
 					{
 						continue;
 					}
-					String frmID = cond.GetValStringByKey(CondAttr.FrmID);
-					if (DataType.IsNullOrEmpty(frmID) == false)
+					if (ndOfCond.getHisWork().getEnMap().getAttrs().contains(cond.getAttrKey()) == false)
 					{
-						GEEntity en = new GEEntity(frmID);
-						if (en.getEnMap().getAttrs().contains(cond.getAttrKey()) == false)
-						{
-							this.AddMsgError("方向条件", "属性:" + cond.getAttrKey() + " , " + cond.getAttrName() + " 不存在。", nd);
-							continue;
-						}
+						this.AddMsgError("方向条件", "属性:" + cond.getAttrKey() + " , " + cond.getAttrName() + " 不存在。", nd);
+						continue;
 					}
 				}
 			}
@@ -526,38 +514,20 @@ public class FlowCheckError
 		String err = "";
 		for (FrmNode item : fns.ToJavaList())
 		{
-			if (DataType.IsNullOrEmpty(item.getFrmID()) == true)
-			{
-				item.Delete();
-				continue;
-			}
-			if (frms.contains(item.getFrmID() + ","))
+			if (frms.contains(item.getFKFrm() + ","))
 			{
 				continue;
 			}
-			Node nd  = new Node(item.getNodeID());
-			//删除垃圾数据
-			if(nd.getHisFormType() == NodeFormType.RefOneFrmTree && nd.getNodeFrmID().equals(item.getFrmID())==false){
-				item.Delete();
+			frms += item.getFKFrm() + ",";
+
+			MapData md = new MapData();
+			md.setNo(item.getFKFrm());
+			if (md.RetrieveFromDBSources() == 0)
+			{
+				this.AddMsgError("绑定表单库的表单", "节点绑定的表单ID=" + item.getFKFrm() + "，但该表单已经不存在.", new Node(item.getNodeID()));
 				continue;
 			}
-			frms += item.getFrmID() + ",";
-
-
-			if(nd.getHisFormType() != NodeFormType.EntityTS){
-				MapData md = new MapData();
-				md.setNo(item.getFrmID());
-				if (md.RetrieveFromDBSources() == 0)
-				{
-					this.AddMsgError("绑定表单库的表单", "节点绑定的表单ID=" + item.getFrmID() + "，但该表单已经不存在.", new Node(item.getNodeID()));
-					continue;
-				}
-				md.ClearCache();
-				md.RepairMap();
-				GEEntity en = new GEEntity(md.getNo());
-				en.CheckPhysicsTable();
-			}
-
+			md.ClearCache();
 		}
 	}
 	/**
@@ -603,14 +573,9 @@ public class FlowCheckError
 			md.setNo("ND" + nd.getNodeID());
 			if (md.RetrieveFromDBSources() == 1)
 			{
-				if (nd.getItIsSubThread() == false && md.getPTable().equals(this.flow.getPTable())==false)
+				if (md.getPTable().equals(this.flow.getPTable())==false)
 				{
 					md.setPTable(this.flow.getPTable());
-					md.Update();
-					md.ClearCache();
-				}
-				if(nd.getItIsSubThread() == true){
-					md.setPTable("ND" + nd.getNodeID());
 					md.Update();
 					md.ClearCache();
 				}
@@ -666,14 +631,14 @@ public class FlowCheckError
 					msg = "节点ID:" + nd.getNodeID() + " 名称:" + nd.getName() + "属性里没有设置焦点字段，会导致信息写入轨迹表空白，为了能够保证流程轨迹是可读的请设置焦点字段.";
 					this.AddMsgWarning("焦点字段", msg, nd);
 				}
-//				else
-//				{
-//					msg = "节点ID:" + nd.getNodeID() + " 名称:" + nd.getName() + "属性里没有设置焦点字段，会导致信息写入轨迹表空白，为了能够保证流程轨迹是可读的系统自动设置了焦点字段为" + attrKey + ".";
-//					this.AddMsgInfo("焦点字段", msg, nd);
-//
-//					nd.setFocusField(attrKey);
-//					nd.DirectUpdate();
-//				}
+				else
+				{
+					msg = "节点ID:" + nd.getNodeID() + " 名称:" + nd.getName() + "属性里没有设置焦点字段，会导致信息写入轨迹表空白，为了能够保证流程轨迹是可读的系统自动设置了焦点字段为" + attrKey + ".";
+					this.AddMsgInfo("焦点字段", msg, nd);
+
+					nd.setFocusField(attrKey);
+					nd.DirectUpdate();
+				}
 				continue;
 			}
 
@@ -736,11 +701,11 @@ public class FlowCheckError
 				nd.Update();
 				this.AddMsgInfo("计算未来处理人", "计算未来接收人的流程，转向规则必须是按照条件计算，系统已经自动为您修复。", nd);
 			}
-			if (nd.getItIsStartNode() == false && nd.getHisNodeType() == NodeType.UserNode)
+			if (nd.getItIsStartNode() == false)
 			{
 				if (nd.getHisDeliveryWay() == DeliveryWay.BySelected || nd.getHisDeliveryWay() == DeliveryWay.BySelected_2 || nd.getHisDeliveryWay() == DeliveryWay.BySelected_2)
 				{
-					this.AddMsgError("计算未来处理人", "计算未来处理人的流程，接收人规则不能是主观选择的，请在节点右键设置接收人规则.", nd);
+					this.AddMsgError("计算未来处理人", "计算未来处理人的流程,接收人规则不能是主管选择的，请在节点右键设置接收人规则.", nd);
 				}
 			}
 		}
@@ -790,8 +755,8 @@ public class FlowCheckError
 			DataTable dt_Fields = DBAccess.RunSQLReturnTable(checkSQL);
 			for (DataRow row : dt_Fields.Rows)
 			{
-				String keyOfEn = row.getValue("KEYOFEN").toString();
-				String myNum = row.getValue("MYNUM").toString();
+				String keyOfEn = row.get("KEYOFEN").toString();
+				String myNum = row.get("MYNUM").toString();
 				int iMyNum = 0;
 				if (DataType.IsNullOrEmpty(myNum) == false)
 					iMyNum = Integer.parseInt(myNum);
@@ -877,45 +842,6 @@ public class FlowCheckError
 					errorAppend.append("@错误:修改" + "ND" + Integer.parseInt(this.flow.getNo()) + "Rpt 表，字段" + keyOfEn + "修改为：" + baseMapAttr.getMyDataTypeStr() + "失败。");
 				}
 			}
-
-			//筛选出类型不同的字段.
-			checkSQL = "SELECT   AA.KEYOFEN, COUNT(*) AS MYNUM FROM (" + "  SELECT A.KEYOFEN,  MaxLen,  COUNT(*) AS MYNUM " + "  FROM SYS_MAPATTR A WHERE FK_MAPDATA IN (" + fk_mapdatas + ") GROUP BY KEYOFEN, MaxLen" + ")  AA GROUP BY  AA.KEYOFEN HAVING COUNT(*) > 1";
-			dt_Fields = DBAccess.RunSQLReturnTable(checkSQL);
-			for (DataRow row : dt_Fields.Rows)
-			{
-				String keyOfEn = row.getValue("KEYOFEN").toString();
-				String myNum = row.getValue("MYNUM").toString();
-				int iMyNum = 0;
-				if (DataType.IsNullOrEmpty(myNum) == false)
-					iMyNum = Integer.parseInt(myNum);
-
-				//获取最大的长度
-				String frmID = fk_mapdatas.replace("'ND" + Integer.parseInt(this.flow.getNo()) + "Rpt',","");
-				checkSQL = "SELECT MyPK From Sys_MapAttr WHERE MaxLen = (SELECT Max(MaxLen) FROM Sys_MapAttr WHERE FK_MapData IN("+frmID+") AND KeyOfEn='"+keyOfEn+"') AND FK_MapData IN("+frmID+") AND KeyOfEn='"+keyOfEn+"'";
-				DataTable dt = DBAccess.RunSQLReturnTable(checkSQL);
-				if(dt.Rows.size() == 0)
-					continue;
-				String mypk = dt.Rows.get(0).getValue(0).toString();
-				//存在2种数据类型，以不同于NDxxRpt字段类型为主
-				MapAttr baseMapAttr = new MapAttr(mypk);
-				MapAttr rptMapAttr = new MapAttr("ND" + Integer.parseInt(this.flow.getNo()) + "Rpt", keyOfEn);
-
-				//Rpt表中不存在此字段
-				if (rptMapAttr == null || Objects.equals(rptMapAttr.getMyPK(), ""))
-				{
-					this.DoCheck_CheckRpt(this.flow.getHisNodes());
-					rptMapAttr = new MapAttr("ND" + Integer.parseInt(this.flow.getNo()) + "Rpt", keyOfEn);
-					this.getHisGERpt().CheckPhysicsTable();
-				}
-
-				//Rpt表中不存在此字段,直接结束
-				if (rptMapAttr == null || Objects.equals(rptMapAttr.getMyPK(), ""))
-				{
-					continue;
-				}
-				rptMapAttr.setMaxLen(baseMapAttr.getMaxLen());
-				rptMapAttr.Update();
-			}
 		}
 		catch (Exception ex)
 		{
@@ -939,10 +865,7 @@ public class FlowCheckError
 		{
 			ndsstrs += "'ND" + nd.getNodeID() + "',";
 		}
-		if(ndsstrs.equals("")==false){
-			ndsstrs = ndsstrs.substring(0, ndsstrs.length() - 1);
-		}
-
+		ndsstrs = ndsstrs.substring(0, ndsstrs.length() - 1);
 
 		///#region 插入字段。
 		String sql = "SELECT distinct KeyOfEn FROM Sys_MapAttr WHERE FK_MapData IN (" + ndsstrs + ")";
@@ -980,7 +903,6 @@ public class FlowCheckError
 			//如果是枚举，外键字段，判断是否判定了对应的枚举和外键
 			int lgType = Integer.parseInt(dr.getValue("LGType").toString());
 			int contralType = Integer.parseInt(dr.getValue("UIContralType").toString());
-			String defval = dr.getValue("DefVal") == null?"":dr.getValue("DefVal").toString();
 
 			if ((lgType == 2 && contralType == 1) || (lgType == 0 && contralType == 1 && Integer.parseInt(dr.getValue("MyDataType").toString()) == 1))
 			{
@@ -1018,10 +940,6 @@ public class FlowCheckError
 			//如果包含他,就说已经存在.
 			if (attrs.contains("MyPK", ma.getMyPK()) == true)
 			{
-				if(ma.getDefVal().equals(defval) == false){
-					ma.setDefVal(defval);
-					ma.Update();
-				}
 				continue;
 			}
 			// 如果不存在.
@@ -1539,9 +1457,9 @@ public class FlowCheckError
 		GERpt gerpt = this.getHisGERpt();
 		gerpt.CheckPhysicsTable(); //让报表重新生成.
 
-		if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.HGDB || DBAccess.getAppCenterDBType() == DBType.UX)
+		if (DBAccess.getAppCenterDBType() == DBType.PostgreSQL || bp.difference.SystemConfig.getAppCenterDBType() == DBType.HGDB || DBAccess.getAppCenterDBType() == DBType.UX)
 		{
-			DBAccess.RunSQL("DELETE FROM Sys_GroupField WHERE FrmID='" + fk_mapData + "' AND  OID NOT IN (SELECT GroupID FROM Sys_MapAttr WHERE FK_MapData = '" + fk_mapData + "')");
+			DBAccess.RunSQL("DELETE FROM Sys_GroupField WHERE FrmID='" + fk_mapData + "' AND  ''||OID NOT IN (SELECT GroupID FROM Sys_MapAttr WHERE FK_MapData = '" + fk_mapData + "')");
 		}
 		else
 		{

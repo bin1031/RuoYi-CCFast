@@ -74,7 +74,4 @@ public class AesEncryptUtil {
         return desEncrypt(data, KEY, IV);
     }
 
-
-
-
 }

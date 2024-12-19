@@ -24,7 +24,7 @@ public enum WFState
 	/** 
 	 已完成
 	*/
-	CompleteEnd(3),
+	Complete(3),
 	/** 
 	 挂起
 	*/
@@ -52,11 +52,8 @@ public enum WFState
 	/** 
 	 加签回复状态
 	*/
-	AskForReplay(10),
-	/**
-	 非常完成(中间节点完成)
-	 */
-	CompleteByNode(11);
+	AskForReplay(10);
+
 	public static final int SIZE = java.lang.Integer.SIZE;
 
 	private int intValue;

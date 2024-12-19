@@ -55,15 +55,15 @@ public class GenerBillAttr
 	/** 
 	 当前步骤.
 	*/
-	public static final String Idx = "Idx";
+	public static final String NDStep = "NDStep";
 	/** 
 	 步骤名称
 	*/
-	public static final String IdxName = "IdxName";
+	public static final String NDStepName = "NDStepName";
 	/** 
 	 部门
 	*/
-	public static final String DeptNo = "DeptNo";
+	public static final String FK_Dept = "FK_Dept";
 	/** 
 	 部门名称
 	*/
@@ -148,9 +148,6 @@ public class GenerBillAttr
 	 参与人
 	*/
 	public static final String Emps = "Emps";
-	/// 所有人员
-	/// </summary>
-	public static final String EmpOfAll = "EmpOfAll";
 	/** 
 	 GUID
 	*/
@@ -162,17 +159,6 @@ public class GenerBillAttr
 	 待办状态
 	*/
 	public static final String TodoSta = "TodoSta";
-	/// <summary>
-	/// 当前的步骤.
-	/// </summary>
-	public static final String CurrIdx = "CurrIdx";
-	/// <summary>
-	/// 当前的审核人员编号s
-	/// </summary>
-	public static final String CurrCheckerNos = "CurrCheckerNos";
-	/// <summary>
-	/// 当前的审核人名称.
-	/// </summary>
-	public static final String CurrCheckerNames = "CurrCheckerNames";
+
 		///#endregion
 }

@@ -11,7 +11,7 @@ import bp.*;
 import bp.wf.*;
 import java.util.*;
 
-/**
+/** 
  页面功能实体
 */
 public class WF_Admin extends bp.difference.handler.DirectoryPageBase
@@ -25,7 +25,7 @@ public class WF_Admin extends bp.difference.handler.DirectoryPageBase
 
 		///#endregion
 
-	/**
+	/** 
 	 构造函数
 	*/
 	public WF_Admin()
@@ -34,19 +34,19 @@ public class WF_Admin extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 测试页面.
-	/**
+	/** 
 	 获得运行的集成平台.
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String TestFlow_GetRunOnPlant()
 	{
 		return SystemConfig.getRunOnPlant();
 	}
-	/**
+	/** 
 	 加密工具.
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String Encrypto_Exe() throws Exception {
 		String mstr = this.GetRequestVal("mstr").trim();
@@ -54,20 +54,20 @@ public class WF_Admin extends bp.difference.handler.DirectoryPageBase
 		return encryptoStr;
 	}
 
-	/**
+	/** 
 	 解密方法.
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String Decode_Exe() throws Exception {
 		String sstr = this.GetRequestVal("sstr").trim();
 		String encryptoStr = bp.tools.AesEncryptUtil.desEncrypt(sstr);
 		return encryptoStr;
 	}
-	/**
+	/** 
 	 初始化界面.
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String TestFlow_Init() throws Exception {
 		//清除缓存.
@@ -155,11 +155,11 @@ public class WF_Admin extends bp.difference.handler.DirectoryPageBase
 			{
 				case ByStation:
 				case ByStationOnly:
-					sql = "SELECT Port_Emp.No  FROM Port_Emp LEFT JOIN Port_Dept   Port_Dept_FK_Dept ON  Port_Emp.FK_Dept=Port_Dept_FK_Dept.No  join Port_DeptEmpStation on (fk_emp=Port_Emp.No)   join WF_NodeStation on (WF_NodeStation.fk_station=Port_DeptEmpStation.fk_station) WHERE (1=1) AND  FK_Node=" + nd.getNodeID();
+					sql = "SELECT Port_Emp.No  FROM Port_Emp LEFT JOIN Port_Dept   Port_Dept_FK_Dept ON  Port_Emp.Dept=Port_Dept_FK_Dept.No  join Port_DeptEmpStation on (fk_emp=Port_Emp.getNo())   join WF_NodeStation on (WF_NodeStation.fk_station=Port_DeptEmpStation.fk_station) WHERE (1=1) AND  FK_Node=" + nd.getNodeID();
 					// emps.RetrieveInSQL_Order("select fk_emp from Port_Empstation WHERE fk_station in (select fk_station from WF_NodeStation WHERE FK_Node=" + nodeid + " )", "FK_Dept");
 					break;
 				case ByDept:
-					sql = "SELECT A.No,A.Name FROM Port_Emp A,Port_DeptEmp B where A.No=B.FK_Emp AND B.FK_Dept in (select FK_Dept from WF_NodeDept where FK_Node='" + nodeid + "') ";
+					sql = "SELECT No,Name FROM Port_Emp where FK_Dept in (select FK_Dept from WF_NodeDept where FK_Node='" + nodeid + "') ";
 					//emps.RetrieveInSQL("");
 					break;
 
@@ -203,8 +203,6 @@ public class WF_Admin extends bp.difference.handler.DirectoryPageBase
 							}
 							break;
 						case Oracle:
-						case DM:
-						case GBASE8CByOracle:
 							if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
 							{
 								sql = "SELECT  No as FK_Emp FROM Port_Emp WHERE ROWNUM < 300 ";
@@ -217,8 +215,6 @@ public class WF_Admin extends bp.difference.handler.DirectoryPageBase
 						case MySQL:
 						case KingBaseR3:
 						case KingBaseR6:
-						case GBASE8CByMySQL:
-						case GBASE8A:
 							if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
 							{
 								sql = "SELECT  No as FK_Emp FROM Port_Emp limit 0,300 ";
@@ -304,21 +300,15 @@ public class WF_Admin extends bp.difference.handler.DirectoryPageBase
 	}
 
 
-	/**
+	/** 
 	 转到指定的url.
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String TestFlow_ReturnToUser() throws Exception {
 		String userNo = this.GetRequestVal("UserNo");
-		String sid="";
-		if(SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS){
-			Dev2Interface.Port_Login(userNo);
-			sid = Dev2Interface.Port_GenerToken();
-		}else{
-			sid = Dev2Interface.Port_GenerToken(userNo);
-			Dev2Interface.Port_Login(userNo);
-		}
+		Dev2Interface.Port_Login(userNo);
+		String sid = Dev2Interface.Port_GenerToken();
 		String url = "../../WF/Port.htm?UserNo=" + userNo + "&Token=" + sid + "&DoWhat=" + this.GetRequestVal("DoWhat") + "&FK_Flow=" + this.getFlowNo() + "&IsMobile=" + this.GetRequestVal("IsMobile");
 		return "url@" + url;
 	}
@@ -327,10 +317,10 @@ public class WF_Admin extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 安装.
-	/**
+	/** 
 	 初始化安装包
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String DBInstall_Init()
 	{
@@ -357,10 +347,12 @@ public class WF_Admin extends bp.difference.handler.DirectoryPageBase
 
 			return bp.tools.Json.ToJson(ht);
 		}
-		catch (Exception e) {
-			return "err@" + e.getMessage();
-        }
-    }
+		catch (RuntimeException ex)
+		{
+
+			return "err@" + ex.getMessage();
+		}
+	}
 	public final String DBInstall_Submit() throws Exception {
 		String lang = "CH";
 
@@ -372,20 +364,8 @@ public class WF_Admin extends bp.difference.handler.DirectoryPageBase
 
 		//执行ccflow的升级。
 		//  BP.WF.Glo.UpdataCCFlowVer();
-		switch (SystemConfig.getAppCenterDBType()) {
-			case KingBaseR3:
-			case KingBaseR6:
-			case PostgreSQL:
-			case HGDB:
-				//加注释.
-				bp.pub.PubClass.AddComment();
-				break;
-			case Oracle:
-			case DM:
-			case GBASE8CByOracle:
-			default:
-				break;
-		}
+		//加注释.
+		bp.pub.PubClass.AddComment();
 
 		/*if (DBAccess.IsExitsTableCol("Port_Emp", "EmpSta") == true)
 		{
@@ -405,7 +385,7 @@ public class WF_Admin extends bp.difference.handler.DirectoryPageBase
 			return "info@集团版本,系统成功安装 点击:<a href='../../Portal/Default.htm' >这里直接登录流程设计器</a>";
 		}
 
-		return "info@SAAS版本安装成功 点击:<a href='/Portal/SaaS/Admin/Login.htm' >登录后台, 超级管理员账号:admin,配置文件的默认密码  演示公司账号:ccs,配置文件的默认密码 </a>";
+		return "info@SAAS版本安装成功 点击:<a href='/Portal/SaaS/Admin/Login.htm' >登陆后台, 超级管理员账号:admin,配置文件的默认密码  演示公司账号:ccs,配置文件的默认密码 </a>";
 
 		// this.Response.Redirect("DBInstall.aspx?DoType=OK", true);
 	}
@@ -432,10 +412,10 @@ public class WF_Admin extends bp.difference.handler.DirectoryPageBase
 
 		return "登录成功.";
 	}
-	/**
+	/** 
 	 加载模版.
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String SettingTemplate_Init() throws Exception {
 		//类型.
@@ -474,7 +454,7 @@ public class WF_Admin extends bp.difference.handler.DirectoryPageBase
 
 		String add = "+";
 
-		if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.UX || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+		if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.UX || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
 		{
 			add = "||";
 		}

@@ -7,14 +7,14 @@ import bp.wf.httphandler.*;
 import bp.*;
 import bp.ccfast.*;
 
-/**
+/** 
  页面功能实体
 */
 public class PortPage extends bp.difference.handler.DirectoryPageBase
 {
 
 		///#region 构造函数
-	/**
+	/** 
 	 构造函数
 	*/
 	public PortPage()
@@ -25,10 +25,10 @@ public class PortPage extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 组织结构维护.
-	/**
+	/** 
 	 获取该部门的所有人员
-
-	 @return
+	 
+	 @return         
 	*/
 	public final String LoadDatagridDeptEmp_Init()
 	{
@@ -64,15 +64,15 @@ public class PortPage extends bp.difference.handler.DirectoryPageBase
 
 	}
 
-	/**
+	/** 
 	 以下算法只包含 oracle mysql sqlserver 三种类型的数据库 qin
-
+	 
 	 @param dataSource 表名
 	 @param pageNumber 当前页
 	 @param pageSize 当前页数据条数
 	 @param key 计算总行数需要
 	 @param orderKey 排序字段
-	 @return
+	 @return 
 	*/
 	public final String DBPaging(String dataSource, int pageNumber, int pageSize, String key, String orderKey)
 	{
@@ -87,10 +87,8 @@ public class PortPage extends bp.difference.handler.DirectoryPageBase
 		switch (DBAccess.getAppCenterDBType())
 		{
 			case Oracle:
-			case DM:
 			case KingBaseR3:
 			case KingBaseR6:
-			case GBASE8CByOracle:
 				int beginIndex = (pageNumber - 1) * pageSize + 1;
 				int endIndex = pageNumber * pageSize;
 
@@ -100,8 +98,6 @@ public class PortPage extends bp.difference.handler.DirectoryPageBase
 				sql = "SELECT TOP " + pageSize + " * FROM " + dataSource + " WHERE " + key + " NOT IN  (" + "SELECT TOP (" + pageSize + "*(" + pageNumber + "-1)) " + key + " FROM " + dataSource + " )" + orderByStr;
 				break;
 			case MySQL:
-			case GBASE8CByMySQL:
-			case GBASE8A:
 				sql = "select * from  " + dataSource + orderByStr + " limit " + (pageNumber - 1) * pageSize + "," + pageSize;
 				break;
 			default:
@@ -119,10 +115,10 @@ public class PortPage extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 获取菜单权限.
-	/**
+	/** 
 	 获得菜单数据.
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String GPM_DB_Menus() throws Exception {
 		String appNo = this.GetRequestVal("AppNo");
@@ -163,10 +159,10 @@ public class PortPage extends bp.difference.handler.DirectoryPageBase
 
 		return bp.tools.Json.ToJson(ds);
 	}
-	/**
+	/** 
 	 获得OA菜单数据.
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String GPM_OA_Menus() throws Exception {
 		String appNo = this.GetRequestVal("AppNo");
@@ -220,10 +216,10 @@ public class PortPage extends bp.difference.handler.DirectoryPageBase
 
 		return bp.tools.Json.ToJson(ds);
 	}
-	/**
+	/** 
 	 是否可以执行当前工作
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String GPM_IsCanExecuteFunction()
 	{
@@ -238,10 +234,10 @@ public class PortPage extends bp.difference.handler.DirectoryPageBase
 		}
 		return "0";
 	}
-	/**
+	/** 
 	 获得所有的权限标记.
-
-	 @return
+	 
+	 @return 
 	*/
 	public final DataTable GPM_GenerFlagDB()
 	{
@@ -260,20 +256,20 @@ public class PortPage extends bp.difference.handler.DirectoryPageBase
 		DataTable dt = DBAccess.RunSQLReturnTable(sql2);
 		return dt;
 	}
-	/**
+	/** 
 	 获得所有权限的标记
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String GPM_AutoHidShowPageElement()
 	{
 		DataTable dt = GPM_GenerFlagDB(); //获得所有的标记.
 		return bp.tools.Json.ToJson(dt);
 	}
-	/**
+	/** 
 	 组织结构查询
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String GPM_Search()
 	{

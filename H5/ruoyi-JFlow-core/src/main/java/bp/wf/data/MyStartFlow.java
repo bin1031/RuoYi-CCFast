@@ -342,7 +342,7 @@ public class MyStartFlow extends Entity
 		return WFState.forValue(this.GetValIntByKey(MyStartFlowAttr.WFState));
 	}
 	public final void setWFState(WFState value) throws Exception {
-		if (value == WFState.CompleteEnd || value == WFState.CompleteByNode)
+		if (value == WFState.Complete)
 		{
 			SetValByKey(MyStartFlowAttr.WFSta, WFSta.Complete.getValue());
 		}
@@ -373,9 +373,7 @@ public class MyStartFlow extends Entity
 		WFState ws = this.getWFState();
 		switch (ws)
 		{
-			case CompleteByNode:
-				return "已完成（非正常）";
-			case CompleteEnd:
+			case Complete:
 				return "已完成";
 			case Runing:
 				return "在运行";

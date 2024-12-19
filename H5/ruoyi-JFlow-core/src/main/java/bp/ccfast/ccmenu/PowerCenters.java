@@ -19,12 +19,12 @@ public class PowerCenters extends EntitiesMyPK
 			return super.RetrieveAll();
 		}
 
-		/*翻译ccflow去掉了//集团模式下的角色体系: @0=每套组织都有自己的角色体系@1=所有的组织共享一套岗则体系.
+		//集团模式下的角色体系: @0=每套组织都有自己的角色体系@1=所有的组织共享一套岗则体系.
 		if (bp.difference.SystemConfig.getGroupStationModel() == 1)
 		{
 			return super.RetrieveAll();
 		}
-*/
+
 		//按照orgNo查询.
 		return this.Retrieve("OrgNo", bp.web.WebUser.getOrgNo(), null);
 	}

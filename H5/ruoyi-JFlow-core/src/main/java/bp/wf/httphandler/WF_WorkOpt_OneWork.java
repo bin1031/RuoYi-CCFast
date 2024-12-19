@@ -1,9 +1,7 @@
 package bp.wf.httphandler;
 
-import bp.difference.SystemConfig;
 import bp.en.*;
 import bp.da.*;
-import bp.port.WebUserCopy;
 import bp.sys.*;
 import bp.wf.template.*;
 import bp.web.*;
@@ -226,14 +224,11 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
 
         //获取当前流程的待办信息 WF_GenerWorkFlow
         GenerWorkFlow gwf = new GenerWorkFlow();
-        if (this.getWorkID() == 0)
-            gwf.setWorkID(this.getFID());
-        else
-            gwf.setWorkID(this.getWorkID());
+        gwf.setWorkID(this.getWorkID());
         gwf.RetrieveFromDBSources();
         ds.Tables.add(gwf.ToDataTableField("WF_GenerWorkFlow"));
 
-        if (gwf.getIsOver()==false) {
+        if (gwf.getWFState() != WFState.Complete) {
             GenerWorkerLists gwls = new GenerWorkerLists();
             gwls.Retrieve(GenerWorkerListAttr.WorkID, this.getWorkID(), GenerWorkerListAttr.Idx);
 
@@ -346,18 +341,14 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
         String currNode = "";
         switch (DBAccess.getAppCenterDBType()) {
             case Oracle:
-            case DM:
             case KingBaseR3:
             case KingBaseR6:
-            case GBASE8CByOracle:
                 currNode = "SELECT FK_Node FROM (SELECT  FK_Node FROM WF_GenerWorkerlist WHERE FK_Emp='" + WebUser.getNo() + "' AND WorkID=" + this.getWorkID() + "  Order by RDT DESC ) WHERE rownum=1";
                 break;
             case MySQL:
             case PostgreSQL:
             case UX:
             case HGDB:
-            case GBASE8CByMySQL:
-            case GBASE8A:
                 currNode = "SELECT  FK_Node FROM WF_GenerWorkerlist WHERE FK_Emp='" + WebUser.getNo() + "' AND WorkID=" + this.getWorkID() + "  Order by RDT DESC LIMIT 1";
                 break;
             case MSSQL:
@@ -541,8 +532,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
 
 
                 break;
-            case CompleteEnd: // 完成.
-            case CompleteByNode: // 完成.
+            case Complete: // 完成.
             case Delete: // 逻辑删除..
                 /*恢复使用流程*/
                 if (WebUser.getNo().equals("admin") == true) {
@@ -593,7 +583,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
      */
     private boolean IsCanPrintSpecForTianYe(GenerWorkFlow gwf) throws Exception {
         //如果已经完成了，并且节点不是最后一个节点就不能打印.
-        if (gwf.getIsOver()) {
+        if (gwf.getWFState() == WFState.Complete) {
             Node nd = new Node(gwf.getNodeID());
             if (nd.getItIsEndNode() == false) {
                 return false;
@@ -609,7 +599,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
             BtnLab btn = new BtnLab(nodeid);
             if (btn.getPrintPDFEnable() == true || btn.getPrintZipEnable() == true) {
                 String empFrom = dr.getValue(1).toString();
-                if (gwf.getIsOver() && (Objects.equals(WebUser.getNo(), empFrom) || Objects.equals(gwf.getStarter(), WebUser.getNo()))) {
+                if (gwf.getWFState() == WFState.Complete && (Objects.equals(WebUser.getNo(), empFrom) || Objects.equals(gwf.getStarter(), WebUser.getNo()))) {
                     return true;
                 }
             }
@@ -640,7 +630,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
         String url = "";
 		/*if (flow.IsFrmEnable == true)
 		{
-
+		    
 		    Node nd = new Node(nodeID);
 		    url = "../../MyView.htm?" + paras;
 		    if ((nd.getHisFormType() == NodeFormType.SDKForm || nd.getHisFormType() == NodeFormType.SelfForm))
@@ -705,7 +695,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
         String json = "";
         try {
             //流程信息
-            String sql = "SELECT No as \"No\", Name as \"Name\", ChartType as \"ChartType\" FROM WF_Flow WHERE No='" + fk_flow + "'";
+            String sql = "SELECT No \"No\", Name \"Name\", ChartType \"ChartType\" FROM WF_Flow WHERE No='" + fk_flow + "'";
             dt = DBAccess.RunSQLReturnTable(sql);
             dt.TableName = "WF_Flow";
             ds.Tables.add(dt);
@@ -714,19 +704,19 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
             // NodePosType=0，开始节点， 1中间节点,2=结束节点.
             // RunModel= select * FROM sys_enums where Enumkey='RunModel'
             // TodolistModel= select * FROM sys_enums where Enumkey='TodolistModel' ;
-            sql = "SELECT NodeID as \"ID\", Name as \"Name\", ICON as \"Icon\", X as \"X\", Y as \"Y\", NodePosType as \"NodePosType\",RunModel as \"RunModel\",HisToNDs as \"HisToNDs\",TodolistModel as \"TodolistModel\" FROM WF_Node WHERE FK_Flow='" + fk_flow + "' ORDER BY Step";
+            sql = "SELECT NodeID \"ID\", Name \"Name\", ICON \"Icon\", X \"X\", Y \"Y\", NodePosType \"NodePosType\",RunModel \"RunModel\",HisToNDs \"HisToNDs\",TodolistModel \"TodolistModel\" FROM WF_Node WHERE FK_Flow='" + fk_flow + "' ORDER BY Step";
             dt = DBAccess.RunSQLReturnTable(sql);
             dt.TableName = "WF_Node";
             ds.Tables.add(dt);
 
             //标签信息
-            sql = "SELECT MyPK as \"MyPK\", Name  as\"Name\", X as \"X\", Y as \"Y\" FROM WF_LabNote WHERE FK_Flow='" + fk_flow + "'";
+            sql = "SELECT MyPK \"MyPK\", Name \"Name\", X \"X\", Y \"Y\" FROM WF_LabNote WHERE FK_Flow='" + fk_flow + "'";
             dt = DBAccess.RunSQLReturnTable(sql);
             dt.TableName = "WF_LabNote";
             ds.Tables.add(dt);
 
             //线段方向信息
-            sql = "SELECT Node as \"Node\", ToNode as \"ToNode\", 0 as  \"DirType\", 0 as \"IsCanBack\" FROM WF_Direction WHERE FK_Flow='" + fk_flow + "'";
+            sql = "SELECT Node \"Node\", ToNode \"ToNode\", 0 as  \"DirType\", 0 as \"IsCanBack\" FROM WF_Direction WHERE FK_Flow='" + fk_flow + "'";
             dt = DBAccess.RunSQLReturnTable(sql);
             dt.TableName = "WF_Direction";
             ds.Tables.add(dt);
@@ -750,7 +740,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
 
             //获取工作轨迹信息
             String trackTable = "ND" + Integer.parseInt(fk_flow) + "Track";
-            sql = "SELECT FID as \"FID\",NDFrom as \"NDFrom\",NDFromT as \"NDFromT\",NDTo as \"NDTo\", NDToT as \"NDToT\", ActionType as \"ActionType\",ActionTypeText as \"ActionTypeText\",Msg as \"Msg\",RDT as \"RDT\",EmpFrom as \"EmpFrom\",EmpFromT as \"EmpFromT\", EmpToT as \"EmpToT\",EmpTo as \"EmpTo\" FROM " + trackTable + " WHERE WorkID=" + workid + (fid == 0 ? (" OR FID=" + workid) : (" OR WorkID=" + fid + " OR FID=" + fid)) + " ORDER BY RDT DESC";
+            sql = "SELECT FID \"FID\",NDFrom \"NDFrom\",NDFromT \"NDFromT\",NDTo  \"NDTo\", NDToT \"NDToT\", ActionType \"ActionType\",ActionTypeText \"ActionTypeText\",Msg \"Msg\",RDT \"RDT\",EmpFrom \"EmpFrom\",EmpFromT \"EmpFromT\", EmpToT \"EmpToT\",EmpTo \"EmpTo\" FROM " + trackTable + " WHERE WorkID=" + workid + (fid == 0 ? (" OR FID=" + workid) : (" OR WorkID=" + fid + " OR FID=" + fid)) + " ORDER BY RDT DESC";
             dt = DBAccess.RunSQLReturnTable(sql);
 
             DataTable newdt = new DataTable();
@@ -805,7 +795,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
 
 
             ///#region 如果流程没有完成,就把工作人员列表返回过去.
-            if (gwf.getIsOver()==false) {
+            if (gwf.getWFState() != WFState.Complete) {
                 //加入工作人员列表.
                 GenerWorkerLists gwls = new GenerWorkerLists();
                 long id = this.getFID();
@@ -867,39 +857,70 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
         String json = "";
         try {
             //获取流程信息
-            String sql = "SELECT No as \"No\", Name as \"Name\",  ChartType as \"ChartType\" FROM WF_Flow WHERE No='" + fk_flow + "'";
+            String sql = "SELECT No \"No\", Name \"Name\",  ChartType \"ChartType\" FROM WF_Flow WHERE No='" + fk_flow + "'";
             dt = DBAccess.RunSQLReturnTable(sql);
             dt.TableName = "WF_Flow";
             ds.Tables.add(dt);
 
             //获取流程中的节点信息
-            sql = "SELECT NodeID as \"ID\", Name as \"Name\", ICON as \"Icon\", X as \"X\", Y as \"Y\", NodePosType as \"NodePosType\",RunModel as \"RunModel\",HisToNDs as \"HisToNDs\",TodolistModel as \"TodolistModel\", NodeType as \"NodeType\",Step as \"Step\" FROM WF_Node WHERE FK_Flow='" + fk_flow + "' ORDER BY Step";
+            sql = "SELECT NodeID \"ID\", Name \"Name\", ICON \"Icon\", X \"X\", Y \"Y\", NodePosType \"NodePosType\",RunModel \"RunModel\",HisToNDs \"HisToNDs\",TodolistModel \"TodolistModel\" FROM WF_Node WHERE FK_Flow='" + fk_flow + "' ORDER BY Step";
             dt = DBAccess.RunSQLReturnTable(sql);
             dt.TableName = "WF_Node";
             ds.Tables.add(dt);
 
             //获取流程中的标签信息
-            sql = "SELECT MyPK as \"MyPK\", Name as \"Name\", X as \"X\", Y as \"Y\" FROM WF_LabNote WHERE FK_Flow='" + fk_flow + "'";
+            sql = "SELECT MyPK \"MyPK\", Name \"Name\", X \"X\", Y \"Y\" FROM WF_LabNote WHERE FK_Flow='" + fk_flow + "'";
             dt = DBAccess.RunSQLReturnTable(sql);
             dt.TableName = "WF_LabNote";
             ds.Tables.add(dt);
 
             //获取流程中的线段方向信息
-            sql = "SELECT Node as \"Node\", ToNode as \"ToNode\", 0 as  \"DirType\", 0 as \"IsCanBack\" FROM WF_Direction WHERE FK_Flow='" + fk_flow + "'";
+            sql = "SELECT Node \"Node\", ToNode \"ToNode\", 0 as  \"DirType\", 0 as \"IsCanBack\" FROM WF_Direction WHERE FK_Flow='" + fk_flow + "'";
             dt = DBAccess.RunSQLReturnTable(sql);
             dt.TableName = "WF_Direction";
             ds.Tables.add(dt);
 
             if (workid != 0) {
-                GenerWorkFlow gwf = new GenerWorkFlow(workid);
-                dt = gwf.ToDataTableField();
+                //获取流程信息，added by liuxc,2016-10-26
+                //sql =
+                //    "SELECT wgwf.Starter,wgwf.StarterName,wgwf.RDT,wgwf.WFSta,wgwf.WFState FROM WF_GenerWorkFlow wgwf WHERE wgwf.WorkID = " +
+                //    workid;
+                sql = "SELECT wgwf.Starter as \"Starter\","
+                        + "        wgwf.StarterName as \"StarterName\","
+                        + "        wgwf.RDT as \"RDT\","
+                        + "        wgwf.WFSta as \"WFSta\","
+                        + "        se.Lab  as   \"WFStaText\","
+                        + "        wgwf.WFState as \"WFState\","
+                        + "        wgwf.FID as \"FID\","
+                        + "        wgwf.PWorkID as \"PWorkID\","
+                        + "        wgwf.PFlowNo as \"PFlowNo\","
+                        + "        wgwf.PNodeID as \"PNodeID\","
+                        + "        wgwf.FK_Flow as \"FK_Flow\","
+                        + "        wgwf.FK_Node as \"FK_Node\","
+                        + "        wgwf.Title as \"Title\","
+                        + "        wgwf.WorkID as \"WorkID\","
+                        + "        wgwf.NodeName as \"NodeName\","
+                        + "        wf.Name  as   \"FlowName\""
+                        + " FROM   WF_GenerWorkFlow wgwf"
+                        + "        INNER JOIN WF_Flow wf"
+                        + "             ON  wf.No=wgwf.FK_Flow"
+                        + "        INNER JOIN Sys_Enum se"
+                        + "             ON  se.IntKey = wgwf.WFSta"
+                        + "             AND se.EnumKey = 'WFSta'"
+                        + " WHERE  wgwf.WorkID = " + workid
+                        + "        OR  wgwf.FID = " + workid
+                        + "        OR  wgwf.PWorkID = " + workid
+                        + " ORDER BY"
+                        + "        wgwf.RDT DESC";
+
+                dt = DBAccess.RunSQLReturnTable(sql);
                 dt.TableName = "FlowInfo";
                 ds.Tables.add(dt);
 
                 //获得流程状态.
-                WFState wfState = gwf.getWFState();
+                WFState wfState = WFState.forValue(Integer.parseInt(dt.Rows.get(0).getValue("WFState").toString())); // (WFState)int.Parse(dt.Rows.get(0).getValue("WFState"].ToString());
 
-                String fk_Node = String.valueOf(gwf.getNodeID());
+                String fk_Node = dt.Rows.get(0).getValue("FK_Node").toString();
 
                 //把节点审核配置信息.
                 NodeWorkCheck fwc = new NodeWorkCheck(fk_Node);
@@ -908,142 +929,11 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
 
                 //获取工作轨迹信息
                 String trackTable = "ND" + Integer.parseInt(fk_flow) + "Track";
-                switch (SystemConfig.getAppCenterDBType())
-                {   case PostgreSQL:
-                    case Oracle:
-                    case DM:
-                    case GBASE8CByOracle:
-                        sql = "SELECT FID ," +
-                                "NDFrom ," +
-                                "NDFromT ," +
-                                "NDTo , " +
-                                "NDToT , " +
-                                "ActionType ," +
-                                "ActionTypeText ," +
-                                "Msg ," +
-                                "RDT ," +
-                                "EmpFrom ," +
-                                "EmpFromT , " +
-                                "EmpToT ," +
-                                "EmpTo , " +
-                                "NodeData  " +
-                                "FROM " + trackTable + " " +
-                                "WHERE WorkID=" + workid + (fid == 0 ? (" " +
-                                "OR FID=" + workid) : (" " +
-                                "OR WorkID=" + fid + " OR FID=" + fid)) + " " +
-                                "ORDER BY RDT DESC";
-                        break;
-                    case KingBaseR3:
-                    case KingBaseR6:
-                    case HGDB:
-                        sql = "SELECT FID as \"FID\"," +
-                                "NDFrom as \"NDFrom\"," +
-                                "NDFromT as \"NDFromT\"," +
-                                "NDTo as \"NDTo\", " +
-                                "NDToT as \"NDToT\", " +
-                                "ActionType as \"ActionType\"," +
-                                "ActionTypeText as \"ActionTypeText\"," +
-                                "Msg as \"Msg\"," +
-                                "RDT as \"RDT\"," +
-                                "EmpFrom as \"EmpFrom\"," +
-                                "EmpFromT as \"EmpFromT\", " +
-                                "EmpToT as \"EmpToT\"," +
-                                "EmpTo as \"EmpTo\", " +
-                                "NodeData as \"NodeData\" " +
-                                "FROM " + trackTable + " " +
-                                "WHERE WorkID=" + workid + (fid == 0 ? (" " +
-                                "OR FID=" + workid) : (" " +
-                                "OR WorkID=" + fid + " OR FID=" + fid)) + " " +
-                                "ORDER BY RDT DESC";
-                        break;
-                    default:
-                        sql = "SELECT FID as 'FID'," +
-                                "NDFrom as 'NDFrom'," +
-                                "NDFromT as 'NDFromT'," +
-                                "NDTo as 'NDTo', " +
-                                "NDToT as 'NDToT', " +
-                                "ActionType as 'ActionType'," +
-                                "ActionTypeText as 'ActionTypeText'," +
-                                "Msg as 'Msg'," +
-                                "RDT as 'RDT'," +
-                                "EmpFrom as 'EmpFrom'," +
-                                "EmpFromT as 'EmpFromT', " +
-                                "EmpToT as 'EmpToT'," +
-                                "EmpTo as 'EmpTo', " +
-                                "NodeData as 'NodeData' " +
-                                "FROM " + trackTable + " " +
-                                "WHERE WorkID=" + workid + (fid == 0 ? (" " +
-                                "OR FID=" + workid) : (" " +
-                                "OR WorkID=" + fid + " OR FID=" + fid)) + " " +
-                                "ORDER BY RDT DESC";
-                        break;
-              }
-
+                sql = "SELECT FID \"FID\",NDFrom \"NDFrom\",NDFromT \"NDFromT\",NDTo  \"NDTo\", NDToT \"NDToT\", ActionType \"ActionType\",ActionTypeText \"ActionTypeText\",Msg \"Msg\",RDT \"RDT\",EmpFrom \"EmpFrom\",EmpFromT \"EmpFromT\", EmpToT \"EmpToT\",EmpTo \"EmpTo\" FROM " + trackTable + " WHERE WorkID=" + workid + (fid == 0 ? (" OR FID=" + workid) : (" OR WorkID=" + fid + " OR FID=" + fid)) + " ORDER BY RDT DESC";
 
                 dt = DBAccess.RunSQLReturnTable(sql);
-                //把列名转化成区分大小写.
-                if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase)
-                {
-                    dt.Columns.get("ACTIONTYPE").ColumnName = "ActionType";
-                    dt.Columns.get("ACTIONTYPETEXT").ColumnName = "ActionTypeText";
-                    dt.Columns.get("FID").ColumnName = "FID";
-                    dt.Columns.get("NDFROM").ColumnName = "NDFrom";
-                    dt.Columns.get("NDFROMT").ColumnName = "NDFromT";
-                    dt.Columns.get("NDTO").ColumnName = "NDTo";
-                    dt.Columns.get("NDTOT").ColumnName = "NDToT";
-                    dt.Columns.get("EMPFROM").ColumnName = "EmpFrom";
-                    dt.Columns.get("EMPFROMT").ColumnName = "EmpFromT";
-                    dt.Columns.get("EMPTO").ColumnName = "EmpTo";
-                    dt.Columns.get("EMPTOT").ColumnName = "EmpToT";
-                    dt.Columns.get("RDT").ColumnName = "RDT";
-                    dt.Columns.get("WORKTIMESPAN").ColumnName = "WorkTimeSpan";
-                    dt.Columns.get("MSG").ColumnName = "Msg";
-                    dt.Columns.get("NODEDATA").ColumnName = "NodeData";
-                }
                 DataTable newdt = new DataTable();
                 newdt = dt.clone();
-
-                //现在轨迹中有路由节点撤销节点的处理
-                List<DataRow> selectRow = dt.select("ActionType=5");
-                if(!selectRow.isEmpty()){
-                    for(int k=0;k<selectRow.size();k++){
-                        DataTable curDt = dt.copy();
-                        int idx = 0;
-                        for(DataRow dr : dt.Rows){
-                            ActionType actionType = ActionType.forValue(Integer.parseInt(dr.getValue("ActionType").toString()));
-                            if(actionType== ActionType.UnSend){
-                                //获取退回到的节点
-                                String ndT = dr.getValue("NDTo").toString();
-                                String ndF = dr.getValue("NDFrom").toString();
-                                //循环要移除的数据
-                                boolean isBreak = false;
-                                for(int dIdx=idx+1;dIdx<dt.Rows.size(); dIdx++){
-                                    DataRow ddr = dt.Rows.get(idx+1);
-                                    actionType = ActionType.forValue(Integer.parseInt(ddr.getValue("ActionType").toString()));
-                                    String ndF1 = ddr.getValue("NDFrom").toString();
-                                    String ndT1 = ddr.getValue("NDTo").toString();
-                                    if(actionType == ActionType.Forward || actionType == ActionType.Skip || actionType == ActionType.Order){
-                                        if(ndF1.equals(ndT)==true && ndT1.equals(ndF)==true){
-                                            dt.Rows.remove(idx+1);
-                                            break;
-                                        }
-                                        //如果出现跳转，NDF是撤销到的节点也break
-                                        if(ndF1.equals(ndT)==true){
-                                            dt.Rows.remove(idx+1);
-                                            break;
-                                        }
-                                    }
-                                    dt.Rows.remove(idx+1);
-
-                                }
-                                //移除当前的节点
-                                dt.Rows.remove(idx);
-                                break;
-                            }
-                            idx++;
-                        }
-                    }
-                }
 
                 //判断轨迹数据中，最后一步是否是撤销或退回状态的，如果是，则删除最后2条数据
                 if (dt.Rows.size() > 0) {
@@ -1077,10 +967,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
                                     continue;
                                 }
                                 DataRow newdr = newdt.NewRow();
-                                //修复轨迹图不显示
-                                for(int i=0;i<newdr.columns.stream().count();i++){
-                                    newdr.setValue(i,dr.getValue(i));
-                                }
+                                newdr.ItemArray = dr.ItemArray;
                                 newdt.Rows.add(newdr);
                             }
                         } else {
@@ -1109,7 +996,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
 
 
                 //如果流程没有完成.
-                if (wfState != WFState.CompleteEnd && wfState != WFState.CompleteByNode) {
+                if (wfState != WFState.Complete) {
                     GenerWorkerLists gwls = new GenerWorkerLists();
                     long id = this.getFID();
                     if (id == 0) {
@@ -1130,11 +1017,22 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
 
             } else {
                 String trackTable = "ND" + Integer.parseInt(fk_flow) + "Track";
-                sql = "SELECT NDFrom as \"NDFrom\", NDTo as \"NDTo\",ActionType as \"ActionType\",ActionTypeText as \"ActionTypeText\",Msg as \"Msg\",RDT as \"RDT\",EmpFrom as \"EmpFrom\",EmpFromT as \"EmpFromT\",EmpToT as \"EmpToT\",EmpTo as \"EmpTo\" FROM " + trackTable + " WHERE WorkID="+this.getFID()+" OR FID="+this.getFID()+" ORDER BY RDT ASC";
+                sql = "SELECT NDFrom \"NDFrom\", NDTo \"NDTo\",ActionType \"ActionType\",ActionTypeText \"ActionTypeText\",Msg \"Msg\",RDT \"RDT\",EmpFrom \"EmpFrom\",EmpFromT \"EmpFromT\",EmpToT \"EmpToT\",EmpTo \"EmpTo\" FROM " + trackTable + " WHERE WorkID=0 ORDER BY RDT ASC";
                 dt = DBAccess.RunSQLReturnTable(sql);
-                dt.TableName = "Track";
+                dt.TableName = "TRACK";
                 ds.Tables.add(dt);
             }
+
+            //for (int i = 0; i < ds.Tables.Count; i++)
+            //{
+            //    dt = ds.Tables[i];
+            //    dt.TableName = dt.TableName.ToUpper();
+            //    for (int j = 0; j < dt.Columns.Count; j++)
+            //    {
+            //        dt.Columns.get(j).ColumnName = dt.Columns.get(j].ColumnName.ToUpper();
+            //    }
+            //}
+
             //获取子流程
             SubFlows subFlows = new SubFlows(this.getFlowNo());
             ds.Tables.add(subFlows.ToDataTableField("WF_NodeSubFlow"));
@@ -1149,206 +1047,6 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
         } catch (Exception ex) {
             return "err@" + ex.getMessage();
         }
-    }
-
-    private WebUserCopy _webUserCopy = null;
-    public final WebUserCopy getWebUser() throws Exception {
-        if (_webUserCopy == null)
-        {
-            _webUserCopy = new WebUserCopy();
-            _webUserCopy.LoadWebUser();
-        }
-        return _webUserCopy;
-    }
-    public final void setWebUser(WebUserCopy value)
-    {
-        _webUserCopy = value;
-    }
-
-    /**
-     * 获取未审批的节点
-     * @return
-     * @throws Exception
-     */
-    public String GetFutureNodeNotContainsEmps() throws Exception {
-
-        String nodeIDs = "";
-        GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
-        if (gwf.getIsOver()==true)
-            return nodeIDs;
-        int currNodeID = gwf.getNodeID();
-        //获取未来处理人的节点
-        Node nd = new Node(currNodeID);
-        if(nd.getItIsStartNode()){
-            //String sql="SELECT Count(*) From WF_SelectAccper WHERE WorkID="+this.getWorkID();
-            //if(DBAccess.RunSQLReturnValInt(sql)==0){
-            Work wk = nd.getHisWork();
-            wk.setOID(this.getWorkID());
-            wk.Retrieve();
-            WorkNode wn = new WorkNode(wk, nd);
-            wn.rptGe = nd.getHisFlow().getHisGERpt();
-            wn.rptGe.setOID(this.getWorkID());
-            //执行计算未来处理人.
-            FullSA fsa = new FullSA();
-            fsa.DoIt2023(wn);
-            //}
-        }
-        GERpt rptGe = nd.getHisFlow().getHisGERpt();
-        rptGe.setOID(this.getWorkID());
-        rptGe.RetrieveFromDBSources();
-        Node hisNode = nd;
-        //获取当前节点的抄送节点
-        nodeIDs+=GetFutureCCNodes(nd,rptGe,nodeIDs);
-        while (nd.getItIsEndNode()==false)
-        {
-            nd = NodeSend_GenerNextStepNode_Ext(nd, rptGe, this.getWebUser(), hisNode);
-            if (nd == null)
-                break;
-            if(nd.getHisNodeType() == NodeType.RouteNode) continue;
-            nodeIDs+=nd.getNodeID()+",";
-            nodeIDs+=GetFutureCCNodes(nd,rptGe,nodeIDs);
-            if (nd.getHisNodeType() == NodeType.UserNode)
-                hisNode = nd;
-
-        }
-        return nodeIDs;
-    }
-    private String GetFutureCCNodes(Node nd,GERpt rptGe,String nodeIDs) throws Exception {
-        String nodes="";
-        //查询出来到达的抄送节点.
-        Directions dirs = new Directions();
-        dirs.Retrieve(DirectionAttr.Node, nd.getNodeID(), DirectionAttr.NodeType, NodeType.CCNode.getValue(), DirectionAttr.Idx);
-        if (dirs.size() == 0)
-        {
-            return nodes; //如果没有抄送节点，就不处理.
-        }
-
-        //定义容器集合,获得可以抄送的节点.
-        for (Direction dir : dirs.ToJavaList())
-        {
-            Conds conds = new Conds();
-            int i = conds.Retrieve(CondAttr.FK_Node, nd.getNodeID(), CondAttr.ToNodeID, dir.getToNode(), CondAttr.CondType, CondType.Dir.getValue(), CondAttr.Idx);
-
-            //判断是否通过.
-            if (i == 0 || conds.GenerResult(rptGe, this.getWebUser()) == true)
-            {
-                if(nodeIDs.contains(dir.getToNode()+",") == false)
-                    nodes+=dir.getToNode()+",";
-            }
-        }
-        return nodes;
-    }
-    /**
-     * 获取未审批的节点及审批人
-     * @return
-     * @throws Exception
-     */
-    public String GetFutureNodes() throws Exception {
-        long workid = this.getWorkID();
-        if(workid == 0)
-            workid = this.getFID();
-        DataSet ds = new DataSet();
-        GenerWorkFlow gwf = new GenerWorkFlow(workid);
-        if (gwf.getIsOver()==true)
-            return bp.tools.Json.ToJson(ds);
-
-        SelectAccpers accpers = new SelectAccpers();
-        accpers.Retrieve(SelectAccperAttr.WorkID, workid);
-        SelectAccpers selectAccpers = new SelectAccpers();
-        int currNodeID = gwf.getNodeID();
-        //获取未来处理人的节点
-        Node nd = new Node(currNodeID);
-        GERpt rptGe = nd.getHisFlow().getHisGERpt();
-        rptGe.setOID(workid);
-        rptGe.RetrieveFromDBSources();
-        SelectAccpers curaccpers = null;
-        SelectAccper accper = null;
-        Node hisNode = nd;
-        Nodes nds = new Nodes();
-        while (nd.getItIsEndNode()==false)
-        {
-            nd = NodeSend_GenerNextStepNode_Ext(nd, rptGe, this.getWebUser(), hisNode);
-            if (nd == null)
-                break;
-            nds.AddEntity(nd);
-            curaccpers = (SelectAccpers)accpers.GetEntitiesByKey(SelectAccperAttr.WorkID, workid, SelectAccperAttr.FK_Node, nd.getNodeID());
-            if (curaccpers != null)
-            {
-                selectAccpers.AddEntities(curaccpers);
-                accper = (SelectAccper)curaccpers.get(0);
-                this.getWebUser().setNo(accper.getEmpNo());
-                this.getWebUser().setName(accper.getEmpName());
-                this.getWebUser().setDeptNo(accper.getDeptNo());
-                this.getWebUser().setDeptName(accper.getDeptName());
-            }
-            if (nd.getHisNodeType() == NodeType.UserNode)
-                hisNode = nd;
-            if (nd.getHisNodeType() == NodeType.RouteNode && accper == null)
-            {
-                accper = new SelectAccper();
-                accper.setNodeID(nd.getNodeID());
-                accper.setWorkID(workid);
-                selectAccpers.AddEntity(accper);
-            }
-        }
-        ds.Tables.add(nds.ToDataTableField("Nodes"));
-        ds.Tables.add(selectAccpers.ToDataTableField("SelectAccpers"));
-        return bp.tools.Json.ToJson(ds);
-    }
-
-    private Node NodeSend_GenerNextStepNode_Ext(Node currNode,GERpt rptGe,WebUserCopy webUser,Node hisNode) throws Exception {
-        Nodes nds = currNode.getHisToNodes();
-        if (nds.size() == 1)
-        {
-            Node toND = (Node)nds.get(0);
-            return toND;
-        }
-        if (nds.size() == 0)
-            return null;
-        //获得所有的方向,按照优先级, 按照条件处理方向，如果成立就返回.
-        Directions dirs = new Directions(currNode.getNodeID());
-        Node nd = null;
-        if (dirs.size() == 1)
-        {
-            nd = new Node(dirs.get(0).GetValIntByKey(DirectionAttr.ToNode));
-            return nd;
-        }
-        //定义没有条件的节点集合.
-        Directions dirs0Cond = new Directions();
-
-        for(Direction dir : dirs.ToJavaList())
-        {
-            //查询出来他的条件.
-            Conds conds = new Conds();
-            conds.Retrieve(CondAttr.FK_Node, currNode.getNodeID(),
-                    CondAttr.ToNodeID, dir.getToNode(), CondAttr.CondType,
-                    CondType.Dir.getValue(),
-                    CondAttr.Idx);
-
-            //可以到达的节点.
-            if (conds.size() == 0)
-            {
-                dirs0Cond.AddEntity(dir); //把他加入到里面.
-                continue;
-            }
-
-            //按条件计算.
-            if (conds.GenerResult(rptGe, webUser, hisNode) == true)
-            {
-                nd = new Node(dir.getToNode());
-                return nd;
-            }
-        }
-
-        if (dirs0Cond.size() == 0)
-            return null;
-
-        if (dirs0Cond.size() != 1)
-            return null;
-
-        int toNodeID = dirs0Cond.get(0).GetValIntByKey(DirectionAttr.ToNode);
-        nd = new Node(toNodeID);
-        return nd;
     }
 
     /**

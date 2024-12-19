@@ -5,15 +5,11 @@ import java.math.BigDecimal;
 import java.net.HttpURLConnection;
 import java.net.MalformedURLException;
 import java.net.URL;
-import java.net.URLEncoder;
-import java.rmi.server.ExportException;
 import java.text.DateFormat;
 import java.text.DecimalFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.time.Duration;
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Hashtable;
@@ -72,19 +68,24 @@ public class DataType {
     {
         return GeTimeLimits(dtoffrom, DataType.getCurrentDateTime());
     }
-    public static long GetSpanMinute(String fromdatetim, String toDateTime)
+    public static float GetSpanMinute(String fromdatetim, String toDateTime)
     {
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
-        LocalDateTime dateTime1 = LocalDateTime.parse(fromdatetim, formatter);
-        LocalDateTime dateTime2 = LocalDateTime.parse(toDateTime, formatter);
-
-        Duration duration = Duration.between(dateTime1, dateTime2);
-        return duration.toMinutes();
+        java.util.Date dtfrom = DataType.ParseSysDateTime2DateTime(fromdatetim);
+        java.util.Date dtto = new java.util.Date();
+        long diff = dtto.getTime() - dtfrom.getTime();
+        long day = diff / (24 * 60 * 60 * 1000);
+        long hour = (diff / (60 * 60 * 1000) - day * 24);
+        long min = ((diff / (60 * 1000)) - day * 24 * 60 - hour * 60);
+        int mn = (int) min;
+        int hu = (int) hour;
+        return mn + hu * 60;
     }
 
 
     public static boolean IsNullOrEmpty(Object object) {
-        return object == null || object.equals("") || object.equals("null");
+        if (object == null || object.equals("") == true || object.equals("null") == true)
+            return true;
+        return false;
     }
 
 
@@ -562,65 +563,6 @@ public class DataType {
     }
 
     /**
-     * 将绝对路径的文件转byte
-     * @param fileFullPath
-     * @return
-     * @throws IOException
-     */
-    public static byte[] ConvertByteByFileFullPath(String fileFullPath) throws Exception {
-      try{
-          File fileInfo = new File(fileFullPath);
-          FileInputStream inputStream  =  new FileInputStream(fileInfo);
-          ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-          byte[] buffer = new byte[1024];
-          int length;
-          while ((length = inputStream.read(buffer)) > 0) {
-              outputStream.write(buffer, 0, length);
-          }
-          inputStream.close();
-          outputStream.close();
-          return outputStream.toByteArray();
-      }catch (Exception ex){
-          throw  new Exception(ex.getMessage());
-      }
-    }
-
-    /**
-     *     //将Byte数组转换成文件
-     * @param bytes
-     * @param fileFullPath
-     */
-    public static void getFileByBytes(byte[] bytes,String fileFullPath) {
-        BufferedOutputStream bos = null;
-        FileOutputStream fos = null;
-        File file = null;
-        try {
-
-            file = new File(fileFullPath);
-            fos = new FileOutputStream(file);
-            bos = new BufferedOutputStream(fos);
-            bos.write(bytes);
-        } catch (Exception e) {
-            Log.DebugWriteError(e);
-        } finally {
-            if (bos != null) {
-                try {
-                    bos.close();
-                } catch (IOException e) {
-                    Log.DebugWriteError(e);
-                }
-            }
-            if (fos != null) {
-                try {
-                    fos.close();
-                } catch (IOException e) {
-                    Log.DebugWriteError(e);
-                }
-            }
-        }
-    }
-
-    /**
      * 写文件
      * <p>
      * param file
@@ -660,20 +602,6 @@ public class DataType {
             if (!url.contains("http")) {
                 String temp_url = url.substring(1, url.length()).replace(".aspx", ".jsp");
                 url = Glo.getCCFlowAppPath() + temp_url;
-            }
-            if(url.indexOf("?")!=-1){
-                String[] strs = url.split("[?]");
-                String urlExt = strs[0]+"?1=1";
-                String para = strs[1];
-                String[] paras = para.split("&");
-                for(String str: paras){
-                    String[] item = str.split("=");
-                    if(item.length==1 || DataType.IsNullOrEmpty(item[1])==true)
-                        urlExt+="&"+item[0]+"=";
-                    else
-                        urlExt+="&"+item[0]+"="+ URLEncoder.encode(item[1], "UTF-8");
-                }
-                url = urlExt;
             }
             // xiaozhoupeng 20150106 update End
             URL ul = new URL(url);
@@ -748,10 +676,9 @@ public class DataType {
         BufferedReader in = null;
         Reader is = null;
         String line = "";
-        String path = filePath.replace("\\","/");
-        boolean isRunJar = path.indexOf("DataUser/") != -1 && (path.indexOf("DataUser/Siganture/") != -1 || path.indexOf("DataUser/UploadFile/") != -1 ||
-                path.indexOf("DataUser/FlowDesc/") != -1 || path.indexOf("DataUser/Temp/") != -1
-                || path.indexOf("DataUser/JSLibData/") != -1 || path.indexOf("DataUser/InstancePacketOfData/") != -1) ? false : true;
+        boolean isRunJar = filePath.indexOf("DataUser/") != -1 && (filePath.indexOf("DataUser/Siganture/") != -1 || filePath.indexOf("DataUser/UploadFile/") != -1 ||
+                filePath.indexOf("DataUser/FlowDesc/") != -1 || filePath.indexOf("DataUser/Temp/") != -1
+                || filePath.indexOf("DataUser/JSLibData/") != -1 || filePath.indexOf("DataUser/InstancePacketOfData/") != -1) ? false : true;
         try {
             if (SystemConfig.isJarRun() && isRunJar) {
                 ClassPathResource classPathResource = new ClassPathResource(filePath);
@@ -1013,24 +940,16 @@ public class DataType {
      * @return 是否合法
      */
     public static boolean CheckIsFieldOrTableName(String str) {
-      try
-        {
-            String s = str.substring(0, 1);
-            if (DataType.IsNumStr(s))
-                return false;
-
-            String chars = "~!@#$%^&*()_+`{}|:'<>?[];',./";
-            if (chars.contains(s) == true)
-                return false;
-
-            if (DataType.CheckIsChinese(str) == true)
-                return false;
-
-            return true;
-        }catch(Exception ex)
-        {
+        String s = str.substring(0, 1);
+        if (DataType.IsNumStr(s)) {
             return false;
         }
+
+        String chars = "~!@#$%^&*()_+`{}|:'<>?[];',./";
+        if (chars.contains(s)) {
+            return false;
+        }
+        return true;
     }
 
     public static String ParseText2Html(String val) {
@@ -1305,7 +1224,6 @@ public class DataType {
                     case KingBaseR3:
                     case KingBaseR6:
                     case DM:
-                    case GBASE8CByOracle:
                         searchKey = "SELECT  " + exp + " NUM from DUAL ";
                         return DBAccess.RunSQLReturnValDecimal(searchKey, bigDecimal, 2);
                     default:
@@ -2301,7 +2219,7 @@ public class DataType {
      /**
      * JSON符串转Hashtable
      * @param jsonString
-     * @return
+     * @return 
      */
     public static Hashtable ToHashtable(String jsonString){
         Hashtable<String, Object> hashtable = new Hashtable<>();
@@ -2342,19 +2260,18 @@ public class DataType {
     public static String HttpDownloadFile(String url, String path) throws Exception {
         URL httpUrl = new URL(url);
         HttpURLConnection conn = (HttpURLConnection) httpUrl.openConnection();
-        conn.setConnectTimeout(5*1000);
-        //conn.setRequestMethod("POST");
-        //conn.connect();
+        conn.setRequestMethod("POST");
+        conn.connect();
         BufferedInputStream bis = new BufferedInputStream(conn.getInputStream());
-//        String content_disposition = conn.getHeaderField("content-disposition");
-//        //微信服务器生成的文件名称
-//        String fileName ="";
-//        String[] content_arr = content_disposition.split(";");
-//        if(content_arr.length  == 2){
-//            String tmp = content_arr[1];
-//            int index = tmp.indexOf("\"");
-//            fileName =tmp.substring(index+1, tmp.length()-1);
-//        }
+        String content_disposition = conn.getHeaderField("content-disposition");
+        //微信服务器生成的文件名称
+        String fileName ="";
+        String[] content_arr = content_disposition.split(";");
+        if(content_arr.length  == 2){
+            String tmp = content_arr[1];
+            int index = tmp.indexOf("\"");
+            fileName =tmp.substring(index+1, tmp.length()-1);
+        }
         //生成不同文件名称
         File file = new File(path);
         BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream(file));
@@ -2367,12 +2284,5 @@ public class DataType {
         bos.close();
         bis.close();
         return path;
-    }
-    public static boolean containsChinese(String str) {
-        if (str == null || str.isEmpty()) {
-            return false;
-        }
-        // 使用正则表达式检查是否包含基本汉字
-        return str.matches(".*[\\u4E00-\\u9FFF].*");
     }
 }

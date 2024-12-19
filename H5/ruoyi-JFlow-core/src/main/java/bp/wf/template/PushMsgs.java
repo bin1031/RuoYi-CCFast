@@ -19,8 +19,8 @@ public class PushMsgs extends EntitiesMyPK
 	 param flowNo 流程编号
 	*/
 	public PushMsgs(String flowNo) throws Exception {
-		//this.RetrieveFromCache(PushMsgAttr.FlowNo, flowNo);
-		this.Retrieve(PushMsgAttr.FlowNo, flowNo, null);
+		//this.RetrieveFromCache(PushMsgAttr.FK_Flow, flowNo);
+		this.Retrieve(PushMsgAttr.FK_Flow, flowNo, null);
 	}
 	/** 
 	 消息推送
@@ -28,8 +28,8 @@ public class PushMsgs extends EntitiesMyPK
 	 param nodeid 节点ID
 	*/
 	public PushMsgs(int nodeid) throws Exception {
-		// this.RetrieveFromCache(PushMsgAttr.NodeID, nodeid);
-		this.Retrieve(PushMsgAttr.NodeID, nodeid, null);
+		// this.RetrieveFromCache(PushMsgAttr.FK_Node, nodeid);
+		this.Retrieve(PushMsgAttr.FK_Node, nodeid, null);
 	}
 	/** 
 	 得到它的 Entity 

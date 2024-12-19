@@ -6,7 +6,6 @@ import bp.*;
 import bp.tools.DateUtils;
 import bp.wf.*;
 import java.time.*;
-import java.time.format.DateTimeFormatter;
 import java.util.Date;
 
 /** 
@@ -45,8 +44,7 @@ public class DTS_GenerWorkFlowTimeSpan extends Method
 	{
 		return true;
 	}
-
-	/**
+	/** 
 	 执行
 	 
 	 @return 返回执行结果
@@ -54,30 +52,41 @@ public class DTS_GenerWorkFlowTimeSpan extends Method
 	@Override
 	public Object Do() throws Exception {
 
-		LocalDate today = LocalDate.now();
-		LocalDate startOfWeek = today.with(java.time.temporal.TemporalAdjusters.previousOrSame(java.time.DayOfWeek.MONDAY)); //本周一
-		LocalDate endOfWeek = startOfWeek.plusDays(6); //本周日
+		//只能在周1执行.
+		Date dtNow = new Date();
+		//设置为开始的日期为周1.
+		Date dtBegin = new Date();
+		dtBegin = DateUtils.addDay(dtBegin,-7);
+		for (int i = 0; i < 8; i++)
+		{
+			if (Integer.parseInt(DateUtils.dayForWeek(dtBegin)) == DayOfWeek.MONDAY.getValue())
+			{
+				break;
+			}
+			dtBegin = DateUtils.addDay(dtBegin,-1);
+		}
 
-		LocalDate lastWeekStart = startOfWeek.minusWeeks(1); //上周一
-		LocalDate lastWeekEnd = endOfWeek.minusWeeks(1); //上周日
-
-		LocalDate twoWeeksAgoStart = lastWeekStart.minusWeeks(1); //上上周一
-		LocalDate twoWeeksAgoEnd = lastWeekEnd.minusWeeks(1); //上上周日
+		//结束日期为当前.
+		Date dtEnd = DateUtils.addDay(dtBegin,7);
 
 		//默认都设置为本周
 		String sql = "UPDATE WF_GenerWorkFlow SET TSpan=" + TSpan.ThisWeek.getValue();
 		DBAccess.RunSQL(sql);
 
 		//设置为上周.
-		sql = "UPDATE WF_GenerWorkFlow SET TSpan=" + TSpan.NextWeek.getValue() + " WHERE RDT >= '" + lastWeekStart + " 00:00' AND RDT <= '" + lastWeekEnd + " 00:00'";
+		sql = "UPDATE WF_GenerWorkFlow SET TSpan=" + TSpan.NextWeek.getValue() + " WHERE RDT >= '" + DataType.SysDateFormat(dtBegin)+ " 00:00' AND RDT <= '" + DataType.SysDateFormat(dtEnd) + " 00:00'";
 		DBAccess.RunSQL(sql);
 
+		dtBegin = DateUtils.addDay(dtBegin,-7);
+		dtEnd = DateUtils.addDay(dtEnd,-7);
+
+
 		//把上周的，设置为两个周以前.
-		sql = "UPDATE WF_GenerWorkFlow SET TSpan=" + TSpan.TowWeekAgo.getValue() + " WHERE RDT >= '" + twoWeeksAgoStart + " 00:00' AND RDT <= '" + twoWeeksAgoEnd + " 00:00' ";
+		sql = "UPDATE WF_GenerWorkFlow SET TSpan=" + TSpan.TowWeekAgo.getValue() + " WHERE RDT >= '" + DataType.SysDateFormat(dtBegin) + " 00:00' AND RDT <= '" + DataType.SysDateFormat(dtEnd) + " 00:00' ";
 		DBAccess.RunSQL(sql);
 
 		//把上周的，设置为更早.
-		sql = "UPDATE WF_GenerWorkFlow SET TSpan=" + TSpan.More.getValue() + " WHERE RDT <= '" + twoWeeksAgoStart + " 00:00' ";
+		sql = "UPDATE WF_GenerWorkFlow SET TSpan=" + TSpan.More.getValue() + " WHERE RDT <= '" + DataType.SysDateFormat(dtBegin) + " 00:00' ";
 		DBAccess.RunSQL(sql);
 
 		return "执行成功...";

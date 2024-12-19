@@ -1,45 +1,43 @@
 package bp.en;
 
-import java.io.Serializable;
-
-/**
+/** 
  SearchKey 的摘要说明。
  用来处理一条记录的存放，问题。
 */
-public class AttrOfOneVSM  implements Serializable
+public class AttrOfOneVSM
 {
-	private static final long serialVersionUID = 1L;
+
 		///基本属性
-	/**
+	/** 
 	 工作模式
 	*/
 	public Dot2DotModel dot2DotModel = Dot2DotModel.Default;
-	/**
+	/** 
 	 树
 	*/
 	public EntitiesTree EnsTree = null;
-	/**
+	/** 
 	 默认的分组key.
 	*/
 	public String DefaultGroupAttrKey = null;
-	/**
+	/** 
 	 树的根节点
 	*/
 	public String RootNo = null;
-	/**
+	/** 
 	 显示的扩展列
 	*/
 	public String ExtShowCols = null;
-	/**
+	/** 
 	 关联的树字段
 	*/
 	public String RefTreeAttr = null;
-	/**
+	/** 
 	 多对多的实体.
 	*/
 	private Entities _ensOfMM = null;
 	public String GroupName = "";
-	/**
+	/** 
 	 多对多的实体集合
 	*/
 	public final Entities getEnsOfMM()
@@ -49,11 +47,11 @@ public class AttrOfOneVSM  implements Serializable
 	public final void setEnsOfMM(Entities value)
 	{_ensOfMM = value;
 	}
-	/**
+	/** 
 	 多对多的实体
 	*/
 	private Entities _ensOfM = null;
-	/**
+	/** 
 	 多对多的实体集合
 	*/
 	public final Entities getEnsOfM()
@@ -63,11 +61,11 @@ public class AttrOfOneVSM  implements Serializable
 	public final void setEnsOfM(Entities value)
 	{_ensOfM = value;
 	}
-	/**
+	/** 
 	 M的实体属性在多对多的实体中
 	*/
 	private String _Desc = null;
-	/**
+	/** 
 	 的实体属性在多对多的实体中
 	*/
 	public final String getDesc()
@@ -78,11 +76,11 @@ public class AttrOfOneVSM  implements Serializable
 	{
 		_Desc = value;
 	}
-	/**
+	/** 
 	 一的实体属性在多对多的实体中.
 	*/
 	private String _AttrOfOneInMM = null;
-	/**
+	/** 
 	 一的实体属性在多对多的实体中
 	*/
 	public final String getAttrOfOneInMM()
@@ -94,11 +92,11 @@ public class AttrOfOneVSM  implements Serializable
 		_AttrOfOneInMM = value;
 	}
 
-	/**
+	/** 
 	 M的实体属性在多对多的实体中
 	*/
 	private String _AttrOfMInMM = null;
-	/**
+	/** 
 	 的实体属性在多对多的实体中
 	*/
 	public final String getAttrOfMInMM()
@@ -109,11 +107,11 @@ public class AttrOfOneVSM  implements Serializable
 	{
 		_AttrOfMInMM = value;
 	}
-	/**
+	/** 
 	 标签
 	*/
 	private String _AttrOfMText = null;
-	/**
+	/** 
 	 标签
 	*/
 	public final String getAttrOfMText()
@@ -124,11 +122,11 @@ public class AttrOfOneVSM  implements Serializable
 	{
 		_AttrOfMText = value;
 	}
-	/**
+	/** 
 	 Value
 	*/
 	private String _AttrOfMValue = null;
-	/**
+	/** 
 	 Value
 	*/
 	public final String getAttrOfMValue()
@@ -144,15 +142,15 @@ public class AttrOfOneVSM  implements Serializable
 
 
 		///构造方法
-	/**
+	/** 
 	 AttrOfOneVSM
 	*/
 	public AttrOfOneVSM()
 	{
 	}
-	/**
+	/** 
 	 AttrOfOneVSM
-
+	 
 	 param _ensOfMM
 	 param _ensOfM
 	 param AttrOfOneInMM

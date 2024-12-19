@@ -3,34 +3,31 @@ package bp.da;
 
 import bp.difference.SystemConfig;
 
-import java.io.Serializable;
-
-/**
+/** 
  DBUrl 的摘要说明。
 */
-public class DBUrl implements Serializable
+public class DBUrl
 {
-	private static final long serialVersionUID = 1L;
-	/**
+	/** 
 	 连接
 	*/
 	public DBUrl()
 	{
 	}
-	/**
+	/** 
 	 连接
-
+	 
 	 param type 连接type
 	*/
 	public DBUrl(DBUrlType type)
 	{
 		this.setDBUrlType(type);
 	}
-	/**
+	/** 
 	 创建数据库连接
-
+	 
 	 param dbSrc
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 	public DBUrl(String dbSrc) throws Exception {
 		//数据库类型.
@@ -53,11 +50,11 @@ public class DBUrl implements Serializable
 
 		/// 其他数据源.
 
-	/**
+	/** 
 	 默认值
 	*/
 	public DBUrlType _DBUrlType = DBUrlType.AppCenterDSN;
-	/**
+	/** 
 	 要连接的到的库。
 	*/
 	public final DBUrlType getDBUrlType()
@@ -77,9 +74,6 @@ public class DBUrl implements Serializable
 			case PostgreSQL:
 			case HGDB:
 			case MySQL:
-			case GBASE8CByOracle:
-			case GBASE8CByMySQL:
-			case GBASE8A:
 				return ":";
 			case Informix:
 				return "?";
@@ -88,9 +82,9 @@ public class DBUrl implements Serializable
 		}
 
 	}
-	/**
+	/** 
 	 数据库类型
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 	public final DBType getDBType()  {
 		switch (this.getDBUrlType())

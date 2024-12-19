@@ -2,114 +2,22 @@ package bp.en;
 
 import bp.da.*;
 import bp.sys.MapAttr;
-import com.fasterxml.jackson.annotation.JsonIgnore;
-
-import java.io.Serializable;
-import java.math.BigDecimal;
 
 /**
  * 属性
  */
-public class Attr  implements Serializable {
-
-    private static final long serialVersionUID = 1L;
-    //属性
+public class Attr {
     public String GroupName = "基本信息";
-    private int _IsKeyEqualField = -1;
-    ///属性
-    public String HelperUrl = null;
-    /**
-     * 属性名称
-     */
-    public String _key = null;
-    /**
-     * 属性对应的字段
-     */
-    private String _field = null;
-    private int _DefValType = 0;
-    /**
-     * 字段默认值
-     */
-    private Object _defaultVal = null;
-    /**
-     * 是不是主键。
-     */
-    private FieldType _FieldType = FieldType.Normal;
-    /**
-     * 数据类型。
-     */
-    private int _dataType = 0;
-    /**
-     * 描述。
-     */
-    private String _desc = null;
-    /**
-     * 最大长度。
-     */
-    private int _maxLength = 4000;
-    /**
-     * 最小长度。
-     */
-    private int _minLength = 0;
-    private float _UIWidth = 80;
-    private int _UIHeight = 0;
-    private boolean _UIVisible = true;
-    /**
-     * 是否单行显示
-     */
-    public boolean UIIsLine = false;
-    private boolean _UIIsReadonly = false;
-    private UIContralType _UIContralType = UIContralType.TB;
-    private String _UIBindKey = null;
-    private int _IsSupperText = 0;
-    private Entities _HisFKEns = null;
-    private String _UIRefKey = null;
-    private String _UIRefText = null;
 
-    public Attr(){
-
-    }
-
-    /**
-     * 构造函数
-     * <p>
-     * param key
-     * param field
-     * param defaultVal
-     * param dataType
-     * param isPK
-     * param desc
-     */
-    public Attr(String key, String field, Object defaultVal, int dataType, boolean isPK, String desc, int minLength, int maxlength) {
-        this._key = key;
-        this._field = field;
-        this._desc = desc;
-        if (isPK) {
-            this.setMyFieldType(FieldType.PK);
-        }
-        this._dataType = dataType;
-        this._defaultVal = defaultVal;
-        this._minLength = minLength;
-        this._maxLength = maxlength;
-    }
-
-    public Attr(String key, String field, Object defaultVal, int dataType, boolean isPK, String desc) {
-        this._key = key;
-        this._field = field;
-        this._desc = desc;
-        if (isPK) {
-            this.setMyFieldType(FieldType.PK);
-        }
-        this._dataType = dataType;
-        this._defaultVal = defaultVal;
-    }
     public final MapAttr getToMapAttr() throws Exception {
 
         MapAttr attr = new MapAttr();
+
         attr.setKeyOfEn(this.getKey());
         attr.setName(this.getDesc());
         attr.setDefVal(this.getDefaultVal().toString());
         attr.setKeyOfEn(this.getField());
+
         attr.setMaxLen(this.getMaxLength());
         attr.setMinLen(this.getMinLength());
         attr.setUIBindKey(this.getUIBindKey());
@@ -197,6 +105,12 @@ public class Attr  implements Serializable {
     /**
      * 是不是能使用默认值。
      */
+    public final boolean getIsCanUseDefaultValues() {
+        if (this.getMyDataType() == DataType.AppString && this.getUIIsReadonly() == false) {
+            return true;
+        }
+        return false;
+    }
 
     public final boolean getItIsNum() {
         if (getMyDataType() == DataType.AppBoolean || getMyDataType() == DataType.AppDouble || getMyDataType() == DataType.AppFloat || getMyDataType() == DataType.AppInt || getMyDataType() == DataType.AppMoney) {
@@ -232,7 +146,7 @@ public class Attr  implements Serializable {
         }
     }
 
-
+    private int _IsKeyEqualField = -1;
 
     public final boolean getItIsKeyEqualField() {
         if (_IsKeyEqualField == -1) {
@@ -252,7 +166,7 @@ public class Attr  implements Serializable {
     /**
      * 输入描述
      */
-    /*public final String getEnterDesc() {
+    public final String getEnterDesc() {
         if (this.getUIContralType() == UIContralType.TB) {
             if (this.getUIIsReadonly() || this.getUIVisible() == false) {
                 return "此字段只读";
@@ -283,10 +197,56 @@ public class Attr  implements Serializable {
         }
 
         return "";
-    }*/
+    }
 
+
+    ///构造函数
+    public Attr() {
+    }
+
+    /**
+     * 构造函数
+     * <p>
+     * param key
+     * param field
+     * param defaultVal
+     * param dataType
+     * param isPK
+     * param desc
+     */
+    public Attr(String key, String field, Object defaultVal, int dataType, boolean isPK, String desc, int minLength, int maxlength) {
+        this._key = key;
+        this._field = field;
+        this._desc = desc;
+        if (isPK) {
+            this.setMyFieldType(FieldType.PK);
+        }
+        this._dataType = dataType;
+        this._defaultVal = defaultVal;
+        this._minLength = minLength;
+        this._maxLength = maxlength;
+    }
+
+    public Attr(String key, String field, Object defaultVal, int dataType, boolean isPK, String desc) {
+        this._key = key;
+        this._field = field;
+        this._desc = desc;
+        if (isPK) {
+            this.setMyFieldType(FieldType.PK);
+        }
+        this._dataType = dataType;
+        this._defaultVal = defaultVal;
+    }
 
     ///
+
+
+    ///属性
+    public String HelperUrl = null;
+    /**
+     * 属性名称
+     */
+    public String _key = null;
 
     /**
      * 属性名称
@@ -301,7 +261,10 @@ public class Attr  implements Serializable {
         }
     }
 
-
+    /**
+     * 属性对应的字段
+     */
+    private String _field = null;
 
     /**
      * 属性对应的字段
@@ -318,7 +281,7 @@ public class Attr  implements Serializable {
         }
     }
 
-
+    private int _DefValType = 0;
 
     public final int getDefValType() {
         return this._DefValType;
@@ -330,7 +293,10 @@ public class Attr  implements Serializable {
         }
     }
 
-
+    /**
+     * 字段默认值
+     */
+    private Object _defaultVal = null;
 
     public final String getDefaultValOfReal() {
         if (_defaultVal == null) {
@@ -349,42 +315,38 @@ public class Attr  implements Serializable {
     public final Object getDefaultVal() {
         switch (this.getMyDataType()) {
             case DataType.AppString:
-            case DataType.AppDate:
-            case DataType.AppDateTime:
                 if (this._defaultVal == null) {
                     return "";
                 }
                 break;
             case DataType.AppInt:
                 if (this._defaultVal == null) {
-                    if(this.getMyFieldType() == FieldType.Enum || this.getMyFieldType() == FieldType.PKEnum)
-                        return 0;
-                    return null;
+                    return 0;
                 }
                 try {
                     return Integer.parseInt(this._defaultVal.toString());
                 } catch (java.lang.Exception e) {
-                    return null;
+                    return 0;
                     //throw new Exception("@设置["+this.Key+"]默认值出现错误，["+_defaultVal.ToString()+"]不能向 int 转换。");
                 }
             case DataType.AppMoney:
                 if (this._defaultVal == null) {
-                    return null;
+                    return 0;
                 }
                 try {
-                    return new BigDecimal(this._defaultVal.toString());
+                    return Float.parseFloat(this._defaultVal.toString());
                 } catch (java.lang.Exception e2) {
-                    return null;
+                    return 0;
                     //	throw new Exception("@设置["+this.Key+"]默认值出现错误，["+_defaultVal.ToString()+"]不能向 AppMoney 转换。");
                 }
             case DataType.AppFloat:
                 if (this._defaultVal == null) {
-                    return null;
+                    return 0;
                 }
                 try {
                     return Float.parseFloat(this._defaultVal.toString());
                 } catch (java.lang.Exception e3) {
-                    return null;
+                    return 0;
                     //	throw new Exception("@设置["+this.Key+"]默认值出现错误，["+_defaultVal.ToString()+"]不能向 float 转换。");
                 }
 
@@ -399,20 +361,29 @@ public class Attr  implements Serializable {
                         return 0;
                     }
                 } catch (java.lang.Exception e4) {
-                    //throw new RuntimeException("@设置[" + this.getKey() + "]默认值出现错误，[" + this._defaultVal.toString() + "]不能向 bool 转换，请设置0/1。");
-                    return 0;
+                    throw new RuntimeException("@设置[" + this.getKey() + "]默认值出现错误，[" + this._defaultVal.toString() + "]不能向 bool 转换，请设置0/1。");
                 }
 
             case 5:
                 if (this._defaultVal == null) {
-                    return null;
+                    return 0;
                 }
                 try {
                     return Double.parseDouble(this._defaultVal.toString());
                 } catch (java.lang.Exception e5) {
-                    //throw new RuntimeException("@设置[" + this.getKey() + "]默认值出现错误，[" + _defaultVal.toString() + "]不能向 double 转换。");
-                    return null;
+                    throw new RuntimeException("@设置[" + this.getKey() + "]默认值出现错误，[" + _defaultVal.toString() + "]不能向 double 转换。");
                 }
+
+            case DataType.AppDate:
+                if (this._defaultVal == null) {
+                    return "";
+                }
+                break;
+            case DataType.AppDateTime:
+                if (this._defaultVal == null) {
+                    return "";
+                }
+                break;
             default:
                 throw new RuntimeException("@bulider insert sql error: 没有这个数据类型，字段名称:" + this.getDesc() + " 英文:" + this.getKey());
         }
@@ -423,19 +394,10 @@ public class Attr  implements Serializable {
         this._defaultVal = value;
     }
 
-    public final int getDefaultDecimalLen(){
-        Object defval = this.getDefaultVal();
-        if(defval == null)
-            return 2;
-        String defValS = defval.toString();
-        if(DataType.IsNullOrEmpty(defValS))
-            return 2;
-        if(defValS.contains(".") == false)
-            return 2;
-        return defValS.split("[.]")[1].length();
-    }
-
-
+    /**
+     * 数据类型。
+     */
+    private int _dataType = 0;
 
     /**
      * 数据类型。
@@ -452,7 +414,10 @@ public class Attr  implements Serializable {
         return DataType.GetDataTypeDese(this.getMyDataType());
     }
 
-
+    /**
+     * 是不是主键。
+     */
+    private FieldType _FieldType = FieldType.Normal;
 
     /**
      * 是不是主键
@@ -467,6 +432,10 @@ public class Attr  implements Serializable {
         this._FieldType = value;
     }
 
+    /**
+     * 描述。
+     */
+    private String _desc = null;
 
     public final String getDesc() {
         return this._desc;
@@ -498,7 +467,10 @@ public class Attr  implements Serializable {
         return "<a href=\"" + this.HelperUrl + "\" ><img src='../../Img/Help.png' height='20px' border=0/></a>";
     }
 
-
+    /**
+     * 最大长度。
+     */
+    private int _maxLength = 4000;
 
     /**
      * 最大长度。
@@ -531,7 +503,10 @@ public class Attr  implements Serializable {
         this._maxLength = value;
     }
 
-
+    /**
+     * 最小长度。
+     */
+    private int _minLength = 0;
 
     /**
      * 最小长度。
@@ -563,7 +538,7 @@ public class Attr  implements Serializable {
         return (int) this.getUIWidth();
     }
 
-
+    private float _UIWidth = 80;
 
     /**
      * 宽度
@@ -580,7 +555,7 @@ public class Attr  implements Serializable {
         this._UIWidth = value;
     }
 
-
+    private int _UIHeight = 0;
 
     /**
      * 高度
@@ -593,7 +568,7 @@ public class Attr  implements Serializable {
         this._UIHeight = value;
     }
 
-
+    private boolean _UIVisible = true;
 
     /**
      * 是不是可见
@@ -608,6 +583,12 @@ public class Attr  implements Serializable {
 
 
     /**
+     * 是否单行显示
+     */
+    public boolean UIIsLine = false;
+    private boolean _UIIsReadonly = false;
+
+    /**
      * 是不是只读
      */
     public final boolean getUIIsReadonly() {
@@ -618,7 +599,7 @@ public class Attr  implements Serializable {
         this._UIIsReadonly = value;
     }
 
-
+    private UIContralType _UIContralType = UIContralType.TB;
 
     /**
      * 控件类型。
@@ -631,7 +612,7 @@ public class Attr  implements Serializable {
         this._UIContralType = value;
     }
 
-
+    private String _UIBindKey = null;
 
     /**
      * 要Bind 的Key.
@@ -645,12 +626,19 @@ public class Attr  implements Serializable {
     public final void setUIBindKey(String value) {
         this._UIBindKey = value;
     }
+
+    private int _IsSupperText = 0;
+
     public final int getItIsSupperText() {
         return this._IsSupperText;
     }
+
     public final void setItIsSupperText(int value) {
         this._IsSupperText = value;
     }
+
+    private String _UIBindKeyOfEn = null;
+
     public final boolean getUIIsDoc() {
         if (this.getUIHeight() != 0 && this.getUIContralType() == UIContralType.TB) {
             return true;
@@ -659,6 +647,7 @@ public class Attr  implements Serializable {
         }
     }
 
+    //private Entity hisFKEn;
     public final Entity getHisFKEn() throws Exception {
         Entities hisFKEns = this.getHisFKEns();
         if (hisFKEns != null) {
@@ -666,6 +655,11 @@ public class Attr  implements Serializable {
         }
         return null;
     }
+
+    /*public final void setHisFKEn(Entity en){
+        this.hisFKEn = en;
+    }*/
+    private Entities _HisFKEns = null;
 
     /**
      * 它关联的ens.这个只有在,这个属性是fk, 时有效。
@@ -719,7 +713,7 @@ public class Attr  implements Serializable {
         _HisFKEns = value;
     }
 
-
+    private String _UIRefKey = null;
 
     /**
      * 要Bind 的Key. 在TB 里面就是 DataHelpKey
@@ -733,7 +727,7 @@ public class Attr  implements Serializable {
         this._UIRefKey = value;
     }
 
-
+    private String _UIRefText = null;
 
     /**
      * 关联的实体valkey

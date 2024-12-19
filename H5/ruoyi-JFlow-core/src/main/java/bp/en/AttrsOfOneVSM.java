@@ -1,12 +1,11 @@
 package bp.en;
 
-import java.io.Serializable;
 import java.util.ArrayList;
 
-/**
+/** 
  AttrsOfOneVSM 集合
 */
-public class AttrsOfOneVSM extends ArrayList<AttrOfOneVSM> implements Serializable
+public class AttrsOfOneVSM extends ArrayList<AttrOfOneVSM>
 {
 	private static final long serialVersionUID = 1L;
 	public String GroupName = "";
@@ -15,9 +14,9 @@ public class AttrsOfOneVSM extends ArrayList<AttrOfOneVSM> implements Serializab
 	{
 	}
 
-	/**
+	/** 
 	 增加一个SearchKey .
-
+	 
 	 param attr SearchKey
 	*/
 	public final void Add(AttrOfOneVSM attr)  {
@@ -29,9 +28,9 @@ public class AttrsOfOneVSM extends ArrayList<AttrOfOneVSM> implements Serializab
 		this.add(attr);
 	}
 
-	/**
+	/** 
 	 是不是存在集合里面
-
+	 
 	 param en 要检查的EnDtl
 	 @return true/false
 	*/
@@ -46,9 +45,9 @@ public class AttrsOfOneVSM extends ArrayList<AttrOfOneVSM> implements Serializab
 		return false;
 	}
 
-	/**
+	/** 
 	 增加一个属性
-
+	 
 	 param _ensOfMM 多对多的实体
 	 param _ensOfM 多实体
 	 param AttrOfOneInMM 点实体,在MM中的属性
@@ -56,7 +55,7 @@ public class AttrsOfOneVSM extends ArrayList<AttrOfOneVSM> implements Serializab
 	 param AttrOfMText
 	 param AttrOfMValue
 	 param desc 描述
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 
 	public final void Add(Entities _ensOfMM, Entities _ensOfM, String AttrOfOneInMM, String AttrOfMInMM, String AttrOfMText, String AttrOfMValue, String desc, Dot2DotModel model, EntitiesTree ensTree)
@@ -88,9 +87,9 @@ public class AttrsOfOneVSM extends ArrayList<AttrOfOneVSM> implements Serializab
 
 		this.Add(en);
 	}
-	/**
+	/** 
 	 绑定树模式
-
+	 
 	 param _ensOfMM 比如 bp.wf.NodeDepts
 	 param _ensOfM 比如: bp.port.Depts
 	 param rootNo 跟节点
@@ -100,7 +99,7 @@ public class AttrsOfOneVSM extends ArrayList<AttrOfOneVSM> implements Serializab
 	 param AttrOfMText 一般是Name
 	 param AttrOfMValue 一般是No
 	 param rootNo 根目录节点
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 
 	public final void AddBranches(Entities _ensOfMM, Entities _ensOfM, String AttrOfOneInMM, String AttrOfMInMM, String desc, String AttrOfMText, String AttrOfMValue, String rootNo)
@@ -136,9 +135,9 @@ public class AttrsOfOneVSM extends ArrayList<AttrOfOneVSM> implements Serializab
 		en.ExtShowCols = expShowCols; //显示的列.
 		this.Add(en);
 	}
-	/**
+	/** 
 	 增加树杆叶子类型
-
+	 
 	 param _ensOfMM
 	 param _ensOfM
 	 param AttrOfOneInMM
@@ -192,9 +191,9 @@ public class AttrsOfOneVSM extends ArrayList<AttrOfOneVSM> implements Serializab
 
 		this.Add(en);
 	}
-	/**
+	/** 
 	 增加分组列表模式
-
+	 
 	 param _ensOfMM
 	 param _ensOfM
 	 param AttrOfOneInMM
@@ -202,7 +201,7 @@ public class AttrsOfOneVSM extends ArrayList<AttrOfOneVSM> implements Serializab
 	 param desc
 	 param defaultGroupKey
 	 param AttrOfMText
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 
 	public final void AddGroupListModel(Entities _ensOfMM, Entities _ensOfM, String AttrOfOneInMM, String AttrOfMInMM, String desc, String defaultGroupKey, String AttrOfMText) throws Exception
@@ -235,9 +234,9 @@ public class AttrsOfOneVSM extends ArrayList<AttrOfOneVSM> implements Serializab
 
 		this.Add(en);
 	}
-	/**
+	/** 
 	 绑定分组列表平铺模式
-
+	 
 	 param _ensOfMM
 	 param _ensOfM
 	 param AttrOfOneInMM
@@ -245,7 +244,7 @@ public class AttrsOfOneVSM extends ArrayList<AttrOfOneVSM> implements Serializab
 	 param desc 标签或者描述
 	 param AttrOfMText 显示的标签,一般为 Name
 	 param defaultGroupKey 默认的分组外键或者枚举,如果为空就不分组.
-	 * @throws Exception
+	 * @throws Exception 
 	*/
 
 	public final void AddGroupPanelModel(Entities _ensOfMM, Entities _ensOfM, String AttrOfOneInMM, String AttrOfMInMM, String desc, String defaultGroupKey, String AttrOfMText) throws Exception

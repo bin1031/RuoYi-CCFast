@@ -6,7 +6,6 @@ import bp.cloud.EmpAttr;
 import bp.da.*;
 import bp.difference.*;
 import bp.sys.*;
-import bp.tools.BCryptUtils;
 import bp.web.*;
 import bp.port.*;
 import bp.en.*; import bp.en.Map;
@@ -66,11 +65,11 @@ public class Portal_SaaSOption extends bp.difference.handler.DirectoryPageBase
 		ep.setNo(tel);
 		if (ep.getIsExits() == true)
 		{
-			return "err@该手机号已经注册请登录，或者使用其他手机号注册.";
+			return "err@该手机号已经注册请登陆，或者使用其他手机号注册.";
 		}
 		if (ep.IsExit("UserID", tel) == true)
 		{
-			return "err@该手机号已经注册请登录，或者使用其他手机号注册.";
+			return "err@该手机号已经注册请登陆，或者使用其他手机号注册.";
 		}
 
 		String adminer = this.GetRequestVal("TB_AdminerName"); //管理员名称中文.
@@ -130,12 +129,10 @@ public class Portal_SaaSOption extends bp.difference.handler.DirectoryPageBase
 
 			// 密码加密。
 			String pass = this.GetRequestVal("TB_PassWord2");
-			//MD5
-			if (SystemConfig.getIsPasswordEncryptionType().equals("1")){
+			if (SystemConfig.getIsEnablePasswordEncryption() == true)
+			{
 				pass = bp.tools.MD5Utill.MD5Encode(pass, "UTF8");
-			}if (SystemConfig.getIsPasswordEncryptionType().equals("2")){ //BCrypt加密类型
-		 	    pass =  BCryptUtils.hashpw(pass);
-		    }
+			}
 			DBAccess.RunSQL("UPDATE Port_Emp SET Pass='" + pass + "' WHERE No='" + ep.getNo() + "'");
 
 			//初始化数据.

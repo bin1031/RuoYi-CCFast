@@ -298,15 +298,10 @@ public class Paras extends ArrayList<Para>
 				if (mysql.contains(SystemConfig.getAppCenterDBVarStr()
 						+ p.ParaName + ","))
 				{
-					Object val = p.val;
-					if (val == null)
-						val = "NULL";
 					mysql = mysql.replace(SystemConfig.getAppCenterDBVarStr()
-							+ p.ParaName + ",", "'" +  val + "',");
+							+ p.ParaName + ",", "'" + p.val.toString() + "',");
 				} else
 				{
-					if(p.val == null)
-						p.val = "";
 					mysql = mysql.replace(SystemConfig.getAppCenterDBVarStr()
 							+ p.ParaName, "'" + p.val.toString() + "',");
 				}

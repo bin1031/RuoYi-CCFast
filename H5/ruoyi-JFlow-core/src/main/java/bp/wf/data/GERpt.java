@@ -182,7 +182,7 @@ public class GERpt extends bp.en.EntityOID
 
 			// 设置 WFSta 的值.
 		switch (value)
-	{case CompleteEnd:
+	{case Complete:
 				SetValByKey(GenerWorkFlowAttr.WFSta, WFSta.Complete.getValue());
 				break;
 			case Delete:
@@ -311,7 +311,7 @@ public class GERpt extends bp.en.EntityOID
 		return "OID";
 	}
 	@Override
-	public String getPKField()
+	public String getPK_Field()
 	{
 		return "OID";
 	}

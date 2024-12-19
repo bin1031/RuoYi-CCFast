@@ -32,6 +32,9 @@ public class GEEntitys extends EntitiesOID
 	@Override
 	public Entity getNewEntity()
 	{
+		//if (this.FrmID == null)
+		//    throw new Exception("@没有能 FK_MapData 给值。");
+
 		if (this.FrmID == null)
 		{
 			return new GEEntity();
