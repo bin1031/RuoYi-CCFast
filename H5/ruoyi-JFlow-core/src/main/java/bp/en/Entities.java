@@ -2,8 +2,6 @@ package bp.en;
 
 import bp.da.*;
 import bp.difference.SystemConfig;
-import io.netty.util.internal.StringUtil;
-import org.apache.commons.lang3.StringUtils;
 
 import java.io.*;
 import java.util.ArrayList;
@@ -86,12 +84,7 @@ public abstract class Entities extends ArrayList<Entity> implements Serializable
         return qo.DoQuery();
     }
 
-
-    ///
-
-
     ///扩展属性
-
     /**
      * 是不是分级的字典。
      */
@@ -230,7 +223,7 @@ public abstract class Entities extends ArrayList<Entity> implements Serializable
      * @return
      * @throws Exception
      */
-    public abstract Entity getNewEntity();
+    public abstract Entity getNewEntity() ;
 
     /**
      * 将对象添加到集合尾处，如果对象已经存在，则不添加
@@ -492,6 +485,20 @@ public abstract class Entities extends ArrayList<Entity> implements Serializable
         return ens;
     }
 
+    public Entities GetEntitiesByKey(String attr, Object val, String attr2, Object val2) throws Exception {
+        Entities ens = this.getNewEntity().GetNewEntities();
+        ens.clear();
+        for(Entity en : convertEntities(this))
+        {
+            if (en.GetValStrByKey(attr).equals(val.toString())
+                    && en.GetValStrByKey(attr2).equals(val2.toString()))
+                ens.AddEntity(en);
+        }
+        if (ens.size() == 0)
+            return null;
+        return ens;
+    }
+
     /**
      * 求和
      * <p>
@@ -717,7 +724,12 @@ public abstract class Entities extends ArrayList<Entity> implements Serializable
                 ps.Add("p", val);
             }
         } else {
-            ps.Add("p", val);
+            Attr attr = en.getEnMap().GetAttrByKey(key);
+            if (attr.getMyDataType() == DataType.AppInt) {
+                ps.Add("p", Integer.parseInt(val.toString()));
+            } else {
+                ps.Add("p", val);
+            }
         }
         //  ps.Add("p", val);
         return en.RunSQL(ps);
@@ -1042,13 +1054,10 @@ public abstract class Entities extends ArrayList<Entity> implements Serializable
         } else {
             qo.AddWhere(key, " IN ", vals);
         }
-        if(!StringUtil.isNullOrEmpty(orderByKey)){
+        if (DataType.IsNullOrEmpty(orderByKey) == false) {
             qo.addOrderBy(orderByKey);
         }
-
         return qo.DoQuery();
-
-
     }
 
     /**
@@ -1266,7 +1275,7 @@ public abstract class Entities extends ArrayList<Entity> implements Serializable
      */
     public int RetrieveAll(String orderBy) throws Exception {
         QueryObject qo = new QueryObject(this);
-        if (!StringUtils.isBlank(orderBy)) {
+        if (DataType.IsNullOrEmpty(orderBy) == false) {
             qo.addOrderBy(orderBy);
         }
         return qo.DoQuery();
@@ -1871,7 +1880,7 @@ public abstract class Entities extends ArrayList<Entity> implements Serializable
     /**
      * 短类名
      */
-    public String getClassIDOfShort() {
+    public String GetClassIDOfShort() {
         String clsID = this.getClassID();
         return clsID.substring(clsID.lastIndexOf('.') + 1);
     }

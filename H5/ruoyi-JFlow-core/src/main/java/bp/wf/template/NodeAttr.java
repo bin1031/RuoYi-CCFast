@@ -100,6 +100,7 @@ public class NodeAttr
 	public static final String IsOpenOver = "IsOpenOver";
 	public static final String FormType = "FormType";
 	public static final String FormUrl = "FormUrl";
+	public static final String FormUrlMobile = "FormUrlMobile";
 	/** 
 	 发送之前的信息提示
 	*/
@@ -171,7 +172,8 @@ public class NodeAttr
 	 节点工作类型
 	*/
 	public static final String NodeWorkType = "NodeWorkType";
-	/** 
+	public static final String SubThreadType = "SubThreadType";
+	/**
 	 节点的描述
 	*/
 	public static final String Name = "Name";
@@ -288,7 +290,8 @@ public class NodeAttr
 	 节点表单ID
 	*/
 	public static final String NodeFrmID = "NodeFrmID";
-	/** 
+	public static final String NodeFrmIDT = "NodeFrmIDT";
+	/**
 	 跳转规则
 	*/
 	public static final String JumpWay = "JumpWay";
@@ -356,10 +359,19 @@ public class NodeAttr
 	 自动跳转规则-3
 	*/
 	public static final String AutoJumpRole2 = "AutoJumpRole2";
+
+	/**
+	 自动跳转规则-未来节点处理人以出现
+	 */
+	public static final String AutoJumpRole3 = "AutoJumpRole3";
 	/** 
 	 自动跳转规则-3 按照SQL
 	*/
 	public static final String AutoJumpExp = "AutoJumpExp";
+	/**
+	 SelfFormEnRoot
+	 */
+	public static final String SelfFormEnRoot = "SelfFormEnRoot";
 	/** 
 	 跳转事件
 	*/
@@ -468,8 +480,15 @@ public class NodeAttr
 	public static final String UIWidth = "UIWidth";
 	public static final String UIHeight = "UIHeight";
 	public static final String UIAngle = "UIAngle";
+	public static final String CutEnderEmp = "CutEnderEmp";
+	public static final String ARDeptModel="ARDeptModel";
+	public static final String ARStaModel="ARStaModel";
+	public static final String ShenFenModel="ShenFenModel";
 	///#endregion 对应关系
 
-
+	/**
+	 是否等待嵌入式表单消息
+	 */
+	public static final String WaitIframeMsg = "WaitIframeMsg";
 
 }

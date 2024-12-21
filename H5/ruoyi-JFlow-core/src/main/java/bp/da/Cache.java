@@ -1,6 +1,7 @@
 package bp.da;
 
 import java.io.File;
+import java.io.Serializable;
 import java.util.Hashtable;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -8,51 +9,62 @@ import bp.difference.ContextHolderUtils;
 import bp.difference.SystemConfig;
 import bp.en.*;
 import bp.tools.ConvertTools;
+import org.redisson.api.RedissonClient;
+import org.redisson.api.RMapCache;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Cache 的摘要说明。
  */
-public class Cache {
+public class Cache  implements Serializable {
 
-    public static final Hashtable<String, Object> CS_Cache = new Hashtable<>();
+    private static final long serialVersionUID = 1L;
+    private static final Logger Log = LoggerFactory.getLogger(Cache.class);
 
     public Cache() {
     }
-
+    private static   RedissonClient redisson = ContextHolderUtils.getRedisson();
+    //定义redis存储的key值
     private static String bsCacheKey = SystemConfig.getRedisCacheKey("BSCache");
-    private static Hashtable<String, Object> _BS_Cache = new Hashtable<>();
-
-    public static Hashtable<String, Object> getBS_Cache() {
-        if (SystemConfig.getRedisIsEnable())
-            _BS_Cache = ContextHolderUtils.getRedisUtils().hget(false, bsCacheKey);
-        if (_BS_Cache == null) {
-            _BS_Cache = new Hashtable();
-        }
-        return _BS_Cache;
-    }
-
     // Bill_Cache 单据模板Cache.
     private static String billCacheKey = SystemConfig.getRedisCacheKey("BillCache");
+    private static String sqlCacheKey = SystemConfig.getRedisCacheKey("SQLCache");
+    private static String ensDataCacheKey = SystemConfig.getRedisCacheKey("EnsDataCache");
+    private static String ensCacheExtKey = SystemConfig.getRedisCacheKey("EnsDataCacheExt");
+    private static String mapCacheKey = SystemConfig.getRedisCacheKey("MapCache");
+    private static final String tsMapCacheKey = SystemConfig.getRedisCacheKey("MapCacheTS");
+
+
+    //定义redis
+    private static RMapCache<Object,Object> _BS_Cache_Redis;
+    private static RMapCache<Object,Object> _Bill_Cache_Redis;
+    private static RMapCache<Object,Object> _SQL_Cache_Redis;
+    private static RMapCache<Object,Object> _EnsData_Cache_Redis;
+    private static RMapCache<Object,Object> _EnsData_Cache_Ext_Redis;
+    private static RMapCache<Object,Object> _Map_Cache_Redis;
+    private static RMapCache _Map_CacheTS_Redis;
+
+
+    //不启用redis的存储
+    private static Hashtable<String, Object> _BS_Cache = new Hashtable<>();
     private static Hashtable<String, Object> _Bill_Cache = new Hashtable<>();
+    private static Hashtable<String, Object> _SQL_Cache = new Hashtable<>();
+    private static Hashtable<String, Object> _EnsData_Cache = new Hashtable<>();
+    private static Hashtable<String, Object> _EnsData_Cache_Ext = new Hashtable<>();
+    private static Hashtable<String, Object> _Map_Cache = new Hashtable<String, Object>();
+    private static ConcurrentHashMap<String, Map> _Map_CacheTS = null;
 
-    public static Hashtable<String, Object> getBill_Cache() {
-        if (SystemConfig.getRedisIsEnable())
-            _Bill_Cache = ContextHolderUtils.getRedisUtils().hget(false, billCacheKey);
-        if (_Bill_Cache == null) {
-            _Bill_Cache = new Hashtable();
-        }
-        return _Bill_Cache;
-    }
-
-    // BS_Cache
     public static void ClearCache() {
         if (SystemConfig.getRedisIsEnable()) {
-            ContextHolderUtils.getRedisUtils().del(false, bsCacheKey);
-            ContextHolderUtils.getRedisUtils().del(false, sqlCacheKey);
-            ContextHolderUtils.getRedisUtils().del(false, ensDataCacheKey);
-            ContextHolderUtils.getRedisUtils().del(false, mapCacheKey);
-            ContextHolderUtils.getRedisUtils().del(false, ensCacheExtKey);
-            ContextHolderUtils.getRedisUtils().del(false, billCacheKey);
+            getBS_Cache_Redis().clear();
+            getBill_Cache_Redis().clear();
+            getSQL_Cache_Redis().clear();
+            getEnsData_Cache_Redis().clear();
+            getEnsData_Cache_Ext_Redis().clear();
+            getMap_Cache_Redis().clear();
+            getMapCacheRedsTS().clear();
+            return;
         }
         if (_BS_Cache != null) {
             _BS_Cache.clear();
@@ -72,55 +84,168 @@ public class Cache {
         if (_Bill_Cache != null) {
             _Bill_Cache.clear();
         }
+//        if (_Map_CacheTS != null) {
+//            _Map_CacheTS.clear();
+//        }
     }
-
     public static void ClearCache(String enName) {
+        if(SystemConfig.getRedisIsEnable()){
+            getBS_Cache_Redis().remove(enName);
+            getBill_Cache_Redis().remove(enName);
+            getSQL_Cache_Redis().remove(enName);
+            getEnsData_Cache_Redis().remove(enName);
+            getEnsData_Cache_Ext_Redis().remove(enName);
+            getMap_Cache_Redis().remove(enName);
+            getMapCacheRedsTS().remove(enName);
+            return;
+        }
         if (_BS_Cache != null) {
             if (_BS_Cache.containsKey(enName) == true)
                 _BS_Cache.remove(enName);
         }
-
         if (_SQL_Cache != null) {
             if (_SQL_Cache.containsKey(enName) == true)
                 _SQL_Cache.remove(enName);
         }
 
-
         if (_EnsData_Cache != null) {
             if (_EnsData_Cache.containsKey(enName) == true)
                 _EnsData_Cache.remove(enName);
         }
-
         if (_Map_Cache != null) {
             if (_Map_Cache.containsKey(enName) == true)
                 _Map_Cache.remove(enName);
         }
-
         if (_EnsData_Cache_Ext != null) {
             if (_EnsData_Cache_Ext.containsKey(enName) == true)
                 _EnsData_Cache_Ext.remove(enName);
         }
-
         if (_Bill_Cache != null) {
             if (_Bill_Cache.containsKey(enName) == true)
                 _Bill_Cache.remove(enName);
         }
+        if (_Map_CacheTS != null) {
+            if (_Map_CacheTS.containsKey(enName) == true)
+                _Map_CacheTS.remove(enName);
+        }
+    }
+
+    // BS_Cache
+    public static Hashtable<String, Object> getBS_Cache() {
+        if (_BS_Cache == null) {
+            _BS_Cache = new Hashtable();
+        }
+        return _BS_Cache;
+    }
+    public static RMapCache<Object,Object> getBS_Cache_Redis(){
+        if (_BS_Cache_Redis == null) {
+            _BS_Cache_Redis = redisson.getMapCache(bsCacheKey);
+        }
+        return _BS_Cache_Redis;
+    }
+
+    //单据的存储
+    public static Hashtable<String, Object> getBill_Cache() {
+        if (_Bill_Cache == null) {
+            _Bill_Cache = new Hashtable();
+        }
+        return _Bill_Cache;
+    }
+    public static RMapCache<Object,Object> getBill_Cache_Redis() {
+        if (_Bill_Cache_Redis == null) {
+            _Bill_Cache_Redis = redisson.getMapCache(billCacheKey);
+        }
+        return _Bill_Cache_Redis;
+    }
+    public static Object GetBillCache(String clName){
+        if(SystemConfig.getRedisIsEnable())
+            return getBill_Cache_Redis().get(clName);
+        else
+            return getBill_Cache().get(clName);
+    }
+    public static void setBill_Cache(String clName, Object paras ) {
+        if (clName == null)
+            return;
+        if (paras == null) {
+            if(SystemConfig.getRedisIsEnable())
+                getBill_Cache_Redis().remove(clName);
+            else
+                getBill_Cache().remove(clName);
+            return;
+        }
+        if(SystemConfig.getRedisIsEnable())
+            getBill_Cache_Redis().put(clName, paras);
+        else
+            getBill_Cache().put(clName, paras);
     }
 
     // SQL Cache
-    private static String sqlCacheKey = SystemConfig.getRedisCacheKey("SQLCache");
-    private static Hashtable<String, Object> _SQL_Cache = new Hashtable<>();
-
     public static Hashtable<String, Object> getSQL_Cache() {
-        if (SystemConfig.getRedisIsEnable())
-            _SQL_Cache = ContextHolderUtils.getRedisUtils().hget(false, sqlCacheKey);
+
         if (_SQL_Cache == null) {
             _SQL_Cache = new Hashtable<String, Object>();
         }
         return _SQL_Cache;
     }
+    public static RMapCache getSQL_Cache_Redis() {
+        if (_SQL_Cache_Redis == null) {
+            _SQL_Cache_Redis = redisson.getMapCache(sqlCacheKey);
+        }
+        return _SQL_Cache_Redis;
+    }
+    public static Hashtable<String, Object> getEnsData_Cache() {
+        if (_EnsData_Cache == null) {
+            _EnsData_Cache = new Hashtable<String, Object>();
+        }
+        return _EnsData_Cache;
+    }
+    public static RMapCache getEnsData_Cache_Redis() {
+        if (_EnsData_Cache_Redis == null) {
+            _EnsData_Cache_Redis = redisson.getMapCache(ensDataCacheKey);
+        }
+        return _EnsData_Cache_Redis;
+    }
 
+    public static Hashtable<String, Object> getEnsData_Cache_Ext() {
+        if (_EnsData_Cache_Ext == null) {
+            _EnsData_Cache_Ext = new Hashtable<String, Object>();
+        }
+        return _EnsData_Cache_Ext;
+    }
+    public static RMapCache getEnsData_Cache_Ext_Redis() {
+        if (_EnsData_Cache_Ext_Redis == null) {
+            _EnsData_Cache_Ext_Redis = redisson.getMapCache(ensCacheExtKey);
+        }
+        return _EnsData_Cache_Ext_Redis;
+    }
+    public static Hashtable<String, Object> getMap_Cache() {
+        if (_Map_Cache == null) {
+            _Map_Cache = new Hashtable<String, Object>();
+        }
+        return _Map_Cache;
+    }
+    public static RMapCache getMap_Cache_Redis() {
+        if (_Map_Cache_Redis == null) {
+            _Map_Cache_Redis = redisson.getMapCache(mapCacheKey);
+        }
+        return _Map_Cache_Redis;
+    }
+    public static ConcurrentHashMap<String, Map> getMapCacheTS() {
+        if (_Map_CacheTS == null)
+            _Map_CacheTS = new ConcurrentHashMap<>();
+        return _Map_CacheTS;
+    }
+
+    public static RMapCache getMapCacheRedsTS() {
+        if (SystemConfig.getRedisIsEnable())
+            _Map_CacheTS_Redis =redisson.getMapCache(tsMapCacheKey);
+        return _Map_CacheTS_Redis;
+    }
     public static SQLCache GetSQL(String clName) {
+        if(SystemConfig.getRedisIsEnable()){
+            SQLCache tempVar = (SQLCache)getSQL_Cache_Redis().get(clName);
+            return (SQLCache) ((tempVar instanceof SQLCache) ? tempVar : null);
+        }
         SQLCache tempVar = (SQLCache) getSQL_Cache().get(clName);
         return (SQLCache) ((tempVar instanceof SQLCache) ? tempVar : null);
     }
@@ -129,32 +254,10 @@ public class Cache {
         if (clName == null || csh == null) {
             throw new RuntimeException("clName.  csh 参数有一个为空。");
         }
-        getSQL_Cache().put(clName, csh);
-        if (SystemConfig.getRedisIsEnable())
-            ContextHolderUtils.getRedisUtils().hset(false, sqlCacheKey, clName, csh);
-    }
-
-    public static void ClearSQL(String clName) {
-        if (clName == null) {
-            throw new RuntimeException("clName参数有一个为空。");
-        }
-        getSQL_Cache().remove(clName);
-        if (SystemConfig.getRedisIsEnable())
-            ContextHolderUtils.getRedisUtils().hdel(false, sqlCacheKey, clName);
-    }
-
-
-    // EnsData Cache
-    private static String ensDataCacheKey = SystemConfig.getRedisCacheKey("EnsDataCache");
-    private static Hashtable<String, Object> _EnsData_Cache = new Hashtable<>();
-
-    public static Hashtable<String, Object> getEnsData_Cache() {
-        if (SystemConfig.getRedisIsEnable())
-            _EnsData_Cache = ContextHolderUtils.getRedisUtils().hget(false, ensDataCacheKey);
-        if (_EnsData_Cache == null) {
-            _EnsData_Cache = new Hashtable<String, Object>();
-        }
-        return _EnsData_Cache;
+       if(SystemConfig.getRedisIsEnable())
+            getSQL_Cache_Redis().put(clName, csh);
+        else
+            getSQL_Cache().put(clName, csh);
     }
 
     public static Entities GetEnsData(String clName) {
@@ -169,34 +272,21 @@ public class Cache {
 
     public static void EnsDataSet(String clName, Entities obj) {
         if (obj.size() == 0) {
-
-            // throw new Exception(clName +
-            // "设置个数为0 ， 请确定这个缓存实体，是否有数据？sq=select * from " +
-            // obj.getNewEntity().getEnMap().getPhysicsTable());
         }
         getEnsData_Cache().put(clName, obj);
         if (SystemConfig.getRedisIsEnable())
-            ContextHolderUtils.getRedisUtils().hset(false, ensDataCacheKey, clName, obj);
+            getEnsData_Cache_Redis().put(clName, obj);
     }
 
     public static void remove(String clName) {
         getEnsData_Cache().remove(clName);
         if (SystemConfig.getRedisIsEnable())
-            ContextHolderUtils.getRedisUtils().hdel(false, ensDataCacheKey, clName);
+            getEnsData_Cache_Redis().remove(clName);
     }
 
     // EnsData Cache 扩展 临时的Cache 文件。
-    private static String ensCacheExtKey = SystemConfig.getRedisCacheKey("EnsDataCacheExt");
-    private static Hashtable<String, Object> _EnsData_Cache_Ext = new Hashtable<>();
 
-    public static Hashtable<String, Object> getEnsData_Cache_Ext() {
-        if (SystemConfig.getRedisIsEnable())
-            _EnsData_Cache_Ext = ContextHolderUtils.getRedisUtils().hget(false, ensCacheExtKey);
-        if (_EnsData_Cache_Ext == null) {
-            _EnsData_Cache_Ext = new Hashtable<String, Object>();
-        }
-        return _EnsData_Cache_Ext;
-    }
+
 
     /**
      * 为部分数据做的缓冲处理
@@ -210,16 +300,21 @@ public class Cache {
         if (SystemConfig.isTempCacheFail()) {
             getEnsData_Cache_Ext().clear();
             if (SystemConfig.getRedisIsEnable())
-                ContextHolderUtils.getRedisUtils().del(false, ensCacheExtKey);
+                getEnsData_Cache_Redis().clear();
             return null;
         }
-
         try {
+            if (SystemConfig.getRedisIsEnable()){
+                Entities ens;
+                Entities tempVar = (Entities) getEnsData_Cache_Redis().get(clName);
+                ens = (Entities) ((tempVar instanceof Entities) ? tempVar : null);
+                return ens;
+            }
             Entities ens;
             Entities tempVar = (Entities) getEnsData_Cache_Ext().get(clName);
             ens = (Entities) ((tempVar instanceof Entities) ? tempVar : null);
             return ens;
-        } catch (java.lang.Exception e) {
+        } catch (Exception e) {
             return null;
         }
     }
@@ -234,28 +329,22 @@ public class Cache {
         if (clName == null || obj == null) {
             throw new RuntimeException("clName.  obj 参数有一个为空。");
         }
-        getEnsData_Cache_Ext().put(clName, obj);
-        if (SystemConfig.getRedisIsEnable())
-            ContextHolderUtils.getRedisUtils().hset(false, ensCacheExtKey, clName, obj);
-    }
+        if(SystemConfig.getRedisIsEnable())
+            getEnsData_Cache_Ext_Redis().put(clName, obj);
+        else
+            getEnsData_Cache_Ext().put(clName, obj);
 
-    private static String mapCacheKey = SystemConfig.getRedisCacheKey("MapCache");
-    private static Hashtable<String, Object> _Map_Cache = new Hashtable<String, Object>();
-
-    public static Hashtable<String, Object> getMap_Cache() {
-        if (SystemConfig.getRedisIsEnable())
-            _Map_Cache = ContextHolderUtils.getRedisUtils().hget(false, mapCacheKey);
-        if (_Map_Cache == null) {
-            _Map_Cache = new Hashtable<String, Object>();
-        }
-        return _Map_Cache;
     }
 
     public static Map GetMap(String clName) {
         try {
+            if(SystemConfig.getRedisIsEnable()){
+                Map tempVar = (Map) getMap_Cache_Redis().get(clName);
+                return (Map) ((tempVar instanceof Map) ? tempVar : null);
+            }
             Map tempVar = (Map) getMap_Cache().get(clName);
             return (Map) ((tempVar instanceof Map) ? tempVar : null);
-        } catch (java.lang.Exception e) {
+        } catch (Exception e) {
             return null;
         }
     }
@@ -263,32 +352,28 @@ public class Cache {
     public static void SetMap(String clName, Map map) {
         if (clName == null)
             return;
-
         if (map == null) {
-            getMap_Cache().remove(clName);
+            if(SystemConfig.getRedisIsEnable())
+                getMap_Cache_Redis().remove(clName);
+            else
+                getMap_Cache().remove(clName);
             return;
         }
-
-        getMap_Cache().put(clName, map);
-    }
-
-    private static final String tsMapCacheKey = SystemConfig.getRedisCacheKey("MapCacheTS");
-    private static ConcurrentHashMap<String, Map> _Map_CacheTS = null;
-
-    public static ConcurrentHashMap<String, Map> getMapCacheTS() {
-        if (SystemConfig.getRedisIsEnable())
-            _Map_Cache = ContextHolderUtils.getRedisUtils().hget(false, tsMapCacheKey);
-
-        if (_Map_CacheTS == null)
-            _Map_CacheTS = new ConcurrentHashMap<>();
-        return _Map_CacheTS;
+        if(SystemConfig.getRedisIsEnable())
+            getMap_Cache_Redis().put(clName, map);
+        else
+            getMap_Cache().put(clName, map);
     }
 
     public static Map GetMapTS(String clName) {
         try {
+            if(SystemConfig.getRedisIsEnable()){
+                Map tempVar = (Map) getMapCacheRedsTS().get(clName);
+                return (Map) ((tempVar instanceof Map) ? tempVar : null);
+            }
             Map tempVar = (Map) getMapCacheTS().get(clName);
             return (Map) ((tempVar instanceof Map) ? tempVar : null);
-        } catch (java.lang.Exception e) {
+        } catch (Exception e) {
             return null;
         }
     }
@@ -297,11 +382,16 @@ public class Cache {
         if (clName == null)
             return;
         if (map == null) {
-            getMapCacheTS().remove(clName);
+            if(SystemConfig.getRedisIsEnable())
+                getMapCacheRedsTS().remove(clName);
+            else
+                getMapCacheTS().remove(clName);
             return;
         }
-        getMapCacheTS().put(clName, map);
-
+        if(SystemConfig.getRedisIsEnable())
+            getMapCacheRedsTS().put(clName, map);
+        else
+            getMapCacheTS().put(clName, map);
     }
 
     /**
@@ -314,7 +404,8 @@ public class Cache {
         if (clName == null) {
             throw new RuntimeException("clName.不能为空。");
         }
-
+        if(SystemConfig.getRedisIsEnable())
+            return getMapCacheRedsTS().containsKey(clName);
         return getMapCacheTS().containsKey(clName);
     }
 
@@ -327,112 +418,28 @@ public class Cache {
         if (where == Depositary.None) {
             throw new RuntimeException("您没有把(" + key + ")放到session or application 里面不能找出他们.");
         }
-        //if (SystemConfig.isBSsystem()) {
         if (where == Depositary.Application) {
+            if(SystemConfig.getRedisIsEnable())
+                return getBS_Cache_Redis().get(key);
             return getBS_Cache().get(key);
         } else {
             return ContextHolderUtils.getSession().getAttribute(key);
         }
-		/*} else {
-			return CS_Cache.get(key);
-		}*/
-    }
 
-    public static Object GetObj(String key) {
-        //if (SystemConfig.isBSsystem()) {
-        Object obj = getBS_Cache().get(key); // Cache.GetObjFormApplication(key,
-        // null);
-        if (obj == null) {
-            obj = Cache.GetObjFormSession(key);
-        }
-        return obj;
-		/*} else {
-			return CS_Cache.get(key);
-		}*/
-    }
-
-    /**
-     * 删除 like 名称的缓存对象。
-     * <p>
-     * param likeKey
-     *
-     * @return
-     */
-    public static int DelObjFormApplication(String likeKey) {
-        int i = 0;
-        //if (SystemConfig.isBSsystem()) {
-        String willDelKeys = "";
-        for (Object key : getBS_Cache().keySet()) {
-            if (!key.toString().contains(likeKey)) {
-                continue;
-            }
-            willDelKeys += "@" + key;
-        }
-
-        String[] strs = willDelKeys.split("(@)", -1);
-        for (String s : strs) {
-            if (DataType.IsNullOrEmpty(s) == true) {
-                continue;
-            }
-            getBS_Cache().remove(s);
-            i++;
-        }
-		/*} else {
-			String willDelKeys = "";
-			for (Object key : CS_Cache.keySet()) {
-				if (!key.toString().contains(likeKey)) {
-					continue;
-				}
-				willDelKeys += "@" + key;
-			}
-
-			String[] strs = willDelKeys.split("(@)", -1);
-			for (String s : strs) {
-				if (DataType.IsNullOrEmpty(s) == true) {
-					continue;
-				}
-				CS_Cache.remove(s);
-				i++;
-			}
-		}*/
-
-        return i;
     }
 
     public static Object GetObjFormApplication(String key, Object isNullAsVal) {
-        //if (SystemConfig.isBSsystem()) {
-        Object obj = getBS_Cache().get(key); // BP.Glo.HttpContextCurrent.Cache(key);
+        Object obj;
+        if(SystemConfig.getRedisIsEnable())
+            obj = getBS_Cache_Redis().get(key);
+        else
+            obj = getBS_Cache().get(key);
         if (obj == null) {
             return isNullAsVal;
         } else {
             return obj;
         }
-		/*} else {
-			Object obj = CS_Cache.get(key);
-			if (obj == null) {
-				return isNullAsVal;
-			} else {
-				return obj;
-			}
-		}*/
     }
-
-    public static Object GetObjFormSession(String key) {
-        //if (SystemConfig.isBSsystem()) {
-        try {
-            /*
-             * warning return BP.Glo.getHttpContextCurrent().Session(key);
-             */
-            return ContextHolderUtils.getSession().getAttribute(key);
-        } catch (java.lang.Exception e) {
-            return null;
-        }
-		/*} else {
-			return CS_Cache.get(key);
-		}*/
-    }
-
-    // remove Obj
 
     /**
      * RemoveObj
@@ -444,31 +451,22 @@ public class Cache {
         if (!Cache.IsExits(key, where)) {
             return;
         }
-
-        //if (SystemConfig.isBSsystem()) {
         if (where == Depositary.Application) {
-            /*
-             * warning BP.Glo.getHttpContextCurrent().Cache.remove(key);
-             */
+
         } else {
-            /*
-             * warning BP.Glo.getHttpContextCurrent().Session.remove(key);
-             */
+
             ContextHolderUtils.getSession().removeAttribute(key);
         }
-		/*} else {
-			CS_Cache.remove(key);
-		}*/
+
     }
 
     // 放入对象
     public static void RemoveObj(String key) {
-
-        getBS_Cache().remove(key);
-        if (SystemConfig.getRedisIsEnable())
-            ContextHolderUtils.getRedisUtils().hdel(false, bsCacheKey, key);
+        if(SystemConfig.getRedisIsEnable())
+            getBS_Cache_Redis().remove(key);
+        else
+            getBS_Cache().remove(key);
     }
-
     public static void AddObj(String key, Depositary where, Object obj) {
         if (key == null) {
             throw new RuntimeException("您需要为obj=" + obj.toString() + ",设置为主键值。key");
@@ -481,26 +479,13 @@ public class Cache {
         if (where == Depositary.None) {
             throw new RuntimeException("您没有把(" + key + ")放到 session or application 里面设置他们.");
         }
-        // if (Cache.IsExits(key, where))
-        // return;
 
-        //if (SystemConfig.isBSsystem()) {
         if (where == Depositary.Application) {
-            getBS_Cache().put(key, obj);
-        } else {
-            /*
-             * warning BP.Glo.getHttpContextCurrent().Session(key) = obj;
-             */
-            //ContextHolderUtils.getSession().setAttribute(key, obj);
+            if(SystemConfig.getRedisIsEnable())
+                getBS_Cache_Redis().put(key, obj);
+            else
+                getBS_Cache().put(key, obj);
         }
-		/*} else {
-			if (CS_Cache.containsKey(key)) {
-				CS_Cache.put(key, obj);
-			} else {
-				CS_Cache.put(key, obj);
-			}
-			ContextHolderUtils.getRedisUtils().hset(false,billCacheKey,key,obj);
-		}*/
     }
 
     // 判断对象是不是存在
@@ -509,19 +494,26 @@ public class Cache {
      * 判断对象是不是存在
      */
     public static boolean IsExits(String key, Depositary where) {
-        //if (SystemConfig.isBSsystem()) {
         if (where == Depositary.Application) {
             return true;
         } else {
             return true;
         }
-		/*} else {
-			return CS_Cache.containsKey(key);
-		}*/
+
     }
 
+    /**
+     * 读取单据RTF模板文件
+     * @param cfile 模板文件全路径
+     * @param isCheckCache 是否启用缓存
+     * @return  RTF内容字符
+     * @throws Exception
+     */
     public static String GetBillStr(String cfile, boolean isCheckCache) throws Exception {
-        String val = (String) ((getBill_Cache().get(cfile) instanceof String) ? getBill_Cache().get(cfile) : null);
+        String val = "";
+         Object obj = GetBillCache(cfile);
+         if(obj == null) val = "";
+         else val = obj.toString();
         if (isCheckCache == true) {
             val = null;
         }
@@ -533,27 +525,26 @@ public class Cache {
             } else {
                 file = SystemConfig.getPathOfDataUser() + "CyclostyleFile/" + cfile;
             }
-
-
             try {
                 val = ConvertTools.StreamReaderToStringConvert(file, "us-ascii");
             } catch (Exception ex) {
                 throw new RuntimeException("@读取单据模板时出现错误。cfile=" + cfile + " @Ex=" + ex.getMessage());
             }
-            _Bill_Cache.put(cfile, val);
-            if (SystemConfig.getRedisIsEnable())
-                ContextHolderUtils.getRedisUtils().hset(false, billCacheKey, cfile, val);
+            setBill_Cache(cfile, val);
         }
         return val.substring(0);
     }
 
     public static String[] GetBillParas(String cfile, String ensStrs, Entities ens) throws Exception {
-        String[] paras = (String[]) ((getBill_Cache().get(cfile + "Para") instanceof String[])
+        Object obj = GetBillCache(cfile + "Para");
+        if(obj!=null){
+            return (String[])obj;
+        }
+      /*  String[] paras = (String[]) ((getBill_Cache().get(cfile + "Para") instanceof String[])
                 ? getBill_Cache().get(cfile + "Para") : null);
         if (paras != null) {
             return paras;
-        }
-
+        }*/
         Attrs attrs = new Attrs();
         for (Entity en : Entities.convertEntities(ens)) {
             String perKey = en.toString();
@@ -562,10 +553,6 @@ public class Cache {
             for (Attr attr : enAttrs.convertAttrs(enAttrs)) {
                 Attr attrN = new Attr();
                 attrN.setKey(perKey + "." + attr.getKey());
-
-                // attrN.Key = attrN.getKey().replace("\\f2","");
-                // attrN.Key = attrN.getKey().replace("\\f3", "");
-
                 if (attr.getItIsRefAttr()) {
                     attrN.setField(perKey + "." + attr.getKey() + "Text");
                 }
@@ -577,34 +564,37 @@ public class Cache {
             }
         }
 
-        paras = Cache.GetBillParas_Gener(cfile, attrs);
-        _Bill_Cache.put(cfile + "Para", paras);
+        String [] paras = Cache.GetBillParas_Gener(cfile, attrs);
+        setBill_Cache(cfile + "Para", paras);
         return paras;
     }
 
     public static String[] GetBillParas(String cfile, String ensStrs, Entity en) throws Exception {
-        String[] paras = (String[]) ((getBill_Cache().get(cfile + "Para") instanceof String[])
+        Object obj = GetBillCache(cfile + "Para");
+        if(obj!=null){
+            return (String[])obj;
+        }
+        /*String[] paras = (String[]) ((getBill_Cache().get(cfile + "Para") instanceof String[])
                 ? getBill_Cache().get(cfile + "Para") : null);
         if (paras != null) {
             return paras;
-        }
-
-        paras = Cache.GetBillParas_Gener(cfile, en.getEnMap().getAttrs());
-        _Bill_Cache.put(cfile + "Para", paras);
+        }*/
+        String[] paras = Cache.GetBillParas_Gener(cfile, en.getEnMap().getAttrs());
+        setBill_Cache(cfile + "Para", paras);
         return paras;
     }
-
+    //获取rtf打印中替换的字段
     public static String[] GetBillParas_Gener(String cfile, Attrs attrs) throws Exception {
-        // Attrs attrs = en.getEnMap().getAttrs();
         String[] paras = new String[300];
         String Billstr = Cache.GetBillStr(cfile, true);
-        char[] chars = Billstr.toCharArray();
-        String para = "";
         int i = 0;
         boolean haveError = false;
         String msg = "";
-        for (char c : chars) {
-            if (c == '>') {
+        String []Billstrs=Billstr.split("<");
+        for(String str:Billstrs){
+            int index=str.indexOf(">");
+            if(index!=-1){
+                String para=str.substring(0,index);
                 // 首先解决空格的问题.
                 String real = para.toString();
                 if (attrs != null && real.contains(" ")) {
@@ -613,7 +603,6 @@ public class Cache {
                     para = real;
                     haveError = true;
                 }
-
                 // 解决特殊符号
                 if (attrs != null && real.contains("\\") && real.contains("ND") == false) {
                     haveError = true;
@@ -627,12 +616,10 @@ public class Cache {
                             }
                         }
                     }
-
                     if (findKey == null) {
                         msg += "@参数:<font color=red><b>(" + real + ")</b></font>可能拼写错误。";
                         continue;
                     }
-
                     if (real.contains(findKey + ".NYR") == true) {
                         real = findKey + ".NYR";
                     } else if (real.contains(findKey + ".RMB") == true) {
@@ -642,53 +629,22 @@ public class Cache {
                     } else {
                         real = findKey;
                     }
-
                     Billstr = Billstr.replace(para, real);
-                    // msg += "@参数:<font color=red><b>(" + para +
-                    // ")</b></font>不符合规范。";
-                    // continue;
                 }
-
-                // paras.SetValue(para, i);
                 paras[i] = para;
                 i++;
             }
-
-            if (c == '<') {
-                para = ""; // 如果遇到了 '<' 开始记录
-            } else {
-                if ((new Character(c)).toString().equals("")) {
-                    continue;
-                }
-                para += (new Character(c)).toString();
-            }
         }
-
         if (haveError) {
             String myfile = SystemConfig.getPathOfDataUser() + "/CyclostyleFile/" + cfile;
             if (!new File(myfile).exists()) {
                 myfile = cfile;
             }
-
-            // throw new Exception("@没有文件:"+myfile);
             try {
                 ConvertTools.StreamWriteConvert(Billstr, myfile);
             } catch (Exception e) {
                 e.printStackTrace();
             }
-            // StreamWriter wr = new StreamWriter(myfile, false,
-            // Encoding.ASCII);
-            // wr.Write(Billstr);
-            // wr.Close();
-        }
-
-        if (!msg.equals("")) {
-            // String s =
-            // "@帮助信息:用记事本打开它模板,找到红色的字体.
-            // 把尖括号内部的非法字符去了,例如:《|f0|fs20RDT.NYR|lang1033|kerning2》，修改后事例：《RDT.NYR》。@注意把双引号代替单引号，竖线代替反斜线。";
-            // throw new
-            // Exception("@单据模板（"+cfile+"）如下标记出现错误，系统无法修复它，需要您手工的删除标记或者用记事本打开查找到这写标记修复他们.@"
-            // + msg + s);
         }
         return paras;
     }

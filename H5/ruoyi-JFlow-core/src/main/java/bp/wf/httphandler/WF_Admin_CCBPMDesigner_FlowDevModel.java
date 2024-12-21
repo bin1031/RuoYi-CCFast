@@ -1,26 +1,27 @@
 package bp.wf.httphandler;
 
 import bp.da.*;
+import bp.sys.MapData;
 import bp.web.*;
 import bp.wf.template.*;
 import bp.*;
 import bp.wf.*;
 
-/** 
+/**
  页面功能实体
 */
 public class WF_Admin_CCBPMDesigner_FlowDevModel extends bp.difference.handler.DirectoryPageBase
 {
 
 		///#region 变量.
-	/** 
+	/**
 	 类别
 	*/
 	public final String getSortNo()
 	{
 		return this.GetRequestVal("SortNo");
 	}
-	/** 
+	/**
 	 流程名称
 	*/
 	public final String getFlowName()
@@ -34,16 +35,16 @@ public class WF_Admin_CCBPMDesigner_FlowDevModel extends bp.difference.handler.D
 
 		///#endregion 变量.
 
-	/** 
+	/**
 	 构造函数
 	*/
 	public WF_Admin_CCBPMDesigner_FlowDevModel()
 	{
 	}
-	/** 
+	/**
 	 获取默认的开发模式.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Default_Init()
 	{
@@ -51,9 +52,40 @@ public class WF_Admin_CCBPMDesigner_FlowDevModel extends bp.difference.handler.D
 		int val = DBAccess.RunSQLReturnValInt(sql, 1);
 		return String.valueOf(val);
 	}
+
+	/**
+	 * SaaS模式管理页面给租户创建流程
+	 * @return
+	 * @throws Exception
+	 */
+	public final String FlowDevModel_Save_SaaS() throws Exception
+	{
+		String sortNo = this.getSortNo();
+		String flowNo = this.FlowDevModel_Save();
+		Flow flow = new Flow(flowNo);
+		flow.setOrgNo(this.GetRequestVal("SortNo"));
+		flow.Update();
+		//检查流程目录是否存在
+		FlowSort flowSort = new FlowSort();
+		flowSort.setNo(sortNo);
+		if (flowSort.RetrieveFromDBSources() == 0)
+		{
+			String orgNo = flow.getOrgNo();
+			bp.cloud.Org org = new bp.cloud.Org();
+			org.setNo(this.GetRequestVal(orgNo));
+			if (org.RetrieveFromDBSources() == 0)
+			{
+				return "err@组织不存在，组织编号[" + orgNo + "]";
+			}
+			flowSort.setName(org.getName());
+			flowSort.setOrgNo(orgNo);
+			flowSort.Insert();
+		}
+		return flowNo;
+	}
 	public final String FlowDevModel_Save() throws Exception {
-		String SortNo = GetRequestVal("SortNo");
-		String FlowName = GetRequestVal("FlowName");
+		String sortNo = GetRequestVal("SortNo");
+		String flowName = GetRequestVal("FlowName");
 		String url = GetRequestVal("Url");
 		String frmURL = GetRequestVal("FrmUrl");
 		String frmID = GetRequestVal("FrmID");
@@ -64,7 +96,7 @@ public class WF_Admin_CCBPMDesigner_FlowDevModel extends bp.difference.handler.D
 			frmURL = frmID;
 		}
 		//执行创建流程模版.
-		String flowNo = TemplateGlo.NewFlowTemplate(SortNo, FlowName, DataStoreModel.ByCCFlow, null, null);
+		String flowNo = TemplateGlo.NewFlowTemplate(sortNo, flowName, DataStoreModel.ByCCFlow, null, null);
 		Flow fl = new Flow(flowNo);
 		fl.setFlowDevModel(this.getFlowDevModel()); //流程开发模式.
 		if (this.getFlowDevModel() == FlowDevModel.JiJian)
@@ -91,12 +123,12 @@ public class WF_Admin_CCBPMDesigner_FlowDevModel extends bp.difference.handler.D
 					nd.setFrmWorkCheckSta(FrmWorkCheckSta.Enable);
 
 					FrmNode fn = new FrmNode();
-					fn.setFKFrm(nd.getNodeFrmID());
+					fn.setFrmID(nd.getNodeFrmID());
 					fn.setEnableFWC(FrmWorkCheckSta.Enable);
 					fn.setNodeID(nd.getNodeID());
 					fn.setFlowNo(flowNo);
 					fn.setFrmSln(FrmSln.Readonly);
-					fn.setMyPK(fn.getFKFrm() + "_" + fn.getNodeID() + "_" + fn.getFlowNo());
+					fn.setMyPK(fn.getFrmID() + "_" + fn.getNodeID() + "_" + fn.getFlowNo());
 					//执行保存.
 					fn.Save();
 				}
@@ -113,12 +145,12 @@ public class WF_Admin_CCBPMDesigner_FlowDevModel extends bp.difference.handler.D
 			{
 				//表单方案的保存
 				FrmNode fn = new FrmNode();
-				fn.setFKFrm(nd.getNodeFrmID());
+				fn.setFrmID(nd.getNodeFrmID());
 				//fn.IsEnableFWC = FrmWorkCheckSta.Enable;
 				fn.setNodeID(nd.getNodeID());
 				fn.setFlowNo(flowNo);
 				fn.setFrmSln(FrmSln.Readonly);
-				fn.setMyPK(fn.getFKFrm() + "_" + fn.getNodeID() + "_" + fn.getFlowNo());
+				fn.setMyPK(fn.getFrmID() + "_" + fn.getNodeID() + "_" + fn.getFlowNo());
 				//执行保存.
 				fn.Save();
 				nd.setHisFormType(NodeFormType.FoolTruck);
@@ -131,9 +163,12 @@ public class WF_Admin_CCBPMDesigner_FlowDevModel extends bp.difference.handler.D
 		{
 			Nodes nds = new Nodes();
 			nds.Retrieve(NodeAttr.FK_Flow, fl.getNo(), null);
+			MapData md = new MapData(fl.getFrmUrl());
+			md.RetrieveFromDBSources();
 			for (Node nd : nds.ToJavaList())
 			{
 				nd.setNodeFrmID( fl.getFrmUrl());
+				nd.setNodeFrmIDT( md.getName());
 				if (nd.getItIsStartNode() == true)
 				{
 					nd.setFrmWorkCheckSta (FrmWorkCheckSta.Disable);
@@ -146,7 +181,7 @@ public class WF_Admin_CCBPMDesigner_FlowDevModel extends bp.difference.handler.D
 				nd.DirectUpdate();
 
 				FrmNode fn = new FrmNode();
-				fn.setFKFrm(nd.getNodeFrmID());
+				fn.setFrmID(nd.getNodeFrmID());
 				if (nd.getItIsStartNode() == true)
 				{
 					fn.setEnableFWC(FrmWorkCheckSta.Disable);
@@ -160,8 +195,8 @@ public class WF_Admin_CCBPMDesigner_FlowDevModel extends bp.difference.handler.D
 
 				fn.setNodeID(nd.getNodeID());
 				fn.setFlowNo(flowNo);
-				fn.setFrmSln(FrmSln.Readonly);
-				fn.setMyPK(fn.getFKFrm() + "_" + fn.getNodeID() + "_" + fn.getFlowNo());
+				//fn.setFrmSln(FrmSln.Readonly);
+				fn.setMyPK(fn.getFrmID() + "_" + fn.getNodeID() + "_" + fn.getFlowNo());
 				//执行保存.
 				fn.Save();
 			}
@@ -195,7 +230,7 @@ public class WF_Admin_CCBPMDesigner_FlowDevModel extends bp.difference.handler.D
 						continue;
 					}
 
-					fn.setFKFrm(str);
+					fn.setFrmID(str);
 					fn.setFrmNameShow(DBAccess.RunSQLReturnString("SELECT Name FROM Sys_MapData WHERE No='" + str + "'"));
 					if (nd.getItIsStartNode() == true)
 					{
@@ -211,7 +246,7 @@ public class WF_Admin_CCBPMDesigner_FlowDevModel extends bp.difference.handler.D
 					fn.setNodeID(nd.getNodeID());
 					fn.setFlowNo(flowNo);
 					fn.setFrmSln(FrmSln.Readonly);
-					fn.setMyPK(fn.getFKFrm() + "_" + fn.getNodeID() + "_" + fn.getFlowNo());
+					fn.setMyPK(fn.getFrmID() + "_" + fn.getNodeID() + "_" + fn.getFlowNo());
 					fn.Save(); //执行保存.
 				}
 			}
@@ -238,6 +273,45 @@ public class WF_Admin_CCBPMDesigner_FlowDevModel extends bp.difference.handler.D
 				nd.DirectUpdate();
 			}
 		}
+		if (this.getFlowDevModel() == FlowDevModel.EntityTS)
+		{
+			Nodes nds = new Nodes();
+			nds.Retrieve(NodeAttr.FK_Flow, fl.getNo(), null);
+			for (Node nd : nds.ToJavaList())
+			{
+				nd.setHisFormType(NodeFormType.EntityTS);
+				nd.setFormUrl(fl.getFrmUrl());
+				if (nd.getItIsStartNode() == true)
+				{
+					nd.setFrmWorkCheckSta (FrmWorkCheckSta.Disable);
+				}
+				else
+				{
+					nd.setFrmWorkCheckSta(FrmWorkCheckSta.Enable);
+				}
+				nd.DirectUpdate();
+
+				FrmNode fn = new FrmNode();
+				fn.setFrmID(fl.getFrmUrl());
+				if (nd.getItIsStartNode() == true)
+				{
+					fn.setEnableFWC(FrmWorkCheckSta.Disable);
+					fn.setFrmSln(FrmSln.Default);
+				}
+				else
+				{
+					fn.setEnableFWC(FrmWorkCheckSta.Enable);
+					fn.setFrmSln(FrmSln.Readonly);
+				}
+
+				fn.setNodeID(nd.getNodeID());
+				fn.setFlowNo(flowNo);
+				fn.setFrmSln(FrmSln.Readonly);
+				fn.setMyPK(fn.getFrmID() + "_" + fn.getNodeID() + "_" + fn.getFlowNo());
+				//执行保存.
+				fn.Save();
+			}
+		}
 
 		/**保存模式.
 		*/
@@ -246,9 +320,9 @@ public class WF_Admin_CCBPMDesigner_FlowDevModel extends bp.difference.handler.D
 		//返回流程编号
 		return flowNo;
 	}
-	/** 
+	/**
 	 保存模式
-	 
+
 	 @param val
 	*/
 	public final void SaveModel(FlowDevModel val)
@@ -272,10 +346,10 @@ public class WF_Admin_CCBPMDesigner_FlowDevModel extends bp.difference.handler.D
 		sql = "INSERT INTO Sys_GloVar (No,Name,Val) VALUES('" + pk + "','FlowDevModel','" + val.getValue() + "')";
 		DBAccess.RunSQL(sql);
 	}
-	/** 
+	/**
 	 创建流程-早期版本模式
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Default_NewFlowMode_0() throws Exception {
 		try

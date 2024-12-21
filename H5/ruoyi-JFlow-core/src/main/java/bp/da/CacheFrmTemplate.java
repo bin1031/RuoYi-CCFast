@@ -21,10 +21,6 @@ public class CacheFrmTemplate {
     public static void Put(String frmID, DataSet ds) throws Exception {
         if (ds == null) return;
         String json = bp.tools.Json.ToJson(ds);
-        if(SystemConfig.getRedisIsEnable()){
-            ContextHolderUtils.getRedisUtils().set(false, SystemConfig.getRedisCacheKey(frmID), json);
-            return;
-        }
         synchronized (lockObj)
         {
             if (_hts == null)
@@ -40,10 +36,7 @@ public class CacheFrmTemplate {
      * param frmID 表单ID
      */
     public static void Remove(String frmID) {
-        if(SystemConfig.getRedisIsEnable()){
-            ContextHolderUtils.getRedisUtils().del(false, SystemConfig.getRedisCacheKey(frmID));
-            return;
-        }
+
         synchronized (lockObj)
         {
             if (_hts == null)
@@ -60,14 +53,14 @@ public class CacheFrmTemplate {
      * @return 表单模版
      */
     public static DataSet GetFrmDataSetModel(String frmID) throws Exception {
-        if(SystemConfig.getRedisIsEnable()){
-            Object result = ContextHolderUtils.getRedisUtils().get(false, SystemConfig.getRedisCacheKey(frmID));
-            if (result != null) {
-                DataSet ds = bp.tools.Json.ToDataSet(result.toString());
-                return ds;
-            }
-            return null;
-        }
+//        if(SystemConfig.getRedisIsEnable()){
+//            Object result = ContextHolderUtils.getRedisUtils().get(false, SystemConfig.getRedisCacheKey(frmID));
+//            if (result != null) {
+//                DataSet ds = bp.tools.Json.ToDataSet(result.toString());
+//                return ds;
+//            }
+//            return null;
+//        }
         synchronized (lockObj)
         {
             if (_hts == null)

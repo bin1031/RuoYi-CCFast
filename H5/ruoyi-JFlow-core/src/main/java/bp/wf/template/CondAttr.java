@@ -79,6 +79,10 @@ public class CondAttr
 	public static final String FK_DBSrc = "FK_DBSrc";
 	public static final String Tag1 = "Tag1";
 	public static final String JSFX = "JSFX";
+	public static final String FrmID="FrmID";
+	public static final String FrmName="FrmName";
+
+
 
 		///#endregion 属性.
 

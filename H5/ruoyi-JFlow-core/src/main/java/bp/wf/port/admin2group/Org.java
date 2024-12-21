@@ -24,6 +24,22 @@ public class Org extends EntityNoName {
     public final void setAdminer(String value) throws Exception {
         this.SetValByKey(OrgAttr.Adminer, value);
     }
+    public final String getParentNo()
+    {
+        return this.GetValStrByKey(OrgAttr.ParentNo);
+    }
+    public final void setParentNo(String value)
+    {
+        this.SetValByKey(OrgAttr.ParentNo, value);
+    }
+    public final String getParentName()
+    {
+        return this.GetValStrByKey(OrgAttr.ParentName);
+    }
+    public final void setParentName(String value)
+    {
+        this.SetValByKey(OrgAttr.ParentName, value);
+    }
 
     /**
      * 管理员名称
@@ -93,6 +109,9 @@ public class Org extends EntityNoName {
         map.AddTBString(OrgAttr.Adminer, null, "创始人", true, true, 0, 60, 200, false);
         map.AddTBString(OrgAttr.AdminerName, null, "名称", true, true, 0, 60, 200, false);
 
+        map.AddTBString(OrgAttr.ParentNo, null, "ParentNo", false, false, 0, 60, 200, false);
+        map.AddTBString(OrgAttr.ParentName, null, "ParentName", false, false, 0, 60, 200, false);
+
         map.AddTBInt("FlowNums", 0, "流程数", true, true);
         map.AddTBInt("FrmNums", 0, "表单数", true, true);
         map.AddTBInt("Users", 0, "用户数", true, true);
@@ -105,7 +124,7 @@ public class Org extends EntityNoName {
         map.SetHelperAlert("PrivateKey", "接口调用密钥.");
 
         map.AddTBString("SSOUrl", null, "SSOUrl", true, false, 0, 100, 200, true);
-        map.SetHelperAlert("SSOUrl", "单点登陆的Url:配置格式: http://xxxx.xxx.xxx.xx:9090/XX.do?Token={$Token}");
+        map.SetHelperAlert("SSOUrl", "单点登录的Url:配置格式: http://xxxx.xxx.xxx.xx:9090/XX.do?Token={$Token}");
 
         map.AddDDLStringEnum("JieMi", "None", "解密方式", "@None=不解密@AES=AES解密", true, null, false);
         map.AddTBString("KeyOfJieMi", null, "盐值", true, false, 0, 100, 200, false);
@@ -339,27 +358,27 @@ public class Org extends EntityNoName {
 
             en.setName("发文流程");
             en.setOrgNo(this.getNo());
-            en.setDomain("FaWen");
+            en.setDomainExt("FaWen");
             en.DirectUpdate();
 
             bp.en.EntityTree tempVar2 = fs.DoCreateSubNode(null);
             en = tempVar2 instanceof FlowSort ? (FlowSort) tempVar2 : null;
             en.setName("收文流程");
             en.setOrgNo(this.getNo());
-            en.setDomain("ShouWen");
+            en.setDomainExt("ShouWen");
             en.DirectUpdate();
 
             bp.en.EntityTree tempVar3 = fs.DoCreateSubNode(null);
             en = tempVar3 instanceof FlowSort ? (FlowSort) tempVar3 : null;
             en.setName("业务流程");
             en.setOrgNo(this.getNo());
-            en.setDomain("Work");
+            en.setDomainExt("Work");
             en.DirectUpdate();
             bp.en.EntityTree tempVar4 = fs.DoCreateSubNode(null);
             en = tempVar4 instanceof FlowSort ? (FlowSort) tempVar4 : null;
             en.setName("会议流程");
             en.setOrgNo(this.getNo());
-            en.setDomain("Meet");
+            en.setDomainExt("Meet");
             en.DirectUpdate();
         }
 

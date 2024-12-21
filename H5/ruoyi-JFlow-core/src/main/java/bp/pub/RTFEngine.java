@@ -6,16 +6,18 @@ import bp.port.*;
 import bp.sys.*;
 import bp.tools.ConvertTools;
 import bp.tools.StringHelper;
-import bp.web.*;
 import bp.difference.*;
-import bp.*;
 import bp.wf.*;
-import bp.wf.httphandler.WF_WorkOpt_OneWork;
+import org.apache.poi.xwpf.usermodel.XWPFDocument;
+import org.apache.poi.xwpf.usermodel.XWPFTable;
+import org.openxmlformats.schemas.wordprocessingml.x2006.main.*;
+
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.io.*;
 import java.nio.file.*;
@@ -64,6 +66,8 @@ public class RTFEngine
 		for (byte b : rr) {
 			if (b > 122) {
 				rtn += "\\'" + String.format("%x", b);
+			} else if(b < 0) {
+				rtn += "\\'" + String.format("%02x", b);
 			} else {
 				rtn += (char) b;
 			}
@@ -238,8 +242,6 @@ public class RTFEngine
 			for (int i = 0; i < result.length; i++) {
 				if ((i % 32) == 0) {
 					imgs.append("\n");
-				} else if ((i % 8) == 0) {
-					imgs.append(" ");
 				}
 				byte num2 = result[i];
 				int num3 = (num2 & 240) >> 4;
@@ -278,18 +280,20 @@ public class RTFEngine
 		DataTable dt = null;
 		GenerWorkerLists gwls = null;
 		try {
-			Work wk = (Work)this.HisGEEntity;
-			//获取轨迹信息
-			dt=bp.wf.Dev2Interface.DB_GenerTrackTable(wk.getHisNode().getFlowNo(), wk.getOID(), wk.getFID());
+			long workID = this.HisGEEntity.GetValInt64ByKey("OID");
 			// 获取人员信息
 			GenerWorkFlow gwf = new GenerWorkFlow();
 			gwls = new GenerWorkerLists();
-			gwf.setWorkID(wk.getOID());
-			gwf.RetrieveFromDBSources();
+			gwf.setWorkID(workID);
+			int count = gwf.RetrieveFromDBSources();
+			if(count == 0) return str;
+			//获取轨迹信息
+			dt=bp.wf.Dev2Interface.DB_GenerTrackTable(gwf.getFlowNo(),workID, gwf.getFID());
 
-			if (gwf.getWFState() != WFState.Complete) {
 
-				gwls.Retrieve(GenerWorkerListAttr.WorkID,wk.getOID(), GenerWorkerListAttr.Idx);
+			if (gwf.getWFState() != WFState.CompleteEnd && gwf.getWFState() != WFState.CompleteByNode) {
+
+				gwls.Retrieve(GenerWorkerListAttr.WorkID,workID, GenerWorkerListAttr.Idx);
 
 				// warning 补偿式的更新. 做特殊的判断，当会签过了以后仍然能够看isPass=90的错误数据.
 				for (GenerWorkerList item : gwls.ToJavaList()) {
@@ -769,7 +773,7 @@ public class RTFEngine
 						return dr.getValue("RDT").toString(); //审核日期.
 					case "RDT-NYR":
 						String rdt = dr.getValue("RDT").toString(); //审核日期.
-						LocalDateTime dt = LocalDateTime.parse(rdt);
+						LocalDateTime dt = LocalDateTime.parse(rdt, DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
 						return dt.getYear() + "\\'c4\\'ea" + dt.getMonthValue() + "\\'d4\\'c2" + dt.getDayOfMonth() + "\\'c8\\'d5";
 					case "Rec":
 						return dr.getValue("EmpFrom").toString(); //记录人.
@@ -805,7 +809,7 @@ public class RTFEngine
 				return row.getValue("RDT").toString(); //审核日期.
 			case "RDT-NYR":
 				String rdt = row.getValue("RDT").toString(); //审核日期.
-				LocalDateTime dt = LocalDateTime.parse(rdt);
+				LocalDateTime dt = LocalDateTime.parse(rdt, DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
 				return dt.getYear() + "\\'c4\\'ea" + dt.getMonthValue() + "\\'d4\\'c2" + dt.getDayOfMonth() + "\\'c8\\'d5";
 			case "Rec":
 				return row.getValue("EmpFrom").toString(); //记录人.
@@ -1257,8 +1261,10 @@ public class RTFEngine
 		{
 			(new File(path)).mkdirs();
 		}
-
+		if(DataType.IsNullOrEmpty(this._rtfStr))
+			this._rtfStr =Cache.GetBillStr(templateRtfFile, false).substring(0);
 		StringBuilder str = new StringBuilder(this._rtfStr);
+
 		if (this.getHisEns().size()== 0)
 		{
 			if (this.HisGEEntity == null)
@@ -1395,7 +1401,7 @@ public class RTFEngine
 					{
 						str = new StringBuilder(str.toString().replace("<" + para + ">", this.GetValueCheckWorks()));
 					}
-					else if (para.contains(".") == true)
+					else if (para.contains(".") == true || para.equals("IDX"))
 					{
 						continue; //有可能是明细表数据.
 					}
@@ -1421,6 +1427,7 @@ public class RTFEngine
 			///#region 从表
 			String shortName = "";
 			ArrayList<Entities> al = this.getEnsDataDtls();
+
 			for (int K = 0; K < 2; K++)
 			{
 				for (Entities dtls : al)
@@ -1458,17 +1465,52 @@ public class RTFEngine
 						continue; //如果没有发现标记.
 					}
 
+					//分页是否显示表头
+					boolean  dtlPageIsShowHeader  = SystemConfig.GetValByKeyBoolen("DtlPageIsShowHeader",false);
+					String headerStr = "";
+					if(dtlPageIsShowHeader == true){
+						int h_pos_rowKey = str.indexOf("<Dtl." + shortName + ">") + 1;
+						int h_start = -1;
+						if (h_pos_rowKey != -1)
+						{
+							h_start = str.substring(0, h_pos_rowKey).lastIndexOf("\\nestrow");
+							if (h_start == -1)
+							{
+								h_start = str.substring(0, h_pos_rowKey).lastIndexOf("\\row");
+							}
+							if (h_start == -1)
+							{
+								h_start = str.substring(0, h_pos_rowKey).lastIndexOf("}\\trowd ");
+							}
+						}
+
+						String subStr = str.substring(0,row_start);
+						int h_end = row_start;
+						/*int h_start = subStr.lastIndexOf("\\nestrow");
+						if (h_start == -1)
+						{
+							h_start = subStr.lastIndexOf("\\row");
+						}*/
+						if(h_start!=-1){
+							headerStr =  str.substring(h_start, h_end);
+							headerStr = headerStr.replace("<Dtl." + shortName + ">", "");
+						}
+					}
+
 					//获得row的数据.
 					String row = str.substring(row_start, (pos_rowKey) + row_end);
 					str = new StringBuilder(str.toString().replace(row, ""));
 
 					Map map = dtls.getNewEntity().getEnMap();
-					int i = dtls.size();
-					while (i > 0)
+					//int i = dtls.size();
+					int ortherCount = str.toString().substring(0,row_start).split("\\row").length+str.toString().substring(0,row_start).split("\\trowd").length;
+					int dtlIndex = 0;
+					int index = 0;
+					for(int i=0;i<dtls.size();i++)
 					{
-						i--;
-						Object tempVar = row;
-						String rowData = tempVar instanceof String ? (String)tempVar : null;
+						//i--;
+						index++;
+						String rowData = row;
 						dtl = dtls.get(i);
 						//替换序号
 						int rowIdx = i + 1;
@@ -1517,10 +1559,27 @@ public class RTFEngine
 									break;
 							}
 						}
+						//判断有几行
+						int count = ortherCount +dtlIndex;
+						if(count==15){
+							dtlIndex=0;
+							String buff = "\\row\n\\pard\n";
+							if(i==dtls.size()-1)
+								str = str.insert(row_start, rowData);
+							else
+								str = str.insert(row_start, rowData+buff+headerStr);
+							row_start+=rowData.length()+buff.length()+headerStr.length();
+						}
+						else{
+							str = str.insert(row_start, rowData);
+							row_start+=rowData.length();
+							dtlIndex++;
+						}
 
-						str = str.insert(row_start, rowData);
 					}
+					str = new StringBuilder(str.toString().replace("<Dtl." + shortName + ">", ""));
 				}
+
 			}
 			///#endregion 从表
 			///#region 明细 合计信息。
@@ -1593,7 +1652,8 @@ public class RTFEngine
 						boolean isHaveRecName = str.toString().contains("WorkCheck.RecName." + nodeID);
 						boolean isHaveRDT = str.toString().contains("WorkCheck.RDT." + nodeID);
 						boolean isHaveWriteDB = str.toString().contains("WorkCheck.WriteDB." + nodeID);
-						if (isHaveNote == false && isHaveRec == false && isHaveRecName == false && isHaveRDT == false && isHaveWriteDB == false)
+						boolean isHaveSiganture = str.toString().contains("WorkCheck.Siganture." + nodeID);
+						if (isHaveNote == false && isHaveRec == false && isHaveRecName == false && isHaveRDT == false && isHaveWriteDB == false && isHaveSiganture ==false)
 							continue;
 						//把track信息分组
 						DataRow[] tracks = tracks = dtTrack.Select("NDFrom=" + nodeID);
@@ -1634,35 +1694,80 @@ public class RTFEngine
 								workCheckStr += this.GetValueCheckWorkByKey(row, "RDT") + "\\par";
 							if (isHaveWriteDB) {
 								String wkVal = this.GetValueCheckWorkByKey(row, "WriteDB");
-								String RDT = this.GetValueCheckWorkByKey(row, "RDT").replace("-", "");
-								RDT = RDT.replace(":", "");
-								RDT = RDT.replace(" ", "");
-								int rdttime = Integer.parseInt(RDT);
-								if (DataType.IsNullOrEmpty(wkVal) == true)
-									wkVal = "";
+								wkVal = wkVal.replace("data:image/png;base64,", "");
+								// 得到图片的字节数组
+								Base64.Decoder decoder = Base64.getDecoder();
+								byte[] result = decoder.decode(wkVal);
+								ByteArrayInputStream in = new ByteArrayInputStream(result);    //将b作为输入流；
 
+								BufferedImage image = ImageIO.read((InputStream) in);
+								if(image!=null) {
+									int width = image.getWidth();
+									int height = image.getHeight();
+									StringBuilder imgs = new StringBuilder();
+									for (int i = 0; i < result.length; i++) {
+										if ((i % 32) == 0) {
+											imgs.append("\n");
+										}
+										byte num2 = result[i];
+										int num3 = (num2 & 240) >> 4;
+										int num4 = num2 & 15;
+										imgs.append("0123456789abcdef".substring(num3, num3 + 1));
+										imgs.append("0123456789abcdef".substring(num4, num4 + 1));
+									}
+									wkVal = imgs.toString();
+									//转换
+									//定义rtf中图片字符串.
+									StringBuilder mypict = new StringBuilder();
+									mypict.append("\n");
+									mypict.append("{\\pict");
+									mypict.append("\\jpegblip");
+									mypict.append("\\picscalex100");
+									mypict.append("\\picscaley100");
+									mypict.append("\\picwgoal" + width * 3);
+									mypict.append("\\pichgoal" + height * 3);
+									mypict.append(wkVal + "}");
+									mypict.append("\n");
+									workCheckStr += mypict.toString() + "\\par";
+								}
+							}
+							if (isHaveSiganture) {
+								String val = this.GetValueCheckWorkByKey(row, "EmpFrom");
+								String SiganturePath = SystemConfig.getPathOfDataUser() + "/Siganture/" + val + ".jpg";
+								// 定义rtf中图片字符串
+								StringBuilder pict = new StringBuilder();
+								// 获取要插入的图片
+								// System.Drawing.Image img =
+								// System.Drawing.Image.FromFile(path);
 								BufferedImage image = null;
-								//定义rtf中图片字符串.
-								StringBuilder mypict = new StringBuilder();
-								//将要插入的图片转换为16进制字符串
-								String imgHexString;
-								imgHexString = ImageTo16String(path);
-								//转换
-								//生成rtf中图片字符串
-								mypict.append("\n");
-								mypict.append("{\\pict");
-								mypict.append("\\jpegblip");
-								mypict.append("\\picscalex100");
-								mypict.append("\\picscaley100");
-								mypict.append("\\picwgoal" + image.getWidth() * 3);
-								mypict.append("\\pichgoal" + image.getHeight() * 3);
-								mypict.append(imgHexString + "}");
-								mypict.append("\n");
-								workCheckStr += mypict.toString() + "\\par";
+								try {
+									image = ImageIO.read(new File(SiganturePath));
+								} catch (IOException e) {
+									e.printStackTrace();
+								}
+
+								// 将要插入的图片转换为16进制字符串
+								// String imgHexStringImgAth = GetImgHexString(imgAth,
+								// System.Drawing.Imaging.ImageFormat.Jpeg);
+								String imgHexStringImgAth = ImageTo16String(SiganturePath);
+								// 生成rtf中图片字符串
+								pict.append("\n");
+								pict.append("{\\pict");
+								pict.append("\\jpegblip");
+								pict.append("\\picscalex100");
+								pict.append("\\picscaley100");
+								pict.append("\\picwgoal" + image.getWidth() * 15);
+								pict.append("\\pichgoal" + image.getHeight() * 15);
+								pict.append(imgHexStringImgAth + "}");
+								pict.append("\n");
+
+								//workCheckStr += pict.toString() + "\\par";
+								workCheckStr += pict.toString() ;
+
 							}
 							idx++;
 						}
-						if (workCheckStr.contains(" "))
+						if (workCheckStr.equals(" "))
 						{
 							String wkKey = "<WorkCheck.Note." + nodeID + ">";
 							str = new StringBuilder(str.toString().replace(wkKey, ""));
@@ -1680,7 +1785,7 @@ public class RTFEngine
 							str = new StringBuilder(str.toString().replace(wkKey, ""));
 							continue;
 						}
-						if (isHaveNote == true || isHaveRec == true || isHaveRecName == true || isHaveRDT == true || isHaveWriteDB == true)
+						if (isHaveNote == true || isHaveRec == true || isHaveRecName == true || isHaveRDT == true || isHaveWriteDB == true || isHaveSiganture == true)
 						{
 							boolean isHaveChange = false;
 							if (isHaveNote == true)
@@ -1710,6 +1815,11 @@ public class RTFEngine
 							if (isHaveWriteDB == true && isHaveChange == false)
 							{
 								str = new StringBuilder(str.toString().replace("<WorkCheck.WriteDB." + nodeID + ">", workCheckStr));
+								isHaveChange = true;
+							}
+							if (isHaveSiganture == true && isHaveChange == false)
+							{
+								str = new StringBuilder(str.toString().replace("<WorkCheck.Siganture." + nodeID + ">", workCheckStr));
 								isHaveChange = true;
 							}
 
@@ -1743,9 +1853,10 @@ public class RTFEngine
 
 					}
 				}
+				str = SingleWorkCheckByRec(str,dtTrack);
 			}
 			//节点单个审核人——相关信息按配置标签输出
-			if (dtTrack != null && str.toString().contains("<WorkCheckBegin>") == false && str.toString().contains("<WorkCheckEnd>") == false)
+			if (dtTrack != null && str.toString().contains("<WorkCheckBegin>") == false && str.toString().contains("<WorkCheckEnd>") == false&& SystemConfig.getWorkCheckShow() == 1)
 			{
 				for (DataRow row : dtTrack.Rows) //此处的22是ActionType.WorkCheck的值，此枚举位于BP.WF项目中，此处暂写死此值
 				{
@@ -1781,30 +1892,33 @@ public class RTFEngine
 					if (str.toString().contains(wkKey) == true)
 					{
 						wkVal = this.GetValueCheckWorkByKey(row, "EmpFrom");
-						String filePath =  bp.difference.SystemConfig.getPathOfDataUser() + "/Siganture/" + wkVal + ".jpg";
+						String filePath =  bp.difference.SystemConfig.getPathOfDataUser() + "Siganture/" + wkVal + ".jpg";
 						//定义rtf中图片字符串.
 						StringBuilder mypict = new StringBuilder();
 						//获取要插入的图片
 						BufferedImage image = null;
 						try {
-							image = ImageIO.read(new File(path));
+							image = ImageIO.read(new File(filePath));
 						} catch (IOException e) {
 							e.printStackTrace();
 						}
-
-						//将要插入的图片转换为16进制字符串
-						String imgHexString = ImageTo16String(path);
-						//生成rtf中图片字符串
-						mypict.append("\n");
-						mypict.append("{\\pict");
-						mypict.append("\\jpegblip");
-						mypict.append("\\picscalex100");
-						mypict.append("\\picscaley100");
-						mypict.append("\\picwgoal" + image.getWidth() * 15);
-						mypict.append("\\pichgoal" + image.getHeight() * 15);
-						mypict.append(imgHexString + "}");
-						mypict.append("\n");
-						str = new StringBuilder(str.toString().replace(wkKey,  mypict.toString()));
+						if(image!=null){
+							//将要插入的图片转换为16进制字符串
+							String imgHexString = ImageTo16String(filePath);
+							//生成rtf中图片字符串
+							mypict.append("\n");
+							mypict.append("{\\pict");
+							mypict.append("\\jpegblip");
+							mypict.append("\\picscalex100");
+							mypict.append("\\picscaley100");
+							mypict.append("\\picwgoal" + image.getWidth() * 15);
+							mypict.append("\\pichgoal" + image.getHeight() * 15);
+							mypict.append(imgHexString + "}");
+							mypict.append("\n");
+							str = new StringBuilder(str.toString().replace(wkKey,  mypict.toString()));
+						}else{
+							str = new StringBuilder(str.toString().replace(wkKey,  ""));
+						}
 					}
 
 					//审核人的手写签名. 2020.11.28 by zhoupeng
@@ -1812,28 +1926,51 @@ public class RTFEngine
 					if (str.toString().contains(wkKey) == true)
 					{
 						wkVal = this.GetValueCheckWorkByKey(row, "WriteDB");
-						BufferedImage image = null;
-						//定义rtf中图片字符串.
-						StringBuilder mypict = new StringBuilder();
-						//将要插入的图片转换为16进制字符串
-						String imgHexString;
-						imgHexString = ImageTo16String(path);
-						mypict.append("\n");
-						mypict.append("{\\pict");
-						mypict.append("\\jpegblip");
-						mypict.append("\\picscalex100");
-						mypict.append("\\picscaley100");
-						mypict.append("\\picwgoal" + image.getWidth() * 3);
-						mypict.append("\\pichgoal" + image.getHeight() * 3);
-						mypict.append(imgHexString + "}");
-						mypict.append("\n");
-						str = new StringBuilder(str.toString().replace(wkKey,  mypict.toString()));
+						wkVal = wkVal.replace("data:image/png;base64,", "");
+						// 得到图片的字节数组
+						Base64.Decoder decoder = Base64.getDecoder();
+						byte[] result = decoder.decode(wkVal);
+						ByteArrayInputStream in = new ByteArrayInputStream(result);    //将b作为输入流；
+
+						BufferedImage image = ImageIO.read((InputStream) in);
+						if(image!=null) {
+							int width = image.getWidth();
+							int height = image.getHeight();
+							StringBuilder imgs = new StringBuilder();
+							for (int i = 0; i < result.length; i++) {
+								if ((i % 32) == 0) {
+									imgs.append("\n");
+								}
+								byte num2 = result[i];
+								int num3 = (num2 & 240) >> 4;
+								int num4 = num2 & 15;
+								imgs.append("0123456789abcdef".substring(num3, num3 + 1));
+								imgs.append("0123456789abcdef".substring(num4, num4 + 1));
+							}
+							wkVal = imgs.toString();
+							//转换
+							//定义rtf中图片字符串.
+							StringBuilder mypict = new StringBuilder();
+							mypict.append("\n");
+							mypict.append("{\\pict");
+							mypict.append("\\jpegblip");
+							mypict.append("\\picscalex100");
+							mypict.append("\\picscaley100");
+							mypict.append("\\picwgoal" + width * 3);
+							mypict.append("\\pichgoal" + height * 3);
+							mypict.append(wkVal + "}");
+							mypict.append("\n");
+							str = new StringBuilder(str.toString().replace(wkKey,  mypict.toString()));
+						}else{
+							str = new StringBuilder(str.toString().replace(wkKey,  ""));
+						}
+
 					}
-
-
 				}
+				str = SingleWorkCheckByRec(str,dtTrack);
 			}
-			// 轨迹信息
+
+				// 轨迹信息
 			str = GetFlowTrackTable(str);
 			// 多附件
 
@@ -1854,14 +1991,14 @@ public class RTFEngine
 				}
 				str = new StringBuilder(str.toString().replace("<" + athName + ">", this.GetCode(athFilesName)));
 			}
-
-			str = new StringBuilder(str.toString().replace("<", ""));
-			str = new StringBuilder(str.toString().replace(">", ""));
-			try {
-				ConvertTools.streamWriteConvertGBK(str.toString(), TempFilePath);
-			} catch (Exception e) {
-				e.printStackTrace();
-			}
+             //2024.2.4注释掉 ，下边还有文件生成，dsm
+//			str = new StringBuilder(str.toString().replace("<", ""));
+//			str = new StringBuilder(str.toString().replace(">", ""));
+//			try {
+//				ConvertTools.streamWriteConvertGBK(str.toString(), TempFilePath);
+//			} catch (Exception e) {
+//				e.printStackTrace();
+//			}
 
 			///#region 多附件
 			for (Object athObjEnsName : this.getEnsDataAths().keySet())
@@ -1911,8 +2048,8 @@ public class RTFEngine
 						mypict.append("\\jpegblip");
 						mypict.append("\\picscalex100");
 						mypict.append("\\picscaley100");
-						mypict.append("\\picwgoal" + imgAth.getWidth() * 3);
-						mypict.append("\\pichgoal" + imgAth.getHeight() * 3);
+						mypict.append("\\picwgoal" + imgAth.getWidth() * 9);
+						mypict.append("\\pichgoal" + imgAth.getHeight() * 9);
 						mypict.append(imgHexStringImgAth + "}");
 						mypict.append("\n");
 						athImgs = mypict.toString();
@@ -1935,9 +2072,30 @@ public class RTFEngine
 
 				str = new StringBuilder(str.toString().replace("<" + athName + ">", this.GetCode(athFilesName)));
 			}
-			str = new StringBuilder(str.toString().replace("<", ""));
-			str = new StringBuilder(str.toString().replace(">", ""));
 			try {
+				//去掉未使用的图片表格附件
+				for (String para : paras){
+					if(para!=null && para.contains("Ath.") && para.contains(".ImgAth")){
+						str = new StringBuilder(str.toString().replace("<" + para + ">", ""));
+					}
+				}
+				str = new StringBuilder(str.toString().replace("<", ""));
+				str = new StringBuilder(str.toString().replace(">", ""));
+
+				/*String filePath =SystemConfig.getPathOfDataUser()+"/Temp/"+DBAccess.GenerGUID()+".docx";
+				boolean flag = ConvertTools.streamWriteConvertGBK(str.toString(), filePath);
+				InputStream inputStream = new FileInputStream(new File(filePath));
+				//InputStream stream = new ByteArrayInputStream(str.toString().getBytes());
+				XWPFDocument doc = new XWPFDocument(inputStream);
+				XWPFDocument document = new XWPFDocument(inputStream);
+				List<XWPFTable> tables = document.getTables();
+				for(int i = 0; i<tables.size();i++){
+					XWPFTable table = tables.get(i);
+					setTableProperties(table);
+
+				}
+
+*/
 				ConvertTools.streamWriteConvertGBK(str.toString(), TempFilePath);
 			} catch (Exception e) {
 				e.printStackTrace();
@@ -1961,6 +2119,140 @@ public class RTFEngine
 			}
 			throw new RuntimeException("生成文档失败：单据名称[" + this.CyclostyleFilePath + "] 异常信息：" + ex.getMessage() + " @自动修复单据信息：" + msg);
 		}
+	}
+	private static void setTableProperties(XWPFTable table) {
+		CTTbl ctTable = table.getCTTbl();
+		CTTblPr tblPr = ctTable.getTblPr();
+
+		// 确保表格属性存在
+		if (tblPr == null) {
+			tblPr = ctTable.addNewTblPr();
+		}
+		// 获取表格的CTTblLayout对象
+		CTTblLayoutType ctTblLayout = tblPr.getTblLayout();
+
+		// 如果CTTblLayout对象不存在，则创建一个新的
+		if (ctTblLayout == null) {
+			ctTblLayout = tblPr.addNewTblLayout();
+		}
+		// 设置表格布局类型为“自动”
+		ctTblLayout.setType(STTblLayoutType.AUTOFIT);
+	}
+
+	public static String convert(XWPFDocument doc) {
+		StringBuilder text = new StringBuilder();
+		for (int i = 0; i < doc.getParagraphs().size(); i++) {
+			text.append(doc.getParagraphs().get(i).getText());
+		}
+		return text.toString();
+	}
+	private StringBuilder SingleWorkCheckByRec(StringBuilder str,DataTable dtTrack) throws IOException {
+		//输出指定节点指定人的审核信息
+		String wkKey="";
+		String nodeID="";
+		String empNo ="";
+		for (DataRow row : dtTrack.Rows){
+			int acType = Integer.parseInt(row.getValue("ActionType").toString());
+			if (acType != 22)
+				continue;
+			nodeID = row.getValue("NDFrom").toString();
+			empNo = row.getValue("EmpFrom").toString();
+			wkKey = "<WorkCheck.Msg." +nodeID+"."+empNo + ">";
+			if (str.toString().contains(wkKey) == true){
+				str = new StringBuilder(str.toString().replace(wkKey, this.GetValueCheckWorkByKey(row, "Msg")));
+			}
+			wkKey = "<WorkCheck.Note." + nodeID+"."+empNo + ">";
+			if (str.toString().contains(wkKey) == true){
+				str = new StringBuilder(str.toString().replace(wkKey, this.GetValueCheckWorkByKey(row, "Msg")));
+			}
+			wkKey = "<WorkCheck.Rec." + nodeID+"."+empNo + ">";
+			if (str.toString().contains(wkKey) == true){
+				str = new StringBuilder(str.toString().replace(wkKey, this.GetValueCheckWorkByKey(row, "EmpFromT")));
+			}
+			wkKey = "<WorkCheck.RDT." +nodeID+"."+empNo + ">";
+			if (str.toString().contains(wkKey) == true){
+				str = new StringBuilder(str.toString().replace(wkKey, this.GetValueCheckWorkByKey(row, "RDT")));
+			}
+			wkKey = "<WorkCheck.Siganture." +nodeID+"."+empNo + ">";
+			if (str.toString().contains(wkKey) == true)
+			{
+				String filePath =  bp.difference.SystemConfig.getPathOfDataUser() + "Siganture/" + empNo + ".jpg";
+				//定义rtf中图片字符串.
+				StringBuilder mypict = new StringBuilder();
+				//获取要插入的图片
+				BufferedImage image = null;
+				try {
+					image = ImageIO.read(new File(filePath));
+				} catch (IOException e) {
+					e.printStackTrace();
+				}
+				if(image!=null){
+					//将要插入的图片转换为16进制字符串
+					String imgHexString = ImageTo16String(filePath);
+					//生成rtf中图片字符串
+					mypict.append("\n");
+					mypict.append("{\\pict");
+					mypict.append("\\jpegblip");
+					mypict.append("\\picscalex100");
+					mypict.append("\\picscaley100");
+					mypict.append("\\picwgoal" + image.getWidth() * 15);
+					mypict.append("\\pichgoal" + image.getHeight() * 15);
+					mypict.append(imgHexString + "}");
+					mypict.append("\n");
+					str = new StringBuilder(str.toString().replace(wkKey,  mypict.toString()));
+				}else{
+					str = new StringBuilder(str.toString().replace(wkKey,  ""));
+				}
+
+			}
+
+			//审核人的手写签名. 2020.11.28 by zhoupeng
+			wkKey = "<WorkCheck.WriteDB." +nodeID+"."+empNo + ">";
+			if (str.toString().contains(wkKey) == true)
+			{
+				String wkVal = this.GetValueCheckWorkByKey(row, "WriteDB");
+				wkVal = wkVal.replace("data:image/png;base64,", "");
+				// 得到图片的字节数组
+				Base64.Decoder decoder = Base64.getDecoder();
+				byte[] result = decoder.decode(wkVal);
+				ByteArrayInputStream in = new ByteArrayInputStream(result);    //将b作为输入流；
+
+				BufferedImage image = ImageIO.read((InputStream) in);
+				if(image!=null) {
+					int width = image.getWidth();
+					int height = image.getHeight();
+					StringBuilder imgs = new StringBuilder();
+					for (int i = 0; i < result.length; i++) {
+						if ((i % 32) == 0) {
+							imgs.append("\n");
+						}
+						byte num2 = result[i];
+						int num3 = (num2 & 240) >> 4;
+						int num4 = num2 & 15;
+						imgs.append("0123456789abcdef".substring(num3, num3 + 1));
+						imgs.append("0123456789abcdef".substring(num4, num4 + 1));
+					}
+					wkVal = imgs.toString();
+					//转换
+					//定义rtf中图片字符串.
+					StringBuilder mypict = new StringBuilder();
+					mypict.append("\n");
+					mypict.append("{\\pict");
+					mypict.append("\\jpegblip");
+					mypict.append("\\picscalex100");
+					mypict.append("\\picscaley100");
+					mypict.append("\\picwgoal" + width * 3);
+					mypict.append("\\pichgoal" + height * 3);
+					mypict.append(wkVal + "}");
+					mypict.append("\n");
+					str = new StringBuilder(str.toString().replace(wkKey,  mypict.toString()));
+				}else{
+					str = new StringBuilder(str.toString().replace(wkKey,  ""));
+				}
+
+			}
+		}
+		return str;
 	}
 	private String WorkCheckReplace(String str, DataRow row, int nodeID)
 	{

@@ -6,10 +6,10 @@ spring:
     druid:
       # 主库数据源
       master:
-        url: jdbc:mysql://127.0.0.1:3306/jflow_ruoyi?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=Asia/Shanghai&allowMultiQueries=true
+        url: jdbc:mysql://127.0.0.1:3306/ruoyih5?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=Asia/Shanghai&allowMultiQueries=true
         username: root
-        password: cc123456
-        datasource: jflow_ruoyi
+        password: root
+        datasource: ruoyih5
         connection-test-query: select 'a'
       # 从库数据源
       slave:

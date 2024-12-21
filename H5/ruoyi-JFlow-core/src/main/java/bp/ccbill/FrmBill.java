@@ -10,7 +10,7 @@ import bp.ccbill.template.*;
 import bp.*;
 import java.util.*;
 
-/** 
+/**
  单据属性
 */
 public class FrmBill extends EntityNoName
@@ -31,7 +31,7 @@ public class FrmBill extends EntityNoName
 
 
 		///#region 属性
-	/** 
+	/**
 	 物理表
 	*/
 	public final String getPTable() throws Exception {
@@ -45,7 +45,7 @@ public class FrmBill extends EntityNoName
 	public final void setPTable(String value)  {
 		this.SetValByKey(MapDataAttr.PTable, value);
 	}
-	/** 
+	/**
 	 实体类型：@0=单据@1=编号名称实体@2=树结构实体
 	*/
 	public final EntityType getEntityType() {
@@ -54,7 +54,7 @@ public class FrmBill extends EntityNoName
 	public final void setEntityType(EntityType value)  {
 		this.SetValByKey(FrmBillAttr.EntityType, value.getValue());
 	}
-	/** 
+	/**
 	 表单类型 (0=傻瓜，2=自由 ...)
 	*/
 	public final FrmType getFrmType() {
@@ -63,7 +63,7 @@ public class FrmBill extends EntityNoName
 	public final void setFrmType(FrmType value)  {
 		this.SetValByKey(MapDataAttr.FrmType, value.getValue());
 	}
-	/** 
+	/**
 	 表单树
 	*/
 	public final String getFormTreeNo()  {
@@ -72,7 +72,25 @@ public class FrmBill extends EntityNoName
 	public final void setFormTreeNo(String value)  {
 		this.SetValByKey(MapDataAttr.FK_FormTree, value);
 	}
-	/** 
+	/**
+	 单据审核模式
+	 */
+	public final String getBillCheckModel()  {
+		return this.GetValStrByKey("BillCheckModel");
+	}
+	public final void setBillCheckModel(String value)  {
+		this.SetValByKey("BillCheckModel", value);
+	}
+	/**
+	 单据审核模式
+	 */
+	public final String getBillCheckTag()  {
+		return this.GetValStrByKey("BillCheckTag");
+	}
+	public final void setBillCheckTag(String value)  {
+		this.SetValByKey("BillCheckTag", value);
+	}
+	/**
 	 单据格式
 	*/
 	public final String getBillNoFormat() throws Exception {
@@ -86,14 +104,14 @@ public class FrmBill extends EntityNoName
 	public final void setBillNoFormat(String value)  {
 		this.SetValByKey(FrmBillAttr.BillNoFormat, value);
 	}
-	/** 
+	/**
 	 单据编号生成规则
 	*/
 	public final String getTitleRole() throws Exception {
 		String str = this.GetValStrByKey(FrmBillAttr.TitleRole);
 		if (DataType.IsNullOrEmpty(str) == true)
 		{
-			str = "@WebUser.FK_DeptName @WebUser.Name @RDT";
+			str = "@WebUser.DeptName @WebUser.Name @RDT";
 		}
 		return str;
 	}
@@ -126,22 +144,22 @@ public class FrmBill extends EntityNoName
 
 
 		///#region 构造方法
-	/** 
+	/**
 	 单据属性
 	*/
 	public FrmBill()
 	{
 	}
-	/** 
+	/**
 	 单据属性
-	 
+
 	 @param no 映射编号
 	*/
 	public FrmBill(String no) throws Exception
 	{
 		super(no);
 	}
-	/** 
+	/**
 	 EnMap
 	*/
 	@Override
@@ -158,7 +176,7 @@ public class FrmBill extends EntityNoName
 			///#region 基本属性.
 		map.AddGroupAttr("基本属性", "");
 		map.AddTBStringPK(MapDataAttr.No, null, "表单编号", true, true, 1, 190, 20);
-		map.AddDDLSysEnum(MapDataAttr.FrmType, 0, "表单类型", true, true, "BillFrmType", "@0=傻瓜表单@1=自由表单@8=开发者表单");
+		map.AddDDLSysEnum(MapDataAttr.FrmType, 0, "表单类型", true, true, "BillFrmType", "@0=经典表单@1=自由表单@8=开发者表单");
 		//map.AddDDLSysEnum(MapDataAttr.FrmModel, 0, "单据模板", true, true, "BillFrmModel", "@0=系统预置@1=用户新增");
 		map.AddTBString(MapDataAttr.PTable, null, "存储表", true, false, 0, 500, 20, true);
 		map.AddTBString(MapDataAttr.Name, null, "表单名称", true, false, 0, 500, 20, true);
@@ -174,7 +192,7 @@ public class FrmBill extends EntityNoName
 			map.AddDDLEntities(MapDataAttr.FK_FormTree, "01", "表单类别", new SysFormTrees(), true);
 		}
 
-		map.AddDDLSysEnum(MapDataAttr.TableCol, 0, "表单显示列数", true, true, "傻瓜表单显示方式", "@0=4列@1=6列@2=上下模式3列");
+		map.AddDDLSysEnum(MapDataAttr.TableCol, 0, "表单显示列数", true, true, "经典表单显示方式", "@0=4列@1=6列@2=上下模式3列");
 
 		map.AddDDLSysEnum(FrmAttr.RowOpenModel, 0, "行记录打开模式", true, true, "RowOpenMode", "@0=新窗口打开@1=在本窗口打开@2=弹出窗口打开,关闭后不刷新列表@3=弹出窗口打开,关闭后刷新列表");
 		String cfg = "@0=MyDictFrameWork.htm 实体与实体相关功能编辑器";
@@ -212,6 +230,10 @@ public class FrmBill extends EntityNoName
 
 		map.AddTBString(FrmBillAttr.FieldSet, null, "字段求和求平均设置", true, false, 0, 100, 20, true);
 		map.AddTBString(FrmBillAttr.RefDict, null, "单据关联的实体", false, true, 0, 190, 20, true);
+		map.AddTBString("BillCheckTag", null, "BillCheckTag", false, false, 0, 30, 20);
+
+		map.AddTBString("BillCheckModel", null, "单据审核模式", false, false, 0, 30, 20);
+
 
 			///#endregion 单据属性.
 
@@ -283,7 +305,7 @@ public class FrmBill extends EntityNoName
 		map.AddTBString(MapDataAttr.Ver, null, "版本号", true, true, 0, 30, 20);
 		map.AddTBStringDoc(MapDataAttr.Note, null, "备注", true, false, true, 10);
 		map.AddTBInt(MapDataAttr.Idx, 100, "顺序号", false, false);
-
+		map.AddTBString("HidenField", null, "隐藏查询条件", false, false, 0, 30, 20);
 			///#endregion 设计者信息.
 
 
@@ -484,6 +506,8 @@ public class FrmBill extends EntityNoName
 		return this.get_enMap();
 	}
 	public final void InsertToolbarBtns() throws Exception {
+		//删除数据防止错误.
+		DBAccess.RunSQL("DELETE FROM Frm_ToolbarBtn WHERE FrmID='" + this.getNo() + "'");
 		//表单的工具栏权限
 		ToolbarBtn btn = new ToolbarBtn();
 		btn.setFrmID(this.getNo());
@@ -566,6 +590,8 @@ public class FrmBill extends EntityNoName
 		btn.SetValByKey("Idx", 7);
 		btn.Insert();
 
+		//删除已经存在的.
+		DBAccess.RunSQL("DELETE FROM Frm_Collection WHERE FrmID='" + this.getNo() + "'");
 		//列表权限
 		//查询
 		Collection collection = new Collection();
@@ -599,6 +625,7 @@ public class FrmBill extends EntityNoName
 		collection.setMark("Delete");
 		collection.setNo(collection.getFrmID() + "_" + collection.getMethodID());
 		collection.SetValByKey("Idx", 2);
+		collection.SetPara("EnName","TS.CCBill.CollectionDelete");
 		collection.Insert();
 
 		collection = new Collection();
@@ -651,44 +678,44 @@ public class FrmBill extends EntityNoName
 	public final String DoSaveRole() {
 		return "../../CCBill/Admin/BillRole.htm?s=34&FrmID=" + this.getNo() + "&CtrlObj=BtnSave";
 	}
-	/** 
+	/**
 	 提交权限规则
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoSubmitRole() {
 		return "../../CCBill/Admin/BillRole.htm?s=34&FrmID=" + this.getNo() + "&CtrlObj=BtnSubmit";
 	}
 
-	/** 
+	/**
 	 创建权限
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoCreateRole() {
 		return "../../CCBill/Admin/BillRole.htm?s=34&FrmID=" + this.getNo() + "&CtrlObj=BtnNew";
 	}
-	/** 
+	/**
 	 查询权限
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoSearchRole() {
 		return "../../CCBill/Admin/BillRole.htm?s=34&FrmID=" + this.getNo() + "&CtrlObj=BtnSearch";
 	}
-	/** 
+	/**
 	 删除规则.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoDeleteRole() {
 		return "../../CCBill/Admin/BillRole.htm?s=34&FrmID=" + this.getNo() + "&CtrlObj=BtnDelete";
 	}
 
-	/** 
+	/**
 	 数据查询权限规则
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoSearchDataRole() {
 		return "../../CCBill/Admin/SearchDataRole.htm?s=34&FrmID=" + this.getNo();
@@ -698,34 +725,34 @@ public class FrmBill extends EntityNoName
 
 
 		///#region 报表定义
-	/** 
+	/**
 	 选择显示的列
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoRpt_ColsChose() {
 		return "../../CCBill/Admin/ColsChose.htm?FrmID=" + this.getNo();
 	}
-	/** 
+	/**
 	 设置多表头
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoRptMTitle() {
 		return "../../Comm/Sys/MultiTitle.htm?EnsName=" + this.getNo() + "&DoType=Bill";
 	}
-	/** 
+	/**
 	 列的顺序
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoRpt_ColsIdxAndLabel() {
 		return "../../CCBill/Admin/ColsIdxAndLabel.htm?FrmID=" + this.getNo();
 	}
-	/** 
+	/**
 	 查询条件
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoRpt_SearchCond() {
 		return "../../CCBill/Admin/SearchCond.htm?FrmID=" + this.getNo();
@@ -743,16 +770,16 @@ public class FrmBill extends EntityNoName
 	public final String DoPageLoadFull() {
 		return "../../Admin/FoolFormDesigner/MapExt/PageLoadFull.htm?s=34&FK_MapData=" + this.getNo() + "&ExtType=PageLoadFull&RefNo=";
 	}
-	/** 
+	/**
 	 表单事件
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoEvent() {
 		return "../../Admin/CCFormDesigner/Action.htm?FK_MapData=" + this.getNo() + "&T=sd&FK_Node=0";
 	}
 
-	/** 
+	/**
 	 检查检查实体类型
 	*/
 
@@ -764,6 +791,18 @@ public class FrmBill extends EntityNoName
 		//取出来全部的属性.
 		MapAttrs attrs = new MapAttrs(this.getNo());
 
+		//为attr找到gfID.
+		GroupFields gfs = new GroupFields();
+		gfs.Retrieve("FrmID", this.getNo());
+		if (gfs.size() == 0)
+		{
+			GroupField gf = new GroupField();
+			gf.setLab("基本信息");
+			gf.setFrmID(this.getNo());
+			gf.Insert();
+			gfs.AddEntity(gf);
+		}
+		int gfID = gfs.get(0).GetValIntByKey("OID");
 
 			///#region 补充上流程字段到 NDxxxRpt.
 		if (attrs.contains(this.getNo() + "_" + GERptAttr.Title) == false)
@@ -783,6 +822,7 @@ public class FrmBill extends EntityNoName
 			attr.setMinLen(0);
 			attr.setMaxLen(400);
 			attr.setIdx(-1);
+			attr.setGroupID(gfID); //其他字段都有.
 			attr.Insert();
 		}
 
@@ -800,6 +840,7 @@ public class FrmBill extends EntityNoName
 			attr.setUIIsEnable(false);
 			attr.setDefVal("0");
 			attr.setEditType(EditType.Readonly);
+			attr.setGroupID(gfID);
 			attr.Insert();
 		}
 		if (attrs.contains(this.getNo() + "_" + GERptAttr.BillNo) == false)
@@ -820,6 +861,7 @@ public class FrmBill extends EntityNoName
 			attr.setMinLen(0);
 			attr.setMaxLen(100);
 			attr.setIdx(-1);
+			attr.setGroupID(gfID);
 			attr.Insert();
 		}
 
@@ -840,6 +882,7 @@ public class FrmBill extends EntityNoName
 			attr.setMinLen(0);
 			attr.setMaxLen(4000);
 			attr.setIdx(-99);
+			attr.setGroupID(gfID);
 			attr.Insert();
 		}
 
@@ -860,6 +903,7 @@ public class FrmBill extends EntityNoName
 			attr.setMinLen(0);
 			attr.setMaxLen(10);
 			attr.setIdx(-98);
+			attr.setGroupID(gfID);
 			attr.Insert();
 		}
 
@@ -870,7 +914,7 @@ public class FrmBill extends EntityNoName
 			attr.setFrmID( this.getNo());
 			attr.setHisEditType(EditType.UnDel);
 			attr.setKeyOfEn("Starter");
-			attr.setName("创建人");
+			attr.setName("制单人");
 			attr.setMyDataType(DataType.AppString);
 			attr.setUIContralType(UIContralType.TB);
 			attr.setLGType(FieldTypeS.Normal);
@@ -880,6 +924,7 @@ public class FrmBill extends EntityNoName
 			attr.setMinLen(0);
 			attr.setMaxLen(100);
 			attr.setIdx(-1);
+			attr.setGroupID(gfID);
 			attr.Insert();
 		}
 		if (attrs.contains(this.getNo() + "_StarterName") == false)
@@ -889,7 +934,7 @@ public class FrmBill extends EntityNoName
 			attr.setFrmID( this.getNo());
 			attr.setHisEditType(EditType.UnDel);
 			attr.setKeyOfEn("StarterName");
-			attr.setName("创建人名称");
+			attr.setName("制单人名称");
 			attr.setMyDataType(DataType.AppString);
 			attr.setUIContralType(UIContralType.TB);
 			attr.setLGType(FieldTypeS.Normal);
@@ -899,6 +944,7 @@ public class FrmBill extends EntityNoName
 			attr.setMinLen(0);
 			attr.setMaxLen(32);
 			attr.setIdx(-1);
+			attr.setGroupID(gfID);
 			attr.Insert();
 		}
 
@@ -908,7 +954,7 @@ public class FrmBill extends EntityNoName
 			attr.setFrmID( this.getNo());
 			attr.setHisEditType(EditType.UnDel);
 			attr.setKeyOfEn("RDT");
-			attr.setName("创建时间");
+			attr.setName("制单日期");
 			attr.setMyDataType(DataType.AppDateTime);
 			attr.setUIContralType(UIContralType.TB);
 			attr.setLGType(FieldTypeS.Normal);
@@ -916,16 +962,17 @@ public class FrmBill extends EntityNoName
 			attr.setUIIsEnable(false);
 			attr.setUIIsLine (false);
 			attr.setIdx(-97);
+			attr.setGroupID(gfID);
 			attr.Insert();
 		}
-		if (attrs.contains(this.getNo() + "_FK_Dept") == false)
+		if (attrs.contains(this.getNo() + "_DeptNo") == false)
 		{
 			/* 创建人部门 */
 			MapAttr attr = new MapAttr();
 			attr.setFrmID( this.getNo());
 			attr.setHisEditType(EditType.UnDel);
-			attr.setKeyOfEn("FK_Dept");
-			attr.setName("创建人部门");
+			attr.setKeyOfEn("DeptNo");
+			attr.setName("制单人部门");
 			attr.setMyDataType(DataType.AppString);
 			attr.setUIContralType(UIContralType.TB);
 			attr.setLGType(FieldTypeS.Normal);
@@ -935,6 +982,7 @@ public class FrmBill extends EntityNoName
 			attr.setMinLen(0);
 			attr.setMaxLen(100);
 			attr.setIdx(-1);
+			attr.setGroupID(gfID);
 			attr.Insert();
 		}
 		if (attrs.contains(this.getNo() + "_OrgNo") == false)
@@ -944,7 +992,7 @@ public class FrmBill extends EntityNoName
 			attr.setFrmID( this.getNo());
 			attr.setHisEditType(EditType.UnDel);
 			attr.setKeyOfEn("OrgNo");
-			attr.setName("创建人所在的组织");
+			attr.setName("制单人所在的组织");
 			attr.setMyDataType(DataType.AppString);
 			attr.setUIContralType(UIContralType.TB);
 			attr.setLGType(FieldTypeS.Normal);
@@ -954,6 +1002,7 @@ public class FrmBill extends EntityNoName
 			attr.setMinLen(0);
 			attr.setMaxLen(100);
 			attr.setIdx(-1);
+			attr.setGroupID(gfID);
 			attr.Insert();
 		}
 		if (isHavePFrmID == true)
@@ -974,6 +1023,7 @@ public class FrmBill extends EntityNoName
 				attr.setMinLen(0);
 				attr.setMaxLen(50);
 				attr.setIdx(-1);
+				attr.setGroupID(gfID);
 				attr.Insert();
 			}
 
@@ -993,6 +1043,7 @@ public class FrmBill extends EntityNoName
 				attr.setMinLen(0);
 				attr.setMaxLen(200);
 				attr.setIdx(-1);
+				attr.setGroupID(gfID);
 				attr.Insert();
 			}
 
@@ -1000,9 +1051,9 @@ public class FrmBill extends EntityNoName
 
 			///#endregion 补充上流程字段。
 	}
-	/** 
+	/**
 	 绑定菜单树
-	 
+
 	 @return 返回执行结果.
 	*/
 	public final String DoBindMenu(String menumDirNo, String menuName) throws Exception {
@@ -1027,10 +1078,10 @@ public class FrmBill extends EntityNoName
 
 
 		///#region 方法操作.
-	/** 
+	/**
 	 打开单据
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoOpenBill() {
 		return "../../CCBill/SearchBill.htm?FrmID=" + this.getNo() + "&t=" + DataType.getCurrentDateTime();

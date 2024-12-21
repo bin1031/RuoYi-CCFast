@@ -46,9 +46,9 @@ public class GEDtls extends EntitiesOID
 	{
 		this.MapDtlNo = fk_mapdtl;
 	}
-	public GEDtls(String fk_mapdtl, Object pkval)
-	{
+	public GEDtls(String fk_mapdtl, Object pkval) throws Exception {
 		this.MapDtlNo = fk_mapdtl;
+		this.Retrieve("RefPK", pkval);
 	}
 
 		///#endregion

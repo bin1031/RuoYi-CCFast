@@ -7,14 +7,14 @@ import bp.web.*;
 import bp.wf.template.*;
 import java.util.*;
 
-/** 
+/**
  执行事件
 */
 public class ExecEvent
 {
-	/** 
+	/**
 	 执行表单
-	 
+
 	 @param md
 	 @param eventType
 	 @param en
@@ -27,34 +27,58 @@ public class ExecEvent
 
 	public static String DoFrm(MapData md, String eventType, Entity en, String atParas) throws Exception {
 
+		String msg = "";
 			///#region 首先执行通用的事件重载方法.
 		if (EventListFrm.FrmLoadBefore.equals(eventType) == true)
 		{
-			OverrideFile.FrmEvent_LoadBefore(md.getNo(), en);
+			msg=OverrideFile.FrmEvent_LoadBefore(md.getNo(), en);
 		}
 
 		//装载之后.
 		if (EventListFrm.FrmLoadAfter.equals(eventType) == true)
 		{
-			OverrideFile.FrmEvent_FrmLoadAfter(md.getNo(), en);
+			msg=OverrideFile.FrmEvent_FrmLoadAfter(md.getNo(), en);
 		}
 
 		/**保存之前.
 		*/
 		if (EventListFrm.SaveBefore.equals(eventType) == true)
 		{
-			OverrideFile.FrmEvent_SaveBefore(md.getNo(), en);
+			msg=OverrideFile.FrmEvent_SaveBefore(md.getNo(), en);
 		}
 
 		//保存之后.
 		if (EventListFrm.SaveAfter.equals(eventType) == true)
 		{
-			OverrideFile.FrmEvent_SaveAfter(md.getNo(), en);
+			msg=OverrideFile.FrmEvent_SaveAfter(md.getNo(), en);
 		}
+		//启动审核.
+		if (EventListFrm.CheckStart.equals(eventType) == true)
+			msg=OverrideFile.FrmBill_CheckStart(md.getNo(), en);
 
-			///#endregion 首先执行通用的事件重载方法.
+		//审核完成之后.
+		if (EventListFrm.CheckOver.equals(eventType) == true)
+			msg=OverrideFile.FrmBill_CheckOver(md.getNo(), en);
 
-		String str = md.getFrmEvents().DoEventNode(eventType, en);
+		//单据回滚.
+		if (EventListFrm.Reback.equals(eventType) == true)
+			msg = OverrideFile.FrmBill_Reback(md.getNo(), en);
+
+		//撤销发送
+		if (EventListFrm.UnSend.equals(eventType) == true)
+			msg=OverrideFile.FrmBill_UnSend(md.getNo(), en);
+
+		//归档前
+		if (EventListFrm.OverBefore.equals(eventType) == true)
+			msg=OverrideFile.FrmBill_OverBefore(md.getNo(), en);
+
+		//归档后
+		if (EventListFrm.OverAfter.equals(eventType) == true)
+			msg=OverrideFile.FrmBill_OverAfter(md.getNo(), en);
+		///#endregion 首先执行通用的事件重载方法.
+		if (msg == null)
+			msg = "";
+		String str = md.getFrmEvents().DoEventNode(eventType, en)+msg;
 
 		String mystrs = null;
 		if (md.getHisFEB() != null)
@@ -74,9 +98,9 @@ public class ExecEvent
 
 		return str + "@" + mystrs;
 	}
-	/** 
+	/**
 	 执行节点事件
-	 
+
 	 @param doType
 	 @param nd
 	 @param wk
@@ -96,9 +120,9 @@ public class ExecEvent
 		WorkNode wn = new WorkNode(wk, nd);
 		return DoNode(doType, wn, objs, atParas);
 	}
-	/** 
+	/**
 	 执行事件
-	 
+
 	 @param wn
 	*/
 
@@ -120,11 +144,11 @@ public class ExecEvent
 			objs = wn.HisMsgObjs;
 		}
 
-		//如果执行了节点发送成功时间. 
+		//如果执行了节点发送成功时间.
 		if (doType.equals(EventListNode.SendSuccess) == true)
 		{
-			if (wn.getHisFlow().getItIsFullSA() == true)
-				DBAccess.RunSQL("UPDATE WF_CCList SET Sta=0,RDT='"+DataType.getCurrentDateTime()+"' WHERE NodeIDWork=" + wn.getHisNode().getNodeID() + " AND WorkID=" + wn.getWorkID());
+			//if (wn.getHisFlow().getItIsFullSA() == true && wn.getHisGenerWorkFlow().getHuiQianTaskSta() ==HuiQianTaskSta.None)
+			//	DBAccess.RunSQL("UPDATE WF_CCList SET Sta=0,RDT='"+DataType.getCurrentDateTime()+"' WHERE NodeIDWork=" + wn.getHisNode().getNodeID() + " AND WorkID=" + wn.getWorkID());
 
 			WorkNodePlus.SendDraftSubFlow(wn); //执行自动发送子流程草稿.
 		}
@@ -305,14 +329,9 @@ public class ExecEvent
 		String msgAlert = ""; //生成的提示信息.
 		for (PushMsg item : pms.ToJavaList())
 		{
-			if (!Objects.equals(item.getFK_Event(), doType))
+			if (!Objects.equals(item.getEventNo(), doType))
 			{
 				continue;
-			}
-
-			if (item.getSMSPushWay() == 0)
-			{
-				continue; // 如果都没有消息设置，就放过.
 			}
 
 			//执行发送消息.
@@ -330,13 +349,13 @@ public class ExecEvent
 		WorkNode wn = new WorkNode(wk, nd);
 		return DoFlow(doType, wn, atPara);
 	}
-	/** 
+	/**
 	 执行流程事件
-	 
+
 	 @param doType
 	 @param wn
 	 @param atPara
-	 @return 
+	 @return
 	*/
 	public static String DoFlow(String doType, WorkNode wn, String atPara) throws Exception {
 		if (wn.getHisNode() == null)
@@ -353,7 +372,8 @@ public class ExecEvent
 		//执行的参数.
 		bp.wf.CCBill_FlowEvent.DoFlow(doType, wn, atPara);
 
-
+		//执行:全局的重写的方法事件.
+		String mymsg1 = bp.wf.OverrideEvent.DoIt(doType, wn, atPara, null, 0, null, null);
 			///#region 写入消息之前,删除消息,不让其在提醒.
 		if (bp.wf.Glo.isEnableSysMessage() == true)
 		{
@@ -432,15 +452,11 @@ public class ExecEvent
 		String msgAlert = ""; //生成的提示信息.
 		for (PushMsg item : pms.ToJavaList())
 		{
-			if (!item.getFK_Event().equals(doType))
+			if (!item.getEventNo().equals(doType))
 			{
 				continue;
 			}
 
-			if (item.getSMSPushWay() == 0)
-			{
-				continue; // 如果都没有消息设置，就放过.
-			}
 
 			//执行发送消息.
 			msgAlert += item.DoSendMessage(wn.getHisNode(), wn.getHisWork(), atPara, wn.HisMsgObjs);

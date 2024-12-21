@@ -345,7 +345,7 @@ public class MyJoinFlow extends Entity
 		return WFState.forValue(this.GetValIntByKey(MyFlowAttr.WFState));
 	}
 	public final void setWFState(WFState value) throws Exception {
-		if (value == WFState.Complete)
+		if (value == WFState.CompleteEnd || value == WFState.CompleteByNode)
 		{
 			SetValByKey(MyFlowAttr.WFSta, WFSta.Complete.getValue());
 		}
@@ -376,7 +376,9 @@ public class MyJoinFlow extends Entity
 		WFState ws =this.getWFState();
 		switch (ws)
 		{
-			case Complete:
+			case CompleteByNode:
+				return "已完成（非正常）";
+			case CompleteEnd:
 				return "已完成";
 			case Runing:
 				return "在运行";

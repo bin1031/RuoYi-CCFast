@@ -1,27 +1,30 @@
 package bp.ents;
 
 import bp.da.*;
-import bp.en.*; import bp.en.Map;
+import bp.en.*;
+import bp.en.Map;
 import bp.sys.*;
-import net.sf.json.JSONObject;
+import bp.tools.StringUtils;
+import com.alibaba.fastjson2.JSONObject;
+
 
 public class Glo
 {
-	/** 
+	/**
 	 是否存在
-	 
+
 	 @param classID
 	*/
 	public static boolean IsExitMap(String classID)
 	{
 		return Cache.IsExitMapTS(classID);
 	}
-	public static void SetMap(String classID, String mapData) throws Exception {
+	public static Map SetMap(String classID, String mapData) throws Exception {
 		if (mapData == null)
 		{
 			throw new RuntimeException("err@classID=[" + classID + "]的mapData不能为空.");
 		}
-		JSONObject json = JSONObject.fromObject(mapData);
+		JSONObject json = JSONObject.parseObject(mapData);
 
 		Map myMap = new Map();
 
@@ -35,7 +38,7 @@ public class Glo
 		{
 			myMap.ParaFields = null; //参数字段.
 		}
-
+		myMap.FJSavePath = json.get("FJSavePath").toString();
 			///#endregion 主表信息.
 
 
@@ -79,6 +82,7 @@ public class Glo
 			attr.HelperUrl = dr.getValue("HelperUrl").toString();
 			attr.setMyDataType( myDataType); //类型.
 			attr.setMyFieldType( myFieldType);
+			attr.setUIContralType(UIContralType.forValue(Integer.parseInt(dr.getValue("UIContralType").toString())));
 			myMap.AddAttr(attr);
 		}
 
@@ -95,6 +99,17 @@ public class Glo
 		//数值类型的范围.
 		myMap.SearchFieldsOfNum = json.get("SearchFieldsOfNum").toString();
 
+		//字段查询条件
+		String fields = json.get("searchFields")==null?null:json.get("searchFields").toString();
+		if(fields!=null){
+			DataTable dt = bp.tools.Json.ToDataTable(fields);
+			String searchFields="";
+			for (DataRow dr : dt.Rows)
+			{
+				searchFields+="@"+dr.getValue("label").toString()+"="+dr.getValue("searchKey").toString();
+			}
+			myMap.SearchFields=searchFields;
+		}
 		//查询条件 - 枚举外键的集合.
 		String ass = json.get("searchFKEnums").toString();
 		DataTable dtAss = bp.tools.Json.ToDataTable(ass);
@@ -121,29 +136,42 @@ public class Glo
 
 			///#endregion 查询条件.
 
-		Cache.SetMapTS(classID, myMap);
+		String rms = json.get("rms").toString();
+		DataTable dtrms = bp.tools.Json.ToDataTable(rms);
+		for(DataRow dr : dtrms.Rows)
+		{
+			if ((int)dr.getValue("RefMethodType") == 6)
+			{
+				String classId = dr.getValue("RefDtlClsID").toString();
+				String refDtlClsId = dr.getValue("RefDtlClsID").toString();
+				if(StringUtils.isEmpty(classId) || StringUtils.isEmpty(refDtlClsId)) {
+					continue;
+				}
+				myMap.AddDtl(dr.getValue("RefDtlClsID").toString(), dr.getValue("RefDtlRefPK").toString(),
+						dr.getValue("GroupName").toString());
+			}
+		}
+
+		return myMap;
 
 		//移除该en的缓存
 //		Cache.ClearSQL(classID);
 
 	}
-	/** 
+	/**
 	 获得map的方法
-	 
+
 	 @param tsClassID
-	 @return 
+	 @return
 	*/
 	public static Map GenerMap(String tsClassID)
 	{
 		if (tsClassID == null)
 			throw new RuntimeException("err@错误：tsClassID 不能为null. ");
-
 		String caseTsClassID = tsClassID;
-
 		Map map = Cache.GetMapTS(caseTsClassID);
 		if (map != null)
 			return map;
-
 		throw new RuntimeException("err@没有找到 " + tsClassID + " 的map。");
 	}
 

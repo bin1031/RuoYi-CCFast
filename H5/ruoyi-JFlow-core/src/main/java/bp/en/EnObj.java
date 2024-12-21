@@ -5,6 +5,8 @@ import bp.difference.ContextHolderUtils;
 import bp.difference.SystemConfig;
 import bp.sys.*;
 import bp.web.*;
+import bp.wf.GenerWorkFlow;
+import bp.wf.WFState;
 
 import java.text.DecimalFormat;
 import java.util.*;
@@ -129,6 +131,10 @@ public abstract class EnObj implements Serializable {
             } else if (v.equals("@WebUser.FK_Dept")) {
                 this.SetValByKey(attr.getKey(), WebUser.getDeptNo());
                 continue;
+            }else if (v.equals("@WebUser.DeptNo"))
+            {
+                this.SetValByKey(attr.getKey(),  WebUser.getDeptNo());
+                continue;
             } else if (v.equals("@WebUser.FK_DeptName")) {
                 this.SetValByKey(attr.getKey(), WebUser.getDeptName());
                 continue;
@@ -197,9 +203,10 @@ public abstract class EnObj implements Serializable {
 
         DataTable dt = null;
         if (fk_node != 0 && fk_node != 999999 && fk_flow != null) {
-            String sql2 = "SELECT MyPK,DefVal,UIIsEnable FROM Sys_FrmSln WHERE FK_MapData = '" + fk_mapdata + "' and FK_Flow = '" + fk_flow + "' AND FK_Node = " + fk_node;
+            String sql2 = "SELECT MyPK,DefVal,UIIsEnable FROM Sys_FrmSln WHERE FK_MapData = '" + fk_mapdata + "'  AND FK_Node = " + fk_node;
             dt = DBAccess.RunSQLReturnTable(sql2);
         }
+
 
         Attrs attrs = this.getEnMap().getAttrs();
         boolean isReadonly = true;
@@ -230,6 +237,7 @@ public abstract class EnObj implements Serializable {
             }
 
             String myval = this.GetValStrByKey(attr.getKey());
+            if(DataType.IsNullOrEmpty(myval)==false && myval.contains("@") == false) continue;
 
             // 设置默认值.
             switch (v) {
@@ -252,7 +260,17 @@ public abstract class EnObj implements Serializable {
                         }
                     }
                     continue;
+                case "@WebUser.Tel":
+                    if (isReadonly == true) {
+                        this.SetValByKey(attr.getKey(), WebUser.getTel());
+                    } else {
+                        if (DataType.IsNullOrEmpty(myval) || v.equals(myval)) {
+                            this.SetValByKey(attr.getKey(), WebUser.getTel());
+                        }
+                    }
+                    continue;
                 case "@WebUser.FK_Dept":
+                case "@WebUser.DeptNo":
                     if (isReadonly == true) {
                         this.SetValByKey(attr.getKey(), WebUser.getDeptNo());
                     } else {
@@ -330,11 +348,20 @@ public abstract class EnObj implements Serializable {
                         default:
                             throw new RuntimeException("没有找到指定的时间类型");
                     }
-
                     if (isReadonly == true) {
                         /** if (myval == v)
                          */
-                        this.SetValByKey(attr.getKey(), DataType.getCurrentDateByFormart(dataFormat));
+                        //如果是流程第一个节点，一直获取新数据 @CS律师所
+                        if(DataType.IsNullOrEmpty(fk_node) == false){
+                            if (Integer.toString(fk_node).endsWith("01") == true){
+                                this.SetValByKey(attr.getKey(), DataType.getCurrentDateByFormart(dataFormat));
+                                continue;
+                            }
+                        }
+                        if (DataType.IsNullOrEmpty(myval) || v.equals(myval)) {
+                            this.SetValByKey(attr.getKey(), DataType.getCurrentDateByFormart(dataFormat));
+                        }
+
                     } else {
                         if (DataType.IsNullOrEmpty(myval) || v.equals(myval)) {
                             this.SetValByKey(attr.getKey(), DataType.getCurrentDateByFormart(dataFormat));
@@ -419,9 +446,10 @@ public abstract class EnObj implements Serializable {
         exp = exp.replace("~", "'");
 
         //首先替换加; 的。
-        exp = exp.replace("@WebUser.getNo();", WebUser.getNo());
+        exp = exp.replace("@WebUser.No;", WebUser.getNo());
         exp = exp.replace("@WebUser.Name;", WebUser.getName());
         exp = exp.replace("@WebUser.FK_Dept;", WebUser.getDeptNo());
+        exp = exp.replace("@WebUser.DeptNo;", WebUser.getDeptNo());
         exp = exp.replace("@WebUser.FK_DeptName;", WebUser.getDeptName());
 
         // 替换没有 ; 的 .
@@ -429,6 +457,7 @@ public abstract class EnObj implements Serializable {
         exp = exp.replace("@WebUser.Name", WebUser.getName());
         exp = exp.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
         exp = exp.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
+        exp = exp.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 
         if (exp.contains("@") == false) {
             exp = exp.replace("~", "'");
@@ -565,6 +594,7 @@ public abstract class EnObj implements Serializable {
                     this.SetValByKey(attr.getKey(), WebUser.getName());
                     continue;
                 case "@WebUser.FK_Dept":
+                case "@WebUser.DeptNo":
                     this.SetValByKey(attr.getKey(), WebUser.getDeptNo());
                     continue;
                 case "@WebUser.FK_DeptName":
@@ -643,44 +673,36 @@ public abstract class EnObj implements Serializable {
         Cache.SetMap(this.toString(), null);
         return this.getEnMap();
     }
-
-    ///
-
-
     ///row 存放实体数据的
     /**
      * 实体的 map 信息。
      */
-    //public abstract void EnMap();
-    private final ThreadLocal<Row> local = new ThreadLocal<>();
-
-
     private Row _row = null;
 
     public final Row getRow() {
 
-        Row tmpRow = local.get();
-        if (SystemConfig.getRedisIsEnable()) {
-            if (tmpRow == null) {
-                if (this._row != null) {
-                    String pkval = this._row.get(this.getPK()) == null ? "" : this._row.get(this.getPK()).toString();
-                    if (!DataType.IsNullOrEmpty(pkval)) {
-                        Row row = bp.da.Cache2019.GetRow(this.toString(), pkval);
-                        if (row != null) {
-                            this._row = row;
-                        }
-                        local.set(this._row);
-                    }
-                    return this._row;
-                } else {
-                    this._row = new Row();
-                    this._row.LoadAttrs(this.getEnMap().getAttrs());
-                    return this._row;
-                }
-            }
-            return tmpRow;
-
-        }
+//        if (SystemConfig.getRedisIsEnable()) {
+//            Row tmpRow = local.get();
+//            if (tmpRow == null) {
+//                if (this._row != null) {
+//                    String pkval = this._row.get(this.getPK()) == null ? "" : this._row.get(this.getPK()).toString();
+//                    if (!DataType.IsNullOrEmpty(pkval)) {
+//                        Row row = bp.da.Cache2019.GetRow(this.toString(), pkval);
+//                        if (row != null) {
+//                            this._row = row;
+//                        }
+//                        local.set(this._row);
+//                    }
+//                    return this._row;
+//                } else {
+//                    this._row = new Row();
+//                    this._row.LoadAttrs(this.getEnMap().getAttrs());
+//                    return this._row;
+//                }
+//            }
+//            return tmpRow;
+//
+//        }
         if (this._row == null) {
             this._row = new Row();
             this._row.LoadAttrs(this.getEnMap().getAttrs());
@@ -691,14 +713,14 @@ public abstract class EnObj implements Serializable {
 
     public final void setRow(Row value) throws Exception {
         this._row = value;
-        if (SystemConfig.getRedisIsEnable()) {
+        /*if (SystemConfig.getRedisIsEnable()) {
             if (value == null) {
                 return;
             }
             Object val = this._row.GetValByKey(this.getPK());
             String pkVal = val == null ? "" : val.toString();
             bp.da.Cache2019.PutRow(this.toString(), pkVal, value);
-        }
+        }*/
     }
 
     ///关于属性的操作。
@@ -869,7 +891,9 @@ public abstract class EnObj implements Serializable {
         }
 
         try {
-            return this.getRow().GetValByKey(attrKey).toString();
+            Object obj = this.getRow().GetValByKey(attrKey);
+            if(obj == null) return "";
+            return obj.toString();
         } catch (RuntimeException ex) {
             throw new RuntimeException("@获取值期间出现如下异常：" + ex.getMessage() + "  " + attrKey + " 您没有在类增加这个属性，EnsName=" + this.toString());
         }
@@ -1376,7 +1400,7 @@ public abstract class EnObj implements Serializable {
         return pks;
     }
 
-    public String getPK_Field() throws Exception {
+   /* public String getPK_Field() throws Exception {
         for (Attr attr : this.getEnMap().getAttrs()) {
             switch (attr.getKey()) {
                 case "OID":
@@ -1396,7 +1420,7 @@ public abstract class EnObj implements Serializable {
 
         throw new RuntimeException("@没有给【" + this.getEnDesc() + "】定义主键。");
     }
-
+*/
     public String getPKField() {
         for (Attr attr : this.getEnMap().getAttrs()) {
             switch (attr.getKey()) {

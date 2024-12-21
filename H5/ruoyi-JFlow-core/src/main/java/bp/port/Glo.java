@@ -51,6 +51,26 @@ public class Glo
 		}
 		return strs;
 	}
+
+	public static String GenerEmpNosByDeptLeadersNos(String depts)
+	{
+		if (bp.da.DataType.IsNullOrEmpty(depts) == true)
+			return "";
+		String sql = "SELECT Leader FROM Port_Dept WHERE No IN (" + GenerWhereInSQL(depts) + ")";
+		DataTable dt = DBAccess.RunSQLReturnTable(sql);
+
+		String strs = "";
+		for (DataRow dr : dt.Rows)
+		{
+			if (DataType.IsNullOrEmpty(dr.getValue(0)) == true)
+				continue;
+			strs += dr.getValue(0) + ",";
+		}
+		return strs;
+
+	}
+
+
 	/** 
 	 格式化SQL
 	 

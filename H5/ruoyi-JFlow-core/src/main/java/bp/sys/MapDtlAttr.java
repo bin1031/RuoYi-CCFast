@@ -35,7 +35,8 @@ public class MapDtlAttr extends EntityNoNameAttr
 	 DtlOpenType
 	*/
 	public static final String DtlOpenType = "DtlOpenType";
-	/** 
+	public static final String DtlOpenPara = "DtlOpenPara";
+	/**
 	 行数量
 	*/
 	public static final String RowsOfList = "RowsOfList";

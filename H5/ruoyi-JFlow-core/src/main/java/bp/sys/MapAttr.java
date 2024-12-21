@@ -4,18 +4,21 @@ import bp.da.*;
 import bp.en.*;
 import bp.en.Map;
 import bp.pub.*;
+
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.io.*;
 import java.math.*;
 
-/** 
+/**
  实体属性
 */
 public class MapAttr extends EntityMyPK
 {
 
 		///#region 文本字段参数属性.
-	/** 
+	/**
 	 是否是超大文本？
 	*/
 	public final int getItIsSupperText() {
@@ -31,7 +34,7 @@ public class MapAttr extends EntityMyPK
 	public final void setTextModel(int value)  {
 		this.SetValByKey(MapAttrAttr.TextModel, value);
 	}
-	/** 
+	/**
 	 是否启用二维码？
 	*/
 	public final boolean getItIsEnableQrCode() {
@@ -45,7 +48,7 @@ public class MapAttr extends EntityMyPK
 
 
 		///#region 数值字段参数属性,2017-1-9,liuxc
-	/** 
+	/**
 	 数值字段是否合计(默认true)
 	*/
 	public final boolean getItIsSum() {
@@ -66,7 +69,7 @@ public class MapAttr extends EntityMyPK
 
 
 		///#region 参数属性.
-	/** 
+	/**
 	 是否必填字段
 	*/
 	public final boolean getUIIsInput()  {
@@ -75,7 +78,7 @@ public class MapAttr extends EntityMyPK
 	public final void setUIIsInput(boolean value)  {
 		this.SetValByKey(MapAttrAttr.UIIsInput, value);
 	}
-	/** 
+	/**
 	 在手机端中是否显示
 	*/
 	public final boolean getItIsEnableInAPP()  {
@@ -84,7 +87,7 @@ public class MapAttr extends EntityMyPK
 	public final void setItIsEnableInAPP(boolean value)  {
 		this.SetValByKey(MapAttrAttr.IsEnableInAPP, value);
 	}
-	/** 
+	/**
 	 是否启用高级JS设置
 	*/
 	public final boolean getItIsEnableJS() {
@@ -99,7 +102,7 @@ public class MapAttr extends EntityMyPK
 
 		///#region 属性
 	public EntitiesNoName _ens = null;
-	/** 
+	/**
 	 实体类
 	*/
 	public final EntitiesNoName getHisEntitiesNoName() throws Exception {
@@ -156,7 +159,7 @@ public class MapAttr extends EntityMyPK
 	}
 
 	private DataTable _dt = null;
-	/** 
+	/**
 	 外部数据表
 	*/
 	public final DataTable getHisDT() throws Exception {
@@ -172,13 +175,13 @@ public class MapAttr extends EntityMyPK
 		}
 		return _dt;
 	}
-	/** 
+	/**
 	 是否是导入过来的字段
 	*/
 	public final boolean getItIsTableAttr() {
 		return DataType.IsNumStr(this.getKeyOfEn().replace("F", ""));
 	}
-	/** 
+	/**
 	 转换成属性.
 	*/
 	public final Attr getHisAttr() throws Exception {
@@ -271,7 +274,7 @@ public class MapAttr extends EntityMyPK
 		}
 		return attr;
 	}
-	/** 
+	/**
 	 是否主键
 	*/
 	public final boolean getItIsPK() throws Exception {
@@ -287,7 +290,7 @@ public class MapAttr extends EntityMyPK
 				return false;
 		}
 	}
-	/** 
+	/**
 	 编辑类型
 	*/
 	public final EditType getHisEditType() {
@@ -299,7 +302,7 @@ public class MapAttr extends EntityMyPK
 	public final void setEditType(EditType val)  {
 		this.SetValByKey(MapAttrAttr.EditType, val.getValue());
 	}
-	/** 
+	/**
 	 表单ID
 	*/
 	public final String getFrmID()  {
@@ -308,7 +311,7 @@ public class MapAttr extends EntityMyPK
 	public final void setFrmID(String value)  {
 		this.SetValByKey(MapAttrAttr.FK_MapData, value);
 	}
-	/** 
+	/**
 	 字段名
 	*/
 	public final String getKeyOfEn()  {
@@ -327,7 +330,7 @@ public class MapAttr extends EntityMyPK
 	public final String getLGTypeT() {
 		return this.GetValRefTextByKey(MapAttrAttr.LGType);
 	}
-	/** 
+	/**
 	 描述
 	*/
 	public final String getName() throws Exception {
@@ -387,7 +390,7 @@ public class MapAttr extends EntityMyPK
 	public final void setColSpan(int value)  {
 		this.SetValByKey(MapAttrAttr.ColSpan, value);
 	}
-	/** 
+	/**
 	 默认值
 	*/
 	public final String getDefVal() throws Exception {
@@ -396,7 +399,7 @@ public class MapAttr extends EntityMyPK
 		{
 			if (Objects.equals(s, ""))
 			{
-				return "0";
+				return "";
 			}
 		}
 
@@ -478,7 +481,7 @@ public class MapAttr extends EntityMyPK
 		return this.GetValBooleanByKey(MapAttrAttr.DefVal, false);
 	}
 
-	/** 
+	/**
 	 字段
 	*/
 	public final String getField() {
@@ -545,7 +548,7 @@ public class MapAttr extends EntityMyPK
 	public final String getMyDataTypeStr() {
 		return DataType.GetDataTypeDese(this.getMyDataType());
 	}
-	/** 
+	/**
 	 最大长度
 	*/
 	public final int getMaxLen() throws Exception {
@@ -573,7 +576,7 @@ public class MapAttr extends EntityMyPK
 	public final void setMaxLen(int val)  {
 		this.SetValByKey(MapAttrAttr.MaxLen, val);
 	}
-	/** 
+	/**
 	 最小长度
 	*/
 	public final int getMinLen() {
@@ -582,7 +585,7 @@ public class MapAttr extends EntityMyPK
 	public final void setMinLen(int val)  {
 		this.SetValByKey(MapAttrAttr.MinLen, val);
 	}
-	/** 
+	/**
 	 是否可以为空, 对数值类型的数据有效.
 	*/
 	public final boolean getItIsNull() throws Exception {
@@ -595,7 +598,7 @@ public class MapAttr extends EntityMyPK
 			return true;
 		}
 	}
-	/** 
+	/**
 	 所在的分组
 	*/
 	public final int getGroupID() throws Exception {
@@ -621,7 +624,7 @@ public class MapAttr extends EntityMyPK
 		//    return true;
 		return false;
 	}
-	/** 
+	/**
 	 textbox控件的行数.
 	*/
 	public final int getUIRows() throws Exception {
@@ -634,7 +637,7 @@ public class MapAttr extends EntityMyPK
 		java.math.BigDecimal c = new java.math.BigDecimal(23);
 		return d.divide(c, 0, RoundingMode.HALF_UP).intValue();
 	}
-	/** 
+	/**
 	 高度
 	*/
 	public final int getUIHeightInt() {
@@ -644,7 +647,7 @@ public class MapAttr extends EntityMyPK
 		this.setUIHeight(value);
 	}
 
-	/** 
+	/**
 	 高度
 	*/
 	public final float getUIHeight() {
@@ -659,7 +662,7 @@ public class MapAttr extends EntityMyPK
 	public final int getUIWidthInt() {
 		return (int)this.getUIWidth();
 	}
-	/** 
+	/**
 	 宽度
 	*/
 	public final float getUIWidth() {
@@ -672,7 +675,7 @@ public class MapAttr extends EntityMyPK
 	{
 		return 0;
 	}
-	/** 
+	/**
 	 是否是否可见？
 	*/
 	public final boolean getUIVisible() {
@@ -690,7 +693,7 @@ public class MapAttr extends EntityMyPK
 	public final void setUIIsEnable(boolean val)  {
 		this.SetValByKey(MapAttrAttr.UIIsEnable, val);
 	}
-	/** 
+	/**
 	 是否单独行显示
 	*/
 	public final boolean getUIIsLine() {
@@ -712,7 +715,7 @@ public class MapAttr extends EntityMyPK
 	public final void setItIsSigan(boolean value)  {
 		this.SetValByKey(MapAttrAttr.IsSigan, value);
 	}
-	/** 
+	/**
 	 签名类型
 	*/
 	public final SignType getSignType() throws Exception {
@@ -729,7 +732,7 @@ public class MapAttr extends EntityMyPK
 	public final void setParaFontSize(int value)  {
 		this.SetPara(MapAttrAttr.FontSize, value);
 	}
-	/** 
+	/**
 	 radiobutton的展现方式
 	*/
 	public final int getRBShowModel() {
@@ -739,7 +742,7 @@ public class MapAttr extends EntityMyPK
 		this.SetPara("RBShowModel", value);
 	}
 
-	/** 
+	/**
 	 操作提示
 	*/
 	public final String getParaTip() {
@@ -748,7 +751,7 @@ public class MapAttr extends EntityMyPK
 	public final void setParaTip(String value)  {
 		this.SetPara(MapAttrAttr.Tip, value);
 	}
-	/** 
+	/**
 	 是否数字签名
 	*/
 	public final String getParaSiganField() throws Exception {
@@ -761,7 +764,7 @@ public class MapAttr extends EntityMyPK
 	public final void setParaSiganField(String value)  {
 		this.SetPara(MapAttrAttr.SiganField, value);
 	}
-	/** 
+	/**
 	 签名类型
 	*/
 	public final PicType getPicType() throws Exception {
@@ -774,7 +777,7 @@ public class MapAttr extends EntityMyPK
 	public final void setPicType(PicType value)  {
 		this.SetPara(MapAttrAttr.PicType, value.getValue());
 	}
-	/** 
+	/**
 	 TextBox类型
 	*/
 	public final TBModel getTBModel() {
@@ -783,7 +786,7 @@ public class MapAttr extends EntityMyPK
 	public final void setTBModel(TBModel value)  {
 		this.SetPara(MapAttrAttr.TBModel, value.getValue());
 	}
-	/** 
+	/**
 	 绑定的值
 	*/
 	public final String getUIBindKey()  {
@@ -794,7 +797,7 @@ public class MapAttr extends EntityMyPK
 		this.SetValByKey(MapAttrAttr.UIBindKey, val);
 	}
 
-	/** 
+	/**
 	 关联的表的Key
 	*/
 	public final String getUIRefKey() throws Exception {
@@ -808,7 +811,7 @@ public class MapAttr extends EntityMyPK
 	public final void setUIRefKey(String value)  {
 		this.SetValByKey(MapAttrAttr.UIRefKey, value);
 	}
-	/** 
+	/**
 	 关联的表的Lab
 	*/
 	public final String getUIRefKeyText() throws Exception {
@@ -822,7 +825,7 @@ public class MapAttr extends EntityMyPK
 	public final void setUIRefKeyText(String value)  {
 		this.SetValByKey(MapAttrAttr.UIRefKeyText, value);
 	}
-	/** 
+	/**
 	 标识
 	*/
 	public final String getTag()  {
@@ -831,7 +834,7 @@ public class MapAttr extends EntityMyPK
 	public final void setTag(String value)  {
 		this.SetValByKey(MapAttrAttr.Tag, value);
 	}
-	/** 
+	/**
 	 控件类型
 	*/
 	public final UIContralType getUIContralType() {
@@ -842,7 +845,7 @@ public class MapAttr extends EntityMyPK
 
 	}
 
-	/** 
+	/**
 	 TabIdx
 	*/
 	public final int getTabIdx() {
@@ -851,7 +854,7 @@ public class MapAttr extends EntityMyPK
 	public final void setTabIdx(int value)  {
 		this.SetValByKey(MapAttrAttr.TabIdx, value);
 	}
-	/** 
+	/**
 	 序号
 	*/
 	public final int getIdx() {
@@ -865,7 +868,7 @@ public class MapAttr extends EntityMyPK
 
 
 		///#region 构造方法b
-	/** 
+	/**
 	 实体属性
 	*/
 	public MapAttr()
@@ -880,7 +883,7 @@ public class MapAttr extends EntityMyPK
 		this.SetValByKey(MapAttrAttr.KeyOfEn, key);
 		this.Retrieve(MapAttrAttr.FK_MapData, this.getFrmID(), MapAttrAttr.KeyOfEn, this.getKeyOfEn());
 	}
-	/** 
+	/**
 	 EnMap
 	*/
 	@Override
@@ -895,11 +898,11 @@ public class MapAttr extends EntityMyPK
 
 		map.AddMyPK();
 
-		map.AddTBString(MapAttrAttr.FK_MapData, null, "实体标识", true, true, 1, 100, 20);
-		map.AddTBString(MapAttrAttr.KeyOfEn, null, "属性", true, true, 1, 200, 20);
+		map.AddTBString(MapAttrAttr.FK_MapData, null, "实体标识", true, true, 1, 80, 20);
+		map.AddTBString(MapAttrAttr.KeyOfEn, null, "属性", true, true, 1, 150, 20);
 
-		map.AddTBString(MapAttrAttr.Name, null, "描述", true, false, 0, 200, 20);
-		map.AddTBString(MapAttrAttr.DefVal, null, "默认值", false, false, 0, 400, 20);
+		map.AddTBString(MapAttrAttr.Name, null, "描述", true, false, 0, 100, 20);
+		map.AddTBString(MapAttrAttr.DefVal, null, "默认值", false, false, 0, 50, 20);
 		map.AddTBInt(MapAttrAttr.DefValType, 1, "默认值类型", true, false);
 
 		map.AddTBInt(MapAttrAttr.UIContralType, 0, "控件", true, false);
@@ -952,7 +955,7 @@ public class MapAttr extends EntityMyPK
 		map.AddTBInt(MapAttrAttr.RowSpan, 1, "行数", true, false);
 
 		//显示的分组.
-		map.AddTBString(MapAttrAttr.GroupID, null, "显示的分组", false, true, 0, 20, 20);
+		map.AddTBInt(MapAttrAttr.GroupID, 0, "显示的分组", false, true);
 
 		map.AddBoolean(MapAttrAttr.IsEnableInAPP, true, "是否在移动端中显示", true, true);
 
@@ -961,6 +964,11 @@ public class MapAttr extends EntityMyPK
 		map.AddTBString(MapAttrAttr.CSSLabel, "0", "CSSLabel标签样式", true, false, 0, 50, 20);
 		map.AddTBInt(MapAttrAttr.Idx, 0, "序号", true, false);
 		map.AddTBString(MapAttrAttr.ICON, "0", "ICON", true, false, 0, 50, 20);
+		map.AddBoolean("EnableAG", false, "自动生成编号", true, true, true);
+		map.AddTBString("AGPrefixRule", "userNo", "编号前缀", true, true,0,20,20);
+		map.AddTBString("AGCustomPrefix", null, "自定义前缀", true, false, 0, 400, 20, false);
+		map.AddTBInt("AGRule", 1, "编号规则", true,false);
+
 		//参数属性.
 		map.AddTBAtParas(4000);
 
@@ -973,20 +981,20 @@ public class MapAttr extends EntityMyPK
 
 		///#endregion
 
-	/** 
+	/**
 	 移动插入
-	 
+
 	 @param insertPK
-	 @return 
+	 @return
 	*/
 	public final String InsertTo(String insertPK) throws Exception {
 		this.DoOrderInsertTo("Idx", insertPK, MapAttrAttr.GroupID);
 		return "执行成功.";
 	}
-	/** 
+	/**
 	 保存大块html文本
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String SaveBigNoteHtmlText(String text) throws Exception {
 		String file = bp.difference.SystemConfig.getPathOfDataUser() + "CCForm" + File.separator + "BigNoteHtmlText" + File.separator + this.getFrmID() + ".htm";
@@ -1014,10 +1022,10 @@ public class MapAttr extends EntityMyPK
 
 		return "删除成功！";
 	}
-	/** 
+	/**
 	 读取大块html文本
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String ReadBigNoteHtmlText() throws Exception {
 		String doc = "";
@@ -1065,17 +1073,187 @@ public class MapAttr extends EntityMyPK
 		}
 		return "执行成功！";
 	}
-	/** 
+
+	/**
+	 * 强制转换类型
+	 * @param fieldConvertType
+	 * @return
+	 */
+	public String DoTurnQZFieldType(int fieldConvertType)
+	{
+		try
+		{
+			int oldMyDataType = this.getMyDataType();
+			String msg = getFieldType(fieldConvertType);
+			if (msg.contains("err@"))
+			{
+				return msg;
+			}
+
+			MapData md = new MapData();
+			md.setNo(this.getFrmID());
+			if(md.RetrieveFromDBSources()==0){
+				this.DirectUpdate();
+				return "更新成功";
+			}
+			//int,float,double,date,datetime,boolean,money
+			if (DBAccess.IsExitsTableCol(md.getPTable(), this.getField()) && (oldMyDataType == (DataType.AppString) || oldMyDataType == (DataType.AppDate) || oldMyDataType == (DataType.AppDateTime))
+					&& (fieldConvertType == (DataType.AppFloat) || fieldConvertType == (DataType.AppDouble) ||
+					fieldConvertType == (DataType.AppInt) || fieldConvertType == (DataType.AppMoney)))
+			{
+
+				String fieldBak = this.getField() + "Bak";
+
+				//把字段名更新.
+				if (DBAccess.IsExitsTableCol(md.getPTable(), fieldBak) == true)
+					DBAccess.DropTableColumn(md.getPTable(), fieldBak);
+
+				DBAccess.RenameTableField(md.getPTable(), this.getField(), fieldBak);
+
+				//创建列
+				DBAccess.CreateTableColumn(md.getPTable(), this.getField(), fieldConvertType, this.getName(), this.getDefVal());
+
+				//设置为0.
+				DBAccess.RunSQL("UPDATE " + md.getPTable() + " SET " + this.getField() + "=0 ");
+
+				String sql = "SELECT  OID," + fieldBak + " FROM " + md.getPTable() + " WHERE 1=1";
+				String ptable = md.getPTable();
+				DataTable dt = DBAccess.RunSQLReturnTable(sql);
+
+				String sqls = "";
+				for (DataRow dr : dt.Rows)
+				{
+					String oid = dr.getValue(0).toString();
+					String val = String.valueOf(dr.getValue(1));
+
+					if (fieldConvertType == (DataType.AppFloat))
+					{
+						try{
+							float result=Float.parseFloat(val);
+							sqls += "UPDATE " + ptable + " SET " + this.getField() + "=" + result + " WHERE OID=" + oid + ";";
+						}catch(Exception ex){
+
+						}
+					}
+				}
+				DBAccess.RunSQLs(sqls);
+			}
+			this.Update();
+			return "执行成功,请刷新重新打开";
+		}
+		catch (Exception ex)
+		{
+			return ex.getMessage();
+		}
+	}
+
+	/***
+	 * 类型转换
+	 * @param fieldType
+	 * @return
+	 */
+	public String DoTurnFieldType(int fieldType) {
+
+		try {
+			int oldMyDataType = this.getMyDataType();
+			String msg = getFieldType(fieldType);
+			if (msg.contains("err@")) {
+				return msg;
+			}
+			//int,float,double,date,datetime,boolean,money
+
+			MapData md = new MapData();
+			md.setNo(this.getFrmID());
+			if(md.RetrieveFromDBSources()==0){
+				this.DirectUpdate();
+				return "更新成功";
+			}
+			//只针对于字符类型转数值类型
+			if (DBAccess.IsExitsTableCol(md.getPTable(), this.getField()) && (oldMyDataType == (DataType.AppString) || oldMyDataType == (DataType.AppDate) || oldMyDataType == (DataType.AppDateTime))
+					&& (fieldType == (DataType.AppFloat) || fieldType == (DataType.AppDouble) ||
+					fieldType == (DataType.AppInt) || fieldType == (DataType.AppMoney))) {
+				//检查是否符合数据规范.
+				String sql = "SELECT  " + this.getField() + " FROM " + md.getPTable() + " WHERE 1=1";
+				DataTable dt = DBAccess.RunSQLReturnTable(sql);
+
+				for (DataRow dr : dt.Rows) {
+					String val = String.valueOf(dr.getValue(0));
+					if (val == null || DataType.IsNullOrEmpty(val))
+						continue;
+					try {
+						Float.parseFloat(val);
+					} catch (Exception ex) {
+						throw new Exception("err@执行失败,请使用强制转换功能");
+					}
+				}
+				//符合规范.
+				if (oldMyDataType==DataType.AppString || oldMyDataType==DataType.AppDate || oldMyDataType==DataType.AppDateTime)
+				{
+					String updataSql = "update " + md.getPTable() + " set " + this.getField() + "=0 where ISNULL(" + this.getField() + ") or " + this.getField() + "=''";
+					DBAccess.RunSQL(updataSql);
+				}
+
+			}
+			this.Update();
+			return "执行成功,请刷新重新打开";
+		} catch (Exception ex) {
+			return ex.getMessage();
+		}
+
+	}
+	/***
+	 * 检测转换字段类型
+	 * @param fieldType
+	 * @return
+	 */
+	public String getFieldType(int fieldType)
+	{
+		int oldMyDataType = this.getMyDataType();
+		if (fieldType==DataType.AppDate)
+		{
+			this.setMyDataType(DataType.AppDate);
+		}
+		else if (fieldType== (DataType.AppDateTime))
+		{
+			this.setMyDataType(DataType.AppDateTime);
+		}
+		else if (fieldType == (DataType.AppInt))
+		{
+			this.setMyDataType(DataType.AppInt);
+		}
+		else if (fieldType == (DataType.AppBoolean))
+		{
+			this.setMyDataType(DataType.AppBoolean);
+		}
+		else if (fieldType == (DataType.AppFloat))
+		{
+			this.setMyDataType(DataType.AppFloat);
+		}
+		else if (fieldType == (DataType.AppMoney))
+		{
+			this.setMyDataType(DataType.AppMoney);
+		}
+		else
+		{
+			return "err@字段类型不存在";
+		}
+		if (oldMyDataType == this.getMyDataType())
+		{
+			return "err@此字段已是此类型";
+		}
+		return "";
+	}
+	/**
 	 生成他的外键字典数据,转化为json.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String GenerHisFKData() throws Exception {
 		SFTable sf = new SFTable(this.getUIBindKey());
 		return bp.tools.Json.ToJson(sf.GenerHisDataTable());
 	}
 
-	/** 
+	/**
 	 下移
 	*/
 	public final String DoDown() throws Exception
@@ -1090,7 +1268,7 @@ public class MapAttr extends EntityMyPK
 		}
 		return "执行成功";
 	}
-	/** 
+	/**
 	 上移for 明细表.
 	*/
 	public final String DoUpForMapDtl() throws Exception {
@@ -1110,7 +1288,7 @@ public class MapAttr extends EntityMyPK
 		}
 		return "执行成功";
 	}
-	/** 
+	/**
 	 下移 for 明细表.
 	*/
 	public final String DoDownForMapDtl() throws Exception {
@@ -1231,13 +1409,17 @@ public class MapAttr extends EntityMyPK
 								sql = "ALTER TABLE " + md.getPTable() + " ALTER column " + this.getField() + " NVARCHAR(" + this.getMaxLen() + ")";
 								break;
 							case MySQL:
+							case GBASE8CByMySQL:
+							case GBASE8A:
 								if(this.getMaxLen()>= 4000)
 									sql = "ALTER table " + md.getPTable() + " modify " + this.getField() + " text";
-								else
-									sql = "ALTER table " + md.getPTable() + " modify " + this.getField() + " NVARCHAR(" + this.getMaxLen() + ")";
+								else{
+									sql = "ALTER table " + md.getPTable() + " modify " + this.getField() + " NVARCHAR(" + this.getMaxLen() + ") COMMENT '" + attr.getName() + "'";
+								}
 								break;
 							case Oracle:
 							case DM:
+							case GBASE8CByOracle:
 								sql = "ALTER table " + md.getPTable() + " modify " + this.getField() + " VARCHAR2(" + this.getMaxLen() + ")";
 								break;
 							case KingBaseR3:
@@ -1285,10 +1467,10 @@ public class MapAttr extends EntityMyPK
 
 		return super.beforeUpdate();
 	}
-	/** 
+	/**
 	 插入之间需要做的事情.
-	 
-	 @return 
+
+	 @return
 	*/
 	@Override
 	protected boolean beforeInsert() throws Exception
@@ -1338,12 +1520,6 @@ public class MapAttr extends EntityMyPK
 			return false;
 		   // throw new Exception("@在[" + this.MyPK + "]已经存在字段名称[" + this.getName() +"]字段[" + this.getKeyOfEn() + "]");
 		}
-
-		if (this.getIdx() == 0)
-		{
-			this.setIdx(DBAccess.RunSQLReturnValInt("SELECT MAX(Idx) FROM Sys_MapAttr WHERE FK_MapData='" + this.getFrmID() + "'", 0) + 1);
-		}
-
 		//
 		if (this.getGroupID() == 0)
 		{
@@ -1351,6 +1527,8 @@ public class MapAttr extends EntityMyPK
 		}
 
 		this.setMyPK(this.getFrmID() + "_" + this.getKeyOfEn());
+		DateTimeFormatter dtf = DateTimeFormatter.ofPattern("MMddHHmmss");
+		this.setIdx(Integer.parseInt(dtf.format(LocalDateTime.now())));
 
 		return super.beforeInsert();
 	}
@@ -1385,10 +1563,10 @@ public class MapAttr extends EntityMyPK
 
 		super.afterUpdate();
 	}
-	/** 
+	/**
 	 删除之前
-	 
-	 @return 
+
+	 @return
 	*/
 	@Override
 	protected boolean beforeDelete() throws Exception

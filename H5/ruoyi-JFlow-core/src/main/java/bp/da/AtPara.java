@@ -22,6 +22,12 @@ public class AtPara  implements Serializable
 			return;
 		}
 
+		if (para.contains("@") == false)
+		{
+			this._HisHT = bp.tools.Json.JsonToHashtable(para);
+			return;
+		}
+
 		String[] strs = para.split("[@]", -1);
 		for (String str : strs)
 		{

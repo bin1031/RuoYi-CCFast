@@ -27,7 +27,11 @@ public class SysEnumMainAttr extends EntityNoNameAttr
 	 有没有明细？
 	*/
 	public static final String IsHaveDtl = "IsHaveDtl";
-	/** 
+	/**
+	 * 枚举类型
+	 */
+	public static final String EnumType = "EnumType";
+	/**
 	 是否有参数.
 	*/
 	public static final String AtPara = "AtPara";

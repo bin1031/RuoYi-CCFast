@@ -15,7 +15,7 @@ import java.util.Objects;
 /**
  * 有道Http工具类
  */
-public class HttpUtil {
+public class OkHttpUtil {
 
     private static OkHttpClient httpClient = new OkHttpClient.Builder().build();
 
@@ -102,5 +102,13 @@ public class HttpUtil {
             System.out.println("request exec error: " + ioException.getMessage());
         }
         return null;
+    }
+    public static void main(String[] args) {
+//        String eurl="http://59.212.146.96:85/encrypt/encryptVal";
+//        String durl="http://59.212.146.96:85/encrypt/decryptVal";
+//        Map<String, String> param=new HashMap<>();
+//        param.put("val","13225315328");
+//        String r=doPost(eurl,param,"","");
+//        System.out.println(r);
     }
 }

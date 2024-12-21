@@ -4,27 +4,31 @@ import bp.da.DataType;
 import bp.da.Log;
 import bp.difference.ContextHolderUtils;
 import bp.sys.Glo;
-import com.google.gson.Gson;
-import com.google.gson.JsonObject;
-import net.sf.json.JSON;
+import bp.web.WebUser;
 import org.apache.http.protocol.HttpContext;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.PrintStream;
 import java.io.PrintWriter;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.math.BigDecimal;
 import java.net.URLDecoder;
 import java.util.Enumeration;
+import java.util.HashMap;
 import java.util.Hashtable;
+import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public abstract class DirectoryPageBase {
 	/**
 	 * 获得Form数据.
-	 * 
+	 *
 	 * param key
 	 *            key
 	 * @return 返回值
@@ -57,7 +61,7 @@ public abstract class DirectoryPageBase {
 
 	/**
 	 * 获得Form数据.
-	 * 
+	 *
 	 * param key
 	 *            key
 	 * @return 返回值
@@ -105,9 +109,9 @@ public abstract class DirectoryPageBase {
 			return 1;
 		return Integer.parseInt(str);
 	}
-	public String getDomain()throws Exception
+	public String getDomainExt()throws Exception
 	{
-		String str = this.GetRequestVal("Domain");
+		String str = this.GetRequestVal("DomainExt");
 		if (DataType.IsNullOrEmpty(str) == true)
 			return null;
 		return str;
@@ -121,7 +125,7 @@ public abstract class DirectoryPageBase {
 
 		String str = this.GetRequestVal("OrgNo");
 		if (DataType.IsNullOrEmpty(str) == true)
-			return null;
+			return WebUser.getOrgNo();
 		return str;
 
 	}
@@ -147,7 +151,7 @@ public abstract class DirectoryPageBase {
 
 	/**
 	 * 执行方法
-	 * 
+	 *
 	 * param myEn
 	 *            对象名
 	 * param methodName
@@ -187,7 +191,7 @@ public abstract class DirectoryPageBase {
 			String errInfo = "err@页面类[" + myEn.toString() + ",方法[" + methodName + "]执行错误.";
 			errInfo += "\t\n@参数:" + myParas;
 			errInfo += "\t\n@Msg:" + msg;
-//			errInfo += "\t\n@getStackTrace:" + e.getStackTrace();
+			errInfo += "\t\n@后台堆栈信息:" + getLastCausedBy(e);
 			Log.DebugWriteError("bp.wf.HttpHangerBase.DoMethod()" + errInfo);
 			return errInfo;
 		}
@@ -196,17 +200,53 @@ public abstract class DirectoryPageBase {
 																		// 实例反射的方法或构造函数。
 	}
 
+	private static final Pattern CAUSED_BY_PATTERN = Pattern.compile("Caused by: (.*?)\\s+at (.+?):(\\d+)");
+
+	/**
+	 * 获取堆栈信息，最后一个Caused By
+	 * @param e
+	 * @return 最终错误信息及行号
+	 */
+	public static String getLastCausedBy(Throwable e){
+		// 构建一个包含异常消息和堆栈跟踪的字符串
+		StringBuilder sb = new StringBuilder();
+		sb.append("堆栈信息: ").append(e.getMessage()).append(System.lineSeparator());
+		ByteArrayOutputStream baos = new ByteArrayOutputStream();
+		e.printStackTrace(new PrintStream(baos));
+		String stackTrace = baos.toString();
+		sb.append(stackTrace);
+
+		Matcher matcher = CAUSED_BY_PATTERN.matcher(sb);
+		String lastCausedBy = null;
+		String lastFileName = null;
+		String lastLineNumber = null;
+
+		while (matcher.find()) {
+			lastCausedBy = matcher.group(1).trim();
+			lastFileName = matcher.group(2).trim();
+			lastLineNumber = matcher.group(3);
+		}
+
+		// 如果没有找到匹配的Caused by，则返回null或适当的消息
+		if (lastCausedBy == null) {
+			return "No Caused by found";
+		}
+
+		// 返回最后一个Caused by和其行号（如果找到）
+		return String.format("Last Caused by: %s in %s:%s)", lastCausedBy, lastFileName, lastLineNumber);
+	}
+
 	/**
 	 * 执行默认的方法名称
-	 * 
+	 *
 	 * @return 返回执行的结果
 	 * @throws Exception
 	 */
 	protected String DoDefaultMethod() throws Exception {
-		
+
 		if (this.getDoType().contains(">")==true)
 			return "err@非法的脚本植入";
-		
+
 		return "@子类没有重写该[" + this.getDoType() + "]方法.";
 	}
 
@@ -229,7 +269,7 @@ public abstract class DirectoryPageBase {
 		try{
 			if (ht != null && ht.containsKey(param))
 			{
-				String myval = ht.get(param) instanceof String ? (String)ht.get(param) : null;
+				String myval = ht.get(param) instanceof String ? ht.get(param).toString() : null;
 				if(myval == null)
 					return null;
 				try{
@@ -246,6 +286,9 @@ public abstract class DirectoryPageBase {
 					return null;
 			}
 			try{
+				if(val.contains("＇")){
+					val=val.replaceAll("＇","'");
+				}
 				return URLDecoder.decode(val, "UTF-8");
 			}catch(Exception e){
 				return val;
@@ -264,7 +307,7 @@ public abstract class DirectoryPageBase {
 
 	/**
 	 * 公共方法获取值
-	 * 
+	 *
 	 * param param
 	 *            参数名
 	 * @return
@@ -283,7 +326,7 @@ public abstract class DirectoryPageBase {
 
 	/**
 	 * 公共方法获取值
-	 * 
+	 *
 	 * param param
 	 * @return
 	 */
@@ -309,7 +352,7 @@ public abstract class DirectoryPageBase {
 
 	/**
 	 * 数据
-	 * 
+	 *
 	 * param param
 	 * @return
 	 */
@@ -352,7 +395,7 @@ public abstract class DirectoryPageBase {
 		rawUrl = "&" + rawUrl.substring(rawUrl.indexOf('?') + 1);
 		String[] paras = rawUrl.split("[&]", -1);
 		for (String para : paras) {
-			
+
 			if (para == null || para.equals("") || para.contains("=") == false) {
 				continue;
 			}
@@ -363,15 +406,15 @@ public abstract class DirectoryPageBase {
 
 			urlExt += "&" + para;
 		}
-		
+
 		 Enumeration enu = getRequest().getParameterNames();
 		while (enu.hasMoreElements())
 		{
-			
+
 			String key = (String) enu.nextElement();
 			 if (urlExt.contains(key+"=") == true)
               continue;
-			
+
 			 urlExt += "&" + key + "=" + getRequest().getParameter(key);
 		}
 
@@ -398,7 +441,7 @@ public abstract class DirectoryPageBase {
 		}
 		return str;
 	}
-	
+
 
 	public String getName() throws Exception {
 		String str = getRequest().getParameter("Name");
@@ -437,7 +480,7 @@ public abstract class DirectoryPageBase {
 		if (str == null || str.equals("") || str.equals("null")) {
 			str = this.GetRequestVal("FK_MapData");
 		}
-		
+
 		if (str == null || str.equals("") || str.equals("null")) {
 			str = this.GetRequestVal("FrmID");
 		}
@@ -450,7 +493,7 @@ public abstract class DirectoryPageBase {
 
 		return str;
 	}
-	
+
 	public final String getTreeEnsName()throws Exception {
 		String str = this.GetRequestVal("TreeEnsName");
 
@@ -482,8 +525,10 @@ public abstract class DirectoryPageBase {
 		return str;
 	}
 
-	public final String getFK_Event() {
+	public final String getEventNo() {
 		String str = this.GetRequestVal("FK_Event");
+		if (DataType.IsNullOrEmpty(str))
+			str = this.GetRequestVal("EventNo");
 		if (str == null || str.equals("") || str.equals("null"))
 			return null;
 		return str;
@@ -567,7 +612,7 @@ public abstract class DirectoryPageBase {
 		}
 		return str;
 	}
-	 
+
 
 	public final int getPNodeID() {
 		String str = this.GetRequestVal("PNodeID");
@@ -578,7 +623,7 @@ public abstract class DirectoryPageBase {
 		return Integer.parseInt(str);
 	}
 
-	public final long getPFID() { 
+	public final long getPFID() {
 		String str = getRequest().getParameter("PFID");
 		if (str == null || str.equals("") || str.equals("null")) {
 			return 0;
@@ -592,12 +637,24 @@ public abstract class DirectoryPageBase {
 	public final String getFlowNo()
 	{
 		String str = this.GetRequestVal("FK_Flow");
-		if (str == null)
+		if (DataType.IsNullOrEmpty(str))
 			str = this.GetRequestVal("FlowNo");
 		if (str == null || str.equals("") || str.equals("null"))
 			return null;
+		if(DataType.IsNullOrEmpty(str) == false)
+			return bp.wf.Dev2Interface.Flow_TurnFlowMark2FlowNo(str);
 		return str;
 	}
+	public String getMsg()
+	{
+		String str = this.GetRequestVal("Msg");
+		if (DataType.IsNullOrEmpty(str) == true)
+		{
+			return null;
+		}
+		return str;
+	}
+
 	/**
 	 人员编号
 	 */
@@ -619,7 +676,7 @@ public abstract class DirectoryPageBase {
 
 		return Integer.parseInt(str);
 	}
-	
+
 	/**
 	 * 节点ID
 	 */
@@ -655,7 +712,7 @@ public abstract class DirectoryPageBase {
 	{
 		return this.GetRequestValInt("ToNodeID");
 	}
-	public final long getFID() { 
+	public final long getFID() {
 		String str = getRequest().getParameter("FID");
 		if (str == null || str.equals("") || str.equals("null")) {
 			return 0;
@@ -682,10 +739,14 @@ public abstract class DirectoryPageBase {
 		if (str == null || str.equals("") || str.equals("null"))
 			str = this.GetRequestVal("OID");
 
+		// For: QDingShuKe
+		if (str == null || str.equals("") || str.equals("null"))
+			str = this.GetRequestVal("instanceId");
+
 		if (str == null || str.equals("") || str.equals("null"))
 			return 0;
 
-		return Integer.parseInt(str);
+		return Long.parseLong(str);
 	}
 	public void setWorkID(long value){
 		_workID = value;
@@ -750,7 +811,7 @@ public abstract class DirectoryPageBase {
 
 	/**
 	 * 获得Int数据
-	 * 
+	 *
 	 * param key
 	 * @return
 	 */
@@ -782,7 +843,7 @@ public abstract class DirectoryPageBase {
 		// String str = this.context.Request.QueryString["RefPKVal");
 		String str = this.getRequest().getParameter("RefPKVal");
 		if (str == null) {
-			return "1";
+			str = "0";
 		}
 		return str;
 	}
@@ -813,7 +874,7 @@ public abstract class DirectoryPageBase {
 	/// #region 属性参数.
 	/**
 	 * @于庆海翻译.
-	 * 
+	 *
 	 */
 	public String getPKVal() {
 		String str = this.GetRequestVal("PKVal");
@@ -863,7 +924,23 @@ public abstract class DirectoryPageBase {
 		return ContextHolderUtils.getResponse();
 	}
 
+	/**
+	 * 获取请求的表单数据
+	 * @return FormData
+	 */
+	public static Map<String, String> getFormData() {
+		HttpServletRequest request = ContextHolderUtils.getRequest();
+		Map<String, String> formData = new HashMap<>();
+		Enumeration<String> parameterNames = request.getParameterNames();
 
+		while (parameterNames.hasMoreElements()) {
+			String paramName = parameterNames.nextElement();
+			String paramValue = request.getParameter(paramName);
+			formData.put(paramName, paramValue);
+		}
+
+		return formData;
+	}
 
 	public final int getIsWap() {
 		if(ContextHolderUtils.getRequest().getParameter("IsWap")==null)
@@ -992,34 +1069,5 @@ public abstract class DirectoryPageBase {
 			return null;
 		return str;
 	}
-
-
-	/**
-	 * 输出Alert
-	 * param response
-	 * param msg
-	 * @throws IOException
-	 */
-	protected void printAlert(HttpServletResponse response, String msg) throws IOException{
-		response.setContentType("text/html; charset=utf-8");
-		PrintWriter out = response.getWriter();
-		out.write("<script language='javascript'>alert('" + msg + "');</script>");
-		out.flush();
-	}
-	protected void printAlertReload(HttpServletResponse response, String msg,String url) throws IOException{
-		response.setContentType("text/html; charset=utf-8");
-		PrintWriter out = response.getWriter();
-		out.write("<script language='javascript'>alert('" + msg + "');window.location.href='"+url+"';</script>");
-		out.flush();
-	}
-
-
-	protected void winClose(HttpServletResponse response) throws IOException{
-		response.setContentType("text/html; charset=utf-8");
-		PrintWriter out = response.getWriter();
-		out.write("<script language='javascript'> window.close();</script>");
-		out.flush();
-	}
-
 
 }

@@ -31,6 +31,7 @@
         <velocity.version>2.3</velocity.version>
         <log4j2.version>2.17.0</log4j2.version>
         <pinyin4j.version>2.5.0</pinyin4j.version>
+        <commons-io.version>2.11.0</commons-io.version>
 
         <!-- XML文件的读取 -->
         <dom4j.version>1.6.1</dom4j.version>

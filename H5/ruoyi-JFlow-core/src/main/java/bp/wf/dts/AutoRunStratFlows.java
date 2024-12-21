@@ -1,11 +1,13 @@
 package bp.wf.dts;
 
 import bp.da.*;
+import bp.tools.StringHelper;
 import bp.web.*;
 import bp.en.*; import bp.en.Map;
 import bp.sys.*;
 import bp.*;
 import bp.wf.*;
+import bp.wf.template.Task;
 
 import java.time.format.DateTimeFormatter;
 import java.util.*;
@@ -225,10 +227,10 @@ public class AutoRunStratFlows extends Method
 					msg += "<br>触发了:指定人员按时运行.";
 					this.SpecEmp(fl);
 					continue;
-				case SelectSQLModel: //按数据集合驱动的模式执行。
+				case SelectSQLModel: //按数据集启动。
 					this.SelectSQLModel(fl);
 					continue;
-				case WF_TaskTableInsertModel: //按数据集合驱动的模式执行。
+				case WF_TaskTableInsertModel: //触发式启动。
 					this.WF_TaskTableInsertModel(fl);
 					continue;
 				case SpecEmpAdv: //指定人员按时运行 高级模式.。
@@ -412,22 +414,163 @@ public class AutoRunStratFlows extends Method
 	 
 	 @param fl
 	*/
-	public final void WF_TaskTableInsertModel(Flow fl)
-	{
+	public final void WF_TaskTableInsertModel(Flow fl) throws Exception {
+
+		String info = "";
+		String sql = "SELECT * FROM WF_Task WHERE TaskSta=0 AND FK_Flow='" + fl.getNo() + "' ORDER BY Starter";
+		DataTable dt = null;
+		try
+		{
+			dt = DBAccess.RunSQLReturnTable(sql);
+		}
+		catch (java.lang.Exception e)
+		{
+			Task ta = new Task();
+			ta.CheckPhysicsTable();
+			dt = DBAccess.RunSQLReturnTable(sql);
+		}
+
+		///#region 自动启动流程
+		for (DataRow dr : dt.Rows)
+		{
+			String mypk = dr.getValue("MyPK").toString();
+			String taskSta = dr.getValue("TaskSta").toString();
+			String paras = dr.getValue("Paras").toString();
+			String starter = dr.getValue("Starter").toString();
+			String fk_flow = dr.getValue("FK_Flow").toString();
+
+			//获得到达的节点，与接受人。
+			String toEmps = dr.getValue("ToEmps").toString();
+			if (DataType.IsNullOrEmpty(toEmps))
+			{
+				toEmps = null;
+			}
+
+			String toNodeStr = dr.getValue("ToNode").toString();
+			int toNodeID = 0;
+			if (DataType.IsNullOrEmpty(toNodeStr) == false)
+			{
+				toNodeID = Integer.parseInt(toNodeStr);
+			}
+
+			String startDT = dr.getValue("StartDT").toString();
+			if (StringHelper.isNullOrEmpty(startDT) == false)
+			{
+				/*如果设置了发起时间,就检查当前时间是否与现在的时间匹配.*/
+				if (LocalDateTime.now().compareTo(LocalDateTime.parse(startDT)) < 0)
+				{
+					continue;
+				}
+			}
+			long workID = 0;
+			try
+			{
+				String fTable = "ND" + Integer.parseInt(fl.getNo() + "01");
+				MapData md = new MapData(fTable);
+				//sql = "";
+				sql = "SELECT * FROM " + md.getPTable() + " WHERE MainPK='" + mypk + "' AND WFState=1";
+				try
+				{
+					if (DBAccess.RunSQLReturnTable(sql).Rows.size() != 0)
+					{
+						continue;
+					}
+				}
+				catch (java.lang.Exception e)
+				{
+					info += "开始节点表单表:" + fTable + "没有设置的默认字段MainPK. " + sql;
+					continue;
+				}
+
+				if (!Objects.equals(WebUser.getNo(), starter))
+				{
+					WebUser.Exit();
+					bp.port.Emp empadmin = new bp.port.Emp(starter);
+					WebUser.SignInOfGener(empadmin);
+				}
+
+				//创建workid.
+				workID = bp.wf.Dev2Interface.Node_CreateBlankWork(fk_flow);
+
+				Node nd = new Node(Integer.parseInt(fk_flow + "01"));
+				Work wk = nd.getHisWork();
+				wk.setOID(workID);
+				wk.RetrieveFromDBSources();
+
+				String[] strs = paras.split("[@]", -1);
+				for (String str : strs)
+				{
+					if (StringHelper.isNullOrEmpty(str))
+					{
+						continue;
+					}
+
+					if (str.contains("=") == false)
+					{
+						continue;
+					}
+
+					String[] kv = str.split("[=]", -1);
+					wk.SetValByKey(kv[0], kv[1]);
+				}
+
+				wk.SetValByKey("MainPK", mypk);
+				wk.Update();
+
+				WorkNode wn = new WorkNode(wk, fl.getHisStartNode());
+				String msg = "";
+				if (toNodeID == 0)
+				{
+					msg = wn.NodeSend(null, toEmps).ToMsgOfText();
+				}
+				else
+				{
+					msg = wn.NodeSend(new Node(toNodeID), toEmps).ToMsgOfText();
+				}
+
+				msg = msg.replace("'", "~");
+
+				DBAccess.RunSQL("UPDATE WF_Task SET TaskSta=1,Msg='" + msg + "' WHERE MyPK='" + mypk + "'");
+			}
+			catch (RuntimeException ex)
+			{
+				//删除流程数据
+				if (workID != 0)
+				{
+					bp.wf.Dev2Interface.Flow_DoDeleteFlowByReal(workID);
+				}
+
+				//如果发送错误。
+				info += ex.getMessage();
+				String msg = ex.getMessage();
+				try
+				{
+					DBAccess.RunSQL("UPDATE WF_Task SET TaskSta=2,Msg='" + msg + "' WHERE MyPK='" + mypk + "'");
+				}
+				catch (java.lang.Exception e)
+				{
+					Task TK = new Task();
+					TK.CheckPhysicsTable();
+				}
+			}
+		}
+		///#endregion 自动启动流程
 	}
 
 	public final void SelectSQLModel(Flow fl) throws Exception {
 
 			///#region 读取数据.
-		MapExt me = new MapExt();
-		me.setMyPK(MapExtXmlList.StartFlow + "_ND" + Integer.parseInt(fl.getNo()) + "01");
-		int i = me.RetrieveFromDBSources();
-		if (i == 0)
-		{
-			return;
-		}
+//		MapExt me = new MapExt();
+//		me.setMyPK(MapExtXmlList.StartFlow + "_ND" + Integer.parseInt(fl.getNo()) + "01");
+//		int i = me.RetrieveFromDBSources();
+//		if (i == 0)
+//		{
+//			return;
+//		}
+		String tag = fl.getRunObj();
+		tag = bp.wf.Glo.DealExp(tag, null); //处理sql表达式
 
-		if (DataType.IsNullOrEmpty(me.getTag()))
+		if (DataType.IsNullOrEmpty(tag))
 		{
 			Log.DebugWriteError("没有为流程(" + fl.getName() + ")的开始节点设置发起数据,请参考说明书解决.");
 			return;
@@ -441,7 +584,7 @@ public class AutoRunStratFlows extends Method
 			///#region 检查数据源是否正确.
 		String errMsg = "";
 		// 获取主表数据.
-		DataTable dtMain = DBAccess.RunSQLReturnTable(me.getTag());
+		DataTable dtMain = DBAccess.RunSQLReturnTable(tag);
 		if (dtMain.Rows.size() == 0)
 		{
 			Log.DebugWriteError("流程(" + fl.getName() + ")此时无任务.");
@@ -516,23 +659,23 @@ public class AutoRunStratFlows extends Method
 
 			// 获取从表数据.
 			DataSet ds = new DataSet();
-			String[] dtlSQLs = me.getTag1().split("[*]", -1);
-			for (String sqlDtl : dtlSQLs)
-			{
-				if (DataType.IsNullOrEmpty(sqlDtl))
-				{
-					continue;
-				}
-
-				//替换变量.
-				String mySqlDtl = sqlDtl.replace("@MainPK", mainPK);
-
-				String[] tempStrs = mySqlDtl.split("[=]", -1);
-				String dtlName = tempStrs[0];
-				DataTable dtlTable = DBAccess.RunSQLReturnTable(mySqlDtl.replace(dtlName + "=", ""));
-				dtlTable.TableName = dtlName;
-				ds.Tables.add(dtlTable);
-			}
+//			String[] dtlSQLs = me.getTag1().split("[*]", -1);
+//			for (String sqlDtl : dtlSQLs)
+//			{
+//				if (DataType.IsNullOrEmpty(sqlDtl))
+//				{
+//					continue;
+//				}
+//
+//				//替换变量.
+//				String mySqlDtl = sqlDtl.replace("@MainPK", mainPK);
+//
+//				String[] tempStrs = mySqlDtl.split("[=]", -1);
+//				String dtlName = tempStrs[0];
+//				DataTable dtlTable = DBAccess.RunSQLReturnTable(mySqlDtl.replace(dtlName + "=", ""));
+//				dtlTable.TableName = dtlName;
+//				ds.Tables.add(dtlTable);
+//			}
 
 				///#endregion  给值.
 

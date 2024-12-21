@@ -37,7 +37,7 @@ public class FlowSorts extends EntitiesTree
 			fs.setNo(WebUser.getOrgNo());
 			fs.setParentNo("100");
 			fs.SetValByKey("OrgNo", WebUser.getOrgNo());
-			fs.Save(); //@hongyan.
+			fs.Save();
 
 			fs = new FlowSort();
 			fs.setName("公文类");
@@ -85,8 +85,8 @@ public class FlowSorts extends EntitiesTree
 	*/
 	@Override
 	public int RetrieveAll() throws Exception {
-		//if (bp.web.WebUser.getNo().equals("admin") == true)
-		//    return this.RetrieveAll(FlowSortAttr.Idx);
+		if (bp.web.WebUser.getNo().equals("admin") == true)
+		    return this.RetrieveAll(FlowSortAttr.Idx);
 
 		if (WebUser.getIsAdmin() == false)
 		{

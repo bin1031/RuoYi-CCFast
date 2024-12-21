@@ -28,7 +28,12 @@ public class WorkOptAttr
 	 发送到角色.
 	*/
 	public static final String SendStations = "SendStations";
-	/** 
+	/**
+	 * 到部门领导
+	 */
+	public static final String SendDeptLeaders = "SendDeptLeaders";
+	public static final String SendDeptLeadersT = "SendDeptLeadersT";
+	/**
 	 发送内容
 	*/
 	public static final String SendNote = "SendNote";

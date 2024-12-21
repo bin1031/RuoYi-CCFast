@@ -344,11 +344,11 @@ public class WindowTemplates extends EntitiesNoName
 
 		if (bp.difference.SystemConfig.getCCBPMRunModel() ==   CCBPMRunModel.Single)
 		{
-			en.setDocs("SELECT FlowName AS '流程名', COUNT(WorkID) AS '数量'  FROM WF_GenerWorkFlow WHERE WFState !=0 AND Emps LIKE  '%@WebUser.getNo(),%'  GROUP BY FlowName");
+			en.setDocs("SELECT FlowName AS '流程名', COUNT(WorkID) AS '数量'  FROM WF_GenerWorkFlow WHERE WFState !=0 AND Emps LIKE  '%@WebUser.No,%'  GROUP BY FlowName");
 		}
 		else
 		{
-			en.setDocs("SELECT FlowName AS '流程名', COUNT(WorkID) AS '数量'  FROM WF_GenerWorkFlow WHERE WFState !=0 AND Emps LIKE '%@WebUser.getNo(),%' AND OrgNo='@WebUser.OrgNo' GROUP BY FlowName");
+			en.setDocs("SELECT FlowName AS '流程名', COUNT(WorkID) AS '数量'  FROM WF_GenerWorkFlow WHERE WFState !=0 AND Emps LIKE '%@WebUser.No,%' AND OrgNo='@WebUser.OrgNo' GROUP BY FlowName");
 		}
 
 		en.setMoreLinkModel(1);

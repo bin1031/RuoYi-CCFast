@@ -199,7 +199,9 @@ public class WF_CCBill_Admin_DBList extends bp.difference.handler.DirectoryPageB
      * @return
      */
     public final String FieldsORM_App() throws Exception {
-
+        String ver = this.GetRequestVal("Ver");
+        if(DataType.IsNullOrEmpty(ver) == true)
+            ver ="H5";
         // 删除当前的字段.
         //系统字段
         String systemKeys = "BillState,RDT,Starter,StarterName,OrgNo,AtPara";
@@ -209,37 +211,49 @@ public class WF_CCBill_Admin_DBList extends bp.difference.handler.DirectoryPageB
         systemKeys = systemKeys + ",";
         //保存当前字段
         MapAttrs mapAttrs = new MapAttrs(this.getFrmID() + "Bak");
-        //改变类型先保存字段集合的名称
-        for (String key : ContextHolderUtils.getRequest().getParameterMap().keySet()) {
-            if (key == null) {
-                continue;
-            }
-            if (key.indexOf("TB_") == -1 || key.equals("TB_DBSrc") == true) {
-                continue;
-            }
-            String myKey = key;
-            String val = ContextHolderUtils.getRequest().getParameter(key);
-            myKey = myKey.replace("TB_", "");
+        if(ver.equals("H5")){
+            //改变类型先保存字段集合的名称
+            for (String key : ContextHolderUtils.getRequest().getParameterMap().keySet()) {
+                if (key == null) {
+                    continue;
+                }
+                if (key.indexOf("TB_") == -1 || key.equals("TB_DBSrc") == true) {
+                    continue;
+                }
+                String myKey = key;
+                String val = ContextHolderUtils.getRequest().getParameter(key);
+                myKey = myKey.replace("TB_", "");
 
-            val = URLDecoder.decode(val, "UTF-8");
+                val = URLDecoder.decode(val, "UTF-8");
 
-            Object tempVar = mapAttrs.GetEntityByKey(this.getFrmID() + "Bak_" + myKey);
-            MapAttr attr = tempVar instanceof MapAttr ? (MapAttr) tempVar : null;
-            if (attr != null) {
-                boolean uiVisible = this.GetRequestValBoolen("CB_" + attr.getKeyOfEn());
-                attr.setName(val);
-                attr.setUIVisible(uiVisible);
-                attr.DirectUpdate();
+                Object tempVar = mapAttrs.GetEntityByKey(this.getFrmID() + "Bak_" + myKey);
+                MapAttr attr = tempVar instanceof MapAttr ? (MapAttr) tempVar : null;
+                if (attr != null) {
+                    boolean uiVisible = this.GetRequestValBoolen("CB_" + attr.getKeyOfEn());
+                    attr.setName(val);
+                    attr.setUIVisible(uiVisible);
+                    attr.DirectUpdate();
+                    if (systemKeys.indexOf(attr.getKeyOfEn() + ",") == -1) {
+                        attr.setFrmID(this.getFrmID());
+                        attr.setMyPK(this.getFrmID() + "_" + attr.getKeyOfEn());
+                        attr.setGroupID(1);
+                        attr.Insert();
+                    }
+
+                }
+
+
+            }
+        }
+        if(ver.equals("Vue3")){
+            for(MapAttr attr : mapAttrs.ToJavaList()){
                 if (systemKeys.indexOf(attr.getKeyOfEn() + ",") == -1) {
                     attr.setFrmID(this.getFrmID());
                     attr.setMyPK(this.getFrmID() + "_" + attr.getKeyOfEn());
                     attr.setGroupID(1);
                     attr.Insert();
                 }
-
             }
-
-
         }
         MapData mapData = new MapData(this.getFrmID());
         mapData.ClearCache();

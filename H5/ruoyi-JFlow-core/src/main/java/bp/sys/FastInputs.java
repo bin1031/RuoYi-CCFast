@@ -37,7 +37,10 @@ public class FastInputs extends EntitiesMyPK
 			userNo = WebUser.getOrgNo() + "_" + userNo;
 		}
 
-		int i = this.Retrieve("CfgKey", "Flow", "FK_Emp", userNo);
+		String sql = "SELECT MyPK,CfgKey,EnsName,AttrKey,FK_Emp,Vals FROM Sys_UserRegedit WHERE CfgKey='Flow' AND FK_Emp = '" + userNo + "'";
+		DataTable dt = DBAccess.RunSQLReturnTable(sql);
+		int i = dt.Rows.size();
+
 		if (i == 0)
 		{
 			FastInput en = new FastInput();
@@ -64,7 +67,7 @@ public class FastInputs extends EntitiesMyPK
 			en.SetValByKey("Vals", "请领导斟酌");
 			en.Insert();
 
-			this.Retrieve("CfgKey", "Flow", "FK_Emp", userNo);
+			dt = DBAccess.RunSQLReturnTable(sql);
 		}
 
 		if (i < 6)
@@ -85,13 +88,19 @@ public class FastInputs extends EntitiesMyPK
 				en.SetValByKey("Vals", "");
 				en.Insert();
 			}
+			dt = DBAccess.RunSQLReturnTable(sql);
 		}
+		dt.Columns.get("mypk").ColumnName = "MyPK";
+		dt.Columns.get("cfgkey").ColumnName = "CfgKey";
+		dt.Columns.get("ensname").ColumnName = "EnsName";
+		dt.Columns.get("attrkey").ColumnName = "AttrKey";
+		dt.Columns.get("fk_emp").ColumnName = "FK_Emp";
+		dt.Columns.get("vals").ColumnName = "Vals";
 
-		this.Retrieve("CfgKey", "Flow", "FK_Emp", userNo);
-		return this.ToJson();
+		return bp.tools.Json.ToJson(dt);
 	}
 
-	/** 
+	/**
 	 查询全部
 	 
 	 @return 

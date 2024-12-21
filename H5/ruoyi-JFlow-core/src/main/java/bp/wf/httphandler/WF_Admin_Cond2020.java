@@ -5,22 +5,22 @@ import bp.wf.template.*;
 import bp.*;
 import bp.wf.*;
 
-/** 
+/**
  页面功能实体
 */
 public class WF_Admin_Cond2020 extends bp.difference.handler.DirectoryPageBase
 {
 
-	/** 
+	/**
 	 构造函数
 	*/
 	public WF_Admin_Cond2020()
 	{
 	}
-	/** 
+	/**
 	 初始化列表
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String List_Init()
 	{
@@ -31,9 +31,16 @@ public class WF_Admin_Cond2020 extends bp.difference.handler.DirectoryPageBase
 	}
 	public final String List_Move()
 	{
-
 		String ptable = this.GetRequestVal("PTable");
+		if (DataType.IsNullOrEmpty(ptable) == true)
+		{
+			ptable = "WF_Cond";
+		}
 		String pkField = this.GetRequestVal("PKField");
+		if (DataType.IsNullOrEmpty(pkField) == true)
+		{
+			pkField = "MyPK";
+		}
 		String[] ens = this.GetRequestVal("MyPKs").split("[,]", -1);
 		for (int i = 0; i < ens.length; i++)
 		{
@@ -41,6 +48,7 @@ public class WF_Admin_Cond2020 extends bp.difference.handler.DirectoryPageBase
 			String sql = "UPDATE "+ ptable + " SET Idx=" + i + " WHERE "+ pkField + "='" + enNo + "'";
 			DBAccess.RunSQL(sql);
 		}
+		//return "err@xxxxxxxx";
 		return "顺序移动成功..";
 	}
 	public final String List_DoCheck() throws Exception {
@@ -54,10 +62,10 @@ public class WF_Admin_Cond2020 extends bp.difference.handler.DirectoryPageBase
 		int condType = this.GetRequestValInt("CondType");
 		return List_DoCheckExt(condType, this.getNodeID(), toNodeID);
 	}
-	/** 
+	/**
 	 校验是否正确
-	 
-	 @return 
+
+	 @return
 	*/
 	public static String List_DoCheckExt(int condType, int nodeID, int toNodeID) throws Exception {
 		if (toNodeID == 0)
@@ -108,13 +116,17 @@ public class WF_Admin_Cond2020 extends bp.difference.handler.DirectoryPageBase
 			case MSSQL:
 				sql = " SELECT TOP 1 No FROM Port_Emp WHERE " + str;
 				break;
+			case PostgreSQL:
 			case MySQL:
+			case GBASE8CByMySQL:
+			case GBASE8A:
 				sql = " SELECT No FROM Port_Emp WHERE " + str + "   limit 1 ";
 				break;
 			case Oracle:
 			case DM:
 			case KingBaseR3:
 			case KingBaseR6:
+			case GBASE8CByOracle:
 				sql = " SELECT No FROM Port_Emp WHERE (" + str + ") AND  rownum <=1 ";
 				break;
 			default:
@@ -131,10 +143,10 @@ public class WF_Admin_Cond2020 extends bp.difference.handler.DirectoryPageBase
 			return "不符合规范:" + str;
 		}
 	}
-	/** 
+	/**
 	 初始化岗位
-	 
-	 @return 
+
+	 @return
 	*/
 
 	public final String SelectStation_StationTypes()

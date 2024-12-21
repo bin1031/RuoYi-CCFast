@@ -206,7 +206,7 @@ public class WF_CommEntity extends bp.difference.handler.DirectoryPageBase {
         if (dtl.getHisUAC().IsExp) {
             md.SetPara("IsExp", "1");
         }
-        md.SetPara("EntityPK", dtl.getPK_Field());
+        md.SetPara("EntityPK", dtl.getPKField());
 
 
         ///#endregion 加入权限信息.
@@ -862,6 +862,11 @@ public class WF_CommEntity extends bp.difference.handler.DirectoryPageBase {
 
             if (DataType.IsNullOrEmpty(fileSavePath) == true) {
                 fileSavePath = SystemConfig.getPathOfDataUser() + enName;
+            }else{
+                if (SystemConfig.isJarRun() == false)
+                    fileSavePath = SystemConfig.getPathOfWebApp() + fileSavePath;
+                else
+                    fileSavePath = SystemConfig.getPhysicalPath() + fileSavePath;
             }
 
             if ((new File(fileSavePath)).isDirectory() == false) {
@@ -869,7 +874,7 @@ public class WF_CommEntity extends bp.difference.handler.DirectoryPageBase {
             }
 
             filepath = fileSavePath + "/" + this.getPKVal() + "." + ext;
-            relativePath = "/DataUser/" + enName + '/' + this.getPKVal() + "." + ext;
+            relativePath="/"+filepath.substring(filepath.indexOf("DataUser"));
             //存在文件则删除
             if ((new File(filepath)).isFile() == true) {
                 (new File(filepath)).delete();

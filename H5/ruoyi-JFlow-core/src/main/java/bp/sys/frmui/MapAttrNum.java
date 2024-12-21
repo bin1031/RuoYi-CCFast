@@ -10,14 +10,14 @@ import java.util.*;
 import java.time.*;
 import java.math.*;
 
-/** 
+/**
  数值字段
 */
 public class MapAttrNum extends EntityMyPK
 {
 
 		///#region 属性.
-	/** 
+	/**
 	 默认值
 	*/
 	public final String getDefVal() throws Exception {
@@ -37,7 +37,7 @@ public class MapAttrNum extends EntityMyPK
 	public final void setDefValType(int value){
 		this.SetValByKey(MapAttrAttr.DefValType, value);
 	}
-	/** 
+	/**
 	 表单ID
 	*/
 	public final String getFrmID()  {
@@ -46,7 +46,7 @@ public class MapAttrNum extends EntityMyPK
 	public final void setFrmID(String value){
 		this.SetValByKey(MapAttrAttr.FK_MapData, value);
 	}
-	/** 
+	/**
 	 字段
 	*/
 	public final String getKeyOfEn()  {
@@ -55,7 +55,7 @@ public class MapAttrNum extends EntityMyPK
 	public final void setKeyOfEn(String value){
 		this.SetValByKey(MapAttrAttr.KeyOfEn, value);
 	}
-	/** 
+	/**
 	 绑定的枚举ID
 	*/
 	public final String getUIBindKey()  {
@@ -64,7 +64,7 @@ public class MapAttrNum extends EntityMyPK
 	public final void setUIBindKey(String value){
 		this.SetValByKey(MapAttrAttr.UIBindKey, value);
 	}
-	/** 
+	/**
 	 数据类型
 	*/
 	public final int getMyDataType()  {
@@ -78,7 +78,7 @@ public class MapAttrNum extends EntityMyPK
 
 
 		///#region 构造方法
-	/** 
+	/**
 	 控制权限
 	*/
 	@Override
@@ -90,13 +90,13 @@ public class MapAttrNum extends EntityMyPK
 		uac.IsDelete = true;
 		return uac;
 	}
-	/** 
+	/**
 	 数值字段
 	*/
 	public MapAttrNum()
 	{
 	}
-	/** 
+	/**
 	 EnMap
 	*/
 	@Override
@@ -139,14 +139,14 @@ public class MapAttrNum extends EntityMyPK
 		map.AddTBString("NumMin", null, "最小值", true, false, 0, 400, 20);
 		map.AddTBString("NumMax", null, "最大值", true, false, 0, 400, 20);
 		map.AddTBFloat("NumStepLength", 1, "步长", true, false);
-
+		map.AddTBInt("NumScale", 2, "小数位数", false, false);
 		map.AddTBAtParas(4000);
 
 			///#endregion 基本信息.
 
 
-			///#region 傻瓜表单
-		map.AddGroupAttr("傻瓜表单");
+			///#region 经典表单
+		map.AddGroupAttr("经典表单");
 
 		map.AddDDLSysEnum(MapAttrAttr.ColSpan, 1, "TextBox单元格数", true, true, "ColSpanAttrDT", "@1=跨1个单元格@2=跨2个单元格@3=跨3个单元格@4=跨4个单元格");
 
@@ -163,10 +163,10 @@ public class MapAttrNum extends EntityMyPK
 
 		map.AddDDLSQL(MapAttrAttr.CSSCtrl, "0", "自定义样式", MapAttrString.getSQLOfCSSAttr(), true);
 
-			///#endregion 傻瓜表单
+			///#endregion 经典表单
 
 		//参数字段.
-		map.ParaFields = "NumMin,NumMax,NumStepLength";
+		map.ParaFields = ",NumMin,NumMax,NumStepLength,NumScale,";
 
 
 			///#region 执行的方法.
@@ -312,7 +312,7 @@ public class MapAttrNum extends EntityMyPK
 		super.afterInsertUpdateAction();
 	}
 
-	/** 
+	/**
 	 删除后清缓存
 	*/
 	@Override
@@ -335,26 +335,26 @@ public class MapAttrNum extends EntityMyPK
 
 
 		///#region 基本功能.
-	/** 
+	/**
 	 人民币大写
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoRMBDaXie() {
 		return "../../Admin/FoolFormDesigner/MapExt/RMBDaXie.htm?FK_MapData=" + this.getFrmID() + "&KeyOfEn=" + this.getKeyOfEn();
 	}
-	/** 
+	/**
 	 求天数
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoReqDays() {
 		return "../../Admin/FoolFormDesigner/MapExt/ReqDays.htm?FK_MapData=" + this.getFrmID() + "&KeyOfEn=" + this.getKeyOfEn();
 	}
-	/** 
+	/**
 	 绑定函数
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String BindFunction() {
 		return "../../Admin/FoolFormDesigner/MapExt/BindFunction.htm?FK_MapData=" + this.getFrmID() + "&KeyOfEn=" + this.getKeyOfEn() + "&T=" + LocalDateTime.now().toString();
@@ -372,42 +372,42 @@ public class MapAttrNum extends EntityMyPK
 	public final String DoAutoFullDtlField() {
 		return "../../Admin/FoolFormDesigner/MapExt/AutoFullDtlField.htm?FK_MapData=" + this.getFrmID() + "&KeyOfEn=" + this.getKeyOfEn();
 	}
-	/** 
+	/**
 	 自动计算
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoAutoFull() {
 		return "../../Admin/FoolFormDesigner/MapExt/AutoFull.htm?FK_MapData=" + this.getFrmID() + "&KeyOfEn=" + this.getKeyOfEn();
 	}
-	/** 
+	/**
 	 设置开窗返回值
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoPopVal() {
 		return "../../Admin/FoolFormDesigner/MapExt/PopVal.htm?FK_MapData=" + this.getFrmID() + "&KeyOfEn=" + this.getKeyOfEn() + "&MyPK=" + this.getMyPK();
 	}
-	/** 
+	/**
 	 正则表达式
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoRegularExpression() {
 		return "../../Admin/FoolFormDesigner/MapExt/RegularExpressionNum.htm?FK_MapData=" + this.getFrmID() + "&KeyOfEn=" + this.getKeyOfEn() + "&MyPK=" + this.getMyPK();
 	}
-	/** 
+	/**
 	 文本框自动完成
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoTBFullCtrl() {
 		return "../../Admin/FoolFormDesigner/MapExt/TBFullCtrl.htm?FK_MapData=" + this.getFrmID() + "&KeyOfEn=" + this.getKeyOfEn() + "&MyPK=" + this.getMyPK();
 	}
-	/** 
+	/**
 	 扩展控件
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoEditFExtContral() {
 		return "../../Admin/FoolFormDesigner/EditFExtContral.htm?FK_MapData=" + this.getFrmID() + "&KeyOfEn=" + this.getKeyOfEn() + "&MyPK=" + this.getMyPK();

@@ -11,17 +11,17 @@ import java.util.*;
 import java.io.*;
 import java.nio.file.*;
 
-/** 
+/**
  初始化函数
 */
 public class WF_Admin_FoolFormDesigner_MapExt extends bp.difference.handler.DirectoryPageBase
 {
 
 		///#region 执行父类的重写方法.
-	/** 
+	/**
 	 默认执行的方法
-	 
-	 @return 
+
+	 @return
 	*/
 	@Override
 	protected String DoDefaultMethod()
@@ -38,7 +38,7 @@ public class WF_Admin_FoolFormDesigner_MapExt extends bp.difference.handler.Dire
 		throw new RuntimeException("@标记[" + this.getDoType() + "]，没有找到.");
 	}
 
-	/** 
+	/**
 	 构造函数
 	*/
 	public WF_Admin_FoolFormDesigner_MapExt()
@@ -49,10 +49,10 @@ public class WF_Admin_FoolFormDesigner_MapExt extends bp.difference.handler.Dire
 
 
 		///#region AutoFullDtlField 自动计算 a*b  功能界面 .
-	/** 
+	/**
 	 保存(自动计算: @单价*@数量 模式.)
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String AutoFullDtlField_Save() throws Exception {
 		MapExt me = new MapExt();
@@ -174,10 +174,10 @@ public class WF_Admin_FoolFormDesigner_MapExt extends bp.difference.handler.Dire
 
 
 		///#region AutoFull 自动计算 a*b  功能界面 .
-	/** 
+	/**
 	 保存(自动计算: @单价*@数量 模式.)
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String AutoFull_Save() throws Exception {
 		MapExt me = new MapExt();
@@ -231,10 +231,10 @@ public class WF_Admin_FoolFormDesigner_MapExt extends bp.difference.handler.Dire
 
 
 		///#region TBFullCtrl 功能界面 .
-	/** 
+	/**
 	 保存
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String TBFullCtrl_Save() throws Exception {
 		try
@@ -307,10 +307,10 @@ public class WF_Admin_FoolFormDesigner_MapExt extends bp.difference.handler.Dire
 
 		return bp.tools.Json.ToJson(ds);
 	}
-	/** 
+	/**
 	 填充从表
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String TBFullCtrlDtl_Init() throws Exception {
 		MapExt me = new MapExt(this.getMyPK());
@@ -495,10 +495,10 @@ public class WF_Admin_FoolFormDesigner_MapExt extends bp.difference.handler.Dire
 		return bp.tools.Json.ToJson(ds);
 	}
 
-	/** 
+	/**
 	 查询条件的自动填充
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String AutoFullDLL_Init_SearchCond() throws Exception {
 		DataSet ds = new DataSet();
@@ -539,10 +539,10 @@ public class WF_Admin_FoolFormDesigner_MapExt extends bp.difference.handler.Dire
 
 
 		///#region DDLFullCtrl 功能界面 .
-	/** 
+	/**
 	 保存
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DDLFullCtrl_Save() throws Exception {
 		MapExt me = new MapExt();
@@ -665,10 +665,10 @@ public class WF_Admin_FoolFormDesigner_MapExt extends bp.difference.handler.Dire
 
 		return bp.tools.Json.ToJson(ds);
 	}
-	/** 
+	/**
 	 查询条件
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String ActiveDDL_Init_SearchCond() throws Exception {
 		DataSet ds = new DataSet();
@@ -726,10 +726,10 @@ public class WF_Admin_FoolFormDesigner_MapExt extends bp.difference.handler.Dire
 
 
 		///#region 配置自动计算日期天数
-	/** 
+	/**
 	 初始化
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String LoadRDTClo_Init()
 	{
@@ -783,10 +783,10 @@ public class WF_Admin_FoolFormDesigner_MapExt extends bp.difference.handler.Dire
 		///#endregion
 
 		///#region 单选按钮事件
-	/** 
+	/**
 	 返回信息。
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String RadioBtns_Init() throws Exception {
 		DataSet ds = new DataSet();
@@ -876,8 +876,8 @@ public class WF_Admin_FoolFormDesigner_MapExt extends bp.difference.handler.Dire
 					FrmRB rb = new FrmRB();
 					rb.setFrmID(this.getFrmID());
 					rb.setKeyOfEn(this.getKeyOfEn());
-					rb.setIntKey(row.get("No").toString());
-					rb.setLab(row.get("Name").toString());
+					rb.setIntKey(row.getValue("No").toString());
+					rb.setLab(row.getValue("Name").toString());
 					rb.setEnumKey(attr.getUIBindKey());
 					rb.Insert(); //插入数据.
 				}
@@ -913,31 +913,41 @@ public class WF_Admin_FoolFormDesigner_MapExt extends bp.difference.handler.Dire
 			if (attr.getLGType() == FieldTypeS.Enum)
 			{
 				SysEnums ses = new SysEnums(attr.getUIBindKey());
-				if (rbs.size() < ses.size())
-				{
-					for(SysEnum se : ses.ToJavaList())
-					{
-						FrmRB rb = null;
-						Entity en = rbs.GetEntityByKey(this.getFrmID() + "_" + this.getKeyOfEn() + "_" + se.getIntKey());
-						if(en!=null)
-							rb = (FrmRB)en;
-						if(rb == null)
-						{
-							rb = new FrmRB();
-							rb.setFrmID(this.getFrmID());
-							rb.setKeyOfEn(this.getKeyOfEn());
-							if(DataType.IsNullOrEmpty(se.getStrKey())==false)
-								rb.setIntKey(se.getStrKey());
-							else
-								rb.setIntKey(String.valueOf(se.getIntKey()));
-							rb.setLab(se.getLab());
-							rb.setEnumKey(attr.getUIBindKey());
-							rb.Insert(); //插入数据.
+				String intKeys = "@-1@";
 
-						}
+				for(SysEnum se : ses.ToJavaList())
+				{
+					FrmRB rb = null;
+					String intKey = String.valueOf(se.getIntKey());
+					if(DataType.IsNullOrEmpty(se.getStrKey())==false)
+						intKey = se.getStrKey();
+					intKeys+=intKey+"@";
+					Entity en = rbs.GetEntityByKey(this.getFrmID() + "_" + this.getKeyOfEn() + "_" + intKey);
+					if(en!=null)
+						rb = (FrmRB)en;
+					if(rb == null)
+					{
+						rb = new FrmRB();
+						rb.setFrmID(this.getFrmID());
+						rb.setKeyOfEn(this.getKeyOfEn());
+						rb.setIntKey(intKey);
+						rb.setLab(se.getLab());
+						rb.setEnumKey(attr.getUIBindKey());
+						rb.Insert(); //插入数据.
+
+					}else{
+						rb.setLab(se.getLab());
+						rb.Update();
 					}
-					rbs.Retrieve(FrmRBAttr.FrmID, this.getFrmID(), FrmRBAttr.KeyOfEn, this.getKeyOfEn(), FrmRBAttr.IntKey);
 				}
+				//删除已经不存在的枚举值
+				for(FrmRB frmrb : rbs.ToJavaList()){
+					if(intKeys.contains("@"+ frmrb.getIntKey()+"@")== false)
+						frmrb.Delete();
+				}
+				rbs.Retrieve(FrmRBAttr.FrmID, this.getFrmID(), FrmRBAttr.KeyOfEn, this.getKeyOfEn(), FrmRBAttr.IntKey);
+
+
 			}
 		}
 
@@ -946,10 +956,10 @@ public class WF_Admin_FoolFormDesigner_MapExt extends bp.difference.handler.Dire
 		return bp.tools.Json.ToJson(ds);
 	}
 
-	/** 
+	/**
 	 复选框选择事件
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String CheckBoxs_Init() throws Exception {
 		DataSet ds = new DataSet();
@@ -975,10 +985,10 @@ public class WF_Admin_FoolFormDesigner_MapExt extends bp.difference.handler.Dire
 
 		return bp.tools.Json.ToJson(ds);
 	}
-	/** 
+	/**
 	 执行保存
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String RadioBtns_Save() throws Exception {
 		//String json = context.Request.Form["data");
@@ -1018,10 +1028,10 @@ public class WF_Admin_FoolFormDesigner_MapExt extends bp.difference.handler.Dire
 
 
 		///#region xxx 界面
-	/** 
+	/**
 	 初始化正则表达式界面
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String RegularExpression_Init() throws Exception {
 		DataSet ds = new DataSet();
@@ -1088,13 +1098,13 @@ public class WF_Admin_FoolFormDesigner_MapExt extends bp.difference.handler.Dire
 	}
 
 
-	/** 
+	/**
 	 执行 保存.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String RegularExpression_Save() throws Exception {
-		//删除该字段的全部扩展设置. 
+		//删除该字段的全部扩展设置.
 		MapExt me = new MapExt();
 		me.Delete(MapExtAttr.FK_MapData, this.getFrmID(), MapExtAttr.ExtType, MapExtXmlList.RegularExpression, MapExtAttr.AttrOfOper, this.getKeyOfEn());
 
@@ -1126,6 +1136,8 @@ public class WF_Admin_FoolFormDesigner_MapExt extends bp.difference.handler.Dire
 		sql = sql.replace("@WebUser.No", WebUser.getNo());
 		sql = sql.replace("@WebUser.Name", WebUser.getName());
 		sql = sql.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
+		sql = sql.replace("@WebUser.DeptNo", WebUser.getDeptNo());
+
 		if (oid != null)
 		{
 			sql = sql.replace("@OID", oid);
@@ -1152,10 +1164,10 @@ public class WF_Admin_FoolFormDesigner_MapExt extends bp.difference.handler.Dire
 		return sql;
 	}
 
-	/** 
+	/**
 	 返回
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String PopVal_Init() throws Exception {
 		MapExt ext = new MapExt();
@@ -1170,10 +1182,10 @@ public class WF_Admin_FoolFormDesigner_MapExt extends bp.difference.handler.Dire
 		// ext.SetValByKey
 		return ext.PopValToJson();
 	}
-	/** 
+	/**
 	 保存设置.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String PopVal_Save()
 	{
@@ -1278,10 +1290,10 @@ public class WF_Admin_FoolFormDesigner_MapExt extends bp.difference.handler.Dire
 
 
 		///#region PopFullCtrl 功能界面 .
-	/** 
+	/**
 	 保存
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String PopFullCtrl_Save() throws Exception {
 		try
@@ -1354,10 +1366,10 @@ public class WF_Admin_FoolFormDesigner_MapExt extends bp.difference.handler.Dire
 
 		return bp.tools.Json.ToJson(ds);
 	}
-	/** 
+	/**
 	 填充从表
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String PopFullCtrlDtl_Init() throws Exception {
 		MapExt me = new MapExt(this.getMyPK());
@@ -1501,7 +1513,7 @@ public class WF_Admin_FoolFormDesigner_MapExt extends bp.difference.handler.Dire
 		try
 		{
 			//2019-07-26 zyt改造
-			//String webPath = HttpRuntime.AppDomainAppPath.replace("\\", "/");
+			//String webPath = HttpRuntime.AppDomainExtAppPath.replace("\\", "/");
 			String webPath = SystemConfig.getPathOfWebApp().replace("\\", "/");
 			String filePath = webPath + "DataUser/JSLibData/" + this.getFrmID() + "_Self.js";
 			String content = "";
@@ -1523,7 +1535,7 @@ public class WF_Admin_FoolFormDesigner_MapExt extends bp.difference.handler.Dire
 		try
 		{
 			//2019-07-26 zyt改造
-			//String webPath = HttpRuntime.AppDomainAppPath.replace("\\", "/");
+			//String webPath = HttpRuntime.AppDomainExtAppPath.replace("\\", "/");
 			String webPath = SystemConfig.getPathOfWebApp().replace("\\", "/");
 			String filePath = webPath + "DataUser/JSLibData/" + this.getFrmID() + "_Self.js";
 			String content = ContextHolderUtils.getRequest().getParameter("JSDoc"); // this.context.Request.Params["JSDoc");
@@ -1545,7 +1557,7 @@ public class WF_Admin_FoolFormDesigner_MapExt extends bp.difference.handler.Dire
 		try
 		{
 			//2019-07-26 zyt改造
-			//String webPath = HttpRuntime.AppDomainAppPath.replace("\\", "/");
+			//String webPath = HttpRuntime.AppDomainExtAppPath.replace("\\", "/");
 			String webPath = SystemConfig.getPathOfWebApp().replace("\\", "/");
 			String filePath = webPath + "DataUser/JSLibData/" + this.getFrmID() + "_Self.js";
 

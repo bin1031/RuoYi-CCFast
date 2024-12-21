@@ -112,7 +112,6 @@ public class WF_Admin_DevelopDesigner extends bp.difference.handler.DirectoryPag
 			dr = dt.NewRow();
 			dr.setValue("No", item);
 			dr.setValue("Name", item.getName());
-			;
 			dt.Rows.add(dr);
 
 			//获取模版

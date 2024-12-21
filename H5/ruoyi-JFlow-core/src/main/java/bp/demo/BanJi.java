@@ -71,9 +71,18 @@ public class BanJi extends EntityNoName
 		map.AddTBStringPK(BanJiAttr.No, null, "编号", true, true, 3, 3, 3);
 		map.AddTBString(BanJiAttr.Name, null, "名称", true, false, 0, 50, 200);
 		map.AddTBString(BanJiAttr.BZR, null, "班主任", true, false, 0, 50, 200);
-		
+
+
+
+
+
+
+
 		this.set_enMap(map);
 		return this.get_enMap();
+
+
+
 	}
 	
 	@Override

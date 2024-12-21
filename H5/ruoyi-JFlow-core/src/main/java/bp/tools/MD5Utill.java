@@ -39,4 +39,9 @@ public class MD5Utill {
     private static final String hexDigits[] = { "0", "1", "2", "3", "4", "5",
             "6", "7", "8", "9", "a", "b", "c", "d", "e", "f" };
 
+    public static void main(String[] args) {
+        String pwd="123";
+        String pwd1=MD5Encode(pwd,"UTF-8");
+        System.out.println(pwd1);
+    }
 }

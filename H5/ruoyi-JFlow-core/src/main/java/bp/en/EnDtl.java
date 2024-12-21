@@ -2,11 +2,14 @@ package bp.en;
 
 import bp.da.*;
 
+import java.io.Serializable;
+
 /**
  EnDtl 的摘要说明。
  */
-public class EnDtl
+public class EnDtl  implements Serializable
 {
+	private static final long serialVersionUID = 1L;
 	/**
 	 明细
 	 */
@@ -30,6 +33,13 @@ public class EnDtl
 	public Entities Ens = null;
 
 	public Entities getEns() {
+		if (Ens != null)
+			return Ens;
+		if (UrlExt != null && UrlExt.contains("TS."))
+			Ens = ClassFactory.GetEns(UrlExt);
+//		if (Ens == null) {
+//			throw new RuntimeException("没有找到对应的Ens, class name = " + this.UrlExt + ",refKey = " + getRefKey());
+//		}
 		return Ens;
 	}
 

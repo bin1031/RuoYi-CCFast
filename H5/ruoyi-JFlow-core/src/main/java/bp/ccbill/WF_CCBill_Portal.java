@@ -6,14 +6,14 @@ import bp.wf.httphandler.*;
 import bp.*;
 import java.util.*;
 
-/** 
+/**
  页面功能实体
 */
 public class WF_CCBill_Portal extends bp.difference.handler.DirectoryPageBase
 {
 
 		///#region 构造方法.
-	/** 
+	/**
 	 构造函数
 	*/
 	public WF_CCBill_Portal()
@@ -24,10 +24,10 @@ public class WF_CCBill_Portal extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 欢迎页面初始化.
-	/** 
+	/**
 	 欢迎页面初始化
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Default_Init()
 	{
@@ -44,10 +44,10 @@ public class WF_CCBill_Portal extends bp.difference.handler.DirectoryPageBase
 
 		return bp.tools.Json.ToJson(ht);
 	}
-	/** 
+	/**
 	 获得数据
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Default_DataSet() throws Exception {
 		DataSet ds = new DataSet();
@@ -76,10 +76,10 @@ public class WF_CCBill_Portal extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 移动页面.
-	/** 
+	/**
 	 获取首页中草稿、待办、已完成的数据
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Default_TodoNums() throws Exception {
 		Hashtable ht = new Hashtable();
@@ -95,12 +95,24 @@ public class WF_CCBill_Portal extends bp.difference.handler.DirectoryPageBase
 
 		//我处理的待办数量
 		ht.put("Todolist_EmpWorks", bp.wf.Dev2Interface.getTodolistEmpWorks());
+
+		//抄送待阅数量
+		ht.put("CCList_UnRead", bp.wf.Dev2Interface.getCCListUnRead());
+
+		//抄送已阅数量
+		ht.put("CCList_Read", bp.wf.Dev2Interface.getCCListRead());
+
+		//待办待阅数量
+		ht.put("Todolist_UnRead", bp.wf.Dev2Interface.getTodolistUnRead());
+
+		//待办已阅数量
+		ht.put("Todolist_Read", bp.wf.Dev2Interface.getTodolistRead());
 		return bp.tools.Json.ToJson(ht);
 	}
-	/** 
+	/**
 	 获得最近使用的流程.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Default_FlowsNearly()
 	{
@@ -120,12 +132,15 @@ public class WF_CCBill_Portal extends bp.difference.handler.DirectoryPageBase
 			case PostgreSQL:
 			case UX:
 			case HGDB:
+			case GBASE8CByMySQL:
+			case GBASE8A:
 				sql = " SELECT DISTINCT A.FK_Flow,A.FlowName,B.Icon,A.SendDT  FROM WF_GenerWorkFlow A ,WF_Flow B WHERE B.IsCanStart=1 AND B.No=A.FK_Flow AND A.Starter='" + WebUser.getNo() + "'  Order By A.SendDT  limit " + top;
 				break;
 			case Oracle:
 			case DM:
 			case KingBaseR3:
 			case KingBaseR6:
+			case GBASE8CByOracle:
 				sql = " SELECT * FROM (SELECT DISTINCT FK_Flow as \"FK_Flow\",FlowName as \"FlowName\",F.Icon ,max(SendDT) SendDT FROM WF_GenerWorkFlow G ,WF_Flow F WHERE F.IsCanStart=1 AND F.No=G.FK_Flow AND Starter='" + WebUser.getNo() + "' GROUP BY FK_Flow,FlowName,ICON Order By SendDT) WHERE  rownum <=" + top;
 				break;
 			default:
@@ -135,10 +150,10 @@ public class WF_CCBill_Portal extends bp.difference.handler.DirectoryPageBase
 		return bp.tools.Json.ToJson(dt);
 	}
 
-	/** 
+	/**
 	 常用菜单
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Default_MenusOfFlag()
 	{
@@ -159,12 +174,15 @@ public class WF_CCBill_Portal extends bp.difference.handler.DirectoryPageBase
 			case PostgreSQL:
 			case UX:
 			case HGDB:
+			case GBASE8CByMySQL:
+			case GBASE8A:
 				sql = " SELECT   No,Name,Icon FROM GPM_Menu WHERE  LEN(MenuModel )  >1 limit " + top;
 				break;
 			case Oracle:
 			case DM:
 			case KingBaseR3:
 			case KingBaseR6:
+			case GBASE8CByOracle:
 				sql = " SELECT   No,Name,Icon FROM GPM_Menu WHERE  LEN(MenuModel )  >1 rownum " + top;
 				break;
 			default:

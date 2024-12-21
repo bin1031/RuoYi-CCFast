@@ -166,3 +166,7 @@ xss:
 swagger:
   # 是否开启swagger
   enabled: true
+# 是否启用redis缓存
+jflow:
+  redis:
+    enabled: 0  # 0 关闭  1 开启

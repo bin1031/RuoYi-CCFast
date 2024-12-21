@@ -14,31 +14,35 @@ import net.sf.json.JSONObject;
 
 import java.util.*;
 
-/** 
+/**
  表单引擎api
 */
 public class CCFormAPI extends Dev2Interface
 {
-	/** 
+	/**
 	 获得Pop的字段的值
-	 
+
 	 @param fieldName
 	 @param pk
-	 @return 返回data, No=编号,Name=名称两个列. 
+	 @return 返回data, No=编号,Name=名称两个列.
 	 @exception Exception
 	*/
 	public static DataTable GenerPopData2022(String pk, String fieldName)
 	{
 		//判断该字段是否启用了pop返回值？
-	   String sql = "SELECT  Tag1 AS VAL FROM Sys_FrmEleDB WHERE RefPKVal=" + pk + " AND EleID='" + fieldName + "'";
-		String emps = "";
-		DataTable dtVals = DBAccess.RunSQLReturnTable(sql);
+		String dbVarStr = SystemConfig.getAppCenterDBVarStr();
+		Paras ps = new Paras();
+		ps.SQL = "SELECT  Tag1 AS VAL FROM Sys_FrmEleDB WHERE RefPKVal=" + dbVarStr + "RefPKVal AND EleID=" + dbVarStr + "EleID";
+		ps.Add("RefPKVal", pk);
+		ps.Add("EleID", fieldName);
+		DataTable dtVals = DBAccess.RunSQLReturnTable(ps);
 
 		DataTable dt = new DataTable();
 		dt.Columns.Add("No");
 		dt.Columns.Add("Name");
 
-		//获取接受人并格式化接受人, 
+		String emps = "";
+		//获取接受人并格式化接受人,
 		if (dtVals.Rows.size() > 0)
 		{
 			for (DataRow dr : dtVals.Rows)
@@ -87,9 +91,9 @@ public class CCFormAPI extends Dev2Interface
 		}
 		return dt;
 	}
-	/** 
+	/**
 	 仅获取表单数据
-	 
+
 	 @param enName
 	 @param pkval
 	 @param atParas
@@ -249,7 +253,7 @@ public class CCFormAPI extends Dev2Interface
 			Entity dtl = dtls.getNewEntity();
 			map = dtl.getEnMap();
 
-			//明细表的 描述 . 
+			//明细表的 描述 .
 			sql = "SELECT * FROM Sys_MapDtl WHERE 1=2";
 			dt = DBAccess.RunSQLReturnTable(sql);
 			dt.setTableName("Sys_MapDtl_For_" + item.getEnsName());
@@ -329,9 +333,9 @@ public class CCFormAPI extends Dev2Interface
 
 		return myds;
 	}
-	/** 
+	/**
 	 仅获取表单数据
-	 
+
 	 @param frmID 表单ID
 	 @param pkval 主键
 	 @param atParas 参数
@@ -365,7 +369,7 @@ public class CCFormAPI extends Dev2Interface
 		if (map.getAttrs().contains("OID") == true)
 		{
 			//实体.
-			GEEntity wk = new GEEntity(frmID);
+			GEEntityOID wk = new GEEntityOID(frmID);
 			wk.setOID(Integer.parseInt(pkval.toString()));
 			if (wk.RetrieveFromDBSources() == 0)
 			{
@@ -727,7 +731,7 @@ public class CCFormAPI extends Dev2Interface
 
 			if (lgType.equals("1"))
 			{
-				// 如果是枚举值, 判断是否存在., 
+				// 如果是枚举值, 判断是否存在.,
 				if (myds.contains(uiBindKey) == true)
 				{
 					continue;
@@ -788,14 +792,14 @@ public class CCFormAPI extends Dev2Interface
 		//返回生成的dataset.
 		return myds;
 	}
-	/** 
+	/**
 	 执行PageLoad装载数据
-	 
+
 	 @param item
 	 @param en
 	 @param mattrs
 	 @param dtls
-	 @return 
+	 @return
 	*/
 
 	public static Entity DealPageLoadFull(Entity en, MapExt item, MapAttrs mattrs, MapDtls dtls, boolean isSelf, int nodeID) throws Exception {
@@ -822,7 +826,7 @@ public class CCFormAPI extends Dev2Interface
 		sql = bp.wf.Glo.DealExp(sql, en, null);
 		String fk_dbSrc = item.getDBSrcNo();
 		//填充方式，0=sql，1=url,2=CCFromRef.js , 3=webapi
-		String doWay = item.getDoWay();
+		String doWay = item.getDBType();
 
 		SFDBSrc sfdb = null;
 		//如果是sql方式填充
@@ -930,7 +934,12 @@ public class CCFormAPI extends Dev2Interface
 			//设置返回值格式
 			headerMap.put("Content-Type", "application/json");
 			//设置token，用于接口校验
-			headerMap.put("Authorization", WebUser.getToken());
+			String token = WebUser.getToken();
+			if (DataType.IsNullOrEmpty(token) == true || token.contains(" "))
+				throw new RuntimeException("err@非法的Token.");
+			if (token.length() <= 6)
+				throw new Exception("err@非法的Token." + token);
+			headerMap.put("Authorization", token);
 
 			try
 			{
@@ -1226,7 +1235,7 @@ public class CCFormAPI extends Dev2Interface
 			//填充主表
 			if (mapExt.getExtModel().equals(MapExtXmlList.PageLoadFullMainTable))
 			{
-
+				mapExt.SetValByKey("Tag5",mapExt.getDoWay());
 				String data = mapExt.GetFullData(paras, en.GetValStringByKey("OID"));
 				if (DataType.IsNullOrEmpty(data) == true)
 					throw new RuntimeException("主表填充失败:没有获取到数据");
@@ -1260,7 +1269,7 @@ public class CCFormAPI extends Dev2Interface
 						}
 
 						//如果不包含数据库.
-						if (mattrs.contains(dc.ColumnName) == false)
+						if (mattrs.contains("KeyOfEn", dc.ColumnName) == false)
 							continue;
 
 						//开始赋值.
@@ -1290,6 +1299,7 @@ public class CCFormAPI extends Dev2Interface
 			//填充从表
 			if (mapExt.getExtModel().equals(MapExtXmlList.PageLoadFullDtl))
 			{
+				mapExt.SetValByKey("Tag5",mapExt.getDoWay());
 				mapExt.GetFullDataDtl(paras, en.GetValStringByKey("OID"));
 			}
 			//填充下拉框
@@ -1301,9 +1311,9 @@ public class CCFormAPI extends Dev2Interface
 
 		return en;
 	}
-	/** 
+	/**
 	 获取上传附件集合信息
-	 
+
 	 @param athDesc
 	 @param pkval
 	 @param FK_FrmAttachment
@@ -1348,14 +1358,14 @@ public class CCFormAPI extends Dev2Interface
 		FrmAttachmentDBs dbs = new FrmAttachmentDBs();
 		//查询使用的workId
 		String ctrlWayId = "";
-		if (FK_FrmAttachment.contains("AthMDtl") == true || athDesc.GetParaBoolen("IsDtlAth") == true)
+		if (FK_FrmAttachment.contains("AthMDtl") == true || athDesc.GetParaBoolen("IsDtlAth") == true || athDesc.getFrmID().startsWith("TS."))
 		{
 			ctrlWayId = pkval;
 		}
 		else
 		{
 			MapData mapData = new MapData(athDesc.getFrmID());
-			if (mapData.getEntityType() == EntityType.FrmDict || mapData.getEntityType() == EntityType.FrmBill)
+			if (fk_node == 0 && (mapData.getEntityType() == EntityType.FrmDict || mapData.getEntityType() == EntityType.FrmBill || mapData.getEntityType() == EntityType.FrmEntityNoName))
 			{
 				ctrlWayId = pkval;
 			}
@@ -1374,7 +1384,7 @@ public class CCFormAPI extends Dev2Interface
 
 		QueryObject qo = new QueryObject(dbs);
 		//从表附件
-		if (FK_FrmAttachment.contains("AthMDtl") || athDesc.GetParaBoolen("IsDtlAth") == true)
+		if (FK_FrmAttachment.contains("AthMDtl") || athDesc.GetParaBoolen("IsDtlAth") == true || athDesc.getFrmID().startsWith("TS."))
 		{
 			/*如果是一个明细表的多附件，就直接按照传递过来的PK来查询.*/
 			qo.AddWhere(FrmAttachmentDBAttr.RefPKVal, pkval);
@@ -1387,7 +1397,12 @@ public class CCFormAPI extends Dev2Interface
 		{
 			qo.AddWhere(FrmAttachmentDBAttr.RefPKVal, pkval);
 			qo.addAnd();
-			qo.AddWhere(FrmAttachmentDBAttr.FK_FrmAttachment, FK_FrmAttachment);
+			//流程处理
+			if(FK_FrmAttachment.startsWith("ND")){
+				qo.AddWhere(FrmAttachmentDBAttr.NoOfObj, FK_FrmAttachment.substring(FK_FrmAttachment.indexOf("_")+1));
+			}else{ //低代码处理
+				qo.AddWhere(FrmAttachmentDBAttr.FK_FrmAttachment, FK_FrmAttachment);
+			}
 			if (isContantSelf == false)
 			{
 				qo.addAnd();
@@ -1420,25 +1435,46 @@ public class CCFormAPI extends Dev2Interface
 		qo.DoQuery();
 		return dbs;
 	}
-	/** 
-	 获取从表数据，用于显示dtl.htm 
-	 
+	/**
+	 获取从表数据，用于显示dtl.htm
+
 	 @param frmID 表单ID
 	 @param pkval 主键
 	 @param atParas 参数
 	 @return 数据
 	*/
-	public static DataSet GenerDBForCCFormDtl(String frmID, MapDtl dtl, int pkval, String atParas, String dtlRefPKVal, long fid) throws Exception {
+	public static DataSet GenerDBForCCFormDtl(String frmID, MapDtl dtl, String pkval, String atParas, String dtlRefPKVal, long fid) throws Exception {
+		return GenerDBForCCFormDtl(frmID,dtl,pkval,atParas,dtlRefPKVal,fid,false,"");
+	}
+	public static DataSet GenerDBForCCFormDtl(String frmID, MapDtl dtl, String pkval, String atParas, String dtlRefPKVal, long fid,boolean ishistoryData, String trackID) throws Exception {
 		//数据容器,就是要返回的对象.
 		DataSet myds = new DataSet();
 
 		//实体.
-		GEEntity en = new GEEntity(frmID);
-		en.setOID(pkval);
-		if (en.RetrieveFromDBSources() == 0)
+		Entity en = null;
+		MapData mapData = new MapData(frmID);
+		if (mapData.getEntityType() == EntityType.FrmEntityNoName)
 		{
-			en.Insert();
+			en = new GEEntityNoName(frmID);
+			en.SetValByKey("No", pkval);
+			if (en.RetrieveFromDBSources() == 0)
+			{
+				en.SetValByKey("No", dtlRefPKVal);
+				en.RetrieveFromDBSources();
+			}
 		}
+		else
+		{
+			en = new GEEntity(frmID);
+			en.SetValByKey("OID", Integer.parseInt(pkval));
+			if (en.RetrieveFromDBSources() == 0)
+			{
+				en.SetValByKey("OID", Integer.parseInt(dtlRefPKVal));
+				en.RetrieveFromDBSources();
+			}
+		}
+
+
 
 		//把参数放入到 En 的 Row 里面。
 		if (DataType.IsNullOrEmpty(atParas) == false)
@@ -1490,7 +1526,9 @@ public class CCFormAPI extends Dev2Interface
 		myds.Tables.add(Sys_MapExt);
 
 		//启用附件，增加附件信息
-		DataTable Sys_FrmAttachment = dtl.getFrmAttachments().ToDataTableField("Sys_FrmAttachment");
+		FrmAttachments attachments = new FrmAttachments();
+		attachments.Retrieve(FrmAttachmentAttr.FK_MapData, dtl.getNo());
+		DataTable Sys_FrmAttachment = attachments.ToDataTableField("Sys_FrmAttachment");
 		myds.Tables.add(Sys_FrmAttachment);
 
 			///#endregion 加载从表表单模版信息.
@@ -1520,7 +1558,25 @@ public class CCFormAPI extends Dev2Interface
 				{
 					continue;
 				}
-				String mysql = "SELECT IntKey AS No, Lab as Name FROM " + bp.sys.base.Glo.SysEnum() + " WHERE EnumKey='" + uiBindKey + "' ORDER BY IntKey ";
+				//String mysql = "SELECT IntKey AS No, Lab as Name FROM " + bp.sys.base.Glo.SysEnum() + " WHERE EnumKey='" + uiBindKey + "' ORDER BY IntKey ";
+
+				String mysql = "";
+				if (attr.getUIContralType() == UIContralType.CheckBok)
+				{
+					SysEnumMain main = new SysEnumMain(attr.getUIBindKey());
+					if (main.getEnumType() == 1)
+						mysql = "SELECT StrKey AS No, Lab as Name FROM " + bp.sys.base.Glo.SysEnum() + " WHERE EnumKey='" + uiBindKey + "' ORDER BY IntKey ";
+					else
+						mysql = "SELECT IntKey AS No, Lab as Name FROM " + bp.sys.base.Glo.SysEnum() + " WHERE EnumKey='" + uiBindKey + "' ORDER BY IntKey ";
+				}
+				else
+				{
+					if (attr.getMyDataType() == DataType.AppString)
+						mysql = "SELECT StrKey AS No, Lab as Name FROM " + bp.sys.base.Glo.SysEnum() + " WHERE EnumKey='" + uiBindKey + "' ORDER BY IntKey ";
+					else
+						mysql = "SELECT IntKey AS No, Lab as Name FROM " + bp.sys.base.Glo.SysEnum() + " WHERE EnumKey='" + uiBindKey + "' ORDER BY IntKey ";
+				}
+
 				DataTable dtEnum = DBAccess.RunSQLReturnTable(mysql);
 				dtEnum.TableName = uiBindKey;
 
@@ -1540,7 +1596,7 @@ public class CCFormAPI extends Dev2Interface
 				///#region 处理下拉框数据范围. for 小杨.
 			Object tempVar = mes.GetEntityByKey(MapExtAttr.ExtType, MapExtXmlList.AutoFullDLL, MapExtAttr.AttrOfOper, keyOfEn);
 			me = tempVar instanceof MapExt ? (MapExt)tempVar : null;
-			if (me != null && myds.contains(uiBindKey) == false) //是否存在.
+			if (me != null  && me.getDoWay().equals("0")==false  && myds.contains(uiBindKey) == false) //是否存在.
 			{
 				Object tempVar2 = me.getDoc();
 				String fullSQL = tempVar2 instanceof String ? (String)tempVar2 : null;
@@ -1625,11 +1681,9 @@ public class CCFormAPI extends Dev2Interface
 		ddlTable.TableName = "UIBindKey";
 		myds.Tables.add(ddlTable);
 
-			///#endregion 把从表的- 外键表/枚举 加入 DataSet.
+		///#endregion 把从表的- 外键表/枚举 加入 DataSet.
 
-
-			///#region 把主表数据放入.
-
+		///#region 把主表数据放入.
 		//重设默认值.
 		en.ResetDefaultVal(null, null, 0);
 
@@ -1643,7 +1697,25 @@ public class CCFormAPI extends Dev2Interface
 
 
 			///#region  把从表的数据放入.
-		DataTable dtDtl = GetDtlInfo(dtl, en, dtlRefPKVal);
+		DataTable dtDtl = null;
+		if(ishistoryData == false){
+			dtDtl = GetDtlInfo(dtl, en, dtlRefPKVal);
+		}else{
+			//获取历史数据
+			if(DataType.IsNullOrEmpty(trackID) == false){
+				//根据TrackID从Sys_FrmDBVer表中获取历史数据
+				FrmDBVer ver = new FrmDBVer();
+				int i = ver.Retrieve(FrmDBVerAttr.TrackID,trackID);
+				if(i==1){
+					String dtlStr = DBAccess.GetBigTextFromDB("Sys_FrmDBVer", "MyPK", ver.getMyPK(), "FrmDtlDB");
+					DataSet dtlDS = bp.tools.Json.ToDataSet(dtlStr);
+					dtDtl = dtlDS.GetTableByName(dtl.getNo());
+				}
+			}else{
+				dtDtl = GetDtlInfo(dtl, en, dtlRefPKVal);
+			}
+		}
+
 		//从表集合为空时填充从表的情况
 		if (dtDtl.Rows.size() == 0)
 		{
@@ -1651,12 +1723,13 @@ public class CCFormAPI extends Dev2Interface
 			//1.行初始化字段，设置了改字段值时默认就添加枚举值集合的行数据，一般不再新增从表数据
 			if (DataType.IsNullOrEmpty(dtl.getInitDBAttrs()) == false)
 			{
+				MapAttrs mapAttrs = dtl.getMapAttrs();
 				String[] keys = dtl.getInitDBAttrs().split("[,]", -1);
 
 				MapAttr attr = null;
 				for (String keyOfEn : keys)
 				{
-					Entity ent = dtl.getMapAttrs().GetEntityByKey(dtl.getNo() + "_" + keyOfEn);
+					Entity ent = mapAttrs.GetEntityByKey(dtl.getNo() + "_" + keyOfEn);
 					if (ent == null)
 					{
 						continue;
@@ -1686,6 +1759,8 @@ public class CCFormAPI extends Dev2Interface
 						endtl = new GEDtl(dtl.getNo());
 						endtl.ResetDefaultVal(null, null, 0);
 						endtl.SetValByKey(keyOfEn, dr.getValue(0));
+						if(mapAttrs.contains(dtl.getNo() + "_" + keyOfEn+"T"))
+							endtl.SetValByKey(keyOfEn+"T",dr.getValue(1));
 						endtl.setRefPK(dtlRefPKVal);
 						endtl.setFID(fid);
 						endtl.Insert();
@@ -1696,38 +1771,20 @@ public class CCFormAPI extends Dev2Interface
 			//2.从表装载填充
 			Object tempVar3 = mes.GetEntityByKey("ExtModel", MapExtXmlList.PageLoadFullDtl);
 			me = tempVar3 instanceof MapExt ? (MapExt)tempVar3 : null;
-			if (me != null && me.getDoWay().equals("1") && DataType.IsNullOrEmpty(me.getDoc()) == false)
+			if (me != null && me.getDoWay().equals("None")==false && DataType.IsNullOrEmpty(me.getDoc()) == false)
 			{
-				String sql = Glo.DealSQLExp(me.getDoc(), en, null);
-				int num = sql.toUpperCase().split("WHERE").length - 1;
-				if (num == 1)
+				String paras = "";
+				bp.en.Row row = en.getRow();
+				for (String key : row.keySet())
 				{
-					String sqlext = sql.substring(0, sql.toUpperCase().indexOf("WHERE"));
-					sqlext = sql.substring(sqlext.length() + 1);
-					if (sqlext.contains("@"))
-					{
-						throw new RuntimeException("设置的sql有错误可能有没有替换的变量:" + sql);
-					}
+					//值为空或者null不替换
+					if (row.get(key) == null || row.get(key).equals("") == true || key.equals("OID"))
+						continue;
+					paras += "@"+key+"=" + row.GetValStrByKey(key);
 				}
-				if (num > 1 && sql.contains("@"))
-				{
-					throw new RuntimeException("设置的sql有错误可能有没有替换的变量:" + sql);
-				}
-				DataTable dt = DBAccess.RunSQLReturnTable(sql);
-				for (DataRow dr : dt.Rows)
-				{
-					endtl = new GEDtl(dtl.getNo());
-					for (DataColumn dc : dt.Columns)
-					{
-						endtl.SetValByKey(dc.ColumnName, dr.getValue(dc.ColumnName).toString());
-					}
-					endtl.setRefPK(dtlRefPKVal);
-					endtl.setFID(fid);
-
-					endtl.setRDT(DataType.getCurrentDateTime());
-					endtl.setRec(WebUser.getNo());
-					endtl.Insert();
-				}
+				me.SetValByKey("Tag5", me.getDoWay());
+				me.SetValByKey("Tag1", dtl.getNo());
+				me.GetFullDataDtl(paras, en.GetValStringByKey("OID"));
 			}
 
 		   dtDtl = GetDtlInfo(dtl, en, dtlRefPKVal);
@@ -1768,15 +1825,14 @@ public class CCFormAPI extends Dev2Interface
 		GEDtl dtlBlank = new GEDtl(dtl.getNo());
 		dtlBlank.ResetDefaultVal(null, null, 0);
 		myds.Tables.add(dtlBlank.ToDataTableField("Blank"));
-
 		return myds;
 	}
 
-	public static DataTable GetDtlInfo(MapDtl dtl, GEEntity en, String dtlRefPKVal) throws Exception {
+	public static DataTable GetDtlInfo(MapDtl dtl, Entity en, String dtlRefPKVal) throws Exception {
 		return GetDtlInfo(dtl, en, dtlRefPKVal, false);
 	}
 
-	public static DataTable GetDtlInfo(MapDtl dtl, GEEntity en, String dtlRefPKVal, boolean isReload) throws Exception {
+	public static DataTable GetDtlInfo(MapDtl dtl, Entity en, String dtlRefPKVal, boolean isReload) throws Exception {
 		QueryObject qo = null;
 		GEDtls dtls = new GEDtls(dtl.getNo());
 		try
@@ -1796,6 +1852,14 @@ public class CCFormAPI extends Dev2Interface
 					break;
 				case ForFID: // 按工作ID来控制
 					qo.AddWhere(GEDtlAttr.FID, dtlRefPKVal);
+					break;
+				case ForWorkIDAndSpecEmpNo: // 按工作ID来控制
+					qo.AddWhere(GEDtlAttr.RefPK, dtlRefPKVal);
+					qo.addAnd();
+					String attr = dtl.GetParaString("DtlOpenPara");
+					if (DataType.IsNullOrEmpty(attr) == true)
+						throw new Exception("err@当前数据显示规则按照ForWorkIDAndSpecEmpNo计算，但是您没有设置人员账号字段名称,");
+					qo.AddWhere(attr, WebUser.getNo());
 					break;
 				default:
 					qo.AddWhere(GEDtlAttr.RefPK, dtlRefPKVal);
@@ -1824,10 +1888,25 @@ public class CCFormAPI extends Dev2Interface
 			else
 			{
 				//增加排序.
-				qo.addOrderBy("Idx");
+				qo.addOrderBy("Idx,OID");
 			}
-
-			qo.DoQuery();
+			int pageSize = dtl.GetParaInt("PageSize");
+			if(pageSize == 0)
+				qo.DoQuery();
+			else
+				qo.DoQuery("OID",pageSize,1);
+			//放入一个空白的实体，用与获取默认值.
+			GEDtl dtlBlank = new GEDtl(dtl.getNo());
+			dtlBlank.ResetDefaultVal();
+			if ( DataType.IsNullOrEmpty(dtl.getInitDBAttrs())==true && dtl.getRowsOfList() != 0 && dtl.getItIsInsert() == true)
+			{
+				for (int i = 0; i < dtl.getRowsOfList(); i++)
+				{
+					GEDtl geDtl = new GEDtl(dtl.getNo());
+					geDtl.Copy(dtlBlank);
+					dtls.AddEntity(geDtl);
+				}
+			}
 
 			return dtls.ToDataTableField("dt");
 		}
@@ -1841,6 +1920,238 @@ public class CCFormAPI extends Dev2Interface
 			if (isReload == false)
 			{
 				return GetDtlInfo(dtl, en, dtlRefPKVal, true);
+			}
+			else
+			{
+				throw new RuntimeException("获取从表[" + dtl.getName() +"]失败,错误:" + ex.getMessage());
+			}
+		}
+
+	}
+
+	public static String GetDtlInfoByPage(MapDtl dtl, Entity en, String dtlRefPKVal, int pageIdx,String paras) throws Exception {
+		GEDtls dtls = new GEDtls(dtl.getNo());
+		QueryObject qo = new QueryObject(dtls);
+		switch (dtl.getDtlOpenType())
+		{
+			case ForEmp: // 按人员来控制.
+				qo.AddWhere(GEDtlAttr.RefPK, dtlRefPKVal);
+				qo.addAnd();
+				qo.AddWhere(GEDtlAttr.Rec, WebUser.getNo());
+				break;
+			case ForWorkID: // 按工作ID来控制
+			case ForPWorkID:
+				qo.AddWhere(GEDtlAttr.RefPK, dtlRefPKVal);
+
+				break;
+			case ForFID: // 按工作ID来控制
+				qo.AddWhere(GEDtlAttr.FID, dtlRefPKVal);
+				break;
+			case ForWorkIDAndSpecEmpNo: // 按工作ID来控制
+				qo.AddWhere(GEDtlAttr.RefPK, dtlRefPKVal);
+				qo.addAnd();
+				String attr = dtl.GetParaString("DtlOpenPara");
+				if (DataType.IsNullOrEmpty(attr) == true)
+					throw new Exception("err@当前数据显示规则按照ForWorkIDAndSpecEmpNo计算，但是您没有设置人员账号字段名称,");
+				qo.AddWhere(attr, WebUser.getNo());
+				break;
+			default:
+				qo.AddWhere(GEDtlAttr.RefPK, dtlRefPKVal);
+				break;
+		}
+
+		if(DataType.IsNullOrEmpty(paras)==false){
+			JSONObject object = JSONObject.fromObject(paras);
+			MapAttrs attrs = new MapAttrs(dtl.getNo());
+			String dtSearchKey = object.get("DTSearchKey")==null?"":object.getString("DTSearchKey");
+			String searchKey = object.get("SearchKey")==null?"":object.getString("SearchKey");
+			for(MapAttr attr : attrs.ToJavaList()){
+				if(attr.getUIContralType() == UIContralType.DDL || attr.getLGType() == FieldTypeS.Enum){
+					Object val = object.get(attr.getKeyOfEn());
+					if(val == null || DataType.IsNullOrEmpty(val.toString()))
+						continue;
+					qo.addAnd();
+					qo.AddWhere(attr.getKeyOfEn(), val);
+					continue;
+				}
+				if(DataType.IsNullOrEmpty(dtSearchKey)==false && attr.getKeyOfEn().equals(dtSearchKey)){
+					String dtFrom = object.get("DTFrom")==null?"":object.getString("DTFrom");
+					String dtTo = object.get("DTTo")==null?"":object.getString("DTTo");
+					continue;
+				}
+				//文本
+				if(DataType.IsNullOrEmpty(searchKey)==false){
+					continue;
+				}
+				String val = object.get(attr.getKeyOfEn())==null?"":object.getString(attr.getKeyOfEn());
+				if(DataType.IsNullOrEmpty(val) == false){
+					qo.addAnd();
+					if (SystemConfig.getAppCenterDBVarStr().equals("@") || SystemConfig.getAppCenterDBType( ) == DBType.MySQL || SystemConfig.getAppCenterDBType( ) == DBType.MSSQL)
+					{
+						qo.AddWhere(attr.getKeyOfEn(), " LIKE ", SystemConfig.getAppCenterDBType( ) == DBType.MySQL ? ("CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() +  attr.getKeyOfEn() + ", '%')") : ("'%'+" + SystemConfig.getAppCenterDBVarStr()  + attr.getKeyOfEn() + "+'%'"));
+					}
+					else
+					{
+						qo.AddWhere(attr.getKeyOfEn(), " LIKE ", "'%'||" + SystemConfig.getAppCenterDBVarStr()  + attr.getKeyOfEn() + "|| '%'");
+					}
+					qo.getMyParas().Add(attr.getKeyOfEn(), val, false);
+					continue;
+				}
+			}
+		}
+
+		//条件过滤.
+		String exp = dtl.getFilterSQLExp();
+		if (DataType.IsNullOrEmpty(exp) == false)
+		{
+			exp = bp.wf.Glo.DealExp(exp, en);
+			exp = exp.replace("''", "'");
+
+			if (exp.substring(0, 5).toLowerCase().contains("and") == false)
+			{
+				exp = " AND " + exp;
+			}
+			qo.setSQL(exp);
+		}
+
+		//排序.
+		if (DataType.IsNullOrEmpty(dtl.getOrderBySQLExp()) == false)
+		{
+			qo.addOrderBy(dtl.getOrderBySQLExp());
+		}
+		else
+		{
+			//增加排序.
+			qo.addOrderBy("Idx,OID");
+		}
+		DataTable dt = null;
+		int pageSize = dtl.GetParaInt("PageSize");
+		if(SystemConfig.getAppCenterDBType() == DBType.MSSQL){
+			String sql = qo.getSQL();
+			int top = pageSize * (pageIdx - 1);
+			sql = sql.replace("TOP 99999"," ");
+			sql+="  offset "+top+" rows fetch next "+pageSize+" rows only";
+			Paras myParas = qo.getMyParas();
+			myParas.SQL = sql;
+			dt = DBAccess.RunSQLReturnTable(myParas);
+			dt.TableName="DT";
+		}else{
+			qo.DoQuery("OID",pageSize,pageIdx);
+			dt = dtls.ToDataTableField("DT");
+		}
+		DataTable dtCount = new DataTable("Count");
+		dtCount.Columns.Add("Number");
+		DataRow dr = dtCount.NewRow();
+		dr.setValue(0,qo.GetCount());
+		dtCount.Rows.add(dr);
+		DataSet ds = new DataSet();
+		ds.Tables.add(dt);
+		ds.Tables.add(dtCount);
+		return bp.tools.Json.ToJson(ds);
+
+	}
+	public static int GetDtlCount(MapDtl dtl, Entity en, String dtlRefPKVal, boolean isReload,String paras) throws Exception {
+		QueryObject qo = null;
+		GEDtls dtls = new GEDtls(dtl.getNo());
+		try
+		{
+			qo = new QueryObject(dtls);
+			switch (dtl.getDtlOpenType())
+			{
+				case ForEmp: // 按人员来控制.
+					qo.AddWhere(GEDtlAttr.RefPK, dtlRefPKVal);
+					qo.addAnd();
+					qo.AddWhere(GEDtlAttr.Rec, WebUser.getNo());
+					break;
+				case ForWorkID: // 按工作ID来控制
+				case ForPWorkID:
+					qo.AddWhere(GEDtlAttr.RefPK, dtlRefPKVal);
+
+					break;
+				case ForFID: // 按工作ID来控制
+					qo.AddWhere(GEDtlAttr.FID, dtlRefPKVal);
+					break;
+				case ForWorkIDAndSpecEmpNo: // 按工作ID来控制
+					qo.AddWhere(GEDtlAttr.RefPK, dtlRefPKVal);
+					qo.addAnd();
+					String attr = dtl.GetParaString("DtlOpenPara");
+					if (DataType.IsNullOrEmpty(attr) == true)
+						throw new Exception("err@当前数据显示规则按照ForWorkIDAndSpecEmpNo计算，但是您没有设置人员账号字段名称,");
+					qo.AddWhere(attr, WebUser.getNo());
+					break;
+				default:
+					qo.AddWhere(GEDtlAttr.RefPK, dtlRefPKVal);
+					break;
+			}
+
+			if(DataType.IsNullOrEmpty(paras)==false){
+				JSONObject object = JSONObject.fromObject(paras);
+				MapAttrs attrs = new MapAttrs(dtl.getNo());
+				String dtSearchKey = object.get("DTSearchKey")==null?"":object.getString("DTSearchKey");
+				String searchKey = object.get("SearchKey")==null?"":object.getString("SearchKey");
+				for(MapAttr attr : attrs.ToJavaList()){
+					if(attr.getUIContralType() == UIContralType.DDL || attr.getLGType() == FieldTypeS.Enum){
+						Object val = object.get(attr.getKeyOfEn());
+						if(val == null || DataType.IsNullOrEmpty(val.toString()))
+							continue;
+						qo.addAnd();
+						qo.AddWhere(attr.getKeyOfEn(), val);
+						continue;
+					}
+					if(DataType.IsNullOrEmpty(dtSearchKey)==false && attr.getKeyOfEn().equals(dtSearchKey)){
+						String dtFrom = object.get("DTFrom")==null?"":object.getString("DTFrom");
+						String dtTo = object.get("DTTo")==null?"":object.getString("DTTo");
+						continue;
+					}
+					//文本
+					if(DataType.IsNullOrEmpty(searchKey)==false){
+						continue;
+					}
+					String val = object.get(attr.getKeyOfEn())==null?"":object.getString(attr.getKeyOfEn());
+					if(DataType.IsNullOrEmpty(val) == false){
+						qo.addAnd();
+						if (SystemConfig.getAppCenterDBVarStr().equals("@") || SystemConfig.getAppCenterDBType( ) == DBType.MySQL || SystemConfig.getAppCenterDBType( ) == DBType.MSSQL)
+						{
+							qo.AddWhere(attr.getKeyOfEn(), " LIKE ", SystemConfig.getAppCenterDBType( ) == DBType.MySQL ? ("CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() +  attr.getKeyOfEn() + ", '%')") : ("'%'+" + SystemConfig.getAppCenterDBVarStr()  + attr.getKeyOfEn() + "+'%'"));
+						}
+						else
+						{
+							qo.AddWhere(attr.getKeyOfEn(), " LIKE ", "'%'||" + SystemConfig.getAppCenterDBVarStr()  + attr.getKeyOfEn() + "|| '%'");
+						}
+						qo.getMyParas().Add(attr.getKeyOfEn(), val, false);
+						continue;
+					}
+				}
+			}
+
+			//条件过滤.
+			String exp = dtl.getFilterSQLExp();
+			if (DataType.IsNullOrEmpty(exp) == false)
+			{
+				exp = bp.wf.Glo.DealExp(exp, en);
+				exp = exp.replace("''", "'");
+
+				if (exp.substring(0, 5).toLowerCase().contains("and") == false)
+				{
+					exp = " AND " + exp;
+				}
+				qo.setSQL(exp);
+			}
+
+
+			return qo.GetCount();
+
+		}
+		catch (Exception ex)
+		{
+			dtl.IntMapAttrs();
+			dtls.getNewEntity().CheckPhysicsTable();
+			CacheFrmTemplate.Remove(dtl.getNo());
+			Cache.SetMap(dtl.getNo(), null);
+			Cache.getSQL_Cache().remove(dtl.getNo());
+			if (isReload == false)
+			{
+				return GetDtlCount(dtl, en, dtlRefPKVal, true,paras);
 			}
 			else
 			{

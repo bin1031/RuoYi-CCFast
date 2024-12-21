@@ -11,13 +11,13 @@ import net.sf.json.JSONObject;
 import java.util.*;
 import java.time.*;
 
-/** 
+/**
  页面功能实体
 */
 public class CCMobilePortal_SaaS extends bp.difference.handler.DirectoryPageBase
 {
 
-	/** 
+	/**
 	 构造函数
 	*/
 	public CCMobilePortal_SaaS() throws Exception {
@@ -38,10 +38,10 @@ public class CCMobilePortal_SaaS extends bp.difference.handler.DirectoryPageBase
 		return "修改成功.";
 	}
 
-	/** 
+	/**
 	 修改部门名字
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Home_EditDeptName() throws Exception {
 		String name = this.GetRequestVal("Name");
@@ -74,10 +74,10 @@ public class CCMobilePortal_SaaS extends bp.difference.handler.DirectoryPageBase
 
 		return bp.tools.Json.ToJsonEntityModel(ht);
 	}
-	/** 
+	/**
 	 获取当前用户 待处理，已处理，抄送给的消息
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String GetGenerWorks() throws Exception {
 		DataSet ds = new DataSet();
@@ -98,7 +98,7 @@ public class CCMobilePortal_SaaS extends bp.difference.handler.DirectoryPageBase
 		ds.Tables.add(dt);
 
 
-		//获取抄送当前登陆人的列表
+		//获取抄送当前登录人的列表
 		dt = new DataTable();
 		dt = Dev2Interface.DB_CCList();
 		dt.TableName = "CC";
@@ -106,15 +106,15 @@ public class CCMobilePortal_SaaS extends bp.difference.handler.DirectoryPageBase
 		//返回json格式
 		return bp.tools.Json.ToJson(ds);
 	}
-	/** 
+	/**
 	 获取当前用户发起流程的草稿，处理中，已完成的数据
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String GetMyStartGenerWorks() throws Exception {
 		DataSet ds = new DataSet();
 		//流程处理中的
-		DataTable dt = Dev2Interface.DB_GenerRuning(WebUser.getNo(), null, true, this.getDomain());
+		DataTable dt = Dev2Interface.DB_GenerRuning(WebUser.getNo(), null, true, this.getDomainExt());
 		dt.TableName = "Running";
 		ds.Tables.add(dt);
 
@@ -131,10 +131,10 @@ public class CCMobilePortal_SaaS extends bp.difference.handler.DirectoryPageBase
 		return bp.tools.Json.ToJson(ds);
 	}
 
-	/** 
+	/**
 	 获取当前用户最近使用的流程表单
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String GetUseFlowByUserNo()
 	{
@@ -154,12 +154,15 @@ public class CCMobilePortal_SaaS extends bp.difference.handler.DirectoryPageBase
 			case PostgreSQL:
 			case UX:
 			case HGDB:
+			case GBASE8CByMySQL:
+			case GBASE8A:
 				sql = " SELECT DISTINCT FK_Flow,FlowName,F.Icon FROM WF_GenerWorkFlow G ,WF_Flow F WHERE  F.No=G.FK_Flow AND Starter='" + WebUser.getNo() + "'  Order By SendDT  limit  " + top;
 				break;
 			case Oracle:
 			case DM:
 			case KingBaseR3:
 			case KingBaseR6:
+			case GBASE8CByOracle:
 				sql = " SELECT * From (SELECT DISTINCT FK_Flow as \"FK_Flow\",FlowName as \"FlowName\",F.Icon ,max(SendDT) SendDT FROM WF_GenerWorkFlow G ,WF_Flow F WHERE  F.No=G.FK_Flow AND Starter='" + WebUser.getNo() + "' GROUP BY FK_Flow,FlowName,ICON Order By SendDT) WHERE  rownum <=" + top;
 				break;
 			default:
@@ -170,10 +173,10 @@ public class CCMobilePortal_SaaS extends bp.difference.handler.DirectoryPageBase
 
 		return bp.tools.Json.ToJson(dt);
 	}
-	/** 
+	/**
 	 获取用户下的组织
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String User_OrgNos()
 	{
@@ -224,12 +227,15 @@ public class CCMobilePortal_SaaS extends bp.difference.handler.DirectoryPageBase
 			case PostgreSQL:
 			case UX:
 			case HGDB:
+			case GBASE8CByMySQL:
+			case GBASE8A:
 				sql = "SELECT DISTINCT *  From(SELECT   FK_Flow,FlowName,F.Icon FROM WF_GenerWorkFlow G ,WF_Flow F WHERE  F.No=G.FK_Flow AND Starter='" + WebUser.getNo() + "'  Order By SendDT  limit  " + top * 2 + ")A  LIMIT " + top;
 				break;
 			case Oracle:
 			case DM:
 			case KingBaseR3:
 			case KingBaseR6:
+			case GBASE8CByOracle:
 				sql = " SELECT * From (SELECT DISTINCT FK_Flow as \"FK_Flow\",FlowName as \"FlowName\",F.Icon ,max(SendDT) SendDT FROM WF_GenerWorkFlow G ,WF_Flow F WHERE  F.No=G.FK_Flow AND Starter='" + WebUser.getNo() + "' GROUP BY FK_Flow,FlowName,ICON Order By SendDT) WHERE  rownum <=" + top;
 				break;
 			default:
@@ -251,10 +257,10 @@ public class CCMobilePortal_SaaS extends bp.difference.handler.DirectoryPageBase
 		return "学费缴纳成功[" + no + "][" + name + "][" + note + "][" + jine + "]";
 
 	}
-	/** 
+	/**
 	 查询流程的
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Search_Init() throws Exception {
 		DataSet ds = new DataSet();
@@ -378,7 +384,7 @@ public class CCMobilePortal_SaaS extends bp.difference.handler.DirectoryPageBase
 		//生成签名的随机串
 		String nonceStr = DBAccess.GenerGUID(0, null, null);
 		String url1 = htmlPage;
-		//获取 AccessToken CorpID 
+		//获取 AccessToken CorpID
 		String url = "https://api.weixin.qq.com/cgi-bin/token?grant_type=client_credential&appid=wx5c371647cecd1db2&secret=d9db5f92622436dde57bf254b1664ac3";
 	   String res = DataType.ReadURLContext(url, 9999); // new HttpWebResponseUtility().HttpResponseGet(url);
 

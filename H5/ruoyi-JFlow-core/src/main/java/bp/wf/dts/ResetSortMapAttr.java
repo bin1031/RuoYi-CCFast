@@ -6,12 +6,12 @@ import bp.sys.*;
 import bp.*;
 import bp.wf.*;
 
-/** 
+/**
  根据坐标排序字段
 */
 public class ResetSortMapAttr extends Method
 {
-	/** 
+	/**
 	 根据坐标排序字段
 	*/
 	public ResetSortMapAttr()
@@ -19,16 +19,16 @@ public class ResetSortMapAttr extends Method
 		this.Title = "根据坐标排序MapAttr字段-用于手机端";
 		this.Help = "重置MapAttr表中Idx字段，根据坐标y,x排序";
 	}
-	/** 
+	/**
 	 设置执行变量
-	 
-	 @return 
+
+	 @return
 	*/
 	@Override
 	public void Init()
 	{
 	}
-	/** 
+	/**
 	 当前的操纵员是否可以执行这个方法
 	*/
 	@Override
@@ -36,9 +36,9 @@ public class ResetSortMapAttr extends Method
 	{
 		return true;
 	}
-	/** 
+	/**
 	 执行
-	 
+
 	 @return 返回执行结果
 	*/
 	@Override
@@ -54,7 +54,7 @@ public class ResetSortMapAttr extends Method
 				{
 					MapAttrs mattrs = new MapAttrs();
 					QueryObject qo = new QueryObject(mattrs);
-					qo.AddWhere(MapAttrAttr.FK_MapData, row.get("NO").toString());
+					qo.AddWhere(MapAttrAttr.FK_MapData, row.getValue("NO").toString());
 					qo.addAnd();
 					qo.AddWhere(MapAttrAttr.UIVisible, true);
 					//qo.addOrderBy(MapAttrAttr.Y, MapAttrAttr.X);

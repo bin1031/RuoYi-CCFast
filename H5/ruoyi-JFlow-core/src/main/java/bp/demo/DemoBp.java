@@ -77,7 +77,6 @@ public class DemoBp {
             msg += "<BR>密码:" + myEmp.getPass();
             msg += "<BR>部门编号:" + myEmp.getDeptNo();
             msg += "<BR>部门名称:" + myEmp.getDeptText();
-
         }
 
         myEmp = new Emp();
@@ -99,18 +98,11 @@ public class DemoBp {
         emp.setNo("zhangsan");
         int delNum = emp.Delete(); // 执行删除。
         if (delNum == 0)
-        {
             return "删除 zhangsan 失败.";
-        }
-
         if (delNum == 1)
-        {
             return "删除 zhangsan 成功..";
-        }
         if (delNum > 1)
-        {
             return "不应该出现的异常。";
-        }
         // 初试化实例后，执行删除，这种方式要执行两个sql.
         emp = new Emp("abc");
         emp.Delete();

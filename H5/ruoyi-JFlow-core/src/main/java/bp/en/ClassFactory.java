@@ -26,7 +26,7 @@ public class ClassFactory {
 	 * @return bp.sys.EventBase
 	 */
 	public static bp.sys.base.EventBase GetEventBase(String className) {
-		className = bp.sys.base.Glo.DealClassEntityName(className);
+		//className = bp.sys.base.Glo.DealClassEntityName(className);
 		if (Htable_Evbase == null || Htable_Evbase.isEmpty()) {
 			Htable_Evbase = new Hashtable();
 			String cl = "bp.sys.base.EventBase";
@@ -93,7 +93,7 @@ public class ClassFactory {
 			e1.printStackTrace();
 		}
 
-		return null;
+		return list;
 	}
 
 	private static HashMap<String, Object> Htable_En;
@@ -200,6 +200,8 @@ public class ClassFactory {
 				return new TSEntitiesWorkID(className);
 			if (map.getAttrs().contains("NodeID"))
 				return new TSEntitiesNodeID(className);
+			if (map.getAttrs().contains("OID"))
+				return new TSEntitiesOID(className);
 			return null;
 		}
 		className = bp.sys.base.Glo.DealClassEntityName(className);

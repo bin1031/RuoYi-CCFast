@@ -350,7 +350,7 @@ public class MyAuthto extends Entity
 		return WFState.forValue(this.GetValIntByKey(MyAuthtoAttr.WFState));
 	}
 	public final void setWFState(WFState value) throws Exception {
-		if (value == WFState.Complete)
+		if (value == WFState.CompleteEnd  || value == WFState.CompleteByNode)
 		{
 			SetValByKey(MyAuthtoAttr.WFSta, WFSta.Complete.getValue());
 		}
@@ -381,7 +381,9 @@ public class MyAuthto extends Entity
 		WFState ws = this.getWFState();
 		switch (ws)
 		{
-			case Complete:
+			case CompleteByNode:
+				return "已完成（非正常）";
+			case CompleteEnd:
 				return "已完成";
 			case Runing:
 				return "在运行";

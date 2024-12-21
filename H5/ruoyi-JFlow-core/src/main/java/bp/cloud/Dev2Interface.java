@@ -1,6 +1,7 @@
 package bp.cloud;
 
 import bp.da.*;
+import bp.tools.BCryptUtils;
 import bp.web.*;
 import bp.wf.*;
 import bp.difference.*;
@@ -12,17 +13,17 @@ import java.net.URLEncoder;
 import java.util.*;
 import java.time.*;
 
-/** 
+/**
  云的公共类
 */
 public class Dev2Interface
 {
-	/** 
+	/**
 	 创建组织
-	 
+
 	 @param orgNo
 	 @param orgName
-	 @return 
+	 @return
 	*/
 	public static String Port_CreateOrg(String orgNo, String orgName)
 	{
@@ -32,29 +33,22 @@ public class Dev2Interface
 			bp.cloud.Org org = new bp.cloud.Org();
 			org.SetValByKey("No", orgNo);
 			if (org.RetrieveFromDBSources() == 1)
-			{
 				return "err@组织编号已经存在";
-			}
 
 			bp.cloud.Dept dept = new bp.cloud.Dept();
 			dept.SetValByKey("No", orgNo);
 			if (dept.RetrieveFromDBSources() == 1)
-			{
 				return "err@部门编号已经存在";
-			}
 
 			bp.cloud.Emp emp = new bp.cloud.Emp();
 			emp.SetValByKey("No", orgNo + "_" + orgNo);
 			if (emp.RetrieveFromDBSources() == 1)
-			{
 				return "err@人员编号已经存在";
-			}
 
 				///#endregion 检查完整性.
 
-
 				///#region 3.创建部门.
-			dept.SetValByKey("ParentNo", "100");
+			dept.SetValByKey("ParentNo", SystemConfig.DeptDefaultNo());
 			dept.SetValByKey("Name", orgName);
 			dept.SetValByKey("OrgNo", orgNo);
 			dept.Insert();
@@ -64,17 +58,20 @@ public class Dev2Interface
 
 			dept.SetValByKey("Name", "部门1");
 			dept.SetValByKey("OrgNo", orgNo);
+
 			dept.Insert();
 
 			dept.SetValByKey("No", DBAccess.GenerGUID(0, null, null));
 			dept.SetValByKey("ParentNo", orgNo);
 			dept.SetValByKey("Name", "部门2");
 			dept.SetValByKey("OrgNo", orgNo);
+
 			dept.Insert();
 
-			///#endregion 创建部门.
+				///#endregion 创建部门.
 
-			///#region 2.创建组织+ 人员
+
+				///#region 2.创建组织+ 人员
 			//创建组织.
 			org.SetValByKey("AdminerName", orgName);
 			org.SetValByKey("Adminer", orgNo);
@@ -89,8 +86,12 @@ public class Dev2Interface
 			emp.DirectInsert();
 
 			String pass = SystemConfig.getUserDefaultPass();
-			if (SystemConfig.getIsEnablePasswordEncryption() == true)
-				pass = bp.tools.MD5Utill.MD5Encode(pass, "UTF8");//bp.tools.Encodes.encodeBase64(pass);
+			//MD5
+			if (SystemConfig.getIsPasswordEncryptionType().equals("1")){
+				pass = bp.tools.MD5Utill.MD5Encode(pass, "UTF8");
+			}if (SystemConfig.getIsPasswordEncryptionType().equals("2")){ //BCrypt加密类型
+			    pass =  BCryptUtils.hashpw(pass);
+		    }
 			DBAccess.RunSQL("UPDATE Port_Emp SET Pass='" + pass + "' WHERE No='" + orgNo + "_" + orgNo +"'");
 
 				///#endregion 创建组织.
@@ -117,21 +118,21 @@ public class Dev2Interface
 			fs.SetValByKey("Name", orgName);
 			fs.DirectInsert();
 
-			fs = new FlowSort();
-			fs.SetValByKey("OrgNo", orgNo);
+//			fs = new FlowSort();
+//			fs.SetValByKey("OrgNo", orgNo);
+//
+//			fs.SetValByKey("No", DBAccess.GenerGUID(0, null, null));
+//
+//			fs.SetValByKey("ParentNo", orgNo);
+//			fs.SetValByKey("Name", "类型1");
+//			fs.DirectInsert();
 
-			fs.SetValByKey("No", DBAccess.GenerGUID(0, null, null));
-
-			fs.SetValByKey("ParentNo", orgNo);
-			fs.SetValByKey("Name", "类型1");
-			fs.DirectInsert();
-
-			fs = new FlowSort();
-			fs.SetValByKey("OrgNo", orgNo);
-			fs.SetValByKey("No", DBAccess.GenerGUID(0, null, null));
-			fs.SetValByKey("ParentNo", orgNo);
-			fs.SetValByKey("Name", "类型2");
-			fs.Insert();
+//			fs = new FlowSort();
+//			fs.SetValByKey("OrgNo", orgNo);
+//			fs.SetValByKey("No", DBAccess.GenerGUID(0, null, null));
+//			fs.SetValByKey("ParentNo", orgNo);
+//			fs.SetValByKey("Name", "类型2");
+//			fs.Insert();
 
 
 				///#endregion   增加流程树.
@@ -258,9 +259,9 @@ public class Dev2Interface
 			throw new RuntimeException(e);
 		}
 	}
-	/** 
+	/**
 	 多组织登录接口.
-	 
+
 	 @param userID
 	 @param orgNo
 	*/
@@ -274,9 +275,9 @@ public class Dev2Interface
 
 		//调用登录.
 		String str = Port_Login(emp);
-		return bp.wf.Dev2Interface.Port_GenerToken("PC");
+		return bp.wf.Dev2Interface.Port_GenerToken(emp.getNo(),"PC");
 	}
-	/** 
+	/**
 	 登录
 	*/
 	public static String Port_Login(bp.cloud.Emp emp) throws Exception {
@@ -292,7 +293,7 @@ public class Dev2Interface
 		cookieValues.put("OrgNo", emp.getOrgNo());
 		cookieValues.put("OrgName", emp.getOrgName());
 
-		String token = bp.wf.Dev2Interface.Port_GenerToken("PC");
+		String token = bp.wf.Dev2Interface.Port_GenerToken(emp.getNo(),"PC");
 
 		cookieValues.put("Tel", emp.getTel());
 		cookieValues.put("Lang", "CH");
@@ -316,10 +317,10 @@ public class Dev2Interface
 		return DB_StarFlows(userNo, null);
 	}
 
-	public static DataTable DB_StarFlows(String userNo, String domain)
+	public static DataTable DB_StarFlows(String userNo, String domainExt)
 	{
 		String sql = "SELECT A.ICON, A.No,A.Name,a.IsBatchStart,";
-		sql += " a.FK_FlowSort,B.Name AS FK_FlowSortText,B.Domain,A.IsStartInMobile, A.Idx,";
+		sql += " a.FK_FlowSort,B.Name AS FK_FlowSortText,B.DomainExt,A.IsStartInMobile, A.Idx,";
 		sql += " a.WorkModel,"; // 0=内部流程1=外部流程2=实体台账3=表单.
 		sql += " a.PTable as FrmID "; // 表单ID,为实体台账的时候存储的表单ID.
 		sql += " FROM WF_Flow A, WF_FlowSort B  ";
@@ -328,9 +329,9 @@ public class Dev2Interface
 		DataTable dt = DBAccess.RunSQLReturnTable(sql);
 		return dt;
 	}
-	/** 
+	/**
 	 获取未完成的流程(也称为在途流程:我参与的但是此流程未完成)
-	 
+
 	 @return 返回从数据视图WF_GenerWorkflow查询出来的数据.
 	*/
 
@@ -349,7 +350,7 @@ public class Dev2Interface
 		return DB_GenerRuning(null, false, null);
 	}
 
-	public static DataTable DB_GenerRuning(String userNo, boolean isContainFuture, String domain)
+	public static DataTable DB_GenerRuning(String userNo, boolean isContainFuture, String domainExt)
 	{
 		if (userNo == null)
 		{
@@ -368,19 +369,19 @@ public class Dev2Interface
 		return dt;
 	}
 
-	/** 
+	/**
 	 获取未完成的流程(也称为在途流程:我参与的但是此流程未完成)
 	 该接口为在途菜单提供数据,在在途工作中，可以执行撤销发送。
-	 
+
 	 @param userNo 操作员
 	 @param fk_flow 流程编号
 	 @param isMyStarter 是否仅仅查询我发起的在途流程
 	 @return 返回从数据视图WF_GenerWorkflow查询出来的数据.
 	*/
 
-	public static DataTable DB_GenerRuning(String userNo, String fk_flow, boolean isMyStarter, String domain)
+	public static DataTable DB_GenerRuning(String userNo, String fk_flow, boolean isMyStarter, String domainExt)
 	{
-		return DB_GenerRuning(userNo, fk_flow, isMyStarter, domain, false);
+		return DB_GenerRuning(userNo, fk_flow, isMyStarter, domainExt, false);
 	}
 
 	public static DataTable DB_GenerRuning(String userNo, String fk_flow, boolean isMyStarter)
@@ -393,21 +394,23 @@ public class Dev2Interface
 		return DB_GenerRuning(userNo, fk_flow, false, null, false);
 	}
 
-	public static DataTable DB_GenerRuning(String userNo, String fk_flow, boolean isMyStarter, String domain, boolean isContainFuture)
+	public static DataTable DB_GenerRuning(String userNo, String fk_flow, boolean isMyStarter, String domainExt, boolean isContainFuture)
 	{
 		String dbStr = SystemConfig.getAppCenterDBVarStr();
 		Paras ps = new Paras();
 
-		String domainSQL = "";
-		if (domain == null)
+		String domainExtSQL = "";
+		if (domainExt == null)
 		{
-			domainSQL = " AND Domain='" + domain + "' ";
+			domainExtSQL = " AND DomainExt='" + domainExt + "' ";
 		}
 		//获取用户当前所在的节点
 		String currNode = "";
 		switch (DBAccess.getAppCenterDBType())
 		{
 			case Oracle:
+			case DM:
+			case GBASE8CByOracle:
 				currNode = "(SELECT FK_Node FROM (SELECT FK_Node FROM WF_GenerWorkerlist WHERE FK_Emp='" + WebUser.getNo() + "' AND  OrgNo='" + WebUser.getOrgNo() + "'  Order by RDT DESC ) WHERE RowNum=1)";
 				break;
 			case MySQL:
@@ -416,6 +419,8 @@ public class Dev2Interface
 			case KingBaseR6:
 			case UX:
 			case HGDB:
+			case GBASE8CByMySQL:
+			case GBASE8A:
 				currNode = "(SELECT  FK_Node FROM WF_GenerWorkerlist WHERE FK_Emp='" + WebUser.getNo() + "' AND  OrgNo='" + WebUser.getOrgNo() + "' Order by RDT DESC LIMIT 1)";
 				break;
 			case MSSQL:
@@ -550,6 +555,8 @@ public class Dev2Interface
 		switch (DBAccess.getAppCenterDBType())
 		{
 			case Oracle:
+			case DM:
+			case GBASE8CByOracle:
 				currNode = "(SELECT FK_Node FROM (SELECT G.FK_Node FROM WF_GenerWorkFlow A,WF_GenerWorkerlist G WHERE G.WorkID = A.WorkID AND G.FK_Emp='" + WebUser.getNo() + "' Order by G.RDT DESC ) WHERE RowNum=1)";
 				break;
 			case MySQL:
@@ -558,6 +565,8 @@ public class Dev2Interface
 			case KingBaseR6:
 			case UX:
 			case HGDB:
+			case GBASE8CByMySQL:
+			case GBASE8A:
 				currNode = "(SELECT  FK_Node FROM WF_GenerWorkerlist G WHERE   G.WorkID = A.WorkID AND FK_Emp='" + WebUser.getNo() + "' Order by RDT DESC LIMIT 1)";
 				break;
 			case MSSQL:
@@ -594,9 +603,9 @@ public class Dev2Interface
 		return dt;
 	}
 
-	/** 
+	/**
 	 获取某一个人已完成的流程
-	 
+
 	 @param userNo 用户编码
 	 @return
 	*/
@@ -604,7 +613,7 @@ public class Dev2Interface
 	{
 		Paras ps = new Paras();
 		String dbstr = SystemConfig.getAppCenterDBVarStr();
-		ps.SQL = "SELECT 'RUNNING' AS Type, T.* FROM WF_GenerWorkFlow T WHERE T.Starter!=" + dbstr + "Starter AND (T.Emps LIKE '%@" + userNo + "@%' OR  T.Emps LIKE '%@" + userNo + ",%') AND T.FID=0 AND T.WFState=" + WFState.Complete.getValue() + " ORDER BY  RDT DESC";
+		ps.SQL = "SELECT 'RUNNING' AS Type, T.* FROM WF_GenerWorkFlow T WHERE T.Starter!=" + dbstr + "Starter AND (T.Emps LIKE '%@" + userNo + "@%' OR  T.Emps LIKE '%@" + userNo + ",%') AND T.FID=0 AND T.WFState IN(3,11) ORDER BY  RDT DESC";
 		ps.Add("Starter", userNo, false);
 		DataTable dt = DBAccess.RunSQLReturnTable(ps);
 
@@ -642,7 +651,7 @@ public class Dev2Interface
 			dt.Columns.get("TASKSTA").ColumnName = "TaskSta";
 			dt.Columns.get("ATPARA").ColumnName = "AtPara";
 			dt.Columns.get("EMPS").ColumnName = "Emps";
-			dt.Columns.get("DOMAIN").ColumnName = "Domain";
+			dt.Columns.get("DOMAINEXT").ColumnName = "DomainExt";
 			dt.Columns.get("SENDDT").ColumnName = "SendDT";
 			dt.Columns.get("WEEKNUM").ColumnName = "WeekNum";
 		}
@@ -679,13 +688,13 @@ public class Dev2Interface
 			dt.Columns.get("tasksta").ColumnName = "TaskSta";
 			dt.Columns.get("atpara").ColumnName = "AtPara";
 			dt.Columns.get("emps").ColumnName = "Emps";
-			dt.Columns.get("domain").ColumnName = "Domain";
+			dt.Columns.get("domainExt").ColumnName = "DomainExt";
 			dt.Columns.get("senddt").ColumnName = "SendDT";
 			dt.Columns.get("weeknum").ColumnName = "WeekNum";
 		}
 		return dt;
 	}
-	/** 
+	/**
 	 待办工作数量
 	*/
 	public static int getTodolistEmpWorks()
@@ -710,7 +719,7 @@ public class Dev2Interface
 		return DBAccess.RunSQLReturnValInt(ps);
 	}
 
-	/** 
+	/**
 	 抄送数量
 	*/
 	public static int getTodolistCCWorks()
@@ -724,7 +733,7 @@ public class Dev2Interface
 	}
 
 
-	/** 
+	/**
 	 退回给当前用户的数量
 	*/
 	public static int getTodolistReturnNum()
@@ -733,7 +742,7 @@ public class Dev2Interface
 
 		return DBAccess.RunSQLReturnValInt(sql);
 	}
-	/** 
+	/**
 	 待办逾期的数量
 	*/
 	public static int getTodolistOverWorkNum() throws Exception {

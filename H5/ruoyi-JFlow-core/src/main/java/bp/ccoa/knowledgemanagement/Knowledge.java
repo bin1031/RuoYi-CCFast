@@ -70,6 +70,7 @@ public class Knowledge extends EntityNoName
 	}
 	public Knowledge(String mypk) throws Exception
 	{
+		this.setNo(mypk);
 		this.Retrieve();
 	}
 	/** 
@@ -105,6 +106,7 @@ public class Knowledge extends EntityNoName
 		map.AddTBString(KnowledgeAttr.Rec, null, "记录人", false, false, 0, 100, 10);
 		map.AddTBString(KnowledgeAttr.RecName, null, "记录人名称", false, false, 0, 100, 10, true);
 		map.AddTBDateTime(KnowledgeAttr.RDT, null, "记录时间", false, false);
+//		map.AddMyFile("上传附件");
 
 		this.set_enMap(map);
 		return this.get_enMap();

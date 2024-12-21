@@ -6,6 +6,9 @@ import bp.en.*; import bp.en.Map;
 import bp.web.*;
 import bp.*;
 import bp.wf.*;
+import bp.wf.template.FrmWorkCheckSta;
+import bp.wf.template.NodeWorkCheckAttr;
+
 import java.util.*;
 
 /** 
@@ -123,6 +126,15 @@ public class DTS_DealDeferredWork extends Method
 					{
 						throw new RuntimeException("@设置错误,没有设置要跳转的下一步节点.");
 					}
+					/*如果是空的,没有特定的点允许，就让其它向下执行。*/
+					if(nd.getFrmWorkCheckSta() == FrmWorkCheckSta.Enable){
+						/*检查审核意见 */
+						String sql1 = "SELECT Msg \"Msg\",EmpToT \"EmpToT\" FROM ND" + Integer.parseInt(nd.getFlowNo()) + "Track WHERE  EmpFrom='" + WebUser.getNo() + "' AND NDFrom=" + nd.getNodeID() + " AND WorkID=" + workid + " AND ActionType=" + ActionType.WorkCheck.getValue();
+						DataTable dtt = DBAccess.RunSQLReturnTable(sql1);
+						if (dtt.Rows.size() <= 0)
+							Dev2Interface.Node_WriteWorkCheck(workid, nd.GetValStringByKey(NodeWorkCheckAttr.FWCDefInfo,"同意"),"","");
+					}
+
 					int nextNodeID = Integer.parseInt(nd.getDoOutTime());
 					msg += Dev2Interface.Node_SendWork(fk_flow, workid, null, null, nextNodeID, null).ToMsgOfText();
 					break;
@@ -161,6 +173,7 @@ public class DTS_DealDeferredWork extends Method
 		exp = exp.replace("@WebUser.FK_DeptNameOfFull", WebUser.getDeptNameOfFull());
 		exp = exp.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
 		exp = exp.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
+		exp = exp.replace("@WebUser.DeptNo",  WebUser.getDeptNo());
 
 		exp = exp.replace("@RDT", DataType.getCurrentDate());
 		exp = exp.replace("@DateTime", DataType.getCurrentDateTime());

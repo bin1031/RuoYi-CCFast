@@ -38,6 +38,9 @@ public class SFPara extends EntityMyPK
 			return bp.web.WebUser.getDeptNo();
 		}
 
+		if (exp.equals("@WebUser.DeptNo"))
+			return bp.web.WebUser.getDeptNo();
+
 		if (exp.equals("@WebUser.FK_DeptName"))
 		{
 			return bp.web.WebUser.getDeptName();

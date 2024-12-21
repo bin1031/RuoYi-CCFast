@@ -4,17 +4,17 @@ import bp.da.*;
 import bp.en.*; import bp.en.Map;
 import bp.web.*;
 
-/** 
+/**
  实体版本号
 */
 public class EnVer extends EntityMyPK
 {
 
 		///#region 方法.
-	/** 
+	/**
 	 创建新版本
-	 
-	 @return 
+
+	 @return
 	*/
 	public static String NewVer(Entity myen) throws Exception {
 		String frmID = myen.toString();
@@ -54,6 +54,26 @@ public class EnVer extends EntityMyPK
 		ev.setVer(maxVer + 1); //设置版本号.
 		ev.setMyPK(ev.getFrmID() + "_" + ev.getEnPKValue() + "_" + ev.getVer());
 		ev.Insert(); //执行插入.
+		//存入EnVerDtl表中
+		MapAttrs mapAttrs = new MapAttrs(frmID);
+		EnVerDtl enVerDtl = null;
+		for(MapAttr mapAttr : mapAttrs.ToJavaList())
+		{
+			if (mapAttr.getUIIsEnable() == false)
+				continue;
+			enVerDtl = new EnVerDtl();
+			enVerDtl.setRefPK(ev.getMyPK());
+			enVerDtl.setEnPKValue(pkval);
+			enVerDtl.setFrmID(ev.getFrmID());
+			enVerDtl.setAttrKey(mapAttr.getKeyOfEn());
+			enVerDtl.setAttrName(mapAttr.getName());
+			enVerDtl.setBindKey(mapAttr.getUIBindKey());
+			enVerDtl.setLGType(mapAttr.getLGType().getValue());
+			enVerDtl.setMyVal(myen.GetValByKey(mapAttr.getKeyOfEn())!=null?myen.GetValByKey(mapAttr.getKeyOfEn()).toString():"");
+			//enVerDtl.MyPK = ev.MyPK + "_" + mapAttr.KeyOfEn;
+			enVerDtl.Insert();
+
+		}
 		//存储数据JSON
 		DBAccess.SaveBigTextToDB(myen.ToJson(), "Sys_EnVer", "MyPK", ev.getMyPK(), EnVerAttr.DBJSON);
 
@@ -70,7 +90,7 @@ public class EnVer extends EntityMyPK
 	public final void setDBJSON(String value){
 		this.SetValByKey(EnVerAttr.DBJSON, value);
 	}
-	/** 
+	/**
 	 实体类名称
 	*/
 	public final String getName()  {
@@ -85,7 +105,7 @@ public class EnVer extends EntityMyPK
 	public final void setEnPKValue(String value){
 		this.SetValByKey(EnVerAttr.EnPKValue, value);
 	}
-	/** 
+	/**
 	 版本号
 	*/
 	public final int getVer()  {
@@ -94,7 +114,7 @@ public class EnVer extends EntityMyPK
 	public final void setVer(int value){
 		this.SetValByKey(EnVerAttr.EnVer, value);
 	}
-	/** 
+	/**
 	 修改人
 	*/
 	public final String getRecNo()  {
@@ -121,7 +141,7 @@ public class EnVer extends EntityMyPK
 	public final void setFrmID(String value){
 		this.SetValByKey(EnVerAttr.FrmID, value);
 	}
-	/** 
+	/**
 	 修改日期
 	*/
 	public final String getRDT()  {
@@ -131,7 +151,7 @@ public class EnVer extends EntityMyPK
 		this.SetValByKey(EnVerAttr.RDT, value);
 	}
 
-	/** 
+	/**
 	 主键值
 	*/
 	public final String getPKValue()  {
@@ -145,7 +165,7 @@ public class EnVer extends EntityMyPK
 
 
 		///#region 构造函数
-	/** 
+	/**
 	 实体版本号
 	*/
 	public EnVer()
@@ -171,7 +191,7 @@ public class EnVer extends EntityMyPK
 		uac.IsUpdate = false;
 		return uac;
 	}
-	/** 
+	/**
 	 Map
 	*/
 	@Override

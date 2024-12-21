@@ -2,12 +2,12 @@ package bp.sys;
 
 
 /** 
- 表单类型 @0=傻瓜表单@1=自由表单@3=嵌入式表单@4=Word表单@5=Excel表单@6=VSTOForExcel@7=Entity
+ 表单类型 @0=经典表单@1=自由表单@3=嵌入式表单@4=Word表单@5=Excel表单@6=VSTOForExcel@7=Entity
 */
 public enum FrmType
 {
 	/** 
-	 傻瓜表单
+	 经典表单
 	*/
 	FoolForm(0),
 	/** 
@@ -26,6 +26,10 @@ public enum FrmType
 	 VSTOExccel模式.
 	*/
 	VSTOForExcel(6),
+	/// <summary>
+	/// VSTOWord模式
+	/// </summary>
+	VSTOForWord (61),
 	/** 
 	 实体类
 	*/
