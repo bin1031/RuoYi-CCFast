@@ -6,22 +6,22 @@ import bp.web.*;
 import bp.sys.*;
 import java.util.*;
 
-/** 
+/**
  此接口为程序员二次开发使用,在阅读代码前请注意如下事项.
  1, CCFlow的对外的接口都是以静态方法来实现的.
  2, 以 DB_ 开头的是需要返回结果集合的接口.
  3, 以 Flow_ 是流程接口.
  4, 以 Node_ 是节点接口。
  5, 以 Port_ 是组织架构接口.
- 6, 以 DTS_ 是调度． 
- 7, 以 UI_ 是流程的功能窗口． 
+ 6, 以 DTS_ 是调度．
+ 7, 以 UI_ 是流程的功能窗口．
  外部用户访问接口
 */
 public class Dev2InterfaceGuest
 {
-	/** 
+	/**
 	 创建WorkID
-	 
+
 	 @param flowNo 流程编号
 	 @param ht 表单参数，可以为null。
 	 @param workDtls 明细表参数，可以为null。
@@ -32,9 +32,9 @@ public class Dev2InterfaceGuest
 	public static long Node_CreateBlankWork(String flowNo, Hashtable ht, DataSet workDtls, String guestNo, String title) throws Exception {
 		return Node_CreateBlankWork(flowNo, ht, workDtls, guestNo, title, 0, null, 0, null);
 	}
-	/** 
+	/**
 	 创建WorkID
-	 
+
 	 @param flowNo 流程编号
 	 @param ht 表单参数，可以为null。
 	 @param workDtls 明细表参数，可以为null。
@@ -120,7 +120,7 @@ public class Dev2InterfaceGuest
 							//设置属性.
 							daDtl.SetValByKey(dc.ColumnName, dr.getValue(dc.ColumnName));
 						}
-						daDtl.Insert(); //插入数据.
+						daDtl.InsertAsOID(DBAccess.GenerOID(dtl.getPTable())); //插入数据.
 					}
 				}
 			}
@@ -245,9 +245,9 @@ public class Dev2InterfaceGuest
 
 
 		///#region 门户。
-	/** 
+	/**
 	 登录
-	 
+
 	 @param guestNo 客户编号
 	 @param guestName 客户名称
 	*/
@@ -267,9 +267,9 @@ public class Dev2InterfaceGuest
 		//登录.
 		//  bp.web.GuestUser.SignInOfGener(guestNo, guestName, "CH", true);
 	}
-	/** 
+	/**
 	 登录
-	 
+
 	 @param guestNo 客户编号
 	 @param guestName 客户名称
 	 @param deptNo 客户的部门编号
@@ -279,7 +279,7 @@ public class Dev2InterfaceGuest
 		//登录.
 		GuestUser.SignInOfGener(guestNo, guestName, deptNo,deptName,"CH", true);
 	}
-	/** 
+	/**
 	 退出登录.
 	*/
 	public static void Port_LoginOunt()
@@ -293,18 +293,18 @@ public class Dev2InterfaceGuest
 
 
 		///#region 获取Guest的待办
-	/** 
+	/**
 	 获得可以发起的流程列表
-	 
+
 	 @return 返回一个No,Name数据源，用于生成一个列表.
 	*/
 	public static DataTable DB_Start()
 	{
 		return DBAccess.RunSQLReturnTable("SELECT FK_Flow as No, FlowName AS Name  FROM WF_Node  WHERE IsGuestNode=1 AND NodePosType=0");
 	}
-	/** 
+	/**
 	 获取Guest的待办
-	 
+
 	 @param fk_flow 流程编号,流程编号为空表示所有的流程.
 	 @param guestNo 客户编号
 	 @return 结果集合
@@ -335,9 +335,9 @@ public class Dev2InterfaceGuest
 		}
 		return DBAccess.RunSQLReturnTable(ps);
 	}
-	/** 
+	/**
 	 获取未完成的流程(也称为在途流程:我参与的但是此流程未完成)
-	 
+
 	 @param fk_flow 流程编号
 	 @return 返回从数据视图WF_GenerWorkflow查询出来的数据.
 	*/
@@ -378,9 +378,9 @@ public class Dev2InterfaceGuest
 
 
 		///#region 功能
-	/** 
+	/**
 	 设置用户信息
-	 
+
 	 @param flowNo 流程编号
 	 @param workID 工作ID
 	 @param guestNo 客户编号
@@ -403,9 +403,9 @@ public class Dev2InterfaceGuest
 		ps.Add("OID", workID);
 		DBAccess.RunSQL(ps);
 	}
-	/** 
+	/**
 	 设置当前用户的待办
-	 
+
 	 @param workID 工作ID
 	 @param guestNo 客户编号
 	 @param guestName 客户名称

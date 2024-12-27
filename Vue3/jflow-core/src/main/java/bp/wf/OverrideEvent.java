@@ -579,6 +579,11 @@ public class OverrideEvent {
             return FlowOverAfter(wn);
         }
 
+        //回滚事件
+        if (eventMark.equals(EventListFlow.FlowRollBackBefore) == true) {
+            return FlowRollBackBefore(wn);
+        }
+
         return null;
     }
     public static String ShitAfter(WorkNode wn) throws Exception {
@@ -587,6 +592,15 @@ public class OverrideEvent {
         return null;
     }
     public static String UndoneAfter(WorkNode wn)
+    {
+        return null;
+    }
+    public static String FlowRollBackBefore(WorkNode wn)
+    {
+      return null;
+    }
+
+    public static String Rowback(WorkNode wn)
     {
         return null;
     }

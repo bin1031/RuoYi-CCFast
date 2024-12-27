@@ -4,6 +4,7 @@ import bp.ccfast.ccmenu.Module;
 import bp.da.*;
 import bp.en.Entity;
 import bp.en.QueryObject;
+import bp.port.Dept;
 import bp.sys.*;
 import bp.web.*;
 import bp.ccfast.ccmenu.*;
@@ -111,9 +112,33 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 
 		// 换掉主部门.
 		ChangeMainDept(WebUser.getNo(), deptNo);
-
 		// 初始化实例.
 		Emp emp = new Emp(WebUser.getNo());
+		//获取Port_Token数据
+		if(SystemConfig.getTokenModel() == 0){
+			Token tk = new Token();
+			tk.setMyPK(WebUser.getToken());
+			if (tk.RetrieveFromDBSources() == 0)
+			{
+				throw new RuntimeException("err@ token 过期或失效.");
+			}
+			tk.setDeptNo(emp.getDeptNo());
+			tk.setDeptName(emp.getDeptText());
+			tk.setOrgNo(emp.getOrgNo());
+			tk.setOrgName(emp.getOrgNo());
+			tk.Update();
+
+			//WebUser.setNo(tk.getEmpNo());
+			//WebUser.setName(tk.getEmpName());
+
+			WebUser.setDeptNo(tk.getDeptNo());
+			WebUser.setDeptName(tk.getDeptName());
+
+			WebUser.setOrgNo(tk.getOrgNo());
+			WebUser.setOrgName(tk.getOrgName());
+			WebUser.setToken(WebUser.getToken());
+			return "切换成功.";
+		}
 
 		// 登陆.
 		SignInOfGener(emp, "CH", false, false);

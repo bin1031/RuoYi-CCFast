@@ -397,10 +397,8 @@ public class MapAttr extends EntityMyPK
 		String s = this.GetValStrByKey(MapAttrAttr.DefVal);
 		if (this.getItIsNum())
 		{
-			if (Objects.equals(s, ""))
-			{
+			if (DataType.IsNullOrEmpty(s) || DataType.IsNumStr(s)==false)
 				return "";
-			}
 		}
 
 		switch (this.getMyDataType())
@@ -1086,9 +1084,7 @@ public class MapAttr extends EntityMyPK
 			int oldMyDataType = this.getMyDataType();
 			String msg = getFieldType(fieldConvertType);
 			if (msg.contains("err@"))
-			{
 				return msg;
-			}
 
 			MapData md = new MapData();
 			md.setNo(this.getFrmID());
@@ -1096,7 +1092,46 @@ public class MapAttr extends EntityMyPK
 				this.DirectUpdate();
 				return "更新成功";
 			}
-			//int,float,double,date,datetime,boolean,money
+			//如果是字符型字段转换成int、float、double、boolean、money 需要获取存储表中改字段的数据，判断是否存在不是数值型的字段
+			if(oldMyDataType == DataType.AppString){
+				DataTable dt = DBAccess.RunSQLReturnTable("SELECT "+this.getKeyOfEn()+" From "+md.getPTable());
+				if(dt.Rows.size()!=0){
+					if(fieldConvertType == DataType.AppInt || fieldConvertType == DataType.AppFloat || fieldConvertType == DataType.AppDouble ||fieldConvertType == DataType.AppMoney || fieldConvertType == DataType.AppBoolean){
+						for(DataRow dr :dt.Rows){
+							String val = dr.getValue(0).toString();
+							if(DataType.IsNumStr(val)==false){
+								return "err@字段["+this.getName()+"]不能改成"+this.getMyDataTypeStr()+",数据库中字段值不符合修改，请查看数据";
+							}
+						}
+					}
+					//转成日期、日期时间
+					if(fieldConvertType == DataType.AppDate || fieldConvertType == DataType.AppDateTime){
+						for(DataRow dr :dt.Rows){
+							String val = dr.getValue(0).toString();
+							try{
+								Date date = new Date(val);
+							}catch(Exception ex){
+								return "err@字段["+this.getName()+"]不能改成"+this.getMyDataTypeStr()+",数据库中字段值不符合修改，请查看数据";
+							}
+						}
+					}
+				}
+			}
+			//如果是日期、日期时间的时候只能转成字符类型
+			if((oldMyDataType == DataType.AppDate || oldMyDataType == DataType.AppDateTime) && fieldConvertType!=DataType.AppString)
+				return "err@字段["+this.getName()+"]是日期/日期时间类型，不能转换成除字符类型之外的其他类型";
+			//如果是数值型字段且不是枚举的
+			if(oldMyDataType == DataType.AppInt || oldMyDataType == DataType.AppFloat || oldMyDataType == DataType.AppDouble ||oldMyDataType == DataType.AppMoney){
+				if(fieldConvertType == DataType.AppDate || fieldConvertType == DataType.AppDateTime)
+					return "err@字段["+this.getName()+"]是数值型字段，不能转换成日期类型";
+				if(this.getLGType() != FieldTypeS.Enum && fieldConvertType == DataType.AppBoolean)
+					return "err@字段["+this.getName()+"]是数值型字段且不是枚举字段时，不能转换成布尔类型";
+			}
+			if(oldMyDataType == DataType.AppBoolean){
+				if(fieldConvertType == DataType.AppDate || fieldConvertType == DataType.AppDateTime)
+					return "err@字段["+this.getName()+"]是布尔字段，不能转换成日期类型";
+			}
+
 			if (DBAccess.IsExitsTableCol(md.getPTable(), this.getField()) && (oldMyDataType == (DataType.AppString) || oldMyDataType == (DataType.AppDate) || oldMyDataType == (DataType.AppDateTime))
 					&& (fieldConvertType == (DataType.AppFloat) || fieldConvertType == (DataType.AppDouble) ||
 					fieldConvertType == (DataType.AppInt) || fieldConvertType == (DataType.AppMoney)))
@@ -1209,7 +1244,11 @@ public class MapAttr extends EntityMyPK
 	public String getFieldType(int fieldType)
 	{
 		int oldMyDataType = this.getMyDataType();
-		if (fieldType==DataType.AppDate)
+		if (fieldType==DataType.AppString)
+		{
+			this.setMyDataType(DataType.AppString);
+		}
+		else if (fieldType==DataType.AppDate)
 		{
 			this.setMyDataType(DataType.AppDate);
 		}

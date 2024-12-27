@@ -2,14 +2,14 @@ package bp.wf;
 
 import bp.sys.*;
 import bp.en.*;
-/** 
+/**
  单据业务流程
 */
 public class CCBill_FlowEvent
 {
-	/** 
+	/**
 	 流程结束的时候要处理的事件
-	 
+
 	 @param wn
 	 @param paras
 	*/
@@ -52,7 +52,7 @@ public class CCBill_FlowEvent
 			geEn.Update(); //更新.
 
 			//修改实体信息.
-			bp.ccbill.Dev2Interface.WriteTrack(dictFrmID, String.valueOf(wn.getWorkID()), bp.ccbill.FrmActionType.FlowBaseData, "流程修改实体数据", geEn.ToJson(true), wn.getHisFlow().getNo(), wn.getHisFlow().getName(), wn.getHisNode().getNodeID(), wn.getWorkID());
+			bp.ccbill.Dev2Interface.WriteTrack(dictFrmID,"", String.valueOf(wn.getWorkID()), bp.ccbill.FrmActionType.FlowBaseData, "流程修改实体数据", geEn.ToJson(true), wn.getHisFlow().getNo(), wn.getHisFlow().getName(), wn.getHisNode().getNodeID(), wn.getWorkID());
 
 			//更新从表.
 			//  MapDtls dtls = new MapDtls(flowFrmID);
@@ -87,7 +87,7 @@ public class CCBill_FlowEvent
 			myparas += "@PWorkID=" + wn.getWorkID();
 			myparas += "@PFlowNo=" + wn.getHisFlow().getNo();
 			myparas += "@PNodeID=" + wn.getHisNode().getNodeID();
-			bp.ccbill.Dev2Interface.WriteTrack(menu.getFrmID(), String.valueOf(wn.getWorkID()), bp.ccbill.FrmActionType.StartRegFlow, "流程创建实体", myparas, wn.getHisFlow().getNo(), wn.getHisFlow().getName(), wn.getHisNode().getNodeID(), wn.getWorkID());
+			bp.ccbill.Dev2Interface.WriteTrack(menu.getFrmID(),"", String.valueOf(wn.getWorkID()), bp.ccbill.FrmActionType.StartRegFlow, "流程创建实体", myparas, wn.getHisFlow().getNo(), wn.getHisFlow().getName(), wn.getHisNode().getNodeID(), wn.getWorkID());
 		}
 
 			///#endregion 如果是新建实体流程.
@@ -101,6 +101,13 @@ public class CCBill_FlowEvent
 		{
 			DealFlowOver(wn, paras);
 		}
+		/**流程结束之前.
+		 */
+		if (flowMark.equals(EventListFlow.FlowRollBackBefore) == true)
+		{
+			DealFlowOver(wn, paras);
+		}
+
 	}
 
 }

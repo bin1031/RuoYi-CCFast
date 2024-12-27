@@ -881,7 +881,7 @@ public class MapExt extends EntityMyPK
 				else
 				{
 					mydtl.setOID(0);
-					mydtl.Insert();
+					mydtl.InsertAsOID(DBAccess.GenerOID(mydtl.getEnMap().getPhysicsTable()));
 				}
 			}
 		}

@@ -2368,4 +2368,11 @@ public class DataType {
         bis.close();
         return path;
     }
+    public static boolean containsChinese(String str) {
+        if (str == null || str.isEmpty()) {
+            return false;
+        }
+        // 使用正则表达式检查是否包含基本汉字
+        return str.matches(".*[\\u4E00-\\u9FFF].*");
+    }
 }

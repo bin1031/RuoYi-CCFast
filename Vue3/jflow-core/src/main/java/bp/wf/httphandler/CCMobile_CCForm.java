@@ -10,6 +10,7 @@ import bp.wf.template.*;
 import bp.tools.*;
 import bp.difference.*;
 import bp.wf.*;
+import bp.wf.weixin.gzh.WeiXinGZHModel;
 import net.sf.json.JSONObject;
 
 import javax.imageio.ImageIO;
@@ -21,14 +22,13 @@ import java.nio.file.Files;
 import java.text.SimpleDateFormat;
 import java.util.*;
 import java.io.*;
-
-/**
+import java.time.*;
+/** 
  表单
 */
 public class CCMobile_CCForm extends bp.difference.handler.DirectoryPageBase
 {
-
-	/**
+	/** 
 	 构造函数
 	*/
 	public CCMobile_CCForm() throws Exception {
@@ -43,10 +43,10 @@ public class CCMobile_CCForm extends bp.difference.handler.DirectoryPageBase
 		WF_CCForm ccform = new WF_CCForm();
 		return ccform.AttachmentUpload_Down();
 	}
-	/**
+	/** 
 	 表单初始化.
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String Frm_Init() throws Exception {
 		WF_CCForm ccform = new WF_CCForm();
@@ -154,6 +154,7 @@ public class CCMobile_CCForm extends bp.difference.handler.DirectoryPageBase
 	//多附件上传方法
 	public final String UploadIOSAttach() throws Exception {
 
+		String uploadFileM = ""; //上传附件数据的MyPK,用逗号分开
 		String pkVal = this.GetRequestVal("PKVal");
 		String attachPk = this.GetRequestVal("FK_FrmAttachment");
 		String sort = this.GetRequestVal("Sort");
@@ -195,30 +196,231 @@ public class CCMobile_CCForm extends bp.difference.handler.DirectoryPageBase
 			pkVal = Dev2Interface.GetAthRefPKVal(this.getWorkID(), this.getPWorkID(), this.getFID(), this.getNodeID(), this.getFrmID(), athDesc);
 		}
 
-		String guid = DBAccess.GenerGUID();
-		String tempFilePath = bp.difference.SystemConfig.getPathOfTemp() + guid + ".tmp";
-		Base64StrToImage(fileSoruce, tempFilePath);
-		//保存到临时文件
-		File info = new File(tempFilePath);
-		FrmAttachmentDB dbUpload = new FrmAttachmentDB();
-		dbUpload.setMyPK(guid);
-		dbUpload.setRefPKVal(pkVal);
-		dbUpload.setFID(this.getFID());
-		dbUpload.setSort(sort);
-		dbUpload.setNodeID(this.getNodeID());
-		dbUpload.setFrmID(athDesc.getFrmID());
-		dbUpload.setFKFrmAttachment(athDesc.getMyPK());
-		dbUpload.setFileName(fileName);
-		dbUpload.setFileSize((float)info.length());
-		dbUpload.setFileExts(ext);
-		dbUpload.setRDT(DataType.getCurrentDateTimess());
-		dbUpload.setRec(WebUser.getNo());
-		dbUpload.setRecName(WebUser.getName());
-		dbUpload.setDeptNo(WebUser.getDeptNo());
-		dbUpload.setDeptName(WebUser.getDeptName());
-		dbUpload.SetPara("IsEncrypt", bp.difference.SystemConfig.isEnableAthEncrypt() ? 1 : 0);
-		dbUpload.GenerFileUpload(tempFilePath, athDesc,false);
+		//获取上传文件是否需要加密
+		boolean fileEncrypt = SystemConfig.isEnableAthEncrypt();
 
+
+			///#region 文件上传的iis服务器上 or db数据库里.
+		if (athDesc.getAthSaveWay() == AthSaveWay.IISServer || athDesc.getAthSaveWay() == AthSaveWay.DB)
+		{
+			String savePath = athDesc.getSaveTo();
+			if (savePath.contains("@") == true || savePath.contains("*") == true)
+			{
+				/*如果有变量*/
+				savePath = savePath.replace("*", "@");
+
+				if (savePath.contains("@") && this.getNodeID() != 0)
+				{
+					/*如果包含 @ */
+					Flow flow = new Flow(this.getFlowNo());
+					GERpt myen = flow.getHisGERpt();
+					myen.setOID(this.getWorkID());
+					myen.RetrieveFromDBSources();
+					savePath = bp.wf.Glo.DealExp(savePath, myen, null);
+				}
+				if (savePath.contains("@") == true)
+				{
+					throw new RuntimeException("@路径配置错误,变量没有被正确的替换下来." + savePath);
+				}
+			}
+			else
+			{
+				savePath = athDesc.getSaveTo() + "/" + pkVal;
+			}
+
+			//替换关键的字串.
+			savePath = savePath.replace("\\\\", "/");
+			try
+			{
+				if (savePath.contains(SystemConfig.getPathOfWebApp()) == false)
+				{
+					savePath = SystemConfig.getPathOfWebApp() + savePath;
+				}
+			}
+			catch (RuntimeException ex)
+			{
+				savePath = SystemConfig.getPathOfDataUser() + "UploadFile/" + mapData.getNo() + "/";
+				//return "err@获取路径错误" + ex.Message + ",配置的路径是:" + savePath + ",您需要在附件属性上修改该附件的存储路径.";
+			}
+
+			try
+			{
+				if ((new File(savePath)).isDirectory() == false)
+				{
+					(new File(savePath)).mkdirs();
+				}
+			}
+			catch (RuntimeException ex)
+			{
+				throw new RuntimeException("err@创建路径出现错误，可能是没有权限或者路径配置有问题:" + savePath + "@异常信息:" + ex.getMessage());
+			}
+
+
+			String guid = DBAccess.GenerGUID(0, null, null);
+
+
+
+			String realSaveTo = savePath + "/" + guid + "." + fileName;
+
+			realSaveTo = realSaveTo.replace("~", "-");
+			realSaveTo = realSaveTo.replace("'", "-");
+			realSaveTo = realSaveTo.replace("*", "-");
+
+			if (fileEncrypt == true)
+			{
+				String strtmp = realSaveTo + ".tmp";
+				Base64StrToImage(fileSoruce, strtmp);
+				AesEncodeUtil.encryptFile(strtmp, strtmp.replace(".tmp", ""));
+				(new File(strtmp)).delete(); //删除临时文件
+			}
+			else
+			{
+				//文件保存的路径
+				Base64StrToImage(fileSoruce, realSaveTo);
+			}
+
+			//执行附件上传前事件，added by liuxc,2017-7-15
+			msg = ExecEvent.DoFrm(mapData, EventListFrm.AthUploadeBefore, en, "@FK_FrmAttachment=" + athDesc.getMyPK() + "@FileFullName=" + realSaveTo);
+			if (!DataType.IsNullOrEmpty(msg))
+			{
+				bp.sys.base.Glo.WriteLineError("@AthUploadeBefore事件返回信息，文件：" + fileName + "，" + msg);
+				(new File(realSaveTo)).delete();
+
+			}
+
+			File info = new File(realSaveTo);
+			FrmAttachmentDB dbUpload = new FrmAttachmentDB();
+			dbUpload.setMyPK(guid);
+			dbUpload.setNodeID(this.getNodeID());
+			dbUpload.setSort(sort);
+			dbUpload.setFrmID(athDesc.getFrmID());
+			dbUpload.setFKFrmAttachment(attachPk);
+			dbUpload.setFileExts(info.getName().substring(fileName.lastIndexOf(".")));
+			dbUpload.setFID(this.getFID());
+			if (fileEncrypt == true)
+			{
+				dbUpload.SetPara("IsEncrypt", 1);
+			}
+			dbUpload.setFileFullName(realSaveTo);
+			dbUpload.setFileName(fileName);
+			dbUpload.setFileSize((float)info.length());
+			dbUpload.setRDT(DataType.getCurrentDateTimess());
+			dbUpload.setRec(WebUser.getNo());
+			dbUpload.setRecName(WebUser.getName());
+			dbUpload.setDeptNo(WebUser.getDeptNo());
+			dbUpload.setDeptName(WebUser.getDeptName());
+			dbUpload.setRefPKVal( pkVal);
+			dbUpload.setFID(this.getFID());
+
+			dbUpload.setUploadGUID(guid);
+			dbUpload.Insert();
+			//执行附件上传后事件，added by liuxc,2017-7-15
+			msg = ExecEvent.DoFrm(mapData, EventListFrm.AthUploadeAfter, en, "@FK_FrmAttachment=" + dbUpload.getFKFrmAttachment() + "@FK_FrmAttachmentDB=" + dbUpload.getMyPK() + "@FileFullName=" + dbUpload.getFileFullName());
+			if (!DataType.IsNullOrEmpty(msg))
+			{
+				bp.sys.base.Glo.WriteLineError("@AthUploadeAfter事件返回信息，文件：" + dbUpload.getFileName() + "，" + msg);
+			}
+		}
+
+			///#endregion 文件上传的iis服务器上 or db数据库里.
+
+
+			///#region 保存到数据库 / FTP服务器上 / OSS服务器上.
+		if (athDesc.getAthSaveWay() == AthSaveWay.FTPServer || athDesc.getAthSaveWay() == AthSaveWay.OSS)
+		{
+			String guid = DBAccess.GenerGUID(0, null, null);
+
+			//把文件临时保存到一个位置.
+			String temp = SystemConfig.getPathOfTemp() + guid + ".tmp";
+
+			if (fileEncrypt == true)
+			{
+				String strtmp = SystemConfig.getPathOfTemp() + guid + "_Desc" + ".tmp";
+				Base64StrToImage(fileSoruce, strtmp);
+				AesEncodeUtil.encryptFile(strtmp, temp); //加密
+				(new File(strtmp)).delete(); //删除临时文件
+			}
+			else
+			{
+				//文件保存的路径
+				Base64StrToImage(fileSoruce, temp);
+			}
+
+			//执行附件上传前事件，added by liuxc,2017-7-15
+			msg = ExecEvent.DoFrm(mapData, EventListFrm.AthUploadeBefore, en, "@FK_FrmAttachment=" + athDesc.getMyPK() + "@FileFullName=" + temp);
+			if (DataType.IsNullOrEmpty(msg) == false)
+			{
+				bp.sys.base.Glo.WriteLineError("@AthUploadeBefore事件返回信息，文件：" + fileName + "，" + msg);
+				(new File(temp)).delete();
+
+				throw new RuntimeException("err@上传附件错误：" + msg);
+			}
+
+			File info = new File(temp);
+			FrmAttachmentDB dbUpload = new FrmAttachmentDB();
+			dbUpload.setMyPK(DBAccess.GenerGUID(0, null, null));
+			dbUpload.setSort(sort);
+			dbUpload.setNodeID(this.getNodeID());
+			dbUpload.setFrmID(athDesc.getFrmID());
+			dbUpload.setFKFrmAttachment(athDesc.getMyPK());
+			dbUpload.setFID(this.getFID()); //流程id.
+			if (fileEncrypt == true)
+			{
+				dbUpload.SetPara("IsEncrypt", 1);
+			}
+
+			dbUpload.setRefPKVal( pkVal.toString());
+			dbUpload.setFrmID(athDesc.getFrmID());
+			dbUpload.setFKFrmAttachment(athDesc.getMyPK());
+			dbUpload.setFileName(fileName);
+			dbUpload.setFileSize((float)info.length());
+			dbUpload.setRDT(DataType.getCurrentDateTimess());
+			dbUpload.setRec(WebUser.getNo());
+			dbUpload.setRecName(WebUser.getName());
+			dbUpload.setDeptNo(WebUser.getDeptNo());
+			dbUpload.setDeptName(WebUser.getDeptName());
+
+			dbUpload.setUploadGUID(guid);
+
+
+			if (athDesc.getAthSaveWay() == AthSaveWay.FTPServer)
+			{
+				SimpleDateFormat sdf = new SimpleDateFormat("yyyy_MM");
+				String ny = sdf.format(new Date());
+				String workDir = ny + "/" + athDesc.getFrmID() + "/";
+				FtpUtil ftpUtil = bp.wf.Glo.getFtpUtil();
+				ftpUtil.changeWorkingDirectory(workDir,true);
+				// 把文件放在FTP服务器上去.
+				boolean isOK=ftpUtil.uploadFile( guid + "." + dbUpload.getFileExts(),temp);
+				ftpUtil.releaseConnection();
+				//设置路径.
+				dbUpload.setFileFullName(ny + "//" + athDesc.getFrmID() + "//" + guid + "." + dbUpload.getFileExts());
+				dbUpload.Insert();
+				(new File(temp)).delete();
+			}
+			// 文件上传到OSS服务器上
+			if(athDesc.getAthSaveWay() == AthSaveWay.OSS)
+			{
+				SimpleDateFormat sdf = new SimpleDateFormat("yyyy_MM");
+				String ny = sdf.format(new Date());
+				String fName = ny + File.separator + athDesc.getFrmID() + File.separator + guid + "." + dbUpload.getFileExts();
+				//调用OSS工具类上传
+				OSSUploadFileUtils.uploadFile(fName, Files.newInputStream(new File(temp).toPath()));
+				//设置路径.
+				dbUpload.setFileFullName(fName);
+				dbUpload.Insert();
+				(new File(temp)).delete();
+			}
+			//执行附件上传后事件，added by liuxc,2017-7-15
+			msg = ExecEvent.DoFrm(mapData, EventListFrm.AthUploadeAfter, en, "@FK_FrmAttachment=" + dbUpload.getFKFrmAttachment() + "@FK_FrmAttachmentDB=" + dbUpload.getMyPK() + "@FileFullName=" + temp);
+			if (DataType.IsNullOrEmpty(msg) == false)
+			{
+				bp.sys.base.Glo.WriteLineError("@AthUploadeAfter事件返回信息，文件：" + dbUpload.getFileName() + "，" + msg);
+			}
+
+		}
+
+			///#endregion 保存到数据库.
 		return "上传成功";
 	}
 
@@ -280,7 +482,6 @@ public class CCMobile_CCForm extends bp.difference.handler.DirectoryPageBase
 			while ((line = in.readLine()) != null) {
 				result += line;
 			}
-			return result;
 		} catch (Exception e) {
 			System.err.printf("获取token失败！");
 			e.printStackTrace(System.err);
@@ -293,7 +494,7 @@ public class CCMobile_CCForm extends bp.difference.handler.DirectoryPageBase
 		return bp.gpm.weixin.WeiXinEntity.getAccessToken();
 	}
 
-	/**
+	/** 
 	 下载微信服务器图片，上传到应用服务器
 	*/
 	public final String MyFlowGener_SaveUploadeImg()
@@ -379,37 +580,35 @@ public class CCMobile_CCForm extends bp.difference.handler.DirectoryPageBase
 			baos.close();
 		}
 	}
-	/**
+	/** 
 	 调用企业号获取地理位置
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String GetWXConfigSetting() throws Exception {
 		String htmlPage = this.GetRequestVal("htmlPage");
 		Hashtable ht = new Hashtable();
 
 		//生成签名的时间戳
-		String timestamp = DataType.getCurrentDateByFormart("yyyyMMDDHHddss");
-		//生成签名的随机串
-		String nonceStr = DBAccess.GenerGUID(0, null, null);
+		long timestamp = System.currentTimeMillis();
+		//生成16位随机字符串
+		String nonceStr = bp.wf.difference.Glo.generateRandomString(16);
 		//企业号jsapi_ticket
 		String jsapi_ticket = "";
 		String url1 = htmlPage;
 		//获取 AccessToken
-		String CorpID = this.GetRequestVal("CorpID");
-		if(DataType.IsNullOrEmpty(CorpID) == false)
-			SystemConfig.getAppSettings().put("CorpID",CorpID);
-		String CorpSecret = this.GetRequestVal("CorpSecret");
-		if(DataType.IsNullOrEmpty(CorpSecret) == false)
-			SystemConfig.getAppSettings().put("AppSecret",CorpSecret);
 		String accessToken = bp.gpm.weixin.WeiXinEntity.getAccessToken();
 
 		String url = "https://qyapi.weixin.qq.com/cgi-bin/get_jsapi_ticket?access_token=" + accessToken;
 		String str = DataType.ReadURLContext(url, 9999);
-		JSONObject jd = JSONObject.fromObject(str);
-		if(jd.getString("errcode").equals("0")){
-			jsapi_ticket = jd.getString("ticket");
-		}else
+		//权限签名算法
+		bp.gpm.weixin.Ticket ticket = (bp.gpm.weixin.Ticket) FormatToJson.ParseFromJson(str);
+
+		if (Objects.equals(ticket.getErrcode(), "0"))
+		{
+			jsapi_ticket = ticket.getTicket();
+		}
+		else
 		{
 			return "err:@获取jsapi_ticket失败+accessToken=" + accessToken;
 		}
@@ -420,9 +619,8 @@ public class CCMobile_CCForm extends bp.difference.handler.DirectoryPageBase
 		ht.put("AppID", SystemConfig.getWX_CorpID());
 
 		//生成签名算法
-		String str1 = "jsapi_ticket=" + jsapi_ticket + "&noncestr=" + nonceStr + "&timestamp=" + timestamp + "&url=" + url1 + "";
-		String Signature = bp.wf.difference.Glo.Sha1Signature(str1);
-		ht.put("signature", Signature);
+		String signature = bp.wf.difference.Glo.generateSignature(nonceStr, jsapi_ticket, timestamp, url1); // 新的签名算法
+		ht.put("signature", signature);
 
 		return Json.ToJson(ht);
 	}
@@ -463,44 +661,39 @@ public class CCMobile_CCForm extends bp.difference.handler.DirectoryPageBase
 	}
 	/**
 	 获取微信公众号的签名
-
-	 @return
+	 
+	 @return 
 	*/
 	public final String GetWXGZHConfigSetting() throws Exception {
-		String htmlPage = this.GetRequestVal("htmlPage");
+
 		Hashtable ht = new Hashtable();
 
 		//生成签名的时间戳
-		String timestamp = DataType.getCurrentDateByFormart("yyyyMMDDHHddss");
-		//生成签名的随机串
-		String nonceStr = DBAccess.GenerGUID(0, null, null);
-		//企业号jsapi_ticket
+		long timestamp = System.currentTimeMillis();
+		//生成16位随机字符串
+		String nonceStr = bp.wf.difference.Glo.generateRandomString(16);
+
 		String jsapi_ticket = "";
-		String url1 = htmlPage;
+        String url1 = this.GetRequestVal("htmlPage");
 		//获取 AccessToken
-		bp.wf.weixin.gzh.WeiXinGZHModel.AccessToken accessToken = bp.wf.weixin.WeiXinGZHEntity.getAccessToken();
+		String accessToken = bp.wf.difference.Glo.GetWXGZHToken();
+		JSONObject tokenJson = JSONObject.fromObject(accessToken);
 
-		if (!Objects.equals(accessToken.getErrcode(), "0") && DataType.IsNullOrEmpty(accessToken.getErrcode()) == false)
-		{
-			return "err@获取网页授权失败，errcode：" + accessToken.getErrcode();
+		//判断是否存在异常
+		if(tokenJson.containsKey("errcode")){
+			return "err@获取网页授权失败，微信服务端响应：" + accessToken;
 		}
-		String token = accessToken.getAccessToken();
-		String url = "https://api.weixin.qq.com/cgi-bin/ticket/getticket?access_token=" + token + "&type=jsapi";
 
-		String str = PubGlo.HttpGet(url);
+		String token = tokenJson.getString("access_token");
+
+		String ticketStr = bp.wf.difference.Glo.GetWXGZHJsapiTicket(token);
+		JSONObject ticketJson = JSONObject.fromObject(ticketStr);
 
 		//权限签名算法
-		bp.gpm.weixin.Ticket ticket = new bp.gpm.weixin.Ticket();
-		ticket = (bp.gpm.weixin.Ticket) FormatToJson.ParseFromJson(str);
-
-		if (Objects.equals(ticket.getErrcode(), "0"))
-		{
-			jsapi_ticket = ticket.getTicket();
-		}
-		else
-		{
+		if(ticketJson.getInt("errcode") != 0) {
 			return "err@获取jsapi_ticket失败+accessToken=" + token;
 		}
+		jsapi_ticket = ticketJson.getString("ticket");
 
 		ht.put("timestamp", timestamp);
 		ht.put("nonceStr", nonceStr);
@@ -508,9 +701,8 @@ public class CCMobile_CCForm extends bp.difference.handler.DirectoryPageBase
 		ht.put("AppID", SystemConfig.getWXGZH_Appid());
 
 		//生成签名算法
-		String str1 = "jsapi_ticket=" + jsapi_ticket + "&noncestr=" + nonceStr + "&timestamp=" + timestamp + "&url=" + url1 + "";
-		String Signature = bp.wf.difference.Glo.Sha1Signature(str1);
-		ht.put("signature", Signature);
+		String signature = bp.wf.difference.Glo.generateSignature(nonceStr, jsapi_ticket, timestamp, url1); // 新的签名算法
+		ht.put("signature", signature);
 
 		return Json.ToJson(ht);
 	}

@@ -2987,8 +2987,11 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		String enName = this.GetRequestVal("EnName");
 		String pkval = this.GetRequestVal("PKVal");
 		String sortNo = this.GetRequestVal("SortNo");
-		String isReadonly = this.GetRequestVal("isReadonly");
+		String relainEnName = this.GetRequestVal("RelainEnName");
+		String refPK = this.GetRequestVal("RefPK");
 		String examineMode = this.GetRequestVal("examineMode");
+		String isMove = this.GetRequestVal("IsMove");
+		String showAttrs = this.GetRequestVal("ShowAttrs");
 		if(DataType.IsNullOrEmpty(examineMode)==true){
 			examineMode = "trackTimeMode";
 		}
@@ -3316,6 +3319,21 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 				return "err@执行 WorkCheck 需要WorkID/NodeID参数.";
 			}
 			return "url@WF/WorkOpt/WorkCheck.htm?WorkID=" + workID + "&NodeID=" + this.getNodeID()  + "&Token=" + token;
+		}
+		//vue3-Component
+		if (this.getDoWhat().equals(DoWhatList.Component) == true)
+		{
+			return "url@Component.htm?EnName=" + enName +"&SortNo=" + sortNo +"&PKVal=" + pkval + "&Token=" + token;
+		}
+		//vue3-DtlSearch
+		if (this.getDoWhat().equals(DoWhatList.DtlSearch) == true)
+		{
+			return "url@WF/Comm/Dtl/DtlSearch.htm?EnName=" + enName + "&RelainEnName="+ relainEnName +"&RefPK="+ refPK + "&PKVal=" + pkval +"&IsMove="+isMove+"&ShowAttrs="+showAttrs+"&Token=" + token;
+		}
+		//vue3-DtlBatch
+		if (this.getDoWhat().equals(DoWhatList.DtlBatch) == true)
+		{
+			return "url@WF/Comm/Dtl/DtlBatch.htm?EnName=" + enName + "&RelainEnName="+ relainEnName+"&RefPK="+ refPK +"&PKVal=" + pkval+ "&Token=" + token;
 		}
 
         //我发起的

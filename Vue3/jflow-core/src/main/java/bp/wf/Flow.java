@@ -8,6 +8,8 @@ import bp.tools.BaseFileUtils;
 import bp.wf.template.*;
 import bp.difference.*;
 import bp.web.*;
+import bp.wf.template.Printer.FrmPrintTemplate;
+import bp.wf.template.Printer.FrmPrintTemplates;
 import bp.wf.template.sflow.*;
 import bp.wf.template.frm.*;
 import bp.*;
@@ -1095,7 +1097,9 @@ public class Flow extends bp.en.EntityNoName
 							}
 							else
 							{
-								dtlData.InsertAsNew();
+								dtlData.setOID(0);
+								dtlData.InsertAsOID(DBAccess.GenerOID(dtl.getPTable()));
+								//dtlData.InsertAsNew();
 								if (dbs != null && !dbs.isEmpty())
 								{
 									//复制附件信息
@@ -1667,7 +1671,7 @@ public class Flow extends bp.en.EntityNoName
 
 							dtlEn.setRefPK(String.valueOf(wk.getOID()));
 							dtlEn.setOID(0);
-							dtlEn.Insert();
+							dtlEn.InsertAsOID(DBAccess.GenerOID(dtl.getPTable()));
 						}
 					}
 				}
@@ -4157,9 +4161,9 @@ public class Flow extends bp.en.EntityNoName
 	 */
 	public final String CreateIndex() throws Exception {
 		// 为track表创建索引.  FID, WorkID
-		String ptable = "ND" + Integer.parseInt(this.getPTable()) + "Track";
+		String ptable = "ND" + Integer.parseInt(this.getNo()) + "Track";
 
-		// DBAccess.CreatIndex(DBUrlType.AppCenterDSN, ptable, "my");
+		DBAccess.CreatIndex(ptable, "WorkID",SystemConfig.getAppCenterDBType());
 
 		return "流程[" + this.getNo() + "." + this.getName() + "]索引创建成功.";
 	}

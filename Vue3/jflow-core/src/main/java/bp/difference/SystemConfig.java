@@ -1379,7 +1379,7 @@ public class SystemConfig {
 
 
     public static String DeptDefaultNo() {
-        return SystemConfig.GetValByKey("DeptDefaultNo", "");
+        return SystemConfig.GetValByKey("DeptDefaultNo", "100");
     }
 
 

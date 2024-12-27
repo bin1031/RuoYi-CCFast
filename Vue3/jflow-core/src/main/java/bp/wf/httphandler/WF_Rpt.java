@@ -67,14 +67,16 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
         String frmID = "FlowRpt" + this.getFlowNo();
         MapData md = new MapData();
         md.setNo(frmID);
-        if (md.RetrieveFromDBSources() == 0) {
+        int count = md.RetrieveFromDBSources();
+        if (count  == 0 || md.getPTable().equals(frmID)) {
             Node nd = new Node(Integer.parseInt(this.getFlowNo() + "01"));
             MapData mymd = new MapData(nd.getNodeFrmID());
 
             md.SetValByKey("Name", nd.getName());
             md.SetValByKey("PTable", mymd.getPTable());
             md.SetValByKey("EntityType", EntityType.SingleFrm.getValue());
-            md.Insert();
+            if(count==0)  md.Insert();
+            else md.Update();
         }
         md.ClearCache();
         MapAttr attr = new MapAttr();
@@ -176,7 +178,7 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
 
         MapData md = new MapData();
         md.setNo(frmID);
-        if (md.RetrieveFromDBSources() == 0) {
+        if (md.RetrieveFromDBSources() == 0 || md.getPTable().equals(frmID)) {
             SearchFlow_InitFields();
             md.RetrieveFromDBSources();
         }
@@ -267,13 +269,21 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
 
         if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase)
         {
-            dt.Columns.get("oid").ColumnName = "OID";
-            dt.Columns.get("title").ColumnName = "Title";
-            dt.Columns.get("wfstate").ColumnName = "WFState";
-            dt.Columns.get("flowemps").ColumnName = "No";
-            dt.Columns.get("billno").ColumnName = "BillNo";
-            dt.Columns.get("flowstarter").ColumnName = "FlowStarter";
-            dt.Columns.get("flowstartrdt").ColumnName = "FlowStartRDT";
+            for (DataColumn dc : dt.Columns){
+                String cName = dc.ColumnName.toLowerCase();
+                if(DataType.IsNullOrEmpty(cName)){
+                    continue;
+                }
+                String realName = "";
+                for (Attr at : attrs){
+                    if(cName.equals(at.getKey().toLowerCase())){
+                        realName = at.getKey();
+                        break;
+                    }
+                }
+                if(!DataType.IsNullOrEmpty(realName))
+                    dc.ColumnName = realName;
+            }
         }
 
         return bp.tools.Json.ToJson(dt);
@@ -284,7 +294,7 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
         String frmID = "FlowRpt" + this.getFlowNo();
         MapData md = new MapData();
         md.setNo(frmID);
-        if (md.RetrieveFromDBSources() == 0) {
+        if (md.RetrieveFromDBSources() == 0 || md.getPTable().equals(frmID)) {
             SearchFlow_InitFields();
             md.RetrieveFromDBSources();
         }

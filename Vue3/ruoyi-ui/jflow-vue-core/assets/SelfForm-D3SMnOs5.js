@@ -1,2 +1,0 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/QingJia-CnYc61GS.js","assets/antd-CGsyqbj-.js","assets/vue-Gs2A-FTJ.js"])))=>i.map(i=>d[i]);
-import{_ as i}from"./entry/index-ClMVyFCx-1734606880362.js";import"./vue-Gs2A-FTJ.js";import"./antd-CGsyqbj-.js";const o={path:"/QingJia",name:"QingJia",component:()=>i(()=>import("./QingJia-CnYc61GS.js"),__vite__mapDeps([0,1,2])),meta:{title:"嵌入式表单QingJia",hideMenu:!0}};export{o as default};

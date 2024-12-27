@@ -534,9 +534,9 @@ public class FrmAttachmentDB extends EntityMyPK
 		return GenerFileUpload(fileFullPath,frmAth,true);
 	}
 	public String GenerFileUpload(String fileFullPath,FrmAttachment frmAth,boolean isDeleteDB) throws Exception {
-		return GenerFileUpload(fileFullPath,frmAth,isDeleteDB,"text/plain");
+		return GenerFileUpload(fileFullPath,frmAth,isDeleteDB,"text/plain",null);
 	}
-	public String GenerFileUpload(String fileFullPath, FrmAttachment frmAth, boolean isDeleteDB,String contentType) throws Exception {
+	public String GenerFileUpload(String fileFullPath, FrmAttachment frmAth, boolean isDeleteDB,String contentType,MultipartFile item) throws Exception {
 		if (frmAth == null)
 			frmAth = new FrmAttachment(this.getFKFrmAttachment());
 		boolean fileEncrypt = bp.difference.SystemConfig.isEnableAthEncrypt();
@@ -547,10 +547,11 @@ public class FrmAttachmentDB extends EntityMyPK
 				case IISServer: //保存到服务器
 					String savePath = frmAth.getSaveTo() + "/" + this.getRefPKVal();
 					savePath = savePath.replace("\\\\", "/");
-					if (savePath.contains(bp.difference.SystemConfig.getPathOfWebApp()) == false)
-						savePath = bp.difference.SystemConfig.getPathOfWebApp() + savePath;
+					//if (savePath.contains(bp.difference.SystemConfig.getPathOfWebApp()) == false)
+					//	savePath = bp.difference.SystemConfig.getPathOfWebApp() + savePath;
 					try
 					{
+
 						File fileInfo = new File(savePath);
 						if (fileInfo.exists() == false)
 							fileInfo.mkdirs();
@@ -635,7 +636,7 @@ public class FrmAttachmentDB extends EntityMyPK
 					// 替换关键的字串.
 					saveToPath = saveToPath.replace("\\\\", "/");
 					File file = new File(fileFullPath);
-					String  previewUrl= MinioHelper.putObject(file,saveToPath,(long)this.getFileSize(),contentType);
+					String  previewUrl= MinioHelper.putObject(item,saveToPath);
 					this.setFileFullName(previewUrl);
 					break;
 				case SaveLink://只在数据库中保存链接

@@ -53,8 +53,10 @@ public class Conds extends Entities
 				cd.setWorkID(en.getOID());
 				cd.en = en;
 				cd.setWebUser(webUser);
-				cd.setNode(nd);
-				cd.setNodeID(nd.getNodeID());
+				if (nd != null){
+					cd.setNode(nd);
+					cd.setNodeID(nd.getNodeID());
+				}
 			}
 
 

@@ -4,6 +4,7 @@ import bp.da.*;
 import bp.difference.handler.CommonFileUtils;
 import bp.pub.PubClass;
 import bp.wf.template.*;
+import bp.wf.template.Printer.FrmPrintTemplate;
 import bp.wf.template.frm.*;
 import bp.difference.*;
 import bp.*;

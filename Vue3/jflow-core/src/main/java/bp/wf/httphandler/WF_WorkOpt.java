@@ -15,6 +15,9 @@ import bp.wf.data.*;
 import bp.wf.template.*;
 import bp.wf.dts.*;
 import bp.difference.*;
+import bp.wf.template.Printer.FrmPrintTemplate;
+import bp.wf.template.Printer.FrmPrintTemplateAttr;
+import bp.wf.template.Printer.FrmPrintTemplates;
 import bp.wf.template.sflow.*;
 import bp.wf.template.frm.*;
 import bp.wf.*;
@@ -2144,7 +2147,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	public final String AccepterOfOfficer_Init()
 	{
 		Paras paras = new Paras();
-		paras.SQL = "SELECT A.No,A.Name,FK_Dept, B.NameOfPath As DeptName,A.OrgNo From Port_Emp A,Port_Dept B WHERE A.setDeptNo(B.No AND IsOfficer=1 AND A.OrgNo!=" + SystemConfig.getAppCenterDBVarStr() + "OrgNo";
+		paras.SQL = "SELECT A.No,A.Name,FK_Dept, B.NameOfPath As DeptName,A.OrgNo From Port_Emp A,Port_Dept B WHERE A.FK_Dept=B.No AND IsOfficer=1 AND A.OrgNo!=" + SystemConfig.getAppCenterDBVarStr() + "OrgNo";
 		paras.Add("OrgNo", WebUser.getOrgNo(), false);
 		DataTable dt = DBAccess.RunSQLReturnTable(paras);
 		for (DataRow dr : dt.Rows)
@@ -5161,6 +5164,8 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		WorkOpt opt = new WorkOpt(val);
 
 		en = new WorkOpt(this.getMyPK());
+		en.setMyPK(this.getMyPK());
+		en.RetrieveFromDBSources();
 		en.Copy(opt);
 		en.setWorkID(this.getWorkID());
 		en.setFlowNo(this.getFlowNo());

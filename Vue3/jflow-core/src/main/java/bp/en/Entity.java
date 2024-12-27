@@ -1681,29 +1681,35 @@ public abstract class Entity extends EnObj implements Serializable
 		String msg = "";
 		String pk = this.getPK();
 
-		if (pk.equals("OID")) {
-			msg += "[ 主键=OID 值=" + this.GetValStrByKey("OID") + " ]";
-		} else if (pk.equals("No")) {
-			msg += "[ 主键=No 值=" + this.GetValStrByKey("No") + " ]";
-		} else if (pk.equals("MyPK")) {
-			msg += "[ 主键=MyPK 值=" + this.GetValStrByKey("MyPK") + " ]";
-		} else if (pk.equals("NodeID")) {
-			msg += "[ 主键=NodeID 值=" + this.GetValStrByKey("NodeID") + " ]";
-		} else if (pk.equals("WorkID")) {
-			msg += "[ 主键=WorkID 值=" + this.GetValStrByKey("WorkID") + " ]";
-		} else {
-			Hashtable ht = this.getPKVals(); /*
-									 * warning for (Object key : ht.keySet())
-									 */
-			Set<String> keys = ht.keySet();
-			for (Object key : keys) {
-				msg += "[ 主键=" + key + " 值=" + ht.get(key) + " ]";
-			}
+        switch (pk) {
+            case "OID":
+                msg += "[ 主键=OID 值=" + this.GetValStrByKey("OID") + " ]";
+                break;
+            case "No":
+                msg += "[ 主键=No 值=" + this.GetValStrByKey("No") + " ]";
+                break;
+            case "MyPK":
+                msg += "[ 主键=MyPK 值=" + this.GetValStrByKey("MyPK") + " ]";
+                break;
+            case "NodeID":
+                msg += "[ 主键=NodeID 值=" + this.GetValStrByKey("NodeID") + " ]";
+                break;
+            case "WorkID":
+                msg += "[ 主键=WorkID 值=" + this.GetValStrByKey("WorkID") + " ]";
+                break;
+            default:
+                Hashtable ht = this.getPKVals(); /*
+                 * warning for (Object key : ht.keySet())
+                 */
+                Set<String> keys = ht.keySet();
+                for (Object key : keys) {
+                    msg += "[ 主键=" + key + " 值=" + ht.get(key) + " ]";
+                }
 
-			throw new RuntimeException("@没有[" + this.getEnMap().getEnDesc() + "  " + this.getEnMap().getPhysicsTable()
-					+ ", 类[" + this.toString() + "], 物理表[" + this.getEnMap().getPhysicsTable() + "] 实例。" + msg);
+                throw new RuntimeException("@没有[" + this.getEnMap().getEnDesc() + "  " + this.getEnMap().getPhysicsTable()
+                        + ", 类[" + this.toString() + "], 物理表[" + this.getEnMap().getPhysicsTable() + "] 实例。" + msg);
 
-		}
+        }
 
 		Log.DefaultLogWriteLine(LogType.Error, "@没有[" + this.getEnMap().getEnDesc() + "  " + this.getEnMap().getPhysicsTable() + ", 类[" + this.toString() + "], 物理表[" + this.getEnMap().getPhysicsTable() + "] 实例。PK = " + this.GetValByKey(this.getPK()));
 		throw new RuntimeException("@记录[" + this.getEnMap().getEnDesc() + "  " + this.getEnMap().getPhysicsTable() + ", " + msg + "不存在.");
@@ -2682,7 +2688,7 @@ public abstract class Entity extends EnObj implements Serializable
 	*/
 	public int Update() throws Exception
 	{
-		return this.Update(null);
+		return this.Update(null, 0);
 	}
 	/**
 	 仅仅更新一个属性
@@ -2713,7 +2719,7 @@ public abstract class Entity extends EnObj implements Serializable
 		this.SetValByKey(key2, val2);
 
 		key1 = key1 + "," + key2;
-		return this.Update(key1.split("[,]", -1));
+		return this.Update(key1.split("[,]", -1), 0);
 	}
 	public final int Update(String key1, Object val1, String key2, Object val2, String key3, Object val3) throws Exception {
 		this.SetValByKey(key1, val1);
@@ -2721,7 +2727,7 @@ public abstract class Entity extends EnObj implements Serializable
 		this.SetValByKey(key3, val3);
 
 		key1 = key1 + "," + key2 + "," + key3;
-		return this.Update(key1.split("[,]", -1));
+		return this.Update(key1.split("[,]", -1), 0);
 	}
 	public final int Update(String key1, Object val1, String key2, Object val2, String key3, Object val3, String key4, Object val4) throws Exception {
 		this.SetValByKey(key1, val1);
@@ -2729,7 +2735,7 @@ public abstract class Entity extends EnObj implements Serializable
 		this.SetValByKey(key3, val3);
 		this.SetValByKey(key4, val4);
 		key1 = key1 + "," + key2 + "," + key3 + "," + key4;
-		return this.Update(key1.split("[,]", -1));
+		return this.Update(key1.split("[,]", -1), 0);
 	}
 	public final int Update(String key1, Object val1, String key2, Object val2, String key3, Object val3, String key4, Object val4, String key5, Object val5) throws Exception {
 		this.SetValByKey(key1, val1);
@@ -2739,7 +2745,7 @@ public abstract class Entity extends EnObj implements Serializable
 		this.SetValByKey(key5, val5);
 
 		key1 = key1 + "," + key2 + "," + key3 + "," + key4 + "," + key5;
-		return this.Update(key1.split("[,]", -1));
+		return this.Update(key1.split("[,]", -1), 0);
 	}
 	public final int Update(String key1, Object val1, String key2, Object val2, String key3, Object val3, String key4, Object val4, String key5, Object val5, String key6, Object val6) throws Exception {
 		this.SetValByKey(key1, val1);
@@ -2749,23 +2755,20 @@ public abstract class Entity extends EnObj implements Serializable
 		this.SetValByKey(key5, val5);
 		this.SetValByKey(key6, val6);
 		key1 = key1 + "," + key2 + "," + key3 + "," + key4 + "," + key5 + "," + key6;
-		return this.Update(key1.split("[,]", -1));
+		return this.Update(key1.split("[,]", -1), 0);
 	}
 	protected boolean beforeUpdate() throws Exception
 	{
 		return true;
 	}
 
-	// 限制重试次数，防止递归
-	protected ThreadLocal<Integer> GetRetryCount(){
-		return ThreadLocal.withInitial(() -> 0);
-	}
+	private static final int MAX_RECURSION_DEPTH = 2; // 限制重试次数，防止递归
 
 	/**
 	 更新实体
 	 * @throws Exception
 	*/
-	public final int Update(String[] keys) throws Exception
+	public final int Update(String[] keys, int depth) throws Exception
 	{
 		String str = "";
 		try
@@ -2822,22 +2825,19 @@ public abstract class Entity extends EnObj implements Serializable
 					|| ex.getMessage().contains("缺少") || ex.getMessage().contains("的值太大")
 					|| ex.getMessage().contains("Parameter not found"))
 			{
-				if(GetRetryCount().get() >= 2)
-				{
-					GetRetryCount().set(0);
+				if (depth >= MAX_RECURSION_DEPTH) {
 					throw ex;
 				}
-				GetRetryCount().set(GetRetryCount().get() + 1);
 				/*说明字符串长度有问题.*/
 				this.CheckPhysicsTable();
 				if(ex.getMessage().contains("Parameter not found")==true){
 					this.setSQLCache(null);
-					return this.Update();
+					return this.Update(null, depth + 1);
 				}
 				//执行字段扩充检查.
 				boolean isCheck = CheckPhysicsTableAutoExtFieldLength(ex);
-				if (isCheck == true)
-					return this.Update();
+				if (isCheck)
+					return this.Update(null, depth + 1);
 			}
 
 			Log.DefaultLogWriteLine(LogType.Error, ex.getMessage());

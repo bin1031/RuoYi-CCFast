@@ -20,9 +20,13 @@ public class UserAttr extends bp.en.EntityNoNameAttr {
      */
     public static final String Pass = "Pass";
     /**
-     * sid
+     * Token
      */
-    public static final String SID = "Token";
+    public static final String Token = "Token";
+    /**
+     * refresh_token(用于过期时刷新微信服务号的access_token)
+     */
+    public static final String RefreshToken = "RefreshToken";
     /**
      * 电话
      */

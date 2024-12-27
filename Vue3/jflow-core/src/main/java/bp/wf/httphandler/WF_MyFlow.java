@@ -575,7 +575,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 				// 判断是否移动到下一个节点？
 				if (objs.getVarToNodeID() != gwf.getNodeID()) {
 					return "url@MyFlow.htm?WorkID=" + gwf.getWorkID() + "&FK_Node=" + objs.getVarToNodeID() + "&FID="
-							+ gwf.getFID();
+							+ gwf.getFID()+"&PWorkID="+gwf.getPWorkID();
 				}
 			} catch (RuntimeException ex) {
 				Log.DebugWriteInfo("myflow_int@判断是否是混合执行,提示未发送成功信息:" + ex.getMessage());
@@ -741,6 +741,8 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 			// 处理连接.
 			url = this.MyFlow_Init_DealUrl(getCurrND(), url);
+			if(url.contains("PWorkID=")==false)
+				url+="&PWorkID="+gwf.getPWorkID();
 
 			// sdk表单就让其跳转.
 			return "url@" + url;
@@ -771,6 +773,8 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 			// 处理连接.
 			url = this.MyFlow_Init_DealUrl(getCurrND(), url);
+			if(url.contains("PWorkID=")==false)
+				url+="&PWorkID="+gwf.getPWorkID();
 			return "url@" + url;
 		}
 
@@ -786,6 +790,8 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 			url = url.replace("DoType=MyFlow_Init&", "");
 			url = url.replace("&DoWhat=StartClassic", "");
+			if(url.contains("PWorkID=")==false)
+				url+="&PWorkID="+gwf.getPWorkID();
 			return "url@" + url;
 		}
 
@@ -800,6 +806,8 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 			url = url.replace("DoType=MyFlow_Init&", "");
 			url = url.replace("&DoWhat=StartClassic", "");
 			url = url + "&DoFlow=1";
+			if(url.contains("PWorkID=")==false)
+				url+="&PWorkID="+gwf.getPWorkID();
 			return "url@" + url;
 		}
 		if (this.getCurrND().getHisFormType() == NodeFormType.EntityTS) {
@@ -808,28 +816,23 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 				return "err@请联系管理,配置节点["+this.getCurrND().getName()+"]的高代码TS";
 
 			String url = "MyFlowEntityTS.htm?EnName="+formUrl+"&OID="+this.getWorkID()+urlParam+"&PageType=MyFlow";
-			/*TSEntityOID en = new TSEntityOID(formUrl);
-			en.SetValByKey("OID",this.getWorkID());
-			if(en.RetrieveFromDBSources()==0){
-				en.InsertAsOID(this.getWorkID());
-			}*/
 			// 处理连接.
 			url = this.MyFlow_Init_DealUrl(getCurrND(), url);
 			url = url.replace("DoType=MyFlow_Init&", "");
 			url = url.replace("&DoWhat=StartClassic", "");
+			if(url.contains("PWorkID=")==false)
+				url+="&PWorkID="+gwf.getPWorkID();
 			return "url@" + url;
 		}
 
 		/// #endregion 内置表单类型的判断.
 
 		String myurl = "MyFlowGener.htm";
-		// MapData md = new MapData(this.currND.getNodeFrmID());
-		// if (md.getHisFrmType() == FrmType.ChapterFrm)
-		// myurl = "MyFlowTree.htm?NodeFrmType=11";
-		// 处理连接.
 		myurl = this.MyFlow_Init_DealUrl(getCurrND(), myurl);
 		myurl = myurl.replace("DoType=MyFlow_Init&", "");
 		myurl = myurl.replace("&DoWhat=StartClassic", "");
+		if(myurl.contains("PWorkID=")==false)
+			myurl+="&PWorkID="+gwf.getPWorkID();
 		return "url@" + myurl;
 	}
 

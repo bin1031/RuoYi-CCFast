@@ -692,6 +692,9 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
             {
                 continue;
             }
+            //如果包含中文.
+            if (DataType.containsChinese(attr.getKeyOfEn()) == true)
+                attr.setKeyOfEn(DataType.ParseStringToPinyin(attrKey));
 
             attr.SetValByKey("FK_MapData", frmID);
             attr.setName(cnName);

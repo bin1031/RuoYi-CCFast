@@ -1,8 +1,10 @@
 package bp.wf.httphandler;
 
 import bp.da.*;
+import bp.en.Map;
 import bp.gpm.weixin.WeiXinEntity;
 import bp.sys.*;
+import bp.sys.base.Glo;
 import bp.tools.AesEncodeUtil;
 import bp.tools.HttpClientUtil;
 import bp.web.*;
@@ -16,6 +18,7 @@ import net.sf.json.JSONObject;
 
 import java.util.*;
 import java.io.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  页面功能实体
@@ -222,6 +225,231 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 		return "url@SelectOneOrg.htm?Token=" + token + "&UserNo=" + emp.getUserID() + "&OrgNo=" + emp.getOrgNo();
 	}
 
+	private static final ConcurrentHashMap<String, String> _CODE_ACCESSTOKEN = new ConcurrentHashMap<>();
+
+	/**
+	 * 微信服务号校验openid接口
+	 * @return
+	 */
+	public final String Login_Verify(){
+		String code = this.GetRequestVal("Code");
+		Hashtable<String, Object> ht = new Hashtable<>();
+		try {
+			JSONObject tokenJson = this.CodeChangeACK(code);
+			String openid = tokenJson.getString("openid");
+
+			// 查询openid是否存在Port_User中
+			Paras ps = new Paras();
+			ps.SQL = "SELECT No FROM Port_User WHERE OpenID2=" + SystemConfig.getAppCenterDBVarStr() + "OpenID2";
+			ps.Add("OpenID2", openid);
+			String no = DBAccess.RunSQLReturnStringIsNull(ps, null);
+			if (DataType.IsNullOrEmpty(no))
+			{
+				ht.put("code", 500);
+				ht.put("msg", "err@没有找到有用户openid=[" + openid + "]");
+				ht.put("data", tokenJson.toString());
+				return bp.tools.Json.ToJson(ht);
+			}
+			// 如果存在，校验是否有效
+			String accessToken = tokenJson.getString("access_token");
+			if(!this.VerifyACK(accessToken, openid)){
+				//刷新token
+				String rt = tokenJson.getString("refresh_token");
+				this.RefreshACK(rt, no);
+			}
+			//执行登录
+			bp.wf.Dev2Interface.Port_Login(no);
+			String token = Dev2Interface.Port_GenerToken();
+			ht.put("code", 200);
+			ht.put("msg", "校验通过，进入首页");
+			ht.put("data", token);
+		}catch (Exception e) {
+			if(e.getMessage() != null){
+				ht.put("msg", e.getMessage());
+			}
+			ht.put("code", 500);
+			ht.put("data", e.toString());
+		}
+		return bp.tools.Json.ToJson(ht);
+	}
+
+	/**
+	 * 微信服务号认证接口
+	 * @return
+	 */
+	public final String Login_Authent(){
+		String userNo = this.GetRequestVal("TB_No"); // 输入的手机号
+		String pass = this.GetRequestVal("Pass"); // 输入的密码
+        if (userNo != null) {
+            userNo = userNo.trim();
+        }
+        String code = this.GetRequestVal("Code"); // 微信服务号code参数
+		Hashtable<String, Object> ht = new Hashtable<>();
+		try {
+			// 查询有没有这个用户
+			bp.port.Emp emp = new Emp();
+			emp.setUserID(userNo);
+			boolean isExist = emp.RetrieveFromDBSources() != 0;
+			if (!isExist && DBAccess.IsExitsTableCol("Port_Emp", "Tel"))
+			{
+				Paras ps = new Paras();
+				ps.SQL = "SELECT No FROM Port_Emp WHERE Tel=" + SystemConfig.getAppCenterDBVarStr() + "Tel";
+				ps.Add("Tel", userNo);
+				String no = DBAccess.RunSQLReturnStringIsNull(ps, null);
+				if (!DataType.IsNullOrEmpty(no))
+				{
+					emp.setNo(no);
+					if (emp.RetrieveFromDBSources() != 0)
+					{
+						isExist = true;
+					}
+				}
+
+				if (!isExist)
+				{
+					ht.put("code", 500);
+					ht.put("msg", "err@您输入的用户[" + userNo + "]不存在，请您联系管理员在组织中添加此账号。");
+					ht.put("data", "");
+					return bp.tools.Json.ToJson(ht);
+				}
+
+				if (!emp.CheckPass(pass)){
+					ht.put("code", 500);
+					ht.put("msg", "err@您输入的账号或密码错误。");
+					ht.put("data", "");
+					return bp.tools.Json.ToJson(ht);
+				}
+
+				JSONObject tokenJson = this.CodeChangeACK(code);
+
+				String accessToken = tokenJson.getString("access_token");
+				//int expiresIn = tokenJson.getInt("expires_in");
+				String rt = tokenJson.getString("refresh_token");
+				String openid = tokenJson.getString("openid");
+				//String scope = tokenJson.getString("scope");
+
+				//保存至Port_User
+				bp.wf.port.User user = new bp.wf.port.User();
+				user.setNo(emp.getNo());
+				user.setDeptNo(emp.getDeptNo());
+				user.setPass(emp.getPass());
+				user.setEmail(emp.getEmail());
+				user.setName(emp.getName());
+				user.setPinYin(emp.getPinYin());
+				user.setOrgNo(emp.getOrgNo());
+				user.setTel(emp.getTel());
+				user.setToken(accessToken);
+				user.setOpenID2(openid);
+				user.SetValByKey(UserAttr.RefreshToken, rt);
+				if (user.RetrieveFromDBSources() != 0){
+					user.Update();
+				}else {
+					user.Insert();
+				}
+
+				//执行登录
+				bp.wf.Dev2Interface.Port_Login(emp.getNo());
+				String token = Dev2Interface.Port_GenerToken();
+				ht.put("code", 200);
+				ht.put("msg", "认证成功");
+				ht.put("data", token);
+				//记录日志.
+				Glo.WriteUserLog("新建/修改用户:" + user.ToJson(), "微信服务号");
+			}
+		}catch (Exception e){
+			if(e.getMessage() != null){
+				ht.put("msg", e.getMessage());
+			}
+			ht.put("code", 500);
+			ht.put("data", e.toString());
+		}
+		return bp.tools.Json.ToJson(ht);
+	}
+
+	/**
+	 * 通过code换取网页授权access_token
+	 * @param code
+	 * @return
+	 */
+	private JSONObject CodeChangeACK(String code) {
+		if(_CODE_ACCESSTOKEN.containsKey(code)){
+			return JSONObject.fromObject(_CODE_ACCESSTOKEN.get(code));
+		}
+		String appid = SystemConfig.getWXGZH_Appid();
+		String secret = SystemConfig.getWXGZH_AppSecret();
+		String ackUrl = "https://api.weixin.qq.com/sns/oauth2/access_token?appid="+appid+"&secret=" + secret +
+				"&code=" + code + "&grant_type=authorization_code";
+		String response = HttpClientUtil.doGet(ackUrl);
+		JSONObject tokenJson = JSONObject.fromObject(response);
+		if (tokenJson.containsKey("errcode")){
+			int errcode = tokenJson.getInt("errcode");
+			String errmsg = tokenJson.getString("errmsg");
+			String queryerr = "https://developers.weixin.qq.com/doc/offiaccount/Getting_Started/Global_Return_Code.html";
+			throw  new RuntimeException("err@获取服务号网页授权access_token出现错误，错误码[" + errcode + "]，错误信息[" +
+					errmsg + "]，您可以在[" + queryerr + "]地址查询错误原因。");
+		}
+		_CODE_ACCESSTOKEN.put(code, response);
+		return tokenJson;
+	}
+
+	/**
+	 * 刷新access_token
+	 *
+	 * @param refreshToken
+	 * @param pkval
+	 */
+	private void RefreshACK(String refreshToken, String pkval) throws Exception {
+		String appid = SystemConfig.getWXGZH_Appid();
+		String ackUrl = "https://api.weixin.qq.com/sns/oauth2/refresh_token?appid=" + appid + "&grant_type=refresh_token" +
+				"&refresh_token=" + refreshToken;
+		String response = HttpClientUtil.doGet(ackUrl);
+
+		JSONObject tokenJson = JSONObject.fromObject(response);
+		if (tokenJson.containsKey("errcode")){
+			int errcode = tokenJson.getInt("errcode");
+			String errmsg = tokenJson.getString("errmsg");
+			String queryerr = "https://developers.weixin.qq.com/doc/offiaccount/Getting_Started/Global_Return_Code.html";
+			throw  new RuntimeException("err@刷新access_token出现错误，错误码[" + errcode + "]，错误信息[" +
+					errmsg + "]，您可以在[" + queryerr + "]地址查询错误原因。");
+		}
+
+		String accessToken = tokenJson.getString("access_token");
+		//int expiresIn = tokenJson.getInt("expires_in");
+		String rt = tokenJson.getString("refresh_token");
+		String openid = tokenJson.getString("openid");
+		//String scope = tokenJson.getString("scope");
+
+		//保存至Port_User
+		bp.wf.port.User user = new bp.wf.port.User();
+		user.setNo(pkval);
+		user.setToken(accessToken);
+		user.setOpenID2(openid);
+		user.SetValByKey(UserAttr.RefreshToken, rt);
+		if (user.RetrieveFromDBSources() != 0){
+			user.Update();
+		}else {
+			user.Insert();
+		}
+	}
+
+	/**
+	 * 检验授权凭证（access_token）是否有效
+	 */
+	private boolean VerifyACK(String access_token, String openid){
+
+		String ackUrl = "https://api.weixin.qq.com/sns/auth?access_token=" + access_token + "&openid=" + openid;
+		String response = HttpClientUtil.doGet(ackUrl);
+		JSONObject tokenJson = JSONObject.fromObject(response);
+		if (tokenJson.getInt("errcode") != 0){
+			int errcode = tokenJson.getInt("errcode");
+			String errmsg = tokenJson.getString("errmsg");
+			String queryerr = "https://developers.weixin.qq.com/doc/offiaccount/Getting_Started/Global_Return_Code.html";
+			String info = "err@检验授权凭证（access_token）是否有效出现错误，错误码[" + errcode + "]，错误信息[" +
+					errmsg + "]，您可以在[" + queryerr + "]地址查询错误原因。";
+			return false;
+		}
+		return true;
+	}
 
 	public final String Login_SubmitSingle() throws Exception {
 		String userNo = this.GetRequestVal("TB_No");
@@ -935,19 +1163,18 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 		try {
 			HashMap<String,Object> resultMap=new HashMap<>();
 			String randomCode = this.GetRequestVal("rcode");
-			//获取token
-			String token = "";
 			bp.da.Log.DefaultLogWriteLine(LogType.Info, "钉钉Code:" + randomCode);
 			String webPath = "https://oapi.dingtalk.com/gettoken?appkey=" + SystemConfig.getDing_AppKey() + "&appsecret=" + SystemConfig.getDing_AppSecret();
 			//增加header参数
-			java.util.Map<String, String> headerMap = new Hashtable<String, String>();
+			java.util.Map<String, String> headerMap = new Hashtable<>();
 			headerMap.put("Content-Type", "application/json");
 			String tokenData = HttpClientUtil.doGet(webPath);
 			JSONObject tokenJson = JSONObject.fromObject(tokenData);
-			if (tokenJson.getString("errcode").equals("0"))
-				token = tokenJson.getString("access_token");
-			else
-				return "err@:获取token出错";
+			if (!tokenJson.getString("errcode").equals("0")) {
+				return "err@获取token出错，钉钉响应信息：" + tokenJson.toString();
+			}
+			//获取token
+			String token = tokenJson.getString("access_token");
 
 			//获取人员信息
 			String url = "https://oapi.dingtalk.com/user/getuserinfo?access_token=" + token + "&code=" + randomCode;
@@ -959,37 +1186,40 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 				String userUrl = "https://oapi.dingtalk.com/topapi/v2/user/get?access_token=" + token + "&userid=" + jd.getString("userid");
 				String userData=HttpClientUtil.doGet(userUrl);
 				JSONObject userInfo = JSONObject.fromObject(userData);
-				if (userInfo.getString("errcode").equals("0")) {
-					JSONObject userResult = userInfo.getJSONObject("result");
-					String tel = userResult.getString("mobile");
-					bp.da.Log.DefaultLogWriteLine(LogType.Info, "钉钉mobile:" + tel);
-					bp.wf.weixin.Emp emp=new bp.wf.weixin.Emp();
-					if (emp.IsExit(EmpAttr.Tel, tel)) {
-						String userToken="";
-						if(SystemConfig.getCCBPMRunModel()== CCBPMRunModel.SAAS){
-							bp.wf.Dev2Interface.Port_Login(emp.getNo());
-							userToken=bp.wf.Dev2Interface.Port_GenerToken();
-						}else{
-							userToken=bp.wf.Dev2Interface.Port_GenerToken(emp.getNo());
-							bp.wf.Dev2Interface.Port_Login(emp.getNo());
-						}
-						bp.da.Log.DefaultLogWriteLine(LogType.Info, "userToken:" + userToken);
-						return userToken;
+
+				if (!userInfo.getString("errcode").equals("0")) {
+					return "err@获取用户信息出错，钉钉响应信息：" + userInfo.toString();
+				}
+
+				JSONObject userResult = userInfo.getJSONObject("result");
+				String tel = userResult.getString("mobile");
+				bp.da.Log.DefaultLogWriteLine(LogType.Info, "钉钉mobile:" + tel);
+				bp.wf.weixin.Emp emp = new bp.wf.weixin.Emp();
+				if (emp.IsExit(EmpAttr.Tel, tel)) {
+					String userToken="";
+					if(SystemConfig.getCCBPMRunModel()== CCBPMRunModel.SAAS){
+						bp.wf.Dev2Interface.Port_Login(emp.getNo());
+						userToken=bp.wf.Dev2Interface.Port_GenerToken();
+					}else{
+						userToken=bp.wf.Dev2Interface.Port_GenerToken(emp.getNo());
+						bp.wf.Dev2Interface.Port_Login(emp.getNo());
 					}
-					else if(emp.IsExit(EmpAttr.No, jd.getString("userid"))){
-						String userToken="";
-						if(SystemConfig.getCCBPMRunModel()== CCBPMRunModel.SAAS){
-							bp.wf.Dev2Interface.Port_Login(emp.getNo());
-							userToken=bp.wf.Dev2Interface.Port_GenerToken();
-						}else{
-							userToken=bp.wf.Dev2Interface.Port_GenerToken(emp.getNo());
-							bp.wf.Dev2Interface.Port_Login(emp.getNo());
-						}
-						bp.da.Log.DefaultLogWriteLine(LogType.Info, "userToken1:" + userToken);
-						return userToken;
+					bp.da.Log.DefaultLogWriteLine(LogType.Info, "userToken:" + userToken);
+					return userToken;
+				}
+				else if(emp.IsExit(EmpAttr.No, jd.getString("userid"))){
+					String userToken = "";
+					if(SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS){
+						bp.wf.Dev2Interface.Port_Login(emp.getNo());
+						userToken = bp.wf.Dev2Interface.Port_GenerToken();
+					}else{
+						userToken = bp.wf.Dev2Interface.Port_GenerToken(emp.getNo());
+						bp.wf.Dev2Interface.Port_Login(emp.getNo());
 					}
-				} else
-					return "err@:获取用户信息出错";
+					bp.da.Log.DefaultLogWriteLine(LogType.Info, "userToken1:" + userToken);
+					return userToken;
+				}
+
 			} else {
 				bp.wf.weixin.Emp emp=new bp.wf.weixin.Emp();
 				if (emp.IsExit(EmpAttr.UserID, jd.getString("userid"))) {

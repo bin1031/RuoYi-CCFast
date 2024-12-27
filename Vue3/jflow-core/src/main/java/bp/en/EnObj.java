@@ -120,59 +120,60 @@ public abstract class EnObj implements Serializable {
             }
 
             // 设置默认值.
-            if (v.equals("@WebUser.No")) {
+            switch (v) {
+                case "@WebUser.No":
 
-                this.SetValByKey(attr.getKey(), WebUser.getNo());
+                    this.SetValByKey(attr.getKey(), WebUser.getNo());
 
-                continue;
-            } else if (v.equals("@WebUser.Name")) {
-                this.SetValByKey(attr.getKey(), WebUser.getName());
-                continue;
-            } else if (v.equals("@WebUser.FK_Dept")) {
-                this.SetValByKey(attr.getKey(), WebUser.getDeptNo());
-                continue;
-            }else if (v.equals("@WebUser.DeptNo"))
-            {
-                this.SetValByKey(attr.getKey(),  WebUser.getDeptNo());
-                continue;
-            } else if (v.equals("@WebUser.FK_DeptName")) {
-                this.SetValByKey(attr.getKey(), WebUser.getDeptName());
-                continue;
-            } else if (v.equals("@WebUser.FK_DeptNameOfFull") || v.equals("@WebUser.FK_DeptFullName")) {
-                this.SetValByKey(attr.getKey(), WebUser.getDeptNameOfFull());
-                continue;
-            } else if (v.equals("@RDT")) {
-                String dataFormat = "yyyy-MM-dd";
-                switch (attr.getItIsSupperText()) {
-                    case 0:
-                        break;
-                    case 1:
-                        dataFormat = "yyyy-MM-dd HH:mm";
-                        break;
-                    case 2:
-                        dataFormat = "yyyy-MM-dd HH:mm:ss";
-                        break;
-                    case 3:
-                        dataFormat = "yyyy-MM";
-                        break;
-                    case 4:
-                        dataFormat = "HH:mm";
-                        break;
-                    case 5:
-                        dataFormat = "HH:mm:ss";
-                        break;
-                    case 6:
-                        dataFormat = "MM-dd";
-                    case 7:
-                        dataFormat = "yyyy";
-                    case 8:
-                        dataFormat = "MM";
-                        break;
-                    default:
-                        throw new RuntimeException("没有找到指定的时间类型");
-                }
-                this.SetValByKey(attr.getKey(), DataType.getCurrentDateByFormart(dataFormat));
-                continue;
+                    continue;
+                case "@WebUser.Name":
+                    this.SetValByKey(attr.getKey(), WebUser.getName());
+                    continue;
+                case "@WebUser.FK_Dept":
+                    this.SetValByKey(attr.getKey(), WebUser.getDeptNo());
+                    continue;
+                case "@WebUser.DeptNo":
+                    this.SetValByKey(attr.getKey(), WebUser.getDeptNo());
+                    continue;
+                case "@WebUser.FK_DeptName":
+                    this.SetValByKey(attr.getKey(), WebUser.getDeptName());
+                    continue;
+                case "@WebUser.FK_DeptNameOfFull":
+                case "@WebUser.FK_DeptFullName":
+                    this.SetValByKey(attr.getKey(), WebUser.getDeptNameOfFull());
+                    continue;
+                case "@RDT":
+                    String dataFormat = "yyyy-MM-dd";
+                    switch (attr.getItIsSupperText()) {
+                        case 0:
+                            break;
+                        case 1:
+                            dataFormat = "yyyy-MM-dd HH:mm";
+                            break;
+                        case 2:
+                            dataFormat = "yyyy-MM-dd HH:mm:ss";
+                            break;
+                        case 3:
+                            dataFormat = "yyyy-MM";
+                            break;
+                        case 4:
+                            dataFormat = "HH:mm";
+                            break;
+                        case 5:
+                            dataFormat = "HH:mm:ss";
+                            break;
+                        case 6:
+                            dataFormat = "MM-dd";
+                        case 7:
+                            dataFormat = "yyyy";
+                        case 8:
+                            dataFormat = "MM";
+                            break;
+                        default:
+                            throw new RuntimeException("没有找到指定的时间类型");
+                    }
+                    this.SetValByKey(attr.getKey(), DataType.getCurrentDateByFormart(dataFormat));
+                    continue;
             }
 
         }
@@ -1008,17 +1009,15 @@ public abstract class EnObj implements Serializable {
         } catch (RuntimeException ex) {
 
             String v = this.GetValStrByKey(key).toLowerCase();
-            if (v.equals("null")) {
-                return 0;
-            }
-
-            if (v.equals("true")) {
-                this.SetValByKey(key, 1);
-                return 1;
-            }
-            if (v.equals("false")) {
-                this.SetValByKey(key, 0);
-                return 0;
+            switch (v) {
+                case "null":
+                    return 0;
+                case "true":
+                    this.SetValByKey(key, 1);
+                    return 1;
+                case "false":
+                    this.SetValByKey(key, 0);
+                    return 0;
             }
 
             if (key.equals("OID")) {

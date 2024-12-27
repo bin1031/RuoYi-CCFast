@@ -1835,7 +1835,14 @@ public class DBAccess {
 								if (val == null) {
 									dr.setValue(i, null);
 								} else {
-									dr.setValue(i, val);
+									if(dr.columns.get(i).DataType.toString().contains("Integer"))
+										dr.setValue(i, rs.getLong(i+1));
+									if(dr.columns.get(i).DataType.toString().contains("Double")){
+										BigDecimal bigVal = rs.getBigDecimal(i+1);
+										if(bigVal.toString().contains("E") == true)
+											dr.setValue(i, rs.getLong(i+1));
+										else 	dr.setValue(i, rs.getBigDecimal(i+1));
+									}
 								}
 
 							} else {
@@ -1866,7 +1873,14 @@ public class DBAccess {
 								if (val == null) {
 									dr.setValue(i, null);
 								} else {
-									dr.setValue(i, val);
+									if(dr.columns.get(i).DataType.toString().contains("Integer"))
+										dr.setValue(i, rs.getLong(i+1));
+									if(dr.columns.get(i).DataType.toString().contains("Double")){
+										BigDecimal bigVal = rs.getBigDecimal(i+1);
+										if(bigVal.toString().contains("E") == true)
+											dr.setValue(i, rs.getLong(i+1));
+										else 	dr.setValue(i, rs.getBigDecimal(i+1));
+									}
 								}
 
 							} else {
@@ -3912,12 +3926,16 @@ public class DBAccess {
             {
                 String sql = "ALTER TABLE " + tableName + " ADD  " + fileSaveField + " text ";
                 DBAccess.RunSQL(sql);
-            }
+				return "";
+			}
             String getSql = "SELECT " + fileSaveField + " FROM " + tableName + " WHERE " + tablePK + " = '" + pkVal + "'";
             return DBAccess.RunSQLReturnString(getSql);
 		}
 	}
+	public static byte[] GetByteFromDB(String tableName, String tablePK, String pkVal, String fileSaveField) throws Exception {
 
+		return GetByteFromDB (tableName,  tablePK,  pkVal,  fileSaveField,true);
+	}
 	/**
 	 * 从数据库里提取文件
 	 *
@@ -3930,7 +3948,7 @@ public class DBAccess {
 	 * param fileSaveField
 	 *            字段
 	 */
-	public static byte[] GetByteFromDB(String tableName, String tablePK, String pkVal, String fileSaveField)  throws Exception {
+	public static byte[] GetByteFromDB(String tableName, String tablePK, String pkVal, String fileSaveField,boolean isFirst)  throws Exception {
         //增加对oracle数据库的逻辑 qin
         if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.Oracle
 				|| SystemConfig.getAppCenterDBType() == DBType.DM
@@ -3954,14 +3972,27 @@ public class DBAccess {
                     /*如果没有此列，就自动创建此列.*/
                     String sql = "ALTER TABLE " + tableName + " ADD  " + fileSaveField + " blob ";
                     DBAccess.RunSQL(sql);
-                }
+					return null;
+                } else
+				{
+					//改变类型
+					DBAccess.RunSQL("ALTER TABLE " + tableName + " RENAME COLUMN " + fileSaveField + " TO " + fileSaveField + "_bak");
+
+					//添加 remark 字段，类型为 clob
+					DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD  " + fileSaveField + " blob ");
+					//把XX_bar 字段赋值给XX字段
+					DBAccess.RunSQL("UPDATE " + tableName + " SET " + fileSaveField + " = " + fileSaveField + "_bak");
+					DBAccess.RunSQL("ALTER TABLE " + tableName + " DROP COLUMN " + fileSaveField + "_bak");
+					if (isFirst == true)
+						return GetByteFromDB(tableName, tablePK, pkVal, fileSaveField, false);
+				}
                 try{
-                    GetByteFromDB(tableName, tablePK,pkVal, fileSaveField);
+                    GetByteFromDB(tableName, tablePK,pkVal, fileSaveField, false);
                 }catch(Exception e){
                     throw new Exception("表:"+tableName+"查询字段"+fileSaveField+"失败" + ex.getMessage());
                 }
 
-                throw new Exception("@缺少此字段,有可能系统自动修复." + ex.getMessage());
+				throw new Exception("@缺少此字段,有可能系统自动修复." + ex.getMessage() + "， 请检查该表[" + tableName + "]字段[" + fileSaveField + "]是否是  blob 类型.");
             } finally {
                 if (rs != null)
                     rs.close();
@@ -3990,6 +4021,7 @@ public class DBAccess {
 					/*如果没有此列，就自动创建此列.*/
 					String sql = "ALTER TABLE " + tableName + " ADD  " + fileSaveField + " image ";
 					DBAccess.RunSQL(sql);
+					return null;
 				}
 				throw new Exception("@缺少此字段,有可能系统自动修复." + ex.getMessage());
 			} finally {
@@ -4019,8 +4051,9 @@ public class DBAccess {
 					/*如果没有此列，就自动创建此列.*/
 					String sql = "ALTER TABLE " + tableName + " ADD  " + fileSaveField + " longblob ";
 					DBAccess.RunSQL(sql);
+					return null;
 				}
-				throw new Exception("@缺少此字段,有可能系统自动修复." + ex.getMessage());
+				throw new Exception("@缺少此字段,有可能系统自动修复." + ex.getMessage() + "， 请检查该表[" + tableName + "]字段[" + fileSaveField + "]是否是  LONGBLOB 类型.");
 			} finally {
 				if (rs != null)
 					rs.close();
@@ -4048,8 +4081,9 @@ public class DBAccess {
 					/*如果没有此列，就自动创建此列.*/
 					String sql = "ALTER TABLE " + tableName + " ADD  " + fileSaveField + " bytea  ";
 					DBAccess.RunSQL(sql);
+					return null;
 				}
-				throw new Exception("@缺少此字段,有可能系统自动修复." + ex.getMessage());
+				throw new Exception("@缺少此字段,有可能系统自动修复." + ex.getMessage() + "， 请检查该表[" + tableName + "]字段[" + fileSaveField + "]是否是  LONGBLOB 类型.");
 			} finally {
 				if (rs != null)
 					rs.close();
@@ -4710,16 +4744,28 @@ public class DBAccess {
 				break;
 			case DataType.AppInt:
 			case DataType.AppBoolean:
-				DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " INT DEFAULT '" + defaultVal + "' NULL ");
+				if(DataType.IsNullOrEmpty(defaultVal)==true)
+					DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " INT DEFAULT NULL NULL ");
+				else
+					DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " INT DEFAULT " + Integer.parseInt(defaultVal) + "' NULL ");
 				break;
 			case DataType.AppFloat:
-				DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " FLOAT (11,2) DEFAULT '" + defaultVal + "' NULL ");
+				if(DataType.IsNullOrEmpty(defaultVal)==true)
+					DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " FLOAT (11,2) DEFAULT NULL NULL ");
+				else
+					DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " FLOAT (11,2) DEFAULT '" + defaultVal + "' NULL ");
 				break;
 			case DataType.AppMoney:
-				DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DECIMAL (20,4) DEFAULT '" + defaultVal + "' NULL ");
+				if(DataType.IsNullOrEmpty(defaultVal)==true)
+					DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DECIMAL (20,4) DEFAULT NULL NULL ");
+				else
+					DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DECIMAL (20,4) DEFAULT '" + defaultVal + "' NULL ");
 				break;
 			case DataType.AppDouble:
-				DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DOUBLE DEFAULT '" + defaultVal + "' NULL ");
+				if(DataType.IsNullOrEmpty(defaultVal)==true)
+					DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DOUBLE DEFAULT NULL NULL ");
+				else
+					DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DOUBLE DEFAULT '" + defaultVal + "'  NULL ");
 				break;
 			default:
 				throw new Exception("error MyFieldType= " + attrMyDataType + " key=" + columnName);

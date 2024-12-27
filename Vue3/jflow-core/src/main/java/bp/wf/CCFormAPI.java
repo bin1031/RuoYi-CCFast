@@ -830,7 +830,7 @@ public class CCFormAPI extends Dev2Interface
 
 		SFDBSrc sfdb = null;
 		//如果是sql方式填充
-		if (doWay.equals("0") || doWay.equals("None"))
+		if (doWay.equals("Self") ||  doWay.equals("SFTable"))
 		{
 			if (DataType.IsNullOrEmpty(fk_dbSrc) == false && fk_dbSrc.equals("local") == false)
 			{
@@ -1075,7 +1075,7 @@ public class CCFormAPI extends Dev2Interface
 							}
 							gedtl.setRDT(DataType.getCurrentDateTime());
 							gedtl.setRec(WebUser.getNo());
-							gedtl.Insert();
+							gedtl.InsertAsOID(DBAccess.GenerOID(gedtl.getEnMap().getPhysicsTable()));
 						}
 					}
 				}
@@ -1215,7 +1215,7 @@ public class CCFormAPI extends Dev2Interface
 					}
 					gedtl.setRDT(DataType.getCurrentDateTime());
 					gedtl.setRec(WebUser.getNo());
-					gedtl.Insert();
+					gedtl.InsertAsOID(DBAccess.GenerOID(gedtl.getEnMap().getPhysicsTable()));
 				}
 			}
 		}
@@ -1453,26 +1453,31 @@ public class CCFormAPI extends Dev2Interface
 		//实体.
 		Entity en = null;
 		MapData mapData = new MapData(frmID);
-		if (mapData.getEntityType() == EntityType.FrmEntityNoName)
-		{
-			en = new GEEntityNoName(frmID);
-			en.SetValByKey("No", pkval);
-			if (en.RetrieveFromDBSources() == 0)
+		try{
+			if (mapData.getEntityType() == EntityType.FrmEntityNoName)
 			{
-				en.SetValByKey("No", dtlRefPKVal);
-				en.RetrieveFromDBSources();
+				en = new GEEntityNoName(frmID);
+				en.SetValByKey("No", pkval);
+				if (en.RetrieveFromDBSources() == 0)
+				{
+					en.SetValByKey("No", dtlRefPKVal);
+					en.RetrieveFromDBSources();
+				}
 			}
-		}
-		else
-		{
-			en = new GEEntity(frmID);
-			en.SetValByKey("OID", Integer.parseInt(pkval));
-			if (en.RetrieveFromDBSources() == 0)
+			else
 			{
-				en.SetValByKey("OID", Integer.parseInt(dtlRefPKVal));
-				en.RetrieveFromDBSources();
+				en = new GEEntity(frmID);
+				en.SetValByKey("OID", Integer.parseInt(pkval));
+				if (en.RetrieveFromDBSources() == 0)
+				{
+					en.SetValByKey("OID", Integer.parseInt(dtlRefPKVal));
+					en.RetrieveFromDBSources();
+				}
 			}
+		}catch(Exception e){
+
 		}
+
 
 
 
@@ -1763,7 +1768,7 @@ public class CCFormAPI extends Dev2Interface
 							endtl.SetValByKey(keyOfEn+"T",dr.getValue(1));
 						endtl.setRefPK(dtlRefPKVal);
 						endtl.setFID(fid);
-						endtl.Insert();
+						endtl.InsertAsOID(DBAccess.GenerOID(endtl.getEnMap().getPhysicsTable()));
 					}
 
 				}
@@ -1895,10 +1900,10 @@ public class CCFormAPI extends Dev2Interface
 				qo.DoQuery();
 			else
 				qo.DoQuery("OID",pageSize,1);
-			//放入一个空白的实体，用与获取默认值.
+
 			GEDtl dtlBlank = new GEDtl(dtl.getNo());
 			dtlBlank.ResetDefaultVal();
-			if ( DataType.IsNullOrEmpty(dtl.getInitDBAttrs())==true && dtl.getRowsOfList() != 0 && dtl.getItIsInsert() == true)
+			if ( dtls.size() == 0 && DataType.IsNullOrEmpty(dtl.getInitDBAttrs())==true && dtl.getRowsOfList() != 0 && dtl.getItIsInsert() == true)
 			{
 				for (int i = 0; i < dtl.getRowsOfList(); i++)
 				{
@@ -2025,6 +2030,11 @@ public class CCFormAPI extends Dev2Interface
 			qo.addOrderBy("Idx,OID");
 		}
 		DataTable dt = null;
+		if(pageIdx == 0){
+			qo.DoQuery();
+			dt = dtls.ToDataTableField();
+			return bp.tools.Json.ToJson(dt);
+		}
 		int pageSize = dtl.GetParaInt("PageSize");
 		if(SystemConfig.getAppCenterDBType() == DBType.MSSQL){
 			String sql = qo.getSQL();

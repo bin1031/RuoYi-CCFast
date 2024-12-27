@@ -232,7 +232,7 @@ public class WF_CCBill_OptComponents extends bp.difference.handler.DirectoryPage
 
             String msg = "字段：[" + dtl.getAttrKey() + "],已经修改为:" + dtl.getMyVal();
 
-            bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(), String.valueOf(this.getWorkID()), FrmActionType.DataVerReback, msg);
+            bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(),"", String.valueOf(this.getWorkID()), FrmActionType.DataVerReback, msg);
             return msg;
         } catch (RuntimeException ex) {
             return "err@" + ex.getMessage();
@@ -284,14 +284,14 @@ public class WF_CCBill_OptComponents extends bp.difference.handler.DirectoryPage
 
         // BP.CCBill.Dev2Interface.MyEntityTree_Delete
 
-        bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(), String.valueOf(this.getWorkID()), FrmActionType.DataVerReback, "数据回滚");
+        bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(),"", String.valueOf(this.getWorkID()), FrmActionType.DataVerReback, "数据回滚");
         return "已经成功还原...";
     }
 
     public final String DataVer_NewVer() throws Exception {
         GEEntity en = new GEEntity(this.getFrmID(), this.getWorkID());
         EnVer.NewVer(en);
-        bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(), String.valueOf(this.getWorkID()), FrmActionType.DataVerReback, "创建数据版本.");
+        bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(),"", String.valueOf(this.getWorkID()), FrmActionType.DataVerReback, "创建数据版本.");
         return "创建成功.";
 
         ////创建实体.

@@ -2704,7 +2704,9 @@ public class Node extends Entity
 
 			///#region 子流程相关的参数
 		map.AddTBFloat(FrmSubFlowAttr.SF_H, 300, "高度", true, false);
-
+		// 同步前端最新特性字段
+		map.AddBoolean(NodeAttr.AllowMultipleEditors, false, "是否允许多人编辑", true, true, true);
+		map.AddBoolean(NodeAttr.WaitIframeMsg, false, "是否等待嵌入式表单消息", true, true, true);
 			///#endregion 子流程相关的参数
 
 		//map.AddDDLSysEnum(FrmEventAttr.MsgCtrl, 0, "消息发送控制", true, true, FrmEventAttr.MsgCtrl,

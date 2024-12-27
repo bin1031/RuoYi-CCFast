@@ -65,7 +65,11 @@ public class CondAttr
 	 对方向条件有效
 	*/
 	public static final String ToNodeID = "ToNodeID";
-	/** 
+	/**
+	 * 到节点名称
+	 */
+	public static final String ToNodeName = "ToNodeName";
+	/**
 	 备注
 	*/
 	public static final String Note = "Note";

@@ -31,7 +31,19 @@ public enum OutTimeDeal
 	/** 
 	 执行SQL
 	*/
-	RunSQL(6);
+	RunSQL(6),
+	/**
+	 * 向开始节点发送消息
+	 */
+	SendMsgToStartNode(7),
+	/**
+	 * 向当前节点处理人发消息
+	 */
+	SendMsgToCurrentNodeHandler(8),
+	/**
+	 * 向参与流程的所有人发消息
+	 */
+	SendMsgToAll(9);
 
 	public static final int SIZE = java.lang.Integer.SIZE;
 

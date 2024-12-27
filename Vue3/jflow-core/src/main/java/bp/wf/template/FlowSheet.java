@@ -379,6 +379,12 @@ public class FlowSheet extends EntityNoName
 			{
 				return "err@丢失了 GenerWorkFlow 数据,无法回滚.";
 			}
+			//执行回滚事件.
+			WorkNode wn = new WorkNode(gwf.getWorkID(), gwf.getNodeID());
+			String msg = bp.wf.ExecEvent.DoFlow(EventListFlow.FlowRollBackBefore, wn, null);
+
+			if (DataType.IsNullOrEmpty(msg) == false && msg.contains("err@") == true)
+				throw new Exception(msg);
 
 			if (gwf.getIsOver()==false)
 			{
@@ -518,7 +524,7 @@ public class FlowSheet extends EntityNoName
 			Dev2Interface.Port_SendMsg(currWl.getEmpNo(), "工作恢复:" + gwf.getTitle(), "工作被:" + WebUser.getNo() + " 恢复." + note, "ReBack" + workid, SMSMsgType.SendSuccess, this.getNo(), Integer.parseInt(this.getNo() + "01"), workid, 0);
 
 			//写入该日志.
-			WorkNode wn = new WorkNode(workid, currWl.getNodeID());
+			wn = new WorkNode(workid, currWl.getNodeID());
 			wn.AddToTrack(ActionType.RebackOverFlow, currWl.getEmpNo(), currWl.getEmpName(), currWl.getNodeID(), currWl.getNodeName(), note);
 
 			return "@已经还原成功,现在的流程已经复原到(" + currWl.getNodeName() + "). @当前工作处理人为(" + currWl.getEmpNo() + " , " + currWl.getEmpName() + ")  @请通知他处理工作.";

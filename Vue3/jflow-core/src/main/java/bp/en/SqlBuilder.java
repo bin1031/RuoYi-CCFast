@@ -154,7 +154,7 @@ public class SqlBuilder  implements Serializable {
         Paras paras = new Paras();
         String pk = en.getPK();
         Attrs attrs = en.getEnMap().getAttrs();
-        Attr attr1 = null;
+        Attr attr1 = new Attr();
         switch (pk) {
             case "OID":
                 //判断是不是字符类型
@@ -242,20 +242,18 @@ public class SqlBuilder  implements Serializable {
     public static String GetKeyConditionOfOraForParaDM(Entity en) throws Exception {
 
         String pk = en.getPK();
-        if (pk.equals("OID"))
-            return en.getEnMap().getPhysicsTable() + ".OID=:OID";
-
-        if (pk.equals("No"))
-            return en.getEnMap().getPhysicsTable() + ".No=:No";
-
-        if (pk.equals("MyPK"))
-            return en.getEnMap().getPhysicsTable() + ".MyPK=:MyPK";
-
-        if (pk.equals("NodeID"))
-            return en.getEnMap().getPhysicsTable() + ".NodeID=:NodeID";
-
-        if (pk.equals("WorkID"))
-            return en.getEnMap().getPhysicsTable() + ".WorkID=:WorkID";
+        switch (pk) {
+            case "OID":
+                return en.getEnMap().getPhysicsTable() + ".OID=:OID";
+            case "No":
+                return en.getEnMap().getPhysicsTable() + ".No=:No";
+            case "MyPK":
+                return en.getEnMap().getPhysicsTable() + ".MyPK=:MyPK";
+            case "NodeID":
+                return en.getEnMap().getPhysicsTable() + ".NodeID=:NodeID";
+            case "WorkID":
+                return en.getEnMap().getPhysicsTable() + ".WorkID=:WorkID";
+        }
 
         String sql = " (1=1) ";
 

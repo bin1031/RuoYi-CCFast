@@ -434,7 +434,8 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 
 			//处理连接.
 			url = this.MyCC_Init_DealUrl(getCurrND(), currWK);
-
+			if(url.contains("PWorkID=")==false)
+				url+="&PWorkID="+gwf.getPWorkID();
 			//sdk表单就让其跳转.
 			return "url@" + url+"&CCNodeID="+ccNodeID;
 		}
@@ -482,6 +483,8 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 
 			//处理连接.
 			url = this.MyCC_Init_DealUrl(getCurrND(), currWK, url);
+			if(url.contains("PWorkID=")==false)
+				url+="&PWorkID="+gwf.getPWorkID();
 			return "url@" + url+"&CCNodeID="+ccNodeID;
 		}
 
@@ -499,6 +502,8 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 
 			//处理连接.
 			url = this.MyCC_Init_DealUrl(getCurrND(), currWK, url);
+			if(url.contains("PWorkID=")==false)
+				url+="&PWorkID="+gwf.getPWorkID();
 			return "url@" + url+"&CCNodeID="+ccNodeID;
 		}
 
@@ -522,6 +527,8 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 
 			url = url.replace("DoType=MyCC_Init&", "");
 			url = url.replace("&DoWhat=StartClassic", "");
+			if(url.contains("PWorkID=")==false)
+				url+="&PWorkID="+gwf.getPWorkID();
 			return "url@" + url+"&CCNodeID="+ccNodeID;
 		}
 
@@ -540,6 +547,8 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 
 			url = url.replace("DoType=MyCC_Init&", "");
 			url = url.replace("&DoWhat=StartClassic", "");
+			if(url.contains("PWorkID=")==false)
+				url+="&PWorkID="+gwf.getPWorkID();
 			return "url@" + url+"&CCNodeID="+ccNodeID;
 		}
 		if (this.getCurrND().getHisFormType() == NodeFormType.EntityTS) {
@@ -556,6 +565,8 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 			url = this.MyCC_Init_DealUrl(getCurrND(),currWK, url);
 			url = url.replace("DoType=MyCC_Init&", "");
 			url = url.replace("&DoWhat=StartClassic", "");
+			if(url.contains("PWorkID=")==false)
+				url+="&PWorkID="+gwf.getPWorkID();
 			return "url@" + url;
 		}
 
@@ -568,7 +579,8 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 		myurl = this.MyCC_Init_DealUrl(getCurrND(), currWK, myurl);
 		myurl = myurl.replace("DoType=MyCC_Init&", "");
 		myurl = myurl.replace("&DoWhat=StartClassic", "");
-
+		if(myurl.contains("PWorkID=")==false)
+			myurl+="&PWorkID="+gwf.getPWorkID();
 		return "url@" + myurl+"&CCNodeID="+ccNodeID;
 	}
 

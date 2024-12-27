@@ -85,7 +85,7 @@ public class Glo
 
 			attr.HelperUrl = dr.getValue("HelperUrl").toString();
 			key = key.toUpperCase();
-			if(physicsTable.toUpperCase().equals("SYS_MAPEXT") == true &&(key.equals("TAG1") || key.equals("TAG2") || key.equals("TAG3") || key.equals("TAG4")))
+			if((physicsTable.toUpperCase().equals("SYS_MAPEXT") == true ||physicsTable.toUpperCase().equals("WF_COND") == true) &&(key.equals("TAG1") || key.equals("TAG2") || key.equals("TAG3") || key.equals("TAG4")))
 				attr.setMyDataType( DataType.AppString);
 			else
 				attr.setMyDataType( myDataType); //类型.

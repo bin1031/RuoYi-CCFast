@@ -3849,7 +3849,7 @@ public class WorkNode
 					String sql=dtCopy.getSQLCache().Insert;
 					//缓存sql中存在当前从表时才执行
 					if(sql.contains(dtCopy.MapDtlNo)){
-						dtCopy.Insert();
+						dtCopy.InsertAsOID(DBAccess.GenerOID(toDtl.getPTable()));
 					}
 
 					///#region  复制从表单条 - 附件信息 - M2M- M2MM
@@ -5489,7 +5489,7 @@ public class WorkNode
 	 @return
 	 */
 	public final Work CopySheetTree() throws Exception {
-		if (this.getHisNode().getHisFormType() != NodeFormType.SheetTree && this.getHisNode().getHisFormType() != NodeFormType.RefOneFrmTree)
+		if (this.getHisNode().getHisFormType() != NodeFormType.SheetTree)
 		{
 			return null;
 		}
@@ -10801,9 +10801,9 @@ public class WorkNode
 				/*如果有流程完成条件，并且流程完成条件是通过的。*/
 				String stopMsg = this.getHisNode().getCondsOfFlowComplete().getConditionDesc();
 				/* 如果流程完成 */
+				CC(this.getHisNode());
 				String overMsg = this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, matched_str + ":" + stopMsg, this.getHisNode(), this.rptGe);
 				this.setStopFlow(true);
-				CC(this.getHisNode());
 				// string path = BP.Sys.Base.Glo.Request.ApplicationPath;
 				String mymsg = "@" + matched_str + " " + stopMsg + " " + overMsg;
 				this.addMsg(SendReturnMsgFlag.FlowOver, mymsg, mymsg, SendReturnMsgType.Info);

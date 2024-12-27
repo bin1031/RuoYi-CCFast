@@ -20,6 +20,9 @@ import bp.web.WebUser;
 import bp.wf.*;
 import bp.wf.httphandler.WF_WorkOpt;
 import bp.wf.template.FrmNode;
+import bp.wf.template.Printer.FrmPrintTemplate;
+import bp.wf.template.Printer.FrmPrintTemplateAttr;
+import bp.wf.template.Printer.FrmPrintTemplates;
 import bp.wf.template.WhoIsPK;
 import bp.wf.template.frm.*;
 import net.sf.json.JSONObject;
@@ -89,7 +92,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             gedtl.setRefPKInt64(workid);
             gedtl.SetValByKey("DictOID", en.getOID());
             gedtl.setOID(0);
-            gedtl.Insert();
+            gedtl.InsertAsOID(DBAccess.GenerOID(gedtl.getEnMap().getPhysicsTable()));
         }
 
         ///#endregion 把实体表单的数据集合拷贝到单据从表数据中
@@ -126,7 +129,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             gedtl.setRefPKInt64(workid);
             gedtl.SetValByKey("DictOID", en.getOID());
             gedtl.setOID(0);
-            gedtl.Insert();
+            gedtl.InsertAsOID(DBAccess.GenerOID(gedtl.getEnMap().getPhysicsTable()));
         }
 
         ///#endregion 把实体表单的数据集合拷贝到单据从表数据中
@@ -143,7 +146,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         gwf.Update();
 
         //写日志.
-        bp.ccbill.Dev2Interface.WriteTrack(fromFrmID, "0", FrmActionType.StartFlow, "启动:" + gwf.getFlowName() + ",标题:" + gwf.getTitle());
+        bp.ccbill.Dev2Interface.WriteTrack(fromFrmID,"", "0", FrmActionType.StartFlow, "启动:" + gwf.getFlowName() + ",标题:" + gwf.getTitle());
         return "../MyFlow.htm?FK_Flow=" + this.getFlowNo() + "&WorkID=" + workid;
     }
 
@@ -185,7 +188,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         gwf.Update();
 
         //写日志.
-        bp.ccbill.Dev2Interface.WriteTrack(md.getFrmID(), String.valueOf(this.getWorkID()), FrmActionType.StartFlow, "启动:" + gwf.getFlowName() + ",标题:" + gwf.getTitle(), null, md.getFlowNo(), md.getName(), Integer.parseInt(md.getFlowNo() + "01"), workid);
+        bp.ccbill.Dev2Interface.WriteTrack(md.getFrmID(),"", String.valueOf(this.getWorkID()), FrmActionType.StartFlow, "启动:" + gwf.getFlowName() + ",标题:" + gwf.getTitle(), null, md.getFlowNo(), md.getName(), Integer.parseInt(md.getFlowNo() + "01"), workid);
         return "../MyFlow.htm?FK_Flow=" + md.getFlowNo() + "&WorkID=" + workid;
     }
 
@@ -212,7 +215,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                 //如果有未完成的流程，就不能发起.
                 if (item.getMarkID().equals("UnOverFlow") == true)
                 {
-                    String sql = "SELECT Title FROM WF_GenerWorkFlow WHERE PWorkID='"+this.getWorkID()+"' AND WFState IN(5,2)";
+                    String sql = "SELECT Title FROM WF_GenerWorkFlow WHERE PWorkID='"+this.getWorkID()+"' AND WFState IN(5,2) AND FK_Flow='"+md.getFlowNo()+"'";
                     DataTable dt = DBAccess.RunSQLReturnTable(sql);
                     if (dt.Rows.size() != 0)
                         return "err@有未完成的流程，当前流程不能启动，需要等待上一个流程完成后，该流程才可以重新发起。";
@@ -221,7 +224,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                 //仅仅发起一次.
                 if (item.getMarkID().equals("OnlyOnce") == true)
                 {
-                    String sql = "SELECT Title FROM WF_GenerWorkFlow WHERE PWorkID='"+this.getWorkID()+"'";
+                    String sql = "SELECT Title FROM WF_GenerWorkFlow WHERE PWorkID='"+this.getWorkID()+"' AND WFState!=7 AND FK_Flow='"+md.getFlowNo()+"'";
                     DataTable dt = DBAccess.RunSQLReturnTable(sql);
                     if (dt.Rows.size() != 0)
                         return "err@该流程只能发起一次。";
@@ -245,6 +248,13 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
 
         //创建工作.
         long workid = bp.wf.Dev2Interface.Node_CreateBlankWork(md.getMethodID(), ht);
+        String enName = md.GetParaString("EnName");
+        if(DataType.IsNullOrEmpty(enName)==false && enName.equals("TS.CCBill.MethodFlowHostBill")){
+            GenerBill gb = new GenerBill( this.getWorkID());
+            gb.SetPara("WorkIDOfFlow",String.valueOf(workid));
+            gb.SetPara("FlowNo",md.getMethodID());
+            gb.Update();
+        }
         //更新标记, 表示:该流程被谁发起.
         GenerWorkFlow gwf = new GenerWorkFlow(workid);
         gwf.setPWorkID(this.getWorkID());
@@ -263,7 +273,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                 //绑定表单并且是PWorkID,不需要拷贝数据
                 Work wk = nd.getHisWork();
                 wk.Delete(WorkAttr.OID,workid);
-                bp.ccbill.Dev2Interface.WriteTrack(md.getFrmID(), String.valueOf(this.getWorkID()), FrmActionType.StartFlow, "启动:" + gwf.getFlowName() + ",标题:" + gwf.getTitle(), null, md.getFlowNo(), md.getName(), Integer.parseInt(md.getFlowNo() + "01"), workid);
+                bp.ccbill.Dev2Interface.WriteTrack(md.getFrmID(),"", String.valueOf(this.getWorkID()), FrmActionType.StartFlow, "启动:" + gwf.getFlowName() + ",标题:" + gwf.getTitle(), null, md.getFlowNo(), md.getName(), Integer.parseInt(md.getFlowNo() + "01"), workid);
                 return "../MyFlow.htm?FK_Flow=" + md.getFlowNo() + "&WorkID=" + workid+"&PWorkID="+this.getWorkID();
             }
         }
@@ -289,7 +299,9 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             for (GEDtl enDtl : ensDtl.ToJavaList())
             {
                 enDtl.setRefPK(String.valueOf(workid));
-                enDtl.InsertAsNew();
+                enDtl.setOID(0);
+                enDtl.InsertAsOID(DBAccess.GenerOID(enDtl.getEnMap().getPhysicsTable()));
+                //enDtl.InsertAsNew();
             }
         }
 
@@ -333,7 +345,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         }
 
         //写日志.
-        bp.ccbill.Dev2Interface.WriteTrack(md.getFrmID(), String.valueOf(this.getWorkID()), FrmActionType.StartFlow, "启动:" + gwf.getFlowName() + ",标题:" + gwf.getTitle(), null, md.getFlowNo(), md.getName(), Integer.parseInt(md.getFlowNo() + "01"), workid);
+        bp.ccbill.Dev2Interface.WriteTrack(md.getFrmID(), mapData.getName(),String.valueOf(this.getWorkID()), FrmActionType.StartFlow, "启动:" + gwf.getFlowName() + ",标题:" + gwf.getTitle(), null, md.getFlowNo(), md.getName(), Integer.parseInt(md.getFlowNo() + "01"), workid);
         return "../MyFlow.htm?FK_Flow=" + md.getFlowNo() + "&WorkID=" + workid+"&PWorkID="+this.getWorkID();
     }
 
@@ -406,7 +418,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                 func.setMsgSuccess("执行成功.");
             }
 
-            bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(), workID, "执行方法", func.getName());
+            bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(),"", workID, "执行方法", func.getName());
 
             return func.getMsgSuccess();
         } catch (RuntimeException ex) {
@@ -429,7 +441,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             en.WorkID = Long.parseLong(workID);
             en.DoIt();
 
-            bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(), workID, "执行方法", func.getName());
+            bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(),"", workID, "执行方法", func.getName());
             return func.getMsgSuccess();
         } catch (RuntimeException ex) {
             if (func.getMsgErr().equals("")) {
@@ -618,7 +630,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             if ("".equals(func.getMsgErr()))
                 func.setMsgErr("执行失败.");
 
-            bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(), workID, "执行方法失败", func.getName() + func.getMsgErr());
+            bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(),"", workID, "执行方法失败", func.getName() + func.getMsgErr());
 
             return "err@" + func.getMsgErr() + " @ " + ex.getMessage();
         }
@@ -1064,11 +1076,18 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         {
             NewEnable = 1; //新建.
             SaveEnable = 0; //保存.
-            DeleteEnable = 0; //删除.
+            DeleteEnable = 1; //删除.
             FilingDoneEnable = 0; //归档.
             FilingUnEnable = 1; //撤销归档.
         }
-
+        if (dictState == 4)
+        {
+            NewEnable = 0; //新建.
+            SaveEnable = 1; //保存.
+            DeleteEnable = 0; //删除.
+            FilingDoneEnable = 0; //归档.
+            FilingUnEnable = 0; //撤销归档.
+        }
 
         ///#region 整理参数
         DBRoles rols = new DBRoles();
@@ -1168,7 +1187,6 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         //执行保存.
         try {
             rpt.setOID(this.getWorkID());
-            //rpt.SetValByKey("BillState", BillState.Editing.getValue());
             rpt.Update();
             String str = bp.ccbill.Dev2Interface.SaveBillWork( this.getWorkID());
             return str;
@@ -1249,7 +1267,9 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
     public final String MyBillBtnsEnable_Delete() throws Exception {
         DBRoles rls = new DBRoles();
         rls.Retrieve("FrmID", this.getFrmID(), "DBRole", "RecDelete", "IsEnable", 1);
-        GenerBill gb = new GenerBill(this.getWorkID());
+        GenerBill gb = new GenerBill();
+        gb.setWorkID(this.getWorkID());
+        gb.RetrieveFromDBSources();
         //首先检查默认的,自己紧急删除自己的.
         if (rls.size() == 0 && gb.getStarter().equals(WebUser.getNo()) == true)
         {
@@ -1423,7 +1443,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         String at = this.GetRequestVal("ActionType");
         if (DataType.IsNullOrEmpty(at) == true)
             at = "Info";
-        bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(), this.getPKVal().toString(), "Info", this.getMsg());
+        bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(), "",this.getPKVal().toString(), "Info", this.getMsg());
         return "写入成功.";
     }
     public String MyBill_Send() throws Exception {
@@ -1494,7 +1514,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                 return "err@当前简易审核按照API设置的，但是没有获取到，预置的审核人员。";
             //设置处理人.
             String str = Dev2Interface.Bill_CheckerGoToOrder(this.getFrmID(), this.getWorkID(), emps);
-            bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(), String.valueOf(this.getWorkID()), "Info", this.getMsg() + " 启动信息:" + str);
+            bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(),frm.getName(), String.valueOf(this.getWorkID()), "Info", this.getMsg() + " 启动信息:" + str);
             //执行事件.
             MapData md = new MapData(gb.getFrmID());
             GEEntityOID ge = new GEEntityOID(gb.getFrmID(), this.getWorkID());
@@ -1519,7 +1539,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
 
             //设置处理人.
             String str = Dev2Interface.Bill_CheckerGoToOrder(this.getFrmID(), this.getWorkID(), empNos);
-            bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(), String.valueOf(this.getWorkID()), "Info", this.getMsg() + " 启动信息:" + str);
+            bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(),frm.getName(), String.valueOf(this.getWorkID()), "Info", this.getMsg() + " 启动信息:" + str);
             //执行事件.
             MapData md = new MapData(this.getFrmID());
             GEEntityOID ge = new GEEntityOID(this.getFrmID(), this.getWorkID());
@@ -1541,7 +1561,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             //    return "err@当前简易审核按照API设置的，但是没有获取到，预置的审核人员。";
             //设置处理人.
             String str = Dev2Interface.Bill_CheckerGoToOrder(this.getFrmID(), this.getWorkID(), emps);
-            bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(), String.valueOf(this.getWorkID()), "Info", this.getMsg() + " 启动信息:" + str);
+            bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(),frm.getName(), String.valueOf(this.getWorkID()), "Info", this.getMsg() + " 启动信息:" + str);
             //执行事件.
             MapData md = new MapData(this.getFrmID());
             GEEntityOID ge = new GEEntityOID(this.getFrmID(), this.getWorkID());
@@ -1673,10 +1693,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
     }
 
     public String MyEntityNoName_Delete() throws Exception {
-        GEEntityNoName rpt = new GEEntityNoName(this.getFrmID(), this.getNo());
-        rpt.SetValByKey("EntityState", -1); //设置删除状态.
-        rpt.Update();
-        return "设置成功.";
+        return bp.ccbill.Dev2Interface.MyEntityNoName_Delete(this.getFrmID(), this.getNo());
     }
     public String MyEntityTree_Deletes() throws Exception {
         return bp.ccbill.Dev2Interface.MyDict_DeleteDicts(this.getFrmID(), this.GetRequestVal("Nos"));
@@ -1921,11 +1938,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
 
     //删除实体
     public final String MyDict_Delete() throws Exception {
-        //return bp.ccbill.Dev2Interface.MyDict_Delete(this.getFrmID(), this.getWorkID());
-        GEEntityOID rpt = new GEEntityOID(this.getFrmID(), this.getWorkID());
-        rpt.setOID(this.getWorkID());
-        rpt.Delete();
-        return "删除成功.";
+        return bp.ccbill.Dev2Interface.MyDict_Delete(this.getFrmID(), this.getWorkID());
     }
 
     /**
@@ -1973,7 +1986,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                     //替换新的RefPK
                     gedtl.setRefPK(String.valueOf(newWorkID));
                     //执行插入，开始复制从表数据
-                    gedtl.SaveAsNew();
+                    gedtl.InsertAsOID(DBAccess.GenerOID(mdtl.getPTable()));
                 }
             }
         }
@@ -5520,7 +5533,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
     }
     public final String MyBill_UpdateDtlInfo() throws Exception {
         String dtlNo = this.GetRequestVal("DtlNo");
-        GEDtl dtl = new GEDtl(dtlNo, (int) this.getOID());
+        GEDtl dtl = new GEDtl(dtlNo, this.getOID());
         dtl.RetrieveFromDBSources();
         String keyOfEn = this.GetRequestVal("KeyOfEn");
         String name = this.GetRequestVal("Name");

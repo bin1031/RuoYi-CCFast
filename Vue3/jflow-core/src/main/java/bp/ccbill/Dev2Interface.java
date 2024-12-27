@@ -35,32 +35,30 @@ public class Dev2Interface
 	 @param msg
 	 @return
 	*/
-
-	public static void WriteTrack(String frmID, String frmWorkID, String at, String msg, String paras, String flowNo, String flowName, int nodeID, long workIDOfFlow) throws Exception {
-		WriteTrack(frmID, frmWorkID, at, msg, paras, flowNo, flowName, nodeID, workIDOfFlow, "");
+	public static void WriteTrack(String frmID,String frmName, String frmWorkID, String at, String msg) throws Exception {
+		WriteTrack(frmID,frmName, frmWorkID, at, msg, null, null, null, 0, 0, null);
 	}
 
-	public static void WriteTrack(String frmID, String frmWorkID, String at, String msg, String paras, String flowNo, String flowName, int nodeID) throws Exception {
-		WriteTrack(frmID, frmWorkID, at, msg, paras, flowNo, flowName, nodeID, 0, "");
+	public static void WriteTrack(String frmID,String frmName, String frmWorkID, String at, String msg, String paras) throws Exception {
+		WriteTrack(frmID,frmName, frmWorkID, at, msg, paras, null, null, 0, 0, null);
+	}
+	public static void WriteTrack(String frmID,String frmName, String frmWorkID, String at, String msg, String paras, String flowNo) throws Exception {
+		WriteTrack(frmID,frmName, frmWorkID, at, msg, paras, flowNo, null, 0, 0, null);
+	}
+	public static void WriteTrack(String frmID,String frmName, String frmWorkID, String at, String msg, String paras, String flowNo, String flowName) throws Exception {
+		WriteTrack(frmID,frmName, frmWorkID, at, msg, paras, flowNo, flowName, 0, 0, null);
 	}
 
-	public static void WriteTrack(String frmID, String frmWorkID, String at, String msg, String paras, String flowNo, String flowName) throws Exception {
-		WriteTrack(frmID, frmWorkID, at, msg, paras, flowNo, flowName, 0, 0, "");
+	public static void WriteTrack(String frmID, String frmName,String frmWorkID, String at, String msg, String paras, String flowNo, String flowName, int nodeID) throws Exception {
+		WriteTrack(frmID,frmName, frmWorkID, at, msg, paras, flowNo, flowName, nodeID, 0, null);
 	}
 
-	public static void WriteTrack(String frmID, String frmWorkID, String at, String msg, String paras, String flowNo) throws Exception {
-		WriteTrack(frmID, frmWorkID, at, msg, paras, flowNo, null, 0, 0, "");
+
+	public static void WriteTrack(String frmID,String frmName, String frmWorkID, String at, String msg, String paras, String flowNo, String flowName, int nodeID, long workIDOfFlow) throws Exception {
+		WriteTrack(frmID, frmName, frmWorkID, at, msg, paras, flowNo, flowName, nodeID, workIDOfFlow, null);
 	}
 
-	public static void WriteTrack(String frmID, String frmWorkID, String at, String msg, String paras) throws Exception {
-		WriteTrack(frmID, frmWorkID, at, msg, paras, null, null, 0, 0, "");
-	}
-
-	public static void WriteTrack(String frmID, String frmWorkID, String at, String msg) throws Exception {
-		WriteTrack(frmID, frmWorkID, at, msg, null, null, null, 0, 0, "");
-	}
-
-	public static void WriteTrack(String frmID, String frmWorkID, String at, String msg, String paras, String funcNo, String funcName, int nodeID, long workIDOfFlow, String frmName) throws Exception {
+	public static void WriteTrack(String frmID, String frmName, String frmWorkID, String at, String msg, String paras, String funcNo, String funcName, int nodeID, long workIDOfFlow,Entity rpt) throws Exception {
 		bp.ccbill.Track tk = new bp.ccbill.Track();
 		tk.setWorkID(frmWorkID);
 		tk.setFrmID(frmID);
@@ -131,6 +129,10 @@ public class Dev2Interface
 		//tk.FlowName = flowName;
 		//tk.setFID(fid;
 		tk.Insert();
+		if(rpt!=null){
+			//存储数据
+			DBAccess.SaveBigTextToDB(rpt.ToJson(),"Frm_Track","MyPK",tk.getMyPK(),"FrmDB");
+		}
 	}
 
 
@@ -285,7 +287,7 @@ public class Dev2Interface
 		rpt.setOID(gb.getWorkID());
 		rpt.InsertAsOID(gb.getWorkID());
 
-		bp.ccbill.Dev2Interface.WriteTrack(frmID, String.valueOf(rpt.getOID()), FrmActionType.Create, "创建记录");
+		bp.ccbill.Dev2Interface.WriteTrack(frmID,fb.getName(), String.valueOf(rpt.getOID()), FrmActionType.Create, "创建记录");
 
 		return gb.getWorkID();
 	}
@@ -341,7 +343,7 @@ public class Dev2Interface
 		rpt.Insert();
 
 		//  rpt.InsertAsNo(rpt.OID);
-		Dev2Interface.WriteTrack(frmID, rpt.getNo(), FrmActionType.Create, "创建记录");
+		Dev2Interface.WriteTrack(frmID,fb.getName(), rpt.getNo(), FrmActionType.Create, "创建记录");
 		return rpt.getNo();
 	}
 	public static String Bill_Send(String frmID, long workID ){
@@ -515,7 +517,7 @@ public class Dev2Interface
 				names += "、" +emp.getNo()+","+ emp.getName();
 		}
 		String msg = "启动简易审核:下达给" + names;
-		bp.ccbill.Dev2Interface.WriteTrack(gb.getFrmID(), String.valueOf(workID), "StartFlow", msg);
+		bp.ccbill.Dev2Interface.WriteTrack(gb.getFrmID(),gb.getFrmName(), String.valueOf(workID), "StartFlow", msg);
 		return "启动成功.";
 	}
 	/// <summary>
@@ -627,7 +629,7 @@ public class Dev2Interface
 		gb.Update();  //设置审核状态.
 
 		String msg = "启动简易审核:下达给:" + currNoNames;
-		bp.ccbill.Dev2Interface.WriteTrack(frmID, String.valueOf(workID), "StartFlow", msg);
+		bp.ccbill.Dev2Interface.WriteTrack(frmID,gb.getFrmName(), String.valueOf(workID), "StartFlow", msg);
 		return  msg;
 	}
 	/**
@@ -716,7 +718,7 @@ public class Dev2Interface
 		gb.setFrmName(fb.getName());
 		gb.Insert();
 
-		bp.ccbill.Dev2Interface.WriteTrack(frmID, String.valueOf(rpt.getOID()), FrmActionType.Create, "创建记录");
+		bp.ccbill.Dev2Interface.WriteTrack(frmID,fb.getName(), String.valueOf(rpt.getOID()), FrmActionType.Create, "创建记录");
 
 		return rpt.getOID();
 	}
@@ -762,7 +764,7 @@ public class Dev2Interface
 		rpt.SetValByKey("RDT", DataType.getCurrentDate());
 		rpt.Update();
 
-		bp.ccbill.Dev2Interface.WriteTrack(frmID, String.valueOf(workid), FrmActionType.Save, "执行保存");
+		bp.ccbill.Dev2Interface.WriteTrack(frmID,"", String.valueOf(workid), FrmActionType.Save, "执行保存");
 
 	}
 
@@ -823,7 +825,7 @@ public class Dev2Interface
 		rpt.SetValByKey("BillState", gb.getBillState().getValue());
 		rpt.Update();
 
-		bp.ccbill.Dev2Interface.WriteTrack(gb.getFrmID(), String.valueOf(rpt.getOID()), FrmActionType.Save, "保存");
+		bp.ccbill.Dev2Interface.WriteTrack(gb.getFrmID(),fb.getName(), String.valueOf(rpt.getOID()), FrmActionType.Save, "保存","", "", "", 0, 0,rpt);
 
 		return "保存成功...";
 	}
@@ -909,7 +911,7 @@ public class Dev2Interface
 		wk.Update();
 
 		//写入审核意见.
-		bp.ccbill.Dev2Interface.WriteTrack(frmID, String.valueOf(workID), "Check", msg);
+		bp.ccbill.Dev2Interface.WriteTrack(frmID,gb.getFrmName(), String.valueOf(workID), "Check", msg);
 		GenerWorkers lists = new GenerWorkers();
 		lists.Retrieve("WorkID", workID, "Idx", gb.getCurrIdx() + 1, "PassSta", PassSta.UnPass.getValue());
 		if (lists.size() != 0)
@@ -973,7 +975,7 @@ public class Dev2Interface
 		//执行单据审核结束.
 		String frmEvent = ExecEvent.DoFrm(md, EventListFrm.CheckOver, en);
 
-		bp.ccbill.Dev2Interface.WriteTrack(frmID, String.valueOf(workID), EventListFrm.CheckOver, "审核完毕.");
+		bp.ccbill.Dev2Interface.WriteTrack(frmID,md.getName(), String.valueOf(workID), EventListFrm.CheckOver, "审核完毕.");
 		if (DataType.IsNullOrEmpty(frmEvent) == true)
 			return "该单据已经归档,审核完毕,通知给发起人:[" + gb.getStarter() + "," + gb.getStarterName() + "]";
 		else
@@ -1020,7 +1022,7 @@ public class Dev2Interface
 		GEEntityOID ge = new GEEntityOID(gb.getFrmID(), gb.getWorkID());
 		ge.SetValByKey("BillState", BillState.Checking.getValue());
 		ge.Update();
-		Dev2Interface.WriteTrack(gb.getFrmID(), String.valueOf(workID), "SetChecking", "提交审核");
+		Dev2Interface.WriteTrack(gb.getFrmID(),gb.getFrmName(), String.valueOf(workID), "SetChecking", "提交审核");
 	}
 	/**
 	 设置单据流程完成
@@ -1035,7 +1037,7 @@ public class Dev2Interface
 		GEEntityOID ge = new GEEntityOID(gb.getFrmID(), gb.getWorkID());
 		ge.SetValByKey("BillState", BillState.FrmOver.getValue());
 		ge.Update();
-		Dev2Interface.WriteTrack(gb.getFrmID(), String.valueOf(workID), "SetFrmOver", "设置归档");
+		Dev2Interface.WriteTrack(gb.getFrmID(),gb.getFrmName(), String.valueOf(workID), "SetFrmOver", "设置归档");
 	}
 	public static void MyBill_SetEditing(long workID) throws Exception {
 		GenerBill gb = new GenerBill(workID);
@@ -1045,7 +1047,7 @@ public class Dev2Interface
 		GEEntityOID ge = new GEEntityOID(gb.getFrmID(), gb.getWorkID());
 		ge.SetValByKey("BillState", BillState.Editing.getValue());
 		ge.Update();
-		Dev2Interface.WriteTrack(gb.getFrmID(), String.valueOf(workID), "SetEditing", "设置编辑");
+		Dev2Interface.WriteTrack(gb.getFrmID(),gb.getFrmName(), String.valueOf(workID), "SetEditing", "设置编辑");
 	}
 	public static void MyBill_ArchiveUn(long workID) throws Exception {
 		GenerBill gb = new GenerBill(workID);
@@ -1055,7 +1057,7 @@ public class Dev2Interface
 		GEEntityOID ge = new GEEntityOID(gb.getFrmID(), gb.getWorkID());
 		ge.SetValByKey("BillState", BillState.Editing.getValue());
 		ge.Update();
-		Dev2Interface.WriteTrack(gb.getFrmID(), String.valueOf(workID), "ArchiveUn", "撤销归档");
+		Dev2Interface.WriteTrack(gb.getFrmID(),gb.getFrmName(), String.valueOf(workID), "ArchiveUn", "撤销归档");
 	}
 	public static String MyBill_RebackFlow(long workID, String msg) throws Exception {
 		//处理单据审核回滚.
@@ -1140,7 +1142,7 @@ public class Dev2Interface
 			MapData md1 = new MapData(frmID);
 			GEEntity en1 = new GEEntity(frmID, workID);
 			String msg1 = ExecEvent.DoFrm(md1, EventListFrm.UnSend, en1);
-			bp.ccbill.Dev2Interface.WriteTrack(frmID, String.valueOf(workID), FrmActionType.UnSubmit, "发起人撤销提交，重新编辑。");
+			bp.ccbill.Dev2Interface.WriteTrack(frmID, md1.getName(),String.valueOf(workID), FrmActionType.UnSubmit, "发起人撤销提交，重新编辑。");
 			if (DataType.IsNullOrEmpty(msg1) == true)
 				return "撤销成功，您是发起人可以继续编辑，然后提交。" + msg1;
 			return "撤销成功，您是发起人可以继续编辑，然后提交。其他:" + msg1;
@@ -1193,7 +1195,7 @@ public class Dev2Interface
 		GEEntity en = new GEEntity(frmID, workID);
 		String msg = ExecEvent.DoFrm(md, EventListFrm.UnSend, en);
 
-		bp.ccbill.Dev2Interface.WriteTrack(frmID, String.valueOf(workID), FrmActionType.UnSubmit, "撤销提交");
+		bp.ccbill.Dev2Interface.WriteTrack(frmID, md.getName(),String.valueOf(workID), FrmActionType.UnSubmit, "撤销提交");
 		if (DataType.IsNullOrEmpty(msg) == true)
 			return "撤销成功" + msg;
 		else
@@ -1243,7 +1245,7 @@ public class Dev2Interface
 		rpt.Update();
 
 		//增加到日志.
-		bp.ccbill.Dev2Interface.WriteTrack(frmID, String.valueOf(workID), FrmActionType.UnSubmit, "撤销提交.");
+		bp.ccbill.Dev2Interface.WriteTrack(frmID, gb.getFrmName(),String.valueOf(workID), FrmActionType.UnSubmit, "撤销提交.");
 		return "提交成功...";
 	}
 	/**
@@ -1307,7 +1309,7 @@ public class Dev2Interface
 			rpt.Update();
 			return "err@错误:" + msg;
 		}
-		bp.ccbill.Dev2Interface.WriteTrack(gb.getFrmID(), String.valueOf(workID), FrmActionType.Submit, "执行提交.");
+		bp.ccbill.Dev2Interface.WriteTrack(gb.getFrmID(),gb.getFrmName(), String.valueOf(workID), FrmActionType.Submit, "执行提交.");
 
 		return "提交成功...";
 	}
@@ -1547,25 +1549,63 @@ public class Dev2Interface
 		return msg;
 	}
 
-	/**
-	 删除实体
-
-	 @param frmID
-	 @param workID
-	 @return
-	*/
+	/// <summary>
+	/// 删除实体
+	/// </summary>
+	/// <param name="frmID"></param>
+	/// <param name="workID"></param>
+	/// <returns></returns>
 	public static String MyDict_Delete(String frmID, long workID) throws Exception {
-		FrmBill fb = new FrmBill(frmID);
-		String sql = "@DELETE FROM " + fb.getPTable() + " WHERE OID=" + workID;
-		DBAccess.RunSQLs(sql);
-		// log
-		JSONObject log = new JSONObject();
-		log.put("frmID", frmID);
-		log.put("workID", workID);
-		log.put("sql", sql);
-		bp.sys.base.Glo.WriteUserLog(log.toString(), "低代码实体删除");
-		// end
-		return "删除成功.";
+
+		//整理参数.
+		DBRoles rols = new DBRoles();
+		rols.Retrieve("FrmID", frmID, "DBRole", "RecDelete"); //获得删除规则.
+		String mydepts = "" + WebUser.getDeptNo() + ","; //我的部门.
+		String mystas = ""; //我的角色.
+		DataTable mydeptsDT = DBAccess.RunSQLReturnTable("SELECT FK_Dept,FK_Station FROM Port_DeptEmpStation WHERE FK_Emp='" + WebUser.getUserID() + "'");
+		for (DataRow dr : mydeptsDT.Rows)
+		{
+			mydepts += dr.getValue(0).toString() + ",";
+			mystas += dr.getValue(1).toString() + ",";
+		}
+		FrmDict fd = new FrmDict(frmID);
+		GEEntityOID billEn = new GEEntityOID(frmID, workID);
+		//执行删除.
+		return MyDict_DeleteExt(fd, rols, billEn, mydepts, mystas);
+	}
+	/// <summary>
+	/// 实体删除的逻辑处理
+	/// </summary>
+	/// <param name="fd">实体属性</param>
+	/// <param name="dbRols">删除权限规则集合</param>
+	/// <param name="billEn">实体数据</param>
+	/// <param name="mydepts">部门</param>
+	/// <param name="mystas">岗位</param>
+	/// <returns></returns>
+	private static String MyDict_DeleteExt(FrmDict fd, DBRoles dbRols, GEEntityOID billEn, String mydepts, String mystas) throws Exception {
+		if (dbRols.size() == 0)
+		{
+			billEn.Delete();
+			return "单据:" + billEn.GetValStringByKey("BillNo") + ",标题:" + billEn.GetValStringByKey("Title") + ",删除成功.";
+		}
+		String starter = billEn.GetValStringByKey("Starter"); //发起人.
+		String deptNo = billEn.GetValStringByKey("DeptNo");
+		String orgNo = billEn.GetValStringByKey("OrgNo");
+		String billNo = billEn.GetValStringByKey("BillNo");
+		String title = billEn.GetValStringByKey("Title");
+
+		//是否可以删除?
+		boolean isDelete = CheckRoles(dbRols, "RecDelete", mydepts, mystas, starter, deptNo);
+		if (isDelete == false)
+			return "您没有权限删除单号[" + billNo + "]标题为[" + title + "]的数据.";
+
+		//检查是否是逻辑删除.
+		if (dbRols.GetEntityByKey("MarkID", "DeleteByFlag") == null)
+			DBAccess.RunSQLs("DELETE FROM " + fd.getPTable() + " WHERE OID=" + billEn.getOID());
+		else
+			DBAccess.RunSQLs("UPDATE " + fd.getPTable() + " SET BillState=-1  WHERE OID=" + billEn.getOID());
+
+		return "单号[" + billNo + "]删除成功.";
 	}
 	/// <summary>
 	/// 删除
@@ -1574,32 +1614,93 @@ public class Dev2Interface
 	/// <param name="nos"></param>
 	/// <returns></returns>
 	public static String MyEntityNoName_Deletes(String frmID, String nos) throws Exception {
-		bp.ccbill.template.Collection collection = new bp.ccbill.template.Collection();
-		collection.setNo( frmID + "_Delete");
-		collection.Retrieve();
-		int deleteRole = collection.GetValIntByKey(CollectionAttr.IsEnable);
-		MapData fb = new MapData(frmID);
 
-		String[] strs = nos.split(",");
-
-		for (String no : strs)
+		//1. 整理参数.
+		DBRoles rols = new DBRoles();
+		rols.Retrieve("FrmID", frmID, "DBRole", "RecDelete");
+		String mydepts = "" + WebUser.getDeptNo() + ","; //我的部门.
+		String mystas = ""; //我的角色.
+		DataTable mydeptsDT = DBAccess.RunSQLReturnTable("SELECT FK_Dept,FK_Station FROM Port_DeptEmpStation WHERE FK_Emp='" + WebUser.getUserID() + "'");
+		for (DataRow dr : mydeptsDT.Rows)
 		{
-			if (StringUtil.isNullOrEmpty(no) == true)
+			mydepts += dr.getValue(0).toString() + ",";
+			mystas += dr.getValue(1).toString() + ",";
+		}
+		FrmEntityNoName fe = new FrmEntityNoName(frmID);
+
+		String[] workids = nos.split(",");
+		String msg = "";
+		int idx = 0;
+		for (String workID : workids)
+		{
+			if (DataType.IsNullOrEmpty(workID) == true)
 				continue;
 
-			if (deleteRole == 1)
-			{
-				String sql = "DELETE FROM " + fb.getPTable() + " WHERE No='"+ no + "'";
-				DBAccess.RunSQLs(sql);
-			}
-			if (deleteRole == 2)
-			{
-				DBAccess.RunSQLs("UPDATE  " + fb.getPTable() + " SET EntityState=-1 WHERE No='"+no+"'");
-			}
-		}
-		return "删除成功.";
-	}
+			GEEntityNoName billEn = new GEEntityNoName(frmID, workID);
 
+			//执行删除消息
+			idx++;
+			msg += "第" + idx + "条,删除消息:" + MyEntityNoName_DeleteExt(fe, rols, billEn, mydepts, mystas);
+		}
+		return msg;
+	}
+	/// <summary>
+	/// 删除实体
+	/// </summary>
+	/// <param name="frmID"></param>
+	/// <param name="no"></param>
+	/// <returns></returns>
+	public static String MyEntityNoName_Delete(String frmID, String no) throws Exception {
+		//整理参数.
+		DBRoles rols = new DBRoles();
+		rols.Retrieve("FrmID", frmID, "DBRole", "RecDelete"); //获得删除规则.
+		String mydepts = "" + WebUser.getDeptNo() + ","; //我的部门.
+		String mystas = ""; //我的角色.
+		DataTable mydeptsDT = DBAccess.RunSQLReturnTable("SELECT FK_Dept,FK_Station FROM Port_DeptEmpStation WHERE FK_Emp='" + WebUser.getUserID() + "'");
+		for (DataRow dr : mydeptsDT.Rows)
+		{
+			mydepts += dr.getValue(0).toString() + ",";
+			mystas += dr.getValue(1).toString() + ",";
+		}
+		FrmEntityNoName fe = new FrmEntityNoName(frmID);
+		GEEntityNoName en = new GEEntityNoName(frmID,no);
+		//执行删除.
+		return MyEntityNoName_DeleteExt(fe, rols, en, mydepts, mystas);
+	}
+	/// <summary>
+	/// 实体删除的逻辑处理
+	/// </summary>
+	/// <param name="fd">实体属性</param>
+	/// <param name="dbRols">删除权限规则集合</param>
+	/// <param name="billEn">实体数据</param>
+	/// <param name="mydepts">部门</param>
+	/// <param name="mystas">岗位</param>
+	/// <returns></returns>
+	private static String MyEntityNoName_DeleteExt(FrmEntityNoName fe, DBRoles dbRols, GEEntityNoName billEn, String mydepts, String mystas) throws Exception {
+		if (dbRols.size() == 0)
+		{
+			billEn.Delete();
+			return "单据:" + billEn.GetValStringByKey("BillNo") + ",标题:" + billEn.GetValStringByKey("Title") + ",删除成功.";
+		}
+		String starter = billEn.GetValStringByKey("Starter"); //发起人.
+		String deptNo = billEn.GetValStringByKey("DeptNo");
+		String orgNo = billEn.GetValStringByKey("OrgNo");
+		String billNo = billEn.GetValStringByKey("BillNo");
+		String title = billEn.GetValStringByKey("Title");
+
+		//是否可以删除?
+		boolean isDelete = CheckRoles(dbRols, "RecDelete", mydepts, mystas, starter, deptNo);
+		if (isDelete == false)
+			return "您没有权限删除单号[" + billNo + "]标题为[" + title + "]的数据.";
+
+		//检查是否是逻辑删除.
+		if (dbRols.GetEntityByKey("MarkID", "DeleteByFlag") == null)
+			DBAccess.RunSQLs("DELETE FROM " + fe.getPTable() + " WHERE No='" + billEn.getNo()+"'");
+		else
+			DBAccess.RunSQLs("UPDATE " + fe.getPTable() + " SET BillState=-1  WHERE No='" + billEn.getNo()+"'");
+
+		return "单号[" + billNo + "]删除成功.";
+	}
 	/**
 	 删除实体单据
 
@@ -1608,34 +1709,79 @@ public class Dev2Interface
 	 @return
 	*/
 	public static String MyDict_DeleteDicts(String frmID, String workIds) throws Exception {
-		bp.ccbill.template.Collection collection = new bp.ccbill.template.Collection() ;
-		collection.setNo(frmID+"_Delete");
-		collection.Retrieve();
-		int deleteRole = collection.GetValIntByKey(CollectionAttr.IsEnable);
-		FrmBill fb = new FrmBill(frmID);
-		String sql = "";
-		if(deleteRole == 1){
-			//物理删除
-			sql = "DELETE FROM " + fb.getPTable() + " WHERE OID in (" + workIds + ")";
-			DBAccess.RunSQLs(sql);
-			// log
-			JSONObject log = new JSONObject();
-			log.put("frmID", frmID);
-			log.put("workID", workIds);
-			log.put("sql", sql);
-			bp.sys.base.Glo.WriteUserLog(log.toString(), "低代码实体批量物理删除");
+		//1. 整理参数.
+		DBRoles rols = new DBRoles();
+		rols.Retrieve("FrmID", frmID, "DBRole", "RecDelete");
+		String mydepts = "" + WebUser.getDeptNo() + ","; //我的部门.
+		String mystas = ""; //我的角色.
+		DataTable mydeptsDT = DBAccess.RunSQLReturnTable("SELECT FK_Dept,FK_Station FROM Port_DeptEmpStation WHERE FK_Emp='" + WebUser.getUserID() + "'");
+		for (DataRow dr : mydeptsDT.Rows)
+		{
+			mydepts += dr.getValue(0).toString() + ",";
+			mystas += dr.getValue(1).toString() + ",";
 		}
-		if(deleteRole == 2){
-			sql = "UPDATE " + fb.getPTable() + " SET BillState=-1 WHERE OID in (" + workIds + ")";
-			DBAccess.RunSQLs(sql);
-			JSONObject log = new JSONObject();
-			log.put("frmID", frmID);
-			log.put("workID", workIds);
-			log.put("sql", sql);
-			bp.sys.base.Glo.WriteUserLog(log.toString(), "低代码实体批量逻辑删除");
+		FrmDict fd = new FrmDict(frmID);
+
+		String[] workids = workIds.split(",");
+		String msg = "";
+		int idx = 0;
+		for (String workID : workids)
+		{
+			if (DataType.IsNullOrEmpty(workID) == true)
+				continue;
+
+			GEEntityOID billEn = new GEEntityOID(frmID, Integer.parseInt(workID));
+
+			//执行删除消息
+			idx++;
+			msg += "第" + idx + "条,删除消息:" + MyDict_DeleteExt(fd, rols, billEn, mydepts, mystas);
 		}
-		// end
-		return "删除成功.";
+		return msg;
+	}
+	public static boolean CheckRoles(DBRoles rols, String dbRole, String strDepps, String strStas, String starter,String deptNo) throws Exception {
+		//RecJuggle： 数据篡改除外,默认不显示.
+		if (rols.GetCountByKey("DBRole", dbRole) == 0 && dbRole.equals("RecJuggle") == false)
+			return true;
+
+		int num = 0;
+		for (DBRole rol : rols.ToJavaList())
+		{
+			if (rol.GetValStringByKey("DBRole").equals(dbRole) == false)
+				continue;
+
+			num++;
+			String markID = rol.GetValStringByKey("MarkID");
+			String docs = rol.GetValStringByKey("Docs");
+			if (markID.equals("None") == true)
+				return true;
+			if (markID.equals("DeptLeader") == true)
+			{
+				String deptLeader = DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Dept WHERE No='" + deptNo + "'");
+				if (deptLeader != null && deptLeader.equals(WebUser.getNo()) == true)
+					return true;
+			}
+			if (markID.equals("ByStations") == true && bp.da.DataType.IsHaveIt(docs, strStas) == true)
+				return true;
+			if (markID.equals("ByDepts") == true && bp.da.DataType.IsHaveIt(docs, strDepps) == true)
+				return true;
+			if (markID.equals("ByEmps") == true && bp.da.DataType.IsHaveIt(docs, "," + bp.web.WebUser.getNo() + ",") == true)
+				return true;
+			if (markID.equals("Adminer") == true && bp.web.WebUser.getNo().equals("admin") == true)
+				return true;
+			if (markID.equals("Admin2") == true && bp.web.WebUser.getIsAdmin() == true)
+				return true;
+
+			if (markID.equals("SQL") == true)
+			{
+				String sql = bp.wf.Glo.DealExp(docs, null, "");
+				if (DBAccess.RunSQLReturnValFloat(sql) > 0)
+					return true;
+			}
+			if (starter != null && markID.equals("SelfOnly") == true && starter.equals(WebUser.getNo()))
+				return true;
+		}
+		if (num == 0) return true;
+		return false;
 	}
 	/**
 	 删除树形结构的实体表单
@@ -1681,7 +1827,7 @@ public class Dev2Interface
 					//替换新的RefPK
 					gedtl.setRefPK(String.valueOf(newWorkID));
 					//执行插入，开始复制从表数据
-					gedtl.SaveAsNew();
+					gedtl.InsertAsOID(DBAccess.GenerOID(mdtl.getPTable()));
 				}
 			}
 		}
@@ -1762,7 +1908,8 @@ public class Dev2Interface
 
 					dtlData.Copy(geDtlFromData);
 					dtlData.setRefPK(String.valueOf(rpt.getOID()));
-					dtlData.InsertAsNew();
+					dtlData.setOID(0);
+					dtlData.InsertAsOID(DBAccess.GenerOID(dtl.getPTable()));
 					if (dbs != null && !dbs.isEmpty())
 					{
 						//复制附件信息
@@ -1803,7 +1950,7 @@ public class Dev2Interface
 		}
 
 		///#endregion 复制表单其他数据.
-		bp.ccbill.Dev2Interface.WriteTrack(frmID, String.valueOf(workID), "复制", "执行复制");
+		bp.ccbill.Dev2Interface.WriteTrack(frmID, fb.getName(),String.valueOf(workID), "复制", "执行复制");
 
 		return "复制成功.";
 	}
@@ -1883,36 +2030,19 @@ public class Dev2Interface
 	/**
 	 获得待办列表
 
-	 @param empID
+	 @param empNo
+	 @param frmID
 	 @return
 	*/
-	public static DataTable DB_Todolist(String empID) throws Exception {
-		GenerBills gbs = new GenerBills();
-		try{
-			gbs.RetrieveAll();
-			return gbs.ToDataTableField();
-		}catch(Exception e){
-			gbs.getNewEntity().CheckPhysicsTable();
-			gbs.RetrieveAll();
-
-		}
-		return gbs.ToDataTableField();
-	}
-	/// <summary>
-	/// 近期发起的单据
-	/// </summary>
-	/// <param name="empID"></param>
-	/// <returns></returns>
-	public static DataTable DB_Todolist(String empNo, String frmID) throws Exception {
+	public static DataTable DB_Todolist(String empNo,String frmID) throws Exception {
 		if (empNo == null)
 			empNo = WebUser.getNo();
-
 		String sql = "";
-		sql = "SELECT  A.BillNo,A.WorkID,A.Title,A.FrmID,A.FrmName,A.Starter,A.StarterName,A.RDT,B.EmpNo,B.EmpName,B.DeptNo,B.DeptName,B.Idx,A.BillState,A.AtPara, ";
+		sql = "SELECT A.BillNo, A.WorkID,A.Title,A.FrmID,A.FrmName,A.Starter,A.StarterName,A.RDT,B.EmpNo,B.EmpName,B.DeptNo,B.DeptName,B.Idx,A.BillState,A.AtPara,";
 		sql += " A.RDT,A.Sender,A.SendDT,A.SDTOfNode,B.RDT AS ADT ";
 		sql += " FROM Frm_GenerBill A, FRM_GenerWorker B ";
-		sql += " WHERE a.WorkID=B.WorkID AND (B.PassSta=3 OR B.PassSta=5 OR B.PassSta=0 )  ";
-		sql += " AND B.EmpNo='" + empNo + "'";//5=退回，3=审核中,0=待办审核中.
+		sql += " WHERE a.WorkID=B.WorkID AND (B.PassSta=3 OR B.PassSta=5 OR B.PassSta=0 ) ";
+		sql += " AND B.EmpNo='" + empNo + "'";  //5=退回，3=审核中,0=待办审核中.
 		if (DataType.IsNullOrEmpty(frmID) == false)
 			sql += " AND B.FrmID='" + frmID + "'";
 
@@ -1929,6 +2059,7 @@ public class Dev2Interface
 			gw.CheckPhysicsTable();
 			dt = DBAccess.RunSQLReturnTable(sql);
 		}
+
 		if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase)
 		{
 			dt.Columns.get("WORKID").ColumnName = "WorkID";
@@ -1945,9 +2076,11 @@ public class Dev2Interface
 			dt.Columns.get("FRMNAME").ColumnName = "FrmName";
 			dt.Columns.get("STARTER").ColumnName = "Starter";
 			dt.Columns.get("STARTERNAME").ColumnName = "StarterName";
+
 			dt.Columns.get("RDT").ColumnName = "RDT";
 			dt.Columns.get("EMPNO").ColumnName = "EmpNo";
 			dt.Columns.get("EMPNAME").ColumnName = "EmpName";
+
 			dt.Columns.get("DEPTNO").ColumnName = "DeptNo";
 			dt.Columns.get("DEPTNAME").ColumnName = "DeptName";
 			dt.Columns.get("IDX").ColumnName = "Idx";
@@ -1964,6 +2097,7 @@ public class Dev2Interface
 			dt.Columns.get("frmname").ColumnName = "FrmName";
 			dt.Columns.get("starter").ColumnName = "Starter";
 			dt.Columns.get("startername").ColumnName = "StarterName";
+
 			dt.Columns.get("rdt").ColumnName = "RDT";
 			dt.Columns.get("sender").ColumnName = "Sender";
 			dt.Columns.get("senddt").ColumnName = "SendDT";
@@ -1972,12 +2106,14 @@ public class Dev2Interface
 			dt.Columns.get("rdt").ColumnName = "RDT";
 			dt.Columns.get("empno").ColumnName = "EmpNo";
 			dt.Columns.get("empname").ColumnName = "EmpName";
+
 			dt.Columns.get("deptno").ColumnName = "DeptNo";
 			dt.Columns.get("deptname").ColumnName = "DeptName";
 			dt.Columns.get("idx").ColumnName = "Idx";
 		}
 		return dt;
 	}
+
 	/**
 	 草稿列表
 

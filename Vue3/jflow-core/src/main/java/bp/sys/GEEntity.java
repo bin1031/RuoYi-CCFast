@@ -7,7 +7,7 @@ import com.aspose.slides.exceptions.NotImplementedException;
 
 import java.util.*;
 
-/** 
+/**
  通用OID实体
 */
 public class GEEntity extends Entity
@@ -15,8 +15,8 @@ public class GEEntity extends Entity
 
 	/**
 	 转化为类.
-	 
-	 @return 
+
+	 @return
 	*/
 	@Override
 	public String toString()
@@ -28,19 +28,19 @@ public class GEEntity extends Entity
 	{
 		return this.FrmID;
 	}
-	/** 
+	/**
 	 主键
 	*/
 	public String FrmID = null;
-	/** 
+	/**
 	 通用OID实体
 	*/
 	public GEEntity()
 	{
 	}
-	/** 
+	/**
 	 通用OID实体
-	 
+
 	 @param frmID 节点ID
 	*/
 	public GEEntity(String frmID)
@@ -48,9 +48,9 @@ public class GEEntity extends Entity
 		this.FrmID =frmID;
 		this.set_enMap(null);
 	}
-	/** 
-	 
-	 
+	/**
+
+
 	 @param frmID
 	 @param pk
 	*/
@@ -65,7 +65,7 @@ public class GEEntity extends Entity
 
 
 		///#region 构造映射.
-	/** 
+	/**
 	 重写基类方法
 	*/
 	@Override
@@ -88,7 +88,7 @@ public class GEEntity extends Entity
 
 		return this.get_enMap();
 	}
-	/** 
+	/**
 	 GEEntitys
 	*/
 	@Override
@@ -103,9 +103,9 @@ public class GEEntity extends Entity
 
 		///#endregion
 
-	/** 
+	/**
 	 从另外的一个实体来copy数据.
-	 
+
 	 @param en
 	*/
 	public final void CopyFromFrm(GEEntity en) throws Exception {
@@ -182,9 +182,9 @@ public class GEEntity extends Entity
 			}
 		}
 	}
-	/** 
+	/**
 	 把当前实体的数据copy到指定的主键数据表里.
-	 
+
 	 @param oid 指定的主键
 	*/
 	public final void CopyToOID(long oid) throws Exception {
@@ -209,7 +209,8 @@ public class GEEntity extends Entity
 			for (GEDtl enDtl : ensDtl.ToJavaList())
 			{
 				enDtl.setRefPK(String.valueOf(this.getPKVal()));
-				enDtl.InsertAsNew();
+				enDtl.setOID(0);
+				enDtl.InsertAsOID(DBAccess.GenerOID(enDtl.getEnMap().getPhysicsTable()));
 			}
 		}
 
@@ -266,7 +267,7 @@ public class GEEntity extends Entity
 	{
 		return "OID";
 	}
-	/** 
+	/**
 	 作为一个新的实体保存。
 	*/
 	public final void SaveAsNew() throws Exception {
@@ -294,7 +295,7 @@ public class GEEntity extends Entity
 			throw ex;
 		}
 	}
-	/** 
+	/**
 	 按照指定的OID Insert.
 	*/
 	/*public final void InsertAsOID(int oid) throws Exception {
@@ -333,7 +334,7 @@ public class GEEntity extends Entity
 	}
 	*//**
 	 按照指定的OID 保存
-	 
+
 	 @param oid
 	*//*
 	public final void SaveAsOID(long oid) throws Exception {

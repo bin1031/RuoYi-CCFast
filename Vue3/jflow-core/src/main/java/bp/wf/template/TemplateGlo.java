@@ -6,6 +6,7 @@ import bp.web.*;
 import bp.en.*; import bp.en.Map;
 import bp.difference.*;
 import bp.wf.Glo;
+import bp.wf.template.Printer.FrmPrintTemplate;
 import bp.wf.template.sflow.*;
 import bp.wf.template.frm.*;
 import bp.*;
@@ -899,6 +900,13 @@ public class TemplateGlo
 
 						nd.setFlowNo(fl.getNo());
 						nd.setFlowName(fl.getName());
+						//处理AtPara
+						AtPara ap = nd.getatPara();
+						if (ap.getHisHT().containsKey("ARDeptPara") && !DataType.IsNullOrEmpty(ap.GetValStrByKey("ARDeptPara"))){
+							String ardept = ap.GetValStrByKey("ARDeptPara");
+							ap.SetVal("ARDeptPara", flowID + ardept.substring(iOldFlowLength));
+							nd.SetValByKey("AtPara", ap.GenerAtParaStrs());
+						}
 						try
 						{
 
@@ -1470,6 +1478,9 @@ public class TemplateGlo
 					}
 					break;
 				case "WF_CCRole": //FAppSets.xml。
+					//清空旧数据
+					String sqlDelete = "DELETE FROM WF_CCRole WHERE NodeID IN (SELECT NodeID FROM WF_Node WHERE FK_Flow='" + flowID + "')";
+					DBAccess.RunSQL(sqlDelete);
 					for (DataRow dr : dt.Rows)
 					{
 						CCRole ccRole = new CCRole();
@@ -1496,8 +1507,8 @@ public class TemplateGlo
 							}
 							ccRole.SetValByKey(dc.ColumnName, val);
 						}
-						ccRole.SetValByKey(CCRoleAttr.FlowNo,flowID);
-						ccRole.setMyPK(DBAccess.GenerGUID());
+						ccRole.SetValByKey(CCRoleAttr.FlowNo,fl.getNo());
+						ccRole.setMyPK(String.valueOf(ccRole.getNodeID()));
 						ccRole.Insert();
 					}
 					break;
@@ -1742,6 +1753,8 @@ public class TemplateGlo
 		{
 			nd.setHisFormType (NodeFormType.SelfForm);
 			nd.setFormUrl (flow.getFrmUrl());
+			nd.SetValByKey(NodeAttr.FormUrlMobile, flow.GetParaString(NodeAttr.FormUrlMobile));
+			nd.SetPara(NodeAttr.SelfFormEnRoot, flow.GetParaInt(NodeAttr.SelfFormEnRoot));
 			nd.DirectUpdate();
 		}
 		//如果是绑定表单库的表单

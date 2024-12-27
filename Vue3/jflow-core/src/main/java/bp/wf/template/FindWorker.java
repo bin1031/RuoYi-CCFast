@@ -1451,6 +1451,7 @@ public class FindWorker
 				if (depts.contains(kv[0]) == true)
 				{
 					String empTo = kv[1];
+					empTo = empTo.replace("\r","");
 					//BP.Port.Emp emp = new BP.Port.Emp(empTo);
 					DataRow dr = dt.NewRow();
 

@@ -313,10 +313,14 @@ public class SFSearch extends EntityNoName
 			return bp.tools.HttpClientUtil.doPostJson(tsUrl, paramData);
 		}
 		String testParas = this.GetValStringByKey("TestParas") ;
-		testParas = testParas.replace("~","'");
-		if(DataType.IsNullOrEmpty(testParas))
-			return "请配置测试用例";
-		DataTable dt = src.RunSQLReturnTable(testParas);
+
+		AtPara at = new AtPara(testParas);
+
+		String sql = this.getSelectStatement();
+		sql = bp.difference.Glo.DealExp(sql, at.getHisHT());
+
+		DataTable dt = src.RunSQLReturnTable(sql);
+
 		return bp.tools.Json.ToJson(dt);
 	}
 	/**

@@ -96,9 +96,9 @@ public class WeiXinEntity
 		Hashtable ht = new Hashtable();
 
 		//生成签名的时间戳
-		String timestamp = DataType.getCurrentDateByFormart("yyyyMMDDHHddss");
-		//生成签名的随机串
-		String nonceStr = DBAccess.GenerGUID(0, null, null);
+		long timestamp = System.currentTimeMillis();
+		//生成16位随机字符串
+		String nonceStr = bp.wf.difference.Glo.generateRandomString(16);
 		//企业号jsapi_ticket
 		String jsapi_ticket = "";
 		String url1 = htmlPage;
@@ -134,13 +134,13 @@ public class WeiXinEntity
 		userLog.setDocs(str1);
 		userLog.setRDT(DataType.getCurrentDateTimess());
 		userLog.Insert();
-		String Signature = Sha1Signature(str1);
-		ht.put("signature", Signature);
+		String signature = bp.wf.difference.Glo.generateSignature(nonceStr, jsapi_ticket, timestamp, url1); // 新的签名算法
+		ht.put("signature", signature);
 
 		userLog.setMyPK(DBAccess.GenerGUID(0, null, null));
 
 		userLog.setLogFlag("生成签名");
-		userLog.setDocs(Signature);
+		userLog.setDocs(signature);
 		userLog.setRDT(DataType.getCurrentDateTimess());
 		userLog.Insert();
 
@@ -175,15 +175,4 @@ public class WeiXinEntity
 	}
 
 		///#endregion
-
-	/**
-	 算法加密
-
-	 @param str
-	 @return
-	*/
-	public static String Sha1Signature(String str)
-	{
-		return bp.wf.difference.Glo.Sha1Signature(str);
-	}
 }

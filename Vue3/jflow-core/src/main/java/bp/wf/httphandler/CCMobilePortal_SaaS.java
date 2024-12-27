@@ -376,14 +376,13 @@ public class CCMobilePortal_SaaS extends bp.difference.handler.DirectoryPageBase
 
 	public final String JS_SDK_Signature()
 	{
-		String htmlPage = this.GetRequestVal("htmlPage");
+		String url1 = this.GetRequestVal("htmlPage");
 		Hashtable ht = new Hashtable();
 
 		//生成签名的时间戳
-		String timestamp = DataType.getCurrentDateByFormart("yyyyMMDDHHmmss");
-		//生成签名的随机串
-		String nonceStr = DBAccess.GenerGUID(0, null, null);
-		String url1 = htmlPage;
+		long timestamp = System.currentTimeMillis();
+		//生成16位随机字符串
+		String nonceStr = bp.wf.difference.Glo.generateRandomString(16);
 		//获取 AccessToken CorpID
 		String url = "https://api.weixin.qq.com/cgi-bin/token?grant_type=client_credential&appid=wx5c371647cecd1db2&secret=d9db5f92622436dde57bf254b1664ac3";
 	   String res = DataType.ReadURLContext(url, 9999); // new HttpWebResponseUtility().HttpResponseGet(url);
@@ -421,9 +420,9 @@ public class CCMobilePortal_SaaS extends bp.difference.handler.DirectoryPageBase
 		ht.put("AppID", "wx5c371647cecd1db2");
 
 		//生成签名算法
-		String str1 = "jsapi_ticket=" + ticket + "&noncestr=" + nonceStr + "&timestamp=" + timestamp + "&url=" + url1 + "";
+		String str1 = "jsapi_ticket=" + ticket + "&noncestr=" + nonceStr + "&timestamp=" + timestamp + "&url=" + url1;
 
-		ht.put("signature", bp.wf.difference.Glo.Sha1Signature(str1));
+		ht.put("signature", bp.wf.difference.Glo.generateSignature(nonceStr, ticket, timestamp, url1));
 		ht.put("str", str1);
 
 		return bp.tools.Json.ToJson(ht);

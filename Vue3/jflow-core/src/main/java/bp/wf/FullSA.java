@@ -38,13 +38,15 @@ public class FullSA
 
 		//上一个节点的发送时间点或者 到期的时间点，就是当前节点的接受任务的时间。
 		sa.setPlanADT(this.LastTimeDot);
+		if(DataType.IsNullOrEmpty(this.LastTimeDot) == false && this.LastTimeDot.equals("无")==false){
+			//计算当前节点的应该完成日期。
+			Date dtOfShould = Glo.AddDayHoursSpan( this.LastTimeDot, nd.getTimeLimit(), nd.getTimeLimitHH(), nd.getTimeLimitMM(), nd.getTWay());
+			sa.setPlanSDT(DataType.dateToStr(dtOfShould,DataType.getSysDatetimeFormatCN()));
 
-		//计算当前节点的应该完成日期。
-		Date dtOfShould = Glo.AddDayHoursSpan( this.LastTimeDot, nd.getTimeLimit(), nd.getTimeLimitHH(), nd.getTimeLimitMM(), nd.getTWay());
-		sa.setPlanSDT(DataType.dateToStr(dtOfShould,DataType.getSysDatetimeFormatCN()));
+			//给最后的时间点复制.
+			this.LastTimeDot = sa.getPlanSDT();
+		}
 
-		//给最后的时间点复制.
-		this.LastTimeDot = sa.getPlanSDT();
 	}
 	/**
 	 当前节点应该完成的日期.

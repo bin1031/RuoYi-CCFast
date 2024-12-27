@@ -558,90 +558,93 @@ public class RTFEngine
 				}
 
 				String val = en.GetValStringByKey(strs[0].trim());
-				if (strs[1].trim().equals("Text")) {
-					if (val.equals("0")) {
-						return "否";
-					} else {
-						return "是";
-					}
-				} else if (strs[1].trim().equals("Year")) {
-					return val.substring(0, 4);
-				} else if (strs[1].trim().equals("Month")) {
-					return val.substring(5, 7);
-				} else if (strs[1].trim().equals("Day")) {
-					return val.substring(8, 10);
-				} else if (strs[1].trim().equals("NYR")) {
-					SimpleDateFormat format = new SimpleDateFormat("yyyy年MM月dd日");
-					return format.format(DataType.ParseSysDate2DateTime(val));
-				} else if (strs[1].trim().equals("RMB")) {
-					return new DecimalFormat("##0.00").format(Float.parseFloat(val));
-				} else if (strs[1].trim().equals("RMBDX")) {
-					return DataType.ParseFloatToCache(Float.parseFloat(val));
-				} else if (strs[1].trim().equals("ImgAth")) {
-					String path1 = SystemConfig.getPathOfDataUser() + "\\ImgAth\\Data\\" + strs[0].trim() + "_"
-							+ this.HisGEEntity.getPKVal() + ".png";
+                switch (strs[1].trim()) {
+                    case "Text":
+                        if (val.equals("0")) {
+                            return "否";
+                        } else {
+                            return "是";
+                        }
+                    case "Year":
+                        return val.substring(0, 4);
+                    case "Month":
+                        return val.substring(5, 7);
+                    case "Day":
+                        return val.substring(8, 10);
+                    case "NYR":
+                        SimpleDateFormat format = new SimpleDateFormat("yyyy年MM月dd日");
+                        return format.format(DataType.ParseSysDate2DateTime(val));
+                    case "RMB":
+                        return new DecimalFormat("##0.00").format(Float.parseFloat(val));
+                    case "RMBDX":
+                        return DataType.ParseFloatToCache(Float.parseFloat(val));
+                    case "ImgAth": {
+                        String path1 = SystemConfig.getPathOfDataUser() + "\\ImgAth\\Data\\" + strs[0].trim() + "_"
+                                + this.HisGEEntity.getPKVal() + ".png";
 
-					// 定义rtf中图片字符串.
-					StringBuilder mypict = new StringBuilder();
-					// 获取要插入的图片
-					// System.Drawing.Image imgAth =
-					// System.Drawing.Image.FromFile(path1);
-					BufferedImage image = null;
-					try {
-						image = ImageIO.read(new File(path1));
-					} catch (IOException e) {
-						e.printStackTrace();
-					}
+                        // 定义rtf中图片字符串.
+                        StringBuilder mypict = new StringBuilder();
+                        // 获取要插入的图片
+                        // System.Drawing.Image imgAth =
+                        // System.Drawing.Image.FromFile(path1);
+                        BufferedImage image = null;
+                        try {
+                            image = ImageIO.read(new File(path1));
+                        } catch (IOException e) {
+                            e.printStackTrace();
+                        }
 
-					// 将要插入的图片转换为16进制字符串
-					// String imgHexStringImgAth = GetImgHexString(imgAth,
-					// System.Drawing.Imaging.ImageFormat.Jpeg);
-					String imgHexStringImgAth = ImageTo16String(path1);
-					// 生成rtf中图片字符串
-					mypict.append("\n");
-					mypict.append("{\\pict");
-					mypict.append("\\jpegblip");
-					mypict.append("\\picscalex100");
-					mypict.append("\\picscaley100");
-					mypict.append("\\picwgoal" + image.getWidth() * 15);
-					mypict.append("\\pichgoal" + image.getHeight() * 15);
-					mypict.append(imgHexStringImgAth + "}");
-					mypict.append("\n");
-					return mypict.toString();
-				} else if (strs[1].trim().equals("Siganture")) {
-					String path = SystemConfig.getPathOfDataUser() + "/Siganture/" + val + ".jpg";
-					// 定义rtf中图片字符串.
-					StringBuilder pict = new StringBuilder();
-					// 获取要插入的图片
-					// System.Drawing.Image imgAth =
-					// System.Drawing.Image.FromFile(path1);
-					BufferedImage image = null;
-					try {
-						image = ImageIO.read(new File(path));
-					} catch (IOException e) {
-						e.printStackTrace();
-					}
+                        // 将要插入的图片转换为16进制字符串
+                        // String imgHexStringImgAth = GetImgHexString(imgAth,
+                        // System.Drawing.Imaging.ImageFormat.Jpeg);
+                        String imgHexStringImgAth = ImageTo16String(path1);
+                        // 生成rtf中图片字符串
+                        mypict.append("\n");
+                        mypict.append("{\\pict");
+                        mypict.append("\\jpegblip");
+                        mypict.append("\\picscalex100");
+                        mypict.append("\\picscaley100");
+                        mypict.append("\\picwgoal" + image.getWidth() * 15);
+                        mypict.append("\\pichgoal" + image.getHeight() * 15);
+                        mypict.append(imgHexStringImgAth + "}");
+                        mypict.append("\n");
+                        return mypict.toString();
+                    }
+                    case "Siganture": {
+                        String path = SystemConfig.getPathOfDataUser() + "/Siganture/" + val + ".jpg";
+                        // 定义rtf中图片字符串.
+                        StringBuilder pict = new StringBuilder();
+                        // 获取要插入的图片
+                        // System.Drawing.Image imgAth =
+                        // System.Drawing.Image.FromFile(path1);
+                        BufferedImage image = null;
+                        try {
+                            image = ImageIO.read(new File(path));
+                        } catch (IOException e) {
+                            e.printStackTrace();
+                        }
 
-					// 将要插入的图片转换为16进制字符串
-					// String imgHexString = GetImgHexString(imgAth,
-					// System.Drawing.Imaging.ImageFormat.Jpeg);
-					String imgHexString = ImageTo16String(path);
-					// 生成rtf中图片字符串
-					pict.append("\n");
-					pict.append("{\\pict");
-					pict.append("\\jpegblip");
-					pict.append("\\picscalex100");
-					pict.append("\\picscaley100");
-					pict.append("\\picwgoal" + image.getWidth() * 15);
-					pict.append("\\pichgoal" + image.getHeight() * 15);
-					pict.append(imgHexString + "}");
-					pict.append("\n");
-					return pict.toString();
-					// 替换rtf模板文件中的签名图片标识为图片字符串
-					// str = str.replace(imgMark, pict.ToString());
-				} else {
-					throw new RuntimeException("参数设置错误，特殊方式取值错误：" + key);
-				}
+                        // 将要插入的图片转换为16进制字符串
+                        // String imgHexString = GetImgHexString(imgAth,
+                        // System.Drawing.Imaging.ImageFormat.Jpeg);
+                        String imgHexString = ImageTo16String(path);
+                        // 生成rtf中图片字符串
+                        pict.append("\n");
+                        pict.append("{\\pict");
+                        pict.append("\\jpegblip");
+                        pict.append("\\picscalex100");
+                        pict.append("\\picscaley100");
+                        pict.append("\\picwgoal" + image.getWidth() * 15);
+                        pict.append("\\pichgoal" + image.getHeight() * 15);
+                        pict.append(imgHexString + "}");
+                        pict.append("\n");
+                        return pict.toString();
+                        // 替换rtf模板文件中的签名图片标识为图片字符串
+                        // str = str.replace(imgMark, pict.ToString());
+                    }
+                    default:
+                        throw new RuntimeException("参数设置错误，特殊方式取值错误：" + key);
+                }
 			}
 		} // 实体循环。
 		throw new RuntimeException("参数设置错误 GetValueByKey ：" + key);
@@ -859,116 +862,110 @@ public class RTFEngine
 				return this.HisGEEntity.GetValStringByKey(key);
 			}
 
-			if (Objects.equals(strs[1].trim(), "Checkboxs"))
-			{
-				//获取复选框多选的值
-				String content = this.HisGEEntity.GetValStringByKey(strs[0]);
-				//转换成文本
-				Attr attr = this.HisGEEntity.getEnMap().getAttrs().GetAttrByKeyOfEn(strs[0]);
-				if (DataType.IsNullOrEmpty(attr.getUIBindKey()) == true)
-				{
-					return content;
-				}
-				SysEnums enums = new SysEnums(attr.getUIBindKey());
-				String str = "";
-				for (SysEnum en : enums.ToJavaList())
-				{
-					if ((content + ",").contains(en.getIntKey() + ",") == true)
-					{
-						str += en.getLab() + ",";
-					}
-				}
-				if (!Objects.equals(str, ""))
-				{
-					str = str.substring(0, str.length() - 1);
-				}
-				return str;
-			}
-			if (Objects.equals(strs[1].trim(), "Editor"))
-			{
-				//获取富文本的内容
-				String content = this.HisGEEntity.GetValStringByKey(strs[0]);
-				content = content.replace("img+", "img ");
-				String contentHtml = "<html><head></head><body>" + content + "</body></html>";
-				Pattern pattern = Pattern.compile("<[^>]+>");
-				Matcher matcher = pattern.matcher(contentHtml);
-				String StrNohtml = matcher.replaceAll("");
-				pattern = Pattern.compile("&[^;]+;");
-				matcher = pattern.matcher(StrNohtml);
-				StrNohtml = matcher.replaceAll("");
-				return this.GetCode(StrNohtml);
+            switch (strs[1].trim()) {
+                case "Checkboxs": {
+                    //获取复选框多选的值
+                    String content = this.HisGEEntity.GetValStringByKey(strs[0]);
+                    //转换成文本
+                    Attr attr = this.HisGEEntity.getEnMap().getAttrs().GetAttrByKeyOfEn(strs[0]);
+                    if (DataType.IsNullOrEmpty(attr.getUIBindKey()) == true) {
+                        return content;
+                    }
+                    SysEnums enums = new SysEnums(attr.getUIBindKey());
+                    String str = "";
+                    for (SysEnum en : enums.ToJavaList()) {
+                        if ((content + ",").contains(en.getIntKey() + ",") == true) {
+                            str += en.getLab() + ",";
+                        }
+                    }
+                    if (!Objects.equals(str, "")) {
+                        str = str.substring(0, str.length() - 1);
+                    }
+                    return str;
+                }
+                case "Editor": {
+                    //获取富文本的内容
+                    String content = this.HisGEEntity.GetValStringByKey(strs[0]);
+                    content = content.replace("img+", "img ");
+                    String contentHtml = "<html><head></head><body>" + content + "</body></html>";
+                    Pattern pattern = Pattern.compile("<[^>]+>");
+                    Matcher matcher = pattern.matcher(contentHtml);
+                    String StrNohtml = matcher.replaceAll("");
+                    pattern = Pattern.compile("&[^;]+;");
+                    matcher = pattern.matcher(StrNohtml);
+                    StrNohtml = matcher.replaceAll("");
+                    return this.GetCode(StrNohtml);
 
-			}
+                }
+                case "ImgAth": {
+                    String path1 = SystemConfig.getPathOfDataUser() + "\\ImgAth\\Data\\" + strs[0].trim() + "_"
+                            + this.HisGEEntity.getPKVal() + ".png";
 
-			if (strs[1].trim().equals("ImgAth")) {
-				String path1 = SystemConfig.getPathOfDataUser() + "\\ImgAth\\Data\\" + strs[0].trim() + "_"
-						+ this.HisGEEntity.getPKVal() + ".png";
+                    // 定义rtf中图片字符串.
+                    StringBuilder mypict = new StringBuilder();
+                    // 获取要插入的图片
+                    // System.Drawing.Image imgAth =
+                    // System.Drawing.Image.FromFile(path1);
+                    BufferedImage image = null;
+                    try {
+                        image = ImageIO.read(new File(path1));
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
 
-				// 定义rtf中图片字符串.
-				StringBuilder mypict = new StringBuilder();
-				// 获取要插入的图片
-				// System.Drawing.Image imgAth =
-				// System.Drawing.Image.FromFile(path1);
-				BufferedImage image = null;
-				try {
-					image = ImageIO.read(new File(path1));
-				} catch (IOException e) {
-					e.printStackTrace();
-				}
+                    // 将要插入的图片转换为16进制字符串
+                    // String imgHexStringImgAth = GetImgHexString(imgAth,
+                    // System.Drawing.Imaging.ImageFormat.Jpeg);
+                    String imgHexStringImgAth = ImageTo16String(path1);
+                    // 生成rtf中图片字符串
+                    mypict.append("\n");
+                    mypict.append("{\\pict");
+                    mypict.append("\\jpegblip");
+                    mypict.append("\\picscalex100");
+                    mypict.append("\\picscaley100");
+                    mypict.append("\\picwgoal" + image.getWidth() * 15);
+                    mypict.append("\\pichgoal" + image.getHeight() * 15);
+                    mypict.append(imgHexStringImgAth + "}");
+                    mypict.append("\n");
+                    return mypict.toString();
+                }
+                case "BPPaint": {
+                    String path1 = DBAccess.RunSQLReturnString("SELECT  Tag2 FROM Sys_FrmEleDB WHERE REFPKVAL="
+                            + this.HisGEEntity.getPKVal() + " AND EleID='" + strs[0].trim() + "'");
+                    // string path1 = SystemConfig.getPathOfDataUser() +
+                    // "\\BPPaint\\" + this.HisGEEntity.ToString().Trim() + "\\" +
+                    // this.HisGEEntity.PKVal + ".png";
+                    // 定义rtf中图片字符串.
+                    StringBuilder mypict = new StringBuilder();
+                    // 获取要插入的图片
+                    // System.Drawing.Image myBPPaint =
+                    // System.Drawing.Image.FromFile(path1);
+                    BufferedImage image = null;
+                    try {
+                        image = ImageIO.read(new File(path1));
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                    // 将要插入的图片转换为16进制字符串
+                    // String imgHexStringImgAth = GetImgHexString(myBPPaint,
+                    // System.Drawing.Imaging.ImageFormat.Jpeg);
+                    String imgHexStringImgAth = ImageTo16String(path1);
+                    // 生成rtf中图片字符串
+                    mypict.append("\n");
+                    mypict.append("{\\pict");
+                    mypict.append("\\jpegblip");
+                    mypict.append("\\picscalex100");
+                    mypict.append("\\picscaley100");
+                    mypict.append("\\picwgoal" + image.getWidth() * 15);
+                    mypict.append("\\pichgoal" + image.getHeight() * 15);
+                    mypict.append(imgHexStringImgAth + "}");
+                    mypict.append("\n");
+                    return mypict.toString();
+                }
+            }
 
-				// 将要插入的图片转换为16进制字符串
-				// String imgHexStringImgAth = GetImgHexString(imgAth,
-				// System.Drawing.Imaging.ImageFormat.Jpeg);
-				String imgHexStringImgAth = ImageTo16String(path1);
-				// 生成rtf中图片字符串
-				mypict.append("\n");
-				mypict.append("{\\pict");
-				mypict.append("\\jpegblip");
-				mypict.append("\\picscalex100");
-				mypict.append("\\picscaley100");
-				mypict.append("\\picwgoal" + image.getWidth() * 15);
-				mypict.append("\\pichgoal" + image.getHeight() * 15);
-				mypict.append(imgHexStringImgAth + "}");
-				mypict.append("\n");
-				return mypict.toString();
-			}
 
-
-			if (strs[1].trim().equals("BPPaint")) {
-				String path1 = DBAccess.RunSQLReturnString("SELECT  Tag2 FROM Sys_FrmEleDB WHERE REFPKVAL="
-						+ this.HisGEEntity.getPKVal() + " AND EleID='" + strs[0].trim() + "'");
-				// string path1 = SystemConfig.getPathOfDataUser() +
-				// "\\BPPaint\\" + this.HisGEEntity.ToString().Trim() + "\\" +
-				// this.HisGEEntity.PKVal + ".png";
-				// 定义rtf中图片字符串.
-				StringBuilder mypict = new StringBuilder();
-				// 获取要插入的图片
-				// System.Drawing.Image myBPPaint =
-				// System.Drawing.Image.FromFile(path1);
-				BufferedImage image = null;
-				try {
-					image = ImageIO.read(new File(path1));
-				} catch (IOException e) {
-					e.printStackTrace();
-				}
-				// 将要插入的图片转换为16进制字符串
-				// String imgHexStringImgAth = GetImgHexString(myBPPaint,
-				// System.Drawing.Imaging.ImageFormat.Jpeg);
-				String imgHexStringImgAth = ImageTo16String(path1);
-				// 生成rtf中图片字符串
-				mypict.append("\n");
-				mypict.append("{\\pict");
-				mypict.append("\\jpegblip");
-				mypict.append("\\picscalex100");
-				mypict.append("\\picscaley100");
-				mypict.append("\\picwgoal" + image.getWidth() * 15);
-				mypict.append("\\pichgoal" + image.getHeight() * 15);
-				mypict.append(imgHexStringImgAth + "}");
-				mypict.append("\n");
-				return mypict.toString();
-			}
-
-			//根据枚举值返回选中符号
+            //根据枚举值返回选中符号
 			if (strs[1].contains("-EnumYes") == true)
 			{
 				String relVal = this.HisGEEntity.GetValStringByKey(strs[0]);

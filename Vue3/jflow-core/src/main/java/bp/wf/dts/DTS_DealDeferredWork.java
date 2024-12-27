@@ -47,6 +47,21 @@ public class DTS_DealDeferredWork extends Method
 	{
 		return true;
 	}
+
+	private String generateMessage(String name, String nodeName) {
+		return "您好，" + name + "先生/女士，\n\n" +
+				"这是一条来自ccflow系统的自动提醒消息。我们注意到，您负责的工作任务在[" + nodeName + "]节点上未能按时处理，" +
+				"目前已经超出了预定的完成时间。\n\n" +
+				"为了确保项目的顺利进行和团队的整体效率，请您尽快查看并处理该任务。如有特殊情况或需要协助，" +
+				"请及时与团队成员或项目负责人沟通。\n\n" +
+				"感谢您的理解和配合，期待您尽快完成相关工作。\n\n" +
+				"祝您工作顺利！\n\n" +
+				"ccflow系统敬上";
+	}
+
+	private String generateTitle(String name, String nodeName) {
+		return "来自ccflow的自动消息:(" + name + ")工作未按时处理(" + nodeName + ")";
+	}
 	/** 
 	 执行
 	 
@@ -142,7 +157,28 @@ public class DTS_DealDeferredWork extends Method
 					msg += Dev2Interface.Node_Shift(workid, nd.getDoOutTime(), "来自ccflow的自动消息:(" + WebUser.getName() + ")工作未按时处理(" + nd.getName() + "),现在移交给您。");
 					break;
 				case SendMsgToSpecUser: //向指定的人员发消息.
-					Dev2Interface.Port_SendMsg(nd.getDoOutTime(), "来自ccflow的自动消息:(" + WebUser.getName() + ")工作未按时处理(" + nd.getName() + ")", "感谢您选择ccflow.", "SpecEmp" + workid);
+					Dev2Interface.Port_SendMsg(nd.getDoOutTime(), generateTitle(WebUser.getName(), nd.getName()),
+							generateMessage(WebUser.getName(), nd.getName()), "SpecEmp" + workid, SMSMsgType.Etc, fk_flow, fk_node, workid, fid);
+					break;
+				case SendMsgToStartNode:  //向开始节点发送消息
+					GenerWorkFlow generWorkFlow = new GenerWorkFlow(workid);
+					Dev2Interface.Port_SendMsg(generWorkFlow.getStarter(), generateTitle(WebUser.getName(), nd.getName()),
+							generateMessage(WebUser.getName(), nd.getName()), "SpecEmp" + workid, SMSMsgType.Etc, fk_flow, fk_node, workid, fid);
+					break;
+				case SendMsgToCurrentNodeHandler: //向当前节点处理人发消息
+					GenerWorkFlow generWorkFlow3 = new GenerWorkFlow(workid);
+					Dev2Interface.Port_SendMsg(generWorkFlow3.getTodoEmps(), generateTitle(WebUser.getName(), nd.getName()),
+							generateMessage(WebUser.getName(), nd.getName()), "SpecEmp" + workid, SMSMsgType.Etc, fk_flow, fk_node, workid, fid);
+					break;
+				case SendMsgToAll: //向所有人发消息
+					String emps = "";
+					DataTable dtWL = DBAccess.RunSQLReturnTable("SELECT FK_Emp FROM WF_GenerWokerList WHERE WorkID=" + workid);
+					for (DataRow drWL : dtWL.Rows)
+					{
+						emps += drWL.get(0).toString() + ",";
+					}
+					Dev2Interface.Port_SendMsg(emps, generateTitle(WebUser.getName(), nd.getName()),
+						generateMessage(WebUser.getName(), nd.getName()), "SpecEmp" + workid, SMSMsgType.Etc, fk_flow, fk_node, workid, fid);
 					break;
 				case DeleteFlow: //删除流程.
 					msg += Dev2Interface.Flow_DoDeleteFlowByReal(workid, true);

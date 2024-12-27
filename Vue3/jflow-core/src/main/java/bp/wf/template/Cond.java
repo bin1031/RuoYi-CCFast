@@ -1566,6 +1566,7 @@ public class Cond extends EntityMyPK
 
 		//对方向条件有效. *************************************
 		map.AddTBInt(CondAttr.ToNodeID, 0, "ToNodeID（对方向条件有效）", true, true);
+		map.AddTBString(CondAttr.ToNodeName, "", "到节点", true, true, 0, 200, 20, true);
 
 		//条件字段. *************************************
 		//@0=NodeForm表单数据,1=StandAloneFrm独立表单,2=Stas角色数据,3=Depts,4=按sql计算.

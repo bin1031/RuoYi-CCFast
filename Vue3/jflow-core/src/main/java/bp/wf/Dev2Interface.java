@@ -491,7 +491,7 @@ public class Dev2Interface
 							}
 
 							dtlEn.setRefPK(String.valueOf(wk.getOID()));
-							dtlEn.Insert();
+							dtlEn.InsertAsOID(DBAccess.GenerOID(dtl.getPTable()));
 						}
 					}
 				}
@@ -1823,7 +1823,7 @@ public class Dev2Interface
 		return dt;
 	}
 	private static DataTable DB_GenerEmpWorksOfDataTable_AddFrmBill(DataTable dt, String userNo) throws Exception {
-		DataTable dtBill = bp.ccbill.Dev2Interface.DB_Todolist(userNo);
+		DataTable dtBill = bp.ccbill.Dev2Interface.DB_Todolist(userNo,null);
 		for (DataRow dr : dtBill.Rows)
 		{
 			DataRow myDR = dt.NewRow();
@@ -5861,7 +5861,9 @@ c	*/
 						}
 						else
 						{
-							dtlData.InsertAsNew();
+							dtlData.setOID(0);
+							dtlData.InsertAsOID(DBAccess.GenerOID(dtl.getPTable()));
+							//dtlData.InsertAsNew();
 							if (dbs != null && !dbs.isEmpty())
 							{
 								//复制附件信息
@@ -8153,7 +8155,7 @@ c	*/
 		{
 			//插入一条信息，让调整的人员显示待办.
 			gwl.setWorkID(workid);
-			gwl.setEmpNo(item.getNo());
+			gwl.setEmpNo(item.getUserID());
 			gwl.setEmpName(item.getName());
 			gwl.setNodeID(toNodeID);
 			gwl.setPassInt(0);
@@ -8560,7 +8562,7 @@ c	*/
 						}
 
 						daDtl.setRefPK(String.valueOf(wk.getOID()));
-						daDtl.Insert(); //插入数据.
+						daDtl.InsertAsOID(DBAccess.GenerOID(dtl.getPTable()));
 					}
 				}
 			}
@@ -8836,7 +8838,7 @@ c	*/
 							//设置属性.
 							daDtl.SetValByKey(dc.ColumnName, dr.getValue(dc.ColumnName));
 						}
-						daDtl.InsertAsOID(DBAccess.GenerOID("Dtl")); //插入数据.
+						daDtl.InsertAsOID(DBAccess.GenerOID(dtl.getPTable())); //插入数据.
 					}
 				}
 			}
@@ -9172,7 +9174,7 @@ c	*/
 							//设置属性.
 							daDtl.SetValByKey(dc.ColumnName, dr.getValue(dc.ColumnName));
 						}
-						daDtl.InsertAsOID(DBAccess.GenerOID("Dtl")); //插入数据.
+						daDtl.InsertAsOID(DBAccess.GenerOID(dtl.getPTable())); //插入数据.
 					}
 				}
 			}
@@ -11232,17 +11234,17 @@ c	*/
 				//这里取消了保存异常.
 				//throw new Exception("err@工作已经发送到下一个环节,您不能执行保存.");
 			}
-
+			long workIDOfFrm = workID;
 			if (nd.getHisFormType() == NodeFormType.RefOneFrmTree)
 			{
 				FrmNode frmNode = new FrmNode(nd.getNodeID(), nd.getNodeFrmID());
 				switch (frmNode.getWhoIsPK())
 				{
 					case FID:
-						workID = gwf.getFID();
+						workIDOfFrm = gwf.getFID();
 						break;
 					case PWorkID:
-						workID = gwf.getPWorkID();
+						workIDOfFrm = gwf.getPWorkID();
 						break;
 					case P2WorkID:
 						GenerWorkFlow gwfP = null;
@@ -11251,20 +11253,20 @@ c	*/
 						} catch (Exception e) {
 							throw new RuntimeException(e);
 						}
-						workID = gwfP.getPWorkID();
+						workIDOfFrm = gwfP.getPWorkID();
 						break;
 					case P3WorkID:
 						String sql = "SELECT PWorkID FROM WF_GenerWorkFlow WHERE WorkID=(SELECT PWorkID FROM WF_GenerWorkFlow WHERE WorkID=" + gwf.getPWorkID() + ")";
-						workID = DBAccess.RunSQLReturnValInt(sql, 0);
+						workIDOfFrm = DBAccess.RunSQLReturnValInt(sql, 0);
 						break;
 					default:
 						break;
 				}
 			}
 			Work wk = nd.getHisWork();
-			if (workID != 0)
+			if (workIDOfFrm != 0)
 			{
-				wk.setOID(workID);
+				wk.setOID(workIDOfFrm);
 				wk.RetrieveFromDBSources();
 			}
 			try {
@@ -11328,14 +11330,14 @@ c	*/
 
 						//获取dtls
 						GEDtls daDtls = new GEDtls(dtl.getNo());
-						daDtls.Delete(GEDtlAttr.RefPK, workID); // 清除现有的数据.
+						daDtls.Delete(GEDtlAttr.RefPK, workIDOfFrm); // 清除现有的数据.
 
 						// 为从表复制数据.
 						for (DataRow dr : dt.Rows)
 						{
 							bp.en.Entity tempVar = daDtls.getNewEntity();
 							GEDtl daDtl = tempVar instanceof GEDtl ? (GEDtl)tempVar : null;
-							daDtl.setRefPK(String.valueOf(workID));
+							daDtl.setRefPK(String.valueOf(workIDOfFrm));
 							//明细列.
 							for (DataColumn dc : dt.Columns)
 							{
@@ -11349,7 +11351,7 @@ c	*/
 							daDtl.setRDT(DataType.getCurrentDateTime());
 
 							//执行保存.
-							daDtl.InsertAsOID(DBAccess.GenerOID("Dtl")); //插入数据.
+							daDtl.InsertAsOID(DBAccess.GenerOID(dtl.getPTable())); //插入数据.
 						}
 					}
 				}
@@ -11403,7 +11405,7 @@ c	*/
 						if (dt.TableName.equals(ath.getNoOfObj()) == false)
 							continue;
 
-						dbs.Delete(FrmAttachmentDBAttr.RefPKVal, workID); // 清除现有的数据.
+						dbs.Delete(FrmAttachmentDBAttr.RefPKVal, workIDOfFrm); // 清除现有的数据.
 
 						//临时路径
 						String rootTempPath = SystemConfig.getPathOfTemp() + workID;
@@ -11728,7 +11730,7 @@ c	*/
 							daDtl.SetValByKey(dc.ColumnName, dr.getValue(dc.ColumnName));
 						}
 						try {
-							daDtl.InsertAsOID(DBAccess.GenerOID("Dtl")); //插入数据.
+							daDtl.InsertAsOID(DBAccess.GenerOID(dtl.getPTable())); //插入数据.
 						} catch (Exception e) {
 							throw new RuntimeException(e);
 						}
@@ -14178,7 +14180,7 @@ c	*/
 		}
 		dtl.setRefPKInt64(workid);
 		dtl.setOID(0);
-		dtl.Insert();
+		dtl.InsertAsOID(DBAccess.GenerOID(dtl.getEnMap().getPhysicsTable()));
 	}
 
 	/**

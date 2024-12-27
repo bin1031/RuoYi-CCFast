@@ -34,11 +34,11 @@ public class User extends EntityNoName
 		this.SetValByKey(UserAttr.OpenID2, value);
 	}
 
-	public final String getSID()  {
-		return this.GetValStrByKey(UserAttr.SID);
+	public final String getToken()  {
+		return this.GetValStrByKey(UserAttr.Token);
 	}
-	public final void setSID(String value){
-		this.SetValByKey(UserAttr.SID, value);
+	public final void setToken(String value){
+		this.SetValByKey(UserAttr.Token, value);
 	}
 	/** 
 	 拼音
@@ -210,7 +210,7 @@ public class User extends EntityNoName
 		map.AddTBString(UserAttr.Name, null, "姓名", true, false, 0, 500, 130);
 		map.AddTBString(UserAttr.Pass, null, "密码", false, false, 0, 100, 10);
 		map.AddTBString(UserAttr.FK_Dept, null, "部门", false, false, 0, 100, 10);
-		map.AddTBString(UserAttr.SID, null, "Token", false, false, 0, 36, 36);
+		map.AddTBString(UserAttr.Token, null, "Token", false, false, 0, 512, 36);
 		map.AddTBString(UserAttr.Tel, null, "电话", true, false, 0, 20, 130);
 		map.AddTBString(UserAttr.Email, null, "邮箱", true, false, 0, 100, 132, true);
 		map.AddTBString(UserAttr.PinYin, null, "拼音", true, false, 0, 1000, 132, true);
@@ -220,6 +220,7 @@ public class User extends EntityNoName
 		map.AddTBString(UserAttr.unionid, null, "unionid", true, false, 0, 500, 132, true);
 		map.AddTBString(UserAttr.OpenID, null, "小程序的OpenID", true, false, 0, 500, 132, true);
 		map.AddTBString(UserAttr.OpenID2, null, "公众号的OpenID", true, false, 0, 500, 132, true);
+		map.AddTBString(UserAttr.RefreshToken, null, "公众号的RefreshToken(用于过期时刷新微信服务号的access_token)", true, false, 0, 512, 132, true);
 
 		map.AddTBInt(UserAttr.Idx, 0, "序号", true, false);
 

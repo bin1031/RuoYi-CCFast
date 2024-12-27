@@ -71,7 +71,7 @@ public class BuessUnitFrmBill extends BuessUnitBase {
             //ORIGINAL LINE: string? orgName = dt.Rows[0]["OrgName"].ToString();
             String orgName = dt.Rows.get(0).get("OrgName").toString();
 
-            bp.ccbill.Dev2Interface.WriteTrack("YS_Batch", batchNo, "Submit", "组织:" + orgName + "已经提交.");
+            bp.ccbill.Dev2Interface.WriteTrack("YS_Batch","", batchNo, "Submit", "组织:" + orgName + "已经提交.");
             return "表单申报已经完成,提交给上级汇总.";
         }
 
@@ -90,7 +90,7 @@ public class BuessUnitFrmBill extends BuessUnitBase {
 
             //ORIGINAL LINE: string? myPK = dt.Rows[0]["MyPK"].ToString();
             String myPK = dt.Rows.get(0).get("MyPK").toString();
-            bp.ccbill.Dev2Interface.WriteTrack("YS_Task", myPK, this.EventID, "启动审核.");
+            bp.ccbill.Dev2Interface.WriteTrack("YS_Task","", myPK, this.EventID, "启动审核.");
             return "启动审核成功.";
         }
 

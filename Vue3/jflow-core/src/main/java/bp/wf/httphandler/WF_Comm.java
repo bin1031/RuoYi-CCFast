@@ -5273,7 +5273,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 
 		}
 
-		return DataTableConvertJson.DataTable2Json(ds.GetTableByName("MainTable"), Integer.parseInt(ds.GetTableByName("DataCount").Rows.get(0).getValue(0).toString()));
+		return bp.tools.Json.ToJson(ds);
 	}
 
 	/**

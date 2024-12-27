@@ -12,7 +12,7 @@ import bp.wf.template.SysFormTrees;
 import java.util.ArrayList;
 import java.util.Objects;
 
-/** 
+/**
  单据属性
 */
 public class GEEntityNoName extends EntityNoName
@@ -64,7 +64,7 @@ public class GEEntityNoName extends EntityNoName
 		this.set_enMap(null);
 		this.Retrieve();
 	}
-	/** 
+	/**
 	 EnMap
 	*/
 	@Override
@@ -205,7 +205,9 @@ public class GEEntityNoName extends EntityNoName
 			for (GEDtl enDtl : ensDtl.ToJavaList())
 			{
 				enDtl.setRefPK(String.valueOf(this.getNo()));
-				enDtl.InsertAsNew();
+				enDtl.setOID(0);
+				enDtl.InsertAsOID(DBAccess.GenerOID(enDtl.getEnMap().getPhysicsTable()));
+				//enDtl.InsertAsNew();
 			}
 		}
 

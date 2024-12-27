@@ -172,7 +172,7 @@ public class Handler_GGZL {
                     dtl.SetValByKey("WeiGuiT",empt(wffjJsonObject, "weiguiT", false) );
                     dtl.SetValByKey("YiJu", empt(wffjJsonObject, "weifayiju", false));
                     dtl.setOID(0);
-                    dtl.Insert();
+                    dtl.InsertAsOID(DBAccess.GenerOID(dtl.getEnMap().getPhysicsTable()));
                 }
 
                 //附件上传

@@ -1179,11 +1179,18 @@ public class WorkFlow
 
 		Node nd = new Node(gwf.getNodeID());
 		Work work = nd.getHisWork();
-		work.setOID(this.getWorkID());
+		long workIDOfFrm = this.getWorkID();
+		if(nd.getHisFormType()!=NodeFormType.FoolForm && nd.getHisFormType()!=NodeFormType.SDKForm && nd.getHisFormType()!=NodeFormType.SelfForm){
+			FrmNode frmNode = new FrmNode(nd.getNodeID(),nd.getNodeFrmID());
+			if(frmNode.getWhoIsPK() == WhoIsPK.PWorkID)
+				workIDOfFrm = gwf.getPWorkID();
+		}
+		work.setOID(workIDOfFrm);
 		work.setNodeID(nd.getNodeID());
 		work.SetValByKey("FK_Dept", WebUser.getDeptNo());
 		if (work.RetrieveFromDBSources() == 0)
 		{
+
 			Log.DebugWriteError("@WorkID=" + this.getWorkID() + ",FK_Node=" + gwf.getNodeID() + ".不应该出现查询不出来工作."); // 没有找到当前的工作节点的数据，流程出现未知的异常。
 			work.setRec(WebUser.getNo());
 			try
@@ -1198,6 +1205,7 @@ public class WorkFlow
 		work.setFID(gwf.getFID());
 
 		WorkNode wn = new WorkNode(work, nd);
+		wn.setWorkID(this.getWorkID());
 		wn.setHisGenerWorkFlow(gwf);
 		return wn;
 	}
@@ -1486,17 +1494,12 @@ public class WorkFlow
 		}
 		//修改绑定表单中BillState的状态
 		if(wn.getHisNode().getHisFormType() == NodeFormType.RefOneFrmTree){
-			Work wk = wn.getHisNode().getHisWork();
+			Work wk = wn.getHisWork();
 			String table = wk.getEnMap().getPhysicsTable();
 			if(DBAccess.IsExitsTableCol(table,"BillState") == true){
-				DBAccess.RunSQL("UPDATE "+table+" SET BillState=100 WHERE OID="+this.getWorkID());
+				DBAccess.RunSQL("UPDATE "+table+" SET BillState=100 WHERE OID="+wk.getOID());
+				DBAccess.RunSQL("UPDATE Frm_GenerBill SET BillState=100 WHERE WorkID="+wk.getOID());
 			}
-			/*Work wk = wn.getHisNode().getHisWork();
-			wk.setOID(this.getWorkID());
-			if(wk.RetrieveFromDBSources()==1 && wk.getEnMap().getAttrs().contains("BillState") == true){
-				wk.SetValByKey("BillState", 100);
-				wk.DirectUpdate();
-			}*/
 		}
 
 		if (sendSuccess != null)

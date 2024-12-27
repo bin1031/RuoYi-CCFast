@@ -743,7 +743,7 @@ public abstract class DirectoryPageBase {
 		if (str == null || str.equals("") || str.equals("null"))
 			str = this.GetRequestVal("instanceId");
 
-		if (str == null || str.equals("") || str.equals("null"))
+		if (str == null || str.equals("") || str.equals("null") || str.equals("undefined"))
 			return 0;
 
 		return Long.parseLong(str);

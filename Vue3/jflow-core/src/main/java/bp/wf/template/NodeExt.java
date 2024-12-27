@@ -248,6 +248,12 @@ public class NodeExt extends Entity
 		map.AddTBString(NodeAttr.Mark, null, "标识", true, false, 0, 50,10);
 		map.SetHelperAlert(NodeAttr.Mark,"用于访问节点ID,可以支持二次开发使用节点标识,流程内全局唯一.");
 
+		map.AddBoolean(NodeAttr.WaitIframeMsg, false, "是否等待嵌入式表单消息", true, true, true);
+		map.SetHelperUrl(NodeAttr.WaitIframeMsg, "[适用于嵌入式表单]如果集成的页面需要预处理部分逻辑，那么需要开启此项，等待集成的页面处理完成后，才继续执行工具栏按钮");
+
+		map.AddBoolean(NodeAttr.AllowMultipleEditors, false, "是否允许多人编辑", true, true, true);
+		map.SetHelperUrl(NodeAttr.AllowMultipleEditors, "对于需要多人处理的表单，可开启此选项，实现类似腾讯文档共同编辑的效果，需要设置为抢办模式");
+
 		//map.SetHelperAlert(NodeAttr.Step, "它用于节点的排序，正确的设置步骤可以让流程容易读写."); //使用alert的方式显示帮助信息.
 		map.AddTBString(NodeAttr.FK_Flow, null, "流程编号", false, false, 0, 5, 10);
 		map.AddTBString(NodeAttr.FlowName, null, "流程名", false, true, 0, 200, 10);

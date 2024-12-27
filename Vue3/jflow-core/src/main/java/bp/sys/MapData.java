@@ -1781,7 +1781,7 @@ public class MapData extends EntityNoName
 		}
 
 		//#region 如果不是节点表单，流程表单: 给表单找一个目录 - 放入根目录下.
-		if (this.getNo().indexOf("ND") != 0 && DataType.IsNullOrEmpty(this.getFormTreeNo()) == true)
+		if (this.getNo().indexOf("ND") != 0 && this.getNo().indexOf("FlowRpt") != 0 && DataType.IsNullOrEmpty(this.getFormTreeNo()) == true)
 		{
 			String treeNo = "";
 			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
@@ -1808,7 +1808,7 @@ public class MapData extends EntityNoName
 			this.SetValByKey("Icon", "icon-doc");
 
 		//写入日志.
-		if (this.getNo().startsWith("ND") == false)
+		if (this.getNo().startsWith("ND") == false && this.getNo().startsWith("FlowRpt") == false)
 		{
 			Glo.WriteUserLog("新建表单：" + this.getNo() + " - " + this.getName(),null,null);
 		}

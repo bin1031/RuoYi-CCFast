@@ -72,10 +72,11 @@ public class WF_Admin_CCBPMDesigner_FlowDevModel extends bp.difference.handler.D
 		{
 			String orgNo = flow.getOrgNo();
 			bp.cloud.Org org = new bp.cloud.Org();
-			org.setNo(this.GetRequestVal(orgNo));
+			org.setNo(orgNo);
 			if (org.RetrieveFromDBSources() == 0)
 			{
-				return "err@组织不存在，组织编号[" + orgNo + "]";
+				flow.DoDelete(); //组织不存在，需要删除创建的流程
+				return "err@组织不存在，组织编号[" + org.getNo() + "]";
 			}
 			flowSort.setName(org.getName());
 			flowSort.setOrgNo(orgNo);

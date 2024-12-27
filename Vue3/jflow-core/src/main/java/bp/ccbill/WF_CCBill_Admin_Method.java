@@ -7,6 +7,7 @@ import bp.en.*;
 import bp.wf.*;
 import bp.wf.httphandler.*;
 import bp.ccbill.template.*;
+import bp.wf.template.FrmNodes;
 
 /**
  页面功能实体
@@ -101,6 +102,12 @@ public class WF_CCBill_Admin_Method extends bp.difference.handler.DirectoryPageB
 		Flow fl = new Flow(flowNo);
 		fl.setItIsCanStart(false);
 		fl.Update();
+		//如果是宿主流程
+		if(flowModel.equals("FlowHostBill")){
+			//修改WhoIsPK
+			DBAccess.RunSQL("UPDATE WF_FrmNode SET WhoIsPK=2 WHERE FK_Flow='"+flowNo+"'");
+		}
+
 
 		//更新开始节点.
 		Node nd = new Node(Integer.parseInt(flowNo + "01"));
@@ -115,11 +122,6 @@ public class WF_CCBill_Admin_Method extends bp.difference.handler.DirectoryPageB
 
 		nd.Update();
 
-
-		///#endregion 创建一个流程.
-
-
-		///#region 第2步 把表单导入到流程上去.
 		//如果是发起流程的方法，就要表单的字段复制到，流程的表单上去.
 		WF_Admin_FoolFormDesigner_ImpExp handlerFrm = new WF_Admin_FoolFormDesigner_ImpExp();
 		handlerFrm.Imp_CopyFrm("ND" + Integer.parseInt(flowNo + "01"), this.getFrmID());
@@ -172,61 +174,6 @@ public class WF_CCBill_Admin_Method extends bp.difference.handler.DirectoryPageB
 		mapAttrB.setUIVisible(false);
 		mapAttrB.setName("单据编号");
 		mapAttrB.Update();
-
-		//#region 增加单次流程.
-		if (flowModel.equals("FlowSingleRefData") == true || flowModel.equals("FlowSingleCopyData")==true)
-		{
-			mapAttr.setFrmID(this.getFrmID());
-			mapAttr.setKeyOfEn("WFState" + flowNo);
-			mapAttr.setName("状态");
-			mapAttr.setUIBindKey("FlowSingleState"); //未审核,审核中,成功完成,中间完成.
-			mapAttr.setUIContralType(UIContralType.DDL);
-			mapAttr.setUIVisible(false);
-			mapAttr.setLGType(FieldTypeS.Enum);
-			mapAttr.setMyDataType(DataType.AppInt);
-			mapAttr.Insert();
-
-			mapAttr.setFrmID(this.getFrmID());
-			mapAttr.setKeyOfEn("Stater" + flowNo);
-			mapAttr.setName("发起人");
-			mapAttr.setUIContralType( UIContralType.TB);
-			mapAttr.setUIVisible(false);
-			mapAttr.setMyDataType(DataType.AppString);
-			mapAttr.Insert();
-
-			mapAttr.setFrmID(this.getFrmID());
-			mapAttr.setKeyOfEn("StaterName" + flowNo);
-			mapAttr.setName("发起人名称");
-			mapAttr.setUIContralType(UIContralType.TB);
-			mapAttr.setUIVisible(false);
-			mapAttr.setMyDataType(DataType.AppString);
-			mapAttr.Insert();
-
-			mapAttr.setFrmID(this.getFrmID());
-			mapAttr.setKeyOfEn("RDT" + flowNo);
-			mapAttr.setName("发起日期");
-			mapAttr.setUIContralType(UIContralType.TB);
-			mapAttr.setUIVisible(false);
-			mapAttr.setMyDataType(DataType.AppDateTime);
-			mapAttr.Insert();
-
-			mapAttr.setFrmID(this.getFrmID());
-			mapAttr.setKeyOfEn("FlowEndNode" + flowNo);
-			mapAttr.setName("停留节点");
-			mapAttr.setUIContralType(UIContralType.TB);
-			mapAttr.setUIVisible(false);
-			mapAttr.setMyDataType(DataType.AppInt);
-			mapAttr.Insert();
-
-			mapAttr.setFrmID(this.getFrmID());
-			mapAttr.setKeyOfEn("FlowEndNodeName" + flowNo);
-			mapAttr.setName("节点名称");
-			mapAttr.setUIContralType(UIContralType.TB);
-			mapAttr.setUIVisible(false);
-			mapAttr.setMyDataType(DataType.AppString);
-			mapAttr.Insert();
-		}
-		//#endregion 增加单次流程.
 
         //#endregion 把表单导入到流程上去.
 		//创建方法.

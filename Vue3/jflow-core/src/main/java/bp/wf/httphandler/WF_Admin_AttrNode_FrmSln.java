@@ -59,6 +59,13 @@ public class WF_Admin_AttrNode_FrmSln extends bp.difference.handler.DirectoryPag
 			jsNode.Update();
 		}
 
+		Flow flow = new Flow(currNode.getFlowNo());
+		flow.setFrmUrl(currNode.getFormUrl());
+		flow.setFlowDevModel(FlowDevModel.SelfFrm);
+		flow.SetPara(NodeAttr.FormUrlMobile, currNode.GetValStringByKey(NodeAttr.FormUrlMobile));
+		flow.SetPara(NodeAttr.SelfFormEnRoot, currNode.GetParaInt(NodeAttr.SelfFormEnRoot));
+		flow.DirectUpdate();
+
 		return "执行成功.";
 	}
 

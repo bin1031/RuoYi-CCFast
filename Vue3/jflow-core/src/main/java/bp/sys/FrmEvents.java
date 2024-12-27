@@ -7,6 +7,7 @@ import bp.tools.StringHelper;
 import bp.web.*;
 import bp.difference.*;
 import bp.tools.*;
+import bp.wf.GenerWorkFlow;
 import net.sf.json.JSONObject;
 
 import java.util.*;
@@ -130,6 +131,8 @@ public class FrmEvents extends EntitiesMyPK
 		doc = doc.replace("@RDT", DataType.getCurrentDateTime());
 
 		doc = doc.replace("@WorkID", en.GetValStrByKey("OID", "@WorkID"));
+		GenerWorkFlow generWorkFlow=new GenerWorkFlow(Integer.parseInt(en.GetValStrByKey("OID")));
+		doc = doc.replace("@PWorkID", String.valueOf(generWorkFlow.getPWorkID()));
 		doc = doc.replace("@WebUser.OrgNo", WebUser.getOrgNo());
 
 		if (doc.contains("@") == true)

@@ -449,14 +449,14 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 				dt.Rows.add(dr);
 			}
 			//评论
-			//if (btnLab.getFlowBBSRole() != 0)
-			//{
+			if (gwf.getWFState() !=WFState.Delete)
+			{
 				dr = dt.NewRow();
 				dr.setValue("No", "FlowBBS");
 				dr.setValue("Name", btnLab.getFlowBBSLab());
 				dr.setValue("Oper", btnLab.getFlowBBSRole());
 				dt.Rows.add(dr);
-			//}
+			}
 			//启用抄送/分享
 			if(nd.getHisFlow().GetParaBoolen("CCORShareEnable",false)){
 				dr = dt.NewRow();
@@ -895,7 +895,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 			}
 		}
 
-		if (gwf.getFID() == 0 && gwf.getIsOver()==false && toDoEmps.contains(";" + WebUser.getNo() + ",") && isReadonly == false)
+		if (gwf.getFID() == 0 && gwf.getIsOver()==false && gwf.getWFState()!=WFState.Delete && toDoEmps.contains(";" + WebUser.getNo() + ",") && isReadonly == false)
 		{
 			WF_MyFlow handler = new WF_MyFlow();
 			handler.isMyView=true;
@@ -1030,7 +1030,8 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 
 			//处理连接.
 			url = this.MyView_Init_DealUrl(getCurrND(), url);
-
+			if(url.contains("PWorkID=")==false)
+				url+="&PWorkID="+gwf.getPWorkID();
 			//sdk表单就让其跳转.
 			return "url@" + url;
 		}
@@ -1065,6 +1066,8 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 
 			//处理连接.
 			url = this.MyView_Init_DealUrl(getCurrND(), url);
+			if(url.contains("PWorkID=")==false)
+				url+="&PWorkID="+gwf.getPWorkID();
 			return "url@" + url;
 		}
 
@@ -1074,6 +1077,8 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 
 			//处理连接.
 			url = this.MyView_Init_DealUrl(getCurrND(), url);
+			if(url.contains("PWorkID=")==false)
+				url+="&PWorkID="+gwf.getPWorkID();
 			return "url@" + url;
 		}
 
@@ -1090,6 +1095,8 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 
 			url = url.replace("DoType=MyView_Init&", "");
 			url = url.replace("&DoWhat=StartClassic", "");
+			if(url.contains("PWorkID=")==false)
+				url+="&PWorkID="+gwf.getPWorkID();
 			return "url@" + url;
 		}
 
@@ -1102,17 +1109,21 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 
 			url = url.replace("DoType=MyView_Init&", "");
 			url = url.replace("&DoWhat=StartClassic", "");
+			if(url.contains("PWorkID=")==false)
+				url+="&PWorkID="+gwf.getPWorkID();
 			return "url@" + url;
 		}
 		if (this.getCurrND().getHisFormType() == NodeFormType.EntityTS) {
 			String formUrl = this.getCurrND().getFormUrl();
 			if(DataType.IsNullOrEmpty(formUrl)==true)
 				return "err@请联系管理,配置节点["+this.getCurrND().getName()+"]的高代码TS";
-			String url = "MyFlowEntityTS.htm?EnName="+formUrl+"&OID="+this.getWorkID()+"&PKVal="+this.getWorkID()+"&PageType=MyView";
+			String url = "MyViewEntityTS.htm?EnName="+formUrl+"&OID="+this.getWorkID()+"&PKVal="+this.getWorkID()+"&PageType=MyView";
 			// 处理连接.
 			url = this.MyView_Init_DealUrl(getCurrND(), url);
 			url = url.replace("DoType=MyView_Init&", "");
 			url = url.replace("&DoWhat=StartClassic", "");
+			if(url.contains("PWorkID=")==false)
+				url+="&PWorkID="+gwf.getPWorkID();
 			return "url@" + url;
 		}
 
@@ -1126,7 +1137,8 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 		myurl = this.MyView_Init_DealUrl(getCurrND(), myurl);
 		myurl = myurl.replace("DoType=MyView_Init&", "");
 		myurl = myurl.replace("&DoWhat=StartClassic", "");
-
+		if(myurl.contains("PWorkID=")==false)
+			myurl+="&PWorkID="+gwf.getPWorkID();
 		return "url@" + myurl;
 	}
 

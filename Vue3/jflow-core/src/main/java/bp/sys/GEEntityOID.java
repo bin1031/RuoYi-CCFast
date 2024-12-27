@@ -9,7 +9,7 @@ import bp.en.SqlBuilder;
 import java.util.ArrayList;
 import java.util.Objects;
 
-/** 
+/**
  通用OID实体
 */
 public class GEEntityOID extends Entity
@@ -85,7 +85,7 @@ public class GEEntityOID extends Entity
 
 
 		///#region 构造映射.
-	/** 
+	/**
 	 重写基类方法
 	*/
 	@Override
@@ -108,7 +108,7 @@ public class GEEntityOID extends Entity
 
 		return this.get_enMap();
 	}
-	/** 
+	/**
 	 GEEntitys
 	*/
 	@Override
@@ -222,7 +222,9 @@ public class GEEntityOID extends Entity
 			for (GEDtl enDtl : ensDtl.ToJavaList())
 			{
 				enDtl.setRefPK(String.valueOf(this.getOID()));
-				enDtl.InsertAsNew();
+				enDtl.setOID(0);
+				enDtl.InsertAsOID(DBAccess.GenerOID(enDtl.getEnMap().getPhysicsTable()));
+				//enDtl.InsertAsNew();
 			}
 		}
 
@@ -275,7 +277,7 @@ public class GEEntityOID extends Entity
 		return "OID";
 	}
 
-	/** 
+	/**
 	 作为一个新的实体保存。
 	*/
 	public final void SaveAsNew() throws Exception {
@@ -303,7 +305,7 @@ public class GEEntityOID extends Entity
 			throw ex;
 		}
 	}
-	/** 
+	/**
 	 按照指定的OID Insert.
 	*/
 	public final void InsertAsOID(int oid) throws Exception {
@@ -342,7 +344,7 @@ public class GEEntityOID extends Entity
 	}
 	/**
 	 按照指定的OID 保存
-	 
+
 	 @param oid
 	*/
 	public final void SaveAsOID(long oid) throws Exception {

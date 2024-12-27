@@ -42,15 +42,20 @@ public class MakeForm2Html
 		DataTable dt = new DataTable();
 		String sql = "";
 		if(flowNo != null) {
-			sql = "SELECT NDFromT,Msg,RDT,EmpFromT,EmpFrom,NDFrom FROM ND" + Integer.parseInt(flowNo) + "Track WHERE WorkID=" + Long.parseLong(workid) + " AND ActionType=" + ActionType.WorkCheck.getValue() + "  ORDER BY RDT ";
+			sql = "SELECT NDFromT,Msg,RDT,EmpFromT,EmpFrom,NDFrom FROM ND" + Integer.parseInt(flowNo) + "Track WHERE WorkID=" + Long.parseLong(workid) + " AND ActionType IN(22,2201)  ORDER BY RDT ";
 			dt = DBAccess.RunSQLReturnTable(sql);
 		}
 		//字段集合.
-		MapAttrs mapAttrs = new MapAttrs(frmID);
-		//获取当前表单的联动项
-		FrmRBs frmRBs = new FrmRBs(frmID);
-		Attrs attrs = null;
-		GroupFields gfs = null;
+		MapAttrs orginMapAttrs = new MapAttrs(frmID);
+
+		//获取FrmRB的数据集合
+		FrmRBs frmRBs = new FrmRBs();
+		QueryObject qo = new QueryObject(frmRBs);
+		qo.AddWhere(FrmRBAttr.FrmID,frmID);
+		qo.addAnd();
+		qo.AddWhereInSQL(FrmRBAttr.KeyOfEn,"SELECT AttrOfOper From Sys_MapExt WHERE FK_MapData='"+frmID+"' AND ExtModel='RBAction' AND DoWay='1'");
+		qo.DoQuery();
+		GroupFields orginGfs = null;
 		if (formType == NodeFormType.FoolTruck && DataType.IsNullOrEmpty(FK_Node) == false)
 		{
 			Node nd = new Node(FK_Node);
@@ -91,48 +96,66 @@ public class MakeForm2Html
 			GenerWorkFlow gwf = new GenerWorkFlow(workid);
 			if (gwf.getIsOver()==true)
 				frmIDs = frmIDs + ",'" + FK_Node + "'";
-			gfs = new GroupFields();
-			gfs.RetrieveIn(GroupFieldAttr.FrmID, "(" + frmIDs + ")");
+			orginGfs = new GroupFields();
+			orginGfs.RetrieveIn(GroupFieldAttr.FrmID, "(" + frmIDs + ")");
 
-			mapAttrs = new MapAttrs();
-			mapAttrs.RetrieveIn(MapAttrAttr.FK_MapData, "(" + frmIDs + ")", "GroupID, Idx");
+			orginMapAttrs = new MapAttrs();
+			orginMapAttrs.RetrieveIn(MapAttrAttr.FK_MapData, "(" + frmIDs + ")", "GroupID, Idx");
 			frmRBs = new FrmRBs();
 			frmRBs.RetrieveIn(FrmRBAttr.FrmID, "(" + frmIDs + ")");
 		}
 		else
 		{
-			gfs = new GroupFields(frmID);
-			attrs = en.getEnMap().getAttrs();
+			orginGfs = new GroupFields(frmID);
 		}
 
-		String hideField = ",";
-		String showField = ",";
+		MapAttrs mapAttrs = new MapAttrs();
+		GroupFields gfs = new GroupFields();
+		if (frmRBs.size() == 0){
+			mapAttrs = orginMapAttrs;
+			gfs = orginGfs;
+		}
 		if (frmRBs.size() > 0)
 		{
-			for (MapAttr mapAttr : mapAttrs.ToJavaList())
-			{
-				if (mapAttr.GetParaBoolen("IsEnableJS") == true)
+			//判断需要显示隐藏的字段分组
+			String hideKeyOfEns = ",";
+			for(FrmRB frmRB : frmRBs.ToJavaList()){
+				//获取当前使用的值
+				String mypk=frmRB.getFrmID() + "_" + frmRB.getKeyOfEn() + "_" + en.GetValStrByKey(frmRB.getKeyOfEn());
+				if(frmRB.getMyPK().equals(mypk)==false)
+					continue;
+				String cfgs = frmRB.getFieldsCfg();
+				if (DataType.IsNullOrEmpty(cfgs) == true)
+					continue;
+				AtPara atPara = new AtPara(cfgs);
+				for(String key : atPara.getHisHT().keySet())
 				{
-					String val = en.GetValStrByKey(mapAttr.getKeyOfEn());
-					FrmRB rb = (FrmRB)frmRBs.GetEntityByKey(mapAttr.getMyPK() + "_" + val);
-					if (rb == null)
+					int keyVal = atPara.GetValIntByKey(key);
+					if (keyVal == 4){
+						hideKeyOfEns+=key+",";
 						continue;
-					String cfgs = rb.getFieldsCfg();
-					if (DataType.IsNullOrEmpty(cfgs) == true)
-						continue;
-					AtPara atPara = new AtPara(cfgs);
-					//获取显示的字段
-					for(String key : atPara.getHisHT().keySet())
-					{
-						int keyVal = atPara.GetValIntByKey(key);
-						if (keyVal == 0)
-							continue;
-						if (keyVal == 3)
-							hideField += key + ",";
-						if (keyVal == 2 || keyVal == 4)
-							showField += key + ",";
 					}
 				}
+			}
+
+			for (MapAttr mapAttr : orginMapAttrs.ToJavaList())
+			{
+				if(hideKeyOfEns.contains(","+mapAttr.getKeyOfEn()+",")==true)
+					continue;
+				mapAttrs.AddEntity(mapAttr);
+			}
+			for (GroupField gf : orginGfs.ToJavaList())
+			{
+				if(hideKeyOfEns.contains(","+gf.getCtrlID()+",")==true)
+					continue;
+				//如果分组下的字段都隐藏时隐藏分组
+				if(DataType.IsNullOrEmpty(gf.getCtrlType())){
+					Entities ens = mapAttrs.GetEntitiesByKey("GroupID",gf.getOID(),"UIVisible",1);
+					if(ens!=null)
+						gfs.AddEntity(gf);
+					continue;
+				}
+				gfs.AddEntity(gf);
 			}
 		}
 
@@ -151,8 +174,6 @@ public class MakeForm2Html
 
 		//二维码显示
 		boolean IsHaveQrcode = true;
-//		if (SystemConfig.GetValByKeyBoolen("IsShowQrCode", false) == false)
-//			IsHaveQrcode = false;
 
 		//判断当前文件是否存在图片
 		boolean IsHaveImg = false;
@@ -182,9 +203,6 @@ public class MakeForm2Html
 
 		if (IsHaveQrcode == true)
 		{
-//			sb.append("<td>");
-//			sb.append(" <img src='QR.png' style='height:100px;'  />");
-//			sb.append("</td>");
 			sb.append("<h2><b>" + frmName + " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src='icon.png' style='height:100px;border:0px;' /></b></h2>");
 			sb.append("</td>");
 		}
@@ -247,9 +265,7 @@ public class MakeForm2Html
 				for (MapAttr attr : mapAttrs.ToJavaList())
 				{
 					//1.处理隐藏字段，如果是不可见并且是启用的就隐藏. 2.处理分组数据，非当前分组的数据不输出
-					if (attr.getUIVisible() == false && showField.contains("," + attr.getKeyOfEn() + ",") == false)
-						continue;
-					if(hideField.contains("," + attr.getKeyOfEn() + ",") == true)
+					if (attr.getUIVisible() == false )
 						continue;
 					if(attr.getGroupID() != gf.getOID())
 						continue;

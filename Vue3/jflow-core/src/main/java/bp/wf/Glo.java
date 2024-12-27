@@ -18,6 +18,7 @@ import bp.port.*;
 import bp.wf.data.*;
 import bp.wf.template.*;
 import bp.difference.*;
+import bp.wf.template.Printer.FrmPrintTemplate;
 import bp.wf.template.sflow.*;
 import bp.wf.template.frm.*;
 import com.documents4j.api.DocumentType;
@@ -315,6 +316,26 @@ public class Glo
 	 @return 执行升级的结果
 	 */
 	public static String UpdataCCFlowVer() throws Exception {
+		//#region 升级从表的OID.
+		MapDtls mapdtls = new MapDtls();
+		mapdtls.RetrieveAll();
+		for(MapDtl dtl : mapdtls.ToJavaList())
+		{
+			String sql = "SELECT IntVal FROM Sys_Serial WHERE CfgKey='" + dtl.getPTable() + "'";
+			int val = DBAccess.RunSQLReturnValInt(sql,0);
+			if (val == 0)
+			{
+				try{
+					val = DBAccess.RunSQLReturnValInt("SELECT MAX(OID) AS A FROM " + dtl.getPTable(), 0);
+					DBAccess.RunSQL("INSERT INTO Sys_Serial (CfgKey,IntVal) VALUES ('"+dtl.getPTable()+"',"+val+") ");
+				}catch(Exception e){
+
+				}
+
+			}
+		}
+		//#endregion 升级从表的OID.
+
 		if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 		{
 			return "info@SAAS模式需要手工升级.";
@@ -347,6 +368,9 @@ public class Glo
 		{
 			return null; //不需要升级.
 		}
+
+
+
 		///#endregion 检查是否需要升级，并更新升级的业务逻辑.
  		//#region 升级track表.
 		DataTable dtFlows = DBAccess.RunSQLReturnTable("SELECT No FROM WF_Flow ");
@@ -1119,7 +1143,7 @@ public class Glo
 		///#endregion 升级审核组件
 
 
-		///#region 升级填充数据.
+		/*///#region 升级填充数据.
 		//pop自动填充
 		MapExts exts = new MapExts();
 		qo = new QueryObject(exts);
@@ -1306,7 +1330,7 @@ public class Glo
 			}
 			ext.setTag1(tag1);
 			ext.Update();
-		}
+		}*/
 
 		///#endregion 升级 填充数据.
 
@@ -1582,7 +1606,7 @@ public class Glo
 			MapExt mapExt = new MapExt();
 			mapExt.CheckPhysicsTable();
 
-			try
+			/*try
 			{
 				String sqls = "";
 
@@ -1615,7 +1639,7 @@ public class Glo
 			{
 				Log.DebugWriteError(ex.getMessage());
 			}
-
+*/
 			///#endregion
 
 

@@ -44,8 +44,8 @@ public class SFColumn extends EntityMyPK
 		map.AddTBString("AttrKey", null, "列英文名", true, true, 1, 200, 100);
 		map.AddTBString("AttrName", null, "列中文名", true, false, 0, 200, 100);
 		map.AddTBString("DataType", null, "数据类型", true, false, 0, 200, 100);
-
-	 // map.AddDDLStringEnum("DataType", "String", "数据类型", "@String=String@Int=Int@Float=Float", true);
+		map.AddTBString("DataTypeT", null, "数据类型T", true, false, 0, 20, 100);
+		// map.AddDDLStringEnum("DataType", "String", "数据类型", "@String=String@Int=Int@Float=Float", true);
 
 		this.set_enMap(map);
 		return this.get_enMap();

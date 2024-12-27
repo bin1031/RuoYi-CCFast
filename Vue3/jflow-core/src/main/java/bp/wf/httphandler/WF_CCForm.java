@@ -362,7 +362,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                                             mydtl.InsertAsOID(mydtl.getOID());
                                         } else {
                                             mydtl.setOID(0);
-                                            mydtl.Insert();
+                                            mydtl.InsertAsOID(DBAccess.GenerOID(dtl.getPTable()));
                                         }
 
                                     }
@@ -443,7 +443,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                                     mydtl.InsertAsOID(mydtl.getOID());
                                 } else {
                                     mydtl.setOID(0);
-                                    mydtl.Insert();
+                                    mydtl.InsertAsOID(DBAccess.GenerOID(dtl.getPTable()));
                                 }
 
                             }
@@ -1813,6 +1813,8 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             if (SystemConfig.isBSsystem() == true) {
                 // 处理传递过来的参数。
                 for (String k : ContextHolderUtils.getRequest().getParameterMap().keySet()) {
+                    if(DataType.IsNullOrEmpty(k) || k.equals("AtPara"))
+                        continue;
                     en.SetValByKey(k, this.GetRequestVal(k));
                 }
             }
@@ -2475,6 +2477,13 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 
     ///#region dtl.htm 从表.
 
+    public final String Dtl_ComputeForMainTable(){
+        String oper = this.GetRequestVal("Oper");
+        String ptable = this.GetRequestVal("PTable");
+        String sql="SELECT "+oper+"("+this.getKeyOfEn()+") From "+ptable+" WHERE RefPK='"+this.getRefPKVal()+"'";
+        return DBAccess.RunSQLReturnString(sql);
+    }
+
     /**
      * 初始化从表数据
      *
@@ -2935,7 +2944,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 
         }
 
-        dtl.Insert();
+        dtl.InsertAsOID(DBAccess.GenerOID(dtl.getEnMap().getPhysicsTable()));
         //把附件保存到temp文件中
         String targetFilePath=SystemConfig.getPathOfTemp()+"/"+DataType.getDateByFormart(new Date(),"HHmmss")+fileName;
         CommonFileUtils.upload(getRequest(),"file",new File(targetFilePath));
@@ -3049,7 +3058,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             dtl.setRec(WebUser.getNo());
             dtl.SetValByKey("Idx", idx);
             if (oid == 0) {
-                dtl.Insert();
+                dtl.InsertAsOID(DBAccess.GenerOID(mdtl.getPTable()));
                 //处理从表行数据插入成功后，更新FrmEleDB中数据
                 String dbstr = SystemConfig.getAppCenterDBVarStr();
                 Paras paras = new Paras();
@@ -3312,7 +3321,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 
         if (dtl.getOID() == 0) {
             try {
-                dtl.Insert();
+                dtl.InsertAsOID(DBAccess.GenerOID(mdtl.getPTable()));
             } catch (RuntimeException ex) {
                 return "err@在保存行:" + RowIndex + " 错误: " + ex.getMessage();
             }
@@ -3480,6 +3489,12 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         //如果可以上传附件这删除相应的附件信息
         FrmAttachmentDBs dbs = new FrmAttachmentDBs();
         dbs.Delete(FrmAttachmentDBAttr.FK_MapData, this.getMapDtlNo(), FrmAttachmentDBAttr.RefPKVal, this.getRefOID());
+        return "删除成功";
+    }
+
+    public final String Dtl_DeleteAllRow() throws Exception {
+        MapDtl dtl = new MapDtl(this.getMapDtlNo());
+        DBAccess.RunSQL("DELETE "+dtl.getPTable()+" WHERE RefPK='"+this.getRefPKVal()+"'");
         return "删除成功";
     }
 
@@ -4002,7 +4017,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                         endtl.setFID(this.getFID());
                         endtl.SetValByKey("Idx", idx);
                         endtl.SetValByKey("IsEnable", 1);
-                        endtl.Insert();
+                        endtl.InsertAsOID(DBAccess.GenerOID(mapDtl.getPTable()));
                         dtls.AddEntity(endtl);
                         idx++;
                     }
@@ -4039,7 +4054,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                             endtl.setFID(this.getFID());
                             endtl.SetValByKey("Idx", idx);
                             endtl.SetValByKey("IsEnable", 1);
-                            endtl.Insert();
+                            endtl.InsertAsOID(DBAccess.GenerOID(mapDtl.getPTable()));
                             dtls.AddEntity(endtl);
                             idx++;
                         }
@@ -4361,7 +4376,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             dbUpload.SetPara("Latitude", latitude);
             dbUpload.SetPara("Longitude", longitude);
             dbUpload.SetPara("Orientation", direction);
-            dbUpload.GenerFileUpload(tempFilePath, athDesc,false,item.getContentType());
+            dbUpload.GenerFileUpload(tempFilePath, athDesc,false,item.getContentType(),item);
             uploadFileM += guid + ",";
         }
         //需要判断是否存在AthNum字段
@@ -4507,7 +4522,8 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 
             gedtl.Copy(dt.Rows.get(0));
             gedtl.setRefPK(this.GetRequestVal("RefPKVal"));
-            gedtl.InsertAsNew();
+            gedtl.setOID(0);
+            gedtl.InsertAsOID(DBAccess.GenerOID(dtl.getPTable()));
             i++;
         }
 
@@ -4652,7 +4668,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             dtlEn.SetValByKey("Rec", this.GetRequestVal("UserNo"));
             //dtlen.setOID( (int)DBAccess.GenerOID(ensName);
 
-            dtlEn.Insert();
+            dtlEn.InsertAsOID(DBAccess.GenerOID(dtl.getPTable()));
             return String.valueOf(dtlEn.getOID());
         }
 
@@ -4752,12 +4768,18 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             boolean isHave = false;
             for (DataColumn dc : dt.Columns) {
                 for (Attr attr : attrs) {
+
                     if (dc.ColumnName.equals(attr.getDesc())) {
                         isHave = true;
                         attrsExp.Add(attr);
                         continue;
                     }
-
+                    if (dc.ColumnName.equals("*"+attr.getDesc())) {
+                        isHave = true;
+                        attrsExp.Add(attr);
+                        dc.ColumnName = attr.getDesc();
+                        continue;
+                    }
                     if (dc.ColumnName.toLowerCase().equals(attr.getKey().toLowerCase())) {
                         isHave = true;
                         attrsExp.Add(attr);
@@ -4776,7 +4798,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 DBAccess.RunSQL("DELETE FROM " + dtl.getPTable() + " WHERE RefPK='" + refPK + "'");
 
             int i = 0;
-            long oid = DBAccess.GenerOID("Dtl", dt.Rows.size());
+            long oid = DBAccess.GenerOID(dtl.getPTable(), dt.Rows.size());
             String rdt = DataType.getCurrentDate();
 
             //获取枚举
@@ -4820,12 +4842,14 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 dtlEn.ResetDefaultVal();
                 String rowMsg = "";
                 for (Attr attr : attrsExp) {
-                    if (attr.getUIVisible() == false || dr.getValue(attr.getDesc()) == "")
+                    if (attr.getUIVisible() == false)
                         continue;
-                    String val = dr.getValue(attr.getDesc()).toString();
-                    if (val == null)
+                    Object objectVal = dr.getValue(attr.getDesc());
+                    if (objectVal == null || DataType.IsNullOrEmpty(objectVal.toString())==true)
+                        objectVal = dr.getValue("*"+attr.getDesc());
+                    if(objectVal == null || DataType.IsNullOrEmpty(objectVal.toString())==true)
                         continue;
-                    val = val.trim();
+                    String val = objectVal.toString().trim();
                     if (attrKey != null && attr.getKey().equals(treeKey))
                         treeNames += val + ",";
                     switch (attr.getMyFieldType()) {
@@ -4948,7 +4972,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 dtlEn.SetValByKey("Rec", WebUser.getNo());
                 i++;
 
-                dtlEn.SaveAsOID(oid);
+                dtlEn.InsertAsOID(DBAccess.GenerOID(dtl.getPTable()));
                 oid++;
             }
             /// #endregion 执行导入数据.
@@ -4987,7 +5011,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                     }
                     dtlEn.SetValByKey("RDT", rdt);
                     dtlEn.SetValByKey("Rec", WebUser.getNo());
-                    dtlEn.Insert();
+                    dtlEn.InsertAsOID(DBAccess.GenerOID(dtl.getPTable()));
                 }
             }
 
@@ -5120,7 +5144,8 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 dtlEn.SetValByKey("RefPK", this.GetRequestVal("RefPKVal"));
                 i++;
 
-                dtlEn.Insert();
+               dtlEn.InsertAsOID(DBAccess.GenerOID(dtlEn.getEnMap().getPhysicsTable()));
+                oid++;
             }
 
             ///#endregion 执行导入数据.
@@ -5263,7 +5288,8 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 
         if(dbAtt.getAthSaveWay()==AthSaveWay.Minio){
             String tempFile=downDB.GenerTempFile(dbAtt.getAthSaveWay());
-            MinioHelper.download(downDB.getFileFullName(),downDB.getatPara().GetValStrByKey("ContentType"),tempFile);
+            String fileUrl=downDB.getFileFullName().replace(MinioHelper.host+"/"+MinioHelper.bucket+"/","");
+            MinioHelper.download(fileUrl,downDB.getatPara().GetValStrByKey("ContentType"),tempFile);
             filepath=tempFile;
         }
 

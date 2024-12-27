@@ -1203,6 +1203,13 @@ public class SFDBSrc extends EntityNoName
 	}
 
 	public final DataTable GetTables(boolean isCutFlowTables) throws Exception {
+		if (this.getDBSrcType().equals("WebApi") == true)
+		{
+			SFTables tabs = new SFTables();
+			tabs.Retrieve("FK_SFDBSrc", this.getNo());
+			return tabs.ToDataTableField();
+		}
+
 		StringBuilder sql = new StringBuilder();
 		sql.append(String.format("SELECT ss.SrcTable FROM Sys_SFTable ss WHERE ss.FK_SFDBSrc = '%1$s'", this.getNo()));
 
@@ -1517,59 +1524,51 @@ public class SFDBSrc extends EntityNoName
 			case bp.sys.DBSrcType.KingBaseR3:
 			case bp.sys.DBSrcType.KingBaseR6:
 			case DBSrcType.GBASE8CByOracle:
-				if (Objects.equals(objType.toLowerCase(), "column"))
-				{
-					RunSQL(String.format("ALTER TABLE %1$s RENAME COLUMN %2$s TO %3$s", tableName, oldName, newName));
-				}
-				else if (Objects.equals(objType.toLowerCase(), "table"))
-				{
-					RunSQL(String.format("ALTER TABLE %1$s RENAME TO %2$s", oldName, newName));
-				}
-				else if (Objects.equals(objType.toLowerCase(), "view"))
-				{
-					RunSQL(String.format("RENAME %1$s TO %2$s", oldName, newName));
-				}
-				else
-				{
-					throw new RuntimeException("@未涉及到的Oracle数据库改名逻辑。");
-				}
+                switch (objType.toLowerCase()) {
+                    case "column":
+                        RunSQL(String.format("ALTER TABLE %1$s RENAME COLUMN %2$s TO %3$s", tableName, oldName, newName));
+                        break;
+                    case "table":
+                        RunSQL(String.format("ALTER TABLE %1$s RENAME TO %2$s", oldName, newName));
+                        break;
+                    case "view":
+                        RunSQL(String.format("RENAME %1$s TO %2$s", oldName, newName));
+                        break;
+                    default:
+                        throw new RuntimeException("@未涉及到的Oracle数据库改名逻辑。");
+                }
 				break;
 			case bp.sys.DBSrcType.MySQL:
 			case DBSrcType.GBASE8CByMySQL:
 			case DBSrcType.GBASE8A:
-				if (Objects.equals(objType.toLowerCase(), "column"))
-				{
-					String sql = String.format("SELECT c.COLUMN_TYPE FROM information_schema.columns c WHERE c.TABLE_SCHEMA = '%1$s' AND c.TABLE_NAME = '%2$s' AND c.COLUMN_NAME = '%3$s'", GetTableSchema(), tableName, oldName);
+                switch (objType.toLowerCase()) {
+                    case "column": {
+                        String sql = String.format("SELECT c.COLUMN_TYPE FROM information_schema.columns c WHERE c.TABLE_SCHEMA = '%1$s' AND c.TABLE_NAME = '%2$s' AND c.COLUMN_NAME = '%3$s'", GetTableSchema(), tableName, oldName);
 
-					DataTable dt = RunSQLReturnTable(sql);
-					if (dt.Rows.size() > 0)
-					{
-						RunSQL(String.format("ALTER TABLE %1$s CHANGE COLUMN %2$s %3$s %4$s", tableName, oldName, newName, dt.Rows.get(0).getValue(0)));
-					}
-				}
-				else if (Objects.equals(objType.toLowerCase(), "table"))
-				{
-					RunSQL(String.format("ALTER TABLE `%1$s`.`%2$s` RENAME `%1$s`.`%3$s`", this.getDBName(), oldName, newName));
-				}
-				else if (Objects.equals(objType.toLowerCase(), "view"))
-				{
-					String sql = String.format("SELECT t.VIEW_DEFINITION FROM information_schema.views t WHERE t.TABLE_SCHEMA = '%1$s' AND t.TABLE_NAME = '%2$s'", GetTableSchema(), oldName);
+                        DataTable dt = RunSQLReturnTable(sql);
+                        if (dt.Rows.size() > 0) {
+                            RunSQL(String.format("ALTER TABLE %1$s CHANGE COLUMN %2$s %3$s %4$s", tableName, oldName, newName, dt.Rows.get(0).getValue(0)));
+                        }
+                        break;
+                    }
+                    case "table":
+                        RunSQL(String.format("ALTER TABLE `%1$s`.`%2$s` RENAME `%1$s`.`%3$s`", this.getDBName(), oldName, newName));
+                        break;
+                    case "view": {
+                        String sql = String.format("SELECT t.VIEW_DEFINITION FROM information_schema.views t WHERE t.TABLE_SCHEMA = '%1$s' AND t.TABLE_NAME = '%2$s'", GetTableSchema(), oldName);
 
-					DataTable dt = RunSQLReturnTable(sql);
-					if (dt.Rows.size() == 0)
-					{
-						RunSQL("DROP VIEW " + oldName);
-					}
-					else
-					{
-						RunSQL(String.format("CREATE VIEW %1$s AS %2$s", newName, dt.Rows.get(0).getValue(0)));
-						RunSQL("DROP VIEW " + oldName);
-					}
-				}
-				else
-				{
-					throw new RuntimeException("@未涉及到的Oracle数据库改名逻辑。");
-				}
+                        DataTable dt = RunSQLReturnTable(sql);
+                        if (dt.Rows.size() == 0) {
+                            RunSQL("DROP VIEW " + oldName);
+                        } else {
+                            RunSQL(String.format("CREATE VIEW %1$s AS %2$s", newName, dt.Rows.get(0).getValue(0)));
+                            RunSQL("DROP VIEW " + oldName);
+                        }
+                        break;
+                    }
+                    default:
+                        throw new RuntimeException("@未涉及到的Oracle数据库改名逻辑。");
+                }
 				break;
 			case bp.sys.DBSrcType.Informix:
 
@@ -1686,6 +1685,20 @@ public class SFDBSrc extends EntityNoName
 	}
 
 	public final String GetTableFieldsJson(String tableName) throws Exception {
+
+		if (this.getDBSrcType().equals("WebApi") == true)
+		{
+			SFColumns ens = new SFColumns();
+			ens.Retrieve("RefPKVal", tableName);
+			DataTable mydt= ens.ToDataTableField() ;
+
+			mydt.Columns.get("AttrKey").ColumnName = "No"; //字段名.
+			mydt.Columns.get("AttrName").ColumnName = "Name";//描述.
+			mydt.Columns.get("DataType").ColumnName = "FType";//类型.
+			mydt.Columns.Add("FLen",Integer.class);//长度.
+
+			return bp.tools.Json.ToJson(mydt);
+		}
 
 		String sql = "";
 		switch (bp.difference.SystemConfig.getAppCenterDBType())

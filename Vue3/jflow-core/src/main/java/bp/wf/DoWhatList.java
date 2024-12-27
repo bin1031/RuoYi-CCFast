@@ -22,6 +22,9 @@ public class DoWhatList
 	public static final String EntityBill = "EntityBill";
 	public static final String SearchFlow = "SearchFlow";
 	public static final String WorkCheck = "WorkCheck";
+	public static final String Component = "Component";
+	public static final String DtlSearch = "DtlSearch";
+	public static final String DtlBatch = "DtlBatch";
 	public static final String Emps = "Emps";
 	public static final String EmpWorks = "EmpWorks";
 	public static final String MyFlow = "MyFlow";

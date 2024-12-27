@@ -48,6 +48,7 @@ public class CreateIndex extends Method
 		String info = "开始为Track表创建索引.";
 
 		Flows fls = new Flows();
+		fls.RetrieveAll();
 		for (Flow fl : fls.ToJavaList())
 		{
 			info += fl.CreateIndex();

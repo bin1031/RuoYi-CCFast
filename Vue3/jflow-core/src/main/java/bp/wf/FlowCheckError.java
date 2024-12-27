@@ -421,17 +421,30 @@ public class FlowCheckError
 					case ByPreviousNodeFormStationsAI:
 					case ByPreviousNodeFormStationsOnly:
 					case ByPreviousNodeFormDepts:
-						//去rpt表中，查询是否有这个字段
-						String str = String.valueOf(nd.getNodeID()).substring(0, String.valueOf(nd.getNodeID()).length() - 2);
-						MapAttrs rptAttrs = new MapAttrs();
-						rptAttrs.Retrieve(MapAttrAttr.FK_MapData, "ND" + str + "Rpt", MapAttrAttr.KeyOfEn);
-
-						if (rptAttrs.contains(MapAttrAttr.KeyOfEn, nd.getDeliveryParas()) == false)
+						//判断当前节点是否是绑定当前表单
+						if (nd.getHisFormType() == NodeFormType.RefOneFrmTree)
 						{
-							//检查节点字段是否有FK_Emp字段
-							this.AddMsgError("接收人规则", "您设置了该节点的访问规则是[06.按上一节点表单指定的字段值作为本步骤的接受人]，但是您没有在节点属性的[访问规则设置内容]里设置指定的表单字段，详细参考开发手册.", nd);
-						}
+							//获取绑定的表单ID
+							MapAttrs rptAttrs = new bp.sys.MapAttrs();
+							rptAttrs.Retrieve(MapAttrAttr.FK_MapData, nd.getNodeFrmID(), MapAttrAttr.KeyOfEn);
 
+							if (rptAttrs.contains(bp.sys.MapAttrAttr.KeyOfEn, nd.getDeliveryParas()) == false)
+							{
+								/*检查节点字段是否有FK_Emp字段*/
+								this.AddMsgError("接收人规则", "您设置的接收人规则中按照指定字段作为接收人，但是您没有在绑定的表单中设置指定的表单字段.", nd);
+							}
+						}
+						else {
+							//去rpt表中，查询是否有这个字段
+							String str = String.valueOf(nd.getNodeID()).substring(0, String.valueOf(nd.getNodeID()).length() - 2);
+							MapAttrs rptAttrs = new MapAttrs();
+							rptAttrs.Retrieve(MapAttrAttr.FK_MapData, "ND" + str + "Rpt", MapAttrAttr.KeyOfEn);
+
+							if (rptAttrs.contains(MapAttrAttr.KeyOfEn, nd.getDeliveryParas()) == false) {
+								//检查节点字段是否有FK_Emp字段
+								this.AddMsgError("接收人规则", "您设置了该节点的访问规则是[06.按上一节点表单指定的字段值作为本步骤的接受人]，但是您没有在节点属性的[访问规则设置内容]里设置指定的表单字段，详细参考开发手册.", nd);
+							}
+						}
 						break;
 					case BySelected: // 由上一步发送人员选择
 						break;
