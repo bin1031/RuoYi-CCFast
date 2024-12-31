@@ -1,1 +1,0 @@
-import{s as o}from"./entry/index-BCWrzsVG-1735294999673.js";import"./vue-Gs2A-FTJ.js";import"./antd-CYjn0DaE.js";function p(r){return o.get("/WF/API/Flow_StartAsWorkID",{params:{workIDHistory:r}})}function a(r,t,e="未填写移交原因",s){return o.post(`/WF/API/Node_Shift?workID=${r}&toEmpNo=${t}&msg=${e}&token=${s}`)}export{p as Flow_StartAsWorkID,a as TransferWork};

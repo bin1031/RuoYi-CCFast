@@ -1,1 +1,0 @@
-import{u as a}from"./use-height-Cz9y_9iK.js";import{k as s}from"./vue-Gs2A-FTJ.js";function l(t,o){const e=a(t,!0);return r=>s("div",{class:o("placeholder"),style:{height:e.value?`${e.value}px`:void 0}},[r()])}export{l as u};
