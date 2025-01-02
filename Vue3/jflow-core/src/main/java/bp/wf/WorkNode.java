@@ -1221,8 +1221,8 @@ public class WorkNode
 						// this.Execer = Executor;
 						this.setExecerName(ExecutorName);
 					}
-					String msg = this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, "流程已经走到最后一个节点，流程成功结束。", mynd, this.rptGe,  Executor, ExecutorName);
 					CC(this.getHisNode());
+					String msg = this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, "流程已经走到最后一个节点，流程成功结束。", mynd, this.rptGe,  Executor, ExecutorName);
 					this.addMsg(SendReturnMsgFlag.End, msg);
 					this.addMsg(SendReturnMsgFlag.IsStopFlow, "1", bp.wf.Glo.multilingual("流程已经结束", "WorkNode", "wf_end_success"), SendReturnMsgType.Info);
 
@@ -1934,6 +1934,10 @@ public class WorkNode
 		//   // this.addMsg("CC", BP.WF.Glo.multilingual("@自动抄送给:{0}.", "WorkNode", "cc", msg));
 		//    return;
 		//}
+
+
+
+
 	}
 	/**
 	 处理OrderTeamup退回模式
@@ -2108,6 +2112,13 @@ public class WorkNode
 			}
 
 			//按条件计算.
+			if(this.rptGe == null){
+				this.rptGe = currNode.getHisFlow().getHisGERpt();
+				this.rptGe.SetValByKey("OID", this.getWorkID());
+				this.rptGe.Retrieve();
+				this.rptGe.ResetDefaultVal();
+			}
+
 			if (conds.GenerResult(this.rptGe, this.getWebUser(),this.getHisNode()) == true)
 			{
 				nd = new Node(dir.getToNode());
@@ -8050,8 +8061,9 @@ public class WorkNode
 						this.setStopFlow(true);
 						this.getHisGenerWorkFlow().setWFState(WFState.CompleteEnd);
 						this.rptGe.setWFState(WFState.CompleteEnd);
-						String msg1 = this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, bp.wf.Glo.multilingual("流程已经按照设置的步骤成功结束", "WorkNode", "wf_end_success"), this.getHisNode(), this.rptGe);
 						CC(this.getHisNode());
+						String msg1 = this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, bp.wf.Glo.multilingual("流程已经按照设置的步骤成功结束", "WorkNode", "wf_end_success"), this.getHisNode(), this.rptGe);
+						
 						this.addMsg(SendReturnMsgFlag.End, msg1);
 					}
 					else
@@ -8071,8 +8083,9 @@ public class WorkNode
 						this.setStopFlow(true);
 						this.getHisGenerWorkFlow().setWFState(WFState.CompleteEnd);
 						this.rptGe.setWFState(WFState.CompleteEnd);
-						String msg1 = this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, bp.wf.Glo.multilingual("流程已经按照设置的步骤成功结束", "WorkNode", "wf_end_success"), this.getHisNode(), this.rptGe);
 						CC(this.getHisNode());
+						String msg1 = this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, bp.wf.Glo.multilingual("流程已经按照设置的步骤成功结束", "WorkNode", "wf_end_success"), this.getHisNode(), this.rptGe);
+						
 						this.addMsg(SendReturnMsgFlag.End, msg1);
 					}
 					if (nds.size() == 1)
@@ -9994,8 +10007,9 @@ public class WorkNode
 				this.setStopFlow(true);
 				this.getHisGenerWorkFlow().setWFState(WFState.CompleteEnd);
 				this.rptGe.setWFState(WFState.CompleteEnd);
-				String msg = this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, "流程已经走到最后一个节点，流程成功结束。", this.getHisNode(), this.rptGe);
 				CC(this.getHisNode());
+				String msg = this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, "流程已经走到最后一个节点，流程成功结束。", this.getHisNode(), this.rptGe);
+
 				this.addMsg(SendReturnMsgFlag.End, msg);
 			}
 			return;
@@ -10026,9 +10040,10 @@ public class WorkNode
 
 				String stopMsg = this.getHisFlow().getCondsOfFlowComplete().getConditionDesc();
 				/* 如果流程完成 */
+				CC(this.getHisNode());
+
 				String overMsg = this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, str + ": " + stopMsg, this.getHisNode(), this.rptGe);
 				this.setStopFlow(true);
-				CC(this.getHisNode());
 				// String path = BP.Sys.Base.Glo.Request.ApplicationPath;
 				this.addMsg(SendReturnMsgFlag.MacthFlowOver, "@" + str + stopMsg + "" + overMsg, "@" + str + stopMsg + "" + overMsg, SendReturnMsgType.Info);
 				return;
@@ -10037,7 +10052,7 @@ public class WorkNode
 		catch (RuntimeException ex)
 		{
 			String str = bp.wf.Glo.multilingual("@判断流程({0})完成条件出现错误:{1}.", "WorkNode", "error_workflow_complete_condition", Arrays.toString(ex.getStackTrace()), this.getHisNode().getName());
-
+			bp.da.Log.DebugWriteError(ex);
 			throw new RuntimeException(str);
 		}
 		///#endregion

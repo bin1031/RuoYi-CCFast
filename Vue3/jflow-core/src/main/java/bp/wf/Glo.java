@@ -308,7 +308,7 @@ public class Glo
 	/**
 	 当前版本号-为了升级使用.
 	 */
-	public static int Ver = 2024090503;
+	public static int Ver = 2024122703;
 
 	/**
 	 执行升级
@@ -316,25 +316,7 @@ public class Glo
 	 @return 执行升级的结果
 	 */
 	public static String UpdataCCFlowVer() throws Exception {
-		//#region 升级从表的OID.
-		MapDtls mapdtls = new MapDtls();
-		mapdtls.RetrieveAll();
-		for(MapDtl dtl : mapdtls.ToJavaList())
-		{
-			String sql = "SELECT IntVal FROM Sys_Serial WHERE CfgKey='" + dtl.getPTable() + "'";
-			int val = DBAccess.RunSQLReturnValInt(sql,0);
-			if (val == 0)
-			{
-				try{
-					val = DBAccess.RunSQLReturnValInt("SELECT MAX(OID) AS A FROM " + dtl.getPTable(), 0);
-					DBAccess.RunSQL("INSERT INTO Sys_Serial (CfgKey,IntVal) VALUES ('"+dtl.getPTable()+"',"+val+") ");
-				}catch(Exception e){
 
-				}
-
-			}
-		}
-		//#endregion 升级从表的OID.
 
 		if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 		{
@@ -368,7 +350,25 @@ public class Glo
 		{
 			return null; //不需要升级.
 		}
+		//#region 升级从表的OID.
+		MapDtls mapdtls = new MapDtls();
+		mapdtls.RetrieveAll();
+		for(MapDtl dtl : mapdtls.ToJavaList())
+		{
+			sql = "SELECT IntVal FROM Sys_Serial WHERE CfgKey='" + dtl.getPTable() + "'";
+			int val = DBAccess.RunSQLReturnValInt(sql,0);
+			if (val == 0)
+			{
+				try{
+					val = DBAccess.RunSQLReturnValInt("SELECT MAX(OID) AS A FROM " + dtl.getPTable(), 0);
+					DBAccess.RunSQL("INSERT INTO Sys_Serial (CfgKey,IntVal) VALUES ('"+dtl.getPTable()+"',"+val+") ");
+				}catch(Exception e){
 
+				}
+
+			}
+		}
+		//#endregion 升级从表的OID.
 
 
 		///#endregion 检查是否需要升级，并更新升级的业务逻辑.
@@ -562,15 +562,7 @@ public class Glo
 		}
 
 		///#endregion 2023.07.25
-		///#region 升级枚举值 - 兼容H5版本.
-		DBAccess.RunSQL("UPDATE Sys_EnumMain SET AtPara ='@EnName=TS.FrmUI.SysEnumMainInt' WHERE AtPara IS NULL OR AtPara =''");
-		DBAccess.RunSQL("UPDATE Sys_EnumMain SET EnumKey =No WHERE EnumKey IS NULL OR EnumKey =''");
 
-		SysEnumMains mains = new SysEnumMains();
-		mains.RetrieveInSQL("No", "SELECT no FROM Sys_EnumMain WHERE Val0 = '' OR Val0 IS NULL ");
-		for (SysEnumMain en : mains.ToJavaList())
-			en.DoInitDtls();
-		///#endregion
 
 
 		///#region 2023.07.02 升级字典表,查询.
@@ -1712,7 +1704,8 @@ public class Glo
 			///#region 执行sql．
 			DBAccess.RunSQL("delete  from " + bp.sys.base.Glo.SysEnum() + " WHERE EnumKey in ('PrintFileType','EventDoType','FormType','BatchRole','StartGuideWay','NodeFormType')");
 			DBAccess.RunSQL("UPDATE Sys_FrmSln SET FK_Flow =(SELECT FK_FLOW FROM WF_Node WHERE NODEID=Sys_FrmSln.FK_Node) WHERE FK_Flow IS NULL");
-
+			//删除FrmNode中垃圾数据
+			DBAccess.RunSQL("DELETE WF_FrmNode WHERE FK_Frm IS NULL OR FK_Frm=''");
 			if (SystemConfig.getAppCenterDBType() == DBType.MSSQL)
 			{
 				DBAccess.RunSQL("UPDATE WF_FrmNode SET MyPK=FK_Frm+'_'+convert(varchar,FK_Node )+'_'+FK_Flow");
@@ -1964,7 +1957,15 @@ public class Glo
 			}
 
 			///#endregion 执行admin登录.
+			///#region 升级枚举值 - 兼容H5版本.
+			DBAccess.RunSQL("UPDATE Sys_EnumMain SET AtPara ='@EnName=TS.FrmUI.SysEnumMainInt' WHERE AtPara IS NULL OR AtPara =''");
+			DBAccess.RunSQL("UPDATE Sys_EnumMain SET EnumKey =No WHERE EnumKey IS NULL OR EnumKey =''");
 
+			SysEnumMains mains = new SysEnumMains();
+			mains.RetrieveInSQL("No", "SELECT no FROM Sys_EnumMain WHERE Val0 = '' OR Val0 IS NULL ");
+			for (SysEnumMain en : mains.ToJavaList())
+				en.DoInitDtls();
+			///#endregion
 
 			///#region 修复 Sys_FrmImg 表字段 ImgAppType Tag0
 			switch (SystemConfig.getAppCenterDBType())

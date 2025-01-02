@@ -269,7 +269,7 @@ public class WF_Admin_CCBPMDesigner_FlowDevModel extends bp.difference.handler.D
 			nds.Retrieve(NodeAttr.FK_Flow, fl.getNo(), null);
 			for (Node nd : nds.ToJavaList())
 			{
-				nd.setHisFormType(NodeFormType.SDKForm);
+				nd.setHisFormType(NodeFormType.SelfForm);
 				nd.setFormUrl(fl.getFrmUrl());
 				nd.DirectUpdate();
 			}

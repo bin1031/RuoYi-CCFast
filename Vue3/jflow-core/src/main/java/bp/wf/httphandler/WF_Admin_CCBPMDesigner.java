@@ -328,6 +328,27 @@ public class WF_Admin_CCBPMDesigner extends bp.difference.handler.DirectoryPageB
 		String docs = DataType.ReadTextFile(fileXml);
 		return docs;
 	}
+
+	/**
+	 * 流程复制
+	 * @return
+	 */
+	public final String FlowCopy() throws Exception {
+		String flowNo = this.getFlowNo();
+		Flow flow = new Flow(flowNo);
+		String fileXml = flow.GenerFlowXmlTemplete();
+		String flowSort = this.GetRequestVal("FlowSort");
+
+		//执行导入
+		Flow newFlow = TemplateGlo.LoadFlowTemplate(flowSort, fileXml, ImpFlowTempleteModel.AsNewFlow, flowNo);
+		newFlow.setPTable("ND"+Integer.parseInt(newFlow.getNo())+"Rpt");
+		newFlow.SetValByKey(FlowAttr.CreateDate,DataType.getCurrentDateTime());
+		newFlow.setVer(DataType.getCurrentDateTime());
+		newFlow.Update();
+		newFlow.DoCheck(); //要执行一次检查.、
+
+		return newFlow.getNo();
+	}
 	/**
 	 返回临时文件.
 

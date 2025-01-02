@@ -1,1 +1,0 @@
-import{ar as r}from"./entry/index-ETNacvIp-1735630793213.js";import{Z as o,_ as e}from"./vue-Gs2A-FTJ.js";import"./antd-CYjn0DaE.js";const t={};function c(n,a){return o(),e("p",null,"开发中")}const l=r(t,[["render",c]]);export{l as default};

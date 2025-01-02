@@ -148,25 +148,30 @@ public abstract class EnObj implements Serializable {
                         case 0:
                             break;
                         case 1:
-                            dataFormat = "yyyy-MM-dd HH:mm";
+                            dataFormat = "yyyy-MM-dd HH";
                             break;
                         case 2:
-                            dataFormat = "yyyy-MM-dd HH:mm:ss";
+                            dataFormat = "yyyy-MM-dd HH:mm";
                             break;
                         case 3:
-                            dataFormat = "yyyy-MM";
+                            dataFormat = "yyyy-MM-dd HH:mm:ss";
                             break;
                         case 4:
-                            dataFormat = "HH:mm";
+                            dataFormat = "yyyy-MM";
                             break;
                         case 5:
-                            dataFormat = "HH:mm:ss";
+                            dataFormat = "HH:mm";
                             break;
                         case 6:
-                            dataFormat = "MM-dd";
+                            dataFormat = "HH:mm:ss";
+                            break;
                         case 7:
-                            dataFormat = "yyyy";
+                            dataFormat = "MM-dd";
+                            break;
                         case 8:
+                            dataFormat = "yyyy";
+                            break;
+                        case 9:
                             dataFormat = "MM";
                             break;
                         default:

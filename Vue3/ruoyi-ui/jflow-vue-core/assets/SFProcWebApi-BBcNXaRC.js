@@ -1,0 +1,14 @@
+var A=Object.defineProperty;var T=(o,t,e)=>t in o?A(o,t,{enumerable:!0,configurable:!0,writable:!0,value:e}):o[t]=e;var u=(o,t,e)=>T(o,typeof t!="symbol"?t+"":t,e);var i=(o,t,e)=>new Promise((r,l)=>{var D=n=>{try{a(e.next(n))}catch(d){l(d)}},p=n=>{try{a(e.throw(n))}catch(d){l(d)}},a=n=>n.done?r(n.value):Promise.resolve(n.value).then(D,p);a((e=e.apply(o,t)).next())});import{E as m,f,bp as S,B as P,U as g,h as B,i as I}from"./entry/index-eeHD39R2-1735783847367.js";import{SFDBSrc as c}from"./SFDBSrc-YuZRZGbf.js";import{GloDBsrcHelper as s}from"./GloDBSrcHelper-BTToeB0W.js";import"./vue-Gs2A-FTJ.js";import"./antd-CYjn0DaE.js";class M extends m{constructor(e){super("TS.FrmUI.SFProcWebApi");u(this,"descPost",`
+  #### 帮助
+   -  Get 格式:  /xxx.do?userID=@WebUser.No&tike=@Token&workID=@WorkID&ndID=@NodeID&je=@JinE
+   -  参数分为系统参与与自定义参数.
+   -  系统参数: 登陆人员的信息,比如:@WebUser.No 登陆人员账号,@WebUser.Name 名称,@WebUser.DeptNo 部门编号,@WebUser.OrgNo 组织编号, @Token token.
+   -  自定义参数: &je=@JE   金额是自定义参数. 
+   - Post 格式：/xxx.do
+   - 参数格式例如：{"Send":"@WebUser.No","WorkID":@WorkID}
+   - 参数的别名:定义过程时参数的名称定义为@JE,@WorkID,当在使用的时候对应参数的名字可能发生变化这时需要使用到参数别名，例如：
+   - @JE=JinE,JiaGe@WorkID=OID等
+   
+   #### 什么是调用主体？
+  - 使用字典的对象就是调用主体, 调用主体大概是:流程事件、节点事件.
+  `);e&&this.setPKVal(e)}get HisUAC(){const e=new g;return e.IsDelete=!0,e.IsUpdate=!0,e.IsInsert=!0,e}get EnMap(){const e=new B("Sys_SFProc","WebApi过程");e.AddGroupAttr("基本信息"),e.AddTBStringPK("No",null,"编号",!0,!0,1,200,150),e.AddTBString("Name",null,"名称",!0,!1,0,200,150),e.AddDDLEntities("FK_SFDBSrc","local","数据源",new c,!1),e.AddDDLStringEnum("RequestMethod","Get","请求模式","@Get=Get@POST=POST",!0,"",!1,0),e.AddTBString("ConnString",null,"Host",!0,!0,0,500,600,!0),e.AddTBString("SelectStatement",null,"接口名称",!0,!1,0,200,600,!0,s.Help_APISelectStatement),e.AddTBStringDoc("PostDoc",null,"POST内容",!0,!1,!0,s.Help_PostDoc),e.AddTBStringDoc("HeaderDoc",null,"Header内容",!0,!1,!0,s.Help_HeaderDoc),e.AddTBStringDoc("ParamAlia",null,"参数别名",!0,!1,!0,s.Help_ParamAlia),e.AddTBString("JsonNode","","WebApi节点名称",!0,!1,0,1e3,600,!1,s.Help_JsonNode),e.AddGroupAttr("创建信息"),e.AddTBString("Remark",null,"备注",!0,!1,0,100,20,!0),e.AddTBDateTime("RDT",null,"创建日期",!0,!0),e.AddTBString("OrgNo",null,"组织编号",!0,!0,0,100,20),e.AddTBAtParas(4e3),e.AddGroupMethod("接口测试");const r=new I;return r.Title="原始数据",r.RefMethodType=f.Func,r.Warning="",r.ClassMethod="DoUrl",e.AddRefMethod(r),this._enMap=e,this._enMap}beforeUpdate(){return S.IsJson(this.PostDoc,"PostDoc"),S.IsJson(this.HeaderDoc,"HeaderDoc"),Promise.resolve(!0)}DoUrl(){return i(this,null,function*(){const e=new P("BP.Sys.SFProc",this.No);yield e.Init(),yield e.Retrieve();const r=yield e.DoMethodReturnString("TS_WebApi_Test");return"tabOpen@原始数据:"+JSON.stringify(r,null,2)})}beforeUpdateInsertAction(){return i(this,null,function*(){const e=new c(this.FK_SFDBSrc);return yield e.Retrieve(),this.ConnString=e.ConnString,Promise.resolve(!0)})}}export{M as SFProcWebApi};
