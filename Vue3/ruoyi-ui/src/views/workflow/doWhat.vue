@@ -5,7 +5,7 @@
 import iFrame from "@/components/iFrame/index";
 import Cookies from "js-cookie";
 import {JFlowTokenKey,TokenKey} from "@/utils/auth";
-
+import {getRequestParams} from "@/utils/index";
 //doWhat
 export default {
   name: "doWhat",
