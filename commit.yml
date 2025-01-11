@@ -3,15 +3,9 @@ branches: {
   }
 fileChange:
   /README.md:
-    newFile: !uuid '671650bc20ba919185d076b571a6673bdd175046'
-    oldFile: !uuid 'eef245733e82e3a748cb42aca9e7c9dc59f24421'
-  /doc:
-    newFile: !uuid '5049653c6c22f053e198239b6fedbb745477cbec'
-    oldFile: !uuid '124f82a4f0bd7a3c18ef36d144a5055ce1f8a401'
-  /doc/case-1.png:
-    newFile: !uuid '902856bdb9ce06d558575205be40845f16eab3a6'
-    oldFile: null
-gitCommitId: !uuid 'b93d34c5972e655b9f460c725a9800d511c37d8d'
+    newFile: !uuid '83268223d2f85b0521b79d94ef04a1cb4dae3de4'
+    oldFile: !uuid '671650bc20ba919185d076b571a6673bdd175046'
+gitCommitId: !uuid '0c9dbd49e205f9ead6d12bc9b048465e4a3d417c'
 renames: {
   }
-revisionId: 362
+revisionId: 363
