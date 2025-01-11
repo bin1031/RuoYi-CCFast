@@ -2,10 +2,52 @@
 branches: {
   }
 fileChange:
-  /README.md:
-    newFile: !uuid '83268223d2f85b0521b79d94ef04a1cb4dae3de4'
-    oldFile: !uuid '671650bc20ba919185d076b571a6673bdd175046'
-gitCommitId: !uuid '0c9dbd49e205f9ead6d12bc9b048465e4a3d417c'
+  /.gitignore:
+    newFile: !uuid 'ad37370fd417103d6a2436af42217275eb2a5006'
+    oldFile: null
+  /.idea:
+    newFile: null
+    oldFile: !uuid 'fc5f98a4231d5be0f13f3b756b6c1c3e2c2d0cf4'
+  /.idea/.gitignore:
+    newFile: null
+    oldFile: !uuid '13566b81b018ad684f3a35fee301741b2734c8f4'
+  /.idea/RuoYi-JFlow.iml:
+    newFile: null
+    oldFile: !uuid 'd6ebd4805981b8400db3e3291c74a743fef9a824'
+  /.idea/compiler.xml:
+    newFile: null
+    oldFile: !uuid '9452676b4c2239f7113c453871956156cb1e0a98'
+  /.idea/encodings.xml:
+    newFile: null
+    oldFile: !uuid '984e0c9d0b8f4f4d1404f8b5b3d4bcd23d8de94a'
+  /.idea/inspectionProfiles:
+    newFile: null
+    oldFile: !uuid 'fcb681fd21a87fea27b76a2afa86188652dcbe88'
+  /.idea/inspectionProfiles/Project_Default.xml:
+    newFile: null
+    oldFile: !uuid 'c73d2199e9ef32be11ac0e4fdda071d6f6d3d524'
+  /.idea/jarRepositories.xml:
+    newFile: null
+    oldFile: !uuid 'c48ef6b1eb7b8cc68560c87dcd88c5e2a1064c6f'
+  /.idea/jsLinters:
+    newFile: null
+    oldFile: !uuid 'e18045e55bbec6ab209638726f8bd8aa8580cf36'
+  /.idea/jsLinters/jshint.xml:
+    newFile: null
+    oldFile: !uuid '657ea2928a30d5e2a360f452a7df41ef6033eea8'
+  /.idea/misc.xml:
+    newFile: null
+    oldFile: !uuid '65117d36c7d7c8f1a83e8cc3260f70c8fe783b72'
+  /.idea/modules.xml:
+    newFile: null
+    oldFile: !uuid '651a8c0727a0c0488a4a80bd56c2c817504046b2'
+  /.idea/vcs.xml:
+    newFile: null
+    oldFile: !uuid '35eb1ddfbbc029bcab630581847471d7f238ec53'
+  /LICENSE:
+    newFile: null
+    oldFile: !uuid '818433ecc0e094a4db1023c68b33f24344643ad8'
+gitCommitId: !uuid 'bfa802625016f7b0ca189e1dd2accd49ae9ad384'
 renames: {
   }
-revisionId: 363
+revisionId: 364
