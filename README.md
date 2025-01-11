@@ -26,7 +26,7 @@
 1. 安装步骤：https://gitee.com/opencc/JFlow-RuoYi/wikis/pages
 1. 在线演示：https://ccflow.org/Demo.html
 #### 部分案例
-![ccbpm的部分案例](H5/case-1.png)
+![ccbpm的部分案例](./case-1.png)
 #### 系统截图.
 - 提供的Vue3版本的系统截图, H5的样式风格请登录演示环境.
 ##### 后台设计
@@ -43,9 +43,9 @@
 - 在途
 ![输入图片说明](./doc/z1.png)
 - 工作处理
-![输入图片说明](H5/doc/MyFlow.png)
+![输入图片说明](./doc/MyFlow.png)
 - 轨迹查看
-![输入图片说明](H5/doc/%E5%9B%BE%E7%89%87.png)
+![输入图片说明](./doc/%E5%9B%BE%E7%89%87.png)
 - 时间轴
-![输入图片说明](H5/doc/Timeline.png)
+![输入图片说明](./doc/Timeline.png)
  
