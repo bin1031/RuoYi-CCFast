@@ -1,5 +1,7 @@
 #### 如何安装？
-- 链接： https://gitee.com/opencc/RuoYi-JFlow/wikis/pages/preview?sort_id=7836638&doc_id=1983176
+- 启动文档:  https://gitee.com/opencc/RuoYi-JFlow/wikis/pages/preview?sort_id=7836638&doc_id=1983176
+- 技术文档: http://doc.ccbpm.cn
+- 视频教程：https://ccflow.org/Ke.html
 - 技术交流QQ群: 728422467  , 注意点star加群.
 #### JFlow简介
 1. Ruoyi是一款开源的后台管理admin框架，JFlow是一款经典的纯国产全开源的工作流引擎，该版本是两者的完美结合。
