@@ -3,60 +3,15 @@ branches: {
   }
 fileChange:
   /README.md:
-    newFile: !uuid 'eef245733e82e3a748cb42aca9e7c9dc59f24421'
-    oldFile: !uuid '0bf194f005bee669ee3c371232da4807ce2e5f47'
+    newFile: !uuid '671650bc20ba919185d076b571a6673bdd175046'
+    oldFile: !uuid 'eef245733e82e3a748cb42aca9e7c9dc59f24421'
   /doc:
-    newFile: !uuid '124f82a4f0bd7a3c18ef36d144a5055ce1f8a401'
-    oldFile: !uuid '4b9cfeac00299f54f26ef317a65260182597626b'
-  /doc/1.微信企业号集成说明.doc:
-    newFile: !uuid '0ba2d8dd636b87876e572c21742e10b456672543'
+    newFile: !uuid '5049653c6c22f053e198239b6fedbb745477cbec'
+    oldFile: !uuid '124f82a4f0bd7a3c18ef36d144a5055ce1f8a401'
+  /doc/case-1.png:
+    newFile: !uuid '902856bdb9ce06d558575205be40845f16eab3a6'
     oldFile: null
-  /doc/1.微信企业号集成说明JAVA版.doc:
-    newFile: !uuid '28c2a3753a24a93cfdf18b15336323699e929dba'
-    oldFile: null
-  /doc/2.钉钉集成说明java版.doc:
-    newFile: !uuid 'f74d39b79155937d34b94521cfdecd07b39564dd'
-    oldFile: null
-  /doc/FlowD.png:
-    newFile: !uuid 'cba5a08b865cf517df32cc7de0622924f4a8d307'
-    oldFile: null
-  /doc/FrmD.png:
-    newFile: !uuid '7f334f26d25a57fea3908007e4f59ba3571a2dbf'
-    oldFile: null
-  /doc/JFlow若依集成环境使用手册.docx:
-    newFile: !uuid '25e9e7b7f967832903762670e356954bc62b01d7'
-    oldFile: null
-  /doc/MyFlow.png:
-    newFile: !uuid '65f64d2b4427faa92b705861a25fc2f5e63a50ed'
-    oldFile: null
-  /doc/Runing.png:
-    newFile: !uuid '0e87675af25ce14904ad65a3eac22539826aad74'
-    oldFile: null
-  /doc/Start.png:
-    newFile: !uuid 'e36cf4ec9c87633dd3d9ca9948c2c2ee702dd7a0'
-    oldFile: null
-  /doc/Timeline.png:
-    newFile: !uuid '365378d248faf97a6a8323291619ee5feeab8ed7'
-    oldFile: null
-  /doc/Todolist.png:
-    newFile: !uuid 'b1147bd5883fcefefe07f68d8f48d21687d96ede'
-    oldFile: null
-  /doc/图片.png:
-    newFile: !uuid 'a87c8936806f6df8c8d590d25c5ad84fa8254874'
-    oldFile: null
-  /doc/安装部署手册.txt:
-    newFile: !uuid '6ebe61cdfc0e364a8ab5e219686df5ae36d64ce2'
-    oldFile: null
-  /doc/数据库表.txt:
-    newFile: !uuid '4f08d99b0531e550d6a485e5bec73286ad81afc5'
-    oldFile: null
-  /doc/流程设计器.png:
-    newFile: !uuid 'cba5a08b865cf517df32cc7de0622924f4a8d307'
-    oldFile: null
-  /doc/若依环境使用手册.docx:
-    newFile: !uuid 'fa5b62d7dcc9b9a31cc58db611ecac7b00cc385a'
-    oldFile: null
-gitCommitId: !uuid '56c5a72aaececf93abc804239e64ef22788f26b6'
+gitCommitId: !uuid 'b93d34c5972e655b9f460c725a9800d511c37d8d'
 renames: {
   }
-revisionId: 361
+revisionId: 362
