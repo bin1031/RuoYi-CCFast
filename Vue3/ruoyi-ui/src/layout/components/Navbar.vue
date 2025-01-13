@@ -17,6 +17,8 @@
         <template v-if="isAdmin==true">
           <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/flow/list')"><span class="flows"><svg-icon icon-class='tree'></svg-icon>流程</span></span>
           <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/form/list')"><span class="flows"> <svg-icon icon-class='excel'></svg-icon> 表单</span></span>
+          <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/flowadmin/wf/form/source')"><span class="flows"><i class="el-icon-setting"></i>数据源</span></span>
+          <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/flow/ccfast')"><span class="flows"> <svg-icon icon-class='druid'></svg-icon> 低代码</span></span>
         </template>
 
        <!--        <search id="header-search" class="right-menu-item" />-->
