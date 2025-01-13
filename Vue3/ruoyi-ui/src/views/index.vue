@@ -3,11 +3,11 @@
     <el-row :gutter="20">
       <el-col :sm="24" :lg="12" style="padding-left: 20px">
         <h2>驰骋&若依:管理框架 - JFlow - Vue 集成版</h2>
-        <p>
-          <ul>
-            <li><h3>国外有Flowable,国内有JFlow.</h3> </li>
-          </ul>
-        </p>
+<!--        <p>-->
+<!--          <ul>-->
+<!--            <li><h3>国外有Flowable,国内有JFlow.</h3> </li>-->
+<!--          </ul>-->
+<!--        </p>-->
         <p>
           <b>当前版本Ruoyi:</b> <span>v{{ version }}</span>
         </p>
