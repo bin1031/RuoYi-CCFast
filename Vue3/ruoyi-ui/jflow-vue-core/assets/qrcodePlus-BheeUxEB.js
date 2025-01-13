@@ -1,1 +1,0 @@
-import{r as o}from"./drawCanvas-B9q1Uk_Z.js";import{drawLogo as t}from"./drawLogo-Dpa3_tfy.js";const r=e=>o(e).then(()=>e).then(t),l=Object.freeze(Object.defineProperty({__proto__:null,toCanvas:r},Symbol.toStringTag,{value:"Module"})),s=Object.freeze(Object.defineProperty({__proto__:null,toCanvas:r},Symbol.toStringTag,{value:"Module"}));export{l as a,s as q,r as t};
