@@ -69,6 +69,13 @@ public class MvcConfig implements WebMvcConfigurer {
         registry.addResourceHandler("/DataUser/Style/TemplateFoolDevelopDesigner/**").addResourceLocations("file:" + webPath + "/DataUser/Style/TemplateFoolDevelopDesigner/");
         registry.addResourceHandler("/DataUser/Bill/**").addResourceLocations("file:" + webPath + "/DataUser/Bill/");
         registry.addResourceHandler("/DataUser/HandWritingImg/**").addResourceLocations("file:" + webPath + "/DataUser/HandWritingImg/");
+        registry.addResourceHandler("/DataUser/UserIcon/**").addResourceLocations("file:" + webPath + "/DataUser/UserIcon/");
+        registry.addResourceHandler("/DataUser/TempleteOfImp/**").addResourceLocations("file:" + webPath + "/DataUser/TempleteOfImp/");
+        registry.addResourceHandler("/DataUser/ThirdpartySoftware/**").addResourceLocations("file:" + webPath + "/DataUser/ThirdpartySoftware/");
+        registry.addResourceHandler("/DataUser/ImgAth/**").addResourceLocations("file:" + webPath + "/DataUser/ImgAth/");
+        registry.addResourceHandler("/DataUser/Docker/**").addResourceLocations("file:" + webPath + "/DataUser/Docker/");
+
+
     }
 }
 
