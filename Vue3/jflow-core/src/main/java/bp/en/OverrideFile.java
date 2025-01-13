@@ -1,0 +1,498 @@
+package bp.en;
+
+
+import bp.da.AtPara;
+import bp.da.DBAccess;
+import bp.da.DataType;
+import bp.difference.SystemConfig;
+import bp.sys.*;
+import bp.tools.Json;
+import bp.tools.StringUtils;
+import bp.web.WebUser;
+import com.google.gson.JsonObject;
+import net.sf.json.JSON;
+import net.sf.json.JSONObject;
+
+import java.util.Hashtable;
+
+/**
+ 可以被重写的类
+*/
+public class OverrideFile
+{
+	public static String GetMd5Hash(String input)
+	{
+		return DBAccess.GenerMD5(input);
+	}
+	/**
+	 登录方法
+	 @param dbSrc 数据源
+	 @return token
+	 @exception Exception
+	 */
+	public static String Data_WebApi_Login(SFDBSrc dbSrc) throws Exception {
+		//1. 先从cokes取.
+		String token = bp.web.WebUser.GetSessionByKey(dbSrc.getNo(), null);
+
+		//2. 如果没有token就生成token.
+		if (DataType.IsNullOrEmpty(token) == false)
+		{
+			return token;
+		}
+
+		///#region 本机数据源获取token.
+		//3. 获取token的方法.
+		if (dbSrc.getNo().equals("localWebApi") == true)
+		{
+			String url = dbSrc.getConnString() + "/";
+			String data = bp.tools.PubGlo.HttpPostConnect(url, null, "GET", true, null);
+			JSONObject jsonFS = JSONObject.fromObject(data);
+			if (jsonFS.getInt("code") != 200)
+			{
+				throw new RuntimeException("err@获取token出现错误.");
+			}
+
+			token = WebUser.getToken();
+			bp.web.WebUser.SetSessionByKey(dbSrc.getNo(), token);
+			return token;
+		}
+		///#endregion 本机数据源获取token.
+
+		///#region 方策：获取token.
+		if (dbSrc.getNo().equals("fsjma.cn") == true)
+		{
+			String passWord = DBAccess.RunSQLReturnStringIsNull("SELECT Pass FROM Port_Emp WHERE No='" + WebUser.getNo() + "'", null);
+			if (passWord == null)
+			{
+				throw new RuntimeException("err@用户不存在或者没有密码.");
+			}
+
+			String url = "http://comms.fsjma.cn:8089/CommonAppServer/Account/Login?commstest=XCDemo";
+			String userNo = "fccgy"; // WebUser.No;
+			String userName = "方策-陈刚毅"; // WebUser.Name;
+			passWord = "chan9808";
+
+			String md5 = userNo + GetMd5Hash(userNo.toLowerCase()) + GetMd5Hash(passWord);
+			// fccgy
+			//fccgy + md5(fccgy) + md5(chan9808)
+			//username + MD5(username).toString() + MD5(password).toString()
+			// string val = userNo + GetMd5Hash(userNo) + GetMd5Hash(passWord)+userName;
+			//  string bodyData = "{'AppName': 'Web','UniqueID':'123456','UserType': 'comms','UserID': '" + WebUser.No + "','Pwd': '" + val + "'｝";
+			String bodyData = "{'AppName': 'Web','UniqueID':'123456','UserType': 'comms','UserID': '" + userNo + "','Pwd':'" + md5 + "'｝";
+			String header = "{md5:'" + GetMd5Hash(bodyData) + "'}";
+
+			header = "{md5:'7420a13941120697768cad813578c2ce'}";
+			bodyData = "{ 'UserType': 'comms','UserID': 'fccgy','Pwd': 'fccgy0fedaa6cb0d2b06b6065096056c0aea36671d7345e7ff3ac0b6e874d971394ed','UniqueID': 'fATq6gFQK7A6n7Zx0000796534427765','AppName':'Web'}";
+			// bodyData = "{ UserType: 'comms', UserID: 'fccgy',Pwd :'fccgy0fedaa6cb0d2b06b6065096056c0aea36671d7345e7ff3ac0b6e874d971394ed', UniqueID: 'fATq6gFQK7A6n7Zx0000796534427765',AppName:'Web'}";
+			//通过下面的方法获取token.
+			String data = bp.tools.PubGlo.HttpPostConnect(url, bodyData, "POST", true, header);
+			JSONObject jsonFS = JSONObject.fromObject(data);
+
+			if (jsonFS != null)
+			{
+				if (jsonFS.getInt("code") != 0)
+				{
+					throw new RuntimeException("err@密码或者用户名错误，数据:" + data);
+				}
+				bp.web.WebUser.SetSessionByKey(dbSrc.getNo(), jsonFS.get("accessToken").toString());
+				return jsonFS.get("accessToken").toString();
+			}
+			throw new RuntimeException("err@获取token错误:" + data + " url:" + url + ", bodyData=" + bodyData + "  header=" + header);
+		}
+		///#endregion 方策：获取token.
+
+		throw new RuntimeException("err@没有判断的数据源[" + dbSrc.getNo() + "]获取token的方法.");
+	}
+
+	/// <summary>
+	/// 获得webApi数据: 这个方法需要重写,返回的是结果数据
+	///更多信息请参考：https://docs.qq.com/doc/DRG52QmlyeG1kSUJE
+	/// </summary>
+	/// <param name="ht">参数KeyVal的模式</param>
+	/// <param name="requestMethod">POST/GET</param>
+	/// <param name="dbSrcNo">数据源编号</param>
+	/// <param name="apiUrl">执行部分比如: /Ports</param>
+	/// <param name="bodyData">对于post有效： ｛key1:xxx,key2:yyy｝</param>
+	/// <param name="headerData">对于post有效： ｛key1:xxx,key2:yyy｝</param>
+	/// <param name="paramAlia">别名格式：@Tel=DH,DianHua@Email=YouJian,YJ,参数名有多种表达方式，在ht里获取值。</param>
+	/// <returns>返回的数据格式：{ code:'000', msg:'xxx',data:'yyyy' } </returns>
+	public static ResultObj Data_WebApi(Hashtable ht, String requestMethod, String dbSrcNo, String apiUrl) throws Exception {
+		return Data_WebApi( ht,  requestMethod,  dbSrcNo,  apiUrl, "");
+	}
+	public static ResultObj Data_WebApi(Hashtable ht, String requestMethod, String dbSrcNo, String apiUrl,  String paramAlia) throws Exception {
+		return Data_WebApi( ht,  requestMethod,  dbSrcNo,  apiUrl, paramAlia, "");
+	}
+	public static ResultObj Data_WebApi(Hashtable ht, String requestMethod, String dbSrcNo, String apiUrl,  String paramAlia, String bodyData) throws Exception {
+		return Data_WebApi( ht,  requestMethod,  dbSrcNo,  apiUrl,paramAlia, bodyData, "");
+	}
+	/// <summary>
+	/// 获得webApi数据: 这个方法需要重写,返回的是结果数据
+	/// </summary>
+	/// <param name="ht">参数KeyVal的模式</param>
+	/// <param name="requestMethod">POST/GET</param>
+	/// <param name="dbSrcNo">数据源编号</param>
+	/// <param name="apiUrl">执行部分</param>
+	/// <returns>返回的数据</returns>
+	public static ResultObj Data_WebApi(Hashtable ht, String requestMethod, String dbSrcNo, String apiUrl, String paramAlia, String bodyData, String headerData) throws Exception {
+		//先设置为空.
+		WebUser.SetSessionByKey("commsToken", "");
+
+		SFDBSrc mysrc = new SFDBSrc(dbSrcNo);
+		apiUrl = mysrc.getConnString() + "/" + apiUrl;
+		///#region 处理变量 - 替换已经有的参数。
+		if (ht == null)
+		{
+			ht = new Hashtable();
+		}
+		if(!StringUtils.isEmpty(bodyData)){
+			bodyData = bodyData.replace("~~", "\"");
+			bodyData = bodyData.replace("~", "\'");
+			bodyData = DealContext(bodyData, ht, paramAlia);
+		}else
+			bodyData = "";
+
+		if(!StringUtils.isEmpty(headerData)) {
+			headerData = headerData.replace("~~", "\"");
+			headerData = headerData.replace("~", "\'");
+			headerData = DealContext(headerData, ht, paramAlia);
+		}else
+			headerData = "";
+		//处理url.
+		apiUrl = DealUrl(apiUrl, ht, paramAlia);
+		///#endregion 处理变量. -替换已经有的参数
+		///#region 处理变量 - 处理数据源固定参数.
+		if (headerData.contains("@") || bodyData.contains("@"))
+		{
+			//获得参数.
+			SFApiParas paras = new SFApiParas();
+			paras.Retrieve("DBSrcNo", dbSrcNo);
+			for (SFApiPara para : paras.ToJavaList())
+			{
+				// ApiParaModel @0=常量@1=业务单元@2=SQL表达式
+				if (para.getApiParaModel() == 0)
+				{
+					ht.put(para.getAttrKey(), para.getExpDoc());
+					continue;
+				}
+				//如果是业务单元: ApiParaModel= @0=常量@1=业务单元@2=SQL表达式
+				if (para.getApiParaModel() == 1)
+				{
+					// 是存储到cookes里面的
+					if (para.getApiParaStore() == 0)
+					{
+						String val = WebUser.GetSessionByKey(para.getAttrKey() + "_" + dbSrcNo, null);
+						if (val != null)
+						{
+							ht.put(para.getAttrKey(), val);
+							continue;
+						}
+					}
+					//获取值.
+					BuessUnitBase enBuesss = bp.sys.base.Glo.GetBuessUnitEntityByEnName(para.getExpDoc());
+					enBuesss.HisSFDSrc=mysrc;
+					enBuesss.BodyDoc=bodyData;
+					enBuesss.HeardDoc=headerData;
+					Object tempVar = enBuesss.DoIt();
+					String val2 = tempVar instanceof String ? (String)tempVar : null;
+					if (para.getApiParaStore() == 0)
+					{
+						WebUser.SetSessionByKey(para.getAttrKey() + "_" + dbSrcNo, val2);
+					}
+					ht.put(para.getAttrKey(), val2);
+					continue;
+				}
+
+				//如果是SQL表达式。
+				if (para.getApiParaModel() == 2)
+				{
+					// 是存储到cookes里面的
+					if (para.getApiParaStore() == 0)
+					{
+						String val = WebUser.GetSessionByKey(para.getAttrKey() + "_" + dbSrcNo, null);
+						if (val != null)
+						{
+							ht.put(para.getAttrKey(), val);
+							continue;
+						}
+					}
+					String sql = para.getExpDoc();
+					sql = bp.difference.Glo.DealExp(sql, ht);
+					String val2 = DBAccess.RunSQLReturnStringIsNull(sql, null);
+					if (val2 == null)
+					{
+						throw new RuntimeException("err@获取系统参数期间出现错误:SQL表达式:" + sql + ",没有获得数据.");
+					}
+
+					if (para.getApiParaStore() == 0)
+					{
+						WebUser.SetSessionByKey(para.getAttrKey() + "_" + dbSrcNo, val2);
+					}
+					ht.put(para.getAttrKey(), val2);
+					continue;
+				}
+			}
+			bodyData = DealContext(bodyData, ht, paramAlia);
+			headerData = DealContext(headerData, ht, paramAlia);
+		}
+		///#endregion 处理变量 - 处理数据源固定参数.
+		//调用通用的处理模式.
+		String data = Data_WebApi_Gener(ht, requestMethod, dbSrcNo, apiUrl, paramAlia, bodyData, headerData);
+		if (DataType.IsNullOrEmpty(data) == true)
+		{
+			throw new RuntimeException("err@数据错误:requestMethod:[" + requestMethod + "]apiUrl:[" + apiUrl + "],bodyData=[" + bodyData + "],headerData=[" + headerData + "]");
+		}
+		//如果不需要格式转换，按照ccbpm的标准开发的.
+		if (mysrc.getWebApiResultModel()== 0)
+		{
+			try
+			{
+				JSONObject jsonObject = JSONObject.fromObject(data);
+
+				ResultObj obj = new ResultObj();
+				obj.code = jsonObject.getInt("code")==0?200:jsonObject.getInt("code"); // 200=执行成功, 404=配置错误，500=执行错误.
+				obj.message = jsonObject.getString("message");
+				obj.data = jsonObject.getString("data");
+				return obj;
+			}
+			catch (RuntimeException ex)
+			{
+				ResultObj obj = new ResultObj();
+				obj.code = 500;
+				obj.message = "数据转换失败,使用标准格式转换出现错误.";
+				obj.data = "错误内容:" + ex.getMessage() + " 原始数据:" + data;
+				return obj;
+			}
+		}
+		//如果需要自定义格式转换.
+		if (mysrc.getWebApiResultModel() == 1)
+		{
+			BuessUnitBase enBuesss = bp.sys.base.Glo.GetBuessUnitEntityByEnName(mysrc.getWebApiResultObjEnName());
+			enBuesss.WebApiDBSrcUrl = apiUrl;
+			enBuesss.HisSFDSrc = mysrc;
+			enBuesss.BodyDoc = bodyData;
+			enBuesss.HeardDoc = headerData;
+			enBuesss.resultData = data;
+			enBuesss.DoIt();
+			if (enBuesss.resultObj == null)
+			{
+				throw new RuntimeException("数据获取成功,对结果进行结果标准转换错误:使用方法[" + mysrc.getWebApiResultObjEnName() + "],数据结果:" + data);
+			}
+			return enBuesss.resultObj;
+		}
+
+		throw new RuntimeException("err@没有判断的格式转换模式：" + mysrc.getWebApiResultModel());
+	}
+	private static String DealContext(String bodyData, Hashtable ht, String paramAlia)
+	{
+		if (DataType.IsNullOrEmpty(bodyData))
+		{
+			bodyData = "";
+		}
+		bodyData = bodyData.replace("~~", "\"");
+		bodyData = bodyData.replace("~", "\"");
+		if (DataType.IsNullOrEmpty(bodyData) == false)
+		{
+			bodyData = bodyData.replace("@WebUser.No", WebUser.getNo());
+			bodyData = bodyData.replace("@WebUser.Name", WebUser.getName());
+			bodyData = bodyData.replace("@WebUser.DeptNo", WebUser.getDeptNo());
+			bodyData = bodyData.replace("@WebUser.DeptName", WebUser.getDeptName());
+			bodyData = bodyData.replace("@WebUser.OrgNo", WebUser.getOrgNo());
+			bodyData = bodyData.replace("@WebUser.Token", WebUser.getToken());
+
+			for (Object key : ht.keySet())
+			{
+				bodyData = bodyData.replace("@" + key, ht.get(key).toString());
+			}
+			//没有替换的@值，并且配置了别名
+			if (bodyData.contains("@") == true && DataType.IsNullOrEmpty(paramAlia) == false)
+			{
+				AtPara atpara = new AtPara(paramAlia);
+				for (String key : atpara.getHisHT().keySet())
+				{
+					String alias = atpara.GetValStrByKey(key);
+					String[] strs = alias.split("[,]", -1);
+					for (String str : strs)
+					{
+						if (DataType.IsNullOrEmpty(str) == true)
+						{
+							continue;
+						}
+						bodyData = bodyData.replace("@" + key, ht.get(str).toString());
+					}
+				}
+			}
+		}
+		return bodyData;
+	}
+
+
+	private static String DealUrl(String apiUrl, Hashtable ht, String paramAlia)
+	{
+		apiUrl = apiUrl.replace("@WebUser.No", WebUser.getNo());
+		apiUrl = apiUrl.replace("@WebUser.Name", WebUser.getName());
+		apiUrl = apiUrl.replace("@WebUser.DeptNo", WebUser.getDeptNo());
+		apiUrl = apiUrl.replace("@WebUser.DeptName", WebUser.getDeptName());
+		apiUrl = apiUrl.replace("@WebUser.OrgNo", WebUser.getOrgNo());
+		apiUrl = apiUrl.replace("@WebUser.Token", WebUser.getToken());
+
+		if (apiUrl.contains("{") == true)
+		{
+			for (Object key : ht.keySet())
+			{
+				apiUrl = apiUrl.replace("{" + key + "}", ht.get(key).toString());
+			}
+		}
+		else
+		{
+			for (Object key : ht.keySet())
+			{
+				apiUrl = apiUrl.replace("@" + key, ht.get(key).toString());
+			}
+		}
+
+		//没有替换的@值，并且配置了别名
+		if (apiUrl.contains("@") == true && DataType.IsNullOrEmpty(paramAlia) == false)
+		{
+			AtPara atpara = new AtPara(paramAlia);
+			for (String key : atpara.getHisHT().keySet())
+			{
+				String alias = atpara.GetValStrByKey(key);
+				String[] strs = alias.split("[,]", -1);
+				for (String str : strs)
+				{
+					if (DataType.IsNullOrEmpty(str) == true)
+					{
+						continue;
+					}
+					apiUrl = apiUrl.replace("@" + key, ht.get(str).toString());
+				}
+			}
+		}
+		apiUrl = apiUrl.replace("//", "/");
+		apiUrl = apiUrl.replace("//", "/");
+		apiUrl = apiUrl.replace(":/", "://");
+		return apiUrl;
+	}
+	private static String Data_WebApi_Gener(java.util.Hashtable ht, String requestMethod, String sfDBSrcNo, String apiUrl, String paramAlia, String bodyData)
+	{
+		return Data_WebApi_Gener(ht, requestMethod, sfDBSrcNo, apiUrl, paramAlia, bodyData, "");
+	}
+
+	private static String Data_WebApi_Gener(java.util.Hashtable ht, String requestMethod, String sfDBSrcNo, String apiUrl, String paramAlia)
+	{
+		return Data_WebApi_Gener(ht, requestMethod, sfDBSrcNo, apiUrl, paramAlia, "", "");
+	}
+
+	private static String Data_WebApi_Gener(java.util.Hashtable ht, String requestMethod, String sfDBSrcNo, String apiUrl)
+	{
+		return Data_WebApi_Gener(ht, requestMethod, sfDBSrcNo, apiUrl, "", "", "");
+	}
+
+	private static String Data_WebApi_Gener(Hashtable ht, String requestMethod, String sfDBSrcNo, String apiUrl, String paramAlia, String bodyData, String headerData)
+	{
+		try
+		{
+			///#region  GET 解析路径变量 /{xxx}/{yyy} ? xxx=xxx
+			if (requestMethod.toUpperCase().equals("GET") == true)
+			{
+				return bp.tools.PubGlo.HttpPostConnect(apiUrl, "", requestMethod);
+			}
+			///#endregion GET 解析路径变量 /{xxx}/{yyy} ? xxx=xxx
+
+			return bp.tools.PubGlo.HttpPostConnect(apiUrl, bodyData, "POST", true, headerData);
+		}
+		catch (RuntimeException ex)
+		{
+			return ex.getMessage();
+		} catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+	///可以重写的表单事件.
+	/**
+	 执行的事件
+
+	 param frmID
+	 param en
+	*/
+	public static String FrmEvent_LoadBefore(String frmID, Entity en)
+	{
+		return null;
+	}
+	/**
+	 装载填充的事件.
+
+	 param frmID
+	 param en
+	*/
+	public static String FrmEvent_FrmLoadAfter(String frmID, Entity en)
+	{
+		return null;
+	}
+	/**
+	 保存前事件
+
+	 param frmID
+	 param en
+	*/
+	public static String FrmEvent_SaveBefore(String frmID, Entity en)
+	{
+		return null;
+	}
+	/**
+	 保存后事件
+
+	 param frmID
+	 param en
+	*/
+	public static String FrmEvent_SaveAfter(String frmID, Entity en)
+	{
+		return null;
+	}
+
+	public static String FrmBill_CheckStart(String frmID, Entity en)
+	{
+		return null;
+	}
+	/**
+	 单据实体审核结束以后
+
+	 @param frmID 单据ID
+	 @param en 实体
+	 */
+	public static String FrmBill_CheckOver(String frmID, Entity en)
+	{
+		return null;
+	}
+	/// <summary>
+	/// 单据重新审核(回滚)
+	/// </summary>
+	/// <param name="frmID"></param>
+	/// <param name="en"></param>
+	/// <returns></returns>
+	public static String FrmBill_Reback(String frmID, Entity en)
+	{
+		return null;
+	}
+	/**
+	 单据实体撤销审核
+
+	 @param frmID
+	 @param en
+	 */
+	public static String FrmBill_UnSend(String frmID, Entity en)
+	{
+		return null;
+	}
+	public static String FrmBill_OverBefore(String frmID, Entity en)
+	{
+		return null;
+	}
+	public static String FrmBill_OverAfter(String frmID, Entity en)
+	{
+		return null;
+	}
+
+		/// 可以重写的表单事件.
+}
