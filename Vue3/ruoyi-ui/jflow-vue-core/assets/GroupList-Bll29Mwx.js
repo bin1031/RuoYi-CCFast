@@ -1,1 +1,0 @@
-import{as as e}from"./entry/index-C_RM7np7-1736749489674.js";const t={name:"GroupList"};function o(_,n,s,c,a,p){return null}const r=e(t,[["render",o]]),i=Object.freeze(Object.defineProperty({__proto__:null,default:r},Symbol.toStringTag,{value:"Module"}));export{i as _};
