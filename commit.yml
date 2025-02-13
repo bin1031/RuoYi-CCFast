@@ -2,10 +2,40 @@
 branches: {
   }
 fileChange:
-  /README.md:
-    newFile: !uuid 'caffc20e2098760e5ed4efbfb3d38a182f2ee4f0'
-    oldFile: !uuid '83268223d2f85b0521b79d94ef04a1cb4dae3de4'
-gitCommitId: !uuid '680684bf38a89ea717b539076aaac2c19d83da54'
+  /Vue3:
+    newFile: !uuid '49ffc843fee12c5a81948c1afa6326a1d8095c2f'
+    oldFile: !uuid 'cc130622b14a49b898c7ddc08e3f5fdf3cfa2f90'
+  /Vue3/ruoyi-admin:
+    newFile: !uuid 'b594b3975d69e2099bb6ccacd036991624e6f943'
+    oldFile: !uuid '0a8b410938c3cbeda978bd530d4e74cf919533e0'
+  /Vue3/ruoyi-admin/pom.xml:
+    newFile: !uuid '7d5d9c738f63b14d0284664deac03d4ded4ec621'
+    oldFile: !uuid '670f0eff233e09d891342bad746c9e9d313ff0ca'
+  /Vue3/ruoyi-admin/src:
+    newFile: !uuid 'c3b6cc4a485574eb74aae230545787587ca48c12'
+    oldFile: !uuid '24df1b2f4aaa95d241b23f302fc7b1b9457d21aa'
+  /Vue3/ruoyi-admin/src/main:
+    newFile: !uuid 'e4764fb4aed35608870b204eb4b7b810dccf961a'
+    oldFile: !uuid 'ffacf40a506e69016bb0306a58641fd7084499ac'
+  /Vue3/ruoyi-admin/src/main/webapp:
+    newFile: !uuid '77dec392a2c882f8738cc2e36349ad839509b373'
+    oldFile: !uuid 'b9fd4bbadd7b88faba165729dfaa238dbc7c0679'
+  /Vue3/ruoyi-admin/src/main/webapp/WEB-INF:
+    newFile: !uuid '28a1f985557b99a2735a508246cc3a2a583f74d3'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/WEB-INF/lib:
+    newFile: !uuid 'aa91a6b8a0037f4011149fdb54f4a5027a6bdae2'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/WEB-INF/lib/DmJdbcDriver18.jar:
+    newFile: !uuid '7a08f470ddd0a87441244161d12340e5dd01b19e'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/WEB-INF/lib/aspose-slides-19.3.jar:
+    newFile: !uuid '04ac358d4235de670d30bea8dc55b6b391a44b56'
+    oldFile: null
+  /Vue3/ruoyi-admin/src/main/webapp/WEB-INF/lib/aspose-words-15.8.0-jdk16.jar:
+    newFile: !uuid 'c0e699fc5f6b32b6570c9f785d7c2f3c5b4954e2'
+    oldFile: null
+gitCommitId: !uuid '56f916e9b3b6dd74ce9e09e842bd37ac0d43f62b'
 renames: {
   }
-revisionId: 372
+revisionId: 373
