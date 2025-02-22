@@ -44,7 +44,7 @@ public enum FieldType
 	// 关联表格附件
 	RefAthTable;
 
-	public static final int SIZE = java.lang.Integer.SIZE;
+	public static final int SIZE = Integer.SIZE;
 
 	public int getValue()
 	{

@@ -61,7 +61,7 @@ public class WorkFlow
 	*/
 	public final boolean ItIsCanDoCurrentWork(String empId) throws Exception {
 		WorkNode wn = this.GetCurrentWorkNode();
-		return bp.wf.Dev2Interface.Flow_IsCanDoCurrentWork(wn.getWorkID(), empId);
+		return Dev2Interface.Flow_IsCanDoCurrentWork(wn.getWorkID(), empId);
 
 			///#region 使用dev2InterFace 中的算法
 		//return true;
@@ -147,7 +147,7 @@ public class WorkFlow
 		{
 			GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
 
-			bp.wf.Node nd = new Node(gwf.getNodeID());
+			Node nd = new Node(gwf.getNodeID());
 			Work wk = nd.getHisWork();
 			wk.setOID(this.getWorkID());
 			wk.RetrieveFromDBSources();
@@ -170,7 +170,7 @@ public class WorkFlow
 			DBAccess.RunSQL(sql);
 
 			//设置产生的工作流程为.
-			gwf.setWFState(bp.wf.WFState.Delete);
+			gwf.setWFState(WFState.Delete);
 			gwf.Update();
 
 			//调用结束后事件.
@@ -200,7 +200,7 @@ public class WorkFlow
 			GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
 
 			//回复数据.
-			bp.wf.Dev2Interface.Flow_DoRebackWorkFlow(gwf.getFlowNo(), gwf.getWorkID(), gwf.getNodeID(), msg);
+			Dev2Interface.Flow_DoRebackWorkFlow(gwf.getFlowNo(), gwf.getWorkID(), gwf.getNodeID(), msg);
 
 			WorkNode wn = new WorkNode(getWorkID(), gwf.getNodeID());
 			wn.AddToTrack(ActionType.UnDeleteFlowByFlag, WebUser.getNo(), WebUser.getName(), wn.getHisNode().getNodeID(), wn.getHisNode().getName(), msg);
@@ -313,7 +313,7 @@ public class WorkFlow
 			gwfs.Retrieve(GenerWorkFlowAttr.PWorkID, workID, null);
 			for (GenerWorkFlow item : gwfs.ToJavaList())
 			{
-				bp.wf.Dev2Interface.Flow_DoDeleteFlowByReal(item.getWorkID(), true);
+				Dev2Interface.Flow_DoDeleteFlowByReal(item.getWorkID(), true);
 			}
 		}
 
@@ -515,7 +515,7 @@ public class WorkFlow
 			throw new RuntimeException("err@错误：该流程应不存在");
 		}
 
-		bp.wf.Flow fl = new Flow(gwf.getFlowNo());
+		Flow fl = new Flow(gwf.getFlowNo());
 		String toEmps = gwf.getEmps().replace('@', ','); //流程的所有处理人
 		if (i != 0)
 		{
@@ -558,7 +558,7 @@ public class WorkFlow
 				MapData md = new MapData(frmNode.getFrmID());
 				DBAccess.RunSQL("DELETE FROM " + md.getPTable() + " WHERE OID=" + workid);
 			}
-			catch (java.lang.Exception e)
+			catch (Exception e)
 			{
 
 			}
@@ -622,7 +622,7 @@ public class WorkFlow
 				{
 					DBAccess.RunSQL("DELETE FROM " + dtl.getPTable() + " WHERE RefPK = " + workid );
 				}
-				catch (java.lang.Exception e2)
+				catch (Exception e2)
 				{
 				}
 			}
@@ -635,7 +635,7 @@ public class WorkFlow
 			{
 				DBAccess.RunSQL("DELETE FROM " + dtl.getPTable() + " WHERE RefPK = " + workid );
 			}
-			catch (java.lang.Exception e3)
+			catch (Exception e3)
 			{
 			}
 		}
@@ -908,7 +908,7 @@ public class WorkFlow
 				MapData md = new MapData(nd.getFrmID());
 				DBAccess.RunSQL("DELETE FROM " + md.getPTable() + " WHERE OID=" + this.getWorkID());
 			}
-			catch (java.lang.Exception e)
+			catch (Exception e)
 			{
 			}
 		}
@@ -954,7 +954,7 @@ public class WorkFlow
 					{
 						DBAccess.RunSQL("DELETE FROM " + dtl.getPTable() + " WHERE RefPk = " + this.getWorkID());
 					}
-					catch (java.lang.Exception e2)
+					catch (Exception e2)
 					{
 					}
 				}
@@ -1077,7 +1077,7 @@ public class WorkFlow
 
 			for (GenerWorkFlow item : gwfs.ToJavaList())
 			{
-				bp.wf.Dev2Interface.Flow_DoDeleteFlowByReal(item.getWorkID(), true);
+				Dev2Interface.Flow_DoDeleteFlowByReal(item.getWorkID(), true);
 			}
 		}
 
@@ -1148,7 +1148,7 @@ public class WorkFlow
 
 			for (GenerWorkerList item : wls.ToJavaList())
 			{
-				bp.wf.Dev2Interface.Port_SendMsg(item.getEmpNo(), "流程恢复通知:" + gwf.getTitle(), "该流程[" + gwf.getTitle() + "]，请打开待办处理.", "rback");
+				Dev2Interface.Port_SendMsg(item.getEmpNo(), "流程恢复通知:" + gwf.getTitle(), "该流程[" + gwf.getTitle() + "]，请打开待办处理.", "rback");
 			}
 		}
 		catch (RuntimeException ex)
@@ -1335,7 +1335,7 @@ public class WorkFlow
 		{
 			if (rpt != null)
 			{
-				stopMsg += bp.wf.Glo.DealExp(exp, rpt, null);
+				stopMsg += Glo.DealExp(exp, rpt, null);
 			}
 		}
 
@@ -1597,7 +1597,7 @@ public class WorkFlow
 			}
 			emps += wl.getEmpNo() + "," + wl.getEmpName() + ";";
 			//写入消息。
-			bp.wf.Dev2Interface.Port_SendMsg(wl.getEmpNo(), this.getHisGenerWorkFlow().getTitle(), fixMsg, "Fix" + wl.getWorkID(), "Fix", wl.getFlowNo(), wl.getNodeID(), wl.getWorkID(), wl.getFID());
+			Dev2Interface.Port_SendMsg(wl.getEmpNo(), this.getHisGenerWorkFlow().getTitle(), fixMsg, "Fix" + wl.getWorkID(), "Fix", wl.getFlowNo(), wl.getNodeID(), wl.getWorkID(), wl.getFID());
 		}
 
 		/* 执行 WF_GenerWorkFlow 冻结. */
@@ -2127,7 +2127,7 @@ public class WorkFlow
 			gwl = wl;
 
 			//写入消息。
-			bp.wf.Dev2Interface.Port_SendMsg(wl.getEmpNo(), title, title, "Hungup" + wl.getWorkID(), bp.wf.SMSMsgType.Hungup, wl.getFlowNo(), wl.getNodeID(), wl.getWorkID(), wl.getFID());
+			Dev2Interface.Port_SendMsg(wl.getEmpNo(), title, title, "Hungup" + wl.getWorkID(), SMSMsgType.Hungup, wl.getFlowNo(), wl.getNodeID(), wl.getWorkID(), wl.getFID());
 		}
 
 		/* 执行 WF_GenerWorkFlow 挂起. */
@@ -2300,7 +2300,7 @@ public class WorkFlow
 			emps += wl.getEmpNo() + "," + wl.getEmpName() + ";";
 
 			//写入消息。
-			bp.wf.Dev2Interface.Port_SendMsg(wl.getEmpNo(), title, msg, "RejectHungup" + wl.getNodeID() + this.getWorkID(), bp.wf.SMSMsgType.RejectHungup, getHisGenerWorkFlow().getFlowNo(), getHisGenerWorkFlow().getNodeID(), this.getWorkID(), this.getFID());
+			Dev2Interface.Port_SendMsg(wl.getEmpNo(), title, msg, "RejectHungup" + wl.getNodeID() + this.getWorkID(), SMSMsgType.RejectHungup, getHisGenerWorkFlow().getFlowNo(), getHisGenerWorkFlow().getNodeID(), this.getWorkID(), this.getFID());
 		}
 
 		// 记录日志..

@@ -837,7 +837,7 @@ public class FlowExt extends EntityNoName
 				MapData md = new MapData(frmNode.getFrmID());
 				DBAccess.RunSQL("DELETE FROM " + md.getPTable() + " WHERE OID=" + workid);
 			}
-			catch (java.lang.Exception e)
+			catch (Exception e)
 			{
 
 			}
@@ -884,7 +884,7 @@ public class FlowExt extends EntityNoName
 				Work wk = nd.getHisWork();
 				DBAccess.RunSQL("DELETE FROM " + wk.getEnMap().getPhysicsTable() + " Where OID=" + workid);
 			}
-			catch (java.lang.Exception e2)
+			catch (Exception e2)
 			{
 
 			}
@@ -895,7 +895,7 @@ public class FlowExt extends EntityNoName
 				{
 					DBAccess.RunSQL("DELETE FROM " + dtl.getPTable() + " WHERE RefPK=" + workid);
 				}
-				catch (java.lang.Exception e3)
+				catch (Exception e3)
 				{
 
 				}
@@ -1326,7 +1326,7 @@ public class FlowExt extends EntityNoName
 		wks.RetrieveAllFromDBSource(WorkAttr.Rec);
 		String table = nd.getHisWork().getEnMap().getPhysicsTable();
 		String tableRpt = "ND" + Integer.parseInt(this.getNo()) + "Rpt";
-		bp.sys.MapData md = new bp.sys.MapData(tableRpt);
+		MapData md = new MapData(tableRpt);
 		for (Entity en : wks)
 		{
 			Work wk=(Work)en;
@@ -1339,7 +1339,7 @@ public class FlowExt extends EntityNoName
 					Emp emp = new Emp(rpt.getFlowStarter());
 					WebUser.SignInOfGener(emp, "CH", false, false, null, null);
 				}
-				catch (java.lang.Exception e)
+				catch (Exception e)
 				{
 					continue;
 				}
@@ -1390,7 +1390,7 @@ public class FlowExt extends EntityNoName
 					Emp emp = new Emp(wk.getRec());
 					WebUser.SignInOfGener(emp, "CH", false, false, null, null);
 				}
-				catch (java.lang.Exception e)
+				catch (Exception e)
 				{
 					continue;
 				}
@@ -1656,7 +1656,7 @@ public class FlowExt extends EntityNoName
 	protected boolean beforeUpdate() throws Exception
 	{
 		//检查设计流程权限,集团模式下，不是自己创建的流程，不能设计流程.
-		bp.wf.template.TemplateGlo.CheckPower(this.getNo());
+		TemplateGlo.CheckPower(this.getNo());
 
 		//更新流程版本
 		Flow.UpdateVer(this.getNo());
@@ -1673,7 +1673,7 @@ public class FlowExt extends EntityNoName
 
 			this.setFlowEventEntity(Glo.GetFlowEventEntityStringByFlowMark(flowMark));
 		}
-		catch (java.lang.Exception e)
+		catch (Exception e)
 		{
 			this.setFlowEventEntity("");
 		}
@@ -1948,7 +1948,7 @@ public class FlowExt extends EntityNoName
 				continue;
 			}
 
-			bp.wf.template.FrmNodeComponent fnd = new FrmNodeComponent(nd.getNodeID());
+			FrmNodeComponent fnd = new FrmNodeComponent(nd.getNodeID());
 
 			//判断是否是最后一个节点.
 			if (nd.getItIsEndNode() == true || nd.getHisToNodes().size()== 0)

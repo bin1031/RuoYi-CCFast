@@ -198,9 +198,9 @@ public class Conds extends Entities
 
 	 @return List
 	*/
-	public final java.util.List<Cond> ToJavaList()
+	public final List<Cond> ToJavaList()
 	{
-		return (java.util.List<Cond>)(Object)this;
+		return (List<Cond>)(Object)this;
 	}
 	/**
 	 转化成list

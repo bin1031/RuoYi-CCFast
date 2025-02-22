@@ -33,9 +33,9 @@ public class ExtContrals extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<ExtContral> ToJavaList()
+	public final List<ExtContral> ToJavaList()
 	{
-		return (java.util.List<ExtContral>)(Object)this;
+		return (List<ExtContral>)(Object)this;
 	}
 	/** 
 	 转化成list

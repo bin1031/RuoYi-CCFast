@@ -372,14 +372,13 @@ public class SendReturnObjs extends ArrayList<SendReturnObj>
 
 			if (item.MsgOfHtml != null)
 			{
-				msg += "@" + item.MsgOfHtml;
+				msg += "@" + item.MsgOfHtml.replaceAll("~", " ");
 				continue;
 			}
 
 			if (item.MsgOfText != null)
 			{
 				msg += "@" + item.MsgOfText;
-				continue;
 			}
 		}
 		msg = msg.replace("@@", "@");

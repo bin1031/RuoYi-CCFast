@@ -34,9 +34,9 @@ public class MyDeptFlows extends Entities
 	 
 	 @return List
 	*/
-	public final java.util.List<MyDeptFlow> ToJavaList()throws Exception
+	public final List<MyDeptFlow> ToJavaList()throws Exception
 	{
-		return (java.util.List<MyDeptFlow>)(Object)this;
+		return (List<MyDeptFlow>)(Object)this;
 	}
 	/** 
 	 转化成list

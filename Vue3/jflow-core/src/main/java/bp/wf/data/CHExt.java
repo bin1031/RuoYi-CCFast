@@ -208,7 +208,7 @@ public class CHExt extends EntityMyPK
 	 EnMap
 	*/
 	@Override
-	public bp.en.Map getEnMap()
+	public Map getEnMap()
 	{
 		if (this.get_enMap() != null)
 		{

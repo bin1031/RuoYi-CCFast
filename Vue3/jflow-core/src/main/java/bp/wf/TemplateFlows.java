@@ -34,9 +34,9 @@ public class TemplateFlows extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<TemplateFlow> ToJavaList()
+	public final List<TemplateFlow> ToJavaList()
 	{
-		return (java.util.List<TemplateFlow>)(Object)this;
+		return (List<TemplateFlow>)(Object)this;
 	}
 	/** 
 	 转化成 list

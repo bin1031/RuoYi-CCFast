@@ -272,23 +272,33 @@ public class ContextHolderUtils implements ApplicationContextAware, DisposableBe
 	}
 	public static void ResponseWriteFile(String filePath, String fileName, String contentType) throws IOException {
 		HttpServletResponse response = getResponse();
-		response.setContentType(contentType+";charset=utf8");
-		String name = PubClass.toUtf8String(getRequest(),fileName);
-		if(DataType.IsNullOrEmpty(name) || name.contains(" "))
-			throw new RuntimeException("文件名字不合法，含有空字符");
-		response.setHeader("Content-Disposition",
-				"attachment;filename=" + PubClass.toUtf8String(getRequest(),fileName));
-		response.setHeader("Connection", "close");
-		response.setHeader("Code", "OK");
-		InputStream in = new FileInputStream(new File(filePath));
-		OutputStream out = response.getOutputStream();
-		// 写文件
-		int b;
-		while ((b = in.read()) != -1) {
-			out.write(b);
+		response.reset();
+		try{
+			response.setContentType(contentType+";charset=utf8");
+			String name = PubClass.toUtf8String(getRequest(),fileName);
+			if(DataType.IsNullOrEmpty(name) || name.contains(" "))
+				throw new RuntimeException("文件名字不合法，含有空字符");
+			response.setHeader("Content-Disposition",
+					"attachment;filename=" + PubClass.toUtf8String(getRequest(),fileName));
+			response.setHeader("Connection", "close");
+			response.setHeader("Code", "OK");
+			InputStream in = new FileInputStream(new File(filePath));
+			OutputStream out = response.getOutputStream();
+			// 写文件
+			int b;
+			while ((b = in.read()) != -1) {
+				out.write(b);
+			}
+			in.close();
+			out.flush();
+			out.close();
+			response.reset();
+
+		}catch(Exception ex){
+			response.getWriter().flush();
+			response.getWriter().close();
+			ResponseWriteFile(filePath,fileName,contentType);
 		}
-		in.close();
-		out.close();
 
 	}
 

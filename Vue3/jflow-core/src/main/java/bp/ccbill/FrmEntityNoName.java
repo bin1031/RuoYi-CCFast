@@ -246,6 +246,7 @@ public class FrmEntityNoName extends EntityNoName
  		//#region 实体表单.
 		map.AddGroupAttr("实体表单");
 		map.AddTBInt("EntityType", 0, "实体类型", false, false);
+		map.AddTBInt("NoGenerModel", 0, "序号", false, false);
 
 		map.AddTBString(FrmEntityNoNameAttr.BillNoFormat, null, "实体编号规则", true, false, 0, 100, 20, true);
 		map.AddTBString(FrmBillAttr.SortColumns, null, "排序字段", true, false, 0, 100, 20, true);
@@ -634,20 +635,20 @@ public class FrmEntityNoName extends EntityNoName
     // #endregion 补充上流程字段。
 
     // #region 注册到外键表.
-		SFTable sf = new SFTable();
-		sf.SetValByKey("No", this.getNo());
-		if (sf.getIsExits() == false)
-		{
-			sf.setName(this.getName());
-			sf.setSrcType(DictSrcType.SQL);
-			sf.setSrcTable(this.getPTable());
-			sf.setColumnValue("No");
-			sf.setColumnText("Name");
-			sf.setSelectStatement("SELECT No, Name FROM  " + this.getPTable());
-			sf.SetPara("EnName", "TS.FrmUI.SFTableSQLNoName");
-
-			sf.Insert();
-		}
+//		SFTable sf = new SFTable();
+//		sf.SetValByKey("No", this.getNo());
+//		if (sf.getIsExits() == false)
+//		{
+//			sf.setName(this.getName());
+//			sf.setSrcType(DictSrcType.SQL);
+//			sf.setSrcTable(this.getPTable());
+//			sf.setColumnValue("No");
+//			sf.setColumnText("Name");
+//			sf.setSelectStatement("SELECT No, Name FROM  " + this.getPTable());
+//			sf.SetPara("EnName", "TS.FrmUI.SFTableSQLNoName");
+//
+//			sf.Insert();
+//		}
      //#endregion 注册到外键表
 	}
 }

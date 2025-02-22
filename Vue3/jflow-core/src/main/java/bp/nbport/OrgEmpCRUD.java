@@ -73,7 +73,7 @@ public class OrgEmpCRUD {
         String action = (String) jsonData.get("action");
         if("add".equals(action) || "update".equals(action)){
             //增加部门.
-            bp.nbport.DeptForJC dept = new bp.nbport.DeptForJC();
+            DeptForJC dept = new DeptForJC();
             dept.setNo(jsonData.get("orgCode").toString());
             if (dept.RetrieveFromDBSources() == 0)
             {
@@ -113,7 +113,7 @@ public class OrgEmpCRUD {
         String deptNo = jsonData.get("orgCode").toString();
         try {
             if ("add".equals(action) || "update".equals(action)) {
-                bp.nbport.DeptForJC dept = new bp.nbport.DeptForJC();
+                DeptForJC dept = new DeptForJC();
                 dept.setNo(deptNo);
                 if (dept.RetrieveFromDBSources() == 0) {
                     dept.setName("未同步");
@@ -123,7 +123,7 @@ public class OrgEmpCRUD {
                 }
 
                 //增加人员信息.
-                bp.nbport.EmpForJC emp = new bp.nbport.EmpForJC();
+                EmpForJC emp = new EmpForJC();
                 emp.setNo(userNo);
                 if (emp.RetrieveFromDBSources() == 0) {
                     emp.setName(jsonData.get("name").toString());

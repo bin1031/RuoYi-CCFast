@@ -35,7 +35,7 @@ public enum BlockModel
 	*/
 	SameLevelSubFlow(6);
 
-	public static final int SIZE = java.lang.Integer.SIZE;
+	public static final int SIZE = Integer.SIZE;
 
 	private int intValue;
 	private static java.util.HashMap<Integer, BlockModel> mappings;

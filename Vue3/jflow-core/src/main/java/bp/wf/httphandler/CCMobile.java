@@ -60,7 +60,7 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 		///#endregion 执行父类的重写方法.
 
 	public final String Login_Init() throws Exception {
-		bp.wf.httphandler.WF ace = new WF();
+		WF ace = new WF();
 		return ace.Login_Init();
 	}
 
@@ -115,7 +115,7 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 			{
 				/*如果包含昵称列,就检查昵称是否存在.*/
 				Paras ps = new Paras();
-				ps.SQL = "SELECT " + bp.sys.base.Glo.getUserNo() + " FROM Port_Emp WHERE NikeName=" + SystemConfig.getAppCenterDBVarStr() + "userNo";
+				ps.SQL = "SELECT " + Glo.getUserNo() + " FROM Port_Emp WHERE NikeName=" + SystemConfig.getAppCenterDBVarStr() + "userNo";
 				ps.Add("userNo", userNo, false);
 				String no = DBAccess.RunSQLReturnStringIsNull(ps, null);
 				if (no == null)
@@ -134,7 +134,7 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 			{
 				/*如果包含昵称列,就检查昵称是否存在.*/
 				Paras ps = new Paras();
-				ps.SQL = "SELECT " + bp.sys.base.Glo.getUserNo() + " FROM Port_Emp WHERE Tel=" + SystemConfig.getAppCenterDBVarStr() + "userNo";
+				ps.SQL = "SELECT " + Glo.getUserNo() + " FROM Port_Emp WHERE Tel=" + SystemConfig.getAppCenterDBVarStr() + "userNo";
 				ps.Add("userNo", userNo, false);
 				//String sql = "SELECT No FROM Port_Emp WHERE NikeName='" + userNo + "'";
 				String no = DBAccess.RunSQLReturnStringIsNull(ps, null);
@@ -258,7 +258,7 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 				this.RefreshACK(rt, no);
 			}
 			//执行登录
-			bp.wf.Dev2Interface.Port_Login(no);
+			Dev2Interface.Port_Login(no);
 			String token = Dev2Interface.Port_GenerToken();
 			ht.put("code", 200);
 			ht.put("msg", "校验通过，进入首页");
@@ -287,7 +287,7 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 		Hashtable<String, Object> ht = new Hashtable<>();
 		try {
 			// 查询有没有这个用户
-			bp.port.Emp emp = new Emp();
+			Emp emp = new Emp();
 			emp.setUserID(userNo);
 			boolean isExist = emp.RetrieveFromDBSources() != 0;
 			if (!isExist && DBAccess.IsExitsTableCol("Port_Emp", "Tel"))
@@ -348,7 +348,7 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 				}
 
 				//执行登录
-				bp.wf.Dev2Interface.Port_Login(emp.getNo());
+				Dev2Interface.Port_Login(emp.getNo());
 				String token = Dev2Interface.Port_GenerToken();
 				ht.put("code", 200);
 				ht.put("msg", "认证成功");
@@ -463,7 +463,7 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 			{
 				/*如果包含昵称列,就检查昵称是否存在.*/
 				Paras ps = new Paras();
-				ps.SQL = "SELECT " + bp.sys.base.Glo.getUserNo() + " FROM Port_Emp WHERE NikeName=" + SystemConfig.getAppCenterDBVarStr() + "userNo";
+				ps.SQL = "SELECT " + Glo.getUserNo() + " FROM Port_Emp WHERE NikeName=" + SystemConfig.getAppCenterDBVarStr() + "userNo";
 				ps.Add("userNo", userNo, false);
 				//String sql = "SELECT No FROM Port_Emp WHERE NikeName='" + userNo + "'";
 				String no = DBAccess.RunSQLReturnStringIsNull(ps, null);
@@ -483,7 +483,7 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 			{
 				/*如果包含昵称列,就检查昵称是否存在.*/
 				Paras ps = new Paras();
-				ps.SQL = "SELECT " + bp.sys.base.Glo.getUserNo() + " FROM Port_Emp WHERE Tel=" + SystemConfig.getAppCenterDBVarStr() + "userNo";
+				ps.SQL = "SELECT " + Glo.getUserNo() + " FROM Port_Emp WHERE Tel=" + SystemConfig.getAppCenterDBVarStr() + "userNo";
 				ps.Add("userNo", userNo, false);
 				//String sql = "SELECT No FROM Port_Emp WHERE NikeName='" + userNo + "'";
 				String no = DBAccess.RunSQLReturnStringIsNull(ps, null);
@@ -610,13 +610,13 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 		DataTable dt = DBAccess.RunSQLReturnTable(sql);
 		dt.setTableName("Flows");
 		//把列名转化成区分大小写.
-		if (bp.difference.SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase)
+		if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase)
 		{
 			dt.Columns.get("FK_FLOW").ColumnName = "FK_Flow";
 			dt.Columns.get("FLOWNAME").ColumnName = "FlowName";
 			dt.Columns.get("ICON").ColumnName = "Icon";
 		}
-		if (bp.difference.SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase)
+		if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase)
 		{
 			dt.Columns.get("fk_flow").ColumnName = "FK_Flow";
 			dt.Columns.get("flowname").ColumnName = "FlowName";
@@ -650,7 +650,7 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 			}
 
 			//找到关于系统的控制权限集合.
-			bp.en.Entities tempVar = pcs.GetEntitiesByKey(PowerCenterAttr.CtrlPKVal, item.getNo());
+			Entities tempVar = pcs.GetEntitiesByKey(PowerCenterAttr.CtrlPKVal, item.getNo());
 			PowerCenters mypcs = tempVar instanceof PowerCenters ? (PowerCenters)tempVar : null;
 			//如果没有权限控制的描述，就默认有权限.
 			if (mypcs == null)
@@ -713,7 +713,7 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 		}
 		DataTable sysDt = systemsCopy.ToDataTableField("Systems");
 		//把列名转化成区分大小写.
-		if (bp.difference.SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase)
+		if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase)
 		{
 			sysDt.Columns.get("NO").ColumnName = "No";
 			sysDt.Columns.get("NAME").ColumnName = "Name";
@@ -722,7 +722,7 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 			sysDt.Columns.get("ORGNO").ColumnName = "OrgNo";
 			sysDt.Columns.get("IDX").ColumnName = "Idx";
 		}
-		if (bp.difference.SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase)
+		if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase)
 		{
 			sysDt.Columns.get("no").ColumnName = "No";
 			sysDt.Columns.get("name").ColumnName = "Name";
@@ -752,7 +752,7 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 		dt.Columns.get(0).ColumnName = "TSpan";
 		dt.Columns.get(1).ColumnName = "Num";
 
-		String sql = "SELECT IntKey as No, Lab as Name FROM " + bp.sys.base.Glo.SysEnum() + " WHERE EnumKey='TSpan'";
+		String sql = "SELECT IntKey as No, Lab as Name FROM " + Glo.SysEnum() + " WHERE EnumKey='TSpan'";
 		DataTable dt1 = DBAccess.RunSQLReturnTable(sql);
 		for (DataRow dr : dt.Rows)
 		{
@@ -765,7 +765,7 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 		return bp.tools.Json.ToJson(dt);
 	}
 	public final String MyFlow_Init() throws Exception {
-		bp.wf.httphandler.WF_MyFlow wfPage = new bp.wf.httphandler.WF_MyFlow();
+		WF_MyFlow wfPage = new WF_MyFlow();
 		return wfPage.MyFlow_Init();
 	}
 
@@ -875,7 +875,7 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 		}
 
 		Emp empOF = new Emp(wl.getEmpNo());
-		bp.web.WebUser.SignInOfGener(empOF, "CH", false, false, null, null);
+		WebUser.SignInOfGener(empOF, "CH", false, false, null, null);
 		return "url@CCMobileMyFlow.htm?FK_Flow=" + this.getFlowNo() + "&WorkID=" + this.getWorkID()  + "&FK_Node=" + wl.getNodeID() + "&FID=" + wl.getFID();
 		//return "MyFlow.htm?FK_Flow=" + wl.getFlowNo() + "&WorkID=" + wl.getWorkID() + "&FK_Node=" + wl.getNodeID() + "&FID=" + wl.getFID();
 	}
@@ -1021,7 +1021,7 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 		}
 		sqlWhere += "ORDER BY RDT DESC";
 
-		if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6  || bp.difference.SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
+		if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6  || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
 			sql = "SELECT NVL(WorkID, 0) WorkID,NVL(FID, 0) FID ,FK_Flow,FlowName,Title, NVL(WFSta, 0) WFSta,WFState,  Starter, StarterName,Sender,NVL(RDT, '2018-05-04 19:29') RDT,NVL(FK_Node, 0) FK_Node,NodeName, TodoEmps FROM (select * from WF_GenerWorkFlow where " + sqlWhere + ") where rownum <= 500";
 		}
@@ -1029,7 +1029,7 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 		{
 			sql = "SELECT  TOP 500 ISNULL(WorkID, 0) WorkID,ISNULL(FID, 0) FID ,FK_Flow,FlowName,Title, ISNULL(WFSta, 0) WFSta,WFState,  Starter, StarterName,Sender,ISNULL(RDT, '2018-05-04 19:29') RDT,ISNULL(FK_Node, 0) FK_Node,NodeName, TodoEmps FROM WF_GenerWorkFlow where " + sqlWhere;
 		}
-		else if (SystemConfig.getAppCenterDBType() == DBType.MySQL  || bp.difference.SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL  || bp.difference.SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
+		else if (SystemConfig.getAppCenterDBType() == DBType.MySQL  || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL  || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 		{
 			sql = "SELECT IFNULL(WorkID, 0) WorkID,IFNULL(FID, 0) FID ,FK_Flow,FlowName,Title, IFNULL(WFSta, 0) WFSta,WFState,  Starter, StarterName,Sender,IFNULL(RDT, '2018-05-04 19:29') RDT,IFNULL(FK_Node, 0) FK_Node,NodeName, TodoEmps FROM WF_GenerWorkFlow where " + sqlWhere + " LIMIT 500";
 		}
@@ -1100,7 +1100,7 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 		{
 			return DBAccess.RunSQLReturnString(ps);
 		}
-		catch (java.lang.Exception e)
+		catch (Exception e)
 		{
 			// 处理track表.
 			Track.CreateOrRepairTrackTable(fk_flow);
@@ -1133,7 +1133,7 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 		}
 		qo.Top = 50;
 
-		if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.UX || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
+		if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.UX || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
 			qo.DoQuery();
 			DataTable dt = gwfs.ToDataTableField("Ens");
@@ -1163,7 +1163,7 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 		try {
 			HashMap<String,Object> resultMap=new HashMap<>();
 			String randomCode = this.GetRequestVal("rcode");
-			bp.da.Log.DefaultLogWriteLine(LogType.Info, "钉钉Code:" + randomCode);
+			Log.DefaultLogWriteLine(LogType.Info, "钉钉Code:" + randomCode);
 			String webPath = "https://oapi.dingtalk.com/gettoken?appkey=" + SystemConfig.getDing_AppKey() + "&appsecret=" + SystemConfig.getDing_AppSecret();
 			//增加header参数
 			java.util.Map<String, String> headerMap = new Hashtable<>();
@@ -1179,7 +1179,7 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 			//获取人员信息
 			String url = "https://oapi.dingtalk.com/user/getuserinfo?access_token=" + token + "&code=" + randomCode;
 			String json = HttpClientUtil.doGet(url);
-			bp.da.Log.DefaultLogWriteLine(LogType.Info, "钉钉JSON:" + json);
+			Log.DefaultLogWriteLine(LogType.Info, "钉钉JSON:" + json);
 			JSONObject jd = JSONObject.fromObject(json);
 			//根据userid获取userinfo
 			if (!DataType.IsNullOrEmpty(jd.getString("userid"))) {
@@ -1193,30 +1193,30 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 
 				JSONObject userResult = userInfo.getJSONObject("result");
 				String tel = userResult.getString("mobile");
-				bp.da.Log.DefaultLogWriteLine(LogType.Info, "钉钉mobile:" + tel);
+				Log.DefaultLogWriteLine(LogType.Info, "钉钉mobile:" + tel);
 				bp.wf.weixin.Emp emp = new bp.wf.weixin.Emp();
 				if (emp.IsExit(EmpAttr.Tel, tel)) {
 					String userToken="";
 					if(SystemConfig.getCCBPMRunModel()== CCBPMRunModel.SAAS){
-						bp.wf.Dev2Interface.Port_Login(emp.getNo());
-						userToken=bp.wf.Dev2Interface.Port_GenerToken();
+						Dev2Interface.Port_Login(emp.getNo());
+						userToken= Dev2Interface.Port_GenerToken();
 					}else{
-						userToken=bp.wf.Dev2Interface.Port_GenerToken(emp.getNo());
-						bp.wf.Dev2Interface.Port_Login(emp.getNo());
+						userToken= Dev2Interface.Port_GenerToken(emp.getNo());
+						Dev2Interface.Port_Login(emp.getNo());
 					}
-					bp.da.Log.DefaultLogWriteLine(LogType.Info, "userToken:" + userToken);
+					Log.DefaultLogWriteLine(LogType.Info, "userToken:" + userToken);
 					return userToken;
 				}
 				else if(emp.IsExit(EmpAttr.No, jd.getString("userid"))){
 					String userToken = "";
 					if(SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS){
-						bp.wf.Dev2Interface.Port_Login(emp.getNo());
-						userToken = bp.wf.Dev2Interface.Port_GenerToken();
+						Dev2Interface.Port_Login(emp.getNo());
+						userToken = Dev2Interface.Port_GenerToken();
 					}else{
-						userToken = bp.wf.Dev2Interface.Port_GenerToken(emp.getNo());
-						bp.wf.Dev2Interface.Port_Login(emp.getNo());
+						userToken = Dev2Interface.Port_GenerToken(emp.getNo());
+						Dev2Interface.Port_Login(emp.getNo());
 					}
-					bp.da.Log.DefaultLogWriteLine(LogType.Info, "userToken1:" + userToken);
+					Log.DefaultLogWriteLine(LogType.Info, "userToken1:" + userToken);
 					return userToken;
 				}
 
@@ -1225,25 +1225,25 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 				if (emp.IsExit(EmpAttr.UserID, jd.getString("userid"))) {
 					String userToken="";
 					if(SystemConfig.getCCBPMRunModel()== CCBPMRunModel.SAAS){
-						bp.wf.Dev2Interface.Port_Login(emp.getNo());
-						userToken=bp.wf.Dev2Interface.Port_GenerToken();
+						Dev2Interface.Port_Login(emp.getNo());
+						userToken= Dev2Interface.Port_GenerToken();
 					}else{
-						userToken=bp.wf.Dev2Interface.Port_GenerToken(emp.getNo());
-						bp.wf.Dev2Interface.Port_Login(emp.getNo());
+						userToken= Dev2Interface.Port_GenerToken(emp.getNo());
+						Dev2Interface.Port_Login(emp.getNo());
 					}
-					bp.da.Log.DefaultLogWriteLine(LogType.Info, "userToken2:" + userToken);
+					Log.DefaultLogWriteLine(LogType.Info, "userToken2:" + userToken);
 					return userToken;
 				}
 				else if (emp.IsExit(EmpAttr.No, jd.getString("userid"))) {
 					String userToken="";
 					if(SystemConfig.getCCBPMRunModel()== CCBPMRunModel.SAAS){
-						bp.wf.Dev2Interface.Port_Login(emp.getNo());
-						userToken=bp.wf.Dev2Interface.Port_GenerToken();
+						Dev2Interface.Port_Login(emp.getNo());
+						userToken= Dev2Interface.Port_GenerToken();
 					}else{
-						userToken=bp.wf.Dev2Interface.Port_GenerToken(emp.getNo());
-						bp.wf.Dev2Interface.Port_Login(emp.getNo());
+						userToken= Dev2Interface.Port_GenerToken(emp.getNo());
+						Dev2Interface.Port_Login(emp.getNo());
 					}
-					bp.da.Log.DefaultLogWriteLine(LogType.Info, "userToken3:" + userToken);
+					Log.DefaultLogWriteLine(LogType.Info, "userToken3:" + userToken);
 					return userToken;
 				}
 			}
@@ -1251,7 +1251,7 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 			return bp.tools.Json.ToJson(resultMap);
 		} catch (Exception ex) {
 			System.out.println("钉钉请求异常信息:" +ex.toString());
-			bp.da.Log.DefaultLogWriteLine(LogType.Info, "钉钉请求异常信息:" + ex.toString());
+			Log.DefaultLogWriteLine(LogType.Info, "钉钉请求异常信息:" + ex.toString());
 			return "err@:获取用户id出错";
 		}
 	}
@@ -1265,16 +1265,16 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 		try {
 			String code = this.GetRequestVal("dcode");
 			String state = this.GetRequestVal("state"); // 执行标记.
-			bp.da.Log.DebugWriteError("参数dcode[" + code + "],state[" + state + "]");
+			Log.DebugWriteError("参数dcode[" + code + "],state[" + state + "]");
 
 
 			// 获取 AccessToken
 			String accessToken = WeiXinEntity.getAccessToken();
-			bp.da.Log.DebugWriteError("token:" + accessToken);
+			Log.DebugWriteError("token:" + accessToken);
 
 			// 获取userid
 			String userInfo = WeiXinEntity.getUserId(code, accessToken);
-			bp.da.Log.DebugWriteError("用户信息:" + userInfo);
+			Log.DebugWriteError("用户信息:" + userInfo);
 
 			JSONObject userObj = JSONObject.fromObject(userInfo);
 
@@ -1286,19 +1286,19 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 
 			bp.wf.weixin.Emp emp = new bp.wf.weixin.Emp();
 			// 判断帐号
-			if (emp.IsExit(bp.port.EmpAttr.No, userIdValue)) {
-				bp.wf.Dev2Interface.Port_Login(userIdValue);
-				return bp.wf.Dev2Interface.Port_GenerToken();
+			if (emp.IsExit(EmpAttr.No, userIdValue)) {
+				Dev2Interface.Port_Login(userIdValue);
+				return Dev2Interface.Port_GenerToken();
 			} else {
 				// 判断userid
-				if (emp.IsExit(bp.port.EmpAttr.UserID, userIdValue)) {
-					bp.wf.Dev2Interface.Port_Login(emp.getNo());
-					return bp.wf.Dev2Interface.Port_GenerToken();
+				if (emp.IsExit(EmpAttr.UserID, userIdValue)) {
+					Dev2Interface.Port_Login(emp.getNo());
+					return Dev2Interface.Port_GenerToken();
 				}
 			}
 			return ERROR_USER_VALIDATION_FAILED + "，用户[" + userIdValue + "] 不存在";
 		} catch (Exception ex) {
-			bp.da.Log.DebugWriteError(ex.getMessage());
+			Log.DebugWriteError(ex.getMessage());
 			return "err@" + ex.getMessage();
 		}
 	}
@@ -1320,11 +1320,11 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 			if (emp.IsExit(EmpAttr.Tel, Tel)) {
 				String userToken="";
 				if(SystemConfig.getCCBPMRunModel()== CCBPMRunModel.SAAS){
-					bp.wf.Dev2Interface.Port_Login(emp.getNo());
-					userToken=bp.wf.Dev2Interface.Port_GenerToken();
+					Dev2Interface.Port_Login(emp.getNo());
+					userToken= Dev2Interface.Port_GenerToken();
 				}else{
-					bp.wf.Dev2Interface.Port_Login(emp.getNo());
-					userToken=bp.wf.Dev2Interface.Port_GenerToken(emp.getNo());
+					Dev2Interface.Port_Login(emp.getNo());
+					userToken= Dev2Interface.Port_GenerToken(emp.getNo());
 				}
 				return userToken;
 			}

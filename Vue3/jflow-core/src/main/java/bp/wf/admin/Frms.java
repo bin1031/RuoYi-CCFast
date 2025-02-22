@@ -39,9 +39,9 @@ public class Frms extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<Frm> ToJavaList()
+	public final List<Frm> ToJavaList()
 	{
-		return (java.util.List<Frm>)(Object)this;
+		return (List<Frm>)(Object)this;
 	}
 	/** 
 	 转化成list

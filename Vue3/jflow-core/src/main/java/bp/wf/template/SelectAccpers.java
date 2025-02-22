@@ -130,9 +130,9 @@ public class SelectAccpers extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<SelectAccper> ToJavaList()
+	public final List<SelectAccper> ToJavaList()
 	{
-		return (java.util.List<SelectAccper>)(Object)this;
+		return (List<SelectAccper>)(Object)this;
 	}
 	/** 
 	 转化成list

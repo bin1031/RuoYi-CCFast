@@ -40,9 +40,9 @@ public class FrmBills extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<FrmBill> ToJavaList()
+	public final List<FrmBill> ToJavaList()
 	{
-		return (java.util.List<FrmBill>)(Object)this;
+		return (List<FrmBill>)(Object)this;
 	}
 	/** 
 	 转化成list

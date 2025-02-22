@@ -264,6 +264,19 @@ public class FlowCheckError
 			if (this.flow.getFlowDevModel() == FlowDevModel.JiJian)
 			{
 				nd.SetValByKey(NodeAttr.NodeFrmID, "ND" + Integer.parseInt(this.flow.getNo()) + "01");
+				//如果启用了审核组件，FrmNode也启用审核组件
+				String mypk = nd.getNodeFrmID() + "_" + nd.getNodeID() + "_" + nd.getFlowNo();
+				FrmNode frmNode = new FrmNode();
+				frmNode.setMyPK(mypk);
+				if (frmNode.RetrieveFromDBSources() == 1)
+				{
+					boolean isEnableFWC = frmNode.GetValBooleanByKey(FrmNodeAttr.IsEnableFWC);
+					if (nd.getFrmWorkCheckSta() == FrmWorkCheckSta.Disable && isEnableFWC == true)
+						frmNode.SetValByKey(FrmNodeAttr.IsEnableFWC, 0);
+					if (nd.getFrmWorkCheckSta() != FrmWorkCheckSta.Disable && isEnableFWC == false)
+						frmNode.SetValByKey(FrmNodeAttr.IsEnableFWC, 1);
+					frmNode.Update();
+				}
 			}
 
 			///#region 设置路由节点或者用户节点到路由节点的转向规则为连接线
@@ -425,10 +438,10 @@ public class FlowCheckError
 						if (nd.getHisFormType() == NodeFormType.RefOneFrmTree)
 						{
 							//获取绑定的表单ID
-							MapAttrs rptAttrs = new bp.sys.MapAttrs();
+							MapAttrs rptAttrs = new MapAttrs();
 							rptAttrs.Retrieve(MapAttrAttr.FK_MapData, nd.getNodeFrmID(), MapAttrAttr.KeyOfEn);
 
-							if (rptAttrs.contains(bp.sys.MapAttrAttr.KeyOfEn, nd.getDeliveryParas()) == false)
+							if (rptAttrs.contains(MapAttrAttr.KeyOfEn, nd.getDeliveryParas()) == false)
 							{
 								/*检查节点字段是否有FK_Emp字段*/
 								this.AddMsgError("接收人规则", "您设置的接收人规则中按照指定字段作为接收人，但是您没有在绑定的表单中设置指定的表单字段.", nd);

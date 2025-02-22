@@ -545,7 +545,7 @@ public class CCFormAPI extends Dev2Interface
 					Object tempVar2 = me.getDoc();
 					String fullSQL = tempVar2 instanceof String ? (String)tempVar2 : null;
 					fullSQL = fullSQL.replace("~", ",");
-					fullSQL = bp.wf.Glo.DealExp(fullSQL, en, null);
+					fullSQL = Glo.DealExp(fullSQL, en, null);
 
 					dt = DBAccess.RunSQLReturnTable(fullSQL);
 
@@ -663,7 +663,7 @@ public class CCFormAPI extends Dev2Interface
 							break;
 					}
 				}
-				catch (java.lang.Exception e)
+				catch (Exception e)
 				{
 					dtls.getNewEntity().CheckPhysicsTable();
 				}
@@ -768,7 +768,7 @@ public class CCFormAPI extends Dev2Interface
 				Object tempVar5 = me.getDoc();
 				String fullSQL = tempVar5 instanceof String ? (String)tempVar5 : null;
 				fullSQL = fullSQL.replace("~", ",");
-				fullSQL = bp.wf.Glo.DealExp(fullSQL, en, null);
+				fullSQL = Glo.DealExp(fullSQL, en, null);
 				dt = DBAccess.RunSQLReturnTable(fullSQL);
 				dt.TableName = myPK; //可能存在隐患，如果多个字段，绑定同一个表，就存在这样的问题.
 				myds.Tables.add(dt);
@@ -823,7 +823,7 @@ public class CCFormAPI extends Dev2Interface
 		DataTable dt = null;
 		String sql = item.getDoc();
 		/* 如果有填充主表的sql  */
-		sql = bp.wf.Glo.DealExp(sql, en, null);
+		sql = Glo.DealExp(sql, en, null);
 		String fk_dbSrc = item.getDBSrcNo();
 		//填充方式，0=sql，1=url,2=CCFromRef.js , 3=webapi
 		String doWay = item.getDBType();
@@ -944,7 +944,7 @@ public class CCFormAPI extends Dev2Interface
 			try
 			{
 				//post方式请求数据
-				String postData = bp.tools.HttpClientUtil.doPost(apiUrl,null, headerMap);
+				String postData = HttpClientUtil.doPost(apiUrl,null, headerMap);
 				//数据序列化
 				JSONObject jsonData = JSONObject.fromObject(postData);
 				//code=200，表示请求成功，否则失败
@@ -1033,7 +1033,7 @@ public class CCFormAPI extends Dev2Interface
 					}
 					catch (RuntimeException ex)
 					{
-						bp.en.Entity tempVar = gedtls.getNewEntity();
+						Entity tempVar = gedtls.getNewEntity();
 						(tempVar instanceof GEDtl ? (GEDtl)tempVar : null).CheckPhysicsTable();
 					}
 					//获取从表数据
@@ -1051,7 +1051,7 @@ public class CCFormAPI extends Dev2Interface
 						//执行数据插入
 						for (DataRow dr : dtlDt.Rows)
 						{
-							bp.en.Entity tempVar2 = gedtls.getNewEntity();
+							Entity tempVar2 = gedtls.getNewEntity();
 							GEDtl gedtl = tempVar2 instanceof GEDtl ? (GEDtl)tempVar2 : null;
 							for (DataColumn dc : dt.Columns)
 							{
@@ -1175,7 +1175,7 @@ public class CCFormAPI extends Dev2Interface
 				}
 				catch (RuntimeException ex)
 				{
-					bp.en.Entity tempVar3 = gedtls.getNewEntity();
+					Entity tempVar3 = gedtls.getNewEntity();
 					(tempVar3 instanceof GEDtl ? (GEDtl)tempVar3 : null).CheckPhysicsTable();
 				}
 
@@ -1191,7 +1191,7 @@ public class CCFormAPI extends Dev2Interface
 
 				for (DataRow dr : dt.Rows)
 				{
-					bp.en.Entity tempVar4 = gedtls.getNewEntity();
+					Entity tempVar4 = gedtls.getNewEntity();
 					GEDtl gedtl = tempVar4 instanceof GEDtl ? (GEDtl)tempVar4 : null;
 					for (DataColumn dc : dt.Columns)
 					{
@@ -1240,7 +1240,7 @@ public class CCFormAPI extends Dev2Interface
 				if (DataType.IsNullOrEmpty(data) == true)
 					throw new RuntimeException("主表填充失败:没有获取到数据");
 				//data转换成JSON
-				dt = bp.tools.Json.ToDataTable(data);
+				dt = Json.ToDataTable(data);
 				if (dt.Rows.size() == 1)
 				{
 					DataRow dr = dt.Rows.get(0);
@@ -1325,27 +1325,27 @@ public class CCFormAPI extends Dev2Interface
 	 @return
 	*/
 
-	public static bp.sys.FrmAttachmentDBs GenerFrmAttachmentDBs(FrmAttachment athDesc, String pkval, String FK_FrmAttachment, long workid, long fid, long pworkid, boolean isContantSelf, int fk_node) throws Exception {
+	public static FrmAttachmentDBs GenerFrmAttachmentDBs(FrmAttachment athDesc, String pkval, String FK_FrmAttachment, long workid, long fid, long pworkid, boolean isContantSelf, int fk_node) throws Exception {
 		return GenerFrmAttachmentDBs(athDesc, pkval, FK_FrmAttachment, workid, fid, pworkid, isContantSelf, fk_node, null);
 	}
 
-	public static bp.sys.FrmAttachmentDBs GenerFrmAttachmentDBs(FrmAttachment athDesc, String pkval, String FK_FrmAttachment, long workid, long fid, long pworkid, boolean isContantSelf) throws Exception {
+	public static FrmAttachmentDBs GenerFrmAttachmentDBs(FrmAttachment athDesc, String pkval, String FK_FrmAttachment, long workid, long fid, long pworkid, boolean isContantSelf) throws Exception {
 		return GenerFrmAttachmentDBs(athDesc, pkval, FK_FrmAttachment, workid, fid, pworkid, isContantSelf, 0, null);
 	}
 
-	public static bp.sys.FrmAttachmentDBs GenerFrmAttachmentDBs(FrmAttachment athDesc, String pkval, String FK_FrmAttachment, long workid, long fid, long pworkid) throws Exception {
+	public static FrmAttachmentDBs GenerFrmAttachmentDBs(FrmAttachment athDesc, String pkval, String FK_FrmAttachment, long workid, long fid, long pworkid) throws Exception {
 		return GenerFrmAttachmentDBs(athDesc, pkval, FK_FrmAttachment, workid, fid, pworkid, true, 0, null);
 	}
 
-	public static bp.sys.FrmAttachmentDBs GenerFrmAttachmentDBs(FrmAttachment athDesc, String pkval, String FK_FrmAttachment, long workid, long fid) throws Exception {
+	public static FrmAttachmentDBs GenerFrmAttachmentDBs(FrmAttachment athDesc, String pkval, String FK_FrmAttachment, long workid, long fid) throws Exception {
 		return GenerFrmAttachmentDBs(athDesc, pkval, FK_FrmAttachment, workid, fid, 0, true, 0, null);
 	}
 
-	public static bp.sys.FrmAttachmentDBs GenerFrmAttachmentDBs(FrmAttachment athDesc, String pkval, String FK_FrmAttachment, long workid) throws Exception {
+	public static FrmAttachmentDBs GenerFrmAttachmentDBs(FrmAttachment athDesc, String pkval, String FK_FrmAttachment, long workid) throws Exception {
 		return GenerFrmAttachmentDBs(athDesc, pkval, FK_FrmAttachment, workid, 0, 0, true, 0, null);
 	}
 
-	public static bp.sys.FrmAttachmentDBs GenerFrmAttachmentDBs(FrmAttachment athDesc, String pkval, String FK_FrmAttachment) throws Exception {
+	public static FrmAttachmentDBs GenerFrmAttachmentDBs(FrmAttachment athDesc, String pkval, String FK_FrmAttachment) throws Exception {
 		return GenerFrmAttachmentDBs(athDesc, pkval, FK_FrmAttachment, 0, 0, 0, true, 0, null);
 	}
 
@@ -1371,7 +1371,7 @@ public class CCFormAPI extends Dev2Interface
 			}
 			else
 			{
-				ctrlWayId = bp.wf.Dev2Interface.GetAthRefPKVal(workid, pworkid, fid, fk_node, fk_mapData, athDesc);
+				ctrlWayId = Dev2Interface.GetAthRefPKVal(workid, pworkid, fid, fk_node, fk_mapData, athDesc);
 			}
 		}
 
@@ -1606,7 +1606,7 @@ public class CCFormAPI extends Dev2Interface
 				Object tempVar2 = me.getDoc();
 				String fullSQL = tempVar2 instanceof String ? (String)tempVar2 : null;
 				fullSQL = fullSQL.replace("~", "'");
-				fullSQL = bp.wf.Glo.DealExp(fullSQL, en, null);
+				fullSQL = Glo.DealExp(fullSQL, en, null);
 
 				if (DataType.IsNullOrEmpty(fullSQL) == true)
 				{
@@ -1713,7 +1713,7 @@ public class CCFormAPI extends Dev2Interface
 				int i = ver.Retrieve(FrmDBVerAttr.TrackID,trackID);
 				if(i==1){
 					String dtlStr = DBAccess.GetBigTextFromDB("Sys_FrmDBVer", "MyPK", ver.getMyPK(), "FrmDtlDB");
-					DataSet dtlDS = bp.tools.Json.ToDataSet(dtlStr);
+					DataSet dtlDS = Json.ToDataSet(dtlStr);
 					dtDtl = dtlDS.GetTableByName(dtl.getNo());
 				}
 			}else{
@@ -1779,7 +1779,7 @@ public class CCFormAPI extends Dev2Interface
 			if (me != null && me.getDoWay().equals("None")==false && DataType.IsNullOrEmpty(me.getDoc()) == false)
 			{
 				String paras = "";
-				bp.en.Row row = en.getRow();
+				Row row = en.getRow();
 				for (String key : row.keySet())
 				{
 					//值为空或者null不替换
@@ -1875,7 +1875,7 @@ public class CCFormAPI extends Dev2Interface
 			String exp = dtl.getFilterSQLExp();
 			if (DataType.IsNullOrEmpty(exp) == false)
 			{
-				exp = bp.wf.Glo.DealExp(exp, en);
+				exp = Glo.DealExp(exp, en);
 				exp = exp.replace("''", "'");
 
 				if (exp.substring(0, 5).toLowerCase().contains("and") == false)
@@ -2009,7 +2009,7 @@ public class CCFormAPI extends Dev2Interface
 		String exp = dtl.getFilterSQLExp();
 		if (DataType.IsNullOrEmpty(exp) == false)
 		{
-			exp = bp.wf.Glo.DealExp(exp, en);
+			exp = Glo.DealExp(exp, en);
 			exp = exp.replace("''", "'");
 
 			if (exp.substring(0, 5).toLowerCase().contains("and") == false)
@@ -2033,7 +2033,7 @@ public class CCFormAPI extends Dev2Interface
 		if(pageIdx == 0){
 			qo.DoQuery();
 			dt = dtls.ToDataTableField();
-			return bp.tools.Json.ToJson(dt);
+			return Json.ToJson(dt);
 		}
 		int pageSize = dtl.GetParaInt("PageSize");
 		if(SystemConfig.getAppCenterDBType() == DBType.MSSQL){
@@ -2057,7 +2057,7 @@ public class CCFormAPI extends Dev2Interface
 		DataSet ds = new DataSet();
 		ds.Tables.add(dt);
 		ds.Tables.add(dtCount);
-		return bp.tools.Json.ToJson(ds);
+		return Json.ToJson(ds);
 
 	}
 	public static int GetDtlCount(MapDtl dtl, Entity en, String dtlRefPKVal, boolean isReload,String paras) throws Exception {
@@ -2138,7 +2138,7 @@ public class CCFormAPI extends Dev2Interface
 			String exp = dtl.getFilterSQLExp();
 			if (DataType.IsNullOrEmpty(exp) == false)
 			{
-				exp = bp.wf.Glo.DealExp(exp, en);
+				exp = Glo.DealExp(exp, en);
 				exp = exp.replace("''", "'");
 
 				if (exp.substring(0, 5).toLowerCase().contains("and") == false)

@@ -47,9 +47,9 @@ public class BBSExts extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<BBSExt> ToJavaList()
+	public final List<BBSExt> ToJavaList()
 	{
-		return (java.util.List<BBSExt>)(Object)this;
+		return (List<BBSExt>)(Object)this;
 	}
 	/** 
 	 转化成list

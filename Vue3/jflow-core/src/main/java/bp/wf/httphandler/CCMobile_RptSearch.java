@@ -48,7 +48,7 @@ public class CCMobile_RptSearch extends bp.difference.handler.DirectoryPageBase
 	 @return 
 	*/
 	public final String KeySearch_Query() throws Exception {
-		bp.wf.httphandler.WF_RptSearch search = new WF_RptSearch();
+		WF_RptSearch search = new WF_RptSearch();
 		return search.KeySearch_Query();
 	}
 

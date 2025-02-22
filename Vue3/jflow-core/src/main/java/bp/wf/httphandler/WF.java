@@ -29,7 +29,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 	 * @return
 	 */
 	public String Confim_True_Init() throws Exception {
-		return bp.tools.Json.ToJson(Dev2Interface.DB_Todolist_Confim(true));
+		return Json.ToJson(Dev2Interface.DB_Todolist_Confim(true));
 	}
 
 	/**
@@ -37,7 +37,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 	 * @return
 	 */
 	public String Confim_False_Init() throws Exception {
-		return bp.tools.Json.ToJson(Dev2Interface.DB_Todolist_Confim(false));
+		return Json.ToJson(Dev2Interface.DB_Todolist_Confim(false));
 	}
 
 	/**
@@ -155,7 +155,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 				Object tempVar2 = me.getDoc();
 				String fullSQL = tempVar2 instanceof String ? (String)tempVar2 : null;
 				fullSQL = fullSQL.replace("~", ",");
-				fullSQL = bp.wf.Glo.DealExp(fullSQL, wk, null);
+				fullSQL = Glo.DealExp(fullSQL, wk, null);
 				dt = DBAccess.RunSQLReturnTable(fullSQL);
 				//重构新表
 				DataTable dt_FK_Dll = new DataTable();
@@ -2046,7 +2046,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 
 			}
 		}
-		return bp.tools.Json.ToJson(dt);
+		return Json.ToJson(dt);
 	}
 
 	/**
@@ -2392,7 +2392,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		}
 
 		sqlWhere += " ORDER BY RDT DESC ";
-		if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
+		if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
 			sql = "SELECT NVL(WorkID, 0) WorkID,NVL(FID, 0) FID ,FK_Flow,FlowName,Title, NVL(WFSta, 0) WFSta,WFState,  Starter, StarterName,Sender,NVL(RDT, '2018-05-04 19:29') RDT,NVL(FK_Node, 0) FK_Node,NodeName, TodoEmps " + "FROM (select A.*, rownum r from (select * from WF_GenerWorkFlow where " + sqlWhere + ") A) where r between " + (pageIdx * pageSize - pageSize + 1) + " and " + (pageIdx * pageSize);
 		}
@@ -2400,7 +2400,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		{
 			sql = "SELECT  TOP " + pageSize + " ISNULL(WorkID, 0) WorkID,ISNULL(FID, 0) FID ,FK_Flow,FlowName,Title, ISNULL(WFSta, 0) WFSta,WFState,  Starter, StarterName,Sender,ISNULL(RDT, '2018-05-04 19:29') RDT,ISNULL(FK_Node, 0) FK_Node,NodeName, TodoEmps FROM WF_GenerWorkFlow " + "where WorkID not in (select top(" + num + ") WorkID from WF_GenerWorkFlow where " + sqlWhere + ") AND" + sqlWhere;
 		}
-		else if (SystemConfig.getAppCenterDBType() == DBType.MySQL  || bp.difference.SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL  || bp.difference.SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
+		else if (SystemConfig.getAppCenterDBType() == DBType.MySQL  || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL  || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 		{
 			sql = "SELECT IFNULL(WorkID, 0) WorkID,IFNULL(FID, 0) FID ,FK_Flow,FlowName,Title, IFNULL(WFSta, 0) WFSta,WFState,  Starter, StarterName,Sender,IFNULL(RDT, '2018-05-04 19:29') RDT,IFNULL(FK_Node, 0) FK_Node,NodeName, TodoEmps FROM WF_GenerWorkFlow where (1=1) AND " + sqlWhere + " LIMIT " + startIndex + "," + pageSize;
 		}
@@ -2472,7 +2472,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		{
 			return DBAccess.RunSQLReturnString(ps);
 		}
-		catch (java.lang.Exception e)
+		catch (Exception e)
 		{
 			// 处理track表.
 			Track.CreateOrRepairTrackTable(fk_flow);
@@ -3599,11 +3599,11 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 	 */
 	public String Flow_IsCanDo() throws Exception {
 		long worid = this.GetRequestValInt64("WorkID");
-		boolean isCan = bp.wf.Dev2Interface.Flow_IsCanDoCurrentWork(worid, WebUser.getNo());
-		bp.da.Log.DefaultLogWriteLine(LogType.Info, "Flow_IsCanDo:" + isCan);
+		boolean isCan = Dev2Interface.Flow_IsCanDoCurrentWork(worid, WebUser.getNo());
+		Log.DefaultLogWriteLine(LogType.Info, "Flow_IsCanDo:" + isCan);
 		Hashtable ht = new Hashtable();
 		ht.put("isCanDo", isCan);
-		return bp.tools.Json.ToJson(ht);
+		return Json.ToJson(ht);
 	}
 	public String getLinkFlowInfo() throws Exception{
 		String billNo=this.GetRequestVal("BillNo");
@@ -3612,6 +3612,6 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		Hashtable ht=new Hashtable();
 		ht.put("FlowNo",gwf.getFlowNo());
 		ht.put("WorkID",gwf.getWorkID());
-		return bp.tools.Json.ToJson(ht,false);
+		return Json.ToJson(ht,false);
 	}
 }

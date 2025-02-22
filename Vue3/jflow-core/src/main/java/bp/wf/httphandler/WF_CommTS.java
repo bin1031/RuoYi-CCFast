@@ -4,6 +4,7 @@ import bp.da.*;
 import bp.difference.handler.CommonFileUtils;
 import bp.tools.AesEncodeUtil;
 import bp.tools.FileAccess;
+import bp.tools.StringUtils;
 import bp.web.*;
 import bp.en.*;
 import bp.wf.template.*;
@@ -15,7 +16,10 @@ import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Arrays;
 import java.util.Base64;
+import java.util.stream.Collectors;
+
 import com.alibaba.fastjson2.JSONObject;
 
 /**
@@ -212,23 +216,60 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 
 	 @return
 	*/
-	public final String TreeEns_UpdatIdx()
-	{
-		String[] pks = this.GetRequestVal("PKs").split("[,]", -1);
-		String ptable = this.GetRequestVal("PTable");
-		String pk = this.GetRequestVal("PK");
-		int idx = 0;
-		for (String str : pks)
-		{
-			if (DataType.IsNullOrEmpty(str) == true)
-			{
-				continue;
-			}
-			idx++;
-			String sql = "UPDATE " + ptable + " SET Idx='" + idx + "' WHERE " + pk + "='" + str + "'";
-			DBAccess.RunSQL(sql);
+	public final String TreeEns_UpdateDtlIdx() {
+		String idList = this.GetRequestVal("PKs");
+		if (StringUtils.isBlank(idList)) {
+			return "err@请传入排序集合";
 		}
-		return "执行成功.";
+		String tableName = this.GetRequestVal("PTable");
+		if (StringUtils.isBlank(tableName)) {
+			return "err@请传入物理表名";
+		}
+		String tablePK = this.GetRequestVal("PK");
+		if (StringUtils.isBlank(tablePK)) {
+			return "err@请传入物理表主键";
+		}
+
+		String[] targetIdList = Arrays.stream(idList.split(",", -1)).filter(StringUtils::isNotBlank).toArray(String[]::new);
+		targetIdList = Arrays.stream(targetIdList).map(s -> "'" + s + "'").toArray(String[]::new);
+		String minIdxSQL = "SELECT MIN(Idx) FROM " + tableName + " WHERE " + tablePK + " in (" + String.join(",", targetIdList) + ")";
+		int minIdx = DBAccess.RunSQLReturnValInt(minIdxSQL);
+
+		// 更新其他部分sql
+		String updateOthersSQL = "Update " + tableName + " SET Idx = Idx + " + targetIdList.length + " WHERE Idx = 0";
+		DBAccess.RunSQL(updateOthersSQL);
+		StringBuilder batchUpdateIdxSQL = new StringBuilder();
+		for(String id : targetIdList) {
+			batchUpdateIdxSQL.append("Update ")
+					.append(tableName)
+					.append(" SET Idx=")
+					.append(minIdx)
+					.append(" WHERE ")
+					.append(tablePK)
+					.append("=")
+					.append(id)
+					.append(";");
+			minIdx++;
+		}
+		DBAccess.RunSQLs(batchUpdateIdxSQL.toString());
+		return "排序成功";
+//
+//
+//		String ptable = this.GetRequestVal("PTable");
+//		String pk = this.GetRequestVal("PK");
+//		int idx = 0;
+//		int minIdx = DBAccess.RunSQLReturnValInt("SELECT min(Idx) FROM " + ptable + " WHERE " + pk + "in (" + pk + ")");
+//		for (String str : pks)
+//		{
+//			if (DataType.IsNullOrEmpty(str))
+//			{
+//				continue;
+//			}
+//			idx++;
+//			String sql = "UPDATE " + ptable + " SET Idx='" + idx + "' WHERE " + pk + "='" + str + "'";
+//			DBAccess.RunSQL(sql);
+//		}
+//		return "执行成功.";
 	}
 
 		///#endregion 页面类.
@@ -253,7 +294,7 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 	public final String Entity_IsExitMap()
 	{
 		//缓存map.
-		if (bp.ents.Glo.IsExitMap(this.getClassID()) == true)
+		if (bp.ents.Glo.IsExitMap(this.getClassID()))
 		{
 			return "1";
 		}
@@ -1021,21 +1062,21 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 		if (this.getPK().equals("No"))
 		{
 			TSEntitiesNoName ens = new TSEntitiesNoName(this.getClassID());
-			bp.wf.httphandler.WF_Comm hand = new WF_Comm();
+			WF_Comm hand = new WF_Comm();
 			return hand.Entities_Init_Ext(ens, ens.getNewEntity(), this.getParas());
 		}
 
 		if (this.getPK().equals("MyPK"))
 		{
 			TSEntitiesMyPK ens = new TSEntitiesMyPK(this.getClassID());
-			bp.wf.httphandler.WF_Comm hand = new WF_Comm();
+			WF_Comm hand = new WF_Comm();
 			return hand.Entities_Init_Ext(ens, ens.getNewEntity(), this.getParas());
 		}
 
 		if (this.getPK().equals("NodeID"))
 		{
 			TSEntitiesNodeID ens = new TSEntitiesNodeID(this.getClassID());
-			bp.wf.httphandler.WF_Comm hand = new WF_Comm();
+			WF_Comm hand = new WF_Comm();
 			return hand.Entities_Init_Ext(ens, ens.getNewEntity(), this.getParas());
 		}
 
@@ -1043,14 +1084,14 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 		if (this.getPK().equals("WorkID"))
 		{
 			TSEntitiesWorkID ens = new TSEntitiesWorkID(this.getClassID());
-			bp.wf.httphandler.WF_Comm hand = new WF_Comm();
+			WF_Comm hand = new WF_Comm();
 			return hand.Entities_Init_Ext(ens, ens.getNewEntity(), this.getParas());
 		}
 
 		if (this.getPK().equals("OID"))
 		{
 			TSEntitiesOID ens = new TSEntitiesOID(this.getClassID());
-			bp.wf.httphandler.WF_Comm hand = new WF_Comm();
+			WF_Comm hand = new WF_Comm();
 			return hand.Entities_Init_Ext(ens, ens.getNewEntity(), this.getParas());
 		}
 
@@ -1134,7 +1175,7 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
         } else {
 			return "err@未找到实体 [" + this.getClassID() + "]";
 		}
-        bp.wf.httphandler.WF_Comm hand = new WF_Comm();
+        WF_Comm hand = new WF_Comm();
 		return hand.Entities_Delete_Ext(ens);
 	}
 	public final String Entities_RetrieveIn() throws Exception {
@@ -1281,6 +1322,108 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 			return ens.ToJson("dt");
 		}
 		return "err@没有判断的类型Entities_RetrieveLikeKey:" + this.getPK();
+	}
+
+	/**
+	 * 批量更新
+	 * @return
+	 * @throws Exception
+	 */
+	public final String Entities_Update() throws Exception {
+		JSONObject json = JSONObject.parseObject(this.GetRequestVal("Row"));
+		if(json == null) {
+			return "err@请传入要更新的数据Ï";
+		}
+		String idListStr = this.GetRequestVal("IdListStr");
+		Entities ens = ClassFactory.GetEns(this.getClassID());
+		if(ens == null) {
+			return "err@获取实体失败，请检查参数，className = " + this.getEnsName();
+		}
+		Entity en = ens.getNewEntity();
+		if(en == null) {
+			return "err@获取实体失败，请检查参数，className = " + this.getEnsName();
+		}
+		String PKField = ens.getNewEntity().getPK();
+		String pTable = en.getEnMap().getPhysicsTable();
+		StringBuilder sql = new StringBuilder("update " + pTable + " set ");
+		for(String key: json.keySet()) {
+            Object val = json.get(key);
+            // 判断数据类型，如果是 String，则加上单引号
+            if (val instanceof String) {
+                sql.append(key).append("='").append(val).append("',");
+            } else {
+                sql.append(key).append("=").append(val).append(",");
+            }
+		}
+		sql.deleteCharAt(sql.length() - 1);
+		return updateByRange(idListStr, PKField, sql);
+	}
+
+	/**
+	 * 从某一列更新
+	 * @return
+	 * @throws Exception
+	 */
+	public final String Entities_UpdateFromColumn() throws Exception {
+		Entities ens = ClassFactory.GetEns(this.getClassID());
+		if(ens == null) {
+			return "err@获取实体失败，请检查参数，className = " + this.getEnsName();
+		}
+		Entity en = ens.getNewEntity();
+		if(en == null) {
+			return "err@获取实体失败，请检查参数，className = " + this.getEnsName();
+		}
+		String fromColumn = this.GetRequestVal("FromColumn");
+		String toColumn = this.GetRequestVal("ToColumn");
+		String idListStr = this.GetRequestVal("IdListStr");
+		String PKField = ens.getNewEntity().getPK();
+		String pTable = en.getEnMap().getPhysicsTable();
+		StringBuilder sql = new StringBuilder("update " + pTable + " set ");
+		sql.append(fromColumn).append("=").append(toColumn);
+		return updateByRange(idListStr, PKField, sql);
+	}
+
+	private String updateByRange(String idListStr, String PKField, StringBuilder sql) {
+		if(idListStr != null) {
+			String[] ids = Arrays.stream(idListStr.split(",")).map(String::trim).map(id -> "'" + id + "'").toArray(String[]::new);
+			if(ids.length > 0) {
+				sql.append(" where ").append(PKField).append(" in (").append(StringUtils.join(ids, ",")).append(")");
+			}
+		}
+		DBAccess.RunSQL(sql.toString());
+		return "更新成功";
+	}
+
+
+	/**
+	 * 通过id删除集合数据
+	 * @return
+	 * @throws Exception
+	 */
+	public final String Entities_DeleteByIdList() throws Exception {
+		Entities ens = ClassFactory.GetEns(this.getClassID());
+		if(ens == null) {
+			return "err@获取实体失败，请检查参数，className = " + this.getEnsName();
+		}
+		Entity en = ens.getNewEntity();
+		if(en == null) {
+			return "err@获取实体失败，请检查参数，className = " + this.getEnsName();
+		}
+		String PKField = ens.getNewEntity().getPK();
+		String pTable = en.getEnMap().getPhysicsTable();
+		String idListArgs = this.GetRequestVal("idList");
+		if(StringUtils.isBlank(idListArgs)) {
+			return "err@请传入要删除的id";
+		}
+		String reverse = this.GetRequestVal("reverse");
+		String r = "";
+		if(StringUtils.isNotBlank(reverse) && reverse.equals("1")) {
+			r = "not";
+		}
+		String idList = Arrays.stream(idListArgs.split(",")).map(String::trim).map(id -> "'" + id + "'").collect(Collectors.joining(","));
+		String sql = "DELETE FROM " + pTable + " WHERE " + PKField + " " + r + " in (" + idList + ")";
+		DBAccess.RunSQL(sql);
+		return "删除成功";
 	}
 
 	/**
@@ -1466,9 +1609,9 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 		///#region 上传RTF模板时，清空缓存
 		if (saveTo.indexOf("/DataUser/CyclostyleFile/") != -1)
 		{
-			bp.da.Cache.getBill_Cache().clear();
+			Cache.getBill_Cache().clear();
 			if (SystemConfig.getRedisIsEnable()) {
-				bp.da.Cache.getBill_Cache_Redis().clear();
+				Cache.getBill_Cache_Redis().clear();
 			}
 		}
         ///#endregion 上传RTF模板时，清空缓存

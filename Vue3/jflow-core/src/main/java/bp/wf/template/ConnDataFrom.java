@@ -1,48 +1,48 @@
 package bp.wf.template;
 
 
-/** 
+/**
  条件数据源
 */
 public enum ConnDataFrom
 {
-	/** 
+	/**
 	 表单数据
 	*/
 	NodeForm(0),
-	/** 
+	/**
 	 独立表单
 	*/
 	StandAloneFrm(1),
-	/** 
+	/**
 	 角色数据
 	*/
 	Stas(2),
-	/** 
+	/**
 	 Depts
 	*/
 	Depts(3),
-	/** 
+	/**
 	 按sql计算.
 	*/
 	SQL(4),
-	/** 
+	/**
 	 按sql模版计算.
 	*/
 	SQLTemplate(5),
-	/** 
+	/**
 	 按参数
 	*/
 	Paras(6),
-	/** 
+	/**
 	 按Url.
 	*/
 	Url(7),
-	/** 
+	/**
 	 按WebApi返回值
 	*/
 	WebApi(8),
-	/** 
+	/**
 	 按照审核组件立场
 	*/
 	WorkCheck(9),
@@ -54,13 +54,21 @@ public enum ConnDataFrom
 	 按照人员
 	*/
 	CondEmp(11),
+	/**
+	 * 自定义存储过程
+	 */
+	CondByProc(12),
+	/**
+	 * 业务单元
+	 */
+	CondByBuessUnit(13),
 
-	/** 
+	/**
 	 操作符
 	*/
 	CondOperator(100);
 
-	public static final int SIZE = java.lang.Integer.SIZE;
+	public static final int SIZE = Integer.SIZE;
 
 	private int intValue;
 	private static java.util.HashMap<Integer, ConnDataFrom> mappings;

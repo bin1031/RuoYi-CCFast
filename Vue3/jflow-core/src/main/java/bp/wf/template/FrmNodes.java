@@ -139,9 +139,9 @@ public class FrmNodes extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<FrmNode> ToJavaList()
+	public final List<FrmNode> ToJavaList()
 	{
-		return (java.util.List<FrmNode>)(Object)this;
+		return (List<FrmNode>)(Object)this;
 	}
 	/** 
 	 转化成list

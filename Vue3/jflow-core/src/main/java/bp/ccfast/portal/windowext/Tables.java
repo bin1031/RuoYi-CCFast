@@ -37,9 +37,9 @@ public class Tables extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<Table> ToJavaList()
+	public final List<Table> ToJavaList()
 	{
-		return (java.util.List<Table>)(Object)this;
+		return (List<Table>)(Object)this;
 	}
 	/** 
 	 转化成list

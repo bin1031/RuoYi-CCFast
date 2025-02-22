@@ -93,7 +93,7 @@ public class Dept extends EntityTree
 
 		map.AddTBString(DeptAttr.ParentNo, null, "父节点编号", true, true, 0, 100, 30);
 		map.AddTBString(DeptAttr.OrgNo, null, "OrgNo", true, true, 0, 50, 30);
-		map.AddDDLEntities(DeptAttr.Leader, null, "部门领导", new bp.port.Emps(), true);
+		map.AddDDLEntities(DeptAttr.Leader, null, "部门领导", new Emps(), true);
 		map.AddTBInt(DeptAttr.Idx, 0, "序号", false, true);
 
 
@@ -146,7 +146,7 @@ public class Dept extends EntityTree
 		{
 			rootNo = "@WebUser.OrgNo";
 		}
-		map.getAttrsOfOneVSM().AddBranchesAndLeaf(new DeptEmps(), new bp.port.Emps(), DeptEmpAttr.FK_Dept, DeptEmpAttr.FK_Emp, "对应人员", bp.port.EmpAttr.FK_Dept, bp.port.EmpAttr.Name, bp.port.EmpAttr.No, rootNo);
+		map.getAttrsOfOneVSM().AddBranchesAndLeaf(new DeptEmps(), new Emps(), DeptEmpAttr.FK_Dept, DeptEmpAttr.FK_Emp, "对应人员", EmpAttr.FK_Dept, EmpAttr.Name, EmpAttr.No, rootNo);
 
 
 
@@ -268,9 +268,9 @@ public class Dept extends EntityTree
 		this.GenerChildNameOfPath(this.getNo());
 
 		//更新人员路径信息.
-		bp.port.Emps emps = new bp.port.Emps();
-		emps.Retrieve(bp.port.EmpAttr.FK_Dept, this.getNo());
-		for (bp.port.Emp emp : emps.ToJavaList())
+		Emps emps = new Emps();
+		emps.Retrieve(EmpAttr.FK_Dept, this.getNo());
+		for (Emp emp : emps.ToJavaList())
 		{
 			emp.DirectUpdate();
 		}
@@ -291,9 +291,9 @@ public class Dept extends EntityTree
 				GenerChildNameOfPath(dept.getNo());
 
 				//更新人员路径信息.
-				bp.port.Emps emps = new bp.port.Emps();
-				emps.Retrieve(bp.port.EmpAttr.FK_Dept, this.getNo());
-				for (bp.port.Emp emp : emps.ToJavaList())
+				Emps emps = new Emps();
+				emps.Retrieve(EmpAttr.FK_Dept, this.getNo());
+				for (Emp emp : emps.ToJavaList())
 				{
 					emp.Update();
 				}

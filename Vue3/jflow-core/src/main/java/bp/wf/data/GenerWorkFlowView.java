@@ -430,7 +430,7 @@ public class GenerWorkFlowView extends Entity
 	 重写基类方法
 	*/
 	@Override
-	public bp.en.Map getEnMap() {
+	public Map getEnMap() {
 		if (this.get_enMap() != null)
 		{
 			return this.get_enMap();
@@ -824,7 +824,7 @@ public class GenerWorkFlowView extends Entity
 	{
 		try
 		{
-			String doPressMsg=bp.wf.Dev2Interface.Flow_DoPress(this.getWorkID(), msg, true);
+			String doPressMsg= Dev2Interface.Flow_DoPress(this.getWorkID(), msg, true);
 			return doPressMsg;
 		}
 		catch (Exception ex)
@@ -834,7 +834,7 @@ public class GenerWorkFlowView extends Entity
 	}
 
 	public String DoFlowOver(String note) throws Exception {
-		bp.wf.Dev2Interface.Flow_DoFlowOver(this.getWorkID(), note);
+		Dev2Interface.Flow_DoFlowOver(this.getWorkID(), note);
 
 		return "执行成功.";
 	}

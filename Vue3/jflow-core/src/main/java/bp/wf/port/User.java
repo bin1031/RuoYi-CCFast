@@ -296,7 +296,7 @@ public class User extends EntityNoName
 
 		if (bp.difference.SystemConfig.getIsEnablePasswordEncryption() == true)
 		{
-			pass1 = bp.tools.Cryptos.aesEncrypt(pass1);
+			pass1 = Cryptos.aesEncrypt(pass1);
 		}
 
 		this.setPass(pass1);

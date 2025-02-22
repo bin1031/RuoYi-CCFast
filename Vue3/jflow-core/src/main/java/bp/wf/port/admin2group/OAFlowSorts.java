@@ -35,8 +35,8 @@ public class OAFlowSorts extends EntitiesMM {
      *
      * @return List
      */
-    public final java.util.List<OAFlowSort> ToJavaList() {
-        return (java.util.List<OAFlowSort>) (Object) this;
+    public final List<OAFlowSort> ToJavaList() {
+        return (List<OAFlowSort>) (Object) this;
     }
 
     /**

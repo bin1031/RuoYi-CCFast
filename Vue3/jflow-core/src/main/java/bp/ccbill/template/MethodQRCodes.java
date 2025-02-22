@@ -33,9 +33,9 @@ public class MethodQRCodes extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<MethodQRCode> ToJavaList()
+	public final List<MethodQRCode> ToJavaList()
 	{
-		return (java.util.List<MethodQRCode>)(Object)this;
+		return (List<MethodQRCode>)(Object)this;
 	}
 	/** 
 	 转化成list

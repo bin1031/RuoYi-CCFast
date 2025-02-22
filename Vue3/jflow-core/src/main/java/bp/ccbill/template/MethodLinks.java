@@ -33,9 +33,9 @@ public class MethodLinks extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<MethodLink> ToJavaList()
+	public final List<MethodLink> ToJavaList()
 	{
-		return (java.util.List<MethodLink>)(Object)this;
+		return (List<MethodLink>)(Object)this;
 	}
 	/** 
 	 转化成list

@@ -40,9 +40,9 @@ public class SFTableDtls extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<SFTableDtl> ToJavaList()
+	public final List<SFTableDtl> ToJavaList()
 	{
-		return (java.util.List<SFTableDtl>)(Object)this;
+		return (List<SFTableDtl>)(Object)this;
 	}
 	/** 
 	 转化成list

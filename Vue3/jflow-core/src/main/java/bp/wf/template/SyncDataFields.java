@@ -34,9 +34,9 @@ public class SyncDataFields extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<SyncDataField> ToJavaList()
+	public final List<SyncDataField> ToJavaList()
 	{
-		return (java.util.List<SyncDataField>)(Object)this;
+		return (List<SyncDataField>)(Object)this;
 	}
 	/** 
 	 转化成list

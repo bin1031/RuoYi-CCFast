@@ -1,7 +1,8 @@
 package bp.cloud;
 
 import bp.da.*;
-import bp.en.*; import bp.en.Map;
+import bp.en.*;
+import bp.en.Map;
 import bp.port.*;
 import java.util.*;
 
@@ -349,10 +350,8 @@ public class Org extends EntityNoName
 
 		Map map = new Map("Port_Org", "组织");
 		map.setEnType(EnType.App);
-		map.IndexField = OrgAttr.FK_HY;
 
-
-			///#region 字段
+		//#region 字段
 		/*关于字段属性的增加 */
 		map.AddTBStringPK(OrgAttr.No, null, "账号OrgNo", true, false, 1, 50, 90);
 
@@ -379,10 +378,10 @@ public class Org extends EntityNoName
 		map.AddTBString(OrgAttr.UrlFrom, null, "网站来源", true, true, 0, 30, 20);
 		map.AddTBString(OrgAttr.DB, null, "DB", true, false, 0, 32, 36);
 
-			///#endregion 字段
+		//#endregion 字段
 
 
-			///#region 微信信息
+		//#region 微信信息
 		map.AddTBString(OrgAttr.CorpID, null, "授权方企业微信id", true, false, 0, 200, 36);
 		map.AddTBString(OrgAttr.AgentName, null, "授权方企业名称，即企业简称", true, false, 0, 200, 36);
 		map.AddTBString(OrgAttr.AgentId, null, "授权方应用id", true, false, 0, 200, 36);
@@ -405,7 +404,7 @@ public class Org extends EntityNoName
 		// map.AddTBString(OrgAttr.SquareLogoUrl, null, "授权方应用方形头像", true, false, 0, 4000, 36);
 		//map.AddTBString(OrgAttr.RoundLogoUl, null, "授权方应用圆形头像", true, false, 0, 4000, 36);
 		map.AddTBInt(OrgAttr.OrgSta, 1, "组织状态", true, false);
-			///#endregion 微信信息
+		//#endregion 微信信息
 
 		RefMethod rm = new RefMethod();
 		rm.Title = "设置图片签名";

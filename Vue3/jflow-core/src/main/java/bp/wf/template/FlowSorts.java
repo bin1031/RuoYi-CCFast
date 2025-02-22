@@ -85,7 +85,7 @@ public class FlowSorts extends EntitiesTree
 	*/
 	@Override
 	public int RetrieveAll() throws Exception {
-		if (bp.web.WebUser.getNo().equals("admin") == true)
+		if (WebUser.getNo().equals("admin") == true)
 		    return this.RetrieveAll(FlowSortAttr.Idx);
 
 		if (WebUser.getIsAdmin() == false)
@@ -134,9 +134,9 @@ public class FlowSorts extends EntitiesTree
 	 
 	 @return List
 	*/
-	public final java.util.List<FlowSort> ToJavaList()
+	public final List<FlowSort> ToJavaList()
 	{
-		return (java.util.List<FlowSort>)(Object)this;
+		return (List<FlowSort>)(Object)this;
 	}
 	/** 
 	 转化成list

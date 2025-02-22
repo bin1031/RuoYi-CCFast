@@ -51,7 +51,7 @@ public class Portal_SaaS extends bp.difference.handler.DirectoryPageBase
 		if(DataType.IsNullOrEmpty(no)){
 			return "";
 		}
-		bp.cloud.Org org = new Org();
+		Org org = new Org();
 		org.setNo(no);
 		if(org.RetrieveFromDBSources() == 0) {
 			return "err@组织不存在.";
@@ -76,7 +76,7 @@ public class Portal_SaaS extends bp.difference.handler.DirectoryPageBase
 		{
 			DataRow emp = dt.Rows.get(i);
 			String orgNo = emp.getValue("OrgNo").toString();
-			bp.cloud.Org org = new bp.cloud.Org();
+			Org org = new Org();
 			org.setNo(orgNo);
 			if (org.RetrieveFromDBSources() == 0)
 			{

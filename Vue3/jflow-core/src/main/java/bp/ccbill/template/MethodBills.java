@@ -34,9 +34,9 @@ public class MethodBills extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<MethodBill> ToJavaList()
+	public final List<MethodBill> ToJavaList()
 	{
-		return (java.util.List<MethodBill>)(Object)this;
+		return (List<MethodBill>)(Object)this;
 	}
 	/** 
 	 转化成list

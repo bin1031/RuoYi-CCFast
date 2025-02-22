@@ -34,9 +34,9 @@ public class RptDfines extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<RptDfine> ToJavaList()
+	public final List<RptDfine> ToJavaList()
 	{
-		return (java.util.List<RptDfine>)(Object)this;
+		return (List<RptDfine>)(Object)this;
 	}
 	/** 
 	 转化成list

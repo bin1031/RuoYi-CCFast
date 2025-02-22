@@ -42,9 +42,9 @@ public class FrmImgAths extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<FrmImgAth> ToJavaList()
+	public final List<FrmImgAth> ToJavaList()
 	{
-		return (java.util.List<FrmImgAth>)(Object)this;
+		return (List<FrmImgAth>)(Object)this;
 	}
 	/** 
 	 转化成list

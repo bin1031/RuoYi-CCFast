@@ -890,7 +890,7 @@ public class MapDtl extends EntityNoName
 		///#endregion
 
 	public final void IntMapAttrs() throws Exception {
-		bp.sys.MapData md = new bp.sys.MapData();
+		MapData md = new MapData();
 		md.setNo(this.getNo());
 		if (md.RetrieveFromDBSources() == 0)
 		{
@@ -900,10 +900,10 @@ public class MapDtl extends EntityNoName
 		}
 
 		MapAttrs attrs = new MapAttrs(this.getNo());
-		bp.sys.MapAttr attr = new bp.sys.MapAttr();
+		MapAttr attr = new MapAttr();
 		if (attrs.contains(MapAttrAttr.KeyOfEn, "OID") == false)
 		{
-			attr = new bp.sys.MapAttr();
+			attr = new MapAttr();
 			attr.setFrmID(this.getNo());
 			attr.setEditType(EditType.Readonly);
 
@@ -921,7 +921,7 @@ public class MapDtl extends EntityNoName
 
 		if (attrs.contains(MapAttrAttr.KeyOfEn, "RefPK") == false)
 		{
-			attr = new bp.sys.MapAttr();
+			attr = new MapAttr();
 			attr.setFrmID(this.getNo());
 			attr.setEditType(EditType.Readonly);
 
@@ -943,7 +943,7 @@ public class MapDtl extends EntityNoName
 
 		if (attrs.contains(MapAttrAttr.KeyOfEn, "FID") == false)
 		{
-			attr = new bp.sys.MapAttr();
+			attr = new MapAttr();
 			attr.setFrmID(this.getNo());
 			attr.setEditType(EditType.Readonly);
 
@@ -960,7 +960,7 @@ public class MapDtl extends EntityNoName
 
 		if (attrs.contains(MapAttrAttr.KeyOfEn, "RDT") == false)
 		{
-			attr = new bp.sys.MapAttr();
+			attr = new MapAttr();
 			attr.setFrmID(this.getNo());
 			attr.setHisEditType(EditType.UnDel);
 
@@ -977,7 +977,7 @@ public class MapDtl extends EntityNoName
 
 		if (attrs.contains(MapAttrAttr.KeyOfEn, "Rec") == false)
 		{
-			attr = new bp.sys.MapAttr();
+			attr = new MapAttr();
 			attr.setFrmID(this.getNo());
 			attr.setEditType(EditType.Readonly);
 
@@ -996,7 +996,7 @@ public class MapDtl extends EntityNoName
 		}
 		if (attrs.contains(MapAttrAttr.KeyOfEn, "Idx") == false)
 		{
-			attr = new bp.sys.MapAttr();
+			attr = new MapAttr();
 			attr.setFrmID(this.getNo());
 			attr.setEditType(EditType.Readonly);
 
@@ -1016,7 +1016,7 @@ public class MapDtl extends EntityNoName
 		/* 如果启用了多附件*/
 		if (this.getItIsEnableAthM() == true)
 		{
-			bp.sys.FrmAttachment athDesc = new bp.sys.FrmAttachment();
+			FrmAttachment athDesc = new FrmAttachment();
 			athDesc.setMyPK(this.getNo() + "_AthMDtl");
 			if (athDesc.RetrieveFromDBSources() == 0)
 			{
@@ -1090,7 +1090,7 @@ public class MapDtl extends EntityNoName
 	{
 		this.InitExtMembers();
 
-		bp.sys.MapData md = new bp.sys.MapData();
+		MapData md = new MapData();
 		md.setNo(this.getNo());
 		if (md.RetrieveFromDBSources() == 0)
 		{
@@ -1153,7 +1153,7 @@ public class MapDtl extends EntityNoName
 		this.InitExtMembers();
 
 		//更新MapData中的名称
-		bp.sys.MapData md = new bp.sys.MapData();
+		MapData md = new MapData();
 		md.setNo(this.getNo());
 
 		//获得事件实体.

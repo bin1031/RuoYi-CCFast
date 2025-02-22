@@ -33,9 +33,9 @@ public class Rpt3Ds extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<Rpt3D> ToJavaList()
+	public final List<Rpt3D> ToJavaList()
 	{
-		return (java.util.List<Rpt3D>)(Object)this;
+		return (List<Rpt3D>)(Object)this;
 	}
 	/** 
 	 转化成list

@@ -35,8 +35,8 @@ public class OAFrmTrees extends EntitiesMyPK {
      *
      * @return List
      */
-    public final java.util.List<OAFrmTree> ToJavaList() {
-        return (java.util.List<OAFrmTree>) (Object) this;
+    public final List<OAFrmTree> ToJavaList() {
+        return (List<OAFrmTree>) (Object) this;
     }
 
     /**

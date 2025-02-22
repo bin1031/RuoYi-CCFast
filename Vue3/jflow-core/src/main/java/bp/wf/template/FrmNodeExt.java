@@ -67,7 +67,7 @@ public class FrmNodeExt extends EntityMyPK
 		UAC uac = new UAC();
 
 		//权限控制.
-		if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.Single)
+		if (Glo.getCCBPMRunModel() == CCBPMRunModel.Single)
 		{
 			uac.OpenForSysAdmin();
 		}

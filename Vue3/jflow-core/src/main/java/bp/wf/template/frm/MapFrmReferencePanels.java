@@ -38,9 +38,9 @@ public class MapFrmReferencePanels extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<MapFrmReferencePanel> ToJavaList()
+	public final List<MapFrmReferencePanel> ToJavaList()
 	{
-		return (java.util.List<MapFrmReferencePanel>)(Object)this;
+		return (List<MapFrmReferencePanel>)(Object)this;
 	}
 	/** 
 	 转化成list

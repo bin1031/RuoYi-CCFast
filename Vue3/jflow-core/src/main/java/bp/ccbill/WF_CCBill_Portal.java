@@ -107,6 +107,8 @@ public class WF_CCBill_Portal extends bp.difference.handler.DirectoryPageBase
 
 		//待办已阅数量
 		ht.put("Todolist_Read", bp.wf.Dev2Interface.getTodolistRead());
+		//消息数量
+		ht.put("Todolist_Msg", bp.wf.Dev2Interface.getTodolistMsg());
 		return bp.tools.Json.ToJson(ht);
 	}
 	/**

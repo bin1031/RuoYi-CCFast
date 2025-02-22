@@ -30,8 +30,8 @@ public class Orgs extends EntitiesNoName {
      *
      * @return List
      */
-    public final java.util.List<Org> ToJavaList() {
-        return (java.util.List<Org>) (Object) this;
+    public final List<Org> ToJavaList() {
+        return (List<Org>) (Object) this;
     }
 
     /**

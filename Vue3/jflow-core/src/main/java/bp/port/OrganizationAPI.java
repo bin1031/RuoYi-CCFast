@@ -33,7 +33,7 @@ public class OrganizationAPI
 		}
 
 		int msg = 0;
-		if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
+		if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
 		{
 			AtPara ap = new AtPara(keyVals);
 			bp.wf.port.admingroup.Org org = new bp.wf.port.admingroup.Org();
@@ -80,7 +80,7 @@ public class OrganizationAPI
 			return "err@[" + bp.web.WebUser.getName() + "]不是管理员不能维护人员信息";
 		}
 
-		if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 		{
 			if (kvs == null || kvs.indexOf("@UserID=") == -1)
 			{
@@ -88,7 +88,7 @@ public class OrganizationAPI
 			}
 		}
 
-		if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
+		if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
 		{
 			if (DataType.IsNullOrEmpty(orgNo) == true)
 			{
@@ -112,7 +112,7 @@ public class OrganizationAPI
 			throw new RuntimeException("err@用户编号，名称，部门不能为空.");
 		}
 
-		bp.port.Dept dept = new bp.port.Dept();
+		Dept dept = new Dept();
 		dept.setNo(deptNo);
 		if (dept.RetrieveFromDBSources() == 0)
 		{
@@ -122,7 +122,7 @@ public class OrganizationAPI
 		try
 		{
 			//增加人员信息.
-			bp.port.Emp emp = new bp.port.Emp();
+			Emp emp = new Emp();
 			emp.setNo(userNo);
 			if (emp.RetrieveFromDBSources() == 0)
 			{
@@ -166,7 +166,7 @@ public class OrganizationAPI
 			}
 			/// #endregion 处理用户密码
 
-			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+			if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
 			{
 				DBAccess.RunSQL("DELETE FROM Port_DeptEmp WHERE FK_Emp='" + userNo + "' AND FK_Dept='"+emp.getDeptNo()+"'");
 				DBAccess.RunSQL("DELETE FROM Port_DeptEmpStation WHERE FK_Emp='" + userNo + "' AND FK_Dept='"+emp.getDeptNo()+"'");
@@ -179,7 +179,7 @@ public class OrganizationAPI
 			}
 
 			//插入部门.
-			bp.port.DeptEmp de = new bp.port.DeptEmp();
+			DeptEmp de = new DeptEmp();
 			de.setDeptNo(deptNo);
 			de.setEmpNo(userNo);
 			de.setOrgNo(orgNo);
@@ -201,7 +201,7 @@ public class OrganizationAPI
 					continue;
 				}
 
-				if (bp.difference.SystemConfig.getCCBPMRunModel()== CCBPMRunModel.SAAS)
+				if (SystemConfig.getCCBPMRunModel()== CCBPMRunModel.SAAS)
 					str= orgNo + "_" + str;
 
 
@@ -259,7 +259,7 @@ public class OrganizationAPI
 			return "err@[" + bp.web.WebUser.getName() + "]不是管理员不能维护人员信息";
 		}
 
-		if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 		{
 			if (kvs == null || kvs.indexOf("@UserID=") == -1)
 			{
@@ -267,7 +267,7 @@ public class OrganizationAPI
 			}
 		}
 
-		if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
+		if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
 		{
 			if (DataType.IsNullOrEmpty(orgNo) == true)
 			{
@@ -291,7 +291,7 @@ public class OrganizationAPI
 			throw new RuntimeException("err@用户编号，名称，部门不能为空.");
 		}
 
-		bp.port.Dept dept = new bp.port.Dept();
+		Dept dept = new Dept();
 		dept.setNo(deptNo);
 		if (dept.RetrieveFromDBSources() == 0)
 		{
@@ -301,7 +301,7 @@ public class OrganizationAPI
 		try
 		{
 			//增加人员信息.
-			bp.port.Emp emp = new bp.port.Emp();
+			Emp emp = new Emp();
 			emp.setNo(userNo);
 			if (emp.RetrieveFromDBSources() == 0)
 			{
@@ -345,7 +345,7 @@ public class OrganizationAPI
 			}
 			/// #endregion 处理用户密码
 
-			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+			if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
 			{
 				DBAccess.RunSQL("DELETE FROM Port_DeptEmp WHERE FK_Emp='" + userNo + "'");
 				DBAccess.RunSQL("DELETE FROM Port_DeptEmpStation WHERE FK_Emp='" + userNo+ "'");
@@ -357,7 +357,7 @@ public class OrganizationAPI
 			}
 
 			//插入部门.
-			bp.port.DeptEmp de = new bp.port.DeptEmp();
+			DeptEmp de = new DeptEmp();
 			de.setDeptNo(deptNo);
 			de.setEmpNo(userNo);
 			de.setOrgNo(orgNo);
@@ -379,7 +379,7 @@ public class OrganizationAPI
 					continue;
 				}
 
-				if (bp.difference.SystemConfig.getCCBPMRunModel()== CCBPMRunModel.SAAS)
+				if (SystemConfig.getCCBPMRunModel()== CCBPMRunModel.SAAS)
 					str= orgNo + "_" + str;
 
 
@@ -412,7 +412,7 @@ public class OrganizationAPI
 						JSONObject jsonObj = jsonArray.getJSONObject(i);
 						String pdeptNo = jsonObj.getString("deptNo");
 						String staNo = jsonObj.getString("staNo");
-						bp.port.Dept pdept = new bp.port.Dept();
+						Dept pdept = new Dept();
 						pdept.setNo(pdeptNo);
 						if (pdept.RetrieveFromDBSources() == 0)
 						{
@@ -420,7 +420,7 @@ public class OrganizationAPI
 						}
 
 						//插入port_deptemp部门人员表
-						bp.port.DeptEmp pde = new bp.port.DeptEmp();
+						DeptEmp pde = new DeptEmp();
 						pde.setMyPK(pdeptNo + "_" + userNo);
 						if(pde.RetrieveFromDBSources() == 0){
 							pde.setDeptNo(pdeptNo);
@@ -478,7 +478,7 @@ public class OrganizationAPI
 		try
 		{
 			//增加人员信息.
-			bp.port.Emp emp = new bp.port.Emp();
+			Emp emp = new Emp();
 			emp.setNo(userNo);
 			emp.setOrgNo(orgNo);
 			if (emp.RetrieveFromDBSources() == 0)
@@ -514,7 +514,7 @@ public class OrganizationAPI
 			return "err@[" + bp.web.WebUser.getName() + "]不是管理员不能维护部门信息";
 		}
 
-		if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
+		if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
 		{
 			if (DataType.IsNullOrEmpty(orgNo) == true)
 			{
@@ -533,7 +533,7 @@ public class OrganizationAPI
 		{
 			AtPara ap = new AtPara(keyVals);
 			//增加部门.
-			bp.port.Dept dept = new bp.port.Dept();
+			Dept dept = new Dept();
 			dept.setNo(no);
 			if (dept.RetrieveFromDBSources() == 0)
 			{
@@ -595,7 +595,7 @@ public class OrganizationAPI
 			return "err@[" + bp.web.WebUser.getName() + "]不是管理员不能维护部门信息";
 		}
 
-		if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
+		if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
 		{
 			if (DataType.IsNullOrEmpty(orgNo) == true)
 			{
@@ -614,7 +614,7 @@ public class OrganizationAPI
 		{
 			AtPara ap = new AtPara(keyVals);
 			//增加部门.
-			bp.port.Dept dept = new bp.port.Dept();
+			Dept dept = new Dept();
 			dept.setNo(no);
 			if (dept.RetrieveFromDBSources() == 0)
 			{
@@ -653,7 +653,7 @@ public class OrganizationAPI
 			if(stations.length() > 0 ){
 				String[] stationsArry = stations.split(",");
 				for(String stas : stationsArry){
-					bp.port.DeptStation deptStation = new bp.port.DeptStation();
+					DeptStation deptStation = new DeptStation();
 					deptStation.setMyPK(orgNo+"_"+no + "_" + stas);
 
 					if (deptStation.RetrieveFromDBSources() == 0)
@@ -697,7 +697,7 @@ public class OrganizationAPI
 		try
 		{
 			//删除部门.
-			bp.port.Dept dept = new bp.port.Dept(no);
+			Dept dept = new Dept(no);
 			dept.Delete();
 
 			return "删除成功";
@@ -722,7 +722,7 @@ public class OrganizationAPI
 			return "err@[" + bp.web.WebUser.getName() + "]不是管理员不能维护岗位信息";
 		}
 
-		if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
+		if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
 		{
 			//组织结构部分.
 			if (DataType.IsNullOrEmpty(orgNo) == true)
@@ -738,7 +738,7 @@ public class OrganizationAPI
 			}
 
 			//如果是个SAAS版本.
-			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+			if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 			{
 				no = orgNo + "_" + no;
 				stationTypeNo = orgNo + "_" + stationTypeNo;
@@ -750,7 +750,7 @@ public class OrganizationAPI
 			AtPara ap = new AtPara(keyVals);
 
 			//增加角色.
-			bp.port.Station en = new bp.port.Station();
+			Station en = new Station();
 			en.setNo(no);
 
 			if (en.RetrieveFromDBSources() == 0)
@@ -796,10 +796,10 @@ public class OrganizationAPI
 				return "err@[" + bp.web.WebUser.getName() + "]不是管理员不能删除岗位信息";
 			}
 
-			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+			if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 				no = orgNo + "_" + no; //@gaoxi
 			//删除部门.
-			bp.port.Station dept = new bp.port.Station(no);
+			Station dept = new Station(no);
 			dept.Delete();
 
 			return "删除成功";
@@ -819,7 +819,7 @@ public class OrganizationAPI
 				return "err@[" + bp.web.WebUser.getName() + "]不是管理员不能删除岗位信息";
 			}
 			//删除部门.
-			bp.port.Team dept = new bp.port.Team(no);
+			Team dept = new Team(no);
 			dept.Delete();
 
 			return "删除成功";
@@ -836,7 +836,7 @@ public class OrganizationAPI
 			return "err@[" + bp.web.WebUser.getName() + "]不是管理员不能维护岗位信息";
 		}
 
-		if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
+		if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
 		{
 			if (DataType.IsNullOrEmpty(orgNo) == true)
 			{
@@ -856,7 +856,7 @@ public class OrganizationAPI
 			AtPara ap = new AtPara(keyVals);
 
 			//增加部门.
-			bp.port.Team en = new bp.port.Team();
+			Team en = new Team();
 			en.setNo(no);
 			if (en.RetrieveFromDBSources() == 0)
 			{
@@ -895,7 +895,7 @@ public class OrganizationAPI
 				return "err@[" + bp.web.WebUser.getName() + "]不是管理员不能删除岗位信息";
 			}
 			//删除部门.
-			bp.port.TeamType dept = new bp.port.TeamType(no);
+			TeamType dept = new TeamType(no);
 			dept.Delete();
 
 			return "删除成功";
@@ -912,7 +912,7 @@ public class OrganizationAPI
 			return "err@[" + bp.web.WebUser.getName() + "]不是管理员不能维护岗位信息";
 		}
 
-		if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
+		if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
 		{
 			if (DataType.IsNullOrEmpty(orgNo) == true)
 			{
@@ -931,7 +931,7 @@ public class OrganizationAPI
 			AtPara ap = new AtPara(keyVals);
 
 			//增加部门.
-			bp.port.TeamType en = new bp.port.TeamType();
+			TeamType en = new TeamType();
 			en.setNo(no);
 			if (en.RetrieveFromDBSources() == 0)
 			{
@@ -973,11 +973,11 @@ public class OrganizationAPI
 				return "err@[" + bp.web.WebUser.getName() + "]不是管理员不能删除岗位信息";
 			}
 
-			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+			if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 				no = orgNo + "_" + no;
 
 			//删除部门.
-			bp.port.StationType dept = new bp.port.StationType(no);
+			StationType dept = new StationType(no);
 			dept.Delete();
 
 			return "删除成功";
@@ -994,7 +994,7 @@ public class OrganizationAPI
 			return "err@[" + bp.web.WebUser.getName() + "]不是管理员不能维护岗位信息";
 		}
 
-		if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
+		if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
 		{
 			if (DataType.IsNullOrEmpty(orgNo) == true)
 			{
@@ -1008,7 +1008,7 @@ public class OrganizationAPI
 				return "err@组织编号错误:" + orgNo;
 			}
 			//如果是个SAAS版本.
-			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+			if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 				no = orgNo + "_" + no;
 		}
 
@@ -1017,7 +1017,7 @@ public class OrganizationAPI
 			AtPara ap = new AtPara(keyVals);
 
 			//增加部门.
-			bp.port.StationType en = new bp.port.StationType();
+			StationType en = new StationType();
 			en.setNo(no);
 			if (en.RetrieveFromDBSources() == 0)
 			{

@@ -37,9 +37,9 @@ public class GroupMethods extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<GroupMethod> ToJavaList()
+	public final List<GroupMethod> ToJavaList()
 	{
-		return (java.util.List<GroupMethod>)(Object)this;
+		return (List<GroupMethod>)(Object)this;
 	}
 	/** 
 	 转化成list

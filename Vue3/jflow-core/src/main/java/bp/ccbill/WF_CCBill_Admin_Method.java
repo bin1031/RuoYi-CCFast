@@ -209,7 +209,7 @@ public class WF_CCBill_Admin_Method extends bp.difference.handler.DirectoryPageB
 		String flowNo = handler.FlowDevModel_Save();
 
 		//执行更新. 设置为不能独立启动.
-		Flow fl = new bp.wf.Flow(flowNo);
+		Flow fl = new Flow(flowNo);
 		fl.setItIsCanStart(false);
 		fl.Update();
 

@@ -45,9 +45,9 @@ public class GENoNames extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<GENoName> ToJavaList()throws Exception
+	public final List<GENoName> ToJavaList()throws Exception
 	{
-		return (java.util.List<GENoName>)(Object)(Object)this;
+		return (List<GENoName>)(Object)(Object)this;
 	}
 	/** 
 	 转化成list

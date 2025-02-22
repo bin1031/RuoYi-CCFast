@@ -20,7 +20,7 @@ public class CCBill_FlowEvent
 		*/
 		if (wn.getHisGenerWorkFlow().GetParaBoolen("FlowBaseData", false) == true)
 		{
-			long dictWorkID = wn.getHisGenerWorkFlow().getPWorkID();
+			String dictWorkID = wn.getHisGenerWorkFlow().GetValStringByKey("PWorkID");
 			String dictFrmID = wn.getHisGenerWorkFlow().getPFlowNo();
 
 			String flowFrmID = "ND" + Integer.parseInt(wn.getHisFlow().getNo() + "01");
@@ -29,30 +29,57 @@ public class CCBill_FlowEvent
 
 			//同步主表数据.
 			Row row = wn.rptGe.getRow();
-
-			//创建实体.
-			GEEntityOID geEn = new GEEntityOID(dictFrmID, dictWorkID);
-			for (String key : row.keySet())
-			{
-				if (key.indexOf("bak") == 0)
+			MapData md = new MapData(dictFrmID);
+			String enJson = "";
+			if(md.getEntityType()== EntityType.FrmEntityNoName){
+				GEEntityNoName rpt = new GEEntityNoName(dictFrmID);
+				rpt.setNo(dictWorkID);
+				rpt.Retrieve();
+				for (String key : row.keySet())
 				{
-					continue;
+					if (key.indexOf("bak") == 0)
+					{
+						continue;
+					}
+
+					if (Glo.getFlowFields().contains("," + key + ",") == true)
+					{
+						continue;
+					}
+
+					//设置值.
+					rpt.SetValByKey(key, row.GetValByKey(key));
+				}
+				rpt.setNo(dictWorkID);
+				rpt.Update(); //更新.
+				enJson = rpt.ToJson();
+			}else{
+				//创建实体.
+				GEEntityOID geEn = new GEEntityOID(dictFrmID, Long.valueOf(dictWorkID));
+				for (String key : row.keySet())
+				{
+					if (key.indexOf("bak") == 0)
+					{
+						continue;
+					}
+
+					if (Glo.getFlowFields().contains("," + key + ",") == true)
+					{
+						continue;
+					}
+
+					//设置值.
+					geEn.SetValByKey(key, row.GetValByKey(key));
 				}
 
-				if (bp.wf.Glo.getFlowFields().contains("," + key + ",") == true)
-				{
-					continue;
-				}
-
-				//设置值.
-				geEn.SetValByKey(key, row.GetValByKey(key));
+				geEn.setOID(Long.valueOf(dictWorkID));
+				geEn.Update(); //更新.
+				enJson = geEn.ToJson();
 			}
 
-			geEn.setOID(dictWorkID);
-			geEn.Update(); //更新.
 
 			//修改实体信息.
-			bp.ccbill.Dev2Interface.WriteTrack(dictFrmID,"", String.valueOf(wn.getWorkID()), bp.ccbill.FrmActionType.FlowBaseData, "流程修改实体数据", geEn.ToJson(true), wn.getHisFlow().getNo(), wn.getHisFlow().getName(), wn.getHisNode().getNodeID(), wn.getWorkID());
+			bp.ccbill.Dev2Interface.WriteTrack(dictFrmID,md.getName(), dictWorkID, bp.ccbill.FrmActionType.FlowBaseData, "流程修改实体数据",enJson, wn.getHisFlow().getNo(), wn.getHisFlow().getName(), wn.getHisNode().getNodeID(), wn.getWorkID());
 
 			//更新从表.
 			//  MapDtls dtls = new MapDtls(flowFrmID);

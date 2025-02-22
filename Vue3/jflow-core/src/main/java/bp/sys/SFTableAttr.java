@@ -33,7 +33,7 @@ public class SFTableAttr extends EntityNoNameAttr
 	/** 
 	 表类型
 	*/
-	public static final String DictSrcType = "DBSrcType";
+	public static final String DBSrcType = "DBSrcType";
 	/** 
 	 字典表类型
 	*/

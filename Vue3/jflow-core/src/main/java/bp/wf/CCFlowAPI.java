@@ -697,7 +697,7 @@ public class CCFlowAPI
 					}
 					if (ext.getTag().equals("SQL") == true)
 					{
-						tag1 = bp.wf.Glo.DealExp(tag1, wk);
+						tag1 = Glo.DealExp(tag1, wk);
 						if (DBAccess.RunSQLReturnValInt(tag1) != 0)
 						{
 							oids += ext.getDoc() + ",";
@@ -803,7 +803,7 @@ public class CCFlowAPI
 						{
 							//执行通用的装载方法.
 							MapAttrs attrs = md.getMapAttrs();
-							Entity tempVar3 = bp.wf.CCFormAPI.DealPageLoadFullVue(wk, mapExts, attrs) ;
+							Entity tempVar3 = CCFormAPI.DealPageLoadFullVue(wk, mapExts, attrs) ;
 							wk = tempVar3 instanceof Work ? (Work)tempVar3 : null;
 						}
 					}
@@ -852,8 +852,9 @@ public class CCFlowAPI
 					GERpt rpt = null;
 					try{
 						rpt= new GERpt("ND" + Integer.parseInt(nd.getFlowNo()) + "Rpt", workID);
-					}catch (Exception e){
-						rpt= new GERpt("ND" + Integer.parseInt(nd.getFlowNo()) + "Rpt", fid);
+					}catch (Exception e){ //暂时注释，防止子线程数据拷贝重复
+						//if(nd.getItIsSubThread()==false)
+						//rpt= new GERpt("ND" + Integer.parseInt(nd.getFlowNo()) + "Rpt", fid);
 					}
 					wk.CopyByEmpty(rpt);
 				}
@@ -916,7 +917,7 @@ public class CCFlowAPI
 					}
 
 					fullSQL = fullSQL.replace("~", "'");
-					fullSQL = bp.wf.Glo.DealExp(fullSQL, wk, null);
+					fullSQL = Glo.DealExp(fullSQL, wk, null);
 						dt = DBAccess.RunSQLReturnTable(fullSQL);
 					if (SystemConfig.getAppCenterDBFieldCaseModel() != FieldCaseModel.None)
 					{
@@ -1536,7 +1537,7 @@ public class CCFlowAPI
 			// 配置的sql,执行后,返回结果是 0 .
 			if (role == StartLimitRole.ResultIsZero)
 			{
-				sql = bp.wf.Glo.DealExp(flow.getStartLimitPara(), null);
+				sql = Glo.DealExp(flow.getStartLimitPara(), null);
 				if (DBAccess.RunSQLReturnValInt(sql, 0) == 0)
 				{
 					return true;
@@ -1555,7 +1556,7 @@ public class CCFlowAPI
 					return true;
 				}
 
-				sql = bp.wf.Glo.DealExp(flow.getStartLimitPara(), null);
+				sql = Glo.DealExp(flow.getStartLimitPara(), null);
 				if (DBAccess.RunSQLReturnValInt(sql, 0) != 0)
 				{
 					return true;

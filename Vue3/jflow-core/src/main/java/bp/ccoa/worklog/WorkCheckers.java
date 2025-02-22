@@ -29,9 +29,9 @@ public class WorkCheckers extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<WorkChecker> ToJavaList()
+	public final List<WorkChecker> ToJavaList()
 	{
-		return (java.util.List<WorkChecker>)(Object)this;
+		return (List<WorkChecker>)(Object)this;
 	}
 	/** 
 	 转化成list

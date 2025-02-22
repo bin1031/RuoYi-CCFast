@@ -34,9 +34,9 @@ public class SFTableSQLs extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<SFTableSQL> ToJavaList()
+	public final List<SFTableSQL> ToJavaList()
 	{
-		return (java.util.List<SFTableSQL>)(Object)this;
+		return (List<SFTableSQL>)(Object)this;
 	}
 	/** 
 	 转化成list

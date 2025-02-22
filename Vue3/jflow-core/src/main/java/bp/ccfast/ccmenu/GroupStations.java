@@ -36,9 +36,9 @@ public class GroupStations extends EntitiesMM
 	 
 	 @return List
 	*/
-	public final java.util.List<GroupStation> ToJavaList()
+	public final List<GroupStation> ToJavaList()
 	{
-		return (java.util.List<GroupStation>)(Object)this;
+		return (List<GroupStation>)(Object)this;
 	}
 	/** 
 	 转化成list

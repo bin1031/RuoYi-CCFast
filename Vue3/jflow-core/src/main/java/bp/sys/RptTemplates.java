@@ -48,9 +48,9 @@ public class RptTemplates extends Entities
 	 
 	 @return List
 	*/
-	public final java.util.List<RptTemplate> ToJavaList()
+	public final List<RptTemplate> ToJavaList()
 	{
-		return (java.util.List<RptTemplate>)(Object)this;
+		return (List<RptTemplate>)(Object)this;
 	}
 	/** 
 	 转化成list

@@ -460,9 +460,9 @@ public class FlowTabs extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<FlowTab> ToJavaList()
+	public final List<FlowTab> ToJavaList()
 	{
-		return (java.util.List<FlowTab>)(Object)this;
+		return (List<FlowTab>)(Object)this;
 	}
 	/** 
 	 转化成list

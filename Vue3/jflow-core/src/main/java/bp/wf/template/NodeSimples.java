@@ -47,9 +47,9 @@ public class NodeSimples extends Entities
 	 
 	 @return List
 	*/
-	public final java.util.List<NodeSimple> ToJavaList()
+	public final List<NodeSimple> ToJavaList()
 	{
-		return (java.util.List<NodeSimple>)(Object)this;
+		return (List<NodeSimple>)(Object)this;
 	}
 	/** 
 	 转化成list 为了翻译成java的需要

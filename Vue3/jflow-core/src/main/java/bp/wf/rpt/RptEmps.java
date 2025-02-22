@@ -39,9 +39,9 @@ public class RptEmps extends Entities
 	 
 	 @return List
 	*/
-	public final java.util.List<RptEmp> ToJavaList()
+	public final List<RptEmp> ToJavaList()
 	{
-		return (java.util.List<RptEmp>)(Object)this;
+		return (List<RptEmp>)(Object)this;
 	}
 	/** 
 	 转化成list

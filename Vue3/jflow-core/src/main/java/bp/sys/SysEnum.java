@@ -107,7 +107,7 @@ public class SysEnum extends EntityMyPK
 			if (i == 0)
 			{
 				//尝试注册系统的枚举的配置.
-				bp.sys.SysEnums myee = new SysEnums(enumKey);
+				SysEnums myee = new SysEnums(enumKey);
 				throw new RuntimeException("@ EnumKey=" + getEnumKey() + " Val=" + val + " Lang=" + bp.web.WebUser.getSysLang() + " ...Error");
 			}
 		}

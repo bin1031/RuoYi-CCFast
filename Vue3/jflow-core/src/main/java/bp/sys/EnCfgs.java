@@ -34,9 +34,9 @@ public class EnCfgs extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<EnCfg> ToJavaList()
+	public final List<EnCfg> ToJavaList()
 	{
-		return (java.util.List<EnCfg>)(Object)this;
+		return (List<EnCfg>)(Object)this;
 	}
 	/** 
 	 转化成list

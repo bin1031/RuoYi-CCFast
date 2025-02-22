@@ -54,9 +54,9 @@ public class DeptFlowSearchs extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<DeptFlowSearch> ToJavaList()
+	public final List<DeptFlowSearch> ToJavaList()
 	{
-		return (java.util.List<DeptFlowSearch>)(Object)this;
+		return (List<DeptFlowSearch>)(Object)this;
 	}
 	/** 
 	 转化成list

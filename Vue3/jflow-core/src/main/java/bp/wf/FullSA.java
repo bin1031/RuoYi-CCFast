@@ -116,7 +116,7 @@ public class FullSA
 		for(Node toNode : toNodes.ToJavaList()){
 
 		}*/
-		InitToNode(currWorkNode, toNode, webUser);
+		InitToNode(currWorkNode, toNode, webUser,"CommonNode");
 		//更新人员.
 		DBAccess.RunSQL("UPDATE WF_SelectAccper SET EmpName = (SELECT Name FROM Port_Emp WHERE NO=WF_SelectAccper.FK_Emp ) WHERE WF_SelectAccper.WorkID=" + this.WorkID);
 	}
@@ -124,7 +124,7 @@ public class FullSA
 	/**
 	 处理到达的节点.
 	*/
-	public final void InitToNode(WorkNode currWN, Node toNd, WebUserCopy webUser) throws Exception {
+	public final void InitToNode(WorkNode currWN, Node toNd, WebUserCopy webUser,String nodeType) throws Exception {
 
 		//工作节点.
 		WorkNode town = new WorkNode(this.wk, toNd);
@@ -158,7 +158,7 @@ public class FullSA
 
 		if (dt == null)
 		{
-			throw new RuntimeException(bp.wf.Glo.multilingual("@没有找到接收人.", "WorkNode", "not_found_receiver"));
+			throw new RuntimeException(Glo.multilingual("@没有找到接收人.", "WorkNode", "not_found_receiver"));
 		}
 		SelectAccper sa = new SelectAccper();
 		if(dt.Rows.size()!=0){
@@ -220,34 +220,84 @@ public class FullSA
 		}
 		if (toNd.getItIsEndNode() == false)
 		{
-			//计算获得到达的节点.
-			int toNodeToID = 0;
-			Node toNodeTo = null;
-			if (toNode.GetParaBoolen(NodeAttr.IsYouLiTai))
-			{
-				Nodes toNodes = toNode.getHisToNodes();
-				for(Node nd : toNodes.ToJavaList())
+			if(nodeType.equals("CommonNode")){
+				//计算获得到达的节点.
+				int toNodeToID = 0;
+				Node toNodeTo = null;
+				if (toNode.GetParaBoolen(NodeAttr.IsYouLiTai))
 				{
-					if (nd.GetParaBoolen(NodeAttr.IsYouLiTai))
+					Nodes toNodes = toNode.getHisToNodes();
+					for(Node nd : toNodes.ToJavaList())
 					{
-						toNodeToID = nd.getNodeID();
-						toNodeTo = new Node(toNodeToID);
-						break;
+						if (nd.GetParaBoolen(NodeAttr.IsYouLiTai))
+						{
+							toNodeToID = nd.getNodeID();
+							toNodeTo = new Node(toNodeToID);
+							break;
+						}
+
 					}
-
 				}
+				if(toNodeToID == 0)
+					toNodeTo = town.NodeSend_GenerNextStepNode_Ext(toNode);
+				//递归调用.
+				InitToNode(town, toNodeTo, myWebUser,nodeType);
+			}else{
+				Nodes toNodes = toNode.getHisToNodes();
+
+				//调用到达node.
+				for (Node toNodeTo : toNodes.ToJavaList())
+					InitToNode(town, toNodeTo, myWebUser,nodeType);
+
 			}
-			if(toNodeToID == 0)
-				toNodeTo = town.NodeSend_GenerNextStepNode_Ext(toNode);
 
-			/*Nodes toNodes = toNode.getHisToNodes();
-
-			//调用到达node.
-			for (Node toNodeTo : toNodes.ToJavaList())
-				InitToNode(town, toNodeTo, myWebUser);*/
-			//递归调用.
-			InitToNode(town, toNodeTo, myWebUser);
 		}
+	}
+
+	/**
+	 自动计算未来处理人（该方法在发送成功后执行.）
+
+	 @param currWorkNode 执行的WorkNode
+	 */
+	public final void DoItTransferCustom(WorkNode currWorkNode) throws Exception {
+		//如果当前不需要计算未来处理人.
+		if (currWorkNode.getHisFlow().getItIsFullSA() == false && currWorkNode.ItIsSkip == false)
+		{
+			return;
+		}
+
+		//如果到达最后一个节点,就不处理了.
+		if (currWorkNode.getHisNode().getItIsEndNode())
+		{
+			return;
+		}
+
+		//设置变量.
+		this.WorkID = currWorkNode.getWorkID();
+		this.geRpt = currWorkNode.rptGe;
+		this.gwf = currWorkNode.getHisGenerWorkFlow();
+		this.wk = currWorkNode.getHisWork();
+
+		//初始化一些变量.
+		this.HisCurrWorkNode = currWorkNode;
+		Node currND = currWorkNode.getHisNode();
+		long workid = currWorkNode.getHisWork().getOID();
+		//判断当前节点是否启用流程完成条件
+		if (currWorkNode.getHisNode().getCondsOfFlowComplete().size() >= 1
+				&& currWorkNode.getHisNode().getCondsOfFlowComplete().GenerResult(this.geRpt, currWorkNode.getWebUser())){
+			return;
+		}
+		//1.调用处理下一个节点的接收人.
+		WebUserCopy webUser = new WebUserCopy();
+		webUser.LoadWebUser();
+		//获得到达的节点.
+		Nodes toNodes = currND.getHisToNodes();
+		//调用到达node.
+		for(Node toNode : toNodes.ToJavaList()){
+			InitToNode(currWorkNode, toNode, webUser,"TransferNode");
+		}
+		//更新人员.
+		DBAccess.RunSQL("UPDATE WF_SelectAccper SET EmpName = (SELECT Name FROM Port_Emp WHERE NO=WF_SelectAccper.FK_Emp ) WHERE WF_SelectAccper.WorkID=" + this.WorkID);
 	}
 
 }

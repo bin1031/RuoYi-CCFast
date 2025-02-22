@@ -25,7 +25,7 @@ public class ClassFactory {
 	 *            类名称
 	 * @return bp.sys.EventBase
 	 */
-	public static bp.sys.base.EventBase GetEventBase(String className) {
+	public static EventBase GetEventBase(String className) {
 		//className = bp.sys.base.Glo.DealClassEntityName(className);
 		if (Htable_Evbase == null || Htable_Evbase.isEmpty()) {
 			Htable_Evbase = new Hashtable();
@@ -35,11 +35,11 @@ public class ClassFactory {
 			for (Object en : al) {
 				try {
 					Htable_Evbase.put(((EventBase) en).getClass().getName(), en);
-				} catch (java.lang.Exception e) {
+				} catch (Exception e) {
 				}
 			}
 		}
-		bp.sys.base.EventBase ens = (EventBase) ((Htable_Evbase.get(className) instanceof EventBase)
+		EventBase ens = (EventBase) ((Htable_Evbase.get(className) instanceof EventBase)
 				? Htable_Evbase.get(className) : null);
 		return ens;
 	}
@@ -178,7 +178,7 @@ public class ClassFactory {
 			}
 		}
 		Object tmp = Htable_Method.get(className);
-		return ((bp.en.Method) ((tmp instanceof bp.en.Method) ? tmp : null));
+		return ((Method) ((tmp instanceof Method) ? tmp : null));
 	}
 
 	// 获取 ens
@@ -214,7 +214,7 @@ public class ClassFactory {
 			for (Object en : al) {
 				try {
 					Htable_Ens.putIfAbsent(en.getClass().getName(), en);
-				} catch (java.lang.Exception e) {
+				} catch (Exception e) {
 				}
 			}
 		}

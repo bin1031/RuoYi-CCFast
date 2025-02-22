@@ -54,7 +54,7 @@ public class Glo
 
 	public static String GenerEmpNosByDeptLeadersNos(String depts)
 	{
-		if (bp.da.DataType.IsNullOrEmpty(depts) == true)
+		if (DataType.IsNullOrEmpty(depts) == true)
 			return "";
 		String sql = "SELECT Leader FROM Port_Dept WHERE No IN (" + GenerWhereInSQL(depts) + ")";
 		DataTable dt = DBAccess.RunSQLReturnTable(sql);

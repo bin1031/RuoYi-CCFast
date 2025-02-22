@@ -69,7 +69,7 @@ public abstract class XmlEns extends ArrayList<Object>
 		}
 
 		DataTable dt = new DataTable(this.getTableName());
-		for (java.io.File fi : fis)
+		for (File fi : fis)
 		{
 			dt = GetTableTxt(dt, fi);
 		}
@@ -86,13 +86,13 @@ public abstract class XmlEns extends ArrayList<Object>
 		}
 
 		DataTable dt = new DataTable(this.getTableName());
-		java.io.File fi = new java.io.File(this.getFile());
+		File fi = new File(this.getFile());
 		dt = GetTableTxt(dt, fi);
 
 		Cache.AddObj(this.getTname(), Depositary.Application, dt);
 		return dt;
 	}
-	private DataTable GetTableTxt(DataTable dt, java.io.File file)
+	private DataTable GetTableTxt(DataTable dt, File file)
 	{
 		BufferedReader br = null;
 		FileInputStream fis = null;
@@ -285,7 +285,7 @@ public abstract class XmlEns extends ArrayList<Object>
 			return dt;
 		}
 		/* 说明这个是目录 */
-		java.io.File di = new java.io.File(this.getFile());
+		File di = new File(this.getFile());
 		if (di.exists() == false)
 		{
 			throw new RuntimeException("文件不存在:" + this.getFile());
@@ -305,7 +305,7 @@ public abstract class XmlEns extends ArrayList<Object>
 		}
 
 		DataTable tempDT = new DataTable();
-		for (java.io.File fi : fis)
+		for (File fi : fis)
 		{
 
 			DataSet ds = new DataSet("myds");

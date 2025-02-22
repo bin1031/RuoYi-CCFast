@@ -40,9 +40,9 @@ public class Schedules extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<Schedule> ToJavaList()
+	public final List<Schedule> ToJavaList()
 	{
-		return (java.util.List<Schedule>)(Object)this;
+		return (List<Schedule>)(Object)this;
 	}
 	/** 
 	 转化成list

@@ -34,7 +34,7 @@ public abstract class EntityOID extends Entity
 		{
 			return this.GetValInt64ByKey(EntityOIDAttr.OID);
 		}
-		catch (java.lang.Exception e)
+		catch (Exception e)
 		{
 			return 0;
 		}

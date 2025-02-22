@@ -39,9 +39,9 @@ public class MapAttrStrings extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<MapAttrString> ToJavaList()
+	public final List<MapAttrString> ToJavaList()
 	{
-		return (java.util.List<MapAttrString>)(Object)this;
+		return (List<MapAttrString>)(Object)this;
 	}
 	/** 
 	 转化成list

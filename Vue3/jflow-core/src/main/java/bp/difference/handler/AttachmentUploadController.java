@@ -167,7 +167,7 @@ public class AttachmentUploadController extends DirectoryPageBase {
 			if (dbAtt.getAthSaveWay() == AthSaveWay.FTPServer) {
 				// #region 解密下载
 				// 1、先下载到本地
-				String guid = bp.da.DBAccess.GenerGUID();
+				String guid = DBAccess.GenerGUID();
 				// 把文件临时保存到一个位置.
 				String temp = SystemConfig.getPathOfTemp() + "" + guid + ".tmp";
 
@@ -221,7 +221,7 @@ public class AttachmentUploadController extends DirectoryPageBase {
 			}
 
 			if (dbAtt.getAthSaveWay() == AthSaveWay.DB) {
-				String guid = bp.da.DBAccess.GenerGUID();
+				String guid = DBAccess.GenerGUID();
 				// 把文件临时保存到一个位置.
 				String temp = SystemConfig.getPathOfTemp() + "" + guid + ".tmp";
 				DBAccess.GetFileFromDB(temp,"Sys_FrmAttachmentDB","MyPK",downDB.getMyPK(),"FileDB");
@@ -230,7 +230,7 @@ public class AttachmentUploadController extends DirectoryPageBase {
 
 			//OSS下载
 			if (dbAtt.getAthSaveWay() == AthSaveWay.OSS) {
-				String guid = bp.da.DBAccess.GenerGUID();
+				String guid = DBAccess.GenerGUID();
 				// 文件保存的路径
 				String tempFile = SystemConfig.getPathOfTemp() + guid + "." + downDB.getFileExts();
 
@@ -286,7 +286,7 @@ public class AttachmentUploadController extends DirectoryPageBase {
 		{
 
 			//临时存储位置
-			String guid = bp.da.DBAccess.GenerGUID();
+			String guid = DBAccess.GenerGUID();
 			String tempFile = SystemConfig.getPathOfTemp() + guid + "." + en.GetValByKey("MyFileExt");
 
 			if (new File(tempFile).exists() == true)
@@ -321,11 +321,11 @@ public class AttachmentUploadController extends DirectoryPageBase {
 		String filePath = fileManager.getMyFilePath();
 		String fileName = fileManager.getMyFileName();
 		//获取使用的客户 TianYe集团保存在FTP服务器上
-		if (bp.difference.SystemConfig.getCustomerNo().equals("TianYe") || bp.difference.SystemConfig.isUploadFileToFTP() == true)
+		if (SystemConfig.getCustomerNo().equals("TianYe") || SystemConfig.isUploadFileToFTP() == true)
 		{
 
 			//临时存储位置
-			String tempFile = bp.difference.SystemConfig.getPathOfTemp() + bp.da.DBAccess.GenerGUID() + "." + fileManager.getMyFileExt();
+			String tempFile = SystemConfig.getPathOfTemp() + DBAccess.GenerGUID() + "." + fileManager.getMyFileExt();
 			try
 			{
 				if (new File(tempFile).exists() == true)
@@ -424,14 +424,14 @@ public class AttachmentUploadController extends DirectoryPageBase {
 						if (athDesc.getHisCtrlWay() == AthCtrlWay.P2WorkID)
 						{
 							//根据流程的PWorkID获取他的P2流程
-							String pWorkID = bp.da.DBAccess.RunSQLReturnStringIsNull("SELECT PWorkID FROM WF_GenerWorkFlow WHERE WorkID=" + this.getPWorkID(), "0");
+							String pWorkID = DBAccess.RunSQLReturnStringIsNull("SELECT PWorkID FROM WF_GenerWorkFlow WHERE WorkID=" + this.getPWorkID(), "0");
 							pkVal = pWorkID;
 						}
 						if (athDesc.getHisCtrlWay() == AthCtrlWay.P3WorkID)
 						{
 							String sql = "Select PWorkID From WF_GenerWorkFlow Where WorkID=(Select PWorkID From WF_GenerWorkFlow Where WorkID=" + this.getPWorkID() + ")";
 							//根据流程的PWorkID获取他的P2流程
-							String pWorkID = bp.da.DBAccess.RunSQLReturnStringIsNull(sql, "0");
+							String pWorkID = DBAccess.RunSQLReturnStringIsNull(sql, "0");
 							pkVal = pWorkID;
 						}
 					}
@@ -442,7 +442,7 @@ public class AttachmentUploadController extends DirectoryPageBase {
 			if (fn.getFrmSln() == FrmSln.Self)
 			{
 				//@sly
-				bp.sys.FrmAttachment myathDesc = new FrmAttachment();
+				FrmAttachment myathDesc = new FrmAttachment();
 				myathDesc.setMyPK(attachPk + "_" + this.getFK_Node());
 				if (myathDesc.RetrieveFromDBSources() != 0)
 				{
@@ -455,14 +455,14 @@ public class AttachmentUploadController extends DirectoryPageBase {
 					if (myathDesc.getHisCtrlWay() == AthCtrlWay.P2WorkID)
 					{
 						//根据流程的PWorkID获取他的爷爷流程
-						String pWorkID = bp.da.DBAccess.RunSQLReturnStringIsNull("SELECT PWorkID FROM WF_GenerWorkFlow WHERE WorkID=" + this.getPWorkID(), "0");
+						String pWorkID = DBAccess.RunSQLReturnStringIsNull("SELECT PWorkID FROM WF_GenerWorkFlow WHERE WorkID=" + this.getPWorkID(), "0");
 						pkVal = pWorkID;
 					}
 					if (myathDesc.getHisCtrlWay() == AthCtrlWay.P3WorkID)
 					{
 						String sql = "Select PWorkID From WF_GenerWorkFlow Where WorkID=(Select PWorkID From WF_GenerWorkFlow Where WorkID=" + this.getPWorkID() + ")";
 						//根据流程的PWorkID获取他的P2流程
-						String pWorkID = bp.da.DBAccess.RunSQLReturnStringIsNull(sql, "0");
+						String pWorkID = DBAccess.RunSQLReturnStringIsNull(sql, "0");
 						pkVal = pWorkID;
 					}
 				}
@@ -526,7 +526,7 @@ public class AttachmentUploadController extends DirectoryPageBase {
 
 			}
 
-			String guid = bp.da.DBAccess.GenerGUID();
+			String guid = DBAccess.GenerGUID();
 			fileName = fileName.substring(0, fileName.lastIndexOf('.'));
 			String ext = FileAccess.getExtensionName(item.getOriginalFilename());
 			String realSaveTo = savePath + "/" + guid + "." + fileName + "." + ext;
@@ -622,7 +622,7 @@ public class AttachmentUploadController extends DirectoryPageBase {
 
 			if (athDesc.getAthSaveWay() == AthSaveWay.DB) {
 				// 执行文件保存.
-				bp.da.DBAccess.SaveFileToDB(realSaveTo, dbUpload.getEnMap().getPhysicsTable(), "MyPK",
+				DBAccess.SaveFileToDB(realSaveTo, dbUpload.getEnMap().getPhysicsTable(), "MyPK",
 						dbUpload.getMyPK(), "FDB");
 			}
 
@@ -638,7 +638,7 @@ public class AttachmentUploadController extends DirectoryPageBase {
 		/// #region 保存到数据库 / FTP服务器上./Oss服务器上
 		if (athDesc.getAthSaveWay() == AthSaveWay.DB || athDesc.getAthSaveWay() == AthSaveWay.FTPServer
 		|| athDesc.getAthSaveWay() == AthSaveWay.OSS ) {
-			String guid = bp.da.DBAccess.GenerGUID();
+			String guid = DBAccess.GenerGUID();
 
 			// 把文件临时保存到一个位置.
 			String temp = SystemConfig.getPathOfTemp() +"/"+ "" + guid + ".tmp";
@@ -685,7 +685,7 @@ public class AttachmentUploadController extends DirectoryPageBase {
 
 			File info = new File(temp);
 			FrmAttachmentDB dbUpload = new FrmAttachmentDB();
-			dbUpload.setMyPK(bp.da.DBAccess.GenerGUID());
+			dbUpload.setMyPK(DBAccess.GenerGUID());
 			dbUpload.setNodeID( this.getFK_Node());
 			dbUpload.setSort(this.getSort());
 			dbUpload.setFID(this.getFID()); // 流程id.
@@ -782,9 +782,9 @@ public class AttachmentUploadController extends DirectoryPageBase {
 			if (athDesc.getAthSaveWay() == AthSaveWay.OSS ) {
 				String subDir = "";
 				//判断是否有子目录路径
-				if (DataType.IsNullOrEmpty(bp.difference.SystemConfig.getBucketSubPath()) == false && "/".equals(bp.difference.SystemConfig.getBucketSubPath()) == false)
+				if (DataType.IsNullOrEmpty(SystemConfig.getBucketSubPath()) == false && "/".equals(SystemConfig.getBucketSubPath()) == false)
 				{
-					subDir = bp.difference.SystemConfig.getBucketSubPath() + "/";
+					subDir = SystemConfig.getBucketSubPath() + "/";
 				}
 				SimpleDateFormat sdf = new SimpleDateFormat("yyyy_MM");
 				String ny = sdf.format(new Date());

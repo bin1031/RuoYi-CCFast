@@ -35,9 +35,9 @@ public class GloVarExts extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<GloVarExt> ToJavaList()
+	public final List<GloVarExt> ToJavaList()
 	{
-		return (java.util.List<GloVarExt>)(Object)this;
+		return (List<GloVarExt>)(Object)this;
 	}
 	/** 
 	 转化成list

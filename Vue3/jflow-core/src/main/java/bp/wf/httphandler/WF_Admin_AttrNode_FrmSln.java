@@ -47,9 +47,9 @@ public class WF_Admin_AttrNode_FrmSln extends bp.difference.handler.DirectoryPag
 			BtnLab jsonBtn  = new BtnLab(jsNode.getNodeID());
 
 			//修改按钮 保存，轨迹，回滚
-			DBAccess.RunSQL("UPDATE WF_Node SET SaveEnable="+btn.getSaveEnable()+" WHERE NodeID ='"+jsNode.getNodeID()+"'");
-			DBAccess.RunSQL("UPDATE WF_Node SET TrackEnable="+btn.getTrackEnable()+" WHERE NodeID ='"+jsNode.getNodeID()+"'");
-			DBAccess.RunSQL("UPDATE WF_Node SET RollbackEnable="+btn.getRollbackEnable()+" WHERE NodeID ='"+jsNode.getNodeID()+"'");
+			DBAccess.RunSQL("UPDATE WF_Node SET SaveEnable="+(btn.getSaveEnable()?1:0)+" WHERE NodeID ='"+jsNode.getNodeID()+"'");
+			DBAccess.RunSQL("UPDATE WF_Node SET TrackEnable="+(btn.getTrackEnable()?1:0)+" WHERE NodeID ='"+jsNode.getNodeID()+"'");
+			DBAccess.RunSQL("UPDATE WF_Node SET RollbackEnable="+(btn.getRollbackEnable()?1:0)+" WHERE NodeID ='"+jsNode.getNodeID()+"'");
 
 			//修改表单
 			jsNode.setFormType(currNode.getFormType());
@@ -212,7 +212,7 @@ public class WF_Admin_AttrNode_FrmSln extends bp.difference.handler.DirectoryPag
 		String sql = "";
 		String key = GetRequestVal("KeyWord"); //查询的关键字
 		//单机模式下
-		if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.Single)
+		if (Glo.getCCBPMRunModel() == CCBPMRunModel.Single)
 		{
 			sql += "SELECT  b.NAME AS SortName, a.no AS \"No\", A.name AS \"Name\",";
 			sql += "A.PTable,";
@@ -232,7 +232,7 @@ public class WF_Admin_AttrNode_FrmSln extends bp.difference.handler.DirectoryPag
 		}
 
 		// 云服务器环境下
-		if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+		if (Glo.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 		{
 			sql += "SELECT  b.NAME AS SortName, a.no AS \"No\", A.name AS \"Name\", ";
 			sql += "A.PTable, ";
@@ -251,7 +251,7 @@ public class WF_Admin_AttrNode_FrmSln extends bp.difference.handler.DirectoryPag
 		}
 
 		//集团模式下
-		if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
+		if (Glo.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
 		{
 			sql += " SELECT  b.NAME AS SortName, a.no AS \"No\", A.name AS \"Name\",";
 			sql += "A.PTable,";

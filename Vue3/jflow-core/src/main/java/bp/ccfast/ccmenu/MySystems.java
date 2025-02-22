@@ -226,7 +226,7 @@ public class MySystems extends EntitiesNoName
 
 		for (DataRow dr : dt.Rows)
 		{
-			bp.ccfast.ccmenu.Menu en = new bp.ccfast.ccmenu.Menu();
+			Menu en = new Menu();
 			en.getRow().LoadDataTable(dt, dr);
 			en.setOrgNo(bp.web.WebUser.getOrgNo());
 
@@ -428,9 +428,9 @@ public class MySystems extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<MySystem> ToJavaList()
+	public final List<MySystem> ToJavaList()
 	{
-		return (java.util.List<MySystem>)(Object)this;
+		return (List<MySystem>)(Object)this;
 	}
 	/** 
 	 转化成list

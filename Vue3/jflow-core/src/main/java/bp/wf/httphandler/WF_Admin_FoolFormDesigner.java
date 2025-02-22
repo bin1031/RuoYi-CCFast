@@ -1741,7 +1741,7 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 					attr.setGroupID(this.GetValIntFromFrmByKey("DDL_GroupID")); //在那个分组里？
 				}
 			}
-			catch (java.lang.Exception e)
+			catch (Exception e)
 			{
 
 			}
@@ -1844,7 +1844,7 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 					attr.setGroupID(this.GetValIntFromFrmByKey("DDL_GroupID")); //在那个分组里？
 				}
 			}
-			catch (java.lang.Exception e)
+			catch (Exception e)
 			{
 
 			}
@@ -2399,7 +2399,7 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 		SFTables sfs = new SFTables();
 		Entities ens = null;
 		SFTable sf = null;
-		sfs.Retrieve(SFTableAttr.DictSrcType, DictSrcType.BPClass);
+		sfs.Retrieve(SFTableAttr.DBSrcType, DictSrcType.BPClass);
 
 		switch (st)
 		{
@@ -2440,7 +2440,7 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 
 				s.append(String.format("{\"NO\":\"%1$s\",\"NAME\":\"%1$s[%2$s]\",\"DESC\":\"%2$s\"},", ens, ((Entity) en).getEnDesc()));
 			}
-			catch (java.lang.Exception e)
+			catch (Exception e)
 			{
 				continue;
 			}
@@ -2492,7 +2492,7 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 
 		if (onlyWS == false)
 		{
-			java.util.ArrayList<DataRow> wsRows = new java.util.ArrayList<DataRow>();
+			ArrayList<DataRow> wsRows = new ArrayList<DataRow>();
 			for (DataRow r : dt.Rows)
 			{
 				if (r.getValue("DBSRCTYPE").equals(DBSrcType.WebServices))

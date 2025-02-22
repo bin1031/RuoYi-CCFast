@@ -38,9 +38,9 @@ public class TeamEmps extends EntitiesMM
 	 
 	 @return List
 	*/
-	public final java.util.List<TeamEmp> ToJavaList()
+	public final List<TeamEmp> ToJavaList()
 	{
-		return (java.util.List<TeamEmp>)(Object)this;
+		return (List<TeamEmp>)(Object)this;
 	}
 	/** 
 	 转化成list

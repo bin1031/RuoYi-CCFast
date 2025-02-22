@@ -56,9 +56,9 @@ public class TSEntitiesWorkID extends Entities
 	 
 	 @return List
 	*/
-	public final java.util.List<TSEntityWorkID> ToJavaList()
+	public final List<TSEntityWorkID> ToJavaList()
 	{
-		return (java.util.List<TSEntityWorkID>)(Object)this;
+		return (List<TSEntityWorkID>)(Object)this;
 	}
 	/** 
 	 转化成list

@@ -312,7 +312,7 @@ public abstract class FormEventBaseDtl
 			//系统参数.
 			r.put("FK_MapData", en.getClassID());
 		}
-		catch (java.lang.Exception e)
+		catch (Exception e)
 		{
 			r.put("FK_MapData", en.getClassID());
 		}
@@ -326,7 +326,7 @@ public abstract class FormEventBaseDtl
 				{
 					r.put(s, ap.GetValStrByKey(s));
 				}
-				catch (java.lang.Exception e2)
+				catch (Exception e2)
 				{
 					r.put(s, ap.GetValStrByKey(s));
 				}
@@ -343,7 +343,7 @@ public abstract class FormEventBaseDtl
 				{
 					r.put(key, val);
 				}
-				catch (java.lang.Exception e3)
+				catch (Exception e3)
 				{
 					r.put(key, val);
 				}

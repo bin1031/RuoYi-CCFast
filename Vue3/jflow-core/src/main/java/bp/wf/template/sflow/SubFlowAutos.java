@@ -50,9 +50,9 @@ public class SubFlowAutos extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<SubFlowAuto> ToJavaList()
+	public final List<SubFlowAuto> ToJavaList()
 	{
-		return (java.util.List<SubFlowAuto>)(Object)this;
+		return (List<SubFlowAuto>)(Object)this;
 	}
 	/** 
 	 转化成list

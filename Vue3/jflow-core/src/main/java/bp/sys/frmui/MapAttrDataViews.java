@@ -39,9 +39,9 @@ public class MapAttrDataViews extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<MapAttrDataView> ToJavaList()
+	public final List<MapAttrDataView> ToJavaList()
 	{
-		return (java.util.List<MapAttrDataView>)(Object)this;
+		return (List<MapAttrDataView>)(Object)this;
 	}
 	/** 
 	 转化成list

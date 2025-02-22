@@ -58,9 +58,9 @@ public class Notepads extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<Notepad> ToJavaList()
+	public final List<Notepad> ToJavaList()
 	{
-		return (java.util.List<Notepad>)(Object)this;
+		return (List<Notepad>)(Object)this;
 	}
 	/** 
 	 转化成list

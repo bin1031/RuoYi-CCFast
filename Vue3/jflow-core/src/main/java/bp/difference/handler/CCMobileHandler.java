@@ -15,7 +15,7 @@ import java.util.HashMap;
 import java.util.Hashtable;
 import java.util.Map;
 
-public class CCMobileHandler  extends bp.difference.handler.DirectoryPageBase{
+public class CCMobileHandler  extends DirectoryPageBase{
     /**
      * 获取钉钉企业ID
      * @return
@@ -35,10 +35,10 @@ public class CCMobileHandler  extends bp.difference.handler.DirectoryPageBase{
             String randomCode = this.GetRequestVal("rcode");
             //获取token
             String token = "";
-            bp.da.Log.DefaultLogWriteLine(LogType.Info, "钉钉Code:" + randomCode);
+            Log.DefaultLogWriteLine(LogType.Info, "钉钉Code:" + randomCode);
             String webPath = "https://oapi.dingtalk.com/gettoken?appkey=" + SystemConfig.getDing_AppKey() + "&appsecret=" + SystemConfig.getDing_AppSecret();
             //增加header参数
-            java.util.Map<String, String> headerMap = new Hashtable<String, String>();
+            Map<String, String> headerMap = new Hashtable<String, String>();
             headerMap.put("Content-Type", "application/json");
             String tokenData = HttpClientUtil.doGet(webPath);
             JSONObject tokenJson = JSONObject.fromObject(tokenData);
@@ -50,7 +50,7 @@ public class CCMobileHandler  extends bp.difference.handler.DirectoryPageBase{
             //获取人员信息
             String url = "https://oapi.dingtalk.com/user/getuserinfo?access_token=" + token + "&code=" + randomCode;
             String json = HttpClientUtil.doGet(url);
-            bp.da.Log.DefaultLogWriteLine(LogType.Info, "钉钉JSON:" + json);
+            Log.DefaultLogWriteLine(LogType.Info, "钉钉JSON:" + json);
             JSONObject jd = JSONObject.fromObject(json);
             //根据userid获取userinfo
             if (!DataType.IsNullOrEmpty(jd.getString("userid"))) {
@@ -95,7 +95,7 @@ public class CCMobileHandler  extends bp.difference.handler.DirectoryPageBase{
             return bp.tools.Json.ToJson(resultMap);
         } catch (Exception ex) {
             System.out.println("钉钉请求异常信息:" +ex.toString());
-            bp.da.Log.DefaultLogWriteLine(LogType.Info, "钉钉请求异常信息:" + ex.toString());
+            Log.DefaultLogWriteLine(LogType.Info, "钉钉请求异常信息:" + ex.toString());
             return "err@:获取用户id出错";
         }
     }

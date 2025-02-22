@@ -59,7 +59,7 @@ public class DeptList
 	 @return 
 	*/
 	public final int RetrieveAll() throws Exception {
-		String access_token = bp.gpm.weixin.WeiXinEntity.getAccessToken();
+		String access_token = WeiXinEntity.getAccessToken();
 		String url = "https://qyapi.weixin.qq.com/cgi-bin/department/list?access_token=" + access_token;
 
 		//读取数据.

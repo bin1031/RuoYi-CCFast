@@ -37,9 +37,9 @@ public class ChartPies extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<ChartPie> ToJavaList()
+	public final List<ChartPie> ToJavaList()
 	{
-		return (java.util.List<ChartPie>)(Object)this;
+		return (List<ChartPie>)(Object)this;
 	}
 	/** 
 	 转化成list

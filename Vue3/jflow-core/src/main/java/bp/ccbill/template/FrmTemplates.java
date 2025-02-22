@@ -40,9 +40,9 @@ public class FrmTemplates extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<FrmTemplate> ToJavaList()
+	public final List<FrmTemplate> ToJavaList()
 	{
-		return (java.util.List<FrmTemplate>)(Object)this;
+		return (List<FrmTemplate>)(Object)this;
 	}
 	/** 
 	 转化成list

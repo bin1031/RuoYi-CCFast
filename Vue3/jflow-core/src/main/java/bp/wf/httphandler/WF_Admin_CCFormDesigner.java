@@ -394,7 +394,7 @@ public class WF_Admin_CCFormDesigner extends bp.difference.handler.DirectoryPage
             //    #endregion 如果是实体  FrmEntityNoName
 
             //增加上OID字段.
-            bp.sys.CCFormAPI.RepareCCForm(md);
+            CCFormAPI.RepareCCForm(md);
 
             //创建表与字段.
             GEEntity en = new GEEntity(md.getNo());

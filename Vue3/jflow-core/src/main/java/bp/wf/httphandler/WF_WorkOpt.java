@@ -50,21 +50,21 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	/// </summary>
 	/// <returns></returns>
 	public String Flow_DoFix() throws Exception {
-		return bp.wf.Dev2Interface.Flow_DoFix(this.getWorkID(), false, this.GetRequestVal("Msg"));
+		return Dev2Interface.Flow_DoFix(this.getWorkID(), false, this.GetRequestVal("Msg"));
 	}
 	/// <summary>
 	/// 执行解冻.
 	/// </summary>
 	/// <returns></returns>
 	public String Flow_DoUnFix() throws Exception {
-		return bp.wf.Dev2Interface.Flow_DoUnFix(this.getWorkID(),  this.GetRequestVal("Msg"));
+		return Dev2Interface.Flow_DoUnFix(this.getWorkID(),  this.GetRequestVal("Msg"));
 	}
 	/// <summary>
 	/// 获得冻结列表.
 	/// </summary>
 	/// <returns></returns>
 	public String DB_Fix() throws Exception {
-		GenerWorkFlows gwfs = bp.wf.Dev2Interface.DB_Fix();
+		GenerWorkFlows gwfs = Dev2Interface.DB_Fix();
 		return bp.tools.Json.ToJson(gwfs.ToDataTableField());
 	}
 	//#endregion 冻结
@@ -89,7 +89,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			dt.Columns.Add("Name");
 			dt.Columns.Add("No");
 
-			String frmVSTOFilePath = bp.difference.SystemConfig.getPathOfDataUser() + "DocFlow/";
+			String frmVSTOFilePath = SystemConfig.getPathOfDataUser() + "DocFlow/";
 			File flowDir = new File(frmVSTOFilePath);
 
 			if (!flowDir.exists() || !flowDir.isDirectory())
@@ -2503,7 +2503,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				if (String.valueOf(tk.getNDFrom()).startsWith(Integer.parseInt(this.getFlowNo()) + "") == true)
 				{
 					//当前节点在后面设计被删除时也需要屏蔽
-					bp.en.Entity tempVar = nds.GetEntityByKey(tk.getNDFrom());
+					Entity tempVar = nds.GetEntityByKey(tk.getNDFrom());
 					nd = tempVar instanceof Node ? (Node)tempVar : null;
 					if (nd == null)
 					{
@@ -2514,7 +2514,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				row.setValue("MyPK", tk.getMyPK());
 				row.setValue("NodeID", tk.getNDFrom());
 				row.setValue("NodeName", tk.getNDFromT());
-				bp.en.Entity tempVar2 = fwcs.GetEntityByKey(tk.getNDFrom());
+				Entity tempVar2 = fwcs.GetEntityByKey(tk.getNDFrom());
 				fwc = tempVar2 instanceof NodeWorkCheck ? (NodeWorkCheck)tempVar2 : null;
 
 				// zhoupeng 增加了判断，在会签的时候最后会签人发送前不能填写意见.
@@ -2743,7 +2743,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		{
 			String fk_node = dr.getValue("NodeID").toString();
 			String empFrom = dr.getValue("EmpFrom").toString();
-			if (Integer.parseInt(fk_node) == this.getNodeID() && Objects.equals(empFrom, bp.web.WebUser.getNo()))
+			if (Integer.parseInt(fk_node) == this.getNodeID() && Objects.equals(empFrom, WebUser.getNo()))
 			{
 				isHaveMyInfo = true;
 			}
@@ -2753,7 +2753,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		if (isExitTb_doc && wcDesc.getHisFrmWorkCheckSta() == FrmWorkCheckSta.Enable && isCanDo && isReadonly == false && isHaveMyInfo == false)
 		{
 			DataRow[] rows = null;
-			bp.en.Entity tempVar3 = nds.GetEntityByKey(this.getNodeID());
+			Entity tempVar3 = nds.GetEntityByKey(this.getNodeID());
 			nd = tempVar3 instanceof Node ? (Node)tempVar3 : null;
 			if (wcDesc.getFWCOrderModel() == FWCOrderModel.SqlAccepter)
 			{
@@ -3215,7 +3215,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				//if (tk.getNDFrom() == this.getNodeID()&& checkerPassed.IndexOf("," + tk.getEmpFrom()  + ",") < 0 && (gwf.WFState != WFState.CompleteEnd && (int)gwf.WFState != 12))
 				//    continue;
 
-				bp.en.Entity tempVar = fwcs.GetEntityByKey(tk.getNDFrom());
+				Entity tempVar = fwcs.GetEntityByKey(tk.getNDFrom());
 				fwc = tempVar instanceof NodeWorkCheck ? (NodeWorkCheck)tempVar : null;
 				if (fwc == null || fwc.getFWCSta() != FrmWorkCheckSta.Enable)
 				{
@@ -3455,7 +3455,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		if (isExitTb_doc && wcDesc.getHisFrmWorkCheckSta() == FrmWorkCheckSta.Enable && isCanDo && isReadonly == false && isHaveMyInfo == false)
 		{
 			DataRow[] rows = null;
-			bp.en.Entity tempVar2 = nds.GetEntityByKey(this.getNodeID());
+			Entity tempVar2 = nds.GetEntityByKey(this.getNodeID());
 			nd = tempVar2 instanceof Node ? (Node)tempVar2 : null;
 			if (wcDesc.getFWCOrderModel() == FWCOrderModel.SqlAccepter)
 			{
@@ -3666,8 +3666,8 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		//流程实例信息
 		GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
 		int curNodeID = this.GetRequestValInt("CCNodeID");
-		if(curNodeID ==0)
-			curNodeID = this.getNodeID();
+		//if(curNodeID ==0)
+		//	curNodeID = this.getNodeID();
 		if(curNodeID ==0)
 			curNodeID = gwf.getNodeID();
 		//审核组件表
@@ -4086,7 +4086,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			row.setValue("NodeName", nodeInfo.getFWCNodeName());
 			row.setValue("ParentNode", 0);
 			row.setValue("RDT", "");
-			row.setValue("Msg", "审批中");
+			row.setValue("Msg", wcDesc.getHisFrmWorkCheckSta() == FrmWorkCheckSta.Enable?"审批中":"处理中");
 			String todoEmps = gwf.getTodoEmps();
 			/*
 			if(todoEmps.contains(";")==false){
@@ -5658,7 +5658,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 */
 	public final String Node_AddNextStepAccepters() throws Exception{
 		String emps=this.GetRequestVal("toEmps");
-		return bp.wf.Dev2Interface.Node_AddNextStepAccepters(this.getWorkID(),this.getNodeID(),emps,"");
+		return Dev2Interface.Node_AddNextStepAccepters(this.getWorkID(),this.getNodeID(),emps,"");
 	}
 	/**
 	 执行回滚操作
@@ -6315,7 +6315,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 			//执行计算未来处理人.
 			FullSA fsa = new FullSA();
-			fsa.DoIt2023(wn);
+			fsa.DoItTransferCustom(wn);
 
 			///#endregion 执行计算未来处理人.
 
@@ -6421,7 +6421,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		CHNode chNode = null;
 		for (GenerWorkerList gwl : gwls.ToJavaList())
 		{
-			bp.en.Entity tempVar = chNodes.GetEntityByKey(CHNodeAttr.FK_Node, gwl.getNodeID());
+			Entity tempVar = chNodes.GetEntityByKey(CHNodeAttr.FK_Node, gwl.getNodeID());
 			chNode = tempVar instanceof CHNode ? (CHNode)tempVar : null;
 			if (chNode != null)
 			{
@@ -6451,7 +6451,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		}
 		for (Node node : nds.ToJavaList())
 		{
-			bp.en.Entity tempVar2 = gwls.GetEntityByKey(GenerWorkerListAttr.FK_Node, node.getNodeID());
+			Entity tempVar2 = gwls.GetEntityByKey(GenerWorkerListAttr.FK_Node, node.getNodeID());
 			GenerWorkerList gwl = tempVar2 instanceof GenerWorkerList ? (GenerWorkerList)tempVar2 : null;
 			if (gwl != null)
 			{
@@ -6459,7 +6459,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			}
 
 			//已经设定
-			bp.en.Entity tempVar3 = chNodes.GetEntityByKey(CHNodeAttr.FK_Node, node.getNodeID());
+			Entity tempVar3 = chNodes.GetEntityByKey(CHNodeAttr.FK_Node, node.getNodeID());
 			chNode = tempVar3 instanceof CHNode ? (CHNode)tempVar3 : null;
 			if (chNode != null)
 			{
@@ -6474,7 +6474,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				{
 					for (DataRow drYL : dtYL.Rows)
 					{
-						bp.en.Entity tempVar4 = chNodes.GetEntityByKey(CHNodeAttr.FK_Node, Integer.parseInt(drYL.get("NodeID").toString()));
+						Entity tempVar4 = chNodes.GetEntityByKey(CHNodeAttr.FK_Node, Integer.parseInt(drYL.get("NodeID").toString()));
 						chNode = tempVar4 instanceof CHNode ? (CHNode)tempVar4 : null;
 						if (chNode != null)
 						{
@@ -6890,7 +6890,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				SystemConfig.setIsBSsystem(false);
 				CompletableFuture<Void> future = CompletableFuture.runAsync(() -> {
 					try {
-						bp.da.Log.DebugWriteInfo("str=" + str + "开始,Time=" + DataType.getCurrentDateTimeCNOfLong());
+						Log.DebugWriteInfo("str=" + str + "开始,Time=" + DataType.getCurrentDateTimeCNOfLong());
 						// str的格式为:002@运输司
 						String[] enNoName = str.split("[@]", -1);
 						if (enNoName.length < 2)
@@ -6927,11 +6927,11 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		long workidSubFlow = 0;
 		if (subFlowH.getSubFlowModel() == SubFlowModel.SubLevel)
 		{
-			workidSubFlow = bp.wf.Dev2Interface.Node_CreateBlankWork(subFlowH.getSubFlowNo(), ht, null, WebUser.getNo(), null, gwf.getWorkID(), gwf.getFID(), gwf.getFlowNo(), gwf.getNodeID());
+			workidSubFlow = Dev2Interface.Node_CreateBlankWork(subFlowH.getSubFlowNo(), ht, null, WebUser.getNo(), null, gwf.getWorkID(), gwf.getFID(), gwf.getFlowNo(), gwf.getNodeID());
 		}
 		if (subFlowH.getSubFlowModel() == SubFlowModel.SameLevel)
 		{
-			workidSubFlow = bp.wf.Dev2Interface.Node_CreateBlankWork(subFlowH.getSubFlowNo(), ht, null, WebUser.getNo(), null, gwf.getPWorkID(), gwf.getPFID(), gwf.getPFlowNo(), gwf.getPNodeID());
+			workidSubFlow = Dev2Interface.Node_CreateBlankWork(subFlowH.getSubFlowNo(), ht, null, WebUser.getNo(), null, gwf.getPWorkID(), gwf.getPFID(), gwf.getPFlowNo(), gwf.getPNodeID());
 		}
 
 		//设置父子关系

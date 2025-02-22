@@ -133,7 +133,7 @@ public class SearchNormal implements Serializable {
             while (enu.hasMoreElements()) {
                 // 判断是否有内容，hasNext()
                 String k = (String) enu.nextElement();
-                if (bp.da.DataType.IsNullOrEmpty(k)) {
+                if (DataType.IsNullOrEmpty(k)) {
                     continue;
                 }
                 return _DefaultVal.replace("@" + k, bp.sys.base.Glo.getRequest().getParameter(k));

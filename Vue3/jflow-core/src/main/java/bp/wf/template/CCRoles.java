@@ -37,9 +37,9 @@ public class CCRoles extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<CCRole> ToJavaList()
+	public final List<CCRole> ToJavaList()
 	{
-		return (java.util.List<CCRole>)(Object)this;
+		return (List<CCRole>)(Object)this;
 	}
 	/** 
 	 转化成list

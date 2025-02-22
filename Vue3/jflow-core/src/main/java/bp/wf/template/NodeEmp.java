@@ -87,7 +87,9 @@ public class NodeEmp extends EntityMyPK
 	{
 		if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 		{
-			this.setEmpNo(bp.web.WebUser.getOrgNo() + "_" + this.getEmpNo());
+			if(this.getEmpNo().startsWith(bp.web.WebUser.getOrgNo()) == false){
+				this.setEmpNo(bp.web.WebUser.getOrgNo() + "_" + this.getEmpNo());
+			}
 		}
 
 		return super.beforeInsert();

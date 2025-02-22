@@ -94,7 +94,7 @@ public class DBAccess {
 		}
 
 		//设置默认值.
-		bp.da.DBAccess.RunSQL(sql);
+		DBAccess.RunSQL(sql);
 	}
 
 	/**
@@ -313,7 +313,7 @@ public class DBAccess {
 				if (DBAccess.IsExitsTableCol(tableName, saveToFileField) == false)
 				{
 					/*如果没有此列，就自动创建此列.*/
-					String sql = "ALTER TABLE " + tableName + " ADD  " + saveToFileField + " BLOB NULL ";
+					String sql = "ALTER TABLE " + tableName + " ADD  " + saveToFileField + " LONGBLOB NULL ";
 					DBAccess.RunSQL(sql);
 					SaveBytesToDB(bytes,tableName, tablePK, pkVal, saveToFileField);
 					return;
@@ -473,13 +473,13 @@ public class DBAccess {
 			if (dt.Rows.size() > 0) {
 				if (dt.Rows.get(0).getValue(0) != null && !"".equals(dt.Rows.get(0).getValue(0))) {
 					Object a = dt.Rows.get(0).getValue(0);
-					if (a instanceof java.sql.Blob) {
-						java.sql.Blob b = (java.sql.Blob) dt.getValue(0, 0);
+					if (a instanceof Blob) {
+						Blob b = (Blob) dt.getValue(0, 0);
 						InputStream is = b.getBinaryStream();
 						byteFile = new byte[(int) b.length()];
 						is.read(byteFile);
 						is.close();
-					} else if (a instanceof java.lang.String) {
+					} else if (a instanceof String) {
 						byteFile = ((String) a).getBytes("UTF-8");
 					} else {
 						byteFile = (byte[]) dt.getValue(0, 0);
@@ -761,7 +761,7 @@ public class DBAccess {
 				try {
 					CurrentSys_Serial.put(str, id);
 					KeyLockState.put(str, false);
-				} catch (java.lang.Exception e) {
+				} catch (Exception e) {
 				}
 			}
 			readCount++;
@@ -1260,12 +1260,14 @@ public class DBAccess {
 
 		try {
 			return DBAccess.RunSQLReturnTable(sql);
-		} catch (java.lang.Exception e) {
+		} catch (Exception e) {
 			sql = "select * from Port_Emp WHERE 1=2";
 			return DBAccess.RunSQLReturnTable(sql);
 		}
 	}
-
+	public static void RunSQLScript(String sqlOfScriptFilePath,boolean isCutDoubleJianHao){
+		RunSQLScript(sqlOfScriptFilePath,true);
+	}
 	public static void RunSQLScript(String sqlOfScriptFilePath) {
 
 		String str = DataType.ReadTextFile(sqlOfScriptFilePath);
@@ -1483,7 +1485,9 @@ public class DBAccess {
 				stmt = conn.createStatement();// 创建用于执行静态sql语句的Statement对象，st属局部变量
 				i = stmt.executeUpdate(sql);
 			}
-
+			if(sql.trim().toUpperCase().startsWith("DELETE")){
+				bp.sys.base.Glo.WriteDeleteLog("执行的SQL:"+sql);
+			}
 			if (Log.isLoggerDebugEnabled()) {
 				Log.DefaultLogWriteLineDebug("SQL: " + sql);
 				Log.DefaultLogWriteLineDebug("Param: " + paras.getDebugInfo() + ", Result: Rows=" + i);
@@ -1530,6 +1534,9 @@ public class DBAccess {
 			} else {
 				stmt = conn.createStatement();// 创建用于执行静态sql语句的Statement对象，st属局部变量
 				i = stmt.executeUpdate(sql);
+			}
+			if(sql.trim().toUpperCase().startsWith("DELETE")){
+				bp.sys.base.Glo.WriteDeleteLog("执行的SQL:"+sql);
 			}
 			if (Log.isLoggerDebugEnabled()) {
 				Log.DefaultLogWriteLineDebug("SQL: " + sql);
@@ -1591,7 +1598,9 @@ public class DBAccess {
 				stmt = conn.createStatement();// 创建用于执行静态sql语句的Statement对象，st属局部变量
 				i = stmt.executeUpdate(sql);
 			}
-
+			if(sql.trim().toUpperCase().startsWith("DELETE")){
+				bp.sys.base.Glo.WriteDeleteLog("执行的SQL:"+sql);
+			}
 			if (Log.isLoggerDebugEnabled()) {
 				Log.DefaultLogWriteLineDebug("SQL: " + sql);
 				Log.DefaultLogWriteLineDebug("Param: " + paras.getDebugInfo() + ", Result: Rows=" + i);
@@ -1636,6 +1645,9 @@ public class DBAccess {
 			} else {
 				stmt = conn.createStatement();// 创建用于执行静态sql语句的Statement对象，st属局部变量
 				i = stmt.executeUpdate(sql);
+			}
+			if(sql.trim().toUpperCase().startsWith("DELETE")){
+				bp.sys.base.Glo.WriteDeleteLog("执行的SQL:"+sql);
 			}
 			if (Log.isLoggerDebugEnabled()) {
 				Log.DefaultLogWriteLineDebug("SQL: " + sql);
@@ -1685,6 +1697,9 @@ public class DBAccess {
 			} else {
 				stmt = conn.createStatement();// 创建用于执行静态sql语句的Statement对象，st属局部变量
 				i = stmt.executeUpdate(sql);
+			}
+			if(sql.trim().toUpperCase().startsWith("DELETE")){
+				bp.sys.base.Glo.WriteDeleteLog("执行的SQL:"+sql);
 			}
 			if (Log.isLoggerDebugEnabled()) {
 				Log.DefaultLogWriteLineDebug("SQL: " + sql);
@@ -2016,7 +2031,7 @@ public class DBAccess {
 			Attr attr = null;
 			Entity myen = ens.getNewEntity();
 			SQLCache sqlCache = myen.getSQLCache();
-			bp.en.Map map = myen.getEnMap();
+			Map map = myen.getEnMap();
 
 			while (rs.next()) {
 
@@ -2378,7 +2393,7 @@ public class DBAccess {
 			Attr attr = null;
 			Entity myen = ens.getNewEntity();
 			SQLCache sqlCache = myen.getSQLCache();
-			bp.en.Map map = myen.getEnMap();
+			Map map = myen.getEnMap();
 
 			while (rs.next()) {
 
@@ -2452,7 +2467,7 @@ public class DBAccess {
 			Attr attr = null;
 			Entity myen = ens.getNewEntity();
 			SQLCache sqlCache = myen.getSQLCache();
-			bp.en.Map map = myen.getEnMap();
+			Map map = myen.getEnMap();
 
 			while (rs.next()) {
 
@@ -2854,7 +2869,7 @@ public class DBAccess {
 			Attr attr = null;
 			Entity myen = ens.getNewEntity();
 			SQLCache sqlCache = myen.getSQLCache();
-			bp.en.Map map = myen.getEnMap();
+			Map map = myen.getEnMap();
 
 			while (rs.next()) {
 
@@ -3279,7 +3294,7 @@ public class DBAccess {
 			} else {
 				return Integer.parseInt(obj.toString());
 			}
-		} catch (java.lang.Exception e) {
+		} catch (Exception e) {
 			return isNullAsVal;
 		}
 	}
@@ -3599,7 +3614,7 @@ public class DBAccess {
 			case MySQL:
 			case GBASE8CByMySQL:
 			case GBASE8A:
-				sql = "SELECT count(*) FROM information_schema.statistics WHERE table_schema='" + bp.difference.SystemConfig.getAppCenterDBDatabase() + "' AND table_name = '" + table + "' AND index_name = '" + indexName + "' ";
+				sql = "SELECT count(*) FROM information_schema.statistics WHERE table_schema='" + SystemConfig.getAppCenterDBDatabase() + "' AND table_name = '" + table + "' AND index_name = '" + indexName + "' ";
 				i = DBAccess.RunSQLReturnValInt(sql);
 				break;
 			case PostgreSQL:
@@ -3960,7 +3975,7 @@ public class DBAccess {
 	 */
 	public static byte[] GetByteFromDB(String tableName, String tablePK, String pkVal, String fileSaveField,boolean isFirst)  throws Exception {
         //增加对oracle数据库的逻辑 qin
-        if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.Oracle
+        if (SystemConfig.getAppCenterDBType() == DBType.Oracle
 				|| SystemConfig.getAppCenterDBType() == DBType.DM
         		|| SystemConfig.getAppCenterDBType() == DBType.KingBaseR3
         		|| SystemConfig.getAppCenterDBType() == DBType.KingBaseR6
@@ -4013,7 +4028,7 @@ public class DBAccess {
             }
         }
 
-        if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.MSSQL) {
+        if (SystemConfig.getAppCenterDBType() == DBType.MSSQL) {
 			Connection conn = DBAccess.getGetAppCenterDBConn_MSSQL();
 			String strSQL = "SELECT " + fileSaveField + " FROM " + tableName + " WHERE " + tablePK + "='" + pkVal + "'";
 			PreparedStatement pstmt = conn.prepareStatement(strSQL);
@@ -4043,7 +4058,7 @@ public class DBAccess {
 					conn.close();
 			}
 		}
-		if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A) {
+		if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A) {
 			Connection conn = DBAccess.getGetAppCenterDBConn_MySQL();
 			String strSQL = "SELECT " + fileSaveField + " FROM " + tableName + " WHERE " + tablePK + "='" + pkVal + "'";
 			PreparedStatement pstmt = conn.prepareStatement(strSQL);
@@ -4059,7 +4074,7 @@ public class DBAccess {
 			} catch (Exception ex) {
 				if (DBAccess.IsExitsTableCol(tableName, fileSaveField) == false) {
 					/*如果没有此列，就自动创建此列.*/
-					String sql = "ALTER TABLE " + tableName + " ADD  " + fileSaveField + " longblob ";
+					String sql = "ALTER TABLE " + tableName + " ADD  " + fileSaveField + " longblob NULL ";
 					DBAccess.RunSQL(sql);
 					return null;
 				}
@@ -4073,7 +4088,7 @@ public class DBAccess {
 					conn.close();
 			}
 		}
-		if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.PostgreSQL ||bp.difference.SystemConfig.getAppCenterDBType() == DBType.HGDB) {
+		if (SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB) {
 			Connection conn = DBAccess.getGetAppCenterDBConn_PSQL();
 			String strSQL = "SELECT " + fileSaveField + " FROM " + tableName + " WHERE " + tablePK + "='" + pkVal + "'";
 			PreparedStatement pstmt = conn.prepareStatement(strSQL);
@@ -4586,7 +4601,7 @@ public class DBAccess {
 		}
 		catch (RuntimeException ex)
 		{
-			bp.da.Log.DebugWriteError(ex.getMessage());
+			Log.DebugWriteError(ex.getMessage());
 			throw ex;
 		}
 	}

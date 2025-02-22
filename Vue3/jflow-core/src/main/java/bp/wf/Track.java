@@ -7,7 +7,7 @@ import bp.tools.SnowflakeIdGenerator;
 /**
  轨迹
 */
-public class Track extends bp.en.Entity
+public class Track extends Entity
 {
 
 		///#region 基本属性.
@@ -321,7 +321,7 @@ public class Track extends bp.en.Entity
 		///#region 构造.
 	public String RptName = null;
 	@Override
-	public bp.en.Map getEnMap() {
+	public Map getEnMap() {
 		if (this.get_enMap() != null)
 		{
 			return this.get_enMap();
@@ -412,10 +412,14 @@ public class Track extends bp.en.Entity
 		catch (RuntimeException ex)
 		{
 			Log.DebugWriteError(ex.getMessage() + " @可以容忍的异常....");
+			// 删除主键.
+			DBAccess.DropTablePK("WF_Track");
+			// 修改主键为bigint
+			DBAccess.AlterColumnToBigInt("WF_Track", "MyPK");
 		}
 
 		String sqlRename = "";
-		switch (bp.difference.SystemConfig.getAppCenterDBType( ))
+		switch (bp.difference.SystemConfig.getAppCenterDBType())
 		{
 			case MSSQL:
 				sqlRename = "EXEC SP_RENAME WF_Track, " + ptable;
@@ -430,6 +434,12 @@ public class Track extends bp.en.Entity
 
 		//重命名.
 		DBAccess.RunSQL(sqlRename);
+		try{
+			if(bp.difference.SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
+				DBAccess.RunSQL("ALTER INDEX wf_track_mypk  RENAME TO "+ptable+"_track");
+		}catch(Exception e){
+
+		}
 
 	}
 
@@ -626,11 +636,11 @@ public class Track extends bp.en.Entity
 		{
 			if (bp.web.WebUser.getIsAuthorize())
 			{
-				this.setExer(bp.wf.Glo.DealUserInfoShowModel(bp.web.WebUser.getAuth(), bp.web.WebUser.getAuthName()));
+				this.setExer(Glo.DealUserInfoShowModel(bp.web.WebUser.getAuth(), bp.web.WebUser.getAuthName()));
 			}
 			else
 			{
-				this.setExer(bp.wf.Glo.DealUserInfoShowModel(bp.web.WebUser.getNo(), bp.web.WebUser.getName()));
+				this.setExer(Glo.DealUserInfoShowModel(bp.web.WebUser.getNo(), bp.web.WebUser.getName()));
 			}
 		}
 		this.DoInsert(0);

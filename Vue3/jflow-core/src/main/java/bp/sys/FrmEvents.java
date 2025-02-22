@@ -76,7 +76,7 @@ public class FrmEvents extends EntitiesMyPK
 			return null;
 		}
 
-		bp.en.Entity tempVar = this.GetEntityByKey(FrmEventAttr.FK_Event, dotype);
+		Entity tempVar = this.GetEntityByKey(FrmEventAttr.FK_Event, dotype);
 		FrmEvent nev = tempVar instanceof FrmEvent ? (FrmEvent)tempVar : null;
 
 		if (nev == null || nev.getHisDoType() == EventDoType.Disable)
@@ -428,7 +428,7 @@ public class FrmEvents extends EntitiesMyPK
 						//系统参数.
 						r.put("FK_MapData", en.getClassID());
 					}
-					catch (java.lang.Exception e)
+					catch (Exception e)
 					{
 						r.put("FK_MapData", en.getClassID());
 					}
@@ -437,7 +437,7 @@ public class FrmEvents extends EntitiesMyPK
 					{
 						r.put("EventSource", nev.getEventNo());
 					}
-					catch (java.lang.Exception e2)
+					catch (Exception e2)
 					{
 						r.put("EventSource", nev.getEventNo());
 					}
@@ -451,7 +451,7 @@ public class FrmEvents extends EntitiesMyPK
 							{
 								r.put(s, ap.GetValStrByKey(s));
 							}
-							catch (java.lang.Exception e3)
+							catch (Exception e3)
 							{
 								r.put(s, ap.GetValStrByKey(s));
 							}
@@ -469,7 +469,7 @@ public class FrmEvents extends EntitiesMyPK
 							{
 								r.put(key, val);
 							}
-							catch (java.lang.Exception e4)
+							catch (Exception e4)
 							{
 								r.put(key, val);
 							}
@@ -514,7 +514,7 @@ public class FrmEvents extends EntitiesMyPK
 						}
 					}
 					if (urlExt.contains("@WebApiHost"))//可以替换配置文件中配置的webapi地址
-						urlExt = urlExt.replace("@WebApiHost", bp.difference.SystemConfig.GetValByKey("WebApiHost",""));
+						urlExt = urlExt.replace("@WebApiHost", SystemConfig.GetValByKey("WebApiHost",""));
 					String urlUodel = nev.GetValStringByKey("PostModel"); //模式. Post,Get
 					int paraMode = nev.GetValIntByKey("ParaMoel"); //参数模式. 0=自定义模式， 1=全量模式.
 					String pdocs = nev.GetValStringByKey("ParaDocs"); //参数内容.  对自定义模式有效.
@@ -555,7 +555,7 @@ public class FrmEvents extends EntitiesMyPK
 								}
 							}
 					   }
-						pdocs=bp.tools.Json.ToJson(hashtableJson);
+						pdocs= Json.ToJson(hashtableJson);
 					}
 					else
 					{
@@ -592,7 +592,7 @@ public class FrmEvents extends EntitiesMyPK
 					if (urlUodel.toLowerCase().equals("get") == true)
 						result = DataType.ReadURLContextByGET(urlExt, 9000); //返回字符串.
 					else
-						result = bp.tools.HttpClientUtil.doPostJson(urlExt, pdocs);
+						result = HttpClientUtil.doPostJson(urlExt, pdocs);
 					if (DataType.IsNullOrEmpty(result) == true)
 					{
 						throw new RuntimeException("@执行WebAPI[" + urlExt + "]没有返回结果值");
@@ -689,9 +689,9 @@ public class FrmEvents extends EntitiesMyPK
 
 	 @return List
 	*/
-	public final java.util.List<FrmEvent> ToJavaList()
+	public final List<FrmEvent> ToJavaList()
 	{
-		return (java.util.List<FrmEvent>)(Object)this;
+		return (List<FrmEvent>)(Object)this;
 	}
 	/**
 	 转化成list

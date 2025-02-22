@@ -34,9 +34,9 @@ public class MyStartFlows extends Entities
 	 
 	 @return List
 	*/
-	public final java.util.List<MyStartFlow> ToJavaList()
+	public final List<MyStartFlow> ToJavaList()
 	{
-		return (java.util.List<MyStartFlow>)(Object)this;
+		return (List<MyStartFlow>)(Object)this;
 	}
 	/** 
 	 转化成list

@@ -295,7 +295,7 @@ public class Json
 
 		}
 
-		return bp.tools.Json.DataTableToJson(dt, false);
+		return Json.DataTableToJson(dt, false);
 	}
 
 	/**
@@ -360,7 +360,7 @@ public class Json
 			if (column.DataType == Integer.class
 					|| column.DataType == Long.class
 					|| column.DataType == long.class
-					|| column.DataType == Arc2D.Float.class
+					|| column.DataType == Float.class
 					|| column.DataType == java.lang.Float.class
 					|| column.DataType == float.class
 					|| column.DataType == Double.class
@@ -415,7 +415,7 @@ public class Json
 			{
 				jsonString.append(ToJson(column.ColumnName.toUpperCase()) + ":");
 				Object obj = drc.get(i).getValue(column.ColumnName);
-				if (column.DataType == java.util.Date.class
+				if (column.DataType == Date.class
 						|| column.DataType == String.class)
 				{
 					if (null != obj)
@@ -722,7 +722,7 @@ public class Json
 		}
 
 
-		if (type == java.util.Date.class)
+		if (type == Date.class)
 		{
 			return  "\"" + str + "\"";
 		}
@@ -944,7 +944,7 @@ public class Json
 
 		}
 
-		return bp.tools.Json.DataTableToJson(dt, false);
+		return Json.DataTableToJson(dt, false);
 	}
 
 	public static String ToJson_object(Object table){

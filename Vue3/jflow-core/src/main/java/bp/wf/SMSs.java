@@ -27,9 +27,9 @@ public class SMSs extends Entities
 	 
 	 @return List
 	*/
-	public final java.util.List<SMS> ToJavaList()
+	public final List<SMS> ToJavaList()
 	{
-		return (java.util.List<SMS>)(Object)this;
+		return (List<SMS>)(Object)this;
 	}
 	/** 
 	 转化成list

@@ -34,9 +34,9 @@ public class BBSTypes extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<BBSType> ToJavaList()
+	public final List<BBSType> ToJavaList()
 	{
-		return (java.util.List<BBSType>)(Object)this;
+		return (List<BBSType>)(Object)this;
 	}
 	/** 
 	 转化成list

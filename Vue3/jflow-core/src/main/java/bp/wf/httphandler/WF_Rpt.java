@@ -209,7 +209,7 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
         if (this.getWFSta() == 0) {
             qo.AddWhereNotIn(NDXRptBaseAttr.WFState, "3,7,11"); //必须的条件.
             qo.addAnd();
-            qo.AddWhere(NDXRptBaseAttr.WFState, ">=", 1); //必须的条件.
+            qo.AddWhere(NDXRptBaseAttr.WFState, ">", 1); //必须的条件.
         }
 
         if (this.getWFSta() == 2) {
@@ -242,20 +242,83 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
         //我参与的
         if (this.getSearchType() == 0) {
             qo.addAnd();
-            qo.AddWhere(bp.wf.GERptAttr.FlowEmps, " LIKE ", "%" + WebUser.getNo() + "%");
+            qo.AddWhere(GERptAttr.FlowEmps, " LIKE ", "%" + WebUser.getNo() + "%");
         }
 
         //我发起的
         if (this.getSearchType() == 1) {
             qo.addAnd();
-            qo.AddWhere(bp.wf.GERptAttr.FlowStarter, WebUser.getNo());
+            qo.AddWhere(GERptAttr.FlowStarter, WebUser.getNo());
+        }
+
+        //全部范围
+        if(this.getSearchType() == 2){
+            //判断是否有列表权限的控制
+            Paras paras = new Paras();
+            paras.SQL="SELECT MarkID,Docs FROM Frm_DBRole WHERE FrmID=" + SystemConfig.getAppCenterDBVarStr() + "FrmID AND DBRole='FlowRptDBList' AND IsEnable=1 ";
+            paras.Add("FrmID",frmID);
+            DataTable dtDBRole = DBAccess.RunSQLReturnTable(paras);
+            //首先判断是否有全部的权限。
+            if (this.CheckDB(dtDBRole, "All") == true)
+            {
+                //不处理.
+            }
+           /* else if (this.CheckDB(dtDBRole, "NOrg") == true)
+            {
+                *//*是否可以查看本组织以及下级组织的数据.*//*
+                //最后按照人员的权限判断.
+                qo.addAnd();
+                //查看当前人员所有的下级组织.
+                String sql = "SELECT No FROM Port_Org WHERE TreeNos LIKE '%," + WebUser.getOrgNo() + ",%'";
+                qo.AddWhereInSQL("OrgNo", sql);
+            }
+            else if (this.CheckDB(dtDBRole, "POrg") == true)
+            {
+                *//*是否可以查看本组织以及下级组织的数据.*//*
+                //最后按照人员的权限判断.
+                qo.addAnd();
+
+                String sql = "SELECT No FROM Port_Dept WHERE No='" + WebUser.getOrgNo() + "' OR ParentNo='" + WebUser.getOrgNo() + "'";
+                qo.AddWhereInSQL("OrgNo", sql);
+            }
+            else if (this.CheckDB(dtDBRole, "OrgOnly") == true)
+            {
+                *//*是否可以查看本组织以及下级组织的数据.*//*
+                //最后按照人员的权限判断.
+                qo.addAnd();
+                qo.AddWhereInSQL("OrgNo", "=", WebUser.getOrgNo());
+            }*/
+            else if (this.CheckDB(dtDBRole, "Exp") == true)
+            {
+                /*判断是否有表达式，有表达式优先*/
+                paras.SQL="SELECT Docs FROM Frm_DBRole WHERE FrmID=" + SystemConfig.getAppCenterDBVarStr() + "FrmID AND DBRole='FlowRptDBList' AND MarkID='ByExp' AND IsEnable=1 ";
+                String exp = DBAccess.RunSQLReturnString(paras);
+                exp = bp.wf.Glo.DealExp(exp, null);
+                qo.addAnd();
+                qo.addSQL(exp);
+            }
+            else
+            {
+                //检查是否有部门的权限?
+                if (this.CheckDB(dtDBRole, "Dept") == true)
+                {
+                    qo.addAnd();
+                    qo.AddWhere("DeptNo", "=", WebUser.getDeptNo());
+                }
+                else
+                {
+                    //最后按照人员的权限判断.
+                    qo.addAnd();
+                    qo.AddWhere("FlowStarter", "=", WebUser.getNo());
+                }
+            }
         }
         ///#endregion 权限范围..
 
         ///#region 关键字..
         if (DataType.IsNullOrEmpty(keyWord) == false) {
             qo.addAnd();
-            qo.AddWhere(bp.wf.GERptAttr.Title, " LIKE ", "'%" + keyWord + "%'");
+            qo.AddWhere(GERptAttr.Title, " LIKE ", "'%" + keyWord + "%'");
             qo.addOr();
             qo.AddWhere(GERptAttr.BillNo, " LIKE ", "'%" + keyWord + "%'");
         }
@@ -301,7 +364,6 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
         //表单中的字段属性
         MapAttrs attrs = new MapAttrs();
         attrs.Retrieve(MapAttrAttr.FK_MapData, frmID, MapAttrAttr.Idx);
-//C# TO JAVA CONVERTER TASK: There is no preprocessor in Java:
         ///#region 分组条件
         String groupBy = this.GetRequestVal("GroupBy");
         if (DataType.IsNullOrEmpty(groupBy) == true) {
@@ -419,6 +481,144 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
         ds.Tables.add(dt);
         ///#endregion 分析项目
         return bp.tools.Json.ToJson(ds);
+    }
+
+
+    /**
+     权限控制.
+     @param dt
+     @param dbScop All=全部权限,Dept=本部门的权限,Self=自己的权限.
+     @return
+     */
+    private boolean CheckDB(DataTable dt, String dbScop)
+    {
+        if (dt.Rows.size() == 0)
+        {
+            return true;
+        }
+        //#region 是否是本组织或者下级组织.
+        if (dbScop.equals("POrg") == true || dbScop.equals("OrgOnly") == true)
+        {
+            for (DataRow dr : dt.Rows)
+            {
+                String markID = dr.getValue(0).toString();
+                String strs = "," + dr.getValue(1).toString() + ",";
+                String sql = "";
+                //如果是部门.
+                if (markID.equals("POrg") == true)
+                    return true;
+                if (markID.equals("OrgOnly") == true || markID.equals("POrg") == true)
+                    return true;
+            }
+        }
+        // #endregion 是否是本组织或者下级组织.
+
+        //#region 可以被直线父级组织所看到
+        if (dbScop.equals("NOrg") == true)
+        {
+            for (DataRow dr : dt.Rows)
+            {
+                String markID = dr.getValue(0).toString();
+                String strs = "," + dr.getValue(1).toString() + ",";
+                String sql = "";
+                //如果是部门.
+                if (markID.equals("NOrg") == true)
+                    return true;
+            }
+        }
+        ///#region 判断全部范围.
+        if (dbScop.equals("All") == true)
+        {
+            for (DataRow dr : dt.Rows)
+            {
+                String markID = dr.getValue(0).toString();
+                String strs = ","+dr.getValue(1).toString()+",";
+                String sql = "";
+                //如果是部门.
+                if (markID.equals("ByDepts") == true)
+                {
+                    sql = "SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Emp='" + WebUser.getNo() + "'";
+                    sql += " UNION ";
+                    sql += "SELECT FK_Dept FROM Port_DeptEmpStation WHERE FK_Emp='" + WebUser.getNo() + "'";
+
+                    DataTable mydt = DBAccess.RunSQLReturnTable(sql);
+                    for (DataRow mydr : mydt.Rows)
+                    {
+                        String myNo = mydr.getValue(0).toString();
+                        if (strs.contains("," + myNo + ",") == true)
+                        {
+                            return true;
+                        }
+                    }
+                }
+                //如果标记是岗位.
+                if (markID.equals("ByStations") == true)
+                {
+                    sql = "SELECT FK_Station FROM Port_DeptEmpStation WHERE FK_Emp='" + WebUser.getNo() + "'";
+                    DataTable mydt = DBAccess.RunSQLReturnTable(sql);
+                    for (DataRow mydr : mydt.Rows)
+                    {
+                        String myNo = mydr.getValue(0).toString();
+                        if (strs.contains("," + myNo + ",") == true)
+                            return true;
+                    }
+                }
+                //指定的人是否可以查看全部数据?.
+                if (markID.equals("ByEmps") == true)
+                {
+                    if (strs.contains("," + WebUser.getNo() + ",") == true)
+                        return true;
+                }
+                //指定的人是否可以查看全部数据?.
+                if (markID.equals("Adminer") == true && WebUser.getNo().equals("admin")==true)
+                {
+                    return true;
+                }
+                //指定的人是否可以查看全部数据?.
+                if (markID.equals("Admin2") == true && WebUser.getIsAdmin())
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+        ///#endregion 判断全部范围.
+
+        //判断部门范围.
+        if (dbScop.equals("Dept") == true)
+        {
+            for (DataRow dr : dt.Rows)
+            {
+                String markID = dr.getValue("MarkID").toString();
+                String sql = "";
+                //如果是部门, 判断他是否是领导?
+                if (markID.equals("DeptLeader") == true)
+                {
+                    sql = "SELECT No FROM Port_Dept WHERE Leader='" + WebUser.getNo() + "' AND No='" + WebUser.getDeptNo() + "'";
+                    DataTable mydt = DBAccess.RunSQLReturnTable(sql);
+                    if (mydt.Rows.size() == 1)
+                        return true;
+                }
+
+                //是否可以查看同部门的数据..
+                if (markID.equals("DeptOnly") == true)
+                    return true;
+            }
+        }
+        //判断全部范围.
+        //判断Exp
+        if (dbScop.equals("Exp") == true)
+        {
+            for(DataRow dr : dt.Rows)
+            {
+                String markID = dr.getValue(0).toString();
+                if (markID.equals("ByExp") == true)
+                    return true;
+            }
+            return false;
+        }
+        //判断Exp
+        return false;
     }
 
     public final String GroupFlow_Search() throws Exception {
@@ -596,20 +796,82 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
         //我参与的
         if (this.getSearchType() == 0) {
             qo.addAnd();
-            qo.AddWhere(bp.wf.GERptAttr.FlowEmps, " LIKE ", "%" + WebUser.getNo() + "%");
+            qo.AddWhere(GERptAttr.FlowEmps, " LIKE ", "%" + WebUser.getNo() + "%");
         }
 
         //我发起的
         if (this.getSearchType() == 1) {
             qo.addAnd();
-            qo.AddWhere(bp.wf.GERptAttr.FlowStarter, WebUser.getNo());
+            qo.AddWhere(GERptAttr.FlowStarter, WebUser.getNo());
         }
+        if(this.getSearchType() == 2){
+            //判断是否有列表权限的控制
+            Paras paras = new Paras();
+            paras.SQL="SELECT MarkID,Docs FROM Frm_DBRole WHERE FrmID=" + SystemConfig.getAppCenterDBVarStr() + "FrmID AND DBRole='FlowRptDBList' AND IsEnable=1 ";
+            paras.Add("FrmID",frmID);
+            DataTable dtDBRole = DBAccess.RunSQLReturnTable(paras);
+            //首先判断是否有全部的权限。
+            if (this.CheckDB(dtDBRole, "All") == true)
+            {
+                //不处理.
+            }
+           /* else if (this.CheckDB(dtDBRole, "NOrg") == true)
+            {
+                *//*是否可以查看本组织以及下级组织的数据.*//*
+                //最后按照人员的权限判断.
+                qo.addAnd();
+                //查看当前人员所有的下级组织.
+                String sql = "SELECT No FROM Port_Org WHERE TreeNos LIKE '%," + WebUser.getOrgNo() + ",%'";
+                qo.AddWhereInSQL("OrgNo", sql);
+            }
+            else if (this.CheckDB(dtDBRole, "POrg") == true)
+            {
+                *//*是否可以查看本组织以及下级组织的数据.*//*
+                //最后按照人员的权限判断.
+                qo.addAnd();
+
+                String sql = "SELECT No FROM Port_Dept WHERE No='" + WebUser.getOrgNo() + "' OR ParentNo='" + WebUser.getOrgNo() + "'";
+                qo.AddWhereInSQL("OrgNo", sql);
+            }
+            else if (this.CheckDB(dtDBRole, "OrgOnly") == true)
+            {
+                *//*是否可以查看本组织以及下级组织的数据.*//*
+                //最后按照人员的权限判断.
+                qo.addAnd();
+                qo.AddWhereInSQL("OrgNo", "=", WebUser.getOrgNo());
+            }*/
+            else if (this.CheckDB(dtDBRole, "Exp") == true)
+            {
+                /*判断是否有表达式，有表达式优先*/
+                paras.SQL="SELECT Docs FROM Frm_DBRole WHERE FrmID=" + SystemConfig.getAppCenterDBVarStr() + "FrmID AND DBRole='FlowRptDBList' AND MarkID='ByExp' AND IsEnable=1 ";
+                String exp = DBAccess.RunSQLReturnString(paras);
+                exp = bp.wf.Glo.DealExp(exp, null);
+                qo.addAnd();
+                qo.addSQL(exp);
+            }
+            else
+            {
+                //检查是否有部门的权限?
+                if (this.CheckDB(dtDBRole, "Dept") == true)
+                {
+                    qo.addAnd();
+                    qo.AddWhere("DeptNo", "=", WebUser.getDeptNo());
+                }
+                else
+                {
+                    //最后按照人员的权限判断.
+                    qo.addAnd();
+                    qo.AddWhere("FlowStarter", "=", WebUser.getNo());
+                }
+            }
+        }
+
         ///#endregion 权限范围..
 
         ///#region 关键字..
         if (DataType.IsNullOrEmpty(keyWord) == false) {
             qo.addAnd();
-            qo.AddWhere(bp.wf.GERptAttr.Title, " LIKE ", "%" + keyWord + "%");
+            qo.AddWhere(GERptAttr.Title, " LIKE ", "%" + keyWord + "%");
         }
         ///#endregion 关键字..
         //执行查询
@@ -846,20 +1108,20 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
         //我参与的
         if (this.getSearchType() == 0) {
             qo.addAnd();
-            qo.AddWhere(bp.wf.GERptAttr.FlowEmps, " LIKE ", "%" + WebUser.getNo() + "%");
+            qo.AddWhere(GERptAttr.FlowEmps, " LIKE ", "%" + WebUser.getNo() + "%");
         }
 
         //我发起的
         if (this.getSearchType() == 1) {
             qo.addAnd();
-            qo.AddWhere(bp.wf.GERptAttr.FlowStarter, WebUser.getNo());
+            qo.AddWhere(GERptAttr.FlowStarter, WebUser.getNo());
         }
         ///#endregion 权限范围..
 
         ///#region 关键字..
         if (DataType.IsNullOrEmpty(keyWord) == false) {
             qo.addAnd();
-            qo.AddWhere(bp.wf.GERptAttr.Title, " LIKE ", "%" + keyWord + "%");
+            qo.AddWhere(GERptAttr.Title, " LIKE ", "%" + keyWord + "%");
         }
         ///#endregion 关键字..
 

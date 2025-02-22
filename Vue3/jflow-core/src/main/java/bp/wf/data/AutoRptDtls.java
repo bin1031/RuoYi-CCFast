@@ -34,9 +34,9 @@ public class AutoRptDtls extends EntitiesOIDName
 	 
 	 @return List
 	*/
-	public final java.util.List<AutoRptDtl> ToJavaList()
+	public final List<AutoRptDtl> ToJavaList()
 	{
-		return (java.util.List<AutoRptDtl>)(Object)this;
+		return (List<AutoRptDtl>)(Object)this;
 	}
 	/** 
 	 转化成list

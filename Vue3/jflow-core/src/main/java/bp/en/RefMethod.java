@@ -27,7 +27,7 @@ public class RefMethod implements Serializable
 	/**
 	 * 功能
 	 */
-	public RefMethodType refMethodType=bp.en.RefMethodType.Func;
+	public RefMethodType refMethodType= RefMethodType.Func;
 
 	/**
 	 * 相关字段

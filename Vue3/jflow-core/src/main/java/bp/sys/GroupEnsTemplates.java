@@ -51,9 +51,9 @@ public class GroupEnsTemplates extends EntitiesOID
 	 
 	 @return List
 	*/
-	public final java.util.List<GroupEnsTemplate> ToJavaList()
+	public final List<GroupEnsTemplate> ToJavaList()
 	{
-		return (java.util.List<GroupEnsTemplate>)(Object)this;
+		return (List<GroupEnsTemplate>)(Object)this;
 	}
 	/** 
 	 转化成list

@@ -404,7 +404,7 @@ public class SMS extends EntityMyPK
 	*/
 	public final void SendMsgToSAAS() throws Exception {
 		//获取设置.
-		String messageUrl = bp.difference.SystemConfig.getAppSettings().get("HandlerOfMessage").toString();
+		String messageUrl = SystemConfig.getAppSettings().get("HandlerOfMessage").toString();
 		if (DataType.IsNullOrEmpty(messageUrl) == true)
 		{
 			return;
@@ -413,7 +413,7 @@ public class SMS extends EntityMyPK
 		String httpUrl = messageUrl;
 
 		String json = "";
-		if (bp.difference.SystemConfig.getCustomerNo().equals("YuTong") == true)
+		if (SystemConfig.getCustomerNo().equals("YuTong") == true)
 		{
 			json = "{";
 			json += " \"token\": '34c45c2b30512e8a8e10467cee45d7ed',";
@@ -456,11 +456,11 @@ public class SMS extends EntityMyPK
 	{
 		try
 		{
-			bp.da.Log.DefaultLogWriteLine(LogType.Info, "发送消息");
+			Log.DefaultLogWriteLine(LogType.Info, "发送消息");
 
 			// 检查是否为SAAS模式并提前返回
 			if (isSaasMode()) {
-				bp.da.Log.DebugWriteInfo("SAAS模式不发送消息。");
+				Log.DebugWriteInfo("SAAS模式不发送消息。");
 				return;
 			}
 
@@ -484,9 +484,9 @@ public class SMS extends EntityMyPK
 				sendMessage(pm);
 
 				// 记录日志
-				bp.da.Log.DebugWriteInfo("消息发送成功");
+				Log.DebugWriteInfo("消息发送成功");
 			}catch (Exception ex){
-				bp.da.Log.DebugWriteError(ex);
+				Log.DebugWriteError(ex);
 			}
 
 		}
@@ -498,7 +498,7 @@ public class SMS extends EntityMyPK
 	}
 
 	private boolean isSaasMode() {
-		return bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS;
+		return SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS;
 	}
 
 	private String extractParameter(String key) {
@@ -526,26 +526,26 @@ public class SMS extends EntityMyPK
 	private void sendMessage(PushMsg pm) throws Exception {
 		// 邮件
 		if (pm.getIsEnableEmail() == 1) {
-			bp.wf.OverrideEvent.SendToEmail(this);
+			OverrideEvent.SendToEmail(this);
 		}
 		// 短信
 		if (pm.getIsEnableSMS() == 1) {
-			bp.wf.OverrideEvent.SendToMobile(this);
+			OverrideEvent.SendToMobile(this);
 		}
 		// 钉钉
-		if (bp.difference.SystemConfig.getMessageIsEnableDingDing()) {
-			bp.wf.OverrideEvent.SendToDingDing(this);
+		if (SystemConfig.getMessageIsEnableDingDing()) {
+			OverrideEvent.SendToDingDing(this);
 		}
 		// 企业微信
-		if (bp.difference.SystemConfig.getMessageIsEnableWeiXin()) {
-			bp.wf.OverrideEvent.SendToWeiXin(this);
+		if (SystemConfig.getMessageIsEnableWeiXin()) {
+			OverrideEvent.SendToWeiXin(this);
 		}
 		// 自定义
-		if (bp.difference.SystemConfig.getMessageIsEnableSelf()) {
+		if (SystemConfig.getMessageIsEnableSelf()) {
 			//bp.wf.OverrideEvent.MessageIsEnableSelf(this);
 		}
 		// 发送RabbitMQ消息
-		if (bp.difference.SystemConfig.getMessageIsEnableRabbitMQ() == true){
+		if (SystemConfig.getMessageIsEnableRabbitMQ() == true){
 			//bp.wf.OverrideEvent.SendToRabbitMQ(this);
 		}
 	}

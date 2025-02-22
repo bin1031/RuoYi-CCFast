@@ -176,7 +176,7 @@ public class WF_Admin_Template extends bp.difference.handler.DirectoryPageBase
 		{
 			fls = ftpUtil.fileList();
 		}
-		catch (java.lang.Exception e)
+		catch (Exception e)
 		{
 			return "err@该目录无文件";
 		}
@@ -244,7 +244,7 @@ public class WF_Admin_Template extends bp.difference.handler.DirectoryPageBase
 		{
 			fls = ftpUtil.fileList();
 		}
-		catch (java.lang.Exception e)
+		catch (Exception e)
 		{
 
 			//System.Windows.Forms.MessageBox.Show("该目录无文件");

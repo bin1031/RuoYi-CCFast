@@ -168,7 +168,7 @@ public class MakeForm2Html
 
 		sb.append("<td colspan=4 >");
 
-		sb.append("<table border=0 style='width:950px;'>");
+		sb.append("<table border=0 style='width:950px;border:none'>");
 
 		sb.append("<tr  style='border:0px;' >");
 
@@ -182,16 +182,16 @@ public class MakeForm2Html
 			IsHaveImg = false;
 		if (IsHaveImg == true)
 		{
-			sb.append("<td>");
-			sb.append("<img src='icon.png' style='height:100px;border:0px;' />");
+			sb.append("<td style='border:none;'>");
+			sb.append("<img src='icon.png' style='height:100px;border:none;' />");
 			sb.append("</td>");
 		}
 		if (IsHaveImg == false && IsHaveQrcode == false)
-			sb.append("<td style='text-align: center;' colspan=6>");
+			sb.append("<td style='text-align: center;border:none;' colspan=6>");
 		else if ((IsHaveImg == true && IsHaveQrcode == false) || (IsHaveImg == false && IsHaveQrcode == true))
-			sb.append("<td style='text-align: center;' colspan=5>");
+			sb.append("<td style='text-align: center;border:none;' colspan=5>");
 		else
-			sb.append("<td style='text-align: center;' colspan=4>");
+			sb.append("<td style='text-align: center;border:none;' colspan=4>");
 
 		for (DataRow dr : dt.Rows){
 			String step=dr.getValue("NDFromT").toString();
@@ -482,7 +482,7 @@ public class MakeForm2Html
 					{
 						isDropTR = true;
 						html += " <tr>";
-						html += " <td ColSpan=4 class='FoolFrmFieldCtrl' >" + attr.getName() + "</td>";
+						html += " <td ColSpan=4 class='FoolFrmFieldCtrl' style='text-align:left !important' >" + attr.getName() + "</td>";
 						html += " </tr>";
 						html += " <tr>";
 						html += " <td ColSpan=4 class='FContext'>";
@@ -788,7 +788,7 @@ public class MakeForm2Html
 				sb.append("  <th colspan=4><b>" + gf.getLab() + "</b></th>");
 				sb.append(" </tr>");
 
-				FrmAttachmentDBs athDBs = bp.wf.CCFormAPI.GenerFrmAttachmentDBs(ath, workid, ath.getMyPK(), DataType.IsNumStr(workid)?Long.parseLong(workid):0);
+				FrmAttachmentDBs athDBs = CCFormAPI.GenerFrmAttachmentDBs(ath, workid, ath.getMyPK(), DataType.IsNumStr(workid)?Long.parseLong(workid):0);
 
 				if (ath.getUploadType() == AttachmentUploadType.Multi || ath.getUploadType() == AttachmentUploadType.Single )
 				{
@@ -1670,7 +1670,7 @@ public class MakeForm2Html
 
 			//文件加密
 			boolean fileEncrypt = SystemConfig.isEnableAthEncrypt();
-			FrmAttachmentDBs athDBs = bp.wf.CCFormAPI.GenerFrmAttachmentDBs(ath, workid, ath.getMyPK(), DataType.IsNumStr(workid)?Long.parseLong(workid):0);
+			FrmAttachmentDBs athDBs = CCFormAPI.GenerFrmAttachmentDBs(ath, workid, ath.getMyPK(), DataType.IsNumStr(workid)?Long.parseLong(workid):0);
 			sb.append("<table id = 'ShowTable' class='table' style='width:100%'>");
 			sb.append("<thead><tr style = 'border:0px;'>");
 			sb.append("<th style='width:50px; border: 1px solid #ddd;padding:8px;background-color:white' nowrap='true'>序</th>");
@@ -1881,7 +1881,7 @@ public class MakeForm2Html
 				ht.put("zip","err@压缩文件未生成成功,请在点击一次.");
 			//把所有的文件做成一个zip文件.
 
-			return bp.tools.Json.ToJsonEntitiesNoNameMode(ht);
+			return Json.ToJsonEntitiesNoNameMode(ht);
 		}
 		///#endregion 单表单打印
 		///#region 多表单合并PDF打印
@@ -1985,7 +1985,7 @@ public class MakeForm2Html
 			if (zipFileFile.exists() == false)
 				ht.put("zip","err@压缩文件未生成成功,请在点击一次.");
 
-			return bp.tools.Json.ToJsonEntitiesNoNameMode(ht);
+			return Json.ToJsonEntitiesNoNameMode(ht);
 		}
 		///#endregion 多表单合并PDF打印
 		return "warning@不存在需要打印的表单";
@@ -2113,7 +2113,7 @@ public class MakeForm2Html
 			ht.put("zip","err@压缩文件未生成成功,请在点击一次.");
 		//把所有的文件做成一个zip文件.
 
-		return bp.tools.Json.ToJsonEntitiesNoNameMode(ht);
+		return Json.ToJsonEntitiesNoNameMode(ht);
 
 		//return "warning@不存在需要打印的表单";
 
@@ -2222,7 +2222,7 @@ public class MakeForm2Html
 		{
 			ht.put("zip", "err@生成zip文件遇到权限问题:" + ex.getMessage() + " @Path:" + pdfPath);
 		}
-		return bp.tools.Json.ToJsonEntitiesNoNameMode(ht);
+		return Json.ToJsonEntitiesNoNameMode(ht);
 	}
 
 	/**
@@ -2328,7 +2328,7 @@ public class MakeForm2Html
 		{
 			ht.put("zip", "err@生成zip文件遇到权限问题:" + ex.getMessage() + " @Path:" + pdfPath);
 		}
-		return bp.tools.Json.ToJsonEntitiesNoNameMode(ht);
+		return Json.ToJsonEntitiesNoNameMode(ht);
 	}
 	public static String MakeHtmlNoNameDocument(String frmID, String pkVal, String path, String indexFile) throws Exception {
 		try
@@ -2537,7 +2537,7 @@ public class MakeForm2Html
 			ht.put("pdf", SystemConfig.GetValByKey("HostURLOfBS", "") + "/InstancePacketOfData/" + "ND" + node.getNodeID() + "/" + workid + "/pdf/" + frmNode.getFrmID() + ".pdf");
 		}
 
-		return bp.tools.Json.ToJsonEntitiesNoNameMode(ht);
+		return Json.ToJsonEntitiesNoNameMode(ht);
 
 
 	}
@@ -2566,28 +2566,28 @@ public class MakeForm2Html
 		try {
 
 			path = SystemConfig.getPathOfInstancePacketOfData() + frmID + "/";
-			bp.da.Log.DefaultLogWriteLine(LogType.Info, "path:" + path);
+			Log.DefaultLogWriteLine(LogType.Info, "path:" + path);
 			if ((new File(path)).isDirectory() == false) {
 				(new File(path)).mkdirs();
 			}
 
 			path = SystemConfig.getPathOfInstancePacketOfData() + frmID + "/" + workid;
-			bp.da.Log.DefaultLogWriteLine(LogType.Info, "path2:" + path);
+			Log.DefaultLogWriteLine(LogType.Info, "path2:" + path);
 			if ((new File(path)).isDirectory() == false) {
 				(new File(path)).mkdirs();
 			}
 
 			// 把模版文件copy过去.
 			String templateFilePath = SystemConfig.getPathOfInstancePacketOfData() + "Template/";
-			bp.da.Log.DefaultLogWriteLine(LogType.Info, "templateFilePath:" + templateFilePath);
+			Log.DefaultLogWriteLine(LogType.Info, "templateFilePath:" + templateFilePath);
 			File dir = new File(templateFilePath);
 			if(!dir.exists()){
 				return "err@模板文件不存在，请将源代码中的DataUser/InstacePacketOfData目录中的Template文件拷贝到服务器。";
 			}
 			dir.setWritable(true);
-			bp.da.Log.DefaultLogWriteLine(LogType.Info, "读取文件夹:" + templateFilePath);
+			Log.DefaultLogWriteLine(LogType.Info, "读取文件夹:" + templateFilePath);
 			File[] finfos = dir.listFiles();
-			bp.da.Log.DefaultLogWriteLine(LogType.Info, "读取文件夹中的文件:" + finfos.length);
+			Log.DefaultLogWriteLine(LogType.Info, "读取文件夹中的文件:" + finfos.length);
 			if (finfos.length == 0) {
 				return "err@不存在模板文件";
 			}
@@ -2599,13 +2599,13 @@ public class MakeForm2Html
 				if (fl.getName().contains("htm")) {
 					continue;
 				}
-				bp.da.Log.DefaultLogWriteLine(LogType.Info, "文件夹中的文件:" + path + "/" + fl.getPath());
+				Log.DefaultLogWriteLine(LogType.Info, "文件夹中的文件:" + path + "/" + fl.getPath());
 				if ((new File(path + "/" + fl.getPath())).isFile() == true) {
 					(new File(path + "/" + fl.getPath())).delete();
 				}
-				bp.da.Log.DefaultLogWriteLine(LogType.Info, "templateFile:" + path + "/" + fl.getPath());
-				bp.da.Log.DefaultLogWriteLine(LogType.Info, "templateFile1:" + Paths.get(fl.getPath()));
-				bp.da.Log.DefaultLogWriteLine(LogType.Info, "templateFile2:" + Paths.get(path + "/" + fl.getName()));
+				Log.DefaultLogWriteLine(LogType.Info, "templateFile:" + path + "/" + fl.getPath());
+				Log.DefaultLogWriteLine(LogType.Info, "templateFile1:" + Paths.get(fl.getPath()));
+				Log.DefaultLogWriteLine(LogType.Info, "templateFile2:" + Paths.get(path + "/" + fl.getName()));
 				Files.copy(Paths.get(fl.getPath()), Paths.get(path + "/" + fl.getName()),
 						StandardCopyOption.COPY_ATTRIBUTES, StandardCopyOption.REPLACE_EXISTING);
 			}
@@ -2917,7 +2917,7 @@ public class MakeForm2Html
 	}
 
 	public static boolean Html2Pdf(String pdfFileExe, String htmFile, String pdf) {
-		bp.da.Log.DebugWriteInfo("@开始生成PDF" + pdfFileExe + "@pdf=" + pdf + "@htmFile=" + htmFile);
+		Log.DebugWriteInfo("@开始生成PDF" + pdfFileExe + "@pdf=" + pdf + "@htmFile=" + htmFile);
 		StringBuilder cmd = new StringBuilder();
 		File file = new File(pdf);
 		File parent = file.getParentFile();

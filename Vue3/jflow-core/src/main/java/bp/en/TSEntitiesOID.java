@@ -56,9 +56,9 @@ public class TSEntitiesOID extends EntitiesOID
 	 
 	 @return List
 	*/
-	public final java.util.List<TSEntityOID> ToJavaList()
+	public final List<TSEntityOID> ToJavaList()
 	{
-		return (java.util.List<TSEntityOID>)(Object)this;
+		return (List<TSEntityOID>)(Object)this;
 	}
 	/** 
 	 转化成list

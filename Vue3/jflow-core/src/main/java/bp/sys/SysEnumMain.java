@@ -127,8 +127,8 @@ public class SysEnumMain extends EntityNoName
 		int i = qo.DoQuery();
 		if (i == 0)
 		{
-			bp.sys.SysEnums ses = new SysEnums();
-			ses.Delete(bp.sys.SysEnumAttr.EnumKey, this.getNo());
+			SysEnums ses = new SysEnums();
+			ses.Delete(SysEnumAttr.EnumKey, this.getNo());
 		}
 		else
 		{
@@ -173,6 +173,8 @@ public class SysEnumMain extends EntityNoName
 		//组织编号.
 		map.AddTBString(SysEnumMainAttr.OrgNo, null, "OrgNo", true, false, 0, 50, 8);
 
+		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc) map.AddBoolean("IsShare", true, "是否共享给其他组织?", true, true);
+
 		map.AddTBInt(SysEnumMainAttr.IsHaveDtl, 0, "是否有子集?", true, false);
 		map.AddDDLSysEnum(SysEnumMainAttr.EnumType, 0, "枚举类型", true, false, "EnumType", "@0=Int类型枚举@1=String类型枚举");
 
@@ -208,13 +210,13 @@ public class SysEnumMain extends EntityNoName
 	{
 		if (DataType.IsNullOrEmpty(this.getNo()) == true)
 		{
-			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+			if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
 			{
 				this.setNo(this.getEnumKey());
 			}
 			else
 			{
-				this.setNo(bp.web.WebUser.getOrgNo() + "_" + this.getEnumKey());
+				this.setNo(WebUser.getOrgNo() + "_" + this.getEnumKey());
 			}
 		}
 		return super.beforeInsert();
@@ -224,9 +226,9 @@ public class SysEnumMain extends EntityNoName
 	@Override
 	protected boolean beforeUpdateInsertAction() throws Exception
 	{
-		if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
+		if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
 		{
-			this.setOrgNo(bp.web.WebUser.getOrgNo());
+			this.setOrgNo(WebUser.getOrgNo());
 		}
 		return super.beforeUpdateInsertAction();
 	}
@@ -291,7 +293,7 @@ public class SysEnumMain extends EntityNoName
 	}
 
 	public String ClearCache(){
-		Cache.RemoveObj("EnumOf" + this.getNo() + bp.web.WebUser.getSysLang());
+		Cache.RemoveObj("EnumOf" + this.getNo() + WebUser.getSysLang());
 		return "";
 	}
 

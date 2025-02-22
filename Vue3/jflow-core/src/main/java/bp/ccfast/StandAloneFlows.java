@@ -28,9 +28,9 @@ public class StandAloneFlows extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<StandAloneFlow> ToJavaList()
+	public final List<StandAloneFlow> ToJavaList()
 	{
-		return (java.util.List<StandAloneFlow>)(Object)this;
+		return (List<StandAloneFlow>)(Object)this;
 	}
 	/** 
 	 转化成list

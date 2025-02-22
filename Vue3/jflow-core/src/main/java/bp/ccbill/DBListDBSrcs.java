@@ -36,9 +36,9 @@ public class DBListDBSrcs extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<DBListDBSrc> ToJavaList()
+	public final List<DBListDBSrc> ToJavaList()
 	{
-		return (java.util.List<DBListDBSrc>)(Object)this;
+		return (List<DBListDBSrc>)(Object)this;
 	}
 	/** 
 	 转化成list

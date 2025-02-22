@@ -17,8 +17,8 @@ public class FlowExts extends EntitiesNoName
 	*/
 	public final int Retrieve(String FlowSort) throws Exception {
 		QueryObject qo = new QueryObject(this);
-		qo.AddWhere(bp.wf.template.FlowAttr.FK_FlowSort, FlowSort);
-		qo.addOrderBy(bp.wf.template.FlowAttr.No);
+		qo.AddWhere(FlowAttr.FK_FlowSort, FlowSort);
+		qo.addOrderBy(FlowAttr.No);
 		qo.DoQuery();
 		return this.size();
 	}
@@ -39,7 +39,7 @@ public class FlowExts extends EntitiesNoName
 	 @param fk_sort
 	*/
 	public FlowExts(String fk_sort) throws Exception {
-		this.Retrieve(bp.wf.template.FlowAttr.FK_FlowSort, fk_sort, null);
+		this.Retrieve(FlowAttr.FK_FlowSort, fk_sort, null);
 	}
 
 		///#endregion
@@ -64,9 +64,9 @@ public class FlowExts extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<FlowExt> ToJavaList()
+	public final List<FlowExt> ToJavaList()
 	{
-		return (java.util.List<FlowExt>)(Object)this;
+		return (List<FlowExt>)(Object)this;
 	}
 	/** 
 	 转化成list

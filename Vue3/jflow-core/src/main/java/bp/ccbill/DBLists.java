@@ -27,9 +27,9 @@ public class DBLists extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<DBList> ToJavaList()
+	public final List<DBList> ToJavaList()
 	{
-		return (java.util.List<DBList>)(Object)this;
+		return (List<DBList>)(Object)this;
 	}
 	/** 
 	 转化成list

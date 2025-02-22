@@ -66,20 +66,20 @@ public class NodeSheet extends Entity
 
 			///#region 对应关系用户组。
 		//平铺模式.
-		map.getAttrsOfOneVSM().AddGroupPanelModel(new bp.wf.template.NodeTeams(), new Teams(), bp.wf.template.NodeTeamAttr.FK_Node, bp.wf.template.NodeTeamAttr.FK_Team, "节点绑定用户组", null, "Name", "No");
+		map.getAttrsOfOneVSM().AddGroupPanelModel(new NodeTeams(), new Teams(), NodeTeamAttr.FK_Node, NodeTeamAttr.FK_Team, "节点绑定用户组", null, "Name", "No");
 
 		//deptAndEmp列表模式.
-		map.getAttrsOfOneVSM().AddGroupListModel(new bp.wf.template.NodeTeams(), new Teams(), bp.wf.template.NodeTeamAttr.FK_Node, bp.wf.template.NodeTeamAttr.FK_Team, "节点绑定用户组AddTeamListModel", TeamAttr.FK_TeamType, "Name", "No");
+		map.getAttrsOfOneVSM().AddGroupListModel(new NodeTeams(), new Teams(), NodeTeamAttr.FK_Node, NodeTeamAttr.FK_Team, "节点绑定用户组AddTeamListModel", TeamAttr.FK_TeamType, "Name", "No");
 
 			///#endregion  对应关系用户组
 
 
 			///#region 对角色.
 		//平铺模式.
-		map.getAttrsOfOneVSM().AddGroupPanelModel(new bp.wf.template.NodeStations(), new Stations(), bp.wf.template.NodeStationAttr.FK_Node, bp.wf.template.NodeStationAttr.FK_Station, "节点绑定角色", StationAttr.FK_StationType, "Name", "No");
+		map.getAttrsOfOneVSM().AddGroupPanelModel(new NodeStations(), new Stations(), NodeStationAttr.FK_Node, NodeStationAttr.FK_Station, "节点绑定角色", StationAttr.FK_StationType, "Name", "No");
 
 		//列表模式.
-		map.getAttrsOfOneVSM().AddGroupListModel(new bp.wf.template.NodeStations(), new Stations(), bp.wf.template.NodeStationAttr.FK_Node, bp.wf.template.NodeStationAttr.FK_Station, "节点绑定角色AddTeamListModel", StationAttr.FK_StationType, "Name", "No");
+		map.getAttrsOfOneVSM().AddGroupListModel(new NodeStations(), new Stations(), NodeStationAttr.FK_Node, NodeStationAttr.FK_Station, "节点绑定角色AddTeamListModel", StationAttr.FK_StationType, "Name", "No");
 
 			///#endregion 对角色.
 
@@ -99,11 +99,11 @@ public class NodeSheet extends Entity
 		}
 
 		//绑定部门的.
-		map.getAttrsOfOneVSM().AddBranches(new bp.wf.template.NodeDepts(), new Depts(), bp.wf.template.NodeDeptAttr.FK_Node, bp.wf.template.NodeDeptAttr.FK_Dept, "节点绑定部门AddBranches", EmpAttr.Name, EmpAttr.No, defDeptVal, "@No=编号@Name=名称");
+		map.getAttrsOfOneVSM().AddBranches(new NodeDepts(), new Depts(), NodeDeptAttr.FK_Node, NodeDeptAttr.FK_Dept, "节点绑定部门AddBranches", EmpAttr.Name, EmpAttr.No, defDeptVal, "@No=编号@Name=名称");
 
 
 		//节点绑定人员. 使用树杆与叶子的模式绑定.
-		map.getAttrsOfOneVSM().AddBranchesAndLeaf(new bp.wf.template.NodeEmps(), new Emps(), bp.wf.template.NodeEmpAttr.FK_Node, bp.wf.template.NodeEmpAttr.FK_Emp, "节点绑定接受人", EmpAttr.FK_Dept, EmpAttr.Name, EmpAttr.No, defDeptVal, "@No=编号@Name=名称@FK_Dept=部门");
+		map.getAttrsOfOneVSM().AddBranchesAndLeaf(new NodeEmps(), new Emps(), NodeEmpAttr.FK_Node, NodeEmpAttr.FK_Emp, "节点绑定接受人", EmpAttr.FK_Dept, EmpAttr.Name, EmpAttr.No, defDeptVal, "@No=编号@Name=名称@FK_Dept=部门");
 
 
 		map.AddDtl(new NodeToolbars(), NodeToolbarAttr.FK_Node);

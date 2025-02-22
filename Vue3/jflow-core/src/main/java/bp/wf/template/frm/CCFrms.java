@@ -47,9 +47,9 @@ public class CCFrms extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<CCFrm> ToJavaList()
+	public final List<CCFrm> ToJavaList()
 	{
-		return (java.util.List<CCFrm>)(Object)this;
+		return (List<CCFrm>)(Object)this;
 	}
 	/** 
 	 转化成list

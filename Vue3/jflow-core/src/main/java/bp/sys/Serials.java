@@ -30,9 +30,9 @@ public class Serials extends Entities
 	 
 	 @return List
 	*/
-	public final java.util.List<Serial> ToJavaList()
+	public final List<Serial> ToJavaList()
 	{
-		return (java.util.List<Serial>)(Object)this;
+		return (List<Serial>)(Object)this;
 	}
 	/** 
 	 转化成list

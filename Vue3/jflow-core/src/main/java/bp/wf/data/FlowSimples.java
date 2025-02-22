@@ -34,8 +34,8 @@ public class FlowSimples extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<FlowSimple> ToJavaList() {
-		return (java.util.List<FlowSimple>)(Object)this;
+	public final List<FlowSimple> ToJavaList() {
+		return (List<FlowSimple>)(Object)this;
 	}
 	/** 
 	 转化成list

@@ -288,7 +288,7 @@ public class RTFEngine
 			int count = gwf.RetrieveFromDBSources();
 			if(count == 0) return str;
 			//获取轨迹信息
-			dt=bp.wf.Dev2Interface.DB_GenerTrackTable(gwf.getFlowNo(),workID, gwf.getFID());
+			dt= Dev2Interface.DB_GenerTrackTable(gwf.getFlowNo(),workID, gwf.getFID());
 
 
 			if (gwf.getWFState() != WFState.CompleteEnd && gwf.getWFState() != WFState.CompleteByNode) {
@@ -462,7 +462,7 @@ public class RTFEngine
 			if (filePath == null) {
 				return "";
 			}
-		} catch (java.lang.Exception e) {
+		} catch (Exception e) {
 			return "";
 		}
 
@@ -1874,7 +1874,7 @@ public class RTFEngine
 					if (str.toString().contains(wkKey) == true)
 					{
 						wkVal = this.GetValueCheckWorkByKey(row, "EmpFrom");
-						String filePath =  bp.difference.SystemConfig.getPathOfDataUser() + "Siganture/" + wkVal + ".jpg";
+						String filePath =  SystemConfig.getPathOfDataUser() + "Siganture/" + wkVal + ".jpg";
 						//定义rtf中图片字符串.
 						StringBuilder mypict = new StringBuilder();
 						//获取要插入的图片
@@ -2143,7 +2143,7 @@ public class RTFEngine
 			wkKey = "<WorkCheck.Siganture." +nodeID+"."+empNo + ">";
 			if (str.toString().contains(wkKey) == true)
 			{
-				String filePath =  bp.difference.SystemConfig.getPathOfDataUser() + "Siganture/" + empNo + ".jpg";
+				String filePath =  SystemConfig.getPathOfDataUser() + "Siganture/" + empNo + ".jpg";
 				//定义rtf中图片字符串.
 				StringBuilder mypict = new StringBuilder();
 				//获取要插入的图片
@@ -2405,11 +2405,11 @@ public class RTFEngine
 							int v = dr.GetValIntByKey(attr.getKey());
 							if (v == 1)
 							{
-								rowData = rowData.replace("<" + shortName + "." + attr.getKey() + "Text>", "是");
+								rowData = rowData.replace("<" + shortName + "." + attr.getKey() + "Text>", GetCode("是"));
 							}
 							else
 							{
-								rowData = rowData.replace("<" + shortName + "." + attr.getKey() + "Text>", "否");
+								rowData = rowData.replace("<" + shortName + "." + attr.getKey() + "Text>",  GetCode("否"));
 							}
 						}
 						else

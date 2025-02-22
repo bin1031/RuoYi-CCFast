@@ -42,9 +42,9 @@ public class TemplateNodes extends EntitiesOID
 	 
 	 @return List
 	*/
-	public final java.util.List<TemplateNode> ToJavaList()
+	public final List<TemplateNode> ToJavaList()
 	{
-		return (java.util.List<TemplateNode>)(Object)this;
+		return (List<TemplateNode>)(Object)this;
 	}
 	/** 
 	 转化成list 为了翻译成java的需要

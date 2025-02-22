@@ -10,7 +10,7 @@ import java.util.*;
 /**
  报表
 */
-public class GERpt extends bp.en.EntityOID
+public class GERpt extends EntityOID
 {
 	/**
 	 流程时间跨度
@@ -173,14 +173,14 @@ public class GERpt extends bp.en.EntityOID
 		{
 			case CompleteEnd:
 			case CompleteByNode:
-				SetValByKey(bp.wf.GenerWorkFlowAttr.WFSta, WFSta.Complete.getValue());
+				SetValByKey(GenerWorkFlowAttr.WFSta, WFSta.Complete.getValue());
 				break;
 			case Delete:
 			case Blank:
-				SetValByKey(bp.wf.GenerWorkFlowAttr.WFSta, WFSta.Etc.getValue());
+				SetValByKey(GenerWorkFlowAttr.WFSta, WFSta.Etc.getValue());
 				break;
 			default:
-				SetValByKey(bp.wf.GenerWorkFlowAttr.WFSta, WFSta.Runing.getValue());
+				SetValByKey(GenerWorkFlowAttr.WFSta, WFSta.Runing.getValue());
 				break;
 		}
 
@@ -258,7 +258,7 @@ public class GERpt extends bp.en.EntityOID
 			{
 				this.SetValByKey(attr.getKey(), dr.getValue(attr.getKey()));
 			}
-			catch (java.lang.Exception e)
+			catch (Exception e)
 			{
 			}
 		}

@@ -866,8 +866,9 @@ public class MapExt extends EntityMyPK
 			//结果值插入从表数据
 			for (DataRow dr : dt.Rows)
 			{
-				bp.sys.GEDtl mydtl = new GEDtl(this.getTag1());
+				GEDtl mydtl = new GEDtl(this.getTag1());
 				dtls.AddEntity(mydtl);
+				mydtl.ResetDefaultVal(null, null, 0);
 				for (DataColumn dc : dt.Columns)
 				{
 					mydtl.SetValByKey(dc.ColumnName, dr.getValue(dc.ColumnName).toString());
@@ -948,8 +949,8 @@ public class MapExt extends EntityMyPK
 				}
 				athDB.setFileFullName(fileUrl);
 				athDB.setRDT(DataType.getCurrentDateTimess());
-				athDB.setRec(bp.web.WebUser.getNo());
-				athDB.setRecName(bp.web.WebUser.getName());
+				athDB.setRec(WebUser.getNo());
+				athDB.setRecName(WebUser.getName());
 				athDB.setDeptNo(WebUser.getDeptNo());
 				athDB.setDeptName(WebUser.getDeptName());
 				athDB.Insert();
@@ -1252,7 +1253,7 @@ public class MapExt extends EntityMyPK
 		}
 		else
 			dt = DBAccess.RunSQLReturnTable(sql);
-		if (bp.difference.SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase)
+		if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase)
 		{
 			dt.Columns.get("NO").ColumnName = "No";
 			dt.Columns.get("NAME").ColumnName = "Name";
@@ -1262,7 +1263,7 @@ public class MapExt extends EntityMyPK
 				dt.Columns.get("PARENTNO").ColumnName = "ParentNo";
 		}
 
-		if (bp.difference.SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase)
+		if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase)
 		{
 			dt.Columns.get("no").ColumnName = "No";
 			dt.Columns.get("name").ColumnName = "Name";
@@ -1383,7 +1384,7 @@ public class MapExt extends EntityMyPK
 		{
 			SFDBSrc sfdb = new SFDBSrc(this.getDBSrcNo());
 			int fromPage = (pageIdx - 1) * pageSize;
-			if (sfdb.getHisDBType().equals(bp.sys.DBSrcType.MySQL))
+			if (sfdb.getHisDBType().equals(DBSrcType.MySQL))
 			{
 				sql = "SELECT * From(" + sql + ") A LIMIT " + fromPage + ", " + pageSize;
 			}
@@ -1391,7 +1392,7 @@ public class MapExt extends EntityMyPK
 			if(isHavePageIdx == false)
 			{
 
-				if (sfdb.getHisDBType().equals(bp.sys.DBSrcType.Oracle) || sfdb.getHisDBType().equals(bp.sys.DBSrcType.KingBaseR3) || sfdb.getHisDBType().equals(bp.sys.DBSrcType.KingBaseR6) || sfdb.getHisDBType().equals(DBSrcType.GBASE8CByOracle))
+				if (sfdb.getHisDBType().equals(DBSrcType.Oracle) || sfdb.getHisDBType().equals(DBSrcType.KingBaseR3) || sfdb.getHisDBType().equals(DBSrcType.KingBaseR6) || sfdb.getHisDBType().equals(DBSrcType.GBASE8CByOracle))
 				{
 					int beginIndex = (pageIdx - 1) * pageSize + 1;
 					int endIndex = pageIdx * pageSize;
@@ -1421,7 +1422,7 @@ public class MapExt extends EntityMyPK
 		}
 
 
-		if (bp.difference.SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase)
+		if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase)
 		{
 			dt.Columns.get("NO").ColumnName = "No";
 			dt.Columns.get("NAME").ColumnName = "Name";
@@ -1431,7 +1432,7 @@ public class MapExt extends EntityMyPK
 				dt.Columns.get("PARENTNO").ColumnName = "ParentNo";
 		}
 
-		if (bp.difference.SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase)
+		if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase)
 		{
 			dt.Columns.get("no").ColumnName = "No";
 			dt.Columns.get("name").ColumnName = "Name";

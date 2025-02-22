@@ -401,7 +401,7 @@ public class PushMsg extends EntityMyPK
 	 重写基类方法
 	*/
 	@Override
-	public bp.en.Map getEnMap() {
+	public Map getEnMap() {
 		if (this.get_enMap() != null)
 		{
 			return this.get_enMap();
@@ -495,7 +495,7 @@ public class PushMsg extends EntityMyPK
 			//系统参数.
 			r.SetValByKey("FK_MapData", en.getClassID());
 		}
-		catch (java.lang.Exception e)
+		catch (Exception e)
 		{
 			r.put("FK_MapData", en.getClassID());
 		}
@@ -509,7 +509,7 @@ public class PushMsg extends EntityMyPK
 				{
 					r.SetValByKey(s, ap.GetValStrByKey(s));
 				}
-				catch (java.lang.Exception e2)
+				catch (Exception e2)
 				{
 					r.put(s, ap.GetValStrByKey(s));
 				}

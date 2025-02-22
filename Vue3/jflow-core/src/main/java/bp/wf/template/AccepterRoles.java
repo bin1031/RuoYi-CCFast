@@ -46,9 +46,9 @@ public class AccepterRoles extends EntitiesOID
 	 
 	 @return List
 	*/
-	public final java.util.List<AccepterRole> ToJavaList()
+	public final List<AccepterRole> ToJavaList()
 	{
-		return (java.util.List<AccepterRole>)(Object)this;
+		return (List<AccepterRole>)(Object)this;
 	}
 	/** 
 	 转化成list

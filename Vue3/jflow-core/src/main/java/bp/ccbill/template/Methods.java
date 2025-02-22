@@ -42,9 +42,9 @@ public class Methods extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<Method> ToJavaList()
+	public final List<Method> ToJavaList()
 	{
-		return (java.util.List<Method>)(Object)this;
+		return (List<Method>)(Object)this;
 	}
 	/** 
 	 转化成list

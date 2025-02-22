@@ -176,7 +176,7 @@ public class GenerWorkFlow extends Entity
 		//如果有方向信息，并且方向不包含到达的节点.
 		if (this.getHuiQianSendToNodeIDStr().length() > 3 && this.getHuiQianSendToNodeIDStr().contains(this.getNodeID() + ",") == false)
 		{
-			return bp.wf.HuiQianTaskSta.None;
+			return HuiQianTaskSta.None;
 		}
 
 		return HuiQianTaskSta.forValue(this.GetParaInt(GenerWorkFlowAttr.HuiQianTaskSta, 0));
@@ -470,11 +470,11 @@ public class GenerWorkFlow extends Entity
 		return WFState.forValue(this.GetValIntByKey(GenerWorkFlowAttr.WFState));
 	}
 	public final void setWFState(WFState value) throws Exception {
-		if (value == bp.wf.WFState.CompleteEnd  || value == WFState.CompleteByNode)
+		if (value == WFState.CompleteEnd  || value == WFState.CompleteByNode)
 		{
 			SetValByKey(GenerWorkFlowAttr.WFSta, WFSta.Complete.getValue());
 		}
-		else if (value == bp.wf.WFState.Delete || value == bp.wf.WFState.Blank)
+		else if (value == WFState.Delete || value == WFState.Blank)
 		{
 			SetValByKey(GenerWorkFlowAttr.WFSta, WFSta.Etc.getValue());
 		}
@@ -901,7 +901,7 @@ public class GenerWorkFlow extends Entity
 			return "流程已经完成,不用执行移交功能";
 		try
 		{
-			return bp.wf.Dev2Interface.Node_Shift(this.getWorkID(), emps, note);
+			return Dev2Interface.Node_Shift(this.getWorkID(), emps, note);
 		}
 		catch (Exception ex)
 		{
@@ -920,7 +920,7 @@ public class GenerWorkFlow extends Entity
 
 		try
 		{
-			bp.wf.Dev2Interface.Node_AddTodolist(this.getWorkID(), emps);
+			Dev2Interface.Node_AddTodolist(this.getWorkID(), emps);
 			return "增加成功.";
 		}
 		catch (Exception ex)
@@ -933,7 +933,7 @@ public class GenerWorkFlow extends Entity
 	{
 		try
 		{
-			bp.wf.Dev2Interface.Node_RemoveTodolist(this.getWorkID(), empNo);
+			Dev2Interface.Node_RemoveTodolist(this.getWorkID(), empNo);
 			return "移除成功.";
 		}
 		catch (Exception ex)
@@ -970,7 +970,7 @@ public class GenerWorkFlow extends Entity
 	{
 		try
 		{
-			return bp.wf.Dev2Interface.Flow_DoRebackWorkFlow(this.getFlowNo(), this.getWorkID(), nodeID, msg);
+			return Dev2Interface.Flow_DoRebackWorkFlow(this.getFlowNo(), this.getWorkID(), nodeID, msg);
 		}
 		catch (Exception ex)
 		{
@@ -981,7 +981,7 @@ public class GenerWorkFlow extends Entity
 	{
 		try
 		{
-			return bp.wf.Dev2Interface.Flow_DoRebackWorkFlow(this.getFlowNo(), this.getWorkID(),
+			return Dev2Interface.Flow_DoRebackWorkFlow(this.getFlowNo(), this.getWorkID(),
 					Integer.parseInt(nodeID), note,empNo);
 		}
 		catch (Exception ex)
@@ -996,7 +996,7 @@ public class GenerWorkFlow extends Entity
 	@Override
 	protected void afterDelete() throws Exception
 	{
-		switch (bp.difference.SystemConfig.getAppCenterDBType())
+		switch (SystemConfig.getAppCenterDBType())
 		{
 			case MSSQL:
 			case Oracle:
@@ -1037,7 +1037,7 @@ public class GenerWorkFlow extends Entity
 		}
 
 		//加入组织no.
-		if (bp.wf.Glo.getCCBPMRunModel() != CCBPMRunModel.Single)
+		if (Glo.getCCBPMRunModel() != CCBPMRunModel.Single)
 		{
 			this.setOrgNo(bp.web.WebUser.getOrgNo());
 		}

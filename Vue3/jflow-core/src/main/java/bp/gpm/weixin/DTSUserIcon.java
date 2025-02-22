@@ -49,7 +49,7 @@ public class DTSUserIcon extends Method
 	*/
 	@Override
 	public Object Do() throws Exception {
-		bp.gpm.weixin.WeiXinEntity weixin = new bp.gpm.weixin.WeiXinEntity();
+		WeiXinEntity weixin = new WeiXinEntity();
 		String savePath = bp.difference.SystemConfig.getPathOfDataUser() + "UserIcon";
 
 		//检查目录.

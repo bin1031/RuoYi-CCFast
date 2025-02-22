@@ -37,9 +37,9 @@ public class iFrames extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<iFrame> ToJavaList()
+	public final List<iFrame> ToJavaList()
 	{
-		return (java.util.List<iFrame>)(Object)this;
+		return (List<iFrame>)(Object)this;
 	}
 	/** 
 	 转化成list

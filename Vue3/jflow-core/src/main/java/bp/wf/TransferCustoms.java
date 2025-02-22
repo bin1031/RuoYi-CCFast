@@ -51,9 +51,9 @@ public class TransferCustoms extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<TransferCustom> ToJavaList()
+	public final List<TransferCustom> ToJavaList()
 	{
-		return (java.util.List<TransferCustom>)(Object)this;
+		return (List<TransferCustom>)(Object)this;
 	}
 	/** 
 	 转化成list

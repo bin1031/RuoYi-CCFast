@@ -55,9 +55,9 @@ public class FrmDBRemarks extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<FrmDBRemark> ToJavaList()
+	public final List<FrmDBRemark> ToJavaList()
 	{
-		return (java.util.List<FrmDBRemark>)(Object)this;
+		return (List<FrmDBRemark>)(Object)this;
 	}
 
 		///#endregion 为了适应自动翻译成java的需要,把实体转换成IList, c#代码调用会出错误。

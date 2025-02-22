@@ -37,9 +37,9 @@ public class SyncDatas extends EntitiesMyPK
 
 	 @return List
 	*/
-	public final java.util.List<SyncData> ToJavaList()
+	public final List<SyncData> ToJavaList()
 	{
-		return (java.util.List<SyncData>)(Object)this;
+		return (List<SyncData>)(Object)this;
 	}
 	/**
 	 转化成list

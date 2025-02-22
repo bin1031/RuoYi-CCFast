@@ -77,7 +77,7 @@ public class WF_Admin_FoolFormDesigner_Batch extends bp.difference.handler.Direc
 	}
 	public final String KeyOfEn_Save() throws Exception {
 		String newName = this.getKeyOfEn();
-		bp.sys.frmui.MapAttrString en = new MapAttrString(this.getMyPK());
+		MapAttrString en = new MapAttrString(this.getMyPK());
 		return en.DoRenameField(newName);
 	}
 }

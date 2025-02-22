@@ -47,9 +47,9 @@ public class NodeToolbars extends EntitiesOID
 	 
 	 @return List
 	*/
-	public final java.util.List<NodeToolbar> ToJavaList()
+	public final List<NodeToolbar> ToJavaList()
 	{
-		return (java.util.List<NodeToolbar>)(Object)this;
+		return (List<NodeToolbar>)(Object)this;
 	}
 
 	/** 

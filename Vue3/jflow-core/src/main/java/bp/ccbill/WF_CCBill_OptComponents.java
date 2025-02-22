@@ -128,16 +128,16 @@ public class WF_CCBill_OptComponents extends bp.difference.handler.DirectoryPage
 
         if (DataType.IsNullOrEmpty(keyWord) == false && keyWord.length() >= 1) {
             qo.addLeftBracket();
-            if (Objects.equals(bp.difference.SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(bp.difference.SystemConfig.getAppCenterDBVarStr(), "?")) {
-                qo.AddWhere("Title", " LIKE ", bp.difference.SystemConfig.getAppCenterDBType() == DBType.MySQL ? (" CONCAT('%'," + bp.difference.SystemConfig.getAppCenterDBVarStr() + "SKey,'%')") : (" '%'+" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "SKey+'%'"));
+            if (Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?")) {
+                qo.AddWhere("Title", " LIKE ", SystemConfig.getAppCenterDBType() == DBType.MySQL ? (" CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + "SKey,'%')") : (" '%'+" + SystemConfig.getAppCenterDBVarStr() + "SKey+'%'"));
             } else {
-                qo.AddWhere("Title", " LIKE ", " '%'||" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "SKey||'%'");
+                qo.AddWhere("Title", " LIKE ", " '%'||" + SystemConfig.getAppCenterDBVarStr() + "SKey||'%'");
             }
             qo.addOr();
-            if (Objects.equals(bp.difference.SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(bp.difference.SystemConfig.getAppCenterDBVarStr(), "?")) {
-                qo.AddWhere("BillNo", " LIKE ", bp.difference.SystemConfig.getAppCenterDBType() == DBType.MySQL ? ("CONCAT('%'," + bp.difference.SystemConfig.getAppCenterDBVarStr() + "SKey,'%')") : ("'%'+" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "SKey+'%'"));
+            if (Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?")) {
+                qo.AddWhere("BillNo", " LIKE ", SystemConfig.getAppCenterDBType() == DBType.MySQL ? ("CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + "SKey,'%')") : ("'%'+" + SystemConfig.getAppCenterDBVarStr() + "SKey+'%'"));
             } else {
-                qo.AddWhere("BillNo", " LIKE ", "'%'||" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "SKey||'%'");
+                qo.AddWhere("BillNo", " LIKE ", "'%'||" + SystemConfig.getAppCenterDBVarStr() + "SKey||'%'");
             }
 
             qo.getMyParas().Add("SKey", keyWord, false);
@@ -232,7 +232,7 @@ public class WF_CCBill_OptComponents extends bp.difference.handler.DirectoryPage
 
             String msg = "字段：[" + dtl.getAttrKey() + "],已经修改为:" + dtl.getMyVal();
 
-            bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(),"", String.valueOf(this.getWorkID()), FrmActionType.DataVerReback, msg);
+            Dev2Interface.WriteTrack(this.getFrmID(),"", String.valueOf(this.getWorkID()), FrmActionType.DataVerReback, msg);
             return msg;
         } catch (RuntimeException ex) {
             return "err@" + ex.getMessage();
@@ -242,7 +242,7 @@ public class WF_CCBill_OptComponents extends bp.difference.handler.DirectoryPage
     public String Track_Init() throws Exception {
         String workid = this.GetRequestVal("WorkID");
 
-        bp.ccbill.Tracks ens = new bp.ccbill.Tracks();
+        Tracks ens = new Tracks();
         QueryObject qo = new QueryObject(ens);
         qo.AddWhere("WorkID", workid);
         qo.addAnd();
@@ -284,14 +284,14 @@ public class WF_CCBill_OptComponents extends bp.difference.handler.DirectoryPage
 
         // BP.CCBill.Dev2Interface.MyEntityTree_Delete
 
-        bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(),"", String.valueOf(this.getWorkID()), FrmActionType.DataVerReback, "数据回滚");
+        Dev2Interface.WriteTrack(this.getFrmID(),"", String.valueOf(this.getWorkID()), FrmActionType.DataVerReback, "数据回滚");
         return "已经成功还原...";
     }
 
     public final String DataVer_NewVer() throws Exception {
         GEEntity en = new GEEntity(this.getFrmID(), this.getWorkID());
         EnVer.NewVer(en);
-        bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(),"", String.valueOf(this.getWorkID()), FrmActionType.DataVerReback, "创建数据版本.");
+        Dev2Interface.WriteTrack(this.getFrmID(),"", String.valueOf(this.getWorkID()), FrmActionType.DataVerReback, "创建数据版本.");
         return "创建成功.";
 
         ////创建实体.
@@ -391,7 +391,7 @@ public class WF_CCBill_OptComponents extends bp.difference.handler.DirectoryPage
         String workIDStr = this.GetRequestVal("WorkID");
         String menuNo = this.GetRequestVal("MenuNo");
 
-        String url = bp.difference.SystemConfig.getHostURLVue3() + "/#/CCMobile/ScanGuide?DoType=MyDict&WorkID=" + workIDStr + "&FrmID=" + this.getFrmID() + "&MethodNo=" + this.GetRequestVal("MethodNo") + "&MenuNo=" + menuNo;
+        String url = SystemConfig.getHostURLVue3() + "/#/CCMobile/ScanGuide?DoType=MyDict&WorkID=" + workIDStr + "&FrmID=" + this.getFrmID() + "&MethodNo=" + this.GetRequestVal("MethodNo") + "&MenuNo=" + menuNo;
 
         bp.tools.QrCodeUtil.createQrCode(url,SystemConfig.getPathOfTemp(),workIDStr+".png","png");
 
@@ -429,7 +429,7 @@ public class WF_CCBill_OptComponents extends bp.difference.handler.DirectoryPage
 
         //上传附件
         MultipartFile file = mrequest.getFile("file");
-        String filepath = bp.difference.SystemConfig.getPathOfDataUser() + "UploadFile" + File.separator + "FrmBBS"+ File.separator + DataType.getCurrentYearMonth();
+        String filepath = SystemConfig.getPathOfDataUser() + "UploadFile" + File.separator + "FrmBBS"+ File.separator + DataType.getCurrentYearMonth();
         if ((new File(filepath)).isDirectory() == false) {
             (new File(filepath)).mkdirs();
         }
@@ -441,7 +441,7 @@ public class WF_CCBill_OptComponents extends bp.difference.handler.DirectoryPage
         catch (RuntimeException ex)
         {
         }
-        bp.ccbill.FrmBBS bbs = new bp.ccbill.FrmBBS(this.getNo());
+        FrmBBS bbs = new FrmBBS(this.getNo());
         String fileName = file.getOriginalFilename().substring(0, file.getOriginalFilename().lastIndexOf("."));
         bbs.SetValByKey("MyFileName", fileName);
         bbs.SetValByKey("MyFilePath", filepath);

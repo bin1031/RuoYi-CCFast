@@ -41,9 +41,9 @@ public class DeptEmps extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<DeptEmp> ToJavaList()
+	public final List<DeptEmp> ToJavaList()
 	{
-		return (java.util.List<DeptEmp>)(Object)this;
+		return (List<DeptEmp>)(Object)this;
 	}
 	/** 
 	 转化成list

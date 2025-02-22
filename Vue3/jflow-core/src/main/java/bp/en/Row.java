@@ -28,19 +28,19 @@ public class Row extends Hashtable<String, Object>
 		{
 			switch (attr.getMyDataType())
 			{
-				case bp.da.DataType.AppInt:
+				case DataType.AppInt:
 					if(attr.getDefaultVal() ==null)
 						this.put(attr.getKey(),"");
 					else
 						this.put(attr.getKey(), Integer.parseInt(attr.getDefaultVal().toString()));
 					break;
-				case bp.da.DataType.AppFloat:
-				case bp.da.DataType.AppMoney:
+				case DataType.AppFloat:
+				case DataType.AppMoney:
 					if(attr.getDefaultVal() ==null)
 						this.put(attr.getKey(),"");
 					else
 						this.put(attr.getKey(), Float.parseFloat(attr.getDefaultVal().toString()));
-				case bp.da.DataType.AppDouble:
+				case DataType.AppDouble:
 					if(attr.getDefaultVal() ==null)
 						this.put(attr.getKey(),"");
 					else

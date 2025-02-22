@@ -328,27 +328,30 @@ public abstract class EnObj implements Serializable {
                         case 0:
                             break;
                         case 1:
-                            dataFormat = "yyyy-MM-dd HH:mm";
+                            dataFormat = "yyyy-MM-dd HH";
                             break;
                         case 2:
-                            dataFormat = "yyyy-MM-dd HH:mm:ss";
+                            dataFormat = "yyyy-MM-dd HH:mm";
                             break;
                         case 3:
-                            dataFormat = "yyyy-MM";
+                            dataFormat = "yyyy-MM-dd HH:mm:ss";
                             break;
                         case 4:
-                            dataFormat = "HH:mm";
+                            dataFormat = "yyyy-MM";
                             break;
                         case 5:
-                            dataFormat = "HH:mm:ss";
+                            dataFormat = "HH:mm";
                             break;
                         case 6:
-                            dataFormat = "MM-dd";
+                            dataFormat = "HH:mm:ss";
                             break;
                         case 7:
-                            dataFormat = "yyyy";
+                            dataFormat = "MM-dd";
                             break;
                         case 8:
+                            dataFormat = "yyyy";
+                            break;
+                        case 9:
                             dataFormat = "MM";
                             break;
                         default:
@@ -878,7 +881,7 @@ public abstract class EnObj implements Serializable {
             } else {
                 return s;
             }
-        } catch (java.lang.Exception e) {
+        } catch (Exception e) {
             return isNullAs;
         }
     }
@@ -1092,7 +1095,7 @@ public abstract class EnObj implements Serializable {
             } else {
                 return true;
             }
-        } catch (java.lang.Exception e) {
+        } catch (Exception e) {
             return defval;
         }
     }
@@ -1132,7 +1135,7 @@ public abstract class EnObj implements Serializable {
         try {
             String str = this.getRow().GetValByKey(key).toString();
             return DataType.IsNullOrEmpty(str) ? 0 : Float.parseFloat(str);
-        } catch (java.lang.Exception e) {
+        } catch (Exception e) {
             if (this.GetValStringByKey(key).equals("")) {
                 Attr attr = this.getEnMap().GetAttrByKey(key);
                 return Float.parseFloat(attr.getDefaultVal().toString());
@@ -1144,7 +1147,7 @@ public abstract class EnObj implements Serializable {
     public final BigDecimal GetValMoneyByKey(String key) throws Exception {
         try {
             return this.GetValDecimalByKey(key, 4);
-        } catch (java.lang.Exception e) {
+        } catch (Exception e) {
             if (this.GetValStringByKey(key).equals("")) {
                 Attr attr = this.getEnMap().GetAttrByKey(key);
                 if (DataType.IsNullOrEmpty(attr.getDefaultVal()))

@@ -63,7 +63,7 @@ public class SFDBSrcs extends EntitiesNoName
 	*/
 	public final int RetrieveWCSrc() throws Exception {
 		QueryObject qo = new QueryObject(this);
-		qo.AddWhere(SFDBSrcAttr.DBSrcType, "= ", bp.sys.DBSrcType.WebServices);
+		qo.AddWhere(SFDBSrcAttr.DBSrcType, "= ", DBSrcType.WebServices);
 		int i = qo.DoQuery();
 		if (i == 0)
 		{
@@ -78,9 +78,9 @@ public class SFDBSrcs extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<SFDBSrc> ToJavaList()
+	public final List<SFDBSrc> ToJavaList()
 	{
-		return (java.util.List<SFDBSrc>)(Object)this;
+		return (List<SFDBSrc>)(Object)this;
 	}
 	/** 
 	 转化成list

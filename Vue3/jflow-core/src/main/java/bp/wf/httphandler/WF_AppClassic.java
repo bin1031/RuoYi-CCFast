@@ -354,7 +354,7 @@ public class WF_AppClassic extends bp.difference.handler.DirectoryPageBase
 
 		Hashtable ht = new Hashtable();
 		// 待办.
-		ht.put("Todlist", bp.wf.Dev2Interface.getTodolistEmpWorks()); //流程数
+		ht.put("Todlist", Dev2Interface.getTodolistEmpWorks()); //流程数
 
 		//发起.
 		ht.put("Start", DBAccess.RunSQLReturnValInt("SELECT COUNT(WorkID) FROM WF_GenerWorkFlow WHERE WFState > 1  AND Starter='" + WebUser.getNo() + "'")); //实例数.
