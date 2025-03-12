@@ -390,7 +390,7 @@ public class MySystem extends EntityNoName
 
 			///#region 导出集合 .
 		//获得方法分组
-		bp.ccbill.template.Collections ensCollts = new Collections();
+		Collections ensCollts = new Collections();
 		ensCollts.Retrieve(CollectionAttr.FrmID, frmID, null);
 
 		//保存方法.

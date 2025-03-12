@@ -6,7 +6,7 @@ import bp.en.Map;
 /** 
  报表
 */
-public class MyDeptEmp extends bp.en.EntityNoName
+public class MyDeptEmp extends EntityNoName
 {
 
 	public String RptName = null;
@@ -15,7 +15,7 @@ public class MyDeptEmp extends bp.en.EntityNoName
 	}
 
 	@Override
-	public bp.en.Map getEnMap() {
+	public Map getEnMap() {
 		if (this.get_enMap() != null)
 		{
 			return this.get_enMap();

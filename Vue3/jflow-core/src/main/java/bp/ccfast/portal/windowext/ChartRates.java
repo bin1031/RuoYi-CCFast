@@ -37,9 +37,9 @@ public class ChartRates extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<ChartRate> ToJavaList()
+	public final List<ChartRate> ToJavaList()
 	{
-		return (java.util.List<ChartRate>)(Object)this;
+		return (List<ChartRate>)(Object)this;
 	}
 	/** 
 	 转化成list

@@ -3,6 +3,7 @@ package bp.wf.httphandler;
 import bp.da.*;
 import bp.difference.handler.CommonFileUtils;
 import bp.sys.*;
+import bp.tools.Json;
 import bp.tools.StringUtils;
 import bp.web.*;
 import bp.port.*;
@@ -36,7 +37,7 @@ public class WF_TSDev2Interface extends bp.difference.handler.DirectoryPageBase
 	{
 	}
 	public final String Flow_Start() throws Exception {
-		bp.wf.httphandler.WF_MyFlow hand = new WF_MyFlow();
+		WF_MyFlow hand = new WF_MyFlow();
 		return hand.MyFlow_Init();
 	}
 	/// <summary>
@@ -44,7 +45,7 @@ public class WF_TSDev2Interface extends bp.difference.handler.DirectoryPageBase
 	/// </summary>
 	/// <returns></returns>
 	public final String Flow_SetFlowParas() throws Exception {
-		bp.wf.Dev2Interface.Flow_SetFlowParas( this.getWorkID(), this.getParas());
+		Dev2Interface.Flow_SetFlowParas( this.getWorkID(), this.getParas());
 		return "设置成功.";
 	}
 	/** 
@@ -90,19 +91,24 @@ public class WF_TSDev2Interface extends bp.difference.handler.DirectoryPageBase
 		String toEmps = this.GetRequestVal("ToEmps");
 		return Dev2Interface.Node_SendWork(this.getFlowNo(), this.getWorkID(), this.getToNodeID(), toEmps).ToMsgOfText();
 	}
-	/// <summary>
-	/// 保存工作
-	/// </summary>
-	/// <returns></returns>
+
+	/**
+	 * 保存工作
+	 * @return Paras参数格式：@key=value@key=value；Dtls参数格式：JSON；Aths参数格式：JSON
+	 * @throws Exception
+	 */
 	public String Node_SaveWork() throws Exception {
 		String paras = this.GetRequestVal("Paras"); //主表.
 		AtPara atPara = new AtPara(paras);
 
 		String dtls = this.GetRequestVal("Dtls"); //从表.
-		DataSet dsDtls = new DataSet();
-
+		DataSet dsDtls = null;
+		if (DataType.IsNullOrEmpty(dtls) == false)
+			dsDtls = Json.ToDataSet(dtls);
 		String aths = this.GetRequestVal("Aths"); //附件.
-		DataSet dsAths = new DataSet();
+		DataSet dsAths = null;
+		if (DataType.IsNullOrEmpty(aths) == false)
+			dsAths = Json.ToDataSet(aths);
 
 		return Dev2Interface.Node_SaveWork(this.getWorkID(), atPara.getHisHT(), dsDtls, dsAths);
 	}

@@ -32,7 +32,7 @@ public class OverrideFile
 	 */
 	public static String Data_WebApi_Login(SFDBSrc dbSrc) throws Exception {
 		//1. 先从cokes取.
-		String token = bp.web.WebUser.GetSessionByKey(dbSrc.getNo(), null);
+		String token = WebUser.GetSessionByKey(dbSrc.getNo(), null);
 
 		//2. 如果没有token就生成token.
 		if (DataType.IsNullOrEmpty(token) == false)
@@ -53,7 +53,7 @@ public class OverrideFile
 			}
 
 			token = WebUser.getToken();
-			bp.web.WebUser.SetSessionByKey(dbSrc.getNo(), token);
+			WebUser.SetSessionByKey(dbSrc.getNo(), token);
 			return token;
 		}
 		///#endregion 本机数据源获取token.
@@ -94,7 +94,7 @@ public class OverrideFile
 				{
 					throw new RuntimeException("err@密码或者用户名错误，数据:" + data);
 				}
-				bp.web.WebUser.SetSessionByKey(dbSrc.getNo(), jsonFS.get("accessToken").toString());
+				WebUser.SetSessionByKey(dbSrc.getNo(), jsonFS.get("accessToken").toString());
 				return jsonFS.get("accessToken").toString();
 			}
 			throw new RuntimeException("err@获取token错误:" + data + " url:" + url + ", bodyData=" + bodyData + "  header=" + header);
@@ -102,6 +102,83 @@ public class OverrideFile
 		///#endregion 方策：获取token.
 
 		throw new RuntimeException("err@没有判断的数据源[" + dbSrc.getNo() + "]获取token的方法.");
+	}
+	/**
+	 处理别名参数
+
+	 @param ht
+	 @param paramAlia
+	 @return
+	 @exception Exception
+	 */
+	public static Hashtable DealHT_ParamAlia(Hashtable ht, String paramAlia)
+	{
+		try
+		{
+			if (ht == null)
+			{
+				ht = new Hashtable();
+			}
+			// ht 里面如果有别名，就把它修正为参数.
+			if (DataType.IsNullOrEmpty(paramAlia) == true)
+			{
+				return ht;
+			}
+			String err = "";
+			paramAlia = paramAlia.replace(";", "@");
+
+			if (paramAlia.contains("=") == false)
+			{
+				throw new RuntimeException("参数别名不符合规则:" + paramAlia);
+			}
+
+			if (paramAlia.contains("@") == false)
+			{
+				paramAlia = "@" + paramAlia;
+			}
+
+			AtPara paraAlia = new AtPara(paramAlia);
+			for (String key : paraAlia.getHisHT().keySet())
+			{
+				String aliaKeys = "," + paraAlia.getHisHT().get(key).toString() + ",";
+
+				//检查传递过来的参数里是否有这样的字段,如果有就复制这个值，按照实体参数名增加进去.
+				Hashtable tempHt = new Hashtable(); //直接插入容易出错.
+
+				for (Object paraKey : ht.keySet())
+				{
+					if (aliaKeys.contains("," + paraKey + ",") == false)
+					{
+						continue;
+					}
+
+					if (ht.containsKey(key) == true)
+					{
+						continue; //如果包含了参数的值.
+					}
+
+					if (tempHt.containsKey(key) == false)
+					{
+						tempHt.put(key, ht.get(paraKey)); //复制值，并插入里面去.
+					}
+				}
+
+				//增加补充到ht里面.
+				for (Object tempKey : tempHt.keySet())
+				{
+					if (ht.containsKey(tempKey) == true)
+					{
+						continue; //如果包含了参数的值.
+					}
+					ht.put(tempKey, tempHt.get(tempKey)); //复制值，并插入里面去.
+				}
+			}
+			return ht;
+		}
+		catch (RuntimeException ex)
+		{
+			throw new RuntimeException("err@处理参数别名期间出现错误:" + ex.getMessage());
+		}
 	}
 
 	/// <summary>
@@ -134,6 +211,8 @@ public class OverrideFile
 	/// <param name="apiUrl">执行部分</param>
 	/// <returns>返回的数据</returns>
 	public static ResultObj Data_WebApi(Hashtable ht, String requestMethod, String dbSrcNo, String apiUrl, String paramAlia, String bodyData, String headerData) throws Exception {
+
+		ht = DealHT_ParamAlia(ht, paramAlia);
 		//先设置为空.
 		WebUser.SetSessionByKey("commsToken", "");
 
@@ -147,21 +226,21 @@ public class OverrideFile
 		if(!StringUtils.isEmpty(bodyData)){
 			bodyData = bodyData.replace("~~", "\"");
 			bodyData = bodyData.replace("~", "\'");
-			bodyData = DealContext(bodyData, ht, paramAlia);
+			bodyData = DealContext(bodyData, ht);
 		}else
 			bodyData = "";
 
 		if(!StringUtils.isEmpty(headerData)) {
 			headerData = headerData.replace("~~", "\"");
 			headerData = headerData.replace("~", "\'");
-			headerData = DealContext(headerData, ht, paramAlia);
+			headerData = DealContext(headerData, ht);
 		}else
 			headerData = "";
 		//处理url.
-		apiUrl = DealUrl(apiUrl, ht, paramAlia);
+		apiUrl = DealUrl(apiUrl, ht);
 		///#endregion 处理变量. -替换已经有的参数
 		///#region 处理变量 - 处理数据源固定参数.
-		if (headerData.contains("@") || bodyData.contains("@"))
+		if (headerData.contains("@") || bodyData.contains("@")|| apiUrl.contains("@"))
 		{
 			//获得参数.
 			SFApiParas paras = new SFApiParas();
@@ -231,16 +310,49 @@ public class OverrideFile
 					continue;
 				}
 			}
-			bodyData = DealContext(bodyData, ht, paramAlia);
-			headerData = DealContext(headerData, ht, paramAlia);
+			bodyData = DealContext(bodyData, ht);
+			headerData = DealContext(headerData, ht);
+			apiUrl = DealContext(apiUrl, ht);
+		}
+		if (apiUrl.contains("@") == true || bodyData.contains("@") || headerData.contains("@") == true)
+		{
+			ResultObj obj = new ResultObj();
+			obj.code = 500;
+			obj.message = "配置或者参数错误";
+			obj.data = "如下参数里的变量没有替换: apiURL=["+apiUrl+ "],bodyData=["+ bodyData + "],headerData=["+ headerData + "]";
+			return obj;
 		}
 		///#endregion 处理变量 - 处理数据源固定参数.
-		//调用通用的处理模式.
-		String data = Data_WebApi_Gener(ht, requestMethod, dbSrcNo, apiUrl, paramAlia, bodyData, headerData);
-		if (DataType.IsNullOrEmpty(data) == true)
+		//调用通用的处理模式.,获取原始数据.
+		String data = null;
+		try
 		{
-			throw new RuntimeException("err@数据错误:requestMethod:[" + requestMethod + "]apiUrl:[" + apiUrl + "],bodyData=[" + bodyData + "],headerData=[" + headerData + "]");
+			data = Data_WebApi_Gener(requestMethod, dbSrcNo, apiUrl, bodyData, headerData);
+			if (data.contains("err@") == true)
+			{
+				ResultObj obj = new ResultObj();
+				obj.message = "获取数据失败";
+				obj.code = 500;
+				if (data.contains("404")==true)
+				{
+					obj.code = 404;
+					obj.message = "链接错误";
+				}
+				obj.data = "错误内容:[" + data + "]URL:[" + apiUrl + "], 参数bodyData:" + bodyData + " 参数headerData:" + headerData;
+				return obj;
+			}
+			if (DataType.IsNullOrEmpty(data) == true)
+				throw new Exception("原始数据为空");
 		}
+		catch (Exception ex)
+		{
+			ResultObj obj = new ResultObj();
+			obj.code = 500;
+			obj.message = "获取数据失败";
+			obj.data = "错误内容:[" + ex.getMessage() + "]原始数据:[" + data + "]URL:["+ apiUrl+ "], 参数bodyData:" + bodyData+ " 参数headerData:" + headerData;
+			return obj;
+		}
+
 		//如果不需要格式转换，按照ccbpm的标准开发的.
 		if (mysrc.getWebApiResultModel()== 0)
 		{
@@ -258,7 +370,7 @@ public class OverrideFile
 			{
 				ResultObj obj = new ResultObj();
 				obj.code = 500;
-				obj.message = "数据转换失败,使用标准格式转换出现错误.";
+				obj.message = "返回数据格式错误.";
 				obj.data = "错误内容:" + ex.getMessage() + " 原始数据:" + data;
 				return obj;
 			}
@@ -282,16 +394,13 @@ public class OverrideFile
 
 		throw new RuntimeException("err@没有判断的格式转换模式：" + mysrc.getWebApiResultModel());
 	}
-	private static String DealContext(String bodyData, Hashtable ht, String paramAlia)
-	{
-		if (DataType.IsNullOrEmpty(bodyData))
-		{
+	private static String DealContext(String bodyData, Hashtable ht) {
+		if (DataType.IsNullOrEmpty(bodyData)) {
 			bodyData = "";
 		}
 		bodyData = bodyData.replace("~~", "\"");
 		bodyData = bodyData.replace("~", "\"");
-		if (DataType.IsNullOrEmpty(bodyData) == false)
-		{
+		if (DataType.IsNullOrEmpty(bodyData) == false) {
 			bodyData = bodyData.replace("@WebUser.No", WebUser.getNo());
 			bodyData = bodyData.replace("@WebUser.Name", WebUser.getName());
 			bodyData = bodyData.replace("@WebUser.DeptNo", WebUser.getDeptNo());
@@ -299,34 +408,14 @@ public class OverrideFile
 			bodyData = bodyData.replace("@WebUser.OrgNo", WebUser.getOrgNo());
 			bodyData = bodyData.replace("@WebUser.Token", WebUser.getToken());
 
-			for (Object key : ht.keySet())
-			{
+			for (Object key : ht.keySet()) {
 				bodyData = bodyData.replace("@" + key, ht.get(key).toString());
-			}
-			//没有替换的@值，并且配置了别名
-			if (bodyData.contains("@") == true && DataType.IsNullOrEmpty(paramAlia) == false)
-			{
-				AtPara atpara = new AtPara(paramAlia);
-				for (String key : atpara.getHisHT().keySet())
-				{
-					String alias = atpara.GetValStrByKey(key);
-					String[] strs = alias.split("[,]", -1);
-					for (String str : strs)
-					{
-						if (DataType.IsNullOrEmpty(str) == true)
-						{
-							continue;
-						}
-						bodyData = bodyData.replace("@" + key, ht.get(str).toString());
-					}
-				}
 			}
 		}
 		return bodyData;
 	}
 
-
-	private static String DealUrl(String apiUrl, Hashtable ht, String paramAlia)
+	private static String DealUrl(String apiUrl, Hashtable ht)
 	{
 		apiUrl = apiUrl.replace("@WebUser.No", WebUser.getNo());
 		apiUrl = apiUrl.replace("@WebUser.Name", WebUser.getName());
@@ -350,52 +439,24 @@ public class OverrideFile
 			}
 		}
 
-		//没有替换的@值，并且配置了别名
-		if (apiUrl.contains("@") == true && DataType.IsNullOrEmpty(paramAlia) == false)
-		{
-			AtPara atpara = new AtPara(paramAlia);
-			for (String key : atpara.getHisHT().keySet())
-			{
-				String alias = atpara.GetValStrByKey(key);
-				String[] strs = alias.split("[,]", -1);
-				for (String str : strs)
-				{
-					if (DataType.IsNullOrEmpty(str) == true)
-					{
-						continue;
-					}
-					apiUrl = apiUrl.replace("@" + key, ht.get(str).toString());
-				}
-			}
-		}
 		apiUrl = apiUrl.replace("//", "/");
 		apiUrl = apiUrl.replace("//", "/");
 		apiUrl = apiUrl.replace(":/", "://");
 		return apiUrl;
 	}
-	private static String Data_WebApi_Gener(java.util.Hashtable ht, String requestMethod, String sfDBSrcNo, String apiUrl, String paramAlia, String bodyData)
+	private static String Data_WebApi_Gener( String requestMethod, String sfDBSrcNo, String apiUrl, String bodyData)
 	{
-		return Data_WebApi_Gener(ht, requestMethod, sfDBSrcNo, apiUrl, paramAlia, bodyData, "");
+		return Data_WebApi_Gener( requestMethod, sfDBSrcNo, apiUrl, bodyData, "");
 	}
 
-	private static String Data_WebApi_Gener(java.util.Hashtable ht, String requestMethod, String sfDBSrcNo, String apiUrl, String paramAlia)
-	{
-		return Data_WebApi_Gener(ht, requestMethod, sfDBSrcNo, apiUrl, paramAlia, "", "");
-	}
-
-	private static String Data_WebApi_Gener(java.util.Hashtable ht, String requestMethod, String sfDBSrcNo, String apiUrl)
-	{
-		return Data_WebApi_Gener(ht, requestMethod, sfDBSrcNo, apiUrl, "", "", "");
-	}
-
-	private static String Data_WebApi_Gener(Hashtable ht, String requestMethod, String sfDBSrcNo, String apiUrl, String paramAlia, String bodyData, String headerData)
+	private static String Data_WebApi_Gener(String requestMethod, String sfDBSrcNo, String apiUrl, String bodyData, String headerData)
 	{
 		try
 		{
 			///#region  GET 解析路径变量 /{xxx}/{yyy} ? xxx=xxx
 			if (requestMethod.toUpperCase().equals("GET") == true)
 			{
-				return bp.tools.PubGlo.HttpPostConnect(apiUrl, "", requestMethod);
+				return bp.tools.PubGlo.HttpGet(apiUrl);
 			}
 			///#endregion GET 解析路径变量 /{xxx}/{yyy} ? xxx=xxx
 

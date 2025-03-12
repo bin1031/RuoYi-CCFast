@@ -66,7 +66,7 @@ public enum SelectorModel
 	*/
 	ByMyDeptEmps(15);
 
-	public static final int SIZE = java.lang.Integer.SIZE;
+	public static final int SIZE = Integer.SIZE;
 
 	private int intValue;
 	private static java.util.HashMap<Integer, SelectorModel> mappings;

@@ -37,7 +37,7 @@ public class GENoName extends EntityNoName
 		this.Desc = tableDesc;
 	}
 	@Override
-	public bp.en.Map getEnMap()
+	public Map getEnMap()
 	{
 		if (this.get_enMap() != null)
 		{

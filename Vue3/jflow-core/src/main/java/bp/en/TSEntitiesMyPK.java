@@ -56,9 +56,9 @@ public class TSEntitiesMyPK extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<TSEntityMyPK> ToJavaList()
+	public final List<TSEntityMyPK> ToJavaList()
 	{
-		return (java.util.List<TSEntityMyPK>)(Object)this;
+		return (List<TSEntityMyPK>)(Object)this;
 	}
 	/** 
 	 转化成list

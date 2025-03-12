@@ -32,9 +32,9 @@ public class NodeSheets extends Entities
 	 
 	 @return List
 	*/
-	public final java.util.List<NodeSheet> ToJavaList()
+	public final List<NodeSheet> ToJavaList()
 	{
-		return (java.util.List<NodeSheet>)(Object)this;
+		return (List<NodeSheet>)(Object)this;
 	}
 	/** 
 	 转化成list

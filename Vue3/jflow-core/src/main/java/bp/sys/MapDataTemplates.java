@@ -34,9 +34,9 @@ public class MapDataTemplates extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<MapDataTemplate> ToJavaList()
+	public final List<MapDataTemplate> ToJavaList()
 	{
-		return (java.util.List<MapDataTemplate>)(Object)this;
+		return (List<MapDataTemplate>)(Object)this;
 	}
 	/** 
 	 转化成list

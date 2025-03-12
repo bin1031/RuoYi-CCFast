@@ -46,9 +46,9 @@ public class MapFrameExts extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<MapFrameExt> ToJavaList()
+	public final List<MapFrameExt> ToJavaList()
 	{
-		return (java.util.List<MapFrameExt>)(Object)this;
+		return (List<MapFrameExt>)(Object)this;
 	}
 	/** 
 	 转化成list

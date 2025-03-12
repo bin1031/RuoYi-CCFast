@@ -37,9 +37,9 @@ public class Dtls extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<Dtl> ToJavaList()
+	public final List<Dtl> ToJavaList()
 	{
-		return (java.util.List<Dtl>)(Object)this;
+		return (List<Dtl>)(Object)this;
 	}
 	/** 
 	 转化成list

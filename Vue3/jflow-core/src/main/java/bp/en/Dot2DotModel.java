@@ -19,7 +19,7 @@ public enum Dot2DotModel
 	*/
 	TreeDeptEmp;
 
-	public static final int SIZE = java.lang.Integer.SIZE;
+	public static final int SIZE = Integer.SIZE;
 
 	public int getValue()
 	{

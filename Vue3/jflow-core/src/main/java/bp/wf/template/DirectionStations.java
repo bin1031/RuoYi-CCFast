@@ -30,9 +30,9 @@ public class DirectionStations extends EntitiesMM
 	 
 	 @return List
 	*/
-	public final java.util.List<DirectionStation> ToJavaList()
+	public final List<DirectionStation> ToJavaList()
 	{
-		return (java.util.List<DirectionStation>)(Object)this;
+		return (List<DirectionStation>)(Object)this;
 	}
 	/** 
 	 转化成list

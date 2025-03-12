@@ -29,8 +29,8 @@ public class DBRoles extends EntitiesMyPK {
      *
      * @return List
      */
-    public final java.util.List<DBRole> ToJavaList() {
-        return (java.util.List<DBRole>) (Object) this;
+    public final List<DBRole> ToJavaList() {
+        return (List<DBRole>) (Object) this;
     }
 
     /**

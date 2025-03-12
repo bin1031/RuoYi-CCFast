@@ -29,9 +29,9 @@ public class EnVers extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<EnVer> ToJavaList()
+	public final List<EnVer> ToJavaList()
 	{
-		return (java.util.List<EnVer>)(Object)this;
+		return (List<EnVer>)(Object)this;
 	}
 	/** 
 	 转化成list

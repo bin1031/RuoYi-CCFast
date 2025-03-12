@@ -239,7 +239,7 @@ public class WorkUnSend
 				// 调用撤消发送前事件。
 				ExecEvent.DoNode(EventListNode.UndoneBefore, nd, wn.getHisWork(), null);
 
-				bp.wf.Dev2Interface.Node_FHL_KillSubFlow(this.WorkID); //杀掉子线程.
+				Dev2Interface.Node_FHL_KillSubFlow(this.WorkID); //杀掉子线程.
 
 				// 调用撤消发送前事件。
 				ExecEvent.DoNode(EventListNode.UndoneAfter, nd, wn.getHisWork(), null);
@@ -373,7 +373,7 @@ public class WorkUnSend
 				for (GenerWorkFlow item : gwfs.ToJavaList())
 				{
 					/*删除每个子线程.*/
-					bp.wf.Dev2Interface.Flow_DoDeleteFlowByReal(item.getWorkID(), true);
+					Dev2Interface.Flow_DoDeleteFlowByReal(item.getWorkID(), true);
 				}
 			}
 		}
@@ -504,7 +504,7 @@ public class WorkUnSend
 					// 调用撤消发送前事件。
 					ExecEvent.DoNode(EventListNode.UndoneBefore, nd, nd.getHisWork(), null);
 
-					bp.wf.Dev2Interface.Node_FHL_KillSubFlow(Long.parseLong(dr.getValue("WorkID").toString())); //杀掉子线程.
+					Dev2Interface.Node_FHL_KillSubFlow(Long.parseLong(dr.getValue("WorkID").toString())); //杀掉子线程.
 
 					// 调用撤消发送前事件。
 					Work work = nd.getHisWork();
@@ -573,7 +573,7 @@ public class WorkUnSend
 			int i = gwfSubFlow.Retrieve(GenerWorkFlowAttr.PWorkID, this.WorkID);
 			if (i == 1)
 			{
-				bp.wf.Dev2Interface.Flow_DoDeleteFlowByReal(gwfSubFlow.getWorkID(), true);
+				Dev2Interface.Flow_DoDeleteFlowByReal(gwfSubFlow.getWorkID(), true);
 			}
 
 			//执行回复当前节点待办..
@@ -959,7 +959,7 @@ public class WorkUnSend
 				for (GenerWorkFlow item : gwfs.ToJavaList())
 				{
 					/*删除每个子线程.*/
-					bp.wf.Dev2Interface.Flow_DoDeleteFlowByReal(item.getWorkID(), true);
+					Dev2Interface.Flow_DoDeleteFlowByReal(item.getWorkID(), true);
 				}
 			}
 		}
@@ -1044,7 +1044,7 @@ public class WorkUnSend
 				gwfs.Retrieve(GenerWorkFlowAttr.FID, this.WorkID, null);
 				for (GenerWorkFlow en : gwfs.ToJavaList())
 				{
-					bp.wf.Dev2Interface.Flow_DeleteSubThread(en.getWorkID(), "合流节点撤销发送前，删除子线程.");
+					Dev2Interface.Flow_DeleteSubThread(en.getWorkID(), "合流节点撤销发送前，删除子线程.");
 				}
 				continue;
 			}
@@ -1126,7 +1126,7 @@ public class WorkUnSend
 				gwfs.Retrieve(GenerWorkFlowAttr.FID, this.WorkID, null);
 				for (GenerWorkFlow en : gwfs.ToJavaList())
 				{
-					bp.wf.Dev2Interface.Flow_DeleteSubThread(en.getWorkID(), "合流节点撤销发送前，删除子线程.");
+					Dev2Interface.Flow_DeleteSubThread(en.getWorkID(), "合流节点撤销发送前，删除子线程.");
 				}
 				continue;
 			}
@@ -1207,7 +1207,7 @@ public class WorkUnSend
 				gwfs.Retrieve(GenerWorkFlowAttr.FID, this.WorkID, null);
 				for (GenerWorkFlow en : gwfs.ToJavaList())
 				{
-					bp.wf.Dev2Interface.Flow_DeleteSubThread(en.getWorkID(), "合流节点撤销发送前，删除子线程.");
+					Dev2Interface.Flow_DeleteSubThread(en.getWorkID(), "合流节点撤销发送前，删除子线程.");
 				}
 				continue;
 			}

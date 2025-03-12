@@ -37,9 +37,9 @@ public class ChartZZTs extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<ChartZZT> ToJavaList()
+	public final List<ChartZZT> ToJavaList()
 	{
-		return (java.util.List<ChartZZT>)(Object)this;
+		return (List<ChartZZT>)(Object)this;
 	}
 	/** 
 	 转化成list

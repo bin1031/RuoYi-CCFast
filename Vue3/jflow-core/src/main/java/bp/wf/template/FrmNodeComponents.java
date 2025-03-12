@@ -42,9 +42,9 @@ public class FrmNodeComponents extends Entities
 	 
 	 @return List
 	*/
-	public final java.util.List<FrmNodeComponent> ToJavaList()
+	public final List<FrmNodeComponent> ToJavaList()
 	{
-		return (java.util.List<FrmNodeComponent>)(Object)this;
+		return (List<FrmNodeComponent>)(Object)this;
 	}
 	/** 
 	 转化成list

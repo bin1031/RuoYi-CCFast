@@ -30,9 +30,9 @@ public class DocTemplates extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<DocTemplate> ToJavaList()
+	public final List<DocTemplate> ToJavaList()
 	{
-		return (java.util.List<DocTemplate>)(Object)this;
+		return (List<DocTemplate>)(Object)this;
 	}
 	/** 
 	 转化成list

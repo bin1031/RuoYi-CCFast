@@ -34,10 +34,20 @@ public class SFSearch extends EntityNoName
 	{
 		return this.GetValStringByKey("FK_SFDBSrc");
 	}
+	public final void setFKSFDBSrc(String value)
+	{
+		this.SetValByKey("FK_SFDBSrc", value);
+	}
+
 	public final String getSelectStatement()
 	{
 		return this.GetValStringByKey("SelectStatement");
 	}
+	public final void setSelectStatement(String value)
+	{
+		this.SetValByKey("SelectStatement", value);
+	}
+
 	public final String getPostDoc()
 	{
 		return this.GetValStringByKey("PostDoc");
@@ -69,7 +79,7 @@ public class SFSearch extends EntityNoName
 		if (src.getDBSrcType().equals("WebApi") == true)
 		{
 			//执行POST
-			ResultObj postData = bp.en.OverrideFile.Data_WebApi(ht,this.getRequestMethod(), this.getFKSFDBSrc(), this.getSelectStatement(), this.getPostDoc(), this.getParamAlia());
+			ResultObj postData = OverrideFile.Data_WebApi(ht,this.getRequestMethod(), this.getFKSFDBSrc(), this.getSelectStatement(), this.getPostDoc(), this.getParamAlia());
 			String jsonNode = this.GetValStringByKey("JsonNode"); //json的节点.
 			ObjectMapper objectMapper = new ObjectMapper();
 
@@ -286,9 +296,13 @@ public class SFSearch extends EntityNoName
 		map.AddTBStringPK(SFTableAttr.No, null, "表英文名称", true, false, 1, 200, 20);
 		map.AddTBString(SFTableAttr.Name, null, "表中文名称", true, false, 0, 200, 20);
 
-		map.AddDDLEntities(SFTableAttr.FK_SFDBSrc, "local", "数据源", new bp.sys.SFDBSrcs(), true);
-		map.AddDDLStringEnum(SFTableAttr.DictSrcType, "SQL", "数据源类型", "@SQL=SQL@WebApi=WebApi", false);
-		map.AddDDLSysEnum("ResultNum", 0, "返回行数", true, true, "ResultNum", "@0=多行@1=单行");
+		map.AddTBString(SFTableAttr.FK_SFDBSrc, "local", "数据源", true, false, 0, 200, 20);
+
+		map.AddTBString(SFTableAttr.DBSrcType, null, "数据表类型", true, false, 0, 200, 20);
+
+		//  map.AddDDLStringEnum(SFTableAttr.DictSrcType, "SQL", "数据源类型", "@SQL=SQL@WebApi=WebApi", false);
+		//  map.AddDDLSysEnum("ResultNum", 0, "返回行数", true, true, "ResultNum", "@0=单行(单记录)@1=多行(集合)");
+		map.AddTBInt("ResultNum", 0, "返回行数", true, false); //@0=单行(单记录)@1=多行(集合)
 		map.AddTBString("ConnString", null, "ConnString", true, false, 0, 200, 110, true);
 
 		map.AddDDLStringEnum("RequestMethod", "Get", "请求模式", "@Get=Get@POST=POST", true);
@@ -308,7 +322,7 @@ public class SFSearch extends EntityNoName
 		//是否有参数
 		//map.AddTBInt("IsPara", 0, "IsPara", false, false);
 		//查找.
-		map.AddSearchAttr(SFTableAttr.FK_SFDBSrc);
+		//map.AddSearchAttr(SFTableAttr.FK_SFDBSrc);
 
 		this.set_enMap(map);
 		return this.get_enMap();
@@ -338,7 +352,7 @@ public class SFSearch extends EntityNoName
 		AtPara at = new AtPara(testParas);
 
 		String sql = this.getSelectStatement();
-		sql = bp.sys.Glo.DealExp(sql, at.getHisHT());
+		sql = Glo.DealExp(sql, at.getHisHT());
 
 		DataTable dt = src.RunSQLReturnTable(sql);
 		return bp.tools.Json.ToJson(dt);

@@ -94,7 +94,7 @@ public abstract class Entities extends ArrayList<Entity> implements Serializable
             attr = this.getNewEntity().getEnMap().GetAttrByKey("Grade");
             attr = this.getNewEntity().getEnMap().GetAttrByKey("IsDtl");
             return true;
-        } catch (java.lang.Exception e) {
+        } catch (Exception e) {
             return false;
         }
     }
@@ -148,7 +148,7 @@ public abstract class Entities extends ArrayList<Entity> implements Serializable
                     if (attr.getMyFieldType() == FieldType.RefText) {
                         try {
                             en.getRow().SetValByKey(attr.getKey(), dr.getValue(attr.getKey()));
-                        } catch (java.lang.Exception e) {
+                        } catch (Exception e) {
                         }
                     } else {
                         en.getRow().SetValByKey(attr.getKey(), dr.getValue(attr.getKey()));
@@ -624,7 +624,7 @@ public abstract class Entities extends ArrayList<Entity> implements Serializable
         /* 把查询个数加入内存 */
         Entity en = this.getNewEntity();
         CacheEntity.PubEns(en.toString(), this, en.getPK());
-        bp.da.Log.DefaultLogWriteLineInfo("成功[" + en.toString() + "-" + num + "]放入缓存。");
+        Log.DefaultLogWriteLineInfo("成功[" + en.toString() + "-" + num + "]放入缓存。");
         return num;
     }
 
@@ -1344,7 +1344,7 @@ public abstract class Entities extends ArrayList<Entity> implements Serializable
                 for (DataRow dr : dt.Rows) {
                     try {
                         dr.setValue("tmp" + attr.getKey(), Date.parse(dr.getValue(attr.getKey()).toString()));
-                    } catch (java.lang.Exception e) {
+                    } catch (Exception e) {
                         if (attr.getDefaultVal().toString().equals("")) {
                             dr.setValue("tmp" + attr.getKey(), new Date());
                         } else {
@@ -1733,7 +1733,7 @@ public abstract class Entities extends ArrayList<Entity> implements Serializable
      */
     public final int RetrieveFromCacheInSQL(String CacheKey, String inSQL) throws Exception {
         this.clear();
-        bp.en.Entities tempVar = Cache.GetEnsDataExt(CacheKey);
+        Entities tempVar = Cache.GetEnsDataExt(CacheKey);
         Entities ens = tempVar instanceof Entities ? (Entities) tempVar : null;
         if (ens == null) {
             QueryObject qo = new QueryObject(this);

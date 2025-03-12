@@ -507,6 +507,15 @@
 			<scope>system</scope>
 			<systemPath>${project.basedir}/src/main/WEB-INF/lib/DmJdbcDriver18.jar</systemPath>
 		</dependency>
+
+		<dependency>
+			<groupId>aspose</groupId>
+			<artifactId>aspose-cells</artifactId>
+			<version>8.5.2</version>
+			<scope>system</scope>
+			<systemPath>${project.basedir}/src/main/WEB-INF/lib/aspose-cells-8.5.2.jar</systemPath>
+		</dependency>
+
 		<!--		zip解压-->
 		<dependency>
 			<groupId>org.apache.commons</groupId>

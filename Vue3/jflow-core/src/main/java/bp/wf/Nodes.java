@@ -51,21 +51,21 @@ public class Nodes extends EntitiesOID
 	 
 	 @return List
 	*/
-	public final java.util.List<Node> ToJavaList()
+	public final List<Node> ToJavaList()
 	{
-		return (java.util.List<Node>)(Object)this;
+		return (List<Node>)(Object)this;
 	}
 	/** 
 	 转化成list 为了翻译成java的需要
 	 
 	 @return List
 	*/
-	public final ArrayList<bp.wf.Node> Tolist()
+	public final ArrayList<Node> Tolist()
 	{
-		ArrayList<bp.wf.Node> list = new ArrayList<bp.wf.Node>();
+		ArrayList<Node> list = new ArrayList<Node>();
 		for (int i = 0; i < this.size(); i++)
 		{
-			list.add((bp.wf.Node)this.get(i));
+			list.add((Node)this.get(i));
 		}
 		return list;
 	}

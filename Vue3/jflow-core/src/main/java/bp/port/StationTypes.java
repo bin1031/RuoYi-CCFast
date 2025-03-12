@@ -102,9 +102,9 @@ public class StationTypes extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<StationType> ToJavaList()
+	public final List<StationType> ToJavaList()
 	{
-		return (java.util.List<StationType>)(Object)this;
+		return (List<StationType>)(Object)this;
 	}
 	/** 
 	 转化成list

@@ -57,9 +57,9 @@ public class CCLists extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<CCList> ToJavaList()
+	public final List<CCList> ToJavaList()
 	{
-		return (java.util.List<CCList>)(Object)this;
+		return (List<CCList>)(Object)this;
 	}
 	/** 
 	 转化成list

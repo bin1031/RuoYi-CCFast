@@ -51,7 +51,7 @@ public class Flow extends EntityNoName
 		String sql = "";
 		if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
 		{
-			map.AddDDLEntities("FK_FlowSort", null, "类别", new bp.wf.template.FlowSorts(), true);
+			map.AddDDLEntities("FK_FlowSort", null, "类别", new FlowSorts(), true);
 		}
 		else
 		{

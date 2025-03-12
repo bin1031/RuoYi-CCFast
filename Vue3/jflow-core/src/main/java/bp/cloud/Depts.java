@@ -39,9 +39,9 @@ public class Depts extends EntitiesTree
 	 转化成 java list,C#不能调用.
 	 @return List
 	*/
-	public final java.util.List<Dept> ToJavaList()
+	public final List<Dept> ToJavaList()
 	{
-		return (java.util.List<Dept>)(Object)this;
+		return (List<Dept>)(Object)this;
 	}
 	/** 
 	 转化成list

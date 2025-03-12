@@ -197,7 +197,7 @@ public class TemplateGlo
 
 		for (DataRow dr : mydtGF.Rows)
 		{
-			bp.sys.GroupField gf = new bp.sys.GroupField();
+			GroupField gf = new GroupField();
 			for (DataColumn dc : mydtGF.Columns)
 			{
 				String val = dr.getValue(dc.ColumnName)==null ? null:dr.getValue(dc.ColumnName).toString();
@@ -682,7 +682,7 @@ public class TemplateGlo
 						{
 							cd.Insert();
 						}
-						catch (java.lang.Exception e)
+						catch (Exception e)
 						{
 							cd.Update();
 						}
@@ -768,7 +768,7 @@ public class TemplateGlo
 						try
 						{
 							//如果部门不属于本组织的，就要删除.
-							if (bp.wf.Glo.getCCBPMRunModel() != CCBPMRunModel.Single)
+							if (Glo.getCCBPMRunModel() != CCBPMRunModel.Single)
 							{
 								bp.wf.port.admin2group.Dept dept = new bp.wf.port.admin2group.Dept(dp.getDeptNo());
 								if (dept.getOrgNo().equals(WebUser.getOrgNo()) == false)
@@ -786,7 +786,7 @@ public class TemplateGlo
 				case "WF_TemplateNode":
 					for (DataRow dr : dt.Rows)
 					{
-						bp.wf.template.TemplateNode nd = new bp.wf.template.TemplateNode();
+						TemplateNode nd = new TemplateNode();
 						nd.SetValByKey(NodeAttr.NodeID,Integer.parseInt(flowID + dr.getValue(NodeAttr.NodeID).toString().substring(iOldFlowLength)));
 						nd.RetrieveFromDBSources();
 						//获取表单类别
@@ -836,7 +836,7 @@ public class TemplateGlo
 				case "WF_NodeWorkCheck":
 					for (DataRow dr : dt.Rows)
 					{
-						bp.wf.template.NodeWorkCheck nd = new bp.wf.template.NodeWorkCheck();
+						NodeWorkCheck nd = new NodeWorkCheck();
 						nd.SetValByKey(NodeAttr.NodeID,Integer.parseInt(flowID + dr.getValue(NodeAttr.NodeID).toString().substring(iOldFlowLength)));
 						int i=nd.RetrieveFromDBSources();
 						String formType = dr.getValue(NodeAttr.FormType).toString();
@@ -880,8 +880,8 @@ public class TemplateGlo
 				case "WF_Node": //导入节点信息.
 					for (DataRow dr : dt.Rows)
 					{
-						bp.wf.template.NodeExt nd = new bp.wf.template.NodeExt();
-						bp.wf.template.NodeWorkCheck fwc = new NodeWorkCheck();
+						NodeExt nd = new NodeExt();
+						NodeWorkCheck fwc = new NodeWorkCheck();
 						for (DataColumn dc : dt.Columns)
 						{
 							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
@@ -1031,7 +1031,7 @@ public class TemplateGlo
 				case "WF_NodeExt":
 					for (DataRow dr : dt.Rows)
 					{
-						bp.wf.template.NodeExt nd = new bp.wf.template.NodeExt();
+						NodeExt nd = new NodeExt();
 						nd.setNodeID(Integer.parseInt(flowID + dr.getValue(NodeAttr.NodeID).toString().substring(iOldFlowLength)));
 						nd.RetrieveFromDBSources();
 						for (DataColumn dc : dt.Columns)
@@ -1062,6 +1062,19 @@ public class TemplateGlo
 							nd.SetValByKey(dc.ColumnName, val);
 						}
 						nd.setFlowNo(fl.getNo());
+						//接收人规则，部门范围指定节点的
+						int deptModel = nd.GetParaInt("ARDeptModel");
+						String deptPara = nd.GetParaString("ARDeptPara");
+						if(DataType.IsNullOrEmpty(deptPara)==false){
+							if(deptModel == 10 || deptModel==11 || deptModel==12){
+								deptPara = flowID + deptPara.substring(iOldFlowLength);
+								nd.SetPara("ARDeptPara",deptPara);
+							}
+							if(deptModel == 20 || deptModel==21 || deptModel==22){
+								deptPara = deptPara.replace("ND"+oldFlowID+"Rpt","ND"+flowID+"Rpt");
+								nd.SetPara("ARDeptPara",deptPara);
+							}
+						}
 						nd.DirectUpdate();
 					}
 					break;
@@ -1128,7 +1141,7 @@ public class TemplateGlo
 				case "Sys_Enums":
 					for (DataRow dr : dt.Rows)
 					{
-						SysEnum se = new bp.sys.SysEnum();
+						SysEnum se = new SysEnum();
 						for (DataColumn dc : dt.Columns)
 						{
 							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
@@ -1209,7 +1222,7 @@ public class TemplateGlo
 				case "Sys_MapData": //RptEmps.xml。
 					for (DataRow dr : dt.Rows)
 					{
-						MapData md = new bp.sys.MapData();
+						MapData md = new MapData();
 						String htmlCode = "";
 						for (DataColumn dc : dt.Columns)
 						{
@@ -1267,7 +1280,7 @@ public class TemplateGlo
 				case "Sys_MapDtl": //RptEmps.xml。
 					for (DataRow dr : dt.Rows)
 					{
-						MapDtl md = new bp.sys.MapDtl();
+						MapDtl md = new MapDtl();
 						for (DataColumn dc : dt.Columns)
 						{
 							String val = dr.getValue(dc.ColumnName)==null ? null: dr.getValue(dc.ColumnName).toString();
@@ -1286,7 +1299,7 @@ public class TemplateGlo
 				case "Sys_MapExt":
 					for (DataRow dr : dt.Rows)
 					{
-						MapExt md = new bp.sys.MapExt();
+						MapExt md = new MapExt();
 						String text = "";
 						for (DataColumn dc : dt.Columns)
 						{
@@ -1525,9 +1538,18 @@ public class TemplateGlo
 							}
 							ccRole.SetValByKey(dc.ColumnName, val);
 						}
+						//抄送人规则如果为按接受人规则计算
 						ccRole.SetValByKey(CCRoleAttr.FlowNo,fl.getNo());
-						ccRole.setMyPK(DBAccess.GenerGUID());
-						ccRole.Insert();
+						if(dr.getValue("CCRoleExcType").equals("5")){
+							ccRole.setMyPK(String.valueOf(ccRole.getNodeID()));
+							if(ccRole.getIsExits())
+								ccRole.Update();
+							else
+								ccRole.Insert();
+						}else{
+							ccRole.setMyPK(DBAccess.GenerGUID());
+							ccRole.Insert();
+						}
 					}
 					break;
 				case "Sys_GroupField":
@@ -1586,7 +1608,7 @@ public class TemplateGlo
 			///#endregion
 
 		//处理OrgNo 的导入问题.
-		if (bp.wf.Glo.getCCBPMRunModel() != CCBPMRunModel.Single)
+		if (Glo.getCCBPMRunModel() != CCBPMRunModel.Single)
 		{
 			fl.RetrieveFromDBSources();
 			fl.setOrgNo(WebUser.getOrgNo());
@@ -1844,7 +1866,7 @@ public class TemplateGlo
 		nd.CreateMap();
 
 		//通用的人员选择器.
-		bp.wf.template.Selector select = new Selector(nd.getNodeID());
+		Selector select = new Selector(nd.getNodeID());
 		select.setSelectorModel(SelectorModel.GenerUserSelecter);
 		select.Update();
 
@@ -1867,7 +1889,7 @@ public class TemplateGlo
 	}
 	private static void CreatePushMsg(Node nd) throws Exception {
 		// 创建发送短消息,为默认的消息.
-		bp.wf.template.PushMsg pm = new bp.wf.template.PushMsg();
+		PushMsg pm = new PushMsg();
 		pm.Delete(PushMsgAttr.NodeID, nd.getNodeID()); //删除已经存在的.
 
 		//设置节点发送成功消息提醒.
@@ -1963,7 +1985,7 @@ public class TemplateGlo
 
 		// #region 1. 创建空白的模板做准备..
 		String sortNo = "001"; //放入的流程目录.
-		String flowNo = bp.wf.template.TemplateGlo.NewFlowTemplate(sortNo, flowName, DataStoreModel.ByCCFlow, null, null);
+		String flowNo = TemplateGlo.NewFlowTemplate(sortNo, flowName, DataStoreModel.ByCCFlow, null, null);
 
 		fl.SetValByKey("No", flowNo);
 		fl.RetrieveFromDBSources();
@@ -1975,7 +1997,7 @@ public class TemplateGlo
 		Node nd = new Node();
 		nd.SetValByKey("NodeID", Integer.parseInt(flowNo + "02"));
 		nd.Delete(); //删除节点.
-		bp.wf.template.Directions dir = new Directions();
+		Directions dir = new Directions();
 		dir.Delete(DirectionAttr.FK_Flow, flowNo);
 		ConcurrentHashMap<String, Integer> relations = new ConcurrentHashMap<>(); // 保存节点id 对应 关系
 		ConcurrentHashMap<Integer, String> nodeUserTaskID = new ConcurrentHashMap<>(); // 保存节点id与userTaskID 对应 关系
@@ -2158,7 +2180,7 @@ public class TemplateGlo
 	 @param flowMark 标记
 	 @return 创建的流程编号
 	*/
-	public static String NewFlowTemplate(String flowSort, String flowName, bp.wf.template.DataStoreModel dsm, String ptable, String flowMark) throws Exception {
+	public static String NewFlowTemplate(String flowSort, String flowName, DataStoreModel dsm, String ptable, String flowMark) throws Exception {
 		//定义一个变量.
 		Flow flow = new Flow();
 		try
@@ -2200,7 +2222,7 @@ public class TemplateGlo
 			//if (flow.getIsExits( true)
 			//    throw new Exception("err@系统出现自动生成的流程编号重复.");
 
-			if (bp.wf.Glo.getCCBPMRunModel() != CCBPMRunModel.Single)
+			if (Glo.getCCBPMRunModel() != CCBPMRunModel.Single)
 			{
 				flow.setOrgNo(WebUser.getOrgNo()); //隶属组织
 			}
@@ -2247,7 +2269,7 @@ public class TemplateGlo
 			nd.setFormType(NodeFormType.FoolForm); //设置为经典表单.
 
 			//如果是集团模式.
-			if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
+			if (Glo.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
 			{
 				if (DataType.IsNullOrEmpty(WebUser.getOrgNo()) == true)
 				{
@@ -2277,7 +2299,7 @@ public class TemplateGlo
 			CreatePushMsg(nd);
 
 			//通用的人员选择器.
-			bp.wf.template.Selector select = new Selector(nd.getNodeID());
+			Selector select = new Selector(nd.getNodeID());
 			select.setSelectorModel(SelectorModel.GenerUserSelecter);
 			select.Update();
 

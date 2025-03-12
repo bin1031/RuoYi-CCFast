@@ -36,9 +36,9 @@ public class DeptMenus extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<DeptMenu> ToJavaList()
+	public final List<DeptMenu> ToJavaList()
 	{
-		return (java.util.List<DeptMenu>)(Object)this;
+		return (List<DeptMenu>)(Object)this;
 	}
 	/** 
 	 转化成list

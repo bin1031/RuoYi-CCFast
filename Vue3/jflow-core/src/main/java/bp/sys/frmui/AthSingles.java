@@ -34,9 +34,9 @@ public class AthSingles extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<AthSingle> ToJavaList()
+	public final List<AthSingle> ToJavaList()
 	{
-		return (java.util.List<AthSingle>)(Object)this;
+		return (List<AthSingle>)(Object)this;
 	}
 	/** 
 	 转化成list

@@ -38,9 +38,9 @@ public class MapAttrFixeds extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<MapAttrFixed> ToJavaList()
+	public final List<MapAttrFixed> ToJavaList()
 	{
-		return (java.util.List<MapAttrFixed>)(Object)this;
+		return (List<MapAttrFixed>)(Object)this;
 	}
 	/** 
 	 转化成list

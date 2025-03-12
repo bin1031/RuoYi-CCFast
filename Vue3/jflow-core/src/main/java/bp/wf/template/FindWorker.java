@@ -37,7 +37,7 @@ public class FindWorker
 	public WorkNode town = null;
 	public WorkNode currWn = null;
 	public Flow fl = null;
-	private String dbStr = bp.difference.SystemConfig.getAppCenterDBVarStr();
+	private String dbStr = SystemConfig.getAppCenterDBVarStr();
 	public Paras ps = null;
 	private String JumpToEmp = null;
 	private int JumpToNode = 0;
@@ -202,7 +202,7 @@ public class FindWorker
 
 					ps = new Paras();
 					ps.SQL = "SELECT " + empFild + ", * FROM " + dtl.getPTable() + " WHERE RefPK=" + dbStr + "OID ORDER BY OID";
-					if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.MySQL)
+					if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
 					{
 						ps.SQL = "SELECT " + empFild + ", A.* FROM " + dtl.getPTable() + " A WHERE RefPK=" + dbStr + "OID ORDER BY OID";
 					}
@@ -274,7 +274,7 @@ public class FindWorker
 					empNo = dr.getValue(0).toString();
 					//查找人员的直属leader
 					sql = "";
-					if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single || bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
+					if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single || SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
 						sql = "SELECT Leader,FK_Dept FROM Port_Emp WHERE No='" + empNo + "'";
 					else
 						sql = "SELECT Leader,FK_Dept FROM Port_Emp WHERE No='" + getWebUser().OrgNo + "_" + empNo + "'";
@@ -660,7 +660,7 @@ public class FindWorker
 				String ptable = this.currWn.rptGe.getEnMap().getPhysicsTable();
 
 				String emps1 = this.currWn.rptGe.GetValStringByKey(specEmpFields);
-				sql = "SELECT No,Name FROM Port_Emp WHERE No IN (" + bp.da.DataType.DealFromatSQLWhereIn(emps1) + ")";
+				sql = "SELECT No,Name FROM Port_Emp WHERE No IN (" + DataType.DealFromatSQLWhereIn(emps1) + ")";
 				dt = DBAccess.RunSQLReturnTable(sql);
 				if (dt.Rows.size() == 0) {
 					//获得数据.
@@ -1345,7 +1345,7 @@ public class FindWorker
 		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByStationOnly)
 		{
 			ps = new Paras();
-			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+			if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 			{
 				//2020-4-25 按照角色倒序排序 修改原因队列模式时，下级角色处理后发给上级角色， 角色越高数值越小
 				sql = "SELECT A.FK_Emp FROM Port_DeptEmpStation A, WF_NodeStation B WHERE A.FK_Station=B.FK_Station AND A.OrgNo=" + dbStr + "OrgNo AND B.FK_Node=" + dbStr + "FK_Node ORDER BY A.FK_Station desc";
@@ -2127,7 +2127,7 @@ public class FindWorker
 
 				//判断是否是最高部门？
 				Dept dept = new Dept(empLeader.getDeptNo());
-				if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+				if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
 				{
 					if (dept.getParentNo().equals("0") == true)
 						break;
@@ -2245,7 +2245,7 @@ public class FindWorker
 
 				//判断是否是最高部门？
 				Dept dept = new Dept(empLeader.getDeptNo());
-				if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+				if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
 				{
 					if (dept.getParentNo().equals("0") == true)
 						break;
@@ -2386,7 +2386,7 @@ public class FindWorker
 
 				//判断是否是最高部门？
 				Dept dept = new Dept(empLeader.getDeptNo());
-				if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+				if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
 				{
 					if (dept.getParentNo().equals("0") == true)
 						break;
@@ -2449,7 +2449,7 @@ public class FindWorker
 
 				//判断是否是最高部门？
 				Dept dept = new Dept(empLeader.getDeptNo());
-				if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+				if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
 				{
 					if (dept.getParentNo().equals("0") == true)
 						break;
@@ -2580,7 +2580,7 @@ public class FindWorker
 				empNo = currWn.getHisWork().GetValStrByKey(sfVal);
 			else
 				empNo = currWn.rptGe.GetValStrByKey(sfVal);
-			bp.port.Emp emp = new bp.port.Emp();
+			Emp emp = new Emp();
 			emp.setUserID(empNo);
 			if (emp.RetrieveFromDBSources() == 0)
 				throw new Exception("err@根据字段值:" + sfVal + "在Port_Emp中没有找到人员信息");
@@ -2730,7 +2730,7 @@ public class FindWorker
 				empNo = currWn.getHisWork().GetValStrByKey(sfVal);
 			else
 				empNo = currWn.rptGe.GetValStrByKey(sfVal);
-			bp.port.Emp emp = new bp.port.Emp();
+			Emp emp = new Emp();
 			emp.setUserID(empNo);
 			if (emp.RetrieveFromDBSources() == 0)
 			{
@@ -2784,7 +2784,7 @@ public class FindWorker
 		if (DataType.IsNullOrEmpty(myEmpNo) == true)
 		{
 			//如果部门的负责人为空，则查找Port_Emp中的Learder信息
-			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+			if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 				sql = "SELECT Leader FROM Port_Emp WHERE UserID='" + empNo + "' AND OrgNo='" + WebUser.getOrgNo() + "'";
 			else
 				sql = "SELECT Leader FROM Port_Emp WHERE No='" + empNo + "'";
@@ -2811,7 +2811,7 @@ public class FindWorker
 		return DBAccess.RunSQLReturnTable(sql);
 	}
 	private DataTable ByDeptShipLeader_Fields(String empNo, String empDept) throws Exception {
-		bp.port.Dept mydept = new bp.port.Dept(empDept);
+		Dept mydept = new Dept(empDept);
 		Paras ps = new Paras();
 		ps.Add("No", empDept);
 		ps.SQL = "SELECT ShipLeader FROM Port_Dept WHERE No='" + empDept + "'";
@@ -2821,7 +2821,7 @@ public class FindWorker
 		{
 			//如果部门的负责人为空，则查找Port_Emp中的Learder信息
 			ps.clear();
-			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+			if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 				ps.SQL = "SELECT ShipLeader FROM Port_Emp WHERE UserID='" + empNo + "' AND OrgNo='" + WebUser.getOrgNo() + "'";
 			else
 				ps.SQL = "SELECT ShipLeader FROM Port_Emp WHERE No='" + empNo + "'";
@@ -3010,7 +3010,7 @@ public class FindWorker
 
 								//获取角色下的人员
 								String sql = "";
-								if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+								if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
 								{
 									sql = "SELECT FK_Emp FROM Port_DeptEmpStation WHERE FK_Station='" + station + "'";
 								}

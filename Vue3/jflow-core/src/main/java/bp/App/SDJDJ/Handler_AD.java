@@ -81,7 +81,7 @@ public class Handler_AD extends bp.difference.handler.DirectoryPageBase{
         String fileNewName = DataType.getCurrentDateByFormart("yyyyMMddHHmmssff") + ext;
 
         //文件存放路径
-        String filePath = bp.difference.SystemConfig.getPathOfTemp() + fileNewName;
+        String filePath = SystemConfig.getPathOfTemp() + fileNewName;
         file = new File(filePath);
         if (file.exists()) {
             file.delete();
@@ -94,7 +94,7 @@ public class Handler_AD extends bp.difference.handler.DirectoryPageBase{
             return "err@执行失败";
         }
 
-        DataTable dtDept = bp.da.DBLoad.ReadExcelFileToDataTable(filePath);
+        DataTable dtDept = DBLoad.ReadExcelFileToDataTable(filePath);
 
         String cls = "TS.AD.XS";
         String msg = "";
@@ -168,9 +168,9 @@ public class Handler_AD extends bp.difference.handler.DirectoryPageBase{
             return "err@文件类型必须是.zip格式";
         }
         //文件存放路径
-        String zipFlod =bp.difference.SystemConfig.getPathOfTemp()+"sdjdy"+File.separator+DataType.getCurrentDateByFormart("yyyyMMDDHHddss")+File.separator;
+        String zipFlod = SystemConfig.getPathOfTemp()+"sdjdy"+File.separator+DataType.getCurrentDateByFormart("yyyyMMDDHHddss")+File.separator;
         //zip解压后文件夹
-        String zipFlodExt =bp.difference.SystemConfig.getPathOfTemp()+"sdjdy"+File.separator+DataType.getCurrentDateByFormart("yyyyMMDDHHddss")+File.separator+"zip"+File.separator;
+        String zipFlodExt = SystemConfig.getPathOfTemp()+"sdjdy"+File.separator+DataType.getCurrentDateByFormart("yyyyMMDDHHddss")+File.separator+"zip"+File.separator;
         File folder = new File(zipFlodExt);
         // 如果文件夹不存在，则创建文件夹
         if (!folder.exists()) {
@@ -219,7 +219,7 @@ public class Handler_AD extends bp.difference.handler.DirectoryPageBase{
         DataTable wglist=DBAccess.RunSQLReturnTable("select No,Name,YiJu from ad_weigui");
 
         //文件存放路径.
-        DataTable dtDept = bp.da.DBLoad.ReadExcelFileToDataTable(file.getAbsolutePath(),0);
+        DataTable dtDept = DBLoad.ReadExcelFileToDataTable(file.getAbsolutePath(),0);
         List<Map<String,String>>drlist=new ArrayList();
         for (DataRow dr : dtDept.Rows) {
             String idx = dr.get("序号").toString();
@@ -347,15 +347,15 @@ public class Handler_AD extends bp.difference.handler.DirectoryPageBase{
                     File[] files2 = f.listFiles();
                     for(File f2:files2){
                         if(!f2.isDirectory()){
-                            bp.wf.Dev2Interface.CCForm_AddAth(501, "005", workid, "ND501_ShiPinTuPian", "ND501", f2.getAbsolutePath(), f2.getName());
+                            Dev2Interface.CCForm_AddAth(501, "005", workid, "ND501_ShiPinTuPian", "ND501", f2.getAbsolutePath(), f2.getName());
                         }
                     }
                 }
             }
             //设置待办.
-            bp.wf.Dev2Interface.Node_SetDraft2Todolist(workid);
+            Dev2Interface.Node_SetDraft2Todolist(workid);
             //执行发送.
-            bp.wf.Dev2Interface.Node_SendWork("005", workid);
+            Dev2Interface.Node_SendWork("005", workid);
         }
         } catch (Exception e) {
             e.printStackTrace();
@@ -397,7 +397,7 @@ public class Handler_AD extends bp.difference.handler.DirectoryPageBase{
             }
 
         } catch (Exception e) {
-            bp.da.Log.DefaultLogWriteLine(LogType.Info, "[unzip] 解压zip文件出错"+ e.getMessage());
+            Log.DefaultLogWriteLine(LogType.Info, "[unzip] 解压zip文件出错"+ e.getMessage());
         }
     }
     private static ZipArchiveInputStream getZipFile(File zipFile) throws Exception {

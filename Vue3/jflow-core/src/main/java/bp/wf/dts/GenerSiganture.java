@@ -60,7 +60,7 @@ public class GenerSiganture extends Method
 	{
 		try
 		{
-			bp.port.Emps emps = new Emps();
+			Emps emps = new Emps();
 			emps.RetrieveAllFromDBSource();
 			String path = SystemConfig.getPathOfDataUser() + "/Siganture/T.jpg";
 			String fontName = "宋体";

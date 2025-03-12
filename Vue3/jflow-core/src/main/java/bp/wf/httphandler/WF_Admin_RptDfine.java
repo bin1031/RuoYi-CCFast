@@ -149,7 +149,7 @@ public class WF_Admin_RptDfine extends bp.difference.handler.DirectoryPageBase
 		}
 
 		//字段组合.
-		fields += bp.wf.rpt.RptDfine.PublicFiels;
+		fields += RptDfine.PublicFiels;
 
 		//构造一个空的集合，如果有数据，就把旧数据删除掉.
 		MapAttrs mrattrsOfRpt = new MapAttrs();

@@ -401,14 +401,14 @@ public class Node extends Entity
 		Work wk = null;
 		if (this.getFormType() != NodeFormType.FoolTruck || this.WorkID == 0 || this.getItIsStartNode() == true)
 		{
-			wk = new bp.wf.GEWork(this.getNodeID(), this.getNodeFrmID());
+			wk = new GEWork(this.getNodeID(), this.getNodeFrmID());
 			wk.setHisNode(this);
 			wk.setNodeID(this.getNodeID());
 			return wk;
 		}
 
 		//如果是累加表单.
-		wk = new bp.wf.GEWork(this.getNodeID(), this.getNodeFrmID());
+		wk = new GEWork(this.getNodeID(), this.getNodeFrmID());
 
 		Map ma = wk.getEnMap();
 
@@ -479,7 +479,7 @@ public class Node extends Entity
 	 他的工作s
 	*/
 	public final Works getHisWorks() throws Exception {
-		bp.en.Entities tempVar = this.getHisWork().GetNewEntities();
+		Entities tempVar = this.getHisWork().GetNewEntities();
 		Works obj = tempVar instanceof Works ? (Works)tempVar : null;
 		obj.clear();
 		return obj;
@@ -846,12 +846,12 @@ public class Node extends Entity
 						String sql = "";
 						sql = "ALTER TABLE WF_Emp ADD StartFlows text ";
 
-						if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.DM ||bp.difference.SystemConfig.getAppCenterDBType() == DBType.Oracle || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+						if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
 						{
 							sql = "ALTER TABLE WF_Emp ADD StartFlows blob";
 						}
 
-						if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || bp.difference.SystemConfig.getAppCenterDBType() == DBType.HGDB || bp.difference.SystemConfig.getAppCenterDBType() == DBType.UX)
+						if (SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.UX)
 						{
 							sql = "ALTER TABLE  WF_Emp ADD StartFlows bytea NULL ";
 						}
@@ -1200,7 +1200,7 @@ public class Node extends Entity
 		this.SetValByKey(NodeAttr.NodeID, value);
 	}
 	public final boolean getItIsEnableTaskPool() throws Exception {
-		if (this.getTodolistModel() == bp.wf.TodolistModel.Sharing)
+		if (this.getTodolistModel() == TodolistModel.Sharing)
 		{
 			return true;
 		}
@@ -1235,7 +1235,7 @@ public class Node extends Entity
 	*/
 	public final String getFormUrl() throws Exception {
 		String str = this.GetValStrByKey(NodeAttr.FormUrl);
-		str = str.replace("@SDKFromServHost", bp.difference.SystemConfig.getAppSettings().get("SDKFromServHost").toString());
+		str = str.replace("@SDKFromServHost", SystemConfig.getAppSettings().get("SDKFromServHost").toString());
 		return str;
 	}
 	public final void setFormUrl(String value){
@@ -2078,7 +2078,7 @@ public class Node extends Entity
 	public final TodolistModel getTodolistModel() throws Exception {
 		if (this.getItIsStartNode() == true)
 		{
-			return bp.wf.TodolistModel.QiangBan;
+			return TodolistModel.QiangBan;
 		}
 
 		return TodolistModel.forValue(this.GetValIntByKey(NodeAttr.TodolistModel));
@@ -2127,12 +2127,12 @@ public class Node extends Entity
 
 		if (DataType.IsNullOrEmpty(str))
 		{
-			if (this.getBlockModel() == bp.wf.BlockModel.CurrNodeAll)
+			if (this.getBlockModel() == BlockModel.CurrNodeAll)
 			{
 				return "还有子流程没有完成您不能提交,需要等到所有的子流程完成后您才能发送.";
 			}
 
-			if (this.getBlockModel() == bp.wf.BlockModel.SpecSubFlow)
+			if (this.getBlockModel() == BlockModel.SpecSubFlow)
 			{
 				return "还有子流程没有完成您不能提交,需要等到所有的子流程完成后您才能发送.";
 			}
@@ -2985,7 +2985,7 @@ public class Node extends Entity
 			attr.Insert();
 		}
 		if(attrs.contains(MapAttrAttr.KeyOfEn, GERptAttr.AtPara, MapAttrAttr.FK_MapData, md.getNo()) == false){
-			attr = new bp.sys.MapAttr();
+			attr = new MapAttr();
 			attr.SetValByKey(MapAttrAttr.FK_MapData, md.getNo());
 			attr.setEditType(EditType.UnDel);
 			attr.setKeyOfEn(GERptAttr.AtPara);
@@ -3206,7 +3206,7 @@ public class Node extends Entity
 		attr.SetValByKey(MapAttrAttr.MaxLen, 50);
 		attr.Insert();
 
-		attr = new bp.sys.MapAttr();
+		attr = new MapAttr();
 		attr.SetValByKey(MapAttrAttr.FK_MapData, md.getNo());
 		attr.setEditType(EditType.UnDel);
 		attr.setKeyOfEn(GERptAttr.AtPara);

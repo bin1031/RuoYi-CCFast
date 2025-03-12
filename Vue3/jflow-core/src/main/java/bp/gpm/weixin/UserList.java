@@ -64,7 +64,7 @@ public class UserList
 	*/
 	public UserList(String deptID) throws Exception {
 		//获取token.
-		String access_token = bp.gpm.weixin.WeiXinEntity.getAccessToken();
+		String access_token = WeiXinEntity.getAccessToken();
 		String url = "https://qyapi.weixin.qq.com/cgi-bin/user/list?access_token=" + access_token + "&department_id=" + deptID + "&status=0";
 
 		//获得信息.

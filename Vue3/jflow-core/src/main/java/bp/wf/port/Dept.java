@@ -149,7 +149,7 @@ public class Dept extends EntityNoName
 		//设置流程目录、表单目录
 
 			///#region 检查流程树.
-		FlowSort fs = new bp.wf.template.FlowSort();
+		FlowSort fs = new FlowSort();
 		fs.setNo(this.getNo());
 		if (fs.RetrieveFromDBSources() == 0)
 		{
@@ -165,7 +165,7 @@ public class Dept extends EntityNoName
 			fs.DirectInsert();
 
 			//创建下一级目录.
-			bp.en.EntityTree tempVar = fs.DoCreateSubNode(null);
+			EntityTree tempVar = fs.DoCreateSubNode(null);
 			FlowSort en = tempVar instanceof FlowSort ? (FlowSort)tempVar : null;
 			en.setName("日常办公类");
 			en.setDomainExt("");
@@ -208,7 +208,7 @@ public class Dept extends EntityNoName
 			ft.DirectInsert();
 
 			//创建两个目录.
-			bp.en.EntityTree tempVar2 = ft.DoCreateSubNode(null);
+			EntityTree tempVar2 = ft.DoCreateSubNode(null);
 			SysFormTree mySubFT = tempVar2 instanceof SysFormTree ? (SysFormTree)tempVar2 : null;
 			mySubFT.setName("日常办公类");
 			mySubFT.DirectUpdate();

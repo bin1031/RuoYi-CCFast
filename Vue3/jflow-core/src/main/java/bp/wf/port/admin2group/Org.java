@@ -332,7 +332,7 @@ public class Org extends EntityNoName {
 
 
         ///#region 检查流程树.
-        FlowSort fs = new bp.wf.template.FlowSort();
+        FlowSort fs = new FlowSort();
         fs.setNo(this.getNo());
         if (fs.RetrieveFromDBSources() == 1) {
             fs.setOrgNo(this.getNo());
@@ -353,7 +353,7 @@ public class Org extends EntityNoName {
             fs.DirectInsert();
 
             //创建下一级目录.
-            bp.en.EntityTree tempVar = fs.DoCreateSubNode(null);
+            EntityTree tempVar = fs.DoCreateSubNode(null);
             FlowSort en = tempVar instanceof FlowSort ? (FlowSort) tempVar : null;
 
             en.setName("发文流程");
@@ -361,20 +361,20 @@ public class Org extends EntityNoName {
             en.setDomainExt("FaWen");
             en.DirectUpdate();
 
-            bp.en.EntityTree tempVar2 = fs.DoCreateSubNode(null);
+            EntityTree tempVar2 = fs.DoCreateSubNode(null);
             en = tempVar2 instanceof FlowSort ? (FlowSort) tempVar2 : null;
             en.setName("收文流程");
             en.setOrgNo(this.getNo());
             en.setDomainExt("ShouWen");
             en.DirectUpdate();
 
-            bp.en.EntityTree tempVar3 = fs.DoCreateSubNode(null);
+            EntityTree tempVar3 = fs.DoCreateSubNode(null);
             en = tempVar3 instanceof FlowSort ? (FlowSort) tempVar3 : null;
             en.setName("业务流程");
             en.setOrgNo(this.getNo());
             en.setDomainExt("Work");
             en.DirectUpdate();
-            bp.en.EntityTree tempVar4 = fs.DoCreateSubNode(null);
+            EntityTree tempVar4 = fs.DoCreateSubNode(null);
             en = tempVar4 instanceof FlowSort ? (FlowSort) tempVar4 : null;
             en.setName("会议流程");
             en.setOrgNo(this.getNo());
@@ -415,14 +415,14 @@ public class Org extends EntityNoName {
             ft.DirectInsert();
 
             //创建两个目录.
-            bp.en.EntityTree tempVar5 = ft.DoCreateSubNode(null);
+            EntityTree tempVar5 = ft.DoCreateSubNode(null);
             SysFormTree mySubFT = tempVar5 instanceof SysFormTree ? (SysFormTree) tempVar5 : null;
             mySubFT.setName("表单目录1");
             mySubFT.setOrgNo(this.getNo());
             mySubFT.DirectUpdate();
 
 
-            bp.en.EntityTree tempVar6 = ft.DoCreateSubNode(null);
+            EntityTree tempVar6 = ft.DoCreateSubNode(null);
             mySubFT = tempVar6 instanceof SysFormTree ? (SysFormTree) tempVar6 : null;
             mySubFT.setName("表单目录2");
             mySubFT.setOrgNo(this.getNo());
@@ -440,13 +440,13 @@ public class Org extends EntityNoName {
             frmSorts.Retrieve("OrgNo", this.getNo(), null);
             if (frmSorts.size() <= 1) {
                 //创建两个目录.
-                bp.en.EntityTree tempVar7 = ft.DoCreateSubNode(null);
+                EntityTree tempVar7 = ft.DoCreateSubNode(null);
                 SysFormTree mySubFT = tempVar7 instanceof SysFormTree ? (SysFormTree) tempVar7 : null;
                 mySubFT.setName("表单目录1");
                 mySubFT.setOrgNo(this.getNo());
                 mySubFT.DirectUpdate();
 
-                bp.en.EntityTree tempVar8 = ft.DoCreateSubNode(null);
+                EntityTree tempVar8 = ft.DoCreateSubNode(null);
                 mySubFT = tempVar8 instanceof SysFormTree ? (SysFormTree) tempVar8 : null;
                 mySubFT.setName("表单目录2");
                 mySubFT.setOrgNo(this.getNo());

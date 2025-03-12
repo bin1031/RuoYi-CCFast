@@ -34,9 +34,9 @@ public class GenerWorkFlowViews extends Entities
 	 
 	 @return List
 	*/
-	public final java.util.List<GenerWorkFlowView> ToJavaList()throws Exception
+	public final List<GenerWorkFlowView> ToJavaList()throws Exception
 	{
-		return (java.util.List<GenerWorkFlowView>)(Object)this;
+		return (List<GenerWorkFlowView>)(Object)this;
 	}
 	/** 
 	 转化成list

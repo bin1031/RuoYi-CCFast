@@ -227,7 +227,7 @@ public abstract class FrmEventBase
 			//系统参数.
 			this.getRow().put("FK_MapData", en.getClassID());
 		}
-		catch (java.lang.Exception e)
+		catch (Exception e)
 		{
 			this.getRow().put("FK_MapData", en.getClassID());
 		}
@@ -241,7 +241,7 @@ public abstract class FrmEventBase
 				{
 					this.getRow().put(s, ap.GetValStrByKey(s));
 				}
-				catch (java.lang.Exception e2)
+				catch (Exception e2)
 				{
 					this.getRow().put(s, ap.GetValStrByKey(s));
 				}
@@ -258,7 +258,7 @@ public abstract class FrmEventBase
 				{
 					this.getRow().put(key, val);
 				}
-				catch (java.lang.Exception e3)
+				catch (Exception e3)
 				{
 					this.getRow().put(key, val);
 				}

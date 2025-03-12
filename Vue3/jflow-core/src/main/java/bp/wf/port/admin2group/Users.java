@@ -37,8 +37,8 @@ public class Users extends EntitiesNoName {
      *
      * @return List
      */
-    public final java.util.List<User> ToJavaList() {
-        return (java.util.List<User>) (Object) this;
+    public final List<User> ToJavaList() {
+        return (List<User>) (Object) this;
     }
 
     /**

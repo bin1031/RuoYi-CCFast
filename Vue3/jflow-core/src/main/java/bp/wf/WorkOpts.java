@@ -34,9 +34,9 @@ public class WorkOpts extends Entities
 	 
 	 @return List
 	*/
-	public final java.util.List<WorkOpt> ToJavaList()
+	public final List<WorkOpt> ToJavaList()
 	{
-		return (java.util.List<WorkOpt>)(Object)this;
+		return (List<WorkOpt>)(Object)this;
 	}
 	/** 
 	 转化成list

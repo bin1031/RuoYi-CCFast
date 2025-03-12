@@ -342,7 +342,7 @@ public class WF_Admin extends bp.difference.handler.DirectoryPageBase
 			}
 
 			//判断是否可以安装,不能安装就抛出异常.
-			Glo.IsCanInstall();
+			Install.IsCanInstall();
 
 			//判断是不是有.
 			if (DBAccess.IsExitsObject("WF_Flow") == true)
@@ -353,7 +353,7 @@ public class WF_Admin extends bp.difference.handler.DirectoryPageBase
 			Hashtable ht = new Hashtable();
 			ht.put("CCBPMRunModel", SystemConfig.getCCBPMRunModel().getValue()); //组织结构类型.
 			ht.put("DBType", SystemConfig.getAppCenterDBType().toString()); //数据库类型.
-			ht.put("Ver", Glo.Ver); //版本号.
+			ht.put("Ver", Upgrader.Ver); //版本号.
 
 			return bp.tools.Json.ToJson(ht);
 		}
@@ -368,7 +368,7 @@ public class WF_Admin extends bp.difference.handler.DirectoryPageBase
 		int demoTye = this.GetRequestValInt("DemoType");
 
 		//运行ccflow的安装.
-		Glo.DoInstallDataBase(lang, demoTye);
+		Install.DoInstallDataBase(lang, demoTye);
 
 		//执行ccflow的升级。
 		//  BP.WF.Glo.UpdataCCFlowVer();

@@ -5,7 +5,9 @@ import bp.da.Log;
 import bp.difference.ContextHolderUtils;
 import bp.sys.Glo;
 import bp.web.WebUser;
+import jdk.nashorn.internal.runtime.regexp.RegExp;
 import org.apache.http.protocol.HttpContext;
+
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -164,9 +166,9 @@ public abstract class DirectoryPageBase {
 		Object[] paras = null;
 		Object tempVar = null;
 		try {
-			java.lang.reflect.Method mp = MethodCache.get(myEn.getClass() + "." +methodName);
+			Method mp = MethodCache.get(myEn.getClass() + "." +methodName);
 			if(mp == null){
-				Class<? extends bp.difference.handler.DirectoryPageBase> tp = myEn.getClass();
+				Class<? extends DirectoryPageBase> tp = myEn.getClass();
 				mp = tp.getMethod(methodName);
 				MethodCache.put(myEn.getClass() + "." +methodName, mp);
 			}
@@ -319,7 +321,7 @@ public abstract class DirectoryPageBase {
 		}
 		try {
 			return Integer.parseInt(str);
-		} catch (java.lang.Exception e) {
+		} catch (Exception e) {
 			return 0;
 		}
 	}
@@ -337,7 +339,7 @@ public abstract class DirectoryPageBase {
 		}
 		try {
 			return Long.parseLong(str);
-		} catch (java.lang.Exception e) {
+		} catch (Exception e) {
 			return 0;
 		}
 	}
@@ -363,7 +365,7 @@ public abstract class DirectoryPageBase {
 		}
 		try {
 			return Float.parseFloat(str);
-		} catch (java.lang.Exception e) {
+		} catch (Exception e) {
 			return 0;
 		}
 	}
@@ -571,7 +573,6 @@ public abstract class DirectoryPageBase {
 			str = this.GetRequestVal("FrmID");
 		}
 		return str;
-
 	}
 
 	/**
@@ -729,6 +730,18 @@ public abstract class DirectoryPageBase {
 		return val;
 
 	}
+	private static final Pattern isNumber = Pattern.compile("^\\d+$");
+	public long generateWorkID(String str) {
+		if (str == null || str.isEmpty()) {
+			throw new IllegalArgumentException("Input string cannot be null or empty");
+		}
+		long workID = 0;
+		for (int i = 0; i < str.length(); i++) {
+			char c = str.charAt(i);
+			workID += (long) c * (i + 1); // ASCII值乘以字符位置
+		}
+		return workID;
+	}
 	public long getWorkID() {
 		if(_workID!=0)
 			return _workID;
@@ -746,6 +759,9 @@ public abstract class DirectoryPageBase {
 		if (str == null || str.equals("") || str.equals("null") || str.equals("undefined"))
 			return 0;
 
+		if(!isNumber.matcher(str).matches()) {
+			return generateWorkID(str);
+		}
 		return Long.parseLong(str);
 	}
 	public void setWorkID(long value){

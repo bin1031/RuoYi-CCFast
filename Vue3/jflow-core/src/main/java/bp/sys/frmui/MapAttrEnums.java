@@ -39,9 +39,9 @@ public class MapAttrEnums extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<MapAttrEnum> ToJavaList()
+	public final List<MapAttrEnum> ToJavaList()
 	{
-		return (java.util.List<MapAttrEnum>)(Object)this;
+		return (List<MapAttrEnum>)(Object)this;
 	}
 	/** 
 	 转化成list

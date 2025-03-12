@@ -35,7 +35,7 @@ public class WFSealDatas extends EntitiesMyPK
 	 */
 	@Override
 	public Entity getNewEntity()  {
-		return new bp.tools.WFSealData();
+		return new WFSealData();
 	}
 
 	

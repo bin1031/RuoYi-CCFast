@@ -363,7 +363,7 @@ public class Attr  implements Serializable {
                 }
                 try {
                     return Integer.parseInt(this._defaultVal.toString());
-                } catch (java.lang.Exception e) {
+                } catch (Exception e) {
                     return null;
                     //throw new Exception("@设置["+this.Key+"]默认值出现错误，["+_defaultVal.ToString()+"]不能向 int 转换。");
                 }
@@ -373,7 +373,7 @@ public class Attr  implements Serializable {
                 }
                 try {
                     return new BigDecimal(this._defaultVal.toString());
-                } catch (java.lang.Exception e2) {
+                } catch (Exception e2) {
                     return null;
                     //	throw new Exception("@设置["+this.Key+"]默认值出现错误，["+_defaultVal.ToString()+"]不能向 AppMoney 转换。");
                 }
@@ -383,7 +383,7 @@ public class Attr  implements Serializable {
                 }
                 try {
                     return Float.parseFloat(this._defaultVal.toString());
-                } catch (java.lang.Exception e3) {
+                } catch (Exception e3) {
                     return null;
                     //	throw new Exception("@设置["+this.Key+"]默认值出现错误，["+_defaultVal.ToString()+"]不能向 float 转换。");
                 }
@@ -398,7 +398,7 @@ public class Attr  implements Serializable {
                     } else {
                         return 0;
                     }
-                } catch (java.lang.Exception e4) {
+                } catch (Exception e4) {
                     //throw new RuntimeException("@设置[" + this.getKey() + "]默认值出现错误，[" + this._defaultVal.toString() + "]不能向 bool 转换，请设置0/1。");
                     return 0;
                 }
@@ -409,7 +409,7 @@ public class Attr  implements Serializable {
                 }
                 try {
                     return Double.parseDouble(this._defaultVal.toString());
-                } catch (java.lang.Exception e5) {
+                } catch (Exception e5) {
                     //throw new RuntimeException("@设置[" + this.getKey() + "]默认值出现错误，[" + _defaultVal.toString() + "]不能向 double 转换。");
                     return null;
                 }

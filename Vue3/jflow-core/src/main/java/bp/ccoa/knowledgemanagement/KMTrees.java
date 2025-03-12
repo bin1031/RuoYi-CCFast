@@ -41,9 +41,9 @@ public class KMTrees extends EntitiesTree
 	 
 	 @return List
 	*/
-	public final java.util.List<KMTree> ToJavaList()
+	public final List<KMTree> ToJavaList()
 	{
-		return (java.util.List<KMTree>)(Object)this;
+		return (List<KMTree>)(Object)this;
 	}
 	/** 
 	 转化成list

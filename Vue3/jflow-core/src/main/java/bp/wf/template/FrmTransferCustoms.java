@@ -48,9 +48,9 @@ public class FrmTransferCustoms extends Entities
 	 
 	 @return List
 	*/
-	public final java.util.List<FrmTransferCustom> ToJavaList()
+	public final List<FrmTransferCustom> ToJavaList()
 	{
-		return (java.util.List<FrmTransferCustom>)(Object)this;
+		return (List<FrmTransferCustom>)(Object)this;
 	}
 
 	/** 

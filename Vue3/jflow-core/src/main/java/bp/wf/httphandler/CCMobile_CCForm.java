@@ -68,7 +68,7 @@ public class CCMobile_CCForm extends bp.difference.handler.DirectoryPageBase
 
 			///#region  查询出来从表数据.
 		GEDtls dtls = new GEDtls(this.getEnsName());
-		bp.en.Entity tempVar = dtls.getNewEntity();
+		Entity tempVar = dtls.getNewEntity();
 		GEDtl dtl = tempVar instanceof GEDtl ? (GEDtl)tempVar : null;
 		dtls.Retrieve("RefPK", this.GetRequestVal("RefPKVal"), null);
 		MapDtl mdtl = new MapDtl(this.getEnsName());

@@ -232,7 +232,7 @@ public abstract class Work extends Entity
 			{
 				this.SetValByKey(attr.getKey(), dr.getValue(attr.getKey()));
 			}
-			catch (java.lang.Exception e)
+			catch (Exception e)
 			{
 			}
 		}

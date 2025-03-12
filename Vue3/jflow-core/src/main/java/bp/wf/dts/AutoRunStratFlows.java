@@ -423,7 +423,7 @@ public class AutoRunStratFlows extends Method
 		{
 			dt = DBAccess.RunSQLReturnTable(sql);
 		}
-		catch (java.lang.Exception e)
+		catch (Exception e)
 		{
 			Task ta = new Task();
 			ta.CheckPhysicsTable();
@@ -476,7 +476,7 @@ public class AutoRunStratFlows extends Method
 						continue;
 					}
 				}
-				catch (java.lang.Exception e)
+				catch (Exception e)
 				{
 					info += "开始节点表单表:" + fTable + "没有设置的默认字段MainPK. " + sql;
 					continue;
@@ -490,7 +490,7 @@ public class AutoRunStratFlows extends Method
 				}
 
 				//创建workid.
-				workID = bp.wf.Dev2Interface.Node_CreateBlankWork(fk_flow);
+				workID = Dev2Interface.Node_CreateBlankWork(fk_flow);
 
 				Node nd = new Node(Integer.parseInt(fk_flow + "01"));
 				Work wk = nd.getHisWork();
@@ -537,7 +537,7 @@ public class AutoRunStratFlows extends Method
 				//删除流程数据
 				if (workID != 0)
 				{
-					bp.wf.Dev2Interface.Flow_DoDeleteFlowByReal(workID);
+					Dev2Interface.Flow_DoDeleteFlowByReal(workID);
 				}
 
 				//如果发送错误。
@@ -547,7 +547,7 @@ public class AutoRunStratFlows extends Method
 				{
 					DBAccess.RunSQL("UPDATE WF_Task SET TaskSta=2,Msg='" + msg + "' WHERE MyPK='" + mypk + "'");
 				}
-				catch (java.lang.Exception e)
+				catch (Exception e)
 				{
 					Task TK = new Task();
 					TK.CheckPhysicsTable();
@@ -686,7 +686,7 @@ public class AutoRunStratFlows extends Method
 			{
 				toNodeID = Integer.parseInt(dr.getValue("ToNode").toString());
 			}
-			catch (java.lang.Exception e)
+			catch (Exception e)
 			{
 				/*有可能在4.5以前的版本中没有tonode这个约定.*/
 			}
@@ -695,7 +695,7 @@ public class AutoRunStratFlows extends Method
 			{
 				toEmps = dr.getValue("ToEmps").toString();
 			}
-			catch (java.lang.Exception e2)
+			catch (Exception e2)
 			{
 				/*有可能在4.5以前的版本中没有tonode这个约定.*/
 			}

@@ -37,9 +37,9 @@ public class Groups extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<Group> ToJavaList()
+	public final List<Group> ToJavaList()
 	{
-		return (java.util.List<Group>)(Object)this;
+		return (List<Group>)(Object)this;
 	}
 	/** 
 	 转化成list

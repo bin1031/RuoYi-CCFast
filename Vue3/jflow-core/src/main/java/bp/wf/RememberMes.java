@@ -34,9 +34,9 @@ public class RememberMes extends Entities
 	 
 	 @return List
 	*/
-	public final java.util.List<RememberMe> ToJavaList()
+	public final List<RememberMe> ToJavaList()
 	{
-		return (java.util.List<RememberMe>)(Object)this;
+		return (List<RememberMe>)(Object)this;
 	}
 	/** 
 	 转化成list

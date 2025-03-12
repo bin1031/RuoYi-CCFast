@@ -63,9 +63,9 @@ public class KMDtls extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<KMDtl> ToJavaList()
+	public final List<KMDtl> ToJavaList()
 	{
-		return (java.util.List<KMDtl>)(Object)this;
+		return (List<KMDtl>)(Object)this;
 	}
 	/** 
 	 转化成list

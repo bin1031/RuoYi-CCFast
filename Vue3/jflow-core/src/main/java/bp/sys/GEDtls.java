@@ -60,9 +60,9 @@ public class GEDtls extends EntitiesOID
 	 
 	 @return List
 	*/
-	public final java.util.List<GEDtl> ToJavaList()
+	public final List<GEDtl> ToJavaList()
 	{
-		return (java.util.List<GEDtl>)(Object)this;
+		return (List<GEDtl>)(Object)this;
 	}
 	/** 
 	 转化成list

@@ -34,9 +34,9 @@ public class CollectionFlowNewEntitys extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<CollectionFlowNewEntity> ToJavaList()
+	public final List<CollectionFlowNewEntity> ToJavaList()
 	{
-		return (java.util.List<CollectionFlowNewEntity>)(Object)this;
+		return (List<CollectionFlowNewEntity>)(Object)this;
 	}
 	/** 
 	 转化成list

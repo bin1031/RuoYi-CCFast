@@ -18,7 +18,7 @@ import java.math.*;
 /** 
  页面功能实体
 */
-public class WF_RptDfine extends bp.difference.handler.DirectoryPageBase
+public class WF_RptDfine extends DirectoryPageBase
 {
 
 	///#region 属性.
@@ -949,7 +949,7 @@ public class WF_RptDfine extends bp.difference.handler.DirectoryPageBase
 		if (md.RetrieveFromDBSources() == 0)
 		{
 			/*如果没有找到，就让其重置一下.*/
-			bp.wf.rpt.RptDfine rd = new RptDfine(this.getFK_Flow());
+			RptDfine rd = new RptDfine(this.getFK_Flow());
 
 			if (this.getGroupType().equals("My"))
 			{
@@ -1691,7 +1691,7 @@ public class WF_RptDfine extends bp.difference.handler.DirectoryPageBase
 					{
 						val = Integer.parseInt(dr.getValue(attr.getKey()).toString());
 					}
-					catch (java.lang.Exception e)
+					catch (Exception e)
 					{
 						dr.setValue(attr.getKey() + "T", " ");
 						continue;
@@ -1717,7 +1717,7 @@ public class WF_RptDfine extends bp.difference.handler.DirectoryPageBase
 					myen.Retrieve();
 					dr.setValue(attr.getKey() + "T", myen.GetValStrByKey(attr.getUIRefKeyText()));
 				}
-				catch (java.lang.Exception e2)
+				catch (Exception e2)
 				{
 					if (val == null || val.length() <= 1)
 					{
@@ -1730,7 +1730,7 @@ public class WF_RptDfine extends bp.difference.handler.DirectoryPageBase
 							Dept Dept = new Dept(val);
 							dr.setValue(attr.getKey() + "T", Dept.getName());
 						}
-						catch (java.lang.Exception e3)
+						catch (Exception e3)
 						{
 							dr.setValue(attr.getKey() + "T", val);
 						}

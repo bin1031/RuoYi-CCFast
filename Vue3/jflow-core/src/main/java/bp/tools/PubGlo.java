@@ -219,7 +219,7 @@ public class PubGlo {
         String apiUrl = exp;
         if (apiUrl.contains("@WebApiHost")) //可以替换配置文件中配置的webapi地址
         {
-            apiUrl = apiUrl.replace("@WebApiHost", bp.difference.SystemConfig.getAppSettings().get("WebApiHost").toString());
+            apiUrl = apiUrl.replace("@WebApiHost", SystemConfig.getAppSettings().get("WebApiHost").toString());
         }
 
         SFDBSrc mysrc = new SFDBSrc(dbSrNo);
@@ -244,7 +244,7 @@ public class PubGlo {
         if (strs.length == 2) {
             apiParams = strs[1];
         }
-        return bp.tools.PubGlo.HttpPostConnect(apiHost, apiParams, requestMethod);
+        return PubGlo.HttpPostConnect(apiHost, apiParams, requestMethod);
     }
 
     /**

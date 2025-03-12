@@ -6,7 +6,7 @@ import java.util.*;
 /** 
  报表集合
 */
-public class MyDeptEmps extends bp.en.EntitiesNoName
+public class MyDeptEmps extends EntitiesNoName
 {
 	/** 
 	 报表集合
@@ -35,9 +35,9 @@ public class MyDeptEmps extends bp.en.EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<MyDeptEmp> ToJavaList()
+	public final List<MyDeptEmp> ToJavaList()
 	{
-		return (java.util.List<MyDeptEmp>)(Object)this;
+		return (List<MyDeptEmp>)(Object)this;
 	}
 	/** 
 	 转化成list

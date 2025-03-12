@@ -9,7 +9,7 @@ import java.util.*;
 /** 
  子流程属性
 */
-public class SubFlowAttr extends bp.en.EntityOIDNameAttr
+public class SubFlowAttr extends EntityOIDNameAttr
 {
 
 		///#region 基本属性

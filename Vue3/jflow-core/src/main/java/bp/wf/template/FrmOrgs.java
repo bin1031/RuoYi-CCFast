@@ -39,9 +39,9 @@ public class FrmOrgs extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<FrmOrg> ToJavaList()
+	public final List<FrmOrg> ToJavaList()
 	{
-		return (java.util.List<FrmOrg>)(Object)this;
+		return (List<FrmOrg>)(Object)this;
 	}
 	/** 
 	 转化成list

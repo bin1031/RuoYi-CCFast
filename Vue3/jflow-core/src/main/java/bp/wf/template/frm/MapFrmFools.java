@@ -39,9 +39,9 @@ public class MapFrmFools extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<MapFrmFool> ToJavaList()
+	public final List<MapFrmFool> ToJavaList()
 	{
-		return (java.util.List<MapFrmFool>)(Object)this;
+		return (List<MapFrmFool>)(Object)this;
 	}
 	/** 
 	 转化成list

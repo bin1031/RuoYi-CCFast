@@ -33,9 +33,9 @@ public class ExtMaps extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<ExtMap> ToJavaList()
+	public final List<ExtMap> ToJavaList()
 	{
-		return (java.util.List<ExtMap>)(Object)this;
+		return (List<ExtMap>)(Object)this;
 	}
 	/** 
 	 转化成list

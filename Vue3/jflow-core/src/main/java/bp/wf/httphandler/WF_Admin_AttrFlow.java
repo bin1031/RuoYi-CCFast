@@ -549,7 +549,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 			en.Save(); //执行保存.
 			return "保存成功";
 		}
-		catch (java.lang.Exception e)
+		catch (Exception e)
 		{
 			return "err@保存失败";
 		}
@@ -599,7 +599,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		{
 			if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
 			{
-				FK_FlowSort = bp.web.WebUser.getOrgNo();
+				FK_FlowSort = WebUser.getOrgNo();
 			}
 			else
 			{
@@ -625,8 +625,8 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		try {
 			String FlowNo = this.GetRequestVal("FlowNo");
 			String athName = this.GetRequestVal("AthName");
-			bp.da.Log.DefaultLogWriteLine(LogType.Info, "FlowNo:" + FlowNo);
-			bp.da.Log.DefaultLogWriteLine(LogType.Info, "AthName:" + athName);
+			Log.DefaultLogWriteLine(LogType.Info, "FlowNo:" + FlowNo);
+			Log.DefaultLogWriteLine(LogType.Info, "AthName:" + athName);
 			HttpServletRequest request = getRequest();
 			MultipartHttpServletRequest mrequest = getMultipartHttpServletRequest(request);
 			List<MultipartFile> multipartFiles = mrequest.getFiles("file");
@@ -635,11 +635,11 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 			else {
 				for (MultipartFile file : multipartFiles) {
 					String fileName = file.getOriginalFilename();
-					bp.da.Log.DefaultLogWriteLine(LogType.Info, "fileName:" + fileName);
+					Log.DefaultLogWriteLine(LogType.Info, "fileName:" + fileName);
 					fileName=fileName.split("/")[1];
 					String[] strs = fileName.split("_");
 					String BillNo = strs[0];
-					bp.da.Log.DefaultLogWriteLine(LogType.Info, "BillNo:" + BillNo);
+					Log.DefaultLogWriteLine(LogType.Info, "BillNo:" + BillNo);
 					GenerWorkFlow gwf = new GenerWorkFlow();
 					gwf.Retrieve(GenerWorkFlowAttr.BillNo, BillNo);
 					if(gwf.getWorkID()==0)
@@ -690,7 +690,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		}
 		catch (Exception ex){
 			String msg=ex.getMessage();
-			bp.da.Log.DefaultLogWriteLine(LogType.Info, "附件上传错误:" + msg);
+			Log.DefaultLogWriteLine(LogType.Info, "附件上传错误:" + msg);
 		}
 		return "";
 	}
@@ -736,7 +736,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 							String pl_note = "";
 							//String pl_note = pl_Oper;
 							//抄送人执行登录
-							bp.wf.Dev2Interface.Port_Login(pl_UserID);
+							Dev2Interface.Port_Login(pl_UserID);
 							String empNames=mystrs[0]+",";
 							String[] emps=empNames.split(",");
 							for (String emp:emps){
@@ -769,7 +769,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 									{
 										list.Insert();
 									}
-									catch (java.lang.Exception e)
+									catch (Exception e)
 									{
 										// list.CheckPhysicsTable();
 										try {
@@ -783,7 +783,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 										pl_Label="抄送或签";
 									else
 										pl_Label="抄送";
-									String pk_mypk = bp.wf.Dev2Interface.WriteTrackInfo(flowNo, gwf.getNodeID(), pl_Label, gwf.getWorkID(), 0, pl_note, pl_Oper);
+									String pk_mypk = Dev2Interface.WriteTrackInfo(flowNo, gwf.getNodeID(), pl_Label, gwf.getWorkID(), 0, pl_note, pl_Oper);
 
 									String pl_sql = "@UPDATE ND" + Integer.parseInt(flowNo) + "Track SET RDT='" + pl_Date + "' ,EmpTo='"+emp1.getNo()+"',EmpToT='"+emp1.getName()+"' WHERE MyPK='" + pk_mypk + "'";
 									DBAccess.RunSQLs(pl_sql);
@@ -794,7 +794,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 										pl_Label="抄送或签";
 									else
 										pl_Label="抄送";
-									String pk_mypk = bp.wf.Dev2Interface.WriteTrackInfo(flowNo, gwf.getNodeID(), pl_Label, gwf.getWorkID(), 0, pl_note, pl_Oper);
+									String pk_mypk = Dev2Interface.WriteTrackInfo(flowNo, gwf.getNodeID(), pl_Label, gwf.getWorkID(), 0, pl_note, pl_Oper);
 									String pl_sql = "@UPDATE ND" + Integer.parseInt(flowNo) + "Track SET RDT='" + pl_Date + "',EmpToT='"+emp+"' WHERE MyPK='" + pk_mypk + "'";
 									DBAccess.RunSQLs(pl_sql);
 								}
@@ -803,10 +803,10 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 					}
 				}
 			}
-			bp.wf.Dev2Interface.Port_Login(adminer);
+			Dev2Interface.Port_Login(adminer);
 		}
 		catch (Exception ex){
-			bp.wf.Dev2Interface.Port_Login(adminer);
+			Dev2Interface.Port_Login(adminer);
 		}
 
 		return "";
@@ -915,10 +915,10 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 				if (starterstrs[0].contains("已离职"))
 					DealEmpID(starterstrs[1], starterstrs[0]);
 				//用发起人登录.
-				bp.wf.Dev2Interface.Port_Login(starterID);
+				Dev2Interface.Port_Login(starterID);
 
 				//创建workid.
-				long workid = bp.wf.Dev2Interface.Node_CreateBlankWork(flowNo, WebUser.getNo());
+				long workid = Dev2Interface.Node_CreateBlankWork(flowNo, WebUser.getNo());
 				ndrpt.setOID(workid);
 				ndrpt.RetrieveFromDBSources();
 
@@ -957,7 +957,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 										String myfilePath = SystemConfig.getPathOfTemp() + DBAccess.GenerGUID() + fileExt;
 										try
 										{
-											bp.da.DataType.HttpDownloadFile(item, myfilePath);
+											DataType.HttpDownloadFile(item, myfilePath);
 										}
 										catch (Exception ex)
 										{
@@ -966,7 +966,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 										}
 										String frmID = ath.getFrmID();
 										File file1=new File(myfilePath);
-										bp.wf.Dev2Interface.CCForm_AddAth(Integer.parseInt(flowNo + "01"), flowNo, workid, ath.getMyPK(), frmID, myfilePath, file1.getName());
+										Dev2Interface.CCForm_AddAth(Integer.parseInt(flowNo + "01"), flowNo, workid, ath.getMyPK(), frmID, myfilePath, file1.getName());
 									}
 								}
 								catch (Exception ex){}
@@ -1089,11 +1089,11 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 						Date date = sdf.parse(rdt);
 
 						//用发起人登录.
-						bp.wf.Dev2Interface.Port_Login(starterID);
+						Dev2Interface.Port_Login(starterID);
 
 						endEmp=starterID;
 
-						bp.wf.Dev2Interface.WriteTrackInfo(flowNo, node01, startNode.getName(), workid, 0, "提交申请", "发起流程");
+						Dev2Interface.WriteTrackInfo(flowNo, node01, startNode.getName(), workid, 0, "提交申请", "发起流程");
 
 						//更新处理日期.
 						String sqls = "@UPDATE WF_GenerWorkFlow SET RDT='" + rdt + "',FK_NY='"+sdf.format(date)+"',SDTOfNode='"+endRDT+"' WHERE WorkID=" + workid;
@@ -1118,9 +1118,9 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 							DealEmpID(mystrs[1], mystrs[0]);
 
 
-						bp.wf.Dev2Interface.Port_Login(pl_UserID);
+						Dev2Interface.Port_Login(pl_UserID);
 
-						String pk_mypk = bp.wf.Dev2Interface.WriteTrackInfo(flowNo, node01, pl_Label, workid, 0, pl_note, pl_Oper);
+						String pk_mypk = Dev2Interface.WriteTrackInfo(flowNo, node01, pl_Label, workid, 0, pl_note, pl_Oper);
 
 						String pl_sql = "@UPDATE ND" + Integer.parseInt(flowNo) + "Track SET RDT='" + pl_Date + "' WHERE MyPK='" + pk_mypk + "'";
 						DBAccess.RunSQLs(pl_sql);
@@ -1135,7 +1135,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 						String pl_note = "";
 						//String pl_note = pl_Oper;
 						//抄送人执行登录
-						bp.wf.Dev2Interface.Port_Login(pl_UserID);
+						Dev2Interface.Port_Login(pl_UserID);
 						String empNames=mystrs[0]+",";
 						String[] emps=empNames.split(",");
 						for (String emp:emps){
@@ -1168,7 +1168,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 								{
 									list.Insert();
 								}
-								catch (java.lang.Exception e)
+								catch (Exception e)
 								{
 									// list.CheckPhysicsTable();
 									try {
@@ -1182,7 +1182,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 									pl_Label="抄送或签";
 								else
 									pl_Label="抄送";
-								String pk_mypk = bp.wf.Dev2Interface.WriteTrackInfo(flowNo, gwf.getNodeID(), pl_Label, gwf.getWorkID(), 0, pl_note, pl_Oper);
+								String pk_mypk = Dev2Interface.WriteTrackInfo(flowNo, gwf.getNodeID(), pl_Label, gwf.getWorkID(), 0, pl_note, pl_Oper);
 
 								String pl_sql = "@UPDATE ND" + Integer.parseInt(flowNo) + "Track SET RDT='" + pl_Date + "' ,EmpTo='"+emp1.getNo()+"',EmpToT='"+emp1.getName()+"' WHERE MyPK='" + pk_mypk + "'";
 								DBAccess.RunSQLs(pl_sql);
@@ -1193,7 +1193,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 									pl_Label="抄送或签";
 								else
 									pl_Label="抄送";
-								String pk_mypk = bp.wf.Dev2Interface.WriteTrackInfo(flowNo, gwf.getNodeID(), pl_Label, gwf.getWorkID(), 0, pl_note, pl_Oper);
+								String pk_mypk = Dev2Interface.WriteTrackInfo(flowNo, gwf.getNodeID(), pl_Label, gwf.getWorkID(), 0, pl_note, pl_Oper);
 								String pl_sql = "@UPDATE ND" + Integer.parseInt(flowNo) + "Track SET RDT='" + pl_Date + "',EmpToT='"+emp+"' WHERE MyPK='" + pk_mypk + "'";
 								DBAccess.RunSQLs(pl_sql);
 							}
@@ -1230,11 +1230,11 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 							DealEmpID(mystrs[1], mystrs[0]);
 
 						//用人员等.
-						bp.wf.Dev2Interface.Port_Login(userId);
+						Dev2Interface.Port_Login(userId);
 						endEmp=starterID;
 
 						//记录信息.
-						String send_mypk = bp.wf.Dev2Interface.WriteTrackInfo(flowNo, node01, nodeName, workid, 0, note, "信息");
+						String send_mypk = Dev2Interface.WriteTrackInfo(flowNo, node01, nodeName, workid, 0, note, "信息");
 						String sql = "UPDATE ND" + Integer.parseInt(flowNo) + "Track SET RDT='" + dtTime + "' WHERE MyPK='" + send_mypk + "'";
 						DBAccess.RunSQLs(sql);
 						endTime = dtTime;
@@ -1252,22 +1252,22 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 				//更新发送.
 				//DBAccess.RunSQL("UPDATE ND" + Integer.parseInt(flowNo) + "Track SET ActionType=1 WHERE WorkID=" + workid + " AND ActionType=100");
 
-				bp.wf.Dev2Interface.Port_Login(endEmp);
+				Dev2Interface.Port_Login(endEmp);
 
 				//设置单据编号..
-				bp.wf.Dev2Interface.SetBillNo(flowNo, workid, billNo);
+				Dev2Interface.SetBillNo(flowNo, workid, billNo);
 
 				//设置标题.
-				bp.wf.Dev2Interface.Flow_SetFlowTitle(flowNo, workid, title);
+				Dev2Interface.Flow_SetFlowTitle(flowNo, workid, title);
 
 				//设置流程结束.
-				bp.wf.Dev2Interface.Flow_DoFlowOver(workid, "流程结束.", WFState.CompleteEnd);
+				Dev2Interface.Flow_DoFlowOver(workid, "流程结束.", WFState.CompleteEnd);
 
 				DBAccess.RunSQL("UPDATE ND" + Integer.parseInt(flowNo) + "Track SET NDFromT='流程结束' ,NDToT='流程结束',RDT='"+endTime+"' WHERE WorkID=" + workid + " AND ActionType='8'");
 				msg += " @标题：[" + title + "] - 成功导入, WorkID=" + workid;
 			}
 
-			bp.wf.Dev2Interface.Port_Login(adminer);
+			Dev2Interface.Port_Login(adminer);
 			//return "info@" + msg;
 			return "成功";
 		}
@@ -1333,7 +1333,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 								String filePath="";
 								try
 								{
-									filePath=bp.da.DataType.HttpDownloadFile(item, myfilePath);
+									filePath= DataType.HttpDownloadFile(item, myfilePath);
 								}
 								catch (Exception ex)
 								{
@@ -1341,7 +1341,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 								}
 								File file=new File(filePath);
 								isHaveDtl=true;
-								bp.wf.Dev2Interface.CCForm_AddAth(Integer.parseInt(fk_flow + "01"), fk_flow, refPK, ath.getMyPK(), ath.getFrmID(), myfilePath, file.getName());
+								Dev2Interface.CCForm_AddAth(Integer.parseInt(fk_flow + "01"), fk_flow, refPK, ath.getMyPK(), ath.getFrmID(), myfilePath, file.getName());
 							}
 
 						}
@@ -1419,7 +1419,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		{
 			emp.setName(empName.replaceAll("\n", ""));
 			emp.setDeptNo(WebUser.getDeptNo());
-			bp.wf.Dev2Interface.Port_Login("admin");
+			Dev2Interface.Port_Login("admin");
 			emp.DirectInsert();
 		}
 
@@ -1465,7 +1465,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		{
 			if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
 			{
-				FK_FlowSort = bp.web.WebUser.getOrgNo();
+				FK_FlowSort = WebUser.getOrgNo();
 			}
 			else
 			{
@@ -1664,7 +1664,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 			ht.put("OverTimeNum", DBAccess.RunSQLReturnValInt("SELECT COUNT(*) FROM WF_EMPWORKS where STR_TO_DATE(SDT,'%Y-%m-%d %H:%i') < now() AND Fk_flow = '" + fk_flow + "'"));
 
 		}
-		else if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
+		else if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
 			String sql = "SELECT COUNT(*) from (SELECT *  FROM WF_EMPWORKS WHERE  REGEXP_LIKE(SDT, '^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}') AND(sysdate - TO_DATE(SDT, 'yyyy-mm-dd hh24:mi:ss')) > 0 AND Fk_flow = '" + fk_flow + "'";
 

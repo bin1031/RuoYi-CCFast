@@ -183,7 +183,7 @@ public class ExecEvent
 			///#endregion 增加系统变量.
 
 		//执行:全局的重写的方法事件.
-		String mymsg1 = bp.wf.OverrideEvent.DoIt(doType, wn, atPara, null, 0, null, null);
+		String mymsg1 = OverrideEvent.DoIt(doType, wn, atPara, null, 0, null, null);
 		if (mymsg1 != null)
 		{
 			return mymsg1;
@@ -217,7 +217,7 @@ public class ExecEvent
 			///#endregion 2021.5.30.
 
 		//写入消息之前，删除所有的消息.
-		if (bp.wf.Glo.isEnableSysMessage() == true)
+		if (Glo.isEnableSysMessage() == true)
 		{
 			try
 			{
@@ -370,12 +370,12 @@ public class ExecEvent
 		}
 
 		//执行的参数.
-		bp.wf.CCBill_FlowEvent.DoFlow(doType, wn, atPara);
+		CCBill_FlowEvent.DoFlow(doType, wn, atPara);
 
 		//执行:全局的重写的方法事件.
-		String mymsg1 = bp.wf.OverrideEvent.DoIt(doType, wn, atPara, null, 0, null, null);
+		String mymsg1 = OverrideEvent.DoIt(doType, wn, atPara, null, 0, null, null);
 			///#region 写入消息之前,删除消息,不让其在提醒.
-		if (bp.wf.Glo.isEnableSysMessage() == true)
+		if (Glo.isEnableSysMessage() == true)
 		{
 			switch (doType)
 			{

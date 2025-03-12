@@ -30,7 +30,7 @@ public class GenerWorkFlowViewNY extends EntityNoName
 	 EnMap
 	*/
 	@Override
-	public bp.en.Map getEnMap()
+	public Map getEnMap()
 	{
 		if (this.get_enMap() != null)
 		{

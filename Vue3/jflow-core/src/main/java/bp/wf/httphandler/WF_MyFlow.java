@@ -326,7 +326,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 		/* 如果是开始节点, 先检查是否启用了流程限制。 */
 		if (CCFlowAPI.CheckIsCanStartFlow_InitStartFlow(this.getCurrFlow()) == false) {
 			/* 如果启用了限制就把信息提示出来. */
-			String msg = bp.wf.Glo.DealExp(this.getCurrFlow().getStartLimitAlert(), null, null);
+			String msg = Glo.DealExp(this.getCurrFlow().getStartLimitAlert(), null, null);
 			return "err@" + msg;
 		}
 
@@ -402,7 +402,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 		/* 如果是开始节点, 先检查是否启用了流程限制。 */
 		if (CCFlowAPI.CheckIsCanStartFlow_InitStartFlow(this.getCurrFlow()) == false) {
 			/* 如果启用了限制就把信息提示出来. */
-			String msg = bp.wf.Glo.DealExp(this.getCurrFlow().getStartLimitAlert(), null, null);
+			String msg = Glo.DealExp(this.getCurrFlow().getStartLimitAlert(), null, null);
 			return "err@" + msg;
 		}
 
@@ -655,7 +655,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 			/* 如果是开始节点, 先检查是否启用了流程限制。 */
 			if (CCFlowAPI.CheckIsCanStartFlow_InitStartFlow(this.getCurrFlow()) == false) {
 				/* 如果启用了限制就把信息提示出来. */
-				String msg = bp.wf.Glo.DealExp(this.getCurrFlow().getStartLimitAlert(), null, null);
+				String msg = Glo.DealExp(this.getCurrFlow().getStartLimitAlert(), null, null);
 				return "err@" + msg;
 			}
 		}
@@ -741,6 +741,8 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 			// 处理连接.
 			url = this.MyFlow_Init_DealUrl(getCurrND(), url);
+			url = url.replace("&FID=0", "&FID="+gwf.getFID());
+
 			if(url.contains("PWorkID=")==false)
 				url+="&PWorkID="+gwf.getPWorkID();
 
@@ -755,7 +757,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 		if (frmtype != NodeFormType.RefOneFrmTree) {
 			getCurrND().WorkID = this.getWorkID(); // 为获取表单ID ( NodeFrmID )提供参数.
 
-			if (this.getCurrND().getNodeFrmID().contains(String.valueOf(this.getCurrND().getNodeID())) == false) {
+			if (this.getCurrND().getNodeFrmID().contains(String.valueOf(this.getCurrND().getNodeID())) == false && frmtype==NodeFormType.RefNodeFrm) {
 				/* 如果当前节点引用的其他节点的表单. */
 				String nodeFrmID = getCurrND().getNodeFrmID();
 				String refNodeID = nodeFrmID.replace("ND", "");
@@ -790,6 +792,8 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 			url = url.replace("DoType=MyFlow_Init&", "");
 			url = url.replace("&DoWhat=StartClassic", "");
+			url = url.replace("&FID=0", "&FID="+gwf.getFID());
+
 			if(url.contains("PWorkID=")==false)
 				url+="&PWorkID="+gwf.getPWorkID();
 			return "url@" + url;
@@ -805,6 +809,8 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 			url = url.replace("DoType=MyFlow_Init&", "");
 			url = url.replace("&DoWhat=StartClassic", "");
+			url = url.replace("&FID=0", "&FID="+gwf.getFID());
+
 			url = url + "&DoFlow=1";
 			if(url.contains("PWorkID=")==false)
 				url+="&PWorkID="+gwf.getPWorkID();
@@ -820,6 +826,8 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 			url = this.MyFlow_Init_DealUrl(getCurrND(), url);
 			url = url.replace("DoType=MyFlow_Init&", "");
 			url = url.replace("&DoWhat=StartClassic", "");
+			url = url.replace("&FID=0", "&FID="+gwf.getFID());
+
 			if(url.contains("PWorkID=")==false)
 				url+="&PWorkID="+gwf.getPWorkID();
 			return "url@" + url;
@@ -831,6 +839,8 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 		myurl = this.MyFlow_Init_DealUrl(getCurrND(), myurl);
 		myurl = myurl.replace("DoType=MyFlow_Init&", "");
 		myurl = myurl.replace("&DoWhat=StartClassic", "");
+		myurl = myurl.replace("&FID=0", "&FID="+gwf.getFID());
+
 		if(myurl.contains("PWorkID=")==false)
 			myurl+="&PWorkID="+gwf.getPWorkID();
 		return "url@" + myurl;
@@ -914,7 +924,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 		return null;
 	}
 
-	private String MyFlow_Init_DealUrl(bp.wf.Node currND) throws Exception {
+	private String MyFlow_Init_DealUrl(Node currND) throws Exception {
 		return MyFlow_Init_DealUrl(currND, null);
 	}
 
@@ -1493,7 +1503,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 			}
 
-			if (btnLab.getEndFlowEnable() && this.getCurrND().getItIsStartNode() == false) {
+			if (btnLab.getEndFlowEnable()) {
 				dr = dt.NewRow();
 				dr.setValue("No", "EndFlow");
 				dr.setValue("Name", btnLab.getEndFlowLab());
@@ -1884,7 +1894,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 						Work work = nd.getHisWork();
 						work.setOID(this.getWorkID());
 						work.Retrieve();
-						urlr3 = bp.wf.Glo.DealExp(urlr3, work);
+						urlr3 = Glo.DealExp(urlr3, work);
 					}
 
 					dr = dt.NewRow();
@@ -2157,8 +2167,11 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 				case DeleteReal:
 					deleteMsg = Dev2Interface.Flow_DoDeleteFlowByReal(this.getWorkID(), true);
 					break;
+				default:
+					deleteMsg = Dev2Interface.Flow_DoDeleteFlowByFlag(this.getWorkID(), msg, true);
+					break;
 			}
-			deleteMsg = Dev2Interface.Flow_DoDeleteFlowByFlag(this.getWorkID(), msg, true);
+
 			// 如果启用了钉钉，删除钉钉待办
 			if (SystemConfig.getMessageIsEnableDingDing()) {
 				OverrideEvent.DeleteDingDingTodoList(gwf);
@@ -2177,7 +2190,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 	 */
 	public final String GetPreplaceWokerFreeNodes() throws Exception {
 		long workID = this.getWorkID();
-		Nodes nodes = bp.wf.Dev2Interface.GetPreplaceWokerFreeNodes(workID, this.getFlowNo(), this.getNodeID());
+		Nodes nodes = Dev2Interface.GetPreplaceWokerFreeNodes(workID, this.getFlowNo(), this.getNodeID());
 		DataTable dt = new DataTable();
 		dt.Columns.Add("NodeID", Integer.class);
 		dt.Columns.Add("Name");
@@ -2271,17 +2284,25 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 			// 当前节点.
 			Node currNode = new Node(this.getNodeID());
+			if(objs.getIsStopFlow()==false){
+				if (currNode.getHisFormType() != NodeFormType.SDKForm && currNode.getHisCancelRole() != CancelRole.None)
+					msg="@IsCanUnSend=1"+msg;
+				if (DataType.IsNullOrEmpty(objs.getVarAcceptersID())==false && objs.getVarAcceptersID().split(",").length >= 2){
+					int toNodeID = objs.getVarToNodeID();
+					if (toNodeID != 0)
+					{
+						Node toNode = new Node(toNodeID);
+						if(toNode.getItIsTask()) msg = "@IsCanTask=1" + msg;
+					}
+				}
 
-			if (currNode.getHisFormType() != NodeFormType.SDKForm && currNode.getHisCancelRole() != CancelRole.None)
-				msg="@IsCanUnSend=1"+msg;
-			if (DataType.IsNullOrEmpty(objs.getVarAcceptersID())==false && objs.getVarAcceptersID().split(",").length >= 2 && currNode.getItIsTask())
-				msg="@IsCanTask=1"+msg;
+			}
 
 
 			gwf = new GenerWorkFlow();
 			gwf.setWorkID(this.getWorkID());
 			if (gwf.getWFState() == WFState.CompleteEnd || gwf.getWFState()==WFState.CompleteByNode) {
-				bp.wf.Dev2Interface.Port_SendMessage(gwf.getStarter(), gwf.getTitle() + "已审核结束", gwf.getTitle(),
+				Dev2Interface.Port_SendMessage(gwf.getStarter(), gwf.getTitle() + "已审核结束", gwf.getTitle(),
 						"SendSuccess", "WKAlt" + gwf.getNodeID() + "_" + gwf.getWorkID(), WebUser.getNo(), "", "",
 						gwf.getWorkID());
 			}
@@ -2573,7 +2594,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 		try {
 			Flow fl = new Flow(this.getFlowNo());
 			Node nd = new Node(this.getNodeID());
-			String msg = bp.wf.Glo.multilingual(
+			String msg = Glo.multilingual(
 					"用戶 [{0}] 在 [{1}] 修改了 [{2}] 流程 [{3}] 节点的数据，业务编号为[" + this.getWorkID() + "]", "WF_MyFlow", "save",
 					this.GetRequestVal("TB_Rec"), DataType.getCurrentDateTimess(), fl.getName(), nd.getName());
 			// 记录表单数据
@@ -2587,7 +2608,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 			}
 
 			// 记录调整数据的日志
-			bp.wf.Dev2Interface.WriteTrack(this.getFlowNo(), nd.getNodeID(), nd.getName(), this.getWorkID(),
+			Dev2Interface.WriteTrack(this.getFlowNo(), nd.getNodeID(), nd.getName(), this.getWorkID(),
 					this.getFID(), msg, ActionType.Info, null, null, null, null, null, null, null, null, null,
 					nodeData.toString());
 		} catch (Exception ex) {
@@ -2980,7 +3001,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 			// 设置他的表单显示名字. 2019.09.30
 			String frmName = md.getName();
-			bp.en.Entity tempVar7 = frmNodes.GetEntityByKey(FrmNodeAttr.FK_Frm, md.getNo());
+			Entity tempVar7 = frmNodes.GetEntityByKey(FrmNodeAttr.FK_Frm, md.getNo());
 			FrmNode fn = tempVar7 instanceof FrmNode ? (FrmNode) tempVar7 : null;
 			if (fn != null) {
 				String str = fn.getFrmNameShow();
@@ -3458,7 +3479,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 				// 设置他的表单显示名字. 2019.09.30
 				String frmName = md.getName();
-				bp.en.Entity tempVar4 = frmNodes.GetEntityByKey(FrmNodeAttr.FK_Frm, md.getNo());
+				Entity tempVar4 = frmNodes.GetEntityByKey(FrmNodeAttr.FK_Frm, md.getNo());
 				FrmNode fn = tempVar4 instanceof FrmNode ? (FrmNode) tempVar4 : null;
 				if (fn != null) {
 					String str = fn.getFrmNameShow();
@@ -4218,7 +4239,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
 			// 文件加密
 			boolean fileEncrypt = SystemConfig.isEnableAthEncrypt();
-			FrmAttachmentDBs athDBs = bp.wf.CCFormAPI.GenerFrmAttachmentDBs(ath, (new Long(workid)).toString(),
+			FrmAttachmentDBs athDBs = CCFormAPI.GenerFrmAttachmentDBs(ath, (new Long(workid)).toString(),
 					ath.getMyPK(), workid);
 			sb.append("<table id = 'ShowTable' class='table' style='width:100%'>");
 			sb.append("<thead><tr style = 'border:0px;'>");
@@ -4312,7 +4333,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 			MapData md = new MapData(frmID);
 			if (md.getHisFrmType() == FrmType.VSTOForExcel)
 			{
-				long workID = bp.wf.Dev2Interface.Node_CreateBlankWork(this.getFlowNo(), WebUser.getNo());
+				long workID = Dev2Interface.Node_CreateBlankWork(this.getFlowNo(), WebUser.getNo());
 				GenerWorkFlow gwf = new GenerWorkFlow(workID);
 				gwf.SetPara("AppID", "MyFlowExcel");
 				gwf.Update();
@@ -4321,7 +4342,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 			}
 			if (md.getHisFrmType() == FrmType.VSTOForWord)
 			{
-				long workID = bp.wf.Dev2Interface.Node_CreateBlankWork(this.getFlowNo(), WebUser.getNo());
+				long workID = Dev2Interface.Node_CreateBlankWork(this.getFlowNo(), WebUser.getNo());
 				GenerWorkFlow gwf = new GenerWorkFlow(workID);
 				gwf.SetPara("AppID", "MyFlowWord");
 				gwf.Update();

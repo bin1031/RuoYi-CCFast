@@ -121,7 +121,7 @@ public class AppHandler extends bp.difference.handler.DirectoryPageBase{
         map.put("code","200");
         map.put("msg","加密成功");
         map.put("data","b6R1NYWN7SEadU4e0c+rxA==");
-        return bp.tools.Json.ToJson(map,false);
+        return Json.ToJson(map,false);
 //        try{
 //            String url="http://59.212.146.96:85/encrypt/encryptVal";
 //            bp.da.Log.DefaultLogWriteLine(LogType.Info, "加密请求信息："+ url+";ry-token:"+url);
@@ -157,7 +157,7 @@ public class AppHandler extends bp.difference.handler.DirectoryPageBase{
         map.put("code","200");
         map.put("msg","解密成功");
         map.put("data","17789861131");
-        return bp.tools.Json.ToJson(map,false);
+        return Json.ToJson(map,false);
 //        try{
 //            String url="http://59.212.146.96:85/encrypt/decryptVal";
 //            bp.da.Log.DefaultLogWriteLine(LogType.Info, "解密请求信息："+ url+";ry-token:"+url);
@@ -195,7 +195,7 @@ public class AppHandler extends bp.difference.handler.DirectoryPageBase{
             ps.SQL="select a.No,a.Name as shortname,b.city_name as name,b.City_Jc,a.City_Code as \"City_Code\",a.County_Code,a.Street_Code,"
                 +"a.Village_Code,a.City_Level as \"City_Level\" from GK_DeptCity a left join sys_city b on a.City_Code=b.city_code where a.No="+str+"No";
             ps.Add("No", WebUser.getDeptNo());
-            DataTable dt=bp.da.DBAccess.RunSQLReturnTable(ps);
+            DataTable dt= DBAccess.RunSQLReturnTable(ps);
             if(dt.Rows.size()>0){
                 if(Integer.parseInt(dt.Rows.get(0).get("City_Level").toString())>0){
                     map.put("No",dt.Rows.get(0).get("City_Code").toString());
@@ -210,10 +210,10 @@ public class AppHandler extends bp.difference.handler.DirectoryPageBase{
                     map.put("Jc",dt.Rows.get(0).get("city_jc").toString());
                 }
             }
-            return bp.tools.Json.ToJson(map,false);
+            return Json.ToJson(map,false);
         }
         catch (Exception ex){
-            bp.da.Log.DefaultLogWriteLine(LogType.Error, "获取所在市县错误："+ ex.getMessage());
+            Log.DefaultLogWriteLine(LogType.Error, "获取所在市县错误："+ ex.getMessage());
             return "";
         }
     }
@@ -283,7 +283,7 @@ public class AppHandler extends bp.difference.handler.DirectoryPageBase{
                 " I ON I.shuoshusx = city.city_code\n" +
                 "\t\tWHERE city.city_level='1'\n";
         DataTable dt=DBAccess.RunSQLReturnTable(sql);
-        return bp.tools.Json.ToJson(dt);
+        return Json.ToJson(dt);
     }
 
     /**
@@ -297,10 +297,10 @@ public class AppHandler extends bp.difference.handler.DirectoryPageBase{
             Hashtable map=new Hashtable();
             map.put("No",system.getNo());
             map.put("Name",system.getName());
-            return bp.tools.Json.ToJson(map,false);
+            return Json.ToJson(map,false);
         }
         catch (Exception ex){
-            bp.da.Log.DefaultLogWriteLine(LogType.Info, "获取系统名称错误："+ ex.getMessage());
+            Log.DefaultLogWriteLine(LogType.Info, "获取系统名称错误："+ ex.getMessage());
             return "";
         }
     }
@@ -363,10 +363,10 @@ public class AppHandler extends bp.difference.handler.DirectoryPageBase{
                         + "(select fk_mapdata from sys_frmattachmentdb  where refpkval='" + OID + "') and noofobj not in(" + athHiddens + ")";
             }
 
-            DataTable dt = bp.da.DBAccess.RunSQLReturnTable(sql);
-            return bp.tools.Json.ToJson(dt);
+            DataTable dt = DBAccess.RunSQLReturnTable(sql);
+            return Json.ToJson(dt);
         } catch (Exception ex) {
-            bp.da.Log.DefaultLogWriteLine(LogType.Error, "获取菜单失败：" + ex.getMessage());
+            Log.DefaultLogWriteLine(LogType.Error, "获取菜单失败：" + ex.getMessage());
             return "err@" + ex.getMessage();
         }
     }
@@ -383,11 +383,11 @@ public class AppHandler extends bp.difference.handler.DirectoryPageBase{
                     + "select mypk as \"No\",filename as \"Name\",fk_frmattachment as \"ParentNo\",'mentdb' as \"AthType\" from sys_frmattachmentdb  where refpkval='" + OID + "'"
                     + " union select mypk as \"No\", name as \"Name\",'001' as \"ParentNo\",'ment' as \"AthType\" from sys_frmattachment where fk_mapdata in"
                     + "(select fk_mapdata from sys_frmattachmentdb  where refpkval='" + OID + "')";
-            DataTable dt = bp.da.DBAccess.RunSQLReturnTable(sql);
-            return bp.tools.Json.ToJson(dt);
+            DataTable dt = DBAccess.RunSQLReturnTable(sql);
+            return Json.ToJson(dt);
         }
         catch (Exception ex){
-            bp.da.Log.DefaultLogWriteLine(LogType.Error, "获取菜单失败：" + ex.getMessage());
+            Log.DefaultLogWriteLine(LogType.Error, "获取菜单失败：" + ex.getMessage());
             return "err@"+ex.getMessage();
         }
     }
@@ -399,17 +399,17 @@ public class AppHandler extends bp.difference.handler.DirectoryPageBase{
         //根据token获取用户登录信息
         String ry_token=this.GetRequestVal("ry-token");
         String url=kg_user_url;
-        bp.da.Log.DefaultLogWriteLine(LogType.Info, "若依getInfo请求信息："+ url+";ry-token:"+ry_token);
+        Log.DefaultLogWriteLine(LogType.Info, "若依getInfo请求信息："+ url+";ry-token:"+ry_token);
         Map<String,String> headerMap=new HashMap<>();
         headerMap.put("Authorization",ry_token);
         String data= HttpClientUtil.doGetSSL(url,headerMap,null);
-        bp.da.Log.DefaultLogWriteLine(LogType.Info, "若依getInfo请求结果："+ data);
+        Log.DefaultLogWriteLine(LogType.Info, "若依getInfo请求结果："+ data);
 
         JSONObject dataJson= JSON.parseObject(data);
         if(dataJson.getString("code").equals("200")){
             //获取用户信息
             JSONObject userInfo=dataJson.getJSONObject("user");
-            bp.da.Log.DefaultLogWriteLine(LogType.Info, "若依userInfo信息："+ dataJson.getString("user"));
+            Log.DefaultLogWriteLine(LogType.Info, "若依userInfo信息："+ dataJson.getString("user"));
             //获取用户id
             String userId=userInfo.getString("userName");
             try{
@@ -443,9 +443,9 @@ public class AppHandler extends bp.difference.handler.DirectoryPageBase{
             String moduleNos="";
             String menuNos="";
             String ry_token = this.GetRequestVal("ry-token");
-            bp.da.Log.DefaultLogWriteLine(LogType.Info, "ry_token：" + ry_token);
+            Log.DefaultLogWriteLine(LogType.Info, "ry_token：" + ry_token);
             String appNo = this.GetRequestVal("appNo");
-            bp.da.Log.DefaultLogWriteLine(LogType.Info, "appNo：" + appNo);
+            Log.DefaultLogWriteLine(LogType.Info, "appNo：" + appNo);
             String isVue3 = this.GetRequestVal("isVue3");
 
             if(!DataType.IsNullOrEmpty(ry_token)){
@@ -454,7 +454,7 @@ public class AppHandler extends bp.difference.handler.DirectoryPageBase{
                 }
                 if (WebUser.getIsAdmin() == false && SystemConfig.getCCBPMRunModel() != CCBPMRunModel.SAAS) {
                     String url = kg_menu_url;
-                    bp.da.Log.DefaultLogWriteLine(LogType.Info, "若依菜单请求信息：" + url + ";ry-token:" + ry_token);
+                    Log.DefaultLogWriteLine(LogType.Info, "若依菜单请求信息：" + url + ";ry-token:" + ry_token);
                     //设置header
                     Map<String, String> headerMap = new HashMap<>();
                     headerMap.put("Authorization", ry_token);
@@ -462,7 +462,7 @@ public class AppHandler extends bp.difference.handler.DirectoryPageBase{
                     //设置params
                     Map<String, String> params = new HashMap<>();
                     String data = HttpClientUtil.doGetSSL(url, headerMap, params);
-                    bp.da.Log.DefaultLogWriteLine(LogType.Info, "若依菜单请求结果：" + data);
+                    Log.DefaultLogWriteLine(LogType.Info, "若依菜单请求结果：" + data);
 //                String data="{\n" +
 //                        "    \"msg\": \"操作成功\",\n" +
 //                        "    \"code\": 200,\n" +
@@ -561,7 +561,7 @@ public class AppHandler extends bp.difference.handler.DirectoryPageBase{
                             return "err@菜单信息为空";
                         }
                     } else {
-                        bp.da.Log.DefaultLogWriteLine(LogType.Info, "获取菜单失败：" + ryMenuDto.getMsg());
+                        Log.DefaultLogWriteLine(LogType.Info, "获取菜单失败：" + ryMenuDto.getMsg());
                         return "err@" + ryMenuDto.getMsg();
                     }
 
@@ -810,7 +810,7 @@ public class AppHandler extends bp.difference.handler.DirectoryPageBase{
             }
         }catch (Exception ex){
             ex.printStackTrace();
-            bp.da.Log.DefaultLogWriteLine(LogType.Error, ex.getMessage());
+            Log.DefaultLogWriteLine(LogType.Error, ex.getMessage());
             return "err@"+ex.getMessage();
         }
     }

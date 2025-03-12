@@ -77,7 +77,7 @@ public class Glo {
             }
         }
 
-        if (exp.contains("@") && bp.difference.SystemConfig.isBSsystem() == true)
+        if (exp.contains("@") && SystemConfig.isBSsystem() == true)
         {
             /*如果是bs*/
             for(String key : ContextHolderUtils.getRequest().getParameterMap().keySet())

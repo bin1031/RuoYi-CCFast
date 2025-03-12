@@ -232,7 +232,7 @@ public class WF_CCBill_Admin_Collection extends bp.difference.handler.DirectoryP
 		String flowNo = handler.FlowDevModel_Save();
 
 		//执行更新. 设置为不能独立启动.
-		Flow fl = new bp.wf.Flow(flowNo);
+		Flow fl = new Flow(flowNo);
 		fl.setItIsCanStart(false);
 		fl.Update();
 
@@ -258,7 +258,7 @@ public class WF_CCBill_Admin_Collection extends bp.difference.handler.DirectoryP
 		for (MapAttr attr : attrsFrom.ToJavaList())
 		{
 			//是否包含，系统字段？
-			if (bp.wf.Glo.getFlowFields().contains("," + attr.getKeyOfEn() + ",") == true)
+			if (Glo.getFlowFields().contains("," + attr.getKeyOfEn() + ",") == true)
 			{
 				continue;
 			}

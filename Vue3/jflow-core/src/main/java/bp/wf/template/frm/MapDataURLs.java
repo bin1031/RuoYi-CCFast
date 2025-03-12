@@ -39,9 +39,9 @@ public class MapDataURLs extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<MapDataURL> ToJavaList()
+	public final List<MapDataURL> ToJavaList()
 	{
-		return (java.util.List<MapDataURL>)(Object)this;
+		return (List<MapDataURL>)(Object)this;
 	}
 	/** 
 	 转化成list

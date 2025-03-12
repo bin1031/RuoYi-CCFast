@@ -127,7 +127,7 @@ public class ExportExcelUtil
 			objStreamWriter.write(strLine + System.lineSeparator());
 			strLine = "";
 		}
-		catch (java.lang.Exception e)
+		catch (Exception e)
 		{
 			flag = false;
 		}
@@ -202,7 +202,7 @@ public class ExportExcelUtil
 			}
 
 			Attrs selectedAttrs = null;
-			bp.sys.UIConfig cfg = new UIConfig(en);
+			UIConfig cfg = new UIConfig(en);
 
 			if (cfg.getShowColumns().length == 0)
 			{
@@ -406,6 +406,7 @@ public class ExportExcelUtil
 			stream = new FileInputStream(filePath);
 			Workbook wb =  WorkbookFactory.create(stream);
 			Sheet xssfSheet = wb.getSheetAt(0);
+			xssfSheet.protectSheet("123456");//设置内容保护（只读）
 
 			// 设置打印模式
 			PrintSetup printSetup = xssfSheet.getPrintSetup();
@@ -415,6 +416,7 @@ public class ExportExcelUtil
 			printSetup.setFitHeight((short)0); // 设置打印高度不适应纸张
 
 			int rowSize = xssfSheet.getPhysicalNumberOfRows();
+
 			int index = 0;
 			if (xssfSheet == null)
 				return ;
@@ -422,7 +424,7 @@ public class ExportExcelUtil
 				index++;
 				if(row == null)
 					continue;
-				if(index == rowSize){
+				if(index== rowSize){
 					for(Cell cell : row){
 						String value = cell.getStringCellValue();
 						Attr attr = attrs.GetAttrByKeyOfEn(value.replace("<","").replace(">",""));
@@ -440,8 +442,9 @@ public class ExportExcelUtil
 				}
 			}
 			// 设置标题（实现打印时每一页都有同个头部标题）
-			xssfSheet.setRepeatingRows(new CellRangeAddress(0,rowSize-2,0,xssfSheet.getRow(rowSize-2).getLastCellNum()-1));
-
+			int lastRow = rowSize-2;
+			int lastCell = xssfSheet.getRow(lastRow).getLastCellNum()-1;
+			xssfSheet.setRepeatingRows(new CellRangeAddress(0,lastRow,0,lastCell));
 
 			CellStyle style = wb.createCellStyle();
 			style.setBorderTop(BorderStyle.THIN);
@@ -449,7 +452,8 @@ public class ExportExcelUtil
 			style.setBorderLeft(BorderStyle.THIN);
 			style.setBorderRight(BorderStyle.THIN);
 			style.setAlignment(HorizontalAlignment.CENTER);
-
+			style.setVerticalAlignment(VerticalAlignment.CENTER);
+			style.setWrapText(true); // 设置自动换行
 			for(Entity en : ens.ToJavaListEn()){
 				Row row = xssfSheet.createRow(rowSize-1);
 				int celIdx = 0;
@@ -488,6 +492,9 @@ public class ExportExcelUtil
 			wb.write(out);
 			out.close();
 
+			File file = new File(filePath);
+			file.setReadOnly();
+			file.setWritable(false,false);
 		} catch (Exception e)
 		{
 			e.printStackTrace();
@@ -496,7 +503,6 @@ public class ExportExcelUtil
 				stream.close();
 			}
 		}
-
 
 		return;
 	}

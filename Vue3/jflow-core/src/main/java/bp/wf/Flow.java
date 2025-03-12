@@ -26,7 +26,7 @@ import java.time.*;
  记录了流程的信息．
  流程的编号，名称，建立时间．
  */
-public class Flow extends bp.en.EntityNoName
+public class Flow extends EntityNoName
 {
 
 	///#region 参数属性.
@@ -461,7 +461,7 @@ public class Flow extends bp.en.EntityNoName
 			isDelDraft = true;
 
 		//开始节点.
-		bp.wf.Node nd = new bp.wf.Node(this.getStartNodeID());
+		Node nd = new Node(this.getStartNodeID());
 
 		//从草稿里看看是否有新工作？
 		Work wk = nd.getHisWork();
@@ -607,7 +607,7 @@ public class Flow extends bp.en.EntityNoName
 					rpt.RetrieveFromDBSources();
 					rpt.setFID(0);
 					rpt.setFlowStartRDT(DataType.getCurrentDateTime());
-					rpt.setTitle(bp.wf.WorkFlowBuessRole.GenerTitle(this, wk));
+					rpt.setTitle(WorkFlowBuessRole.GenerTitle(this, wk));
 					//WebUser.getNo() + "," + bp.web.WebUser.getName() + "在" + DataType.getCurrentDate()CNOfShort + "发起.";
 					rpt.setWFState(WFState.Blank);
 					rpt.setFlowStarter(emp.getUserID());
@@ -646,7 +646,7 @@ public class Flow extends bp.en.EntityNoName
 					rpt.setFlowStartRDT(DataType.getCurrentDateTime());
 					rpt.setFlowEnderRDT(DataType.getCurrentDateTime());
 
-					rpt.setTitle(bp.wf.WorkFlowBuessRole.GenerTitle(this, wk));
+					rpt.setTitle(WorkFlowBuessRole.GenerTitle(this, wk));
 					// rpt.Title = WebUser.getNo() + "," + bp.web.WebUser.getName() + "在" + DataType.getCurrentDate()CNOfShort + "发起.";
 
 					rpt.setWFState(WFState.Blank);
@@ -690,7 +690,7 @@ public class Flow extends bp.en.EntityNoName
 					rpt.setFlowStartRDT(DataType.getCurrentDateTime());
 					rpt.setFlowEnderRDT(DataType.getCurrentDateTime());
 					rpt.setFlowEnder(WebUser.getNo());
-					rpt.setWFState(bp.wf.WFState.forValue(0));
+					rpt.setWFState(WFState.forValue(0));
 					rpt.setFlowEndNode(nd.getNodeID());
 					rpt.setFlowStarter(WebUser.getNo());
 					rpt.InsertAsOID(wk.getOID());
@@ -919,7 +919,7 @@ public class Flow extends bp.en.EntityNoName
 
 
 			///#region 从调用的节点上copy.
-			bp.wf.Node fromNd = new bp.wf.Node(Integer.parseInt(PNodeIDStr));
+			Node fromNd = new Node(Integer.parseInt(PNodeIDStr));
 			Work wkFrom = fromNd.getHisWork();
 			wkFrom.setOID(PWorkID);
 			if (wkFrom.RetrieveFromDBSources() == 0)
@@ -996,7 +996,7 @@ public class Flow extends bp.en.EntityNoName
 				//要处理单据编号 BillNo .
 				if (!Objects.equals(this.getBillNoFormat(), ""))
 				{
-					rpt.SetValByKey(GERptAttr.BillNo, bp.wf.WorkFlowBuessRole.GenerBillNo(this.getBillNoFormat(), rpt.getOID(), rpt, this.getPTable()));
+					rpt.SetValByKey(GERptAttr.BillNo, WorkFlowBuessRole.GenerBillNo(this.getBillNoFormat(), rpt.getOID(), rpt, this.getPTable()));
 
 					//设置单据编号.
 					wk.SetValByKey(GERptAttr.BillNo, rpt.getBillNo());
@@ -1091,7 +1091,7 @@ public class Flow extends bp.en.EntityNoName
 							dtlData.Copy(geDtlFromData);
 							dtlData.setRefPK(String.valueOf(wk.getOID()));
 							dtlData.setFID(wk.getOID());
-							if (this.getNo().equals(PFlowNo) == false && (this.getStartLimitRole() == bp.wf.StartLimitRole.OnlyOneSubFlow))
+							if (this.getNo().equals(PFlowNo) == false && (this.getStartLimitRole() == StartLimitRole.OnlyOneSubFlow))
 							{
 								dtlData.SaveAsOID(geDtlFromData.getOID()); //为子流程的时候，仅仅允许被调用1次.
 							}
@@ -1299,7 +1299,7 @@ public class Flow extends bp.en.EntityNoName
 			if (DataType.IsNullOrEmpty(billNo) == true)
 			{
 				//生成单据编号.
-				rpt.setBillNo(bp.wf.WorkFlowBuessRole.GenerBillNo(billNoFormat, rpt.getOID(), rpt, this.getPTable()));
+				rpt.setBillNo(WorkFlowBuessRole.GenerBillNo(billNoFormat, rpt.getOID(), rpt, this.getPTable()));
 				if (wk.getRow().containsKey(GERptAttr.BillNo) == true)
 				{
 					wk.SetValByKey(GERptAttr.BillNo, rpt.getBillNo());
@@ -1384,11 +1384,12 @@ public class Flow extends bp.en.EntityNoName
 		gwf.setDeptNo(WebUser.getDeptNo());
 		gwf.setDeptName(WebUser.getDeptName());
 		gwf.setRDT(DataType.getCurrentDateTimess());
+		gwf.setSendDT("");
 		gwf.setTitle(rpt.getTitle());
 		gwf.setBillNo(rpt.getBillNo());
 		if (gwf.getTitle().contains("@") == true)
 		{
-			gwf.setTitle(bp.wf.WorkFlowBuessRole.GenerTitle(this, rpt));
+			gwf.setTitle(WorkFlowBuessRole.GenerTitle(this, rpt));
 		}
 		if (DataType.IsNullOrEmpty(PNodeIDStr) == false && DataType.IsNullOrEmpty(PWorkIDStr) == false)
 		{
@@ -1520,7 +1521,7 @@ public class Flow extends bp.en.EntityNoName
 				}
 
 				WebUser.SignInOfGener(emp, "CH", false, false, null, null);
-				String info_send = bp.wf.Dev2Interface.Node_StartWork(this.getNo(), null, null, 0, null, 0, null).ToMsgOfText();
+				String info_send = Dev2Interface.Node_StartWork(this.getNo(), null, null, 0, null, 0, null).ToMsgOfText();
 				if (!Objects.equals(WebUser.getNo(), "admin"))
 				{
 					emp = new Emp("admin");
@@ -2571,7 +2572,7 @@ public class Flow extends bp.en.EntityNoName
 					Files.copy(Paths.get(SystemConfig.getPathOfDataUser() + "/CyclostyleFile/" + tmp.getMyPK() + ".rtf"), Paths.get(path + "/" + tmp.getMyPK() + ".rtf"), StandardCopyOption.COPY_ATTRIBUTES, StandardCopyOption.REPLACE_EXISTING);
 				}
 			}
-			catch (java.lang.Exception e)
+			catch (Exception e)
 			{
 				pks += "@" + tmp.getPKVal();
 				tmp.Delete();
@@ -2881,7 +2882,7 @@ public class Flow extends bp.en.EntityNoName
 
 			//修复标题字段。
 			WorkNode wn = new WorkNode(startWork, this.getHisStartNode());
-			rpt.setTitle(bp.wf.WorkFlowBuessRole.GenerTitle(this, startWork));
+			rpt.setTitle(WorkFlowBuessRole.GenerTitle(this, startWork));
 			//try
 			//{
 			//    TimeSpan ts = endWK.RDT_DateTime - startWork.RDT_DateTime;
@@ -2998,7 +2999,7 @@ public class Flow extends bp.en.EntityNoName
 
 		//生成该节点的 nds 比如  "'ND101','ND102','ND103'"
 		String ndsstrs = "";
-		for (bp.wf.Node nd : nds.ToJavaList())
+		for (Node nd : nds.ToJavaList())
 		{
 			ndsstrs += "'ND" + nd.getNodeID() + "',";
 		}
@@ -3622,14 +3623,14 @@ public class Flow extends bp.en.EntityNoName
 
 
 	///#region 执行流程事件.
-	private bp.wf.FlowEventBase _FDEventEntity = null;
+	private FlowEventBase _FDEventEntity = null;
 	/**
 	 节点实体类，没有就返回为空.
 	 */
-	public final bp.wf.FlowEventBase getFEventEntity() throws Exception {
+	public final FlowEventBase getFEventEntity() throws Exception {
 		if (_FDEventEntity == null && DataType.IsNullOrEmpty(this.getFlowMark()) == false && DataType.IsNullOrEmpty(this.getFlowEventEntity()) == false)
 		{
-			_FDEventEntity = bp.wf.Glo.GetFlowEventEntityByEnName(this.getFlowEventEntity());
+			_FDEventEntity = Glo.GetFlowEventEntityByEnName(this.getFlowEventEntity());
 		}
 		return _FDEventEntity;
 	}
@@ -3917,16 +3918,16 @@ public class Flow extends bp.en.EntityNoName
 	/**
 	 flow data 数据
 	 */
-	public final bp.wf.GERpt getHisGERpt() throws Exception {
+	public final GERpt getHisGERpt() throws Exception {
 		try
 		{
-			bp.wf.GERpt wk = new bp.wf.GERpt("ND" + Integer.parseInt(this.getNo()) + "Rpt");
+			GERpt wk = new GERpt("ND" + Integer.parseInt(this.getNo()) + "Rpt");
 			return wk;
 		}
-		catch (java.lang.Exception e)
+		catch (Exception e)
 		{
 			this.DoCheck();
-			bp.wf.GERpt wk1 = new bp.wf.GERpt("ND" + Integer.parseInt(this.getNo()) + "Rpt");
+			GERpt wk1 = new GERpt("ND" + Integer.parseInt(this.getNo()) + "Rpt");
 			return wk1;
 		}
 	}
@@ -3970,11 +3971,11 @@ public class Flow extends bp.en.EntityNoName
 		//获得事件实体.
 		if (DataType.IsNullOrEmpty(this.getFlowMark()) == true)
 		{
-			this.setFlowEventEntity(bp.wf.Glo.GetFlowEventEntityStringByFlowMark(this.getNo()));
+			this.setFlowEventEntity(Glo.GetFlowEventEntityStringByFlowMark(this.getNo()));
 		}
 		else
 		{
-			this.setFlowEventEntity(bp.wf.Glo.GetFlowEventEntityStringByFlowMark(this.getFlowMark()));
+			this.setFlowEventEntity(Glo.GetFlowEventEntityStringByFlowMark(this.getFlowMark()));
 		}
 
 		DBAccess.RunSQL("UPDATE WF_Node SET FlowName='" + this.getName() + "' WHERE FK_Flow='" + this.getNo() + "'");
@@ -4192,7 +4193,7 @@ public class Flow extends bp.en.EntityNoName
 				MapData md = new MapData(nd.getFrmID());
 				DBAccess.RunSQL("DELETE FROM " + md.getPTable() + " WHERE OID in (" + mysql + ")");
 			}
-			catch (java.lang.Exception e)
+			catch (Exception e)
 			{
 			}
 		}
@@ -4231,7 +4232,7 @@ public class Flow extends bp.en.EntityNoName
 		//判断当前的流程是否为主版本，不是主版本不能删除表单数据
 		if (DBAccess.IsExitsObject(this.getPTable()) && DataType.IsNullOrEmpty(this.getFlowSortNo())==false)
 		{
-			DBAccess.RunSQL("DELETE FROM " + this.getPTable());
+			//DBAccess.RunSQL("DELETE FROM " + this.getPTable());
 		}
 
 		if (DBAccess.IsExitsTableCol("WF_CH", "FlowNo"))
@@ -4242,7 +4243,7 @@ public class Flow extends bp.en.EntityNoName
 		//DBAccess.RunSQL("DELETE FROM Sys_MapExt WHERE FK_MapData LIKE 'ND"+int.Parse(this.getNo())+"%'" );
 
 		//删除节点数据。
-		Nodes nds = new Nodes(this.getNo());
+		/*Nodes nds = new Nodes(this.getNo());
 		for (Node nd : nds.ToJavaList())
 		{
 			try
@@ -4265,8 +4266,8 @@ public class Flow extends bp.en.EntityNoName
 				{
 				}
 			}
-		}
-		MapDtls mydtls = new MapDtls("ND" + Integer.parseInt(this.getNo()) + "Rpt");
+		}*/
+		/*MapDtls mydtls = new MapDtls("ND" + Integer.parseInt(this.getNo()) + "Rpt");
 		for (MapDtl dtl : mydtls.ToJavaList())
 		{
 			try
@@ -4276,7 +4277,7 @@ public class Flow extends bp.en.EntityNoName
 			catch (java.lang.Exception e4)
 			{
 			}
-		}
+		}*/
 		return "删除成功...";
 	}
 
@@ -4284,7 +4285,7 @@ public class Flow extends bp.en.EntityNoName
 		//获取当前流程的模板数据
 		String path = this.GenerFlowXmlTemplete();
 		;
-		bp.wf.Flow flow = TemplateGlo.LoadFlowTemplate(this.getFlowSortNo(), path, ImpFlowTempleteModel.AsNewFlow, null);
+		Flow flow = TemplateGlo.LoadFlowTemplate(this.getFlowSortNo(), path, ImpFlowTempleteModel.AsNewFlow, null);
 		flow.DoCheck(); //要执行一次检查.
 		return flow.getNo();
 	}
@@ -4301,7 +4302,7 @@ public class Flow extends bp.en.EntityNoName
 
 		//删除数据库中的垃圾数据
 		DoDelData();
-		if (bp.wf.Glo.getCCBPMRunModel() != CCBPMRunModel.Single)
+		if (Glo.getCCBPMRunModel() != CCBPMRunModel.Single)
 		{
 			this.setOrgNo(WebUser.getOrgNo());
 		}
@@ -4320,9 +4321,9 @@ public class Flow extends bp.en.EntityNoName
 		if ( DataType.IsNullOrEmpty(this.getFlowSortNo()) == true)
 		{
 			String treeNo = "";
-			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+			if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 				treeNo = WebUser.getOrgNo();
-			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
+			if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
 			{
 				String sql = "SELECT No FROM WF_FlowSort WHERE OrgNo='" + WebUser.getNo() + "'";
 				treeNo = DBAccess.RunSQLReturnStringIsNull(sql, "");
@@ -4332,7 +4333,7 @@ public class Flow extends bp.en.EntityNoName
 					treeNo = DBAccess.RunSQLReturnStringIsNull(sql, "");
 				}
 			}
-			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+			if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
 			{
 				String sql = "SELECT No FROM WF_FlowSort ";
 				treeNo = DBAccess.RunSQLReturnStringIsNull(sql, "");
@@ -4617,7 +4618,7 @@ public class Flow extends bp.en.EntityNoName
 		this.setFlowMark(mark);
 		this.setNo(flowNo);
 		String sql = "";
-		if (bp.difference.SystemConfig.getCCBPMRunModel()  == CCBPMRunModel.Single)
+		if (SystemConfig.getCCBPMRunModel()  == CCBPMRunModel.Single)
 			sql = "SELECT No,Name FROM WF_Flow WHERE   FlowMark='" + this.getFlowMark() + "' AND No!='" + this.getNo() + "' AND PTable!='"+this.getPTable()+"'";
 		else
 			sql = "SELECT No,Name FROM WF_Flow WHERE OrgNo='" + WebUser.getOrgNo() + "' AND FlowMark='" + this.getFlowMark() + "' AND No!='" + this.getNo() + "' AND PTable!='"+this.getPTable()+"'";

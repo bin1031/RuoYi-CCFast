@@ -143,7 +143,7 @@ public class WebUser {
         //解决没有部门编号的问题.
         if (DataType.IsNullOrEmpty(em.getOrgNo()) == false && DataType.IsNullOrEmpty(em.getDeptNo()) == true)
         {
-            bp.port.DeptEmp de = new bp.port.DeptEmp();
+            DeptEmp de = new DeptEmp();
             de.SetValByKey("FK_Dept", em.getOrgNo());
             de.SetValByKey("FK_Emp", em.getNo());
             de.SetValByKey("OrgNo", em.getOrgNo());
@@ -162,9 +162,9 @@ public class WebUser {
             if (DataType.IsNullOrEmpty(deptNo) == true) {
                 if ("Guest".equals(em.getNo()) == true)
                 {
-                    if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+                    if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
                     {
-                        bp.port.DeptEmp de = new bp.port.DeptEmp();
+                        DeptEmp de = new DeptEmp();
                         de.SetValByKey("FK_Dept", "ccs");
                         de.SetValByKey("FK_Emp", "Guest");
                         de.Insert();
@@ -182,7 +182,7 @@ public class WebUser {
             }
         }
 
-        bp.port.Dept dept = new Dept();
+        Dept dept = new Dept();
         dept.SetValByKey("No", em.getDeptNo());
         if (dept.RetrieveFromDBSources() == 0) {
             throw new RuntimeException(
@@ -221,7 +221,7 @@ public class WebUser {
             ContextHolderUtils.addCookie("FK_Dept", em.getDeptNo());
 
             //设置组织编号.
-            if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
+            if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
                 ContextHolderUtils.addCookie("OrgNo", em.getOrgNo());
 
             ContextHolderUtils.addCookie("Tel", em.getTel());
@@ -258,11 +258,11 @@ public class WebUser {
             }
             return str;
         } else {
-            if (bp.pub.Current.Session.get(key) == null || bp.pub.Current.Session.get(key).toString().equals("")) {
-                bp.pub.Current.Session.put(key, isNullAsVal);
+            if (Current.Session.get(key) == null || Current.Session.get(key).toString().equals("")) {
+                Current.Session.put(key, isNullAsVal);
                 return isNullAsVal;
             } else {
-                return (String) bp.pub.Current.Session.get(key);
+                return (String) Current.Session.get(key);
             }
         }
     }
@@ -340,7 +340,7 @@ public class WebUser {
                 ContextHolderUtils.addCookie("Lang", "");
                 ContextHolderUtils.addCookie("Auth", "");
             }
-        } catch (java.lang.Exception e2) {
+        } catch (Exception e2) {
         }
     }
 
@@ -434,7 +434,7 @@ public class WebUser {
 				WebUser.setDeptNameOfFull(val);
 				return val;
 			}
-			catch (java.lang.Exception e)
+			catch (Exception e)
 			{
 				val = WebUser.getDeptName();
 			}
@@ -508,12 +508,12 @@ public class WebUser {
     public static String getDeptParentNo() throws Exception {
         String val = getItemValue("DeptParentNo");
         if (DataType.IsNullOrEmpty(val)) {
-            if (bp.web.WebUser.getDeptNo() == null) {
+            if (WebUser.getDeptNo() == null) {
                 throw new RuntimeException("@err-001 DeptParentNo, FK_Dept 登录信息丢失。");
             }
 
-            Dept dept = new Dept(bp.web.WebUser.getDeptNo());
-            bp.web.WebUser.setDeptParentNo(dept.getParentNo());
+            Dept dept = new Dept(WebUser.getDeptNo());
+            WebUser.setDeptParentNo(dept.getParentNo());
             return dept.getParentNo();
         }
         return val;
@@ -544,7 +544,7 @@ public class WebUser {
             }
             if (valKey.equals("No") && DataType.IsNullOrEmpty(v) == true)
                 return "";
-        } catch (java.lang.Exception e) {
+        } catch (Exception e) {
 
         }
 
@@ -563,7 +563,7 @@ public class WebUser {
                 return "";
             }
             return val;
-        } catch (java.lang.Exception e2) {
+        } catch (Exception e2) {
             e2.printStackTrace();
             return "";
         }
@@ -662,7 +662,7 @@ public class WebUser {
      * 名称
      */
     public static String getName() {
-		String no = bp.web.WebUser.getNo();
+		String no = WebUser.getNo();
 
 		String val = getItemValue("Name");
         if(DataType.IsNullOrEmpty(val))

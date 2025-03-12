@@ -435,7 +435,7 @@ public class WF_Admin_CCBPMDesigner extends bp.difference.handler.DirectoryPageB
 			try
 			{
 				// 执行升级
-				String str = Glo.UpdataCCFlowVer();
+				String str = Upgrader.UpdataCCFlowVer();
 				if (str == null)
 				{
 					str = "";
@@ -505,7 +505,7 @@ public class WF_Admin_CCBPMDesigner extends bp.difference.handler.DirectoryPageB
 			/*  如果都有值，就需要他登录。 */
 			try
 			{
-				String str = Glo.UpdataCCFlowVer();
+				String str = Upgrader.UpdataCCFlowVer();
 				Dev2Interface.Port_LoginByToken(sid);
 				if (this.getFlowNo() == null)
 				{
@@ -525,10 +525,10 @@ public class WF_Admin_CCBPMDesigner extends bp.difference.handler.DirectoryPageB
 		try
 		{
 			// 执行升级
-			String str = Glo.UpdataCCFlowVer();
+			String str = Upgrader.UpdataCCFlowVer();
 			if (str == null)
 			{
-				str = "准备完毕,欢迎登录,当前小版本号为:" + Glo.Ver;
+				str = "准备完毕,欢迎登录,当前小版本号为:" + Upgrader.Ver;
 			}
 			return str;
 		}

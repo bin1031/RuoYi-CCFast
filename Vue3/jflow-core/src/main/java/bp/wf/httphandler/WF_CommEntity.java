@@ -938,7 +938,7 @@ public class WF_CommEntity extends bp.difference.handler.DirectoryPageBase {
         if (SystemConfig.isUploadFileToFTP() == true) {
 
             //临时存储位置
-            String tempFile = SystemConfig.getPathOfTemp() + bp.da.DBAccess.GenerGUID() + "." + en.GetValByKey("MyFileExt");
+            String tempFile = SystemConfig.getPathOfTemp() + DBAccess.GenerGUID() + "." + en.GetValByKey("MyFileExt");
 
             if ((new File(tempFile)).isFile() == true) {
                 (new File(tempFile)).delete();
@@ -950,7 +950,7 @@ public class WF_CommEntity extends bp.difference.handler.DirectoryPageBase {
             //删除临时文件
             (new File(tempFile)).delete();
         } else {
-            bp.wf.httphandler.HttpHandlerGlo.DownloadFile(filePath, fileName + "." + fileExt);
+            HttpHandlerGlo.DownloadFile(filePath, fileName + "." + fileExt);
         }
     }
 
@@ -1088,7 +1088,7 @@ public class WF_CommEntity extends bp.difference.handler.DirectoryPageBase {
             String filePath = fileManager.getMyFilePath();
             String fileName = fileManager.getMyFileName();
             //临时存储位置
-            String tempFile = SystemConfig.getPathOfTemp() + bp.da.DBAccess.GenerGUID() + "." + fileManager.getMyFileExt();
+            String tempFile = SystemConfig.getPathOfTemp() + DBAccess.GenerGUID() + "." + fileManager.getMyFileExt();
             if ((new File(tempFile)).isFile() == true) {
                 (new File(tempFile)).delete();
             }
@@ -1097,7 +1097,7 @@ public class WF_CommEntity extends bp.difference.handler.DirectoryPageBase {
             //删除临时文件
             (new File(tempFile)).delete();
         } else {
-            bp.wf.httphandler.HttpHandlerGlo.DownloadFile(fileManager.getMyFilePath(), fileManager.getMyFileName() + "." + fileManager.getMyFileExt());
+            HttpHandlerGlo.DownloadFile(fileManager.getMyFilePath(), fileManager.getMyFileName() + "." + fileManager.getMyFileExt());
         }
     }
 
@@ -1310,11 +1310,11 @@ public class WF_CommEntity extends bp.difference.handler.DirectoryPageBase {
                     try {
                         sql = "SELECT COUNT(*) as NUM FROM " + vsM.getEnsOfMM().getNewEntity().getEnMap().getPhysicsTable() + " WHERE " + vsM.getAttrOfOneInMM() + "='" + en.getPKVal() + "'";
                         i = DBAccess.RunSQLReturnValInt(sql);
-                    } catch (java.lang.Exception e) {
+                    } catch (Exception e) {
                         sql = "SELECT COUNT(*) as NUM FROM " + vsM.getEnsOfMM().getNewEntity().getEnMap().getPhysicsTable() + " WHERE " + vsM.getAttrOfOneInMM() + "=" + en.getPKVal();
                         try {
                             i = DBAccess.RunSQLReturnValInt(sql);
-                        } catch (java.lang.Exception e2) {
+                        } catch (Exception e2) {
                             vsM.getEnsOfMM().getNewEntity().CheckPhysicsTable();
                         }
                     }
@@ -1351,10 +1351,10 @@ public class WF_CommEntity extends bp.difference.handler.DirectoryPageBase {
 
                 try {
                     i = DBAccess.RunSQLReturnValInt("SELECT COUNT(*) FROM " + enDtl.Ens.getNewEntity().getEnMap().getPhysicsTable() + " WHERE " + enDtl.RefKey + "='" + en.getPKVal() + "'");
-                } catch (java.lang.Exception e3) {
+                } catch (Exception e3) {
                     try {
                         i = DBAccess.RunSQLReturnValInt("SELECT COUNT(*) FROM " + enDtl.Ens.getNewEntity().getEnMap().getPhysicsTable() + " WHERE " + enDtl.RefKey + "=" + en.getPKVal());
-                    } catch (java.lang.Exception e4) {
+                    } catch (Exception e4) {
                         enDtl.Ens.getNewEntity().CheckPhysicsTable();
                     }
                 }

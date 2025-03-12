@@ -281,11 +281,11 @@ public class GenerWorkFlowView extends Entity
 		return WFState.forValue(this.GetValIntByKey(GenerWorkFlowViewAttr.WFState));
 	}
 	public final void setWFState(WFState value)throws Exception
-	{if (value == bp.wf.WFState.CompleteEnd)
+	{if (value == WFState.CompleteEnd)
 		{
 			SetValByKey(GenerWorkFlowViewAttr.WFSta, WFSta.Complete.getValue());
 		}
-		else if (value == bp.wf.WFState.Delete)
+		else if (value == WFState.Delete)
 		{
 			SetValByKey(GenerWorkFlowViewAttr.WFSta, WFSta.Etc.getValue());
 		}
@@ -395,7 +395,7 @@ public class GenerWorkFlowView extends Entity
 	 重写基类方法
 	*/
 	@Override
-	public bp.en.Map getEnMap() {
+	public Map getEnMap() {
 		if (this.get_enMap() != null)
 		{
 			return this.get_enMap();

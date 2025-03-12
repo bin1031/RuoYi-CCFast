@@ -75,9 +75,9 @@ public class TeamTypes extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<TeamType> ToJavaList()
+	public final List<TeamType> ToJavaList()
 	{
-		return (java.util.List<TeamType>)(Object)this;
+		return (List<TeamType>)(Object)this;
 	}
 	/** 
 	 转化成list

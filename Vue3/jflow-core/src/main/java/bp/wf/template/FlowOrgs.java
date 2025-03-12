@@ -40,9 +40,9 @@ public class FlowOrgs extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<FlowOrg> ToJavaList()
+	public final List<FlowOrg> ToJavaList()
 	{
-		return (java.util.List<FlowOrg>)(Object)this;
+		return (List<FlowOrg>)(Object)this;
 	}
 	/** 
 	 转化成list

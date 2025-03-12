@@ -341,7 +341,7 @@ public class SysEnums extends Entities
 			ps.Add("p", val);
 			return en.RunSQL(ps);
 		}
-		catch (java.lang.Exception e)
+		catch (Exception e)
 		{
 			Entity en = this.getNewEntity();
 			en.CheckPhysicsTable();
@@ -391,9 +391,9 @@ public class SysEnums extends Entities
 	 
 	 @return List
 	*/
-	public final java.util.List<SysEnum> ToJavaList()
+	public final List<SysEnum> ToJavaList()
 	{
-		return (java.util.List<SysEnum>)(Object)this;
+		return (List<SysEnum>)(Object)this;
 	}
 	/** 
 	 转化成list

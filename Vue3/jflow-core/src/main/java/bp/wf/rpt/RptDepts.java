@@ -40,8 +40,8 @@ public class RptDepts extends Entities {
      *
      * @return List
      */
-    public final java.util.List<RptDept> ToJavaList() {
-        return (java.util.List<RptDept>) (Object) this;
+    public final List<RptDept> ToJavaList() {
+        return (List<RptDept>) (Object) this;
     }
 
     /**

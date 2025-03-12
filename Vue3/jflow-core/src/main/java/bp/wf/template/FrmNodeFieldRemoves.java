@@ -39,9 +39,9 @@ public class FrmNodeFieldRemoves extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<FrmNodeFieldRemove> ToJavaList()
+	public final List<FrmNodeFieldRemove> ToJavaList()
 	{
-		return (java.util.List<FrmNodeFieldRemove>)(Object)this;
+		return (List<FrmNodeFieldRemove>)(Object)this;
 	}
 	/** 
 	 转化成list

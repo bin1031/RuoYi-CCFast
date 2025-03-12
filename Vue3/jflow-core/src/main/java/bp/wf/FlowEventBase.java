@@ -543,7 +543,7 @@ public abstract class FlowEventBase
 				{
 					r.put(s, ap.GetValStrByKey(s));
 				}
-				catch (java.lang.Exception e)
+				catch (Exception e)
 				{
 					r.SetValByKey(s, ap.GetValStrByKey(s));
 				}

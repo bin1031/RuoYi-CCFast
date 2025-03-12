@@ -38,9 +38,9 @@ public class WFEmps extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<WFEmp> ToJavaList()
+	public final List<WFEmp> ToJavaList()
 	{
-		return (java.util.List<WFEmp>)(Object)this;
+		return (List<WFEmp>)(Object)this;
 	}
 	/** 
 	 转化成list

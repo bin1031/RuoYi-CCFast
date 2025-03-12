@@ -50,9 +50,9 @@ public class SubFlowHands extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<SubFlowHand> ToJavaList()
+	public final List<SubFlowHand> ToJavaList()
 	{
-		return (java.util.List<SubFlowHand>)(Object)this;
+		return (List<SubFlowHand>)(Object)this;
 	}
 	/** 
 	 转化成list

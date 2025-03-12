@@ -51,7 +51,7 @@ public class UpdateCCFlow extends Method
 			return "非法的用户执行。";
 		}
 
-		Glo.UpdataCCFlowVer();
+		Upgrader.UpdataCCFlowVer();
 
 		return "执行成功,系统已经修复了最新版本的数据库.";
 	}

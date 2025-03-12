@@ -34,9 +34,9 @@ public class Windows extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<Window> ToJavaList()
+	public final List<Window> ToJavaList()
 	{
-		return (java.util.List<Window>)(Object)this;
+		return (List<Window>)(Object)this;
 	}
 	/** 
 	 转化成list
@@ -73,7 +73,7 @@ public class Windows extends EntitiesMyPK
 			}
 
 			//从实例里面获取window..
-			bp.en.Entity tempVar = windows.Filter(WindowAttr.WindowTemplateNo, en.getNo());
+			Entity tempVar = windows.Filter(WindowAttr.WindowTemplateNo, en.getNo());
 			Window window = tempVar instanceof Window ? (Window)tempVar : null;
 			if (window == null)
 			{

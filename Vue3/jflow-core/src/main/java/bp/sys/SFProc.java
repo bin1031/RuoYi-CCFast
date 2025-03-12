@@ -217,7 +217,7 @@ public class SFProc extends EntityNoName
 		map.AddTBStringPK(SFTableAttr.No, null, "表英文名称", true, false, 1, 200, 20);
 		map.AddTBString(SFTableAttr.Name, null, "表中文名称", true, false, 0, 200, 20);
 
-		map.AddDDLEntities(SFTableAttr.FK_SFDBSrc, "local", "数据源", new bp.sys.SFDBSrcs(), true);
+		map.AddDDLEntities(SFTableAttr.FK_SFDBSrc, "local", "数据源", new SFDBSrcs(), true);
 
 		map.AddDDLStringEnum("RequestMethod", "Get", "请求模式", "@Get=Get@POST=POST", true);
 
@@ -259,7 +259,7 @@ public class SFProc extends EntityNoName
 		try {
 			SFDBSrc mysrc = new SFDBSrc(this.getFK_SFDBSrc());
 
-			ResultObj objDB = bp.en.OverrideFile.Data_WebApi(null, this.getRequestMethod(), this.getFK_SFDBSrc(), this.getSelectStatement(),
+			ResultObj objDB = OverrideFile.Data_WebApi(null, this.getRequestMethod(), this.getFK_SFDBSrc(), this.getSelectStatement(),
 					this.getParamAlia(), this.getPostDoc(), this.getHeaderDoc());
 			if (objDB.code != 200)
 				return objDB.message;
@@ -325,7 +325,7 @@ public class SFProc extends EntityNoName
 	public final String ExecWebApi(Hashtable ht) throws Exception {
 		try
 		{
-			ResultObj obj = bp.en.OverrideFile.Data_WebApi(ht, this.getRequestMethod(), this.getFK_SFDBSrc(),
+			ResultObj obj = OverrideFile.Data_WebApi(ht, this.getRequestMethod(), this.getFK_SFDBSrc(),
 					this.getSelectStatement(), this.getParamAlia(), this.getPostDoc(), this.getHeaderDoc());
 			return "" + this.GetValByKey("MsgOfOK") + " -:" + obj.data;
 		}

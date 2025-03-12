@@ -680,7 +680,7 @@ public class CCFormAPI
 		{
 			nodeid = Integer.parseInt(frmID);
 		}
-		catch (java.lang.Exception e)
+		catch (Exception e)
 		{
 			//转化不成功就是不是节点表单字段.
 			return "error:只能节点表单才可以使用审核分组组件。";
@@ -1759,7 +1759,7 @@ public class CCFormAPI
 		obj.DoQuery(SysEnumMainAttr.No, pageSize, pageNumber);
 
 		//转化成json.
-		return bp.tools.Json.ToJson(sftables.ToDataTableField());
+		return Json.ToJson(sftables.ToDataTableField());
 		// return BP.Tools.Entitis2Json.ConvertEntitis2GridJsonOnlyData(sftables, RowCount);
 	}
 	/**

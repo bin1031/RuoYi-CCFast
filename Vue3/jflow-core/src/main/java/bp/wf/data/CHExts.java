@@ -39,9 +39,9 @@ public class CHExts extends Entities
 	 
 	 @return List
 	*/
-	public final java.util.List<CHExt> ToJavaList()throws Exception
+	public final List<CHExt> ToJavaList()throws Exception
 	{
-		return (java.util.List<CHExt>)(Object)this;
+		return (List<CHExt>)(Object)this;
 	}
 	/** 
 	 转化成list

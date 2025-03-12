@@ -136,6 +136,7 @@ public class GroupField extends EntityOID
 		map.AddTBString("Icon", null, "图标", true, true, 0, 128, 20, true);
 		map.AddTBInt(GroupFieldAttr.Idx, 99, "顺序号", true, false);
 		map.AddTBString(MapAttrAttr.GUID, null, "GUID", true, true, 0, 128, 20, true);
+		map.AddTBInt("Show46Col", 0, "显示46列", true, false);
 		map.AddTBAtParas(3000);
 
 		map.AddLang(); //增加多语言.
@@ -297,7 +298,7 @@ public class GroupField extends EntityOID
 			String sql = "SELECT MAX(Idx) FROM " + this.getEnMap().getPhysicsTable() + " WHERE FrmID='" + this.getFrmID() + "'";
 			this.setIdx(DBAccess.RunSQLReturnValInt(sql, 0) + 1);
 		}
-		catch (java.lang.Exception e)
+		catch (Exception e)
 		{
 			this.setIdx(1);
 		}

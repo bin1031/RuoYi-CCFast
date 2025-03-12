@@ -142,8 +142,8 @@ public class QueryObject
 		this.HisDBType = en.getEnMap().getEnDBUrl().getDBType();
 		this.HisDBUrlType = en.getEnMap().getEnDBUrl().getDBUrlType();
 	}
-	public bp.da.DBType HisDBType = DBType.MSSQL;
-	public bp.da.DBUrlType HisDBUrlType = DBUrlType.AppCenterDSN;
+	public DBType HisDBType = DBType.MSSQL;
+	public DBUrlType HisDBUrlType = DBUrlType.AppCenterDSN;
 
 	public final String getHisVarStr()
 	{
@@ -168,7 +168,7 @@ public class QueryObject
 	 param len 长度
 	 * @throws Exception
 	*/
-	public final void AddWhereLen(String attr, String exp, int len, bp.da.DBType dbtype) throws Exception
+	public final void AddWhereLen(String attr, String exp, int len, DBType dbtype) throws Exception
 	{
 		this.setSQL("(" + SystemConfig.getAppCenterDBLengthStr() + "(" + attr2Field(attr) + " ) " + exp + " '" + String.valueOf(len) + "')");
 	}
@@ -1044,7 +1044,7 @@ public class QueryObject
 					this._en.CheckPhysicsTable();
 				}
 			}
-			catch (java.lang.Exception e)
+			catch (Exception e)
 			{
 			}
 			throw ex;
@@ -1539,7 +1539,7 @@ public class QueryObject
 					this._en.CheckPhysicsTable();
 				}
 			}
-			catch (java.lang.Exception e)
+			catch (Exception e)
 			{
 			}
 			throw ex;

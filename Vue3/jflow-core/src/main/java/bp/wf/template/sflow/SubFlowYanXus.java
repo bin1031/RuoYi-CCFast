@@ -47,9 +47,9 @@ public class SubFlowYanXus extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<SubFlowYanXu> ToJavaList()
+	public final List<SubFlowYanXu> ToJavaList()
 	{
-		return (java.util.List<SubFlowYanXu>)(Object)this;
+		return (List<SubFlowYanXu>)(Object)this;
 	}
 	/** 
 	 转化成list

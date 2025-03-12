@@ -325,7 +325,7 @@ public class Student extends EntityNoName
 	 * 
 	 * @return
 	 */
-	public final String DoJiaoNaBanFei(java.math.BigDecimal jine, String note) throws Exception {
+	public final String DoJiaoNaBanFei(BigDecimal jine, String note) throws Exception {
 		return "学号:" + this.getNo() + ",姓名:" + this.getName() + ",缴纳了:" + jine
 				+ "元,说明:" + note;
 	}

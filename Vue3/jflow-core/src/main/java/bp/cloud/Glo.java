@@ -35,7 +35,7 @@ public class Glo
 	public static void Port_Org_InstallByWeiXin(String userID, String userName, String orgNo, String orgName, String empstrs, String deptstrs) throws Exception {
 
 			///#region 处理管理员与adminer 的数据.
-		bp.cloud.Emp emp = new bp.cloud.Emp();
+		Emp emp = new Emp();
 		emp.setNo(userID);
 
 		//如果没有，请插入.
@@ -48,7 +48,7 @@ public class Glo
 			emp.Insert();
 		}
 
-		bp.cloud.Org org = new Org();
+		Org org = new Org();
 		org.setNo(orgNo);
 		if (org.RetrieveFromDBSources() == 0)
 		{
@@ -94,7 +94,7 @@ public class Glo
 			///#endregion 开始同步部门信息.
 
 		//让管理员登录.
-		bp.cloud.Dev2Interface.Port_Login(userID, orgNo);
+		Dev2Interface.Port_Login(userID, orgNo);
 	}
 	public static void Port_Org_UnInstallByWeiXin(String userID, String userName, String orgNo, String orgName) throws Exception {
 		Org org = new Org(orgNo);

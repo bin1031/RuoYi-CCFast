@@ -243,13 +243,13 @@ public class SystemConfig {
      */
     public static String GetConfigXmlEns(String key, String ensName) {
         try {
-            Object tempVar = bp.da.Cache.GetObj("TConfigEns", bp.da.Depositary.Application);
+            Object tempVar = Cache.GetObj("TConfigEns", Depositary.Application);
             DataTable dt = (DataTable) ((tempVar instanceof DataTable) ? tempVar : null);
             if (dt == null) {
                 DataSet ds = new DataSet("dss");
                 ds.readXml(SystemConfig.getPathOfXML() + "Ens/ConfigEns.xml");
                 dt = ds.Tables.get(0);
-                bp.da.Cache.AddObj("TConfigEns", bp.da.Depositary.Application, dt);
+                Cache.AddObj("TConfigEns", Depositary.Application, dt);
             }
 
             for (DataRow dr : dt.Rows) {
@@ -338,11 +338,11 @@ public class SystemConfig {
 
         if (_CS_AppSettings == null || _CS_AppSettings.size() == 0) {
             try {
-                _CS_AppSettings = new java.util.Hashtable<>();
+                _CS_AppSettings = new Hashtable<>();
                 Properties props = new Properties();
                 InputStream is = null;
                 try {
-                    is = bp.difference.Helper.loadResource();
+                    is = Helper.loadResource();
                     BufferedReader bf = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8));// 解决读取properties文件中产生中文乱码的问题
                     props.load(bf);
                 } finally {
@@ -441,7 +441,7 @@ public class SystemConfig {
     public static String getPhysicalPath() {
         ApplicationHome home = new ApplicationHome(SystemConfig.class);
         File jarFile = home.getSource();
-        bp.da.Log.DefaultLogWriteLine(LogType.Info, "打包后的物理地址-getPhysicalPath-380:" + jarFile);
+        Log.DefaultLogWriteLine(LogType.Info, "打包后的物理地址-getPhysicalPath-380:" + jarFile);
         //项目部署的目录
         if (jarFile != null) {
             String path = jarFile.getParentFile().getPath() + "/";
@@ -458,7 +458,7 @@ public class SystemConfig {
      */
     public static String getPathOfData() {
 
-        bp.da.Log.DebugWriteInfo(getPathOfWebApp() + SystemConfig.getAppSettings().get("DataDirPath").toString()
+        Log.DebugWriteInfo(getPathOfWebApp() + SystemConfig.getAppSettings().get("DataDirPath").toString()
                 + "/Data/");
         return getPathOfWebApp() + SystemConfig.getAppSettings().get("DataDirPath").toString() + "/Data/";
     }
@@ -1019,18 +1019,18 @@ public class SystemConfig {
      *
      * @return
      */
-    public static bp.da.DBType getAppCenterDBType() {
+    public static DBType getAppCenterDBType() {
         Object jdbcType = getAppSettings().get("AppCenterDBType");
         if (jdbcType != null) {
             String dbType = jdbcType.toString();
             if (dbType.equalsIgnoreCase("MSMSSQL") || dbType.equalsIgnoreCase("MSSQL")) {
-                return bp.da.DBType.MSSQL;
+                return DBType.MSSQL;
             } else if (dbType.equalsIgnoreCase("Oracle")) {
-                return bp.da.DBType.Oracle;
+                return DBType.Oracle;
             } else if (dbType.equalsIgnoreCase("MySQL")) {
-                return bp.da.DBType.MySQL;
+                return DBType.MySQL;
             } else if (dbType.equalsIgnoreCase("DM")) {
-                return bp.da.DBType.DM;
+                return DBType.DM;
             } else if (dbType.equalsIgnoreCase("KingBaseR3")) {
                 return DBType.KingBaseR3;
             } else if (dbType.equalsIgnoreCase("KingBaseR6")) {
@@ -1167,13 +1167,13 @@ public class SystemConfig {
      * 执行清空
      */
     public static void DoClearCache() throws Exception {
-        bp.da.Cache.getMap_Cache().clear();
-        bp.da.Cache.getSQL_Cache().clear();
-        bp.da.Cache.getEnsData_Cache().clear();
-        bp.da.Cache.getEnsData_Cache_Ext().clear();
-        bp.da.Cache.getBS_Cache().clear();
-        bp.da.Cache.getBill_Cache().clear();
-        bp.da.CacheEntity.getDCache().clear();
+        Cache.getMap_Cache().clear();
+        Cache.getSQL_Cache().clear();
+        Cache.getEnsData_Cache().clear();
+        Cache.getEnsData_Cache_Ext().clear();
+        Cache.getBS_Cache().clear();
+        Cache.getBill_Cache().clear();
+        CacheEntity.getDCache().clear();
     }
 
     /**
@@ -1382,5 +1382,16 @@ public class SystemConfig {
         return SystemConfig.GetValByKey("DeptDefaultNo", "100");
     }
 
-
+    public static String getMinioHost() {
+        return SystemConfig.GetValByKey("minio_host", "");
+    }
+    public static String getMinioAccessKey() {
+        return SystemConfig.GetValByKey("minio_accessKey", "");
+    }
+    public static String getMinioSecretKey() {
+        return SystemConfig.GetValByKey("minio_secretKey", "");
+    }
+    public static String getMinioBucket() {
+        return SystemConfig.GetValByKey("minio_bucket", "");
+    }
 }

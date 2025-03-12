@@ -37,9 +37,9 @@ public class Htmls extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<Html> ToJavaList()
+	public final List<Html> ToJavaList()
 	{
-		return (java.util.List<Html>)(Object)this;
+		return (List<Html>)(Object)this;
 	}
 	/** 
 	 转化成list

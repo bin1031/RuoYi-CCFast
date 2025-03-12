@@ -33,9 +33,9 @@ public class MethodSingleDictGenerWorkFlows extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<MethodSingleDictGenerWorkFlow> ToJavaList()
+	public final List<MethodSingleDictGenerWorkFlow> ToJavaList()
 	{
-		return (java.util.List<MethodSingleDictGenerWorkFlow>)(Object)this;
+		return (List<MethodSingleDictGenerWorkFlow>)(Object)this;
 	}
 	/** 
 	 转化成list

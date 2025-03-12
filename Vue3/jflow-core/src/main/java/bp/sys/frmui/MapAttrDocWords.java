@@ -38,9 +38,9 @@ public class MapAttrDocWords extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<MapAttrDocWord> ToJavaList()
+	public final List<MapAttrDocWord> ToJavaList()
 	{
-		return (java.util.List<MapAttrDocWord>)(Object)this;
+		return (List<MapAttrDocWord>)(Object)this;
 	}
 	/** 
 	 转化成list

@@ -15,7 +15,7 @@ public class DJXXHandler extends bp.difference.handler.DirectoryPageBase{
         try {
             String SJX = this.GetRequestVal("SJX");
             String sql = "select OID, No, Name, sql_czml, ParentNo,FlowNo from v_gk_sjxxx where 1=1 and sql_czml = '"+SJX+"'";
-            DataTable dt = bp.da.DBAccess.RunSQLReturnTable(sql);
+            DataTable dt = DBAccess.RunSQLReturnTable(sql);
             dt.Columns.get("no").ColumnName = "No";
             dt.Columns.get("name").ColumnName = "Name";
             dt.Columns.get("oid").ColumnName = "OID";
@@ -24,7 +24,7 @@ public class DJXXHandler extends bp.difference.handler.DirectoryPageBase{
             return bp.tools.Json.ToJson(dt);
         }
         catch (Exception ex){
-            bp.da.Log.DefaultLogWriteLine(LogType.Info, "获取数据项单据信息失败：" + ex.getMessage());
+            Log.DefaultLogWriteLine(LogType.Info, "获取数据项单据信息失败：" + ex.getMessage());
             return "";
         }
     }
@@ -50,7 +50,7 @@ public class DJXXHandler extends bp.difference.handler.DirectoryPageBase{
             return "";
         }
         catch (Exception ex){
-            bp.da.Log.DefaultLogWriteLine(LogType.Info, "获取所在市县错误："+ ex.getMessage());
+            Log.DefaultLogWriteLine(LogType.Info, "获取所在市县错误："+ ex.getMessage());
             return "";
         }
     }

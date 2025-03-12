@@ -35,9 +35,9 @@ public class MethodFlowEtcs extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<MethodFlowEtc> ToJavaList()
+	public final List<MethodFlowEtc> ToJavaList()
 	{
-		return (java.util.List<MethodFlowEtc>)(Object)this;
+		return (List<MethodFlowEtc>)(Object)this;
 	}
 	/** 
 	 转化成list

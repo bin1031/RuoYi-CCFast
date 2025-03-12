@@ -200,7 +200,7 @@ public class DataType {
         return spanStr;
     }
 
-    public static Date WeekOfMonday(java.util.Date dt) {
+    public static Date WeekOfMonday(Date dt) {
         Calendar monday = Calendar.getInstance();
         monday.setTime(dt);
         int FIRST_DAY_OF_WEEK = Calendar.MONDAY;
@@ -209,7 +209,7 @@ public class DataType {
         return monday.getTime();
     }
 
-    public static Date WeekOfSunday(java.util.Date dt) {
+    public static Date WeekOfSunday(Date dt) {
         Calendar cal = Calendar.getInstance();
         int dayWeek = cal.get(Calendar.DAY_OF_WEEK);
         if (1 == dayWeek) {
@@ -230,7 +230,7 @@ public class DataType {
      *
      * @return
      */
-    public static Date AddDays(java.util.Date dt, int days) {
+    public static Date AddDays(Date dt, int days) {
         if (dt == null) {
             return null;
         }
@@ -269,7 +269,7 @@ public class DataType {
         return AddDays(DataType.ParseSysDate2DateTime(dt), days, tway);
     }
 
-    public static Date AddDays(java.util.Date dt, int days, TWay tway) {
+    public static Date AddDays(Date dt, int days, TWay tway) {
         if (dt == null) {
             return null;
         }
@@ -310,7 +310,7 @@ public class DataType {
      *
      * @return 数字 一年中的第几周
      */
-    public static int WeekOfYear(java.util.Date dtime) {
+    public static int WeekOfYear(Date dtime) {
         Calendar c = Calendar.getInstance();
         c.setTime(dtime);
         int week_of_year = c.get(Calendar.WEEK_OF_YEAR);
@@ -406,7 +406,7 @@ public class DataType {
      * @throws Exception
      */
     public static String ToJsonEntityModel(Hashtable ht) throws Exception {
-        return bp.tools.Json.ToJsonEntityModel(ht);
+        return Json.ToJsonEntityModel(ht);
     }
 
     /**
@@ -420,7 +420,7 @@ public class DataType {
         try {
             DecimalFormat df = new DecimalFormat("0.00");
             return Float.parseFloat(df.format(val / (float)1048576));
-        } catch (java.lang.Exception e) {
+        } catch (Exception e) {
             return 0;
         }
     }
@@ -436,7 +436,7 @@ public class DataType {
         try {
             DecimalFormat df = new DecimalFormat("0.00");
             return Float.parseFloat(df.format(val / 1024f));
-        } catch (java.lang.Exception e) {
+        } catch (Exception e) {
             return 0;
         }
     }
@@ -677,12 +677,12 @@ public class DataType {
             }
             // xiaozhoupeng 20150106 update End
             URL ul = new URL(url);
-            java.net.HttpURLConnection conn = (java.net.HttpURLConnection) ul.openConnection();
+            HttpURLConnection conn = (HttpURLConnection) ul.openConnection();
             conn.setDoOutput(true);
             conn.setRequestMethod("POST");
             conn.setReadTimeout(timeOut);
-            java.io.BufferedReader in = new java.io.BufferedReader(
-                    new java.io.InputStreamReader(conn.getInputStream(), "UTF-8"));
+            BufferedReader in = new BufferedReader(
+                    new InputStreamReader(conn.getInputStream(), "UTF-8"));
             String line;
             while ((line = in.readLine()) != null) {
                 doc += line;
@@ -704,12 +704,12 @@ public class DataType {
             }
             // xiaozhoupeng 20150106 update End
             URL ul = new URL(url);
-            java.net.HttpURLConnection conn = (java.net.HttpURLConnection) ul.openConnection();
+            HttpURLConnection conn = (HttpURLConnection) ul.openConnection();
             conn.setDoOutput(true);
             conn.setRequestMethod("GET");
             conn.setReadTimeout(timeOut);
-            java.io.BufferedReader in = new java.io.BufferedReader(
-                    new java.io.InputStreamReader(conn.getInputStream(), "UTF-8"));
+            BufferedReader in = new BufferedReader(
+                    new InputStreamReader(conn.getInputStream(), "UTF-8"));
             String line;
             while ((line = in.readLine()) != null) {
                 doc += line;
@@ -863,8 +863,8 @@ public class DataType {
      *
      * @return
      */
-    public static String GetPercent(java.math.BigDecimal a, java.math.BigDecimal b) {
-        java.math.BigDecimal p = a.divide(b);
+    public static String GetPercent(BigDecimal a, BigDecimal b) {
+        BigDecimal p = a.divide(b);
         DecimalFormat df = new DecimalFormat("0.00%");
         return df.format(p);
 
@@ -1200,7 +1200,7 @@ public class DataType {
                 str = chs2py.convert((new Character(c)).toString());
                 pinYin += str.substring(0, 1).toUpperCase() + str.substring(1);
 
-            } catch (java.lang.Exception e) {
+            } catch (Exception e) {
                 pinYin += c;
             }
         }
@@ -1290,7 +1290,7 @@ public class DataType {
         try {
             BigDecimal bigDecimal1 = new BigDecimal(exp);
             return bigDecimal1;
-        } catch (java.lang.Exception e) {
+        } catch (Exception e) {
             Log.DebugWriteError("ParseExpToDecimal " + e.getMessage());
         }
 
@@ -1387,7 +1387,7 @@ public class DataType {
      * @return
      */
     public final Date Parse(String dataStr) {
-        return new Date(java.util.Date.parse(dataStr));
+        return new Date(Date.parse(dataStr));
     }
 
     /**
@@ -1695,8 +1695,8 @@ public class DataType {
 
     public static void main(String[] args) {
         long ts =new Date().getTime() -new Date("2023-08-02 14:00:00").getTime();
-        java.time.Duration.ofSeconds(ts).toHours();
-        System.out.println( java.time.Duration.ofSeconds(ts).toHours());
+        Duration.ofSeconds(ts).toHours();
+        System.out.println( Duration.ofSeconds(ts).toHours());
     }
 
     /**
@@ -1792,8 +1792,8 @@ public class DataType {
             return 0;
 
 
-        java.util.Date dtfrom = DataType.ParseSysDate2DateTime(dtoffrom);
-        java.util.Date dtto = DataType.ParseSysDate2DateTime(dtofto);
+        Date dtfrom = DataType.ParseSysDate2DateTime(dtoffrom);
+        Date dtto = DataType.ParseSysDate2DateTime(dtofto);
         long diff = dtto.getTime() - dtfrom.getTime();
         long day = diff / (1000 * 60 * 60 * 24);
         int ds = (int) day;
@@ -1802,8 +1802,8 @@ public class DataType {
 
 
     public static int GetSpanHours(String fromdatetim, String toDateTime) throws ParseException {
-        java.util.Date dtfrom = DataType.ParseSysDateTime2DateTime(fromdatetim);
-        java.util.Date dtto = DataType.ParseSysDateTime2DateTime(toDateTime);
+        Date dtfrom = DataType.ParseSysDateTime2DateTime(fromdatetim);
+        Date dtto = DataType.ParseSysDateTime2DateTime(toDateTime);
         long diff = dtto.getTime() - dtfrom.getTime();
         long day = diff / (24 * 60 * 60 * 1000);
         long hour = (diff / (60 * 60 * 1000) - day * 24);
@@ -1825,8 +1825,8 @@ public class DataType {
      * @return 分中数
      */
     public static int GetSpanMinute(String fromdatetim) throws ParseException {
-        java.util.Date dtfrom = DataType.ParseSysDateTime2DateTime(fromdatetim);
-        java.util.Date dtto = new java.util.Date();
+        Date dtfrom = DataType.ParseSysDateTime2DateTime(fromdatetim);
+        Date dtto = new Date();
         long diff = dtto.getTime() - dtfrom.getTime();
         long day = diff / (24 * 60 * 60 * 1000);
         long hour = (diff / (60 * 60 * 1000) - day * 24);

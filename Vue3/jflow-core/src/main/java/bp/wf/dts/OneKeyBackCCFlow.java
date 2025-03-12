@@ -149,7 +149,7 @@ OneKeyBackCCFlow extends Method
 				ds.Tables.add(DBAccess.RunSQLReturnTable(sql));
 				ds.WriteXml(pathOfTables + "/" + item.getNo() + ".xml", XmlWriteMode.WriteSchema, ds);
 			}
-			catch (java.lang.Exception e)
+			catch (Exception e)
 			{
 
 			}

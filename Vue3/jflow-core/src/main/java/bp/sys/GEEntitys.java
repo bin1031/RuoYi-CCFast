@@ -56,9 +56,9 @@ public class GEEntitys extends EntitiesOID
 	 
 	 @return List
 	*/
-	public final java.util.List<GEEntity> ToJavaList()
+	public final List<GEEntity> ToJavaList()
 	{
-		return (java.util.List<GEEntity>)(Object)this;
+		return (List<GEEntity>)(Object)this;
 	}
 	/** 
 	 转化成list

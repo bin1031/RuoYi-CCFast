@@ -36,9 +36,9 @@ public class Tabs extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<Tab> ToJavaList()
+	public final List<Tab> ToJavaList()
 	{
-		return (java.util.List<Tab>)(Object)this;
+		return (List<Tab>)(Object)this;
 	}
 	/** 
 	 转化成list

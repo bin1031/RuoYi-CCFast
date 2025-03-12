@@ -116,7 +116,7 @@ public class GenerWorkerLists extends Entities
 			{
 				mywl.Insert();
 			}
-			catch (java.lang.Exception e)
+			catch (Exception e)
 			{
 				mywl.Update();
 				continue;
@@ -154,9 +154,9 @@ public class GenerWorkerLists extends Entities
 	 
 	 @return List
 	*/
-	public final java.util.List<GenerWorkerList> ToJavaList()
+	public final List<GenerWorkerList> ToJavaList()
 	{
-		return (java.util.List<GenerWorkerList>)(Object)this;
+		return (List<GenerWorkerList>)(Object)this;
 	}
 	/** 
 	 转化成list 为了翻译成java的需要

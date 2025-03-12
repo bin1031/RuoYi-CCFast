@@ -34,9 +34,9 @@ public class NodeWorkChecks extends Entities
 	 
 	 @return List
 	*/
-	public final java.util.List<NodeWorkCheck> ToJavaList()
+	public final List<NodeWorkCheck> ToJavaList()
 	{
-		return (java.util.List<NodeWorkCheck>)(Object)this;
+		return (List<NodeWorkCheck>)(Object)this;
 	}
 	/** 
 	 转化成list

@@ -267,7 +267,7 @@ public class WF_CCBill_Opt extends bp.difference.handler.DirectoryPageBase
 			DBAccess.GetFileFromDB(file, "Sys_FrmPrintDB", "MyPK", db.getMyPK(), "DBFile");
 
 			//2. 记录下载日志.
-			bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(),"", this.getWorkIDStr(), "Printer", "打印:" + template.getName());
+			Dev2Interface.WriteTrack(this.getFrmID(),"", this.getWorkIDStr(), "Printer", "打印:" + template.getName());
 			return "/DataUser/Temp/" + fileName;
 		}
 		db.SetValByKey("FrmID",this.getFrmID());

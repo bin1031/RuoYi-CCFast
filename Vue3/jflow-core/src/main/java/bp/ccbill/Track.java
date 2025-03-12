@@ -96,13 +96,13 @@ public class Track extends EntityMyPK {
      */
     public static String GetActionTypeT(String at) {
         switch (at) {
-            case bp.ccbill.FrmActionType.Save:
+            case FrmActionType.Save:
                 return "保存";
-            case bp.ccbill.FrmActionType.Create:
+            case FrmActionType.Create:
                 return "提交";
-            case bp.ccbill.FrmActionType.BBS:
+            case FrmActionType.BBS:
                 return "评论";
-            case bp.ccbill.FrmActionType.View:
+            case FrmActionType.View:
                 return "打开";
             default:
                 return "信息" + at.toString();

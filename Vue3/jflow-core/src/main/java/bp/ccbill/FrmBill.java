@@ -218,6 +218,8 @@ public class FrmBill extends EntityNoName
 		//map.AddDDLSysEnum(MapDataAttr.FrmType, 0, "表单类型", true, true, "", "@0=独立表单@1=单据工作模式@2=流程工作模式");
 
 		map.AddTBString(FrmBillAttr.BillNoFormat, null, "单号规则", true, false, 0, 100, 20, true);
+		map.AddDDLSysEnum("BillNoFormatTime", 0, "生成时间", true, true, "BillNoFormatTime", "@0=创建时@1=提交时");
+
 		map.AddTBString(FrmBillAttr.TitleRole, null, "标题生成规则", true, false, 0, 100, 20, true);
 		map.AddTBString(FrmBillAttr.SortColumns, null, "排序字段", true, false, 0, 100, 20, true);
 		map.AddTBString(FrmBillAttr.ColorSet, null, "颜色设置", true, false, 0, 100, 20, true);
@@ -1071,7 +1073,7 @@ public class FrmBill extends EntityNoName
 
 		///#region 业务逻辑.
 	public final String CreateBlankWorkID() throws Exception {
-		return String.valueOf(bp.ccbill.Dev2Interface.CreateBlankBillID(this.getNo(), bp.web.WebUser.getNo(), null));
+		return String.valueOf(Dev2Interface.CreateBlankBillID(this.getNo(), bp.web.WebUser.getNo(), null));
 	}
 
 		///#endregion 业务逻辑.

@@ -56,9 +56,9 @@ public class StationCreates extends EntitiesMM
 	 
 	 @return List
 	*/
-	public final java.util.List<StationCreate> ToJavaList()
+	public final List<StationCreate> ToJavaList()
 	{
-		return (java.util.List<StationCreate>)(Object)this;
+		return (List<StationCreate>)(Object)this;
 	}
 	/** 
 	 转化成list

@@ -77,9 +77,9 @@ public class GenerWorkFlows extends Entities
 	 
 	 @return List
 	*/
-	public final java.util.List<GenerWorkFlow> ToJavaList()
+	public final List<GenerWorkFlow> ToJavaList()
 	{
-		return (java.util.List<GenerWorkFlow>)(Object)this;
+		return (List<GenerWorkFlow>)(Object)this;
 	}
 	/** 
 	 转化成list

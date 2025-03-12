@@ -443,7 +443,10 @@ public class Glo
 		if(StringUtils.isNotEmpty(row)) {
 			log.put("data", URLDecoder.decode(row, "UTF-8"));
 		}
-		WriteUserLog(log.toString(), logType);
+		if(logType.equals("实体数据删除"))
+			WriteDeleteLog(log.toString());
+		else
+			WriteUserLog(log.toString(), logType);
 	}
 
 	public static void WriteUserLog(String msg) throws Exception {
@@ -470,10 +473,30 @@ public class Glo
 					ul.setIP(getRequest().getRemoteAddr());
 					ul.Insert();
 				}
-			} catch (java.lang.Exception ignored) {}
+			} catch (Exception ignored) {}
 		});
 	}
 
+	public static void WriteDeleteLog(String msg){
+		RequestAttributes requestAttributes = RequestContextHolder.getRequestAttributes();
+		es.submit(() -> {
+			RequestContextHolder.setRequestAttributes(requestAttributes);
+			UserLog ul = new UserLog();
+			ul.setMyPK(DBAccess.GenerGUID());
+			ul.setEmpNo(WebUser.getNo());
+			ul.setEmpName(WebUser.getName());
+
+			ul.setLogFlag("执行删除操作");
+			ul.setDocs(msg);
+			ul.setRDT(DataType.getCurrentDateTime());
+			try {
+				if (SystemConfig.isBSsystem()) {
+					ul.setIP(getRequest().getRemoteAddr());
+					ul.Insert();
+				}
+			} catch (Exception ignored) {}
+		});
+	}
 	///#endregion 写入用户日志.
 
 	/**

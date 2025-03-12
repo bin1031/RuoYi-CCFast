@@ -16,7 +16,7 @@ public class WorkNodes extends ArrayList<WorkNode> {
      */
     public final Works getWorks() throws Exception {
         if (this.size() == 0) {
-            throw new RuntimeException(bp.wf.Glo.multilingual("@初始化失败，没有找到任何节点。", "WorkNode", "not_found_pre_node_3"));
+            throw new RuntimeException(Glo.multilingual("@初始化失败，没有找到任何节点。", "WorkNode", "not_found_pre_node_3"));
         }
 
         Works ens = this.get(0).getHisNode().getHisWorks();

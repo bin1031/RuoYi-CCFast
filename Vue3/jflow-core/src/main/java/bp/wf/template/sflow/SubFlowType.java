@@ -26,11 +26,11 @@ public enum SubFlowType
 	*/
 	YanXuFlow(2);
 
-	public static final int SIZE = java.lang.Integer.SIZE;
+	public static final int SIZE = Integer.SIZE;
 
 	private int intValue;
-	private static java.util.HashMap<Integer, SubFlowType> mappings;
-	private static java.util.HashMap<Integer, SubFlowType> getMappings()
+	private static HashMap<Integer, SubFlowType> mappings;
+	private static HashMap<Integer, SubFlowType> getMappings()
 	{
 		if (mappings == null)
 		{
@@ -38,7 +38,7 @@ public enum SubFlowType
 			{
 				if (mappings == null)
 				{
-					mappings = new java.util.HashMap<Integer, SubFlowType>();
+					mappings = new HashMap<Integer, SubFlowType>();
 				}
 			}
 		}

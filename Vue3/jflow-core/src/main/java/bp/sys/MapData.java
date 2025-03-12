@@ -194,20 +194,34 @@ public class MapData extends EntityNoName
 		{
 			ens = new SysEnums();
 
-			if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
+			if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
 			{
 				String enumKeySQL = "SELECT UIBindKey FROM Sys_MapAttr WHERE FK_MapData = '" + this.getNo() + "' AND LGType = 1 ";
 				String sqlWhere = " EnumKey IN (" + enumKeySQL + ") AND OrgNo='" + WebUser.getOrgNo() + "'";
 				String sqlEnum = "SELECT * FROM " + bp.sys.base.Glo.SysEnum() + " WHERE " + sqlWhere;
 				sqlEnum += " UNION ";
 				sqlEnum += "SELECT * FROM " + bp.sys.base.Glo.SysEnum() + " WHERE EnumKey IN (" + enumKeySQL + ") AND EnumKey NOT IN (SELECT EnumKey FROM Sys_Enum WHERE " + sqlWhere + ") AND (OrgNo Is Null Or OrgNo='')";
+				if(SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc){
+					sqlEnum += " UNION ";
+					sqlEnum += "SELECT A.* FROM " + bp.sys.base.Glo.SysEnum() + " A,Sys_EnumMain B WHERE A.EnumKey IN (" + enumKeySQL + ") AND A.EnumKey = B.EnumKey AND A.OrgNo=B.OrgNo AND B.OrgNo!='" + WebUser.getOrgNo() + "' AND B.IsShare=1 AND B.OrgNo IS NOT NULL AND B.OrgNo!='' ";
 
+				}
 				if (SystemConfig.getAppCenterDBType() == DBType.Oracle){
 					sqlEnum = "SELECT * FROM ("+sqlEnum+") ";
 				}
 				sqlEnum += "Order By IntKey";
-				DataTable dt = DBAccess.RunSQLReturnTable(sqlEnum);
-
+				DataTable dt = new DataTable();
+				try{
+					dt = DBAccess.RunSQLReturnTable(sqlEnum);
+				}catch(Exception ex){
+					if(ex.getMessage().contains("无效")){
+						SysEnumMain enMain = new SysEnumMain();
+						enMain.CheckPhysicsTable();
+						dt = DBAccess.RunSQLReturnTable(sqlEnum);
+					}else{
+						throw new RuntimeException(ex.getMessage());
+					}
+				}
 				QueryObject.InitEntitiesByDataTable(ens, dt, null);
 			}
 			else
@@ -312,7 +326,7 @@ public class MapData extends EntityNoName
 		Cache.SetMap(this.getNo(), null);
 		CleanObject();
 		Cache.getSQL_Cache().remove(this.getNo());
-		bp.sys.CCFormAPI.AfterFrmEditAction(this.getNo());
+		CCFormAPI.AfterFrmEditAction(this.getNo());
 		MapDtls mapDtls = new MapDtls(this.getNo());
 		for(MapDtl dtl : mapDtls.ToJavaList())
 		{
@@ -709,7 +723,7 @@ public class MapData extends EntityNoName
 	 @return
 	*/
 	public static Map GenerHisMap(String no) throws Exception  {
-		if (bp.difference.SystemConfig.isDebug())
+		if (SystemConfig.isDebug())
 		{
 			MapData md = new MapData();
 			md.setNo(no);
@@ -787,7 +801,7 @@ public class MapData extends EntityNoName
 		map.AddTBString(MapDataAttr.FK_FormTree, null, "表单树类别", true, false, 0, 30, 20);
 
 		// enumFrmType  @自由表单，@经典表单，@嵌入式表单.
-		map.AddDDLSysEnum(MapDataAttr.FrmType, bp.sys.FrmType.FoolForm.getValue(), "表单类型", true, false, MapDataAttr.FrmType);
+		map.AddDDLSysEnum(MapDataAttr.FrmType, FrmType.FoolForm.getValue(), "表单类型", true, false, MapDataAttr.FrmType);
 
 		map.AddTBInt(MapDataAttr.FrmShowType, 0, "表单展示方式", true, true);
 
@@ -834,7 +848,7 @@ public class MapData extends EntityNoName
 	 @return
 	*/
 	public final String DoCopy(String copyToFrmID, String frmName) throws Exception {
-		bp.sys.CCFormAPI.CopyFrm(this.getNo(), copyToFrmID, frmName, this.getFormTreeNo());
+		CCFormAPI.CopyFrm(this.getNo(), copyToFrmID, frmName, this.getFormTreeNo());
 		return "执行成功";
 	}
 
@@ -957,7 +971,7 @@ public class MapData extends EntityNoName
 		if (DBAccess.IsExitsObject("Sys_FrmLab") == true)
 		{
 			//重命名.
-			bp.sys.SFDBSrc dbsrc = new SFDBSrc("local");
+			SFDBSrc dbsrc = new SFDBSrc("local");
 			dbsrc.Rename("Table", "Sys_FrmLab", "Sys_FrmLabBak");
 
 
@@ -965,7 +979,7 @@ public class MapData extends EntityNoName
 		if (DBAccess.IsExitsObject("Sys_FrmBtn") == true)
 		{
 			//重命名.
-			bp.sys.SFDBSrc dbsrc = new SFDBSrc("local");
+			SFDBSrc dbsrc = new SFDBSrc("local");
 			dbsrc.Rename("Table", "Sys_FrmLab", "Sys_FrmLabBak");
 		}
 
@@ -1272,7 +1286,7 @@ public class MapData extends EntityNoName
 								htmlCode = htmlCode.replace(oldMapID, specFrmID);
 								//保存到数据库，存储html文件
 								//保存到DataUser/CCForm/HtmlTemplateFile/文件夹下
-								String filePath = bp.difference.SystemConfig.getPathOfDataUser() + "CCForm/HtmlTemplateFile/";
+								String filePath = SystemConfig.getPathOfDataUser() + "CCForm/HtmlTemplateFile/";
 								if ((new File(filePath)).isDirectory() == false)
 								{
 									(new File(filePath)).mkdirs();
@@ -1286,7 +1300,7 @@ public class MapData extends EntityNoName
 							else
 							{
 								//如果htmlCode是空的需要删除当前节点的html文件
-								String filePath = bp.difference.SystemConfig.getPathOfDataUser() + "CCForm/HtmlTemplateFile/" + md.getNo() + ".htm";
+								String filePath = SystemConfig.getPathOfDataUser() + "CCForm/HtmlTemplateFile/" + md.getNo() + ".htm";
 								if ((new File(filePath)).isFile() == true)
 								{
 									(new File(filePath)).delete();
@@ -1386,7 +1400,7 @@ public class MapData extends EntityNoName
 						{
 							en.Save();
 						}
-						catch (java.lang.Exception e)
+						catch (Exception e)
 						{
 						}
 					}
@@ -1413,7 +1427,7 @@ public class MapData extends EntityNoName
 						{
 							en.Insert();
 						}
-						catch (java.lang.Exception e2)
+						catch (Exception e2)
 						{
 						}
 					}
@@ -1498,11 +1512,11 @@ public class MapData extends EntityNoName
 							if (en.getUIContralType() == UIContralType.BigText)
 							{
 								//判断原文件是否存在
-								String file = bp.difference.SystemConfig.getPathOfDataUser() + "CCForm/BigNoteHtmlText/" + oldMapID + ".htm";
+								String file = SystemConfig.getPathOfDataUser() + "CCForm/BigNoteHtmlText/" + oldMapID + ".htm";
 								//若文件存在，则复制
 								if ((new File(file)).isFile() == true)
 								{
-									String newFile = bp.difference.SystemConfig.getPathOfDataUser() + "CCForm/BigNoteHtmlText/" + specFrmID + ".htm";
+									String newFile = SystemConfig.getPathOfDataUser() + "CCForm/BigNoteHtmlText/" + specFrmID + ".htm";
 									if ((new File(newFile)).isFile() == true)
 									{
 										(new File(newFile)).delete();
@@ -1512,7 +1526,7 @@ public class MapData extends EntityNoName
 
 							}
 						}
-						catch (java.lang.Exception e3)
+						catch (Exception e3)
 						{
 						}
 					}
@@ -1533,7 +1547,7 @@ public class MapData extends EntityNoName
 							{
 								en.SetValByKey(dc.ColumnName, val.toString().replace(oldMapID, specFrmID));
 							}
-							catch (java.lang.Exception e4)
+							catch (Exception e4)
 							{
 								throw new RuntimeException("val:" + val.toString() + "oldMapID:" + oldMapID + "fk_mapdata:" + specFrmID);
 							}
@@ -1548,7 +1562,7 @@ public class MapData extends EntityNoName
 				case "Sys_Enums":
 					for (DataRow dr : dt.Rows)
 					{
-						SysEnum se = new bp.sys.SysEnum();
+						SysEnum se = new SysEnum();
 						for (DataColumn dc : dt.Columns)
 						{
 							String val = dr.getValue(dc.ColumnName).toString(); // as string;
@@ -1567,9 +1581,9 @@ public class MapData extends EntityNoName
 						}
 
 						// 根据不同的模式设置不同的主键
-						if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS ||bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
+						if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS || SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
 						{
-							se.setOrgNo(bp.web.WebUser.getOrgNo());
+							se.setOrgNo(WebUser.getOrgNo());
 							se.setMyPK(baseKey+"_"+se.getOrgNo());
 						}
 						else
@@ -1589,7 +1603,7 @@ public class MapData extends EntityNoName
 				case "Sys_EnumMain":
 					for (DataRow dr : dt.Rows)
 					{
-						SysEnumMain sem = new bp.sys.SysEnumMain();
+						SysEnumMain sem = new SysEnumMain();
 						for (DataColumn dc : dt.Columns)
 						{
 							String val = dr.getValue(dc.ColumnName).toString(); // as string;
@@ -1600,7 +1614,7 @@ public class MapData extends EntityNoName
 							sem.SetValByKey(dc.ColumnName, val);
 						}
 
-						if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+						if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 						{
 							sem.setOrgNo(WebUser.getOrgNo());
 							sem.setNo(sem.getOrgNo() + "_" + sem.getEnumKey());
@@ -1675,7 +1689,7 @@ public class MapData extends EntityNoName
 		}
 		else
 		{
-			if (bp.difference.SystemConfig.getAppCenterDBType() != DBType.Oracle || bp.difference.SystemConfig.getAppCenterDBType() != DBType.DM)
+			if (SystemConfig.getAppCenterDBType() != DBType.Oracle || SystemConfig.getAppCenterDBType() != DBType.DM)
 			{
 				GroupField gfFirst = gfs.get(0) instanceof GroupField ? (GroupField)gfs.get(0) : null;
 
@@ -1691,13 +1705,13 @@ public class MapData extends EntityNoName
 				{
 					DBAccess.RunSQLs(sqls);
 				}
-				catch (java.lang.Exception e)
+				catch (Exception e)
 				{
 				}
 			}
 		}
 
-		bp.sys.MapAttr attr = new bp.sys.MapAttr();
+		MapAttr attr = new MapAttr();
 		if (this.getEntityType()!=EntityType.FrmEntityNoName && Objects.equals(this.getEnPK(), "OID"))
 		{
 			if (attr.IsExit(MapAttrAttr.KeyOfEn, "OID", MapAttrAttr.FK_MapData, this.getNo()) == false)
@@ -1735,7 +1749,7 @@ public class MapData extends EntityNoName
 
 		if (attr.IsExit(MapAttrAttr.KeyOfEn, "RDT", MapAttrAttr.FK_MapData, this.getNo()) == false)
 		{
-			attr = new bp.sys.MapAttr();
+			attr = new MapAttr();
 			attr.setFrmID(this.getNo());
 			attr.setEditType(EditType.UnDel);
 			attr.setKeyOfEn("RDT");
@@ -1784,9 +1798,9 @@ public class MapData extends EntityNoName
 		if (this.getNo().indexOf("ND") != 0 && this.getNo().indexOf("FlowRpt") != 0 && DataType.IsNullOrEmpty(this.getFormTreeNo()) == true)
 		{
 			String treeNo = "";
-			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+			if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 				treeNo = WebUser.getOrgNo();
-			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
+			if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
 			{
 				String sql = "SELECT No FROM Sys_FormTree WHERE OrgNo='" + WebUser.getNo() + "'";
 				treeNo = DBAccess.RunSQLReturnStringIsNull(sql, "");
@@ -1796,7 +1810,7 @@ public class MapData extends EntityNoName
 					treeNo = DBAccess.RunSQLReturnStringIsNull(sql, "");
 				}
 			}
-			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+			if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
 			{
 				String sql = "SELECT No FROM Sys_FormTree ";
 				treeNo = DBAccess.RunSQLReturnStringIsNull(sql, "");
@@ -1866,7 +1880,7 @@ public class MapData extends EntityNoName
 		//MapAttrs.Retrieve(MapAttrAttr.FK_MapData, PTable);
 
 		//设置OrgNo. 如果是管理员，就设置他所在的部门编号。
-		if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
+		if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
 		{
 			this.setOrgNo(WebUser.getOrgNo());
 		}
@@ -2117,7 +2131,7 @@ public class MapData extends EntityNoName
 			}
 			else //说明当前excel文件没有生成.
 			{
-				String tempExcel = bp.difference.SystemConfig.getPathOfDataUser() + "FrmVSTOTemplate/" + this.getNo() + ".xlsx";
+				String tempExcel = SystemConfig.getPathOfDataUser() + "FrmVSTOTemplate/" + this.getNo() + ".xlsx";
 				if ((new File(tempExcel)).isFile() == true)
 				{
 					bytes.argvalue = DataType.ConvertFileToByte(tempExcel);
@@ -2169,11 +2183,11 @@ public class MapData extends EntityNoName
 		}
 		else //说明当前excel文件没有生成.
 		{
-			String tempExcel = bp.difference.SystemConfig.getPathOfDataUser() + "FrmVSTOTemplate/" + this.getNo() + ".docx";
+			String tempExcel = SystemConfig.getPathOfDataUser() + "FrmVSTOTemplate/" + this.getNo() + ".docx";
 
 			if ((new File(tempExcel)).isFile() == false)
 			{
-				tempExcel = bp.difference.SystemConfig.getPathOfDataUser() + "FrmVSTOTemplate/NDxxxRpt.docx";
+				tempExcel = SystemConfig.getPathOfDataUser() + "FrmVSTOTemplate/NDxxxRpt.docx";
 			}
 
 			bytes.argvalue = DataType.ConvertFileToByte(tempExcel);
@@ -2238,7 +2252,7 @@ public class MapData extends EntityNoName
 			this.Update();
 
 			//执行复制,表单.
-			bp.sys.CCFormAPI.CopyFrm(this.getNo(), this.getNo() + "." + this.getVer2022(), this.getName() + "." + ver.getVer(), this.getFormTreeNo());
+			CCFormAPI.CopyFrm(this.getNo(), this.getNo() + "." + this.getVer2022(), this.getName() + "." + ver.getVer(), this.getFormTreeNo());
 			//把当前表单对应数据改成当前的版本
 			DBAccess.RunSQL("UPDATE " + this.getPTable() + " SET AtPara=CONCAT(AtPara,'@FrmVer=" + this.getVer2022() + "') WHERE AtPara NOT LIKE '%@FrmVer=%'");
 			return "创建成功." + ver.GetValByKey(MapDataVerAttr.Ver);
@@ -2292,7 +2306,7 @@ public class MapData extends EntityNoName
 		ver.Insert(); //创建新版本.
 
 		//生成新的表单.
-		bp.sys.CCFormAPI.CopyFrm(this.getNo(), this.getNo() + "." + ver.getVer(), this.getName() + "(Ver" + ver.getVer() + ".0)", this.getFormTreeNo());
+		CCFormAPI.CopyFrm(this.getNo(), this.getNo() + "." + ver.getVer(), this.getName() + "(Ver" + ver.getVer() + ".0)", this.getFormTreeNo());
 		//把版本的FK_FormTree清空
 		MapData md = new MapData(this.getNo() + "." + ver.getVer());
 		md.setFormTreeNo("");
@@ -2311,7 +2325,7 @@ public class MapData extends EntityNoName
 			md.Delete();
 		}
 		//把表单属性的FK_FormTree清空
-		bp.sys.CCFormAPI.CopyFrm(this.getNo(), currVer, this.getName() + "(Ver" + String.valueOf(this.getVer2022()) + ".0)", this.getFormTreeNo());
+		CCFormAPI.CopyFrm(this.getNo(), currVer, this.getName() + "(Ver" + String.valueOf(this.getVer2022()) + ".0)", this.getFormTreeNo());
 		md.Retrieve();
 		md.setFormTreeNo("");
 		md.setPTable(this.getPTable());

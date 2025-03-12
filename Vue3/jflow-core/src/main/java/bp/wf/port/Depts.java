@@ -54,9 +54,9 @@ public class Depts extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<Dept> ToJavaList()
+	public final List<Dept> ToJavaList()
 	{
-		return (java.util.List<Dept>)(Object)this;
+		return (List<Dept>)(Object)this;
 	}
 	/** 
 	 转化成list

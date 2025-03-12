@@ -185,7 +185,7 @@ public class FrmImgAth extends EntityMyPK
 		imgAth.Update();
 
 		//调用frmEditAction, 完成其他的操作.
-		bp.sys.CCFormAPI.AfterFrmEditAction(this.getFrmID());
+		CCFormAPI.AfterFrmEditAction(this.getFrmID());
 
 		MapAttr attr = new MapAttr();
 		attr.setMyPK(this.getFrmID() + "_" + imgAth.getCtrlID());

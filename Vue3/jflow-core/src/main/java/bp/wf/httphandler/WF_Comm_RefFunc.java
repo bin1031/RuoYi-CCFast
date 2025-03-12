@@ -527,10 +527,10 @@ public class WF_Comm_RefFunc extends bp.difference.handler.DirectoryPageBase
 		ArrayList<EasyuiTreeNode> d = new ArrayList<EasyuiTreeNode>();
 		String sql = "";
 		DataTable dt = null;
-		bp.wf.template.NodeStations sts = new bp.wf.template.NodeStations();
+		NodeStations sts = new NodeStations();
 		String sortField = CheckStationTypeIdxExists() ? "Idx" : "No";
 
-		sts.Retrieve(bp.wf.template.NodeStationAttr.FK_Node, Integer.parseInt(nid), null);
+		sts.Retrieve(NodeStationAttr.FK_Node, Integer.parseInt(nid), null);
 
 		if (Objects.equals(tp, "ST"))
 		{
@@ -569,7 +569,7 @@ public class WF_Comm_RefFunc extends bp.difference.handler.DirectoryPageBase
 					node.setId("S_" + parentid + "_" + row.get("No"));
 					node.setText(row.get("Name") instanceof String ? (String)row.get("Name") : null);
 					node.setIconCls("icon-user");
-					node.setChecked(sts.GetEntityByKey(bp.wf.template.NodeStationAttr.FK_Station, row.get("No")) != null);
+					node.setChecked(sts.GetEntityByKey(NodeStationAttr.FK_Station, row.get("No")) != null);
 					node.setAttributes(new EasyuiTreeNodeAttributes());
 					node.getAttributes().setNo(row.get("No") instanceof String ? (String)row.get("No") : null);
 					node.getAttributes().setName(row.get("Name") instanceof String ? (String)row.get("Name") : null);
@@ -616,7 +616,7 @@ public class WF_Comm_RefFunc extends bp.difference.handler.DirectoryPageBase
 				node.setId("S_" + st.get("FK_Unit") + "_" + st.get("No"));
 				node.setText(st.get("Name") + "[" + st.get("FK_StationTypeName") + "]");
 				node.setIconCls("icon-user");
-				node.setChecked(sts.GetEntityByKey(bp.wf.template.NodeStationAttr.FK_Station, st.get("No")) != null);
+				node.setChecked(sts.GetEntityByKey(NodeStationAttr.FK_Station, st.get("No")) != null);
 				node.setAttributes(new EasyuiTreeNodeAttributes());
 				node.getAttributes().setNo(st.get("No") instanceof String ? (String)st.get("No") : null);
 				node.getAttributes().setName(st.get("Name") instanceof String ? (String)st.get("Name") : null);

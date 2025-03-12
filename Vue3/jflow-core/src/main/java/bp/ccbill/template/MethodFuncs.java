@@ -34,9 +34,9 @@ public class MethodFuncs extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<MethodFunc> ToJavaList()
+	public final List<MethodFunc> ToJavaList()
 	{
-		return (java.util.List<MethodFunc>)(Object)this;
+		return (List<MethodFunc>)(Object)this;
 	}
 	/** 
 	 转化成list

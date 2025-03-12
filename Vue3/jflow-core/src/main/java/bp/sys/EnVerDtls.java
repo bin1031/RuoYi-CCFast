@@ -36,9 +36,9 @@ public class EnVerDtls extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<EnVerDtl> ToJavaList()
+	public final List<EnVerDtl> ToJavaList()
 	{
-		return (java.util.List<EnVerDtl>)(Object)this;
+		return (List<EnVerDtl>)(Object)this;
 	}
 	/** 
 	 转化成list

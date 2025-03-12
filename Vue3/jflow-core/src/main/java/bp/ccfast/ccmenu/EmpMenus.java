@@ -36,9 +36,9 @@ public class EmpMenus extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final java.util.List<EmpMenu> ToJavaList()
+	public final List<EmpMenu> ToJavaList()
 	{
-		return (java.util.List<EmpMenu>)(Object)this;
+		return (List<EmpMenu>)(Object)this;
 	}
 	/** 
 	 转化成list

@@ -35,9 +35,9 @@ public class Orgs extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final java.util.List<Org> ToJavaList()
+	public final List<Org> ToJavaList()
 	{
-		return (java.util.List<Org>)(Object)this;
+		return (List<Org>)(Object)this;
 	}
 	/** 
 	 转化成list

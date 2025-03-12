@@ -55,7 +55,7 @@ public class EmpSetting extends EntityNoName
 		map.AddTBStringPK(EmpAttr.No, null, "手机号/ID", false, false, 1, 500, 90);
 		map.AddTBString(EmpAttr.UserID, null, "登录ID", true, true, 0, 100, 10);
 		map.AddTBString(EmpAttr.Name, null, "姓名", true, false, 0, 500, 130);
-		map.AddDDLEntities(EmpAttr.FK_Dept, null, "当前部门", new bp.port.Depts(), false);
+		map.AddDDLEntities(EmpAttr.FK_Dept, null, "当前部门", new Depts(), false);
 
 		//状态. 0=启用，1=禁用.
 		//  map.AddTBInt(EmpAttr.EmpSta, 0, "EmpSta", false, false);

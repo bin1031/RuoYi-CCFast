@@ -133,7 +133,7 @@ public class MapAttr extends EntityMyPK
 					EntityNoName enn = null;
 					for (DataRow row : dt.Rows)
 					{
-						bp.en.Entity tempVar = myens.getNewEntity();
+						Entity tempVar = myens.getNewEntity();
 						enn = tempVar instanceof EntityNoName ? (EntityNoName)tempVar : null;
 						enn.setNo(row.get("No") instanceof String ? (String)row.get("No") : null);
 						enn.setName(row.get("Name") instanceof String ? (String)row.get("Name") : null);
@@ -631,8 +631,8 @@ public class MapAttr extends EntityMyPK
 			return 1;
 		}
 
-		java.math.BigDecimal d = new java.math.BigDecimal((new Float(this.getUIHeight())).toString());
-		java.math.BigDecimal c = new java.math.BigDecimal(23);
+		BigDecimal d = new BigDecimal((new Float(this.getUIHeight())).toString());
+		BigDecimal c = new BigDecimal(23);
 		return d.divide(c, 0, RoundingMode.HALF_UP).intValue();
 	}
 	/**
@@ -1521,7 +1521,7 @@ public class MapAttr extends EntityMyPK
 		{
 			throw new RuntimeException("@请输入字段名称。");
 		}
-
+		this.setKeyOfEn(this.getKeyOfEn().trim());
 		if (this.getKeyOfEn() == null || this.getKeyOfEn().trim().equals(""))
 		{
 			try
@@ -1601,7 +1601,7 @@ public class MapAttr extends EntityMyPK
 	protected void afterUpdate() throws Exception
 	{
 		//调用frmEditAction, 完成其他的操作.
-		bp.sys.CCFormAPI.AfterFrmEditAction(this.getFrmID());
+		CCFormAPI.AfterFrmEditAction(this.getFrmID());
 
 		super.afterUpdate();
 	}
