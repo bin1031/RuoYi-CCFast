@@ -36,9 +36,9 @@ public class Users extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<User> ToJavaList()
+	public final java.util.List<User> ToJavaList()
 	{
-		return (List<User>)(Object)this;
+		return (java.util.List<User>)(Object)this;
 	}
 	/** 
 	 转化成list

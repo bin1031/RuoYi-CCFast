@@ -49,9 +49,9 @@ public class SFSearchs extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<SFSearch> ToJavaList()
+	public final java.util.List<SFSearch> ToJavaList()
 	{
-		return (List<SFSearch>)(Object)this;
+		return (java.util.List<SFSearch>)(Object)this;
 	}
 	/** 
 	 转化成list

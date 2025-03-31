@@ -33,9 +33,9 @@ public class FrmBBSs extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<FrmBBS> ToJavaList()
+	public final java.util.List<FrmBBS> ToJavaList()
 	{
-		return (List<FrmBBS>)(Object)this;
+		return (java.util.List<FrmBBS>)(Object)this;
 	}
 	/** 
 	 转化成list

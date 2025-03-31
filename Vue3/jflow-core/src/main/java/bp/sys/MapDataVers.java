@@ -33,9 +33,9 @@ public class MapDataVers extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<MapDataVer> ToJavaList()
+	public final java.util.List<MapDataVer> ToJavaList()
 	{
-		return (List<MapDataVer>)(Object)this;
+		return (java.util.List<MapDataVer>)(Object)this;
 	}
 	/** 
 	 转化成list

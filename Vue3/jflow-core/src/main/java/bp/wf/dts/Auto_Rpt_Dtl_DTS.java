@@ -108,7 +108,7 @@ public class Auto_Rpt_Dtl_DTS extends Method
 
 
 				///#region 求出可以发起的人员,并执行发送.
-			String empOfSQLs = Glo.DealExp(rpt.getToEmpOfSQLs(), null);
+			String empOfSQLs = bp.wf.Glo.DealExp(rpt.getToEmpOfSQLs(), null);
 			DataTable dtEmp = DBAccess.RunSQLReturnTable(empOfSQLs);
 			for (DataRow dr : dtEmp.Rows)
 			{

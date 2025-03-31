@@ -52,9 +52,14 @@ import javax.servlet.http.HttpServletRequest;
 /**
  页面功能实体
 */
-public class WF_Comm extends DirectoryPageBase
+public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 {
-		///#region 树的实体.
+		///#region 树的实体
+	public static final Object pblock = new Object();
+	public static final Object frmVSTOTemplateLock = new Object();
+	//读取公文和保存公文word锁
+	public static final Object gongWenWordTemplateLock = new Object();
+
 	/**
 	 获得树的结构
 
@@ -70,14 +75,14 @@ public class WF_Comm extends DirectoryPageBase
 		//获取ParentNo
 		ens.RetrieveAll(EntityTreeAttr.Idx);
 
-		return Json.ToJson(ens.ToDataTableField("TreeTable"));
+		return bp.tools.Json.ToJson(ens.ToDataTableField("TreeTable"));
 	}
 	///#region 部门-人员关系.
 
 	public final String Tree_MapBaseInfo() throws Exception {
 		Object tempVar = ClassFactory.GetEns(this.getTreeEnsName());
 		EntitiesTree enTrees = tempVar instanceof EntitiesTree ? (EntitiesTree)tempVar : null;
-		Entity tempVar2 = enTrees.getNewEntity();
+		bp.en.Entity tempVar2 = enTrees.getNewEntity();
 		EntityTree enenTree = tempVar2 instanceof EntityTree ? (EntityTree)tempVar2 : null;
 		Entities ens = ClassFactory.GetEns(this.getEnsName());
 		Entity en = ens.getNewEntity();
@@ -85,7 +90,7 @@ public class WF_Comm extends DirectoryPageBase
 		ht.put("TreeEnsDesc", enenTree.getEnDesc());
 		ht.put("EnsDesc", en.getEnDesc());
 		ht.put("EnPK", en.getPK());
-		return Json.ToJson(ht);
+		return bp.tools.Json.ToJson(ht);
 	}
 
 	/**
@@ -128,7 +133,7 @@ public class WF_Comm extends DirectoryPageBase
 		dt.Columns.Add("title", String.class);
 		dt.Columns.Add("Width", Integer.class);
 		dt.Columns.Add("UIContralType", Integer.class);
-		DataRow row = null;
+		bp.da.DataRow row = null;
 		for (MapAttr attr : attrs.ToJavaList())
 		{
 			if (attr.getUIVisible() == false)
@@ -156,7 +161,7 @@ public class WF_Comm extends DirectoryPageBase
 
 		ds.Tables.add(dt);
 
-		return Json.ToJson(ds);
+		return bp.tools.Json.ToJson(ds);
 	}
 		///#endregion 部门-人员关系
 	/**
@@ -277,7 +282,7 @@ public class WF_Comm extends DirectoryPageBase
 		dt.TableName = "Group_Dtls";
 		ds.Tables.add(dt);
 
-		return Json.ToJson(ds);
+		return bp.tools.Json.ToJson(ds);
 	}
 
 	/**
@@ -843,7 +848,7 @@ public class WF_Comm extends DirectoryPageBase
 		if(DataType.IsNullOrEmpty(paras)){
 			paras = this.GetRequestVal("Paras");
 		}
-		Class tp = en.getClass();
+		java.lang.Class tp = en.getClass();
 		java.lang.reflect.Method mp = null;
 		for (java.lang.reflect.Method m : tp.getMethods()) {
 			//找出名称和参数个数相同的方法
@@ -1194,7 +1199,7 @@ public class WF_Comm extends DirectoryPageBase
 		{
 			return "err@没有找到实体类";
 		}
-		Class tp = ens.getClass();
+		java.lang.Class tp = ens.getClass();
 		java.lang.reflect.Method mp = null;
 		for (java.lang.reflect.Method m : tp.getMethods()) {
 			if (m.getName().equals(methodName)==true) {
@@ -1314,7 +1319,7 @@ public class WF_Comm extends DirectoryPageBase
 			ht.put("Title", rm.Title);
 			ht.put("Help", rm.Help);
 			ht.put("Warning", rm.Warning == null ? "" : rm.Warning);
-			return Json.ToJson(ht);
+			return bp.tools.Json.ToJson(ht);
 		}
 
 		DataTable dt = new DataTable();
@@ -1459,7 +1464,7 @@ public class WF_Comm extends DirectoryPageBase
 
 		}
 
-		return Json.ToJson(dt);
+		return bp.tools.Json.ToJson(dt);
 	}
 	/**
 	 获得查询的基本信息.
@@ -1534,7 +1539,7 @@ public class WF_Comm extends DirectoryPageBase
 		//}
 		///#endregion 把配置的信息增加里面去.
 
-		return Json.ToJson(ht);
+		return bp.tools.Json.ToJson(ht);
 	}
 	/**
 	 外键或者枚举的查询.
@@ -1659,7 +1664,7 @@ public class WF_Comm extends DirectoryPageBase
 		}
 
 
-		return Json.ToJson(ds);
+		return bp.tools.Json.ToJson(ds);
 	}
 	/**
 	 执行查询 - 初始化查找数据
@@ -1923,7 +1928,7 @@ public class WF_Comm extends DirectoryPageBase
 		ds.Tables.add(dtM); //把数据加入里面.
 			///#endregion
 
-		return Json.ToJson(ds);
+		return bp.tools.Json.ToJson(ds);
 	}
 
 	/**
@@ -2036,7 +2041,7 @@ public class WF_Comm extends DirectoryPageBase
 					gloVar.Insert();
 
 					///#region 检查流程树.
-					FlowSort fs = new FlowSort();
+					FlowSort fs = new bp.wf.template.FlowSort();
 					fs.setNo(stationNo);
 					if (fs.RetrieveFromDBSources() == 0) {
 						//获得根目录节点.
@@ -2051,7 +2056,7 @@ public class WF_Comm extends DirectoryPageBase
 						fs.DirectInsert();
 
 						//创建下一级目录.
-						EntityTree tempVar = fs.DoCreateSubNode(null);
+						bp.en.EntityTree tempVar = fs.DoCreateSubNode(null);
 						FlowSort en = tempVar instanceof FlowSort ? (FlowSort) tempVar : null;
 						en.setName("日常办公类");
 						en.setDomainExt("");
@@ -2088,7 +2093,7 @@ public class WF_Comm extends DirectoryPageBase
 						ft.DirectInsert();
 
 						//创建两个目录.
-						EntityTree tempVar2 = ft.DoCreateSubNode(null);
+						bp.en.EntityTree tempVar2 = ft.DoCreateSubNode(null);
 						SysFormTree mySubFT = tempVar2 instanceof SysFormTree ? (SysFormTree) tempVar2 : null;
 						mySubFT.setName("日常办公类");
 						mySubFT.DirectUpdate();
@@ -3002,7 +3007,7 @@ public class WF_Comm extends DirectoryPageBase
 			qo.addOrderBy(en.getPK());
 		}
 		qo.DoQuery();
-		return Json.ToJson(ens.ToDataTableField("dt"));
+		return bp.tools.Json.ToJson(ens.ToDataTableField("dt"));
 	}
 
 	public final String Search_ExpByRTFOrExcel() throws Exception {
@@ -3074,7 +3079,7 @@ public class WF_Comm extends DirectoryPageBase
 			if (file.isFile())
 				file.delete();
 			Files.copy(Paths.get(filePath), Paths.get(templateFile), StandardCopyOption.COPY_ATTRIBUTES, StandardCopyOption.REPLACE_EXISTING);
-			ExportExcelUtil.ExportDGToExcel(templateFile,ens);
+			bp.tools.ExportExcelUtil.ExportDGToExcel(templateFile,ens);
 			return "DataUser/Temp/"+WebUser.getNo()+ensName.replace(".","")+"/"+en.getEnMap().getEnDesc()+".xlsx";
 
 
@@ -3094,7 +3099,7 @@ public class WF_Comm extends DirectoryPageBase
 		String fid = this.GetRequestVal("FID");
 		String name = "从表数据导出";
 		String filename = name + "_" + DataType.getCurrentDateTimeCNOfLong() + "_" + WebUser.getName() + ".xls";
-		String filePath = ExportExcelUtil.ExportDGToExcel(SearchDtl_Data(ens, en, workId, fid), en, name, null, null);
+		String filePath = bp.tools.ExportExcelUtil.ExportDGToExcel(SearchDtl_Data(ens, en, workId, fid), en, name, null, null);
 
 		return filePath;
 	}
@@ -3434,7 +3439,7 @@ public class WF_Comm extends DirectoryPageBase
 		//增加到里面.
 		ds.Tables.add(dt);
 
-		return Json.ToJson(ds);
+		return bp.tools.Json.ToJson(ds);
 	}
 
 	public final String Ens_Init() throws Exception {
@@ -3573,7 +3578,7 @@ public class WF_Comm extends DirectoryPageBase
 			ds.Tables.add(dtEnum);
 		}
 		///#endregion 把外键与枚举放入里面去.
-		return Json.ToJson(ds);
+		return bp.tools.Json.ToJson(ds);
 	}
 
 	///#region 实体集合的保存.
@@ -3903,7 +3908,7 @@ public class WF_Comm extends DirectoryPageBase
 			dt.Rows.add(dr);
 		}
 
-		return Json.ToJson(dt);
+		return bp.tools.Json.ToJson(dt);
 	}
 //C# TO JAVA CONVERTER TASK: There is no preprocessor in Java:
 		///#endregion
@@ -4114,7 +4119,7 @@ public class WF_Comm extends DirectoryPageBase
 	public final String SFTable() throws Exception {
 		SFTable sftable = new SFTable(this.GetRequestVal("SFTable"));
 		DataTable dt = sftable.GenerHisDataTable(null);
-		return Json.ToJson(dt);
+		return bp.tools.Json.ToJson(dt);
 	}
 	/**
 	 获得一个实体的数据
@@ -4167,7 +4172,7 @@ public class WF_Comm extends DirectoryPageBase
 		}
 
 		DataTable dt = DBAccess.RunSQLReturnTable(sql);
-		return Json.ToJson(dt);
+		return bp.tools.Json.ToJson(dt);
 	}
 	public final String EnumList() throws Exception {
 		SysEnums ses = new SysEnums();
@@ -4207,7 +4212,7 @@ public class WF_Comm extends DirectoryPageBase
 			//创建类实体.
 			String baseName = bp.sys.base.Glo.DealClassEntityName("bp.difference.handler.WebContralBase");
 
-			Object tempVar = Class.forName(baseName).newInstance();
+			Object tempVar = java.lang.Class.forName(baseName).newInstance();
 			DirectoryPageBase ctrl = tempVar instanceof DirectoryPageBase ? (DirectoryPageBase)tempVar : null;
 			try
 			{
@@ -4228,12 +4233,12 @@ public class WF_Comm extends DirectoryPageBase
 		try
 		{
 			//创建类实体.
-			Object tempVar2 = Class.forName("bp.en.Entity").newInstance();
+			Object tempVar2 = java.lang.Class.forName("bp.en.Entity").newInstance();
 			Entity en = tempVar2 instanceof Entity ? (Entity)tempVar2 : null;
 			en.setPKVal(this.getPKVal());
 			en.RetrieveFromDBSources();
 
-			Class tp = en.getClass();
+			java.lang.Class tp = en.getClass();
 			java.lang.reflect.Method mp = null;
 			for (java.lang.reflect.Method m : tp.getMethods()) {
 				if (m.getName().equals(methodName)==true) {
@@ -4296,7 +4301,14 @@ public class WF_Comm extends DirectoryPageBase
 
 		//判断是否是标记,没有空格.
 		if (sql.contains(" ") == false)
-			sql = SQLManager.GenerSQLByMark(sql);
+			sql = bp.wf.SQLManager.GenerSQLByMark(sql);
+
+		if (DataType.IsNullOrEmpty(sql) == false && sql.trim().toUpperCase().startsWith("SELECT") == false)
+		{
+			if (SystemConfig.GetValByKeyInt("SQLSafeLevel", 0) == 0)
+				return "err@非法执行，系统设置了安全等级.";
+		}
+
 
 		String dbSrc = this.GetRequestVal("DBSrc");
 		sql = sql.replace("~", "'");
@@ -4403,7 +4415,7 @@ public class WF_Comm extends DirectoryPageBase
 		if(sql.toUpperCase().contains("PORT_EMP")== true && DataType.IsNullOrEmpty(passField)==false)
 			return "";
 
-		return Json.ToJson(dt);
+		return bp.tools.Json.ToJson(dt);
 	}
 	public final String RunUrlCrossReturnString()
 	{
@@ -4432,7 +4444,7 @@ public class WF_Comm extends DirectoryPageBase
 		headerMap.put("Authorization", token);
 
 		String url = this.GetRequestVal("url");
-	   String postData = HttpClientUtil.doPost(url,null, headerMap);
+	   String postData = bp.tools.HttpClientUtil.doPost(url,null, headerMap);
 
 		JSONObject res = JSONObject.fromObject(postData);
 		if (res.get("code").toString().equals("200"))
@@ -4449,8 +4461,10 @@ public class WF_Comm extends DirectoryPageBase
 	//执行方法.
 	public final String HttpHandler() throws Exception {
 		String httpHandlerName = this.GetRequestVal("HttpHandlerName");
+		httpHandlerName = httpHandlerName.replace("BP.WF.HttpHandler.Third", "bp.wf.httphandler.third");
 		httpHandlerName = httpHandlerName.replace("BP.WF.HttpHandler", "bp.wf.httphandler");
 		httpHandlerName = httpHandlerName.replace("BP.CCBill", "bp.ccbill");
+		httpHandlerName = httpHandlerName.replace("BP.CCFast", "bp.ccfast");
 		httpHandlerName = httpHandlerName.replace("BP.Cloud.HttpHandler", "bp.cloud.httphandler");
 		//httpHandlerName = httpHandlerName.replace("BP.IC","bp.ic");
 		String methodName = this.GetRequestVal("DoMethod");
@@ -4468,7 +4482,7 @@ public class WF_Comm extends DirectoryPageBase
 			en.setWorkID(0); //从缓存中获取时，WorkID的初始值有可能不为0
 			return en.DoMethod(en, methodName);
 		}
-		Class<?> type = Class.forName(httpHandlerName);
+		Class<?> type = java.lang.Class.forName(httpHandlerName);
 		Object tempVar2 = type.newInstance();
 		DirectoryPageBase en = tempVar2 instanceof DirectoryPageBase ? (DirectoryPageBase) tempVar2 : null;
 		ClsCache.putIfAbsent(httpHandlerName, en);
@@ -4490,12 +4504,12 @@ public class WF_Comm extends DirectoryPageBase
 		{
 			ht.put("No", "");
 			ht.put("Name", "");
-			return Json.ToJson(ht);
+			return bp.tools.Json.ToJson(ht);
 		}
 
 		ht.put("No", GuestUser.getNo());
 		ht.put("Name", GuestUser.getName());
-		return Json.ToJson(ht);
+		return bp.tools.Json.ToJson(ht);
 	}
 
 	/**
@@ -4568,7 +4582,7 @@ public class WF_Comm extends DirectoryPageBase
 		//增加运行模式. add by zhoupeng 2020.03.10 适应saas模式.
 		ht.put("CCBPMRunModel", SystemConfig.GetValByKey("CCBPMRunModel", "0"));
 
-		return Json.ToJson(ht);
+		return bp.tools.Json.ToJson(ht);
 	}
 
 	public final String WebUser_BackToAuthorize() throws Exception {
@@ -4659,7 +4673,7 @@ public class WF_Comm extends DirectoryPageBase
 		ht.put("PhysicsTable", map.getPhysicsTable());
 		ht.put("CodeStruct", map.getCodeStruct());
 		// ht.Add("CodeLength", map.CodeLength);
-		return Json.ToJson(ht);
+		return bp.tools.Json.ToJson(ht);
 	}
 
 	/**
@@ -4762,7 +4776,7 @@ public class WF_Comm extends DirectoryPageBase
 
 		}
 
-		return Json.ToJson(ds);
+		return bp.tools.Json.ToJson(ds);
 	}
 
 	/**
@@ -4822,7 +4836,7 @@ public class WF_Comm extends DirectoryPageBase
 			dt.Rows.get(0).setValue("Checked","true");
 		}
 
-		return Json.ToJson(dt);
+		return bp.tools.Json.ToJson(dt);
 	}
 
 	public final String Group_Analysis() throws Exception {
@@ -4966,7 +4980,7 @@ public class WF_Comm extends DirectoryPageBase
 		}
 
 		ds.Tables.add(dt);
-		return Json.ToJson(ds);
+		return bp.tools.Json.ToJson(ds);
 	}
 
 	public final String Group_Search() throws Exception {
@@ -5012,7 +5026,7 @@ public class WF_Comm extends DirectoryPageBase
 		ds.Tables.add(activeAttr);
 		ds.Tables.add(showSum);*/
 
-		return Json.ToJson(ds);
+		return bp.tools.Json.ToJson(ds);
 	}
 
 	private DataSet GroupSearchSet(Entities ens, Entity en, Map map, UserRegedit ur, DataSet ds, ActiveAttrs aas) throws Exception {
@@ -5346,7 +5360,7 @@ public class WF_Comm extends DirectoryPageBase
 
 		}
 
-		return Json.ToJson(ds);
+		return bp.tools.Json.ToJson(ds);
 	}
 
 	/**
@@ -5453,7 +5467,7 @@ public class WF_Comm extends DirectoryPageBase
 		{
 			return "";
 		}
-		return Json.ToJson(dt);
+		return bp.tools.Json.ToJson(dt);
 	}
 	///#endregion
 

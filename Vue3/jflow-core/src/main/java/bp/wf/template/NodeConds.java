@@ -46,9 +46,9 @@ public class NodeConds extends Entities
 	 
 	 @return List
 	*/
-	public final List<NodeCond> ToJavaList()
+	public final java.util.List<NodeCond> ToJavaList()
 	{
-		return (List<NodeCond>)(Object)this;
+		return (java.util.List<NodeCond>)(Object)this;
 	}
 	/** 
 	 转化成list 为了翻译成java的需要

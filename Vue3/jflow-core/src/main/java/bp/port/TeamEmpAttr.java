@@ -1,23 +1,22 @@
 package bp.port;
-
-import bp.da.*;
-import bp.web.*;
-import bp.en.*; import bp.en.Map;
-import bp.port.*;
-import bp.*;
-import java.util.*;
-
-/** 
+/**
  用户组人员
+
 */
 public class TeamEmpAttr
 {
-	/** 
+	/**
 	 操作员
+
 	*/
-	public static final String FK_Emp = "FK_Emp";
-	/** 
+	public static final String EmpNo = "EmpNo";
+	/**
 	 用户组
+
 	*/
-	public static final String FK_Team = "FK_Team";
+	public static final String TeamNo = "TeamNo";
+	public static final String TeamName = "TeamName";
+	public static final String OrgNo = "OrgNo";
+	public static final String StationNo = "StationNo";
+	public static final String StationNoT = "StationNoT";
 }

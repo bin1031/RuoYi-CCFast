@@ -13,7 +13,7 @@ import java.util.*;
 /** 
  页面功能实体
 */
-public class WF_RptSearch extends DirectoryPageBase
+public class WF_RptSearch extends bp.difference.handler.DirectoryPageBase
 {
 	/** 
 	 构造函数
@@ -205,7 +205,7 @@ public class WF_RptSearch extends DirectoryPageBase
 			for (DataRow dr : dt.Rows)
 			{
 
-				dr.setValue("TDTime", CCMobile.GetTraceNewTime(dr.getValue("FK_Flow").toString(), Integer.parseInt(dr.getValue("WorkID").toString()), Integer.parseInt(dr.getValue("FID").toString())));
+				dr.setValue("TDTime", bp.wf.httphandler.CCMobile.GetTraceNewTime(dr.getValue("FK_Flow").toString(), Integer.parseInt(dr.getValue("WorkID").toString()), Integer.parseInt(dr.getValue("FID").toString())));
 			}
 		}
 		return bp.tools.Json.ToJson(dt);

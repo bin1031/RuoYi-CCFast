@@ -40,7 +40,7 @@ public class WF_Admin_FoolFormDesigner_ImpExp extends bp.difference.handler.Dire
 	 @return
 	*/
 	public final String Exp_DownFormTemplete() throws Exception {
-		WF_Admin_CCBPMDesigner en = new WF_Admin_CCBPMDesigner();
+		bp.wf.httphandler.WF_Admin_CCBPMDesigner en = new WF_Admin_CCBPMDesigner();
 		return en.DownFormTemplete();
 	}
 
@@ -179,8 +179,8 @@ public class WF_Admin_FoolFormDesigner_ImpExp extends bp.difference.handler.Dire
 
 		if (name.contains("附件") == true)
 		{
-			String fjID = DataType.ParseStringToPinyin(name);
-			CCFormAPI.CreateOrSaveAthMulti(frmID, fjID, name);
+			String fjID = bp.da.DataType.ParseStringToPinyin(name);
+			bp.sys.CCFormAPI.CreateOrSaveAthMulti(frmID, fjID, name);
 			return;
 		}
 
@@ -199,7 +199,7 @@ public class WF_Admin_FoolFormDesigner_ImpExp extends bp.difference.handler.Dire
 		attr.SetValByKey("Name", myName);
 		attr.SetValByKey("MyDataType,", DataType.AppString);
 		attr.SetValByKey("GroupID", groupID);
-		attr.SetValByKey("KeyOfEn", DataType.ParseStringToPinyin(myName));
+		attr.SetValByKey("KeyOfEn", bp.da.DataType.ParseStringToPinyin(myName));
 
 		if (name.contains("时间") == true)
 		{
@@ -233,7 +233,7 @@ public class WF_Admin_FoolFormDesigner_ImpExp extends bp.difference.handler.Dire
 		String model = this.GetRequestVal("Model");
 
 		//创建临时文件.
-		String temp = SystemConfig.getPathOfTemp() + DBAccess.GenerGUID() + ".xlsx";
+		String temp = bp.difference.SystemConfig.getPathOfTemp() + DBAccess.GenerGUID() + ".xlsx";
 		HttpServletRequest request = getRequest();
 		try {
 			CommonFileUtils.upload(request, "file", new File(temp));

@@ -34,9 +34,9 @@ public class ExtJobSchedules extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<ExtJobSchedule> ToJavaList()
+	public final java.util.List<ExtJobSchedule> ToJavaList()
 	{
-		return (List<ExtJobSchedule>)(Object)this;
+		return (java.util.List<ExtJobSchedule>)(Object)this;
 	}
 	/** 
 	 转化成list

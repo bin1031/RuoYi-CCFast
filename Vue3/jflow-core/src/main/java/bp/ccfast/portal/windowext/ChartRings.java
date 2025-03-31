@@ -37,9 +37,9 @@ public class ChartRings extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<ChartRing> ToJavaList()
+	public final java.util.List<ChartRing> ToJavaList()
 	{
-		return (List<ChartRing>)(Object)this;
+		return (java.util.List<ChartRing>)(Object)this;
 	}
 	/** 
 	 转化成list

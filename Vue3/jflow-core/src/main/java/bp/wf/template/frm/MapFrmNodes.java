@@ -34,9 +34,9 @@ public class MapFrmNodes extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<MapFrmNode> ToJavaList()
+	public final java.util.List<MapFrmNode> ToJavaList()
 	{
-		return (List<MapFrmNode>)(Object)this;
+		return (java.util.List<MapFrmNode>)(Object)this;
 	}
 	/** 
 	 转化成list

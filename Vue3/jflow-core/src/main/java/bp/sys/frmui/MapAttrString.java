@@ -925,92 +925,30 @@ public class MapAttrString extends EntityMyPK
 		attr.setMyPK(this.getMyPK());
 		attr.RetrieveFromDBSources();
 
-		//高度.
-		//  attr.UIHeightInt = this.GetValIntByKey("ExtRows") * 23;
-
-		//attr.IsRichText = this.GetValBooleanByKey(MapAttrAttr.IsRichText); //是否是富文本？
-		//attr.IsSupperText = this.GetValIntByKey(MapAttrAttr.IsSupperText); //是否是大块文本？
-
 		if (this.getTextModel() == 2 || this.getTextModel() == 3)
 		{
-			//attr.setMaxLen(4000);
 			this.SetValByKey(MapAttrAttr.MaxLen, 4000);
 		}
-
-
-
-			///#region 自动扩展字段长度. 需要翻译.
-		/**if (attr.getMaxLen() < this.getMaxLen())
-		{
-			attr.setMaxLen(this.getMaxLen());
-
-			String sql = "";
-			MapData md = new MapData();
-			md.setNo(this.getFrmID());
-			if (md.RetrieveFromDBSources() == 1)
-			{
-				if (DBAccess.IsExitsTableCol(md.getPTable(), this.getKeyOfEn()) == true && DBAccess.IsView(md.getPTable())==false)
-				{
-					switch (bp.difference.SystemConfig.getAppCenterDBType())
-					{
-						case MSSQL:
-							sql = "ALTER TABLE " + md.getPTable() + " ALTER column " + attr.getField() + " NVARCHAR(" + attr.getMaxLen() + ")";
-							break;
-						case MySQL:
-						case GBASE8CByMySQL:
-						case GBASE8A:
-							sql = "ALTER table " + md.getPTable() + " modify " + attr.getField() + " NVARCHAR(" + attr.getMaxLen() + ")";
-							break;
-						case Oracle:
-						case DM:
-						case GBASE8CByOracle:
-							sql = "ALTER table " + md.getPTable() + " modify " + attr.getField() + " VARCHAR2(" + attr.getMaxLen() + ")";
-							break;
-						case KingBaseR3:
-						case KingBaseR6:
-							sql = "ALTER table " + md.getPTable() + " ALTER COLUMN " + attr.getField() + " Type VARCHAR2(" + attr.getMaxLen() + ")";
-							break;
-						case PostgreSQL:
-						case UX:
-						case HGDB:
-							sql = "ALTER table " + md.getPTable() + " alter " + attr.getField() + " type character varying(" + attr.getMaxLen() + ")";
-							break;
-						default:
-							throw new RuntimeException("err@没有判断的数据库类型.");
-					}
-					DBAccess.RunSQL(sql); //如果是oracle如果有nvarchar与varchar类型，就会出错.
-				}
-			}
-		}
-
-		//设置默认值.
-
-			///#endregion 自动扩展字段长度.*/
 
 
 			///#region 设置默认值.
 		MapData mymd = new MapData();
 		mymd.setNo(this.getFrmID());
-		if (mymd.RetrieveFromDBSources() == 1 && attr.getDefVal().equals(this.GetValStrByKey("DefVal")) == false)
-		{
-			DBAccess.UpdateTableColumnDefaultVal(mymd.getPTable(), attr.getField(), this.GetValStrByKey("DefVal"));
-		}
-
-			///#endregion 设置默认值.
-
-		//默认值.
-		String defval = this.GetValStrByKey("ExtDefVal");
-		if (Objects.equals(defval, "") || Objects.equals(defval, "0"))
-		{
-			String defVal = this.GetValStrByKey("DefVal");
-			if (defval.contains("@") == true)
-			{
+		String extdefVal = this.GetValStrByKey("ExtDefVal");
+		String defVal= this.GetValStrByKey("DefVal");
+		if(DataType.IsNullOrEmpty(extdefVal) || extdefVal.equals("0")  || extdefVal.equals("3")){
+			if(extdefVal.equals("3")==false && defVal.contains("@") == true){
 				this.SetValByKey("DefVal", "");
+				defVal="";
 			}
-		}
-		else
-		{
+
+		}else{
 			this.SetValByKey("DefVal", this.GetValByKey("ExtDefVal"));
+			defVal = extdefVal;
+		}
+		if (mymd.RetrieveFromDBSources() == 1 && attr.getDefVal().equals(defVal) == false && extdefVal.equals("3")==false )
+		{
+			DBAccess.UpdateTableColumnDefaultVal(mymd.getPTable(), attr.getField(), defVal);
 		}
 
 		//执行保存.

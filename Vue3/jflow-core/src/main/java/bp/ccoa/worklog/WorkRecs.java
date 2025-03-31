@@ -173,9 +173,9 @@ public class WorkRecs extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<WorkRec> ToJavaList()
+	public final java.util.List<WorkRec> ToJavaList()
 	{
-		return (List<WorkRec>)(Object)this;
+		return (java.util.List<WorkRec>)(Object)this;
 	}
 	/** 
 	 转化成list

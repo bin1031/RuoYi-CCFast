@@ -215,7 +215,7 @@ public class WF_Admin_AttrNode extends bp.difference.handler.DirectoryPageBase
 			msg.setMessage(ex.getMessage());
 		}
 
-		return Json.ToJson(msg);
+		return bp.tools.Json.ToJson(msg);
 	}
 
 	/**

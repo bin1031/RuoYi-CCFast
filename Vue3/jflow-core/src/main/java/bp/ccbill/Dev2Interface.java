@@ -4,6 +4,7 @@ import bp.ccbill.template.CollectionAttr;
 import bp.ccbill.template.DBRole;
 import bp.ccbill.template.DBRoles;
 import bp.difference.SystemConfig;
+import bp.sys.frmui.MapAttrDT;
 import bp.tools.DateUtils;
 import bp.tools.StringHelper;
 import bp.wf.*;
@@ -59,7 +60,7 @@ public class Dev2Interface
 	}
 
 	public static void WriteTrack(String frmID, String frmName, String frmWorkID, String at, String msg, String paras, String funcNo, String funcName, int nodeID, long workIDOfFlow,Entity rpt) throws Exception {
-		Track tk = new Track();
+		bp.ccbill.Track tk = new bp.ccbill.Track();
 		tk.setWorkID(frmWorkID);
 		tk.setFrmID(frmID);
 		tk.setFrmName(frmName);
@@ -145,11 +146,11 @@ public class Dev2Interface
 	 @return
 	*/
 
-	public static long CreateBlankBillID(String frmID, String userNo, Hashtable htParas, String pDictFrmID) throws Exception {
+	public static long CreateBlankBillID(String frmID, String userNo, java.util.Hashtable htParas, String pDictFrmID) throws Exception {
 		return CreateBlankBillID(frmID, userNo, htParas, pDictFrmID, 0);
 	}
 
-	public static long CreateBlankBillID(String frmID, String userNo, Hashtable htParas) throws Exception {
+	public static long CreateBlankBillID(String frmID, String userNo, java.util.Hashtable htParas) throws Exception {
 		return CreateBlankBillID(frmID, userNo, htParas, null, 0);
 	}
 
@@ -192,7 +193,9 @@ public class Dev2Interface
 			rpt1.SetValByKey("StarterName", gb.getStarterName());
 			rpt1.SetValByKey("FK_Dept", WebUser.getDeptNo());
 			rpt1.SetValByKey("DeptNo", WebUser.getDeptNo());
-			rpt1.SetValByKey("RDT", gb.getRDT());
+			MapAttrDT mapAttr1 = new MapAttrDT();
+			mapAttr1.Retrieve(MapAttrAttr.MyPK,frmID+"_RDT");
+			rpt1.SetValByKey("RDT", DataType.getCurrentDateByFormart(mapAttr1.getFormatText()));
 			rpt1.SetValByKey("Title", gb.getTitle());
 			rpt1.SetValByKey("BillNo", gb.getBillNo());
 			if(SystemConfig.getCCBPMRunModel()!=CCBPMRunModel.Single)
@@ -222,8 +225,6 @@ public class Dev2Interface
 		gb.setFrmName(fb.getName()); //单据名称.
 		gb.setFrmID(fb.getNo()); //单据ID
 
-		//if (DataType.IsNullOrEmpty(billNo) == false)
-		//    gb.BillNo = billNo; //BillNo
 		gb.setDeptNo(WebUser.getDeptNo());
 		gb.setDeptName(WebUser.getDeptName());
 		gb.setFrmTreeNo(fb.getFormTreeNo()); //单据类别.
@@ -247,7 +248,7 @@ public class Dev2Interface
 		{
 			gb.setTitle(Dev2Interface.GenerTitle(fb.getTitleRole(), rpt));
 			if(billNoFormatTime == 0)
-				gb.setBillNo(Dev2Interface.GenerBillNo(fb.getBillNoFormat(), gb.getWorkID(), null, frmID));
+				gb.setBillNo(bp.ccbill.Dev2Interface.GenerBillNo(fb.getBillNoFormat(), gb.getWorkID(), null, frmID));
 		}
 
 		if (fb.getEntityType() == EntityType.EntityTree || fb.getEntityType() == EntityType.FrmDict)
@@ -257,7 +258,6 @@ public class Dev2Interface
 		}
 
 		gb.DirectInsert(); //执行插入.
-
 		//如果.
 		if (htParas != null)
 		{
@@ -271,7 +271,10 @@ public class Dev2Interface
 		rpt.SetValByKey("StarterName", gb.getStarterName());
 		rpt.SetValByKey("FK_Dept", WebUser.getDeptNo());
 		rpt.SetValByKey("DeptNo", WebUser.getDeptNo());
-		rpt.SetValByKey("RDT", gb.getRDT());
+		//获取RDT的格式
+		MapAttrDT mapAttr = new MapAttrDT();
+		mapAttr.Retrieve(MapAttrAttr.MyPK,frmID+"_RDT");
+		rpt.SetValByKey("RDT", DataType.getCurrentDateByFormart(mapAttr.getFormatText()));
 		rpt.SetValByKey("Title", gb.getTitle());
 		rpt.SetValByKey("BillNo", gb.getBillNo());
 		if (pDictFrmID != null)
@@ -279,13 +282,13 @@ public class Dev2Interface
 			rpt.SetValByKey("PWorkID", pDictWorkID);
 			rpt.SetValByKey("PFrmID", pDictFrmID);
 		}
-
 		if(SystemConfig.getCCBPMRunModel()!=CCBPMRunModel.Single)
 			rpt.SetValByKey("OrgNo",WebUser.getOrgNo());
+
 		rpt.setOID(gb.getWorkID());
 		rpt.InsertAsOID(gb.getWorkID());
 
-		Dev2Interface.WriteTrack(frmID,fb.getName(), String.valueOf(rpt.getOID()), FrmActionType.Create, "创建记录");
+		bp.ccbill.Dev2Interface.WriteTrack(frmID,fb.getName(), String.valueOf(rpt.getOID()), FrmActionType.Create, "创建记录");
 
 		return gb.getWorkID();
 	}
@@ -564,7 +567,7 @@ public class Dev2Interface
 				names += "、" +emp.getNo()+","+ emp.getName();
 		}
 		String msg = "启动简易审核:下达给" + names;
-		Dev2Interface.WriteTrack(gb.getFrmID(),gb.getFrmName(), String.valueOf(workID), "StartFlow", msg);
+		bp.ccbill.Dev2Interface.WriteTrack(gb.getFrmID(),gb.getFrmName(), String.valueOf(workID), "StartFlow", msg);
 		return "启动成功.";
 	}
 	/// <summary>
@@ -676,7 +679,7 @@ public class Dev2Interface
 		gb.Update();  //设置审核状态.
 
 		String msg = "启动简易审核:下达给:" + currNoNames;
-		Dev2Interface.WriteTrack(frmID,gb.getFrmName(), String.valueOf(workID), "StartFlow", msg);
+		bp.ccbill.Dev2Interface.WriteTrack(frmID,gb.getFrmName(), String.valueOf(workID), "StartFlow", msg);
 		return  msg;
 	}
 	/**
@@ -765,7 +768,7 @@ public class Dev2Interface
 		gb.setFrmName(fb.getName());
 		gb.Insert();
 
-		Dev2Interface.WriteTrack(frmID,fb.getName(), String.valueOf(rpt.getOID()), FrmActionType.Create, "创建记录");
+		bp.ccbill.Dev2Interface.WriteTrack(frmID,fb.getName(), String.valueOf(rpt.getOID()), FrmActionType.Create, "创建记录");
 
 		return rpt.getOID();
 	}
@@ -811,7 +814,7 @@ public class Dev2Interface
 		rpt.SetValByKey("RDT", DataType.getCurrentDate());
 		rpt.Update();
 
-		Dev2Interface.WriteTrack(frmID,"", String.valueOf(workid), FrmActionType.Save, "执行保存");
+		bp.ccbill.Dev2Interface.WriteTrack(frmID,"", String.valueOf(workid), FrmActionType.Save, "执行保存");
 
 	}
 
@@ -845,7 +848,7 @@ public class Dev2Interface
 		//单据编号.
 		if (DataType.IsNullOrEmpty(gb.getBillNo()) == true && !(fb.getEntityType() == EntityType.EntityTree || fb.getEntityType() == EntityType.FrmDict))
 		{
-			gb.setBillNo(Dev2Interface.GenerBillNo(fb.getBillNoFormat(), workID, rpt, fb.getPTable()));
+			gb.setBillNo(bp.ccbill.Dev2Interface.GenerBillNo(fb.getBillNoFormat(), workID, rpt, fb.getPTable()));
 			//更新单据里面的billNo字段.
 			if (DBAccess.IsExitsTableCol(fb.getPTable(), "BillNo") == true)
 			{
@@ -872,7 +875,7 @@ public class Dev2Interface
 		rpt.SetValByKey("BillState", gb.getBillState().getValue());
 		rpt.Update();
 
-		Dev2Interface.WriteTrack(gb.getFrmID(),fb.getName(), String.valueOf(rpt.getOID()), FrmActionType.Save, "保存","", "", "", 0, 0,rpt);
+		bp.ccbill.Dev2Interface.WriteTrack(gb.getFrmID(),fb.getName(), String.valueOf(rpt.getOID()), FrmActionType.Save, "保存","", "", "", 0, 0,rpt);
 
 		return "保存成功...";
 	}
@@ -906,7 +909,7 @@ public class Dev2Interface
 			sql = "UPDATE FRM_GenerWorker SET PassSta=0 WHERE WorkID=" + workID + " AND Idx = 0";
 			DBAccess.RunSQL(sql);
 
-			Dev2Interface.WriteTrack(gb.getFrmID(), String.valueOf(workID), "ReturnWork", "退回", info2);
+			bp.ccbill.Dev2Interface.WriteTrack(gb.getFrmID(), String.valueOf(workID), "ReturnWork", "退回", info2);
 			return info2;
 		}
 
@@ -935,7 +938,7 @@ public class Dev2Interface
 		gb.SetValByKey("Msg", info);
 		gb.setBillState(BillState.ReturnSta); //退回中.
 		gb.Update();
-		Dev2Interface.WriteTrack(gb.getFrmID(), String.valueOf(workID), "ReturnWork", "退回", info);
+		bp.ccbill.Dev2Interface.WriteTrack(gb.getFrmID(), String.valueOf(workID), "ReturnWork", "退回", info);
 		return "退回成功,退回到节点[" + toWK.getIdx() + "],退回给[" + toWK.getEmpNo() + "," + toWK.getEmpName() + "]";
 	}
 	/// <summary>
@@ -958,7 +961,7 @@ public class Dev2Interface
 		wk.Update();
 
 		//写入审核意见.
-		Dev2Interface.WriteTrack(frmID,gb.getFrmName(), String.valueOf(workID), "Check", msg);
+		bp.ccbill.Dev2Interface.WriteTrack(frmID,gb.getFrmName(), String.valueOf(workID), "Check", msg);
 		GenerWorkers lists = new GenerWorkers();
 		lists.Retrieve("WorkID", workID, "Idx", gb.getCurrIdx() + 1, "PassSta", PassSta.UnPass.getValue());
 		if (lists.size() != 0)
@@ -985,7 +988,7 @@ public class Dev2Interface
 			if (gb.getEmps().contains(WebUser.getNo() + ",") == false)
 				gb.setEmps(gb.getEmps() +WebUser.getNo() + "," + WebUser.getName() + ";");
 			gb.Update();
-			Dev2Interface.WriteTrack(frmID, String.valueOf(workID), "Send", "单据审核发送,发送给" + checkerNames, checkerNo);
+			bp.ccbill.Dev2Interface.WriteTrack(frmID, String.valueOf(workID), "Send", "单据审核发送,发送给" + checkerNames, checkerNo);
 			return "您已经审核完成,单据流转给:" + toEmps;
 		}
 		//说明到了最后一个节点了.通知发起人,让其有一个待办.
@@ -1022,7 +1025,7 @@ public class Dev2Interface
 		//执行单据审核结束.
 		String frmEvent = ExecEvent.DoFrm(md, EventListFrm.CheckOver, en);
 
-		Dev2Interface.WriteTrack(frmID,md.getName(), String.valueOf(workID), EventListFrm.CheckOver, "审核完毕.");
+		bp.ccbill.Dev2Interface.WriteTrack(frmID,md.getName(), String.valueOf(workID), EventListFrm.CheckOver, "审核完毕.");
 		if (DataType.IsNullOrEmpty(frmEvent) == true)
 			return "该单据已经归档,审核完毕,通知给发起人:[" + gb.getStarter() + "," + gb.getStarterName() + "]";
 		else
@@ -1181,15 +1184,15 @@ public class Dev2Interface
 			DBAccess.RunSQL("DELETE FROM FRM_GenerWorker WHERE WorkID=" + workID);
 
 			//执行更新单据状态.
-			GERpt myrpt = new GERpt(gb.getFrmID(), workID);
-			myrpt.SetValByKey("BillState", BillState.Editing);
+			bp.wf.GERpt myrpt = new bp.wf.GERpt(gb.getFrmID(), workID);
+			myrpt.SetValByKey("BillState", BillState.Editing.getValue());
 			myrpt.Update();
 
 			//执行撤销审核.
 			MapData md1 = new MapData(frmID);
 			GEEntity en1 = new GEEntity(frmID, workID);
 			String msg1 = ExecEvent.DoFrm(md1, EventListFrm.UnSend, en1);
-			Dev2Interface.WriteTrack(frmID, md1.getName(),String.valueOf(workID), FrmActionType.UnSubmit, "发起人撤销提交，重新编辑。");
+			bp.ccbill.Dev2Interface.WriteTrack(frmID, md1.getName(),String.valueOf(workID), FrmActionType.UnSubmit, "发起人撤销提交，重新编辑。");
 			if (DataType.IsNullOrEmpty(msg1) == true)
 				return "撤销成功，您是发起人可以继续编辑，然后提交。" + msg1;
 			return "撤销成功，您是发起人可以继续编辑，然后提交。其他:" + msg1;
@@ -1242,9 +1245,9 @@ public class Dev2Interface
 		GEEntity en = new GEEntity(frmID, workID);
 		String msg = ExecEvent.DoFrm(md, EventListFrm.UnSend, en);
 
-		Dev2Interface.WriteTrack(frmID, md.getName(),String.valueOf(workID), FrmActionType.UnSubmit, "撤销提交");
-		if (DataType.IsNullOrEmpty(msg) == true)
-			return "撤销成功" + msg;
+		bp.ccbill.Dev2Interface.WriteTrack(frmID, md.getName(),String.valueOf(workID), FrmActionType.UnSubmit, "撤销提交");
+		if (DataType.IsNullOrEmpty(msg) == true || msg.equals("null"))
+			return "撤销成功";
 		else
 			return "撤销成功:" + msg;
 	}
@@ -1257,7 +1260,7 @@ public class Dev2Interface
 		gb.setBillState(BillState.Editing);
 
 		//创建rpt.
-		GERpt rpt = new GERpt(gb.getFrmID(), workID);
+		bp.wf.GERpt rpt = new bp.wf.GERpt(gb.getFrmID(), workID);
 
 		if (fb.getEntityType() == EntityType.EntityTree || fb.getEntityType() == EntityType.FrmDict)
 		{
@@ -1269,7 +1272,7 @@ public class Dev2Interface
 		//单据编号.
 		if (DataType.IsNullOrEmpty(gb.getBillNo()) == true && !(fb.getEntityType() == EntityType.EntityTree || fb.getEntityType() == EntityType.FrmDict))
 		{
-			gb.setBillNo(Dev2Interface.GenerBillNo(fb.getBillNoFormat(), workID, null, fb.getPTable()));
+			gb.setBillNo(bp.ccbill.Dev2Interface.GenerBillNo(fb.getBillNoFormat(), workID, null, fb.getPTable()));
 			//更新单据里面的billNo字段.
 			if (DBAccess.IsExitsTableCol(fb.getPTable(), "BillNo") == true)
 				DBAccess.RunSQL("UPDATE " + fb.getPTable() + " SET BillNo='" + gb.getBillNo() + "' WHERE OID=" + workID);
@@ -1292,7 +1295,7 @@ public class Dev2Interface
 		rpt.Update();
 
 		//增加到日志.
-		Dev2Interface.WriteTrack(frmID, gb.getFrmName(),String.valueOf(workID), FrmActionType.UnSubmit, "撤销提交.");
+		bp.ccbill.Dev2Interface.WriteTrack(frmID, gb.getFrmName(),String.valueOf(workID), FrmActionType.UnSubmit, "撤销提交.");
 		return "提交成功...";
 	}
 	/**
@@ -1320,7 +1323,7 @@ public class Dev2Interface
 		//单据编号.
 		if (DataType.IsNullOrEmpty(gb.getBillNo()) == true && !(fb.getEntityType() == EntityType.EntityTree || fb.getEntityType() == EntityType.FrmDict))
 		{
-			gb.setBillNo(Dev2Interface.GenerBillNo(fb.getBillNoFormat(), workID, rpt, fb.getPTable()));
+			gb.setBillNo(bp.ccbill.Dev2Interface.GenerBillNo(fb.getBillNoFormat(), workID, rpt, fb.getPTable()));
 			//更新单据里面的billNo字段.
 			if (DBAccess.IsExitsTableCol(fb.getPTable(), "BillNo") == true)
 			{
@@ -1356,7 +1359,7 @@ public class Dev2Interface
 			rpt.Update();
 			return "err@错误:" + msg;
 		}
-		Dev2Interface.WriteTrack(gb.getFrmID(),gb.getFrmName(), String.valueOf(workID), FrmActionType.Submit, "执行提交.");
+		bp.ccbill.Dev2Interface.WriteTrack(gb.getFrmID(),gb.getFrmName(), String.valueOf(workID), FrmActionType.Submit, "执行提交.");
 
 		return "提交成功...";
 	}
@@ -1472,6 +1475,7 @@ public class Dev2Interface
 		if (dbRols.size() == 0)
 		{
 			billEn.Delete();
+			DBAccess.RunSQL("DELETE From  Frm_GenerBill WHERE WorkID=" + billEn.getOID());
 			return "单据:" + billEn.GetValStringByKey("BillNo") + ",标题:" + billEn.GetValStringByKey("Title") + ",删除成功.";
 		}
 
@@ -1727,7 +1731,7 @@ public class Dev2Interface
 		if (dbRols.size() == 0)
 		{
 			billEn.Delete();
-			return "单据:" + billEn.GetValStringByKey("BillNo") + ",标题:" + billEn.GetValStringByKey("Title") + ",删除成功.";
+			return "实体:" + billEn.GetValStringByKey("No") + ",名称:" + billEn.GetValStringByKey("Name") + ",删除成功.";
 		}
 		String starter = billEn.GetValStringByKey("Starter"); //发起人.
 		String deptNo = billEn.GetValStringByKey("DeptNo");
@@ -1807,15 +1811,15 @@ public class Dev2Interface
 				if (deptLeader != null && deptLeader.equals(WebUser.getNo()) == true)
 					return true;
 			}
-			if (markID.equals("ByStations") == true && DataType.IsHaveIt(docs, strStas) == true)
+			if (markID.equals("ByStations") == true && bp.da.DataType.IsHaveIt(docs, strStas) == true)
 				return true;
-			if (markID.equals("ByDepts") == true && DataType.IsHaveIt(docs, strDepps) == true)
+			if (markID.equals("ByDepts") == true && bp.da.DataType.IsHaveIt(docs, strDepps) == true)
 				return true;
-			if (markID.equals("ByEmps") == true && DataType.IsHaveIt(docs, "," + WebUser.getNo() + ",") == true)
+			if (markID.equals("ByEmps") == true && bp.da.DataType.IsHaveIt(docs, "," + bp.web.WebUser.getNo() + ",") == true)
 				return true;
-			if (markID.equals("Adminer") == true && WebUser.getNo().equals("admin") == true)
+			if (markID.equals("Adminer") == true && bp.web.WebUser.getNo().equals("admin") == true)
 				return true;
-			if (markID.equals("Admin2") == true && WebUser.getIsAdmin() == true)
+			if (markID.equals("Admin2") == true && bp.web.WebUser.getIsAdmin() == true)
 				return true;
 
 			if (markID.equals("SQL") == true)
@@ -1910,7 +1914,7 @@ public class Dev2Interface
 
 		//设置标题.
 		gb.setTitle(Dev2Interface.GenerTitle(fb.getTitleRole(), rpt));
-		gb.setBillNo(Dev2Interface.GenerBillNo(fb.getBillNoFormat(), gb.getWorkID(), null, frmID));
+		gb.setBillNo(bp.ccbill.Dev2Interface.GenerBillNo(fb.getBillNoFormat(), gb.getWorkID(), null, frmID));
 
 		gb.DirectInsert(); //执行插入.
 
@@ -1997,7 +2001,7 @@ public class Dev2Interface
 		}
 
 		///#endregion 复制表单其他数据.
-		Dev2Interface.WriteTrack(frmID, fb.getName(),String.valueOf(workID), "复制", "执行复制");
+		bp.ccbill.Dev2Interface.WriteTrack(frmID, fb.getName(),String.valueOf(workID), "复制", "执行复制");
 
 		return "复制成功.";
 	}
@@ -2005,7 +2009,7 @@ public class Dev2Interface
 	public static DataTable DB_StartDicts()
 	{
 		String sql = "SELECT A.No,A.Name,B.Name AS SortName,A.Icon FROM Sys_MapData A, Sys_FormTree B ";
-		sql += "  WHERE  A.FK_FormTree =B.No and A.EntityType =2  AND A.OrgNo='" + WebUser.getOrgNo() + "' ";
+		sql += "  WHERE  A.FK_FormTree =B.No and A.EntityType =2  AND A.OrgNo='" + bp.web.WebUser.getOrgNo() + "' ";
 
 		DataTable dt = DBAccess.RunSQLReturnTable(sql);
 
@@ -2029,9 +2033,9 @@ public class Dev2Interface
 		String sql = "SELECT A.No,A.Name,B.Name AS SortName,A.Icon FROM Sys_MapData A, Sys_FormTree B ";
 		sql += "  WHERE  A.FK_FormTree =B.No and A.EntityType =1 ";
 
-		if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
+		if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
 		{
-			sql += " AND A.OrgNo='" + WebUser.getOrgNo() + "' ";
+			sql += " AND A.OrgNo='" + bp.web.WebUser.getOrgNo() + "' ";
 		}
 
 		DataTable dt = DBAccess.RunSQLReturnTable(sql);
@@ -2302,10 +2306,10 @@ public class Dev2Interface
 		String sql = "";
 		int num = 0;
 		String supposeBillNo = billNo; //假设单据号，长度与真实单据号一致
-		ArrayList<Map.Entry<Integer, Integer>> loc = new ArrayList<Map.Entry<Integer, Integer>>(); //流水号位置，流水号位数
+		ArrayList<java.util.Map.Entry<Integer, Integer>> loc = new java.util.ArrayList<java.util.Map.Entry<Integer, Integer>>(); //流水号位置，流水号位数
 		String lsh; //流水号设置码
 		int lshIdx = -1; //流水号设置码所在位置
-		Map<Integer, Integer>  map = new HashMap<Integer, Integer>();
+		java.util.Map<Integer, Integer>  map = new HashMap<Integer, Integer>();
 		for (int i = 2; i < 9; i++)
 		{
 			lsh = "{LSH" + i + "}";
@@ -2320,14 +2324,14 @@ public class Dev2Interface
 				//查找流水号所在位置
 				lshIdx = supposeBillNo.indexOf(lsh);
 				//将找到的流水号码替换成假设的流水号
-				supposeBillNo = (lshIdx == 0 ? "" : supposeBillNo.substring(0, lshIdx)) + StringHelper.padLeft("", i, '_') + (lshIdx + 6 < supposeBillNo.length() ? supposeBillNo.substring(lshIdx + 6) : "");
+				supposeBillNo = (lshIdx == 0 ? "" : supposeBillNo.substring(0, lshIdx)) + bp.tools.StringHelper.padLeft("", i, '_') + (lshIdx + 6 < supposeBillNo.length() ? supposeBillNo.substring(lshIdx + 6) : "");
 				//保存当前流程号所处位置，及流程号长度，以便之后使用替换成正确的流水号
 				map.put(lshIdx, i);
 			}
 		}
-		Iterator<Map.Entry<Integer, Integer>> iterator = map.entrySet().iterator();
+		Iterator<java.util.Map.Entry<Integer, Integer>> iterator = map.entrySet().iterator();
 		while (iterator.hasNext()) {
-			Map.Entry<Integer, Integer> entry = iterator.next();
+			java.util.Map.Entry<Integer, Integer> entry = iterator.next();
 			loc.add(entry);
 		}
 		//数据库中查找符合的单据号集合,NOTE:此处需要注意，在LIKE中带有左广方括号时，要使用一对广播号将其转义
@@ -2339,9 +2343,9 @@ public class Dev2Interface
 		if (DataType.IsNullOrEmpty(maxBillNo))
 		{
 			//没有数据，则所有流水号都从1开始
-			for (Map.Entry<Integer, Integer> kv : loc)
+			for (java.util.Map.Entry<Integer, Integer> kv : loc)
 			{
-				supposeBillNo = (kv.getKey() == 0 ? "" : supposeBillNo.substring(0, kv.getKey())) + StringHelper.padLeft("1", kv.getValue(), '0') + (kv.getKey() + kv.getValue() < supposeBillNo.length() ? supposeBillNo.substring(kv.getKey() + kv.getValue()) : "");
+				supposeBillNo = (kv.getKey() == 0 ? "" : supposeBillNo.substring(0, kv.getKey())) + bp.tools.StringHelper.padLeft("1", kv.getValue(), '0') + (kv.getKey() + kv.getValue() < supposeBillNo.length() ? supposeBillNo.substring(kv.getKey() + kv.getValue()) : "");
 			}
 		}
 		else
@@ -2353,7 +2357,7 @@ public class Dev2Interface
 			for (int i = loc.size() - 1; i >= 0; i--)
 			{
 				//获取单据号中当前位的流水码数
-				ilsh = Integer.parseInt(StringHelper.substring(maxBillNo, loc.get(i).getKey(), loc.get(i).getValue()));
+				ilsh = Integer.parseInt(bp.tools.StringHelper.substring(maxBillNo, loc.get(i).getKey(), loc.get(i).getValue()));
 
 				if (plus1idx >= 0)
 				{
@@ -2367,7 +2371,7 @@ public class Dev2Interface
 					continue;
 				}
 
-				if (ilsh >= Integer.parseInt(StringHelper.padLeft("", loc.get(i).getValue(), '9')))
+				if (ilsh >= Integer.parseInt(bp.tools.StringHelper.padLeft("", loc.get(i).getValue(), '9')))
 				{
 					//右侧已经达到最大值
 					if (i > 0)

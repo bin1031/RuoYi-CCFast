@@ -1,22 +1,26 @@
 package bp.wf.httphandler;
 
 import bp.da.*;
-import bp.en.*; import bp.en.Map;
+import bp.en.*;
 import bp.sys.CCFormAPI;
 import bp.sys.frmui.MapAttrString;
+import bp.tools.JflowThreadPoolTaskExecutor;
 import bp.tools.StringUtils;
 import bp.web.*;
 import bp.sys.*;
 import bp.wf.template.*;
 import bp.wf.template.frm.*;
 import bp.difference.*;
-import bp.*;
-import bp.wf.*;
+import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
+import org.springframework.web.context.request.RequestAttributes;
+import org.springframework.web.context.request.RequestContextHolder;
 
 import java.io.IOException;
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
 
-/** 
+/**
  处理页面的业务逻辑
 */
 public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPageBase
@@ -53,10 +57,10 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 		}
 		return "表单顺序移动成功..";
 	}
-	/** 
+	/**
 	 字段分组移动.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DesignerVue_GF_Move()
 	{
@@ -74,10 +78,10 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 		}
 		return "分组顺序移动成功...";
 	}
-	/** 
+	/**
 	  自动创建字段接口
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DesignerVue_CreateField() throws Exception {
 		//获得类型.
@@ -188,10 +192,10 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 		}
 
 	}
-	/** 
+	/**
 	 删除字段
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DesignerVue_DeleteField() throws Exception {
 		MapAttr ma = new MapAttr(this.getMyPK());
@@ -199,7 +203,7 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 		return "删除成功.";
 	}
 
-	/** 
+	/**
 	 是不是第一次进来.
 	*/
 	public final boolean getItIsFirst()
@@ -210,147 +214,223 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 		}
 		return true;
 	}
-	/** 
+	/**
 	 检查表单
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Designer_CheckFrm() throws Exception {
-
+		MapData mymd = new MapData();
+		mymd.setNo(this.getFrmID());
+		int i = mymd.RetrieveFromDBSources();
 			///#region  检查完整性.
 		if (this.getFrmID().toUpperCase().contains("BP.") == true)
 		{
 			/*如果是类的实体.*/
 			Entities ens = ClassFactory.GetEns(this.getFrmID());
 			Entity en = ens.getNewEntity();
-
-			MapData mymd = new MapData();
-			mymd.setNo(this.getFrmID());
 			mymd.ClearCache(); //清除缓存。
-
-			int i = mymd.RetrieveFromDBSources();
 			if (i == 0)
-			{
 				en.DTSMapToSys_MapData(this.getFrmID()); //调度数据到
-			}
-
 			mymd.RetrieveFromDBSources();
 			mymd.setHisFrmType(FrmType.FoolForm);
 			mymd.Update();
 		}
-
+		boolean isDtlMapData = this.GetRequestValBoolen("IsDtl");
+		if(i == 0){
+			mymd.setName(this.GetRequestVal("FrmName"));
+			mymd.setFormEventEntity("");
+			mymd.setEnPK("");
+			mymd.Insert();
+		}
+		mymd.RepairMap(isDtlMapData);
+		//清缓存
+		mymd.ClearCache();
 			///#endregion
 
 	 //   MapFrmFool cols = new MapFrmFool(this.FrmID);
 	  //  cols.DoCheckFixFrmForUpdateVer();
 		return "url@Designer.htm?FK_MapData=" + this.getFrmID() + "&FK_Flow=" + this.getFlowNo() + "&FK_Node=" + this.getNodeID();
 	}
-	/** 
+	/**
 	  设计器初始化.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Designer_Init() throws Exception {
-		//删除垃圾数据.
-		DBAccess.RunSQL("DELETE FROM Sys_GroupField where oid not in (select groupID from Sys_MapAttr ) and ctrlType='' and lab=''");
 
-		DataSet ds = new DataSet();
-		//如果是第一次进入，就执行旧版本的升级检查.
-		if (this.getItIsFirst() == true)
-		{
-			return Designer_CheckFrm();
-		}
+        //删除垃圾数据.
+        DBAccess.RunSQL("DELETE FROM Sys_GroupField where oid not in (select groupID from Sys_MapAttr ) and ctrlType='' and lab=''");
 
-		//把表单属性放入里面去.
-		MapData md = new MapData();
-		md.setNo(this.getFrmID());
-		int i = md.RetrieveFromDBSources();
-		MapDtl mapDtl = new MapDtl();
-		mapDtl.setNo(this.getFrmID());
-		int count = mapDtl.RetrieveFromDBSources();
-		boolean isDtlMapData = count == 0 ? false : true;
-		if(i == 0){
-			if(count == 1){
-				md.setName(mapDtl.getName());
-				md.setFormEventEntity("");
-				md.setEnPK("");
-				md.Insert();
-			}
-		}
-		md.RepairMap(isDtlMapData);
-		//清缓存
-		md.ClearCache();
-		ds.Tables.add(md.ToDataTableField("Sys_MapData").copy());
+        //如果是第一次进入，就执行旧版本的升级检查.
+        if (this.getItIsFirst() == true) {
+            return Designer_CheckFrm();
+        }
 
-		// 字段属性.
-		MapAttrs mattrs = new MapAttrs(this.getFrmID());
-		for (MapAttr item : mattrs.ToJavaList())
-		{
-			item.setDefVal(item.getDefValReal());
-		}
+        String frmID = this.getFrmID();
+        RequestAttributes requestAttributes = RequestContextHolder.getRequestAttributes();
+        ThreadPoolTaskExecutor threadPoolTaskExecutor = JflowThreadPoolTaskExecutor.getInstance();
+        DataSet ds = new DataSet();
 
-		ds.Tables.add(mattrs.ToDataTableField("Sys_MapAttr"));
+        // 使用CompletableFuture来并行加载所有数据
+        CompletableFuture<Void> futureMapData = CompletableFuture.supplyAsync(() -> {
+            RequestContextHolder.setRequestAttributes(requestAttributes);
+            try {
+                MapData md = new MapData();
+                md.setNo(frmID);
+                md.RetrieveFromDBSources();
+                return md.ToDataTableField("Sys_MapData");
+            } catch (Exception e) {
+                throw new CompletionException(e);
+            }
+        }, threadPoolTaskExecutor).thenAccept(table -> {
+            synchronized (ds) {
+                ds.Tables.add(table);
+            }
+        });
 
-		MapDtls dtls = new MapDtls();
-		dtls.Retrieve(MapDtlAttr.FK_MapData, this.getFrmID(), MapDtlAttr.FK_Node, 0, null);
-		ds.Tables.add(dtls.ToDataTableField("Sys_MapDtl"));
+        CompletableFuture<Void> futureMapAttr = CompletableFuture.supplyAsync(() -> {
+            RequestContextHolder.setRequestAttributes(requestAttributes);
+            try {
+                // 字段属性.
+                MapAttrs mattrs = new MapAttrs(frmID);
+                for (MapAttr item : mattrs.ToJavaList()) {
+                    item.setDefVal(item.getDefValReal());
+                }
+                return mattrs.ToDataTableField("Sys_MapAttr");
+            } catch (Exception e) {
+                throw new CompletionException(e);
+            }
+        }, threadPoolTaskExecutor).thenAccept(table -> {
+            synchronized (ds) {
+                ds.Tables.add(table);
+            }
+        });
 
-		GroupFields gfs = new GroupFields(this.getFrmID());
-		// 检查组件的分组是否完整?
-		for (GroupField item : gfs.ToJavaList())
-		{
-			boolean isHave = false;
-			if (item.getCtrlType() == null)
-			{
-				item.setCtrlType("");
-			}
-			if (Objects.equals(item.getCtrlType(), "Dtl"))
-			{
-				for (MapDtl dtl : dtls.ToJavaList())
-				{
-					if (Objects.equals(dtl.getNo(), item.getCtrlID()))
-					{
-						isHave = true;
-						break;
-					}
-				}
-				//分组不存在了，就删除掉他.
-				if (isHave == false)
-				{
-					item.Delete();
-				}
-			}
-		}
-		ds.Tables.add(gfs.ToDataTableField("Sys_GroupField"));
+        CompletableFuture<Void> futureDtl = CompletableFuture.supplyAsync(() -> {
+            RequestContextHolder.setRequestAttributes(requestAttributes);
+            try {
+                MapDtls dtls = new MapDtls();
+                dtls.Retrieve(MapDtlAttr.FK_MapData, frmID, MapDtlAttr.FK_Node, 0, null);
+
+                GroupFields gfs = new GroupFields(frmID);
+                // 检查组件的分组是否完整?
+                for (GroupField item : gfs.ToJavaList()) {
+                    boolean isHave = false;
+                    if (item.getCtrlType() == null) {
+                        item.setCtrlType("");
+                    }
+                    if (Objects.equals(item.getCtrlType(), "Dtl")) {
+                        for (MapDtl dtl : dtls.ToJavaList()) {
+                            if (Objects.equals(dtl.getNo(), item.getCtrlID())) {
+                                isHave = true;
+                                break;
+                            }
+                        }
+                        //分组不存在了，就删除掉他.
+                        if (isHave == false) {
+                            item.Delete();
+                        }
+                    }
+                }
+
+                return new DataTable[]{
+                        dtls.ToDataTableField("Sys_MapDtl"),
+                        gfs.ToDataTableField("Sys_GroupField")
+                };
+            } catch (Exception e) {
+                throw new CompletionException(e);
+            }
+        }, threadPoolTaskExecutor).thenAccept(tables -> {
+            synchronized (ds) {
+                for (DataTable table : tables) {
+                    ds.Tables.add(table);
+                }
+            }
+        });
+
+        CompletableFuture<Void> futureAth = CompletableFuture.supplyAsync(() -> {
+            RequestContextHolder.setRequestAttributes(requestAttributes);
+            try {
+                //附件表.
+                FrmAttachments aths = new FrmAttachments(frmID);
+                return aths.ToDataTableField("Sys_FrmAttachment");
+            } catch (Exception e) {
+                throw new CompletionException(e);
+            }
+        }, threadPoolTaskExecutor).thenAccept(table -> {
+            synchronized (ds) {
+                ds.Tables.add(table);
+            }
+        });
+
+        CompletableFuture<Void> futureExt = CompletableFuture.supplyAsync(() -> {
+            RequestContextHolder.setRequestAttributes(requestAttributes);
+            try {
+                //加入扩展属性.
+                MapExts MapExts = new MapExts(frmID);
+                return MapExts.ToDataTableField("Sys_MapExt");
+            } catch (Exception e) {
+                throw new CompletionException(e);
+            }
+        }, threadPoolTaskExecutor).thenAccept(table -> {
+            synchronized (ds) {
+                ds.Tables.add(table);
+            }
+        });
+
+        CompletableFuture<Void> futureFrame = CompletableFuture.supplyAsync(() -> {
+            RequestContextHolder.setRequestAttributes(requestAttributes);
+            try {
+                //加入扩展属性.
+                MapFrames frms = new MapFrames(frmID);
+                return frms.ToDataTableField("Sys_MapFrame");
+            } catch (Exception e) {
+                throw new CompletionException(e);
+            }
+        }, threadPoolTaskExecutor).thenAccept(table -> {
+            synchronized (ds) {
+                ds.Tables.add(table);
+            }
+        });
+
+        CompletableFuture<Void> futureNode = CompletableFuture.supplyAsync(() -> {
+            RequestContextHolder.setRequestAttributes(requestAttributes);
+            try {
+                // 处理可能的工作流节点情况
+                if (frmID.startsWith("ND")) {
+                    String nodeStr = this.getFrmID().replace("ND", "");
+                    if (DataType.IsNumStr(nodeStr)) {
+                        FrmNodeComponent fnc = new FrmNodeComponent(Integer.parseInt(nodeStr));
+                        return fnc.ToDataTableField("WF_Node");
+                    }
+                }
+                return null;
+            } catch (Exception e) {
+                throw new CompletionException(e);
+            }
+        }, threadPoolTaskExecutor).thenAccept(table -> {
+            synchronized (ds) {
+                if (table != null) {
+                    ds.Tables.add(table);
+                }
+            }
+        });
 
 
+        // 创建一个组合所有CompletableFuture的单一future
+        CompletableFuture<Void> allFutures = CompletableFuture.allOf(
+                futureMapData, futureMapAttr, futureDtl, futureAth, futureExt, futureFrame, futureNode
+        );
 
-		MapFrames frms = new MapFrames(this.getFrmID());
-		ds.Tables.add(frms.ToDataTableField("Sys_MapFrame"));
-
-		//附件表.
-		FrmAttachments aths = new FrmAttachments(this.getFrmID());
-		ds.Tables.add(aths.ToDataTableField("Sys_FrmAttachment"));
-
-		//加入扩展属性.
-		MapExts MapExts = new MapExts(this.getFrmID());
-		ds.Tables.add(MapExts.ToDataTableField("Sys_MapExt"));
-
-
-
-		if (this.getFrmID().indexOf("ND") == 0)
-		{
-			String nodeStr = this.getFrmID().replace("ND", "");
-			if (DataType.IsNumStr(nodeStr) == true)
-			{
-				FrmNodeComponent fnc = new FrmNodeComponent(Integer.parseInt(nodeStr));
-				//   var f = fnc.GetValFloatByKey("FWC_H");
-				ds.Tables.add(fnc.ToDataTableField("WF_Node").copy());
-			}
-		}
-
-		//把dataet转化成json 对象.
-		return bp.tools.Json.ToJson(ds);
+        // 等待所有任务完成
+        try {
+            allFutures.join(); // 等待所有操作完成，有异常会抛出
+        } catch (Exception e) {
+            // 处理异常
+            throw new RuntimeException("加载表单数据时发生错误", e);
+        }
+        return bp.tools.Json.ToJson(ds);
 	}
 
 		///#endregion
@@ -368,10 +448,10 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 		return ath.getMyPK();
 	}
 
-	/** 
+	/**
 	 生成随机的字段ID.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String GenerRandomFieldID()
 	{
@@ -390,10 +470,10 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 		return "err@系统错误.";
 	}
 
-	/** 
+	/**
 	 初始化
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String MapDefDtlFreeFrm_Init() throws Exception {
 		String isFor = this.GetRequestVal("For");
@@ -516,16 +596,16 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 	}
 
 
-	/** 
+	/**
 	 构造函数
 	*/
 	public WF_Admin_FoolFormDesigner()
 	{
 	}
-	/** 
+	/**
 	 转拼音
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String ParseStringToPinyin()
 	{
@@ -534,10 +614,10 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 		//此处为字段中文转拼音，设置为最大20个字符，edited by liuxc,2017-9-25
 		return CCFormAPI.ParseStringToPinyinField(name, Objects.equals(flag, "true"), true, 20);
 	}
-	/** 
+	/**
 	 增加一个枚举类型
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String SysEnumList_SaveEnumField() throws Exception {
 		String dtlKey = this.GetRequestVal("DtlKeyOfEn");
@@ -639,10 +719,10 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 		return this.getFrmID() + "_" + this.getKeyOfEn();
 	}
 
-	/** 
+	/**
 	 保存空白的分组.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String GroupField_SaveBlank() throws Exception {
 		String no = this.GetValFromFrmByKey("TB_Blank_No");
@@ -662,10 +742,10 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 		return "保存成功.";
 	}
 
-	/** 
+	/**
 	 审核分组保存
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String GroupField_Save() throws Exception {
 		String lab = this.GetValFromFrmByKey("TB_Check_Name");
@@ -695,10 +775,10 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 		return "保存成功";
 	}
 
-	/** 
+	/**
 	 保存分组
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String GroupField_SaveCheck() throws Exception {
 		String lab = this.GetRequestVal("TB_Check_Name");
@@ -706,11 +786,11 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 		CCFormAPI.CreateCheckGroup(this.getFrmID(), lab, prx);
 		return "创建成功...";
 	}
-	/** 
-	 
+	/**
+
 	 删除分组
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String GroupField_DeleteCheck() throws Exception {
 		GroupField gf = new GroupField();
@@ -723,11 +803,11 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 		return "删除成功...";
 	}
 
-	/** 
-	 
+	/**
+
 	 删除并删除该分组下的字段
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String GroupField_DeleteAllCheck() throws Exception {
 		MapAttrs mattrs = new MapAttrs();
@@ -823,11 +903,11 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 
 		return bp.tools.Json.ToJson(ds);
 	}
-	/** 
+	/**
 	 列
 	*/
 	private ArrayList<String> sCols = null;
-	/** 
+	/**
 	 列
 	*/
 	public final ArrayList<String> getSColumns()
@@ -854,10 +934,10 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 
 		return sCols;
 	}
-	/** 
+	/**
 	 导入步骤
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String ImpTableField_Step3() throws Exception {
 		DataSet ds = new DataSet();
@@ -879,10 +959,10 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 		ds.Tables.add(ens1.ToDataTableField("LGType"));
 		return bp.tools.Json.ToJson(ds);
 	}
-	/** 
+	/**
 	 保存字段
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String ImpTableField_Save() throws Exception {
 		MapData md = new MapData();
@@ -998,10 +1078,10 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 		DBAccess.RunSQL("UPDATE Sys_MapAttr SET Name=KeyOfEn WHERE Name=NULL OR Name='' ");
 		return msg;
 	}
-	/** 
+	/**
 	 框架信息.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String MapFrame_Init() throws Exception {
 		MapFrame mf = new MapFrame();
@@ -1023,10 +1103,10 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 		}
 		return mf.ToJson(true);
 	}
-	/** 
+	/**
 	 框架信息保存.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String MapFrame_Save() throws Exception {
 		MapFrame mf = new MapFrame();
@@ -1040,10 +1120,10 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 
 
 		///#region SFList 外键表列表.
-	/** 
+	/**
 	 删除
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String SFList_Delete()
 	{
@@ -1058,10 +1138,10 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 			return "err@" + ex.getMessage();
 		}
 	}
-	/** 
+	/**
 	 字典表列表.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String SFList_Init() throws Exception {
 		DataSet ds = new DataSet();
@@ -1157,10 +1237,10 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 
 		///#endregion 外键表列表.
 
-	/** 
+	/**
 	 初始化表.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String EditTableField_Init() throws Exception {
 		MapAttr attr = new MapAttr();
@@ -1199,10 +1279,10 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 
 		return attr.ToJson(true);
 	}
-	/** 
+	/**
 	 从表里选择字段.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String FieldTypeListChoseOneField_Init() throws Exception {
 		String ptable = "";
@@ -1292,10 +1372,10 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 
 		return "保存成功.";
 	}
-	/** 
+	/**
 	 字段选择.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String FieldTypeSelect_Create() throws Exception {
 		String no = this.GetRequestVal("KeyOfEn");
@@ -1539,10 +1619,10 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 
 		return "err@没有判断的字段数据类型." + attr.getMyDataTypeStr();
 	}
-	/** 
+	/**
 	 字段初始化数据.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String EditF_FieldInit() throws Exception {
 		MapAttr attr = new MapAttr();
@@ -1621,10 +1701,10 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 
 		return attr.ToJson(true);
 	}
-	/** 
+	/**
 	 转化成json
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String FieldInitGroupID() throws Exception {
 		GroupFields gfs = new GroupFields(this.getFrmID());
@@ -1632,10 +1712,10 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 		//转化成json输出.
 		return gfs.ToJson("dt");
 	}
-	/** 
+	/**
 	 分组&枚举： 两个数据源.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String FieldInitGroupAndSysEnum() throws Exception {
 		GroupFields gfs = new GroupFields(this.getFrmID());
@@ -1661,10 +1741,10 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 		return json;
 	}
 
-	/** 
+	/**
 	 保存枚举值.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String FieldSaveEnum()
 	{
@@ -1741,7 +1821,7 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 					attr.setGroupID(this.GetValIntFromFrmByKey("DDL_GroupID")); //在那个分组里？
 				}
 			}
-			catch (Exception e)
+			catch (java.lang.Exception e)
 			{
 
 			}
@@ -1779,10 +1859,10 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 			return "err@" + ex.getMessage();
 		}
 	}
-	/** 
+	/**
 	 保存外键表字段.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String EditTableField_Save()
 	{
@@ -1844,7 +1924,7 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 					attr.setGroupID(this.GetValIntFromFrmByKey("DDL_GroupID")); //在那个分组里？
 				}
 			}
-			catch (Exception e)
+			catch (java.lang.Exception e)
 			{
 
 			}
@@ -1881,10 +1961,10 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 			return "err@" + ex.getMessage();
 		}
 	}
-	/** 
+	/**
 	 执行保存.
-	 
-	 @return 
+
+	 @return
 	*/
 	//public String EditF_Save()
 	//{
@@ -2006,12 +2086,12 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 	//        return ex.Message;
 	//    }
 	//}
-	/** 
+	/**
 	 该方法有2处调用。
 	 1，修改字段。
 	 2，编辑属性。
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DtlInit() throws Exception {
 		MapDtl dtl = new MapDtl();
@@ -2075,10 +2155,10 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 		//返回json配置信息.
 		return bp.tools.Json.ToJson(ds);
 	}
-	/** 
+	/**
 	 执行保存.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DtlSave()
 	{
@@ -2099,7 +2179,7 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 			return "err@" + ex.getMessage();
 		}
 	}
-	/** 
+	/**
 	 下载表单.
 	*/
 	public final void DownTempFrm() throws IOException {
@@ -2123,10 +2203,10 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 		}
 		return false;
 	}
-	/** 
+	/**
 	 字段属性编辑 初始化
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Attachment_Init() throws Exception {
 		FrmAttachment ath = new FrmAttachment();
@@ -2193,10 +2273,10 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 
 		return ath.ToJson(true);
 	}
-	/** 
+	/**
 	 保存.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Attachment_Save() throws Exception {
 		FrmAttachment ath = new FrmAttachment();
@@ -2228,10 +2308,10 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 
 
 		///#region sfGuide
-	/** 
+	/**
 	 获取数据源字典表信息
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String SFGuide_GetInfo() throws Exception {
 		String sfno = this.GetRequestVal("sfno"); //context.Request.QueryString["sfno");
@@ -2357,10 +2437,10 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 
 		return bp.tools.Json.ToJson(dt);
 	}
-	/** 
+	/**
 	 //获取表/视图列表
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String SFGuide_GetTVs() throws Exception {
 		String src = this.GetRequestVal("src"); // context.Request.QueryString["src");
@@ -2375,10 +2455,10 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 
 		return bp.tools.Json.ToJson(dt);
 	}
-	/** 
+	/**
 	 获得clsss列表.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String SFGuide_GetClass() throws Exception
 	{
@@ -2440,7 +2520,7 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 
 				s.append(String.format("{\"NO\":\"%1$s\",\"NAME\":\"%1$s[%2$s]\",\"DESC\":\"%2$s\"},", ens, ((Entity) en).getEnDesc()));
 			}
-			catch (Exception e)
+			catch (java.lang.Exception e)
 			{
 				continue;
 			}
@@ -2461,10 +2541,10 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 			return false;
 		}
 	}
-	/** 
+	/**
 	 获取数据源列表
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String SFGuide_GetSrcs() throws Exception
 	{
@@ -2492,7 +2572,7 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 
 		if (onlyWS == false)
 		{
-			ArrayList<DataRow> wsRows = new ArrayList<DataRow>();
+			java.util.ArrayList<DataRow> wsRows = new java.util.ArrayList<DataRow>();
 			for (DataRow r : dt.Rows)
 			{
 				if (r.getValue("DBSRCTYPE").equals(DBSrcType.WebServices))
@@ -2508,10 +2588,10 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 		}
 		return bp.tools.Json.ToJsonUpper(dt);
 	}
-	/** 
-	
-	 
-	 @return 
+	/**
+
+
+	 @return
 	*/
 	public final String FrmView_Init() throws Exception {
 		String frmID = this.GetRequestVal("FrmID");
@@ -2718,10 +2798,10 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 
 
 		///#region  ImpTableFieldSelectBindKey 外键枚举
-	/** 
+	/**
 	 初始化数据
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String ImpTableFieldSelectBindKey_Init() throws Exception {
 		DataSet ds = new DataSet();

@@ -1,1 +1,0 @@
-import{bu as n,bv as h,bw as r,bx as u}from"./entry/index-CPYS8kCF-1740047470353.js";import{f as w,o as c,y as s,w as f}from"./vue-Gs2A-FTJ.js";const m=(i,a)=>{const o=w(),t=()=>{o.value=u(i).height};return c(()=>{if(s(t),a)for(let e=1;e<=3;e++)setTimeout(t,100*e)}),n(()=>s(t)),f([h,r],t),o};export{m as u};

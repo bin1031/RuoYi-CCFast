@@ -30,17 +30,17 @@ public class Dev2Interface
 		try
 		{
 			///#region 1.检查完整性.
-			Org org = new Org();
+			bp.cloud.Org org = new bp.cloud.Org();
 			org.SetValByKey("No", orgNo);
 			if (org.RetrieveFromDBSources() == 1)
 				return "err@组织编号已经存在";
 
-			Dept dept = new Dept();
+			bp.cloud.Dept dept = new bp.cloud.Dept();
 			dept.SetValByKey("No", orgNo);
 			if (dept.RetrieveFromDBSources() == 1)
 				return "err@部门编号已经存在";
 
-			Emp emp = new Emp();
+			bp.cloud.Emp emp = new bp.cloud.Emp();
 			emp.SetValByKey("No", orgNo + "_" + orgNo);
 			if (emp.RetrieveFromDBSources() == 1)
 				return "err@人员编号已经存在";
@@ -266,7 +266,7 @@ public class Dev2Interface
 	 @param orgNo
 	*/
 	public static String Port_Login(String userID, String orgNo) throws Exception {
-		Emp emp = new Emp();
+		bp.cloud.Emp emp = new bp.cloud.Emp();
 		int i = emp.Retrieve("UserID", userID, "OrgNo", orgNo);
 		if (i == 0)
 		{
@@ -280,7 +280,7 @@ public class Dev2Interface
 	/**
 	 登录
 	*/
-	public static String Port_Login(Emp emp) throws Exception {
+	public static String Port_Login(bp.cloud.Emp emp) throws Exception {
 		// cookie操作，为适应不同平台，统一使用HttpContextHelper
 		HashMap<String, String> cookieValues = new HashMap<>();
 

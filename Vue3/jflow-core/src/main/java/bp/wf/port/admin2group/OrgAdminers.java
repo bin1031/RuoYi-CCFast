@@ -44,8 +44,8 @@ public class OrgAdminers extends EntitiesMyPK {
      *
      * @return List
      */
-    public final List<OrgAdminer> ToJavaList() {
-        return (List<OrgAdminer>) (Object) this;
+    public final java.util.List<OrgAdminer> ToJavaList() {
+        return (java.util.List<OrgAdminer>) (Object) this;
     }
 
     /**

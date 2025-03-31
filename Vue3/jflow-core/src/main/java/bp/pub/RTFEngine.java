@@ -95,7 +95,13 @@ public class RTFEngine
 		return _EnsDataAths;
 	}
 
-
+	private String  _FrmID="";
+	public final String getFrmID(){
+		return _FrmID;
+	}
+	public final void setFrmID(String value){
+		this._FrmID = value;
+	}
 		///#endregion 数据明细实体
 
 	/**
@@ -288,7 +294,7 @@ public class RTFEngine
 			int count = gwf.RetrieveFromDBSources();
 			if(count == 0) return str;
 			//获取轨迹信息
-			dt= Dev2Interface.DB_GenerTrackTable(gwf.getFlowNo(),workID, gwf.getFID());
+			dt=bp.wf.Dev2Interface.DB_GenerTrackTable(gwf.getFlowNo(),workID, gwf.getFID());
 
 
 			if (gwf.getWFState() != WFState.CompleteEnd && gwf.getWFState() != WFState.CompleteByNode) {
@@ -462,7 +468,7 @@ public class RTFEngine
 			if (filePath == null) {
 				return "";
 			}
-		} catch (Exception e) {
+		} catch (java.lang.Exception e) {
 			return "";
 		}
 
@@ -1387,6 +1393,10 @@ public class RTFEngine
 					{
 						continue; //有可能是明细表数据.
 					}
+					else if (para.contains("QRCode") == true)
+					{
+						continue;
+					}
 					else
 					{
 						String val = this.GetValueByKey(para);
@@ -1835,6 +1845,8 @@ public class RTFEngine
 
 					}
 				}
+				//可能配置了多余的或无效的审核组件标签，去除这些标签
+				str = new StringBuilder(str.toString().replaceAll("<WorkCheck\\.[^>]*>", ""));
 				str = SingleWorkCheckByRec(str,dtTrack);
 			}
 			//节点单个审核人——相关信息按配置标签输出
@@ -1874,7 +1886,7 @@ public class RTFEngine
 					if (str.toString().contains(wkKey) == true)
 					{
 						wkVal = this.GetValueCheckWorkByKey(row, "EmpFrom");
-						String filePath =  SystemConfig.getPathOfDataUser() + "Siganture/" + wkVal + ".jpg";
+						String filePath =  bp.difference.SystemConfig.getPathOfDataUser() + "Siganture/" + wkVal + ".jpg";
 						//定义rtf中图片字符串.
 						StringBuilder mypict = new StringBuilder();
 						//获取要插入的图片
@@ -1949,6 +1961,8 @@ public class RTFEngine
 
 					}
 				}
+				//可能配置了多余的或无效的审核组件标签，去除这些标签
+				str = new StringBuilder(str.toString().replaceAll("<WorkCheck\\.[^>]*>", ""));
 				str = SingleWorkCheckByRec(str,dtTrack);
 			}
 
@@ -2063,6 +2077,26 @@ public class RTFEngine
 				}
 				str = new StringBuilder(str.toString().replace("<", ""));
 				str = new StringBuilder(str.toString().replace(">", ""));
+				DataSet ds = new DataSet();
+				DataTable dt = this.HisGEEntity.ToDataTableField("MainTable");
+				ds.Tables.add(dt);//增加主表信息存储
+				ArrayList<Entities> aldtl = this.getEnsDataDtls();
+				for(Entities dtls : aldtl){
+					Entity dtl = dtls.getNewEntity();
+					String dtlEnName = dtl.toString();
+					shortName = dtlEnName.substring(dtlEnName.lastIndexOf(".") + 1);
+					dt = dtls.ToDataTableField(shortName);
+					ds.Tables.add(dt);
+				}
+				for (Object athObjEnsName : this.getEnsDataAths().keySet()){
+					String athName = athObjEnsName.toString();
+					Object tempVar2 = this.getEnsDataAths().get(athObjEnsName);
+					FrmAttachmentDBs athDbs = tempVar2 instanceof FrmAttachmentDBs ? (FrmAttachmentDBs)tempVar2 : null;
+					dt = athDbs.ToDataTableField(athName);
+					ds.Tables.add(dt);
+				}
+				String afterStr = bp.en.OverrideFile.PrintRTF_After(this.HisGEEntity.getPKVal().toString(), this.getFrmID(), ds, str);
+				str = new StringBuilder(afterStr);
 				ConvertTools.streamWriteConvertGBK(str.toString(), TempFilePath);
 			} catch (Exception e) {
 				e.printStackTrace();
@@ -2143,7 +2177,7 @@ public class RTFEngine
 			wkKey = "<WorkCheck.Siganture." +nodeID+"."+empNo + ">";
 			if (str.toString().contains(wkKey) == true)
 			{
-				String filePath =  SystemConfig.getPathOfDataUser() + "Siganture/" + empNo + ".jpg";
+				String filePath =  bp.difference.SystemConfig.getPathOfDataUser() + "Siganture/" + empNo + ".jpg";
 				//定义rtf中图片字符串.
 				StringBuilder mypict = new StringBuilder();
 				//获取要插入的图片

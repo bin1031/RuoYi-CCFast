@@ -73,10 +73,10 @@ public class WeiXinEntity
 	 * @return
 	 */
 	public static UserEntity getUserInfo(String userid, String accessToken) throws Exception {
-		Log.DebugWriteError("userid:"+userid);
+		bp.da.Log.DebugWriteError("userid:"+userid);
 		String url = "https://qyapi.weixin.qq.com/cgi-bin/user/get?access_token=" + accessToken + "&userid=" + userid;
 		String str= DataType.ReadURLContext(url, 39000);
-		Log.DebugWriteError(str);
+		bp.da.Log.DebugWriteError(str);
 		UserEntity user = (UserEntity) FormatToJson.ParseFromJson(str);
 		return user;
 	}

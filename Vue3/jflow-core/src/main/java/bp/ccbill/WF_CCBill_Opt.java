@@ -241,6 +241,8 @@ public class WF_CCBill_Opt extends bp.difference.handler.DirectoryPageBase
 				db.SetValByKey("FrmPrintTemplateName", template.getName());
 				db.SetValByKey("FrmID", template.getFrmID());
 				db.SetValByKey("WorkID", this.getWorkID());
+				db.SetValByKey("RTFFileName",template.GetParaString("FileName"));
+				db.SetValByKey("State","未打印");
 				dbs.AddEntity(db);
 			}
 
@@ -252,10 +254,11 @@ public class WF_CCBill_Opt extends bp.difference.handler.DirectoryPageBase
 		String templateID = this.GetRequestVal("TemplateID");
 		String dbMyPK = this.GetRequestVal("DBMyPK");
 		FrmPrintTemplate template = new FrmPrintTemplate(templateID);
+		boolean IsRePrint = this.GetRequestValBoolen("IsRePrint");
 
 		FrmPrintDB db = new FrmPrintDB();
 
-		if (DataType.IsNullOrEmpty(dbMyPK) == false)
+		if (DataType.IsNullOrEmpty(dbMyPK) == false && IsRePrint==false)
 		{
 			db.setMyPK(dbMyPK);
 			db.Retrieve();
@@ -267,7 +270,7 @@ public class WF_CCBill_Opt extends bp.difference.handler.DirectoryPageBase
 			DBAccess.GetFileFromDB(file, "Sys_FrmPrintDB", "MyPK", db.getMyPK(), "DBFile");
 
 			//2. 记录下载日志.
-			Dev2Interface.WriteTrack(this.getFrmID(),"", this.getWorkIDStr(), "Printer", "打印:" + template.getName());
+			bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(),"", this.getWorkIDStr(), "Printer", "打印:" + template.getName());
 			return "/DataUser/Temp/" + fileName;
 		}
 		db.SetValByKey("FrmID",this.getFrmID());
@@ -278,7 +281,8 @@ public class WF_CCBill_Opt extends bp.difference.handler.DirectoryPageBase
 		db.SetValByKey("FrmPrintTemplateID", template.getMyPK());
 		db.SetValByKey("FrmPrintTemplateName", template.getName());
 		db.SetValByKey("MyPK",DBAccess.GenerGUID());
-
+		db.SetValByKey("RTFFileName",template.GetParaString("FileName"));
+		db.SetValByKey("State","已打印");
 		if (template.getTemplateFileModel() == TemplateFileModel.RTF)
 		{
 			MapData mapdata = new MapData(this.getFrmID());
@@ -289,12 +293,14 @@ public class WF_CCBill_Opt extends bp.difference.handler.DirectoryPageBase
 				billUrl = wkOpt.PrintDoc_EntityNoNameDoneIt(this.getWorkIDStr(),this.getFrmID(),template);
 			else
 				billUrl = wkOpt.PrintDoc_FormDoneIt(null, this.getWorkID(), this.getFID(), this.getFrmID(), template);
-			billUrl = billUrl.replace("file@rtf@", "");
+			billUrl = billUrl.replace("file@rtf@", "").replace("file@pdf@","/");
 			if (billUrl.endsWith(".doc"))
 				db.SetValByKey("FileExt", "doc");
 			if (billUrl.endsWith(".pdf"))
 				db.SetValByKey("FileExt", "pdf");
-			db.Insert();
+			if(DataType.IsNullOrEmpty(dbMyPK) == false)
+				db.setMyPK(dbMyPK);
+			db.Save();
 			DBAccess.SaveFileToDB(bp.difference.SystemConfig.getPathOfDataUser() + billUrl.replace("/DataUser",""), "Sys_FrmPrintDB", "MyPK", db.getMyPK(), "DBFile");
 			return billUrl;
 		}
@@ -313,7 +319,9 @@ public class WF_CCBill_Opt extends bp.difference.handler.DirectoryPageBase
 			help.MakeExcelFile(this.getFrmID(), fileFullName, template, this.getWorkID());
 			//保存文件到数据库.
 			db.SetValByKey("FileExt", "xlsx");
-			db.Insert();
+			if(DataType.IsNullOrEmpty(dbMyPK) == false)
+				db.setMyPK(dbMyPK);
+			db.Save();
 			DBAccess.SaveFileToDB(bp.difference.SystemConfig.getPathOfTemp() + "//" + fileTemplagePath, "Sys_FrmPrintDB", "MyPK", db.getMyPK(), "DBFile");
 			return "/DataUser/Temp/" + fileTemplagePath;
 		}
@@ -326,7 +334,9 @@ public class WF_CCBill_Opt extends bp.difference.handler.DirectoryPageBase
 
 			//保存文件到数据库.
 			db.SetValByKey("FileExt", "docx");
-			db.Insert();
+			if(DataType.IsNullOrEmpty(dbMyPK) == false)
+				db.setMyPK(dbMyPK);
+			db.Save();
 			DBAccess.SaveFileToDB(bp.difference.SystemConfig.getPathOfTemp() + "//" + file, "Sys_FrmPrintDB", "MyPK", db.getMyPK(), "DBFile");
 			return "/DataUser/Temp/" + file;
 		}

@@ -433,7 +433,7 @@ public class Glo
 
 			String name = "BP.WF.FlowEventBase";
 
-			ArrayList<FlowEventBase> al = ClassFactory.GetObjects("bp.wf.FlowEventBase");
+			ArrayList<FlowEventBase> al = bp.en.ClassFactory.GetObjects("bp.wf.FlowEventBase");
 			for (FlowEventBase en : al)
 			{
 				if (Htable_FlowFEE.containsKey(en.toString()) == true)
@@ -483,7 +483,7 @@ public class Glo
 			String name = "";
 			name = "BP.WF.FlowEventBase";
 
-			ArrayList<FlowEventBase> al = ClassFactory.GetObjects("bp.wf.FlowEventBase");
+			ArrayList<FlowEventBase> al = bp.en.ClassFactory.GetObjects("bp.wf.FlowEventBase");
 			Htable_FlowFEE.clear();
 			for (FlowEventBase en : al)
 			{
@@ -608,7 +608,7 @@ public class Glo
 		{
 			t.Insert();
 		}
-		catch (Exception e)
+		catch (java.lang.Exception e)
 		{
 			t.CheckPhysicsTable();
 			t.Insert();
@@ -719,7 +719,7 @@ public class Glo
 							throw new RuntimeException("@判断条件时错误,请确认参数是否拼写错误,没有找到对应的表达式:" + exp + " Key=(" + key + ") oper=(" + oper + ")Val=(" + val + ")");
 						}
 					}
-					catch (Exception e)
+					catch (java.lang.Exception e)
 					{
 						//有可能是常量.
 						valPara = key;
@@ -1011,7 +1011,7 @@ public class Glo
 		exp = exp.replace("@WebUser.DeptName", WebUser.getDeptName());
 		exp = exp.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 
-		if (Glo.getCCBPMRunModel() != CCBPMRunModel.Single)
+		if (bp.wf.Glo.getCCBPMRunModel() != CCBPMRunModel.Single)
 		{
 			exp = exp.replace("@WebUser.OrgNo", WebUser.getOrgNo());
 		}
@@ -1139,7 +1139,7 @@ public class Glo
 	 @param wk
 	 @return
 	 */
-	public static String GenerMD5(Work wk) throws Exception {
+	public static String GenerMD5(bp.wf.Work wk) throws Exception {
 		String s = null;
 		for (Attr attr : wk.getEnMap().getAttrs())
 		{
@@ -1246,7 +1246,7 @@ public class Glo
 	 */
 	public static String DealUserInfoShowModel(String no, String name)
 	{
-		switch (Glo.getUserInfoShowModel())
+		switch (bp.wf.Glo.getUserInfoShowModel())
 		{
 			case UserIDOnly:
 				return no;
@@ -1331,12 +1331,12 @@ public class Glo
 	 @return
 	 */
 	public static Date SetToWorkTime(Date dt) throws Exception {
-		if (GloVar.getHolidays().contains(DateUtils.format(dt, "MM-dd")))
+		if (bp.sys.GloVar.getHolidays().contains(DateUtils.format(dt, "MM-dd")))
 		{
 			dt = DateUtils.addDay(dt, 1);
 			/*如果当前是节假日，就要从下一个有效期计算。*/
 			while (true) {
-				if (GloVar.getHolidays().contains(DateUtils.format(dt, "MM-dd")) == false) {
+				if (bp.sys.GloVar.getHolidays().contains(DateUtils.format(dt, "MM-dd")) == false) {
 					{
 						break;
 					}
@@ -1428,7 +1428,7 @@ public class Glo
 					int leftMuit = (int) (myts / (60 * 1000) - Glo.getAMPMTimeSpan() * 60);
 					if (leftMuit - minutes >= 0) {
 						/* 说明还是在当天的时间内. */
-						Date mydt = DataType
+						java.util.Date mydt = DataType
 								.ParseSysDateTime2DateTime(DateUtils.format(dt, "yyyy-MM-dd") + " " + Glo.getPMTo());
 						return DateUtils.addMinutes(mydt, (minutes - leftMuit));
 					}
@@ -1534,7 +1534,7 @@ public class Glo
 	 @return 返回计算后的日期
 	 */
 	public static Date AddDayHoursSpan (Date specDT,int day, int hh, int minutes, TWay tway) throws Exception {
-		Date mydt = DataType.AddDays(specDT, day, tway);
+		Date mydt = bp.da.DataType.AddDays(specDT, day, tway);
 		mydt = AddMinutes(mydt, 0, minutes);
 		return mydt;
 	}
@@ -1792,7 +1792,7 @@ public class Glo
 		{
 			ch.DirectInsert();
 		}
-		catch (Exception e)
+		catch (java.lang.Exception e)
 		{
 			if (ch.getIsExits() == true)
 			{

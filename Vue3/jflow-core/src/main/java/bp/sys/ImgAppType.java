@@ -23,7 +23,7 @@ public enum ImgAppType
 	*/
 	QRCode;
 
-	public static final int SIZE = Integer.SIZE;
+	public static final int SIZE = java.lang.Integer.SIZE;
 
 	public int getValue()
 	{

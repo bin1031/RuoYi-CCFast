@@ -251,9 +251,9 @@ public class FastInputs extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<FastInput> ToJavaList()
+	public final java.util.List<FastInput> ToJavaList()
 	{
-		return (List<FastInput>)(Object)this;
+		return (java.util.List<FastInput>)(Object)this;
 	}
 	/** 
 	 转化成list

@@ -168,7 +168,7 @@ public abstract class EntityTree extends Entity
 	*/
 	public  EntityTree DoCreateSameLevelNode() throws Exception
 	{
-		Entity tempVar = this.CreateInstance();
+		bp.en.Entity tempVar = this.CreateInstance();
 		EntityTree en = tempVar instanceof EntityTree ? (EntityTree)tempVar : null;
 		if (this.getClassID().contains("FlowSort") || this.getClassID().contains("SysFormTree"))
 			en.setNo(DBAccess.GenerGUID());
@@ -190,7 +190,7 @@ public abstract class EntityTree extends Entity
 	*/
 	public  EntityTree DoCreateSameLevelNode(String name) throws Exception
 	{
-		Entity tempVar = this.CreateInstance();
+		bp.en.Entity tempVar = this.CreateInstance();
 		EntityTree en = tempVar instanceof EntityTree ? (EntityTree)tempVar : null;
 		if (this.getClassID().contains("FlowSort") || this.getClassID().contains("SysFormTree"))
 			en.setNo(DBAccess.GenerGUID());
@@ -217,7 +217,7 @@ public abstract class EntityTree extends Entity
 	*/
 	public  EntityTree DoCreateSubNode(String name) throws Exception
 	{
-		Entity tempVar = this.CreateInstance();
+		bp.en.Entity tempVar = this.CreateInstance();
 		EntityTree en = tempVar instanceof EntityTree ? (EntityTree)tempVar : null;
 		if (this.getClassID().contains("FlowSort") || this.getClassID().contains("SysFormTree"))
 			en.setNo(DBAccess.GenerGUID(10, null, null));

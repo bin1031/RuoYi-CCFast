@@ -35,9 +35,9 @@ public class CollectionFlowBatchs extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<CollectionFlowBatch> ToJavaList()
+	public final java.util.List<CollectionFlowBatch> ToJavaList()
 	{
-		return (List<CollectionFlowBatch>)(Object)this;
+		return (java.util.List<CollectionFlowBatch>)(Object)this;
 	}
 	/** 
 	 转化成list

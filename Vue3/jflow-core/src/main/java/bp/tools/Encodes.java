@@ -1,12 +1,4 @@
-/**
- * Project Name:app-engine
- * File Name:Encodes.java
- * Package com.bwda.engine.common.utils
- * Date:2017年7月18日
- * Copyright (c) 2017, 江苏保旺达软件有限公司 All Rights Reserved.
- * @author fanchengliang
- *
-*/
+
 package bp.tools;
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;

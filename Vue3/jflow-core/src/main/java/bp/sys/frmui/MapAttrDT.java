@@ -9,14 +9,14 @@ import bp.sys.*;
 import java.util.*;
 import java.time.*;
 
-/** 
+/**
  日期字段
 */
 public class MapAttrDT extends EntityMyPK
 {
 
 		///#region 文本字段参数属性.
-	/** 
+	/**
 	 表单ID
 	*/
 	public final String getFrmID()  {
@@ -25,7 +25,7 @@ public class MapAttrDT extends EntityMyPK
 	public final void setFrmID(String value){
 		this.SetValByKey(MapAttrAttr.FK_MapData, value);
 	}
-	/** 
+	/**
 	 字段
 	*/
 	public final String getKeyOfEn()  {
@@ -34,7 +34,7 @@ public class MapAttrDT extends EntityMyPK
 	public final void setKeyOfEn(String value){
 		this.SetValByKey(MapAttrAttr.KeyOfEn, value);
 	}
-	/** 
+	/**
 	 绑定的枚举ID
 	*/
 	public final String getUIBindKey()  {
@@ -43,7 +43,7 @@ public class MapAttrDT extends EntityMyPK
 	public final void setUIBindKey(String value){
 		this.SetValByKey(MapAttrAttr.UIBindKey, value);
 	}
-	/** 
+	/**
 	 数据类型
 	*/
 	public final int getMyDataType()  {
@@ -59,11 +59,38 @@ public class MapAttrDT extends EntityMyPK
 		this.SetValByKey(MapAttrAttr.IsSupperText, value);
 	}
 
+	public final String getFormatText(){
+		int format = getFormat();
+		switch (format) {
+			case 0:
+				return "yyyy-MM-dd";
+			case 1:
+				return "yyyy-MM-dd HH";
+			case 2:
+				return "yyyy-MM-dd HH:mm";
+			case 3:
+				return "yyyy-MM-dd HH:mm:ss";
+			case 4:
+				return "yyyy-MM";
+			case 5:
+				return "HH:mm";
+			case 6:
+				return "HH:mm:ss";
+			case 7:
+				return "MM-dd";
+			case 8:
+				return "yyyy";
+			case 9:
+				return "MM";
+			default:
+				throw new RuntimeException("没有找到指定的时间类型");
+		}
+	}
 		///#endregion
 
 
 		///#region 构造方法
-	/** 
+	/**
 	 控制权限
 	*/
 	@Override
@@ -75,13 +102,13 @@ public class MapAttrDT extends EntityMyPK
 		uac.IsDelete = true;
 		return uac;
 	}
-	/** 
+	/**
 	 日期字段
 	*/
 	public MapAttrDT()
 	{
 	}
-	/** 
+	/**
 	 EnMap
 	*/
 	@Override
@@ -110,7 +137,7 @@ public class MapAttrDT extends EntityMyPK
 		map.AddBoolean(MapAttrAttr.UIIsEnable, true, "是否可编辑？", true, true);
 		map.AddBoolean(MapAttrAttr.UIIsInput, false, "是否必填项？", true, true);
 
-		map.AddDDLSysEnum(MapAttrAttr.IsSupperText, 1, "格式", true, true, MapAttrAttr.IsSupperText, "@0=yyyy-MM-dd@1=yyyy-MM-dd HH:mm@2=yyyy-MM-dd HH:mm:ss@3=yyyy-MM@4=HH:mm@5=HH:mm:ss@6=MM-dd@7=yyyy@8=MM");
+		map.AddDDLSysEnum(MapAttrAttr.IsSupperText, 1, "格式", true, true, MapAttrAttr.IsSupperText, "@0=YYYY-MM-dd@1=YYYY-MM-dd HH@2=YYYY-MM-dd HH:mm@3=YYYY-MM-dd HH:mm:ss@4=YYYY-MM@5=HH:mm@6=HH:mm:ss@7=MM-dd@8=YYYY@9=MM");
 
 		map.AddTBString(MapAttrAttr.Tip, null, "激活提示", true, false, 0, 400, 20, true);
 		//CCS样式
@@ -219,7 +246,7 @@ public class MapAttrDT extends EntityMyPK
 		super.afterInsertUpdateAction();
 	}
 
-	/** 
+	/**
 	 删除后清缓存
 	*/
 	@Override
@@ -242,34 +269,34 @@ public class MapAttrDT extends EntityMyPK
 
 
 		///#region 方法执行.
-	/** 
+	/**
 	 绑定函数
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String BindFunction() {
 		return "../../Admin/FoolFormDesigner/MapExt/BindFunction.htm?FK_MapData=" + this.getFrmID() + "&KeyOfEn=" + this.getKeyOfEn() + "&T=" + LocalDateTime.now().toString();
 	}
-	/** 
+	/**
 	 日期输入限制
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DataFieldInputRole() {
 		return "../../Admin/FoolFormDesigner/MapExt/DataFieldInputRole.htm?FK_MapData=" + this.getFrmID() + "&KeyOfEn=" + this.getKeyOfEn();
 	}
-	/** 
+	/**
 	 自动计算
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoAutoFull() {
 		return "../../Admin/FoolFormDesigner/MapExt/AutoFull.htm?FK_MapData=" + this.getFrmID() + "&ExtType=AutoFull&KeyOfEn=" + this.getKeyOfEn();
 	}
-	/** 
+	/**
 	 正则表达式
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String DoRegularExpression() {
 		return "../../Admin/FoolFormDesigner/MapExt/RegularExpression.htm?FK_MapData=" + this.getFrmID() + "&KeyOfEn=" + this.getKeyOfEn() + "&MyPK=" + this.getMyPK();

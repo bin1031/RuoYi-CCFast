@@ -59,9 +59,9 @@ public class GEEntityMyPKs extends Entities
 	 
 	 @return List
 	*/
-	public final List<GEEntityMyPK> ToJavaList()
+	public final java.util.List<GEEntityMyPK> ToJavaList()
 	{
-		return (List<GEEntityMyPK>)(Object)this;
+		return (java.util.List<GEEntityMyPK>)(Object)this;
 	}
 	/** 
 	 转化成list

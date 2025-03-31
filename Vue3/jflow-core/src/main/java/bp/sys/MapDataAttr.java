@@ -198,6 +198,9 @@ public class MapDataAttr extends EntityNoNameAttr
 	 是否是加密
 	*/
 	public static final String IsJM = "IsJM";
-
+	/// <summary>
+	/// VSTO模板文件
+	/// </summary>
+	public static final String VSTOExcelFile = "VSTOExcelFile";
 		///#endregion 参数属性.
 }

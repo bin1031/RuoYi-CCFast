@@ -205,16 +205,16 @@ public class Selector extends Entity
 
 			///#region 对应关系
 		//平铺模式.
-		map.getAttrsOfOneVSM().AddGroupPanelModel(new NodeStations(), new Stations(), NodeStationAttr.FK_Node, NodeStationAttr.FK_Station, "绑定角色(平铺)", StationAttr.FK_StationType, "Name", "No");
+		map.getAttrsOfOneVSM().AddGroupPanelModel(new bp.wf.template.NodeStations(), new Stations(), bp.wf.template.NodeStationAttr.FK_Node, bp.wf.template.NodeStationAttr.FK_Station, "绑定角色(平铺)", StationAttr.FK_StationType, "Name", "No");
 
-		map.getAttrsOfOneVSM().AddGroupListModel(new NodeStations(), new Stations(), NodeStationAttr.FK_Node, NodeStationAttr.FK_Station, "绑定角色(树)", StationAttr.FK_StationType, "Name", "No");
+		map.getAttrsOfOneVSM().AddGroupListModel(new bp.wf.template.NodeStations(), new Stations(), bp.wf.template.NodeStationAttr.FK_Node, bp.wf.template.NodeStationAttr.FK_Station, "绑定角色(树)", StationAttr.FK_StationType, "Name", "No");
 
 		//节点绑定部门. 节点绑定部门.
 		//map.getAttrsOfOneVSM().AddBranches(new bp.wf.template.NodeDepts(), new Depts(), bp.wf.template.NodeDeptAttr.FK_Node, bp.wf.template.NodeDeptAttr.FK_Dept, "绑定部门", EmpAttr.Name, EmpAttr.No, "@WebUser.FK_Dept", null);
-		map.getAttrsOfOneVSM().AddBranches(new NodeDepts(), new Depts(), NodeDeptAttr.FK_Node, NodeDeptAttr.FK_Dept, "绑定部门", EmpAttr.Name, EmpAttr.No, "@WebUser.DeptNo");
+		map.getAttrsOfOneVSM().AddBranches(new bp.wf.template.NodeDepts(), new Depts(), bp.wf.template.NodeDeptAttr.FK_Node, bp.wf.template.NodeDeptAttr.FK_Dept, "绑定部门", EmpAttr.Name, EmpAttr.No, "@WebUser.DeptNo");
 
 		//节点绑定人员. 使用树杆与叶子的模式绑定.
-		map.getAttrsOfOneVSM().AddBranchesAndLeaf(new NodeEmps(), new Emps(), NodeEmpAttr.FK_Node, NodeEmpAttr.FK_Emp, "绑定接受人", EmpAttr.FK_Dept, EmpAttr.Name, EmpAttr.No, "@WebUser.FK_Dept", null);
+		map.getAttrsOfOneVSM().AddBranchesAndLeaf(new bp.wf.template.NodeEmps(), new Emps(), bp.wf.template.NodeEmpAttr.FK_Node, bp.wf.template.NodeEmpAttr.FK_Emp, "绑定接受人", EmpAttr.FK_Dept, EmpAttr.Name, EmpAttr.No, "@WebUser.FK_Dept", null);
 
 			///#endregion
 
@@ -282,7 +282,7 @@ public class Selector extends Entity
 				//break;
 		}
 
-		if (SystemConfig.getAppCenterDBFieldCaseModel() != FieldCaseModel.None)
+		if (bp.difference.SystemConfig.getAppCenterDBFieldCaseModel() != FieldCaseModel.None)
 		{
 			for (DataTable dt : ds.Tables)
 			{
@@ -650,7 +650,7 @@ public class Selector extends Entity
 		DataTable dt = DBAccess.RunSQLReturnTable(sql);
 
 		//人员.
-		if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6  || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
+		if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.DM || bp.difference.SystemConfig.getAppCenterDBType() == DBType.Oracle || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR6  || bp.difference.SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
 			sql = "SELECT * FROM (SELECT distinct a.No,a.Name, a.FK_Dept FROM Port_Emp a,  WF_NodeStation b, Port_DeptEmpStation c WHERE a.No=c.FK_Emp AND B.FK_Station=C.FK_Station AND C.FK_Dept='" + WebUser.getDeptNo() + "' AND b.FK_Node=" + nodeID + ")  ORDER BY A.Idx ";
 		}
@@ -751,7 +751,7 @@ public class Selector extends Entity
 		ds.Tables.add(dt);
 
 		//人员.
-		if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || DBAccess.getAppCenterDBType() == DBType.UX  || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
+		if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.DM ||bp.difference.SystemConfig.getAppCenterDBType() == DBType.Oracle || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || bp.difference.SystemConfig.getAppCenterDBType() == DBType.HGDB || DBAccess.getAppCenterDBType() == DBType.UX  || bp.difference.SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
 			if (sm == SelectorModel.TeamDeptOnly)
 			{
@@ -803,7 +803,7 @@ public class Selector extends Entity
 		ds.Tables.add(dt);
 
 		//人员.
-		if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || DBAccess.getAppCenterDBType() == DBType.UX  || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
+		if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.DM ||bp.difference.SystemConfig.getAppCenterDBType() == DBType.Oracle || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || bp.difference.SystemConfig.getAppCenterDBType() == DBType.HGDB || DBAccess.getAppCenterDBType() == DBType.UX  || bp.difference.SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
 			if (DBAccess.IsExitsTableCol("Port_Emp", "Idx") == true)
 			{
@@ -1065,8 +1065,8 @@ public class Selector extends Entity
 	private  DataTable FindWorker_GetEmpsByStationsAndDepts(String stas, String depts)
 	{
 		String sqlEnd = "";
-		if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
-			sqlEnd = " AND OrgNo='" + WebUser.getOrgNo() + "'";
+		if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
+			sqlEnd = " AND OrgNo='" + bp.web.WebUser.getOrgNo() + "'";
 
 		//是单个的.
 		if (stas.contains(",") == false && depts.contains(",") == false)
@@ -1125,7 +1125,7 @@ public class Selector extends Entity
 			ds.Tables.add(dt);
 
 			//人员.
-			if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || DBAccess.getAppCenterDBType() == DBType.UX  || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
+			if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.DM ||bp.difference.SystemConfig.getAppCenterDBType() == DBType.Oracle || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || bp.difference.SystemConfig.getAppCenterDBType() == DBType.HGDB || DBAccess.getAppCenterDBType() == DBType.UX  || bp.difference.SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 			{
 				if (DBAccess.IsExitsTableCol("Port_Emp", "Idx") == true)
 				{
@@ -1155,7 +1155,7 @@ public class Selector extends Entity
 		ds.Tables.add(dt);
 
 		//人员.
-		if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || DBAccess.getAppCenterDBType() == DBType.UX  || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
+		if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.DM ||bp.difference.SystemConfig.getAppCenterDBType() == DBType.Oracle || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || bp.difference.SystemConfig.getAppCenterDBType() == DBType.HGDB || DBAccess.getAppCenterDBType() == DBType.UX  || bp.difference.SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
 			if (DBAccess.IsExitsTableCol("Port_Emp", "Idx") == true)
 			{
@@ -1187,7 +1187,7 @@ public class Selector extends Entity
 		String apiUrl = this.getSelectorP1();
 		if (apiUrl.contains("@WebApiHost")) //可以替换配置文件中配置的webapi地址
 		{
-			apiUrl = apiUrl.replace("@WebApiHost", SystemConfig.getAppSettings().get("WebApiHost").toString());
+			apiUrl = apiUrl.replace("@WebApiHost", bp.difference.SystemConfig.getAppSettings().get("WebApiHost").toString());
 		}
 
 		//增加header参数
@@ -1195,7 +1195,7 @@ public class Selector extends Entity
 
 
 		//saas模式，需要传入systemNo
-		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+		if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 		{
 			//获取系统编号
 			//String systemNo = BP.DA.DBAccess.RunSQLReturnStringIsNull("select No from port_domainExt where No=(select domainExt from port_org where No=(select orgNo from port_emp where No='" + WebUser.getNo() + "'))", "");
@@ -1203,7 +1203,7 @@ public class Selector extends Entity
 			//headerMap.Add("orgNo", WebUser.getOrgNo());
 		}
 		//集团模式，传入域编号
-		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
+		if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
 		{
 			//传入域
 			headerMap.put("OrgNo", WebUser.getOrgNo());

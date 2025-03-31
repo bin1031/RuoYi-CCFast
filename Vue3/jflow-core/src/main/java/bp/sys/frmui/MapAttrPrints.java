@@ -38,9 +38,9 @@ public class MapAttrPrints extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<MapAttrPrint> ToJavaList()
+	public final java.util.List<MapAttrPrint> ToJavaList()
 	{
-		return (List<MapAttrPrint>)(Object)this;
+		return (java.util.List<MapAttrPrint>)(Object)this;
 	}
 	/** 
 	 转化成list

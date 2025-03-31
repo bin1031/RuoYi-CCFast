@@ -1,6 +1,0 @@
-var l=(w,n,e)=>new Promise((r,a)=>{var N=o=>{try{s(e.next(o))}catch(t){a(t)}},i=o=>{try{s(e.throw(o))}catch(t){a(t)}},s=o=>o.done?r(o.value):Promise.resolve(o.value).then(N,i);s((e=e.apply(w,n)).next())});import{ba as d,G as f,l as F,H as P}from"./entry/index-B2V5RcSP-1740100844139.js";import{b as p}from"./antd-BjVZPC8d.js";import"./vue-Gs2A-FTJ.js";class y extends d{constructor(){super("GPN_FlowCopy"),this.PageTitle="流程复制"}Init(){return l(this,null,function*(){this.AddGroup("A","流程复制");const n=`
-#### 流程复制帮助指南
-- 请从列表中选择目标流程目录，点击下一步。
-`,r=`
-    SELECT No,Name FROM wf_flowsort WHERE ParentNo = (SELECT FK_FlowSort FROM wf_flow WHERE No='${this.RefPKVal}')
-     `;this.SelectItemsByList("SelectFlowSort","选择流程目录",n,!1,r)})}GenerSorts(){return l(this,null,function*(){return Promise.resolve([])})}Save_TextBox_X(n,e,r,a,N){return l(this,null,function*(){const i=this.RefPKVal,s=r,o=new P("BP.WF.HttpHandler.WF_Admin_CCBPMDesigner");o.AddPara("FlowNo",i),o.AddPara("FlowSort",s);const t=yield o.DoMethodReturnString("FlowCopy");if(t==null||t==null)return p.info("创建失败:"+t),null;p.info("流程创建成功,模板编号:"+t);const c="/#/WF/Designer/EditFlow?FlowNo="+t;return new f(F.OpenUrlByNewWindow,c)})}}export{y as GPN_FlowCopy};

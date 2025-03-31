@@ -470,6 +470,8 @@ public class BtnAttr
 	 * 撤销规则
 	 */
 	public static final String CancelRole = "CancelRole";
+	public static final String PrintPDFAndBBSEnable = "PrintPDFAndBBSEnable";
+
 
 	/**
 	 * 预置处理人

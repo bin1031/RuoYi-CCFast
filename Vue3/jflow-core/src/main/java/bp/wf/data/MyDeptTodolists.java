@@ -34,9 +34,9 @@ public class MyDeptTodolists extends Entities
 	 
 	 @return List
 	*/
-	public final List<MyDeptTodolist> ToJavaList()throws Exception
+	public final java.util.List<MyDeptTodolist> ToJavaList()throws Exception
 	{
-		return (List<MyDeptTodolist>)(Object)this;
+		return (java.util.List<MyDeptTodolist>)(Object)this;
 	}
 	/** 
 	 转化成list

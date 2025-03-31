@@ -184,9 +184,9 @@ public class GloVars extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<GloVar> ToJavaList()
+	public final java.util.List<GloVar> ToJavaList()
 	{
-		return (List<GloVar>)(Object)this;
+		return (java.util.List<GloVar>)(Object)this;
 	}
 	/** 
 	 转化成list

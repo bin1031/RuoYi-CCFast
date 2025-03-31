@@ -5,9 +5,7 @@ import bp.da.Log;
 import bp.difference.ContextHolderUtils;
 import bp.sys.Glo;
 import bp.web.WebUser;
-import jdk.nashorn.internal.runtime.regexp.RegExp;
 import org.apache.http.protocol.HttpContext;
-
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -166,9 +164,9 @@ public abstract class DirectoryPageBase {
 		Object[] paras = null;
 		Object tempVar = null;
 		try {
-			Method mp = MethodCache.get(myEn.getClass() + "." +methodName);
+			java.lang.reflect.Method mp = MethodCache.get(myEn.getClass() + "." +methodName);
 			if(mp == null){
-				Class<? extends DirectoryPageBase> tp = myEn.getClass();
+				Class<? extends bp.difference.handler.DirectoryPageBase> tp = myEn.getClass();
 				mp = tp.getMethod(methodName);
 				MethodCache.put(myEn.getClass() + "." +methodName, mp);
 			}
@@ -321,7 +319,7 @@ public abstract class DirectoryPageBase {
 		}
 		try {
 			return Integer.parseInt(str);
-		} catch (Exception e) {
+		} catch (java.lang.Exception e) {
 			return 0;
 		}
 	}
@@ -339,7 +337,7 @@ public abstract class DirectoryPageBase {
 		}
 		try {
 			return Long.parseLong(str);
-		} catch (Exception e) {
+		} catch (java.lang.Exception e) {
 			return 0;
 		}
 	}
@@ -365,7 +363,7 @@ public abstract class DirectoryPageBase {
 		}
 		try {
 			return Float.parseFloat(str);
-		} catch (Exception e) {
+		} catch (java.lang.Exception e) {
 			return 0;
 		}
 	}

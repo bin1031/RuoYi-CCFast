@@ -170,7 +170,7 @@ public class Entitis2Json {
 	 * @return
 	 * @throws Exception
 	 */
-	public final String TranslateEntitiesToListJson(Entities ens, String hidenKeys) throws Exception {
+	public final String TranslateEntitiesToListJson(bp.en.Entities ens, String hidenKeys) throws Exception {
 		Attrs attrs = ens.getNewEntity().getEnMap().getAttrs();
 		StringBuilder append = new StringBuilder();
 		append.append("[");
@@ -206,7 +206,7 @@ public class Entitis2Json {
 	 * @return
 	 * @throws Exception
 	 */
-	public final String TranslateEntitiesToGridJsonOnlyData(Entities ens, int totalRows, String hidenKeys)
+	public final String TranslateEntitiesToGridJsonOnlyData(bp.en.Entities ens, int totalRows, String hidenKeys)
 			throws Exception {
 		Attrs attrs = ens.getNewEntity().getEnMap().getAttrs();
 		StringBuilder append = new StringBuilder();

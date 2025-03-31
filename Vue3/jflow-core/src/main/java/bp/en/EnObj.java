@@ -136,6 +136,7 @@ public abstract class EnObj implements Serializable {
                     this.SetValByKey(attr.getKey(), WebUser.getDeptNo());
                     continue;
                 case "@WebUser.FK_DeptName":
+                case "@WebUser.DeptName":
                     this.SetValByKey(attr.getKey(), WebUser.getDeptName());
                     continue;
                 case "@WebUser.FK_DeptNameOfFull":
@@ -206,14 +207,11 @@ public abstract class EnObj implements Serializable {
     public final void ResetDefaultVal(String fk_mapdata, String fk_flow, int fk_node) throws Exception {
 
         ResetDefaultValRowValues();
-
         DataTable dt = null;
         if (fk_node != 0 && fk_node != 999999 && fk_flow != null) {
             String sql2 = "SELECT MyPK,DefVal,UIIsEnable FROM Sys_FrmSln WHERE FK_MapData = '" + fk_mapdata + "'  AND FK_Node = " + fk_node;
             dt = DBAccess.RunSQLReturnTable(sql2);
         }
-
-
         Attrs attrs = this.getEnMap().getAttrs();
         boolean isReadonly = true;
         for (Attr attr : attrs) {
@@ -226,7 +224,6 @@ public abstract class EnObj implements Serializable {
             isReadonly = attr.getUIIsReadonly();
             //先判断是否设置了字段权限
             if (dt != null) {
-
                 String mypk = fk_mapdata + "_" + fk_node + "_" + attr.getKey();
                 for (DataRow dr : dt.Rows) {
                     String myp1k = dr.getValue(0).toString();
@@ -238,11 +235,23 @@ public abstract class EnObj implements Serializable {
                 }
             }
 
+
             if (v == null || v.contains("@") == false) {
                 continue;
             }
 
             String myval = this.GetValStrByKey(attr.getKey());
+            if(DataType.IsNullOrEmpty(myval) == true && attr.getDefValType()==3){
+                v=bp.sys.Glo.DealExp(v,this.getRow());
+                if(DataType.IsNullOrEmpty(v))
+                    continue;
+                try{
+                    this.SetValByKey(attr.getKey(), DBAccess.RunSQLReturnString(v));
+                }catch(Exception e){
+                    throw new RuntimeException("err@字段["+attr.getDesc()+"]设置了按照SQL计算的默认值，SQL语句:"+v+",执行查询失败.");
+                }
+                continue;
+            }
             if(DataType.IsNullOrEmpty(myval)==false && myval.contains("@") == false) continue;
 
             // 设置默认值.
@@ -286,6 +295,7 @@ public abstract class EnObj implements Serializable {
                     }
                     continue;
                 case "@WebUser.FK_DeptName":
+                case "@WebUser.DeptName":
                     if (isReadonly == true) {
                         this.SetValByKey(attr.getKey(), WebUser.getDeptName());
                     } else {
@@ -881,7 +891,7 @@ public abstract class EnObj implements Serializable {
             } else {
                 return s;
             }
-        } catch (Exception e) {
+        } catch (java.lang.Exception e) {
             return isNullAs;
         }
     }
@@ -1095,7 +1105,7 @@ public abstract class EnObj implements Serializable {
             } else {
                 return true;
             }
-        } catch (Exception e) {
+        } catch (java.lang.Exception e) {
             return defval;
         }
     }
@@ -1135,7 +1145,7 @@ public abstract class EnObj implements Serializable {
         try {
             String str = this.getRow().GetValByKey(key).toString();
             return DataType.IsNullOrEmpty(str) ? 0 : Float.parseFloat(str);
-        } catch (Exception e) {
+        } catch (java.lang.Exception e) {
             if (this.GetValStringByKey(key).equals("")) {
                 Attr attr = this.getEnMap().GetAttrByKey(key);
                 return Float.parseFloat(attr.getDefaultVal().toString());
@@ -1147,7 +1157,7 @@ public abstract class EnObj implements Serializable {
     public final BigDecimal GetValMoneyByKey(String key) throws Exception {
         try {
             return this.GetValDecimalByKey(key, 4);
-        } catch (Exception e) {
+        } catch (java.lang.Exception e) {
             if (this.GetValStringByKey(key).equals("")) {
                 Attr attr = this.getEnMap().GetAttrByKey(key);
                 if (DataType.IsNullOrEmpty(attr.getDefaultVal()))

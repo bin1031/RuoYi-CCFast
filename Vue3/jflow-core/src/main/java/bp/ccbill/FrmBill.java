@@ -212,7 +212,7 @@ public class FrmBill extends EntityNoName
 		//map.AddDDLSysEnum(FrmBillAttr.FrmBillWorkModel, 0, "工作模式", true, false, FrmBillAttr.FrmBillWorkModel,
 		//    "@0=独立表单@1=单据工作模式");
 
-		map.AddDDLSysEnum(FrmBillAttr.EntityType, 0, "业务类型", true, false, FrmBillAttr.EntityType, "@0=独立表单@1=单据@2=编号名称实体@3=树结构实体");
+		map.AddDDLSysEnum(FrmBillAttr.EntityType, 0, "业务类型", true, false, FrmBillAttr.EntityType, "@0=独立表单@1=单据@2=Dict实体@3=Tree实体@5=EntityNoName实体@100=数据源实体");
 		map.SetHelperAlert(FrmBillAttr.EntityType, "该实体的类型,@0=单据@1=编号名称实体@2=树结构实体.");
 
 		//map.AddDDLSysEnum(MapDataAttr.FrmType, 0, "表单类型", true, true, "", "@0=独立表单@1=单据工作模式@2=流程工作模式");
@@ -234,7 +234,7 @@ public class FrmBill extends EntityNoName
 		map.AddTBString(FrmBillAttr.RefDict, null, "单据关联的实体", false, true, 0, 190, 20, true);
 		map.AddTBString("BillCheckTag", null, "BillCheckTag", false, false, 0, 30, 20);
 
-		map.AddTBString("BillCheckModel", null, "单据审核模式", false, false, 0, 30, 20);
+		map.AddTBString("BillCheckModel", "None", "单据审核模式", false, false, 0, 30, 20);
 
 
 			///#endregion 单据属性.
@@ -1073,7 +1073,7 @@ public class FrmBill extends EntityNoName
 
 		///#region 业务逻辑.
 	public final String CreateBlankWorkID() throws Exception {
-		return String.valueOf(Dev2Interface.CreateBlankBillID(this.getNo(), bp.web.WebUser.getNo(), null));
+		return String.valueOf(bp.ccbill.Dev2Interface.CreateBlankBillID(this.getNo(), bp.web.WebUser.getNo(), null));
 	}
 
 		///#endregion 业务逻辑.

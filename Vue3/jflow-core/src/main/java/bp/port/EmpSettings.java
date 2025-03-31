@@ -37,9 +37,9 @@ public class EmpSettings extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<EmpSetting> ToJavaList()
+	public final java.util.List<EmpSetting> ToJavaList()
 	{
-		return (List<EmpSetting>)(Object)this;
+		return (java.util.List<EmpSetting>)(Object)this;
 	}
 	/** 
 	 转化成list

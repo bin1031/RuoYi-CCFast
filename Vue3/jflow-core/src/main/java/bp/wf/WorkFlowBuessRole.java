@@ -495,7 +495,7 @@ public class WorkFlowBuessRole
 
 		if (billNo.contains("@"))
 		{
-			billNo = Glo.DealExp(billNo, en, null);
+			billNo = bp.wf.Glo.DealExp(billNo, en, null);
 		}
 
 		/*如果，Bill 有规则 */
@@ -541,7 +541,7 @@ public class WorkFlowBuessRole
 
 				sql = "SELECT COUNT(OID) FROM " + flowPTable + " WHERE PWorkID =" + pWorkID + " AND WFState >1 ";
 				num = DBAccess.RunSQLReturnValInt(sql, 0);
-				billNo = billNo + StringHelper.padLeft(String.valueOf(num), i, '0');
+				billNo = billNo + bp.tools.StringHelper.padLeft(String.valueOf(num), i, '0');
 				billNo = billNo.replace("{LSH" + i + "}", "");
 				break;
 			}
@@ -551,10 +551,10 @@ public class WorkFlowBuessRole
 			String sql = "";
 			int num = 0;
 			String supposeBillNo = billNo; //假设单据号，长度与真实单据号一致
-			ArrayList<Map.Entry<Integer, Integer>> loc = new ArrayList<Map.Entry<Integer, Integer>>();   //流水号位置，流水号位数
+			ArrayList<java.util.Map.Entry<Integer, Integer>> loc = new ArrayList<java.util.Map.Entry<Integer, Integer>>();   //流水号位置，流水号位数
 			String lsh; //流水号设置码
 			int lshIdx = -1; //流水号设置码所在位置
-			Map<Integer, Integer>  map = new HashMap<Integer, Integer>();
+			java.util.Map<Integer, Integer>  map = new HashMap<Integer, Integer>();
 			for (int i = 2; i < 9; i++)
 			{
 				lsh = "{LSH" + i + "}";
@@ -569,13 +569,13 @@ public class WorkFlowBuessRole
 					//查找流水号所在位置
 					lshIdx = supposeBillNo.indexOf(lsh);
 					//将找到的流水号码替换成假设的流水号
-					supposeBillNo = (lshIdx == 0 ? "" : supposeBillNo.substring(0, lshIdx)) + StringHelper.padLeft("", i, '_') + (lshIdx + 6 < supposeBillNo.length() ? supposeBillNo.substring(lshIdx + 6) : "");
+					supposeBillNo = (lshIdx == 0 ? "" : supposeBillNo.substring(0, lshIdx)) + bp.tools.StringHelper.padLeft("", i, '_') + (lshIdx + 6 < supposeBillNo.length() ? supposeBillNo.substring(lshIdx + 6) : "");
 					//保存当前流程号所处位置，及流程号长度，以便之后使用替换成正确的流水号
 					map.put(lshIdx, i);
 				}
 			}
 
-			Iterator<Map.Entry<Integer, Integer>> iterator = map.entrySet().iterator();
+			Iterator<java.util.Map.Entry<Integer, Integer>> iterator = map.entrySet().iterator();
 			while (iterator.hasNext()) {
 				Map.Entry<Integer, Integer> entry = iterator.next();
 				loc.add(entry);
@@ -591,9 +591,9 @@ public class WorkFlowBuessRole
 			if (DataType.IsNullOrEmpty(maxBillNo))
 			{
 				//没有数据，则所有流水号都从1开始
-				for (Map.Entry<Integer, Integer> kv : loc)
+				for (java.util.Map.Entry<Integer, Integer> kv : loc)
 				{
-					supposeBillNo = (kv.getKey() == 0 ? "" : supposeBillNo.substring(0, kv.getKey())) + StringHelper.padLeft("1", kv.getValue(), '0') + (kv.getKey() + kv.getValue() < supposeBillNo.length() ? supposeBillNo.substring(kv.getKey() + kv.getValue()) : "");
+					supposeBillNo = (kv.getKey() == 0 ? "" : supposeBillNo.substring(0, kv.getKey())) + bp.tools.StringHelper.padLeft("1", kv.getValue(), '0') + (kv.getKey() + kv.getValue() < supposeBillNo.length() ? supposeBillNo.substring(kv.getKey() + kv.getValue()) : "");
 				}
 			}
 			else
@@ -605,7 +605,7 @@ public class WorkFlowBuessRole
 				for (int i = loc.size() - 1; i >= 0; i--)
 				{
 					//获取单据号中当前位的流水码数
-					ilsh = Integer.parseInt(StringHelper.substring(maxBillNo, loc.get(i).getKey(), loc.get(i).getValue()));
+					ilsh = Integer.parseInt(bp.tools.StringHelper.substring(maxBillNo, loc.get(i).getKey(), loc.get(i).getValue()));
 
 					if (plus1idx >= 0)
 					{
@@ -619,7 +619,7 @@ public class WorkFlowBuessRole
 						continue;
 					}
 
-					if (ilsh >= Integer.parseInt(StringHelper.padLeft("", loc.get(i).getValue(), '9')))
+					if (ilsh >= Integer.parseInt(bp.tools.StringHelper.padLeft("", loc.get(i).getValue(), '9')))
 					{
 						//右侧已经达到最大值
 						if (i > 0)
@@ -648,7 +648,7 @@ public class WorkFlowBuessRole
 				}
 
 				//拼接单据号
-				for (Map.Entry<Integer, Integer> kv : loc)
+				for (java.util.Map.Entry<Integer, Integer> kv : loc)
 				{
 					supposeBillNo = (kv.getKey() == 0 ? "" : supposeBillNo.substring(0, kv.getKey())) +
 							StringHelper.padLeft(mlsh.get(kv.getKey()).toString(), kv.getValue(), '0') +
@@ -725,7 +725,7 @@ public class WorkFlowBuessRole
 			sql = sql.replace("@NodeID", String.valueOf(toNode.getNodeID()));
 			sql = sql.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 
-			sql = Glo.DealExp(sql, enParas, null);
+			sql = bp.wf.Glo.DealExp(sql, enParas, null);
 
 
 			dt = DBAccess.RunSQLReturnTable(sql);
@@ -1651,7 +1651,7 @@ public class WorkFlowBuessRole
 		{
 			String sqlEnd = "";
 			if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
-				sqlEnd = " AND OrgNo='" + WebUser.getOrgNo() + "'";
+				sqlEnd = " AND OrgNo='" + bp.web.WebUser.getOrgNo() + "'";
 
 			//处理合法的 in 字段.
 			if (stas.contains("'") == false)
@@ -1679,7 +1679,7 @@ public class WorkFlowBuessRole
 		{
 			String sqlEnd = "";
 			if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
-				sqlEnd = " AND OrgNo='" + WebUser.getOrgNo() + "'";
+				sqlEnd = " AND OrgNo='" + bp.web.WebUser.getOrgNo() + "'";
 
 			//是单个的.
 			if (stas.contains(",") == false && depts.contains(",") == false)
@@ -1722,8 +1722,8 @@ public class WorkFlowBuessRole
 	 @param empNo
 	 @return
 	*/
-	private static DataTable RequetNextNodeWorkers_DiGui_ByDepts(Depts subDepts, String empNo, Node toNode) throws Exception {
-			for (Dept item : subDepts.ToJavaList())
+	private static DataTable RequetNextNodeWorkers_DiGui_ByDepts(bp.port.Depts subDepts, String empNo, Node toNode) throws Exception {
+			for (bp.port.Dept item : subDepts.ToJavaList())
 			{
 				DataTable dt = RequetNextNodeWorkers_DiGui(item.getNo(), empNo, toNode);
 				if (dt != null)
@@ -1775,7 +1775,7 @@ public class WorkFlowBuessRole
 				}
 				else
 				{
-					Dept deptP = new Dept(deptNo);
+					bp.port.Dept deptP = new bp.port.Dept(deptNo);
 					sql += "(SELECT " + bp.sys.base.Glo.getUserNoWhitOutAS() + " as FK_Emp FROM Port_Emp WHERE " + bp.sys.base.Glo.getUserNoWhitOutAS() + "!=" + dbStr + "FK_Emp AND FK_Dept = '" + deptP.getParentNo() + "')";
 				}
 

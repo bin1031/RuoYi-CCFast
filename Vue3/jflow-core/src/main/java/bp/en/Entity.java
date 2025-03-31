@@ -201,11 +201,11 @@ public abstract class Entity extends EnObj implements Serializable
 	public SQLCache getSQLCache() throws Exception {
 		if (_SQLCache == null)
 		{
-			_SQLCache = Cache.GetSQL(this.toString());
+			_SQLCache = bp.da.Cache.GetSQL(this.toString());
 			if (_SQLCache == null)
 			{
 				_SQLCache = new SQLCache(this);
-				Cache.SetSQL(this.toString(), _SQLCache);
+				bp.da.Cache.SetSQL(this.toString(), _SQLCache);
 			}
 		}
 		return _SQLCache;
@@ -228,7 +228,7 @@ public abstract class Entity extends EnObj implements Serializable
 		}
 		return str;
 	}
-	public final KeyVals ToKeyVals() throws Exception {
+	public final bp.da.KeyVals ToKeyVals() throws Exception {
 		KeyVals kvs = new KeyVals();
 		for (Attr attr : this.getEnMap().getAttrs())
 		{
@@ -717,7 +717,7 @@ public abstract class Entity extends EnObj implements Serializable
 	}
 
 
-	public final ArrayList<Entities> GetDtlsDatasOfList() throws Exception {
+	public final java.util.ArrayList<Entities> GetDtlsDatasOfList() throws Exception {
 		return GetDtlsDatasOfList(null);
 	}
 
@@ -819,8 +819,7 @@ public abstract class Entity extends EnObj implements Serializable
 		}
 		catch (RuntimeException ex)
 		{
-			this.CheckPhysicsTable();
-			throw ex;
+			return DBAccess.GenerGUID();
 		}
 	}
 	/**
@@ -1581,7 +1580,7 @@ public abstract class Entity extends EnObj implements Serializable
 			}
 			return i;
 		}
-		catch (Exception e)
+		catch (java.lang.Exception e)
 		{
 			this.CheckPhysicsTable();
 			return EntityDBAccess.Retrieve(this, this.getSQLCache().Select, SqlBuilder.GenerParasPK(this));
@@ -1647,7 +1646,7 @@ public abstract class Entity extends EnObj implements Serializable
                 //@wangyanyan 放入缓存.
                 if (this.getEnMap().getDepositaryOfEntity() == Depositary.Application)
                 {
-                    Cache2019.PutRow(this.toString(), this.getPKVal().toString(), this.getRow());
+                    bp.da.Cache2019.PutRow(this.toString(), this.getPKVal().toString(), this.getRow());
                 }
 				return i;
 			}
@@ -1663,7 +1662,7 @@ public abstract class Entity extends EnObj implements Serializable
 				try {
 
 					this.CheckPhysicsTable();
-					if (DBAccess.IsExits(this.getEnMap().getPhysicsTable()) == true)
+					if (bp.da.DBAccess.IsExits(this.getEnMap().getPhysicsTable()) == true)
 						return this.RetrieveFromDBSources();
 
 				} catch (Exception e) {
@@ -1946,7 +1945,7 @@ public abstract class Entity extends EnObj implements Serializable
 
 
 			///判断是否有明细
-		for (EnDtl dtl : this.getEnMap().getDtls())
+		for (bp.en.EnDtl dtl : this.getEnMap().getDtls())
 		{
 			//String sql = "DELETE  FROM  " + dtl.getEns().getNewEntity().getEnMap().getPhysicsTable() + "   WHERE  " + dtl.getRefKey() + " ='" + this.getPKVal().toString() + "' ";
 			//DBAccess.RunSQL(sql);
@@ -1993,7 +1992,7 @@ public abstract class Entity extends EnObj implements Serializable
 
 
 			///判断是否有明细
-		for (EnDtl dtl : this.getEnMap().getDtls())
+		for (bp.en.EnDtl dtl : this.getEnMap().getDtls())
 		{
 			String sql = "DELETE FROM " + dtl.getEns().getNewEntity().getEnMap().getPhysicsTable() + "   WHERE  " + dtl.getRefKey() + " ='" + this.getPKVal().toString() + "' ";
 			DBAccess.RunSQL(sql);
@@ -2003,7 +2002,7 @@ public abstract class Entity extends EnObj implements Serializable
 
 
 			///判断是否有一对对的关系.
-		for (AttrOfOneVSM dtl : this.getEnMap().getAttrsOfOneVSM())
+		for (bp.en.AttrOfOneVSM dtl : this.getEnMap().getAttrsOfOneVSM())
 		{
 			String sql = "DELETE  FROM " + dtl.getEnsOfMM().getNewEntity().getEnMap().getPhysicsTable() + "   WHERE  " + dtl.getAttrOfOneInMM() + " ='" + this.getPKVal().toString() + "' ";
 			DBAccess.RunSQL(sql);
@@ -2169,7 +2168,7 @@ public abstract class Entity extends EnObj implements Serializable
 		}
 		/**删除缓存。
 		*/
-		CacheEntity.Delete(this.toString(), this.getPKVal().toString());
+		bp.da.CacheEntity.Delete(this.toString(), this.getPKVal().toString());
 		return;
 	}
 
@@ -2298,6 +2297,7 @@ public abstract class Entity extends EnObj implements Serializable
 		if (atParaStr.contains("@" + key + "=") == false)
 		{
 			atParaStr += "@" + key + "=" + obj;
+			AtPara at = new AtPara(atParaStr);
 			this.SetValByKey("AtPara", atParaStr);
 		}
 		else
@@ -2391,6 +2391,18 @@ public abstract class Entity extends EnObj implements Serializable
 	 * @throws Exception
 	*/
 	public int Insert() throws Exception {
+		try
+		{
+			return this.InsertExt();
+		}
+		catch(Exception ex)
+		{
+			this.CheckPhysicsTable();
+			return this.InsertExt();
+		}
+
+	}
+	protected  int InsertExt() throws Exception {
 		if (!this.beforeInsert())
 		{
 			return 0;
@@ -2409,19 +2421,10 @@ public abstract class Entity extends EnObj implements Serializable
 		catch (RuntimeException ex)
 		{
 			this.CheckPhysicsTable();
-			if(ex.getMessage().contains("Parameter not found")){
-				this.setSQLCache(null);
-				return this.Insert();
-			}
-
 			//执行字段扩充检查.
 			boolean isCheck = CheckPhysicsTableAutoExtFieldLength(ex);
 			if (isCheck)
-			{
-				return this.Insert();
-			}
-
-
+				return this.DirectInsert();
 			throw ex;
 		}
 
@@ -2541,7 +2544,7 @@ public abstract class Entity extends EnObj implements Serializable
 			{
 				this.SetValByKey(attr.getKey(), fromRow.GetValByKey(attr.getKey()));
 			}
-			catch (Exception e)
+			catch (java.lang.Exception e)
 			{
 			}
 		}
@@ -2556,7 +2559,7 @@ public abstract class Entity extends EnObj implements Serializable
 			{
 				obj = xmlen.GetValByKey(attr.getKey());
 			}
-			catch (Exception e)
+			catch (java.lang.Exception e)
 			{
 				continue;
 			}
@@ -2583,7 +2586,7 @@ public abstract class Entity extends EnObj implements Serializable
 			{
 				obj = ht.get(k);
 			}
-			catch (Exception e)
+			catch (java.lang.Exception e)
 			{
 				continue;
 			}
@@ -2603,7 +2606,7 @@ public abstract class Entity extends EnObj implements Serializable
 			{
 				this.SetValByKey(attr.getKey(), dr.getValue(attr.getKey()));
 			}
-			catch (Exception e)
+			catch (java.lang.Exception e)
 			{
 			}
 		}
@@ -2641,7 +2644,7 @@ public abstract class Entity extends EnObj implements Serializable
 		{
 			this.SetValByKey("No", "");
 		}
-		catch (Exception e)
+		catch (java.lang.Exception e)
 		{
 		}
 	}
@@ -2953,8 +2956,8 @@ public abstract class Entity extends EnObj implements Serializable
 
 			if (DBAccess.getAppCenterDBType() == DBType.Oracle
 					|| SystemConfig.getAppCenterDBType() == DBType.DM
-					|| SystemConfig.getAppCenterDBType() == DBType.KingBaseR3
-					|| SystemConfig.getAppCenterDBType() == DBType.KingBaseR6
+					|| SystemConfig.getAppCenterDBType() == bp.da.DBType.KingBaseR3
+					|| SystemConfig.getAppCenterDBType() == bp.da.DBType.KingBaseR6
 					|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 			{
 				sql = "ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + saveToField + " Image NULL ";
@@ -2995,8 +2998,8 @@ public abstract class Entity extends EnObj implements Serializable
 
 			if (DBAccess.getAppCenterDBType() == DBType.Oracle
 					|| SystemConfig.getAppCenterDBType() == DBType.DM
-					|| SystemConfig.getAppCenterDBType() == DBType.KingBaseR3
-					|| SystemConfig.getAppCenterDBType() == DBType.KingBaseR6
+					|| SystemConfig.getAppCenterDBType() == bp.da.DBType.KingBaseR3
+					|| SystemConfig.getAppCenterDBType() == bp.da.DBType.KingBaseR6
 					|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 			{
 				sql = "ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + saveToField + " Blob NULL ";
@@ -3337,7 +3340,7 @@ public abstract class Entity extends EnObj implements Serializable
 							{
 								DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ALTER column " + attr.getKey() + " VARCHAR(" + attr.getMaxLength() + ")");
 							}
-							catch (Exception e)
+							catch (java.lang.Exception e)
 							{
 								/*如果类型不匹配，就删除它在重新建, 先删除约束，在删除列，在重建。*/
 								for (DataRow dr : dtYueShu.Rows)
@@ -3363,7 +3366,7 @@ public abstract class Entity extends EnObj implements Serializable
 					else
 					{
 						String err = "err@字段类型不匹配,表[" + this.getEnMap().getPhysicsTable() + "]字段[" + attr.getKey() + "]名称[" + attr.getDesc() + "]映射类型为[" + attr.getMyDataTypeStr() + "],数据类型为[" + FType + "]";
-						Log.DebugWriteWarning(err);
+						bp.da.Log.DebugWriteWarning(err);
 
 						// throw new Exception();
 
@@ -3384,7 +3387,7 @@ public abstract class Entity extends EnObj implements Serializable
 					if (FType.contains("int") == false)
 					{
 						String err = "err@字段类型不匹配,表[" + this.getEnMap().getPhysicsTable() + "]字段[" + attr.getKey() + "]名称[" + attr.getDesc() + "]映射类型为[" + attr.getMyDataTypeStr() + "],数据类型为[" + FType + "]";
-						Log.DebugWriteWarning(err);
+						bp.da.Log.DebugWriteWarning(err);
 						/***如果类型不匹配，就删除它在重新建, 先删除约束，在删除列，在重建。*/
 						//foreach (DataRow dr in dtYueShu.Rows)
 						//{
@@ -3402,7 +3405,7 @@ public abstract class Entity extends EnObj implements Serializable
 					if (FType.contains("float") == false)
 					{
 						String err = "err@字段类型不匹配,表[" + this.getEnMap().getPhysicsTable() + "]字段[" + attr.getKey() + "]名称[" + attr.getDesc() + "]映射类型为[" + attr.getMyDataTypeStr() + "],数据类型为[" + FType + "]";
-						Log.DebugWriteWarning(err);
+						bp.da.Log.DebugWriteWarning(err);
 
 						/***如果类型不匹配，就删除它在重新建, 先删除约束，在删除列，在重建。*/
 						//foreach (DataRow dr in dtYueShu.Rows)
@@ -3445,7 +3448,7 @@ public abstract class Entity extends EnObj implements Serializable
 				SysEnums ses = new SysEnums(attr.getUIBindKey(), attr.UITag);
 				continue;
 			}
-			catch (Exception e2)
+			catch (java.lang.Exception e2)
 			{
 			}
 
@@ -3712,7 +3715,7 @@ public abstract class Entity extends EnObj implements Serializable
 							{
 								DBAccess.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ALTER column " + attr.getKey() + " type character varying(" + attr.getMaxLength() + ")");
 							}
-							catch (Exception e)
+							catch (java.lang.Exception e)
 							{
 								/*如果类型不匹配，就删除它在重新建, 先删除约束，在删除列，在重建。*/
 								//foreach (DataRow dr in dtYueShu.Rows)
@@ -3732,7 +3735,7 @@ public abstract class Entity extends EnObj implements Serializable
 					else
 					{
 						String err = "err@字段类型不匹配,表[" + this.getEnMap().getPhysicsTable() + "]字段[" + attr.getKey() + "]名称[" + attr.getDesc() + "]映射类型为[" + attr.getMyDataTypeStr() + "],数据类型为[" + FType + "]";
-						Log.DebugWriteWarning(err);
+						bp.da.Log.DebugWriteWarning(err);
 
 						// throw new Exception();
 
@@ -3781,7 +3784,7 @@ public abstract class Entity extends EnObj implements Serializable
 				SysEnums ses = new SysEnums(attr.getUIBindKey(), attr.UITag);
 				continue;
 			}
-			catch (Exception e2)
+			catch (java.lang.Exception e2)
 			{
 			}
 
@@ -3979,6 +3982,8 @@ public abstract class Entity extends EnObj implements Serializable
 		//返回是否检测到。
 		return isCheckIt;
 	}
+	//记录当前检查的表，如果是同一个实体就结束
+	private static String checkEntityName = "";
 	/**
 	 检查物理表
 	 * @throws Exception
@@ -4002,7 +4007,11 @@ public abstract class Entity extends EnObj implements Serializable
 		{
 			return;
 		}
-
+		// 如果不是主应用程序的数据库就不让执行检查. 考虑第三方的系统的安全问题.
+		if (enMap.getEnDBUrl().getDBUrlType() != DBUrlType.AppCenterDSN)
+		{
+			return;
+		}
 		//检查是否有对应的主键.
 		String pk = this.getPK();
 		if (pk.contains(",") == false && enMap.getAttrs().contains(pk) == false)
@@ -4044,41 +4053,50 @@ public abstract class Entity extends EnObj implements Serializable
 			}
 		}
 
-		//需要清空一下缓存
-		//Cache.DelSQL(this.toString());
-		// 如果不是主应用程序的数据库就不让执行检查. 考虑第三方的系统的安全问题.
-		if (enMap.getEnDBUrl().getDBUrlType() != DBUrlType.AppCenterDSN)
+		//说明同时调用了检查表的字段,如果一个检查
+		if (checkEntityName.equals(this.getClassID()) == true)
 		{
+			while (checkEntityName.equals("")==false)
+			{
+				Thread.sleep(10);
+			}
 			return;
 		}
-		switch (SystemConfig.getAppCenterDBType())
-		{
-			case MSSQL:
-				this.CheckPhysicsTable_SQL();
-				break;
-			case Oracle:
-			case DM:
-				this.CheckPhysicsTable_Ora();
-				break;
-			case MySQL:
-			case GBASE8CByMySQL:
-			case GBASE8A:
-				this.CheckPhysicsTable_MySQL();
-				break;
-			case Informix:
-				this.CheckPhysicsTable_Informix();
-				break;
-			case PostgreSQL:
-			case HGDB:
-			case GBASE8CByOracle:
-				this.CheckPhysicsTable_PostgreSQL();
-				break;
-			case KingBaseR3:
-			case KingBaseR6:
-				this.CheckPhysicsTable_King();
-				break;
-			default:
-				throw new RuntimeException("@没有涉及到的数据库类型");
+		checkEntityName = this.getClassID();
+		try{
+			switch (SystemConfig.getAppCenterDBType())
+			{
+				case MSSQL:
+					this.CheckPhysicsTable_SQL();
+					break;
+				case Oracle:
+				case DM:
+					this.CheckPhysicsTable_Ora();
+					break;
+				case MySQL:
+				case GBASE8CByMySQL:
+				case GBASE8A:
+					this.CheckPhysicsTable_MySQL();
+					break;
+				case Informix:
+					this.CheckPhysicsTable_Informix();
+					break;
+				case PostgreSQL:
+				case HGDB:
+				case GBASE8CByOracle:
+					this.CheckPhysicsTable_PostgreSQL();
+					break;
+				case KingBaseR3:
+				case KingBaseR6:
+					this.CheckPhysicsTable_King();
+					break;
+				default:
+					throw new RuntimeException("@没有涉及到的数据库类型");
+			}
+			checkEntityName = "";
+		}catch(Exception ex){
+			checkEntityName = "";
+			throw new RuntimeException("err@系统错误,ccbpm有智能修复功能,请关闭后重试,也许可以自动解决,没有解决请反馈给管理员:" + ex.getMessage());
 		}
 
 	}
@@ -4186,7 +4204,7 @@ public abstract class Entity extends EnObj implements Serializable
 				}
 				catch (RuntimeException ex)
 				{
-					Log.DebugWriteWarning(ex.getMessage());
+					bp.da.Log.DebugWriteWarning(ex.getMessage());
 				}
 			}
 		}
@@ -4213,7 +4231,7 @@ public abstract class Entity extends EnObj implements Serializable
 				SysEnums ses = new SysEnums(attr.getUIBindKey(), attr.UITag);
 				continue;
 			}
-			catch (Exception e)
+			catch (java.lang.Exception e)
 			{
 			}
 			String[] strs = attr.UITag.split("[@]", -1);
@@ -4247,7 +4265,8 @@ public abstract class Entity extends EnObj implements Serializable
 		DataTable dt = DBAccess.RunSQLReturnTable(sql);
 
 		//如果不存在.
-		for (Attr attr : this.getEnMap().getAttrs())
+		Attrs attrs = this.getEnMap().getAttrs();
+		for (Attr attr : attrs)
 		{
 			if (DataType.IsNullOrEmpty(attr.getField()) == true)
 				continue;
@@ -4436,7 +4455,7 @@ public abstract class Entity extends EnObj implements Serializable
 				}
 				catch (RuntimeException ex)
 				{
-					Log.DebugWriteWarning(ex.getMessage());
+					bp.da.Log.DebugWriteWarning(ex.getMessage());
 				}
 			}
 		}
@@ -4445,8 +4464,8 @@ public abstract class Entity extends EnObj implements Serializable
 
 
 			///检查枚举类型字段是否是INT 类型
-		Attrs attrs = this.getEnMap().getHisEnumAttrs();
-		for (Attr attr : attrs)
+		Attrs enumAttrs = this.getEnMap().getHisEnumAttrs();
+		for (Attr attr : enumAttrs)
 		{
 			if (attr.getMyDataType() != DataType.AppInt)
 			{
@@ -4496,7 +4515,7 @@ public abstract class Entity extends EnObj implements Serializable
 				SysEnums ses = new SysEnums(attr.getUIBindKey(), attr.UITag);
 				continue;
 			}
-			catch (Exception e)
+			catch (java.lang.Exception e)
 			{
 			}
 			String[] strs = attr.UITag.split("[@]", -1);
@@ -4705,7 +4724,7 @@ public abstract class Entity extends EnObj implements Serializable
 				SysEnums ses = new SysEnums(attr.getUIBindKey(), attr.UITag);
 				continue;
 			}
-			catch (Exception e)
+			catch (java.lang.Exception e)
 			{
 			}
 			String[] strs = attr.UITag.split("[@]", -1);
@@ -4899,7 +4918,7 @@ public abstract class Entity extends EnObj implements Serializable
 				SysEnums ses = new SysEnums(attr.getUIBindKey(), attr.UITag);
 				continue;
 			}
-			catch (Exception e)
+			catch (java.lang.Exception e)
 			{
 			}
 			String[] strs = attr.UITag.split("[@]", -1);

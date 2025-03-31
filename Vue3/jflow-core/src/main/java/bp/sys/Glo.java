@@ -77,7 +77,7 @@ public class Glo {
             }
         }
 
-        if (exp.contains("@") && SystemConfig.isBSsystem() == true)
+        if (exp.contains("@") && bp.difference.SystemConfig.isBSsystem() == true)
         {
             /*如果是bs*/
             for (String key : ContextHolderUtils.getRequest().getParameterMap().keySet())
@@ -195,7 +195,7 @@ public class Glo {
     public static BuessUnitBase GetBuessUnitEntityByEnName(String enName) {
         if (Htable_BuessUnit == null || Htable_BuessUnit.isEmpty()) {
             Htable_BuessUnit = new Hashtable();
-            ArrayList<BuessUnitBase> al = ClassFactory.GetObjects("bp.sys.BuessUnitBase");
+            ArrayList<BuessUnitBase> al = bp.en.ClassFactory.GetObjects("bp.sys.BuessUnitBase");
             for (BuessUnitBase en : al) {
                 Htable_BuessUnit.put(en.toString(), en);
             }
@@ -203,7 +203,7 @@ public class Glo {
 
         BuessUnitBase myen = Htable_BuessUnit.get(enName) instanceof BuessUnitBase ? (BuessUnitBase) Htable_BuessUnit.get(enName) : null;
         if (myen == null) {
-            Log.DefaultLogWriteLineError("@根据类名称获取业务单元实例出现错误:" + enName + ",没有找到该类的实体.");
+            bp.da.Log.DefaultLogWriteLineError("@根据类名称获取业务单元实例出现错误:" + enName + ",没有找到该类的实体.");
             return null;
         }
         return myen;
@@ -237,7 +237,7 @@ public class Glo {
 
         if (Htable_BuessUnit == null || Htable_BuessUnit.isEmpty()) {
             Htable_BuessUnit = new Hashtable();
-            ArrayList<BuessUnitBase> al = ClassFactory.GetObjects("bp.sys.BuessUnitBase");
+            ArrayList<BuessUnitBase> al = bp.en.ClassFactory.GetObjects("bp.sys.BuessUnitBase");
             Htable_BuessUnit.clear();
             for (BuessUnitBase en : al) {
                 Htable_BuessUnit.put(en.toString(), en);
@@ -270,7 +270,7 @@ public class Glo {
         if (Htable_FormFEE == null) {
             Htable_FormFEE = new Hashtable();
 
-            ArrayList<FormEventBase> al = ClassFactory.GetObjects("bp.sys.FormEventBase");
+            ArrayList<FormEventBase> al = bp.en.ClassFactory.GetObjects("bp.sys.FormEventBase");
             Htable_FormFEE.clear();
 
             for (FormEventBase en : al) {
@@ -313,7 +313,7 @@ public class Glo {
     public static FormEventBaseDtl GetFormDtlEventBaseByEnName(String dtlEnName) {
         if (Htable_FormFEEDtl == null || Htable_FormFEEDtl.isEmpty()) {
             Htable_FormFEEDtl = new Hashtable();
-            ArrayList<FormEventBaseDtl> al = ClassFactory.GetObjects("bp.sys.FormEventBaseDtl");
+            ArrayList<FormEventBaseDtl> al = bp.en.ClassFactory.GetObjects("bp.sys.FormEventBaseDtl");
             Htable_FormFEEDtl.clear();
             for (FormEventBaseDtl en : al) {
                 Htable_FormFEEDtl.put(en.getFormDtlMark(), en);
@@ -345,7 +345,7 @@ public class Glo {
         en.setNo("DeptsVersion");
         if (en.RetrieveFromDBSources() == 0) {
             en.setName("部门版本号");
-            en.setVal(DataType.getCurrentDataTime());
+            en.setVal(bp.da.DataType.getCurrentDataTime());
             en.setGroupKey("Glo");
             en.Insert();
         }
@@ -376,7 +376,7 @@ public class Glo {
         en.setNo("UsersVersion");
         if (en.RetrieveFromDBSources() == 0) {
             en.setName("人员版本号");
-            en.setVal(DataType.getCurrentDataTime());
+            en.setVal(bp.da.DataType.getCurrentDataTime());
             en.setGroupKey("Glo");
             en.Insert();
         }
@@ -394,7 +394,7 @@ public class Glo {
      * param msg 消息
      */
     public static void WriteLineInfo(String msg) {
-        Log.DefaultLogWriteLineInfo(msg);
+        bp.da.Log.DefaultLogWriteLineInfo(msg);
     }
 
     /**
@@ -403,7 +403,7 @@ public class Glo {
      * param msg 消息
      */
     public static void WriteLineWarning(String msg) {
-        Log.DefaultLogWriteLineWarning(msg);
+        bp.da.Log.DefaultLogWriteLineWarning(msg);
     }
 
     /**
@@ -412,7 +412,7 @@ public class Glo {
      * param msg 消息
      */
     public static void WriteLineError(String msg) {
-        Log.DefaultLogWriteLineError(msg);
+        bp.da.Log.DefaultLogWriteLineError(msg);
     }
 
     /// 写入系统日志

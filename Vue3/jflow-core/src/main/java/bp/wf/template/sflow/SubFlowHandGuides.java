@@ -42,9 +42,9 @@ public class SubFlowHandGuides extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<SubFlowHandGuide> ToJavaList()
+	public final java.util.List<SubFlowHandGuide> ToJavaList()
 	{
-		return (List<SubFlowHandGuide>)(Object)this;
+		return (java.util.List<SubFlowHandGuide>)(Object)this;
 	}
 	/** 
 	 转化成list

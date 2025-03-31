@@ -1252,7 +1252,7 @@ public class NodeExt extends Entity
 	protected boolean beforeUpdate() throws Exception
 	{
 		//检查设计流程权限,集团模式下，不是自己创建的流程，不能设计流程.
-		TemplateGlo.CheckPower(this.getFlowNo());
+		bp.wf.template.TemplateGlo.CheckPower(this.getFlowNo());
 
 		//更新流程版本
 		Flow.UpdateVer(this.getFlowNo());
@@ -1267,7 +1267,7 @@ public class NodeExt extends Entity
 			{
 				throw new RuntimeException("当前节点是开始节点不能设置游离状态");
 			}
-			if (this.getHuiQianRole() != HuiQianRole.None)
+			if (this.getHuiQianRole() != bp.wf.HuiQianRole.None)
 			{
 				throw new RuntimeException("当前节点是开始节点不能启用会签按钮操作");
 			}
@@ -1302,14 +1302,14 @@ public class NodeExt extends Entity
 		}
 
 		//如果启动了会签,并且是抢办模式,强制设置为队列模式.或者组长模式.
-		if (this.getHuiQianRole() != HuiQianRole.None)
+		if (this.getHuiQianRole() != bp.wf.HuiQianRole.None)
 		{
-			if (this.getHuiQianRole() == HuiQianRole.Teamup)
+			if (this.getHuiQianRole() == bp.wf.HuiQianRole.Teamup)
 			{
 				DBAccess.RunSQL("UPDATE WF_Node SET TodolistModel=" + TodolistModel.Teamup.getValue() + "  WHERE NodeID=" + this.getNodeID());
 			}
 
-			if (this.getHuiQianRole() == HuiQianRole.TeamupGroupLeader)
+			if (this.getHuiQianRole() == bp.wf.HuiQianRole.TeamupGroupLeader)
 			{
 				DBAccess.RunSQL("UPDATE WF_Node SET TodolistModel=" + TodolistModel.TeamupGroupLeader.getValue() + ", TeamLeaderConfirmRole=" + TeamLeaderConfirmRole.HuiQianLeader.getValue() + " WHERE NodeID=" + this.getNodeID());
 				if (this.getHuiQianLeaderRole() == HuiQianLeaderRole.OnlyOne && this.getAddLeaderEnable() == true)

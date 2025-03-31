@@ -39,6 +39,10 @@ public enum DeliveryWay
 	*/
 	BySelected_2(60),
 	/**
+	 固定范围的选择
+	 */
+	BySelected_3(61),
+	/**
 	 按表单选择人员
 	*/
 	ByPreviousNodeFormEmpsField(5),
@@ -142,6 +146,7 @@ public enum DeliveryWay
 	 按照用户组计算(本部门范围内)
 	*/
 	ByTeamDeptOnly(26),
+	ByTeamStationOnly(30),
 	/**
 	 按照绑定角色的用户组人员
 	*/
@@ -227,7 +232,7 @@ public enum DeliveryWay
 	 */
 	PreplaceWokerFix(711);
 
-	public static final int SIZE = Integer.SIZE;
+	public static final int SIZE = java.lang.Integer.SIZE;
 
 	private int intValue;
 	private static java.util.HashMap<Integer, DeliveryWay> mappings;

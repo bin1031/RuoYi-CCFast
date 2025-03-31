@@ -36,9 +36,9 @@ public class GroupMenus extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<GroupMenu> ToJavaList()
+	public final java.util.List<GroupMenu> ToJavaList()
 	{
-		return (List<GroupMenu>)(Object)this;
+		return (java.util.List<GroupMenu>)(Object)this;
 	}
 	/** 
 	 转化成list

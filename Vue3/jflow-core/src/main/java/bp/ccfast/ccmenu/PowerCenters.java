@@ -55,9 +55,9 @@ public class PowerCenters extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<PowerCenter> ToJavaList()
+	public final java.util.List<PowerCenter> ToJavaList()
 	{
-		return (List<PowerCenter>)(Object)this;
+		return (java.util.List<PowerCenter>)(Object)this;
 	}
 	/** 
 	 转化成list

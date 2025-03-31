@@ -153,7 +153,7 @@ public class RptTemplate extends Entity
 		{
 			this.Retrieve();
 		}
-		catch (Exception e)
+		catch (java.lang.Exception e)
 		{
 			this.Insert();
 		}

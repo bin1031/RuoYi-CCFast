@@ -50,9 +50,9 @@ public class SFTables extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<SFTable> ToJavaList()
+	public final java.util.List<SFTable> ToJavaList()
 	{
-		return (List<SFTable>)(Object)this;
+		return (java.util.List<SFTable>)(Object)this;
 	}
 	/** 
 	 转化成list

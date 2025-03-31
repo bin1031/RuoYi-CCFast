@@ -39,9 +39,9 @@ public class MapFrmWords extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<MapFrmWord> ToJavaList()
+	public final java.util.List<MapFrmWord> ToJavaList()
 	{
-		return (List<MapFrmWord>)(Object)this;
+		return (java.util.List<MapFrmWord>)(Object)this;
 	}
 	/** 
 	 转化成list

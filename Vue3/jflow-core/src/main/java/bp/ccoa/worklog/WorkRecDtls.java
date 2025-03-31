@@ -29,9 +29,9 @@ public class WorkRecDtls extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<WorkRecDtl> ToJavaList()
+	public final java.util.List<WorkRecDtl> ToJavaList()
 	{
-		return (List<WorkRecDtl>)(Object)this;
+		return (java.util.List<WorkRecDtl>)(Object)this;
 	}
 	/** 
 	 转化成list

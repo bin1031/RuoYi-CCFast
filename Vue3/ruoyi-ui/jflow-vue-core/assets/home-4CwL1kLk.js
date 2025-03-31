@@ -1,0 +1,1 @@
+const e={button:{home:"首页",system:"低代码",organization:"组织",dbsrc:"数据源",glmsg:"消息",start:"发起",todo:"待办",recent:"近期",running:"在途",complete:"已完成",cc:"抄送",draft:"草稿",focus:"收藏",bill:"单据"},oper:{},tip:{},errorLog:{}},o=Object.freeze(Object.defineProperty({__proto__:null,default:e},Symbol.toStringTag,{value:"Module"}));export{o as _};

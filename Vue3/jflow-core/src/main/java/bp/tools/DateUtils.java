@@ -854,7 +854,7 @@ public class DateUtils
 	 */
 	public static int getDayOfMonth(final Date date)
 	{
-		Calendar calendarDate = Calendar.getInstance();
+		java.util.Calendar calendarDate = java.util.Calendar.getInstance();
 		calendarDate.setTime(date);
 		return calendarDate.getActualMaximum(calendarDate.DAY_OF_MONTH);
 	}

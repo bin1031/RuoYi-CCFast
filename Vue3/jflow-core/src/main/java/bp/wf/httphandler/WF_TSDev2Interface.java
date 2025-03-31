@@ -37,7 +37,7 @@ public class WF_TSDev2Interface extends bp.difference.handler.DirectoryPageBase
 	{
 	}
 	public final String Flow_Start() throws Exception {
-		WF_MyFlow hand = new WF_MyFlow();
+		bp.wf.httphandler.WF_MyFlow hand = new WF_MyFlow();
 		return hand.MyFlow_Init();
 	}
 	/// <summary>
@@ -45,7 +45,7 @@ public class WF_TSDev2Interface extends bp.difference.handler.DirectoryPageBase
 	/// </summary>
 	/// <returns></returns>
 	public final String Flow_SetFlowParas() throws Exception {
-		Dev2Interface.Flow_SetFlowParas( this.getWorkID(), this.getParas());
+		bp.wf.Dev2Interface.Flow_SetFlowParas( this.getWorkID(), this.getParas());
 		return "设置成功.";
 	}
 	/** 

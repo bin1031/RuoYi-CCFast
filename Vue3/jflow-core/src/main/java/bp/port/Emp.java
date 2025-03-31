@@ -213,7 +213,7 @@ public class Emp extends EntityNoName {
 //ORIGINAL LINE: byte[] data = Convert.FromBase64String(pass);
 		byte[] data = Convert.FromBase64String(pass); //定义字节数组，用来存储要解密的字符串
 		ByteArrayOutputStream MStream = new ByteArrayOutputStream(); //实例化内存流对象
-		//使用内存流实例化解密流对象       
+		//使用内存流实例化解密流对象
 		CryptoStream CStream = new CryptoStream(MStream, descsp.CreateDecryptor(Keys, Keys), CryptoStreamMode.Write);
 		CStream.Write(data, 0, data.length); //向解密流中写入数据
 		CStream.FlushFinalBlock(); //释放解密流
@@ -280,7 +280,7 @@ public class Emp extends EntityNoName {
         map.AddTBString(EmpAttr.UserID, null, "用户ID", true, false, 0, 50, 30);
         map.AddTBString(EmpAttr.Name, null, "名称", true, false, 0, 200, 30);
         map.AddTBString(EmpAttr.PinYin, null, "拼音", false, false, 0, 200, 30);
-        map.AddDDLEntities(EmpAttr.FK_Dept, null, "部门", new Depts(), false);
+        map.AddDDLEntities(EmpAttr.FK_Dept, null, "部门", new bp.port.Depts(), false);
         map.AddTBString(EmpAttr.Tel, null, "手机号", false, false, 0, 36, 36);
         map.AddTBString(EmpAttr.Email, null, "邮箱", false, false, 0, 36, 36);
         map.AddTBString(EmpAttr.Leader, null, "直属部门领导", false, false, 0, 20, 130);
@@ -318,7 +318,7 @@ public class Emp extends EntityNoName {
         map.AddRefMethod(rm);
 
         //节点绑定部门. 节点绑定部门.
-        map.getAttrsOfOneVSM().AddBranches(new DeptEmps(), new Depts(), DeptEmpAttr.FK_Emp, DeptEmpAttr.FK_Dept, "部门维护", EmpAttr.Name, EmpAttr.No, "@WebUser.DeptNo");
+        map.getAttrsOfOneVSM().AddBranches(new DeptEmps(), new bp.port.Depts(), bp.port.DeptEmpAttr.FK_Emp, bp.port.DeptEmpAttr.FK_Dept, "部门维护", EmpAttr.Name, EmpAttr.No, "@WebUser.DeptNo");
 
 
         rm = new RefMethod();
@@ -347,7 +347,7 @@ public class Emp extends EntityNoName {
         map.AddRefMethod(rm);
 
         //平铺模式.
-        map.getAttrsOfOneVSM().AddGroupPanelModel(new TeamEmps(), new Teams(), TeamEmpAttr.FK_Emp, TeamEmpAttr.FK_Team, "标签", TeamAttr.FK_TeamType);
+        map.getAttrsOfOneVSM().AddGroupPanelModel(new bp.port.TeamEmps(), new bp.port.Teams(), bp.port.TeamEmpAttr.EmpNo, bp.port.TeamEmpAttr.TeamNo, "标签", TeamAttr.TeamTypeNo);
 
 
         ///#endregion 方法.
@@ -402,7 +402,7 @@ public class Emp extends EntityNoName {
             pass = SystemConfig.getUserDefaultPass();
 
         if (SystemConfig.getIsEnablePasswordEncryption() == true)
-            pass = MD5Utill.MD5Encode(pass, "UTF8");
+            pass = bp.tools.MD5Utill.MD5Encode(pass, "UTF8");
         this.setPass(pass); //设置密码.
 
         super.afterInsert();
@@ -499,7 +499,7 @@ public class Emp extends EntityNoName {
             }
         }
 
-        Glo.WriteUserLog("删除人员:" + this.ToJson(), "组织数据操作");
+        bp.sys.base.Glo.WriteUserLog("删除人员:" + this.ToJson(), "组织数据操作");
         return super.beforeDelete();
     }
 
@@ -565,7 +565,7 @@ public class Emp extends EntityNoName {
             //给拼音重新定义值,让其加上部门的信息.
             py = py + pinyinJX + "/" + DataType.ParseStringToPinyinJianXie(dept.getName()).toLowerCase() + ",";
 
-            Station sta = new Station();
+            bp.port.Station sta = new bp.port.Station();
             sta.setNo(item.getStationNo());
             if (sta.RetrieveFromDBSources() == 0) {
                 item.Delete();
@@ -603,7 +603,7 @@ public class Emp extends EntityNoName {
         }
 
         if (SystemConfig.getIsEnablePasswordEncryption() == true) {
-            pass1 = MD5Utill.MD5Encode(pass1, "UTF8");
+            pass1 = bp.tools.MD5Utill.MD5Encode(pass1, "UTF8");
         }
 
         if (WebUser.getIsAdmin() == false) {

@@ -10,7 +10,7 @@ import java.util.*;
 /** 
  操作员 属性
 */
-public class EmpAttr extends EntityNoNameAttr
+public class EmpAttr extends bp.en.EntityNoNameAttr
 {
 
 		///#region 基本属性

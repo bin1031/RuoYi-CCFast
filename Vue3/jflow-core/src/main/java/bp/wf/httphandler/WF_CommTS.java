@@ -1,5 +1,8 @@
 package bp.wf.httphandler;
 
+import bp.ccbill.template.DBRole;
+import bp.ccbill.template.DBRoleAttr;
+import bp.ccbill.template.DBRoles;
 import bp.da.*;
 import bp.difference.handler.CommonFileUtils;
 import bp.tools.AesEncodeUtil;
@@ -20,7 +23,7 @@ import java.util.Arrays;
 import java.util.Base64;
 import java.util.stream.Collectors;
 
-import com.alibaba.fastjson2.JSONObject;
+import com.alibaba.fastjson.JSONObject;
 
 /**
  页面功能实体
@@ -37,33 +40,7 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 	{
 		return this.GetRequestVal("OrderBy");
 	}
-	/*public final String getMyPK()
-	{
-		return this.GetRequestVal("MyPK");
-	}
-	public final String getNo()
-	{
-		return this.GetRequestVal("No");
-	}
-	public final int getOID()
-	{
-		String str = this.GetRequestVal("OID");
-		if (DataType.IsNullOrEmpty(str))
-		{
-			str = this.GetRequestVal("WorkID");
-		}
 
-		if (DataType.IsNullOrEmpty(str))
-		{
-			str = this.GetRequestVal("PKVal");
-		}
-
-		if (DataType.IsNullOrEmpty(str) == true)
-		{
-			str = "0";
-		}
-		return Integer.parseInt(str);
-	}*/
 	public final String getClassID()
 	{
 		return this.GetRequestVal("ClassID");
@@ -359,22 +336,6 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 		throw new RuntimeException("err@没有判断的entity类型.");
 	}
 
-//	public final String Batch_Update() throws Exception {
-//		String[] pks = this.GetRequestVal("PKs").split("[,]", -1);
-//		String field = this.GetRequestVal("Field");
-//		String val = this.GetRequestVal("Val");
-//		String sql = "";
-//		for (String pk : pks)
-//		{
-//			if (DataType.IsNullOrEmpty(pk) == true)
-//			{
-//				continue;
-//			}
-//			sql += "UPDATE " + this.getClassID() + " SET " + field + "='" + val + "' WHERE No='" + pk + "' ";
-//		}
-//		DBAccess.RunSQLs(sql);
-//		return "执行成功.";
-//	}
 	/**
 	 执行insert方法.
 
@@ -1062,21 +1023,21 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 		if (this.getPK().equals("No"))
 		{
 			TSEntitiesNoName ens = new TSEntitiesNoName(this.getClassID());
-			WF_Comm hand = new WF_Comm();
+			bp.wf.httphandler.WF_Comm hand = new WF_Comm();
 			return hand.Entities_Init_Ext(ens, ens.getNewEntity(), this.getParas());
 		}
 
 		if (this.getPK().equals("MyPK"))
 		{
 			TSEntitiesMyPK ens = new TSEntitiesMyPK(this.getClassID());
-			WF_Comm hand = new WF_Comm();
+			bp.wf.httphandler.WF_Comm hand = new WF_Comm();
 			return hand.Entities_Init_Ext(ens, ens.getNewEntity(), this.getParas());
 		}
 
 		if (this.getPK().equals("NodeID"))
 		{
 			TSEntitiesNodeID ens = new TSEntitiesNodeID(this.getClassID());
-			WF_Comm hand = new WF_Comm();
+			bp.wf.httphandler.WF_Comm hand = new WF_Comm();
 			return hand.Entities_Init_Ext(ens, ens.getNewEntity(), this.getParas());
 		}
 
@@ -1084,14 +1045,14 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 		if (this.getPK().equals("WorkID"))
 		{
 			TSEntitiesWorkID ens = new TSEntitiesWorkID(this.getClassID());
-			WF_Comm hand = new WF_Comm();
+			bp.wf.httphandler.WF_Comm hand = new WF_Comm();
 			return hand.Entities_Init_Ext(ens, ens.getNewEntity(), this.getParas());
 		}
 
 		if (this.getPK().equals("OID"))
 		{
 			TSEntitiesOID ens = new TSEntitiesOID(this.getClassID());
-			WF_Comm hand = new WF_Comm();
+			bp.wf.httphandler.WF_Comm hand = new WF_Comm();
 			return hand.Entities_Init_Ext(ens, ens.getNewEntity(), this.getParas());
 		}
 
@@ -1175,7 +1136,7 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
         } else {
 			return "err@未找到实体 [" + this.getClassID() + "]";
 		}
-        WF_Comm hand = new WF_Comm();
+        bp.wf.httphandler.WF_Comm hand = new WF_Comm();
 		return hand.Entities_Delete_Ext(ens);
 	}
 	public final String Entities_RetrieveIn() throws Exception {
@@ -1609,9 +1570,9 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 		///#region 上传RTF模板时，清空缓存
 		if (saveTo.indexOf("/DataUser/CyclostyleFile/") != -1)
 		{
-			Cache.getBill_Cache().clear();
+			bp.da.Cache.getBill_Cache().clear();
 			if (SystemConfig.getRedisIsEnable()) {
-				Cache.getBill_Cache_Redis().clear();
+				bp.da.Cache.getBill_Cache_Redis().clear();
 			}
 		}
         ///#endregion 上传RTF模板时，清空缓存
@@ -1662,5 +1623,80 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 			return String.valueOf(en.DirectUpdate());
 		}
 		return "上传成功";
+	}
+
+	public final String Entity_DBRoleAttrs() throws Exception {
+		if(DataType.IsNullOrEmpty(this.getEnName())==true)
+			return "";
+		DBRoles dbRoles = new DBRoles();
+		dbRoles.Retrieve(DBRoleAttr.FrmID,this.getEnName(),DBRoleAttr.DBRole,"ShowAttrs",DBRoleAttr.IsEnable,1);
+		return CheckDB(dbRoles);
+	}
+
+	private String CheckDB(DBRoles dbRoles) throws Exception {
+		if (dbRoles.size() == 0)
+			return "";
+		Entity en  = dbRoles.GetEntityByKey(DBRoleAttr.MarkID,"None") ;
+		if(en!=null)
+			return "";
+		//获取是否存在管理员，二级管理员
+		 en  = dbRoles.GetEntityByKey(DBRoleAttr.MarkID,"Adminer") ;
+		if(en !=null && WebUser.getNo().equals("admin"))
+			return "";
+		en =  dbRoles.GetEntityByKey(DBRoleAttr.MarkID,"Admin2") ;
+		if(en!=null && WebUser.getIsAdmin())
+			return "";
+		String keyOfEns = ",";
+		for (DBRole dbRole : dbRoles.ToJavaList())
+		{
+			String strs = ","+dbRole.getDocs()+",";
+			String sql = "";
+			//如果是部门.
+			if (dbRole.getMarkID().equals("ByDepts") == true)
+			{
+				sql = "SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Emp='" + WebUser.getNo() + "'";
+				sql += " UNION ";
+				sql += "SELECT FK_Dept FROM Port_DeptEmpStation WHERE FK_Emp='" + WebUser.getNo() + "'";
+
+				DataTable mydt = DBAccess.RunSQLReturnTable(sql);
+				for (DataRow mydr : mydt.Rows)
+				{
+					String myNo = mydr.getValue(0).toString();
+					if (strs.contains("," + myNo + ",") == true)
+					{
+						keyOfEns+=dbRole.GetValStringByKey("Objs")+",";
+						break;
+					}
+				}
+			}
+
+			//如果标记是岗位.
+			if (dbRole.getMarkID().equals("ByStations") == true)
+			{
+				sql = "SELECT FK_Station FROM Port_DeptEmpStation WHERE FK_Emp='" + WebUser.getNo() + "'";
+				DataTable mydt = DBAccess.RunSQLReturnTable(sql);
+				for (DataRow mydr : mydt.Rows)
+				{
+					String myNo = mydr.getValue(0).toString();
+					if (strs.contains("," + myNo + ",") == true)
+					{
+						keyOfEns+=dbRole.GetValStringByKey("Objs")+",";
+						break;
+					}
+				}
+			}
+
+			//指定的人是否可以查看全部数据?.
+			if (dbRole.getMarkID().equals("ByEmps") == true)
+			{
+				if (strs.contains("," + WebUser.getNo() + ",") == true)
+				{
+					keyOfEns+=dbRole.GetValStringByKey("Objs")+",";
+					break;
+				}
+			}
+
+		}
+		return keyOfEns;
 	}
 }

@@ -37,9 +37,9 @@ public class GroupEmps extends EntitiesMM
 	 
 	 @return List
 	*/
-	public final List<GroupEmp> ToJavaList()
+	public final java.util.List<GroupEmp> ToJavaList()
 	{
-		return (List<GroupEmp>)(Object)this;
+		return (java.util.List<GroupEmp>)(Object)this;
 	}
 	/** 
 	 转化成list

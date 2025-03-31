@@ -39,9 +39,9 @@ public class MapFrmExcels extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<MapFrmExcel> ToJavaList()
+	public final java.util.List<MapFrmExcel> ToJavaList()
 	{
-		return (List<MapFrmExcel>)(Object)this;
+		return (java.util.List<MapFrmExcel>)(Object)this;
 	}
 	/** 
 	 转化成list

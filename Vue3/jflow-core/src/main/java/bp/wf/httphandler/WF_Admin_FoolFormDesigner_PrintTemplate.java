@@ -90,6 +90,8 @@ public class WF_Admin_FoolFormDesigner_PrintTemplate extends bp.difference.handl
 		CommonFileUtils.upload(request,"file",tempFile);
 		bt.setMyPK(this.getMyPK());
 		bt.RetrieveFromDBSources();
+		bt.SetPara("FileName",fileName.substring(0,fileName.lastIndexOf(".")));
+		bt.Update();
 		bt.SaveFileToDB("DBFile", filepath); //把文件保存到数据库里.
 		tempFile.delete();
 		Cache.ClearCache(fileName);

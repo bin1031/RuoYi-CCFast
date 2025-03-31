@@ -34,9 +34,9 @@ public class UserLogTypes extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<UserLogType> ToJavaList()
+	public final java.util.List<UserLogType> ToJavaList()
 	{
-		return (List<UserLogType>)(Object)this;
+		return (java.util.List<UserLogType>)(Object)this;
 	}
 	/** 
 	 转化成list

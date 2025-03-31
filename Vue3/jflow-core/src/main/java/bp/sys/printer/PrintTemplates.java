@@ -38,7 +38,7 @@ public class PrintTemplates extends EntitiesMyPK {
      */
     public final List<PrintTemplate> ToJavaList()
     {
-        return (List<PrintTemplate>)(Object)this;
+        return (java.util.List<PrintTemplate>)(Object)this;
     }
     /**
      转化成list

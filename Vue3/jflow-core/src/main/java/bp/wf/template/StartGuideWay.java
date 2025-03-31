@@ -1,53 +1,66 @@
 package bp.wf.template;
 
 
-/** 
+/**
  流程发起导航方式
 */
 public enum StartGuideWay
 {
-	/** 
+	/**
 	 无
 	*/
 	None(0),
-	/** 
+	/**
 	 SQL单条模式
 	*/
 	BySQLOne(1),
-	/** 
+	/**
+	 SQL多条模式
+	 */
+	BySQLMulti(2),
+	/**
+	 历史数据
+	 */
+	ByHistoryUrl(3),
+	/**
+	 父子流程模式
+	 */
+	ByParentFlowModel(4),
+	/**
 	 按系统的URL-(子父流程)多条模式.
 	*/
-	SubFlowGuide(2),
-	/** 
+	SubFlowGuide(5),
+	/**
+	 按照用户选择的表单.
+	 */
+	ByFrms(6),
+	/**
+	 按自定义的Url
+	 */
+	BySelfUrl(7),
+	/**
+	 * 按二维码
+	 */
+	ByQRCode(8),
+	/**
+	 * 按条码
+	 */
+	ByBarcode(9),
+	/**
+	 按自定义的Url
+	 */
+	ByHTMlText(10),
+	/**
 	 按系统的URL-(实体记录)单条模式
 	*/
-	BySystemUrlOneEntity(3),
-	/** 
+	BySystemUrlOneEntity(11),
+	/**
 	 按系统的URL-(实体记录)多条模式
 	*/
-	SubFlowGuideEntity(4),
-	/** 
-	 历史数据
-	*/
-	ByHistoryUrl(5),
-	/** 
-	 SQL多条模式
-	*/
-	BySQLMulti(6),
-	/** 
-	 按自定义的Url
-	*/
-	BySelfUrl(10),
-	/** 
-	 按照用户选择的表单.
-	*/
-	ByFrms(8),
-	/** 
-	 父子流程模式
-	*/
-	ByParentFlowModel(9);
+	SubFlowGuideEntity(12);
 
-	public static final int SIZE = Integer.SIZE;
+
+	public static final int SIZE = java.lang.Integer.SIZE;
 
 	private int intValue;
 	private static java.util.HashMap<Integer, StartGuideWay> mappings;

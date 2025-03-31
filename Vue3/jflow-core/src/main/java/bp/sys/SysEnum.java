@@ -107,7 +107,7 @@ public class SysEnum extends EntityMyPK
 			if (i == 0)
 			{
 				//尝试注册系统的枚举的配置.
-				SysEnums myee = new SysEnums(enumKey);
+				bp.sys.SysEnums myee = new SysEnums(enumKey);
 				throw new RuntimeException("@ EnumKey=" + getEnumKey() + " Val=" + val + " Lang=" + bp.web.WebUser.getSysLang() + " ...Error");
 			}
 		}
@@ -162,6 +162,7 @@ public class SysEnum extends EntityMyPK
 		map.AddTBString(SysEnumAttr.StrKey, null, "StrKey", true, false, 1, 100, 8);
 		//新增属性
 		map.AddTBString(SysEnumAttr.RefPK, null, "RefPK", true, false, 0, 100, 8);
+		map.AddTBString(SysEnumAttr.ValColor, "#000", "颜色", true, false, 0, 30, 120);
 		this.set_enMap(map);
 		return this.get_enMap();
 	}

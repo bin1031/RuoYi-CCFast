@@ -17,8 +17,8 @@ public class FlowSheets extends EntitiesNoName
 	*/
 	public final int Retrieve(String FlowSort) throws Exception {
 		QueryObject qo = new QueryObject(this);
-		qo.AddWhere(FlowAttr.FK_FlowSort, FlowSort);
-		qo.addOrderBy(FlowAttr.No);
+		qo.AddWhere(bp.wf.template.FlowAttr.FK_FlowSort, FlowSort);
+		qo.addOrderBy(bp.wf.template.FlowAttr.No);
 		qo.DoQuery();
 		return this.size();
 	}
@@ -39,7 +39,7 @@ public class FlowSheets extends EntitiesNoName
 	 @param fk_sort
 	*/
 	public FlowSheets(String fk_sort) throws Exception {
-		this.Retrieve(FlowAttr.FK_FlowSort, fk_sort, null);
+		this.Retrieve(bp.wf.template.FlowAttr.FK_FlowSort, fk_sort, null);
 	}
 
 		///#endregion
@@ -64,9 +64,9 @@ public class FlowSheets extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<FlowSheet> ToJavaList()
+	public final java.util.List<FlowSheet> ToJavaList()
 	{
-		return (List<FlowSheet>)(Object)this;
+		return (java.util.List<FlowSheet>)(Object)this;
 	}
 	/** 
 	 转化成list

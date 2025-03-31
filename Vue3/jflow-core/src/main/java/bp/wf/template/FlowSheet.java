@@ -382,7 +382,7 @@ public class FlowSheet extends EntityNoName
 			}
 			//执行回滚事件.
 			WorkNode wn = new WorkNode(gwf.getWorkID(), gwf.getNodeID());
-			String msg = ExecEvent.DoFlow(EventListFlow.FlowRollBackBefore, wn, null);
+			String msg = bp.wf.ExecEvent.DoFlow(EventListFlow.FlowRollBackBefore, wn, null);
 
 			if (DataType.IsNullOrEmpty(msg) == false && msg.contains("err@") == true)
 				throw new Exception(msg);
@@ -584,7 +584,7 @@ public class FlowSheet extends EntityNoName
 		wks.RetrieveAllFromDBSource(WorkAttr.Rec);
 		String table = nd.getHisWork().getEnMap().getPhysicsTable();
 		String tableRpt = "ND" + Integer.parseInt(this.getNo()) + "Rpt";
-		MapData md = new MapData(tableRpt);
+		bp.sys.MapData md = new bp.sys.MapData(tableRpt);
 		for (Entity en : wks)
 		{
 			Work wk=(Work)en;
@@ -596,7 +596,7 @@ public class FlowSheet extends EntityNoName
 					Emp emp = new Emp(wk.getRec());
 					WebUser.SignInOfGener(emp, "CH", false, false, null, null);
 				}
-				catch (Exception e)
+				catch (java.lang.Exception e)
 				{
 					continue;
 				}
@@ -637,7 +637,7 @@ public class FlowSheet extends EntityNoName
 		wks.RetrieveAllFromDBSource(WorkAttr.Rec);
 		String table = nd.getHisWork().getEnMap().getPhysicsTable();
 		String tableRpt = "ND" + Integer.parseInt(this.getNo()) + "Rpt";
-		MapData md = new MapData(tableRpt);
+		bp.sys.MapData md = new bp.sys.MapData(tableRpt);
 		for (Entity en : wks)
 		{
 			Work wk=(Work)en;
@@ -649,7 +649,7 @@ public class FlowSheet extends EntityNoName
 					Emp emp = new Emp(wk.getRec());
 					WebUser.SignInOfGener(emp, "CH", false, false, null, null);
 				}
-				catch (Exception e)
+				catch (java.lang.Exception e)
 				{
 					continue;
 				}
@@ -766,7 +766,7 @@ public class FlowSheet extends EntityNoName
 		Flow fl = new Flow(this.getNo());
 		if (!fl.getPTable().equals("ND" + Integer.parseInt(this.getNo()) + "Rpt"))
 		{
-			MapData md = new MapData(ndxxRpt);
+			MapData md = new bp.sys.MapData(ndxxRpt);
 			if (!Objects.equals(md.getPTable(), fl.getPTable()))
 			{
 				md.Update();

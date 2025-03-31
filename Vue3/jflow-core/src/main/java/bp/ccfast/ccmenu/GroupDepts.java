@@ -37,9 +37,9 @@ public class GroupDepts extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<GroupDept> ToJavaList()
+	public final java.util.List<GroupDept> ToJavaList()
 	{
-		return (List<GroupDept>)(Object)this;
+		return (java.util.List<GroupDept>)(Object)this;
 	}
 	/** 
 	 转化成list

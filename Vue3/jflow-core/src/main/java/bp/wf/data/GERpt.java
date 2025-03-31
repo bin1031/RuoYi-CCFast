@@ -8,7 +8,7 @@ import bp.wf.*;
 /** 
  报表
 */
-public class GERpt extends EntityOID
+public class GERpt extends bp.en.EntityOID
 {
 
 	public final void setOID(long value){
@@ -260,7 +260,7 @@ public class GERpt extends EntityOID
 			{
 				this.SetValByKey(attr.getKey(), dr.getValue(attr.getKey()));
 			}
-			catch (Exception e)
+			catch (java.lang.Exception e)
 			{
 			}
 		}
@@ -319,7 +319,7 @@ public class GERpt extends EntityOID
 	 Map
 	*/
 	@Override
-	public Map getEnMap() {
+	public bp.en.Map getEnMap() {
 		if (this.getRptName() == null)
 		{
 			bp.port.Emp emp = new bp.port.Emp();

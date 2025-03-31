@@ -133,7 +133,7 @@ public class MapAttr extends EntityMyPK
 					EntityNoName enn = null;
 					for (DataRow row : dt.Rows)
 					{
-						Entity tempVar = myens.getNewEntity();
+						bp.en.Entity tempVar = myens.getNewEntity();
 						enn = tempVar instanceof EntityNoName ? (EntityNoName)tempVar : null;
 						enn.setNo(row.get("No") instanceof String ? (String)row.get("No") : null);
 						enn.setName(row.get("Name") instanceof String ? (String)row.get("Name") : null);
@@ -226,6 +226,7 @@ public class MapAttr extends EntityMyPK
 
 		attr.setItIsSupperText(this.getItIsSupperText());
 
+
 		switch (this.getLGType())
 		{
 			case Enum:
@@ -267,6 +268,11 @@ public class MapAttr extends EntityMyPK
 						}
 						break;
 					default:
+						if(this.getMyDataType() == DataType.AppString){
+							String extDefVal = this.GetValStringByKey("ExtDefVal");
+							if(DataType.IsNumStr(extDefVal))
+								attr.setDefValType(Integer.parseInt(extDefVal));
+						}
 						attr.setUIContralType(this.getUIContralType());
 						break;
 				}
@@ -631,8 +637,8 @@ public class MapAttr extends EntityMyPK
 			return 1;
 		}
 
-		BigDecimal d = new BigDecimal((new Float(this.getUIHeight())).toString());
-		BigDecimal c = new BigDecimal(23);
+		java.math.BigDecimal d = new java.math.BigDecimal((new Float(this.getUIHeight())).toString());
+		java.math.BigDecimal c = new java.math.BigDecimal(23);
 		return d.divide(c, 0, RoundingMode.HALF_UP).intValue();
 	}
 	/**
@@ -966,6 +972,7 @@ public class MapAttr extends EntityMyPK
 		map.AddTBString("AGPrefixRule", "userNo", "编号前缀", true, true,0,20,20);
 		map.AddTBString("AGCustomPrefix", null, "自定义前缀", true, false, 0, 400, 20, false);
 		map.AddTBInt("AGRule", 1, "编号规则", true,false);
+		map.AddTBString("ExtDefVal", "0","系统默认值", false, false, 0, 200, 20, true);
 
 		//参数属性.
 		map.AddTBAtParas(4000);
@@ -1572,6 +1579,23 @@ public class MapAttr extends EntityMyPK
 		DateTimeFormatter dtf = DateTimeFormatter.ofPattern("MMddHHmmss");
 		this.setIdx(Integer.parseInt(dtf.format(LocalDateTime.now())));
 
+		//   #region 设置.
+		if (this.getMyDataType() == DataType.AppMoney)
+			this.SetPara("suffix", "￥元");
+
+		String icon = "";
+		if (this.getKeyOfEn().equals("Tel") || this.getName().contains("电话") || this.getName().contains("手机"))
+			icon = "icon-phone";
+		if (this.getKeyOfEn().contains("Email") || this.getName().contains("邮件") || this.getName().contains("手机"))
+			icon = "icon-envelope-letter";
+		if (this.getKeyOfEn().contains("Addr") || this.getName().contains("地址"))
+			icon = "icon-location-pin";
+
+		if (this.getMyDataType() == DataType.AppMoney)
+			icon = "fa-cny";
+
+		this.SetValByKey("Icon", icon);
+  		// #endregion 设置.
 		return super.beforeInsert();
 	}
 	@Override
@@ -1601,7 +1625,7 @@ public class MapAttr extends EntityMyPK
 	protected void afterUpdate() throws Exception
 	{
 		//调用frmEditAction, 完成其他的操作.
-		CCFormAPI.AfterFrmEditAction(this.getFrmID());
+		bp.sys.CCFormAPI.AfterFrmEditAction(this.getFrmID());
 
 		super.afterUpdate();
 	}

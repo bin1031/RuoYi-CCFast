@@ -81,7 +81,7 @@ public class WF_CCBill_Portal extends bp.difference.handler.DirectoryPageBase
 
 	 @return
 	*/
-	public final String Default_TodoNums() throws Exception {
+	public static String Default_TodoNums() throws Exception {
 		Hashtable ht = new Hashtable();
 
 		//我发起的草稿

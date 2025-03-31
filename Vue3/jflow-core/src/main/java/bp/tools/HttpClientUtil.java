@@ -259,7 +259,7 @@ public class HttpClientUtil {
 			resultString = EntityUtils.toString(response.getEntity(), Consts.UTF_8);
 		} catch (Exception e) {
 			System.out.println(e.getMessage());
-			Log.DefaultLogWriteLine(LogType.Info, "调用HTTPClient出错："+ e.getMessage());
+			bp.da.Log.DefaultLogWriteLine(LogType.Info, "调用HTTPClient出错："+ e.getMessage());
 		} finally {
 			try {
 				response.close();

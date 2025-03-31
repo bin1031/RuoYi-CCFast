@@ -78,10 +78,10 @@ public class FrmEvent extends EntityMyPK
 	 节点ID
 	*/
 	public final int getNodeID()  {
-		return this.GetValIntByKey(FrmEventAttr.FK_Node);
+		return this.GetValIntByKey(FrmEventAttr.NodeID);
 	}
 	public final void setNodeID(int value){
-		this.SetValByKey(FrmEventAttr.FK_Node, value);
+		this.SetValByKey(FrmEventAttr.NodeID, value);
 	}
 	/**
 	 关联的流程编号
@@ -105,10 +105,10 @@ public class FrmEvent extends EntityMyPK
 	 流程
 	*/
 	public final String getFlowNo()  {
-		return this.GetValStringByKey(FrmEventAttr.FK_Flow);
+		return this.GetValStringByKey(FrmEventAttr.FlowNo);
 	}
 	public final void setFlowNo(String value){
-		this.SetValByKey(FrmEventAttr.FK_Flow, value);
+		this.SetValByKey(FrmEventAttr.FlowNo, value);
 	}
 	/**
 	 节点
@@ -446,8 +446,8 @@ public class FrmEvent extends EntityMyPK
 
 		//事件类型的主键.
 		map.AddTBString(FrmEventAttr.FrmID, null, "表单ID", true, true, 0, 100, 10);
-		map.AddTBString(FrmEventAttr.FK_Flow, null, "流程编号", true, true, 0, 100, 10);
-		map.AddTBInt(FrmEventAttr.FK_Node, 0, "节点ID", true, true);
+		map.AddTBString(FrmEventAttr.FlowNo, null, "流程编号", true, true, 0, 100, 10);
+		map.AddTBInt(FrmEventAttr.NodeID, 0, "节点ID", true, true);
 
 		//执行内容. EventDoType 0=SQL,1=URL....
 		map.AddTBString(FrmEventAttr.EventDoType, null, "事件执行类型", true, true,0,100,100);
@@ -470,18 +470,19 @@ public class FrmEvent extends EntityMyPK
 		map.AddTBStringDoc(FrmEventAttr.SMSDoc, null, "短信内容模版", true, false, true);
 		map.AddBoolean(FrmEventAttr.MobilePushEnable, true, "是否推送到手机、pad端。", true, true, true);
 
-			///#endregion 消息设置.
-
-
-
-			///#region webApi设置.
+		///#endregion 消息设置.
+		///#region webApi设置.
 		//@Get=Get模式@POST=Post模式
-		map.AddTBString("PostModel", "Get", "请求模式", true, true, 0, 100, 10);
-		map.AddTBString("ParaMoel", "0", "参数模式", true, true, 0, 100, 10);//@0=自定义模式@1=全量模式
-		map.AddTBString("ParaDocs", "0", "自定义数据内容", true, true, 0, 100, 10);
-		map.AddTBString("ParaDTModel", "0", "数据格式", true, true, 0, 100, 10); //@0=From@1=JSON
+		map.AddTBString("RequestMethod", "Get", "请求模式", true, true, 0, 100, 10);
+		map.AddTBInt("ParaMoel", 0, "参数模式", true, true);//@0=自定义模式@1=全量模式
+		map.AddTBString("ParaDocs", "0", "自定义数据内容", true, true, 0, 100, 10);//@0=自定义模式@1=全量模式
+		map.AddTBString("ParaDTModel", "0", "数据格式", true, true, 0, 100, 10);//@0=From@1=JSON
 
-			///#endregion 消息设置.
+		map.AddTBString("PostDoc", null, "POST内容", true, true, 0, 500, 10);//测试用例.
+		map.AddTBString("HeaderDoc", null, "Header内容", true, true, 0, 500, 10);//测试用例.
+
+
+		map.AddTBString("TestParas", "0", "测试数据", true, true, 0, 500, 10);//测试用例.
 
 		//参数属性
 		map.AddTBAtParas(4000);
@@ -541,5 +542,34 @@ public class FrmEvent extends EntityMyPK
 	protected void afterDelete() throws Exception
 	{
 		super.afterDelete();
+	}
+
+	public String ToTestWebApi()
+	{
+		String testParas = this.GetValStrByKey("TestParas");
+		if (DataType.IsNullOrEmpty(testParas) == true)
+			return "err@请按照要求配置测试的输入参数.";
+
+    	//#region 1.整理参数.
+			AtPara ap = new AtPara(testParas);
+
+		String PostModel = this.GetValStrByKey("RequestMethod").toUpperCase();
+		String url = this.getDoDoc();
+		url = bp.difference.Glo.DealExp(url, ap.getHisHT());
+
+		String PostDoc = this.GetValStrByKey("PostDoc");
+		PostDoc = PostDoc.replace("~~", "\"");
+		PostDoc = PostDoc.replace("~", "\"");
+		PostDoc = bp.difference.Glo.DealExp(PostDoc, ap.getHisHT());
+
+		String HeaderDoc = this.GetValStrByKey("HeaderDoc");
+		HeaderDoc = PostDoc.replace("~~", "\"");
+		HeaderDoc = PostDoc.replace("~", "\"");
+		HeaderDoc = bp.difference.Glo.DealExp(HeaderDoc, ap.getHisHT());
+    	//#endregion 整理参数.
+
+		ResultObj obj= bp.en.OverrideFile.Data_WebApi_GenerStandReturnObj(PostModel,url, PostDoc, HeaderDoc);
+		return obj.ToSpecString();
+
 	}
 }

@@ -29,9 +29,9 @@ public class PowerModels extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<PowerModel> ToJavaList()
+	public final java.util.List<PowerModel> ToJavaList()
 	{
-		return (List<PowerModel>)(Object)this;
+		return (java.util.List<PowerModel>)(Object)this;
 	}
 	/** 
 	 转化成list

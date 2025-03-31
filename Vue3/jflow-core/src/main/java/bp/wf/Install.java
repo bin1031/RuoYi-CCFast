@@ -62,7 +62,7 @@ public class Install {
                 sql = "UPDATE AA SET OID=0 WHERE OID=1;UPDATE AA SET OID=0 WHERE OID=1;";
                 DBAccess.RunSQL(sql);
             }
-            catch (Exception e)
+            catch (java.lang.Exception e)
             {
                 throw new RuntimeException("err@需要让数据库链接支持批量执行SQL语句，请修改数据库链接配置：&allowMultiQueries=true");
             }
@@ -115,7 +115,7 @@ public class Install {
                     sql = " set @@global.sql_mode ='STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION';";
                     DBAccess.RunSQL(sql);
                 }
-                catch (Exception e2)
+                catch (java.lang.Exception e2)
                 {
                 }
             }
@@ -369,12 +369,12 @@ public class Install {
 
         if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
         {
-            Dev2Interface.Port_Login("admin", "100", null);
+            bp.wf.Dev2Interface.Port_Login("admin", "100", null);
         }
 
         if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
         {
-            Dev2Interface.Port_Login("admin", "100", null);
+            bp.wf.Dev2Interface.Port_Login("admin", "100", null);
         }
 
         ///#endregion 执行基本的 sql
@@ -484,7 +484,7 @@ public class Install {
                     continue;
                 }
             }
-            catch (Exception e)
+            catch (java.lang.Exception e)
             {
                 continue;
             }
@@ -506,7 +506,7 @@ public class Install {
                 }
                 en.CheckPhysicsTable();
             }
-            catch (Exception e2)
+            catch (java.lang.Exception e2)
             {
             }
         }
@@ -614,22 +614,95 @@ public class Install {
 
 
         ///#region 5, 初始化数据.
-        if (isInstallFlowDemo)
+        if (DBAccess.IsExitsObject("Demo_BanJi") == false)
         {
-            // sqlscript =  bp.difference.SystemConfig.getPathOfData() + "Install/SQLScript/InitPublicData.sql";
-            // DBAccess.RunSQLScript(sqlscript);
+            sqlscript = "CREATE TABLE Demo_BanJi( ";
+            sqlscript += "No varchar(20),";
+            sqlscript += "Name varchar(50),";
+            sqlscript += "BZR varchar(100)";
+            sqlscript += ") ";
+            DBAccess.RunSQL(sqlscript);
         }
-        // else
-        // {
-        // FlowSort fs = new FlowSort();
-        // fs.setNo("1";
-        // fs.ParentNo = "0";
-        // fs.setName("流程树";
-        // fs.DirectInsert();
-        // }
 
+        if (DBAccess.IsExitsObject("Demo_Student") == false)
+        {
+            sqlscript = "CREATE TABLE Demo_Student( ";
+            sqlscript += "No varchar(50),";
+            sqlscript += "Name varchar(50),";
+            sqlscript += "PWD varchar(50),";
+            sqlscript += "Addr varchar(50),";
+            sqlscript += "Tel varchar(50),";
+            sqlscript += "Email varchar(50),";
+            sqlscript += "FK_BanJi varchar(50),";
+            sqlscript += "Age int(11),";
+            sqlscript += "XB int(11),";
+            sqlscript += "ZZMM int(11)";
+            sqlscript += ") ";
+            DBAccess.RunSQL(sqlscript);
+        }
+        if (DBAccess.IsExitsObject("Demo_KeMu") == false)
+        {
+            sqlscript = "CREATE TABLE Demo_KeMu( ";
+            sqlscript += "No varchar(20),";
+            sqlscript += "Name varchar(50)";
+            sqlscript += ") ";
+            DBAccess.RunSQL(sqlscript);
+        }
+        if (DBAccess.IsExitsObject("Demo_PQ") == false)
+        {
+            sqlscript = "CREATE TABLE Demo_PQ( ";
+            sqlscript += "No varchar(20),";
+            sqlscript += "Name varchar(50)";
+            sqlscript += ") ";
+            DBAccess.RunSQL(sqlscript);
+        }
+        if (DBAccess.IsExitsObject("Demo_ShengFen") == false)
+        {
+            sqlscript = "CREATE TABLE Demo_ShengFen( ";
+            sqlscript += "No varchar(20),";
+            sqlscript += "Name varchar(20),";
+            sqlscript += "Names varchar(20),";
+            sqlscript += "JC varchar(20),";
+            sqlscript += "FK_PQ varchar(50)";
+            sqlscript += ") ";
+            DBAccess.RunSQL(sqlscript);
+        }
+        if (DBAccess.IsExitsObject("Demo_City") == false)
+        {
+            sqlscript = "CREATE TABLE Demo_City( ";
+            sqlscript += "No varchar(20),";
+            sqlscript += "Name varchar(100),";
+            sqlscript += "Names varchar(100),";
+            sqlscript += "Grade int(11),";
+            sqlscript += "ShengFen varchar(100),";
+            sqlscript += "FK_PQ varchar(100)";
+            sqlscript += ") ";
+            DBAccess.RunSQL(sqlscript);
+        }
+        if (DBAccess.IsExitsObject("Demo_Product") == false)
+        {
+            sqlscript = "CREATE TABLE Demo_Product( ";
+            sqlscript += "No varchar(20),";
+            sqlscript += "Name varchar(100),";
+            sqlscript += "GuiGe varchar(100)"; //规格.
+            sqlscript += ") ";
+            DBAccess.RunSQL(sqlscript);
+        }
+        if (DBAccess.IsExitsObject("Demo_Customer") == false)
+        {
+            sqlscript = "CREATE TABLE Demo_Customer( ";
+            sqlscript += "No varchar(20),";
+            sqlscript += "Name varchar(100),";
+            sqlscript += "Linker varchar(100),";
+            sqlscript += "Tel varchar(100),";
+            sqlscript += "Addr varchar(100),";
+            sqlscript += "RDT varchar(100)";
+            sqlscript += ") ";
+            DBAccess.RunSQL(sqlscript);
+        }
+        sqlscript =  bp.difference.SystemConfig.getPathOfData() + "Install/SQLScript/InitPublicData.sql";
+        DBAccess.RunSQLScript(sqlscript);
         ///#endregion 初始化数据
-
 
         ///#region 6, 生成临时的 wf_emp 数据。
         if (isInstallFlowDemo == true)
@@ -788,7 +861,7 @@ public class Install {
                 bp.wf.dts.GenerSiganture gs = new bp.wf.dts.GenerSiganture();
                 gs.Do();
             }
-            catch (Exception e3)
+            catch (java.lang.Exception e3)
             {
             }
         }
@@ -1098,10 +1171,10 @@ public class Install {
 
     public static void ReCreateView() throws Exception {
         //抄送规则.
-        CCRole cc = new CCRole();
+        bp.wf.template.CCRole cc = new CCRole();
         cc.CheckPhysicsTable();
 
-        CCList list = new CCList();
+        bp.wf.CCList list = new CCList();
         list.CheckPhysicsTable();
 
         if (DBAccess.IsExitsTableCol("WF_GenerWorkerList", "FK_NodeText") == true)
@@ -1160,26 +1233,26 @@ public class Install {
         //执行必须的sql.
         String sqlscript = "";
         //执行必须的sql.
-        switch (SystemConfig.getAppCenterDBType())
+        switch (bp.difference.SystemConfig.getAppCenterDBType())
         {
             case Oracle:
             case DM:
             case KingBaseR3:
             case KingBaseR6:
             case GBASE8CByOracle:
-                sqlscript = SystemConfig.getCCFlowAppPath() + "WF/Data/Install/SQLScript/InitView_Ora" + prix + ".sql";
+                sqlscript = bp.difference.SystemConfig.getCCFlowAppPath() + "WF/Data/Install/SQLScript/InitView_Ora" + prix + ".sql";
                 break;
             case MSSQL:
             case Informix:
-                sqlscript = SystemConfig.getCCFlowAppPath() + "WF/Data/Install/SQLScript/InitView_SQL" + prix + ".sql";
+                sqlscript = bp.difference.SystemConfig.getCCFlowAppPath() + "WF/Data/Install/SQLScript/InitView_SQL" + prix + ".sql";
                 break;
             case MySQL:
-                sqlscript = SystemConfig.getCCFlowAppPath() + "WF/Data/Install/SQLScript/InitView_MySQL" + prix + ".sql";
+                sqlscript = bp.difference.SystemConfig.getCCFlowAppPath() + "WF/Data/Install/SQLScript/InitView_MySQL" + prix + ".sql";
                 break;
             case PostgreSQL:
             case UX:
             case HGDB:
-                sqlscript = SystemConfig.getCCFlowAppPath() + "WF/Data/Install/SQLScript/InitView_PostgreSQL" + prix + ".sql";
+                sqlscript = bp.difference.SystemConfig.getCCFlowAppPath() + "WF/Data/Install/SQLScript/InitView_PostgreSQL" + prix + ".sql";
                 break;
             default:
                 break;

@@ -130,7 +130,7 @@ public class Dept extends EntityTree
 		}
 
 		//检查该部门是否是独立组织.
-		Org org = new Org();
+		bp.wf.port.admin2group.Org org = new bp.wf.port.admin2group.Org();
 		org.setNo(this.getNo());
 		if (org.RetrieveFromDBSources() == 1)
 		{
@@ -299,7 +299,7 @@ public class Dept extends EntityTree
 			return "err@用户编号错误:" + adminer;
 		}
 		//检查该部门是否是独立组织.
-		Org org = new Org();
+		bp.wf.port.admin2group.Org org = new bp.wf.port.admin2group.Org();
 		org.setNo(this.getNo());
 		if (org.RetrieveFromDBSources() == 1)
 		{
@@ -469,7 +469,7 @@ public class Dept extends EntityTree
 		}
 
 		//检查该部门是否是独立组织.
-		Org org = new Org(this.getNo());
+		bp.wf.port.admin2group.Org org = new bp.wf.port.admin2group.Org(this.getNo());
 		org.setName(this.getName()); //把部门名字改为组织名字.
 
 		//设置管理员信息.
@@ -513,7 +513,7 @@ public class Dept extends EntityTree
 		}
 
 		//更新主部门.
-		WebUser.ChangeMainDept(adminer, this.getNo());
+		bp.web.WebUser.ChangeMainDept(adminer, this.getNo());
 		emp.SetValByKey("FK_Dept", this.getNo());
 
 		//设置组织ID.

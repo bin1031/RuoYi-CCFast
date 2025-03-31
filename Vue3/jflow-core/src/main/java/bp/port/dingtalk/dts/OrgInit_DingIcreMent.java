@@ -51,7 +51,7 @@ public class OrgInit_DingIcreMent extends Method
 	*/
 	@Override
 	public Object Do() throws Exception {
-		Emp emp = new Emp();
+		Emp emp = new bp.port.Emp();
 		emp.CheckPhysicsTable();
 
 		DingDing ding = new DingDing();

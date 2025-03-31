@@ -39,9 +39,9 @@ public class SQLTemplates extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<SQLTemplate> ToJavaList()
+	public final java.util.List<SQLTemplate> ToJavaList()
 	{
-		return (List<SQLTemplate>)(Object)this;
+		return (java.util.List<SQLTemplate>)(Object)this;
 	}
 	/** 
 	 转化成list

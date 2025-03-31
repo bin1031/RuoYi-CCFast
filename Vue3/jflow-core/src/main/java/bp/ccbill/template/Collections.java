@@ -42,9 +42,9 @@ public class Collections extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<Collection> ToJavaList()
+	public final java.util.List<Collection> ToJavaList()
 	{
-		return (List<Collection>)(Object)this;
+		return (java.util.List<Collection>)(Object)this;
 	}
 	/** 
 	 转化成list

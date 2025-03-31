@@ -308,7 +308,7 @@ public class NodeWorkCheck extends Entity
 		{
 			this.setNodeID(Integer.parseInt(mapdata));
 		}
-		catch (Exception e)
+		catch (java.lang.Exception e)
 		{
 			return;
 		}

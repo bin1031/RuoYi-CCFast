@@ -109,6 +109,13 @@ public class Log {
 			break;
 		}
 	}
+	public static void DebugWriteException(Exception ex)
+	{
+		if (logger != null)
+		{
+			logger.error(String.valueOf(ex));
+		}
+	}
 
 
 }

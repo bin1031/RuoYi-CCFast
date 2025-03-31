@@ -13,20 +13,20 @@ import bp.ccfast.*;
 import java.util.*;
 import java.io.*;
 
-/** 
+/**
  系统s
 */
 public class MySystems extends EntitiesNoName
 {
 
 		///#region 构造
-	/** 
+	/**
 	 系统s
 	*/
 	public MySystems()
 	{
 	}
-	/** 
+	/**
 	 得到它的 Entity
 	*/
 	@Override
@@ -46,13 +46,11 @@ public class MySystems extends EntitiesNoName
 			}
 
 			i = this.RetrieveAll("Idx");
-			if (i != 0)
-			{
-				return i;
-			}
+			return i;
 
 
-				///#region 初始化菜单.
+
+			/*	///#region 初始化菜单.
 
 			String file = bp.difference.SystemConfig.getPathOfData() + "XML/AppFlowMenu.xml";
 			DataSet ds = new DataSet();
@@ -78,7 +76,7 @@ public class MySystems extends EntitiesNoName
 				en.setSystemNo(dr.getValue("SystemNo").toString());
 				en.setIcon(dr.getValue("Icon").toString());
 
-				// en.MenuCtrlWay = 1; 
+				// en.MenuCtrlWay = 1;
 				//en.IsEnable = true;
 				en.Insert();
 			}
@@ -99,7 +97,7 @@ public class MySystems extends EntitiesNoName
 
 				///#endregion 初始化菜单.
 
-			return RetrieveAll();
+			return RetrieveAll();*/
 		}
 
 		////集团模式下的角色体系: @0=每套组织都有自己的角色体系@1=所有的组织共享一套岗则体系.
@@ -112,10 +110,10 @@ public class MySystems extends EntitiesNoName
 
 		///#endregion
 
-	/** 
+	/**
 	 获得系统列表
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String ImpSystem_Init() throws Exception {
 		String path = bp.difference.SystemConfig.getPathOfWebApp() + "CCFast/SystemTemplete/";
@@ -149,11 +147,11 @@ public class MySystems extends EntitiesNoName
 
 		return bp.web.WebUser.getOrgNo() + "_" + no;
 	}
-	/** 
+	/**
 	 导入系统
-	 
+
 	 @param name
-	 @return 
+	 @return
 	*/
 	public final String ImpSystem_Imp(String name) throws Exception {
 		String path = bp.difference.SystemConfig.getPathOfWebApp() + "CCFast/SystemTemplete/" + name;
@@ -226,7 +224,7 @@ public class MySystems extends EntitiesNoName
 
 		for (DataRow dr : dt.Rows)
 		{
-			Menu en = new Menu();
+			bp.ccfast.ccmenu.Menu en = new bp.ccfast.ccmenu.Menu();
 			en.getRow().LoadDataTable(dt, dr);
 			en.setOrgNo(bp.web.WebUser.getOrgNo());
 
@@ -289,9 +287,9 @@ public class MySystems extends EntitiesNoName
 		sFTable.DirectInsert();
 
 	}
-	/** 
+	/**
 	 导入实体
-	 
+
 	 @param en
 	 @param path
 	*/
@@ -391,11 +389,11 @@ public class MySystems extends EntitiesNoName
 			myen.DirectInsert();
 		}
 	}
-	/** 
+	/**
 	 导入流程.
 	 @param tempFlowNo
 	 @param path
-	 @return 
+	 @return
 	*/
 	private String ImpSystem_Imp_Dict_FlowEtc(String tempFlowNo, String tempFlowName, String path, MySystem mysystem) throws Exception {
 		//导入模式
@@ -423,18 +421,18 @@ public class MySystems extends EntitiesNoName
 
 
 		///#region 为了适应自动翻译成java的需要,把实体转换成List.
-	/** 
+	/**
 	 转化成 java list,C#不能调用.
-	 
+
 	 @return List
 	*/
-	public final List<MySystem> ToJavaList()
+	public final java.util.List<MySystem> ToJavaList()
 	{
-		return (List<MySystem>)(Object)this;
+		return (java.util.List<MySystem>)(Object)this;
 	}
-	/** 
+	/**
 	 转化成list
-	 
+
 	 @return List
 	*/
 	public final ArrayList<MySystem> Tolist()

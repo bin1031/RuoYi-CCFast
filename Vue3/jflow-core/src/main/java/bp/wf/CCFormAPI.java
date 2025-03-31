@@ -1,10 +1,13 @@
 package bp.wf;
 
 import bp.da.*;
+import bp.difference.handler.CommonUtils;
+import bp.pub.PubClass;
 import bp.web.*;
 import bp.en.*; import bp.en.Map;
 import bp.sys.*;
 import bp.difference.*;
+import bp.wf.template.*;
 import bp.wf.template.frm.*;
 import bp.tools.*;
 import bp.*;
@@ -348,62 +351,50 @@ public class CCFormAPI extends Dev2Interface
 
 	public static DataSet GenerDBForVSTOExcelFrmModel(String frmID, Object pkval, String atParas, String specDtlFrmID) throws Exception {
 		//如果是一个实体类.
-		if (frmID.toUpperCase().contains("BP."))
-		{
+		if (frmID.toUpperCase().contains("BP.")) {
 			// 执行map同步.
-			Entities ens = ClassFactory.GetEns(frmID + "s");
+			Entities ens = bp.en.ClassFactory.GetEns(frmID + "s");
 			Entity myen = ens.getNewEntity();
-			myen.DTSMapToSys_MapData(null);
 			return GenerDBForVSTOExcelFrmModelOfEntity(frmID, pkval, atParas, specDtlFrmID = null);
 		}
 
-		//数据容器,就是要返回的对象.
+        //数据容器,就是要返回的对象.
 		DataSet myds = new DataSet();
 
-		//映射实体.
+        //映射实体.
 		MapData md = new MapData(frmID);
-
 		Map map = md.GenerHisMap();
 
 		Entity en = null;
-		if (map.getAttrs().contains("OID") == true)
-		{
+		if (map.getAttrs().contains("OID") == true) {
 			//实体.
 			GEEntityOID wk = new GEEntityOID(frmID);
 			wk.setOID(Integer.parseInt(pkval.toString()));
 			if (wk.RetrieveFromDBSources() == 0)
-			{
 				wk.Insert();
-			}
 
 			ExecEvent.DoFrm(md, EventListFrm.FrmLoadBefore, wk, null);
-
 			en = wk;
 		}
 
-		if (map.getAttrs().contains("MyPK") == true)
-		{
+		if (map.getAttrs().contains("MyPK") == true) {
 			//实体.
 			GEEntityMyPK wk = new GEEntityMyPK(frmID);
 			wk.setMyPK(pkval.toString());
 			if (wk.RetrieveFromDBSources() == 0)
-			{
 				wk.Insert();
-			}
 			ExecEvent.DoFrm(md, EventListFrm.FrmLoadBefore, wk, null);
 			en = wk;
 		}
 
-		//加载事件.
+         //加载事件.
 
-		//把参数放入到 En 的 Row 里面。
-		if (DataType.IsNullOrEmpty(atParas) == false)
-		{
+        //把参数放入到 En 的 Row 里面。
+		if (DataType.IsNullOrEmpty(atParas) == false) {
 			AtPara ap = new AtPara(atParas);
-			for (String key : ap.getHisHT().keySet())
+			for(String key : ap.getHisHT().keySet())
 			{
-				switch (key)
-				{
+				switch (key) {
 					case "FrmID":
 					case "FK_MapData":
 						continue;
@@ -412,109 +403,135 @@ public class CCFormAPI extends Dev2Interface
 				}
 
 				if (en.getRow().containsKey(key) == true) //有就该变.
-				{
 					en.getRow().SetValByKey(key, ap.GetValStrByKey(key));
-				}
 				else
-				{
-					en.getRow().put(key, ap.GetValStrByKey(key)); //增加他.
-				}
+					en.getRow().SetValByKey(key, ap.GetValStrByKey(key));//增加他.
 			}
 		}
 
-		//属性.
+        //属性.
 		MapExt me = null;
 		DataTable dtMapAttr = null;
 		MapExts mes = null;
 
-
-			///#region 表单模版信息.（含主、从表的，以及从表的枚举/外键相关数据）.
-		//增加表单字段描述.
+         // 表单模版信息.（含主、从表的，以及从表的枚举 / 外键相关数据）.
+         //增加表单字段描述.
 		String sql = "SELECT * FROM Sys_MapData WHERE No='" + frmID + "' ";
 		DataTable dt = DBAccess.RunSQLReturnTable(sql);
 		dt.TableName = "Sys_MapData";
 		myds.Tables.add(dt);
 
-		//增加表单字段描述.
+        //增加表单字段描述.
 		sql = "SELECT * FROM Sys_MapAttr WHERE FK_MapData='" + frmID + "' ";
 		dt = DBAccess.RunSQLReturnTable(sql);
 		dt.TableName = "Sys_MapAttr";
 		myds.Tables.add(dt);
+		GenerWorkFlow gwf = new GenerWorkFlow(Integer.parseInt(pkval.toString()));
+		Node nd = new Node(gwf.getNodeID());
+		FrmNode frmNode = new FrmNode();
+		if (nd.getHisFormType() == NodeFormType.RefOneFrmTree
+				|| nd.getHisFormType() == NodeFormType.FoolTruck) {
 
-		//增加从表信息.
+			int count = frmNode.Retrieve(FrmNodeAttr.FK_Frm, nd.getNodeFrmID(), FrmNodeAttr.FK_Node, nd.getNodeID());
+			if (count == 0)
+				frmNode.setItIsEnableLoadData(true);
+			if (count != 0 && frmNode.getFrmSln() == FrmSln.Self) {
+				FrmFields fls = new FrmFields(nd.getNodeFrmID(), frmNode.getNodeID());
+				for(FrmField item : fls.ToJavaList())
+				{
+					for(DataRow dr : myds.get("Sys_MapAttr").Rows)
+					{
+						String keyOfEn = dr.getValue("dr.").toString();
+						if (keyOfEn.equals(item.getKeyOfEn()) == false)
+							continue;
+
+						if (item.getItIsSigan() == true)
+							dr.setValue("UIIsEnable",false);
+
+						if (item.getUIIsEnable() == true)
+							dr.setValue("UIIsEnable",1);
+						else
+							dr.setValue("UIIsEnable",0);
+
+						if (item.getItIsNotNull() == true)
+							dr.setValue("UIIsInput",1);
+						else
+							dr.setValue("UIIsInput",0);
+
+						if (item.getUIVisible() == true)
+							dr.setValue("UIVisible",1);
+						else
+							dr.setValue("UIVisible",0);
+
+						if (item.getItIsSigan() == true)
+							dr.setValue("IsSigan",1);
+						else
+							dr.setValue("IsSigan",1);
+
+						dr.setValue("DefVal",item.getDefVal());
+					}
+				}
+			}
+		}
+
+
+        //增加从表信息.
 		sql = "SELECT * FROM Sys_MapDtl WHERE FK_MapData='" + frmID + "' ";
 		dt = DBAccess.RunSQLReturnTable(sql);
 		dt.TableName = "Sys_MapDtl";
 		myds.Tables.add(dt);
 
 
-		//主表的配置信息.
+        //主表的配置信息.
 		sql = "SELECT * FROM Sys_MapExt WHERE FK_MapData='" + frmID + "'";
 		dt = DBAccess.RunSQLReturnTable(sql);
 		dt.TableName = "Sys_MapExt";
 		myds.Tables.add(dt);
 
-
-			///#region 加载 从表表单模版信息.（含 从表的枚举/外键相关数据）
-		for (MapDtl item : md.getMapDtls().ToJavaList())
+       //#region 加载 从表表单模版信息.（含 从表的枚举/外键相关数据）
+		for(MapDtl item : md.getMapDtls().ToJavaList())
 		{
-
-				///#region 返回指定的明细表的数据.
-			if (DataType.IsNullOrEmpty(specDtlFrmID) == true)
-			{
-			}
-			else
-			{
-				if (!Objects.equals(item.getNo(), specDtlFrmID))
-				{
+           //#region 返回指定的明细表的数据.
+			if (DataType.IsNullOrEmpty(specDtlFrmID) == true) {
+			} else {
+				if (item.getNo() != specDtlFrmID)
 					continue;
-				}
 			}
-
-				///#endregion 返回指定的明细表的数据.
+           //#endregion 返回指定的明细表的数据.
 
 			//明细表的主表描述
 			sql = "SELECT * FROM Sys_MapDtl WHERE No='" + item.getNo() + "'";
 			dt = DBAccess.RunSQLReturnTable(sql);
-			dt.TableName = "Sys_MapDtl_For_" + ((item.getAlias() == null || item.getAlias().isEmpty() ? item.getNo() : item.getAlias()));
+			dt.TableName = "Sys_MapDtl_For_" + item.getNo();
 			myds.Tables.add(dt);
 
 			//明细表的表单描述
 			sql = "SELECT * FROM Sys_MapAttr WHERE FK_MapData='" + item.getNo() + "'";
 			dtMapAttr = DBAccess.RunSQLReturnTable(sql);
-			dtMapAttr.TableName = "Sys_MapAttr_For_" + ((item.getAlias() == null || item.getAlias().isEmpty() ? item.getNo() : item.getAlias()));
+			dtMapAttr.TableName = "Sys_MapAttr_For_" + item.getNo();
 			myds.Tables.add(dtMapAttr);
 
 			//明细表的配置信息.
 			sql = "SELECT * FROM Sys_MapExt WHERE FK_MapData='" + item.getNo() + "'";
 			dt = DBAccess.RunSQLReturnTable(sql);
-			dt.TableName = "Sys_MapExt_For_" + ((item.getAlias() == null || item.getAlias().isEmpty() ? item.getNo() : item.getAlias()));
+			dt.TableName = "Sys_MapExt_For_" + item.getNo();
 			myds.Tables.add(dt);
 
-
-				///#region 从表的 外键表/枚举
+            //#region 从表的 外键表 / 枚举
 			mes = new MapExts(item.getNo());
-			for (DataRow dr : dtMapAttr.Rows)
+			for(DataRow dr : dtMapAttr.Rows)
 			{
+
 				String lgType = dr.getValue("LGType").toString();
-				//不是枚举/外键字段
-				if (lgType.equals("0"))
-				{
-					continue;
-				}
+				String uiContralType = dr.getValue("UIContralType").toString();
 
 				String uiBindKey = dr.getValue("UIBindKey").toString();
 				String mypk = dr.getValue("MyPK").toString();
-
-
-					///#region 枚举字段
-				if (lgType.equals("1"))
-				{
+                 //#region 枚举字段
+				if (lgType.equals("1")) {
 					// 如果是枚举值, 判断是否存在.
-					if (myds.contains(uiBindKey) == true)
-					{
+					if (myds.Tables.contains(uiBindKey) == true)
 						continue;
-					}
 
 					String mysql = "SELECT IntKey AS No, Lab as Name FROM " + bp.sys.base.Glo.SysEnum() + " WHERE EnumKey='" + uiBindKey + "' ORDER BY IntKey ";
 					DataTable dtEnum = DBAccess.RunSQLReturnTable(mysql);
@@ -523,131 +540,100 @@ public class CCFormAPI extends Dev2Interface
 					continue;
 				}
 
-					///#endregion
+				//外键下拉
+				if ((lgType == "0" && uiContralType == "1")) {
+					myds.Tables.add(bp.pub.PubClass.GetDataTableByUIBineKey(uiBindKey));
+				}
 
 				String UIIsEnable = dr.getValue("UIIsEnable").toString();
 				if (UIIsEnable.equals("0")) //字段未启用
-				{
 					continue;
-				}
 
-
-					///#region 外键字段
+                // 外键字段
 				// 检查是否有下拉框自动填充。
 				String keyOfEn = dr.getValue("KeyOfEn").toString();
 
-
-					///#region 处理下拉框数据范围. for 小杨.
-				Object tempVar = mes.GetEntityByKey(MapExtAttr.ExtType, MapExtXmlList.AutoFullDLL, MapExtAttr.AttrOfOper, keyOfEn);
-				me = tempVar instanceof MapExt ? (MapExt)tempVar : null;
-				if (me != null) //有范围限制时
+                 //#region 处理下拉框数据范围.for 小杨.
+					me = (MapExt)mes.GetEntityByKey(MapExtAttr.ExtType, MapExtXmlList.AutoFullDLL, MapExtAttr.AttrOfOper, keyOfEn);
+				if (me != null && me.getDoWay().equals("0") == false) //有范围限制时
 				{
-					Object tempVar2 = me.getDoc();
-					String fullSQL = tempVar2 instanceof String ? (String)tempVar2 : null;
+					String fullSQL = me.getDoc();
+					if (DataType.IsNullOrEmpty(fullSQL) == true)
+						throw new Exception("err@没有给AutoFullDLL配置SQL：MapExt：=" + me.getMyPK() + ",原始的配置SQL为:" + me.getDoc());
 					fullSQL = fullSQL.replace("~", ",");
-					fullSQL = Glo.DealExp(fullSQL, en, null);
+					fullSQL = bp.wf.Glo.DealExp(fullSQL, en, null);
 
 					dt = DBAccess.RunSQLReturnTable(fullSQL);
 
-					dt.setTableName(mypk);
+					dt.TableName = mypk;
 					myds.Tables.add(dt);
 					continue;
 				}
-
-					///#endregion 处理下拉框数据范围.
-				else //无范围限制时
+               //#endregion 处理下拉框数据范围.
+               else //无范围限制时
 				{
 					// 判断是否存在.
-					if (myds.contains(uiBindKey) == true)
-					{
+					if (myds.Tables.contains(uiBindKey) == true)
 						continue;
-					}
 
-					myds.Tables.add(bp.pub.PubClass.GetDataTableByUIBineKey(uiBindKey, null));
+					myds.Tables.add(bp.pub.PubClass.GetDataTableByUIBineKey(uiBindKey));
 				}
-
-					///#endregion 外键字段
+               // #endregion 外键字段
 			}
-
-				///#endregion 从表的 外键表/枚举
+              //#endregion 从表的 外键表 / 枚举
 
 		}
 
-			///#endregion 加载 从表表单模版信息.（含 从表的枚举/外键相关数据）
-
-
-			///#endregion 表单模版信息.（含主、从表的，以及从表的枚举/外键相关数据）.
-
-
-			///#region 主表数据
-		if (SystemConfig.isBSsystem() == true)
-		{
+           // 主表数据
+		if (bp.difference.SystemConfig.isBSsystem() == true) {
 			// 处理传递过来的参数。
-			for (String k : ContextHolderUtils.getRequest().getParameterMap().keySet())
+			for(String k : CommonUtils.getRequest().getParameterMap().keySet())
 			{
 				en.SetValByKey(k, ContextHolderUtils.getRequest().getParameter(k));
 			}
 		}
 
-		// 执行表单事件..
+       // 执行表单事件..
 		String msg = ExecEvent.DoFrm(md, EventListFrm.FrmLoadBefore, en);
 		if (DataType.IsNullOrEmpty(msg) == false)
-		{
-			throw new RuntimeException("err@错误:" + msg);
-		}
+			throw new Exception("err@错误:" + msg);
 
-		//重设默认值.
-		en.ResetDefaultVal(null, null, 0);
+        //重设默认值.
+		en.ResetDefaultVal();
 
-		//执行装载填充.
-		me = new MapExt();
-		if (me.Retrieve(MapExtAttr.ExtType, MapExtXmlList.PageLoadFull, MapExtAttr.FK_MapData, frmID) == 1)
-		{
+        //执行主表装载填充.
+		MapExts mapExtsMaintable = new MapExts();
+		if (mapExtsMaintable.Retrieve(MapExtAttr.ExtType, MapExtXmlList.PageLoadFullMainTable, MapExtAttr.FK_MapData, frmID) == 1) {
 			//执行通用的装载方法.
 			MapAttrs attrs = new MapAttrs(frmID);
-			MapDtls dtls = new MapDtls(frmID);
-			Entity tempVar3 = DealPageLoadFull(en, me, attrs, dtls);
-			en = tempVar3 instanceof GEEntity ? (GEEntity)tempVar3 : null;
+			en = (GEEntityOID) bp.wf.CCFormAPI.DealPageLoadFullVue(en, mapExtsMaintable, attrs);
 		}
 
-		//增加主表数据.
+        //增加主表数据.
 		DataTable mainTable = en.ToDataTableField(md.getNo());
 		mainTable.TableName = "MainTable";
 		myds.Tables.add(mainTable);
-
-
-			///#endregion 主表数据
-
-
-			///#region  从表数据
-		for (MapDtl dtl : md.getMapDtls().ToJavaList())
+         //主表数据
+        // 从表数据
+		for(MapDtl dtl : md.getMapDtls().ToJavaList())
 		{
 
-				///#region 返回指定的明细表的数据.
-			if (DataType.IsNullOrEmpty(specDtlFrmID) == true)
-			{
-			}
-			else
-			{
-				if (!Objects.equals(dtl.getNo(), specDtlFrmID))
-				{
+            // 返回指定的明细表的数据.
+			if (DataType.IsNullOrEmpty(specDtlFrmID) == true) {
+			} else {
+				if (dtl.getNo() != specDtlFrmID)
 					continue;
-				}
 			}
-
-				///#endregion 返回指定的明细表的数据.
+            // 返回指定的明细表的数据.
 
 			GEDtls dtls = new GEDtls(dtl.getNo());
 			QueryObject qo = null;
 
-			if (Objects.equals(dtl.getRefPK(), ""))
-			{
-				try
-				{
+			if (dtl.getRefPK() == "") {
+				try {
 					qo = new QueryObject(dtls);
-					switch (dtl.getDtlOpenType())
-					{
-						case ForEmp: // 按人员来控制.
+					switch (dtl.getDtlOpenType()) {
+						case ForEmp:  // 按人员来控制.
 							qo.AddWhere(GEDtlAttr.RefPK, pkval);
 							qo.addAnd();
 							qo.AddWhere(GEDtlAttr.Rec, WebUser.getNo());
@@ -662,29 +648,24 @@ public class CCFormAPI extends Dev2Interface
 							qo.AddWhere(GEDtlAttr.FID, pkval);
 							break;
 					}
-				}
-				catch (Exception e)
+				} catch(Exception ex)
 				{
 					dtls.getNewEntity().CheckPhysicsTable();
 				}
-			}
-			else
-			{
+			} else {
 				qo = new QueryObject(dtls);
 				qo.AddWhere(dtl.getRefPK(), pkval);
 			}
 
 			//条件过滤.
-			if (DataType.IsNullOrEmpty(dtl.getFilterSQLExp()) == false)
-			{
-				String[] strs = dtl.getFilterSQLExp().split("[=]", -1);
+			if (DataType.IsNullOrEmpty(dtl.getFilterSQLExp()) == false) {
+				String[] strs = dtl.getFilterSQLExp().split("=");
 				qo.addAnd();
 				qo.AddWhere(strs[0], strs[1]);
 			}
 
 			//排序.
-			if (DataType.IsNullOrEmpty(dtl.getOrderBySQLExp()) == false)
-			{
+			if (DataType.IsNullOrEmpty(dtl.getOrderBySQLExp()) == false) {
 				qo.addOrderBy(dtl.getOrderBySQLExp());
 			}
 
@@ -692,50 +673,99 @@ public class CCFormAPI extends Dev2Interface
 			//从表
 			DataTable dtDtl = qo.DoQueryToTable();
 
+			//从表集合为空时填充从表的情况
+			if (dtDtl.Rows.stream().count() == 0) {
+				GEDtl endtl = null;
+				//1.行初始化字段，设置了改字段值时默认就添加枚举值集合的行数据，一般不再新增从表数据
+				if (DataType.IsNullOrEmpty(dtl.getInitDBAttrs()) == false) {
+					String[] keys = dtl.getInitDBAttrs().split(",");
+					MapAttrs mapAttrs = dtl.getMapAttrs();
+					MapAttr attr = null;
+					for(String keyOfEn : keys)
+					{
+						Entity ent = mapAttrs.GetEntityByKey(dtl.getNo() + "_" + keyOfEn);
+						if (ent == null)
+							continue;
+						attr = (MapAttr) ent;
+						if (DataType.IsNullOrEmpty(attr.getUIBindKey()) == true)
+							continue;
+						DataTable dataTableDtl = null;
+						//枚举字段
+						if (attr.getLGType() == FieldTypeS.Enum && attr.getMyDataType() == DataType.AppInt)
+							dataTableDtl = myds.GetTableByName(attr.getUIBindKey());
+						//外键、外部数据源
+						if ((attr.getLGType() == FieldTypeS.FK && attr.getMyDataType() == DataType.AppString)
+								|| (attr.getLGType() == FieldTypeS.Normal && attr.getMyDataType() == DataType.AppString && attr.getUIContralType() == UIContralType.DDL))
+							dataTableDtl = myds.GetTableByName(attr.getUIBindKey());
+						if (dataTableDtl == null)
+							continue;
+						for(DataRow dr : dataTableDtl.Rows)
+						{
+							endtl = new GEDtl(dtl.getNo());
+							endtl.ResetDefaultVal();
+							endtl.SetValByKey(keyOfEn, dr.getValue(0));
+							if (mapAttrs.contains(dtl.getNo() + "_" + keyOfEn + "T"))
+								endtl.SetValByKey(keyOfEn + "T", dr.getValue(1));
+							endtl.setRefPK(pkval.toString());
+							endtl.setFID(en.GetValInt64ByKey("FID"));
+							endtl.InsertAsOID(DBAccess.GenerOID(dtl.getPTable()));
+						}
+
+					}
+				}
+				//2.从表装载填充
+				MapExt mapExtDtl = new MapExt();
+				mapExtDtl.Retrieve(MapExtAttr.ExtModel, MapExtXmlList.PageLoadFullDtl, MapExtAttr.FK_MapData, dtl.getNo());
+				if (mapExtDtl != null && mapExtDtl.getDoWay().equals("None") == false && DataType.IsNullOrEmpty(mapExtDtl.getDoc()) == false) {
+					String paras = "";
+					bp.en.Row row = en.getRow();
+					for(String key : row.keySet())
+					{
+						//值为空或者null不替换
+						if (row.GetValByKey(key) == null || row.GetValByKey(key).equals("") == true)
+							continue;
+						paras += "@" + key + "=" + row.GetValByKey(key).toString();
+					}
+					mapExtDtl.SetValByKey("Tag5", mapExtDtl.getDoWay());
+					mapExtDtl.SetValByKey("Tag1", dtl.getNo());
+					mapExtDtl.GetFullDataDtl(paras, en.GetValStringByKey("OID"));
+				}
+
+				dtDtl = GetDtlInfo(dtl, en, pkval.toString());
+			}
+
 			// 为明细表设置默认值.
 			MapAttrs mattrs = new MapAttrs(dtl.getNo());
-			for (MapAttr attr : mattrs.ToJavaList())
+			for(MapAttr attr : mattrs.ToJavaList())
 			{
 				//处理它的默认值.
 				if (attr.getDefValReal().contains("@") == false)
-				{
 					continue;
-				}
 
-				for (DataRow dr : dtDtl.Rows)
-				{
-					dr.setValue(attr.getKeyOfEn(), attr.getDefVal());
-				}
+				for(DataRow dr : dtDtl.Rows)
+				  dr.setValue(attr.getKeyOfEn(),attr.getDefVal());
 			}
 
-			dtDtl.TableName = (dtl.getAlias() == null || dtl.getAlias().isEmpty() ? dtl.getNo() : dtl.getAlias()); //edited by liuxc,2017-10-10.如果有别名，则使用别名，没有则使用No
+			dtDtl.TableName = dtl.getNo(); //edited by liuxc,2017-10-10.如果有别名，则使用别名，没有则使用No
 			myds.Tables.add(dtDtl); //加入这个明细表, 如果没有数据，xml体现为空.
 		}
+       // 从表数据
 
-			///#endregion 从表数据
-
-
-			///#region 主表的 外键表/枚举
-		dtMapAttr = myds.GetTableByName("Sys_MapAttr");
+       // 主表的 外键表 / 枚举
+		dtMapAttr = myds.get("Sys_MapAttr");
 		mes = md.getMapExts();
-		for (DataRow dr : dtMapAttr.Rows)
+		for(DataRow dr : dtMapAttr.Rows)
 		{
-			String uiBindKey = dr.getValue("UIBindKey") instanceof String ? (String)dr.getValue("UIBindKey") : null;
+			String uiBindKey = dr.getValue("UIBindKey").toString();
 			if (DataType.IsNullOrEmpty(uiBindKey) == true)
-			{
 				continue;
-			}
 
 			String myPK = dr.getValue("MyPK").toString();
 			String lgType = dr.getValue("LGType").toString();
-
-			if (lgType.equals("1"))
-			{
+			if (lgType.equals("1")) {
 				// 如果是枚举值, 判断是否存在.,
-				if (myds.contains(uiBindKey) == true)
-				{
+				if (myds.Tables.contains(uiBindKey) == true)
 					continue;
-				}
 
 				String mysql = "SELECT IntKey AS No, Lab as Name FROM " + bp.sys.base.Glo.SysEnum() + " WHERE EnumKey='" + uiBindKey + "' ORDER BY IntKey ";
 				DataTable dtEnum = DBAccess.RunSQLReturnTable(mysql);
@@ -745,51 +775,43 @@ public class CCFormAPI extends Dev2Interface
 			}
 
 			if (lgType.equals("2") == false)
-			{
 				continue;
-			}
 
 			String UIIsEnable = dr.getValue("UIIsEnable").toString();
 			if (UIIsEnable.equals("0"))
-			{
 				continue;
-			}
 
 			// 检查是否有下拉框自动填充。
 			String keyOfEn = dr.getValue("KeyOfEn").toString();
 			String fk_mapData = dr.getValue("FK_MapData").toString();
 
-
-				///#region 处理下拉框数据范围. for 小杨.
-			Object tempVar4 = mes.GetEntityByKey(MapExtAttr.ExtType, MapExtXmlList.AutoFullDLL, MapExtAttr.AttrOfOper, keyOfEn);
-			me = tempVar4 instanceof MapExt ? (MapExt)tempVar4 : null;
-			if (me != null)
-			{
-				Object tempVar5 = me.getDoc();
-				String fullSQL = tempVar5 instanceof String ? (String)tempVar5 : null;
+           // 处理下拉框数据范围.for 小杨.
+				me = (MapExt)mes.GetEntityByKey(MapExtAttr.ExtType, MapExtXmlList.AutoFullDLL, MapExtAttr.AttrOfOper, keyOfEn);
+			if (me != null && me.getDoWay().equals("0") == false) {
+				String fullSQL = me.getDoc();
+				if (DataType.IsNullOrEmpty(fullSQL) == true)
+					throw new Exception("err@没有给AutoFullDLL配置SQL：MapExt：=" + me.getMyPK() + ",原始的配置SQL为:" + me.getDoc());
 				fullSQL = fullSQL.replace("~", ",");
-				fullSQL = Glo.DealExp(fullSQL, en, null);
+				fullSQL = bp.wf.Glo.DealExp(fullSQL, en, null);
 				dt = DBAccess.RunSQLReturnTable(fullSQL);
-				dt.TableName = myPK; //可能存在隐患，如果多个字段，绑定同一个表，就存在这样的问题.
+				dt.setTableName(myPK); //可能存在隐患，如果多个字段，绑定同一个表，就存在这样的问题.
 				myds.Tables.add(dt);
 				continue;
 			}
+           //endregion 处理下拉框数据范围.
 
-				///#endregion 处理下拉框数据范围.
-
-			dt = bp.pub.PubClass.GetDataTableByUIBineKey(uiBindKey, null);
+			dt = bp.pub.PubClass.GetDataTableByUIBineKey(uiBindKey);
 			dt.TableName = uiBindKey;
 			myds.Tables.add(dt);
 		}
-
-			///#endregion 主表的 外键表/枚举
+        //endregion 主表的 外键表 / 枚举
 
 		String name = "";
-		for (DataTable item : myds.Tables)
+		for(DataTable item : myds.Tables)
 		{
 			name += item.TableName + ",";
 		}
-		//返回生成的dataset.
+        //返回生成的dataset.
 		return myds;
 	}
 	/**
@@ -823,7 +845,7 @@ public class CCFormAPI extends Dev2Interface
 		DataTable dt = null;
 		String sql = item.getDoc();
 		/* 如果有填充主表的sql  */
-		sql = Glo.DealExp(sql, en, null);
+		sql = bp.wf.Glo.DealExp(sql, en, null);
 		String fk_dbSrc = item.getDBSrcNo();
 		//填充方式，0=sql，1=url,2=CCFromRef.js , 3=webapi
 		String doWay = item.getDBType();
@@ -944,7 +966,7 @@ public class CCFormAPI extends Dev2Interface
 			try
 			{
 				//post方式请求数据
-				String postData = HttpClientUtil.doPost(apiUrl,null, headerMap);
+				String postData = bp.tools.HttpClientUtil.doPost(apiUrl,null, headerMap);
 				//数据序列化
 				JSONObject jsonData = JSONObject.fromObject(postData);
 				//code=200，表示请求成功，否则失败
@@ -1033,7 +1055,7 @@ public class CCFormAPI extends Dev2Interface
 					}
 					catch (RuntimeException ex)
 					{
-						Entity tempVar = gedtls.getNewEntity();
+						bp.en.Entity tempVar = gedtls.getNewEntity();
 						(tempVar instanceof GEDtl ? (GEDtl)tempVar : null).CheckPhysicsTable();
 					}
 					//获取从表数据
@@ -1051,7 +1073,7 @@ public class CCFormAPI extends Dev2Interface
 						//执行数据插入
 						for (DataRow dr : dtlDt.Rows)
 						{
-							Entity tempVar2 = gedtls.getNewEntity();
+							bp.en.Entity tempVar2 = gedtls.getNewEntity();
 							GEDtl gedtl = tempVar2 instanceof GEDtl ? (GEDtl)tempVar2 : null;
 							for (DataColumn dc : dt.Columns)
 							{
@@ -1175,7 +1197,7 @@ public class CCFormAPI extends Dev2Interface
 				}
 				catch (RuntimeException ex)
 				{
-					Entity tempVar3 = gedtls.getNewEntity();
+					bp.en.Entity tempVar3 = gedtls.getNewEntity();
 					(tempVar3 instanceof GEDtl ? (GEDtl)tempVar3 : null).CheckPhysicsTable();
 				}
 
@@ -1191,7 +1213,7 @@ public class CCFormAPI extends Dev2Interface
 
 				for (DataRow dr : dt.Rows)
 				{
-					Entity tempVar4 = gedtls.getNewEntity();
+					bp.en.Entity tempVar4 = gedtls.getNewEntity();
 					GEDtl gedtl = tempVar4 instanceof GEDtl ? (GEDtl)tempVar4 : null;
 					for (DataColumn dc : dt.Columns)
 					{
@@ -1240,7 +1262,7 @@ public class CCFormAPI extends Dev2Interface
 				if (DataType.IsNullOrEmpty(data) == true)
 					throw new RuntimeException("主表填充失败:没有获取到数据");
 				//data转换成JSON
-				dt = Json.ToDataTable(data);
+				dt = bp.tools.Json.ToDataTable(data);
 				if (dt.Rows.size() == 1)
 				{
 					DataRow dr = dt.Rows.get(0);
@@ -1325,27 +1347,27 @@ public class CCFormAPI extends Dev2Interface
 	 @return
 	*/
 
-	public static FrmAttachmentDBs GenerFrmAttachmentDBs(FrmAttachment athDesc, String pkval, String FK_FrmAttachment, long workid, long fid, long pworkid, boolean isContantSelf, int fk_node) throws Exception {
+	public static bp.sys.FrmAttachmentDBs GenerFrmAttachmentDBs(FrmAttachment athDesc, String pkval, String FK_FrmAttachment, long workid, long fid, long pworkid, boolean isContantSelf, int fk_node) throws Exception {
 		return GenerFrmAttachmentDBs(athDesc, pkval, FK_FrmAttachment, workid, fid, pworkid, isContantSelf, fk_node, null);
 	}
 
-	public static FrmAttachmentDBs GenerFrmAttachmentDBs(FrmAttachment athDesc, String pkval, String FK_FrmAttachment, long workid, long fid, long pworkid, boolean isContantSelf) throws Exception {
+	public static bp.sys.FrmAttachmentDBs GenerFrmAttachmentDBs(FrmAttachment athDesc, String pkval, String FK_FrmAttachment, long workid, long fid, long pworkid, boolean isContantSelf) throws Exception {
 		return GenerFrmAttachmentDBs(athDesc, pkval, FK_FrmAttachment, workid, fid, pworkid, isContantSelf, 0, null);
 	}
 
-	public static FrmAttachmentDBs GenerFrmAttachmentDBs(FrmAttachment athDesc, String pkval, String FK_FrmAttachment, long workid, long fid, long pworkid) throws Exception {
+	public static bp.sys.FrmAttachmentDBs GenerFrmAttachmentDBs(FrmAttachment athDesc, String pkval, String FK_FrmAttachment, long workid, long fid, long pworkid) throws Exception {
 		return GenerFrmAttachmentDBs(athDesc, pkval, FK_FrmAttachment, workid, fid, pworkid, true, 0, null);
 	}
 
-	public static FrmAttachmentDBs GenerFrmAttachmentDBs(FrmAttachment athDesc, String pkval, String FK_FrmAttachment, long workid, long fid) throws Exception {
+	public static bp.sys.FrmAttachmentDBs GenerFrmAttachmentDBs(FrmAttachment athDesc, String pkval, String FK_FrmAttachment, long workid, long fid) throws Exception {
 		return GenerFrmAttachmentDBs(athDesc, pkval, FK_FrmAttachment, workid, fid, 0, true, 0, null);
 	}
 
-	public static FrmAttachmentDBs GenerFrmAttachmentDBs(FrmAttachment athDesc, String pkval, String FK_FrmAttachment, long workid) throws Exception {
+	public static bp.sys.FrmAttachmentDBs GenerFrmAttachmentDBs(FrmAttachment athDesc, String pkval, String FK_FrmAttachment, long workid) throws Exception {
 		return GenerFrmAttachmentDBs(athDesc, pkval, FK_FrmAttachment, workid, 0, 0, true, 0, null);
 	}
 
-	public static FrmAttachmentDBs GenerFrmAttachmentDBs(FrmAttachment athDesc, String pkval, String FK_FrmAttachment) throws Exception {
+	public static bp.sys.FrmAttachmentDBs GenerFrmAttachmentDBs(FrmAttachment athDesc, String pkval, String FK_FrmAttachment) throws Exception {
 		return GenerFrmAttachmentDBs(athDesc, pkval, FK_FrmAttachment, 0, 0, 0, true, 0, null);
 	}
 
@@ -1371,7 +1393,7 @@ public class CCFormAPI extends Dev2Interface
 			}
 			else
 			{
-				ctrlWayId = Dev2Interface.GetAthRefPKVal(workid, pworkid, fid, fk_node, fk_mapData, athDesc);
+				ctrlWayId = bp.wf.Dev2Interface.GetAthRefPKVal(workid, pworkid, fid, fk_node, fk_mapData, athDesc);
 			}
 		}
 
@@ -1606,7 +1628,7 @@ public class CCFormAPI extends Dev2Interface
 				Object tempVar2 = me.getDoc();
 				String fullSQL = tempVar2 instanceof String ? (String)tempVar2 : null;
 				fullSQL = fullSQL.replace("~", "'");
-				fullSQL = Glo.DealExp(fullSQL, en, null);
+				fullSQL = bp.wf.Glo.DealExp(fullSQL, en, null);
 
 				if (DataType.IsNullOrEmpty(fullSQL) == true)
 				{
@@ -1713,7 +1735,7 @@ public class CCFormAPI extends Dev2Interface
 				int i = ver.Retrieve(FrmDBVerAttr.TrackID,trackID);
 				if(i==1){
 					String dtlStr = DBAccess.GetBigTextFromDB("Sys_FrmDBVer", "MyPK", ver.getMyPK(), "FrmDtlDB");
-					DataSet dtlDS = Json.ToDataSet(dtlStr);
+					DataSet dtlDS = bp.tools.Json.ToDataSet(dtlStr);
 					dtDtl = dtlDS.GetTableByName(dtl.getNo());
 				}
 			}else{
@@ -1774,25 +1796,25 @@ public class CCFormAPI extends Dev2Interface
 				}
 			}
 			//2.从表装载填充
-			Object tempVar3 = mes.GetEntityByKey("ExtModel", MapExtXmlList.PageLoadFullDtl);
-			me = tempVar3 instanceof MapExt ? (MapExt)tempVar3 : null;
-			if (me != null && me.getDoWay().equals("None")==false && DataType.IsNullOrEmpty(me.getDoc()) == false)
+			MapExt mapExtDtl = new MapExt();
+			mapExtDtl.Retrieve(MapExtAttr.ExtModel, MapExtXmlList.PageLoadFullDtl, MapExtAttr.FK_MapData, dtl.getNo());
+			if (mapExtDtl != null && mapExtDtl.getDoWay().equals("None") == false && DataType.IsNullOrEmpty(mapExtDtl.getDoc()) == false)
 			{
 				String paras = "";
 				Row row = en.getRow();
 				for (String key : row.keySet())
 				{
 					//值为空或者null不替换
-					if (row.get(key) == null || row.get(key).equals("") == true || key.equals("OID"))
+					if (row.get(key) == null || row.get(key).equals("") == true)
 						continue;
-					paras += "@"+key+"=" + row.GetValStrByKey(key);
+					paras += "@" + key + "=" + row.get(key).toString();
 				}
-				me.SetValByKey("Tag5", me.getDoWay());
-				me.SetValByKey("Tag1", dtl.getNo());
-				me.GetFullDataDtl(paras, en.GetValStringByKey("OID"));
+				mapExtDtl.SetValByKey("Tag5", mapExtDtl.getDoWay());
+				mapExtDtl.SetValByKey("Tag1", dtl.getNo());
+				mapExtDtl.GetFullDataDtl(paras, en.GetValStringByKey("OID"));
 			}
 
-		   dtDtl = GetDtlInfo(dtl, en, dtlRefPKVal);
+			dtDtl = GetDtlInfo(dtl, en, pkval.toString());
 		}
 
 
@@ -1846,28 +1868,28 @@ public class CCFormAPI extends Dev2Interface
 			switch (dtl.getDtlOpenType())
 			{
 				case ForEmp: // 按人员来控制.
-					qo.AddWhere(GEDtlAttr.RefPK, dtlRefPKVal);
+					qo.AddWhere(dtl.getDtlOpenField(), dtlRefPKVal);
 					qo.addAnd();
 					qo.AddWhere(GEDtlAttr.Rec, WebUser.getNo());
 					break;
 				case ForWorkID: // 按工作ID来控制
 				case ForPWorkID:
-					qo.AddWhere(GEDtlAttr.RefPK, dtlRefPKVal);
+					qo.AddWhere(dtl.getDtlOpenField(), dtlRefPKVal);
 
 					break;
 				case ForFID: // 按工作ID来控制
-					qo.AddWhere(GEDtlAttr.FID, dtlRefPKVal);
+					qo.AddWhere(dtl.getDtlOpenField(), dtlRefPKVal);
 					break;
 				case ForWorkIDAndSpecEmpNo: // 按工作ID来控制
-					qo.AddWhere(GEDtlAttr.RefPK, dtlRefPKVal);
+					qo.AddWhere(dtl.getDtlOpenField(), dtlRefPKVal);
 					qo.addAnd();
-					String attr = dtl.GetParaString("DtlOpenPara");
+					String attr = dtl.getDtlOpenPara();
 					if (DataType.IsNullOrEmpty(attr) == true)
 						throw new Exception("err@当前数据显示规则按照ForWorkIDAndSpecEmpNo计算，但是您没有设置人员账号字段名称,");
 					qo.AddWhere(attr, WebUser.getNo());
 					break;
 				default:
-					qo.AddWhere(GEDtlAttr.RefPK, dtlRefPKVal);
+					qo.AddWhere(dtl.getDtlOpenField(), dtlRefPKVal);
 					break;
 			}
 
@@ -1875,7 +1897,7 @@ public class CCFormAPI extends Dev2Interface
 			String exp = dtl.getFilterSQLExp();
 			if (DataType.IsNullOrEmpty(exp) == false)
 			{
-				exp = Glo.DealExp(exp, en);
+				exp = bp.wf.Glo.DealExp(exp, en);
 				exp = exp.replace("''", "'");
 
 				if (exp.substring(0, 5).toLowerCase().contains("and") == false)
@@ -2009,7 +2031,7 @@ public class CCFormAPI extends Dev2Interface
 		String exp = dtl.getFilterSQLExp();
 		if (DataType.IsNullOrEmpty(exp) == false)
 		{
-			exp = Glo.DealExp(exp, en);
+			exp = bp.wf.Glo.DealExp(exp, en);
 			exp = exp.replace("''", "'");
 
 			if (exp.substring(0, 5).toLowerCase().contains("and") == false)
@@ -2033,7 +2055,7 @@ public class CCFormAPI extends Dev2Interface
 		if(pageIdx == 0){
 			qo.DoQuery();
 			dt = dtls.ToDataTableField();
-			return Json.ToJson(dt);
+			return bp.tools.Json.ToJson(dt);
 		}
 		int pageSize = dtl.GetParaInt("PageSize");
 		if(SystemConfig.getAppCenterDBType() == DBType.MSSQL){
@@ -2057,7 +2079,7 @@ public class CCFormAPI extends Dev2Interface
 		DataSet ds = new DataSet();
 		ds.Tables.add(dt);
 		ds.Tables.add(dtCount);
-		return Json.ToJson(ds);
+		return bp.tools.Json.ToJson(ds);
 
 	}
 	public static int GetDtlCount(MapDtl dtl, Entity en, String dtlRefPKVal, boolean isReload,String paras) throws Exception {
@@ -2138,7 +2160,7 @@ public class CCFormAPI extends Dev2Interface
 			String exp = dtl.getFilterSQLExp();
 			if (DataType.IsNullOrEmpty(exp) == false)
 			{
-				exp = Glo.DealExp(exp, en);
+				exp = bp.wf.Glo.DealExp(exp, en);
 				exp = exp.replace("''", "'");
 
 				if (exp.substring(0, 5).toLowerCase().contains("and") == false)

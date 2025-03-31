@@ -44,9 +44,9 @@ public class NodeStations extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<NodeStation> ToJavaList()
+	public final java.util.List<NodeStation> ToJavaList()
 	{
-		return (List<NodeStation>)(Object)this;
+		return (java.util.List<NodeStation>)(Object)this;
 	}
 	/** 
 	 转化成list

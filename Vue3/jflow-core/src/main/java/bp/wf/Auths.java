@@ -29,9 +29,9 @@ public class Auths extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<Auth> ToJavaList()
+	public final java.util.List<Auth> ToJavaList()
 	{
-		return (List<Auth>)(Object)this;
+		return (java.util.List<Auth>)(Object)this;
 	}
 	/** 
 	 转化成list

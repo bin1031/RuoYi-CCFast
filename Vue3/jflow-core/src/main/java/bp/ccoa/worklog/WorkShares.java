@@ -58,9 +58,9 @@ public class WorkShares extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<WorkShare> ToJavaList()
+	public final java.util.List<WorkShare> ToJavaList()
 	{
-		return (List<WorkShare>)(Object)this;
+		return (java.util.List<WorkShare>)(Object)this;
 	}
 	/** 
 	 转化成list

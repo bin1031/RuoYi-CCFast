@@ -35,9 +35,9 @@ public class Selectors extends Entities
 	 
 	 @return List
 	*/
-	public final List<Selector> ToJavaList()
+	public final java.util.List<Selector> ToJavaList()
 	{
-		return (List<Selector>)(Object)this;
+		return (java.util.List<Selector>)(Object)this;
 	}
 	/** 
 	 转化成list

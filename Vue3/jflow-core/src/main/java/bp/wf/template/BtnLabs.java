@@ -29,9 +29,9 @@ public class BtnLabs extends Entities
 	 
 	 @return List
 	*/
-	public final List<BtnLab> ToJavaList()
+	public final java.util.List<BtnLab> ToJavaList()
 	{
-		return (List<BtnLab>)(Object)this;
+		return (java.util.List<BtnLab>)(Object)this;
 	}
 	/** 
 	 转化成list

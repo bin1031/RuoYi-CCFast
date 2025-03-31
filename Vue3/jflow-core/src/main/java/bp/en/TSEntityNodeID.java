@@ -4,7 +4,7 @@ import bp.da.*;
 import bp.*;
 import java.util.*;
 
-/** 
+/**
  通用NodeID实体
 */
 public class TSEntityNodeID extends Entity
@@ -17,7 +17,7 @@ public class TSEntityNodeID extends Entity
 	public final void setNodeID(int value){
 		this.SetValByKey("NodeID", value);
 	}
-	/** 
+	/**
 	 主键
 	*/
 	@Override
@@ -30,17 +30,17 @@ public class TSEntityNodeID extends Entity
 	{
 		return "NodeID";
 	}
-	/** 
+	/**
 	 转化为类.
-	 
-	 @return 
+
+	 @return
 	*/
 	@Override
 	public String toString()
 	{
 		return this._TSclassID;
 	}
-	/** 
+	/**
 	 主键ID
 	*/
 	@Override
@@ -48,7 +48,7 @@ public class TSEntityNodeID extends Entity
 	{
 		return this._TSclassID;
 	}
-	/** 
+	/**
 	 通用NodeID实体
 	*/
 	public TSEntityNodeID()
@@ -57,14 +57,14 @@ public class TSEntityNodeID extends Entity
 		bp.port.StationType en = new bp.port.StationType();
 		this.set_enMap(en.get_enMap());
 	}
-	/** 
+	/**
 	 主键
 	*/
 	public String _TSclassID = null;
 
-	/** 
+	/**
 	 通用NodeID实体
-	 
+
 	 @param _TSclassID 类ID
 	*/
 	public TSEntityNodeID(String _TSclassID)
@@ -72,9 +72,9 @@ public class TSEntityNodeID extends Entity
 		this._TSclassID = _TSclassID;
 		this.set_enMap(bp.ents.Glo.GenerMap(_TSclassID));
 	}
-	/** 
+	/**
 	 通用NodeID实体
-	 
+
 	 @param classID 表单ID
 	 @param pk
 	*/
@@ -82,14 +82,19 @@ public class TSEntityNodeID extends Entity
 		this._TSclassID = classID;
 		this.set_enMap(bp.ents.Glo.GenerMap(_TSclassID));
 		this.setNodeID(pk);
-		this.Retrieve();
+		try{
+			this.Retrieve();
+		}catch(Exception ex){
+			this.CheckPhysicsTable();
+			this.Retrieve();
+		}
 	}
 
 		///#endregion
 
 
 		///#region 构造映射.
-	/** 
+	/**
 	 重写基类方法
 	*/
 	@Override
@@ -108,7 +113,7 @@ public class TSEntityNodeID extends Entity
 		this.set_enMap(bp.ents.Glo.GenerMap(this._TSclassID));
 		return this.get_enMap();
 	}
-	/** 
+	/**
 	 TSEntityNodeIDs
 	*/
 	@Override

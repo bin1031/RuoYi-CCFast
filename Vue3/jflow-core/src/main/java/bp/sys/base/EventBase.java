@@ -112,7 +112,7 @@ public abstract class EventBase
 		{
 			return this.GetValInt("FK_Node");
 		}
-		catch (Exception e)
+		catch (java.lang.Exception e)
 		{
 			return 0;
 		}

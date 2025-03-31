@@ -88,7 +88,7 @@ public class WorkReturn
 		//如果退回的节点为0,就求出可以退回的唯一节点.
 		if (returnToNodeID == 0)
 		{
-			DataTable dt = Dev2Interface.DB_GenerWillReturnNodes(workID);
+			DataTable dt = bp.wf.Dev2Interface.DB_GenerWillReturnNodes(workID);
 			if (dt.Rows.size() == 0)
 			{
 				throw new RuntimeException("err@当前节点不允许退回，系统根据退回规则没有找到可以退回的到的节点。");
@@ -136,7 +136,7 @@ public class WorkReturn
 	private void DeleteSpanNodesGenerWorkerListData() throws Exception {
 		if (this.IsBackTrack == true)
 		{
-			String sql = "UPDATE  WF_GenerWorkerlist SET IsPass=1,IsRead=1,RDT='" + DataType.getCurrentDateTime() + "' WHERE  FK_Emp='" + WebUser.getNo() + "' AND  WorkID=" + this.WorkID + " AND FK_Node=" + this.HisNode.getNodeID();
+			String sql = "UPDATE  WF_GenerWorkerlist SET IsPass=1,IsRead=1,RDT='" + DataType.getCurrentDateTimess() + "' WHERE  FK_Emp='" + WebUser.getNo() + "' AND  WorkID=" + this.WorkID + " AND FK_Node=" + this.HisNode.getNodeID();
 			int i = DBAccess.RunSQL(sql);
 			if (i == 0)
 			{
@@ -481,10 +481,10 @@ public class WorkReturn
 			///#endregion
 
 		//删除当前的流程.
-		Dev2Interface.Flow_DoDeleteFlowByReal(this.WorkID, true);
+		bp.wf.Dev2Interface.Flow_DoDeleteFlowByReal(this.WorkID, true);
 
 		//设置当前为未读的状态.
-		Dev2Interface.Node_SetWorkUnRead(gwfP.getWorkID());
+		bp.wf.Dev2Interface.Node_SetWorkUnRead(gwfP.getWorkID());
 
 		//退回后发送的消息事件
 		PushMsgs pms = new PushMsgs();
@@ -541,7 +541,7 @@ public class WorkReturn
 		String delSubThreadInfo = "\t\n";
 		for (GenerWorkFlow mygwf : gwfs.ToJavaList())
 		{
-			Dev2Interface.Node_FHL_KillSubFlow(mygwf.getWorkID());
+			bp.wf.Dev2Interface.Node_FHL_KillSubFlow(mygwf.getWorkID());
 			delSubThreadInfo += mygwf.getTitle() + "\t\n";
 		}
 
@@ -656,7 +656,7 @@ public class WorkReturn
 		if (isNeedDeleteSpanNodes)
 		{
 			//获得可以退回的节点，这个节点是有顺序的.
-			DataTable dt = Dev2Interface.DB_GenerWillReturnNodes(this.WorkID);
+			DataTable dt = bp.wf.Dev2Interface.DB_GenerWillReturnNodes(this.WorkID);
 			boolean isDelBegin = false;
 			for (DataRow dr : dt.Rows)
 			{
@@ -686,7 +686,7 @@ public class WorkReturn
 		NodeWorkCheck fwc = new NodeWorkCheck(this.HisNode.getNodeID());
 		if (fwc.getFWCIsShowReturnMsg() == 0)
 		{
-			Dev2Interface.DeleteCheckInfo(this.HisNode.getFlowNo(), this.WorkID, this.HisNode.getNodeID());
+			bp.wf.Dev2Interface.DeleteCheckInfo(this.HisNode.getFlowNo(), this.WorkID, this.HisNode.getNodeID());
 		}
 
 		//删除审核组件设置"协作模式下操作员显示顺序”为"按照接受人员列表先后顺序(官职大小)"，而生成的待审核轨迹信息
@@ -1255,7 +1255,7 @@ public class WorkReturn
 		// 计算出来 退回到节点的应完成时间.
 		GenerWorkFlow gwf = new GenerWorkFlow(this.WorkID);
 		//更新节点设置他的状态.
-		DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET IsPass=1 WHERE WorkID =" + gwf.getWorkID() + "  AND FK_Node=" + gwf.getNodeID());
+		bp.da.DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET IsPass=1 WHERE WorkID =" + gwf.getWorkID() + "  AND FK_Node=" + gwf.getNodeID());
 		Date dtOfShould = new Date(); // LocalDateTime.MIN;
 
 		//增加天数. 考虑到了节假日.
@@ -1682,7 +1682,7 @@ public class WorkReturn
 			//  WF.Port.WFEmp wfemp = new bp.port.WFEmp(wn.getHisWork().Rec);
 			String title = String.format("工作退回：流程:%1$s.工作:%2$s,退回人:%3$s,需您处理", wn.getHisNode().getFlowName(), wn.getHisNode().getName(), WebUser.getName());
 
-			Dev2Interface.Port_SendMsg(wn.getHisWork().getRec(), title, msg, "RESub" + backtoNodeID + "_" + this.WorkID, SMSMsgType.SendSuccess, nd.getFlowNo(), nd.getNodeID(), this.WorkID, this.FID);
+			bp.wf.Dev2Interface.Port_SendMsg(wn.getHisWork().getRec(), title, msg, "RESub" + backtoNodeID + "_" + this.WorkID, bp.wf.SMSMsgType.SendSuccess, nd.getFlowNo(), nd.getNodeID(), this.WorkID, this.FID);
 		}
 		return wn;
 	}

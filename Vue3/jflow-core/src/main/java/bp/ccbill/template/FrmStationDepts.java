@@ -44,9 +44,9 @@ public class FrmStationDepts extends EntitiesMM
 	 
 	 @return List
 	*/
-	public final List<FrmStationDept> ToJavaList()
+	public final java.util.List<FrmStationDept> ToJavaList()
 	{
-		return (List<FrmStationDept>)(Object)this;
+		return (java.util.List<FrmStationDept>)(Object)this;
 	}
 	/** 
 	 转化成list

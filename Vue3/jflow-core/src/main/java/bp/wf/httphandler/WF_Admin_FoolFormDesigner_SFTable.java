@@ -81,7 +81,7 @@ public class WF_Admin_FoolFormDesigner_SFTable extends bp.difference.handler.Dir
 
 				dt.Rows.add(dr);
 			}
-			catch (Exception e)
+			catch (java.lang.Exception e)
 			{
 
 			}

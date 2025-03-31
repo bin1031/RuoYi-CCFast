@@ -51,7 +51,7 @@ public class EntityDBAccess
 			return 0;
 		}
 
-		Paras paras = SqlBuilder.GenerParas(en, keys);
+		bp.da.Paras paras = SqlBuilder.GenerParas(en, keys);
 		String sql = en.getSQLCache().GetUpdateSQL(en, keys);
 		try
 		{

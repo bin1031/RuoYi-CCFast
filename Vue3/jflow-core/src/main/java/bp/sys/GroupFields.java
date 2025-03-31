@@ -97,9 +97,9 @@ public class GroupFields extends EntitiesOID
 	 
 	 @return List
 	*/
-	public final List<GroupField> ToJavaList()
+	public final java.util.List<GroupField> ToJavaList()
 	{
-		return (List<GroupField>)(Object)this;
+		return (java.util.List<GroupField>)(Object)this;
 	}
 	/** 
 	 转化成list

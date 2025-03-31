@@ -29,9 +29,9 @@ public class Emps extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<Emp> ToJavaList()
+	public final java.util.List<Emp> ToJavaList()
 	{
-		return (List<Emp>)(Object)this;
+		return (java.util.List<Emp>)(Object)this;
 	}
 	/** 
 	 转化成list

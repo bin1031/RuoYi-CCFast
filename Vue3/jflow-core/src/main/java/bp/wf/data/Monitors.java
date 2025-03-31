@@ -33,9 +33,9 @@ public class Monitors extends Entities
 	 
 	 @return List
 	*/
-	public final List<Monitor> ToJavaList()throws Exception
+	public final java.util.List<Monitor> ToJavaList()throws Exception
 	{
-		return (List<Monitor>)(Object)this;
+		return (java.util.List<Monitor>)(Object)this;
 	}
 	/** 
 	 转化成list

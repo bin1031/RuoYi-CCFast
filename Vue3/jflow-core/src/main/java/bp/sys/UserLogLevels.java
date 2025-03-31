@@ -34,9 +34,9 @@ public class UserLogLevels extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<UserLogLevel> ToJavaList()
+	public final java.util.List<UserLogLevel> ToJavaList()
 	{
-		return (List<UserLogLevel>)(Object)this;
+		return (java.util.List<UserLogLevel>)(Object)this;
 	}
 	/** 
 	 转化成list

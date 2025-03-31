@@ -99,7 +99,7 @@ public class WF_CCBill_API extends bp.difference.handler.DirectoryPageBase
 		int i = en.Retrieve("BillNo", billNo);
 		if (i == 0)
 		{
-			long workid = Dev2Interface.CreateBlankBillID(this.getFrmID(), WebUser.getNo(), ap.getHisHT(), billNo);
+			long workid = bp.ccbill.Dev2Interface.CreateBlankBillID(this.getFrmID(), WebUser.getNo(), ap.getHisHT(), billNo);
 			en = new GEEntityOID(this.getFrmID(), workid);
 			if (DataType.IsNullOrEmpty(paras) == false)
 			{

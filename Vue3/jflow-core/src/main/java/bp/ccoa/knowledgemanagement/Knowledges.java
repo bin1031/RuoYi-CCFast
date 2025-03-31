@@ -112,9 +112,9 @@ public class Knowledges extends EntitiesNoName
 
 	 @return List
 	*/
-	public final List<Knowledge> ToJavaList()
+	public final java.util.List<Knowledge> ToJavaList()
 	{
-		return (List<Knowledge>)(Object)this;
+		return (java.util.List<Knowledge>)(Object)this;
 	}
 	/**
 	 转化成list

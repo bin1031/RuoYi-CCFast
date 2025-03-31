@@ -732,6 +732,10 @@ public class BtnLab extends Entity
 	public final boolean getTZWorkerEnable(){
 		return this.GetValBooleanByKey("TZWorkerEnable");
 	}
+
+	public final boolean getPrintPDFAndBBSEnable()  {
+		return this.GetValBooleanByKey(BtnAttr.PrintPDFAndBBSEnable);
+	}
 	public final int getTZWorkerRole(){
 		return this.GetValIntByKey("TZWorkerRole");
 	}
@@ -1080,6 +1084,7 @@ public class BtnLab extends Entity
 		map.AddTBString(BtnAttr.PrintPDFLab, "打印pdf", "打印pdf标签", true, false, 0, 50, 10, false);
 		map.AddBoolean(BtnAttr.PrintPDFEnable, false, "(打印pdf)是否启用", true, true);
 		map.SetHelperUrl(BtnAttr.PrintPDFLab, "https://gitee.com/opencc/JFlow/wikis/pages/preview?sort_id=3979894&doc_id=31094"); //增加帮助
+		map.AddBoolean(BtnAttr.PrintPDFAndBBSEnable, false, "(打印pdf)是否打印评论", true, true);
 
 		// add 2020.5.25 for 交投集团.
 		map.AddBoolean(BtnAttr.PrintPDFMyView, false, "(打印pdf)显示在查看器工具栏?", true, true, false);

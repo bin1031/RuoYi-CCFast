@@ -39,9 +39,9 @@ public class MapAttrSFSQLs extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<MapAttrSFSQL> ToJavaList()
+	public final java.util.List<MapAttrSFSQL> ToJavaList()
 	{
-		return (List<MapAttrSFSQL>)(Object)this;
+		return (java.util.List<MapAttrSFSQL>)(Object)this;
 	}
 	/** 
 	 转化成list

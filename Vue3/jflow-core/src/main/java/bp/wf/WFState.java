@@ -57,7 +57,7 @@ public enum WFState
 	 非常完成(中间节点完成)
 	 */
 	CompleteByNode(11);
-	public static final int SIZE = Integer.SIZE;
+	public static final int SIZE = java.lang.Integer.SIZE;
 
 	private int intValue;
 	private static java.util.HashMap<Integer, WFState> mappings;

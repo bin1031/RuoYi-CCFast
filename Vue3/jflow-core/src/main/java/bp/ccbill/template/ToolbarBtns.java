@@ -42,9 +42,9 @@ public class ToolbarBtns extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<ToolbarBtn> ToJavaList()
+	public final java.util.List<ToolbarBtn> ToJavaList()
 	{
-		return (List<ToolbarBtn>)(Object)this;
+		return (java.util.List<ToolbarBtn>)(Object)this;
 	}
 	/** 
 	 转化成list

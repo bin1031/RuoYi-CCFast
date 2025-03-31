@@ -39,9 +39,9 @@ public class FrmNodeJiJians extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<FrmNodeJiJian> ToJavaList()
+	public final java.util.List<FrmNodeJiJian> ToJavaList()
 	{
-		return (List<FrmNodeJiJian>)(Object)this;
+		return (java.util.List<FrmNodeJiJian>)(Object)this;
 	}
 	/** 
 	 转化成list

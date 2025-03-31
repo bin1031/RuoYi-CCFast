@@ -33,9 +33,9 @@ public class FrmFields extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<FrmField> ToJavaList()
+	public final java.util.List<FrmField> ToJavaList()
 	{
-		return (List<FrmField>)(Object)this;
+		return (java.util.List<FrmField>)(Object)this;
 	}
 	/** 
 	 转化成list

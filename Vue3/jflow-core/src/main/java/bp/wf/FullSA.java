@@ -158,7 +158,7 @@ public class FullSA
 
 		if (dt == null)
 		{
-			throw new RuntimeException(Glo.multilingual("@没有找到接收人.", "WorkNode", "not_found_receiver"));
+			throw new RuntimeException(bp.wf.Glo.multilingual("@没有找到接收人.", "WorkNode", "not_found_receiver"));
 		}
 		SelectAccper sa = new SelectAccper();
 		if(dt.Rows.size()!=0){

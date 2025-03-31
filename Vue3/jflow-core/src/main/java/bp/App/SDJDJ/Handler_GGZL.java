@@ -55,10 +55,10 @@ public class Handler_GGZL {
             //入库
             Map<String, String> hMap = new HashMap<>();
             hMap.put("Content-Type", "application/json;charset=UTF-8");
-            Log.DefaultLogWriteLine(LogType.Info, "获取违法广告信息请求json：" + Json.ToJson(importJsonMap));
-            String data= HttpClientUtil.doPost(getWeiFaMsg_url, Json.ToJson(importJsonMap), hMap);
+            bp.da.Log.DefaultLogWriteLine(LogType.Info, "获取违法广告信息请求json：" + bp.tools.Json.ToJson(importJsonMap));
+            String data= HttpClientUtil.doPost(getWeiFaMsg_url, bp.tools.Json.ToJson(importJsonMap), hMap);
             System.out.println(data);
-            Log.DefaultLogWriteLine(LogType.Info, "获取违法广告信息返回结果：" + data);
+            bp.da.Log.DefaultLogWriteLine(LogType.Info, "获取违法广告信息返回结果：" + data);
             JSONObject jd = JSONObject.parseObject(data);
             if (jd.get("code").toString().equals("1")==false)
                 throw new Exception("err@"+jd.get("msg"));
@@ -67,7 +67,7 @@ public class Handler_GGZL {
             }
             JSONArray results = JSONArray.parseArray(jd.get("results").toString());
             FileWriter file;
-            Log.DefaultLogWriteLine(LogType.Info, "项目下载地址：" + temp);
+            bp.da.Log.DefaultLogWriteLine(LogType.Info, "项目下载地址：" + temp);
 
             for (int i = 0; i < results.size(); i++) {
                 JSONObject jsonObject = results.getJSONObject(i);
@@ -98,7 +98,7 @@ public class Handler_GGZL {
             }
         }
         catch (Exception ex){
-            Log.DefaultLogWriteLine(LogType.Info, "数据入库出现异常："+ ex.getMessage());
+            bp.da.Log.DefaultLogWriteLine(LogType.Info, "数据入库出现异常："+ ex.getMessage());
             throw new Exception(ex.getMessage());
         }
     }
@@ -114,7 +114,7 @@ public class Handler_GGZL {
         if (file.exists() == false)
             throw new Exception("err@不存在蓝天云总文件夹");
         //使用蓝天云的账号登录.
-        Dev2Interface.Port_Login("lty");
+        bp.wf.Dev2Interface.Port_Login("lty");
         //获取该目录下一级目录
         File[] files = file.listFiles();
         if (files == null)
@@ -178,18 +178,18 @@ public class Handler_GGZL {
                 //附件上传
                 File fjfile = new File(f.getAbsolutePath() + File.separator + "FJ");
                 if (!fjfile.exists() || !fjfile.isDirectory()) {
-                    Log.DefaultLogWriteLine(LogType.Info, "没有附件地址：" + fjfile);
+                    bp.da.Log.DefaultLogWriteLine(LogType.Info, "没有附件地址：" + fjfile);
                 }else{
                     File[] fjFiles = fjfile.listFiles();
                     for (File fjf : fjFiles) {
                         if (!fjf.isDirectory()) {
-                            Dev2Interface.CCForm_AddAth(701, "007", workid, "ND701_ShiPinTuPian", "ND701", fjf.getAbsolutePath(), fjf.getName());
+                            bp.wf.Dev2Interface.CCForm_AddAth(701, "007", workid, "ND701_ShiPinTuPian", "ND701", fjf.getAbsolutePath(), fjf.getName());
                         }
                     }
                 }
 
                 //执行发送.
-                Dev2Interface.Node_SendWork("007", workid, null, null, 0, null, WebUser.getNo(), WebUser.getName()
+                bp.wf.Dev2Interface.Node_SendWork("007", workid, null, null, 0, null, WebUser.getNo(), WebUser.getName()
                         , WebUser.getDeptNo(), WebUser.getDeptName(),  empt(jsonObject,"GuangGaoMingCheng",false), 0, 0);
                 //修改标题
                 String dbstr = SystemConfig.getAppCenterDBVarStr();
@@ -203,7 +203,7 @@ public class Handler_GGZL {
                 ps.Add("WorkID", workid);
                 DBAccess.RunSQL(ps);
             } catch (Exception ee) {
-                Log.DefaultLogWriteLine(LogType.Error, billNo+"蓝天云数据导入错误：" +ee.getMessage() );
+                bp.da.Log.DefaultLogWriteLine(LogType.Error, billNo+"蓝天云数据导入错误：" +ee.getMessage() );
             }
         }
     }

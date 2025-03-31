@@ -6,10 +6,7 @@ import bp.ccbill.GenerWorker;
 import bp.da.*;
 import bp.difference.SystemConfig;
 import bp.en.*;
-import bp.port.DeptEmp;
-import bp.port.DeptEmpStation;
-import bp.port.Emp;
-import bp.port.Emps;
+import bp.port.*;
 import bp.sys.*;
 import bp.sys.frmui.ExtImg;
 import bp.web.WebUser;
@@ -29,21 +26,22 @@ import java.util.Date;
 import java.util.Objects;
 
 public class Upgrader {
-/// <summary>
-/// 升级助手
-/// </summary>
-/// <summary>
-/// 当前版本号-为了升级使用.
-/// </summary>
-public static int Ver = 2024120901;
+    /// <summary>
+    /// 升级助手
+    /// </summary>
+    /// <summary>
+    /// 当前版本号-为了升级使用.
+    /// </summary>
+    public static int Ver = 2;
     /// <summary>
     /// 升级文件入口
     /// </summary>
     /// <returns></returns>
     public static String UpdataCCFlowVer() throws Exception {
 
-
-        if (Glo.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+        SFSearch sfSearch = new SFSearch();
+        sfSearch.CheckPhysicsTable();
+        if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.SAAS)
         {
             return "info@SAAS模式需要手工升级.";
         }
@@ -52,6 +50,7 @@ public static int Ver = 2024120901;
         //初始化数据.
         InitDBSrc_Loacl();
         InitDBSrc_LocalWebApi();
+        InitDBSrc_Weather();
 
         FlowOrg floworg = new FlowOrg();
         floworg.CheckPhysicsTable();
@@ -79,6 +78,45 @@ public static int Ver = 2024120901;
         {
             return null; //不需要升级.
         }
+        //  #endregion 检查是否需要升级，并更新升级的业务逻辑.
+
+        //用户组的升级
+        Team team =new Team();
+        if(DBAccess.IsExitsTableCol("Port_Team","ParentNo")==false){
+            team.CheckPhysicsTable();
+        }
+        int num = team.Retrieve(TeamAttr.ParentNo,"0");
+        if(num == 0){
+            TeamType teamType = new TeamType();
+            teamType.SetValByKey(TeamAttr.Name,"类型1");
+            teamType.SetValByKey(TeamAttr.Idx,"0");
+            if(SystemConfig.getCCBPMRunModel()!=CCBPMRunModel.Single)
+                teamType.SetValByKey(TeamAttr.OrgNo,WebUser.getOrgNo());
+            teamType.Insert();
+
+            team.SetValByKey(TeamAttr.No,"001");
+            team.SetValByKey(TeamAttr.Name,"用户组");
+            team.SetValByKey(TeamAttr.ParentNo,"0");
+            team.SetValByKey(TeamAttr.TeamTypeNo,teamType.getNo());
+            if(SystemConfig.getCCBPMRunModel()!=CCBPMRunModel.Single)
+                team.SetValByKey(TeamAttr.OrgNo,WebUser.getOrgNo());
+            team.SetValByKey(TeamAttr.Idx,0);
+            team.Insert();
+        }
+
+        DBAccess.RunSQL("UPDATE GPM_PowerCenter SET CtrlModel='AdminerAndAdmin2' WHERE CtrlModel='AdminerAndAmin2'");
+        DBAccess.RunSQL("UPDATE Sys_Enum SET Lab='经典表单' WHERE Lab='傻瓜表单'");
+
+        //修复EntityType枚举值
+        String isExitValue = "SELECT COUNT(MyPK) FROM " + bp.sys.base.Glo.SysEnum() + " WHERE EnumKey='EntityType' AND (IntKey=4 OR IntKey=5)";
+        if(DBAccess.RunSQLReturnValInt(isExitValue) == 0){
+            //新增枚举4和5
+            String insertEntityType = "INSERT INTO " + bp.sys.base.Glo.SysEnum() + " (MyPK, Lab, EnumKey, IntKey, Lang, OrgNo, StrKey, RefPK, ValColor " +
+                    ") VALUES ";
+            DBAccess.RunSQL(insertEntityType + "('EntityType_CH_4', '调查问卷', 'EntityType', 4, 'CH', NULL, NULL, NULL, '#000')");
+            DBAccess.RunSQL(insertEntityType + "('EntityType_CH_5', 'EntityNoName实体', 'EntityType', 5, 'CH', NULL, NULL, NULL, '#000')");
+        }
+
         //修复PGSQL字段默认值
         if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL){
             try {
@@ -120,6 +158,8 @@ public static int Ver = 2024120901;
         {
             String flowNo = dr.getValue(0).toString();
             String tableTrack = "ND" + Integer.valueOf(flowNo) + "Track";
+            if(DBAccess.IsExitsObject(tableTrack) == false)
+                continue;
             switch (SystemConfig.getAppCenterDBType())
             {
                 case MySQL:
@@ -150,11 +190,34 @@ public static int Ver = 2024120901;
         {
             DBAccess.RenameTableField("WF_PushMsg", "FK_Flow", "FlowNo");
         }
+        if (DBAccess.IsExitsTableCol("Sys_FrmEvent", "FK_Flow") == true)
+        {
+            FrmEvent myfe = new FrmEvent();
+            myfe.CheckPhysicsTable();
+
+            DBAccess.RunSQL("UPDATE Sys_FrmEvent SET FlowNo=FK_Flow WHERE FlowNo IS NULL ");
+            DBAccess.RunSQL("UPDATE Sys_FrmEvent SET NodeID=FK_Node WHERE NodeID IS NULL OR NodeID=0 ");
+
+            //DBAccess.DropTableColumn("Sys_FrmEvent", "FK_Flow");
+            //DBAccess.DropTableColumn("Sys_FrmEvent", "FK_Node");
+        }
         if (DBAccess.IsExitsTableCol("WF_GenerWorkerList", "NodeName") == false)
         {
             GenerWorkerList wl = new GenerWorkerList();
             wl.CheckPhysicsTable();
         }
+        if (DBAccess.IsExitsTableCol("Sys_FrmEvent", "FK_Flow") == true)
+        {
+            FrmEvent myfe = new FrmEvent();
+            myfe.CheckPhysicsTable();
+
+            DBAccess.RunSQL("UPDATE Sys_FrmEvent SET FlowNo=FK_Flow WHERE FlowNo IS NULL ");
+            DBAccess.RunSQL("UPDATE Sys_FrmEvent SET NodeID=FK_Node WHERE NodeID IS NULL OR NodeID=0 ");
+
+            DBAccess.DropTableColumn("Sys_FrmEvent", "FK_Flow");
+            DBAccess.DropTableColumn("Sys_FrmEvent", "FK_Node");
+        }
+
         CCList listcc = new CCList();
         listcc.CheckPhysicsTable();
         ///#endregion 为科伦修复字段.
@@ -307,7 +370,7 @@ public static int Ver = 2024120901;
         ///#region 2023.07.02 升级字典表,查询.
         SFSearch search = new SFSearch();
         search.CheckPhysicsTable();
-        SFTable table = new SFTable();
+        bp.sys.SFTable table = new bp.sys.SFTable();
         table.CheckPhysicsTable();
         SFProc enProduce = new SFProc();
         enProduce.CheckPhysicsTable();
@@ -896,12 +959,12 @@ public static int Ver = 2024120901;
 
 
             ///#region 给city 设置拼音.
-            if (DBAccess.IsExitsObject("CN_City") == true && 1 == 2)
+            if (DBAccess.IsExitsObject("Demo_City") == true && 1 == 2)
             {
-                if (DBAccess.IsExitsTableCol("CN_City", "PinYin") == true)
+                if (DBAccess.IsExitsTableCol("Demo_City", "PinYin") == true)
                 {
                     /*为cn_city 设置拼音.*/
-                    sql = "SELECT No,Names FROM CN_City ";
+                    sql = "SELECT No,Names FROM Demo_City ";
                     DataTable dtCity = DBAccess.RunSQLReturnTable(sql);
 
                     for (DataRow dr : dtCity.Rows)
@@ -911,7 +974,7 @@ public static int Ver = 2024120901;
                         String pinyin1 = DataType.ParseStringToPinyin(name);
                         String pinyin2 = DataType.ParseStringToPinyinJianXie(name);
                         String pinyin = "," + pinyin1 + "," + pinyin2 + ",";
-                        DBAccess.RunSQL("UPDATE CN_City SET PinYin='" + pinyin + "' WHERE NO='" + no + "'");
+                        DBAccess.RunSQL("UPDATE Demo_City SET PinYin='" + pinyin + "' WHERE NO='" + no + "'");
                     }
                 }
             }
@@ -1046,7 +1109,7 @@ public static int Ver = 2024120901;
                     DBAccess.RunSQL("UPDATE WF_Node SET FWCIsShowReturnMsg = 0");
                 }
             }
-            catch (Exception e)
+            catch (java.lang.Exception e)
             {
             }
 
@@ -1090,7 +1153,7 @@ public static int Ver = 2024120901;
                     }
                 }
             }
-            catch (Exception e2)
+            catch (java.lang.Exception e2)
             {
             }
 
@@ -1194,7 +1257,7 @@ public static int Ver = 2024120901;
             ///#region 执行sql．
             DBAccess.RunSQL("delete  from " + bp.sys.base.Glo.SysEnum() + " WHERE EnumKey in ('PrintFileType','EventDoType','FormType','BatchRole','StartGuideWay','NodeFormType')");
             DBAccess.RunSQL("UPDATE Sys_FrmSln SET FK_Flow =(SELECT FK_FLOW FROM WF_Node WHERE NODEID=Sys_FrmSln.FK_Node) WHERE FK_Flow IS NULL");
-          
+
             if (SystemConfig.getAppCenterDBType() == DBType.MSSQL)
             {
                 DBAccess.RunSQL("UPDATE WF_FrmNode SET MyPK=FK_Frm+'_'+convert(varchar,FK_Node )+'_'+FK_Flow");
@@ -1227,7 +1290,7 @@ public static int Ver = 2024120901;
 
 
             ///#region 升级站内消息表 2013-10-20
-            SMS sms = new SMS();
+            bp.wf.SMS sms = new SMS();
             sms.CheckPhysicsTable();
 
             ///#endregion
@@ -1496,7 +1559,7 @@ public static int Ver = 2024120901;
                     DBAccess.RunSQL("UPDATE SYS_FRMATTACHMENT SET DeleteWay=IsDelete WHERE DeleteWay IS NULL");
                 }
             }
-            catch (Exception e3)
+            catch (java.lang.Exception e3)
             {
             }
             ///#region 密码加密
@@ -1621,21 +1684,56 @@ public static int Ver = 2024120901;
         SFTable table = new SFTable();
 
         ///#region 字典 - 无参数的字典.
+        int idx = 0;
+        table.setNo("PianQu");
+        if(SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single && table.getNo().startsWith(WebUser.getOrgNo() + "_")==false)
+            table.setNo(WebUser.getOrgNo() + "_" + table.getNo());
+        if (table.RetrieveFromDBSources() == 0)
+        {
+            table.setName("片区");
+            table.setSelectStatement("SELECT No,Name FROM Demo_PQ ");
+            table.setSFDBSrcNo("local");
+            table.setCodeStruct(CodeStruct.NoName);
+            table.SetPara("EnName", "TS.FrmUI.SFTableSQLNoName");
+            table.SetValByKey("FK_SFDBSrc", "local");
+            table.SetValByKey("DBSrcType", "SQL");
+            idx = idx++;
+            table.SetValByKey("Idx", idx);
+            table.Insert();
+        }
+
         table.setNo("ShengFen");
         if(SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single && table.getNo().startsWith(WebUser.getOrgNo() + "_")==false)
             table.setNo(WebUser.getOrgNo() + "_" + table.getNo());
         if (table.RetrieveFromDBSources() == 0) {
-            table.setName("省份");
+            table.setName("全部省份");
             table.setSelectStatement("SELECT No,Name FROM Demo_ShengFen");
             table.setSFDBSrcNo("local");
             table.setCodeStruct(CodeStruct.NoName);
             table.SetPara("EnName", "TS.FrmUI.SFTableSQLNoName");
             table.SetValByKey("FK_SFDBSrc", "local");
             table.SetValByKey("DBSrcType", "SQL");
+            idx = idx++;
+            table.SetValByKey("Idx", idx);
             if(table.getIsExits() == false)
                 table.Insert();
         }
-
+        table.setNo("City");
+        if(SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single && table.getNo().startsWith(WebUser.getOrgNo() + "_")==false)
+            table.setNo(WebUser.getOrgNo() + "_" + table.getNo());
+        if (table.RetrieveFromDBSources() == 0)
+        {
+            table.setName("全部城市");
+            table.setSelectStatement("SELECT No,Name FROM Demo_City");
+            table.setSFDBSrcNo("local");
+            table.setCodeStruct( CodeStruct.NoName);
+            table.SetPara("EnName", "TS.FrmUI.SFTableSQLNoName");
+            table.SetValByKey("FK_SFDBSrc", "local");
+            table.SetValByKey("DBSrcType", "SQL");
+            idx = idx++;
+            table.SetValByKey("Idx", idx);
+            table.Insert();
+        }
         table.setNo("MyDeptEmps");
         if(SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single && table.getNo().startsWith(WebUser.getOrgNo() + "_")==false)
             table.setNo(WebUser.getOrgNo() + "_" + table.getNo());
@@ -1647,6 +1745,8 @@ public static int Ver = 2024120901;
             table.setCodeStruct(CodeStruct.NoName);
             table.SetPara("EnName", "TS.FrmUI.SFTableSQLNoName");
             table.SetValByKey("FK_SFDBSrc", "local");
+            idx = idx++;
+            table.SetValByKey("Idx", idx);
             table.Insert();
         }
         table.setNo("MyDepts");
@@ -1661,6 +1761,8 @@ public static int Ver = 2024120901;
             table.SetValByKey("DBSrcType", "SQL");
             table.SetValByKey("RootNo", "@WebUser.DeptNo");
             table.setCodeStruct(CodeStruct.NoName);
+            idx = idx++;
+            table.SetValByKey("Idx", idx);
             table.Insert();
         }
         table.setNo("MyStations");
@@ -1674,6 +1776,8 @@ public static int Ver = 2024120901;
             table.SetValByKey("FK_SFDBSrc", "local");
             table.SetValByKey("DBSrcType", "SQL");
             table.setCodeStruct(CodeStruct.NoName);
+            idx = idx++;
+            table.SetValByKey("Idx", idx);
             table.Insert();
         }
 
@@ -1692,7 +1796,24 @@ public static int Ver = 2024120901;
             table.SetValByKey("IsPara", "0");
             table.Insert();
         }
-
+        table.setNo("Depts");
+        if(SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single && table.getNo().startsWith(WebUser.getOrgNo() + "_")==false)
+            table.setNo(WebUser.getOrgNo() + "_" + table.getNo());
+        if (table.RetrieveFromDBSources() == 0)
+        {
+            table.setName("部门");
+            table.setSelectStatement("SELECT No,Name,ParentNo FROM Port_Dept ");
+            table.SetValByKey("SFDBSrcNo", "local");
+            table.setCodeStruct(CodeStruct.Tree);
+            table.SetPara("EnName", "TS.FrmUI.SFTableSQLTree");
+            table.SetValByKey("FK_SFDBSrc", "local");
+            table.SetValByKey("DBSrcType", "SQL");
+            table.SetValByKey("RootNo", "100"); //演示环境.
+            table.SetValByKey("IsPara", "0");
+            idx = idx++;
+            table.SetValByKey("Idx", idx);
+            table.Insert();
+        }
         table.setNo("MySubDepts");
         if(SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single && table.getNo().startsWith(WebUser.getOrgNo() + "_")==false)
             table.setNo(WebUser.getOrgNo() + "_" + table.getNo());
@@ -1706,6 +1827,8 @@ public static int Ver = 2024120901;
             table.SetValByKey("DBSrcType", "SQL");
             table.SetValByKey("RootNo", "@WebUser.DeptNo");
             table.SetValByKey("IsPara", "0");
+            idx = idx++;
+            table.SetValByKey("Idx", idx);
             table.Insert();
         }
         ///#endregion 字典 - 无参数的字典.
@@ -1723,6 +1846,9 @@ public static int Ver = 2024120901;
             table.SetValByKey("FK_SFDBSrc", "local");
             table.SetValByKey("DBSrcType", "SQL");
             table.SetValByKey("IsPara", "1");
+            table.SetValByKey("TestParas", " @Key=100");
+            idx = idx++;
+            table.SetValByKey("Idx", idx);
             table.Insert();
         }
 
@@ -1738,22 +1864,48 @@ public static int Ver = 2024120901;
             table.SetValByKey("FK_SFDBSrc", "local");
             table.SetValByKey("DBSrcType", "SQL");
             table.SetValByKey("IsPara", "1");
+            table.SetValByKey("TestParas", " @Key=100");
+            idx = idx++;
+            table.SetValByKey("Idx", idx);
             table.Insert();
         }
 
 
-        table.setNo("City");
+        table.setNo("PianQuPara");
         if(SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single && table.getNo().startsWith(WebUser.getOrgNo() + "_")==false)
             table.setNo(WebUser.getOrgNo() + "_" + table.getNo());
-        if (table.RetrieveFromDBSources() == 0) {
-            table.setName("城市");
-            table.setSelectStatement("SELECT No,Name FROM Demo_City WHERE ShengFen='@Key'");
+        if (table.RetrieveFromDBSources() == 0)
+        {
+            table.setName("省份(根据片区)");
+            table.setSelectStatement("SELECT No,Name FROM Demo_ShengFen WHERE FK_PQ='@Key'");
             table.setSFDBSrcNo("local");
             table.setCodeStruct(CodeStruct.NoName);
             table.SetPara("EnName", "TS.FrmUI.SFTableSQLNoName");
             table.SetValByKey("FK_SFDBSrc", "local");
             table.SetValByKey("DBSrcType", "SQL");
             table.SetValByKey("IsPara", "1");
+            table.SetValByKey("TestParas", "@Key=DB");
+            idx = idx++;
+            table.SetValByKey("Idx", idx);
+            table.Insert();
+        }
+
+        table.setNo("CityPara");
+        if(SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single && table.getNo().startsWith(WebUser.getOrgNo() + "_")==false)
+            table.setNo(WebUser.getOrgNo() + "_" + table.getNo());
+        if (table.RetrieveFromDBSources() == 0)
+        {
+            table.setName("城市(根据省份)");
+            table.setSelectStatement("SELECT No,Name FROM Demo_City WHERE ShengFen='@Key'");
+            table.setSFDBSrcNo("local");
+            table.setCodeStruct( CodeStruct.NoName);
+            table.SetPara("EnName", "TS.FrmUI.SFTableSQLNoName");
+            table.SetValByKey("FK_SFDBSrc", "local");
+            table.SetValByKey("DBSrcType", "SQL");
+            table.SetValByKey("IsPara", "1");
+            table.SetValByKey("TestParas", "@Key=50");
+            idx = idx++;
+            table.SetValByKey("Idx", idx);
             table.Insert();
         }
         ///#endregion 字典 - 有参数的字典.
@@ -1767,6 +1919,8 @@ public static int Ver = 2024120901;
             search.SetValByKey("ResultNum", 1); //实体类型.
             search.SetPara("EnName", "TS.FrmUI.SFSearchSQL");
             search.SetValByKey("FK_SFDBSrc", "local");
+            idx = idx++;
+            search.SetValByKey("Idx", idx);
             search.Insert();
         }
 
@@ -1779,6 +1933,8 @@ public static int Ver = 2024120901;
             search.SetPara("EnName", "TS.FrmUI.SFSearchSQL");
             search.SetValByKey("FK_SFDBSrc", "local");
             search.SetValByKey("TestParas", "@Key=yuwen");
+            idx = idx++;
+            search.SetValByKey("Idx", idx);
             search.Insert();
         }
         search.setNo("Emps");
@@ -1790,6 +1946,8 @@ public static int Ver = 2024120901;
             search.SetPara("EnName", "TS.FrmUI.SFSearchSQL");
             search.SetValByKey("FK_SFDBSrc", "local");
             search.SetValByKey("TestParas", "@Key=1001");
+            idx = idx++;
+            search.SetValByKey("Idx", idx);
             search.Insert();
         }
 
@@ -1797,22 +1955,26 @@ public static int Ver = 2024120901;
         if (search.RetrieveFromDBSources() == 0)
         {
             search.setName("学生实体");
-            search.SetValByKey("SelectStatement", "SELECT No as StudentNo,Name as StudentName,Tel,Email,Age, BJSQL,BJSQLT FROM Demo_Student WHERE No='@Key'");
+            search.SetValByKey("SelectStatement", "SELECT No as StudentNo,Name as StudentName,Tel,Email,Age,FK_BanJi FROM Demo_Student WHERE No='@Key'");
             search.SetValByKey("ResultNum", 0); //实体类型.
             search.SetPara("EnName", "TS.FrmUI.SFSearchSQL");
             search.SetValByKey("FK_SFDBSrc", "local");
-            search.SetValByKey("TestParas", "@Key=001");
+            search.SetValByKey("TestParas", "@Key=0001");
+            idx = idx++;
+            search.SetValByKey("Idx", idx);
             search.Insert();
         }
         search.setNo("Students");
         if (search.RetrieveFromDBSources() == 0)
         {
             search.setName("学生集合");
-            search.SetValByKey("SelectStatement", "SELECT No as StudentNo,Name as StudentName,Tel,Email,Age, BJSQL,BJSQLT FROM Demo_Student WHERE BJSQL='@Key'");
+            search.SetValByKey("SelectStatement", "SELECT No as StudentNo,Name as StudentName,Tel,Email,Age,FK_BanJi FROM Demo_Student WHERE FK_BanJi='@Key'");
             search.SetValByKey("ResultNum", 1); //集合类型.
             search.SetPara("EnName", "TS.FrmUI.SFSearchSQL");
             search.SetValByKey("FK_SFDBSrc", "local");
             search.SetValByKey("TestParas", "@Key=001");
+            idx = idx++;
+            search.SetValByKey("Idx", idx);
             search.Insert();
         }
         ///#endregion 查询.
@@ -1821,12 +1983,13 @@ public static int Ver = 2024120901;
 
         ///#region 过程 -sql
         porc.setNo("ChenagePass");
-        if (porc.RetrieveFromDBSources() == 0)
-        {
+        if (porc.RetrieveFromDBSources() == 0) {
             porc.setName("修改密码");
             porc.SetValByKey("SelectStatement", "UPDATE Port_Emp SET Pas11s='@Password' WHERE No='@Key' AND 1=2");
             porc.SetPara("EnName", "TS.FrmUI.SFProcSQL");
             porc.SetValByKey("FK_SFDBSrc", "local");
+            idx = idx++;
+            porc.SetValByKey("Idx", idx);
             porc.Insert();
         }
         porc.setNo("DisEmp");
@@ -1836,6 +1999,8 @@ public static int Ver = 2024120901;
             porc.SetValByKey("SelectStatement", "UPDATE Port_Emp SET EmpSta=1 WHERE No='@Key' ");
             porc.SetPara("EnName", "TS.FrmUI.SFProcSQL");
             porc.SetValByKey("FK_SFDBSrc", "local");
+            idx = idx++;
+            porc.SetValByKey("Idx", idx);
             porc.Insert();
         }
         porc.setNo("UnDisEmp");
@@ -1845,6 +2010,8 @@ public static int Ver = 2024120901;
             porc.SetValByKey("SelectStatement", "UPDATE Port_Emp SET EmpSta=0 WHERE No='@Key' ");
             porc.SetPara("EnName", "TS.FrmUI.SFProcSQL");
             porc.SetValByKey("FK_SFDBSrc", "local");
+            idx = idx++;
+            porc.SetValByKey("Idx", idx);
             porc.Insert();
         }
 
@@ -1855,19 +2022,79 @@ public static int Ver = 2024120901;
             porc.SetValByKey("SelectStatement", "DELETE FROM Port_Token WHERE EmpNo='@Key' ");
             porc.SetPara("EnName", "TS.FrmUI.SFProcSQL");
             porc.SetValByKey("FK_SFDBSrc", "local");
+            idx = idx++;
+            porc.SetValByKey("Idx", idx);
+            porc.Insert();
+        }
+        porc.setNo("DeleteMsgByWorkID");
+        if (porc.RetrieveFromDBSources() == 0)
+        {
+            porc.setName("删除流程消息提示");
+            porc.SetValByKey("SelectStatement", "DELETE FROM Sys_SMS WHERE WorkID='@Key' ");
+            porc.SetPara("EnName", "TS.FrmUI.SFProcSQL");
+            porc.SetValByKey("FK_SFDBSrc", "local");
+            idx = idx++;
+            porc.SetValByKey("Idx", idx);
             porc.Insert();
         }
         ///#endregion 过程
+        // #region 枚举
+        SysEnumMain sems = new SysEnumMain();
+        sems.setNo("XB");
+        if (sems.RetrieveFromDBSources() == 0)
+        {
+            sems.setCfgVal("@0=女@1=男");
+            sems.Insert(); //插入.
+            sems.DoInitDtls();
+        }
 
+        sems = new SysEnumMain();
+        sems.setNo("ZZMM");
+        if (sems.RetrieveFromDBSources() == 0)
+        {
+            sems.setCfgVal("@0=群中@1=团员@2=党员@3=无党派人士");
+            sems.Insert(); //插入.
+            sems.DoInitDtls();
+        }
+        //#endregion 枚举
     }
 
     public static void InitDBSrc_LocalWebApi() throws Exception {
+        // #region 数据源
         SFDBSrc dbSrc = new SFDBSrc();
         dbSrc.setNo("localWebApi");
         dbSrc.setName("本机WebApi");
 
+        if (dbSrc.RetrieveFromDBSources() == 0)
+        {
+            //dbSrc.DBSrcType = "WebApi";
+            dbSrc.SetValByKey("DBSrcType", "WebApi"); //设置类型.
+            dbSrc.SetValByKey("ConnString", SystemConfig.getHostURL());
+            dbSrc.SetPara("EnName", "TS.Sys.SFDBSrcWebApi");
+            dbSrc.SetValByKey("TokenGetWay", "None");
+            dbSrc.SetValByKey("WebApiResultModel", "0");
+            dbSrc.Insert();
+        }
+        //检查环境变量.
+        SFApiParas paras = new SFApiParas();
+        paras.Retrieve("AttrKey", "Token", "DBSrcNo", dbSrc.getNo());
+        if (paras.size() == 0)
+        {
+            SFApiPara para = new SFApiPara();
+            para.SetValByKey("AttrKey", "Token");
+            para.SetValByKey("DBSrcNo", "localWebApi");
+            para.SetValByKey("AttrName", "(loalWebApi数据源)获取Token");
+            para.SetValByKey("ApiParaModel", "1");
+            para.SetValByKey("ApiParaStore", "0");
+            para.SetValByKey("DataType", "1");
+            para.SetValByKey("ExpDoc", "bp.App.Demo.BuessUnit_LocalWebApi_GenerToken");
+            para.setMyPK(DBAccess.GenerGUID());
+            para.Insert();
+        }
+        //#endregion 数据源
         String enName = "TS.FrmUI.SFTableWebApiNoName";
         String enNameTree = "TS.FrmUI.SFTableWebApiTree";
+        int idx = 0;
 
         SFTable table = new SFTable();
 
@@ -1887,6 +2114,8 @@ public static int Ver = 2024120901;
             table.SetValByKey("FK_SFDBSrc", "localWebApi");
             table.SetValByKey("FieldNo", "");
             table.SetValByKey("FieldName", "");
+            idx = idx++;
+            table.SetValByKey("Idx", idx);
             table.Insert();
         }
         table.setNo("Demo_SFTable_MyDepts");
@@ -1906,6 +2135,8 @@ public static int Ver = 2024120901;
             table.setCodeStruct(CodeStruct.NoName);
             table.SetValByKey("FieldNo", "");
             table.SetValByKey("FieldName", "");
+            idx = idx++;
+            table.SetValByKey("Idx", idx);
             table.Insert();
         }
         table.setNo("Demo_SFTable_MyStations");
@@ -1924,6 +2155,8 @@ public static int Ver = 2024120901;
             table.setCodeStruct(CodeStruct.NoName);
             table.SetValByKey("FieldNo", "");
             table.SetValByKey("FieldName", "");
+            idx = idx++;
+            table.SetValByKey("Idx", idx);
             table.Insert();
         }
 
@@ -1944,6 +2177,8 @@ public static int Ver = 2024120901;
             table.SetValByKey("RootVal", "100");
             table.SetValByKey("FieldNo", "");
             table.SetValByKey("FieldName", "");
+            idx = idx++;
+            table.SetValByKey("Idx", idx);
             table.Insert();
         }
 
@@ -1962,6 +2197,8 @@ public static int Ver = 2024120901;
             table.SetValByKey("DBSrcType", "WebApi");
             table.SetValByKey("FieldNo", "BianHao");
             table.SetValByKey("FieldName", "MingCheng");
+            idx = idx++;
+            table.SetValByKey("Idx", idx);
             table.Insert();
         }
         ///#endregion 字典 - 无参数的字典.
@@ -1983,6 +2220,10 @@ public static int Ver = 2024120901;
             table.SetValByKey("IsPara", "1");
             table.SetValByKey("FieldNo", "");
             table.SetValByKey("FieldName", "");
+            table.SetValByKey("TestParas", "@DeptNo=100");
+            idx = idx++;
+            table.SetValByKey("Idx", idx);
+
             table.Insert();
         }
 
@@ -2003,7 +2244,241 @@ public static int Ver = 2024120901;
             table.SetValByKey("IsPara", "1");
             table.SetValByKey("FieldNo", "BianHao");
             table.SetValByKey("FieldName", "MingCheng");
+            table.SetValByKey("TestParas", "@ShengFenNo=53");
+            idx = idx++;
+            table.SetValByKey("Idx", idx);
             table.Insert();
         }
+        //#endregion  字典 - 有参数的字典.
+
+        //#region 查询(待办，在途，抄送. 草稿)
+        SFSearch search = new SFSearch();
+        search.SetValByKey("No", "Todolist");
+        if (search.RetrieveFromDBSources() == 0)
+        {
+            search.setName("待办");
+            search.SetValByKey("FK_SFDBSrc", dbSrc.getNo());
+            search.SetValByKey("SelectStatement", "/WF/API/DB_Todolist?token=@Token");
+            search.SetPara("EnName", "TS.FrmUI.SFSearchWebApi");
+            idx = idx++;
+            search.SetValByKey("Idx", idx);
+            search.Insert();
+        }
+
+        //在途
+        search.SetValByKey("No", "Runinglist");
+        if (search.RetrieveFromDBSources() == 0)
+        {
+            search.setName("在途");
+            search.SetValByKey("FK_SFDBSrc", dbSrc.getNo());
+            search.SetValByKey("SelectStatement", "/WF/API/DB_Runing?token=@Token");
+            search.SetPara("EnName", "TS.FrmUI.SFSearchWebApi");
+            idx = idx++;
+            search.SetValByKey("Idx", idx);
+            search.Insert();
+        }
+
+        //抄送
+        search.SetValByKey("No", "CClist");
+        if (search.RetrieveFromDBSources() == 0)
+        {
+            search.setName("抄送");
+            search.SetValByKey("FK_SFDBSrc", dbSrc.getNo());
+            search.SetValByKey("SelectStatement", "/WF/API/DB_CCList?token=@Token");
+            search.SetPara("EnName", "TS.FrmUI.SFSearchWebApi");
+            idx = idx++;
+            search.SetValByKey("Idx", idx);
+            search.Insert();
+        }
+        //#endregion 查询.
+
+        //#region 过程(创建workID,发起,退回,移交,设置流程参数,删除,完成,发消息)
+        SFProc proc = new SFProc();
+        proc.SetValByKey("No", "CreateBlankWorkID");
+        if (proc.RetrieveFromDBSources() == 0)
+        {
+            proc.setName("创建workID");
+            proc.SetValByKey("FK_SFDBSrc", dbSrc.getNo());
+            proc.SetValByKey("SelectStatement", "/WF/API/Node_CreateBlankWorkID?token=@Token&flowNo=@FlowNo");
+            proc.SetPara("EnName", "TS.FrmUI.SFProcWebApi");
+            proc.SetValByKey("TestParas", "@FlowNo=001");
+            idx = idx++;
+            search.SetValByKey("Idx", idx);
+            proc.Insert();
+        }
+        //发送
+        proc.SetValByKey("No", "Node_SendWork");
+        if (proc.RetrieveFromDBSources() == 0)
+        {
+            proc.setName("发送");
+            proc.SetValByKey("FK_SFDBSrc", dbSrc.getNo());
+            proc.SetValByKey("SelectStatement", "/WF/API/Node_SendWork?token=@Token&workID=@WorkID&toNodeIDStr=@ToNodeIDStr&toEmps=@ToEmps&paras=@Paras&checkNote=@CheckNote");
+            proc.SetPara("EnName", "TS.FrmUI.SFProcWebApi");
+            proc.SetValByKey("TestParas", "@WorkID=@ToNodeIDStr=@ToEmps=admin@Paras=@CheckNote=审核通过");
+            idx = idx++;
+            proc.SetValByKey("Idx", idx);
+            proc.Insert();
+        }
+
+        //退回
+        proc.SetValByKey("No", "Node_ReturnWork");
+        if (proc.RetrieveFromDBSources() == 0)
+        {
+            proc.setName("退回");
+            proc.SetValByKey("FK_SFDBSrc", dbSrc.getNo());
+            proc.SetValByKey("SelectStatement", "/WF/API/Node_ReturnWork?token=@Token&workID=@WorkID&returnToNodeIDStr=@ReturnToNodeIDStr&returnToEmp=@ReturnToEmp&msg=@Msg&isBackToThisNode=@IsBackToThisNode");
+            proc.SetPara("EnName", "TS.FrmUI.SFProcWebApi");
+            proc.SetValByKey("TestParas", "@WorkID=@ReturnToNodeIDStr=@ReturnToEmp=admin@Paras=@Msg=@IsBackToThisNode");
+            idx = idx++;
+            proc.SetValByKey("Idx", idx);
+            proc.Insert();
+        }
+        //撤销
+        proc.SetValByKey("No", "Flow_DoUnSend");
+        if (proc.RetrieveFromDBSources() == 0)
+        {
+            proc.setName("撤销");
+            proc.SetValByKey("FK_SFDBSrc", dbSrc.getNo());
+            proc.SetValByKey("SelectStatement", "/WF/API/Flow_DoUnSend?token=@Token&workIDs=@WorkIDs");
+            proc.SetPara("EnName", "TS.FrmUI.SFProcWebApi");
+            proc.SetValByKey("TestParas", "@WorkIDs=");
+            idx = idx++;
+            proc.SetValByKey("Idx", idx);
+            proc.Insert();
+        }
+        //移交
+        proc.SetValByKey("No", "Node_Shift");
+        if (proc.RetrieveFromDBSources() == 0)
+        {
+            proc.setName("移交");
+            proc.SetValByKey("FK_SFDBSrc", dbSrc.getNo());
+            proc.SetValByKey("SelectStatement", "/WF/API/Node_Shift?token=@Token&workID=@WorkID&toEmpNo=@ToEmpNo&msg=@Msg");
+            proc.SetPara("EnName", "TS.FrmUI.SFProcWebApi");
+            proc.SetValByKey("TestParas", "@WorkID=@ToEmpNo=yuwen@Msg=有事外出");
+            idx = idx++;
+            proc.SetValByKey("Idx", idx);
+            proc.Insert();
+        }
+        //结束
+        proc.SetValByKey("No", "Flow_DoFlowOver");
+        if (proc.RetrieveFromDBSources() == 0)
+        {
+            proc.setName("结束");
+            proc.SetValByKey("FK_SFDBSrc", dbSrc.getNo());
+            proc.SetValByKey("SelectStatement", "/WF/API/Flow_DoFlowOver?token=@Token&workIDs=@WorkIDs&stopFlowType=@StopFlowType");
+            proc.SetPara("EnName", "TS.FrmUI.SFProcWebApi");
+            proc.SetValByKey("TestParas", "@WorkIDs=@StopFlowType=1");
+            idx = idx++;
+            proc.SetValByKey("Idx", idx);
+            proc.Insert();
+        }
+        //删除
+        proc.SetValByKey("No", "Batch_Delete");
+        if (proc.RetrieveFromDBSources() == 0)
+        {
+            proc.setName("删除");
+            proc.SetValByKey("FK_SFDBSrc", dbSrc.getNo());
+            proc.SetValByKey("SelectStatement", "/WF/API/Batch_Delete?token=@Token&workIDs=@WorkIDs");
+            proc.SetPara("EnName", "TS.FrmUI.SFProcWebApi");
+            proc.SetValByKey("TestParas", "@WorkIDs=");
+            idx = idx++;
+            proc.SetValByKey("Idx", idx);
+            proc.Insert();
+        }
+        //发送消息
+        proc.SetValByKey("No", "Port_SendMessage");
+        if (proc.RetrieveFromDBSources() == 0)
+        {
+            proc.setName("发送消息");
+            proc.SetValByKey("FK_SFDBSrc", dbSrc.getNo());
+            proc.SetValByKey("SelectStatement", "/WF/API/Port_SendMessage?token=@Token&toEmpNo=@ToEmpNo&title=@Title&message=@Message");
+            proc.SetPara("EnName", "TS.FrmUI.SFProcWebApi");
+            proc.SetValByKey("TestParas", "@ToEmpNo=admin@Title=消息发送测试@Message=消息测试xxxxxx");
+            idx = idx++;
+            proc.SetValByKey("Idx", idx);
+            proc.Insert();
+        }
+        //#endregion 过程.
+    }
+    /// <summary>
+    /// 新建天气预报数据源
+    /// </summary>
+    public static void InitDBSrc_Weather() throws Exception {
+        //#region 数据源
+        SFDBSrc dbSrc = new SFDBSrc();
+        dbSrc.setNo("Weather");
+        dbSrc.setName("天气预报-和风API");
+        if (dbSrc.RetrieveFromDBSources() == 0)
+        {
+            //dbSrc.DBSrcType = "WebApi";
+            dbSrc.SetValByKey("DBSrcType", "WebApi"); //设置类型.
+            dbSrc.SetValByKey("ConnString", "https://devapi.qweather.com/v7/weather");
+            dbSrc.SetPara("EnName", "TS.Sys.SFDBSrcWebApi");
+            dbSrc.SetValByKey("TokenGetWay", "None");
+            dbSrc.SetValByKey("WebApiResultModel", "1");
+            dbSrc.SetValByKey("WebApiResultObjEnName", "bp.App.Demo.Weather.BuessUnit_ResultObj_WeatherWebApi");
+            dbSrc.SetValByKey("WebApiResultObjEnNameT", "ResultObj:天气预报数据结果转换");
+            dbSrc.Insert();
+        }
+        //全局参数.
+        SFApiParas paras = new SFApiParas();
+        paras.Retrieve("AttrKey", "Key", "DBSrcNo", dbSrc.getNo());
+        if (paras.size() == 0)
+        {
+            SFApiPara para = new SFApiPara();
+            para.SetValByKey("AttrKey", "Key");
+            para.SetValByKey("DBSrcNo", dbSrc.getNo());
+            para.SetValByKey("AttrName", "(天气预报API)获取Key");
+            para.SetValByKey("ApiParaModel", "1");
+            para.SetValByKey("ApiParaStore", "0");
+            para.SetValByKey("DataType", "1");
+            para.SetValByKey("ExpDoc", "bp.App.Demo.Weather.BuessUnit_WeatherWebApi_GenerKey");
+            para.setMyPK(DBAccess.GenerGUID());
+            para.Insert();
+        }
+        //#endregion 数据源
+
+        //#region 无参数.
+        SFSearch search = new SFSearch();
+        int idx = 0;
+        search.SetValByKey("No", "BJCityWeather");
+        if (search.RetrieveFromDBSources() == 0)
+        {
+            search.setName("北京天气预报");
+            search.SetValByKey("FK_SFDBSrc", dbSrc.getNo());
+            search.SetValByKey("SelectStatement", "3d?location=101010100&key=@Key");
+            search.SetPara("EnName", "TS.FrmUI.SFSearchWebApi");
+            idx = idx++;
+            search.SetValByKey("Idx", idx);
+            search.Insert();
+        }
+
+        search.SetValByKey("No", "JNCityWeather");
+        if (search.RetrieveFromDBSources() == 0)
+        {
+            search.setName("济南天气预报");
+            search.SetValByKey("FK_SFDBSrc", dbSrc.getNo());
+            search.SetValByKey("SelectStatement", "3d?location=101120101&key=@Key");
+            search.SetPara("EnName", "TS.FrmUI.SFSearchWebApi");
+            idx = idx++;
+            search.SetValByKey("Idx", idx);
+            search.Insert();
+        }
+        //#endregion 无参数.
+        // #region 有参数.
+        search = new SFSearch();
+        search.SetValByKey("No", "SpecCity");
+        if (search.RetrieveFromDBSources() == 0)
+        {
+            search.setName("指定城市");
+            search.SetValByKey("FK_SFDBSrc", dbSrc.getNo());
+            search.SetValByKey("SelectStatement", "3d?location=@location&key=@Key");
+            search.SetValByKey("TestParas", "@location=101120101");
+            search.SetPara("EnName", "TS.FrmUI.SFSearchWebApi");
+            idx = idx++;
+            search.SetValByKey("Idx", idx);
+            search.Insert();
+        }
+        //#endregion 有参数.
     }
 }

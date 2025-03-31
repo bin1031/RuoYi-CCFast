@@ -199,6 +199,7 @@ public class FrmPrintTemplate extends EntityMyPK
 		map.AddBoolean("IsEnable", true, "是否启用?", true, true);
 
 		map.AddTBInt("Idx", 0, "Idx", false, false);
+		map.AddTBAtParas(400);
 
 		this.set_enMap(map);
 		return this.get_enMap();

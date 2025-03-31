@@ -149,7 +149,7 @@ public class Admin extends bp.difference.handler.DirectoryPageBase
 
 		//让其登录.
 
-		GuestUser.Exit();
+		bp.web.GuestUser.Exit();
 		bp.wf.Dev2Interface.Port_Login(emp.getNo());
 		String token = bp.wf.Dev2Interface.Port_GenerToken("PC");
 

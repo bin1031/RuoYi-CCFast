@@ -47,6 +47,17 @@ public class HtmlVarDtl extends EntityMyPK
 	public final void setUrlExt(String value)  {
 		this.SetValByKey(DtlAttr.UrlExt, value);
 	}
+	/**
+	 数据源
+	 */
+	public final String getDBSrc()
+	{
+		return this.GetValStrByKey(DtlAttr.DBSrc);
+	}
+	public final void setDBSrc(String value)
+	{
+		this.SetValByKey(DtlAttr.DBSrc, value);
+	}
 
 		///#endregion 属性.
 

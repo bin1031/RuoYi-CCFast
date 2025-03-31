@@ -197,7 +197,7 @@ public class TemplateGlo
 
 		for (DataRow dr : mydtGF.Rows)
 		{
-			GroupField gf = new GroupField();
+			bp.sys.GroupField gf = new bp.sys.GroupField();
 			for (DataColumn dc : mydtGF.Columns)
 			{
 				String val = dr.getValue(dc.ColumnName)==null ? null:dr.getValue(dc.ColumnName).toString();
@@ -369,6 +369,7 @@ public class TemplateGlo
 									val = flowID + val.substring(iOldFlowLength);
 									break;
 								case "fk_flow":
+								case "flowNo":
 									val = fl.getNo();
 									break;
 								default:
@@ -427,6 +428,7 @@ public class TemplateGlo
 									val = flowID + val.substring(iOldFlowLength);
 									break;
 								case "fk_flow":
+								case "flowNo":
 									val = fl.getNo();
 									break;
 								default:
@@ -462,6 +464,7 @@ public class TemplateGlo
 									val = flowID + val.substring(iOldFlowLength);
 									break;
 								case "fk_flow":
+								case "flowNo":
 									val = fl.getNo();
 									break;
 								default:
@@ -497,6 +500,7 @@ public class TemplateGlo
 									val = flowID + val.substring(iOldFlowLength);
 									break;
 								case "fk_flow":
+								case "flowNo":
 									val = fl.getNo();
 									break;
 								default:
@@ -626,6 +630,7 @@ public class TemplateGlo
 									val = flowID + val.substring(iOldFlowLength);
 									break;
 								case "fk_flow":
+								case "flowNo":
 									val = fl.getNo();
 									break;
 								default:
@@ -682,7 +687,7 @@ public class TemplateGlo
 						{
 							cd.Insert();
 						}
-						catch (Exception e)
+						catch (java.lang.Exception e)
 						{
 							cd.Update();
 						}
@@ -768,7 +773,7 @@ public class TemplateGlo
 						try
 						{
 							//如果部门不属于本组织的，就要删除.
-							if (Glo.getCCBPMRunModel() != CCBPMRunModel.Single)
+							if (bp.wf.Glo.getCCBPMRunModel() != CCBPMRunModel.Single)
 							{
 								bp.wf.port.admin2group.Dept dept = new bp.wf.port.admin2group.Dept(dp.getDeptNo());
 								if (dept.getOrgNo().equals(WebUser.getOrgNo()) == false)
@@ -786,7 +791,7 @@ public class TemplateGlo
 				case "WF_TemplateNode":
 					for (DataRow dr : dt.Rows)
 					{
-						TemplateNode nd = new TemplateNode();
+						bp.wf.template.TemplateNode nd = new bp.wf.template.TemplateNode();
 						nd.SetValByKey(NodeAttr.NodeID,Integer.parseInt(flowID + dr.getValue(NodeAttr.NodeID).toString().substring(iOldFlowLength)));
 						nd.RetrieveFromDBSources();
 						//获取表单类别
@@ -836,7 +841,7 @@ public class TemplateGlo
 				case "WF_NodeWorkCheck":
 					for (DataRow dr : dt.Rows)
 					{
-						NodeWorkCheck nd = new NodeWorkCheck();
+						bp.wf.template.NodeWorkCheck nd = new bp.wf.template.NodeWorkCheck();
 						nd.SetValByKey(NodeAttr.NodeID,Integer.parseInt(flowID + dr.getValue(NodeAttr.NodeID).toString().substring(iOldFlowLength)));
 						int i=nd.RetrieveFromDBSources();
 						String formType = dr.getValue(NodeAttr.FormType).toString();
@@ -880,8 +885,8 @@ public class TemplateGlo
 				case "WF_Node": //导入节点信息.
 					for (DataRow dr : dt.Rows)
 					{
-						NodeExt nd = new NodeExt();
-						NodeWorkCheck fwc = new NodeWorkCheck();
+						bp.wf.template.NodeExt nd = new bp.wf.template.NodeExt();
+						bp.wf.template.NodeWorkCheck fwc = new NodeWorkCheck();
 						for (DataColumn dc : dt.Columns)
 						{
 							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
@@ -1031,7 +1036,7 @@ public class TemplateGlo
 				case "WF_NodeExt":
 					for (DataRow dr : dt.Rows)
 					{
-						NodeExt nd = new NodeExt();
+						bp.wf.template.NodeExt nd = new bp.wf.template.NodeExt();
 						nd.setNodeID(Integer.parseInt(flowID + dr.getValue(NodeAttr.NodeID).toString().substring(iOldFlowLength)));
 						nd.RetrieveFromDBSources();
 						for (DataColumn dc : dt.Columns)
@@ -1141,7 +1146,7 @@ public class TemplateGlo
 				case "Sys_Enums":
 					for (DataRow dr : dt.Rows)
 					{
-						SysEnum se = new SysEnum();
+						SysEnum se = new bp.sys.SysEnum();
 						for (DataColumn dc : dt.Columns)
 						{
 							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
@@ -1222,7 +1227,7 @@ public class TemplateGlo
 				case "Sys_MapData": //RptEmps.xml。
 					for (DataRow dr : dt.Rows)
 					{
-						MapData md = new MapData();
+						MapData md = new bp.sys.MapData();
 						String htmlCode = "";
 						for (DataColumn dc : dt.Columns)
 						{
@@ -1280,7 +1285,7 @@ public class TemplateGlo
 				case "Sys_MapDtl": //RptEmps.xml。
 					for (DataRow dr : dt.Rows)
 					{
-						MapDtl md = new MapDtl();
+						MapDtl md = new bp.sys.MapDtl();
 						for (DataColumn dc : dt.Columns)
 						{
 							String val = dr.getValue(dc.ColumnName)==null ? null: dr.getValue(dc.ColumnName).toString();
@@ -1299,7 +1304,7 @@ public class TemplateGlo
 				case "Sys_MapExt":
 					for (DataRow dr : dt.Rows)
 					{
-						MapExt md = new MapExt();
+						MapExt md = new bp.sys.MapExt();
 						String text = "";
 						for (DataColumn dc : dt.Columns)
 						{
@@ -1608,7 +1613,7 @@ public class TemplateGlo
 			///#endregion
 
 		//处理OrgNo 的导入问题.
-		if (Glo.getCCBPMRunModel() != CCBPMRunModel.Single)
+		if (bp.wf.Glo.getCCBPMRunModel() != CCBPMRunModel.Single)
 		{
 			fl.RetrieveFromDBSources();
 			fl.setOrgNo(WebUser.getOrgNo());
@@ -1866,7 +1871,7 @@ public class TemplateGlo
 		nd.CreateMap();
 
 		//通用的人员选择器.
-		Selector select = new Selector(nd.getNodeID());
+		bp.wf.template.Selector select = new Selector(nd.getNodeID());
 		select.setSelectorModel(SelectorModel.GenerUserSelecter);
 		select.Update();
 
@@ -1889,7 +1894,7 @@ public class TemplateGlo
 	}
 	private static void CreatePushMsg(Node nd) throws Exception {
 		// 创建发送短消息,为默认的消息.
-		PushMsg pm = new PushMsg();
+		bp.wf.template.PushMsg pm = new bp.wf.template.PushMsg();
 		pm.Delete(PushMsgAttr.NodeID, nd.getNodeID()); //删除已经存在的.
 
 		//设置节点发送成功消息提醒.
@@ -1985,7 +1990,7 @@ public class TemplateGlo
 
 		// #region 1. 创建空白的模板做准备..
 		String sortNo = "001"; //放入的流程目录.
-		String flowNo = TemplateGlo.NewFlowTemplate(sortNo, flowName, DataStoreModel.ByCCFlow, null, null);
+		String flowNo = bp.wf.template.TemplateGlo.NewFlowTemplate(sortNo, flowName, DataStoreModel.ByCCFlow, null, null);
 
 		fl.SetValByKey("No", flowNo);
 		fl.RetrieveFromDBSources();
@@ -1997,7 +2002,7 @@ public class TemplateGlo
 		Node nd = new Node();
 		nd.SetValByKey("NodeID", Integer.parseInt(flowNo + "02"));
 		nd.Delete(); //删除节点.
-		Directions dir = new Directions();
+		bp.wf.template.Directions dir = new Directions();
 		dir.Delete(DirectionAttr.FK_Flow, flowNo);
 		ConcurrentHashMap<String, Integer> relations = new ConcurrentHashMap<>(); // 保存节点id 对应 关系
 		ConcurrentHashMap<Integer, String> nodeUserTaskID = new ConcurrentHashMap<>(); // 保存节点id与userTaskID 对应 关系
@@ -2180,7 +2185,7 @@ public class TemplateGlo
 	 @param flowMark 标记
 	 @return 创建的流程编号
 	*/
-	public static String NewFlowTemplate(String flowSort, String flowName, DataStoreModel dsm, String ptable, String flowMark) throws Exception {
+	public static String NewFlowTemplate(String flowSort, String flowName, bp.wf.template.DataStoreModel dsm, String ptable, String flowMark) throws Exception {
 		//定义一个变量.
 		Flow flow = new Flow();
 		try
@@ -2222,7 +2227,7 @@ public class TemplateGlo
 			//if (flow.getIsExits( true)
 			//    throw new Exception("err@系统出现自动生成的流程编号重复.");
 
-			if (Glo.getCCBPMRunModel() != CCBPMRunModel.Single)
+			if (bp.wf.Glo.getCCBPMRunModel() != CCBPMRunModel.Single)
 			{
 				flow.setOrgNo(WebUser.getOrgNo()); //隶属组织
 			}
@@ -2269,7 +2274,7 @@ public class TemplateGlo
 			nd.setFormType(NodeFormType.FoolForm); //设置为经典表单.
 
 			//如果是集团模式.
-			if (Glo.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
+			if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
 			{
 				if (DataType.IsNullOrEmpty(WebUser.getOrgNo()) == true)
 				{
@@ -2299,7 +2304,7 @@ public class TemplateGlo
 			CreatePushMsg(nd);
 
 			//通用的人员选择器.
-			Selector select = new Selector(nd.getNodeID());
+			bp.wf.template.Selector select = new Selector(nd.getNodeID());
 			select.setSelectorModel(SelectorModel.GenerUserSelecter);
 			select.Update();
 

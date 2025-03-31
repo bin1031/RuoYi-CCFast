@@ -6,7 +6,7 @@ import java.util.*;
 /** 
  轨迹集合s
 */
-public class Tracks extends Entities
+public class Tracks extends bp.en.Entities
 {
 
 		///#region 构造方法.
@@ -29,8 +29,8 @@ public class Tracks extends Entities
 	 
 	 @return List
 	*/
-	public final List<Track> ToJavaList() {
-		return (List<Track>)(Object)this;
+	public final java.util.List<Track> ToJavaList() {
+		return (java.util.List<Track>)(Object)this;
 	}
 	/** 
 	 转化成list

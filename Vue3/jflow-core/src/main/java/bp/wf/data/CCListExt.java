@@ -210,7 +210,7 @@ public class CCListExt extends EntityMyPK
 	 重写基类方法
 	*/
 	@Override
-	public Map getEnMap()
+	public bp.en.Map getEnMap()
 	{
 		if (this.get_enMap() != null)
 		{
@@ -249,13 +249,13 @@ public class CCListExt extends EntityMyPK
          //#region 查询条件.
 		map.DTSearchLabel = "抄送日期";
 		map.DTSearchKey = CCListAttr.RDT;
-		map.DTSearchWay = DTSearchWay.ByDate;
+		map.DTSearchWay = bp.sys.DTSearchWay.ByDate;
 
 		map.AddSearchAttr(CCListAttr.Sta); //按状态.
 
 		//增加隐藏条件.
-		if (SystemConfig.getCCBPMRunModel() == bp.sys.CCBPMRunModel.Single
-				|| SystemConfig.getCCBPMRunModel() == bp.sys.CCBPMRunModel.GroupInc)
+		if (bp.difference.SystemConfig.getCCBPMRunModel() == bp.sys.CCBPMRunModel.Single
+				|| bp.difference.SystemConfig.getCCBPMRunModel() == bp.sys.CCBPMRunModel.GroupInc)
 		{
 			map.AddHidden(CCListAttr.CCTo, "=", "@WebUser.No");
 		}

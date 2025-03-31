@@ -38,6 +38,10 @@ public class WinDocModel
 	 扇形图
 	*/
 	public static final String ChartRate = "ChartRate";
+	/**
+	 折线图
+	 */
+	public static final String ChartZZT = "ChartZZT";
 	/** 
 	 环形图
 	*/

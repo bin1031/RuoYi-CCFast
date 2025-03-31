@@ -4,14 +4,14 @@ import bp.da.*;
 import bp.*;
 import java.util.*;
 
-/** 
+/**
  通用实体
 */
 public class TSEntityOID extends EntityOID
 {
 
 		///#region 构造函数
-	/** 
+	/**
 	 主键
 	*/
 	@Override
@@ -24,17 +24,17 @@ public class TSEntityOID extends EntityOID
 	{
 		return "OID";
 	}
-	/** 
+	/**
 	 转化为类.
-	 
-	 @return 
+
+	 @return
 	*/
 	@Override
 	public String toString()
 	{
 		return this._TSclassID;
 	}
-	/** 
+	/**
 	 主键ID
 	*/
 	@Override
@@ -48,14 +48,14 @@ public class TSEntityOID extends EntityOID
 		bp.port.StationType en = new bp.port.StationType();
 		this.set_enMap(en.get_enMap());
 	}
-	/** 
+	/**
 	 主键
 	*/
 	public String _TSclassID = null;
 
-	/** 
+	/**
 	 通用编号名称实体
-	 
+
 	 @param _TSclassID 类ID
 	*/
 	public TSEntityOID(String _TSclassID)
@@ -65,9 +65,9 @@ public class TSEntityOID extends EntityOID
 		// this._enMap = map as Map;
 		// this._enMap = BP.EnTS.Glo.GenerMap(_TSclassID);
 	}
-	/** 
+	/**
 	 通用编号名称实体
-	 
+
 	 @param classID 表单ID
 	 @param pk
 	*/
@@ -75,14 +75,19 @@ public class TSEntityOID extends EntityOID
 		this._TSclassID = classID;
 		this.set_enMap(bp.ents.Glo.GenerMap(_TSclassID));
 		this.setOID(pk);
-		this.Retrieve();
+		try{
+			this.Retrieve();
+		}catch(Exception ex){
+			this.CheckPhysicsTable();
+			this.Retrieve();
+		}
 	}
 
 		///#endregion
 
 
 		///#region 构造映射.
-	/** 
+	/**
 	 重写基类方法
 	*/
 	@Override
@@ -101,7 +106,7 @@ public class TSEntityOID extends EntityOID
 		this.set_enMap(bp.ents.Glo.GenerMap(this._TSclassID));
 		return this.get_enMap();
 	}
-	/** 
+	/**
 	 TSEntityOIDs
 	*/
 	@Override

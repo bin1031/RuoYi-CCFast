@@ -38,9 +38,9 @@ public class MapAttrGovDocFiles extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<MapAttrGovDocFile> ToJavaList()
+	public final java.util.List<MapAttrGovDocFile> ToJavaList()
 	{
-		return (List<MapAttrGovDocFile>)(Object)this;
+		return (java.util.List<MapAttrGovDocFile>)(Object)this;
 	}
 	/** 
 	 转化成list

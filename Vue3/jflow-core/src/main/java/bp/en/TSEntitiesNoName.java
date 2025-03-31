@@ -55,9 +55,9 @@ public class TSEntitiesNoName extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<TSEntityNoName> ToJavaList()
+	public final java.util.List<TSEntityNoName> ToJavaList()
 	{
-		return (List<TSEntityNoName>)(Object)this;
+		return (java.util.List<TSEntityNoName>)(Object)this;
 	}
 	/** 
 	 转化成list

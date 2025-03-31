@@ -34,9 +34,9 @@ public class FrmWorkChecks extends Entities
 	 
 	 @return List
 	*/
-	public final List<FrmWorkCheck> ToJavaList()
+	public final java.util.List<FrmWorkCheck> ToJavaList()
 	{
-		return (List<FrmWorkCheck>)(Object)this;
+		return (java.util.List<FrmWorkCheck>)(Object)this;
 	}
 	/** 
 	 转化成list

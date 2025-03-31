@@ -212,7 +212,7 @@ public class WF_Admin_AttrNode_FrmSln extends bp.difference.handler.DirectoryPag
 		String sql = "";
 		String key = GetRequestVal("KeyWord"); //查询的关键字
 		//单机模式下
-		if (Glo.getCCBPMRunModel() == CCBPMRunModel.Single)
+		if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.Single)
 		{
 			sql += "SELECT  b.NAME AS SortName, a.no AS \"No\", A.name AS \"Name\",";
 			sql += "A.PTable,";
@@ -232,7 +232,7 @@ public class WF_Admin_AttrNode_FrmSln extends bp.difference.handler.DirectoryPag
 		}
 
 		// 云服务器环境下
-		if (Glo.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+		if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 		{
 			sql += "SELECT  b.NAME AS SortName, a.no AS \"No\", A.name AS \"Name\", ";
 			sql += "A.PTable, ";
@@ -251,7 +251,7 @@ public class WF_Admin_AttrNode_FrmSln extends bp.difference.handler.DirectoryPag
 		}
 
 		//集团模式下
-		if (Glo.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
+		if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
 		{
 			sql += " SELECT  b.NAME AS SortName, a.no AS \"No\", A.name AS \"Name\",";
 			sql += "A.PTable,";

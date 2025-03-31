@@ -52,9 +52,9 @@ public class Modules extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<Module> ToJavaList()
+	public final java.util.List<Module> ToJavaList()
 	{
-		return (List<Module>)(Object)this;
+		return (java.util.List<Module>)(Object)this;
 	}
 	/** 
 	 转化成list

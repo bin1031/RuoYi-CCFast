@@ -46,9 +46,9 @@ public class UserRegedits extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<UserRegedit> ToJavaList()
+	public final java.util.List<UserRegedit> ToJavaList()
 	{
-		return (List<UserRegedit>)(Object)this;
+		return (java.util.List<UserRegedit>)(Object)this;
 	}
 	/** 
 	 转化成list

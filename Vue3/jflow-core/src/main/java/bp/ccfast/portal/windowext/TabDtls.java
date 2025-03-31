@@ -38,9 +38,9 @@ public class TabDtls extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<TabDtl> ToJavaList()
+	public final java.util.List<TabDtl> ToJavaList()
 	{
-		return (List<TabDtl>)(Object)this;
+		return (java.util.List<TabDtl>)(Object)this;
 	}
 	/** 
 	 转化成list

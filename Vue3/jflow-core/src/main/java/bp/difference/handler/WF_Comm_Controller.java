@@ -1,6 +1,7 @@
 package bp.difference.handler;
 
 import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 
 import bp.da.DataType;
 import bp.difference.SystemConfig;
@@ -25,22 +26,26 @@ public class WF_Comm_Controller extends HttpHandlerBase {
      * @return
      */
     @RequestMapping(value = "/ProcessRequest")
-    public void ProcessRequest(HttpServletRequest request) throws Exception {
+    public void ProcessRequest(HttpServletRequest request, HttpServletResponse response) throws Exception {
         SystemConfig.setIsBSsystem(true);
-        PrintWriter out =null;
         //处理Token信息
         try {
             DealToken();
         }catch (Exception e) {
-            this.getResponse().setHeader("content-type", "text/html;charset=UTF-8");
-            this.getResponse().setCharacterEncoding("UTF-8");
-            out = this.getResponse().getWriter();
-            out.write(e.getMessage());
-        }finally {
-            if(null !=out){
-                out.close();
+            PrintWriter out = null;
+            try{
+                response.setHeader("content-type", "text/html;charset=UTF-8");
+                response.setCharacterEncoding("UTF-8");
+                out = this.getResponse().getWriter();
+                out.write(e.getMessage());
+            }catch(Exception ex){
+            }finally{
+                if(out!=null)
+                    out.close();
             }
         }
+        response.reset();
+        response.setCharacterEncoding("UTF-8");
         WF_Comm CommHandler = new WF_Comm();
         if (request instanceof DefaultMultipartHttpServletRequest) {
             //如果是附件上传Request，则将该Request放入全局Request。为了解决springmvc中全局Request无法转化为附件Request

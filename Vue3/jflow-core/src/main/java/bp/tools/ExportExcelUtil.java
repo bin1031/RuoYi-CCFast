@@ -127,7 +127,7 @@ public class ExportExcelUtil
 			objStreamWriter.write(strLine + System.lineSeparator());
 			strLine = "";
 		}
-		catch (Exception e)
+		catch (java.lang.Exception e)
 		{
 			flag = false;
 		}
@@ -202,7 +202,7 @@ public class ExportExcelUtil
 			}
 
 			Attrs selectedAttrs = null;
-			UIConfig cfg = new UIConfig(en);
+			bp.sys.UIConfig cfg = new UIConfig(en);
 
 			if (cfg.getShowColumns().length == 0)
 			{

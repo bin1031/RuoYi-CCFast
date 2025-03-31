@@ -34,9 +34,9 @@ public class SFTableDicts extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<SFTableDict> ToJavaList()
+	public final java.util.List<SFTableDict> ToJavaList()
 	{
-		return (List<SFTableDict>)(Object)this;
+		return (java.util.List<SFTableDict>)(Object)this;
 	}
 	/** 
 	 转化成list

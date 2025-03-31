@@ -84,9 +84,9 @@ public class Tokens extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<Token> ToJavaList()
+	public final java.util.List<Token> ToJavaList()
 	{
-		return (List<Token>)(Object)this;
+		return (java.util.List<Token>)(Object)this;
 	}
 	/** 
 	 转化成list

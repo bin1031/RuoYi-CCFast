@@ -25,6 +25,7 @@ import bp.web.*;
 
 /**
  * 数据库访问。 这个类负责处理了 实体信息
+ * 数据库访问。 这个类负责处理了 实体信息
  */
 public class DBAccess {
 	public static String GenerMD5(String str){
@@ -94,7 +95,7 @@ public class DBAccess {
 		}
 
 		//设置默认值.
-		DBAccess.RunSQL(sql);
+		bp.da.DBAccess.RunSQL(sql);
 	}
 
 	/**
@@ -466,20 +467,27 @@ public class DBAccess {
 		if (SystemConfig.getAppCenterDBType() == DBType.MySQL  || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A) {
 			strSQL = strSQL.replace("[", "`").replace("]", "`");
 		}
+		DataTable dt = new DataTable();
+		try{
+			dt = DBAccess.RunSQLReturnTable(strSQL);
+		}catch(Exception ex){
+			if(ex.getMessage().contains("Unknown column"))
+				throw new RuntimeException("err@还没有上传模板");
+			throw new RuntimeException(ex.getMessage());
+		}
 
-		DataTable dt = DBAccess.RunSQLReturnTable(strSQL);
 		byte[] byteFile = null;
 		try {
 			if (dt.Rows.size() > 0) {
 				if (dt.Rows.get(0).getValue(0) != null && !"".equals(dt.Rows.get(0).getValue(0))) {
 					Object a = dt.Rows.get(0).getValue(0);
-					if (a instanceof Blob) {
-						Blob b = (Blob) dt.getValue(0, 0);
+					if (a instanceof java.sql.Blob) {
+						java.sql.Blob b = (java.sql.Blob) dt.getValue(0, 0);
 						InputStream is = b.getBinaryStream();
 						byteFile = new byte[(int) b.length()];
 						is.read(byteFile);
 						is.close();
-					} else if (a instanceof String) {
+					} else if (a instanceof java.lang.String) {
 						byteFile = ((String) a).getBytes("UTF-8");
 					} else {
 						byteFile = (byte[]) dt.getValue(0, 0);
@@ -761,7 +769,7 @@ public class DBAccess {
 				try {
 					CurrentSys_Serial.put(str, id);
 					KeyLockState.put(str, false);
-				} catch (Exception e) {
+				} catch (java.lang.Exception e) {
 				}
 			}
 			readCount++;
@@ -901,7 +909,20 @@ public class DBAccess {
 		lock_OID = true;
 		return oid-len;
 	}
+	public static long GenerOID(String cfgKey,long len){
+		long oid = 0;
+		while(lock_OID){
+			lock_OID = false;
+			if (DBAccess.RunSQL("UPDATE Sys_Serial SET IntVal=IntVal+"+len+" WHERE CfgKey='"+cfgKey+"'") == 0) {
+				long curOID = 100+len;
+				DBAccess.RunSQL("INSERT INTO Sys_Serial (CfgKey,IntVal) VALUES ('"+cfgKey+"',"+curOID+")");
+			}
+			oid = DBAccess.RunSQLReturnValInt("SELECT  IntVal FROM Sys_Serial WHERE CfgKey='"+cfgKey+"'");
 
+		}
+		lock_OID = true;
+		return oid-len;
+	}
 	// 第二版本的生成 OID。
 	/**
 	 * 锁
@@ -918,32 +939,6 @@ public class DBAccess {
 	 * @throws Exception
 	 */
 	public static long GenerOID(String cfgKey) {
-		/*if (SystemConfig.getAppCenterDBType() == DBType.KingBaseR3
-				|| SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
-		{
-			String sql="SELECT COUNT(*) FROM sys_serial WHERE cfgKey='"+cfgKey+"'";
-			int num=DBAccess.RunSQLReturnValInt(sql);
-			if (num==0) {
-				sql="insert into sys_serial(cfgKey,intval) values('"+cfgKey+"',100)";
-				DBAccess.RunSQL(sql);
-			}else{
-				int val=DBAccess.RunSQLReturnValInt("SELECT func_NextSerialVal('"+cfgKey+"') Num");
-				if (val!=0) {
-					return val;
-				}
-			}
-			return 100;
-		}
-		/*int val=DBAccess.RunSQLReturnValInt("SELECT func_NextSerialVal('"+cfgKey+"') Num");
-		if (val==0) {
-			String sql="SELECT COUNT(*) FROM sys_serial WHERE cfgKey='"+cfgKey+"'";
-			int num=DBAccess.RunSQLReturnValInt(sql);
-			if (num==0) {
-				sql="insert into sys_serial(cfgKey,intval) values('"+cfgKey+"',100)";
-				DBAccess.RunSQL(sql);
-			}
-			return 100;
-		}*/
 
 		Paras ps = new Paras();
 		ps.Add("CfgKey", cfgKey);
@@ -976,21 +971,18 @@ public class DBAccess {
 	 * @return 从OID
 	 * @throws Exception
 	 */
-	public static long GenerOID(String cfgKey, int getOIDNum) throws Exception {
-		Paras ps = new Paras();
-		ps.Add("CfgKey", cfgKey);
-		String sql = "UPDATE Sys_Serial SET IntVal=IntVal+" + getOIDNum + " WHERE CfgKey="
-				+ SystemConfig.getAppCenterDBVarStr() + "CfgKey";
-		int num = DBAccess.RunSQL(sql, ps);
-		if (num == 0) {
-			getOIDNum = getOIDNum + 100;
-			sql = "INSERT INTO Sys_Serial (CFGKEY,INTVAL) VALUES (" + SystemConfig.getAppCenterDBVarStr() + "CfgKey,"
-					+ getOIDNum + ")";
-			DBAccess.RunSQL(sql, ps);
-			return 100;
+	public static long GenerOID(String cfgKey, int len) throws Exception {
+		long oid = 0;
+		while(lock_OID){
+			lock_OID = false;
+			if (DBAccess.RunSQL("UPDATE Sys_Serial SET IntVal=IntVal+"+len+" WHERE CfgKey='"+cfgKey+"'") == 0) {
+				long curOID = 100+len;
+				DBAccess.RunSQL("INSERT INTO Sys_Serial (CfgKey,IntVal) VALUES ('"+cfgKey+"',"+curOID+")");
+			}
+			oid = DBAccess.RunSQLReturnValInt("SELECT  IntVal FROM Sys_Serial WHERE CfgKey='"+cfgKey+"'");
 		}
-		sql = "SELECT  IntVal FROM Sys_Serial WHERE CfgKey=" + SystemConfig.getAppCenterDBVarStr() + "CfgKey";
-		return DBAccess.RunSQLReturnValInt(sql, ps) - getOIDNum;
+		lock_OID = true;
+		return oid-len;
 	}
 
 	public static int GenerOIDByKey32(String intKey) throws Exception {
@@ -1194,7 +1186,14 @@ public class DBAccess {
 				+ "," + pk2.toUpperCase() + "," + pk3.toUpperCase() + ")";
 		DBAccess.RunSQL(sql);
 	}
-
+	public static void CreatIndex(String table, String fields) throws Exception {
+		String myFields = fields.replace(",", "_");
+		String idxName = table + "_" + myFields;
+		if (DBAccess.IsExitsTableIndex(table, idxName) == true)
+			return;
+		String sql = "CREATE INDEX " + idxName + " ON " + table + " (" + fields + ")";
+		DBAccess.RunSQL(sql);
+	}
 	// index
 	public static void CreatIndex(String table, String fields, DBType db) {
 
@@ -1260,7 +1259,7 @@ public class DBAccess {
 
 		try {
 			return DBAccess.RunSQLReturnTable(sql);
-		} catch (Exception e) {
+		} catch (java.lang.Exception e) {
 			sql = "select * from Port_Emp WHERE 1=2";
 			return DBAccess.RunSQLReturnTable(sql);
 		}
@@ -2031,7 +2030,7 @@ public class DBAccess {
 			Attr attr = null;
 			Entity myen = ens.getNewEntity();
 			SQLCache sqlCache = myen.getSQLCache();
-			Map map = myen.getEnMap();
+			bp.en.Map map = myen.getEnMap();
 
 			while (rs.next()) {
 
@@ -2393,7 +2392,7 @@ public class DBAccess {
 			Attr attr = null;
 			Entity myen = ens.getNewEntity();
 			SQLCache sqlCache = myen.getSQLCache();
-			Map map = myen.getEnMap();
+			bp.en.Map map = myen.getEnMap();
 
 			while (rs.next()) {
 
@@ -2467,7 +2466,7 @@ public class DBAccess {
 			Attr attr = null;
 			Entity myen = ens.getNewEntity();
 			SQLCache sqlCache = myen.getSQLCache();
-			Map map = myen.getEnMap();
+			bp.en.Map map = myen.getEnMap();
 
 			while (rs.next()) {
 
@@ -2869,7 +2868,7 @@ public class DBAccess {
 			Attr attr = null;
 			Entity myen = ens.getNewEntity();
 			SQLCache sqlCache = myen.getSQLCache();
-			Map map = myen.getEnMap();
+			bp.en.Map map = myen.getEnMap();
 
 			while (rs.next()) {
 
@@ -3091,6 +3090,12 @@ public class DBAccess {
 
 	public static int RunSQLReturnTableCount = 0;
 
+	public static String RunSQLReturnTableJson(String sql)
+	{
+		Paras ps = new Paras();
+		return bp.tools.Json.ToJson(RunSQLReturnTable(sql, ps));
+	}
+
 	/**
 	 * 传递一个select 语句返回一个查询结果集合。
 	 *
@@ -3294,7 +3299,7 @@ public class DBAccess {
 			} else {
 				return Integer.parseInt(obj.toString());
 			}
-		} catch (Exception e) {
+		} catch (java.lang.Exception e) {
 			return isNullAsVal;
 		}
 	}
@@ -3614,7 +3619,7 @@ public class DBAccess {
 			case MySQL:
 			case GBASE8CByMySQL:
 			case GBASE8A:
-				sql = "SELECT count(*) FROM information_schema.statistics WHERE table_schema='" + SystemConfig.getAppCenterDBDatabase() + "' AND table_name = '" + table + "' AND index_name = '" + indexName + "' ";
+				sql = "SELECT count(*) FROM information_schema.statistics WHERE table_schema='" + bp.difference.SystemConfig.getAppCenterDBDatabase() + "' AND table_name = '" + table + "' AND index_name = '" + indexName + "' ";
 				i = DBAccess.RunSQLReturnValInt(sql);
 				break;
 			case PostgreSQL:
@@ -3651,7 +3656,7 @@ public class DBAccess {
 	 *            表名
 	 * param col
 	 *            列名
-	 * @return 是否存在
+	 * @return 是否存在 true=存在，false=不存在
 	 * @throws Exception
 	 */
 	public static boolean IsExitsTableCol(String table, String col) throws Exception {
@@ -3975,7 +3980,7 @@ public class DBAccess {
 	 */
 	public static byte[] GetByteFromDB(String tableName, String tablePK, String pkVal, String fileSaveField,boolean isFirst)  throws Exception {
         //增加对oracle数据库的逻辑 qin
-        if (SystemConfig.getAppCenterDBType() == DBType.Oracle
+        if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.Oracle
 				|| SystemConfig.getAppCenterDBType() == DBType.DM
         		|| SystemConfig.getAppCenterDBType() == DBType.KingBaseR3
         		|| SystemConfig.getAppCenterDBType() == DBType.KingBaseR6
@@ -4028,7 +4033,7 @@ public class DBAccess {
             }
         }
 
-        if (SystemConfig.getAppCenterDBType() == DBType.MSSQL) {
+        if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.MSSQL) {
 			Connection conn = DBAccess.getGetAppCenterDBConn_MSSQL();
 			String strSQL = "SELECT " + fileSaveField + " FROM " + tableName + " WHERE " + tablePK + "='" + pkVal + "'";
 			PreparedStatement pstmt = conn.prepareStatement(strSQL);
@@ -4058,7 +4063,7 @@ public class DBAccess {
 					conn.close();
 			}
 		}
-		if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A) {
+		if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A) {
 			Connection conn = DBAccess.getGetAppCenterDBConn_MySQL();
 			String strSQL = "SELECT " + fileSaveField + " FROM " + tableName + " WHERE " + tablePK + "='" + pkVal + "'";
 			PreparedStatement pstmt = conn.prepareStatement(strSQL);
@@ -4088,7 +4093,7 @@ public class DBAccess {
 					conn.close();
 			}
 		}
-		if (SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB) {
+		if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.PostgreSQL ||bp.difference.SystemConfig.getAppCenterDBType() == DBType.HGDB) {
 			Connection conn = DBAccess.getGetAppCenterDBConn_PSQL();
 			String strSQL = "SELECT " + fileSaveField + " FROM " + tableName + " WHERE " + tablePK + "='" + pkVal + "'";
 			PreparedStatement pstmt = conn.prepareStatement(strSQL);
@@ -4601,7 +4606,7 @@ public class DBAccess {
 		}
 		catch (RuntimeException ex)
 		{
-			Log.DebugWriteError(ex.getMessage());
+			bp.da.Log.DebugWriteError(ex.getMessage());
 			throw ex;
 		}
 	}
@@ -4756,10 +4761,11 @@ public class DBAccess {
 	public static void CreateTableColumn(String tableName, String columnName,int attrMyDataType,String desc,String defaultVal) throws Exception {
 		if (DBAccess.IsExitsTableCol(tableName, columnName))
 			return;
-
-		/*不存在此列 , 就增加此列。*/
-		switch (attrMyDataType)
+		try
 		{
+			/*不存在此列 , 就增加此列。*/
+			switch (attrMyDataType)
+			{
 			case DataType.AppString:
 				DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " NVARCHAR(" + 300 + ") DEFAULT '" + defaultVal + "' NULL ");
 				break;
@@ -4772,7 +4778,7 @@ public class DBAccess {
 				if(DataType.IsNullOrEmpty(defaultVal)==true)
 					DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " INT DEFAULT NULL NULL ");
 				else
-					DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " INT DEFAULT " + Integer.parseInt(defaultVal) + "' NULL ");
+					DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " INT DEFAULT " + Integer.parseInt(defaultVal) + " NULL ");
 				break;
 			case DataType.AppFloat:
 				if(DataType.IsNullOrEmpty(defaultVal)==true)
@@ -4794,6 +4800,13 @@ public class DBAccess {
 				break;
 			default:
 				throw new Exception("error MyFieldType= " + attrMyDataType + " key=" + columnName);
+			}
+		}
+		catch (Exception ex)
+		{
+			if (DBAccess.IsExitsTableCol(tableName, columnName) == true)
+				return; //@处理并发的问题.
+			throw ex;
 		}
 	}
 	public static void RenameTableField(String table, String oldfield, String newfield) throws Exception {

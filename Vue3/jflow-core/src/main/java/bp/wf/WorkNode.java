@@ -315,7 +315,7 @@ public class WorkNode
 			dt = fw.DoIt(this.getHisFlow(), this, town);
 			if (dt == null)
 			{
-				throw new RuntimeException(Glo.multilingual("@没有找到接收人.", "WorkNode", "not_found_receiver"));
+				throw new RuntimeException(bp.wf.Glo.multilingual("@没有找到接收人.", "WorkNode", "not_found_receiver"));
 			}
 		}
 		return InitWorkerLists(town, dt);
@@ -417,7 +417,7 @@ public class WorkNode
 				dt = fw.DoIt(this.getHisFlow(), this, town);
 				if (dt == null)
 				{
-					throw new RuntimeException(Glo.multilingual("@没有找到接收人.", "WorkNode", "not_found_receiver"));
+					throw new RuntimeException(bp.wf.Glo.multilingual("@没有找到接收人.", "WorkNode", "not_found_receiver"));
 				}
 				return InitWorkerLists(town, dt);
 			}
@@ -461,7 +461,7 @@ public class WorkNode
 			}
 			if (empDt.Rows.size() == 0)
 			{
-				throw new RuntimeException(Glo.multilingual("@没有找到接收人.", "WorkNode", "not_found_receiver"));
+				throw new RuntimeException(bp.wf.Glo.multilingual("@没有找到接收人.", "WorkNode", "not_found_receiver"));
 			}
 			return InitWorkerLists(town, empDt);
 		}
@@ -521,12 +521,12 @@ public class WorkNode
 	private GenerWorkerLists InitWorkerLists(WorkNode town, DataTable dt, long fid) throws Exception {
 		if (dt.Rows.size() == 0)
 		{
-			throw new RuntimeException(Glo.multilingual("@没有找到接收人,InitWorkerLists.", "WorkNode", "not_found_receiver")); // 接收人员列表为空
+			throw new RuntimeException(bp.wf.Glo.multilingual("@没有找到接收人,InitWorkerLists.", "WorkNode", "not_found_receiver")); // 接收人员列表为空
 		}
 
 		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 		{
-			String orgNo = WebUser.getOrgNo();
+			String orgNo = bp.web.WebUser.getOrgNo();
 			for (DataRow dr : dt.Rows)
 			{
 				String str = dr.getValue(0) instanceof String ? (String)dr.getValue(0) : null;
@@ -706,7 +706,7 @@ public class WorkNode
 			{
 				String[] para = new String[1];
 				para[0] = wl.getEmpNo();
-				String str = Glo.multilingual("@设置接收人规则错误, 接收人[" + wl.getEmpNo() + "][{0}]不存在或者被停用。", "WorkNode", "invalid_setting_receiver", para);
+				String str = bp.wf.Glo.multilingual("@设置接收人规则错误, 接收人[" + wl.getEmpNo() + "][{0}]不存在或者被停用。", "WorkNode", "invalid_setting_receiver", para);
 				throw new RuntimeException("err@" + str);
 			}
 
@@ -752,12 +752,12 @@ public class WorkNode
 				{
 					String[] para = new String[1];
 					para[0] = wl.getEmpNo();
-					Glo.multilingual("@[{0}]分组标记中没有值,会导致无法按照分组标记去生成子线程,请检查配置的信息是否正确.", "WorkNode", "no_value_in_group_tags", para);
+					bp.wf.Glo.multilingual("@[{0}]分组标记中没有值,会导致无法按照分组标记去生成子线程,请检查配置的信息是否正确.", "WorkNode", "no_value_in_group_tags", para);
 				}
 			}
 
 			//设置发送人.
-			if (Objects.equals(WebUser.getNo(), "Guest"))
+			if (Objects.equals(bp.web.WebUser.getNo(), "Guest"))
 			{
 				wl.setSender(getGuestUser().getNo() + "," + getGuestUser().getName());
 				wl.setGuestNo(getGuestUser().getNo());
@@ -802,7 +802,7 @@ public class WorkNode
 					{
 						String[] para = new String[1];
 						para[0] = this.town.getHisNode().getName();
-						Glo.multilingual("@当前节点[{0}]是中间节点，并且是外部用户处理节点，您需要正确的设置这个外部用户接收人规则。", "WorkNode", "invalid_setting_external_receiver", para);
+						bp.wf.Glo.multilingual("@当前节点[{0}]是中间节点，并且是外部用户处理节点，您需要正确的设置这个外部用户接收人规则。", "WorkNode", "invalid_setting_external_receiver", para);
 					}
 				}
 			}
@@ -812,9 +812,9 @@ public class WorkNode
 
 			RememberMe rm = new RememberMe(); // this.GetHisRememberMe(town.HisNode);
 			rm.setObjs("~" + wl.getEmpNo() + "~");
-			rm.setObjsExt(rm.getObjsExt() + Glo.DealUserInfoShowModel(wl.getEmpNo(), wl.getEmpName()));
+			rm.setObjsExt(rm.getObjsExt() + bp.wf.Glo.DealUserInfoShowModel(wl.getEmpNo(), wl.getEmpName()));
 			rm.setEmps("~" + wl.getEmpNo() + "~");
-			rm.setEmpsExt(Glo.DealUserInfoShowModel(wl.getEmpNo(), wl.getEmpName()));
+			rm.setEmpsExt(bp.wf.Glo.DealUserInfoShowModel(wl.getEmpNo(), wl.getEmpName()));
 			this.HisRememberMe = rm;
 		}
 
@@ -830,7 +830,7 @@ public class WorkNode
 			para[0] = this.town.getHisNode().getHisRunModel().toString();
 			para[1] = this.town.getHisNode().getName();
 			para[2] = this.getHisWorkFlow().getHisFlow().getName();
-			Glo.multilingual("@根据部门[{0}]产生工作人员出现错误，流程[{1}]中节点[{2}]定义错误,没有找到接收此工作的工作人员.", "WorkNode", "generate_receiver_error_by_depart", para);
+			bp.wf.Glo.multilingual("@根据部门[{0}]产生工作人员出现错误，流程[{1}]中节点[{2}]定义错误,没有找到接收此工作的工作人员.", "WorkNode", "generate_receiver_error_by_depart", para);
 		}
 		///#endregion 处理 人员列表 数据源。
 		///#region 设置流程数量,其他的信息为任务池提供数据。
@@ -887,10 +887,10 @@ public class WorkNode
 						at = ActionType.ForwardFL;
 						break;
 					case WorkHL:
-						throw new RuntimeException(Glo.multilingual("err@流程设计错误: 当前节点是合流节点，而到达的节点是子线程。", "WorkNode", "workflow_error_1", new String[0]));
+						throw new RuntimeException(bp.wf.Glo.multilingual("err@流程设计错误: 当前节点是合流节点，而到达的节点是子线程。", "WorkNode", "workflow_error_1", new String[0]));
 						//break;
 					case Work:
-						throw new RuntimeException(Glo.multilingual("err@流程设计错误: 当前节点是合流节点，而到达的节点是子线程。", "WorkNode", "workflow_error_2", new String[0]));
+						throw new RuntimeException(bp.wf.Glo.multilingual("err@流程设计错误: 当前节点是合流节点，而到达的节点是子线程。", "WorkNode", "workflow_error_2", new String[0]));
 						//break;
 					default:
 						at = ActionType.Forward;
@@ -919,7 +919,7 @@ public class WorkNode
 			String emps = "";
 			for (GenerWorkerList wl : this.HisWorkerLists.ToJavaList())
 			{
-				this.AddToTrack(at, wl, Glo.multilingual("子线程", "WorkNode", "sub_thread", new String[0]), this.town.getWorkID(), this.getHisNode());
+				this.AddToTrack(at, wl, bp.wf.Glo.multilingual("子线程", "WorkNode", "sub_thread", new String[0]), this.town.getWorkID(), this.getHisNode());
 			}
 			//写入到日志.
 		}
@@ -939,20 +939,20 @@ public class WorkNode
 			{
 				String[] para = new String[1];
 				para[0] = String.valueOf(this.HisWorkerLists.size());
-				String info = Glo.multilingual("共({0})人接收:", "WorkNode", "total_receivers", para);
+				String info = bp.wf.Glo.multilingual("共({0})人接收:", "WorkNode", "total_receivers", para);
 
 				String empNos = "";
 				String empNames = "";
 				for (GenerWorkerList wl : this.HisWorkerLists.ToJavaList())
 				{
-					info += Glo.DealUserInfoShowModel(wl.getDeptName(), wl.getEmpName()) + ":";
+					info += bp.wf.Glo.DealUserInfoShowModel(wl.getDeptName(), wl.getEmpName()) + ":";
 
 					empNos += wl.getEmpNo() + ",";
 					empNames += wl.getEmpName() + ",";
 				}
 
 				//写入到日志.
-				this.AddToTrack(at, empNos, empNames, town.getHisNode().getNodeID(), town.getHisNode().getName(), Glo.multilingual("多人接收(见信息栏)", "WorkNode", "multiple_receivers", new String[0]), this.getNdFrom(), info);
+				this.AddToTrack(at, empNos, empNames, town.getHisNode().getNodeID(), town.getHisNode().getName(), bp.wf.Glo.multilingual("多人接收(见信息栏)", "WorkNode", "multiple_receivers", new String[0]), this.getNdFrom(), info);
 			}
 		}
 
@@ -1110,7 +1110,7 @@ public class WorkNode
 					return mynd;
 				}
 
-				throw new RuntimeException(Glo.multilingual("@用户没有选择发送到的节点.", "WorkNode", "no_choice_of_target_node", new String[0]));
+				throw new RuntimeException(bp.wf.Glo.multilingual("@用户没有选择发送到的节点.", "WorkNode", "no_choice_of_target_node", new String[0]));
 			}
 
 			String[] mynodes = nodes.split("[,]", -1);
@@ -1179,12 +1179,12 @@ public class WorkNode
 
 					if (item.getExpType() == ConnDataFrom.Paras)
 					{
-						isPass = Glo.CondExpPara(item.getCondExp(), this.rptGe.getRow(), this.getWorkID());
+						isPass = bp.wf.Glo.CondExpPara(item.getCondExp(), this.rptGe.getRow(), this.getWorkID());
 					}
 
 					if (item.getExpType() == ConnDataFrom.SQL)
 					{
-						isPass = Glo.CondExpSQL(item.getCondExp(), this.rptGe.getRow(), this.getWorkID());
+						isPass = bp.wf.Glo.CondExpSQL(item.getCondExp(), this.rptGe.getRow(), this.getWorkID());
 					}
 
 					if (isPass == true)
@@ -1224,7 +1224,7 @@ public class WorkNode
 					CC(this.getHisNode());
 					String msg = this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, "流程已经走到最后一个节点，流程成功结束。", mynd, this.rptGe,  Executor, ExecutorName);
 					this.addMsg(SendReturnMsgFlag.End, msg);
-					this.addMsg(SendReturnMsgFlag.IsStopFlow, "1", Glo.multilingual("流程已经结束", "WorkNode", "wf_end_success"), SendReturnMsgType.Info);
+					this.addMsg(SendReturnMsgFlag.IsStopFlow, "1", bp.wf.Glo.multilingual("流程已经结束", "WorkNode", "wf_end_success"), SendReturnMsgType.Info);
 
 					this.setStopFlow(true);
 				}
@@ -1340,7 +1340,7 @@ public class WorkNode
 			{
 				if (nd.getHisWhenNoWorker() == true)
 				{
-					this.AddToTrack(ActionType.Skip, this.getExecer(), this.getExecerName(), nd.getNodeID(), nd.getName(), Glo.multilingual("自动跳转(启用跳转规则,当没有找到处理人时)", "WorkNode", "system_error_jump_automatically_1", new String[0]), getNdFrom());
+					this.AddToTrack(ActionType.Skip, this.getExecer(), this.getExecerName(), nd.getNodeID(), nd.getName(), bp.wf.Glo.multilingual("自动跳转(启用跳转规则,当没有找到处理人时)", "WorkNode", "system_error_jump_automatically_1", new String[0]), getNdFrom());
 					if(isFWC == true)
 					{
 						String tag = nd.getNodeID() + "_" + this.getWorkID() + "_" + this.getHisGenerWorkFlow().getFID() + "_" + WebUser.getNo();
@@ -1355,7 +1355,7 @@ public class WorkNode
 					//抛出异常.
 					String[] para = new String[1];
 					para[0] = nd.getName();
-					throw new RuntimeException(Glo.multilingual("@没有找到节点[{0}]的处理人", "WorkNode", "system_error_not_found_operator", para));
+					throw new RuntimeException(bp.wf.Glo.multilingual("@没有找到节点[{0}]的处理人", "WorkNode", "system_error_not_found_operator", para));
 				}
 			}
 
@@ -1419,7 +1419,7 @@ public class WorkNode
 				if (isHave == true)
 				{
 					/*如果发现了，当前人员包含处理人集合. */
-					this.AddToTrack(ActionType.Skip, Executor, ExecutorName, nd.getNodeID(), nd.getName(), Glo.multilingual("自动跳转(处理人就是发起人)", "WorkNode", "system_error_jump_automatically_2", new String[0]), getNdFrom());
+					this.AddToTrack(ActionType.Skip, Executor, ExecutorName, nd.getNodeID(), nd.getName(), bp.wf.Glo.multilingual("自动跳转(处理人就是发起人)", "WorkNode", "system_error_jump_automatically_2", new String[0]), getNdFrom());
 					if (isFWC == true)
 					{
 						String tag = nd.getNodeID() + "_" + this.getWorkID() + "_" + this.getHisGenerWorkFlow().getFID() + "_" + Executor;
@@ -1437,14 +1437,14 @@ public class WorkNode
 					gwl.setDeptNo(emp.getDeptNo());
 					gwl.setDeptName(emp.getDeptText());
 					gwl.setWhoExeIt(nd.getWhoExeIt());
-					gwl.setSDT(DataType.getCurrentDateTime());
-					gwl.setDTOfWarning(DataType.getCurrentDateTime());
-					gwl.setCDT(DataType.getCurrentDateTime());
+					gwl.setSDT(DataType.getCurrentDateTimess());
+					gwl.setDTOfWarning(DataType.getCurrentDateTimess());
+					gwl.setCDT(DataType.getCurrentDateTimess());
 					gwl.setFlowNo(nd.getFlowNo());
 					gwl.setSender(getWebUser().getNo() + "," + getWebUser().getName());
 					gwl.setPassInt(1);
 					gwl.setItIsRead(true);
-					gwl.Insert();
+					gwl.Save();
 					ExecEvent.DoNode(EventListNode.SendWhen, nd, skipWork, null);
 					ExecEvent.DoNode(EventListNode.SendSuccess, mynd, skipWork, this.HisMsgObjs, null);
 					setNdFrom(nd);
@@ -1486,7 +1486,7 @@ public class WorkNode
 
 				if (isHave == true)
 				{
-					this.AddToTrack(ActionType.Skip, Executor, ExecutorName, nd.getNodeID(), nd.getName(), Glo.multilingual("自动跳转(操作人已经完成)", "WorkNode", "system_error_jump_automatically_3", new String[0]), getNdFrom());
+					this.AddToTrack(ActionType.Skip, Executor, ExecutorName, nd.getNodeID(), nd.getName(), bp.wf.Glo.multilingual("自动跳转(操作人已经完成)", "WorkNode", "system_error_jump_automatically_3", new String[0]), getNdFrom());
 					if (isFWC == true)
 					{
 						String tag = nd.getNodeID() + "_" + this.getWorkID() + "_" + this.getHisGenerWorkFlow().getFID() + "_" + Executor;
@@ -1518,14 +1518,14 @@ public class WorkNode
 						gwl.setDeptName(emp.getDeptText());
 					}
 					gwl.setWhoExeIt(nd.getWhoExeIt());
-					gwl.setSDT(DataType.getCurrentDateTime());
-					gwl.setDTOfWarning(DataType.getCurrentDateTime());
-					gwl.setCDT(DataType.getCurrentDateTime());
+					gwl.setSDT(DataType.getCurrentDateTimess());
+					gwl.setDTOfWarning(DataType.getCurrentDateTimess());
+					gwl.setCDT(DataType.getCurrentDateTimess());
 					gwl.setFlowNo(nd.getFlowNo());
 					gwl.setSender(getWebUser().getNo() + "," + getWebUser().getName());
 					gwl.setPassInt(1);
 					gwl.setItIsRead(true);
-					gwl.Insert();
+					gwl.Save();
 					ExecEvent.DoNode(EventListNode.SendWhen, nd, skipWork, null);
 					ExecEvent.DoNode(EventListNode.SendSuccess, mynd, skipWork, this.HisMsgObjs, null);
 					setNdFrom(nd);
@@ -1554,7 +1554,7 @@ public class WorkNode
 					//By lyc 20240701宁波港测试的问题，SAAS版找上一步处理人时人员编号为UserID
 					String fk_emp = dr.getValue(0).toString();
 					if(SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS){
-						Emp pe = new Emp(fk_emp);
+						bp.port.Emp pe = new Emp(fk_emp);
 						fk_emp = pe.getUserID();
 					}
 					String sql = "SELECT COUNT(*) FROM WF_GenerWorkerlist WHERE FK_Emp='" + fk_emp + "' AND WorkID=" + this.getWorkID() + " AND FK_Node=" + (beforeSkipNodeID > 0 ? beforeSkipNodeID : prvNodeID); //edited by liuxc,2015-7-13
@@ -1596,7 +1596,7 @@ public class WorkNode
 					//执行表单填充，如果有，修改新昌方面同时修改本版本，added by liuxc,2015-10-16
 					Object tempVar = nd.getMapData().getMapExts().GetEntityByKey(MapExtAttr.ExtType, MapExtXmlList.PageLoadFull);
 					MapExt item = tempVar instanceof MapExt ? (MapExt)tempVar : null;
-					CCFormAPI.DealPageLoadFull(wk, item, nd.getMapData().getMapAttrs(), nd.getMapData().getMapDtls());
+					bp.wf.CCFormAPI.DealPageLoadFull(wk, item, nd.getMapData().getMapAttrs(), nd.getMapData().getMapDtls());
 
 					wk.DirectSave();
 
@@ -1666,7 +1666,7 @@ public class WorkNode
 
 						try
 						{
-							imgSrc = Glo.getCCFlowAppPath() + "DataUser/Seal/" + fk_dept + "_" + stationNo + ".jpg";
+							imgSrc = bp.wf.Glo.getCCFlowAppPath() + "DataUser/Seal/" + fk_dept + "_" + stationNo + ".jpg";
 							//设置主键
 							String myPK = DataType.IsNullOrEmpty(img.getEnPK()) ? "seal" : img.getEnPK();
 							myPK = myPK + "_" + wk.getOID() + "_" + img.getMyPK();
@@ -1695,7 +1695,7 @@ public class WorkNode
 						}
 					}
 
-					this.AddToTrack(ActionType.Skip, Executor, ExecutorName, nd.getNodeID(), nd.getName(), Glo.multilingual("自动跳转(操作人与上一步相同)", "WorkNode", "system_error_jump_automatically_2", new String[0]), getNdFrom());
+					this.AddToTrack(ActionType.Skip, Executor, ExecutorName, nd.getNodeID(), nd.getName(), bp.wf.Glo.multilingual("自动跳转(操作人与上一步相同)", "WorkNode", "system_error_jump_automatically_2", new String[0]), getNdFrom());
 					if (isFWC == true)
 					{
 						String tag = nd.getNodeID() + "_" + this.getWorkID() + "_" + this.getHisGenerWorkFlow().getFID() + "_" + Executor;
@@ -1728,14 +1728,14 @@ public class WorkNode
 						gwl.setDeptName(emp.getDeptText());
 					}
 					gwl.setWhoExeIt(nd.getWhoExeIt());
-					gwl.setSDT(DataType.getCurrentDateTime());
-					gwl.setDTOfWarning(DataType.getCurrentDateTime());
-					gwl.setCDT(DataType.getCurrentDateTime());
+					gwl.setSDT(DataType.getCurrentDateTimess());
+					gwl.setDTOfWarning(DataType.getCurrentDateTimess());
+					gwl.setCDT(DataType.getCurrentDateTimess());
 					gwl.setFlowNo(nd.getFlowNo());
 					gwl.setSender(getWebUser().getNo() + "," + getWebUser().getName());
 					gwl.setPassInt(1);
 					gwl.setItIsRead(true);
-					gwl.Insert();
+					gwl.Save();
 					ExecEvent.DoNode(EventListNode.SendWhen, nd, wk, null);
 					ExecEvent.DoNode(EventListNode.SendSuccess, mynd, wk);
 					CC(nd); //执行抄送
@@ -1780,11 +1780,11 @@ public class WorkNode
 
 				if (isHave == true)
 				{
-					this.AddToTrack(ActionType.Skip, Executor, ExecutorName, nd.getNodeID(), nd.getName(), Glo.multilingual("自动跳转(操作人已经完成)", "WorkNode", "system_error_jump_automatically_3", new String[0]), getNdFrom());
+					this.AddToTrack(ActionType.Skip, Executor, ExecutorName, nd.getNodeID(), nd.getName(), bp.wf.Glo.multilingual("自动跳转(操作人已经完成)", "WorkNode", "system_error_jump_automatically_3", new String[0]), getNdFrom());
 					if (isFWC == true)
 					{
 						String tag = nd.getNodeID() + "_" + this.getWorkID() + "_" + this.getHisGenerWorkFlow().getFID() + "_" + Executor;
-						Dev2Interface.WriteTrack(nd.getFlowNo(), nd.getNodeID(), nd.getName(), this.getWorkID(), this.getHisGenerWorkFlow().getFID(), nd.GetValStringByKey(NodeWorkCheckAttr.FWCDefInfo, "同意"),
+						bp.wf.Dev2Interface.WriteTrack(nd.getFlowNo(), nd.getNodeID(), nd.getName(), this.getWorkID(), this.getHisGenerWorkFlow().getFID(), nd.GetValStringByKey(NodeWorkCheckAttr.FWCDefInfo, "同意"),
 								ActionType.AutoWorkCheck, tag, null, null, null, Executor, ExecutorName, Executor, ExecutorName);
 					}
 					//增加当前节点的处理人的GenerWorkerList
@@ -1813,14 +1813,14 @@ public class WorkNode
 					}
 
 					gwl.setWhoExeIt(nd.getWhoExeIt());
-					gwl.setSDT(DataType.getCurrentDateTime());
-					gwl.setDTOfWarning(DataType.getCurrentDateTime());
-					gwl.setCDT(DataType.getCurrentDateTime());
+					gwl.setSDT(DataType.getCurrentDateTimess());
+					gwl.setDTOfWarning(DataType.getCurrentDateTimess());
+					gwl.setCDT(DataType.getCurrentDateTimess());
 					gwl.setFlowNo(nd.getFlowNo());
 					gwl.setSender(getWebUser().getNo() + "," + getWebUser().getName());
 					gwl.setPassInt(1);
 					gwl.setItIsRead(true);
-					gwl.Insert();
+					gwl.Save();
 					ExecEvent.DoNode(EventListNode.SendWhen, nd, skipWork, null);
 					ExecEvent.DoNode(EventListNode.SendSuccess, mynd, skipWork, this.HisMsgObjs, null);
 					CC(nd);//执行抄送
@@ -1843,7 +1843,7 @@ public class WorkNode
 				String exp = tempVar2 instanceof String ? (String)tempVar2 : null;
 				try
 				{
-					exp = Glo.DealExp(exp, this.rptGe, null);
+					exp = bp.wf.Glo.DealExp(exp, this.rptGe, null);
 
 					if (exp.toLowerCase().contains("select") == true)
 					{
@@ -1950,7 +1950,7 @@ public class WorkNode
 		gwl.setWorkID(this.getWorkID());
 		if (gwl.RetrieveFromDBSources() == 0)
 		{
-			throw new RuntimeException(Glo.multilingual("@没有找到自己期望的数据.", "WorkNode", "not_found_my_expected_data", new String[0]));
+			throw new RuntimeException(bp.wf.Glo.multilingual("@没有找到自己期望的数据.", "WorkNode", "not_found_my_expected_data", new String[0]));
 		}
 
 		gwl.setItIsPass(true);
@@ -1973,7 +1973,7 @@ public class WorkNode
 		if(this.JumpToNode.getItIsBackResetAccepter() == true){
 			ens.Retrieve(GenerWorkerListAttr.WorkID,this.getWorkID(),GenerWorkerListAttr.FK_Node,this.JumpToNode.getNodeID());
 			if(ens.size() == 0)
-				throw new RuntimeException(Glo.multilingual("@没有找到接收人期望的数据，在协作模式的按照顺序退回的时候.", "WorkNode", "not_found_receiver_expected_data", new String[0]));
+				throw new RuntimeException(bp.wf.Glo.multilingual("@没有找到接收人期望的数据，在协作模式的按照顺序退回的时候.", "WorkNode", "not_found_receiver_expected_data", new String[0]));
 
 			for(GenerWorkerList curgwl :ens.ToJavaList()){
 				curgwl.setSDT(sdt);
@@ -1995,7 +1995,7 @@ public class WorkNode
 			gwl.setWorkID(this.getWorkID());
 			if (gwl.RetrieveFromDBSources() == 0)
 			{
-				throw new RuntimeException(Glo.multilingual("@没有找到接收人期望的数据，在协作模式的按照顺序退回的时候.", "WorkNode", "not_found_receiver_expected_data", new String[0]));
+				throw new RuntimeException(bp.wf.Glo.multilingual("@没有找到接收人期望的数据，在协作模式的按照顺序退回的时候.", "WorkNode", "not_found_receiver_expected_data", new String[0]));
 			}
 			gwl.setSDT(sdt);
 			gwl.setRDT(DataType.getCurrentDateTimess());
@@ -2013,7 +2013,7 @@ public class WorkNode
 		String[] para = new String[2];
 		para[0] = varAcceptersID;
 		para[1] = varAcceptersName;
-		String str = Glo.multilingual("@当前工作已经发送给退回人({0},{1}).", "WorkNode", "current_work_send_to_returner", para);
+		String str = bp.wf.Glo.multilingual("@当前工作已经发送给退回人({0},{1}).", "WorkNode", "current_work_send_to_returner", para);
 
 		this.addMsg(SendReturnMsgFlag.OverCurr, str, null, SendReturnMsgType.Info);
 
@@ -2045,7 +2045,7 @@ public class WorkNode
 		}
 		if (nds.size() == 0)
 		{
-			throw new RuntimeException(Glo.multilingual("@没找到下一步节点.", "WorkNode", "not_found_next_node", new String[0]));
+			throw new RuntimeException(bp.wf.Glo.multilingual("@没找到下一步节点.", "WorkNode", "not_found_next_node", new String[0]));
 		}
 		//获得所有的方向,按照优先级, 按照条件处理方向，如果成立就返回.
 		Directions dirs = new Directions(currNode.getNodeID());
@@ -2179,7 +2179,7 @@ public class WorkNode
 			String nodes = this.getHisGenerWorkFlow().getParasToNodes();
 			if (DataType.IsNullOrEmpty(nodes))
 			{
-				throw new RuntimeException(Glo.multilingual("@用户没有选择发送到的节点", "WorkNode", "no_choice_of_target_node", new String[0]));
+				throw new RuntimeException(bp.wf.Glo.multilingual("@用户没有选择发送到的节点", "WorkNode", "no_choice_of_target_node", new String[0]));
 			}
 
 			Nodes nds = new Nodes();
@@ -2268,7 +2268,7 @@ public class WorkNode
 			para[0] = this.getExecerName();
 			para[1] = String.valueOf(this.getHisNode().getNodeID());
 			para[2] = this.getHisNode().getName();
-			throw new RuntimeException(Glo.multilingual("@当前用户({0})定义节点的方向条件错误:从节点({1}-{2})到其它所有节点的转向条件都不成立.", "WorkNode", "error_node_jump_condition", para));
+			throw new RuntimeException(bp.wf.Glo.multilingual("@当前用户({0})定义节点的方向条件错误:从节点({1}-{2})到其它所有节点的转向条件都不成立.", "WorkNode", "error_node_jump_condition", para));
 		}
 
 		return myNodes;
@@ -2328,7 +2328,7 @@ public class WorkNode
 
 		//若当前要处理的是被授权的
 		Auths aths = new Auths();
-		aths.Retrieve(AuthAttr.AutherToEmpNo, this.getExecer());
+		aths.Retrieve(AuthAttr.AutherToEmpNo, this.getWebUser().No);
 		for (Auth ath : aths.ToJavaList())
 		{
 			String todata = ath.getTakeBackDT().replace("-", "");
@@ -2369,11 +2369,14 @@ public class WorkNode
 		else
 		{
 			// 清除其他的工作者.
+			String empNo= getWebUser().No;
+			if (getWebUser().IsAuthorize == true)
+				empNo = getWebUser().Auth;
 			ps.SQL = "DELETE FROM WF_GenerWorkerlist WHERE IsPass=0 AND FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "WorkID AND FK_Emp <> " + dbStr + "FK_Emp";
 			ps.clear();
 			ps.Add("FK_Node", this.getHisNode().getNodeID());
 			ps.Add("WorkID", this.getWorkID());
-			ps.Add("FK_Emp", this.getExecer(), false);
+			ps.Add("FK_Emp", empNo, false);
 			DBAccess.RunSQL(ps);
 		}
 
@@ -2426,7 +2429,7 @@ public class WorkNode
 		{
 			this.getHisGenerWorkFlow().Update();
 		}
-		return Glo.multilingual("@流程已经完成.", "WorkNode", "workflow_completed");
+		return bp.wf.Glo.multilingual("@流程已经完成.", "WorkNode", "workflow_completed");
 	}
 
 	///#endregion 附属功能
@@ -2454,13 +2457,13 @@ public class WorkNode
 		// town.
 		WorkNode town = new WorkNode(toWK, toND);
 
-		errMsg = Glo.multilingual("@初试化他们的工作人员 - 期间出现错误.", "WorkNode", "error_initialize_workflow_operator");
+		errMsg = bp.wf.Glo.multilingual("@初试化他们的工作人员 - 期间出现错误.", "WorkNode", "error_initialize_workflow_operator");
 
 		// 初试化他们的工作人员．
 		current_gwls = this.Func_GenerWorkerLists(town);
 		if (town.getHisNode().getHuiQianRole()== HuiQianRole.TeamupGroupLeader && town.getHisNode().getTodolistModel() == TodolistModel.TeamupGroupLeader && town.getHisNode().getHuiQianLeaderRole() == HuiQianLeaderRole.OnlyOne && current_gwls.size() > 1)
 		{
-			throw new RuntimeException(Glo.multilingual("@接收人出错! 详情:{0}.", "WorkNode", "error_sendToemps_data", "@节点" + town.getHisNode().getNodeID() + "是组长会签模式，接受人只能选择一人"));
+			throw new RuntimeException(bp.wf.Glo.multilingual("@接收人出错! 详情:{0}.", "WorkNode", "error_sendToemps_data", "@节点" + town.getHisNode().getNodeID() + "是组长会签模式，接受人只能选择一人"));
 		}
 
 		if (town.getHisNode().getTodolistModel() == TodolistModel.Order && current_gwls.size() > 1)
@@ -2489,7 +2492,7 @@ public class WorkNode
 					dt =  DateUtils.addMinutes(dt, 5);
 					String rdt = DateUtils.format(dt,"yyyy-MM-dd HH:mm:ss");
 
-					Dev2Interface.WriteTrack(
+					bp.wf.Dev2Interface.WriteTrack(
 							this.getHisFlow().getNo(),
 							town.getHisNode().getNodeID(),
 							town.getHisNode().getName(),
@@ -2515,7 +2518,7 @@ public class WorkNode
 		///#region 保存目标节点数据.
 		if (this.getHisWork().getEnMap().getPhysicsTable() != toWK.getEnMap().getPhysicsTable())
 		{
-			errMsg = Glo.multilingual("@保存目标节点数据 - 期间出现错误.", "WorkNode", "error_saving_target_node_data");
+			errMsg = bp.wf.Glo.multilingual("@保存目标节点数据 - 期间出现错误.", "WorkNode", "error_saving_target_node_data");
 
 			//为下一步骤初始化数据.
 			GenerWorkerList gwl = current_gwls.get(0) instanceof GenerWorkerList ? (GenerWorkerList)current_gwls.get(0) : null;
@@ -2546,7 +2549,7 @@ public class WorkNode
 			}
 			catch (RuntimeException ex)
 			{
-				Log.DebugWriteError(Glo.multilingual("@出现SQL异常! 可能是没有修复表或者重复发送.详情:{0}.", "WorkNode", "sql_exception_1", ex.getMessage()));
+				Log.DebugWriteError(bp.wf.Glo.multilingual("@出现SQL异常! 可能是没有修复表或者重复发送.详情:{0}.", "WorkNode", "sql_exception_1", ex.getMessage()));
 				try
 				{
 					toWK.CheckPhysicsTable();
@@ -2554,8 +2557,8 @@ public class WorkNode
 				}
 				catch (RuntimeException ex1)
 				{
-					Log.DebugWriteError(Glo.multilingual("@保存工作出错! 详情:{0}.", "WorkNode", "error_saving_data", ex1.getMessage()));
-					throw new RuntimeException(Glo.multilingual("@保存工作出错! 详情:{0}.", "WorkNode", "error_saving_data", toWK.getEnDesc() + ex1.getMessage()));
+					Log.DebugWriteError(bp.wf.Glo.multilingual("@保存工作出错! 详情:{0}.", "WorkNode", "error_saving_data", ex1.getMessage()));
+					throw new RuntimeException(bp.wf.Glo.multilingual("@保存工作出错! 详情:{0}.", "WorkNode", "error_saving_data", toWK.getEnDesc() + ex1.getMessage()));
 				}
 			}
 		}
@@ -2568,14 +2571,14 @@ public class WorkNode
 
 		if (toND.getItIsGuestNode() == true)
 		{
-			String htmlInfo = Glo.multilingual("@发送给如下{0}位处理人{1}.", "WorkNode", "send_to_the_following_operators", String.valueOf(this.HisRememberMe.getNumOfObjs()), this.getHisGenerWorkFlow().getGuestNo() + " " + this.getHisGenerWorkFlow().getGuestName());
-			String textInfo = Glo.multilingual("@发送给如下{0}位处理人{1}.", "WorkNode", "send_to_the_following_operators", String.valueOf(this.HisRememberMe.getNumOfObjs()), this.getHisGenerWorkFlow().getGuestName());
+			String htmlInfo = bp.wf.Glo.multilingual("@发送给如下{0}位处理人{1}.", "WorkNode", "send_to_the_following_operators", String.valueOf(this.HisRememberMe.getNumOfObjs()), this.getHisGenerWorkFlow().getGuestNo() + " " + this.getHisGenerWorkFlow().getGuestName());
+			String textInfo = bp.wf.Glo.multilingual("@发送给如下{0}位处理人{1}.", "WorkNode", "send_to_the_following_operators", String.valueOf(this.HisRememberMe.getNumOfObjs()), this.getHisGenerWorkFlow().getGuestName());
 			this.addMsg(SendReturnMsgFlag.ToEmps, textInfo, htmlInfo);
 		}
 		else
 		{
-			String htmlInfo = Glo.multilingual("@发送给如下{0}位处理人{1}.", "WorkNode", "send_to_the_following_operators", String.valueOf(this.HisRememberMe.getNumOfObjs()), this.HisRememberMe.getEmpsExt());
-			String textInfo = Glo.multilingual("@发送给如下{0}位处理人{1}.", "WorkNode", "send_to_the_following_operators", String.valueOf(this.HisRememberMe.getNumOfObjs()), this.HisRememberMe.getObjsExt());
+			String htmlInfo = bp.wf.Glo.multilingual("@发送给如下{0}位处理人{1}.", "WorkNode", "send_to_the_following_operators", String.valueOf(this.HisRememberMe.getNumOfObjs()), this.HisRememberMe.getEmpsExt());
+			String textInfo = bp.wf.Glo.multilingual("@发送给如下{0}位处理人{1}.", "WorkNode", "send_to_the_following_operators", String.valueOf(this.HisRememberMe.getNumOfObjs()), this.HisRememberMe.getObjsExt());
 			this.addMsg(SendReturnMsgFlag.ToEmps, textInfo, htmlInfo);
 		}
 
@@ -2653,8 +2656,8 @@ public class WorkNode
 		this.getHisGenerWorkFlow().setNodeID(toND.getNodeID());
 		this.getHisGenerWorkFlow().setNodeName(toND.getName());
 		this.getHisGenerWorkFlow().SetPara("ThreadCount", 0);
-		String str1 = Glo.multilingual("@下一步工作[{0}]成功启动.", "WorkNode", "start_next_node_work_success", toND.getName());
-		String str2 = Glo.multilingual("@下一步工作<font color=blue>[{0}]</font>成功启动.", "WorkNode", "start_next_node_work_success", toND.getName());
+		String str1 = bp.wf.Glo.multilingual("@下一步工作[{0}]成功启动.", "WorkNode", "start_next_node_work_success", toND.getName());
+		String str2 = bp.wf.Glo.multilingual("@下一步工作<font color=blue>[{0}]</font>成功启动.", "WorkNode", "start_next_node_work_success", toND.getName());
 
 		this.addMsg(SendReturnMsgFlag.WorkStartNode, str1, str2);
 
@@ -2803,7 +2806,7 @@ public class WorkNode
 					{
 
 						//记录跳转信息
-						this.AddToTrack(ActionType.Skip, getWebUser().No, getWebUser().getName(), nd.getNodeID(), nd.getName(), Glo.multilingual("自动跳转(启用跳转规则,当没有找到处理人时)", "WorkNode", "system_error_jump_automatically_1", new String[0]), nd);
+						this.AddToTrack(ActionType.Skip, getWebUser().No, getWebUser().getName(), nd.getNodeID(), nd.getName(), bp.wf.Glo.multilingual("自动跳转(启用跳转规则,当没有找到处理人时)", "WorkNode", "system_error_jump_automatically_1", new String[0]), nd);
 						//没有找到人就跳转
 						Node nextNode = this.NodeSend_GenerNextStepNode_Ext(nd);
 						//判断当前节点是不是合流点
@@ -2815,7 +2818,7 @@ public class WorkNode
 							gwf.SetPara("ThreadCount", toNDs.size());
 							gwf.Update();
 							//发送到分流点
-							SendReturnObjs returnObj = Dev2Interface.Node_SendWork(gwf.getFlowNo(), gwf.getWorkID());
+							SendReturnObjs returnObj = bp.wf.Dev2Interface.Node_SendWork(gwf.getFlowNo(), gwf.getWorkID());
 							this.addMsg("Send", returnObj.ToMsgOfHtml());
 							GenerWorkFlow maingwf = new GenerWorkFlow(this.getWorkID());
 							this.setHisGenerWorkFlow(maingwf);
@@ -2826,7 +2829,7 @@ public class WorkNode
 					}
 					else
 					{
-						msg += Glo.multilingual("@没有找到节点[{0}]的处理人员,所以此节点无法成功启动.", "WorkNode", "not_found_node_operator", nd.getName());
+						msg += bp.wf.Glo.multilingual("@没有找到节点[{0}]的处理人员,所以此节点无法成功启动.", "WorkNode", "not_found_node_operator", nd.getName());
 						continue;
 					}
 
@@ -2895,6 +2898,7 @@ public class WorkNode
 				gwf.setPWorkID(this.getHisGenerWorkFlow().getPWorkID());
 				gwf.setPFlowNo(this.getHisGenerWorkFlow().getPFlowNo());
 				gwf.setPNodeID(this.getHisGenerWorkFlow().getPNodeID());
+				gwf.setPFID(this.getHisGenerWorkFlow().getPFID());
 
 				//工程类项目关联字段
 				gwf.setPrjNo(this.getHisGenerWorkFlow().getPrjNo());
@@ -2953,7 +2957,7 @@ public class WorkNode
 				}
 
 				///#endregion 生成子线程的GWF.
-				msg += Glo.multilingual("@节点[{0}]成功启动, 发送给{1}位处理人:{2}.", "WorkNode", "found_node_operator", nd.getName(), String.valueOf(i), operators);
+				msg += bp.wf.Glo.multilingual("@节点[{0}]成功启动, 发送给{1}位处理人:{2}.", "WorkNode", "found_node_operator", nd.getName(), String.valueOf(i), operators);
 			}
 
 			///#endregion 如果生成workid的规则模式为0,  异表单子线程WorkID生成规则  UnSameSheetWorkIDModel  0= 仅生成一个WorkID,  1=按接受人生成WorkID,
@@ -2974,7 +2978,7 @@ public class WorkNode
 				current_gwls = this.Func_GenerWorkerLists(town); //获得数量.
 				if (current_gwls.size() == 0)
 				{
-					msg += Glo.multilingual("@没有找到节点[{0}]的处理人员,所以此节点无法成功启动.", "WorkNode", "not_found_node_operator", nd.getName());
+					msg += bp.wf.Glo.multilingual("@没有找到节点[{0}]的处理人员,所以此节点无法成功启动.", "WorkNode", "not_found_node_operator", nd.getName());
 					// wk.Delete();
 					continue;
 				}
@@ -3077,6 +3081,7 @@ public class WorkNode
 					gwf.setPWorkID(this.getHisGenerWorkFlow().getPWorkID());
 					gwf.setPFlowNo(this.getHisGenerWorkFlow().getPFlowNo());
 					gwf.setPNodeID(this.getHisGenerWorkFlow().getPNodeID());
+					gwf.setPFID(this.getHisGenerWorkFlow().getPFID());
 
 					//工程类项目关联字段
 					gwf.setPrjNo(this.getHisGenerWorkFlow().getPrjNo());
@@ -3130,7 +3135,7 @@ public class WorkNode
 
 				///#endregion 生成待办.
 
-				msg += Glo.multilingual("@节点[{0}]成功启动, 发送给{1}位处理人:{2}.", "WorkNode", "found_node_operator", nd.getName(), String.valueOf(i), operators);
+				msg += bp.wf.Glo.multilingual("@节点[{0}]成功启动, 发送给{1}位处理人:{2}.", "WorkNode", "found_node_operator", nd.getName(), String.valueOf(i), operators);
 			}
 
 			///#endregion 如果生成workid的规则模式为0,  异表单子线程WorkID生成规则  UnSameSheetWorkIDModel  0= 仅生成一个WorkID,  1=按接受人生成WorkID,
@@ -3166,6 +3171,7 @@ public class WorkNode
 		gwf.setPWorkID(this.getHisGenerWorkFlow().getPWorkID());
 		gwf.setPFlowNo(this.getHisGenerWorkFlow().getPFlowNo());
 		gwf.setPNodeID(this.getHisGenerWorkFlow().getPNodeID());
+		gwf.setPFID(this.getHisGenerWorkFlow().getPFID());
 
 		//工程类项目关联字段
 		gwf.setPrjNo(this.getHisGenerWorkFlow().getPrjNo());
@@ -3251,9 +3257,9 @@ public class WorkNode
 	 @param toNode 到达的分流节点
 	 */
 	private void NodeSend_24_SameSheet(Node toNode) throws Exception {
-		if (Objects.equals(this.getHisGenerWorkFlow().getTitle(), Glo.multilingual("未生成", "WorkNode", "not_generated")))
+		if (Objects.equals(this.getHisGenerWorkFlow().getTitle(), bp.wf.Glo.multilingual("未生成", "WorkNode", "not_generated")))
 		{
-			this.getHisGenerWorkFlow().setTitle(WorkFlowBuessRole.GenerTitle(this.getHisFlow(), this.getHisWork()));
+			this.getHisGenerWorkFlow().setTitle(bp.wf.WorkFlowBuessRole.GenerTitle(this.getHisFlow(), this.getHisWork()));
 		}
 
 
@@ -3302,7 +3308,7 @@ public class WorkNode
 		{
 			/*如果是按照查询SQL，确定明细表的接收人与子线程的数据。*/
 			String sql = toNode.getDeliveryParas();
-			sql = Glo.DealExp(sql, this.getHisWork());
+			sql = bp.wf.Glo.DealExp(sql, this.getHisWork());
 			dtWork = DBAccess.RunSQLReturnTable(sql);
 		}
 		if (toNode.getHisDeliveryWay() == DeliveryWay.ByDtlAsSubThreadEmps)
@@ -3505,7 +3511,7 @@ public class WorkNode
 
 				if (this.getHisNode().getItIsStartNode())
 				{
-					gwf.setTitle(WorkFlowBuessRole.GenerTitle(this.getHisFlow(), this.getHisWork()) + "(" + wl.getEmpName() + ")");
+					gwf.setTitle(bp.wf.WorkFlowBuessRole.GenerTitle(this.getHisFlow(), this.getHisWork()) + "(" + wl.getEmpName() + ")");
 				}
 				else
 				{
@@ -3526,6 +3532,7 @@ public class WorkNode
 				gwf.setPWorkID(this.getHisGenerWorkFlow().getPWorkID());
 				gwf.setPFlowNo(this.getHisGenerWorkFlow().getPFlowNo());
 				gwf.setPNodeID(this.getHisGenerWorkFlow().getPNodeID());
+				gwf.setPFID(this.getHisGenerWorkFlow().getPFID());
 
 				//域.
 				gwf.setDomainExt(this.getHisGenerWorkFlow().getDomainExt());
@@ -3644,7 +3651,7 @@ public class WorkNode
 
 
 		///#region 处理消息提示
-		String info = Glo.multilingual("@分流节点[{0}]成功启动, 发送给{1}位处理人:{2}.", "WorkNode", "found_node_operator", toNode.getName(), String.valueOf(this.HisRememberMe.getNumOfObjs()), this.HisRememberMe.getEmpsExt());
+		String info = bp.wf.Glo.multilingual("@分流节点[{0}]成功启动, 发送给{1}位处理人:{2}.", "WorkNode", "found_node_operator", toNode.getName(), String.valueOf(this.HisRememberMe.getNumOfObjs()), this.HisRememberMe.getEmpsExt());
 
 		this.addMsg("FenLiuInfo", info);
 
@@ -3718,7 +3725,7 @@ public class WorkNode
 					{
 						athDB_N.DirectInsert();
 					}
-					catch (Exception e)
+					catch (java.lang.Exception e)
 					{
 						athDB_N.setMyPK(DBAccess.GenerGUID(0, null, null));
 						athDB_N.Insert();
@@ -3732,7 +3739,7 @@ public class WorkNode
 						athDB_N.setMyPK(athDB_N.getUploadGUID() + "_" + athDB_N.getFrmID() + "_" + athDB_N.getRefPKVal());
 						athDB_N.DirectInsert();
 					}
-					catch (Exception e2)
+					catch (java.lang.Exception e2)
 					{
 						athDB_N.setMyPK(DBAccess.GenerGUID(0, null, null));
 						athDB_N.Insert();
@@ -3937,12 +3944,12 @@ public class WorkNode
 		{
 			if (this.getHisNode().getItIsSubThread() == false)
 			{
-				throw new RuntimeException(Glo.multilingual("@当前节点非子线程节点.", "WorkNode", "not_sub_thread"));
+				throw new RuntimeException(bp.wf.Glo.multilingual("@当前节点非子线程节点.", "WorkNode", "not_sub_thread"));
 			}
 			fid = this.getHisGenerWorkFlow().getFID();
 			if (fid == 0)
 			{
-				throw new RuntimeException(Glo.multilingual("@丢失FID信息.", "WorkNode", "missing_FID"));
+				throw new RuntimeException(bp.wf.Glo.multilingual("@丢失FID信息.", "WorkNode", "missing_FID"));
 			}
 
 			this.getHisWork().setFID(fid);
@@ -3964,7 +3971,7 @@ public class WorkNode
 		String emps = "";
 		for (GenerWorkerList wl : current_gwls.ToJavaList())
 		{
-			toEmpsStr += Glo.DealUserInfoShowModel(wl.getEmpNo(), wl.getEmpName());
+			toEmpsStr += bp.wf.Glo.DealUserInfoShowModel(wl.getEmpNo(), wl.getEmpName());
 
 			if (current_gwls.size() == 1)
 			{
@@ -3978,7 +3985,7 @@ public class WorkNode
 
 		//写入日志, 2020.07.26 by zhoupeng.
 		ActionType at = ActionType.SubThreadForward;
-		this.AddToTrack(at, emps, toEmpsStr, toNode.getNodeID(), toNode.getName(), Glo.multilingual("子线程", "WorkNode", "sub_thread"), this.getHisNode());
+		this.AddToTrack(at, emps, toEmpsStr, toNode.getNodeID(), toNode.getName(), bp.wf.Glo.multilingual("子线程", "WorkNode", "sub_thread"), this.getHisNode());
 
 		//增加变量.
 		this.addMsg(SendReturnMsgFlag.VarAcceptersID, emps.replace("@", ","), SendReturnMsgType.SystemMsg);
@@ -4103,7 +4110,7 @@ public class WorkNode
 
 		///#endregion 设置父流程状态
 
-		this.addMsg("InfoToHeLiu", Glo.multilingual("@流程已经运行到合流节点[{0}]. @您的工作已经发送给如下人员[{1}]. @您是第{2}个到达此节点的处理人.", "WorkNode", "first_node_person", toNode.getName(), toEmpsStr, (String.valueOf(count))));
+		this.addMsg("InfoToHeLiu", bp.wf.Glo.multilingual("@流程已经运行到合流节点[{0}]. @您的工作已经发送给如下人员[{1}]. @您是第{2}个到达此节点的处理人.", "WorkNode", "first_node_person", toNode.getName(), toEmpsStr, (String.valueOf(count))));
 
 
 		///#region 处理国机的需求, 把最后一个子线程的主表数据同步到合流节点的Rpt里面去.(不是很合理) 2015.12.30
@@ -4167,9 +4174,9 @@ public class WorkNode
 						break;
 					case SubThreadSameWorkID: //1-5 普通节to子线程点
 					case SubThreadUnSameWorkID: //1-5 普通节to子线程点
-						throw new RuntimeException(Glo.multilingual("@流程设计错误: 普通节点下面[" + this.getHisNode().getName() + "]不能连接子线程节点{0}", "WorkNode", "workflow_error_3", toND.getName()));
+						throw new RuntimeException(bp.wf.Glo.multilingual("@流程设计错误: 普通节点下面[" + this.getHisNode().getName() + "]不能连接子线程节点{0}", "WorkNode", "workflow_error_3", toND.getName()));
 					default:
-						throw new RuntimeException(Glo.multilingual("@没有判断的节点类型({0}).", "WorkNode", "node_type_does_not_exist", toND.getName()));
+						throw new RuntimeException(bp.wf.Glo.multilingual("@没有判断的节点类型({0}).", "WorkNode", "node_type_does_not_exist", toND.getName()));
 				}
 				break;
 			case FL: // 2: 分流节点向下发送的
@@ -4222,7 +4229,7 @@ public class WorkNode
 							}
 							break;
 						default:
-							throw new RuntimeException(Glo.multilingual("@没有判断的节点类型({0}).", "WorkNode", "node_type_does_not_exist", toND2.getName()));
+							throw new RuntimeException(bp.wf.Glo.multilingual("@没有判断的节点类型({0}).", "WorkNode", "node_type_does_not_exist", toND2.getName()));
 							//break;
 					}
 				}
@@ -4258,16 +4265,16 @@ public class WorkNode
 					}
 
 					if (isHaveSameSheet == false && isHaveUnSameSheet == false)
-						throw new RuntimeException(Glo.multilingual("@不支持流程模式: 分流节点同时启动了多个线性节点.", "WorkNode", "workflow_error_5"));
+						throw new RuntimeException(bp.wf.Glo.multilingual("@不支持流程模式: 分流节点同时启动了多个线性节点.", "WorkNode", "workflow_error_5"));
 
 					if (isHaveUnSameSheet && isHaveSameSheet)
 					{
-						throw new RuntimeException(Glo.multilingual("@不支持流程模式: 分流节点同时启动了同表单的子线程与异表单的子线程.", "WorkNode", "workflow_error_4"));
+						throw new RuntimeException(bp.wf.Glo.multilingual("@不支持流程模式: 分流节点同时启动了同表单的子线程与异表单的子线程.", "WorkNode", "workflow_error_4"));
 					}
 
 					if (isHaveSameSheet == true)
 					{
-						throw new RuntimeException(Glo.multilingual("@不支持流程模式: 分流节点同时启动了多个同表单的子线程.", "WorkNode", "workflow_error_5"));
+						throw new RuntimeException(bp.wf.Glo.multilingual("@不支持流程模式: 分流节点同时启动了多个同表单的子线程.", "WorkNode", "workflow_error_5"));
 					}
 
 					this.getHisGenerWorkFlow().SetPara("ThreadCount", 0); //子线程增加方向条件，出现跳转的修改
@@ -4312,9 +4319,9 @@ public class WorkNode
 					//throw new Exception("@流程设计错误:请检查流程获取详细信息, 合流点(" + this.getHisNode().getName() +")下面不能连接合流节点(" + toND3.getName() +").");
 					case SubThreadUnSameWorkID: //3.4 子线程
 					case SubThreadSameWorkID: //3.4 子线程
-						throw new RuntimeException(Glo.multilingual("@流程设计错误: 合流节点({0})下面不能连接子线程节点({1})", "WorkNode", "workflow_error_6", this.getHisNode().getName(), toND3.getName()));
+						throw new RuntimeException(bp.wf.Glo.multilingual("@流程设计错误: 合流节点({0})下面不能连接子线程节点({1})", "WorkNode", "workflow_error_6", this.getHisNode().getName(), toND3.getName()));
 					default:
-						throw new RuntimeException(Glo.multilingual("@没有判断的节点类型({0}).", "WorkNode", "node_type_does_not_exist", toND3.getName()));
+						throw new RuntimeException(bp.wf.Glo.multilingual("@没有判断的节点类型({0}).", "WorkNode", "node_type_does_not_exist", toND3.getName()));
 				}
 				break;
 			case FHL: // 4: 分流节点向下发送的
@@ -4336,7 +4343,7 @@ public class WorkNode
 							this.NodeSend_11(toND4); // 让它与普通点点普通点一样的逻辑.
 							break;
 						case FL: //4.2 分流点
-							throw new RuntimeException(Glo.multilingual("@流程设计错误: 合流节点({0})下面不能连接分流节点({1})", "WorkNode", "workflow_error_7", this.getHisNode().getName(), toND4.getName()));
+							throw new RuntimeException(bp.wf.Glo.multilingual("@流程设计错误: 合流节点({0})下面不能连接分流节点({1})", "WorkNode", "workflow_error_7", this.getHisNode().getName(), toND4.getName()));
 						case HL: //4.3 合流点
 						case FHL:
 							this.NodeSend_11(toND4); // 让它与普通点点普通点一样的逻辑.
@@ -4374,7 +4381,7 @@ public class WorkNode
 							}
 							break;
 						default:
-							throw new RuntimeException(Glo.multilingual("@没有判断的节点类型({0}).", "WorkNode", "node_type_does_not_exist", toND4.getName()));
+							throw new RuntimeException(bp.wf.Glo.multilingual("@没有判断的节点类型({0}).", "WorkNode", "node_type_does_not_exist", toND4.getName()));
 					}
 				}
 				else
@@ -4410,12 +4417,12 @@ public class WorkNode
 
 					if (isHaveUnSameSheet && isHaveSameSheet)
 					{
-						throw new RuntimeException(Glo.multilingual("@不支持流程模式: 分流节点同时启动了同表单的子线程与异表单的子线程.", "WorkNode", "workflow_error_4"));
+						throw new RuntimeException(bp.wf.Glo.multilingual("@不支持流程模式: 分流节点同时启动了同表单的子线程与异表单的子线程.", "WorkNode", "workflow_error_4"));
 					}
 
 					if (isHaveSameSheet == true)
 					{
-						throw new RuntimeException(Glo.multilingual("@不支持流程模式: 分流节点同时启动了多个同表单的子线程.", "WorkNode", "workflow_error_5"));
+						throw new RuntimeException(bp.wf.Glo.multilingual("@不支持流程模式: 分流节点同时启动了多个同表单的子线程.", "WorkNode", "workflow_error_5"));
 					}
 
 					this.getHisGenerWorkFlow().SetPara("ThreadCount", 0);
@@ -4449,10 +4456,10 @@ public class WorkNode
 				switch (toND5.getHisRunModel())
 				{
 					case Ordinary: //5.1 普通工作节点
-						throw new RuntimeException(Glo.multilingual("@流程设计错误: 子线程节点({0})下面不能连接普通节点({1})", "WorkNode", "workflow_error_8", this.getHisNode().getName(), toND5.getName()));
+						throw new RuntimeException(bp.wf.Glo.multilingual("@流程设计错误: 子线程节点({0})下面不能连接普通节点({1})", "WorkNode", "workflow_error_8", this.getHisNode().getName(), toND5.getName()));
 						//break;
 					case FL: //5.2 分流点
-						throw new RuntimeException(Glo.multilingual("@流程设计错误: 子线程节点({0})下面不能连接分流节点({1})", "WorkNode", "workflow_error_9", this.getHisNode().getName(), toND5.getName()));
+						throw new RuntimeException(bp.wf.Glo.multilingual("@流程设计错误: 子线程节点({0})下面不能连接分流节点({1})", "WorkNode", "workflow_error_9", this.getHisNode().getName(), toND5.getName()));
 					case HL: //5.3 合流点
 					case FHL: //5.4 分合流点
 						if (this.getHisNode().getHisRunModel() == RunModel.SubThreadSameWorkID)
@@ -4502,15 +4509,15 @@ public class WorkNode
 						}
 						else
 						{
-							throw new RuntimeException(Glo.multilingual("@流程设计错误：两个连续子线程的子线程模式不一样(从节点{0}到节点{1}).", "WorkNode", "workflow_error_10", this.getHisNode().getName(), toND5.getName()));
+							throw new RuntimeException(bp.wf.Glo.multilingual("@流程设计错误：两个连续子线程的子线程模式不一样(从节点{0}到节点{1}).", "WorkNode", "workflow_error_10", this.getHisNode().getName(), toND5.getName()));
 						}
 						break;
 					default:
-						throw new RuntimeException(Glo.multilingual("@没有判断的节点类型({0}).", "WorkNode", "node_type_does_not_exist", toND5.getName()));
+						throw new RuntimeException(bp.wf.Glo.multilingual("@没有判断的节点类型({0}).", "WorkNode", "node_type_does_not_exist", toND5.getName()));
 				}
 				break;
 			default:
-				throw new RuntimeException(Glo.multilingual("@没有判断的执行节点类型({0}).", "WorkNode", "node_type_does_not_exist", this.getHisNode().getHisRunModelT()));
+				throw new RuntimeException(bp.wf.Glo.multilingual("@没有判断的执行节点类型({0}).", "WorkNode", "node_type_does_not_exist", this.getHisNode().getHisRunModelT()));
 		}
 	}
 
@@ -4721,7 +4728,7 @@ public class WorkNode
 		}
 
 		// 分合流的情况，它是明细表产生的质量评价。
-		MapDtls dtls = this.getHisNode().getMapData().getMapDtls();
+		bp.sys.MapDtls dtls = this.getHisNode().getMapData().getMapDtls();
 		for (MapDtl dtl : dtls.ToJavaList())
 		{
 			if (dtl.getItIsHLDtl() == false)
@@ -4837,12 +4844,12 @@ public class WorkNode
 					pk = this.rptGe.getPWorkID();
 					break;
 				default:
-					throw new RuntimeException(Glo.multilingual("@未判断的类型:{0}.", "WorkNode", "not_found_value", fn.getWhoIsPK().toString()));
+					throw new RuntimeException(bp.wf.Glo.multilingual("@未判断的类型:{0}.", "WorkNode", "not_found_value", fn.getWhoIsPK().toString()));
 			}
 
 			if (pk == 0)
 			{
-				throw new RuntimeException(Glo.multilingual("@未能获取表单主键.", "WorkNode", "not_found_form_primary_key"));
+				throw new RuntimeException(bp.wf.Glo.multilingual("@未能获取表单主键.", "WorkNode", "not_found_form_primary_key"));
 			}
 
 			///#endregion 获得实体主键.
@@ -4948,12 +4955,12 @@ public class WorkNode
 					pk = this.rptGe.getPWorkID();
 					break;
 				default:
-					throw new RuntimeException(Glo.multilingual("@未判断的类型:{0}.", "WorkNode", "not_found_value", fn.getWhoIsPK().toString()));
+					throw new RuntimeException(bp.wf.Glo.multilingual("@未判断的类型:{0}.", "WorkNode", "not_found_value", fn.getWhoIsPK().toString()));
 			}
 
 			if (pk == 0)
 			{
-				throw new RuntimeException(Glo.multilingual("@未能获取表单主键.", "WorkNode", "not_found_form_primary_key"));
+				throw new RuntimeException(bp.wf.Glo.multilingual("@未能获取表单主键.", "WorkNode", "not_found_form_primary_key"));
 			}
 
 			///#endregion 获得实体主键.
@@ -4975,7 +4982,7 @@ public class WorkNode
 
 			dtlEn.setOID((int)this.getWorkID());
 			dtlEn.setRDT(DataType.getCurrentDateTime());
-			dtlEn.setRec(WebUser.getNo());
+			dtlEn.setRec(bp.web.WebUser.getNo());
 
 			dtlEn.setRefPK(String.valueOf(this.getHisWork().getFID()));
 			dtlEn.setFID(0);
@@ -5146,7 +5153,7 @@ public class WorkNode
 					/*如果是检查不能为空 */
 					if (str == null || DataType.IsNullOrEmpty(str) == true || Objects.equals(str.trim(), ""))
 					{
-						err += Glo.multilingual("@表单【{0}】字段{1},【{2}】不能为空.", "WorkNode", "form_field_must_not_be_null_1", md.getName(), mapAttr.getKeyOfEn(), mapAttr.getName());
+						err += bp.wf.Glo.multilingual("@表单【{0}】字段{1},【{2}】不能为空.", "WorkNode", "form_field_must_not_be_null_1", md.getName(), mapAttr.getKeyOfEn(), mapAttr.getName());
 					}
 				}
 				//  if (DataType.IsNullOrEmpty(frmErr)==false)
@@ -5155,7 +5162,7 @@ public class WorkNode
 
 			if (!err.equals(""))
 			{
-				throw new RuntimeException(Glo.multilingual("err@提交前检查到如下必填字段填写不完整:{0}.", "WorkNode", "detected_error", err));
+				throw new RuntimeException(bp.wf.Glo.multilingual("err@提交前检查到如下必填字段填写不完整:{0}.", "WorkNode", "detected_error", err));
 			}
 
 			return true;
@@ -5183,7 +5190,7 @@ public class WorkNode
 				/*如果是检查不能为空 */
 				if (DataType.IsNullOrEmpty(str) == true)
 				{
-					err += Glo.multilingual("@字段{0},{1}不能为空.", "WorkNode", "form_field_must_not_be_null_2", attr.getKeyOfEn(), attr.getName());
+					err += bp.wf.Glo.multilingual("@字段{0},{1}不能为空.", "WorkNode", "form_field_must_not_be_null_2", attr.getKeyOfEn(), attr.getName());
 				}
 			}
 
@@ -5204,7 +5211,7 @@ public class WorkNode
 					if (ids.contains("ALL") == false)
 					{
 						//获得当前节点的上传附件.
-						FrmAttachmentDBs dbs = CCFormAPI.GenerFrmAttachmentDBs(ath, String.valueOf(this.getWorkID()), ath.getMyPK(), this.getWorkID(), 0, 0, false);
+						FrmAttachmentDBs dbs = bp.wf.CCFormAPI.GenerFrmAttachmentDBs(ath, String.valueOf(this.getWorkID()), ath.getMyPK(), this.getWorkID(), 0, 0, false);
 
 						//String sql = "SELECT MyPK,FileName FROM Sys_FrmAttachmentDB WHERE RefPKVal=" + this.getWorkID() + " AND FK_FrmAttachment='" + ath.getMyPK() + "' AND Rec!='" + bp.web.WebUser.getNo() + "'";
 						//DataTable dt = DBAccess.RunSQLReturnTable(sql);
@@ -5214,7 +5221,7 @@ public class WorkNode
 							String guid = db.getMyPK();
 							if (ids.contains(guid) == false)
 							{
-								errFileUnRead += Glo.multilingual("@文件({0})未阅读.", "WorkNode", "document_not_read", db.getFileName());
+								errFileUnRead += bp.wf.Glo.multilingual("@文件({0})未阅读.", "WorkNode", "document_not_read", db.getFileName());
 							}
 
 						}
@@ -5225,7 +5232,7 @@ public class WorkNode
 							//未阅读不让其发送.
 							if (ath.getReadRole() == 1)
 							{
-								throw new RuntimeException("err" + Glo.multilingual("@您还有如下文件没有阅读:{0}.", "WorkNode", "you_have_document_not_read", errFileUnRead));
+								throw new RuntimeException("err" + bp.wf.Glo.multilingual("@您还有如下文件没有阅读:{0}.", "WorkNode", "you_have_document_not_read", errFileUnRead));
 							}
 
 							//未阅读记录日志并让其发送.
@@ -5287,12 +5294,12 @@ public class WorkNode
 					int count = DBAccess.RunSQLReturnValInt(ps);
 					if (count == 0)
 					{
-						err += Glo.multilingual("@您没有上传附件:{0}.", "WorkNode", "not_upload_attachment", ath.getName());
+						err += bp.wf.Glo.multilingual("@您没有上传附件:{0}.", "WorkNode", "not_upload_attachment", ath.getName());
 					}
 
 					if (ath.getNumOfUpload() > count)
 					{
-						err += Glo.multilingual("@您上传的附件数量小于最低上传数量要求.", "WorkNode", "attachment_less_than_required");
+						err += bp.wf.Glo.multilingual("@您上传的附件数量小于最低上传数量要求.", "WorkNode", "attachment_less_than_required");
 					}
 				}
 
@@ -5308,7 +5315,7 @@ public class WorkNode
 					DataTable dt = DBAccess.RunSQLReturnTable(ps);
 					if (dt.Rows.size() == 0)
 					{
-						err += Glo.multilingual("@您没有上传附件:{0}.", "WorkNode", "not_upload_attachment", ath.getName());
+						err += bp.wf.Glo.multilingual("@您没有上传附件:{0}.", "WorkNode", "not_upload_attachment", ath.getName());
 					}
 
 
@@ -5327,7 +5334,7 @@ public class WorkNode
 						}
 						if (isHave == false)
 						{
-							err += Glo.multilingual("@您没有上传附件:{0}.", "WorkNode", "not_upload_attachment", str);
+							err += bp.wf.Glo.multilingual("@您没有上传附件:{0}.", "WorkNode", "not_upload_attachment", str);
 						}
 					}
 				}
@@ -5352,7 +5359,7 @@ public class WorkNode
 				ps.Add("RefPKVal", this.getWorkID());
 				if (DBAccess.RunSQLReturnValInt(ps) == 0)
 				{
-					err += Glo.multilingual("@您没有上传图片附件:{0}.", "WorkNode", "not_upload_attachment", imgAth.getCtrlID().toString());
+					err += bp.wf.Glo.multilingual("@您没有上传图片附件:{0}.", "WorkNode", "not_upload_attachment", imgAth.getCtrlID().toString());
 				}
 
 			}
@@ -5361,7 +5368,7 @@ public class WorkNode
 
 			if (!Objects.equals(err, ""))
 			{
-				throw new RuntimeException(Glo.multilingual("err@提交前检查到如下必填字段填写不完整:{0}.", "WorkNode", "detected_error", err));
+				throw new RuntimeException(bp.wf.Glo.multilingual("err@提交前检查到如下必填字段填写不完整:{0}.", "WorkNode", "detected_error", err));
 			}
 
 			CheckFrmIsFullCheckNote();
@@ -5435,12 +5442,12 @@ public class WorkNode
 					pk = this.rptGe.getPWorkID();
 					break;
 				default:
-					throw new RuntimeException(Glo.multilingual("@未判断的类型:{0}.", "WorkNode", "not_found_value", item.getWhoIsPK().toString()));
+					throw new RuntimeException(bp.wf.Glo.multilingual("@未判断的类型:{0}.", "WorkNode", "not_found_value", item.getWhoIsPK().toString()));
 			}
 
 			if (pk == 0)
 			{
-				throw new RuntimeException(Glo.multilingual("@未能获取表单主键.", "WorkNode", "not_found_form_primary_key"));
+				throw new RuntimeException(bp.wf.Glo.multilingual("@未能获取表单主键.", "WorkNode", "not_found_form_primary_key"));
 			}
 
 			//获取表单值
@@ -5448,7 +5455,7 @@ public class WorkNode
 			en.setOID(pk);
 			if (en.RetrieveFromDBSources() == 0)
 			{
-				err += Glo.multilingual("@表单{0}没有输入数据.", "WorkNode", "not_found_value", md.getName());
+				err += bp.wf.Glo.multilingual("@表单{0}没有输入数据.", "WorkNode", "not_found_value", md.getName());
 				continue;
 			}
 			//循环判断数据是否在Work中存在
@@ -5475,7 +5482,7 @@ public class WorkNode
 					/*如果是检查不能为空 */
 					if (DataType.IsNullOrEmpty(val) == true || Objects.equals(val.trim(), ""))
 					{
-						err += Glo.multilingual("@表单{0}字段{1},{2}不能为空.", "WorkNode", "form_field_must_not_be_null_1", md.getName(), ff.getKeyOfEn(), ff.getName());
+						err += bp.wf.Glo.multilingual("@表单{0}字段{1},{2}不能为空.", "WorkNode", "form_field_must_not_be_null_1", md.getName(), ff.getKeyOfEn(), ff.getName());
 					}
 
 				}
@@ -5490,7 +5497,7 @@ public class WorkNode
 		}
 		if (!Objects.equals(err, ""))
 		{
-			throw new RuntimeException(Glo.multilingual("@提交前检查到如下必填字段填写不完整({0}).", "WorkNode", "not_found_value", err));
+			throw new RuntimeException(bp.wf.Glo.multilingual("@提交前检查到如下必填字段填写不完整({0}).", "WorkNode", "not_found_value", err));
 		}
 
 		return true;
@@ -5587,12 +5594,12 @@ public class WorkNode
 
 					break;
 				default:
-					throw new RuntimeException(Glo.multilingual("@未判断的类型:{0}.", "WorkNode", "not_found_value", item.getWhoIsPK().toString()));
+					throw new RuntimeException(bp.wf.Glo.multilingual("@未判断的类型:{0}.", "WorkNode", "not_found_value", item.getWhoIsPK().toString()));
 			}
 
 			if (pk == 0)
 			{
-				throw new RuntimeException(Glo.multilingual("@未能获取表单主键.", "WorkNode", "not_found_form_primary_key"));
+				throw new RuntimeException(bp.wf.Glo.multilingual("@未能获取表单主键.", "WorkNode", "not_found_form_primary_key"));
 			}
 
 			//获取表单值
@@ -5645,18 +5652,18 @@ public class WorkNode
 		int i = gwl.Retrieve(GenerWorkerListAttr.WorkID, this.getWorkID(), GenerWorkerListAttr.FK_Emp, huiQianZhuChiRen, GenerWorkerListAttr.IsPass, 90);
 		if (i != 1)
 		{
-			return Glo.multilingual("@您已经会签完毕.", "WorkNode", "you_have_finished");
+			return bp.wf.Glo.multilingual("@您已经会签完毕.", "WorkNode", "you_have_finished");
 		}
 
 		gwl.setPassInt(0); //从会签列表里移动到待办.
 		gwl.setItIsRead(false); //设置为未读.
 
-		String str1 = Glo.multilingual("@工作会签完毕.", "WorkNode", "you_have_finished");
-		String str2 = Glo.multilingual("@{0}工作已经完成,请到待办列表查看.", "WorkNode", "you_have_finished_todo", this.getHisGenerWorkFlow().getTitle());
-		Dev2Interface.Port_SendMsg(gwl.getEmpNo(), str1, str2, "HuiQian" + this.getWorkID() + "_" + getWebUser().No, "HuiQian", getHisGenerWorkFlow().getFlowNo(), this.getHisGenerWorkFlow().getNodeID(), this.getWorkID(), 0);
+		String str1 = bp.wf.Glo.multilingual("@工作会签完毕.", "WorkNode", "you_have_finished");
+		String str2 = bp.wf.Glo.multilingual("@{0}工作已经完成,请到待办列表查看.", "WorkNode", "you_have_finished_todo", this.getHisGenerWorkFlow().getTitle());
+		bp.wf.Dev2Interface.Port_SendMsg(gwl.getEmpNo(), str1, str2, "HuiQian" + this.getWorkID() + "_" + getWebUser().No, "HuiQian", getHisGenerWorkFlow().getFlowNo(), this.getHisGenerWorkFlow().getNodeID(), this.getWorkID(), 0);
 
 		//设置为未读.
-		Dev2Interface.Node_SetWorkUnRead(this.getHisGenerWorkFlow().getWorkID());
+		bp.wf.Dev2Interface.Node_SetWorkUnRead(this.getHisGenerWorkFlow().getWorkID());
 
 		//设置最后处理人.
 		this.getHisGenerWorkFlow().setTodoEmps(gwl.getEmpNo() + "," + gwl.getEmpName() + ";");
@@ -5722,7 +5729,7 @@ public class WorkNode
 
 		gwl.Update();
 
-		return Glo.multilingual("您是最后一个会签该工作的处理人，已经提醒主持人({0}, {1})处理当前工作.", "WorkNode", "you_are_the_last_operator", gwl.getEmpNo(), gwl.getEmpName());
+		return bp.wf.Glo.multilingual("您是最后一个会签该工作的处理人，已经提醒主持人({0}, {1})处理当前工作.", "WorkNode", "you_are_the_last_operator", gwl.getEmpNo(), gwl.getEmpName());
 	}
 	/**
 	 如果是协作.
@@ -5840,7 +5847,7 @@ public class WorkNode
 			{
 				if (item.getEmpNo().equals(getWebUser().getNo()) == false)
 				{
-					todoEmps += Glo.DealUserInfoShowModel(item.getEmpNo(), item.getEmpName()) + " ";
+					todoEmps += bp.wf.Glo.DealUserInfoShowModel(item.getEmpNo(), item.getEmpName()) + " ";
 					todoNos += item.getEmpNo() + ";";
 				}
 
@@ -5896,11 +5903,11 @@ public class WorkNode
 			//写入日志.
 			if (this.getHisGenerWorkFlow().getHuiQianTaskSta() != HuiQianTaskSta.None)
 			{
-				this.AddToTrack(actionType, todoNos, todoEmps, this.getHisNode().getNodeID(), this.getHisNode().getName(), Glo.multilingual("会签", "WorkNode", "cross_signing"));
+				this.AddToTrack(actionType, todoNos, todoEmps, this.getHisNode().getNodeID(), this.getHisNode().getName(), bp.wf.Glo.multilingual("会签", "WorkNode", "cross_signing"));
 			}
 			else
 			{
-				this.AddToTrack(actionType, todoNos, todoEmps, this.getHisNode().getNodeID(), this.getHisNode().getName(), Glo.multilingual("协作发送", "WorkNode", "cross_signing"));
+				this.AddToTrack(actionType, todoNos, todoEmps, this.getHisNode().getNodeID(), this.getHisNode().getName(), bp.wf.Glo.multilingual("协作发送", "WorkNode", "cross_signing"));
 			}
 
 			//替换人员信息.
@@ -5912,7 +5919,7 @@ public class WorkNode
 			this.getHisGenerWorkFlow().setTodoEmps(emps);
 
 			//处理会签问题
-			this.addMsg(SendReturnMsgFlag.OverCurr, Glo.multilingual("@您已经完成签完工作. 当前未处理会签工作的人还有:{0}.", "WorkNode", "you_have_finished_1", todoEmps), null, SendReturnMsgType.Info);
+			this.addMsg(SendReturnMsgFlag.OverCurr, bp.wf.Glo.multilingual("@您已经完成签完工作. 当前未处理会签工作的人还有:{0}.", "WorkNode", "you_have_finished_1", todoEmps), null, SendReturnMsgType.Info);
 
 			return true;
 		}
@@ -5945,7 +5952,7 @@ public class WorkNode
 		if (this.getHisNode().getTeamLeaderConfirmRole() == TeamLeaderConfirmRole.BySQL)
 		{
 			String sql = this.getHisNode().getTeamLeaderConfirmDoc();
-			sql = Glo.DealExp(sql, this.getHisWork());
+			sql = bp.wf.Glo.DealExp(sql, this.getHisWork());
 			sql = sql.replace("~", "'");
 			sql = sql.replace("@WorkID", String.valueOf(this.getWorkID()));
 			DataTable dt = DBAccess.RunSQLReturnTable(sql);
@@ -5970,7 +5977,7 @@ public class WorkNode
 				}
 				if ((gwl.getPassInt() == 0 || gwl.getPassInt() == 90) && (gwl.getEmpNo().equals(getWebUser().getNo()) == false))
 				{
-					todoEmpName += Glo.DealUserInfoShowModel(gwl.getEmpNo(), gwl.getEmpName()) + ";";
+					todoEmpName += bp.wf.Glo.DealUserInfoShowModel(gwl.getEmpNo(), gwl.getEmpName()) + ";";
 					todoEmpNo += gwl.getEmpNo() + ";";
 				}
 			}
@@ -6002,7 +6009,7 @@ public class WorkNode
 
 				this.AddToTrack(ActionType.TeampUp, todoEmpNo, todoEmpName, this.getHisNode().getNodeID(), this.getHisNode().getName(), "多人处理规则：协作组长模式");
 			}
-			this.addMsg(SendReturnMsgFlag.CondInfo, Glo.multilingual("@当前工作未处理的人还有: {0},所以不能发送到下一步.", "WorkNode", "you_have_finished_1", todoEmpName), null, SendReturnMsgType.Info);
+			this.addMsg(SendReturnMsgFlag.CondInfo, bp.wf.Glo.multilingual("@当前工作未处理的人还有: {0},所以不能发送到下一步.", "WorkNode", "you_have_finished_1", todoEmpName), null, SendReturnMsgType.Info);
 			return true;
 		}
 
@@ -6029,7 +6036,7 @@ public class WorkNode
 						{
 							if (item.getEmpNo().equals(getWebUser().getNo()) == false)
 							{
-								todoEmps += Glo.DealUserInfoShowModel(item.getEmpNo(), item.getEmpName()) + " ";
+								todoEmps += bp.wf.Glo.DealUserInfoShowModel(item.getEmpNo(), item.getEmpName()) + " ";
 							}
 							num++;
 						}
@@ -6037,7 +6044,7 @@ public class WorkNode
 
 					if (num == 1)
 					{
-						this.getHisGenerWorkFlow().setSender(Glo.DealUserInfoShowModel(getWebUser().No, getWebUser().getName()) + ";");
+						this.getHisGenerWorkFlow().setSender(bp.wf.Glo.DealUserInfoShowModel(getWebUser().No, getWebUser().getName()) + ";");
 						this.getHisGenerWorkFlow().setHuiQianTaskSta(HuiQianTaskSta.None);
 						this.getHisGenerWorkFlow().setHuiQianZhuChiRen("");
 						this.getHisGenerWorkFlow().setHuiQianZhuChiRenName("");
@@ -6071,7 +6078,7 @@ public class WorkNode
 						{
 							if (item.getEmpNo().equals(getWebUser().getNo()) == false)
 							{
-								todoEmps += Glo.DealUserInfoShowModel(item.getEmpNo(), item.getEmpName()) + " ";
+								todoEmps += bp.wf.Glo.DealUserInfoShowModel(item.getEmpNo(), item.getEmpName()) + " ";
 							}
 							num++;
 						}
@@ -6082,7 +6089,7 @@ public class WorkNode
 						//删除其他人的待办信息
 						String sql = "UPDATE  WF_GenerWorkerlist  Set IsPass=1 WHERE WorkID=" + this.getWorkID() + " AND FK_Node=" + this.getHisNode().getNodeID() + " AND IsPass=0 AND FK_Emp!='" + getWebUser().getNo() + "'";
 						DBAccess.RunSQL(sql);
-						this.getHisGenerWorkFlow().setSender(Glo.DealUserInfoShowModel(getWebUser().No, getWebUser().getName()) + ";");
+						this.getHisGenerWorkFlow().setSender(bp.wf.Glo.DealUserInfoShowModel(getWebUser().No, getWebUser().getName()) + ";");
 						this.getHisGenerWorkFlow().setHuiQianTaskSta(HuiQianTaskSta.None);
 						this.getHisGenerWorkFlow().setHuiQianZhuChiRen("");
 						this.getHisGenerWorkFlow().setHuiQianZhuChiRenName("");
@@ -6123,7 +6130,7 @@ public class WorkNode
 							{
 								if (item.getEmpNo().equals(getWebUser().getNo()) == false)
 								{
-									todoEmps += Glo.DealUserInfoShowModel(item.getEmpNo(), item.getEmpName()) + ";";
+									todoEmps += bp.wf.Glo.DealUserInfoShowModel(item.getEmpNo(), item.getEmpName()) + ";";
 									todoNos += item.getEmpNo() + ";";
 								}
 
@@ -6131,7 +6138,7 @@ public class WorkNode
 							}
 							if (item.getEmpNo().equals(getWebUser().getNo()) == false && (DataType.IsNullOrEmpty(hqzcr) == true || hqType.equals("AddLeader") == true))
 							{
-								todohqzcrEmps += Glo.DealUserInfoShowModel(item.getEmpNo(), item.getEmpName()) + " ";
+								todohqzcrEmps += bp.wf.Glo.DealUserInfoShowModel(item.getEmpNo(), item.getEmpName()) + " ";
 								othernum++;
 							}
 
@@ -6143,7 +6150,7 @@ public class WorkNode
 						//删除其他人的待办信息
 						String sql = "UPDATE  WF_GenerWorkerlist  Set IsPass=1 WHERE WorkID=" + this.getWorkID() + " AND FK_Node=" + this.getHisNode().getNodeID() + " AND IsPass=0 AND FK_Emp!='" + getWebUser().getNo() + "'";
 						DBAccess.RunSQL(sql);
-						this.getHisGenerWorkFlow().setSender(Glo.DealUserInfoShowModel(getWebUser().No, getWebUser().Name) + ";");
+						this.getHisGenerWorkFlow().setSender(bp.wf.Glo.DealUserInfoShowModel(getWebUser().No, getWebUser().Name) + ";");
 						this.getHisGenerWorkFlow().setHuiQianTaskSta(HuiQianTaskSta.None);
 						this.getHisGenerWorkFlow().setHuiQianZhuChiRen("");
 						this.getHisGenerWorkFlow().setHuiQianZhuChiRenName("");
@@ -6211,7 +6218,7 @@ public class WorkNode
 				{
 					if (item.getEmpNo().equals(getExecer()) == false)
 					{
-						todoEmps1 += Glo.DealUserInfoShowModel(item.getEmpNo(), item.getEmpName()) + " ";
+						todoEmps1 += bp.wf.Glo.DealUserInfoShowModel(item.getEmpNo(), item.getEmpName()) + " ";
 						todoEmpNos += item.getEmpNo() + ";";
 					}
 
@@ -6285,7 +6292,7 @@ public class WorkNode
 				}
 				else
 				{
-					this.addMsg(SendReturnMsgFlag.OverCurr, Glo.multilingual("@您已经完成签完工作. 当前未处理会签工作的人还有:{0}.", "WorkNode", "you_have_finished_1", todoEmps1), null, SendReturnMsgType.Info);
+					this.addMsg(SendReturnMsgFlag.OverCurr, bp.wf.Glo.multilingual("@您已经完成签完工作. 当前未处理会签工作的人还有:{0}.", "WorkNode", "you_have_finished_1", todoEmps1), null, SendReturnMsgType.Info);
 				}
 				return true;
 
@@ -6340,11 +6347,11 @@ public class WorkNode
 				//	this.CheckCompleteCondition();
 				//}
 				//写入日志.
-				this.AddToTrack(ActionType.Order, gwl.getEmpNo(), gwl.getEmpName(), this.getHisNode().getNodeID(), this.getHisNode().getName(), Glo.multilingual("队列发送", "WorkNode", "queue_transferred"));
+				this.AddToTrack(ActionType.Order, gwl.getEmpNo(), gwl.getEmpName(), this.getHisNode().getNodeID(), this.getHisNode().getName(), bp.wf.Glo.multilingual("队列发送", "WorkNode", "queue_transferred"));
 
 				this.addMsg(SendReturnMsgFlag.VarAcceptersID, gwl.getEmpNo(), gwl.getEmpNo(), SendReturnMsgType.SystemMsg);
 				this.addMsg(SendReturnMsgFlag.VarAcceptersName, gwl.getEmpName(), gwl.getEmpName(), SendReturnMsgType.SystemMsg);
-				this.addMsg(SendReturnMsgFlag.OverCurr, Glo.multilingual("@当前工作已经发送给({0},{1}).", "WorkNode", "send_to_the_operator", gwl.getEmpNo(), gwl.getEmpName()), null, SendReturnMsgType.Info);
+				this.addMsg(SendReturnMsgFlag.OverCurr, bp.wf.Glo.multilingual("@当前工作已经发送给({0},{1}).", "WorkNode", "send_to_the_operator", gwl.getEmpNo(), gwl.getEmpName()), null, SendReturnMsgType.Info);
 
 				//执行更新.
 				if (this.getHisGenerWorkFlow().getEmps().contains("@" + getWebUser().getNo() + "," + getWebUser().getName() +"@") == false || this.getHisGenerWorkFlow().getEmps().contains("@" + getWebUser().getNo() + "@") == false)
@@ -6382,7 +6389,7 @@ public class WorkNode
 
 			if ((this.getHisNode().getBlockAlert() == null || this.getHisNode().getBlockAlert().isEmpty()))
 			{
-				blockMsg = Glo.multilingual("@符合发送阻塞规则，不能向下发送.", "WorkNode", "cannot_send_to_next");
+				blockMsg = bp.wf.Glo.multilingual("@符合发送阻塞规则，不能向下发送.", "WorkNode", "cannot_send_to_next");
 			}
 
 			if (this.getHisNode().getBlockModel() == BlockModel.CurrNodeAll)
@@ -6435,17 +6442,17 @@ public class WorkNode
 				}
 
 				String err = "";
-				err += Glo.multilingual("@如下子流程没有完成，你不能向下发送。@---------------------------------", "WorkNode", "cannot_send_to_next_1");
-				String wf_id = Glo.multilingual("@流程ID:", "WorkNode", "workflow_id");
-				String wf_title = Glo.multilingual(",标题:", "WorkNode", "workflow_title");
-				String wf_operator = Glo.multilingual(",当前执行人:", "WorkNode", "current_operator");
-				String wf_step = Glo.multilingual(",运行到节点:", "WorkNode", "current_step");
+				err += bp.wf.Glo.multilingual("@如下子流程没有完成，你不能向下发送。@---------------------------------", "WorkNode", "cannot_send_to_next_1");
+				String wf_id = bp.wf.Glo.multilingual("@流程ID:", "WorkNode", "workflow_id");
+				String wf_title = bp.wf.Glo.multilingual(",标题:", "WorkNode", "workflow_title");
+				String wf_operator = bp.wf.Glo.multilingual(",当前执行人:", "WorkNode", "current_operator");
+				String wf_step = bp.wf.Glo.multilingual(",运行到节点:", "WorkNode", "current_step");
 				for (GenerWorkFlow gwf : gwls.ToJavaList())
 				{
 					err += wf_id + gwf.getWorkID() + wf_title + gwf.getTitle() + wf_operator + gwf.getTodoEmps() + wf_step + gwf.getNodeName();
 				}
 
-				err = Glo.DealExp(blockMsg, this.rptGe) + err;
+				err = bp.wf.Glo.DealExp(blockMsg, this.rptGe) + err;
 				throw new RuntimeException(err);
 			}
 
@@ -6455,7 +6462,7 @@ public class WorkNode
 				String exp = this.getHisNode().getBlockExp();
 				if (exp.contains("@") == false)
 				{
-					throw new RuntimeException(Glo.multilingual("@设置错误，该节点的阻塞配置格式({0})错误，请参考帮助来解决。", "WorkNode", "error_in_param_setting", exp));
+					throw new RuntimeException(bp.wf.Glo.multilingual("@设置错误，该节点的阻塞配置格式({0})错误，请参考帮助来解决。", "WorkNode", "error_in_param_setting", exp));
 				}
 
 				String[] strs = exp.split("[@]", -1);
@@ -6469,7 +6476,7 @@ public class WorkNode
 
 					if (str.contains("=") == false)
 					{
-						throw new RuntimeException(Glo.multilingual("@阻塞设置的格式不正确:{0}.", "WorkNode", "error_in_param_setting", str));
+						throw new RuntimeException(bp.wf.Glo.multilingual("@阻塞设置的格式不正确:{0}.", "WorkNode", "error_in_param_setting", str));
 					}
 
 					String[] nodeFlow = str.split("[=]", -1);
@@ -6528,16 +6535,16 @@ public class WorkNode
 						}
 					}
 
-					err += Glo.multilingual("@如下子流程没有完成，你不能向下发送。@---------------------------------", "WorkNode", "cannot_send_to_next_1");
-					String sub_wf_id = Glo.multilingual("@子流程ID:", "WorkNode", "sub_workflow_id");
-					String sub_wf_name = Glo.multilingual(",子流程名称:", "WorkNode", "sub_workflow_title");
-					String sub_wf_title = Glo.multilingual(",子流程标题:", "WorkNode", "sub_workflow_title");
-					String sub_wf_operator = Glo.multilingual(",当前执行人:", "WorkNode", "current_operator");
-					String sub_wf_step = Glo.multilingual(",运行到节点:", "WorkNode", "current_step");
+					err += bp.wf.Glo.multilingual("@如下子流程没有完成，你不能向下发送。@---------------------------------", "WorkNode", "cannot_send_to_next_1");
+					String sub_wf_id = bp.wf.Glo.multilingual("@子流程ID:", "WorkNode", "sub_workflow_id");
+					String sub_wf_name = bp.wf.Glo.multilingual(",子流程名称:", "WorkNode", "sub_workflow_title");
+					String sub_wf_title = bp.wf.Glo.multilingual(",子流程标题:", "WorkNode", "sub_workflow_title");
+					String sub_wf_operator = bp.wf.Glo.multilingual(",当前执行人:", "WorkNode", "current_operator");
+					String sub_wf_step = bp.wf.Glo.multilingual(",运行到节点:", "WorkNode", "current_step");
 
 					for (GenerWorkFlow gwf : gwls.ToJavaList())
 					{
-						err += Glo.multilingual("@子流程ID:{0}", "WorkNode", "sub_workflow_id", String.valueOf(gwf.getWorkID())) + "\n" + Glo.multilingual(",子流程名称:{0}", "WorkNode", "sub_workflow_title", gwf.getFlowName()) + "\n" + Glo.multilingual(",子流程标题:{0}", "WorkNode", "sub_workflow_title", gwf.getTitle()) + "\n" + Glo.multilingual(",当前执行人:{0}", "WorkNode", "current_operator", gwf.getTodoEmps()) + "\n" + Glo.multilingual(",运行到节点:{0}", "WorkNode", "current_step", gwf.getNodeName());
+						err += bp.wf.Glo.multilingual("@子流程ID:{0}", "WorkNode", "sub_workflow_id", String.valueOf(gwf.getWorkID())) + "\n" + bp.wf.Glo.multilingual(",子流程名称:{0}", "WorkNode", "sub_workflow_title", gwf.getFlowName()) + "\n" + bp.wf.Glo.multilingual(",子流程标题:{0}", "WorkNode", "sub_workflow_title", gwf.getTitle()) + "\n" + bp.wf.Glo.multilingual(",当前执行人:{0}", "WorkNode", "current_operator", gwf.getTodoEmps()) + "\n" + bp.wf.Glo.multilingual(",运行到节点:{0}", "WorkNode", "current_step", gwf.getNodeName());
 					}
 				}
 
@@ -6546,7 +6553,7 @@ public class WorkNode
 					return;
 				}
 
-				err = Glo.DealExp(blockMsg, this.rptGe) + err;
+				err = bp.wf.Glo.DealExp(blockMsg, this.rptGe) + err;
 				throw new RuntimeException(err);
 			}
 
@@ -6554,7 +6561,7 @@ public class WorkNode
 			{
 
 				String sql = this.getHisNode().getBlockExp();
-				sql = Glo.DealExp(sql, this.rptGe);
+				sql = bp.wf.Glo.DealExp(sql, this.rptGe);
 
 				sql = sql.replace("@WorkID", String.valueOf(this.getWorkID()));
 				sql = sql.replace("@OID", String.valueOf(this.getWorkID()));
@@ -6605,10 +6612,10 @@ public class WorkNode
 						if (isHave == false)
 						{
 							String expression = exp + " Key=(" + key + ") oper=(" + oper + ")Val=(" + val + ")";
-							throw new RuntimeException(Glo.multilingual("@判断条件时错误,请确认参数是否拼写错误,没有找到对应的表达式:{0}.", "WorkNode", "expression_setting_error", expression));
+							throw new RuntimeException(bp.wf.Glo.multilingual("@判断条件时错误,请确认参数是否拼写错误,没有找到对应的表达式:{0}.", "WorkNode", "expression_setting_error", expression));
 						}
 					}
-					catch (Exception e)
+					catch (java.lang.Exception e)
 					{
 						//有可能是常量.
 						valPara = key;
@@ -6691,7 +6698,7 @@ public class WorkNode
 				}
 
 				String expression1 = exp + " Key=" + key + " oper=" + oper + " Val=" + val + ")";
-				throw new RuntimeException(Glo.multilingual("@阻塞模式参数配置格式错误:{0}.", "WorkNode", "error_in_param_setting", expression1));
+				throw new RuntimeException(bp.wf.Glo.multilingual("@阻塞模式参数配置格式错误:{0}.", "WorkNode", "error_in_param_setting", expression1));
 
 				///#endregion 开始执行判断.
 			}
@@ -6703,7 +6710,7 @@ public class WorkNode
 				String exp = this.getHisNode().getBlockExp();
 				if (exp.contains("@") == false)
 				{
-					throw new RuntimeException(Glo.multilingual("@设置错误，该节点的阻塞配置格式({0})错误，请参考帮助来解决。", "WorkNode", "error_in_param_setting", exp));
+					throw new RuntimeException(bp.wf.Glo.multilingual("@设置错误，该节点的阻塞配置格式({0})错误，请参考帮助来解决。", "WorkNode", "error_in_param_setting", exp));
 				}
 
 
@@ -6718,7 +6725,7 @@ public class WorkNode
 
 					if (str.contains("=") == false)
 					{
-						throw new RuntimeException(Glo.multilingual("@阻塞设置的格式不正确:{0}.", "WorkNode", "error_in_param_setting", str));
+						throw new RuntimeException(bp.wf.Glo.multilingual("@阻塞设置的格式不正确:{0}.", "WorkNode", "error_in_param_setting", str));
 					}
 
 
@@ -6830,16 +6837,16 @@ public class WorkNode
 						}
 					}
 
-					err += Glo.multilingual("@如下子流程没有完成，你不能向下发送。@---------------------------------", "WorkNode", "cannot_send_to_next_1");
-					String sub_wf_id = Glo.multilingual("@子流程ID:", "WorkNode", "sub_workflow_id");
-					String sub_wf_name = Glo.multilingual(",子流程名称:", "WorkNode", "sub_workflow_title");
-					String sub_wf_title = Glo.multilingual(",子流程标题:", "WorkNode", "sub_workflow_title");
-					String sub_wf_operator = Glo.multilingual(",当前执行人:", "WorkNode", "current_operator");
-					String sub_wf_step = Glo.multilingual(",运行到节点:", "WorkNode", "current_step");
+					err += bp.wf.Glo.multilingual("@如下子流程没有完成，你不能向下发送。@---------------------------------", "WorkNode", "cannot_send_to_next_1");
+					String sub_wf_id = bp.wf.Glo.multilingual("@子流程ID:", "WorkNode", "sub_workflow_id");
+					String sub_wf_name = bp.wf.Glo.multilingual(",子流程名称:", "WorkNode", "sub_workflow_title");
+					String sub_wf_title = bp.wf.Glo.multilingual(",子流程标题:", "WorkNode", "sub_workflow_title");
+					String sub_wf_operator = bp.wf.Glo.multilingual(",当前执行人:", "WorkNode", "current_operator");
+					String sub_wf_step = bp.wf.Glo.multilingual(",运行到节点:", "WorkNode", "current_step");
 
 					for (GenerWorkFlow gwf : gwfs.ToJavaList())
 					{
-						err += Glo.multilingual("@子流程ID:{0}", "WorkNode", "sub_workflow_id", String.valueOf(gwf.getWorkID())) + "\n" + Glo.multilingual(",子流程名称:{0}", "WorkNode", "sub_workflow_title", gwf.getFlowName()) + "\n" + Glo.multilingual(",子流程标题:{0}", "WorkNode", "sub_workflow_title", gwf.getTitle()) + "\n" + Glo.multilingual(",当前执行人:{0}", "WorkNode", "current_operator", gwf.getTodoEmps()) + "\n" + Glo.multilingual(",运行到节点:{0}", "WorkNode", "current_step", gwf.getNodeName());
+						err += bp.wf.Glo.multilingual("@子流程ID:{0}", "WorkNode", "sub_workflow_id", String.valueOf(gwf.getWorkID())) + "\n" + bp.wf.Glo.multilingual(",子流程名称:{0}", "WorkNode", "sub_workflow_title", gwf.getFlowName()) + "\n" + bp.wf.Glo.multilingual(",子流程标题:{0}", "WorkNode", "sub_workflow_title", gwf.getTitle()) + "\n" + bp.wf.Glo.multilingual(",当前执行人:{0}", "WorkNode", "current_operator", gwf.getTodoEmps()) + "\n" + bp.wf.Glo.multilingual(",运行到节点:{0}", "WorkNode", "current_step", gwf.getNodeName());
 					}
 				}
 
@@ -6848,7 +6855,7 @@ public class WorkNode
 					return;
 				}
 
-				err = Glo.DealExp(blockMsg, this.rptGe) + err;
+				err = bp.wf.Glo.DealExp(blockMsg, this.rptGe) + err;
 				throw new RuntimeException(err);
 			}
 
@@ -6899,16 +6906,16 @@ public class WorkNode
 							continue;
 						}
 					}
-					err += Glo.multilingual("@如下子流程没有完成，你不能向下发送。@---------------------------------", "WorkNode", "cannot_send_to_next_1");
-					String sub_wf_id = Glo.multilingual("@子流程ID:", "WorkNode", "sub_workflow_id");
-					String sub_wf_name = Glo.multilingual(",子流程名称:", "WorkNode", "sub_workflow_title");
-					String sub_wf_title = Glo.multilingual(",子流程标题:", "WorkNode", "sub_workflow_title");
-					String sub_wf_operator = Glo.multilingual(",当前执行人:", "WorkNode", "current_operator");
-					String sub_wf_step = Glo.multilingual(",运行到节点:", "WorkNode", "current_step");
+					err += bp.wf.Glo.multilingual("@如下子流程没有完成，你不能向下发送。@---------------------------------", "WorkNode", "cannot_send_to_next_1");
+					String sub_wf_id = bp.wf.Glo.multilingual("@子流程ID:", "WorkNode", "sub_workflow_id");
+					String sub_wf_name = bp.wf.Glo.multilingual(",子流程名称:", "WorkNode", "sub_workflow_title");
+					String sub_wf_title = bp.wf.Glo.multilingual(",子流程标题:", "WorkNode", "sub_workflow_title");
+					String sub_wf_operator = bp.wf.Glo.multilingual(",当前执行人:", "WorkNode", "current_operator");
+					String sub_wf_step = bp.wf.Glo.multilingual(",运行到节点:", "WorkNode", "current_step");
 
 					for (GenerWorkFlow gwf : gwfs.ToJavaList())
 					{
-						err += Glo.multilingual("@子流程ID:{0}", "WorkNode", "sub_workflow_id", String.valueOf(gwf.getWorkID())) + "\n" + Glo.multilingual(",子流程名称:{0}", "WorkNode", "sub_workflow_title", gwf.getFlowName()) + "\n" + Glo.multilingual(",子流程标题:{0}", "WorkNode", "sub_workflow_title", gwf.getTitle()) + "\n" + Glo.multilingual(",当前执行人:{0}", "WorkNode", "current_operator", gwf.getTodoEmps()) + "\n" + Glo.multilingual(",运行到节点:{0}", "WorkNode", "current_step", gwf.getNodeName());
+						err += bp.wf.Glo.multilingual("@子流程ID:{0}", "WorkNode", "sub_workflow_id", String.valueOf(gwf.getWorkID())) + "\n" + bp.wf.Glo.multilingual(",子流程名称:{0}", "WorkNode", "sub_workflow_title", gwf.getFlowName()) + "\n" + bp.wf.Glo.multilingual(",子流程标题:{0}", "WorkNode", "sub_workflow_title", gwf.getTitle()) + "\n" + bp.wf.Glo.multilingual(",当前执行人:{0}", "WorkNode", "current_operator", gwf.getTodoEmps()) + "\n" + bp.wf.Glo.multilingual(",运行到节点:{0}", "WorkNode", "current_step", gwf.getNodeName());
 					}
 				}
 
@@ -6917,7 +6924,7 @@ public class WorkNode
 					return;
 				}
 
-				err = Glo.DealExp(blockMsg, this.rptGe) + err;
+				err = bp.wf.Glo.DealExp(blockMsg, this.rptGe) + err;
 				throw new RuntimeException(err);
 			}
 			throw new RuntimeException("@该阻塞模式没有实现...");
@@ -6953,7 +6960,7 @@ public class WorkNode
 		subFlow.setMyPK(this.getHisNode().getNodeID() + "_" + node.getFlowNo() + "_" + 2);
 		if (subFlow.RetrieveFromDBSources() == 0)
 		{
-			throw new RuntimeException(Glo.multilingual("@延续子流程配置信息丢失，请联系管理员.", "WorkNode", "not_found_receiver"));
+			throw new RuntimeException(bp.wf.Glo.multilingual("@延续子流程配置信息丢失，请联系管理员.", "WorkNode", "not_found_receiver"));
 		}
 
 		String sql = "";
@@ -6971,7 +6978,7 @@ public class WorkNode
 				dt = DBAccess.RunSQLReturnTable(sql);
 				if (dt.Rows.size() == 0)
 				{
-					throw new RuntimeException(Glo.multilingual("@没有为延续子流程设置接收人.", "WorkNode", "not_found_receiver"));
+					throw new RuntimeException(bp.wf.Glo.multilingual("@没有为延续子流程设置接收人.", "WorkNode", "not_found_receiver"));
 				}
 			}
 
@@ -7001,7 +7008,7 @@ public class WorkNode
 					para[2] = node.getName();
 					para[3] = sql;
 
-					throw new RuntimeException(Glo.multilingual("@节点访问规则({0})错误:节点({1},{2}), 按照角色与部门的交集确定接收人的范围错误，没有找到人员:SQL={3}.", "WorkNode", "error_in_access_rules_setting", para));
+					throw new RuntimeException(bp.wf.Glo.multilingual("@节点访问规则({0})错误:节点({1},{2}), 按照角色与部门的交集确定接收人的范围错误，没有找到人员:SQL={3}.", "WorkNode", "error_in_access_rules_setting", para));
 				}
 			}
 
@@ -7023,7 +7030,7 @@ public class WorkNode
 				else
 				{
 					sql = "SELECT A.FK_Emp No FROM Port_DeptEmpStation A, WF_NodeStation B WHERE A.FK_Station=B.FK_Station AND A.OrgNo=" + dbStr + "OrgNo AND B.FK_Node=" + dbStr + "FK_Node  ORDER BY A.FK_Emp";
-					ps.Add("OrgNo", WebUser.getOrgNo(), false);
+					ps.Add("OrgNo", bp.web.WebUser.getOrgNo(), false);
 					ps.Add("FK_Node", node.getNodeID());
 					ps.SQL = sql;
 				}
@@ -7036,7 +7043,7 @@ public class WorkNode
 					para2[1] = String.valueOf(node.getNodeID());
 					para2[2] = node.getName();
 					// para2[3] = ps.getSQLNoPara();
-					throw new RuntimeException(Glo.multilingual("@节点访问规则{0}错误:节点({1},{2}), 仅按角色计算，没有找到人员.", "WorkNode", "error_in_access_rules_setting", para2));
+					throw new RuntimeException(bp.wf.Glo.multilingual("@节点访问规则{0}错误:节点({1},{2}), 仅按角色计算，没有找到人员.", "WorkNode", "error_in_access_rules_setting", para2));
 				}
 			}
 
@@ -7055,7 +7062,7 @@ public class WorkNode
 					para2[1] = String.valueOf(node.getNodeID());
 					para2[2] = node.getName();
 					para2[3] = sql;
-					throw new RuntimeException(Glo.multilingual("@节点访问规则{0}错误:节点({1},{2}), 仅按用户组计算，没有找到人员:SQL={3}.", "WorkNode", "error_in_access_rules_setting", para2));
+					throw new RuntimeException(bp.wf.Glo.multilingual("@节点访问规则{0}错误:节点({1},{2}), 仅按用户组计算，没有找到人员:SQL={3}.", "WorkNode", "error_in_access_rules_setting", para2));
 				}
 			}
 
@@ -7074,7 +7081,7 @@ public class WorkNode
 					para2[1] = String.valueOf(node.getNodeID());
 					para2[2] = node.getName();
 					para2[3] = sql;
-					throw new RuntimeException(Glo.multilingual("@节点访问规则{0}错误:节点({1},{2}), 仅按用户组计算，没有找到人员:SQL={3}.", "WorkNode", "error_in_access_rules_setting", para2));
+					throw new RuntimeException(bp.wf.Glo.multilingual("@节点访问规则{0}错误:节点({1},{2}), 仅按用户组计算，没有找到人员:SQL={3}.", "WorkNode", "error_in_access_rules_setting", para2));
 				}
 			}
 
@@ -7098,7 +7105,7 @@ public class WorkNode
 					para2[1] = String.valueOf(node.getNodeID());
 					para2[2] = node.getName();
 					para2[3] = ps.getSQLNoPara();
-					throw new RuntimeException(Glo.multilingual("@节点访问规则{0}错误:节点({1},{2}), 仅按用户组计算，没有找到人员:SQL={3}.", "WorkNode", "error_in_access_rules_setting", para2));
+					throw new RuntimeException(bp.wf.Glo.multilingual("@节点访问规则{0}错误:节点({1},{2}), 仅按用户组计算，没有找到人员:SQL={3}.", "WorkNode", "error_in_access_rules_setting", para2));
 				}
 			}
 
@@ -7114,7 +7121,7 @@ public class WorkNode
 				dt = DBAccess.RunSQLReturnTable(ps);
 				if (dt.Rows.size() == 0)
 				{
-					throw new RuntimeException(Glo.multilingual("@流程设计错误:没找到下一个节点(" + town.getHisNode().getName() + ")的接收人.", "WorkNode", "system_error_not_found_operator", town.getHisNode().getName()));
+					throw new RuntimeException(bp.wf.Glo.multilingual("@流程设计错误:没找到下一个节点(" + town.getHisNode().getName() + ")的接收人.", "WorkNode", "system_error_not_found_operator", town.getHisNode().getName()));
 				}
 			}
 
@@ -7122,7 +7129,7 @@ public class WorkNode
 
 			if (dt == null)
 			{
-				throw new RuntimeException(Glo.multilingual("err@您启动的子流程或者延续流程开始节点没有明确的设置接收人.", "WorkNode", "not_found_receiver"));
+				throw new RuntimeException(bp.wf.Glo.multilingual("err@您启动的子流程或者延续流程开始节点没有明确的设置接收人.", "WorkNode", "not_found_receiver"));
 			}
 
 			if (dt.Rows.size() == 0)
@@ -7143,7 +7150,7 @@ public class WorkNode
 
 		if (DataType.IsNullOrEmpty(toEmpIDs) == true)
 		{
-			throw new RuntimeException(Glo.multilingual("@延续子流程目前仅仅支持选择接收人方式.", "WorkNode", "not_found_receiver"));
+			throw new RuntimeException(bp.wf.Glo.multilingual("@延续子流程目前仅仅支持选择接收人方式.", "WorkNode", "not_found_receiver"));
 		}
 
 		String starter = toEmpIDs;
@@ -7164,17 +7171,17 @@ public class WorkNode
 
 		if (subFlow.getHisSubFlowModel() == SubFlowModel.SubLevel) //下级子流程
 		{
-			workid = Dev2Interface.Node_CreateBlankWork(node.getFlowNo(), null, null, starter, null, this.getWorkID(), 0, this.getHisNode().getFlowNo(), this.getHisNode().getNodeID(), WebUser.getNo(), 0, null);
+			workid = bp.wf.Dev2Interface.Node_CreateBlankWork(node.getFlowNo(), null, null, starter, null, this.getWorkID(), 0, this.getHisNode().getFlowNo(), this.getHisNode().getNodeID(), bp.web.WebUser.getNo(), 0, null);
 		}
 		else if (subFlow.getHisSubFlowModel() == SubFlowModel.SameLevel) //平级子流程
 		{
-			workid = Dev2Interface.Node_CreateBlankWork(node.getFlowNo(), null, null, starter, null, this.getHisGenerWorkFlow().getPWorkID(), 0, this.getHisGenerWorkFlow().getPFlowNo(), this.getHisGenerWorkFlow().getPNodeID(), this.getHisGenerWorkFlow().getPEmp(), 0, null);
+			workid = bp.wf.Dev2Interface.Node_CreateBlankWork(node.getFlowNo(), null, null, starter, null, this.getHisGenerWorkFlow().getPWorkID(), 0, this.getHisGenerWorkFlow().getPFlowNo(), this.getHisGenerWorkFlow().getPNodeID(), this.getHisGenerWorkFlow().getPEmp(), 0, null);
 			//存储同级子流程的信息
 			GenerWorkFlow subYXGWF = new GenerWorkFlow(workid);
 			subYXGWF.SetPara("SLWorkID", this.getWorkID());
 			subYXGWF.SetPara("SLFlowNo", this.getHisNode().getFlowNo());
 			subYXGWF.SetPara("SLNodeID", this.getHisNode().getNodeID());
-			subYXGWF.SetPara("SLEmp", WebUser.getNo());
+			subYXGWF.SetPara("SLEmp", bp.web.WebUser.getNo());
 			subYXGWF.Update();
 		}
 
@@ -7215,13 +7222,13 @@ public class WorkNode
 				gwl.Save();
 
 			}
-			Dev2Interface.Node_SetDraft2Todolist(workid);
+			bp.wf.Dev2Interface.Node_SetDraft2Todolist(workid);
 		}
 		else
 		{
 			//执行发送到下一个环节..
 			//SendReturnObjs sendObjs = BP.WF.Dev2Interface.Node_SendWork(subFlow.SubFlowNo, workid, subFlow.YanXuToNode, toEmpIDs);
-			SendReturnObjs sendObjs = Dev2Interface.Node_SendWork(subFlow.getSubFlowNo(), workid, node.getNodeID(), toEmpIDs);
+			SendReturnObjs sendObjs = bp.wf.Dev2Interface.Node_SendWork(subFlow.getSubFlowNo(), workid, node.getNodeID(), toEmpIDs);
 		}
 
 		//设置变量.
@@ -7229,10 +7236,10 @@ public class WorkNode
 		this.addMsg(SendReturnMsgFlag.VarAcceptersID, toEmpIDs, toEmpIDs, SendReturnMsgType.SystemMsg);
 
 		//设置消息.
-		this.addMsg("Msg1", Glo.multilingual("子流程({0})已经启动,发送给({1})处理人.", "WorkNode", "sub_wf_started", node.getFlowName(), toEmpIDs));
+		this.addMsg("Msg1", bp.wf.Glo.multilingual("子流程({0})已经启动,发送给({1})处理人.", "WorkNode", "sub_wf_started", node.getFlowName(), toEmpIDs));
 		if (SystemConfig.getCustomerNo().equals("ASSET") == false)
 		{
-			this.addMsg("Msg2", Glo.multilingual("当前您的待办不可见,需要等待子流程完成后您的待办才能显示,您可以从在途里查看工作进度.", "WorkNode", "to_do_list_invisible"));
+			this.addMsg("Msg2", bp.wf.Glo.multilingual("当前您的待办不可见,需要等待子流程完成后您的待办才能显示,您可以从在途里查看工作进度.", "WorkNode", "to_do_list_invisible"));
 		}
 
 
@@ -7271,7 +7278,7 @@ public class WorkNode
 		{
 			if (this.getExecer().equals("Guest") == false)
 			{
-				throw new RuntimeException(Glo.multilingual("@当前节点({0})是客户执行节点,所以当前登录人员应当是Guest,现在是:{1}.", "WorkNode", "should_gust", this.getHisNode().getName(), this.getExecer()));
+				throw new RuntimeException(bp.wf.Glo.multilingual("@当前节点({0})是客户执行节点,所以当前登录人员应当是Guest,现在是:{1}.", "WorkNode", "should_gust", this.getHisNode().getName(), this.getExecer()));
 			}
 		}
 
@@ -7280,7 +7287,7 @@ public class WorkNode
 		//   第1: 检查是否可以处理当前的工作.
 		if ((this.getHisNode().getItIsStartNode() == false || (this.getHisNode().getItIsStartNode() == true && this.getHisGenerWorkFlow().getWFState() == WFState.ReturnSta)) && this.getHisGenerWorkFlow().getTodoEmps().contains(getWebUser().getNo() + ",") == false)
 		{
-			if (Dev2Interface.Flow_IsCanDoCurrentWork(this.getWorkID(), this.getExecer()) == false)
+			if (bp.wf.Dev2Interface.Flow_IsCanDoCurrentWork(this.getWorkID(), this.getExecer()) == false)
 			{
 				throw new RuntimeException("@当前工作{" + this.getHisFlow().getNo() + " - WorkID=" + this.getWorkID() + "} 您好，(" + this.getExecerName() + ")请勿重复操作，当前您没有处理权限.");
 			}
@@ -7331,7 +7338,7 @@ public class WorkNode
 					this.addMsg(SendReturnMsgFlag.SendWhen, sendWhen);
 					sendWhen = sendWhen.replace("false", "");
 					sendWhen = sendWhen.replace("False", "");
-					throw new RuntimeException(Glo.multilingual("@执行发送前事件失败:{0}.", "WorkNode", "error_send", sendWhen));
+					throw new RuntimeException(bp.wf.Glo.multilingual("@执行发送前事件失败:{0}.", "WorkNode", "error_send", sendWhen));
 				}
 			}
 
@@ -7405,8 +7412,8 @@ public class WorkNode
 		{
 			if (WorkNodePlus.CheckIsCanStartFlow_SendStartFlow(this.getHisFlow(), this.getHisWork()) == false)
 			{
-				String er = Glo.DealExp(this.getHisFlow().getStartLimitAlert(), this.getHisWork());
-				throw new RuntimeException(Glo.multilingual("@违反了流程发起限制条件:{0}.", "WorkNode", "error_send", er));
+				String er = bp.wf.Glo.DealExp(this.getHisFlow().getStartLimitAlert(), this.getHisWork());
+				throw new RuntimeException(bp.wf.Glo.multilingual("@违反了流程发起限制条件:{0}.", "WorkNode", "error_send", er));
 			}
 		}
 
@@ -7716,7 +7723,7 @@ public class WorkNode
 			GenerWorkFlow gwfMain = new GenerWorkFlow(this.getHisGenerWorkFlow().getFID());
 			if (gwfMain.getWFState() == WFState.ReturnSta)
 			{
-				throw new RuntimeException(Glo.multilingual("err@发送错误:当前流程已经被退回，您不能执行发送操作。技术信息:当前工作节点是子线程状态，主线程是退回状态。", "WorkNode", "send_error_1"));
+				throw new RuntimeException(bp.wf.Glo.multilingual("err@发送错误:当前流程已经被退回，您不能执行发送操作。技术信息:当前工作节点是子线程状态，主线程是退回状态。", "WorkNode", "send_error_1"));
 			}
 		}
 
@@ -7789,7 +7796,7 @@ public class WorkNode
 					DataTable mydt11 = DBAccess.RunSQLReturnTable(ps);
 					if (mydt11.Rows.size() == 0)
 					{
-						throw new RuntimeException(Glo.multilingual("@没有找到退回流程的记录.", "WorkNode", "not_found_my_expected_data", new String[0]));
+						throw new RuntimeException(bp.wf.Glo.multilingual("@没有找到退回流程的记录.", "WorkNode", "not_found_my_expected_data", new String[0]));
 					}
 
 					this.JumpToNode = new Node(Integer.parseInt(mydt11.Rows.get(0).getValue(0).toString()));
@@ -7803,7 +7810,7 @@ public class WorkNode
 					myGwl.setWorkID(this.getWorkID());
 					if (myGwl.RetrieveFromDBSources() == 0)
 					{
-						throw new RuntimeException(Glo.multilingual("@没有找到自己期望的数据，再退回并发送的时候.", "WorkNode", "not_found_my_expected_data", new String[0]));
+						throw new RuntimeException(bp.wf.Glo.multilingual("@没有找到自己期望的数据，再退回并发送的时候.", "WorkNode", "not_found_my_expected_data", new String[0]));
 					}
 					myGwl.setItIsPass(false);
 					myGwl.setPassInt(-2);
@@ -7813,7 +7820,7 @@ public class WorkNode
 					gwls.Retrieve(GenerWorkerListAttr.WorkID, this.getHisGenerWorkFlow().getWorkID(), GenerWorkerListAttr.FK_Node, this.JumpToNode.getNodeID(), GenerWorkerListAttr.IsPass, 5, null);
 					if (gwls.size() == 0)
 					{
-						throw new RuntimeException(Glo.multilingual("@没有找到退回节点的工作人员列表数据.[WorkID=" + this.getHisGenerWorkFlow().getWorkID() + "]", "WorkNode", "not_found_receiver_expected_data", new String[0]));
+						throw new RuntimeException(bp.wf.Glo.multilingual("@没有找到退回节点的工作人员列表数据.[WorkID=" + this.getHisGenerWorkFlow().getWorkID() + "]", "WorkNode", "not_found_receiver_expected_data", new String[0]));
 					}
 
 					GenerWorkerList gwl = gwls.get(0) instanceof GenerWorkerList ? (GenerWorkerList)gwls.get(0) : null;
@@ -7852,7 +7859,7 @@ public class WorkNode
 					String[] para = new String[2];
 					para[0] = gwl.getEmpNo();
 					para[1] = gwl.getEmpName();
-					String str = Glo.multilingual("@当前工作已经发送给退回人({0},{1}).", "WorkNode", "current_work_send_to_returner", para);
+					String str = bp.wf.Glo.multilingual("@当前工作已经发送给退回人({0},{1}).", "WorkNode", "current_work_send_to_returner", para);
 
 					this.addMsg(SendReturnMsgFlag.OverCurr, str, null, SendReturnMsgType.Info);
 
@@ -7866,7 +7873,7 @@ public class WorkNode
 					this.getHisGenerWorkFlow().Update();
 
 					//写入track.
-					this.AddToTrack(ActionType.Forward, this.JumpToEmp, gwl.getEmpNo(), this.JumpToNode.getNodeID(), this.JumpToNode.getName(), Glo.multilingual("退回后发送", "WorkNode", "send_error_2"));
+					this.AddToTrack(ActionType.Forward, this.JumpToEmp, gwl.getEmpNo(), this.JumpToNode.getNodeID(), this.JumpToNode.getName(), bp.wf.Glo.multilingual("退回后发送", "WorkNode", "send_error_2"));
 
 					//调用发送成功事件.
 					String sendSuccess = ExecEvent.DoNode(EventListNode.SendSuccess, this, this.HisMsgObjs);
@@ -7921,7 +7928,7 @@ public class WorkNode
 							this.DealReturnOrderTeamup();
 
 							//写入track.
-							this.AddToTrack(ActionType.Forward, this.JumpToEmp, toEmpName, this.JumpToNode.getNodeID(), this.JumpToNode.getName(), Glo.multilingual("退回后发送", "WorkNode", "send_error_2"));
+							this.AddToTrack(ActionType.Forward, this.JumpToEmp, toEmpName, this.JumpToNode.getNodeID(), this.JumpToNode.getName(), bp.wf.Glo.multilingual("退回后发送", "WorkNode", "send_error_2"));
 
 							//调用发送成功事件.
 							String sendSuccess = ExecEvent.DoNode(EventListNode.SendSuccess, this, this.HisMsgObjs);
@@ -7952,7 +7959,7 @@ public class WorkNode
 							this.DealReturnOrderTeamup();
 
 							//写入track.
-							this.AddToTrack(ActionType.Forward, this.JumpToEmp, toEmpName, this.JumpToNode.getNodeID(), this.JumpToNode.getName(), Glo.multilingual("退回后发送(按照自定义运行模式)", "WorkNode", "send_error_2"));
+							this.AddToTrack(ActionType.Forward, this.JumpToEmp, toEmpName, this.JumpToNode.getNodeID(), this.JumpToNode.getName(), bp.wf.Glo.multilingual("退回后发送(按照自定义运行模式)", "WorkNode", "send_error_2"));
 
 							//调用发送成功事件.
 							String sendSuccess = ExecEvent.DoNode(EventListNode.SendSuccess, this, this.HisMsgObjs);
@@ -8034,7 +8041,7 @@ public class WorkNode
 				para[2] = this.getHisGenerWorkFlow().getNodeName();
 				para[3] = String.valueOf(this.getHisNode().getNodeID());
 				para[4] = this.getHisNode().getName();
-				throw new RuntimeException(Glo.multilingual("@流程出现错误:工作ID={0},当前活动点({1} {2})与发送点({3} {4})不一致.", "WorkNode", "send_error_3", para));
+				throw new RuntimeException(bp.wf.Glo.multilingual("@流程出现错误:工作ID={0},当前活动点({1} {2})与发送点({3} {4})不一致.", "WorkNode", "send_error_3", para));
 			}
 
 			// 检查完成条件。
@@ -8063,7 +8070,7 @@ public class WorkNode
 						this.getHisGenerWorkFlow().setWFState(WFState.CompleteEnd);
 						this.rptGe.setWFState(WFState.CompleteEnd);
 						CC(this.getHisNode());
-						String msg1 = this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, Glo.multilingual("流程已经按照设置的步骤成功结束", "WorkNode", "wf_end_success"), this.getHisNode(), this.rptGe);
+						String msg1 = this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, bp.wf.Glo.multilingual("流程已经按照设置的步骤成功结束", "WorkNode", "wf_end_success"), this.getHisNode(), this.rptGe);
 
 						this.addMsg(SendReturnMsgFlag.End, msg1);
 					}
@@ -8085,7 +8092,7 @@ public class WorkNode
 						this.getHisGenerWorkFlow().setWFState(WFState.CompleteEnd);
 						this.rptGe.setWFState(WFState.CompleteEnd);
 						CC(this.getHisNode());
-						String msg1 = this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, Glo.multilingual("流程已经按照设置的步骤成功结束", "WorkNode", "wf_end_success"), this.getHisNode(), this.rptGe);
+						String msg1 = this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, bp.wf.Glo.multilingual("流程已经按照设置的步骤成功结束", "WorkNode", "wf_end_success"), this.getHisNode(), this.rptGe);
 
 						this.addMsg(SendReturnMsgFlag.End, msg1);
 					}
@@ -8132,11 +8139,11 @@ public class WorkNode
 			// 加入系统变量.
 			if (this.isStopFlow())
 			{
-				this.addMsg(SendReturnMsgFlag.IsStopFlow, "1", Glo.multilingual("流程已经结束", "WorkNode", "wf_end_success"), SendReturnMsgType.Info);
+				this.addMsg(SendReturnMsgFlag.IsStopFlow, "1", bp.wf.Glo.multilingual("流程已经结束", "WorkNode", "wf_end_success"), SendReturnMsgType.Info);
 			}
 			else
 			{
-				this.addMsg(SendReturnMsgFlag.IsStopFlow, "0", Glo.multilingual("流程未结束", "WorkNode", "wf_end_success"), SendReturnMsgType.SystemMsg);
+				this.addMsg(SendReturnMsgFlag.IsStopFlow, "0", bp.wf.Glo.multilingual("流程未结束", "WorkNode", "wf_end_success"), SendReturnMsgType.SystemMsg);
 			}
 
 			if (this.isStopFlow() == true)
@@ -8348,7 +8355,7 @@ public class WorkNode
 				if (this.town != null && this.HisRememberMe != null && this.HisRememberMe.getEmps().contains("@" + getWebUser().getNo() + "@") == true)
 				{
 					String url = "MyFlow.htm?FK_Flow=" + this.getHisFlow().getNo() + "&WorkID=" + this.getWorkID() + "&FK_Node=" + town.getHisNode().getNodeID() + "&FID=" + this.rptGe.getFID();
-					textInfo = Glo.multilingual("@下一步工作您仍然可以处理。", "WorkNode", "have_permission_next");
+					textInfo = bp.wf.Glo.multilingual("@下一步工作您仍然可以处理。", "WorkNode", "have_permission_next");
 					this.addMsg(SendReturnMsgFlag.MsgOfText, textInfo, "");
 				}
 
@@ -8438,7 +8445,7 @@ public class WorkNode
 			{
 				if (this.rptGe.getPWorkID() != 0 && this.getHisGenerWorkFlow().getPWorkID() == 0)
 				{
-					Dev2Interface.SetParentInfo(this.getHisFlow().getNo(), this.getWorkID(), this.rptGe.getPWorkID());
+					bp.wf.Dev2Interface.SetParentInfo(this.getHisFlow().getNo(), this.getWorkID(), this.rptGe.getPWorkID());
 
 					//写入track, 调用了父流程.
 					Node pND = new Node(rptGe.getPNodeID());
@@ -8464,7 +8471,7 @@ public class WorkNode
 						String pEmp = ContextHolderUtils.getRequest().getParameter("PEmp"); // BP.Sys.Base.Glo.Request.QueryString["PEmp");
 
 						// 设置成父流程关系.
-						Dev2Interface.SetParentInfo(this.getHisFlow().getNo(), this.getWorkID(), Long.parseLong(pWorkID));
+						bp.wf.Dev2Interface.SetParentInfo(this.getHisFlow().getNo(), this.getWorkID(), Long.parseLong(pWorkID));
 
 						//写入track, 调用了父流程.
 						Node pND = new Node(pNodeID);
@@ -8475,7 +8482,7 @@ public class WorkNode
 							fid = gwf.getFID();
 						}
 						String paras = "@CFlowNo=" + this.getHisFlow().getNo() + "@CWorkID=" + this.getWorkID();
-						Glo.AddToTrack(ActionType.StartChildenFlow, pflowNo, Long.parseLong(pWorkID), Long.parseLong(String.valueOf(fid)), pND.getNodeID(), pND.getName(), getWebUser().No, getWebUser().Name, pND.getNodeID(), pND.getName(), getWebUser().No, getWebUser().Name, "<a href='" + SystemConfig.getHostURLOfBS() + "/WF/WFRpt.htm?FK_Flow=" + this.getHisFlow().getNo() + "&WorkID=" + this.getWorkID() + "' target=_blank >" + Glo.multilingual("打开子流程", "WorkNode", "open_sub_wf") + "</a>", paras);
+						Glo.AddToTrack(ActionType.StartChildenFlow, pflowNo, Long.parseLong(pWorkID), Long.parseLong(String.valueOf(fid)), pND.getNodeID(), pND.getName(), getWebUser().No, getWebUser().Name, pND.getNodeID(), pND.getName(), getWebUser().No, getWebUser().Name, "<a href='" + SystemConfig.getHostURLOfBS() + "/WF/WFRpt.htm?FK_Flow=" + this.getHisFlow().getNo() + "&WorkID=" + this.getWorkID() + "' target=_blank >" + bp.wf.Glo.multilingual("打开子流程", "WorkNode", "open_sub_wf") + "</a>", paras);
 					}
 				}
 			}
@@ -8489,7 +8496,7 @@ public class WorkNode
 			///#region 触发下一个节点的自动发送, 处理国机的需求.  （去掉:2019-05-05）
 			if (this.HisMsgObjs.getVarToNodeID() != 0 && this.town != null && 1 == 2 && this.town.getHisNode().getWhoExeIt() != 0)
 			{
-				String currUser = WebUser.getNo();
+				String currUser = bp.web.WebUser.getNo();
 				String[] myEmpStrs = this.HisMsgObjs.getVarAcceptersID().split("[,]", -1);
 				for (String emp : myEmpStrs)
 				{
@@ -8502,25 +8509,25 @@ public class WorkNode
 					{
 						//让这个人登录.
 						Emp empEn = new Emp(emp);
-						Dev2Interface.Port_Login(emp);
+						bp.wf.Dev2Interface.Port_Login(emp);
 						if (this.getHisNode().getItIsSubThread() == true && this.town.getHisNode().getItIsSubThread() == false)
 						{
 							/*如果当前的节点是子线程，并且发送到的节点非子线程。
 							 * 就是子线程发送到非子线程的情况。
 							 */
-							this.HisMsgObjs = Dev2Interface.Node_SendWork(this.getHisNode().getFlowNo(), this.getHisGenerWorkFlow().getFID());
+							this.HisMsgObjs = bp.wf.Dev2Interface.Node_SendWork(this.getHisNode().getFlowNo(), this.getHisGenerWorkFlow().getFID());
 						}
 						else
 						{
-							this.HisMsgObjs = Dev2Interface.Node_SendWork(this.getHisNode().getFlowNo(), this.getHisGenerWorkFlow().getWorkID());
+							this.HisMsgObjs = bp.wf.Dev2Interface.Node_SendWork(this.getHisNode().getFlowNo(), this.getHisGenerWorkFlow().getWorkID());
 						}
 					}
-					catch (Exception e)
+					catch (java.lang.Exception e)
 					{
 						// 可能是正常的阻挡发送，操作不必提示。
 						//this.HisMsgObjs.AddMsg("Auto"
 					}
-					Dev2Interface.Port_Login(currUser);
+					bp.wf.Dev2Interface.Port_Login(currUser);
 					//使用一个人处理就可以了.
 					break;
 				}
@@ -8534,13 +8541,13 @@ public class WorkNode
 			{
 				String url = "MyFlow.htm?FK_Flow=" + this.getHisFlow().getNo() + "&WorkID=" + this.getWorkID() + "&FK_Node=" + town.getHisNode().getNodeID() + "&FID=" + this.rptGe.getFID();
 				//    String htmlInfo = "@<a href='" + url + "' >下一步工作您仍然可以处理，点击这里现在处理。</a>.";
-				String textInfo = Glo.multilingual("@下一步工作您仍然可以处理。", "WorkNode", "have_permission_next");
+				String textInfo = bp.wf.Glo.multilingual("@下一步工作您仍然可以处理。", "WorkNode", "have_permission_next");
 			}
 
 			///#endregion 判断当前处理人员，可否处理下一步工作.
 
 
-			String userNo = WebUser.getNo();
+			String userNo = bp.web.WebUser.getNo();
 			this.Deal_Event();
 			//返回这个对象.
 			return this.HisMsgObjs;
@@ -8668,7 +8675,7 @@ public class WorkNode
 						continue;
 					}
 
-					sql = Glo.DealExp(sql, this.rptGe);
+					sql = bp.wf.Glo.DealExp(sql, this.rptGe);
 					if (DBAccess.RunSQLReturnValInt(sql) == 0) //不能执行子流程
 					{
 						continue;
@@ -8689,18 +8696,18 @@ public class WorkNode
 					// 设置开始节点待办.
 					if (sub.getSendModel() == 0) {
 						//创建workid.
-						long subWorkID = Dev2Interface.Node_CreateBlankWork(sub.getSubFlowNo(), getWebUser().getNo());
+						long subWorkID = bp.wf.Dev2Interface.Node_CreateBlankWork(sub.getSubFlowNo(), getWebUser().getNo());
 
 						//设置父子关系.
-						Dev2Interface.SetParentInfo(sub.getSubFlowNo(), subWorkID, this.getHisGenerWorkFlow().getWorkID(), getWebUser().No, nd.getNodeID());
+						bp.wf.Dev2Interface.SetParentInfo(sub.getSubFlowNo(), subWorkID, this.getHisGenerWorkFlow().getWorkID(), getWebUser().No, nd.getNodeID());
 
 						//执行保存.
-						Dev2Interface.Node_SaveWork(subWorkID, this.rptGe.getRow());
+						bp.wf.Dev2Interface.Node_SaveWork(subWorkID, this.rptGe.getRow());
 
 						//为开始节点设置待办.
-						Dev2Interface.Node_AddTodolist(subWorkID, getWebUser().getNo());
+						bp.wf.Dev2Interface.Node_AddTodolist(subWorkID, getWebUser().getNo());
 
-						Dev2Interface.Flow_ReSetFlowTitle(subWorkID);
+						bp.wf.Dev2Interface.Flow_ReSetFlowTitle(subWorkID);
 
 						//写入消息.
 						this.addMsg("SubFlow" + sub.getSubFlowNo(), "流程[" + sub.getFlowName() + "]启动成功.");
@@ -8709,13 +8716,13 @@ public class WorkNode
 					//发送到下一个环节去.
 					if (sub.getSendModel() == 1) {
 						//创建workid.
-						long subWorkID = Dev2Interface.Node_CreateBlankWork(sub.getSubFlowNo(), getWebUser().getNo());
+						long subWorkID = bp.wf.Dev2Interface.Node_CreateBlankWork(sub.getSubFlowNo(), getWebUser().getNo());
 
 						//设置父子关系.
-						Dev2Interface.SetParentInfo(sub.getSubFlowNo(), subWorkID, this.getHisGenerWorkFlow().getWorkID(), null, 0, true);
+						bp.wf.Dev2Interface.SetParentInfo(sub.getSubFlowNo(), subWorkID, this.getHisGenerWorkFlow().getWorkID(), null, 0, true);
 
 						//执行发送到下一个环节..
-						SendReturnObjs sendObjs = Dev2Interface.Node_SendWork(sub.getSubFlowNo(), subWorkID, this.rptGe.getRow(), null);
+						SendReturnObjs sendObjs = bp.wf.Dev2Interface.Node_SendWork(sub.getSubFlowNo(), subWorkID, this.rptGe.getRow(), null);
 						this.addMsg("SubFlow" + sub.getSubFlowNo(), sendObjs.ToMsgOfHtml());
 					}
 
@@ -8739,7 +8746,7 @@ public class WorkNode
 					if (DataType.IsNullOrEmpty(sql) == true)
 						continue;
 
-					sql = Glo.DealExp(sql, this.rptGe);
+					sql = bp.wf.Glo.DealExp(sql, this.rptGe);
 					DataTable dt = DBAccess.RunSQLReturnTable(sql);
 					Hashtable ht = this.rptGe.getRow();
 
@@ -8854,7 +8861,7 @@ public class WorkNode
 						continue;
 					}
 
-					sql = Glo.DealExp(sql, this.rptGe);
+					sql = bp.wf.Glo.DealExp(sql, this.rptGe);
 					if (DBAccess.RunSQLReturnValInt(sql) == 0) //不能执行子流程
 					{
 						continue;
@@ -8925,18 +8932,18 @@ public class WorkNode
 				if (sub.getSendModel() == 0)
 				{
 					//创建workid.
-					long subWorkID = Dev2Interface.Node_CreateBlankWork(sub.getSubFlowNo(), getWebUser().getNo());
+					long subWorkID = bp.wf.Dev2Interface.Node_CreateBlankWork(sub.getSubFlowNo(), getWebUser().getNo());
 
 					//设置父子关系.
-					Dev2Interface.SetParentInfo(sub.getSubFlowNo(), subWorkID, this.getHisGenerWorkFlow().getPWorkID(), getWebUser().No, nd.getNodeID(), true);
+					bp.wf.Dev2Interface.SetParentInfo(sub.getSubFlowNo(), subWorkID, this.getHisGenerWorkFlow().getPWorkID(), getWebUser().No, nd.getNodeID(), true);
 
 					//执行保存.
-					Dev2Interface.Node_SaveWork(subWorkID, this.rptGe.getRow());
+					bp.wf.Dev2Interface.Node_SaveWork(subWorkID, this.rptGe.getRow());
 
 					//为开始节点设置待办.
-					Dev2Interface.Node_AddTodolist(subWorkID, getWebUser().getNo());
+					bp.wf.Dev2Interface.Node_AddTodolist(subWorkID, getWebUser().getNo());
 
-					Dev2Interface.Flow_ReSetFlowTitle(subWorkID);
+					bp.wf.Dev2Interface.Flow_ReSetFlowTitle(subWorkID);
 
 
 					//增加启动该子流程的同级子流程信息
@@ -8954,10 +8961,10 @@ public class WorkNode
 				if (sub.getSendModel() == 1)
 				{
 					//创建workid.
-					long subWorkID = Dev2Interface.Node_CreateBlankWork(sub.getSubFlowNo(), getWebUser().getNo());
+					long subWorkID = bp.wf.Dev2Interface.Node_CreateBlankWork(sub.getSubFlowNo(), getWebUser().getNo());
 
 					//设置父子关系.
-					Dev2Interface.SetParentInfo(sub.getSubFlowNo(), subWorkID, this.getHisGenerWorkFlow().getPWorkID(), getWebUser().No, nd.getNodeID());
+					bp.wf.Dev2Interface.SetParentInfo(sub.getSubFlowNo(), subWorkID, this.getHisGenerWorkFlow().getPWorkID(), getWebUser().No, nd.getNodeID());
 
 					//增加启动该子流程的同级子流程信息
 					GenerWorkFlow gwf = new GenerWorkFlow(subWorkID);
@@ -8968,7 +8975,7 @@ public class WorkNode
 
 
 					//执行发送到下一个环节..
-					SendReturnObjs sendObjs = Dev2Interface.Node_SendWork(sub.getSubFlowNo(), subWorkID, this.rptGe.getRow(), null);
+					SendReturnObjs sendObjs = bp.wf.Dev2Interface.Node_SendWork(sub.getSubFlowNo(), subWorkID, this.rptGe.getRow(), null);
 
 					this.addMsg("SubFlow" + sub.getSubFlowNo(), sendObjs.ToMsgOfHtml());
 				}
@@ -9218,8 +9225,8 @@ public class WorkNode
 			{
 				this.rptGe.CheckPhysicsTable();
 			}
-			String er1 = Glo.multilingual("@发送失败后,回滚发送失败数据出现错误:{0}.", "WorkNode", "wf_eng_error_4", Arrays.toString(ex1.getStackTrace()));
-			String er2 = Glo.multilingual("@回滚发送失败数据出现错误:{0}.", "WorkNode", "wf_eng_error_3");
+			String er1 = bp.wf.Glo.multilingual("@发送失败后,回滚发送失败数据出现错误:{0}.", "WorkNode", "wf_eng_error_4", Arrays.toString(ex1.getStackTrace()));
+			String er2 = bp.wf.Glo.multilingual("@回滚发送失败数据出现错误:{0}.", "WorkNode", "wf_eng_error_3");
 			throw new RuntimeException(ex.getMessage() + er1 + er2);
 		}
 	}
@@ -9234,7 +9241,9 @@ public class WorkNode
 		if (_HisGenerWorkFlow == null && this.getWorkID() != 0)
 		{
 
-			_HisGenerWorkFlow = new GenerWorkFlow(this.getWorkID());
+			_HisGenerWorkFlow = new GenerWorkFlow();
+			_HisGenerWorkFlow.setWorkID(this.getWorkID());
+			_HisGenerWorkFlow.RetrieveFromDBSources();
 
 
 			SendNodeWFState = _HisGenerWorkFlow.getWFState(); //设置发送前的节点状态。
@@ -9308,12 +9317,12 @@ public class WorkNode
 				} catch (Exception e) {
 					throw new RuntimeException(e);
 				}
-				String st2 = Glo.multilingual("发起子流程:{0}", "WorkNode", "start_sub_wf", this.getHisFlow().getName());
-				Dev2Interface.WriteTrack(this.getHisFlow().getNo(), this.getHisNode().getNodeID(), this.getHisNode().getName(), this.getWorkID(), 0, st1, ActionType.CallChildenFlow, "@PWorkID=" + PWorkID + "@PFlowNo=" + ndFrom.getHisFlow().getNo(), st2, null);
+				String st2 = bp.wf.Glo.multilingual("发起子流程:{0}", "WorkNode", "start_sub_wf", this.getHisFlow().getName());
+				bp.wf.Dev2Interface.WriteTrack(this.getHisFlow().getNo(), this.getHisNode().getNodeID(), this.getHisNode().getName(), this.getWorkID(), 0, st1, ActionType.CallChildenFlow, "@PWorkID=" + PWorkID + "@PFlowNo=" + ndFrom.getHisFlow().getNo(), st2, null);
 			}
 		}
 
-		DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET CDT='" + DataType.getCurrentDateTime() + "',SDT='' , Sender='" + getWebUser().getNo() + "," + getWebUser().getName() +"',IsPass=1,IsRead=1 WHERE FK_Emp='" + getWebUser().getNo() + "' AND FK_Node=" + this.getHisNode().getNodeID() + " AND WorkID=" + this.getWorkID());
+		DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET CDT='" + DataType.getCurrentDateTime() + "',SDT='' , Sender='" + getWebUser().getNo() + "," + getWebUser().getName() +"',IsRead=1 WHERE FK_Emp='" + getWebUser().getNo() + "' AND FK_Node=" + this.getHisNode().getNodeID() + " AND WorkID=" + this.getWorkID());
 
 
 		// 再一次生成单据编号.
@@ -9340,7 +9349,7 @@ public class WorkNode
 		///#region 设置流程标题.
 		if (this.getHisGenerWorkFlow().getTitle() == null)
 		{
-			this.getHisGenerWorkFlow().setTitle(WorkFlowBuessRole.GenerTitle(this.getHisFlow(), this.getHisWork()));
+			this.getHisGenerWorkFlow().setTitle(bp.wf.WorkFlowBuessRole.GenerTitle(this.getHisFlow(), this.getHisWork()));
 		}
 
 		//流程标题.
@@ -9377,15 +9386,15 @@ public class WorkNode
 			}
 			catch (RuntimeException ex)
 			{
-				String err1 = Glo.multilingual("可能是流程设计错误,获取开始节点[" + this.getHisGenerWorkFlow().getTitle() + "]的整体流程应完成时间有错误,是否包含SysSDTOfFlow字段? 异常信息:{0}.", "WorkNode", "wf_eng_error_5", ex.getMessage());
+				String err1 = bp.wf.Glo.multilingual("可能是流程设计错误,获取开始节点[" + this.getHisGenerWorkFlow().getTitle() + "]的整体流程应完成时间有错误,是否包含SysSDTOfFlow字段? 异常信息:{0}.", "WorkNode", "wf_eng_error_5", ex.getMessage());
 				Log.DebugWriteError(err1);
 				/*获取开始节点的整体流程应完成时间有错误,是否包含SysSDTOfFlow字段? .*/
 				if (this.getHisWork().getEnMap().getAttrs().contains(WorkSysFieldAttr.SysSDTOfFlow) == false)
 				{
-					String err2 = Glo.multilingual("流程设计错误，您设置的流程时效属性是按开始节点表单SysSDTOfFlow字段计算,但是开始节点表单不包含字段 SysSDTOfFlow ,系统错误信息:{0}.", "WorkNode", "wf_eng_error_5", ex.getMessage());
+					String err2 = bp.wf.Glo.multilingual("流程设计错误，您设置的流程时效属性是按开始节点表单SysSDTOfFlow字段计算,但是开始节点表单不包含字段 SysSDTOfFlow ,系统错误信息:{0}.", "WorkNode", "wf_eng_error_5", ex.getMessage());
 					throw new RuntimeException(err2);
 				}
-				throw new RuntimeException(Glo.multilingual("@初始化开始节点数据错误:{0}.", "WorkNode", "wf_eng_error_5", ex.getMessage()));
+				throw new RuntimeException(bp.wf.Glo.multilingual("@初始化开始节点数据错误:{0}.", "WorkNode", "wf_eng_error_5", ex.getMessage()));
 			}
 		}
 		//按照指定的SQL计算
@@ -9395,11 +9404,11 @@ public class WorkNode
 			//配置的SQL为空
 			if (DataType.IsNullOrEmpty(sql) == false)
 			{
-				throw new RuntimeException(Glo.multilingual("@计算流程应完成时间错误,初始化开始节点数据错误:{0}.", "WorkNode", "wf_eng_error_5", "配置的SQL为空"));
+				throw new RuntimeException(bp.wf.Glo.multilingual("@计算流程应完成时间错误,初始化开始节点数据错误:{0}.", "WorkNode", "wf_eng_error_5", "配置的SQL为空"));
 			}
 
 			//替换SQL中的参数
-			sql = Glo.DealExp(sql, this.getHisWork());
+			sql = bp.wf.Glo.DealExp(sql, this.getHisWork());
 			String sdtOfFlow = DBAccess.RunSQLReturnString(sql);
 			if (DataType.IsNullOrEmpty(sdtOfFlow) == false)
 			{
@@ -9407,7 +9416,7 @@ public class WorkNode
 			}
 			else
 			{
-				throw new RuntimeException(Glo.multilingual("@计算流程应完成时间错误,初始化开始节点数据错误:{0}.", "WorkNode", "wf_eng_error_5", "根据SQL配置查询的结果为空"));
+				throw new RuntimeException(bp.wf.Glo.multilingual("@计算流程应完成时间错误,初始化开始节点数据错误:{0}.", "WorkNode", "wf_eng_error_5", "根据SQL配置查询的结果为空"));
 			}
 		}
 
@@ -9440,7 +9449,7 @@ public class WorkNode
 			int day = this.getHisFlow().GetParaInt("SDTOfFlowRole_Days", 0);
 			if (day == 0)
 			{
-				throw new RuntimeException(Glo.multilingual("@初始化开始节点数据错误:{0}.", "WorkNode", "wf_eng_error_5", "设置流程完成时间不能为0天"));
+				throw new RuntimeException(bp.wf.Glo.multilingual("@初始化开始节点数据错误:{0}.", "WorkNode", "wf_eng_error_5", "设置流程完成时间不能为0天"));
 			}
 			this.getHisGenerWorkFlow()
 					.setSDTOfFlow(DateUtils.format(DateUtils.addDay(new Date(), day), DataType.getSysDateTimeFormat()));		}
@@ -9544,16 +9553,16 @@ public class WorkNode
 		{
 			switch (attr.getKey())
 			{
-				case GERptAttr.FK_NY:
-				case GERptAttr.FK_Dept:
-				case GERptAttr.FlowDaySpan:
-				case GERptAttr.FlowEmps:
-				case GERptAttr.FlowEnder:
-				case GERptAttr.FlowEnderRDT:
-				case GERptAttr.FlowEndNode:
-				case GERptAttr.FlowStarter:
-				case GERptAttr.Title:
-				case GERptAttr.WFSta:
+				case bp.wf.GERptAttr.FK_NY:
+				case bp.wf.GERptAttr.FK_Dept:
+				case bp.wf.GERptAttr.FlowDaySpan:
+				case bp.wf.GERptAttr.FlowEmps:
+				case bp.wf.GERptAttr.FlowEnder:
+				case bp.wf.GERptAttr.FlowEnderRDT:
+				case bp.wf.GERptAttr.FlowEndNode:
+				case bp.wf.GERptAttr.FlowStarter:
+				case bp.wf.GERptAttr.Title:
+				case bp.wf.GERptAttr.WFSta:
 					continue;
 				default:
 					break;
@@ -9706,7 +9715,7 @@ public class WorkNode
 		{
 			t.Insert();
 		}
-		catch (Exception e)
+		catch (java.lang.Exception e)
 		{
 			t.CheckPhysicsTable();
 			t.Insert();
@@ -9810,11 +9819,11 @@ public class WorkNode
 					String exp = this.getHisNode().getFocusField();
 					if (this.rptGe != null)
 					{
-						exp = Glo.DealExp(exp, this.rptGe);
+						exp = bp.wf.Glo.DealExp(exp, this.rptGe);
 					}
 					else
 					{
-						exp = Glo.DealExp(exp, this.getHisWork());
+						exp = bp.wf.Glo.DealExp(exp, this.getHisWork());
 					}
 
 					t.setMsg(t.getMsg() + exp);
@@ -9867,7 +9876,7 @@ public class WorkNode
 			// t.setMyPK(t.WorkID + "_" + t.FID + "_"  + t.NDFrom + "_" + t.NDTo +"_"+t.EmpFrom+"_"+t.EmpTo+"_"+ DateTime.Now.ToString("yyMMddHHmmss");
 			t.Insert();
 		}
-		catch (Exception e)
+		catch (java.lang.Exception e)
 		{
 			Track.CreateOrRepairTrackTable(t.FlowNo);
 			t.Insert();
@@ -9895,7 +9904,7 @@ public class WorkNode
 		}
 		this.getHisGenerWorkFlow().setSendDT(DataType.getCurrentDateTime());
 		this.getHisGenerWorkFlow().Update();
-		DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET CDT='" + DataType.getCurrentDateTimess() + "' WHERE WorkID=" + this.getWorkID() + " AND FK_Node=" + this.getHisNode().getNodeID() + " AND FK_Emp='" + WebUser.getNo() + "'");
+		DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET CDT='" + DataType.getCurrentDateTimess() + "' WHERE WorkID=" + this.getWorkID() + " AND FK_Node=" + this.getHisNode().getNodeID() + " AND FK_Emp='" + bp.web.WebUser.getNo() + "'");
 	}
 	/**
 	 向他们发送消息
@@ -9993,7 +10002,7 @@ public class WorkNode
 		this.getHisGenerWorkFlow().setSender(getWebUser().getNo() + "," + getWebUser().getName() +";");
 		this.getHisGenerWorkFlow().setSendDT(DataType.getCurrentDateTime());
 
-		this.rptGe.setFlowEnder(WebUser.getNo());
+		this.rptGe.setFlowEnder(bp.web.WebUser.getNo());
 		this.rptGe.setFlowEnderRDT(DataType.getCurrentDateTime());
 
 		this.setStopFlow(false);
@@ -10016,13 +10025,13 @@ public class WorkNode
 			return;
 		}
 
-		this.addMsg(SendReturnMsgFlag.OverCurr, Glo.multilingual("当前工作[{0}]已经完成", "WorkNode", "current_work_completed_para", this.getHisNode().getName()));
+		this.addMsg(SendReturnMsgFlag.OverCurr, bp.wf.Glo.multilingual("当前工作[{0}]已经完成", "WorkNode", "current_work_completed_para", this.getHisNode().getName()));
 
 
 		///#region 判断流程条件.
 		try
 		{
-			String str = Glo.multilingual("符合流程完成条件", "WorkNode", "match_workflow_completed");
+			String str = bp.wf.Glo.multilingual("符合流程完成条件", "WorkNode", "match_workflow_completed");
 			if (this.getHisNode().getHisToNodes().size()== 0 && this.getHisNode().getItIsStartNode())
 			{
 				// 在流程完成锁前处理消息收听，否则WF_GenerWorkerlist就删除了。
@@ -10042,8 +10051,8 @@ public class WorkNode
 				}
 				this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, str, this.getHisNode(), this.rptGe);
 				this.setStopFlow(true);
-				String str1 = Glo.multilingual("工作已经成功处理(一个节点的流程)。", "WorkNode", "match_workflow_completed");
-				String str2 = Glo.multilingual("工作已经成功处理(一个节点的流程)。 @查看<img src='./Img/Btn/PrintWorkRpt.gif' >", "WorkNode", "match_wf_completed_condition");
+				String str1 = bp.wf.Glo.multilingual("工作已经成功处理(一个节点的流程)。", "WorkNode", "match_workflow_completed");
+				String str2 = bp.wf.Glo.multilingual("工作已经成功处理(一个节点的流程)。 @查看<img src='./Img/Btn/PrintWorkRpt.gif' >", "WorkNode", "match_wf_completed_condition");
 				CC(this.getHisNode());
 				this.addMsg(SendReturnMsgFlag.OneNodeSheetver, str1, str2, SendReturnMsgType.Info);
 				return;
@@ -10076,8 +10085,8 @@ public class WorkNode
 		}
 		catch (RuntimeException ex)
 		{
-			String str = Glo.multilingual("@判断流程({0})完成条件出现错误:{1}.", "WorkNode", "error_workflow_complete_condition", Arrays.toString(ex.getStackTrace()), this.getHisNode().getName());
-			Log.DebugWriteError(ex);
+			String str = bp.wf.Glo.multilingual("@判断流程({0})完成条件出现错误:{1}.", "WorkNode", "error_workflow_complete_condition", Arrays.toString(ex.getStackTrace()), this.getHisNode().getName());
+			bp.da.Log.DebugWriteError(ex);
 			throw new RuntimeException(str);
 		}
 		///#endregion
@@ -10127,12 +10136,12 @@ public class WorkNode
 		{
 			if (this.getHisNode().getItIsSubThread() == false)
 			{
-				throw new RuntimeException(Glo.multilingual("@当前节点非子线程节点.", "WorkNode", "not_sub_thread"));
+				throw new RuntimeException(bp.wf.Glo.multilingual("@当前节点非子线程节点.", "WorkNode", "not_sub_thread"));
 			}
 			fid = this.getHisGenerWorkFlow().getFID();
 			if (fid == 0)
 			{
-				throw new RuntimeException(Glo.multilingual("@丢失FID信息.", "WorkNode", "missing_FID"));
+				throw new RuntimeException(bp.wf.Glo.multilingual("@丢失FID信息.", "WorkNode", "missing_FID"));
 			}
 
 			this.getHisWork().setFID(fid);
@@ -10216,7 +10225,7 @@ public class WorkNode
 		}
 
 		ActionType at = ActionType.SubThreadForward;
-		this.AddToTrack(at, empNos, toEmpsStr, nd.getNodeID(), nd.getName(), Glo.multilingual("子线程向合流节点发送", "WorkNode", "sub_thread"), this.getHisNode());
+		this.AddToTrack(at, empNos, toEmpsStr, nd.getNodeID(), nd.getName(), bp.wf.Glo.multilingual("子线程向合流节点发送", "WorkNode", "sub_thread"), this.getHisNode());
 
 		/*
 		 * 更新它的节点 worklist 信息, 说明当前节点已经完成了.
@@ -10253,7 +10262,7 @@ public class WorkNode
 		ps.Add("FID", this.getHisWork().getFID());
 		DBAccess.RunSQL(ps);
 
-		if (this.getHisNode().getTodolistModel()== TodolistModel.QiangBan)
+		if (this.getHisNode().getTodolistModel()== bp.wf.TodolistModel.QiangBan)
 		{
 			ps = new Paras();
 			ps.SQL = "DELETE FROM WF_GenerWorkerlist WHERE WorkID=" + dbStr + "WorkID AND FID=" + dbStr + "FID AND FK_Emp!=" + dbStr + "FK_Emp AND IsPass=0";
@@ -10307,7 +10316,7 @@ public class WorkNode
 			gwf.setEmps(gwf.getEmps() + "@" + this.getHisGenerWorkFlow().getEmps());
 			//gwf.Para("ThreadCount", 0);
 			gwf.Update();
-			info = Glo.multilingual("@下一步合流节点[{0}]工作成功启动.", "WorkNode", "start_next_combined_node_work_success", nd.getName());
+			info = bp.wf.Glo.multilingual("@下一步合流节点[{0}]工作成功启动.", "WorkNode", "start_next_combined_node_work_success", nd.getName());
 		}
 		else
 		{
@@ -10331,7 +10340,7 @@ public class WorkNode
 
 		this.addMsg(SendReturnMsgFlag.VarAcceptersID, emps, SendReturnMsgType.SystemMsg);
 
-		this.addMsg("HeLiuInfo", Glo.multilingual("@下一步的工作处理人[{0}]", "WorkNode", "next_node_operator", emps) + info, SendReturnMsgType.Info);
+		this.addMsg("HeLiuInfo", bp.wf.Glo.multilingual("@下一步的工作处理人[{0}]", "WorkNode", "next_node_operator", emps) + info, SendReturnMsgType.Info);
 	}
 	/**
 	 产生合流汇总数据
@@ -10355,7 +10364,8 @@ public class WorkNode
 			geDtl.setRefPK(String.valueOf(this.getHisWork().getFID())); // RefPK 就是当前子线程的FID.
 			geDtl.setRec(this.getExecer());
 			geDtl.setRDT(DataType.getCurrentDateTime());
-
+			geDtl.SetValByKey("PWorkID", this.getHisGenerWorkFlow().getPWorkID());
+			geDtl.SetValByKey("PFID", this.getHisGenerWorkFlow().getPFID());
 
 			///#region 判断是否是质量评价
 			if (ndOfHeLiu.getItIsEval())
@@ -10375,7 +10385,7 @@ public class WorkNode
 			{
 				geDtl.InsertAsOID(this.getWorkID());
 			}
-			catch (Exception e)
+			catch (java.lang.Exception e)
 			{
 				geDtl.Update();
 			}
@@ -10584,7 +10594,7 @@ public class WorkNode
 		SpanSubTheadNodes_DiGui(toHLNode.getFromNodes());
 		if (Objects.equals(_SpanSubTheadNodes, ""))
 		{
-			throw new RuntimeException(Glo.multilingual("获取分合流之间的子线程节点集合为空，请检查流程设计，在分合流之间的节点必须设置为子线程节点。", "WorkNode", "wf_eng_error_6"));
+			throw new RuntimeException(bp.wf.Glo.multilingual("获取分合流之间的子线程节点集合为空，请检查流程设计，在分合流之间的节点必须设置为子线程节点。", "WorkNode", "wf_eng_error_6"));
 		}
 
 		_SpanSubTheadNodes = _SpanSubTheadNodes.substring(1);
@@ -10768,16 +10778,15 @@ public class WorkNode
 		// 如果没有找到转向他的节点,就返回,当前的工作.
 		if (this.getHisNode().getItIsStartNode())
 		{
-			throw new RuntimeException(Glo.multilingual("@此节点是开始节点,没有上一步工作.", "WorkNode", "not_found_pre_node_1"));
+			throw new RuntimeException(bp.wf.Glo.multilingual("@此节点是开始节点,没有上一步工作.", "WorkNode", "not_found_pre_node_1"));
 		}
 		//此节点是开始节点,没有上一步工作.
-
 		if (this.getHisNode().getHisNodeWorkType() == NodeWorkType.WorkHL || this.getHisNode().getHisNodeWorkType() == NodeWorkType.WorkFHL)
 		{
 		}
 		else
 		{
-			throw new RuntimeException(Glo.multilingual("@当前工作节点不是分合流节点。", "WorkNode", "current_node_not_separate"));
+			throw new RuntimeException(bp.wf.Glo.multilingual("@当前工作节点不是分合流节点。", "WorkNode", "current_node_not_separate"));
 		}
 
 		WorkNodes wns = new WorkNodes();
@@ -10806,7 +10815,7 @@ public class WorkNode
 	/// <returns></returns>
 	public boolean Func_CheckCompleteCondition() throws Exception {
 		if (this.getHisNode().getItIsSubThread() == true)
-			throw new Exception(Glo.multilingual("@流程设计错误：不允许在子线程上设置流程完成条件。", "WorkNode", "error_sub_thread", new String[0]));
+			throw new Exception(bp.wf.Glo.multilingual("@流程设计错误：不允许在子线程上设置流程完成条件。", "WorkNode", "error_sub_thread", new String[0]));
 
 		this.setStopFlow(false);
 		String[] para = new String[1];
@@ -10843,7 +10852,7 @@ public class WorkNode
 			}
 
 			if(this.rptGe == null){
-				this.rptGe = new GERpt("ND" + Integer.parseInt(this.getHisFlow().getNo())+"Rpt");
+				this.rptGe = new bp.wf.GERpt("ND" + Integer.parseInt(this.getHisFlow().getNo())+"Rpt");
 				this.rptGe.SetValByKey("OID", this.getWorkID());
 				this.rptGe.Retrieve();
 				this.rptGe.ResetDefaultVal();
@@ -10901,7 +10910,7 @@ public class WorkNode
 		// 如果没有找到转向他的节点,就返回,当前的工作.
 		if (this.getHisNode().getItIsStartNode())
 		{
-			throw new RuntimeException(Glo.multilingual("@此节点是开始节点,没有上一步工作.", "WorkNode", "not_found_pre_node_1")); //此节点是开始节点,没有上一步工作.
+			throw new RuntimeException(bp.wf.Glo.multilingual("@此节点是开始节点,没有上一步工作.", "WorkNode", "not_found_pre_node_1")); //此节点是开始节点,没有上一步工作.
 		}
 
 		String sql = "";
@@ -10969,7 +10978,7 @@ public class WorkNode
 		}
 		if (nodeid == 0)
 		{
-			throw new RuntimeException(Glo.multilingual("@没有找到上一步节点", "WorkNode", "not_found_pre_node_2") + ":" + sql);
+			throw new RuntimeException(bp.wf.Glo.multilingual("@没有找到上一步节点", "WorkNode", "not_found_pre_node_2") + ":" + sql);
 		}
 
 		Node nd = null;

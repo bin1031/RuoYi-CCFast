@@ -34,9 +34,9 @@ public class Evals extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<Eval> ToJavaList()throws Exception
+	public final java.util.List<Eval> ToJavaList()throws Exception
 	{
-		return (List<Eval>)(Object)this;
+		return (java.util.List<Eval>)(Object)this;
 	}
 	/** 
 	 转化成list

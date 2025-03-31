@@ -33,9 +33,9 @@ public class MyAuthtos extends Entities
 	 
 	 @return List
 	*/
-	public final List<MyAuthto> ToJavaList()throws Exception
+	public final java.util.List<MyAuthto> ToJavaList()throws Exception
 	{
-		return (List<MyAuthto>)(Object)this;
+		return (java.util.List<MyAuthto>)(Object)this;
 	}
 	/** 
 	 转化成list

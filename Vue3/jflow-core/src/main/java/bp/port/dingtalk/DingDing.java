@@ -25,7 +25,7 @@ public class DingDing {
         //return AccessToken_Ding.Value;
         String url = "https://oapi.dingtalk.com/gettoken?appkey=" + bp.difference.SystemConfig.getDing_AppKey() + "&appsecret=" + bp.difference.SystemConfig.getDing_AppSecret();
         String str = RequestHelper.Get(url);
-        Log.DebugWriteError(str);
+        bp.da.Log.DebugWriteError(str);
         DingAccessToken token = null;
         try {
             token = (DingAccessToken) FormatToJson.ParseFromJson(str);
@@ -48,25 +48,25 @@ public class DingDing {
      */
     public final String GetUserID(String code) {
         String access_token = getAccessToken();
-        Log.DebugWriteInfo(access_token);
-        Log.DebugWriteInfo(code);
+        bp.da.Log.DebugWriteInfo(access_token);
+        bp.da.Log.DebugWriteInfo(code);
         String url = "https://oapi.dingtalk.com/user/getuserinfo?access_token=" + access_token + "&code=" + code;
         try {
             String str = RequestHelper.Get(url);
-            Log.DebugWriteInfo(str);
+            bp.da.Log.DebugWriteInfo(str);
             CreateUserPostVal user = new CreateUserPostVal();
             user = (CreateUserPostVal) FormatToJson.ParseFromJson(str);
-            Log.DebugWriteInfo(user.getUserid());
+            bp.da.Log.DebugWriteInfo(user.getUserid());
             //bp.da.Log.DebugWriteInfo(access_token + "code:" + code + "1." + user.userid + "2." + user.errcode + "3." + user.errmsg);
             if (!DataType.IsNullOrEmpty(user.getUserid())) {
                 UserInfoResult result = getUserInfo(access_token, user.getUserid());
                 return result.getMobile();
             }
         } catch (RuntimeException ex) {
-            Log.DebugWriteError(ex.getMessage());
+            bp.da.Log.DebugWriteError(ex.getMessage());
             return ex.getMessage();
         } catch (Exception e) {
-            Log.DebugWriteError(e.getMessage());
+            bp.da.Log.DebugWriteError(e.getMessage());
             return e.getMessage();
         }
         return "";
@@ -76,7 +76,7 @@ public class DingDing {
         String userUrl = "https://oapi.dingtalk.com/topapi/v2/user/get?access_token=" + access_token + "&userid=" + userid;
 
         String json = RequestHelper.Get(userUrl);
-        Log.DebugWriteInfo(json);
+        bp.da.Log.DebugWriteInfo(json);
         DingUserInfo userinfo = null;
         UserInfoResult result = new UserInfoResult();
         try {
@@ -397,7 +397,7 @@ public class DingDing {
 
                     Map<String, Object> bodyStr = new HashMap<String, Object>();
                     bodyStr.put("role_id", role.getId());
-                    str = RequestHelper.Post(role_user_url, Json.ToJson(bodyStr));
+                    str = RequestHelper.Post(role_user_url, bp.tools.Json.ToJson(bodyStr));
                     Log.DebugWriteError("Ding_Role_User_Request:" + str);
                     //str = RequestHelper.Get(role_user_url);
                     DingRoleUserRequest request = (DingRoleUserRequest) FormatToJson.ParseFromJson(str);
@@ -617,7 +617,7 @@ public class DingDing {
             ///#endregion
             return sb.toString();
         } catch (Exception ex) {
-            Log.DebugWriteError(ex.getMessage());
+            bp.da.Log.DebugWriteError(ex.getMessage());
         }
         return null;
     }
@@ -640,19 +640,19 @@ public class DingDing {
             //ht.put("order", "1");
             ht.put("createDeptGroup", "true");
 
-            String str = Json.ToJson(ht);
+            String str = bp.tools.Json.ToJson(ht);
             str = RequestHelper.Post(url, str);
             CreateDepartMent_PostVal postVal = (CreateDepartMent_PostVal) FormatToJson.ParseFromJson(str);
 
             //请求返回信息
             if (postVal != null) {
                 if (postVal.getErrcode() != "0")
-                    Log.DebugWriteError("钉钉新增部门失败：" + postVal.getErrcode() + "-" + postVal.getErrmsg());
+                    bp.da.Log.DebugWriteError("钉钉新增部门失败：" + postVal.getErrcode() + "-" + postVal.getErrmsg());
 
                 return postVal;
             }
         } catch (Exception ex) {
-            Log.DebugWriteError(ex.getMessage());
+            bp.da.Log.DebugWriteError(ex.getMessage());
         }
         return null;
     }
@@ -675,19 +675,19 @@ public class DingDing {
                 ht.put("parentid", dept.getParentNo());
             }
 
-            String str = FormatToJson.ToJson(ht);
+            String str = bp.tools.FormatToJson.ToJson(ht);
             str = RequestHelper.Post(url, str);
             DingPostReturnVal postVal = (DingPostReturnVal) FormatToJson.ParseFromJson(str);
 
             //请求返回信息
             if (postVal != null) {
                 if (postVal.getErrcode() != "0")
-                    Log.DebugWriteError("钉钉修改部门失败：" + postVal.getErrcode() + "-" + postVal.getErrmsg());
+                    bp.da.Log.DebugWriteError("钉钉修改部门失败：" + postVal.getErrcode() + "-" + postVal.getErrmsg());
 
                 return postVal;
             }
         } catch (Exception ex) {
-            Log.DebugWriteError(ex.getMessage());
+            bp.da.Log.DebugWriteError(ex.getMessage());
         }
         return null;
     }
@@ -708,12 +708,12 @@ public class DingDing {
             //请求返回信息
             if (postVal != null) {
                 if (postVal.getErrcode() != "0")
-                    Log.DebugWriteError("钉钉删除部门失败：" + postVal.getErrcode() + "-" + postVal.getErrmsg());
+                    bp.da.Log.DebugWriteError("钉钉删除部门失败：" + postVal.getErrcode() + "-" + postVal.getErrmsg());
 
                 return postVal;
             }
         } catch (Exception ex) {
-            Log.DebugWriteError(ex.getMessage());
+            bp.da.Log.DebugWriteError(ex.getMessage());
         }
         return null;
     }
@@ -742,7 +742,7 @@ public class DingDing {
             ht.put("mobile", emp.getTel());
             ht.put("email", emp.getEmail());
 
-            String str = Json.ToJson(ht);
+            String str = bp.tools.Json.ToJson(ht);
             str = RequestHelper.Post(url, str);
             CreateUserPostVal postVal = (CreateUserPostVal) FormatToJson.ParseFromJson(str);
 
@@ -751,12 +751,12 @@ public class DingDing {
                 if (postVal.getErrcode() != "0") {
                     //在钉钉通讯录已经存在
                     if (postVal.getErrcode() == "60102") postVal.setUserid(emp.getNo());
-                    Log.DebugWriteError("钉钉新增人员失败：" + postVal.getErrcode() + "-" + postVal.getErrmsg());
+                    bp.da.Log.DebugWriteError("钉钉新增人员失败：" + postVal.getErrcode() + "-" + postVal.getErrmsg());
                 }
                 return postVal;
             }
         } catch (Exception ex) {
-            Log.DebugWriteError(ex.getMessage());
+            bp.da.Log.DebugWriteError(ex.getMessage());
         }
         return null;
     }
@@ -786,7 +786,7 @@ public class DingDing {
             if (deptIds != null && deptIds.size() > 0) {
                 ht.put("department", deptIds);
             }
-            String str = Json.ToJson(ht);
+            String str = bp.tools.Json.ToJson(ht);
             str = RequestHelper.Post(url, str);
             DingPostReturnVal postVal = (DingPostReturnVal) FormatToJson.ParseFromJson(str);
 
@@ -814,12 +814,12 @@ public class DingDing {
                 }
 
                 if (postVal.getErrcode() != "0") {
-                    Log.DebugWriteError("钉钉修改人员失败：" + postVal.getErrcode() + "-" + postVal.getErrmsg());
+                    bp.da.Log.DebugWriteError("钉钉修改人员失败：" + postVal.getErrcode() + "-" + postVal.getErrmsg());
                 }
                 return postVal;
             }
         } catch (Exception ex) {
-            Log.DebugWriteError(ex.getMessage());
+            bp.da.Log.DebugWriteError(ex.getMessage());
         }
         return null;
     }
@@ -840,12 +840,12 @@ public class DingDing {
             //请求返回信息
             if (postVal != null) {
                 if (postVal.getErrcode() != "0")
-                    Log.DebugWriteError("钉钉删除人员失败：" + postVal.getErrcode() + "-" + postVal.getErrmsg());
+                    bp.da.Log.DebugWriteError("钉钉删除人员失败：" + postVal.getErrcode() + "-" + postVal.getErrmsg());
 
                 return postVal;
             }
         } catch (Exception ex) {
-            Log.DebugWriteError(ex.getMessage());
+            bp.da.Log.DebugWriteError(ex.getMessage());
         }
         return null;
     }

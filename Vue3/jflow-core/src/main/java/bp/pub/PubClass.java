@@ -37,7 +37,7 @@ public class PubClass
 			} else {
 				return colorName;
 			}
-		} catch (Exception e) {
+		} catch (java.lang.Exception e) {
 			return "black";
 		}
 	}
@@ -70,7 +70,7 @@ public class PubClass
 			int a = Integer.parseInt(s);
 			fd = "F" + fd;
 		}
-		catch (Exception e)
+		catch (java.lang.Exception e)
 		{
 		}
 		return fd;
@@ -79,7 +79,7 @@ public class PubClass
 	public static String getKeyFields() throws Exception {
 		if (_KeyFields == null)
 		{
-			_KeyFields = DataType.ReadTextFile(SystemConfig.getPathOfData() + "/Sys/FieldKeys.txt");
+			_KeyFields = bp.da.DataType.ReadTextFile(SystemConfig.getPathOfData() + "/Sys/FieldKeys.txt");
 		}
 		return _KeyFields;
 	}
@@ -238,12 +238,12 @@ public class PubClass
 	{
 		DataTable dt = new DataTable();
 		if (uiBindKey.contains(".")) {
-			Entities ens = ClassFactory.GetEns(uiBindKey);
+			Entities ens = bp.en.ClassFactory.GetEns(uiBindKey);
 			if (ens == null)
-				ens = ClassFactory.GetEns(uiBindKey);
+				ens = bp.en.ClassFactory.GetEns(uiBindKey);
 
 			if (ens == null)
-				ens = ClassFactory.GetEns(uiBindKey);
+				ens = bp.en.ClassFactory.GetEns(uiBindKey);
 			if (ens == null)
 				throw new Exception("类名错误:" + uiBindKey + ",不能转化成ens.");
 
@@ -256,7 +256,7 @@ public class PubClass
 		SFTable sf = new SFTable();
 		sf.setNo(uiBindKey);
 		if (sf.RetrieveFromDBSources() != 0) {
-			if (sf.getSrcType() == DictSrcType.Handler || sf.getSrcType() == DictSrcType.JQuery)
+			if (sf.getSrcType() == bp.sys.DictSrcType.Handler || sf.getSrcType() == bp.sys.DictSrcType.JQuery)
 				return null;
 			dt = sf.GenerHisDataTable(ht);
 		}
@@ -318,7 +318,7 @@ public class PubClass
 
 		MapDatas mds = new MapDatas();
 		mds.RetrieveAllFromDBSource();
-		for (MapData md : mds.ToJavaList())
+		for (bp.sys.MapData md : mds.ToJavaList())
 		{
 			try
 			{
@@ -362,7 +362,7 @@ public class PubClass
 				}
 			}
 		}
-		catch (Exception e)
+		catch (java.lang.Exception e)
 		{
 		}
 
@@ -378,7 +378,7 @@ public class PubClass
 				}
 			}
 		}
-		catch (Exception e2)
+		catch (java.lang.Exception e2)
 		{
 		}
 
@@ -394,7 +394,7 @@ public class PubClass
 				}
 			}
 		}
-		catch (Exception e3)
+		catch (java.lang.Exception e3)
 		{
 
 		}
@@ -414,7 +414,7 @@ public class PubClass
 				}
 			}
 		}
-		catch (Exception e4)
+		catch (java.lang.Exception e4)
 		{
 		}
 
@@ -484,7 +484,7 @@ public class PubClass
 					continue;
 				}
 			}
-			catch (Exception e)
+			catch (java.lang.Exception e)
 			{
 				continue;
 			}
@@ -893,7 +893,7 @@ public class PubClass
 		}
 		return htMain;
 	}
-	public static Entity CopyFromRequest(Entity en) throws Exception
+	public static bp.en.Entity CopyFromRequest(bp.en.Entity en) throws Exception
 	{
 		ArrayList<String> requestKeys = new ArrayList<String>();
 		HttpServletRequest request = ContextHolderUtils.getRequest();
@@ -956,7 +956,7 @@ public class PubClass
 		return en;
 	}
 
-	public static Entity CopyFromRequestByPost(Entity en) throws Exception
+	public static bp.en.Entity CopyFromRequestByPost(bp.en.Entity en) throws Exception
 	{
 		String allKeys = ";";
 		// 获取传递来的所有的checkbox ids 用于设置该属性为false.

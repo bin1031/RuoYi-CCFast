@@ -37,9 +37,9 @@ public class HtmlVars extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<HtmlVar> ToJavaList()
+	public final java.util.List<HtmlVar> ToJavaList()
 	{
-		return (List<HtmlVar>)(Object)this;
+		return (java.util.List<HtmlVar>)(Object)this;
 	}
 	/** 
 	 转化成list

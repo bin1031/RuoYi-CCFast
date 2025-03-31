@@ -91,9 +91,9 @@ public class FrmEleDBs extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<FrmEleDB> ToJavaList()
+	public final java.util.List<FrmEleDB> ToJavaList()
 	{
-		return (List<FrmEleDB>)(Object)this;
+		return (java.util.List<FrmEleDB>)(Object)this;
 	}
 	/** 
 	 转化成list

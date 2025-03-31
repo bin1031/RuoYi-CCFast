@@ -228,7 +228,7 @@ public class WF_WorkOpt_QRCode extends bp.difference.handler.DirectoryPageBase
 			{
 				Dev2Interface.Port_Login("Guest");
 			}
-			String token = Dev2Interface.Port_GenerToken();
+			String token = bp.wf.Dev2Interface.Port_GenerToken();
 
 			return "url@/CCMobile/MyView.htm?WorkID=" + this.getWorkID() + "&FK_Flow=" + this.getFlowNo() + "&FK_Node=" + this.getNodeID() + "&Token=" + token;
 		}
@@ -279,7 +279,7 @@ public class WF_WorkOpt_QRCode extends bp.difference.handler.DirectoryPageBase
 		{
 			Dev2Interface.Port_Login("Guest");
 		}
-		String token = Dev2Interface.Port_GenerToken();
+		String token = bp.wf.Dev2Interface.Port_GenerToken();
 
 		return "url@/WF/CCBill/MyDictFrameWork.htm?MethodNo=" + this.GetRequestVal("MethodNo") + "&WorkID=" + this.getWorkID() + "&FrmID=" + this.getFrmID() +"&MenuNo="+this.GetRequestVal("MenuNo")+ "&Token=" + token;
 	}

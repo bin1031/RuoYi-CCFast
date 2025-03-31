@@ -248,7 +248,7 @@ public class MySystem extends EntityNoName
 		map.AddTBInt("ShareOrgSln", 0, "组织共享方案", true, false);
 		map.AddTBString(MySystemAttr.FK_Stations, null, "角色ids", false, true, 0, 200, 30, true);
 		map.AddTBString("AtPara", null, "AtPara", false, true, 0, 200, 30, true);
-
+		map.AddTBString("AppNo", null, "应用编号", true, true, 0, 50, 20);
 		RefMethod rm = new RefMethod();
 		rm.Title = "导出应用模板";
 		rm.ClassMethodName = this.toString() + ".DoExpAppModel";
@@ -390,7 +390,7 @@ public class MySystem extends EntityNoName
 
 			///#region 导出集合 .
 		//获得方法分组
-		Collections ensCollts = new Collections();
+		bp.ccbill.template.Collections ensCollts = new Collections();
 		ensCollts.Retrieve(CollectionAttr.FrmID, frmID, null);
 
 		//保存方法.

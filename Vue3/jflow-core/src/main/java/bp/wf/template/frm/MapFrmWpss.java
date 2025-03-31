@@ -39,9 +39,9 @@ public class MapFrmWpss extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<MapFrmWps> ToJavaList()
+	public final java.util.List<MapFrmWps> ToJavaList()
 	{
-		return (List<MapFrmWps>)(Object)this;
+		return (java.util.List<MapFrmWps>)(Object)this;
 	}
 	/** 
 	 转化成list

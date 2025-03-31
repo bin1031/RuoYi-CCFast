@@ -34,9 +34,9 @@ public class Tasks extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<Task> ToJavaList()
+	public final java.util.List<Task> ToJavaList()
 	{
-		return (List<Task>)(Object)this;
+		return (java.util.List<Task>)(Object)this;
 	}
 	/** 
 	 转化成list

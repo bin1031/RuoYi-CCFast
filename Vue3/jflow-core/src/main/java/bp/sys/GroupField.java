@@ -298,7 +298,7 @@ public class GroupField extends EntityOID
 			String sql = "SELECT MAX(Idx) FROM " + this.getEnMap().getPhysicsTable() + " WHERE FrmID='" + this.getFrmID() + "'";
 			this.setIdx(DBAccess.RunSQLReturnValInt(sql, 0) + 1);
 		}
-		catch (Exception e)
+		catch (java.lang.Exception e)
 		{
 			this.setIdx(1);
 		}

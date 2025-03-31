@@ -16,7 +16,7 @@ public abstract class HttpHandlerBase
 	 * 获取 "Handler业务处理类"的Type
 	 * 注意： "Handler业务处理类"必须继承自bp.wf.httphandler.WebContralBase</p>
 	*/
-	public abstract Class getCtrlType();
+	public abstract java.lang.Class getCtrlType();
 
 	public final boolean getIsReusable()throws Exception
 	{
@@ -30,59 +30,43 @@ public abstract class HttpHandlerBase
 		Object tempVar = mycontext;
 
 		DirectoryPageBase ctrl = (DirectoryPageBase)((tempVar instanceof DirectoryPageBase) ? tempVar : null);
-
-
 		String mName=ctrl.GetRequestVal("DoMethod");
 		String msg="";
 		if (mName==null || mName=="null")
 			msg ="方法[" + ctrl.getDoType() + "]类[" + this.getCtrlType().toString() + "]";
 		else
 			msg ="方法[" + mName+ "]类[" + this.getCtrlType().toString() + "]，";
-
 		bp.da.Log.DebugWriteInfo(msg);
-	//	out.write(msg);
-
-
 		try
 		{
 			//执行方法返回json.
 			String data = ctrl.DoMethod(ctrl, ctrl.getDoType());
             if(DataType.IsNullOrEmpty(data))
                 data="";
+            HttpServletResponse response = this.getResponse();
 			//返回执行的结果.
 			//ctrl.context.Response.Write(data);
-			this.getResponse().setHeader("content-type", "text/html;charset=UTF-8");
-			this.getResponse().setCharacterEncoding("UTF-8");
-			out = this.getResponse().getWriter();
-            /*if(SystemConfig.getIsDebug()==false && data.toUpperCase().indexOf("@SQL:")!=-1 && data.toUpperCase().indexOf("@SQL_")==-1){
-                data = data.substring(0,data.toUpperCase().indexOf("@SQL"));
-            }*/
-			out.write(data);
+            response.setHeader("content-type", "text/html;charset=UTF-8");
+            response.setCharacterEncoding("UTF-8");
+            response.setHeader("Access-Control-Allow-Origin", "*"); // 允许所有域名访问
+            response.setHeader("Access-Control-Allow-Methods", "*"); // 允许的请求方法
+			out = response.getWriter();
+            if(out!=null)
+			    out.write(data);
 		}
 		catch (Exception ex)
 		{
 
 			String err=ex.getMessage();
-
 			String paras="";
-
 			paras+= ctrl.GetRequestVal("DoMethod");
-
 			//返回执行错误的结果.
 			if (ex.getCause() != null)
-			{
 				err+="err@在执行类[" + this.getCtrlType().toString() + "]，方法[" + ctrl.getDoType() + "]["+paras+"]错误 \t\n @" + ex.getCause().getMessage() + " \t\n @技术信息:" + ex.getStackTrace();
-			}
 			else
-			{
 				err+="err@在执行类[" + this.getCtrlType().toString() + "]，方法[" + ctrl.getDoType() + "]["+paras+"]错误 \t\n @" + ex.getMessage() + " \t\n @技术信息:" + ex.getStackTrace();
-			}
-
 			bp.da.Log.DebugWriteError(err);
-
 			out.write(err);
-
-
 		}finally{
 			if(null !=out){
 				out.close();
@@ -116,7 +100,7 @@ public abstract class HttpHandlerBase
             } else {
                 return i;
             }
-        } catch (Exception e) {
+        } catch (java.lang.Exception e) {
             return 0;
         }
     }
@@ -254,7 +238,7 @@ public abstract class HttpHandlerBase
         try {
             i = Integer.parseInt(ContextHolderUtils.getRequest().getParameter(
                     "rowCount"));
-        } catch (Exception e) {
+        } catch (java.lang.Exception e) {
             return 0;
         }
         return i;

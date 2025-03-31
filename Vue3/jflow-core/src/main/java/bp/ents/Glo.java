@@ -5,7 +5,7 @@ import bp.en.*;
 import bp.en.Map;
 import bp.sys.*;
 import bp.tools.StringUtils;
-import com.alibaba.fastjson2.JSONObject;
+import com.alibaba.fastjson.JSONObject;
 
 import java.util.Locale;
 

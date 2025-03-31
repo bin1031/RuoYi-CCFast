@@ -1,5 +1,6 @@
 package bp.wf;
 
+import bp.wf.httphandler.WF_Admin_Cond2020;
 import bp.wf.template.*;
 import bp.wf.data.*;
 import bp.da.*;
@@ -255,7 +256,7 @@ public class FlowCheckError
 		DBAccess.RunSQL(sql);
 		sql = "DELETE FROM WF_Direction  WHERE ToNode NOT IN (SELECT NodeID FROM WF_Node WHERE FK_Flow='" + this.flow.getNo() + "') AND FK_Flow='" + this.flow.getNo() + "' ";
 		DBAccess.RunSQL(sql);
-
+		boolean isHavePreplaceWokerBtn = false;
 		for (Node nd : nds.ToJavaList())
 		{
 			nd.CleanObject();
@@ -285,10 +286,52 @@ public class FlowCheckError
 			{
 				nd.setCondModel(DirCondModel.ByLineCond);
 			}
+			//按钮预置处理人是否显示的问题
+			int preplaceWokerEnable = nd.GetValIntByKey("PreplaceWokerEnable");
+			/*if(nd.getItIsStartNode()==false && preplaceWokerEnable!=0){
+				nd.SetValByKey("PreplaceWokerEnable",0);
+				this.AddMsgInfo("节点预置处理","预置处理人只能开始节点启用,当前节点["+nd.getName()+"]不是开始节点,禁用预置处理人",nd);
+			}*/
+			if(preplaceWokerEnable!=0){
+				//判断其他节点是否启用了自由选择-预先选择的接收人功能
+				int count = nds.GetCountByKey("DeliveryWay",710);
+				count+=nds.GetCountByKey("DeliveryWay",711);
+				if(count == 0 ){
+					nd.SetValByKey("PreplaceWokerEnable",0);
+					preplaceWokerEnable = 0;
+					this.AddMsgInfo("节点预置处理","流程中的节点接收人未选择[人员选择器-预先选择],禁用预置处理人",nd);
+				}
+			}
+			isHavePreplaceWokerBtn = preplaceWokerEnable!=0?true:false;
 			//到达的节点
 			Nodes toNDs = nd.getHisToNodes();
 			for (Node toND : toNDs.ToJavaList())
 			{
+				//获取当前节点到指定点的方向条件
+				Entities ens  = conds.GetEntitiesByKey(CondAttr.FK_Node,String.valueOf(nd.getNodeID()),CondAttr.ToNodeID,toND.getNodeID());
+				if(ens!=null){
+					Conds curConds = (Conds)ens ;
+					//检查方向条件的正确性
+					WF_Admin_Cond2020 cond2020 = new WF_Admin_Cond2020();
+					String msg = cond2020.List_DoCheckExt(2,nd.getNodeID(),toND.getNodeID());
+					if(msg.startsWith("info@") || msg.startsWith("err@"))
+						this.AddMsgError("方向条件",nd.getName()+"到"+toND.getName()+"方向条件错误:"+msg,nd);
+					for (Cond cond : curConds.ToJavaList())
+					{
+						if (cond.getAttrKey().length() < 2)
+							continue;
+						String frmID = cond.GetValStringByKey(CondAttr.FrmID);
+						if (DataType.IsNullOrEmpty(frmID) == false)
+						{
+							GEEntity en = new GEEntity(frmID);
+							if (en.getEnMap().getAttrs().contains(cond.getAttrKey()) == false)
+							{
+								this.AddMsgError("方向条件", "属性:" + cond.getAttrKey() + " , " + cond.getAttrName() + " 不存在。", nd);
+								continue;
+							}
+						}
+					}
+				}
 				if (toND.getHisNodeType() == NodeType.RouteNode)
 				{
 					nd.setCondModel(DirCondModel.ByLineCond);
@@ -309,6 +352,7 @@ public class FlowCheckError
 
 			this.AddMsgInfo("修复表单字段", "修复&检查节点信息", nd);
 			nd.RepareMap(this.flow);
+			nd.Update();
 
 			// 从表检查。
 			MapDtls dtls = new MapDtls("ND" + nd.getNodeID());
@@ -438,10 +482,10 @@ public class FlowCheckError
 						if (nd.getHisFormType() == NodeFormType.RefOneFrmTree)
 						{
 							//获取绑定的表单ID
-							MapAttrs rptAttrs = new MapAttrs();
+							MapAttrs rptAttrs = new bp.sys.MapAttrs();
 							rptAttrs.Retrieve(MapAttrAttr.FK_MapData, nd.getNodeFrmID(), MapAttrAttr.KeyOfEn);
 
-							if (rptAttrs.contains(MapAttrAttr.KeyOfEn, nd.getDeliveryParas()) == false)
+							if (rptAttrs.contains(bp.sys.MapAttrAttr.KeyOfEn, nd.getDeliveryParas()) == false)
 							{
 								/*检查节点字段是否有FK_Emp字段*/
 								this.AddMsgError("接收人规则", "您设置的接收人规则中按照指定字段作为接收人，但是您没有在绑定的表单中设置指定的表单字段.", nd);
@@ -474,39 +518,16 @@ public class FlowCheckError
 			}
 
 			///#endregion
+		}
 
-			///#region 检查节点完成条件，方向条件的定义.
-			if (conds.size() != 0)
-			{
-				//this.AddMsgInfo("方向条件","开始检查(" + nd.Name + ")方向条件:", nd);
-
-				for (Cond cond : conds.ToJavaList())
-				{
-
-					Node ndOfCond = new Node();
-					ndOfCond.setNodeID(cond.getNodeID());
-					if (ndOfCond.RetrieveFromDBSources() == 0)
-					{
-						continue;
-					}
-
-					if (cond.getAttrKey().length() < 2)
-					{
-						continue;
-					}
-					String frmID = cond.GetValStringByKey(CondAttr.FrmID);
-					if (DataType.IsNullOrEmpty(frmID) == false)
-					{
-						GEEntity en = new GEEntity(frmID);
-						if (en.getEnMap().getAttrs().contains(cond.getAttrKey()) == false)
-						{
-							this.AddMsgError("方向条件", "属性:" + cond.getAttrKey() + " , " + cond.getAttrName() + " 不存在。", nd);
-							continue;
-						}
-					}
-				}
-			}
-			///#endregion 检查节点完成条件的定义.
+		//按钮预置处理人是否显示的问题
+		int count = nds.GetCountByKey("DeliveryWay",710);
+		count+=nds.GetCountByKey("DeliveryWay",711);
+		if(count!=0 && isHavePreplaceWokerBtn == false){
+			Node nd = (Node)nds.GetEntityByKey(Integer.parseInt(Integer.parseInt(this.flow.getNo())+"01"));
+			nd.SetValByKey("PreplaceWokerEnable",1);
+			nd.Update();
+			this.AddMsgInfo("节点预置处理","流程中的节点接收人选择了[人员选择器-预先选择],启用预置处理人",nd);
 		}
 	}
 

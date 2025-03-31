@@ -35,9 +35,9 @@ public class Funcs extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<Func> ToJavaList()
+	public final java.util.List<Func> ToJavaList()
 	{
-		return (List<Func>)(Object)this;
+		return (java.util.List<Func>)(Object)this;
 	}
 	/** 
 	 转化成list

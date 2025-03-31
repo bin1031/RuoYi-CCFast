@@ -37,9 +37,9 @@ public class ExtHandWritings extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<ExtHandWriting> ToJavaList()
+	public final java.util.List<ExtHandWriting> ToJavaList()
 	{
-		return (List<ExtHandWriting>)(Object)this;
+		return (java.util.List<ExtHandWriting>)(Object)this;
 	}
 	/** 
 	 转化成list

@@ -51,12 +51,17 @@ public class Glo {
 
         if (exp.contains("@WebUser.FK_DeptName"))
             exp = exp.replace("@WebUser.FK_DeptName", bp.web.WebUser.getDeptName());
+        if (exp.contains("@WebUser.DeptName"))
+            exp = exp.replace("@WebUser.DeptName", bp.web.WebUser.getDeptName());
 
         if (exp.contains("@WebUser.FK_Dept"))
             exp = exp.replace("@WebUser.FK_Dept", bp.web.WebUser.getDeptNo());
 
         if (exp.contains("@WebUser.DeptNo"))
             exp = exp.replace("@WebUser.DeptNo", bp.web.WebUser.getDeptNo());
+
+        if (exp.contains("@WebUser.OrgNo"))
+            exp = exp.replace("@WebUser.OrgNo", bp.web.WebUser.getOrgNo());
 
         if (exp.contains("@") == true && ht != null)
         {
@@ -77,7 +82,7 @@ public class Glo {
             }
         }
 
-        if (exp.contains("@") && SystemConfig.isBSsystem() == true)
+        if (exp.contains("@") && bp.difference.SystemConfig.isBSsystem() == true)
         {
             /*如果是bs*/
             for(String key : ContextHolderUtils.getRequest().getParameterMap().keySet())

@@ -39,9 +39,9 @@ public class MapAttrBoolens extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<MapAttrBoolen> ToJavaList()
+	public final java.util.List<MapAttrBoolen> ToJavaList()
 	{
-		return (List<MapAttrBoolen>)(Object)this;
+		return (java.util.List<MapAttrBoolen>)(Object)this;
 	}
 	/** 
 	 转化成list

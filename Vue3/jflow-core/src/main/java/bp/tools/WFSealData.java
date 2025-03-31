@@ -115,7 +115,7 @@ public class WFSealData extends EntityMyPK
 	 * EnMap
 	 */
 	@Override
-	public Map getEnMap()
+	public bp.en.Map getEnMap()
 	{
 		if (this.get_enMap() != null)
 		{
@@ -146,7 +146,7 @@ public class WFSealData extends EntityMyPK
 	@Override
 	public Entities GetNewEntities()
 	{
-		return new WFSealDatas();
+		return new bp.tools.WFSealDatas();
 	}
 	// 重写
 }

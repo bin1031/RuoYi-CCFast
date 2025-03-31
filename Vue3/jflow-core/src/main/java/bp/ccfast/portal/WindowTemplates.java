@@ -38,9 +38,9 @@ public class WindowTemplates extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<WindowTemplate> ToJavaList()
+	public final java.util.List<WindowTemplate> ToJavaList()
 	{
-		return (List<WindowTemplate>)(Object)this;
+		return (java.util.List<WindowTemplate>)(Object)this;
 	}
 	/** 
 	 转化成list

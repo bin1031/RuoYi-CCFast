@@ -160,7 +160,7 @@ public class UserEntity
 	}
 
 	public UserEntity(String deptID, String tel) throws Exception {
-		String access_token = WeiXinEntity.getAccessToken();
+		String access_token = bp.gpm.weixin.WeiXinEntity.getAccessToken();
 		String url = "https://qyapi.weixin.qq.com/cgi-bin/user/list?access_token= " + access_token + "&department_id=" + deptID + "&status=0";
 
 		//读取数据.

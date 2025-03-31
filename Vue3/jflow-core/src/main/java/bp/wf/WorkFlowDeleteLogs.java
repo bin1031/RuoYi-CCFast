@@ -34,9 +34,9 @@ public class WorkFlowDeleteLogs extends Entities
 	 
 	 @return List
 	*/
-	public final List<WorkFlowDeleteLog> ToJavaList()
+	public final java.util.List<WorkFlowDeleteLog> ToJavaList()
 	{
-		return (List<WorkFlowDeleteLog>)(Object)this;
+		return (java.util.List<WorkFlowDeleteLog>)(Object)this;
 	}
 	/** 
 	 转化成list

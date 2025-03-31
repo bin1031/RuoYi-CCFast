@@ -43,9 +43,9 @@ public class GETrees extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<GETree> ToJavaList()throws Exception
+	public final java.util.List<GETree> ToJavaList()throws Exception
 	{
-		return (List<GETree>)(Object)(Object)this;
+		return (java.util.List<GETree>)(Object)(Object)this;
 	}
 	/** 
 	 转化成list

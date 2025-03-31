@@ -34,9 +34,9 @@ public class SysDocFiles extends Entities
 	 
 	 @return List
 	*/
-	public final List<SysDocFile> ToJavaList()
+	public final java.util.List<SysDocFile> ToJavaList()
 	{
-		return (List<SysDocFile>)(Object)this;
+		return (java.util.List<SysDocFile>)(Object)this;
 	}
 	/** 
 	 转化成list

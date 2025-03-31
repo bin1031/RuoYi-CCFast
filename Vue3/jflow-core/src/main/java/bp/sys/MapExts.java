@@ -42,9 +42,9 @@ public class MapExts extends Entities
 	 
 	 @return List
 	*/
-	public final List<MapExt> ToJavaList()
+	public final java.util.List<MapExt> ToJavaList()
 	{
-		return (List<MapExt>)(Object)this;
+		return (java.util.List<MapExt>)(Object)this;
 	}
 	/** 
 	 转化成list

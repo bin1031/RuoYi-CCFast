@@ -45,7 +45,7 @@ public enum OutTimeDeal
 	 */
 	SendMsgToAll(9);
 
-	public static final int SIZE = Integer.SIZE;
+	public static final int SIZE = java.lang.Integer.SIZE;
 
 	private int intValue;
 	private static java.util.HashMap<Integer, OutTimeDeal> mappings;

@@ -2,14 +2,14 @@ package bp.wf.data;
 
 import bp.en.*;
 
-/** 
+/**
  流程
 */
 public class FlowSimple extends EntityNoName
 {
 
 		///#region 属性
-	/** 
+	/**
 	 发起时间点
 	*/
 	public final String getStartDT()  {
@@ -19,7 +19,7 @@ public class FlowSimple extends EntityNoName
 	 {
 		this.SetValByKey(FlowSimpleAttr.StartDT, value);
 	}
-	/** 
+	/**
 	 执行的时间点.
 	*/
 	public final String getDots()  {
@@ -29,7 +29,7 @@ public class FlowSimple extends EntityNoName
 	 {
 		this.SetValByKey(FlowSimpleAttr.Dots, value);
 	}
-	/** 
+	/**
 	 执行时间
 	*/
 	public final String getDTOfExe()  {
@@ -39,7 +39,7 @@ public class FlowSimple extends EntityNoName
 	 {
 		this.SetValByKey(FlowSimpleAttr.DTOfExe, value);
 	}
-	/** 
+	/**
 	 到达的人员
 	*/
 	public final String getToEmps()  {
@@ -61,17 +61,17 @@ public class FlowSimple extends EntityNoName
 
 
 		///#region 构造函数
-	/** 
+	/**
 	 FlowSimple
 	*/
 	public FlowSimple()  {
 
 	}
-	/** 
+	/**
 	 重写基类方法
 	*/
 	@Override
-	public Map getEnMap() {
+	public bp.en.Map getEnMap() {
 		if (this.get_enMap() != null)
 		{
 			return this.get_enMap();
@@ -83,9 +83,9 @@ public class FlowSimple extends EntityNoName
 		map.AddTBStringPK(FlowSimpleAttr.No, null, "编号", true, true, 3, 3, 3);
 		map.AddTBString(FlowSimpleAttr.Name, null, "名称", true, false, 0, 200, 200, true);
 		map.AddTBString("OrgNo", null, "OrgNo", false, false, 0, 200, 200);
-
+		map.AddTBInt("BatchListCount", 0, "BatchListCount", false, false);
 		map.AddHidden("OrgNo", " = ", "@WebUser.OrgNo");
-
+		map.AddTBAtParas(200);
 		this.set_enMap(map);
 		return this.get_enMap();
 	}

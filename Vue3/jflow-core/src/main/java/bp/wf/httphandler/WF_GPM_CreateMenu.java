@@ -22,7 +22,7 @@ public class WF_GPM_CreateMenu extends bp.difference.handler.DirectoryPageBase
 	*/
 	public final String StandAloneFlow_Save() throws Exception {
 		//首先创建流程. 参数都通过 httrp传入了。
-		WF_Admin_CCBPMDesigner_FlowDevModel handler = new WF_Admin_CCBPMDesigner_FlowDevModel();
+		bp.wf.httphandler.WF_Admin_CCBPMDesigner_FlowDevModel handler = new WF_Admin_CCBPMDesigner_FlowDevModel();
 		String flowNo = handler.FlowDevModel_Save();
 		return flowNo;
 	}

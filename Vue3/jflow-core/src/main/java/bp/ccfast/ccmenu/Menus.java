@@ -52,9 +52,9 @@ public class Menus extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<Menu> ToJavaList()
+	public final java.util.List<Menu> ToJavaList()
 	{
-		return (List<Menu>)(Object)this;
+		return (java.util.List<Menu>)(Object)this;
 	}
 	/** 
 	 转化成list

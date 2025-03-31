@@ -45,9 +45,9 @@ public class CHNodes extends Entities
 	 
 	 @return List
 	*/
-	public final List<CHNode> ToJavaList()throws Exception
+	public final java.util.List<CHNode> ToJavaList()throws Exception
 	{
-		return (List<CHNode>)(Object)this;
+		return (java.util.List<CHNode>)(Object)this;
 	}
 	/** 
 	 转化成list

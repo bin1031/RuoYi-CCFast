@@ -56,9 +56,9 @@ public class EmpCreates extends EntitiesMM
 	 
 	 @return List
 	*/
-	public final List<EmpCreate> ToJavaList()
+	public final java.util.List<EmpCreate> ToJavaList()
 	{
-		return (List<EmpCreate>)(Object)this;
+		return (java.util.List<EmpCreate>)(Object)this;
 	}
 	/** 
 	 转化成list

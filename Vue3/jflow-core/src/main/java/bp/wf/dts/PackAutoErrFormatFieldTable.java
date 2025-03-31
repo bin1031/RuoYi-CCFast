@@ -52,7 +52,7 @@ public class PackAutoErrFormatFieldTable extends Method
 			DBAccess.RunSQL("update sys_mapattr set keyofen=REPLACE(keyofen,'" + c + "' , '')");
 		}
 
-		MapAttrs mattrs = new MapAttrs();
+		MapAttrs mattrs = new bp.sys.MapAttrs();
 		mattrs.RetrieveAll();
 		int idx = 0;
 		String msg = "";
@@ -75,7 +75,7 @@ public class PackAutoErrFormatFieldTable extends Method
 					msg += "@" + ex.getMessage();
 				}
 			}
-			catch (Exception e)
+			catch (java.lang.Exception e)
 			{
 				continue;
 			}

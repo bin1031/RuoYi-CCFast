@@ -47,9 +47,9 @@ public class Parts extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<Part> ToJavaList()
+	public final java.util.List<Part> ToJavaList()
 	{
-		return (List<Part>)(Object)this;
+		return (java.util.List<Part>)(Object)this;
 	}
 	/** 
 	 转化成list

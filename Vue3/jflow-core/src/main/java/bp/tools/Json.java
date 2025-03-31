@@ -295,7 +295,7 @@ public class Json
 
 		}
 
-		return Json.DataTableToJson(dt, false);
+		return bp.tools.Json.DataTableToJson(dt, false);
 	}
 
 	/**
@@ -360,7 +360,7 @@ public class Json
 			if (column.DataType == Integer.class
 					|| column.DataType == Long.class
 					|| column.DataType == long.class
-					|| column.DataType == Float.class
+					|| column.DataType == Arc2D.Float.class
 					|| column.DataType == java.lang.Float.class
 					|| column.DataType == float.class
 					|| column.DataType == Double.class
@@ -415,7 +415,7 @@ public class Json
 			{
 				jsonString.append(ToJson(column.ColumnName.toUpperCase()) + ":");
 				Object obj = drc.get(i).getValue(column.ColumnName);
-				if (column.DataType == Date.class
+				if (column.DataType == java.util.Date.class
 						|| column.DataType == String.class)
 				{
 					if (null != obj)
@@ -507,7 +507,6 @@ public class Json
 		return sb.toString().trim();
 
 	}
-
 	/**
 	 * 把一个json转化一个datatable
 	 *
@@ -515,6 +514,11 @@ public class Json
 	 * @return 序列化的datatable
 	 */
 	public static DataTable ToDataTable(String strJson) throws Exception {
+		if (strJson.trim().indexOf('[') != 0)
+		{
+			strJson = "[" + strJson + "]";
+		}
+		strJson = strJson.replace("\\\\\"", "'");
 		DataTable tb = new DataTable();
 		DataRow row = null;
 		DataColumn dc = null;
@@ -722,7 +726,7 @@ public class Json
 		}
 
 
-		if (type == Date.class)
+		if (type == java.util.Date.class)
 		{
 			return  "\"" + str + "\"";
 		}
@@ -944,7 +948,7 @@ public class Json
 
 		}
 
-		return Json.DataTableToJson(dt, false);
+		return bp.tools.Json.DataTableToJson(dt, false);
 	}
 
 	public static String ToJson_object(Object table){

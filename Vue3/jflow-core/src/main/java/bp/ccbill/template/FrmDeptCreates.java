@@ -56,9 +56,9 @@ public class FrmDeptCreates extends EntitiesMM
 	 
 	 @return List
 	*/
-	public final List<FrmDeptCreate> ToJavaList()
+	public final java.util.List<FrmDeptCreate> ToJavaList()
 	{
-		return (List<FrmDeptCreate>)(Object)this;
+		return (java.util.List<FrmDeptCreate>)(Object)this;
 	}
 	/** 
 	 转化成list

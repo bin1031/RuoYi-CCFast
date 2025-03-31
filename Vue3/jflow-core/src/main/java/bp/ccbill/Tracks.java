@@ -33,9 +33,9 @@ public class Tracks extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<Track> ToJavaList()
+	public final java.util.List<Track> ToJavaList()
 	{
-		return (List<Track>)(Object)this;
+		return (java.util.List<Track>)(Object)this;
 	}
 	/** 
 	 转化成list

@@ -1,44 +1,38 @@
 package bp.port;
 
-import bp.da.*;
-import bp.difference.*;
-import bp.en.*; import bp.en.Map;
-import bp.sys.*;
-import bp.web.*;
-import bp.*;
-import java.util.*;
+import bp.difference.SystemConfig;
+import bp.en.EntitiesNoName;
+import bp.en.Entity;
+import bp.sys.CCBPMRunModel;
+import bp.web.WebUser;
 
-/** 
+/**
  用户组类型
+
 */
 public class TeamTypes extends EntitiesNoName
 {
-
 		///#region 构造.
-	/** 
+	/**
 	 用户组类型s
+
 	*/
 	public TeamTypes()
 	{
 	}
-	/** 
-	 得到它的 Entity 
+	/**
+	 得到它的 Entity
+
 	*/
 	@Override
 	public Entity getNewEntity()
 	{
 		return new TeamType();
 	}
-
-		///#endregion 构造.
-
-
-
-		///#region 查询..
-	/** 
+	/**
 	 查询全部
-	 
-	 @return 
+
+	 @return
 	*/
 	@Override
 	public int RetrieveAll() throws Exception {
@@ -47,7 +41,7 @@ public class TeamTypes extends EntitiesNoName
 			return super.RetrieveAll("Idx");
 		}
 
-		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+		if (SystemConfig.getCCBPMRunModel()== CCBPMRunModel.SAAS)
 		{
 			return this.Retrieve("OrgNo", WebUser.getOrgNo(), "Idx");
 		}
@@ -65,34 +59,28 @@ public class TeamTypes extends EntitiesNoName
 	public int RetrieveAllFromDBSource() throws Exception {
 		return this.RetrieveAll();
 	}
-
-		///#endregion 查询..
-
-
-		///#region 为了适应自动翻译成java的需要,把实体转换成List.
-	/** 
+	///#region 为了适应自动翻译成java的需要,把实体转换成List.
+	/**
 	 转化成 java list,C#不能调用.
-	 
+
 	 @return List
 	*/
-	public final List<TeamType> ToJavaList()
+	public final java.util.ArrayList<TeamType> ToJavaList()
 	{
-		return (List<TeamType>)(Object)this;
+		return (java.util.ArrayList<TeamType>)(Object)this;
 	}
-	/** 
+	/**
 	 转化成list
-	 
+
 	 @return List
 	*/
-	public final ArrayList<TeamType> Tolist()
+	public final java.util.ArrayList<TeamType> Tolist()
 	{
-		ArrayList<TeamType> list = new ArrayList<TeamType>();
+		java.util.ArrayList<TeamType> list = new java.util.ArrayList<TeamType>();
 		for (int i = 0; i < this.size(); i++)
 		{
 			list.add((TeamType)this.get(i));
 		}
 		return list;
 	}
-
-		///#endregion 为了适应自动翻译成java的需要,把实体转换成List.
 }

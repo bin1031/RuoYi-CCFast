@@ -39,9 +39,9 @@ public class RptStations extends Entities
 	 
 	 @return List
 	*/
-	public final List<RptStation> ToJavaList()
+	public final java.util.List<RptStation> ToJavaList()
 	{
-		return (List<RptStation>)(Object)this;
+		return (java.util.List<RptStation>)(Object)this;
 	}
 	/** 
 	 转化成list

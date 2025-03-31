@@ -65,9 +65,9 @@ public class UserLogs extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<UserLog> ToJavaList()
+	public final java.util.List<UserLog> ToJavaList()
 	{
-		return (List<UserLog>)(Object)this;
+		return (java.util.List<UserLog>)(Object)this;
 	}
 
 		///#endregion 为了适应自动翻译成java的需要,把实体转换成IList, c#代码调用会出错误。

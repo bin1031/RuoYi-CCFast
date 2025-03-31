@@ -46,9 +46,9 @@ public class LabNotes extends Entities
 	 
 	 @return List
 	*/
-	public final List<LabNote> ToJavaList()
+	public final java.util.List<LabNote> ToJavaList()
 	{
-		return (List<LabNote>)(Object)this;
+		return (java.util.List<LabNote>)(Object)this;
 	}
 	/** 
 	 转化成list

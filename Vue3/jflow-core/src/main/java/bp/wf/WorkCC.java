@@ -226,7 +226,7 @@ public class WorkCC
 		}
 		DBAccess.RunSQL(updateSQL);
 		if(type.equals("WorkNode") ){
-			this.currWN.addMsg("CC", Glo.multilingual("@自动抄送给:{0}.", "WorkNode", "cc", empNames));
+			this.currWN.addMsg("CC", bp.wf.Glo.multilingual("@自动抄送给:{0}.", "WorkNode", "cc", empNames));
 		}
 
 	}
@@ -293,7 +293,7 @@ public class WorkCC
 		}
 
 		if (rol.getCCRoleExcType() == CCRoleExcType.ByStations) {
-			if (rol.getCCStaWay() == CCStaWay.StationOnly) {
+			if (rol.getCCStaWay() == bp.wf.CCStaWay.StationOnly) {
 				sql = "SELECT " + bp.sys.base.Glo.getUserNo() + ",Name FROM Port_Emp A, Port_DeptEmpStation B  WHERE A.No= B.FK_Emp AND B.FK_Station IN (" + rol.getEnIDs() + ")";
 				mydt = DBAccess.RunSQLReturnTable(sql);
 				for (DataRow mydr : mydt.Rows) {
@@ -305,13 +305,13 @@ public class WorkCC
 				return dt;
 			}
 
-			if (rol.getCCStaWay() == CCStaWay.StationSmartCurrNodeWorker || rol.getCCStaWay() == CCStaWay.StationSmartNextNodeWorker) {
+			if (rol.getCCStaWay() == bp.wf.CCStaWay.StationSmartCurrNodeWorker || rol.getCCStaWay() == bp.wf.CCStaWay.StationSmartNextNodeWorker) {
 				/*按角色智能计算*/
 				String deptNo = "";
-				if (rol.getCCStaWay() == CCStaWay.StationSmartCurrNodeWorker) {
-					deptNo = WebUser.getDeptNo();
+				if (rol.getCCStaWay() == bp.wf.CCStaWay.StationSmartCurrNodeWorker) {
+					deptNo = bp.web.WebUser.getDeptNo();
 				} else {
-					deptNo = DBAccess.RunSQLReturnStringIsNull("SELECT FK_Dept FROM WF_GenerWorkerlist WHERE WorkID=" + workid + " AND IsEnable=1 AND IsPass=0", WebUser.getDeptNo());
+					deptNo = DBAccess.RunSQLReturnStringIsNull("SELECT FK_Dept FROM WF_GenerWorkerlist WHERE WorkID=" + workid + " AND IsEnable=1 AND IsPass=0", bp.web.WebUser.getDeptNo());
 				}
 
 				sql = "SELECT " + bp.sys.base.Glo.getUserNo() + ",Name FROM Port_Emp A, Port_DeptEmpStation B WHERE A." + bp.sys.base.Glo.getUserNoWhitOutAS() + "=B.FK_Emp AND B.FK_Station IN (" + rol.getEnIDs() + ") AND B.FK_Dept='" + deptNo + "'";
@@ -325,7 +325,7 @@ public class WorkCC
 				return dt;
 			}
 
-			if (rol.getCCStaWay() == CCStaWay.StationAndDept) {
+			if (rol.getCCStaWay() == bp.wf.CCStaWay.StationAndDept) {
 				if(DataType.IsNullOrEmpty(rol.getEnIDs()))
 					throw new RuntimeException("err@自动抄送，按照角色与部门的交集计算，没有配置角色信息");
 				if(DataType.IsNullOrEmpty(rol.getEnDeptIDs()))
@@ -346,7 +346,7 @@ public class WorkCC
 				String deptNo = "";
 
 				if (rol.getCCStaWay() == CCStaWay.StationDeptUpLevelCurrNodeWorker) {
-					deptNo = WebUser.getDeptNo();
+					deptNo = bp.web.WebUser.getDeptNo();
 				}
 
 				if (rol.getCCStaWay() == CCStaWay.StationDeptUpLevelNextNodeWorker) {
@@ -382,7 +382,7 @@ public class WorkCC
 			Object tempVar = rol.getEnIDs().replace("'", "");
 			sql = tempVar instanceof String ? (String) tempVar : null;
 			if (sql.contains("@") == true) {
-				sql = Glo.DealExp(sql, rpt, null);
+				sql = bp.wf.Glo.DealExp(sql, rpt, null);
 			}
 
 			/*按照SQL抄送. */
@@ -409,7 +409,7 @@ public class WorkCC
 			for (String attr : attrs) {
 				String emps1 = rpt.GetValStrByKey(attr);
 				if(DataType.IsNullOrEmpty(emps1)==false){
-					sql = "SELECT No,Name FROM Port_Emp WHERE No IN (" + DataType.DealFromatSQLWhereIn(emps1) + ")";
+					sql = "SELECT No,Name FROM Port_Emp WHERE No IN (" + bp.da.DataType.DealFromatSQLWhereIn(emps1) + ")";
 					DataTable dtVals = DBAccess.RunSQLReturnTable(sql);
 					if (dtVals.Rows.size() == 0)
 						dtVals = CCFormAPI.GenerPopData2022(String.valueOf(this.WorkID), emps1);

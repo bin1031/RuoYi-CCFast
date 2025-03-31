@@ -232,12 +232,12 @@ public class FrmAttachment extends EntityMyPK
 	public final String getSaveTo() throws Exception {
 		String path = this.getFrmID();
 
-		if (this.getAthSaveWay() == AthSaveWay.IISServer)
+		if (this.getAthSaveWay() == bp.sys.AthSaveWay.IISServer)
 		{
 			path = bp.difference.SystemConfig.getPathOfDataUser() + "/UploadFile/" + this.getFrmID() + "/";
 		}
 
-		if (this.getAthSaveWay() == AthSaveWay.FTPServer)
+		if (this.getAthSaveWay() == bp.sys.AthSaveWay.FTPServer)
 		{
 			path = "//" + this.getFrmID() + "//";
 		}

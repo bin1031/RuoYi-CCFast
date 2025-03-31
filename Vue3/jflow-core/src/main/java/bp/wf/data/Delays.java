@@ -40,9 +40,9 @@ public class Delays extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<Delay> ToJavaList()
+	public final java.util.List<Delay> ToJavaList()
 	{
-		return (List<Delay>)(Object)this;
+		return (java.util.List<Delay>)(Object)this;
 	}
 	/** 
 	 转化成list

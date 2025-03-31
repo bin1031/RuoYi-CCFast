@@ -245,7 +245,10 @@ public class WF_Admin_TestingContainer extends bp.difference.handler.DirectoryPa
 			return "err@您不是管理员，无法执行该操作.";
 		}
 
-		FlowExt fl = new FlowExt(this.getFlowNo());
+		FlowExt fl = new FlowExt();
+		fl.setNo(this.getFlowNo());
+		if(fl.RetrieveFromDBSources()==0)
+			return "err@流程编号[" + this.getFlowNo() + "]已被删除,请检查流程列表是否还存在";
 
 
 			///#region 检查.

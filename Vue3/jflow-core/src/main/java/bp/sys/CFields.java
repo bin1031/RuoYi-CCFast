@@ -29,9 +29,9 @@ public class CFields extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<CField> ToJavaList()
+	public final java.util.List<CField> ToJavaList()
 	{
-		return (List<CField>)(Object)this;
+		return (java.util.List<CField>)(Object)this;
 	}
 	/** 
 	 转化成list

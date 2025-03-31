@@ -45,9 +45,9 @@ public class MapDtlExts extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<MapDtlExt> ToJavaList()
+	public final java.util.List<MapDtlExt> ToJavaList()
 	{
-		return (List<MapDtlExt>)(Object)this;
+		return (java.util.List<MapDtlExt>)(Object)this;
 	}
 	/** 
 	 转化成list

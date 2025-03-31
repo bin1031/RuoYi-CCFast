@@ -69,7 +69,7 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
      */
     public final String CodeGener_TSSave_test() throws Exception {
         MapData md = new MapData(this.getFrmID());
-        DataSet myds = CCFormAPI.GenerHisDataSet(this.getFrmID(), md.getName());
+        DataSet myds = bp.sys.CCFormAPI.GenerHisDataSet(this.getFrmID(), md.getName());
         String json = bp.tools.Json.ToJson(myds); //包含表单模板所有的内容.
         //生成代码.
         return "生成成功.";
@@ -142,7 +142,7 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
         }
 
         json = bp.tools.Json.ToJson(dt);
-        WebUser.TempValSaveByKey("FrmDtl" + frmID, json);
+        bp.web.WebUser.TempValSaveByKey("FrmDtl" + frmID, json);
         return json;
     }
 
@@ -168,7 +168,7 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
 
         String fromType = "FrmDtl";
 
-        String json = WebUser.TempValGetByKey(fromType + this.getFrmID());
+        String json = bp.web.WebUser.TempValGetByKey(fromType + this.getFrmID());
 
         JSONArray jsonArray = null;
         try {
@@ -268,7 +268,7 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
         String attrs = this.GetRequestVal("SelectedAttrs"); //选择的字段.
 
         //创建从表.
-        CCFormAPI.CreateOrSaveDtl(this.getFrmID(), dtlID, dtlName);
+        bp.sys.CCFormAPI.CreateOrSaveDtl(this.getFrmID(), dtlID, dtlName);
 
         String attrsJson = WebUser.TempValGetByKey(frmType + this.getFrmID());
 
@@ -346,9 +346,9 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
         String info = "表单名称为：" + md.getName() + "有如下字段" + vals + " 请检查表单字段，按照如下要求" + "1. 在数值类型的字段里寻找：一个字段值是通过其他字段值通过表达式计算得来. 比如: 合计=单价*数量" + "2. 在日期字段里寻找：日期字段不能输入历史日期. " + "3. 在日期字段里寻找：一个日字段大于等于另外一个日期字段." + "4. 可以在字段上增加的正则表达式. 比如：手机号，邮件，地址." + "5. 根据枚举库：把文本类型配备枚举，采用模糊匹配的模式." + "6. 根据字典库：把文本类型配备外键或者外部数据源，采用模糊匹配的模式." + "7. 在日期类型与数值类型的字段中寻找，数值=日期1-日期2 的规则. " + "8. 根据表单名称：在枚举库与字典库里寻找那些字段没有被补充上给与提示. ";
 
 
-        String json = WF_Admin_AI_Client.AIFrm_GenerFX(frmID, info);
+        String json = bp.wf.httphandler.WF_Admin_AI_Client.AIFrm_GenerFX(frmID, info);
         //string json = bp.wf.httphandler.WF_Admin_AI_Client.AIFrm_GenerFX(frmID, words, false, true);
-        if (DataType.IsNullOrEmpty(json) == true) {
+        if (bp.da.DataType.IsNullOrEmpty(json) == true) {
             throw new RuntimeException("err@AI没有返回表单结果，请换一个提示词.");
         }
         if (json.contains("err@") == true) {
@@ -596,7 +596,7 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
 
         //string json = WF_Admin_AI_Client.AIFrm_GenerAttrs_ByWords(frmID, words, names, false, true);
         String json = WF_Admin_AI_Client.AIFrm_GenerAttrs_ByWords(frmID, words, names);
-        if (DataType.IsNullOrEmpty(json) == true)
+        if (bp.da.DataType.IsNullOrEmpty(json) == true)
         {
             throw new RuntimeException("err@AI没有返回表单结果，请换一个提示词.");
         }
@@ -707,7 +707,7 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
             if (note.equals("Boolen") == true)
             {
                 attr.setUIContralType(UIContralType.CheckBok);
-                attr.setMyDataType(DataType.AppBoolean);
+                attr.setMyDataType(bp.da.DataType.AppBoolean);
                 attr.Insert();
                 continue;
             }
@@ -717,7 +717,7 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
                 attr.SetPara("EnName", "TS.FrmUI.FrmAttachmentExt");
                 attr.Insert();
 
-                CCFormAPI.CreateOrSaveAthSingle(attr.getFrmID(), attr.getKeyOfEn(), attr.getName(), 0, 0);
+                bp.sys.CCFormAPI.CreateOrSaveAthSingle(attr.getFrmID(), attr.getKeyOfEn(), attr.getName(), 0, 0);
                 String pkvalAth = attr.getFrmID() + "_" + attr.getKeyOfEn();
                 FrmAttachment ath = new FrmAttachment(pkvalAth);
                 ath.setUploadType(AttachmentUploadType.Single); //字段附件.
@@ -778,7 +778,7 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
             //判断是否有此枚举值?
             if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single || bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
             {
-                SysEnumMain main = new SysEnumMain();
+                bp.sys.SysEnumMain main = new bp.sys.SysEnumMain();
                 main.setNo(attr.getKeyOfEn());
                 if (main.RetrieveFromDBSources() == 0)
                 {
@@ -806,7 +806,7 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
             }
             if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
             {
-                SysEnumMain main = new SysEnumMain();
+                bp.sys.SysEnumMain main = new bp.sys.SysEnumMain();
                 main.setNo(WebUser.getOrgNo() + "_" + attr.getKeyOfEn());
                 if (main.RetrieveFromDBSources() == 0)
                 {
@@ -884,7 +884,7 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
 
         //string json = WF_Admin_AI_Client.AIFrm_MatchIcons_ByWords(words, false, true);
         String json = WF_Admin_AI_Client.AIFrm_MatchIcons_ByWords(words);
-        if (DataType.IsNullOrEmpty(json) == true)
+        if (bp.da.DataType.IsNullOrEmpty(json) == true)
         {
             throw new RuntimeException("err@AI没有返回表单结果，请换一个提示词.");
         }
@@ -973,7 +973,7 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
 
         //string json = WF_Admin_AI_Client.AIFrm_MatchIcons_ByWords(frmID, words, names, false, true);
         String json = WF_Admin_AI_Client.AIFrm_MatchIcons_ByWords(words);
-        if (DataType.IsNullOrEmpty(json) == true)
+        if (bp.da.DataType.IsNullOrEmpty(json) == true)
         {
             throw new RuntimeException("err@AI没有返回表单结果，请换一个提示词.");
         }
@@ -1147,7 +1147,7 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
         ///#region 设置流程.
         //DataTable dt = bp.wf.httphandler.WF_Admin_AI_Client.AIFlow_GenerFlow_ByWords(flowWords, "", true, true);
         flowWords = java.net.URLEncoder.encode(flowWords);
-        DataTable dt = WF_Admin_AI_Client.AIFlow_GenerFlow_ByWords(flowWords, "");
+        DataTable dt = bp.wf.httphandler.WF_Admin_AI_Client.AIFlow_GenerFlow_ByWords(flowWords, "");
 
         String flowName = "我的AI流程";
         if (dt.Rows.size() > 1)
@@ -1157,7 +1157,7 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
 
         //创建流程.
         String sortNo = this.GetRequestVal("SortNo");
-        String flowNo = TemplateGlo.NewFlowTemplate(sortNo, flowName, DataStoreModel.SpecTable, "", null);
+        String flowNo = bp.wf.template.TemplateGlo.NewFlowTemplate(sortNo, flowName, bp.wf.template.DataStoreModel.SpecTable, "", null);
 
         Flow fl = new Flow(flowNo);
         fl.setFlowDevModel(FlowDevModel.JiJian); //流程开发模式.
@@ -1190,7 +1190,7 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
             }
 
             //创建节点.
-            Node nd = TemplateGlo.NewNode(fl.getNo(), currND.getX() + 100, currND.getY() + 100);
+            Node nd = bp.wf.template.TemplateGlo.NewNode(fl.getNo(), currND.getX() + 100, currND.getY() + 100);
             nd.setName(name);
             nd.DirectUpdate();
 
@@ -1274,7 +1274,7 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
         String words = "创建表的SQL：[" + sql + "]请根据表结构: 生成" + dataTotal + "条插入数据，OID字段以 10开始递增. ";
 
         //String json = bp.wf.httphandler.WF_Admin_AI_Client.AiFrm_GenerTestDB_ByWords(words, true, true);
-        String json = WF_Admin_AI_Client.AiFrm_GenerTestDB_ByWords(words);
+        String json = bp.wf.httphandler.WF_Admin_AI_Client.AiFrm_GenerTestDB_ByWords(words);
 
         if (StringUtils.isEmpty(json))
         {
@@ -1316,13 +1316,13 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
             i++;
         }
         String str = bp.tools.Json.ToJson(dt);
-        WebUser.TempValSaveByKey("TestDB" + this.getFrmID(), str);
+        bp.web.WebUser.TempValSaveByKey("TestDB" + this.getFrmID(), str);
         return str;
     }
 
 
     public final String AiFrm_TestDBSave() throws Exception {
-        String json = WebUser.TempValGetByKey("TestDB" + this.getFrmID());
+        String json = bp.web.WebUser.TempValGetByKey("TestDB" + this.getFrmID());
         DataTable dt = bp.tools.Json.ToDataTable(json);
         for (DataRow dr : dt.Rows)
         {
@@ -1351,7 +1351,7 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
         String[] strs = selectedAttrs.split("[,]", -1);
         for (String str : strs)
         {
-            if (DataType.IsNullOrEmpty(str) == true)
+            if (bp.da.DataType.IsNullOrEmpty(str) == true)
             {
                 continue;
             }
@@ -1399,17 +1399,17 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
                 int iX = 20;
                 int iY = 20;
 
-                if (DataType.IsNullOrEmpty(x) == false)
+                if (bp.da.DataType.IsNullOrEmpty(x) == false)
                 {
                     iX = (int)Double.parseDouble(x);
                 }
 
-                if (DataType.IsNullOrEmpty(y) == false)
+                if (bp.da.DataType.IsNullOrEmpty(y) == false)
                 {
                     iY = (int)Double.parseDouble(y);
                 }
 
-                Node node = TemplateGlo.NewNode(this.getFlowNo(), iX, iY, icon, nodeModel);
+                Node node = bp.wf.template.TemplateGlo.NewNode(this.getFlowNo(), iX, iY, icon, nodeModel);
 
 
                 Hashtable ht = new Hashtable();
@@ -1439,7 +1439,7 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
     public final String App_Menus() throws Exception {
         String words = this.GetRequestVal("Words");
         //string json = bp.wf.httphandler.WF_Admin_AI_Client.App_ByWords(words, true, true);
-        String json = WF_Admin_AI_Client.App_ByWords(words);
+        String json = bp.wf.httphandler.WF_Admin_AI_Client.App_ByWords(words);
         if (json.contains("err@") == true && json.length() <= 100)
         {
             return json;
@@ -1624,7 +1624,7 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
         }
         if (DBAccess.RunSQLReturnValInt(sql, 0) >= 1)
         {
-            systemName = systemName + DataType.getCurrentDateTime();
+            systemName = systemName + bp.da.DataType.getCurrentDateTime();
         }
 
         int idx = 0;
@@ -1675,7 +1675,7 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
                 if (menuType.equals("Bill"))
                 {
                     //编号.
-                    String pinyinJX = DataType.ParseStringToPinyinJianXie(name);
+                    String pinyinJX = bp.da.DataType.ParseStringToPinyinJianXie(name);
                     String dictNo = "Bill_" + pinyinJX;
                     MapData md = new MapData();
                     md.setNo(dictNo);
@@ -1690,7 +1690,7 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
                         dictNo = dictNo + xh;
                     }
 
-                    WF_Admin_CCFormDesigner handler = new WF_Admin_CCFormDesigner();
+                    bp.wf.httphandler.WF_Admin_CCFormDesigner handler = new bp.wf.httphandler.WF_Admin_CCFormDesigner();
                     handler.AddPara("TB_No", dictNo);
                     handler.AddPara("TB_Name", name);
                     handler.AddPara("TB_PTable", dictNo);
@@ -1723,7 +1723,7 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
                 if (menuType.equals("Dict") == true)
                 {
                     //.实体编号
-                    String pinyinJX = DataType.ParseStringToPinyinJianXie(name);
+                    String pinyinJX = bp.da.DataType.ParseStringToPinyinJianXie(name);
                     String dictNo = "Dict_" + pinyinJX;
                     MapData md = new MapData();
                     md.setNo(dictNo);
@@ -1738,7 +1738,7 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
                         xh++;
                     }
 
-                    WF_Admin_CCFormDesigner handler = new WF_Admin_CCFormDesigner();
+                    bp.wf.httphandler.WF_Admin_CCFormDesigner handler = new bp.wf.httphandler.WF_Admin_CCFormDesigner();
                     handler.AddPara("TB_No", md.getNo());
                     handler.AddPara("TB_Name", name);
                     handler.AddPara("TB_PTable", md.getNo());
@@ -1839,7 +1839,7 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
 
         //@hwz 补充这里代码.
         //String json = bp.wf.httphandler.WF_Admin_AI_Client.AiFrm_GenerWindows_ByWords(words, false, true);
-        String json = WF_Admin_AI_Client.AiFrm_GenerWindows_ByWords(words);
+        String json = bp.wf.httphandler.WF_Admin_AI_Client.AiFrm_GenerWindows_ByWords(words);
 
         if (StringUtils.isEmpty(json))
         {

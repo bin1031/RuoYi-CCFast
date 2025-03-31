@@ -42,9 +42,9 @@ public class FrmBtns extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<FrmBtn> ToJavaList()
+	public final java.util.List<FrmBtn> ToJavaList()
 	{
-		return (List<FrmBtn>)(Object)this;
+		return (java.util.List<FrmBtn>)(Object)this;
 	}
 	/** 
 	 转化成list

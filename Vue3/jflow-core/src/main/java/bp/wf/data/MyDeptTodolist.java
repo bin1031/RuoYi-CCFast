@@ -421,7 +421,7 @@ public class MyDeptTodolist extends Entity
 	 重写基类方法
 	*/
 	@Override
-	public Map getEnMap()
+	public bp.en.Map getEnMap()
 	{
 		if (this.get_enMap() != null)
 		{
@@ -447,7 +447,7 @@ public class MyDeptTodolist extends Entity
 			////作为隐藏字段.
 		map.AddTBString(MyDeptTodolistAttr.OrgNo, null, "组织编号",false, false, 0, 100, 10);
 
-		map.AddDDLEntities(MyDeptTodolistAttr.FK_Emp, null, "当前处理人", new MyDeptEmps(), false);
+		map.AddDDLEntities(MyDeptTodolistAttr.FK_Emp, null, "当前处理人", new bp.wf.data.MyDeptEmps(), false);
 		map.AddTBIntPK(MyDeptTodolistAttr.WorkID, 0, "工作ID", true, true);
 
 			//查询条件.

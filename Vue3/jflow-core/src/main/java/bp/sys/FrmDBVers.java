@@ -81,9 +81,9 @@ public class FrmDBVers extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<FrmDBVer> ToJavaList()
+	public final java.util.List<FrmDBVer> ToJavaList()
 	{
-		return (List<FrmDBVer>)(Object)this;
+		return (java.util.List<FrmDBVer>)(Object)this;
 	}
 
 		///#endregion 为了适应自动翻译成java的需要,把实体转换成IList, c#代码调用会出错误。

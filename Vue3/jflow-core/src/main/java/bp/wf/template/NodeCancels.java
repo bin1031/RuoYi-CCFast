@@ -130,9 +130,9 @@ public class NodeCancels extends EntitiesMM
 	 
 	 @return List
 	*/
-	public final List<NodeCancel> ToJavaList()
+	public final java.util.List<NodeCancel> ToJavaList()
 	{
-		return (List<NodeCancel>)(Object)this;
+		return (java.util.List<NodeCancel>)(Object)this;
 	}
 	/** 
 	 转化成list

@@ -1,6 +1,6 @@
 package bp.sys;
 
-/** 
+/**
  表数据来源类型
 */
 public class ResultObj
@@ -21,6 +21,6 @@ public class ResultObj
 
 	public String ToSpecString()
 	{
-		return "{ code:"+this.code+ ",message:'"+this.message+"',data:'"+this.data+"'}";
+		return "{\"code\":"+this.code+ ",\"message\":\""+this.message+"\",\"data\":\""+this.data+"\"}";
 	}
 }

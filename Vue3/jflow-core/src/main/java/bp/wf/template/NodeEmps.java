@@ -40,9 +40,9 @@ public class NodeEmps extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<NodeEmp> ToJavaList()
+	public final java.util.List<NodeEmp> ToJavaList()
 	{
-		return (List<NodeEmp>)(Object)this;
+		return (java.util.List<NodeEmp>)(Object)this;
 	}
 	/** 
 	 转化成list

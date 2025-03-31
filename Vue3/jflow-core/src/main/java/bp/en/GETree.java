@@ -38,7 +38,7 @@ public class GETree extends EntityNoName
 		this.Desc = tableDesc;
 	}
 	@Override
-	public Map getEnMap()
+	public bp.en.Map getEnMap()
 	{
 		Map map = new Map(this.PhysicsTable, this.Desc);
 		map.setItIsAutoGenerNo(true);

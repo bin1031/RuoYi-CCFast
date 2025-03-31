@@ -61,7 +61,7 @@ public class WorkFlow
 	*/
 	public final boolean ItIsCanDoCurrentWork(String empId) throws Exception {
 		WorkNode wn = this.GetCurrentWorkNode();
-		return Dev2Interface.Flow_IsCanDoCurrentWork(wn.getWorkID(), empId);
+		return bp.wf.Dev2Interface.Flow_IsCanDoCurrentWork(wn.getWorkID(), empId);
 
 			///#region 使用dev2InterFace 中的算法
 		//return true;
@@ -147,7 +147,7 @@ public class WorkFlow
 		{
 			GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
 
-			Node nd = new Node(gwf.getNodeID());
+			bp.wf.Node nd = new Node(gwf.getNodeID());
 			Work wk = nd.getHisWork();
 			wk.setOID(this.getWorkID());
 			wk.RetrieveFromDBSources();
@@ -170,7 +170,7 @@ public class WorkFlow
 			DBAccess.RunSQL(sql);
 
 			//设置产生的工作流程为.
-			gwf.setWFState(WFState.Delete);
+			gwf.setWFState(bp.wf.WFState.Delete);
 			gwf.Update();
 
 			//调用结束后事件.
@@ -200,7 +200,7 @@ public class WorkFlow
 			GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
 
 			//回复数据.
-			Dev2Interface.Flow_DoRebackWorkFlow(gwf.getFlowNo(), gwf.getWorkID(), gwf.getNodeID(), msg);
+			bp.wf.Dev2Interface.Flow_DoRebackWorkFlow(gwf.getFlowNo(), gwf.getWorkID(), gwf.getNodeID(), msg);
 
 			WorkNode wn = new WorkNode(getWorkID(), gwf.getNodeID());
 			wn.AddToTrack(ActionType.UnDeleteFlowByFlag, WebUser.getNo(), WebUser.getName(), wn.getHisNode().getNodeID(), wn.getHisNode().getName(), msg);
@@ -313,7 +313,7 @@ public class WorkFlow
 			gwfs.Retrieve(GenerWorkFlowAttr.PWorkID, workID, null);
 			for (GenerWorkFlow item : gwfs.ToJavaList())
 			{
-				Dev2Interface.Flow_DoDeleteFlowByReal(item.getWorkID(), true);
+				bp.wf.Dev2Interface.Flow_DoDeleteFlowByReal(item.getWorkID(), true);
 			}
 		}
 
@@ -515,7 +515,7 @@ public class WorkFlow
 			throw new RuntimeException("err@错误：该流程应不存在");
 		}
 
-		Flow fl = new Flow(gwf.getFlowNo());
+		bp.wf.Flow fl = new Flow(gwf.getFlowNo());
 		String toEmps = gwf.getEmps().replace('@', ','); //流程的所有处理人
 		if (i != 0)
 		{
@@ -558,7 +558,7 @@ public class WorkFlow
 				MapData md = new MapData(frmNode.getFrmID());
 				DBAccess.RunSQL("DELETE FROM " + md.getPTable() + " WHERE OID=" + workid);
 			}
-			catch (Exception e)
+			catch (java.lang.Exception e)
 			{
 
 			}
@@ -622,7 +622,7 @@ public class WorkFlow
 				{
 					DBAccess.RunSQL("DELETE FROM " + dtl.getPTable() + " WHERE RefPK = " + workid );
 				}
-				catch (Exception e2)
+				catch (java.lang.Exception e2)
 				{
 				}
 			}
@@ -635,7 +635,7 @@ public class WorkFlow
 			{
 				DBAccess.RunSQL("DELETE FROM " + dtl.getPTable() + " WHERE RefPK = " + workid );
 			}
-			catch (Exception e3)
+			catch (java.lang.Exception e3)
 			{
 			}
 		}
@@ -908,7 +908,7 @@ public class WorkFlow
 				MapData md = new MapData(nd.getFrmID());
 				DBAccess.RunSQL("DELETE FROM " + md.getPTable() + " WHERE OID=" + this.getWorkID());
 			}
-			catch (Exception e)
+			catch (java.lang.Exception e)
 			{
 			}
 		}
@@ -954,7 +954,7 @@ public class WorkFlow
 					{
 						DBAccess.RunSQL("DELETE FROM " + dtl.getPTable() + " WHERE RefPk = " + this.getWorkID());
 					}
-					catch (Exception e2)
+					catch (java.lang.Exception e2)
 					{
 					}
 				}
@@ -1077,7 +1077,7 @@ public class WorkFlow
 
 			for (GenerWorkFlow item : gwfs.ToJavaList())
 			{
-				Dev2Interface.Flow_DoDeleteFlowByReal(item.getWorkID(), true);
+				bp.wf.Dev2Interface.Flow_DoDeleteFlowByReal(item.getWorkID(), true);
 			}
 		}
 
@@ -1138,6 +1138,10 @@ public class WorkFlow
 			gwf.setWFState(WFState.Runing);
 			gwf.DirectUpdate();
 
+			//更新存储表的状态
+			Flow flow = new Flow(gwf.getFlowNo());
+			DBAccess.RunSQL("UPDATE "+flow.getPTable()+" SET WFState=2, WFSta=0 WHERE OID="+gwf.getWorkID() );
+
 			// 增加消息
 			WorkNode wn = this.GetCurrentWorkNode();
 			GenerWorkerLists wls = new GenerWorkerLists(wn.getHisWork().getOID(), String.valueOf(wn.getHisNode().getNodeID()));
@@ -1148,7 +1152,7 @@ public class WorkFlow
 
 			for (GenerWorkerList item : wls.ToJavaList())
 			{
-				Dev2Interface.Port_SendMsg(item.getEmpNo(), "流程恢复通知:" + gwf.getTitle(), "该流程[" + gwf.getTitle() + "]，请打开待办处理.", "rback");
+				bp.wf.Dev2Interface.Port_SendMsg(item.getEmpNo(), "流程恢复通知:" + gwf.getTitle(), "该流程[" + gwf.getTitle() + "]，请打开待办处理.", "rback");
 			}
 		}
 		catch (RuntimeException ex)
@@ -1299,7 +1303,7 @@ public class WorkFlow
 
 		if (wfStateOver != WFState.CompleteEnd && wfStateOver != WFState.CompleteByNode)
 		{
-			throw new Exception("err@流程状态设置错误,不是结束状态:CompleteEnd/CompleteByNode");
+			return "err@流程状态设置错误,不是结束状态:CompleteEnd/CompleteByNode";
 		}
 
 		if (DataType.IsNullOrEmpty(stopMsg))
@@ -1335,7 +1339,7 @@ public class WorkFlow
 		{
 			if (rpt != null)
 			{
-				stopMsg += Glo.DealExp(exp, rpt, null);
+				stopMsg += bp.wf.Glo.DealExp(exp, rpt, null);
 			}
 		}
 
@@ -1597,7 +1601,7 @@ public class WorkFlow
 			}
 			emps += wl.getEmpNo() + "," + wl.getEmpName() + ";";
 			//写入消息。
-			Dev2Interface.Port_SendMsg(wl.getEmpNo(), this.getHisGenerWorkFlow().getTitle(), fixMsg, "Fix" + wl.getWorkID(), "Fix", wl.getFlowNo(), wl.getNodeID(), wl.getWorkID(), wl.getFID());
+			bp.wf.Dev2Interface.Port_SendMsg(wl.getEmpNo(), this.getHisGenerWorkFlow().getTitle(), fixMsg, "Fix" + wl.getWorkID(), "Fix", wl.getFlowNo(), wl.getNodeID(), wl.getWorkID(), wl.getFID());
 		}
 
 		/* 执行 WF_GenerWorkFlow 冻结. */
@@ -2127,9 +2131,10 @@ public class WorkFlow
 			gwl = wl;
 
 			//写入消息。
-			Dev2Interface.Port_SendMsg(wl.getEmpNo(), title, title, "Hungup" + wl.getWorkID(), SMSMsgType.Hungup, wl.getFlowNo(), wl.getNodeID(), wl.getWorkID(), wl.getFID());
+			bp.wf.Dev2Interface.Port_SendMsg(wl.getEmpNo(), title, title, "Hungup" + wl.getWorkID(), bp.wf.SMSMsgType.Hungup, wl.getFlowNo(), wl.getNodeID(), wl.getWorkID(), wl.getFID());
 		}
-
+		if (gwl == null)
+    		return "err@没有找到能够审批挂起的接收人,该环节不能执行挂起";
 		/* 执行 WF_GenerWorkFlow 挂起. */
 		int hungSta = WFState.Hungup.getValue();
 		String dbstr = SystemConfig.getAppCenterDBVarStr();
@@ -2156,7 +2161,7 @@ public class WorkFlow
 		this.getHisGenerWorkFlow().SetPara("HungupRelDate", relData);
 		this.getHisGenerWorkFlow().SetPara("HungupNote", hungNote);
 		this.getHisGenerWorkFlow().SetPara("HungupSta", HungupSta.Apply.getValue()); //设置申请状态.
-		this.getHisGenerWorkFlow().SetPara("HungupChecker", gwl.getEmpNo()); //要审批的人.
+		this.getHisGenerWorkFlow().SetPara("HungupChecker", gwl!=null?gwl.getEmpNo():""); //要审批的人.
 
 		this.getHisGenerWorkFlow().setHungupTime(DataType.getCurrentDateTime());
 		this.getHisGenerWorkFlow().Update();
@@ -2222,6 +2227,7 @@ public class WorkFlow
 
 		/* 执行解除挂起. */
 		this.getHisGenerWorkFlow().setWFState(WFState.Runing); //这里仅仅更新大的状态就好，不在处理AtPara的参数状态.
+
 		this.getHisGenerWorkFlow().Update();
 
 		// 更新流程报表的状态。
@@ -2235,9 +2241,9 @@ public class WorkFlow
 		// 更新工作者的挂起时间。
 		ps = new Paras();
 		ps.SQL = "UPDATE WF_GenerWorkerlist SET  DTOfUnHungup=" + dbstr + "DTOfUnHungup WHERE FK_Node=" + dbstr + "FK_Node AND WorkID=" + dbstr + "WorkID";
-	ps.Add(GenerWorkerListAttr.DTOfUnHungup, DataType.getCurrentDateTime(), false);
-	ps.Add(GenerWorkerListAttr.FK_Node, this.getHisGenerWorkFlow().getNodeID());
-	ps.Add(GenerWorkFlowAttr.WorkID, this.getWorkID());
+	    ps.Add(GenerWorkerListAttr.DTOfUnHungup, DataType.getCurrentDateTime(), false);
+	    ps.Add(GenerWorkerListAttr.FK_Node, this.getHisGenerWorkFlow().getNodeID());
+	    ps.Add(GenerWorkFlowAttr.WorkID, this.getWorkID());
 		DBAccess.RunSQL(ps);
 
 		// 记录日志..
@@ -2262,6 +2268,7 @@ public class WorkFlow
 		this.getHisGenerWorkFlow().SetPara("HungupSta", HungupSta.Reject.getValue()); //不同意.
 		this.getHisGenerWorkFlow().SetPara("HungupNodeID", this.getHisGenerWorkFlow().getNodeID()); //不同意.
 		this.getHisGenerWorkFlow().SetPara("HungupCheckMsg", msg); //拒绝原因.
+
 		this.getHisGenerWorkFlow().Update();
 
 		// 更新流程报表的状态。
@@ -2275,9 +2282,9 @@ public class WorkFlow
 		// 更新工作者的挂起时间。
 		ps = new Paras();
 		ps.SQL = "UPDATE WF_GenerWorkerlist SET  DTOfUnHungup=" + dbstr + "DTOfUnHungup WHERE FK_Node=" + dbstr + "FK_Node AND WorkID=" + dbstr + "WorkID";
-	ps.Add(GenerWorkerListAttr.DTOfUnHungup, DataType.getCurrentDateTime(), false);
-	ps.Add(GenerWorkerListAttr.FK_Node, this.getHisGenerWorkFlow().getNodeID());
-	ps.Add(GenerWorkFlowAttr.WorkID, this.getWorkID());
+	    ps.Add(GenerWorkerListAttr.DTOfUnHungup, DataType.getCurrentDateTime(), false);
+	    ps.Add(GenerWorkerListAttr.FK_Node, this.getHisGenerWorkFlow().getNodeID());
+	    ps.Add(GenerWorkFlowAttr.WorkID, this.getWorkID());
 		DBAccess.RunSQL(ps);
 
 
@@ -2300,7 +2307,7 @@ public class WorkFlow
 			emps += wl.getEmpNo() + "," + wl.getEmpName() + ";";
 
 			//写入消息。
-			Dev2Interface.Port_SendMsg(wl.getEmpNo(), title, msg, "RejectHungup" + wl.getNodeID() + this.getWorkID(), SMSMsgType.RejectHungup, getHisGenerWorkFlow().getFlowNo(), getHisGenerWorkFlow().getNodeID(), this.getWorkID(), this.getFID());
+			bp.wf.Dev2Interface.Port_SendMsg(wl.getEmpNo(), title, msg, "RejectHungup" + wl.getNodeID() + this.getWorkID(), bp.wf.SMSMsgType.RejectHungup, getHisGenerWorkFlow().getFlowNo(), getHisGenerWorkFlow().getNodeID(), this.getWorkID(), this.getFID());
 		}
 
 		// 记录日志..

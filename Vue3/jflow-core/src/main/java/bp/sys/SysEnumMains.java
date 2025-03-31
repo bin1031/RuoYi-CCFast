@@ -47,9 +47,9 @@ public class SysEnumMains extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<SysEnumMain> ToJavaList()
+	public final java.util.List<SysEnumMain> ToJavaList()
 	{
-		return (List<SysEnumMain>)(Object)this;
+		return (java.util.List<SysEnumMain>)(Object)this;
 	}
 
 	/** 

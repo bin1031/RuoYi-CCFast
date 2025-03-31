@@ -35,8 +35,8 @@ public class MapRpts extends EntitiesNoName {
      *
      * @return List
      */
-    public final List<MapRpt> ToJavaList() {
-        return (List<MapRpt>) (Object) this;
+    public final java.util.List<MapRpt> ToJavaList() {
+        return (java.util.List<MapRpt>) (Object) this;
     }
 
     /**

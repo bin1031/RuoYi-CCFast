@@ -63,9 +63,9 @@ public class GEEntityExcelFrms extends EntitiesOID
 	 
 	 @return List
 	*/
-	public final List<GEEntityExcelFrm> ToJavaList()
+	public final java.util.List<GEEntityExcelFrm> ToJavaList()
 	{
-		return (List<GEEntityExcelFrm>)(Object)this;
+		return (java.util.List<GEEntityExcelFrm>)(Object)this;
 	}
 	/** 
 	 转化成list

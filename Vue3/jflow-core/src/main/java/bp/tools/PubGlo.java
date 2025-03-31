@@ -14,6 +14,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.Hashtable;
 import java.util.Iterator;
+import java.util.zip.GZIPInputStream;
 
 public class PubGlo {
 
@@ -199,6 +200,24 @@ public class PubGlo {
             URL requestUrl = new URL(url);
             HttpURLConnection connection = (HttpURLConnection) requestUrl.openConnection();
             connection.setRequestMethod("GET");
+
+            //如果返回为gzip格式
+            String encoding = connection.getContentEncoding();
+            if ("gzip".equals(encoding)) {
+                InputStream inputStream = connection.getInputStream();
+                GZIPInputStream gzipInputStream = new GZIPInputStream(inputStream);
+                BufferedReader reader = new BufferedReader(new InputStreamReader(gzipInputStream, "UTF-8"));
+                String line;
+                StringBuilder response = new StringBuilder();
+                while ((line = reader.readLine()) != null) {
+                    response.append(line);
+                }
+                System.out.println(response.toString()); // 输出解压后的内容
+                reader.close();
+                connection.disconnect();
+                return response.toString();
+            }
+
             BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream(), java.nio.charset.StandardCharsets.UTF_8));
             StringBuilder responseText = new StringBuilder();
             String line;
@@ -219,7 +238,7 @@ public class PubGlo {
         String apiUrl = exp;
         if (apiUrl.contains("@WebApiHost")) //可以替换配置文件中配置的webapi地址
         {
-            apiUrl = apiUrl.replace("@WebApiHost", SystemConfig.getAppSettings().get("WebApiHost").toString());
+            apiUrl = apiUrl.replace("@WebApiHost", bp.difference.SystemConfig.getAppSettings().get("WebApiHost").toString());
         }
 
         SFDBSrc mysrc = new SFDBSrc(dbSrNo);
@@ -244,7 +263,7 @@ public class PubGlo {
         if (strs.length == 2) {
             apiParams = strs[1];
         }
-        return PubGlo.HttpPostConnect(apiHost, apiParams, requestMethod);
+        return bp.tools.PubGlo.HttpPostConnect(apiHost, apiParams, requestMethod);
     }
 
     /**

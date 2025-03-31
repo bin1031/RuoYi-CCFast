@@ -70,7 +70,7 @@ public class GuestUser
 			em.setName("客人");
 			em.Insert();
 		}
-		WebUser.SignInOfGener(em);
+		bp.web.WebUser.SignInOfGener(em);
 
 //		if (SystemConfig.isBSsystem())
 //		{
@@ -219,23 +219,22 @@ public class GuestUser
 			ContextHolderUtils.addCookie("Lang", null);
 			ContextHolderUtils.addCookie("Auth", null);
 		}
-	} catch (Exception e2) {}
+	} catch (java.lang.Exception e2) {}
 	}
 	/** 
 	 编号
 	*/
 	public static String getNo()  {
-		return WebUser.GetValFromCookie("GuestNo", null, true);
+		return bp.web.WebUser.GetValFromCookie("GuestNo", null, true);
 	}
 	public static void setNo(String value)
-	{
-        WebUser.SetSessionByKey("GuestNo", value.trim()); //@祝梦娟.
+	{bp.web.WebUser.SetSessionByKey("GuestNo", value.trim()); //@祝梦娟.
 	}
 	/** 
 	 名称
 	*/
 	public static String getName()  {
-		String val = WebUser.GetValFromCookie("GuestName", null, true);
+		String val = bp.web.WebUser.GetValFromCookie("GuestName", null, true);
 		if (val == null)
 		{
 			throw new RuntimeException("@err-001 GuestName 登录信息丢失。");
@@ -243,7 +242,6 @@ public class GuestUser
 		return val;
 	}
 	public static void setName(String value)
-	{
-        WebUser.SetSessionByKey("GuestName", value);
+	{bp.web.WebUser.SetSessionByKey("GuestName", value);
 	}
 }

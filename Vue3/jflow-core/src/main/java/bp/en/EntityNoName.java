@@ -51,7 +51,7 @@ public abstract class 	EntityNoName extends EntityNo
 			}
 			else
 			{
-				throw new RuntimeException("@没有给[" + this.getEnDesc() + " " + this.toString() + " , " + this.getName() + "]设置主键,能执行插入.");
+				throw new RuntimeException("@没有给[" + this.getEnDesc() + " " + this.toString() + " , " + this.getName() + "]设置主键,不能执行插入.");
 			}
 		}
 

@@ -76,7 +76,7 @@ public class FrmEvents extends EntitiesMyPK
 			return null;
 		}
 
-		Entity tempVar = this.GetEntityByKey(FrmEventAttr.FK_Event, dotype);
+		bp.en.Entity tempVar = this.GetEntityByKey(FrmEventAttr.FK_Event, dotype);
 		FrmEvent nev = tempVar instanceof FrmEvent ? (FrmEvent)tempVar : null;
 
 		if (nev == null || nev.getHisDoType() == EventDoType.Disable)
@@ -428,7 +428,7 @@ public class FrmEvents extends EntitiesMyPK
 						//系统参数.
 						r.put("FK_MapData", en.getClassID());
 					}
-					catch (Exception e)
+					catch (java.lang.Exception e)
 					{
 						r.put("FK_MapData", en.getClassID());
 					}
@@ -437,7 +437,7 @@ public class FrmEvents extends EntitiesMyPK
 					{
 						r.put("EventSource", nev.getEventNo());
 					}
-					catch (Exception e2)
+					catch (java.lang.Exception e2)
 					{
 						r.put("EventSource", nev.getEventNo());
 					}
@@ -451,7 +451,7 @@ public class FrmEvents extends EntitiesMyPK
 							{
 								r.put(s, ap.GetValStrByKey(s));
 							}
-							catch (Exception e3)
+							catch (java.lang.Exception e3)
 							{
 								r.put(s, ap.GetValStrByKey(s));
 							}
@@ -469,7 +469,7 @@ public class FrmEvents extends EntitiesMyPK
 							{
 								r.put(key, val);
 							}
-							catch (Exception e4)
+							catch (java.lang.Exception e4)
 							{
 								r.put(key, val);
 							}
@@ -514,16 +514,12 @@ public class FrmEvents extends EntitiesMyPK
 						}
 					}
 					if (urlExt.contains("@WebApiHost"))//可以替换配置文件中配置的webapi地址
-						urlExt = urlExt.replace("@WebApiHost", SystemConfig.GetValByKey("WebApiHost",""));
-					String urlUodel = nev.GetValStringByKey("PostModel"); //模式. Post,Get
+						urlExt = urlExt.replace("@WebApiHost", bp.difference.SystemConfig.GetValByKey("WebApiHost",""));
+					String postModel = nev.GetValStringByKey("RequestMethod"); //模式. Post,Get
 					int paraMode = nev.GetValIntByKey("ParaMoel"); //参数模式. 0=自定义模式， 1=全量模式.
-					String pdocs = nev.GetValStringByKey("ParaDocs"); //参数内容.  对自定义模式有效.
-					String paraDTModel = nev.GetValStringByKey("ParaDTModel"); //参数内容.  对自定义模式有效.
-					boolean isJson = false;
-					if (paraDTModel.equals("1"))
-					{
-						isJson = true;
-					}
+					String postDoc = nev.GetValStringByKey("PostDoc"); //Body参数内容,只对自定义模式
+					String headerDoc = nev.GetValStringByKey("HeaderDoc"); //Header参数
+
 					//全量参数模式.
 					if (paraMode == 1)
 					{
@@ -555,59 +551,58 @@ public class FrmEvents extends EntitiesMyPK
 								}
 							}
 					   }
-						pdocs= Json.ToJson(hashtableJson);
+						postDoc=bp.tools.Json.ToJson(hashtableJson);
 					}
 					else
 					{
-						pdocs = pdocs.replace("~~", "\"");
-						pdocs = pdocs.replace("~", "\"");
-						pdocs = PubGlo.DealExp(pdocs, en);
+						postDoc = postDoc.replace("~~", "\"");
+						postDoc = postDoc.replace("~", "\"");
+						postDoc = PubGlo.DealExp(postDoc, en);
 
 						//
-						if (atPara != null && pdocs.contains("@") == true)
+						if (atPara != null && postDoc.contains("@") == true)
 						{
 							AtPara ap = new AtPara(atPara);
 							for (String s : ap.getHisHT().keySet())
 							{
-								pdocs = pdocs.replace("@" + s, ap.GetValStrByKey(s));
+								postDoc = postDoc.replace("@" + s, ap.GetValStrByKey(s));
 							}
 						}
 
-						if (pdocs.contains("@") == true)
-						{
-							throw new RuntimeException("@_DoEvent参数不完整:" + pdocs);
-						}
+						if (postDoc.contains("@") == true)
+							throw new RuntimeException("@_DoEvent参数不完整,PostDoc中含有参数没有替换[" + postDoc+"]");
 					}
 
+					//headerDoc参数
+					if (DataType.IsNullOrEmpty(headerDoc) == false)
+					{
+						headerDoc = headerDoc.replace("~~", "\"");
+						headerDoc = headerDoc.replace("~", "\"");
+						headerDoc = bp.tools.PubGlo.DealExp(headerDoc, en);
+						if (atPara != null && headerDoc.contains("@") == true)
+						{
+							AtPara ap = new AtPara(atPara);
+							for (String s : ap.getHisHT().keySet())
+							{
+								headerDoc = headerDoc.replace("@" + s, ap.GetValStrByKey(s));
+							}
+						}
+						if (headerDoc.contains("@") == true)
+							throw new Exception("@_DoEvent参数不完整,HeaderDoc中含有参数没有替换[" + headerDoc + "]");
+					}
 
-					if (DataType.IsNullOrEmpty(pdocs) == true)
-						pdocs = en.ToJson();
+					if (DataType.IsNullOrEmpty(postDoc) == true)
+						postDoc = en.ToJson();
 
 					//保障数据的安全问题.
 					if (urlExt.contains("Token=") == false)
 						urlExt += "&Token=" + WebUser.getToken() + "&UserNo=" + WebUser.getNo();
 
-					//判断提交模式.
-					String result = "";
-					if (urlUodel.toLowerCase().equals("get") == true)
-						result = DataType.ReadURLContextByGET(urlExt, 9000); //返回字符串.
-					else
-						result = HttpClientUtil.doPostJson(urlExt, pdocs);
-					if (DataType.IsNullOrEmpty(result) == true)
-					{
-						throw new RuntimeException("@执行WebAPI[" + urlExt + "]没有返回结果值");
-					}
-					if (result.equals("0") == true)
-						throw new Exception("@执行["+dotype+"]WebAPI[" + urlExt + "]链接异常...");
-					//数据序列化
-					JSONObject jsonData = JSONObject.fromObject(result);
-					//code=200，表示请求成功，否则失败
-					String msg = jsonData.get("msg") != null ? jsonData.get("msg").toString() : "";
-					if (!jsonData.get("code").toString().equals("200"))
-					{
-						throw new RuntimeException("@执行WebAPI[" + urlExt + "]失败:" + msg);
-					}
-					return msg;
+					ResultObj obj = bp.en.OverrideFile.Data_WebApi_GenerStandReturnObj(postModel,urlExt, postDoc, headerDoc);
+					if (obj.code == 200)
+						return obj.data;
+
+					throw new Exception("@WebAPI"+obj.message+":"+obj.data);
 				}
 				catch (RuntimeException ex)
 				{
@@ -658,17 +653,17 @@ public class FrmEvents extends EntitiesMyPK
 	*/
 	public FrmEvents(int nodeID) throws Exception {
 		QueryObject qo = new QueryObject(this);
-		qo.AddWhere(FrmEventAttr.FK_Node, nodeID);
+		qo.AddWhere(FrmEventAttr.NodeID, nodeID);
 		qo.DoQuery();
 	}
 	public FrmEvents(int nodeID, String fk_flow) throws Exception {
 		QueryObject qo = new QueryObject(this);
-		qo.AddWhere(FrmEventAttr.FK_Node, nodeID);
+		qo.AddWhere(FrmEventAttr.NodeID, nodeID);
 		qo.addOr();
 		qo.addLeftBracket();
-		qo.AddWhere(FrmEventAttr.FK_Flow, fk_flow);
+		qo.AddWhere(FrmEventAttr.FlowNo, fk_flow);
 		qo.addAnd();
-		qo.AddWhere(FrmEventAttr.FK_Node, 0);
+		qo.AddWhere(FrmEventAttr.NodeID, 0);
 		qo.addRightBracket();
 		qo.DoQuery();
 	}
@@ -689,9 +684,9 @@ public class FrmEvents extends EntitiesMyPK
 
 	 @return List
 	*/
-	public final List<FrmEvent> ToJavaList()
+	public final java.util.List<FrmEvent> ToJavaList()
 	{
-		return (List<FrmEvent>)(Object)this;
+		return (java.util.List<FrmEvent>)(Object)this;
 	}
 	/**
 	 转化成list

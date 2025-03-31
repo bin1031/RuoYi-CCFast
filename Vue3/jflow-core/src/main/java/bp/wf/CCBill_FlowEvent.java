@@ -32,8 +32,9 @@ public class CCBill_FlowEvent
 			MapData md = new MapData(dictFrmID);
 			String enJson = "";
 			if(md.getEntityType()== EntityType.FrmEntityNoName){
+				String no = wn.getHisGenerWorkFlow().GetParaString("EntityNoName");
 				GEEntityNoName rpt = new GEEntityNoName(dictFrmID);
-				rpt.setNo(dictWorkID);
+				rpt.setNo(no);
 				rpt.Retrieve();
 				for (String key : row.keySet())
 				{
@@ -42,7 +43,7 @@ public class CCBill_FlowEvent
 						continue;
 					}
 
-					if (Glo.getFlowFields().contains("," + key + ",") == true)
+					if (bp.wf.Glo.getFlowFields().contains("," + key + ",") == true)
 					{
 						continue;
 					}
@@ -50,7 +51,7 @@ public class CCBill_FlowEvent
 					//设置值.
 					rpt.SetValByKey(key, row.GetValByKey(key));
 				}
-				rpt.setNo(dictWorkID);
+				rpt.setNo(no);
 				rpt.Update(); //更新.
 				enJson = rpt.ToJson();
 			}else{
@@ -63,7 +64,7 @@ public class CCBill_FlowEvent
 						continue;
 					}
 
-					if (Glo.getFlowFields().contains("," + key + ",") == true)
+					if (bp.wf.Glo.getFlowFields().contains("," + key + ",") == true)
 					{
 						continue;
 					}

@@ -38,7 +38,7 @@ public class OverrideEvent {
     }
 
     public static String SendToDingDing(SMS sms) throws Exception {
-        Log.DefaultLogWriteLine(LogType.Info, "发送钉钉消息");
+        bp.da.Log.DefaultLogWriteLine(LogType.Info, "发送钉钉消息");
         String sendTo = sms.getSendToEmpNo();
         Emp emp = new Emp(sendTo);
         //获取钉应用toekn
@@ -52,7 +52,7 @@ public class OverrideEvent {
         //获取返回结果
         String data = oapiResponse.getBody();
         JSONObject json = JSONObject.fromObject(data);
-        Log.DefaultLogWriteLine(LogType.Info, "获取钉钉Token" + json);
+        bp.da.Log.DefaultLogWriteLine(LogType.Info, "获取钉钉Token" + json);
         //获取token
         String token = json.getString("access_token");
 
@@ -63,17 +63,17 @@ public class OverrideEvent {
         sendRequest.setAgentId(Long.parseLong(SystemConfig.getDing_AgentID()));
         //发送给谁
         if (!DataType.IsNullOrEmpty(emp.getAppUserID())) {
-            Log.DefaultLogWriteLine(LogType.Info, "钉钉:发送给USERID----" + emp.getAppUserID());
+            bp.da.Log.DefaultLogWriteLine(LogType.Info, "钉钉:发送给USERID----" + emp.getAppUserID());
             sendRequest.setUseridList(emp.getAppUserID());
             sms.setSendToEmpNo(emp.getAppUserID());
         } else {
-            Log.DefaultLogWriteLine(LogType.Info, "钉钉:发送给No-" + emp.getNo());
+            bp.da.Log.DefaultLogWriteLine(LogType.Info, "钉钉:发送给No-" + emp.getNo());
             sendRequest.setUseridList(emp.getNo());
             sms.setSendToEmpNo(emp.getNo());
         }
         sendRequest.setToAllUser(false);
 
-        Log.DefaultLogWriteLine(LogType.Info, "钉钉:发送给No-" + sendRequest.toString());
+        bp.da.Log.DefaultLogWriteLine(LogType.Info, "钉钉:发送给No-" + sendRequest.toString());
 
         GenerWorkFlow generWorkFlow = new GenerWorkFlow(sms.getWorkID());
 
@@ -117,11 +117,11 @@ public class OverrideEvent {
 
         sendRequest.setMsg(msg);
 
-        Log.DefaultLogWriteLine(LogType.Info, "钉钉消息----" + messageUrl);
+        bp.da.Log.DefaultLogWriteLine(LogType.Info, "钉钉消息----" + messageUrl);
 
         OapiMessageCorpconversationAsyncsendV2Response rsp = client.execute(sendRequest, token);
         System.out.println(rsp.getBody());
-        Log.DefaultLogWriteLine(LogType.Info, "发送钉钉消息" + rsp.getBody());
+        bp.da.Log.DefaultLogWriteLine(LogType.Info, "发送钉钉消息" + rsp.getBody());
         SendToDingDingTodoList(sms);
         return "发送成功";
     }
@@ -153,7 +153,7 @@ public class OverrideEvent {
         //获取返回结果
         String data = oapiResponse.getBody();
         JSONObject json = JSONObject.fromObject(data);
-        Log.DefaultLogWriteLine(LogType.Info, "获取钉钉Token" + json);
+        bp.da.Log.DefaultLogWriteLine(LogType.Info, "获取钉钉Token" + json);
         //获取token
         String token = json.getString("access_token");
 
@@ -181,10 +181,10 @@ public class OverrideEvent {
                 .setPcUrl(messageUrl);
 
         //设置todo header以及request
-        CreateTodoTaskHeaders createTodoTaskHeaders = new CreateTodoTaskHeaders();
+        com.aliyun.dingtalktodo_1_0.models.CreateTodoTaskHeaders createTodoTaskHeaders = new com.aliyun.dingtalktodo_1_0.models.CreateTodoTaskHeaders();
         createTodoTaskHeaders.setXAcsDingtalkAccessToken(token);
         //设置request
-        CreateTodoTaskRequest createTodoTaskRequest = new CreateTodoTaskRequest();
+        com.aliyun.dingtalktodo_1_0.models.CreateTodoTaskRequest createTodoTaskRequest = new com.aliyun.dingtalktodo_1_0.models.CreateTodoTaskRequest();
         // sourceId   业务系统侧的唯一标识ID，即业务ID
         createTodoTaskRequest.setSourceId(sourceId);
         createTodoTaskRequest.setOperatorId(unionId);
@@ -201,7 +201,7 @@ public class OverrideEvent {
             for (String item : des) {
                 if (DataType.IsNullOrEmpty(item))
                     continue;
-                String itemVal = Glo.DealExp(item, rpt, null);
+                String itemVal = bp.wf.Glo.DealExp(item, rpt, null);
                 String[] strs = itemVal.split(":");
                 CreateTodoTaskRequest.CreateTodoTaskRequestContentFieldList contentFieldList0 =
                         new CreateTodoTaskRequest.CreateTodoTaskRequestContentFieldList();
@@ -215,7 +215,7 @@ public class OverrideEvent {
         createTodoTaskRequest.setDescription("合同名称");
 
         // 执行者的unionId，不填，无法显示待办。
-        createTodoTaskRequest.setExecutorIds(Arrays.asList(
+        createTodoTaskRequest.setExecutorIds(java.util.Arrays.asList(
                 unionId
         ));
 
@@ -234,9 +234,9 @@ public class OverrideEvent {
             //创建之前，先删除原有待办，避免重复和垃圾数据
             DeleteDingDingTodoList(generWorkFlow);
             // 执行创建
-            CreateTodoTaskResponse response = client.createTodoTaskWithOptions(unionId, createTodoTaskRequest, createTodoTaskHeaders, new RuntimeOptions());
+            com.aliyun.dingtalktodo_1_0.models.CreateTodoTaskResponse response = client.createTodoTaskWithOptions(unionId, createTodoTaskRequest, createTodoTaskHeaders, new com.aliyun.teautil.models.RuntimeOptions());
             String msg = response.getBody().getId();
-            Log.DefaultLogWriteLine(LogType.Info, "待办信息" + JSONObject.fromObject(response.getBody()));
+            bp.da.Log.DefaultLogWriteLine(LogType.Info, "待办信息" + JSONObject.fromObject(response.getBody()));
         } catch (TeaException err) {
             if (!com.aliyun.teautil.Common.empty(err.code) && !com.aliyun.teautil.Common.empty(err.message)) {
                 // err 中含有 code 和 message 属性，可帮助开发定位问题
@@ -267,15 +267,15 @@ public class OverrideEvent {
         //获取返回结果
         String data = oapiResponse.getBody();
         JSONObject json = JSONObject.fromObject(data);
-        Log.DefaultLogWriteLine(LogType.Info, "获取钉钉Token" + json);
+        bp.da.Log.DefaultLogWriteLine(LogType.Info, "获取钉钉Token" + json);
         //获取token
         String token = json.getString("access_token");
 
         //获取上一步的处理人
         String sql = "select NDFrom from ND" + Integer.parseInt(gwf.getFlowNo()) + "Track where WorkID='" + gwf.getWorkID() + "' and NDTo='" + gwf.getNodeID() + "' Order By RDT DESC LIMIT 0,1";
-        String ndTo = DBAccess.RunSQLReturnString(sql);
+        String ndTo = bp.da.DBAccess.RunSQLReturnString(sql);
         String empSql = "select EmpTo from ND" + Integer.parseInt(gwf.getFlowNo()) + "Track where WorkID='" + gwf.getWorkID() + "' and NDTo='" + ndTo + "' and (ActionType=1 or ActionType=2) Order By RDT DESC LIMIT 0,1";
-        String empTo = DBAccess.RunSQLReturnString(empSql);
+        String empTo = bp.da.DBAccess.RunSQLReturnString(empSql);
 
         if (DataType.IsNullOrEmpty(empTo))
             return "";
@@ -315,16 +315,16 @@ public class OverrideEvent {
                     String[] str = sourceId.split("_");
 
                     //查询本系统中，是否存在当前节点、当前流程、当前处理人的待办
-                    DataTable dt = DBAccess.RunSQLReturnTable("select * from wf_empworks where workid='" + gwf.getWorkID() + "' and fk_emp='" + empStr + "'");
+                    DataTable dt = bp.da.DBAccess.RunSQLReturnTable("select * from wf_empworks where workid='" + gwf.getWorkID() + "' and fk_emp='" + empStr + "'");
 
                     //如果人员帐号相同、workid相同、流程编号相同、节点id相同、本系统中不存在待办，说明已经完成，执行删除
                     if ((str[0].equals(empStr) && str[1].equals(String.valueOf(gwf.getWorkID()))
                             && str[2].equals(gwf.getFlowNo()) && str[3].equals(ndTo)) || dt.Rows.size() == 0) {
                         //设置todo header以及request
-                        DeleteTodoTaskHeaders deleteTodoTaskHeaders = new DeleteTodoTaskHeaders();
+                        com.aliyun.dingtalktodo_1_0.models.DeleteTodoTaskHeaders deleteTodoTaskHeaders = new com.aliyun.dingtalktodo_1_0.models.DeleteTodoTaskHeaders();
                         deleteTodoTaskHeaders.setXAcsDingtalkAccessToken(token);
 
-                        DeleteTodoTaskRequest deleteTodoTaskRequest = new DeleteTodoTaskRequest();
+                        com.aliyun.dingtalktodo_1_0.models.DeleteTodoTaskRequest deleteTodoTaskRequest = new com.aliyun.dingtalktodo_1_0.models.DeleteTodoTaskRequest();
                         // operatorId 当前操作者的用户的unionId。
                         deleteTodoTaskRequest.setOperatorId(unionId);
                         DeleteTodoTaskResponse deleteTodoTaskResponse = client.deleteTodoTaskWithOptions(unionId, taskId, deleteTodoTaskRequest, deleteTodoTaskHeaders, new RuntimeOptions());
@@ -420,7 +420,7 @@ public class OverrideEvent {
     public static void SendToWeiXin(SMS sms) throws Exception {
         //检查配置项是否完整
         if (!CheckWeiXinConfig()) {
-            Log.DebugWriteError("err@检测到您的企业微信相关配置项 [" + checkMsg.toString() + "] 没有配置，请您在jflow.properties配置文件中进行配置");
+            bp.da.Log.DebugWriteError("err@检测到您的企业微信相关配置项 [" + checkMsg.toString() + "] 没有配置，请您在jflow.properties配置文件中进行配置");
             return;
         }
         GenerWorkFlow generWorkFlow = new GenerWorkFlow(sms.getWorkID());
@@ -430,7 +430,7 @@ public class OverrideEvent {
         String messageUrl = SystemConfig.getWX_MessageUrl();
         String sendTo = sms.getSendToEmpNo();
         if(DataType.IsNullOrEmpty(sendTo)){
-            Log.DebugWriteError("err@没有获取到SendTo参数，数据：" + bp.tools.Json.ToJson(sms.ToDataTableField()));
+            bp.da.Log.DebugWriteError("err@没有获取到SendTo参数，数据：" + bp.tools.Json.ToJson(sms.ToDataTableField()));
             return;
         }
         //微信企业号
@@ -468,11 +468,11 @@ public class OverrideEvent {
                 String jsonData = bp.tools.PubGlo.HttpPostConnect(url, msgBody, "POST", true);
                 jsonObject = JSONObject.fromObject(jsonData);
                 if (jsonObject.getInt("errcode") != 0) {
-                    Log.DebugWriteError("执行企业微信消息推送的URL：[" + url + "]");
-                    Log.DebugWriteError("企业微信消息推送的请求Body：[" + msgBody + "]");
-                    Log.DebugWriteError("企业微信消息推送失败，错误码：[" + jsonObject.getInt("errcode") + "]，\n\r\t错误信息：[" + jsonObject.getString("errmsg") + "]");
+                    bp.da.Log.DebugWriteError("执行企业微信消息推送的URL：[" + url + "]");
+                    bp.da.Log.DebugWriteError("企业微信消息推送的请求Body：[" + msgBody + "]");
+                    bp.da.Log.DebugWriteError("企业微信消息推送失败，错误码：[" + jsonObject.getInt("errcode") + "]，\n\r\t错误信息：[" + jsonObject.getString("errmsg") + "]");
                 } else {
-                    Log.DebugWriteInfo("企业微信消息推送成功，返回信息：" + jsonObject);
+                    bp.da.Log.DebugWriteInfo("企业微信消息推送成功，返回信息：" + jsonObject);
                 }
             }
         }
@@ -501,9 +501,9 @@ public class OverrideEvent {
             }
 
             if (jsonObject.getInt("errcode") != 0) {
-                Log.DebugWriteError("发送失败，错误码：[" + jsonObject.getInt("errcode") + "]，错误信息：[" + jsonObject.getString("errmsg") + "]");
+                bp.da.Log.DebugWriteError("发送失败，错误码：[" + jsonObject.getInt("errcode") + "]，错误信息：[" + jsonObject.getString("errmsg") + "]");
             } else {
-                Log.DebugWriteInfo("发送成功，返回信息：" + jsonObject);
+                bp.da.Log.DebugWriteInfo("发送成功，返回信息：" + jsonObject);
             }
         }
     }
@@ -544,7 +544,7 @@ public class OverrideEvent {
                     data = wn.getHisWork().GetFileFromDB("DBFile", null);
 
                 } catch (Exception ex) {
-                    Log.DebugWriteError(ex);
+                    bp.da.Log.DebugWriteError(ex);
                 }
                 if (data != null) {
                     String msg = "发送保存公文数据";
@@ -855,7 +855,7 @@ public class OverrideEvent {
     }
 
     public static String nbgGetAccessToken(String centerPushAppId,String centerPushSystemCode,String accessTokenUrl) throws Exception {
-        Map<String, String> headerMap = new Hashtable<String, String>();
+        java.util.Map<String, String> headerMap = new Hashtable<String, String>();
 
         headerMap.put("Content-Type", "application/json");
         String param = "";
@@ -866,7 +866,7 @@ public class OverrideEvent {
         param += "}";
 
         String redata = HttpClientUtil.doPost(accessTokenUrl, param, headerMap);
-        JSONObject j = JSONObject.fromObject(redata);
+        net.sf.json.JSONObject j = net.sf.json.JSONObject.fromObject(redata);
 
         //请求成功
         if (j.get("code") != null && "0000".equals(j.get("code").toString())) {
@@ -910,7 +910,7 @@ public class OverrideEvent {
      * @throws Exception
      */
     public static String nbgStartInt(WorkNode wn, String todoemp, String newToDoUrl,String accessToken,String centerPushAppId) throws Exception {
-        Map<String, String> headerMap = new Hashtable<String, String>();
+        java.util.Map<String, String> headerMap = new Hashtable<String, String>();
         //Base64 base64 = new Base64();
         String[] sendArr = wn.getHisGenerWorkFlow().getSender().replace(";", "").split(",");
         String[] todoArr = todoemp.split(",");
@@ -938,11 +938,11 @@ public class OverrideEvent {
         param += "}";
 
         String redata = HttpClientUtil.doPost(newToDoUrl, param, headerMap);
-        JSONObject j = JSONObject.fromObject(redata);
+        net.sf.json.JSONObject j = net.sf.json.JSONObject.fromObject(redata);
         //请求失败，
         if (j.get("status") != null) {
             String msg = "err@调用新增待办待阅信息接口失败，[" + newToDoUrl + "]接口响应：" + j + "，参数：" + param;
-            Log.DebugWriteError(msg);
+            bp.da.Log.DebugWriteError(msg);
             throw new RuntimeException(msg);
         }
         //请求成功
@@ -966,7 +966,7 @@ public class OverrideEvent {
      */
     public static String nbgEndInt(WorkNode wn, String todoemp, String newToDoUrl, String actionType,String accessToken,String centerPushAppId) throws Exception {
         //从轨迹表中查询节点编号,接收人手机号（从哪个节点发送过来的）
-        String dbStr = SystemConfig.getAppCenterDBVarStr();
+        String dbStr = bp.difference.SystemConfig.getAppCenterDBVarStr();
         Paras ps = new Paras();
         ps.SQL = "SELECT NDFrom,EmpTo FROM ND" + Integer.parseInt(wn.getHisFlow().getNo()) + "Track WHERE ActionType=1 AND NDTo=" + dbStr + "NDTo AND WorkID=" + dbStr + "WorkID ORDER BY RDT DESC";
         ps.Add("NDTo", wn.getHisNode().getNodeID());
@@ -974,12 +974,12 @@ public class OverrideEvent {
         DataTable dt_NDFrom = DBAccess.RunSQLReturnTable(ps);
         if (dt_NDFrom.Rows.size() == 0) {
             String msg = "err@调用待办待阅转已读接口失败，在轨迹表中获取上一节点时出现错误，SQL=" + ps.SQL + "，参数=" + ps.toString();
-            Log.DebugWriteError(msg);
+            bp.da.Log.DebugWriteError(msg);
             throw new RuntimeException(msg);
         }
         String ndFrom = dt_NDFrom.getValue(0, "NDFrom").toString();
         String empTo = dt_NDFrom.getValue(0, "EmpTo").toString();
-        Map<String, String> headerMap = new Hashtable<String, String>();
+        java.util.Map<String, String> headerMap = new Hashtable<String, String>();
         //Base64 base64 = new Base64();
         String[] todoArr = todoemp.split(",");
         headerMap.put("Content-Type", "application/json");
@@ -995,11 +995,11 @@ public class OverrideEvent {
         param += "}";
 
         String redata = HttpClientUtil.doPost(newToDoUrl, param, headerMap);
-        JSONObject j = JSONObject.fromObject(redata);
+        net.sf.json.JSONObject j = net.sf.json.JSONObject.fromObject(redata);
         //请求失败，
         if (j.get("status") != null) {
             String msg = "err@调用待办待阅转已读接口失败，[" + newToDoUrl + "]接口响应：" + j + "，参数：" + param;
-            Log.DebugWriteError(msg);
+            bp.da.Log.DebugWriteError(msg);
             throw new RuntimeException(msg);
         }
         //请求成功
@@ -1043,7 +1043,7 @@ public class OverrideEvent {
         apiParas = apiParas.replace("@SPYJ", "xxx无xx"); //审批意见.
 
         //如果表单的数据有,就执行一次替换.
-        apiParas = Glo.DealExp(apiParas, wn.rptGe);
+        apiParas = bp.wf.Glo.DealExp(apiParas, wn.rptGe);
         if (apiParas.contains("@") == true) {
             GenerWorkFlow gwf = new GenerWorkFlow(wn.getWorkID());
             AtPara atpara = gwf.getatPara();
@@ -1064,7 +1064,7 @@ public class OverrideEvent {
 
         //替换url参数.
         String url = system.getCallBack(); //回调的全路径.
-        url = Glo.DealExp(url, wn.rptGe);
+        url = bp.wf.Glo.DealExp(url, wn.rptGe);
 
         //执行post.
         String data = bp.tools.PubGlo.HttpPostConnect(url, apiParas, system.getRequestMethod(), system.getItIsJson());

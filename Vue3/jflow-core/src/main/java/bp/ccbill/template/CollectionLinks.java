@@ -33,9 +33,9 @@ public class CollectionLinks extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<CollectionLink> ToJavaList()
+	public final java.util.List<CollectionLink> ToJavaList()
 	{
-		return (List<CollectionLink>)(Object)this;
+		return (java.util.List<CollectionLink>)(Object)this;
 	}
 	/** 
 	 转化成list

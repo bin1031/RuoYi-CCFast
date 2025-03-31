@@ -480,7 +480,113 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 	}
 
 		///#endregion
-    //单组织版组织结构导入
+    public final String ExcelImpStation() throws Exception {
+		// 仅限整个集团一套岗位体系
+		if (SystemConfig.getGroupStationModel() != 1) {
+			return "err@检测到您没有配置“整个集团一套岗位体系”，请您在配置文件中配置\"GroupStationModel=1\"";
+		}
+		// region 获取excel文件
+		HttpServletRequest request = getRequest();
+		String contentType = request.getContentType();
+		if (contentType == null || contentType.indexOf("multipart/form-data") == -1) {
+			throw new RuntimeException("ContentType不符合要求[ContentType=" + contentType + "]");
+		}
+
+		MultipartHttpServletRequest mrequest = CommonFileUtils.getMultipartHttpServletRequest(request);
+		MultipartFile requestFile = mrequest.getFile("file");
+		if (requestFile == null) {
+			throw new RuntimeException("没有获取到文件");
+		}
+		String ext = ".xls";
+		String fileNmae = requestFile.getOriginalFilename();
+		if(fileNmae.endsWith(".xlsx"))
+			ext = ".xlsx";
+		//设置文件名
+		String fileNewName = DataType.getCurrentDateByFormart("yyyyMMddHHmmss") + ext;
+		String filePath =  SystemConfig.getPathOfTemp() +  fileNewName;
+		File tempFile = new File(filePath);
+		CommonFileUtils.upload(request, "file", tempFile);
+		// endregion 获取excel文件
+
+		// 获得Excel中的角色.
+		DataTable dtDept = DBLoad.ReadExcelFileToDataTable(filePath, 0);
+		// 获得Excel中的角色类型.
+		DataTable dtType = DBLoad.ReadExcelFileToDataTable(filePath, 1);
+		List<String> addStationTypes = new ArrayList<>();
+		//创建角色类型
+		dtType.Rows.forEach(dataRow -> {
+			String stationType = dataRow.getValue("岗位类型").toString();
+			if (DataType.IsNullOrEmpty(stationType)) {
+				return;// 跳过空值
+			}
+			String sql = "SELECT * FROM Port_StationType WHERE Name='" + stationType + "'";
+			if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single) {
+				sql += " AND OrgNo='" + WebUser.getOrgNo() + "'";
+			}
+			DataTable dtStation = DBAccess.RunSQLReturnTable(sql);
+			if(dtStation.Rows.isEmpty()){
+				try {
+					StationType st = new StationType();
+					st.setName(stationType);
+					if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single) {
+						st.setOrgNo(WebUser.getOrgNo());
+					}
+					st.Insert();
+					Log.DebugWriteInfo("新增岗位/角色类型[" + st.getNo() + "," + st.getName() + "]");
+					addStationTypes.add(st.getName());
+				} catch (Exception e) {
+					throw new RuntimeException(e);
+				}
+			}
+
+		});
+
+		List<String> addStationNames = new ArrayList<>();
+		StationTypes sts = new StationTypes();
+		if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single) {
+			sts.Retrieve("OrgNo", WebUser.getOrgNo());
+		} else {
+			sts.RetrieveAll();
+		}
+		sts.ToJavaList().forEach(st -> {
+			String stName = st.getName();
+			String stNo = st.getNo();
+			List<DataRow> drs = dtDept.select(" 岗位类型 = '" + stName + "'");
+			drs.forEach(dr -> {
+				String stationName = dr.getValue("岗位名称").toString(); // 岗位名称存在重复的情况，类型不同
+				if (DataType.IsNullOrEmpty(stationName)) {
+					return;// 跳过空值
+				}
+				Station station = new Station();
+                try {
+                    QueryObject qo = new QueryObject(station);
+					qo.AddWhere("Name", stationName);
+					if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single) {
+						qo.addAnd();
+						qo.AddWhere("OrgNo", " = ", WebUser.getOrgNo());
+					}
+					qo.addAnd();
+					qo.AddWhere("FK_StationType", stNo);
+					int i = qo.DoQuery();
+					if (i == 0) {
+						station.setFKStationType(stNo);
+						station.setName(stationName);
+						station.Insert();
+						Log.DebugWriteInfo("新增岗位/角色[" + station.getNo() + "," + station.getName() + "]");
+						addStationNames.add(station.getName());
+					}
+				} catch (Exception e) {
+                    throw new RuntimeException(e);
+                }
+			});
+		});
+
+		String msg = "岗位/角色导入成功，<br>已新增角色:[" + addStationNames.stream().filter(Objects::nonNull).collect(Collectors.joining(",")) + "]，<br>共计新增" + addStationNames.size() + "个角色；";
+		msg += "<br>岗位/角色类型导入成功，<br>已新增角色类型:[" + addStationTypes.stream().filter(Objects::nonNull).collect(Collectors.joining(",")) + "]，<br>共计新增" + addStationTypes.size() + "个角色类型。";
+
+		return msg;
+	}
+	//单组织版组织结导入
 	public final String Template_Save() throws Exception {
 		if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
 		{

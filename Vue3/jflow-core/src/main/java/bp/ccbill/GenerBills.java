@@ -36,9 +36,9 @@ public class GenerBills extends Entities
 	 
 	 @return List
 	*/
-	public final List<GenerBill> ToJavaList()
+	public final java.util.List<GenerBill> ToJavaList()
 	{
-		return (List<GenerBill>)(Object)this;
+		return (java.util.List<GenerBill>)(Object)this;
 	}
 	/** 
 	 转化成list

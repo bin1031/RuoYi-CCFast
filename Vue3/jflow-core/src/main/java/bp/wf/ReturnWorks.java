@@ -35,8 +35,8 @@ public class ReturnWorks extends Entities {
      *
      * @return List
      */
-    public final List<ReturnWork> ToJavaList() {
-        return (List<ReturnWork>) (Object) this;
+    public final java.util.List<ReturnWork> ToJavaList() {
+        return (java.util.List<ReturnWork>) (Object) this;
     }
 
     /**

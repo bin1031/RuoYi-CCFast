@@ -30,9 +30,9 @@ public class InfoTypes extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<InfoType> ToJavaList()
+	public final java.util.List<InfoType> ToJavaList()
 	{
-		return (List<InfoType>)(Object)this;
+		return (java.util.List<InfoType>)(Object)this;
 	}
 	/** 
 	 转化成list

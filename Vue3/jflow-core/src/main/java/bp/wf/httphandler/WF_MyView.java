@@ -523,7 +523,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 			Log.DebugWriteError(ex);
 			toolbar = "err@" + ex.getMessage();
 		}
-		return Json.ToJson(dt);
+		return bp.tools.Json.ToJson(dt);
 	}
 
 	public final String MyFrm_InitToolBar() throws Exception {
@@ -605,7 +605,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 			Log.DebugWriteError(ex);
 			toolbar = "err@" + ex.getMessage();
 		}
-		return Json.ToJson(dt);
+		return bp.tools.Json.ToJson(dt);
 	}
 
 
@@ -908,7 +908,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 		//是否是工作参与人?
 		boolean isWorker = gwf.getEmps().contains("@" + WebUser.getNo() + "," + WebUser.getName());
 		if(SystemConfig.getMessageIsEnableDingDing()){
-			Integer num= DBAccess.RunSQLReturnValInt("select count(*) from ND"+Integer.parseInt(gwf.getFlowNo())+"Track  where WorkID="+gwf.getWorkID()+" and (EmpFrom='"+WebUser.getNo()+"' or EmpTo='"+WebUser.getNo()+"')");
+			Integer num=bp.da.DBAccess.RunSQLReturnValInt("select count(*) from ND"+Integer.parseInt(gwf.getFlowNo())+"Track  where WorkID="+gwf.getWorkID()+" and (EmpFrom='"+WebUser.getNo()+"' or EmpTo='"+WebUser.getNo()+"')");
 			if (num>0)
 				isWorker=true;
 		}
@@ -930,18 +930,18 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 			}
 		}
 
-//		if (IsCanView(gwf) == false&&isWorker==false)
-//		{
-//			String msg = "err@您无权查看该工作,";
-//			msg += "\t\n如下情况可以查看该工作.";
-//			msg += "\t\n1. 该流程发起人, 审批人，抄送人，可以查看.";
-//			msg += "\t\n2. 默认与发起人是同一个部门的人可以查看.";
-//			msg += "\t\n3. 二级管理员可以查看本组织的工作.";
-//			msg += "\t\n4. 超级管理员可以查看.";
-//			msg += "\t\n5. 流程属性的权限控制设置权限的人可以查看.";
-//			msg += "\t\n6. 如果该流程的数据，任何人都可以查看，请在流程属性里设置权限控制，任何人可见.";
-//			return msg;
-//		}
+		if (IsCanView(gwf) == false&&isWorker==false)
+		{
+			String msg = "err@您无权查看该工作,";
+			msg += "\t\n如下情况可以查看该工作.";
+			msg += "\t\n1. 该流程发起人, 审批人，抄送人，可以查看.";
+			msg += "\t\n2. 默认与发起人是同一个部门的人可以查看.";
+			msg += "\t\n3. 二级管理员可以查看本组织的工作.";
+			msg += "\t\n4. 超级管理员可以查看.";
+			msg += "\t\n5. 流程属性的权限控制设置权限的人可以查看.";
+			msg += "\t\n6. 如果该流程的数据，任何人都可以查看，请在流程属性里设置权限控制，任何人可见.";
+			return msg;
+		}
 
 
 			///#region 处理表单类型.
@@ -1146,7 +1146,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 		return "url@" + myurl;
 	}
 
-	private String MyView_Init_DealUrl(Node currND) throws Exception {
+	private String MyView_Init_DealUrl(bp.wf.Node currND) throws Exception {
 		return MyView_Init_DealUrl(currND, null);
 	}
 
@@ -1519,7 +1519,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 
 				//设置他的表单显示名字. 2019.09.30
 				String frmName = md.getName();
-				Entity tempVar5 = frmNodes.GetEntityByKey(FrmNodeAttr.FK_Frm, md.getNo());
+				bp.en.Entity tempVar5 = frmNodes.GetEntityByKey(FrmNodeAttr.FK_Frm, md.getNo());
 				FrmNode fn = tempVar5 instanceof FrmNode ? (FrmNode)tempVar5 : null;
 				if (fn != null)
 				{
@@ -1740,7 +1740,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 
 			if (WebUser.getSysLang().equals("CH") == true)
 			{
-				return Json.ToJson(ds);
+				return bp.tools.Json.ToJson(ds);
 			}
 
 			///#region 处理多语言.
@@ -1752,7 +1752,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 			//}
 			///#endregion 处理多语言.
 
-			return Json.ToJson(ds);
+			return bp.tools.Json.ToJson(ds);
 
 
 		}

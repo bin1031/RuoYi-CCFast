@@ -84,7 +84,7 @@ public class DealString
 		try
 		{
 			number = Double.parseDouble(this.inputString);
-		} catch (Exception e)
+		} catch (java.lang.Exception e)
 		{
 			this.noteMessage = "传入参数非数字！";
 			return;

@@ -39,7 +39,7 @@ public class Flows extends EntitiesNoName
 	}
 	@Override
 	public int RetrieveAll() throws Exception {
-		if (Glo.getCCBPMRunModel() != CCBPMRunModel.Single)
+		if (bp.wf.Glo.getCCBPMRunModel() != CCBPMRunModel.Single)
 		{
 			return this.Retrieve(FlowSortAttr.OrgNo, WebUser.getOrgNo(), FlowSortAttr.Idx);
 		}
@@ -87,9 +87,9 @@ public class Flows extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<Flow> ToJavaList()
+	public final java.util.List<Flow> ToJavaList()
 	{
-		return (List<Flow>)(Object)this;
+		return (java.util.List<Flow>)(Object)this;
 	}
 	/** 
 	 转化成 list

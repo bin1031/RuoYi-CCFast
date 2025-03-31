@@ -30,9 +30,9 @@ public class TruckViewPowers extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<TruckViewPower> ToJavaList()
+	public final java.util.List<TruckViewPower> ToJavaList()
 	{
-		return (List<TruckViewPower>)(Object)this;
+		return (java.util.List<TruckViewPower>)(Object)this;
 	}
 	/** 
 	 转化成list

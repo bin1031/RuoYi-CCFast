@@ -75,6 +75,7 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
             md.SetValByKey("Name", nd.getName());
             md.SetValByKey("PTable", mymd.getPTable());
             md.SetValByKey("EntityType", EntityType.SingleFrm.getValue());
+            md.SetValByKey("FlowNo",this.getFlowNo());
             if(count==0)  md.Insert();
             else md.Update();
         }
@@ -242,13 +243,13 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
         //我参与的
         if (this.getSearchType() == 0) {
             qo.addAnd();
-            qo.AddWhere(GERptAttr.FlowEmps, " LIKE ", "%" + WebUser.getNo() + "%");
+            qo.AddWhere(bp.wf.GERptAttr.FlowEmps, " LIKE ", "%" + WebUser.getNo() + "%");
         }
 
         //我发起的
         if (this.getSearchType() == 1) {
             qo.addAnd();
-            qo.AddWhere(GERptAttr.FlowStarter, WebUser.getNo());
+            qo.AddWhere(bp.wf.GERptAttr.FlowStarter, WebUser.getNo());
         }
 
         //全部范围
@@ -318,7 +319,7 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
         ///#region 关键字..
         if (DataType.IsNullOrEmpty(keyWord) == false) {
             qo.addAnd();
-            qo.AddWhere(GERptAttr.Title, " LIKE ", "'%" + keyWord + "%'");
+            qo.AddWhere(bp.wf.GERptAttr.Title, " LIKE ", "'%" + keyWord + "%'");
             qo.addOr();
             qo.AddWhere(GERptAttr.BillNo, " LIKE ", "'%" + keyWord + "%'");
         }
@@ -796,13 +797,13 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
         //我参与的
         if (this.getSearchType() == 0) {
             qo.addAnd();
-            qo.AddWhere(GERptAttr.FlowEmps, " LIKE ", "%" + WebUser.getNo() + "%");
+            qo.AddWhere(bp.wf.GERptAttr.FlowEmps, " LIKE ", "%" + WebUser.getNo() + "%");
         }
 
         //我发起的
         if (this.getSearchType() == 1) {
             qo.addAnd();
-            qo.AddWhere(GERptAttr.FlowStarter, WebUser.getNo());
+            qo.AddWhere(bp.wf.GERptAttr.FlowStarter, WebUser.getNo());
         }
         if(this.getSearchType() == 2){
             //判断是否有列表权限的控制
@@ -871,7 +872,7 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
         ///#region 关键字..
         if (DataType.IsNullOrEmpty(keyWord) == false) {
             qo.addAnd();
-            qo.AddWhere(GERptAttr.Title, " LIKE ", "%" + keyWord + "%");
+            qo.AddWhere(bp.wf.GERptAttr.Title, " LIKE ", "%" + keyWord + "%");
         }
         ///#endregion 关键字..
         //执行查询
@@ -1108,20 +1109,20 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
         //我参与的
         if (this.getSearchType() == 0) {
             qo.addAnd();
-            qo.AddWhere(GERptAttr.FlowEmps, " LIKE ", "%" + WebUser.getNo() + "%");
+            qo.AddWhere(bp.wf.GERptAttr.FlowEmps, " LIKE ", "%" + WebUser.getNo() + "%");
         }
 
         //我发起的
         if (this.getSearchType() == 1) {
             qo.addAnd();
-            qo.AddWhere(GERptAttr.FlowStarter, WebUser.getNo());
+            qo.AddWhere(bp.wf.GERptAttr.FlowStarter, WebUser.getNo());
         }
         ///#endregion 权限范围..
 
         ///#region 关键字..
         if (DataType.IsNullOrEmpty(keyWord) == false) {
             qo.addAnd();
-            qo.AddWhere(GERptAttr.Title, " LIKE ", "%" + keyWord + "%");
+            qo.AddWhere(bp.wf.GERptAttr.Title, " LIKE ", "%" + keyWord + "%");
         }
         ///#endregion 关键字..
 

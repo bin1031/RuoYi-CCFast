@@ -3,16 +3,27 @@ package bp.en;
 
 import bp.da.AtPara;
 import bp.da.DBAccess;
+import bp.da.DataSet;
 import bp.da.DataType;
 import bp.difference.SystemConfig;
+import bp.pub.RTFEngine;
 import bp.sys.*;
 import bp.tools.Json;
+import bp.tools.QrCodeUtil;
 import bp.tools.StringUtils;
 import bp.web.WebUser;
+import bp.wf.Glo;
+import bp.wf.template.Part;
 import com.google.gson.JsonObject;
 import net.sf.json.JSON;
 import net.sf.json.JSONObject;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.Base64;
 import java.util.Hashtable;
 
 /**
@@ -32,7 +43,7 @@ public class OverrideFile
 	 */
 	public static String Data_WebApi_Login(SFDBSrc dbSrc) throws Exception {
 		//1. 先从cokes取.
-		String token = WebUser.GetSessionByKey(dbSrc.getNo(), null);
+		String token = bp.web.WebUser.GetSessionByKey(dbSrc.getNo(), null);
 
 		//2. 如果没有token就生成token.
 		if (DataType.IsNullOrEmpty(token) == false)
@@ -53,7 +64,7 @@ public class OverrideFile
 			}
 
 			token = WebUser.getToken();
-			WebUser.SetSessionByKey(dbSrc.getNo(), token);
+			bp.web.WebUser.SetSessionByKey(dbSrc.getNo(), token);
 			return token;
 		}
 		///#endregion 本机数据源获取token.
@@ -94,7 +105,7 @@ public class OverrideFile
 				{
 					throw new RuntimeException("err@密码或者用户名错误，数据:" + data);
 				}
-				WebUser.SetSessionByKey(dbSrc.getNo(), jsonFS.get("accessToken").toString());
+				bp.web.WebUser.SetSessionByKey(dbSrc.getNo(), jsonFS.get("accessToken").toString());
 				return jsonFS.get("accessToken").toString();
 			}
 			throw new RuntimeException("err@获取token错误:" + data + " url:" + url + ", bodyData=" + bodyData + "  header=" + header);
@@ -268,6 +279,9 @@ public class OverrideFile
 					}
 					//获取值.
 					BuessUnitBase enBuesss = bp.sys.base.Glo.GetBuessUnitEntityByEnName(para.getExpDoc());
+					if (enBuesss == null)
+						throw new Exception("err@没有实例化业务单元实体:["+para.getExpDoc()+"]请检查，该类是否移除? ");
+
 					enBuesss.HisSFDSrc=mysrc;
 					enBuesss.BodyDoc=bodyData;
 					enBuesss.HeardDoc=headerData;
@@ -327,7 +341,7 @@ public class OverrideFile
 		String data = null;
 		try
 		{
-			data = Data_WebApi_Gener(requestMethod, dbSrcNo, apiUrl, bodyData, headerData);
+			data = Data_WebApi_Gener(requestMethod,  apiUrl, bodyData, headerData);
 			if (data.contains("err@") == true)
 			{
 				ResultObj obj = new ResultObj();
@@ -349,7 +363,14 @@ public class OverrideFile
 			ResultObj obj = new ResultObj();
 			obj.code = 500;
 			obj.message = "获取数据失败";
-			obj.data = "错误内容:[" + ex.getMessage() + "]原始数据:[" + data + "]URL:["+ apiUrl+ "], 参数bodyData:" + bodyData+ " 参数headerData:" + headerData;
+
+			String msg = "";
+			if (mysrc.getNo().equals("localWebApi") == true)
+			{
+				String host = mysrc.getConnString();
+				msg += "当前webApi是localWebApi请检查全局配置:app.config或jflow.properties, HostUrl配置项的值=[" + host + "]是否正确?";
+			}
+			obj.data = msg + "错误内容:[" + ex.getMessage() + "]原始数据:[" + data + "]URL:[" + apiUrl + "], 参数bodyData:" + bodyData + " 参数headerData:" + headerData;
 			return obj;
 		}
 
@@ -379,15 +400,15 @@ public class OverrideFile
 		if (mysrc.getWebApiResultModel() == 1)
 		{
 			BuessUnitBase enBuesss = bp.sys.base.Glo.GetBuessUnitEntityByEnName(mysrc.getWebApiResultObjEnName());
-			enBuesss.WebApiDBSrcUrl = apiUrl;
-			enBuesss.HisSFDSrc = mysrc;
-			enBuesss.BodyDoc = bodyData;
-			enBuesss.HeardDoc = headerData;
-			enBuesss.resultData = data;
-			enBuesss.DoIt();
+			enBuesss.WebApiDBSrcUrl = apiUrl; //访问的Url.
+			enBuesss.HisSFDSrc = mysrc; //数据源编号
+			enBuesss.BodyDoc = bodyData; //body 参数。
+			enBuesss.HeardDoc = headerData;// 参数
+			enBuesss.resultData = data;//远程返回的结果
+			enBuesss.DoIt(); //执行.
 			if (enBuesss.resultObj == null)
 			{
-				throw new RuntimeException("数据获取成功,对结果进行结果标准转换错误:使用方法[" + mysrc.getWebApiResultObjEnName() + "],数据结果:" + data);
+				throw new RuntimeException("err@数据获取成功,对结果进行结果标准转换错误:使用方法[" + mysrc.getWebApiResultObjEnName() + "],数据结果:" + data);
 			}
 			return enBuesss.resultObj;
 		}
@@ -444,12 +465,12 @@ public class OverrideFile
 		apiUrl = apiUrl.replace(":/", "://");
 		return apiUrl;
 	}
-	private static String Data_WebApi_Gener( String requestMethod, String sfDBSrcNo, String apiUrl, String bodyData)
+	private static String Data_WebApi_Gener( String requestMethod, String apiUrl, String bodyData)
 	{
-		return Data_WebApi_Gener( requestMethod, sfDBSrcNo, apiUrl, bodyData, "");
+		return Data_WebApi_Gener( requestMethod,  apiUrl, bodyData, "");
 	}
 
-	private static String Data_WebApi_Gener(String requestMethod, String sfDBSrcNo, String apiUrl, String bodyData, String headerData)
+	private static String Data_WebApi_Gener(String requestMethod, String apiUrl, String bodyData, String headerData)
 	{
 		try
 		{
@@ -458,7 +479,6 @@ public class OverrideFile
 			{
 				return bp.tools.PubGlo.HttpGet(apiUrl);
 			}
-			///#endregion GET 解析路径变量 /{xxx}/{yyy} ? xxx=xxx
 
 			return bp.tools.PubGlo.HttpPostConnect(apiUrl, bodyData, "POST", true, headerData);
 		}
@@ -469,6 +489,57 @@ public class OverrideFile
             throw new RuntimeException(e);
         }
     }
+
+	public static ResultObj Data_WebApi_GenerStandReturnObj(String requestMethod, String apiUrl, String bodyData, String headerData)
+	{
+		String data = null;
+		try
+		{
+			data = Data_WebApi_Gener(requestMethod, apiUrl, bodyData, headerData);
+			if (data.contains("err@") == true)
+			{
+				ResultObj obj = new ResultObj();
+				obj.message = "获取数据失败";
+				obj.code = 500;
+				if (data.contains("404") == true)
+				{
+					obj.code = 404;
+					obj.message = "链接错误";
+				}
+				obj.data = "错误内容:[" + data + "]URL:[" + apiUrl + "], 参数bodyData:" + bodyData + " 参数headerData:" + headerData;
+				return obj;
+			}
+			if (DataType.IsNullOrEmpty(data) == true)
+				throw new Exception("原始数据为空");
+		}
+		catch (Exception ex)
+		{
+			ResultObj obj = new ResultObj();
+			obj.code = 500;
+			obj.message = "获取数据失败";
+			obj.data = "错误内容:[" + ex.getMessage() + "]原始数据:[" + data + "]URL:[" + apiUrl + "], 参数bodyData:" + bodyData + " 参数headerData:" + headerData;
+			return obj;
+		}
+
+		//转化为标准格式.
+		try
+		{
+			JSONObject jsonObject = JSONObject.fromObject(data);
+			ResultObj obj = new ResultObj();
+			obj.code = jsonObject.getInt("code"); // 200=执行成功, 404=配置错误，500=执行错误.
+			obj.message = jsonObject.getString("message");
+			obj.data =jsonObject.getString("data");
+			return obj;
+		}
+		catch (Exception ex)
+		{
+			ResultObj obj = new ResultObj();
+			obj.code = 500;
+			obj.message = "返回数据格式错误.";
+			obj.data = "错误内容:" + ex.getMessage() + " 原始数据:" + data;
+			return obj;
+		}
+	}
 
 	///可以重写的表单事件.
 	/**
@@ -555,5 +626,94 @@ public class OverrideFile
 		return null;
 	}
 
-		/// 可以重写的表单事件.
+	/**
+	 * RTF打印的后的事件
+	 * @param workID 主表WorkID
+	 * @param ds
+	 * @return
+	 */
+	public static String PrintRTF_After(String workID,String frmID, DataSet ds, StringBuilder rtfstr) throws Exception {
+		if (!rtfstr.toString().contains("QRCode")) {
+			return rtfstr.toString();
+		}
+		Part part = new Part();
+		part.setTag0(workID);
+		part.setTag1(frmID);
+		String data = bp.tools.Json.ToJson(ds);
+		String doc = Glo.GetMD5Hash(data);
+		doc += "@" +workID + "@" + frmID;
+		//根据文本生成二维码
+		String fileName = DBAccess.GenerGUID()+".png";
+		String path = SystemConfig.getPathOfTemp() + fileName;
+		QrCodeUtil.createQrCode(doc, SystemConfig.getPathOfTemp(), fileName, "png");
+		//生成完成后转成二进制保存到数据库中
+		BufferedImage bi;
+		Base64.Encoder encoder = Base64.getEncoder();
+		try (InputStream stream = Files.newInputStream(Paths.get(path))) {
+			byte[] bytes = new byte[stream.available()];
+			stream.read(bytes);
+			part.setTag2(encoder.encodeToString(bytes).trim());
+			part.setTag3(data); //原始数据
+			// 替换<QRCode>标记
+			rtfstr = new StringBuilder(ReplaceQRCode(rtfstr, path));
+		} catch (IOException e) {
+			e.printStackTrace();
+		} finally {
+			new File(path).delete();
+		}
+		if(part.IsExit("Tag0",workID,"Tag1",frmID)){
+			part.setTag4(DataType.getCurrentDateTime()); // 二维码修改时间
+			part.Update();
+			return rtfstr.toString();
+		}
+		part.setTag4(DataType.getCurrentDateTime()); // 二维码创建时间
+		part.Insert();
+		//String content = GetQCodeContent(workID,frmID);
+
+		return rtfstr.toString();
+	}
+
+	public static String ReplaceQRCode(StringBuilder rtf, String path) throws Exception {
+		// 如果打印的二维码太小，请调整RTF模板中QRCode标记所在的行间距
+		StringBuilder sb = new StringBuilder();
+		BufferedImage bi = ImageIO.read(new File(path));
+		String imgHex = RTFEngine.ImageTo16String(path);
+		//生成rtf中图片字符串
+		sb.append("{\\pict");
+		sb.append("\\jpegblip");
+		sb.append("\\picscalex120");
+		sb.append("\\picscaley120");
+		sb.append("\\picwgoal").append(bi.getWidth() * 3);
+		sb.append("\\pichgoal").append(bi.getHeight() * 3);
+		sb.append(imgHex).append("}");
+		return rtf.toString().replace("QRCode", sb.toString());
+	}
+
+	//根据数据获取二维码内的信息
+	public static String  GetQCodeContent(String workID,String frmID) throws Exception {
+		Part part = new Part();
+		int i = part.Retrieve("Tag0",workID,"Tag1",frmID);
+		if(i==0)
+			return "";
+		String path= SystemConfig.getPathOfTemp()+DBAccess.GenerGUID()+".png";
+		Base64.Decoder decoder = Base64.getDecoder();
+		byte[] imgByte = decoder.decode(part.getTag2());
+		InputStream in = new ByteArrayInputStream(imgByte);
+		byte[] b = new byte[1024];
+		int nRead = 0;
+
+		OutputStream o = new FileOutputStream(path);
+		while ((nRead = in.read(b)) != -1) {
+			o.write(b, 0, nRead);
+		}
+		o.flush();
+		o.close();
+		in.close();
+		//获取二维码中的信息
+		String doc = QrCodeUtil.decodeQRCode(path);
+		return doc;
+	}
+	public static String PrintPDF_After(String workID,String frmID, DataSet ds){
+		return null;
+	}
 }

@@ -116,7 +116,7 @@ public class CCMobileSSO extends bp.difference.handler.DirectoryPageBase {
         net.sf.json.JSONObject j = net.sf.json.JSONObject.fromObject(gettokenData);
         //请求失败，
         if (!j.get("success").toString().equals("true")) {
-            Log.DefaultLogWriteLine(LogType.Error, "获取AccessToken失败:" + j.toString());
+            bp.da.Log.DefaultLogWriteLine(LogType.Error, "获取AccessToken失败:" + j.toString());
             String msg = "该模块访问令牌失效，请联系管理员。URL:" + getAccessTokenURL + ",param:" + param;
             throw new RuntimeException(msg);
         }
@@ -143,7 +143,7 @@ public class CCMobileSSO extends bp.difference.handler.DirectoryPageBase {
         net.sf.json.JSONObject j = net.sf.json.JSONObject.fromObject(getUserData);
         //请求失败，
         if (j.get("success") != null && !j.get("success").toString().equals("true")) {
-            Log.DefaultLogWriteLine(LogType.Error, "根据客户端生成的 ticket、外部企业自建应用 appId 获取当前用户上下文信息失败:" + j);
+            bp.da.Log.DefaultLogWriteLine(LogType.Error, "根据客户端生成的 ticket、外部企业自建应用 appId 获取当前用户上下文信息失败:" + j);
             String msg = "请求地址：" + url + "， 参数：" + param + "，响应：" + getUserData + "。获取当前用户信息失败！";
             throw new RuntimeException(msg);
         }

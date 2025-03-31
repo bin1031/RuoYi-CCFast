@@ -34,9 +34,9 @@ public class FrmDicts extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<FrmDict> ToJavaList()
+	public final java.util.List<FrmDict> ToJavaList()
 	{
-		return (List<FrmDict>)(Object)this;
+		return (java.util.List<FrmDict>)(Object)this;
 	}
 	/** 
 	 转化成list

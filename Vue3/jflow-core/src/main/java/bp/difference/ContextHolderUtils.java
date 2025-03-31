@@ -292,8 +292,6 @@ public class ContextHolderUtils implements ApplicationContextAware, DisposableBe
 			in.close();
 			out.flush();
 			out.close();
-			response.reset();
-
 		}catch(Exception ex){
 			response.getWriter().flush();
 			response.getWriter().close();

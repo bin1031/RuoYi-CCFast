@@ -34,9 +34,9 @@ public class Infos extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<Info> ToJavaList()
+	public final java.util.List<Info> ToJavaList()
 	{
-		return (List<Info>)(Object)this;
+		return (java.util.List<Info>)(Object)this;
 	}
 	/** 
 	 转化成list

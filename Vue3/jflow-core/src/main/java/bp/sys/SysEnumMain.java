@@ -127,8 +127,8 @@ public class SysEnumMain extends EntityNoName
 		int i = qo.DoQuery();
 		if (i == 0)
 		{
-			SysEnums ses = new SysEnums();
-			ses.Delete(SysEnumAttr.EnumKey, this.getNo());
+			bp.sys.SysEnums ses = new SysEnums();
+			ses.Delete(bp.sys.SysEnumAttr.EnumKey, this.getNo());
 		}
 		else
 		{
@@ -177,7 +177,7 @@ public class SysEnumMain extends EntityNoName
 
 		map.AddTBInt(SysEnumMainAttr.IsHaveDtl, 0, "是否有子集?", true, false);
 		map.AddDDLSysEnum(SysEnumMainAttr.EnumType, 0, "枚举类型", true, false, "EnumType", "@0=Int类型枚举@1=String类型枚举");
-
+		map.AddBoolean(SysEnumAttr.IsEnableColor, true, "使用颜色", true, true);
 		//参数.
 		map.AddTBString(SysEnumMainAttr.AtPara, null, "AtPara", true, false, 0, 200, 8);
 
@@ -210,13 +210,13 @@ public class SysEnumMain extends EntityNoName
 	{
 		if (DataType.IsNullOrEmpty(this.getNo()) == true)
 		{
-			if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
 			{
 				this.setNo(this.getEnumKey());
 			}
 			else
 			{
-				this.setNo(WebUser.getOrgNo() + "_" + this.getEnumKey());
+				this.setNo(bp.web.WebUser.getOrgNo() + "_" + this.getEnumKey());
 			}
 		}
 		return super.beforeInsert();
@@ -226,9 +226,9 @@ public class SysEnumMain extends EntityNoName
 	@Override
 	protected boolean beforeUpdateInsertAction() throws Exception
 	{
-		if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
+		if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
 		{
-			this.setOrgNo(WebUser.getOrgNo());
+			this.setOrgNo(bp.web.WebUser.getOrgNo());
 		}
 		return super.beforeUpdateInsertAction();
 	}
@@ -279,7 +279,8 @@ public class SysEnumMain extends EntityNoName
 				se.setIntKey(idx);
 			}
 
-
+			//设置颜色
+			se.SetValByKey(SysEnumAttr.ValColor, this.GetColor(se.getIntKey()));
 			se.Insert();
 			if(DataType.IsNumStr(kvs[0]))
 				idx = Integer.parseInt(kvs[0]);
@@ -293,10 +294,20 @@ public class SysEnumMain extends EntityNoName
 	}
 
 	public String ClearCache(){
-		Cache.RemoveObj("EnumOf" + this.getNo() + WebUser.getSysLang());
+		Cache.RemoveObj("EnumOf" + this.getNo() + bp.web.WebUser.getSysLang());
 		return "";
 	}
-
+	public String GetColor(int idx)
+	{
+		if (idx == 0) return "#FF0000";
+		if (idx == 1) return "#00FF00";
+		if (idx == 2) return "#0000FF";
+		if (idx == 3) return "#000000";
+		if (idx == 4) return "#FFFF00";
+		if (idx == 5) return "#00FFFF";
+		if (idx == 6) return "#FF00FF";
+		return "FFD700";
+	}
 	///#endregion 业务操作。
 
 }

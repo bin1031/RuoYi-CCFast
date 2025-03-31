@@ -91,9 +91,9 @@ public class MapAttrs extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<MapAttr> ToJavaList()
+	public final java.util.List<MapAttr> ToJavaList()
 	{
-		return (List<MapAttr>)(Object)this;
+		return (java.util.List<MapAttr>)(Object)this;
 	}
 	/** 
 	 转化成list

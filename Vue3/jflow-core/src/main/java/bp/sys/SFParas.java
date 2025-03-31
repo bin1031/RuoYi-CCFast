@@ -34,9 +34,9 @@ public class SFParas extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<SFPara> ToJavaList()
+	public final java.util.List<SFPara> ToJavaList()
 	{
-		return (List<SFPara>)(Object)this;
+		return (java.util.List<SFPara>)(Object)this;
 	}
 	/** 
 	 转化成list

@@ -37,13 +37,13 @@ public class OSSUploadFileUtils implements ProgressListener {
      * 检查OSS服务的配置是否完整
      */
     private static void CheckOSSConfig() throws Exception {
-        if (DataType.IsNullOrEmpty(SystemConfig.getOSSEndpoint()))
+        if (DataType.IsNullOrEmpty(bp.difference.SystemConfig.getOSSEndpoint()))
             throw new Exception("err@检测到没有配置OSSEndpoint，请您配置OSSEndpoint后重新上传文件");
-        if (DataType.IsNullOrEmpty(SystemConfig.getOSSAccessKeyId()))
+        if (DataType.IsNullOrEmpty(bp.difference.SystemConfig.getOSSAccessKeyId()))
             throw new Exception("err@检测到没有配置OSSAccessKeyId，请您配置OSSAccessKeyId后重新上传文件");
-        if (DataType.IsNullOrEmpty(SystemConfig.getOSSAccessKeySecret()))
+        if (DataType.IsNullOrEmpty(bp.difference.SystemConfig.getOSSAccessKeySecret()))
             throw new Exception("err@检测到没有配置OSSAccessKeySecret，请您配置OSSAccessKeySecret后重新上传文件");
-        if (DataType.IsNullOrEmpty(SystemConfig.getOSSBucketName()))
+        if (DataType.IsNullOrEmpty(bp.difference.SystemConfig.getOSSBucketName()))
             throw new Exception("err@检测到没有配置OSSBucketName，请您配置OSSBucketName后重新上传文件");
     }
 

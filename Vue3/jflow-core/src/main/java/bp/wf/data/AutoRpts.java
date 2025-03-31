@@ -33,9 +33,9 @@ public class AutoRpts extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<AutoRpt> ToJavaList()throws Exception
+	public final java.util.List<AutoRpt> ToJavaList()throws Exception
 	{
-		return (List<AutoRpt>)(Object)this;
+		return (java.util.List<AutoRpt>)(Object)this;
 	}
 	/** 
 	 转化成list

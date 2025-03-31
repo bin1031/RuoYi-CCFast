@@ -51,7 +51,7 @@ public class WF_WorkOpt_Batch extends bp.difference.handler.DirectoryPageBase {
         //获取待审批的流程信息集合
         DataTable dt = DBAccess.RunSQLReturnTable(sql);
         //判断大小写，并转换
-        if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase)
+        if (bp.difference.SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase)
         {
             dt.Columns.get("PNODEID").ColumnName = "PNodeID";
             dt.Columns.get("PWORKID").ColumnName = "PWorkID";
@@ -88,7 +88,7 @@ public class WF_WorkOpt_Batch extends bp.difference.handler.DirectoryPageBase {
             dt.Columns.get("ADT").ColumnName = "ADT";
             dt.Columns.get("WORKID").ColumnName = "WorkID";
         }
-        if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase)
+        if (bp.difference.SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase)
         {
             dt.Columns.get("pnodeid").ColumnName = "PNodeID";
             dt.Columns.get("pworkid").ColumnName = "PWorkID";
@@ -235,7 +235,7 @@ public class WF_WorkOpt_Batch extends bp.difference.handler.DirectoryPageBase {
      */
     public String WorkCheckModel_Send() throws Exception {
         //审核批量发送.
-        Node nd = new Node(this.getNodeID());
+        bp.wf.Node nd = new bp.wf.Node(this.getNodeID());
 
         //获取要批处理数据
         String sql = String.format("SELECT WorkID, FID,Title FROM WF_EmpWorks WHERE FK_Emp='%1$s' and FK_Node='%2$s'", WebUser.getNo(), this.getFK_Node());
@@ -324,7 +324,7 @@ public class WF_WorkOpt_Batch extends bp.difference.handler.DirectoryPageBase {
 
                             //写入审核意见.
                             if (DataType.IsNullOrEmpty(checkNote) == false)
-                                Dev2Interface.Node_WriteWorkCheck(workid, checkNote, null, null);
+                                bp.wf.Dev2Interface.Node_WriteWorkCheck(workid, checkNote, null, null);
                         }
                         //设置字段的默认值.
                         Work wk = nd.getHisWork();
@@ -343,7 +343,7 @@ public class WF_WorkOpt_Batch extends bp.difference.handler.DirectoryPageBase {
                         }
 
                         wk.Update();
-                        SendReturnObjs objs = Dev2Interface.Node_SendWork(nd.getFlowNo(), workid, toNode, toEmps);
+                        bp.wf.SendReturnObjs objs = bp.wf.Dev2Interface.Node_SendWork(nd.getFlowNo(), workid, toNode, toEmps);
                         Hashtable ht = new Hashtable();
                         ht.put("type", 1);
                         ht.put("msg", "@对工作(" + dr.getValue("Title") + ")处理情况如下" + objs.ToMsgOfHtml() + "<br/>");
@@ -485,7 +485,7 @@ public class WF_WorkOpt_Batch extends bp.difference.handler.DirectoryPageBase {
                                 checkNote = " ";
                             //写入审核意见.
                             if (DataType.IsNullOrEmpty(checkNote) == false)
-                                Dev2Interface.Node_WriteWorkCheck(workid, checkNote, null, null);
+                                bp.wf.Dev2Interface.Node_WriteWorkCheck(workid, checkNote, null, null);
                         }
                         //设置字段的默认值.
                         Work wk = nd.getHisWork();
@@ -508,7 +508,7 @@ public class WF_WorkOpt_Batch extends bp.difference.handler.DirectoryPageBase {
                         wk.Update();
 
                         //执行工作发送.
-                        SendReturnObjs objs = Dev2Interface.Node_SendWork(nd.getFlowNo(), workid, toNode, toEmps);
+                        bp.wf.SendReturnObjs objs = bp.wf.Dev2Interface.Node_SendWork(nd.getFlowNo(), workid, toNode, toEmps);
                         Hashtable ht = new Hashtable();
                         ht.put("type", 1);
                         ht.put("msg", "@对工作(" + dr.getValue("Title") + ")处理情况如下" + objs.ToMsgOfHtml() + "<br/>");
@@ -644,7 +644,7 @@ public class WF_WorkOpt_Batch extends bp.difference.handler.DirectoryPageBase {
         gwfs.RetrieveIn("WorkID", workIDs);
         for (GenerWorkFlow gwf : gwfs.ToJavaList()) {
             msg += "@对工作(" + gwf.getTitle() + ")处理情况如下。<br>";
-            String mes = Dev2Interface.Flow_DoDeleteFlowByFlag(gwf.getWorkID(), "批量删除", true);
+            String mes = bp.wf.Dev2Interface.Flow_DoDeleteFlowByFlag(gwf.getWorkID(), "批量删除", true);
             msg += mes;
             msg += "<hr>";
         }
@@ -661,7 +661,7 @@ public class WF_WorkOpt_Batch extends bp.difference.handler.DirectoryPageBase {
         gwfs.RetrieveIn("WorkID", workIDs);
         for (GenerWorkFlow gwf : gwfs.ToJavaList()) {
             msg += "@对工作(" + gwf.getTitle() + ")处理情况如下。<br>";
-            String mes = Dev2Interface.Flow_DoFlowOver(gwf.getWorkID(), "批量结束流程");
+            String mes = bp.wf.Dev2Interface.Flow_DoFlowOver(gwf.getWorkID(), "批量结束流程");
             msg += mes;
             msg += "<hr>";
         }
@@ -707,7 +707,7 @@ public class WF_WorkOpt_Batch extends bp.difference.handler.DirectoryPageBase {
         gwfs.RetrieveIn("WorkID", workIDs);
         for (GenerWorkFlow gwf : gwfs.ToJavaList()) {
             msg += "@对工作(" + gwf.getTitle() + ")处理情况如下。<br>";
-            msg += Dev2Interface.Node_ReturnWork(gwf.getWorkID(), toNodeID, toEmp, reMesage, isBackBoolen, pageData, isKill);
+            msg += bp.wf.Dev2Interface.Node_ReturnWork(gwf.getWorkID(), toNodeID, toEmp, reMesage, isBackBoolen, pageData, isKill);
             msg += "<hr>";
 
         }

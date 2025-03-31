@@ -697,7 +697,7 @@ public class CCFlowAPI
 					}
 					if (ext.getTag().equals("SQL") == true)
 					{
-						tag1 = Glo.DealExp(tag1, wk);
+						tag1 = bp.wf.Glo.DealExp(tag1, wk);
 						if (DBAccess.RunSQLReturnValInt(tag1) != 0)
 						{
 							oids += ext.getDoc() + ",";
@@ -803,8 +803,9 @@ public class CCFlowAPI
 						{
 							//执行通用的装载方法.
 							MapAttrs attrs = md.getMapAttrs();
-							Entity tempVar3 = CCFormAPI.DealPageLoadFullVue(wk, mapExts, attrs) ;
+							Entity tempVar3 = bp.wf.CCFormAPI.DealPageLoadFullVue(wk, mapExts, attrs) ;
 							wk = tempVar3 instanceof Work ? (Work)tempVar3 : null;
+							wk.Update();
 						}
 					}
 
@@ -917,7 +918,7 @@ public class CCFlowAPI
 					}
 
 					fullSQL = fullSQL.replace("~", "'");
-					fullSQL = Glo.DealExp(fullSQL, wk, null);
+					fullSQL = bp.wf.Glo.DealExp(fullSQL, wk, null);
 						dt = DBAccess.RunSQLReturnTable(fullSQL);
 					if (SystemConfig.getAppCenterDBFieldCaseModel() != FieldCaseModel.None)
 					{
@@ -1089,15 +1090,13 @@ public class CCFlowAPI
 					String msg1 = "您的工单在挂起状态，等待审批，挂起原因：" + gwf.GetParaString("HungupNote");
 					if (gwf.GetParaInt("HungupWay", 0) == 1)
 					{
-						msg1 += "指定时间解除:" + gwf.GetParaString("1@HungupRelDate");
+						msg1 += "指定时间解除:" + gwf.GetParaString("HungupRelDate");
 					}
 					else
 					{
 						msg1 += "无解除时间.";
 					}
 					drMsg.setValue("Msg", msg1);
-
-					drMsg.setValue("Msg", msg1); //  "您的工作在挂起状态，等待审批，挂起原因：" + gwf.GetParaString("HungupNote");
 				}
 
 				if (sta == 1)
@@ -1537,7 +1536,7 @@ public class CCFlowAPI
 			// 配置的sql,执行后,返回结果是 0 .
 			if (role == StartLimitRole.ResultIsZero)
 			{
-				sql = Glo.DealExp(flow.getStartLimitPara(), null);
+				sql = bp.wf.Glo.DealExp(flow.getStartLimitPara(), null);
 				if (DBAccess.RunSQLReturnValInt(sql, 0) == 0)
 				{
 					return true;
@@ -1556,7 +1555,7 @@ public class CCFlowAPI
 					return true;
 				}
 
-				sql = Glo.DealExp(flow.getStartLimitPara(), null);
+				sql = bp.wf.Glo.DealExp(flow.getStartLimitPara(), null);
 				if (DBAccess.RunSQLReturnValInt(sql, 0) != 0)
 				{
 					return true;

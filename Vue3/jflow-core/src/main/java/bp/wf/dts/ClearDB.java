@@ -74,7 +74,7 @@ public class ClearDB extends Method
 			{
 				DBAccess.RunSQL("DELETE FROM ND" + Integer.parseInt(item.getNo()) + "Track");
 			}
-			catch (Exception e)
+			catch (java.lang.Exception e)
 			{
 			}
 		}
@@ -87,7 +87,7 @@ public class ClearDB extends Method
 				Work wk = nd.getHisWork();
 				DBAccess.RunSQL("DELETE FROM " + wk.getEnMap().getPhysicsTable());
 			}
-			catch (Exception e2)
+			catch (java.lang.Exception e2)
 			{
 			}
 		}
@@ -100,7 +100,7 @@ public class ClearDB extends Method
 			{
 				DBAccess.RunSQL("DELETE FROM " + nd.getPTable());
 			}
-			catch (Exception e3)
+			catch (java.lang.Exception e3)
 			{
 			}
 		}
@@ -113,7 +113,7 @@ public class ClearDB extends Method
 			{
 				DBAccess.RunSQL("DELETE FROM " + dtl.getPTable());
 			}
-			catch (Exception e4)
+			catch (java.lang.Exception e4)
 			{
 			}
 		}

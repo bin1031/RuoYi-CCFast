@@ -217,7 +217,7 @@ public class SFProc extends EntityNoName
 		map.AddTBStringPK(SFTableAttr.No, null, "表英文名称", true, false, 1, 200, 20);
 		map.AddTBString(SFTableAttr.Name, null, "表中文名称", true, false, 0, 200, 20);
 
-		map.AddDDLEntities(SFTableAttr.FK_SFDBSrc, "local", "数据源", new SFDBSrcs(), true);
+		map.AddDDLEntities(SFTableAttr.FK_SFDBSrc, "local", "数据源", new bp.sys.SFDBSrcs(), true);
 
 		map.AddDDLStringEnum("RequestMethod", "Get", "请求模式", "@Get=Get@POST=POST", true);
 
@@ -257,16 +257,33 @@ public class SFProc extends EntityNoName
 
 	public final String TS_WebApi_Test() throws Exception {
 		try {
-			SFDBSrc mysrc = new SFDBSrc(this.getFK_SFDBSrc());
+			SFDBSrc src = new SFDBSrc(this.getFK_SFDBSrc());
 
-			ResultObj objDB = OverrideFile.Data_WebApi(null, this.getRequestMethod(), this.getFK_SFDBSrc(), this.getSelectStatement(),
-					this.getParamAlia(), this.getPostDoc(), this.getHeaderDoc());
-			if (objDB.code != 200)
-				return objDB.message;
-			return objDB.data;
+			String testParas = this.GetValStringByKey("TestParas"); //获得测试信息.
+			if (src.getDBSrcType().equals("WebApi") == true)
+			{
+				AtPara para = new AtPara(testParas);
+				ResultObj objDB = bp.en.OverrideFile.Data_WebApi(para.getHisHT(), this.getRequestMethod(), this.getFK_SFDBSrc(),
+						this.getSelectStatement(), this.getParamAlia(), this.getPostDoc(), this.getHeaderDoc());
+				return objDB.ToSpecString();
+			}
+			AtPara at = new AtPara(testParas);
+			String sql = this.getSelectStatement();
+			sql = Glo.DealExp(sql, at.getHisHT());
+			int i = src.RunSQL(sql);
+
+			ResultObj obj = new ResultObj();
+			obj.data = "";
+			obj.code = 200;
+			obj.message = "执行成功:影响[" + i + "]行数据";
+			return obj.ToSpecString();
 		}catch(Exception ex)
 		{
-			return "执行测试出现错误:"+ex.getMessage();
+			ResultObj obj = new ResultObj();
+			obj.data = ex.getMessage();
+			obj.code = 500;
+			obj.message = "错误";
+			return obj.ToSpecString();
 		}
 	}
 
@@ -325,7 +342,7 @@ public class SFProc extends EntityNoName
 	public final String ExecWebApi(Hashtable ht) throws Exception {
 		try
 		{
-			ResultObj obj = OverrideFile.Data_WebApi(ht, this.getRequestMethod(), this.getFK_SFDBSrc(),
+			ResultObj obj = bp.en.OverrideFile.Data_WebApi(ht, this.getRequestMethod(), this.getFK_SFDBSrc(),
 					this.getSelectStatement(), this.getParamAlia(), this.getPostDoc(), this.getHeaderDoc());
 			return "" + this.GetValByKey("MsgOfOK") + " -:" + obj.data;
 		}

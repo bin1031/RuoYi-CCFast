@@ -55,22 +55,26 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 	public final String GetCityByIp() {
 		String ip = this.GetRequestVal("ip");
 		if(DataType.IsNullOrEmpty(ip)){
-			ip= getRequest().getHeader("X-Forwarded-For");
+			ip = getRequest().getHeader("X-Forwarded-For");
+			Log.DebugWriteInfo("请求头：[X-Forwarded-For]=" + ip);
 			if (ip == null || ip.isEmpty() || "unknown".equalsIgnoreCase(ip)) {
 				ip = getRequest().getRemoteAddr();
 			}
-			if(ip.equals("127.0.0.1")){
+			Log.DebugWriteInfo("远程地址(RemoteAddr)=" + ip);
+			if("127.0.0.1".equals(ip) || "::1".equals(ip)){
 				try {
-						String rstr=HttpClientUtil.doGet("http://httpbin.org/ip");
-						JSONObject json=JSONObject.fromObject(rstr.toString());
-						ip= (String) json.get("origin");
+					String rstr = HttpClientUtil.doGet("http://httpbin.org/ip");
+					JSONObject json =JSONObject.fromObject(rstr);
+					ip = (String) json.get("origin");
+					Log.DebugWriteInfo("查询本地源地址(origin)=" + ip);
 				} catch (Exception e) {
 					e.printStackTrace();
 				}
 			}
 		}
-		String urlString ="http://whois.pconline.com.cn/ipJson.jsp?ip=" + ip + "&json=true";
-		String r=HttpClientUtil.doGet(urlString);
+		String urlString = "http://whois.pconline.com.cn/ipJson.jsp?ip=" + ip + "&json=true";
+		Log.DebugWriteInfo("查询归属地：" + urlString);
+		String r = HttpClientUtil.doGet(urlString);
 		return r;
 	}
 	/// <summary>
@@ -78,7 +82,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 	/// </summary>
 	/// <returns></returns>
 	public String My_Depts() throws Exception {
-		Emp myemp = new Emp(getUserID());
+		bp.port.Emp myemp = new bp.port.Emp(getUserID());
 
 		DeptEmp de = new DeptEmp();
 		de.setMyPK(myemp.getDeptNo() + "_" + myemp.getNo());
@@ -407,7 +411,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 					lockTable.put(userNo, this.getTimeStamp() + Long.parseLong(SystemConfig.getUserLockTimeSeconds()));
 				}
 			}
-			catch (Exception e)
+			catch (java.lang.Exception e)
 			{
 				failRecord.put(userNo, 1);
 			}
@@ -536,18 +540,18 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 				try
 				{
 					// 执行升级
-					Upgrader.UpdataCCFlowVer();
+					bp.wf.Upgrader.UpdataCCFlowVer();
 				}
 				catch (RuntimeException ex)
 				{
-					Upgrader.UpdataCCFlowVer();
+					bp.wf.Upgrader.UpdataCCFlowVer();
 					String msg = "err@升级失败(ccbpm有自动修复功能,您可以刷新一下系统会自动创建字段,刷新多次扔解决不了问题,请反馈给我们)";
 					msg += "@系统信息:" + ex.getMessage();
 					return msg;
 				}
 			}
 			String token = "";
-			if (Glo.getCCBPMRunModel() == CCBPMRunModel.Single)
+			if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.Single)
 			{
 				//调用登录方法.
 				if (DBAccess.IsExitsTableCol("Port_Emp", "EmpSta") == true)
@@ -585,9 +589,8 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 			setDeptName(emp.getDeptText());
 
 			//执行登录.
-
-			token = Dev2Interface.Port_GenerToken("PC");
 			Dev2Interface.Port_Login(emp.getUserID(), emp.getOrgNo());
+			token = Dev2Interface.Port_GenerToken("PC");
 			//HttpContextHelper.RedisUtils.Set("WebUser_" + token, token);
 			// log
 			JSONObject log = new JSONObject();
@@ -743,7 +746,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 				}
 			}
 
-			if (Glo.getCCBPMRunModel() == CCBPMRunModel.Single)
+			if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.Single)
 			{
 
 				if (DBAccess.IsExitsTableCol("Port_Emp", "EmpSta") == true)
@@ -824,8 +827,8 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		//检查数据库连接.
 		try
 		{
-			Log.DefaultLogWriteLine(LogType.Info, "数据库类型："+ SystemConfig.getAppCenterDBType());
-			Log.DefaultLogWriteLine(LogType.Info, "数据库连接："+ SystemConfig.getAppCenterDSN());
+			bp.da.Log.DefaultLogWriteLine(LogType.Info, "数据库类型："+ SystemConfig.getAppCenterDBType());
+			bp.da.Log.DefaultLogWriteLine(LogType.Info, "数据库连接："+ SystemConfig.getAppCenterDSN());
 			DBAccess.TestIsConnection();
 
 
@@ -1154,18 +1157,8 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 	 @return
 	*/
 	public final String Message_Init() throws Exception {
-		//获得消息分组.
-		String sql = "SELECT MsgType, Count(*) as Num FROM Sys_SMS WHERE SendTo='" + WebUser.getNo() + "'  GROUP BY MsgType";
-		DataTable groups = DBAccess.RunSQLReturnTable(sql);
-		groups.TableName = "Groups";
-		groups.Columns.Add("TypeName");
-		//foreach (DataRow dr in groups.Rows)
-		//{
-		//    dr["TypeName"] = dr["MsgType");
-		//}
-
 		//获得消息.
-		sql = "SELECT a.MyPK, a.EmailTitle,a.EmailDoc,a.EmailSta, a.RDT,a.Sender, a.AtPara,a.MsgType,a.IsRead,b.Name,a.WorkID,c.FlowName FROM Sys_SMS a, port_emp b,WF_GenerWorkFlow c WHERE SendTo='" + WebUser.getNo() + "' and a.WorkID = c.WorkID and a.sender = b.No ORDER BY IsRead ";
+		String sql = "SELECT a.MyPK, a.EmailTitle,a.EmailDoc,a.EmailSta, a.RDT,a.Sender,B.Name as SenderName, a.AtPara,a.MsgType,a.IsRead,b.Name,a.WorkID,c.FlowName FROM Sys_SMS a, port_emp b,WF_GenerWorkFlow c WHERE SendTo='" + WebUser.getNo()  + "' and a.WorkID = c.WorkID and a.sender = b.No ORDER BY IsRead ";
 		DataTable infos = DBAccess.RunSQLReturnTable(sql);
 		infos.TableName = "Messages";
 		if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase) {
@@ -1175,6 +1168,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 			infos.Columns.get("emailsta").ColumnName = "EmailSta";
 			infos.Columns.get("rdt").ColumnName = "RDT";
 			infos.Columns.get("sender").ColumnName = "Sender";
+			infos.Columns.get("sendername").ColumnName = "SenderName";
 			infos.Columns.get("atpara").ColumnName = "AtPara";
 			infos.Columns.get("msgtype").ColumnName = "MsgType";
 			infos.Columns.get("isread").ColumnName = "IsRead";
@@ -1191,6 +1185,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 			infos.Columns.get("EMAILSTA").ColumnName = "EmailSta";
 			infos.Columns.get("RDT").ColumnName = "RDT";
 			infos.Columns.get("SENDER").ColumnName = "Sender";
+			infos.Columns.get("SENDERNAME").ColumnName = "SenderName";
 			infos.Columns.get("ATPARA").ColumnName = "AtPara";
 			infos.Columns.get("MSGTYPE").ColumnName = "MsgType";
 			infos.Columns.get("ISREAD").ColumnName = "IsRead";
@@ -1198,12 +1193,8 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 			infos.Columns.get("WORKID").ColumnName = "WorkID";
 			infos.Columns.get("FLOWNAME").ColumnName = "FlowName";
 		}
-		DataSet ds = new DataSet();
-		ds.Tables.add(groups);
-		ds.Tables.add(infos);
-
 		//返回信息.
-		return Json.ToJson(ds);
+		return Json.ToJson(infos);
 	}
 
 		///#endregion 消息.
@@ -1338,11 +1329,18 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 				//SQL？
 				if (pc.getCtrlModel().equals("SQL") == true)
 				{
-					String sql = Glo.DealExp(pc.getIDs(), null, "");
+					String sql = bp.wf.Glo.DealExp(pc.getIDs(), null, "");
 					if (DBAccess.RunSQLReturnValFloat(sql) > 0)
 					{
 						systemsCopy.AddEntity(item);
 					}
+					break;
+				}
+
+				//指定的部门s
+				if (pc.getCtrlModel().equals("SpecOrgDepts") == true && bp.da.DataType.IsHaveIt(pc.getIDs(), mydepts) == true)
+				{
+					systemsCopy.AddEntity(item);
 					break;
 				}
 			}
@@ -1408,7 +1406,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 				//SQL？
 				if (pc.getCtrlModel().equals("SQL") == true)
 				{
-					String sql = Glo.DealExp(pc.getIDs(), null, "");
+					String sql = bp.wf.Glo.DealExp(pc.getIDs(), null, "");
 					if (DBAccess.RunSQLReturnValFloat(sql) > 0)
 					{
 						systemsCopy.AddEntity(systemOrg);
@@ -1424,13 +1422,13 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 				}
 
 				//指定的部门s
-				if (pc.getCtrlModel().equals("SpecOrgDepts") == true && DataType.IsHaveIt(pc.getIDs(), mydepts) == true)
+				if (pc.getCtrlModel().equals("SpecOrgDepts") == true && bp.da.DataType.IsHaveIt(pc.getIDs(), mydepts) == true)
 				{
 					systemsCopy.AddEntity(systemOrg);
 					break;
 				}
 				//是否包含角色？
-				if (pc.getCtrlModel().equals("SpecOrgStations") == true && DataType.IsHaveIt(pc.getIDs(), mystas) == true)
+				if (pc.getCtrlModel().equals("SpecOrgStations") == true && bp.da.DataType.IsHaveIt(pc.getIDs(), mystas) == true)
 				{
 					systemsCopy.AddEntity(systemOrg);
 					break;
@@ -1511,7 +1509,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 					}
 					if (pc.getCtrlModel().equals("SQL") == true)
 					{
-						String sql = Glo.DealExp(pc.getIDs(), null, "");
+						String sql = bp.wf.Glo.DealExp(pc.getIDs(), null, "");
 						if (DBAccess.RunSQLReturnValFloat(sql) > 0)
 						{
 							modulesCopy.AddEntity(module);
@@ -1528,13 +1526,13 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 					}
 
 					//指定的部门s
-					if (pc.getCtrlModel().equals("SpecOrgDepts") == true && DataType.IsHaveIt(pc.getIDs(), mydepts) == true)
+					if (pc.getCtrlModel().equals("SpecOrgDepts") == true && bp.da.DataType.IsHaveIt(pc.getIDs(), mydepts) == true)
 					{
 						modulesCopy.AddEntity(module);
 						break;
 					}
 					//是否包含角色？
-					if (pc.getCtrlModel().equals("SpecOrgStations") == true && DataType.IsHaveIt(pc.getIDs(), mystas) == true)
+					if (pc.getCtrlModel().equals("SpecOrgStations") == true && bp.da.DataType.IsHaveIt(pc.getIDs(), mystas) == true)
 					{
 						modulesCopy.AddEntity(module);
 						break;
@@ -1620,7 +1618,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 							menusCopy.AddEntity(menu);
 							break;
 						}
-						sql = Glo.DealExp(sql, null);
+						sql = bp.wf.Glo.DealExp(sql, null);
 						if (DBAccess.RunSQLReturnValInt(sql, 0) > 0)
 						{
 							menusCopy.AddEntity(menu);
@@ -1663,7 +1661,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		ds.Tables.add(dtMenu);
 
 		String pkval = WebUser.getNo() + "_Menus";
-		String json = Json.ToJson(ds);
+		String json = bp.tools.Json.ToJson(ds);
 		DBAccess.SaveBigTextToDB(json, "Sys_UserRegedit", "MyPK", pkval, "BigDocs");
 		try
 		{
@@ -1760,46 +1758,46 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		DataRow dr = dt.NewRow();
 		dr.setValue("No", "GL_Todolist");
 		dr.setValue("Name", "待办");
-		dr.setValue("Num", Dev2Interface.getTodolistEmpWorks());
+		dr.setValue("Num", bp.wf.Dev2Interface.getTodolistEmpWorks());
 		dt.Rows.add(dr);
 
 		dr = dt.NewRow();
 		dr.setValue("No", "GL_Complete");
 		dr.setValue("Name", "已完成");
-		dr.setValue("Num", Dev2Interface.getTodolistComplete());
+		dr.setValue("Num", bp.wf.Dev2Interface.getTodolistComplete());
 		dt.Rows.add(dr);
 
 		dr = dt.NewRow();
 		dr.setValue("No", "GL_Draft");
 		dr.setValue("Name", "草稿");
-		dr.setValue("Num", Dev2Interface.getTodolistDraft());
+		dr.setValue("Num", bp.wf.Dev2Interface.getTodolistDraft());
 		dt.Rows.add(dr);
 
 		dr = dt.NewRow();
 		dr.setValue("No", "GL_Todolist");
 		dr.setValue("Name", "退回");
-		dr.setValue("Num", Dev2Interface.getTodolistReturnNum());
+		dr.setValue("Num", bp.wf.Dev2Interface.getTodolistReturnNum());
 		dt.Rows.add(dr);
 
 		dr = dt.NewRow();
 		dr.setValue("No", "GL_CC");
 		dr.setValue("Name", "抄送");
-		dr.setValue("Num", Dev2Interface.getTodolistCCWorks());
+		dr.setValue("Num", bp.wf.Dev2Interface.getTodolistCCWorks());
 		dt.Rows.add(dr);
 
 		dr = dt.NewRow();
 		dr.setValue("No", "GL_Todolist");
 		dr.setValue("Name", "未读");
-		dr.setValue("Num", Dev2Interface.getTodolistUnRead());
+		dr.setValue("Num", bp.wf.Dev2Interface.getTodolistUnRead());
 		dt.Rows.add(dr);
 
 		dr = dt.NewRow();
 		dr.setValue("No", "GL_Todolist");
 		dr.setValue("Name", "逾期");
-		dr.setValue("Num", Dev2Interface.getTodolistEmpWorks());
+		dr.setValue("Num", bp.wf.Dev2Interface.getTodolistEmpWorks());
 		dt.Rows.add(dr);
 
-		return Json.ToJson(dt);
+		return bp.tools.Json.ToJson(dt);
 	}
 
 	/**
@@ -1845,7 +1843,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 			{
 				dr.setValue("No", "GL_Todolist");
 				dr.setValue("Name", "待办");
-				dr.setValue("Num", Dev2Interface.getTodolistEmpWorks());
+				dr.setValue("Num", bp.wf.Dev2Interface.getTodolistEmpWorks());
 				dt.Rows.add(dr);
 			}
 
@@ -1854,7 +1852,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 				dr = dt.NewRow();
 				dr.setValue("No", "GL_Complete");
 				dr.setValue("Name", "已完成");
-				dr.setValue("Num", Dev2Interface.getTodolistComplete());
+				dr.setValue("Num", bp.wf.Dev2Interface.getTodolistComplete());
 				dt.Rows.add(dr);
 			}
 			if (Todolist_Complete == 1)
@@ -1862,7 +1860,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 				dr = dt.NewRow();
 				dr.setValue("No", "GL_Draft");
 				dr.setValue("Name", "草稿");
-				dr.setValue("Num", Dev2Interface.getTodolistDraft());
+				dr.setValue("Num", bp.wf.Dev2Interface.getTodolistDraft());
 				dt.Rows.add(dr);
 			}
 
@@ -1871,7 +1869,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 				dr = dt.NewRow();
 				dr.setValue("No", "GL_Todolist");
 				dr.setValue("Name", "退回");
-				dr.setValue("Num", Dev2Interface.getTodolistReturnNum());
+				dr.setValue("Num", bp.wf.Dev2Interface.getTodolistReturnNum());
 				dt.Rows.add(dr);
 			}
 			if (Todolist_CCWorks == 1)
@@ -1879,7 +1877,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 				dr = dt.NewRow();
 				dr.setValue("No", "GL_CC");
 				dr.setValue("Name", "抄送");
-				dr.setValue("Num", Dev2Interface.getTodolistCCWorks());
+				dr.setValue("Num", bp.wf.Dev2Interface.getTodolistCCWorks());
 				dt.Rows.add(dr);
 			}
 
@@ -1889,7 +1887,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 //				dr.setValue("No", "GL_Timeout");
 				dr.setValue("No", "GL_Todolist");
 				dr.setValue("Name", "逾期");
-				dr.setValue("Num", Dev2Interface.getTodolistOverWorkNum());
+				dr.setValue("Num", bp.wf.Dev2Interface.getTodolistOverWorkNum());
 				dt.Rows.add(dr);
 			}
 
@@ -1898,7 +1896,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 				dr = dt.NewRow();
 				dr.setValue("No", "GL_Todolist");
 				dr.setValue("Name", "未读");
-				dr.setValue("Num", Dev2Interface.getTodolistUnRead());
+				dr.setValue("Num", bp.wf.Dev2Interface.getTodolistUnRead());
 				dt.Rows.add(dr);
 			}
 
@@ -1907,12 +1905,12 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 				dr = dt.NewRow();
 				dr.setValue("No", "GL_Timeout");
 				dr.setValue("Name", "挂起");
-				dr.setValue("Num", Dev2Interface.getTodolistOverWorkNum());
+				dr.setValue("Num", bp.wf.Dev2Interface.getTodolistOverWorkNum());
 				dt.Rows.add(dr);
 			}
 
 		}
-		return Json.ToJson(dt);
+		return bp.tools.Json.ToJson(dt);
 	}
 
 	/**
@@ -2002,10 +2000,10 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 			for (DataRow dtRow : dtGroup.Rows)
 			{
 				DataRow drModel = dtModule.NewRow();
-				drModel.setValue("No", dtRow.get("No"));
-				drModel.setValue("Name", dtRow.get("Name"));
+				drModel.setValue("No", dtRow.getValue("No"));
+				drModel.setValue("Name", dtRow.getValue("Name"));
 				drModel.setValue("SystemNo", "System");
-				drModel.setValue("Icon", dtRow.get("Icon"));
+				drModel.setValue("Icon", dtRow.getValue("Icon"));
 				dtModule.Rows.add(drModel);
 			}
 
@@ -2014,11 +2012,11 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 			for (DataRow dtRow : dtItem.Rows)
 			{
 				DataRow drMenu = dtMenu.NewRow();
-				drMenu.setValue("No", dtRow.get("No"));
-				drMenu.setValue("Name", dtRow.get("Name"));
-				drMenu.setValue("ModuleNo", dtRow.get("GroupNo"));
-				drMenu.setValue("Url", dtRow.get("Url"));
-				drMenu.setValue("Icon", dtRow.get("Icon"));
+				drMenu.setValue("No", dtRow.getValue("No"));
+				drMenu.setValue("Name", dtRow.getValue("Name"));
+				drMenu.setValue("ModuleNo", dtRow.getValue("GroupNo"));
+				drMenu.setValue("Url", dtRow.getValue("Url"));
+				drMenu.setValue("Icon", dtRow.getValue("Icon"));
 				drMenu.setValue("SystemNo", "System");
 				dtMenu.Rows.add(drMenu);
 			}
@@ -2357,7 +2355,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		{
 			DBAccess.RunSQL("UPDATE Sys_UserRegedit SET FK_Emp='" + WebUser.getNo() + "', CfgKey='Menus',OrgNo='" + WebUser.getOrgNo() + "' WHERE MyPK='" + pkval + "'");
 		}
-		catch (Exception e)
+		catch (java.lang.Exception e)
 		{
 			UserRegedit ur = new UserRegedit();
 			ur.CheckPhysicsTable();
@@ -2532,7 +2530,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 				//SQL？
 				if (pc.getCtrlModel().equals("SQL") == true)
 				{
-					String sql = Glo.DealExp(pc.getIDs(), null, "");
+					String sql = bp.wf.Glo.DealExp(pc.getIDs(), null, "");
 					if (DBAccess.RunSQLReturnValFloat(sql) > 0)
 					{
 						systemsCopy.AddEntity(systemOrg);
@@ -2548,13 +2546,13 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 				}
 
 				//指定的部门s
-				if (pc.getCtrlModel().equals("SpecOrgDepts") == true && DataType.IsHaveIt(pc.getIDs(), mydepts) == true)
+				if (pc.getCtrlModel().equals("SpecOrgDepts") == true && bp.da.DataType.IsHaveIt(pc.getIDs(), mydepts) == true)
 				{
 					systemsCopy.AddEntity(systemOrg);
 					break;
 				}
 				//是否包含角色？
-				if (pc.getCtrlModel().equals("SpecOrgStations") == true && DataType.IsHaveIt(pc.getIDs(), mystas) == true)
+				if (pc.getCtrlModel().equals("SpecOrgStations") == true && bp.da.DataType.IsHaveIt(pc.getIDs(), mystas) == true)
 				{
 					systemsCopy.AddEntity(systemOrg);
 					break;
@@ -2650,13 +2648,13 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 					}
 
 					//指定的部门s
-					if (pc.getCtrlModel().equals("SpecOrgDepts") == true && DataType.IsHaveIt(pc.getIDs(), mydepts) == true)
+					if (pc.getCtrlModel().equals("SpecOrgDepts") == true && bp.da.DataType.IsHaveIt(pc.getIDs(), mydepts) == true)
 					{
 						modulesCopy.AddEntity(module);
 						break;
 					}
 					//是否包含角色？
-					if (pc.getCtrlModel().equals("SpecOrgStations") == true && DataType.IsHaveIt(pc.getIDs(), mystas) == true)
+					if (pc.getCtrlModel().equals("SpecOrgStations") == true && bp.da.DataType.IsHaveIt(pc.getIDs(), mystas) == true)
 					{
 						modulesCopy.AddEntity(module);
 						break;
@@ -2787,7 +2785,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		{
 			DBAccess.RunSQL("UPDATE Sys_UserRegedit SET FK_Emp='" + WebUser.getNo() + "', CfgKey='Menus',OrgNo='" + WebUser.getOrgNo() + "' WHERE MyPK='" + pkval + "'");
 		}
-		catch (Exception e)
+		catch (java.lang.Exception e)
 		{
 			UserRegedit ur = new UserRegedit();
 			ur.CheckPhysicsTable();
@@ -2827,7 +2825,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		File file = new File(path);
 		if (file.exists() == true)
 		{
-			FileAccess.deletesFile(file);
+			bp.tools.FileAccess.deletesFile(file);
 		}
 		else
 		{
@@ -2849,7 +2847,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 			ZipCompress fz = new ZipCompress(zipFile, path);
 			fz.zip();
 			//删除临时文件夹
-			FileAccess.deletesFile(file);
+			bp.tools.FileAccess.deletesFile(file);
 		}
 		catch (RuntimeException ex)
 		{
@@ -2882,7 +2880,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		String path = SystemConfig.getPathOfTemp() + frmTreeName + "/";
 		File file = new File(path);
 		if (file.exists() == true)
-			FileAccess.deletesFile(file);
+			bp.tools.FileAccess.deletesFile(file);
 
 		file.mkdir();
 		for (MapData md : mds.ToJavaList())
@@ -2903,7 +2901,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 			ZipCompress fz = new ZipCompress(zipFile, path);
 			fz.zip();
 			// 删除临时文件夹
-			FileAccess.deletesFile(file);
+			bp.tools.FileAccess.deletesFile(file);
 		} catch (Exception ex) {
 			return "err@执行压缩出现错误:" + ex.getMessage() + ",路径tempPath:" + path + ",zipFile=" + zipFile;
 		}

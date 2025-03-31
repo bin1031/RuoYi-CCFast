@@ -877,31 +877,31 @@ public class Map  implements Serializable
 				case "EnType":
 					switch (val) {
 						case "Admin":
-							this.setEnType(EnType.Admin);
+							this.setEnType(bp.en.EnType.Admin);
 							break;
 						case "App":
-							this.setEnType(EnType.App);
+							this.setEnType(bp.en.EnType.App);
 							break;
 						case "Dot2Dot":
-							this.setEnType(EnType.Dot2Dot);
+							this.setEnType(bp.en.EnType.Dot2Dot);
 							break;
 						case "Dtl":
-							this.setEnType(EnType.Dtl);
+							this.setEnType(bp.en.EnType.Dtl);
 							break;
 						case "Etc":
-							this.setEnType(EnType.Etc);
+							this.setEnType(bp.en.EnType.Etc);
 							break;
 						case "PowerAble":
-							this.setEnType(EnType.PowerAble);
+							this.setEnType(bp.en.EnType.PowerAble);
 							break;
 						case "Sys":
-							this.setEnType(EnType.Sys);
+							this.setEnType(bp.en.EnType.Sys);
 							break;
 						case "View":
-							this.setEnType(EnType.View);
+							this.setEnType(bp.en.EnType.View);
 							break;
 						case "XML":
-							this.setEnType(EnType.XML);
+							this.setEnType(bp.en.EnType.XML);
 							break;
 						default:
 							throw new RuntimeException("没有约定的标记:EnType =  " + val);

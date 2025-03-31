@@ -34,9 +34,9 @@ public class StationMenus extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<StationMenu> ToJavaList()
+	public final java.util.List<StationMenu> ToJavaList()
 	{
-		return (List<StationMenu>)(Object)this;
+		return (java.util.List<StationMenu>)(Object)this;
 	}
 	/** 
 	 转化成list

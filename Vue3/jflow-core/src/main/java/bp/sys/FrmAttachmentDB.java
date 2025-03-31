@@ -381,13 +381,13 @@ public class FrmAttachmentDB extends EntityMyPK {
         }
 
         // 创建OSSClient实例。
-        OSS ossClient = new OSSClientBuilder().build(SystemConfig.getOSSEndpoint()
-                , SystemConfig.getOSSAccessKeyId(), SystemConfig.getOSSAccessKeySecret());
+        OSS ossClient = new OSSClientBuilder().build(bp.difference.SystemConfig.getOSSEndpoint()
+                , bp.difference.SystemConfig.getOSSAccessKeyId(), bp.difference.SystemConfig.getOSSAccessKeySecret());
         try {
             //转换路径
             this.setFileFullName(this.getFileFullName().replace("//", "/"));
             // ossObject包含文件所在的存储空间名称、文件名称、文件元信息以及一个输入流。
-            OSSObject ossObject = ossClient.getObject(SystemConfig.getOSSBucketName(), this.getFileFullName());
+            OSSObject ossObject = ossClient.getObject(bp.difference.SystemConfig.getOSSBucketName(), this.getFileFullName());
 
             // 读取文件内容。
             //System.out.println("Object content:");
@@ -472,11 +472,11 @@ public class FrmAttachmentDB extends EntityMyPK {
         FrmAttachment ath = new FrmAttachment(this.getFKFrmAttachment());
         try {
             // @于庆海需要翻译.
-            if (ath.getAthSaveWay() == AthSaveWay.IISServer) {
+            if (ath.getAthSaveWay() == bp.sys.AthSaveWay.IISServer) {
                 (new File(this.getFileFullName())).delete();
             }
 
-            if (ath.getAthSaveWay() == AthSaveWay.FTPServer) {
+            if (ath.getAthSaveWay() == bp.sys.AthSaveWay.FTPServer) {
                 FtpUtil ftpUtil = bp.sys.base.Glo.getFtpUtil();
                 String fullName = this.getFileFullName();
                 ftpUtil.deleteFile(fullName);
@@ -503,7 +503,7 @@ public class FrmAttachmentDB extends EntityMyPK {
      */
 
     public final String GenerTempFile() throws Exception {
-        return GenerTempFile(AthSaveWay.IISServer);
+        return GenerTempFile(bp.sys.AthSaveWay.IISServer);
     }
 
     /***
@@ -516,11 +516,11 @@ public class FrmAttachmentDB extends EntityMyPK {
     }
 
     public final String GenerTempFile(AthSaveWay saveWay) throws Exception {
-        if (saveWay == AthSaveWay.IISServer) {
+        if (saveWay == bp.sys.AthSaveWay.IISServer) {
             return this.getFileFullName();
         }
 
-        if (saveWay == AthSaveWay.FTPServer) {
+        if (saveWay == bp.sys.AthSaveWay.FTPServer) {
             String tempFile = this.MakeFullFileFromFtp();
             FtpUtil ftpUtil = bp.wf.Glo.getFtpUtil();
             ftpUtil.openConnection();
@@ -533,11 +533,11 @@ public class FrmAttachmentDB extends EntityMyPK {
             return tempFile;
         }
 
-        if (saveWay == AthSaveWay.OSS) {
+        if (saveWay == bp.sys.AthSaveWay.OSS) {
             return this.MakeFullFileFromOSS();
         }
 
-        if (saveWay == AthSaveWay.DB) {
+        if (saveWay == bp.sys.AthSaveWay.DB) {
             String tempFile = this.MakeFullFileFromFtp();
             return tempFile;
 
@@ -562,7 +562,7 @@ public class FrmAttachmentDB extends EntityMyPK {
     public String GenerFileUpload(String fileFullPath, FrmAttachment frmAth, boolean isDeleteDB, String contentType, MultipartFile item) throws Exception {
         if (frmAth == null)
             frmAth = new FrmAttachment(this.getFKFrmAttachment());
-        boolean fileEncrypt = SystemConfig.isEnableAthEncrypt();
+        boolean fileEncrypt = bp.difference.SystemConfig.isEnableAthEncrypt();
         try {
             switch (frmAth.getAthSaveWay()) {
                 case IISServer: //保存到服务器
@@ -589,7 +589,7 @@ public class FrmAttachmentDB extends EntityMyPK {
                 case FTPServer://保存到FTP服务器
                     if (fileEncrypt == true) {
                         String copyFilePath = fileFullPath;
-                        String tempPath = SystemConfig.getPathOfTemp() + this.getMyPK() + "_Desc" + ".tmp";
+                        String tempPath = bp.difference.SystemConfig.getPathOfTemp() + this.getMyPK() + "_Desc" + ".tmp";
                         AesEncodeUtil.encryptFile(fileFullPath, tempPath);//加密
                         fileFullPath = tempPath;
                         new File(copyFilePath).delete();
@@ -626,8 +626,8 @@ public class FrmAttachmentDB extends EntityMyPK {
                 case OSS://保存到OSS
                     String subDir = "";
                     //判断是否有子目录路径
-                    if (DataType.IsNullOrEmpty(SystemConfig.getBucketSubPath()) == false && "/".equals(SystemConfig.getBucketSubPath()) == false) {
-                        subDir = SystemConfig.getBucketSubPath() + "/";
+                    if (DataType.IsNullOrEmpty(bp.difference.SystemConfig.getBucketSubPath()) == false && "/".equals(bp.difference.SystemConfig.getBucketSubPath()) == false) {
+                        subDir = bp.difference.SystemConfig.getBucketSubPath() + "/";
                     }
                     String workPath = subDir + DataType.getCurrentDateByFormart("yyyy_MM") + File.separator + this.getFrmID() + File.separator;
                     // 构造临时对象
@@ -638,7 +638,7 @@ public class FrmAttachmentDB extends EntityMyPK {
                     break;
                 case DB://保存到数据库中
                     if (fileEncrypt == true) {
-                        String filePath = SystemConfig.getPathOfTemp() + this.getMyPK() + "_Desc" + ".tmp";
+                        String filePath = bp.difference.SystemConfig.getPathOfTemp() + this.getMyPK() + "_Desc" + ".tmp";
                         AesEncodeUtil.encryptFile(fileFullPath, filePath);//加密
                         DBAccess.SaveFileToDB(filePath, this.getEnMap().getPhysicsTable(), "MyPK", this.getMyPK(), "FDB");
                         new File(filePath).delete();

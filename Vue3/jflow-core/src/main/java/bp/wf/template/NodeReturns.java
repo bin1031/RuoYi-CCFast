@@ -121,9 +121,9 @@ public class NodeReturns extends EntitiesMM
 	 
 	 @return List
 	*/
-	public final List<NodeReturn> ToJavaList()
+	public final java.util.List<NodeReturn> ToJavaList()
 	{
-		return (List<NodeReturn>)(Object)this;
+		return (java.util.List<NodeReturn>)(Object)this;
 	}
 	/** 
 	 转化成list

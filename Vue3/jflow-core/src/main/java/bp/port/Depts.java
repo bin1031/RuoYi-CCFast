@@ -90,9 +90,9 @@ public class Depts extends EntitiesTree
 	 
 	 @return List
 	*/
-	public final List<Dept> ToJavaList()
+	public final java.util.List<Dept> ToJavaList()
 	{
-		return (List<Dept>)(Object)this;
+		return (java.util.List<Dept>)(Object)this;
 	}
 	/** 
 	 转化成list

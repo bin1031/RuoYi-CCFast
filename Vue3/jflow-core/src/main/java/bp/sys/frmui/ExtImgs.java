@@ -53,9 +53,9 @@ public class ExtImgs extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<ExtImg> ToJavaList()
+	public final java.util.List<ExtImg> ToJavaList()
 	{
-		return (List<ExtImg>)(Object)this;
+		return (java.util.List<ExtImg>)(Object)this;
 	}
 	/** 
 	 转化成list

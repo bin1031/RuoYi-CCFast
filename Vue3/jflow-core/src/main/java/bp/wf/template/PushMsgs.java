@@ -46,8 +46,8 @@ public class PushMsgs extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<PushMsg> ToJavaList() {
-		return (List<PushMsg>)(Object)this;
+	public final java.util.List<PushMsg> ToJavaList() {
+		return (java.util.List<PushMsg>)(Object)this;
 	}
 	/** 
 	 转化成list

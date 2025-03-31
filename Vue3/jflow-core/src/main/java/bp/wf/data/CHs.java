@@ -39,9 +39,9 @@ public class CHs extends Entities
 	 
 	 @return List
 	*/
-	public final List<CH> ToJavaList()throws Exception
+	public final java.util.List<CH> ToJavaList()throws Exception
 	{
-		return (List<CH>)(Object)this;
+		return (java.util.List<CH>)(Object)this;
 	}
 	/** 
 	 转化成list

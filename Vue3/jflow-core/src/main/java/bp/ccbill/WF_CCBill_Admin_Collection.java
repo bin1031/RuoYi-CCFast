@@ -232,7 +232,7 @@ public class WF_CCBill_Admin_Collection extends bp.difference.handler.DirectoryP
 		String flowNo = handler.FlowDevModel_Save();
 
 		//执行更新. 设置为不能独立启动.
-		Flow fl = new Flow(flowNo);
+		Flow fl = new bp.wf.Flow(flowNo);
 		fl.setItIsCanStart(false);
 		fl.Update();
 
@@ -258,7 +258,7 @@ public class WF_CCBill_Admin_Collection extends bp.difference.handler.DirectoryP
 		for (MapAttr attr : attrsFrom.ToJavaList())
 		{
 			//是否包含，系统字段？
-			if (Glo.getFlowFields().contains("," + attr.getKeyOfEn() + ",") == true)
+			if (bp.wf.Glo.getFlowFields().contains("," + attr.getKeyOfEn() + ",") == true)
 			{
 				continue;
 			}
@@ -278,7 +278,7 @@ public class WF_CCBill_Admin_Collection extends bp.difference.handler.DirectoryP
 		mapAttr.setEditType(EditType.Readonly);
 		mapAttr.setKeyOfEn("DictOID");
 		mapAttr.setName("关联实体的OID");
-		mapAttr.setMyDataType(DataType.AppInt);
+		mapAttr.setMyDataType(DataType.AppString);
 		mapAttr.setUIContralType(UIContralType.TB);
 		mapAttr.setLGType(FieldTypeS.Normal);
 		mapAttr.setUIVisible(false);
@@ -326,7 +326,7 @@ public class WF_CCBill_Admin_Collection extends bp.difference.handler.DirectoryP
 		enColl.setIcon("icon-drop");
 		enColl.Insert();
 		//返回方法编号。
-		return en.getNo();
+		return enColl.getNo();
 	}
 
 }

@@ -87,7 +87,7 @@ public class GKYTHEvent extends bp.sys.base.EventBase{
             if(rpt.GetValByKey("SFSSJ").toString().equals("0")){
                 url=yt_sx_url+"/kgsp/getToken/accept";
             }
-            String data= HttpClientUtil.doPost(url,new HashMap<>(),"operateType","accept");
+            String data=bp.tools.HttpClientUtil.doPost(url,new HashMap<>(),"operateType","accept");
             bp.da.Log.DefaultLogWriteLine(LogType.Info, "一体化token："+ data);
             JSONObject jsonObject= JSON.parseObject(data);
             String token=jsonObject.getString("data");

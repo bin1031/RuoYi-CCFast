@@ -49,8 +49,8 @@ public class Depts extends EntitiesTree {
      *
      * @return List
      */
-    public final List<Dept> ToJavaList() {
-        return (List<Dept>) (Object) this;
+    public final java.util.List<Dept> ToJavaList() {
+        return (java.util.List<Dept>) (Object) this;
     }
 
     /**

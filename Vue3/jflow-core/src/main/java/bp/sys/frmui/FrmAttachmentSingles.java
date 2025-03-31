@@ -34,9 +34,9 @@ public class FrmAttachmentSingles extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<FrmAttachmentSingle> ToJavaList()
+	public final java.util.List<FrmAttachmentSingle> ToJavaList()
 	{
-		return (List<FrmAttachmentSingle>)(Object)this;
+		return (java.util.List<FrmAttachmentSingle>)(Object)this;
 	}
 	/** 
 	 转化成list

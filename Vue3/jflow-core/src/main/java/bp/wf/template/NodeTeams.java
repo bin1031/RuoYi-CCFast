@@ -50,9 +50,9 @@ public class NodeTeams extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<NodeTeam> ToJavaList()
+	public final java.util.List<NodeTeam> ToJavaList()
 	{
-		return (List<NodeTeam>)(Object)this;
+		return (java.util.List<NodeTeam>)(Object)this;
 	}
 	/** 
 	 转化成list

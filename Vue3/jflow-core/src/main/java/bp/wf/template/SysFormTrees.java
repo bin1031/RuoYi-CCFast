@@ -121,9 +121,9 @@ public class SysFormTrees extends EntitiesTree
 	 
 	 @return List
 	*/
-	public final List<SysFormTree> ToJavaList()
+	public final java.util.List<SysFormTree> ToJavaList()
 	{
-		return (List<SysFormTree>)(Object)this;
+		return (java.util.List<SysFormTree>)(Object)this;
 	}
 	/** 
 	 转化成list

@@ -322,7 +322,7 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 				if (CCFlowAPI.CheckIsCanStartFlow_InitStartFlow(this.getCurrFlow()) == false)
 				{
 					/* 如果启用了限制就把信息提示出来. */
-					String msg = Glo.DealExp(this.getCurrFlow().getStartLimitAlert(), currWK, null);
+					String msg = bp.wf.Glo.DealExp(this.getCurrFlow().getStartLimitAlert(), currWK, null);
 					return "err@" + msg;
 				}
 			}
@@ -584,7 +584,7 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 		return "url@" + myurl+"&CCNodeID="+ccNodeID;
 	}
 
-	private String MyCC_Init_DealUrl(Node currND, Work currWK) throws Exception {
+	private String MyCC_Init_DealUrl(bp.wf.Node currND, Work currWK) throws Exception {
 		return MyCC_Init_DealUrl(currND, currWK, null);
 	}
 

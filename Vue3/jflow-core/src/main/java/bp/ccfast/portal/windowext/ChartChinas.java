@@ -37,9 +37,9 @@ public class ChartChinas extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<ChartChina> ToJavaList()
+	public final java.util.List<ChartChina> ToJavaList()
 	{
-		return (List<ChartChina>)(Object)this;
+		return (java.util.List<ChartChina>)(Object)this;
 	}
 	/** 
 	 转化成list

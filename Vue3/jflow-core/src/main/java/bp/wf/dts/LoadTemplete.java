@@ -162,7 +162,7 @@ public class LoadTemplete extends Method
 				msg += "\t\n@开始调度流程模板文件:" + filePath;
 				Log.DefaultLogWriteLineInfo("@开始调度流程模板文件:" + filePath);
 
-				Flow myflow = TemplateGlo.LoadFlowTemplate(fs.getNo(), filePath, ImpFlowTempleteModel.AsTempleteFlowNo);
+				Flow myflow = bp.wf.template.TemplateGlo.LoadFlowTemplate(fs.getNo(), filePath, ImpFlowTempleteModel.AsTempleteFlowNo);
 				msg += "\t\n@流程:[" + myflow.getName() + "]装载成功。";
 
 				File info = new File(filePath);
@@ -202,7 +202,7 @@ public class LoadTemplete extends Method
 					msg += "\t\n@开始调度流程模板文件:" + filePath;
 					Log.DefaultLogWriteLineInfo("@开始调度流程模板文件:" + filePath);
 
-					Flow myflow = TemplateGlo.LoadFlowTemplate(subFlowSort.getNo(), filePath, ImpFlowTempleteModel.AsTempleteFlowNo);
+					Flow myflow = bp.wf.template.TemplateGlo.LoadFlowTemplate(subFlowSort.getNo(), filePath, ImpFlowTempleteModel.AsTempleteFlowNo);
 					msg += "\t\n@流程:" + myflow.getName() + "装载成功。";
 
 					File info = new File(filePath);

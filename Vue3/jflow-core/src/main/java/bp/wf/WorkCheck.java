@@ -2,17 +2,17 @@ package bp.wf;
 
 import bp.da.*;
 
-/** 
+/**
  审核工作节点
 */
 public class WorkCheck
 {
-	/** 
+	/**
 	 工作ID
 	*/
 	public long WorkID = 0;
 	public long FID = 0;
-	/** 
+	/**
 	 节点ID
 	*/
 	public int NodeID = 0;
@@ -20,7 +20,7 @@ public class WorkCheck
 	 * 时序模式 0 倒序 1正序
 	 */
 	public int FWCTimeModel = 0;
-	/** 
+	/**
 	 流程编号
 	*/
 	public String FlowNo = null;
@@ -32,10 +32,10 @@ public class WorkCheck
 		this.FID = fid;
 		this.FWCTimeModel = fwcTimeModel;
 	}
-	/** 
+	/**
 	 获取主键32位
-	 
-	 @return 
+
+	 @return
 	*/
 	public final int GetMyPK32()
 	{
@@ -59,10 +59,10 @@ public class WorkCheck
 			return 0;
 		}
 	}
-	/** 
+	/**
 	 获取主键
-	 
-	 @return 
+
+	 @return
 	*/
 	public final long GetMyPK()
 	{
@@ -111,6 +111,8 @@ public class WorkCheck
 					qo.AddWhere(TrackAttr.FID, this.WorkID);
 				}
 			}
+			qo.addAnd();
+			qo.AddWhereNotIn(TrackAttr.ActionType,"35,36");
 			// 如果存在旧数据，还是按照时间排序，否则按照主键排序
 			String tableName = "ND" + Integer.parseInt(this.FlowNo) + "Track";
 			String strPK = DBAccess.RunSQLReturnString("SELECT MIN(MyPK) FROM " + tableName + " WHERE WorkID = " + this.WorkID);

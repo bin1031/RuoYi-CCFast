@@ -245,7 +245,8 @@ public class FrmEntityNoName extends EntityNoName
 
  		//#region 实体表单.
 		map.AddGroupAttr("实体表单");
-		map.AddTBInt("EntityType", 0, "实体类型", false, false);
+		map.AddDDLSysEnum(FrmBillAttr.EntityType, 0, "实体类型", true, false, FrmBillAttr.EntityType, "@0=独立表单@1=单据@2=Dict实体@3=Tree实体@5=EntityNoName实体@100=数据源实体");
+		map.SetHelperAlert(FrmBillAttr.EntityType, "该实体的类型,@0=独立表单@1=单据@2=Dict实体@3=Tree实体@5=EntityNoName实体@100=数据源实体.");
 		map.AddTBInt("NoGenerModel", 0, "序号", false, false);
 
 		map.AddTBString(FrmEntityNoNameAttr.BillNoFormat, null, "实体编号规则", true, false, 0, 100, 20, true);

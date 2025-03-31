@@ -473,7 +473,7 @@ public class Glo
 					ul.setIP(getRequest().getRemoteAddr());
 					ul.Insert();
 				}
-			} catch (Exception ignored) {}
+			} catch (java.lang.Exception ignored) {}
 		});
 	}
 
@@ -494,7 +494,7 @@ public class Glo
 					ul.setIP(getRequest().getRemoteAddr());
 					ul.Insert();
 				}
-			} catch (Exception ignored) {}
+			} catch (java.lang.Exception ignored) {}
 		});
 	}
 	///#endregion 写入用户日志.

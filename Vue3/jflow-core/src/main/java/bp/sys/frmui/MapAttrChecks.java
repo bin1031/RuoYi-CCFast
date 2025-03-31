@@ -38,9 +38,9 @@ public class MapAttrChecks extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<MapAttrCheck> ToJavaList()
+	public final java.util.List<MapAttrCheck> ToJavaList()
 	{
-		return (List<MapAttrCheck>)(Object)this;
+		return (java.util.List<MapAttrCheck>)(Object)this;
 	}
 	/** 
 	 转化成list

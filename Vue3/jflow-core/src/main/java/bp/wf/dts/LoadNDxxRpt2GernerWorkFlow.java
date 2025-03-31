@@ -82,7 +82,7 @@ public class LoadNDxxRpt2GernerWorkFlow extends Method
 					dept = new bp.port.Dept(gwf.getDeptNo());
 					gwf.setDeptName(dept.getName());
 				}
-				catch (Exception e)
+				catch (java.lang.Exception e)
 				{
 					gwf.setDeptName(gwf.getDeptName());
 				}
@@ -91,7 +91,7 @@ public class LoadNDxxRpt2GernerWorkFlow extends Method
 				{
 					gwf.setPRI(Integer.parseInt(dr.getValue(GERptAttr.PRI).toString()));
 				}
-				catch (Exception e2)
+				catch (java.lang.Exception e2)
 				{
 
 				}

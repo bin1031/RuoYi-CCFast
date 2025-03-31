@@ -50,9 +50,9 @@ public class FlowFormTrees extends EntitiesTree
 	 
 	 @return List
 	*/
-	public final List<FlowFormTree> ToJavaList()
+	public final java.util.List<FlowFormTree> ToJavaList()
 	{
-		return (List<FlowFormTree>)(Object)this;
+		return (java.util.List<FlowFormTree>)(Object)this;
 	}
 	/** 
 	 转化成list

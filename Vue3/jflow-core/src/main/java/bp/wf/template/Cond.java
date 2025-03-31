@@ -90,7 +90,7 @@ public class Cond extends EntityMyPK
 		int specOperWay  = this.GetValIntByKey(CondAttr.SpecOperWay,0);
 		if (specOperWay == 0 || specOperWay == 1 || specOperWay==2)
 		{
-			return WebUser.getNo();
+			return bp.web.WebUser.getNo();
 		}
 
 
@@ -336,7 +336,7 @@ public class Cond extends EntityMyPK
 	@Override
 	protected void afterDelete() throws Exception
 	{
-		Log.DebugWriteInfo("用户[" + WebUser.getNo() + "]，执行删除方向条件，数据=" + Json.ToJson(this.ToDataTableField()));
+		Log.DebugWriteInfo("用户[" + WebUser.getNo() + "]，执行删除方向条件，数据=" + bp.tools.Json.ToJson(this.ToDataTableField()));
 		Flow flow = new Flow(this.getFlowNo());
 		flow.ClearAutoNumCache(true);
 		super.afterDelete();
@@ -690,7 +690,7 @@ public class Cond extends EntityMyPK
 			{
 				if (strs.contains("," + st.getStationNo() + ",") == true)
 				{
-					this.MsgOfCond = "@以角色判断方向，条件为true：角色集合" + strs + "，操作员(" + WebUser.getNo() + ")角色:" + st.getStationNo() + st.getStationT();
+					this.MsgOfCond = "@以角色判断方向，条件为true：角色集合" + strs + "，操作员(" + bp.web.WebUser.getNo() + ")角色:" + st.getStationNo() + st.getStationT();
 
 					//处理计算方向.
 					if (this.getJSFX() == false)
@@ -705,7 +705,7 @@ public class Cond extends EntityMyPK
 				strs1 += st.getStationNo() + "-" + st.getStationT();
 			}
 
-			this.MsgOfCond = "@以角色判断方向，条件为false：角色集合" + strs + "，操作员(" + WebUser.getNo() + ")角色:" + strs1;
+			this.MsgOfCond = "@以角色判断方向，条件为false：角色集合" + strs + "，操作员(" + bp.web.WebUser.getNo() + ")角色:" + strs1;
 
 			//处理计算方向.
 			if (this.getJSFX() == false)
@@ -748,7 +748,7 @@ public class Cond extends EntityMyPK
 			{
 				if (strs.contains("," + st.getDeptNo() + ",") == true)
 				{
-					this.MsgOfCond = "@以角色判断方向，条件为true：部门集合" + strs + "，操作员(" + WebUser.getNo() + ")部门:" + st.getDeptNo();
+					this.MsgOfCond = "@以角色判断方向，条件为true：部门集合" + strs + "，操作员(" + bp.web.WebUser.getNo() + ")部门:" + st.getDeptNo();
 
 					//处理计算方向.
 					if (this.getJSFX() == false)
@@ -764,7 +764,7 @@ public class Cond extends EntityMyPK
 				strs1 += st.getDeptNo();
 			}
 
-			this.MsgOfCond = "@以部门判断方向，条件为false：部门集合" + strs + "，操作员(" + WebUser.getNo() + ")部门:" + strs1;
+			this.MsgOfCond = "@以部门判断方向，条件为false：部门集合" + strs + "，操作员(" + bp.web.WebUser.getNo() + ")部门:" + strs1;
 
 			//处理计算方向.
 			if (this.getJSFX() == false)
@@ -786,13 +786,13 @@ public class Cond extends EntityMyPK
 			//this.MsgOfCond = "@以表单值判断方向，值 " + en.getEnDesc() + "." + this.AttrKey + " (" + en.GetValStringByKey(this.AttrKey) + ") 操作符:(" + this.OperatorNo + ") 判断值:(" + this.OperatorValue.ToString() + ")";
 			String sql = this.getOperatorValueStr();
 			sql = sql.replace("~", "'");
-			sql = sql.replace("@WebUser.No", WebUser.getNo());
-			sql = sql.replace("@WebUser.Name", WebUser.getName());
-			sql = sql.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
-			sql = sql.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
-			sql = sql.replace("@WebUser.DeptNo", WebUser.getDeptNo());
+			sql = sql.replace("@WebUser.No", bp.web.WebUser.getNo());
+			sql = sql.replace("@WebUser.Name", bp.web.WebUser.getName());
+			sql = sql.replace("@WebUser.FK_DeptName", bp.web.WebUser.getDeptName());
+			sql = sql.replace("@WebUser.FK_Dept", bp.web.WebUser.getDeptNo());
+			sql = sql.replace("@WebUser.DeptNo", bp.web.WebUser.getDeptNo());
 
-			sql = sql.replace("@WebUser.OrgNo", WebUser.getOrgNo());
+			sql = sql.replace("@WebUser.OrgNo", bp.web.WebUser.getOrgNo());
 			//获取参数值
 			//System.Collections.Specialized.NameValueCollection urlParams = ContextHolderUtils.getRequest().getParameter; // System.Web.HttpContext.Current.Request.Form;
 			for (String key : ContextHolderUtils.getRequest().getParameterMap().keySet())
@@ -856,10 +856,10 @@ public class Cond extends EntityMyPK
 
 			String sql = sqltemplate.getDocs();
 			sql = sql.replace("~", "'");
-			sql = sql.replace("@WebUser.No", WebUser.getNo());
-			sql = sql.replace("@WebUser.Name", WebUser.getName());
-			sql = sql.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
-			sql = sql.replace("@WebUser.DeptNo", WebUser.getDeptNo());
+			sql = sql.replace("@WebUser.No", bp.web.WebUser.getNo());
+			sql = sql.replace("@WebUser.Name", bp.web.WebUser.getName());
+			sql = sql.replace("@WebUser.FK_Dept", bp.web.WebUser.getDeptNo());
+			sql = sql.replace("@WebUser.DeptNo", bp.web.WebUser.getDeptNo());
 			if (en.getItIsOIDEntity() == true)
 			{
 				sql = sql.replace("@WorkID", en.GetValStrByKey("OID"));
@@ -920,10 +920,10 @@ public class Cond extends EntityMyPK
 			}
 
 			//计算出来当前节点人员的所有部门
-			DeptEmps sts = GetCondShengFenDepts();
-			for (DeptEmp st : sts.ToJavaList()) {
+			bp.port.DeptEmps sts = GetCondShengFenDepts();
+			for (bp.port.DeptEmp st : sts.ToJavaList()) {
 				if (empNosOfLeader.contains("," + st.getEmpNo() + ",") == true) {
-					this.MsgOfCond = "@判断部门领导，条件为true: 部门集合" + strs + ",操作员(" + WebUser.getNo() + "),部门：" + st.getDeptNo();
+					this.MsgOfCond = "@判断部门领导，条件为true: 部门集合" + strs + ",操作员(" + bp.web.WebUser.getNo() + "),部门：" + st.getDeptNo();
 					//处理计算方向
 					if (this.getJSFX() == false)
 						return true;
@@ -931,7 +931,7 @@ public class Cond extends EntityMyPK
 						return false;
 				}
 			}
-			this.MsgOfCond = "@判断部门领导，条件为false:部门集合" + strs + ",操作员(" + WebUser.getNo() + ")";
+			this.MsgOfCond = "@判断部门领导，条件为false:部门集合" + strs + ",操作员(" + bp.web.WebUser.getNo() + ")";
 			//计算方向B
 			if(this.getJSFX() == false)
 				return false;
@@ -974,12 +974,12 @@ public class Cond extends EntityMyPK
 
 			if (url.contains("&Token") == false)
 			{
-				url += "&Token=" + WebUser.getToken();
+				url += "&Token=" + bp.web.WebUser.getToken();
 			}
 
 			if (url.contains("&UserNo") == false)
 			{
-				url += "&UserNo=" + WebUser.getNo();
+				url += "&UserNo=" + bp.web.WebUser.getNo();
 			}
 
 
@@ -1229,8 +1229,22 @@ public class Cond extends EntityMyPK
 			{
 				throw new RuntimeException("err@到达【" + this.getToNodeID() + "】方向条件设置错误,原来做方向条件的字段:" + this.getAttrNo() + ",已经不存在了.");
 			}
+			GEEntity myen  = null;
+			try{
+				myen = new GEEntity(attr.getFrmID(), en.getOID());
+			}catch(Exception ex){
+				FrmNode frmNode = new FrmNode(this.getNodeID(),attr.getFrmID());
+				if(frmNode.getWhoIsPK()!=WhoIsPK.OID){
+					GenerWorkFlow gwf= new GenerWorkFlow(en.getOID());
+					if(frmNode.getWhoIsPK() == WhoIsPK.FID)
+						myen = new GEEntity(attr.getFrmID(), gwf.getFID());
+					if(frmNode.getWhoIsPK() == WhoIsPK.PWorkID)
+						myen = new GEEntity(attr.getFrmID(), gwf.getPWorkID());
+				}else{
+					throw new RuntimeException("根据独立表单中的字段判断方向条件错误,错误原因:"+ex.getMessage());
+				}
+			}
 
-			GEEntity myen = new GEEntity(attr.getFrmID(), en.getOID());
 			return CheckIsPass(myen);
 		}
 
@@ -1366,6 +1380,7 @@ public class Cond extends EntityMyPK
 			userNo = getWebUser().OrgNo + "_" + this.getSpecOper();
 		GenerWorkerList gwl = new GenerWorkerList();
 		int i = 0;
+		String val="";
 		switch(specOperWay){
 			case 0://发送人登录部门下所有岗位
 			case 2: //发送人选择部门+岗位
@@ -1412,7 +1427,7 @@ public class Cond extends EntityMyPK
 					sts.Retrieve("FK_Emp", gwl.getEmpNo());
 				if (specOperWay == 24)
 				{
-					String dbStr = SystemConfig.getAppCenterDBVarStr();
+					String dbStr = bp.difference.SystemConfig.getAppCenterDBVarStr();
 					Paras ps = new Paras();
 					ps.SQL = "SELECT NodeData,RDT FROM ND" + Integer.parseInt(this.getFlowNo())+ "Track WHERE ActionType=" + dbStr + "ActionType AND NDFrom=" + dbStr + "NDFrom AND WorkID=" + dbStr + "WorkID ORDER BY RDT DESC";
 					ps.Add("ActionType", 1);
@@ -1444,7 +1459,7 @@ public class Cond extends EntityMyPK
 			case 22: //字段(参数)就是岗位编号
 				if(DataType.IsNullOrEmpty(specOperPara))
 					throw new RuntimeException("err@方向条件，人员身份按表单字段人员计算时请选择表单字段");
-				String val = this.en.GetValStringByKey(specOperPara);
+				val = this.en.GetValStringByKey(specOperPara);
 				if(DataType.IsNullOrEmpty(val))
 					throw new RuntimeException("err@方向条件，人员身份按表单字段人员计算时字段["+specOperPara+"]的值为空");
 				if(specOperWay == 20){
@@ -1459,6 +1474,38 @@ public class Cond extends EntityMyPK
 				}
 				if(specOperWay == 22)
 					sts.Retrieve("FK_Station", val);
+				break;
+			case 30:
+			case 31:
+			case 32:
+			case 33:
+				if(specOperWay == 30 || specOperWay == 31){
+					if(DataType.IsNullOrEmpty(specOperPara))
+						throw new RuntimeException("err@方向条件，人员身份按表单字段部门下的人员计算时请选择表单字段");
+					val = this.en.GetValStringByKey(specOperPara);
+					if(DataType.IsNullOrEmpty(val))
+						throw new RuntimeException("err@方向条件，人员身份按表单字段部门下人员计算时字段["+specOperPara+"]的值为空");
+				}
+				if(specOperWay == 32 || specOperWay == 33){
+					if(DataType.IsNullOrEmpty(specOperPara))
+						throw new RuntimeException("err@方向条件，人员身份按系统参数是部门下的人员计算时请填写系统参数");
+					GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
+					val = gwf.GetParaString(specOperPara,"");
+					if(DataType.IsNullOrEmpty(val))
+						throw new RuntimeException("err@方向条件，人员身份按系统参数部门下人员计算时字段["+specOperPara+"]的值为空");
+				}
+
+				QueryObject qo = new QueryObject(sts);
+				if(val.contains(",")){
+					qo.AddWhereIn("FK_Dept","'"+val.replace(",","','")+",");
+				}else{
+					qo.AddWhere("FK_Dept",val);
+				}
+				if(specOperWay == 30 || specOperWay == 32){
+					qo.addAnd();
+					qo.AddWhere("FK_Emp",WebUser.getNo());
+				}
+				qo.DoQuery();
 				break;
 			default:
 				throw new RuntimeException("err@岗位人员身份["+specOperWay+"]未解析");

@@ -96,7 +96,7 @@ public class DeptEmp extends EntityMyPK
 
 		map.AddMyPK();
 		map.AddTBString(DeptEmpAttr.FK_Dept, null, "部门", false, false, 1, 50, 1);
-		map.AddDDLEntities(DeptEmpAttr.FK_Emp, null, "操作员", new Emps(), false);
+		map.AddDDLEntities(DeptEmpAttr.FK_Emp, null, "操作员", new bp.port.Emps(), false);
 		map.AddTBString(DeptEmpAttr.OrgNo, null, "组织编码", false, false, 0, 50, 50);
 
 		//For Vue3版本.

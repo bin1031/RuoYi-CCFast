@@ -34,9 +34,9 @@ public class HtmlVarDtls extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<HtmlVarDtl> ToJavaList()
+	public final java.util.List<HtmlVarDtl> ToJavaList()
 	{
-		return (List<HtmlVarDtl>)(Object)this;
+		return (java.util.List<HtmlVarDtl>)(Object)this;
 	}
 	/** 
 	 转化成list

@@ -56,9 +56,9 @@ public class TSEntitiesNodeID extends Entities
 	 
 	 @return List
 	*/
-	public final List<TSEntityNodeID> ToJavaList()
+	public final java.util.List<TSEntityNodeID> ToJavaList()
 	{
-		return (List<TSEntityNodeID>)(Object)this;
+		return (java.util.List<TSEntityNodeID>)(Object)this;
 	}
 	/** 
 	 转化成list

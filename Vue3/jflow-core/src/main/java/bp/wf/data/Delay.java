@@ -269,7 +269,7 @@ public class Delay extends EntityMyPK
 	 EnMap
 	*/
 	@Override
-	public Map getEnMap()
+	public bp.en.Map getEnMap()
 	{
 		if (this.get_enMap() != null)
 		{

@@ -128,7 +128,7 @@ public class Conds extends Entities
 		}
 		catch (RuntimeException ex)
 		{
-			throw new RuntimeException("err@计算条件出现错误:" + this.NodeID + " - " + ex.getMessage());
+			throw new RuntimeException("err@计算条件出现错误:" + this.NodeID + " - " + Log.getStackTraceInfo(ex));
 		} catch (Exception e) {
 			throw new RuntimeException(e);
 		}
@@ -198,9 +198,9 @@ public class Conds extends Entities
 
 	 @return List
 	*/
-	public final List<Cond> ToJavaList()
+	public final java.util.List<Cond> ToJavaList()
 	{
-		return (List<Cond>)(Object)this;
+		return (java.util.List<Cond>)(Object)this;
 	}
 	/**
 	 转化成list

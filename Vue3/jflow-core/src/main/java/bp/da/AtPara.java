@@ -66,7 +66,7 @@ public class AtPara  implements Serializable
 		{
 			this.getHisHT().put(key, val);
 		}
-		catch (Exception e)
+		catch (java.lang.Exception e)
 		{
 			this.getHisHT().put(key, val);
 		}
@@ -114,7 +114,7 @@ public class AtPara  implements Serializable
 		{
 			return Float.parseFloat(this.GetValStrByKey(key));
 		}
-		catch (Exception e)
+		catch (java.lang.Exception e)
 		{
 			return isNullAsVal;
 		}
@@ -141,7 +141,7 @@ public class AtPara  implements Serializable
 		{
 			return Long.parseLong(this.GetValStrByKey(key));
 		}
-		catch (Exception e)
+		catch (java.lang.Exception e)
 		{
 			return 0;
 		}

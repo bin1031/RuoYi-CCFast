@@ -39,9 +39,9 @@ public class FoolTruckNodeFrms extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<FoolTruckNodeFrm> ToJavaList()
+	public final java.util.List<FoolTruckNodeFrm> ToJavaList()
 	{
-		return (List<FoolTruckNodeFrm>)(Object)this;
+		return (java.util.List<FoolTruckNodeFrm>)(Object)this;
 	}
 	/** 
 	 转化成list

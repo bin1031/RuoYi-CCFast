@@ -37,7 +37,7 @@ public class FindWorker
 	public WorkNode town = null;
 	public WorkNode currWn = null;
 	public Flow fl = null;
-	private String dbStr = SystemConfig.getAppCenterDBVarStr();
+	private String dbStr = bp.difference.SystemConfig.getAppCenterDBVarStr();
 	public Paras ps = null;
 	private String JumpToEmp = null;
 	private int JumpToNode = 0;
@@ -127,7 +127,14 @@ public class FindWorker
 
 			if (this.currWn.getHisNode().getFormType() == NodeFormType.RefOneFrmTree)
 			{
-				GEEntity en = new GEEntity(this.currWn.getHisNode().getNodeFrmID(), this.currWn.getHisWork().getOID());
+				Node nd = this.currWn.getHisNode();
+				FrmNode frmNode = new FrmNode(nd.getNodeID(),nd.getNodeFrmID());
+				long oid = this.currWn.getHisWork().getOID();
+				if(frmNode.getWhoIsPK() == WhoIsPK.FID)
+					oid = this.currWn.getHisGenerWorkFlow().getFID();
+				if(frmNode.getWhoIsPK() == WhoIsPK.PWorkID)
+					oid = this.currWn.getHisGenerWorkFlow().getPWorkID();
+				GEEntity en = new GEEntity(this.currWn.getHisNode().getNodeFrmID(),oid);
 				sql = bp.wf.Glo.DealExp(sql, en, null);
 			}
 			else
@@ -151,8 +158,11 @@ public class FindWorker
 			//    sql = sql.replace("@GuestUser.getName()", GuestUser.getName());
 
 			dt = DBAccess.RunSQLReturnTable(sql);
-			if (dt.Rows.size() == 0)
+			if (dt == null || dt.Rows.size() == 0)
 			{
+				throw new RuntimeException("@没有找到可接受的工作人员。@技术信息：执行的SQL没有发现人员:" + sql);
+			}
+			if(DataType.IsNullOrEmpty(dt.Rows.get(0).getValue(0).toString())){ //增加非空判断
 				throw new RuntimeException("@没有找到可接受的工作人员。@技术信息：执行的SQL没有发现人员:" + sql);
 			}
 			return dt;
@@ -202,7 +212,7 @@ public class FindWorker
 
 					ps = new Paras();
 					ps.SQL = "SELECT " + empFild + ", * FROM " + dtl.getPTable() + " WHERE RefPK=" + dbStr + "OID ORDER BY OID";
-					if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
+					if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.MySQL)
 					{
 						ps.SQL = "SELECT " + empFild + ", A.* FROM " + dtl.getPTable() + " A WHERE RefPK=" + dbStr + "OID ORDER BY OID";
 					}
@@ -274,7 +284,7 @@ public class FindWorker
 					empNo = dr.getValue(0).toString();
 					//查找人员的直属leader
 					sql = "";
-					if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single || SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
+					if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single || bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
 						sql = "SELECT Leader,FK_Dept FROM Port_Emp WHERE No='" + empNo + "'";
 					else
 						sql = "SELECT Leader,FK_Dept FROM Port_Emp WHERE No='" + getWebUser().OrgNo + "_" + empNo + "'";
@@ -339,7 +349,8 @@ public class FindWorker
 				|| town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByFEE
 				|| town.getHisNode().getHisDeliveryWay() == DeliveryWay.PreplaceWokerFix
 				|| town.getHisNode().getHisDeliveryWay() == DeliveryWay.PreplaceWokerFree
-				|| town.getHisNode().getHisDeliveryWay() == DeliveryWay.BySelected_2)
+				|| town.getHisNode().getHisDeliveryWay() == DeliveryWay.BySelected_2
+				|| town.getHisNode().getHisDeliveryWay() == DeliveryWay.BySelected_3)
 		{
 			ps = new Paras();
 			ps.Add("FK_Node", this.town.getHisNode().getNodeID());
@@ -353,7 +364,7 @@ public class FindWorker
 				int i = sas.QueryAccepterPriSetting(this.town.getHisNode().getNodeID());
 				if (i == 0)
 				{
-					if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.BySelected || town.getHisNode().getHisDeliveryWay()  == DeliveryWay.BySelected_2 || town.getHisNode().getHisDeliveryWay() == DeliveryWay.BySelectedForPrj)
+					if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.BySelected || town.getHisNode().getHisDeliveryWay()  == DeliveryWay.BySelected_2 || town.getHisNode().getHisDeliveryWay() == DeliveryWay.BySelectedForPrj || town.getHisNode().getHisDeliveryWay()  == DeliveryWay.BySelected_3)
 					{
 						Node currNode = this.currWn.getHisNode();
 						if (toNode.getItIsResetAccepter() == false && toNode.getHisToNDs().contains("@" + currNode.getNodeID()) == true && currNode.getHisToNDs().contains("@" + toNode.getNodeID()) == true)
@@ -372,8 +383,9 @@ public class FindWorker
 							}
 						}
 						if (town.getHisNode().getHisDeliveryWay()  == DeliveryWay.BySelected_2)
-							throw new Exception("url@./WorkOpt/Accepter.htm?FK_Flow=" + toNode.getFlowNo() + "&FK_Node=" + this.currWn.getHisNode().getNodeID() + "&ToNode=" + toNode.getNodeID() + "&WorkID=" + this.WorkID + "PageName=Accepter");
-
+							throw new Exception("url@./WorkOpt/Accepter.htm?FK_Flow=" + toNode.getFlowNo() + "&FK_Node=" + this.currWn.getHisNode().getNodeID() + "&ToNode=" + toNode.getNodeID() + "&WorkID=" + this.WorkID + "&PageName=Accepter");
+						if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.BySelected_3)
+							throw new Exception("url@./WorkOpt/AccepterByTeam.htm?FK_Flow=" + toNode.getFlowNo() + "&FK_Node=" + this.currWn.getHisNode().getNodeID() + "&ToNode=" + toNode.getNodeID() + "&WorkID=" + this.WorkID + "&PageName=AccepterByTeam&PrjNo="+currWn.getHisGenerWorkFlow().getPrjNo());
 						Selector select = new Selector(toNode.getNodeID());
 						if (select.getSelectorModel() == SelectorModel.GenerUserSelecter || town.getHisNode().getHisDeliveryWay() == DeliveryWay.BySelected)
 						{
@@ -381,7 +393,7 @@ public class FindWorker
 						}
 						else
 						{
-							throw new RuntimeException("url@./WorkOpt/Accepter.htm?FK_Flow=" + toNode.getFlowNo() + "&FK_Node=" + this.currWn.getHisNode().getNodeID() + "&ToNode=" + toNode.getNodeID() + "&WorkID=" + this.WorkID + "PageName=Accepter");
+							throw new RuntimeException("url@./WorkOpt/Accepter.htm?FK_Flow=" + toNode.getFlowNo() + "&FK_Node=" + this.currWn.getHisNode().getNodeID() + "&ToNode=" + toNode.getNodeID() + "&WorkID=" + this.WorkID + "&PageName=Accepter");
 						}
 					}
 					else
@@ -660,7 +672,7 @@ public class FindWorker
 				String ptable = this.currWn.rptGe.getEnMap().getPhysicsTable();
 
 				String emps1 = this.currWn.rptGe.GetValStringByKey(specEmpFields);
-				sql = "SELECT No,Name FROM Port_Emp WHERE No IN (" + DataType.DealFromatSQLWhereIn(emps1) + ")";
+				sql = "SELECT No,Name FROM Port_Emp WHERE No IN (" + bp.da.DataType.DealFromatSQLWhereIn(emps1) + ")";
 				dt = DBAccess.RunSQLReturnTable(sql);
 				if (dt.Rows.size() == 0) {
 					//获得数据.
@@ -1149,7 +1161,7 @@ public class FindWorker
 		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByTeamOnly)
 		{
 			ps = new Paras();
-			sql = "SELECT A.FK_Emp FROM Port_TeamEmp A, WF_NodeTeam B WHERE A.FK_Team=B.FK_Team AND B.FK_Node=" + town.getHisNode().getNodeID();
+			sql = "SELECT A.EmpNo FROM Port_TeamEmp A, WF_NodeTeam B WHERE A.TeamNo=B.FK_Team AND B.FK_Node=" + town.getHisNode().getNodeID();
 			dt = DBAccess.RunSQLReturnTable(sql);
 			if (dt.Rows.size() > 0)
 			{
@@ -1160,7 +1172,7 @@ public class FindWorker
 		}
 		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByTeamOrgOnly)
 		{
-			sql = "SELECT DISTINCT A.FK_Emp FROM Port_TeamEmp A, WF_NodeTeam B  WHERE A.FK_Team=B.FK_Team AND B.FK_Node=" + toNode.getNodeID();
+			sql = "SELECT DISTINCT A.EmpNo FROM Port_TeamEmp A, WF_NodeTeam B  WHERE A.TeamNo=B.FK_Team AND B.FK_Node=" + toNode.getNodeID();
 			dt = DBAccess.RunSQLReturnTable(sql);
 			if (dt.Rows.size() > 0)
 			{
@@ -1172,13 +1184,27 @@ public class FindWorker
 
 		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByTeamDeptOnly)
 		{
-			sql = "SELECT DISTINCT A.FK_Emp FROM Port_TeamEmp A, WF_NodeTeam B, Port_DeptEmp C WHERE A.FK_Emp=C.FK_Emp AND A.FK_Team=B.FK_Team AND B.FK_Node=" + toNode.getNodeID() + " AND C.FK_Dept='" + getWebUser().getDeptNo() + "'";
+			sql = "SELECT DISTINCT A.EmpNo FROM Port_TeamEmp A, WF_NodeTeam B, Port_DeptEmp C WHERE A.EmpNo=C.FK_Emp AND A.TeamNo=B.FK_Team AND B.FK_Node=" + toNode.getNodeID() + " AND C.FK_Dept='" + getWebUser().getDeptNo() + "'";
 			dt = DBAccess.RunSQLReturnTable(sql);
 			if (dt.Rows.size() > 0)
 			{
 				return dt;
 			}
 			throw new Exception("@没有找到可接受的工作人员@节点访问规则错误:节点(" + town.getHisNode().getNodeID() + "," + town.getHisNode().getName() + "), 仅按用户组计算，没有找到人员:SQL=" + sql);
+		}
+
+		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByTeamStationOnly)
+		{
+			String prjNo = currWn.getHisGenerWorkFlow().getPrjNo();
+			if (DataType.IsNullOrEmpty(prjNo))
+				throw new Exception("err@使用用户组绑定的岗位计算，错误:当前获取不到组的信息");
+			sql = "SELECT DISTINCT A.EmpNo FROM Port_TeamEmpStation A, WF_NodeStation B WHERE A.StationNo=B.FK_Station AND A.TeamNo='"+prjNo+"' AND B.FK_Node=" + toNode.getNodeID();
+			dt = DBAccess.RunSQLReturnTable(sql);
+			if (dt.Rows.size() > 0)
+				return dt;
+
+			throw new Exception("@没有找到可接受的工作人员@节点访问规则错误 ByTeamStationOnly :节点(" + town.getHisNode().getNodeID() + "," + town.getHisNode().getName() + "), 仅按用户组绑定的岗位计算，没有找到人员:SQL=" + sql);
+
 		}
 
 		///#endregion
@@ -1345,7 +1371,7 @@ public class FindWorker
 		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByStationOnly)
 		{
 			ps = new Paras();
-			if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 			{
 				//2020-4-25 按照角色倒序排序 修改原因队列模式时，下级角色处理后发给上级角色， 角色越高数值越小
 				sql = "SELECT A.FK_Emp FROM Port_DeptEmpStation A, WF_NodeStation B WHERE A.FK_Station=B.FK_Station AND A.OrgNo=" + dbStr + "OrgNo AND B.FK_Node=" + dbStr + "FK_Node ORDER BY A.FK_Station desc";
@@ -2127,7 +2153,7 @@ public class FindWorker
 
 				//判断是否是最高部门？
 				Dept dept = new Dept(empLeader.getDeptNo());
-				if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+				if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
 				{
 					if (dept.getParentNo().equals("0") == true)
 						break;
@@ -2245,7 +2271,7 @@ public class FindWorker
 
 				//判断是否是最高部门？
 				Dept dept = new Dept(empLeader.getDeptNo());
-				if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+				if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
 				{
 					if (dept.getParentNo().equals("0") == true)
 						break;
@@ -2386,7 +2412,7 @@ public class FindWorker
 
 				//判断是否是最高部门？
 				Dept dept = new Dept(empLeader.getDeptNo());
-				if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+				if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
 				{
 					if (dept.getParentNo().equals("0") == true)
 						break;
@@ -2449,7 +2475,7 @@ public class FindWorker
 
 				//判断是否是最高部门？
 				Dept dept = new Dept(empLeader.getDeptNo());
-				if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+				if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
 				{
 					if (dept.getParentNo().equals("0") == true)
 						break;
@@ -2580,7 +2606,7 @@ public class FindWorker
 				empNo = currWn.getHisWork().GetValStrByKey(sfVal);
 			else
 				empNo = currWn.rptGe.GetValStrByKey(sfVal);
-			Emp emp = new Emp();
+			bp.port.Emp emp = new bp.port.Emp();
 			emp.setUserID(empNo);
 			if (emp.RetrieveFromDBSources() == 0)
 				throw new Exception("err@根据字段值:" + sfVal + "在Port_Emp中没有找到人员信息");
@@ -2730,7 +2756,7 @@ public class FindWorker
 				empNo = currWn.getHisWork().GetValStrByKey(sfVal);
 			else
 				empNo = currWn.rptGe.GetValStrByKey(sfVal);
-			Emp emp = new Emp();
+			bp.port.Emp emp = new bp.port.Emp();
 			emp.setUserID(empNo);
 			if (emp.RetrieveFromDBSources() == 0)
 			{
@@ -2784,7 +2810,7 @@ public class FindWorker
 		if (DataType.IsNullOrEmpty(myEmpNo) == true)
 		{
 			//如果部门的负责人为空，则查找Port_Emp中的Learder信息
-			if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 				sql = "SELECT Leader FROM Port_Emp WHERE UserID='" + empNo + "' AND OrgNo='" + WebUser.getOrgNo() + "'";
 			else
 				sql = "SELECT Leader FROM Port_Emp WHERE No='" + empNo + "'";
@@ -2811,7 +2837,7 @@ public class FindWorker
 		return DBAccess.RunSQLReturnTable(sql);
 	}
 	private DataTable ByDeptShipLeader_Fields(String empNo, String empDept) throws Exception {
-		Dept mydept = new Dept(empDept);
+		bp.port.Dept mydept = new bp.port.Dept(empDept);
 		Paras ps = new Paras();
 		ps.Add("No", empDept);
 		ps.SQL = "SELECT ShipLeader FROM Port_Dept WHERE No='" + empDept + "'";
@@ -2821,7 +2847,7 @@ public class FindWorker
 		{
 			//如果部门的负责人为空，则查找Port_Emp中的Learder信息
 			ps.clear();
-			if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+			if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 				ps.SQL = "SELECT ShipLeader FROM Port_Emp WHERE UserID='" + empNo + "' AND OrgNo='" + WebUser.getOrgNo() + "'";
 			else
 				ps.SQL = "SELECT ShipLeader FROM Port_Emp WHERE No='" + empNo + "'";
@@ -2933,6 +2959,26 @@ public class FindWorker
 			try
 			{
 				re_dt = this.FindByWorkFlowModel();
+				//需要排除禁用的人员
+				String nos = "";
+				for(DataRow dr : re_dt.Rows)
+				{
+					nos += dr.getValue(0) + ",";
+				}
+				nos = "'" + nos.substring(0, nos.length() - 1).replace(",", "','") + "'";
+				DataTable noDT = DBAccess.RunSQLReturnTable("SELECT No From Port_Emp WHERE EmpSta=0 AND No IN(" + nos + ")");
+				DataTable dtt = re_dt.clone();
+				String msg = "";
+				for(DataRow dr : re_dt.Rows)
+				{
+					if (noDT.Select("No='" + dr.getValue(0)+"'").length > 0)
+						dtt.Rows.add(dr);
+					else
+						msg += dr.getValue(0) + ",";
+				}
+				re_dt = dtt.copy();
+				if(re_dt.Rows.size() == 0)
+					throw new Exception("err@未找到接收人:"+msg+"已禁用");
 			}
 			catch(Exception ex)
 			{
@@ -3010,7 +3056,7 @@ public class FindWorker
 
 								//获取角色下的人员
 								String sql = "";
-								if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+								if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
 								{
 									sql = "SELECT FK_Emp FROM Port_DeptEmpStation WHERE FK_Station='" + station + "'";
 								}

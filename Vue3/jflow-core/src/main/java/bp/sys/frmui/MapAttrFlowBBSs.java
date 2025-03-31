@@ -38,9 +38,9 @@ public class MapAttrFlowBBSs extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<MapAttrFlowBBS> ToJavaList()
+	public final java.util.List<MapAttrFlowBBS> ToJavaList()
 	{
-		return (List<MapAttrFlowBBS>)(Object)this;
+		return (java.util.List<MapAttrFlowBBS>)(Object)this;
 	}
 	/** 
 	 转化成list

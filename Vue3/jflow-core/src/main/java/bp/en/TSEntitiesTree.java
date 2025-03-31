@@ -55,9 +55,9 @@ public class TSEntitiesTree extends EntitiesTree
 	 
 	 @return List
 	*/
-	public final List<TSEntityTree> ToJavaList()
+	public final java.util.List<TSEntityTree> ToJavaList()
 	{
-		return (List<TSEntityTree>)(Object)this;
+		return (java.util.List<TSEntityTree>)(Object)this;
 	}
 	/** 
 	 转化成list

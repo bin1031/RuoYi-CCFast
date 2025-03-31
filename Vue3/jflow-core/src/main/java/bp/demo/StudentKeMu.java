@@ -86,7 +86,7 @@ public class StudentKeMu extends EntityMM
 		map.AddTBStringPK(StudentKeMuAttr.FK_Student, null, "学生", false, false,
 				1, 20, 1);
 		map.AddDDLEntitiesPK(StudentKeMuAttr.FK_KeMu, null, "科目",
-				new KeMus(), true);
+				new bp.demo.KeMus(), true);
 		
 		this.set_enMap(map);
 		return this.get_enMap();

@@ -59,9 +59,9 @@ public class SubFlows extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<SubFlow> ToJavaList()
+	public final java.util.List<SubFlow> ToJavaList()
 	{
-		return (List<SubFlow>)(Object)this;
+		return (java.util.List<SubFlow>)(Object)this;
 	}
 	/** 
 	 转化成list

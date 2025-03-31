@@ -48,9 +48,9 @@ public class FrmSubFlows extends Entities
 	 
 	 @return List
 	*/
-	public final List<FrmSubFlow> ToJavaList()
+	public final java.util.List<FrmSubFlow> ToJavaList()
 	{
-		return (List<FrmSubFlow>)(Object)this;
+		return (java.util.List<FrmSubFlow>)(Object)this;
 	}
 
 	/** 

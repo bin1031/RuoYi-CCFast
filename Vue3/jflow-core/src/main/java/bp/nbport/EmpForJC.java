@@ -337,7 +337,7 @@ public class EmpForJC extends EntityNoName {
         map.AddRefMethod(rm);
 
         //平铺模式.
-        map.getAttrsOfOneVSM().AddGroupPanelModel(new TeamEmps(), new Teams(), TeamEmpAttr.FK_Emp, TeamEmpAttr.FK_Team, "标签", TeamAttr.FK_TeamType);
+        map.getAttrsOfOneVSM().AddGroupPanelModel(new TeamEmps(), new Teams(), TeamEmpAttr.EmpNo, TeamEmpAttr.TeamNo, "标签", TeamAttr.TeamTypeNo);
 
 
         ///#endregion 方法.

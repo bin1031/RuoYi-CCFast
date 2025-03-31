@@ -79,7 +79,7 @@ public class GEEntityNoName extends EntityNoName
 			throw new RuntimeException("没有给[" + this.FrmID + "]值，您不能获取它的Map。");
 		}
 		try{
-			this.set_enMap(MapData.GenerHisMap(this.FrmID));
+			this.set_enMap(bp.sys.MapData.GenerHisMap(this.FrmID));
 		}catch(Exception ex){
 
 		}

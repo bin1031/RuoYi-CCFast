@@ -43,7 +43,7 @@ public class PTDBSrcs extends EntitiesMyPK {
      */
     public final List<PTDBSrc> ToJavaList()
     {
-        return (List<PTDBSrc>)(Object)this;
+        return (java.util.List<PTDBSrc>)(Object)this;
     }
     /**
      转化成list

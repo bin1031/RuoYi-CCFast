@@ -33,9 +33,9 @@ public class CollectionFuncs extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<CollectionFunc> ToJavaList()
+	public final java.util.List<CollectionFunc> ToJavaList()
 	{
-		return (List<CollectionFunc>)(Object)this;
+		return (java.util.List<CollectionFunc>)(Object)this;
 	}
 	/** 
 	 转化成list

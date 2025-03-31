@@ -150,12 +150,25 @@ public class PrintTemplate extends EntityMyPK {
         {
             return bytes;
         }
-
-        //如果没有找到，就看看默认的文件是否有.
-        String tempExcel = bp.difference.SystemConfig.getPathOfDataUser() + "FrmVSTOTemplate/" + this.getMyPK() + ".xlsx";
-        if ((new File(tempExcel)).isFile() == false)
+        String tempExcel="";
+         //验证表单类型 Word
+        if (this.getHisPrintFileType() == PrintFileType.Word)
         {
-            tempExcel = bp.difference.SystemConfig.getPathOfDataUser() + "FrmVSTOTemplate/EmptyTemplate.xlsx";
+            //如果没有找到，就看看默认的文件是否有.
+            tempExcel = bp.difference.SystemConfig.getPathOfDataUser() + "FrmVSTOTemplate/" + this.getMyPK() + ".docx";
+            if ((new File(tempExcel)).isFile() == false)
+            {
+                tempExcel = bp.difference.SystemConfig.getPathOfDataUser() + "FrmVSTOTemplate/EmptyTemplate.docx";
+            }
+        } //Excel格式
+        else if (this.getHisPrintFileType()  ==PrintFileType.Excel)
+        {
+            //如果没有找到，就看看默认的文件是否有.
+            tempExcel = bp.difference.SystemConfig.getPathOfDataUser() + "FrmVSTOTemplate/" + this.getMyPK() + ".xlsx";
+            if ((new File(tempExcel)).isFile() == false)
+            {
+                tempExcel = bp.difference.SystemConfig.getPathOfDataUser() + "FrmVSTOTemplate/EmptyTemplate.xlsx";
+            }
         }
         bytes = DataType.ConvertFileToByte(tempExcel);
 

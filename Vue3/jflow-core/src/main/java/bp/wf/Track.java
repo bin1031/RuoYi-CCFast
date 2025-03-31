@@ -7,7 +7,7 @@ import bp.tools.SnowflakeIdGenerator;
 /**
  轨迹
 */
-public class Track extends Entity
+public class Track extends bp.en.Entity
 {
 
 		///#region 基本属性.
@@ -321,7 +321,7 @@ public class Track extends Entity
 		///#region 构造.
 	public String RptName = null;
 	@Override
-	public Map getEnMap() {
+	public bp.en.Map getEnMap() {
 		if (this.get_enMap() != null)
 		{
 			return this.get_enMap();
@@ -636,11 +636,11 @@ public class Track extends Entity
 		{
 			if (bp.web.WebUser.getIsAuthorize())
 			{
-				this.setExer(Glo.DealUserInfoShowModel(bp.web.WebUser.getAuth(), bp.web.WebUser.getAuthName()));
+				this.setExer(bp.wf.Glo.DealUserInfoShowModel(bp.web.WebUser.getAuth(), bp.web.WebUser.getAuthName()));
 			}
 			else
 			{
-				this.setExer(Glo.DealUserInfoShowModel(bp.web.WebUser.getNo(), bp.web.WebUser.getName()));
+				this.setExer(bp.wf.Glo.DealUserInfoShowModel(bp.web.WebUser.getNo(), bp.web.WebUser.getName()));
 			}
 		}
 		this.DoInsert(0);

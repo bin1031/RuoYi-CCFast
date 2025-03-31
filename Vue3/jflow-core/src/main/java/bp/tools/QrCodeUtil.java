@@ -6,10 +6,11 @@ import java.io.OutputStream;
 import java.util.HashMap;
 import java.util.Map;
 import javax.imageio.ImageIO;
-import com.google.zxing.BarcodeFormat;
-import com.google.zxing.EncodeHintType;
-import com.google.zxing.MultiFormatWriter;
+
+import com.google.zxing.*;
+import com.google.zxing.client.j2se.BufferedImageLuminanceSource;
 import com.google.zxing.common.BitMatrix;
+import com.google.zxing.common.HybridBinarizer;
 
 public class QrCodeUtil {
 	public static void main(String[] args) {
@@ -18,7 +19,7 @@ public class QrCodeUtil {
         String fileName = "temp.jpg";
         createQrCode(url, path, fileName,"jpg");
     }
- 
+
     public static String createQrCode(String url, String path, String fileName,String ext) {
         try {
             Map<EncodeHintType, String> hints = new HashMap<>();
@@ -31,30 +32,48 @@ public class QrCodeUtil {
             if (file.exists() || file.createNewFile()) {
                 writeToFile(bitMatrix, ext, file);
             }
- 
+
         } catch (Exception e) {
             e.printStackTrace();
         }
         return null;
     }
- 
+
     static void writeToFile(BitMatrix matrix, String format, File file) throws IOException {
         BufferedImage image = toBufferedImage(matrix);
         if (!ImageIO.write(image, format, file)) {
             throw new IOException("Could not write an image of format " + format + " to " + file);
         }
     }
- 
+
     static void writeToStream(BitMatrix matrix, String format, OutputStream stream) throws IOException {
         BufferedImage image = toBufferedImage(matrix);
         if (!ImageIO.write(image, format, stream)) {
             throw new IOException("Could not write an image of format " + format);
         }
     }
- 
+
+    public static String decodeQRCode(String filePath) {
+        try {
+            // 1. 加载二维码图片
+            BufferedImage image = ImageIO.read(new File(filePath));
+            LuminanceSource source = new BufferedImageLuminanceSource(image);
+            BinaryBitmap bitmap = new BinaryBitmap(new HybridBinarizer(source));
+
+            // 2. 配置解码参数
+            Map<DecodeHintType, Object> hints = new HashMap<>();
+            hints.put(DecodeHintType.CHARACTER_SET, "UTF-8"); // 支持中文
+            // 3. 解析内容
+            Result result = new MultiFormatReader().decode(bitmap, hints);
+            return result.getText();
+        } catch (Exception e) {
+            e.printStackTrace();
+            return "解析失败";
+        }
+    }
     private static final int BLACK = 0xFF000000;
     private static final int WHITE = 0xFFFFFFFF;
- 
+
     private static BufferedImage toBufferedImage(BitMatrix matrix) {
         int width = matrix.getWidth();
         int height = matrix.getHeight();

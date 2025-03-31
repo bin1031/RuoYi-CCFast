@@ -8,14 +8,14 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 
-/** 
+/**
  信息块
 */
 public class WindowTemplate extends EntityNoName
 {
 
 		///#region 权限控制.
-	/** 
+	/**
 	 控制权限
 	*/
 	@Override
@@ -37,7 +37,7 @@ public class WindowTemplate extends EntityNoName
 
 
 		///#region 属性
-	/** 
+	/**
 	 窗口模式
 	*/
 	public final String getWinDocModel() {
@@ -48,7 +48,7 @@ public class WindowTemplate extends EntityNoName
 		this.SetValByKey(WindowTemplateAttr.WinDocModel, value);
 	}
 
-	/** 
+	/**
 	 更多的URL
 	*/
 	public final String getMoreUrl()  {
@@ -57,7 +57,7 @@ public class WindowTemplate extends EntityNoName
 	public final void setMoreUrl(String value)  {
 		this.SetValByKey(WindowTemplateAttr.MoreUrl, value);
 	}
-	/** 
+	/**
 	 更多标签
 	*/
 	public final String getMoreLab()  {
@@ -90,11 +90,11 @@ public class WindowTemplate extends EntityNoName
 	public final void setMoreLinkModel(int value)  {
 		this.SetValByKey(WindowTemplateAttr.MoreLinkModel, value);
 	}
-	/** 
+	/**
 	 标题
 	*/
 
-	/** 
+	/**
 	 用户是否可以删除
 	*/
 	public final boolean getItIsDel() {
@@ -103,7 +103,7 @@ public class WindowTemplate extends EntityNoName
 	public final void setItIsDel(boolean value)  {
 		this.SetValByKey(WindowTemplateAttr.IsDel, value);
 	}
-	/** 
+	/**
 	 是否禁用?
 	*/
 	public final boolean getItIsEnable() {
@@ -113,7 +113,7 @@ public class WindowTemplate extends EntityNoName
 		this.SetValByKey(WindowTemplateAttr.IsEnable, value);
 	}
 
-	/** 
+	/**
 	 打开方式
 	*/
 	public final int getOpenWay() {
@@ -122,7 +122,7 @@ public class WindowTemplate extends EntityNoName
 	public final void setOpenWay(int value)  {
 		this.SetValByKey(WindowTemplateAttr.OpenWay, value);
 	}
-	/** 
+	/**
 	 顺序号
 	*/
 	public final int getIdx() {
@@ -149,12 +149,24 @@ public class WindowTemplate extends EntityNoName
 	public final void setDocs(String value)  {
 		this.SetValByKey(WindowTemplateAttr.Docs, value);
 	}
-	/** 
+	/**
+	 数据源
+	 */
+	public final String getDBSrc()
+	{
+		return this.GetValStrByKey(WindowTemplateAttr.DBSrc);
+	}
+	public final void setDBSrc(String value)
+	{
+		this.SetValByKey(WindowTemplateAttr.DBSrc, value);
+	}
+
+	/**
 	 获取参数化的字符串
-	 
+
 	 @param stringInput
 	 @param dr
-	 @return 
+	 @return
 	*/
 	private String GetParameteredString(String stringInput, DataRow dr)
 	{
@@ -177,15 +189,15 @@ public class WindowTemplate extends EntityNoName
 
 
 		///#region 构造方法
-	/** 
+	/**
 	 信息块
 	*/
 	public WindowTemplate()
 	{
 	}
-	/** 
+	/**
 	 信息块
-	 
+
 	 @param no
 	*/
 	public WindowTemplate(String no) throws Exception
@@ -193,7 +205,7 @@ public class WindowTemplate extends EntityNoName
 		this.setNo(no);
 		this.Retrieve();
 	}
-	/** 
+	/**
 	 EnMap
 	*/
 	@Override
@@ -281,9 +293,13 @@ public class WindowTemplate extends EntityNoName
 
 		map.AddDDLSysEnum(WindowTemplateAttr.DefaultChart, 0, "默认显示图形", true, true, WindowTemplateAttr.DefaultChart, "@0=饼图@1=折线图@2=柱状图@3=显示环形图");
 
-
+		map.AddTBStringDoc(WindowTemplateAttr.C0Ens, null, "列0外键数据(可选)", true, false, true);
+		map.AddTBStringDoc(WindowTemplateAttr.C1Ens, null, "列1外键数据(可选)", true, false, true);
+		map.AddTBStringDoc(WindowTemplateAttr.C2Ens, null, "列2外键数据(可选)", true, false, true);
+		map.AddTBStringDoc(WindowTemplateAttr.C3Ens, null, "列3外键数据(可选)", true, false, true);
 			///#endregion 多图形展示.
 
+		map.AddTBString(WindowTemplateAttr.DBSrc, null, "数据源", true, false, 0, 100, 20);
 
 
 		this.set_enMap(map);

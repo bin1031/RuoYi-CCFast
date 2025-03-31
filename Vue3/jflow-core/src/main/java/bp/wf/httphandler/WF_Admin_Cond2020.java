@@ -140,7 +140,7 @@ public class WF_Admin_Cond2020 extends bp.difference.handler.DirectoryPageBase
 		}
 		catch (RuntimeException ex)
 		{
-			return "不符合规范:" + str;
+			return "err@不符合规范:" + str;
 		}
 	}
 	/**

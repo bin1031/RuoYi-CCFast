@@ -64,9 +64,9 @@ public class GEEntityWordFrms extends EntitiesOID
 	 
 	 @return List
 	*/
-	public final List<GEEntityWordFrm> ToJavaList()
+	public final java.util.List<GEEntityWordFrm> ToJavaList()
 	{
-		return (List<GEEntityWordFrm>)(Object)this;
+		return (java.util.List<GEEntityWordFrm>)(Object)this;
 	}
 	/** 
 	 转化成list

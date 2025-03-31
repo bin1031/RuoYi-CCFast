@@ -34,9 +34,9 @@ public class SFColumns extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<SFColumn> ToJavaList()
+	public final java.util.List<SFColumn> ToJavaList()
 	{
-		return (List<SFColumn>)(Object)this;
+		return (java.util.List<SFColumn>)(Object)this;
 	}
 	/** 
 	 转化成list

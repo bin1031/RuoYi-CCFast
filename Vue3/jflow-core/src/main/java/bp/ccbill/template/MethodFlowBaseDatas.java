@@ -35,9 +35,9 @@ public class MethodFlowBaseDatas extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<MethodFlowBaseData> ToJavaList()
+	public final java.util.List<MethodFlowBaseData> ToJavaList()
 	{
-		return (List<MethodFlowBaseData>)(Object)this;
+		return (java.util.List<MethodFlowBaseData>)(Object)this;
 	}
 	/** 
 	 转化成list

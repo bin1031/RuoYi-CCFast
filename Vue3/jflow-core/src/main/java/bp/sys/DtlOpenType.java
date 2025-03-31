@@ -32,7 +32,7 @@ public enum DtlOpenType
 	*/
 	RootFlowWorkID(7);
 
-	public static final int SIZE = Integer.SIZE;
+	public static final int SIZE = java.lang.Integer.SIZE;
 
 	private int intValue;
 

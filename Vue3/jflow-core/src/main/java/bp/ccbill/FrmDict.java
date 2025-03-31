@@ -273,8 +273,8 @@ public class FrmDict extends EntityNoName
 			///#region 实体表单.
 		map.AddGroupAttr("实体表单", "");
 
-		map.AddDDLSysEnum(FrmDictAttr.EntityType, 0, "业务类型", true, false, FrmDictAttr.EntityType, "@0=独立表单@1=单据@2=编号名称实体@3=树结构实体");
-		map.SetHelperAlert(FrmDictAttr.EntityType, "该实体的类型,@0=单据@1=编号名称实体@2=树结构实体.");
+		map.AddDDLSysEnum(FrmDictAttr.EntityType, 0, "业务类型", true, false, FrmDictAttr.EntityType, "@0=独立表单@1=单据@2=Dict实体@3=Tree实体@5=EntityNoName实体@100=数据源实体");
+		map.SetHelperAlert(FrmDictAttr.EntityType, "该实体的类型,@0=独立表单@1=单据@2=Dict实体@3=Tree实体@5=EntityNoName实体@100=数据源实体.");
 
 		map.AddTBString(FrmDictAttr.BillNoFormat, null, "实体编号规则", true, false, 0, 100, 20, true);
 		map.SetHelperAlert(FrmDictAttr.BillNoFormat, "\t\n实体编号规则: \t\n 2标识:01,02,03等, 3标识:001,002,003,等..");
@@ -715,7 +715,7 @@ public class FrmDict extends EntityNoName
 			collection.setMark("Delete");
 			collection.setNo(collection.getFrmID() + "_" + collection.getMethodID());
 			collection.SetValByKey("Idx", 2);
-			collection.SetPara("EnName","TS.CCBill.CollectionDelete");
+//			collection.SetPara("EnName","TS.CCBill.CollectionDelete");
 			collection.Insert();
 
 			//导入
@@ -753,6 +753,16 @@ public class FrmDict extends EntityNoName
 		collection.SetValByKey("Idx", 4);
 		collection.Insert();
 
+		collection = new Collection();
+		collection.setFrmID(this.getNo());
+		collection.setMethodID("RPT");
+		collection.setName("报表");
+		collection.setMethodModel("RPT");
+		collection.setMark("RPT");
+		collection.setNo(collection.getFrmID() + "_" + collection.getMethodID());
+		collection.SetValByKey("Idx", 8);
+		collection.SetValByKey("IsEnable", false);
+		collection.Insert();
 
 
 	}

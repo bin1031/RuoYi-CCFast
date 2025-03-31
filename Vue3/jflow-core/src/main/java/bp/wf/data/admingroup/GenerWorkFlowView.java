@@ -362,7 +362,7 @@ public class GenerWorkFlowView extends Entity
 	 重写基类方法
 	*/
 	@Override
-	public Map getEnMap() {
+	public bp.en.Map getEnMap() {
 		if (this.get_enMap() != null)
 		{
 			return this.get_enMap();

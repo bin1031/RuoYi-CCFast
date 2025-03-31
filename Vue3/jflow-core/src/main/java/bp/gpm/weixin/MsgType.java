@@ -18,11 +18,11 @@ public enum MsgType
 	news(5),
 	mapnews(6);
 
-	public static final int SIZE = Integer.SIZE;
+	public static final int SIZE = java.lang.Integer.SIZE;
 
 	private int intValue;
-	private static HashMap<Integer, MsgType> mappings;
-	private static HashMap<Integer, MsgType> getMappings()
+	private static java.util.HashMap<Integer, MsgType> mappings;
+	private static java.util.HashMap<Integer, MsgType> getMappings()
 	{
 		if (mappings == null)
 		{
@@ -30,7 +30,7 @@ public enum MsgType
 			{
 				if (mappings == null)
 				{
-					mappings = new HashMap<Integer, MsgType>();
+					mappings = new java.util.HashMap<Integer, MsgType>();
 				}
 			}
 		}

@@ -26,7 +26,7 @@ public class WF_WorkOpt_Selecter extends bp.difference.handler.DirectoryPageBase
 	{
 		String staNo = this.GetRequestVal("StaNo");
 		String sql = "";
-		if (Glo.getCCBPMRunModel() == CCBPMRunModel.Single)
+		if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.Single)
 		{
 			sql = "SELECT A.No, A.Name,A.FK_Dept FROM Port_Emp A, Port_DeptEmpStation B WHERE A.No=B.FK_Emp AND B.FK_Station='" + staNo + "'";
 		}
@@ -46,7 +46,7 @@ public class WF_WorkOpt_Selecter extends bp.difference.handler.DirectoryPageBase
 	{
 		String TeamNo = this.GetRequestVal("TeamNo");
 		String sql = "";
-		if (Glo.getCCBPMRunModel() == CCBPMRunModel.Single)
+		if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.Single)
 		{
 			sql = "SELECT A.No, A.Name,A.FK_Dept FROM Port_Emp A, Port_TeamEmp B WHERE A.No=B.FK_Emp AND B.FK_Team='" + TeamNo + "'";
 		}

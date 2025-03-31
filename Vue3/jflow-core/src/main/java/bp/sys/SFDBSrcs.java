@@ -1,5 +1,8 @@
 package bp.sys;
 
+import bp.da.DBAccess;
+import bp.da.DataTable;
+import bp.da.DataType;
 import bp.en.*;
 import java.util.*;
 
@@ -41,6 +44,34 @@ public class SFDBSrcs extends EntitiesNoName
 		}
 		return i;
 	}
+	public static String RunSQLReturnTableJson(String sql) throws Exception {
+		return RunSQLReturnTableJson(sql, "local");
+	}
+
+	public static String RunSQLReturnTableJson(String sql, String sfDBSrcNo) throws Exception {
+		if (DataType.IsNullOrEmpty(sql))
+		{
+			return "[]";
+		}
+		DataTable dt = SFDBSrcs.RunSQLReturnTable(sql, sfDBSrcNo);
+		return bp.tools.Json.ToJson(dt);
+	}
+	public static DataTable RunSQLReturnTable(String sql) throws Exception {
+		return RunSQLReturnTable(sql, "local");
+	}
+
+	public static DataTable RunSQLReturnTable(String sql, String sfDBSrcNo) throws Exception {
+		sql = sql.replace("~", "'");
+
+		if (DataType.IsNullOrEmpty(sfDBSrcNo) == true || sfDBSrcNo.toLowerCase().equals("local") == true)
+		{
+			return DBAccess.RunSQLReturnTable(sql);
+		}
+
+		SFDBSrc src = new SFDBSrc(sfDBSrcNo);
+		return src.RunSQLReturnTable(sql);
+	}
+
 	/** 
 	 查询数据源
 	 
@@ -63,7 +94,7 @@ public class SFDBSrcs extends EntitiesNoName
 	*/
 	public final int RetrieveWCSrc() throws Exception {
 		QueryObject qo = new QueryObject(this);
-		qo.AddWhere(SFDBSrcAttr.DBSrcType, "= ", DBSrcType.WebServices);
+		qo.AddWhere(SFDBSrcAttr.DBSrcType, "= ", bp.sys.DBSrcType.WebServices);
 		int i = qo.DoQuery();
 		if (i == 0)
 		{
@@ -78,9 +109,9 @@ public class SFDBSrcs extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<SFDBSrc> ToJavaList()
+	public final java.util.List<SFDBSrc> ToJavaList()
 	{
-		return (List<SFDBSrc>)(Object)this;
+		return (java.util.List<SFDBSrc>)(Object)this;
 	}
 	/** 
 	 转化成list

@@ -35,7 +35,8 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase {
 
     private String ImpData_DoneMyPK(Entities ens, DataTable dt) throws Exception {
         //错误信息
-        String errInfo = "";
+        StringBuilder errInfo = new StringBuilder();
+        StringBuilder successInfo = new StringBuilder();
         EntityMyPK en = (EntityMyPK) ens.getNewEntity();
         //定义属性.
         Attrs attrs = en.getEnMap().getAttrs();
@@ -49,20 +50,19 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase {
         //清空方式导入.
         int count = 0; //导入的行数
         int changeCount = 0; //更新数据的行数
-        String successInfo = "";
         if (impWay == 0) {
             ens.ClearTable();
             for (DataRow dr : dt.Rows) {
                 en = (EntityMyPK) ens.getNewEntity();
                 //给实体赋值
-                errInfo += dr2Entity("", dr, attrs, en, dt, 0, refPK,refPKVal, errInfo);
+                errInfo.append(SetEntityAttrVal("", dr, attrs, en, dt, 0, refPK,refPKVal));
 //                errInfo += SetEntityAttrVal("", dr, attrs, en, dt, 0);
                 //获取PKVal
                 en.setPKVal(en.InitMyPKVals());
                 if (en.RetrieveFromDBSources() == 0) {
                     en.Insert();
                     count++;
-                    successInfo += "&nbsp;&nbsp;<span>MyPK=" + en.getPKVal() + "的导入成功</span><br/>";
+                    successInfo.append("&nbsp;&nbsp;<span>MyPK=").append(en.getPKVal()).append("的导入成功</span><br/>");
                 }
 
             }
@@ -73,19 +73,19 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase {
                 en = (EntityMyPK) ens.getNewEntity();
                 //给实体赋值
 //                errInfo += SetEntityAttrVal("", dr, attrs, en, dt, 1);
-                errInfo += dr2Entity("", dr, attrs, en, dt, 1, refPK,refPKVal, errInfo);
+                errInfo.append(SetEntityAttrVal("", dr, attrs, en, dt, 1, refPK,refPKVal));
                 //获取PKVal
                 en.setPKVal(en.InitMyPKVals());
                 if (en.RetrieveFromDBSources() == 0) {
                     en.Insert();
                     count++;
-                    successInfo += "&nbsp;&nbsp;<span>MyPK=" + en.getPKVal() + "的导入成功</span><br/>";
+                    successInfo.append("&nbsp;&nbsp;<span>MyPK=").append(en.getPKVal()).append("的导入成功</span><br/>");
                 } else {
                     changeCount++;
                     //给实体赋值
-                    errInfo += dr2Entity("", dr, attrs, en, dt, 1, refPK,refPKVal, errInfo);
+                    errInfo.append(SetEntityAttrVal("", dr, attrs, en, dt, 1, refPK,refPKVal));
 //                    SetEntityAttrVal("", dr, attrs, en, dt, 1);
-                    successInfo += "&nbsp;&nbsp;<span>MyPK=" + en.getPKVal() + "的更新成功</span><br/>";
+                    successInfo.append("&nbsp;&nbsp;<span>MyPK=").append(en.getPKVal()).append("的更新成功</span><br/>");
                 }
             }
         }
@@ -94,26 +94,6 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase {
 
         return "errInfo=" + errInfo + "@Split" + "count=" + count + "@Split" + "successInfo=" + successInfo + "@Split" + "changeCount=" + changeCount;
     }
-
-
-    private String dr2Entity(String no, DataRow dr, Attrs attrs, Entity en, DataTable dt, int saveType, String refPK, String refPKVal, String errInfo) throws Exception {
-        // 处理外建字段
-        for(Attr attr : attrs) {
-            if(!attr.getKey().endsWith("T")) continue;
-            String ref_attr_key = attr.getKey().substring(0, attr.getKey().length() - 1);
-            attrs.stream()
-                    .filter(at -> at.getKey().equals(ref_attr_key))
-                    .findFirst()
-                    .ifPresent(refAttr -> attr.setDesc(refAttr.getDesc()));
-        }
-        if (StringUtils.isNotBlank(refPK) && StringUtils.isNotBlank(refPKVal)) {
-            errInfo += SetEntityAttrValExt(no, dr, attrs, en, dt, saveType, refPK, refPKVal);
-        } else {
-            errInfo += SetEntityAttrVal(no, dr, attrs, en, dt, saveType);
-        }
-        return errInfo;
-    }
-
     /**
      * 执行导入
      *
@@ -133,7 +113,7 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase {
                 return "err@请选择要导入的数据信息。";
         }
 
-        String errInfo = "";
+        StringBuilder errInfo = new StringBuilder();
 
         String ext = ".xls";
         String fileName = "";
@@ -207,7 +187,17 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase {
         //定义属性.
         Attrs attrs = en.getEnMap().getAttrs();
 
+        // 处理外建字段
+        for(Attr _attr : attrs) {
+            if(!attr.getKey().endsWith("T")) continue;
+            String ref_attr_key = attr.getKey().substring(0, attr.getKey().length() - 1);
+            attrs.stream()
+                    .filter(at -> at.getKey().equals(ref_attr_key))
+                    .findFirst()
+                    .ifPresent(refAttr -> _attr.setDesc(refAttr.getDesc()));
+        }
         int impWay = this.GetRequestValInt("ImpWay");
+
 
 
         ///#region 清空方式导入.
@@ -228,11 +218,11 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase {
                     no = en.GenerNewNoByKey("No");
                 }
 
-                Entity tempVar = ens.getNewEntity();
+                bp.en.Entity tempVar = ens.getNewEntity();
                 EntityNoName myen = tempVar instanceof EntityNoName ? (EntityNoName) tempVar : null;
                 myen.setNo(no);
                 if (myen.getIsExits()) {
-                    errInfo += "err@编号[" + no + "][" + name + "]重复.";
+                    errInfo.append("err@编号[").append(no).append("][").append(name).append("]重复.");
                     continue;
                 }
 
@@ -240,7 +230,7 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase {
 
                 en = ens.getNewEntity();
                 //给实体赋值
-                errInfo += dr2Entity(no, dr, attrs, en, dt, 0, refPK, refPKVal, errInfo);
+                errInfo.append(SetEntityAttrVal(no, dr, attrs, en, dt, 0, refPK, refPKVal));
                 count++;
                 successInfo += "&nbsp;&nbsp;<span>" + noColName + "为" + no + "," + nameColName + "为" + name + "的导入成功</span><br/>";
             }
@@ -261,12 +251,12 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase {
                 if (DataType.IsNullOrEmpty(no)) {
                     no = en.GenerNewNoByKey("No");
                 }
-                Entity tempVar2 = ens.getNewEntity();
+                bp.en.Entity tempVar2 = ens.getNewEntity();
                 EntityNoName myen = tempVar2 instanceof EntityNoName ? (EntityNoName) tempVar2 : null;
                 myen.setNo(no);
                 if (myen.getIsExits()) {
                     //给实体赋值
-                    errInfo += dr2Entity(no, dr, attrs, en, dt, 1, refPK, refPKVal, errInfo);
+                    errInfo.append(SetEntityAttrVal(no, dr, attrs, en, dt, 1, refPK, refPKVal));
                     changeCount++;
                     successInfo += "&nbsp;&nbsp;<span>" + noColName + "为" + no + "," + nameColName + "为" + name + "的更新成功</span><br/>";
                     continue;
@@ -274,19 +264,17 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase {
                 myen.setName(name);
 
                 //给实体赋值
-                errInfo += dr2Entity(no, dr, attrs, en, dt, 0, refPK, refPKVal, errInfo);
+                errInfo.append(SetEntityAttrVal(no, dr, attrs, en, dt, 0, refPK, refPKVal));
                 count++;
                 successInfo += "&nbsp;&nbsp;<span>" + noColName + "为" + no + "," + nameColName + "为" + name + "的导入成功</span><br/>";
             }
         }
-
         ///#endregion
-
         return "errInfo=" + errInfo + "@Split" + "count=" + count + "@Split" + "successInfo=" + successInfo + "@Split" + "changeCount=" + changeCount;
     }
 
-    private String SetEntityAttrVal(String no, DataRow dr, Attrs attrs, Entity en, DataTable dt, int saveType) throws Exception {
-        String errInfo = "";
+    private String SetEntityAttrVal(String no, DataRow dr, Attrs attrs, Entity en, DataTable dt, int saveType,String refPK, String refPKVal) throws Exception {
+        StringBuilder errInfo = new StringBuilder();
         //按照属性赋值.
         for (Attr item : attrs) {
             if (Objects.equals(item.getKey(), "No")) {
@@ -297,8 +285,6 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase {
                 en.SetValByKey(item.getKey(), dr.getValue(item.getDesc()).toString());
                 continue;
             }
-
-
             if (dt.Columns.contains(item.getDesc()) == false) {
                 continue;
             }
@@ -311,7 +297,7 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase {
                 int i = se.Retrieve(SysEnumAttr.EnumKey, item.getUIBindKey(), SysEnumAttr.Lab, val);
 
                 if (i == 0) {
-                    errInfo += "err@枚举[" + item.getKey() + "][" + item.getDesc() + "]，值[" + val + "]不存在.";
+                    errInfo.append("err@枚举[").append(item.getKey()).append("][").append(item.getDesc()).append("]，值[").append(val).append("]不存在.");
                     continue;
                 }
 
@@ -325,12 +311,12 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase {
                 Entity attrEn = item.getHisFKEn();
                 int i = attrEn.Retrieve("Name", val);
                 if (i == 0) {
-                    errInfo += "err@外键[" + item.getKey() + "][" + item.getDesc() + "]，值[" + val + "]不存在.";
+                    errInfo.append("err@外键[").append(item.getKey()).append("][").append(item.getDesc()).append("]，值[").append(val).append("]不存在.");
                     continue;
                 }
 
                 if (i != 1) {
-                    errInfo += "err@外键[" + item.getKey() + "][" + item.getDesc() + "]，值[" + val + "]重复..";
+                    errInfo.append("err@外键[").append(item.getKey()).append("][").append(item.getDesc()).append("]，值[").append(val).append("]重复..");
                     continue;
                 }
 
@@ -353,7 +339,9 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase {
             String myval = dr.getValue(item.getDesc()).toString();
             en.SetValByKey(item.getKey(), myval);
         }
-
+        if (StringUtils.isNotBlank(refPK) && StringUtils.isNotBlank(refPKVal)) {
+            en.SetValByKey(refPK, refPKVal);
+        }
         try {
             if (en.getItIsNoEntity() == true) {
                 if (saveType == 0) {
@@ -366,98 +354,8 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase {
         } catch (RuntimeException ex) {
             return "err@" + ex.getMessage();
         }
-
-        return errInfo;
+        return errInfo.toString();
     }
-
-
-    private String SetEntityAttrValExt(String no, DataRow dr, Attrs attrs, Entity en, DataTable dt, int saveType, String refPK, String refPKVal) throws Exception {
-        String errInfo = "";
-        //按照属性赋值.
-        for (Attr item : attrs) {
-            if (Objects.equals(item.getKey(), "No")) {
-                en.SetValByKey(item.getKey(), no);
-                continue;
-            }
-            if (Objects.equals(item.getKey(), "Name")) {
-                en.SetValByKey(item.getKey(), dr.getValue(item.getDesc()).toString());
-                continue;
-            }
-
-
-            if (dt.Columns.contains(item.getDesc()) == false) {
-                continue;
-            }
-
-            //枚举处理.
-            if (item.getMyFieldType() == FieldType.Enum) {
-                String val = dr.getValue(item.getDesc()).toString();
-
-                SysEnum se = new SysEnum();
-                int i = se.Retrieve(SysEnumAttr.EnumKey, item.getUIBindKey(), SysEnumAttr.Lab, val);
-
-                if (i == 0) {
-                    errInfo += "err@枚举[" + item.getKey() + "][" + item.getDesc() + "]，值[" + val + "]不存在.";
-                    continue;
-                }
-
-                en.SetValByKey(item.getKey(), se.getIntKey());
-                continue;
-            }
-
-            //外键处理.
-            if (item.getMyFieldType() == FieldType.FK) {
-                String val = dr.getValue(item.getDesc()).toString();
-                Entity attrEn = item.getHisFKEn();
-                int i = attrEn.Retrieve("Name", val);
-                if (i == 0) {
-                    errInfo += "err@外键[" + item.getKey() + "][" + item.getDesc() + "]，值[" + val + "]不存在.";
-                    continue;
-                }
-
-                if (i != 1) {
-                    errInfo += "err@外键[" + item.getKey() + "][" + item.getDesc() + "]，值[" + val + "]重复..";
-                    continue;
-                }
-
-                //把编号值给他.
-                en.SetValByKey(item.getKey(), attrEn.GetValByKey("No"));
-//                en.SetValByKey(item.getKey() + "T", attrEn.GetValByKey("Name"));
-                continue;
-            }
-
-            // boolean类型的处理..
-            if (item.getMyDataType() == DataType.AppBoolean) {
-                String val = dr.getValue(item.getDesc()).toString();
-                if (Objects.equals(val, "是") || Objects.equals(val, "有")) {
-                    en.SetValByKey(item.getKey(), 1);
-                } else {
-                    en.SetValByKey(item.getKey(), 0);
-                }
-                continue;
-            }
-
-            String myval = dr.getValue(item.getDesc()).toString();
-            en.SetValByKey(item.getKey(), myval);
-        }
-
-        en.SetValByKey(refPK, refPKVal);
-        try {
-            if (en.getItIsNoEntity() == true) {
-                if (saveType == 0) {
-                    en.Insert();
-                } else {
-                    en.Update();
-                }
-            }
-
-        } catch (RuntimeException ex) {
-            return "err@" + ex.getMessage();
-        }
-
-        return errInfo;
-    }
-
     /**
      * 构造函数
      */
@@ -721,7 +619,7 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase {
                             str += se.getIntKey() + "&nbsp;" + se.getLab() + ",";
                         }
                         html += "<td>" + str + defVal + "</td>";
-                    } catch (Exception e) {
+                    } catch (java.lang.Exception e) {
                         html += "<td>" + defVal + "</td>";
 
                     }
@@ -800,7 +698,7 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase {
                             str += se.getIntKey() + "&nbsp;" + se.getLab() + ",";
                         }
                         html += "<td>" + str + "</td>";
-                    } catch (Exception e) {
+                    } catch (java.lang.Exception e) {
                         html += "<td>未使用</td>";
 
                     }
@@ -913,7 +811,7 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase {
                 if (en == null) {
                     continue;
                 }
-            } catch (Exception e) {
+            } catch (java.lang.Exception e) {
                 continue;
             }
 
@@ -927,7 +825,7 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase {
             dr.setValue("No", en.toString());
             try {
                 dr.setValue("EnsName", en.GetNewEntities().toString());
-            } catch (Exception e2) {
+            } catch (java.lang.Exception e2) {
                 dr.setValue("EnsName", en.toString() + "s");
             }
             dr.setValue("Name", en.getEnMap().getEnDesc());

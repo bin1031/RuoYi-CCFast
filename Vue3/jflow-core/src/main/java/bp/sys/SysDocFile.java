@@ -286,7 +286,7 @@ public class SysDocFile extends EntityMyPK
 		{
 			return DataType.ReadTextFile(bp.difference.SystemConfig.getPathOfFDB() + enName + "/" + pkVal + ".fdb");
 		}
-		catch (Exception e)
+		catch (java.lang.Exception e)
 		{
 			return null;
 		}
@@ -297,7 +297,7 @@ public class SysDocFile extends EntityMyPK
 		  {
 		return DataType.ReadTextFile(bp.difference.SystemConfig.getPathOfFDB() + enName + "/" + pkVal + ".fdb");
 		  }
-		  catch (Exception e)
+		  catch (java.lang.Exception e)
 		  {
 			  return null;
 		  }

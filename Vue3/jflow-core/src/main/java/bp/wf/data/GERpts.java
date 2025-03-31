@@ -7,7 +7,7 @@ import java.util.*;
 /** 
  报表s
 */
-public class GERpts extends EntitiesOID
+public class GERpts extends bp.en.EntitiesOID
 {
 	/** 
 	 报表s
@@ -32,9 +32,9 @@ public class GERpts extends EntitiesOID
 	 
 	 @return List
 	*/
-	public final List<GERpt> ToJavaList()
+	public final java.util.List<GERpt> ToJavaList()
 	{
-		return (List<GERpt>)(Object)this;
+		return (java.util.List<GERpt>)(Object)this;
 	}
 	/** 
 	 转化成list

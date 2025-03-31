@@ -30,7 +30,7 @@ public class CCFormAPI
 			"{\"regName\":\"日期\",\"dataType\":\"6\"}," +
 			"{\"regName\":\"时间\",\"dataType\":\"7\"}," +
 			"{\"regName\":\"长|宽|高|公斤|斤|率|重|公里|里程|千克\",\"dataType\":\"3\"}," +
-			"{\"regName\":\"个|量|数|台|张|分数|分|只|件|把|张|条|双|瓶|盒|袋|堆|群|串|溜|阵|批|幅|截|缕|抹|丝|毫|点|滴|片|粒|颗|瓣|丛|簇\",\"dataType\":\"2\"}," +
+			"{\"regName\":\"个|量|数|台|张|分数|分|只|件|把|张|条|双|瓶|盒|袋|堆|群|串|溜|阵|批|幅|截|缕|抹|丝|毫|点|滴|片|粒|颗|瓣|丛|龄|簇\",\"dataType\":\"2\"}," +
 			"{\"regName\":\"否|是|是否\",\"dataType\":\"4\"}]";
 
 	// //后置提示endLab图标let icon提示tip;
@@ -680,7 +680,7 @@ public class CCFormAPI
 		{
 			nodeid = Integer.parseInt(frmID);
 		}
-		catch (Exception e)
+		catch (java.lang.Exception e)
 		{
 			//转化不成功就是不是节点表单字段.
 			return "error:只能节点表单才可以使用审核分组组件。";
@@ -1759,7 +1759,7 @@ public class CCFormAPI
 		obj.DoQuery(SysEnumMainAttr.No, pageSize, pageNumber);
 
 		//转化成json.
-		return Json.ToJson(sftables.ToDataTableField());
+		return bp.tools.Json.ToJson(sftables.ToDataTableField());
 		// return BP.Tools.Entitis2Json.ConvertEntitis2GridJsonOnlyData(sftables, RowCount);
 	}
 	/**

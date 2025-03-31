@@ -43,9 +43,9 @@ public class FrmTracks extends Entities
 	 
 	 @return List
 	*/
-	public final List<FrmTrack> ToJavaList()
+	public final java.util.List<FrmTrack> ToJavaList()
 	{
-		return (List<FrmTrack>)(Object)this;
+		return (java.util.List<FrmTrack>)(Object)this;
 	}
 
 	/** 

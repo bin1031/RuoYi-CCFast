@@ -416,7 +416,7 @@ public class Monitor extends Entity
 	 重写基类方法
 	*/
 	@Override
-	public Map getEnMap()
+	public bp.en.Map getEnMap()
 	{
 		if (this.get_enMap() != null)
 		{
@@ -463,7 +463,7 @@ public class Monitor extends Entity
 		rm.Icon = "../../WF/Img/Btn/CC.gif";
 		rm.Title = "移交";
 		rm.ClassMethodName = this.toString() + ".DoShift";
-		rm.getHisAttrs().AddDDLEntities("ToEmp", null, "移交给:", new MyDeptEmps(),true);
+		rm.getHisAttrs().AddDDLEntities("ToEmp", null, "移交给:", new bp.wf.data.MyDeptEmps(),true);
 		rm.getHisAttrs().AddTBString("Note", null, "移交原因", true, false, 0, 300, 100);
 		map.AddRefMethod(rm);
 

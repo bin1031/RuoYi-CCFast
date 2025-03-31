@@ -88,9 +88,9 @@ public class Directions extends Entities
 	 
 	 @return List
 	*/
-	public final List<Direction> ToJavaList()
+	public final java.util.List<Direction> ToJavaList()
 	{
-		return (List<Direction>)(Object)this;
+		return (java.util.List<Direction>)(Object)this;
 	}
 	/** 
 	 转化成list

@@ -1119,7 +1119,7 @@ public class SqlBuilder  implements Serializable {
                     if (attr.getMyDataType() == DataType.AppInt) {
                         from = from + " LEFT OUTER JOIN " + table + " AS " + tableAttr + " ON ISNULL( " + enTable + "." + attr.getField() + ", " + en.GetValIntByKey(attr.getKey()) + ")=" + tableAttr + "." + noCol;
                     } else {
-                        if (table.equals("Port_Emp") == true && SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+                        if (table.equals("Port_Emp") == true && bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
                             from = from + " LEFT OUTER JOIN " + table + " AS " + tableAttr + " ON ISNULL( " + enTable + "." + attr.getField() + ", '" + en.GetValByKey(attr.getKey()) + "')=" + tableAttr + ".UserID AND " + tableAttr + ".OrgNo = '" + WebUser.getOrgNo() + "' ";
                         else
                             from = from + " LEFT OUTER JOIN " + table + " AS " + tableAttr + " ON ISNULL( " + enTable + "." + attr.getField() + ", '" + en.GetValByKey(attr.getKey()) + "')=" + tableAttr + "." + noCol;
@@ -1131,7 +1131,7 @@ public class SqlBuilder  implements Serializable {
                     if (attr.getMyDataType() == DataType.AppInt) {
                         from = from + " LEFT OUTER JOIN " + table + " AS " + tableAttr + " ON ISNULL( " + enTable + "." + attr.getField() + ", " + en.GetValIntByKey(attr.getKey()) + ")=" + tableAttr + "." + en1.getEnMap().GetFieldByKey(attr.getUIRefKeyValue());
                     } else {
-                        if (table.equals("Port_Emp") && SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+                        if (table.equals("Port_Emp") && bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
                             from = from + " LEFT OUTER JOIN " + table + " AS " + tableAttr + " ON ISNULL( " + enTable + "." + attr.getField() + ", '" + en.GetValByKey(attr.getKey()) + "')=" + tableAttr + ".UserID AND " + tableAttr + ".OrgNo = '" + WebUser.getOrgNo() + "' ";
                         else
                             from = from + " LEFT OUTER JOIN " + table + " AS " + tableAttr + " ON ISNULL( " + enTable + "." + attr.getField() + ", '" + en.GetValByKey(attr.getKey()) + "')=" + tableAttr + "." + en1.getEnMap().GetFieldByKey(attr.getUIRefKeyValue());
@@ -1616,7 +1616,7 @@ public class SqlBuilder  implements Serializable {
                         if (attr.getItIsKeyEqualField()) {
                             if (attr.getKey() == "DomainExt")
                             {
-                                if (SystemConfig.getAppCenterDBType() == DBType.DM)
+                                if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.DM)
                                     val = val + ", " + mainTable + " \"" + attr.getField() + "\"";
                                 else
                                     val = val + ", " + mainTable + attr.getField();
@@ -1626,7 +1626,7 @@ public class SqlBuilder  implements Serializable {
                         } else {
                             if (attr.getKey() == "DomainExt")
                             {
-                                if (SystemConfig.getAppCenterDBType() == DBType.DM)
+                                if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.DM)
                                     val = val + ", " + mainTable + " \"" + attr.getField() + "\" " + attr.getKey();
                                 else
                                     val = val + "," + mainTable + attr.getField() + " " + attr.getKey();
@@ -1675,7 +1675,7 @@ public class SqlBuilder  implements Serializable {
                         if (attr.getUIBindKey().contains(".") == true)
                             throw new Exception("@系统异常:" + en.toString() + " &UIBindKey=" + attr.getUIBindKey() + " @Key=" + attr.getKey());
 
-                        SysEnums ses = new SysEnums(attr.getUIBindKey(), attr.UITag);
+                        SysEnums ses = new bp.sys.SysEnums(attr.getUIBindKey(), attr.UITag);
                         val = val + "," + ses.GenerCaseWhenForOracle(mainTable, attr.getKey(), attr.getField(), attr.getUIBindKey(), attr.getDefaultVal().toString());
                     }
                     break;
@@ -1735,7 +1735,7 @@ public class SqlBuilder  implements Serializable {
                     }
                     break;
                 case DataType.AppDate:
-                    if (SystemConfig.getDateType().equals("datetime") == true)
+                    if (bp.difference.SystemConfig.getDateType().equals("datetime") == true)
                     {
                         if (DataType.IsNullOrEmpty(attr.getDefaultVal()))
                             val = val + ",ISNULL(CONVERT(varchar(100), " + mainTable + attr.getField() + ", 23),'" +

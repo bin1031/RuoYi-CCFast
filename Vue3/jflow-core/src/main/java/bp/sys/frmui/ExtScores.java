@@ -34,9 +34,9 @@ public class ExtScores extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<ExtLink> ToJavaList()
+	public final java.util.List<ExtLink> ToJavaList()
 	{
-		return (List<ExtLink>)(Object)this;
+		return (java.util.List<ExtLink>)(Object)this;
 	}
 	/** 
 	 转化成list

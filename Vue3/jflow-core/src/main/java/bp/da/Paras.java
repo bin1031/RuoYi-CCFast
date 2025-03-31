@@ -114,9 +114,9 @@ public class Paras extends ArrayList<Para>
 			return;
 		}
 
-		if (clazzType == BigDecimal.class)
+		if (clazzType == java.math.BigDecimal.class)
 		{
-			this.Add(_name, (BigDecimal) obj);
+			this.Add(_name, (java.math.BigDecimal) obj);
 			return;
 		}
 
@@ -128,7 +128,7 @@ public class Paras extends ArrayList<Para>
 
 		if (clazzType == Date.class)
 		{
-			this.Add(_name, (Date) obj);
+			this.Add(_name, (java.util.Date) obj);
 			return;
 		}
 
@@ -202,7 +202,7 @@ public class Paras extends ArrayList<Para>
 	 * _name; this.Add(en); }
 	 */
 	
-	public void Add(String _name, BigDecimal _val)
+	public void Add(String _name, java.math.BigDecimal _val)
 	{
 		Para en = new Para();
 		en.DAType = BigDecimal.class;

@@ -401,14 +401,14 @@ public class Node extends Entity
 		Work wk = null;
 		if (this.getFormType() != NodeFormType.FoolTruck || this.WorkID == 0 || this.getItIsStartNode() == true)
 		{
-			wk = new GEWork(this.getNodeID(), this.getNodeFrmID());
+			wk = new bp.wf.GEWork(this.getNodeID(), this.getNodeFrmID());
 			wk.setHisNode(this);
 			wk.setNodeID(this.getNodeID());
 			return wk;
 		}
 
 		//如果是累加表单.
-		wk = new GEWork(this.getNodeID(), this.getNodeFrmID());
+		wk = new bp.wf.GEWork(this.getNodeID(), this.getNodeFrmID());
 
 		Map ma = wk.getEnMap();
 
@@ -479,7 +479,7 @@ public class Node extends Entity
 	 他的工作s
 	*/
 	public final Works getHisWorks() throws Exception {
-		Entities tempVar = this.getHisWork().GetNewEntities();
+		bp.en.Entities tempVar = this.getHisWork().GetNewEntities();
 		Works obj = tempVar instanceof Works ? (Works)tempVar : null;
 		obj.clear();
 		return obj;
@@ -846,12 +846,12 @@ public class Node extends Entity
 						String sql = "";
 						sql = "ALTER TABLE WF_Emp ADD StartFlows text ";
 
-						if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
+						if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.DM ||bp.difference.SystemConfig.getAppCenterDBType() == DBType.Oracle || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
 						{
 							sql = "ALTER TABLE WF_Emp ADD StartFlows blob";
 						}
 
-						if (SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.UX)
+						if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || bp.difference.SystemConfig.getAppCenterDBType() == DBType.HGDB || bp.difference.SystemConfig.getAppCenterDBType() == DBType.UX)
 						{
 							sql = "ALTER TABLE  WF_Emp ADD StartFlows bytea NULL ";
 						}
@@ -1003,6 +1003,10 @@ public class Node extends Entity
 		if (this.getFormType() == NodeFormType.RefOneFrmTree)
 		{
 			GEEntity en = new GEEntity(this.getNodeFrmID());
+			//判断表单是否存在
+			mapData.setNo(this.getNodeFrmID());
+			if (mapData.RetrieveFromDBSources() == 0)
+				throw new RuntimeException("err@节点[" + this.getName() + "]绑定的表单[" + this.getNodeFrmIDT() + "]已经不存在");
 			if (this.getItIsSubThread() == true && en.getEnMap().getAttrs().contains("FID") == false)
 			{
 				MapAttr attr = new MapAttr();
@@ -1200,7 +1204,7 @@ public class Node extends Entity
 		this.SetValByKey(NodeAttr.NodeID, value);
 	}
 	public final boolean getItIsEnableTaskPool() throws Exception {
-		if (this.getTodolistModel() == TodolistModel.Sharing)
+		if (this.getTodolistModel() == bp.wf.TodolistModel.Sharing)
 		{
 			return true;
 		}
@@ -1235,7 +1239,7 @@ public class Node extends Entity
 	*/
 	public final String getFormUrl() throws Exception {
 		String str = this.GetValStrByKey(NodeAttr.FormUrl);
-		str = str.replace("@SDKFromServHost", SystemConfig.getAppSettings().get("SDKFromServHost").toString());
+		str = str.replace("@SDKFromServHost", bp.difference.SystemConfig.getAppSettings().get("SDKFromServHost").toString());
 		return str;
 	}
 	public final void setFormUrl(String value){
@@ -2078,7 +2082,7 @@ public class Node extends Entity
 	public final TodolistModel getTodolistModel() throws Exception {
 		if (this.getItIsStartNode() == true)
 		{
-			return TodolistModel.QiangBan;
+			return bp.wf.TodolistModel.QiangBan;
 		}
 
 		return TodolistModel.forValue(this.GetValIntByKey(NodeAttr.TodolistModel));
@@ -2127,12 +2131,12 @@ public class Node extends Entity
 
 		if (DataType.IsNullOrEmpty(str))
 		{
-			if (this.getBlockModel() == BlockModel.CurrNodeAll)
+			if (this.getBlockModel() == bp.wf.BlockModel.CurrNodeAll)
 			{
 				return "还有子流程没有完成您不能提交,需要等到所有的子流程完成后您才能发送.";
 			}
 
-			if (this.getBlockModel() == BlockModel.SpecSubFlow)
+			if (this.getBlockModel() == bp.wf.BlockModel.SpecSubFlow)
 			{
 				return "还有子流程没有完成您不能提交,需要等到所有的子流程完成后您才能发送.";
 			}
@@ -2709,6 +2713,10 @@ public class Node extends Entity
 		map.AddBoolean(NodeAttr.WaitIframeMsg, false, "是否等待嵌入式表单消息", true, true, true);
 			///#endregion 子流程相关的参数
 
+		map.AddTBString(BtnAttr.PreplaceWokerLab, "预置处理人", "预置处理人", true, false, 0, 20, 10);
+		map.AddTBInt(BtnAttr.PreplaceWokerEnable, 0, "规则", false, false);
+
+
 		//map.AddDDLSysEnum(FrmEventAttr.MsgCtrl, 0, "消息发送控制", true, true, FrmEventAttr.MsgCtrl,
 		//  "@0=不发送@1=按设置的发送范围自动发送@2=由本节点表单系统字段(IsSendEmail,IsSendSMS)来决定@3=由SDK开发者参数(IsSendEmail,IsSendSMS)来决定", true);
 
@@ -2792,8 +2800,10 @@ public class Node extends Entity
 		DBAccess.RunSQL("DELETE FROM WF_NodeDept WHERE FK_Node=" + this.getNodeID());
 		DBAccess.RunSQL("DELETE FROM WF_FrmNode  WHERE FK_Node=" + this.getNodeID());
 	  //  DBAccess.RunSQL("DELETE FROM WF_CCEmp  WHERE FK_Node=" + this.getNodeID());
-		DBAccess.RunSQL("DELETE FROM WF_CH WHERE FK_Node=" + this.getNodeID());
-
+		if (DBAccess.IsExitsTableCol("WF_CH", "FK_Node"))
+			DBAccess.RunSQL("DELETE FROM WF_CH WHERE FK_Node=" + this.getNodeID());
+		if (DBAccess.IsExitsTableCol("WF_CH", "NodeID"))
+			DBAccess.RunSQL("DELETE FROM WF_CH WHERE NodeID=" + this.getNodeID());
 		//删除附件.
 		DBAccess.RunSQL("DELETE FROM Sys_FrmAttachment WHERE FK_MapData='" + this.getNodeID() + "'");
 
@@ -2985,7 +2995,7 @@ public class Node extends Entity
 			attr.Insert();
 		}
 		if(attrs.contains(MapAttrAttr.KeyOfEn, GERptAttr.AtPara, MapAttrAttr.FK_MapData, md.getNo()) == false){
-			attr = new MapAttr();
+			attr = new bp.sys.MapAttr();
 			attr.SetValByKey(MapAttrAttr.FK_MapData, md.getNo());
 			attr.setEditType(EditType.UnDel);
 			attr.setKeyOfEn(GERptAttr.AtPara);
@@ -3206,7 +3216,7 @@ public class Node extends Entity
 		attr.SetValByKey(MapAttrAttr.MaxLen, 50);
 		attr.Insert();
 
-		attr = new MapAttr();
+		attr = new bp.sys.MapAttr();
 		attr.SetValByKey(MapAttrAttr.FK_MapData, md.getNo());
 		attr.setEditType(EditType.UnDel);
 		attr.setKeyOfEn(GERptAttr.AtPara);

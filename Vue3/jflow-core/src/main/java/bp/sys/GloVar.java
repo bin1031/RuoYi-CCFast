@@ -29,7 +29,7 @@ public class GloVar extends EntityNoName
 		{
 			return this.GetValFloatByKey(GloVarAttr.Val);
 		}
-		catch (Exception e)
+		catch (java.lang.Exception e)
 		{
 			return 0;
 		}
@@ -57,7 +57,7 @@ public class GloVar extends EntityNoName
 		{
 			return this.GetValDecimalByKey(GloVarAttr.Val,0);
 		}
-		catch (Exception e)
+		catch (java.lang.Exception e)
 		{
 			return new BigDecimal(0);
 		}
@@ -127,7 +127,7 @@ public class GloVar extends EntityNoName
 			this.setNo(key);
 			this.Retrieve();
 		}
-		catch (Exception e)
+		catch (java.lang.Exception e)
 		{
 			if (this.RetrieveFromDBSources() == 0)
 			{

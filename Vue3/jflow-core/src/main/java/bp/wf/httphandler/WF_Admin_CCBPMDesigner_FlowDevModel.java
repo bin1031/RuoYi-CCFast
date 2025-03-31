@@ -367,7 +367,7 @@ public class WF_Admin_CCBPMDesigner_FlowDevModel extends bp.difference.handler.D
 			String FrmUrl = this.GetRequestVal("FrmUrl");
 			String FlowVersion = this.GetRequestVal("FlowVersion");
 
-			String flowNo = TemplateGlo.NewFlowTemplate(FlowSort, FlowName, DataStoreModel.SpecTable, PTable, FlowMark);
+			String flowNo = TemplateGlo.NewFlowTemplate(FlowSort, FlowName, bp.wf.template.DataStoreModel.SpecTable, PTable, FlowMark);
 
 			Flow fl = new Flow(flowNo);
 

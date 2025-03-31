@@ -79,7 +79,7 @@ public class SFSearch extends EntityNoName
 		if (src.getDBSrcType().equals("WebApi") == true)
 		{
 			//执行POST
-			ResultObj postData = OverrideFile.Data_WebApi(ht,this.getRequestMethod(), this.getFKSFDBSrc(), this.getSelectStatement(), this.getPostDoc(), this.getParamAlia());
+			ResultObj postData = bp.en.OverrideFile.Data_WebApi(ht,this.getRequestMethod(), this.getFKSFDBSrc(), this.getSelectStatement(), this.getPostDoc(), this.getParamAlia());
 			String jsonNode = this.GetValStringByKey("JsonNode"); //json的节点.
 			ObjectMapper objectMapper = new ObjectMapper();
 
@@ -166,7 +166,10 @@ public class SFSearch extends EntityNoName
 		{
 			runObj = runObj.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
 		}
-
+		if (runObj.contains("@WebUser.DeptName"))
+		{
+			runObj = runObj.replace("@WebUser.DeptName", WebUser.getDeptName());
+		}
 		if (runObj.contains("@WebUser.FK_Dept"))
 		{
 			runObj = runObj.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
@@ -174,6 +177,9 @@ public class SFSearch extends EntityNoName
 
 		if (runObj.contains("@WebUser.DeptNo"))
 			runObj = runObj.replace("@WebUser.DeptNo", WebUser.getDeptNo());
+
+		if (runObj.contains("@WebUser.OrgNo"))
+			runObj = runObj.replace("@WebUser.OrgNo", WebUser.getOrgNo());
 
 		if (runObj.contains("@") == true && ht != null)
 		{
@@ -220,15 +226,7 @@ public class SFSearch extends EntityNoName
 		{
 			throw new RuntimeException("err@获得SFSearch(" + this.getNo() + "," + this.getName() + ")出现错误:SQL[" + runObj + "],数据库异常信息:" + ex.getMessage());
 		}
-		if (SystemConfig.getAppCenterDBFieldCaseModel() != FieldCaseModel.None)
-		{
-			dt.Columns.get(0).ColumnName = "No";
-			dt.Columns.get(1).ColumnName = "Name";
-			if (dt.Columns.size()== 3)
-			{
-				dt.Columns.get(2).ColumnName = "ParentNo";
-			}
-		}
+
 		return dt;
 
 			///#endregion SQL接口
@@ -318,9 +316,10 @@ public class SFSearch extends EntityNoName
 
 		map.AddTBDateTime(SFTableAttr.RDT, null, "创建日期", false, false);
 		map.AddTBString(SFTableAttr.OrgNo, null, "组织编号", false, false, 0, 100, 20);
-		map.AddTBAtParas();
 		//是否有参数
-		//map.AddTBInt("IsPara", 0, "IsPara", false, false);
+		map.AddTBInt("IsPara", 0, "IsPara", false, false);
+		map.AddTBAtParas();
+
 		//查找.
 		//map.AddSearchAttr(SFTableAttr.FK_SFDBSrc);
 
@@ -331,28 +330,20 @@ public class SFSearch extends EntityNoName
 		///#endregion
 	public final String TS_SFSearch_Test() throws Exception {
 		SFDBSrc src = new SFDBSrc(this.getFKSFDBSrc());
-
+		String testParas = this.GetValStringByKey("TestParas");
 		if (src.getDBSrcType().equals("WebApi") == true) {
-//			String tsUrl = this.GetParaString("Test1");
-//			//string apiUrl = this.SelectStatement;
-//			String requestMethod = this.GetValStringByKey("RequestMethod");
-//			if (requestMethod.toUpperCase().equals("GET") == true) {
-//				tsUrl = src.getConnString() + tsUrl;
-//				return bp.tools.PubGlo.HttpPostConnect(tsUrl, "", this.getRequestMethod());
-//			}
-//			if (tsUrl.startsWith("http") == false)
-//				tsUrl = src.getConnString() + tsUrl;
-			ResultObj objDB = OverrideFile.Data_WebApi(null, this.getRequestMethod(), this.getFKSFDBSrc(),
+			AtPara para = new AtPara(testParas);
+			ResultObj objDB = OverrideFile.Data_WebApi(para.getHisHT(), this.getRequestMethod(), this.getFKSFDBSrc(),
 					this.getSelectStatement(), this.getParamAlia(), this.getPostDoc(), this.getHeaderDoc());
+
 			if (objDB.code != 200)
 				return objDB.message;
 			return objDB.data;
 		}
-		String testParas = this.GetValStringByKey("TestParas");
 		AtPara at = new AtPara(testParas);
 
 		String sql = this.getSelectStatement();
-		sql = Glo.DealExp(sql, at.getHisHT());
+		sql = bp.sys.Glo.DealExp(sql, at.getHisHT());
 
 		DataTable dt = src.RunSQLReturnTable(sql);
 		return bp.tools.Json.ToJson(dt);

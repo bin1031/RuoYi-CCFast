@@ -39,9 +39,9 @@ public class MapDataExts extends EntitiesNoName
 	 
 	 @return List
 	*/
-	public final List<MapDataExt> ToJavaList()
+	public final java.util.List<MapDataExt> ToJavaList()
 	{
-		return (List<MapDataExt>)(Object)this;
+		return (java.util.List<MapDataExt>)(Object)this;
 	}
 	/** 
 	 转化成list

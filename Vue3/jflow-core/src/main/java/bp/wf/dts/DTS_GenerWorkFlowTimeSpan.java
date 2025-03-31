@@ -55,7 +55,7 @@ public class DTS_GenerWorkFlowTimeSpan extends Method
 	public Object Do() throws Exception {
 
 		LocalDate today = LocalDate.now();
-		LocalDate startOfWeek = today.with(java.time.temporal.TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)); //本周一
+		LocalDate startOfWeek = today.with(java.time.temporal.TemporalAdjusters.previousOrSame(java.time.DayOfWeek.MONDAY)); //本周一
 		LocalDate endOfWeek = startOfWeek.plusDays(6); //本周日
 
 		LocalDate lastWeekStart = startOfWeek.minusWeeks(1); //上周一

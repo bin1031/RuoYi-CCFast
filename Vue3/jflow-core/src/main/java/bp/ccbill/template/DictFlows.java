@@ -31,9 +31,9 @@ public class DictFlows extends EntitiesMyPK
 	 
 	 @return List
 	*/
-	public final List<DictFlow> ToJavaList()
+	public final java.util.List<DictFlow> ToJavaList()
 	{
-		return (List<DictFlow>)(Object)this;
+		return (java.util.List<DictFlow>)(Object)this;
 	}
 	/** 
 	 转化成list

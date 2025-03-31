@@ -151,11 +151,19 @@ public enum ActionType
 	 */
 	GovDoc(34),
 	/**
+	 * 篡改主表字段值
+	 */
+	RecMainUpdate(35),
+	/**
+	 * 纂改从表行字段的值
+	 */
+	RecDtlUpdate(36),
+	/**
 	 信息
 	*/
 	Info(100);
 
-	public static final int SIZE = Integer.SIZE;
+	public static final int SIZE = java.lang.Integer.SIZE;
 
 	private int intValue;
 	private static java.util.HashMap<Integer, ActionType> mappings;

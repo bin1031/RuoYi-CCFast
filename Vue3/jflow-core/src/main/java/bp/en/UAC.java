@@ -91,7 +91,7 @@ public class UAC
 //		{
 //			this.OpenAll();
 //		}
-		if(WebUser.getIsAdmin())
+		if(bp.web.WebUser.getIsAdmin())
 			this.OpenAll();
 		return this;
 	}
@@ -101,7 +101,7 @@ public class UAC
 //		{
 //			this.OpenAll();
 //		}
-		if(WebUser.getIsAdmin())
+		if(bp.web.WebUser.getIsAdmin())
 			this.OpenAll();
 		return this;
 	}
