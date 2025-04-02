@@ -12,16 +12,16 @@
     "filePath": "src\\Portal\\GPN_ImpStation.ts"
   },
   {
-    "classId": "GPN_SelectDtls",
-    "pageTitle": "选择子项",
-    "className": "GPN_SelectDtls",
-    "filePath": "src\\App\\CaiGou\\GPN_SelectDtls.ts"
-  },
-  {
     "classId": "GPN_ADImp",
     "pageTitle": "导入广告",
     "className": "GPN_ADImp",
     "filePath": "src\\App\\AD\\GPN_ADImp.ts"
+  },
+  {
+    "classId": "GPN_SelectDtls",
+    "pageTitle": "选择子项",
+    "className": "GPN_SelectDtls",
+    "filePath": "src\\App\\CaiGou\\GPN_SelectDtls.ts"
   },
   {
     "classId": "GPN_Student",
@@ -72,18 +72,6 @@
     "filePath": "src\\WF\\Admin\\GPN_AIRpt.ts"
   },
   {
-    "classId": "GPN_EntityExportExcel",
-    "pageTitle": "导出",
-    "className": "GPN_EntityExportExcel",
-    "filePath": "src\\WF\\Comm\\GPN_EntityExportExcel.ts"
-  },
-  {
-    "classId": "GPN_ImpTSEntity",
-    "pageTitle": "导入实体数据",
-    "className": "GPN_ImpTSEntity",
-    "filePath": "src\\WF\\Comm\\GPN_ImpTSEntity.ts"
-  },
-  {
     "classId": "GPN_DtlImpExcel",
     "pageTitle": "导入",
     "className": "GPN_DtlImpExcel",
@@ -100,6 +88,18 @@
     "pageTitle": "导入",
     "className": "GPN_ImpExcel",
     "filePath": "src\\WF\\CCForm\\GPN_ImpExcel.ts"
+  },
+  {
+    "classId": "GPN_EntityExportExcel",
+    "pageTitle": "导出",
+    "className": "GPN_EntityExportExcel",
+    "filePath": "src\\WF\\Comm\\GPN_EntityExportExcel.ts"
+  },
+  {
+    "classId": "GPN_ImpTSEntity",
+    "pageTitle": "导入实体数据",
+    "className": "GPN_ImpTSEntity",
+    "filePath": "src\\WF\\Comm\\GPN_ImpTSEntity.ts"
   },
   {
     "classId": "GPN_StartDocFlow",
@@ -120,18 +120,6 @@
     "filePath": "src\\App\\HR\\Organization\\GPN_HROrg.ts"
   },
   {
-    "classId": "GPN_StartFlowHT",
-    "pageTitle": "新建收入合同",
-    "className": "GPN_StartFlowHT",
-    "filePath": "src\\App\\PrjAdmin\\HeTong\\GPN_StartFlowHT.ts"
-  },
-  {
-    "classId": "GPN_StartFlowZHT",
-    "pageTitle": "新建收入合同",
-    "className": "GPN_StartFlowZHT",
-    "filePath": "src\\App\\PrjAdmin\\HeTong\\GPN_StartFlowZHT.ts"
-  },
-  {
     "classId": "GPN_StartFlow004",
     "pageTitle": "新建主营分包流程",
     "className": "GPN_StartFlow004",
@@ -142,6 +130,18 @@
     "pageTitle": "新建主营分包流程",
     "className": "GPN_StartFlow006",
     "filePath": "src\\App\\PrjAdmin\\HeTongFB\\GPN_StartFlow006.ts"
+  },
+  {
+    "classId": "GPN_StartFlowHT",
+    "pageTitle": "新建收入合同",
+    "className": "GPN_StartFlowHT",
+    "filePath": "src\\App\\PrjAdmin\\HeTong\\GPN_StartFlowHT.ts"
+  },
+  {
+    "classId": "GPN_StartFlowZHT",
+    "pageTitle": "新建收入合同",
+    "className": "GPN_StartFlowZHT",
+    "filePath": "src\\App\\PrjAdmin\\HeTong\\GPN_StartFlowZHT.ts"
   },
   {
     "classId": "GPN_ImpPMTSEntity",
@@ -234,16 +234,16 @@
     "filePath": "src\\CCFast\\CCBill\\BillCheck\\GPN_BillCheckSelectedOneFlowStart.ts"
   },
   {
-    "classId": "GPN_Collection",
-    "pageTitle": "新建列表组件",
-    "className": "GPN_Collection",
-    "filePath": "src\\CCFast\\CCBill\\Collection\\GPN_Collection.ts"
-  },
-  {
     "classId": "GPN_DBList",
     "pageTitle": "数据源实体",
     "className": "GPN_DBList",
     "filePath": "src\\CCFast\\CCBill\\DBList\\GPN_DBList.ts"
+  },
+  {
+    "classId": "GPN_Collection",
+    "pageTitle": "新建列表组件",
+    "className": "GPN_Collection",
+    "filePath": "src\\CCFast\\CCBill\\Collection\\GPN_Collection.ts"
   },
   {
     "classId": "GPN_ColRole",
@@ -288,16 +288,16 @@
     "filePath": "src\\CCFast\\CCBill\\WorkOpt\\GPN_BillReturn.ts"
   },
   {
-    "classId": "GPN_PCenter",
-    "pageTitle": "新建权限",
-    "className": "GPN_PCenter",
-    "filePath": "src\\CCFast\\GPM\\PCenter\\GPN_PCenter.ts"
-  },
-  {
     "classId": "GPN_Menu",
     "pageTitle": "新建菜单",
     "className": "GPN_Menu",
     "filePath": "src\\CCFast\\GPM\\CCMenu\\GPN_Menu.ts"
+  },
+  {
+    "classId": "GPN_PCenter",
+    "pageTitle": "新建权限",
+    "className": "GPN_PCenter",
+    "filePath": "src\\CCFast\\GPM\\PCenter\\GPN_PCenter.ts"
   },
   {
     "classId": "GPN_WindowDBSrc",
@@ -588,12 +588,6 @@
     "filePath": "src\\CCFast\\GPM\\CCMenu\\third\\GPN_MenuRuoYi.ts"
   },
   {
-    "classId": "GPN_ImpFlowData",
-    "pageTitle": "流程数据导入",
-    "className": "GPN_ImpFlowData",
-    "filePath": "src\\WF\\Admin\\AttrFlow\\ImpData\\GPN_ImpFlowData.ts"
-  },
-  {
     "classId": "GPN_FlowCopy",
     "pageTitle": "流程复制",
     "className": "GPN_FlowCopy",
@@ -628,6 +622,12 @@
     "pageTitle": "流程列表设置",
     "className": "GPN_FlowRptSelectFields",
     "filePath": "src\\WF\\Admin\\AttrFlow\\Rpt\\GPN_FlowRptSelectFields.ts"
+  },
+  {
+    "classId": "GPN_ImpFlowData",
+    "pageTitle": "流程数据导入",
+    "className": "GPN_ImpFlowData",
+    "filePath": "src\\WF\\Admin\\AttrFlow\\ImpData\\GPN_ImpFlowData.ts"
   },
   {
     "classId": "GPN_SelectTableAndFields",
@@ -738,16 +738,16 @@
     "filePath": "src\\WF\\Admin\\FrmLogic\\SFDBSrc\\GPN_SFDBSrc.ts"
   },
   {
-    "classId": "GPN_SFSearch",
-    "pageTitle": "创建查询",
-    "className": "GPN_SFSearch",
-    "filePath": "src\\WF\\Admin\\FrmLogic\\SFSearch\\GPN_SFSearch.ts"
-  },
-  {
     "classId": "GPN_SFProc",
     "pageTitle": "创建过程",
     "className": "GPN_SFProc",
     "filePath": "src\\WF\\Admin\\FrmLogic\\SFProc\\GPN_SFProc.ts"
+  },
+  {
+    "classId": "GPN_SFSearch",
+    "pageTitle": "创建查询",
+    "className": "GPN_SFSearch",
+    "filePath": "src\\WF\\Admin\\FrmLogic\\SFSearch\\GPN_SFSearch.ts"
   },
   {
     "classId": "GPN_SFTableWebAPI",

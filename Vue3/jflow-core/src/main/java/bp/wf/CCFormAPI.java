@@ -426,54 +426,56 @@ public class CCFormAPI extends Dev2Interface
 		dt = DBAccess.RunSQLReturnTable(sql);
 		dt.TableName = "Sys_MapAttr";
 		myds.Tables.add(dt);
-		GenerWorkFlow gwf = new GenerWorkFlow(Integer.parseInt(pkval.toString()));
-		Node nd = new Node(gwf.getNodeID());
-		FrmNode frmNode = new FrmNode();
-		if (nd.getHisFormType() == NodeFormType.RefOneFrmTree
-				|| nd.getHisFormType() == NodeFormType.FoolTruck) {
 
-			int count = frmNode.Retrieve(FrmNodeAttr.FK_Frm, nd.getNodeFrmID(), FrmNodeAttr.FK_Node, nd.getNodeID());
-			if (count == 0)
-				frmNode.setItIsEnableLoadData(true);
-			if (count != 0 && frmNode.getFrmSln() == FrmSln.Self) {
-				FrmFields fls = new FrmFields(nd.getNodeFrmID(), frmNode.getNodeID());
-				for(FrmField item : fls.ToJavaList())
-				{
-					for(DataRow dr : myds.get("Sys_MapAttr").Rows)
+		if(md.getEntityType()==EntityType.SingleFrm){
+			GenerWorkFlow gwf = new GenerWorkFlow(Integer.parseInt(pkval.toString()));
+			Node nd = new Node(gwf.getNodeID());
+			FrmNode frmNode = new FrmNode();
+			if (nd.getHisFormType() == NodeFormType.RefOneFrmTree
+					|| nd.getHisFormType() == NodeFormType.FoolTruck) {
+
+				int count = frmNode.Retrieve(FrmNodeAttr.FK_Frm, nd.getNodeFrmID(), FrmNodeAttr.FK_Node, nd.getNodeID());
+				if (count == 0)
+					frmNode.setItIsEnableLoadData(true);
+				if (count != 0 && frmNode.getFrmSln() == FrmSln.Self) {
+					FrmFields fls = new FrmFields(nd.getNodeFrmID(), frmNode.getNodeID());
+					for(FrmField item : fls.ToJavaList())
 					{
-						String keyOfEn = dr.getValue("dr.").toString();
-						if (keyOfEn.equals(item.getKeyOfEn()) == false)
-							continue;
+						for(DataRow dr : myds.get("Sys_MapAttr").Rows)
+						{
+							String keyOfEn = dr.getValue("dr.").toString();
+							if (keyOfEn.equals(item.getKeyOfEn()) == false)
+								continue;
 
-						if (item.getItIsSigan() == true)
-							dr.setValue("UIIsEnable",false);
+							if (item.getItIsSigan() == true)
+								dr.setValue("UIIsEnable",false);
 
-						if (item.getUIIsEnable() == true)
-							dr.setValue("UIIsEnable",1);
-						else
-							dr.setValue("UIIsEnable",0);
+							if (item.getUIIsEnable() == true)
+								dr.setValue("UIIsEnable",1);
+							else
+								dr.setValue("UIIsEnable",0);
 
-						if (item.getItIsNotNull() == true)
-							dr.setValue("UIIsInput",1);
-						else
-							dr.setValue("UIIsInput",0);
+							if (item.getItIsNotNull() == true)
+								dr.setValue("UIIsInput",1);
+							else
+								dr.setValue("UIIsInput",0);
 
-						if (item.getUIVisible() == true)
-							dr.setValue("UIVisible",1);
-						else
-							dr.setValue("UIVisible",0);
+							if (item.getUIVisible() == true)
+								dr.setValue("UIVisible",1);
+							else
+								dr.setValue("UIVisible",0);
 
-						if (item.getItIsSigan() == true)
-							dr.setValue("IsSigan",1);
-						else
-							dr.setValue("IsSigan",1);
+							if (item.getItIsSigan() == true)
+								dr.setValue("IsSigan",1);
+							else
+								dr.setValue("IsSigan",1);
 
-						dr.setValue("DefVal",item.getDefVal());
+							dr.setValue("DefVal",item.getDefVal());
+						}
 					}
 				}
 			}
 		}
-
 
         //增加从表信息.
 		sql = "SELECT * FROM Sys_MapDtl WHERE FK_MapData='" + frmID + "' ";

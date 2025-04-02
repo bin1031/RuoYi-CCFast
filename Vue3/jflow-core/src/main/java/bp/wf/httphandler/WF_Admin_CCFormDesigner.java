@@ -308,6 +308,7 @@ public class WF_Admin_CCFormDesigner extends bp.difference.handler.DirectoryPage
                 case WordFrm:
                 case WPSFrm:
                 case ExcelFrm:
+                case VSTOForWord:
                 case VSTOForExcel:
                     break;
                 default:

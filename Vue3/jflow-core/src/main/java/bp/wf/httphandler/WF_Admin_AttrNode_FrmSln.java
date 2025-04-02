@@ -172,6 +172,64 @@ public class WF_Admin_AttrNode_FrmSln extends bp.difference.handler.DirectoryPag
 		return "执行成功,建议您关闭浏览器重新打卡.";
 	}
 	/**
+	 设置该流程的所有节点都是用该方案。
+
+	 @return
+	 */
+	public final String SheetTree_SetAllNodeFrmUseThisSln() throws Exception {
+		//1.获取当前的节点信息
+		Node currNode = new Node(this.getNodeID());
+
+		//2.获取流程的所有节点
+		String flowNo = currNode.getFlowNo();
+		Nodes nds = new Nodes();
+		nds.Retrieve("FK_Flow", flowNo, null);
+
+		//3.获取当前节点绑定的表单
+		FrmNodes frmNodes = new FrmNodes(flowNo,currNode.getNodeID());
+
+		//4.获取自定义的字段
+		FrmFields frmFields = new FrmFields();
+		frmFields.Retrieve(FrmFieldAttr.FK_Node,currNode.getNodeID());
+
+		//获取绑定表单的组件
+		FrmNode en = null;
+		FrmField frmField = null;
+		for(Node nd :nds.ToJavaList()){
+			if(nd.getNodeID() == currNode.getNodeID())
+				continue;
+			nd.setHisFormType(NodeFormType.SheetTree);
+			nd.Update();
+			//删除当前节点绑定的表单
+			FrmNodes ens = new FrmNodes();
+			ens.Delete(FrmNodeAttr.FK_Node, nd.getNodeID());
+			for(FrmNode frmNode : frmNodes.ToJavaList()){
+				en = new FrmNode();
+				en.Copy(frmNode);
+				en.setNodeID(nd.getNodeID());
+				en.setMyPK(frmNode.getFrmID() + "_" + nd.getNodeID() + "_" + currNode.getFlowNo());
+				if(nd.getItIsStartNode())
+					en.setFrmSln(FrmSln.Default); //默认方案
+				en.Insert();
+			}
+			//删除表单权限
+			FrmFields fields = new FrmFields();
+			frmFields.Delete(FrmFieldAttr.FK_Node,nd.getNodeID());
+			for(FrmField field : fields.ToJavaList()){
+				frmField = new FrmField();
+				frmField.Copy(field);
+				frmField.setNodeID(nd.getNodeID());
+				frmField.setMyPK(frmField.getFrmID() + "_" + nd.getNodeID() + "_" + frmField.getKeyOfEn());
+				if (frmField.IsExits() == false)
+				{
+					frmField.Insert();
+				}
+			}
+
+		}
+		return "执行成功,建议您关闭浏览器重新打卡.";
+	}
+	/**
 	 获得下拉框的值.
 
 	 @return

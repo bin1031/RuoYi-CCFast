@@ -438,6 +438,7 @@ public class GenerBill extends Entity
 	dt.Columns.Add("Name");
 	dt.Columns.Add("Icon");
 	dt.Columns.Add("GroupID");
+	dt.Columns.Add("IsEnable"); //是否可用?
 
 	DataRow dr = dt.NewRow();
 
@@ -447,6 +448,7 @@ public class GenerBill extends Entity
 		dr.setValue("Name", "保存表单");
 		dr.setValue("Icon", "Save");
 		dr.setValue("GroupID", "MyBill");
+		dr.setValue("IsEnable", "1");
 		dt.Rows.add(dr);
 
 		dr = dt.NewRow();
@@ -454,6 +456,7 @@ public class GenerBill extends Entity
 		dr.setValue("Name", "保存并归档");
 		dr.setValue("Icon", "Save");
 		dr.setValue("GroupID", "MyBill");
+		dr.setValue("IsEnable", "1");
 		dt.Rows.add(dr);
 
 		dr = dt.NewRow();
@@ -461,6 +464,7 @@ public class GenerBill extends Entity
 		dr.setValue("Name", "归档");
 		dr.setValue("Icon", "New");
 		dr.setValue("GroupID", "MyBill");
+		dr.setValue("IsEnable", "1");
 		dt.Rows.add(dr);
 
 		dr = dt.NewRow();
@@ -468,6 +472,7 @@ public class GenerBill extends Entity
 		dr.setValue("Name", "删除");
 		dr.setValue("Icon", "Delete");
 		dr.setValue("GroupID", "MyBill");
+		dr.setValue("IsEnable", "1");
 		dt.Rows.add(dr);
 	}
 
