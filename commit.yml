@@ -3,24 +3,24 @@ branches: {
   }
 fileChange:
   /Vue3:
-    newFile: !uuid 'cfe1ecd5c14505f19cfcf1f88b5e12c4aeaf4a1f'
-    oldFile: !uuid '624c1d8dac096b1706d00850a23fedb4063df79f'
-  /Vue3/ruoyi-admin:
-    newFile: !uuid '7e6e74b0470f390223aa91b45ad4a5ab4ddc12ef'
-    oldFile: !uuid '0869deb80eb9542f6245388803cef026dce8d181'
-  /Vue3/ruoyi-admin/src:
-    newFile: !uuid '7d6cea323ea1d51ad6dc2913e6cee6837fbd6691'
-    oldFile: !uuid '09a9692e1bb001f7b1df471c1ca65df47d95d818'
-  /Vue3/ruoyi-admin/src/main:
-    newFile: !uuid 'd442b678d7ddba1e3a334edf07dbe9893734556b'
-    oldFile: !uuid '1e55bf788d71cf5a475bc25c580c9c840acdeb2a'
-  /Vue3/ruoyi-admin/src/main/resources:
-    newFile: !uuid '14a2860f6babc0cd5c69e6c10a40dc9065a68c95'
-    oldFile: !uuid '5c1a516488a396909c48fd88097e1c06b0627b85'
-  /Vue3/ruoyi-admin/src/main/resources/application.yml:
-    newFile: !uuid '828b1ae3f19e006fa7c383eaa719042f1afd3c82'
-    oldFile: !uuid '2d6fd84d72d503c10766a6462ad0fd1679694f4d'
-gitCommitId: !uuid 'c1f18a8a41a69952e4b86f4663c3bf5ed5a5fb4d'
+    newFile: !uuid '0805ce33abcf482d20708a13ef265141dff0a848'
+    oldFile: !uuid 'cfe1ecd5c14505f19cfcf1f88b5e12c4aeaf4a1f'
+  /Vue3/ruoyi-ui:
+    newFile: !uuid 'b724dca828a602a166b8deb0c7a22e5a2a71d792'
+    oldFile: !uuid '1bd2e913ba9f1525cb577b4bb4c89a22b1325a3d'
+  /Vue3/ruoyi-ui/src:
+    newFile: !uuid '3cadf5699ac2f18841a8039374f13140118ac5cc'
+    oldFile: !uuid '5a8e3e73a689a6bfe894615d736c4e5a20eba097'
+  /Vue3/ruoyi-ui/src/layout:
+    newFile: !uuid '9a4cd03e5f7c238b8838c2a294b5c485783ad3bf'
+    oldFile: !uuid '9c1b956898aaa459e9df62fc89de3f6961169abb'
+  /Vue3/ruoyi-ui/src/layout/components:
+    newFile: !uuid 'aaa5fb651776d9c11803412ab42610936ada3047'
+    oldFile: !uuid '2a271f357eccde07adbdf55d2b12a7d19952baeb'
+  /Vue3/ruoyi-ui/src/layout/components/Navbar.vue:
+    newFile: !uuid 'fec9890884510e8f8590f931570ef6a18118a550'
+    oldFile: !uuid '29cf288147e0c8b81c95aa219a2602d4fe3a825b'
+gitCommitId: !uuid 'd72707f55db5ee97b7dc3e597e3c3156522c3104'
 renames: {
   }
-revisionId: 385
+revisionId: 386
