@@ -193,7 +193,7 @@
   },
   {
     "classId": "GL_System",
-    "pageTitle": "低代码",
+    "pageTitle": "",
     "className": "GL_System",
     "filePath": "src\\WF\\GenerList\\GL_System.ts"
   },
@@ -264,34 +264,28 @@
     "filePath": "src\\WF\\WorkOpt\\GL_WorkOptNote.ts"
   },
   {
-    "classId": "GL_TAMyPrjs",
-    "pageTitle": "我的项目",
-    "className": "GL_TAMyPrjs",
-    "filePath": "src\\App\\TA\\GenerList\\GL_TAMyPrjs.ts"
+    "classId": "GL_SSForm",
+    "pageTitle": "项目送审台账查询",
+    "className": "GL_SSForm",
+    "filePath": "src\\App\\PrjAdmin\\Form\\GL_SSForm.ts"
   },
   {
-    "classId": "GL_TAMyTracks",
-    "pageTitle": "我的日志",
-    "className": "GL_TAMyTracks",
-    "filePath": "src\\App\\TA\\GenerList\\GL_TAMyTracks.ts"
+    "classId": "GL_SSGZLForm",
+    "pageTitle": "人员工作量计算",
+    "className": "GL_SSGZLForm",
+    "filePath": "src\\App\\PrjAdmin\\Form\\GL_SSGZLForm.ts"
   },
   {
-    "classId": "GL_TAStart",
-    "pageTitle": "创建项目",
-    "className": "GL_TAStart",
-    "filePath": "src\\App\\TA\\GenerList\\GL_TAStart.ts"
+    "classId": "GL_ErrCL",
+    "pageTitle": "错误数据处理",
+    "className": "GL_ErrCL",
+    "filePath": "src\\App\\PrjAdmin\\Import\\GL_ErrCL.ts"
   },
   {
-    "classId": "GL_TATodolist",
-    "pageTitle": "任务待办",
-    "className": "GL_TATodolist",
-    "filePath": "src\\App\\TA\\GenerList\\GL_TATodolist.ts"
-  },
-  {
-    "classId": "GL_TATracks",
-    "pageTitle": "任务日志",
-    "className": "GL_TATracks",
-    "filePath": "src\\App\\TA\\GenerList\\GL_TATracks.ts"
+    "classId": "GL_WorkList",
+    "pageTitle": "工作列表",
+    "className": "GL_WorkList",
+    "filePath": "src\\App\\PrjAdmin\\XiangMu\\GL_WorkList.ts"
   },
   {
     "classId": "GL_TACC",
@@ -354,28 +348,34 @@
     "filePath": "src\\App\\TA\\db\\GL_TATimeout.ts"
   },
   {
-    "classId": "GL_SSForm",
-    "pageTitle": "项目送审台账查询",
-    "className": "GL_SSForm",
-    "filePath": "src\\App\\PrjAdmin\\Form\\GL_SSForm.ts"
+    "classId": "GL_TAMyPrjs",
+    "pageTitle": "我的项目",
+    "className": "GL_TAMyPrjs",
+    "filePath": "src\\App\\TA\\GenerList\\GL_TAMyPrjs.ts"
   },
   {
-    "classId": "GL_SSGZLForm",
-    "pageTitle": "人员工作量计算",
-    "className": "GL_SSGZLForm",
-    "filePath": "src\\App\\PrjAdmin\\Form\\GL_SSGZLForm.ts"
+    "classId": "GL_TAMyTracks",
+    "pageTitle": "我的日志",
+    "className": "GL_TAMyTracks",
+    "filePath": "src\\App\\TA\\GenerList\\GL_TAMyTracks.ts"
   },
   {
-    "classId": "GL_ErrCL",
-    "pageTitle": "错误数据处理",
-    "className": "GL_ErrCL",
-    "filePath": "src\\App\\PrjAdmin\\Import\\GL_ErrCL.ts"
+    "classId": "GL_TAStart",
+    "pageTitle": "创建项目",
+    "className": "GL_TAStart",
+    "filePath": "src\\App\\TA\\GenerList\\GL_TAStart.ts"
   },
   {
-    "classId": "GL_WorkList",
-    "pageTitle": "工作列表",
-    "className": "GL_WorkList",
-    "filePath": "src\\App\\PrjAdmin\\XiangMu\\GL_WorkList.ts"
+    "classId": "GL_TATodolist",
+    "pageTitle": "任务待办",
+    "className": "GL_TATodolist",
+    "filePath": "src\\App\\TA\\GenerList\\GL_TATodolist.ts"
+  },
+  {
+    "classId": "GL_TATracks",
+    "pageTitle": "任务日志",
+    "className": "GL_TATracks",
+    "filePath": "src\\App\\TA\\GenerList\\GL_TATracks.ts"
   },
   {
     "classId": "GL_BillDraft",
