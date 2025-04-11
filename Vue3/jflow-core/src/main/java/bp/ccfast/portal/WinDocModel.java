@@ -50,4 +50,16 @@ public class WinDocModel
 	 标签页
 	*/
 	public static final String Tab = "Tab";
+	/**
+	 玫瑰图
+	 */
+	public static final String ChartRose = "ChartRose";
+	/**
+	 高级折线图
+	 */
+	public static final String ChartLineAdv = "ChartLineAdv";
+	/**
+	 雷达图
+	 */
+	public static final String ChartRadar = "ChartRadar";
 }

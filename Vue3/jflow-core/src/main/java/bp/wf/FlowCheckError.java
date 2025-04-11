@@ -449,7 +449,7 @@ public class FlowCheckError
 						sql = sql.replace("@WebUser.FK_Dept", "'ss'");
 						sql = sql.replace("@WebUser.DeptNo", "'ss'");
 
-						sql = sql.replace("''''", "''"); //出现双引号的问题.
+						sql = sql.replace("''''", "''").replace("''0''", "'0'"); //出现双引号的问题.
 
 						if (sql.contains("@"))
 						{

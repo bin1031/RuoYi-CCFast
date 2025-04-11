@@ -1140,7 +1140,7 @@ public class MapData extends EntityNoName
 		int count = mdOld.RetrieveFromDBSources();
 		if (count == 1)
 		{
-			//mdOld.Delete();
+			mdOld.DeleteData();
 		}
 
 
@@ -1972,10 +1972,28 @@ public class MapData extends EntityNoName
 				throw new Exception(msg);
 			}
 		}
+
+		this.DeleteData();
+			///#endregion 删除注册到的外检表.
+
+
+			///#region 属性.
+
+			///#endregion 属性.
+
+		//写入日志.
+		if (this.getNo().startsWith("ND") == false)
+		{
+			Glo.WriteUserLog("删除表单：" + this.getNo() + " - " + this.getName(), null, null);
+		}
+
+		return super.beforeDelete();
+	}
+	public final void DeleteData() throws Exception {
 		//#endregion
 		//  #region 检查完整性.
 		//如果存在版本就不能删除
-		sql = "SELECT count(*) From Sys_MapDataVer Where FrmID='" + this.getNo() + "' AND Ver!=" + this.getVer2022();
+		String sql = "SELECT count(*) From Sys_MapDataVer Where FrmID='" + this.getNo() + "' AND Ver!=" + this.getVer2022();
 
 		try
 		{
@@ -2028,10 +2046,10 @@ public class MapData extends EntityNoName
 			whereNo += " OR No='" + dr.getValue("No") + "' ";
 		}
 
-			///#endregion 检查完整性.
+		///#endregion 检查完整性.
 
 
-			///#region 删除相关的数据。
+		///#region 删除相关的数据。
 		sql = "DELETE FROM Sys_MapDtl WHERE FK_MapData='" + this.getNo() + "'";
 		//  sql += "@DELETE FROM Sys_FrmLine WHERE " + whereFK_MapData;
 
@@ -2068,10 +2086,10 @@ public class MapData extends EntityNoName
 
 		DBAccess.RunSQLs(sql);
 
-			///#endregion 删除相关的数据。
+		///#endregion 删除相关的数据。
 
 
-			///#region 删除物理表。
+		///#region 删除物理表。
 		//如果存在物理表.
 		if (DBAccess.IsExitsObject(this.getPTable()) && this.getPTable().indexOf("ND") == 0)
 		{
@@ -2097,10 +2115,10 @@ public class MapData extends EntityNoName
 		}
 
 
-			///#endregion
+		///#endregion
 
 
-			///#region 删除注册到的外检表.
+		///#region 删除注册到的外检表.
 		SFTables sfs = new SFTables();
 		sfs.Retrieve(SFTableAttr.SrcTable, this.getPTable());
 		for (SFTable item : sfs.ToJavaList())
@@ -2110,23 +2128,7 @@ public class MapData extends EntityNoName
 				item.Delete();
 			}
 		}
-
-			///#endregion 删除注册到的外检表.
-
-
-			///#region 属性.
-
-			///#endregion 属性.
-
-		//写入日志.
-		if (this.getNo().startsWith("ND") == false)
-		{
-			Glo.WriteUserLog("删除表单：" + this.getNo() + " - " + this.getName(), null, null);
-		}
-
-		return super.beforeDelete();
 	}
-
 		///#endregion 常用方法.
 
 
@@ -2137,7 +2139,7 @@ public class MapData extends EntityNoName
 	 @param pkValue
 	 @return
 	*/
-	public final boolean ExcelGenerFileByMB(String pkValue, RefObject<byte[]> bytes, String saveTo)
+	public final boolean GenerFileByMB(String pkValue, RefObject<byte[]> bytes, String saveTo)
 	{
 		try
 		{
@@ -2160,7 +2162,6 @@ public class MapData extends EntityNoName
 	}
 	/**
 	 获得Excel文件流
-
 	 @param pkValue
 	 @return
 	 */
@@ -2195,6 +2196,23 @@ public class MapData extends EntityNoName
 			e.printStackTrace();
 		}
 		return true;
+	}
+
+	/**
+	 * word获取文件流
+	 * @param pkValue
+	 * @param bytes
+	 * @param saveTo
+	 * @throws Exception
+	 */
+	public void WordGenerFileEntity(String pkValue, RefObject<byte[]> bytes, String saveTo) throws Exception {
+		//1. 先从数据库获取
+		byte[] by = DBAccess.GetByteFromDB(this.getPTable(), this.getEnPK(), pkValue, saveTo);
+		if (bytes != null)
+		{
+			bytes.argvalue = by;
+			return;
+		}
 	}
 	/**
 	 从MapData的VSTOExcelFile字段中获得Excel文件流

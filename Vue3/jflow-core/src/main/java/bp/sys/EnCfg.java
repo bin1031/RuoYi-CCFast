@@ -257,6 +257,7 @@ public class EnCfg extends EntityNoName
 
 		//导入功能.
 		map.AddBoolean("IsImp", true, "是否显示导入?", true, true, false);
+		map.AddDDLSysEnum("ImpIdGenerateMode", 0, "导入数据ID生成规则", true, true, "ImpIdGenerateMode", "@0=按照数字递增@1=GUID");
 		map.AddTBString(EnCfgAttr.ImpFuncUrl, null, "导入功能Url", true, false, 0, 500, 60, true);
 		map.SetHelperAlert(EnCfgAttr.ImpFuncUrl, "如果为空，则使用通用的导入功能.");
 

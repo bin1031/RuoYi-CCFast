@@ -253,6 +253,7 @@ public class WF_CCBill_Opt extends bp.difference.handler.DirectoryPageBase
 	public String Printer_SelectOne() throws Exception {
 		String templateID = this.GetRequestVal("TemplateID");
 		String dbMyPK = this.GetRequestVal("DBMyPK");
+		String OpenType = this.GetRequestVal("OpenType");
 		FrmPrintTemplate template = new FrmPrintTemplate(templateID);
 		boolean IsRePrint = this.GetRequestValBoolen("IsRePrint");
 
@@ -302,7 +303,7 @@ public class WF_CCBill_Opt extends bp.difference.handler.DirectoryPageBase
 				db.setMyPK(dbMyPK);
 			db.Save();
 			DBAccess.SaveFileToDB(bp.difference.SystemConfig.getPathOfDataUser() + billUrl.replace("/DataUser",""), "Sys_FrmPrintDB", "MyPK", db.getMyPK(), "DBFile");
-			return billUrl;
+			return Printer_UrlReturn(template.getTemplateFileModel(), db.getMyPK(), billUrl, OpenType);
 		}
 
 		//
@@ -323,24 +324,55 @@ public class WF_CCBill_Opt extends bp.difference.handler.DirectoryPageBase
 				db.setMyPK(dbMyPK);
 			db.Save();
 			DBAccess.SaveFileToDB(bp.difference.SystemConfig.getPathOfTemp() + "//" + fileTemplagePath, "Sys_FrmPrintDB", "MyPK", db.getMyPK(), "DBFile");
-			return "/DataUser/Temp/" + fileTemplagePath;
+			String path = "/DataUser/Temp/" + fileTemplagePath;
+			return Printer_UrlReturn(template.getTemplateFileModel(), db.getMyPK(), path, OpenType);
 		}
 
 		if (template.getTemplateFileModel() == TemplateFileModel.VSTOForWord)
 		{
-			String file = DBAccess.GenerGUID() + ".xlsx";
-			DBAccess.GetFileFromDB(bp.difference.SystemConfig.getPathOfTemp() + "//" + file, "Sys_FrmPrintTemplate", "MyPK", templateID, "DBFile");
+			String fileTemplagePath = DBAccess.GenerGUID() + ".docx";
+			String fileFullName = bp.difference.SystemConfig.getPathOfTemp() + "//" + fileTemplagePath;
+			try
+			{
+				DBAccess.GetFileFromDB(fileFullName, "Sys_FrmPrintTemplate", "MyPK", templateID, "DBFile");
+			}
+			catch (Exception ex)
+			{
+				throw new Exception("err@获取Word模板错误：应该是设计人员没有设计打印模板.");
+			}
 			//@zsy. 根据模版数据生成文件.
+			// 生成打印文件.
+			bp.sys.printer.OfficerHelper help = new bp.sys.printer.OfficerHelper();
 
+			help.MakeDocFile(this.getFrmID(), fileFullName, template, this.getWorkID());
 			//保存文件到数据库.
 			db.SetValByKey("FileExt", "docx");
 			if(DataType.IsNullOrEmpty(dbMyPK) == false)
 				db.setMyPK(dbMyPK);
 			db.Save();
-			DBAccess.SaveFileToDB(bp.difference.SystemConfig.getPathOfTemp() + "//" + file, "Sys_FrmPrintDB", "MyPK", db.getMyPK(), "DBFile");
-			return "/DataUser/Temp/" + file;
+			DBAccess.SaveFileToDB(fileFullName, "Sys_FrmPrintDB", "MyPK", db.getMyPK(), "DBFile");
+			String path = "/DataUser/Temp/" + fileTemplagePath;
+			return Printer_UrlReturn(template.getTemplateFileModel(), db.getMyPK(), path, OpenType);
+		}
+		if (template.getTemplateFileModel() == TemplateFileModel.WPS)
+		{
+			//@zsy.
+		}
+		throw new Exception("err@没有判断的类型:" + template.getTemplateFileModel());
+	}
+	private String Printer_UrlReturn(TemplateFileModel tmodel,  String dbMyPK, String path, String OpenType)
+	{
+		if (tmodel == tmodel.VSTOForExcel && OpenType.equals("1"))
+		{
+			String url = "excelform://-fromccflow,AppID=FrmPrinter,MyPK=" + dbMyPK + ",Token=" + WebUser.getToken() + ",FrmID=" + this.getFrmID();
+			return url;
 		}
 
-		throw new Exception("err@没有判断的类型:" + template.getTemplateFileModel());
+		if (tmodel ==tmodel.VSTOForWord && OpenType.equals("1"))
+		{
+			String url = "wordform://-fromccflow,AppID=FrmPrinter,MyPK=" + dbMyPK + ",Token=" + WebUser.getToken() + ",FrmID=" + this.getFrmID();
+			return url;
+		}
+		return path;
 	}
 }

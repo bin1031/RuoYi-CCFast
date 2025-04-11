@@ -5439,7 +5439,7 @@ public class WorkNode
 					pk = this.getWorkID();
 					break;
 				case PWorkID:
-					pk = this.rptGe.getPWorkID();
+					pk = this.getHisGenerWorkFlow().getPWorkID();
 					break;
 				default:
 					throw new RuntimeException(bp.wf.Glo.multilingual("@未判断的类型:{0}.", "WorkNode", "not_found_value", item.getWhoIsPK().toString()));
@@ -10052,7 +10052,7 @@ public class WorkNode
 				this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, str, this.getHisNode(), this.rptGe);
 				this.setStopFlow(true);
 				String str1 = bp.wf.Glo.multilingual("工作已经成功处理(一个节点的流程)。", "WorkNode", "match_workflow_completed");
-				String str2 = bp.wf.Glo.multilingual("工作已经成功处理(一个节点的流程)。 @查看<img src='./Img/Btn/PrintWorkRpt.gif' >", "WorkNode", "match_wf_completed_condition");
+				String str2 = bp.wf.Glo.multilingual("工作已经成功处理(一个节点的流程)。", "WorkNode", "match_wf_completed_condition");
 				CC(this.getHisNode());
 				this.addMsg(SendReturnMsgFlag.OneNodeSheetver, str1, str2, SendReturnMsgType.Info);
 				return;

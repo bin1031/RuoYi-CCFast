@@ -46,14 +46,7 @@ public class Upgrader {
             return "info@SAAS模式需要手工升级.";
         }
         DBAccess.RunSQL("UPDATE GPM_PowerCenter SET CtrlModel='AdminerAndAdmin2' where CtrlModel='AdminerAndAmin2'");
-        WebUser.setNo("admin");
-        //初始化数据.
-        InitDBSrc_Loacl();
-        InitDBSrc_LocalWebApi();
-        InitDBSrc_Weather();
 
-        FlowOrg floworg = new FlowOrg();
-        floworg.CheckPhysicsTable();
 
         ///#region 检查是否需要升级，并更新升级的业务逻辑.
         String updataNote = "";
@@ -78,6 +71,15 @@ public class Upgrader {
         {
             return null; //不需要升级.
         }
+
+        WebUser.setNo("admin");
+        //初始化数据.
+        InitDBSrc_Loacl();
+        InitDBSrc_LocalWebApi();
+        InitDBSrc_Weather();
+
+        FlowOrg floworg = new FlowOrg();
+        floworg.CheckPhysicsTable();
         //  #endregion 检查是否需要升级，并更新升级的业务逻辑.
 
         //用户组的升级
@@ -1270,7 +1272,7 @@ public class Upgrader {
 
             if (SystemConfig.getAppCenterDBType() == DBType.MySQL ||  SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL  ||  SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
             {
-                DBAccess.RunSQL("UPDATE WF_FrmNode SET MyPK=CONCAT(FK_Frm,'_',FK_Node,'_',FK_Flow)");
+               // DBAccess.RunSQL("UPDATE WF_FrmNode SET MyPK=CONCAT(FK_Frm,'_',FK_Node,'_',FK_Flow)");
             }
 
 

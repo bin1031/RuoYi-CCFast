@@ -24,8 +24,11 @@ import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
 import java.io.*;
+import java.net.SocketException;
 import java.nio.file.Files;
 import java.util.Base64;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -63,15 +66,42 @@ public class ContextHolderUtils implements ApplicationContextAware, DisposableBe
 	 *
 	 * @return
 	 */
+//	public static HttpServletRequest getRequest() {
+//		HttpServletRequest request = null;
+//		RequestAttributes requestAttributes = RequestContextHolder.getRequestAttributes();
+//		if (requestAttributes != null) {
+//			ServletRequestAttributes servletRequestAttributes = (ServletRequestAttributes) requestAttributes;
+//			request = servletRequestAttributes.getRequest();
+//		}
+//		if (request == null)
+//			request = CommonUtils.getRequest();
+//		return request;
+//	}
+
 	public static HttpServletRequest getRequest() {
 		HttpServletRequest request = null;
-		RequestAttributes requestAttributes = RequestContextHolder.getRequestAttributes();
-		if (requestAttributes != null) {
-			ServletRequestAttributes servletRequestAttributes = (ServletRequestAttributes) requestAttributes;
-			request = servletRequestAttributes.getRequest();
-		}
-		if (request == null)
-			request = CommonUtils.getRequest();
+		try {
+			RequestAttributes requestAttributes = RequestContextHolder.getRequestAttributes();
+			if (requestAttributes instanceof ServletRequestAttributes) {
+				ServletRequestAttributes servletRequestAttributes = (ServletRequestAttributes) requestAttributes;
+				request = servletRequestAttributes.getRequest();
+			}
+			// 备用方案获取请求
+			if (request == null) {
+				request = CommonUtils.getRequest();
+			}
+
+			// 验证请求是否有效
+			if (request != null) {
+				try {
+					// 简单测试请求是否可用
+					request.getMethod();
+				} catch (Exception e) {
+					request = null;
+				}
+			}
+		} catch (Exception ignored) {
+        }
 		return request;
 	}
 
@@ -148,22 +178,109 @@ public class ContextHolderUtils implements ApplicationContextAware, DisposableBe
 		}
 	}
 
-	public static Cookie getCookie(String name) {
-		Cookie cookies[] = getRequest().getCookies();
-		if (cookies == null || name == null || name.isEmpty())
-			return null;
-		for (Cookie cookie : cookies) {
-			if (name.equals(cookie.getName())) {
-				String val = cookie.getValue();
-				if(val.startsWith("base64:")) {
-					byte[] result = Base64.getDecoder().decode(val.replace("base64:", ""));
-					val = new String(result);
-					return new Cookie(cookie.getName(), val);
+//	public static Cookie getCookie(String name) {
+//		Cookie cookies[] = getRequest().getCookies();
+//		if (cookies == null || name == null || name.isEmpty())
+//			return null;
+//		for (Cookie cookie : cookies) {
+//			if (name.equals(cookie.getName())) {
+//				String val = cookie.getValue();
+//				if(val.startsWith("base64:")) {
+//					byte[] result = Base64.getDecoder().decode(val.replace("base64:", ""));
+//					val = new String(result);
+//					return new Cookie(cookie.getName(), val);
+//				}
+//				return cookie;
+//			}
+//		}
+//		return null;
+//	}
+public static Cookie getCookie(String name) {
+	if (name == null || name.isEmpty()) {
+		return null;
+	}
+
+	HttpServletRequest request = getRequest();
+	if (request == null) {
+		// 无法获取请求，返回null
+		return null;
+	}
+
+	Cookie[] cookies = null;
+	try {
+		cookies = request.getCookies();
+	} catch (Exception e) {
+		// 高并发环境下可能出现的异常
+		return null;
+	}
+
+	if (cookies == null) {
+		return null;
+	}
+
+	for (Cookie cookie : cookies) {
+		if (cookie != null && name.equals(cookie.getName())) {
+			String value = cookie.getValue();
+			if (value != null && value.startsWith("base64:")) {
+				try {
+					byte[] result = Base64.getDecoder().decode(value.replace("base64:", ""));
+					value = new String(result);
+					return new Cookie(cookie.getName(), value);
+				} catch (IllegalArgumentException e) {
+					// Base64解码失败
+					// 返回原始cookie而不是null，保持某种程度的功能性
+					return cookie;
 				}
-				return cookie;
+			}
+			return cookie;
+		}
+	}
+
+	return null;
+}
+
+	/**
+	 * 线程本地存储备用解决方案 - 可以在拦截器中设置
+	 */
+	private static final ThreadLocal<Map<String, String>> threadLocalCookies = new ThreadLocal<Map<String, String>>() {
+		@Override
+		protected Map<String, String> initialValue() {
+			return new HashMap<>();
+		}
+	};
+
+	/**
+	 * 在过滤器或拦截器中设置cookie到ThreadLocal
+	 * 这提供了一个备用机制，以防RequestContextHolder失败
+	 */
+	public static void setThreadLocalCookie(String name, String value) {
+		threadLocalCookies.get().put(name, value);
+	}
+
+	/**
+	 * 增强版的getCookie方法，包含ThreadLocal备用方案
+	 */
+	public static Cookie getEnhancedCookie(String name) {
+		// 首先尝试标准方法
+		Cookie cookie = getCookie(name);
+
+		// 如果标准方法失败，尝试从ThreadLocal获取
+		if (cookie == null) {
+			String value = threadLocalCookies.get().get(name);
+			if (value != null) {
+				cookie = new Cookie(name, value);
 			}
 		}
-		return null;
+
+		return cookie;
+	}
+
+	/**
+	 * 清理ThreadLocal资源，应在请求结束时调用
+	 * 例如在Filter的finally块中
+	 */
+	public static void clearThreadLocalCookies() {
+		threadLocalCookies.remove();
 	}
 
 	public static void deleteCookie(String name) {
@@ -307,6 +424,13 @@ public class ContextHolderUtils implements ApplicationContextAware, DisposableBe
 			Log.DebugWriteInfo("用户[" + WebUser.getNo() + "]下载了[" + fileName + "]文件，大小：" + f.length() + "KB，文件地址：" + filePath);
 			out.flush();
 		} catch (Exception ex) {
+			if (ex instanceof SocketException ||
+					ex.getCause() instanceof SocketException ||
+					ex.getMessage().contains("Broken pipe")) {
+				Log.DebugWriteInfo("客户端断开连接: " + ex.getMessage());
+				// 不需要额外处理，这是客户端断开的正常情况
+				return;
+			}
 			// 记录错误但不尝试重新处理
 			System.err.println("文件下载失败: " + ex.getMessage());
 			ex.printStackTrace();

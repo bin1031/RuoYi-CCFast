@@ -72,7 +72,8 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 				}
 			}
 		}
-		String urlString = "http://whois.pconline.com.cn/ipJson.jsp?ip=" + ip + "&json=true";
+		String urlString = "http://ip-api.com/json/" + ip + "?fields=status,message,country,countryCode,region,regionName,city,lat,lon,timezone,isp,org,as&lang=zh-CN";
+//		String urlString = "http://whois.pconline.com.cn/ipJson.jsp?ip=" + ip + "&json=true";
 		Log.DebugWriteInfo("查询归属地：" + urlString);
 		String r = HttpClientUtil.doGet(urlString);
 		return r;

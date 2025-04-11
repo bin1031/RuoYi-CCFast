@@ -25,34 +25,67 @@ public class WF_Comm_Controller extends HttpHandlerBase {
      *
      * @return
      */
+//    @RequestMapping(value = "/ProcessRequest")
+//    public void ProcessRequest(HttpServletRequest request, HttpServletResponse response) throws Exception {
+//        SystemConfig.setIsBSsystem(true);
+//        //处理Token信息
+//        try {
+//            DealToken();
+//        }catch (Exception e) {
+//            PrintWriter out = null;
+//            try{
+//                response.setHeader("content-type", "text/html;charset=UTF-8");
+//                response.setCharacterEncoding("UTF-8");
+//                out = this.getResponse().getWriter();
+//                out.write(e.getMessage());
+//            }catch(Exception ex){
+//            }finally{
+//                if(out!=null)
+//                    out.close();
+//            }
+//        }
+//        response.reset();
+//        response.setCharacterEncoding("UTF-8");
+//        WF_Comm CommHandler = new WF_Comm();
+//        if (request instanceof DefaultMultipartHttpServletRequest) {
+//            //如果是附件上传Request，则将该Request放入全局Request。为了解决springmvc中全局Request无法转化为附件Request
+//            HttpServletRequest request1 = CommonUtils.getRequest();
+//            request1.setAttribute("multipartRequest", request);
+//        }
+//        super.ProcessRequestPost(CommHandler);
+//    }
+
     @RequestMapping(value = "/ProcessRequest")
     public void ProcessRequest(HttpServletRequest request, HttpServletResponse response) throws Exception {
         SystemConfig.setIsBSsystem(true);
-        //处理Token信息
+
+        // 处理Token信息
         try {
             DealToken();
-        }catch (Exception e) {
-            PrintWriter out = null;
-            try{
-                response.setHeader("content-type", "text/html;charset=UTF-8");
-                response.setCharacterEncoding("UTF-8");
-                out = this.getResponse().getWriter();
+        } catch (Exception e) {
+            // 使用参数中的response对象，而不是通过getResponse()获取
+            response.setContentType("text/html;charset=UTF-8");
+            response.setCharacterEncoding("UTF-8");
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED); // 适当的状态码
+
+            try (PrintWriter out = response.getWriter()) {
                 out.write(e.getMessage());
-            }catch(Exception ex){
-            }finally{
-                if(out!=null)
-                    out.close();
             }
+            // 切记，如果已经写入了错误响应，就提前返回，不要继续处理
+            return;
         }
-        response.reset();
+
+        // 只有在token处理成功后才设置响应编码
         response.setCharacterEncoding("UTF-8");
-        WF_Comm CommHandler = new WF_Comm();
+
+        // 处理文件上传请求
         if (request instanceof DefaultMultipartHttpServletRequest) {
-            //如果是附件上传Request，则将该Request放入全局Request。为了解决springmvc中全局Request无法转化为附件Request
-            HttpServletRequest request1 = CommonUtils.getRequest();
-            request1.setAttribute("multipartRequest", request);
+            HttpServletRequest requestContext = CommonUtils.getRequest();
+            requestContext.setAttribute("multipartRequest", request);
         }
-        super.ProcessRequestPost(CommHandler);
+
+        // 使用相同的response对象
+        super.ProcessRequestPost(new WF_Comm(), request, response);
     }
 
     @Override

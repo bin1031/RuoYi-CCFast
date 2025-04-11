@@ -248,7 +248,7 @@ public class Dev2Interface
 		{
 			gb.setTitle(Dev2Interface.GenerTitle(fb.getTitleRole(), rpt));
 			if(billNoFormatTime == 0)
-				gb.setBillNo(bp.ccbill.Dev2Interface.GenerBillNo(fb.getBillNoFormat(), gb.getWorkID(), null, frmID));
+				gb.setBillNo(bp.ccbill.Dev2Interface.GenerBillNo(fb.getBillNoFormat(), String.valueOf(gb.getWorkID()), null, frmID));
 		}
 
 		if (fb.getEntityType() == EntityType.EntityTree || fb.getEntityType() == EntityType.FrmDict)
@@ -751,7 +751,7 @@ public class Dev2Interface
 		rpt.InsertAsOID(rpt.getOID());
 
 		//生成单据编号.
-		String billNo = Dev2Interface.GenerBillNo(fb.getBillNoFormat(), rpt.getOID(), rpt, fb.getNo());
+		String billNo = Dev2Interface.GenerBillNo(fb.getBillNoFormat(), String.valueOf(rpt.getOID()), rpt, fb.getNo());
 		rpt.SetValByKey("BillNo", billNo);
 		rpt.Update(); //更新.
 
@@ -848,7 +848,7 @@ public class Dev2Interface
 		//单据编号.
 		if (DataType.IsNullOrEmpty(gb.getBillNo()) == true && !(fb.getEntityType() == EntityType.EntityTree || fb.getEntityType() == EntityType.FrmDict))
 		{
-			gb.setBillNo(bp.ccbill.Dev2Interface.GenerBillNo(fb.getBillNoFormat(), workID, rpt, fb.getPTable()));
+			gb.setBillNo(bp.ccbill.Dev2Interface.GenerBillNo(fb.getBillNoFormat(), String.valueOf(workID), rpt, fb.getPTable()));
 			//更新单据里面的billNo字段.
 			if (DBAccess.IsExitsTableCol(fb.getPTable(), "BillNo") == true)
 			{
@@ -1272,7 +1272,7 @@ public class Dev2Interface
 		//单据编号.
 		if (DataType.IsNullOrEmpty(gb.getBillNo()) == true && !(fb.getEntityType() == EntityType.EntityTree || fb.getEntityType() == EntityType.FrmDict))
 		{
-			gb.setBillNo(bp.ccbill.Dev2Interface.GenerBillNo(fb.getBillNoFormat(), workID, null, fb.getPTable()));
+			gb.setBillNo(bp.ccbill.Dev2Interface.GenerBillNo(fb.getBillNoFormat(), String.valueOf(workID), null, fb.getPTable()));
 			//更新单据里面的billNo字段.
 			if (DBAccess.IsExitsTableCol(fb.getPTable(), "BillNo") == true)
 				DBAccess.RunSQL("UPDATE " + fb.getPTable() + " SET BillNo='" + gb.getBillNo() + "' WHERE OID=" + workID);
@@ -1323,7 +1323,7 @@ public class Dev2Interface
 		//单据编号.
 		if (DataType.IsNullOrEmpty(gb.getBillNo()) == true && !(fb.getEntityType() == EntityType.EntityTree || fb.getEntityType() == EntityType.FrmDict))
 		{
-			gb.setBillNo(bp.ccbill.Dev2Interface.GenerBillNo(fb.getBillNoFormat(), workID, rpt, fb.getPTable()));
+			gb.setBillNo(bp.ccbill.Dev2Interface.GenerBillNo(fb.getBillNoFormat(), String.valueOf(workID), rpt, fb.getPTable()));
 			//更新单据里面的billNo字段.
 			if (DBAccess.IsExitsTableCol(fb.getPTable(), "BillNo") == true)
 			{
@@ -1914,7 +1914,7 @@ public class Dev2Interface
 
 		//设置标题.
 		gb.setTitle(Dev2Interface.GenerTitle(fb.getTitleRole(), rpt));
-		gb.setBillNo(bp.ccbill.Dev2Interface.GenerBillNo(fb.getBillNoFormat(), gb.getWorkID(), null, frmID));
+		gb.setBillNo(bp.ccbill.Dev2Interface.GenerBillNo(fb.getBillNoFormat(), String.valueOf(gb.getWorkID()), null, frmID));
 
 		gb.DirectInsert(); //执行插入.
 
@@ -2266,7 +2266,7 @@ public class Dev2Interface
 	 @param frmID 表单ID
 	 @return 生成的单据编号
 	*/
-	public static String GenerBillNo(String billNo, long workid, Entity en, String frmID)
+	public static String GenerBillNo(String billNo, String workid, Entity en, String frmID)
 	{
 		if (DataType.IsNullOrEmpty(billNo))
 		{
@@ -2293,9 +2293,9 @@ public class Dev2Interface
 		billNo = billNo.replace("{HH}", DateUtils.format(new Date(), "HH"));
 		billNo = billNo.replace("{hh}", DateUtils.format(new Date(), "hh"));
 
-		billNo = billNo.replace("{LSH}", String.valueOf(workid));
-		billNo = billNo.replace("{WorkID}", String.valueOf(workid));
-		billNo = billNo.replace("{OID}", String.valueOf(workid));
+		billNo = billNo.replace("{LSH}", workid);
+		billNo = billNo.replace("{WorkID}", workid);
+		billNo = billNo.replace("{OID}", workid);
 
 		if (billNo.contains("@WebUser.DeptZi"))
 		{

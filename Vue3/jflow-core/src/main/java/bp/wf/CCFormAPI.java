@@ -1958,7 +1958,7 @@ public class CCFormAPI extends Dev2Interface
 
 	}
 
-	public static String GetDtlInfoByPage(MapDtl dtl, Entity en, String dtlRefPKVal, int pageIdx,String paras) throws Exception {
+	public static String GetDtlInfoByPage(MapDtl dtl, Entity en, String dtlRefPKVal, int pageIdx,String paras,String orderField,String orderBy) throws Exception {
 		GEDtls dtls = new GEDtls(dtl.getNo());
 		QueryObject qo = new QueryObject(dtls);
 		switch (dtl.getDtlOpenType())
@@ -2042,17 +2042,24 @@ public class CCFormAPI extends Dev2Interface
 			}
 			qo.setSQL(exp);
 		}
+		if(DataType.IsNullOrEmpty(orderField) == false){
+			if(DataType.IsNullOrEmpty(orderBy) == true || orderBy.toUpperCase().equals("ASC"))
+				qo.addOrderBy(orderField);
+			else
+				qo.addOrderByDesc(orderField);
+		}else{
+			//排序.
+			if (DataType.IsNullOrEmpty(dtl.getOrderBySQLExp()) == false)
+			{
+				qo.addOrderBy(dtl.getOrderBySQLExp());
+			}
+			else
+			{
+				//增加排序.
+				qo.addOrderBy("Idx,OID");
+			}
+		}
 
-		//排序.
-		if (DataType.IsNullOrEmpty(dtl.getOrderBySQLExp()) == false)
-		{
-			qo.addOrderBy(dtl.getOrderBySQLExp());
-		}
-		else
-		{
-			//增加排序.
-			qo.addOrderBy("Idx,OID");
-		}
 		DataTable dt = null;
 		if(pageIdx == 0){
 			qo.DoQuery();

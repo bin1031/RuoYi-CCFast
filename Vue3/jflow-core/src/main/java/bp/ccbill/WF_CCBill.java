@@ -4612,7 +4612,6 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         String successInfo = "";
         if (impWay == 0) {
             rpts.ClearTable();
-            GEEntityOID myen = new GEEntityOID(this.getFrmID());
 
             for (DataRow dr : dt.Rows) {
                 String no = "";
@@ -4623,16 +4622,16 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                 if (dt.Columns.contains(nameColName) == true) {
                     name = dr.getValue(nameColName).toString();
                 }
-                myen.setOID(0);
+                en.setPKVal(0);
 
                 //判断是否是自增序列，序列的格式
                 //if (DataType.IsNullOrEmpty(codeStruct) == false && DataType.IsNullOrEmpty(no) == false) {
                 //    no = StringHelper.padLeft(no, Integer.parseInt(codeStruct), '0');
                // }
 
-                myen.SetValByKey("BillNo", no);
+                en.SetValByKey("BillNo", no);
                 if (bill.getEntityType() == EntityType.FrmDict) {
-                    if (myen.Retrieve("BillNo", no) == 1) {
+                    if (en.Retrieve("BillNo", no) == 1) {
                         errInfo += "err@编号[" + no + "][" + name + "]重复.";
                         continue;
                     }
@@ -4640,9 +4639,9 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
 
 
                 //给实体赋值
-                errInfo += SetEntityAttrVal(no, dr, attrs, myen, dt, 0, bill);
+                errInfo += SetEntityAttrVal(no, dr, attrs, en, dt, 0, bill);
                 count++;
-                successInfo += "&nbsp;&nbsp;<span>" + noColName + "为" + myen.GetValStrByKey("BillNo") + "的导入成功</span><br/>";
+                successInfo += "&nbsp;&nbsp;<span>" + noColName + "为" + en.GetValStrByKey("BillNo") + "的导入成功</span><br/>";
             }
         }
 
@@ -4666,8 +4665,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                 //if (DataType.IsNullOrEmpty(codeStruct) == false && DataType.IsNullOrEmpty(no) == false) {
                  //   no = StringHelper.padLeft(no, Integer.parseInt(codeStruct), '0');
                 //}
-                GEEntityOID tempVar = (GEEntityOID) rpts.getNewEntity();
-                GEEntityOID myen = tempVar instanceof GEEntityOID ? (GEEntityOID) tempVar : null;
+                GEEntity myen = (GEEntity) rpts.getNewEntity();
                 myen.SetValByKey("BillNo", no);
                 if (myen.Retrieve("BillNo", no) == 1 && bill.getEntityType() == EntityType.FrmDict) {
                     //给实体赋值
@@ -4689,7 +4687,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
 
         return "errInfo=" + errInfo + "@Split" + "count=" + count + "@Split" + "successInfo=" + successInfo + "@Split" + "changeCount=" + changeCount;
     }
-    private String SetEntityAttrVal(String no,DataRow dr, Attrs attrs, GEEntityOID en, DataTable dt, int saveType, FrmBill fbill) throws Exception {
+    private String SetEntityAttrVal(String no,DataRow dr, Attrs attrs, GEEntity en, DataTable dt, int saveType, FrmBill fbill) throws Exception {
 
         //单据数据不存在
         if (saveType == 0) {
@@ -4700,7 +4698,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             if (fbill.getEntityType() == EntityType.FrmBill) {
                 oid = bp.ccbill.Dev2Interface.CreateBlankBillID(fbill.getNo(), WebUser.getNo(), null);
             }
-            en.setOID(oid);
+            en.setPKVal(oid);
             en.RetrieveFromDBSources();
         }
 
@@ -4770,7 +4768,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             en.SetValByKey(item.getKey(), myval);
         }
         if (DataType.IsNullOrEmpty(en.GetValStrByKey("BillNo")) == true && DataType.IsNullOrEmpty(fbill.getBillNoFormat()) == false) {
-            en.SetValByKey("BillNo", Dev2Interface.GenerBillNo(fbill.getBillNoFormat(), en.getOID(), en, fbill.getNo()));
+            en.SetValByKey("BillNo", Dev2Interface.GenerBillNo(fbill.getBillNoFormat(), en.getPK(), en, fbill.getNo()));
         }
 
         if (DataType.IsNullOrEmpty(en.GetValStrByKey("Title")) == true && DataType.IsNullOrEmpty(fbill.getTitleRole()) == false) {
@@ -4781,7 +4779,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         en.Update();
 
         GenerBill gb = new GenerBill();
-        gb.setWorkID(en.getOID());
+        gb.setPKVal(en.getPKVal());
         if (gb.RetrieveFromDBSources() == 0) {
             gb.setBillState(BillState.FrmOver); //初始化状态.
             gb.setStarter(WebUser.getNo());
@@ -5383,7 +5381,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
 
         }
         if (DataType.IsNullOrEmpty(en.GetValStrByKey("BillNo")) == true && DataType.IsNullOrEmpty(fbill.getBillNoFormat()) == false) {
-            en.SetValByKey("BillNo", Dev2Interface.GenerBillNo(fbill.getBillNoFormat(), en.getOID(), en, fbill.getNo()));
+            en.SetValByKey("BillNo", Dev2Interface.GenerBillNo(fbill.getBillNoFormat(), String.valueOf(en.getOID()), en, fbill.getNo()));
         }
 
         if (DataType.IsNullOrEmpty(en.GetValStrByKey("Title")) == true && DataType.IsNullOrEmpty(fbill.getTitleRole()) == false) {

@@ -22,7 +22,7 @@ public class CommonFileUtils {
 		if (contentType != null && contentType.indexOf("multipart/form-data") != -1) {
 			MultipartHttpServletRequest mrequest = getMultipartHttpServletRequest(request);
 			
-		    Iterator ifiles =  mrequest.getFileNames();
+		    Iterator<String> ifiles =  mrequest.getFileNames();
 		    while(ifiles.hasNext()){
 		    	System.out.println(ifiles.next());
 		    }

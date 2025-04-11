@@ -344,13 +344,6 @@ public class DataV_OneFlow extends DirectoryPageBase
         dt.Rows.add(dr);
 
         dr = dt.NewRow();
-        dr.setValue("title","未完成");
-        dr.setValue("exp",Dev2Interface.getTodolistRuning());
-        dr.setValue("fontColor","red");
-        dr.setValue("icon","icon-action-undo");
-        dt.Rows.add(dr);
-
-        dr = dt.NewRow();
         dr.setValue("title","挂起");
         dr.setValue("exp",Dev2Interface.getTodolistHungupNum());
         dr.setValue("fontColor","red");
@@ -376,6 +369,13 @@ public class DataV_OneFlow extends DirectoryPageBase
         dr.setValue("title","移交");
         dr.setValue("exp",Dev2Interface.getShiftlistNum());
         dr.setValue("fontColor","yellow");
+        dr.setValue("icon","icon-action-undo");
+        dt.Rows.add(dr);
+
+        dr = dt.NewRow();
+        dr.setValue("title","抄送");
+        dr.setValue("exp",Dev2Interface.getCCListUnRead());
+        dr.setValue("fontColor","red");
         dr.setValue("icon","icon-action-undo");
         dt.Rows.add(dr);
 

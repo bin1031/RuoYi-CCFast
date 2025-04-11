@@ -319,7 +319,7 @@ public class Json
 				.map(item -> executorService.submit(() -> dxc(table,item)))
 				.collect(Collectors.toList());
 		// 获取结果
-		List<String> results = futures.stream()
+		List<String> results = futures.parallelStream()
 				.map(future -> {
 					try {
 						return future.get(); // 阻塞获取每个任务的结果
@@ -334,7 +334,7 @@ public class Json
 		}catch (Exception e){
 			e.printStackTrace();
 		}
-		results.stream().forEach(i->{jsonString.append(i);});
+		results.forEach(jsonString::append);
 		return DeleteLast(jsonString.toString()) + "]";
 	}
 	//处理DataRow 转json

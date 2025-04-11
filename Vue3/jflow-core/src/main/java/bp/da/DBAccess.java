@@ -8,10 +8,8 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.math.BigDecimal;
 import java.sql.*;
-import java.util.ArrayList;
+import java.util.*;
 import java.util.Date;
-import java.util.Hashtable;
-import java.util.UUID;
 
 import bp.tools.MD5Utill;
 import bp.web.WebUser;
@@ -1362,7 +1360,6 @@ public class DBAccess {
 	public static int RunSQL(Paras ps) {
 		return RunSQL(ps.SQL, ps);
 	}
-
 	/**
 	 * 运行sql
 	 *

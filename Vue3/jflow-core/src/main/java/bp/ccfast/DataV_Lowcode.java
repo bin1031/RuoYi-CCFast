@@ -69,7 +69,9 @@ public class DataV_Lowcode extends DirectoryPageBase
             ///#region 折线图
             if (window.getWinDocModel().equals(WinDocModel.ChartLine) == true || window.getWinDocModel().equals(WinDocModel.ChartRing) == true
                     || window.getWinDocModel().equals(WinDocModel.ChartPie) == true || window.getWinDocModel().equals(WinDocModel.ChartLine) == true
-                    || window.getWinDocModel().equals(WinDocModel.ChartZZT) == true || window.getWinDocModel().equals(WinDocModel.Table) == true)
+                    || window.getWinDocModel().equals(WinDocModel.ChartZZT) == true || window.getWinDocModel().equals(WinDocModel.Table) == true
+                    || window.getWinDocModel().equals(WinDocModel.ChartRose) == true || window.getWinDocModel().equals(WinDocModel.ChartLineAdv) == true
+                    || window.getWinDocModel().equals(WinDocModel.ChartRadar) == true)
             {
 
                 if (DataType.IsNullOrEmpty(window.getWinDocModel()) == true)

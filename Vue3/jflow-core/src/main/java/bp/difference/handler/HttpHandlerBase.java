@@ -10,71 +10,83 @@ import bp.da.DataType;
 import bp.difference.ContextHolderUtils;
 import bp.tools.StringHelper;
 
-public abstract class HttpHandlerBase
-{
-	/**
-	 * 获取 "Handler业务处理类"的Type
-	 * 注意： "Handler业务处理类"必须继承自bp.wf.httphandler.WebContralBase</p>
-	*/
-	public abstract java.lang.Class getCtrlType();
+public abstract class HttpHandlerBase {
+    /**
+     * 获取 "Handler业务处理类"的Type
+     * 注意： "Handler业务处理类"必须继承自bp.wf.httphandler.WebContralBase</p>
+     */
+    public abstract java.lang.Class getCtrlType();
 
-	public final boolean getIsReusable()throws Exception
-	{
-		return false;
-	}
+    public final boolean getIsReusable() throws Exception {
+        return false;
+    }
 
-	public void ProcessRequestPost(Object mycontext)
-	{
-		PrintWriter out =null;
-		//创建 ctrl 对象.
-		Object tempVar = mycontext;
+    public void ProcessRequestPost(Object mycontext, HttpServletRequest request, HttpServletResponse response) {
+        PrintWriter out = null;
+        // 创建 ctrl 对象
+        DirectoryPageBase ctrl = null;
+        if (mycontext instanceof DirectoryPageBase) {
+            ctrl = (DirectoryPageBase) mycontext;
+        } else {
+            throw new IllegalArgumentException("context必须是DirectoryPageBase类型");
+        }
 
-		DirectoryPageBase ctrl = (DirectoryPageBase)((tempVar instanceof DirectoryPageBase) ? tempVar : null);
-		String mName=ctrl.GetRequestVal("DoMethod");
-		String msg="";
-		if (mName==null || mName=="null")
-			msg ="方法[" + ctrl.getDoType() + "]类[" + this.getCtrlType().toString() + "]";
-		else
-			msg ="方法[" + mName+ "]类[" + this.getCtrlType().toString() + "]，";
-		bp.da.Log.DebugWriteInfo(msg);
-		try
-		{
-			//执行方法返回json.
-			String data = ctrl.DoMethod(ctrl, ctrl.getDoType());
-            if(DataType.IsNullOrEmpty(data))
-                data="";
-            HttpServletResponse response = this.getResponse();
-			//返回执行的结果.
-			//ctrl.context.Response.Write(data);
-            response.setHeader("content-type", "text/html;charset=UTF-8");
-            response.setCharacterEncoding("UTF-8");
-            response.setHeader("Access-Control-Allow-Origin", "*"); // 允许所有域名访问
-            response.setHeader("Access-Control-Allow-Methods", "*"); // 允许的请求方法
-			out = response.getWriter();
-            if(out!=null)
-			    out.write(data);
-		}
-		catch (Exception ex)
-		{
+        String mName = ctrl.GetRequestVal("DoMethod");
+        String msg = (mName == null || "null".equals(mName))
+                ? "方法[" + ctrl.getDoType() + "]类[" + this.getCtrlType().toString() + "]"
+                : "方法[" + mName + "]类[" + this.getCtrlType().toString() + "]，";
 
-			String err=ex.getMessage();
-			String paras="";
-			paras+= ctrl.GetRequestVal("DoMethod");
-			//返回执行错误的结果.
-			if (ex.getCause() != null)
-				err+="err@在执行类[" + this.getCtrlType().toString() + "]，方法[" + ctrl.getDoType() + "]["+paras+"]错误 \t\n @" + ex.getCause().getMessage() + " \t\n @技术信息:" + ex.getStackTrace();
-			else
-				err+="err@在执行类[" + this.getCtrlType().toString() + "]，方法[" + ctrl.getDoType() + "]["+paras+"]错误 \t\n @" + ex.getMessage() + " \t\n @技术信息:" + ex.getStackTrace();
-			bp.da.Log.DebugWriteError(err);
-			out.write(err);
-		}finally{
-			if(null !=out){
-				out.close();
-			}
-		}
-	}
+        bp.da.Log.DebugWriteInfo(msg);
 
-	// BaseController
+        try {
+            // 执行方法返回json
+            String data = ctrl.DoMethod(ctrl, ctrl.getDoType());
+
+            if (DataType.IsNullOrEmpty(data)) {
+                data = "";
+            }
+
+            // 设置响应头
+            response.setContentType("text/html;charset=UTF-8");  // 统一使用setContentType
+            response.setHeader("Access-Control-Allow-Origin", "*");
+            response.setHeader("Access-Control-Allow-Methods", "*");
+
+            // 获取输出流并写入数据
+            out = response.getWriter();
+            out.write(data);
+        } catch (Exception ex) {
+            // 构建错误消息
+            String err = "";
+            String paras = ctrl.GetRequestVal("DoMethod");
+
+            if (ex.getCause() != null) {
+                err = "err@在执行类[" + this.getCtrlType().toString() + "]，方法[" + ctrl.getDoType() + "][" + paras + "]错误 \t\n @"
+                        + ex.getCause().getMessage() + " \t\n @技术信息:" + ex.getStackTrace();
+            } else {
+                err = "err@在执行类[" + this.getCtrlType().toString() + "]，方法[" + ctrl.getDoType() + "][" + paras + "]错误 \t\n @"
+                        + ex.getMessage() + " \t\n @技术信息:" + ex.getStackTrace();
+            }
+
+            bp.da.Log.DebugWriteError(err);
+
+            try {
+                if (out == null) {
+                    response.setContentType("text/html;charset=UTF-8");
+                    out = response.getWriter();
+                }
+                out.write(err);
+            } catch (Exception e) {
+                bp.da.Log.DebugWriteError("无法写入错误响应: " + e.getMessage());
+            }
+        } finally {
+            if (out != null) {
+                out.flush();  // 确保所有数据都被写入
+                out.close();
+            }
+        }
+    }
+
+    // BaseController
 
     public HttpServletRequest getRequest() {
         return ContextHolderUtils.getRequest();
@@ -84,7 +96,7 @@ public abstract class HttpHandlerBase
         return ContextHolderUtils.getResponse();
     }
 
-    public String getParamter(String key){
+    public String getParamter(String key) {
         return getRequest().getParameter(key);
     }
 
@@ -106,7 +118,7 @@ public abstract class HttpHandlerBase
     }
 
     public final int getIsWap() {
-        if(ContextHolderUtils.getRequest().getParameter("IsWap")==null)
+        if (ContextHolderUtils.getRequest().getParameter("IsWap") == null)
             return 0;
         if (ContextHolderUtils.getRequest().getParameter("IsWap").equals("1")) {
             return 1;
@@ -121,11 +133,13 @@ public abstract class HttpHandlerBase
         }
         return str;
     }
+
     public final String getSta() {
         String str = ContextHolderUtils.getRequest().getParameter("Sta");
 
         return str;
     }
+
     public int getPageIdx() {
         String str = ContextHolderUtils.getRequest().getParameter("PageIdx");
         if (str == null || str.equals("") || str.equals("null"))
@@ -147,11 +161,12 @@ public abstract class HttpHandlerBase
         // ViewState["PageIdx",value;
         // }
     }
+
     public String getFK_MapExt() {
         return ContextHolderUtils.getRequest().getParameter("FK_MapExt");
     }
 
-    public String getFK_MapDtl(){
+    public String getFK_MapDtl() {
         return ContextHolderUtils.getRequest().getParameter("FK_MapDtl");
     }
 
@@ -159,80 +174,75 @@ public abstract class HttpHandlerBase
         return ContextHolderUtils.getRequest().getParameter("Key");
     }
 
-    public final String getActionType()
-    {
+    public final String getActionType() {
         String s = ContextHolderUtils.getRequest().getParameter("ActionType");
-        if (s == null)
-        {
+        if (s == null) {
             s = ContextHolderUtils.getRequest().getParameter("DoType");
         }
 
         return s;
     }
 
-    public String GetRequestVal(String key)
-    {
+    public String GetRequestVal(String key) {
         return ContextHolderUtils.getRequest().getParameter(key);
     }
 
-    public final Long getOID()
-    {
+    public final Long getOID() {
         String str = this.GetRequestVal("RefOID"); // context.Request.QueryString["RefOID");
         if (DataType.IsNullOrEmpty(str) == true)
             str = this.GetRequestVal("OID");  //context.Request.QueryString["OID");
 
         if (DataType.IsNullOrEmpty(str) == true)
-            str="0";
+            str = "0";
 
         return Long.parseLong(str);
 
     }
-    public String getFK_Flow()
-    {
+
+    public String getFK_Flow() {
         return GetRequestVal("FK_Flow");
     }
-    public String getEnName()
-    {
+
+    public String getEnName() {
         return GetRequestVal("EnName");
     }
-    public String getRefNo()
-    {
+
+    public String getRefNo() {
         return GetRequestVal("RefNo");
     }
-    public String getEnsName()
-    {
+
+    public String getEnsName() {
         return GetRequestVal("EnsName");
     }
-    public final String getFK_Emp()
-    {
+
+    public final String getFK_Emp() {
         return GetRequestVal("FK_Emp");
     }
-    public final String getPageID()
-    {
+
+    public final String getPageID() {
         return GetRequestVal("PageID");
     }
-    public long getWorkID()
-    {
+
+    public long getWorkID() {
         return Long.parseLong(StringHelper.isEmpty(getParamter("WorkID"), "0"));
     }
-    public boolean getIsCC()
-    {
+
+    public boolean getIsCC() {
         String s = ContextHolderUtils.getRequest().getParameter("Paras");
-        if (s == null)
-        {
+        if (s == null) {
             return false;
         }
 
-        if (s.contains("IsCC"))
-        {
+        if (s.contains("IsCC")) {
             return true;
         }
         return false;
     }
-    public String getDoType()
-    {
+
+    public String getDoType() {
         return ContextHolderUtils.getRequest().getParameter("DoType");
     }
+
     public final int getallRowCount() {
         int i = 0;
         try {
@@ -243,21 +253,20 @@ public abstract class HttpHandlerBase
         }
         return i;
     }
-    public final String getTB_Doc()
-    {
+
+    public final String getTB_Doc() {
         return GetRequestVal("TB_Doc");
     }
 
-    public String getSID()
-    {
+    public String getSID() {
         return GetRequestVal("SID");
     }
-    public int getRefOID()
-    {
+
+    public int getRefOID() {
         String s = GetRequestVal("RefOID");
-        if (s == null || s.equals("")||s.equals("null"))
+        if (s == null || s.equals("") || s.equals("null"))
             s = GetRequestVal("OID");
-        if (s == null || s.equals("")||s.equals("null"))
+        if (s == null || s.equals("") || s.equals("null"))
             return 0;
         return Integer.valueOf(s);
     }
@@ -266,7 +275,6 @@ public abstract class HttpHandlerBase
     //public String WorkID;
     //public String FK_Flow;
     //public String MyPK;
-
 
 
     public String getMyPK() {
@@ -291,7 +299,7 @@ public abstract class HttpHandlerBase
 
     public int getFK_Node() {
         String str = ContextHolderUtils.getRequest().getParameter("FK_Node");
-        if (str == null || str.equals("")||str.equals("null"))
+        if (str == null || str.equals("") || str.equals("null"))
             return 1;
         return Integer.parseInt(str);
     }
@@ -299,7 +307,7 @@ public abstract class HttpHandlerBase
 
     public long getFID() {
         String str = ContextHolderUtils.getRequest().getParameter("FID");
-        if (str == null || str.equals("")||str.equals("null"))
+        if (str == null || str.equals("") || str.equals("null"))
             return 0;
         return Long.valueOf(str);
     }

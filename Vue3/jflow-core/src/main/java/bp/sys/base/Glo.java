@@ -160,7 +160,7 @@ public class Glo
 	public static Object GenerRealType(Attrs attrs, String key, Object val)
 	{
 		Attr attr = attrs.GetAttrByKey(key);
-		switch (attr.getMyDataType())
+		switch (Objects.requireNonNull(attr).getMyDataType())
 		{
 			case DataType.AppString:
 			case DataType.AppDateTime:

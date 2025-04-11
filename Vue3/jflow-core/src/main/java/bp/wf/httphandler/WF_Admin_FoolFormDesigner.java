@@ -262,8 +262,16 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
         //删除垃圾数据.
 		Paras paras = new Paras();
 		String dbStr = SystemConfig.getAppCenterDBVarStr();
-		paras.SQL="DELETE FROM Sys_GroupField where oid not in (select groupID from Sys_MapAttr WHERE FK_MapData="+dbStr+"FK_MapData ) and ctrlType='' and lab='' and FrmID="+dbStr+"FrmID";
-		paras.Add("FK_MapData",frmID);
+        paras.SQL = "DELETE FROM Sys_GroupField " +
+                "WHERE NOT EXISTS ( " +
+                "    SELECT 1 FROM Sys_MapAttr " +
+                "    WHERE Sys_MapAttr.groupID = Sys_GroupField.oid " +
+                "    AND Sys_MapAttr.FK_MapData = " + dbStr + "FK_MapData" +
+                ") " +
+                "AND ctrlType = '' " +
+                "AND lab = '' " +
+                "AND FrmID = " + dbStr + "FrmID";
+        paras.Add("FK_MapData",frmID);
 		paras.Add("FrmID",frmID);
 		DBAccess.RunSQL(paras);
         //如果是第一次进入，就执行旧版本的升级检查.

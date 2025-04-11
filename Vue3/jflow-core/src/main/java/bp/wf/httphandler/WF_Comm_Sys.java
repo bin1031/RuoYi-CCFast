@@ -38,6 +38,7 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase {
         StringBuilder errInfo = new StringBuilder();
         StringBuilder successInfo = new StringBuilder();
         EntityMyPK en = (EntityMyPK) ens.getNewEntity();
+        EnCfg cfg = new EnCfg(en.getClassID());
         //定义属性.
         Attrs attrs = en.getEnMap().getAttrs();
 
@@ -55,7 +56,7 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase {
             for (DataRow dr : dt.Rows) {
                 en = (EntityMyPK) ens.getNewEntity();
                 //给实体赋值
-                errInfo.append(SetEntityAttrVal("", dr, attrs, en, dt, 0, refPK,refPKVal));
+                errInfo.append(SetEntityAttrVal("", dr, attrs, en, dt, 0, refPK,refPKVal,cfg));
 //                errInfo += SetEntityAttrVal("", dr, attrs, en, dt, 0);
                 //获取PKVal
                 en.setPKVal(en.InitMyPKVals());
@@ -73,7 +74,7 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase {
                 en = (EntityMyPK) ens.getNewEntity();
                 //给实体赋值
 //                errInfo += SetEntityAttrVal("", dr, attrs, en, dt, 1);
-                errInfo.append(SetEntityAttrVal("", dr, attrs, en, dt, 1, refPK,refPKVal));
+                errInfo.append(SetEntityAttrVal("", dr, attrs, en, dt, 1, refPK,refPKVal,cfg));
                 //获取PKVal
                 en.setPKVal(en.InitMyPKVals());
                 if (en.RetrieveFromDBSources() == 0) {
@@ -83,7 +84,7 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase {
                 } else {
                     changeCount++;
                     //给实体赋值
-                    errInfo.append(SetEntityAttrVal("", dr, attrs, en, dt, 1, refPK,refPKVal));
+                    errInfo.append(SetEntityAttrVal("", dr, attrs, en, dt, 1, refPK,refPKVal,cfg));
 //                    SetEntityAttrVal("", dr, attrs, en, dt, 1);
                     successInfo.append("&nbsp;&nbsp;<span>MyPK=").append(en.getPKVal()).append("的更新成功</span><br/>");
                 }
@@ -163,8 +164,10 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase {
         }
 
         //获得entity.
-        Entities ens = ClassFactory.GetEns(this.getEnsName());
+        Entities ens = ClassFactory.GetEns(Objects.requireNonNull(this.getEnsName()));
         Entity en = ens.getNewEntity();
+        EnCfg cfg = new EnCfg(en.getClassID());
+
 
         if (en.getPK().equals("MyPK") == true) {
             return this.ImpData_DoneMyPK(ens, dt);
@@ -204,7 +207,7 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase {
         //清空方式导入.
         int count = 0; //导入的行数
         int changeCount = 0; //更新的行数
-        String successInfo = "";
+        StringBuilder successInfo = new StringBuilder();
         if (impWay == 0) {
             ens.ClearTable();
             for (DataRow dr : dt.Rows) {
@@ -230,9 +233,9 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase {
 
                 en = ens.getNewEntity();
                 //给实体赋值
-                errInfo.append(SetEntityAttrVal(no, dr, attrs, en, dt, 0, refPK, refPKVal));
+                errInfo.append(SetEntityAttrVal(no, dr, attrs, en, dt, 0, refPK, refPKVal,cfg));
                 count++;
-                successInfo += "&nbsp;&nbsp;<span>" + noColName + "为" + no + "," + nameColName + "为" + name + "的导入成功</span><br/>";
+                successInfo.append("&nbsp;&nbsp;<span>").append(noColName).append("为").append(no).append(",").append(nameColName).append("为").append(name).append("的导入成功</span><br/>");
             }
         }
 
@@ -256,24 +259,46 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase {
                 myen.setNo(no);
                 if (myen.getIsExits()) {
                     //给实体赋值
-                    errInfo.append(SetEntityAttrVal(no, dr, attrs, en, dt, 1, refPK, refPKVal));
+                    errInfo.append(SetEntityAttrVal(no, dr, attrs, en, dt, 1, refPK, refPKVal,cfg));
                     changeCount++;
-                    successInfo += "&nbsp;&nbsp;<span>" + noColName + "为" + no + "," + nameColName + "为" + name + "的更新成功</span><br/>";
+                    successInfo.append("&nbsp;&nbsp;<span>").append(noColName).append("为").append(no).append(",").append(nameColName).append("为").append(name).append("的更新成功</span><br/>");
                     continue;
                 }
                 myen.setName(name);
 
                 //给实体赋值
-                errInfo.append(SetEntityAttrVal(no, dr, attrs, en, dt, 0, refPK, refPKVal));
+                errInfo.append(SetEntityAttrVal(no, dr, attrs, en, dt, 0, refPK, refPKVal, cfg));
                 count++;
-                successInfo += "&nbsp;&nbsp;<span>" + noColName + "为" + no + "," + nameColName + "为" + name + "的导入成功</span><br/>";
+                successInfo.append("&nbsp;&nbsp;<span>").append(noColName).append("为").append(no).append(",").append(nameColName).append("为").append(name).append("的导入成功</span><br/>");
             }
         }
         ///#endregion
         return "errInfo=" + errInfo + "@Split" + "count=" + count + "@Split" + "successInfo=" + successInfo + "@Split" + "changeCount=" + changeCount;
     }
 
-    private String SetEntityAttrVal(String no, DataRow dr, Attrs attrs, Entity en, DataTable dt, int saveType,String refPK, String refPKVal) throws Exception {
+    public String generateGUIDLikeTS() {
+        String guidPattern = "xxxx-4xxx-yxxx";
+        StringBuilder sb = new StringBuilder();
+
+        for (int i = 0; i < guidPattern.length(); i++) {
+            char c = guidPattern.charAt(i);
+            if (c == 'x') {
+                // 对于x，生成0-f之间的十六进制字符
+                int r = (int)(Math.random() * 16);
+                sb.append(Integer.toHexString(r));
+            } else if (c == 'y') {
+                // 对于y，生成8-b之间的十六进制字符(即二进制的1000-1011)
+                int r = (int)(Math.random() * 4) | 0x8; // r & 0x3 | 0x8
+                sb.append(Integer.toHexString(r));
+            } else {
+                // 对于其他字符(如连字符'-'和版本号'4')，直接添加
+                sb.append(c);
+            }
+        }
+        return sb.toString();
+    }
+
+    private String SetEntityAttrVal(String no, DataRow dr, Attrs attrs, Entity en, DataTable dt, int saveType,String refPK, String refPKVal, EnCfg cfg) throws Exception {
         StringBuilder errInfo = new StringBuilder();
         //按照属性赋值.
         for (Attr item : attrs) {
@@ -343,14 +368,15 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase {
             en.SetValByKey(refPK, refPKVal);
         }
         try {
-            if (en.getItIsNoEntity() == true) {
-                if (saveType == 0) {
-                    en.Insert();
-                } else {
-                    en.Update();
-                }
+            if (!en.getItIsNoEntity()) return errInfo.toString();
+            if (saveType != 0) {
+                en.Update();
+                return errInfo.toString();
             }
-
+            if(cfg.GetValByKey("ImpIdGenerateMode").toString().equals("1")){
+                en.setPKVal(this.generateGUIDLikeTS());
+            }
+            en.Insert();
         } catch (RuntimeException ex) {
             return "err@" + ex.getMessage();
         }

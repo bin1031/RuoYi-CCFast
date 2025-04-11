@@ -145,7 +145,7 @@ public class HttpHandlerDataBank extends DirectoryPageBase {
                 table.SetValByKey("FK_SFDBSrc", dbNo);
                 table.setSrcType("SQL");
                 table.SetPara("EnName", "TS.FrmUI.SFTableSQLNoName");
-                table.Insert();
+                table.DirectInsert();
             }
             if (table.getSelectStatement().equals(exp) == true)
                 return;
@@ -172,7 +172,7 @@ public class HttpHandlerDataBank extends DirectoryPageBase {
                 search.SetValByKey("SelectStatement", exp);
                 search.SetValByKey("FK_SFDBSrc", dbNo);
                 search.SetPara("EnName", "TS.FrmUI.SFSearchSQL");
-                search.Insert();
+                search.DirectInsert();
             }
 
             if (search.getSelectStatement().equals(exp) == true)
@@ -194,7 +194,7 @@ public class HttpHandlerDataBank extends DirectoryPageBase {
                 proc.SetValByKey("SelectStatement", exp);
                 proc.SetValByKey("FK_SFDBSrc", dbNo);
                 proc.SetPara("EnName", "TS.FrmUI.SFProcSQL");
-                proc.Insert();
+                proc.DirectInsert();
             }
 
             if (proc.getSelectStatement().equals(exp) == true)

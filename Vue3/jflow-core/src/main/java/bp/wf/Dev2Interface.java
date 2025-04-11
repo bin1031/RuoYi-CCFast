@@ -9788,6 +9788,7 @@ c	*/
 		//统一更新流程的存储表的状态
 		DBAccess.RunSQL("UPDATE "+nd.getHisFlow().getPTable()+" SET WFState="+gwf.getWFState().getValue()+", WFSta="+gwf.getWFSta().getValue()+" WHERE OID="+gwf.getWorkID());
 		boolean isUpdate = false;
+		gwf.Retrieve();
 		if (gwf.getScripNodeID() != nd.getNodeID())
 		{
 			//清空小纸条数据

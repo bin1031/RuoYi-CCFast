@@ -2087,8 +2087,6 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 
 
             ///#endregion 加入组件的状态信息, 在解析表单的时候使用.
-
-
             ///#region 处理权限方案
             if (nd != null && nd.getFormType() == NodeFormType.SheetTree) {
 
@@ -2625,7 +2623,9 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 en.RetrieveFromDBSources();
             }
         }
-        return bp.wf.CCFormAPI.GetDtlInfoByPage(mapDtl,en,dtlRefPKVal,this.getPageIdx(),this.GetRequestVal("paras"));
+        String orderField = this.GetRequestVal("OrderField");
+        String orderBy = this.GetRequestVal("OrderBy");
+        return bp.wf.CCFormAPI.GetDtlInfoByPage(mapDtl,en,dtlRefPKVal,this.getPageIdx(),this.GetRequestVal("paras"),orderField,orderBy);
        // return bp.tools.Json.ToJson(dt);
     }
 
@@ -4361,17 +4361,12 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             en.getRow().SetValByKey("AthNum", athNum + 1);
             en.Update();
         }
-        if (DataType.IsNullOrEmpty(empNo)) {
-            return uploadFileM;
-        } else {
-            bp.da.Log.DefaultLogWriteLine(LogType.Info, "上传成功");
-            JSONObject jsonObject = new JSONObject();
-            jsonObject.put("msg", "上传成功");
-            jsonObject.put("MyPKs", uploadFileM);
-            jsonObject.put("FileFullName", UFPaths.stream().filter(Objects::nonNull).collect(Collectors.joining(",")));
-            return jsonObject.toString();
-        }
-
+        bp.da.Log.DefaultLogWriteLine(LogType.Info, "上传成功");
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("msg", "上传成功");
+        jsonObject.put("MyPKs", uploadFileM);
+        jsonObject.put("FileFullName", UFPaths.stream().filter(Objects::nonNull).collect(Collectors.joining(",")));
+        return jsonObject.toString();
     }
 
     /**
@@ -5228,7 +5223,12 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 }, executor);
                 futures.add(future);
             }
-            CompletableFuture.allOf(futures.toArray(new CompletableFuture[futures.size()])).join();
+            try {
+                CompletableFuture.allOf(futures.toArray(new CompletableFuture[futures.size()])).join();
+            } catch (Exception e) {
+                // 处理异常
+                throw new RuntimeException("从表导入的时候报错", e);
+            }
             executor.shutdown();
         }
         return "导入成功";
@@ -5267,8 +5267,11 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                             String val =  row.get(key).toString();
                             if(DataType.IsNullOrEmpty(val))
                                 val="0";
-                            if (tag.contains("@" + key))
+                            if (tag.contains("@" + key)){
+                                if(val.startsWith("-"))
+                                    val="("+val+")";
                                 tag = tag.replace("@" + key, val);
+                            }
                             if (tag.contains("@") == false)
                                 break;
                         }

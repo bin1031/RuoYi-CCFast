@@ -12,8 +12,7 @@ import org.springframework.web.context.request.RequestContextHolder;
 import java.util.*;
 import java.io.*;
 import java.nio.file.*;
-import java.util.concurrent.Callable;
-import java.util.concurrent.Future;
+import java.util.concurrent.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -327,6 +326,7 @@ public class CCFormAPI
 		}
 
 		dtl.setName(dtlName);
+		dtl.setPTable(dtlNo);
 		dtl.setFrmID(fk_mapdata);
 
 		dtl.Save();
@@ -983,227 +983,223 @@ public class CCFormAPI
 	}
 
 	public static DataSet GenerHisDataSet(String frmID, String frmName, MapData md) throws Exception {
-		//首先从缓存获取数据.
-		//DataSet dsFrm = CacheFrmTemplate.GetFrmDataSetModel(frmID);
-//		if (dsFrm != null)
-//		{
-//			return dsFrm;
-//		}
-		RequestAttributes requestAttributes = RequestContextHolder.getRequestAttributes();
-		ThreadPoolTaskExecutor threadPoolTaskExecutor= JflowThreadPoolTaskExecutor.getInstance();
-
+		// 创建DataSet
 		DataSet ds = new DataSet();
 
-		Future<Boolean> futureSys_MapData = threadPoolTaskExecutor.submit(new Callable<Boolean>() {
-			@Override
-			public Boolean call() throws Exception {
-				RequestContextHolder.setRequestAttributes(requestAttributes);
-				MapData mapData=new MapData(frmID);
+		// 获取当前请求上下文
+		RequestAttributes requestAttributes = RequestContextHolder.getRequestAttributes();
 
-				if (DataType.IsNullOrEmpty(mapData.getName()) == true && frmName != null)
-				{
-					mapData.setName(frmName);
-				}
-				//加入主表信息.
-				DataTable Sys_MapData = mapData.ToDataTableField("Sys_MapData");
-				ds.Tables.add(Sys_MapData);
-				return true;
+		ThreadPoolTaskExecutor threadPoolTaskExecutor = JflowThreadPoolTaskExecutor.getInstance();
+
+		// 只创建一次MapData对象
+		MapData mapData = md != null ? md : new MapData(frmID);
+		if (DataType.IsNullOrEmpty(mapData.getName()) && frmName != null) {
+			mapData.setName(frmName);
+		}
+
+		// 创建一个用于同步访问ds.Tables的对象
+		final Object lock = new Object();
+
+		// 创建所有CompletableFuture任务
+		CompletableFuture<Void> cfSys_MapData = CompletableFuture.supplyAsync(() -> {
+			try {
+				RequestContextHolder.setRequestAttributes(requestAttributes);
+				return mapData.ToDataTableField("Sys_MapData");
+			} finally {
+				RequestContextHolder.resetRequestAttributes();
+			}
+		}, threadPoolTaskExecutor).thenAccept(table -> {
+			synchronized (lock) {
+				ds.Tables.add(table);
 			}
 		});
 
-		Future<Boolean> futureSys_GroupField = threadPoolTaskExecutor.submit(new Callable<Boolean>() {
-			@Override
-			public Boolean call() throws Exception {
+		CompletableFuture<Void> cfSys_GroupField = CompletableFuture.supplyAsync(() -> {
+			try {
 				RequestContextHolder.setRequestAttributes(requestAttributes);
-				MapData mapData=new MapData(frmID);
-				if (DataType.IsNullOrEmpty(mapData.getName()) == true && frmName != null)
-				{
-					mapData.setName(frmName);
-				}
-				//加入主表信息.
-				DataTable Sys_GroupField = mapData.getGroupFields().ToDataTableField("Sys_GroupField");
-				ds.Tables.add(Sys_GroupField);
-				return true;
+                try {
+                    return mapData.getGroupFields().ToDataTableField("Sys_GroupField");
+                } catch (Exception e) {
+                    throw new RuntimeException(e);
+                }
+            } finally {
+				RequestContextHolder.resetRequestAttributes();
+			}
+		}, threadPoolTaskExecutor).thenAccept(table -> {
+			synchronized (lock) {
+				ds.Tables.add(table);
 			}
 		});
 
-
-
-		Future<Boolean> futureSys_MapDtl = threadPoolTaskExecutor.submit(new Callable<Boolean>() {
-			@Override
-			public Boolean call() throws Exception {
+		CompletableFuture<Void> cfSys_MapDtl = CompletableFuture.supplyAsync(() -> {
+			try {
 				RequestContextHolder.setRequestAttributes(requestAttributes);
-				MapData mapData=new MapData(frmID);
-
-				if (DataType.IsNullOrEmpty(mapData.getName()) == true && frmName != null)
-				{
-					mapData.setName(frmName);
-				}
-				//加入明细表.
-				DataTable Sys_MapDtl = mapData.getOrigMapDtls().ToDataTableField("Sys_MapDtl");
-				ds.Tables.add(Sys_MapDtl);
-				return true;
+				return mapData.getOrigMapDtls().ToDataTableField("Sys_MapDtl");
+			} catch (Exception e) {
+                throw new RuntimeException(e);
+            } finally {
+				RequestContextHolder.resetRequestAttributes();
+			}
+		}, threadPoolTaskExecutor).thenAccept(table -> {
+			synchronized (lock) {
+				ds.Tables.add(table);
 			}
 		});
 
-		Future<Boolean> futureSys_Menu = threadPoolTaskExecutor.submit(new Callable<Boolean>() {
-			@Override
-			public Boolean call() throws Exception {
+		CompletableFuture<Void> cfSys_Menu = CompletableFuture.supplyAsync(() -> {
+			try {
 				RequestContextHolder.setRequestAttributes(requestAttributes);
-				MapData mapData=new MapData(frmID);
+                try {
+                    return mapData.getSysEnums().ToDataTableField("Sys_Enum");
+                } catch (Exception e) {
+                    throw new RuntimeException(e);
+                }
+            } finally {
+				RequestContextHolder.resetRequestAttributes();
+			}
+		}, threadPoolTaskExecutor).thenAccept(table -> {
+			synchronized (lock) {
+				ds.Tables.add(table);
+			}
+		});;
 
-				if (DataType.IsNullOrEmpty(mapData.getName()) == true && frmName != null)
-				{
-					mapData.setName(frmName);
-				}
-				//加入枚举表.
-				DataTable Sys_Menu = mapData.getSysEnums().ToDataTableField("Sys_Enum");
-				ds.Tables.add(Sys_Menu);
-				return true;
+		CompletableFuture<Void> cfSys_MapAttr = CompletableFuture.supplyAsync(() -> {
+			try {
+				RequestContextHolder.setRequestAttributes(requestAttributes);
+                try {
+                    return mapData.getMapAttrs().ToDataTableField("Sys_MapAttr");
+                } catch (Exception e) {
+                    throw new RuntimeException(e);
+                }
+            } finally {
+				RequestContextHolder.resetRequestAttributes();
+			}
+		}, threadPoolTaskExecutor).thenAccept(table -> {
+			synchronized (lock) {
+				ds.Tables.add(table);
+			}
+		});;
+
+		CompletableFuture<Void> cfSys_MapExt = CompletableFuture.supplyAsync(() -> {
+			try {
+				RequestContextHolder.setRequestAttributes(requestAttributes);
+                try {
+                    return mapData.getMapExts().ToDataTableField("Sys_MapExt");
+                } catch (Exception e) {
+                    throw new RuntimeException(e);
+                }
+            } finally {
+				RequestContextHolder.resetRequestAttributes();
+			}
+		}, threadPoolTaskExecutor).thenAccept(table -> {
+			synchronized (lock) {
+				ds.Tables.add(table);
+			}
+		});;
+
+		CompletableFuture<Void> cfSys_FrmRB = CompletableFuture.supplyAsync(() -> {
+			try {
+				RequestContextHolder.setRequestAttributes(requestAttributes);
+                try {
+                    return mapData.getFrmRBs().ToDataTableField("Sys_FrmRB");
+                } catch (Exception e) {
+                    throw new RuntimeException(e);
+                }
+            } finally {
+				RequestContextHolder.resetRequestAttributes();
+			}
+		}, threadPoolTaskExecutor).thenAccept(table -> {
+			synchronized (lock) {
+				ds.Tables.add(table);
+			}
+		});;
+
+		CompletableFuture<Void> cfSys_FrmImg = CompletableFuture.supplyAsync(() -> {
+			try {
+				RequestContextHolder.setRequestAttributes(requestAttributes);
+                try {
+                    return mapData.getFrmImgs().ToDataTableField("Sys_FrmImg");
+                } catch (Exception e) {
+                    throw new RuntimeException(e);
+                }
+            } finally {
+				RequestContextHolder.resetRequestAttributes();
+			}
+		}, threadPoolTaskExecutor).thenAccept(table -> {
+			synchronized (lock) {
+				ds.Tables.add(table);
 			}
 		});
 
-		Future<Boolean> futureSys_MapAttr = threadPoolTaskExecutor.submit(new Callable<Boolean>() {
-			@Override
-			public Boolean call() throws Exception {
+		CompletableFuture<Void> cfSys_MapFrame = CompletableFuture.supplyAsync(() -> {
+			try {
 				RequestContextHolder.setRequestAttributes(requestAttributes);
-				MapData mapData=new MapData(frmID);
-
-				if (DataType.IsNullOrEmpty(mapData.getName()) == true && frmName != null)
-				{
-					mapData.setName(frmName);
-				}
-
-				//加入外键属性.
-				DataTable Sys_MapAttr = mapData.getMapAttrs().ToDataTableField("Sys_MapAttr");
-				ds.Tables.add(Sys_MapAttr);
-				return true;
+				return mapData.getMapFrames().ToDataTableField("Sys_MapFrame");
+			} catch (Exception e) {
+                throw new RuntimeException(e);
+            } finally {
+				RequestContextHolder.resetRequestAttributes();
+			}
+		}, threadPoolTaskExecutor).thenAccept(table -> {
+			synchronized (lock) {
+				ds.Tables.add(table);
 			}
 		});
 
-
-		Future<Boolean> futureSys_MapExt = threadPoolTaskExecutor.submit(new Callable<Boolean>() {
-			@Override
-			public Boolean call() throws Exception {
+		CompletableFuture<Void> cfSys_FrmAttachment = CompletableFuture.supplyAsync(() -> {
+			try {
 				RequestContextHolder.setRequestAttributes(requestAttributes);
-				MapData mapData=new MapData(frmID);
-
-				if (DataType.IsNullOrEmpty(mapData.getName()) == true && frmName != null)
-				{
-					mapData.setName(frmName);
-				}
-
-				//加入扩展属性.
-				DataTable Sys_MapExt = mapData.getMapExts().ToDataTableField("Sys_MapExt");
-				ds.Tables.add(Sys_MapExt);
-				return true;
+                try {
+                    return mapData.getFrmAttachments().ToDataTableField("Sys_FrmAttachment");
+                } catch (Exception e) {
+                    throw new RuntimeException(e);
+                }
+            } finally {
+				RequestContextHolder.resetRequestAttributes();
+			}
+		}, threadPoolTaskExecutor).thenAccept(table -> {
+			synchronized (lock) {
+				ds.Tables.add(table);
 			}
 		});
 
-
-		Future<Boolean> futureSys_FrmRB = threadPoolTaskExecutor.submit(new Callable<Boolean>() {
-			@Override
-			public Boolean call() throws Exception {
+		CompletableFuture<Void> cfSys_FrmImgAth = CompletableFuture.supplyAsync(() -> {
+			try {
 				RequestContextHolder.setRequestAttributes(requestAttributes);
-				MapData mapData=new MapData(frmID);
-
-				if (DataType.IsNullOrEmpty(mapData.getName()) == true && frmName != null)
-				{
-					mapData.setName(frmName);
-				}
-
-				//加入扩展属性.
-				//Sys_FrmRB.
-				DataTable Sys_FrmRB = mapData.getFrmRBs().ToDataTableField("Sys_FrmRB");
-				ds.Tables.add(Sys_FrmRB);
-				return true;
+                try {
+                    return mapData.getFrmImgAths().ToDataTableField("Sys_FrmImgAth");
+                } catch (Exception e) {
+                    throw new RuntimeException(e);
+                }
+            } finally {
+				RequestContextHolder.resetRequestAttributes();
+			}
+		}, threadPoolTaskExecutor).thenAccept(table -> {
+			synchronized (lock) {
+				ds.Tables.add(table);
 			}
 		});
 
-		Future<Boolean> futureSys_FrmImg = threadPoolTaskExecutor.submit(new Callable<Boolean>() {
-			@Override
-			public Boolean call() throws Exception {
-				RequestContextHolder.setRequestAttributes(requestAttributes);
-				MapData mapData=new MapData(frmID);
-
-				if (DataType.IsNullOrEmpty(mapData.getName()) == true && frmName != null)
-				{
-					mapData.setName(frmName);
+		// 创建所有CompletableFuture的数组
+		CompletableFuture<?>[] allFutures = {
+				cfSys_MapData, cfSys_GroupField, cfSys_MapDtl, cfSys_Menu, cfSys_MapAttr,
+				cfSys_MapExt, cfSys_FrmRB, cfSys_FrmImg, cfSys_MapFrame, cfSys_FrmAttachment,
+				cfSys_FrmImgAth
+		};
+		try {
+			// 等待所有任务完成，设置超时时间为60秒
+			CompletableFuture.allOf(allFutures).get(10, TimeUnit.SECONDS);
+		} catch (TimeoutException e) {
+			// 超时处理 - 取消所有未完成的任务
+			for (CompletableFuture<?> future : allFutures) {
+				if (!future.isDone()) {
+					future.cancel(true);
 				}
-
-				//img.
-				DataTable Sys_FrmImg = mapData.getFrmImgs().ToDataTableField("Sys_FrmImg");
-				ds.Tables.add(Sys_FrmImg);
-				return true;
 			}
-		});
-
-		Future<Boolean> futureSys_MapFrame = threadPoolTaskExecutor.submit(new Callable<Boolean>() {
-			@Override
-			public Boolean call() throws Exception {
-				RequestContextHolder.setRequestAttributes(requestAttributes);
-				MapData mapData=new MapData(frmID);
-				if (DataType.IsNullOrEmpty(mapData.getName()) == true && frmName != null)
-				{
-					mapData.setName(frmName);
-				}
-
-				//Sys_MapFrame.
-				DataTable Sys_MapFrame = mapData.getMapFrames().ToDataTableField("Sys_MapFrame");
-				ds.Tables.add(Sys_MapFrame);
-				return true;
-			}
-		});
-
-
-		Future<Boolean> futureSys_FrmAttachment = threadPoolTaskExecutor.submit(new Callable<Boolean>() {
-			@Override
-			public Boolean call() throws Exception {
-				RequestContextHolder.setRequestAttributes(requestAttributes);
-				MapData mapData=new MapData(frmID);
-
-				if (DataType.IsNullOrEmpty(mapData.getName()) == true && frmName != null)
-				{
-					mapData.setName(frmName);
-				}
-
-				//Sys_FrmAttachment.
-				DataTable Sys_FrmAttachment = mapData.getFrmAttachments().ToDataTableField("Sys_FrmAttachment");
-				ds.Tables.add(Sys_FrmAttachment);
-				return true;
-			}
-		});
-
-		Future<Boolean> futureSys_FrmImgAth = threadPoolTaskExecutor.submit(new Callable<Boolean>() {
-			@Override
-			public Boolean call() throws Exception {
-				RequestContextHolder.setRequestAttributes(requestAttributes);
-				MapData mapData=new MapData(frmID);
-
-				if (DataType.IsNullOrEmpty(mapData.getName()) == true && frmName != null)
-				{
-					mapData.setName(frmName);
-				}
-				//FrmImgAths. 上传图片附件.
-				DataTable Sys_FrmImgAth = mapData.getFrmImgAths().ToDataTableField("Sys_FrmImgAth");
-				ds.Tables.add(Sys_FrmImgAth);
-				return true;
-			}
-		});
-
-		futureSys_MapData.get();
-		futureSys_GroupField.get();
-		futureSys_MapDtl.get();
-		futureSys_Menu.get();
-		futureSys_MapAttr.get();
-		futureSys_MapExt.get();
-		futureSys_FrmRB.get();
-		futureSys_FrmImg.get();
-		futureSys_MapFrame.get();
-		futureSys_FrmAttachment.get();
-		futureSys_FrmImgAth.get();
-		//放入缓存.
-		//CacheFrmTemplate.Put(frmID, ds);
+			throw new Exception("加载表单数据超时，请检查数据量或网络连接", e);
+		} catch (ExecutionException e) {
+			throw new Exception("加载表单数据时发生错误: " + e.getCause().getMessage(), e.getCause());
+		}
 
 		return ds;
 	}

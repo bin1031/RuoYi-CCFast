@@ -484,10 +484,11 @@ public class SqlBuilder  implements Serializable {
             if (attr.getMyFieldType() == FieldType.RefText) {
                 continue;
             }
-
-            if (attr.getUIBindKey().contains(","))
+            String uiBindKey = attr.getUIBindKey();
+            if (uiBindKey.contains(","))
             {
-                String[] strs = attr.getUIBindKey().split(",");
+                uiBindKey = uiBindKey.replace("Ens,","");
+                String[] strs = uiBindKey.split(",");
                 String ptable = strs[0];
                 String noCol = strs[1];
                 String nameCol = strs[2];
@@ -520,9 +521,11 @@ public class SqlBuilder  implements Serializable {
             }
 
 
-            if (attr.getUIBindKey().contains(","))
+            String uiBindKey = attr.getUIBindKey();
+            if (uiBindKey.contains(","))
             {
-                String[] strs = attr.getUIBindKey().split(",");
+                uiBindKey = uiBindKey.replace("Ens,","");
+                String[] strs = uiBindKey.split(",");
                 String ptable = strs[0];
                 String noCol = strs[1];
                 String nameCol = strs[2];
@@ -584,9 +587,11 @@ public class SqlBuilder  implements Serializable {
             if (attr.getMyFieldType() == FieldType.RefText) {
                 continue;
             }
-            if (attr.getUIBindKey().contains(","))
+            String uiBindKey = attr.getUIBindKey();
+            if (uiBindKey.contains(","))
             {
-                String[] strs = attr.getUIBindKey().split(",");
+                uiBindKey = uiBindKey.replace("Ens,","");
+                String[] strs = uiBindKey.split(",");
                 String fktable = strs[0];
                 String noCol = strs[1];
                 String nameCol = strs[2];
@@ -1068,6 +1073,7 @@ public class SqlBuilder  implements Serializable {
             }
             String _uiBindKey = attr.getUIBindKey();
             if (_uiBindKey.contains(",")) {
+                _uiBindKey = _uiBindKey.replace("Ens,","");
                 String[] arr = _uiBindKey.split(",");
 
                 String fkTable = arr[0];
@@ -1110,6 +1116,7 @@ public class SqlBuilder  implements Serializable {
             if (attr.getMyFieldType() == FieldType.FK || attr.getMyFieldType() == FieldType.PKFK) {
                 String _uiBindKey = attr.getUIBindKey();
                 if (_uiBindKey.contains(",")) {
+                    _uiBindKey = _uiBindKey.replace("Ens,","");
                     String[] strs = _uiBindKey.split(",");
                     String ptable = strs[0];
                     String noCol = strs[1];
@@ -1174,6 +1181,7 @@ public class SqlBuilder  implements Serializable {
                 String _uiBindKey = attr.getUIBindKey();
                 if (_uiBindKey.contains(","))
                 {
+                    _uiBindKey = _uiBindKey.replace("Ens,","");
                     String[] strs = _uiBindKey.split(",");
                     String ptable = strs[0];
                     String noCol = strs[1];
@@ -1259,7 +1267,8 @@ public class SqlBuilder  implements Serializable {
                     if (attr.getMyFieldType() == FieldType.FK || attr.getMyFieldType() == FieldType.PKFK) {
                         String bindKey = attr.getUIBindKey();
                         if (bindKey.contains(",")) {
-                            String[] arr = attr.getUIBindKey().split(",");
+                            bindKey = bindKey.replace("Ens,","");
+                            String[] arr = bindKey.split(",");
                             String pTable = arr[0];
                             String noCol = arr[1];
                             String nameCol = arr[2];
@@ -1298,7 +1307,8 @@ public class SqlBuilder  implements Serializable {
                     if (attr.getMyFieldType() == FieldType.FK || attr.getMyFieldType() == FieldType.PKFK) {
                         String bindKey = attr.getUIBindKey();
                         if (bindKey.contains(",")) {
-                            String[] arr = attr.getUIBindKey().split(",");
+                            bindKey = bindKey.replace("Ens,","");
+                            String[] arr = bindKey.split(",");
                             String pTable = arr[0];
                             String noCol = arr[1];
                             String nameCol = arr[2];
@@ -1390,12 +1400,14 @@ public class SqlBuilder  implements Serializable {
                     }
 
                     if (attr.getMyFieldType() == FieldType.FK || attr.getMyFieldType() == FieldType.PKFK) {
-                        String bindKey = attr.getUIBindKey();
-                        if (bindKey.contains(",")) {
-                            String[] arr = attr.getUIBindKey().split(",");
-                            String pTable = arr[0];
-                            String noCol = arr[1];
-                            String nameCol = arr[2];
+                        String uiBindKey = attr.getUIBindKey();
+                        if (uiBindKey.contains(","))
+                        {
+                            uiBindKey = uiBindKey.replace("Ens,","");
+                            String[] strs = uiBindKey.split(",");
+                            String pTable = strs[0];
+                            String noCol = strs[1];
+                            String nameCol = strs[2];
                             val = val + ", " + pTable + "_" + attr.getKey() + "." + nameCol + " AS " + attr.getKey() + "Text";
                         } else {
                             Map map = attr.getHisFKEn().getEnMap();
@@ -1418,7 +1430,8 @@ public class SqlBuilder  implements Serializable {
                     if (attr.getMyFieldType() == FieldType.FK || attr.getMyFieldType() == FieldType.PKFK) {
                         String bindKey = attr.getUIBindKey();
                         if (bindKey.contains(",")) {
-                            String[] arr = attr.getUIBindKey().split(",");
+                            bindKey = bindKey.replace("Ens,","");
+                            String[] arr = bindKey.split(",");
                             String pTable = arr[0];
                             String noCol = arr[1];
                             String nameCol = arr[2];
@@ -1643,7 +1656,8 @@ public class SqlBuilder  implements Serializable {
                         String ptable = "", noCol = "", nameCol = "";
                         String bindKey = attr.getUIBindKey();
                         if (bindKey.contains(",")) {
-                            String[] arr = attr.getUIBindKey().split(",");
+                            bindKey = bindKey.replace("Ens,","");
+                            String[] arr = bindKey.split(",");
                             ptable = arr[0];
                             noCol = arr[1];
                             nameCol = arr[2];
@@ -1704,7 +1718,8 @@ public class SqlBuilder  implements Serializable {
                     if (attr.getMyFieldType() == FieldType.FK || attr.getMyFieldType() == FieldType.PKFK) {
                         String bindKey = attr.getUIBindKey();
                         if (bindKey.contains(",")) {
-                            String[] arr = attr.getUIBindKey().split(",");
+                            bindKey = bindKey.replace("Ens,","");
+                            String[] arr = bindKey.split(",");
                             String pTable = arr[0];
                             String noCol = arr[1];
                             String nameCol = arr[2];
@@ -1809,7 +1824,8 @@ public class SqlBuilder  implements Serializable {
                     if (attr.getMyFieldType() == FieldType.FK || attr.getMyFieldType() == FieldType.PKFK) {
                         String bindKey = attr.getUIBindKey();
                         if (bindKey.contains(",")) {
-                            String[] arr = attr.getUIBindKey().split(",");
+                            bindKey = bindKey.replace("Ens,","");
+                            String[] arr = bindKey.split(",");
                             String pTable = arr[0];
                             String noCol = arr[1];
                             String nameCol = arr[2];
@@ -1868,7 +1884,8 @@ public class SqlBuilder  implements Serializable {
                     if (attr.getMyFieldType() == FieldType.FK || attr.getMyFieldType() == FieldType.PKFK) {
                         String bindKey = attr.getUIBindKey();
                         if (bindKey.contains(",")) {
-                            String[] arr = attr.getUIBindKey().split(",");
+                            bindKey = bindKey.replace("Ens,","");
+                            String[] arr = bindKey.split(",");
                             String pTable = arr[0];
                             String noCol = arr[1];
                             String nameCol = arr[2];
@@ -1960,7 +1977,8 @@ public class SqlBuilder  implements Serializable {
                     if (attr.getMyFieldType() == FieldType.FK || attr.getMyFieldType() == FieldType.PKFK) {
                         String bindKey = attr.getUIBindKey();
                         if (bindKey.contains(",")) {
-                            String[] arr = attr.getUIBindKey().split(",");
+                            bindKey = bindKey.replace("Ens,","");
+                            String[] arr = bindKey.split(",");
                             String pTable = arr[0];
                             String noCol = arr[1];
                             String nameCol = arr[2];
@@ -2012,7 +2030,8 @@ public class SqlBuilder  implements Serializable {
                     if (attr.getMyFieldType() == FieldType.FK || attr.getMyFieldType() == FieldType.PKFK) {
                         String bindKey = attr.getUIBindKey();
                         if (bindKey.contains(",")) {
-                            String[] arr = attr.getUIBindKey().split(",");
+                            bindKey = bindKey.replace("Ens,","");
+                            String[] arr = bindKey.split(",");
                             String pTable = arr[0];
                             String noCol = arr[1];
                             String nameCol = arr[2];

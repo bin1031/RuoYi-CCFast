@@ -10,6 +10,7 @@ import java.io.File;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  扩展
@@ -1275,7 +1276,6 @@ public class MapExt extends EntityMyPK
 
 		return bp.tools.Json.ToJson(dt);
 	}
-
 	/// <summary>
 	/// 表格查询
 	/// </summary>
