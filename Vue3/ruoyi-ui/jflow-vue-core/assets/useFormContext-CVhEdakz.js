@@ -1,0 +1,1 @@
+import{ax as e,ay as r}from"./entry/index-UPvV1eud-1744855712139.js";import"./vue-DEq9IAYv.js";import"./antd-CuKVyN6-.js";const t=Symbol();function u(o){return r(o,t)}function x(){return e(t)}export{u as createFormContext,x as useFormContext};
