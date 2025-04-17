@@ -46,7 +46,7 @@
 		<!-- JSON -->
 		<json-lib.version>2.4</json-lib.version>
 		<!-- api的依赖 生成Excel文件-->
-		<org.apache.poi.version>4.1.2</org.apache.poi.version>
+		<org.apache.poi.version>5.2.3</org.apache.poi.version>
 		<!-- 文件打成压缩包 -->
 		<org.apache.ant.version>1.9.7</org.apache.ant.version>
 		<!-- 上传文件到FTP/SFTP -->
@@ -479,7 +479,7 @@
 		<dependency>
 			<groupId>org.apache.poi</groupId>
 			<artifactId>poi</artifactId>
-			<version>4.1.2</version>
+			<version>5.2.3</version>
 		</dependency>
 		<dependency>
 			<groupId>fr.opensagres.xdocreport</groupId>
