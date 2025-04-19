@@ -1,0 +1,72 @@
+<template>
+  <iframe v-if="url" :src="url" scrolling="auto" frameborder="no" style="width: 100%; height: calc(100vh - 100px)" ></iframe>
+</template>
+<script>
+import {Menu_Flow_Start,Menu_Flow_Todolist,Menu_Flow_Runing,Menu_Flow_Nearly,Menu_Flow_Complate,Menu_Flow_CC,Menu_Flow_Draft,Menu_Flow_Msg,Menu_Flow_Search,Menu_Admin_Flows,Menu_Admin_Frms,Menu_Admin_Orgs,Menu_Admin_DBSrc} from '@/Toolkit/Dev2UrlInterface';
+import {getRequestParams} from "@/utils/index";
+export default {
+  name: "jflow",
+  data() {
+    return {
+      url: ``,
+      host : process.env.VITE_GLOB_VUE3_URL
+    };
+  },
+  created() {
+    this.InitPage();
+  },
+  methods: {
+     InitPage  () {
+     this.url= '';
+      //方案一:通过路由直接拼接路径跳转Port页面.
+      // const queryString= QueryMerge(route.query);
+      // const host = 'http://localhost:3009'
+      // this.url = `${host}/#/WF/Port?${queryString}&token=${Token}`;
+      //方案二:直接使用配置好的路径，使Port路径使用的更加明显.
+      const action =  getRequestParams("action");
+      switch (action) {
+        case 'start':  //发起
+          this.url =  Menu_Flow_Start()
+          break;
+        case 'todo':   //待办
+          this.url =  Menu_Flow_Todolist()
+          break;
+        case 'runing':  //在途
+          this.url =  Menu_Flow_Runing()
+          break;
+        case 'recent_start':  //近期
+          this.url = Menu_Flow_Nearly()
+          break;
+        case 'complete': //已完成
+          this.url =  Menu_Flow_Complate()
+          break;
+        case 'cc':  //抄送
+          this.url =  Menu_Flow_CC()
+          break;
+        case 'draft':  //草稿
+          this.url =  Menu_Flow_Draft()
+          break;
+        case 'info':  //消息
+          this.url =  Menu_Flow_Msg()
+          break;
+        case 'searchAll':  //综合查询
+          this.url =  Menu_Flow_Search()
+          break;
+        case 'flowList':  //流程
+          this.url =  Menu_Admin_Flows()
+          break;
+        case 'formList':  //表单
+          this.url =  Menu_Admin_Frms()
+          break;
+        case 'oragn':  //组织
+          this.url =  Menu_Admin_Orgs()
+          break;
+        case 'dblist':  //数据源
+          this.url =  Menu_Admin_DBSrc()
+          break;
+      }
+      console.log(this.url);
+    }
+  }
+};
+</script>
