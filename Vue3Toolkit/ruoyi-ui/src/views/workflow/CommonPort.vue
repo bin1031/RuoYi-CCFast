@@ -34,7 +34,7 @@ export default {
         case 'runing':  //在途
           this.url =  Menu_Flow_Runing()
           break;
-        case 'recent_start':  //近期
+        case 'recent':  //近期
           this.url = Menu_Flow_Nearly()
           break;
         case 'complete': //已完成
@@ -61,7 +61,7 @@ export default {
         case 'oragn':  //组织
           this.url =  Menu_Admin_Orgs()
           break;
-        case 'dblist':  //数据源
+        case 'dbList':  //数据源
           this.url =  Menu_Admin_DBSrc()
           break;
       }

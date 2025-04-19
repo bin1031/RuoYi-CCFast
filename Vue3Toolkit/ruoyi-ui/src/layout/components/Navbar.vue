@@ -2,32 +2,44 @@
   <div class="navbar">
     <hamburger id="hamburger-container" :is-active="sidebar.opened" class="hamburger-container" @toggleClick="toggleSideBar" />
 
-    <breadcrumb v-if="!topNav" id="breadcrumb-container" class="breadcrumb-container" />
-    <top-nav v-if="topNav" id="topmenu-container" class="topmenu-container" />
+    <breadcrumb id="breadcrumb-container" class="breadcrumb-container" v-if="!topNav"/>
+    <top-nav id="topmenu-container" class="topmenu-container" v-if="topNav"/>
 
     <div class="right-menu">
       <template v-if="device!=='mobile'">
-        <search id="header-search" class="right-menu-item" />
+        <span class="right-menu-item " style="cursor: pointer" @click="onlineKe()"><span class="flows"> <svg-icon icon-class='phone'></svg-icon>视频教程</span></span>
+        <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/start?action=start')"><span class="flows"> <svg-icon icon-class='guide'></svg-icon> 发起</span></span>
+        <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/todo?action=todo')"><span class="flows"> <svg-icon icon-class='time'></svg-icon> 待办</span></span>
+        <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/runing?action=runing')"><span class="flows"> <svg-icon icon-class='job'></svg-icon> 在途</span></span>
+        <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/cc?action=cc')"><span class="flows"><svg-icon icon-class='select'></svg-icon> 抄送</span></span>
+        <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/recent?action=recent')"><span class="flows"> <svg-icon icon-class='checkbox'></svg-icon> 近期</span></span>
+        <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/complete?action=complete')"><span class="flows"> <svg-icon icon-class='code'></svg-icon> 完结</span></span>
+        <template v-if="isAdmin==true">
+          <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/flowList?action=flowList')"><span class="flows"><svg-icon icon-class='tree'></svg-icon>流程</span></span>
+          <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/formList?action=formList')"><span class="flows"> <svg-icon icon-class='excel'></svg-icon> 表单</span></span>
+          <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/dbList?action=dbList')"><span class="flows"><i class="el-icon-setting"></i>数据源</span></span>
+        </template>
 
-        <el-tooltip content="源码地址" effect="dark" placement="bottom">
-          <ruo-yi-git id="ruoyi-git" class="right-menu-item hover-effect" />
-        </el-tooltip>
+        <!--        <search id="header-search" class="right-menu-item" />-->
+        <!--        <el-tooltip content="源码地址" effect="dark" placement="bottom">-->
+        <!--          <ruo-yi-git id="ruoyi-git" class="right-menu-item hover-effect" />-->
+        <!--        </el-tooltip>-->
 
-        <el-tooltip content="文档地址" effect="dark" placement="bottom">
-          <ruo-yi-doc id="ruoyi-doc" class="right-menu-item hover-effect" />
-        </el-tooltip>
+        <!--        <el-tooltip content="文档地址" effect="dark" placement="bottom">-->
+        <!--          <ruo-yi-doc id="ruoyi-doc" class="right-menu-item hover-effect" />-->
+        <!--        </el-tooltip>-->
 
-        <screenfull id="screenfull" class="right-menu-item hover-effect" />
+        <!--        <screenfull id="screenfull" class="right-menu-item hover-effect" />-->
 
-        <el-tooltip content="布局大小" effect="dark" placement="bottom">
-          <size-select id="size-select" class="right-menu-item hover-effect" />
-        </el-tooltip>
+        <!--        <el-tooltip content="布局大小" effect="dark" placement="bottom">-->
+        <!--          <size-select id="size-select" class="right-menu-item hover-effect" />-->
+        <!--        </el-tooltip>-->
 
       </template>
 
       <el-dropdown class="avatar-container right-menu-item hover-effect" trigger="click">
         <div class="avatar-wrapper">
-          <img :src="avatar" class="user-avatar">
+          <img :src="avatar" class="user-avatar"  @error="handleImageError">
           <i class="el-icon-caret-bottom" />
         </div>
         <el-dropdown-menu slot="dropdown">
@@ -36,6 +48,12 @@
           </router-link>
           <el-dropdown-item @click.native="setting = true">
             <span>布局设置</span>
+          </el-dropdown-item>
+          <el-dropdown-item  @click.native="yuanma" >
+            <span>源码地址</span>
+          </el-dropdown-item>
+          <el-dropdown-item  @click.native="wendang" >
+            <span>文档地址</span>
           </el-dropdown-item>
           <el-dropdown-item divided @click.native="logout">
             <span>退出登录</span>
@@ -56,6 +74,7 @@ import SizeSelect from '@/components/SizeSelect'
 import Search from '@/components/HeaderSearch'
 import RuoYiGit from '@/components/RuoYi/Git'
 import RuoYiDoc from '@/components/RuoYi/Doc'
+import store from '@/store'
 
 export default {
   components: {
@@ -67,6 +86,21 @@ export default {
     Search,
     RuoYiGit,
     RuoYiDoc
+  },
+  data() {
+    return {
+      //是否管理员
+      isAdmin: true,
+    }
+  },
+  created() {
+    const super_admin = "admin";
+    const roles = store.getters.roles
+    const hasRole = roles.some(role => {
+      return super_admin === role
+    })
+    console.log(hasRole)
+    this.isAdmin=hasRole;
   },
   computed: {
     ...mapGetters([
@@ -95,24 +129,46 @@ export default {
     toggleSideBar() {
       this.$store.dispatch('app/toggleSideBar')
     },
-    logout() {
+    async logout() {
       this.$confirm('确定注销并退出系统吗？', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
       }).then(() => {
-        this.$store.dispatch('JFlowLogOut').then(() => {
-        })
         this.$store.dispatch('LogOut').then(() => {
-          location.href = '/index'
+          location.href = '/index';
         })
-      }).catch(() => {})
+      }).catch(() => {});
+    }
+    ,
+    yuanma() {
+      window.open('https://gitee.com/opencc/RuoYi-JFlow','_blank')
+    }
+    ,
+    wendang(){
+      window.open('https://gitee.com/opencc/RuoYi-JFlow/wikis/pages/preview?sort_id=9324287&doc_id=1983176','_blank')
+
+    },
+    handleImageError(e) {
+      // 处理图片不存在的情况，比如替换为默认图片或其他操作
+      let src=process.env.VUE_APP_BASE_API;
+      if(!src.endsWith("/")){
+        src+="/";
+      }
+      e.target.src =src+"default.png"; // 使用默认图片
+    },
+    onlineKe(){
+      window.open('https://ccflow.org/Ke.html','_blank')
     }
   }
 }
 </script>
 
 <style lang="scss" scoped>
+.flows{
+  font-size: 14px;
+  color: #303133;
+}
 .navbar {
   height: 50px;
   overflow: hidden;

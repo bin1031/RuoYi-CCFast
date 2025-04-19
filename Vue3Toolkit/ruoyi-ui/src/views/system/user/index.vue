@@ -123,6 +123,18 @@
         </el-row>
         <el-row>
           <el-col :span="12">
+            <el-form-item label="领导" prop="underLeader">
+              <el-input v-model="form.underLeader" placeholder="请输入直属领导账号" maxlength="11" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="领导名称" prop="underLeaderName">
+              <el-input v-model="form.underLeaderName" placeholder="直属领导名称" maxlength="50" />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="12">
             <el-form-item v-if="form.userId == undefined" label="用户名称" prop="userName">
               <el-input v-model="form.userName" placeholder="请输入用户名称" maxlength="30" />
             </el-form-item>
@@ -396,6 +408,8 @@ export default {
         password: undefined,
         phonenumber: undefined,
         email: undefined,
+        underLeaderName: undefined,
+        underLeader: undefined,
         sex: undefined,
         status: "0",
         remark: undefined,
