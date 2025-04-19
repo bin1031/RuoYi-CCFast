@@ -11,7 +11,7 @@
  Target Server Version : 50744 (5.7.44)
  File Encoding         : 65001
 
- Date: 19/04/2025 16:26:04
+ Date: 20/04/2025 00:34:22
 */
 
 SET NAMES utf8mb4;
@@ -2502,28 +2502,33 @@ CREATE TABLE `sys_dept`  (
   `phone` varchar(11) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '联系电话',
   `email` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '邮箱',
   `status` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '0' COMMENT '部门状态（0正常 1停用）',
+  `specer` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '分管领导账号',
   `del_flag` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
   `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
   `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
-  `specer` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '分管领导账号',
   PRIMARY KEY (`dept_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 110 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '部门表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 1100 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '部门表' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of sys_dept
 -- ----------------------------
-INSERT INTO `sys_dept` VALUES (100, 0, '0', '若依科技', 0, '若依', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2025-04-18 10:20:50', '', NULL, NULL);
-INSERT INTO `sys_dept` VALUES (101, 100, '0,100', '深圳总公司', 1, '若依', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2025-04-18 10:20:50', '', NULL, NULL);
-INSERT INTO `sys_dept` VALUES (102, 100, '0,100', '长沙分公司', 2, '若依', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2025-04-18 10:20:50', '', NULL, NULL);
-INSERT INTO `sys_dept` VALUES (103, 101, '0,100,101', '研发部门', 1, '若依', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2025-04-18 10:20:50', '', NULL, NULL);
-INSERT INTO `sys_dept` VALUES (104, 101, '0,100,101', '市场部门', 2, '若依', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2025-04-18 10:20:50', '', NULL, NULL);
-INSERT INTO `sys_dept` VALUES (105, 101, '0,100,101', '测试部门', 3, '若依', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2025-04-18 10:20:50', '', NULL, NULL);
-INSERT INTO `sys_dept` VALUES (106, 101, '0,100,101', '财务部门', 4, '若依', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2025-04-18 10:20:50', '', NULL, NULL);
-INSERT INTO `sys_dept` VALUES (107, 101, '0,100,101', '运维部门', 5, '若依', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2025-04-18 10:20:50', '', NULL, NULL);
-INSERT INTO `sys_dept` VALUES (108, 102, '0,100,102', '市场部门', 1, '若依', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2025-04-18 10:20:50', '', NULL, NULL);
-INSERT INTO `sys_dept` VALUES (109, 102, '0,100,102', '财务部门', 2, '若依', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2025-04-18 10:20:50', '', NULL, NULL);
+INSERT INTO `sys_dept` VALUES (100, 0, '0', '集团总部', 0, 'admin', '15888888888', 'ry@qq.com', '0', NULL, '0', 'admin', '2022-01-03 19:49:11', '', NULL);
+INSERT INTO `sys_dept` VALUES (1001, 100, '0,100', '集团市场部', 1, 'admin', '15888888888', 'ry@qq.com', '0', NULL, '0', 'admin', '2022-01-03 19:49:11', 'admin', '2023-03-07 14:39:43');
+INSERT INTO `sys_dept` VALUES (1002, 100, '0,100', '集团研发部', 2, 'admin', '15888888888', 'ry@qq.com', '0', NULL, '0', 'admin', '2022-01-03 19:49:11', 'admin', '2023-03-07 14:40:01');
+INSERT INTO `sys_dept` VALUES (1003, 100, '0,100,101', '集团服务部', 1, 'admin', '15888888888', 'ry@qq.com', '0', NULL, '0', 'admin', '2022-01-03 19:49:11', 'admin', '2023-03-07 14:43:08');
+INSERT INTO `sys_dept` VALUES (1004, 100, '0,100,101', '集团财务部', 2, 'zhanghaicheng', '15888888888', 'ry@qq.com', '0', NULL, '0', 'admin', '2022-01-03 19:49:11', 'admin', '2023-04-04 14:06:01');
+INSERT INTO `sys_dept` VALUES (1005, 100, '0,100,101', '集团人力资源部', 3, 'admin', '15888888888', 'ry@qq.com', '0', NULL, '0', 'admin', '2022-01-03 19:49:11', 'admin', '2023-03-07 14:44:07');
+INSERT INTO `sys_dept` VALUES (1060, 100, '0,100,101', '南方分公司', 4, 'admin', '15888888888', 'ry@qq.com', '0', NULL, '0', 'admin', '2022-01-03 19:49:11', 'admin', '2023-03-07 14:44:24');
+INSERT INTO `sys_dept` VALUES (1061, 1060, '0,100,101', '市场部', 5, 'admin', '15888888888', 'ry@qq.com', '0', NULL, '0', 'admin', '2022-01-03 19:49:11', 'admin', '2023-03-07 14:44:44');
+INSERT INTO `sys_dept` VALUES (1062, 1060, '0,100,102', '财务部', 1, 'admin', '15888888888', 'ry@qq.com', '0', NULL, '0', 'admin', '2022-01-03 19:49:11', '', NULL);
+INSERT INTO `sys_dept` VALUES (1063, 1060, '0,100,102', '销售部', 2, 'admin', '15888888888', 'ry@qq.com', '0', NULL, '0', 'admin', '2022-01-03 19:49:11', '', NULL);
+INSERT INTO `sys_dept` VALUES (1070, 100, '0,100', '北方分公司', 3, '', '', '', '0', NULL, '0', 'admin', '2023-03-07 14:45:08', 'admin', '2023-03-07 14:45:21');
+INSERT INTO `sys_dept` VALUES (1071, 1070, '0,100', '市场部', 3, '', '', '', '0', NULL, '0', 'admin', '2023-03-07 14:45:08', 'admin', '2023-03-07 14:45:21');
+INSERT INTO `sys_dept` VALUES (1072, 1070, '0,100', '财务部', 3, '', '', '', '0', NULL, '0', 'admin', '2023-03-07 14:45:08', 'admin', '2023-03-07 14:45:21');
+INSERT INTO `sys_dept` VALUES (1073, 1070, '0,100', '销售部', 3, '', '', '', '0', NULL, '0', 'admin', '2023-03-07 14:45:08', 'admin', '2023-03-07 14:45:21');
+INSERT INTO `sys_dept` VALUES (1099, 100, '0,100', '外来单位', 3, '', '', '', '0', NULL, '0', 'admin', '2023-03-07 14:45:08', 'admin', '2023-03-07 14:45:21');
 
 -- ----------------------------
 -- Table structure for sys_dict_data
@@ -4262,7 +4267,7 @@ CREATE TABLE `sys_logininfor`  (
   PRIMARY KEY (`info_id`) USING BTREE,
   INDEX `idx_sys_logininfor_s`(`status`) USING BTREE,
   INDEX `idx_sys_logininfor_lt`(`login_time`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 116 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '系统访问记录' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 127 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '系统访问记录' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of sys_logininfor
@@ -4283,6 +4288,17 @@ INSERT INTO `sys_logininfor` VALUES (112, 'admin', '127.0.0.1', '内网IP', 'Chr
 INSERT INTO `sys_logininfor` VALUES (113, 'admin', '127.0.0.1', '内网IP', 'Chrome 13', 'Windows 10', '1', '用户不存在/密码错误', '2025-04-19 15:58:29');
 INSERT INTO `sys_logininfor` VALUES (114, 'admin', '127.0.0.1', '内网IP', 'Chrome 13', 'Windows 10', '1', '用户不存在/密码错误', '2025-04-19 15:58:41');
 INSERT INTO `sys_logininfor` VALUES (115, 'admin', '127.0.0.1', '内网IP', 'Chrome 13', 'Windows 10', '0', '登录成功', '2025-04-19 16:04:38');
+INSERT INTO `sys_logininfor` VALUES (116, 'admin', '127.0.0.1', '内网IP', 'Chrome 13', 'Windows 10', '0', '登录成功', '2025-04-19 20:29:20');
+INSERT INTO `sys_logininfor` VALUES (117, 'admin', '127.0.0.1', '内网IP', 'Chrome 13', 'Windows 10', '0', '退出成功', '2025-04-19 20:29:33');
+INSERT INTO `sys_logininfor` VALUES (118, 'admin', '127.0.0.1', '内网IP', 'Chrome 13', 'Windows 10', '0', '登录成功', '2025-04-19 20:29:46');
+INSERT INTO `sys_logininfor` VALUES (119, 'admin', '127.0.0.1', '内网IP', 'Chrome 13', 'Windows 10', '0', '退出成功', '2025-04-19 20:30:36');
+INSERT INTO `sys_logininfor` VALUES (120, 'yuwen', '127.0.0.1', '内网IP', 'Chrome 13', 'Windows 10', '0', '登录成功', '2025-04-19 20:30:45');
+INSERT INTO `sys_logininfor` VALUES (121, 'yuwen', '127.0.0.1', '内网IP', 'Chrome 13', 'Windows 10', '0', '退出成功', '2025-04-19 20:30:59');
+INSERT INTO `sys_logininfor` VALUES (122, 'admin', '127.0.0.1', '内网IP', 'Chrome 13', 'Windows 10', '0', '登录成功', '2025-04-19 20:31:18');
+INSERT INTO `sys_logininfor` VALUES (123, 'admin', '127.0.0.1', '内网IP', 'Chrome 13', 'Windows 10', '0', '退出成功', '2025-04-19 20:32:08');
+INSERT INTO `sys_logininfor` VALUES (124, 'admin', '127.0.0.1', '内网IP', 'Chrome 13', 'Windows 10', '0', '登录成功', '2025-04-19 20:36:26');
+INSERT INTO `sys_logininfor` VALUES (125, 'admin', '127.0.0.1', '内网IP', 'Chrome 13', 'Windows 10', '0', '登录成功', '2025-04-19 23:15:07');
+INSERT INTO `sys_logininfor` VALUES (126, 'admin', '127.0.0.1', '内网IP', 'Chrome 13', 'Windows 10', '0', '登录成功', '2025-04-19 23:54:53');
 
 -- ----------------------------
 -- Table structure for sys_mapattr
@@ -4789,15 +4805,15 @@ CREATE TABLE `sys_menu`  (
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
   `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '备注',
   PRIMARY KEY (`menu_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1063 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '菜单权限表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 1074 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '菜单权限表' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of sys_menu
 -- ----------------------------
-INSERT INTO `sys_menu` VALUES (1, '系统管理', 0, 1, 'system', NULL, '', '', 1, 0, 'M', '0', '0', '', 'system', 'admin', '2025-04-18 10:20:50', '', NULL, '系统管理目录');
-INSERT INTO `sys_menu` VALUES (2, '系统监控', 0, 2, 'monitor', NULL, '', '', 1, 0, 'M', '0', '0', '', 'monitor', 'admin', '2025-04-18 10:20:50', '', NULL, '系统监控目录');
-INSERT INTO `sys_menu` VALUES (3, '系统工具', 0, 3, 'tool', NULL, '', '', 1, 0, 'M', '0', '0', '', 'tool', 'admin', '2025-04-18 10:20:50', '', NULL, '系统工具目录');
-INSERT INTO `sys_menu` VALUES (4, '若依官网', 0, 4, 'http://ruoyi.vip', NULL, '', '', 0, 0, 'M', '0', '0', '', 'guide', 'admin', '2025-04-18 10:20:50', '', NULL, '若依官网地址');
+INSERT INTO `sys_menu` VALUES (1, '系统管理', 0, 11, 'system', NULL, '', '', 1, 0, 'M', '0', '0', '', 'system', 'admin', '2025-04-18 10:20:50', 'admin', '2025-04-20 00:09:01', '系统管理目录');
+INSERT INTO `sys_menu` VALUES (2, '系统监控', 0, 22, 'monitor', NULL, '', '', 1, 0, 'M', '0', '0', '', 'monitor', 'admin', '2025-04-18 10:20:50', 'admin', '2025-04-20 00:09:06', '系统监控目录');
+INSERT INTO `sys_menu` VALUES (3, '系统工具', 0, 33, 'tool', NULL, '', '', 1, 0, 'M', '0', '0', '', 'tool', 'admin', '2025-04-18 10:20:50', 'admin', '2025-04-20 00:09:10', '系统工具目录');
+INSERT INTO `sys_menu` VALUES (4, '驰骋官网', 0, 44, 'https://ccflow.org/', NULL, '', '', 0, 0, 'M', '0', '0', '', 'guide', 'admin', '2025-04-18 10:20:50', 'admin', '2025-04-20 00:09:15', '若依官网地址');
 INSERT INTO `sys_menu` VALUES (100, '用户管理', 1, 1, 'user', 'system/user/index', '', '', 1, 0, 'C', '0', '0', 'system:user:list', 'user', 'admin', '2025-04-18 10:20:50', '', NULL, '用户管理菜单');
 INSERT INTO `sys_menu` VALUES (101, '角色管理', 1, 2, 'role', 'system/role/index', '', '', 1, 0, 'C', '0', '0', 'system:role:list', 'peoples', 'admin', '2025-04-18 10:20:50', '', NULL, '角色管理菜单');
 INSERT INTO `sys_menu` VALUES (102, '菜单管理', 1, 3, 'menu', 'system/menu/index', '', '', 1, 0, 'C', '0', '0', 'system:menu:list', 'tree-table', 'admin', '2025-04-18 10:20:50', '', NULL, '菜单管理菜单');
@@ -4881,6 +4897,17 @@ INSERT INTO `sys_menu` VALUES (1059, '预览代码', 116, 5, '#', '', '', '', 1,
 INSERT INTO `sys_menu` VALUES (1060, '生成代码', 116, 6, '#', '', '', '', 1, 0, 'F', '0', '0', 'tool:gen:code', '#', 'admin', '2025-04-18 10:20:50', '', NULL, '');
 INSERT INTO `sys_menu` VALUES (1061, 'JFLOW应用', 0, 0, '/jflow', NULL, NULL, '', 1, 0, 'M', '0', '0', '', 'dashboard', 'admin', '2025-04-19 14:34:15', 'admin', '2025-04-19 14:34:26', '');
 INSERT INTO `sys_menu` VALUES (1062, '发起', 1061, 1, '/wf/start', 'workflow/CommonPort', '{\"action\":\"start\"}', '/wf/start', 1, 0, 'C', '0', '0', '', 'education', 'admin', '2025-04-19 14:38:41', 'admin', '2025-04-19 15:05:01', '');
+INSERT INTO `sys_menu` VALUES (1063, '待办', 1061, 2, '/wf/todo', 'workflow/CommonPort', '{\"action\":\"todo\"}', '', 1, 0, 'C', '0', '0', NULL, 'time', 'admin', '2025-04-20 00:03:26', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1064, '在途', 1061, 3, '/wf/runing', 'workflow/CommonPort', '{\"action\":\"runing\"}', '', 1, 0, 'C', '0', '0', NULL, 'job', 'admin', '2025-04-20 00:04:29', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1065, '抄送', 1061, 4, '/wf/cc', 'workflow/CommonPort', '{\"action\":\"cc\"}', '', 1, 0, 'C', '0', '0', NULL, 'time', 'admin', '2025-04-20 00:05:24', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1066, '近期', 1061, 5, '/wf/recent', 'workflow/CommonPort', '{\"action\":\"recent\"}', '', 1, 0, 'C', '0', '0', NULL, 'select', 'admin', '2025-04-20 00:06:20', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1067, '完结', 1061, 7, '/wf/complete', 'workflow/CommonPort', '{\"action\":\"complete\"}', '', 1, 0, 'C', '0', '0', NULL, 'online', 'admin', '2025-04-20 00:08:19', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1068, 'JFLOW管理', 0, 1, '/wf/manage', NULL, NULL, '', 1, 0, 'M', '0', '0', NULL, 'dashboard', 'admin', '2025-04-20 00:10:00', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1069, '流程', 1068, 1, '/wf/flowList', 'workflow/CommonPort', '{\"action\":\"flowList\"}', '', 1, 0, 'C', '0', '0', NULL, 'tree-table', 'admin', '2025-04-20 00:11:01', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1070, '表单', 1068, 2, '/wf/formList', 'workflow/CommonPort', '{\"action\":\"formList\"}', '', 1, 0, 'C', '0', '0', NULL, 'chart', 'admin', '2025-04-20 00:11:38', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1071, 'JFLOW低代码', 0, 2, '/wf/ddm', NULL, NULL, '', 1, 0, 'M', '0', '0', NULL, 'drag', 'admin', '2025-04-20 00:12:15', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1072, '数据源', 1068, 4, '/wf/dbList', 'workflow/CommonPort', '{\"action\":\"dbList\"}', '', 1, 0, 'C', '0', '0', NULL, 'redis', 'admin', '2025-04-20 00:13:46', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1073, '我的流程', 1071, 1, '/wf/flow', 'workflow/CommonPort', '{\"action\":\"flow\",\"id\":\"01\"}', '', 1, 0, 'C', '0', '0', NULL, 'date', 'admin', '2025-04-20 00:20:44', '', NULL, '');
 
 -- ----------------------------
 -- Table structure for sys_notice
@@ -4932,7 +4959,7 @@ CREATE TABLE `sys_oper_log`  (
   INDEX `idx_sys_oper_log_bt`(`business_type`) USING BTREE,
   INDEX `idx_sys_oper_log_s`(`status`) USING BTREE,
   INDEX `idx_sys_oper_log_ot`(`oper_time`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 6 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '操作日志记录' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 22 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '操作日志记录' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of sys_oper_log
@@ -4942,6 +4969,22 @@ INSERT INTO `sys_oper_log` VALUES (2, '菜单管理', 2, 'com.ruoyi.web.controll
 INSERT INTO `sys_oper_log` VALUES (3, '菜单管理', 1, 'com.ruoyi.web.controller.system.SysMenuController.add()', 'POST', 1, 'admin', '研发部门', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"component\":\"workflow/CommonPort\",\"createBy\":\"admin\",\"icon\":\"education\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuName\":\"发起\",\"menuType\":\"C\",\"orderNum\":1,\"params\":{},\"parentId\":1061,\"path\":\"/wf/start\",\"query\":\"{\\\"action\\\":\\\"start\\\"}\",\"routeName\":\"/wf/start\",\"status\":\"0\",\"visible\":\"0\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2025-04-19 14:38:41', 26);
 INSERT INTO `sys_oper_log` VALUES (4, '菜单管理', 2, 'com.ruoyi.web.controller.system.SysMenuController.edit()', 'PUT', 1, 'admin', '研发部门', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"component\":\"workflow/CommonPort\",\"createTime\":\"2025-04-19 14:38:41\",\"icon\":\"education\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuId\":1062,\"menuName\":\"发起\",\"menuType\":\"C\",\"orderNum\":1,\"params\":{},\"parentId\":1061,\"path\":\"/wf/start\",\"perms\":\"\",\"query\":\"{\\\"action\\\":\\\"发起\\\"}\",\"routeName\":\"/wf/start\",\"status\":\"0\",\"updateBy\":\"admin\",\"visible\":\"0\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2025-04-19 14:42:52', 20);
 INSERT INTO `sys_oper_log` VALUES (5, '菜单管理', 2, 'com.ruoyi.web.controller.system.SysMenuController.edit()', 'PUT', 1, 'admin', '研发部门', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"component\":\"workflow/CommonPort\",\"createTime\":\"2025-04-19 14:38:41\",\"icon\":\"education\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuId\":1062,\"menuName\":\"发起\",\"menuType\":\"C\",\"orderNum\":1,\"params\":{},\"parentId\":1061,\"path\":\"/wf/start\",\"perms\":\"\",\"query\":\"{\\\"action\\\":\\\"start\\\"}\",\"routeName\":\"/wf/start\",\"status\":\"0\",\"updateBy\":\"admin\",\"visible\":\"0\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2025-04-19 15:05:01', 27);
+INSERT INTO `sys_oper_log` VALUES (6, '菜单管理', 1, 'com.ruoyi.web.controller.system.SysMenuController.add()', 'POST', 1, 'admin', '集团总部', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"component\":\"workflow/CommonPort\",\"createBy\":\"admin\",\"icon\":\"time\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuName\":\"待办\",\"menuType\":\"C\",\"orderNum\":2,\"params\":{},\"parentId\":1061,\"path\":\"/wf/todo\",\"query\":\"{\\\"action\\\":\\\"todo\\\"}\",\"status\":\"0\",\"visible\":\"0\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2025-04-20 00:03:26', 78);
+INSERT INTO `sys_oper_log` VALUES (7, '菜单管理', 1, 'com.ruoyi.web.controller.system.SysMenuController.add()', 'POST', 1, 'admin', '集团总部', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"component\":\"workflow/CommonPort\",\"createBy\":\"admin\",\"icon\":\"job\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuName\":\"在途\",\"menuType\":\"C\",\"orderNum\":3,\"params\":{},\"parentId\":1061,\"path\":\"/wf/runing\",\"query\":\"{\\\"action\\\":\\\"runing\\\"}\",\"status\":\"0\",\"visible\":\"0\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2025-04-20 00:04:29', 29);
+INSERT INTO `sys_oper_log` VALUES (8, '菜单管理', 1, 'com.ruoyi.web.controller.system.SysMenuController.add()', 'POST', 1, 'admin', '集团总部', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"component\":\"workflow/CommonPort\",\"createBy\":\"admin\",\"icon\":\"time\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuName\":\"抄送\",\"menuType\":\"C\",\"orderNum\":4,\"params\":{},\"parentId\":1061,\"path\":\"/wf/cc\",\"query\":\"{\\\"action\\\":\\\"cc\\\"}\",\"status\":\"0\",\"visible\":\"0\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2025-04-20 00:05:24', 25);
+INSERT INTO `sys_oper_log` VALUES (9, '菜单管理', 1, 'com.ruoyi.web.controller.system.SysMenuController.add()', 'POST', 1, 'admin', '集团总部', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"component\":\"workflow/CommonPort\",\"createBy\":\"admin\",\"icon\":\"select\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuName\":\"近期\",\"menuType\":\"C\",\"orderNum\":5,\"params\":{},\"parentId\":1061,\"path\":\"/wf/recent\",\"query\":\"{\\\"action\\\":\\\"recent\\\"}\",\"status\":\"0\",\"visible\":\"0\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2025-04-20 00:06:20', 28);
+INSERT INTO `sys_oper_log` VALUES (10, '菜单管理', 2, 'com.ruoyi.web.controller.system.SysMenuController.edit()', 'PUT', 1, 'admin', '集团总部', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"createTime\":\"2025-04-18 10:20:50\",\"icon\":\"guide\",\"isCache\":\"0\",\"isFrame\":\"0\",\"menuId\":4,\"menuName\":\"驰骋官网\",\"menuType\":\"M\",\"orderNum\":4,\"params\":{},\"parentId\":0,\"path\":\"https://ccflow.org/\",\"perms\":\"\",\"query\":\"\",\"routeName\":\"\",\"status\":\"0\",\"updateBy\":\"admin\",\"visible\":\"0\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2025-04-20 00:07:18', 30);
+INSERT INTO `sys_oper_log` VALUES (11, '菜单管理', 1, 'com.ruoyi.web.controller.system.SysMenuController.add()', 'POST', 1, 'admin', '集团总部', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"component\":\"workflow/CommonPort\",\"createBy\":\"admin\",\"icon\":\"online\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuName\":\"完结\",\"menuType\":\"C\",\"orderNum\":7,\"params\":{},\"parentId\":1061,\"path\":\"/wf/complete\",\"query\":\"{\\\"action\\\":\\\"complete\\\"}\",\"status\":\"0\",\"visible\":\"0\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2025-04-20 00:08:19', 22);
+INSERT INTO `sys_oper_log` VALUES (12, '菜单管理', 2, 'com.ruoyi.web.controller.system.SysMenuController.edit()', 'PUT', 1, 'admin', '集团总部', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"createTime\":\"2025-04-18 10:20:50\",\"icon\":\"system\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuId\":1,\"menuName\":\"系统管理\",\"menuType\":\"M\",\"orderNum\":11,\"params\":{},\"parentId\":0,\"path\":\"system\",\"perms\":\"\",\"query\":\"\",\"routeName\":\"\",\"status\":\"0\",\"updateBy\":\"admin\",\"visible\":\"0\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2025-04-20 00:09:01', 20);
+INSERT INTO `sys_oper_log` VALUES (13, '菜单管理', 2, 'com.ruoyi.web.controller.system.SysMenuController.edit()', 'PUT', 1, 'admin', '集团总部', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"createTime\":\"2025-04-18 10:20:50\",\"icon\":\"monitor\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuId\":2,\"menuName\":\"系统监控\",\"menuType\":\"M\",\"orderNum\":22,\"params\":{},\"parentId\":0,\"path\":\"monitor\",\"perms\":\"\",\"query\":\"\",\"routeName\":\"\",\"status\":\"0\",\"updateBy\":\"admin\",\"visible\":\"0\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2025-04-20 00:09:06', 27);
+INSERT INTO `sys_oper_log` VALUES (14, '菜单管理', 2, 'com.ruoyi.web.controller.system.SysMenuController.edit()', 'PUT', 1, 'admin', '集团总部', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"createTime\":\"2025-04-18 10:20:50\",\"icon\":\"tool\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuId\":3,\"menuName\":\"系统工具\",\"menuType\":\"M\",\"orderNum\":33,\"params\":{},\"parentId\":0,\"path\":\"tool\",\"perms\":\"\",\"query\":\"\",\"routeName\":\"\",\"status\":\"0\",\"updateBy\":\"admin\",\"visible\":\"0\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2025-04-20 00:09:11', 24);
+INSERT INTO `sys_oper_log` VALUES (15, '菜单管理', 2, 'com.ruoyi.web.controller.system.SysMenuController.edit()', 'PUT', 1, 'admin', '集团总部', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"createTime\":\"2025-04-18 10:20:50\",\"icon\":\"guide\",\"isCache\":\"0\",\"isFrame\":\"0\",\"menuId\":4,\"menuName\":\"驰骋官网\",\"menuType\":\"M\",\"orderNum\":44,\"params\":{},\"parentId\":0,\"path\":\"https://ccflow.org/\",\"perms\":\"\",\"query\":\"\",\"routeName\":\"\",\"status\":\"0\",\"updateBy\":\"admin\",\"visible\":\"0\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2025-04-20 00:09:15', 27);
+INSERT INTO `sys_oper_log` VALUES (16, '菜单管理', 1, 'com.ruoyi.web.controller.system.SysMenuController.add()', 'POST', 1, 'admin', '集团总部', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"createBy\":\"admin\",\"icon\":\"dashboard\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuName\":\"JFLOW管理\",\"menuType\":\"M\",\"orderNum\":1,\"params\":{},\"parentId\":0,\"path\":\"/wf/manage\",\"status\":\"0\",\"visible\":\"0\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2025-04-20 00:10:00', 24);
+INSERT INTO `sys_oper_log` VALUES (17, '菜单管理', 1, 'com.ruoyi.web.controller.system.SysMenuController.add()', 'POST', 1, 'admin', '集团总部', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"component\":\"workflow/CommonPort\",\"createBy\":\"admin\",\"icon\":\"tree-table\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuName\":\"流程\",\"menuType\":\"C\",\"orderNum\":1,\"params\":{},\"parentId\":1068,\"path\":\"/wf/flowList\",\"query\":\"{\\\"action\\\":\\\"flowList\\\"}\",\"status\":\"0\",\"visible\":\"0\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2025-04-20 00:11:01', 23);
+INSERT INTO `sys_oper_log` VALUES (18, '菜单管理', 1, 'com.ruoyi.web.controller.system.SysMenuController.add()', 'POST', 1, 'admin', '集团总部', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"component\":\"workflow/CommonPort\",\"createBy\":\"admin\",\"icon\":\"chart\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuName\":\"表单\",\"menuType\":\"C\",\"orderNum\":2,\"params\":{},\"parentId\":1068,\"path\":\"/wf/formList\",\"query\":\"{\\\"action\\\":\\\"formList\\\"}\",\"status\":\"0\",\"visible\":\"0\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2025-04-20 00:11:38', 23);
+INSERT INTO `sys_oper_log` VALUES (19, '菜单管理', 1, 'com.ruoyi.web.controller.system.SysMenuController.add()', 'POST', 1, 'admin', '集团总部', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"createBy\":\"admin\",\"icon\":\"drag\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuName\":\"JFLOW低代码\",\"menuType\":\"M\",\"orderNum\":2,\"params\":{},\"parentId\":0,\"path\":\"/wf/ddm\",\"status\":\"0\",\"visible\":\"0\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2025-04-20 00:12:15', 22);
+INSERT INTO `sys_oper_log` VALUES (20, '菜单管理', 1, 'com.ruoyi.web.controller.system.SysMenuController.add()', 'POST', 1, 'admin', '集团总部', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"component\":\"workflow/CommonPort\",\"createBy\":\"admin\",\"icon\":\"redis\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuName\":\"数据源\",\"menuType\":\"C\",\"orderNum\":4,\"params\":{},\"parentId\":1068,\"path\":\"/wf/dbList\",\"query\":\"{\\\"action\\\":\\\"dbList\\\"}\",\"status\":\"0\",\"visible\":\"0\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2025-04-20 00:13:46', 25);
+INSERT INTO `sys_oper_log` VALUES (21, '菜单管理', 1, 'com.ruoyi.web.controller.system.SysMenuController.add()', 'POST', 1, 'admin', '集团总部', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"component\":\"workflow/CommonPort\",\"createBy\":\"admin\",\"icon\":\"date\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuName\":\"我的流程\",\"menuType\":\"C\",\"orderNum\":1,\"params\":{},\"parentId\":1071,\"path\":\"/wf/flow\",\"query\":\"{\\\"action\\\":\\\"flow\\\",\\\"id\\\":\\\"01\\\"}\",\"status\":\"0\",\"visible\":\"0\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2025-04-20 00:20:44', 44);
 
 -- ----------------------------
 -- Table structure for sys_post
@@ -4957,18 +5000,26 @@ CREATE TABLE `sys_post`  (
   `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
   `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
-  `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
   `station_type` int(11) NULL DEFAULT 0 COMMENT '类型',
+  `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`post_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 5 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '岗位信息表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 14 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '岗位信息表' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of sys_post
 -- ----------------------------
-INSERT INTO `sys_post` VALUES (1, 'ceo', '董事长', 1, '0', 'admin', '2025-04-18 10:20:50', '', NULL, '', 0);
-INSERT INTO `sys_post` VALUES (2, 'se', '项目经理', 2, '0', 'admin', '2025-04-18 10:20:50', '', NULL, '', 0);
-INSERT INTO `sys_post` VALUES (3, 'hr', '人力资源', 3, '0', 'admin', '2025-04-18 10:20:50', '', NULL, '', 0);
-INSERT INTO `sys_post` VALUES (4, 'user', '普通员工', 4, '0', 'admin', '2025-04-18 10:20:50', '', NULL, '', 0);
+INSERT INTO `sys_post` VALUES (1, 'ceo', '总经理', 1, '0', 'admin', '2022-01-03 19:49:13', 'admin', '2023-03-07 14:46:04', 2, '');
+INSERT INTO `sys_post` VALUES (2, 'se', '市场部经理', 2, '0', 'admin', '2022-01-03 19:49:13', 'admin', '2023-03-07 14:46:13', 2, '');
+INSERT INTO `sys_post` VALUES (3, 'hr', '研发部经理', 3, '0', 'admin', '2022-01-03 19:49:13', 'admin', '2023-03-07 14:46:20', 2, '');
+INSERT INTO `sys_post` VALUES (5, 'kfjl', '客服部经理', 4, '0', 'admin', '2023-03-07 14:46:38', '', NULL, 2, NULL);
+INSERT INTO `sys_post` VALUES (6, 'cwbjl', '财务部经理', 6, '0', 'admin', '2023-03-07 14:46:52', '', NULL, 2, NULL);
+INSERT INTO `sys_post` VALUES (7, 'rlzybjl', '人力资源部经理', 2, '0', 'admin', '2023-03-07 14:47:08', '', NULL, 7, NULL);
+INSERT INTO `sys_post` VALUES (8, 'xsryg', '销售人员岗', 8, '0', 'admin', '2023-03-07 14:47:20', '', NULL, 3, NULL);
+INSERT INTO `sys_post` VALUES (9, 'cxyg', '程序员岗', 10, '0', 'admin', '2023-03-07 14:47:31', '', NULL, 3, NULL);
+INSERT INTO `sys_post` VALUES (10, 'jsfwg', '技术服务岗', 11, '0', 'admin', '2023-03-07 14:47:41', '', NULL, 3, NULL);
+INSERT INTO `sys_post` VALUES (11, 'cng', '出纳岗', 12, '0', 'admin', '2023-03-07 14:47:52', '', NULL, 3, NULL);
+INSERT INTO `sys_post` VALUES (12, 'rlzyzlg', '人力资源助理岗', 3, '0', 'admin', '2023-03-07 14:48:05', '', NULL, 13, NULL);
+INSERT INTO `sys_post` VALUES (13, 'wlryg', '外来人员岗', 14, '0', 'admin', '2023-03-07 14:48:16', '', NULL, 3, NULL);
 
 -- ----------------------------
 -- Table structure for sys_role
@@ -5539,13 +5590,25 @@ CREATE TABLE `sys_user`  (
   `under_leader` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '直属领导账号',
   `under_leaderName` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '直属领导名称',
   PRIMARY KEY (`user_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 3 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户信息表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 15 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户信息表' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of sys_user
 -- ----------------------------
-INSERT INTO `sys_user` VALUES (1, 103, 'admin', '若依', '00', 'ry@163.com', '15888888888', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2025-04-19 16:04:39', 'admin', '2025-04-18 10:20:50', '', '2025-04-19 16:04:38', '管理员', NULL, NULL);
-INSERT INTO `sys_user` VALUES (2, 105, 'ry', '若依', '00', 'ry@qq.com', '15666666666', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2025-04-18 10:20:50', 'admin', '2025-04-18 10:20:50', '', NULL, '测试员', NULL, NULL);
+INSERT INTO `sys_user` VALUES (1, 100, 'admin', '驰骋BMP超管', '00', '6666@163.com', '15888888888', '0', '/profile/avatar/2023/10/24/blob_20231024153507A001.png', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2025-04-19 23:54:53', 'admin', '2023-08-13 20:49:44', '', '2025-04-19 23:54:53', '管理员', NULL, NULL);
+INSERT INTO `sys_user` VALUES (2, 100, 'yuwen', '钰雯', '00', 'ry@qq.com', '15666666666', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2025-04-19 20:30:45', 'admin', '2023-08-13 20:49:44', '', '2025-04-19 20:30:45', '测试员', NULL, NULL);
+INSERT INTO `sys_user` VALUES (3, 1001, 'zhanghaicheng', '张海成', '00', 'ry@qq.com', '15666666666', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2023-08-13 20:49:44', 'admin', '2023-08-13 20:49:44', '', NULL, '测试员', NULL, NULL);
+INSERT INTO `sys_user` VALUES (4, 1001, 'zhangyifan', '张一帆', '00', 'ry@qq.com', '15666666666', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2023-08-13 20:49:44', 'admin', '2023-08-13 20:49:44', '', NULL, '测试员', NULL, NULL);
+INSERT INTO `sys_user` VALUES (5, 1001, 'zhoushengyu', '周升雨', '00', 'ry@qq.com', '15666666666', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2023-08-13 20:49:44', 'admin', '2023-08-13 20:49:44', '', NULL, '测试员', NULL, NULL);
+INSERT INTO `sys_user` VALUES (6, 1002, 'qifenglin', '祁凤林', '00', 'ry@qq.com', '15666666666', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2023-08-13 20:49:44', 'admin', '2023-08-13 20:49:44', '', NULL, '测试员', NULL, NULL);
+INSERT INTO `sys_user` VALUES (7, 1002, 'zhoutianjiao', '周天娇', '00', 'ry@qq.com', '15666666666', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2023-08-13 20:49:44', 'admin', '2023-08-13 20:49:44', '', NULL, '测试员', NULL, NULL);
+INSERT INTO `sys_user` VALUES (8, 1003, 'guoxiangbin', '郭祥斌', '00', 'ry@qq.com', '15666666666', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2023-08-13 20:49:44', 'admin', '2023-08-13 20:49:44', '', NULL, '测试员', NULL, NULL);
+INSERT INTO `sys_user` VALUES (9, 1003, 'fuhui', '福惠', '00', 'ry@qq.com', '15666666666', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2023-08-13 20:49:44', 'admin', '2023-08-13 20:49:44', '', NULL, '测试员', NULL, NULL);
+INSERT INTO `sys_user` VALUES (10, 1004, 'yangyilei', '杨依雷', '00', 'ry@qq.com', '15666666666', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2023-08-13 20:49:44', 'admin', '2023-08-13 20:49:44', '', NULL, '测试员', NULL, NULL);
+INSERT INTO `sys_user` VALUES (11, 1004, 'guobaogeng', '郭宝庚', '00', 'ry@qq.com', '15666666666', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2023-08-13 20:49:44', 'admin', '2023-08-13 20:49:44', '', NULL, '测试员', NULL, NULL);
+INSERT INTO `sys_user` VALUES (12, 1005, 'liping', '李萍', '00', 'ry@qq.com', '15666666666', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2023-08-13 20:49:44', 'admin', '2023-08-13 20:49:44', '', NULL, '测试员', NULL, NULL);
+INSERT INTO `sys_user` VALUES (13, 1005, 'liyan', '李言', '00', 'ry@qq.com', '15666666666', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2023-08-13 20:49:44', 'admin', '2023-08-13 20:49:44', '', NULL, '测试员', NULL, NULL);
+INSERT INTO `sys_user` VALUES (14, 1099, 'Guest', '外来人员', '00', 'ry@qq.com', '15666666666', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2023-08-13 20:49:44', 'admin', '2023-08-13 20:49:44', '', NULL, '测试员', NULL, NULL);
 
 -- ----------------------------
 -- Table structure for sys_user_post
@@ -5560,8 +5623,19 @@ CREATE TABLE `sys_user_post`  (
 -- ----------------------------
 -- Records of sys_user_post
 -- ----------------------------
-INSERT INTO `sys_user_post` VALUES (1, 1);
-INSERT INTO `sys_user_post` VALUES (2, 2);
+INSERT INTO `sys_user_post` VALUES (2, 1);
+INSERT INTO `sys_user_post` VALUES (3, 2);
+INSERT INTO `sys_user_post` VALUES (4, 7);
+INSERT INTO `sys_user_post` VALUES (5, 7);
+INSERT INTO `sys_user_post` VALUES (6, 3);
+INSERT INTO `sys_user_post` VALUES (7, 8);
+INSERT INTO `sys_user_post` VALUES (8, 4);
+INSERT INTO `sys_user_post` VALUES (9, 10);
+INSERT INTO `sys_user_post` VALUES (10, 5);
+INSERT INTO `sys_user_post` VALUES (11, 10);
+INSERT INTO `sys_user_post` VALUES (12, 6);
+INSERT INTO `sys_user_post` VALUES (13, 11);
+INSERT INTO `sys_user_post` VALUES (14, 12);
 
 -- ----------------------------
 -- Table structure for sys_user_role
@@ -6475,7 +6549,7 @@ CREATE TABLE `wf_emp`  (
 -- ----------------------------
 -- Records of wf_emp
 -- ----------------------------
-INSERT INTO `wf_emp` VALUES ('admin', 'admin', 1, '', '', '', '', '', '', '', '', '', '', '@Token_PC=dbe6e2e1d25048279ed171bbdd7e2109@Online=1@Token_admin_DT=2025-04-18 14:54:19@Token_admin=397898e643a843d083c5e5be39f2e80a@Token_PC_DT=2025-04-19 21:04:39', '{\"Start\":[{\"No\":\"001\",\"Name\":\"请假流程-经典表单-演示\",\"IsBatchStart\":0,\"Icon\":\"icon-plane\",\"FK_FlowSort\":\"101\",\"FK_FlowSortText\":\"日常办公类\",\"DomainExt\":\"\",\"MobileColorType\":0,\"IsStartInMobile\":1,\"Idx\":0,\"WorkModel\":0,\"SortIdx\":0,\"FlowMark\":\"\"}],\"Sort\":[{\"No\":\"101\",\"Name\":\"日常办公类\",\"DomainExt\":\"\",\"MobileColorType\":0}]}', '', '', 0, 'CH', 'CH', 'IMAP', 'IMAP', '', '', '', '', 0, '', '', 0, '', NULL);
+INSERT INTO `wf_emp` VALUES ('admin', 'admin', 1, '', '', '', '', '', '', '', '', '', '', '@Token_PC=dbe6e2e1d25048279ed171bbdd7e2109@Online=1@Token_admin_DT=2025-04-18 14:54:19@Token_admin=397898e643a843d083c5e5be39f2e80a@Token_PC_DT=2025-04-20 04:54:53', '{\"Start\":[{\"No\":\"001\",\"Name\":\"请假流程-经典表单-演示\",\"IsBatchStart\":0,\"Icon\":\"icon-plane\",\"FK_FlowSort\":\"101\",\"FK_FlowSortText\":\"日常办公类\",\"DomainExt\":\"\",\"MobileColorType\":0,\"IsStartInMobile\":1,\"Idx\":0,\"WorkModel\":0,\"SortIdx\":0,\"FlowMark\":\"\"}],\"Sort\":[{\"No\":\"101\",\"Name\":\"日常办公类\",\"DomainExt\":\"\",\"MobileColorType\":0}]}', '', '', 0, 'CH', 'CH', 'IMAP', 'IMAP', '', '', '', '', 0, '', '', 0, '', NULL);
 INSERT INTO `wf_emp` VALUES ('fuhui', '福惠', 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '', '', '', 0, 'CH', 'CH', 'IMAP', 'IMAP', '', '', '', '', 0, '', '', 0, '', NULL);
 INSERT INTO `wf_emp` VALUES ('Guest', '外来人员', 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '', '', '', 0, 'CH', 'CH', 'IMAP', 'IMAP', '', '', '', '', 0, '', '', 0, '', NULL);
 INSERT INTO `wf_emp` VALUES ('guobaogeng', '郭宝庚', 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '', '', '', 0, 'CH', 'CH', 'IMAP', 'IMAP', '', '', '', '', 0, '', '', 0, '', NULL);
@@ -6484,7 +6558,7 @@ INSERT INTO `wf_emp` VALUES ('liping', '李萍', 1, NULL, NULL, NULL, NULL, NULL
 INSERT INTO `wf_emp` VALUES ('liyan', '李言', 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '', '', '', 0, 'CH', 'CH', 'IMAP', 'IMAP', '', '', '', '', 0, '', '', 0, '', NULL);
 INSERT INTO `wf_emp` VALUES ('qifenglin', '祁凤林', 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '', '', '', 0, 'CH', 'CH', 'IMAP', 'IMAP', '', '', '', '', 0, '', '', 0, '', NULL);
 INSERT INTO `wf_emp` VALUES ('yangyilei', '杨依雷', 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '', '', '', 0, 'CH', 'CH', 'IMAP', 'IMAP', '', '', '', '', 0, '', '', 0, '', NULL);
-INSERT INTO `wf_emp` VALUES ('yuwen', '钰雯', 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '', '', '', 0, 'CH', 'CH', 'IMAP', 'IMAP', '', '', '', '', 0, '', '', 0, '', NULL);
+INSERT INTO `wf_emp` VALUES ('yuwen', '钰雯', 1, '', '', '', '', '', '', '', '', '', '', '@Online=1@Token_PC=5610d1697f3248f5ab715124f7b08039@Token_PC_DT=2025-04-20 01:30:45', '', '', '', 0, 'CH', 'CH', 'IMAP', 'IMAP', '', '', '', '', 0, '', '', 0, '', NULL);
 INSERT INTO `wf_emp` VALUES ('zhanghaicheng', '张海成', 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '', '', '', 0, 'CH', 'CH', 'IMAP', 'IMAP', '', '', '', '', 0, '', '', 0, '', NULL);
 INSERT INTO `wf_emp` VALUES ('zhangyifan', '张一帆', 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '', '', '', 0, 'CH', 'CH', 'IMAP', 'IMAP', '', '', '', '', 0, '', '', 0, '', NULL);
 INSERT INTO `wf_emp` VALUES ('zhoushengyu', '周升雨', 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '', '', '', 0, 'CH', 'CH', 'IMAP', 'IMAP', '', '', '', '', 0, '', '', 0, '', NULL);
