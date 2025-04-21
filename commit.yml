@@ -3,24 +3,27 @@ branches: {
   }
 fileChange:
   /Vue3Toolkit:
-    newFile: !uuid '6a4f6d02ba61d0ac44ef5a203e685d3f0321ba39'
-    oldFile: !uuid '9070388db1e56692ab4d080962abaee8b365a06b'
+    newFile: !uuid '9858314801a8ecc0f2da46016144b0823a481da3'
+    oldFile: !uuid '6a4f6d02ba61d0ac44ef5a203e685d3f0321ba39'
   /Vue3Toolkit/ruoyi-ui:
-    newFile: !uuid '033752733b0165ae6d23a493bcce0bbe39b6253a'
-    oldFile: !uuid '648a26ab4657c7e5f294dd1f01f9712335d620ff'
+    newFile: !uuid '90ec47beb9a09d4fe6b31f5bf21a3e7af5bbdeb7'
+    oldFile: !uuid '033752733b0165ae6d23a493bcce0bbe39b6253a'
   /Vue3Toolkit/ruoyi-ui/src:
-    newFile: !uuid '89719f96a5524bdc51d696a021b7760495e5a416'
-    oldFile: !uuid 'd1bd98ea099b70b6a0c60ba5ba34c2ccf7c387bc'
-  /Vue3Toolkit/ruoyi-ui/src/Toolkit:
-    newFile: !uuid '55e0076bcb05e35628009f70f2f9e8c34a695501'
-    oldFile: !uuid '947d03811edf783050658401a10cff03aa5aa604'
-  /Vue3Toolkit/ruoyi-ui/src/Toolkit/Dev2ApiInterface.js:
-    newFile: null
-    oldFile: !uuid '93ef91980ec476a87cfd39523b0f3a94accf7ced'
-  /Vue3Toolkit/ruoyi-ui/src/Toolkit/Dev2CCFastInterface.js:
-    newFile: null
-    oldFile: !uuid 'f0499e3d173f2281e4c9fe66a7c329ba25af3194'
-gitCommitId: !uuid '3ffbcaab1918da5be1d165bf90f59905e91af27e'
+    newFile: !uuid 'cf2bf19ed4b5e8e253daa8211d33520d33475c50'
+    oldFile: !uuid '89719f96a5524bdc51d696a021b7760495e5a416'
+  /Vue3Toolkit/ruoyi-ui/src/views:
+    newFile: !uuid 'df58bc0b1f864bc917342af6b942dc2d08f50508'
+    oldFile: !uuid 'd6c679bcd272002db8140813e5e0f0232919a9fc'
+  /Vue3Toolkit/ruoyi-ui/src/views/system:
+    newFile: !uuid '106a84d387300c237a0f1058012341e343c082bf'
+    oldFile: !uuid 'df4753abedfc3b51eebac2f5a7c36956a0c1523a'
+  /Vue3Toolkit/ruoyi-ui/src/views/system/menu:
+    newFile: !uuid '253a6fa86f993ca867a05cec14e15439e1c248b4'
+    oldFile: !uuid 'e6f664026d38da036fe480c032d85e1a7e15e449'
+  /Vue3Toolkit/ruoyi-ui/src/views/system/menu/index.vue:
+    newFile: !uuid '0a3b57096323a7d91102a3e38a0981cb0c0491b8'
+    oldFile: !uuid '206840d299254871b9867c4b26072db43077b9ad'
+gitCommitId: !uuid 'ba6aa73c0eb99127439eb0d426b7351ea22c8aaf'
 renames: {
   }
-revisionId: 401
+revisionId: 402
