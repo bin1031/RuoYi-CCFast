@@ -3,42 +3,27 @@ branches: {
   }
 fileChange:
   /Vue3Toolkit:
-    newFile: !uuid '86bfffc56fc8e0b645600020673ff06aa66d70c7'
-    oldFile: !uuid '6a4f6d02ba61d0ac44ef5a203e685d3f0321ba39'
+    newFile: !uuid 'aa918b30e82d4604364f770b0fe5bfc635ff9ded'
+    oldFile: !uuid '86bfffc56fc8e0b645600020673ff06aa66d70c7'
   /Vue3Toolkit/ruoyi-ui:
-    newFile: !uuid 'a033f989ec45b5766e734ac8674b3444cea5abd6'
-    oldFile: !uuid '033752733b0165ae6d23a493bcce0bbe39b6253a'
+    newFile: !uuid '91474708fb2ec8892518f9723b067d4f12b4023e'
+    oldFile: !uuid 'a033f989ec45b5766e734ac8674b3444cea5abd6'
   /Vue3Toolkit/ruoyi-ui/src:
-    newFile: !uuid '4a9a75aa7dfedf063bb75095d10676c781527fc5'
-    oldFile: !uuid '89719f96a5524bdc51d696a021b7760495e5a416'
-  /Vue3Toolkit/ruoyi-ui/src/Toolkit:
-    newFile: !uuid '55593a4af6f2be554fa3175ba1ba87a443560c46'
-    oldFile: !uuid '55e0076bcb05e35628009f70f2f9e8c34a695501'
-  /Vue3Toolkit/ruoyi-ui/src/Toolkit/Dev2ApiInterface.js:
-    newFile: !uuid 'c21e0d25607e52f65755a6609e6cf78104dff9c2'
-    oldFile: null
-  /Vue3Toolkit/ruoyi-ui/src/Toolkit/Dev2CCFastInterface.js:
-    newFile: !uuid 'cad8a41cf7626f438dc9db02e2b86e90baaa8a90'
-    oldFile: null
-  /Vue3Toolkit/ruoyi-ui/src/Toolkit/Dev2UrlInterface.js:
-    newFile: !uuid '9735e3fe251f9e6c8a610003869a7d5962b5f8ef'
-    oldFile: !uuid '1d05c88e4966a98302393db9aa746548037f49fc'
+    newFile: !uuid 'bb6c66cc1ae67444397e1e2f01553ab8d07322f2'
+    oldFile: !uuid '4a9a75aa7dfedf063bb75095d10676c781527fc5'
   /Vue3Toolkit/ruoyi-ui/src/views:
-    newFile: !uuid 'a3248bf2bb0a8f5d36583ab51459113c9654282c'
-    oldFile: !uuid 'd6c679bcd272002db8140813e5e0f0232919a9fc'
-  /Vue3Toolkit/ruoyi-ui/src/views/workflow:
-    newFile: !uuid '2ddf1f491fc483343e6ea133e1dbf9f0671ca01a'
-    oldFile: !uuid '3d36ee479fca922dfceedea43a87aec0f44c5120'
-  /Vue3Toolkit/ruoyi-ui/src/views/workflow/CommonPort.vue:
-    newFile: !uuid 'd934c3f9d88707859135f9a83d38fa74370c785e'
-    oldFile: !uuid '6599d6ca17c61c152a606cff8a6a9e232b7a7c7e'
-  /Vue3Toolkit/sql:
-    newFile: !uuid '6a556e24bd853f7616183292c9923335a3286b6a'
-    oldFile: !uuid 'd376170b32604d1bd919480ae984c01da4aa6f8f'
-  /Vue3Toolkit/sql/ruoyijflowvue3_rel.sql:
-    newFile: !uuid '7be9f0de2dc2c251e89445d10290a8d2ee6cc1e4'
-    oldFile: !uuid '7ecea41286db364a852131b81054fcce9c1da0a0'
-gitCommitId: !uuid 'bd73817ad47ee9947d5cc5e173746477c6fa4be6'
+    newFile: !uuid 'faf83313f12b503bfe9f1b7ff24a0c45310b6c00'
+    oldFile: !uuid 'a3248bf2bb0a8f5d36583ab51459113c9654282c'
+  /Vue3Toolkit/ruoyi-ui/src/views/system:
+    newFile: !uuid '106a84d387300c237a0f1058012341e343c082bf'
+    oldFile: !uuid 'df4753abedfc3b51eebac2f5a7c36956a0c1523a'
+  /Vue3Toolkit/ruoyi-ui/src/views/system/menu:
+    newFile: !uuid '253a6fa86f993ca867a05cec14e15439e1c248b4'
+    oldFile: !uuid 'e6f664026d38da036fe480c032d85e1a7e15e449'
+  /Vue3Toolkit/ruoyi-ui/src/views/system/menu/index.vue:
+    newFile: !uuid '0a3b57096323a7d91102a3e38a0981cb0c0491b8'
+    oldFile: !uuid '206840d299254871b9867c4b26072db43077b9ad'
+gitCommitId: !uuid '5ecee876ffe4be8e825ff2ecea5c14f0c6dd34a6'
 renames: {
   }
-revisionId: 403
+revisionId: 404
