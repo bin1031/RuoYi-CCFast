@@ -2,21 +2,12 @@
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" size="small" :inline="true" v-show="showSearch">
       <el-form-item label="菜单名称" prop="menuName">
-        <el-input
-          v-model="queryParams.menuName"
-          placeholder="请输入菜单名称"
-          clearable
-          @keyup.enter.native="handleQuery"
-        />
+        <el-input v-model="queryParams.menuName" placeholder="请输入菜单名称" clearable @keyup.enter.native="handleQuery" />
       </el-form-item>
       <el-form-item label="状态" prop="status">
         <el-select v-model="queryParams.status" placeholder="菜单状态" clearable>
-          <el-option
-            v-for="dict in dict.type.sys_normal_disable"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
-          />
+          <el-option v-for="dict in dict.type.sys_normal_disable" :key="dict.value" :label="dict.label"
+            :value="dict.value" />
         </el-select>
       </el-form-item>
       <el-form-item>
@@ -27,35 +18,17 @@
 
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button
-          type="primary"
-          plain
-          icon="el-icon-plus"
-          size="mini"
-          @click="handleAdd"
-          v-hasPermi="['system:menu:add']"
-        >新增</el-button>
+        <el-button type="primary" plain icon="el-icon-plus" size="mini" @click="handleAdd"
+          v-hasPermi="['system:menu:add']">新增</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button
-          type="info"
-          plain
-          icon="el-icon-sort"
-          size="mini"
-          @click="toggleExpandAll"
-        >展开/折叠</el-button>
+        <el-button type="info" plain icon="el-icon-sort" size="mini" @click="toggleExpandAll">展开/折叠</el-button>
       </el-col>
       <right-toolbar :showSearch.sync="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
 
-    <el-table
-      v-if="refreshTable"
-      v-loading="loading"
-      :data="menuList"
-      row-key="menuId"
-      :default-expand-all="isExpandAll"
-      :tree-props="{children: 'children', hasChildren: 'hasChildren'}"
-    >
+    <el-table v-if="refreshTable" v-loading="loading" :data="menuList" row-key="menuId"
+      :default-expand-all="isExpandAll" :tree-props="{ children: 'children', hasChildren: 'hasChildren' }">
       <el-table-column prop="menuName" label="菜单名称" :show-overflow-tooltip="true" width="160"></el-table-column>
       <el-table-column prop="icon" label="图标" align="center" width="100">
         <template slot-scope="scope">
@@ -67,7 +40,7 @@
       <el-table-column prop="component" label="组件路径" :show-overflow-tooltip="true"></el-table-column>
       <el-table-column prop="status" label="状态" width="80">
         <template slot-scope="scope">
-          <dict-tag :options="dict.type.sys_normal_disable" :value="scope.row.status"/>
+          <dict-tag :options="dict.type.sys_normal_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column label="创建时间" align="center" prop="createTime">
@@ -77,27 +50,21 @@
       </el-table-column>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template slot-scope="scope">
-          <el-button
-            size="mini"
-            type="text"
-            icon="el-icon-edit"
-            @click="handleUpdate(scope.row)"
-            v-hasPermi="['system:menu:edit']"
-          >修改</el-button>
-          <el-button
-            size="mini"
-            type="text"
-            icon="el-icon-plus"
-            @click="handleAdd(scope.row)"
-            v-hasPermi="['system:menu:add']"
-          >新增</el-button>
-          <el-button
-            size="mini"
-            type="text"
-            icon="el-icon-delete"
-            @click="handleDelete(scope.row)"
-            v-hasPermi="['system:menu:remove']"
-          >删除</el-button>
+          <el-button v-if="scope.row.menuType == 'M' && scope.row.parentId == 0" size="mini" type="text"
+            icon="el-icon-online" @click="handleAddCCMenu(scope.row)"
+            v-hasPermi="['system:menu:design']">插入ccfast菜单</el-button>
+          <template v-if="scope.row.menuType == 'C' && scope.row.ccfastMenuId != null">
+            <el-button size="mini" type="text" icon="el-icon-guide" @click="handleRuning(scope.row)"
+              v-hasPermi="['system:menu:run']">运行</el-button>
+            <el-button size="mini" type="text" icon="el-icon-online" @click="handleDesign(scope.row)"
+              v-hasPermi="['system:menu:design']">设计</el-button>
+          </template>
+          <el-button size="mini" type="text" icon="el-icon-edit" @click="handleUpdate(scope.row)"
+            v-hasPermi="['system:menu:edit']">修改</el-button>
+          <el-button v-if="scope.row.menuType == 'M'" size="mini" type="text" icon="el-icon-plus"
+            @click="handleAdd(scope.row)" v-hasPermi="['system:menu:add']">新增</el-button>
+          <el-button size="mini" type="text" icon="el-icon-delete" @click="handleDelete(scope.row)"
+            v-hasPermi="['system:menu:remove']">删除</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -108,13 +75,8 @@
         <el-row>
           <el-col :span="24">
             <el-form-item label="上级菜单" prop="parentId">
-              <treeselect
-                v-model="form.parentId"
-                :options="menuOptions"
-                :normalizer="normalizer"
-                :show-count="true"
-                placeholder="选择上级菜单"
-              />
+              <treeselect v-model="form.parentId" :options="menuOptions" :normalizer="normalizer" :show-count="true"
+                placeholder="选择上级菜单" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -132,20 +94,10 @@
         <el-row>
           <el-col :span="12" v-if="form.menuType != 'F'">
             <el-form-item label="菜单图标" prop="icon">
-              <el-popover
-                placement="bottom-start"
-                width="460"
-                trigger="click"
-                @show="$refs['iconSelect'].reset()"
-              >
+              <el-popover placement="bottom-start" width="460" trigger="click" @show="$refs['iconSelect'].reset()">
                 <IconSelect ref="iconSelect" @selected="selected" :active-icon="form.icon" />
                 <el-input slot="reference" v-model="form.icon" placeholder="点击选择图标" readonly>
-                  <svg-icon
-                    v-if="form.icon"
-                    slot="prefix"
-                    :icon-class="form.icon"
-                    style="width: 25px;"
-                  />
+                  <svg-icon v-if="form.icon" slot="prefix" :icon-class="form.icon" style="width: 25px;" />
                   <i v-else slot="prefix" class="el-icon-search el-input__icon" />
                 </el-input>
               </el-popover>
@@ -168,7 +120,7 @@
               <el-input v-model="form.routeName" placeholder="请输入路由名称" />
               <span slot="label">
                 <el-tooltip content="默认不填则和路由地址相同：如地址为：`user`，则名称为`User`（注意：为避免名字的冲突，特殊情况下请自定义，保证唯一性）" placement="top">
-                <i class="el-icon-question"></i>
+                  <i class="el-icon-question"></i>
                 </el-tooltip>
                 路由名称
               </span>
@@ -180,7 +132,7 @@
             <el-form-item prop="isFrame">
               <span slot="label">
                 <el-tooltip content="选择是外链则路由地址需要以`http(s)://`开头" placement="top">
-                <i class="el-icon-question"></i>
+                  <i class="el-icon-question"></i>
                 </el-tooltip>
                 是否外链
               </span>
@@ -194,7 +146,7 @@
             <el-form-item prop="path">
               <span slot="label">
                 <el-tooltip content="访问的路由地址，如：`user`，如外网地址需内链访问则以`http(s)://`开头" placement="top">
-                <i class="el-icon-question"></i>
+                  <i class="el-icon-question"></i>
                 </el-tooltip>
                 路由地址
               </span>
@@ -207,7 +159,7 @@
             <el-form-item prop="component">
               <span slot="label">
                 <el-tooltip content="访问的组件路径，如：`system/user/index`，默认在`views`目录下" placement="top">
-                <i class="el-icon-question"></i>
+                  <i class="el-icon-question"></i>
                 </el-tooltip>
                 组件路径
               </span>
@@ -219,7 +171,7 @@
               <el-input v-model="form.perms" placeholder="请输入权限标识" maxlength="100" />
               <span slot="label">
                 <el-tooltip content="控制器中定义的权限字符，如：@PreAuthorize(`@ss.hasPermi('system:user:list')`)" placement="top">
-                <i class="el-icon-question"></i>
+                  <i class="el-icon-question"></i>
                 </el-tooltip>
                 权限字符
               </span>
@@ -232,7 +184,7 @@
               <el-input v-model="form.query" placeholder="请输入路由参数" maxlength="255" />
               <span slot="label">
                 <el-tooltip content='访问路由的默认传递参数，如：`{"id": 1, "name": "ry"}`' placement="top">
-                <i class="el-icon-question"></i>
+                  <i class="el-icon-question"></i>
                 </el-tooltip>
                 路由参数
               </span>
@@ -242,7 +194,7 @@
             <el-form-item prop="isCache">
               <span slot="label">
                 <el-tooltip content="选择是则会被`keep-alive`缓存，需要匹配组件的`name`和地址保持一致" placement="top">
-                <i class="el-icon-question"></i>
+                  <i class="el-icon-question"></i>
                 </el-tooltip>
                 是否缓存
               </span>
@@ -258,16 +210,13 @@
             <el-form-item prop="visible">
               <span slot="label">
                 <el-tooltip content="选择隐藏则路由将不会出现在侧边栏，但仍然可以访问" placement="top">
-                <i class="el-icon-question"></i>
+                  <i class="el-icon-question"></i>
                 </el-tooltip>
                 显示状态
               </span>
               <el-radio-group v-model="form.visible">
-                <el-radio
-                  v-for="dict in dict.type.sys_show_hide"
-                  :key="dict.value"
-                  :label="dict.value"
-                >{{dict.label}}</el-radio>
+                <el-radio v-for="dict in dict.type.sys_show_hide" :key="dict.value" :label="dict.value">{{ dict.label
+                }}</el-radio>
               </el-radio-group>
             </el-form-item>
           </el-col>
@@ -275,16 +224,14 @@
             <el-form-item prop="status">
               <span slot="label">
                 <el-tooltip content="选择停用则路由将不会出现在侧边栏，也不能被访问" placement="top">
-                <i class="el-icon-question"></i>
+                  <i class="el-icon-question"></i>
                 </el-tooltip>
                 菜单状态
               </span>
               <el-radio-group v-model="form.status">
-                <el-radio
-                  v-for="dict in dict.type.sys_normal_disable"
-                  :key="dict.value"
-                  :label="dict.value"
-                >{{dict.label}}</el-radio>
+                <el-radio v-for="dict in dict.type.sys_normal_disable" :key="dict.value" :label="dict.value">{{
+                  dict.label
+                }}</el-radio>
               </el-radio-group>
             </el-form-item>
           </el-col>
@@ -295,6 +242,11 @@
         <el-button @click="cancel">取 消</el-button>
       </div>
     </el-dialog>
+
+    <!-- 驰骋新建菜单对话框 -->
+    <el-drawer :title="title" :visible.sync="ccopen" size="80%" @close="handleClose(closeEvent)">
+      <iframe :src="iframeUrl" style="width: 100%;height: 100vh;"></iframe>
+    </el-drawer>
   </div>
 </template>
 
@@ -303,6 +255,7 @@ import { listMenu, getMenu, delMenu, addMenu, updateMenu } from "@/api/system/me
 import Treeselect from "@riophae/vue-treeselect";
 import "@riophae/vue-treeselect/dist/vue-treeselect.css";
 import IconSelect from "@/components/IconSelect";
+import { Dev2CCFastInterface } from "@/Toolkit/Dev2CCFastInterface";
 
 export default {
   name: "Menu",
@@ -320,6 +273,10 @@ export default {
       menuOptions: [],
       // 弹出层标题
       title: "",
+      iframeUrl: "",
+      ccopen: false,
+
+      closeEvent: null,
       // 是否显示弹出层
       open: false,
       // 是否展开，默认全部折叠
@@ -359,6 +316,7 @@ export default {
     getList() {
       this.loading = true;
       listMenu(this.queryParams).then(response => {
+        console.log(response);
         this.menuList = this.handleTree(response.data, "menuId");
         this.loading = false;
       });
@@ -413,6 +371,74 @@ export default {
       this.resetForm("queryForm");
       this.handleQuery();
     },
+    async handleAddCCMenu(row) {
+      console.log(row);
+      if (row == null) {
+        return;
+      }
+      const sortNo = row.menuId;
+      const sortName = row.menuName;
+      this.closeEvent = row;
+      const url = await Dev2CCFastInterface.Open_GPN_Menus(sortNo,sortName);
+      // this.iframeUrl = `http://localhost:3000/#/WF/Port?DoWhat=Component&EnName=GPN_Menu&SortNo=${sortNo}&SortName=${sortName}&SystemNo=ruoyi&token=886194a1-5015-4d1f-b4b5-f19fb188cbd3`;
+      this.iframeUrl = url;
+      this.ccopen = true;
+      this.title = "添加ccfast菜单";
+    },
+    async handleClose(row) {
+      console.log(row);
+      const sortNo = row.menuId;
+      const sortName = row.menuName;
+      const data = await Dev2CCFastInterface.Open_GPN_Menus(sortNo);
+      // 返回的data 格式:@MenuNo=xxxx@MenuName=车辆台账, 有可能为空，说明菜单没有创建成功.
+      // const data = '@MenuNo=00221@MenuName=车辆台账';
+      if (data != null && data != '') {
+        const menuNo = data.split('@')[1].split('=')[1];
+        const menuName = data.split('@')[2].split('=')[1];
+        console.log('menuNo', menuNo);
+        console.log('menuName', menuName);
+        this.form.parentId = sortNo;
+        this.form.orderNum = 0;
+        this.form.menuType = 'C';
+        this.form.menuName = menuName;
+        this.isFrame = '1';
+        const myurl = await Dev2CCFastInterface.Menu_Runing_Url(menuNo);
+        //Bill
+        // this.form.path = `http://localhost:3000/#/WF/Port?DoWhat=EntityBill&FrmID=Bill_CheLiangTaiZhang&token=886194a1-5015-4d1f-b4b5-f19fb188cbd3`;
+        this.form.path = myurl;
+        this.form.ccfastMenuId = menuNo;
+        addMenu(this.form).then(response => {
+          console.log(response);
+          this.$modal.msgSuccess("新增成功");
+          this.ccopen = false;
+          this.getList();
+        });
+      }
+    },
+    async handleRuning(row) {
+      console.log(row);
+      if (row == null) {
+        return;
+      }
+      const ccfastMenuId = row.ccfastMenuId;
+      const myurl = await Dev2CCFastInterface.Menu_Runing_Url(ccfastMenuId);
+      console.log(myurl);
+      this.iframeUrl = myurl;
+      this.ccopen = true;
+      this.title = "运行ccfast菜单";
+    },
+    async handleDesign(row) {
+      console.log(row);
+      if (row == null) {
+        return;
+      }
+      const ccfastMenuId = row.ccfastMenuId;
+      const myurl = await Dev2CCFastInterface.Menu_Designer_Url(ccfastMenuId);
+      console.log(myurl);
+      this.iframeUrl = myurl;
+      this.ccopen = true;
+      this.title = "设计ccfast菜单";
+    },
     /** 新增按钮操作 */
     handleAdd(row) {
       this.reset();
@@ -444,7 +470,7 @@ export default {
       });
     },
     /** 提交按钮 */
-    submitForm: function() {
+    submitForm: function () {
       this.$refs["form"].validate(valid => {
         if (valid) {
           if (this.form.menuId != undefined) {
@@ -465,12 +491,12 @@ export default {
     },
     /** 删除按钮操作 */
     handleDelete(row) {
-      this.$modal.confirm('是否确认删除名称为"' + row.menuName + '"的数据项？').then(function() {
+      this.$modal.confirm('是否确认删除名称为"' + row.menuName + '"的数据项？').then(function () {
         return delMenu(row.menuId);
       }).then(() => {
         this.getList();
         this.$modal.msgSuccess("删除成功");
-      }).catch(() => {});
+      }).catch(() => { });
     }
   }
 };
