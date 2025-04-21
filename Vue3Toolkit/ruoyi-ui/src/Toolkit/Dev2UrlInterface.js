@@ -141,8 +141,14 @@ import {getJFlowToken} from "@/utils/auth";
     const url = `${host}/#/WF/Port?DoWhat=EntitySearch&EnName=TS.FlowData.GenerWorkFlowView&token=${getJFlowToken()}`;
     return url;
   }
-
+  //我的设置菜单
+  export function MySettingMenu(){
+    const host = AppConfig.AppCenterHost
+    const url =  `${host}/#/WF/Port?DoWhat=En&EnName=TS.Port.MySetting&PKVal=${WebUser.No}&token=${getJFlowToken()}`
+    return url;
+  }
   // ======================================================== 流程页面接口. =======================================================
+   
   /**
    * 工作处理器
    * @param workID 工作ID,如果WorkID是0, 则会自动创建一个新的WorkID.
@@ -151,7 +157,11 @@ import {getJFlowToken} from "@/utils/auth";
    */
     export function Flow_MyFlowByFlowNo(flowNo, paras) {
     const host = AppConfig.AppCenterHost
-    const url = `${host}/#/WF/Port?DoWhat=StartFlow&FlowNo=${flowNo}${paras}&token=${getJFlowToken()}`;
+    const url = `${host}/#/WF/Port?DoWhat=StartFlow&FlowNo=${flowNo}&token=${getJFlowToken()}`;
+    if(paras){
+       url = `${host}/#/WF/Port?DoWhat=StartFlow&FlowNo=${flowNo}${paras}&token=${getJFlowToken()}`;
+    }
+    
     return url;
   }
     export function Flow_MyFlow(workID, paras) {

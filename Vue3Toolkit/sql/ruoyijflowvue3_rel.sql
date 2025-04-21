@@ -11,7 +11,7 @@
  Target Server Version : 50744 (5.7.44)
  File Encoding         : 65001
 
- Date: 20/04/2025 00:34:22
+ Date: 21/04/2025 19:39:06
 */
 
 SET NAMES utf8mb4;
@@ -1809,7 +1809,7 @@ CREATE TABLE `nd1rpt`  (
 -- Records of nd1rpt
 -- ----------------------------
 INSERT INTO `nd1rpt` VALUES ('集团总部 - admin 在 2025-04-18 09:54 发起', '', '', 'admin', '2025-04-18', '', 'admin', '', '2025-04-18 09:54', '集团总部', 135699599, '2025-04-18 09:54:31', 0, '2025-04-18', 'admin', '', '100', '2025-04', 1, '', '', 0, '', '', '', '', 0, 'undefined', '', '', 0, 0, '', 2, '@admin,admin@admin@', 'admin', '集团总部', 0, 103, 'admin', '2025-04-18 09:54:40', '2025-04-18 09:54:31');
-INSERT INTO `nd1rpt` VALUES ('研发部门 - 若依 在 2025-04-19 16:18 发起', '', '', '若依', '2025-04-19', '', '', '', '', '研发部门', 1339222942, '2025-04-19', 0, '2025-04-19', 'admin', '', '103', '2025-04', 1, '', '', 0, '', '', '', '', 2, '', '', '', 0, 0, '', 0, '@admin,若依@', 'admin', '研发部门', 0, 101, 'admin', '2025-04-19 16:18', '2025-04-19 16:18');
+INSERT INTO `nd1rpt` VALUES ('集团总部 - 驰骋BMP超管 在 2025-04-21 19:37 发起', '', '', '若依', '2025-04-19', '', '', '', '', '研发部门', 1339222942, '2025-04-21 19:37:31', 0, '2025-04-19', 'admin', '', '100', '2025-04', 1, '', '', 0, '', '', '', '', 0, 'undefined', '', '', 0, 0, '', 2, '@admin,驰骋BMP超管@', 'admin', '研发部门', 0, 102, 'admin', '2025-04-21 19:37:31', '2025-04-21 19:37:31');
 
 -- ----------------------------
 -- Table structure for nd1track
@@ -1843,6 +1843,7 @@ CREATE TABLE `nd1track`  (
 -- ----------------------------
 INSERT INTO `nd1track` VALUES (568252995033104384, 1, '发送', 0, 135699599, 101, '填写请假申请单', 102, '部门经理审批', 'admin', 'admin', 'admin', 'admin', '2025-04-18 09:54:31', 0.00, '', '@DeptNo=100@DeptName=集团总部', 'null@SendNode=101@SheBei=PC', 'admin');
 INSERT INTO `nd1track` VALUES (568253029975851008, 1, '发送', 0, 135699599, 102, '部门经理审批', 103, '总经理审批', 'admin', 'admin', 'yuwen', '钰雯', '2025-04-18 09:54:39', 0.00, '审核意见:', '@DeptNo=100@DeptName=集团总部', 'null@SendNode=102@SheBei=PC', 'admin');
+INSERT INTO `nd1track` VALUES (569486873475416064, 1, '发送', 0, 1339222942, 101, '填写请假申请单', 102, '部门经理审批', 'admin', '驰骋BMP超管', 'admin', '驰骋BMP超管', '2025-04-21 19:37:31', 0.00, '', '@DeptNo=100@DeptName=集团总部', 'null@SendNode=101@SheBei=PC', 'admin,驰骋BMP超管');
 
 -- ----------------------------
 -- Table structure for oa_bbs
@@ -4267,7 +4268,7 @@ CREATE TABLE `sys_logininfor`  (
   PRIMARY KEY (`info_id`) USING BTREE,
   INDEX `idx_sys_logininfor_s`(`status`) USING BTREE,
   INDEX `idx_sys_logininfor_lt`(`login_time`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 127 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '系统访问记录' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 131 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '系统访问记录' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of sys_logininfor
@@ -4299,6 +4300,10 @@ INSERT INTO `sys_logininfor` VALUES (123, 'admin', '127.0.0.1', '内网IP', 'Chr
 INSERT INTO `sys_logininfor` VALUES (124, 'admin', '127.0.0.1', '内网IP', 'Chrome 13', 'Windows 10', '0', '登录成功', '2025-04-19 20:36:26');
 INSERT INTO `sys_logininfor` VALUES (125, 'admin', '127.0.0.1', '内网IP', 'Chrome 13', 'Windows 10', '0', '登录成功', '2025-04-19 23:15:07');
 INSERT INTO `sys_logininfor` VALUES (126, 'admin', '127.0.0.1', '内网IP', 'Chrome 13', 'Windows 10', '0', '登录成功', '2025-04-19 23:54:53');
+INSERT INTO `sys_logininfor` VALUES (127, 'admin', '127.0.0.1', '内网IP', 'Chrome 12', 'Windows 10', '1', '验证码错误', '2025-04-21 18:52:36');
+INSERT INTO `sys_logininfor` VALUES (128, 'admin', '127.0.0.1', '内网IP', 'Chrome 12', 'Windows 10', '0', '登录成功', '2025-04-21 18:52:48');
+INSERT INTO `sys_logininfor` VALUES (129, 'admin', '127.0.0.1', '内网IP', 'Chrome 13', 'Windows 10', '1', '验证码已失效', '2025-04-21 19:14:13');
+INSERT INTO `sys_logininfor` VALUES (130, 'admin', '127.0.0.1', '内网IP', 'Chrome 13', 'Windows 10', '0', '登录成功', '2025-04-21 19:14:16');
 
 -- ----------------------------
 -- Table structure for sys_mapattr
@@ -4907,7 +4912,7 @@ INSERT INTO `sys_menu` VALUES (1069, '流程', 1068, 1, '/wf/flowList', 'workflo
 INSERT INTO `sys_menu` VALUES (1070, '表单', 1068, 2, '/wf/formList', 'workflow/CommonPort', '{\"action\":\"formList\"}', '', 1, 0, 'C', '0', '0', NULL, 'chart', 'admin', '2025-04-20 00:11:38', '', NULL, '');
 INSERT INTO `sys_menu` VALUES (1071, 'JFLOW低代码', 0, 2, '/wf/ddm', NULL, NULL, '', 1, 0, 'M', '0', '0', NULL, 'drag', 'admin', '2025-04-20 00:12:15', '', NULL, '');
 INSERT INTO `sys_menu` VALUES (1072, '数据源', 1068, 4, '/wf/dbList', 'workflow/CommonPort', '{\"action\":\"dbList\"}', '', 1, 0, 'C', '0', '0', NULL, 'redis', 'admin', '2025-04-20 00:13:46', '', NULL, '');
-INSERT INTO `sys_menu` VALUES (1073, '我的流程', 1071, 1, '/wf/flow', 'workflow/CommonPort', '{\"action\":\"flow\",\"id\":\"01\"}', '', 1, 0, 'C', '0', '0', NULL, 'date', 'admin', '2025-04-20 00:20:44', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1073, '我的流程', 1071, 1, '/wf/flow', 'workflow/CommonPort', '{\"action\":\"flow\",\"id\":\"001\"}', '', 1, 0, 'C', '0', '0', '', 'date', 'admin', '2025-04-20 00:20:44', 'admin', '2025-04-21 19:16:09', '');
 
 -- ----------------------------
 -- Table structure for sys_notice
@@ -4959,7 +4964,7 @@ CREATE TABLE `sys_oper_log`  (
   INDEX `idx_sys_oper_log_bt`(`business_type`) USING BTREE,
   INDEX `idx_sys_oper_log_s`(`status`) USING BTREE,
   INDEX `idx_sys_oper_log_ot`(`oper_time`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 22 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '操作日志记录' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 23 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '操作日志记录' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of sys_oper_log
@@ -4985,6 +4990,7 @@ INSERT INTO `sys_oper_log` VALUES (18, '菜单管理', 1, 'com.ruoyi.web.control
 INSERT INTO `sys_oper_log` VALUES (19, '菜单管理', 1, 'com.ruoyi.web.controller.system.SysMenuController.add()', 'POST', 1, 'admin', '集团总部', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"createBy\":\"admin\",\"icon\":\"drag\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuName\":\"JFLOW低代码\",\"menuType\":\"M\",\"orderNum\":2,\"params\":{},\"parentId\":0,\"path\":\"/wf/ddm\",\"status\":\"0\",\"visible\":\"0\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2025-04-20 00:12:15', 22);
 INSERT INTO `sys_oper_log` VALUES (20, '菜单管理', 1, 'com.ruoyi.web.controller.system.SysMenuController.add()', 'POST', 1, 'admin', '集团总部', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"component\":\"workflow/CommonPort\",\"createBy\":\"admin\",\"icon\":\"redis\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuName\":\"数据源\",\"menuType\":\"C\",\"orderNum\":4,\"params\":{},\"parentId\":1068,\"path\":\"/wf/dbList\",\"query\":\"{\\\"action\\\":\\\"dbList\\\"}\",\"status\":\"0\",\"visible\":\"0\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2025-04-20 00:13:46', 25);
 INSERT INTO `sys_oper_log` VALUES (21, '菜单管理', 1, 'com.ruoyi.web.controller.system.SysMenuController.add()', 'POST', 1, 'admin', '集团总部', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"component\":\"workflow/CommonPort\",\"createBy\":\"admin\",\"icon\":\"date\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuName\":\"我的流程\",\"menuType\":\"C\",\"orderNum\":1,\"params\":{},\"parentId\":1071,\"path\":\"/wf/flow\",\"query\":\"{\\\"action\\\":\\\"flow\\\",\\\"id\\\":\\\"01\\\"}\",\"status\":\"0\",\"visible\":\"0\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2025-04-20 00:20:44', 44);
+INSERT INTO `sys_oper_log` VALUES (22, '菜单管理', 2, 'com.ruoyi.web.controller.system.SysMenuController.edit()', 'PUT', 1, 'admin', '集团总部', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"component\":\"workflow/CommonPort\",\"createTime\":\"2025-04-20 00:20:44\",\"icon\":\"date\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuId\":1073,\"menuName\":\"我的流程\",\"menuType\":\"C\",\"orderNum\":1,\"params\":{},\"parentId\":1071,\"path\":\"/wf/flow\",\"perms\":\"\",\"query\":\"{\\\"action\\\":\\\"flow\\\",\\\"id\\\":\\\"001\\\"}\",\"routeName\":\"\",\"status\":\"0\",\"updateBy\":\"admin\",\"visible\":\"0\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2025-04-21 19:16:09', 66);
 
 -- ----------------------------
 -- Table structure for sys_post
@@ -5562,6 +5568,7 @@ CREATE TABLE `sys_sms`  (
 -- Records of sys_sms
 -- ----------------------------
 INSERT INTO `sys_sms` VALUES ('1d3c1109d469436eac00189abfd742b5', 'admin', 'yuwen', '2025-04-18 09:54', '0531-82374939', 0, '有新工作{集团总部 - admin 在 2025-04-18 09:54 发起}需要您处理, 发送人:admin, admin,打开http://127.0.0.1:8089/jflow-web/WF/Do.htm?DoType=OF&Token=b868a23b1ab74a94bf63921898c8f1f0_135699599_yuwen_102 .', 'yuwen@ccflow.org', 0, '新工作{集团总部 - admin 在 2025-04-18 09:54 发起},发送人admin,admin', '有新工作{集团总部 - admin 在 2025-04-18 09:54 发起}需要您处理, 发送人:admin, admin,打开http://127.0.0.1:8089/jflow-web/WF/Do.htm?DoType=OF&Token=b868a23b1ab74a94bf63921898c8f1f0_135699599_yuwen_102 .', '', 0, 0, 135699599, 'WKAlt103_135699599', 'SendSuccess', '@FK_Flow=001@WorkID=135699599@NodeID=102@FK_Node=102@OpenUrl=http://127.0.0.1:8089/jflow-web/WF/Do.htm?DoType=OF&Token=b868a23b1ab74a94bf63921898c8f1f0_135699599_yuwen_102@PushModel=Email');
+INSERT INTO `sys_sms` VALUES ('97acee29b5fc494e8de38c3e47d92f7a', 'admin', 'admin', '2025-04-21 19:37', '15888888888', 0, '有新工作{集团总部 - 驰骋BMP超管 在 2025-04-21 19:37 发起}需要您处理, 发送人:admin, 驰骋BMP超管,打开http://127.0.0.1:8089/jflow-web/WF/Do.htm?DoType=OF&Token=d0cb345406434bca98a04a98a564aca4_1339222942_admin_101 .', '6666@163.com', 0, '新工作{集团总部 - 驰骋BMP超管 在 2025-04-21 19:37 发起},发送人admin,驰骋BMP超管', '有新工作{集团总部 - 驰骋BMP超管 在 2025-04-21 19:37 发起}需要您处理, 发送人:admin, 驰骋BMP超管,打开http://127.0.0.1:8089/jflow-web/WF/Do.htm?DoType=OF&Token=d0cb345406434bca98a04a98a564aca4_1339222942_admin_101 .', '', 0, 0, 1339222942, 'WKAlt102_1339222942', 'SendSuccess', '@FK_Flow=001@WorkID=1339222942@NodeID=101@FK_Node=101@OpenUrl=http://127.0.0.1:8089/jflow-web/WF/Do.htm?DoType=OF&Token=d0cb345406434bca98a04a98a564aca4_1339222942_admin_101@PushModel=Email');
 
 -- ----------------------------
 -- Table structure for sys_user
@@ -5595,7 +5602,7 @@ CREATE TABLE `sys_user`  (
 -- ----------------------------
 -- Records of sys_user
 -- ----------------------------
-INSERT INTO `sys_user` VALUES (1, 100, 'admin', '驰骋BMP超管', '00', '6666@163.com', '15888888888', '0', '/profile/avatar/2023/10/24/blob_20231024153507A001.png', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2025-04-19 23:54:53', 'admin', '2023-08-13 20:49:44', '', '2025-04-19 23:54:53', '管理员', NULL, NULL);
+INSERT INTO `sys_user` VALUES (1, 100, 'admin', '驰骋BMP超管', '00', '6666@163.com', '15888888888', '0', '/profile/avatar/2023/10/24/blob_20231024153507A001.png', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2025-04-21 19:14:16', 'admin', '2023-08-13 20:49:44', '', '2025-04-21 19:14:16', '管理员', NULL, NULL);
 INSERT INTO `sys_user` VALUES (2, 100, 'yuwen', '钰雯', '00', 'ry@qq.com', '15666666666', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2025-04-19 20:30:45', 'admin', '2023-08-13 20:49:44', '', '2025-04-19 20:30:45', '测试员', NULL, NULL);
 INSERT INTO `sys_user` VALUES (3, 1001, 'zhanghaicheng', '张海成', '00', 'ry@qq.com', '15666666666', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2023-08-13 20:49:44', 'admin', '2023-08-13 20:49:44', '', NULL, '测试员', NULL, NULL);
 INSERT INTO `sys_user` VALUES (4, 1001, 'zhangyifan', '张一帆', '00', 'ry@qq.com', '15666666666', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2023-08-13 20:49:44', 'admin', '2023-08-13 20:49:44', '', NULL, '测试员', NULL, NULL);
@@ -5796,6 +5803,7 @@ INSERT INTO `sys_userlogt` VALUES ('46c031902e2c4c10beecb29835b46562', 'admin', 
 INSERT INTO `sys_userlogt` VALUES ('46fc51de573748618fce567e8e3e5955', 'admin', 'admin', '2025-04-18 09:51', '0:0:0:0:0:0:0:1', '执行的SQL:DELETE FROM Sys_FrmRB WHERE FK_MapData= ~ND1Rpt~ ', '执行删除操作', '');
 INSERT INTO `sys_userlogt` VALUES ('48ca9674e6d244b0955d30a57621b67f', 'admin', 'admin', '2025-04-18 09:51', '0:0:0:0:0:0:0:1', '执行的SQL:DELETE FROM Sys_Enum WHERE EnumKey=:p', '执行删除操作', '');
 INSERT INTO `sys_userlogt` VALUES ('48f4467ef62f4345b5dab4f9364b0da7', 'admin', 'admin', '2025-04-18 09:50', '0:0:0:0:0:0:0:1', '执行的SQL:DELETE FROM Sys_Enum WHERE EnumKey=:p', '执行删除操作', '');
+INSERT INTO `sys_userlogt` VALUES ('499431530c6d4c60a62f2369377a9117', 'admin', '驰骋BMP超管', '2025-04-21 19:37', '0:0:0:0:0:0:0:1', '执行的SQL:DELETE FROM Sys_MapExt WHERE DoWay=~0~ or DoWay=~None~', '执行删除操作', '');
 INSERT INTO `sys_userlogt` VALUES ('4a82bd9601124328a5dbc9c3667b4c9b', 'admin', 'admin', '2025-04-18 09:51', '0:0:0:0:0:0:0:1', '执行的SQL:DELETE FROM WF_CCList WHERE FlowNo=~001~', '执行删除操作', '');
 INSERT INTO `sys_userlogt` VALUES ('4a9eed8c551341b1b0ed53064cfd2a5e', 'admin', 'admin', '2025-04-18 09:53', '0:0:0:0:0:0:0:1', '执行的SQL:\n\nDELETE FROM Sys_Enum WHERE EnumKey =~SelectorModel~', '执行删除操作', '');
 INSERT INTO `sys_userlogt` VALUES ('4abaed9e61cc4012aca90db585b8fe9e', 'admin', 'admin', '2025-04-18 09:50', '0:0:0:0:0:0:0:1', '执行的SQL:DELETE FROM Sys_Enum WHERE EnumKey=:p', '执行删除操作', '');
@@ -5922,6 +5930,7 @@ INSERT INTO `sys_userlogt` VALUES ('94f0dbd57a21462795b15f763e16bd01', 'admin', 
 INSERT INTO `sys_userlogt` VALUES ('95088b5206fa451c9c41b48124a69b52', 'admin', 'admin', '2025-04-18 09:53', '0:0:0:0:0:0:0:1', '执行的SQL:\nDELETE FROM Sys_Enum WHERE EnumKey =~EditModel~', '执行删除操作', '');
 INSERT INTO `sys_userlogt` VALUES ('950c2937c294460f82c293b7ddd50dc7', 'admin', 'admin', '2025-04-18 09:50', '0:0:0:0:0:0:0:1', '执行的SQL:DELETE FROM Sys_Enum WHERE EnumKey=:p', '执行删除操作', '');
 INSERT INTO `sys_userlogt` VALUES ('951832cafa59453591e04634a9192dc1', 'admin', 'admin', '2025-04-18 09:54', '0:0:0:0:0:0:0:1', '执行的SQL:DELETE FROM WF_GenerWorkerlist WHERE IsPass=0 AND FK_Node=:FK_Node AND WorkID=:WorkID AND FK_Emp <> :FK_Emp', '执行删除操作', '');
+INSERT INTO `sys_userlogt` VALUES ('96eb4f674cb74612a3fd3aea1316504b', 'admin', '驰骋BMP超管', '2025-04-21 19:37', '0:0:0:0:0:0:0:1', '执行的SQL:DELETE FROM Sys_SMS WHERE WorkID=1339222942', '执行删除操作', '');
 INSERT INTO `sys_userlogt` VALUES ('986d1e5cd4f643b28490f9796744961f', 'admin', 'admin', '2025-04-18 09:51', '0:0:0:0:0:0:0:1', '执行的SQL:DELETE FROM Sys_MapAttr WHERE KeyOfEn NOT IN (SELECT A.* FROM (SELECT distinct KeyOfEn FROM Sys_MapAttr WHERE FK_MapData IN (~ND101~,~ND102~,~ND103~,~ND104~)) AS A ) AND FK_MapData=~ND1Rpt~ ', '执行删除操作', '');
 INSERT INTO `sys_userlogt` VALUES ('9899dc744077412e985542d792117e65', 'admin', 'admin', '2025-04-18 09:51', '0:0:0:0:0:0:0:1', '执行的SQL: DELETE FROM WF_GenerWorkFlow WHERE FK_Node IN (SELECT NodeID From WF_Node WHERE FK_Flow=~001~)', '执行删除操作', '');
 INSERT INTO `sys_userlogt` VALUES ('98b7f2bc5b2d49049353623c739b3f68', 'admin', 'admin', '2025-04-18 09:54', '0:0:0:0:0:0:0:1', '执行的SQL:DELETE FROM Sys_MapExt WHERE DoWay=~0~ or DoWay=~None~', '执行删除操作', '');
@@ -5988,6 +5997,7 @@ INSERT INTO `sys_userlogt` VALUES ('bb4e8bfd63a442a38cb32c38a2b391b6', 'admin', 
 INSERT INTO `sys_userlogt` VALUES ('bb7793b66d814e65a0924334f8269d24', 'admin', 'admin', '2025-04-18 09:54', '0:0:0:0:0:0:0:1', '执行的SQL:DELETE FROM Sys_MapExt WHERE DoWay=~0~ or DoWay=~None~', '执行删除操作', '');
 INSERT INTO `sys_userlogt` VALUES ('bc6f103257914dcba7504ee67e9ff4d7', 'admin', 'admin', '2025-04-18 09:51', '0:0:0:0:0:0:0:1', '执行的SQL:DELETE FROM Sys_Enum WHERE EnumKey=:p', '执行删除操作', '');
 INSERT INTO `sys_userlogt` VALUES ('bd0670e30bf441568ba0d3455747c649', 'admin', 'admin', '2025-04-18 09:51', '0:0:0:0:0:0:0:1', '执行的SQL:DELETE FROM Sys_Enum WHERE EnumKey=:p', '执行删除操作', '');
+INSERT INTO `sys_userlogt` VALUES ('bd30416485e04a1fbb4dd15fe91f4f16', 'admin', '驰骋BMP超管', '2025-04-21 19:16', '0:0:0:0:0:0:0:1', '执行的SQL:DELETE FROM Sys_MapExt WHERE DoWay=~0~ or DoWay=~None~', '执行删除操作', '');
 INSERT INTO `sys_userlogt` VALUES ('bf9e9da636994b1ab069c7f27ffd5ee2', 'admin', 'admin', '2025-04-18 09:51', '0:0:0:0:0:0:0:1', '执行的SQL:DELETE FROM Sys_Enum WHERE EnumKey=:p', '执行删除操作', '');
 INSERT INTO `sys_userlogt` VALUES ('bfc2954114104626b0671ba09352d8a7', 'admin', 'admin', '2025-04-18 09:51', '0:0:0:0:0:0:0:1', '执行的SQL:DELETE FROM WF_CH WHERE FK_Flow=~001~', '执行删除操作', '');
 INSERT INTO `sys_userlogt` VALUES ('bfeb9cf97db24e3b8df008ea18d0bac7', 'admin', 'admin', '2025-04-18 09:51', '0:0:0:0:0:0:0:1', '执行的SQL:DELETE FROM Sys_Enum WHERE EnumKey=:p', '执行删除操作', '');
@@ -6072,6 +6082,8 @@ INSERT INTO `sys_userlogt` VALUES ('f2612c45b0b8478ca727c9c08fc37707', 'admin', 
 INSERT INTO `sys_userlogt` VALUES ('f37bea2a384f41afb83b37034cbfab34', 'admin', 'admin', '2025-04-18 09:51', '0:0:0:0:0:0:0:1', '执行的SQL:DELETE FROM WF_CCList WHERE FlowNo=~001~', '执行删除操作', '');
 INSERT INTO `sys_userlogt` VALUES ('f4069021a9044dadbb2378e45a45262e', 'admin', 'admin', '2025-04-18 09:51', '0:0:0:0:0:0:0:1', '执行的SQL:DELETE FROM Sys_Enum WHERE EnumKey=:p', '执行删除操作', '');
 INSERT INTO `sys_userlogt` VALUES ('f47456e193414277ad0b3e232b9ea91c', 'admin', 'admin', '2025-04-18 09:50', '0:0:0:0:0:0:0:1', '执行的SQL:DELETE FROM Sys_Enum WHERE EnumKey=:p', '执行删除操作', '');
+INSERT INTO `sys_userlogt` VALUES ('f480d346f9e04c38a2f59a6e0bf578b8', 'admin', '驰骋BMP超管', '2025-04-21 19:37', '0:0:0:0:0:0:0:1', '执行的SQL:DELETE FROM WF_GenerWorkerlist WHERE IsPass=0 AND FK_Node=:FK_Node AND WorkID=:WorkID AND FK_Emp <> :FK_Emp', '执行删除操作', '');
+INSERT INTO `sys_userlogt` VALUES ('f4a4d50bf9ba45019341e6c942b260ce', 'admin', '驰骋BMP超管', '2025-04-21 19:37', '0:0:0:0:0:0:0:1', '执行的SQL:DELETE FROM WF_GenerWorkerlist WHERE WorkID=:WorkID AND FK_Node =:FK_Node', '执行删除操作', '');
 INSERT INTO `sys_userlogt` VALUES ('f53dcca3c4c246b4a1b95fc0d3fe21fe', 'admin', 'admin', '2025-04-18 09:50', '0:0:0:0:0:0:0:1', '执行的SQL:DELETE FROM Sys_Enum WHERE EnumKey=:p', '执行删除操作', '');
 INSERT INTO `sys_userlogt` VALUES ('f54e06d104374060847ed3460037d989', 'admin', 'admin', '2025-04-18 09:51', '0:0:0:0:0:0:0:1', '执行的SQL:DELETE FROM Sys_Enum WHERE EnumKey=:p', '执行删除操作', '');
 INSERT INTO `sys_userlogt` VALUES ('f5b3277dcc504cec8feca869f9b903da', 'admin', 'admin', '2025-04-18 09:50', '0:0:0:0:0:0:0:1', '执行的SQL:DELETE FROM Sys_Enum WHERE EnumKey=:p', '执行删除操作', '');
@@ -6549,7 +6561,7 @@ CREATE TABLE `wf_emp`  (
 -- ----------------------------
 -- Records of wf_emp
 -- ----------------------------
-INSERT INTO `wf_emp` VALUES ('admin', 'admin', 1, '', '', '', '', '', '', '', '', '', '', '@Token_PC=dbe6e2e1d25048279ed171bbdd7e2109@Online=1@Token_admin_DT=2025-04-18 14:54:19@Token_admin=397898e643a843d083c5e5be39f2e80a@Token_PC_DT=2025-04-20 04:54:53', '{\"Start\":[{\"No\":\"001\",\"Name\":\"请假流程-经典表单-演示\",\"IsBatchStart\":0,\"Icon\":\"icon-plane\",\"FK_FlowSort\":\"101\",\"FK_FlowSortText\":\"日常办公类\",\"DomainExt\":\"\",\"MobileColorType\":0,\"IsStartInMobile\":1,\"Idx\":0,\"WorkModel\":0,\"SortIdx\":0,\"FlowMark\":\"\"}],\"Sort\":[{\"No\":\"101\",\"Name\":\"日常办公类\",\"DomainExt\":\"\",\"MobileColorType\":0}]}', '', '', 0, 'CH', 'CH', 'IMAP', 'IMAP', '', '', '', '', 0, '', '', 0, '', NULL);
+INSERT INTO `wf_emp` VALUES ('admin', 'admin', 1, '', '', '', '', '', '', '', '', '', '', '@Token_PC=155c6dbf24fe436aa286e6133c8bc1b5@Online=1@Token_admin_DT=2025-04-18 14:54:19@Token_admin=397898e643a843d083c5e5be39f2e80a@Token_PC_DT=2025-04-22 00:14:16', '{\"Start\":[{\"No\":\"001\",\"Name\":\"请假流程-经典表单-演示\",\"IsBatchStart\":0,\"Icon\":\"icon-plane\",\"FK_FlowSort\":\"101\",\"FK_FlowSortText\":\"日常办公类\",\"DomainExt\":\"\",\"MobileColorType\":0,\"IsStartInMobile\":1,\"Idx\":0,\"WorkModel\":0,\"SortIdx\":0,\"FlowMark\":\"\"}],\"Sort\":[{\"No\":\"101\",\"Name\":\"日常办公类\",\"DomainExt\":\"\",\"MobileColorType\":0}]}', '', '', 0, 'CH', 'CH', 'IMAP', 'IMAP', '', '', '', '', 0, '', '', 0, '', NULL);
 INSERT INTO `wf_emp` VALUES ('fuhui', '福惠', 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '', '', '', 0, 'CH', 'CH', 'IMAP', 'IMAP', '', '', '', '', 0, '', '', 0, '', NULL);
 INSERT INTO `wf_emp` VALUES ('Guest', '外来人员', 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '', '', '', 0, 'CH', 'CH', 'IMAP', 'IMAP', '', '', '', '', 0, '', '', 0, '', NULL);
 INSERT INTO `wf_emp` VALUES ('guobaogeng', '郭宝庚', 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '', '', '', 0, 'CH', 'CH', 'IMAP', 'IMAP', '', '', '', '', 0, '', '', 0, '', NULL);
@@ -6872,7 +6884,8 @@ CREATE TABLE `wf_generworkerlist`  (
 INSERT INTO `wf_generworkerlist` VALUES (135699599, 'admin', 101, 0, 'admin', '填写请假申请单', '001', '', '100', '', '2025-04-18 09:54', '2025-04-18 09:54:19', '2025-04-18 09:54:31', 1, 1, 1, 0, 'admin,admin', 1, '', '', '', '', 1, '@DeptName=集团总部');
 INSERT INTO `wf_generworkerlist` VALUES (135699599, 'admin', 102, 0, 'admin', '部门经理审批', '001', '', '100', '2025-04-19 09:54:31', '2025-04-19 09:54', '2025-04-18 09:54:31', '2025-04-18 09:54:39', 1, 1, 1, 0, 'admin,admin', 1, '', '', '', '', 1, '@DeptName=集团总部');
 INSERT INTO `wf_generworkerlist` VALUES (135699599, 'yuwen', 103, 0, '钰雯', '总经理审批', '001', '', '100', '2025-04-19 09:54:39', '2025-04-19 09:54', '2025-04-18 09:54:39', '2025-04-18 09:54', 1, 0, 0, 0, 'admin,admin', 1, '', '', '', '', 1, '@DeptName=集团总部');
-INSERT INTO `wf_generworkerlist` VALUES (1339222942, 'admin', 101, 0, '若依', '填写请假申请单', '001', '', '103', '2025-04-19 16:18', '2025-04-19 16:18', '2025-04-19 16:18:31', '2025-04-19 16:18', 1, 1, 0, 0, '', 1, '', '', '', '', 1, '@DeptName=研发部门');
+INSERT INTO `wf_generworkerlist` VALUES (1339222942, 'admin', 101, 0, '若依', '填写请假申请单', '001', '', '103', '', '2025-04-19 16:18', '2025-04-19 16:18:31', '2025-04-21 19:37:31', 1, 1, 1, 0, 'admin,驰骋BMP超管', 1, '', '', '', '', 1, '@DeptName=研发部门');
+INSERT INTO `wf_generworkerlist` VALUES (1339222942, 'admin', 102, 0, '驰骋BMP超管', '部门经理审批', '001', '', '100', '2025-04-22 19:37:31', '2025-04-22 19:37', '2025-04-21 19:37:31', '2025-04-21 19:16', 1, 0, 0, 0, 'admin,驰骋BMP超管', 1, '', '', '', '', 1, '@DeptName=集团总部');
 
 -- ----------------------------
 -- Table structure for wf_generworkflow
@@ -6933,7 +6946,7 @@ CREATE TABLE `wf_generworkflow`  (
 -- Records of wf_generworkflow
 -- ----------------------------
 INSERT INTO `wf_generworkflow` VALUES (135699599, 0, '101', '', '001', '请假流程-经典表单-演示', '集团总部 - admin 在 2025-04-18 09:54 发起', 0, 2, 'admin', 'admin', 'admin,admin;', '2025-04-18 09:54:31', '', '2025-04-18 09:54', 103, '总经理审批', '100', '集团总部', 1, '2025-04-19 09:54', '', '', '', 0, 0, 0, '', '', '', '', 'yuwen,钰雯;', 1, 0, '@ScripNodeID=0@LastTruckID=568253029975851008@ScripMsg=@ThreadCount=0@CreateRDT=2025-04-18 09:54:19@IsCanBatch=0', '@admin,admin@', '', '2025-04', 0, 0, 0, '', '', '', '', '');
-INSERT INTO `wf_generworkflow` VALUES (1339222942, 0, '101', '', '001', '请假流程-经典表单-演示', '研发部门 - 若依 在 2025-04-19 16:18 发起', 2, 0, 'admin', '若依', '', '2025-04-19 16:18:47', '', '', 101, '填写请假申请单', '103', '研发部门', 1, '2025-04-19 16:18', '', '', '', 0, 0, 0, '', '', '', '', '', 0, 0, '@CreateRDT=2025-04-19 16:18:47', '', '', '2025-04', 0, 0, 0, '', '', '', '', '');
+INSERT INTO `wf_generworkflow` VALUES (1339222942, 0, '101', '', '001', '请假流程-经典表单-演示', '集团总部 - 驰骋BMP超管 在 2025-04-21 19:37 发起', 0, 2, 'admin', '驰骋BMP超管', 'admin,驰骋BMP超管;', '2025-04-21 19:37:31', '', '2025-04-21 19:37', 102, '部门经理审批', '100', '集团总部', 1, '2025-04-22 19:37', '', '', '', 0, 0, 0, '', '', '', '', 'admin,驰骋BMP超管;', 1, 0, '@CreateRDT=2025-04-21 19:37:23@IsCanBatch=0@LastTruckID=569486873475416064@ThreadCount=0@ScripNodeID=0@ScripMsg=', '@admin,驰骋BMP超管@', '', '2025-04', 0, 0, 0, '', '', '', '', '');
 
 -- ----------------------------
 -- Table structure for wf_labnote
@@ -7826,6 +7839,7 @@ CREATE TABLE `wf_workopt`  (
 -- ----------------------------
 -- Records of wf_workopt
 -- ----------------------------
+INSERT INTO `wf_workopt` VALUES ('admin_101_102_1339222942', 1339222942, 101, 102, 'admin', '', 'admin', '驰骋BMP超管', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '集团总部 - 驰骋BMP超管 在 2025-04-21 19:37 发起', '填写请假申请单', '部门经理审批', '驰骋BMP超管', '2025-04-21 19:37:29', '', '', '无', '无', NULL, NULL, 0, '驰骋BMP超管', '00天 00时00分00秒', '-00天 00时00分00秒');
 INSERT INTO `wf_workopt` VALUES ('admin_101_102_135699599', 135699599, 101, 102, 'admin', '', 'admin', 'admin', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '集团总部 - admin 在 2025-04-18 09:54 发起', '填写请假申请单', '部门经理审批', 'admin', '2025-04-18 09:54:26', '', '', '无', '无', NULL, NULL, 0, 'admin', '00天 00时00分00秒', '-00天 00时00分00秒');
 
 -- ----------------------------
