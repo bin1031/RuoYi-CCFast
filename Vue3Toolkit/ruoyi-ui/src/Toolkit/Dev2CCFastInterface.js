@@ -1,6 +1,7 @@
 import request from '@/utils/request';
 import { AppConfig } from './AppConfig';
-import {getJFlowToken} from "@/utils/auth";
+import { getJFlowToken } from "@/utils/auth";
+import { Admin_Frm_One, Admin_Flow_One, Menu_Admin_RptWhite, Menu_Admin_RptBlue } from "@/Toolkit/Dev2UrlInterface";
 
 /**
  * 说明:
@@ -17,25 +18,23 @@ import {getJFlowToken} from "@/utils/auth";
 
     const appNo= AppConfig.AppNo;
     const appName= AppConfig.AppName;
+    const query = {
+      appNo: appNo,
+      appName: appName,
+      sortNo: sortNo,
+      sortName: sortName,
+    };
+    console.log('Open_GPN_Menus:', query);
     //处理模块类别编号，是否存在，不存在就创建一个.
     request({
       url: '/WF/API/CCFast_Mouldle_Init',
-      headers: {
-        isToken: false,
-        repeatSubmit: false
-      },
       method: 'get',
-      data: {
-        appNo: appNo,
-        appName: appName,
-        sortNo: sortNo,
-        sortName: sortName,
-      }
+      params: query
     })
 
     //返回菜单连接.
     const host = AppConfig.AppCenterHost;
-    const url = `${host}/#/WF/Port?DoWhat=Component&EnName=GPN_Menu&SortNo=${sortNo}&SortName=${sortName}&token=${getJFlowToken()}`;
+    const url = `${host}/#/WF/Port?DoWhat=Component&EnName=GPN_Menu&SortNo=${sortNo}&SortName=${sortName}&SystemNo=${appNo}&token=${getJFlowToken()}`;
     return url;
   }
   /**
@@ -44,19 +43,16 @@ import {getJFlowToken} from "@/utils/auth";
    * @returns 菜单实体信息json.
    */
   export function GenerMenuInfo(mypk) {
-    return
-    request({
+    const query = {
+      menuMyPK: mypk,
+    };
+    console.log('GenerMenuInfo:', query);
+    const response = request({
       url: '/WF/API/CCFast_MenuInfo',
-      headers: {
-        isToken: false,
-        repeatSubmit: false
-      },
       method: 'get',
-      data: {
-        menuMyPK: mypk,
-      }
+      params: query
     })
-
+    return response;
   }
 
   /**
@@ -65,19 +61,16 @@ import {getJFlowToken} from "@/utils/auth";
    * @returns 返回: @MenuNo=xxx@MenuName=yyyy 或者为空.
    */
     export function GenerLastMenuInfo(sortNo) {
-      return
-      request({
+      const query = {
+        menuMyPK: sortNo,
+      };
+      console.log('GenerLastMenuInfo:', query);
+      const response = request({
         url: '/WF/API/CCFast_LastOneMenu',
-        headers: {
-          isToken: false,
-          repeatSubmit: false
-        },
         method: 'get',
-        data: {
-          menuMyPK: sortNo,
-        }
+        params: query
       })
-
+      return response;
     }
   /**
    * 删除菜单
@@ -85,60 +78,96 @@ import {getJFlowToken} from "@/utils/auth";
    * @returns 删除菜单.
    */
   export function Menu_Delete(myPK) {
-    return
-    request({
+    const query = {
+      menuMyPK: myPK,
+    };
+    const response = request({
       url: '/WF/API/CCFast_MenuDelete',
-      headers: {
-        isToken: false,
-        repeatSubmit: false
-      },
       method: 'get',
-      data: {
-        menuMyPK: myPK,
-      }
+      params: query
     })
+    return response;
   }
 
   /**
    * 设计菜单
-   * @param myPK
+   * @param row
    * @returns 返回设计的MyPK,Name字段.
    */
-  export function Menu_Designer_Url(myPK) {
-    const menuInfo= GenerMenuInfo(myPK);
-    const menuType=menuInfo.MenuModel ; //'RefFlow'; //菜单类型.
+  export function Menu_Designer_Url(row) {
+    const menuType = row.MenuModel ; //'RefFlow'; //菜单类型.
     //如果是流程.
     if (menuType=='RefFlow')
     {
-      const flowNo=menuInfo.FlowNo; //获得流程编号.
-      return Menu_Admin_Flow(flowNo);
-      return;
+      const flowNo=row.FlowNo; //获得流程编号.
+      return Admin_Flow_One(flowNo);
     }
 
-     //如果是流程.
+     //如果是表单.
      if (menuType=='Bill' ||  menuType=='EntityNoName' )
       {
-        const frmID=menuInfo.FrmID; //获得流程编号.
-        return Menu_Admin_Frm(frmID);
+        const frmID = row.FrmID; //获得流程编号.
+        // /#/WF/Port?Token=&DoWhat=FrmDesign&FrmID=
+        return Admin_Frm_One(frmID);
       }
 
       // 大屏.
-      if (menuType=='RptWhite')
-        return Menu_Admin_RptWhite(myPK);
-      if (menuType=='RptBlue')
-          return Menu_Admin_RptBlue(myPK);
+      if (menuType=='RptWhite') return Menu_Admin_RptWhite(myPK);
+      if (menuType=='RptBlue') return Menu_Admin_RptBlue(myPK);
 
       alert('没有解析的类型:'+menuType);
   }
 
   /**
    * 运行菜单
-   * @param myPK 菜单mypk
+   * @param row 行数据（菜单GPM_Menu）
+   * @param menuModel 菜单模式
    * @returns
    */
-  export function Menu_Runing_Url(myPK) {
+  export function Menu_Runing_Url(row) {
+    let url = Menu_GenerPortURL(row);
+    if (url.endsWith('=')){
+      return '';
+    }
+    return url + '&token=' + getJFlowToken();
+  }
+
+  export function Menu_GenerPortURL(row) {
     const host = AppConfig.AppCenterHost
-    const url = `${host}/#/WF/Port?DoWhat=CCFastMenu&MyPK=${myPK}&token=${getJFlowToken()}`;
+    let url = `${host}/#/WF/Port?DoWhat=`;
+    const frmID = row.FrmID;
+    switch (row.MenuModel) {
+      case 'Bill':
+        url += 'EntityBill&FrmID=' + frmID;
+        break;
+      case 'EntityNoName':
+        url += 'EntityNoName&FrmID=' + frmID;
+        break;
+      default:
+        console.log('没有解析的类型:' + menuModel);
+        break;
+    }
     return url;
+  }
+ /*************************************  ruoyi工具类接口  ******************************/
+
+  /**
+   * 根据菜单模式生成若以的路由参数
+   * @param {菜单实体数据} menuRow 
+   * @returns 
+   */
+  export function generQuery(menuRow) {
+    const menuModel = menuRow.MenuModel;
+    switch(menuModel) {
+      case 'Bill':
+        const frmID = menuRow.FrmID;
+        return `{"action":"EntityBill","frmid":"${frmID}"}`;
+      case 'EntityNoName':
+        return `{"action":"EntityNoName","frmid":"${frmID}"}`;
+      case '2':
+        return `{"id": "${menuRow.No}", "name": "${menuRow.Name}"}`;
+      default:
+        return '';
+    }
   }
 

@@ -95,6 +95,13 @@ public interface ISysMenuService
     public SysMenu selectMenuById(Long menuId);
 
     /**
+     * 查询驰骋菜单
+     * @param ccMenuId
+     * @return
+     */
+    public SysMenu selectMenuByCCMenuId(String ccMenuId);
+
+    /**
      * 是否存在菜单子节点
      * 
      * @param menuId 菜单ID

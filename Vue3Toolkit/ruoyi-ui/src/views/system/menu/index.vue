@@ -51,13 +51,13 @@
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button v-if="scope.row.menuType == 'M' && scope.row.parentId == 0" size="mini" type="text"
-            icon="el-icon-online" @click="handleAddCCMenu(scope.row)"
-            v-hasPermi="['system:menu:design']">插入ccfast菜单</el-button>
+            icon="el-icon-online" @click="handleAddCCMenu(scope.row)" v-hasPermi="['system:menu:ccmenu']"
+            style="color: #f27123">插入ccfast菜单</el-button>
           <template v-if="scope.row.menuType == 'C' && scope.row.ccfastMenuId != null">
             <el-button size="mini" type="text" icon="el-icon-guide" @click="handleRuning(scope.row)"
-              v-hasPermi="['system:menu:run']">运行</el-button>
-            <el-button size="mini" type="text" icon="el-icon-online" @click="handleDesign(scope.row)"
-              v-hasPermi="['system:menu:design']">设计</el-button>
+              v-hasPermi="['system:menu:run']" style="color: green;">运行</el-button>
+            <el-button size="mini" type="text" @click="handleDesign(scope.row)" v-hasPermi="['system:menu:design']"
+              style="color: goldenrod;"><svg-icon icon-class='color'></svg-icon>设计</el-button>
           </template>
           <el-button size="mini" type="text" icon="el-icon-edit" @click="handleUpdate(scope.row)"
             v-hasPermi="['system:menu:edit']">修改</el-button>
@@ -216,7 +216,7 @@
               </span>
               <el-radio-group v-model="form.visible">
                 <el-radio v-for="dict in dict.type.sys_show_hide" :key="dict.value" :label="dict.value">{{ dict.label
-                }}</el-radio>
+                  }}</el-radio>
               </el-radio-group>
             </el-form-item>
           </el-col>
@@ -231,7 +231,7 @@
               <el-radio-group v-model="form.status">
                 <el-radio v-for="dict in dict.type.sys_normal_disable" :key="dict.value" :label="dict.value">{{
                   dict.label
-                }}</el-radio>
+                  }}</el-radio>
               </el-radio-group>
             </el-form-item>
           </el-col>
@@ -244,18 +244,28 @@
     </el-dialog>
 
     <!-- 驰骋新建菜单对话框 -->
-    <el-drawer :title="title" :visible.sync="ccopen" size="80%" @close="handleClose(closeEvent)">
-      <iframe :src="iframeUrl" style="width: 100%;height: 100vh;"></iframe>
+    <el-drawer :title="title" :visible.sync="ccopen" size="80%" @close="handleClose(closeEvent, isAddCCMenu)">
+      <template #header>
+        <h4 :id="title" style="height: 2vh">{{ title }}</h4>
+      </template>
+      <iframe :key="iframeUrl" :src="iframeUrl" style="width: 100%; height: 93vh;"></iframe>
     </el-drawer>
   </div>
 </template>
 
 <script>
-import { listMenu, getMenu, delMenu, addMenu, updateMenu } from "@/api/system/menu";
+import { listMenu, getMenu, delMenu, addMenu, updateMenu, getCCFastMenu } from "@/api/system/menu";
 import Treeselect from "@riophae/vue-treeselect";
 import "@riophae/vue-treeselect/dist/vue-treeselect.css";
 import IconSelect from "@/components/IconSelect";
-import { Dev2CCFastInterface } from "@/Toolkit/Dev2CCFastInterface";
+import { 
+  generQuery,
+  Open_GPN_Menus,
+  Menu_Designer_Url,
+  Menu_Runing_Url,
+  GenerLastMenuInfo,
+  GenerMenuInfo,
+  Menu_Delete } from "@/Toolkit/Dev2CCFastInterface";
 
 export default {
   name: "Menu",
@@ -276,7 +286,8 @@ export default {
       iframeUrl: "",
       ccopen: false,
 
-      closeEvent: null,
+      closeEvent: {},
+      isAddCCMenu: false,
       // 是否显示弹出层
       open: false,
       // 是否展开，默认全部折叠
@@ -316,7 +327,6 @@ export default {
     getList() {
       this.loading = true;
       listMenu(this.queryParams).then(response => {
-        console.log(response);
         this.menuList = this.handleTree(response.data, "menuId");
         this.loading = false;
       });
@@ -371,73 +381,106 @@ export default {
       this.resetForm("queryForm");
       this.handleQuery();
     },
-    async handleAddCCMenu(row) {
-      console.log(row);
+    handleAddCCMenu(row) {
       if (row == null) {
         return;
       }
       const sortNo = row.menuId;
       const sortName = row.menuName;
       this.closeEvent = row;
-      const url = await Dev2CCFastInterface.Open_GPN_Menus(sortNo,sortName);
-      // this.iframeUrl = `http://localhost:3000/#/WF/Port?DoWhat=Component&EnName=GPN_Menu&SortNo=${sortNo}&SortName=${sortName}&SystemNo=ruoyi&token=886194a1-5015-4d1f-b4b5-f19fb188cbd3`;
+      const url = Open_GPN_Menus(sortNo, sortName);
       this.iframeUrl = url;
       this.ccopen = true;
+      this.isAddCCMenu = true;
       this.title = "添加ccfast菜单";
     },
-    async handleClose(row) {
-      console.log(row);
+    async handleClose(row, isAddCCMenu) {
+      if (isAddCCMenu == false) {
+        return;
+      }
       const sortNo = row.menuId;
       const sortName = row.menuName;
-      const data = await Dev2CCFastInterface.Open_GPN_Menus(sortNo);
-      // 返回的data 格式:@MenuNo=xxxx@MenuName=车辆台账, 有可能为空，说明菜单没有创建成功.
-      // const data = '@MenuNo=00221@MenuName=车辆台账';
-      if (data != null && data != '') {
-        const menuNo = data.split('@')[1].split('=')[1];
-        const menuName = data.split('@')[2].split('=')[1];
-        console.log('menuNo', menuNo);
-        console.log('menuName', menuName);
-        this.form.parentId = sortNo;
-        this.form.orderNum = 0;
-        this.form.menuType = 'C';
-        this.form.menuName = menuName;
-        this.isFrame = '1';
-        const myurl = await Dev2CCFastInterface.Menu_Runing_Url(menuNo);
-        //Bill
-        // this.form.path = `http://localhost:3000/#/WF/Port?DoWhat=EntityBill&FrmID=Bill_CheLiangTaiZhang&token=886194a1-5015-4d1f-b4b5-f19fb188cbd3`;
-        this.form.path = myurl;
-        this.form.ccfastMenuId = menuNo;
-        addMenu(this.form).then(response => {
-          console.log(response);
-          this.$modal.msgSuccess("新增成功");
-          this.ccopen = false;
-          this.getList();
-        });
+      const response = await GenerLastMenuInfo(sortNo);
+      if (response.code != 200) {
+        this.$modal.msgError(response.msg);
+        return;
       }
+      const data = response.data;
+      // 这里需要判断返回的data 是否为空，如果为空，则说明菜单没有创建成功.
+      if (data.length == 0) {
+        console.log('用户取消创建');
+        return; // 阻止继续执行
+      }
+
+      // 解析数据
+      const menuRow = data[0];
+      console.log('获取驰骋平台【', sortName, '】模块中最新创建的菜单【', menuRow.Name, '】菜单编号【', menuRow.No, '】');
+      //查询ccfastMenuId是否已存在
+      const ccfastMenus = await getCCFastMenu(menuRow.No);
+      console.log('getCCFastMenu', ccfastMenus);
+      if (ccfastMenus.data != undefined && response.data.length > 0) {
+        console.log('已在若依平台创建驰骋最新菜单【', menuRow.Name, '】菜单编号【', menuRow.No, '】');
+        return; // 阻止继续执行
+      }
+
+      this.form.parentId = sortNo;
+      this.form.orderNum = 0;
+      this.form.menuType = 'C';
+      this.form.component = 'workflow/CommonPort';
+      this.form.menuName = menuRow.Name;
+      this.isFrame = '1';
+      // const myurl = await Menu_GenerPortURL(menuRow);
+      this.form.path = menuRow.No;
+      this.form.query = generQuery(menuRow);
+      this.form.ccfastMenuId = menuRow.No;
+      this.form.ccfastMenuModel = menuRow.MenuModel;
+      this.icon = 'link';
+      const addResponce = await addMenu(this.form);
+      console.log('addMenu', addResponce);
+      if (addResponce.code != 200) {
+        this.$modal.msgError(addResponce.msg);
+        return;
+      }
+      this.$modal.msgSuccess("新增成功");
+      this.ccopen = false;
+      this.isAddCCMenu = false;
+      this.getList();
     },
     async handleRuning(row) {
-      console.log(row);
       if (row == null) {
         return;
       }
       const ccfastMenuId = row.ccfastMenuId;
-      const myurl = await Dev2CCFastInterface.Menu_Runing_Url(ccfastMenuId);
-      console.log(myurl);
+      //获取ccfast菜单信息
+      const response = await GenerMenuInfo(ccfastMenuId);
+      if (response.code != 200) {
+        this.$modal.msgError(response.msg);
+        return;
+      }
+      const data = response.data;
+      const myurl = await Menu_Runing_Url(data);
       this.iframeUrl = myurl;
       this.ccopen = true;
+      this.isAddCCMenu = false;
       this.title = "运行ccfast菜单";
     },
     async handleDesign(row) {
-      console.log(row);
       if (row == null) {
         return;
       }
       const ccfastMenuId = row.ccfastMenuId;
-      const myurl = await Dev2CCFastInterface.Menu_Designer_Url(ccfastMenuId);
-      console.log(myurl);
+      //获取ccfast菜单信息
+      const response = await GenerMenuInfo(ccfastMenuId);
+      if (response.code != 200) {
+        this.$modal.msgError(response.msg);
+        return;
+      }
+      const data = response.data;
+      const myurl = await Menu_Designer_Url(data);
       this.iframeUrl = myurl;
       this.ccopen = true;
-      this.title = "设计ccfast菜单";
+      this.isAddCCMenu = false;
+      this.title = "设计表单";
     },
     /** 新增按钮操作 */
     handleAdd(row) {
@@ -492,6 +535,7 @@ export default {
     /** 删除按钮操作 */
     handleDelete(row) {
       this.$modal.confirm('是否确认删除名称为"' + row.menuName + '"的数据项？').then(function () {
+        Menu_Delete(row.ccfastMenuId);
         return delMenu(row.menuId);
       }).then(() => {
         this.getList();
@@ -501,3 +545,8 @@ export default {
   }
 };
 </script>
+<style lang="scss" scoped>
+.el-drawer__body {
+  overflow-y: hidden;
+}
+</style>

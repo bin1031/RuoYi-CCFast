@@ -2,7 +2,23 @@
   <iframe v-if="url" :src="url" scrolling="auto" frameborder="no" style="width: 100%; height: calc(100vh - 100px)" ></iframe>
 </template>
 <script>
-import {Flow_MyFlowByFlowNo,Menu_Flow_Start,Menu_Flow_Todolist,Menu_Flow_Runing,Menu_Flow_Nearly,Menu_Flow_Complate,Menu_Flow_CC,Menu_Flow_Draft,Menu_Flow_Msg,Menu_Flow_Search,Menu_Admin_Flows,Menu_Admin_Frms,Menu_Admin_Orgs,Menu_Admin_DBSrc} from '@/Toolkit/Dev2UrlInterface';
+import { 
+  Flow_MyFlowByFlowNo,
+  Menu_Flow_Start,
+  Menu_Flow_Todolist,
+  Menu_Flow_Runing,
+  Menu_Flow_Nearly,
+  Menu_Flow_Complate,
+  Menu_Flow_CC,
+  Menu_Flow_Draft,
+  Menu_Flow_Msg,
+  Menu_Flow_Search,
+  Menu_Admin_Flows,
+  Menu_Admin_Frms,
+  EntityBill_Search,
+  Menu_Admin_Orgs,
+  Menu_Admin_DBSrc
+} from '@/Toolkit/Dev2UrlInterface';
 import {getRequestParams} from "@/utils/index";
 export default {
   name: "jflow",
@@ -23,7 +39,9 @@ export default {
       // const host = 'http://localhost:3009'
       // this.url = `${host}/#/WF/Port?${queryString}&token=${Token}`;
       //方案二:直接使用配置好的路径，使Port路径使用的更加明显.
-      const action =  getRequestParams("action");
+      let action = getRequestParams("action");
+      //action转小写
+      action = action ? action.toLowerCase() : action;
       switch (action) {
         case 'start':  //发起
           this.url =  Menu_Flow_Start()
@@ -67,11 +85,21 @@ export default {
         case 'flow':  //发起具体流程
           const id =  getRequestParams("id");
           this.url = Flow_MyFlowByFlowNo(id)
-           break;
+          break;
+        case 'entitybill':  //发起具体流程
+          const frmid = getRequestParams("frmid");
+          this.url = EntityBill_Search(frmid);
+          break;
+        case 'entitynoname':  //发起具体流程
+          const frmid2 = getRequestParams("frmid");
+          this.url = EntityBill_Search(frmid2);
+          break;
         case 'setting':  //我的设置
           this.url = MySettingMenu()
-           break;
-
+          break;
+        default:
+          alert('没有找到对应的页面');
+          break;
            
       }
       console.log(this.url);

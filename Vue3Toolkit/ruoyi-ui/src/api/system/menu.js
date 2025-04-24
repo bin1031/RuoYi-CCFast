@@ -58,3 +58,11 @@ export function delMenu(menuId) {
     method: 'delete'
   })
 }
+
+// 查询菜单详细
+export function getCCFastMenu(ccMenuId) {
+  return request({
+    url: '/system/menu/ccMenuId/' + ccMenuId,
+    method: 'get'
+  })
+}

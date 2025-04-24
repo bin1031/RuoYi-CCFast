@@ -267,6 +267,18 @@ public class SysMenuServiceImpl implements ISysMenuService
     }
 
     /**
+     * 根据驰骋菜单ID查询信息
+     *
+     * @param ccMenuId 菜单ID
+     * @return 菜单信息
+     */
+    @Override
+    public SysMenu selectMenuByCCMenuId(String ccMenuId)
+    {
+        return menuMapper.selectMenuByCCMenuId(ccMenuId);
+    }
+
+    /**
      * 是否存在菜单子节点
      * 
      * @param menuId 菜单ID

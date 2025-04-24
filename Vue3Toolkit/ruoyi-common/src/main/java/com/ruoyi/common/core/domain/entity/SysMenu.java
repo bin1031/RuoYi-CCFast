@@ -66,8 +66,29 @@ public class SysMenu extends BaseEntity
     /** 菜单图标 */
     private String icon;
 
+    /** 驰骋菜单ID */
+    private String ccfastMenuId;
+    /** 驰骋菜单模式 */
+    private String ccfastMenuModel;
+
     /** 子菜单 */
     private List<SysMenu> children = new ArrayList<SysMenu>();
+
+    public String getCcfastMenuId() {
+        return ccfastMenuId;
+    }
+
+    public void setCcfastMenuId(String ccfastMenuId) {
+        this.ccfastMenuId = ccfastMenuId;
+    }
+
+    public String getCcfastMenuModel() {
+        return ccfastMenuModel;
+    }
+
+    public void setCcfastMenuModel(String ccfastMenuModel) {
+        this.ccfastMenuModel = ccfastMenuModel;
+    }
 
     public Long getMenuId()
     {

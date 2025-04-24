@@ -82,6 +82,9 @@ public interface SysMenuMapper
      */
     public SysMenu selectMenuById(Long menuId);
 
+
+    public SysMenu selectMenuByCCMenuId(String ccMenuId);
+
     /**
      * 是否存在菜单子节点
      *

@@ -7,17 +7,18 @@
 
     <div class="right-menu">
       <template v-if="device!=='mobile'">
-        <span class="right-menu-item " style="cursor: pointer" @click="onlineKe()"><span class="flows"> <svg-icon icon-class='phone'></svg-icon>视频教程</span></span>
+        <!-- <span class="right-menu-item " style="cursor: pointer" @click="onlineKe()"><span class="flows"> <svg-icon icon-class='phone'></svg-icon>视频教程</span></span>
         <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/start?action=start')"><span class="flows"> <svg-icon icon-class='guide'></svg-icon> 发起</span></span>
         <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/todo?action=todo')"><span class="flows"> <svg-icon icon-class='time'></svg-icon> 待办</span></span>
         <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/runing?action=runing')"><span class="flows"> <svg-icon icon-class='job'></svg-icon> 在途</span></span>
         <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/cc?action=cc')"><span class="flows"><svg-icon icon-class='select'></svg-icon> 抄送</span></span>
         <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/recent?action=recent')"><span class="flows"> <svg-icon icon-class='checkbox'></svg-icon> 近期</span></span>
-        <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/complete?action=complete')"><span class="flows"> <svg-icon icon-class='code'></svg-icon> 完结</span></span>
+        <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/complete?action=complete')"><span class="flows"> <svg-icon icon-class='code'></svg-icon> 完结</span></span> -->
         <template v-if="isAdmin==true">
-          <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/flowList?action=flowList')"><span class="flows"><svg-icon icon-class='tree'></svg-icon>流程</span></span>
+          <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/system/menu')"><span class="ccfast"><svg-icon icon-class='tree-table'></svg-icon>低代码</span></span>
+          <!-- <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/flowList?action=flowList')"><span class="flows"><svg-icon icon-class='tree'></svg-icon>流程</span></span>
           <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/formList?action=formList')"><span class="flows"> <svg-icon icon-class='excel'></svg-icon> 表单</span></span>
-          <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/dbList?action=dbList')"><span class="flows"><i class="el-icon-setting"></i>数据源</span></span>
+          <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/dbList?action=dbList')"><span class="flows"><i class="el-icon-setting"></i>数据源</span></span> -->
         </template>
 
         <!--        <search id="header-search" class="right-menu-item" />-->
@@ -168,6 +169,11 @@ export default {
 .flows{
   font-size: 14px;
   color: #303133;
+}
+.ccfast{
+  font-size: 14px;
+  color: #f27123;
+  font-weight: bold;
 }
 .navbar {
   height: 50px;

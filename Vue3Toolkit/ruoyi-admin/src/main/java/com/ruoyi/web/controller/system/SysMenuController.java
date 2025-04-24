@@ -44,6 +44,12 @@ public class SysMenuController extends BaseController
         return success(menus);
     }
 
+    @GetMapping("/ccMenuId/{ccMenuId}")
+    public AjaxResult ccfastMenuId(@PathVariable String ccMenuId)
+    {
+        return success(menuService.selectMenuByCCMenuId(ccMenuId));
+    }
+
     /**
      * 根据菜单编号获取详细信息
      */

@@ -147,7 +147,8 @@ import {getJFlowToken} from "@/utils/auth";
     const url =  `${host}/#/WF/Port?DoWhat=En&EnName=TS.Port.MySetting&PKVal=${WebUser.No}&token=${getJFlowToken()}`
     return url;
   }
-  // ======================================================== 流程页面接口. =======================================================
+
+  /*************************************  流程页面接口  ******************************/
    
   /**
    * 工作处理器
@@ -214,6 +215,15 @@ import {getJFlowToken} from "@/utils/auth";
     const url = `${AppConfig.AppCenterHost}/#/WF/Port?DoWhat=Vue3Track&FK_Flow=${frmID}${paras}&token=${getJFlowToken()}`;
     return url;
   }
+
+  export function EntityBill_Search(frmID) {
+    const url = `${AppConfig.AppCenterHost}/#/WF/Port?DoWhat=EntityBill&FrmID=${frmID}&token=${getJFlowToken()}`;
+    return url;
+  }
+  export function EntityNoName_Search(frmID) {
+    const url = `${AppConfig.AppCenterHost}/#/WF/Port?DoWhat=EntityNoName&FrmID=${frmID}&token=${getJFlowToken()}`;
+    return url;
+  }
   /**
    * 单据分析
    * @param frmID 单据ID
@@ -244,5 +254,6 @@ import {getJFlowToken} from "@/utils/auth";
     const url = `${AppConfig.AppCenterHost}/#/WF/Port?DoWhat=Vue3Track&FK_Flow=${frmID}${param}&token=${getJFlowToken()}`;
     return url;
   }
+ 
 
 
