@@ -1,0 +1,11 @@
+var h=Object.defineProperty;var T=(t,o,e)=>o in t?h(t,o,{enumerable:!0,configurable:!0,writable:!0,value:e}):t[o]=e;var p=(t,o,e)=>T(t,typeof o!="symbol"?o+"":o,e);var n=(t,o,e)=>new Promise((m,a)=>{var c=i=>{try{r(e.next(i))}catch(s){a(s)}},l=i=>{try{r(e.throw(i))}catch(s){a(s)}},r=i=>i.done?m(i.value):Promise.resolve(i.value).then(c,l);r((e=e.apply(t,o)).next())});import{P as u,G as P,m as g}from"./entry/index-D1z5298x-1745570849431.js";import w from"./Dev2Interface-DJmm7FjQ.js";import"./vue-DEq9IAYv.js";import"./antd-ckt9eM7f.js";import"./GenerWorkFlowExt-B5ohJcW6.js";import"./EntityWorkID-DtFxkE_q.js";import"./FlowSort-BbUww5Kr.js";import"./DBAccess-ChCIXeJ8.js";import"./SFTable-D2AzAN7M.js";import"./SFDBSrc-BPASxEP4.js";import"./SFPara-6A-ZT6E7.js";import"./SFColumn-Du98DZbL.js";import"./DataBankBase-DjJsdIca.js";import"./MapAttr-CYrGBndL.js";import"./Events-D9tOL1Ad.js";import"./GloDBSrcHelper-CD3_17zK.js";import"./FlowAdm-DsrJBe5y.js";class E extends u{constructor(){super("GPN_StartFlow003");p(this,"Imp",`
+  #### 帮助
+   - 从其他部门的人员里导入人员，放入本部门中.
+   - 一个人拥有多个部门.
+  `);p(this,"ImpExcel",`
+  #### 帮助
+   - 从excel导入数据.
+   - 按照ccbpm的excel格式要求.
+   - 格式文件位于 .  完善测试该方法.
+
+  `);this.PageTitle="新建开票流程",this.ForEntityClassID="TS.PM.KaiPiaoSQ"}Init(){return n(this,null,function*(){this.AddGroup("A","选择方式"),this.Table("Track0","选择合同",this.HelpTodo,!1,"SELECT MyPk as No,HeTongMingChen Name,XiangMuBianHao 项目编号,XiangMuMingChen 项目名称,QianDingRiQi 签订日期,case HeTongLaiYuan when 0 then '投标' when 1 then '委托' else '其他' end  合同来源,JianSheShanWeiT 建设单位,JianSheGuanLiShanWeiT 建设管理单位,JiaFangDanWeiLianXi 甲方单位联系人 FROM PM_HTIncome ")})}GenerSorts(){return n(this,null,function*(){return Promise.resolve([])})}Save_TextBox_X(e,m,a,c,l){return n(this,null,function*(){if(e=="Track0"){const r=yield w.Node_CreateBlank("003"),i="/#/WF/MyFlow?FlowNo=003&HeTongBianHao="+a+"&WorkID="+r;return new P(g.OpenUrlByDrawer90,i,"流程")}})}}export{E as GPN_StartFlow003};

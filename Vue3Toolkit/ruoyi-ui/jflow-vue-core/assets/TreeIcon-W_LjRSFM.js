@@ -1,0 +1,1 @@
+import{ae as s,l as e}from"./vue-DEq9IAYv.js";import{bl as t}from"./entry/index-D1z5298x-1745570849431.js";import"./antd-ckt9eM7f.js";const n=({icon:r})=>r?s(r)?e(t,{icon:r,class:"mr-1"}):t:null;export{n as TreeIcon};
