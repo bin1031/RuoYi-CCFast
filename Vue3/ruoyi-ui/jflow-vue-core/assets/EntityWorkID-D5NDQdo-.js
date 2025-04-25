@@ -1,1 +1,0 @@
-import{a6 as s,a7 as o}from"./entry/index-UPvV1eud-1744855712139.js";import"./vue-DEq9IAYv.js";import"./antd-CuKVyN6-.js";class I extends s{constructor(t,e){super(t,e)}get PK(){return"WorkID"}get PKVal(){return this.WorkID}get WorkID(){return this.GetValIntByKey("WorkID")}set WorkID(t){this.SetValByKey("WorkID",t)}}class k extends o{}export{k as EntitiesWorkID,I as EntityWorkID};
