@@ -158,15 +158,42 @@ import { Admin_Frm_One, Admin_Flow_One, Menu_Admin_RptWhite, Menu_Admin_RptBlue 
    */
   export function generQuery(menuRow) {
     const menuModel = menuRow.MenuModel;
+        // Bill: '单据',
+        // RefFlow: '关联流程',
+        // SelfUrl: '自定义菜单',
+        // DictTable: '字典表',
+        // Func: '独立功能',
+        // Windows: '统计分析',
+        // StandAloneFlow: '独立流程',
+        // Tabs: '标签容器',
+        // EntityNoName: '实体'
+    const frmID = menuRow.FrmID;
     switch(menuModel) {
       case 'Bill':
-        const frmID = menuRow.FrmID;
         return `{"action":"EntityBill","frmid":"${frmID}"}`;
       case 'EntityNoName':
         return `{"action":"EntityNoName","frmid":"${frmID}"}`;
       case 'RefFlow':
         const flowNo = menuRow.FlowNo;
         return `{"action":"RefFlow","flowno":"${flowNo}"}`;
+      case 'SelfUrl':
+        const url = menuRow.Url;
+        return `{"action":"SelfUrl","url":"${url}"}`;
+      case 'DictTable':
+        const dictTable = menuRow.DictTable;
+        return `{"action":"DictTable","dictTable":"${dictTable}"}`;
+      case 'Func':
+        const func = menuRow.Func;
+        return `{"action":"Func","func":"${func}"}`;
+      case 'Windows':
+        const windows = menuRow.Windows;
+        return `{"action":"Windows","windows":"${windows}"}`;
+      case 'StandAloneFlow':
+        const standAloneFlow = menuRow.StandAloneFlow;
+        return `{"action":"StandAloneFlow","standAloneFlow":"${standAloneFlow}"}`;
+      case 'Tabs':
+        const tabs = menuRow.Tabs;
+        return `{"action":"Tabs","tabs":"${tabs}"}`;
       default:
         return '';
     }
