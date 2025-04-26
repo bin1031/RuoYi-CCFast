@@ -30,20 +30,35 @@
     <el-table v-if="refreshTable" v-loading="loading" :data="menuList" row-key="menuId"
       :default-expand-all="isExpandAll" :tree-props="{ children: 'children', hasChildren: 'hasChildren' }">
       <el-table-column prop="menuName" label="菜单名称" :show-overflow-tooltip="true" width="160"></el-table-column>
-      <el-table-column prop="icon" label="图标" align="center" width="100">
+      <el-table-column prop="icon" label="图标" align="center" width="60">
         <template slot-scope="scope">
           <svg-icon :icon-class="scope.row.icon" />
         </template>
       </el-table-column>
       <el-table-column prop="orderNum" label="排序" width="60"></el-table-column>
-      <el-table-column prop="perms" label="权限标识" :show-overflow-tooltip="true"></el-table-column>
-      <el-table-column prop="component" label="组件路径" :show-overflow-tooltip="true"></el-table-column>
+      <el-table-column prop="ccfastMenuModel" label="菜单类型" width="115">
+        <template v-if="scope.row.ccfastMenuModel != null" slot-scope="scope">
+          <el-tag type="success">{{ scope.row.ModelTip }}</el-tag>
+        </template>
+      </el-table-column>
+      <el-table-column label="运行/设计" align="center" class-name="small-padding fixed-width" width="120">
+        <template slot-scope="scope">
+          <template v-if="scope.row.menuType == 'C' && scope.row.ccfastMenuId != null">
+            <el-button size="mini" type="text" icon="el-icon-guide" @click="handleRuning(scope.row)"
+              v-hasPermi="['system:menu:run']" style="color: green;">运行</el-button>
+            <el-button size="mini" type="text" @click="handleDesign(scope.row)" v-hasPermi="['system:menu:design']"
+              style="color: goldenrod;"><svg-icon icon-class='color'></svg-icon>设计</el-button>
+          </template>
+        </template>
+      </el-table-column>
+      <el-table-column prop="perms" label="权限标识" :show-overflow-tooltip="true" width="120"></el-table-column>
+      <el-table-column prop="component" label="组件路径" :show-overflow-tooltip="true" width="150"></el-table-column>
       <el-table-column prop="status" label="状态" width="80">
         <template slot-scope="scope">
           <dict-tag :options="dict.type.sys_normal_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="创建时间" align="center" prop="createTime">
+      <el-table-column label="创建时间" align="center" prop="createTime" width="160">
         <template slot-scope="scope">
           <span>{{ parseTime(scope.row.createTime) }}</span>
         </template>
@@ -53,12 +68,6 @@
           <el-button v-if="scope.row.menuType == 'M' && scope.row.parentId == 0" size="mini" type="text"
             icon="el-icon-online" @click="handleAddCCMenu(scope.row)" v-hasPermi="['system:menu:ccmenu']"
             style="color: #f27123">插入ccfast菜单</el-button>
-          <template v-if="scope.row.menuType == 'C' && scope.row.ccfastMenuId != null">
-            <el-button size="mini" type="text" icon="el-icon-guide" @click="handleRuning(scope.row)"
-              v-hasPermi="['system:menu:run']" style="color: green;">运行</el-button>
-            <el-button size="mini" type="text" @click="handleDesign(scope.row)" v-hasPermi="['system:menu:design']"
-              style="color: goldenrod;"><svg-icon icon-class='color'></svg-icon>设计</el-button>
-          </template>
           <el-button size="mini" type="text" icon="el-icon-edit" @click="handleUpdate(scope.row)"
             v-hasPermi="['system:menu:edit']">修改</el-button>
           <el-button v-if="scope.row.menuType == 'M'" size="mini" type="text" icon="el-icon-plus"
@@ -327,9 +336,42 @@ export default {
     getList() {
       this.loading = true;
       listMenu(this.queryParams).then(response => {
-        this.menuList = this.handleTree(response.data, "menuId");
+        const data = this.handleTree(response.data, "menuId");
+        this.menuList = this.addModelTipToMenu(data);
         this.loading = false;
       });
+    },
+    addModelTipToMenu(menuData) {
+      // 定义映射关系
+      const modelTipMap = {
+        Bill: '单据',
+        RefFlow: '关联流程',
+        SelfUrl: '自定义菜单',
+        DictTable: '字典表',
+        Func: '独立功能',
+        Windows: '统计分析',
+        StandAloneFlow: '独立流程',
+        Tabs: '标签容器',
+        EntityNoName: '实体'
+      };
+    
+      // 递归处理函数
+      function processNode(node) {
+        // 检查当前节点是否需要添加ModelTip
+        if (node.ccfastMenuModel && modelTipMap[node.ccfastMenuModel]) {
+          node.ModelTip = modelTipMap[node.ccfastMenuModel];
+        }
+    
+        // 递归处理子节点
+        if (node.children && node.children.length > 0) {
+          node.children.forEach(child => processNode(child));
+        }
+      }
+    
+      // 遍历顶层菜单
+      menuData.forEach(topMenu => processNode(topMenu));
+      
+      return menuData;
     },
     /** 转换菜单数据结构 */
     normalizer(node) {
@@ -422,6 +464,7 @@ export default {
         console.log('已在若依平台创建驰骋最新菜单【', menuRow.Name, '】菜单编号【', menuRow.No, '】');
         return; // 阻止继续执行
       }
+      console.log('开始创建驰骋最新菜单【', menuRow.Name, '】菜单编号【', menuRow.No, '】');
 
       this.form.parentId = sortNo;
       this.form.orderNum = 0;
@@ -434,7 +477,7 @@ export default {
       this.form.query = generQuery(menuRow);
       this.form.ccfastMenuId = menuRow.No;
       this.form.ccfastMenuModel = menuRow.MenuModel;
-      this.icon = 'link';
+      this.form.icon = 'link';
       const addResponce = await addMenu(this.form);
       console.log('addMenu', addResponce);
       if (addResponce.code != 200) {

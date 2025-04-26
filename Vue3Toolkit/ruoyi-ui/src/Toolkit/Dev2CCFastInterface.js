@@ -164,8 +164,9 @@ import { Admin_Frm_One, Admin_Flow_One, Menu_Admin_RptWhite, Menu_Admin_RptBlue 
         return `{"action":"EntityBill","frmid":"${frmID}"}`;
       case 'EntityNoName':
         return `{"action":"EntityNoName","frmid":"${frmID}"}`;
-      case '2':
-        return `{"id": "${menuRow.No}", "name": "${menuRow.Name}"}`;
+      case 'RefFlow':
+        const flowNo = menuRow.FlowNo;
+        return `{"action":"RefFlow","flowno":"${flowNo}"}`;
       default:
         return '';
     }

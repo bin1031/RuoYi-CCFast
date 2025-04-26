@@ -16,6 +16,7 @@ import {
   Menu_Admin_Flows,
   Menu_Admin_Frms,
   EntityBill_Search,
+  Flow_Search,
   Menu_Admin_Orgs,
   Menu_Admin_DBSrc
 } from '@/Toolkit/Dev2UrlInterface';
@@ -86,13 +87,17 @@ export default {
           const id =  getRequestParams("id");
           this.url = Flow_MyFlowByFlowNo(id)
           break;
-        case 'entitybill':  //发起具体流程
+        case 'entitybill':  //单据
           const frmid = getRequestParams("frmid");
           this.url = EntityBill_Search(frmid);
           break;
-        case 'entitynoname':  //发起具体流程
+        case 'entitynoname':  //实体
           const frmid2 = getRequestParams("frmid");
           this.url = EntityBill_Search(frmid2);
+          break;
+        case 'refflow':  //关联流程
+          const flowno = getRequestParams("flowno");
+          this.url = Flow_Search(flowno);
           break;
         case 'setting':  //我的设置
           this.url = MySettingMenu()
