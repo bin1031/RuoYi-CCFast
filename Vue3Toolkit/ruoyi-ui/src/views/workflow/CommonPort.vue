@@ -2,7 +2,7 @@
   <iframe v-if="url" :src="url" scrolling="auto" frameborder="no" style="width: 100%; height: calc(100vh - 100px)" ></iframe>
 </template>
 <script>
-import { 
+import {
   Flow_MyFlowByFlowNo,
   Menu_Flow_Start,
   Menu_Flow_Todolist,
@@ -18,7 +18,7 @@ import {
   EntityBill_Search,
   Flow_Search,
   Menu_Admin_Orgs,
-  Menu_Admin_DBSrc
+  Menu_Admin_DBSrc, EntityNoName_Search
 } from '@/Toolkit/Dev2UrlInterface';
 import {getRequestParams} from "@/utils/index";
 export default {
@@ -34,6 +34,7 @@ export default {
   },
   methods: {
      InitPage  () {
+       debugger
      this.url= '';
       //方案一:通过路由直接拼接路径跳转Port页面.
       // const queryString= QueryMerge(route.query);
@@ -68,19 +69,19 @@ export default {
         case 'info':  //消息
           this.url =  Menu_Flow_Msg()
           break;
-        case 'searchAll':  //综合查询
+        case 'searchall':  //综合查询
           this.url =  Menu_Flow_Search()
           break;
-        case 'flowList':  //流程
+        case 'flowlist':  //流程
           this.url =  Menu_Admin_Flows()
           break;
-        case 'formList':  //表单
+        case 'formlist':  //表单
           this.url =  Menu_Admin_Frms()
           break;
         case 'oragn':  //组织
           this.url =  Menu_Admin_Orgs()
           break;
-        case 'dbList':  //数据源
+        case 'dblist':  //数据源
           this.url =  Menu_Admin_DBSrc()
           break;
         case 'flow':  //发起具体流程
@@ -93,7 +94,7 @@ export default {
           break;
         case 'entitynoname':  //实体
           const frmid2 = getRequestParams("frmid");
-          this.url = EntityBill_Search(frmid2);
+          this.url = EntityNoName_Search(frmid2);
           break;
         case 'refflow':  //关联流程
           const flowno = getRequestParams("flowno");
@@ -105,7 +106,7 @@ export default {
         default:
           alert('没有找到对应的页面');
           break;
-           
+
       }
       console.log(this.url);
     }
