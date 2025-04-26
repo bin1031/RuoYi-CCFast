@@ -2,16 +2,10 @@
 branches: {
   }
 fileChange:
-  /Vue3Toolkit:
-    newFile: !uuid '9c65470bdc78857a4ec6d2f9784ccfb46bb4a376'
-    oldFile: !uuid '906ad170167218c26da58ce8768e75190829a3d2'
-  /Vue3Toolkit/ruoyi-ui:
-    newFile: !uuid '08ef4fbf61a417045f1f6cc5dbe0fad695305c8c'
-    oldFile: !uuid 'f46670897177b81ee54516cf5840f65a01d5ef53'
-  /Vue3Toolkit/ruoyi-ui/package.json:
-    newFile: !uuid '7cf76f3b975cc0682565b422c561d6f00ec96900'
-    oldFile: !uuid '3018c7d4a11c7b569674aacd8b1b5360b3d443dd'
-gitCommitId: !uuid '64842e5b5e903b3470e97f009fe31c45113a2298'
+  /README.md:
+    newFile: !uuid 'd461ac2a26d759f7f9577147495510bf4b4dc1db'
+    oldFile: !uuid '4dfddb01a0e54ba0ec6beaf409a42e95af6d406d'
+gitCommitId: !uuid '87d2f83accfa6b899ae3d74f8991fb2aa9934830'
 renames: {
   }
-revisionId: 415
+revisionId: 416
