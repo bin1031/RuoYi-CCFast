@@ -1,5 +1,5 @@
 #### 演示地址
-- http://ruoyi-jflow.ccbpm.cn/
+- http://ry.ccbpm.cn/
 #### 如何安装？
 - 启动文档:  https://gitee.com/opencc/RuoYi-JFlow/wikis/pages/preview?sort_id=9324287&doc_id=1983176
 - 技术文档: http://doc.ccbpm.cn
