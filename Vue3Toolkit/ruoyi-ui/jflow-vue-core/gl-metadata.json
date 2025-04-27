@@ -1,5 +1,11 @@
 [
   {
+    "classId": "GL_UIContralSetting",
+    "pageTitle": "控件设置",
+    "className": "GL_UIContralSetting",
+    "filePath": "src/bp/sys/GL_UIContralSetting.ts"
+  },
+  {
     "classId": "GL_NearOK",
     "pageTitle": "近期成交",
     "className": "GL_NearOK",
@@ -22,12 +28,6 @@
     "pageTitle": "发起流程",
     "className": "GL_StartNBPort",
     "filePath": "src/App/NBPort/GL_StartNBPort.ts"
-  },
-  {
-    "classId": "GL_UIContralSetting",
-    "pageTitle": "控件设置",
-    "className": "GL_UIContralSetting",
-    "filePath": "src/bp/sys/GL_UIContralSetting.ts"
   },
   {
     "classId": "GL_DictStart",
@@ -450,6 +450,12 @@
     "filePath": "src/CCFast/CCBill/WorkOpt/GL_BillCheck.ts"
   },
   {
+    "classId": "GL_VSTOFrm",
+    "pageTitle": "VSTO表单",
+    "className": "GL_VSTOFrm",
+    "filePath": "src/WF/Admin/DesignerVSTO/GL_VSTOFrm.ts"
+  },
+  {
     "classId": "GL_BatchFlow",
     "pageTitle": "流程设计",
     "className": "GL_BatchFlow",
@@ -460,12 +466,6 @@
     "pageTitle": "流程检查",
     "className": "GL_FlowCheckInfo",
     "filePath": "src/WF/Admin/FlowDesigner/GL_FlowCheckInfo.ts"
-  },
-  {
-    "classId": "GL_VSTOFrm",
-    "pageTitle": "VSTO表单",
-    "className": "GL_VSTOFrm",
-    "filePath": "src/WF/Admin/DesignerVSTO/GL_VSTOFrm.ts"
   },
   {
     "classId": "GL_NewEnum",

@@ -1,0 +1,1 @@
+import{aC as e}from"./entry/index-B5LEtuKi-1745719132088.js";const t={name:"AccepterOfOrg"};function r(_,c,n,a,p,s){return null}const o=e(t,[["render",r]]),l=Object.freeze(Object.defineProperty({__proto__:null,default:o},Symbol.toStringTag,{value:"Module"}));export{l as _};
