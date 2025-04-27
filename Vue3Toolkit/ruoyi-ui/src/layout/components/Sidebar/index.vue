@@ -1,7 +1,8 @@
 <template>
+
     <div :class="{'has-logo':showLogo}" :style="{ backgroundColor: settings.sideTheme === 'theme-dark' ? variables.menuBackground : variables.menuLightBackground }">
-        <logo v-if="showLogo" :collapse="isCollapse" />
-        <el-scrollbar :class="settings.sideTheme" wrap-class="scrollbar-wrapper">
+      <logo v-if="showLogo" :collapse="isCollapse" />
+      <el-scrollbar :class="settings.sideTheme" wrap-class="scrollbar-wrapper">
             <el-menu
                 :default-active="activeMenu"
                 :collapse="isCollapse"
@@ -34,6 +35,9 @@ export default {
     computed: {
         ...mapState(["settings"]),
         ...mapGetters(["sidebarRouters", "sidebar"]),
+      sideTheme() {
+        return this.$store.state.settings.sideTheme
+      },
         activeMenu() {
             const route = this.$route;
             const { meta, path } = route;

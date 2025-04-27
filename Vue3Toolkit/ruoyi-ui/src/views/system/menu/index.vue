@@ -267,7 +267,7 @@ import { listMenu, getMenu, delMenu, addMenu, updateMenu, getCCFastMenu } from "
 import Treeselect from "@riophae/vue-treeselect";
 import "@riophae/vue-treeselect/dist/vue-treeselect.css";
 import IconSelect from "@/components/IconSelect";
-import { 
+import {
   generQuery,
   Open_GPN_Menus,
   Menu_Designer_Url,
@@ -345,7 +345,7 @@ export default {
       // 定义映射关系
       const modelTipMap = {
         Bill: '单据',
-        RefFlow: '关联流程',
+        RefFlow: '流程',
         SelfUrl: '自定义菜单',
         DictTable: '字典表',
         Func: '独立功能',
@@ -354,23 +354,23 @@ export default {
         Tabs: '标签容器',
         EntityNoName: '实体'
       };
-    
+
       // 递归处理函数
       function processNode(node) {
         // 检查当前节点是否需要添加ModelTip
         if (node.ccfastMenuModel && modelTipMap[node.ccfastMenuModel]) {
           node.ModelTip = modelTipMap[node.ccfastMenuModel];
         }
-    
+
         // 递归处理子节点
         if (node.children && node.children.length > 0) {
           node.children.forEach(child => processNode(child));
         }
       }
-    
+
       // 遍历顶层菜单
       menuData.forEach(topMenu => processNode(topMenu));
-      
+
       return menuData;
     },
     /** 转换菜单数据结构 */

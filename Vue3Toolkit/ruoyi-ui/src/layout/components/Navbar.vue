@@ -15,12 +15,13 @@
         <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/recent?action=recent')"><span class="flows"> <svg-icon icon-class='checkbox'></svg-icon> 近期</span></span>
         <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/complete?action=complete')"><span class="flows"> <svg-icon icon-class='code'></svg-icon> 完结</span></span>
         <template v-if="isAdmin==true">
-          <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/flowList?action=flowList')"><span class="flows"><svg-icon icon-class='tree'></svg-icon>流程</span></span>
-          <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/formList?action=formList')"><span class="flows"> <svg-icon icon-class='excel'></svg-icon> 表单</span></span>
-          <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/dbList?action=dbList')"><span class="flows"><i class="el-icon-setting"></i>数据源</span></span>
-        </template>
+         <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/system/menu')"><span class="ccfast"><svg-icon icon-class='tree-table'></svg-icon>低代码</span></span>
+        <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/flowList?action=flowList')"><span class="flows"><svg-icon icon-class='tree'></svg-icon>流程</span></span>
+        <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/formList?action=formList')"><span class="flows"> <svg-icon icon-class='excel'></svg-icon> 表单</span></span>
+        <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/dbList?action=dbList')"><span class="flows"><i class="el-icon-setting"></i>数据源</span></span>
+      </template>
 
-        <!--        <search id="header-search" class="right-menu-item" />-->
+<!--        <search id="header-search" class="right-menu-item" />-->
         <!--        <el-tooltip content="源码地址" effect="dark" placement="bottom">-->
         <!--          <ruo-yi-git id="ruoyi-git" class="right-menu-item hover-effect" />-->
         <!--        </el-tooltip>-->
@@ -49,12 +50,7 @@
           <el-dropdown-item @click.native="setting = true">
             <span>布局设置</span>
           </el-dropdown-item>
-          <el-dropdown-item  @click.native="yuanma" >
-            <span>源码地址</span>
-          </el-dropdown-item>
-          <el-dropdown-item  @click.native="wendang" >
-            <span>文档地址</span>
-          </el-dropdown-item>
+
           <el-dropdown-item divided @click.native="logout">
             <span>退出登录</span>
           </el-dropdown-item>
@@ -229,7 +225,11 @@ export default {
         }
       }
     }
-
+    .ccfast{
+      font-size: 14px;
+      color: #f27123;
+      font-weight: bold;
+    }
     .avatar-container {
       margin-right: 30px;
 
@@ -251,6 +251,7 @@ export default {
           top: 25px;
           font-size: 12px;
         }
+
       }
     }
   }
