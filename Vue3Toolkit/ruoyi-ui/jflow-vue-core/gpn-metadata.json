@@ -66,18 +66,6 @@
     "filePath": "src/CCFast/GPM/GPN_System.ts"
   },
   {
-    "classId": "GPN_EntityExportExcel",
-    "pageTitle": "导出",
-    "className": "GPN_EntityExportExcel",
-    "filePath": "src/WF/Comm/GPN_EntityExportExcel.ts"
-  },
-  {
-    "classId": "GPN_ImpTSEntity",
-    "pageTitle": "导入实体数据",
-    "className": "GPN_ImpTSEntity",
-    "filePath": "src/WF/Comm/GPN_ImpTSEntity.ts"
-  },
-  {
     "classId": "GPN_AIFrm",
     "pageTitle": "AI表单",
     "className": "GPN_AIFrm",
@@ -88,6 +76,18 @@
     "pageTitle": "表单AI白色大屏",
     "className": "GPN_AIRpt",
     "filePath": "src/WF/Admin/GPN_AIRpt.ts"
+  },
+  {
+    "classId": "GPN_EntityExportExcel",
+    "pageTitle": "导出",
+    "className": "GPN_EntityExportExcel",
+    "filePath": "src/WF/Comm/GPN_EntityExportExcel.ts"
+  },
+  {
+    "classId": "GPN_ImpTSEntity",
+    "pageTitle": "导入实体数据",
+    "className": "GPN_ImpTSEntity",
+    "filePath": "src/WF/Comm/GPN_ImpTSEntity.ts"
   },
   {
     "classId": "GPN_DtlImpExcel",
@@ -126,18 +126,6 @@
     "filePath": "src/App/HR/Organization/GPN_HROrg.ts"
   },
   {
-    "classId": "GPN_StartFlow004",
-    "pageTitle": "新建主营分包流程",
-    "className": "GPN_StartFlow004",
-    "filePath": "src/App/PrjAdmin/HeTongFB/GPN_StartFlow004.ts"
-  },
-  {
-    "classId": "GPN_StartFlow006",
-    "pageTitle": "新建主营分包流程",
-    "className": "GPN_StartFlow006",
-    "filePath": "src/App/PrjAdmin/HeTongFB/GPN_StartFlow006.ts"
-  },
-  {
     "classId": "GPN_StartFlowHT",
     "pageTitle": "新建收入合同",
     "className": "GPN_StartFlowHT",
@@ -150,10 +138,16 @@
     "filePath": "src/App/PrjAdmin/HeTong/GPN_StartFlowZHT.ts"
   },
   {
-    "classId": "GPN_StartFlow003",
-    "pageTitle": "新建开票流程",
-    "className": "GPN_StartFlow003",
-    "filePath": "src/App/PrjAdmin/KaiPiao/GPN_StartFlow003.ts"
+    "classId": "GPN_StartFlow004",
+    "pageTitle": "新建主营分包流程",
+    "className": "GPN_StartFlow004",
+    "filePath": "src/App/PrjAdmin/HeTongFB/GPN_StartFlow004.ts"
+  },
+  {
+    "classId": "GPN_StartFlow006",
+    "pageTitle": "新建主营分包流程",
+    "className": "GPN_StartFlow006",
+    "filePath": "src/App/PrjAdmin/HeTongFB/GPN_StartFlow006.ts"
   },
   {
     "classId": "GPN_ImpPMTSEntity",
@@ -162,10 +156,10 @@
     "filePath": "src/App/PrjAdmin/Import/GPN_ImpPMTSEntity.ts"
   },
   {
-    "classId": "GPN_StartFlow009",
-    "pageTitle": "非轨道收入子项确认",
-    "className": "GPN_StartFlow009",
-    "filePath": "src/App/PrjAdmin/XiangMuHS/GPN_StartFlow009.ts"
+    "classId": "GPN_StartFlow003",
+    "pageTitle": "新建开票流程",
+    "className": "GPN_StartFlow003",
+    "filePath": "src/App/PrjAdmin/KaiPiao/GPN_StartFlow003.ts"
   },
   {
     "classId": "GPN_StartFlow001",
@@ -190,6 +184,12 @@
     "pageTitle": "项目总工作量变更审批表",
     "className": "GPN_StartZGZLBG",
     "filePath": "src/App/PrjAdmin/XiangMu/GPN_StartZGZLBG.ts"
+  },
+  {
+    "classId": "GPN_StartFlow009",
+    "pageTitle": "非轨道收入子项确认",
+    "className": "GPN_StartFlow009",
+    "filePath": "src/App/PrjAdmin/XiangMuHS/GPN_StartFlow009.ts"
   },
   {
     "classId": "GPN_DeptFrms",
@@ -282,12 +282,6 @@
     "filePath": "src/CCFast/CCBill/hooks/GPN_GenerNo.ts"
   },
   {
-    "classId": "GPN_Menu",
-    "pageTitle": "新建菜单",
-    "className": "GPN_Menu",
-    "filePath": "src/CCFast/GPM/CCMenu/GPN_Menu.ts"
-  },
-  {
     "classId": "GPN_BillRecJuggle",
     "pageTitle": "数据篡改",
     "className": "GPN_BillRecJuggle",
@@ -304,6 +298,12 @@
     "pageTitle": "新建权限",
     "className": "GPN_PCenter",
     "filePath": "src/CCFast/GPM/PCenter/GPN_PCenter.ts"
+  },
+  {
+    "classId": "GPN_Menu",
+    "pageTitle": "新建菜单",
+    "className": "GPN_Menu",
+    "filePath": "src/CCFast/GPM/CCMenu/GPN_Menu.ts"
   },
   {
     "classId": "GPN_WindowDBSrc",
@@ -324,34 +324,10 @@
     "filePath": "src/CCFast/Windows/Admin/GPN_Windows.ts"
   },
   {
-    "classId": "GPN_Auther",
-    "pageTitle": "新增授权人",
-    "className": "GPN_Auther",
-    "filePath": "src/WF/Comm/Setting/GPN_Auther.ts"
-  },
-  {
-    "classId": "GPN_SelfMenu",
-    "pageTitle": "常用菜单",
-    "className": "GPN_SelfMenu",
-    "filePath": "src/WF/Comm/Setting/GPN_SelfMenu.ts"
-  },
-  {
-    "classId": "GPN_WorkShift",
-    "pageTitle": "工作移交",
-    "className": "GPN_WorkShift",
-    "filePath": "src/WF/Comm/Setting/GPN_WorkShift.ts"
-  },
-  {
-    "classId": "GPN_WorkShiftBatch",
-    "pageTitle": "工作批量移交",
-    "className": "GPN_WorkShiftBatch",
-    "filePath": "src/WF/Comm/Setting/GPN_WorkShiftBatch.ts"
-  },
-  {
-    "classId": "GPN_NewFrmEle",
-    "pageTitle": "新建表单元素",
-    "className": "GPN_NewFrmEle",
-    "filePath": "src/WF/Admin/ChapterFrmDesigner/GPN_NewFrmEle.ts"
+    "classId": "GPN_Cond",
+    "pageTitle": "新建条件/表达式",
+    "className": "GPN_Cond",
+    "filePath": "src/WF/Admin/Cond2020/GPN_Cond.ts"
   },
   {
     "classId": "GPN_VSTONewField",
@@ -360,28 +336,10 @@
     "filePath": "src/WF/Admin/DesignerVSTO/GPN_VSTONewField.ts"
   },
   {
-    "classId": "GPN_Cond",
-    "pageTitle": "新建条件/表达式",
-    "className": "GPN_Cond",
-    "filePath": "src/WF/Admin/Cond2020/GPN_Cond.ts"
-  },
-  {
-    "classId": "GPN_AIFlow",
-    "pageTitle": "AI流程",
-    "className": "GPN_AIFlow",
-    "filePath": "src/WF/Admin/FoolFormDesigner/GPN_AIFlow.ts"
-  },
-  {
-    "classId": "GPN_AIFlowCheck",
-    "pageTitle": "AI流程检查",
-    "className": "GPN_AIFlowCheck",
-    "filePath": "src/WF/Admin/FoolFormDesigner/GPN_AIFlowCheck.ts"
-  },
-  {
-    "classId": "GPN_AIFlowNew",
-    "pageTitle": "AI流程",
-    "className": "GPN_AIFlowNew",
-    "filePath": "src/WF/Admin/FoolFormDesigner/GPN_AIFlowNew.ts"
+    "classId": "GPN_NewFrmEle",
+    "pageTitle": "新建表单元素",
+    "className": "GPN_NewFrmEle",
+    "filePath": "src/WF/Admin/ChapterFrmDesigner/GPN_NewFrmEle.ts"
   },
   {
     "classId": "GPN_ImpFlow",
@@ -400,6 +358,24 @@
     "pageTitle": "新建流程",
     "className": "GPN_NewFlowOfSaaS",
     "filePath": "src/WF/Admin/FlowLogic/GPN_NewFlowOfSaaS.ts"
+  },
+  {
+    "classId": "GPN_AIFlow",
+    "pageTitle": "AI流程",
+    "className": "GPN_AIFlow",
+    "filePath": "src/WF/Admin/FoolFormDesigner/GPN_AIFlow.ts"
+  },
+  {
+    "classId": "GPN_AIFlowCheck",
+    "pageTitle": "AI流程检查",
+    "className": "GPN_AIFlowCheck",
+    "filePath": "src/WF/Admin/FoolFormDesigner/GPN_AIFlowCheck.ts"
+  },
+  {
+    "classId": "GPN_AIFlowNew",
+    "pageTitle": "AI流程",
+    "className": "GPN_AIFlowNew",
+    "filePath": "src/WF/Admin/FoolFormDesigner/GPN_AIFlowNew.ts"
   },
   {
     "classId": "GPN_Ath",
@@ -528,6 +504,30 @@
     "filePath": "src/WF/Admin/Organization/GPN_TeamEmp.ts"
   },
   {
+    "classId": "GPN_Auther",
+    "pageTitle": "新增授权人",
+    "className": "GPN_Auther",
+    "filePath": "src/WF/Comm/Setting/GPN_Auther.ts"
+  },
+  {
+    "classId": "GPN_SelfMenu",
+    "pageTitle": "常用菜单",
+    "className": "GPN_SelfMenu",
+    "filePath": "src/WF/Comm/Setting/GPN_SelfMenu.ts"
+  },
+  {
+    "classId": "GPN_WorkShift",
+    "pageTitle": "工作移交",
+    "className": "GPN_WorkShift",
+    "filePath": "src/WF/Comm/Setting/GPN_WorkShift.ts"
+  },
+  {
+    "classId": "GPN_WorkShiftBatch",
+    "pageTitle": "工作批量移交",
+    "className": "GPN_WorkShiftBatch",
+    "filePath": "src/WF/Comm/Setting/GPN_WorkShiftBatch.ts"
+  },
+  {
     "classId": "GPN_FlowDataRecJuggle",
     "pageTitle": "数据篡改",
     "className": "GPN_FlowDataRecJuggle",
@@ -594,30 +594,6 @@
     "filePath": "src/CCFast/GPM/CCMenu/third/GPN_MenuRuoYi.ts"
   },
   {
-    "classId": "GPN_CCRole",
-    "pageTitle": "新建抄送规则",
-    "className": "GPN_CCRole",
-    "filePath": "src/WF/Admin/AttrNode/CCRole/GPN_CCRole.ts"
-  },
-  {
-    "classId": "GPN_PushMsg",
-    "pageTitle": "推送对象选择方式",
-    "className": "GPN_PushMsg",
-    "filePath": "src/WF/Admin/AttrNode/NodeMsg/GPN_PushMsg.ts"
-  },
-  {
-    "classId": "GPN_NewSubFlow",
-    "pageTitle": "新建子流程",
-    "className": "GPN_NewSubFlow",
-    "filePath": "src/WF/Admin/AttrNode/SubFlow/GPN_NewSubFlow.ts"
-  },
-  {
-    "classId": "GPN_CopyTurnCond",
-    "pageTitle": "复制转向条件",
-    "className": "GPN_CopyTurnCond",
-    "filePath": "src/WF/Admin/AttrNode/TurnTo/GPN_CopyTurnCond.ts"
-  },
-  {
     "classId": "GPN_ImpFlowData",
     "pageTitle": "流程数据导入",
     "className": "GPN_ImpFlowData",
@@ -670,6 +646,30 @@
     "pageTitle": "新建数据同步",
     "className": "GPN_SyncData",
     "filePath": "src/WF/Admin/AttrFlow/SyncData/GPN_SyncData.ts"
+  },
+  {
+    "classId": "GPN_CCRole",
+    "pageTitle": "新建抄送规则",
+    "className": "GPN_CCRole",
+    "filePath": "src/WF/Admin/AttrNode/CCRole/GPN_CCRole.ts"
+  },
+  {
+    "classId": "GPN_PushMsg",
+    "pageTitle": "推送对象选择方式",
+    "className": "GPN_PushMsg",
+    "filePath": "src/WF/Admin/AttrNode/NodeMsg/GPN_PushMsg.ts"
+  },
+  {
+    "classId": "GPN_NewSubFlow",
+    "pageTitle": "新建子流程",
+    "className": "GPN_NewSubFlow",
+    "filePath": "src/WF/Admin/AttrNode/SubFlow/GPN_NewSubFlow.ts"
+  },
+  {
+    "classId": "GPN_CopyTurnCond",
+    "pageTitle": "复制转向条件",
+    "className": "GPN_CopyTurnCond",
+    "filePath": "src/WF/Admin/AttrNode/TurnTo/GPN_CopyTurnCond.ts"
   },
   {
     "classId": "GPN_FrmExpImp",
@@ -744,12 +744,6 @@
     "filePath": "src/WF/Admin/FrmLogic/SFDBSrc/GPN_SFDBSrc.ts"
   },
   {
-    "classId": "GPN_SFSearch",
-    "pageTitle": "创建查询",
-    "className": "GPN_SFSearch",
-    "filePath": "src/WF/Admin/FrmLogic/SFSearch/GPN_SFSearch.ts"
-  },
-  {
     "classId": "GPN_SFProc",
     "pageTitle": "创建过程",
     "className": "GPN_SFProc",
@@ -768,16 +762,22 @@
     "filePath": "src/WF/Admin/FrmLogic/SFTable/GPN_SFTableWebApiPara.ts"
   },
   {
-    "classId": "GPN_Signature",
-    "pageTitle": "字段签名",
-    "className": "GPN_Signature",
-    "filePath": "src/WF/Admin/FrmLogic/Signature/GPN_Signature.ts"
+    "classId": "GPN_SFSearch",
+    "pageTitle": "创建查询",
+    "className": "GPN_SFSearch",
+    "filePath": "src/WF/Admin/FrmLogic/SFSearch/GPN_SFSearch.ts"
   },
   {
     "classId": "GPN_Enum",
     "pageTitle": "新建枚举",
     "className": "GPN_Enum",
     "filePath": "src/WF/Admin/FrmLogic/SysEnum/GPN_Enum.ts"
+  },
+  {
+    "classId": "GPN_Signature",
+    "pageTitle": "字段签名",
+    "className": "GPN_Signature",
+    "filePath": "src/WF/Admin/FrmLogic/Signature/GPN_Signature.ts"
   },
   {
     "classId": "GPN_EditDepts",

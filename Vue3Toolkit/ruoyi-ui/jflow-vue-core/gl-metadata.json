@@ -1,5 +1,11 @@
 [
   {
+    "classId": "GL_UIContralSetting",
+    "pageTitle": "控件设置",
+    "className": "GL_UIContralSetting",
+    "filePath": "src/bp/sys/GL_UIContralSetting.ts"
+  },
+  {
     "classId": "GL_NearOK",
     "pageTitle": "近期成交",
     "className": "GL_NearOK",
@@ -34,12 +40,6 @@
     "pageTitle": "打印",
     "className": "GL_Printer",
     "filePath": "src/CCFast/CCBill/GL_Printer.ts"
-  },
-  {
-    "classId": "GL_UIContralSetting",
-    "pageTitle": "控件设置",
-    "className": "GL_UIContralSetting",
-    "filePath": "src/bp/sys/GL_UIContralSetting.ts"
   },
   {
     "classId": "GL_AuthorList",
@@ -468,16 +468,22 @@
     "filePath": "src/WF/Admin/FlowDesigner/GL_FlowCheckInfo.ts"
   },
   {
+    "classId": "GL_NewEnum",
+    "pageTitle": "枚举字段",
+    "className": "GL_NewEnum",
+    "filePath": "src/WF/Admin/FrmLogic/GL_NewEnum.ts"
+  },
+  {
     "classId": "GL_SelectDeptLogin",
     "pageTitle": "切换组织",
     "className": "GL_SelectDeptLogin",
     "filePath": "src/WF/Admin/Organization/GL_SelectDeptLogin.ts"
   },
   {
-    "classId": "GL_NewEnum",
-    "pageTitle": "枚举字段",
-    "className": "GL_NewEnum",
-    "filePath": "src/WF/Admin/FrmLogic/GL_NewEnum.ts"
+    "classId": "GL_Methods",
+    "pageTitle": "系统工具",
+    "className": "GL_Methods",
+    "filePath": "src/WF/Admin/System/GL_Methods.ts"
   },
   {
     "classId": "GL_SearchLinkField",
