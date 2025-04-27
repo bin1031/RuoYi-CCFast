@@ -3,15 +3,24 @@ branches: {
   }
 fileChange:
   /Vue3Toolkit:
-    newFile: !uuid 'b84e2b91ed59417bd1cfd3ce0102faed1d56fa70'
-    oldFile: !uuid '4db48363c0da2e3f55556ec4db8638218c7e55e3'
-  /Vue3Toolkit/sql:
-    newFile: !uuid '1024b331a70baebd23f5bcd3b49c44075142d684'
-    oldFile: !uuid 'ed05d1ff87eaaf7e0549e19f0c9a30e5011e0185'
-  /Vue3Toolkit/sql/ruoyijflowvue3_rel_Mysql8.0.sql:
-    newFile: null
-    oldFile: !uuid '3396f8ed059f1d0a63d8ddc0cbb121da5a49d61c'
-gitCommitId: !uuid '5c7e1f1f93264e1e65274268464fe16bb7987bc0'
+    newFile: !uuid '4f39ad66ac94eb80630c5f5258dce8850a7d1265'
+    oldFile: !uuid 'b84e2b91ed59417bd1cfd3ce0102faed1d56fa70'
+  /Vue3Toolkit/ruoyi-admin:
+    newFile: !uuid '5ba2d03616422105014a4815b44b351078aed4ee'
+    oldFile: !uuid '01496105280e3e21dec067e2b25557b1ded76c1b'
+  /Vue3Toolkit/ruoyi-admin/src:
+    newFile: !uuid '79dc2c4e3e5b760aea187ab0f607c9970ac5ea68'
+    oldFile: !uuid '2cb9882cb557b7b1dd1efed745ea8935fbfaf090'
+  /Vue3Toolkit/ruoyi-admin/src/main:
+    newFile: !uuid '53cbc41b4ff72a6c42aeeb9940011926fc4752ba'
+    oldFile: !uuid '55ae371e7dbbdada78318137cf1cb70b97826a97'
+  /Vue3Toolkit/ruoyi-admin/src/main/resources:
+    newFile: !uuid 'ff8d14a04ec94f898febe0f96e064dc97a9d869e'
+    oldFile: !uuid '47c4e602e09ef746023604bd59ce8ca5a4336a24'
+  /Vue3Toolkit/ruoyi-admin/src/main/resources/application-druid.yml:
+    newFile: !uuid 'fc4956dbbef0c9fe000b14664847997f4ae1586f'
+    oldFile: !uuid '6fca40d5ae3fe3d7d3b1cb8e4c080babbb4fa20a'
+gitCommitId: !uuid 'b77c9bb689bab7812bea8fef155a10190171b0d4'
 renames: {
   }
-revisionId: 419
+revisionId: 420
