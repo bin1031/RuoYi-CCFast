@@ -1,0 +1,1 @@
+import{y as f}from"./entry/index-DnhXABIT-1745717015487.js";import{u as m}from"./vue-DLQVkvFQ.js";import"./antd-Dk_xkhQn.js";function w(o,e){function i(n,t){const{striped:u,rowClassName:s}=m(o),r=[];return u&&r.push((t||0)%2===1?`${e}-row__striped`:""),s&&f(s)&&r.push(s(n,t)),r.filter(a=>!!a).join(" ")}return{getRowClassName:i}}export{w as useTableStyle};
