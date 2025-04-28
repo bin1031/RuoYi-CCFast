@@ -15,6 +15,7 @@ import java.math.BigDecimal;
 import java.net.URI;
 import java.sql.*;
 import java.util.*;
+import java.util.Date;
 
 import static bp.da.DBType.*;
 import static bp.sys.DBSrcType.Oracle;
@@ -399,6 +400,7 @@ public class SFDBSrc extends EntityNoName
 			case DBSrcType.GBASE8CByOracle:
 			case DBSrcType.GBASE8CByMySQL:
 			case DBSrcType.GBASE8A:
+			case DBSrcType.PostgreSQL:
 				conn =this.getConnection();
 				try{
 					stmt = conn.createStatement();// 创建用于执行静态sql语句的Statement对象，st属局部变量
@@ -415,7 +417,47 @@ public class SFDBSrc extends EntityNoName
 				throw new Exception("err@没有处理数据库"+this.getDBSrcType()+"类型");
 		}
 	}
+	public final int RunSQL(String sql, Paras paras) throws Exception {
+		int i =0;
+		Connection conn = null;
+		Statement stmt = null;
+		switch(this.getDBSrcType()){
+			case bp.sys.DBSrcType.local:
+				return DBAccess.RunSQL(sql,paras);
+			case Oracle:
+			case bp.sys.DBSrcType.DM:
+			case bp.sys.DBSrcType.KingBaseR3:
+			case bp.sys.DBSrcType.KingBaseR6:
+			case bp.sys.DBSrcType.MySQL:
+			case bp.sys.DBSrcType.MSSQL:
+			case DBSrcType.GBASE8CByOracle:
+			case DBSrcType.GBASE8CByMySQL:
+			case DBSrcType.GBASE8A:
+			case DBSrcType.PostgreSQL:
+				conn =this.getConnection();
+				try{
+					NamedParameterStatement pstmt = null;
+					if (null != paras && paras.size() > 0) {
+						pstmt = new NamedParameterStatement(conn, sql);
+						PrepareCommand(pstmt, paras);
+						i = pstmt.executeUpdate();
 
+					} else {
+						stmt = conn.createStatement();// 创建用于执行静态sql语句的Statement对象，st属局部变量
+						i = stmt.executeUpdate(sql);
+					}
+					return i;
+				}catch (Exception ex) {
+					String msg = "@运行外部数据"+this.getDBName()+"SQL报错。\n  @SQL: " + sql  + "\n  @Param: " + paras.getDebugInfo()+ "\n  @异常信息: " + StringUtils.replace(ex.getMessage(), "\n", " ");
+					Log.DefaultLogWriteLineError(msg);
+					throw new RuntimeException(msg, ex);
+				}finally {
+					closeAll(conn,stmt,null);
+				}
+			default:
+				throw new Exception("err@没有处理数据库"+this.getDBSrcType()+"类型");
+		}
+	}
 	/**
 	 * 解析连接字符
 	 * @return
@@ -469,7 +511,7 @@ public class SFDBSrc extends EntityNoName
 					System.out.println("找不到驱动程序类 ，加载驱动失败！");
 					e.printStackTrace() ;
 				}
-				url="jdbc:sqlserver://" + ip+":"+port+"/"+dbname+";useLOBs=false";
+				url="jdbc:sqlserver://" + ip+":"+port+";databaseName="+dbname+";useLOBs=false";
 				break;
 			case bp.sys.DBSrcType.Oracle:
 				try{
@@ -660,6 +702,7 @@ public class SFDBSrc extends EntityNoName
 			case DBSrcType.GBASE8CByOracle:
 			case DBSrcType.GBASE8CByMySQL:
 			case DBSrcType.GBASE8A:
+			case DBSrcType.PostgreSQL:
 				conn =this.getConnection();
 				try{
 					DataTable oratb = new DataTable("otb");
@@ -758,7 +801,7 @@ public class SFDBSrc extends EntityNoName
 		}
 
 	}
-	private static void PrepareCommand(NamedParameterStatement ps, Paras params) throws Exception {
+	private final void PrepareCommand(NamedParameterStatement ps, Paras params) throws Exception {
 		if (null == params || params.size() <= 0) {
 			return;
 		}
@@ -777,18 +820,15 @@ public class SFDBSrc extends EntityNoName
 				} else if (para.DAType == Long.class) {
 					ps.setLong(para.ParaName, (Long) para.val);
 				} else if (para.DAType == Integer.class) {
-					// if ("".equals(para.val))
-					// para.val = "0";
-					ps.setInt(para.ParaName,
-							para.val instanceof String ? Integer.parseInt("" + para.val) : (Integer) para.val);
+					ps.setInt(para.ParaName, (int)para.val);
 				} else if (para.DAType == Float.class) {
 					ps.setFloat(para.ParaName, (Float) para.val);
 				} else if (para.DAType == Double.class) {
 					ps.setDouble(para.ParaName, (Double) para.val);
 				} else if (para.DAType == BigDecimal.class) {
 					ps.setBigDecimal(para.ParaName, (BigDecimal) para.val);
-				} else if (para.DAType == java.util.Date.class) {
-					java.util.Date date = (java.util.Date) para.val;
+				} else if (para.DAType == Date.class) {
+					Date date = (Date) para.val;
 					if (date == null) {
 						ps.setDate(para.ParaName, null);
 					} else {
@@ -796,6 +836,11 @@ public class SFDBSrc extends EntityNoName
 					}
 				} else if (para.DAType == Boolean.class) {
 					ps.setBoolean(para.ParaName, (Boolean) para.val);
+				}else if (para.DAType == ArrayList.class){
+					if(this.getHisDBType() == MSSQL)
+						ps.setObject(para.ParaName, null, Types.INTEGER);
+					else
+						ps.setNull(para.ParaName, Types.NULL);
 				}
 			}
 		} catch (SQLException ex) {
@@ -819,6 +864,7 @@ public class SFDBSrc extends EntityNoName
 			case DBSrcType.GBASE8CByOracle:
 			case DBSrcType.GBASE8CByMySQL:
 			case DBSrcType.GBASE8A:
+			case DBSrcType.PostgreSQL:
 				conn =this.getConnection();
 				try{
 					DataTable oratb = new DataTable("otb");
@@ -879,55 +925,424 @@ public class SFDBSrc extends EntityNoName
 	 @param objName 表/视图 名称
 	 @return 如果不存在，返回null，否则返回对象的类型：TABLE(表)、VIEW(视图)、PROCEDURE(存储过程，判断不完善)、OTHER(其他类型)
 	*/
-	public final String IsExistsObj(String objName) throws Exception {
-		String sql = "";
-		DataTable dt = null;
+	public final boolean IsExitsObject(String objName) throws Exception {
+		if(this.getDBSrcType().equals(bp.sys.DBSrcType.local))
+			return DBAccess.IsExitsObject(objName);
 
-		switch (this.getDBSrcType())
-		{
-			case bp.sys.DBSrcType.local:
-				sql = GetIsExitsSQL(DBAccess.getAppCenterDBType(), objName, SystemConfig.getAppCenterDBDatabase() .toString());
-				dt = DBAccess.RunSQLReturnTable(sql);
+		String sql = GetIsExitsSQL(this.getHisDBType(), objName, this.getDBName());
+		DataTable dt = RunSQLReturnTable(sql);
+
+		return dt.Rows.size() == 0 ? false : true;
+	}
+	public final boolean IsView(String tabelOrViewName) throws Exception {
+		String sql = "";
+		Paras paras = new Paras();
+		paras.Add("v", tabelOrViewName.toUpperCase());
+		switch (this.getHisDBType()) {
+			case Oracle:
+				sql = "SELECT TABTYPE  FROM TAB WHERE UPPER(TNAME)=:v";
+				DataTable oradt = this.RunSQLReturnTable(sql, paras);
+				if (oradt.Rows.size() == 0) {
+					throw new RuntimeException("@表不存在[" + tabelOrViewName + "]");
+				}
+				if (oradt.Rows.get(0).getValue(0).toString().toUpperCase().trim().equals("VIEW")) {
+					return true;
+				} else {
+					return false;
+				}
+			case DM:
+				sql = "SELECT VIEW_NAME  FROM user_views WHERE VIEW_NAME =:v";
+				oradt = this.RunSQLReturnTable(sql, paras);
+				if (oradt.Rows.size() == 0) {
+					return false;
+				}
+				if (oradt.Rows.get(0).getValue(0).toString().toUpperCase().trim().equals(tabelOrViewName.toUpperCase())) {
+					return true;
+				} else {
+					return false;
+				}
+			case Access:
+				sql = "select   Type   from   msysobjects   WHERE   UCASE(name)='" + tabelOrViewName.toUpperCase() + "'";
+				DataTable dtw = this.RunSQLReturnTable(sql);
+				if (dtw.Rows.size() == 0) {
+					throw new RuntimeException("@表不存在[" + tabelOrViewName + "]");
+				}
+				if (dtw.Rows.get(0).getValue(0).toString().trim().equals("5")) {
+					return true;
+				} else {
+					return false;
+				}
+			case MSSQL:
+				sql = "select xtype from sysobjects WHERE name =" + SystemConfig.getAppCenterDBVarStr() + "v";
+				paras.clear();
+				paras.Add("v", tabelOrViewName);
+				DataTable dt1 = this.RunSQLReturnTable(sql, paras);
+				if (dt1.Rows.size() == 0) {
+					throw new RuntimeException("@表不存在[" + tabelOrViewName + "]");
+				}
+
+				if (dt1.Rows.get(0).getValue(0).toString().toUpperCase().trim().equals("V")) {
+					return true;
+				} else {
+					return false;
+				}
+			case Informix:
+				sql = "select tabtype from systables where tabname = '" + tabelOrViewName.toLowerCase() + "'";
+				DataTable dtaa = this.RunSQLReturnTable(sql);
+				if (dtaa.Rows.size() == 0) {
+					throw new RuntimeException("@表不存在[" + tabelOrViewName + "]");
+				}
+
+				if (dtaa.Rows.get(0).getValue(0).toString().toUpperCase().trim().equals("V")) {
+					return true;
+				} else {
+					return false;
+				}
+			case MySQL:
+			case GBASE8CByMySQL:
+			case GBASE8A:
+				sql = "SELECT Table_Type FROM information_schema.TABLES WHERE UPPER(table_name)='" + tabelOrViewName.toUpperCase()
+						+ "' and table_schema='" +this.GetTableSchema() + "'";
+				DataTable dt2 = this.RunSQLReturnTable(sql);
+				if (dt2.Rows.size() == 0) {
+					throw new RuntimeException("@表不存在[" + tabelOrViewName + "]");
+				}
+
+				if (dt2.Rows.get(0).getValue(0).toString().toUpperCase().trim().equals("VIEW")) {
+					return true;
+				} else {
+					return false;
+				}
+			case KingBaseR3:
+			case KingBaseR6:
+				sql = "SELECT Table_Type FROM information_schema.TABLES WHERE UPPER(table_name)='" + tabelOrViewName.toUpperCase() +"'";
+				DataTable dt3 = this.RunSQLReturnTable(sql);
+				if (dt3.Rows.size() == 0) {
+					throw new RuntimeException("@表不存在[" + tabelOrViewName + "]KingBase");
+				}
+
+				if (dt3.Rows.get(0).getValue(0).toString().toUpperCase().trim().equals("VIEW")) {
+					return true;
+				} else {
+					return false;
+				}
+			case HGDB:
+			case PostgreSQL:
+			case GBASE8CByOracle:
+
+				sql="SELECT relkind FROM pg_class WHERE relname='"+tabelOrViewName.toLowerCase()+"'";
+				DataTable dt4 = this.RunSQLReturnTable(sql);
+				if (dt4.Rows.size() == 0) {
+					throw new RuntimeException("@表不存在[" + tabelOrViewName + "]");
+				}
+
+				if (dt4.Rows.get(0).getValue(0).toString().toUpperCase().trim().equals("V")) {
+					return true;
+				} else {
+					return false;
+				}
+			default:
+				throw new RuntimeException("@没有做的判断。");
+		}
+	}
+	public final String getAppCenterDBVarStr() {
+		if(this.getDBSrcType().equals("local"))
+			return SystemConfig.getAppCenterDBVarStr();
+		switch (this.getHisDBType()) {
+			case MSSQL:
+			case Oracle:
+			case KingBaseR3:
+			case KingBaseR6:
+			case DM:
+			case HGDB:
+			case PostgreSQL:
+			case MySQL:
+			case GBASE8CByOracle:
+			case GBASE8CByMySQL:
+			case GBASE8A:
+				return ":";
+			case Informix:
+				return "?";
+			default:
+				return "";
+		}
+	}
+	public final long RunSQLReturnValLong(String sql, int IsNullReturnVal) throws Exception {
+		Object obj = "";
+		obj = this.RunSQLReturnVal(sql,null);
+		if (obj == null || obj.toString().equals("")) {
+			return IsNullReturnVal;
+		} else {
+			if (obj.toString().indexOf(".") != -1) {
+				return Long.parseLong(obj.toString().substring(0, obj.toString().indexOf(".")));
+			} else {
+				return Long.parseLong(obj.toString());
+			}
+
+		}
+	}
+	public final Object RunSQLReturnVal(String sql, Paras paras) throws Exception {
+		if(this.getDBSrcType().equals("local"))
+			return DBAccess.RunSQLReturnVal(sql,paras);
+
+		DataTable dt = this.RunSQLReturnTable(sql,paras);
+		if (dt.Rows.size() == 0) {
+			return null;
+		}
+		return dt.Rows.get(0).getValue(0);
+	}
+	public final int RunSQLReturnValInt(String sql, Paras paras, int isNullAsVal) {
+		try {
+
+			Object obj = this.RunSQLReturnVal(sql, paras);
+			if (obj == null ) {
+				return isNullAsVal;
+			} else {
+				return Integer.parseInt(obj.toString());
+			}
+		} catch (java.lang.Exception e) {
+			return isNullAsVal;
+		}
+	}
+	/**
+	 * 表中是否存在指定的列
+	 *
+	 * param table
+	 *            表名
+	 * param col
+	 *            列名
+	 * @return 是否存在 true=存在，false=不存在
+	 * @throws Exception
+	 */
+	public final boolean IsExitsTableCol(String table, String col) throws Exception {
+		if(this.getDBSrcType().equals("local"))
+			return DBAccess.IsExitsTableCol(table,col);
+		Paras ps = new Paras();
+		ps.Add("tab", table);
+		ps.Add("col", col);
+
+		int i = 0;
+		switch (this.getHisDBType()) {
+			case MSSQL:
+				i = this.RunSQLReturnValInt("SELECT  COUNT(*) FROM information_schema.COLUMNS  WHERE TABLE_NAME='"
+						+ table + "' AND COLUMN_NAME='" + col + "'", 0);
 				break;
-			case bp.sys.DBSrcType.MSSQL:
-				sql = GetIsExitsSQL(MSSQL, objName, this.getDBName());
-				dt = RunSQLReturnTable(sql);
+			case MySQL:
+			case GBASE8CByMySQL:
+			case GBASE8A:
+				String sql = "select count(*) FROM information_schema.columns WHERE TABLE_SCHEMA='"
+						+ this.GetTableSchema() + "' AND table_name ='" + table
+						+ "' and column_Name='" + col + "'";
+				i = this.RunSQLReturnValInt(sql);
 				break;
 			case Oracle:
-			case bp.sys.DBSrcType.DM:
-				sql = GetIsExitsSQL(DBType.Oracle, objName, this.getDBName());
-				dt = RunSQLReturnTable(sql);
+			case KingBaseR3:
+			case KingBaseR6:
+			case GBASE8CByOracle:
+				if (table.indexOf(".") != -1) {
+					table = table.split("[.]", -1)[1];
+				}
+				i = this.RunSQLReturnValInt(
+						"SELECT COUNT(*) from user_tab_columns  WHERE table_name= upper(:tab) AND column_name= upper(:col) ",
+						ps);
 				break;
-			case bp.sys.DBSrcType.KingBaseR3:
-			case bp.sys.DBSrcType.KingBaseR6:
-				sql = GetIsExitsSQL(KingBaseR3, objName, this.getDBName());
-				dt = RunSQLReturnTable(sql);
+			case DM:
+				if (table.indexOf(".") != -1) {
+					table = table.split("[.]", -1)[1];
+				}
+				i = this.RunSQLReturnValInt(
+						"SELECT COUNT(*) AS CNT  FROM DBA_TAB_COLUMNS where TABLE_NAME=upper(:tab) and COLUMN_NAME = upper(:col) AND OWNER='" + SystemConfig.getUser().toUpperCase() + "'",
+						ps);
 				break;
-			case bp.sys.DBSrcType.MySQL:
-				sql = GetIsExitsSQL(MySQL, objName, this.getDBName());
-				dt = RunSQLReturnTable(sql);
-				break;
-			case bp.sys.DBSrcType.Informix:
-				sql = GetIsExitsSQL(Informix, objName, this.getDBName());
-				dt = RunSQLReturnTable(sql);
-				break;
-			case DBSrcType.GBASE8CByOracle:
-				sql = GetIsExitsSQL(GBASE8CByOracle, objName, this.getDBName());
-				dt = RunSQLReturnTable(sql);
-				break;
-			case DBSrcType.GBASE8CByMySQL:
-				sql = GetIsExitsSQL(GBASE8CByMySQL, objName, this.getDBName());
-				dt = RunSQLReturnTable(sql);
-				break;
-			case DBSrcType.GBASE8A:
-				sql = GetIsExitsSQL(GBASE8A, objName, this.getDBName());
-				dt = RunSQLReturnTable(sql);
+			case PostgreSQL:
+			case HGDB:
+				String sql1 = "select count(*) from information_schema.columns where   table_name ='" + table.toLowerCase() + "' and  column_name='" + col.toLowerCase() + "'";
+				i = this.RunSQLReturnValInt(sql1);
 				break;
 			default:
-				throw new RuntimeException("@未涉及的数据库类型。");
+				throw new RuntimeException("error");
+		}
+		if (i == 1) {
+			return true;
+		} else {
+			return false;
+		}
+	}
+
+	public  boolean IsExitsTabPK(String tab) throws Exception {
+		if (this.GetTablePKName(tab) == null)
+			return false;
+		else
+			return true;
+	}
+	public  String GetTablePKName(String table) throws Exception {
+		String sql = "";
+		switch (this.getHisDBType()) {
+			case Access:
+				return null;
+			case MSSQL:
+				sql = "SELECT CONSTRAINT_NAME,column_name FROM INFORMATION_SCHEMA.KEY_COLUMN_USAGE WHERE table_name ='"
+						+ table + "'";
+				break;
+			case Oracle:
+			case KingBaseR3:
+			case KingBaseR6:
+			case DM:
+				sql = "SELECT constraint_name, constraint_type,search_condition, r_constraint_name  from user_constraints WHERE table_name = upper('"
+						+ table + "') AND constraint_type = 'P'";
+				break;
+			case MySQL:
+			case GBASE8CByMySQL:
+			case GBASE8A:
+			case GBASE8CByOracle:
+				sql = "SELECT CONSTRAINT_NAME , column_name, table_name CONSTRAINT_NAME from INFORMATION_SCHEMA.KEY_COLUMN_USAGE WHERE table_name ='"
+						+ table + "' and table_schema='" + this.GetTableSchema() + "' ";
+				break;
+			case Informix:
+				sql = "SELECT * FROM sysconstraints c inner j = lower('"
+						+ table.toLowerCase() + "') and constrtype = 'P'";
+				break;
+			case PostgreSQL:
+			case HGDB:
+				sql = " SELECT ";
+				sql += " pg_constraint.conname AS pk_name ";
+				sql += " FROM ";
+				sql += " pg_constraint ";
+				sql += " INNER JOIN pg_class ON pg_constraint.conrelid = pg_class.oid ";
+				sql += " WHERE ";
+				sql += " pg_class.relname ='"+table.toLowerCase()+"'";
+				sql += " AND pg_constraint.contype = 'p' ";
+				break;
+			default:
+				Log.DebugWriteError("DBAccess GetTablePKName " + "@没有判断的数据库类型.");
+				throw new RuntimeException("@没有判断的数据库类型.");
+		}
+		DataTable dt = this.RunSQLReturnTable(sql);
+		if (dt.Rows.size() == 0) {
+			return null;
+		}
+		return dt.getValue(0, 0).toString();
+	}
+	// pk
+	/**
+	 * 建立主键
+	 *
+	 * param tab
+	 *            物理表
+	 * param pk
+	 *            主键
+	 * @throws Exception
+	 */
+	public  void CreatePK(String tab, String pk, DBType db) throws Exception {
+		if (tab == null || "".equals(tab))
+			return;
+
+		if (this.IsExitsTabPK(tab)) {
+			return;
+		}
+		String sql="";
+		switch (db)
+		{
+			case Informix:
+				sql = "ALTER TABLE " + tab.toUpperCase() + " ADD CONSTRAINT  PRIMARY KEY(" + pk + ") CONSTRAINT " + tab + "pk ";
+				break;
+			case MySQL:
+				sql = "ALTER TABLE " + tab + " ADD CONSTRAINT  " + tab + "px PRIMARY KEY(" + pk + ")";
+				break;
+			case HGDB:
+				sql="ALTER TABLE " + tab.toUpperCase() + " ADD  PRIMARY KEY (" + pk.toUpperCase() + ")";
+				break;
+			default:
+				sql = "ALTER TABLE " + tab.toUpperCase() + " ADD CONSTRAINT " + tab + "pk PRIMARY KEY(" + pk.toUpperCase() + ")";
+				break;
 		}
 
-		return dt.Rows.size() == 0 ? null : dt.Rows.get(0).getValue(0).toString();
+		//这个地方不应该出现异常, 需要处理一下在向数据库计划流程中出现.
+		try
+		{
+			this.RunSQL(sql);
+		}
+		catch (Exception ex)
+		{
+		}
+	}
+
+	public  void CreatePK(String tab, String pk1, String pk2, DBType db) throws Exception {
+
+		if (this.IsExitsTabPK(tab)) {
+			return;
+		}
+
+		String sql;
+		sql = "ALTER TABLE " + tab.toUpperCase() + " ADD CONSTRAINT " + tab + "pk  PRIMARY KEY(" + pk1.toUpperCase()
+				+ "," + pk2.toUpperCase() + ")";
+
+		this.RunSQL(sql);
+	}
+
+	public  void CreatePK(String tab, String pk1, String pk2, String pk3, DBType db) throws Exception {
+
+		if (this.IsExitsTabPK(tab)) {
+			return;
+		}
+
+		String sql;
+
+		sql = "ALTER TABLE " + tab.toUpperCase() + " ADD CONSTRAINT " + tab + "pk PRIMARY KEY(" + pk1.toUpperCase()
+				+ "," + pk2.toUpperCase() + "," + pk3.toUpperCase() + ")";
+		this.RunSQL(sql);
+	}
+	public  void CreatIndex(String table, String fields) throws Exception {
+		String myFields = fields.replace(",", "_");
+		String idxName = table + "_" + myFields;
+		if (this.IsExitsTableIndex(table, idxName) == true)
+			return;
+		String sql = "CREATE INDEX " + idxName + " ON " + table + " (" + fields + ")";
+		this.RunSQL(sql);
+	}
+	// index
+	public  void CreatIndex(String table, String fields, DBType db) throws Exception {
+
+		String myFields = fields.replace(",", "_");
+		String idxName = table + "_" + myFields;
+		try {
+			if (this.IsExitsTableIndex(table, idxName)) return;
+		} catch (Exception ex) {
+			Log.DebugWriteError(ex);
+		}
+		String sql="";
+		switch (db)
+		{
+			case HGDB:
+				sql="CREATE INDEX ON " + table+ " USING btree (" + fields + ")";
+				break;
+			default:
+				sql = "CREATE INDEX " + idxName + " ON " + table + " (" + fields + ")";
+				break;
+		}
+
+		this.RunSQL(sql);
+
+	}
+
+	public  void CreatIndex(String table, String pk1, String pk2) throws Exception {
+		String idxName = table + "_" + pk1+"_"+pk2;
+		try {
+			if (this.IsExitsTableIndex(table, idxName)) return;
+		} catch (Exception ex) {
+			Log.DebugWriteError(ex);
+		}
+		this.RunSQL("CREATE INDEX " + idxName + " ON " + table + " (" + pk1 + "," + pk2 + ")");
+	}
+
+	public  void CreatIndex(String table, String pk1, String pk2, String pk3) throws Exception {
+		String idxName = table + "_" + pk1 + "_" + pk2+"_"+pk3;
+		try {
+			if (this.IsExitsTableIndex(table, idxName)) return;
+		} catch (Exception ex) {
+			Log.DebugWriteError(ex);
+		}
+		this.RunSQL("CREATE INDEX " + idxName + " ON " + table + " (" + pk1 + "," + pk2 + "," + pk3 + ")");
 	}
 
 	/**
@@ -938,31 +1353,45 @@ public class SFDBSrc extends EntityNoName
 	 @param dbName 数据库名称
 	 @return
 	*/
-	public final String GetIsExitsSQL(DBType dbType, String objName, String dbName)
-	{
+	public final String GetIsExitsSQL(DBType dbType, String objName, String dbName) throws Exception {
 		switch (dbType)
 		{
-			case MSSQL:
-			case PostgreSQL:
-			case UX:
-			case HGDB:
-				return String.format("SELECT (CASE s.xtype WHEN 'U' THEN 'TABLE' WHEN 'V' THEN 'VIEW' WHEN 'P' THEN 'PROCEDURE' ELSE 'OTHER' END) OTYPE FROM sysobjects s WHERE s.name = '%1$s'", objName);
 			case Oracle:
 			case DM:
+				if (objName.indexOf(".") != -1)
+				{
+					objName = objName.split("[.]", -1)[1];
+				}
+				return "select object_name from all_objects WHERE  object_name = upper("+objName+") and OWNER='" + dbName+ "' ";
+			case MSSQL:
+				return "SELECT name FROM sysobjects WHERE name = '" + objName + "'";
+			case PostgreSQL:
+			case HGDB:
+			case GBASE8CByOracle:
+				return "SELECT relname FROM pg_class WHERE relname = '" + objName.toLowerCase() + "'";
+			case Informix:
+				return "select tabname from systables where tabname = '" + objName.toLowerCase() + "'";
+			case MySQL:
+			case GBASE8A:
+			case GBASE8CByMySQL:
+				/*如果不是检查的PK.*/
+				if (objName.indexOf(".") != -1)
+				{
+					objName = objName.split("[.]", -1)[1];
+				}
+
+				return "SELECT table_name, table_type FROM information_schema.tables  WHERE  table_name = '" + objName + "' AND TABLE_SCHEMA='" + this.GetTableSchema() + "' ";
+
+			case Access:
+				return "SELECT * FROM MSysObjects WHERE Name =  '" + objName + "'";
 			case KingBaseR3:
 			case KingBaseR6:
-			case GBASE8CByOracle:
-				return String.format("SELECT uo.OBJECT_TYPE OTYPE FROM user_objects uo WHERE uo.OBJECT_NAME = '%1$s'", objName.toUpperCase());
-			case MySQL:
-			case GBASE8CByMySQL:
-			case GBASE8A:
-				return String.format("SELECT (CASE t.TABLE_TYPE WHEN 'BASE TABLE' THEN 'TABLE' ELSE 'VIEW' END) OTYPE FROM information_schema.tables t WHERE t.TABLE_SCHEMA = '%2$s' AND t.TABLE_NAME = '%1$s'", objName, dbName);
-			case Informix:
-				return String.format("SELECT (CASE s.tabtype WHEN 'T' THEN 'TABLE' WHEN 'V' THEN 'VIEW' ELSE 'OTHER' END) OTYPE FROM systables s WHERE s.tabname = '%1$s'", objName);
-			case DB2:
-				return String.format("");
-			case Access:
-				return String.format("");
+				if (objName.indexOf(".") != -1)
+				{
+					objName = objName.split("[.]", -1)[1];
+				}
+				return "select object_name from all_objects WHERE  object_name = '"+objName+"'";
+
 			default:
 				throw new RuntimeException("@没有涉及的数据库类型。");
 		}
@@ -1215,7 +1644,7 @@ public class SFDBSrc extends EntityNoName
 				sql.append("FROM" + "\r\n");
 				sql.append("    information_schema.tables" + "\r\n");
 				sql.append("WHERE" + "\r\n");
-				sql.append(String.format("    table_schema = '%1$s'", Objects.equals(this.getDBSrcType(), bp.sys.DBSrcType.local) ? SystemConfig.getAppCenterDBDatabase()  :this.getDBName()) + "\r\n");
+				sql.append(String.format("    table_schema = '%1$s'", this.GetTableSchema()) + "\r\n");
 				sql.append("        AND table_type = 'BASE TABLE'" + "\r\n");
 				sql.append("ORDER BY table_name;" + "\r\n");
 				break;
@@ -1231,7 +1660,7 @@ public class SFDBSrc extends EntityNoName
 				sql.append("FROM" + "\r\n");
 				sql.append("    information_schema.tables" + "\r\n");
 				sql.append("WHERE" + "\r\n");
-				sql.append(String.format("    table_schema = '%1$s'", Objects.equals(this.getDBSrcType(), bp.sys.DBSrcType.local) ? SystemConfig.getAppCenterDBDatabase()  :this.getDBName()) + "\r\n");
+				sql.append(String.format("    table_schema = '%1$s'", this.GetTableSchema()) + "\r\n");
 				sql.append("        AND table_type = 'BASE TABLE'" + "\r\n");
 				sql.append("ORDER BY table_name;" + "\r\n");
 				break;
@@ -1561,6 +1990,9 @@ public class SFDBSrc extends EntityNoName
 				case GBASE8A:
 					dbType = bp.sys.DBSrcType.GBASE8A;
 					break;
+				case PostgreSQL:
+					dbType = DBSrcType.PostgreSQL;
+					break;
 				default:
 					throw new RuntimeException("@没有涉及到的连接测试类型。");
 			}
@@ -1583,6 +2015,7 @@ public class SFDBSrc extends EntityNoName
 			case bp.sys.DBSrcType.KingBaseR3:
 			case bp.sys.DBSrcType.KingBaseR6:
 			case DBSrcType.GBASE8CByOracle:
+			case DBSrcType.PostgreSQL:
                 switch (objType.toLowerCase()) {
                     case "column":
                         RunSQL(String.format("ALTER TABLE %1$s RENAME COLUMN %2$s TO %3$s", tableName, oldName, newName));
@@ -1681,6 +2114,9 @@ public class SFDBSrc extends EntityNoName
 				case GBASE8A:
 					dbType = bp.sys.DBSrcType.GBASE8A;
 					break;
+				case PostgreSQL:
+					dbType = DBSrcType.PostgreSQL;
+					break;
 				default:
 					throw new RuntimeException("没有涉及到的连接测试类型...");
 			}
@@ -1728,7 +2164,9 @@ public class SFDBSrc extends EntityNoName
 			//如果非本地数据库，需要解析连接字符串获取DBName
 			Hashtable ht = getPairs();
 			//C#的连接字符串与Java不同
-			schema = ht.get("DBName").toString();
+			schema = ht.get("DBName")==null?"":ht.get("DBName").toString();
+			if(DataType.IsNullOrEmpty(schema))
+				schema = ht.get("Initial Catalog")==null?"":ht.get("Initial Catalog").toString();
 		}
 
 		return schema;
@@ -1851,6 +2289,9 @@ public class SFDBSrc extends EntityNoName
 				case GBASE8A:
 					dbType = bp.sys.DBSrcType.GBASE8A;
 					break;
+				case PostgreSQL:
+					dbType = DBSrcType.PostgreSQL;
+					break;
 				default:
 					throw new RuntimeException("没有涉及到的连接测试类型...");
 			}
@@ -1901,6 +2342,7 @@ public class SFDBSrc extends EntityNoName
 			case bp.sys.DBSrcType.MySQL:
 			case DBSrcType.GBASE8CByMySQL:
 			case DBSrcType.GBASE8A:
+			case DBSrcType.PostgreSQL:
 				//分别代表字段名,类型，描述，类型加长度（char（11））
 				sql.append("SELECT " + "\r\n");
 				sql.append("    column_name AS 'No'," + "\r\n");

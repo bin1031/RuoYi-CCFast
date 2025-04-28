@@ -275,8 +275,6 @@ public class Menu extends EntityNoName
 
 		map.AddTBString(MenuAttr.OrgNo, null, "OrgNo", true, false, 0, 50, 20);
 		map.AddTBInt(MenuAttr.Idx, 0, "顺序号", true, false);
-		map.AddTBString("RDT", null, "RDT", true, false, 0, 50, 20);
-
 		//@0=不共享@1=按照系统权限设置
 		map.AddTBInt("ShareOrgSln", 0, "组织共享方案", true, false);
 		map.AddTBAtParas(500);
@@ -305,9 +303,6 @@ public class Menu extends EntityNoName
 			this.setMark(DataType.ParseStringForNo(this.getMark(), 100));
 			this.setUrlExt(DataType.ParseStringForNo(this.getUrlExt(), 100));
 		}
-
-		this.SetValByKey("RDT", DataType.getCurrentDataTime());
-
 		return super.beforeUpdateInsertAction();
 	}
 

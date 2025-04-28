@@ -25,6 +25,11 @@ public class DoWhatList
 	public static final String Component = "Component";
 	public static final String DtlSearch = "DtlSearch";
 	public static final String DtlBatch = "DtlBatch";
+	/**
+	 * 白色大屏
+	 */
+	public static final String RptWhite = "RptWhite";
+
 	public static final String Emps = "Emps";
 	public static final String EmpWorks = "EmpWorks";
 	public static final String MyFlow = "MyFlow";

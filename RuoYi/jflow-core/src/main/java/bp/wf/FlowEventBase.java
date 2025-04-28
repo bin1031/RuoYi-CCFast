@@ -8,6 +8,9 @@ import bp.web.*;
 import bp.sys.*;
 import bp.wf.xml.*;
 import bp.*;
+import org.apache.commons.lang3.StringUtils;
+
+import java.net.URLDecoder;
 import java.time.*;
 import java.math.*;
 import java.util.Date;
@@ -576,14 +579,18 @@ public abstract class FlowEventBase
 
 
 				String val = ContextHolderUtils.getRequest().getParameter(key); //BP.Sys.Base.Glo.Request.QueryString[key];
-
-				if (r.containsKey(key) == true)
-				{
-					r.SetValByKey(key, val);
-				}
-				else
-				{
-					r.put(key, val);
+				if(StringUtils.isEmpty(val)) continue;
+				try {
+					val = URLDecoder.decode(val, "UTF-8");
+					if (r.containsKey(key))
+					{
+						r.SetValByKey(key, val);
+					}
+					else
+					{
+						r.put(key, val);
+					}
+				} catch (RuntimeException ignore) {
 				}
 			}
 		}

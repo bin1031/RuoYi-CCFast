@@ -18,7 +18,7 @@ import {
   EntityBill_Search,
   Flow_Search,
   Menu_Admin_Orgs,
-  Menu_Admin_DBSrc, EntityNoName_Search
+  Menu_Admin_DBSrc, EntityNoName_Search, MySettingMenu, RptWhiteView
 } from '@/Toolkit/Dev2UrlInterface';
 import {getRequestParams} from "@/utils/index";
 export default {
@@ -102,6 +102,10 @@ export default {
           break;
         case 'setting':  //我的设置
           this.url = MySettingMenu()
+          break;
+        case 'rptwhite':  //白色大屏
+          const No = getRequestParams("No");
+          this.url = RptWhiteView(No)
           break;
         default:
           alert('没有找到对应的页面');

@@ -90,7 +90,17 @@ public class Cond extends EntityMyPK
 		int specOperWay  = this.GetValIntByKey(CondAttr.SpecOperWay,0);
 		if (specOperWay == 0 || specOperWay == 1 || specOperWay==2)
 		{
-			return bp.web.WebUser.getNo();
+			//如果是消息或者在途查看轨迹判断条件的问题
+			if(this.getNode().getItIsStartNode())
+				return WebUser.getNo();
+
+			String sql = "SELECT FK_Emp FROM WF_GenerWorkerlist WHERE FK_Node=" + this.getNodeID() + " AND WorkID=" + this.getWorkID();
+			DataTable dt = DBAccess.RunSQLReturnTable(sql);
+			if(dt.Rows.size()==0)
+				return WebUser.getNo();
+			if(dt.Select("FK_Emp='"+WebUser.getNo()+"'").length>0)
+				return WebUser.getNo();
+			return dt.Rows.get(0).getValue(0).toString();
 		}
 
 

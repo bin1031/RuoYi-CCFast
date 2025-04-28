@@ -27,9 +27,11 @@ public class JflowThreadPoolTaskExecutor {
             // 闲置线程存活时长
             executor.setKeepAliveSeconds(60);
             // 拒绝策略：任务超出线程池容量后，新任务交还主线程处理
-            executor.setRejectedExecutionHandler(new ThreadPoolExecutor.CallerRunsPolicy());
+            executor.setRejectedExecutionHandler(new ThreadPoolExecutor.AbortPolicy());
             // 线程名前缀
-            executor.setThreadNamePrefix("expensive-task-worker-");
+            executor.setThreadNamePrefix("cc-task-worker-");
+            // 使用TaskDecorator管理上下文
+            executor.setTaskDecorator(new ContextCopyingTaskDecorator());
             // 初始化线程池
             executor.initialize();
             return executor;

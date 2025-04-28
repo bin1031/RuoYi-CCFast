@@ -1,5 +1,7 @@
 package bp.wf;
 
+import bp.ccbill.BillState;
+import bp.ccbill.GenerBill;
 import bp.en.*; import bp.en.Map;
 import bp.web.*;
 import bp.da.*;
@@ -1501,9 +1503,26 @@ public class WorkFlow
 		if(wn.getHisNode().getHisFormType() == NodeFormType.RefOneFrmTree){
 			Work wk = wn.getHisWork();
 			String table = wk.getEnMap().getPhysicsTable();
-			if(DBAccess.IsExitsTableCol(table,"BillState") == true){
-				DBAccess.RunSQL("UPDATE "+table+" SET BillState=100 WHERE OID="+wk.getOID());
-				DBAccess.RunSQL("UPDATE Frm_GenerBill SET BillState=100 WHERE WorkID="+wk.getOID());
+			if(wk.getHisDBSrc().IsExitsTableCol(table,"BillState") == true){
+				wk.getHisDBSrc().RunSQL("UPDATE "+table+" SET BillState=100 WHERE OID="+wk.getOID());
+				GenerBill gb = new GenerBill();
+				gb.setWorkID(wk.getOID());
+				int count = gb.RetrieveFromDBSources();
+				if(count !=0)
+					DBAccess.RunSQL("UPDATE Frm_GenerBill SET BillState=100 WHERE WorkID="+wk.getOID());
+				if(count == 0){
+					gb.setWorkID(rpt.getOID());
+					gb.setStarter(WebUser.getNo());
+					gb.setStarterName(WebUser.getName());
+					gb.setBillState(BillState.FlowOver);
+					gb.setDeptName(WebUser.getDeptName());
+					gb.setDeptNo(WebUser.getNo());
+					gb.setTitle(wk.GetValStrByKey("Title"));
+					gb.setBillNo(wk.GetValStrByKey("BillNo"));
+					gb.setFrmID(wn.getHisNode().getNodeFrmID());
+					gb.setFrmName(wn.getHisNode().getNodeFrmIDT());
+					gb.Insert();
+				}
 			}
 		}
 

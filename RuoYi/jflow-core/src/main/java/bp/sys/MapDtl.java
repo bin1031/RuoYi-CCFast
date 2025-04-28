@@ -1,6 +1,7 @@
 package bp.sys;
 
 import bp.da.*;
+import bp.difference.SystemConfig;
 import bp.en.*;
 import bp.en.Map;
 import bp.sys.base.FormEventBaseDtl;
@@ -701,7 +702,17 @@ public class MapDtl extends EntityNoName
 
 		MapAttrs mapAttrs = this.getMapAttrs();
 		Map map = new Map(this.getPTable(), this.getName());
-
+		String dbSrcNo = this.GetParaString("DBSrc","local");
+		if(DataType.IsNullOrEmpty(dbSrcNo)==false && dbSrcNo.equals("local")==false){
+			SFDBSrc sfdbSrc = new SFDBSrc(dbSrcNo);
+			map.setDBSrc(dbSrcNo);
+			map.setHisDBType(sfdbSrc.getHisDBType());
+			map.setAppCenterDBVarStr(sfdbSrc.getAppCenterDBVarStr());
+		}else{
+			map.setDBSrc("local");
+			map.setHisDBType(SystemConfig.getAppCenterDBType());
+			map.setAppCenterDBVarStr(SystemConfig.getAppCenterDBVarStr());
+		}
 		Attrs attrs = new Attrs();
 		for (MapAttr mapAttr : mapAttrs.ToJavaList())
 		{
@@ -1214,26 +1225,9 @@ public class MapDtl extends EntityNoName
 		sql += "@DELETE FROM Sys_GroupField WHERE CtrlID='" + this.getNo() + "'";
 		DBAccess.RunSQLs(sql);
 
-		if (DBAccess.IsExitsObject(this.getPTable()) && this.getPTable().indexOf("ND") == 0)
+		if (DBAccess.RunSQLReturnValInt("SELECT COUNT(*) FROM " + this.getPTable() + " WHERE 1=1 ") == 0)
 		{
-			//如果其他表单引用了该表，就不能删除它.
-			sql = "SELECT COUNT(No) AS NUM  FROM Sys_MapData WHERE PTable='" + this.getPTable() + "' OR ( PTable='' AND No='" + this.getPTable() + "')";
-			int i = DBAccess.RunSQLReturnValInt(sql, 0);
-
-			sql = "SELECT COUNT(No) AS NUM  FROM Sys_MapDtl WHERE PTable='" + this.getPTable() + "' OR ( PTable='' AND No='" + this.getPTable() + "')";
-			i += DBAccess.RunSQLReturnValInt(sql, 0);
-			if (i >= 1)
-			{
-				/* 说明有多个表单在引用.就不删除物理*/
-			}
-			else
-			{
-				// edit by zhoupeng 误删已经有数据的表.
-				if (DBAccess.RunSQLReturnValInt("SELECT COUNT(*) FROM " + this.getPTable() + " WHERE 1=1 ") == 0)
-				{
-					DBAccess.RunSQL("DROP TABLE " + this.getPTable());
-				}
-			}
+			DBAccess.RunSQL("DROP TABLE " + this.getPTable());
 		}
 
 		//执行清空缓存到的AutoNum.

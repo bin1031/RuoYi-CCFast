@@ -910,7 +910,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 			}
 		}
 
-		if (gwf.getFID() == 0 && gwf.getIsOver()==false && gwf.getWFState()!=WFState.Delete && toDoEmps.contains(";" + WebUser.getNo() + ",") && isReadonly == false)
+		if (gwf.getFID() == 0 && gwf.getIsOver()==false && gwf.getWFState()!=WFState.Delete && (toDoEmps.contains(";" + WebUser.getNo() + ",") ||(this.getCurrND().getItIsStartNode()&& gwf.getStarter().equals(WebUser.getNo()))) && isReadonly == false)
 		{
 			WF_MyFlow handler = new WF_MyFlow();
 			handler.isMyView=true;
@@ -1048,7 +1048,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 			if(url.contains("PWorkID=")==false)
 				url+="&PWorkID="+gwf.getPWorkID();
 			//sdk表单就让其跳转.
-			return "url@" + url;
+			return "Self@" + url;
 		}
 
 			///#endregion 处理表单类型.

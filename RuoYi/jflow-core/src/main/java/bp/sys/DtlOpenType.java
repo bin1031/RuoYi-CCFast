@@ -3,15 +3,15 @@ package bp.sys;
 
 public enum DtlOpenType
 {
-	/** 
+	/**
 	 对人员开放
 	*/
 	ForEmp(0),
-	/** 
+	/**
 	 对工作开放
 	*/
 	ForWorkID(1),
-	/** 
+	/**
 	 对流程开放
 	*/
 	ForFID(2),
@@ -23,15 +23,16 @@ public enum DtlOpenType
 	 * 按照workid+人员账号字段.
 	 */
 	ForWorkIDAndSpecEmpNo(4),
+	ForWorkIDAndOpenPara(5),
+	ForPFID(6),
 
-	ForP2WorkID(5),
+	ForP2WorkID(7),
 
-	ForP3WorkID(6),
-	/** 
+	ForP3WorkID(8),
+	/**
 	 根流程的WorkID
 	*/
-	RootFlowWorkID(7),
-	PFID(8);
+	RootFlowWorkID(9);
 
 	public static final int SIZE = java.lang.Integer.SIZE;
 

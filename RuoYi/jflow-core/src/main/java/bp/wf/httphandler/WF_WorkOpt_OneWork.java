@@ -1294,6 +1294,8 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
                 accper.setNodeID(nd.getNodeID());
                 accper.setWorkID(workid);
                 selectAccpers.AddEntity(accper);
+               if(nd.getHisToNodes().isEmpty())
+                   break;
             }
         }
         ds.Tables.add(nds.ToDataTableField("Nodes"));

@@ -2,6 +2,7 @@ package bp.en;
 
 import bp.da.*;
 import bp.difference.SystemConfig;
+import bp.sys.SFDBSrc;
 
 /**
  OID实体,只有一个实体这个实体只有一个主键属性。
@@ -259,16 +260,17 @@ public abstract class EntityOID extends Entity
 		this.SetValByKey("OID", oid);
 		try
 		{
-			switch (SystemConfig.getAppCenterDBType())
+			SFDBSrc sfdbSrc = this.getHisDBSrc();
+			switch (sfdbSrc.getHisDBType())
 			{
 				case MSSQL:
-					this.RunSQL(this.getSQLCache().Insert, SqlBuilder.GenerParas(this, null));
+					sfdbSrc.RunSQL(this.getSQLCache().Insert, SqlBuilder.GenerParas(this, null));
 				case Access:
-					this.RunSQL(this.getSQLCache().Insert, SqlBuilder.GenerParas(this, null));
+					sfdbSrc.RunSQL(this.getSQLCache().Insert, SqlBuilder.GenerParas(this, null));
 				case MySQL:
 				case Informix:
 				default:
-					this.RunSQL(this.getSQLCache().Insert.replace("[", "").replace("]", ""), SqlBuilder.GenerParas(this, null));
+					sfdbSrc.RunSQL(this.getSQLCache().Insert.replace("[", "").replace("]", ""), SqlBuilder.GenerParas(this, null));
 			}
 			//this.RunSQL(SqlBuilder.Insert(this));
 		}
@@ -290,15 +292,15 @@ public abstract class EntityOID extends Entity
 
 			//设置主键.
 			this.SetValByKey("OID", oid);
-
-			switch (SystemConfig.getAppCenterDBType())
+			SFDBSrc sfdbSrc = this.getHisDBSrc();
+			switch (this.getEnDBType())
 			{
 				case MSSQL:
 				case Access:
-					this.RunSQL(this.getSQLCache().Insert, SqlBuilder.GenerParas(this, null));
+					sfdbSrc.RunSQL(this.getSQLCache().Insert, SqlBuilder.GenerParas(this, null));
 					break;
 				default:
-					this.RunSQL(this.getSQLCache().Insert.replace("[", "").replace("]", ""), SqlBuilder.GenerParas(this, null));
+					sfdbSrc.RunSQL(this.getSQLCache().Insert.replace("[", "").replace("]", ""), SqlBuilder.GenerParas(this, null));
 			}
 			//this.RunSQL(SqlBuilder.Insert(this));
 			this.afterInsert();

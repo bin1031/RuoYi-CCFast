@@ -37,11 +37,9 @@ public class HttpClientUtil {
         CloseableHttpClient httpClient = HttpConnectionManager.getHttpClient();
         String resultString = "";
         HttpGet httpGet = new HttpGet(url);
-
         if (!DataType.IsNullOrEmpty(header) && !DataType.IsNullOrEmpty(context1)) {
             httpGet.setHeader(header, context1);
         }
-
         try (CloseableHttpResponse response = httpClient.execute(httpGet)) {
             int statusCode = response.getStatusLine().getStatusCode();
             if (statusCode >= HttpStatus.SC_OK && statusCode < HttpStatus.SC_MULTIPLE_CHOICES) {

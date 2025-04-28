@@ -352,7 +352,8 @@ export default {
         Windows: '统计分析',
         StandAloneFlow: '独立流程',
         Tabs: '标签容器',
-        EntityNoName: '实体'
+        EntityNoName: '实体',
+        RptWhite: '白色大屏'
       };
 
       // 递归处理函数
@@ -465,7 +466,7 @@ export default {
         return; // 阻止继续执行
       }
       console.log('开始创建驰骋最新菜单【', menuRow.Name, '】菜单编号【', menuRow.No, '】');
-
+      this.reset()
       this.form.parentId = sortNo;
       this.form.orderNum = 0;
       this.form.menuType = 'C';
@@ -478,6 +479,7 @@ export default {
       this.form.ccfastMenuId = menuRow.No;
       this.form.ccfastMenuModel = menuRow.MenuModel;
       this.form.icon = 'link';
+
       const addResponce = await addMenu(this.form);
       console.log('addMenu', addResponce);
       if (addResponce.code != 200) {
@@ -512,14 +514,18 @@ export default {
         return;
       }
       const ccfastMenuId = row.ccfastMenuId;
+      debugger
       //获取ccfast菜单信息
       const response = await GenerMenuInfo(ccfastMenuId);
+      debugger
       if (response.code != 200) {
         this.$modal.msgError(response.msg);
         return;
       }
       const data = response.data;
       const myurl = await Menu_Designer_Url(data);
+      debugger
+      console.info(myurl)
       this.iframeUrl = myurl;
       this.ccopen = true;
       this.isAddCCMenu = false;

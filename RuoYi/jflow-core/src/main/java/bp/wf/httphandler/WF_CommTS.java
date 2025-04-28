@@ -841,7 +841,6 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 	}
 	/**
 	 查询
-
 	 @return
 	*/
 	public final String Entity_Retrieve() throws Exception {

@@ -189,49 +189,45 @@ public class MapData extends EntityNoName
 	public final SysEnums getSysEnums() throws Exception {
 		//Object tempVar = this.GetRefObject("SysEnums");
 		//SysEnums ens = tempVar instanceof SysEnums ? (SysEnums)tempVar : null;
-		SysEnums ens = null;
-		if (ens == null)
-		{
-			ens = new SysEnums();
+		SysEnums ens = new SysEnums();
 
-			if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
-			{
-				String enumKeySQL = "SELECT UIBindKey FROM Sys_MapAttr WHERE FK_MapData = '" + this.getNo() + "' AND LGType = 1 ";
-				String sqlWhere = " EnumKey IN (" + enumKeySQL + ") AND OrgNo='" + WebUser.getOrgNo() + "'";
-				String sqlEnum = "SELECT * FROM " + bp.sys.base.Glo.SysEnum() + " WHERE " + sqlWhere;
-				sqlEnum += " UNION ";
-				sqlEnum += "SELECT * FROM " + bp.sys.base.Glo.SysEnum() + " WHERE EnumKey IN (" + enumKeySQL + ") AND EnumKey NOT IN (SELECT EnumKey FROM Sys_Enum WHERE " + sqlWhere + ") AND (OrgNo Is Null Or OrgNo='')";
-				if(bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc){
-					sqlEnum += " UNION ";
-					sqlEnum += "SELECT A.* FROM " + bp.sys.base.Glo.SysEnum() + " A,Sys_EnumMain B WHERE A.EnumKey IN (" + enumKeySQL + ") AND A.EnumKey = B.EnumKey AND A.OrgNo=B.OrgNo AND B.OrgNo!='" + WebUser.getOrgNo() + "' AND B.IsShare=1 AND B.OrgNo IS NOT NULL AND B.OrgNo!='' ";
+        if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
+        {
+            String enumKeySQL = "SELECT UIBindKey FROM Sys_MapAttr WHERE FK_MapData = '" + this.getNo() + "' AND LGType = 1 ";
+            String sqlWhere = " EnumKey IN (" + enumKeySQL + ") AND OrgNo='" + WebUser.getOrgNo() + "'";
+            String sqlEnum = "SELECT * FROM " + bp.sys.base.Glo.SysEnum() + " WHERE " + sqlWhere;
+            sqlEnum += " UNION ";
+            sqlEnum += "SELECT * FROM " + bp.sys.base.Glo.SysEnum() + " WHERE EnumKey IN (" + enumKeySQL + ") AND EnumKey NOT IN (SELECT EnumKey FROM Sys_Enum WHERE " + sqlWhere + ") AND (OrgNo Is Null Or OrgNo='')";
+            if(SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc){
+                sqlEnum += " UNION ";
+                sqlEnum += "SELECT A.* FROM " + bp.sys.base.Glo.SysEnum() + " A,Sys_EnumMain B WHERE A.EnumKey IN (" + enumKeySQL + ") AND A.EnumKey = B.EnumKey AND A.OrgNo=B.OrgNo AND B.OrgNo!='" + WebUser.getOrgNo() + "' AND B.IsShare=1 AND B.OrgNo IS NOT NULL AND B.OrgNo!='' ";
 
-				}
-				if (SystemConfig.getAppCenterDBType() == DBType.Oracle){
-					sqlEnum = "SELECT * FROM ("+sqlEnum+") ";
-				}
-				sqlEnum += "Order By IntKey";
-				DataTable dt = new DataTable();
-				try{
-					dt = DBAccess.RunSQLReturnTable(sqlEnum);
-				}catch(Exception ex){
-					if(ex.getMessage().contains("无效")){
-						SysEnumMain enMain = new SysEnumMain();
-						enMain.CheckPhysicsTable();
-						dt = DBAccess.RunSQLReturnTable(sqlEnum);
-					}else{
-						throw new RuntimeException(ex.getMessage());
-					}
-				}
-				QueryObject.InitEntitiesByDataTable(ens, dt, null);
-			}
-			else
-			{
-				ens.RetrieveInSQL(SysEnumAttr.EnumKey, "SELECT UIBindKey FROM Sys_MapAttr WHERE FK_MapData='" + this.getNo() + "' AND LGType=1 ", SysEnumAttr.IntKey);
-			}
+            }
+            if (SystemConfig.getAppCenterDBType() == DBType.Oracle){
+                sqlEnum = "SELECT * FROM ("+sqlEnum+") ";
+            }
+            sqlEnum += "Order By IntKey";
+            DataTable dt = new DataTable();
+            try{
+                dt = DBAccess.RunSQLReturnTable(sqlEnum);
+            }catch(Exception ex){
+                if(ex.getMessage().contains("无效")){
+                    SysEnumMain enMain = new SysEnumMain();
+                    enMain.CheckPhysicsTable();
+                    dt = DBAccess.RunSQLReturnTable(sqlEnum);
+                }else{
+                    throw new RuntimeException(ex.getMessage());
+                }
+            }
+            QueryObject.InitEntitiesByDataTable(ens, dt, null);
+        }
+        else
+        {
+            ens.RetrieveInSQL(SysEnumAttr.EnumKey, "SELECT UIBindKey FROM Sys_MapAttr WHERE FK_MapData='" + this.getNo() + "' AND LGType=1 ", SysEnumAttr.IntKey);
+        }
 
-			this.SetRefObject("SysEnums", ens);
-		}
-		return ens;
+        this.SetRefObject("SysEnums", ens);
+        return ens;
 	}
 
 
@@ -649,6 +645,18 @@ public class MapData extends EntityNoName
 
 		//是否是加密
 		map.ItIsJM = this.getItIsJM();
+		map.setDBSrc(this.getDBSrc());
+		if(DataType.IsNullOrEmpty(this.getDBSrc())==false && this.getDBSrc().equals("local")==false){
+			SFDBSrc sfdbSrc = new SFDBSrc(this.getDBSrc());
+			map.setHisDBType(sfdbSrc.getHisDBType());
+			map.setAppCenterDBVarStr(sfdbSrc.getAppCenterDBVarStr());
+		}else{
+			map.setDBSrc("local");
+			map.setHisDBType(SystemConfig.getAppCenterDBType());
+			map.setAppCenterDBVarStr(SystemConfig.getAppCenterDBVarStr());
+		}
+
+
 
 		//加入外键查询字段.
 		String[] keys = this.getRptSearchKeys().split("[*]", -1);
@@ -1963,14 +1971,8 @@ public class MapData extends EntityNoName
 			sql = "SELECT COUNT(*) AS N FROM frm_generbill WHERE FrmID='"+this.getNo()+"' ";
 			int num = DBAccess.RunSQLReturnValInt(sql);
 			if (num != 0)
-			{
-				String msg = "";//""该单据被引用了["+num+"]笔数据。节点引用了该表单，您不能删除。";
-				for (DataRow dr : dt.Rows)
-				{
-					msg += "该单据创建了[" + num + "]笔数据，您不能删除。";
-				}
-				throw new Exception(msg);
-			}
+				throw new Exception("该单据创建了[" + num + "]笔数据，您不能删除。");
+
 
 			//检查是否被菜单引用.
 			if (DBAccess.IsExitsObject("GPM_Menu") == true)

@@ -307,6 +307,177 @@ public class SQLFrm {
         {
             return "SELECT No,Name FROM WF_SQLTemplate WHERE SQLType=5";
         }
+        //指定字段的时间考核 EvaluationRole4   选字段(对表单字段有效)
+        if (mark.equals("Frm_RoleField") == true)
+        {
+            return "SELECT KeyOfEn as No, Name FROM Sys_MapAttr WHERE FK_MapData ='ND" + ht.get("NodeID") + "' AND MyDataType IN (7,8) ";
+        }
+        //附件权限  GPN_FrmNewAttachment 影响的附件
+        if (mark.equals("Frm_NewAthSQL") == true)
+        {
+            return "SELECT MyPK AS No,Name FROM Sys_FrmAttachment WHERE FK_MapData='"+key+"' AND FK_Node=0 ";
+        }
+        //从表权限  GPN_FrmNewDtl 影响的从表
+        if (mark.equals("Frm_NewDtlSQL") == true)
+        {
+            return "SELECT No,Name FROM Sys_MapDtl WHERE FK_MapData='" + key + "' AND FK_Node=0 ";
+        }
+        //摘要字段 GPE_FrmSummaryField 选择摘要字段
+        if (mark.equals("Frm_FrmSummaryFields") == true)
+        {
+            return "SELECT KeyOfEn as No, Name, GroupID as GroupNo  FROM Sys_MapAttr WHERE FK_MapData='" + key + "' and UIVisible=1 Order BY  GroupID, Idx";
+        }
+        //推送对象选择方式 GPN_PushMsg  表单字段
+        if (mark.equals("Frm_PushMsgFields") == true)
+        {
+            return "SELECT OID as No, Lab as Name from Sys_GroupField WHERE FrmID='ND"+ key + "'";
+        }
+        //推送对象选择方式 GPN_PushMsg 表单上的字段作为接受对象
+        if (mark.equals("Frm_PushMsgSrcList") == true)
+        {
+            return "SELECT KeyOfEn as No,Name,GroupID as GroupNo FROM Sys_MapAttr WHERE FK_MapData='" + key + "'";
+        }
+        //超时处理规则 GPE_OvertimeRole 自动跳转到指定节点
+        if (mark.equals("Frm_OvertimeRole") == true)
+        {
+            return "SELECT NodeID as No,CONCAT(NodeID,'-',Name) AS Name FROM WF_Node WHERE FK_Flow='" + ht.get("FK_Flow") + "'";
+        }
+        //引用单据 GPN_CtrlAutoFullBill 获得表的字段.
+        if (mark.equals("Frm_BillFields") == true)
+        {
+            return "SELECT MyPK as No, Name FROM Sys_MapAttr WHERE FK_MapData='" + key + "'  " +
+                    "AND KeyOfEn NOT IN ('OID','FID','AtPara','DeptNo','DeptName','Rec','OrgNo','BillState','EntityState', 'No','Name','BillNo','Title','PFrmID','Starter'," +
+                    "'PWorkID','StarterName','RDT') AND UIVisible=1 ";
+        }
+        //新建从表字段 GPN_DtlField 普通类型的字段.
+        if (mark.equals("Frm_DtlFieldMaxIdx") == true)
+        {
+            return "SELECT Max(Idx) as Idx From Sys_MapAttr Where FK_MapData='" + key + "' " ;
+        }
+        //新建枚举/外键字段 GPN_NewDDL 新建外键字段
+        if (mark.equals("Frm_NewDDLDict") == true)
+        {
+            if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+                return " SELECT No, Name, DBSrcType as GroupNo FROM Sys_SFTable WHERE No!= 'Blank'";
+            else
+                return " SELECT No, Name, DBSrcType as GroupNo FROM Sys_SFTable WHERE No!= 'Blank' AND OrgNo = '" + WebUser.getOrgNo() + "'";
+        }
+        //新建条件/表达式 GPN_Cond 表单字段条件
+        if (mark.equals("Frm_CondByFrm") == true)
+        {
+            return "SELECT  No, Name  FROM Sys_MapData  WHERE No='ND" + ht.get("nodeID")+ "' " +
+                    "UNION A.FK_Frm as No, B.Name as Name FROM WF_FrmNode A,Sys_MapData B  WHERE A.FK_Node='" + ht.get("nodeID")+ "' AND A.FK_Frm=B.No  " +
+                    "UNION SELECT '" + ht.get("frmIDRpt")+ "' as No, '" + ht.get("frmIDRpt")+ "流程业务表' as Name FROM Port_Emp where No='admin' ";
+        }
+        //新建条件/表达式 GPN_Cond 表选择字段
+        if (mark.equals("Frm_CondSelectField") == true)
+        {
+            return " SELECT OID as No, Lab AS Name FROM Sys_GroupField WHERE FrmID=" + key + "' AND 1=1  UNION  SELECT 0 AS No, '无分组' as Name FROM Port_Emp WHERE No='admin' ";
+        }
+        //新建条件/表达式 GPN_Cond 表选择字段
+        if (mark.equals("Frm_CondByFrmSelectField") == true)
+        {
+            return " SELECT MyPK as No, Name, GroupID FROM Sys_MapAttr WHERE FK_MapData='" + ht.get("frmID")+ "'  AND KeyOfEn NOT IN ("+ ht.get("exp")+ ") " +
+                    " AND GroupID  IN (select OID from Sys_GroupField where FrmID= '" + ht.get("frmID")+ "' UNION " +
+                    " SELECT MyPK as No, Name, 0 as GroupID FROM Sys_MapAttr WHERE FK_MapData='" + ht.get("frmID")+ "' " +
+                    " AND KeyOfEn NOT IN ("+ ht.get("exp")+ ") AND GroupID Not IN (select OID from Sys_GroupField where FrmID='" + ht.get("frmID")+ "'";
+        }
+        //新建扩展自定义组件 GPN_ComponentMapExt选择表
+        if (mark.equals("Frm_GenerDBSrcTabls") == true)
+        {
+            return " SELECT MyPK as No, Name FROM Sys_MapAttr WHERE FK_MapData='" + ht.get("frmID")+ "'" +
+                    "AND KeyOfEn NOT IN('OID','FID','AtPara','DeptNo','DeptName','Rec','OrgNo','BillState','EntityState', 'No','Name','BillNo','Title','PFrmID','Starter','PWorkID','StarterName','RDT') AND UIVisible = 1 ";
+        }
+        //模板导入导出 GPN_FrmExpImp Office导入
+        if (mark.equals("Frm_FieldModel") == true)
+        {
+            return " SELECT 0 AS No, '把列作为字段' AS Name FROM WF_Emp WHERE No='admin' UNION SELECT 1 AS No, '把内容作为字段' as Name FROM WF_Emp WHERE No='admin' ";
+        }
+        //模板导入导出 GPN_FrmExpImp 表单模式
+        if (mark.equals("Frm_FrmModel") == true)
+        {
+            return " SELECT 0 AS No, '经典表单' AS Name FROM WF_Emp WHERE No='admin' ";
+        }
+        //数据开放规则 GPE_DtlOpenType 指定人员账号字段
+        if (mark.equals("Frm_DtlOpenPara") == true)
+        {
+            return " SELECT KeyOfEn AS No,Name From Sys_MapAttr WHERE FK_MapData= '"+key+"'";
+        }
+        //批量编辑规则 GPE_IsBatchUpdate 启用
+        if (mark.equals("Frm_IsBatchUpdateAttrs") == true)
+        {
+            return "SELECT KeyOfEn AS No,Name From Sys_MapAttr WHERE FK_MapData='" + key + "' AND UIVisible=1 ";
+        }
+        //导入实体字段 GPN_ImpDtlAttrs 选择从表
+        if (mark.equals("Frm_MapDtl") == true)
+        {
+            return "SELECT No,Name FROM Sys_MapDtl  ";
+        }
+        //导入实体字段 GPN_ImpDtlAttrs 获得从表的字段
+        if (mark.equals("Frm_MapDtlFields") == true)
+        {
+            return "SELECT MyPK as No, Name FROM Sys_MapAttr WHERE FK_MapData='" + key + "' AND KeyOfEn NOT IN ('OID','FID','RefPK','Rec','RDT','CDT') ";
+        }
+        //从表属性 MapDtlExt  子线程处理人字段
+        if (mark.equals("Frm_SubThreadWorker") == true)
+        {
+            return "SELECT KeyOfEn as No, Name FROM Sys_MapAttr  WHERE FK_MapData='" + ht.get("No")+ "' AND  ( (MyDataType =1 and UIVisible=1 ) or (UIContralType=1))";
+        }
+        //展示模式 GPE_ListShowModel 损益表模式
+        if (mark.equals("Frm_IncomeStatement") == true)
+        {
+            return "SELECT KeyOfEn No, Name FROM Sys_MapAttr WHERE FK_MapData='" + key + "' AND UIContralType=1 ";
+        }
+        //级联下拉框 GPEActiveDDL 联动的字段
+        if (mark.equals("Frm_AttrsOfActive") == true)
+        {
+            return "SELECT KeyOfEn AS No, Name FROM Sys_MapAttr WHERE FK_MapData='" + ht.get("FK_MapData") + "' AND UIContralType=2  ";
+        }
+        //节点属性 ListShoModel2D 2维表字段 
+        if (mark.equals("Frm_ListShoModel2D") == true)
+        {
+            return "SELECT KeyOfEn as No, Name FROM Sys_MapAttr WHERE FK_MapData='" + ht.get("No") + "' AND UIVisible=1";
+        }
+        //节点属性 ListShoModel2D 2维表字段 
+        if (mark.equals("Frm_ListlNumberField") == true)
+        {
+            return "SELECT KeyOfEn as No, Name FROM Sys_MapAttr WHERE FK_MapData='" + ht.get("No") + "' AND UIVisible=1 AND MyDataType IN(2,3,5,8)";
+        }
+        //节点属性 ListShoModel3D 2维表字段 
+        if (mark.equals("Frm_ListShoModel3D") == true)
+        {
+            return "SELECT KeyOfEn as No, Name FROM Sys_MapAttr WHERE FK_MapData='" + ht.get("No") + "' AND UIVisible=1 AND UIContralType=1";
+        }
+        //表格弹窗 GPEActiveDDLSFTable 级联下拉框 
+        if (mark.equals("Frm_ActiveDDL") == true)
+        {
+            return "SELECT KeyOfEn AS No, Name FROM Sys_MapAttr WHERE FK_MapData='" + ht.get("FK_MapData") + "' AND UIContralType=1  AND KeyOfEn !='" + ht.get("AttrOfOper") + "'";
+        }
+        //表格弹窗 GPEAutoFullDtlField 对从表列求值 从表 
+        if (mark.equals("Frm_AutoFullDtlField") == true)
+        {
+            return "SELECT No,Name From Sys_MapDtl WHERE FK_MapData='" + ht.get("FK_MapData") + "'";
+        }
+        //关联更新的类 EnumHidItem 点击事件隐藏选项 联动的控件
+        if (mark.equals("Frm_EnumHidItem") == true)
+        {
+            return "SELECT KeyOfEn as No, Name FROM Sys_MapAttr WHERE LGType=1 AND UIVisible=1 AND UIIsEnable=1 AND FK_MapData='" + ht.get("FK_MapData") + "' AND KeyOfEn!='" + ht.get("AttrOfOper") + "'";
+        }
+        //选择附件 GPN_FullAth 选择附件
+        if (mark.equals("Frm_FullAth") == true)
+        {
+            return "SELECT NoOfObj AS No,Name FROM Sys_FrmAttachment WHERE FK_MapData='" + key + "'";
+        }
+        //选择下拉框 GPN_FullDataDDL 选择下拉框
+        if (mark.equals("Frm_SelectDDL") == true)
+        {
+            return "SELECT KeyOfEn as No,Name  FROM Sys_mapAttr WHERE FK_MapData='" + key + "' AND ( UIContralType=1 or UIContralType=2) ";
+        }
+        //新增影响的元素 GPN_RBNewAttr 影响的字段
+        if (mark.equals("Frm_RBNewGroup") == true)
+        {
+            return "SELECT OID AS No,Lab as Name FROM Sys_GroupField WHERE (CtrlType='' OR CtrlType IS NULL) AND FrmID='" + key + "'  ORDER BY Idx ";
+        }
         return null;
     }
 }

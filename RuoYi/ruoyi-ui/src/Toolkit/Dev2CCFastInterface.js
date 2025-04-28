@@ -1,7 +1,13 @@
 import request from '@/utils/request';
 import { AppConfig } from './AppConfig';
 import { getJFlowToken } from "@/utils/auth";
-import { Admin_Frm_One, Admin_Flow_One, Menu_Admin_RptWhite, Menu_Admin_RptBlue } from "@/Toolkit/Dev2UrlInterface";
+import {
+  Admin_Frm_One,
+  Admin_Flow_One,
+  Menu_Admin_RptWhite,
+  Menu_Admin_RptBlue,
+  Flow_Search
+} from "@/Toolkit/Dev2UrlInterface";
 
 /**
  * 说明:
@@ -52,6 +58,7 @@ import { Admin_Frm_One, Admin_Flow_One, Menu_Admin_RptWhite, Menu_Admin_RptBlue 
       method: 'get',
       params: query
     })
+    console.log('GenerMenuInfo:', response);
     return response;
   }
 
@@ -110,10 +117,18 @@ import { Admin_Frm_One, Admin_Flow_One, Menu_Admin_RptWhite, Menu_Admin_RptBlue 
         // /#/WF/Port?Token=&DoWhat=FrmDesign&FrmID=
         return Admin_Frm_One(frmID);
       }
-
+      const No= row.No;
       // 大屏.
-      if (menuType=='RptWhite') return Menu_Admin_RptWhite(myPK);
-      if (menuType=='RptBlue') return Menu_Admin_RptBlue(myPK);
+      if (menuType=='RptWhite') return Menu_Admin_RptWhite(No);
+      if (menuType=='RptBlue') return Menu_Admin_RptBlue(No);
+
+      alert('没有解析的类型:'+menuType);
+  }
+
+/**
+ * 设计菜单
+ * @param myPK
+ * @returns
 
       alert('没有解析的类型:'+menuType);
   }
@@ -143,6 +158,12 @@ import { Admin_Frm_One, Admin_Flow_One, Menu_Admin_RptWhite, Menu_Admin_RptBlue 
       case 'EntityNoName':
         url += 'EntityNoName&FrmID=' + frmID;
         break;
+      case 'RptWhite':
+        url += 'RptWhite&Edit=0&PageID=' + row.No;
+        break;
+      case 'RefFlow':
+        url += 'SearchFlow&FlowNo=' + row.FlowNo;
+        break;
       default:
         console.log('没有解析的类型:' + menuModel);
         break;
@@ -153,8 +174,8 @@ import { Admin_Frm_One, Admin_Flow_One, Menu_Admin_RptWhite, Menu_Admin_RptBlue 
 
   /**
    * 根据菜单模式生成若以的路由参数
-   * @param {菜单实体数据} menuRow 
-   * @returns 
+   * @param {菜单实体数据} menuRow
+   * @returns
    */
   export function generQuery(menuRow) {
     const menuModel = menuRow.MenuModel;
@@ -194,6 +215,9 @@ import { Admin_Frm_One, Admin_Flow_One, Menu_Admin_RptWhite, Menu_Admin_RptBlue 
       case 'Tabs':
         const tabs = menuRow.Tabs;
         return `{"action":"Tabs","tabs":"${tabs}"}`;
+      case 'RptWhite':
+        const No = menuRow.No;
+        return `{"action":"RptWhite","No":"${No}"}`;
       default:
         return '';
     }

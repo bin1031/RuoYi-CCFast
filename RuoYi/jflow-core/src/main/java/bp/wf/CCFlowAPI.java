@@ -3,12 +3,15 @@ package bp.wf;
 import bp.da.*;
 import bp.difference.handler.CommonUtils;
 import bp.sys.*;
+import bp.tools.AsyncTaskHelper;
 import bp.tools.JflowThreadPoolTaskExecutor;
 import bp.web.*;
 import bp.en.*;
 import bp.wf.template.*;
 import bp.wf.template.sflow.*;
 import bp.difference.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.web.context.request.RequestAttributes;
 import org.springframework.web.context.request.RequestContextHolder;
@@ -35,6 +38,8 @@ public class CCFlowAPI {
      * @param userNo  用户编号
      * @return 返回dataset
      */
+
+    private static final Logger logger = LoggerFactory.getLogger(CCFlowAPI.class);
 
     public static DataSet GenerWorkNode(String fk_flow, Node nd, long workID, long fid, String userNo, long realWorkID, String fromWorkOpt) throws Exception {
         return GenerWorkNode(fk_flow, nd, workID, fid, userNo, realWorkID, fromWorkOpt, false, "H5");
@@ -198,72 +203,60 @@ public class CCFlowAPI {
                 frmNode.setItIsEnableLoadData(true);
             }
             ///#endregion 处理表单权限控制方案: 如果是绑定单个表单的时候.
-
-            RequestAttributes requestAttributes = RequestContextHolder.getRequestAttributes();
             GenerWorkFlow gwf = new GenerWorkFlow();
             //把流程信息表发送过去.
             ThreadPoolTaskExecutor threadPoolTaskExecutor = JflowThreadPoolTaskExecutor.getInstance();
-            Object lock = new Object();
-            CompletableFuture<Void> futureWorkFlow = CompletableFuture.supplyAsync(() -> {
-                try {
-                    RequestContextHolder.setRequestAttributes(requestAttributes);
-                    gwf.setWorkID(realWorkID);
-                    gwf.RetrieveFromDBSources();
-                    return gwf.ToDataTableField("WF_GenerWorkFlow");
-                } catch (Exception e) {
-                    throw new RuntimeException("多线程出现异常:"+e.getMessage());
-                } finally {
-                    RequestContextHolder.resetRequestAttributes();
-                }
-            }, threadPoolTaskExecutor).thenAccept(table -> {
-                synchronized (lock) {
-                    myds.Tables.add(table);
-                }
-            });
-            CompletableFuture<Void> futureWorkFlowNode = CompletableFuture.supplyAsync(() -> {
-                try {
-                    RequestContextHolder.setRequestAttributes(requestAttributes);
-                    return nd.ToDataTableField("WF_Node");
-                } catch (Exception e) {
-                    throw new RuntimeException("多线程出现异常:"+e.getMessage());
-                } finally {
-                    RequestContextHolder.resetRequestAttributes();
-                }
-            }, threadPoolTaskExecutor).thenAccept(table -> {
-                synchronized (lock) {
-                    myds.Tables.add(table);
-                }
-            });
-            CompletableFuture<Void> futureFrmNodeComponent = CompletableFuture.supplyAsync(() -> {
-                try {
-                    RequestContextHolder.setRequestAttributes(requestAttributes);
-                    FrmNodeComponent fnc = new FrmNodeComponent(nd.getNodeID());
-                    nd.WorkID = workID;
-                    return fnc.ToDataTableField("WF_FrmNodeComponent");
-                } catch (Exception e) {
-                    throw new RuntimeException("多线程出现异常:"+e.getMessage());
-                } finally {
-                    RequestContextHolder.resetRequestAttributes();
-                }
-            }, threadPoolTaskExecutor).thenAccept(table -> {
-                synchronized (lock) {
-                    myds.Tables.add(table);
-                }
-            });
-
-            CompletableFuture<?>[] futures = {futureWorkFlow, futureWorkFlowNode, futureFrmNodeComponent};
+            ThreadPoolExecutor es = threadPoolTaskExecutor.getThreadPoolExecutor();
+            List<Callable<DataTable>> tasks = new ArrayList<>();
+            tasks.add(AsyncTaskHelper.createTrackedTask(() -> {
+                gwf.setWorkID(realWorkID);
+                gwf.RetrieveFromDBSources();
+                return gwf.ToDataTableField("WF_GenerWorkFlow");
+            }, "WF_GenerWorkFlow"));
+            tasks.add(AsyncTaskHelper.createTrackedTask(() -> {
+                FrmNodeComponent fnc = new FrmNodeComponent(nd.getNodeID());
+                nd.WorkID = workID;
+                return fnc.ToDataTableField("WF_FrmNodeComponent");
+            }, "WF_FrmNodeComponent"));
+            tasks.add(AsyncTaskHelper.createTrackedTask(() -> nd.ToDataTableField("WF_Node"), "WF_Node"));
+            List<Future<DataTable>> futures = null;
+            boolean hasTimeoutOrCancellation = false;
             try {
-                CompletableFuture.allOf(futures).get(10, TimeUnit.SECONDS);
+                futures = es.invokeAll(tasks, 10, TimeUnit.SECONDS);
+                for (Future<DataTable> f : futures) {
+                    if (f.isCancelled()) {
+                        hasTimeoutOrCancellation = true;
+                        logger.warn("[GenerWorkNode]一个数据加载任务因超时被取消。");
+                        continue;
+                    }
+                    try {
+                        DataTable table = f.get();
+                        if (table != null) {
+                            myds.Tables.add(table);
+                        }
+                    } catch (ExecutionException ee) {
+                        Throwable cause = ee.getCause() != null ? ee.getCause() : ee;
+                        logger.error("[GenerWorkNode]一个数据加载任务执行失败: {}", cause.getMessage(), cause);
+                    } catch (CancellationException ce) {
+                        hasTimeoutOrCancellation = true;
+                        logger.warn("[GenerWorkNode]一个数据加载任务被取消 (CancellationException)。");
+                    }
+                }
+                if (hasTimeoutOrCancellation) {
+                    throw new TimeoutException("[GenerWorkNode]超时或被取消，部分任务未能在规定时间内完成。");
+                }
+//                CompletableFuture.allOf(futures).get(10, TimeUnit.SECONDS);
             } catch (TimeoutException e) {
                 // 超时处理 - 取消所有未完成的任务
-                for (CompletableFuture<?> future : futures) {
+                for (Future<DataTable> future : futures) {
                     if (!future.isDone()) {
                         future.cancel(true);
                     }
                 }
-                throw new Exception("加载超时，请检查数据量或网络连接", e);
-            } catch (ExecutionException e) {
-                throw new Exception("加载数据时发生错误: " + e.getCause().getMessage(), e.getCause());
+                throw new Exception("{ GenerWorkNode } 加载超时，请检查数据量或网络连接", e);
+            } catch (RejectedExecutionException ree) {
+                logger.warn("任务提交被拒绝！线程池已满: {}", JflowThreadPoolTaskExecutor.getPoolStatus(), ree);
+                throw new Exception("系统当前繁忙，请稍后重试。", ree);
             }
             boolean isHaveSubFlow = false;
             ///#region 没有审核组件分组就增加上审核组件分组.

@@ -145,8 +145,11 @@ public class MakeForm2Html
 		}
 
 		//生成表头.
-		String flowName = DBAccess.RunSQLReturnString("select Name from wf_flow where no ='"+flowNo+"'");
 		String frmName = mapData.getName();
+		if(flowNo != null)
+			frmName = DBAccess.RunSQLReturnString("select Name from wf_flow where no ='"+flowNo+"'");
+
+
 		sb.append(" <table style='width:950px;height:auto;border:1px solid #cacaca;' >");
 
 		///#region 生成头部信息.
@@ -194,11 +197,11 @@ public class MakeForm2Html
 //			sb.append("<td>");
 //			sb.append(" <img src='QR.png' style='height:100px;'  />");
 //			sb.append("</td>");
-			sb.append("<h2><b>" + flowName + " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src='icon.png' style='height:100px;border:0px;' /></b></h2>");
+			sb.append("<h2><b>" + frmName + " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src='icon.png' style='height:100px;border:0px;' /></b></h2>");
 			sb.append("</td>");
 		}
 		else{
-			sb.append("<h2><b>" + flowName + " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</b></h2>");
+			sb.append("<h2><b>" + frmName + " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</b></h2>");
 			sb.append("</td>");
 		}
 
@@ -2481,7 +2484,7 @@ public class MakeForm2Html
 		}
 		catch (RuntimeException ex)
 		{
-			return "err@报表生成错误:" + ex.getStackTrace();
+			return "err@报表生成错误:" + Log.getStackTraceInfo(ex);
 		}
 	}
 
@@ -2922,7 +2925,7 @@ public class MakeForm2Html
 		}
 		catch (RuntimeException ex)
 		{
-			return "err@报表生成错误:" + ex.getStackTrace();
+			return "err@报表生成错误:" + Log.getStackTraceInfo(ex);
 		}
 	}
 

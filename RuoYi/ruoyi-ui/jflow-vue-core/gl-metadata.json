@@ -1,11 +1,5 @@
 [
   {
-    "classId": "GL_UIContralSetting",
-    "pageTitle": "控件设置",
-    "className": "GL_UIContralSetting",
-    "filePath": "src/bp/sys/GL_UIContralSetting.ts"
-  },
-  {
     "classId": "GL_NearOK",
     "pageTitle": "近期成交",
     "className": "GL_NearOK",
@@ -28,6 +22,12 @@
     "pageTitle": "发起流程",
     "className": "GL_StartNBPort",
     "filePath": "src/App/NBPort/GL_StartNBPort.ts"
+  },
+  {
+    "classId": "GL_UIContralSetting",
+    "pageTitle": "控件设置",
+    "className": "GL_UIContralSetting",
+    "filePath": "src/bp/sys/GL_UIContralSetting.ts"
   },
   {
     "classId": "GL_DictStart",

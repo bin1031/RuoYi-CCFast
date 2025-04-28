@@ -44,9 +44,7 @@ import java.util.*;
 import java.io.*;
 import java.nio.file.*;
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
+import java.util.concurrent.*;
 import java.util.stream.Collectors;
 
 /**
@@ -3717,6 +3715,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         DataSet ds = new DataSet();
 
         MapDtl md = new MapDtl(this.getEnsName());
+        String dtlRefPKVal = this.getRefPKVal();
         if (this.getNodeID() != 0 && md.getFrmID().equals("Temp") == false && this.getNodeID() != 999999) {
             Node nd = new Node(this.getNodeID());
             /*如果
@@ -3744,6 +3743,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                     }
                 }
             }
+            dtlRefPKVal = bp.wf.Dev2Interface.GetDtlRefPKVal(this.getWorkID(), this.getPWorkID(), this.getFID(), this.getNodeID(), md.getFrmID(), md);
+            if (dtlRefPKVal.equals("0") == true
+                    || DataType.IsNullOrEmpty(dtlRefPKVal))
+                dtlRefPKVal = this.getRefPKVal();
         }
 
         //主表数据.
@@ -3782,14 +3785,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                     qo.AddWhere(GEDtlAttr.Rec, WebUser.getNo());
                     break;
                 case ForWorkID: // 按工作ID来控制
+                case ForPWorkID:
+                case ForFID:
+                case ForPFID:
                     qo.AddWhere(GEDtlAttr.RefPK, this.getRefPKVal());
-                    break;
-                case ForFID: // 按流程ID来控制.
-                    if (this.getFID() == 0) {
-                        qo.AddWhere(GEDtlAttr.FID, this.getRefPKVal());
-                    } else {
-                        qo.AddWhere(GEDtlAttr.FID, this.getFID());
-                    }
                     break;
                 case ForWorkIDAndSpecEmpNo:
                     qo.AddWhere(GEDtlAttr.RefPK, this.getRefPKVal());
@@ -3798,6 +3797,15 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                     if (DataType.IsNullOrEmpty(attr) == true)
                         throw new Exception("err@当前数据显示规则按照ForWorkIDAndSpecEmpNo计算，但是您没有设置人员账号字段名称,");
                     qo.AddWhere(attr, WebUser.getNo());
+                    break;
+                case ForWorkIDAndOpenPara:
+                    String attr1 = md.GetParaString("DtlOpenPara");
+                    if (DataType.IsNullOrEmpty(attr1) == true)
+                        throw new Exception("err@按照WorkID-计算并指定查询的字段计算，但是您没有选择字段,");
+                    qo.AddWhere(attr1, dtlRefPKVal);
+                    break;
+                default:
+                    qo.AddWhere(md.getDtlOpenField(), dtlRefPKVal);
                     break;
             }
         } catch (RuntimeException ex) {
@@ -5255,7 +5263,9 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             int totalBatches = (json.size() % batchSize)==0? (json.size() / batchSize) : (json.size() / batchSize)+1;
             //需要分页
             ThreadPoolTaskExecutor executor= JflowThreadPoolTaskExecutor.getInstance();
-            List<CompletableFuture<Void>> futures = new ArrayList<CompletableFuture<Void>>();
+            ExecutorService es = executor.getThreadPoolExecutor();
+            List<Callable<Void>> insertTasks = new ArrayList<>();
+//            List<CompletableFuture<Void>> futures = new ArrayList<CompletableFuture<Void>>();
             long oid = -1;
             while(oid<0){
                 oid = DBAccess.GenerOID(mdtl.getPTable(),json.size());
@@ -5271,26 +5281,50 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 String refPK = dtlRefPKVal;
                 String userNo = WebUser.getNo();
                 List<JSONObject> drrs =  json.subList(start,end);
-                CompletableFuture<Void> future = CompletableFuture.runAsync(() -> {
+                insertTasks.add(() -> {
                     RequestContextHolder.setRequestAttributes(requestAttributes);
                     try {
                         dtlImp_OneRow_Insert(dtls,drrs,refPK,startOID,fid,userNo,dt);
                     } catch (Exception e) {
                         throw new RuntimeException(e);
                     }
-                }, executor);
-                futures.add(future);
+                    return null;
+                });
+//                CompletableFuture<Void> future = CompletableFuture.runAsync(() -> {
+//                }, executor);
+//                futures.add(future);
             }
-            try {
-                CompletableFuture.allOf(futures.toArray(new CompletableFuture[futures.size()])).get(30, TimeUnit.SECONDS);
-            } catch (TimeoutException e) {
-                throw new RuntimeException("从表导入超时，超过30秒仍未完成", e);
+            boolean hasTimeoutOrCancellation = false;
+            if(!insertTasks.isEmpty()){
+                try {
+                    List<Future<Void>> futures = es.invokeAll(insertTasks, 30, TimeUnit.SECONDS);
+                    for(Future<Void> future: futures) {
+                        if(future.isCancelled()) {
+                            hasTimeoutOrCancellation = true;
+                            break;
+                        }
+                    }
+                    if(!hasTimeoutOrCancellation) {
+                        throw new RuntimeException("从表导入超时，超过30秒仍未完成");
+                    }
+                } catch (RejectedExecutionException ree) {
+                    throw new Exception("[从表导入] 系统当前繁忙，请稍后重试。", ree);
+                } catch (Exception e) {
+                    throw new RuntimeException("从表导入报错", e);
+                }
+            } else {
+                return "没有要导入的数据";
             }
-            catch (Exception e) {
-                // 处理异常
-                throw new RuntimeException("从表导入的时候报错", e);
-            }
-            executor.shutdown();
+//            try {
+//                CompletableFuture.allOf(futures.toArray(new CompletableFuture[futures.size()])).get(30, TimeUnit.SECONDS);
+//            } catch (TimeoutException e) {
+//                throw new RuntimeException("从表导入超时，超过30秒仍未完成", e);
+//            }
+//            catch (Exception e) {
+//                // 处理异常
+//                throw new RuntimeException("从表导入的时候报错", e);
+//            }
+//            executor.shutdown();
         }
         return "导入成功";
     }

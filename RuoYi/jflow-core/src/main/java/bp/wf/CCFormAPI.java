@@ -2,16 +2,12 @@ package bp.wf;
 
 import bp.da.*;
 import bp.difference.handler.CommonUtils;
-import bp.pub.PubClass;
 import bp.web.*;
 import bp.en.*; import bp.en.Map;
 import bp.sys.*;
 import bp.difference.*;
 import bp.wf.template.*;
-import bp.wf.template.frm.*;
 import bp.tools.*;
-import bp.*;
-import com.google.gson.JsonObject;
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 import org.slf4j.Logger;
@@ -22,7 +18,6 @@ import org.springframework.web.context.request.RequestContextHolder;
 
 import java.util.*;
 import java.util.concurrent.*;
-import java.util.function.Function;
 
 /**
  表单引擎api
@@ -1515,6 +1510,8 @@ public class CCFormAPI extends Dev2Interface
 			logger.error("GenerDBForCCFormDtl异常: {}", e.getMessage());
 		}
 
+
+
 		//把参数放入到 En 的 Row 里面。
 		if (DataType.IsNullOrEmpty(atParas) == false)
 		{
@@ -1547,87 +1544,54 @@ public class CCFormAPI extends Dev2Interface
 			}
 		}
 
-		RequestAttributes requestAttributes = RequestContextHolder.getRequestAttributes();
-		ThreadPoolTaskExecutor threadPoolTaskExecutor = JflowThreadPoolTaskExecutor.getInstance();
-		final RequestAttributes finalRequestAttributes = requestAttributes;
-		ConcurrentHashMap<String, Long> taskDurations = new ConcurrentHashMap<>();
-		Function<ThrowingSupplier<DataTable>, CompletableFuture<DataTable>> asyncTask = (supplier) ->
-				CompletableFuture.supplyAsync(() -> {
-					long start = System.currentTimeMillis();
-					if (finalRequestAttributes != null) {
-						RequestContextHolder.setRequestAttributes(finalRequestAttributes);
-					}
-					DataTable table = null;
-					String tableName = "未知任务";
-					try {
-						table = supplier.get();
-						if (table != null && table.TableName != null) {
-							tableName = table.TableName;
-						} else {
-							System.err.println("警告: 一个数据加载任务返回了 null 或无效的 DataTable");
-						}
-						return table;
-					} catch (Exception e) {
-						throw new CompletionException(e);
-					} finally {
-						if (finalRequestAttributes != null) {
-							RequestContextHolder.resetRequestAttributes();
-						}
-						long end = System.currentTimeMillis();
-						taskDurations.put(tableName + (table == null ? " (失败或返回null)" : ""), end - start);
-					}
-				}, threadPoolTaskExecutor);
 
+		ThreadPoolTaskExecutor threadPoolTaskExecutor = JflowThreadPoolTaskExecutor.getInstance();
+		ThreadPoolExecutor executor = threadPoolTaskExecutor.getThreadPoolExecutor();
+		List<Callable<DataTable>> tasks = new ArrayList<>();
 		MapAttrs attrs = new MapAttrs();
 		MapExts mes = new MapExts();
-		@SuppressWarnings("unchecked")
-		CompletableFuture<DataTable>[] futures = new CompletableFuture[] {
-				asyncTask.apply(() -> dtl.ToDataTableField("Sys_MapDtl")), // 假设 ToDataTableField 本身不抛异常，或者也被 try-catch 包含
-				asyncTask.apply(() -> {
+		tasks.add(AsyncTaskHelper.createTrackedTask(() -> dtl.ToDataTableField("Sys_MapDtl"), "Sys_MapDtl"));
+		tasks.add(AsyncTaskHelper.createTrackedTask(() -> {
 					MapAttrs mapAttrs = new MapAttrs(dtl.getNo());
 					attrs.AddEntities(mapAttrs);
 					return mapAttrs.ToDataTableField("Sys_MapAttr");
-				}),
-				asyncTask.apply(() -> {
-						MapExts mapExts = new MapExts(dtl.getNo());
-						mes.AddEntities(mapExts);
-						return mapExts.ToDataTableField("Sys_MapExt");
-				}),
-				asyncTask.apply(() -> {
+					}, "Sys_MapAttr"));
+		tasks.add(AsyncTaskHelper.createTrackedTask(() -> {
+					MapExts mapExts = new MapExts(dtl.getNo());
+					mes.AddEntities(mapExts);
+					return mapExts.ToDataTableField("Sys_MapExt");
+				}, "Sys_MapExt"
+		));
+		tasks.add(AsyncTaskHelper.createTrackedTask(() -> {
 					FrmAttachments attachments = new FrmAttachments();
 					attachments.Retrieve(FrmAttachmentAttr.FK_MapData, dtl.getNo());
 					return attachments.ToDataTableField("Sys_FrmAttachment");
-				})
-		};
+				}, "Sys_FrmAttachment"));
 		long totalStart = System.currentTimeMillis();
-		CompletableFuture<Void> allDoneFuture = CompletableFuture.allOf(futures);
-		// 等待所有任务完成
+		List<Future<DataTable>> futures = null;
+		boolean hasTimeoutOrCancellation = false;
 		try {
-			allDoneFuture.get(12, TimeUnit.SECONDS);
-			for (CompletableFuture<DataTable> future : futures) {
-				DataTable table = future.get();
-				if (table != null) {
-					myds.Tables.add(table);
-				}
+			futures = executor.invokeAll(tasks, 10, TimeUnit.SECONDS); // 使用配置的超时时间
+			hasTimeoutOrCancellation = AsyncTaskHelper.isHasTimeoutOrCancellation(myds, futures, hasTimeoutOrCancellation, logger);
+			if (hasTimeoutOrCancellation) {
+				logger.warn("加载从表表单数据因超时或取消而失败。{}", JflowThreadPoolTaskExecutor.getPoolStatus());
+				throw new TimeoutException("加载表单数据超时或被取消，部分任务未能在规定时间内完成。");
 			}
-			logger.info("GenerDBForCCFormDtl完成, 耗时: {}ms", System.currentTimeMillis() - totalStart);
-			StringBuilder logMessage = new StringBuilder();
-			taskDurations.forEach((task, duration) -> logMessage.append(task).append(": ").append(duration).append("ms\n"));
-			logger.info("各线程耗时: \n {}", logMessage);
-		} catch (TimeoutException e) {
-			for (CompletableFuture<DataTable> future : futures) {
-				if (!future.isDone()) {
-					future.cancel(true);
-				}
+			logger.info("GenerDBForCCFormDtl接口完成, 总耗时: {} ms", System.currentTimeMillis() - totalStart);
+		} catch (InterruptedException ie) {
+			Thread.currentThread().interrupt();
+			logger.warn("加载从表表单数据的 invokeAll 操作被中断", ie);
+			if (futures != null) { for(Future<?> f : futures) { f.cancel(true); } }
+			throw new Exception("加载从表表单数据操作被中断。", ie);
+		} catch (RejectedExecutionException ree) {
+			logger.warn("任务提交被拒绝！线程池已满: {}", JflowThreadPoolTaskExecutor.getPoolStatus(), ree);
+			throw new Exception("系统当前繁忙，请稍后重试。", ree);
+		} catch (Exception e) {
+			if (!(e instanceof TimeoutException)) {
+				logger.error("处理 GenerDBForCCFormDtl 时发生未预期错误", e);
 			}
-			StringBuilder logMessage = new StringBuilder("加载从表超时 (10秒). 各任务耗时(ms):\n");
-			taskDurations.forEach((task, duration) -> logMessage.append(task).append(": ").append(duration).append("ms\n"));
-			logger.info(logMessage.toString());
-			throw new Exception("加载从表超时。", e);
+			throw e;
 		}
-
-	   ///#region 把从表的- 外键表/枚举 加入 DataSet.
-
 		MapExt me = null;
 		DataTable ddlTable = new DataTable();
 		ddlTable.Columns.Add("No");
@@ -1939,9 +1903,7 @@ public class CCFormAPI extends Dev2Interface
 					break;
 				case ForWorkID: // 按工作ID来控制
 				case ForPWorkID:
-					qo.AddWhere(dtl.getDtlOpenField(), dtlRefPKVal);
-
-					break;
+				case ForPFID:
 				case ForFID: // 按工作ID来控制
 					qo.AddWhere(dtl.getDtlOpenField(), dtlRefPKVal);
 					break;
@@ -1952,6 +1914,12 @@ public class CCFormAPI extends Dev2Interface
 					if (DataType.IsNullOrEmpty(attr) == true)
 						throw new Exception("err@当前数据显示规则按照ForWorkIDAndSpecEmpNo计算，但是您没有设置人员账号字段名称,");
 					qo.AddWhere(attr, WebUser.getNo());
+					break;
+				case ForWorkIDAndOpenPara:
+					String attr1 = dtl.GetParaString("DtlOpenPara");
+					if (DataType.IsNullOrEmpty(attr1) == true)
+						throw new Exception("err@按照WorkID-计算并指定查询的字段计算，但是您没有选择字段,");
+					qo.AddWhere(attr1, dtlRefPKVal);
 					break;
 				default:
 					qo.AddWhere(dtl.getDtlOpenField(), dtlRefPKVal);

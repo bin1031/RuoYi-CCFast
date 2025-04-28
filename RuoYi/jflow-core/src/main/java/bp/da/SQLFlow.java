@@ -34,10 +34,19 @@ public class SQLFlow {
         {
             return "SELECT NodeID as No,Name FROM WF_Node WHERE FK_Flow='" + ht.get("FK_Flow") + "' Order by Step ";
         }
+        if (mark.equals("Flow_NodesByKey") == true)
+        {
+            return "SELECT NodeID as No,Name FROM WF_Node WHERE FK_Flow='" + key + "' Order by Step ";
+        }
         //单流程管理员大屏类的sql.
         if (mark.startsWith("Flow_DataV_OneFlowAdmin") == true)
         {
             return DataV_OneFlowAdmin(mark, ht);
+        }
+        //新建子流程 GPN_NewSubFlow  新建子流程时排除父流程
+        if (mark.equals("Flow_SubFlowSrcList") == true)
+        {
+            return "SELECT No,Name,FK_FlowSort as GroupNo FROM WF_Flow WHERE No != '" + key + "' ORDER BY Idx ";
         }
         return null;
     }

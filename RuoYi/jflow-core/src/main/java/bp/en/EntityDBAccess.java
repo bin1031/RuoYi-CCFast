@@ -1,6 +1,7 @@
 package bp.en;
 import bp.da.*;
 import bp.difference.SystemConfig;
+import bp.sys.SFDBSrc;
 
 /*
 简介：负责存取数据的类
@@ -31,7 +32,7 @@ public class EntityDBAccess
 		switch (en.getEnMap().getEnDBUrl().getDBUrlType())
 		{
 			case AppCenterDSN :
-				return DBAccess.RunSQL(en.getSQLCache().Delete, SqlBuilder.GenerParasPK(en));
+				return en.getHisDBSrc().RunSQL(en.getSQLCache().Delete, SqlBuilder.GenerParasPK(en));
 			default :
 				throw new RuntimeException("@没有设置类型。");
 		}
@@ -50,61 +51,58 @@ public class EntityDBAccess
 		{
 			return 0;
 		}
-
+		SFDBSrc sfdbSrc = en.getHisDBSrc();
 		bp.da.Paras paras = SqlBuilder.GenerParas(en, keys);
 		String sql = en.getSQLCache().GetUpdateSQL(en, keys);
 		try
 		{
-			switch (en.getEnMap().getEnDBUrl().getDBUrlType())
+			switch (en.getEnDBType())
 			{
-				case AppCenterDSN:
-					switch (SystemConfig.getAppCenterDBType())
+				case MSSQL:
+				case Oracle:
+				case DM:
+				case KingBaseR3:
+				case KingBaseR6:
+				case MySQL:
+				case PostgreSQL:
+				case HGDB:
+				case GBASE8CByOracle:
+				case GBASE8CByMySQL:
+				case GBASE8A:
+					if(sfdbSrc!=null)
+						return sfdbSrc.RunSQL(sql,paras);
+					return DBAccess.RunSQL(sql, paras);
+				case Informix:
+					return DBAccess.RunSQL(en.getSQLCache().GetUpdateSQL(en, keys), SqlBuilder.GenerParas_Update_Informix(en, keys));
+				case Access:
+					return DBAccess.RunSQL(SqlBuilder.UpdateOfMSAccess(en, keys));
+				default:
+					if (keys != null)
 					{
-						case MSSQL:
-						case Oracle:
-						case DM:
-						case KingBaseR3:
-						case KingBaseR6:
-						case MySQL:
-						case PostgreSQL:
-						case HGDB:
-						case GBASE8CByOracle:
-						case GBASE8CByMySQL:
-						case GBASE8A:
-							return DBAccess.RunSQL(sql, paras);
-						case Informix:
-							return DBAccess.RunSQL(en.getSQLCache().GetUpdateSQL(en, keys), SqlBuilder.GenerParas_Update_Informix(en, keys));
-						case Access:
-							return DBAccess.RunSQL(SqlBuilder.UpdateOfMSAccess(en, keys));
-						default:
-							//return DBAccess.RunSQL(en.SQLCache.GetUpdateSQL(en, keys),
-							//    SqlBuilder.GenerParas(en, keys));
-							if (keys != null)
+						Paras ps = new Paras();
+						Paras myps = SqlBuilder.GenerParas(en, keys);
+						for (Para p : myps)
+						{
+							for (String s : keys)
 							{
-								Paras ps = new Paras();
-								Paras myps = SqlBuilder.GenerParas(en, keys);
-								for (Para p : myps)
+								if (p.ParaName.equals(s))
 								{
-									for (String s : keys)
-									{
-										if (p.ParaName.equals(s))
-										{
-											ps.Add(p);
-											break;
-										}
-									}
+									ps.Add(p);
+									break;
 								}
-								return DBAccess.RunSQL(en.getSQLCache().GetUpdateSQL(en, keys), ps);
 							}
-							else
-							{
-								return DBAccess.RunSQL(en.getSQLCache().GetUpdateSQL(en, keys), SqlBuilder.GenerParas(en, keys));
-							}
-
+						}
+						if(sfdbSrc!=null)
+							return sfdbSrc.RunSQL(en.getSQLCache().GetUpdateSQL(en, keys), ps);
+						return DBAccess.RunSQL(en.getSQLCache().GetUpdateSQL(en, keys), ps);
+					}
+					else
+					{
+						if(sfdbSrc!=null)
+							return sfdbSrc.RunSQL(en.getSQLCache().GetUpdateSQL(en, keys), SqlBuilder.GenerParas(en, keys));
+						return DBAccess.RunSQL(en.getSQLCache().GetUpdateSQL(en, keys), SqlBuilder.GenerParas(en, keys));
 					}
 
-				default:
-					throw new RuntimeException("@没有设置类型。");
 			}
 		}
 		catch (RuntimeException ex)
@@ -120,21 +118,28 @@ public class EntityDBAccess
 
 	public static int Retrieve(Entity en, String sql, Paras paras) throws Exception
 	{
-		DataTable dt;
-		switch (en.getEnMap().getEnDBUrl().getDBUrlType())
+		DataTable dt = new DataTable();
+		String dbSrcNo = en.getEnMap().getDBSrc();
+		if(DataType.IsNullOrEmpty(dbSrcNo)==true || dbSrcNo.equals("local"))
+			dt = DBAccess.RunSQLReturnTable(sql, paras);
+		else
+			dt = en.getHisDBSrc().RunSQLReturnTable(sql, paras);
+		/*switch (en.getEnMap().getEnDBUrl().getDBUrlType())
 		{
 			case AppCenterDSN:
-				dt = DBAccess.RunSQLReturnTable(sql, paras);
+
+				dt = sfDBSrc.RunSQLReturnTable(sql, paras);
 				break;
 
 			default:
 				throw new RuntimeException("@没有设置DB类型。");
 		}
+*/
+
 
 		if (dt.Rows.size() == 0)
-		{
 			return 0;
-		}
+
 		Attrs attrs = en.getEnMap().getAttrs();
 		EntityDBAccess.fullDate(dt, en, attrs);
 		int num = dt.Rows.size();
@@ -152,8 +157,9 @@ public class EntityDBAccess
 	{
 		try
 		{
-			DataTable dt = new DataTable();
-			switch (en.getEnMap().getEnDBUrl().getDBUrlType())
+			DataTable dt = en.getHisDBSrc().RunSQLReturnTable(sql);
+
+			/*switch (en.getEnMap().getEnDBUrl().getDBUrlType())
 			{
 				case AppCenterDSN:
 					dt = DBAccess.RunSQLReturnTable(sql);
@@ -161,7 +167,7 @@ public class EntityDBAccess
 
 				default:
 					throw new RuntimeException("@没有设置DB类型。");
-			}
+			}*/
 
 			if (dt.Rows.size() == 0)
 			{
@@ -238,8 +244,8 @@ public class EntityDBAccess
 	{
 		try
 		{
-			DataTable dt = new DataTable();
-			switch (ens.getNewEntity().getEnMap().getEnDBUrl().getDBUrlType())
+			DataTable dt = ens.getNewEntity().getHisDBSrc().RunSQLReturnTable(sql);
+			/*switch (ens.getNewEntity().getEnMap().getEnDBUrl().getDBUrlType())
 			{
 				case AppCenterDSN:
 					dt = DBAccess.RunSQLReturnTable(sql);
@@ -248,7 +254,7 @@ public class EntityDBAccess
 				default:
 					throw new RuntimeException("@没有设置DB类型。");
 			}
-
+*/
 			if (dt.Rows.size() == 0)
 			{
 				return 0;
@@ -279,8 +285,8 @@ public class EntityDBAccess
 	}
 	public static int Retrieve(Entities ens, String sql, Paras paras, String[] fullAttrs)throws Exception
 	{
-		DataTable dt = null;
-		switch (ens.getNewEntity().getEnMap().getEnDBUrl().getDBUrlType())
+		DataTable dt = ens.getNewEntity().getHisDBSrc().RunSQLReturnTable(sql,paras);;
+		/*switch (ens.getNewEntity().getEnMap().getEnDBUrl().getDBUrlType())
 		{
 			case AppCenterDSN:
 				dt = DBAccess.RunSQLReturnTable(sql, paras);
@@ -289,7 +295,7 @@ public class EntityDBAccess
 			default:
 				throw new RuntimeException("@没有设置DB类型。");
 		}
-
+*/
 		if (dt.Rows.size() == 0)
 		{
 			return 0;

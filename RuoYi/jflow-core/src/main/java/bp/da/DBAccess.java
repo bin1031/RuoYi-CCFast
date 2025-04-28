@@ -99,27 +99,24 @@ public class DBAccess {
 	/**
 	 获得数据表字段描述的SQL
 	*/
-	public static String SQLOfTableFieldDesc(String table)
+	public static String SQLOfTableFieldDesc(String table,DBType dbType)
 	{
-		if (SystemConfig.getAppCenterDBType() == DBType.MSSQL)
+		if (dbType == DBType.MSSQL)
 		{
 			return "SELECT column_name as FName,data_type as FType,CHARACTER_MAXIMUM_LENGTH as FLen from information_schema.columns where table_name='" + table + "'";
 		}
 
-		if (SystemConfig.getAppCenterDBType() == DBType.Oracle
-				|| SystemConfig.getAppCenterDBType() == DBType.KingBaseR3
-				|| SystemConfig.getAppCenterDBType() == DBType.KingBaseR6
-				|| SystemConfig.getAppCenterDBType() == DBType.DM
-				|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
+		if (dbType == DBType.Oracle || dbType == DBType.KingBaseR3 || dbType == DBType.KingBaseR6
+			|| dbType == DBType.DM || dbType == DBType.GBASE8CByOracle)
 		{
 		}
 
-		if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
+		if (dbType == DBType.MySQL || dbType == DBType.GBASE8CByMySQL || dbType == DBType.GBASE8A)
 		{
 
 		}
 
-		if (SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
+		if (dbType == DBType.PostgreSQL)
 		{
 
 		}
@@ -160,28 +157,25 @@ public class DBAccess {
 	 param table
 	 @return
 	*/
-	public static String SQLOfTableFieldYueShu(String table)
+	public static String SQLOfTableFieldYueShu(String table,DBType dbType)
 	{
-		if (SystemConfig.getAppCenterDBType() == DBType.MSSQL)
+		if (dbType== DBType.MSSQL)
 		{
 			return "SELECT b.name, a.name FName from sysobjects b join syscolumns a on b.id = a.cdefault where a.id = object_id('" + table + "') ";
 		}
 
-		if (SystemConfig.getAppCenterDBType() == DBType.Oracle
-				|| SystemConfig.getAppCenterDBType() == DBType.DM
-				|| SystemConfig.getAppCenterDBType() == DBType.KingBaseR3
-				|| SystemConfig.getAppCenterDBType() == DBType.KingBaseR6
-				|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
+		if (dbType == DBType.Oracle || dbType == DBType.DM || dbType == DBType.KingBaseR3
+			|| dbType == DBType.KingBaseR6 || dbType == DBType.GBASE8CByOracle)
 		{
 
 		}
 
-		if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
+		if (dbType == DBType.MySQL || dbType == DBType.GBASE8CByMySQL || dbType == DBType.GBASE8A)
 		{
 
 		}
 
-		if (SystemConfig.getAppCenterDBType() == DBType.PostgreSQL)
+		if (dbType == DBType.PostgreSQL)
 		{
 
 		}
@@ -927,7 +921,14 @@ public class DBAccess {
 	 */
 	private static boolean lock_HT_CfgKey = false;
 	private static Hashtable<String, Object> lock_HT = new Hashtable<String, Object>();
-
+	private static Hashtable<String, Object> lock_Len_HT = new Hashtable<String, Object>();
+	public static long GenerOID(String cfgKey){
+		long num=-1;
+		while(num<0){
+			num = GenerOIDExt(cfgKey);
+		}
+		return num;
+	}
 	/**
 	 * 生成唯一的序列号
 	 *
@@ -936,25 +937,37 @@ public class DBAccess {
 	 * @return 唯一的序列号
 	 * @throws Exception
 	 */
-	public static long GenerOID(String cfgKey) {
-
-		Paras ps = new Paras();
-		ps.Add("CfgKey", cfgKey);
-		String sql = "UPDATE Sys_Serial SET IntVal=IntVal+1 WHERE CfgKey=" + SystemConfig.getAppCenterDBVarStr()
-				+ "CfgKey";
-		int num = DBAccess.RunSQL(sql, ps);
-		if (num == 0) {
-			sql = "INSERT INTO Sys_Serial (CFGKEY,INTVAL) VALUES ('" + cfgKey + "',100)";
-			DBAccess.RunSQL(sql);
-			lock_HT_CfgKey = false;
-
-			lock_HT.put(cfgKey, 200);
-			return 100;
+	public static long GenerOIDExt(String cfgKey) {
+		long num = -1;
+		Object lockHT = lock_HT.get(cfgKey);
+		if(lockHT == null)
+			lock_HT.put(cfgKey,true);
+		Object lockLenHT = lock_Len_HT.get(cfgKey);
+		if(lockLenHT == null)
+			lock_Len_HT.put(cfgKey,true);
+		boolean isRunSQL = false;
+		while(lock_HT.get(cfgKey).equals(true)&&lock_Len_HT.get(cfgKey).equals(true)){
+			lock_HT.put(cfgKey,false);
+			lock_Len_HT.put(cfgKey,false);
+			Paras ps = new Paras();
+			ps.Add("CfgKey", cfgKey);
+			String sql = "UPDATE Sys_Serial SET IntVal=IntVal+1 WHERE CfgKey='"+cfgKey+"'";
+			num = DBAccess.RunSQL(sql);
+			if (num == 0) {
+				sql = "INSERT INTO Sys_Serial (CFGKEY,INTVAL) VALUES ('" + cfgKey + "',100)";
+				DBAccess.RunSQL(sql);
+				num = 100;
+			}else{
+				sql = "SELECT IntVal FROM Sys_Serial WHERE CfgKey=" + SystemConfig.getAppCenterDBVarStr() + "CfgKey";
+				num = DBAccess.RunSQLReturnValInt(sql, ps);
+			}
+			isRunSQL = true;
 		}
-		sql = "SELECT IntVal FROM Sys_Serial WHERE CfgKey=" + SystemConfig.getAppCenterDBVarStr() + "CfgKey";
-		num = DBAccess.RunSQLReturnValInt(sql, ps);
+		if(isRunSQL){
+			lock_HT.put(cfgKey,true);
+			lock_Len_HT.put(cfgKey,true);
+		}
 		return num;
-		//return val;
 	}
 
 	// 第二版本的生成 OID。
@@ -971,15 +984,27 @@ public class DBAccess {
 	 */
 	public static long GenerOID(String cfgKey, int len) throws Exception {
 		long oid = 0;
-		while(lock_OID){
-			lock_OID = false;
+		Object lockHT = lock_HT.get(cfgKey);
+		if(lockHT == null)
+			lock_HT.put(cfgKey,true);
+		Object lockLenHT = lock_Len_HT.get(cfgKey);
+		if(lockLenHT == null)
+			lock_Len_HT.put(cfgKey,true);
+		boolean isRunSQL = false;
+		while(lock_HT.get(cfgKey).equals(true)&&lock_Len_HT.get(cfgKey).equals(true)){
+			lock_HT.put(cfgKey,false);
+			lock_Len_HT.put(cfgKey,false);
 			if (DBAccess.RunSQL("UPDATE Sys_Serial SET IntVal=IntVal+"+len+" WHERE CfgKey='"+cfgKey+"'") == 0) {
 				long curOID = 100+len;
 				DBAccess.RunSQL("INSERT INTO Sys_Serial (CfgKey,IntVal) VALUES ('"+cfgKey+"',"+curOID+")");
 			}
 			oid = DBAccess.RunSQLReturnValInt("SELECT  IntVal FROM Sys_Serial WHERE CfgKey='"+cfgKey+"'");
+			isRunSQL = true;
 		}
-		lock_OID = true;
+		if(isRunSQL){
+			lock_HT.put(cfgKey,true);
+			lock_Len_HT.put(cfgKey,true);
+		}
 		return oid-len;
 	}
 
@@ -3519,16 +3544,6 @@ public class DBAccess {
 		}*/
 	}
 
-	/**
-	 * 判断系统中是否存在对象.
-	 *
-	 * param obj
-	 * @return
-	 * @throws Exception
-	 */
-	public static boolean IsExitsObject(String obj) throws Exception {
-		return IsExitsObject(new DBUrl(DBUrlType.AppCenterDSN), obj);
-	}
 
 	/**
 	 判断系统中是否存在对象.
@@ -3536,7 +3551,7 @@ public class DBAccess {
 	 param
 	 @return
 	*/
-	public static boolean IsExitsObject(DBUrl dburl, String obj) throws Exception {
+	public static boolean IsExitsObject(String obj) throws Exception {
 		//有的同事写的表名包含dbo.导致创建失败.
 		obj = obj.replace("dbo.", "");
 		obj=obj.trim();
@@ -3555,12 +3570,7 @@ public class DBAccess {
 						obj = obj.split("[.]", -1)[1];
 					}
 					return IsExits("select object_name from all_objects WHERE  object_name = upper(:obj) and OWNER='" + SystemConfig.getUser().toUpperCase() + "' ", ps);
-//				case DM:
-//					if (obj.indexOf(".") != -1)
-//					{
-//						obj = obj.split("[.]", -1)[1];
-//					}
-//					return IsExits("select object_name from all_objects WHERE  object_name = upper(:obj) and OWNER='" + SystemConfig.getUser().toUpperCase() + "' ", ps);
+//
 				case MSSQL:
 					return IsExits("SELECT name FROM sysobjects WHERE name = '" + obj + "'");
 				case PostgreSQL:

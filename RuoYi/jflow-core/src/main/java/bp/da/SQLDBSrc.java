@@ -79,6 +79,51 @@ public class SQLDBSrc {
         {
             return "SELECT No,Name From Sys_SFTable WHERE DBSrcType='WebAPI'";
         }
+        //表单条件 CondFrmEnum const 操作的值.
+        if (mark.equals("DBSrc_CondFrmEnum") == true)
+        {
+            return "SELECT IntKey as No, Lab as Name FROM Sys_Enum WHERE EnumKey='" + ht.get("Tag1") + "' Order by IntKey";
+        }
+        //表单条件 CondFrmEnumString const 操作的值.
+        if (mark.equals("DBSrc_CondFrmEnumString") == true)
+        {
+            return "SELECT StrKey as No, Lab as Name FROM Sys_Enum WHERE EnumKey='" + ht.get("Tag1") + "' Order by IntKey";
+        }
+        //请选择一个字典表 MapExt 请选择字典
+        if (mark.equals("DBSrc_MapExtSelectSFTable") == true)
+        {
+            return "SELECT No,Name FROM Sys_SFTable WHERE IsPara='" + ht.get("isPara") + "'  AND No!='Blank' AND CodeStruct='" + ht.get("codeStruct") + "' ";
+        }
+        //查询
+        if (mark.equals("DBSrc_SFSearch") == true)
+        {
+            return "SELECT No,Name FROM Sys_SFSearch";
+        }
+        //模板导入 GPN_FrmExpImp 导入表结构
+        if (mark.equals("DBSrc_SelectItemsByList") == true)
+        {
+            return "SELECT No, Name FROM Sys_SFDBSrc WHERE 1=1 AND DBSrcType!='WebApi'";
+        }
+        //级联下拉框 GPEActiveDDLSFTable 查询出来有参数的字典
+        if (mark.equals("DBSrc_ActiveDDLSFTable") == true)
+        {
+            return "SELECT No,Name FROM Sys_SFTable WHERE IsPara=1 ";
+        }
+        //级联下拉框 GPEAutoFullDDLSFTable 填充过滤 字典表
+        if (mark.equals("DBSrc_ActiveDDLDoc") == true)
+        {
+            return "SELECT No,Name FROM Sys_SFTable WHERE No!='Blank' AND IsPara=0 ";
+        }
+        //填充从表 FullDDLSFTable 查询
+        if (mark.equals("DBSrc_FullDDL") == true)
+        {
+            return "SELECT No, Name FROM Sys_SFTable WHERE IsPara=1 or IsPara=0  ";
+        }
+        //单实体平铺 PopList 字典表(有参1)
+        if (mark.equals("DBSrc_PopList") == true)
+        {
+            return "SELECT No,Name FROM Sys_SFTable WHERE No!='Blank' AND CodeStruct=0 ";
+        }
         throw new Exception("err@没有判断的标记:" + mark);
     }
 }

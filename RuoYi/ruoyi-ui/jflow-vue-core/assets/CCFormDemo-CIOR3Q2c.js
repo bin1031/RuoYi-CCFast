@@ -1,1 +1,0 @@
-import e from"./CCFormAPI-B-zF5M9k.js";import"./entry/index-B5LEtuKi-1745719132088.js";import"./vue-DLQVkvFQ.js";import"./antd-Dk_xkhQn.js";import"./BSEntities-DjqZBIP4.js";class p{CCFormDemo(){}CodeDemo(){const o="Frm_ABC",m=e.CreateBlankOID(o);e.SaveAsDraftByOID(o,m);const r={Tel:"18660153393",Addr:"山东济南"};e.SaveData(o,m,r),e.Delete(o,m)}UIDemo(){}}export{p as default};

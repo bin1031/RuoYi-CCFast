@@ -366,7 +366,7 @@ public class SqlBuilder  implements Serializable {
 
     public static String RetrieveForPara(Entity en) throws Exception {
         String sql = null;
-        switch (en.getEnMap().getEnDBUrl().getDBType()) {
+        switch (en.getEnDBType()) {
             case MSSQL:
                 sql = SqlBuilder.SelectSQLOfMS(en, 1) + " AND " + SqlBuilder.GenerWhereByPK(en, ":");
                 break;
@@ -1474,7 +1474,7 @@ public class SqlBuilder  implements Serializable {
     }
 
     public static String SelectSQL(Entity en, int topNum) throws Exception {
-        switch (en.getEnMap().getEnDBUrl().getDBType()) {
+        switch (en.getEnDBType()) {
             case MSSQL:
                 return SqlBuilder.SelectSQLOfMS(en, topNum);
             case MySQL:
@@ -2913,7 +2913,7 @@ public class SqlBuilder  implements Serializable {
             val = val.substring(1);
         }
         String sql = "";
-        switch (en.getEnMap().getEnDBUrl().getDBType()) {
+        switch (en.getEnDBType()) {
             case MSSQL:
             case Access:
             case MySQL:

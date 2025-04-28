@@ -1471,9 +1471,10 @@ public class WorkNode
 				boolean isHave = false;
 				for (DataRow dr : dt.Rows)
 				{
-					// 如果出现了处理人就是提交人的情况.
-					String sql = "SELECT COUNT(*) FROM WF_GenerWorkerlist WHERE FK_Emp='" + dr.getValue(0).toString() + "' AND WorkID=" + this.getWorkID();
-					if (DBAccess.RunSQLReturnValInt(sql) !=0)
+					// 如果出现了处理人已经处理过.
+					String sql = "SELECT COUNT(*) FROM WF_GenerWorkerlist WHERE FK_Emp='" + dr.getValue(0).toString() + "' AND IsPass=1 AND WorkID=" + this.getWorkID();
+					//或者当前处理人就是下个节点的处理人
+					if (DBAccess.RunSQLReturnValInt(sql) !=0 || WebUser.getNo().equals(dr.getValue(0).toString()))
 					{
 						/*这里不处理签名.*/
 						isHave = true;

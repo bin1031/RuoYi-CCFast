@@ -3,6 +3,7 @@ package bp.sys;
 import bp.difference.StringHelper;
 import bp.en.*;
 import bp.da.*;
+import bp.tools.AsyncTaskHelper;
 import bp.tools.JflowThreadPoolTaskExecutor;
 import bp.tools.Json;
 import org.slf4j.Logger;
@@ -15,8 +16,6 @@ import java.util.*;
 import java.io.*;
 import java.nio.file.*;
 import java.util.concurrent.*;
-import java.util.function.Function;
-import java.util.function.Supplier;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -26,7 +25,9 @@ import java.util.regex.Pattern;
 public class CCFormAPI
 {
 
-	private static Logger logger = LoggerFactory.getLogger(CCFormAPI.class);
+	private static final Logger logger = LoggerFactory.getLogger(CCFormAPI.class);
+
+
 	///region 智能判断字段类型.
 	//3-float  2-int 4-boolen
 	public static String fieldNameKeys = "[{\"regName\":\"地点|场所|位置\",\"dataType\":\"1\"}," +
@@ -987,114 +988,53 @@ public class CCFormAPI
 		return GenerHisDataSet(frmID, null, null);
 	}
 
-	@FunctionalInterface
-	interface ThrowingSupplier<T> {
-		T get() throws Exception;
-	}
-
 	public static DataSet GenerHisDataSet(String frmID, String frmName, MapData md) throws Exception {
 		DataSet ds = new DataSet();
-		RequestAttributes requestAttributes = null;
-		try {
-			requestAttributes = RequestContextHolder.getRequestAttributes();
-		} catch (IllegalStateException e) {
-			bp.da.Log.DebugWriteError("生成DataSet失败: 获取RequestAttributes失败" );
-		}
-		final RequestAttributes finalRequestAttributes = requestAttributes;
-
 		ThreadPoolTaskExecutor threadPoolTaskExecutor = JflowThreadPoolTaskExecutor.getInstance();
-		MapData mapData = md != null ? md : new MapData(frmID);
+		ExecutorService executor = threadPoolTaskExecutor.getThreadPoolExecutor();
+
+		MapData mapData = (md != null) ? md : new MapData(frmID);
 		if (DataType.IsNullOrEmpty(mapData.getName()) && !DataType.IsNullOrEmpty(frmName)) {
 			mapData.setName(frmName);
 		}
-		ConcurrentHashMap<String, Long> taskDurations = new ConcurrentHashMap<>();
-		Function<ThrowingSupplier<DataTable>, CompletableFuture<DataTable>> asyncTask = (supplier) ->
-				CompletableFuture.supplyAsync(() -> {
-					long start = System.currentTimeMillis();
-					if (finalRequestAttributes != null) {
-						RequestContextHolder.setRequestAttributes(finalRequestAttributes);
-					}
-					DataTable table = null;
-					String tableName = "未知任务";
-					try {
-						table = supplier.get();
-						if (table != null && table.TableName != null) {
-							tableName = table.TableName;
-						} else {
-							System.err.println("警告: 一个数据加载任务返回了 null 或无效的 DataTable");
-						}
-						return table;
-					} catch (Exception e) {
-						throw new CompletionException(e);
-					} finally {
-						if (finalRequestAttributes != null) {
-							RequestContextHolder.resetRequestAttributes();
-						}
-						long end = System.currentTimeMillis();
-						taskDurations.put(tableName + (table == null ? " (失败或返回null)" : ""), end - start);
-					}
-				}, threadPoolTaskExecutor);
+		List<Callable<DataTable>> tasks = new ArrayList<>();
+		tasks.add(AsyncTaskHelper.createTrackedTask(() -> mapData.ToDataTableField("Sys_MapData"), "Sys_MapData"));
+		tasks.add(AsyncTaskHelper.createTrackedTask(() -> mapData.getGroupFields().ToDataTableField("Sys_GroupField"), "Sys_GroupField"));
+		tasks.add(AsyncTaskHelper.createTrackedTask(() -> Objects.requireNonNull(mapData.getOrigMapDtls()).ToDataTableField("Sys_MapDtl"), "Sys_MapDtl"));
+		tasks.add(AsyncTaskHelper.createTrackedTask(() -> mapData.getSysEnums().ToDataTableField("Sys_Enum"), "Sys_Enum"));
+		tasks.add(AsyncTaskHelper.createTrackedTask(() -> mapData.getMapAttrs().ToDataTableField("Sys_MapAttr"), "Sys_MapAttr"));
+		tasks.add(AsyncTaskHelper.createTrackedTask(() -> Objects.requireNonNull(mapData.getMapExts()).ToDataTableField("Sys_MapExt"), "Sys_MapExt"));
+		tasks.add(AsyncTaskHelper.createTrackedTask(() -> Objects.requireNonNull(mapData.getFrmRBs()).ToDataTableField("Sys_FrmRB"), "Sys_FrmRB"));
+		tasks.add(AsyncTaskHelper.createTrackedTask(() -> Objects.requireNonNull(mapData.getFrmImgs()).ToDataTableField("Sys_FrmImg"), "Sys_FrmImg"));
+		tasks.add(AsyncTaskHelper.createTrackedTask(() -> Objects.requireNonNull(mapData.getMapFrames()).ToDataTableField("Sys_MapFrame"), "Sys_MapFrame"));
+		tasks.add(AsyncTaskHelper.createTrackedTask(() -> Objects.requireNonNull(mapData.getFrmAttachments()).ToDataTableField("Sys_FrmAttachment"), "Sys_FrmAttachment"));
+		tasks.add(AsyncTaskHelper.createTrackedTask(() -> Objects.requireNonNull(mapData.getFrmImgAths()).ToDataTableField("Sys_FrmImgAth"), "Sys_FrmImgAth"));
 		long totalStart = System.currentTimeMillis();
-		@SuppressWarnings("unchecked")
-		CompletableFuture<DataTable>[] futures = new CompletableFuture[] {
-				asyncTask.apply(() -> mapData.ToDataTableField("Sys_MapData")), // 假设 ToDataTableField 本身不抛异常，或者也被 try-catch 包含
-				asyncTask.apply(() -> mapData.getGroupFields().ToDataTableField("Sys_GroupField")),
-				asyncTask.apply(() -> Objects.requireNonNull(mapData.getOrigMapDtls()).ToDataTableField("Sys_MapDtl")),
-				asyncTask.apply(() -> mapData.getSysEnums().ToDataTableField("Sys_Enum")),
-				asyncTask.apply(() -> mapData.getMapAttrs().ToDataTableField("Sys_MapAttr")),
-				asyncTask.apply(() -> Objects.requireNonNull(mapData.getMapExts()).ToDataTableField("Sys_MapExt")),
-				asyncTask.apply(() -> Objects.requireNonNull(mapData.getFrmRBs()).ToDataTableField("Sys_FrmRB")),
-				asyncTask.apply(() -> Objects.requireNonNull(mapData.getFrmImgs()).ToDataTableField("Sys_FrmImg")),
-				asyncTask.apply(() -> Objects.requireNonNull(mapData.getMapFrames()).ToDataTableField("Sys_MapFrame")),
-				asyncTask.apply(() -> Objects.requireNonNull(mapData.getFrmAttachments()).ToDataTableField("Sys_FrmAttachment")),
-				asyncTask.apply(() -> Objects.requireNonNull(mapData.getFrmImgAths()).ToDataTableField("Sys_FrmImgAth"))
-		};
-
-		CompletableFuture<Void> allDoneFuture = CompletableFuture.allOf(futures);
-
+		List<Future<DataTable>> futures = null;
+		boolean hasTimeoutOrCancellation = false;
 		try {
-			allDoneFuture.get(15, TimeUnit.SECONDS);
-
-			for (CompletableFuture<DataTable> future : futures) {
-				DataTable table = future.get();
-				if (table != null) {
-					ds.Tables.add(table);
-				}
+			futures = executor.invokeAll(tasks, 5, TimeUnit.SECONDS); // 使用配置的超时时间
+			hasTimeoutOrCancellation = AsyncTaskHelper.isHasTimeoutOrCancellation(ds, futures, hasTimeoutOrCancellation, logger);
+			if (hasTimeoutOrCancellation) {
+				logger.warn("加载表单数据因超时或取消而失败。{}", JflowThreadPoolTaskExecutor.getPoolStatus());
+				throw new TimeoutException("加载表单数据超时或被取消，部分任务未能在规定时间内完成。");
 			}
-			logger.info("GenerHisDataSet接口完成, 耗时: {}ms", System.currentTimeMillis() - totalStart);
-			StringBuilder logMessage = new StringBuilder();
-			taskDurations.forEach((task, duration) -> logMessage.append(task).append(": ").append(duration).append("ms\n"));
-		} catch (TimeoutException e) {
-			for (CompletableFuture<DataTable> future : futures) {
-				if (!future.isDone()) {
-					future.cancel(true);
-				}
+			logger.info("GenerHisDataSet接口完成, 总耗时: {} ms", System.currentTimeMillis() - totalStart);
+			return ds;
+		} catch (InterruptedException ie) {
+			Thread.currentThread().interrupt();
+			logger.warn("加载表单数据的 invokeAll 操作被中断", ie);
+			if (futures != null) { for(Future<?> f : futures) { f.cancel(true); } }
+			throw new Exception("加载表单数据操作被中断。", ie);
+		} catch (RejectedExecutionException ree) {
+			logger.warn("任务提交被拒绝！线程池已满: {}", JflowThreadPoolTaskExecutor.getPoolStatus(), ree);
+			throw new Exception("系统当前繁忙，请稍后重试。", ree);
+		} catch (Exception e) {
+			if (!(e instanceof TimeoutException)) {
+				logger.error("处理 GenerHisDataSet 时发生未预期错误", e);
 			}
-			StringBuilder logMessage = new StringBuilder("加载表单数据超时 (10秒). 各任务耗时(ms):\n");
-			taskDurations.forEach((task, duration) -> logMessage.append(task).append(": ").append(duration).append("ms\n"));
-			logger.info(logMessage.toString());
-			throw new Exception("加载表单数据超时，请检查网络或数据量。", e);
-		} catch (ExecutionException e) {
-			Throwable cause = e.getCause();
-			if (cause instanceof CompletionException && cause.getCause() != null) {
-				cause = cause.getCause(); // 获取原始异常
-			}
-			StringBuilder logMessage = new StringBuilder("加载表单数据时发生错误. 各任务耗时(ms):\n");
-			taskDurations.forEach((task, duration) -> logMessage.append(task).append(": ").append(duration).append("ms\n"));
-			logger.info(logMessage.toString());
-			logger.info("根本原因: {}",cause.getMessage());
-			if (cause instanceof Exception) {
-				throw (Exception) cause;
-			} else {
-				throw new Exception("加载表单数据时发生未预期错误: " + cause.getMessage(), cause);
-			}
-		} catch (CancellationException e) {
-			StringBuilder logMessage = new StringBuilder("加载表单数据被取消. 各任务耗时(ms):\n");
-			taskDurations.forEach((task, duration) -> logMessage.append(task).append(": ").append(duration).append("ms\n"));
-			logger.info(logMessage.toString());
-			throw new Exception("加载表单数据操作被取消。", e);
+			throw e;
 		}
-		return ds;
 	}
 
 

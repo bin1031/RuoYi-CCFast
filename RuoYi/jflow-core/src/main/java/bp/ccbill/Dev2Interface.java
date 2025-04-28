@@ -817,7 +817,72 @@ public class Dev2Interface
 		bp.ccbill.Dev2Interface.WriteTrack(frmID,"", String.valueOf(workid), FrmActionType.Save, "执行保存");
 
 	}
+	/*保存实体数据
 
+	@param frmID 表单ID
+	@param workid 工作ID
+	@param htParas 参数数据
+	 @return
+			 */
+	public static void SaveBillWork(String frmID, long workid, Hashtable htParas) throws Exception {
+
+		// 创建一个实体, 先检查一下是否有空白的数据.
+		GERpt rpt = new GERpt(frmID);
+		rpt.setOID(workid);
+		FrmBill fb = new FrmBill(frmID);
+		if (rpt.RetrieveFromDBSources() == 0)
+		{
+			if (htParas != null)
+			{
+				rpt.Copy(htParas);
+			}
+
+			//设置编号生成规则.
+
+			rpt.setBillNo(bp.ccbill.Dev2Interface.GenerBillNo(fb.getBillNoFormat(), String.valueOf(workid), rpt, fb.getPTable()));
+			rpt.setTitle(Dev2Interface.GenerTitle(fb.getTitleRole(), rpt));
+			rpt.InsertAsOID(workid);
+		}
+		else
+		{
+			//执行copy数据.
+			if (htParas != null)
+			{
+				rpt.Copy(htParas);
+			}
+		}
+
+		//更新基础的数据到表单表.
+		rpt.SetValByKey("BillState", BillState.FlowOver.getValue());
+		rpt.SetValByKey("Starter", WebUser.getNo());
+		rpt.SetValByKey("StarterName", WebUser.getName());
+		rpt.SetValByKey("FK_Dept", WebUser.getDeptNo());
+		rpt.SetValByKey("RDT", DataType.getCurrentDate());
+		rpt.Update();
+		//修改Frm_GenerBill数据
+		GenerBill gb = new GenerBill();
+		gb.setWorkID(workid);
+		int count = gb.RetrieveFromDBSources();
+		if(count == 0){
+			gb.setWorkID(rpt.getOID());
+			gb.setStarter(WebUser.getNo());
+			gb.setStarterName(WebUser.getName());
+			gb.setBillState(BillState.FlowOver);
+			gb.setDeptName(WebUser.getDeptName());
+			gb.setDeptNo(WebUser.getNo());
+		}
+		gb.setTitle(rpt.getTitle());
+		gb.setBillNo(rpt.getBillNo());
+
+		gb.setFrmID(frmID);
+		gb.setFrmName(fb.getName());
+		if(count == 0)
+			gb.Insert();
+		else
+			gb.Update();
+		bp.ccbill.Dev2Interface.WriteTrack(frmID,"", String.valueOf(workid), FrmActionType.Save, "执行保存");
+
+	}
 	/**
 	 保存
 	 @param workID 工作ID

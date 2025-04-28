@@ -290,11 +290,16 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 		//节点为自动抄送，通常一个节点一个人只有一条抄送数据
 		if (ccs.size() == 1)
 		{
-			Node nd = new Node(this.getNodeID());
-			if (nd.getHisNodeType() == NodeType.CCNode)
-			{
+			if(this.getNodeID()==0){
 				this.setNodeID(Integer.parseInt(ccs.get(0).GetValStringByKey("NodeIDWork")));
 				_currNode = new Node(this.getNodeID());
+			}else{
+				Node nd = new Node(this.getNodeID());
+				if (nd.getHisNodeType() == NodeType.CCNode)
+				{
+					this.setNodeID(Integer.parseInt(ccs.get(0).GetValStringByKey("NodeIDWork")));
+					_currNode = new Node(this.getNodeID());
+				}
 			}
 		}
 

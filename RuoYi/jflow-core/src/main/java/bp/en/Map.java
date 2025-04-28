@@ -86,9 +86,31 @@ public class Map  implements Serializable
 		_IsAllowRepeatNo = value;
 	}
 
+	//实体的存储表
+	private String _DBSrc = "local";
+	public final String getDBSrc(){
+		return _DBSrc;
+	}
 
+	public final void setDBSrc(String value){
+		_DBSrc = value;
+	}
+	private DBType _HisDBType = SystemConfig.getAppCenterDBType();
+	public final DBType getHisDBType(){
+		return _HisDBType;
+	}
 
+	public final void setHisDBType(DBType value){
+		_HisDBType = value;
+	}
+	private String _AppCenterDBVarStr = SystemConfig.getAppCenterDBVarStr();
+	public final String getAppCenterDBVarStr(){
+		return _AppCenterDBVarStr;
+	}
 
+	public final void setAppCenterDBVarStr(String value){
+		_AppCenterDBVarStr = value;
+	}
 	///chuli
 	/**
 	 查询语句(为了避免过多的资源浪费,一次性生成多次使用)

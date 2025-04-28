@@ -1298,7 +1298,7 @@ public class MapExt extends EntityMyPK
 		int pageIdx = 0;
 		int pageSize = this.GetParaInt("PageSize", 10);//默认一页显示十行
 		//如果数据源不包含PageIdx
-		boolean isHavePageIdx = sql.indexOf("PageIdx") == -1 ? false : true;
+		boolean isHavePageIdx = sql.contains("PageIdx");
 
 		if (sql.toLowerCase().indexOf("where") == -1)
 			sql += " WHERE 1=1";

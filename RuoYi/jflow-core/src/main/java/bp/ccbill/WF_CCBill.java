@@ -867,13 +867,13 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
 
     public String MyDict_ToolBarInit_EntityNoName() throws Exception {
 
-        //  string billState = en.GetValStrByKey("EntityState");
+        GEEntityNoName en = new GEEntityNoName(this.getFrmID(), this.getNo());
         FrmDict fm = new FrmDict(this.getFrmID());
 
         String sql = "";
         sql = "SELECT EntityState,RecNo FROM " + fm.getPTable() + " WHERE No='" + this.getNo() + "'";
 
-        DataTable dt = DBAccess.RunSQLReturnTable(sql);
+        DataTable dt = en.getHisDBSrc().RunSQLReturnTable(sql);
         if (dt.Rows.size()==0)
             throw new Exception("数据已经不存在:"+sql);
         //返回json.
@@ -1042,12 +1042,12 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         String wfstate = "-1";
         String PTbale = fm.getPTable();
         String sql = "SELECT -1 as WFState,BillState,Starter FROM " + PTbale + " WHERE OID=" + this.getWorkID();
-        if (DBAccess.IsExitsTableCol(PTbale, "WFState") == true)
+        if (en.getHisDBSrc().IsExitsTableCol(PTbale, "WFState") == true)
         {
             sql = "SELECT WFState,BillState,Starter FROM "+PTbale+" WHERE OID="+this.getWorkID();
         }
 
-        DataTable dt = DBAccess.RunSQLReturnTable(sql);
+        DataTable dt = en.getHisDBSrc().RunSQLReturnTable(sql);
         String starter =  dt.Rows.get(0).getValue(2).toString();
         //返回json.
         Hashtable ht = new Hashtable();
@@ -1060,7 +1060,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         if(DataType.IsNullOrEmpty(wfStateStr))
             wfStateStr="-1";
         int wfState =Integer.parseInt(wfStateStr);
-        if (dictState == 100) dictState = 3;
+        if (dictState == 100 || dictState == 200) dictState = 3;
         if (wfState == 3) dictState = 3;
 
         Integer NewEnable = 0;
@@ -3085,8 +3085,8 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         // #endregion 判断Exp
         return false;
     }
-    private boolean isNormalDB () {
-        return SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType( ) == DBType.MSSQL;
+    private boolean isNormalDB (SFDBSrc sfdbSrc) {
+        return sfdbSrc.getHisDBType() == DBType.MySQL || sfdbSrc.getHisDBType( ) == DBType.MSSQL;
     }
     private int times = 0;
 
@@ -3108,6 +3108,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             else
                 rpts = new GEEntitys(this.getFrmID());
 
+            SFDBSrc sfdbSrc = rpts.getNewEntity().getHisDBSrc();
             Attrs attrs = rpts.getNewEntity().getEnMap().getAttrs();
 
             QueryObject qo = new QueryObject(rpts);
@@ -3158,19 +3159,19 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                         isFirst = false;
                         /* 第一次进来。 */
                         qo.addLeftBracket();
-                        if (isNormalDB() || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?")) {
-                            qo.AddWhere(attr.getKey(), " LIKE ", SystemConfig.getAppCenterDBType() == DBType.MySQL ? (" CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + "SKey,'%')") : (" '%'+" + SystemConfig.getAppCenterDBVarStr() + "SKey+'%'"));
+                        if (isNormalDB(sfdbSrc) || sfdbSrc.getAppCenterDBVarStr().equals("@") || sfdbSrc.getAppCenterDBVarStr().equals("?")) {
+                            qo.AddWhere(attr.getKey(), " LIKE ",sfdbSrc.getHisDBType() == DBType.MySQL ? (" CONCAT('%'," + sfdbSrc.getAppCenterDBVarStr() + "SKey,'%')") : (" '%'+" + SystemConfig.getAppCenterDBVarStr() + "SKey+'%'"));
                         } else {
-                            qo.AddWhere(attr.getKey(), " LIKE ", " '%'||" + SystemConfig.getAppCenterDBVarStr() + "SKey||'%'");
+                            qo.AddWhere(attr.getKey(), " LIKE ", " '%'||" + sfdbSrc.getAppCenterDBVarStr() + "SKey||'%'");
                         }
                         continue;
                     }
                     qo.addOr();
 
-                    if (isNormalDB() || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?")) {
-                        qo.AddWhere(attr.getKey(), " LIKE ", SystemConfig.getAppCenterDBType() == DBType.MySQL ? ("CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + "SKey,'%')") : ("'%'+" + SystemConfig.getAppCenterDBVarStr() + "SKey+'%'"));
+                    if (isNormalDB(sfdbSrc) || sfdbSrc.getAppCenterDBVarStr().equals("@") || sfdbSrc.getAppCenterDBVarStr().equals("?")) {
+                        qo.AddWhere(attr.getKey(), " LIKE ", sfdbSrc.getHisDBType() == DBType.MySQL ? ("CONCAT('%'," + sfdbSrc.getAppCenterDBVarStr() + "SKey,'%')") : ("'%'+" + SystemConfig.getAppCenterDBVarStr() + "SKey+'%'"));
                     } else {
-                        qo.AddWhere(attr.getKey(), " LIKE ", "'%'||" + SystemConfig.getAppCenterDBVarStr() + "SKey||'%'");
+                        qo.AddWhere(attr.getKey(), " LIKE ", "'%'||" + sfdbSrc.getAppCenterDBVarStr() + "SKey||'%'");
                     }
 
                 }
@@ -3204,20 +3205,20 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                         isFirst = false;
                         /* 第一次进来。 */
                         qo.addLeftBracket();
-                        if (isNormalDB() || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?")) {
-                            qo.AddWhere(field, " LIKE ", SystemConfig.getAppCenterDBType() == DBType.MySQL ? (" CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + field + ",'%')") : (" '%'+" + SystemConfig.getAppCenterDBVarStr() + field + "+'%'"));
+                        if (isNormalDB(sfdbSrc) || sfdbSrc.getAppCenterDBVarStr().equals("@") || sfdbSrc.getAppCenterDBVarStr().equals("?")) {
+                            qo.AddWhere(field, " LIKE ", sfdbSrc.getHisDBType() == DBType.MySQL ? (" CONCAT('%'," + sfdbSrc.getAppCenterDBVarStr() + field + ",'%')") : (" '%'+" + SystemConfig.getAppCenterDBVarStr() + field + "+'%'"));
                         } else {
-                            qo.AddWhere(field, " LIKE ", " '%'||" + SystemConfig.getAppCenterDBVarStr() + field + "||'%'");
+                            qo.AddWhere(field, " LIKE ", " '%'||" + sfdbSrc.getAppCenterDBVarStr() + field + "||'%'");
                         }
                         qo.getMyParas().Add(field, fieldValue, false);
                         continue;
                     }
                     qo.addAnd();
 
-                    if (isNormalDB() || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?")) {
-                        qo.AddWhere(field, " LIKE ", SystemConfig.getAppCenterDBType() == DBType.MySQL ? ("CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + field + ",'%')") : ("'%'+" + SystemConfig.getAppCenterDBVarStr() + field + "+'%'"));
+                    if (isNormalDB(sfdbSrc) || sfdbSrc.getAppCenterDBVarStr().equals("@") || sfdbSrc.getAppCenterDBVarStr().equals("?")) {
+                        qo.AddWhere(field, " LIKE ", sfdbSrc.getHisDBType() == DBType.MySQL ? ("CONCAT('%'," + sfdbSrc.getAppCenterDBVarStr() + field + ",'%')") : ("'%'+" + SystemConfig.getAppCenterDBVarStr() + field + "+'%'"));
                     } else {
-                        qo.AddWhere(field, " LIKE ", "'%'||" + SystemConfig.getAppCenterDBVarStr() + field + "||'%'");
+                        qo.AddWhere(field, " LIKE ", "'%'||" + sfdbSrc.getAppCenterDBVarStr() + field + "||'%'");
                     }
                     qo.getMyParas().Add(field, fieldValue, false);
 
@@ -3295,7 +3296,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                 if (val.equals("all") || val.equals("null") || val.isEmpty()) {
                     continue;
                 }
-                if (isFirst == false) {
+                if (!isFirst) {
                     qo.addAnd();
                 } else {
                     isFirst = false;
@@ -3314,7 +3315,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                     qo.addRightBracket();
                     continue;
                 }
-                if (SystemConfig.getAppCenterDBFieldIsParaDBType() == true) {
+                if (SystemConfig.getAppCenterDBFieldIsParaDBType()) {
                     Object typeVal =bp.sys.base.Glo.GenerRealType(attrs, str, ap.GetValStrByKey(str));
                     qo.AddWhere(str, typeVal);
 
@@ -3330,7 +3331,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             FrmBill frmBill = new FrmBill(this.getFrmID());
             String hidenField = frmBill.GetParaString("HidenField");
             if(frmBill.GetParaInt("HidenWay") == 1) {
-                if (DataType.IsNullOrEmpty(hidenField) == false) {
+                if (!DataType.IsNullOrEmpty(hidenField)) {
                     hidenField = hidenField.replace("_WebUser", "@WebUser");
                     hidenField = hidenField.replace("@WebUser.getNo()", WebUser.getNo());
                     hidenField = hidenField.replace("@WebUser.Name", WebUser.getName());
@@ -3341,11 +3342,11 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                     hidenField = hidenField.replace("@WebUser.OrgNo", WebUser.getOrgNo());
                     hidenField = hidenField.replace( "~", "'");
 
-                    if (hidenField.indexOf("_") != -1) {
+                    if (hidenField.contains("_")) {
                         return "err@隐藏条件" + hidenField + "还有未替换的_符号";
                     }
 
-                    if (isFirst == false) {
+                    if (!isFirst) {
                         qo.addAnd();
                     } else {
                         isFirst = false;
@@ -3373,15 +3374,14 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
 
             //增加表单字段的查询
             for (String key : ContextHolderUtils.getRequest().getParameterMap().keySet()) {
-                if (DataType.IsNullOrEmpty(key) || key.equals("T") == true || key.equals("t") == true || key.equals("HttpHandlerName") == true || key.equals("DoMethod") == true || key.equals("DoType") == true) {
+                if (DataType.IsNullOrEmpty(key) || key.equals("T") || key.equals("t") == true || key.equals("HttpHandlerName") == true || key.equals("DoMethod") == true || key.equals("DoType") == true) {
                     continue;
                 }
-                if (attrs.contains(key) == true) {
-                    if (isFirst == false) {
+                if (attrs.contains(key)) {
+                    if (!isFirst) {
                         qo.addAnd();
                     }
                     qo.AddWhere(key, ContextHolderUtils.getRequest().getParameter(key));
-                    continue;
                 }
 
             }
@@ -3483,13 +3483,13 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                     isFirst = false;
                 qo.AddWhereInSQL("OrgNo", "=", WebUser.getOrgNo());
             }
-            else if (this.CheckDB(dtDBRole, "Exp") == true)
+            else if (this.CheckDB(dtDBRole, "Exp"))
             {
                 /*判断是否有表达式，有表达式优先*/
                 paras.SQL="SELECT Docs FROM Frm_DBRole WHERE FrmID=" + SystemConfig.getAppCenterDBVarStr() + "FrmID AND DBRole='DBList' AND MarkID='ByExp' AND IsEnable=1 ";
                 String exp = DBAccess.RunSQLReturnString(paras);
                 exp = bp.wf.Glo.DealExp(exp, null);
-                if (isFirst == false) {
+                if (!isFirst) {
                     qo.addAnd();
                 } else {
                     isFirst = false;
@@ -3499,7 +3499,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             else
             {
                 //检查是否有部门的权限?
-                if (this.CheckDB(dtDBRole, "Dept") == true)
+                if (this.CheckDB(dtDBRole, "Dept"))
                 {
                     if (isFirst == false) {
                         qo.addAnd();
@@ -3532,7 +3532,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             if (md.getEntityType() == EntityType.FrmEntityNoName)
                 pkVal = "No";
 
-            if (DataType.IsNullOrEmpty(ur.getOrderBy()) == false && DataType.IsNullOrEmpty(ur.getOrderWay()) == false) {
+            if (!DataType.IsNullOrEmpty(ur.getOrderBy()) && !DataType.IsNullOrEmpty(ur.getOrderWay())) {
                 qo.DoQuery(pkVal, this.getPageSize(), this.getPageIdx(), ur.getOrderBy(), ur.getOrderWay());
             } else {
                 qo.DoQuery(pkVal, this.getPageSize(), this.getPageIdx());
@@ -3544,7 +3544,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                 String rptPKVal = rpt.getPKVal().toString();
                 FrmImgAthDBs imgAthDBs = new FrmImgAthDBs();
                 imgAthDBs.Retrieve(FrmImgAthDBAttr.FK_MapData, this.getFrmID(), FrmImgAthDBAttr.RefPKVal, rptPKVal);
-                if(imgAthDBs.size() > 0) {
+                if(!imgAthDBs.isEmpty()) {
                     rpt.SetValByKey(imgAthDBs.get(0).GetValByKey("FK_FrmImgAth").toString(), imgAthDBs.get(0).GetValByKey("FileFullName"));
                 }
             }
@@ -4197,7 +4197,8 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         else
             rpts = new GEEntitys(this.getFrmID());
 
-
+        SFDBSrc sfdbSrc = rpts.getNewEntity().getHisDBSrc();
+        String dbVarStr = sfdbSrc.getAppCenterDBVarStr();
         Attrs attrs = rpts.getNewEntity().getEnMap().getAttrs();
 
         QueryObject qo = new QueryObject(rpts);
@@ -4248,18 +4249,18 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                     isFirst = false;
                     /* 第一次进来。 */
                     qo.addLeftBracket();
-                    if (isNormalDB()|| Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@")) {
-                        qo.AddWhere(attr.getKey(), " LIKE ", SystemConfig.getAppCenterDBType() == DBType.MySQL ? (" CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + "SKey,'%')") : (" '%'+" + SystemConfig.getAppCenterDBVarStr() + "SKey+'%'"));
+                    if (isNormalDB(sfdbSrc)|| Objects.equals(dbVarStr, "@")) {
+                        qo.AddWhere(attr.getKey(), " LIKE ", sfdbSrc.getHisDBType() == DBType.MySQL ? (" CONCAT('%'," + dbVarStr + "SKey,'%')") : (" '%'+" + dbVarStr + "SKey+'%'"));
                     } else {
-                        qo.AddWhere(attr.getKey(), " LIKE ", " '%'||" + SystemConfig.getAppCenterDBVarStr() + "SKey||'%'");
+                        qo.AddWhere(attr.getKey(), " LIKE ", " '%'||" + dbVarStr + "SKey||'%'");
                     }
                     continue;
                 }
                 qo.addOr();
-                if (isNormalDB() || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@")) {
-                    qo.AddWhere(attr.getKey(), " LIKE ", SystemConfig.getAppCenterDBType() == DBType.MySQL ? ("CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + "SKey,'%')") : ("'%'+" + SystemConfig.getAppCenterDBVarStr() + "SKey+'%'"));
+                if (isNormalDB(sfdbSrc) || Objects.equals(dbVarStr, "@")) {
+                    qo.AddWhere(attr.getKey(), " LIKE ", sfdbSrc.getHisDBType() == DBType.MySQL ? ("CONCAT('%'," + dbVarStr + "SKey,'%')") : ("'%'+" + dbVarStr + "SKey+'%'"));
                 } else {
-                    qo.AddWhere(attr.getKey(), " LIKE ", "'%'||" + SystemConfig.getAppCenterDBVarStr() + "SKey||'%'");
+                    qo.AddWhere(attr.getKey(), " LIKE ", "'%'||" + dbVarStr + "SKey||'%'");
                 }
 
             }
@@ -4293,20 +4294,20 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                     isFirst = false;
                     /* 第一次进来。 */
                     qo.addLeftBracket();
-                    if (isNormalDB() || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@")) {
-                        qo.AddWhere(field, " LIKE ", SystemConfig.getAppCenterDBType() == DBType.MySQL ? (" CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + field + ",'%')") : (" '%'+" + SystemConfig.getAppCenterDBVarStr() + field + "+'%'"));
+                    if (isNormalDB(sfdbSrc) || Objects.equals(dbVarStr, "@")) {
+                        qo.AddWhere(field, " LIKE ", sfdbSrc.getHisDBType() == DBType.MySQL ? (" CONCAT('%'," + dbVarStr + field + ",'%')") : (" '%'+" + dbVarStr + field + "+'%'"));
                     } else {
-                        qo.AddWhere(field, " LIKE ", " '%'||" + SystemConfig.getAppCenterDBVarStr() + field + "||'%'");
+                        qo.AddWhere(field, " LIKE ", " '%'||" + dbVarStr + field + "||'%'");
                     }
                     qo.getMyParas().Add(field, fieldValue, false);
                     continue;
                 }
                 qo.addAnd();
 
-                if (isNormalDB() || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@")) {
-                    qo.AddWhere(field, " LIKE ", SystemConfig.getAppCenterDBType() == DBType.MySQL ? ("CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + field + ",'%')") : ("'%'+" + SystemConfig.getAppCenterDBVarStr() + field + "+'%'"));
+                if (isNormalDB(sfdbSrc) || Objects.equals(dbVarStr, "@")) {
+                    qo.AddWhere(field, " LIKE ", sfdbSrc.getHisDBType() == DBType.MySQL ? ("CONCAT('%'," + dbVarStr + field + ",'%')") : ("'%'+" + dbVarStr + field + "+'%'"));
                 } else {
-                    qo.AddWhere(field, " LIKE ", "'%'||" + SystemConfig.getAppCenterDBVarStr() + field + "||'%'");
+                    qo.AddWhere(field, " LIKE ", "'%'||" + dbVarStr + field + "||'%'");
                 }
                 qo.getMyParas().Add(field, fieldValue, false);
 
@@ -4381,7 +4382,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         for (String str : ap.getHisHT().keySet()) {
 
             String val = ap.GetValStrByKey(str);
-            if (val.equals("all")) {
+            if (val.equals("all")  || val.equals("null") || val.equals("")) {
                 continue;
             }
             if (isFirst == false) {
@@ -5745,7 +5746,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             dtl.Update();
             //增加日志
             String msg = "从表["+dtlName+"("+dtlNo+")],主键["+this.getOID()+"]字段["+keyOfEn+"]["+name+"]数据由["+oldVal+"]到]"+newVal+"]";
-            bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(), this.getRefPK(), "RecDtlUpdate",  msg,this.GetRequestVal("Msg"));
+            bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(),"", this.getRefPK(), "RecDtlUpdate",  msg,this.GetRequestVal("Msg"));
             return msg;
         }catch(Exception e){
             //还原修改的数据

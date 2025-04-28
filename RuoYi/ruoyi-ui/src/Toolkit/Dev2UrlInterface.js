@@ -55,7 +55,7 @@ import {getJFlowToken} from "@/utils/auth";
    */
   export function Menu_Admin_RptWhite(rptID) {
     const host = AppConfig.AppCenterHost
-    const url = `${host}/#/WF/Port?DoWhat=Component&EnName=${rptID}&token=${getJFlowToken()}`;
+    const url = `${host}/#/WF/Port?DoWhat=RptWhite&PageID=${rptID}&edit=1&token=${getJFlowToken()}`;
     return url;
   }
   /**
@@ -65,7 +65,7 @@ import {getJFlowToken} from "@/utils/auth";
    */
   export function Menu_Admin_RptBlue(rptID) {
     const host = AppConfig.AppCenterHost
-    const url = `${host}/#/WF/Port?DoWhat=Component&EnName=${rptID}&token=${getJFlowToken()}`;
+    const url = `${host}/#/WF/Port?DoWhat=RptBlue&PageID=${rptID}&token=${getJFlowToken()}`;
     return url;
   }
   /**
@@ -147,9 +147,14 @@ import {getJFlowToken} from "@/utils/auth";
     const url =  `${host}/#/WF/Port?DoWhat=En&EnName=TS.Port.MySetting&PKVal=${WebUser.No}&token=${getJFlowToken()}`
     return url;
   }
-
+  //白色大屏
+  export function RptWhiteView(No){
+    const host = AppConfig.AppCenterHost
+    const url =  `${host}/#/WF/Port?DoWhat=RptWhite&Edit=0&PageID=${No}&token=${getJFlowToken()}`
+    return url;
+  }
   /*************************************  流程页面接口  ******************************/
-   
+
   /**
    * 工作处理器
    * @param workID 工作ID,如果WorkID是0, 则会自动创建一个新的WorkID.
@@ -162,7 +167,7 @@ import {getJFlowToken} from "@/utils/auth";
     if(paras){
        url = `${host}/#/WF/Port?DoWhat=StartFlow&FlowNo=${flowNo}${paras}&token=${getJFlowToken()}`;
     }
-    
+
     return url;
   }
     export function Flow_MyFlow(workID, paras) {
@@ -254,6 +259,6 @@ import {getJFlowToken} from "@/utils/auth";
     const url = `${AppConfig.AppCenterHost}/#/WF/Port?DoWhat=Vue3Track&FK_Flow=${frmID}${param}&token=${getJFlowToken()}`;
     return url;
   }
- 
+
 
 

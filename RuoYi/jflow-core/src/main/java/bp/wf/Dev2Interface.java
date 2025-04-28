@@ -6434,7 +6434,44 @@ public class Dev2Interface {
         }
         return wn.NodeSend_GenerNextStepNode().getNodeID();
     }
+    /**
+     * 获得执行下一步骤的节点ID，这个功能是在流程未发送前可以预先知道
+     * 它就要到达那一个节点上去,以方便在当前节点发送前处理业务逻辑.
+     * 1,首先保证当前人员是可以执行当前节点的工作.
+     * 2,其次保证获取下一个节点只有一个.
+     *
+     * @param fk_flow 流程编号
+     * @param workid  工作ID
+     * @return 下一步骤的所要到达的节点, 如果获取不到就会抛出异常.
+     */
+    public static Node Node_GetNextNode(String fk_flow, long workid) throws Exception {
+        ////检查当前人员是否可以执行当前工作.
+        //if (BP.WF.Dev2Interface.Flow_CheckIsCanDoCurrentWork( workid, WebUser.getNo()) == false)
+        //    throw new Exception("@当前人员不能执行此节点上的工作.");
 
+        //获取当前nodeID.
+        int currNodeID = bp.wf.Dev2Interface.Node_GetCurrentNodeID(fk_flow, workid);
+
+        //获取
+        Node nd = new Node(currNodeID);
+        Work wk = nd.getHisWork();
+        wk.setOID(workid);
+        wk.Retrieve();
+
+        WorkNode wn = new WorkNode(wk, nd);
+        if (wn.rptGe == null) {
+            wn.rptGe = nd.getHisFlow().getHisGERpt();
+            if (wk.getFID() != 0) {
+                wn.rptGe.setOID(wk.getFID());
+            } else {
+                wn.rptGe.setOID(workid);
+            }
+
+            wn.rptGe.RetrieveFromDBSources();
+            wk.setRow(wn.rptGe.getRow());
+        }
+        return wn.NodeSend_GenerNextStepNode();
+    }
     /**
      * 获取指定的workid 在运行到的节点编号
      *
@@ -14512,7 +14549,7 @@ public class Dev2Interface {
         }
 
         //根据控制权限获取RefPK的值
-        if (dtlOpenType == DtlOpenType.ForWorkID) {
+        if (dtlOpenType == DtlOpenType.ForWorkID || dtlOpenType == DtlOpenType.ForWorkIDAndOpenPara) {
             if (nd.getItIsSubThread() == false && fid != 0)
                 pkval = fid;
             else
@@ -14532,10 +14569,10 @@ public class Dev2Interface {
                 pkval = workid;
         }
 
-        if (dtlOpenType == DtlOpenType.ForP2WorkID) {
-            if (pworkid != 0) {
-                pkval = pworkid;
-            }
+        if (dtlOpenType == DtlOpenType.ForPFID)
+        {
+            //根据流程的PWorkID获取他的爷爷流程
+            pkval = DBAccess.RunSQLReturnValInt("SELECT PFID FROM WF_GenerWorkFlow WHERE WorkID=" + workid, 0);
         }
 
         if (dtlOpenType == DtlOpenType.ForP2WorkID) {

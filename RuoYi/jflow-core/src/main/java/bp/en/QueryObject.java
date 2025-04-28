@@ -1063,11 +1063,11 @@ public class QueryObject
 
 	public final String GenerPKsByTableWithParaMySQL(String pk, String sql, int from, int to)throws Exception
 	{
-		DataTable dt = DBAccess.RunSQLReturnTable(sql, this.getMyParas());
+		DataTable dt = this.getEn().RunSQLReturnTable(sql, this.getMyParas());
 		String pks = "";
 		int paraI = 0;
 
-		String dbStr = SystemConfig.getAppCenterDBVarStr();
+		String dbStr = this.getEn().getEnMap().getAppCenterDBVarStr();
 		for (DataRow dr : dt.Rows)
 		{
 			paraI++;
@@ -1077,7 +1077,7 @@ public class QueryObject
 			}
 			else
 			{
-				pks += SystemConfig.getAppCenterDBVarStr() + "R" + paraI + ",";
+				pks += dbStr + "R" + paraI + ",";
 			}
 
 			if (pk.equals("OID") || pk.equals("WorkID") || pk.equals("NodeID"))
@@ -1097,12 +1097,12 @@ public class QueryObject
 	}
 	public final String GenerPKsByTableWithPara(String pk, String sql, int from, int to)throws Exception
 	{
-		DataTable dt = DBAccess.RunSQLReturnTable(sql, this.getMyParas());
+		DataTable dt = this.getEn().RunSQLReturnTable(sql, this.getMyParas());
 		String pks = "";
 		int i = 0;
 		int paraI = 0;
 
-		String dbStr = SystemConfig.getAppCenterDBVarStr();
+		String dbStr = this.getEn().getEnMap().getAppCenterDBVarStr();
 		for (DataRow dr : dt.Rows)
 		{
 			i++;
@@ -1116,7 +1116,7 @@ public class QueryObject
 				}
 				else
 				{
-					pks += SystemConfig.getAppCenterDBVarStr() + "R" + paraI + ",";
+					pks += dbStr + "R" + paraI + ",";
 				}
 
 				if (pk.equals("OID") || pk.equals("WorkID") || pk.equals("NodeID"))
@@ -1300,7 +1300,7 @@ public class QueryObject
 				Map map = en.getEnMap();
 				int toIdx = 0;
 				String pks = "";
-				switch (map.getEnDBUrl().getDBType())
+				switch (map.getHisDBType())
 				{
 					case Oracle:
 					case DM:
@@ -1541,7 +1541,7 @@ public class QueryObject
 			{
 				if (this._en == null)
 				{
-					this.getEns().getNewEntity().CheckPhysicsTable();
+					this.getEn().CheckPhysicsTable();
 				}
 				else
 				{

@@ -99,7 +99,7 @@ public class CCBill_FlowEvent
 
 			//创建工作，并copy数据过去.
 			Row row = wn.rptGe.getRow();
-			bp.ccbill.Dev2Interface.SaveDictWork(menu.getFrmID(), wn.getWorkID(), row);
+			bp.ccbill.Dev2Interface.SaveBillWork(menu.getFrmID(), wn.getWorkID(), row);
 
 			//替换实体名字.
 			if (row.containsKey("DictName") == true)

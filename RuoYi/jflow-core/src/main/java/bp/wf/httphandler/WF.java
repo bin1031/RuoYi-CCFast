@@ -2983,7 +2983,10 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			return "err@必要的参数没有传入，请参考接口规则, DoWhat";
 
 			///#region 安全性校验. SID 模式.
-		String token = this.GetRequestVal("token");
+		String token = this.GetRequestVal("Token");
+		if(StringUtils.isEmpty(token)){
+			token = this.GetRequestVal("token");
+		}
 		String enName = this.GetRequestVal("EnName");
 		String pkval = this.GetRequestVal("PKVal");
 		String sortNo = this.GetRequestVal("SortNo");
@@ -2992,6 +2995,9 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		String examineMode = this.GetRequestVal("examineMode");
 		String isMove = this.GetRequestVal("IsMove");
 		String showAttrs = this.GetRequestVal("ShowAttrs");
+		//数据大屏
+		String PageID = this.GetRequestVal("PageID");
+		String Edit = this.GetRequestVal("Edit");
 		if(DataType.IsNullOrEmpty(examineMode)==true){
 			examineMode = "trackTimeMode";
 		}
@@ -3249,6 +3255,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		//流程设计器
 		if (this.getDoWhat().equals(DoWhatList.FlowDesign) == true || this.getDoWhat().equals(DoWhatList.FlowDesigner) == true)
 		{
+//			EnName=TS.WF.FD.FlowJiJian&+"&PKVal="+this.getFlowNo()
 			return "url@/WF/Admin/CCBPMDesigner/Designer.htm?Token="+token + "&UserNo=" + WebUser.getNo() +"&FlowNo="+this.getFlowNo();
 		}
 		//表单设计器
@@ -3345,6 +3352,10 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		if (this.getDoWhat().equals(DoWhatList.DtlBatch) == true)
 		{
 			return "url@WF/Comm/Dtl/DtlBatch.htm?EnName=" + enName + "&RelainEnName="+ relainEnName+"&RefPK="+ refPK +"&PKVal=" + pkval+ "&Token=" + token;
+		}
+		//vue3-RptWhite
+		if(this.getDoWhat().equals(DoWhatList.RptWhite) == true){
+			return "url@/CCFast/components/RptWhite.htm?PageID="+ PageID + "&edit=" + Edit + "&Token=" + token;
 		}
 
         //我发起的
@@ -3518,6 +3529,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		//我的抄送.
 		if (this.getDoWhat().equals(DoWhatList.MyCC) == true)
 		{
+			if(this.getNodeID()!=0) nodeID=String.valueOf(this.getNodeID());
 			return "url@MyCC.htm?FK_Flow=" + flowNo + "&WorkID=" + workid + "&o2=1" + paras + "&FK_Node=" + nodeID;
 		}
 		return "warning@没有约定的标记:DoWhat=" + this.getDoWhat();

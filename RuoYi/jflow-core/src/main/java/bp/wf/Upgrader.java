@@ -2092,7 +2092,7 @@ public class Upgrader {
             dbSrc.SetPara("EnName", "TS.Sys.SFDBSrcWebApi");
             dbSrc.SetValByKey("TokenGetWay", "None");
             dbSrc.SetValByKey("WebApiResultModel", "0");
-            dbSrc.Insert();
+            dbSrc.DirectInsert();
         }
         //检查环境变量.
         SFApiParas paras = new SFApiParas();
