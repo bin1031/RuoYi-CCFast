@@ -2,7 +2,7 @@
   <div class="app-container home">
     <el-row :gutter="20">
       <el-col :sm="24" :lg="12" style="padding-left: 20px">
-        <h2>驰骋&若依:RuoYi-ccfast</h2>
+        <h2>若依&驰骋:RuoYi-ccfast</h2>
         <!--        <p>-->
         <!--          <ul>-->
         <!--            <li><h3>国外有Flowable,国内有JFlow.</h3> </li>-->
@@ -12,8 +12,8 @@
           <b>当前版本Ruoyi:</b> <span>v{{ version }}</span>
         </p>
         <p>
-          <el-tag type="danger">&yen;免费开源</el-tag>&nbsp;&nbsp;
-          <el-tag type="danger">&yen;商务:18660153393</el-tag>
+          <el-tag type="danger">&yen;开源GPL协议</el-tag>&nbsp;&nbsp;
+          <el-tag type="danger">&yen;商务WX:18660153393</el-tag>
 
         </p>
         <p>
@@ -22,8 +22,8 @@
             size="mini"
             icon="el-icon-cloudy"
             plain
-            @click="goTarget('http://ccflow.org/Down.html')"
-          >访问JFlow官网</el-button
+            @click="goTarget('https://gitee.com/opencc/RuoYi-JFlow')"
+          >Gitee下载</el-button
           >
           <el-button
             size="mini"
