@@ -22,8 +22,8 @@ import {getJFlowToken} from "@/utils/auth";
    */
    export function Admin_Flow_One(flowNo) {
     const host = AppConfig.AppCenterHost
-    const url = `${host}/#WF/Port?DoWhat=FlowDesign&FlowNo=${flowNo}&token=${getJFlowToken()}`;
-    // http://localhost:3009/#/WF/Port?DoWhat=FlowDesign&FlowNo=220&Token=477c784459444e349a1239248fd6ddd0
+    // const url = `${host}/#WF/Port?DoWhat=FlowDesign&FlowNo=${flowNo}&token=${getJFlowToken()}`;
+     const url = `${host}/#/WF/Port?DoWhat=Component&EnName=TS.WF.FD.FlowJiJian&PKVal=${flowNo}&Token=${getJFlowToken()}`;
     return url;
   }
 

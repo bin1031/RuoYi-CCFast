@@ -38,7 +38,26 @@
       <el-table-column prop="orderNum" label="排序" width="60"></el-table-column>
       <el-table-column prop="ccfastMenuModel" label="菜单类型" width="115">
         <template v-if="scope.row.ccfastMenuModel != null" slot-scope="scope">
-          <el-tag type="success">{{ scope.row.ModelTip }}</el-tag>
+<!--          const modelTipColor = {-->
+<!--          Bill: 'faile',-->
+<!--          RefFlow: 'success',-->
+<!--          SelfUrl: 'faile',-->
+<!--          DictTable: 'primary',-->
+<!--          Func: 'faile',-->
+<!--          Windows: 'faile',-->
+<!--          StandAloneFlow: 'success',-->
+<!--          Tabs: 'warning',-->
+<!--          EntityNoName: 'info',-->
+<!--          RptWhite: 'danger'-->
+<!--          };-->
+          <el-tag v-if="scope.row.ccfastMenuModel=='RefFlow' || scope.row.ccfastMenuModel=='StandAloneFlow'" type="success">{{ scope.row.ModelTip }}</el-tag>
+          <el-tag v-if="scope.row.ccfastMenuModel=='EntityNoName'" type="primary">{{ scope.row.ModelTip }}</el-tag>
+          <el-tag v-if="scope.row.ccfastMenuModel=='RptWhite' " type="danger">{{ scope.row.ModelTip }}</el-tag>
+          <el-tag v-if="scope.row.ccfastMenuModel=='Tabs' " type="warning">{{ scope.row.ModelTip }}</el-tag>
+          <el-tag v-if="scope.row.ccfastMenuModel=='Bill' || scope.row.ccfastMenuModel=='SelfUrl' || scope.row.ccfastMenuModel=='Func'" type="faile">{{ scope.row.ModelTip }}</el-tag>
+          <el-tag v-if="scope.row.ccfastMenuModel!='Bill' && scope.row.ccfastMenuModel!='SelfUrl'
+          && scope.row.ccfastMenuModel!='Func' && scope.row.ccfastMenuModel!='Tabs' && scope.row.ccfastMenuModel!='RptWhite'
+           && scope.row.ccfastMenuModel!='EntityNoName' && scope.row.ccfastMenuModel!='RefFlow' && scope.row.ccfastMenuModel!='StandAloneFlow'" type="info">{{ scope.row.ModelTip }}</el-tag>
         </template>
       </el-table-column>
       <el-table-column label="运行/设计" align="center" class-name="small-padding fixed-width" width="120">
@@ -275,6 +294,7 @@ import {
   GenerLastMenuInfo,
   GenerMenuInfo,
   Menu_Delete } from "@/Toolkit/Dev2CCFastInterface";
+import {Admin_Flow_One} from "@/Toolkit/Dev2UrlInterface";
 
 export default {
   name: "Menu",
@@ -355,6 +375,19 @@ export default {
         EntityNoName: '实体',
         RptWhite: '白色大屏'
       };
+      // 定义映射关系
+      const modelTipColor = {
+        Bill: 'faile',
+        RefFlow: 'success',
+        SelfUrl: 'faile',
+        DictTable: 'primary',
+        Func: 'faile',
+        Windows: 'faile',
+        StandAloneFlow: 'success',
+        Tabs: 'warning',
+        EntityNoName: 'info',
+        RptWhite: 'danger'
+      };
 
       // 递归处理函数
       function processNode(node) {
@@ -371,7 +404,7 @@ export default {
 
       // 遍历顶层菜单
       menuData.forEach(topMenu => processNode(topMenu));
-
+      // menuData.forEach(topMenu => processNode(topMenu));
       return menuData;
     },
     /** 转换菜单数据结构 */
@@ -524,12 +557,18 @@ export default {
       }
       const data = response.data;
       const myurl = await Menu_Designer_Url(data);
-      debugger
       console.info(myurl)
+      debugger;
+      //流程单独打开
+      if (data.MenuModel=='RefFlow')
+      {
+        window.open(myurl)
+        return ;
+      }
       this.iframeUrl = myurl;
       this.ccopen = true;
       this.isAddCCMenu = false;
-      this.title = "设计表单";
+      this.title = "设计";
     },
     /** 新增按钮操作 */
     handleAdd(row) {

@@ -7,6 +7,7 @@
 
     <div class="right-menu">
       <template v-if="device!=='mobile'">
+        <span class="right-menu-item " style="cursor: pointer" @click="onlineBan()"><span class="flows">原始版</span></span>
         <span class="right-menu-item " style="cursor: pointer" @click="onlineKe()"><span class="flows"> <svg-icon icon-class='phone'></svg-icon>视频教程</span></span>
         <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/start?action=start')"><span class="flows"> <svg-icon icon-class='guide'></svg-icon> 发起</span></span>
         <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/todo?action=todo')"><span class="flows"> <svg-icon icon-class='time'></svg-icon> 待办</span></span>
@@ -155,7 +156,12 @@ export default {
     },
     onlineKe(){
       window.open('https://ccflow.org/Ke.html','_blank')
+    },
+    onlineBan(){
+      window.open(' https://vue3.ccbpm.cn/','_blank')
     }
+
+
   }
 }
 </script>
