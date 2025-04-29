@@ -13,7 +13,9 @@
         </p>
         <p>
           <el-tag type="danger">&yen;开源GPL协议</el-tag>&nbsp;&nbsp;
-          <el-tag type="danger">&yen;商务WX:18660153393</el-tag>
+          <el-tag type="danger">&yen;商务WX:18660153393</el-tag>&nbsp;&nbsp;
+          <el-tag type="danger">&yen;<a href="https://gitee.com/opencc/RuoYi-JFlow"  target="_blank" >Gitee下载</a></el-tag>
+
 
         </p>
         <p>
