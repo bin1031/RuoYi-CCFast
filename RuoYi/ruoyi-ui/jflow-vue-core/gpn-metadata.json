@@ -36,16 +36,16 @@
     "filePath": "src/App/YNJT/GPN_DtlImpContract.ts"
   },
   {
-    "classId": "GPN_SearchCol",
-    "pageTitle": "PC端显示的列",
-    "className": "GPN_SearchCol",
-    "filePath": "src/bp/sys/GPN_SearchCol.ts"
-  },
-  {
     "classId": "GPN_EmpAddDept",
     "pageTitle": "增加部门",
     "className": "GPN_EmpAddDept",
     "filePath": "src/bp/port/GPN_EmpAddDept.ts"
+  },
+  {
+    "classId": "GPN_SearchCol",
+    "pageTitle": "PC端显示的列",
+    "className": "GPN_SearchCol",
+    "filePath": "src/bp/sys/GPN_SearchCol.ts"
   },
   {
     "classId": "GPN_BillExportExcel",
@@ -126,18 +126,6 @@
     "filePath": "src/App/HR/Organization/GPN_HROrg.ts"
   },
   {
-    "classId": "GPN_StartFlowHT",
-    "pageTitle": "新建收入合同",
-    "className": "GPN_StartFlowHT",
-    "filePath": "src/App/PrjAdmin/HeTong/GPN_StartFlowHT.ts"
-  },
-  {
-    "classId": "GPN_StartFlowZHT",
-    "pageTitle": "新建收入合同",
-    "className": "GPN_StartFlowZHT",
-    "filePath": "src/App/PrjAdmin/HeTong/GPN_StartFlowZHT.ts"
-  },
-  {
     "classId": "GPN_StartFlow004",
     "pageTitle": "新建主营分包流程",
     "className": "GPN_StartFlow004",
@@ -160,6 +148,18 @@
     "pageTitle": "新建开票流程",
     "className": "GPN_StartFlow003",
     "filePath": "src/App/PrjAdmin/KaiPiao/GPN_StartFlow003.ts"
+  },
+  {
+    "classId": "GPN_StartFlowHT",
+    "pageTitle": "新建收入合同",
+    "className": "GPN_StartFlowHT",
+    "filePath": "src/App/PrjAdmin/HeTong/GPN_StartFlowHT.ts"
+  },
+  {
+    "classId": "GPN_StartFlowZHT",
+    "pageTitle": "新建收入合同",
+    "className": "GPN_StartFlowZHT",
+    "filePath": "src/App/PrjAdmin/HeTong/GPN_StartFlowZHT.ts"
   },
   {
     "classId": "GPN_StartFlow001",
@@ -600,24 +600,6 @@
     "filePath": "src/WF/Admin/AttrFlow/ImpData/GPN_ImpFlowData.ts"
   },
   {
-    "classId": "GPN_FlowCopy",
-    "pageTitle": "流程复制",
-    "className": "GPN_FlowCopy",
-    "filePath": "src/WF/Admin/AttrFlow/ImpExp/GPN_FlowCopy.ts"
-  },
-  {
-    "classId": "GPN_FlowCopySaaS",
-    "pageTitle": "流程复制",
-    "className": "GPN_FlowCopySaaS",
-    "filePath": "src/WF/Admin/AttrFlow/ImpExp/GPN_FlowCopySaaS.ts"
-  },
-  {
-    "classId": "GPN_FlowExpImp",
-    "pageTitle": "导入导出",
-    "className": "GPN_FlowExpImp",
-    "filePath": "src/WF/Admin/AttrFlow/ImpExp/GPN_FlowExpImp.ts"
-  },
-  {
     "classId": "GPN_DBFlowRole",
     "pageTitle": "数据权限规则",
     "className": "GPN_DBFlowRole",
@@ -634,6 +616,24 @@
     "pageTitle": "流程列表设置",
     "className": "GPN_FlowRptSelectFields",
     "filePath": "src/WF/Admin/AttrFlow/Rpt/GPN_FlowRptSelectFields.ts"
+  },
+  {
+    "classId": "GPN_FlowCopy",
+    "pageTitle": "流程复制",
+    "className": "GPN_FlowCopy",
+    "filePath": "src/WF/Admin/AttrFlow/ImpExp/GPN_FlowCopy.ts"
+  },
+  {
+    "classId": "GPN_FlowCopySaaS",
+    "pageTitle": "流程复制",
+    "className": "GPN_FlowCopySaaS",
+    "filePath": "src/WF/Admin/AttrFlow/ImpExp/GPN_FlowCopySaaS.ts"
+  },
+  {
+    "classId": "GPN_FlowExpImp",
+    "pageTitle": "导入导出",
+    "className": "GPN_FlowExpImp",
+    "filePath": "src/WF/Admin/AttrFlow/ImpExp/GPN_FlowExpImp.ts"
   },
   {
     "classId": "GPN_SelectTableAndFields",
@@ -696,24 +696,6 @@
     "filePath": "src/WF/Admin/FrmLogic/MapDtl/GPN_ImpDtlAttrs.ts"
   },
   {
-    "classId": "GPN_FrmPrintTemplate",
-    "pageTitle": "新建打印模板",
-    "className": "GPN_FrmPrintTemplate",
-    "filePath": "src/WF/Admin/FrmLogic/PrintTemplate/GPN_FrmPrintTemplate.ts"
-  },
-  {
-    "classId": "GPN_PrintRTF",
-    "pageTitle": "打印模版管理",
-    "className": "GPN_PrintRTF",
-    "filePath": "src/WF/Admin/FrmLogic/PrintTemplate/GPN_PrintRTF.ts"
-  },
-  {
-    "classId": "GPN_PTDBSrc",
-    "pageTitle": "打印数据源",
-    "className": "GPN_PTDBSrc",
-    "filePath": "src/WF/Admin/FrmLogic/PrintTemplate/GPN_PTDBSrc.ts"
-  },
-  {
     "classId": "GPN_ApiPara",
     "pageTitle": "新建",
     "className": "GPN_ApiPara",
@@ -742,6 +724,24 @@
     "pageTitle": "创建数据源",
     "className": "GPN_SFDBSrc",
     "filePath": "src/WF/Admin/FrmLogic/SFDBSrc/GPN_SFDBSrc.ts"
+  },
+  {
+    "classId": "GPN_FrmPrintTemplate",
+    "pageTitle": "新建打印模板",
+    "className": "GPN_FrmPrintTemplate",
+    "filePath": "src/WF/Admin/FrmLogic/PrintTemplate/GPN_FrmPrintTemplate.ts"
+  },
+  {
+    "classId": "GPN_PrintRTF",
+    "pageTitle": "打印模版管理",
+    "className": "GPN_PrintRTF",
+    "filePath": "src/WF/Admin/FrmLogic/PrintTemplate/GPN_PrintRTF.ts"
+  },
+  {
+    "classId": "GPN_PTDBSrc",
+    "pageTitle": "打印数据源",
+    "className": "GPN_PTDBSrc",
+    "filePath": "src/WF/Admin/FrmLogic/PrintTemplate/GPN_PTDBSrc.ts"
   },
   {
     "classId": "GPN_SFProc",

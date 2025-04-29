@@ -468,16 +468,16 @@
     "filePath": "src/WF/Admin/FlowDesigner/GL_FlowCheckInfo.ts"
   },
   {
-    "classId": "GL_NewEnum",
-    "pageTitle": "枚举字段",
-    "className": "GL_NewEnum",
-    "filePath": "src/WF/Admin/FrmLogic/GL_NewEnum.ts"
-  },
-  {
     "classId": "GL_SelectDeptLogin",
     "pageTitle": "切换组织",
     "className": "GL_SelectDeptLogin",
     "filePath": "src/WF/Admin/Organization/GL_SelectDeptLogin.ts"
+  },
+  {
+    "classId": "GL_NewEnum",
+    "pageTitle": "枚举字段",
+    "className": "GL_NewEnum",
+    "filePath": "src/WF/Admin/FrmLogic/GL_NewEnum.ts"
   },
   {
     "classId": "GL_Methods",

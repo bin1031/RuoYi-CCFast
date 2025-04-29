@@ -37,7 +37,11 @@
       </el-table-column>
       <el-table-column prop="orderNum" label="排序" width="60"></el-table-column>
       <el-table-column prop="ccfastMenuModel" label="菜单类型" width="115">
-        <template v-if="scope.row.ccfastMenuModel != null" slot-scope="scope">
+
+        <template  slot-scope="scope">
+          <el-button v-if="scope.row.menuType == 'M' && scope.row.parentId == 0" size="mini" type="text"
+                     icon="el-icon-online" @click="handleAddCCMenu(scope.row)" v-hasPermi="['system:menu:ccmenu']"
+                     style="color: #f27123">插入ccfast菜单</el-button>
 <!--          const modelTipColor = {-->
 <!--          Bill: 'faile',-->
 <!--          RefFlow: 'success',-->
@@ -50,15 +54,17 @@
 <!--          EntityNoName: 'info',-->
 <!--          RptWhite: 'danger'-->
 <!--          };-->
-          <el-tag v-if="scope.row.ccfastMenuModel=='RefFlow' || scope.row.ccfastMenuModel=='StandAloneFlow'" type="success">{{ scope.row.ModelTip }}</el-tag>
-          <el-tag v-if="scope.row.ccfastMenuModel=='EntityNoName'" type="primary">{{ scope.row.ModelTip }}</el-tag>
-          <el-tag v-if="scope.row.ccfastMenuModel=='RptWhite' " type="danger">{{ scope.row.ModelTip }}</el-tag>
-          <el-tag v-if="scope.row.ccfastMenuModel=='Tabs' " type="warning">{{ scope.row.ModelTip }}</el-tag>
-          <el-tag v-if="scope.row.ccfastMenuModel=='Bill' || scope.row.ccfastMenuModel=='SelfUrl' || scope.row.ccfastMenuModel=='Func'" type="faile">{{ scope.row.ModelTip }}</el-tag>
-          <el-tag v-if="scope.row.ccfastMenuModel!='Bill' && scope.row.ccfastMenuModel!='SelfUrl'
-          && scope.row.ccfastMenuModel!='Func' && scope.row.ccfastMenuModel!='Tabs' && scope.row.ccfastMenuModel!='RptWhite'
-           && scope.row.ccfastMenuModel!='EntityNoName' && scope.row.ccfastMenuModel!='RefFlow' && scope.row.ccfastMenuModel!='StandAloneFlow'" type="info">{{ scope.row.ModelTip }}</el-tag>
-        </template>
+            <template v-if="scope.row.ccfastMenuModel != null">
+            <el-tag v-if="scope.row.ccfastMenuModel=='RefFlow' || scope.row.ccfastMenuModel=='StandAloneFlow'" type="success">{{ scope.row.ModelTip }}</el-tag>
+            <el-tag v-if="scope.row.ccfastMenuModel=='EntityNoName'" type="primary">{{ scope.row.ModelTip }}</el-tag>
+            <el-tag v-if="scope.row.ccfastMenuModel=='RptWhite' " type="danger">{{ scope.row.ModelTip }}</el-tag>
+            <el-tag v-if="scope.row.ccfastMenuModel=='Tabs' " type="warning">{{ scope.row.ModelTip }}</el-tag>
+            <el-tag v-if="scope.row.ccfastMenuModel=='Bill' || scope.row.ccfastMenuModel=='SelfUrl' || scope.row.ccfastMenuModel=='Func'" type="faile">{{ scope.row.ModelTip }}</el-tag>
+            <el-tag v-if="scope.row.ccfastMenuModel!='Bill' && scope.row.ccfastMenuModel!='SelfUrl'
+            && scope.row.ccfastMenuModel!='Func' && scope.row.ccfastMenuModel!='Tabs' && scope.row.ccfastMenuModel!='RptWhite'
+             && scope.row.ccfastMenuModel!='EntityNoName' && scope.row.ccfastMenuModel!='RefFlow' && scope.row.ccfastMenuModel!='StandAloneFlow'" type="info">{{ scope.row.ModelTip }}</el-tag>
+            </template>
+          </template>
       </el-table-column>
       <el-table-column label="运行/设计" align="center" class-name="small-padding fixed-width" width="120">
         <template slot-scope="scope">
@@ -84,9 +90,7 @@
       </el-table-column>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template slot-scope="scope">
-          <el-button v-if="scope.row.menuType == 'M' && scope.row.parentId == 0" size="mini" type="text"
-            icon="el-icon-online" @click="handleAddCCMenu(scope.row)" v-hasPermi="['system:menu:ccmenu']"
-            style="color: #f27123">插入ccfast菜单</el-button>
+
           <el-button size="mini" type="text" icon="el-icon-edit" @click="handleUpdate(scope.row)"
             v-hasPermi="['system:menu:edit']">修改</el-button>
           <el-button v-if="scope.row.menuType == 'M'" size="mini" type="text" icon="el-icon-plus"
@@ -503,7 +507,7 @@ export default {
       this.form.parentId = sortNo;
       this.form.orderNum = 0;
       this.form.menuType = 'C';
-      this.form.component = 'workflow/CommonPort';
+      this.form.component = 'ccfast/CommonPort';
       this.form.menuName = menuRow.Name;
       this.isFrame = '1';
       // const myurl = await Menu_GenerPortURL(menuRow);

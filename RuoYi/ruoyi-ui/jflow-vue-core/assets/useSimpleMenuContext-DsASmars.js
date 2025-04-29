@@ -1,0 +1,1 @@
+import{ax as o,ay as n}from"./entry/index-DA4cOIAl-1745895433327.js";import"./vue-B6GVRDGm.js";import"./antd-QThCgqNC.js";const t=Symbol();function i(e){return n(e,t,{readonly:!1,native:!0})}function m(){return o(t)}export{i as createSimpleRootMenuContext,m as useSimpleRootMenuContext};

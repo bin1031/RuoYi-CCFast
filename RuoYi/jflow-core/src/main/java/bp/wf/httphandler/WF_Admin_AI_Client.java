@@ -25,7 +25,7 @@ import java.util.concurrent.atomic.AtomicReference;
 public class WF_Admin_AI_Client {
     //#region 公共变量.
     //public static string BPMHost = "http://shengchan.ccflow.org";
-    public static String BPMHost = "http://101.43.32.218:8616";
+    public static String BPMHost = "http://146.56.231.175:8050";
     // + "/WF/API";
     //密钥.
     public static String PrivateKey = "DiGuaDiGua,IamCCBPM";
