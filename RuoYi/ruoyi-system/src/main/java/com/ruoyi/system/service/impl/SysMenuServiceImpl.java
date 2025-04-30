@@ -170,6 +170,8 @@ public class SysMenuServiceImpl implements ISysMenuService
             RouterVo router = new RouterVo();
             router.setHidden("1".equals(menu.getVisible()));
             router.setName(getRouteName(menu));
+            router.setMenuId(menu.getMenuId());
+            router.setMenuName(menu.getMenuName());
             router.setPath(getRouterPath(menu));
             router.setComponent(getComponent(menu));
             router.setQuery(menu.getQuery());
