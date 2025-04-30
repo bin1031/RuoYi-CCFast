@@ -3,48 +3,51 @@ branches: {
   }
 fileChange:
   /RuoYi:
-    newFile: !uuid '26b9ae83f3ce32020bc6bfe7c97dded43468b140'
-    oldFile: !uuid '139bd9819476c5d79497357ac9d5c90d56d29319'
+    newFile: !uuid '1ca13ecedc3e6da2c5fa6f635d74d9e75af5b191'
+    oldFile: !uuid '26b9ae83f3ce32020bc6bfe7c97dded43468b140'
   /RuoYi/ruoyi-system:
-    newFile: !uuid 'c5195d5a5a146d47dfc8deaf4d8569aec1dce55b'
-    oldFile: !uuid '4faa0074aa7972fccd51253ae718b88f69f459f7'
+    newFile: !uuid '7c9d0fb22fdb0fc43ea508a5c60dd0da031957ca'
+    oldFile: !uuid 'c5195d5a5a146d47dfc8deaf4d8569aec1dce55b'
   /RuoYi/ruoyi-system/src:
-    newFile: !uuid '99a9ff0df4c102e36293422107aec341fc174e22'
-    oldFile: !uuid 'f02ed02cc963a8af578e3cb14ff06ca37911aa67'
+    newFile: !uuid '66f027f0adc49cc4c38391d203234e99813f039e'
+    oldFile: !uuid '99a9ff0df4c102e36293422107aec341fc174e22'
   /RuoYi/ruoyi-system/src/main:
-    newFile: !uuid 'b817d2c94d10d506b7155cfe3598704367cadae6'
-    oldFile: !uuid '93907cfc8c09cdac56a88ec35d875b741dcfc53d'
+    newFile: !uuid '3ecb6e11ab9a8a67530d5d3a4b7632c8abb3c1df'
+    oldFile: !uuid 'b817d2c94d10d506b7155cfe3598704367cadae6'
   /RuoYi/ruoyi-system/src/main/java:
-    newFile: !uuid '70c70227a61f09de23125f5fe1e43c4f4d9459d1'
-    oldFile: !uuid '92679899781e69547a291d357da82c586e05d869'
+    newFile: !uuid 'b01079939c8033bf52ecbe87664a6b271371c3e5'
+    oldFile: !uuid '70c70227a61f09de23125f5fe1e43c4f4d9459d1'
   /RuoYi/ruoyi-system/src/main/java/com:
-    newFile: !uuid '17f16091ff29b6b59e3a1a4ad3edc4a2a0095bf9'
-    oldFile: !uuid '94e015a53b5c79eac21eb2f29027e1d57e531980'
+    newFile: !uuid '225385c947b14b192c616819abfe7775e97b79e7'
+    oldFile: !uuid '17f16091ff29b6b59e3a1a4ad3edc4a2a0095bf9'
   /RuoYi/ruoyi-system/src/main/java/com/ruoyi:
-    newFile: !uuid '9f04ee972c2523ba167ff544bb6c941313ba2eca'
-    oldFile: !uuid '86e4c1cea5d709d233d7cc3b0de8182870c1da91'
+    newFile: !uuid 'd6d2be2b93abdb2053e70fa03ca3e268196f4d4e'
+    oldFile: !uuid '9f04ee972c2523ba167ff544bb6c941313ba2eca'
   /RuoYi/ruoyi-system/src/main/java/com/ruoyi/system:
-    newFile: !uuid '40097e68d0be1bf7bb4578eca805233eadcf41b2'
-    oldFile: !uuid '3dd95c3c885e6d37aa2f5da75feeb976dcdfe732'
+    newFile: !uuid 'a701e580b1455879b9b2b5317591b71205a2d507'
+    oldFile: !uuid '40097e68d0be1bf7bb4578eca805233eadcf41b2'
   /RuoYi/ruoyi-system/src/main/java/com/ruoyi/system/domain:
-    newFile: !uuid 'f9bdadbae0c2cfb2a85db7b3fffbaddf27768bfc'
-    oldFile: !uuid '7f16392d08fd0854112b74a4f46a2f7d21f88a65'
+    newFile: !uuid 'd35a277ad55dea65841da1f09379d619b60830fc'
+    oldFile: !uuid 'f9bdadbae0c2cfb2a85db7b3fffbaddf27768bfc'
   /RuoYi/ruoyi-system/src/main/java/com/ruoyi/system/domain/vo:
-    newFile: !uuid '3860e433e6d815221baa600d13a29d4a1e6b9280'
-    oldFile: !uuid '098326449dbd222ec346a4763b4b59c5b982245f'
+    newFile: !uuid 'fbc1d32d84ad2917f39cd7cb3a1db510c316ece7'
+    oldFile: !uuid '3860e433e6d815221baa600d13a29d4a1e6b9280'
+  /RuoYi/ruoyi-system/src/main/java/com/ruoyi/system/domain/vo/MetaVo.java:
+    newFile: !uuid 'fd46b1a8fe9386356af32763c1f21fd357435bb9'
+    oldFile: !uuid 'a5d5fdccb82c6686ffed52f4318f9ef5f6a1a427'
   /RuoYi/ruoyi-system/src/main/java/com/ruoyi/system/domain/vo/RouterVo.java:
-    newFile: !uuid 'ea2541fba4d6a8d735399261af8be6bdb63249c7'
-    oldFile: !uuid 'afff8c9c5e42c6aed9cbf2246bd27400089b3591'
+    newFile: !uuid '31a040bd7d24368932d5e9b57ae646251d7c1eb7'
+    oldFile: !uuid 'ea2541fba4d6a8d735399261af8be6bdb63249c7'
   /RuoYi/ruoyi-system/src/main/java/com/ruoyi/system/service:
-    newFile: !uuid '3688e9596ac8a525561e41b1fee9dafa640032ed'
-    oldFile: !uuid '9da3a3f0a1c89cd86a081bd045013b51167c1dc1'
+    newFile: !uuid 'bd6ca5af33f77e371142cad5bc48acca9a45199e'
+    oldFile: !uuid '3688e9596ac8a525561e41b1fee9dafa640032ed'
   /RuoYi/ruoyi-system/src/main/java/com/ruoyi/system/service/impl:
-    newFile: !uuid 'd461c2e08120a23a8e77605ef8247e530621e5a3'
-    oldFile: !uuid '5385950e2278eeaaccbdec6bc31e0d565d5e4e23'
+    newFile: !uuid '4e982ff14fc49dc0533f44ffe8b7638c81bb6ec9'
+    oldFile: !uuid 'd461c2e08120a23a8e77605ef8247e530621e5a3'
   /RuoYi/ruoyi-system/src/main/java/com/ruoyi/system/service/impl/SysMenuServiceImpl.java:
-    newFile: !uuid '4c16afcf805703d0b09b11da2819ca296be9717a'
-    oldFile: !uuid 'd4076a823dfdf22229306fbb5d605f20f913cc51'
-gitCommitId: !uuid '1d90b4944d542de478dda3b7b7fbdeec103f6640'
+    newFile: !uuid 'd26951df850f59c4e2aeee8351ae4047cf8e60d4'
+    oldFile: !uuid '4c16afcf805703d0b09b11da2819ca296be9717a'
+gitCommitId: !uuid 'f0a20fc0e0eecae41516d38043343a88e5592d8f'
 renames: {
   }
-revisionId: 438
+revisionId: 439
