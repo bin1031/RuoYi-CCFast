@@ -578,10 +578,8 @@ export default {
         return;
       }
       const ccfastMenuId = row.ccfastMenuId;
-      debugger
       //获取ccfast菜单信息
       const response = await GenerMenuInfo(ccfastMenuId);
-      debugger
       if (response.code != 200) {
         this.$modal.msgError(response.msg);
         return;
@@ -589,7 +587,6 @@ export default {
       const data = response.data;
       const myurl = await Menu_Designer_Url(data);
       console.info(myurl)
-      debugger;
       //流程单独打开
       if (data.MenuModel=='RefFlow')
       {

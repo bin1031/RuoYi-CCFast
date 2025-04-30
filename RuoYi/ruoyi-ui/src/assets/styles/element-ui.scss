@@ -90,3 +90,12 @@
   .el-submenu__icon-arrow {
   display: none;
 }
+
+$ry-tooltip-background-color: #e19026;
+
+.el-tooltip__popper {
+  background-color: $ry-tooltip-background-color !important;
+}
+.popper__arrow {
+  display: none;
+}
