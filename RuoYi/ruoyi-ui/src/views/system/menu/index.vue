@@ -24,6 +24,10 @@
       <el-col :span="1.5">
         <el-button type="info" plain icon="el-icon-sort" size="mini" @click="toggleExpandAll">展开/折叠</el-button>
       </el-col>
+<!--      <el-col :span="1.5">-->
+<!--        <el-button type="danger" plain icon="el-icon-plus" size="mini" @click="handleAIAdd"-->
+<!--                   v-hasPermi="['system:menu:add']">CCFAST-AI生成菜单</el-button>-->
+<!--      </el-col>-->
       <right-toolbar :showSearch.sync="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
 
@@ -36,12 +40,19 @@
         </template>
       </el-table-column>
       <el-table-column prop="orderNum" label="排序" width="60"></el-table-column>
-      <el-table-column prop="ccfastMenuModel" label="菜单类型" width="115">
-
+      <el-table-column prop="ccfastMenuId" label="CCFAST菜单" :show-overflow-tooltip="true" width="120">
         <template  slot-scope="scope">
-          <el-button v-if="scope.row.menuType == 'M' && scope.row.parentId == 0" size="mini" type="text"
+          <el-button v-if="scope.row.menuType == 'M' " size="mini" type="text"
                      icon="el-icon-online" @click="handleAddCCMenu(scope.row)" v-hasPermi="['system:menu:ccmenu']"
-                     style="color: #f27123">插入ccfast菜单</el-button>
+                     style="color: #f27123">插入CCFAST菜单
+          </el-button>
+        </template>
+      </el-table-column>
+      <el-table-column prop="ccfastMenuModel" label="菜单类型" width="115">
+        <template  slot-scope="scope">
+<!--          <el-button v-if="scope.row.menuType == 'M' " size="mini" type="text"-->
+<!--                     icon="el-icon-online" @click="handleAddCCMenu(scope.row)" v-hasPermi="['system:menu:ccmenu']"-->
+<!--                     style="color: #f27123">插入ccfast菜单</el-button>-->
 <!--          const modelTipColor = {-->
 <!--          Bill: 'faile',-->
 <!--          RefFlow: 'success',-->
@@ -66,6 +77,7 @@
             </template>
           </template>
       </el-table-column>
+
       <el-table-column label="运行/设计" align="center" class-name="small-padding fixed-width" width="120">
         <template slot-scope="scope">
           <template v-if="scope.row.menuType == 'C' && scope.row.ccfastMenuId != null">
@@ -76,7 +88,7 @@
           </template>
         </template>
       </el-table-column>
-      <el-table-column prop="perms" label="权限标识" :show-overflow-tooltip="true" width="120"></el-table-column>
+      <el-table-column prop="perms" label="权限标识" :show-overflow-tooltip="true" width="120"> </el-table-column>
       <el-table-column prop="component" label="组件路径" :show-overflow-tooltip="true" width="150"></el-table-column>
       <el-table-column prop="status" label="状态" width="80">
         <template slot-scope="scope">
@@ -474,6 +486,21 @@ export default {
       this.isAddCCMenu = true;
       this.title = "添加ccfast菜单";
     },
+    handleAIAdd() {
+     const row={
+           menuId: 1071,
+           menuName: "车辆管理Demo",
+      };
+      const sortNo = row.menuId;
+      const sortName = row.menuName;
+      this.closeEvent = row;
+      const url = Open_GPN_Menus(sortNo, sortName);
+      this.iframeUrl = url;
+      this.ccopen = true;
+      this.isAddCCMenu = true;
+      this.title = "添加ccfast菜单";
+    },
+
     async handleClose(row, isAddCCMenu) {
       if (isAddCCMenu == false) {
         return;
@@ -627,7 +654,9 @@ export default {
     /** 删除按钮操作 */
     handleDelete(row) {
       this.$modal.confirm('是否确认删除名称为"' + row.menuName + '"的数据项？').then(function () {
-        Menu_Delete(row.ccfastMenuId);
+        if(row.ccfastMenuId){
+          Menu_Delete(row.ccfastMenuId);
+        }
         return delMenu(row.menuId);
       }).then(() => {
         this.getList();

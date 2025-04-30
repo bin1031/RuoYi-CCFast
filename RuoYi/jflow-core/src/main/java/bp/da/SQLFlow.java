@@ -43,10 +43,18 @@ public class SQLFlow {
         {
             return DataV_OneFlowAdmin(mark, ht);
         }
+        //用户大屏类的sql.
+        if (mark.startsWith("Flow_DataV_OneFlowEmp") == true)
+            return DataV_OneFlowEmp(mark, ht);
         //新建子流程 GPN_NewSubFlow  新建子流程时排除父流程
         if (mark.equals("Flow_SubFlowSrcList") == true)
         {
             return "SELECT No,Name,FK_FlowSort as GroupNo FROM WF_Flow WHERE No != '" + key + "' ORDER BY Idx ";
+        }
+        //工作批量移交 GPN_WorkShiftBatch  请选择规则
+        if (mark.equals("Flow_WorkShiftBatchFlows") == true)
+        {
+            return "SELECT WorkID AS No,Title AS Name FROM wf_generworkflow WHERE TodoEmps LIKE '%" + key + "%' AND (WFState=2 OR WFState=5)";
         }
         return null;
     }
@@ -75,6 +83,29 @@ public class SQLFlow {
                 break;
         }
 
+        throw new Exception("err@没有判断的SQL标记:" + mark);
+    }
+    //用户大屏类的sql.
+    public static String DataV_OneFlowEmp(String mark, Hashtable ht) throws Exception {
+        String key = null;
+        if (ht != null && ht.containsKey("Key") == true)
+            key = ht.get("Key").toString();
+
+        switch (mark)
+        {
+            case "Flow_DataV_OneFlowEmp_Todo": //待办.
+                return "SELECT count(*) as Num FROM WF_GenerWorkFlow WHERE TodoEmps LIKE '%" + WebUser.getNo() + "%' AND WFState>=1 AND FK_Flow='" + key +"'";
+            case "Flow_DataV_OneFlowEmp_Return": //退回.
+                return "SELECT count(*) as Num FROM WF_GenerWorkFlow WHERE TodoEmps LIKE  '%" + WebUser.getNo() + "%' AND WFState=5 AND FK_Flow='" + key + "'";
+            case "Flow_DataV_OneFlowEmp_Runing": //未完成.
+                return "SELECT count(*) as Num FROM WF_GenerWorkFlow WHERE TodoEmps LIKE  '%" + WebUser.getNo() + "%' AND WFState=5 AND FK_Flow='" + key + "'";
+            case "Flow_DataV_OneFlowEmp_Complete": //已完成.
+                return "SELECT count(*) as Num FROM WF_GenerWorkFlow WHERE TodoEmps LIKE '%" + WebUser.getNo() + "%' AND WFState=3 AND FK_Flow='" + key + "'";
+            case "Flow_DataV_OneFlowEmp_TodoFlow": //待办流程发布.
+                return "SELECT NodeName, Count(*) as Num FROM WF_GenerWorkFlow WHERE TodoEmps LIKE  '%" + WebUser.getNo() + ",%' AND FK_Flow='" + key + "' Group BY NodeName";
+            default:
+                break;
+        }
         throw new Exception("err@没有判断的SQL标记:" + mark);
     }
 }

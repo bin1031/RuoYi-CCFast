@@ -483,11 +483,12 @@ public class FrmAttachmentDB extends EntityMyPK {
             }
 
             if (ath.getAthSaveWay() == AthSaveWay.Minio) {
-                String objectName = this.getRefPKVal() + "/" + this.getFileName();
+                String objectName = this.getFrmID() + "/" + this.getRefPKVal() + "/" + this.getFileName();
                 MinioUtil.getInstance().deleteObject(objectName);
             }
         } catch (RuntimeException ex) {
             Log.DebugWriteError(ex.getMessage());
+            throw ex;
         }
 
         super.afterDelete();
@@ -648,7 +649,7 @@ public class FrmAttachmentDB extends EntityMyPK {
                     break;
                 case Minio:
                     MinioUtil minioUtil = MinioUtil.getInstance();
-                    String objectName = this.getRefPKVal() + "/" + this.getFileName();
+                    String objectName = this.getFrmID() + "/" + this.getRefPKVal() + "/" + this.getFileName();
                     minioUtil.uploadObject(objectName, Files.readAllBytes(Paths.get(fileFullPath)), contentType);
                     String previewUrl = minioUtil.getAccessPath(objectName);
                     this.setFileFullName(previewUrl);

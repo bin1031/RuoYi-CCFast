@@ -94,7 +94,7 @@ public class SQLFrm {
         //数值类型的字段
         if (mark.equals("Frm_MapAttrNumberFields") == true)
         {
-            return "SELECT KeyOfEn as No, CONCAT(KeyOfEn,' ',Name) Name FROM Sys_MapAttr WHERE FK_MapData='" + ht.get("Doc") + "' AND UIContralType=0 AND MyDataType IN (2,3,5,8)  AND KeyOfEn NOT IN ('OID','FID')";
+            return "SELECT KeyOfEn as No, CONCAT(KeyOfEn,' ',Name) Name FROM Sys_MapAttr WHERE FK_MapData='" + ht.get("FK_MapData") + "' AND UIContralType=0 AND MyDataType IN (2,3,5,8)  AND KeyOfEn NOT IN ('OID','FID')";
         }
         //选择字段
         if (mark.equals("Frm_MapAttrDTFields") == true)
@@ -433,27 +433,27 @@ public class SQLFrm {
         {
             return "SELECT KeyOfEn AS No, Name FROM Sys_MapAttr WHERE FK_MapData='" + ht.get("FK_MapData") + "' AND UIContralType=2  ";
         }
-        //节点属性 ListShoModel2D 2维表字段 
+        //节点属性 ListShoModel2D 2维表字段
         if (mark.equals("Frm_ListShoModel2D") == true)
         {
             return "SELECT KeyOfEn as No, Name FROM Sys_MapAttr WHERE FK_MapData='" + ht.get("No") + "' AND UIVisible=1";
         }
-        //节点属性 ListShoModel2D 2维表字段 
+        //节点属性 ListShoModel2D 2维表字段
         if (mark.equals("Frm_ListlNumberField") == true)
         {
             return "SELECT KeyOfEn as No, Name FROM Sys_MapAttr WHERE FK_MapData='" + ht.get("No") + "' AND UIVisible=1 AND MyDataType IN(2,3,5,8)";
         }
-        //节点属性 ListShoModel3D 2维表字段 
+        //节点属性 ListShoModel3D 2维表字段
         if (mark.equals("Frm_ListShoModel3D") == true)
         {
             return "SELECT KeyOfEn as No, Name FROM Sys_MapAttr WHERE FK_MapData='" + ht.get("No") + "' AND UIVisible=1 AND UIContralType=1";
         }
-        //表格弹窗 GPEActiveDDLSFTable 级联下拉框 
+        //表格弹窗 GPEActiveDDLSFTable 级联下拉框
         if (mark.equals("Frm_ActiveDDL") == true)
         {
             return "SELECT KeyOfEn AS No, Name FROM Sys_MapAttr WHERE FK_MapData='" + ht.get("FK_MapData") + "' AND UIContralType=1  AND KeyOfEn !='" + ht.get("AttrOfOper") + "'";
         }
-        //表格弹窗 GPEAutoFullDtlField 对从表列求值 从表 
+        //表格弹窗 GPEAutoFullDtlField 对从表列求值 从表
         if (mark.equals("Frm_AutoFullDtlField") == true)
         {
             return "SELECT No,Name From Sys_MapDtl WHERE FK_MapData='" + ht.get("FK_MapData") + "'";
@@ -477,6 +477,66 @@ public class SQLFrm {
         if (mark.equals("Frm_RBNewGroup") == true)
         {
             return "SELECT OID AS No,Lab as Name FROM Sys_GroupField WHERE (CtrlType='' OR CtrlType IS NULL) AND FrmID='" + key + "'  ORDER BY Idx ";
+        }
+        //两个日期之差 GPEReqDays 日期
+        if (mark.equals("Frm_GPEReqDays") == true)
+        {
+            return "SELECT KeyOfEn as No, Name FROM Sys_MapAttr WHERE FK_MapData='" + ht.get("FK_MapData") + "'  AND (MyDataType=6 OR MyDataType=7) ORDER BY GroupID,Idx ";
+        }
+        //节假日 GPEReqDays
+        if (mark.equals("Frm_ReqDaysHolidays") == true)
+        {
+            switch (bp.difference.SystemConfig.getAppCenterDBType())
+            {
+                case MySQL:
+                case MSSQL:
+                case PostgreSQL:
+                    return "SELECT 0 AS No,'不计算节假日' AS Name  UNION SELECT  1 AS No,'计算节假日' AS Name ";
+                case Oracle:
+                case KingBaseR3:
+                case KingBaseR6:
+                    return "SELECT 0 AS No,'不计算节假日' AS Name  FROM DUAL UNION SELECT 1 AS No,'计算节假日' AS Name FROM DUAL";
+                case UX:
+                case HGDB:
+                    return "SELECT 0 AS No,'不计算节假日' AS Name  UNION SELECT  1 AS No,'计算节假日' AS Name ";
+                default:
+                    break;
+            }
+        }
+        //日期输入规则 GPEDateFieldInputRole  日期字段
+        if (mark.equals("Frm_DateFieldInputRole") == true)
+        {
+            return "SELECT KeyOfEn as No, Name FROM Sys_MapAttr WHERE MyDataType IN(6,7) AND UIVisible=1 AND UIIsEnable=1 AND FK_MapData='" + ht.get("FK_MapData") + "' ";
+        }
+        //人民币大写 GPE_RMBDaXie  选择只读的人民币大写字段
+        if (mark.equals("Frm_RMBDaXie") == true)
+        {
+            return "SELECT KeyOfEn as No, Name FROM Sys_MapAttr WHERE FK_MapData='" + ht.get("FK_MapData") + "'  AND UIVisible=1 AND UIIsEnable = 0 AND MyDataType=1 ";
+        }
+        //参数 SFPara  内参表达式
+        if (mark.equals("Frm_SFPara") == true)
+        {
+            return "SELECT No,Name FROM Sys_GloVar WHERE GroupKey='DefVal' ";
+        }
+        //表单ID
+        if (mark.equals("Frm_SelectCheckField") == true)
+        {
+            return "SELECT '' AS No, '-请选择-' as Name FROM Port_Emp WHERE 1=2  union  SELECT KeyOfEn AS No,Name From Sys_MapAttr WHERE UIContralType=14 AND FK_MapData= '" + ht.get("FK_Frm") + "' ";
+        }
+        //表单ID
+        if (mark.equals("Frm_SelectBillNo") == true)
+        {
+            return "SELECT '' AS No, '-请选择-' as Name FROM Port_Emp WHERE 1=2  union SELECT KeyOfEn AS No,Name From Sys_MapAttr WHERE UIContralType=0 AND UIVisible=1 AND UIIsEnable=1 AND MyDataType=1  AND FK_MapData= '" + ht.get("FK_Frm") + "' ";
+        }
+        //数据篡改 GPN_FlowDataRecJuggle 修改记录
+        if (mark.equals("Frm_DataRecJuggleHistory") == true)
+        {
+            return "SELECT EmpFromT , RDT , Msg, NodeData  FROM  'ND" + ht.get("FK_Flow") + "Track' WHERE WorkID='" + ht.get("WorkID") + "'  AND ActionType IN (35,36)";
+        }
+        //调整 GPN_ReSend 选择节点
+        if (mark.equals("Frm_GenerNode") == true)
+        {
+            return "SELECT NodeID as No, Name FROM WF_Node WHERE FK_Flow='" + key + "' AND (NodeType=0 or  NodeType IS Null)";
         }
         return null;
     }

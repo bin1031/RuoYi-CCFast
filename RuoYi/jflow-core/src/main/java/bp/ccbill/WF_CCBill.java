@@ -601,39 +601,15 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         GEEntity en = new GEEntity(func.getFrmID(), workID);
 
            /// #region 替换参数变量.
-        if (doc.contains("@") == true)
+        String parasDesc = "";
+        MapAttrs mattrs = new MapAttrs();
+        mattrs.Retrieve(MapAttrAttr.FK_MapData, this.getPKVal());
+        for (MapAttr item : mattrs.ToJavaList())
         {
-            MapAttrs mattrs = new MapAttrs();
-            mattrs.Retrieve(MapAttrAttr.FK_MapData, this.getPKVal());
-            for (MapAttr item : mattrs.ToJavaList())
-            {
-                if (doc.contains("@") == false)
-                    break;
-                if (item.getUIContralType() == UIContralType.TB)
-                {
-                    doc = doc.replace("@" + item.getKeyOfEn(), this.GetRequestVal(item.getKeyOfEn()));
-                    continue;
-                }
+            if (doc.contains("@") == true)
+                doc = doc.replace("@" + item.getKeyOfEn(), this.GetRequestVal(item.getKeyOfEn()));
+            parasDesc += "@" + item.getKeyOfEn() + "=" + this.GetRequestVal(item.getKeyOfEn());
 
-                if (item.getUIContralType() == UIContralType.DDL)
-                {
-                    doc = doc.replace("@" + item.getKeyOfEn(), this.GetRequestVal(item.getKeyOfEn()));
-                    continue;
-                }
-
-
-                if (item.getUIContralType() == UIContralType.CheckBok)
-                {
-                    doc = doc.replace("@" + item.getKeyOfEn(), this.GetRequestVal(item.getKeyOfEn()));
-                    continue;
-                }
-
-                if (item.getUIContralType() == UIContralType.RadioBtn)
-                {
-                    doc = doc.replace("@" + item.getKeyOfEn(), this.GetRequestVal(item.getKeyOfEn()));
-                    continue;
-                }
-            }
         }
            /// #endregion 替换参数变量.
 
@@ -645,6 +621,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             DBAccess.RunSQLs(sql);
             if ("".equals(func.getMsgSuccess()))
                 func.setMsgSuccess("执行成功.");
+            bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(),"", workID, "Func", "执行成功", parasDesc, func.getMethodID(), func.getName());
 
             return func.getMsgSuccess();
         }
@@ -5754,5 +5731,77 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             dtl.Update();
             throw new RuntimeException(e.getMessage());
         }
+    }
+    public String MyDict_MethodFunc_Init() throws Exception {
+        DataSet ds = new DataSet();
+        //根据MethodNo获取MapAttrs
+        MapAttrs mapAttrs = new MapAttrs();
+        mapAttrs.Retrieve(MapAttrAttr.FK_MapData, this.getMethodNo(), MapAttrAttr.Idx);
+        ds.Tables.add(mapAttrs.ToDataTableField("Sys_MapAttr"));
+        //获取MapExt
+        MapExts mapExts = new MapExts();
+        mapExts.Retrieve(MapExtAttr.FK_MapData, this.getMethodNo());
+        ds.Tables.add(mapExts.ToDataTableField("Sys_MapExt"));
+
+        Map map = new Map(this.getMethodNo(), this.getMethodNo());
+        GEEntity en = new GEEntity(this.getMethodNo());
+        Attrs attrs = new Attrs();
+        for(MapAttr mapAttr: mapAttrs.ToJavaList())
+        map.AddAttr(mapAttr.getHisAttr());
+        Cache.SetMap(this.getMethodNo(), map);
+        en.ResetDefaultVal();
+        ds.Tables.add(en.ToDataTableField("MainTable"));
+
+        //#region 把外键与枚举放入里面去.
+
+        //加入外键.
+        for(MapAttr mapAttr : mapAttrs.ToJavaList())
+        {
+            String uiBindKey = mapAttr.getUIBindKey();
+            if (mapAttr.getLGType() != FieldTypeS.FK)
+                continue;
+
+            boolean UIVisible = mapAttr.getUIVisible();
+            boolean uiIsEnable = mapAttr.getUIIsEnable();
+            if (UIVisible == false || uiIsEnable == false)
+                continue;
+            if (DataType.IsNullOrEmpty(uiBindKey) == true)
+                continue;
+
+            // 检查是否有下拉框自动填充。
+            String keyOfEn = mapAttr.getKeyOfEn();
+            String fk_mapDat = mapAttr.getFrmID();
+
+            // 判断是否存在.
+            if (ds.Tables.contains(uiBindKey) == true)
+                continue;
+
+            DataTable dt = bp.pub.PubClass.GetDataTableByUIBineKey(uiBindKey);
+            dt.TableName = keyOfEn;
+
+            ds.Tables.add(dt);
+        }
+        //加入枚举的外键.
+        SysEnums ens = new SysEnums();
+
+        if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+        {
+            String enumKeySQL = "SELECT UIBindKey FROM Sys_MapAttr WHERE FK_MapData = '" + this.getNo() + "' AND LGType = 1 ";
+            String sqlWhere = " EnumKey IN (" + enumKeySQL + ") AND OrgNo='" + bp.web.WebUser.getOrgNo() + "'";
+            String sqlEnum = "SELECT * FROM " + bp.sys.base.Glo.SysEnum() + " WHERE " + sqlWhere;
+            sqlEnum += " UNION ";
+            sqlEnum += "SELECT * FROM " + bp.sys.base.Glo.SysEnum() + " WHERE EnumKey IN (" + enumKeySQL + ") AND EnumKey NOT IN (SELECT EnumKey FROM Sys_Enum WHERE " + sqlWhere + ") AND (OrgNo Is Null Or OrgNo='')";
+            sqlEnum += "Order By IntKey";
+            DataTable dt = DBAccess.RunSQLReturnTable(sqlEnum);
+
+            QueryObject.InitEntitiesByDataTable(ens, dt, null);
+        }
+        else
+        {
+            ens.RetrieveInSQL(SysEnumAttr.EnumKey, "SELECT UIBindKey FROM Sys_MapAttr WHERE FK_MapData='" + this.getNo() + "' AND LGType=1 ", SysEnumAttr.IntKey);
+        }
+        ds.Tables.add(ens.ToDataTableField("Sys_Enum"));
+        //#endregion 把外键与枚举放入里面去.
+        return bp.tools.Json.ToJson(ds);
     }
 }

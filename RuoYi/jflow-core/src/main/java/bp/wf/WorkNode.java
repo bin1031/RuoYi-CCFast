@@ -1904,7 +1904,10 @@ public class WorkNode
 		if(node.getHisCCRole() == CCRoleEnum.HandCC){
 			WorkOpt workOpt = new WorkOpt();
 			workOpt.setMyPK(this.getWebUser().getNo()+"_"+node.getNodeID()+"_"+this.getWorkID());
-			if(workOpt.RetrieveFromDBSources()==1){
+			int i = workOpt.RetrieveFromDBSources();
+			if(i == 0)
+				workOpt.setMyPK(this.getWebUser().getNo()+"_"+node.getNodeID()+"_"+this.getHisGenerWorkFlow().getNodeID()+"_"+this.getWorkID());
+			if(i!=0 || workOpt.RetrieveFromDBSources()==1){
 				String emps = workOpt.getCCEmps();
 				emps +=","+ bp.port.Glo.GenerEmpNosByDeptNos(workOpt.getCCDepts());
 				emps +=","+ bp.port.Glo.GenerEmpNosByStationNos(workOpt.getCCStations());

@@ -6,6 +6,7 @@ import bp.ccfast.portal.WindowTemplateAttr;
 import bp.ccfast.portal.WindowTemplates;
 import bp.ccfast.portal.windowext.HtmlVarDtl;
 import bp.ccfast.portal.windowext.HtmlVarDtls;
+import bp.ccfast.portal.windowext.SSODtls;
 import bp.da.*;
 import bp.difference.SystemConfig;
 import bp.difference.handler.DirectoryPageBase;
@@ -41,7 +42,14 @@ public class DataV_Lowcode extends DirectoryPageBase
             {
                 continue;
             }
-
+            if (window.getWinDocModel().equals(WinDocModel.SSO) == true)
+            {
+                SSODtls dtls = new SSODtls(); //获得明细.
+                dtls.Retrieve("RefPK", window.getNo(), "Idx");
+                //加入集合.
+                DataTable mydt = dtls.ToDataTableField("SSODtls" + window.getNo());
+                ds.Tables.add(mydt);
+            }
             ///#region 变量文本
             if (window.getWinDocModel().equals(WinDocModel.HtmlVar) == true)
             {
@@ -61,7 +69,7 @@ public class DataV_Lowcode extends DirectoryPageBase
                 }
 
                 //加入集合.
-                DataTable mydt = windows.ToDataTableField("HtmlVarDtls" + window.getNo());
+                DataTable mydt = dtls.ToDataTableField("HtmlVarDtls" + window.getNo());
                 ds.Tables.add(mydt);
             }
             ///#endregion 变量文本
@@ -91,8 +99,8 @@ public class DataV_Lowcode extends DirectoryPageBase
                 if(DataType.IsNullOrEmpty(SQLOfFZ) || DataType.IsNullOrEmpty(SQLOfFM) ){
                     continue;
                 }
-                int fzCount = DBAccess.RunSQLReturnValInt(SQLOfFZ);
-                int fmCount = DBAccess.RunSQLReturnValInt(SQLOfFM);
+                int fzCount = DBAccess.RunSQLReturnValInt(SQLOfFZ.replace("~","'"));
+                int fmCount = DBAccess.RunSQLReturnValInt(SQLOfFM.replace("~","'"));
                 window.setDocs("[{\"Name\":\""+window.GetValStringByKey("LabOfFZ")+"\",\"Num\":"+fzCount+"},{\"Name\":\""+window.GetValStringByKey("LabOfFM")+"\",\"Num\":"+fmCount+"}]");
 
             }

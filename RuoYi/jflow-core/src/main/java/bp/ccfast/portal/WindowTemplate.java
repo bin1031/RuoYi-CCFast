@@ -281,8 +281,6 @@ public class WindowTemplate extends EntityNoName
 
 			///#endregion 扇形图
 
-
-
 			///#region 多图形展示.
 
 		map.AddBoolean("IsPie", false, "饼图?", true, true);

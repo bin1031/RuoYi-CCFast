@@ -108,13 +108,13 @@ public class Dev2Interface
 		// 流程信息。
 		tk.setWorkIDOfFlow(workIDOfFlow);
 		tk.setNodeID(nodeID);
-		if (funcNo != null)
+		if (funcName != null)
 		{
 			tk.setFuncName(funcName);
 		}
 		if (funcNo != null)
 		{
-			tk.setFuncNo(funcName);
+			tk.setFuncNo(funcNo);
 		}
 
 		//tk.setMyPK(tk.getFrmID() + "_" + tk.WorkID + "_" + tk.Rec + "_" + (int)BP.CCBill.FrmActionType.BBS;

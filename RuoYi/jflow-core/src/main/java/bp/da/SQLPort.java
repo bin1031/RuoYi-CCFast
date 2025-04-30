@@ -24,7 +24,7 @@ public class SQLPort {
         if (mark.equals("Port_EmpsByDeptNo") == true)
         {
             if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
-                return " SELECT B.No,B.Name FROM port_deptemp a, Port_Emp B  where A.FK_Emp=B.No and A.FK_Dept ='" + key + "' Order By B.Idx ";
+                return " SELECT B.No  AS No,B.Name AS Name FROM port_deptemp a, Port_Emp B  where A.FK_Emp=B.No and A.FK_Dept ='" + key + "' Order By B.Idx ";
             else
                 return "SELECT UserID as No,Name FROM Port_Emp WHERE FK_Dept='" + key + "' Order By Idx ";
         }
@@ -83,7 +83,27 @@ public class SQLPort {
         {
             return "SELECT No,Name FROM port_org WHERE ParentNo = 100";
         }
+        //设置二级管理员 GPN_Adminer 选择管理员
+        if (mark.equals("Port_SelectAdminer"))
+        {
+            return "SELECT No,Name,ParentNo FROM Port_Dept WHERE ParentNo=='" + key + "' OR No='" + key + "' UNION  SELECT No,Name,ParentNo FROM Port_Dept WHERE ParentNo IN ( SELECT No FROM Port_Dept WHERE ParentNo='" + key + "' OR No='" + key +"'";
+        }
+        //设置二级管理员 GPN_Adminer 选择管理员
+        if (mark.equals("Port_AdminerEmpByDept"))
+        {
+            return "SELECT No,Name FROM Port_Emp B WHERE FK_Dept='" + key + "'";
+        }
 
+        //查看人员 GL_StationRole
+        if (mark.equals("Port_StationRole"))
+        {
+            return "SELECT c.Name AS DeptName, b.Name FROM port_deptempstation a , port_emp b, port_dept c WHERE a.FK_Emp = b.No AND a.FK_Dept=c.No  AND a.FK_Station = '" + key + "' ORDER BY b.Name";
+        }
+        //查看人员 GL_StationRole
+        if (mark.equals("Port_TreeDept"))
+        {
+            return "SELECT No,Name,ParentNo FROM Port_Dept Order By ParentNo, Idx";
+        }
         return null;
     }
 

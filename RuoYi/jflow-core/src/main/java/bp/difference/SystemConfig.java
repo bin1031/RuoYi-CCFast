@@ -1382,16 +1382,48 @@ public class SystemConfig {
         return SystemConfig.GetValByKey("DeptDefaultNo", "100");
     }
 
+    /**
+     * 获取 Minio 主机地址
+     * 例如：https://127.0.0.1:9000
+     * @return Minio 主机地址，默认为空字符串
+     */
     public static String getMinioHost() {
-        return SystemConfig.GetValByKey("minio_host", "");
+        return SystemConfig.GetValByKey("MinioHost", "");
     }
+
+    /**
+     * 获取 Minio 的访问密钥（Access Key）
+     * 用于身份验证和授权
+     * @return Minio 访问密钥，默认为空字符串
+     */
     public static String getMinioAccessKey() {
-        return SystemConfig.GetValByKey("minio_accessKey", "");
+        return SystemConfig.GetValByKey("MinioAccessKey", "");
     }
+
+    /**
+     * 获取 Minio 的秘密密钥（Secret Key）
+     * 用于身份验证和授权
+     * @return Minio 秘密密钥，默认为空字符串
+     */
     public static String getMinioSecretKey() {
-        return SystemConfig.GetValByKey("minio_secretKey", "");
+        return SystemConfig.GetValByKey("MinioSecretKey", "");
     }
+
+    /**
+     * 获取 Minio 的默认存储桶名称
+     * 存储桶是 Minio 中存储对象的容器
+     * @return Minio 存储桶名称，默认为空字符串
+     */
     public static String getMinioBucket() {
-        return SystemConfig.GetValByKey("minio_bucket", "");
+        return SystemConfig.GetValByKey("MinioBucket", "");
+    }
+
+    /**
+     * 获取 Minio 是否启用 SSL 加密连接
+     * 如果启用，客户端将使用 HTTPS 连接到 Minio 服务器
+     * @return 如果启用 SSL 返回 true，否则返回 false，默认为 false
+     */
+    public static Boolean getMinioEnabledSSL() {
+        return SystemConfig.GetValByKeyBoolen("MinioEnabledSSL", false);
     }
 }
