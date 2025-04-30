@@ -60,6 +60,20 @@ public class RouterVo
     /** 菜单名称 */
     private String menuName;
 
+    /** 类型（M目录 C菜单 F按钮） */
+    private String menuType;
+
+    @NotBlank(message = "菜单类型不能为空")
+    public String getMenuType()
+    {
+        return menuType;
+    }
+
+    public void setMenuType(String menuType)
+    {
+        this.menuType = menuType;
+    }
+
 
     public Long getMenuId()
     {

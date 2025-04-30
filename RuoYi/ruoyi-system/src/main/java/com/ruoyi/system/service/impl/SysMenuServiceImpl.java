@@ -172,6 +172,7 @@ public class SysMenuServiceImpl implements ISysMenuService
             router.setName(getRouteName(menu));
             router.setMenuId(menu.getMenuId());
             router.setMenuName(menu.getMenuName());
+            router.setMenuType(menu.getMenuType());
             router.setPath(getRouterPath(menu));
             router.setComponent(getComponent(menu));
             router.setQuery(menu.getQuery());
@@ -193,6 +194,9 @@ public class SysMenuServiceImpl implements ISysMenuService
                 children.setName(getRouteName(menu.getRouteName(), menu.getPath()));
                 children.setMeta(new MetaVo(menu.getMenuName(), menu.getIcon(), StringUtils.equals("1", menu.getIsCache()), menu.getPath()));
                 children.setQuery(menu.getQuery());
+                children.setMenuId(menu.getMenuId());
+                children.setMenuName(menu.getMenuName());
+                children.setMenuType(menu.getMenuType());
                 childrenList.add(children);
                 router.setChildren(childrenList);
             }
@@ -207,6 +211,9 @@ public class SysMenuServiceImpl implements ISysMenuService
                 children.setComponent(UserConstants.INNER_LINK);
                 children.setName(getRouteName(menu.getRouteName(), routerPath));
                 children.setMeta(new MetaVo(menu.getMenuName(), menu.getIcon(), menu.getPath()));
+                children.setMenuId(menu.getMenuId());
+                children.setMenuName(menu.getMenuName());
+                children.setMenuType(menu.getMenuType());
                 childrenList.add(children);
                 router.setChildren(childrenList);
             }
