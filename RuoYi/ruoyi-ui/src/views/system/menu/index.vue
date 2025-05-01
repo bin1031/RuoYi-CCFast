@@ -22,12 +22,18 @@
           v-hasPermi="['system:menu:add']">新增</el-button>
       </el-col>
       <el-col :span="1.5">
+        <el-button type="primary" plain icon="el-icon-plus" size="mini" @click="alert('开发中...');"
+          v-hasPermi="['system:menu:add']">AI创建CCFast系统应用-开发中</el-button>
+      </el-col>
+
+      <el-col :span="1.5">
         <el-button type="info" plain icon="el-icon-sort" size="mini" @click="toggleExpandAll">展开/折叠</el-button>
       </el-col>
-<!--      <el-col :span="1.5">-->
-<!--        <el-button type="danger" plain icon="el-icon-plus" size="mini" @click="handleAIAdd"-->
-<!--                   v-hasPermi="['system:menu:add']">CCFAST-AI生成菜单</el-button>-->
-<!--      </el-col>-->
+
+      <!--      <el-col :span="1.5">-->
+      <!--        <el-button type="danger" plain icon="el-icon-plus" size="mini" @click="handleAIAdd"-->
+      <!--                   v-hasPermi="['system:menu:add']">CCFAST-AI生成菜单</el-button>-->
+      <!--      </el-col>-->
       <right-toolbar :showSearch.sync="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
 
@@ -41,41 +47,45 @@
       </el-table-column>
       <el-table-column prop="orderNum" label="排序" width="60"></el-table-column>
       <el-table-column prop="ccfastMenuId" label="CCFAST菜单" :show-overflow-tooltip="true" width="120">
-        <template  slot-scope="scope">
-          <el-button v-if="scope.row.menuType == 'M' " size="mini" type="text"
-                     icon="el-icon-online" @click="handleAddCCMenu(scope.row)" v-hasPermi="['system:menu:ccmenu']"
-                     style="color: #f27123">插入CCFAST菜单
+        <template slot-scope="scope">
+          <el-button v-if="scope.row.menuType == 'M'" size="mini" type="text" icon="el-icon-online"
+            @click="handleAddCCMenu(scope.row)" v-hasPermi="['system:menu:ccmenu']" style="color: #f27123">插入CCFAST菜单
           </el-button>
         </template>
       </el-table-column>
       <el-table-column prop="ccfastMenuModel" label="菜单类型" width="115">
-        <template  slot-scope="scope">
-<!--          <el-button v-if="scope.row.menuType == 'M' " size="mini" type="text"-->
-<!--                     icon="el-icon-online" @click="handleAddCCMenu(scope.row)" v-hasPermi="['system:menu:ccmenu']"-->
-<!--                     style="color: #f27123">插入ccfast菜单</el-button>-->
-<!--          const modelTipColor = {-->
-<!--          Bill: 'faile',-->
-<!--          RefFlow: 'success',-->
-<!--          SelfUrl: 'faile',-->
-<!--          DictTable: 'primary',-->
-<!--          Func: 'faile',-->
-<!--          Windows: 'faile',-->
-<!--          StandAloneFlow: 'success',-->
-<!--          Tabs: 'warning',-->
-<!--          EntityNoName: 'info',-->
-<!--          RptWhite: 'danger'-->
-<!--          };-->
-            <template v-if="scope.row.ccfastMenuModel != null">
-            <el-tag v-if="scope.row.ccfastMenuModel=='RefFlow' || scope.row.ccfastMenuModel=='StandAloneFlow'" type="success">{{ scope.row.ModelTip }}</el-tag>
-            <el-tag v-if="scope.row.ccfastMenuModel=='EntityNoName'" type="primary">{{ scope.row.ModelTip }}</el-tag>
-            <el-tag v-if="scope.row.ccfastMenuModel=='RptWhite' " type="danger">{{ scope.row.ModelTip }}</el-tag>
-            <el-tag v-if="scope.row.ccfastMenuModel=='Tabs' " type="warning">{{ scope.row.ModelTip }}</el-tag>
-            <el-tag v-if="scope.row.ccfastMenuModel=='Bill' || scope.row.ccfastMenuModel=='SelfUrl' || scope.row.ccfastMenuModel=='Func'" type="faile">{{ scope.row.ModelTip }}</el-tag>
-            <el-tag v-if="scope.row.ccfastMenuModel!='Bill' && scope.row.ccfastMenuModel!='SelfUrl'
-            && scope.row.ccfastMenuModel!='Func' && scope.row.ccfastMenuModel!='Tabs' && scope.row.ccfastMenuModel!='RptWhite'
-             && scope.row.ccfastMenuModel!='EntityNoName' && scope.row.ccfastMenuModel!='RefFlow' && scope.row.ccfastMenuModel!='StandAloneFlow'" type="info">{{ scope.row.ModelTip }}</el-tag>
-            </template>
+        <template slot-scope="scope">
+          <!--          <el-button v-if="scope.row.menuType == 'M' " size="mini" type="text"-->
+          <!--                     icon="el-icon-online" @click="handleAddCCMenu(scope.row)" v-hasPermi="['system:menu:ccmenu']"-->
+          <!--                     style="color: #f27123">插入ccfast菜单</el-button>-->
+          <!--          const modelTipColor = {-->
+          <!--          Bill: 'faile',-->
+          <!--          RefFlow: 'success',-->
+          <!--          SelfUrl: 'faile',-->
+          <!--          DictTable: 'primary',-->
+          <!--          Func: 'faile',-->
+          <!--          Windows: 'faile',-->
+          <!--          StandAloneFlow: 'success',-->
+          <!--          Tabs: 'warning',-->
+          <!--          EntityNoName: 'info',-->
+          <!--          RptWhite: 'danger'-->
+          <!--          };-->
+          <template v-if="scope.row.ccfastMenuModel != null">
+            <el-tag v-if="scope.row.ccfastMenuModel == 'RefFlow' || scope.row.ccfastMenuModel == 'StandAloneFlow'"
+              type="success">{{ scope.row.ModelTip }}</el-tag>
+            <el-tag v-if="scope.row.ccfastMenuModel == 'EntityNoName'" type="primary">{{ scope.row.ModelTip }}</el-tag>
+            <el-tag v-if="scope.row.ccfastMenuModel == 'RptWhite'" type="danger">{{ scope.row.ModelTip }}</el-tag>
+            <el-tag v-if="scope.row.ccfastMenuModel == 'Tabs'" type="warning">{{ scope.row.ModelTip }}</el-tag>
+            <el-tag
+              v-if="scope.row.ccfastMenuModel == 'Bill' || scope.row.ccfastMenuModel == 'SelfUrl' || scope.row.ccfastMenuModel == 'Func'"
+              type="faile">{{ scope.row.ModelTip }}</el-tag>
+            <el-tag
+              v-if="scope.row.ccfastMenuModel != 'Bill' && scope.row.ccfastMenuModel != 'SelfUrl'
+                && scope.row.ccfastMenuModel != 'Func' && scope.row.ccfastMenuModel != 'Tabs' && scope.row.ccfastMenuModel != 'RptWhite'
+                && scope.row.ccfastMenuModel != 'EntityNoName' && scope.row.ccfastMenuModel != 'RefFlow' && scope.row.ccfastMenuModel != 'StandAloneFlow'"
+              type="info">{{ scope.row.ModelTip }}</el-tag>
           </template>
+        </template>
       </el-table-column>
 
       <el-table-column label="运行/设计" align="center" class-name="small-padding fixed-width" width="120">
@@ -309,8 +319,9 @@ import {
   Menu_Runing_Url,
   GenerLastMenuInfo,
   GenerMenuInfo,
-  Menu_Delete } from "@/Toolkit/Dev2CCFastInterface";
-import {Admin_Flow_One} from "@/Toolkit/Dev2UrlInterface";
+  Menu_Delete
+} from "@/Toolkit/Dev2CCFastInterface";
+import { Admin_Flow_One } from "@/Toolkit/Dev2UrlInterface";
 
 export default {
   name: "Menu",
@@ -487,9 +498,9 @@ export default {
       this.title = "添加ccfast菜单";
     },
     handleAIAdd() {
-     const row={
-           menuId: 1071,
-           menuName: "车辆管理Demo",
+      const row = {
+        menuId: 1071,
+        menuName: "车辆管理Demo",
       };
       const sortNo = row.menuId;
       const sortName = row.menuName;
@@ -588,10 +599,9 @@ export default {
       const myurl = await Menu_Designer_Url(data);
       console.info(myurl)
       //流程单独打开
-      if (data.MenuModel=='RefFlow')
-      {
+      if (data.MenuModel == 'RefFlow') {
         window.open(myurl)
-        return ;
+        return;
       }
       this.iframeUrl = myurl;
       this.ccopen = true;
@@ -650,8 +660,12 @@ export default {
     },
     /** 删除按钮操作 */
     handleDelete(row) {
+      if (path.includes('/wf/') == true || path.includes('/jflow') == true) {
+        alert('系统菜单不允许删除');
+        return;
+      }
       this.$modal.confirm('是否确认删除名称为"' + row.menuName + '"的数据项？').then(function () {
-        if(row.ccfastMenuId){
+        if (row.ccfastMenuId) {
           Menu_Delete(row.ccfastMenuId);
         }
         return delMenu(row.menuId);

@@ -28,8 +28,20 @@
             size="mini"
             icon="el-icon-s-home"
             plain
-            @click="goTarget('http://ccflow.org/Down.html')"
+            @click="goTarget('http://ccflow.org/RuoYi.html')"
           >访问主页</el-button>
+          <el-button
+            size="mini"
+            icon="el-icon-s-home"
+            plain
+            @click="goTarget('https://docs.qq.com/doc/DRHhsdXBRa2VibVJM')"
+          >提Bug兑商业版源</el-button>
+          <el-button
+            size="mini"
+            icon="el-icon-s-home"
+            plain
+            @click="goTarget('https://vue3.ccbpm.cn')"
+          >纯净版</el-button>
         </p>
         <p>
           <h3>功能介绍:</h3>
