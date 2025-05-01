@@ -6,7 +6,6 @@ function resolve(dir) {
 }
 
 const CompressionPlugin = require('compression-webpack-plugin')
-const { SourceMap } = require('module')
 
 const name = process.env.VUE_APP_TITLE || '若依管理系统' // 网页标题
 
