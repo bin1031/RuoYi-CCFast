@@ -3,15 +3,21 @@ branches: {
   }
 fileChange:
   /RuoYi:
-    newFile: !uuid '1ffc5c8d5e68feb40721e668d18c201f2c936992'
-    oldFile: !uuid 'ebef3526ad4eb8c2cb79fed595cb30c20166454c'
+    newFile: !uuid 'e442ff7c43d7999cddbfb60c8a45cc36d19ba0cc'
+    oldFile: !uuid '1ffc5c8d5e68feb40721e668d18c201f2c936992'
   /RuoYi/ruoyi-ui:
-    newFile: !uuid '08305551fcb1e2541d296aeafdb404d834f986c7'
-    oldFile: !uuid 'bf72663697b3fa4a7042f2919d4389ae6ed4c143'
+    newFile: !uuid 'a4108438cc8945728d2e8b3e2c088c838132158e'
+    oldFile: !uuid '08305551fcb1e2541d296aeafdb404d834f986c7'
   /RuoYi/ruoyi-ui/.env.development:
-    newFile: !uuid '843682aaad34feb27d709a49e2ef0751080229ac'
-    oldFile: !uuid '27827c889416074125cf3d776147f039f4bbc986'
-gitCommitId: !uuid 'ebf92e5b7efc81662281367655326cccf4cf012d'
+    newFile: !uuid '89d2f1d61ad16a14ffa7de62d211d753d593a075'
+    oldFile: !uuid '843682aaad34feb27d709a49e2ef0751080229ac'
+  /RuoYi/ruoyi-ui/pnpm-lock.yaml:
+    newFile: null
+    oldFile: !uuid '2ad34e85e8ede69d198ff0b7d222c74e91284c2b'
+  /RuoYi/ruoyi-ui/vue.config.js:
+    newFile: !uuid '08e680cc029f0567dee367a71f87c3abb29acdc8'
+    oldFile: !uuid '020515240e0cb8c17989ab00f3cd0cee4818284e'
+gitCommitId: !uuid 'bc7521cf8d9f4243b583613d17b6005dc2567318'
 renames: {
   }
-revisionId: 445
+revisionId: 446
