@@ -5,19 +5,8 @@
 
       <app-link v-if="onlyOneChild.meta" :to="resolvePath(onlyOneChild.path, onlyOneChild.query)">
         <el-menu-item :index="resolvePath(onlyOneChild.path)" :class="{ 'submenu-title-noDropdown': !isNest }">
-          <el-tooltip v-if="isDirectory(onlyOneChild)" class="item" effect="dark" placement="right">
-            <template slot="content">
-              <span style="cursor: pointer;" @click="addCCFastRoute(onlyOneChild)">
-                <i class="el-icon-circle-plus-outline"></i>
-                添加CCFAST菜单
-              </span>
-            </template>
-            <div class="popover-container">
-              <svg-icon :icon-class="onlyOneChild.meta.icon" />
-              <span>{{ onlyOneChild.meta.title }}</span>
-            </div>
-          </el-tooltip>
-          <item v-else :icon="onlyOneChild.meta.icon || (item.meta && item.meta.icon)"
+
+          <item  :icon="onlyOneChild.meta.icon || (item.meta && item.meta.icon)"
             :title="onlyOneChild.meta.title" />
         </el-menu-item>
       </app-link>
@@ -233,10 +222,7 @@ export default {
 </script>
 
 <style scoped>
-.popover-container {
-  display: flex;
-  align-items: center;
-}
+
 
 ::v-deep .el-tooltip__popper {
   background-color: #459dff !important;

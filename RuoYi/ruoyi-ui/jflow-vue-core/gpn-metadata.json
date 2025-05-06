@@ -12,6 +12,18 @@
     "filePath": "src/Portal/GPN_ImpStation.ts"
   },
   {
+    "classId": "GPN_SearchCol",
+    "pageTitle": "PC端显示的列",
+    "className": "GPN_SearchCol",
+    "filePath": "src/bp/sys/GPN_SearchCol.ts"
+  },
+  {
+    "classId": "GPN_EmpAddDept",
+    "pageTitle": "增加部门",
+    "className": "GPN_EmpAddDept",
+    "filePath": "src/bp/port/GPN_EmpAddDept.ts"
+  },
+  {
     "classId": "GPN_ADImp",
     "pageTitle": "导入广告",
     "className": "GPN_ADImp",
@@ -36,16 +48,10 @@
     "filePath": "src/App/YNJT/GPN_DtlImpContract.ts"
   },
   {
-    "classId": "GPN_EmpAddDept",
-    "pageTitle": "增加部门",
-    "className": "GPN_EmpAddDept",
-    "filePath": "src/bp/port/GPN_EmpAddDept.ts"
-  },
-  {
-    "classId": "GPN_SearchCol",
-    "pageTitle": "PC端显示的列",
-    "className": "GPN_SearchCol",
-    "filePath": "src/bp/sys/GPN_SearchCol.ts"
+    "classId": "GPN_BillExportExcel",
+    "pageTitle": "导出",
+    "className": "GPN_BillExportExcel",
+    "filePath": "src/CCFast/CCBill/GPN_BillExportExcel.ts"
   },
   {
     "classId": "GPN_MenuToSystem",
@@ -58,12 +64,6 @@
     "pageTitle": "新建系统",
     "className": "GPN_System",
     "filePath": "src/CCFast/GPM/GPN_System.ts"
-  },
-  {
-    "classId": "GPN_BillExportExcel",
-    "pageTitle": "导出",
-    "className": "GPN_BillExportExcel",
-    "filePath": "src/CCFast/CCBill/GPN_BillExportExcel.ts"
   },
   {
     "classId": "GPN_AIFrm",
@@ -114,6 +114,18 @@
     "filePath": "src/WF/WorkOpt/GPN_StartDocFlow.ts"
   },
   {
+    "classId": "GPN_DBSafe",
+    "pageTitle": "数据安全策略",
+    "className": "GPN_DBSafe",
+    "filePath": "src/bp/sys/Safe/GPN_DBSafe.ts"
+  },
+  {
+    "classId": "GPN_NewEnTable",
+    "pageTitle": "新建EnTable",
+    "className": "GPN_NewEnTable",
+    "filePath": "src/bp/sys/Safe/GPN_NewEnTable.ts"
+  },
+  {
     "classId": "GPN_HREmp",
     "pageTitle": "新建人员",
     "className": "GPN_HREmp",
@@ -138,18 +150,6 @@
     "filePath": "src/App/PrjAdmin/HeTong/GPN_StartFlowZHT.ts"
   },
   {
-    "classId": "GPN_ImpPMTSEntity",
-    "pageTitle": "导入实体数据",
-    "className": "GPN_ImpPMTSEntity",
-    "filePath": "src/App/PrjAdmin/Import/GPN_ImpPMTSEntity.ts"
-  },
-  {
-    "classId": "GPN_StartFlow003",
-    "pageTitle": "新建开票流程",
-    "className": "GPN_StartFlow003",
-    "filePath": "src/App/PrjAdmin/KaiPiao/GPN_StartFlow003.ts"
-  },
-  {
     "classId": "GPN_StartFlow004",
     "pageTitle": "新建主营分包流程",
     "className": "GPN_StartFlow004",
@@ -160,6 +160,18 @@
     "pageTitle": "新建主营分包流程",
     "className": "GPN_StartFlow006",
     "filePath": "src/App/PrjAdmin/HeTongFB/GPN_StartFlow006.ts"
+  },
+  {
+    "classId": "GPN_ImpPMTSEntity",
+    "pageTitle": "导入实体数据",
+    "className": "GPN_ImpPMTSEntity",
+    "filePath": "src/App/PrjAdmin/Import/GPN_ImpPMTSEntity.ts"
+  },
+  {
+    "classId": "GPN_StartFlow003",
+    "pageTitle": "新建开票流程",
+    "className": "GPN_StartFlow003",
+    "filePath": "src/App/PrjAdmin/KaiPiao/GPN_StartFlow003.ts"
   },
   {
     "classId": "GPN_StartFlow001",
@@ -214,30 +226,6 @@
     "pageTitle": "补增组织填报",
     "className": "GPN_NewBatchFrmOneOrg",
     "filePath": "src/App/YNJT/YS/GPN_NewBatchFrmOneOrg.ts"
-  },
-  {
-    "classId": "GPN_DBSafe",
-    "pageTitle": "数据安全策略",
-    "className": "GPN_DBSafe",
-    "filePath": "src/bp/sys/Safe/GPN_DBSafe.ts"
-  },
-  {
-    "classId": "GPN_NewEnTable",
-    "pageTitle": "新建EnTable",
-    "className": "GPN_NewEnTable",
-    "filePath": "src/bp/sys/Safe/GPN_NewEnTable.ts"
-  },
-  {
-    "classId": "GPN_Menu",
-    "pageTitle": "新建菜单",
-    "className": "GPN_Menu",
-    "filePath": "src/CCFast/GPM/CCMenu/GPN_Menu.ts"
-  },
-  {
-    "classId": "GPN_PCenter",
-    "pageTitle": "新建权限",
-    "className": "GPN_PCenter",
-    "filePath": "src/CCFast/GPM/PCenter/GPN_PCenter.ts"
   },
   {
     "classId": "GPN_BillCheckEditFlow",
@@ -306,6 +294,18 @@
     "filePath": "src/CCFast/CCBill/WorkOpt/GPN_BillReturn.ts"
   },
   {
+    "classId": "GPN_Menu",
+    "pageTitle": "新建菜单",
+    "className": "GPN_Menu",
+    "filePath": "src/CCFast/GPM/CCMenu/GPN_Menu.ts"
+  },
+  {
+    "classId": "GPN_PCenter",
+    "pageTitle": "新建权限",
+    "className": "GPN_PCenter",
+    "filePath": "src/CCFast/GPM/PCenter/GPN_PCenter.ts"
+  },
+  {
     "classId": "GPN_WindowDBSrc",
     "pageTitle": "数据源向导",
     "className": "GPN_WindowDBSrc",
@@ -330,16 +330,16 @@
     "filePath": "src/WF/Admin/ChapterFrmDesigner/GPN_NewFrmEle.ts"
   },
   {
-    "classId": "GPN_Cond",
-    "pageTitle": "新建条件/表达式",
-    "className": "GPN_Cond",
-    "filePath": "src/WF/Admin/Cond2020/GPN_Cond.ts"
-  },
-  {
     "classId": "GPN_VSTONewField",
     "pageTitle": "",
     "className": "GPN_VSTONewField",
     "filePath": "src/WF/Admin/DesignerVSTO/GPN_VSTONewField.ts"
+  },
+  {
+    "classId": "GPN_Cond",
+    "pageTitle": "新建条件/表达式",
+    "className": "GPN_Cond",
+    "filePath": "src/WF/Admin/Cond2020/GPN_Cond.ts"
   },
   {
     "classId": "GPN_ImpFlow",
@@ -376,6 +376,36 @@
     "pageTitle": "AI流程",
     "className": "GPN_AIFlowNew",
     "filePath": "src/WF/Admin/FoolFormDesigner/GPN_AIFlowNew.ts"
+  },
+  {
+    "classId": "GPN_Adminer",
+    "pageTitle": "设置二级管理员",
+    "className": "GPN_Adminer",
+    "filePath": "src/WF/Admin/Organization/GPN_Adminer.ts"
+  },
+  {
+    "classId": "GPN_ChangeDept",
+    "pageTitle": "",
+    "className": "GPN_ChangeDept",
+    "filePath": "src/WF/Admin/Organization/GPN_ChangeDept.ts"
+  },
+  {
+    "classId": "GPN_Emp",
+    "pageTitle": "新建人员",
+    "className": "GPN_Emp",
+    "filePath": "src/WF/Admin/Organization/GPN_Emp.ts"
+  },
+  {
+    "classId": "GPN_Org",
+    "pageTitle": "新建组织",
+    "className": "GPN_Org",
+    "filePath": "src/WF/Admin/Organization/GPN_Org.ts"
+  },
+  {
+    "classId": "GPN_TeamEmp",
+    "pageTitle": "新建人员组关联关系",
+    "className": "GPN_TeamEmp",
+    "filePath": "src/WF/Admin/Organization/GPN_TeamEmp.ts"
   },
   {
     "classId": "GPN_Ath",
@@ -474,36 +504,6 @@
     "filePath": "src/WF/Admin/FrmLogic/GPN_TongQiField.ts"
   },
   {
-    "classId": "GPN_Adminer",
-    "pageTitle": "设置二级管理员",
-    "className": "GPN_Adminer",
-    "filePath": "src/WF/Admin/Organization/GPN_Adminer.ts"
-  },
-  {
-    "classId": "GPN_ChangeDept",
-    "pageTitle": "",
-    "className": "GPN_ChangeDept",
-    "filePath": "src/WF/Admin/Organization/GPN_ChangeDept.ts"
-  },
-  {
-    "classId": "GPN_Emp",
-    "pageTitle": "新建人员",
-    "className": "GPN_Emp",
-    "filePath": "src/WF/Admin/Organization/GPN_Emp.ts"
-  },
-  {
-    "classId": "GPN_Org",
-    "pageTitle": "新建组织",
-    "className": "GPN_Org",
-    "filePath": "src/WF/Admin/Organization/GPN_Org.ts"
-  },
-  {
-    "classId": "GPN_TeamEmp",
-    "pageTitle": "新建人员组关联关系",
-    "className": "GPN_TeamEmp",
-    "filePath": "src/WF/Admin/Organization/GPN_TeamEmp.ts"
-  },
-  {
     "classId": "GPN_Auther",
     "pageTitle": "新增授权人",
     "className": "GPN_Auther",
@@ -564,18 +564,6 @@
     "filePath": "src/App/TA/TSClass/Template/GPN_TaskTree.ts"
   },
   {
-    "classId": "GPN_MenuRuoYi",
-    "pageTitle": "新建菜单",
-    "className": "GPN_MenuRuoYi",
-    "filePath": "src/CCFast/GPM/CCMenu/third/GPN_MenuRuoYi.ts"
-  },
-  {
-    "classId": "GPN_SearchFKEnum",
-    "pageTitle": "新建查询条件",
-    "className": "GPN_SearchFKEnum",
-    "filePath": "src/CCFast/CCBill/Admin/SearchCond/GPN_SearchFKEnum.ts"
-  },
-  {
     "classId": "GPN_MapExtMobileSearchCol",
     "pageTitle": "PC端显示的列",
     "className": "GPN_MapExtMobileSearchCol",
@@ -588,10 +576,22 @@
     "filePath": "src/CCFast/CCBill/Admin/ShowCol/GPN_MapExtSearchCol.ts"
   },
   {
+    "classId": "GPN_SearchFKEnum",
+    "pageTitle": "新建查询条件",
+    "className": "GPN_SearchFKEnum",
+    "filePath": "src/CCFast/CCBill/Admin/SearchCond/GPN_SearchFKEnum.ts"
+  },
+  {
     "classId": "GPN_RecReadonly",
     "pageTitle": "单记录只读规则",
     "className": "GPN_RecReadonly",
     "filePath": "src/CCFast/CCBill/DBRole/RecReadonly/GPN_RecReadonly.ts"
+  },
+  {
+    "classId": "GPN_MenuRuoYi",
+    "pageTitle": "新建菜单",
+    "className": "GPN_MenuRuoYi",
+    "filePath": "src/CCFast/GPM/CCMenu/third/GPN_MenuRuoYi.ts"
   },
   {
     "classId": "GPN_ImpFlowData",
@@ -670,6 +670,18 @@
     "pageTitle": "复制转向条件",
     "className": "GPN_CopyTurnCond",
     "filePath": "src/WF/Admin/AttrNode/TurnTo/GPN_CopyTurnCond.ts"
+  },
+  {
+    "classId": "GPN_EditDepts",
+    "pageTitle": "修改组织部门",
+    "className": "GPN_EditDepts",
+    "filePath": "src/WF/Admin/Organization/AdminGroup/GPN_EditDepts.ts"
+  },
+  {
+    "classId": "GPN_GenerOrg",
+    "pageTitle": "设置为组织2024",
+    "className": "GPN_GenerOrg",
+    "filePath": "src/WF/Admin/Organization/AdminGroup/GPN_GenerOrg.ts"
   },
   {
     "classId": "GPN_FrmExpImp",
@@ -768,28 +780,16 @@
     "filePath": "src/WF/Admin/FrmLogic/SFTable/GPN_SFTableWebApiPara.ts"
   },
   {
-    "classId": "GPN_Signature",
-    "pageTitle": "字段签名",
-    "className": "GPN_Signature",
-    "filePath": "src/WF/Admin/FrmLogic/Signature/GPN_Signature.ts"
-  },
-  {
     "classId": "GPN_Enum",
     "pageTitle": "新建枚举",
     "className": "GPN_Enum",
     "filePath": "src/WF/Admin/FrmLogic/SysEnum/GPN_Enum.ts"
   },
   {
-    "classId": "GPN_EditDepts",
-    "pageTitle": "修改组织部门",
-    "className": "GPN_EditDepts",
-    "filePath": "src/WF/Admin/Organization/AdminGroup/GPN_EditDepts.ts"
-  },
-  {
-    "classId": "GPN_GenerOrg",
-    "pageTitle": "设置为组织2024",
-    "className": "GPN_GenerOrg",
-    "filePath": "src/WF/Admin/Organization/AdminGroup/GPN_GenerOrg.ts"
+    "classId": "GPN_Signature",
+    "pageTitle": "字段签名",
+    "className": "GPN_Signature",
+    "filePath": "src/WF/Admin/FrmLogic/Signature/GPN_Signature.ts"
   },
   {
     "classId": "GPN_FrmNewAttachment",

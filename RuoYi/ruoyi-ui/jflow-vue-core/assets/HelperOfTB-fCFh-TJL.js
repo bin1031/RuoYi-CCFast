@@ -1,1 +1,0 @@
-import{aC as e}from"./entry/index-Bc3rJUcx-1745985089950.js";import"./vue-B6GVRDGm.js";import"./antd-QThCgqNC.js";const r={name:"HelperOfTB"};function t(o,n,p,s,a,c){return null}const m=e(r,[["render",t]]);export{m as default};
