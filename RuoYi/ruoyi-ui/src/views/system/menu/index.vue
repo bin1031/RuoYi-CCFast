@@ -400,7 +400,8 @@ export default {
         StandAloneFlow: '独立流程',
         Tabs: '标签容器',
         EntityNoName: '实体',
-        RptWhite: '白色大屏'
+        RptWhite: '白色大屏',
+        FixedUrl: '高代码',
       };
       // 定义映射关系
       const modelTipColor = {
@@ -660,8 +661,8 @@ export default {
     },
     /** 删除按钮操作 */
     handleDelete(row) {
-      if (path.includes('/wf/') == true || path.includes('/jflow') == true) {
-        alert('系统菜单不允许删除');
+      if (1==1) {
+        alert('演示环境不允许删除');
         return;
       }
       this.$modal.confirm('是否确认删除名称为"' + row.menuName + '"的数据项？').then(function () {

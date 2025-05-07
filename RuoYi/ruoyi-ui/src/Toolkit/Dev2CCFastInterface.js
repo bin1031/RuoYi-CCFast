@@ -218,6 +218,9 @@ import {
       case 'RptWhite':
         const No = menuRow.No;
         return `{"action":"RptWhite","No":"${No}"}`;
+      case 'FixedUrl':
+        const EnName = menuRow.Alias.replace(menuRow.ModuleNo+"_","");
+        return `{"action":"FixedUrl","EnName":"${EnName}"}`;
       default:
         return '';
     }

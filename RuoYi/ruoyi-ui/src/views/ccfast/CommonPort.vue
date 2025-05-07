@@ -18,7 +18,7 @@ import {
   EntityBill_Search,
   Flow_Search,
   Menu_Admin_Orgs,
-  Menu_Admin_DBSrc, EntityNoName_Search, MySettingMenu, RptWhiteView
+  Menu_Admin_DBSrc, EntityNoName_Search, MySettingMenu, RptWhiteView, FixedUrl_Search
 } from '@/Toolkit/Dev2UrlInterface';
 import {getRequestParams} from "@/utils/index";
 export default {
@@ -106,6 +106,10 @@ export default {
         case 'rptwhite':  //白色大屏
           const No = getRequestParams("No");
           this.url = RptWhiteView(No)
+          break;
+        case 'fixedurl':  //高代码
+          const EnName = getRequestParams("EnName");
+          this.url = FixedUrl_Search(EnName)
           break;
         default:
           alert('没有找到对应的页面');

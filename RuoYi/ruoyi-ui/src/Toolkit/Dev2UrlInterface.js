@@ -209,6 +209,14 @@ import {getJFlowToken} from "@/utils/auth";
     return url;
   }
 
+  export function FixedUrl_Search(EnName) {
+    const host = AppConfig.AppCenterHost
+    const url = `${host}/#/WF/Port?DoWhat=EntitySearch&EnName=${EnName}&token=${getJFlowToken()}`;
+    return url;
+  }
+
+
+
   /*************************************  实体单据接口  ******************************/
   /**
    * 单据列表
@@ -259,6 +267,4 @@ import {getJFlowToken} from "@/utils/auth";
     const url = `${AppConfig.AppCenterHost}/#/WF/Port?DoWhat=Vue3Track&FK_Flow=${frmID}${param}&token=${getJFlowToken()}`;
     return url;
   }
-
-
 
