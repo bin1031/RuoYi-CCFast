@@ -604,6 +604,9 @@ export default {
         window.open(myurl)
         return;
       }
+      if(myurl==''){
+        return
+      }
       this.iframeUrl = myurl;
       this.ccopen = true;
       this.isAddCCMenu = false;

@@ -99,7 +99,7 @@ import {
   /**
    * 设计菜单
    * @param row
-   * @returns 返回设计的MyPK,Name字段.
+   * @returns string
    */
   export function Menu_Designer_Url(row) {
     const menuType = row.MenuModel ; //'RefFlow'; //菜单类型.
@@ -123,6 +123,7 @@ import {
       if (menuType=='RptBlue') return Menu_Admin_RptBlue(No);
 
       alert('没有解析的类型:'+menuType);
+      return "";
   }
 
 /**
@@ -164,8 +165,11 @@ import {
       case 'RefFlow':
         url += 'SearchFlow&FlowNo=' + row.FlowNo;
         break;
+      case 'FixedUrl':
+        url += 'EntitySearch&EnName=' +  row.Alias.replace(row.ModuleNo+"_","");
+        break;
       default:
-        console.log('没有解析的类型:' + menuModel);
+        console.log('没有解析的类型:' + row.MenuModel);
         break;
     }
     return url;
