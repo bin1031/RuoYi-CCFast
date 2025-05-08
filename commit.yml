@@ -2,56 +2,10 @@
 branches: {
   }
 fileChange:
-  /RuoYi:
-    newFile: !uuid '4e4830095dd9995388a56294b25805336a62ae09'
-    oldFile: !uuid '4250383adae26d2587c3f4cd7c15ed14f0f17bad'
-  /RuoYi/ruoyi-admin:
-    newFile: !uuid '295e4b962757b69bdbe674c0c5b07168ab152313'
-    oldFile: !uuid '105b3aa9fbf41d8b36947352ab1541de72974707'
-  /RuoYi/ruoyi-admin/src:
-    newFile: !uuid '46cc8689f47d1f4399791df5e1704169e84d7804'
-    oldFile: !uuid '7f1de1283d06d8b27954e35f2f8a885295e7a5ff'
-  /RuoYi/ruoyi-admin/src/main:
-    newFile: !uuid '1728d68fe159836385d7d4372b16fed56198e628'
-    oldFile: !uuid '9ae82802d04bcd6fcad41feae6494cb32ec41739'
-  /RuoYi/ruoyi-admin/src/main/java:
-    newFile: !uuid 'df7e090a5ec1df372b064d7039b22699e4743185'
-    oldFile: !uuid 'f04541433e708e270a735d386da40887bd44d837'
-  /RuoYi/ruoyi-admin/src/main/java/com:
-    newFile: !uuid 'e38c0b9c7646d7bb96a5cf0991775cf7ce937abd'
-    oldFile: !uuid 'b7ed9f90955a056df4df857b218fdcc6a621de35'
-  /RuoYi/ruoyi-admin/src/main/java/com/ruoyi:
-    newFile: !uuid 'a1194e38b00a68a20768b3027f74a4e091708fd1'
-    oldFile: !uuid 'cdb92ba9da538e2be50d935fc5f019d63a3dc323'
-  /RuoYi/ruoyi-admin/src/main/java/com/ruoyi/web:
-    newFile: !uuid 'b3b9f9e98297f8d46439143be4c180f41c5e6484'
-    oldFile: !uuid '4d6d6ac69e7f7c49ceb382ba6ee5680dc485456e'
-  /RuoYi/ruoyi-admin/src/main/java/com/ruoyi/web/controller:
-    newFile: !uuid '2beb6561f88e3b5c507ab7991d2611be0c183239'
-    oldFile: !uuid 'e0491df8ebc9d6c244dedc7ec93d7e32a2553617'
-  /RuoYi/ruoyi-admin/src/main/java/com/ruoyi/web/controller/jflow:
-    newFile: !uuid '904e937ddba3c6b505e78edaae85f2cbe149721f'
-    oldFile: !uuid '711449d049044bbea51d17c2dae73076411a4495'
-  /RuoYi/ruoyi-admin/src/main/java/com/ruoyi/web/controller/jflow/JFlowConfig.java:
-    newFile: !uuid '4429eddaf771991f1a0ab78fcfc00990247aee62'
-    oldFile: null
-  /RuoYi/ruoyi-admin/src/main/java/com/ruoyi/web/controller/jflow/MvcConfig.java:
-    newFile: !uuid '6922051215012175ec69f392e5ea64a2e88c3840'
-    oldFile: null
-  /RuoYi/ruoyi-admin/src/main/java/com/ruoyi/web/core:
-    newFile: !uuid '09dc23d762be8b8afe1ca0a16908143b468c2dd7'
-    oldFile: !uuid 'cca84d14f141ca7082bb139b95c2c12c121ff261'
-  /RuoYi/ruoyi-admin/src/main/java/com/ruoyi/web/core/config:
-    newFile: !uuid '6082678cb5d03b0e41aed83f6f8861d6593954ae'
-    oldFile: !uuid 'ff141188d59d0a65d8eee098a3768664901f1a3e'
-  /RuoYi/ruoyi-admin/src/main/java/com/ruoyi/web/core/config/JFlowConfig.java:
-    newFile: null
-    oldFile: !uuid '62b6dcd6fd8e7ecc7950f487804f73b81140dd7a'
-  /RuoYi/ruoyi-admin/src/main/java/com/ruoyi/web/core/config/MvcConfig.java:
-    newFile: null
-    oldFile: !uuid '74ac259373d8357b0fdfbfb7417bcf776ee237a2'
-gitCommitId: !uuid '3b05428032c8b7c2944da41ce2ca32bea75f2051'
-renames:
-  /RuoYi/ruoyi-admin/src/main/java/com/ruoyi/web/controller/jflow/JFlowConfig.java: /RuoYi/ruoyi-admin/src/main/java/com/ruoyi/web/core/config/JFlowConfig.java
-  /RuoYi/ruoyi-admin/src/main/java/com/ruoyi/web/controller/jflow/MvcConfig.java: /RuoYi/ruoyi-admin/src/main/java/com/ruoyi/web/core/config/MvcConfig.java
-revisionId: 450
+  /README.md:
+    newFile: !uuid '24b095f59c90536239f180ebfda2e6de5ecf7f3f'
+    oldFile: !uuid 'd461ac2a26d759f7f9577147495510bf4b4dc1db'
+gitCommitId: !uuid '4509e69f4d80300334c71bb39da3b2b2742269af'
+renames: {
+  }
+revisionId: 451
