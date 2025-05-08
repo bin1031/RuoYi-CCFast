@@ -2,7 +2,8 @@
 - http://ry.ccbpm.cn/
 #### 如何安装？
 - 启动文档:  https://gitee.com/opencc/RuoYi-JFlow/wikis/pages/preview?sort_id=9324287&doc_id=1983176
-- 技术文档: http://doc.ccbpm.cn
+- 集成文档： https://docs.qq.com/doc/DT0JZRGFHUk5qc21q
+- 技术文档:  http://doc.ccbpm.cn
 - 视频教程1：https://pan.baidu.com/s/1J2lJSU-IK6KTgpdblKQnSw?pwd=m2x8
 - 视频教程2：https://ccflow.org/Ke.html
 - 技术交流QQ群: 728422467  , 注意点star加群.
