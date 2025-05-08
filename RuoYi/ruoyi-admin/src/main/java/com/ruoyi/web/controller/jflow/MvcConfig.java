@@ -1,4 +1,4 @@
-package com.ruoyi.web.core.config;
+package com.ruoyi.web.controller.jflow;
 
 import bp.difference.SystemConfig;
 import org.springframework.context.annotation.Configuration;
