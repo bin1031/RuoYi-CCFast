@@ -3,21 +3,33 @@ branches: {
   }
 fileChange:
   /RuoYi:
-    newFile: !uuid '1afd66cf4b61a9f8a9d2b813c5fe6faa8d15e9af'
-    oldFile: !uuid '4e4830095dd9995388a56294b25805336a62ae09'
+    newFile: !uuid '1c62ae01a84b773e16783edb3bc8435c79b57cb2'
+    oldFile: !uuid '1afd66cf4b61a9f8a9d2b813c5fe6faa8d15e9af'
   /RuoYi/ruoyi-ui:
-    newFile: !uuid '4e6d089fa357739aac8ab1d24fd3ce90d14803e2'
-    oldFile: !uuid '4d6f7361f0b84d06ce0cc7ea1f5a21327a4e24ed'
+    newFile: !uuid '90606a3b9eae740dfac944ed4687ae307b5cdc13'
+    oldFile: !uuid '4e6d089fa357739aac8ab1d24fd3ce90d14803e2'
   /RuoYi/ruoyi-ui/src:
-    newFile: !uuid 'b4913494d7ad3df0417cd75f3e0273e532d9aaed'
-    oldFile: !uuid 'ab18a0e68cf638d064bffb2d1d163ef70295b567'
+    newFile: !uuid 'a1c4b344beeb88f2f8c94990704a26c608590901'
+    oldFile: !uuid 'b4913494d7ad3df0417cd75f3e0273e532d9aaed'
   /RuoYi/ruoyi-ui/src/Toolkit:
-    newFile: !uuid '840a9369eeb750bc8cd890d22afad44787b3184a'
-    oldFile: !uuid '1039200ffaf7b17b09cced329dbd817f98ca794c'
+    newFile: !uuid '5531c6f2e2710a66750e60f6b9a292016ed68113'
+    oldFile: !uuid '840a9369eeb750bc8cd890d22afad44787b3184a'
   /RuoYi/ruoyi-ui/src/Toolkit/Dev2CCFastInterface.js:
-    newFile: !uuid 'd5b8e94d2a34c5cb62cc867feceee423864bf955'
-    oldFile: !uuid '5961fca823584b8b2793eab46efecdb1732133d6'
-gitCommitId: !uuid '649a39c8ef46c8788af9e7dcb893ba188562b9f2'
+    newFile: !uuid 'e1c77af85b102e0192603dc3f01d7a2e952d8593'
+    oldFile: !uuid 'd5b8e94d2a34c5cb62cc867feceee423864bf955'
+  /RuoYi/ruoyi-ui/src/Toolkit/Dev2UrlInterface.js:
+    newFile: !uuid '5ea49d294c77b0d73df4517911a258f4419a9ec1'
+    oldFile: !uuid 'bd7ffe565ca2f5cb01f3baa5becafdc421451e58'
+  /RuoYi/ruoyi-ui/src/views:
+    newFile: !uuid '7a9f6fe75bf819816c6f6945217f0bc1c2e995d5'
+    oldFile: !uuid '473f5bbf849903579910fe74eec897800e481748'
+  /RuoYi/ruoyi-ui/src/views/ccfast:
+    newFile: !uuid 'a554edf9fb88716161a38809c5d9f3ec0b7cf3ed'
+    oldFile: !uuid 'ff77e6262b96f7c7ad03672eb609936f0a498593'
+  /RuoYi/ruoyi-ui/src/views/ccfast/CommonPort.vue:
+    newFile: !uuid 'a8c3a7b798754c865d72f7cab265596eb3d8acb6'
+    oldFile: !uuid '712d7120500e1a0478a96a6182ac5fac5ad641db'
+gitCommitId: !uuid '70f09dd4d53266f2a16711653922b2d0fe24247d'
 renames: {
   }
-revisionId: 452
+revisionId: 453
