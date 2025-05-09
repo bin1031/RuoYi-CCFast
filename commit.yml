@@ -2,10 +2,22 @@
 branches: {
   }
 fileChange:
-  /README.md:
-    newFile: !uuid '24b095f59c90536239f180ebfda2e6de5ecf7f3f'
-    oldFile: !uuid 'd461ac2a26d759f7f9577147495510bf4b4dc1db'
-gitCommitId: !uuid '4509e69f4d80300334c71bb39da3b2b2742269af'
+  /RuoYi:
+    newFile: !uuid '1afd66cf4b61a9f8a9d2b813c5fe6faa8d15e9af'
+    oldFile: !uuid '4e4830095dd9995388a56294b25805336a62ae09'
+  /RuoYi/ruoyi-ui:
+    newFile: !uuid '4e6d089fa357739aac8ab1d24fd3ce90d14803e2'
+    oldFile: !uuid '4d6f7361f0b84d06ce0cc7ea1f5a21327a4e24ed'
+  /RuoYi/ruoyi-ui/src:
+    newFile: !uuid 'b4913494d7ad3df0417cd75f3e0273e532d9aaed'
+    oldFile: !uuid 'ab18a0e68cf638d064bffb2d1d163ef70295b567'
+  /RuoYi/ruoyi-ui/src/Toolkit:
+    newFile: !uuid '840a9369eeb750bc8cd890d22afad44787b3184a'
+    oldFile: !uuid '1039200ffaf7b17b09cced329dbd817f98ca794c'
+  /RuoYi/ruoyi-ui/src/Toolkit/Dev2CCFastInterface.js:
+    newFile: !uuid 'd5b8e94d2a34c5cb62cc867feceee423864bf955'
+    oldFile: !uuid '5961fca823584b8b2793eab46efecdb1732133d6'
+gitCommitId: !uuid '649a39c8ef46c8788af9e7dcb893ba188562b9f2'
 renames: {
   }
-revisionId: 451
+revisionId: 452
