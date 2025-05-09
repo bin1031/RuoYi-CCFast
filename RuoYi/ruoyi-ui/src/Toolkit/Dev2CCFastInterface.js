@@ -122,7 +122,7 @@ import {
       if (menuType=='RptWhite') return Menu_Admin_RptWhite(No);
       if (menuType=='RptBlue') return Menu_Admin_RptBlue(No);
 
-      alert('没有解析的类型:'+menuType);
+      alert('不可以设计');
       return "";
   }
 
