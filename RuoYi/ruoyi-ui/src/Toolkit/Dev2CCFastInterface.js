@@ -166,7 +166,14 @@ import {
         url += 'SearchFlow&FlowNo=' + row.FlowNo;
         break;
       case 'FixedUrl':
-        url += 'EntitySearch&EnName=' +  row.Alias.replace(row.ModuleNo+"_","");
+        const UrlExt=row.UrlExt;
+        const EnName = row.Alias.replace(row.ModuleNo+"_","");
+        if(UrlExt.indexOf("WF/Comm/DataV")>=0){
+          url += 'HomePage&EnName=' +  EnName;
+        }else{
+          url += 'EntitySearch&EnName=' +  EnName;
+        }
+
         break;
       default:
         console.log('没有解析的类型:' + row.MenuModel);
@@ -223,7 +230,12 @@ import {
         const No = menuRow.No;
         return `{"action":"RptWhite","No":"${No}"}`;
       case 'FixedUrl':
+        const UrlExt=menuRow.UrlExt;
         const EnName = menuRow.Alias.replace(menuRow.ModuleNo+"_","");
+        debugger
+        if(UrlExt.indexOf("WF/Comm/DataV")>=0){
+          return `{"action":"DataV","EnName":"${EnName}"}`;
+        }
         return `{"action":"FixedUrl","EnName":"${EnName}"}`;
       default:
         return '';

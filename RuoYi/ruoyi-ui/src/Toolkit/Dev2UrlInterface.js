@@ -208,13 +208,20 @@ import {getJFlowToken} from "@/utils/auth";
     const url = `${host}/#/WF/Port?DoWhat=SearchFlow&FlowNo=${flowNo}&token=${getJFlowToken()}`;
     return url;
   }
-
+  //高代码 实体查询
   export function FixedUrl_Search(EnName) {
+    debugger
     const host = AppConfig.AppCenterHost
     const url = `${host}/#/WF/Port?DoWhat=EntitySearch&EnName=${EnName}&token=${getJFlowToken()}`;
     return url;
   }
-
+  //高代码 白色大屏
+export function DataVUrl_Search(EnName) {
+      debugger
+  const host = AppConfig.AppCenterHost
+  const url = `${host}/#/WF/Port?DoWhat=HomePage&EnName=${EnName}&token=${getJFlowToken()}`;
+  return url;
+}
 
 
   /*************************************  实体单据接口  ******************************/

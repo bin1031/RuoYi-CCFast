@@ -18,7 +18,7 @@ import {
   EntityBill_Search,
   Flow_Search,
   Menu_Admin_Orgs,
-  Menu_Admin_DBSrc, EntityNoName_Search, MySettingMenu, RptWhiteView, FixedUrl_Search
+  Menu_Admin_DBSrc, EntityNoName_Search, MySettingMenu, RptWhiteView, FixedUrl_Search, DataVUrl_Search
 } from '@/Toolkit/Dev2UrlInterface';
 import {getRequestParams} from "@/utils/index";
 export default {
@@ -44,6 +44,7 @@ export default {
       let action = getRequestParams("action");
       //action转小写
       action = action ? action.toLowerCase() : action;
+      debugger
       switch (action) {
         case 'start':  //发起
           this.url =  Menu_Flow_Start()
@@ -107,14 +108,17 @@ export default {
           const No = getRequestParams("No");
           this.url = RptWhiteView(No)
           break;
-        case 'fixedurl':  //高代码
+        case 'fixedurl':  //高代码 实体查询
           const EnName = getRequestParams("EnName");
           this.url = FixedUrl_Search(EnName)
+          break;
+        case 'datav':  //高代码  白色大屏
+          const DataVEnName = getRequestParams("EnName");
+          this.url = DataVUrl_Search(DataVEnName)
           break;
         default:
           alert('没有找到对应的页面');
           break;
-
       }
       console.log(this.url);
     }
