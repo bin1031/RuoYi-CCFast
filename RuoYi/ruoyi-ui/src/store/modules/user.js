@@ -2,6 +2,7 @@ import { login, logout, getInfo } from '@/api/login'
 import {getToken, setToken, removeToken, setJFlowToken, setJFlowUserToken} from '@/utils/auth'
 import { isHttp, isEmpty } from "@/utils/validate"
 import defAva from '@/assets/images/profile.jpg'
+import * as Dev2ApiInterface from "@/Toolkit/Dev2ApiInterface";
 
 const user = {
   state: {

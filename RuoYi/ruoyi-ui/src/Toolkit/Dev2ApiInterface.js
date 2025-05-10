@@ -1,5 +1,4 @@
 import request from '@/utils/request'
-import CryptoJS from 'crypto-js';
 import {getJFlowToken, getJFlowUser} from '@/utils/auth'
 
 
@@ -18,15 +17,14 @@ import {getJFlowToken, getJFlowUser} from '@/utils/auth'
  */
   // (用于数量气泡显示)
   export function Flow_TodoNums(domain) {
-    return
-    request({
+    return  request({
       url: '/WF/API/Flow_TodoNums',
       headers: {
         isToken: false,
         repeatSubmit: false
       },
       method: 'get',
-      data: {
+      params: {
         domain: domain || ''
       }
     })
@@ -36,62 +34,30 @@ import {getJFlowToken, getJFlowUser} from '@/utils/auth'
   //待办数量(用于数量气泡显示)
   export function Number_Todolist() {
     let num = 0
-     Flow_TodoNums().then((res) => {
-      num = res.Todolist_EmpWorks;
-    });
+     Flow_TodoNums().then(res => {
+       num = res.Todolist_EmpWorks;
+     })
     return num
   }
 
   // 消息数量(用于数量气泡显示)
   export function Number_Message() {
     let num = 0
-     Flow_TodoNums().then((res) => {
+     Flow_TodoNums().then(res => {
       num = res.Todolist_Msg;
     });
     return num
   }
+//抄送数量(用于数量气泡显示)
+export function Number_cclist() {
+  let num = 0
+  Flow_TodoNums().then(res => {
+    num = res.CCList_UnRead + res.CCList_Read;
+  });
+  return num
+}
 
   // ======================================================== 门户接口. =======================================================
-
-  /**
-   * 用户登录
-   * @param userNo 用户账号
-   * @param password 密码
-   * @returns 返回:用户信息并记录到WebUser.*的实体类.{No:'zhangsan',Name:'张三',DeptNo:'001','DeptName','开发部',OrgNo:'ccflow',OrgName:'驰骋公司',Token:'xxxxx'}
-   *
-   */
-  export function Port_Login(userNo, password) {
-    // 对用户名和密码进行 MD5 哈希处理
-    // const md5Username = CryptoJS.MD5(params.username).toString(CryptoJS.enc.Hex);
-    // const md5Password = CryptoJS.MD5(params.password).toString(CryptoJS.enc.Hex);
-    // 将哈希值拼接，并转换为大写
-    const now = new Date();
-    const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, '0'); // Months are zero-based, so add 1
-    const day = String(now.getDate()).padStart(2, '0');
-    const dataTime = `${year}_${month}_${day}`;
-
-    const str = userNo + dataTime + password;
-    const val = CryptoJS.MD5(str).toString(CryptoJS.enc.Hex);
-
-    const combinedHash = val.toUpperCase();
-    // 创建最终的 privateKey 与后台的解析方法要对应.
-    const privateKey = userNo + combinedHash;
-    return
-    request({
-      url: '/WF/API/Port_Login',
-      headers: {
-        isToken: false,
-        repeatSubmit: false
-      },
-      method: 'get',
-      data: {
-        privateKey: privateKey,
-        userNo,
-      }
-    })
-
-  }
 
   /**
    * 用户退出
@@ -107,7 +73,7 @@ import {getJFlowToken, getJFlowUser} from '@/utils/auth'
         repeatSubmit: false
       },
       method: 'get',
-      data: {
+      params: {
         userNo
       }
     })
@@ -162,7 +128,7 @@ import {getJFlowToken, getJFlowUser} from '@/utils/auth'
         repeatSubmit: false
       },
       method: 'get',
-      data: {
+      params: {
         flowNo: flowNo,
         Paras: paras,
       }
@@ -178,7 +144,7 @@ import {getJFlowToken, getJFlowUser} from '@/utils/auth'
         repeatSubmit: false
       },
       method: 'get',
-      data: {
+      params: {
         workID,
         token: getJFlowToken(),
         ...jsonData,
@@ -200,7 +166,7 @@ import {getJFlowToken, getJFlowUser} from '@/utils/auth'
         repeatSubmit: false
       },
       method: 'get',
-      data: {
+      params: {
         FlowNo: flowNo,
         WorkID: workID,
         toNodeIDStr: toNodeID,
@@ -223,7 +189,7 @@ import {getJFlowToken, getJFlowUser} from '@/utils/auth'
         repeatSubmit: false
       },
       method: 'get',
-      data: {
+      params: {
         WorkID: workID,
         ToNodeID: toNodeID,
         Msg: msg,
@@ -268,7 +234,7 @@ import {getJFlowToken, getJFlowUser} from '@/utils/auth'
         repeatSubmit: false
       },
       method: 'get',
-      data: {
+      params: {
         workID: workid,
       }
     })
@@ -287,7 +253,7 @@ import {getJFlowToken, getJFlowUser} from '@/utils/auth'
         repeatSubmit: false
       },
       method: 'get',
-      data: {
+      params: {
         workIDs: workIDs,
       }
     })
@@ -309,7 +275,7 @@ import {getJFlowToken, getJFlowUser} from '@/utils/auth'
         repeatSubmit: false
       },
       method: 'get',
-      data: {
+      params: {
         workID,
         paras,
       }
@@ -370,7 +336,7 @@ import {getJFlowToken, getJFlowUser} from '@/utils/auth'
         repeatSubmit: false
       },
       method: 'get',
-      data: {
+      params: {
         workIDs,
       }
     })
@@ -392,7 +358,7 @@ import {getJFlowToken, getJFlowUser} from '@/utils/auth'
         repeatSubmit: false
       },
       method: 'get',
-      data: {
+      params: {
         workIDs,
         msg
       }
@@ -414,7 +380,7 @@ import {getJFlowToken, getJFlowUser} from '@/utils/auth'
         repeatSubmit: false
       },
       method: 'get',
-      data: {
+      params: {
       }
     })
 
@@ -435,7 +401,7 @@ import {getJFlowToken, getJFlowUser} from '@/utils/auth'
         repeatSubmit: false
       },
       method: 'get',
-      data: {
+      params: {
         domain,
         flowNo,
       }
@@ -461,7 +427,7 @@ import {getJFlowToken, getJFlowUser} from '@/utils/auth'
         repeatSubmit: false
       },
       method: 'get',
-      data: {
+      params: {
         key,
         dtFrom,
         dtTo,
@@ -484,7 +450,7 @@ import {getJFlowToken, getJFlowUser} from '@/utils/auth'
         repeatSubmit: false
       },
       method: 'get',
-      data: {
+      params: {
       }
     })
   }
@@ -502,7 +468,7 @@ import {getJFlowToken, getJFlowUser} from '@/utils/auth'
         repeatSubmit: false
       },
       method: 'get',
-      data: {
+      params: {
       }
     })
   }
@@ -534,7 +500,7 @@ import {getJFlowToken, getJFlowUser} from '@/utils/auth'
         repeatSubmit: false
       },
       method: 'get',
-      data: {
+      params: {
         domain: domain || ''
       }
     })
@@ -551,7 +517,7 @@ import {getJFlowToken, getJFlowUser} from '@/utils/auth'
         repeatSubmit: false
       },
       method: 'get',
-      data: {
+      params: {
         domain: domain || ''
       }
     })
@@ -569,7 +535,7 @@ import {getJFlowToken, getJFlowUser} from '@/utils/auth'
         repeatSubmit: false
       },
       method: 'get',
-      data: {
+      params: {
         domain: domain || ''
       }
     })
@@ -590,7 +556,7 @@ import {getJFlowToken, getJFlowUser} from '@/utils/auth'
         repeatSubmit: false
       },
       method: 'get',
-      data: {
+      params: {
         domain: domain || ''
       }
     })
@@ -612,7 +578,7 @@ import {getJFlowToken, getJFlowUser} from '@/utils/auth'
         repeatSubmit: false
       },
       method: 'get',
-      data: {
+      params: {
         frmID: frmID || ''
       }
     })
@@ -632,7 +598,7 @@ import {getJFlowToken, getJFlowUser} from '@/utils/auth'
         repeatSubmit: false
       },
       method: 'get',
-      data: {
+      params: {
         workID: workID
       }
     })
@@ -656,7 +622,7 @@ import {getJFlowToken, getJFlowUser} from '@/utils/auth'
         repeatSubmit: false
       },
       method: 'get',
-      data: {
+      params: {
         workID: workID,
         bodyData: bodyData,
         dtlJosn: dtlJosn,
@@ -684,7 +650,7 @@ import {getJFlowToken, getJFlowUser} from '@/utils/auth'
         repeatSubmit: false
       },
       method: 'get',
-      data: {
+      params: {
         workID: workID,
         checkEmpNos: checkEmpNos,
       }
@@ -705,7 +671,7 @@ import {getJFlowToken, getJFlowUser} from '@/utils/auth'
         repeatSubmit: false
       },
       method: 'get',
-      data: {
+      params: {
         workID: workID,
       }
     })
@@ -725,7 +691,7 @@ import {getJFlowToken, getJFlowUser} from '@/utils/auth'
         repeatSubmit: false
       },
       method: 'get',
-      data: {
+      params: {
         workID: workID,
       }
     })
@@ -749,7 +715,7 @@ import {getJFlowToken, getJFlowUser} from '@/utils/auth'
         repeatSubmit: false
       },
       method: 'get',
-      data: {
+      params: {
         workID: workID,
         empNosOfChecker: empNosOfChecker,
       }

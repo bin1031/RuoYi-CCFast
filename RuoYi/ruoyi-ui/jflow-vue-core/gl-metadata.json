@@ -1,11 +1,5 @@
 [
   {
-    "classId": "GL_UIContralSetting",
-    "pageTitle": "控件设置",
-    "className": "GL_UIContralSetting",
-    "filePath": "src/bp/sys/GL_UIContralSetting.ts"
-  },
-  {
     "classId": "GL_NearOK",
     "pageTitle": "近期成交",
     "className": "GL_NearOK",
@@ -30,16 +24,34 @@
     "filePath": "src/App/NBPort/GL_StartNBPort.ts"
   },
   {
+    "classId": "GL_UIContralSetting",
+    "pageTitle": "控件设置",
+    "className": "GL_UIContralSetting",
+    "filePath": "src/bp/sys/GL_UIContralSetting.ts"
+  },
+  {
     "classId": "GL_DictStart",
     "pageTitle": "实体管理",
     "className": "GL_DictStart",
     "filePath": "src/CCFast/CCBill/GL_DictStart.ts"
   },
   {
+    "classId": "GL_GenerWorker",
+    "pageTitle": "审核人员",
+    "className": "GL_GenerWorker",
+    "filePath": "src/CCFast/CCBill/GL_GenerWorker.ts"
+  },
+  {
     "classId": "GL_Printer",
     "pageTitle": "打印",
     "className": "GL_Printer",
     "filePath": "src/CCFast/CCBill/GL_Printer.ts"
+  },
+  {
+    "classId": "GL_DBGenerList",
+    "pageTitle": "数据列表",
+    "className": "GL_DBGenerList",
+    "filePath": "src/CCFast/DBView/GL_DBGenerList.ts"
   },
   {
     "classId": "GL_AuthorList",
@@ -288,36 +300,6 @@
     "filePath": "src/App/PrjAdmin/XiangMu/GL_WorkList.ts"
   },
   {
-    "classId": "GL_TAMyPrjs",
-    "pageTitle": "我的项目",
-    "className": "GL_TAMyPrjs",
-    "filePath": "src/App/TA/GenerList/GL_TAMyPrjs.ts"
-  },
-  {
-    "classId": "GL_TAMyTracks",
-    "pageTitle": "我的日志",
-    "className": "GL_TAMyTracks",
-    "filePath": "src/App/TA/GenerList/GL_TAMyTracks.ts"
-  },
-  {
-    "classId": "GL_TAStart",
-    "pageTitle": "创建项目",
-    "className": "GL_TAStart",
-    "filePath": "src/App/TA/GenerList/GL_TAStart.ts"
-  },
-  {
-    "classId": "GL_TATodolist",
-    "pageTitle": "任务待办",
-    "className": "GL_TATodolist",
-    "filePath": "src/App/TA/GenerList/GL_TATodolist.ts"
-  },
-  {
-    "classId": "GL_TATracks",
-    "pageTitle": "任务日志",
-    "className": "GL_TATracks",
-    "filePath": "src/App/TA/GenerList/GL_TATracks.ts"
-  },
-  {
     "classId": "GL_TACC",
     "pageTitle": "抄送",
     "className": "GL_TACC",
@@ -376,6 +358,36 @@
     "pageTitle": "超时工作",
     "className": "GL_TATimeout",
     "filePath": "src/App/TA/db/GL_TATimeout.ts"
+  },
+  {
+    "classId": "GL_TAMyPrjs",
+    "pageTitle": "我的项目",
+    "className": "GL_TAMyPrjs",
+    "filePath": "src/App/TA/GenerList/GL_TAMyPrjs.ts"
+  },
+  {
+    "classId": "GL_TAMyTracks",
+    "pageTitle": "我的日志",
+    "className": "GL_TAMyTracks",
+    "filePath": "src/App/TA/GenerList/GL_TAMyTracks.ts"
+  },
+  {
+    "classId": "GL_TAStart",
+    "pageTitle": "创建项目",
+    "className": "GL_TAStart",
+    "filePath": "src/App/TA/GenerList/GL_TAStart.ts"
+  },
+  {
+    "classId": "GL_TATodolist",
+    "pageTitle": "任务待办",
+    "className": "GL_TATodolist",
+    "filePath": "src/App/TA/GenerList/GL_TATodolist.ts"
+  },
+  {
+    "classId": "GL_TATracks",
+    "pageTitle": "任务日志",
+    "className": "GL_TATracks",
+    "filePath": "src/App/TA/GenerList/GL_TATracks.ts"
   },
   {
     "classId": "GL_BillDraft",
@@ -474,16 +486,16 @@
     "filePath": "src/WF/Admin/FlowDesigner/GL_FlowCheckInfo.ts"
   },
   {
-    "classId": "GL_SelectDeptLogin",
-    "pageTitle": "切换组织",
-    "className": "GL_SelectDeptLogin",
-    "filePath": "src/WF/Admin/Organization/GL_SelectDeptLogin.ts"
-  },
-  {
     "classId": "GL_NewEnum",
     "pageTitle": "枚举字段",
     "className": "GL_NewEnum",
     "filePath": "src/WF/Admin/FrmLogic/GL_NewEnum.ts"
+  },
+  {
+    "classId": "GL_SelectDeptLogin",
+    "pageTitle": "切换组织",
+    "className": "GL_SelectDeptLogin",
+    "filePath": "src/WF/Admin/Organization/GL_SelectDeptLogin.ts"
   },
   {
     "classId": "GL_Methods",

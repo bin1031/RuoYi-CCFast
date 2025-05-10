@@ -31,7 +31,7 @@ service.interceptors.request.use(config => {
   }
    //jflow请求
    if (config.url.startsWith("/WF/API")) {
-    if (!config.params?.token) config.params.token = getJFlowToken();
+    config.params.token = getJFlowToken();
   }
   // get请求映射params参数
   if (config.method === 'get' && config.params) {
