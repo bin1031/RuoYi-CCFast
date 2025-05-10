@@ -46,18 +46,11 @@
         </template>
       </el-table-column>
       <el-table-column prop="orderNum" label="排序" width="60"></el-table-column>
-      <el-table-column prop="ccfastMenuId" label="CCFAST菜单" :show-overflow-tooltip="true" width="120">
-        <template slot-scope="scope">
-          <el-button v-if="scope.row.menuType == 'M'" size="mini" type="text" icon="el-icon-online"
-            @click="handleAddCCMenu(scope.row)" v-hasPermi="['system:menu:ccmenu']" style="color: #f27123">插入CCFAST菜单
-          </el-button>
-        </template>
-      </el-table-column>
       <el-table-column prop="ccfastMenuModel" label="菜单类型" width="115">
         <template slot-scope="scope">
-          <!--          <el-button v-if="scope.row.menuType == 'M' " size="mini" type="text"-->
-          <!--                     icon="el-icon-online" @click="handleAddCCMenu(scope.row)" v-hasPermi="['system:menu:ccmenu']"-->
-          <!--                     style="color: #f27123">插入ccfast菜单</el-button>-->
+                    <el-button v-if="scope.row.menuType == 'M' " size="mini" type="text"
+                               icon="el-icon-online" @click="handleAddCCMenu(scope.row)" v-hasPermi="['system:menu:ccmenu']"
+                               style="color: #f27123">插入ccfast菜单</el-button>
           <!--          const modelTipColor = {-->
           <!--          Bill: 'faile',-->
           <!--          RefFlow: 'success',-->
