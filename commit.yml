@@ -3,42 +3,21 @@ branches: {
   }
 fileChange:
   /RuoYi:
-    newFile: !uuid 'cb2b982b1019d66eef9f79144ff12a5016a5c660'
-    oldFile: !uuid 'abd9a4192ab0cf2407a968a2d30ac115ac944f37'
-  /RuoYi/ruoyi-admin:
-    newFile: !uuid 'a9b863f3ec4a2a0e45ec8af83d3e68adc91d990c'
-    oldFile: !uuid 'f53f312a48f188fdd844d83f2735e42c101d2580'
-  /RuoYi/ruoyi-admin/src:
-    newFile: !uuid '4edec55e8bf801389befa9c01277774c89862784'
-    oldFile: !uuid '6f08dbd258cf806fe39cb65d430b8cd26ab8fad1'
-  /RuoYi/ruoyi-admin/src/main:
-    newFile: !uuid '1023f099e3fd0e9808b1f9704a56ae02c4ff4632'
-    oldFile: !uuid '9345656690107cb0a5424047555ee6c2f4b8c7d5'
-  /RuoYi/ruoyi-admin/src/main/resources:
-    newFile: !uuid '5b60581a6f9bc64582db85be1da7219ab15d2a8a'
-    oldFile: !uuid '8f1889daa853f87574aeb90db457fbce78c1d22c'
-  /RuoYi/ruoyi-admin/src/main/resources/application.yml:
-    newFile: !uuid '734f9eddda0b6f8e3752173dfac3ef83536bc373'
-    oldFile: !uuid '6d12328b686ed9cd24e1cf896485e5629397d1bb'
+    newFile: !uuid '3b6463f0d97f85b125af00cd7918a1c3496ea6d5'
+    oldFile: !uuid 'cb2b982b1019d66eef9f79144ff12a5016a5c660'
   /RuoYi/ruoyi-ui:
-    newFile: !uuid 'ce87e355fa3cb5f6de5cedce6dfc571764355c5f'
-    oldFile: !uuid 'c5eeb3ce938ae6e6ce6dee5ee80ad43b24b818eb'
+    newFile: !uuid '1cd00f57e5f51341e20558d53fb453b5d2f8d9c4'
+    oldFile: !uuid 'ce87e355fa3cb5f6de5cedce6dfc571764355c5f'
   /RuoYi/ruoyi-ui/src:
-    newFile: !uuid '7759052ffffe8a92fdc6c162a4f3561fec595aa7'
-    oldFile: !uuid '9fff60245629a5bb0514574386b5363e84ab8da6'
+    newFile: !uuid '0f692f3b29d8043272089d90df4de62e0118c6a0'
+    oldFile: !uuid '7759052ffffe8a92fdc6c162a4f3561fec595aa7'
   /RuoYi/ruoyi-ui/src/views:
-    newFile: !uuid 'f6b0941996ca1297f13528cfabd4b79418979fd5'
-    oldFile: !uuid '667b6c807625458a5d4a3cc2db33744d20c965d6'
+    newFile: !uuid 'f429d927e5379beef66f8d05ef0a79627e398ee2'
+    oldFile: !uuid 'f6b0941996ca1297f13528cfabd4b79418979fd5'
   /RuoYi/ruoyi-ui/src/views/login.vue:
-    newFile: !uuid '1e15767730d3a6fd9ff8e3e1485be5ec3d118b23'
-    oldFile: !uuid '86fc3e87f665d952f090c41324a781d3cda5b9aa'
-  /RuoYi/sql:
-    newFile: !uuid '641b382f49b7feef32e79ce606e2231a9ff2c67a'
-    oldFile: !uuid 'd43939a5c324c50973d3379b78bfca7de8d13965'
-  /RuoYi/sql/ruoyijflowvue3rel.sql:
-    newFile: !uuid '312a54ce62efebb1754f49599e3888c83095f899'
-    oldFile: !uuid '01ab223e538779d675211164842080e62ae4f376'
-gitCommitId: !uuid '2280d56ee6b9210cde986940ab508f11710e4187'
+    newFile: !uuid 'f0860159cba63447e6723d6fd8b7e25c50d10f0d'
+    oldFile: !uuid '1e15767730d3a6fd9ff8e3e1485be5ec3d118b23'
+gitCommitId: !uuid '64d5c20ceedd6e0de691f46a36ccdf70e899450a'
 renames: {
   }
-revisionId: 457
+revisionId: 458
