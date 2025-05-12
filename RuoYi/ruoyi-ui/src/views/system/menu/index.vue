@@ -395,6 +395,7 @@ export default {
         EntityNoName: '实体',
         RptWhite: '白色大屏',
         FixedUrl: '高代码',
+        LinkFlowFunc:'流程菜单'
       };
       // 定义映射关系
       const modelTipColor = {
@@ -657,10 +658,11 @@ export default {
     },
     /** 删除按钮操作 */
     handleDelete(row) {
-      if (1==1) {
-        alert('演示环境不允许删除');
-        return;
-      }
+      debugger
+      // if (row.path in ['/wf/ddm', '/jflow', '/wf/start', '/wf/todo', '/wf/runing', '/wf/cc','/wf/recent','/wf/complete','/wf/flowList','/wf/formList','/wf/dbList','46012-410610-112111','4102-4327-1012123','80154-410415-1110124','971310-41202-8101114','3993-4141110-109210','menu','monitor']) {
+      //   alert('演示环境不允许删除');
+      //   return;
+      // }
       this.$modal.confirm('是否确认删除名称为"' + row.menuName + '"的数据项？').then(function () {
         if (row.ccfastMenuId) {
           Menu_Delete(row.ccfastMenuId);

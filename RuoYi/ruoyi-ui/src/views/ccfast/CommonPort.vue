@@ -18,7 +18,7 @@ import {
   EntityBill_Search,
   Flow_Search,
   Menu_Admin_Orgs,
-  Menu_Admin_DBSrc, EntityNoName_Search, MySettingMenu, RptWhiteView, FixedUrl_Search, DataVUrl_Search
+  Menu_Admin_DBSrc, EntityNoName_Search, MySettingMenu, RptWhiteView, FixedUrl_Search, DataVUrl_Search,LcUrl_Search
 } from '@/Toolkit/Dev2UrlInterface';
 import {getRequestParams} from "@/utils/index";
 export default {
@@ -115,6 +115,10 @@ export default {
         case 'datav':  //高代码  白色大屏
           const DataVEnName = getRequestParams("EnName");
           this.url = DataVUrl_Search(DataVEnName)
+          break;
+        case 'linkflowfunc':  //流程菜单
+          const lkEnName = getRequestParams("EnName");
+          this.url = LcUrl_Search(lkEnName)
           break;
         default:
           alert('没有找到对应的页面');

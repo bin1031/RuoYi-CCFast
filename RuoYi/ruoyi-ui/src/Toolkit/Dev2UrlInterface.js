@@ -163,7 +163,7 @@ import {getJFlowToken} from "@/utils/auth";
    */
     export function Flow_MyFlowByFlowNo(flowNo, paras) {
     const host = AppConfig.AppCenterHost
-    const url = `${host}/#/WF/Port?DoWhat=StartFlow&FlowNo=${flowNo}&token=${getJFlowToken()}`;
+    let url = `${host}/#/WF/Port?DoWhat=StartFlow&FlowNo=${flowNo}&token=${getJFlowToken()}`;
     if(paras){
        url = `${host}/#/WF/Port?DoWhat=StartFlow&FlowNo=${flowNo}${paras}&token=${getJFlowToken()}`;
     }
@@ -222,7 +222,13 @@ export function DataVUrl_Search(EnName) {
   const url = `${host}/#/WF/Port?DoWhat=HomePage&EnName=${EnName}&token=${getJFlowToken()}`;
   return url;
 }
-
+//流程相关菜单
+export function LcUrl_Search(EnName) {
+  debugger
+  const host = AppConfig.AppCenterHost
+  const url = `${host}/#/WF/Port?DoWhat=Component&EnName=${EnName}&token=${getJFlowToken()}`;
+    return url;
+}
 
   /*************************************  实体单据接口  ******************************/
   /**

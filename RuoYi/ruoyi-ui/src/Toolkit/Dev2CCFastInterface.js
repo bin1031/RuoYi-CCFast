@@ -175,6 +175,10 @@ import {
         }
 
         break;
+      case 'LinkFlowFunc':
+        const EnName2 = row.Alias.replace(row.ModuleNo+"_","");
+        url += 'Component&EnName=' +  EnName2+'&token='+getJFlowToken();
+        break;
       default:
         console.log('没有解析的类型:' + row.MenuModel);
         break;
@@ -237,6 +241,9 @@ import {
           return `{"action":"DataV","EnName":"${EnName}"}`;
         }
         return `{"action":"FixedUrl","EnName":"${EnName}"}`;
+      case 'LinkFlowFunc':
+        const EnName1 = menuRow.Alias.replace(menuRow.ModuleNo+"_","");
+        return `{"action":"LinkFlowFunc","EnName":"${EnName1}"}`;
       default:
         return '';
     }
