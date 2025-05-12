@@ -1,7 +1,7 @@
 <template>
   <div class="login">
     <el-form ref="loginForm" :model="loginForm" :rules="loginRules" class="login-form">
-      <h3 class="title">RuoYi-ccfast 若依驰骋低代码</h3>
+      <h3 class="title">RuoYi-ccfast 若依驰骋BPM低代码</h3>
       <el-form-item prop="username">
         <el-input
           v-model="loginForm.username"
@@ -39,7 +39,6 @@
       </el-form-item>
       <el-checkbox v-model="loginForm.rememberMe" style="margin:0px 0px 25px 0px;">记住密码</el-checkbox>
       <span style="margin-left: 50px;font-size: 15px;color: red;">技术支持:18660153393(Tel,WX)</span>
-      <span style="font-size: 14px;margin-left: 30px;margin-bottom:-40px;color: blue;">测试账号:admin(管理员); guobaogeng(财务人员); liping(人力资源部经理); zhoutianjiao(开发部技术人员);密码均为:admin123</span>
       <el-form-item style="width:100%;">
         <el-button
           :loading="loading"
@@ -55,6 +54,8 @@
           <router-link class="link-type" :to="'/register'">立即注册</router-link>
         </div>
       </el-form-item>
+      <span style="font-size: 14px;margin-left: 30px;margin-bottom:-40px;color: blue;">测试账号:admin(管理员); guobaogeng(财务人员); liping(人力资源部经理); zhoutianjiao(开发部技术人员);密码均为:admin123</span>
+
     </el-form>
     <!--  底部  -->
     <div class="el-login-footer">
@@ -91,7 +92,7 @@ export default {
       },
       loading: false,
       // 验证码开关
-      captchaEnabled: true,
+      captchaEnabled: false,
       // 注册开关
       register: false,
       redirect: undefined
