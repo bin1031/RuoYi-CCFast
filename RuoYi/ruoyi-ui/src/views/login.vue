@@ -54,7 +54,8 @@
           <router-link class="link-type" :to="'/register'">立即注册</router-link>
         </div>
       </el-form-item>
-      <span style="font-size: 14px;margin-left: 30px;margin-bottom:-40px;color: blue;">测试账号:admin(管理员); guobaogeng(财务人员); liping(人力资源部经理); zhoutianjiao(开发部技术人员);密码均为:admin123</span>
+      <span style="font-size: 14px;margin-left: 30px;margin-bottom:-40px;color: blue;">测试账号: admin(管理员); guobaogeng(财务人员);
+        liping(人力资源部经理);  zhoutianjiao(开发部技术人员); 密码均为:admin123</span>
 
     </el-form>
     <!--  底部  -->
