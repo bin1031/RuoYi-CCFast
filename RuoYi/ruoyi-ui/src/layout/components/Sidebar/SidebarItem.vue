@@ -13,7 +13,7 @@
     </template>
 
     <el-submenu v-else ref="subMenu" :index="resolvePath(item.path)" popper-append-to-body>
-      <template slot="title">
+      <template slot="title" v-if="isAdmin==true">
         <el-tooltip class="item" placement="right" popper-class="tooltip-bg">
           <template slot="content">
             <span style="cursor: pointer;" @click="addCCFastRoute(item)">
@@ -26,6 +26,9 @@
             <span>{{ item.meta.title }}</span>
           </div>
         </el-tooltip>
+      </template>
+      <template slot="title" v-if="isAdmin==false">
+        <item v-if="item.meta" :icon="item.meta && item.meta.icon" :title="item.meta.title" />
       </template>
       <sidebar-item v-for="(child, index) in item.children" :key="child.path + index" :is-nest="true" :item="child"
         :base-path="resolvePath(child.path)" class="nest-menu" />
@@ -58,6 +61,7 @@ import {
   Menu_Delete
 } from "@/Toolkit/Dev2CCFastInterface";
 import { listMenu, getMenu, delMenu, addMenu, updateMenu, getCCFastMenu } from "@/api/system/menu";
+import store from "@/store";
 
 export default {
   name: 'SidebarItem',
@@ -89,7 +93,19 @@ export default {
       isAddCCMenu: false,
       // 表单参数
       form: {},
+      //是否管理员
+      isAdmin: true,
     }
+  },
+  created() {
+    const super_admin = "admin";
+    const roles = store.getters.roles
+    const hasRole = roles.some(role => {
+      return super_admin === role
+    })
+    console.log(hasRole)
+    this.isAdmin=hasRole;
+
   },
   methods: {
     isDirectory(menuInfo) {
