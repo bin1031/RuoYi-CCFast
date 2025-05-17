@@ -61,13 +61,38 @@
     <!--  底部  -->
     <div class="el-login-footer">
     </div>
+
+    <!-- 驰骋新建菜单对话框 -->
+    <el-dialog title="请为我们Gitee开源项目点star____驰骋商务：18660153393(Tel,WX)" :direction="direction" :visible.sync="starVisible" size="40%" @close="reCheck">
+      <template v-if="starVisible">
+        <el-table
+          v-loading="loading"
+          :data="dataSource"
+          style="width: 100%;"
+        >
+          <el-table-column label="项目名称" align="center" prop="MC"  />
+          <el-table-column label="Gitee项目地址" align="center" prop="Url" >
+            <template slot-scope="scope">
+              <span><a :href="scope.row.Url" target="_blank">进入项目地址</a> </span>
+            </template>
+          </el-table-column>
+        </el-table>
+        <div style="padding-left: 20px">
+          <div>以上项目全部点star后，请点击重新检测！</div>
+          <Button style="margin-top: 10px" type="primary" @click="reCheck">重新检测</Button>
+        </div>
+      </template>
+    </el-dialog>
   </div>
+
 </template>
 
 <script>
 import { getCodeImg } from "@/api/login";
 import Cookies from "js-cookie";
 import { encrypt, decrypt } from '@/utils/jsencrypt'
+import {checkGiteeStarred, getAccess_token, getGiteeCode, getGiteeUrl, removeGiteeCode} from "@/Toolkit/giteeStar";
+import {AppConfig} from "@/Toolkit/AppConfig";
 
 export default {
   name: "Login",
@@ -75,12 +100,16 @@ export default {
     return {
       title: process.env.VUE_APP_TITLE,
       codeUrl: "",
+      starVisible :false, //点star弹出框
+      direction: 'ttb',
+      // dataSource : [{'MC':'JFLOW','Url':'http://www.baidu.com'},{'MC':'CCFLOW','Url':'http://www.baidu.com'},{'MC':'JFLOW','Url':'http://www.baidu.com'},{'MC':'CCFLOW','Url':'http://www.baidu.com'}],
+      dataSource : [],
       loginForm: {
         username: "admin",
         password: "admin123",
         rememberMe: false,
         code: "",
-        uuid: ""
+        uuid: "",
       },
       loginRules: {
         username: [
@@ -107,6 +136,14 @@ export default {
       immediate: true
     }
   },
+  mounted() {
+    const istat=AppConfig.client_start;
+    console.info(istat)
+    if (istat == '1') {
+      this.watchStart();
+
+    }
+  },
   created() {
     this.getCode();
     this.getCookie();
@@ -131,7 +168,111 @@ export default {
         rememberMe: rememberMe === undefined ? false : Boolean(rememberMe)
       };
     },
-    handleLogin() {
+    async handleLogin() {
+      const istat=AppConfig.client_start;
+      if (istat != '1') {
+        this.tologin();
+        return;
+      }
+      debugger
+      const giteeStar = Cookies.get("giteeStar");
+      console.log(giteeStar)
+      // 判断star，先检测cookie
+      if (giteeStar == '1' ) {
+        this.tologin();
+      } else {
+        this.tostart();
+      }
+    },
+    tostart(){
+      const istat=AppConfig.client_start;
+      if (istat != '1') {
+        return;
+      }
+      debugger
+      const giteeStar = Cookies.get("giteeStar");
+      console.log(giteeStar)
+      // 判断star，先检测cookie
+      if (giteeStar == '1' ) {
+       return;
+      }
+      //触发gitee
+      //1. 判断是否是演示环境.
+      const url = window.location.href.toLowerCase();
+      const h = this.$createElement;
+      this.$msgbox({
+        title: '',
+        message: h('p', null, [
+          h('h2', null,[h('b', null,'感谢您体验驰骋低代码BPM:')] ),
+          h('h4', { style: 'color: teal' }, '1. 请为我们Gitee开源项目点star，需要授权Gitee.'),
+          h('h4', { style: 'color: teal' }, '2. 不想点star请联系我们开绿色通道加微信:18660153393.'),
+          h('h4', { style: 'color: teal' }, '3. ccfast不想这样做，都在卷，没办法，感谢理解.')
+        ]),
+        showCancelButton: true,
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+      }).then(action => {
+        const url = getGiteeUrl();
+        console.log(url)
+        window.location.href = url;
+      });
+    },
+    reCheck() {
+      location.reload();
+    },
+    async watchStart() {
+      const url = window.location.href;
+      const giteeStar = Cookies.get("giteeStar");
+      debugger
+      //应对gitee回调
+      const gcode =getGiteeCode();
+      console.log(gcode)
+      if (giteeStar!= '1') {
+        let toStar = [];
+        const access_token = Cookies.get("gitee_access_token");
+        if (access_token!=null && access_token!= '' && access_token!= 'undefined') {
+          toStar =await  checkGiteeStarred(access_token);
+        } else {
+          if (gcode!=null && gcode!= '') {
+            const access_token = await getAccess_token(gcode);
+            console.log(access_token)
+            toStar =await  checkGiteeStarred(access_token);
+          }
+        }
+        if (toStar.length > 0) {
+          this.dataSource = toStar;
+          this.starVisible = true;
+        } else {
+          if (gcode != null && gcode != '') {
+            //去除code，重新加载页面
+            // const url =  removeGiteeCode();
+            // console.log(url)
+            if (url.indexOf("localhost") != -1) {
+              window.location.href = "http://localhost/?start=1";
+            } else {
+              window.location.href = "http://ry.ccbpm.cn/?start=1";
+            }
+          }
+          this.tostart();
+        }
+      } else {
+        if (gcode!=null && gcode!= '') {
+          //去除code，重新加载页面
+          // const url =await removeGiteeCode();
+          // console.log(url)
+          if (url.indexOf("localhost") != -1) {
+            window.location.href = "http://localhost/?start=1";
+          } else {
+            window.location.href = "http://ry.ccbpm.cn/?start=1";
+          }
+        }else{
+          if(url.indexOf("start=1")!=-1 || url.indexOf("start%3D1")!=-1){
+            this.tologin();
+          }
+        }
+      }
+    },
+    tologin(){
       this.$refs.loginForm.validate(valid => {
         if (valid) {
           this.loading = true;
@@ -145,7 +286,7 @@ export default {
             Cookies.remove('rememberMe');
           }
           this.$store.dispatch("Login", this.loginForm).then(() => {
-              this.$router.push({ path: this.redirect || "/" }).catch(()=>{});
+            this.$router.push({ path: this.redirect || "/" }).catch(()=>{});
           }).catch(() => {
             this.loading = false;
             if (this.captchaEnabled) {

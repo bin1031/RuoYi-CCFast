@@ -1,4 +1,3 @@
-
 /**
  * 说明:
  * 1. 该类是一个接口文件需要引入到自己的前端vue项目中去.
@@ -16,7 +15,10 @@ export const AppConfig = {
   // 应用中心服务器地址  前台地址
  AppCenterHost:process.env.VUE_APP_VUE3_URL,
   //BPM服务器地址 后台地址
-AppHost:process.env.VUE_APP_BASE_API,
+ AppHost:process.env.VUE_APP_BASE_API,
+  client_secret:process.env.VUE_APP_VUE3_SECRET ,
+  client_id:process.env.VUE_APP_VUE3_ID  ,
+  client_start:process.env.VUE_APP_VUE3_START  ,
   //系统编号
 Domain:'',
   //系统编号.

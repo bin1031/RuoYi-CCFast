@@ -10,6 +10,7 @@ import bp.difference.handler.HttpHandlerBase;
 import bp.en.Entities;
 import bp.en.QueryObject;
 import bp.sys.*;
+import bp.tools.HttpClientUtil;
 import bp.tools.Json;
 import bp.tools.StringUtils;
 import bp.web.WebUser;
@@ -3879,4 +3880,22 @@ public class DevelopAPI extends HttpHandlerBase {
         }
     }
 
+    //获取gitee用户授权token
+    @RequestMapping(value = "/GetGiteeToken")
+    public Object GetGiteeToken(@RequestBody  Map<String, String> map)
+    {
+        String url = "https://gitee.com/oauth/token";
+        String data = HttpClientUtil.doPost(url, map, null, null);
+        return data;
+    }
+    //获取gitee项目是否点击start 返回statuscode=204即为点击过
+    @RequestMapping(value = "/CheckGiteeStarred")
+    public Object CheckGiteeStarred(@RequestBody  Map<String, String> map)
+    {
+        String url = "https://gitee.com/api/v5/user/starred/" + map.get("owner_name") + "/" + map.get("repo_name");
+        String data = HttpClientUtil.doGet(url, null, "Authorization", "Bearer " + map.get("access_token"));
+//        String url = "https://gitee.com/api/v5/user/starred/" + map.get("owner_name") + "/" + map.get("repo_name")+"?access_token="+map.get("access_token");
+//        String data = HttpClientUtil.doGet(url, null, null, null);
+        return data;
+    }
 }

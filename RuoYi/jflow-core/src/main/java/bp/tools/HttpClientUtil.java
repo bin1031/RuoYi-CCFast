@@ -41,16 +41,21 @@ public class HttpClientUtil {
             httpGet.setHeader(header, context1);
         }
         try (CloseableHttpResponse response = httpClient.execute(httpGet)) {
-            int statusCode = response.getStatusLine().getStatusCode();
+            int  statusCode = response.getStatusLine().getStatusCode();
             if (statusCode >= HttpStatus.SC_OK && statusCode < HttpStatus.SC_MULTIPLE_CHOICES) {
+                //gitee 获取start时特殊处理
+                if(response.getEntity()==null && statusCode==204){
+                    resultString="{statusCode:204}";
+                    return resultString;
+                }else if(response.getEntity()==null ){
+                    return  "";
+                }
                 resultString = EntityUtils.toString(response.getEntity(), Consts.UTF_8);
             } else {
                 logger.error("执行 GET 请求至 {} 失败，状态码: {}", url, statusCode);
                 EntityUtils.consumeQuietly(response.getEntity());
             }
-        } catch (IOException | IllegalArgumentException e) {
-            logger.error("执行 GET 请求至 {} 时发生错误", url, e);
-        } catch (Exception e) {
+        }  catch (Exception e) {
             logger.error("执行 GET 请求至 {} 时发生意外错误", url, e);
         }
         return resultString;
