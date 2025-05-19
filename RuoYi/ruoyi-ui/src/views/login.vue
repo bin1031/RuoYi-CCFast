@@ -175,7 +175,8 @@ export default {
         return;
       }
       debugger
-      const giteeStar = Cookies.get("giteeStar");
+      // const giteeStar = Cookies.get("giteeStar");
+      const giteeStar =localStorage.getItem('giteeStar')
       console.log(giteeStar)
       // 判断star，先检测cookie
       if (giteeStar == '1' ) {
@@ -190,7 +191,8 @@ export default {
         return;
       }
       debugger
-      const giteeStar = Cookies.get("giteeStar");
+      // const giteeStar = Cookies.get("giteeStar");
+      const giteeStar =localStorage.getItem('giteeStar')
       console.log(giteeStar)
       // 判断star，先检测cookie
       if (giteeStar == '1' ) {
@@ -222,7 +224,8 @@ export default {
     },
     async watchStart() {
       const url = window.location.href;
-      const giteeStar = Cookies.get("giteeStar");
+      // const giteeStar = Cookies.get("giteeStar");
+      const giteeStar =localStorage.getItem('giteeStar');
       debugger
       //应对gitee回调
       const gcode =getGiteeCode();

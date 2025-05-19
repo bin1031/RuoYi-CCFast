@@ -98,6 +98,7 @@ export async function checkGiteeStarred(token) {
   console.info(toStar.length)
   if (toStar.length == 0) {
     Cookies.set("giteeStar", '1')
+    localStorage.setItem('giteeStar', '1')
   }
   return toStar;
 }
