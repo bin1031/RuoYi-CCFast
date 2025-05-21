@@ -208,7 +208,8 @@ export default {
           h('h2', null,[h('b', null,'感谢您体验驰骋低代码BPM:')] ),
           h('h4', { style: 'color: teal' }, '1. 请为我们Gitee开源项目点star，需要授权Gitee.'),
           h('h4', { style: 'color: teal' }, '2. 不想点star请联系我们开绿色通道加微信:18660153393.'),
-          h('h4', { style: 'color: teal' }, '3. ccfast不想这样做，都在卷，没办法，感谢理解.')
+          h('h4', { style: 'color: teal' }, '3. ccfast不想这样做，都在卷，没办法，感谢理解.'),
+          h('h4', { style: 'color: teal' }, '4. 对产品不喜欢，退出后可以取消star.')
         ]),
         showCancelButton: true,
         confirmButtonText: '确定',

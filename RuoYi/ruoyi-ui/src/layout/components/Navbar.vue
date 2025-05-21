@@ -8,6 +8,8 @@
     <div class="right-menu">
       <template v-if="device!=='mobile'">
         <!-- <span class="right-menu-item " style="cursor: pointer" @click="onlineBan()"><span class="flows">原始版</span></span> -->
+        <img  :src="hbImg" class="bughb" />
+        <span class="right-menu-item " style="cursor: pointer" @click="onlineBug()"><span class="flows">找Bug领红包</span></span>
         <span class="right-menu-item " style="cursor: pointer" @click="onlineKe()"><span class="flows"> <svg-icon icon-class='phone'></svg-icon>视频教程</span></span>
         <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/start?action=start')"><span class="flows"> <svg-icon icon-class='guide'></svg-icon> 发起</span></span>
 <!--        <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/todo?action=todo')"><span class="flows"> <svg-icon icon-class='time'></svg-icon> 待办</span></span>-->
@@ -76,7 +78,7 @@ import RuoYiGit from '@/components/RuoYi/Git'
 import RuoYiDoc from '@/components/RuoYi/Doc'
 import store from '@/store'
 import { Flow_TodoNums } from "@/Toolkit/Dev2ApiInterface";
-
+import hbImg from '@/assets/logo/hb.png'
 export default {
   components: {
     Breadcrumb,
@@ -93,7 +95,8 @@ export default {
       //是否管理员
       isAdmin: true,
       todoCount:0,
-      ccCount:0
+      ccCount:0,
+      hbImg: hbImg
     }
   },
   created() {
@@ -174,6 +177,9 @@ export default {
     onlineKe(){
       window.open('https://ccflow.org/Ke.html','_blank')
     },
+    onlineBug(){
+      window.open('https://ccflow.org/index.html','_blank')
+    },
     onlineBan(){
       window.open(' https://vue3.ccbpm.cn/','_blank')
     }
@@ -186,6 +192,11 @@ export default {
 <style lang="scss" scoped>
 ::v-deep .el-badge__content.is-fixed  {
   top: 9px ;
+}
+.bughb {
+  margin-right: -9px;
+  height: 30px;
+  margin-bottom: 7px;
 }
 .flows{
   font-size: 14px;
