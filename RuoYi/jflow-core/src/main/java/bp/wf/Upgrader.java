@@ -82,6 +82,22 @@ public class Upgrader {
         floworg.CheckPhysicsTable();
         //  #endregion 检查是否需要升级，并更新升级的业务逻辑.
 
+        //#region 丢失从表GroupField.
+        sql = "SELECT No,FK_MapData FROM Sys_MapDtl WHERE No NOT in(select CtrlID FROM Sys_GroupField)";
+        DataTable  d23t=DBAccess.RunSQLReturnTable(sql);
+        for (DataRow dr : d23t.Rows)
+        {
+            String no = dr.getValue(0).toString();
+            MapDtl dtl = new MapDtl(no);
+            GroupField mygf = new GroupField();
+            mygf.setLab(dtl.getName());
+            mygf.setFrmID(dtl.getFrmID());
+            mygf.setCtrlID(dtl.getNo());
+            mygf.setCtrlType( "Dtl");
+            mygf.Insert();
+        }
+        //#endregion 丢失从表.
+
         //用户组的升级
         Team team =new Team();
         if(DBAccess.IsExitsTableCol("Port_Team","ParentNo")==false){
@@ -105,7 +121,7 @@ public class Upgrader {
             team.SetValByKey(TeamAttr.Idx,0);
             team.Insert();
         }
-
+        DBAccess.RunSQL("UPDATE  Sys_MapAttr SET DefVal='@WebUser.DeptName' WHERE DefVal='@@WebUser.DeptName'");
         DBAccess.RunSQL("UPDATE GPM_PowerCenter SET CtrlModel='AdminerAndAdmin2' WHERE CtrlModel='AdminerAndAmin2'");
         DBAccess.RunSQL("UPDATE Sys_Enum SET Lab='经典表单' WHERE Lab='傻瓜表单'");
         if(DBAccess.IsExitsTableCol("WF_Node", "SelfFormEnRoot") ==true)

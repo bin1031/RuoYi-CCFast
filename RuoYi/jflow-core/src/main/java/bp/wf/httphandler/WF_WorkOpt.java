@@ -22,6 +22,8 @@ import bp.wf.template.Printer.FrmPrintTemplates;
 import bp.wf.template.sflow.*;
 import bp.wf.template.frm.*;
 import bp.wf.*;
+import com.sun.jna.platform.win32.Advapi32Util;
+import com.sun.jna.platform.win32.WinReg;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
@@ -119,6 +121,60 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			Log.DebugWriteError(ex);
 			return ex.getMessage();
 		}
+	}
+
+	/***
+	 * VSTO检测安装程序
+	 * @return
+	 */
+	public Object IsInstallVSTO() {
+
+		String header = GetRequestVal("Header");
+
+		if (header == null || header.isEmpty()) {
+			return "err@Header参数不能为空";
+		}
+
+		String appName = "CCFormExcel2013";
+		if (header.contains("wordform")) {
+			appName = "CCFormWord2013";
+		}
+		return "";
+//		try {
+//			WinReg.HKEY hkey = WinReg.HKEY_CURRENT_USER;
+//			String subKeyPath = "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall";
+//
+//			// 获取所有子键名称
+//			String[] subKeyNames = Advapi32Util.registryGetKeys(hkey, subKeyPath);
+//
+//			for (String subKeyName : subKeyNames) {
+//				String fullSubKeyPath = subKeyPath + "\\" + subKeyName;
+//
+//				// 检查子键是否存在
+//				if (Advapi32Util.registryKeyExists(hkey, fullSubKeyPath)) {
+//					// 获取 DisplayName 值
+//					try{
+//						String displayName = Advapi32Util.registryGetStringValue(
+//								hkey, fullSubKeyPath, "DisplayName");
+//
+//						if (displayName != null && displayName.contains(appName)) {
+//							// 获取 UninstallString 值
+//							String uninstallString = Advapi32Util.registryGetStringValue(
+//									hkey, fullSubKeyPath, "UninstallString");
+//
+//							return uninstallString;
+//						}
+//					}catch(Exception ex){
+//						Log.DebugWriteError(ex);
+//					}
+//				}
+//			}
+//		} catch (Exception ex) {
+//			Log.DebugWriteError(ex);
+//			return "err@" + ex.getMessage();
+//		}
+//
+//		return "err@请先安装VSTO插件:http://eyer.ccbpm.cn/DownLoad/vstoinstall.exe";
 	}
 
 	private String getExtension(String fileName) {
@@ -2214,6 +2270,28 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		return Dev2Interface.Node_HuiQian_AddEmps(this.getWorkID(), this.GetRequestVal("HuiQianType"), this.GetRequestVal("AddEmps"));
 	}
 
+	/**
+	 * 会签主持人的催办
+	 * @return
+	 * @throws Exception
+	 */
+	public final String HuiQian_Press() throws Exception {
+		GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
+		if (gwf.getIsOver() == true)
+			return "err@流程已完成，您不能催办。";
+		/*找到当前待办的工作人员*/
+		GenerWorkerList wl = new GenerWorkerList();
+		int i = wl.Retrieve("FK_Node", gwf.getNodeID(), "WorkID", getWorkID(),"FK_Emp",this.getEmpNo());
+		String mailTitle = "催办:" + gwf.getTitle() + ", 发送人:" + WebUser.getName();
+
+		String model = "Email";
+
+		bp.wf.Dev2Interface.Port_SendMsg(wl.getEmpNo(), mailTitle, this.getMsg(), null, SMSMsgType.DoPress, gwf.getFlowNo(), gwf.getNodeID(), gwf.getWorkID(), gwf.getFID(), model);
+		//写入日志.
+		WorkNode wn = new WorkNode(this.getWorkID(), gwf.getNodeID());
+		wn.AddToTrack(ActionType.Press, wl.getEmpNo(), wl.getEmpName(), gwf.getNodeID(), gwf.getNodeName(), this.getMsg());
+		return "系统已把您的信息通知给:" + wl.getEmpName();
+	}
 	///#endregion
 
 
@@ -7218,33 +7296,45 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		//获取当前节点的表单
 		Node nd = new Node(gf.getNodeID());
 		String frmID = nd.getNodeFrmID();
+
 		if(nd.getHisFormType() == NodeFormType.RefOneFrmTree){
 			//获取表单权限
 			FrmNode frmNode = new FrmNode(nd.getNodeID(),frmID);
 			if(frmNode.getWhoIsPK() != WhoIsPK.OID)
-				return "err@当前节点["+nd.getName()+"]的表单权限WhoIsPK不是WorkID,请到相关的位置去修改数据";
-
+				return "err@当前节点 [" + nd.getName() + "] 的表单权限 WhoIsPK 不是 WorkID，请到相关位置修改数据权限配置。";
 		}
+
 		GEEntityOID en = new GEEntityOID(frmID,this.getWorkID());
 		String keyOfEn = this.GetRequestVal("KeyOfEn");
 		String name = this.GetRequestVal("Name");
 		String oldVal = en.GetValStrByKey(keyOfEn);
 		String nodeData = this.GetRequestVal("Msg");
+
 		try{
 			String newVal = this.GetRequestVal("Val");
 			en.SetValByKey(keyOfEn,newVal);
 			en.Update();
-			//增加日志
-			String msg = "字段["+keyOfEn+"]["+name+"]数据由["+oldVal+"]到["+newVal+"]";
-			bp.wf.Dev2Interface.RecJuggle_WriteTrack(gf.getFlowNo(),gf.getNodeID(),gf.getNodeName(),gf.getWorkID(),gf.getFID(),msg,ActionType.RecMainUpdate,"纂改主表的数据",nodeData);
+
+			// 增加日志
+			String msg = "字段 [" + keyOfEn + "] (" + name + ") 的数据已被修改：从 [" + oldVal + "] 修改为 [" + newVal + "]。";
+			bp.wf.Dev2Interface.RecJuggle_WriteTrack(
+					gf.getFlowNo(),
+					gf.getNodeID(),
+					gf.getNodeName(),
+					gf.getWorkID(),
+					gf.getFID(),
+					msg,
+					ActionType.RecMainUpdate,
+					"主表数据篡改",
+					nodeData
+			);
 			return msg;
 		}catch(Exception e){
 			//还原修改的数据
 			en.SetValByKey(keyOfEn,oldVal);
 			en.Update();
-			throw new RuntimeException(e.getMessage());
+			throw new RuntimeException("数据修改失败，已还原原始值。错误信息：" + e.getMessage());
 		}
-
 	}
 
 	public final String FlowData_UpdateDtlInfo() throws Exception {
@@ -7252,24 +7342,40 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		GEDtl dtl = new GEDtl(dtlNo, this.getOID());
 		dtl.RetrieveFromDBSources();
 		GenerWorkFlow gf = new GenerWorkFlow(Long.parseLong(dtl.getRefPK()));
+
 		String keyOfEn = this.GetRequestVal("KeyOfEn");
 		String name = this.GetRequestVal("Name");
 		String oldVal = dtl.GetValStrByKey(keyOfEn);
 		String dtlName = this.GetRequestVal("DtlName");
 		String nodeData = this.GetRequestVal("Msg");
+
 		try{
 			String newVal = this.GetRequestVal("Val");
 			dtl.SetValByKey(keyOfEn,newVal);
 			dtl.Update();
-			//增加日志
-			String msg = "从表["+dtlName+"("+dtlNo+")],主键["+this.getOID()+"]字段["+keyOfEn+"]["+name+"]数据由["+oldVal+"]到]"+newVal+"]";
-			bp.wf.Dev2Interface.RecJuggle_WriteTrack(gf.getFlowNo(),gf.getNodeID(),gf.getNodeName(),gf.getWorkID(),gf.getFID(),msg,ActionType.RecDtlUpdate,"纂改从表的数据",nodeData);
+
+			// 增加日志
+			String msg = String.format(
+					"从表 [%s] (编号: %s), 主键 [%d] 的字段 [%s] (%s) 数据已被修改：从 [%s] 修改为 [%s]。",
+					dtlName, dtlNo, this.getOID(), keyOfEn, name, oldVal, newVal
+			);
+			bp.wf.Dev2Interface.RecJuggle_WriteTrack(
+					gf.getFlowNo(),
+					gf.getNodeID(),
+					gf.getNodeName(),
+					gf.getWorkID(),
+					gf.getFID(),
+					msg,
+					ActionType.RecDtlUpdate,
+					"从表数据篡改",
+					nodeData
+			);
 			return msg;
 		}catch(Exception e){
 			//还原修改的数据
 			dtl.SetValByKey(keyOfEn,oldVal);
 			dtl.Update();
-			throw new RuntimeException(e.getMessage());
+			throw new RuntimeException("数据修改失败，已还原原始值。错误信息：" + e.getMessage());
 		}
 	}
 	private void SaveWorkCheck(WorkOpt workOpt)

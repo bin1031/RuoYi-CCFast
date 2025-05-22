@@ -868,9 +868,11 @@ public abstract class DirectoryPageBase {
 	public final String getFrmID() {
 		String str = this.GetRequestVal("FrmID");
 		if (str == null || str.equals("") || str.equals("null")) {
-			return this.GetRequestVal("FK_MapData");
+			str =  this.GetRequestVal("FK_MapData");
 		}
-
+		if (str == null || str.equals("") || str.equals("null")) {
+			return this.GetRequestVal("EnsName");
+		}
 		return str;
 	}
 

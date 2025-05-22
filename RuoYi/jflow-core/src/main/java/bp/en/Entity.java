@@ -7,6 +7,8 @@ import bp.sys.xml.XmlEn;
 import bp.tools.StringHelper;
 import bp.web.WebUser;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -17,6 +19,9 @@ import java.util.*;
 */
 public abstract class Entity extends EnObj implements Serializable
 {
+
+
+	private static final Logger logger = LoggerFactory.getLogger(Entity.class);
 	private static final long serialVersionUID = 1L;
 	///自动标记获取属性实体方法.
 	/**
@@ -3315,8 +3320,6 @@ public abstract class Entity extends EnObj implements Serializable
 
 		DataTable dtAttr = sfdbSrc.RunSQLReturnTable(DBAccess.SQLOfTableFieldDesc(table,dbtype));
 		DataTable dtYueShu = sfdbSrc.RunSQLReturnTable(DBAccess.SQLOfTableFieldYueShu(table,dbtype));
-
-
 			///修复表字段。
 		Attrs attrs = this.getEnMap().getAttrs();
 		for (Attr attr : attrs)
@@ -3574,10 +3577,7 @@ public abstract class Entity extends EnObj implements Serializable
 			}
 
 		}
-
 			///
-
-
 			///建立主键
 		if (sfdbSrc.IsExitsTabPK(this.getEnMap().getPhysicsTable()) == false)
 		{
@@ -3603,50 +3603,39 @@ public abstract class Entity extends EnObj implements Serializable
 				sfdbSrc.CreatIndex(this.getEnMap().getPhysicsTable(), pk0, pk1, pk2);
 			}
 		}
-
 			///
-
-
 			///重命名表名字段名.
-
-		String ptable = this.getEnMap().getPhysicsTable();
-
-		String sql = "exec sp_rename '" + this.getEnMap().getPhysicsTable() + "','" + this.getEnMap().getPhysicsTable() + "'";
-		sfdbSrc.RunSQL(sql);
-
-		for (Attr item : this.getEnMap().getAttrs())
-		{
-			if (item.getItIsRefAttr() == true)
-			{
-				continue;
-			}
-
-			boolean isHave = false;
-			for (DataRow dr : dtAttr.Rows)
-			{
-				String fName = dr.getValue("FName").toString();
-				if (fName.equals(item.getKey()) == true)
-				{
-					isHave = true;
-					break;
-				}
-			}
-
-			//如果字段有大小写的变化,就修正过来.
-			if (isHave == false)
-			{
-				try{
-					sql = "exec sp_rename '" + ptable + ".[" + item.getKey() + "]','" + item.getKey() + "','column';";
-					sfdbSrc.RunSQL(sql);
-				}catch(Exception e){
-
-				}
-
-			}
-
-		}
-
-			/// 重命名表名字段名.
+//		String ptable = this.getEnMap().getPhysicsTable();
+//		String sql = "exec sp_rename '" + this.getEnMap().getPhysicsTable() + "','" + this.getEnMap().getPhysicsTable() + "'";
+//		sfdbSrc.RunSQL(sql);
+//		for (Attr item : this.getEnMap().getAttrs())
+//		{
+//			if (item.getItIsRefAttr() == true)
+//			{
+//				continue;
+//			}
+//			boolean isHave = false;
+//			for (DataRow dr : dtAttr.Rows)
+//			{
+//				String fName = dr.getValue("FName").toString();
+//				if (fName.equals(item.getKey()) == true)
+//				{
+//					isHave = true;
+//					break;
+//				}
+//			}
+//			//如果字段有大小写的变化,就修正过来.
+//			if (isHave == false)
+//			{
+//				try{
+//					String sql = "exec sp_rename '" + ptable + ".[" + item.getKey() + "]','" + item.getKey() + "','column';";
+//					sfdbSrc.RunSQL(sql);
+//				}catch(Exception e){
+//					logger.error("修改大小写失败，错误信息：{}", e.getMessage());
+//				}
+//			}
+//		}
+		/// 重命名表名字段名.
 
 	}
 	/**
@@ -4425,12 +4414,12 @@ public abstract class Entity extends EnObj implements Serializable
 					else
 						sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT '" + attr.getDefaultVal() + "' NULL COMMENT '" + attr.getDesc() + "'");
 					break;
-				case DataType.AppFloat:
+				/*case DataType.AppFloat:
 					if( attr.getDefaultVal() == null)
 						sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " FLOAT (11,2) DEFAULT  NULL COMMENT '" + attr.getDesc() + "'");
 					else
 						sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " FLOAT (11,2) DEFAULT '" + attr.getDefaultVal() + "' NULL COMMENT '" + attr.getDesc() + "'");
-					break;
+					break;*/
 				case DataType.AppMoney:
 					if( attr.getDefaultVal() == null)
 						sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " DECIMAL (20,"+attr.getDefaultDecimalLen()+") DEFAULT  NULL COMMENT '" + attr.getDesc() + "'");
@@ -4438,6 +4427,7 @@ public abstract class Entity extends EnObj implements Serializable
 						sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " DECIMAL (20,"+attr.getDefaultDecimalLen()+") DEFAULT '" + attr.getDefaultVal() + "' NULL COMMENT '" + attr.getDesc() + "'");
 					break;
 				case DataType.AppDouble:
+				case DataType.AppFloat:
 					if( attr.getDefaultVal() == null)
 						sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " DOUBLE DEFAULT  NULL COMMENT '" + attr.getDesc() + "'");
 					else
@@ -4493,19 +4483,19 @@ public abstract class Entity extends EnObj implements Serializable
 				}
 				continue;
 			}
-			if (attr.getMyDataType() == DataType.AppFloat) {
+			/*if (attr.getMyDataType() == DataType.AppFloat) {
 				if(attr.getDefaultVal() == null)
 					sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " MODIFY " + attr.getField() + " FLOAT (11,2) DEFAULT  NULL COMMENT '" + attr.getDesc() + "'");
 				else
 					sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " MODIFY " + attr.getField() + " FLOAT (11,2) DEFAULT '" + attr.getDefaultVal() + "' NULL COMMENT '" + attr.getDesc() + "'");
 				continue;
-			}
-			if(attr.getMyDataType() == DataType.AppDouble ){
+			}*/
+			if(attr.getMyDataType() == DataType.AppDouble  || attr.getMyDataType() == DataType.AppFloat){
 				if(dc.DataType != Float.class){
 					if(attr.getDefaultVal() == null)
-						sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " MODIFY " + attr.getField() + " DOUBLE DEFAULT  NULL COMMENT '" + attr.getDesc() + "'");
+						sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " MODIFY " + attr.getField() + " DOUBLE(13,2) DEFAULT  NULL COMMENT '" + attr.getDesc() + "'");
 					else
-						sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " MODIFY " + attr.getField() + " DOUBLE DEFAULT '" + attr.getDefaultVal() + "' NULL COMMENT '" + attr.getDesc() + "'");
+						sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " MODIFY " + attr.getField() + " DOUBLE(13,2) DEFAULT '" + attr.getDefaultVal() + "' NULL COMMENT '" + attr.getDesc() + "'");
 				}
 				continue;
 			}

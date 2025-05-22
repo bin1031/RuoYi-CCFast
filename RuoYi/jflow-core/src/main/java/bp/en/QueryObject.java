@@ -1789,7 +1789,16 @@ public class QueryObject
 		if (fullAttrs == null) {
 			Map enMap = ens.getNewEntity().getEnMap();
 			Attrs attrs = enMap.getAttrs();
-			try {
+
+			for (int i = 0; i < dt.Rows.size(); i++)
+			{
+				Entity en = ens.getNewEntity();
+				EntityDBAccess.fullDate(dt, en, attrs, enMap, i);
+				ens.AddEntity(en);
+			}
+			return ens;
+
+			/*try {
 				Row row = null;
 				for (DataRow dr : dt.Rows) {
 					Entity en = ens.getNewEntity();
@@ -1838,7 +1847,7 @@ public class QueryObject
 				throw new RuntimeException("Columns=" + cols + "@Ens=" + ens.toString() + " @异常信息:" + ex.getMessage());
 			}
 
-			return ens;
+			return ens;*/
 		}
 		Row row = null;
 		for (DataRow dr : dt.Rows) {

@@ -249,6 +249,7 @@ public class MySystem extends EntityNoName
 		map.AddTBString(MySystemAttr.FK_Stations, null, "角色ids", false, true, 0, 200, 30, true);
 		map.AddTBString("AtPara", null, "AtPara", false, true, 0, 200, 30, true);
 		map.AddTBString("AppNo", null, "应用编号", true, true, 0, 50, 20);
+		map.AddTBDateTime("RDT", "创建日期", true, true);
 
 		map.AddLang(); //增加多语言.
 
@@ -448,6 +449,7 @@ public class MySystem extends EntityNoName
 		}
 
 		this.setOrgNo(bp.web.WebUser.getOrgNo());
+		this.SetValByKey("RDT", DataType.AppDateTime);
 		return super.beforeInsert();
 	}
 

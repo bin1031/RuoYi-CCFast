@@ -1263,6 +1263,9 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
         int currNodeID = gwf.getNodeID();
         //获取未来处理人的节点
         Node nd = new Node(currNodeID);
+        if(nd.getHisFlow().getItIsFullSA() == false)
+            return bp.tools.Json.ToJson(ds);
+
         GERpt rptGe = nd.getHisFlow().getHisGERpt();
         rptGe.setOID(workid);
         rptGe.RetrieveFromDBSources();

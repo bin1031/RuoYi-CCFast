@@ -94,7 +94,7 @@ public class SQLFrm {
         //数值类型的字段
         if (mark.equals("Frm_MapAttrNumberFields") == true)
         {
-            return "SELECT KeyOfEn as No, CONCAT(KeyOfEn,' ',Name) Name FROM Sys_MapAttr WHERE FK_MapData='" + ht.get("FK_MapData") + "' AND UIContralType=0 AND MyDataType IN (2,3,5,8)  AND KeyOfEn NOT IN ('OID','FID')";
+            return "SELECT KeyOfEn as No, CONCAT(KeyOfEn,' ',Name) Name FROM Sys_MapAttr WHERE FK_MapData='" + ht.get("Doc") + "' AND UIContralType=0 AND MyDataType IN (2,3,5,8)  AND KeyOfEn NOT IN ('OID','FID')";
         }
         //选择字段
         if (mark.equals("Frm_MapAttrDTFields") == true)
@@ -178,6 +178,11 @@ public class SQLFrm {
         {
             return "SELECT * FROM " + ht.get("Ptable") + " WHERE OID=" + ht.get("OID");
         }
+        if (mark.equals("Frm_GLDBListByNo") == true)
+        {
+            return "SELECT * FROM " + ht.get("PTable") + " WHERE No='" + ht.get("No")+"'";
+        }
+
         //新建实体方法GPN_Method  groupSQL.
         if (mark.equals("Frm_GpnMethodGroupSQL") == true)
         {
@@ -366,21 +371,21 @@ public class SQLFrm {
         if (mark.equals("Frm_CondByFrm") == true)
         {
             return "SELECT  No, Name  FROM Sys_MapData  WHERE No='ND" + ht.get("nodeID")+ "' " +
-                    "UNION A.FK_Frm as No, B.Name as Name FROM WF_FrmNode A,Sys_MapData B  WHERE A.FK_Node='" + ht.get("nodeID")+ "' AND A.FK_Frm=B.No  " +
+                    "UNION SELECT A.FK_Frm as No, B.Name as Name FROM WF_FrmNode A,Sys_MapData B  WHERE A.FK_Node='" + ht.get("nodeID")+ "' AND A.FK_Frm=B.No  " +
                     "UNION SELECT '" + ht.get("frmIDRpt")+ "' as No, '" + ht.get("frmIDRpt")+ "流程业务表' as Name FROM Port_Emp where No='admin' ";
         }
         //新建条件/表达式 GPN_Cond 表选择字段
         if (mark.equals("Frm_CondSelectField") == true)
         {
-            return " SELECT OID as No, Lab AS Name FROM Sys_GroupField WHERE FrmID=" + key + "' AND 1=1  UNION  SELECT 0 AS No, '无分组' as Name FROM Port_Emp WHERE No='admin' ";
+            return " SELECT OID as No, Lab AS Name FROM Sys_GroupField WHERE FrmID='" + key + "' AND 1=1  UNION  SELECT 0 AS No, '无分组' as Name FROM Port_Emp WHERE No='admin' ";
         }
         //新建条件/表达式 GPN_Cond 表选择字段
         if (mark.equals("Frm_CondByFrmSelectField") == true)
         {
             return " SELECT MyPK as No, Name, GroupID FROM Sys_MapAttr WHERE FK_MapData='" + ht.get("frmID")+ "'  AND KeyOfEn NOT IN ("+ ht.get("exp")+ ") " +
-                    " AND GroupID  IN (select OID from Sys_GroupField where FrmID= '" + ht.get("frmID")+ "' UNION " +
+                    " AND GroupID  IN (select OID from Sys_GroupField where FrmID= '" + ht.get("frmID")+ "') UNION " +
                     " SELECT MyPK as No, Name, 0 as GroupID FROM Sys_MapAttr WHERE FK_MapData='" + ht.get("frmID")+ "' " +
-                    " AND KeyOfEn NOT IN ("+ ht.get("exp")+ ") AND GroupID Not IN (select OID from Sys_GroupField where FrmID='" + ht.get("frmID")+ "'";
+                    " AND KeyOfEn NOT IN ("+ ht.get("exp")+ ") AND GroupID Not IN (select OID from Sys_GroupField where FrmID='" + ht.get("frmID")+ "')";
         }
         //新建扩展自定义组件 GPN_ComponentMapExt选择表
         if (mark.equals("Frm_GenerDBSrcTabls") == true)
@@ -531,12 +536,21 @@ public class SQLFrm {
         //数据篡改 GPN_FlowDataRecJuggle 修改记录
         if (mark.equals("Frm_DataRecJuggleHistory") == true)
         {
-            return "SELECT EmpFromT , RDT , Msg, NodeData  FROM  'ND" + ht.get("FK_Flow") + "Track' WHERE WorkID='" + ht.get("WorkID") + "'  AND ActionType IN (35,36)";
+            if (ht != null && ht.get("FlowNo") == null) return "err@参数错误FlowNo为空";
+            if (ht != null && ht.get("WorkID") == null) return "err@参数错误WorkID为空";
+            int flowNo = Integer.parseInt(ht.get("FlowNo").toString());
+            String workID = ht.get("WorkID").toString();
+            return "SELECT EmpFromT, RDT, Msg, NodeData  FROM  ND" + flowNo + "Track WHERE WorkID='" + workID + "'  AND ActionType IN (35,36)";
         }
         //调整 GPN_ReSend 选择节点
         if (mark.equals("Frm_GenerNode") == true)
         {
             return "SELECT NodeID as No, Name FROM WF_Node WHERE FK_Flow='" + key + "' AND (NodeType=0 or  NodeType IS Null)";
+        }
+        //Org.cs beforeUpdateInsertAction方法使用
+        if (mark.equals("Frm_FrmNums") == true)
+        {
+            return "SELECT COUNT(*) AS a FROM Sys_MapData WHERE OrgNo='" + WebUser.getOrgNo() + "'";
         }
         return null;
     }

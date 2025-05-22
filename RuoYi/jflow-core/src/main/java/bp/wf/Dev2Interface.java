@@ -1395,7 +1395,7 @@ public class Dev2Interface {
             sql += " AND A.OrgNo='" + WebUser.getOrgNo() + "'";
         }
 
-        sql += " ORDER BY B.Idx, A.Idx";
+        sql += " ORDER BY B.Idx, A.Idx, A.No";
         DataTable dt = DBAccess.RunSQLReturnTable(sql);
         return dt;
 
@@ -3064,7 +3064,7 @@ public class Dev2Interface {
                         col.ColumnName = "OrgNo";
                         break;
                     case "WFSTATE":
-                        col.ColumnName = "WFSate";
+                        col.ColumnName = "WFState";
                         break;
                     case "WFSTA":
                         col.ColumnName = "WFSta";
@@ -3783,7 +3783,7 @@ public class Dev2Interface {
 
         if (DataType.IsNullOrEmpty(fk_flow)) {
             if (isMyStarter == true) {
-                sql = "SELECT DISTINCT a.WorkID,a.Starter,a.StarterName,a.Title,a.DeptName,a.NodeName,a.RDT,a.FK_Node,a.FK_Flow,a.FID ,a.FlowName,a.TodoEmps," + currNode + " AS CurrNode,0 AS RunType,a.WFState, 0 AS WhoExeIt,a.PWorkID,a.PFlowNo FROM WF_GenerWorkFlow A, WF_GenerWorkerlist B WHERE A.TodoEmps  not like '%" + WebUser.getNo() + ",%' AND  A.WorkID=B.WorkID AND B.FK_Emp=" + dbStr + "FK_Emp AND B.IsEnable=1 AND B.IsPass != -2 AND   (B.IsPass=1 or B.IsPass < -1) AND  A.Starter=" + dbStr + "Starter AND A.WFState NOT IN ( 0, 1, 3 )";
+                sql = "SELECT DISTINCT a.BillNo,a.WorkID,a.Starter,a.StarterName,a.Title,a.DeptName,a.NodeName,a.RDT,a.FK_Node,a.FK_Flow,a.FID ,a.FlowName,a.TodoEmps," + currNode + " AS CurrNode,0 AS RunType,a.WFState, 0 AS WhoExeIt,a.PWorkID,a.PFlowNo FROM WF_GenerWorkFlow A, WF_GenerWorkerlist B WHERE A.TodoEmps  not like '%" + WebUser.getNo() + ",%' AND  A.WorkID=B.WorkID AND B.FK_Emp=" + dbStr + "FK_Emp AND B.IsEnable=1 AND B.IsPass != -2 AND   (B.IsPass=1 or B.IsPass < -1) AND  A.Starter=" + dbStr + "Starter AND A.WFState NOT IN ( 0, 1, 3 )";
                 sql += Check_CCBPMRunModel();
                 if (isContainFuture == true) {
                     sql += futureSQL;
@@ -3794,7 +3794,7 @@ public class Dev2Interface {
                 ps.Add("FK_Emp", userNo, false);
                 ps.Add("Starter", userNo, false);
             } else {
-                sql = "SELECT DISTINCT a.WorkID,a.Starter,a.StarterName,a.Title,a.DeptName,a.NodeName,a.RDT,a.FK_Node,a.FK_Flow,a.FID ,a.FlowName,a.TodoEmps ," + currNode + " AS CurrNode,0 AS RunType,a.WFState, 0 AS WhoExeIt,a.PWorkID,a.PFlowNo FROM WF_GenerWorkFlow A, WF_GenerWorkerlist B WHERE A.TodoEmps  not like '%" + WebUser.getNo() + ",%' AND  A.WorkID=B.WorkID AND B.FK_Emp=" + dbStr + "FK_Emp AND B.IsEnable=1 AND B.IsPass != -2 AND  (B.IsPass=1 or B.IsPass < -1) AND A.WFState NOT IN ( 0, 1, 3 )";
+                sql = "SELECT DISTINCT a.BillNo,a.WorkID,a.Starter,a.StarterName,a.Title,a.DeptName,a.NodeName,a.RDT,a.FK_Node,a.FK_Flow,a.FID ,a.FlowName,a.TodoEmps ," + currNode + " AS CurrNode,0 AS RunType,a.WFState, 0 AS WhoExeIt,a.PWorkID,a.PFlowNo FROM WF_GenerWorkFlow A, WF_GenerWorkerlist B WHERE A.TodoEmps  not like '%" + WebUser.getNo() + ",%' AND  A.WorkID=B.WorkID AND B.FK_Emp=" + dbStr + "FK_Emp AND B.IsEnable=1 AND B.IsPass != -2 AND  (B.IsPass=1 or B.IsPass < -1) AND A.WFState NOT IN ( 0, 1, 3 )";
                 sql += Check_CCBPMRunModel();
                 if (isContainFuture == true) {
                     sql += futureSQL;
@@ -3844,7 +3844,7 @@ public class Dev2Interface {
 
             dt.Columns.get("NODENAME").ColumnName = "NodeName";
             dt.Columns.get("RDT").ColumnName = "RDT";
-
+            dt.Columns.get("BILLNO").ColumnName = "BillNo";
             dt.Columns.get("FK_FLOW").ColumnName = "FK_Flow";
 
             dt.Columns.get("FID").ColumnName = "FID";
@@ -3869,6 +3869,7 @@ public class Dev2Interface {
 
             dt.Columns.get("nodename").ColumnName = "NodeName";
             dt.Columns.get("rdt").ColumnName = "RDT";
+            dt.Columns.get("billno").ColumnName = "BillNo";
 
             dt.Columns.get("fk_flow").ColumnName = "FK_Flow";
 
@@ -6103,6 +6104,7 @@ public class Dev2Interface {
      * @return 执行信息, 执行不成功抛出异常.
      */
     public static String Flow_DoDeleteFlowByFlag(long workID, String msg, boolean isDelSubFlow) throws Exception {
+        Log.DebugWriteInfo("执行逻辑删除");
         WorkFlow wf = new WorkFlow(workID);
         wf.DoDeleteWorkFlowByFlag(msg);
         if (isDelSubFlow) {
@@ -13037,12 +13039,23 @@ public class Dev2Interface {
             throw new RuntimeException(e);
         }
         mydt.Columns.Add("FK_DeptT", String.class);
+        mydt.Columns.Add("Note", String.class);
+
+        //获取当前节点的审核信息，获取最新的消息
+        String table = "ND" + Integer.parseInt(gwf.getFlowNo()) + "Track";
+        String sql = "SELECT Msg,EmpFrom FROM " + table + " WHERE NDFrom=" + gwf.getNodeID() + " AND ActionType=" + ActionType.WorkCheck.getValue() + " AND WorkID=" + gwf.getWorkID() + " ORDER BY RDT DESC ";
+        DataTable dt = DBAccess.RunSQLReturnTable(sql);
+        AtPara atPara = null;
         for (DataRow dr : mydt.Rows) {
             String fk_emp = dr.getValue("FK_Emp").toString();
-            for (GenerWorkerList item : ens.ToJavaList()) {
-                if (item.getEmpNo().equals(fk_emp)) {
-                    dr.setValue("FK_DeptT", item.getDeptName());
-                }
+            atPara = new AtPara(dr.getValue("AtPara").toString());
+            dr.setValue("FK_DeptT", atPara.GetValStrByKey("DeptName"));
+            int isPass = Integer.parseInt(dr.getValue("IsPass").toString());
+            if(isPass == 1 || isPass == 1001 || isPass == 9901){
+                //审核通过的增加审核意见
+                List<DataRow> drs = dt.select("EmpFrom='"+fk_emp+"'");
+                if(drs.size()>0)
+                    dr.setValue("Note",drs.get(0).getValue(0));
             }
         }
 

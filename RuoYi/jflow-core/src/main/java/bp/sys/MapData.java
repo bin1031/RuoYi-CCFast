@@ -1,5 +1,6 @@
 package bp.sys;
 
+import bp.ccbill.FrmBillAttr;
 import bp.ccbill.FrmEntityNoName;
 import bp.da.*;
 import bp.difference.RefObject;
@@ -825,6 +826,8 @@ public class MapData extends EntityNoName
 		//显示列控制.
 		map.AddTBInt("ShowColModel", 0, "ShowColModel", false, false);
 		///#endregion 基础信息.
+		map.AddTBString(FrmBillAttr.SortColumns, null, "排序字段", false, false, 0, 100, 20, true);
+		map.AddTBString("SortBy", null, "排序字段", false, false, 0, 100, 20, true);
 
 
 		///#region 设计者信息.
@@ -2069,9 +2072,6 @@ public class MapData extends EntityNoName
 
 
 		///#region 删除相关的数据。
-		sql = "DELETE FROM Sys_MapDtl WHERE FK_MapData='" + this.getNo() + "'";
-		//  sql += "@DELETE FROM Sys_FrmLine WHERE " + whereFK_MapData;
-
 		if (DBAccess.IsExitsTableCol("Sys_FrmEvent", "FrmID"))
 		{
 			DBAccess.RunSQL("DELETE FROM Sys_FrmEvent WHERE " + whereEnsName);
@@ -2080,30 +2080,30 @@ public class MapData extends EntityNoName
 		{
 			DBAccess.RunSQL("DELETE FROM Sys_FrmEvent WHERE " + whereFK_MapData);
 		}
-
-		sql += "@DELETE FROM Sys_FrmBtn WHERE " + whereFK_MapData;
+		DBAccess.RunSQL("DELETE FROM Sys_MapDtl WHERE FK_MapData='" + this.getNo() + "'");
+		DBAccess.RunSQL("DELETE FROM Sys_FrmBtn WHERE " + whereFK_MapData);
 		// sql += "@DELETE FROM Sys_FrmLab WHERE " + whereFK_MapData;
 		//sql += "@DELETE FROM Sys_FrmLink WHERE " + whereFK_MapData;
-		sql += "@DELETE FROM Sys_FrmImg WHERE " + whereFK_MapData;
-		sql += "@DELETE FROM Sys_FrmImgAth WHERE " + whereFK_MapData;
-		sql += "@DELETE FROM Sys_FrmRB WHERE " + whereFK_MapData;
-		sql += "@DELETE FROM Sys_FrmAttachment WHERE " + whereFK_MapData;
-		sql += "@DELETE FROM Sys_MapFrame WHERE " + whereFK_MapData;
+		DBAccess.RunSQL("DELETE FROM Sys_FrmImg WHERE " + whereFK_MapData);
+		DBAccess.RunSQL("DELETE FROM Sys_FrmImgAth WHERE " + whereFK_MapData);
+		DBAccess.RunSQL("DELETE FROM Sys_FrmRB WHERE " + whereFK_MapData);
+		DBAccess.RunSQL("DELETE FROM Sys_FrmAttachment WHERE " + whereFK_MapData);
+		DBAccess.RunSQL("DELETE FROM Sys_MapFrame WHERE " + whereFK_MapData);
 
 		if (this.getNo().contains("BP.") == false)
 		{
-			sql += "@DELETE FROM Sys_MapExt WHERE " + whereFK_MapData;
+			DBAccess.RunSQL("DELETE FROM Sys_MapExt WHERE " + whereFK_MapData);
 		}
 
-		sql += "@DELETE FROM Sys_MapAttr WHERE " + whereFK_MapData;
-		sql += "@DELETE FROM Sys_GroupField WHERE " + whereEnsName;
-		sql += "@DELETE FROM Sys_MapData WHERE " + whereNo;
+		DBAccess.RunSQL("DELETE FROM Sys_MapAttr WHERE " + whereFK_MapData);
+		DBAccess.RunSQL("DELETE FROM Sys_GroupField WHERE " + whereEnsName);
+		DBAccess.RunSQL("DELETE FROM Sys_MapData WHERE " + whereNo);
 		// sql += "@DELETE FROM Sys_M2M WHERE " + whereFK_MapData;
-		sql += "@DELETE FROM WF_FrmNode WHERE FK_Frm='" + this.getNo() + "'";
-		sql += "@DELETE FROM Sys_FrmSln WHERE " + whereFK_MapData;
+		DBAccess.RunSQL("DELETE FROM WF_FrmNode WHERE FK_Frm='" + this.getNo() + "'");
+		DBAccess.RunSQL("DELETE FROM Sys_FrmSln WHERE " + whereFK_MapData);
 		//sql += "@DELETE FROM Sys_MapDataVer WHERE " + whereFK_MapData;
 
-		DBAccess.RunSQLs(sql);
+		//DBAccess.RunSQLs(sql);
 
 		///#endregion 删除相关的数据。
 

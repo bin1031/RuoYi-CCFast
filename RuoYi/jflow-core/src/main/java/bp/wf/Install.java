@@ -572,7 +572,7 @@ public class Install {
         if (DBAccess.IsExitsObject("Demo_KeMu") == false)
         {
             sqlscript = "CREATE TABLE Demo_KeMu( ";
-            sqlscript += "No varchar(20),";
+            sqlscript += "No varchar(80),";
             sqlscript += "Name varchar(50)";
             sqlscript += ") ";
             DBAccess.RunSQL(sqlscript);
@@ -580,7 +580,7 @@ public class Install {
         if (DBAccess.IsExitsObject("Demo_PQ") == false)
         {
             sqlscript = "CREATE TABLE Demo_PQ( ";
-            sqlscript += "No varchar(20),";
+            sqlscript += "No varchar(100),";
             sqlscript += "Name varchar(50)";
             sqlscript += ") ";
             DBAccess.RunSQL(sqlscript);
@@ -588,10 +588,10 @@ public class Install {
         if (DBAccess.IsExitsObject("Demo_ShengFen") == false)
         {
             sqlscript = "CREATE TABLE Demo_ShengFen( ";
-            sqlscript += "No varchar(20),";
-            sqlscript += "Name varchar(20),";
-            sqlscript += "Names varchar(20),";
-            sqlscript += "JC varchar(20),";
+            sqlscript += "No varchar(100),";
+            sqlscript += "Name varchar(100),";
+            sqlscript += "Names varchar(100),";
+            sqlscript += "JC varchar(50),";
             sqlscript += "FK_PQ varchar(50)";
             sqlscript += ") ";
             DBAccess.RunSQL(sqlscript);
@@ -599,7 +599,7 @@ public class Install {
         if (DBAccess.IsExitsObject("Demo_City") == false)
         {
             sqlscript = "CREATE TABLE Demo_City( ";
-            sqlscript += "No varchar(20),";
+            sqlscript += "No varchar(80),";
             sqlscript += "Name varchar(100),";
             sqlscript += "Names varchar(100),";
             if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL) {
@@ -615,7 +615,7 @@ public class Install {
         if (DBAccess.IsExitsObject("Demo_Product") == false)
         {
             sqlscript = "CREATE TABLE Demo_Product( ";
-            sqlscript += "No varchar(20),";
+            sqlscript += "No varchar(100),";
             sqlscript += "Name varchar(100),";
             sqlscript += "GuiGe varchar(100)"; //规格.
             sqlscript += ") ";
@@ -624,7 +624,7 @@ public class Install {
         if (DBAccess.IsExitsObject("Demo_Customer") == false)
         {
             sqlscript = "CREATE TABLE Demo_Customer( ";
-            sqlscript += "No varchar(20),";
+            sqlscript += "No varchar(100),";
             sqlscript += "Name varchar(100),";
             sqlscript += "Linker varchar(100),";
             sqlscript += "Tel varchar(100),";

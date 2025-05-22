@@ -1,6 +1,7 @@
 package bp.wf.httphandler;
 
 import bp.ccbill.FrmBill;
+import bp.ccbill.WF_CCBill;
 import bp.ccfast.ccmenu.Module;
 import bp.ccfast.ccmenu.MySystem;
 import bp.ccfast.ccmenu.MySystemAttr;
@@ -4311,6 +4312,9 @@ aaa	 @return
 		if (tag.contains(" ") == false && tag.contains(".")==false)
 			sql = bp.da.SQLManager.GenerSQLByMark(sql, ht);
 
+		if(DataType.IsNullOrEmpty(sql))
+			return "err@通过标记获取SQL失败，SQL=[" + sql + "] , SQLTag=[" + tag + "]";
+
 		if (DataType.IsNullOrEmpty(sql) == false && sql.trim().toUpperCase().startsWith("SELECT") == false)
 		{
 			if (SystemConfig.GetValByKeyInt("SQLSafeLevel", 0) == 0)
@@ -4901,8 +4905,8 @@ aaa	 @return
 		}
 		ddlDt.Rows.add(ddlDr);
 		ds.Tables.add(ddlDt);
-
-		for (Attr attr : map.getAttrs())
+		Attrs attrs = map.getAttrs();
+		for (Attr attr : attrs)
 		{
 			if (attr.getItIsPK() || attr.getItIsNum() == false)
 			{
@@ -5212,8 +5216,19 @@ aaa	 @return
 		UserRegedit searchUr = new UserRegedit();
 		searchUr.setMyPK(WebUser.getNo() + "_" + this.getEnsName() + "_SearchAttrs");
 		searchUr.RetrieveFromDBSources();
-
-		QueryObject qo = Search_Data(ens, en, map, searchUr, "GroupSearch");
+		QueryObject qo = null;
+		if(this.getEnsName().contains(".") == false){
+			MapData md = new MapData(this.getEnsName());
+			Entities rpts = null;
+			if (md.getEntityType() == EntityType.FrmEntityNoName)
+				rpts = new GEEntityNoNames(this.getEnsName());
+			else
+				rpts = new GEEntitys(this.getEnsName());
+			WF_CCBill wfCCBill = new WF_CCBill();
+			qo = wfCCBill.Search_Data(md,rpts);
+		}else{
+			qo = Search_Data(ens, en, map, searchUr, "GroupSearch");
+		}
 
 		String whereSQL = " " + qo.getSQL().substring(qo.getSQL().indexOf("FROM "));
 
@@ -5230,9 +5245,6 @@ aaa	 @return
 			}
 
 		}
-
-//C# TO JAVA CONVERTER TASK: There is no preprocessor in Java:
-			///#endregion OrderBy语句组合
 
 		sql = selectSQL + whereSQL + groupBySQL.substring(0, groupBySQL.length() - 1) + orderbySQL;
 

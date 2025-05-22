@@ -2577,10 +2577,14 @@ public class DBAccess {
 						// Object val = rs.getObject(i + 1);
 						if (dr != null && dr.columns.size() > 0 && dr.columns.get(i).DataType != null) {
 							if (dr.columns.get(i).DataType.toString().contains("Integer")
-									|| dr.columns.get(i).DataType.toString().contains("Float")) {
+									|| dr.columns.get(i).DataType.toString().contains("Float")
+									|| dr.columns.get(i).DataType.toString().contains("Double")) {
 								if (val == null) {
 									dr.setValue(i, null);
 								} else {
+									if(dr.columns.get(i).DataType.toString().contains("Float") || dr.columns.get(i).DataType.toString().contains("Double")){
+										val = rs.getBigDecimal(i+1);
+									}
 									dr.setValue(i, val);
 								}
 
@@ -2617,10 +2621,14 @@ public class DBAccess {
 						Object val = rs.getObject(i + 1);
 						if (dr != null && dr.columns.size() > 0 && dr.columns.get(i).DataType != null) {
 							if (dr.columns.get(i).DataType.toString().contains("Integer")
-									|| dr.columns.get(i).DataType.toString().contains("Float")) {
+									|| dr.columns.get(i).DataType.toString().contains("Float")
+									|| dr.columns.get(i).DataType.toString().contains("Double")) {
 								if (val == null) {
 									dr.setValue(i, null);
 								} else {
+									if(dr.columns.get(i).DataType.toString().contains("Float") || dr.columns.get(i).DataType.toString().contains("Double")){
+										val = rs.getBigDecimal(i+1);
+									}
 									dr.setValue(i, val);
 								}
 
@@ -2800,8 +2808,23 @@ public class DBAccess {
 						Object val = rs.getObject(i + 1);
 						if(dr.columns.get(i).DataType.toString().contains("String")){
 							val = rs.getString(i + 1);
+							dr.setValue(i, val);
+							continue;
 						}
-						if (dr.columns.get(i).DataType.toString().contains("BigDecimal")) {
+						if (dr.columns.get(i).DataType.toString().contains("Integer")
+								|| dr.columns.get(i).DataType.toString().contains("Float")
+								|| dr.columns.get(i).DataType.toString().contains("Double")) {
+							if (val == null) {
+								dr.setValue(i, null);
+							} else {
+								if(dr.columns.get(i).DataType.toString().contains("Float") || dr.columns.get(i).DataType.toString().contains("Double")){
+									val = rs.getBigDecimal(i+1);
+								}
+								dr.setValue(i, val);
+							}
+							continue;
+						}
+						 if (dr.columns.get(i).DataType.toString().contains("BigDecimal")) {
 							if (val == null) {
 								dr.setValue(i, null);
 							} else {
@@ -2830,6 +2853,21 @@ public class DBAccess {
 						Object val = rs.getObject(i + 1);
 						if(dr.columns.get(i).DataType.toString().contains("String")){
 							val = rs.getString(i + 1);
+							dr.setValue(i, val);
+							continue;
+						}
+						if (dr.columns.get(i).DataType.toString().contains("Integer")
+								|| dr.columns.get(i).DataType.toString().contains("Float")
+								|| dr.columns.get(i).DataType.toString().contains("Double")) {
+							if (val == null) {
+								dr.setValue(i, null);
+							} else {
+								if(dr.columns.get(i).DataType.toString().contains("Float") || dr.columns.get(i).DataType.toString().contains("Double")){
+									val = rs.getBigDecimal(i+1);
+								}
+								dr.setValue(i, val);
+							}
+							continue;
 						}
 						if (dr.columns.get(i).DataType.toString().contains("BigDecimal")) {
 							if (val == null) {

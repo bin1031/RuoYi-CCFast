@@ -4,6 +4,7 @@ import bp.ccbill.template.CollectionAttr;
 import bp.ccbill.template.DBRole;
 import bp.ccbill.template.DBRoles;
 import bp.difference.SystemConfig;
+import bp.port.Emp;
 import bp.sys.frmui.MapAttrDT;
 import bp.tools.DateUtils;
 import bp.tools.StringHelper;
@@ -682,6 +683,8 @@ public class Dev2Interface
 		bp.ccbill.Dev2Interface.WriteTrack(frmID,gb.getFrmName(), String.valueOf(workID), "StartFlow", msg);
 		return  msg;
 	}
+
+
 	/**
 	 创建一个实体ID
 
@@ -974,7 +977,7 @@ public class Dev2Interface
 			sql = "UPDATE FRM_GenerWorker SET PassSta=0 WHERE WorkID=" + workID + " AND Idx = 0";
 			DBAccess.RunSQL(sql);
 
-			bp.ccbill.Dev2Interface.WriteTrack(gb.getFrmID(), String.valueOf(workID), "ReturnWork", "退回", info2);
+			bp.ccbill.Dev2Interface.WriteTrack(gb.getFrmID(), gb.getFrmName(), String.valueOf(workID), "ReturnWork", "退回", info2);
 			return info2;
 		}
 
@@ -1013,7 +1016,7 @@ public class Dev2Interface
 	/// <param name="workID"></param>
 	/// <param name="msg"></param>
 	/// <returns></returns>
-	public static String MyBill_Send(String frmID, long workID, String msg) throws Exception {
+	public static String MyBill_Send(String frmID, long workID, String msg,String toEmp) throws Exception {
 		GenerBill gb = new GenerBill(workID);
 		String mypk = gb.getWorkID() + "_" + WebUser.getNo() + "_" + gb.getCurrIdx();
 		GenerWorker wk = new GenerWorker(mypk);
@@ -1021,12 +1024,233 @@ public class Dev2Interface
 		if (wk.RetrieveFromDBSources() == 0)
 			return "err@当前表单已经到达:"+gb.getCurrCheckerNames()+",您不能在审核.";
 
+		FrmBill frmBill = new FrmBill(frmID);
+		if(frmBill.getBillCheckModel().startsWith("SelfCheck"))
+			return MyBill_SelfCheckSend(frmID,workID,msg,frmBill,toEmp);
+
 		wk.setPassSta(PassSta.Passed.getValue());
 		wk.setSendDT(DataType.getCurrentDateTime());
 		wk.Update();
 
 		//写入审核意见.
 		bp.ccbill.Dev2Interface.WriteTrack(frmID,gb.getFrmName(), String.valueOf(workID), "Check", msg);
+		GenerWorkers lists = new GenerWorkers();
+		lists.Retrieve("WorkID", workID, "Idx", gb.getCurrIdx() + 1, "PassSta", PassSta.UnPass.getValue());
+		if (lists.size() != 0)
+		{
+			String checkerNo = "";
+			String checkerNames = "";
+			String toEmps = "";
+			for (GenerWorker item : lists.ToJavaList())
+			{
+				item.setPassSta(PassSta.Checking.getValue());
+				item.setRDT(DataType.getCurrentDateTime()); //设置当前的日期.
+				item.Update();
+				checkerNo += item.getEmpNo() + ",";
+				checkerNames += item.getEmpName();
+				toEmps += item.getEmpNo() + "," + item.getEmpName() + ";";
+			}
+			gb.setBillState(BillState.Checking);
+			gb.SetValByKey("CurrIdx", gb.getCurrIdx() + 1);
+			gb.SetValByKey("CurrCheckerNos", checkerNo);
+			gb.SetValByKey("CurrCheckerNames", checkerNames);
+			gb.SetValByKey("SendDT", DataType.getCurrentDateTime());
+			gb.SetValByKey("Sender", WebUser.getName());
+
+			if (gb.getEmps().contains(WebUser.getNo() + ",") == false)
+				gb.setEmps(gb.getEmps() +WebUser.getNo() + "," + WebUser.getName() + ";");
+			gb.Update();
+			bp.ccbill.Dev2Interface.WriteTrack(frmID, String.valueOf(workID), "Send", "单据审核发送,发送给" + checkerNames, checkerNo);
+			return "您已经审核完成,单据流转给:" + toEmps;
+		}
+		//说明到了最后一个节点了.通知发起人,让其有一个待办.
+		if (lists.size() == 0)
+		{
+			//删除所有的数据, 保留：不然回滚以后找不到人.
+			//DBAccess.RunSQL("DELETE FROM FRM_GenerWorker WHERE WorkID=" + workID);
+
+			wk.setEmpNo(gb.getStarter());
+			wk.setEmpName(gb.getStarterName());
+			wk.setPassSta(PassSta.Checking.getValue()); //设置审核状态.
+
+			mypk = gb.getWorkID() + "_" + gb.getStarter() + "_200";
+			wk.SetValByKey("MyPK", mypk); //设置主键.
+			wk.setWorkID(workID);
+			wk.setIdx(200);
+			wk.Insert(); //最后一个节点结束.
+
+			gb.SetValByKey("Msg", "单据审核完毕通知.");
+		}
+		if (gb.getEmps().contains(WebUser.getNo() + ",") == false)
+			gb.setEmps(gb.getEmps() +WebUser.getNo() + "," + WebUser.getName() + ";");
+		gb.setCurrIdx( 0);
+		gb.SetValByKey("CurrCheckerNos", ""); //设置当前处理人为空.
+		gb.SetValByKey("CurrCheckerNames", "");
+		gb.setBillState(BillState.FlowOver);
+		gb.SetValByKey("SendDT", DataType.getCurrentDateTime());
+		gb.Update(); //更新
+
+		//调用事件.
+		MapData md = new MapData(frmID);
+		GEEntity en = new GEEntity(frmID, workID);
+
+		//执行单据审核结束.
+		String frmEvent = ExecEvent.DoFrm(md, EventListFrm.CheckOver, en);
+
+		bp.ccbill.Dev2Interface.WriteTrack(frmID,md.getName(), String.valueOf(workID), EventListFrm.CheckOver, "审核完毕.");
+		if (DataType.IsNullOrEmpty(frmEvent) == true)
+			return "该单据已经归档,审核完毕,通知给发起人:[" + gb.getStarter() + "," + gb.getStarterName() + "]";
+		else
+			return "该单据已经归档,审核完毕,通知给发起人:[" + gb.getStarter() + "," + gb.getStarterName() + "]，事件消息:" + frmEvent;
+	}
+
+	public static String MyBill_SelfCheckSend(String frmID, long workID, String msg,FrmBill frmBill,String toEmp) throws Exception {
+		GenerBill gb = new GenerBill(workID);
+		String mypk = gb.getWorkID() + "_" + WebUser.getNo() + "_" + gb.getCurrIdx();
+		GenerWorker wk = new GenerWorker(mypk);
+		wk.setPassSta(PassSta.Passed.getValue());
+		wk.setSendDT(DataType.getCurrentDateTime());
+		wk.Update();
+
+		//写入审核意见.
+		bp.ccbill.Dev2Interface.WriteTrack(frmID,gb.getFrmName(), String.valueOf(workID), "Check", msg);
+		//如果是自由模式
+		if(frmBill.getBillCheckModel().equals("SelfCheck1")){
+			//需要增加下一个处理的审核人
+			Emp emp = new Emp(toEmp);
+			wk.SetValByKey("EmpNo", emp.getNo());
+			wk.SetValByKey("EmpName", emp.getName()); //设置人员.
+			wk.SetValByKey("DeptNo", emp.getDeptNo());
+			wk.SetValByKey("DeptName", emp.getDeptText());
+			wk.SetValByKey("Idx", gb.getCurrIdx()+1)  ; //设置审核顺祥.
+			wk.SetValByKey("PassSta", 0); //待审核.
+			wk.SetValByKey("CheckerNote", ""); //
+			wk.SetValByKey("RDT", DataType.getCurrentDateTime()); //审核通过.
+			wk.SetValByKey("SendDT", ""); //审核日期.
+			wk.SetValByKey("MyPK", workID + "_" + emp.getNo() + "_"+wk.getIdx()); //设置主键.
+			wk.Insert();
+
+			if (gb.getEmps().contains(WebUser.getNo() + ",") == false)
+				gb.setEmps(gb.getEmps() +WebUser.getNo() + "," + WebUser.getName() + ";");
+			gb.setBillState(BillState.Checking);
+			//设置当前审核人的信息.
+			gb.SetValByKey(GenerBillAttr.CurrIdx, wk.getIdx());
+			gb.SetValByKey(GenerBillAttr.CurrCheckerNos, emp.getNo());
+			gb.SetValByKey(GenerBillAttr.CurrCheckerNames, emp.getName());
+			gb.Update();  //设置审核状态.
+			bp.ccbill.Dev2Interface.WriteTrack(frmID, String.valueOf(workID), "Send", "单据审核发送,发送给" + emp.getNo()+","+emp.getName(), emp.getNo());
+			return "您已经审核完成,单据流转给:" + emp.getName();
+		}
+		//抢办模式
+		if(frmBill.getBillCheckModel().equals("SelfCheck2")){
+			//处理完后删除其他节点
+			GenerWorkers workers = new GenerWorkers();
+			workers.Delete("FrmID",frmID,"WorkID",workID,"PassSta",0);
+
+			 //给提交审核的人发通知
+			wk.setEmpNo(gb.getStarter());
+			wk.setEmpName(gb.getStarterName());
+			wk.setPassSta(PassSta.Checking.getValue()); //设置审核状态.
+			wk.SetValByKey("RDT", DataType.getCurrentDateTime());
+			mypk = gb.getWorkID() + "_" + gb.getStarter() + "_200";
+			wk.SetValByKey("MyPK", mypk); //设置主键.
+			wk.setWorkID(workID);
+			wk.setIdx(200);
+			wk.Insert(); //最后一个节点结束.
+
+			gb.SetValByKey("Msg", "单据审核完毕通知.");
+
+
+
+			if (gb.getEmps().contains(WebUser.getNo() + ",") == false)
+				gb.setEmps(gb.getEmps() +WebUser.getNo() + "," + WebUser.getName() + ";");
+			gb.setCurrIdx( 0);
+			gb.SetValByKey("CurrCheckerNos", ""); //设置当前处理人为空.
+			gb.SetValByKey("CurrCheckerNames", "");
+			gb.setBillState(BillState.FlowOver);
+			gb.SetValByKey("SendDT", DataType.getCurrentDateTime());
+			gb.Update(); //更新
+
+			//调用事件.
+			MapData md = new MapData(frmID);
+			GEEntity en = new GEEntity(frmID, workID);
+
+			//执行单据审核结束.
+			String frmEvent = ExecEvent.DoFrm(md, EventListFrm.CheckOver, en);
+
+			bp.ccbill.Dev2Interface.WriteTrack(frmID,md.getName(), String.valueOf(workID), EventListFrm.CheckOver, "审核完毕.");
+			if (DataType.IsNullOrEmpty(frmEvent) == true)
+				return "该单据已经归档,审核完毕,通知给发起人:[" + gb.getStarter() + "," + gb.getStarterName() + "]";
+			else
+				return "该单据已经归档,审核完毕,通知给发起人:[" + gb.getStarter() + "," + gb.getStarterName() + "]，事件消息:" + frmEvent;
+		}
+
+		//协作模式
+		if(frmBill.getBillCheckModel().equals("SelfCheck3")){
+			GenerWorkers lists = new GenerWorkers();
+			lists.Retrieve("WorkID", workID, "Idx",  1, "PassSta", PassSta.Checking.getValue());
+			if(lists.size()>0){
+				//审核未完成
+				String checkerNo = "";
+				String checkerNames = "";
+				String toEmps = "";
+				for (GenerWorker item : lists.ToJavaList())
+				{
+					checkerNo += item.getEmpNo() + ",";
+					checkerNames += item.getEmpName()+",";
+					toEmps += item.getEmpNo() + "," + item.getEmpName() + ";";
+				}
+				gb.setBillState(BillState.Checking);
+				gb.SetValByKey("CurrIdx", 1);
+				gb.SetValByKey("CurrCheckerNos", checkerNo);
+				gb.SetValByKey("CurrCheckerNames", checkerNames);
+				gb.SetValByKey("SendDT", DataType.getCurrentDateTime());
+				gb.SetValByKey("Sender", WebUser.getName());
+
+				if (gb.getEmps().contains(WebUser.getNo() + ",") == false)
+					gb.setEmps(gb.getEmps() +WebUser.getNo() + "," + WebUser.getName() + ";");
+				gb.Update();
+				bp.ccbill.Dev2Interface.WriteTrack(frmID, String.valueOf(workID), "Send", "单据审核已处理,还有" + checkerNames+"未处理", checkerNo);
+				return "您已经审核完成,单据还有" + toEmps+"未处理";
+			}
+			//协作模式审核完成
+			if(lists.size() == 0){
+				//通知给提交审核人
+				wk.setEmpNo(gb.getStarter());
+				wk.setEmpName(gb.getStarterName());
+				wk.setPassSta(PassSta.Checking.getValue()); //设置审核状态.
+				wk.SetValByKey("RDT", DataType.getCurrentDateTime());
+				mypk = gb.getWorkID() + "_" + gb.getStarter() + "_200";
+				wk.SetValByKey("MyPK", mypk); //设置主键.
+				wk.setWorkID(workID);
+				wk.setIdx(200);
+				wk.Insert(); //最后一个节点结束.
+
+				gb.SetValByKey("Msg", "单据审核完毕通知.");
+				if (gb.getEmps().contains(WebUser.getNo() + ",") == false)
+					gb.setEmps(gb.getEmps() +WebUser.getNo() + "," + WebUser.getName() + ";");
+				gb.setCurrIdx( 0);
+				gb.SetValByKey("CurrCheckerNos", ""); //设置当前处理人为空.
+				gb.SetValByKey("CurrCheckerNames", "");
+				gb.setBillState(BillState.FlowOver);
+				gb.SetValByKey("SendDT", DataType.getCurrentDateTime());
+				gb.Update(); //更新
+
+				//调用事件.
+				MapData md = new MapData(frmID);
+				GEEntity en = new GEEntity(frmID, workID);
+
+				//执行单据审核结束.
+				String frmEvent = ExecEvent.DoFrm(md, EventListFrm.CheckOver, en);
+
+				bp.ccbill.Dev2Interface.WriteTrack(frmID,md.getName(), String.valueOf(workID), EventListFrm.CheckOver, "审核完毕.");
+				if (DataType.IsNullOrEmpty(frmEvent) == true)
+					return "该单据已经归档,审核完毕,通知给发起人:[" + gb.getStarter() + "," + gb.getStarterName() + "]";
+				else
+					return "该单据已经归档,审核完毕,通知给发起人:[" + gb.getStarter() + "," + gb.getStarterName() + "]，事件消息:" + frmEvent;
+
+			}
+		}
 		GenerWorkers lists = new GenerWorkers();
 		lists.Retrieve("WorkID", workID, "Idx", gb.getCurrIdx() + 1, "PassSta", PassSta.UnPass.getValue());
 		if (lists.size() != 0)
@@ -1414,6 +1638,37 @@ public class Dev2Interface
 		rpt.setBillNo(gb.getBillNo());
 		rpt.Update();
 		MapData md = new MapData(gb.getFrmID());
+
+		if(fb.getBillCheckModel().equals("SelfCheck1")) {
+			GenerWorker worker = new GenerWorker();
+			worker.setMyPK(workID+"_"+WebUser.getNo()+"_"+gb.getCurrIdx());
+			if(worker.RetrieveFromDBSources()==1){
+				worker.setPassSta(PassSta.Passed.getValue());
+				worker.setSendDT(DataType.getCurrentDateTime());
+				worker.Update();
+
+				//通知提交审核人
+				worker.setEmpNo(gb.getStarter());
+				worker.setEmpName(gb.getStarterName());
+				worker.setPassSta(PassSta.Checking.getValue()); //设置审核状态.
+				worker.setRDT(DataType.getCurrentDateTime());
+				worker.setSendDT("");
+				worker.SetValByKey("MyPK", gb.getWorkID() + "_" + gb.getStarter() + "_200"); //设置主键.
+				worker.setWorkID(workID);
+				worker.setIdx(200);
+				worker.Insert(); //最后一个节点结束.
+
+				gb.SetValByKey("Msg", "单据审核完毕通知.");
+				if (gb.getEmps().contains(WebUser.getNo() + ",") == false)
+					gb.setEmps(gb.getEmps() +WebUser.getNo() + "," + WebUser.getName() + ";");
+				gb.setCurrIdx( 0);
+				gb.SetValByKey("CurrCheckerNos", ""); //设置当前处理人为空.
+				gb.SetValByKey("CurrCheckerNames", "");
+				gb.setBillState(BillState.FlowOver);
+				gb.SetValByKey("SendDT", DataType.getCurrentDateTime());
+				gb.Update(); //更新
+			}
+		}
 		//归档后事件
 		String msg = ExecEvent.DoFrm(md, EventListFrm.OverAfter, rpt);
 		if (DataType.IsNullOrEmpty(msg) == false){

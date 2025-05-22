@@ -1452,41 +1452,46 @@ public class MapAttr extends EntityMyPK
 				{
 					if (DBAccess.IsExitsTableCol(md.getPTable(), this.getKeyOfEn()) == true)
 					{
-						switch (bp.difference.SystemConfig.getAppCenterDBType())
-						{
-							case MSSQL:
-								if(this.getMaxLen()>= 4000)
-									sql = "ALTER TABLE " + md.getPTable() + " ALTER column " + this.getField() + " NVARCHAR(MAX)";
-								else
-									sql = "ALTER TABLE " + md.getPTable() + " ALTER column " + this.getField() + " NVARCHAR(" + this.getMaxLen() + ")";
-								break;
-							case MySQL:
-							case GBASE8CByMySQL:
-							case GBASE8A:
-								if(this.getMaxLen()>= 4000)
-									sql = "ALTER table " + md.getPTable() + " modify " + this.getField() + " text";
-								else{
-									sql = "ALTER table " + md.getPTable() + " modify " + this.getField() + " NVARCHAR(" + this.getMaxLen() + ") COMMENT '" + attr.getName() + "'";
-								}
-								break;
-							case Oracle:
-							case DM:
-							case GBASE8CByOracle:
-								sql = "ALTER table " + md.getPTable() + " modify " + this.getField() + " VARCHAR2(" + this.getMaxLen() + ")";
-								break;
-							case KingBaseR3:
-							case KingBaseR6:
-								sql = "ALTER table " + md.getPTable() + " ALTER COLUMN " + this.getField() + " Type NVARCHAR2(" + this.getMaxLen() + ")";
-								break;
-							case PostgreSQL:
-							case UX:
-							case HGDB:
-								sql = "ALTER table " + md.getPTable() + " alter " + this.getField() + " type character varying(" + this.getMaxLen() + ")";
-								break;
-							default:
-								throw new RuntimeException("err@没有判断的数据库类型.");
+						try{
+							switch (bp.difference.SystemConfig.getAppCenterDBType())
+							{
+								case MSSQL:
+									if(this.getMaxLen()>= 4000)
+										sql = "ALTER TABLE " + md.getPTable() + " ALTER column " + this.getField() + " NVARCHAR(MAX)";
+									else
+										sql = "ALTER TABLE " + md.getPTable() + " ALTER column " + this.getField() + " NVARCHAR(" + this.getMaxLen() + ")";
+									break;
+								case MySQL:
+								case GBASE8CByMySQL:
+								case GBASE8A:
+									if(this.getMaxLen()>= 4000)
+										sql = "ALTER table " + md.getPTable() + " modify " + this.getField() + " text";
+									else{
+										sql = "ALTER table " + md.getPTable() + " modify " + this.getField() + " NVARCHAR(" + this.getMaxLen() + ") COMMENT '" + attr.getName() + "'";
+									}
+									break;
+								case Oracle:
+								case DM:
+								case GBASE8CByOracle:
+									sql = "ALTER table " + md.getPTable() + " modify " + this.getField() + " VARCHAR2(" + this.getMaxLen() + ")";
+									break;
+								case KingBaseR3:
+								case KingBaseR6:
+									sql = "ALTER table " + md.getPTable() + " ALTER COLUMN " + this.getField() + " Type NVARCHAR2(" + this.getMaxLen() + ")";
+									break;
+								case PostgreSQL:
+								case UX:
+								case HGDB:
+									sql = "ALTER table " + md.getPTable() + " alter " + this.getField() + " type character varying(" + this.getMaxLen() + ")";
+									break;
+								default:
+									throw new RuntimeException("err@没有判断的数据库类型.");
+							}
+							DBAccess.RunSQL(sql); //如果是oracle如果有nvarchar与varchar类型，就会出错.
+						}catch(Exception e){
+
 						}
-						DBAccess.RunSQL(sql); //如果是oracle如果有nvarchar与varchar类型，就会出错.
+
 					}
 				}
 			}

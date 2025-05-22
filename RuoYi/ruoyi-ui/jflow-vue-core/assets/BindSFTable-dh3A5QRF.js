@@ -1,0 +1,1 @@
+import{az as t}from"./entry/index-pT62r08q-1747883269758.js";import"./vue-Cq3Pb0-u.js";import"./antd-CBKdbJw_.js";const e={name:"BindSFTable"};function n(r,o,a,s,c,p){return null}const f=t(e,[["render",n]]);export{f as default};

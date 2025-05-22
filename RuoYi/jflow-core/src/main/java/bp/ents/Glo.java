@@ -73,15 +73,15 @@ public class Glo
 			attr.setUIWidth(Integer.parseInt(dr.getValue("UIWidth").toString())); //.宽度.
 
 			attr.setDefaultVal(dr.getValue("_defaultVal").toString()); //.默认值.
-
-			if (dr.getValue("UIIsLine").toString().equals("false"))
-			{
-				attr.UIIsLine =false;
-			}
+			if (dr.getValue("UIVisible").toString().equals("false"))
+				attr.setUIVisible(false);
 			else
-			{
+				attr.setUIVisible(true);
+			if (dr.getValue("UIIsLine").toString().equals("false"))
+				attr.UIIsLine =false;
+			else
 				attr.UIIsLine =true;
-			}
+
 
 			attr.HelperUrl = dr.getValue("HelperUrl").toString();
 			key = key.toUpperCase();

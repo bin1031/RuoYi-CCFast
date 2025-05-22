@@ -1,5 +1,6 @@
 package bp.sys.printer;
 
+import bp.da.DataType;
 import bp.en.EntityMyPK;
 import bp.en.Map;
 import bp.en.UAC;
@@ -37,7 +38,10 @@ public class PTDBSrc extends EntityMyPK {
 
     public final String getFrmRefPKAttrKey()
     {
-        return GetValStringByKey("FrmRefPKAttrKey");
+        String val= GetValStringByKey("FrmRefPKAttrKey");
+        if (DataType.IsNullOrEmpty(val) == true)
+            return "OID";
+        return val;
     }
     public final String getFrmRefPKAttrName()
     {

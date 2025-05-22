@@ -41,10 +41,10 @@ public class MapDtl extends EntityNoName
 	/**
 	 是否可以导入
 	*/
-	public final boolean getItIsImp()  {
-		return this.GetValBooleanByKey(MapDtlAttr.IsImp);
+	public final int getItIsImp()  {
+		return this.GetValIntByKey(MapDtlAttr.IsImp);
 	}
-	public final void setItIsImp(boolean value){
+	public final void setItIsImp(int value){
 		this.SetValByKey(MapDtlAttr.IsImp, value);
 	}
 	/**
@@ -825,12 +825,12 @@ public class MapDtl extends EntityNoName
 		map.AddTBString(MapDtlAttr.LinkLabel, "", "超连接标签", true, false, 0, 50, 100);
 		map.AddTBString(MapDtlAttr.LinkTarget, null, "连接目标", true, false, 0, 10, 100);
 		map.AddTBString(MapDtlAttr.LinkUrl, null, "连接URL", true, false, 0, 200, 200, true);
-
+		map.AddTBInt("ExcType",0, "执行类型",false,false);
 		map.AddBoolean(MapDtlAttr.IsEnableLink2, false, "是否启用超链接", true, true);
 		map.AddTBString(MapDtlAttr.LinkLabel2, "", "超连接标签", true, false, 0, 50, 100);
 		map.AddTBString(MapDtlAttr.LinkTarget2, null, "连接目标", true, false, 0, 10, 100);
 		map.AddTBString(MapDtlAttr.LinkUrl2, null, "连接URL", true, false, 0, 200, 200, true);
-
+		map.AddTBInt("ExcType2",0, "执行类型2",false,false);
 		///#endregion 超链接.
 
 		//SQL过滤表达式.
@@ -857,7 +857,7 @@ public class MapDtl extends EntityNoName
 		map.AddTBString(MapDtlAttr.ImpSQLInit, null, "初始化SQL", true, false, 0, 500, 20);
 		map.AddTBString(MapDtlAttr.ImpSQLFullOneRow, null, "数据填充SQL", true, false, 0, 500, 20);
 		map.AddTBString(MapDtlAttr.ImpSQLNames, null, "字段中文名", true, false, 0, 900, 20);
-		map.AddBoolean(MapDtlAttr.IsImp, false, "IsImp", true, true);
+		map.AddTBInt(MapDtlAttr.IsImp, 0, "IsImp", true, true);
 
 			///#endregion 导入导出填充.
 

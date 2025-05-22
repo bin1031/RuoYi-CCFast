@@ -59,6 +59,9 @@ public class GenerWorker extends EntityMyPK
 	public final String getEmpNo()  {return this.GetValStrByKey("EmpNo");}
 	public final void setEmpNo(String value){SetValByKey("EmpNo", value);}
 
+	public final String getEmpNoT()  {return this.GetValStrByKey("EmpNoT");}
+	public final void setEmpNoT(String value){SetValByKey("EmpNoT", value);}
+
 	public final int getIdx()  {
 		return this.GetValIntByKey("Idx");
 	}
@@ -121,6 +124,7 @@ public class GenerWorker extends EntityMyPK
 		map.AddTBInt("WorkID", 0, "WorkID", true, true);
 		map.AddTBString("EmpNo", null, "处理人编号", true, false, 0, 100, 10);
 		map.AddTBString("EmpName", null, "处理人名称", true, false, 0, 100, 10);
+		map.AddTBString("EmpNoT", null, "处理人编号", true, false, 0, 100, 10);
 
 		map.AddTBInt("PassSta", 0, "状态", true, false); //@0=待办@1=未开始@2=已通过@3=退回.
 		map.AddTBDateTime("RDT",null, "记录日期", true, true);

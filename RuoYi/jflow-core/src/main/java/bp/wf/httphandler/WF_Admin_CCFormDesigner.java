@@ -189,6 +189,7 @@ public class WF_Admin_CCFormDesigner extends bp.difference.handler.DirectoryPage
         //表单类型.
         md.setHisFrmTypeInt(this.GetRequestValInt("DDL_FrmType"));
         md.setEntityType(EntityType.DBList);
+        md.SetPara("EnType","SearchBillView");
         String sort = this.GetRequestVal("FK_FrmSort");
         if (DataType.IsNullOrEmpty(sort) == true) {
             sort = this.GetRequestVal("DDL_FrmTree");
@@ -227,19 +228,18 @@ public class WF_Admin_CCFormDesigner extends bp.difference.handler.DirectoryPage
         db.setMainTablePK("No");
 
         if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single) {
-            db.setExpEn("SELECT A.No as OID, A.No as BillNo, a.Name AS Title, A.Tel,A.Email , A.FK_Dept as DeptNo, B.Name AS DeptT FROM Port_Emp A, Port_Dept B WHERE A.FK_Dept=B.No AND A.No='@Key' ");
-            db.setExpList("SELECT A.No as OID, A.No as BillNo, a.Name AS Title, A.Tel, A.PinYin,A.Email, B.No as DeptNo, B.Name AS DeptT FROM Port_Emp A, Port_Dept B WHERE A.FK_Dept=B.No ");
+            db.setExpEn("SELECT A.No as OID, A.No as BillNo, a.Name AS Title, A.Tel,A.Email , A.FK_Dept as DeptNo, B.Name AS DeptT, A.EmpSta FROM Port_Emp A, Port_Dept B WHERE A.FK_Dept=B.No  ");
+            db.setExpList("SELECT A.No as OID, A.No as BillNo, a.Name AS Title, A.Tel, A.PinYin,A.Email, B.No as DeptNo, B.Name AS DeptT, A.EmpSta FROM Port_Emp A, Port_Dept B WHERE A.FK_Dept=B.No ");
             db.setExpCount("SELECT  count(a.No) as Num FROM Port_Emp A, Port_Dept B WHERE A.FK_Dept=B.No ");
         } else {
-            db.setExpEn("SELECT A.No as OID, A.No as BillNo, a.Name AS Title, A.Tel ,A.Email , A.FK_Dept as DeptNo, B.Name AS DeptT FROM Port_Emp A, Port_Dept B WHERE A.FK_Dept=B.No AND A.No='@Key' AND A.OrgNo='@WebUser.OrgNo' ");
-            db.setExpList("SELECT A.No as OID, A.No as BillNo, a.Name AS Title, A.Tel, A.PinYin,A.Email, B.No as DeptNo, B.Name AS DeptT FROM Port_Emp A, Port_Dept B WHERE A.FK_Dept=B.No AND A.OrgNo='@WebUser.OrgNo'  ");
+            db.setExpEn("SELECT A.No as OID, A.No as BillNo, a.Name AS Title, A.Tel ,A.Email , A.FK_Dept as DeptNo, B.Name AS DeptT, A.EmpSta FROM Port_Emp A, Port_Dept B WHERE A.FK_Dept=B.No  AND A.OrgNo='@WebUser.OrgNo' ");
+            db.setExpList("SELECT A.No as OID, A.No as BillNo, a.Name AS Title, A.Tel, A.PinYin,A.Email, B.No as DeptNo, B.Name AS DeptT, A.EmpSta FROM Port_Emp A, Port_Dept B WHERE A.FK_Dept=B.No AND A.OrgNo='@WebUser.OrgNo'  ");
             db.setExpCount("SELECT  count(a.No) as Num FROM Port_Emp A, Port_Dept B WHERE A.FK_Dept=B.No AND A.OrgNo='@WebUser.OrgNo'  ");
         }
 
         db.Update();
-
-        ///#endregion  初始化数据.
-
+        SearchBillView billView = new SearchBillView(md.getNo());
+        billView.CheckIt();
 
         return "创建成功...";
     }

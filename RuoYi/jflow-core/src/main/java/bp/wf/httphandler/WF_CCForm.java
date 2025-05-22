@@ -4,6 +4,7 @@ import bp.ccbill.DBList;
 import bp.da.*;
 import bp.difference.handler.CommonFileUtils;
 import bp.pub.PubClass;
+import bp.pub.RTFEngine;
 import bp.sys.*;
 import bp.tools.*;
 import bp.web.*;
@@ -5282,7 +5283,6 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 String userNo = WebUser.getNo();
                 List<JSONObject> drrs =  json.subList(start,end);
                 insertTasks.add(() -> {
-                    RequestContextHolder.setRequestAttributes(requestAttributes);
                     try {
                         dtlImp_OneRow_Insert(dtls,drrs,refPK,startOID,fid,userNo,dt);
                     } catch (Exception e) {
@@ -5304,7 +5304,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                             break;
                         }
                     }
-                    if(!hasTimeoutOrCancellation) {
+                    if(hasTimeoutOrCancellation) {
                         throw new RuntimeException("从表导入超时，超过30秒仍未完成");
                     }
                 } catch (RejectedExecutionException ree) {
@@ -6656,6 +6656,89 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 
     public final String ChartFrm_GetDtlDataByVer() throws Exception {
         return DBAccess.GetBigTextFromDB("Sys_FrmDBVer", "MyPK", this.getMyPK(), "FrmDtlDB");
+    }
+    public final String Search_ExpByRTFOrExcel() throws Exception {
+        String ensName = this.getEnsName();
+        MapDtl mapDtl = new MapDtl(ensName);
+        int isExp = mapDtl.GetValIntByKey("IsImp");
+        String frmID = mapDtl.getFrmID();
+        String dtlRefPKVal = this.getRefPKVal(); //从表的RefPK
+        if (this.getNodeID() != 0) {
+            frmID = frmID.replace("_" + this.getNodeID(), "");
+            Node nd = new Node(this.getNodeID());
+            FrmNode fn = new FrmNode(nd.getNodeID(), frmID);
+            if (fn.getFrmSln() == FrmSln.Self) {
+                mapDtl.setNo(this.getEnsName() + "_" + this.getNodeID());
+                if (mapDtl.RetrieveFromDBSources() == 0) {
+                    mapDtl.setNo(this.getEnsName());
+                    mapDtl.RetrieveFromDBSources();
+                }
+            }
+            dtlRefPKVal = Dev2Interface.GetDtlRefPKVal(this.getWorkID(), this.getPWorkID(), this.getFID(), this.getNodeID(), frmID, mapDtl);
+            if (dtlRefPKVal.equals("0") == true || DataType.IsNullOrEmpty(dtlRefPKVal)) {
+                dtlRefPKVal = this.getRefPKVal();
+            }
+        }
+        //实体.
+        Entity en = null;
+        MapData mapData = new MapData(frmID);
+        if (mapData.getEntityType() == EntityType.FrmEntityNoName)
+        {
+            en = new GEEntityNoName(frmID);
+            en.SetValByKey("No",  this.getRefPKVal());
+            if (en.RetrieveFromDBSources() == 0)
+            {
+                en.SetValByKey("No", dtlRefPKVal);
+                en.RetrieveFromDBSources();
+            }
+        }
+        else
+        {
+            en = new GEEntity(frmID);
+            en.SetValByKey("OID", Integer.parseInt( this.getRefPKVal()));
+            if (en.RetrieveFromDBSources() == 0)
+            {
+                en.SetValByKey("OID", Integer.parseInt(dtlRefPKVal));
+                en.RetrieveFromDBSources();
+            }
+        }
+        String orderField = this.GetRequestVal("OrderField");
+        String orderBy = this.GetRequestVal("OrderBy");
+        GEDtls dtls = new GEDtls(mapDtl.getNo());
+        QueryObject qo = bp.wf.CCFormAPI.GetDtls(dtls,mapDtl,en,dtlRefPKVal,this.getPageIdx(),this.GetRequestVal("paras"),orderField,orderBy);
+        qo.DoQuery();
+        //rtf模式导出
+        if(isExp == 2){
+            //读取文件rtf文件
+            String filePath = SystemConfig.getPathOfDataUser()+"/TempleteOfExp/"+ensName+".rtf";
+            String templateFile = SystemConfig.getPathOfTemp()+"/"+WebUser.getNo()+ensName.replace(".","");
+            File file = new File(templateFile);
+            if(file.exists() == false)
+                file.mkdir();
+            templateFile+="/"+mapDtl.getName()+".doc";
+            RTFEngine rtfEngine = new RTFEngine();
+            rtfEngine.TempFilePath = templateFile;
+            rtfEngine.MakeDoc(filePath,ensName,dtls);
+            return "DataUser/Temp/"+WebUser.getNo()+ensName.replace(".","")+"/"+mapDtl.getName()+".doc";
+        }
+        // excel模式导出
+        if(isExp == 3){
+            String filePath = SystemConfig.getPathOfDataUser()+"/TempleteOfExp/"+ensName+".xlsx";
+            String templateFile = SystemConfig.getPathOfTemp()+"/"+WebUser.getNo()+ensName.replace(".","");
+            File file = new File(templateFile);
+            if(file.exists() == false)
+                file.mkdir();
+            templateFile+="/"+mapDtl.getName()+".xlsx";
+            file = new File(templateFile);
+            if (file.isFile())
+                file.delete();
+            Files.copy(Paths.get(filePath), Paths.get(templateFile), StandardCopyOption.COPY_ATTRIBUTES, StandardCopyOption.REPLACE_EXISTING);
+            bp.tools.ExportExcelUtil.ExportDGToExcel(templateFile,dtls);
+            return "DataUser/Temp/"+WebUser.getNo()+ensName.replace(".","")+"/"+mapDtl.getName()+".xlsx";
+
+
+        }
+        return "";
     }
 
     ///#endregion 章节表单.

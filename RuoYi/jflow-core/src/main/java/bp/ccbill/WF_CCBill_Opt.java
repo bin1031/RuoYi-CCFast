@@ -292,8 +292,13 @@ public class WF_CCBill_Opt extends bp.difference.handler.DirectoryPageBase
 			String billUrl = "";
 			if(mapdata.getEntityType()== EntityType.FrmEntityNoName)
 				billUrl = wkOpt.PrintDoc_EntityNoNameDoneIt(this.getWorkIDStr(),this.getFrmID(),template);
-			else
-				billUrl = wkOpt.PrintDoc_FormDoneIt(null, this.getWorkID(), this.getFID(), this.getFrmID(), template);
+			else{
+				Node nd = null;
+				if(this.getNodeID()!=0)
+					nd = new Node(this.getNodeID());
+				billUrl = wkOpt.PrintDoc_FormDoneIt(nd, this.getWorkID(), this.getFID(), this.getFrmID(), template);
+
+			}
 			billUrl = billUrl.replace("file@rtf@", "").replace("file@pdf@","/");
 			if (billUrl.endsWith(".doc"))
 				db.SetValByKey("FileExt", "doc");

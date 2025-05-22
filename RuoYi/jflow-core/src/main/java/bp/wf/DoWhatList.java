@@ -29,6 +29,10 @@ public class DoWhatList
 	 * 白色大屏
 	 */
 	public static final String RptWhite = "RptWhite";
+	/**
+	 * 从表
+	 */
+	public static final String Dtl = "Dtl";
 
 	public static final String Emps = "Emps";
 	public static final String EmpWorks = "EmpWorks";

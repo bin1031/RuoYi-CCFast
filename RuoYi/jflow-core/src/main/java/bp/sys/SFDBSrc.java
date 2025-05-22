@@ -511,7 +511,13 @@ public class SFDBSrc extends EntityNoName
 					System.out.println("找不到驱动程序类 ，加载驱动失败！");
 					e.printStackTrace() ;
 				}
-				url="jdbc:sqlserver://" + ip+":"+port+";databaseName="+dbname+";useLOBs=false";
+				//使用实例链接
+				if(ip.contains("\\")){
+					port="";
+				}else{
+                    port=":"+port;
+				}
+				url="jdbc:sqlserver://" + ip+port+";databaseName="+dbname+";useLOBs=false";
 				break;
 			case bp.sys.DBSrcType.Oracle:
 				try{

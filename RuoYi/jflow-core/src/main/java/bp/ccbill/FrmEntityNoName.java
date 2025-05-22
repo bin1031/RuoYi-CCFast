@@ -523,12 +523,12 @@ public class FrmEntityNoName extends EntityNoName
 			attr.setFrmID(this.getNo());
 			attr.setEditType(EditType.UnDel);
 			attr.setKeyOfEn("RecNo");
-			attr.setName("创建人"); //
+			attr.setName("创建人账号"); //
 			attr.setMyDataType(DataType.AppString);
 			attr.setUIContralType(UIContralType.TB);
 			attr.setLGType(FieldTypeS.Normal);
-
-			attr.setUIVisible(false);
+			attr.setDefVal("@WebUser.No");
+			attr.setUIVisible(true);
 			attr.setUIIsEnable(false);
 			attr.setMinLen(0);
 			attr.setMaxLen(100);
@@ -547,8 +547,8 @@ public class FrmEntityNoName extends EntityNoName
 			attr.setMyDataType(DataType.AppString);
 			attr.setUIContralType(UIContralType.TB);
 			attr.setLGType(FieldTypeS.Normal);
-
-			attr.setUIVisible(false);
+			attr.setDefVal("@WebUser.Name");
+			attr.setUIVisible(true);
 			attr.setUIIsEnable(false);
 			attr.setMinLen(0);
 			attr.setMaxLen(32);
@@ -567,7 +567,8 @@ public class FrmEntityNoName extends EntityNoName
 			attr.setMyDataType(DataType.AppDateTime);
 			attr.setUIContralType(UIContralType.TB);
 			attr.setLGType(FieldTypeS.Normal);
-			attr.setUIVisible(false);
+			attr.setDefVal("@RDT");
+			attr.setUIVisible(true);
 			attr.setUIIsEnable(false);
 			attr.setUIIsLine(false);
 			attr.setIdx(idx++);
@@ -585,8 +586,28 @@ public class FrmEntityNoName extends EntityNoName
 			attr.setMyDataType(DataType.AppString);
 			attr.setUIContralType(UIContralType.TB);
 			attr.setLGType(FieldTypeS.Normal);
-
+			attr.setDefVal("@WebUser.DeptNo");
 			attr.setUIVisible(false);
+			attr.setUIIsEnable(false);
+			attr.setMinLen(0);
+			attr.setMaxLen(100);
+			attr.setIdx(-idx++);
+			attr.setGroupID(groupID);
+			attr.Insert();
+		}
+		if (attrs.contains(this.getNo() + "_DeptName") == false)
+		{
+			/* 创建人部门 */
+			MapAttr attr = new MapAttr();
+			attr.setFrmID(this.getNo());
+			attr.setEditType(EditType.UnDel);
+			attr.setKeyOfEn("DeptName");
+			attr.setName("部门名称"); //
+			attr.setMyDataType(DataType.AppString);
+			attr.setUIContralType(UIContralType.TB);
+			attr.setLGType(FieldTypeS.Normal);
+			attr.setDefVal("@WebUser.DeptName");
+			attr.setUIVisible(true);
 			attr.setUIIsEnable(false);
 			attr.setMinLen(0);
 			attr.setMaxLen(100);
@@ -634,23 +655,6 @@ public class FrmEntityNoName extends EntityNoName
 			attr.setGroupID(groupID);
 			attr.Insert();
 		}
-    // #endregion 补充上流程字段。
 
-    // #region 注册到外键表.
-//		SFTable sf = new SFTable();
-//		sf.SetValByKey("No", this.getNo());
-//		if (sf.getIsExits() == false)
-//		{
-//			sf.setName(this.getName());
-//			sf.setSrcType(DictSrcType.SQL);
-//			sf.setSrcTable(this.getPTable());
-//			sf.setColumnValue("No");
-//			sf.setColumnText("Name");
-//			sf.setSelectStatement("SELECT No, Name FROM  " + this.getPTable());
-//			sf.SetPara("EnName", "TS.FrmUI.SFTableSQLNoName");
-//
-//			sf.Insert();
-//		}
-     //#endregion 注册到外键表
 	}
 }

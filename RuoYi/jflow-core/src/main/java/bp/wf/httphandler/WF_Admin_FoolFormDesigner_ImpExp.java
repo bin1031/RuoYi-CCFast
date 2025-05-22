@@ -533,7 +533,7 @@ public class WF_Admin_FoolFormDesigner_ImpExp extends bp.difference.handler.Dire
 			{
 				FrmBill bill = new FrmBill(mymd.getNo());
 				bill.setEntityType(EntityType.FrmBill);
-				bill.setBillNoFormat("ccbpm{yyyy}-{MM}-{dd}-{LSH4}");
+				bill.setBillNoFormat("CC{yyyy}-{MM}-{LSH3}");
 
 				//设置默认的查询条件.
 				bill.SetPara("IsSearchKey", 1);
@@ -605,7 +605,7 @@ public class WF_Admin_FoolFormDesigner_ImpExp extends bp.difference.handler.Dire
 				{
 					FrmBill bill = new FrmBill(mymd.getNo());
 					bill.setEntityType(EntityType.FrmBill);
-					bill.setBillNoFormat("ccbpm{yyyy}-{MM}-{dd}-{LSH4}");
+					bill.setBillNoFormat("CC{yyyy}-{MM}-{LSH3}");
 
 					//设置默认的查询条件.
 					bill.SetPara("IsSearchKey", 1);
@@ -781,7 +781,7 @@ public class WF_Admin_FoolFormDesigner_ImpExp extends bp.difference.handler.Dire
 			{
 				FrmBill bill = new FrmBill(mymd.getNo());
 				bill.setEntityType(EntityType.FrmBill);
-				bill.setBillNoFormat("ccbpm{yyyy}-{MM}-{dd}-{LSH4}");
+				bill.setBillNoFormat("CC{yyyy}-{MM}-{LSH3}");
 
 				//设置默认的查询条件.
 				bill.SetPara("IsSearchKey", 1);

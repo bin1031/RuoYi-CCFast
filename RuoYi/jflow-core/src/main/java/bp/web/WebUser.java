@@ -627,7 +627,7 @@ public class WebUser {
     }
 
     public static String getRootNo() throws Exception {
-        if (WebUser.getNo().equals("Admin"))
+        if (WebUser.getNo().equals("admin"))
             return "0";
         if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
         {

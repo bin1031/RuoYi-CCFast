@@ -983,13 +983,11 @@ public class SqlBuilder  implements Serializable {
                     }
                     break;
                 case DataType.AppFloat:
-                    sql += attr.getField() + " float  NULL COMMENT '" + attr.getDesc() + "',";
+                case DataType.AppDouble:
+                    sql += attr.getField() + " double  NULL COMMENT '" + attr.getDesc() + "',";
                     break;
                 case DataType.AppMoney:
                     sql += attr.getField() + " decimal(20,4)  NULL COMMENT '" + attr.getDesc() + "',";
-                    break;
-                case DataType.AppDouble:
-                    sql += attr.getField() + " double  NULL COMMENT '" + attr.getDesc() + "',";
                     break;
                 case DataType.AppBoolean:
                 case DataType.AppInt:

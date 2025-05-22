@@ -671,6 +671,24 @@ public class Glo
 	{
 		try
 		{
+			// 处理表达式:把所有的空格去掉.
+			exp = exp.replace(" ", "");
+			if (exp.contains(">=") == true)
+				exp = exp.replace(">=", " >= ");
+			else if (exp.contains("<=") == true)
+				exp = exp.replace("<=", " <= ");
+			else if (exp.contains("!=") == true)
+				exp = exp.replace("!=", " != ");
+			else if (exp.contains("=") == true)
+				exp = exp.replace("=", " = ");
+			else if (exp.contains("==") == true)
+				exp = exp.replace("==", " == ");
+			else if (exp.contains(">") == true)
+				exp = exp.replace(">", " > ");
+			else if (exp.contains("<") == true)
+				exp = exp.replace("<", " < ");
+
+
 			String[] strs = exp.trim().split("[ ]", -1);
 
 			if(strs.length<3)

@@ -337,6 +337,14 @@ public class FlowCheckError
 					nd.setCondModel(DirCondModel.ByLineCond);
 					break;
 				}
+				//判断到达的节点是否改节点只返回到该节点
+				toND.CleanObject();
+				Nodes ttNDs = toND.getHisToNodes();
+				if(ttNDs.size()==1){
+					Node ttND = (Node)ttNDs.get(0) ;
+					if(ttND.getNodeID() == nd.getNodeID())
+						this.AddMsgError("节点类型的判断","节点["+nd.getNodeID()+"-"+nd.getName()+"]与["+toND.getNodeID()+"-"+toND.getName()+"]出现双向连接线，缺少结束节点",  nd);
+				}
 			}
 			///#endregion 设置路由节点或者用户节点到路由节点的转向规则为连接线
 
@@ -1595,11 +1603,11 @@ public class FlowCheckError
 
 		if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.HGDB || DBAccess.getAppCenterDBType() == DBType.UX)
 		{
-			DBAccess.RunSQL("DELETE FROM Sys_GroupField WHERE FrmID='" + fk_mapData + "' AND  OID NOT IN (SELECT GroupID FROM Sys_MapAttr WHERE FK_MapData = '" + fk_mapData + "')");
+			DBAccess.RunSQL("DELETE FROM Sys_GroupField WHERE FrmID='" + fk_mapData + "' AND CtrlType='' AND OID NOT IN (SELECT GroupID FROM Sys_MapAttr WHERE FK_MapData = '" + fk_mapData + "')");
 		}
 		else
 		{
-			DBAccess.RunSQL("DELETE FROM Sys_GroupField WHERE FrmID='" + fk_mapData + "' AND  OID NOT IN (SELECT GroupID FROM Sys_MapAttr WHERE FK_MapData = '" + fk_mapData + "')");
+			DBAccess.RunSQL("DELETE FROM Sys_GroupField WHERE FrmID='" + fk_mapData + "' AND CtrlType=''  AND  OID NOT IN (SELECT GroupID FROM Sys_MapAttr WHERE FK_MapData = '" + fk_mapData + "')");
 		}
 
 

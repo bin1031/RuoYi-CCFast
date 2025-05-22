@@ -458,6 +458,14 @@ public class CCMobile_CCForm extends bp.difference.handler.DirectoryPageBase
 	public final String getAccessToken()  {
 		String ak = SystemConfig.getBaiDuAPIKey();
 		String sk = SystemConfig.getBaiDuSecretKey();
+		if (DataType.IsNullOrEmpty(ak))
+		{
+			return "err@百度认证接口失败。请检查项目配置文件，百度云应用API Key未配置。";
+		}
+		if (DataType.IsNullOrEmpty(sk))
+		{
+			return "err@百度认证接口失败。请检查项目配置文件，百度云应用Secret Key未配置。";
+		}
 
 		// 获取token地址
 		String authHost = "https://aip.baidubce.com/oauth/2.0/token?";
@@ -610,7 +618,7 @@ public class CCMobile_CCForm extends bp.difference.handler.DirectoryPageBase
 		}
 		else
 		{
-			return "err:@获取jsapi_ticket失败+accessToken=" + accessToken;
+			return "err@获取jsapi_ticket失败+accessToken=" + accessToken;
 		}
 
 		ht.put("timestamp", timestamp);
@@ -629,6 +637,9 @@ public class CCMobile_CCForm extends bp.difference.handler.DirectoryPageBase
 	public String GetIDCardInfo() throws Exception
 	{
 		String token = getAccessToken();
+		if (token.contains("err@")) {
+			return token;
+		}
 		JSONObject jd = JSONObject.fromObject(token);
 
 		String url = "https://aip.baidubce.com/rest/2.0/ocr/v1/idcard";

@@ -8,6 +8,7 @@ import bp.tools.JflowThreadPoolTaskExecutor;
 import bp.tools.StringUtils;
 import bp.web.*;
 import bp.sys.*;
+import bp.wf.GenerWorkFlow;
 import bp.wf.template.*;
 import bp.wf.template.frm.*;
 import bp.difference.*;
@@ -2673,6 +2674,19 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 				qo.AddWhere(FrmAttachmentDBAttr.NoOfObj, athDesc.getNoOfObj());
 				qo.addAnd();
 				qo.AddWhere(FrmAttachmentDBAttr.RefPKVal, String.valueOf(this.getWorkID()));
+				qo.addOrderBy("RDT");
+				qo.DoQuery();
+			} else if (athDesc.getHisCtrlWay() == AthCtrlWay.PFID)
+			{
+				GenerWorkFlow generWorkFlow = new GenerWorkFlow(this.getWorkID());
+
+				if (generWorkFlow.getPFID() == 0)
+					throw new Exception("err@当前的权限控制按照PFID，但是没有接收到PFID。");
+				/* 继承模式 */
+				bp.en.QueryObject qo = new bp.en.QueryObject(dbs);
+				qo.AddWhere(FrmAttachmentDBAttr.NoOfObj, athDesc.getNoOfObj());
+				qo.addAnd();
+				qo.AddWhere(FrmAttachmentDBAttr.RefPKVal, generWorkFlow.getPFID());
 				qo.addOrderBy("RDT");
 				qo.DoQuery();
 			}

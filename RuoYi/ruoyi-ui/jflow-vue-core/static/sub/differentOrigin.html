@@ -2,13 +2,13 @@
 <html lang="en">
 
 <head>
-  <title> iframe differentOrigin</title>
+  <title> iframe differentOrigin111111111111</title>
 </head>
 
 <body>
   <div id='span1'></div>
   <div id='span2'></div>
-  <h3>iframe differentOrigin</h3>
+  <h3>iframe differentOrigin122222222</h3>
 </body>
 <script type="text/javascript">
   /**
@@ -42,7 +42,8 @@
 
   /**
    *   节点属性启用 : 是否等待嵌入式表单消息
-   *   e.data.action是ToolBar的按钮No，你点击的时候可以根据Switch case 执行你自己的逻辑
+   *   e.data.action是ToolBar的按钮No，你点击的时候可以根据Switch case 执行你自己的逻辑，
+   *   需要把保存按钮禁用掉
   **/
   window.addEventListener('message', function (e) {
     document.getElementById('span1').innerHTML = JSON.stringify(e.data) // 作为第一个参数传递给postMessage的数据
@@ -58,14 +59,6 @@
         console.log('dada', data);
         result = Send(e.data);
         break;
-      case 'Save':
-        console.log('dada', data);
-        result = Save(e.data);
-        break;
-      case 'Delete':
-        console.log('dada', data);
-        result = Delete(e.data)
-        break;
     }
     parentWin.postMessage(
       {
@@ -79,16 +72,7 @@
 
   function Send(params) {
     alert('Send');
-    return true;
-  }
-
-  function Save(params) {
-    alert('Save');
-    return true;
-  }
-
-  function Delete(params) {
-    alert('Delete');
+    //写处理您们嵌入表单的保存等
     return true;
   }
 

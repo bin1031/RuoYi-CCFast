@@ -5,16 +5,16 @@ import bp.sys.*;
 import bp.ccbill.template.*;
 import bp.difference.*;
 
-/** 
+/**
  页面功能实体
 */
 public class WF_CCBill_Admin extends bp.difference.handler.DirectoryPageBase
 {
 
-	/** 
+	/**
 	 工具栏按钮
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String ToolbarSetting_Init() throws Exception {
 		ToolbarBtns btns = new ToolbarBtns();
@@ -113,10 +113,10 @@ public class WF_CCBill_Admin extends bp.difference.handler.DirectoryPageBase
 		}
 		return btns.ToJson("dt");
 	}
-	/** 
+	/**
 	 实体、单据工具栏操作按钮的顺序移动
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String ToolbarSetting_Mover()
 	{
@@ -137,10 +137,10 @@ public class WF_CCBill_Admin extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 方法的操作.
-	/** 
+	/**
 	 方法的初始化
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Method_Init() throws Exception {
 		GroupMethod gnn = new GroupMethod();
@@ -175,10 +175,11 @@ public class WF_CCBill_Admin extends bp.difference.handler.DirectoryPageBase
 		return bp.tools.Json.ToJson(ds);
 
 	}
-	/** 
+
+	/**
 	 移动分组
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Method_MoverGroup()
 	{
@@ -193,10 +194,10 @@ public class WF_CCBill_Admin extends bp.difference.handler.DirectoryPageBase
 		}
 		return "目录移动成功..";
 	}
-	/** 
+	/**
 	 移动方法.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Method_MoverMethod()
 	{
@@ -214,17 +215,17 @@ public class WF_CCBill_Admin extends bp.difference.handler.DirectoryPageBase
 
 		///#endregion 方法的操作.
 
-	/** 
+	/**
 	 构造函数
 	*/
 	public WF_CCBill_Admin()
 	{
 
 	}
-	/** 
+	/**
 	 列表集合初始化
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Collection_Init() throws Exception {
 		Collections collections = new Collections();
@@ -308,10 +309,10 @@ public class WF_CCBill_Admin extends bp.difference.handler.DirectoryPageBase
 		return collections.ToJson("dt");
 	}
 
-	/** 
+	/**
 	 集合方法的移动.
-	 
-	 @return 
+
+	 @return
 	*/
 	public final String Collection_Mover()
 	{
@@ -331,10 +332,10 @@ public class WF_CCBill_Admin extends bp.difference.handler.DirectoryPageBase
 
 
 		///#region 执行父类的重写方法.
-	/** 
+	/**
 	 默认执行的方法
-	 
-	 @return 
+
+	 @return
 	*/
 	@Override
 	protected String DoDefaultMethod()

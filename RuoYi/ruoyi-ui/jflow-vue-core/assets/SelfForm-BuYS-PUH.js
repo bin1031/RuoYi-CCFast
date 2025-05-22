@@ -1,0 +1,2 @@
+const __vite__fileDeps=["assets/QingJia-DbSKLj4R.js","assets/antd-CBKdbJw_.js","assets/vue-Cq3Pb0-u.js"],__vite__mapDeps=i=>i.map(i=>__vite__fileDeps[i]);
+import{_ as i}from"./entry/index-pT62r08q-1747883269758.js";import"./vue-Cq3Pb0-u.js";import"./antd-CBKdbJw_.js";const o={path:"/QingJia",name:"QingJia",component:()=>i(()=>import("./QingJia-DbSKLj4R.js"),__vite__mapDeps([0,1,2])),meta:{title:"嵌入式表单QingJia",hideMenu:!0}};export{o as default};

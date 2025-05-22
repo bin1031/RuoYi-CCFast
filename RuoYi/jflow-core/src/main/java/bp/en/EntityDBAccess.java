@@ -115,7 +115,36 @@ public class EntityDBAccess
 		}
 	}
 
+	public static int RetrieveV2(Entity en, String sql, Paras paras) throws Exception
+	{
+		DataTable dt = new DataTable();
+		String dbSrcNo = en.getEnMap().getDBSrc();
+		if(DataType.IsNullOrEmpty(dbSrcNo)==true || dbSrcNo.equals("local"))
+			dt = DBAccess.RunSQLReturnTable(sql, paras);
+		else
+			dt = en.getHisDBSrc().RunSQLReturnTable(sql, paras);
+		/*switch (en.getEnMap().getEnDBUrl().getDBUrlType())
+		{
+			case AppCenterDSN:
 
+				dt = sfDBSrc.RunSQLReturnTable(sql, paras);
+				break;
+
+			default:
+				throw new RuntimeException("@没有设置DB类型。");
+		}
+*/
+
+
+		if (dt.Rows.size() == 0)
+			return 0;
+
+		Attrs attrs = en.getEnMap().getAttrs();
+		EntityDBAccess.fullDate(dt, en, attrs,en.getEnMap(),0);
+		int num = dt.Rows.size();
+		dt.Clear();
+		return num;
+	}
 	public static int Retrieve(Entity en, String sql, Paras paras) throws Exception
 	{
 		DataTable dt = new DataTable();
@@ -141,7 +170,7 @@ public class EntityDBAccess
 			return 0;
 
 		Attrs attrs = en.getEnMap().getAttrs();
-		EntityDBAccess.fullDate(dt, en, attrs);
+		EntityDBAccess.fullDate(dt, en, attrs,en.getEnMap(),0);
 		int num = dt.Rows.size();
 		dt.Clear();
 		return num;
@@ -174,7 +203,7 @@ public class EntityDBAccess
 				return 0;
 			}
 			Attrs attrs = en.getEnMap().getAttrs();
-			EntityDBAccess.fullDate(dt, en, attrs);
+			EntityDBAccess.fullDate(dt, en, attrs,en.getEnMap(),0);
 			int i = dt.Rows.size();
 			return i;
 		}
@@ -183,17 +212,20 @@ public class EntityDBAccess
 			throw ex;
 		}
 	}
-	private static void fullDate(DataTable dt, Entity en, Attrs attrs)throws Exception
+	public static void fullDate(DataTable dt, Entity en, Attrs attrs,Map map) throws Exception {
+		fullDate( dt,  en,  attrs, map, 0);
+	}
+	public static void fullDate(DataTable dt, Entity en, Attrs attrs,Map map, int rowIdx)throws Exception
 	{
 		//判断是否加密.
 		if (en.getEnMap().ItIsJM == false)
 		{
-			String parafields = en.getEnMap().ParaFields;
+			String parafields = map.ParaFields;
 			if (parafields == null)
 			{
 				for (Attr attr : attrs)
 				{
-					en.getRow().SetValByKey(attr.getKey(), dt.Rows.get(0).getValue(attr.getKey()));
+					en.getRow().SetValByKey(attr.getKey(), dt.Rows.get(rowIdx).getValue(attr.getKey()));
 				}
 				return;
 			}
@@ -201,7 +233,7 @@ public class EntityDBAccess
 			if (dt.Columns.contains("AtPara") == false)
 				throw new Exception("err@实体类[" + en.getEnMap().getEnDesc() + "_" + en.toString() + "] 缺少AtPara字段.");
 
-			AtPara ap = new AtPara(dt.Rows.get(0).getValue("AtPara").toString());
+			AtPara ap = new AtPara(dt.Rows.get(rowIdx).getValue("AtPara").toString());
 			parafields = "," + en.getEnMap().ParaFields+",";
 			for (Attr attr : attrs)
 			{
@@ -224,7 +256,7 @@ public class EntityDBAccess
 					continue;
 				}
 
-				en.getRow().SetValByKey(attr.getKey(), dt.Rows.get(0).getValue(attr.getKey()));
+				en.getRow().SetValByKey(attr.getKey(), dt.Rows.get(rowIdx).getValue(attr.getKey()));
 			}
 			return;
 		}
@@ -232,7 +264,7 @@ public class EntityDBAccess
 		//执行解密.
 		for (Attr attr : attrs)
 		{
-			Object val = dt.Rows.get(0).getValue(attr.getKey());
+			Object val = dt.Rows.get(rowIdx).getValue(attr.getKey());
 
 			if (attr.getItIsPK() == false && attr.getMyDataType() == DataType.AppString)
 				val = val;
@@ -245,16 +277,7 @@ public class EntityDBAccess
 		try
 		{
 			DataTable dt = ens.getNewEntity().getHisDBSrc().RunSQLReturnTable(sql);
-			/*switch (ens.getNewEntity().getEnMap().getEnDBUrl().getDBUrlType())
-			{
-				case AppCenterDSN:
-					dt = DBAccess.RunSQLReturnTable(sql);
-					break;
 
-				default:
-					throw new RuntimeException("@没有设置DB类型。");
-			}
-*/
 			if (dt.Rows.size() == 0)
 			{
 				return 0;
@@ -286,16 +309,7 @@ public class EntityDBAccess
 	public static int Retrieve(Entities ens, String sql, Paras paras, String[] fullAttrs)throws Exception
 	{
 		DataTable dt = ens.getNewEntity().getHisDBSrc().RunSQLReturnTable(sql,paras);;
-		/*switch (ens.getNewEntity().getEnMap().getEnDBUrl().getDBUrlType())
-		{
-			case AppCenterDSN:
-				dt = DBAccess.RunSQLReturnTable(sql, paras);
-				break;
 
-			default:
-				throw new RuntimeException("@没有设置DB类型。");
-		}
-*/
 		if (dt.Rows.size() == 0)
 		{
 			return 0;

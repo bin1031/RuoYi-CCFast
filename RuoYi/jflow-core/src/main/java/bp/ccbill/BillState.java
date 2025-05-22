@@ -26,6 +26,10 @@ public enum BillState
 	 */
 	ReturnSta(5),
 	/**
+	 作废
+	 */
+	Delete(7),
+	/**
 	 单据归档
 	*/
 	FrmOver(100),

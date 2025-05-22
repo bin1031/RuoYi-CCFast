@@ -1009,18 +1009,39 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 	public final String RecentWork_Init()
 	{
 		/* 近期工作. */
+		String sqlWhere = "";
+		if (DataType.IsNullOrEmpty(this.getFlowNo()) == false)
+			sqlWhere = " AND FK_Flow='" + this.getFlowNo() + "'"; //如果有流程编号,就按他过滤.
+
 		String sql = "";
 		String empNo = WebUser.getNo();
-		sql += "SELECT  * FROM WF_GenerWorkFlow  WHERE ";
-		sql += " (Emps LIKE '%@" + empNo + "@%' OR Emps LIKE '%@" + empNo + ",%' OR Emps LIKE '%," + empNo + "@%')";
-		// sql += " AND Starter!='" + empNo + "'"; //不能是我发起的.
-
-		if (DataType.IsNullOrEmpty(this.getFlowNo()) == false)
+		switch (bp.difference.SystemConfig.getAppCenterDBType())
 		{
-			sql += " AND FK_Flow='" + this.getFlowNo() + "'"; //如果有流程编号,就按他过滤.
+			case MSSQL:
+				sql = " SELECT TOP 100 * FROM WF_GenerWorkFlow  WHERE (Emps LIKE '%@" + empNo + "@%' OR Emps LIKE '%@" + empNo + ",%' OR Emps LIKE '%," + empNo + "@%')" + sqlWhere +" AND WFState >1 ORDER BY RDT DESC ";
+				break;
+			case MySQL:
+			case PostgreSQL:
+			case UX:
+			case HGDB:
+			case GBASE8CByMySQL:
+			case GBASE8A:
+				sql = "SELECT  * FROM WF_GenerWorkFlow  WHERE (Emps LIKE '%@" + empNo + "@%' OR Emps LIKE '%@" + empNo + ",%' OR Emps LIKE '%," + empNo + "@%')" + sqlWhere +" AND WFState >1 ORDER BY RDT DESC LIMIT 100";
+				break;
+			case Oracle:
+			case DM:
+			case KingBaseR3:
+			case KingBaseR6:
+			case GBASE8CByOracle:
+				sql = " SELECT * FROM (SELECT  * FROM WF_GenerWorkFlow  WHERE (Emps LIKE '%@" + empNo + "@%' OR Emps LIKE '%@" + empNo + ",%' OR Emps LIKE '%," + empNo + "@%')" + sqlWhere +" AND WFState >1 ORDER BY RDT DESC) WHERE  rownum <=100" ;
+				break;
+			default:
+				throw new RuntimeException("err@系统暂时还未开发使用" + bp.difference.SystemConfig.getAppCenterDBType() + "数据库");
 		}
 
-		sql += " AND WFState >1 ORDER BY RDT DESC ";
+
+
+
 
 		DataTable dt = DBAccess.RunSQLReturnTable(sql);
 		//添加oracle的处理
@@ -3279,10 +3300,14 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		if (this.getDoWhat().equals("HomePage") == true)
 		{
 			String EnName = "";
-			if(WebUser.getIsAdmin()){
-				 EnName = "DataV_HomeAdmin";
+			if(DataType.IsNullOrEmpty(this.getEnName())){
+				if(WebUser.getIsAdmin()){
+					 EnName = "DataV_HomeAdmin";
+				}else{
+					EnName = "DataV_HomeEmp";
+				}
 			}else{
-				EnName = "DataV_HomeEmp";
+				EnName = this.getEnName();
 			}
 			return "url@HomePage.htm?EnName=" + EnName;
 		}
@@ -3356,6 +3381,16 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		//vue3-RptWhite
 		if(this.getDoWhat().equals(DoWhatList.RptWhite) == true){
 			return "url@/CCFast/components/RptWhite.htm?PageID="+ PageID + "&edit=" + Edit + "&Token=" + token;
+		}
+
+		//vue3-Dtl
+		if(this.getDoWhat().equals(DoWhatList.Dtl) == true){
+			long workID = this.GenerWorkIDByEntityPK();
+			if (workID == 0)
+			{
+				return "err@执行 Dtl 需要WorkID/NodeID参数.";
+			}
+			return "url@/WF/CCForm/Dtl.htm?EnsName=" + this.getEnsName() + "&RefPKVal=" + this.getRefPKVal() + "&NodeID=" + this.getNodeID() + "&WorkID="+ workID + "&PWorkID="+ this.getPWorkID()+ "&FID="+ this.getFID() + "&FrmID="+ this.getFrmID()+"&Token=" + token;
 		}
 
         //我发起的

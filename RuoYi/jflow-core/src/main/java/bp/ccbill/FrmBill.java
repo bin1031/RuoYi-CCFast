@@ -920,8 +920,8 @@ public class FrmBill extends EntityNoName
 			attr.setMyDataType(DataType.AppString);
 			attr.setUIContralType(UIContralType.TB);
 			attr.setLGType(FieldTypeS.Normal);
-
-			attr.setUIVisible(false);
+			attr.setDefVal("@WebUser.No");
+			attr.setUIVisible(true);
 			attr.setUIIsEnable(false);
 			attr.setMinLen(0);
 			attr.setMaxLen(100);
@@ -940,8 +940,8 @@ public class FrmBill extends EntityNoName
 			attr.setMyDataType(DataType.AppString);
 			attr.setUIContralType(UIContralType.TB);
 			attr.setLGType(FieldTypeS.Normal);
-
-			attr.setUIVisible(false);
+			attr.setDefVal("@WebUser.Name");
+			attr.setUIVisible(true);
 			attr.setUIIsEnable(false);
 			attr.setMinLen(0);
 			attr.setMaxLen(32);
@@ -960,6 +960,7 @@ public class FrmBill extends EntityNoName
 			attr.setMyDataType(DataType.AppDateTime);
 			attr.setUIContralType(UIContralType.TB);
 			attr.setLGType(FieldTypeS.Normal);
+			attr.setDefVal("@RDT");
 			attr.setUIVisible(true);
 			attr.setUIIsEnable(false);
 			attr.setUIIsLine (false);
@@ -974,12 +975,32 @@ public class FrmBill extends EntityNoName
 			attr.setFrmID( this.getNo());
 			attr.setHisEditType(EditType.UnDel);
 			attr.setKeyOfEn("DeptNo");
+			attr.setName("制单人部门编号");
+			attr.setMyDataType(DataType.AppString);
+			attr.setUIContralType(UIContralType.TB);
+			attr.setLGType(FieldTypeS.Normal);
+			attr.setDefVal("@WebUser.DeptNo");
+			attr.setUIVisible(false);
+			attr.setUIIsEnable(false);
+			attr.setMinLen(0);
+			attr.setMaxLen(100);
+			attr.setIdx(-1);
+			attr.setGroupID(gfID);
+			attr.Insert();
+		}
+		if (attrs.contains(this.getNo() + "_DeptName") == false)
+		{
+			/* 创建人部门 */
+			MapAttr attr = new MapAttr();
+			attr.setFrmID( this.getNo());
+			attr.setHisEditType(EditType.UnDel);
+			attr.setKeyOfEn("DeptName");
 			attr.setName("制单人部门");
 			attr.setMyDataType(DataType.AppString);
 			attr.setUIContralType(UIContralType.TB);
 			attr.setLGType(FieldTypeS.Normal);
-
-			attr.setUIVisible(false);
+			attr.setDefVal("@WebUser.DeptName");
+			attr.setUIVisible(true);
 			attr.setUIIsEnable(false);
 			attr.setMinLen(0);
 			attr.setMaxLen(100);
@@ -1003,6 +1024,26 @@ public class FrmBill extends EntityNoName
 			attr.setUIIsEnable(false);
 			attr.setMinLen(0);
 			attr.setMaxLen(100);
+			attr.setIdx(-1);
+			attr.setGroupID(gfID);
+			attr.Insert();
+		}
+		if (attrs.contains(this.getNo() + "_PRI") == false)
+		{
+			/* 创建人名称 */
+			MapAttr attr = new MapAttr();
+			attr.setFrmID( this.getNo());
+			attr.setHisEditType(EditType.UnDel);
+			attr.setKeyOfEn("PRI");
+			attr.setName("优先级");
+			attr.setMyDataType(DataType.AppInt);
+			attr.setUIContralType(UIContralType.TB);
+			attr.setLGType(FieldTypeS.Normal);
+
+			attr.setUIVisible(false);
+			attr.setUIIsEnable(false);
+			attr.setMinLen(0);
+			attr.setMaxLen(50);
 			attr.setIdx(-1);
 			attr.setGroupID(gfID);
 			attr.Insert();

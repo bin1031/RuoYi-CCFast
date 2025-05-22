@@ -23,7 +23,7 @@ public class SQLPort {
         //根据部门获得人员
         if (mark.equals("Port_EmpsByDeptNo") == true)
         {
-            if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+            if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.SAAS)
                 return " SELECT B.No  AS No,B.Name AS Name FROM port_deptemp a, Port_Emp B  where A.FK_Emp=B.No and A.FK_Dept ='" + key + "' Order By B.Idx ";
             else
                 return "SELECT UserID as No,Name FROM Port_Emp WHERE FK_Dept='" + key + "' Order By Idx ";
@@ -31,7 +31,7 @@ public class SQLPort {
         //搜索人员账号
         if (mark.equals("Port_EmpSearchKey") == true)
         {
-            if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+            if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.SAAS)
                 return " SELECT B.No,B.Name FROM port_deptemp a, Port_Emp B WHERE A.FK_Emp=B.No AND Name LIKE '%" + key + "%' Order By B.Idx  ";
             else
                 return "SELECT UserID as No,Name FROM Port_Emp WHERE Name LIKE '%" + key + "%' AND OrgNo='" + WebUser.getOrgNo() + "' Order By Idx ";
@@ -86,7 +86,7 @@ public class SQLPort {
         //设置二级管理员 GPN_Adminer 选择管理员
         if (mark.equals("Port_SelectAdminer"))
         {
-            return "SELECT No,Name,ParentNo FROM Port_Dept WHERE ParentNo=='" + key + "' OR No='" + key + "' UNION  SELECT No,Name,ParentNo FROM Port_Dept WHERE ParentNo IN ( SELECT No FROM Port_Dept WHERE ParentNo='" + key + "' OR No='" + key +"'";
+            return "SELECT No,Name,ParentNo FROM Port_Dept WHERE ParentNo='" + key + "' OR No='" + key + "' UNION  SELECT No,Name,ParentNo FROM Port_Dept WHERE ParentNo IN ( SELECT No FROM Port_Dept WHERE ParentNo='" + key + "' OR No='" + key +"')";
         }
         //设置二级管理员 GPN_Adminer 选择管理员
         if (mark.equals("Port_AdminerEmpByDept"))
@@ -103,6 +103,21 @@ public class SQLPort {
         if (mark.equals("Port_TreeDept"))
         {
             return "SELECT No,Name,ParentNo FROM Port_Dept Order By ParentNo, Idx";
+        }
+        //Org.cs beforeUpdateInsertAction方法使用
+        if (mark.equals("Port_Users") == true)
+        {
+            return "SELECT COUNT(*) AS a FROM Port_Emp WHERE OrgNo='" + WebUser.getOrgNo() + "'";
+        }
+        //Org.cs beforeUpdateInsertAction方法使用
+        if (mark.equals("Port_Depts") == true)
+        {
+            return "SELECT COUNT(*) AS a FROM Port_Dept WHERE OrgNo='" + WebUser.getOrgNo() + "'";
+        }
+        //HuiQian 会签 增加会签人
+        if (mark.equals("Port_HuiQianEmp") == true)
+        {
+            return "SELECT A." + bp.sys.base.Glo.getUserNo() + ", A.Name, a.FK_Dept FROM Port_Emp A, Port_DeptEmpStation B WHERE a.No = B.FK_Emp AND B.FK_Station = '" + key + "'";
         }
         return null;
     }

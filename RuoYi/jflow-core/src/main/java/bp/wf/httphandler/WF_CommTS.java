@@ -1631,7 +1631,13 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 		dbRoles.Retrieve(DBRoleAttr.FrmID,this.getEnName(),DBRoleAttr.DBRole,"ShowAttrs",DBRoleAttr.IsEnable,1);
 		return CheckDB(dbRoles);
 	}
-
+	public final String Entity_DBRoleMethods() throws Exception {
+		if(DataType.IsNullOrEmpty(this.getEnName())==true)
+			return "";
+		DBRoles dbRoles = new DBRoles();
+		dbRoles.Retrieve(DBRoleAttr.FrmID,this.getEnName(),DBRoleAttr.DBRole,"ShowMethod",DBRoleAttr.IsEnable,1);
+		return CheckDB(dbRoles);
+	}
 	private String CheckDB(DBRoles dbRoles) throws Exception {
 		if (dbRoles.size() == 0)
 			return "";
@@ -1642,14 +1648,20 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 		 en  = dbRoles.GetEntityByKey(DBRoleAttr.MarkID,"Adminer") ;
 		if(en !=null && WebUser.getNo().equals("admin"))
 			return "";
-		en =  dbRoles.GetEntityByKey(DBRoleAttr.MarkID,"Admin2") ;
-		if(en!=null && WebUser.getIsAdmin())
-			return "";
 		String keyOfEns = ",";
 		for (DBRole dbRole : dbRoles.ToJavaList())
 		{
 			String strs = ","+dbRole.getDocs()+",";
 			String sql = "";
+			//二级管理员
+			if (dbRole.getMarkID().equals("Admin2") == true)
+			{
+				if (WebUser.getIsAdmin() == true)
+				{
+					keyOfEns += dbRole.GetValStringByKey("Objs") + ",";
+					break;
+				}
+			}
 			//如果是部门.
 			if (dbRole.getMarkID().equals("ByDepts") == true)
 			{

@@ -1,5 +1,7 @@
 package bp.ccbill;
 
+import bp.da.DBAccess;
+import bp.da.DataTable;
 import bp.da.DataType;
 import bp.en.*;
 import bp.sys.*;
@@ -279,6 +281,8 @@ public class DBList extends EntityNoName
 		map.AddTBString(DBListAttr.MainTable, null, "列表数据源主表", false, false, 0, 50, 20, false);
 		map.AddTBString(DBListAttr.MainTablePK, null, "列表数据源主表主键", false, false, 0, 50, 20, false);
 		map.AddTBString(MapDataAttr.ExpCount, null, "列表总数", false, false, 0, 600, 20, true);
+		map.AddTBString("Tag0", null, "实体查询表达式", false, false, 0, 600, 20, true);
+
 		///#endregion 数据源.
 
 			///#region 外观.
@@ -630,5 +634,30 @@ public class DBList extends EntityNoName
 
 			///#endregion 补充上流程字段。
 
+	}
+
+	public final String GetTrees(String parentNo){
+		String expList = this.getExpList();
+		expList = expList.replace("~","'");
+		expList = expList.replace("@KEY","@Key").replace("@key","@Key");
+		expList = expList.replace("@Key",parentNo);
+		DataTable dt = DBAccess.RunSQLReturnTable(expList);
+		return bp.tools.Json.ToJson(dt);
+	}
+	public final String GetEns(String nodeID){
+		String expEn = this.getExpEn();
+		expEn = expEn.replace("~","'");
+		expEn = expEn.replace("@KEY","@Key").replace("@key","@Key");
+		expEn = expEn.replace("@Key",nodeID);
+		DataTable dt = DBAccess.RunSQLReturnTable(expEn);
+		return bp.tools.Json.ToJson(dt);
+	}
+	public final String GetSearchEns(String keyWord){
+		String expEn = this.GetValStrByKey("Tag0","");
+		expEn = expEn.replace("~","'");
+		expEn = expEn.replace("@KEY","@Key").replace("@key","@Key");
+		expEn = expEn.replace("@Key",keyWord);
+		DataTable dt = DBAccess.RunSQLReturnTable(expEn);
+		return bp.tools.Json.ToJson(dt);
 	}
 }

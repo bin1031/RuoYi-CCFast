@@ -56,6 +56,19 @@ public class SQLFlow {
         {
             return "SELECT WorkID AS No,Title AS Name FROM wf_generworkflow WHERE TodoEmps LIKE '%" + key + "%' AND (WFState=2 OR WFState=5)";
         }
+        //Org.cs beforeUpdateInsertAction方法使用
+        if (mark.equals("Flow_FlowNums") == true)
+        {
+            return "SELECT COUNT(*) AS a FROM WF_Flow WHERE OrgNo='" + WebUser.getOrgNo()  + "'";
+        }
+        if (mark.equals("Flow_GWFS") == true)
+        {
+            return "SELECT COUNT(*) AS a FROM WF_GenerWorkFlow WHERE OrgNo='" + WebUser.getOrgNo()  + "' AND WFState!=3";
+        }
+        if (mark.equals("Flow_GWFSOver") == true)
+        {
+            return "SELECT COUNT(*) AS a FROM WF_GenerWorkFlow WHERE OrgNo='" + WebUser.getOrgNo()  + "' AND WFState=3";
+        }
         return null;
     }
     //单流程管理员大屏类的sql.

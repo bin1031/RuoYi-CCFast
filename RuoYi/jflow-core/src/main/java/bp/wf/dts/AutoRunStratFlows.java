@@ -457,7 +457,11 @@ public class AutoRunStratFlows extends Method
 			if (StringHelper.isNullOrEmpty(startDT) == false)
 			{
 				/*如果设置了发起时间,就检查当前时间是否与现在的时间匹配.*/
-				if (LocalDateTime.now().compareTo(LocalDateTime.parse(startDT)) < 0)
+				DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+				String dateTimeString = LocalDateTime.now().format(formatter);
+				LocalDateTime dateTime1 = LocalDateTime.parse(dateTimeString,formatter);
+				LocalDateTime dateTime2 = LocalDateTime.parse(startDT,formatter);
+				if (dateTime1.compareTo(dateTime2) < 0)
 				{
 					continue;
 				}

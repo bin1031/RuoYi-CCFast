@@ -1809,6 +1809,8 @@ public class FindWorker
 			if (dt.Rows.size() == 0 || DataType.IsNullOrEmpty(leaderNo) == true)
 			{
 				//如果没有找到,就到父节点去找.
+				if(deptNo.equals("0"))
+					throw new Exception("err@按照 [发送人的上级部门的负责人] 计算接收人的时候出现错误，当前的部门已经是顶级部门获取不到上级部门的负责人");
 				Dept pDept = new Dept(deptNo);
 				sql = "SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No='" + pDept.getNo() + "'";
 				dt = DBAccess.RunSQLReturnTable(sql);

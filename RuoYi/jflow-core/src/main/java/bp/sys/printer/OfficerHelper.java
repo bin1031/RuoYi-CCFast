@@ -50,18 +50,41 @@ public class OfficerHelper {
                 //主表字段格式： MetaData$Bill_VSTO1.xingming           (frmid.字段key)
                 //从表字段格式：
                 //第一行标题：MetaCol$Bill_VSTO1CongBiao.1.BeiZhu   (frmid从表key.index.字段key 从1开始，1是标题不用处理 从2开始)
-                //第二行开始：MetaData$Bill_VSTO1CongBiao.1.BeiZhu   (frmid从表key.index.字段key 从1开始，1是标题不用处理 从2开始)
+                //第二行开始：MetaData$Bill_VSTO1CongBiao.2.BeiZhu   (frmid从表key.index.字段key 从1开始，1是标题不用处理 从2开始)
                 String tag = sdt.getTag();
                 String content = sdt.getContentText();
 //                System.out.println(title + ": " + tag + ": " + content);
                 //主从表字段
                 if(tag.startsWith("MetaData")){
                     String[] tagArr=tag.replace("MetaData$","").split("\\.");
+                    String mapKey="";
                     //从表
                     if(tagArr.length==3){
+                        mapKey=tagArr[0]+"_"+tagArr[2];
                         content=getWordTagDtlsValue(tagArr);
                     }else{//主表
+                        mapKey=tagArr[0]+"_"+tagArr[1];
                         content=getWordTagValue(tagArr);
+                    }
+                    //枚举的判断
+                    //枚举的判断
+                    MapAttr attr = new MapAttr();
+                    attr.setMyPK(mapKey);
+                    if(attr.RetrieveFromDBSources()==1){
+                        String uibindkey = attr.getUIBindKey();
+                        if (uibindkey != null && !uibindkey.equals(""))
+                        {
+                            bp.sys.SysEnums myee = new SysEnums(uibindkey);
+                            for (SysEnum e : myee.ToJavaList())
+                            {
+                                String lab = e.getLab();
+                                int IntKey = e.getIntKey();
+                                if (String.valueOf(IntKey).equals(content))
+                                {
+                                    content=lab;
+                                }
+                            }
+                        }
                     }
                 }else if(tag.startsWith("MetaCol")){  //从表标题 不用处理
 
@@ -107,7 +130,7 @@ public class OfficerHelper {
     }
     //获取从表字段内容
     //第一行标题：MetaCol$Bill_VSTO1CongBiao.1.BeiZhu   (frmid从表key.index.字段key 从1开始，1是标题不用处理 从2开始)
-    //第二行开始：MetaData$Bill_VSTO1CongBiao.1.BeiZhu   (frmid从表key.index.字段key 从1开始，1是标题不用处理 从2开始)
+    //第二行开始：MetaData$Bill_VSTO1CongBiao.2.BeiZhu   (frmid从表key.index.字段key 从1开始，1是标题不用处理 从2开始)
     private  String getWordTagDtlsValue(String[] tagArr){
         try{
             String no=tagArr[0];
@@ -142,27 +165,42 @@ public class OfficerHelper {
         }
         return "";
     }
+    public final boolean DtlMapContainsKey(HashMap<String, ArrayList<String>> DtlMap, String key)
+    {
+        // 遍历键
+        for (Map.Entry<String, ArrayList<String>> entry : DtlMap.entrySet()) {
+           if(entry.getKey().startsWith(key)){
+               return true;
+            };
+        }
+        return false;
+    }
     public final String EnumKey(HashMap<String, SysEnums> EnumMap, String key, String val)
     {
         //枚举字段
         if (EnumMap.containsKey(key))
         {
             SysEnums Enums = EnumMap.get(key);
+            String rstr="";
             for (SysEnum e : Enums.ToJavaList())
             {
                 String lab = e.getLab();
                 int IntKey = e.getIntKey();
                 if (String.valueOf(IntKey).equals(val))
                 {
-                    return lab;
+                    rstr= lab;
                 }
             }
+            if(rstr.equals(""))
+            {
+                return val;
+            }
+            return rstr;
         }
         else
         {
             return val;
         }
-        return "";
     }
 
     public final void MakeExcelFile(String frmID, String templateFile, FrmPrintTemplate template, long workID) throws Exception {
@@ -226,14 +264,23 @@ public class OfficerHelper {
                         DtlMap.put(DtlMapKe, list);
                     }
                     //枚举的判断
-//                    MapAttr attr = new MapAttr(DtlName + "_" + key);
-//                    attr.RetrieveFromDBSources();
-//                    String uibindkey = attr.getUIBindKey();
-//                    if (uibindkey != null && !uibindkey.equals(""))
-//                    {
-//                        bp.sys.SysEnums myee = new SysEnums(uibindkey);
-//                        EnumMap.put(CellID, myee);
-//                    }
+                    MapAttr attr = new MapAttr();
+                    //从表key的最后 有索引值，需要特殊处理
+                    if(DtlMapContainsKey(DtlMap,DtlName)){
+                        attr.setMyPK(DtlName + "_" + key.substring(0,key.length()-1));
+                    }else{
+                        attr.setMyPK(DtlName + "_" + key);
+                    }
+
+                    if(attr.RetrieveFromDBSources()==1){
+                        String uibindkey = attr.getUIBindKey();
+                        if (uibindkey != null && !uibindkey.equals(""))
+                        {
+                            bp.sys.SysEnums myee = new SysEnums(uibindkey);
+                            EnumMap.put(CellID, myee);
+                        }
+                    }
+
 
                 }
             }
@@ -258,7 +305,7 @@ public class OfficerHelper {
                 }
                 //获取值.
                 String val = this.HisDB.HisDBEles.GetValByKey(attrFrmID, attrKey).AttrValue.toString();
-//                val = EnumKey(EnumMap, cellID, val);
+                val = EnumKey(EnumMap, cellID, val);
                 // 获取命名范围的单元格 例子：Sheet1!$E$43
                 String range = namedRange.getRefersToFormula();
                 //$E$43
@@ -296,26 +343,17 @@ public class OfficerHelper {
                 //字段重复次数
                 int dtlfieldCount = DtlFieldCount(list);
                 int vsindex = 1;
-                //根据行数和字段重复次数获取excel中占用的行数
-                int dtlCountFieldCount=dtable.Rows.size()/dtlfieldCount;
-                for(int i=0;i<=dtlCountFieldCount;i++) {
-                    //不能超过选择的总行数
-                    if (vsindex > (eindex - sindex))
-                    {
-                        break;
-                    }
 
-                    for(int j=0;j<dtlfieldCount;j++) {
-                        String strj=j+"";
-                        //从第几行取数据
-                        int rindex=i+i*(dtlfieldCount-1)+j;
-                        //不能超过从表数据行数
-                        if(rindex>dtable.Rows.size()-1)
-                        {
+                //以列的形式(从上到下)填充从表数据start
+//                最大行数
+                int scount=(eindex - sindex);
+                for(int i=0;i<=dtlfieldCount;i++) {
+                    for(int j=i*scount;j<(i+1)*scount;j++) {
+                        if (j >= dtable.Rows.size()) {
                             break;
                         }
-
-                        for (String str : list) //CanYuRenEmail0@$s$10  CanYuRenEmail1@$s$10  CanYuRenEmail2@$s$10
+                        String strj = i +1+ "";
+                        for (String str : list) //CanYuRenEmail1@$s$10
                         {
                             String key = str.split("@")[0];
                             //获取从表字段key
@@ -325,64 +363,81 @@ public class OfficerHelper {
                             if(!strj.equals(nindex)){
                                 continue;
                             }
-                            //Console.WriteLine($"Key = {key}"
                             String vkey = str.split("@")[1].split("\\$")[1];
                             String vindexStr = str.split("@")[1].split("\\$")[2];
+                            String value= dtable.Rows.get(j).getValue(nkey).toString();
                             int vindex = Integer.parseInt(vindexStr);
-                            if (eindex >= (vindex + vsindex))
-                            {
-//                            value = EnumKey(EnumMap, name + "." + key, value);
-
-                               String value= dtable.Rows.get(rindex).getValue(nkey).toString();
-                                //列
-                                int cellColindex = getLetterIndex(vkey.charAt(0));
-                                //行
-                                int cellRowindex = vindex + vsindex-1;
-                                // 获取指定单元格（例如：第一行第一列，即A1）
-                                Row wrow = worksheet.getRow(cellRowindex); // 获取行
-                                Cell cell = wrow.getCell(cellColindex); // 获取列
-                                // 修改单元格的值
-                                cell.setCellValue(value);
-                            }
-                        }
+                            value = EnumKey(EnumMap, name+"."+ key, value);
+                             //列
+                             int cellColindex = getLetterIndex(vkey.charAt(0));
+                             //行
+                             int cellRowindex = vindex+j;
+                            // 获取指定单元格（例如：第一行第一列，即A1）
+                             Row wrow = worksheet.getRow(cellRowindex); // 获取行
+                             Cell cell = wrow.getCell(cellColindex);   // 获取列
+                            // 修改单元格的值
+                             cell.setCellValue(value);
+                         }
                     }
-                    vsindex = vsindex++;
                 }
+                //以列的形式(从上到下)填充从表数据end
 
-//                for (DataRow row : dtable.Rows)
-//                {
-//                    //已超过区域
+
+                //以行的形式(从左往右)填充从表数据start
+                //根据行数和字段重复次数获取excel中占用的行数
+//                int dtlCountFieldCount=dtable.Rows.size()/dtlfieldCount;
+//                for(int i=0;i<=dtlCountFieldCount;i++) {
+//                    //不能超过选择的总行数
 //                    if (vsindex > (eindex - sindex))
 //                    {
 //                        break;
 //                    }
-//                    for (String str : list) //CanYuRenEmail@$s$10
-//                    {
-//                        String key = str.split("@")[0];
-//                        key=key.substring(0,key.length()-2);
-//                        //Console.WriteLine($"Key = {key}"
-//                        String vkey = str.split("@")[1].split("\\$")[1];
-//                        String vindexStr = str.split("@")[1].split("\\$")[2];
-//                        int vindex = Integer.parseInt(vindexStr);
-//                        String value = row.get(key).toString();
-//                        int nkey = vindex + vsindex;
-//                        if (eindex >= (vindex + vsindex))
+//
+//                    for(int j=0;j<dtlfieldCount;j++) {
+//                        String strj=j+"";
+//                        //从第几行取数据
+//                        int rindex=i+i*(dtlfieldCount-1)+j;
+//                        //不能超过从表数据行数
+//                        if(rindex>dtable.Rows.size()-1)
 //                        {
+//                            break;
+//                        }
+//
+//                        for (String str : list) //CanYuRenEmail0@$s$10  CanYuRenEmail1@$s$10  CanYuRenEmail2@$s$10
+//                        {
+//                            String key = str.split("@")[0];
+//                            //获取从表字段key
+//                            String nkey=key.substring(0,key.length()-1);
+//                            //获取从表字段重复索引值
+//                            String nindex=key.substring(key.length()-1);
+//                            if(!strj.equals(nindex)){
+//                                continue;
+//                            }
+//                            //Console.WriteLine($"Key = {key}"
+//                            String vkey = str.split("@")[1].split("\\$")[1];
+//                            String vindexStr = str.split("@")[1].split("\\$")[2];
+//                            int vindex = Integer.parseInt(vindexStr);
+//                            if (eindex >= (vindex + vsindex))
+//                            {
 ////                            value = EnumKey(EnumMap, name + "." + key, value);
-//                            //列
-//                            int cellColindex = getLetterIndex(vkey.charAt(0));
-//                            //行
-//                            int cellRowindex = nkey-1;
-//                            // 获取指定单元格（例如：第一行第一列，即A1）
-//                            Row wrow = worksheet.getRow(cellRowindex); // 获取行
-//                            Cell cell = wrow.getCell(cellColindex); // 获取列
-//                            // 修改单元格的值
-//                            cell.setCellValue(value);
+//
+//                               String value= dtable.Rows.get(rindex).getValue(nkey).toString();
+//                                //列
+//                                int cellColindex = getLetterIndex(vkey.charAt(0));
+//                                //行
+//                                int cellRowindex = vindex + vsindex-1;
+//                                // 获取指定单元格（例如：第一行第一列，即A1）
+//                                Row wrow = worksheet.getRow(cellRowindex); // 获取行
+//                                Cell cell = wrow.getCell(cellColindex); // 获取列
+//                                value = EnumKey(EnumMap, name+"_"+ nkey, value);
+//                                // 修改单元格的值
+//                                cell.setCellValue(value);
+//                            }
 //                        }
 //                    }
-//                    vsindex++;
+//                    vsindex = vsindex++;
 //                }
-
+                //以行的形式(从左往右)填充从表数据end
             }
             // 保存修改
             FileOutputStream out = new FileOutputStream(templateFile);

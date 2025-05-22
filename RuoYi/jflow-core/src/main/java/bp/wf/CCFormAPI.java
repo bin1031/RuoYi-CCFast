@@ -369,49 +369,7 @@ public class CCFormAPI extends Dev2Interface
 		MapData md = new MapData(frmID);
 		Map map = md.GenerHisMap();
 
-		Entity en = null;
-		if (map.getAttrs().contains("OID") == true) {
-			//实体.
-			GEEntityOID wk = new GEEntityOID(frmID);
-			wk.setOID(Integer.parseInt(pkval.toString()));
-			if (wk.RetrieveFromDBSources() == 0)
-				wk.Insert();
 
-			ExecEvent.DoFrm(md, EventListFrm.FrmLoadBefore, wk, null);
-			en = wk;
-		}
-
-		if (map.getAttrs().contains("MyPK") == true) {
-			//实体.
-			GEEntityMyPK wk = new GEEntityMyPK(frmID);
-			wk.setMyPK(pkval.toString());
-			if (wk.RetrieveFromDBSources() == 0)
-				wk.Insert();
-			ExecEvent.DoFrm(md, EventListFrm.FrmLoadBefore, wk, null);
-			en = wk;
-		}
-
-         //加载事件.
-
-        //把参数放入到 En 的 Row 里面。
-		if (DataType.IsNullOrEmpty(atParas) == false) {
-			AtPara ap = new AtPara(atParas);
-			for(String key : ap.getHisHT().keySet())
-			{
-				switch (key) {
-					case "FrmID":
-					case "FK_MapData":
-						continue;
-					default:
-						break;
-				}
-
-				if (en.getRow().containsKey(key) == true) //有就该变.
-					en.getRow().SetValByKey(key, ap.GetValStrByKey(key));
-				else
-					en.getRow().SetValByKey(key, ap.GetValStrByKey(key));//增加他.
-			}
-		}
 
         //属性.
 		MapExt me = null;
@@ -430,17 +388,24 @@ public class CCFormAPI extends Dev2Interface
 		dt = DBAccess.RunSQLReturnTable(sql);
 		dt.TableName = "Sys_MapAttr";
 		myds.Tables.add(dt);
-
-		if(md.getEntityType()==EntityType.SingleFrm){
+		String oid = pkval.toString();
+		//if(md.getEntityType()==EntityType.SingleFrm){
 			GenerWorkFlow gwf = new GenerWorkFlow(Integer.parseInt(pkval.toString()));
 			Node nd = new Node(gwf.getNodeID());
+			Flow flow = nd.getHisFlow();
 			FrmNode frmNode = new FrmNode();
 			if (nd.getHisFormType() == NodeFormType.RefOneFrmTree
-					|| nd.getHisFormType() == NodeFormType.FoolTruck) {
+				|| nd.getHisFormType() == NodeFormType.SheetTree
+					|| nd.getHisFormType() == NodeFormType.FoolTruck
+			|| flow.getFlowDevModel() == FlowDevModel.JiJian) {
 
-				int count = frmNode.Retrieve(FrmNodeAttr.FK_Frm, nd.getNodeFrmID(), FrmNodeAttr.FK_Node, nd.getNodeID());
+				int count = frmNode.Retrieve(FrmNodeAttr.FK_Frm, md.getNo(), FrmNodeAttr.FK_Node, nd.getNodeID());
 				if (count == 0)
 					frmNode.setItIsEnableLoadData(true);
+				if (frmNode.getWhoIsPK() == WhoIsPK.PWorkID)
+					oid = String.valueOf(gwf.getPWorkID());
+				if(frmNode.getWhoIsPK() == WhoIsPK.FID)
+					oid = String.valueOf(gwf.getFID());
 				if (count != 0 && frmNode.getFrmSln() == FrmSln.Self) {
 					FrmFields fls = new FrmFields(nd.getNodeFrmID(), frmNode.getNodeID());
 					for(FrmField item : fls.ToJavaList())
@@ -479,8 +444,50 @@ public class CCFormAPI extends Dev2Interface
 					}
 				}
 			}
+		//}
+		Entity en = null;
+		if (map.getAttrs().contains("OID") == true) {
+			//实体.
+			GEEntityOID wk = new GEEntityOID(frmID);
+			wk.setOID(Integer.parseInt(oid));
+			if (wk.RetrieveFromDBSources() == 0)
+				wk.Insert();
+
+			ExecEvent.DoFrm(md, EventListFrm.FrmLoadBefore, wk, null);
+			en = wk;
 		}
 
+		if (map.getAttrs().contains("MyPK") == true) {
+			//实体.
+			GEEntityMyPK wk = new GEEntityMyPK(frmID);
+			wk.setMyPK(pkval.toString());
+			if (wk.RetrieveFromDBSources() == 0)
+				wk.Insert();
+			ExecEvent.DoFrm(md, EventListFrm.FrmLoadBefore, wk, null);
+			en = wk;
+		}
+
+		//加载事件.
+
+		//把参数放入到 En 的 Row 里面。
+		if (DataType.IsNullOrEmpty(atParas) == false) {
+			AtPara ap = new AtPara(atParas);
+			for(String key : ap.getHisHT().keySet())
+			{
+				switch (key) {
+					case "FrmID":
+					case "FK_MapData":
+						continue;
+					default:
+						break;
+				}
+
+				if (en.getRow().containsKey(key) == true) //有就该变.
+					en.getRow().SetValByKey(key, ap.GetValStrByKey(key));
+				else
+					en.getRow().SetValByKey(key, ap.GetValStrByKey(key));//增加他.
+			}
+		}
         //增加从表信息.
 		sql = "SELECT * FROM Sys_MapDtl WHERE FK_MapData='" + frmID + "' ";
 		dt = DBAccess.RunSQLReturnTable(sql);
@@ -640,18 +647,18 @@ public class CCFormAPI extends Dev2Interface
 					qo = new QueryObject(dtls);
 					switch (dtl.getDtlOpenType()) {
 						case ForEmp:  // 按人员来控制.
-							qo.AddWhere(GEDtlAttr.RefPK, pkval);
+							qo.AddWhere(GEDtlAttr.RefPK, oid);
 							qo.addAnd();
 							qo.AddWhere(GEDtlAttr.Rec, WebUser.getNo());
 							break;
 						case ForWorkID: // 按工作ID来控制
-							qo.AddWhere(GEDtlAttr.RefPK, pkval);
+							qo.AddWhere(GEDtlAttr.RefPK, oid);
 							break;
 						case ForPWorkID: // 按工作ID来控制
-							qo.AddWhere(GEDtlAttr.RefPK, DBAccess.RunSQLReturnValInt("SELECT PWorkID FROM WF_GenerWorkFlow WHERE WorkID=" + pkval));
+							qo.AddWhere(GEDtlAttr.RefPK, DBAccess.RunSQLReturnValInt("SELECT PWorkID FROM WF_GenerWorkFlow WHERE WorkID=" + oid));
 							break;
 						case ForFID: // 按流程ID来控制.
-							qo.AddWhere(GEDtlAttr.FID, pkval);
+							qo.AddWhere(GEDtlAttr.FID, oid);
 							break;
 					}
 				} catch(Exception ex)
@@ -660,7 +667,7 @@ public class CCFormAPI extends Dev2Interface
 				}
 			} else {
 				qo = new QueryObject(dtls);
-				qo.AddWhere(dtl.getRefPK(), pkval);
+				qo.AddWhere(dtl.getRefPK(), oid);
 			}
 
 			//条件过滤.
@@ -669,7 +676,7 @@ public class CCFormAPI extends Dev2Interface
 				qo.addAnd();
 				qo.AddWhere(strs[0], strs[1]);
 			}
-
+			qo.addOrderBy("Idx");
 			//排序.
 			if (DataType.IsNullOrEmpty(dtl.getOrderBySQLExp()) == false) {
 				qo.addOrderBy(dtl.getOrderBySQLExp());
@@ -712,7 +719,7 @@ public class CCFormAPI extends Dev2Interface
 							endtl.SetValByKey(keyOfEn, dr.getValue(0));
 							if (mapAttrs.contains(dtl.getNo() + "_" + keyOfEn + "T"))
 								endtl.SetValByKey(keyOfEn + "T", dr.getValue(1));
-							endtl.setRefPK(pkval.toString());
+							endtl.setRefPK(oid);
 							endtl.setFID(en.GetValInt64ByKey("FID"));
 							endtl.InsertAsOID(DBAccess.GenerOID(dtl.getPTable()));
 						}
@@ -737,7 +744,7 @@ public class CCFormAPI extends Dev2Interface
 					mapExtDtl.GetFullDataDtl(paras, en.GetValStringByKey("OID"));
 				}
 
-				dtDtl = GetDtlInfo(dtl, en, pkval.toString());
+				dtDtl = GetDtlInfo(dtl, en, oid);
 			}
 
 			// 为明细表设置默认值.
@@ -750,6 +757,22 @@ public class CCFormAPI extends Dev2Interface
 
 				for(DataRow dr : dtDtl.Rows)
 				  dr.setValue(attr.getKeyOfEn(),attr.getDefVal());
+			}
+
+			//将从表的子表加入进去
+			MapDtls dtlCardDtls = dtl.getMapDtls();
+			for (MapDtl mapDtlCardDtl : dtlCardDtls.ToJavaList()) {
+
+				//从表的子表数据
+				DataTable dtDtlCard = mapDtlCardDtl.ToDataTableField("Sys_MapDtl_For_DtlCard_Dtl_" + mapDtlCardDtl.getNo());
+				myds.Tables.add(dtDtlCard);
+
+				MapAttrs mapAttrsDtlCard = mapDtlCardDtl.getMapAttrs();
+				myds.Tables.add(mapAttrsDtlCard.ToDataTableField("Sys_MapAttr_For_DtlCard_Dtl_" + mapDtlCardDtl.getNo()));
+
+				GEDtls enDtls = new GEDtls(mapDtlCardDtl.getNo());
+				enDtls.RetrieveAll();
+				myds.Tables.add(enDtls.ToDataTableField("DTCardDtls_" + mapDtlCardDtl.getNo()));
 			}
 
 			dtDtl.TableName = dtl.getNo(); //edited by liuxc,2017-10-10.如果有别名，则使用别名，没有则使用No
@@ -1991,6 +2014,42 @@ public class CCFormAPI extends Dev2Interface
 
 	public static String GetDtlInfoByPage(MapDtl dtl, Entity en, String dtlRefPKVal, int pageIdx,String paras,String orderField,String orderBy) throws Exception {
 		GEDtls dtls = new GEDtls(dtl.getNo());
+		QueryObject qo = GetDtls(dtls,dtl,en,dtlRefPKVal,pageIdx,paras,orderField,orderBy);
+
+		DataTable dt = null;
+		if(pageIdx == 0){
+			qo.DoQuery();
+			dt = dtls.ToDataTableField();
+			return bp.tools.Json.ToJson(dt);
+		}
+		int pageSize = dtl.GetParaInt("PageSize");
+		if(SystemConfig.getAppCenterDBType() == DBType.MSSQL){
+			String sql = qo.getSQL();
+			int top = pageSize * (pageIdx - 1);
+			sql = sql.replace("TOP 99999"," ");
+			sql+="  offset "+top+" rows fetch next "+pageSize+" rows only";
+			Paras myParas = qo.getMyParas();
+			myParas.SQL = sql;
+			dt = DBAccess.RunSQLReturnTable(myParas);
+			dt.TableName="DT";
+		}else{
+			qo.DoQuery("OID",pageSize,pageIdx);
+			dt = dtls.ToDataTableField("DT");
+		}
+		DataTable dtCount = new DataTable("Count");
+		dtCount.Columns.Add("Number");
+		DataRow dr = dtCount.NewRow();
+		dr.setValue(0,qo.GetCount());
+		dtCount.Rows.add(dr);
+		DataSet ds = new DataSet();
+		ds.Tables.add(dt);
+		ds.Tables.add(dtCount);
+		return bp.tools.Json.ToJson(ds);
+
+	}
+
+	public static QueryObject GetDtls(GEDtls dtls,MapDtl dtl, Entity en, String dtlRefPKVal, int pageIdx,String paras,String orderField,String orderBy) throws Exception {
+
 		QueryObject qo = new QueryObject(dtls);
 		switch (dtl.getDtlOpenType())
 		{
@@ -2090,36 +2149,7 @@ public class CCFormAPI extends Dev2Interface
 				qo.addOrderBy("Idx,OID");
 			}
 		}
-
-		DataTable dt = null;
-		if(pageIdx == 0){
-			qo.DoQuery();
-			dt = dtls.ToDataTableField();
-			return bp.tools.Json.ToJson(dt);
-		}
-		int pageSize = dtl.GetParaInt("PageSize");
-		if(SystemConfig.getAppCenterDBType() == DBType.MSSQL){
-			String sql = qo.getSQL();
-			int top = pageSize * (pageIdx - 1);
-			sql = sql.replace("TOP 99999"," ");
-			sql+="  offset "+top+" rows fetch next "+pageSize+" rows only";
-			Paras myParas = qo.getMyParas();
-			myParas.SQL = sql;
-			dt = DBAccess.RunSQLReturnTable(myParas);
-			dt.TableName="DT";
-		}else{
-			qo.DoQuery("OID",pageSize,pageIdx);
-			dt = dtls.ToDataTableField("DT");
-		}
-		DataTable dtCount = new DataTable("Count");
-		dtCount.Columns.Add("Number");
-		DataRow dr = dtCount.NewRow();
-		dr.setValue(0,qo.GetCount());
-		dtCount.Rows.add(dr);
-		DataSet ds = new DataSet();
-		ds.Tables.add(dt);
-		ds.Tables.add(dtCount);
-		return bp.tools.Json.ToJson(ds);
+		return qo;
 
 	}
 	public static int GetDtlCount(MapDtl dtl, Entity en, String dtlRefPKVal, boolean isReload,String paras) throws Exception {
