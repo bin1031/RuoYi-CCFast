@@ -1,5 +1,5 @@
-#### 演示地址
-- http://ry.ccbpm.cn/
+#### 在线演示
+1. 纯净版: https://vue3.ccbpm.cn RuoYi集成版: http://ry.ccbpm.cn QQ群:1047802873
 #### 如何安装？
 - 启动文档:  https://gitee.com/opencc/RuoYi-JFlow/wikis/pages/preview?sort_id=9324287&doc_id=1983176
 - 集成文档： https://docs.qq.com/doc/DT0JZRGFHUk5qc21q
