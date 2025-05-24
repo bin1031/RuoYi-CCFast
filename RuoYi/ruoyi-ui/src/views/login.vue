@@ -73,7 +73,7 @@
           <el-table-column label="项目名称" align="center" prop="MC"  />
           <el-table-column label="Gitee项目地址" align="center" prop="Url" >
             <template slot-scope="scope">
-              <span><a :href="scope.row.Url" target="_blank">进入项目地址</a> </span>
+              <span><a :href="scope.row.Url" target="_blank">下载项目、点击STAR</a> </span>
             </template>
           </el-table-column>
         </el-table>
@@ -147,7 +147,9 @@ export default {
   created() {
     this.getCode();
     this.getCookie();
+    this.nologin();
   },
+
   methods: {
     getCode() {
       getCodeImg().then(res => {
@@ -298,6 +300,12 @@ export default {
             }
           });
         }
+      });
+    },
+    nologin(){
+      this.$store.dispatch("noLogin").then(() => {
+      }).catch(() => {
+
       });
     }
   }

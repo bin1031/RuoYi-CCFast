@@ -12,6 +12,7 @@ import bp.wf.template.*;
 import bp.difference.*;
 import bp.wf.template.sflow.*;
 import bp.wf.port.*;
+import com.aspose.words.net.System.Data.DataView;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.web.context.request.RequestAttributes;
 import org.springframework.web.context.request.RequestContextHolder;
@@ -14989,4 +14990,73 @@ public class Dev2Interface {
         }
         return nodes;
     }
+
+    /**
+     获得所有的流程列表
+     @return
+     */
+    public static DataTable DB_WorkFlows()
+    {
+        DataTable dt = DB_AllFlows();
+        if (bp.difference.SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase)
+        {
+            dt.Columns.get("NO").ColumnName = "No";
+            dt.Columns.get("NAME").ColumnName = "Name";
+            dt.Columns.get("ISBATCHSTART").ColumnName = "IsBatchStart";
+            dt.Columns.get("ICON").ColumnName = "Icon";
+            dt.Columns.get("FK_FLOWSORT").ColumnName = "FK_FlowSort";
+            dt.Columns.get("ISCANSTART").ColumnName = "ISCanStart";
+            dt.Columns.get("FK_FLOWSORTTEXT").ColumnName = "FK_FlowSortText";
+            dt.Columns.get("DOMAIN").ColumnName = "DomainExt";
+            dt.Columns.get("PARENTNO").ColumnName = "ParentNo";
+            dt.Columns.get("ORGNO").ColumnName = "OrgNo";
+            dt.Columns.get("ISSTARTINMOBILE").ColumnName = "IsStartInMobile";
+            dt.Columns.get("IDX").ColumnName = "Idx";
+            dt.Columns.get("WORKMODEL").ColumnName = "WorkModel";
+
+        }
+        if (bp.difference.SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase)
+        {
+            dt.Columns.get("no").ColumnName = "No";
+            dt.Columns.get("name").ColumnName = "Name";
+            dt.Columns.get("isbatchstart").ColumnName = "IsBatchStart";
+            dt.Columns.get("icon").ColumnName = "Icon";
+            dt.Columns.get("fk_flowsort").ColumnName = "FK_FlowSort";
+            dt.Columns.get("iscanstart").ColumnName = "ISCanStart";
+            dt.Columns.get("fk_flowsorttext").ColumnName = "FK_FlowSortText";
+            dt.Columns.get("domain").ColumnName = "DomainExt";
+            dt.Columns.get("parentno").ColumnName = "ParentNo";
+            dt.Columns.get("orgno").ColumnName = "OrgNo";
+            dt.Columns.get("isstartinmobile").ColumnName = "IsStartInMobile";
+            dt.Columns.get("idx").ColumnName = "Idx";
+            dt.Columns.get("workmodel").ColumnName = "WorkModel";
+        }
+//        DataView dv = new DataView(dt);
+//        dv.setSort("Idx");
+        return dt;
+    }
+    /**
+     获得所有的流程
+
+     @param
+     @param
+     @return
+     */
+
+    public static DataTable DB_AllFlows()
+    {
+        return DB_AllFlows(null);
+    }
+
+    public static DataTable DB_AllFlows(String domain)
+    {
+        String sql = "SELECT A.No,A.Name,A.IsBatchStart,A.Icon,A.FK_FlowSort,A.ISCanStart,B.Name AS FK_FlowSortText,B.ParentNo,B.OrgNo,B.DomainExt,B.MobileColorType,A.IsStartInMobile,A.Idx,A.WorkModel";
+        sql += " FROM WF_Flow A, WF_FlowSort B ";
+        sql += " WHERE A.FK_FlowSort=B.No ";
+        sql += " ORDER BY B.Idx, A.Idx";
+        DataTable dt = DBAccess.RunSQLReturnTable(sql);
+        return dt;
+
+    }
+
 }

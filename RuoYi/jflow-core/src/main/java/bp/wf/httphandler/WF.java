@@ -3019,6 +3019,10 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		//数据大屏
 		String PageID = this.GetRequestVal("PageID");
 		String Edit = this.GetRequestVal("Edit");
+
+		//高代码 FixedUrl
+		String FixedUrl = this.GetRequestVal("FixedUrl");
+
 		if(DataType.IsNullOrEmpty(examineMode)==true){
 			examineMode = "trackTimeMode";
 		}
@@ -3296,6 +3300,16 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		{
 			return "url@Home.htm?FK_Flow=" + flowNo;
 		}
+		//Search视图
+		if (this.getDoWhat().equals(DoWhatList.SearchDBList) == true)
+			return "url@./CCFast/CCBill/SearchDBList.htm?FrmID=" + this.getFrmID() + "&PKVal=" + this.getFrmID()+  "&Token=" + token;
+		//TreeEns视图
+		if (this.getDoWhat().equals(DoWhatList.TreeEnsDBView) == true)
+			return "url@./CCFast/DBView/TreeEnsDBView.htm?FrmID=" + this.getFrmID() + "&PKVal=" + this.getFrmID() + "&Token=" + token;
+		//SelfUrl
+		if (this.getDoWhat().equals(DoWhatList.SelfUrl) == true)
+			return "url@./SelfUrl.htm?No=" + this.getNo() + "&Token=" + token;
+
 		//HomePage.
 		if (this.getDoWhat().equals("HomePage") == true)
 		{
@@ -3310,6 +3324,12 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 				EnName = this.getEnName();
 			}
 			return "url@HomePage.htm?EnName=" + EnName;
+		}
+
+
+		//高代码  通过 FixedUrl区分高代码页面
+		if(this.getDoWhat().equals(DoWhatList.GeneralFixed) == true){
+			return "url@GeneralFixed.htm?EnName=" + this.getEnName() + "&FixedUrl=" + FixedUrl + "&SortNo=" + sortNo +"&PKVal=" + pkval  + "&Token=" + token;
 		}
 
 		//批处理。
@@ -3451,7 +3471,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 
 		//实体组件
 		if (this.getDoWhat().equals(DoWhatList.En) == true)
-			return "url@./Comm/RefFunc/En.htm?EnName="+ enName +"&PKVal=" + pkval+"&No=" + WebUser.getNo() + "&Token=" + token;
+			return "url@./Comm/RefFunc/En.htm?EnName="+ enName +"&FrmID=" + this.getFrmID() +"&PKVal=" + pkval+"&No=" + WebUser.getNo() + "&Token=" + token;
 
 		//新建组件 GPN
 		if (this.getDoWhat().equals(DoWhatList.GPN) == true)

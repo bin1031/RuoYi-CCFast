@@ -258,12 +258,6 @@
     "filePath": "src/CCFast/GPM/CCMenu/GPN_Menu.ts"
   },
   {
-    "classId": "GPN_MenuRuoYi",
-    "pageTitle": "新建菜单",
-    "className": "GPN_MenuRuoYi",
-    "filePath": "src/CCFast/GPM/CCMenu/third/GPN_MenuRuoYi.ts"
-  },
-  {
     "classId": "GPN_MenuToSystem",
     "pageTitle": "菜单迁移到其他系统",
     "className": "GPN_MenuToSystem",
@@ -886,6 +880,12 @@
     "pageTitle": "调整",
     "className": "GPN_ReSend",
     "filePath": "src/WF/TSClass/FlowData/GPN_ReSend.ts"
+  },
+  {
+    "classId": "GPN_SelectEmps",
+    "pageTitle": "选择会签人员",
+    "className": "GPN_SelectEmps",
+    "filePath": "src/WF/WorkOpt/GPN_SelectEmps.ts"
   },
   {
     "classId": "GPN_StartDocFlow",

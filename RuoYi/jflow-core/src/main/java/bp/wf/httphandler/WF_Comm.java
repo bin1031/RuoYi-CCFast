@@ -43,6 +43,7 @@ import bp.difference.*;
 import bp.wf.template.FlowSort;
 import bp.wf.template.FlowSortAttr;
 import bp.wf.template.SysFormTree;
+import bp.wf.template.frm.MapFrmExcel;
 import com.aspose.words.FieldNext;
 import net.sf.json.JSONObject;
 import org.springframework.web.multipart.MultipartFile;
@@ -2146,26 +2147,25 @@ aaa	 @return
 	/// <returns></returns>
 	public String GetFrmVstoFile() throws Exception {
 
-		String nodeId = this.GetRequestVal("nodeId");
-		if(DataType.IsNullOrEmpty(nodeId)){
+		String frmID = this.GetRequestVal("frmID");
+		if(DataType.IsNullOrEmpty(frmID)){
 			return "err@参数不能为空";
 		}
+		RefObject<byte[]> bytes = new RefObject<>(null);
+
 		int workId = this.GetValIntFromFrmByKey("workId");
-		Node nd = new Node(nodeId);
-		Work wk = nd.getHisWork();
-		wk.setOID(workId);
-		int count=wk.RetrieveFromDBSources();
-		if(count<1){
-			return "err@表单数据不存在";
-		}
-		byte[]  bytes = wk.GetFileFromDB("DBFile", "");
-		if (bytes == null) {
+
+		MapData md = new MapData(frmID);
+
+		md.ExcelGenerFile(workId+"", bytes, MapDataAttr.VSTOExcelFile);
+
+		if (bytes.argvalue == null) {
 			return "请先填写表单";
 		}
 		String fileName = DBAccess.GenerGUID() + ".xlsx";
 
 		String frmVSTOTemplateFilePath = SystemConfig.getPathOfTemp() + "" + fileName;
-		DataType.getFileByBytes(bytes,frmVSTOTemplateFilePath);
+		DataType.getFileByBytes(bytes.argvalue,frmVSTOTemplateFilePath);
 		return frmVSTOTemplateFilePath;
 
 	}

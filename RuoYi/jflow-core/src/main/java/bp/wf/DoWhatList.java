@@ -34,6 +34,11 @@ public class DoWhatList
 	 */
 	public static final String Dtl = "Dtl";
 
+	/**
+	 * 高代码 Fixed
+	 */
+	public static final String GeneralFixed = "GeneralFixed";
+
 	public static final String Emps = "Emps";
 	public static final String EmpWorks = "EmpWorks";
 	public static final String MyFlow = "MyFlow";
@@ -106,4 +111,14 @@ public class DoWhatList
 	 * 消息
 	 */
 	public static final String Message = "Message";
+
+	/**
+	 * 实体数据源
+	 */
+	public static final String SearchDBList = "SearchDBList";
+	public static final String TreeEnsDBView = "TreeEnsDBView";
+	/**
+	 * 自定义链接
+	 */
+	public static final String SelfUrl = "SelfUrl";
 }

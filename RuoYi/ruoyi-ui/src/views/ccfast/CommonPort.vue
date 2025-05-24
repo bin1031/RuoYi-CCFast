@@ -18,7 +18,14 @@ import {
   EntityBill_Search,
   Flow_Search,
   Menu_Admin_Orgs,
-  Menu_Admin_DBSrc, EntityNoName_Search, MySettingMenu, RptWhiteView, FixedUrl_Search, DataVUrl_Search,LcUrl_Search
+  Menu_Admin_DBSrc,
+  EntityNoName_Search,
+  MySettingMenu,
+  RptWhiteView,
+  FixedUrl_Search,
+  DataVUrl_Search,
+  LcUrl_Search,
+  LcUrl_SelfUrl, GLDBViewUrl_SelfUrl, TreeEnsDBViewUrl_SelfUrl, SearchBillViewUrl_SelfUrl
 } from '@/Toolkit/Dev2UrlInterface';
 import {getRequestParams} from "@/utils/index";
 export default {
@@ -45,6 +52,9 @@ export default {
       //action转小写
       action = action ? action.toLowerCase() : action;
       debugger
+       const No = getRequestParams("No");
+       const frmid = getRequestParams("frmid");
+       const EnName = getRequestParams("EnName");
       switch (action) {
         case 'start':  //发起
           this.url =  Menu_Flow_Start()
@@ -90,12 +100,10 @@ export default {
           this.url = Flow_MyFlowByFlowNo(id)
           break;
         case 'entitybill':  //单据
-          const frmid = getRequestParams("frmid");
           this.url = EntityBill_Search(frmid);
           break;
         case 'entitynoname':  //实体
-          const frmid2 = getRequestParams("frmid");
-          this.url = EntityNoName_Search(frmid2);
+          this.url = EntityNoName_Search(frmid);
           break;
         case 'refflow':  //关联流程
           const flowno = getRequestParams("flowno");
@@ -105,20 +113,28 @@ export default {
           this.url = MySettingMenu()
           break;
         case 'rptwhite':  //白色大屏
-          const No = getRequestParams("No");
           this.url = RptWhiteView(No)
           break;
         case 'fixedurl':  //高代码 实体查询
-          const EnName = getRequestParams("EnName");
           this.url = FixedUrl_Search(EnName)
           break;
         case 'datav':  //高代码  白色大屏
-          const DataVEnName = getRequestParams("EnName");
-          this.url = DataVUrl_Search(DataVEnName)
+          this.url = DataVUrl_Search(EnName)
           break;
         case 'linkflowfunc':  //流程菜单
-          const lkEnName = getRequestParams("EnName");
-          this.url = LcUrl_Search(lkEnName)
+          this.url = LcUrl_Search(EnName)
+          break;
+        case 'selfurl':  //自定义链接
+          this.url = LcUrl_SelfUrl(No)
+          break;
+        case 'searchbillview':  //分页视图
+          this.url = SearchBillViewUrl_SelfUrl(frmid)
+          break;
+        case 'gldbview':  //列表视图
+          this.url = GLDBViewUrl_SelfUrl(frmid)
+          break;
+        case 'treeensdbview':  //左树右表视图
+          this.url = TreeEnsDBViewUrl_SelfUrl(frmid)
           break;
         default:
           alert('没有找到对应的页面');

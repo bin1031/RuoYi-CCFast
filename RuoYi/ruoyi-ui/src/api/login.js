@@ -18,7 +18,18 @@ export function login(username, password, code, uuid) {
     data: data
   })
 }
-
+//访问登录页
+export function nologin() {
+  return request({
+    url: '/noLogin',
+    headers: {
+      isToken: false,
+      repeatSubmit: false
+    },
+    method: 'post',
+    data: ""
+  })
+}
 // 注册方法
 export function register(data) {
   return request({

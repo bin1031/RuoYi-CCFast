@@ -1,0 +1,6 @@
+var N=Object.defineProperty;var S=(o,t,e)=>t in o?N(o,t,{enumerable:!0,configurable:!0,writable:!0,value:e}):o[t]=e;var l=(o,t,e)=>S(o,typeof t!="symbol"?t+"":t,e);var c=(o,t,e)=>new Promise((m,a)=>{var i=s=>{try{r(e.next(s))}catch(n){a(n)}},p=s=>{try{r(e.throw(s))}catch(n){a(n)}},r=s=>s.done?m(s.value):Promise.resolve(s.value).then(i,p);r((e=e.apply(o,t)).next())});import{P as R,K as P,B,G,o as h}from"./entry/index-CpK4w3HG-1748052766720.js";import"./vue-DEq9IAYv.js";import"./antd-KleDYVtK.js";class D extends R{constructor(){super("GPN_Adminer");l(this,"NewDept",`
+  #### 帮助
+   - ccbpm支持一人多部门,每个部门支持多岗位.
+  #### 详细说明
+   - 组织结构可以与现在的系统集成, 集成信息: https://doc.ccbpm.cn
+`);this.PageTitle="设置二级管理员"}Init(){const e=this.RequestVal("RefPKVal");this.SelectItemsByTreeEns("Emp","选择管理员",this.HelpUn,!1,P.SQLOfSelectAdminer(e),e,P.SQLOfAdminerEmpByDept,"")}GenerSorts(){return c(this,null,function*(){return Promise.resolve([])})}Save_TextBox_X(e,m,a,i,p){return c(this,null,function*(){const r=this.RequestVal("RefPKVal"),s=a,n=i,d=new B("BP.WF.Port.Dept",r);yield d.RetrieveFromDBSources();const u=yield d.DoMethodReturnString("DoSetAdminer",s,n);return new G(h.CloseAndReload,u)})}}export{D as GPN_Adminer};

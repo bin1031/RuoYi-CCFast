@@ -395,7 +395,10 @@ export default {
         EntityNoName: '实体',
         RptWhite: '白色大屏',
         FixedUrl: '高代码',
-        LinkFlowFunc:'流程菜单'
+        LinkFlowFunc:'流程菜单',
+        SearchBillView:'分页视图',
+        GLDBView:'列表视图',
+        TreeEnsDBView:'左树右表视图'
       };
       // 定义映射关系
       const modelTipColor = {
@@ -483,20 +486,6 @@ export default {
       if (row == null) {
         return;
       }
-      const sortNo = row.menuId;
-      const sortName = row.menuName;
-      this.closeEvent = row;
-      const url = Open_GPN_Menus(sortNo, sortName);
-      this.iframeUrl = url;
-      this.ccopen = true;
-      this.isAddCCMenu = true;
-      this.title = "添加ccfast菜单";
-    },
-    handleAIAdd() {
-      const row = {
-        menuId: 1071,
-        menuName: "车辆管理Demo",
-      };
       const sortNo = row.menuId;
       const sortName = row.menuName;
       this.closeEvent = row;

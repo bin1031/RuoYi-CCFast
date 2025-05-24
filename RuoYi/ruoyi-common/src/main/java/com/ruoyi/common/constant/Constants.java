@@ -49,6 +49,10 @@ public class Constants
      * 通用失败标识
      */
     public static final String FAIL = "1";
+    /**
+     * 通用标识
+     */
+    public static final String liulan = "-1";
 
     /**
      * 登录成功

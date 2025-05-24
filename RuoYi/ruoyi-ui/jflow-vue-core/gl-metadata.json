@@ -288,6 +288,12 @@
     "filePath": "src/WF/Admin/FrmLogic/MapExt/FieldPopShowDtl/GL_FieldPopShowDtl.ts"
   },
   {
+    "classId": "GL_SFProc",
+    "pageTitle": "引用过程",
+    "className": "GL_SFProc",
+    "filePath": "src/WF/Admin/FrmLogic/SFProc/GL_SFProc.ts"
+  },
+  {
     "classId": "GL_SelectDeptLogin",
     "pageTitle": "切换组织",
     "className": "GL_SelectDeptLogin",
@@ -406,12 +412,6 @@
     "pageTitle": "关联流程单据",
     "className": "GL_LinkRefFlow",
     "filePath": "src/WF/GenerList/GL_LinkRefFlow.ts"
-  },
-  {
-    "classId": "GL_MovenmentFlow",
-    "pageTitle": "更多流程",
-    "className": "GL_MovenmentFlow",
-    "filePath": "src/WF/GenerList/GL_MovenmentFlow.ts"
   },
   {
     "classId": "GL_RecentStart",
@@ -568,12 +568,6 @@
     "pageTitle": "流程分享",
     "className": "GL_ShareFlow",
     "filePath": "src/WF/WorkOpt/GL_ShareFlow.ts"
-  },
-  {
-    "classId": "GL_Thread",
-    "pageTitle": "子线程",
-    "className": "GL_Thread",
-    "filePath": "src/WF/WorkOpt/GL_Thread.ts"
   },
   {
     "classId": "GL_WorkOptNote",

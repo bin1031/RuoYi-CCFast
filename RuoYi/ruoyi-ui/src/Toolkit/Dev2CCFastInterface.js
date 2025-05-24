@@ -6,7 +6,7 @@ import {
   Admin_Flow_One,
   Menu_Admin_RptWhite,
   Menu_Admin_RptBlue,
-  Flow_Search
+  Flow_Search, Menu_Admin_DBView
 } from "@/Toolkit/Dev2UrlInterface";
 
 /**
@@ -103,25 +103,37 @@ import {
    */
   export function Menu_Designer_Url(row) {
     const menuType = row.MenuModel ; //'RefFlow'; //菜单类型.
+    const frmID = row.FrmID; //获得流程编号.
+    const No= row.No;
     //如果是流程.
     if (menuType=='RefFlow')
     {
       const flowNo=row.FlowNo; //获得流程编号.
       return Admin_Flow_One(flowNo);
     }
-
      //如果是表单.
      if (menuType=='Bill' ||  menuType=='EntityNoName' )
       {
-        const frmID = row.FrmID; //获得流程编号.
         // /#/WF/Port?Token=&DoWhat=FrmDesign&FrmID=
         return Admin_Frm_One(frmID);
       }
-      const No= row.No;
+
       // 大屏.
       if (menuType=='RptWhite') return Menu_Admin_RptWhite(No);
       if (menuType=='RptBlue') return Menu_Admin_RptBlue(No);
 
+
+    const EnName = row.AtPara.replace("@EnName=","");
+      //视图
+      if (menuType=='SearchBillView') return Menu_Admin_DBView(No,EnName);
+      if (menuType=='GLDBView') return Menu_Admin_DBView(No,EnName);
+      if (menuType=='TreeEnsDBView') return Menu_Admin_DBView(No,EnName);
+
+    if (menuType=='SelfUrl') {
+      const host = AppConfig.AppCenterHost
+      const url = `${host}/#/WF/Port?DoWhat=SelfUrl&No=${No}&Token=${getJFlowToken()}`;
+      return url;
+    };
       alert('不可以设计');
       return "";
   }
@@ -152,6 +164,7 @@ import {
     const host = AppConfig.AppCenterHost
     let url = `${host}/#/WF/Port?DoWhat=`;
     const frmID = row.FrmID;
+    const No = row.No;
     switch (row.MenuModel) {
       case 'Bill':
         url += 'EntityBill&FrmID=' + frmID;
@@ -179,6 +192,18 @@ import {
         const EnName2 = row.Alias.replace(row.ModuleNo+"_","");
         url += 'Component&EnName=' +  EnName2+'&token='+getJFlowToken();
         break;
+      case 'SearchBillView':
+        url += 'SearchDBList&FrmID=' +  frmID+'&token='+getJFlowToken();
+        break;
+      case 'GLDBView':
+        url += 'GenerList&EnName=GL_DBGenerList&FrmID=' +  frmID+'&token='+getJFlowToken();
+        break;
+      case 'TreeEnsDBView':
+        url += 'TreeEnsDBView&FrmID=' +  frmID+'&token='+getJFlowToken();
+        break;
+      case 'SelfUrl':
+        url += 'SelfUrl&No=' +  No+'&token='+getJFlowToken();
+        break;
       default:
         console.log('没有解析的类型:' + row.MenuModel);
         break;
@@ -194,16 +219,23 @@ import {
    */
   export function generQuery(menuRow) {
     const menuModel = menuRow.MenuModel;
-        // Bill: '单据',
-        // RefFlow: '关联流程',
-        // SelfUrl: '自定义菜单',
-        // DictTable: '字典表',
-        // Func: '独立功能',
-        // Windows: '统计分析',
-        // StandAloneFlow: '独立流程',
-        // Tabs: '标签容器',
-        // EntityNoName: '实体'
+      // Bill: '单据',
+      // RefFlow: '流程',
+      // SelfUrl: '自定义菜单',
+      // DictTable: '字典表',
+      // Func: '独立功能',
+      // Windows: '统计分析',
+      // StandAloneFlow: '独立流程',
+      // Tabs: '标签容器',
+      // EntityNoName: '实体',
+      // RptWhite: '白色大屏',
+      // FixedUrl: '高代码',
+      // LinkFlowFunc:'流程菜单',
+      // SearchBillView:'分页视图',
+      // GLDBView:'列表视图',
+      // TreeEnsDBView:'左树右表视图'
     const frmID = menuRow.FrmID;
+    const No = menuRow.No;
     switch(menuModel) {
       case 'Bill':
         return `{"action":"EntityBill","frmid":"${frmID}"}`;
@@ -213,8 +245,7 @@ import {
         const flowNo = menuRow.FlowNo;
         return `{"action":"RefFlow","flowno":"${flowNo}"}`;
       case 'SelfUrl':
-        const url = menuRow.Url;
-        return `{"action":"SelfUrl","url":"${url}"}`;
+        return `{"action":"SelfUrl","No":"${No}"}`;
       case 'DictTable':
         const dictTable = menuRow.DictTable;
         return `{"action":"DictTable","dictTable":"${dictTable}"}`;
@@ -231,7 +262,6 @@ import {
         const tabs = menuRow.Tabs;
         return `{"action":"Tabs","tabs":"${tabs}"}`;
       case 'RptWhite':
-        const No = menuRow.No;
         return `{"action":"RptWhite","No":"${No}"}`;
       case 'FixedUrl':
         const UrlExt=menuRow.UrlExt;
@@ -244,6 +274,12 @@ import {
       case 'LinkFlowFunc':
         const EnName1 = menuRow.Alias.replace(menuRow.ModuleNo+"_","");
         return `{"action":"LinkFlowFunc","EnName":"${EnName1}"}`;
+      case 'TreeEnsDBView':
+        return `{"action":"TreeEnsDBView","frmid":"${frmID}"}`;
+        case 'SearchBillView':
+            return `{"action":"SearchBillView","frmid":"${frmID}"}`;
+        case 'GLDBView':
+          return `{"action":"GLDBView","frmid":"${frmID}"}`;
       default:
         return '';
     }

@@ -1,4 +1,4 @@
-import { login, logout, getInfo } from '@/api/login'
+import {login, logout, getInfo, nologin} from '@/api/login'
 import {getToken, setToken, removeToken, setJFlowToken, setJFlowUserToken} from '@/utils/auth'
 import { isHttp, isEmpty } from "@/utils/validate"
 import defAva from '@/assets/images/profile.jpg'
@@ -60,21 +60,14 @@ const user = {
         })
       })
     },
-    //驰骋工作流登录
-    // JFlowLogin({ commit, userInfo }) {
-    //   return new Promise((resolve, reject) => {
-    //     const data = Dev2ApiInterface.Port_Login(userInfo.username, userInfo.password)
-    //     if (!data.Token) {
-    //       Modal.error({
-    //         title: () => h('span', '错误'),
-    //         content: () => h('span', '未获取到登录凭证')
-    //       })
-    //       return null
-    //     }
-    //     setJFlowToken(data.token)
-    //     setJFlowUserToken(data)
-    //   })
-    // },
+    noLogin({ }) {
+      return new Promise((resolve, reject) => {
+        nologin().then(res => {
+        }).catch(error => {
+          reject(error)
+        })
+      })
+    },
 
     // 获取用户信息
     GetInfo({ commit, state }) {

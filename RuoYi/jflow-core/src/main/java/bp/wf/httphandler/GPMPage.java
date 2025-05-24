@@ -1021,12 +1021,10 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 			if (parentDeptName.equals("0") == true || parentDeptName.equals("root") == true)
 			{
 				Dept root = new Dept();
-				root.setNo(WebUser.getDeptNo());
-				if (root.RetrieveFromDBSources() == 0)
+				if (root.Retrieve("ParentNo", "0") == 0)
 				{
 					return "err@没有找到根目录节点，请联系管理员。";
 				}
-
 				root.setName(deptName);
 				root.Update();
 				continue;
@@ -1077,6 +1075,10 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 			String email = dr.getValue("邮箱").toString();
 			String leader = dr.getValue("直属领导").toString(); //部门领导.
 
+			Stations stations = new Stations();
+			stations.Retrieve("Name",stationNames);
+			String stationNo = stations.get(0).getRow().get("No").toString();
+
 			Emp emp = new Emp();
 			int i = emp.Retrieve("No", empNo);
 			if (i >= 1)
@@ -1108,6 +1110,9 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 				de.setEmpNo(empNo);
 				de.setOrgNo(WebUser.getOrgNo());
 				de.setMyPK(de.getDeptNo() + "_" + de.getEmpNo());
+				de.setDeptName(dept.getName());
+				de.setStationNoT(stationNames);
+				de.setStationNo(stationNo);
 				de.Delete();
 				de.Insert();
 			}

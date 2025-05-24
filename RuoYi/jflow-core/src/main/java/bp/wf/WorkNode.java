@@ -5923,7 +5923,7 @@ public class WorkNode
 			this.getHisGenerWorkFlow().setTodoEmps(emps);
 
 			//处理会签问题
-			this.addMsg(SendReturnMsgFlag.OverCurr, bp.wf.Glo.multilingual("@您已经完成签完工作. 当前未处理会签工作的人还有:{0}.", "WorkNode", "you_have_finished_1", todoEmps), null, SendReturnMsgType.Info);
+			this.addMsg(SendReturnMsgFlag.OverCurr, bp.wf.Glo.multilingual("@【系统通知】您已顺利完成签批！目前以下同事的会签任务还未处理，请适时提醒：{0}.", "WorkNode", "you_have_finished_1", todoEmps), null, SendReturnMsgType.Info);
 
 			return true;
 		}
@@ -6296,7 +6296,7 @@ public class WorkNode
 				}
 				else
 				{
-					this.addMsg(SendReturnMsgFlag.OverCurr, bp.wf.Glo.multilingual("@您已经完成签完工作. 当前未处理会签工作的人还有:{0}.", "WorkNode", "you_have_finished_1", todoEmps1), null, SendReturnMsgType.Info);
+					this.addMsg(SendReturnMsgFlag.OverCurr, bp.wf.Glo.multilingual("@【系统通知】您已顺利完成签批！目前以下同事的会签任务还未处理，请适时提醒：{0}.", "WorkNode", "you_have_finished_1", todoEmps1), null, SendReturnMsgType.Info);
 				}
 				return true;
 
@@ -9758,7 +9758,7 @@ public class WorkNode
 	 */
 
 	public final void AddToTrack(ActionType at, String toEmp, String toEmpName, int toNDid, String toNDName, String msg, Node ndFrom) throws Exception {
-		AddToTrack(at, toEmp, toEmpName, toNDid, toNDName, msg, ndFrom, null);
+		AddToTrack(at, toEmp, toEmpName, toNDid, toNDName, msg, ndFrom, "");
 	}
 
 	public final void AddToTrack(ActionType at, String toEmp, String toEmpName, int toNDid, String toNDName, String msg, Node ndFrom, String tag) throws Exception {
@@ -9777,6 +9777,7 @@ public class WorkNode
 		t.setEmpFrom(this.getExecer());
 		t.setEmpFromT(this.getExecerName());
 		t.FlowNo = this.getHisNode().getFlowNo();
+		if(tag == null) tag = "";
 		t.setTag(tag + "@SendNode=" + this.getHisNode().getNodeID());
 
 		if (toNDid == 0)

@@ -1,0 +1,10 @@
+var w=Object.defineProperty;var P=(i,e,r)=>e in i?w(i,e,{enumerable:!0,configurable:!0,writable:!0,value:r}):i[e]=r;var n=(i,e,r)=>P(i,typeof e!="symbol"?e+"":e,r);var s=(i,e,r)=>new Promise((m,a)=>{var l=t=>{try{o(r.next(t))}catch(p){a(p)}},c=t=>{try{o(r.throw(t))}catch(p){a(p)}},o=t=>t.done?m(t.value):Promise.resolve(t.value).then(l,c);o((r=r.apply(i,e)).next())});import{P as G,H as d,G as x,o as h}from"./entry/index-CpK4w3HG-1748052766720.js";import{XS as A}from"./XS-pmD-2ivd.js";import{b as u}from"./antd-KleDYVtK.js";import"./vue-DEq9IAYv.js";import"./Events-D9tOL1Ad.js";import"./form-pA-UwV0J.js";import"./SPLX-px73yJIc.js";import"./XiangZhen-DQ8nYnP6.js";import"./QuXian-jgq8i37Q.js";import"./DiQu-tEwOzenv.js";import"./MeiTi-CSXdHFBi.js";import"./Dev2InterfaceCCBill-Bp7n_f7t.js";import"./FrmTrack-CYIIKw3o.js";import"./DBAccess-Cs8UGi0v.js";import"./SFTable-DVSQaRAf.js";import"./SFDBSrc-EvtW794K.js";import"./SFPara-fUTotpHn.js";import"./SFColumn-D5l2erI3.js";import"./DataBankBase-edXZJy_D.js";import"./MapAttr-CPZ-uFgb.js";import"./GloDBSrcHelper-By3LKfe3.js";class z extends G{constructor(){super("GPN_ADImp");n(this,"Imp",`
+  #### 帮助
+   - 从其他部门的人员里导入人员，放入本部门中
+   - 一个人拥有多个部门
+  `);n(this,"ImpExcel",`
+  #### 帮助
+   - 从excel导入数据.
+   - 按照ccbpm的excel格式要求.
+   - 格式文件位于 .  完善测试该方法.
+  `);this.PageTitle="导入广告"}Init(){return s(this,null,function*(){this.AddGroup("A","导入广告"),this.FileUpload("Excel","导入Excel文件","请上传约定格式的文件","上传文件然后执行导入"),this.FileUpload("Zip","导入zip文件","请上传约定格式的文件","上传文件然后执行导入"),this.AddBlank("xx","从接口导入",this.HelpTodo)})}GenerSorts(){return s(this,null,function*(){return Promise.resolve([])})}Save_TextBox_X(r,m,a,l,c){return s(this,null,function*(){if(r=="Excel")try{yield new A().Init();const t=new d("BP.App.Handler_AD");t.AddFile(this.UploadFile);const p=yield t.DoMethodReturnString("ImpAD");return new x(h.Message,p)}catch(o){u.error(o)}if(r=="Zip")try{yield new A().Init();const t=new d("BP.App.Handler_AD");t.AddFile(this.UploadFile);const p=yield t.DoMethodReturnString("ImpZipAD");return new x(h.Message,p)}catch(o){u.error(o)}})}}export{z as GPN_ADImp};

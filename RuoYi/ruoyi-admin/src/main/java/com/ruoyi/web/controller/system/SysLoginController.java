@@ -4,6 +4,9 @@ import java.util.List;
 import java.util.Set;
 
 import bp.wf.Dev2Interface;
+import com.ruoyi.common.utils.MessageUtils;
+import com.ruoyi.framework.manager.AsyncManager;
+import com.ruoyi.framework.manager.factory.AsyncFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -63,7 +66,24 @@ public class SysLoginController
             return AjaxResult.error(e.getMessage());
         }
     }
-
+    /**
+     * 访问登录页
+     *
+     * @param  访问登录页
+     * @return 结果
+     */
+    @PostMapping("/noLogin")
+    public AjaxResult noLogin()
+    {
+        AjaxResult ajax = AjaxResult.success();
+        try {
+            //访客
+            AsyncManager.me().execute(AsyncFactory.recordLogininfor("访客", Constants.liulan,"访客"));
+            return ajax;
+        } catch (Exception e) {
+            return AjaxResult.error(e.getMessage());
+        }
+    }
     /**
      * 获取用户信息
      * 

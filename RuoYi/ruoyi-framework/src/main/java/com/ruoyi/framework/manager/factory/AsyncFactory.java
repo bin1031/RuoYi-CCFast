@@ -73,6 +73,8 @@ public class AsyncFactory
                 else if (Constants.LOGIN_FAIL.equals(status))
                 {
                     logininfor.setStatus(Constants.FAIL);
+                }else{
+                    logininfor.setStatus(Constants.liulan);
                 }
                 // 插入数据
                 SpringUtils.getBean(ISysLogininforService.class).insertLogininfor(logininfor);

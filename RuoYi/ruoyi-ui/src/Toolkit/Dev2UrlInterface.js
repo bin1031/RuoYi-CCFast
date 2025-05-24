@@ -68,6 +68,18 @@ import {getJFlowToken} from "@/utils/auth";
     const url = `${host}/#/WF/Port?DoWhat=RptBlue&PageID=${rptID}&token=${getJFlowToken()}`;
     return url;
   }
+
+/**
+ * 视图
+ * @param No ID
+ * @returns 设计的url.
+ */
+export function Menu_Admin_DBView(No,EnName) {
+  const host = AppConfig.AppCenterHost
+  const url = `${host}/#/WF/Port?DoWhat=En&EnName=${EnName}&PKVal=${No}&FrmID=${No}&Token=${getJFlowToken()}`;
+  return url;
+}
+
   /**
    * 组织结构设计
    * @returns url
@@ -229,7 +241,34 @@ export function LcUrl_Search(EnName) {
   const url = `${host}/#/WF/Port?DoWhat=Component&EnName=${EnName}&token=${getJFlowToken()}`;
     return url;
 }
+//自定义链接
+export function LcUrl_SelfUrl(No) {
+  const host = AppConfig.AppCenterHost
+  const url = `${host}/#/WF/Port?DoWhat=SelfUrl&No=${No}&token=${getJFlowToken()}`;
+  return url;
+}
 
+//列表视图
+export function GLDBViewUrl_SelfUrl(frmid) {
+  debugger
+  const host = AppConfig.AppCenterHost
+  const url = `${host}/#/WF/Port?DoWhat=GenerList&EnName=GL_DBGenerList&FrmID=${frmid}&token=${getJFlowToken()}`;
+  return url;
+}
+//左树右表视图
+export function TreeEnsDBViewUrl_SelfUrl(frmid) {
+  debugger
+  const host = AppConfig.AppCenterHost
+  const url = `${host}/#/WF/Port?DoWhat=TreeEnsDBView&FrmID=${frmid}&token=${getJFlowToken()}`;
+  return url;
+}
+//分页视图
+export function SearchBillViewUrl_SelfUrl(frmid) {
+  debugger
+  const host = AppConfig.AppCenterHost
+  const url = `${host}/#/WF/Port?DoWhat=SearchDBList&FrmID=${frmid}&token=${getJFlowToken()}`;
+  return url;
+}
   /*************************************  实体单据接口  ******************************/
   /**
    * 单据列表
