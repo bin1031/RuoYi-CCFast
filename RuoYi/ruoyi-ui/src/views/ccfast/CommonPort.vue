@@ -137,7 +137,7 @@ export default {
           this.url = TreeEnsDBViewUrl_SelfUrl(frmid)
           break;
         default:
-          alert('没有找到对应的页面');
+          alert('暂不支持此菜单敬请期待!');
           break;
       }
       console.log(this.url);
