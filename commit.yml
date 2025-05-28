@@ -2,10 +2,25 @@
 branches: {
   }
 fileChange:
-  /README.md:
-    newFile: !uuid '29962ed23dcf3f05f374c3027dc43db1d9e0438c'
-    oldFile: !uuid 'f3bf4978c7ccf85895fdb1f51d6e8d3cbf987a3d'
-gitCommitId: !uuid 'b66343f32ad5a23decc5c3bf83344e13d1b80e43'
+  /RuoYi:
+    newFile: !uuid '3d5e9c5cfe18ab54ad073afe19a7285dc0c199ec'
+    oldFile: !uuid 'cacf112dc56b1c9a432433041e128145ae65a6c6'
+  /RuoYi/ruoyi-ui:
+    newFile: !uuid '489a517b3ad59fc75b5724ca9c4cc14c2a4ab44e'
+    oldFile: !uuid '114ffc9cc8e5ecef1a838a55524bd3b590908979'
+  /RuoYi/ruoyi-ui/src:
+    newFile: !uuid '33400df0afa2caac19a0c8415954df457838d89b'
+    oldFile: !uuid '8159b7a923aa555b97f517f2a2f77ea1911e7ad5'
+  /RuoYi/ruoyi-ui/src/views:
+    newFile: !uuid 'daff9a8540ded6b4cef8a78ee8040bc3069ea2e8'
+    oldFile: !uuid '870c338364957541e4d114a6c05d3f3ecf6c08df'
+  /RuoYi/ruoyi-ui/src/views/ccfast:
+    newFile: !uuid '1b7fa232878b4359df5b4d94aa67cb92d4b153e9'
+    oldFile: !uuid '1a878b8e011e370195dea427388943c0c0d63842'
+  /RuoYi/ruoyi-ui/src/views/ccfast/CommonPort.vue:
+    newFile: !uuid 'fd808a553cd7137c591489a8911d8654d2938119'
+    oldFile: !uuid '1c8cf4c2651781e30d4de80a9a5fba2374f30c8a'
+gitCommitId: !uuid '28f1519cf4e700f3f7727544b961ffceea591573'
 renames: {
   }
-revisionId: 469
+revisionId: 470
