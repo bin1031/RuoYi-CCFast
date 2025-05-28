@@ -19,7 +19,7 @@ log_message() {
 execute_curl_request() {
     log_message "开始请求 $URL"
     curl -s -o /dev/null -w "%{http_code}\n" "$URL" 2>>"$LOG_FILE"
-    STATUS_CODE=$?
+    STATUS_CODE=$?  
     HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}\n" "$URL" 2>>"$LOG_FILE")
     if [ "$HTTP_STATUS" -ne 200 ]; then
         log_message "请求失败，HTTP状态码：$HTTP_STATUS"

@@ -12,5 +12,3 @@ echo IE打开完成！
 ::echo.&pause 
 
 ping 127.0.0.1 -n 2 
-
----taskkill /f /im iexplore.exe

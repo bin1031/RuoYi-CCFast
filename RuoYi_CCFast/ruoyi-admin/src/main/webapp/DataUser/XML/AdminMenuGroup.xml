@@ -11,14 +11,12 @@
 
   <Group No="Org" Name="组织结构"  Icon="icon-organization" />
   <Item No="511" GroupNo="Org" Name="本组织信息"  Url="../../WF/Comm/En.htm?EnName=BP.WF.Port.Admin2Group.Org&amp;No=@WebUser.OrgNo" Icon="icon-people" />
-  <Item No="922" GroupNo="Org" Name="二级管理员"   Url="../../WF/Comm/Search.htm?EnsName=BP.WF.Port.Admin2Group.OrgAdminers"  Icon="icon-note"  />
+  <Item11 No="922" GroupNo="Org" Name="二级管理员"   Url="../../WF/Comm/Search.htm?EnsName=BP.WF.Port.Admin2Group.OrgAdminers"  Icon="icon-note"  />
   <Item No="523" GroupNo="Org" Name="组织结构"  Url="../../GPM/Organization.htm" Icon="icon-people" />
 	<Item No="504" GroupNo="Org" Name="岗位类型维护"  Url="../../WF/Comm/Search.htm?EnsName=BP.Port.StationTypes" Icon="icon-note" />
 	<Item No="505" GroupNo="Org" Name="岗位维护"  Url="../../WF/Comm/Search.htm?EnsName=BP.Port.Stations"  Icon="icon-note"/>
-	<Item No="506" GroupNo="Org" Name="人员台帐" For="" Url="../../WF/Comm/Search.htm?EnsName=BP.Port.Emps" Icon="icon-list" />
+	<Item1 No="506" GroupNo="Org" Name="人员台帐" For="" Url="../../WF/Comm/Search.htm?EnsName=BP.Port.Emps" Icon="icon-list" />
 	<Item1 No="517" GroupNo="Org" Name="自动报表"  Url="../../WF/Comm/Search.htm?EnsName=BP.WF.Data.AutoRpts" Icon="icon-pie-chart" />
-	<Item No="505" GroupNo="Org" Name="用户组类型"   Url="../../WF/Comm/Ens.htm?EnsName=BP.Port.TeamTypes"  Icon="icon-pie-chart" />
-	<Item No="506" GroupNo="Org" Name="用户组"   Url="../../WF/Comm/Search.htm?EnsName=BP.Port.Teams"   Icon="icon-pie-chart"/>
 
 	<Group No="System" Name="系统管理" Icon="icon-settings" />
 	<Item1 No="670" GroupNo="System" Name="系统枚举"  Url="../../WF/Admin/FoolFormDesigner/SysEnumList.htm?DoType=AddEnum" Icon="icon-note" />
