@@ -3,102 +3,60 @@ branches: {
   }
 fileChange:
   /RuoYi:
-    newFile: !uuid 'eabaf76969bccd49a7b6785d70f70fa9930dde32'
-    oldFile: !uuid '54941463234bce72835af7173d621d6a9aaefb55'
+    newFile: !uuid '7d00a2e0fdf493982fcb06588423e887fec99cc8'
+    oldFile: !uuid 'eabaf76969bccd49a7b6785d70f70fa9930dde32'
+  /RuoYi/doc:
+    newFile: null
+    oldFile: !uuid '2f0c36c32bb7aaaa93f55e83291215e159f5b14c'
+  /RuoYi/doc/若依环境使用手册.docx:
+    newFile: null
+    oldFile: !uuid '9e4daef4d9be2e445419109a02eaf321cd4d537e'
   /RuoYi/jflow-core:
-    newFile: !uuid '265a4352d2206fcc9a4d70f70c8c2a8b81f36a4d'
-    oldFile: !uuid '837e1b26c1e89d892b607335fc910ed78fe15641'
+    newFile: !uuid '9bf5bd6c4ee2945e304349580e71ce8c94f55d7d'
+    oldFile: !uuid '265a4352d2206fcc9a4d70f70c8c2a8b81f36a4d'
   /RuoYi/jflow-core/src:
-    newFile: !uuid 'afc297eb2d56116a200978005e1aaa920b80bb90'
-    oldFile: !uuid '611da201d30b6a1f167c327741ead781864d928c'
+    newFile: !uuid 'e8ef733d3e1e37e64bde9217244e4b858d2d90bd'
+    oldFile: !uuid 'afc297eb2d56116a200978005e1aaa920b80bb90'
   /RuoYi/jflow-core/src/main:
-    newFile: !uuid 'ca03705e16a90d07d2dfc5bfa81b63b35322acae'
-    oldFile: !uuid '26e8902fd842df99233c80f1e24293555e666db1'
+    newFile: !uuid '2668ddaa9e945109e2f865080d202380706f780e'
+    oldFile: !uuid 'ca03705e16a90d07d2dfc5bfa81b63b35322acae'
   /RuoYi/jflow-core/src/main/java:
-    newFile: !uuid '359c26dda2065e26bee52982a1babf56cdebad1a'
-    oldFile: !uuid '97de862bbb8f16f22625de38a04c73598b6b254b'
+    newFile: !uuid '025e9ea5d0986e37b12c423f1349a50b0cf6f4b6'
+    oldFile: !uuid '359c26dda2065e26bee52982a1babf56cdebad1a'
   /RuoYi/jflow-core/src/main/java/bp:
-    newFile: !uuid 'c6d3d9ae46ca903822f2f83f3c0a4d122f70ff11'
-    oldFile: !uuid 'cf90c93b0fb514ec409ff4229764422487026dc2'
-  /RuoYi/jflow-core/src/main/java/bp/App:
-    newFile: !uuid '92c7774aad9a75797120bf307ed3c4f464dc1507'
-    oldFile: !uuid 'd335b5767d39e144cad7daab38cf5a36c53cd868'
-  /RuoYi/jflow-core/src/main/java/bp/App/Dto:
+    newFile: !uuid 'c67d7cfe2c3621750dee35282b8f32beea1f52bb'
+    oldFile: !uuid 'c6d3d9ae46ca903822f2f83f3c0a4d122f70ff11'
+  /RuoYi/jflow-core/src/main/java/bp/nbport:
     newFile: null
-    oldFile: !uuid 'd0d91160b629426bb9bc37885c7608a422559045'
-  /RuoYi/jflow-core/src/main/java/bp/App/Dto/MenuCh.java:
+    oldFile: !uuid 'b1255ad628d544b9fef7ff03d8fff1f893f83c94'
+  /RuoYi/jflow-core/src/main/java/bp/nbport/CCMobileSSO.java:
     newFile: null
-    oldFile: !uuid '6d59811de7be73562fa48ef0c400987f245af784'
-  /RuoYi/jflow-core/src/main/java/bp/App/Dto/MenuInfo.java:
+    oldFile: !uuid '45458da555a7c26fbd20ca51c9adbe0455160779'
+  /RuoYi/jflow-core/src/main/java/bp/nbport/DeptForJC.java:
     newFile: null
-    oldFile: !uuid 'c63d55c6be345700c40dd550c946a3f8dea5ec5d'
-  /RuoYi/jflow-core/src/main/java/bp/App/Dto/MetaInfo.java:
+    oldFile: !uuid '687429227b3ebaddb1e3b50bd66dbde7c885c703'
+  /RuoYi/jflow-core/src/main/java/bp/nbport/EmpForJC.java:
     newFile: null
-    oldFile: !uuid '73ccbb626c3476f0b4e7441c4437bbff38e56567'
-  /RuoYi/jflow-core/src/main/java/bp/App/Dto/RyMenuDto.java:
+    oldFile: !uuid '38a95272a4b1e0afdab24d5dfa9c1d1346d0b9eb'
+  /RuoYi/jflow-core/src/main/java/bp/nbport/OrgAdminerForJC.java:
     newFile: null
-    oldFile: !uuid '892424a10710813b4e903242752bfce62178c26d'
-  /RuoYi/jflow-core/src/main/java/bp/App/GuangZhou:
+    oldFile: !uuid '4d0b7650bf8ab9a30b96bde2aefa78a44ee20b4c'
+  /RuoYi/jflow-core/src/main/java/bp/nbport/OrgEmpCRUD.java:
     newFile: null
-    oldFile: !uuid 'd88a72994c35635f53790e295284c282ec9b4f6c'
-  /RuoYi/jflow-core/src/main/java/bp/App/GuangZhou/GZKHEvent.java:
+    oldFile: !uuid 'b9d4778270a2315ff6dfbb9692100b696514a3d7'
+  /RuoYi/jflow-core/src/main/java/bp/nbport/activeMQ:
     newFile: null
-    oldFile: !uuid '1e9593da87dd30c520fe68d92ab6f0be05f4ac65'
-  /RuoYi/jflow-core/src/main/java/bp/App/SDJDJ:
+    oldFile: !uuid '12178acd7985d0220d1c02e4899c1567acd43012'
+  /RuoYi/jflow-core/src/main/java/bp/nbport/activeMQ/MsgConfig.java:
     newFile: null
-    oldFile: !uuid '611acabcb81ddbc0bd648c0fa042830978ab79d7'
-  /RuoYi/jflow-core/src/main/java/bp/App/SDJDJ/Handler_AD.java:
+    oldFile: !uuid '4482bc0afd8480db7cba114548972848c1f419d0'
+  /RuoYi/jflow-core/src/main/java/bp/nbport/activeMQ/MsgController.java:
     newFile: null
-    oldFile: !uuid '45381f74d7689af0c462c5544dac43f1bf0bc87b'
-  /RuoYi/jflow-core/src/main/java/bp/App/SDJDJ/Handler_GGZL.java:
+    oldFile: !uuid 'd9539717836142ae81ac86861ecc378cb1373679'
+  /RuoYi/jflow-core/src/main/java/bp/nbport/activeMQ/MsgListener.java:
     newFile: null
-    oldFile: !uuid 'b2170b88b7d6fb3432b5a805a147f3ae840e73fe'
-  /RuoYi/jflow-core/src/main/java/bp/App/ShuCai:
-    newFile: null
-    oldFile: !uuid 'f599bb40f665d5446ae1c4664ca61a0504f7a596'
-  /RuoYi/jflow-core/src/main/java/bp/App/ShuCai/BasicInfo.java:
-    newFile: null
-    oldFile: !uuid 'bfaaf6b827dea9aa51393ba34e7c35f08aa7ae09'
-  /RuoYi/jflow-core/src/main/java/bp/App/ShuCai/BasicInfoAttr.java:
-    newFile: null
-    oldFile: !uuid '19d4ac2e0714bde9bcf64a9fe607d91f5eeff478'
-  /RuoYi/jflow-core/src/main/java/bp/App/ShuCai/FEE010Event.java:
-    newFile: null
-    oldFile: !uuid '0dbbbe5435b39aefd9320f64d90ed67ce553103a'
-  /RuoYi/jflow-core/src/main/java/bp/App/ShuCai/HeChaQiShu.java:
-    newFile: null
-    oldFile: !uuid '761e339505ab5e50280cc525b5be7427da6f72d4'
-  /RuoYi/jflow-core/src/main/java/bp/App/ShuCai/HeChaQiShus.java:
-    newFile: null
-    oldFile: !uuid 'd7d1f6beeebb8c15e127e719f396341e36905bd7'
-  /RuoYi/jflow-core/src/main/java/bp/App/ShuCai/ND10Rpt.java:
-    newFile: null
-    oldFile: !uuid 'cc3a1aab08f73f700144eb78de60f6baac561766'
-  /RuoYi/jflow-core/src/main/java/bp/App/ShuCai/ND10RptAttr.java:
-    newFile: null
-    oldFile: !uuid '026924d3fe700054ffda886a406a829b26a7621a'
-  /RuoYi/jflow-core/src/main/java/bp/App/ShuCai/QuXian.java:
-    newFile: null
-    oldFile: !uuid 'a9f856e44783788edd2760174c55806846980d60'
-  /RuoYi/jflow-core/src/main/java/bp/App/ShuCai/QuXians.java:
-    newFile: null
-    oldFile: !uuid '4d3071cf6d2c10ce46f29e33169b86a7795c325f'
-  /RuoYi/jflow-core/src/main/java/bp/App/ShuCai/XiangZhen.java:
-    newFile: null
-    oldFile: !uuid 'c9bf2092e02c549782a2b5e5ad76498c948f6148'
-  /RuoYi/jflow-core/src/main/java/bp/App/ShuCai/XiangZhens.java:
-    newFile: null
-    oldFile: !uuid 'db6299901c5d17a5d80e09da2cd5ba635ad00174'
-  /RuoYi/jflow-core/src/main/java/bp/App/YNJT:
-    newFile: null
-    oldFile: !uuid 'e46e3fbcc42bb596dd6ed0645f7750a2d03e9905'
-  /RuoYi/jflow-core/src/main/java/bp/App/YNJT/BuessUnitFrmBill.java:
-    newFile: null
-    oldFile: !uuid 'eebe2d9d8f32b070459fa18ca017e84e70a745c6'
-  /RuoYi/jflow-core/src/main/java/bp/App/YNJT/Handler_YNJT.java:
-    newFile: null
-    oldFile: !uuid 'bf673ad11c719761c5656dcc63136fd7c7d4c8ef'
-gitCommitId: !uuid 'a75c3589b24b010725da020116dfa18c0f95b7f6'
+    oldFile: !uuid 'ce13b7275a864b4c74ef6ddc500e845dc96ccd7d'
+gitCommitId: !uuid '6fcf369a51eb9947cc87c0cf7b70f0a82ea43dca'
 renames: {
   }
-revisionId: 473
+revisionId: 474
