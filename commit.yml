@@ -3,15 +3,30 @@ branches: {
   }
 fileChange:
   /RuoYi:
-    newFile: !uuid 'bd55cba571eaaed2ffb10c83c88d72f4172f51de'
-    oldFile: !uuid '268e2cfe8546b9651707eb24b71891bb5d561770'
-  /RuoYi/sql:
-    newFile: !uuid '59f8a0ea5a3c453ec63e8f671d9dc98561f64dda'
-    oldFile: !uuid '38e6ea20436c64ca3c8949bc433ef9f6b0fe8e0c'
-  /RuoYi/sql/readme.md:
-    newFile: !uuid '8b0448ac8da97b1f2953cadc85c953b392e29918'
-    oldFile: null
-gitCommitId: !uuid 'e8bfbb4f907a4a10d684d83dcc806f7c4e4a4621'
+    newFile: !uuid 'efbf632684979a745aa01344f26ceb0161aaf333'
+    oldFile: !uuid 'bd55cba571eaaed2ffb10c83c88d72f4172f51de'
+  /RuoYi/LICENSE:
+    newFile: null
+    oldFile: !uuid '8564f294c7781cbbbdb22ae5927a96f859db0054'
+  /RuoYi/bin:
+    newFile: null
+    oldFile: !uuid '1299a964e035a91faa5dbb525189f3622cc03e14'
+  /RuoYi/bin/clean.bat:
+    newFile: null
+    oldFile: !uuid '24c09741e10963dd8c7068f9ff21c952b22b7fc5'
+  /RuoYi/bin/package.bat:
+    newFile: null
+    oldFile: !uuid 'c693ec067499702689d496f74c089888d7840be4'
+  /RuoYi/bin/run.bat:
+    newFile: null
+    oldFile: !uuid '41efbd0f3eb46221fb2c9f2f4f156ca311ae5f66'
+  /RuoYi/ry.bat:
+    newFile: null
+    oldFile: !uuid 'ac1e4373973fab87700f666b13abf9de9e8000c9'
+  /RuoYi/ry.sh:
+    newFile: null
+    oldFile: !uuid 'd6a9cf33ac732f9744f573139e8502ef049c0745'
+gitCommitId: !uuid '6d89a2d883b627bc4be6c14af95109ab441db827'
 renames: {
   }
-revisionId: 477
+revisionId: 478
