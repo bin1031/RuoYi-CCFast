@@ -3,24 +3,21 @@ branches: {
   }
 fileChange:
   /RuoYi:
-    newFile: !uuid '3d5e9c5cfe18ab54ad073afe19a7285dc0c199ec'
-    oldFile: !uuid 'cacf112dc56b1c9a432433041e128145ae65a6c6'
-  /RuoYi/ruoyi-ui:
-    newFile: !uuid '489a517b3ad59fc75b5724ca9c4cc14c2a4ab44e'
-    oldFile: !uuid '114ffc9cc8e5ecef1a838a55524bd3b590908979'
-  /RuoYi/ruoyi-ui/src:
-    newFile: !uuid '33400df0afa2caac19a0c8415954df457838d89b'
-    oldFile: !uuid '8159b7a923aa555b97f517f2a2f77ea1911e7ad5'
-  /RuoYi/ruoyi-ui/src/views:
-    newFile: !uuid 'daff9a8540ded6b4cef8a78ee8040bc3069ea2e8'
-    oldFile: !uuid '870c338364957541e4d114a6c05d3f3ecf6c08df'
-  /RuoYi/ruoyi-ui/src/views/ccfast:
-    newFile: !uuid '1b7fa232878b4359df5b4d94aa67cb92d4b153e9'
-    oldFile: !uuid '1a878b8e011e370195dea427388943c0c0d63842'
-  /RuoYi/ruoyi-ui/src/views/ccfast/CommonPort.vue:
-    newFile: !uuid 'fd808a553cd7137c591489a8911d8654d2938119'
-    oldFile: !uuid '1c8cf4c2651781e30d4de80a9a5fba2374f30c8a'
-gitCommitId: !uuid '28f1519cf4e700f3f7727544b961ffceea591573'
+    newFile: !uuid '54941463234bce72835af7173d621d6a9aaefb55'
+    oldFile: !uuid '3d5e9c5cfe18ab54ad073afe19a7285dc0c199ec'
+  /RuoYi/doc:
+    newFile: !uuid '2f0c36c32bb7aaaa93f55e83291215e159f5b14c'
+    oldFile: !uuid '5dada6b5eabba1515a6d4e30b1dacdf1091936e1'
+  /RuoYi/doc/OrgInitData.sql:
+    newFile: null
+    oldFile: !uuid 'f9089fb757ef37439b60f6a3ef5c27b381328b2b'
+  /RuoYi/doc/OrgView.sql:
+    newFile: null
+    oldFile: !uuid '517570665fa80ab6c6c725e7d036de7b8f79271b'
+  /RuoYi/doc/jflow导出ruoyi集成表字段对应关系.txt:
+    newFile: null
+    oldFile: !uuid '5f3a62ff250634905bca3e61b2dd9b5a558b2246'
+gitCommitId: !uuid '3c840d9cbe502455448051e72b7025943cd42a99'
 renames: {
   }
-revisionId: 470
+revisionId: 471
