@@ -3,18 +3,18 @@ branches: {
   }
 fileChange:
   /RuoYi:
-    newFile: !uuid '1fb55b38825a59a1335e4e58e73c6cef5abfe114'
-    oldFile: !uuid '7d00a2e0fdf493982fcb06588423e887fec99cc8'
+    newFile: !uuid '268e2cfe8546b9651707eb24b71891bb5d561770'
+    oldFile: !uuid '1fb55b38825a59a1335e4e58e73c6cef5abfe114'
   /RuoYi/sql:
-    newFile: !uuid '3c9187b7c9c183cebd22cabfc0c302cfe82940b2'
-    oldFile: !uuid 'c312d98b5671b7fb838af65afa0847800c019ad0'
-  /RuoYi/sql/quartz.sql:
+    newFile: !uuid '38e6ea20436c64ca3c8949bc433ef9f6b0fe8e0c'
+    oldFile: !uuid '3c9187b7c9c183cebd22cabfc0c302cfe82940b2'
+  /RuoYi/sql/MySQL_RuoyiJFlow.sql:
+    newFile: !uuid '8f6753686afed8bb64fecc87c14cd9ce87142b82'
+    oldFile: null
+  /RuoYi/sql/ruoyijflowvue3rel.sql:
     newFile: null
-    oldFile: !uuid 'cee613b7bb879cdf12b6b90ce04fbd73c237e430'
-  /RuoYi/sql/ry_20240629.sql:
-    newFile: null
-    oldFile: !uuid 'a8647d21a3a5cd4cf462c9db9a7ba569f7cddeca'
-gitCommitId: !uuid 'f2d03945602b30df92ec41d993ae4576219184fc'
-renames: {
-  }
-revisionId: 475
+    oldFile: !uuid '8f6753686afed8bb64fecc87c14cd9ce87142b82'
+gitCommitId: !uuid '4167f9e1c6b8260707327e7b09789ee078277749'
+renames:
+  /RuoYi/sql/MySQL_RuoyiJFlow.sql: /RuoYi/sql/ruoyijflowvue3rel.sql
+revisionId: 476
