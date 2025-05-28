@@ -2,22 +2,31 @@
 branches: {
   }
 fileChange:
-  /RuoYi:
-    newFile: !uuid '54941463234bce72835af7173d621d6a9aaefb55'
-    oldFile: !uuid '3d5e9c5cfe18ab54ad073afe19a7285dc0c199ec'
-  /RuoYi/doc:
-    newFile: !uuid '2f0c36c32bb7aaaa93f55e83291215e159f5b14c'
-    oldFile: !uuid '5dada6b5eabba1515a6d4e30b1dacdf1091936e1'
-  /RuoYi/doc/OrgInitData.sql:
+  /doc:
+    newFile: !uuid '8197d05b7e16d903e73ea3799493538ca06d4f1f'
+    oldFile: !uuid '5049653c6c22f053e198239b6fedbb745477cbec'
+  /doc/1.微信企业号集成说明.doc:
     newFile: null
-    oldFile: !uuid 'f9089fb757ef37439b60f6a3ef5c27b381328b2b'
-  /RuoYi/doc/OrgView.sql:
+    oldFile: !uuid '0ba2d8dd636b87876e572c21742e10b456672543'
+  /doc/1.微信企业号集成说明JAVA版.doc:
     newFile: null
-    oldFile: !uuid '517570665fa80ab6c6c725e7d036de7b8f79271b'
-  /RuoYi/doc/jflow导出ruoyi集成表字段对应关系.txt:
+    oldFile: !uuid '28c2a3753a24a93cfdf18b15336323699e929dba'
+  /doc/2.钉钉集成说明java版.doc:
     newFile: null
-    oldFile: !uuid '5f3a62ff250634905bca3e61b2dd9b5a558b2246'
-gitCommitId: !uuid '3c840d9cbe502455448051e72b7025943cd42a99'
+    oldFile: !uuid 'f74d39b79155937d34b94521cfdecd07b39564dd'
+  /doc/JFlow若依集成环境使用手册.docx:
+    newFile: null
+    oldFile: !uuid '25e9e7b7f967832903762670e356954bc62b01d7'
+  /doc/安装部署手册.txt:
+    newFile: null
+    oldFile: !uuid '6ebe61cdfc0e364a8ab5e219686df5ae36d64ce2'
+  /doc/数据库表.txt:
+    newFile: null
+    oldFile: !uuid '4f08d99b0531e550d6a485e5bec73286ad81afc5'
+  /doc/若依环境使用手册.docx:
+    newFile: null
+    oldFile: !uuid 'fa5b62d7dcc9b9a31cc58db611ecac7b00cc385a'
+gitCommitId: !uuid '486d3cedd0f7ad055cfaa61cfba97512a56eaafb'
 renames: {
   }
-revisionId: 471
+revisionId: 472
