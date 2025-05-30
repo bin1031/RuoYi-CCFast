@@ -3,21 +3,30 @@ branches: {
   }
 fileChange:
   /RuoYi_CCFast:
-    newFile: !uuid 'b86c059deb709c104765838f0c848ba7da8f1eba'
-    oldFile: !uuid 'f0b2af95f30ef38037c8ddf5d1b1b42b28c8575d'
+    newFile: !uuid 'e8995f4d5b34b053a0e4f5bddc55c9df4a06c4aa'
+    oldFile: !uuid 'b86c059deb709c104765838f0c848ba7da8f1eba'
   /RuoYi_CCFast/ruoyi-ui:
-    newFile: !uuid '1333afb2803b5a18f5cdff123476156165b27b85'
-    oldFile: !uuid '489a517b3ad59fc75b5724ca9c4cc14c2a4ab44e'
+    newFile: !uuid 'f191f69be3d3ee247e61bff33b476fe78b961e88'
+    oldFile: !uuid '1333afb2803b5a18f5cdff123476156165b27b85'
   /RuoYi_CCFast/ruoyi-ui/src:
-    newFile: !uuid '443a493d4c5b745a3e5cb7a969937edb49fa6d28'
-    oldFile: !uuid '33400df0afa2caac19a0c8415954df457838d89b'
+    newFile: !uuid '2d0a4160632f061e7e506b2b84d98aa4645a82ea'
+    oldFile: !uuid '443a493d4c5b745a3e5cb7a969937edb49fa6d28'
+  /RuoYi_CCFast/ruoyi-ui/src/assets:
+    newFile: !uuid '7f5e8a9c27abe50270fa8402e18fcd5193bd92ae'
+    oldFile: !uuid '0d8a91cf4f3bbda21fa88346eefd5bcecd9cf8fa'
+  /RuoYi_CCFast/ruoyi-ui/src/assets/images:
+    newFile: !uuid '386001b3053377f3427b0034e94bb0f8b7e6e43f'
+    oldFile: !uuid '989b27fbe426aa18432678a5a167afdc42718f61'
+  /RuoYi_CCFast/ruoyi-ui/src/assets/images/left_bac.png:
+    newFile: !uuid '72e58ae2dda4efae96785b81482a2579b67f8a71'
+    oldFile: null
   /RuoYi_CCFast/ruoyi-ui/src/views:
-    newFile: !uuid '4f25ae8389cc30370616884fac4fc9b09a2ac8d8'
-    oldFile: !uuid 'daff9a8540ded6b4cef8a78ee8040bc3069ea2e8'
+    newFile: !uuid 'aafbe4acb681daf22aa6ff1a1421ac414d94f897'
+    oldFile: !uuid '4f25ae8389cc30370616884fac4fc9b09a2ac8d8'
   /RuoYi_CCFast/ruoyi-ui/src/views/login.vue:
-    newFile: !uuid '5b1be3fdb3c6f5c70bcb4c796fa8f504b224cdf2'
-    oldFile: !uuid 'a3f6cfc09c93de6a4021e5851887eefe87bd787b'
-gitCommitId: !uuid '2ead6f50a24e049dff347258b8691d4f68776cc5'
+    newFile: !uuid '44b27a7ddbadc535c4a7e563ac1431e9356d862b'
+    oldFile: !uuid '5b1be3fdb3c6f5c70bcb4c796fa8f504b224cdf2'
+gitCommitId: !uuid '5f5caae0c95c9ffc01a317692060aa6308bc98ba'
 renames: {
   }
-revisionId: 482
+revisionId: 483
