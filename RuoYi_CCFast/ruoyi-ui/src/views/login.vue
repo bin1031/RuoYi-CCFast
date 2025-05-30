@@ -137,9 +137,9 @@ export default {
     }
   },
   mounted() {
-    const istat=AppConfig.client_start;
-    console.info(istat)
-    if (istat == '1') {
+    const istart=AppConfig.client_start;
+    console.info(istart)
+    if (istart == '1' &&  window.location.href.indexOf("vip")==-1) {
       this.watchStart();
 
     }
@@ -171,8 +171,8 @@ export default {
       };
     },
     async handleLogin() {
-      const istat=AppConfig.client_start;
-      if (istat != '1') {
+      const isstart=AppConfig.client_start;
+      if (isstart != '1' || window.location.href.indexOf("vip")>0) {
         this.tologin();
         return;
       }
