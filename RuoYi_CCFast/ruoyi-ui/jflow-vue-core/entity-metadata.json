@@ -1,5 +1,53 @@
 [
   {
+    "classId": "TS.AD.MeiTi",
+    "tableName": "AD_MeiTi",
+    "desc": "媒体",
+    "filePath": "src/App/AD/MeiTi.ts",
+    "className": "MeiTi",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.AD.ND5RptBZY",
+    "tableName": "ND5Rpt",
+    "desc": "违规广告认定与处理",
+    "filePath": "src/App/AD/ND5RptBZY.ts",
+    "className": "ND5RptBZY",
+    "baseClass": "EntityOID"
+  },
+  {
+    "classId": "TS.AD.XS",
+    "tableName": "AD_XS",
+    "desc": "线索",
+    "filePath": "src/App/AD/XS.ts",
+    "className": "XS",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.AD.XSQuXian",
+    "tableName": "AD_XS",
+    "desc": "线索",
+    "filePath": "src/App/AD/XSQuXian.ts",
+    "className": "XSQuXian",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.AD.XSShiJu",
+    "tableName": "AD_XS",
+    "desc": "线索",
+    "filePath": "src/App/AD/XSShiJu.ts",
+    "className": "XSShiJu",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.AD.XSXiangZhen",
+    "tableName": "AD_XS",
+    "desc": "线索",
+    "filePath": "src/App/AD/XSXiangZhen.ts",
+    "className": "XSXiangZhen",
+    "baseClass": "EntityNoName"
+  },
+  {
     "classId": "TS.CG.CGBudget",
     "tableName": "Purchase_Budget",
     "desc": "预算",
@@ -72,54 +120,6 @@
     "baseClass": "EntityNoName"
   },
   {
-    "classId": "TS.AD.MeiTi",
-    "tableName": "AD_MeiTi",
-    "desc": "媒体",
-    "filePath": "src/App/AD/MeiTi.ts",
-    "className": "MeiTi",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.AD.ND5RptBZY",
-    "tableName": "ND5Rpt",
-    "desc": "违规广告认定与处理",
-    "filePath": "src/App/AD/ND5RptBZY.ts",
-    "className": "ND5RptBZY",
-    "baseClass": "EntityOID"
-  },
-  {
-    "classId": "TS.AD.XS",
-    "tableName": "AD_XS",
-    "desc": "线索",
-    "filePath": "src/App/AD/XS.ts",
-    "className": "XS",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.AD.XSQuXian",
-    "tableName": "AD_XS",
-    "desc": "线索",
-    "filePath": "src/App/AD/XSQuXian.ts",
-    "className": "XSQuXian",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.AD.XSShiJu",
-    "tableName": "AD_XS",
-    "desc": "线索",
-    "filePath": "src/App/AD/XSShiJu.ts",
-    "className": "XSShiJu",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.AD.XSXiangZhen",
-    "tableName": "AD_XS",
-    "desc": "线索",
-    "filePath": "src/App/AD/XSXiangZhen.ts",
-    "className": "XSXiangZhen",
-    "baseClass": "EntityNoName"
-  },
-  {
     "classId": "TS.CRM.Asker",
     "tableName": "CRM_Asker",
     "desc": "调查",
@@ -158,6 +158,30 @@
     "filePath": "src/App/CRM/Track.ts",
     "className": "Track",
     "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.Demo.Bill_ChuKuShan111",
+    "tableName": "Bill_ChuKuShan111",
+    "desc": "出库单111",
+    "filePath": "src/App/ERP/OrderBill.ts",
+    "className": "Bill_ChuKuShan111",
+    "baseClass": "EntityOID"
+  },
+  {
+    "classId": "TS.ERP.OrderBillDtl",
+    "tableName": "ERP_OrderBillDtl",
+    "desc": "订单详情",
+    "filePath": "src/App/ERP/OrderBillDtl.ts",
+    "className": "OrderBillDtl",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.ERP.ShengQu",
+    "tableName": "ERP_ShengQu",
+    "desc": "省区",
+    "filePath": "src/App/ERP/ShengQu.ts",
+    "className": "ShengQu",
+    "baseClass": "EntityNoName"
   },
   {
     "classId": "TS.Demo.BanJi",
@@ -261,30 +285,6 @@
     "desc": "学生-外挂",
     "filePath": "src/App/Demo/StudentWG.ts",
     "className": "StudentWG",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.Demo.Bill_ChuKuShan111",
-    "tableName": "Bill_ChuKuShan111",
-    "desc": "出库单111",
-    "filePath": "src/App/ERP/OrderBill.ts",
-    "className": "Bill_ChuKuShan111",
-    "baseClass": "EntityOID"
-  },
-  {
-    "classId": "TS.ERP.OrderBillDtl",
-    "tableName": "ERP_OrderBillDtl",
-    "desc": "订单详情",
-    "filePath": "src/App/ERP/OrderBillDtl.ts",
-    "className": "OrderBillDtl",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.ERP.ShengQu",
-    "tableName": "ERP_ShengQu",
-    "desc": "省区",
-    "filePath": "src/App/ERP/ShengQu.ts",
-    "className": "ShengQu",
     "baseClass": "EntityNoName"
   },
   {
@@ -912,6 +912,46 @@
     "baseClass": "EntityMyPK"
   },
   {
+    "classId": "TS.AD.DiQu",
+    "tableName": "CN_DiQu",
+    "desc": "地区",
+    "filePath": "src/App/AD/Dict/DiQu.ts",
+    "className": "DiQu",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.AD.QuXian",
+    "tableName": "CN_QuXian",
+    "desc": "区县",
+    "filePath": "src/App/AD/Dict/QuXian.ts",
+    "className": "QuXian",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.AD.SPLX",
+    "tableName": "AD_SPLX",
+    "desc": "商品类型",
+    "filePath": "src/App/AD/Dict/SPLX.ts",
+    "className": "SPLX",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.AD.WeiGui",
+    "tableName": "AD_WeiGui",
+    "desc": "违规条款",
+    "filePath": "src/App/AD/Dict/WeiGui.ts",
+    "className": "WeiGui",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.AD.XiangZhen",
+    "tableName": "CN_XiangZhen",
+    "desc": "乡镇",
+    "filePath": "src/App/AD/Dict/XiangZhen.ts",
+    "className": "XiangZhen",
+    "baseClass": "EntityNoName"
+  },
+  {
     "classId": "TS.CCOA.CCBBS.BBS",
     "tableName": "OA_BBS",
     "desc": "类型",
@@ -952,30 +992,6 @@
     "baseClass": "EntityNoName"
   },
   {
-    "classId": "TS.CCOA.CCInfo.KeyWord",
-    "tableName": "OA_KeyWord",
-    "desc": "关键字",
-    "filePath": "src/App/CCOA/CCInfo/KeyWord.ts",
-    "className": "KeyWord",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.CCOA.CCInfo.KeyWordType",
-    "tableName": "OA_KeyWordType",
-    "desc": "关键字类型",
-    "filePath": "src/App/CCOA/CCInfo/KeyWordType.ts",
-    "className": "KeyWordType",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.CCOA.Notepad",
-    "tableName": "OA_Notepad",
-    "desc": "记事本",
-    "filePath": "src/App/CCOA/Notepad/Notepad.ts",
-    "className": "Notepad",
-    "baseClass": "EntityMyPK"
-  },
-  {
     "classId": "TS.CCOA.KnowledgeManagement.KMDtl",
     "tableName": "OA_KMDtl",
     "desc": "知识点",
@@ -1000,43 +1016,35 @@
     "baseClass": "EntityNoName"
   },
   {
+    "classId": "TS.CCOA.NetDisk.DirectoryTree",
+    "tableName": "OA_NetDiskDirectory",
+    "desc": "网盘目录树",
+    "filePath": "src/App/CCOA/NetDisk/DirectoryTree.ts",
+    "className": "DirectoryTree",
+    "baseClass": "EntityTree"
+  },
+  {
+    "classId": "TS.CCOA.NetDisk.FileDtl",
+    "tableName": "OA_NetDiskFile",
+    "desc": "文件",
+    "filePath": "src/App/CCOA/NetDisk/FileDtl.ts",
+    "className": "FileDtl",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.CCOA.Notepad",
+    "tableName": "OA_Notepad",
+    "desc": "记事本",
+    "filePath": "src/App/CCOA/Notepad/Notepad.ts",
+    "className": "Notepad",
+    "baseClass": "EntityMyPK"
+  },
+  {
     "classId": "TS.CCOA.Schedule",
     "tableName": "OA_Schedule",
     "desc": "日程",
     "filePath": "src/App/CCOA/Schedule/Schedule.ts",
     "className": "Schedule",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.CCOA.WorkLog.WorkChecker",
-    "tableName": "OA_WorkChecker",
-    "desc": "日志审核",
-    "filePath": "src/App/CCOA/WorkLog/WorkChecker.ts",
-    "className": "WorkChecker",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.CCOA.WorkLog.WorkRec",
-    "tableName": "OA_WorkRec",
-    "desc": "工作日志",
-    "filePath": "src/App/CCOA/WorkLog/WorkRec.ts",
-    "className": "WorkRec",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.CCOA.WorkLog.WorkRecDtl",
-    "tableName": "OA_WorkRecDtl",
-    "desc": "工作内容",
-    "filePath": "src/App/CCOA/WorkLog/WorkRecDtl.ts",
-    "className": "WorkRecDtl",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.CCOA.WorkLog.WorkShare",
-    "tableName": "OA_WorkShare",
-    "desc": "日志共享",
-    "filePath": "src/App/CCOA/WorkLog/WorkShare.ts",
-    "className": "WorkShare",
     "baseClass": "EntityNoName"
   },
   {
@@ -1048,43 +1056,43 @@
     "baseClass": "EntityMyPK"
   },
   {
-    "classId": "TS.AD.DiQu",
-    "tableName": "CN_DiQu",
-    "desc": "地区",
-    "filePath": "src/App/AD/Dict/DiQu.ts",
-    "className": "DiQu",
+    "classId": "TS.CCOA.WorkLog.WorkChecker",
+    "tableName": "OA_WorkChecker",
+    "desc": "日志审核",
+    "filePath": "src/App/CCOA/WorkLog/WorkChecker.ts",
+    "className": "WorkChecker",
     "baseClass": "EntityNoName"
   },
   {
-    "classId": "TS.AD.QuXian",
-    "tableName": "CN_QuXian",
-    "desc": "区县",
-    "filePath": "src/App/AD/Dict/QuXian.ts",
-    "className": "QuXian",
+    "classId": "TS.CCOA.WorkRec",
+    "tableName": "OA_WorkRec",
+    "desc": "工作日志",
+    "filePath": "src/App/CCOA/WorkLog/WorkRec.ts",
+    "className": "WorkRec",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.CCOA.WorkRecDtl",
+    "tableName": "OA_WorkRecDtl",
+    "desc": "工作内容",
+    "filePath": "src/App/CCOA/WorkLog/WorkRecDtl.ts",
+    "className": "WorkRecDtl",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.CCOA.WorkShare",
+    "tableName": "OA_WorkShare",
+    "desc": "日志共享",
+    "filePath": "src/App/CCOA/WorkLog/WorkShare.ts",
+    "className": "WorkShare",
     "baseClass": "EntityNoName"
   },
   {
-    "classId": "TS.AD.SPLX",
-    "tableName": "AD_SPLX",
-    "desc": "商品类型",
-    "filePath": "src/App/AD/Dict/SPLX.ts",
-    "className": "SPLX",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.AD.WeiGui",
-    "tableName": "AD_WeiGui",
-    "desc": "违规条款",
-    "filePath": "src/App/AD/Dict/WeiGui.ts",
-    "className": "WeiGui",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.AD.XiangZhen",
-    "tableName": "CN_XiangZhen",
-    "desc": "乡镇",
-    "filePath": "src/App/AD/Dict/XiangZhen.ts",
-    "className": "XiangZhen",
+    "classId": "TS.MES.Sort",
+    "tableName": "MES_Sort",
+    "desc": "类型",
+    "filePath": "src/App/ERP/Dict/Sort.ts",
+    "className": "Sort",
     "baseClass": "EntityNoName"
   },
   {
@@ -1152,12 +1160,12 @@
     "baseClass": "EntityNoName"
   },
   {
-    "classId": "TS.MES.Sort",
-    "tableName": "MES_Sort",
-    "desc": "类型",
-    "filePath": "src/App/ERP/Dict/Sort.ts",
-    "className": "Sort",
-    "baseClass": "EntityNoName"
+    "classId": "TS.HR.attStaff",
+    "tableName": "att_Staff",
+    "desc": "考勤人员信息",
+    "filePath": "src/App/HR/Attendance/attStaff.ts",
+    "className": "attStaff",
+    "baseClass": "EntityMyPK"
   },
   {
     "classId": "TS.HR.CertType",
@@ -1189,6 +1197,70 @@
     "desc": "省份",
     "filePath": "src/App/HR/Dic/ShengFen.ts",
     "className": "ShengFen",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.HR.DeptHis",
+    "tableName": "Org_DeptHis",
+    "desc": "部门历史信息",
+    "filePath": "src/App/HR/Organization/DeptHis.ts",
+    "className": "DeptHis",
+    "baseClass": "EntityTree"
+  },
+  {
+    "classId": "TS.HR.HRDept",
+    "tableName": "Org_Dept",
+    "desc": "部门信息",
+    "filePath": "src/App/HR/Organization/HRDept.ts",
+    "className": "HRDept",
+    "baseClass": "EntityTree"
+  },
+  {
+    "classId": "TS.HR.HROrg",
+    "tableName": "Org_Org",
+    "desc": "公司信息",
+    "filePath": "src/App/HR/Organization/HROrg.ts",
+    "className": "HROrg",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.HR.HROrgjob",
+    "tableName": "Org_job",
+    "desc": "职位信息",
+    "filePath": "src/App/HR/Organization/HROrgjob.ts",
+    "className": "HROrgjob",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.HR.HROrgPosition",
+    "tableName": "Org_Position",
+    "desc": "岗位管理",
+    "filePath": "src/App/HR/Organization/HROrgPosition.ts",
+    "className": "HROrgPosition",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.HR.JobHis",
+    "tableName": "Org_jobHis",
+    "desc": "职位历史信息",
+    "filePath": "src/App/HR/Organization/JobHis.ts",
+    "className": "JobHis",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.HR.OrgHis",
+    "tableName": "Org_OrgHis",
+    "desc": "单位历史信息",
+    "filePath": "src/App/HR/Organization/OrgHis.ts",
+    "className": "OrgHis",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.HR.PositionHis",
+    "tableName": "Org_PositionHis",
+    "desc": "岗位历史信息",
+    "filePath": "src/App/HR/Organization/PositionHis.ts",
+    "className": "PositionHis",
     "baseClass": "EntityNoName"
   },
   {
@@ -1304,70 +1376,6 @@
     "baseClass": "EntityMyPK"
   },
   {
-    "classId": "TS.HR.DeptHis",
-    "tableName": "Org_DeptHis",
-    "desc": "部门历史信息",
-    "filePath": "src/App/HR/Organization/DeptHis.ts",
-    "className": "DeptHis",
-    "baseClass": "EntityTree"
-  },
-  {
-    "classId": "TS.HR.HRDept",
-    "tableName": "Org_Dept",
-    "desc": "部门信息",
-    "filePath": "src/App/HR/Organization/HRDept.ts",
-    "className": "HRDept",
-    "baseClass": "EntityTree"
-  },
-  {
-    "classId": "TS.HR.HROrg",
-    "tableName": "Org_Org",
-    "desc": "公司信息",
-    "filePath": "src/App/HR/Organization/HROrg.ts",
-    "className": "HROrg",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.HR.HROrgjob",
-    "tableName": "Org_job",
-    "desc": "职位信息",
-    "filePath": "src/App/HR/Organization/HROrgjob.ts",
-    "className": "HROrgjob",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.HR.HROrgPosition",
-    "tableName": "Org_Position",
-    "desc": "岗位管理",
-    "filePath": "src/App/HR/Organization/HROrgPosition.ts",
-    "className": "HROrgPosition",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.HR.JobHis",
-    "tableName": "Org_jobHis",
-    "desc": "职位历史信息",
-    "filePath": "src/App/HR/Organization/JobHis.ts",
-    "className": "JobHis",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.HR.OrgHis",
-    "tableName": "Org_OrgHis",
-    "desc": "单位历史信息",
-    "filePath": "src/App/HR/Organization/OrgHis.ts",
-    "className": "OrgHis",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.HR.PositionHis",
-    "tableName": "Org_PositionHis",
-    "desc": "岗位历史信息",
-    "filePath": "src/App/HR/Organization/PositionHis.ts",
-    "className": "PositionHis",
-    "baseClass": "EntityNoName"
-  },
-  {
     "classId": "TS.PM.HeTongSort",
     "tableName": "PM_HeTongSort",
     "desc": "合同类别",
@@ -1430,6 +1438,134 @@
     "filePath": "src/App/PrjAdmin/Dict/ZhuanYe.ts",
     "className": "ZhuanYe",
     "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.PM.HtDtl",
+    "tableName": "PM_HtDtl",
+    "desc": "原合同金额变更明细",
+    "filePath": "src/App/PrjAdmin/HeTong/HtDtl.ts",
+    "className": "HtDtl",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.PM.HTIncome",
+    "tableName": "PM_HTIncome",
+    "desc": "收入合同",
+    "filePath": "src/App/PrjAdmin/HeTong/HTIncome.ts",
+    "className": "HTIncome",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.PM.LianHeTi",
+    "tableName": "PM_LianHeTi",
+    "desc": "联合体方明细",
+    "filePath": "src/App/PrjAdmin/HeTong/LianHeTi.ts",
+    "className": "LianHeTi",
+    "baseClass": "EntityOID"
+  },
+  {
+    "classId": "TS.PM.MCHTIncome",
+    "tableName": "PM_HTMoneyChange",
+    "desc": "金额变动台账",
+    "filePath": "src/App/PrjAdmin/HeTong/MCHTIncome.ts",
+    "className": "MCHTIncome",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.PM.ND1602ShouRuZiXiangMuChaiF",
+    "tableName": "ND1602ShouRuZiXiangMuChaiF",
+    "desc": "收入子项目",
+    "filePath": "src/App/PrjAdmin/HeTong/ND1602ShouRuZiXiangMuChaiF.ts",
+    "className": "ND1602ShouRuZiXiangMuChaiF",
+    "baseClass": "EntityOID"
+  },
+  {
+    "classId": "TS.PM.ND16Rpt",
+    "tableName": "ND16Rpt",
+    "desc": "结算批复",
+    "filePath": "src/App/PrjAdmin/HeTong/ND16Rpt.ts",
+    "className": "ND16Rpt",
+    "baseClass": "EntityOID"
+  },
+  {
+    "classId": "TS.PM.ND201Dtl1",
+    "tableName": "ND201YHTJEBGMX",
+    "desc": "原合同金额变更明细",
+    "filePath": "src/App/PrjAdmin/HeTong/ND201Dtl1.ts",
+    "className": "ND201Dtl1",
+    "baseClass": "EntityOID"
+  },
+  {
+    "classId": "TS.PM.ND201HeTongShouFeiTiaoKua",
+    "tableName": "ND201HeTongShouFeiTiaoKua",
+    "desc": "合同收费条款",
+    "filePath": "src/App/PrjAdmin/HeTong/ND201HeTongShouFeiTiaoKua.ts",
+    "className": "ND201HeTongShouFeiTiaoKua",
+    "baseClass": "EntityOID"
+  },
+  {
+    "classId": "TS.PM.ND201LianHeTi",
+    "tableName": "ND201LianHeTi",
+    "desc": "联合体方明细",
+    "filePath": "src/App/PrjAdmin/HeTong/ND201LianHeTi.ts",
+    "className": "ND201LianHeTi",
+    "baseClass": "EntityOID"
+  },
+  {
+    "classId": "TS.PM.ND201ShouRuZiXiangMuChaiF",
+    "tableName": "ND201ShouRuZiXiangMuChaiF",
+    "desc": "收入子项目拆分",
+    "filePath": "src/App/PrjAdmin/HeTong/ND201ShouRuZiXiangMuChaiF.ts",
+    "className": "ND201ShouRuZiXiangMuChaiF",
+    "baseClass": "EntityOID"
+  },
+  {
+    "classId": "TS.PM.ND2Rpt",
+    "tableName": "ND2Rpt",
+    "desc": "收入合同",
+    "filePath": "src/App/PrjAdmin/HeTong/ND2Rpt.ts",
+    "className": "ND2Rpt",
+    "baseClass": "EntityOID"
+  },
+  {
+    "classId": "TS.PM.SaoMiaoFJ",
+    "tableName": "PM_SaoMiaoFJ",
+    "desc": "扫描附件",
+    "filePath": "src/App/PrjAdmin/HeTong/SaoMiaoFJ.ts",
+    "className": "SaoMiaoFJ",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.PM.ShouFeiTK",
+    "tableName": "PM_ShouFeiTK",
+    "desc": "合同收费条款",
+    "filePath": "src/App/PrjAdmin/HeTong/ShouFeiTK.ts",
+    "className": "ShouFeiTK",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.PM.ShouRuZXCF",
+    "tableName": "PM_ShouRuZXCF",
+    "desc": "收入子项拆分",
+    "filePath": "src/App/PrjAdmin/HeTong/ShouRuZXCF.ts",
+    "className": "ShouRuZXCF",
+    "baseClass": "EntityOID"
+  },
+  {
+    "classId": "TS.PM.ZhongBiaoFJ",
+    "tableName": "PM_ZhongBiaoFJ",
+    "desc": "中标附件",
+    "filePath": "src/App/PrjAdmin/HeTong/ZhongBiaoFJ.ts",
+    "className": "ZhongBiaoFJ",
+    "baseClass": "EntityOID"
+  },
+  {
+    "classId": "TS.PM.ZHTIncome",
+    "tableName": "PM_HTIncome",
+    "desc": "主合同",
+    "filePath": "src/App/PrjAdmin/HeTong/ZHTIncome.ts",
+    "className": "ZHTIncome",
+    "baseClass": "EntityMyPK"
   },
   {
     "classId": "TS.PM.BoFuSQ",
@@ -1648,134 +1784,6 @@
     "baseClass": "EntityOID"
   },
   {
-    "classId": "TS.PM.HtDtl",
-    "tableName": "PM_HtDtl",
-    "desc": "原合同金额变更明细",
-    "filePath": "src/App/PrjAdmin/HeTong/HtDtl.ts",
-    "className": "HtDtl",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.PM.HTIncome",
-    "tableName": "PM_HTIncome",
-    "desc": "收入合同",
-    "filePath": "src/App/PrjAdmin/HeTong/HTIncome.ts",
-    "className": "HTIncome",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.PM.LianHeTi",
-    "tableName": "PM_LianHeTi",
-    "desc": "联合体方明细",
-    "filePath": "src/App/PrjAdmin/HeTong/LianHeTi.ts",
-    "className": "LianHeTi",
-    "baseClass": "EntityOID"
-  },
-  {
-    "classId": "TS.PM.MCHTIncome",
-    "tableName": "PM_HTMoneyChange",
-    "desc": "金额变动台账",
-    "filePath": "src/App/PrjAdmin/HeTong/MCHTIncome.ts",
-    "className": "MCHTIncome",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.PM.ND1602ShouRuZiXiangMuChaiF",
-    "tableName": "ND1602ShouRuZiXiangMuChaiF",
-    "desc": "收入子项目",
-    "filePath": "src/App/PrjAdmin/HeTong/ND1602ShouRuZiXiangMuChaiF.ts",
-    "className": "ND1602ShouRuZiXiangMuChaiF",
-    "baseClass": "EntityOID"
-  },
-  {
-    "classId": "TS.PM.ND16Rpt",
-    "tableName": "ND16Rpt",
-    "desc": "结算批复",
-    "filePath": "src/App/PrjAdmin/HeTong/ND16Rpt.ts",
-    "className": "ND16Rpt",
-    "baseClass": "EntityOID"
-  },
-  {
-    "classId": "TS.PM.ND201Dtl1",
-    "tableName": "ND201YHTJEBGMX",
-    "desc": "原合同金额变更明细",
-    "filePath": "src/App/PrjAdmin/HeTong/ND201Dtl1.ts",
-    "className": "ND201Dtl1",
-    "baseClass": "EntityOID"
-  },
-  {
-    "classId": "TS.PM.ND201HeTongShouFeiTiaoKua",
-    "tableName": "ND201HeTongShouFeiTiaoKua",
-    "desc": "合同收费条款",
-    "filePath": "src/App/PrjAdmin/HeTong/ND201HeTongShouFeiTiaoKua.ts",
-    "className": "ND201HeTongShouFeiTiaoKua",
-    "baseClass": "EntityOID"
-  },
-  {
-    "classId": "TS.PM.ND201LianHeTi",
-    "tableName": "ND201LianHeTi",
-    "desc": "联合体方明细",
-    "filePath": "src/App/PrjAdmin/HeTong/ND201LianHeTi.ts",
-    "className": "ND201LianHeTi",
-    "baseClass": "EntityOID"
-  },
-  {
-    "classId": "TS.PM.ND201ShouRuZiXiangMuChaiF",
-    "tableName": "ND201ShouRuZiXiangMuChaiF",
-    "desc": "收入子项目拆分",
-    "filePath": "src/App/PrjAdmin/HeTong/ND201ShouRuZiXiangMuChaiF.ts",
-    "className": "ND201ShouRuZiXiangMuChaiF",
-    "baseClass": "EntityOID"
-  },
-  {
-    "classId": "TS.PM.ND2Rpt",
-    "tableName": "ND2Rpt",
-    "desc": "收入合同",
-    "filePath": "src/App/PrjAdmin/HeTong/ND2Rpt.ts",
-    "className": "ND2Rpt",
-    "baseClass": "EntityOID"
-  },
-  {
-    "classId": "TS.PM.SaoMiaoFJ",
-    "tableName": "PM_SaoMiaoFJ",
-    "desc": "扫描附件",
-    "filePath": "src/App/PrjAdmin/HeTong/SaoMiaoFJ.ts",
-    "className": "SaoMiaoFJ",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.PM.ShouFeiTK",
-    "tableName": "PM_ShouFeiTK",
-    "desc": "合同收费条款",
-    "filePath": "src/App/PrjAdmin/HeTong/ShouFeiTK.ts",
-    "className": "ShouFeiTK",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.PM.ShouRuZXCF",
-    "tableName": "PM_ShouRuZXCF",
-    "desc": "收入子项拆分",
-    "filePath": "src/App/PrjAdmin/HeTong/ShouRuZXCF.ts",
-    "className": "ShouRuZXCF",
-    "baseClass": "EntityOID"
-  },
-  {
-    "classId": "TS.PM.ZhongBiaoFJ",
-    "tableName": "PM_ZhongBiaoFJ",
-    "desc": "中标附件",
-    "filePath": "src/App/PrjAdmin/HeTong/ZhongBiaoFJ.ts",
-    "className": "ZhongBiaoFJ",
-    "baseClass": "EntityOID"
-  },
-  {
-    "classId": "TS.PM.ZHTIncome",
-    "tableName": "PM_HTIncome",
-    "desc": "主合同",
-    "filePath": "src/App/PrjAdmin/HeTong/ZHTIncome.ts",
-    "className": "ZHTIncome",
-    "baseClass": "EntityMyPK"
-  },
-  {
     "classId": "TS.PM.ND1801GZLQRCK",
     "tableName": "ND1801GZLQRCK",
     "desc": "工作量确认敞口核算",
@@ -1822,6 +1830,38 @@
     "filePath": "src/App/PrjAdmin/WorkHS/Workload.ts",
     "className": "Workload",
     "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.PM.FGDSubproject",
+    "tableName": "PM_FGDSubproject",
+    "desc": "非轨道收入子项目",
+    "filePath": "src/App/PrjAdmin/XiangMuHS/FGDSubproject.ts",
+    "className": "FGDSubproject",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.PM.GDDtl",
+    "tableName": "PM_GDDtl",
+    "desc": "子项目确认",
+    "filePath": "src/App/PrjAdmin/XiangMuHS/GDDtl.ts",
+    "className": "GDDtl",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.PM.GDSubproject",
+    "tableName": "PM_GDSubproject",
+    "desc": "轨道收入子项目",
+    "filePath": "src/App/PrjAdmin/XiangMuHS/GDSubproject.ts",
+    "className": "GDSubproject",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.PM.ND801Dtl1",
+    "tableName": "ND801ZiXiangMuQueRen",
+    "desc": "子项目确认",
+    "filePath": "src/App/PrjAdmin/XiangMuHS/ND801Dtl1.ts",
+    "className": "ND801Dtl1",
+    "baseClass": "EntityOID"
   },
   {
     "classId": "TS.PM.Contact",
@@ -2016,38 +2056,6 @@
     "baseClass": "EntityMyPK"
   },
   {
-    "classId": "TS.PM.FGDSubproject",
-    "tableName": "PM_FGDSubproject",
-    "desc": "非轨道收入子项目",
-    "filePath": "src/App/PrjAdmin/XiangMuHS/FGDSubproject.ts",
-    "className": "FGDSubproject",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.PM.GDDtl",
-    "tableName": "PM_GDDtl",
-    "desc": "子项目确认",
-    "filePath": "src/App/PrjAdmin/XiangMuHS/GDDtl.ts",
-    "className": "GDDtl",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.PM.GDSubproject",
-    "tableName": "PM_GDSubproject",
-    "desc": "轨道收入子项目",
-    "filePath": "src/App/PrjAdmin/XiangMuHS/GDSubproject.ts",
-    "className": "GDSubproject",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.PM.ND801Dtl1",
-    "tableName": "ND801ZiXiangMuQueRen",
-    "desc": "子项目确认",
-    "filePath": "src/App/PrjAdmin/XiangMuHS/ND801Dtl1.ts",
-    "className": "ND801Dtl1",
-    "baseClass": "EntityOID"
-  },
-  {
     "classId": "TS.PM.KeHuHeTongForm",
     "tableName": "PM_CustCon",
     "desc": "客户信息台账",
@@ -2062,6 +2070,102 @@
     "filePath": "src/App/TA/db/TaskSubmit.ts",
     "className": "TaskSubmit",
     "baseClass": "EntityOID"
+  },
+  {
+    "classId": "TS.TA.DTDaily",
+    "tableName": "TA_DTDaily",
+    "desc": "日志",
+    "filePath": "src/App/TA/TSClass/DTDaily.ts",
+    "className": "DTDaily",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.TA.DTDailyDtl",
+    "tableName": "TA_DTDailyDtl",
+    "desc": "记录",
+    "filePath": "src/App/TA/TSClass/DTDailyDtl.ts",
+    "className": "DTDailyDtl",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.TA.PrjDaily",
+    "tableName": "TA_Project",
+    "desc": "日常项目",
+    "filePath": "src/App/TA/TSClass/PrjDaily.ts",
+    "className": "PrjDaily",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.TA.PrjDailyDtl",
+    "tableName": "TA_ProjectNode",
+    "desc": "项目模块",
+    "filePath": "src/App/TA/TSClass/PrjDailyDtl.ts",
+    "className": "PrjDailyDtl",
+    "baseClass": "EntityTree"
+  },
+  {
+    "classId": "TS.TA.PrjSection",
+    "tableName": "TA_Project",
+    "desc": "日常项目",
+    "filePath": "src/App/TA/TSClass/PrjSection.ts",
+    "className": "PrjSection",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.TA.PrjSectionDtl",
+    "tableName": "TA_ProjectNode",
+    "desc": "阶段固定项目",
+    "filePath": "src/App/TA/TSClass/PrjSectionDtl.ts",
+    "className": "PrjSectionDtl",
+    "baseClass": "EntityTree"
+  },
+  {
+    "classId": "TS.TA.PrjTaskTree",
+    "tableName": "TA_Project",
+    "desc": "日常项目",
+    "filePath": "src/App/TA/TSClass/PrjTaskTree.ts",
+    "className": "PrjTaskTree",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.TA.Project",
+    "tableName": "TA_Project",
+    "desc": "项目",
+    "filePath": "src/App/TA/TSClass/Project.ts",
+    "className": "Project",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.TA.Task",
+    "tableName": "TA_Task",
+    "desc": "任务",
+    "filePath": "src/App/TA/TSClass/ProjectTask.ts",
+    "className": "ProjectTask",
+    "baseClass": "EntityOID"
+  },
+  {
+    "classId": "TS.TA.Task",
+    "tableName": "TA_Task",
+    "desc": "任务",
+    "filePath": "src/App/TA/TSClass/Task.ts",
+    "className": "Task",
+    "baseClass": "EntityOID"
+  },
+  {
+    "classId": "TS.TA.Track",
+    "tableName": "TA_Track",
+    "desc": "日志",
+    "filePath": "src/App/TA/TSClass/Track.ts",
+    "className": "Track",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.TA.WorkerList",
+    "tableName": "TA_WorkerList",
+    "desc": "工作人员",
+    "filePath": "src/App/TA/TSClass/WorkerList.ts",
+    "className": "WorkerList",
+    "baseClass": "EntityMyPK"
   },
   {
     "classId": "TS.YNJT.AQ_AQWZ",
@@ -2174,102 +2278,6 @@
     "filePath": "src/App/YNJT/BGS/BGS_VehicleManagementLedger.ts",
     "className": "BGS_VehicleManagementLedger",
     "baseClass": "EntityOID"
-  },
-  {
-    "classId": "TS.TA.DTDaily",
-    "tableName": "TA_DTDaily",
-    "desc": "日志",
-    "filePath": "src/App/TA/TSClass/DTDaily.ts",
-    "className": "DTDaily",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.TA.DTDailyDtl",
-    "tableName": "TA_DTDailyDtl",
-    "desc": "记录",
-    "filePath": "src/App/TA/TSClass/DTDailyDtl.ts",
-    "className": "DTDailyDtl",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.TA.PrjDaily",
-    "tableName": "TA_Project",
-    "desc": "日常项目",
-    "filePath": "src/App/TA/TSClass/PrjDaily.ts",
-    "className": "PrjDaily",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.TA.PrjDailyDtl",
-    "tableName": "TA_ProjectNode",
-    "desc": "项目模块",
-    "filePath": "src/App/TA/TSClass/PrjDailyDtl.ts",
-    "className": "PrjDailyDtl",
-    "baseClass": "EntityTree"
-  },
-  {
-    "classId": "TS.TA.PrjSection",
-    "tableName": "TA_Project",
-    "desc": "日常项目",
-    "filePath": "src/App/TA/TSClass/PrjSection.ts",
-    "className": "PrjSection",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.TA.PrjSectionDtl",
-    "tableName": "TA_ProjectNode",
-    "desc": "阶段固定项目",
-    "filePath": "src/App/TA/TSClass/PrjSectionDtl.ts",
-    "className": "PrjSectionDtl",
-    "baseClass": "EntityTree"
-  },
-  {
-    "classId": "TS.TA.PrjTaskTree",
-    "tableName": "TA_Project",
-    "desc": "日常项目",
-    "filePath": "src/App/TA/TSClass/PrjTaskTree.ts",
-    "className": "PrjTaskTree",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.TA.Project",
-    "tableName": "TA_Project",
-    "desc": "项目",
-    "filePath": "src/App/TA/TSClass/Project.ts",
-    "className": "Project",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.TA.Task",
-    "tableName": "TA_Task",
-    "desc": "任务",
-    "filePath": "src/App/TA/TSClass/ProjectTask.ts",
-    "className": "ProjectTask",
-    "baseClass": "EntityOID"
-  },
-  {
-    "classId": "TS.TA.Task",
-    "tableName": "TA_Task",
-    "desc": "任务",
-    "filePath": "src/App/TA/TSClass/Task.ts",
-    "className": "Task",
-    "baseClass": "EntityOID"
-  },
-  {
-    "classId": "TS.TA.Track",
-    "tableName": "TA_Track",
-    "desc": "日志",
-    "filePath": "src/App/TA/TSClass/Track.ts",
-    "className": "Track",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.TA.WorkerList",
-    "tableName": "TA_WorkerList",
-    "desc": "工作人员",
-    "filePath": "src/App/TA/TSClass/WorkerList.ts",
-    "className": "WorkerList",
-    "baseClass": "EntityMyPK"
   },
   {
     "classId": "TS.YNJT.Def_FYLX",
@@ -2389,86 +2397,6 @@
     "desc": "银行账户增加申请",
     "filePath": "src/App/YNJT/CAIWU/CW_BankAccount_Opening.ts",
     "className": "CW_BankAccount_Opening",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.YNJT.bzqdzdj",
-    "tableName": "Prj_bzqdzdj",
-    "desc": "工程指导价",
-    "filePath": "src/App/YNJT/Dict/bzqdzdj.ts",
-    "className": "bzqdzdj",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.YNJT.GCLB",
-    "tableName": "Prj_GCLB",
-    "desc": "工程类别",
-    "filePath": "src/App/YNJT/Dict/GCLB.ts",
-    "className": "GCLB",
-    "baseClass": "EntityTree"
-  },
-  {
-    "classId": "TS.YNJT.GC_bmb",
-    "tableName": "GC_bmb",
-    "desc": "部门表",
-    "filePath": "src/App/YNJT/Dict/GC_bmb.ts",
-    "className": "GC_bmb",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.YNJT.GC_bzqdzdj",
-    "tableName": "GC_bzqdzdj",
-    "desc": "标准清单指导价",
-    "filePath": "src/App/YNJT/Dict/GC_bzqdzdj.ts",
-    "className": "GC_bzqdzdj",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.YNJT.GC_gclb",
-    "tableName": "GC_gclb",
-    "desc": "工程类别",
-    "filePath": "src/App/YNJT/Dict/GC_gclb.ts",
-    "className": "GC_gclb",
-    "baseClass": "EntityTree"
-  },
-  {
-    "classId": "TS.YNJT.GC_kjzz",
-    "tableName": "GC_kjzz",
-    "desc": "会计组织",
-    "filePath": "src/App/YNJT/Dict/GC_kjzz.ts",
-    "className": "GC_kjzz",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.YNJT.GC_wldw",
-    "tableName": "GC_wldw",
-    "desc": "往来单位",
-    "filePath": "src/App/YNJT/Dict/GC_wldw.ts",
-    "className": "GC_wldw",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.YNJT.GC_wzlx",
-    "tableName": "GC_wzlx",
-    "desc": "物资类型",
-    "filePath": "src/App/YNJT/Dict/GC_wzlx.ts",
-    "className": "GC_wzlx",
-    "baseClass": "EntityTree"
-  },
-  {
-    "classId": "TS.YNJT.GC_zgsjlb",
-    "tableName": "GC_zgsjlb",
-    "desc": "子公司建立表",
-    "filePath": "src/App/YNJT/Dict/GC_zgsjlb.ts",
-    "className": "GC_zgsjlb",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.YNJT.HeTongType",
-    "tableName": "Prj_HeTongType",
-    "desc": "合同类型",
-    "filePath": "src/App/YNJT/Dict/HeTongType.ts",
-    "className": "HeTongType",
     "baseClass": "EntityNoName"
   },
   {
@@ -2752,6 +2680,86 @@
     "baseClass": "EntityNoName"
   },
   {
+    "classId": "TS.YNJT.bzqdzdj",
+    "tableName": "Prj_bzqdzdj",
+    "desc": "工程指导价",
+    "filePath": "src/App/YNJT/Dict/bzqdzdj.ts",
+    "className": "bzqdzdj",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.YNJT.GCLB",
+    "tableName": "Prj_GCLB",
+    "desc": "工程类别",
+    "filePath": "src/App/YNJT/Dict/GCLB.ts",
+    "className": "GCLB",
+    "baseClass": "EntityTree"
+  },
+  {
+    "classId": "TS.YNJT.GC_bmb",
+    "tableName": "GC_bmb",
+    "desc": "部门表",
+    "filePath": "src/App/YNJT/Dict/GC_bmb.ts",
+    "className": "GC_bmb",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.YNJT.GC_bzqdzdj",
+    "tableName": "GC_bzqdzdj",
+    "desc": "标准清单指导价",
+    "filePath": "src/App/YNJT/Dict/GC_bzqdzdj.ts",
+    "className": "GC_bzqdzdj",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.YNJT.GC_gclb",
+    "tableName": "GC_gclb",
+    "desc": "工程类别",
+    "filePath": "src/App/YNJT/Dict/GC_gclb.ts",
+    "className": "GC_gclb",
+    "baseClass": "EntityTree"
+  },
+  {
+    "classId": "TS.YNJT.GC_kjzz",
+    "tableName": "GC_kjzz",
+    "desc": "会计组织",
+    "filePath": "src/App/YNJT/Dict/GC_kjzz.ts",
+    "className": "GC_kjzz",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.YNJT.GC_wldw",
+    "tableName": "GC_wldw",
+    "desc": "往来单位",
+    "filePath": "src/App/YNJT/Dict/GC_wldw.ts",
+    "className": "GC_wldw",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.YNJT.GC_wzlx",
+    "tableName": "GC_wzlx",
+    "desc": "物资类型",
+    "filePath": "src/App/YNJT/Dict/GC_wzlx.ts",
+    "className": "GC_wzlx",
+    "baseClass": "EntityTree"
+  },
+  {
+    "classId": "TS.YNJT.GC_zgsjlb",
+    "tableName": "GC_zgsjlb",
+    "desc": "子公司建立表",
+    "filePath": "src/App/YNJT/Dict/GC_zgsjlb.ts",
+    "className": "GC_zgsjlb",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.YNJT.HeTongType",
+    "tableName": "Prj_HeTongType",
+    "desc": "合同类型",
+    "filePath": "src/App/YNJT/Dict/HeTongType.ts",
+    "className": "HeTongType",
+    "baseClass": "EntityNoName"
+  },
+  {
     "classId": "TS.YNJT.HTSP_XM_SPR",
     "tableName": "HTSP_XM_SPR",
     "desc": "合同审批人（项目）配置表",
@@ -2797,22 +2805,6 @@
     "desc": "合同台账审批人配置表",
     "filePath": "src/App/YNJT/HTGL/HTTZ_SPR.ts",
     "className": "HTTZ_SPR",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.YNJT.LW_LWK",
-    "tableName": "LW_LWK",
-    "desc": "劳务库管理台账",
-    "filePath": "src/App/YNJT/LWGL/LW_LWK.ts",
-    "className": "LW_LWK",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.YNJT.LW_XMXX",
-    "tableName": "LW_XMXX",
-    "desc": "项目信息管理台账",
-    "filePath": "src/App/YNJT/LWGL/LW_XMXX.ts",
-    "className": "LW_XMXX",
     "baseClass": "EntityNoName"
   },
   {
@@ -3000,6 +2992,30 @@
     "baseClass": "EntityNoName"
   },
   {
+    "classId": "TS.YNJT.LW_LWK",
+    "tableName": "LW_LWK",
+    "desc": "劳务库管理台账",
+    "filePath": "src/App/YNJT/LWGL/LW_LWK.ts",
+    "className": "LW_LWK",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.YNJT.LW_XMXX",
+    "tableName": "LW_XMXX",
+    "desc": "项目信息管理台账",
+    "filePath": "src/App/YNJT/LWGL/LW_XMXX.ts",
+    "className": "LW_XMXX",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.YNJT.XG_Tree",
+    "tableName": "view_XG_tree",
+    "desc": "项管中心树结构",
+    "filePath": "src/App/YNJT/XG/XG_Tree.ts",
+    "className": "XG_Tree",
+    "baseClass": "EntityNoName"
+  },
+  {
     "classId": "TS.YNJT.EmployeeLeaveDeductionDetail",
     "tableName": "LeaveDeductionDetail",
     "desc": "员工请假扣款清单",
@@ -3069,38 +3085,6 @@
     "desc": "年薪制工资打印表",
     "filePath": "src/App/YNJT/Salary/Salary_year_print.ts",
     "className": "Salary_year_print",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.Sys.DBSafe",
-    "tableName": "Frm_DBRole",
-    "desc": "数据安全",
-    "filePath": "src/bp/sys/Safe/DBSafe.ts",
-    "className": "DBSafe",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.Sys.EnTable",
-    "tableName": "Sys_EnCfg",
-    "desc": "数据表",
-    "filePath": "src/bp/sys/Safe/EnTable.ts",
-    "className": "EnTable",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.Port.SafeSetting",
-    "tableName": "WF_Emp",
-    "desc": "数据安全",
-    "filePath": "src/bp/sys/Safe/SafeSetting.ts",
-    "className": "SafeSetting",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.YNJT.XG_Tree",
-    "tableName": "view_XG_tree",
-    "desc": "项管中心树结构",
-    "filePath": "src/App/YNJT/XG/XG_Tree.ts",
-    "className": "XG_Tree",
     "baseClass": "EntityNoName"
   },
   {
@@ -3224,6 +3208,54 @@
     "baseClass": "EntityMyPK"
   },
   {
+    "classId": "TS.Sys.AutoTask",
+    "tableName": "Sys_AutoTask",
+    "desc": "自动任务",
+    "filePath": "src/bp/sys/AutoTask/AutoTask.ts",
+    "className": "AutoTask",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.Sys.AutoTaskBU",
+    "tableName": "Sys_AutoTask",
+    "desc": "自动任务",
+    "filePath": "src/bp/sys/AutoTask/AutoTaskBU.ts",
+    "className": "AutoTaskBU",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.Sys.AutoTaskSQL",
+    "tableName": "Sys_AutoTask",
+    "desc": "自动任务",
+    "filePath": "src/bp/sys/AutoTask/AutoTaskSQL.ts",
+    "className": "AutoTaskSQL",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.Sys.DBSafe",
+    "tableName": "Frm_DBRole",
+    "desc": "数据安全",
+    "filePath": "src/bp/sys/Safe/DBSafe.ts",
+    "className": "DBSafe",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.Sys.EnTable",
+    "tableName": "Sys_EnCfg",
+    "desc": "数据表",
+    "filePath": "src/bp/sys/Safe/EnTable.ts",
+    "className": "EnTable",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Port.SafeSetting",
+    "tableName": "WF_Emp",
+    "desc": "数据安全",
+    "filePath": "src/bp/sys/Safe/SafeSetting.ts",
+    "className": "SafeSetting",
+    "baseClass": "EntityNoName"
+  },
+  {
     "classId": "TS.CCBill.ByEmpNo",
     "tableName": "Sys_MapData",
     "desc": "固定人员审核",
@@ -3309,62 +3341,6 @@
     "desc": "二维码增加",
     "filePath": "src/CCFast/CCBill/Collection/CollectionQRCodeAddDict.ts",
     "className": "CollectionQRCodeAddDict",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.CCBill.DBList",
-    "tableName": "Sys_MapData",
-    "desc": "数据源实体",
-    "filePath": "src/CCFast/CCBill/DBList/DBList.ts",
-    "className": "DBList",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.Demo.DBListDBSrc",
-    "tableName": "Sys_MapData",
-    "desc": "数据源实体",
-    "filePath": "src/CCFast/CCBill/DBList/DBListDBSrc.ts",
-    "className": "DBListDBSrc",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.CCBill.FlowDtlView",
-    "tableName": "Sys_MapData",
-    "desc": "流程从表视图",
-    "filePath": "src/CCFast/CCBill/DBList/FlowDtlView.ts",
-    "className": "FlowDtlView",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.CCBill.FrmDtlView",
-    "tableName": "Sys_MapData",
-    "desc": "表单从表视图",
-    "filePath": "src/CCFast/CCBill/DBList/FrmDtlView.ts",
-    "className": "FrmDtlView",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.CCBill.GLDBView",
-    "tableName": "Sys_MapData",
-    "desc": "不分页视图",
-    "filePath": "src/CCFast/CCBill/DBList/GLDBView.ts",
-    "className": "GLDBView",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.CCBill.SearchBillView",
-    "tableName": "Sys_MapData",
-    "desc": "数据源实体",
-    "filePath": "src/CCFast/CCBill/DBList/SearchBillView.ts",
-    "className": "SearchBillView",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.CCBill.TreeEnsDBView",
-    "tableName": "Sys_MapData",
-    "desc": "左树右表视图",
-    "filePath": "src/CCFast/CCBill/DBList/TreeEnsDBView.ts",
-    "className": "TreeEnsDBView",
     "baseClass": "EntityNoName"
   },
   {
@@ -3478,6 +3454,70 @@
     "filePath": "src/CCFast/CCBill/DBRole/DBRoleStation.ts",
     "className": "DBRoleStation",
     "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.CCBill.DBList",
+    "tableName": "Sys_MapData",
+    "desc": "数据源实体",
+    "filePath": "src/CCFast/CCBill/DBList/DBList.ts",
+    "className": "DBList",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Demo.DBListDBSrc",
+    "tableName": "Sys_MapData",
+    "desc": "数据源实体",
+    "filePath": "src/CCFast/CCBill/DBList/DBListDBSrc.ts",
+    "className": "DBListDBSrc",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.CCBill.FlowDtlView",
+    "tableName": "Sys_MapData",
+    "desc": "流程从表视图",
+    "filePath": "src/CCFast/CCBill/DBList/FlowDtlView.ts",
+    "className": "FlowDtlView",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.CCBill.FrmDtlView",
+    "tableName": "Sys_MapData",
+    "desc": "表单从表视图",
+    "filePath": "src/CCFast/CCBill/DBList/FrmDtlView.ts",
+    "className": "FrmDtlView",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.CCBill.GLDBViewSearch",
+    "tableName": "Sys_MapData",
+    "desc": "不分页视图Search模式",
+    "filePath": "src/CCFast/CCBill/DBList/GLDBViewSearch.ts",
+    "className": "GLDBViewSearch",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.CCBill.GLDBViewSQL",
+    "tableName": "Sys_MapData",
+    "desc": "不分页视图SQL模式",
+    "filePath": "src/CCFast/CCBill/DBList/GLDBViewSQL.ts",
+    "className": "GLDBViewSQL",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.CCBill.SearchBillView",
+    "tableName": "Sys_MapData",
+    "desc": "数据源实体",
+    "filePath": "src/CCFast/CCBill/DBList/SearchBillView.ts",
+    "className": "SearchBillView",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.CCBill.TreeEnsDBView",
+    "tableName": "Sys_MapData",
+    "desc": "左树右表视图",
+    "filePath": "src/CCFast/CCBill/DBList/TreeEnsDBView.ts",
+    "className": "TreeEnsDBView",
+    "baseClass": "EntityNoName"
   },
   {
     "classId": "TS.CCBill.GenerListEn",
@@ -3672,38 +3712,6 @@
     "baseClass": "EntityNoName"
   },
   {
-    "classId": "TS.CCBill.WorkOpt.GenerWorkerApprove",
-    "tableName": "Frm_GenerWorker",
-    "desc": "审核",
-    "filePath": "src/CCFast/CCBill/WorkOpt/GenerWorkerApprove.ts",
-    "className": "GenerWorkerApprove",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.CCBill.WorkOpt.GenerWorkerReturn",
-    "tableName": "Frm_GenerBill",
-    "desc": "审核退回",
-    "filePath": "src/CCFast/CCBill/WorkOpt/GenerWorkerReturn.ts",
-    "className": "GenerWorkerReturn",
-    "baseClass": "EntityWorkID"
-  },
-  {
-    "classId": "TS.CCBill.WorkOpt.SelfCheckWorker",
-    "tableName": "Frm_GenerWorker",
-    "desc": "审核",
-    "filePath": "src/CCFast/CCBill/WorkOpt/SelfCheckWorker.ts",
-    "className": "SelfCheckWorker",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.CCBill.WorkOpt.WorkerSetting",
-    "tableName": "Frm_GenerBill",
-    "desc": "预置审核人",
-    "filePath": "src/CCFast/CCBill/WorkOpt/WorkerSetting.ts",
-    "className": "WorkerSetting",
-    "baseClass": "EntityWorkID"
-  },
-  {
     "classId": "TS.CCBill.DictFlow",
     "tableName": "Frm_DictFlow",
     "desc": "台账子流程",
@@ -3750,6 +3758,38 @@
     "filePath": "src/CCFast/CCBill/Template/StationCreate.ts",
     "className": "StationCreate",
     "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.CCBill.WorkOpt.GenerWorkerApprove",
+    "tableName": "Frm_GenerWorker",
+    "desc": "审核",
+    "filePath": "src/CCFast/CCBill/WorkOpt/GenerWorkerApprove.ts",
+    "className": "GenerWorkerApprove",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.CCBill.WorkOpt.GenerWorkerReturn",
+    "tableName": "Frm_GenerBill",
+    "desc": "审核退回",
+    "filePath": "src/CCFast/CCBill/WorkOpt/GenerWorkerReturn.ts",
+    "className": "GenerWorkerReturn",
+    "baseClass": "EntityWorkID"
+  },
+  {
+    "classId": "TS.CCBill.WorkOpt.SelfCheckWorker",
+    "tableName": "Frm_GenerWorker",
+    "desc": "审核",
+    "filePath": "src/CCFast/CCBill/WorkOpt/SelfCheckWorker.ts",
+    "className": "SelfCheckWorker",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.CCBill.WorkOpt.WorkerSetting",
+    "tableName": "Frm_GenerBill",
+    "desc": "预置审核人",
+    "filePath": "src/CCFast/CCBill/WorkOpt/WorkerSetting.ts",
+    "className": "WorkerSetting",
+    "baseClass": "EntityWorkID"
   },
   {
     "classId": "TS.GPM.Group",
@@ -4488,6 +4528,270 @@
     "baseClass": "EntityMyPK"
   },
   {
+    "classId": "TS.HR.ATEmpType",
+    "tableName": "Emp_ATEmpType",
+    "desc": "工时制度",
+    "filePath": "src/App/HR/Attendance/Dic/ATEmpType.ts",
+    "className": "ATEmpType",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.HR.AttendidType",
+    "tableName": "Emp_AttendidType",
+    "desc": "考勤项目类型",
+    "filePath": "src/App/HR/Attendance/Dic/AttendidType.ts",
+    "className": "AttendidType",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.HR.BalKind",
+    "tableName": "Emp_BalKind",
+    "desc": "有薪假类别",
+    "filePath": "src/App/HR/Attendance/Dic/BalKind.ts",
+    "className": "BalKind",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.HR.HrEmpZone",
+    "tableName": "Emp_HrEmpZone",
+    "desc": "考勤区域",
+    "filePath": "src/App/HR/Attendance/Dic/HrEmpZone.ts",
+    "className": "HrEmpZone",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.HR.LeaveType",
+    "tableName": "Emp_LeaveType",
+    "desc": "假期类别",
+    "filePath": "src/App/HR/Attendance/Dic/LeaveType.ts",
+    "className": "LeaveType",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.HR.OTtype",
+    "tableName": "Emp_OTtype",
+    "desc": "加班类别",
+    "filePath": "src/App/HR/Attendance/Dic/OTtype.ts",
+    "className": "OTtype",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.HR.Area",
+    "tableName": "Org_Area",
+    "desc": "公司区域",
+    "filePath": "src/App/HR/Organization/Dic/Area.ts",
+    "className": "Area",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.HR.DeptCostcenter",
+    "tableName": "Org_DeptCostcenter",
+    "desc": "成本中心",
+    "filePath": "src/App/HR/Organization/Dic/DeptCostcenter.ts",
+    "className": "DeptCostcenter",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.HR.DeptCostcenter",
+    "tableName": "Org_DeptCostcenter",
+    "desc": "部门级别",
+    "filePath": "src/App/HR/Organization/Dic/DeptGrade copy.ts",
+    "className": "DeptCostcenter",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.HR.DeptGrade",
+    "tableName": "Org_DeptGrade",
+    "desc": "部门级别",
+    "filePath": "src/App/HR/Organization/Dic/DeptGrade.ts",
+    "className": "DeptGrade",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.HR.DeptProperty",
+    "tableName": "Org_DeptProperty",
+    "desc": "部门类别",
+    "filePath": "src/App/HR/Organization/Dic/DeptProperty.ts",
+    "className": "DeptProperty",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.HR.DeptType",
+    "tableName": "Org_DeptType",
+    "desc": "部门类型",
+    "filePath": "src/App/HR/Organization/Dic/DeptType.ts",
+    "className": "DeptType",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.HR.JobGrade",
+    "tableName": "Org_JobGrade",
+    "desc": "职位级别",
+    "filePath": "src/App/HR/Organization/Dic/JobGrade.ts",
+    "className": "JobGrade",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.HR.JobProperty",
+    "tableName": "Org_JobProperty",
+    "desc": "职位类别",
+    "filePath": "src/App/HR/Organization/Dic/JobProperty.ts",
+    "className": "JobProperty",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.HR.JobType",
+    "tableName": "Org_JobType",
+    "desc": "职位类型",
+    "filePath": "src/App/HR/Organization/Dic/JobType.ts",
+    "className": "JobType",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.HR.OrgGrade",
+    "tableName": "Org_OrgGrade",
+    "desc": "单位级别",
+    "filePath": "src/App/HR/Organization/Dic/OrgGrade.ts",
+    "className": "OrgGrade",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.HR.OrgType",
+    "tableName": "Org_OrgType",
+    "desc": "单位类型",
+    "filePath": "src/App/HR/Organization/Dic/OrgType.ts",
+    "className": "OrgType",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.HR.PositionGrade",
+    "tableName": "Org_PositionGrade",
+    "desc": "部门级别",
+    "filePath": "src/App/HR/Organization/Dic/PositionGrade.ts",
+    "className": "PositionGrade",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.HR.PositionProperty",
+    "tableName": "Org_PositionProperty",
+    "desc": "部门级别",
+    "filePath": "src/App/HR/Organization/Dic/PositionProperty.ts",
+    "className": "PositionProperty",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.HR.PositionType",
+    "tableName": "Org_PositionType",
+    "desc": "单位级别",
+    "filePath": "src/App/HR/Organization/Dic/PositionType.ts",
+    "className": "PositionType",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.TA.Template.Daily",
+    "tableName": "TA_Template",
+    "desc": "项目模版",
+    "filePath": "src/App/TA/TSClass/Template/Daily.ts",
+    "className": "Daily",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.TA.Template.DailyItem",
+    "tableName": "TA_TemplateNode",
+    "desc": "执行内容",
+    "filePath": "src/App/TA/TSClass/Template/DailyItem.ts",
+    "className": "DailyItem",
+    "baseClass": "EntityTree"
+  },
+  {
+    "classId": "TS.TA.Template.Section",
+    "tableName": "TA_Template",
+    "desc": "阶段固定模式项目",
+    "filePath": "src/App/TA/TSClass/Template/Section.ts",
+    "className": "Section",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.TA.Template.SectionItem",
+    "tableName": "TA_TemplateNode",
+    "desc": "执行内容",
+    "filePath": "src/App/TA/TSClass/Template/SectionItem.ts",
+    "className": "SectionItem",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.TA.Template.Sort",
+    "tableName": "TA_Sort",
+    "desc": "模板目录",
+    "filePath": "src/App/TA/TSClass/Template/Sort.ts",
+    "className": "Sort",
+    "baseClass": "EntityTree"
+  },
+  {
+    "classId": "TS.TA.Template.TaskTree",
+    "tableName": "TA_Template",
+    "desc": "任务树",
+    "filePath": "src/App/TA/TSClass/Template/TaskTree.ts",
+    "className": "TaskTree",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.TA.Template",
+    "tableName": "TA_Template",
+    "desc": "项目模版",
+    "filePath": "src/App/TA/TSClass/Template/Template.ts",
+    "className": "Template",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.TA.Template.TemplateNode",
+    "tableName": "TA_TemplateNode",
+    "desc": "模板节点",
+    "filePath": "src/App/TA/TSClass/Template/TemplateNode.ts",
+    "className": "TemplateNode",
+    "baseClass": "EntityTree"
+  },
+  {
+    "classId": "TS.TA.TaskCheckReturn",
+    "tableName": "TA_Task",
+    "desc": "审核退回",
+    "filePath": "src/App/TA/TSClass/WorkOpt/TaskCheckReturn.ts",
+    "className": "TaskCheckReturn",
+    "baseClass": "EntityOID"
+  },
+  {
+    "classId": "TS.TA.TaskCheckSubmit",
+    "tableName": "TA_Task",
+    "desc": "审核任务",
+    "filePath": "src/App/TA/TSClass/WorkOpt/TaskCheckSubmit.ts",
+    "className": "TaskCheckSubmit",
+    "baseClass": "EntityOID"
+  },
+  {
+    "classId": "TS.TA.TaskHuiBao",
+    "tableName": "TA_Task",
+    "desc": "汇报工作任务",
+    "filePath": "src/App/TA/TSClass/WorkOpt/TaskHuiBao.ts",
+    "className": "TaskHuiBao",
+    "baseClass": "EntityOID"
+  },
+  {
+    "classId": "TS.TA.TaskReturn",
+    "tableName": "TA_Task",
+    "desc": "任务退回",
+    "filePath": "src/App/TA/TSClass/WorkOpt/TaskReturn.ts",
+    "className": "TaskReturn",
+    "baseClass": "EntityOID"
+  },
+  {
+    "classId": "TS.TA.TaskShift",
+    "tableName": "TA_Task",
+    "desc": "任务移交",
+    "filePath": "src/App/TA/TSClass/WorkOpt/TaskShift.ts",
+    "className": "TaskShift",
+    "baseClass": "EntityOID"
+  },
+  {
     "classId": "TS.HR.AgreeType",
     "tableName": "Ed_AgreeType",
     "desc": "协议类型",
@@ -4800,222 +5104,6 @@
     "baseClass": "EntityNoName"
   },
   {
-    "classId": "TS.HR.Area",
-    "tableName": "Org_Area",
-    "desc": "公司区域",
-    "filePath": "src/App/HR/Organization/Dic/Area.ts",
-    "className": "Area",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.HR.DeptCostcenter",
-    "tableName": "Org_DeptCostcenter",
-    "desc": "成本中心",
-    "filePath": "src/App/HR/Organization/Dic/DeptCostcenter.ts",
-    "className": "DeptCostcenter",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.HR.DeptCostcenter",
-    "tableName": "Org_DeptCostcenter",
-    "desc": "部门级别",
-    "filePath": "src/App/HR/Organization/Dic/DeptGrade copy.ts",
-    "className": "DeptCostcenter",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.HR.DeptGrade",
-    "tableName": "Org_DeptGrade",
-    "desc": "部门级别",
-    "filePath": "src/App/HR/Organization/Dic/DeptGrade.ts",
-    "className": "DeptGrade",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.HR.DeptProperty",
-    "tableName": "Org_DeptProperty",
-    "desc": "部门类别",
-    "filePath": "src/App/HR/Organization/Dic/DeptProperty.ts",
-    "className": "DeptProperty",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.HR.DeptType",
-    "tableName": "Org_DeptType",
-    "desc": "部门类型",
-    "filePath": "src/App/HR/Organization/Dic/DeptType.ts",
-    "className": "DeptType",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.HR.JobGrade",
-    "tableName": "Org_JobGrade",
-    "desc": "职位级别",
-    "filePath": "src/App/HR/Organization/Dic/JobGrade.ts",
-    "className": "JobGrade",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.HR.JobProperty",
-    "tableName": "Org_JobProperty",
-    "desc": "职位类别",
-    "filePath": "src/App/HR/Organization/Dic/JobProperty.ts",
-    "className": "JobProperty",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.HR.JobType",
-    "tableName": "Org_JobType",
-    "desc": "职位类型",
-    "filePath": "src/App/HR/Organization/Dic/JobType.ts",
-    "className": "JobType",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.HR.OrgGrade",
-    "tableName": "Org_OrgGrade",
-    "desc": "单位级别",
-    "filePath": "src/App/HR/Organization/Dic/OrgGrade.ts",
-    "className": "OrgGrade",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.HR.OrgType",
-    "tableName": "Org_OrgType",
-    "desc": "单位类型",
-    "filePath": "src/App/HR/Organization/Dic/OrgType.ts",
-    "className": "OrgType",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.HR.PositionGrade",
-    "tableName": "Org_PositionGrade",
-    "desc": "部门级别",
-    "filePath": "src/App/HR/Organization/Dic/PositionGrade.ts",
-    "className": "PositionGrade",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.HR.PositionProperty",
-    "tableName": "Org_PositionProperty",
-    "desc": "部门级别",
-    "filePath": "src/App/HR/Organization/Dic/PositionProperty.ts",
-    "className": "PositionProperty",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.HR.PositionType",
-    "tableName": "Org_PositionType",
-    "desc": "单位级别",
-    "filePath": "src/App/HR/Organization/Dic/PositionType.ts",
-    "className": "PositionType",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.TA.Template.Daily",
-    "tableName": "TA_Template",
-    "desc": "项目模版",
-    "filePath": "src/App/TA/TSClass/Template/Daily.ts",
-    "className": "Daily",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.TA.Template.DailyItem",
-    "tableName": "TA_TemplateNode",
-    "desc": "执行内容",
-    "filePath": "src/App/TA/TSClass/Template/DailyItem.ts",
-    "className": "DailyItem",
-    "baseClass": "EntityTree"
-  },
-  {
-    "classId": "TS.TA.Template.Section",
-    "tableName": "TA_Template",
-    "desc": "阶段固定模式项目",
-    "filePath": "src/App/TA/TSClass/Template/Section.ts",
-    "className": "Section",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.TA.Template.SectionItem",
-    "tableName": "TA_TemplateNode",
-    "desc": "执行内容",
-    "filePath": "src/App/TA/TSClass/Template/SectionItem.ts",
-    "className": "SectionItem",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.TA.Template.Sort",
-    "tableName": "TA_Sort",
-    "desc": "模板目录",
-    "filePath": "src/App/TA/TSClass/Template/Sort.ts",
-    "className": "Sort",
-    "baseClass": "EntityTree"
-  },
-  {
-    "classId": "TS.TA.Template.TaskTree",
-    "tableName": "TA_Template",
-    "desc": "任务树",
-    "filePath": "src/App/TA/TSClass/Template/TaskTree.ts",
-    "className": "TaskTree",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.TA.Template",
-    "tableName": "TA_Template",
-    "desc": "项目模版",
-    "filePath": "src/App/TA/TSClass/Template/Template.ts",
-    "className": "Template",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.TA.Template.TemplateNode",
-    "tableName": "TA_TemplateNode",
-    "desc": "模板节点",
-    "filePath": "src/App/TA/TSClass/Template/TemplateNode.ts",
-    "className": "TemplateNode",
-    "baseClass": "EntityTree"
-  },
-  {
-    "classId": "TS.TA.TaskCheckReturn",
-    "tableName": "TA_Task",
-    "desc": "审核退回",
-    "filePath": "src/App/TA/TSClass/WorkOpt/TaskCheckReturn.ts",
-    "className": "TaskCheckReturn",
-    "baseClass": "EntityOID"
-  },
-  {
-    "classId": "TS.TA.TaskCheckSubmit",
-    "tableName": "TA_Task",
-    "desc": "审核任务",
-    "filePath": "src/App/TA/TSClass/WorkOpt/TaskCheckSubmit.ts",
-    "className": "TaskCheckSubmit",
-    "baseClass": "EntityOID"
-  },
-  {
-    "classId": "TS.TA.TaskHuiBao",
-    "tableName": "TA_Task",
-    "desc": "汇报工作任务",
-    "filePath": "src/App/TA/TSClass/WorkOpt/TaskHuiBao.ts",
-    "className": "TaskHuiBao",
-    "baseClass": "EntityOID"
-  },
-  {
-    "classId": "TS.TA.TaskReturn",
-    "tableName": "TA_Task",
-    "desc": "任务退回",
-    "filePath": "src/App/TA/TSClass/WorkOpt/TaskReturn.ts",
-    "className": "TaskReturn",
-    "baseClass": "EntityOID"
-  },
-  {
-    "classId": "TS.TA.TaskShift",
-    "tableName": "TA_Task",
-    "desc": "任务移交",
-    "filePath": "src/App/TA/TSClass/WorkOpt/TaskShift.ts",
-    "className": "TaskShift",
-    "baseClass": "EntityOID"
-  },
-  {
     "classId": "TS.CCBill.SearchFKEnum",
     "tableName": "Frm_SearchFKEnum",
     "desc": "查询条件",
@@ -5158,6 +5246,38 @@
     "filePath": "src/WF/Admin/AttrFlow/StartGuide/StartGuideBySQLOne.ts",
     "className": "StartGuideBySQLOne",
     "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.AttrFlow.SyncData",
+    "tableName": "WF_SyncData",
+    "desc": "数据同步",
+    "filePath": "src/WF/Admin/AttrFlow/SyncData/SyncData.ts",
+    "className": "SyncData",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.AttrFlow.SyncDataByAPI",
+    "tableName": "WF_SyncData",
+    "desc": "同步到API",
+    "filePath": "src/WF/Admin/AttrFlow/SyncData/SyncDataByAPI.ts",
+    "className": "SyncDataByAPI",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.AttrFlow.SyncDataByDBSrc",
+    "tableName": "WF_SyncData",
+    "desc": "同步到数据库",
+    "filePath": "src/WF/Admin/AttrFlow/SyncData/SyncDataByDBSrc.ts",
+    "className": "SyncDataByDBSrc",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.AttrFlow.SyncDataField",
+    "tableName": "WF_SyncDataField",
+    "desc": "字段同步",
+    "filePath": "src/WF/Admin/AttrFlow/SyncData/SyncDataField.ts",
+    "className": "SyncDataField",
+    "baseClass": "EntityMyPK"
   },
   {
     "classId": "TS.WF.AccepterRoleBindDept",
@@ -5304,38 +5424,6 @@
     "baseClass": "EntityNodeID"
   },
   {
-    "classId": "TS.AttrFlow.SyncData",
-    "tableName": "WF_SyncData",
-    "desc": "数据同步",
-    "filePath": "src/WF/Admin/AttrFlow/SyncData/SyncData.ts",
-    "className": "SyncData",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.AttrFlow.SyncDataByAPI",
-    "tableName": "WF_SyncData",
-    "desc": "同步到API",
-    "filePath": "src/WF/Admin/AttrFlow/SyncData/SyncDataByAPI.ts",
-    "className": "SyncDataByAPI",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.AttrFlow.SyncDataByDBSrc",
-    "tableName": "WF_SyncData",
-    "desc": "同步到数据库",
-    "filePath": "src/WF/Admin/AttrFlow/SyncData/SyncDataByDBSrc.ts",
-    "className": "SyncDataByDBSrc",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.AttrFlow.SyncDataField",
-    "tableName": "WF_SyncDataField",
-    "desc": "字段同步",
-    "filePath": "src/WF/Admin/AttrFlow/SyncData/SyncDataField.ts",
-    "className": "SyncDataField",
-    "baseClass": "EntityMyPK"
-  },
-  {
     "classId": "TS.WF.GPENodeBatchRole1",
     "tableName": "WF_Node",
     "desc": "审核组件模式",
@@ -5349,6 +5437,54 @@
     "desc": "审核字段分组模式",
     "filePath": "src/WF/Admin/AttrNode/BatchRole/GPENodeBatchRole2.ts",
     "className": "GPENodeBatchRole2",
+    "baseClass": "EntityNodeID"
+  },
+  {
+    "classId": "TS.WF.EntityTSForm",
+    "tableName": "WF_Node",
+    "desc": "EntityTS高代码",
+    "filePath": "src/WF/Admin/AttrNode/FrmSln/EntityTSForm.ts",
+    "className": "EntityTSForm",
+    "baseClass": "EntityNodeID"
+  },
+  {
+    "classId": "TS.AttrNode.FrmNode",
+    "tableName": "WF_FrmNode",
+    "desc": "节点表单属性",
+    "filePath": "src/WF/Admin/AttrNode/FrmSln/FrmNode.ts",
+    "className": "FrmNode",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.WF.FrmSlnEn0",
+    "tableName": "WF_Node",
+    "desc": "表单方案",
+    "filePath": "src/WF/Admin/AttrNode/FrmSln/FrmSlnEn0.ts",
+    "className": "FrmSlnEn0",
+    "baseClass": "EntityNodeID"
+  },
+  {
+    "classId": "TS.WF.NodeFWC",
+    "tableName": "WF_Node",
+    "desc": "审核组件状态-批量修改",
+    "filePath": "src/WF/Admin/AttrNode/FrmSln/NodeFWC.ts",
+    "className": "NodeFWC",
+    "baseClass": "EntityNodeID"
+  },
+  {
+    "classId": "TS.WF.SelfFormEn",
+    "tableName": "WF_Node",
+    "desc": "URL参数",
+    "filePath": "src/WF/Admin/AttrNode/FrmSln/SelfFormEn.ts",
+    "className": "SelfFormEn",
+    "baseClass": "EntityNodeID"
+  },
+  {
+    "classId": "TS.WF.Sln0",
+    "tableName": "WF_Node",
+    "desc": "内置-经典表单",
+    "filePath": "src/WF/Admin/AttrNode/FrmSln/Sln0.ts",
+    "className": "Sln0",
     "baseClass": "EntityNodeID"
   },
   {
@@ -5429,54 +5565,6 @@
     "desc": "指定字段的时间考核",
     "filePath": "src/WF/Admin/AttrNode/EvaluationRole/EvaluationRole4.ts",
     "className": "EvaluationRole4",
-    "baseClass": "EntityNodeID"
-  },
-  {
-    "classId": "TS.WF.EntityTSForm",
-    "tableName": "WF_Node",
-    "desc": "EntityTS高代码",
-    "filePath": "src/WF/Admin/AttrNode/FrmSln/EntityTSForm.ts",
-    "className": "EntityTSForm",
-    "baseClass": "EntityNodeID"
-  },
-  {
-    "classId": "TS.AttrNode.FrmNode",
-    "tableName": "WF_FrmNode",
-    "desc": "节点表单属性",
-    "filePath": "src/WF/Admin/AttrNode/FrmSln/FrmNode.ts",
-    "className": "FrmNode",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.WF.FrmSlnEn0",
-    "tableName": "WF_Node",
-    "desc": "表单方案",
-    "filePath": "src/WF/Admin/AttrNode/FrmSln/FrmSlnEn0.ts",
-    "className": "FrmSlnEn0",
-    "baseClass": "EntityNodeID"
-  },
-  {
-    "classId": "TS.WF.NodeFWC",
-    "tableName": "WF_Node",
-    "desc": "审核组件状态-批量修改",
-    "filePath": "src/WF/Admin/AttrNode/FrmSln/NodeFWC.ts",
-    "className": "NodeFWC",
-    "baseClass": "EntityNodeID"
-  },
-  {
-    "classId": "TS.WF.SelfFormEn",
-    "tableName": "WF_Node",
-    "desc": "URL参数",
-    "filePath": "src/WF/Admin/AttrNode/FrmSln/SelfFormEn.ts",
-    "className": "SelfFormEn",
-    "baseClass": "EntityNodeID"
-  },
-  {
-    "classId": "TS.WF.Sln0",
-    "tableName": "WF_Node",
-    "desc": "内置-经典表单",
-    "filePath": "src/WF/Admin/AttrNode/FrmSln/Sln0.ts",
-    "className": "Sln0",
     "baseClass": "EntityNodeID"
   },
   {
@@ -6000,6 +6088,46 @@
     "baseClass": "EntityMyPK"
   },
   {
+    "classId": "TS.FrmUI.SFApiPara",
+    "tableName": "Sys_SFApiPara",
+    "desc": "WebApi数据源参数",
+    "filePath": "src/WF/Admin/FrmLogic/SFDBSrc/SFApiPara.ts",
+    "className": "SFApiPara",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.Sys.SFDBSrc",
+    "tableName": "Sys_SFDBSrc",
+    "desc": "数据源",
+    "filePath": "src/WF/Admin/FrmLogic/SFDBSrc/SFDBSrc.ts",
+    "className": "SFDBSrc",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Sys.SFDBSrcLocal",
+    "tableName": "Sys_SFDBSrc",
+    "desc": "本机数据源",
+    "filePath": "src/WF/Admin/FrmLogic/SFDBSrc/SFDBSrcLocal.ts",
+    "className": "SFDBSrcLocal",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Sys.SFDBSrcSQL",
+    "tableName": "Sys_SFDBSrc",
+    "desc": "SQL数据源",
+    "filePath": "src/WF/Admin/FrmLogic/SFDBSrc/SFDBSrcSQL.ts",
+    "className": "SFDBSrcSQL",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Sys.SFDBSrcWebApi",
+    "tableName": "Sys_SFDBSrc",
+    "desc": "WebApi数据源",
+    "filePath": "src/WF/Admin/FrmLogic/SFDBSrc/SFDBSrcWebApi.ts",
+    "className": "SFDBSrcWebApi",
+    "baseClass": "EntityNoName"
+  },
+  {
     "classId": "TS.Sys.Printer.FrmPrintDB",
     "tableName": "Sys_FrmPrintDB",
     "desc": "打印模板",
@@ -6070,46 +6198,6 @@
     "filePath": "src/WF/Admin/FrmLogic/PrintTemplate/PTDBSrcSQL.ts",
     "className": "PTDBSrcSQL",
     "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.FrmUI.SFApiPara",
-    "tableName": "Sys_SFApiPara",
-    "desc": "WebApi数据源参数",
-    "filePath": "src/WF/Admin/FrmLogic/SFDBSrc/SFApiPara.ts",
-    "className": "SFApiPara",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.Sys.SFDBSrc",
-    "tableName": "Sys_SFDBSrc",
-    "desc": "数据源",
-    "filePath": "src/WF/Admin/FrmLogic/SFDBSrc/SFDBSrc.ts",
-    "className": "SFDBSrc",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.Sys.SFDBSrcLocal",
-    "tableName": "Sys_SFDBSrc",
-    "desc": "本机数据源",
-    "filePath": "src/WF/Admin/FrmLogic/SFDBSrc/SFDBSrcLocal.ts",
-    "className": "SFDBSrcLocal",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.Sys.SFDBSrcSQL",
-    "tableName": "Sys_SFDBSrc",
-    "desc": "SQL数据源",
-    "filePath": "src/WF/Admin/FrmLogic/SFDBSrc/SFDBSrcSQL.ts",
-    "className": "SFDBSrcSQL",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.Sys.SFDBSrcWebApi",
-    "tableName": "Sys_SFDBSrc",
-    "desc": "WebApi数据源",
-    "filePath": "src/WF/Admin/FrmLogic/SFDBSrc/SFDBSrcWebApi.ts",
-    "className": "SFDBSrcWebApi",
-    "baseClass": "EntityNoName"
   },
   {
     "classId": "TS.FrmUI.SFParaSln",
@@ -6416,6 +6504,22 @@
     "baseClass": "EntityTree"
   },
   {
+    "classId": "TS.AttrNode.FrmNode11",
+    "tableName": "WF_FrmNode",
+    "desc": "表单节点权限",
+    "filePath": "src/WF/Admin/AttrNode/FrmSln/Sln11/FrmNode11.ts",
+    "className": "FrmNode11",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.AttrNode.Sln11",
+    "tableName": "WF_Node",
+    "desc": "单表单(绑定独立表单)",
+    "filePath": "src/WF/Admin/AttrNode/FrmSln/Sln11/Sln11.ts",
+    "className": "Sln11",
+    "baseClass": "EntityNodeID"
+  },
+  {
     "classId": "TS.AttrNode.FrmAttachmentSln",
     "tableName": "Sys_FrmAttachment",
     "desc": "附件属性",
@@ -6469,22 +6573,6 @@
     "desc": "多表单",
     "filePath": "src/WF/Admin/AttrNode/FrmSln/Sln5/Sln5.ts",
     "className": "Sln5",
-    "baseClass": "EntityNodeID"
-  },
-  {
-    "classId": "TS.AttrNode.FrmNode11",
-    "tableName": "WF_FrmNode",
-    "desc": "表单节点权限",
-    "filePath": "src/WF/Admin/AttrNode/FrmSln/Sln11/FrmNode11.ts",
-    "className": "FrmNode11",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.AttrNode.Sln11",
-    "tableName": "WF_Node",
-    "desc": "单表单(绑定独立表单)",
-    "filePath": "src/WF/Admin/AttrNode/FrmSln/Sln11/Sln11.ts",
-    "className": "Sln11",
     "baseClass": "EntityNodeID"
   },
   {
@@ -6544,19 +6632,19 @@
     "baseClass": "EntityMyPK"
   },
   {
-    "classId": "TS.FrmUI.MapDataVer",
-    "tableName": "Sys_MapDataVer",
-    "desc": "表单模板版本管理",
-    "filePath": "src/WF/Admin/FrmLogic/MapData/MapDataVer/MapDataVer.ts",
-    "className": "MapDataVer",
-    "baseClass": "EntityMyPK"
-  },
-  {
     "classId": "TS.MapExt.PageLoadFull",
     "tableName": "Sys_MapExt",
     "desc": "装载填充主表",
     "filePath": "src/WF/Admin/FrmLogic/MapData/PageLoadFull/PageLoadFull.ts",
     "className": "PageLoadFull",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.FrmUI.MapDataVer",
+    "tableName": "Sys_MapDataVer",
+    "desc": "表单模板版本管理",
+    "filePath": "src/WF/Admin/FrmLogic/MapData/MapDataVer/MapDataVer.ts",
+    "className": "MapDataVer",
     "baseClass": "EntityMyPK"
   },
   {
@@ -6896,14 +6984,6 @@
     "baseClass": "EntityMyPK"
   },
   {
-    "classId": "TS.MapExt.LinkAttr",
-    "tableName": "Sys_MapExt",
-    "desc": "链接属性",
-    "filePath": "src/WF/Admin/FrmLogic/MapExt/ReadOnlyLink/LinkAttr.ts",
-    "className": "LinkAttr",
-    "baseClass": "EntityMyPK"
-  },
-  {
     "classId": "TS.MapExt.GPERadioBtns",
     "tableName": "Sys_MapExt",
     "desc": "",
@@ -6933,6 +7013,14 @@
     "desc": "联动从表",
     "filePath": "src/WF/Admin/FrmLogic/MapExt/RadioBtns/RBDtl.ts",
     "className": "RBDtl",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.MapExt.LinkAttr",
+    "tableName": "Sys_MapExt",
+    "desc": "链接属性",
+    "filePath": "src/WF/Admin/FrmLogic/MapExt/ReadOnlyLink/LinkAttr.ts",
+    "className": "LinkAttr",
     "baseClass": "EntityMyPK"
   },
   {

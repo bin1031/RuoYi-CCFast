@@ -1,5 +1,17 @@
 [
   {
+    "classId": "GL_InfoList",
+    "pageTitle": "通知公告",
+    "className": "GL_InfoList",
+    "filePath": "src/App/CCOA/CCInfo/GL_InfoList.ts"
+  },
+  {
+    "classId": "GL_Knowledge",
+    "pageTitle": "知识库",
+    "className": "GL_Knowledge",
+    "filePath": "src/App/CCOA/KnowledgeManagement/GL_Knowledge.ts"
+  },
+  {
     "classId": "GL_NearOK",
     "pageTitle": "近期成交",
     "className": "GL_NearOK",
@@ -34,6 +46,12 @@
     "pageTitle": "人员工作量计算",
     "className": "GL_SSGZLForm",
     "filePath": "src/App/PrjAdmin/Form/GL_SSGZLForm.ts"
+  },
+  {
+    "classId": "GL_XMJDZJ",
+    "pageTitle": "项目进度总计",
+    "className": "GL_XMJDZJ",
+    "filePath": "src/App/PrjAdmin/Form/GL_XMJDZJ.ts"
   },
   {
     "classId": "GL_ErrCL",
@@ -247,7 +265,7 @@
   },
   {
     "classId": "GL_DBGenerList",
-    "pageTitle": "数据列表",
+    "pageTitle": "不分页视图",
     "className": "GL_DBGenerList",
     "filePath": "src/CCFast/DBView/GL_DBGenerList.ts"
   },

@@ -6,6 +6,18 @@
     "filePath": "src/App/AD/GPN_ADImp.ts"
   },
   {
+    "classId": "GPN_NetDiskNewDtl",
+    "pageTitle": "新建文件",
+    "className": "GPN_NetDiskNewDtl",
+    "filePath": "src/App/CCOA/NetDisk/GPN_NetDiskNewDtl.ts"
+  },
+  {
+    "classId": "GPN_Notepad",
+    "pageTitle": "新建记事本",
+    "className": "GPN_Notepad",
+    "filePath": "src/App/CCOA/Notepad/GPN_Notepad.ts"
+  },
+  {
     "classId": "GPN_SelectDtls",
     "pageTitle": "选择子项",
     "className": "GPN_SelectDtls",
@@ -898,6 +910,12 @@
     "pageTitle": "增加部门",
     "className": "GPN_EmpAddDept",
     "filePath": "src/bp/port/GPN_EmpAddDept.ts"
+  },
+  {
+    "classId": "GPN_AutoTask",
+    "pageTitle": "自动任务",
+    "className": "GPN_AutoTask",
+    "filePath": "src/bp/sys/AutoTask/GPN_AutoTask.ts"
   },
   {
     "classId": "GPN_SearchCol",
