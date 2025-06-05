@@ -8,8 +8,8 @@ import request from "@/utils/request";
 const client_id = AppConfig.client_id ;
 const client_secret = AppConfig.client_secret ;
 const owner_name = 'opencc';
-const repo_names = ['JFlow',  'CCFast', 'Ruoyi-JFlow'];
-// const repo_names = ['JFlow', 'ccflow', 'CCFast', 'Ruoyi-JFlow'];
+const repo_names = ['JFlow',  'CCFast'];
+// const repo_names = ['JFlow', 'ccflow', 'CCFast', 'Ruoyi-CCFast'];
 const  VITE_GLOB_API_URL = AppConfig.AppHost;
 
 

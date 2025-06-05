@@ -1,0 +1,9 @@
+var h=Object.defineProperty;var f=(e,i,t)=>i in e?h(e,i,{enumerable:!0,configurable:!0,writable:!0,value:t}):e[i]=t;var n=(e,i,t)=>f(e,typeof i!="symbol"?i+"":i,t);var a=(e,i,t)=>new Promise((o,r)=>{var l=s=>{try{m(t.next(s))}catch(p){r(p)}},c=s=>{try{m(t.throw(s))}catch(p){r(p)}},m=s=>s.done?o(s.value):Promise.resolve(s.value).then(l,c);m((t=t.apply(e,i)).next())});import{MethodDictRefBill as w}from"./MethodDictRefBill-CLI3lvUt.js";import{PageBaseGroupEdit as d}from"./PageBaseGroupEdit-Bp-0uC5s.js";import{MapAttrs as y}from"./MapAttr-D8CQNjNz.js";import"./entry/index-BYomc_Fl-1749084528906.js";import"./vue-DEq9IAYv.js";import"./antd-KleDYVtK.js";import"./Method-DB2e8ylO.js";import"./GroupMethod-zXQAgj_e.js";import"./DBAccess-rs0SUkLF.js";import"./SFTable-Tn99I9ym.js";import"./SFDBSrc-W835P7Ex.js";import"./SFPara-fwfsBtAu.js";import"./SFColumn-BJFOoRkU.js";import"./DataBankBase-Cb4k_geI.js";import"./GloDBSrcHelper-By3LKfe3.js";import"./PCenter-CPsN88ec.js";import"./PowerCenter-GZJ9bobc.js";import"./Events-D9tOL1Ad.js";import"./form-pA-UwV0J.js";import"./Help-D0bDMZWg.js";class V extends d{constructor(){super("GPE_DictRefBillShowCol");n(this,"Desc0",`
+  #### 帮助
+   - 显示所有的列.
+   - 这些列是按照实体的Attr是否可见与顺序决定的.
+`);n(this,"Desc1",`
+  #### 帮助
+  - 选择要显示的列.
+  - 系统列出的是所有可以显示的列.
+  `);this.PageTitle="显示列"}Init(){return a(this,null,function*(){this.entity=new w,this.KeyOfEn="Tag3",this.AddGroup("A","显示列"),this.Blank("0","所有的列",this.Desc0),this.SelectItemsByList("1","指定的选择列",this.Desc1,!0,yield this.GenerAttrs(),"Docs")})}GenerAttrs(){return a(this,null,function*(){const t=new y;yield t.Retrieve("FK_MapData",this.PKVal);const o=t.filter(r=>!!r.UIVisible).map(r=>({Name:r.Name,No:r.KeyOfEn}));return JSON.stringify(o)})}AfterSave(t,o){if(t==o)throw new Error("Method not implemented.")}BtnClick(t,o,r){if(t==o||t===r)throw new Error("Method not implemented.")}}export{V as GPE_DictRefBillShowCol};
