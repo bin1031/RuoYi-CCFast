@@ -3,15 +3,27 @@ branches: {
   }
 fileChange:
   /RuoYi_CCFast:
-    newFile: !uuid '3be239356dcfb699a3ccfe813994d7a0d0296c91'
-    oldFile: !uuid '9da015bf9888b456e4396e59952d2539d75c8ad7'
+    newFile: !uuid '356958ab57afa1c8b22cedeaab850641a3b182c8'
+    oldFile: !uuid '3be239356dcfb699a3ccfe813994d7a0d0296c91'
   /RuoYi_CCFast/ruoyi-ui:
-    newFile: !uuid '2a7f651f7f2e56450df60f74da147f24e7599e03'
-    oldFile: !uuid 'b88641b3d53f6c74ba56519a537361c7bb625afd'
-  /RuoYi_CCFast/ruoyi-ui/.env.production:
-    newFile: !uuid '0b093f8dcb8623ff688355b9466aeb2e9efefba0'
-    oldFile: !uuid 'aeb8abb93c032ca26dbc526fdc4bce2230d911c2'
-gitCommitId: !uuid '69c2ca231259d6056643d8056c337974f906b1e2'
+    newFile: !uuid 'ffb490957dbb5c3f26e877fffe6e09fc7ed5b189'
+    oldFile: !uuid '2a7f651f7f2e56450df60f74da147f24e7599e03'
+  /RuoYi_CCFast/ruoyi-ui/src:
+    newFile: !uuid '4a765d8321839217a0c535014baf39542049948d'
+    oldFile: !uuid '83b158e62e0850047b2339df89c04c64ed080bf7'
+  /RuoYi_CCFast/ruoyi-ui/src/layout:
+    newFile: !uuid '47090dd39a62580f77c4fa044828c77bd321edf4'
+    oldFile: !uuid '31d2d1ab68bfaea8db9c7a09aeb0013d8d14474d'
+  /RuoYi_CCFast/ruoyi-ui/src/layout/components:
+    newFile: !uuid '55778718ab5db8040a28f828a30f479127aec890'
+    oldFile: !uuid '3974b03c9f68dd56ca58cfd493f2256a4dd2748b'
+  /RuoYi_CCFast/ruoyi-ui/src/layout/components/Sidebar:
+    newFile: !uuid 'd9118ec762364c7d7c7e5c28aade6f4fabe4afde'
+    oldFile: !uuid '39ffd45cae0788d9e4748f6b8331684b9cf7191a'
+  /RuoYi_CCFast/ruoyi-ui/src/layout/components/Sidebar/SidebarItem.vue:
+    newFile: !uuid '1026ed0383861d7f4bcb9e0c6ec7b14b1767211c'
+    oldFile: !uuid '3854b0b236ae0043f99971ce70dc8cd4c6f51997'
+gitCommitId: !uuid '42a1297953697022e4c50e23e69dee5806ac4bd5'
 renames: {
   }
-revisionId: 486
+revisionId: 487
