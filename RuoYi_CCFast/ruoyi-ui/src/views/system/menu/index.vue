@@ -527,7 +527,7 @@ export default {
       console.log('开始创建驰骋最新菜单【', menuRow.Name, '】菜单编号【', menuRow.No, '】');
       this.reset()
       this.form.parentId = sortNo;
-      this.form.orderNum = 0;
+      this.form.orderNum = 2000;
       this.form.menuType = 'C';
       this.form.component = 'ccfast/CommonPort';
       this.form.menuName = menuRow.Name;
