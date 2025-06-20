@@ -2,10 +2,25 @@
 branches: {
   }
 fileChange:
-  /README.md:
-    newFile: !uuid '2d51118a5658d8e07fb479d31b679c1848bff749'
-    oldFile: !uuid '29962ed23dcf3f05f374c3027dc43db1d9e0438c'
-gitCommitId: !uuid '6546fe3f4742d54b1ff840c4f0fa5bbca315393f'
+  /RuoYi_CCFast:
+    newFile: !uuid '2fb2bc8795e54cbf53ff77d22bbb2438fe06480d'
+    oldFile: !uuid 'f0d25c9551deeb22c9fb17961cf90cf8bb431e8c'
+  /RuoYi_CCFast/ruoyi-ui:
+    newFile: !uuid '889ce4d9dce2c976d7cbd6dda6674fadab176894'
+    oldFile: !uuid '69b468b981fc295fd8ea87ecb6295645811c342b'
+  /RuoYi_CCFast/ruoyi-ui/src:
+    newFile: !uuid 'e8e0a216b6c8df94334db9190da68256397cdf50'
+    oldFile: !uuid 'a1a83a3a70484d0e819907f08133bf700c97999d'
+  /RuoYi_CCFast/ruoyi-ui/src/layout:
+    newFile: !uuid 'c45b88be86726fcc449e227fc870e650a8b8b553'
+    oldFile: !uuid '47090dd39a62580f77c4fa044828c77bd321edf4'
+  /RuoYi_CCFast/ruoyi-ui/src/layout/components:
+    newFile: !uuid '6aa1d986386b64e744509608cd16f37118701f5a'
+    oldFile: !uuid '55778718ab5db8040a28f828a30f479127aec890'
+  /RuoYi_CCFast/ruoyi-ui/src/layout/components/Navbar.vue:
+    newFile: !uuid '3090fcabda69aa611a92b504505249a9a9a185aa'
+    oldFile: !uuid '0b613dbf407d9fa1264901280fc6ef9adb1fb879'
+gitCommitId: !uuid 'a7a82a47e58729421231af92fb3422c3c44ed4df'
 renames: {
   }
-revisionId: 489
+revisionId: 490
