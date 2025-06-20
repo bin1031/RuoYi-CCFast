@@ -8,6 +8,7 @@
     <div class="right-menu">
       <template v-if="device!=='mobile'">
         <!-- <span class="right-menu-item " style="cursor: pointer" @click="onlineBan()"><span class="flows">原始版</span></span> -->
+        <span class="right-menu-item " style="cursor: pointer" @click="onlineVue3()"><span class="flows"> 纯净版演示环境</span></span>
         <img  :src="hbImg" class="bughb" />
         <span class="right-menu-item " style="cursor: pointer" @click="onlineBug()"><span class="flows">找Bug领红包</span></span>
         <span class="right-menu-item " style="cursor: pointer" @click="onlineKe()"><span class="flows"> <svg-icon icon-class='phone'></svg-icon>视频教程</span></span>
@@ -182,7 +183,11 @@ export default {
     },
     onlineBan(){
       window.open(' https://vue3.ccbpm.cn/','_blank')
+    },
+    onlineVue3(){
+      window.open(' https://vue3.ccbpm.cn/?vip','_blank')
     }
+
 
 
   }
