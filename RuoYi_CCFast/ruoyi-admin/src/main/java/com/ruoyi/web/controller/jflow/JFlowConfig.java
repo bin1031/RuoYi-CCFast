@@ -20,9 +20,6 @@ import java.util.Hashtable;
 @Configuration
 @ComponentScan(basePackages = {"bp.difference"})
 public class JFlowConfig {
-
-	private static final Logger logger = LoggerFactory.getLogger(JFlowConfig.class);
-
 	private static ApplicationContext applicationContext;
 
 	private Environment env;
@@ -89,13 +86,13 @@ public class JFlowConfig {
 	}
 	/**
 	 * JFlow集成上下文工具类
-	 * @param redisUtils  redis
 	 * @return
 	 */
 	@Bean
-	@ConditionalOnProperty(name="spring.data.redis.repositories.enabled", havingValue="true", matchIfMissing=false)
+	@ConditionalOnProperty(name="jflow.redis.enabled", havingValue="1", matchIfMissing=false)
 	public ContextHolderUtils jflowRedissionContextHolderUtils(RedissonClient redisson) {
 		ContextHolderUtils contextHolderUtils = new ContextHolderUtils();
+		System.err.println("redis 启动！");
 		contextHolderUtils.setRedisson(redisson);
 		if(applicationContext != null) {
 			contextHolderUtils.setApplicationContext(applicationContext);

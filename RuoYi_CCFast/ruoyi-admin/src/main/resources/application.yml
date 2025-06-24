@@ -35,6 +35,8 @@ logging:
   level:
     com.ruoyi: debug
     org.springframework: warn
+    springfox.documentation.spi.readers.operation: ERROR
+    springfox.documentation: ERROR
 
 # 用户配置
 user:
@@ -126,7 +128,7 @@ xss:
   excludes: /system/notice
   # 匹配链接
   urlPatterns: /system/*,/monitor/*,/tool/*
-# 是否启用redis缓存
+# 是否启用jflow的redis缓存
 jflow:
   redis:
-    enabled: 0  # 0 关闭  1 开启
+    enabled: 1  # 0 关闭  1 开启
