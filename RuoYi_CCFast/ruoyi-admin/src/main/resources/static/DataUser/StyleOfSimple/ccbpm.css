@@ -1,4 +1,3 @@
-/*  Table ·ç¸ñ   */
 body
 {
     color: #333333;
@@ -26,7 +25,7 @@ body
     padding-bottom: 5px;
 }
 
-/* °´Å¥·ç¸ñ */
+/* ï¿½ï¿½Å¥ï¿½ï¿½ï¿½ */
 input[type="button"], input[type="submit"], input[type="file"]
 {
     border: 0; /*background: #4D77A7;*/
@@ -55,7 +54,7 @@ input:hover[type="button"]
     background-color: white;
 }
 
-/*ÎÄ±¾¿òÖ»¶Á·ç¸ñ.*/
+/*ï¿½Ä±ï¿½ï¿½ï¿½Ö»ï¿½ï¿½ï¿½ï¿½ï¿½.*/
 input[type=text]:disabled
 {
     /**border: 1px solid #DDD;
@@ -69,7 +68,7 @@ input[type=text]:disabled
      color: #666; 
      cursor: no-drop;
 }
-/*ÎÄ±¾¿òÖ»¶Á·ç¸ñ.*/
+/*ï¿½Ä±ï¿½ï¿½ï¿½Ö»ï¿½ï¿½ï¿½ï¿½ï¿½.*/
 textarea[disabled], input[type=text]:disabled
 {
     /**border: 1px solid #DDD;
@@ -90,7 +89,7 @@ input[type=checkbox]:disabled
         width:20px;
 }
 
-/*ÎÄ±¾¿òÖ»¶Á·ç¸ñ.*/
+/*ï¿½Ä±ï¿½ï¿½ï¿½Ö»ï¿½ï¿½ï¿½ï¿½ï¿½.*/
 select[disabled], input[type=text]:disabled
 {
    /**border: 1px solid #DDD;
@@ -108,7 +107,7 @@ select[disabled], input[type=text]:disabled
       -webkit-appearance:none;   
 }
   
-/*  table ÀàÐÍ·ç¸ñ */
+/*  table ï¿½ï¿½ï¿½Í·ï¿½ï¿½ */
 table
 {
     border: 0px outset #C0C0C0;
@@ -117,9 +116,9 @@ table
     border-collapse: collapse;
 }
 
-/*  Ê±Ñ§ÒµÌí¼Ó ¿ªÊ¼Î»ÖÃ */
+/*  Ê±Ñ§Òµï¿½ï¿½ï¿½ ï¿½ï¿½Ê¼Î»ï¿½ï¿½ */
 
-/*À©Õ¹Ó¦ÓÃÃ÷Ï¸±íÓë¶à¸½¼þ.*/
+/*ï¿½ï¿½Õ¹Ó¦ï¿½ï¿½ï¿½ï¿½Ï¸ï¿½ï¿½ï¿½ï¿½à¸½ï¿½ï¿½.*/
 .TitleExt
 {
     background-color: #f4f4f4;
@@ -149,7 +148,7 @@ th
     font-weight: bolder;
 }
  
- /*  idx ±í¸ñ×ó²àµÄÐòºÅÁÐ .*/
+ /*  idx ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ .*/
 .Idx
 {
     font-size: 12px;
@@ -253,7 +252,7 @@ caption
 }
 
 
-/** ÆäËü  */
+/** ï¿½ï¿½ï¿½ï¿½  */
 .ToolBar
 {
     background-color: #d8edff;
@@ -294,7 +293,7 @@ caption
 }
  
 
-/* ÔÚÊäÈëÐÅÏ¢×Ö¶ÎÃû³Æ£¬µ¥Ôª¸ñÊ½µÄ·ç¸ñ */
+/* ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï¢ï¿½Ö¶ï¿½ï¿½ï¿½ï¿½Æ£ï¿½ï¿½ï¿½Ôªï¿½ï¿½Ê½ï¿½Ä·ï¿½ï¿½ */
 .FContext
 {
     padding-left: 4px;
@@ -510,7 +509,7 @@ display:none;
 }
 
 .btn {
-    background: ##f2f2f2 !important;
+    background: #f2f2f2 !important;
     border-radius: 20px !important;
     color:#0000007a !important;
 }
@@ -524,7 +523,7 @@ display:none;
 
 }
 
-        /*ÌáÊ¾¿òµÄCSS ÉèÖÃ*/
+        /*ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½CSS ï¿½ï¿½ï¿½ï¿½*/
 .popover-title {
     background: #213b5d !important;
     color: white;
@@ -555,7 +554,7 @@ display:none;
 
 #header {
     height: 50px;
-    font: bold 16px "Î¢ÈíÑÅºÚ";
+    font: bold 16px "Î¢ï¿½ï¿½ï¿½Åºï¿½";
     background:rgb(157, 159, 175);
     color: #fff;
     text-align: left;
@@ -625,7 +624,7 @@ display:none;
 cursor:pointer;
 }
 
-/*radioºó±ß¸ú×ÅµÄ±êÇ©*/
+/*radioï¿½ï¿½ß¸ï¿½ï¿½ÅµÄ±ï¿½Ç©*/
 .labRb {
 cursor:pointer;
 }
@@ -642,8 +641,6 @@ cursor:pointer;
 .input-group-addon {
     cursor: pointer;
 }
-
-/*POP´°ÖÐµÄµÄÊ÷*/
 .tree-demo {
 text-align:left;
 }
@@ -701,7 +698,7 @@ border:none;
 
 .returnTackHeader {
     height: 50px;
-    font: bold 16px "Î¢ÈíÑÅºÚ";
+    font: bold 16px "Î¢ï¿½ï¿½ï¿½Åºï¿½";
     background: rgb(157, 159, 175) !important;
     color: #fff;
     text-align: left;
@@ -758,7 +755,6 @@ body table tr td label{
   white-space: normal;
 }
 
-/*·ÖÒ³±í¸ñ*/
 .tabPdiv {
 overflow:auto;
 }
@@ -772,7 +768,6 @@ select {
 }
 
 
-/*ÈÃ±í¸ñÏÔÊ¾ ...*/
 body table tr td {
   text-overflow: ellipsis;
   /* for IE */
@@ -788,12 +783,6 @@ body table tr td {
 .errorInput {
     border-color: red;
 }
-
-
-
-
-
-/*ÑîÓñ»Û  --ÁÙÊ±Ôö¼Ó  ´¦Àíµ¯´°·µ»ØÖµµÃ±íµ¥²¼¾ÖÂÒµôµÄÎÊÌâ*/
 
 .FContext div[id*=_mtags],.FContext div[id*=_mtags] .main-container {
     width: 100% !important;
