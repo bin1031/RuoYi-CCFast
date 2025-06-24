@@ -3,24 +3,36 @@ branches: {
   }
 fileChange:
   /RuoYi_CCFast:
-    newFile: !uuid '2fb2bc8795e54cbf53ff77d22bbb2438fe06480d'
-    oldFile: !uuid 'f0d25c9551deeb22c9fb17961cf90cf8bb431e8c'
-  /RuoYi_CCFast/ruoyi-ui:
-    newFile: !uuid '889ce4d9dce2c976d7cbd6dda6674fadab176894'
-    oldFile: !uuid '69b468b981fc295fd8ea87ecb6295645811c342b'
-  /RuoYi_CCFast/ruoyi-ui/src:
-    newFile: !uuid 'e8e0a216b6c8df94334db9190da68256397cdf50'
-    oldFile: !uuid 'a1a83a3a70484d0e819907f08133bf700c97999d'
-  /RuoYi_CCFast/ruoyi-ui/src/layout:
-    newFile: !uuid 'c45b88be86726fcc449e227fc870e650a8b8b553'
-    oldFile: !uuid '47090dd39a62580f77c4fa044828c77bd321edf4'
-  /RuoYi_CCFast/ruoyi-ui/src/layout/components:
-    newFile: !uuid '6aa1d986386b64e744509608cd16f37118701f5a'
-    oldFile: !uuid '55778718ab5db8040a28f828a30f479127aec890'
-  /RuoYi_CCFast/ruoyi-ui/src/layout/components/Navbar.vue:
-    newFile: !uuid '3090fcabda69aa611a92b504505249a9a9a185aa'
-    oldFile: !uuid '0b613dbf407d9fa1264901280fc6ef9adb1fb879'
-gitCommitId: !uuid 'a7a82a47e58729421231af92fb3422c3c44ed4df'
+    newFile: !uuid 'cd400cee117c60c57814680c9f4d06e24dde303d'
+    oldFile: !uuid '2fb2bc8795e54cbf53ff77d22bbb2438fe06480d'
+  /RuoYi_CCFast/ruoyi-admin:
+    newFile: !uuid '31fc58425b5b140d23aaabf6bc9b22ddb57fba0a'
+    oldFile: !uuid 'b39a4979a8eee922ebc52c06860cc5a2007d6060'
+  /RuoYi_CCFast/ruoyi-admin/pom.xml:
+    newFile: !uuid 'ea131aaa204bfa2cec152352818d244c53a580b6'
+    oldFile: !uuid '0a6b57d09c12f36586949b8684b96db87953bd23'
+  /RuoYi_CCFast/ruoyi-admin/src:
+    newFile: !uuid '2da2e42fe7724adfe7b0c808546a5b040b8883d0'
+    oldFile: !uuid 'b7c0e28f78aef7b18fdf2f881836b5d4b4d57414'
+  /RuoYi_CCFast/ruoyi-admin/src/main:
+    newFile: !uuid '03fe651b7716f4c9619f616a3a79d730d9d9123e'
+    oldFile: !uuid 'b16c66d9852eb61b36ae426b9c96bb8fde1955cd'
+  /RuoYi_CCFast/ruoyi-admin/src/main/resources:
+    newFile: !uuid 'd3709d570cbfa0e9c9b7f12ed34b705c07275d2b'
+    oldFile: !uuid '5b60581a6f9bc64582db85be1da7219ab15d2a8a'
+  /RuoYi_CCFast/ruoyi-admin/src/main/resources/static:
+    newFile: !uuid '2773765485047a63e0e438512f4b32b28c42a6cf'
+    oldFile: !uuid 'a79bbe388c8796d25dffd39e9477617468831f03'
+  /RuoYi_CCFast/ruoyi-admin/src/main/resources/static/DataUser:
+    newFile: !uuid '6b15caf0ebb1b1a8b43d4b350e9e20520108774e'
+    oldFile: !uuid 'd6e4109bf073915681e0df78544825f5f6c670e9'
+  /RuoYi_CCFast/ruoyi-admin/src/main/resources/static/DataUser/StyleOfSimple:
+    newFile: !uuid '8cbb1323dacdda9560fcd36f1b484f566807021d'
+    oldFile: !uuid '375adc9cac17012aa845ce82a890e9c03deebbf5'
+  /RuoYi_CCFast/ruoyi-admin/src/main/resources/static/DataUser/StyleOfSimple/ccbpm.css:
+    newFile: !uuid '5328103d977c12a803cf333c4d0c85a72e9ffb42'
+    oldFile: !uuid '42d1bcdf7af67d5429b9118f4c0f228afc59b736'
+gitCommitId: !uuid '5250e3a0475b2af704110ab04241f8c5c0fa8524'
 renames: {
   }
-revisionId: 490
+revisionId: 491
