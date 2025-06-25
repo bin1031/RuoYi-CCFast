@@ -4533,6 +4533,7 @@ public class Dev2Interface {
         String myGuid = emp.GetParaString(key); //获得token.
         String guidOID_Dt = emp.GetParaString(key + "_DT"); // token 的过期日期.
 
+        WebUser.setCurrentUser(userNo);
         WebUser.setIsFirstLogin("0");
         ///#region 如果是第1次登录，就生成新的token.
         if (isGenerNewToken == true || DataType.IsNullOrEmpty(myGuid) == true || DataType.IsNullOrEmpty(guidOID_Dt) == true) {

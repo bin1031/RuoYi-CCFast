@@ -55,14 +55,13 @@ public class JFlowConfig {
 		String username = env.getProperty("spring.datasource.druid.master.username");
 		String password = env.getProperty("spring.datasource.druid.master.password");
 		String testQuery = env.getProperty("spring.datasource.druid.master.connection-test-query");
-		String redisEnabled = env.getProperty("jflow.redis.enabled");
 		props.put("AppCenterDSN", url);
 		props.put("AppCenterDBType", platform);
 		props.put("AppCenterDBDatabase", schema);
 		props.put("JflowUser", username);
 		props.put("JflowPassword", password);
 		props.put("JflowTestSql", testQuery);
-		props.put("RedisIsEnable", redisEnabled);
+		props.put("RedisIsEnable",env.getProperty("spring.data.redis.repositories.enabled").equals("true")?1:0);
 	}
 
 
@@ -89,7 +88,7 @@ public class JFlowConfig {
 	 * @return
 	 */
 	@Bean
-	@ConditionalOnProperty(name="jflow.redis.enabled", havingValue="1", matchIfMissing=false)
+	@ConditionalOnProperty(name="spring.data.redis.repositories.enabled", havingValue="true", matchIfMissing=false)
 	public ContextHolderUtils jflowRedissionContextHolderUtils(RedissonClient redisson) {
 		ContextHolderUtils contextHolderUtils = new ContextHolderUtils();
 		System.err.println("redis 启动！");

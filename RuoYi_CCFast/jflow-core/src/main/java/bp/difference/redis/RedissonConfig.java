@@ -12,7 +12,7 @@ import org.redisson.config.Config;
 import org.springframework.core.env.Environment;
 
 @Configuration
-@ConditionalOnProperty(name="jflow.redis.enabled", havingValue="1", matchIfMissing=false)
+@ConditionalOnProperty(name="spring.data.redis.repositories.enabled", havingValue="true", matchIfMissing=false)
 public class RedissonConfig
 {
     @Autowired
