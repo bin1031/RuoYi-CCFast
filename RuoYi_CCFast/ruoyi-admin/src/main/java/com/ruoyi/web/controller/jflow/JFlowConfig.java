@@ -91,7 +91,6 @@ public class JFlowConfig {
 	@ConditionalOnProperty(name="spring.data.redis.repositories.enabled", havingValue="true", matchIfMissing=false)
 	public ContextHolderUtils jflowRedissionContextHolderUtils(RedissonClient redisson) {
 		ContextHolderUtils contextHolderUtils = new ContextHolderUtils();
-		System.err.println("redis 启动！");
 		contextHolderUtils.setRedisson(redisson);
 		if(applicationContext != null) {
 			contextHolderUtils.setApplicationContext(applicationContext);
