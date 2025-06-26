@@ -3,24 +3,30 @@ branches: {
   }
 fileChange:
   /RuoYi_CCFast:
-    newFile: !uuid 'bb608d52f5a287ef9ad3dad3ffccb1e6dfdbc202'
-    oldFile: !uuid 'ce5421d26fb02ea764c80d01b16ab9ca96d27870'
-  /RuoYi_CCFast/ruoyi-admin:
-    newFile: !uuid '6f22d8c60adabc6194db41d28d5b464c3ee2f9a9'
-    oldFile: !uuid '451363b6ec088895d1b1443535e706252fef8210'
-  /RuoYi_CCFast/ruoyi-admin/src:
-    newFile: !uuid 'c28cf20da0d363065d6869eb1658dc0e6dd34efb'
-    oldFile: !uuid 'c106a77269063045f55328cd118655a223bc8945'
-  /RuoYi_CCFast/ruoyi-admin/src/main:
-    newFile: !uuid '42ea0eca2df6b4ad63d8f7699e37e061bd0e98bf'
-    oldFile: !uuid '45300f813f6f52b17ca1fe59c0280112457db16f'
-  /RuoYi_CCFast/ruoyi-admin/src/main/resources:
-    newFile: !uuid '6a4c32f84978396ed8345dcdd7fd5880834e69e1'
-    oldFile: !uuid '103281f5f20f18312e113ab8ca8ecfd78332a90d'
-  /RuoYi_CCFast/ruoyi-admin/src/main/resources/application.yml:
-    newFile: !uuid 'e8b0f31d56940b69c88b2fb9d58a8b0ec3861763'
-    oldFile: !uuid 'af5d7eda762856d439c9ae56ffd0ec5908810ca2'
-gitCommitId: !uuid 'a2de288d1b0f8073e7e52c95eb21f76b16aa2fd8'
+    newFile: !uuid 'bb125bca9de01780e7ee4551a6872bae411dcf3d'
+    oldFile: !uuid 'bb608d52f5a287ef9ad3dad3ffccb1e6dfdbc202'
+  /RuoYi_CCFast/jflow-core:
+    newFile: !uuid '4405de3bab7f7c47e87f1c223d4e54b78d80367e'
+    oldFile: !uuid 'fefce721593def2551c80e3b36ef3fb03ca820e7'
+  /RuoYi_CCFast/jflow-core/src:
+    newFile: !uuid 'a45e95181c836030a1feac866cd94098d01ee021'
+    oldFile: !uuid '1d241e9390efa2050bee861f1fe439978e5f4f23'
+  /RuoYi_CCFast/jflow-core/src/main:
+    newFile: !uuid '84b8ede9425e91a38468d0b4a4ce43efbc79ed1c'
+    oldFile: !uuid 'bf651d8a370fba60b088d0e2aac37e79dac18ded'
+  /RuoYi_CCFast/jflow-core/src/main/java:
+    newFile: !uuid '808ba19db1ef17f3cf4af0ae962e96445bce93d2'
+    oldFile: !uuid '4ef03157ce34f07238ca50a60fe062003de90e20'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp:
+    newFile: !uuid 'f9bf2a6224b9d0cae6cc1ffa8a46393227babaed'
+    oldFile: !uuid '64009813d7482e459f22278303e39db2fb802608'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/da:
+    newFile: !uuid '6052d3a440b7c1d2d694727c71ba1f49e527d228'
+    oldFile: !uuid 'c1581299d9726ddd952b2312008364424936eb39'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/da/DBAccess.java:
+    newFile: !uuid '5f03b3d0ed13a7a13ecd011619e5980cf467d182'
+    oldFile: !uuid 'efea88829c2e9487d7b1e64a9d1375e26aa7e973'
+gitCommitId: !uuid '5503e9cae776856bf58f6cd842c126658f115e1f'
 renames: {
   }
-revisionId: 495
+revisionId: 496
