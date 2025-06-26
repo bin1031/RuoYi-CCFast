@@ -3,30 +3,21 @@ branches: {
   }
 fileChange:
   /RuoYi_CCFast:
-    newFile: !uuid '8740f90d524643e32187c27aeb15c67acff90565'
-    oldFile: !uuid '1407501c24cc5e061d62651f044fac0bd7966d6e'
-  /RuoYi_CCFast/jflow-core:
-    newFile: !uuid 'e6c95fe955248bcdd711ffab47cf283e054a2cc9'
-    oldFile: !uuid '3bd5d6694efbf6d10e991028ed6a62a5fc14d0b8'
-  /RuoYi_CCFast/jflow-core/src:
-    newFile: !uuid 'b63d0d69b853e20cd0788c55508f864e3f9b387b'
-    oldFile: !uuid '0cd95a4c295f2c6770225414bcb05122bcf2b17c'
-  /RuoYi_CCFast/jflow-core/src/main:
-    newFile: !uuid '86f933efc2ba4dfea945f7f248969861d67f04fc'
-    oldFile: !uuid 'aa5ec59230fe83bb1eb19a5b1bcca0e0dcb14942'
-  /RuoYi_CCFast/jflow-core/src/main/java:
-    newFile: !uuid '3e0512337cdf3da9a51d42ed81665bef79a0700b'
-    oldFile: !uuid '3a681e66980823c77ed289e535bccf3d8eca281a'
-  /RuoYi_CCFast/jflow-core/src/main/java/bp:
-    newFile: !uuid '6373689fc5168e4ad41d3325b65b08115a096113'
-    oldFile: !uuid 'c4e2195b2bd5bcaedfe4e45eb8fb0e8d66881278'
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/da:
-    newFile: !uuid '602f7caf978a5222c935d8d64b50dd79cf7fbc48'
-    oldFile: !uuid '5a65fc8c16a6c863204b7d9e045f1c273e038465'
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/da/DBAccess.java:
-    newFile: !uuid '22d5247c6bc991e5b908621c47e653294075a4c0'
-    oldFile: !uuid '0156b187c36150aef6a45688d834d9108f718d0a'
-gitCommitId: !uuid 'b182a312d09d2b5c46b9ac82ee984bcbd3af787e'
+    newFile: !uuid 'd47275a43e075ff1bad245792c789bfb4c7a78cf'
+    oldFile: !uuid '8740f90d524643e32187c27aeb15c67acff90565'
+  /RuoYi_CCFast/ruoyi-ui:
+    newFile: !uuid '0f7b4c066c7633a3b491ded2a5cea4d26e43ed61'
+    oldFile: !uuid '889ce4d9dce2c976d7cbd6dda6674fadab176894'
+  /RuoYi_CCFast/ruoyi-ui/src:
+    newFile: !uuid '8ee3b543877111723eb013a1b06f922f86315847'
+    oldFile: !uuid 'e8e0a216b6c8df94334db9190da68256397cdf50'
+  /RuoYi_CCFast/ruoyi-ui/src/views:
+    newFile: !uuid 'ea975ab783cacbe828a6ed1a6e53dc522d241c13'
+    oldFile: !uuid 'ebcdd6f984028b4345e3ae753c6ab27e5cf7ae4a'
+  /RuoYi_CCFast/ruoyi-ui/src/views/login.vue:
+    newFile: !uuid '98509ae05bdab7586a77fd8aeb6219d8b7033059'
+    oldFile: !uuid '44b27a7ddbadc535c4a7e563ac1431e9356d862b'
+gitCommitId: !uuid '79803d08f5b168c72dd7ae0f6569b3b20f314bd6'
 renames: {
   }
-revisionId: 498
+revisionId: 499
