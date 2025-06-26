@@ -4779,12 +4779,12 @@ public class DBAccess {
 			}
 			if (Log.isLoggerDebugEnabled()) {
 				Log.DefaultLogWriteLineDebug("SQL: " + sql);
-				Log.DefaultLogWriteLineDebug("Param: " + paras!=null?paras.getDebugInfo():"" + ", Result: Rows=" + oratb.Rows.size());
+				Log.DefaultLogWriteLineDebug("Param: " + (paras!=null?paras.getDebugInfo():"" ) + ", Result: Rows=" + oratb.Rows.size());
 			}
 			return oratb;
 		} catch (Exception ex) {
 			String msg = "@运行查询在(RunSQLReturnTable_200705_MySQL)出错。\n  @SQL: " + sql + "\n  @Param: "
-					+ paras.getDebugInfo() + "\n  @异常信息: " + StringUtils.replace(ex.getMessage(), "\n", " ");
+					+ (paras!=null?paras.getDebugInfo():"" ) + "\n  @异常信息: " + StringUtils.replace(ex.getMessage(), "\n", " ");
 			Log.DefaultLogWriteLineError(msg);
 			throw new RuntimeException(msg, ex);
 		} finally {
