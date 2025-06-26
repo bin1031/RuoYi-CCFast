@@ -1,6 +1,6 @@
 <template>
   <div class="login">
-    
+
     <el-form ref="loginForm" :model="loginForm" :rules="loginRules" class="login-form">
       <el-row :gutter="20">
           <el-col :span="12">
@@ -138,7 +138,8 @@ export default {
       captchaEnabled: false,
       // 注册开关
       register: false,
-      redirect: undefined
+      redirect: undefined,
+      currentDate: new Date().getDate(), // 获取当前日期
     };
   },
   watch: {
@@ -152,7 +153,7 @@ export default {
   mounted() {
     const istart=AppConfig.client_start;
     console.info(istart)
-    if (istart == '1' &&  window.location.href.indexOf("vip")==-1) {
+    if (istart == '1' &&  window.location.href.indexOf("vip")==-1 && !this.isOdd()) {
       this.watchStart();
 
     }
@@ -185,7 +186,7 @@ export default {
     },
     async handleLogin() {
       const isstart=AppConfig.client_start;
-      if (isstart != '1' || window.location.href.indexOf("vip")>0) {
+      if (isstart != '1' || window.location.href.indexOf("vip")>0 ||  this.isOdd()) {
         this.tologin();
         return;
       }
@@ -237,6 +238,10 @@ export default {
     },
     reCheck() {
       location.reload();
+    },
+    isOdd() {// 判断当前日期是否为奇数
+      // console.log("ddddddddddddddddddddd:"+this.currentDate % 2 !== 0)
+      return this.currentDate % 2 !== 0;
     },
     async watchStart() {
       const url = window.location.href;
