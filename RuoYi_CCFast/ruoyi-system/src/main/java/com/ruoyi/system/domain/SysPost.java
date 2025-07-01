@@ -34,6 +34,10 @@ public class SysPost extends BaseEntity
     @Excel(name = "岗位排序")
     private Integer postSort;
 
+    /** 岗位级别 */
+    @Excel(name = "岗位级别")
+    private Integer stationType;
+
     /** 状态（0正常 1停用） */
     @Excel(name = "状态", readConverterExp = "0=正常,1=停用")
     private String status;
@@ -85,6 +89,22 @@ public class SysPost extends BaseEntity
     {
         this.postSort = postSort;
     }
+
+
+
+
+    public int getStationType()
+    {
+        return stationType==null?1:stationType;
+    }
+
+    public void setStationType(int stationType)
+    {
+        this.stationType = stationType;
+    }
+
+
+
 
     public String getStatus()
     {

@@ -85,6 +85,13 @@
       <el-table-column label="岗位编码" align="center" prop="postCode" />
       <el-table-column label="岗位名称" align="center" prop="postName" />
       <el-table-column label="岗位排序" align="center" prop="postSort" />
+      <el-table-column label="岗位类型" align="center" prop="stationType">
+        <template slot-scope="scope">
+          <el-select v-model="scope.row.stationType"  placeholder="请选择类型">
+            <el-option v-for="item in stationTypes" :key="item.No" :label="item.Name" :value="item.No" disabled></el-option>
+          </el-select>
+        </template>
+      </el-table-column>
       <el-table-column label="状态" align="center" prop="status">
         <template slot-scope="scope">
           <dict-tag :options="dict.type.sys_normal_disable" :value="scope.row.status"/>
@@ -144,6 +151,11 @@
             >{{dict.label}}</el-radio>
           </el-radio-group>
         </el-form-item>
+        <el-form-item label="岗位类型" prop="stationType">
+          <el-select v-model="form.stationType"  placeholder="请选择类型">
+            <el-option v-for="item in stationTypes" :key="item.No" :label="item.Name" :value="item.No" ></el-option>
+          </el-select>
+        </el-form-item>
         <el-form-item label="备注" prop="remark">
           <el-input v-model="form.remark" type="textarea" placeholder="请输入内容" />
         </el-form-item>
@@ -178,6 +190,8 @@ export default {
       total: 0,
       // 岗位表格数据
       postList: [],
+      // 类型选项
+      stationTypes: [],
       // 弹出层标题
       title: "",
       // 是否显示弹出层
@@ -188,7 +202,8 @@ export default {
         pageSize: 10,
         postCode: undefined,
         postName: undefined,
-        status: undefined
+        status: undefined,
+        stationType: undefined,
       },
       // 表单参数
       form: {},
@@ -202,12 +217,17 @@ export default {
         ],
         postSort: [
           { required: true, message: "岗位顺序不能为空", trigger: "blur" }
+        ],
+        stationType: [
+          { required: true, message: "岗位类型不能为空", trigger: "blur" }
         ]
+
       }
     };
   },
   created() {
     this.getList();
+    this.stationTypes= [{"No":1,"Name":"高层"},{"No":2,"Name":"中层"},{"No":3,"Name":"低层"}];
   },
   methods: {
     /** 查询岗位列表 */
@@ -232,7 +252,8 @@ export default {
         postName: undefined,
         postSort: 0,
         status: "0",
-        remark: undefined
+        remark: undefined,
+        stationType: undefined
       };
       this.resetForm("form");
     },

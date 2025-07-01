@@ -104,134 +104,6 @@
     "baseClass": "EntityMyPK"
   },
   {
-    "classId": "TS.Port.Dept",
-    "tableName": "Port_Dept",
-    "desc": "部门",
-    "filePath": "src/bp/port/Dept.ts",
-    "className": "Dept",
-    "baseClass": "EntityTree"
-  },
-  {
-    "classId": "TS.Port.DeptEmp",
-    "tableName": "Port_DeptEmp",
-    "desc": "用户部门",
-    "filePath": "src/bp/port/DeptEmp.ts",
-    "className": "DeptEmp",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.Port.DeptEmpStation",
-    "tableName": "Port_DeptEmpStation",
-    "desc": "用户部门岗位",
-    "filePath": "src/bp/port/DeptEmpStation.ts",
-    "className": "DeptEmpStation",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.Port.Emp",
-    "tableName": "Emp",
-    "desc": "",
-    "filePath": "src/bp/port/Emp.ts",
-    "className": "Emp",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.Port.Station",
-    "tableName": "Station",
-    "desc": "",
-    "filePath": "src/bp/port/Station.ts",
-    "className": "Station",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.Port.StationExt",
-    "tableName": "Port_Station",
-    "desc": "角色",
-    "filePath": "src/bp/port/StationExt.ts",
-    "className": "StationExt",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.Port.StationType",
-    "tableName": "Port_StationType",
-    "desc": "角色类型",
-    "filePath": "src/bp/port/StationType.ts",
-    "className": "StationType",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.Port.Team",
-    "tableName": "Port_Team",
-    "desc": "项目组",
-    "filePath": "src/bp/port/Team.ts",
-    "className": "Team",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.Port.TeamEmp",
-    "tableName": "Port_TeamEmp",
-    "desc": "用户组",
-    "filePath": "src/bp/port/TeamEmp.ts",
-    "className": "TeamEmp",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.Port.TeamEmpStation",
-    "tableName": "Port_TeamEmpStation",
-    "desc": "用户组岗位",
-    "filePath": "src/bp/port/TeamEmpStation.ts",
-    "className": "TeamEmpStation",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.Port.TeamType",
-    "tableName": "Port_TeamType",
-    "desc": "组类型",
-    "filePath": "src/bp/port/TeamType.ts",
-    "className": "TeamType",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.User.EnCfg",
-    "tableName": "Sys_EnCfg",
-    "desc": "组件展现设置",
-    "filePath": "src/bp/sys/EnCfg.ts",
-    "className": "EnCfg",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.Sys.EnSearchCol",
-    "tableName": "Sys_MapExt",
-    "desc": "字段列显示",
-    "filePath": "src/bp/sys/EnSearchCol.ts",
-    "className": "EnSearchCol",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.Sys.TreeEnsCfg",
-    "tableName": "Sys_EnCfg",
-    "desc": "组件展现设置",
-    "filePath": "src/bp/sys/TreeEnsCfg.ts",
-    "className": "TreeEnsCfg",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.Self.UserLog",
-    "tableName": "Sys_UserLogT",
-    "desc": "用户日志",
-    "filePath": "src/bp/sys/UserLog.ts",
-    "className": "UserLog",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.Self.UserRegedit",
-    "tableName": "Sys_UserRegedit",
-    "desc": "用户注册表",
-    "filePath": "src/bp/sys/UserRegedit.ts",
-    "className": "UserRegedit",
-    "baseClass": "EntityMyPK"
-  },
-  {
     "classId": "TS.CCBill.AskSettingOne",
     "tableName": "Sys_MapData",
     "desc": "问卷",
@@ -584,6 +456,262 @@
     "baseClass": "EntityNoName"
   },
   {
+    "classId": "TS.User.EnCfg",
+    "tableName": "Sys_EnCfg",
+    "desc": "组件展现设置",
+    "filePath": "src/bp/sys/EnCfg.ts",
+    "className": "EnCfg",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Sys.EnSearchCol",
+    "tableName": "Sys_MapExt",
+    "desc": "字段列显示",
+    "filePath": "src/bp/sys/EnSearchCol.ts",
+    "className": "EnSearchCol",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.Sys.TreeEnsCfg",
+    "tableName": "Sys_EnCfg",
+    "desc": "组件展现设置",
+    "filePath": "src/bp/sys/TreeEnsCfg.ts",
+    "className": "TreeEnsCfg",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Self.UserLog",
+    "tableName": "Sys_UserLogT",
+    "desc": "用户日志",
+    "filePath": "src/bp/sys/UserLog.ts",
+    "className": "UserLog",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.Self.UserRegedit",
+    "tableName": "Sys_UserRegedit",
+    "desc": "用户注册表",
+    "filePath": "src/bp/sys/UserRegedit.ts",
+    "className": "UserRegedit",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.Port.Dept",
+    "tableName": "Port_Dept",
+    "desc": "部门",
+    "filePath": "src/bp/port/Dept.ts",
+    "className": "Dept",
+    "baseClass": "EntityTree"
+  },
+  {
+    "classId": "TS.Port.DeptEmp",
+    "tableName": "Port_DeptEmp",
+    "desc": "用户部门",
+    "filePath": "src/bp/port/DeptEmp.ts",
+    "className": "DeptEmp",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.Port.DeptEmpStation",
+    "tableName": "Port_DeptEmpStation",
+    "desc": "用户部门岗位",
+    "filePath": "src/bp/port/DeptEmpStation.ts",
+    "className": "DeptEmpStation",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.Port.Emp",
+    "tableName": "Emp",
+    "desc": "",
+    "filePath": "src/bp/port/Emp.ts",
+    "className": "Emp",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Port.Station",
+    "tableName": "Station",
+    "desc": "",
+    "filePath": "src/bp/port/Station.ts",
+    "className": "Station",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Port.StationExt",
+    "tableName": "Port_Station",
+    "desc": "角色",
+    "filePath": "src/bp/port/StationExt.ts",
+    "className": "StationExt",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Port.StationType",
+    "tableName": "Port_StationType",
+    "desc": "角色类型",
+    "filePath": "src/bp/port/StationType.ts",
+    "className": "StationType",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Port.Team",
+    "tableName": "Port_Team",
+    "desc": "项目组",
+    "filePath": "src/bp/port/Team.ts",
+    "className": "Team",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Port.TeamEmp",
+    "tableName": "Port_TeamEmp",
+    "desc": "用户组",
+    "filePath": "src/bp/port/TeamEmp.ts",
+    "className": "TeamEmp",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.Port.TeamEmpStation",
+    "tableName": "Port_TeamEmpStation",
+    "desc": "用户组岗位",
+    "filePath": "src/bp/port/TeamEmpStation.ts",
+    "className": "TeamEmpStation",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.Port.TeamType",
+    "tableName": "Port_TeamType",
+    "desc": "组类型",
+    "filePath": "src/bp/port/TeamType.ts",
+    "className": "TeamType",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Demo.HRDept",
+    "tableName": "Demo_HRDept",
+    "desc": "部门",
+    "filePath": "src/App/Demo/HR/HRDept.ts",
+    "className": "HRDept",
+    "baseClass": "EntityTree"
+  },
+  {
+    "classId": "TS.Demo.HREmp",
+    "tableName": "Demo_HREmp",
+    "desc": "员工",
+    "filePath": "src/App/Demo/HR/HREmp.ts",
+    "className": "HREmp",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Demo.KaoHeDtl",
+    "tableName": "Demo_KaoHeDtl",
+    "desc": "学生考核",
+    "filePath": "src/App/Demo/Kaohe/KaoHeDtl.ts",
+    "className": "KaoHeDtl",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.Demo.Sort1",
+    "tableName": "Demo_Sort1",
+    "desc": "考核大类",
+    "filePath": "src/App/Demo/Kaohe/Sort1.ts",
+    "className": "Sort1",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Demo.Sort2",
+    "tableName": "Demo_Sort2",
+    "desc": "考核小类",
+    "filePath": "src/App/Demo/Kaohe/Sort2.ts",
+    "className": "Sort2",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Demo.FrmList",
+    "tableName": "Demo_FrmList",
+    "desc": "学生表单",
+    "filePath": "src/App/Demo/SingleRecord/FrmList.ts",
+    "className": "FrmList",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Demo.StudentDtl",
+    "tableName": "Demo_Student",
+    "desc": "学生-从表",
+    "filePath": "src/App/Demo/SingleRecord/StudentDtl.ts",
+    "className": "StudentDtl",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Demo.StudentExt",
+    "tableName": "Demo_Student",
+    "desc": "学生-业务逻辑",
+    "filePath": "src/App/Demo/SingleRecord/StudentExt.ts",
+    "className": "StudentExt",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Demo.StudentFlowComponent",
+    "tableName": "Demo_Student",
+    "desc": "学生-流程与组件",
+    "filePath": "src/App/Demo/SingleRecord/StudentFlowComponent.ts",
+    "className": "StudentFlowComponent",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Demo.StudentLink",
+    "tableName": "Demo_Student",
+    "desc": "学生-连接",
+    "filePath": "src/App/Demo/SingleRecord/StudentLink.ts",
+    "className": "StudentLink",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Demo.StudentMethod",
+    "tableName": "Demo_Student",
+    "desc": "学生-方法执行",
+    "filePath": "src/App/Demo/SingleRecord/StudentMethod.ts",
+    "className": "StudentMethod",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Demo.StudentWG",
+    "tableName": "Demo_Student",
+    "desc": "学生-外挂",
+    "filePath": "src/App/Demo/SingleRecord/StudentWG.ts",
+    "className": "StudentWG",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Demo.Rpt",
+    "tableName": "Demo_Rpt",
+    "desc": "推断报告",
+    "filePath": "src/App/Demo/Stock/Rpt.ts",
+    "className": "Rpt",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.Demo.RptDtl",
+    "tableName": "Demo_RptDtl",
+    "desc": "推断记录",
+    "filePath": "src/App/Demo/Stock/RptDtl.ts",
+    "className": "RptDtl",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.Demo.Stock",
+    "tableName": "Demo_Stock",
+    "desc": "股票",
+    "filePath": "src/App/Demo/Stock/Stock.ts",
+    "className": "Stock",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Demo.Trade",
+    "tableName": "Demo_Trade",
+    "desc": "交易",
+    "filePath": "src/App/Demo/Stock/Trade.ts",
+    "className": "Trade",
+    "baseClass": "EntityNoName"
+  },
+  {
     "classId": "TS.FrmUI.Setting",
     "tableName": "Port_Emp",
     "desc": "系统设置",
@@ -680,182 +808,6 @@
     "baseClass": "EntityMyPK"
   },
   {
-    "classId": "TS.Demo.HRDept",
-    "tableName": "Demo_HRDept",
-    "desc": "部门",
-    "filePath": "src/App/Demo/HR/HRDept.ts",
-    "className": "HRDept",
-    "baseClass": "EntityTree"
-  },
-  {
-    "classId": "TS.Demo.HREmp",
-    "tableName": "Demo_HREmp",
-    "desc": "员工",
-    "filePath": "src/App/Demo/HR/HREmp.ts",
-    "className": "HREmp",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.Demo.FrmList",
-    "tableName": "Demo_FrmList",
-    "desc": "学生表单",
-    "filePath": "src/App/Demo/SingleRecord/FrmList.ts",
-    "className": "FrmList",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.Demo.StudentDtl",
-    "tableName": "Demo_Student",
-    "desc": "学生-从表",
-    "filePath": "src/App/Demo/SingleRecord/StudentDtl.ts",
-    "className": "StudentDtl",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.Demo.StudentExt",
-    "tableName": "Demo_Student",
-    "desc": "学生-业务逻辑",
-    "filePath": "src/App/Demo/SingleRecord/StudentExt.ts",
-    "className": "StudentExt",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.Demo.StudentFlowComponent",
-    "tableName": "Demo_Student",
-    "desc": "学生-流程与组件",
-    "filePath": "src/App/Demo/SingleRecord/StudentFlowComponent.ts",
-    "className": "StudentFlowComponent",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.Demo.StudentLink",
-    "tableName": "Demo_Student",
-    "desc": "学生-连接",
-    "filePath": "src/App/Demo/SingleRecord/StudentLink.ts",
-    "className": "StudentLink",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.Demo.StudentMethod",
-    "tableName": "Demo_Student",
-    "desc": "学生-方法执行",
-    "filePath": "src/App/Demo/SingleRecord/StudentMethod.ts",
-    "className": "StudentMethod",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.Demo.StudentWG",
-    "tableName": "Demo_Student",
-    "desc": "学生-外挂",
-    "filePath": "src/App/Demo/SingleRecord/StudentWG.ts",
-    "className": "StudentWG",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.Demo.KaoHeDtl",
-    "tableName": "Demo_KaoHeDtl",
-    "desc": "学生考核",
-    "filePath": "src/App/Demo/Kaohe/KaoHeDtl.ts",
-    "className": "KaoHeDtl",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.Demo.Sort1",
-    "tableName": "Demo_Sort1",
-    "desc": "考核大类",
-    "filePath": "src/App/Demo/Kaohe/Sort1.ts",
-    "className": "Sort1",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.Demo.Sort2",
-    "tableName": "Demo_Sort2",
-    "desc": "考核小类",
-    "filePath": "src/App/Demo/Kaohe/Sort2.ts",
-    "className": "Sort2",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.Sys.AutoTask",
-    "tableName": "Sys_AutoTask",
-    "desc": "自动任务",
-    "filePath": "src/bp/sys/AutoTask/AutoTask.ts",
-    "className": "AutoTask",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.Sys.AutoTaskBU",
-    "tableName": "Sys_AutoTask",
-    "desc": "自动任务",
-    "filePath": "src/bp/sys/AutoTask/AutoTaskBU.ts",
-    "className": "AutoTaskBU",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.Sys.AutoTaskSQL",
-    "tableName": "Sys_AutoTask",
-    "desc": "自动任务",
-    "filePath": "src/bp/sys/AutoTask/AutoTaskSQL.ts",
-    "className": "AutoTaskSQL",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.Sys.DBSafe",
-    "tableName": "Frm_DBRole",
-    "desc": "数据安全",
-    "filePath": "src/bp/sys/Safe/DBSafe.ts",
-    "className": "DBSafe",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.Sys.EnTable",
-    "tableName": "Sys_EnCfg",
-    "desc": "数据表",
-    "filePath": "src/bp/sys/Safe/EnTable.ts",
-    "className": "EnTable",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.Port.SafeSetting",
-    "tableName": "WF_Emp",
-    "desc": "数据安全",
-    "filePath": "src/bp/sys/Safe/SafeSetting.ts",
-    "className": "SafeSetting",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.Demo.Rpt",
-    "tableName": "Demo_Rpt",
-    "desc": "推断报告",
-    "filePath": "src/App/Demo/Stock/Rpt.ts",
-    "className": "Rpt",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.Demo.RptDtl",
-    "tableName": "Demo_RptDtl",
-    "desc": "推断记录",
-    "filePath": "src/App/Demo/Stock/RptDtl.ts",
-    "className": "RptDtl",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.Demo.Stock",
-    "tableName": "Demo_Stock",
-    "desc": "股票",
-    "filePath": "src/App/Demo/Stock/Stock.ts",
-    "className": "Stock",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.Demo.Trade",
-    "tableName": "Demo_Trade",
-    "desc": "交易",
-    "filePath": "src/App/Demo/Stock/Trade.ts",
-    "className": "Trade",
-    "baseClass": "EntityNoName"
-  },
-  {
     "classId": "TS.CCBill.ByEmpNo",
     "tableName": "Sys_MapData",
     "desc": "固定人员审核",
@@ -944,6 +896,30 @@
     "baseClass": "EntityNoName"
   },
   {
+    "classId": "TS.CCFast.Rpt2DLowCode",
+    "tableName": "Sys_Rpt",
+    "desc": "二维报表",
+    "filePath": "src/CCFast/CCBill/Components/Rpt2DLowCode.ts",
+    "className": "Rpt2DLowCode",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.CCFast.Rpt3DLowCodeForDBSrc",
+    "tableName": "Sys_Rpt",
+    "desc": "三维交叉表",
+    "filePath": "src/CCFast/CCBill/Components/Rpt3DLowCodeForDBSrc.ts",
+    "className": "Rpt3DLowCodeForDBSrc",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.CCFast.Rpt3DLowCodeForSQL",
+    "tableName": "Sys_Rpt",
+    "desc": "三维报表",
+    "filePath": "src/CCFast/CCBill/Components/Rpt3DLowCodeForSQL.ts",
+    "className": "Rpt3DLowCodeForSQL",
+    "baseClass": "EntityNoName"
+  },
+  {
     "classId": "TS.CCBill.DBList",
     "tableName": "Sys_MapData",
     "desc": "数据源实体",
@@ -1005,30 +981,6 @@
     "desc": "左树右表视图",
     "filePath": "src/CCFast/CCBill/DBList/TreeEnsDBView.ts",
     "className": "TreeEnsDBView",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.CCFast.Rpt2DLowCode",
-    "tableName": "Sys_Rpt",
-    "desc": "二维报表",
-    "filePath": "src/CCFast/CCBill/Components/Rpt2DLowCode.ts",
-    "className": "Rpt2DLowCode",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.CCFast.Rpt3DLowCodeForDBSrc",
-    "tableName": "Sys_Rpt",
-    "desc": "三维交叉表",
-    "filePath": "src/CCFast/CCBill/Components/Rpt3DLowCodeForDBSrc.ts",
-    "className": "Rpt3DLowCodeForDBSrc",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.CCFast.Rpt3DLowCodeForSQL",
-    "tableName": "Sys_Rpt",
-    "desc": "三维报表",
-    "filePath": "src/CCFast/CCBill/Components/Rpt3DLowCodeForSQL.ts",
-    "className": "Rpt3DLowCodeForSQL",
     "baseClass": "EntityNoName"
   },
   {
@@ -1149,6 +1101,14 @@
     "desc": "通用列表",
     "filePath": "src/CCFast/CCBill/GenerListEn/GenerListEn.ts",
     "className": "GenerListEn",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.CCFast.Func",
+    "tableName": "Frm_Func",
+    "desc": "功能",
+    "filePath": "src/CCFast/CCBill/Sys/Func.ts",
+    "className": "Func",
     "baseClass": "EntityNoName"
   },
   {
@@ -1376,14 +1336,6 @@
     "baseClass": "EntityMyPK"
   },
   {
-    "classId": "TS.CCFast.Func",
-    "tableName": "Frm_Func",
-    "desc": "功能",
-    "filePath": "src/CCFast/CCBill/Sys/Func.ts",
-    "className": "Func",
-    "baseClass": "EntityNoName"
-  },
-  {
     "classId": "TS.GPM.Group",
     "tableName": "GPM_Group",
     "desc": "权限组",
@@ -1464,6 +1416,38 @@
     "baseClass": "EntityMyPK"
   },
   {
+    "classId": "TS.CCBill.WorkOpt.GenerWorkerApprove",
+    "tableName": "Frm_GenerWorker",
+    "desc": "审核",
+    "filePath": "src/CCFast/CCBill/WorkOpt/GenerWorkerApprove.ts",
+    "className": "GenerWorkerApprove",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.CCBill.WorkOpt.GenerWorkerReturn",
+    "tableName": "Frm_GenerBill",
+    "desc": "审核退回",
+    "filePath": "src/CCFast/CCBill/WorkOpt/GenerWorkerReturn.ts",
+    "className": "GenerWorkerReturn",
+    "baseClass": "EntityWorkID"
+  },
+  {
+    "classId": "TS.CCBill.WorkOpt.SelfCheckWorker",
+    "tableName": "Frm_GenerWorker",
+    "desc": "审核",
+    "filePath": "src/CCFast/CCBill/WorkOpt/SelfCheckWorker.ts",
+    "className": "SelfCheckWorker",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.CCBill.WorkOpt.WorkerSetting",
+    "tableName": "Frm_GenerBill",
+    "desc": "预置审核人",
+    "filePath": "src/CCFast/CCBill/WorkOpt/WorkerSetting.ts",
+    "className": "WorkerSetting",
+    "baseClass": "EntityWorkID"
+  },
+  {
     "classId": "TS.GPM.PCenter",
     "tableName": "GPM_PowerCenter",
     "desc": "权限中心",
@@ -1520,43 +1504,59 @@
     "baseClass": "EntityMyPK"
   },
   {
-    "classId": "TS.CCBill.WorkOpt.GenerWorkerApprove",
-    "tableName": "Frm_GenerWorker",
-    "desc": "审核",
-    "filePath": "src/CCFast/CCBill/WorkOpt/GenerWorkerApprove.ts",
-    "className": "GenerWorkerApprove",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.CCBill.WorkOpt.GenerWorkerReturn",
-    "tableName": "Frm_GenerBill",
-    "desc": "审核退回",
-    "filePath": "src/CCFast/CCBill/WorkOpt/GenerWorkerReturn.ts",
-    "className": "GenerWorkerReturn",
-    "baseClass": "EntityWorkID"
-  },
-  {
-    "classId": "TS.CCBill.WorkOpt.SelfCheckWorker",
-    "tableName": "Frm_GenerWorker",
-    "desc": "审核",
-    "filePath": "src/CCFast/CCBill/WorkOpt/SelfCheckWorker.ts",
-    "className": "SelfCheckWorker",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.CCBill.WorkOpt.WorkerSetting",
-    "tableName": "Frm_GenerBill",
-    "desc": "预置审核人",
-    "filePath": "src/CCFast/CCBill/WorkOpt/WorkerSetting.ts",
-    "className": "WorkerSetting",
-    "baseClass": "EntityWorkID"
-  },
-  {
     "classId": "TS.CCFast.Windows.WindowTemplate",
     "tableName": "GPM_WindowTemplate",
     "desc": "信息块",
     "filePath": "src/CCFast/Windows/Admin/WindowTemplate.ts",
     "className": "WindowTemplate",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Sys.AutoTask",
+    "tableName": "Sys_AutoTask",
+    "desc": "自动任务",
+    "filePath": "src/bp/sys/AutoTask/AutoTask.ts",
+    "className": "AutoTask",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.Sys.AutoTaskBU",
+    "tableName": "Sys_AutoTask",
+    "desc": "自动任务",
+    "filePath": "src/bp/sys/AutoTask/AutoTaskBU.ts",
+    "className": "AutoTaskBU",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.Sys.AutoTaskSQL",
+    "tableName": "Sys_AutoTask",
+    "desc": "自动任务",
+    "filePath": "src/bp/sys/AutoTask/AutoTaskSQL.ts",
+    "className": "AutoTaskSQL",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.Sys.DBSafe",
+    "tableName": "Frm_DBRole",
+    "desc": "数据安全",
+    "filePath": "src/bp/sys/Safe/DBSafe.ts",
+    "className": "DBSafe",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.Sys.EnTable",
+    "tableName": "Sys_EnCfg",
+    "desc": "数据表",
+    "filePath": "src/bp/sys/Safe/EnTable.ts",
+    "className": "EnTable",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Port.SafeSetting",
+    "tableName": "WF_Emp",
+    "desc": "数据安全",
+    "filePath": "src/bp/sys/Safe/SafeSetting.ts",
+    "className": "SafeSetting",
     "baseClass": "EntityNoName"
   },
   {
@@ -1992,6 +1992,14 @@
     "baseClass": "EntityNoName"
   },
   {
+    "classId": "TS.Sys.SystemSetting",
+    "tableName": "WF_Emp",
+    "desc": "系统管理",
+    "filePath": "src/WF/Admin/System/SystemSetting.ts",
+    "className": "SystemSetting",
+    "baseClass": "EntityNoName"
+  },
+  {
     "classId": "TS.User.FrmBBS",
     "tableName": "Frm_BBS",
     "desc": "评论组件表",
@@ -2006,14 +2014,6 @@
     "filePath": "src/WF/Comm/Components/FrmTrack.ts",
     "className": "FrmTrack",
     "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.Sys.SystemSetting",
-    "tableName": "WF_Emp",
-    "desc": "系统管理",
-    "filePath": "src/WF/Admin/System/SystemSetting.ts",
-    "className": "SystemSetting",
-    "baseClass": "EntityNoName"
   },
   {
     "classId": "TS.Port.Auth",
@@ -2320,22 +2320,6 @@
     "baseClass": "EntityMyPK"
   },
   {
-    "classId": "TS.WF.GPENodeBatchRole1",
-    "tableName": "WF_Node",
-    "desc": "审核组件模式",
-    "filePath": "src/WF/Admin/AttrNode/BatchRole/GPENodeBatchRole1.ts",
-    "className": "GPENodeBatchRole1",
-    "baseClass": "EntityNodeID"
-  },
-  {
-    "classId": "TS.WF.GPENodeBatchRole2",
-    "tableName": "WF_Node",
-    "desc": "审核字段分组模式",
-    "filePath": "src/WF/Admin/AttrNode/BatchRole/GPENodeBatchRole2.ts",
-    "className": "GPENodeBatchRole2",
-    "baseClass": "EntityNodeID"
-  },
-  {
     "classId": "TS.WF.AccepterRoleBindDept",
     "tableName": "WF_Node",
     "desc": "绑定部门",
@@ -2480,6 +2464,22 @@
     "baseClass": "EntityNodeID"
   },
   {
+    "classId": "TS.WF.GPENodeBatchRole1",
+    "tableName": "WF_Node",
+    "desc": "审核组件模式",
+    "filePath": "src/WF/Admin/AttrNode/BatchRole/GPENodeBatchRole1.ts",
+    "className": "GPENodeBatchRole1",
+    "baseClass": "EntityNodeID"
+  },
+  {
+    "classId": "TS.WF.GPENodeBatchRole2",
+    "tableName": "WF_Node",
+    "desc": "审核字段分组模式",
+    "filePath": "src/WF/Admin/AttrNode/BatchRole/GPENodeBatchRole2.ts",
+    "className": "GPENodeBatchRole2",
+    "baseClass": "EntityNodeID"
+  },
+  {
     "classId": "TS.AttrNode.CCNode",
     "tableName": "WF_Node",
     "desc": "抄送规则",
@@ -2608,54 +2608,6 @@
     "baseClass": "EntityNodeID"
   },
   {
-    "classId": "TS.WF.NMBySQL",
-    "tableName": "WF_PushMsg",
-    "desc": "节点消息",
-    "filePath": "src/WF/Admin/AttrNode/NodeMsg/NMBySQL.ts",
-    "className": "NMBySQL",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.WF.NMField",
-    "tableName": "WF_PushMsg",
-    "desc": "节点消息",
-    "filePath": "src/WF/Admin/AttrNode/NodeMsg/NMField.ts",
-    "className": "NMField",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.WF.NMGener",
-    "tableName": "WF_PushMsg",
-    "desc": "节点消息",
-    "filePath": "src/WF/Admin/AttrNode/NodeMsg/NMGener.ts",
-    "className": "NMGener",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.WF.NMNodeWorker",
-    "tableName": "WF_PushMsg",
-    "desc": "节点消息",
-    "filePath": "src/WF/Admin/AttrNode/NodeMsg/NMNodeWorker.ts",
-    "className": "NMNodeWorker",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.WF.NMSpecEmpNo",
-    "tableName": "WF_PushMsg",
-    "desc": "节点消息",
-    "filePath": "src/WF/Admin/AttrNode/NodeMsg/NMSpecEmpNo.ts",
-    "className": "NMSpecEmpNo",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.WF.PushMsg",
-    "tableName": "WF_PushMsg",
-    "desc": "消息",
-    "filePath": "src/WF/Admin/AttrNode/NodeMsg/PushMsg.ts",
-    "className": "PushMsg",
-    "baseClass": "EntityMyPK"
-  },
-  {
     "classId": "TS.WF.Template.FrmTransferCustom",
     "tableName": "WF_Node",
     "desc": "流转自定义",
@@ -2701,6 +2653,54 @@
     "desc": "延续子流程",
     "filePath": "src/WF/Admin/AttrNode/SubFlow/SubFlowYanXu.ts",
     "className": "SubFlowYanXu",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.WF.NMBySQL",
+    "tableName": "WF_PushMsg",
+    "desc": "节点消息",
+    "filePath": "src/WF/Admin/AttrNode/NodeMsg/NMBySQL.ts",
+    "className": "NMBySQL",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.WF.NMField",
+    "tableName": "WF_PushMsg",
+    "desc": "节点消息",
+    "filePath": "src/WF/Admin/AttrNode/NodeMsg/NMField.ts",
+    "className": "NMField",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.WF.NMGener",
+    "tableName": "WF_PushMsg",
+    "desc": "节点消息",
+    "filePath": "src/WF/Admin/AttrNode/NodeMsg/NMGener.ts",
+    "className": "NMGener",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.WF.NMNodeWorker",
+    "tableName": "WF_PushMsg",
+    "desc": "节点消息",
+    "filePath": "src/WF/Admin/AttrNode/NodeMsg/NMNodeWorker.ts",
+    "className": "NMNodeWorker",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.WF.NMSpecEmpNo",
+    "tableName": "WF_PushMsg",
+    "desc": "节点消息",
+    "filePath": "src/WF/Admin/AttrNode/NodeMsg/NMSpecEmpNo.ts",
+    "className": "NMSpecEmpNo",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.WF.PushMsg",
+    "tableName": "WF_PushMsg",
+    "desc": "消息",
+    "filePath": "src/WF/Admin/AttrNode/NodeMsg/PushMsg.ts",
+    "className": "PushMsg",
     "baseClass": "EntityMyPK"
   },
   {
@@ -2861,6 +2861,70 @@
     "desc": "从表导入",
     "filePath": "src/WF/Admin/FrmLogic/DtlSetting/DtlTreeEns.ts",
     "className": "DtlTreeEns",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.Sys.FrmAttachment",
+    "tableName": "Sys_FrmAttachment",
+    "desc": "附件",
+    "filePath": "src/WF/Admin/FrmLogic/FrmAttachment/FrmAttachment.ts",
+    "className": "FrmAttachment",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.Sys.FrmAttachmentDB",
+    "tableName": "Sys_FrmAttachmentDB",
+    "desc": "附件数据存储",
+    "filePath": "src/WF/Admin/FrmLogic/FrmAttachment/FrmAttachmentDB.ts",
+    "className": "FrmAttachmentDB",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.FrmUI.FrmAttachmentExt",
+    "tableName": "Sys_FrmAttachment",
+    "desc": "附件",
+    "filePath": "src/WF/Admin/FrmLogic/FrmAttachment/FrmAttachmentExt.ts",
+    "className": "FrmAttachmentExt",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.FrmUI.FrmAttachmentLang",
+    "tableName": "Sys_FrmAttachment",
+    "desc": "附件",
+    "filePath": "src/WF/Admin/FrmLogic/FrmAttachment/FrmAttachmentLang.ts",
+    "className": "FrmAttachmentLang",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.FrmUI.FrmAttachmentSingle",
+    "tableName": "Sys_FrmAttachment",
+    "desc": "字段单附件",
+    "filePath": "src/WF/Admin/FrmLogic/FrmAttachment/FrmAttachmentSingle.ts",
+    "className": "FrmAttachmentSingle",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.FrmUI.FrmHandWriting",
+    "tableName": "Sys_MapAttr",
+    "desc": "手写签名版",
+    "filePath": "src/WF/Admin/FrmLogic/FrmAttachment/FrmHandWriting.ts",
+    "className": "FrmHandWriting",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.FrmUI.FrmImg",
+    "tableName": "Sys_MapAttr",
+    "desc": "装饰图片",
+    "filePath": "src/WF/Admin/FrmLogic/FrmAttachment/FrmImg.ts",
+    "className": "FrmImg",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.FrmUI.SelfCommonent.GovAth",
+    "tableName": "Sys_MapAttr",
+    "desc": "VSTO公文组件",
+    "filePath": "src/WF/Admin/FrmLogic/FrmAttachment/MapAttrGovDocFile.ts",
+    "className": "GovAth",
     "baseClass": "EntityMyPK"
   },
   {
@@ -3040,68 +3104,12 @@
     "baseClass": "EntityNoName"
   },
   {
-    "classId": "TS.Sys.FrmAttachment",
-    "tableName": "Sys_FrmAttachment",
-    "desc": "附件",
-    "filePath": "src/WF/Admin/FrmLogic/FrmAttachment/FrmAttachment.ts",
-    "className": "FrmAttachment",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.Sys.FrmAttachmentDB",
-    "tableName": "Sys_FrmAttachmentDB",
-    "desc": "附件数据存储",
-    "filePath": "src/WF/Admin/FrmLogic/FrmAttachment/FrmAttachmentDB.ts",
-    "className": "FrmAttachmentDB",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.FrmUI.FrmAttachmentExt",
-    "tableName": "Sys_FrmAttachment",
-    "desc": "附件",
-    "filePath": "src/WF/Admin/FrmLogic/FrmAttachment/FrmAttachmentExt.ts",
-    "className": "FrmAttachmentExt",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.FrmUI.FrmAttachmentLang",
-    "tableName": "Sys_FrmAttachment",
-    "desc": "附件",
-    "filePath": "src/WF/Admin/FrmLogic/FrmAttachment/FrmAttachmentLang.ts",
-    "className": "FrmAttachmentLang",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.FrmUI.FrmAttachmentSingle",
-    "tableName": "Sys_FrmAttachment",
-    "desc": "字段单附件",
-    "filePath": "src/WF/Admin/FrmLogic/FrmAttachment/FrmAttachmentSingle.ts",
-    "className": "FrmAttachmentSingle",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.FrmUI.FrmHandWriting",
-    "tableName": "Sys_MapAttr",
-    "desc": "手写签名版",
-    "filePath": "src/WF/Admin/FrmLogic/FrmAttachment/FrmHandWriting.ts",
-    "className": "FrmHandWriting",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.FrmUI.FrmImg",
-    "tableName": "Sys_MapAttr",
-    "desc": "装饰图片",
-    "filePath": "src/WF/Admin/FrmLogic/FrmAttachment/FrmImg.ts",
-    "className": "FrmImg",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.FrmUI.SelfCommonent.GovAth",
-    "tableName": "Sys_MapAttr",
-    "desc": "VSTO公文组件",
-    "filePath": "src/WF/Admin/FrmLogic/FrmAttachment/MapAttrGovDocFile.ts",
-    "className": "GovAth",
-    "baseClass": "EntityMyPK"
+    "classId": "TS.Frm.MapDtlExt",
+    "tableName": "Sys_MapDtl",
+    "desc": "从表属性",
+    "filePath": "src/WF/Admin/FrmLogic/MapDtl/MapDtlExt.ts",
+    "className": "MapDtlExt",
+    "baseClass": "EntityNoName"
   },
   {
     "classId": "TS.MapExt.TBCascader",
@@ -3118,54 +3126,6 @@
     "filePath": "src/WF/Admin/FrmLogic/MapExt/TextAreaFullBlank.ts",
     "className": "TextAreaFullBlank",
     "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.Frm.MapDtlExt",
-    "tableName": "Sys_MapDtl",
-    "desc": "从表属性",
-    "filePath": "src/WF/Admin/FrmLogic/MapDtl/MapDtlExt.ts",
-    "className": "MapDtlExt",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.FrmUI.SFApiPara",
-    "tableName": "Sys_SFApiPara",
-    "desc": "WebApi数据源参数",
-    "filePath": "src/WF/Admin/FrmLogic/SFDBSrc/SFApiPara.ts",
-    "className": "SFApiPara",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.Sys.SFDBSrc",
-    "tableName": "Sys_SFDBSrc",
-    "desc": "数据源",
-    "filePath": "src/WF/Admin/FrmLogic/SFDBSrc/SFDBSrc.ts",
-    "className": "SFDBSrc",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.Sys.SFDBSrcLocal",
-    "tableName": "Sys_SFDBSrc",
-    "desc": "本机数据源",
-    "filePath": "src/WF/Admin/FrmLogic/SFDBSrc/SFDBSrcLocal.ts",
-    "className": "SFDBSrcLocal",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.Sys.SFDBSrcSQL",
-    "tableName": "Sys_SFDBSrc",
-    "desc": "SQL数据源",
-    "filePath": "src/WF/Admin/FrmLogic/SFDBSrc/SFDBSrcSQL.ts",
-    "className": "SFDBSrcSQL",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.Sys.SFDBSrcWebApi",
-    "tableName": "Sys_SFDBSrc",
-    "desc": "WebApi数据源",
-    "filePath": "src/WF/Admin/FrmLogic/SFDBSrc/SFDBSrcWebApi.ts",
-    "className": "SFDBSrcWebApi",
-    "baseClass": "EntityNoName"
   },
   {
     "classId": "TS.Sys.Printer.FrmPrintDB",
@@ -3238,6 +3198,46 @@
     "filePath": "src/WF/Admin/FrmLogic/PrintTemplate/PTDBSrcSQL.ts",
     "className": "PTDBSrcSQL",
     "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.FrmUI.SFApiPara",
+    "tableName": "Sys_SFApiPara",
+    "desc": "WebApi数据源参数",
+    "filePath": "src/WF/Admin/FrmLogic/SFDBSrc/SFApiPara.ts",
+    "className": "SFApiPara",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.Sys.SFDBSrc",
+    "tableName": "Sys_SFDBSrc",
+    "desc": "数据源",
+    "filePath": "src/WF/Admin/FrmLogic/SFDBSrc/SFDBSrc.ts",
+    "className": "SFDBSrc",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Sys.SFDBSrcLocal",
+    "tableName": "Sys_SFDBSrc",
+    "desc": "本机数据源",
+    "filePath": "src/WF/Admin/FrmLogic/SFDBSrc/SFDBSrcLocal.ts",
+    "className": "SFDBSrcLocal",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Sys.SFDBSrcSQL",
+    "tableName": "Sys_SFDBSrc",
+    "desc": "SQL数据源",
+    "filePath": "src/WF/Admin/FrmLogic/SFDBSrc/SFDBSrcSQL.ts",
+    "className": "SFDBSrcSQL",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Sys.SFDBSrcWebApi",
+    "tableName": "Sys_SFDBSrc",
+    "desc": "WebApi数据源",
+    "filePath": "src/WF/Admin/FrmLogic/SFDBSrc/SFDBSrcWebApi.ts",
+    "className": "SFDBSrcWebApi",
+    "baseClass": "EntityNoName"
   },
   {
     "classId": "TS.FrmUI.SFParaSln",
@@ -3488,14 +3488,6 @@
     "baseClass": "EntityNoName"
   },
   {
-    "classId": "TS.Port.AdminGroup.Org",
-    "tableName": "Port_Org",
-    "desc": " 独立组织",
-    "filePath": "src/WF/Admin/Organization/AdminGroup/Org.ts",
-    "className": "Org",
-    "baseClass": "EntityTree"
-  },
-  {
     "classId": "TS.Port.Dept",
     "tableName": "Port_Dept",
     "desc": "部门",
@@ -3542,6 +3534,14 @@
     "filePath": "src/WF/Admin/Organization/Admin2Group/User.ts",
     "className": "User",
     "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Port.AdminGroup.Org",
+    "tableName": "Port_Org",
+    "desc": " 独立组织",
+    "filePath": "src/WF/Admin/Organization/AdminGroup/Org.ts",
+    "className": "Org",
+    "baseClass": "EntityTree"
   },
   {
     "classId": "TS.AttrNode.FoolTruckFrmNode",
@@ -3632,6 +3632,14 @@
     "baseClass": "EntityNodeID"
   },
   {
+    "classId": "TS.MapExt.PageLoadFull",
+    "tableName": "Sys_MapExt",
+    "desc": "装载填充主表",
+    "filePath": "src/WF/Admin/FrmLogic/MapData/PageLoadFull/PageLoadFull.ts",
+    "className": "PageLoadFull",
+    "baseClass": "EntityMyPK"
+  },
+  {
     "classId": "TS.Sys.SysEvent",
     "tableName": "Sys_FrmEvent",
     "desc": "系统事件",
@@ -3688,6 +3696,46 @@
     "baseClass": "EntityMyPK"
   },
   {
+    "classId": "TS.FrmUI.MapDataVer",
+    "tableName": "Sys_MapDataVer",
+    "desc": "表单模板版本管理",
+    "filePath": "src/WF/Admin/FrmLogic/MapData/MapDataVer/MapDataVer.ts",
+    "className": "MapDataVer",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.MapExt.GPEActiveDDL",
+    "tableName": "Sys_MapExt",
+    "desc": "级联下拉框",
+    "filePath": "src/WF/Admin/FrmLogic/MapDtl/ListShowModel/GPEActiveDDL.ts",
+    "className": "GPEActiveDDL",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.Frm.ListShoModel2D",
+    "tableName": "Sys_MapDtl",
+    "desc": "2维表字段",
+    "filePath": "src/WF/Admin/FrmLogic/MapDtl/ListShowModel/ListShoModel2D.ts",
+    "className": "ListShoModel2D",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Frm.ListShoModel3D",
+    "tableName": "Sys_MapDtl",
+    "desc": "2维表字段",
+    "filePath": "src/WF/Admin/FrmLogic/MapDtl/ListShowModel/ListShoModel3D.ts",
+    "className": "ListShoModel3D",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Frm.ListSort1Sort2",
+    "tableName": "Sys_MapDtl",
+    "desc": "大类小类",
+    "filePath": "src/WF/Admin/FrmLogic/MapDtl/ListShowModel/ListSort1Sort2.ts",
+    "className": "ListSort1Sort2",
+    "baseClass": "EntityNoName"
+  },
+  {
     "classId": "TS.MapExt.GPEActiveDDLSelfSetting",
     "tableName": "Sys_MapExt",
     "desc": "级联下拉框",
@@ -3701,22 +3749,6 @@
     "desc": "级联下拉框",
     "filePath": "src/WF/Admin/FrmLogic/MapExt/ActiveDDL/GPEActiveDDLSFTable.ts",
     "className": "GPEActiveDDLSFTable",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.FrmUI.MapDataVer",
-    "tableName": "Sys_MapDataVer",
-    "desc": "表单模板版本管理",
-    "filePath": "src/WF/Admin/FrmLogic/MapData/MapDataVer/MapDataVer.ts",
-    "className": "MapDataVer",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.MapExt.PageLoadFull",
-    "tableName": "Sys_MapExt",
-    "desc": "装载填充主表",
-    "filePath": "src/WF/Admin/FrmLogic/MapData/PageLoadFull/PageLoadFull.ts",
-    "className": "PageLoadFull",
     "baseClass": "EntityMyPK"
   },
   {
@@ -3816,14 +3848,6 @@
     "baseClass": "EntityMyPK"
   },
   {
-    "classId": "TS.MapExt.FrmBillFlowSingleRole",
-    "tableName": "Frm_DBRole",
-    "desc": "单据单次流程规则",
-    "filePath": "src/WF/Admin/FrmLogic/MapExt/FrmBillFlowSingleRole/FrmBillFlowSingleRole.ts",
-    "className": "FrmBillFlowSingleRole",
-    "baseClass": "EntityMyPK"
-  },
-  {
     "classId": "TS.MapExt.FullAth",
     "tableName": "Sys_MapExt",
     "desc": "填充附件",
@@ -3917,6 +3941,14 @@
     "desc": "填充从表",
     "filePath": "src/WF/Admin/FrmLogic/MapExt/FullData/FullDtlSFTable.ts",
     "className": "FullDtlSFTable",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.MapExt.FrmBillFlowSingleRole",
+    "tableName": "Frm_DBRole",
+    "desc": "单据单次流程规则",
+    "filePath": "src/WF/Admin/FrmLogic/MapExt/FrmBillFlowSingleRole/FrmBillFlowSingleRole.ts",
+    "className": "FrmBillFlowSingleRole",
     "baseClass": "EntityMyPK"
   },
   {
@@ -4086,37 +4118,5 @@
     "filePath": "src/WF/Admin/FrmLogic/MapExt/TBFullCtrl/TBFullCtrl2.ts",
     "className": "TBFullCtrl2",
     "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.MapExt.GPEActiveDDL",
-    "tableName": "Sys_MapExt",
-    "desc": "级联下拉框",
-    "filePath": "src/WF/Admin/FrmLogic/MapDtl/ListShowModel/GPEActiveDDL.ts",
-    "className": "GPEActiveDDL",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.Frm.ListShoModel2D",
-    "tableName": "Sys_MapDtl",
-    "desc": "2维表字段",
-    "filePath": "src/WF/Admin/FrmLogic/MapDtl/ListShowModel/ListShoModel2D.ts",
-    "className": "ListShoModel2D",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.Frm.ListShoModel3D",
-    "tableName": "Sys_MapDtl",
-    "desc": "2维表字段",
-    "filePath": "src/WF/Admin/FrmLogic/MapDtl/ListShowModel/ListShoModel3D.ts",
-    "className": "ListShoModel3D",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.Frm.ListSort1Sort2",
-    "tableName": "Sys_MapDtl",
-    "desc": "大类小类",
-    "filePath": "src/WF/Admin/FrmLogic/MapDtl/ListShowModel/ListSort1Sort2.ts",
-    "className": "ListSort1Sort2",
-    "baseClass": "EntityNoName"
   }
 ]

@@ -1,7 +1,0 @@
-import{E as l,U as n,j as o,S as s}from"./entry/index-Br7ZFFRK-1751329685562.js";import{WindowTemplateAttr as e}from"./WindowTemplate-BFgtEI6e.js";import{Jump as a}from"./Jump-C_OR6HLp.js";import"./vue-BGZ6ssbR.js";import"./antd-rNwP4Z5g.js";class M extends l{constructor(t){super("TS.CCFast.Windows.ChartRadar"),t&&this.setPKVal(t)}get HisUAC(){const t=new n;return t.IsDelete=!1,t.IsUpdate=!0,t.IsInsert=!1,t}get EnMap(){const t=new o("GPM_WindowTemplate","雷达图");t.GroupBarShowModel=0,t.AddGroupAttr("基本信息"),t.AddTBStringPK(e.No,null,"编号",!0,!0,1,40,200),t.AddTBInt(e.ColSpan,1,"占的列数",!0,!1),t.AddTBString(e.Name,null,"标题",!0,!1,0,300,20,!0),t.AddTBString(e.Icon,null,"Icon",!0,!1,0,100,20,!0),t.AddTBString(e.MoreLab,null,"更多标签",!0,!1,0,300,20,!0),t.AddTBString(e.MoreUrl,null,"更多链接",!0,!1,0,300,20,!0),t.SetHelperAlert(e.MoreUrl,`
-    #### 帮助
-    - url链接可以配置外链，以http:// 或者 https:// 开头
-      外链可以为任意互联网地址 - 例如ccflow官网: http://ccflow.org
-    - url链接也可以配置系统内部的链接， 以self://开头
-      系统内部链接可以配置系统工作地址 - 例如打开编号001的流程: self://WF/MyFlow?FK_Flow=001 
-    `),t.AddDDLSysEnum(e.MoreLinkModel,0,"打开方式",!0,!0,e.MoreLinkModel,"@0=新窗口@1=本窗口@2=覆盖新窗口"),t.AddBoolean("IsLine",!0,"雷达图",!0,!1),t.AddGroupAttr("数据源"),t.AddDDLEntities(e.DBSrc,null,"数据源",new s,!0),t.AddTBStringDoc(e.Docs,null,"表达式",!0,!1,!0),t.AddTBString(e.C0Ens,null,"维度0数据",!0,!1,0,200,20,!0),t.AddGroupAttr("明细设置");const r=new a;return t.AddAttrs(r._enMap.attrs),t.loaders=[...t.loaders,...r._enMap.loaders],this._enMap=t,this._enMap}}export{M as ChartRadar};
