@@ -1474,7 +1474,7 @@ public class CCFormAPI extends Dev2Interface
 		else
 			qo.AddWhereIn(FrmAttachmentDBAttr.RefPKVal, "('" + ctrlWayId + "','" + pkval + "')");
 
-		if (fk_node == 0 && mapData!=null  && (mapData.getEntityType() == EntityType.FrmDict || mapData.getEntityType() == EntityType.FrmBill || mapData.getEntityType() == EntityType.FrmEntityNoName)){
+		if (fk_node == 0 && mapData!=null  && (mapData.getEntityType() == EntityType.FrmEntityNoName)){
 			qo.addAnd();
 			qo.AddWhere(FrmAttachmentDBAttr.FK_MapData,mapData.getNo());
 		}

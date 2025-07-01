@@ -18,6 +18,8 @@ import bp.sys.frmui.*;
 import bp.wf.template.sflow.*;
 import bp.wf.template.frm.*;
 import bp.wf.*;
+import com.fasterxml.jackson.core.JsonGenerator;
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.JsonNodeType;
@@ -3034,12 +3036,14 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         bp.en.Entity tempVar = dtls.getNewEntity();
         GEDtl dtl = tempVar instanceof GEDtl ? (GEDtl) tempVar : null;
         Attrs attrs = dtl.getEnMap().getAttrs();
-        JSONArray json = JSONArray.fromObject(str);
+
+        ObjectMapper mapper = new ObjectMapper();
+        mapper.enable(DeserializationFeature.USE_BIG_DECIMAL_FOR_FLOATS); // 反序列化用BigDecimal
+        mapper.configure(JsonGenerator.Feature.WRITE_BIGDECIMAL_AS_PLAIN, true); //
+        JsonNode rootNode = mapper.readTree(str);
         int idx = 0;
-        for (int i = 0; i < json.size(); i++) {
-            String strr = json.getString(i);
-            JSONObject item = JSONObject.fromObject(strr);
-            Object result = item.get("OID");
+        for(JsonNode node : rootNode){
+            Object result = node.get("OID").asText();
             long oid = 0;
             if (result != null) {
                 oid = Long.parseLong(result.toString());
@@ -3049,7 +3053,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 if (attr.getItIsRefAttr() == true) {
                     continue;
                 }
-                String val = item.get(attr.getField()) != null ? item.get(attr.getField()).toString() : "";
+                String val = node.get(attr.getField()) != null ? node.get(attr.getField()).asText() : "";
 
                 if (attr.getMyDataType() == DataType.AppDateTime || attr.getMyDataType() == DataType.AppDate) {
 //                    if (attr.getUIIsReadonly() == true) {
@@ -3066,6 +3070,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                     }
                     continue;
                 }
+
                 dtl.SetValByKey(attr.getKey(), val);
             }
             dtl.SetValByKey("OID", oid);
@@ -5258,7 +5263,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         DataTable dt = DBAccess.RunSQLReturnTable(sql);
         MapAttrs attrs = mdtl.getMapAttrs();
         ///#endregion 处理权限方案。
-        JSONArray json = JSONArray.fromObject(str);
+        ObjectMapper mapper = new ObjectMapper();
+        mapper.enable(DeserializationFeature.USE_BIG_DECIMAL_FOR_FLOATS); // 反序列化用BigDecimal
+        mapper.configure(JsonGenerator.Feature.WRITE_BIGDECIMAL_AS_PLAIN, true); //
+        JsonNode json = mapper.readTree(str);
         int batchSize = 30;
         RequestAttributes requestAttributes = RequestContextHolder.getRequestAttributes();
         if(json.size()>30){
@@ -5282,7 +5290,12 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 long startOID = i == 0? oid:oid+i * batchSize;
                 String refPK = dtlRefPKVal;
                 String userNo = WebUser.getNo();
-                List<JSONObject> drrs =  json.subList(start,end);
+                //List<JsonNode> drrs =  json.subList(start,end);
+                List<JsonNode> drrs = new ArrayList<>();
+                for (int k = start; k < end && k < json.size(); k++) {
+                    drrs.add(json.get(k));
+                }
+
                 insertTasks.add(() -> {
                     try {
                         dtlImp_OneRow_Insert(dtls,drrs,refPK,startOID,fid,userNo,dt);
@@ -5330,18 +5343,16 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         return "导入成功";
     }
 
-    private final String dtlImp_OneRow_Insert(GEEntityOIDs dtls, List<JSONObject> drrs,String dtlRefPKVal,long oid,long fid,String userNo,DataTable dt) throws Exception {
-        for (JSONObject item : drrs) {
+    private final String dtlImp_OneRow_Insert(GEEntityOIDs dtls, List<JsonNode> drrs,String dtlRefPKVal,long oid,long fid,String userNo,DataTable dt) throws Exception {
+        for (JsonNode item : drrs) {
             oid = oid+1;
             bp.en.Entity tempVar = dtls.getNewEntity();
             GEEntityOID dtl = tempVar instanceof GEEntityOID ? (GEEntityOID) tempVar : null;
             if(dtl == null)
                 continue;
-            for (Object key : item.keySet()) {
-                if(key==null)
-                    continue;
-                dtl.SetValByKey(key.toString(), item.get(key));
-            }
+            item.fields().forEachRemaining(entry -> {
+                dtl.SetValByKey( entry.getKey(), entry.getValue().asText());
+            });
             dtl.SetValByKey("RefPK",dtlRefPKVal);
             if (fid == 0 && DataType.IsNumStr(dtlRefPKVal)) {
                 dtl.SetValByKey("FID",Long.parseLong(dtlRefPKVal));

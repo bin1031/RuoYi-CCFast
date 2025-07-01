@@ -7,13 +7,17 @@ import bp.ccfast.portal.WindowTemplates;
 import bp.ccfast.portal.windowext.HtmlVarDtl;
 import bp.ccfast.portal.windowext.HtmlVarDtls;
 import bp.ccfast.portal.windowext.SSODtls;
+import bp.ccfast.rpt.Rpt3D;
 import bp.da.*;
 import bp.difference.handler.DirectoryPageBase;
 import bp.en.TSEntityMyPK;
 import bp.sys.Glo;
+import bp.sys.SFDBSrc;
 import bp.sys.SFDBSrcs;
 import bp.tools.Json;
 import bp.web.WebUser;
+import com.google.gson.JsonArray;
+import net.sf.json.JSONArray;
 
 /**
  页面功能实体
@@ -164,5 +168,111 @@ public class DataV_Lowcode extends DirectoryPageBase
         DataTable prj = DBAccess.RunSQLReturnTable(sql);
         return bp.tools.Json.ToJson(prj);
 
+    }
+
+    /**
+     * 三维
+     * @return
+     */
+    public String Rpt3D_Init() throws Exception {
+        Rpt3D rpt3D = new Rpt3D();
+        rpt3D.setNo(this.GetRequestVal("RptID"));
+        if(rpt3D.RetrieveFromDBSources() == 0)
+            return "err@没有找到三维报表的信息";
+        //获取三维的具体信息
+        String doc = rpt3D.GetValStringByKey("Docs");
+        String tag2 = rpt3D.GetValStringByKey("Tag2");
+        String tag4 = rpt3D.GetValStringByKey("Tag4");
+        String tag6 = rpt3D.GetValStringByKey("Tag6");
+        String dbSrcNo = rpt3D.GetValStringByKey("DBSrc");
+        if(DataType.IsNullOrEmpty(doc) || DataType.IsNullOrEmpty(tag2) || DataType.IsNullOrEmpty(tag4) || DataType.IsNullOrEmpty(tag6))
+            return "err@三维的内容数据源、一维、二维、三维的数据不能为空";
+        SFDBSrc sfdbSrc = new SFDBSrc();
+        sfdbSrc.setNo(dbSrcNo);
+        if(sfdbSrc.RetrieveFromDBSources() == 0)
+            sfdbSrc.setNo("local");
+        //判断一下集合是否为集合
+        doc = bp.wf.Glo.DealExp(doc,null);
+        try{
+            JSONArray json = JSONArray.fromObject(doc);
+            rpt3D.SetValByKey("Docs", bp.tools.Json.ToJson(bp.tools.Json.ConvertToDataTable(json)));
+        }catch(Exception e){
+            DataTable dt = sfdbSrc.RunSQLReturnTable(doc);
+            rpt3D.SetValByKey("Docs", bp.tools.Json.ToJson(dt));
+        }
+        tag2 = bp.wf.Glo.DealExp(tag2,null);
+        try{
+            JSONArray json = JSONArray.fromObject(tag2);
+            rpt3D.SetValByKey("Tag2", bp.tools.Json.ToJson(bp.tools.Json.ConvertToDataTable(json)));
+        }catch(Exception e){
+            DataTable dt = sfdbSrc.RunSQLReturnTable(tag2);
+            rpt3D.SetValByKey("Tag2", bp.tools.Json.ToJson(dt));
+        }
+        tag4 = bp.wf.Glo.DealExp(tag4,null);
+        try{
+            JSONArray json = JSONArray.fromObject(tag4);
+            rpt3D.SetValByKey("Tag4", bp.tools.Json.ToJson(bp.tools.Json.ConvertToDataTable(json)));
+        }catch(Exception e){
+            DataTable dt = sfdbSrc.RunSQLReturnTable(tag4);
+            rpt3D.SetValByKey("Tag4", bp.tools.Json.ToJson(dt));
+        }
+        tag6 = bp.wf.Glo.DealExp(tag6,null);
+        try{
+            JSONArray json = JSONArray.fromObject(tag6);
+            rpt3D.SetValByKey("Tag6", bp.tools.Json.ToJson(bp.tools.Json.ConvertToDataTable(json)));
+        }catch(Exception e){
+            DataTable dt = sfdbSrc.RunSQLReturnTable(tag6);
+            rpt3D.SetValByKey("Tag6", bp.tools.Json.ToJson(dt));
+        }
+        return bp.tools.Json.ToJson(rpt3D.ToDataTableField());
+    }
+
+    /**
+     * 二维
+     * @return
+     */
+    public String Rpt2D_Init() throws Exception {
+        Rpt3D rpt3D = new Rpt3D();
+        rpt3D.setNo(this.GetRequestVal("RptID"));
+        if(rpt3D.RetrieveFromDBSources() == 0)
+            return "err@没有找到二维报表的信息";
+        //获取三维的具体信息
+        String doc = rpt3D.GetValStringByKey("Docs");
+        String tag2 = rpt3D.GetValStringByKey("Tag2");
+        String tag4 = rpt3D.GetValStringByKey("Tag4");
+        String dbSrcNo = rpt3D.GetValStringByKey("DBSrc");
+        if(DataType.IsNullOrEmpty(doc) || DataType.IsNullOrEmpty(tag2) || DataType.IsNullOrEmpty(tag4))
+            return "err@二维的内容数据源、一维、二维的数据不能为空";
+        SFDBSrc sfdbSrc = new SFDBSrc();
+        sfdbSrc.setNo(dbSrcNo);
+        if(sfdbSrc.RetrieveFromDBSources() == 0)
+            sfdbSrc.setNo("local");
+        //判断一下集合是否为集合
+        doc = bp.wf.Glo.DealExp(doc,null);
+        try{
+            JSONArray json = JSONArray.fromObject(doc);
+            rpt3D.SetValByKey("Docs", bp.tools.Json.ToJson(bp.tools.Json.ConvertToDataTable(json)));
+        }catch(Exception e){
+            DataTable dt = sfdbSrc.RunSQLReturnTable(doc);
+            rpt3D.SetValByKey("Docs", bp.tools.Json.ToJson(dt));
+        }
+        tag2 = bp.wf.Glo.DealExp(tag2,null);
+        try{
+            JSONArray json = JSONArray.fromObject(tag2);
+            rpt3D.SetValByKey("Tag2", bp.tools.Json.ToJson(bp.tools.Json.ConvertToDataTable(json)));
+        }catch(Exception e){
+            DataTable dt = sfdbSrc.RunSQLReturnTable(tag2);
+            rpt3D.SetValByKey("Tag2", bp.tools.Json.ToJson(dt));
+        }
+        tag4 = bp.wf.Glo.DealExp(tag4,null);
+        try{
+            JSONArray json = JSONArray.fromObject(tag4);
+            rpt3D.SetValByKey("Tag4", bp.tools.Json.ToJson(bp.tools.Json.ConvertToDataTable(json)));
+        }catch(Exception e){
+            DataTable dt = sfdbSrc.RunSQLReturnTable(tag4);
+            rpt3D.SetValByKey("Tag4", bp.tools.Json.ToJson(dt));
+        }
+
+        return bp.tools.Json.ToJson(rpt3D.ToDataTableField());
     }
 }
