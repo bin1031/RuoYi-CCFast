@@ -1,23 +1,5 @@
 [
   {
-    "classId": "GL_InfoList",
-    "pageTitle": "通知公告",
-    "className": "GL_InfoList",
-    "filePath": "src/App/CCOA/CCInfo/GL_InfoList.ts"
-  },
-  {
-    "classId": "GL_Knowledge",
-    "pageTitle": "知识库",
-    "className": "GL_Knowledge",
-    "filePath": "src/App/CCOA/KnowledgeManagement/GL_Knowledge.ts"
-  },
-  {
-    "classId": "GL_NearOK",
-    "pageTitle": "近期成交",
-    "className": "GL_NearOK",
-    "filePath": "src/App/CRM/GL_NearOK.ts"
-  },
-  {
     "classId": "GL_Kaohe",
     "pageTitle": "考核",
     "className": "GL_Kaohe",
@@ -28,132 +10,6 @@
     "pageTitle": "GL学生Demo",
     "className": "GL_StudentHome",
     "filePath": "src/App/Demo/GL_StudentHome.ts"
-  },
-  {
-    "classId": "GL_StartNBPort",
-    "pageTitle": "发起流程",
-    "className": "GL_StartNBPort",
-    "filePath": "src/App/NBPort/GL_StartNBPort.ts"
-  },
-  {
-    "classId": "GL_SSForm",
-    "pageTitle": "项目送审台账查询",
-    "className": "GL_SSForm",
-    "filePath": "src/App/PrjAdmin/Form/GL_SSForm.ts"
-  },
-  {
-    "classId": "GL_SSGZLForm",
-    "pageTitle": "人员工作量计算",
-    "className": "GL_SSGZLForm",
-    "filePath": "src/App/PrjAdmin/Form/GL_SSGZLForm.ts"
-  },
-  {
-    "classId": "GL_XMJDZJ",
-    "pageTitle": "项目进度总计",
-    "className": "GL_XMJDZJ",
-    "filePath": "src/App/PrjAdmin/Form/GL_XMJDZJ.ts"
-  },
-  {
-    "classId": "GL_ErrCL",
-    "pageTitle": "错误数据处理",
-    "className": "GL_ErrCL",
-    "filePath": "src/App/PrjAdmin/Import/GL_ErrCL.ts"
-  },
-  {
-    "classId": "GL_WorkList",
-    "pageTitle": "工作列表",
-    "className": "GL_WorkList",
-    "filePath": "src/App/PrjAdmin/XiangMu/GL_WorkList.ts"
-  },
-  {
-    "classId": "GL_TAMyPrjs",
-    "pageTitle": "我的项目",
-    "className": "GL_TAMyPrjs",
-    "filePath": "src/App/TA/GenerList/GL_TAMyPrjs.ts"
-  },
-  {
-    "classId": "GL_TAMyTracks",
-    "pageTitle": "我的日志",
-    "className": "GL_TAMyTracks",
-    "filePath": "src/App/TA/GenerList/GL_TAMyTracks.ts"
-  },
-  {
-    "classId": "GL_TAStart",
-    "pageTitle": "创建项目",
-    "className": "GL_TAStart",
-    "filePath": "src/App/TA/GenerList/GL_TAStart.ts"
-  },
-  {
-    "classId": "GL_TATodolist",
-    "pageTitle": "任务待办",
-    "className": "GL_TATodolist",
-    "filePath": "src/App/TA/GenerList/GL_TATodolist.ts"
-  },
-  {
-    "classId": "GL_TATracks",
-    "pageTitle": "任务日志",
-    "className": "GL_TATracks",
-    "filePath": "src/App/TA/GenerList/GL_TATracks.ts"
-  },
-  {
-    "classId": "GL_TACC",
-    "pageTitle": "抄送",
-    "className": "GL_TACC",
-    "filePath": "src/App/TA/db/GL_TACC.ts"
-  },
-  {
-    "classId": "GL_TAChecking",
-    "pageTitle": "任务待确认",
-    "className": "GL_TAChecking",
-    "filePath": "src/App/TA/db/GL_TAChecking.ts"
-  },
-  {
-    "classId": "GL_TAComplete",
-    "pageTitle": "已完成",
-    "className": "GL_TAComplete",
-    "filePath": "src/App/TA/db/GL_TAComplete.ts"
-  },
-  {
-    "classId": "GL_TADraft",
-    "pageTitle": "草稿",
-    "className": "GL_TADraft",
-    "filePath": "src/App/TA/db/GL_TADraft.ts"
-  },
-  {
-    "classId": "GL_TAFocus",
-    "pageTitle": "我的关注(收藏)",
-    "className": "GL_TAFocus",
-    "filePath": "src/App/TA/db/GL_TAFocus.ts"
-  },
-  {
-    "classId": "GL_TARecentStart",
-    "pageTitle": "我发起的",
-    "className": "GL_TARecentStart",
-    "filePath": "src/App/TA/db/GL_TARecentStart.ts"
-  },
-  {
-    "classId": "GL_TARecentWork",
-    "pageTitle": "近期工作",
-    "className": "GL_TARecentWork",
-    "filePath": "src/App/TA/db/GL_TARecentWork.ts"
-  },
-  {
-    "classId": "GL_TARuning",
-    "pageTitle": "在途",
-    "className": "GL_TARuning",
-    "filePath": "src/App/TA/db/GL_TARuning.ts"
-  },
-  {
-    "classId": "GL_TARunning",
-    "pageTitle": "在途",
-    "className": "GL_TARunning",
-    "filePath": "src/App/TA/db/GL_TARunning.ts"
-  },
-  {
-    "classId": "GL_TATimeout",
-    "pageTitle": "超时工作",
-    "className": "GL_TATimeout",
-    "filePath": "src/App/TA/db/GL_TATimeout.ts"
   },
   {
     "classId": "GL_BillDraft",
@@ -268,6 +124,18 @@
     "pageTitle": "不分页视图",
     "className": "GL_DBGenerList",
     "filePath": "src/CCFast/DBView/GL_DBGenerList.ts"
+  },
+  {
+    "classId": "GL_Jump",
+    "pageTitle": "明细表",
+    "className": "GL_Jump",
+    "filePath": "src/CCFast/Windows/GL_Jump.ts"
+  },
+  {
+    "classId": "GL_JumpDtl",
+    "pageTitle": "明细列表",
+    "className": "GL_JumpDtl",
+    "filePath": "src/CCFast/Windows/GL_JumpDtl.ts"
   },
   {
     "classId": "GL_FlowVer",

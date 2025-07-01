@@ -153,7 +153,7 @@ export default {
   mounted() {
     const istart=AppConfig.client_start;
     console.info(istart)
-    if (istart == '1' &&  window.location.href.indexOf("vip")==-1 && !this.isOdd()) {
+    if (istart == '1' &&  window.location.href.indexOf("vip")==-1 ) {
       this.watchStart();
 
     }
@@ -186,7 +186,7 @@ export default {
     },
     async handleLogin() {
       const isstart=AppConfig.client_start;
-      if (isstart != '1' || window.location.href.indexOf("vip")>0 ||  this.isOdd()) {
+      if (isstart != '1' || window.location.href.indexOf("vip")>0 ) {
         this.tologin();
         return;
       }
