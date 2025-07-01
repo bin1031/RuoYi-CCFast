@@ -378,7 +378,7 @@ public class WorkReturn
 		work.setNodeID(this.HisNode.getNodeID());
 		for (PushMsg pm : pms.ToJavaList())
 		{
-			pm.DoSendMessage(this.ReturnToNode, work, null, null, null, this.ReturnToEmp);
+			pm.DoSendMessage(this.ReturnToNode, work, null, null, null, this.ReturnToEmp,this.WorkID);
 		}
 		//退回后事件
 		atPara += "@SendToEmpIDs=" + this.ReturnToEmp;
@@ -495,7 +495,7 @@ public class WorkReturn
 		work.setNodeID(this.HisNode.getNodeID());
 		for (PushMsg pm : pms.ToJavaList())
 		{
-			pm.DoSendMessage(this.ReturnToNode, work, null, null, null, returnEmps);
+			pm.DoSendMessage(this.ReturnToNode, work, null, null, null, returnEmps,this.WorkID);
 		}
 		//如果事件返回的信息不是 null，就终止执行。
 		atPara += "@SendToEmpIDs=" + returnEmps;
@@ -625,7 +625,7 @@ public class WorkReturn
 			}
 		}
 
-		if (this.ReturnToNode.getTodolistModel() == TodolistModel.Order)
+		if (this.ReturnToNode.getTodolistModel() == TodolistModel.Order || (this.ReturnToNode.getTodolistModel() == TodolistModel.Teamup || this.ReturnToNode.getTodolistModel() == TodolistModel.TeamupGroupLeader) && this.HisNode.GetParaInt("TeamReturnRole") ==1)
 		{
 			/* 当退回到的节点是 队列模式或者是协作模式时. */
 			return DoOrderReturn();
@@ -875,7 +875,7 @@ public class WorkReturn
 		pms.Retrieve(PushMsgAttr.NodeID, this.HisNode.getNodeID(), PushMsgAttr.EventNo, EventListNode.UndoneAfter, null);
 		for (PushMsg pm : pms.ToJavaList())
 		{
-			pm.DoSendMessage(this.HisNode, this.HisNode.getHisWork(), null, null, null, returnEmp);
+			pm.DoSendMessage(this.HisNode, this.HisNode.getHisWork(), null, null, null, returnEmp,this.WorkID);
 		}
 		//退回后事件
 		atPara += "@SendToEmpIDs=" + returnEmp;
@@ -1017,7 +1017,7 @@ public class WorkReturn
 		pms.Retrieve(PushMsgAttr.NodeID, this.HisNode.getNodeID(), PushMsgAttr.EventNo, EventListNode.ReturnAfter, null);
 		for (PushMsg pm : pms.ToJavaList())
 		{
-			pm.DoSendMessage(this.HisNode, this.HisWork, null, null, null, toEmp);
+			pm.DoSendMessage(this.HisNode, this.HisWork, null, null, null, toEmp,this.WorkID);
 		}
 		//退回后事件
 		atPara += "@SendToEmpIDs=" + toEmp;
@@ -1129,7 +1129,7 @@ public class WorkReturn
 		pms.Retrieve(PushMsgAttr.NodeID, this.HisNode.getNodeID(), PushMsgAttr.EventNo, EventListNode.ReturnAfter, null);
 		for (PushMsg pm : pms.ToJavaList())
 		{
-			pm.DoSendMessage(this.HisNode, this.HisWork, null, null, null, toEmp);
+			pm.DoSendMessage(this.HisNode, this.HisWork, null, null, null, toEmp,this.WorkID);
 		}
 		//退回后事件
 		atPara += "@SendToEmpIDs=" + toEmp;
@@ -1439,7 +1439,7 @@ public class WorkReturn
 		pms.Retrieve(PushMsgAttr.NodeID, this.ReturnToNode.getNodeID(), PushMsgAttr.EventNo, EventListNode.ReturnAfter, null);
 		for (PushMsg pm : pms.ToJavaList())
 		{
-			pm.DoSendMessage(this.ReturnToNode, this.HisWork, null, null, null, this.ReturnToEmp);
+			pm.DoSendMessage(this.ReturnToNode, this.HisWork, null, null, null, this.ReturnToEmp,this.WorkID);
 		}
 
 		// 把消息

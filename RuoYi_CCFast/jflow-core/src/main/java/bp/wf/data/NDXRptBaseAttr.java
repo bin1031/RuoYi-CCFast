@@ -66,6 +66,11 @@ public class NDXRptBaseAttr
 	 停留节点
 	*/
 	public static final String FlowEndNode = "FlowEndNode";
+	/**
+	 停留节点名称
+	 */
+	public static final String FlowEndNodeName = "FlowEndNodeName";
+
 	/** 
 	 客户编号
 	*/

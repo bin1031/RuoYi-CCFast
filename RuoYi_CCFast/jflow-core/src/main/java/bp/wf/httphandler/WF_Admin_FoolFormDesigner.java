@@ -292,7 +292,17 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
             try {
                 MapData md = new MapData();
                 md.setNo(frmID);
-                md.RetrieveFromDBSources();
+                if(md.RetrieveFromDBSources()==0){
+					MapDtl dtl = new MapDtl();
+					dtl.setNo(frmID);
+					if(dtl.RetrieveFromDBSources()==1){
+						md.setName(dtl.getName());
+						md.setFormEventEntity("");
+						md.setEnPK("");
+						md.Insert();
+						md.RepairMap();
+					}
+				}
                 return md.ToDataTableField("Sys_MapData");
             } catch (Exception e) {
                 throw new CompletionException(e);

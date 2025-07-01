@@ -177,7 +177,7 @@ public class SysEnumMain extends EntityNoName
 
 		map.AddTBInt(SysEnumMainAttr.IsHaveDtl, 0, "是否有子集?", true, false);
 		map.AddDDLSysEnum(SysEnumMainAttr.EnumType, 0, "枚举类型", true, false, "EnumType", "@0=Int类型枚举@1=String类型枚举");
-		map.AddBoolean(SysEnumAttr.IsEnableColor, true, "使用颜色", true, true);
+		map.AddBoolean(SysEnumAttr.EnableColor, true, "使用颜色", true, true);
 		//参数.
 		map.AddTBString(SysEnumMainAttr.AtPara, null, "AtPara", true, false, 0, 200, 8);
 

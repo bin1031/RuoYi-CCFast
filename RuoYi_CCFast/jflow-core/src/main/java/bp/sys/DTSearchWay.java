@@ -13,6 +13,10 @@ public enum DTSearchWay
 	 按日期
 	*/
 	ByDate,
+	/**
+	 * 按日期范围
+	 */
+	ByDateRange,
 	/** 
 	 按日期时间
 	*/

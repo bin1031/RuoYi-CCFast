@@ -231,7 +231,7 @@ public class FlowSheet extends EntityNoName
 		map.SetHelperUrl(FlowAttr.IsMD5, "http://ccbpm.mydoc.io/?v=5404&t=17028");
 
 		map.AddBoolean(FlowAttr.IsWaterMark, false, "表单是否启用水印", true, true,true);
-		map.AddDDLSysEnum(FlowAttr.WaterMarkText,0, "'水印默认展示'", true, true, "WaterMarkText","@0=系统默认值@1=登录人员账号@2=登录人员名称@3=当前日期(yyyy年MM月dd日)@4=当前日期(yyyy年MM月dd日HH时mm分)@5=登录人员名称+当前日期(yyyy年MM月dd日)@6=登录人员名称+当前日期(yyyy年MM月dd日HH时mm分)");
+		map.AddDDLSysEnum(FlowAttr.WaterMarkText,0, "水印默认展示", true, true, "WaterMarkText","@0=系统默认值@1=登录人员账号@2=登录人员名称@3=当前日期(yyyy年MM月dd日)@4=当前日期(yyyy年MM月dd日HH时mm分)@5=登录人员名称+当前日期(yyyy年MM月dd日)@6=登录人员名称+当前日期(yyyy年MM月dd日HH时mm分)");
 
 		map.AddBoolean(FlowAttr.IsFullSA, false, "是否自动计算未来的处理人？", true, true, true);
 		map.SetHelperUrl(FlowAttr.IsFullSA, "http://ccbpm.mydoc.io/?v=5404&t=17034");

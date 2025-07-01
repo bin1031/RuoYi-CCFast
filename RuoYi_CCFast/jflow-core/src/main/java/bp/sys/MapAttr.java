@@ -1118,11 +1118,9 @@ public class MapAttr extends EntityMyPK
 					if(fieldConvertType == DataType.AppDate || fieldConvertType == DataType.AppDateTime){
 						for(DataRow dr :dt.Rows){
 							String val = dr.getValue(0).toString();
-							try{
-								Date date = new Date(val);
-							}catch(Exception ex){
+							Date date = DataType.ParseSysDateTime2DateTime(val);
+							if(date == null)
 								return "err@字段["+this.getName()+"]不能改成"+this.getMyDataTypeStr()+",数据库中字段值不符合修改，请查看数据";
-							}
 						}
 					}
 				}
@@ -1415,10 +1413,28 @@ public class MapAttr extends EntityMyPK
 			}
 		}
 
-		if (this.getLGType() == FieldTypeS.Enum && this.getUIContralType() == UIContralType.RadioBtn)
+		if (this.getLGType() == FieldTypeS.Enum)
 		{
-			String sql = "UPDATE Sys_FrmRB SET UIIsEnable=" + this.GetValIntByKey(MapAttrAttr.UIIsEnable) + " WHERE FK_MapData='" + this.getFrmID() + "' AND KeyOfEn='" + this.getKeyOfEn() + "'";
-			DBAccess.RunSQL(sql);
+			//获取枚举
+			SysEnumMain sysEnumMain = new SysEnumMain(this.getUIBindKey());
+			int enumType = sysEnumMain.GetValIntByKey(SysEnumMainAttr.EnumType);
+
+			if (this.getUIContralType() == UIContralType.DDL || this.getUIContralType() == UIContralType.RadioBtn)
+			{
+				if(enumType==1)
+					this.setMyDataType(DataType.AppString);
+				else
+					this.setMyDataType(DataType.AppInt);
+			}
+			else
+			{
+				this.setMyDataType(DataType.AppString);
+			}
+			if(this.getUIContralType() == UIContralType.RadioBtn){
+				String sql = "UPDATE Sys_FrmRB SET UIIsEnable=" + this.GetValIntByKey(MapAttrAttr.UIIsEnable) + " WHERE FK_MapData='" + this.getFrmID() + "' AND KeyOfEn='" + this.getKeyOfEn() + "'";
+				DBAccess.RunSQL(sql);
+			}
+
 		}
 
 		//为日期类型固定宽度.

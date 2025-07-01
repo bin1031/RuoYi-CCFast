@@ -1,16 +1,19 @@
 package bp.wf.template;
 
 import bp.da.*;
+import bp.port.Station;
 import bp.sys.*;
 import bp.web.*;
-import bp.en.*; import bp.en.Map;
+import bp.en.*;
 import bp.difference.*;
 import bp.wf.Glo;
 import bp.wf.template.Printer.FrmPrintTemplate;
 import bp.wf.template.sflow.*;
 import bp.wf.template.frm.*;
-import bp.*;
 import bp.wf.*;
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson2.JSONArray;
+import com.alibaba.fastjson2.JSONObject;
 import org.w3c.dom.Document;
 import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.NodeList;
@@ -19,8 +22,7 @@ import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import java.util.*;
 import java.io.*;
-import java.nio.file.*;
-import java.time.*;
+import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentLinkedDeque;
 
@@ -28,7 +30,7 @@ import static bp.tools.StringHelper.padLeft;
 
 /**
  流程模版的操作
-*/
+ */
 public class TemplateGlo
 {
 	/**
@@ -37,7 +39,7 @@ public class TemplateGlo
 	 @param fk_flowSort 流程类别
 	 @param path 流程名称
 	 @return
-	*/
+	 */
 
 	public static Flow LoadFlowTemplate(String fk_flowSort, String path, ImpFlowTempleteModel model, String SpecialFlowNo) throws Exception {
 		return LoadFlowTemplate(fk_flowSort, path, model, SpecialFlowNo, null);
@@ -75,7 +77,7 @@ public class TemplateGlo
 		String timeKey = DataType.dateToStr(new Date(),"yyMMddhhmmss");// LocalDateTime.now().toString("yyMMddhhmmss");
 
 
-			///#region 根据不同的流程模式，设置生成不同的流程编号.
+		///#region 根据不同的流程模式，设置生成不同的流程编号.
 		switch (model)
 		{
 			case AsNewFlow: //做为一个新流程.
@@ -125,7 +127,7 @@ public class TemplateGlo
 		int flowID = Integer.parseInt(fl.getNo());
 
 
-			///#region 处理流程表数据
+		///#region 处理流程表数据
 		for (DataColumn dc : dtFlow.Columns)
 		{
 			String val = dtFlow.Rows.get(0).getValue(dc.ColumnName)==null? null: dtFlow.Rows.get(0).getValue(dc.ColumnName).toString();
@@ -185,10 +187,10 @@ public class TemplateGlo
 		}
 
 
-			///#endregion 处理流程表数据
+		///#endregion 处理流程表数据
 
 
-			///#region 处理OID 插入重复的问题 Sys_GroupField, Sys_MapAttr.
+		///#region 处理OID 插入重复的问题 Sys_GroupField, Sys_MapAttr.
 		DataTable mydtGF = ds.GetTableByName("Sys_GroupField");
 		DataTable myDTAttr = ds.GetTableByName("Sys_MapAttr");
 		DataTable myDTAth = ds.GetTableByName("Sys_FrmAttachment");
@@ -197,7 +199,7 @@ public class TemplateGlo
 
 		for (DataRow dr : mydtGF.Rows)
 		{
-			bp.sys.GroupField gf = new bp.sys.GroupField();
+			GroupField gf = new GroupField();
 			for (DataColumn dc : mydtGF.Columns)
 			{
 				String val = dr.getValue(dc.ColumnName)==null ? null:dr.getValue(dc.ColumnName).toString();
@@ -290,7 +292,7 @@ public class TemplateGlo
 			}
 		}
 
-			///#endregion 处理OID 插入重复的问题。 Sys_GroupField ， Sys_MapAttr.
+		///#endregion 处理OID 插入重复的问题。 Sys_GroupField ， Sys_MapAttr.
 
 		int timeKeyIdx = 0;
 		for (DataTable dt : ds.Tables)
@@ -340,7 +342,7 @@ public class TemplateGlo
 							}
 							syncDataField.setMyPK(syncDataField.getRefPKVal()+"_"+syncDataField.getAttrKey());
 							syncDataField.Insert();
-                        }
+						}
 						syncData.Insert();
 					}
 					break;
@@ -687,7 +689,7 @@ public class TemplateGlo
 						{
 							cd.Insert();
 						}
-						catch (java.lang.Exception e)
+						catch (Exception e)
 						{
 							cd.Update();
 						}
@@ -773,7 +775,7 @@ public class TemplateGlo
 						try
 						{
 							//如果部门不属于本组织的，就要删除.
-							if (bp.wf.Glo.getCCBPMRunModel() != CCBPMRunModel.Single)
+							if (Glo.getCCBPMRunModel() != CCBPMRunModel.Single)
 							{
 								bp.wf.port.admin2group.Dept dept = new bp.wf.port.admin2group.Dept(dp.getDeptNo());
 								if (dept.getOrgNo().equals(WebUser.getOrgNo()) == false)
@@ -791,7 +793,7 @@ public class TemplateGlo
 				case "WF_TemplateNode":
 					for (DataRow dr : dt.Rows)
 					{
-						bp.wf.template.TemplateNode nd = new bp.wf.template.TemplateNode();
+						TemplateNode nd = new TemplateNode();
 						nd.SetValByKey(NodeAttr.NodeID,Integer.parseInt(flowID + dr.getValue(NodeAttr.NodeID).toString().substring(iOldFlowLength)));
 						nd.RetrieveFromDBSources();
 						//获取表单类别
@@ -841,7 +843,7 @@ public class TemplateGlo
 				case "WF_NodeWorkCheck":
 					for (DataRow dr : dt.Rows)
 					{
-						bp.wf.template.NodeWorkCheck nd = new bp.wf.template.NodeWorkCheck();
+						NodeWorkCheck nd = new NodeWorkCheck();
 						nd.SetValByKey(NodeAttr.NodeID,Integer.parseInt(flowID + dr.getValue(NodeAttr.NodeID).toString().substring(iOldFlowLength)));
 						int i=nd.RetrieveFromDBSources();
 						String formType = dr.getValue(NodeAttr.FormType).toString();
@@ -885,8 +887,8 @@ public class TemplateGlo
 				case "WF_Node": //导入节点信息.
 					for (DataRow dr : dt.Rows)
 					{
-						bp.wf.template.NodeExt nd = new bp.wf.template.NodeExt();
-						bp.wf.template.NodeWorkCheck fwc = new NodeWorkCheck();
+						NodeExt nd = new NodeExt();
+						NodeWorkCheck fwc = new NodeWorkCheck();
 						for (DataColumn dc : dt.Columns)
 						{
 							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
@@ -1036,7 +1038,7 @@ public class TemplateGlo
 				case "WF_NodeExt":
 					for (DataRow dr : dt.Rows)
 					{
-						bp.wf.template.NodeExt nd = new bp.wf.template.NodeExt();
+						NodeExt nd = new NodeExt();
 						nd.setNodeID(Integer.parseInt(flowID + dr.getValue(NodeAttr.NodeID).toString().substring(iOldFlowLength)));
 						nd.RetrieveFromDBSources();
 						for (DataColumn dc : dt.Columns)
@@ -1146,7 +1148,7 @@ public class TemplateGlo
 				case "Sys_Enums":
 					for (DataRow dr : dt.Rows)
 					{
-						SysEnum se = new bp.sys.SysEnum();
+						SysEnum se = new SysEnum();
 						for (DataColumn dc : dt.Columns)
 						{
 							String val = dr.getValue(dc.ColumnName) == null ? null: dr.getValue(dc.ColumnName).toString();
@@ -1227,7 +1229,7 @@ public class TemplateGlo
 				case "Sys_MapData": //RptEmps.xml。
 					for (DataRow dr : dt.Rows)
 					{
-						MapData md = new bp.sys.MapData();
+						MapData md = new MapData();
 						String htmlCode = "";
 						for (DataColumn dc : dt.Columns)
 						{
@@ -1285,7 +1287,7 @@ public class TemplateGlo
 				case "Sys_MapDtl": //RptEmps.xml。
 					for (DataRow dr : dt.Rows)
 					{
-						MapDtl md = new bp.sys.MapDtl();
+						MapDtl md = new MapDtl();
 						for (DataColumn dc : dt.Columns)
 						{
 							String val = dr.getValue(dc.ColumnName)==null ? null: dr.getValue(dc.ColumnName).toString();
@@ -1304,7 +1306,7 @@ public class TemplateGlo
 				case "Sys_MapExt":
 					for (DataRow dr : dt.Rows)
 					{
-						MapExt md = new bp.sys.MapExt();
+						MapExt md = new MapExt();
 						String text = "";
 						for (DataColumn dc : dt.Columns)
 						{
@@ -1586,12 +1588,12 @@ public class TemplateGlo
 				default:
 					// infoErr += "Error:" + dt.TableName;
 					break;
-					//    throw new Exception("@unhandle named " + dt.TableName);
+				//    throw new Exception("@unhandle named " + dt.TableName);
 			}
 		}
 
 
-			///#region 处理数据完整性。
+		///#region 处理数据完整性。
 
 
 		//DBAccess.RunSQL("UPDATE WF_Cond SET FK_Node=NodeID WHERE FK_Node=0");
@@ -1610,10 +1612,10 @@ public class TemplateGlo
 			}
 		}
 
-			///#endregion
+		///#endregion
 
 		//处理OrgNo 的导入问题.
-		if (bp.wf.Glo.getCCBPMRunModel() != CCBPMRunModel.Single)
+		if (Glo.getCCBPMRunModel() != CCBPMRunModel.Single)
 		{
 			fl.RetrieveFromDBSources();
 			fl.setOrgNo(WebUser.getOrgNo());
@@ -1843,6 +1845,7 @@ public class TemplateGlo
 			ndExt.setNodeID(nodeID);
 			ndExt.DirectUpdate();
 		}
+
 		nd.setFWCVer(1); //设置为2019版本. 2018版是1个节点1个人,仅仅显示1个意见.
 		nd.setNodeID(nodeID);
 		nd.setHisDeliveryWay(DeliveryWay.BySelected);
@@ -1871,7 +1874,7 @@ public class TemplateGlo
 		nd.CreateMap();
 
 		//通用的人员选择器.
-		bp.wf.template.Selector select = new Selector(nd.getNodeID());
+		Selector select = new Selector(nd.getNodeID());
 		select.setSelectorModel(SelectorModel.GenerUserSelecter);
 		select.Update();
 
@@ -1895,7 +1898,7 @@ public class TemplateGlo
 	}
 	private static void CreatePushMsg(Node nd) throws Exception {
 		// 创建发送短消息,为默认的消息.
-		bp.wf.template.PushMsg pm = new bp.wf.template.PushMsg();
+		PushMsg pm = new PushMsg();
 		pm.Delete(PushMsgAttr.NodeID, nd.getNodeID()); //删除已经存在的.
 
 		//设置节点发送成功消息提醒.
@@ -1929,7 +1932,7 @@ public class TemplateGlo
 
 	 @param flowNo
 	 @return
-	*/
+	 */
 	public static boolean CheckPower(String flowNo)
 	{
 		if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.GroupInc)
@@ -1944,15 +1947,375 @@ public class TemplateGlo
 		doc.getDocumentElement().normalize();
 		return doc;
 	}
-
 	/**
 	 创建流程.
 	 @param flowSort
 	 @param filePath
 	 @return
 	 @exception Exception
-	*/
-	public static Flow NewFlowByBPMN(String flowSort, String filePath) throws Exception {
+	 */
+	public static Flow NewFlowByBPMNByJSON(String flowSort, String filePath) throws Exception {
+		JSONObject jsonObject=readJsonFile(filePath);
+		//角色集合
+		List<JSONObject> roleList = new ArrayList<>();
+		//流程属性
+		JSONObject dtFlow=jsonObject.getJSONObject("properties");
+		//节点集合
+		JSONArray dtNodeArr=new JSONArray();
+		//序列集合（连接线信息）
+		JSONArray dtSeArr=new JSONArray();
+		//并行网关集合
+		JSONArray pGatewayArr=new JSONArray();
+		//条件网关集合
+		JSONArray eGatewayArr=new JSONArray();
+		//所有网关集合
+		JSONArray dtGateway=new JSONArray();
+
+		String flowName = dtFlow.getString("name");       //获得流程名称
+		String flowMark = dtFlow.getString("process_id"); //获得流程标记.
+		int rcount=DBAccess.RunSQLReturnCOUNT("select 1  FROM wf_flow where FlowMark='" + flowMark + "'");
+		if(rcount>0){
+			throw new Exception("err@该流程[" + flowMark + "]已经导入,如果您要导入，请您修改模板的流程标记.");
+		}
+
+		//数据读取
+		exeBpm2json(jsonObject,dtNodeArr,dtSeArr,pGatewayArr,eGatewayArr,roleList,dtGateway);
+		exeRole(roleList);
+		//#endregion 读取文件.
+		Flow fl = new Flow();
+		// #region 1. 创建空白的模板做准备..
+		String sortNo = "001"; //放入的流程目录.
+		String flowNo = TemplateGlo.NewFlowTemplate(sortNo, flowName, DataStoreModel.ByCCFlow, null, null);
+
+		fl.SetValByKey("No", flowNo);
+		fl.RetrieveFromDBSources();
+		fl.SetValByKey("FlowMark", flowMark);//更新标记.
+		fl.SetValByKey("FK_FlowSort", flowSort);//更新流程目录
+		fl.Update();
+		//删除第2个节点信息.
+		Node nd = new Node();
+		nd.SetValByKey("NodeID", Integer.parseInt(flowNo + "02"));
+		nd.Delete(); //删除节点.
+		Directions dir = new Directions();
+		dir.Delete(DirectionAttr.FK_Flow, flowNo);
+		ConcurrentHashMap<String, Integer> relations = new ConcurrentHashMap<>(); // 保存节点id 对应 关系
+		ConcurrentHashMap<Integer, String> nodeUserTaskID = new ConcurrentHashMap<>(); // 保存节点id与userTaskID 对应 关系
+		ConcurrentLinkedDeque<Node> flowNodes = new ConcurrentLinkedDeque<>();
+		for (int i = 0; i < dtNodeArr.size(); i++)
+		{
+			JSONObject dr = dtNodeArr.getJSONObject(i);
+			// #region 获得节点信息.
+			//节点信息id
+			String userTaskID = dr.getString("resourceId");
+			if (i == 0)
+				nd = new Node(Integer.parseInt(flowNo + "01")); //开始节点.
+			else
+				nd = TemplateGlo.NewNode(flowNo, 100, 100);
+			// 找到图形信息
+			JSONObject attrs=dr.getJSONObject("attrs");
+			nd.SetValByKey("X", (int)Float.parseFloat(attrs.getString("x")));
+			nd.SetValByKey("Y", (int)Float.parseFloat(attrs.getString("y")));
+			nd.SetValByKey("UIWidth", (int)Float.parseFloat(attrs.getString("width")));
+			nd.SetValByKey("UIHeight", (int)Float.parseFloat(attrs.getString("height")));
+
+			List<String> lines = new ArrayList<>();
+			// 找到所有以他为起点的连接线
+			for (int k = 0; k < dtSeArr.size(); k++)
+			{
+				JSONObject node = dtSeArr.getJSONObject(k);
+				String sourceRef = node.getString("srcId");
+				if (sourceRef.equals(userTaskID))
+				{
+					String targetRef = node.getString("targetId");
+					lines.add(targetRef);
+				}
+			}
+			JSONObject properties=dr.getJSONObject("properties");
+			nd.SetValByKey("Name", properties.getString("name"));
+			nd.SetValByKey("Mark", StringHelper.join(",", lines.toArray(new String[0])));
+			nd.Update(); //更新节点信息.
+
+
+			relations.put(userTaskID, nd.getNodeID());  // 保存关系
+			nodeUserTaskID.put(nd.getNodeID(), userTaskID);  // 保存关系
+			flowNodes.add(nd);  // 保存节点
+			//#endregion 获得节点信息.
+
+		}
+		// #endregion 2. 生成节点.
+		//#region 3. 生成网关节点
+		for (int i = 0; i < dtGateway.size(); i++)
+		{
+			JSONObject dr = dtGateway.getJSONObject(i);
+			String gatewayID = dr.getString("resourceId");
+			//创建网关节点
+			nd = TemplateGlo.NewNode(flowNo, 100, 100, null, RunModel.Ordinary.getValue(), NodeType.RouteNode.getValue());
+			// 找到图形信息
+			JSONObject attrs=dr.getJSONObject("attrs");
+			nd.SetValByKey("X", (int)Float.parseFloat(attrs.getString("x")));
+			nd.SetValByKey("Y", (int)Float.parseFloat(attrs.getString("y")));
+			nd.SetValByKey("UIWidth", (int)Float.parseFloat(attrs.getString("width")));
+			nd.SetValByKey("UIHeight", (int)Float.parseFloat(attrs.getString("height")));
+
+			//保存连接线
+			List<String> lines = new ArrayList<>();
+			//保存连接线的描述
+			List<String> docs = new ArrayList<>();
+			JSONObject properties=dr.getJSONObject("properties");
+
+
+			// 找到所有以他为起点的连接线
+			for (int k = 0; k < dtSeArr.size(); k++)
+			{
+				JSONObject node = dtSeArr.getJSONObject(k);
+				String sourceRef = node.getString("srcId");
+				if (sourceRef.equals(gatewayID))
+				{
+					String targetRef = node.getString("targetId");
+					lines.add(targetRef);
+					JSONObject sproperties=node.getJSONObject("properties");
+					String pname=properties.getString("name");
+					StringBuffer cons = new StringBuffer("");
+					//从branchconditionsetting 中获取链接描述
+					JSONObject branchconditionsetting = sproperties.getJSONObject("branchconditionsetting");
+					if(branchconditionsetting!=null &&branchconditionsetting.containsKey("items"))
+					{
+						JSONArray items = branchconditionsetting.getJSONArray("items");
+						for (int j = 0; j < items.size(); j++) {
+							JSONObject bitem = items.getJSONObject(j);
+							String condition_name = bitem.getString("condition_name");
+							String operation_name = bitem.getString("operation_name");
+							String value_name = bitem.getString("value_name");
+							String logicaloperator_name = bitem.getString("logicaloperator_name");
+							cons.append(condition_name).append(operation_name).append(value_name);
+							if (j != items.size() - 1) {
+								cons.append(logicaloperator_name);
+							}
+						}
+					}
+					if(cons.toString().equals("")){
+						docs.add(pname);
+					}else{
+						docs.add(cons.toString());
+					}
+				}
+			}
+
+			nd.Update(); //更新节点信息.
+			nd.SetValByKey("Name", properties.getString("name"));
+			nd.SetValByKey("Mark", StringHelper.join(",", lines.toArray(new String[0])));
+			nd.SetValByKey("Doc", StringHelper.join(",", docs.toArray(new String[0])));
+			nd.Update(); //更新节点信息.
+
+			relations.put(gatewayID, nd.getNodeID());  // 保存关系
+			nodeUserTaskID.put(nd.getNodeID(), gatewayID);  // 保存关系
+			flowNodes.add(nd);  // 保存节点
+		}
+		//#endregion 3. 生成网关节点
+		// #region 4. 生成链接线.
+		// 插入连接线，经过上面的流程后才知道对应关系
+		for(Node node : flowNodes)
+		{
+			try
+			{
+				String[] toUserTasks = node.GetValStrByKey("Mark").split(",");
+				node.SetValByKey("Mark", nodeUserTaskID.get(node.getNodeID()));
+				String[] nodeDoc = new String[0];
+				//判断如果是路由节点
+				if (node.getHisNodeType() == NodeType.RouteNode)
+				{
+					nodeDoc = node.GetValStrByKey("Doc").split(",");
+					node.SetValByKey("Doc", "");//清空临时保存的描述
+				}
+				node.Update();
+				for (int i = 0; i< toUserTasks.length; i++)
+				{
+					String toUserTask = toUserTasks[i];
+					int toNodeId = relations.get(toUserTask);
+					//生成方向.
+					Direction mydir = new Direction();
+					mydir.SetValByKey("FK_Flow", flowNo);
+					mydir.SetValByKey("Node", node.getNodeID());
+					mydir.SetValByKey("ToNode", toNodeId);
+					//判断如果有描述就添加
+					if(nodeDoc.length > 0)
+					{
+						mydir.SetValByKey("Des", nodeDoc[i]);
+					}
+					mydir.Insert(); //自动生成主键.
+				}
+				//设置接收人
+				exeStations(roleList,node.getNodeID(),node.getMark());
+			}
+			catch (Exception ex)
+			{
+				Log.DebugWriteError("解析BPMN-创建连接线失败：nodeId=" + node.getNodeID() + ", Mark = " + node.GetValStrByKey("Mark"));
+			}
+
+		}
+		// #endregion 4. 生成链接线.
+		return fl;
+	}
+	//处理角色接收人
+	private static void  exeStations(List<JSONObject> roleList,int nodeID,String resourceId) throws Exception {
+		StringBuffer rs=new StringBuffer("");
+		for(JSONObject role:roleList){
+			String id=role.getString("id");
+			String rId=role.getString("resourceId");
+            if(rId.equals(resourceId)){
+				rs.append(rs.toString().equals("")?id:","+id);
+			}
+		}
+		if(!rs.toString().equals("")){
+			Node_SaveStations(nodeID,DeliveryWay.ByStationOnly,rs.toString());
+		}
+	}
+	//处理角色
+	//	//{\"id\":\"295210621000001\",\"roleId\":\"295210621000001\",\"roleCode\":\"pm\",\"roleName\":\"项目经理\"}
+	private static void  exeRole(List<JSONObject> roleList) throws Exception {
+		for(JSONObject role:roleList){
+			String id=role.getString("id");
+			String name=role.getString("roleName");
+			String roleCode=role.getString("roleCode");
+			String orgNo="";
+			if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
+			{
+				orgNo=WebUser.getOrgNo();
+			}
+			bp.port.OrganizationAPI.Port_Station_Save(orgNo, id, name,"1", "");
+		}
+	}
+	/**
+	 * 数据读取
+	 * @param jsonObject    bmp2.0 json对象
+	 * @param dtNodeArr     节点集合
+	 * @param dtSeArr       序列集合（连接线信息）
+	 * @param pGatewayArr   并行网关集合
+	 * @param eGatewayArr   条件网关集合
+	 * @param roleList      角色集合
+	 */
+	private static void exeBpm2json(JSONObject jsonObject,JSONArray dtNodeArr,JSONArray dtSeArr
+			,JSONArray pGatewayArr,JSONArray eGatewayArr,List<JSONObject> roleList,JSONArray GatewayArr){
+
+		JSONArray nodes = jsonObject.getJSONArray("childShapes");
+		for (int i = 0; i < nodes.size(); i++) {
+			JSONObject dr = nodes.getJSONObject(i);
+			JSONObject properties =dr.getJSONObject("properties");
+			String resourceId=dr.getString("resourceId");
+			String type = properties.getString("stencilType");
+
+			if(type.equals("StartNoneEvent")){
+				//开始节点
+				dtNodeArr.add(dr);
+			}else if(type.equals("EndNoneEvent")){
+				//结束节点
+				dtNodeArr.add(dr);
+
+			}else if(type.equals("ParallelGateway")){
+				//并行网关
+				pGatewayArr.add(dr);
+				GatewayArr.add(dr);
+
+			}else if(type.equals("ExclusiveGateway")){
+				//条件网关
+				eGatewayArr.add(dr);
+				GatewayArr.add(dr);
+			}else if(type.equals("SequenceFlow")){
+				//连接线
+				dtSeArr.add(dr);
+			}else if(type.startsWith("CustomUserTask")){
+				//CustomUserTask_CNT_CH4_edit CustomUserTask_CNT_CH4_approve CustomUserTask_SafeCommunication_approve
+				//用户任务
+				dtNodeArr.add(dr);
+				//处理角色
+				JSONObject usertaskassignmentexternal =properties.getJSONObject("usertaskassignmentexternal");
+				JSONArray items=usertaskassignmentexternal.getJSONArray("items");
+				for (int j = 0; j < items.size(); j++) {
+					String rstr=items.getJSONObject(j).get("participatorvalue").toString();
+					JSONObject participatorvalue = JSONObject.parseObject(rstr);
+					JSONArray roleitems=participatorvalue.getJSONArray("items");
+					for (int g = 0; g < roleitems.size(); g++) {
+						//记录属于哪个节点
+						roleitems.getJSONObject(g).put("resourceId", resourceId);
+						roleList.add(roleitems.getJSONObject(g));
+					}
+				}
+			}
+		}
+	}
+	private static JSONObject readJsonFile(String filePath) throws IOException {
+		File jsonFile = new File(filePath);
+		StringBuilder contentBuilder = new StringBuilder();
+		try (BufferedReader br = new BufferedReader(new FileReader(jsonFile))) {
+			String line;
+			while ((line = br.readLine()) != null) {
+				contentBuilder.append(line);
+			}
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+		// 将读取的内容转换为 JSON 对象
+		JSONObject jsonObject = JSONObject.parseObject(contentBuilder.toString());
+		return jsonObject;
+	}
+	/// <summary>
+	/// 保存接收人方式-按照岗位计算.
+	/// </summary>
+	/// <param name="nodeID">节点ID</param>
+	/// <param name="delivery">投递方式</param>
+	/// <param name="stations">多个用逗号分开，比如:001,002</param>
+	private static void Node_SaveStations(int nodeID, DeliveryWay delivery, String stations) throws Exception {
+
+//      #region 检查数据是否正确.
+		String[] strs = stations.split(",");
+		String info = "";
+		for (String str : strs)
+		{
+			Station sta = new Station();
+			sta.setNo(str) ;
+			if (sta.RetrieveFromDBSources() == 0)
+				info += "岗位编号错误:" + str + ",";
+		}
+		if (DataType.IsNullOrEmpty(info) == false)
+			throw new Exception("数据检查错误:" + info);
+//      #endregion 检查数据是否正确.
+
+		//删除原来的岗位.
+		NodeStation nds = new NodeStation();
+		nds.Delete(NodeStationAttr.FK_Node, nodeID);
+
+		String names = "";
+		for (String str : strs)
+		{
+			Station sta = new Station();
+			sta.setNo(str) ;
+			sta.RetrieveFromDBSources();
+
+			NodeStation nd = new NodeStation();
+			nd.setNodeID(nodeID) ;
+			nd.setStationNo(str);
+			nd.Insert();
+
+			names += sta.getName(); //组合名称.
+		}
+
+		Node node = new Node(nodeID);
+//		node.setCondModel(DirCondModel.ByLineCond);
+		node.setHisDeliveryWay(delivery);
+		node.Update();
+
+		//更新.
+		String hisStas = "@" + stations.replace(",", "@");
+		DBAccess.RunSQL("UPDATE WF_Node SET NodeStations='" + stations + "',NodeStationsT='" + names + "',HisStas='" + hisStas + "' WHERE NodeID=" + nodeID);
+	}
+	/**
+	 创建流程.
+	 @param flowSort
+	 @param filePath
+	 @return
+	 @exception Exception
+	 */
+	public static Flow NewFlowByBPMNByXML(String flowSort, String filePath) throws Exception {
 		Document doc = readXml(filePath);
 		// #region 0. 读取文件.
 		//读取流程属性
@@ -1991,7 +2354,7 @@ public class TemplateGlo
 
 		// #region 1. 创建空白的模板做准备..
 		String sortNo = "001"; //放入的流程目录.
-		String flowNo = bp.wf.template.TemplateGlo.NewFlowTemplate(sortNo, flowName, DataStoreModel.ByCCFlow, null, null);
+		String flowNo = TemplateGlo.NewFlowTemplate(sortNo, flowName, DataStoreModel.ByCCFlow, null, null);
 
 		fl.SetValByKey("No", flowNo);
 		fl.RetrieveFromDBSources();
@@ -2003,7 +2366,7 @@ public class TemplateGlo
 		Node nd = new Node();
 		nd.SetValByKey("NodeID", Integer.parseInt(flowNo + "02"));
 		nd.Delete(); //删除节点.
-		bp.wf.template.Directions dir = new Directions();
+		Directions dir = new Directions();
 		dir.Delete(DirectionAttr.FK_Flow, flowNo);
 		ConcurrentHashMap<String, Integer> relations = new ConcurrentHashMap<>(); // 保存节点id 对应 关系
 		ConcurrentHashMap<Integer, String> nodeUserTaskID = new ConcurrentHashMap<>(); // 保存节点id与userTaskID 对应 关系
@@ -2176,6 +2539,7 @@ public class TemplateGlo
 
 		return fl;
 	}
+
 	/**
 	 创建一个流程模版
 
@@ -2185,8 +2549,8 @@ public class TemplateGlo
 	 @param ptable 物理量
 	 @param flowMark 标记
 	 @return 创建的流程编号
-	*/
-	public static String NewFlowTemplate(String flowSort, String flowName, bp.wf.template.DataStoreModel dsm, String ptable, String flowMark) throws Exception {
+	 */
+	public static String NewFlowTemplate(String flowSort, String flowName, DataStoreModel dsm, String ptable, String flowMark) throws Exception {
 		//定义一个变量.
 		Flow flow = new Flow();
 		try
@@ -2230,7 +2594,7 @@ public class TemplateGlo
 			//if (flow.getIsExits( true)
 			//    throw new Exception("err@系统出现自动生成的流程编号重复.");
 
-			if (bp.wf.Glo.getCCBPMRunModel() != CCBPMRunModel.Single)
+			if (Glo.getCCBPMRunModel() != CCBPMRunModel.Single)
 			{
 				flow.setOrgNo(WebUser.getOrgNo()); //隶属组织
 			}
@@ -2277,7 +2641,7 @@ public class TemplateGlo
 			nd.setFormType(NodeFormType.FoolForm); //设置为经典表单.
 
 			//如果是集团模式.
-			if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
+			if (Glo.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
 			{
 				if (DataType.IsNullOrEmpty(WebUser.getOrgNo()) == true)
 				{
@@ -2307,7 +2671,7 @@ public class TemplateGlo
 			CreatePushMsg(nd);
 
 			//通用的人员选择器.
-			bp.wf.template.Selector select = new Selector(nd.getNodeID());
+			Selector select = new Selector(nd.getNodeID());
 			select.setSelectorModel(SelectorModel.GenerUserSelecter);
 			select.Update();
 
@@ -2459,7 +2823,7 @@ public class TemplateGlo
 		catch (RuntimeException ex)
 		{
 			/**删除垃圾数据.
-			*/
+			 */
 			flow.DoDelete();
 			//提示错误.
 			throw new RuntimeException("err@创建流程错误:" + ex.getMessage());
@@ -2507,7 +2871,7 @@ public class TemplateGlo
 	 删除节点.
 
 	 @param nodeid
-	*/
+	 */
 	public static void DeleteNode(int nodeid) throws Exception {
 		Node nd = new Node(nodeid);
 		nd.Delete();

@@ -133,7 +133,7 @@ public class WF_Admin_TestingContainer extends bp.difference.handler.DirectoryPa
 		qo.addOr();
 		qo.AddWhere("FID", this.getWorkID());
 		qo.addRightBracket();
-		qo.addOrderBy(" RDT,CDT,FK_Node ");
+		qo.addOrderBy(" RDT,Idx,CDT");
 		qo.DoQuery();
 
 		return ens.ToJson("dt");

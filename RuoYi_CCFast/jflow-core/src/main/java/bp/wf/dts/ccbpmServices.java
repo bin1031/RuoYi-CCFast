@@ -112,7 +112,7 @@ public class ccbpmServices extends Method
 			if (count != 0)
 			{
 				Node node = new Node(fk_node);
-				pushMsg.DoSendMessage(node, node.getHisWork(), null, null, null, null);
+				pushMsg.DoSendMessage(node, node.getHisWork(), null, null, null, null,workid);
 			}
 			continue;
 		}
@@ -140,7 +140,7 @@ public class ccbpmServices extends Method
 			if (count != 0)
 			{
 				Node node = new Node(fk_node);
-				pushMsg.DoSendMessage(node, node.getHisWork(), null, null, null, null);
+				pushMsg.DoSendMessage(node, node.getHisWork(), null, null, null, null,workid);
 			}
 			continue;
 		}
@@ -179,7 +179,7 @@ public class ccbpmServices extends Method
 				{
 					if (pushMsg.GetParaInt("NoticeType", 0) == 0)
 					{
-						pushMsg.DoSendMessage(node, node.getHisWork(), null, null, null, null);
+						pushMsg.DoSendMessage(node, node.getHisWork(), null, null, null, null,workid);
 						continue;
 					}
 					else
@@ -207,7 +207,7 @@ public class ccbpmServices extends Method
 							noticeHour = pushMsg.GetParaInt("NoticeHour", 0);
 							if (noticeHour == hours)
 							{
-								pushMsg.DoSendMessage(node, node.getHisWork(), null, null, null, null);
+								pushMsg.DoSendMessage(node, node.getHisWork(), null, null, null, null,workid);
 								continue;
 							}
 						}
@@ -285,7 +285,7 @@ public class ccbpmServices extends Method
 					{
 						if (pushMsg.GetParaInt("NoticeType", 0) == 0)
 						{
-							pushMsg.DoSendMessage(node, node.getHisWork(), null, null, null, null);
+							pushMsg.DoSendMessage(node, node.getHisWork(), null, null, null, null,workid);
 							continue;
 						}
 						else
@@ -313,7 +313,7 @@ public class ccbpmServices extends Method
 								noticeDay = pushMsg.GetParaInt("NoticeDay", 0);
 								if (noticeDay == days || days > maxDay)
 								{
-									pushMsg.DoSendMessage(node, node.getHisWork(), null, null, null, null);
+									pushMsg.DoSendMessage(node, node.getHisWork(), null, null, null, null,workid);
 									continue;
 								}
 							}

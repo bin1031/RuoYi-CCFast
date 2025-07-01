@@ -93,6 +93,8 @@ public class FrmEvents extends EntitiesMyPK
 			if (enBuesss==null)
 				return null;
 			enBuesss.WorkID = Long.parseLong(en.getPKVal().toString());
+			enBuesss.HisEn = en;
+			enBuesss.EventID = dotype;
 			return enBuesss.DoIt();
 		}
 

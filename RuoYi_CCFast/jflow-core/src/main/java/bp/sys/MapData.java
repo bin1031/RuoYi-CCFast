@@ -202,7 +202,6 @@ public class MapData extends EntityNoName
             if(SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc){
                 sqlEnum += " UNION ";
                 sqlEnum += "SELECT A.* FROM " + bp.sys.base.Glo.SysEnum() + " A,Sys_EnumMain B WHERE A.EnumKey IN (" + enumKeySQL + ") AND A.EnumKey = B.EnumKey AND A.OrgNo=B.OrgNo AND B.OrgNo!='" + WebUser.getOrgNo() + "' AND B.IsShare=1 AND B.OrgNo IS NOT NULL AND B.OrgNo!='' ";
-
             }
             if (SystemConfig.getAppCenterDBType() == DBType.Oracle){
                 sqlEnum = "SELECT * FROM ("+sqlEnum+") ";
@@ -335,6 +334,7 @@ public class MapData extends EntityNoName
 			en.setSQLCache(_SQLCache);
 			Cache.SetSQL(en.toString(), _SQLCache);
 		}
+		Check();
 		return "执行成功.";
 	}
 	public final void Check() throws Exception {
@@ -342,12 +342,14 @@ public class MapData extends EntityNoName
 		if (this.getEntityType() == EntityType.FrmEntityNoName)
 		{
 			GEEntityNoName entity = new GEEntityNoName(this.getNo());
-			entity.CheckPhysicsTable();
+			if(entity.getEnMap()!=null)
+				entity.CheckPhysicsTable();
 		}
 		else
 		{
 			GEEntity entity = new GEEntity(this.getNo());
-			entity.CheckPhysicsTable();
+			if(entity.getEnMap()!=null)
+				entity.CheckPhysicsTable();
 		}
 	}
 
@@ -825,10 +827,10 @@ public class MapData extends EntityNoName
 		map.AddTBString(MapDataAttr.BodyAttr, null, "表单Body属性", true, false, 0, 100, 20);
 		//显示列控制.
 		map.AddTBInt("ShowColModel", 0, "ShowColModel", false, false);
+		map.AddTBString("ShowCols", null, "显示列", false, false, 0, 500, 20);
 		///#endregion 基础信息.
 		map.AddTBString(FrmBillAttr.SortColumns, null, "排序字段", false, false, 0, 100, 20, true);
 		map.AddTBString("SortBy", null, "排序字段", false, false, 0, 100, 20, true);
-
 
 		///#region 设计者信息.
 		map.AddTBString(MapDataAttr.Note, null, "备注", true, false, 0, 30, 20);
@@ -842,12 +844,15 @@ public class MapData extends EntityNoName
 		//流程控件.
 		map.AddTBString(MapDataAttr.FlowCtrls, null, "流程控件", true, true, 0, 20, 20);
 		map.AddTBString("FlowNo", null, "FlowNo", false, false, 0, 50, 200);
-
+		// 补充公用属性
+		map.AddDDLSysEnum("OverflowMode", 0, "文本内容溢出处理", true, true, "OverflowMode", "@0=不换行(tooltip)@1=换行");
+		map.AddDDLSysEnum("ListDtlShowWay", 0, "从表展现", true, true, "ListDtlShowWay", "@0=不展现@1=平铺模式展现行中间@2=Tab模式展现行中间");
+		map.SetHelperUrl("ListDtlShowWay", "https://gitee.com/opencc/JFlow/wikis/pages/preview?sort_id=14221366&doc_id=31094");
+		map.AddTBInt("ListShowWay", 0, "列表展现", false, false);
+		map.AddTBString("ListShowKey", null, "字段", false, false, 0, 50, 20);
 		//增加参数字段.
 		map.AddTBAtParas(4000);
-
-			///#endregion
-
+		///#endregion
 		map.AddTBString(MapDataAttr.OrgNo, "", "OrgNo", true, false, 0, 34, 20);
 
 		this.set_enMap(map);

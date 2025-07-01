@@ -724,7 +724,7 @@ public class FlowCheckError
 
 				if (attrKey.equals(""))
 				{
-					msg = "节点ID:" + nd.getNodeID() + " 名称:" + nd.getName() + "属性里没有设置焦点字段，会导致信息写入轨迹表空白，为了能够保证流程轨迹是可读的请设置焦点字段.";
+					msg = "节点ID:" + nd.getNodeID() + " 名称:" + nd.getName() + "属性里没有设置焦点字段，会导致信息写入轨迹表空白，为了能够保证流程轨迹是可读的请设置焦点字段.(请在该节点属性里的基本配置中设置。)";
 					this.AddMsgWarning("焦点字段", msg, nd);
 				}
 //				else
@@ -984,12 +984,14 @@ public class FlowCheckError
 		}
 		return errorAppend.toString();
 	}
-	/**
-	 检查数据报表.
 
-	 @param nds
+	/**
+	 * 检查数据报表
+	 * @param nds 当前流程的所有节点
+	 * @return
+	 * @throws Exception
 	 */
-	private String DoCheck_CheckRpt(Nodes nds) throws Exception {
+	public String DoCheck_CheckRpt(Nodes nds) throws Exception {
 		String msg = "";
 		String fk_mapData = "ND" + Integer.parseInt(this.flow.getNo()) + "Rpt";
 		String flowId = String.valueOf(Integer.parseInt(this.flow.getNo()));
@@ -1350,8 +1352,26 @@ public class FlowCheckError
 			attr.setUIVisible(true);
 			attr.setUIIsEnable(false);
 			attr.setUIIsLine(false);
-			attr.setHisEditType(EditType.UnDel);
 			attr.setIdx(-101);
+			attr.Insert();
+		}
+
+		if (attrs.contains(md.getNo() + "_" + GERptAttr.FlowEndNodeName) == false)
+		{
+			// 结束节点名称
+			MapAttr attr = new MapAttr();
+			attr.setFrmID( md.getNo());
+			attr.setHisEditType(EditType.UnDel);
+			attr.setKeyOfEn(GERptAttr.FlowEndNodeName);
+			attr.setName("结束节点名称");
+			attr.setMyDataType(DataType.AppString);
+			attr.setDefVal("");
+			attr.setUIContralType(UIContralType.TB);
+			attr.setLGType(FieldTypeS.Normal);
+			attr.setUIVisible(true);
+			attr.setUIIsEnable(false);
+			attr.setUIIsLine(false);
+			attr.setIdx(-102);
 			attr.Insert();
 		}
 
@@ -1588,7 +1608,7 @@ public class FlowCheckError
 				flowGF.setIdx(-1);
 				flowGF.Insert();
 			}
-			sql = "UPDATE Sys_MapAttr SET GroupID='" + flowGF.getOID() + "' WHERE  FK_MapData='" + fk_mapData + "'  AND KeyOfEn IN('" + GERptAttr.PFlowNo + "','" + GERptAttr.PWorkID + "','" + GERptAttr.FK_Dept + "','" + GERptAttr.FK_NY + "','" + GERptAttr.FlowDaySpan + "','" + GERptAttr.FlowEmps + "','" + GERptAttr.FlowEnder + "','" + GERptAttr.FlowEnderRDT + "','" + GERptAttr.FlowEndNode + "','" + GERptAttr.FlowStarter + "','" + GERptAttr.FlowStartRDT + "','" + GERptAttr.WFState + "')";
+			sql = "UPDATE Sys_MapAttr SET GroupID='" + flowGF.getOID() + "' WHERE  FK_MapData='" + fk_mapData + "'  AND KeyOfEn IN('" + GERptAttr.PFlowNo + "','" + GERptAttr.PWorkID + "','" + GERptAttr.FK_Dept + "','" + GERptAttr.FK_NY + "','" + GERptAttr.FlowDaySpan + "','" + GERptAttr.FlowEmps + "','" + GERptAttr.FlowEnder + "','" + GERptAttr.FlowEnderRDT + "','" + GERptAttr.FlowEndNode + "','" + GERptAttr.FlowEndNodeName + "','" + GERptAttr.FlowStarter + "','" + GERptAttr.FlowStartRDT + "','" + GERptAttr.WFState + "')";
 			DBAccess.RunSQL(sql);
 		}
 		catch (RuntimeException ex)

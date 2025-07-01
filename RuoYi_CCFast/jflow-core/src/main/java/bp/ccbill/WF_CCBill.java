@@ -4,6 +4,8 @@ import bp.ccbill.template.Collection;
 import bp.ccbill.template.Collections;
 import bp.ccbill.template.Method;
 import bp.ccbill.template.*;
+import bp.ccfast.ccmenu.Menu;
+import bp.ccfast.ccmenu.MenuAttr;
 import bp.da.*;
 import bp.difference.ContextHolderUtils;
 import bp.difference.StringHelper;
@@ -13,6 +15,7 @@ import bp.en.*;
 import bp.en.Map;
 import bp.port.Emp;
 import bp.sys.*;
+import bp.sys.frmui.MapAttrDT;
 import bp.tools.DateUtils;
 import bp.tools.Encodes;
 import bp.tools.HttpClientUtil;
@@ -27,6 +30,8 @@ import bp.wf.template.Printer.FrmPrintTemplateAttr;
 import bp.wf.template.Printer.FrmPrintTemplates;
 import bp.wf.template.WhoIsPK;
 import bp.wf.template.frm.*;
+import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONArray;
 import net.sf.json.JSONObject;
 
 import javax.servlet.http.HttpServletRequest;
@@ -1183,13 +1188,19 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
     public final String MyDict_CreateBlankEntityNoName() throws Exception {
         GEEntityNoNames rpts = new GEEntityNoNames(this.getFrmID());
         String no = this.GetRequestVal("No");
-        rpts.Retrieve("RecNo", WebUser.getNo(),"No",this.GetRequestVal("No"));
+        rpts.Retrieve("RecNo", WebUser.getNo(),"No",no);
+
+
         if(rpts.size()>0){
            Entities ens =  rpts.GetEntitiesByKey("EntityState", "0");
            if(ens!=null && ens.size() == rpts.size()){
+               //获取RDT的格式
+               MapAttrDT mapAttr = new MapAttrDT();
+               mapAttr.Retrieve(MapAttrAttr.MyPK,this.getFrmID()+"_RDT");
+               String rdt = DataType.getCurrentDateByFormart(mapAttr.getFormatText());
                //说明空白存在
                GEEntityNoName rpt = (GEEntityNoName)ens.get(0) ;
-               rpt.SetValByKey("RDT", DataType.getCurrentDate());
+               rpt.SetValByKey("RDT", rdt);
                if(SystemConfig.getCCBPMRunModel()!=CCBPMRunModel.Single)
                    rpt.SetValByKey("OrgNo",WebUser.getOrgNo());
                rpt.Update();
@@ -1241,7 +1252,9 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                     continue;
                 rpt.SetValByKey(item.toString(), ht.get(item));
             }
-            rpt.SetValByKey("OrgNo",WebUser.getOrgNo());
+            String starter = rpt.GetValStrByKey("Starter");
+            if(DataType.IsNullOrEmpty(starter) == false && starter.equals(WebUser.getNo()))
+                rpt.SetValByKey("OrgNo",WebUser.getOrgNo());
             // log
             JSONObject log = new JSONObject();
             log.put("frmID", this.getFrmID());
@@ -1892,30 +1905,8 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
     {
         try
         {
-            //执行保存.
-            MapData md = new MapData(this.getFrmID());
-            GEEntityNoName rpt = new GEEntityNoName(this.getFrmID(), this.getNo());
-            //rpt = BP.Pub.PubClass.CopyFromRequest(rpt) as GEEntity;
             Hashtable ht = GetMainTableHT();
-
-            for (Object item : ht.keySet()) {
-                if (item == null)
-                    continue;
-                rpt.SetValByKey(item.toString(), ht.get(item));
-            }
-            // 处理变量，这个rpt2有可能会重新查询.
-            GEEntityNoName rpt2 = new GEEntityNoName(this.getFrmID());
-            rpt2.setRow((Row) rpt.getRow().clone());
-            //执行保存前事件
-            ExecEvent.DoFrm(md, EventListFrm.SaveBefore, rpt2, null);
-
-            rpt.setNo(this.getNo());
-            rpt.SetValByKey("EntityState", 2); //设置编辑中.
-            rpt.Update();
-
-            //执行保存后事件
-            ExecEvent.DoFrm(md, EventListFrm.SaveAfter, rpt, null);
-            return "保存成功.";
+            return bp.ccbill.Dev2Interface.MyEnityNoName_Save(this.getFrmID(),this.getNo(),ht,null,null);
         }
         catch (Exception ex)
         {
@@ -2392,6 +2383,11 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         //返回组合
         return bp.tools.Json.DataTableToJson(dt, false);
     }
+    public String Focus_Init() throws Exception {
+        DataTable dt = bp.ccbill.Dev2Interface.DB_Focus(WebUser.getNo());
+        //返回组合
+        return bp.tools.Json.DataTableToJson(dt, false);
+    }
 
     ///#endregion 单据处理.
 
@@ -2685,11 +2681,17 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         qo.AddWhereIn(MapExtAttr.ExtType, "('SearchCol','FieldPopShowDtl')");
         qo.addOrderBy(MapExtAttr.PRI);
         qo.DoQuery();
+        if(mapExts.size() == 0 && showColModel == 1){
+            mattrs.AddEntities(mapttrs);
+            showColModel = 0;
+            frmDict.SetValByKey("ShowColModel",0);
+            frmDict.Update();
+        }
         boolean isHaveTitle = false;
         //获取需要显示的列
         if(showColModel == 1){
             String showCols = frmDict.GetValStringByKey("ShowCols");
-            if(frmDict.getEntityType() == EntityType.FrmEntityNoName){
+           /* if(frmDict.getEntityType() == EntityType.FrmEntityNoName){
                 if(showCols.contains("No")== false){
                     Object tempVar = mapttrs.GetEntityByKey(this.getFrmID() + "_No");
                     MapAttr mapAttr = tempVar instanceof MapAttr ? (MapAttr) tempVar : null;
@@ -2716,7 +2718,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                     if(mapAttr!=null)
                         mattrs.AddEntity(mapAttr);
                 }
-            }
+            }*/
             /*if(showCols.contains("Title")== false){
                 Object tempVar = mapttrs.GetEntityByKey(this.getFrmID() + "_Title");
                 MapAttr mapAttr = tempVar instanceof MapAttr ? (MapAttr) tempVar : null;
@@ -2734,9 +2736,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                     mapAttr.setUIWidth(mapExt.getW());
                     mattrs.AddEntity(mapAttr);
                 }
-
             }
-
         }
 
         List<MapExt> mapextList=mapExts.Tolist();
@@ -3342,34 +3342,108 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
     }
     private int times = 0;
 
+    public final String InitDynamicEntity() throws Exception {
+        String frmID = this.getFrmID();
+        UserRegedit ur = new UserRegedit(WebUser.getNo(), frmID + "_SearchAttrs");
+        MapData md = new MapData(frmID);
+        Entities rptList;
+        if (md.getEntityType() == EntityType.FrmEntityNoName)
+            rptList = new GEEntityNoNames(frmID);
+        else
+            rptList = new GEEntitys(frmID);
+        com.alibaba.fastjson2.JSONObject result = new com.alibaba.fastjson2.JSONObject();
+        String searchResult = this.GetFrmData(md,ur,rptList);
+        com.alibaba.fastjson2.JSONObject list = com.alibaba.fastjson2.JSONObject.parseObject(searchResult);
+        String toolbarConfig = this.Search_ToolBar();
+        com.alibaba.fastjson2.JSONObject toolbar = com.alibaba.fastjson2.JSONObject.parseObject(toolbarConfig);
+
+        // 字段 + 枚举Main
+        String attrConfigStr = this.Search_MapAttr();
+        com.alibaba.fastjson2.JSONObject attrConfig = com.alibaba.fastjson2.JSONObject.parseObject(attrConfigStr);
+        com.alibaba.fastjson2.JSONArray attrs = attrConfig.getJSONArray("Attrs");
+        JSONArray mapExtList = attrConfig.getJSONArray("Sys_MapExt");
+        JSONArray frmMethods = attrConfig.getJSONArray("Frm_Method");
+
+        SysEnumMains enumMainList = new SysEnumMains();
+        enumMainList.RetrieveInSQL(SysEnumAttr.EnumKey, "SELECT UIBindKey FROM Sys_MapAttr WHERE FK_MapData='" + frmID + "' AND LGType=1 ", SysEnumAttr.EnumKey);
+        JSONArray enumMainJSONArr = new JSONArray();
+        for(Entity enumMain: enumMainList) {
+            enumMainJSONArr.add(enumMain.toJsonObject());
+        }
+
+        // 枚举
+        SysEnums enumList = md.getSysEnums();
+        JSONArray enumJSONArr = new JSONArray();
+        for(Entity enumItem: enumList) {
+            enumJSONArr.add(enumItem.toJsonObject());
+        }
+
+        // 附件
+        FrmAttachments frmAttachments = new FrmAttachments();
+        frmAttachments.Retrieve(FrmAttachmentAttr.FK_MapData, frmID);
+        JSONArray athList = new JSONArray();
+        for(Entity ath: frmAttachments){
+            athList.add(ath.toJsonObject());
+        }
+        // end
+        // 全部Attrs，用户过滤时间字段
+        MapAttrs allMapAttrs = new MapAttrs();
+        allMapAttrs.Retrieve("FK_MapData", frmID, "MyDataType");
+        JSONArray dateAttrs = new JSONArray();
+        for (Entity obj : allMapAttrs) {
+            if(obj instanceof MapAttr) {
+                MapAttr attr = (MapAttr) obj;
+                if (attr.getMyDataType() == 7 || attr.getMyDataType() == 6) {
+                    dateAttrs.add(attr.toJsonObject());
+                }
+            }
+        }
+        // 显示字段
+        MapExts showColMapExts = new MapExts();
+        showColMapExts.Retrieve("FK_MapData", frmID, "ExtModel","SearchCol");
+        JSONArray showColJSONArr = new JSONArray();
+        for (Entity obj : showColMapExts) {
+            if (obj instanceof MapExt) {
+                MapExt mapExt = (MapExt) obj;
+                showColJSONArr.add(mapExt.toJsonObject());
+            }
+        }
+        result.put("Attrs", attrs);
+        result.put("DateAttrs", dateAttrs);
+        result.put("ShowCols", showColJSONArr);
+        result.put("DT", list.get("DT"));
+        result.put("UserRegedit", ur.toJsonObject());
+        result.put("MapData", md.toJsonObject());
+        result.put("Toolbar", toolbar);
+        result.put("AthList", athList);
+        result.put("Sys_EnumMain", enumMainJSONArr);
+        result.put("Sys_Enum", enumJSONArr);
+        result.put("Sys_MapExt", mapExtList);
+        result.put("Frm_Method", frmMethods);
+        return result.toJSONString();
+    }
     public final String Search_Init() throws Exception {
+        ///#region 查询语句
+        MapData md = new MapData(this.getFrmID());
+        //取出来查询条件.
+        UserRegedit ur = new UserRegedit(WebUser.getNo(), this.getFrmID() + "_SearchAttrs");
+        Entities rpts = null;
+        if (md.getEntityType() == EntityType.FrmEntityNoName)
+            rpts = new GEEntityNoNames(this.getFrmID());
+        else
+            rpts = new GEEntitys(this.getFrmID());
+        return GetFrmData(md, ur, rpts);
+    }
+    public final String GetFrmData(MapData md, UserRegedit ur, Entities rpts) throws Exception {
         DataSet ds = new DataSet();
         DataTable dt = null;
         try {
-
-            ///#region 查询语句
-            MapData md = new MapData(this.getFrmID());
-
-            //取出来查询条件.
-            UserRegedit ur = new UserRegedit(WebUser.getNo(), this.getFrmID() + "_SearchAttrs");
-
-            Entities rpts = null;
-
-            if (md.getEntityType() == EntityType.FrmEntityNoName)
-                rpts = new GEEntityNoNames(this.getFrmID());
-            else
-                rpts = new GEEntitys(this.getFrmID());
-
             SFDBSrc sfdbSrc = rpts.getNewEntity().getHisDBSrc();
             Attrs attrs = rpts.getNewEntity().getEnMap().getAttrs();
-
             QueryObject qo = new QueryObject(rpts);
             boolean isFirst = true; //是否第一次拼接SQL
-
-
             ///#region 关键字字段.
             String keyWord = ur.getSearchKey();
-
             if (md.GetParaInt(MapDataAttr.IsSearchKey)==1) {
                 Attr attrPK = new Attr();
                 for (Attr attr : attrs) {
@@ -4314,24 +4388,41 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         dt.Columns.Add("DTField",String.class);
         dt.Columns.Add("DTFieldT",String.class);
         dt.Columns.Add("LabField",String.class);
+        dt.Columns.Add("PageTitle",String.class);
+        Menu menu = new Menu();
+        menu.Retrieve(MenuAttr.FrmID,this.getFrmID());
+        if(DataType.IsNullOrEmpty(menu.getName()))
+            menu.setName(mapData.getName());
         dr = dt.NewRow();
         dr.setValue("GroupField", mapData.GetParaString("GroupField"));
         dr.setValue("GroupDefault", mapData.GetParaString("GroupDefault"));
         dr.setValue("DTField",dtField);
         dr.setValue("DTFieldT", dtFiledT);
         dr.setValue("LabField", labField);
+        dr.setValue("PageTitle", menu.getName());
+
         dt.Rows.add(dr);
         ds.Tables.add(dt);
-        //结果的查询
-        String dbSrc = mapData.getDBSrc();
-        if(DataType.IsNullOrEmpty(dbSrc))
-            dbSrc = "local";
+        String srcModel = mapData.GetParaString("DBViewSrcModel","Self");
         String expEn = mapData.getExpEn();
-        if(DataType.IsNullOrEmpty(expEn))
-            return "err@没有设置查询列表的数据源,请联系相关的人员查看配置情况";
-        SFDBSrc sfdbSrc = new SFDBSrc(dbSrc);
-        expEn = bp.sys.Glo.DealExp(expEn,null);
-        dt = sfdbSrc.RunSQLReturnTable(expEn);
+        if(srcModel.equals("Self")){
+            //结果的查询
+            String dbSrc = mapData.getDBSrc();
+            if(DataType.IsNullOrEmpty(dbSrc))
+                dbSrc = "local";
+
+            if(DataType.IsNullOrEmpty(expEn))
+                return "err@没有设置查询列表的数据源,请联系相关的人员查看配置情况";
+            SFDBSrc sfdbSrc = new SFDBSrc(dbSrc);
+            expEn = bp.sys.Glo.DealExp(expEn,null);
+            dt = sfdbSrc.RunSQLReturnTable(expEn);
+        }else{
+            SFSearch sfSearch = new SFSearch();
+            sfSearch.setNo(expEn);
+            if(sfSearch.RetrieveFromDBSources() == 0)
+                return "err@没有获取到查询值为["+expEn+"]的查询";
+            dt = sfSearch.GenerHisDataTable();
+        }
         dt.setTableName("Data");
         if(DataType.IsNullOrEmpty(labContent) == false && DataType.IsNullOrEmpty(labField) == false){
             labContent = "@"+labContent.replace(";","@");

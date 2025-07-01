@@ -42,6 +42,8 @@ public class MenuAttr extends EntityTreeAttr
 	 * vue-router 别名
 	 */
 	public static final String Alias = "Alias";
+
+	public static final String EnableCache = "EnableCache";
 	/**
 	 * path
 	 */
@@ -115,4 +117,5 @@ public class MenuAttr extends EntityTreeAttr
 	public static final String TagInt1 = "TagInt1";
 	public static final String TagInt2 = "TagInt2";
 	public static final String TagInt3 = "TagInt3";
+
 }

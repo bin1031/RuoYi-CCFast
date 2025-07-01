@@ -791,6 +791,9 @@ public class BtnLab extends Entity
 		map.AddBoolean(BtnAttr.SaveEnable, true, "是否启用", true, true);
 		map.SetHelperUrl(BtnAttr.SaveLab, "https://gitee.com/opencc/JFlow/wikis/pages/preview?sort_id=3577137&doc_id=31094"); //增加帮助
 
+		map.AddTBString("AiLab", "AI辅助审核", "AI辅助审核", true, false, 0, 50, 10);
+		map.AddBoolean("AiAssistant", false, "是否启用", true, true);
+
 		map.AddTBString(BtnAttr.CCLab, "抄送", "抄送按钮标签", false, false, 0, 50, 10);
 		map.AddDDLSysEnum(NodeAttr.CCRole, 0, "抄送规则", false, true, NodeAttr.CCRole,
 		 "@0=不能抄送@1=手工抄送@2=自动抄送@3=手工与自动@4=按表单SysCCEmps字段计算@5=在发送前打开抄送窗口");

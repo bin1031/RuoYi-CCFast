@@ -129,6 +129,7 @@ public class Org extends EntityNoName {
         map.AddTBInt("Depts", 0, "部门数", true, true);
         map.AddTBInt("GWFS", 0, "运行中流程", true, true);
         map.AddTBInt("GWFSOver", 0, "结束的流程", true, true);
+        map.AddDDLSysEnum("DataVSetting", 0, "大屏设置", true, true, "DataVSetting", "@0=使用默认@1=自定义");
         map.AddTBInt(OrgAttr.Idx, 0, "排序", true, false);
 
         RefMethod rm = new RefMethod();

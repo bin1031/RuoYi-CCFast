@@ -3,6 +3,8 @@ package bp.en;
 import bp.da.*;
 import bp.difference.SystemConfig;
 
+import java.util.regex.Pattern;
+
 /**
  QueryObject 的摘要说明。
 */
@@ -581,21 +583,84 @@ public class QueryObject
 	}
 
 	private String _orderBy = "";
-	public final void addOrderBy(String attr)
-	{
+	public final void addOrderBy(String attr) throws Exception {
 		if (DataType.IsNullOrEmpty(attr) == true)
+			return;
+        if (this._orderBy.indexOf("ORDER BY") != -1)
+		{
+			if(attr.contains(",")){
+				String[] orderBys = attr.trim().split(",");
+				for(String orderBy : orderBys){
+					this._orderBy += " , " + attr2Field(orderBy);
+				}
+			}
+			else{
+				if (attr.toLowerCase().contains("desc"))
+				{
+					attr = replaceIgnoreCase(attr,"desc","");
+					this._orderBy += " , " + attr2Field(attr.trim())+" DESC";
+				}
+				else if (attr.toLowerCase().contains("asc"))
+				{
+					attr = replaceIgnoreCase(attr,"asc","");
+					this._orderBy += " , " + attr2Field(attr.trim()) + " asc";
+				}
+				else
+					this._orderBy += " , " + attr2Field(attr);
+			}
+
+		}
+		else
+		{
+			if(attr.contains(",")){
+				String[] orderBys = attr.trim().split(",");
+				int i =0;
+				for(String orderBy : orderBys){
+					if(i == 0)
+						this._orderBy = " ORDER BY " + attr2Field(orderBy);
+					else
+						this._orderBy += " , " + attr2Field(orderBy);
+					i++;
+				}
+			}
+			else{
+				if (attr.toLowerCase().contains("desc"))
+				{
+					attr = replaceIgnoreCase(attr,"desc","");
+					this._orderBy = " ORDER BY " + attr2Field(attr.trim()) + " DESC";
+				}
+				else if (attr.toLowerCase().contains("asc"))
+				{
+					attr = replaceIgnoreCase(attr,"asc","");
+					this._orderBy = " ORDER BY "+ attr2Field(attr.trim()) + " asc";
+				}
+				else
+					this._orderBy = " ORDER BY " + attr2Field(attr);
+			}
+		}
+	}
+
+	public final void addOrderByExp(String exp)
+	{
+		if (DataType.IsNullOrEmpty(exp) == true)
 			return;
 
 		if (this._orderBy.indexOf("ORDER BY") != -1)
 		{
-			this._orderBy += " , " + attr;
+			this._orderBy += " , " + exp;
 		}
 		else
 		{
-			this._orderBy = " ORDER BY " + attr;
+			this._orderBy = " ORDER BY " + exp;
 		}
 	}
 
+
+	private final String replaceIgnoreCase(String source, String regex, String replacement) {
+		return Pattern.compile(regex, Pattern.CASE_INSENSITIVE)
+				.matcher(source)
+				.replaceAll(replacement);
+	}
 	/**
 
 	*/

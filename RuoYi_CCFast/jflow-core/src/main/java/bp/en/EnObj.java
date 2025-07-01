@@ -236,7 +236,7 @@ public abstract class EnObj implements Serializable {
             }
 
 
-            if (v == null || v.contains("@") == false) {
+            if ((v == null || v.contains("@") == false) && attr.getDefValType()!=3) {
                 continue;
             }
 

@@ -71,7 +71,8 @@ public class GERptAttr
 	 停留节点
 	*/
 	public static final String FlowEndNode = "FlowEndNode";
-	/** 
+	public static final String FlowEndNodeName = "FlowEndNodeName";
+	/**
 	 父流程WorkID
 	*/
 	public static final String PWorkID = "PWorkID";

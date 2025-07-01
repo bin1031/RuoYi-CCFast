@@ -4,6 +4,8 @@ import bp.da.*;
 import bp.difference.SystemConfig;
 import bp.sys.*;
 import bp.en.*; import bp.en.Map;
+import bp.wf.template.FlowSheet;
+
 import java.util.*;
 import java.time.*;
 
@@ -91,7 +93,7 @@ public class GenerWorkFlow extends Entity
 		}
 
 		//检查数据正确性.
-		if (value.contains(",") == false || value.contains(";") == false)
+		if (value.contains(";") == false)
 		{
 			throw new RuntimeException("err@设置的Sender人员格式不正确，请联系管理员,格式为:No,Name; 您设置的值为:" + value);
 		}
@@ -986,7 +988,14 @@ public class GenerWorkFlow extends Entity
 		}
 		catch (Exception ex)
 		{
-			return "err@" + ex.getMessage();
+			FlowSheet fs = new FlowSheet();
+			try {
+				fs.CheckPhysicsTable();
+				return bp.wf.Dev2Interface.Flow_DoRebackWorkFlow(this.getFlowNo(), this.getWorkID(),
+						Integer.parseInt(nodeID), note,empNo);
+			} catch (Exception e) {
+				return "err@" + ex.getMessage();
+			}
 		}
 	}
 		///#region 重载基类方法

@@ -9,20 +9,20 @@ import bp.wf.Glo;
 
 /**
  消息推送
-*/
+ */
 public class PushMsg extends EntityMyPK
 {
 
-		///#region 基本属性
+	///#region 基本属性
 	/**
 	 流程编号
-	*/
+	 */
 	public final String getFlowNo()
 	{
 		return this.GetValStringByKey(PushMsgAttr.FlowNo);
 	}
 	public final void setFlowNo(String value)
-	 {
+	{
 		this.SetValByKey(PushMsgAttr.FlowNo, value);
 	}
 
@@ -38,25 +38,25 @@ public class PushMsg extends EntityMyPK
 
 	/**
 	 事件
-	*/
+	 */
 	public final String getEventNo()
 	{
 		return this.GetValStringByKey(PushMsgAttr.EventNo);
 	}
 	public final void setEventNo(String value)
-	 {
+	{
 		this.SetValByKey(PushMsgAttr.EventNo, value);
 	}
 
 	/**
-	节点
-	*/
+	 节点
+	 */
 	public final int getNodeID()
 	{
 		return this.GetValIntByKey(PushMsgAttr.NodeID);
 	}
 	public final void setNodeID(int value)
-	 {
+	{
 		this.SetValByKey(PushMsgAttr.NodeID, value);
 	}
 	public final String getPushDoc()  {
@@ -68,7 +68,7 @@ public class PushMsg extends EntityMyPK
 		return s;
 	}
 	public final void setPushDoc(String value)
-	 {
+	{
 		this.SetValByKey(PushMsgAttr.PushDoc, value);
 	}
 	public final String getTag()  {
@@ -80,40 +80,40 @@ public class PushMsg extends EntityMyPK
 		return s;
 	}
 	public final void setTag(String value)
-	 {
+	{
 		this.SetValByKey(PushMsgAttr.Tag, value);
 	}
 
-		///#endregion
+	///#endregion
 
 
-		///#region 事件消息.
+	///#region 事件消息.
 	/**
 	 邮件推送方式
-	*/
+	 */
 	public final int getIsEnableEmail()
 	{
 		return this.GetValIntByKey(PushMsgAttr.IsEnableEmail);
 	}
 	public final void setIsEnableEmail(int value)
-	 {
+	{
 		this.SetValByKey(PushMsgAttr.IsEnableEmail, value);
 	}
 
 	/**
 	 邮件地址
-	*/
+	 */
 	public final String getMailAddress()
 	{
 		return this.GetValStringByKey(PushMsgAttr.MailAddress);
 	}
 	public final void setMailAddress(String value)
-	 {
+	{
 		this.SetValByKey(PushMsgAttr.MailAddress, value);
 	}
 	/**
 	 邮件标题.
-	*/
+	 */
 	public final String getMailTitle()  {
 		String str = this.GetValStrByKey(PushMsgAttr.MailTitle);
 		if (DataType.IsNullOrEmpty(str) == false)
@@ -147,35 +147,35 @@ public class PushMsg extends EntityMyPK
 	}
 	/**
 	 Email节点s
-	*/
+	 */
 	public final String getMailNodes()
 	{
 		return this.GetValStringByKey(PushMsgAttr.MailNodes);
 	}
 	public final void setMailNodes(String value)
-	 {
+	{
 		this.SetValByKey(PushMsgAttr.MailNodes, value);
 	}
 	/**
 	 邮件标题
-	*/
+	 */
 	public final String getMailTitleReal()  {
 		String str = this.GetValStrByKey(PushMsgAttr.MailTitle);
 		return str;
 	}
 	public final void setMailTitleReal(String value)
-	 {
+	{
 		this.SetValByKey(PushMsgAttr.MailTitle, value);
 	}
 	/**
 	 邮件内容
-	*/
+	 */
 	public final String getMailDocReal()
 	{
 		return this.GetValStrByKey(PushMsgAttr.MailDoc);
 	}
 	public final void setMailDocReal(String value)
-	 {
+	{
 		this.SetValByKey(PushMsgAttr.MailDoc, value);
 	}
 	public final String getMailDoc()  {
@@ -264,7 +264,7 @@ public class PushMsg extends EntityMyPK
 	}
 	/**
 	 短信接收人字段
-	*/
+	 */
 	public final String getSMSField()
 	{
 
@@ -275,7 +275,7 @@ public class PushMsg extends EntityMyPK
 
 	}
 	public final void setSMSField(String value)
-	 {
+	{
 		this.SetValByKey(PushMsgAttr.SMSField, value);
 	}
 	public final String getSMSNodes()
@@ -286,7 +286,7 @@ public class PushMsg extends EntityMyPK
 		return str;
 	}
 	public final void setSMSNodes(String value)
-	 {
+	{
 		this.SetValByKey(PushMsgAttr.SMSNodes, value);
 	}
 	public final String getSMSPushModel()
@@ -294,34 +294,34 @@ public class PushMsg extends EntityMyPK
 		return this.GetValStringByKey(PushMsgAttr.SMSPushModel);
 	}
 	public final void setSMSPushModel(String value)
-	 {
+	{
 		this.SetValByKey(PushMsgAttr.SMSPushModel, value);
 	}
 	/**
 	 短信提醒方式
-	*/
+	 */
 	public final int getIsEnableSMS()
 	{
 		return this.GetValIntByKey(PushMsgAttr.IsEnableSMS);
 	}
 	public final void setIsEnableSMS(int value)
-	 {
+	{
 		this.SetValByKey(PushMsgAttr.IsEnableSMS, value);
 	}
 	/**
 	 短信模版内容
-	*/
+	 */
 	public final String getSMSDocReal()  {
 		String str = this.GetValStrByKey(PushMsgAttr.SMSDoc);
 		return str;
 	}
 	public final void setSMSDocReal(String value)
-	 {
+	{
 		this.SetValByKey(PushMsgAttr.SMSDoc, value);
 	}
 	/**
 	 短信模版内容
-	*/
+	 */
 	public final String getSMSDoc()  {
 		String str = this.GetValStrByKey(PushMsgAttr.SMSDoc);
 		if (DataType.IsNullOrEmpty(str) == false)
@@ -359,23 +359,23 @@ public class PushMsg extends EntityMyPK
 		return str;
 	}
 	public final void setSMSDoc(String value)
-	 {
+	{
 		this.SetValByKey(PushMsgAttr.SMSDoc, value);
 	}
 	/**
 	 按照指定的SQL
-	*/
+	 */
 	public final String getBySQL()
 	{
 		return this.GetValStrByKey(PushMsgAttr.BySQL);
 	}
 	public final void setBySQL(String value)
-	 {
+	{
 		this.SetValByKey(PushMsgAttr.BySQL, value);
 	}
 	/**
 	 发送给指定的人员，人员之间以逗号分割
-	*/
+	 */
 	public final String getByEmps()
 	{
 		String str =  this.GetValStrByKey(PushMsgAttr.ByEmps);
@@ -384,22 +384,22 @@ public class PushMsg extends EntityMyPK
 		return str;
 	}
 	public final void setByEmps(String value)
-	 {
+	{
 		this.SetValByKey(PushMsgAttr.ByEmps, value);
 	}
 
-		///#endregion
+	///#endregion
 
 
-		///#region 构造方法
+	///#region 构造方法
 	/**
 	 消息推送
-	*/
+	 */
 	public PushMsg()  {
 	}
 	/**
 	 重写基类方法
-	*/
+	 */
 	@Override
 	public bp.en.Map getEnMap() {
 		if (this.get_enMap() != null)
@@ -452,14 +452,14 @@ public class PushMsg extends EntityMyPK
 		return this.get_enMap();
 	}
 
-		///#endregion
+	///#endregion
 
 
 	/**
 	 生成提示信息.
 
 	 @return
-	*/
+	 */
 	private String generAlertMessage = null;
 	/**
 	 执行消息发送
@@ -470,25 +470,24 @@ public class PushMsg extends EntityMyPK
 	 param objs 发送返回对象
 	 param jumpToNode 跳转到的节点
 	 @return 执行成功的消息
-	*/
+	 */
 
 	public final String DoSendMessage(Node currNode, Entity en, String atPara, SendReturnObjs objs, Node jumpToNode) throws Exception {
-		return DoSendMessage(currNode, en, atPara, objs, jumpToNode, null);
+		return DoSendMessage(currNode, en, atPara, objs, jumpToNode, null, Long.parseLong(en.getPKVal().toString()));
 	}
 
 	public final String DoSendMessage(Node currNode, Entity en, String atPara, SendReturnObjs objs) throws Exception {
-		return DoSendMessage(currNode, en, atPara, objs, null, null);
+		return DoSendMessage(currNode, en, atPara, objs, null, null, Long.parseLong(en.getPKVal().toString()));
 	}
 
-//ORIGINAL LINE: public string DoSendMessage(Node currNode, Entity en, string atPara, SendReturnObjs objs, Node jumpToNode = null, string jumpToEmps = null)
-	public final String DoSendMessage(Node currNode, Entity en, String atPara, SendReturnObjs objs, Node jumpToNode, String jumpToEmps) throws Exception {
+	public final String DoSendMessage(Node currNode, Entity en, String atPara, SendReturnObjs objs, Node jumpToNode, String jumpToEmps,long workID) throws Exception {
 		if (en == null)
 		{
 			return "";
 		}
 
 
-			///#region 处理参数.
+		///#region 处理参数.
 		Row r = en.getRow();
 		try
 		{
@@ -517,19 +516,19 @@ public class PushMsg extends EntityMyPK
 		}
 
 		//生成标题.
-		long workid = Long.parseLong(en.getPKVal().toString());
+		long workid = workID;
 		String title = "标题";
 		if (en.getRow().containsKey("Title") == true)
 		{
 			title = en.GetValStringByKey("Title"); // 获得工作标题.
 			if (DataType.IsNullOrEmpty(title))
 			{
-				title = DBAccess.RunSQLReturnStringIsNull("SELECT Title FROM WF_GenerWorkFlow WHERE WorkID=" + en.getPKVal(), "标题");
+				title = DBAccess.RunSQLReturnStringIsNull("SELECT Title FROM WF_GenerWorkFlow WHERE WorkID=" + workID, "标题");
 			}
 		}
 		else
 		{
-			title = DBAccess.RunSQLReturnStringIsNull("SELECT Title FROM WF_GenerWorkFlow WHERE WorkID=" + en.getPKVal(), "标题");
+			title = DBAccess.RunSQLReturnStringIsNull("SELECT Title FROM WF_GenerWorkFlow WHERE WorkID=" + workID, "标题");
 		}
 
 		//生成URL.
@@ -552,7 +551,7 @@ public class PushMsg extends EntityMyPK
 		openWorkURl = openWorkURl.replace("//", "/");
 		openWorkURl = openWorkURl.replace("http:/", "http://");
 
-			///#endregion
+		///#endregion
 
 		// 有可能是退回信息. 翻译.
 		if (jumpToEmps == null)
@@ -581,7 +580,7 @@ public class PushMsg extends EntityMyPK
 	 param objs 发送返回的对象
 	 param r 表单数据HashTable
 	 @return
-	*/
+	 */
 	private String SendMessage(String title, Entity en, Node currNode, long workid, String jumpToEmps, String openUrl, SendReturnObjs objs, Row r) throws Exception {
 
 		String atParas = "@FK_Flow=" + currNode.getFlowNo() + "@WorkID=" + workid + "@NodeID=" + currNode.getNodeID() + "@FK_Node=" + currNode.getNodeID();
@@ -589,15 +588,15 @@ public class PushMsg extends EntityMyPK
 		String mailTitle = this.getMailTitle(); // 邮件标题.
 		String smsDoc = this.getSMSDoc(); //消息模板.
 
-			///#region 邮件标题
+		///#region 邮件标题
 		mailTitle = this.getMailTitle();
 		mailTitle = mailTitle.replace("{Title}", title);
 		mailTitle = mailTitle.replace("@WebUser.No", WebUser.getNo());
 		mailTitle = mailTitle.replace("@WebUser.Name", WebUser.getName());
 
-			///#endregion 邮件标题
+		///#endregion 邮件标题
 
-			///#region  处理消息内容
+		///#region  处理消息内容
 		smsDoc = smsDoc.replace("{Title}", title);
 		smsDoc = smsDoc.replace("{FlowName}", currNode.getFlowName());
 		smsDoc = smsDoc.replace("{NodeName}", currNode.getName());
@@ -631,10 +630,10 @@ public class PushMsg extends EntityMyPK
 			}
 		}
 
-			///#endregion 处理消息内容
+		///#endregion 处理消息内容
 
 		String toEmpIDs = "";
-			///#region 表单字段作为接受人
+		///#region 表单字段作为接受人
 		if (this.getPushWayNo().equals("Field")==true)
 		{
 			/*从字段里取数据. */
@@ -648,10 +647,10 @@ public class PushMsg extends EntityMyPK
 			return "@已向:{" + toEmp + "}发送提醒信息.";
 		}
 
-			///#endregion 表单字段作为接受人
+		///#endregion 表单字段作为接受人
 
 
-			///#region 如果发送给指定的节点处理人,就计算出来直接退回,任何方式的处理人都是一致的.
+		///#region 如果发送给指定的节点处理人,就计算出来直接退回,任何方式的处理人都是一致的.
 		if (this.getPushWayNo().equals("NodeWorker")==true)
 		{
 			/*如果向指定的字段作为发送邮件的对象, 从字段里取数据. */
@@ -695,10 +694,10 @@ public class PushMsg extends EntityMyPK
 			return "@已向:{" + toEmpIDs + "}发送了短消息提醒.";
 		}
 
-			///#endregion 如果发送给指定的节点处理人, 就计算出来直接退回, 任何方式的处理人都是一致的.
+		///#endregion 如果发送给指定的节点处理人, 就计算出来直接退回, 任何方式的处理人都是一致的.
 
 
-			///#region 按照SQL计算
+		///#region 按照SQL计算
 		if (this.getPushWayNo().equals("BySQL")==true)
 		{
 			String bySQL = this.getBySQL();
@@ -756,9 +755,9 @@ public class PushMsg extends EntityMyPK
 				toEmpIDs += empName + ",";
 			}
 		}
-			///#endregion 按照SQL计算
+		///#endregion 按照SQL计算
 
-			///#region 发送给指定的接收人
+		///#region 发送给指定的接收人
 		if (this.getPushWayNo().equals("SpecEmpNo") == true)
 		{
 			if (DataType.IsNullOrEmpty(this.getByEmps()) == true)
@@ -787,10 +786,10 @@ public class PushMsg extends EntityMyPK
 			}
 		}
 
-			///#endregion 发送给指定的接收人
+		///#endregion 发送给指定的接收人
 
 
-			///#region 发送给流程发起人
+		///#region 发送给流程发起人
 		if (this.getPushWayNo().equals("Starter") == true)
 		{
 			String starter=WebUser.getNo();
@@ -809,155 +808,155 @@ public class PushMsg extends EntityMyPK
 			//处理短消息.
 			toEmpIDs += starterName + ",";
 		}
-			///#endregion 发送给流程发起人
-			///#region 不同的消息事件，接收人不同的处理
+		///#endregion 发送给流程发起人
+		///#region 不同的消息事件，接收人不同的处理
 
-				///#region 工作到达、退回、移交、撤销
-			if ((this.getEventNo().equals(EventListNode.WorkArrive) || this.getEventNo().equals(EventListNode.ReturnAfter) || this.getEventNo().equals(EventListNode.ShitAfter) || this.getEventNo().equals(EventListNode.UndoneAfter)) && DataType.IsNullOrEmpty(jumpToEmps) == false)
+		///#region 工作到达、退回、移交、撤销
+		if ((this.getEventNo().equals(EventListNode.WorkArrive) || this.getEventNo().equals(EventListNode.ReturnAfter) || this.getEventNo().equals(EventListNode.ShitAfter) || this.getEventNo().equals(EventListNode.UndoneAfter)) && DataType.IsNullOrEmpty(jumpToEmps) == false)
+		{
+			/*当前节点的处理人.*/
+			toEmpIDs = jumpToEmps;
+			String[] myEmpStrs = toEmpIDs.split("[,]", -1);
+			for (String empNo : myEmpStrs)
 			{
-				/*当前节点的处理人.*/
-				toEmpIDs = jumpToEmps;
-				String[] myEmpStrs = toEmpIDs.split("[,]", -1);
-				for (String empNo : myEmpStrs)
+				if (DataType.IsNullOrEmpty(empNo))
 				{
-					if (DataType.IsNullOrEmpty(empNo))
-					{
-						continue;
-					}
-
-					// 因为要发给不同的人，所有需要clone 一下，然后替换发送.
-					Object tempVar5 = smsDoc;
-					String smsDocReal = tempVar5 instanceof String ? (String)tempVar5 : null;
-					smsDocReal = smsDocReal.replace("{EmpStr}", empNo);
-					openUrl = openUrl.replace("{EmpStr}", empNo);
-
-					Dev2Interface.Port_SendMessage(empNo, smsDocReal, mailTitle, this.getEventNo(), "WKAlt" + currNode.getNodeID() + "_" + workid, WebUser.getNo(), openUrl, this.getSMSPushModel(), workid, null, atParas);
+					continue;
 				}
-				return "@已向:{" + toEmpIDs + "}发送提醒信息.";
+
+				// 因为要发给不同的人，所有需要clone 一下，然后替换发送.
+				Object tempVar5 = smsDoc;
+				String smsDocReal = tempVar5 instanceof String ? (String)tempVar5 : null;
+				smsDocReal = smsDocReal.replace("{EmpStr}", empNo);
+				openUrl = openUrl.replace("{EmpStr}", empNo);
+
+				Dev2Interface.Port_SendMessage(empNo, smsDocReal, mailTitle, this.getEventNo(), "WKAlt" + currNode.getNodeID() + "_" + workid, WebUser.getNo(), openUrl, this.getSMSPushModel(), workid, null, atParas);
 			}
+			return "@已向:{" + toEmpIDs + "}发送提醒信息.";
+		}
 
-				///#endregion 工作到达、退回、移交、撤销
+		///#endregion 工作到达、退回、移交、撤销
 
 
-				///#region 节点发送成功后
-			if (this.getEventNo().equals(EventListNode.SendSuccess) && objs != null && objs.getVarAcceptersID() != null)
+		///#region 节点发送成功后
+		if (this.getEventNo().equals(EventListNode.SendSuccess) && objs != null && objs.getVarAcceptersID() != null)
+		{
+			/*如果向接受人发送消息.*/
+			toEmpIDs = objs.getVarAcceptersID();
+			String toEmpNames = objs.getVarAcceptersName();
+			String[] myEmpStrs = toEmpIDs.split("[,]", -1);
+			for (String empNo : myEmpStrs)
 			{
-				/*如果向接受人发送消息.*/
-				toEmpIDs = objs.getVarAcceptersID();
-				String toEmpNames = objs.getVarAcceptersName();
-				String[] myEmpStrs = toEmpIDs.split("[,]", -1);
-				for (String empNo : myEmpStrs)
+				if (DataType.IsNullOrEmpty(empNo))
 				{
-					if (DataType.IsNullOrEmpty(empNo))
-					{
-						continue;
-					}
-
-					// 因为要发给不同的人，所有需要clone 一下，然后替换发送.
-					Object tempVar6 = smsDoc;
-					String smsDocReal = tempVar6 instanceof String ? (String)tempVar6 : null;
-					smsDocReal = smsDocReal.replace("{EmpStr}", empNo);
-					openUrl = openUrl.replace("{EmpStr}", empNo);
-					Dev2Interface.Port_SendMessage(empNo, smsDocReal, mailTitle, this.getEventNo(), "WKAlt" + objs.getVarToNodeID() + "_" + workid, WebUser.getNo(), openUrl, this.getSMSPushModel(), workid, null, atParas);
-
+					continue;
 				}
-				return "@已向:{" + toEmpNames + "}发送提醒信息.";
+
+				// 因为要发给不同的人，所有需要clone 一下，然后替换发送.
+				Object tempVar6 = smsDoc;
+				String smsDocReal = tempVar6 instanceof String ? (String)tempVar6 : null;
+				smsDocReal = smsDocReal.replace("{EmpStr}", empNo);
+				openUrl = openUrl.replace("{EmpStr}", empNo);
+				Dev2Interface.Port_SendMessage(empNo, smsDocReal, mailTitle, this.getEventNo(), "WKAlt" + objs.getVarToNodeID() + "_" + workid, WebUser.getNo(), openUrl, this.getSMSPushModel(), workid, null, atParas);
+
 			}
+			return "@已向:{" + toEmpNames + "}发送提醒信息.";
+		}
 
-				///#endregion 节点发送成功后
+		///#endregion 节点发送成功后
 
 
-				///#region 流程结束后、流程删除后
-			if (this.getEventNo().equals(EventListFlow.FlowOverAfter) || this.getEventNo().equals(EventListFlow.AfterFlowDel))
+		///#region 流程结束后、流程删除后
+		if (this.getEventNo().equals(EventListFlow.FlowOverAfter) || this.getEventNo().equals(EventListFlow.AfterFlowDel))
+		{
+			/*向所有参与人发送消息. */
+			DataTable dt = DBAccess.RunSQLReturnTable("SELECT Emps,TodoEmps FROM WF_GenerWorkFlow WHERE WorkID=" + workid);
+			if (dt.Rows.size() == 0)
 			{
-				/*向所有参与人发送消息. */
-				DataTable dt = DBAccess.RunSQLReturnTable("SELECT Emps,TodoEmps FROM WF_GenerWorkFlow WHERE WorkID=" + workid);
-				if (dt.Rows.size() == 0)
+				return "";
+			}
+			String empsStrs = "";
+			for (DataRow dr : dt.Rows)
+			{
+				empsStrs += dr.getValue("Emps");
+				String todoEmps = dr.getValue("TodoEmps").toString();
+				if (DataType.IsNullOrEmpty(todoEmps) == false)
 				{
-					return "";
-				}
-				String empsStrs = "";
-				for (DataRow dr : dt.Rows)
-				{
-					empsStrs += dr.getValue("Emps");
-					String todoEmps = dr.getValue("TodoEmps").toString();
-					if (DataType.IsNullOrEmpty(todoEmps) == false)
+					String[] strs = todoEmps.split("[;]", -1);
+					todoEmps = "";
+					for (String str : strs)
 					{
-						String[] strs = todoEmps.split("[;]", -1);
-						todoEmps = "";
-						for (String str : strs)
+						if (DataType.IsNullOrEmpty(str) == true || empsStrs.contains(str) == true)
 						{
-							if (DataType.IsNullOrEmpty(str) == true || empsStrs.contains(str) == true)
-							{
-								continue;
-							}
-							empsStrs += str.split("[,]", -1)[0] + "@";
+							continue;
 						}
+						empsStrs += str.split("[,]", -1)[0] + "@";
 					}
 				}
-				String[] myEmpStrs = empsStrs.split("[@]", -1);
-				String empNo = "";
-				for (String str : myEmpStrs)
-				{
-					if (DataType.IsNullOrEmpty(str))
-					{
-						continue;
-					}
-
-					empNo = str;
-					if (str.indexOf(",") != -1)
-					{
-						empNo = str.split("[,]", -1)[0];
-					}
-
-					// 因为要发给不同的人，所有需要clone 一下，然后替换发送.
-					Object tempVar7 = smsDoc;
-					String smsDoccReal = tempVar7 instanceof String ? (String)tempVar7 : null;
-					smsDoccReal = smsDoccReal.replace("{EmpStr}", empNo);
-					openUrl = openUrl.replace("{EmpStr}", empNo);
-					//发送消息
-					Dev2Interface.Port_SendMessage(empNo, smsDoccReal, mailTitle, this.getEventNo(), "WKAlt" + currNode.getNodeID() + "_" + workid, WebUser.getNo(), openUrl, this.getSMSPushModel(), workid, null, atParas);
-				}
-				return "@已向:{" + empsStrs + "}发送提醒信息.";
 			}
-
-				///#endregion 流程结束后、流程删除后
-
-
-				///#region 节点预警、逾期
-			if (this.getEventNo().equals(EventListNode.NodeWarning) || this.getEventNo().equals(EventListNode.NodeOverDue))
+			String[] myEmpStrs = empsStrs.split("[@]", -1);
+			String empNo = "";
+			for (String str : myEmpStrs)
 			{
-				//获取当前节点的接收人
-				GenerWorkFlow gwf = new GenerWorkFlow(workid);
-				String[] myEmpStrs = gwf.getTodoEmps().split("[;]", -1);
-				for (String emp : myEmpStrs)
+				if (DataType.IsNullOrEmpty(str))
 				{
-					if (DataType.IsNullOrEmpty(emp))
-					{
-						continue;
-					}
-					String[] empA = emp.split("[,]", -1);
-					if (DataType.IsNullOrEmpty(empA[0]) == true || WebUser.getNo().equals(empA[0]))
-					{
-						continue;
-					}
-					// 因为要发给不同的人，所有需要clone 一下，然后替换发送.
-					Object tempVar8 = smsDoc;
-					String smsDocReal = tempVar8 instanceof String ? (String)tempVar8 : null;
-					smsDocReal = smsDocReal.replace("{EmpStr}", empA[0]);
-					openUrl = openUrl.replace("{EmpStr}", empA[0]);
-					Dev2Interface.Port_SendMessage(empA[0], smsDocReal, mailTitle, this.getEventNo(), "WKAlt" + currNode.getNodeID() + "_" + workid, WebUser.getNo(), openUrl, this.getSMSPushModel(), workid, null, atParas);
+					continue;
 				}
-			}
-				///#endregion 节点预警、逾期
 
-			///#endregion 不同的消息事件，接收人不同的处理
+				empNo = str;
+				if (str.indexOf(",") != -1)
+				{
+					empNo = str.split("[,]", -1)[0];
+				}
+
+				// 因为要发给不同的人，所有需要clone 一下，然后替换发送.
+				Object tempVar7 = smsDoc;
+				String smsDoccReal = tempVar7 instanceof String ? (String)tempVar7 : null;
+				smsDoccReal = smsDoccReal.replace("{EmpStr}", empNo);
+				openUrl = openUrl.replace("{EmpStr}", empNo);
+				//发送消息
+				Dev2Interface.Port_SendMessage(empNo, smsDoccReal, mailTitle, this.getEventNo(), "WKAlt" + currNode.getNodeID() + "_" + workid, WebUser.getNo(), openUrl, this.getSMSPushModel(), workid, null, atParas);
+			}
+			return "@已向:{" + empsStrs + "}发送提醒信息.";
+		}
+
+		///#endregion 流程结束后、流程删除后
+
+
+		///#region 节点预警、逾期
+		if (this.getEventNo().equals(EventListNode.NodeWarning) || this.getEventNo().equals(EventListNode.NodeOverDue))
+		{
+			//获取当前节点的接收人
+			GenerWorkFlow gwf = new GenerWorkFlow(workid);
+			String[] myEmpStrs = gwf.getTodoEmps().split("[;]", -1);
+			for (String emp : myEmpStrs)
+			{
+				if (DataType.IsNullOrEmpty(emp))
+				{
+					continue;
+				}
+				String[] empA = emp.split("[,]", -1);
+				if (DataType.IsNullOrEmpty(empA[0]) == true || WebUser.getNo().equals(empA[0]))
+				{
+					continue;
+				}
+				// 因为要发给不同的人，所有需要clone 一下，然后替换发送.
+				Object tempVar8 = smsDoc;
+				String smsDocReal = tempVar8 instanceof String ? (String)tempVar8 : null;
+				smsDocReal = smsDocReal.replace("{EmpStr}", empA[0]);
+				openUrl = openUrl.replace("{EmpStr}", empA[0]);
+				Dev2Interface.Port_SendMessage(empA[0], smsDocReal, mailTitle, this.getEventNo(), "WKAlt" + currNode.getNodeID() + "_" + workid, WebUser.getNo(), openUrl, this.getSMSPushModel(), workid, null, atParas);
+			}
+		}
+		///#endregion 节点预警、逾期
+
+		///#endregion 不同的消息事件，接收人不同的处理
 
 		return "";
 	}
 	/**
 	 发送短信到其它节点的处理人.
-	*/
+	 */
 	private void SendShortMessageToSpecNodeWorks()  {
 	}
 	@Override

@@ -560,7 +560,7 @@ public class Install {
             if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL) {
                 sqlscript += "Age integer,";
                 sqlscript += "XB integer,";
-                sqlscript += "ZZMM integer,";
+                sqlscript += "ZZMM integer";
             } else {
                 sqlscript += "Age int(11),";
                 sqlscript += "XB int(11),";

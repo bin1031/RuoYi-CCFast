@@ -4,14 +4,13 @@ import bp.da.*;
 import bp.difference.handler.CommonFileUtils;
 import bp.difference.handler.CommonUtils;
 import bp.sys.*;
-import bp.tools.DateUtils;
-import bp.tools.Encodes;
-import bp.tools.JflowThreadPoolTaskExecutor;
-import bp.tools.Word2PdfUtil;
+import bp.tools.*;
 import bp.web.*;
 import bp.port.*;
 import bp.en.*;
 import bp.wf.Glo;
+import bp.wf.Node;
+import bp.wf.NodeType;
 import bp.wf.data.*;
 import bp.wf.template.*;
 import bp.wf.dts.*;
@@ -22,29 +21,93 @@ import bp.wf.template.Printer.FrmPrintTemplates;
 import bp.wf.template.sflow.*;
 import bp.wf.template.frm.*;
 import bp.wf.*;
-import com.sun.jna.platform.win32.Advapi32Util;
-import com.sun.jna.platform.win32.WinReg;
+import com.aspose.words.*;
+import org.apache.poi.xwpf.usermodel.*;
+import org.apache.poi.xwpf.usermodel.ParagraphAlignment;
+import org.openxmlformats.schemas.wordprocessingml.x2006.main.*;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
+
 import javax.servlet.http.HttpServletRequest;
-import java.net.URLEncoder;
+import java.math.BigInteger;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Paths;
 import java.text.SimpleDateFormat;
 import java.util.*;
 import java.io.*;
 import java.time.*;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.*;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 /**
  页面功能实体
  */
 public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 {
+	 //#region 智能审批.
+	/**
+	 * AI辅助审批
+	 * @return
+	 */
+	public String Check_AI() throws Exception {
 
+     	//#region 1.组织数据.
+		//组织数据.
+		DataSet ds = new DataSet();
+
+		//提供接口信息.
+		Nodes nds = new Nodes(this.getFlowNo());
+		ds.Tables.add(nds.ToDataTableField("NDs"));
+
+		//Track信息.
+		String sql = "SELECT * FROM ND"+Integer.parseInt(this.getFlowNo())+"Track WHERE WorkID="+this.getWorkID();
+		DataTable dtTrack = DBAccess.RunSQLReturnTable(sql);
+		dtTrack.TableName = "Track";
+		ds.Tables.add(dtTrack);
+
+		Node nd = new Node(this.getNodeID());
+		Work wk = nd.getHisWork();
+		wk.setOID(this.getWorkID());
+		wk.Retrieve();
+		ds.Tables.add(wk.ToDataTableField("MainTable"));
+
+		DataTable dt = new DataTable();
+		dt.TableName = "SysInfo";
+		dt.Columns.Add("Note");
+		dt.Columns.Add("WorkID");
+		dt.Columns.Add("FlowNo");
+		dt.Columns.Add("NodeID");
+		dt.Columns.Add("UserNo");
+		dt.Columns.Add("UserName");
+		dt.Columns.Add("UserDept");
+		dt.Columns.Add("UserToken");
+
+		DataRow dr = dt.NewRow();
+		dr.setValue(0,this.GetRequestVal("Note"));
+		dr.setValue(1,this.getWorkID());
+		dr.setValue(2,this.getFlowNo());
+		dr.setValue(3,this.getNodeID());
+		dr.setValue(4,WebUser.getNo());
+		dr.setValue(5,WebUser.getName());
+		dr.setValue(6,WebUser.getDeptNo());
+		dr.setValue(7,WebUser.getToken());
+		dt.Rows.add(dr);
+		ds.Tables.add(dt);
+		String json = bp.tools.Json.ToJson(ds);
+     	//#endregion 组织数据.
+
+		 //#region 2.调用AI.
+
+		// #endregion .
+
+		String checkNote = "审批建议如下:xxxxx";
+
+		return checkNote;
+	}
+ 	//#endregion 智能审批.
 	//#region 冻结.
 	/// <summary>
 	/// 执行冻结.
@@ -293,6 +356,416 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 
 
+	public String GenerBlankTemplate_Rtf()
+	{
+		try
+		{
+			XWPFDocument doc = new XWPFDocument();
+
+
+			MapData md = new MapData(this.getFrmID());
+			MapDtls dtls = new MapDtls(this.getFrmID());
+			MapAttrs attrs = new MapAttrs(this.getFrmID());
+			GroupFields gfs = new GroupFields();
+
+			gfs.Retrieve("FrmID", this.getFrmID(), "Idx");
+
+			//表单名称.
+			int tableCol = md.getTableCol() == 0 ? 4 : 6;
+			String labPostion = md.GetParaString("LabelPosition", "left");
+			String labAlign = md.GetParaString("LabelAlign", "left");
+			// 添加一级标题
+			XWPFParagraph title = doc.createParagraph();
+			title.setAlignment(ParagraphAlignment.CENTER);
+			XWPFRun titleRun = title.createRun();
+			titleRun.setBold(true);
+			titleRun.setFontSize(18);
+			titleRun.setText(md.getName());
+
+			XWPFTable table = doc.createTable();
+			// 设置表格整体宽度为100%页面宽度
+			CTTblPr tblPr = table.getCTTbl().getTblPr();
+			CTTblWidth tblWidth = tblPr.addNewTblW();
+			tblWidth.setType(STTblWidth.PCT); // 使用百分比单位
+			tblWidth.setW(BigInteger.valueOf(5000));
+
+			XWPFTableRow row = table.getRow(0);
+			row.setHeight(0);  // 设置行高为0实现视觉隐藏
+			row.getCtRow().getTrPr().addNewTrHeight().setVal(BigInteger.ZERO);
+			//row.getCtRow().addNewTrPr().addNewHidden().setVal(STOnOff.TRUE);
+			XWPFTableCell cell = null;
+			for (int i=0; i<24; i++){
+				if(i == 0) cell = row.getCell(0);
+				else cell = row.createCell();
+				CTTcPr tcPr = cell.getCTTc().addNewTcPr();
+				// 设置单元格宽度（百分比）
+				CTTblWidth cellWidth = tcPr.addNewTcW();
+				cellWidth.setType(STTblWidth.PCT);
+				CTTcBorders borders = tcPr.isSetTcBorders() ? tcPr.getTcBorders() : tcPr.addNewTcBorders();
+				borders.addNewTop().setVal(STBorder.NIL);
+				borders.addNewLeft().setVal(STBorder.NIL);
+				//borders.addNewBottom().setVal(STBorder.NIL);
+				borders.addNewRight().setVal(STBorder.NIL);
+				// 设置列宽比例：25%, 25%, 25%, 25%
+				BigInteger width = BigInteger.valueOf(208); // 1250 = 25% (1250/5000)
+				cellWidth.setW(width);
+			}
+
+			XWPFTableRow tableRow = null;
+			XWPFTableRow nextRow = null;
+			XWPFTableCell tableCell = null;
+			XWPFTableCell nextCell = null;
+
+			int realSpan = 0;
+			for(GroupField gf : gfs.ToJavaList())
+			{
+
+				int colIdx = 0; //运动到列.
+				//如果是从表.
+				if (gf.getCtrlType().equals("Dtl") == true)
+				{
+					//分组标签
+					GenerBlankTemplate_Rtf_AddGroup(table,gf.getLab());
+					for(MapDtl dtl : dtls.ToJavaList())
+					{
+						if (gf.getCtrlID().equals(dtl.getNo()) == false)
+							continue;
+						tableRow = table.createRow();
+						XWPFTableCell hostCell = tableRow.getCell(0);
+						mergeCellsHorizontally(tableRow,hostCell,0,24);
+
+						this.GenerBlankTemplate_Rtf_AddDtl(dtl,hostCell);
+					}
+					continue;
+				}
+				//如果是字段.
+				if (DataType.IsNullOrEmpty(gf.getCtrlType()) == true)
+				{
+					int totalSpan = 0;
+					boolean isDropTR = true;
+					GenerBlankTemplate_Rtf_AddGroup(table,gf.getLab());
+					if(labPostion.toLowerCase().equals("top") == false)
+						tableRow = table.createRow();
+					realSpan = 0;
+					isDropTR = false;
+					for(MapAttr attr : attrs.ToJavaList())
+					{
+						//处理隐藏字段
+						if (attr.getUIVisible() == false || attr.getGroupID() != gf.getOID())
+							continue;
+
+						int[] tl = computedCols(attr, tableCol, labPostion);
+
+						if (labPostion.toLowerCase().equals("top"))
+						{
+							totalSpan += tl[0];
+							if (totalSpan > 24)
+							{
+								totalSpan = tl[0];
+								realSpan = 0;
+							}
+							if(realSpan == 0 ){
+								tableRow = table.createRow();
+								nextRow = table.createRow();
+							}
+							tableCell = tableRow.getCell(realSpan);
+							tableCell.setText(attr.getName());
+							mergeCellsHorizontally(tableRow,tableCell,realSpan,tl[0]);
+
+							nextCell = nextRow.getCell(realSpan);
+							nextCell.setText("<"+attr.getKeyOfEn()+">");
+							mergeCellsHorizontally(nextRow,nextCell,realSpan,tl[0]);
+							if (totalSpan == 24){
+								totalSpan = 0;
+								realSpan = 0;
+								continue;
+							}
+
+							realSpan++;
+							continue;
+						}
+						if (tl[0]== 24 || (tl[0] + tl[1] == 24))
+						{
+							if (totalSpan != 0)
+							{
+								tableCell = tableRow.getCell(realSpan);
+								tableCell.setText("");
+								mergeCellsHorizontally(tableRow,tableCell,realSpan,24-totalSpan);
+								realSpan = 0;
+							}
+							if(tl[0] == 24)
+							{
+								realSpan =0;
+								tableRow = table.createRow();
+								tableCell = tableRow.getCell(0);
+								tableCell.setText(attr.getName());
+								mergeCellsHorizontally(tableRow,tableCell,0,24);
+								tableRow = table.createRow();
+								tableCell = tableRow.getCell(0);
+								tableCell.setText("<"+attr.getKeyOfEn()+">");
+								mergeCellsHorizontally(tableRow,tableCell,0,24);
+							}
+							else
+							{
+								tableRow = table.createRow();
+								tableCell = tableRow.getCell(0);
+								tableCell.setText(attr.getName());
+								mergeCellsHorizontally(tableRow,tableCell,0,tl[0]);
+								tableCell = tableRow.getCell(1);
+								tableCell.setText("<"+attr.getKeyOfEn()+">");
+								mergeCellsHorizontally(tableRow,tableCell,1,tl[1]);
+
+							}
+							totalSpan = 0;
+							realSpan = 0;
+							isDropTR = true;
+							continue;
+						}
+						totalSpan += tl[0] + tl[1];
+						if (totalSpan > 24)
+						{
+							tableCell = tableRow.getCell(realSpan);
+							mergeCellsHorizontally(tableRow,tableCell,realSpan,24-(totalSpan-tl[0] - tl[1]));
+							totalSpan = tl[0] + tl[1];
+							isDropTR = true;
+							realSpan = 0;
+						}
+
+						if (isDropTR == true)
+						{
+							tableRow = table.createRow();
+							tableCell = tableRow.getCell(0);
+							tableCell.setText(attr.getName());
+							mergeCellsHorizontally(tableRow,tableCell,0,tl[0]);
+							tableCell = tableRow.getCell(1);
+							tableCell.setText("<"+attr.getKeyOfEn()+">");
+							mergeCellsHorizontally(tableRow,tableCell,1,tl[1]);
+							realSpan=2;
+							isDropTR = false;
+							continue;
+						}
+
+						if (isDropTR == false)
+						{
+
+							if(realSpan == 0)
+								tableCell = tableRow.getCell(0);
+							else
+								tableCell = tableRow.getCell(realSpan);
+							tableCell.setText(attr.getName());
+							mergeCellsHorizontally(tableRow,tableCell,realSpan,tl[0]);
+							realSpan++;
+							tableCell = tableRow.getCell(realSpan);
+							tableCell.setText("<"+attr.getKeyOfEn()+">");
+							mergeCellsHorizontally(tableRow,tableCell,realSpan,tl[1]);
+						}
+						if (totalSpan == 24){
+							totalSpan = 0;
+							realSpan = 0;
+							isDropTR = true;
+							continue;
+						}
+						realSpan++;
+					}
+					if(totalSpan != 0){
+						if(labPostion.toLowerCase().equals("top")==false){
+							tableCell = tableRow.getCell(realSpan);
+							tableCell.setText("");
+							mergeCellsHorizontally(tableRow,tableCell,realSpan,24-totalSpan);
+						}else{
+							tableCell = tableRow.getCell(realSpan);
+							tableCell.setText("");
+							mergeCellsHorizontally(tableRow,tableCell,realSpan,24-totalSpan);
+
+							nextCell = nextRow.getCell(realSpan);
+							nextCell.setText("");
+							mergeCellsHorizontally(nextRow,nextCell,realSpan,24-totalSpan);
+						}
+
+					}
+				}
+			}
+			table.removeRow(0);
+
+			//生成文件.
+			String tempfile = SystemConfig.getPathOfTemp() + "/" + DBAccess.GenerGUID() + ".docx";
+			FileOutputStream out = new FileOutputStream(tempfile);
+			doc.write(out);
+			out.close();
+			doc.close();
+
+			String tempfile1 = SystemConfig.getPathOfTemp() + "/" + DBAccess.GenerGUID() + ".rtf";
+
+			com.aspose.words.Document wordDoc = new com.aspose.words.Document(tempfile);
+			// 转换前预处理文档
+			for (Table table1 : wordDoc.getFirstSection().getBody().getTables()) {
+				table1.setAllowAutoFit(false); // 禁用自动调整
+				table1.setPreferredWidth(PreferredWidth.fromPercent(100)); // 固定宽度
+			}
+			// RTF转换配置
+			RtfSaveOptions options = new RtfSaveOptions();
+			options.setExportCompactSize(false);      // 禁用压缩防止格式丢失
+			options.setSaveFormat(SaveFormat.RTF);
+
+			wordDoc.save(tempfile1, options);
+
+			// 2. 读取文件并替换编码声明
+			String content = ConvertTools.StreamReaderToStringConvert(tempfile1, "us-ascii");
+			content = content.replace("\\ansicpg1252\\uc0", "\\ansicpg936 \\deff0");
+			content = content.replace("\\fcharset0", "\\fcharset134");
+			content = content.replace("Evaluation Only. Created with Aspose.Words. Copyright 2003-2015 Aspose Pty Ltd.","");
+
+			// 使用BufferedWriter实现文本写入
+			byte[] binaryData = content.getBytes(StandardCharsets.UTF_8); // 指定编码防止乱码:ml-citation{ref="11" data="citationList"}
+
+			//把文件保存到数据库.
+			FrmPrintTemplate bt = new FrmPrintTemplate(this.getMyPK());
+			bt.SetPara("FileName", md.getName());
+			bt.Update();
+			bt.SaveFileToDB("DBFile", binaryData); //把文件保存到数据库里.
+			return "生成成功";
+		}
+		catch (Exception ex)
+		{
+			return "err@生成空白的模板文件失败:" + ex.getMessage();
+		}
+	}
+
+	private void GenerBlankTemplate_Rtf_AddGroup(XWPFTable table,String title)
+	{
+		XWPFTableRow  tableRow = table.createRow();
+		XWPFTableCell tableCell = tableRow.getCell(0);
+		tableCell.setText(title);
+		// 设置单元格文本
+		XWPFRun run = tableCell.getParagraphs().get(0).createRun();
+		run.setFontSize(16);
+		mergeCellsHorizontally(tableRow,tableCell,0,24);
+	}
+	private void GenerBlankTemplate_Rtf_AddAttr(MapAttr attr, int colIdx, int rowIdx)
+	{
+
+	}
+	private void GenerBlankTemplate_Rtf_AddDtl(MapDtl mapDtl, XWPFTableCell cell) throws Exception {
+		// 获取单元格的CTTc对象
+		CTTc ctTc = cell.getCTTc();
+		// 添加新的tbl元素
+		CTTbl ctTbl = ctTc.addNewTbl();
+		// 转换为XWPFTable对象
+		XWPFTable nestedTable = new XWPFTable(ctTbl, cell);
+		// 设置表格整体宽度为100%页面宽度
+		CTTblPr tblPr = nestedTable.getCTTbl().getTblPr();
+		CTTblWidth tblWidth = tblPr.addNewTblW();
+		tblWidth.setType(STTblWidth.PCT); // 使用百分比单位
+		tblWidth.setW(BigInteger.valueOf(4800));
+		CTTcPr tcPr = cell.getCTTc().addNewTcPr();
+		CTVerticalJc vAlign = tcPr.addNewVAlign();
+		vAlign.setVal(STVerticalJc.CENTER);
+
+		MapAttrs attrs = new MapAttrs();
+		attrs.Retrieve(MapAttrAttr.FK_MapData,mapDtl.getNo(),MapAttrAttr.UIVisible,1,MapAttrAttr.Idx);
+		XWPFTableRow row = nestedTable.getRow(0);
+		XWPFTableRow nextRow = nestedTable.createRow();
+		XWPFTableCell tableCell = null;
+		XWPFTableCell nexttableCell = null;
+		int i = 0;
+		for (MapAttr attr : attrs.ToJavaList()) {
+			if(i == 0){
+				tableCell = row.getCell(0);
+				nexttableCell = nextRow.getCell(0);
+			} else{
+				tableCell = row.createCell();
+				nexttableCell = nextRow.createCell();
+			}
+			i++;
+			tableCell.setText(attr.getName());
+			tcPr = tableCell.getCTTc().addNewTcPr();
+			// 设置单元格宽度（百分比）
+			CTTblWidth cellWidth = tcPr.addNewTcW();
+			cellWidth.setType(STTblWidth.PCT);
+			BigInteger width = BigInteger.valueOf(4800/attrs.size()); // 1250 = 25% (1250/5000)
+			cellWidth.setW(width);
+			vAlign = tcPr.addNewVAlign();
+			vAlign.setVal(STVerticalJc.CENTER);
+
+			tableCell.getParagraphs().get(0).setAlignment(ParagraphAlignment.CENTER);
+			nexttableCell.setText("<"+mapDtl.getNo()+"."+attr.getKeyOfEn()+">");
+		}
+	}
+	public static void mergeCellsHorizontally(XWPFTableRow row,XWPFTableCell startCell, int startCol, int span) {
+
+		// 1. 设置起始单元格的GridSpan
+		CTTcPr tcPr = startCell.getCTTc().getTcPr();
+		if (tcPr == null) tcPr = startCell.getCTTc().addNewTcPr();
+		tcPr.addNewGridSpan().setVal(BigInteger.valueOf(span));  // 设置合并列数:ml-citation{ref="1,5" data="citationList"}
+
+		// 2. 删除后续被合并的单元格
+		for (int i = span-1; i > 0; i--) {
+			row.removeCell(startCol + i);  // 必须删除被合并的后续单元格:ml-citation{ref="1" data="citationList"}
+		}
+	}
+	private static int[] computedCols(MapAttr mapAttr,int tableCol,String labPostion) throws Exception {
+		int tspan = 24 / tableCol;
+		if (mapAttr.getMyDataType() == DataType.AppString && (mapAttr.getTextModel() == 2 || mapAttr.getTextModel() == 3) && mapAttr.getColSpan() == 4)
+			mapAttr.setColSpan(3);
+		int LabelColSpan = mapAttr.GetValIntByKey(MapAttrAttr.LabelColSpan);
+		int ColSpan = mapAttr.getColSpan();
+		//标签在顶部，标签和输入框占相同的span
+		if (labPostion.toLowerCase().equals("top"))
+		{
+			if (ColSpan == tableCol) return new int[]{24, 24};
+			return new int[] { (LabelColSpan + ColSpan) * tspan, (LabelColSpan + ColSpan) * tspan };
+		}
+		if (tableCol == 4)
+		{
+			switch (ColSpan)
+			{
+				case 1:
+					tspan = 8;
+					break;
+				case 2:
+					tspan = 12;
+					break;
+				case 3:
+					tspan = 20;
+					break;
+				case 4:
+					tspan = 24;
+					break;
+				default:
+					tspan = 8;
+					break;
+			}
+			int lspan = 0;
+			switch (LabelColSpan)
+			{
+				case 1:
+					lspan = 4;
+					break;
+				case 2:
+					lspan = 12;
+					break;
+				case 3:
+					lspan = 16;
+					break;
+				case 4:
+					lspan = 24;
+					break;
+				default:
+					lspan = 4;
+					break;
+			}
+
+			return new int[] { lspan, tspan };
+		}
+		if (tableCol == 6)
+		{
+			if (ColSpan == 6) return new int[] { 24, 24 };
+			tspan = ColSpan * 4;
+			int lspan = LabelColSpan * 4;
+			return new int[] { lspan, tspan };
+		}
+		return new int[] { 0, 24 };
+	}
 	///#region 打印 rtf
 	/**
 	 初始化
@@ -681,9 +1154,14 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			return PrintDoc_ChapterFormDoneIt(nd, workID, pkval, formID, func, wk, mapData);
 		}
 		String file = LocalDateTime.now().getYear() + "_" + WebUser.getDeptNo() + "_" + func.getMyPK() + "_" + getWorkID() + ".doc";
-		String atPara = DBAccess.RunSQLReturnString("SELECT TempalteFile FROM Sys_FrmPrintTemplate WHERE MyPK='" + func.getMyPK() + "'");
-		AtPara ap = new AtPara(atPara);
-		String tempFile = ap.GetValStrByKey("FileName");
+		String tempFile = "";
+		try{
+			String atPara = DBAccess.RunSQLReturnString("SELECT TempalteFile FROM Sys_FrmPrintTemplate WHERE MyPK='" + func.getMyPK() + "'");
+			AtPara ap = new AtPara(atPara);
+			tempFile = ap.GetValStrByKey("FileName");
+		}catch(Exception e){
+
+		}
 		if ( DataType.IsNullOrEmpty(tempFile) != true)
 		{
 			if (tempFile.contains(".rtf") == false)
@@ -898,9 +1376,14 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		MapData mapData = new MapData(formID);
 
 		String file = LocalDateTime.now().getYear() + "_" + WebUser.getDeptNo() + "_" + func.getMyPK() + "_" + pkval + ".doc";
-		String atPara = DBAccess.RunSQLReturnString("SELECT TempalteFile FROM Sys_FrmPrintTemplate WHERE MyPK='" + func.getMyPK() + "'");
-		AtPara ap = new AtPara(atPara);
-		String tempFile = ap.GetValStrByKey("FileName");
+		String tempFile = "";
+		try{
+			String atPara = DBAccess.RunSQLReturnString("SELECT TempalteFile FROM Sys_FrmPrintTemplate WHERE MyPK='" + func.getMyPK() + "'");
+			AtPara ap = new AtPara(atPara);
+			tempFile = ap.GetValStrByKey("FileName");
+		}catch(Exception e){
+
+		}
 		if ( DataType.IsNullOrEmpty(tempFile) != true)
 		{
 			if (tempFile.contains(".rtf") == false)
@@ -7388,4 +7871,17 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 	}
 
+	public String PrintDoc_FrmBillDoneIt(long workID, long fid, String frmID, FrmPrintTemplate template) throws Exception {
+		this.AddPara("PWorkID", String.valueOf(workID));
+        GenerWorkFlow gwf = new GenerWorkFlow();
+		QueryObject qo = new QueryObject(gwf);
+		qo.AddWhere(GenerWorkFlowAttr.PWorkID, workID);
+		if (qo.DoQuery() == 0)
+		{
+			throw new RuntimeException("err@工作 GenerWorkFlow [PWorkID = " + workID + "]不存在。");
+		}
+		int nodeID = gwf.getNodeID();
+		Node nd = new Node(nodeID);
+		return PrintDoc_FormDoneIt(nd, gwf.getWorkID(), fid, frmID, template);
+	}
 }

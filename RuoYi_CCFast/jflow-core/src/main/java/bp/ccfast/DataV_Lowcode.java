@@ -8,12 +8,12 @@ import bp.ccfast.portal.windowext.HtmlVarDtl;
 import bp.ccfast.portal.windowext.HtmlVarDtls;
 import bp.ccfast.portal.windowext.SSODtls;
 import bp.da.*;
-import bp.difference.SystemConfig;
 import bp.difference.handler.DirectoryPageBase;
-import bp.sys.CCBPMRunModel;
+import bp.en.TSEntityMyPK;
+import bp.sys.Glo;
 import bp.sys.SFDBSrcs;
+import bp.tools.Json;
 import bp.web.WebUser;
-import bp.wf.Dev2Interface;
 
 /**
  页面功能实体
@@ -65,7 +65,17 @@ public class DataV_Lowcode extends DirectoryPageBase
                     {
                         continue;
                     }
-                    dtl.setExp0(bp.sys.SFDBSrcs.RunSQLReturnTableJson(dtl.getExp0(), dtl.getDBSrc()));
+                    String exp0 = Glo.DealExp(dtl.getExp0(),null);
+                    try{
+                        DataTable dt = SFDBSrcs.RunSQLReturnTable(exp0, dtl.getDBSrc());
+                        if(dt == null || dt.Rows.size() == 0)
+                            dtl.setExp0("0");
+                        String val = String.valueOf(dt.Rows.get(0).getValue(0));
+                        dtl.setExp0(val);
+                    }catch(Exception e){
+                        dtl.setExp0("err@"+e.getMessage());
+                    }
+
                 }
 
                 //加入集合.
@@ -86,11 +96,20 @@ public class DataV_Lowcode extends DirectoryPageBase
                 {
                     continue;
                 }
-                window.setDocs(SFDBSrcs.RunSQLReturnTableJson(window.getDocs(), window.getDBSrc()));
+                try{
+                    window.setDocs(SFDBSrcs.RunSQLReturnTableJson(window.getDocs(), window.getDBSrc()));
+                }catch(Exception e){
+                    window.setDocs("err@"+e.getMessage());
+                }
+
                 String C0Ens = window.GetValStrByKey("C0Ens");
                 if (DataType.IsNullOrEmpty(C0Ens) == false)
                 {
-                    window.SetValByKey("C0Ens", SFDBSrcs.RunSQLReturnTableJson(C0Ens, window.getDBSrc()));
+                    try{
+                        window.SetValByKey("C0Ens", SFDBSrcs.RunSQLReturnTableJson(C0Ens, window.getDBSrc()));
+                    }catch(Exception e){
+                        window.SetValByKey("C0Ens", "err@"+e.getMessage());
+                    }
                 }
             }
             if( window.getWinDocModel().equals(WinDocModel.ChartRate) == true){
@@ -99,9 +118,13 @@ public class DataV_Lowcode extends DirectoryPageBase
                 if(DataType.IsNullOrEmpty(SQLOfFZ) || DataType.IsNullOrEmpty(SQLOfFM) ){
                     continue;
                 }
-                int fzCount = DBAccess.RunSQLReturnValInt(SQLOfFZ.replace("~","'"));
-                int fmCount = DBAccess.RunSQLReturnValInt(SQLOfFM.replace("~","'"));
-                window.setDocs("[{\"Name\":\""+window.GetValStringByKey("LabOfFZ")+"\",\"Num\":"+fzCount+"},{\"Name\":\""+window.GetValStringByKey("LabOfFM")+"\",\"Num\":"+fmCount+"}]");
+                try{
+                    int fzCount = DBAccess.RunSQLReturnValInt(SQLOfFZ.replace("~","'"));
+                    int fmCount = DBAccess.RunSQLReturnValInt(SQLOfFM.replace("~","'"));
+                    window.setDocs("[{\"Name\":\""+window.GetValStringByKey("LabOfFZ")+"\",\"Num\":"+fzCount+"},{\"Name\":\""+window.GetValStringByKey("LabOfFM")+"\",\"Num\":"+fmCount+"}]");
+                }catch(Exception e){
+                    window.setDocs("err@"+e.getMessage());
+                }
 
             }
             ///#endregion 折线图
@@ -113,6 +136,33 @@ public class DataV_Lowcode extends DirectoryPageBase
         ds.Tables.add(dt);
 
         //json.
-        return bp.tools.Json.ToJson(ds);
+        return Json.ToJson(ds);
+    }
+
+    public final String Win_Dtl() throws Exception {
+        WindowTemplate win = new WindowTemplate(this.getPKVal());
+        String exp = win.GetValStringByKey("DtlExp");
+        String key = this.GetRequestVal("Key");
+        if(win.getWinDocModel() == WinDocModel.ChartRate && key.equals("FM"))
+            exp = win.GetValStringByKey("DtlFMExp");
+        exp = exp.replace("@Key",key);
+        exp = bp.wf.Glo.DealExp(exp,null);
+        DataTable dt = SFDBSrcs.RunSQLReturnTable(exp,win.getDBSrc());
+        win.SetValByKey("DtlExp",bp.tools.Json.ToJson(dt));
+        return bp.tools.Json.ToJson(win.ToDataTableField());
+    }
+
+    /// 根据跳转详情获取明细
+    public String GetJumpDtl() throws Exception {
+
+        String MyPK = this.GetRequestVal("MyPK");
+        TSEntityMyPK en = new TSEntityMyPK("TS.CCFast.Windows.JumpDtl");
+        en.setMyPK(MyPK);
+        int rct = en.RetrieveFromDBSources();
+        String sql = en.GetValByKey("DtlExp").toString();
+        sql = bp.wf.Glo.DealExp(sql, null);
+        DataTable prj = DBAccess.RunSQLReturnTable(sql);
+        return bp.tools.Json.ToJson(prj);
+
     }
 }

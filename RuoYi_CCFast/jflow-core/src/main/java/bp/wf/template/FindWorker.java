@@ -240,6 +240,28 @@ public class FindWorker
 		///#region 按节点绑定的人员处理.
 		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByBindEmp)
 		{
+			//by zp 升级解决队列人员序号的问题.
+			String emps = DBAccess.RunSQLReturnString("SELECT NodeEmps FROM WF_Node WHERE NodeID=" + town.getHisNode().getNodeID());
+			if (DataType.IsNullOrEmpty(emps) == false)
+			{
+				String names = DBAccess.RunSQLReturnString("SELECT NodeEmpsT FROM WF_Node WHERE NodeID=" + town.getHisNode().getNodeID());
+				String[] myNos = emps.split(",");
+				String[] myNames = names.split(",");
+
+				dt.Columns.clear();
+				dt.Columns.Add("No");
+				dt.Columns.Add("Name");
+
+				for (int i = 0; i < myNos.length; i++)
+				{
+					DataRow dr = dt.NewRow();
+					dr.setValue(0,myNos[i]);
+					dr.setValue(1,myNames[i]);
+					dt.Rows.add(dr);
+				}
+				return dt;
+			}
+
 			sql = "SELECT A.No,A.Name FROM Port_Emp A, WF_NodeEmp B WHERE FK_Node=" + town.getHisNode().getNodeID() + " AND A.No=B.FK_Emp ";
 			if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 				sql = "SELECT A.UserID No,A.Name  FROM Port_Emp A, WF_NodeEmp B WHERE FK_Node=" + town.getHisNode().getNodeID() + " AND A.UserID=B.FK_Emp AND A.OrgNo='" + WebUser.getOrgNo() + "' ";
@@ -329,14 +351,16 @@ public class FindWorker
 			return ByDeptSpecer();
 		}
 
-
 		///#endregion .按照部门负责人计算
 
 
 		///#region 按照部门分管领导计算.
 		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByDeptShipLeader)
 		{
-			return ByDeptShipLeader();
+			DataTable dtt = ByDeptShipLeader();
+			if (dtt.Rows.size() == 0)
+				throw new Exception("@没有找到可接受的工作人员@没有找到部门的分管领导");
+			return dtt;
 		}
 
 
@@ -382,18 +406,19 @@ public class FindWorker
 								return dt;
 							}
 						}
+						String errMsg = "到达的节点[" + toNode.getNodeID() + "," + toNode.getName() + "]接收人规则是主管选择，但是您没有传入或者设置接收人。";
 						if (town.getHisNode().getHisDeliveryWay()  == DeliveryWay.BySelected_2)
-							throw new Exception("url@./WorkOpt/Accepter.htm?FK_Flow=" + toNode.getFlowNo() + "&FK_Node=" + this.currWn.getHisNode().getNodeID() + "&ToNode=" + toNode.getNodeID() + "&WorkID=" + this.WorkID + "&PageName=Accepter");
+							throw new Exception("url@./WorkOpt/Accepter.htm?FK_Flow=" + toNode.getFlowNo() + "&FK_Node=" + this.currWn.getHisNode().getNodeID() + "&ToNode=" + toNode.getNodeID() + "&WorkID=" + this.WorkID + "&PageName=Accepter&ErrMsg="+errMsg);
 						if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.BySelected_3)
-							throw new Exception("url@./WorkOpt/AccepterByTeam.htm?FK_Flow=" + toNode.getFlowNo() + "&FK_Node=" + this.currWn.getHisNode().getNodeID() + "&ToNode=" + toNode.getNodeID() + "&WorkID=" + this.WorkID + "&PageName=AccepterByTeam&PrjNo="+currWn.getHisGenerWorkFlow().getPrjNo());
+							throw new Exception("url@./WorkOpt/AccepterByTeam.htm?FK_Flow=" + toNode.getFlowNo() + "&FK_Node=" + this.currWn.getHisNode().getNodeID() + "&ToNode=" + toNode.getNodeID() + "&WorkID=" + this.WorkID + "&PageName=AccepterByTeam&PrjNo="+currWn.getHisGenerWorkFlow().getPrjNo()+"&ErrMsg="+errMsg);
 						Selector select = new Selector(toNode.getNodeID());
 						if (select.getSelectorModel() == SelectorModel.GenerUserSelecter || town.getHisNode().getHisDeliveryWay() == DeliveryWay.BySelected)
 						{
-							throw new RuntimeException("url@./WorkOpt/AccepterOfGener.htm?FK_Flow=" + toNode.getFlowNo() + "&FK_Node=" + this.currWn.getHisNode().getNodeID() + "&ToNode=" + toNode.getNodeID() + "&WorkID=" + this.WorkID + "&PageName=AccepterOfGener");
+							throw new RuntimeException("url@./WorkOpt/AccepterOfGener.htm?FK_Flow=" + toNode.getFlowNo() + "&FK_Node=" + this.currWn.getHisNode().getNodeID() + "&ToNode=" + toNode.getNodeID() + "&WorkID=" + this.WorkID + "&PageName=AccepterOfGener&ErrMsg="+errMsg);
 						}
 						else
 						{
-							throw new RuntimeException("url@./WorkOpt/Accepter.htm?FK_Flow=" + toNode.getFlowNo() + "&FK_Node=" + this.currWn.getHisNode().getNodeID() + "&ToNode=" + toNode.getNodeID() + "&WorkID=" + this.WorkID + "&PageName=Accepter");
+							throw new RuntimeException("url@./WorkOpt/Accepter.htm?FK_Flow=" + toNode.getFlowNo() + "&FK_Node=" + this.currWn.getHisNode().getNodeID() + "&ToNode=" + toNode.getNodeID() + "&WorkID=" + this.WorkID + "&PageName=Accepter&ErrMsg="+errMsg);
 						}
 					}
 					else
@@ -667,11 +692,16 @@ public class FindWorker
 			///#region 0.按主表的字段计算.
 			if (A5DataFrom == 0)
 			{
-				if (this.currWn.rptGe.getEnMap().getAttrs().contains(specEmpFields) == false)
-					throw new RuntimeException("@您设置的接受人规则是按照表单指定的字段，决定下一步的接受人员，该字段{" + specEmpFields + "}已经删除或者丢失。");
 				String ptable = this.currWn.rptGe.getEnMap().getPhysicsTable();
-
-				String emps1 = this.currWn.rptGe.GetValStringByKey(specEmpFields);
+				String emps1 = "";
+				if (this.currWn.rptGe.getEnMap().getAttrs().contains(specEmpFields) == false){
+					if(this.currWn.getHisWork().getEnMap().getAttrs().contains(specEmpFields)==false)
+						throw new RuntimeException("@您设置的接受人规则是按照表单指定的字段，决定下一步的接受人员，该字段{" + specEmpFields + "}已经删除或者丢失。");
+					else
+						emps1 = this.currWn.getHisWork().GetValStringByKey(specEmpFields);
+				}else{
+					emps1 = this.currWn.rptGe.GetValStringByKey(specEmpFields);
+				}
 				sql = "SELECT No,Name FROM Port_Emp WHERE No IN (" + bp.da.DataType.DealFromatSQLWhereIn(emps1) + ")";
 				dt = DBAccess.RunSQLReturnTable(sql);
 				if (dt.Rows.size() == 0) {
@@ -2699,7 +2729,10 @@ public class FindWorker
 			sql = "SELECT a.UserID as No,a.Name FROM  Port_Emp a, Port_Dept b  WHERE a.UserID=b.Leader AND B.No in (" + depts + ") ";
 		else
 			sql = "SELECT a.No,a.Name FROM  Port_Emp a, Port_Dept b  WHERE a.No=b.Leader AND B.No in (" + depts + ") ";
-		return DBAccess.RunSQLReturnTable(sql);
+		dt = DBAccess.RunSQLReturnTable(sql);
+		if (dt.Rows.size() == 0)
+			throw new Exception("@没有找到可接受的工作人员@没有找到部门的领导(主管,负责人)");
+		return dt;
 	}
 
 	private DataTable ByDeptSpecer() throws Exception {
@@ -2713,7 +2746,6 @@ public class FindWorker
 
 		String depts = "";
 		for (DataRow dr : dtDepts.Rows) {
-//			depts += dr.get(0).toString() + ",";
 			depts += dr.getValue(0).toString() + ",";
 		}
 		depts = bp.port.Glo.GenerWhereInSQL(depts);
@@ -2723,7 +2755,10 @@ public class FindWorker
 			sql = "SELECT a.UserID as No,a.Name FROM  Port_Emp a, Port_Dept b  WHERE a.UserID=b.Specer AND B.No in (" + depts + ") ";
 		else
 			sql = "SELECT a.No,a.Name FROM  Port_Emp a, Port_Dept b  WHERE a.No=b.Specer AND B.No in (" + depts + ") ";
-		return DBAccess.RunSQLReturnTable(sql);
+		dt = DBAccess.RunSQLReturnTable(sql);
+		if (dt.Rows.size() == 0)
+			throw new Exception("@没有找到可接受的工作人员@没有找到部门的分管领导");
+		return dt;
 	}
 	/**
 	 找部门的分管领导

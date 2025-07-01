@@ -117,7 +117,11 @@ public class HtmlVarDtl extends EntityMyPK
 		map.AddTBString(DtlAttr.FontColor, null, "字体风格", true, false, 0, 300, 100, true);
 
 		map.AddTBString(DtlAttr.UrlExt, "", "链接/函数", true, false, 0, 300, 200, true);
-
+//		map.AddTBString(DtlAttr.Url, null, "更多链接", false, false, 0, 300, 20, true);
+		//map.AddDDLSysEnum(DtlAttr.OpenModel, 0, "打开方式", true, false, DtlAttr.OpenModel, "@0=新窗口@1=本窗口@2=覆盖新窗口");
+		map.AddTBInt(DtlAttr.DtlOpenWay, 0, "打开方式", true, false);
+		map.AddTBInt(DtlAttr.DtlW, 0, "宽度", true, false);
+		map.AddTBInt(DtlAttr.DtlH, 0, "高度", true, false);
 		map.AddTBInt("Idx",0,"Idx",true,true);
 
 		this.set_enMap(map);

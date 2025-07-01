@@ -534,7 +534,7 @@ public class WorkFlow
 					work.setOID(gwf.getWorkID());
 					work.setNodeID(node.getNodeID());
 					work.SetValByKey("FK_Dept", WebUser.getDeptNo());
-					pm.DoSendMessage(node, work, null, null, null, toEmps);
+					pm.DoSendMessage(node, work, null, null, null, toEmps,gwf.getWorkID());
 				}
 
 				wf.DoDeleteWorkFlowByReal(isDelSubFlow);
@@ -592,7 +592,7 @@ public class WorkFlow
 			work.setNodeID(pnd.getNodeID());
 			work.SetValByKey("FK_Dept", WebUser.getDeptNo());
 
-			pm.DoSendMessage(pnd, work, null, null, null, toEmps);
+			pm.DoSendMessage(pnd, work, null, null, null, toEmps,gwf.getWorkID());
 		}
 
 		//删除它的工作.

@@ -5,10 +5,7 @@ import bp.da.DataColumn;
 import bp.da.DataTable;
 import bp.da.DataType;
 import bp.en.*;
-import bp.sys.MapAttr;
-import bp.sys.MapAttrs;
-import bp.sys.MapDataAttr;
-import bp.sys.SysEnums;
+import bp.sys.*;
 
 public class SearchBillView extends EntityNoName {
     @Override
@@ -61,6 +58,8 @@ public class SearchBillView extends EntityNoName {
         map.AddGroupAttr("数据源");
         map.AddTBString(MapDataAttr.DBSrc, null, "数据源", false, false, 0, 600, 20);
         map.AddTBString(MapDataAttr.ExpEn, null, "SQL", false, false, 0, 600, 20, true);
+        map.AddTBString(MapDataAttr.ExpList, null, "SQL", false, false, 0, 600, 20, true);
+
         ///#endregion 数据源.
 
         //增加参数字段.
@@ -81,19 +80,6 @@ public class SearchBillView extends EntityNoName {
 
         try
         {
-            ///#region 1.重新创建视图.
-            if (bp.da.DBAccess.IsExitsObject(this.getNo()) == true)
-            {
-                try
-                {
-                    DBAccess.RunSQL("DROP VIEW " + this.getNo());
-                }
-                catch (java.lang.Exception e)
-                {
-                    DBAccess.RunSQL("DROP TABLE " + this.getNo());
-                }
-            }
-
             String sql = "";
             String exp = this.GetValStrByKey("ExpEn").replace("~", "'");
             exp = exp.replace("~", "'");
@@ -101,20 +87,13 @@ public class SearchBillView extends EntityNoName {
             exp = exp.replace("~", "'");
             exp = exp.replace("~", "'");
             exp = exp.replace("~", "'");
-            try
-            {
-                sql = "CREATE VIEW " + this.getNo() + " AS " + exp;
-                DBAccess.RunSQL(sql);
-            }
-            catch (RuntimeException ex)
-            {
-                return "err@表达式错误：无法创建视图." + ex.getMessage();
-            }
-            ///#endregion 重新创建视图.
-
-            ///#region 2.检查列是否完整.
-            sql = "SELECT * FROM " + this.getNo() + " WHERE 1=2 ";
-            DataTable dt = DBAccess.RunSQLReturnTable(sql);
+            SFDBSrc dbSrc = new SFDBSrc();
+            dbSrc.setNo(this.GetValStrByKey("DBSrc"));
+            int i = dbSrc.RetrieveFromDBSources();
+            if(i == 0)
+                dbSrc.setNo("local");
+            sql = "SELECT * FROM (" + exp + ") A WHERE 1=2 ";
+            DataTable dt = dbSrc.RunSQLReturnTable(sql);
             String msg = "";
             String cols = ",OID,Title,DeptNo,BillNo,";
             String[] strs = cols.split("[,]", -1);
@@ -216,7 +195,8 @@ public class SearchBillView extends EntityNoName {
                 msg += "@字段：" + attr.getKeyOfEn() + " - " + attr.getName() + "被删除.";
             }
             ///#endregion 创建字段.
-
+            this.SetValByKey(MapDataAttr.ExpList,this.GetValByKey(MapDataAttr.ExpEn));
+            this.Update();
             return "检查成功:" + msg;
         }
         catch (Exception ex)
@@ -230,7 +210,20 @@ public class SearchBillView extends EntityNoName {
         try
         {
             String exp = this.GetValStrByKey("ExpEn").replace("~", "'");
-            DataTable dt = DBAccess.RunSQLReturnTable(exp);
+            DataTable dt =null;
+            String srcModel = this.GetParaString("DBViewSrcModel","Self");
+            if(srcModel.equals("Self")){
+                SFDBSrc src = new SFDBSrc(this.GetValStrByKey("DBSrc"));
+                dt = src.RunSQLReturnTable(exp);
+            }
+
+            else{
+                SFSearch sfSearch = new SFSearch();
+                sfSearch.setNo(exp);
+                if(sfSearch.RetrieveFromDBSources() == 0)
+                    return "err@没有获取到查询值为["+exp+"]的查询";
+                dt = sfSearch.GenerHisDataTable();
+            }
             String msg = "";
             for (DataColumn dc : dt.Columns)
             {

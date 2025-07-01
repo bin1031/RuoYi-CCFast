@@ -49,33 +49,10 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 
 	/**
 	 * 根据ip获取地址
-	 * @return {"ip":"123.232.211.159","pro":"山东省","proCode":"370000"
-	  ,"city":"济南市","cityCode":"370100","region":"","regionCode":"0","addr":"山东省济南市 联通","regionNames":"","err":""}
 	 */
 	public final String GetCityByIp() {
-		String ip = this.GetRequestVal("ip");
-		if(DataType.IsNullOrEmpty(ip)){
-			ip = getRequest().getHeader("X-Forwarded-For");
-			Log.DebugWriteInfo("请求头：[X-Forwarded-For]=" + ip);
-			if (ip == null || ip.isEmpty() || "unknown".equalsIgnoreCase(ip)) {
-				ip = getRequest().getRemoteAddr();
-			}
-			Log.DebugWriteInfo("远程地址(RemoteAddr)=" + ip);
-			if("127.0.0.1".equals(ip) || "::1".equals(ip)){
-				try {
-					String rstr = HttpClientUtil.doGet("http://httpbin.org/ip");
-					JSONObject json =JSONObject.fromObject(rstr);
-					ip = (String) json.get("origin");
-					Log.DebugWriteInfo("查询本地源地址(origin)=" + ip);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		}
-		String urlString = "http://ip-api.com/json/" + ip + "?fields=status,message,country,countryCode,region,regionName,city,lat,lon,timezone,isp,org,as&lang=zh-CN";
-//		String urlString = "http://whois.pconline.com.cn/ipJson.jsp?ip=" + ip + "&json=true";
-		Log.DebugWriteInfo("查询归属地：" + urlString);
-        return HttpClientUtil.doGet(urlString);
+		String addr = this.GetRequestVal("ip");
+        return SystemUtil.GetCityByIp(addr);
 	}
 	/// <summary>
 	/// 用于切换部门登陆,去掉了切换组织概念.
@@ -273,6 +250,11 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 			return "url@/WF/Admin/DBInstall.htm";
 		}
 
+//          获取访问登录页信息.
+		  UserLog en = new UserLog();
+		  en.setLogFlag("访问");
+		  en.Save();
+//         获取访问登录页信息.
 
 			///#region 如果是saas模式.
 		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
@@ -571,6 +553,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 				log.put("userID", emp.getUserID());
 				log.put("deptText", emp.getDeptText());
 				bp.sys.base.Glo.WriteUserLog(log.toString(), "用户登录[单组织]");
+				saveLogin();
 				// end
 				if (gotoSystem.equals("CCFlow") == true)
 				{
@@ -596,6 +579,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 			log.put("userID", emp.getUserID());
 			log.put("deptText", emp.getDeptText());
 			bp.sys.base.Glo.WriteUserLog(log.toString(), "用户登录[单组织]");
+			saveLogin();
 			// end
 			return "url@Default.htm?Token=" + token + "&UserNo=" + emp.getUserID() + "&OrgNo=" + emp.getOrgNo();
 			//return "url@SelectOneOrg.htm?Token=" + token + "&UserNo=" + emp.getUserID() + "&OrgNo=" + emp.getOrgNo();
@@ -604,6 +588,13 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		{
 			return "err@" + ex.getMessage();
 		}
+	}
+	private void saveLogin() throws Exception {
+//       获取登录信息.
+		UserLog en = new UserLog();
+		en.setLogFlag("登录");
+		en.Save();
+//       获取登录信息.
 	}
 	/**
 	 登录.
@@ -1719,6 +1710,9 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		return false;
 	}
 	public final String Default_LogOut() throws Exception {
+		UserLog en = new UserLog();
+		en.setLogFlag("退出");
+		en.Save();
 
 		String orgNo = WebUser.getOrgNo();
 		setOrgName("");//退出登录时，清理组织名称

@@ -2290,16 +2290,19 @@ public class WorkNode
 		if (this.town == null)
 		{
 			this.rptGe.SetValByKey(GERptAttr.FlowEndNode, this.getHisNode().getNodeID());
+			this.rptGe.SetValByKey(GERptAttr.FlowEndNodeName, this.getHisNode().getName());
 		}
 		else
 		{
 			if (this.getHisNode().getHisRunModel() == RunModel.FL || this.getHisNode().getHisRunModel() == RunModel.FHL)
 			{
 				this.rptGe.SetValByKey(GERptAttr.FlowEndNode, this.getHisNode().getNodeID());
+				this.rptGe.SetValByKey(GERptAttr.FlowEndNodeName, this.getHisNode().getName());
 			}
 			else
 			{
 				this.rptGe.SetValByKey(GERptAttr.FlowEndNode, this.town.getHisNode().getNodeID());
+				this.rptGe.SetValByKey(GERptAttr.FlowEndNodeName, this.town.getHisNode().getName());
 			}
 		}
 
@@ -5160,8 +5163,7 @@ public class WorkNode
 						err += bp.wf.Glo.multilingual("@表单【{0}】字段{1},【{2}】不能为空.", "WorkNode", "form_field_must_not_be_null_1", md.getName(), mapAttr.getKeyOfEn(), mapAttr.getName());
 					}
 				}
-				//  if (DataType.IsNullOrEmpty(frmErr)==false)
-				//    err+=" @表单："+md.getName()
+
 			}
 
 			if (!err.equals(""))
@@ -8293,6 +8295,7 @@ public class WorkNode
 			//计算从发送到现在的天数.
 			this.rptGe.setFlowDaySpan(DataType.GeTimeLimits(this.getHisGenerWorkFlow().getRDT()));
 			this.rptGe.setFlowEndNode(this.getHisGenerWorkFlow().getNodeID());
+			this.rptGe.setFlowEndNodeName(this.getHisGenerWorkFlow().getNodeName());
 			long fid = this.rptGe.getFID();
 			this.rptGe.setTitle(this.getHisGenerWorkFlow().getTitle());
 			this.rptGe.Update();
@@ -8556,7 +8559,7 @@ public class WorkNode
 			//返回这个对象.
 			return this.HisMsgObjs;
 		}
-		catch (RuntimeException ex)
+		catch (Exception ex)
 		{
 			//当下一个节点的接收人规则为上一个人员选择的时候，就会抛出人员选择器链接,让其选择人员.
 			if (ex.getMessage().indexOf("url@") == 0)
@@ -8566,7 +8569,6 @@ public class WorkNode
 
 			this.WhenTranscactionRollbackError(ex);
 
-			//DBAccess.DoTransactionRollback();
 
 			Log.DebugWriteError(Arrays.toString(ex.getStackTrace()));
 
@@ -9049,10 +9051,16 @@ public class WorkNode
 
 	 @param ex
 	 */
-	private void WhenTranscactionRollbackError(RuntimeException ex) throws Exception {
+	private void WhenTranscactionRollbackError(Exception ex) throws Exception {
 		/*在提交错误的情况下，回滚数据。*/
-
-
+		//如果流程结束的时候回滚
+		if(this.getHisGenerWorkFlow().getIsOver()){
+			this.getHisGenerWorkFlow().DoRollback(String.valueOf(this.getHisNode().getNodeID()),"流程结束执行事件出现错误的回滚",WebUser.getNo());
+			GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
+			gwf.setWFState(_WFState);
+			gwf.Update();
+			return;
+		}
 		///#region 如果是分流点下同表单发送失败再次发送就出现错误.
 		if (this.town != null && this.town.getHisNode().getHisNodeWorkType() == NodeWorkType.SubThreadWork && this.town.getHisNode().getHisRunModel() == RunModel.SubThreadSameWorkID)
 		{
@@ -9087,7 +9095,6 @@ public class WorkNode
 				ps.SQL = "UPDATE " + this.getHisFlow().getPTable() + " SET WFState=" + _WFState.getValue() + " WHERE OID=" + dbStr + "OID ";
 				ps.Add(GERptAttr.OID, this.getWorkID());
 				DBAccess.RunSQL(ps);
-				//  this.HisWork.Update(GERptAttr.WFState, (int)WFState.Runing);
 			}
 
 			// 把流程的状态设置回来。
@@ -9185,35 +9192,6 @@ public class WorkNode
 				}
 				gwf.Update();
 			}
-
-			// Node startND = this.getHisNode().HisFlow.HisStartNode;
-			//2024-07-02 代码先注释掉，出现抛异常的情况下表单数据丢失的情况
-			/*Nodes nds = this.getHisNode().getHisToNodes();
-			for (Node nd : nds.ToJavaList())
-			{
-				if (nd.getNodeID() == this.getHisNode().getNodeID())
-				{
-					continue;
-				}
-
-				Work mwk = nd.getHisWork();
-				if (mwk.getEnMap().getPhysicsTable() == this.getHisFlow().getPTable() || mwk.getEnMap().getPhysicsTable() == this.getHisWork().getEnMap().getPhysicsTable())
-				{
-					continue;
-				}
-
-				mwk.setOID(this.getWorkID());
-				try
-				{
-					mwk.DirectDelete();
-				}
-				catch (java.lang.Exception e)
-				{
-					mwk.CheckPhysicsTable();
-					mwk.DirectDelete();
-				}
-			}*/
-
 			//执行发送失败事件，让开发人员回滚相关数据.
 			ExecEvent.DoNode(EventListNode.SendError, this);
 
@@ -9406,22 +9384,16 @@ public class WorkNode
 		{
 			String sql = this.getHisFlow().getSDTOfFlowRoleSQL();
 			//配置的SQL为空
-			if (DataType.IsNullOrEmpty(sql) == false)
-			{
+			if (DataType.IsNullOrEmpty(sql) == true)
 				throw new RuntimeException(bp.wf.Glo.multilingual("@计算流程应完成时间错误,初始化开始节点数据错误:{0}.", "WorkNode", "wf_eng_error_5", "配置的SQL为空"));
-			}
 
 			//替换SQL中的参数
 			sql = bp.wf.Glo.DealExp(sql, this.getHisWork());
 			String sdtOfFlow = DBAccess.RunSQLReturnString(sql);
-			if (DataType.IsNullOrEmpty(sdtOfFlow) == false)
-			{
-				this.getHisGenerWorkFlow().setSDTOfFlow(sdtOfFlow);
-			}
-			else
-			{
+			if (DataType.IsNullOrEmpty(true) == false)
 				throw new RuntimeException(bp.wf.Glo.multilingual("@计算流程应完成时间错误,初始化开始节点数据错误:{0}.", "WorkNode", "wf_eng_error_5", "根据SQL配置查询的结果为空"));
-			}
+
+			this.getHisGenerWorkFlow().setSDTOfFlow(sdtOfFlow);
 		}
 
 		//按照所有节点之和,
@@ -9564,6 +9536,7 @@ public class WorkNode
 				case bp.wf.GERptAttr.FlowEnder:
 				case bp.wf.GERptAttr.FlowEnderRDT:
 				case bp.wf.GERptAttr.FlowEndNode:
+				case bp.wf.GERptAttr.FlowEndNodeName:
 				case bp.wf.GERptAttr.FlowStarter:
 				case bp.wf.GERptAttr.Title:
 				case bp.wf.GERptAttr.WFSta:
@@ -9935,7 +9908,7 @@ public class WorkNode
 				continue;
 			}
 
-			String msg = pm.DoSendMessage(this.town.getHisNode(), this.town.getHisWork(), null, null, null, toEmps);
+			String msg = pm.DoSendMessage(this.town.getHisNode(), this.town.getHisWork(), null, null, null, toEmps,this.town.getWorkID());
 
 			this.addMsg("alert" + pm.getMyPK(), msg, msg, SendReturnMsgType.Info);
 		}

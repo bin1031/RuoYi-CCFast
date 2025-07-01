@@ -292,9 +292,12 @@ public class WF_CCBill_Opt extends bp.difference.handler.DirectoryPageBase
 			String billUrl = "";
 			if(mapdata.getEntityType()== EntityType.FrmEntityNoName)
 				billUrl = wkOpt.PrintDoc_EntityNoNameDoneIt(this.getWorkIDStr(),this.getFrmID(),template);
+			else if (mapdata.getEntityType()== EntityType.FrmBill){
+				billUrl = wkOpt.PrintDoc_FrmBillDoneIt(this.getWorkID(), this.getFID(), this.getFrmID(), template);
+			}
 			else{
 				Node nd = null;
-				if(this.getNodeID()!=0)
+				if(this.getNodeID() != 0)
 					nd = new Node(this.getNodeID());
 				billUrl = wkOpt.PrintDoc_FormDoneIt(nd, this.getWorkID(), this.getFID(), this.getFrmID(), template);
 

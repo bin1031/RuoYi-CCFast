@@ -1028,26 +1028,7 @@ public class FrmBill extends EntityNoName
 			attr.setGroupID(gfID);
 			attr.Insert();
 		}
-		if (attrs.contains(this.getNo() + "_PRI") == false)
-		{
-			/* 创建人名称 */
-			MapAttr attr = new MapAttr();
-			attr.setFrmID( this.getNo());
-			attr.setHisEditType(EditType.UnDel);
-			attr.setKeyOfEn("PRI");
-			attr.setName("优先级");
-			attr.setMyDataType(DataType.AppInt);
-			attr.setUIContralType(UIContralType.TB);
-			attr.setLGType(FieldTypeS.Normal);
 
-			attr.setUIVisible(false);
-			attr.setUIIsEnable(false);
-			attr.setMinLen(0);
-			attr.setMaxLen(50);
-			attr.setIdx(-1);
-			attr.setGroupID(gfID);
-			attr.Insert();
-		}
 		if (isHavePFrmID == true)
 		{
 			if (attrs.contains(this.getNo() + "_PWorkID") == false)

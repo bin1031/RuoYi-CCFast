@@ -164,6 +164,28 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
             attr.setMyPK(attr.getFrmID() + "_" + attr.getKeyOfEn());
             attr.DirectInsert();
         }
+        if (attr.IsExit(MapAttrAttr.FK_MapData, frmID, MapAttrAttr.KeyOfEn, NDXRptBaseAttr.FlowEndNode) == false) {
+            attr = new MapAttr();
+            attr.setFrmID(frmID);
+            attr.SetValByKey(MapAttrAttr.KeyOfEn, NDXRptBaseAttr.FlowEndNode);
+            attr.setName("节点编号");
+            attr.setIdx(-94);
+            attr.setUIVisible(true);
+            attr.setMyDataType(DataType.AppInt);
+            attr.setMyPK(attr.getFrmID() + "_" + attr.getKeyOfEn());
+            attr.DirectInsert();
+        }
+        if (attr.IsExit(MapAttrAttr.FK_MapData, frmID, MapAttrAttr.KeyOfEn, NDXRptBaseAttr.FlowEndNodeName) == false) {
+            attr = new MapAttr();
+            attr.setFrmID(frmID);
+            attr.SetValByKey(MapAttrAttr.KeyOfEn, NDXRptBaseAttr.FlowEndNodeName);
+            attr.setName("节点名称");
+            attr.setIdx(-93);
+            attr.setUIVisible(true);
+            attr.setMyDataType(DataType.AppString);
+            attr.setMyPK(attr.getFrmID() + "_" + attr.getKeyOfEn());
+            attr.DirectInsert();
+        }
         //if (attr.IsExit(MapAttrAttr.FK_MapData, frmID, MapAttrAttr.KeyOfEn, NDXRptBaseAttr.TodoEmps) == false)
         //{
         //    attr.SetValByKey(MapAttrAttr.KeyOfEn, NDXRptBaseAttr.TodoEmps);
@@ -194,6 +216,8 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
         GEEntitys ges = new GEEntitys(frmID);
         Attrs attrs = ges.getNewEntity().getEnMap().getAttrs();
         if(attrs.contains("WFState")==false)
+            SearchFlow_InitFields();
+        if(attrs.contains("FlowEndNode")==false)
             SearchFlow_InitFields();
 
 
@@ -334,10 +358,14 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
         
         //增加PRI
         dt.Columns.Add("PRI", Integer.class);
-        for (DataRow dr : dt.Rows){
+        dt.Columns.Add("NodeID", Integer.class);
+        dt.Columns.Add("NodeName", String.class);
+        for (DataRow dr : dt.Rows) {
             long workid = Long.parseLong(dr.getValue("OID").toString());
             GenerWorkFlow gwf = new GenerWorkFlow(workid);
             dr.setValue("PRI", gwf.getPRI());
+            dr.setValue("NodeID", gwf.getNodeID());
+            dr.setValue("NodeName", gwf.getNodeName());
         }
 
         if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase)

@@ -1,12 +1,13 @@
 package bp.wf.dts;
 
 import bp.da.*;
+import bp.port.Emp;
 import bp.tools.StringHelper;
 import bp.web.*;
-import bp.en.*; import bp.en.Map;
+import bp.en.*;
 import bp.sys.*;
-import bp.*;
 import bp.wf.*;
+import bp.wf.Glo;
 import bp.wf.template.Task;
 
 import java.time.format.DateTimeFormatter;
@@ -247,7 +248,7 @@ public class AutoRunStratFlows extends Method
 		}
 		if (!Objects.equals(WebUser.getNo(), "admin"))
 		{
-			bp.port.Emp empadmin = new bp.port.Emp("admin");
+			Emp empadmin = new Emp("admin");
 			WebUser.SignInOfGener(empadmin, "CH", false, false, null, null);
 		}
 
@@ -259,7 +260,7 @@ public class AutoRunStratFlows extends Method
 		String RunObj = fl.getRunObj();
 		String fk_emp = RunObj.substring(0, RunObj.indexOf('@'));
 
-		bp.port.Emp emp = new bp.port.Emp();
+		Emp emp = new Emp();
 		emp.setUserID(fk_emp);
 		if (emp.RetrieveFromDBSources() == 0)
 		{
@@ -299,7 +300,7 @@ public class AutoRunStratFlows extends Method
 		if (empsExp.toUpperCase().contains("SELECT") == true)
 		{
 			String strs = "";
-			empsExp = bp.wf.Glo.DealExp(empsExp, null, null);
+			empsExp = Glo.DealExp(empsExp, null, null);
 			DataTable dt = DBAccess.RunSQLReturnTable(empsExp);
 			for (DataRow dr : dt.Rows)
 			{
@@ -358,7 +359,7 @@ public class AutoRunStratFlows extends Method
 		if (empsExp.toUpperCase().contains("SELECT") == true)
 		{
 			String strs = "";
-			empsExp = bp.wf.Glo.DealExp(empsExp, null, null);
+			empsExp = Glo.DealExp(empsExp, null, null);
 			DataTable dt = DBAccess.RunSQLReturnTable(empsExp);
 			for (DataRow dr : dt.Rows)
 			{
@@ -423,14 +424,31 @@ public class AutoRunStratFlows extends Method
 		{
 			dt = DBAccess.RunSQLReturnTable(sql);
 		}
-		catch (java.lang.Exception e)
+		catch (Exception e)
 		{
 			Task ta = new Task();
 			ta.CheckPhysicsTable();
 			dt = DBAccess.RunSQLReturnTable(sql);
 		}
+		MapData md = new MapData();
+		switch (fl.getFlowDevModel()){
+			case RefOneFrmTree://绑定单表单模式流程自动发起
+				md = this.ExecuteRefOneFrmTree(fl);
+				break;
+			default: //其他模式默认专业模式流程自动发起，可自行扩展
+				md = this.ExecuteProfessional(fl);
+				break;
+		}
 
-		///#region 自动启动流程
+		String whereStr = "";
+		switch (md.getEntityType()){
+			case FrmBill:
+				whereStr = " BillState = 1";
+				break;
+			default:
+				whereStr = " WFState = 1";
+		}
+
 		for (DataRow dr : dt.Rows)
 		{
 			String mypk = dr.getValue("MyPK").toString();
@@ -448,20 +466,20 @@ public class AutoRunStratFlows extends Method
 
 			String toNodeStr = dr.getValue("ToNode").toString();
 			int toNodeID = 0;
-			if (DataType.IsNullOrEmpty(toNodeStr) == false)
+			if (!DataType.IsNullOrEmpty(toNodeStr))
 			{
 				toNodeID = Integer.parseInt(toNodeStr);
 			}
 
 			String startDT = dr.getValue("StartDT").toString();
-			if (StringHelper.isNullOrEmpty(startDT) == false)
+			if (!StringHelper.isNullOrEmpty(startDT))
 			{
 				/*如果设置了发起时间,就检查当前时间是否与现在的时间匹配.*/
 				DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 				String dateTimeString = LocalDateTime.now().format(formatter);
-				LocalDateTime dateTime1 = LocalDateTime.parse(dateTimeString,formatter);
-				LocalDateTime dateTime2 = LocalDateTime.parse(startDT,formatter);
-				if (dateTime1.compareTo(dateTime2) < 0)
+				LocalDateTime dateTime1 = LocalDateTime.parse(dateTimeString,formatter); //当前时间
+				LocalDateTime dateTime2 = LocalDateTime.parse(startDT,formatter); // 设置发起时间
+				if (dateTime1.isBefore(dateTime2))
 				{
 					continue;
 				}
@@ -469,32 +487,25 @@ public class AutoRunStratFlows extends Method
 			long workID = 0;
 			try
 			{
-				String fTable = "ND" + Integer.parseInt(fl.getNo() + "01");
-				MapData md = new MapData(fTable);
-				//sql = "";
-				sql = "SELECT * FROM " + md.getPTable() + " WHERE MainPK='" + mypk + "' AND WFState=1";
-				try
-				{
-					if (DBAccess.RunSQLReturnTable(sql).Rows.size() != 0)
-					{
-						continue;
-					}
+				String countSQL = "SELECT COUNT(MainPK) FROM " + md.getPTable() + " WHERE MainPK='" + mypk + "' ";
+				if(!DataType.IsNullOrEmpty(whereStr)){
+					countSQL += " AND " + whereStr;
 				}
-				catch (java.lang.Exception e)
-				{
-					info += "开始节点表单表:" + fTable + "没有设置的默认字段MainPK. " + sql;
-					continue;
-				}
+                int num = DBAccess.RunSQLReturnValInt(countSQL);
+                if (num > 0)
+                {
+                    continue;
+                }
 
-				if (!Objects.equals(WebUser.getNo(), starter))
+                if (!Objects.equals(WebUser.getNo(), starter))
 				{
 					WebUser.Exit();
-					bp.port.Emp empadmin = new bp.port.Emp(starter);
+					Emp empadmin = new Emp(starter);
 					WebUser.SignInOfGener(empadmin);
 				}
 
 				//创建workid.
-				workID = bp.wf.Dev2Interface.Node_CreateBlankWork(fk_flow);
+				workID = Dev2Interface.Node_CreateBlankWork(fk_flow);
 
 				Node nd = new Node(Integer.parseInt(fk_flow + "01"));
 				Work wk = nd.getHisWork();
@@ -509,12 +520,16 @@ public class AutoRunStratFlows extends Method
 						continue;
 					}
 
-					if (str.contains("=") == false)
+					if (!str.contains("="))
 					{
 						continue;
 					}
 
 					String[] kv = str.split("[=]", -1);
+					if ("Title".equals(kv[0]))
+					{
+						throw new RuntimeException("err@温馨提示您不能使用Title字段，此字段是系统约定字段不可做为业务字段使用");
+					}
 					wk.SetValByKey(kv[0], kv[1]);
 				}
 
@@ -541,7 +556,7 @@ public class AutoRunStratFlows extends Method
 				//删除流程数据
 				if (workID != 0)
 				{
-					bp.wf.Dev2Interface.Flow_DoDeleteFlowByReal(workID);
+					Dev2Interface.Flow_DoDeleteFlowByReal(workID);
 				}
 
 				//如果发送错误。
@@ -551,14 +566,26 @@ public class AutoRunStratFlows extends Method
 				{
 					DBAccess.RunSQL("UPDATE WF_Task SET TaskSta=2,Msg='" + msg + "' WHERE MyPK='" + mypk + "'");
 				}
-				catch (java.lang.Exception e)
+				catch (Exception e)
 				{
 					Task TK = new Task();
 					TK.CheckPhysicsTable();
 				}
 			}
 		}
-		///#endregion 自动启动流程
+	}
+	// 绑定单表单模式流程
+	public final MapData ExecuteRefOneFrmTree(Flow fl) throws Exception {
+		MapData md = new MapData(fl.getFrmUrl());
+		md.RetrieveFromDBSources();
+		return md;
+	}
+	// 专业模式流程
+	public final MapData ExecuteProfessional(Flow fl) throws Exception {
+		String fTable = "ND" + Integer.parseInt(fl.getNo() + "01");
+		MapData md = new MapData(fTable);
+		md.RetrieveFromDBSources();
+		return md;
 	}
 
 	public final void SelectSQLModel(Flow fl) throws Exception {
@@ -572,7 +599,7 @@ public class AutoRunStratFlows extends Method
 //			return;
 //		}
 		String tag = fl.getRunObj();
-		tag = bp.wf.Glo.DealExp(tag, null); //处理sql表达式
+		tag = Glo.DealExp(tag, null); //处理sql表达式
 
 		if (DataType.IsNullOrEmpty(tag))
 		{
@@ -635,7 +662,7 @@ public class AutoRunStratFlows extends Method
 			if (!Objects.equals(WebUser.getNo(), starter))
 			{
 				WebUser.Exit();
-				bp.port.Emp emp = new bp.port.Emp();
+				Emp emp = new Emp();
 				emp.setUserID(starter);
 				if (emp.RetrieveFromDBSources() == 0)
 				{
@@ -690,7 +717,7 @@ public class AutoRunStratFlows extends Method
 			{
 				toNodeID = Integer.parseInt(dr.getValue("ToNode").toString());
 			}
-			catch (java.lang.Exception e)
+			catch (Exception e)
 			{
 				/*有可能在4.5以前的版本中没有tonode这个约定.*/
 			}
@@ -699,7 +726,7 @@ public class AutoRunStratFlows extends Method
 			{
 				toEmps = dr.getValue("ToEmps").toString();
 			}
-			catch (java.lang.Exception e2)
+			catch (Exception e2)
 			{
 				/*有可能在4.5以前的版本中没有tonode这个约定.*/
 			}

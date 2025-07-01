@@ -30,4 +30,18 @@ public class UserLogAttr
 	 IP地址
 	*/
 	public static final String IP = "IP";
+
+	/// <summary>
+	/// 位置
+	/// </summary>
+	public static String Locatinon = "Locatinon";
+	/// <summary>
+	/// 浏览器
+	/// </summary>
+	public static String Brower = "Brower";
+	/// <summary>
+	/// 操作系统
+	/// </summary>
+	public static String OS = "OS";
+
 }

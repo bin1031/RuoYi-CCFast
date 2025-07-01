@@ -1705,10 +1705,10 @@ public class FlowExt extends EntityNoName
 
 
 			///#region 检查数据完整性 - 同步业务表数据。
-		// 检查业务是否存在.
+		/*// 检查业务是否存在.
 		if (fl.getDTSWay() != DataDTSWay.None)
 		{
-			/*检查业务表填写的是否正确.*/
+			*//*检查业务表填写的是否正确.*//*
 			String sql = "select count(*) as Num from  " + fl.getDTSBTable() + " where 1=2";
 			try
 			{
@@ -1774,7 +1774,7 @@ public class FlowExt extends EntityNoName
 			//检查流程数据存储表是否正确
 			if (DataType.IsNullOrEmpty(fl.getPTable()) == false)
 			{
-				/*检查流程数据存储表填写的是否正确.*/
+				*//*检查流程数据存储表填写的是否正确.*//*
 				sql = "select count(*) as Num from  " + fl.getPTable() + " WHERE 1=2";
 				try
 				{
@@ -1786,7 +1786,7 @@ public class FlowExt extends EntityNoName
 				}
 			}
 		}
-
+*/
 			///#endregion 检查数据完整性. - 同步业务表数据。
 
 		return super.beforeUpdate();

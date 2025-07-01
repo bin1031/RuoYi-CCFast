@@ -7,21 +7,38 @@ import bp.difference.SystemConfig;
 import bp.port.Emp;
 import bp.sys.frmui.MapAttrDT;
 import bp.tools.DateUtils;
+import bp.tools.HttpClientUtil;
+import bp.tools.JflowThreadPoolTaskExecutor;
 import bp.tools.StringHelper;
 import bp.wf.*;
 import bp.en.*;
 import bp.da.*;
 import bp.web.*;
 import bp.sys.*;
+import bp.wf.Glo;
 import bp.wf.template.*;
 import bp.*;
 import io.netty.util.internal.StringUtil;
 import net.sf.json.JSON;
 import net.sf.json.JSONObject;
+import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
+import org.springframework.web.context.request.RequestAttributes;
+import org.springframework.web.context.request.RequestContextHolder;
 
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.net.URLConnection;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.*;
 import java.time.*;
 import java.util.Map;
+import java.util.concurrent.Callable;
 
 /**
  接口调用
@@ -311,14 +328,17 @@ public class Dev2Interface
 			rpt.Copy(htParas);
 
 		FrmEntityNoName fb = new FrmEntityNoName(frmID);
-
+		//获取RDT的格式
+		MapAttrDT mapAttr = new MapAttrDT();
+		mapAttr.Retrieve(MapAttrAttr.MyPK,frmID+"_RDT");
+		String rdt = DataType.getCurrentDateByFormart(mapAttr.getFormatText());
 		//更新基础的数据到表单表.
 		rpt.SetValByKey("EntityState", 0);
 		rpt.SetValByKey("RecNo", WebUser.getNo());
 		rpt.SetValByKey("RecName", WebUser.getName());
 		rpt.SetValByKey("DeptNo", WebUser.getDeptNo());
 		rpt.SetValByKey("OrgNo", WebUser.getOrgNo());
-		rpt.SetValByKey("RDT", DataType.getCurrentDate());
+		rpt.SetValByKey("RDT", rdt);
 
 		//设置编号生成规则.
 		rpt.getEnMap().setCodeStruct(fb.getBillNoFormat()); // "4";//  fb.BillNoFormat;
@@ -335,17 +355,22 @@ public class Dev2Interface
 		Dev2Interface.WriteTrack(frmID,fb.getName(), rpt.getNo(), FrmActionType.Create, "创建记录");
 		return rpt.getNo();
 	}
-
+	public static String CreateBlankEntityNoName(String frmID, String userNo, Hashtable htParas) throws Exception {
+		return CreateBlankEntityNoName(frmID, userNo, htParas,null,null);
+	}
 	/// 创建一个空白的实体.
 	/// </summary>
 	/// <param name="frmID"></param>
 	/// <param name="userNo"></param>
 	/// <param name="htParas"></param>
 	/// <returns></returns>
-	public static String CreateBlankEntityNoName(String frmID, String userNo, Hashtable htParas) throws Exception {
+	public static String CreateBlankEntityNoName(String frmID, String userNo, Hashtable htParas,DataSet dsDtls, DataSet dsAths) throws Exception {
 		if (userNo == null)
 			userNo = WebUser.getNo();
-
+		//获取RDT的格式
+		MapAttrDT mapAttr = new MapAttrDT();
+		mapAttr.Retrieve(MapAttrAttr.MyPK,frmID+"_RDT");
+		String rdt = DataType.getCurrentDateByFormart(mapAttr.getFormatText());
 		// 创建一个实体, 先检查一下是否有空白的数据.
 		GEEntityNoName rpt = new GEEntityNoName(frmID);
 		int i = rpt.Retrieve("RecNo", userNo, "EntityState", 0);
@@ -354,7 +379,7 @@ public class Dev2Interface
 			if (htParas != null)
 				rpt.Copy(htParas);
 
-			rpt.SetValByKey("RDT", DataType.getCurrentDate());
+			rpt.SetValByKey("RDT", rdt);
 			if(SystemConfig.getCCBPMRunModel()!=CCBPMRunModel.Single)
 				rpt.SetValByKey("OrgNo",WebUser.getOrgNo());
 			rpt.Update();
@@ -374,7 +399,7 @@ public class Dev2Interface
 		rpt.SetValByKey("RecName", WebUser.getName());
 		rpt.SetValByKey("DeptNo", WebUser.getDeptNo());
 		rpt.SetValByKey("OrgNo", WebUser.getOrgNo());
-		rpt.SetValByKey("RDT", DataType.getCurrentDate());
+		rpt.SetValByKey("RDT", rdt);
 
 		//设置编号生成规则.
 		rpt.getEnMap().setCodeStruct(fb.getBillNoFormat()); // "4";//  fb.BillNoFormat;
@@ -392,11 +417,197 @@ public class Dev2Interface
 		if(SystemConfig.getCCBPMRunModel()!=CCBPMRunModel.Single)
 			rpt.SetValByKey("OrgNo",WebUser.getOrgNo());
 		rpt.Insert();
+		if(dsDtls!=null || dsAths!=null){
+			MapData md = new MapData(frmID);
+			MyEntityNoNa_SaveExt(rpt.GetValStrByKey("No"),md,dsDtls,dsAths);
+		}
 
-		//  rpt.InsertAsNo(rpt.OID);
 		Dev2Interface.WriteTrack(frmID,fb.getName(), rpt.getNo(), FrmActionType.Create, "创建记录");
 		return rpt.getNo();
 	}
+
+	public static String MyEnityNoName_Save(String frmID, String no,Hashtable ht,DataSet dsDtls, DataSet dsAths) throws Exception {
+		//执行保存.
+		MapData md = new MapData(frmID);
+		GEEntityNoName rpt = new GEEntityNoName(frmID, no);
+		if(ht!=null){
+			for (Object item : ht.keySet()) {
+				if (item == null)
+					continue;
+				rpt.SetValByKey(item.toString(), ht.get(item));
+			}
+		}
+		// 处理变量，这个rpt2有可能会重新查询.
+		GEEntityNoName rpt2 = new GEEntityNoName(frmID);
+		rpt2.setRow((Row) rpt.getRow().clone());
+		//执行保存前事件
+		ExecEvent.DoFrm(md, EventListFrm.SaveBefore, rpt2, null);
+
+		rpt.setNo(no);
+		rpt.SetValByKey("EntityState", 2); //设置编辑中.
+		rpt.Update();
+		MyEntityNoNa_SaveExt(no,md,dsDtls,dsAths);
+		//执行保存后事件
+		ExecEvent.DoFrm(md, EventListFrm.SaveAfter, rpt, null);
+		return "保存成功.";
+	}
+
+	public static String MyEntityNoNa_SaveExt(String refPKVal,MapData mapData,DataSet dsDtls, DataSet dsAths){
+		try{
+			///#region 保存从表
+			if (dsDtls != null) {
+				MapDtls mapDtls = mapData.getMapDtls();
+				//保存从表
+				for (DataTable dt : dsDtls.Tables) {
+					for (MapDtl dtl : mapDtls.ToJavaList()) {
+						if (dt.TableName.equals(dtl.getNo()) == false) {
+							if (DataType.IsNullOrEmpty(dtl.getAlias()) == true)
+								continue;
+							if (DataType.IsNullOrEmpty(dtl.getAlias()) == false && dt.TableName.equals(dtl.getAlias()) == false)
+								continue;
+						}
+
+						//获取dtls
+						GEDtls daDtls = new GEDtls(dtl.getNo());
+						daDtls.Delete(GEDtlAttr.RefPK, refPKVal); // 清除现有的数据.
+
+						// 为从表复制数据.
+						for (DataRow dr : dt.Rows) {
+							bp.en.Entity tempVar = daDtls.getNewEntity();
+							GEDtl daDtl = tempVar instanceof GEDtl ? (GEDtl) tempVar : null;
+							daDtl.setRefPK(String.valueOf(refPKVal));
+							//明细列.
+							for (DataColumn dc : dt.Columns) {
+								//设置属性.
+								daDtl.SetValByKey(dc.ColumnName, dr.getValue(dc.ColumnName));
+							}
+
+							daDtl.ResetDefaultVal(null, null, 0);
+
+							daDtl.setRefPK(refPKVal);
+							daDtl.setRDT(DataType.getCurrentDateTime());
+
+							//执行保存.
+							daDtl.InsertAsOID(DBAccess.GenerOID(dtl.getPTable())); //插入数据.
+						}
+					}
+				}
+			}
+
+			//#region 保存附件.
+			if (dsAths != null) {
+				FrmAttachments aths = mapData.getFrmAttachments();
+				//定义对象.
+				FrmAttachmentDBs dbs = new FrmAttachmentDBs();
+				//保存从表
+				for (DataTable dt : dsAths.Tables) {
+					for (FrmAttachment ath : aths.ToJavaList()) {
+						if (dt.TableName.equals(ath.getNoOfObj()) == false)
+							continue;
+
+						dbs.Delete(FrmAttachmentDBAttr.RefPKVal, refPKVal); // 清除现有的数据.
+
+						//临时路径
+						String rootTempPath = SystemConfig.getPathOfTemp() + refPKVal;
+						if ((new File(rootTempPath)).isDirectory() == false) {
+							(new File(rootTempPath)).mkdirs();
+						}
+
+
+
+						// 复制数据.
+						for (DataRow dr : dt.Rows) {
+							String fileName = dr.getValue("FileName") == null ? "" : dr.getValue("FileName").toString(); //文件名称.
+							String fileUrl = dr.getValue("FileUrl") == null ? "" : dr.getValue("FileUrl").toString();  //文件路径. http://xxx.xxx.xxx/myfile.doc;
+							if (DataType.IsNullOrEmpty(fileUrl) == true || DataType.IsNullOrEmpty(fileName) == true)
+								return "err@附件的存储的URL或者附件名称不能为空";
+							try {
+								//1.下载文件到本机.
+								RequestAttributes requestAttributes = RequestContextHolder.getRequestAttributes();
+								String tempPath = rootTempPath + "/" + fileName;
+								String mypk = DBAccess.GenerGUID();
+								//把流程信息表发送过去.
+								ThreadPoolTaskExecutor threadPoolTaskExecutor = JflowThreadPoolTaskExecutor.getInstance();
+								// 提交下载任务给线程池
+								threadPoolTaskExecutor.submit(new Callable<Boolean>() {
+									@Override
+									public Boolean call() throws Exception {
+										RequestContextHolder.setRequestAttributes(requestAttributes);
+										try {
+											URL url = new URL(fileUrl);
+											HttpURLConnection con = (HttpURLConnection) url.openConnection();
+											// 注意：这里不应该设置con.setRequestMethod(con.getRequestMethod());，因为默认就是GET方法
+											// 除非你需要显式地改变它（比如设置为POST）
+											con.setRequestProperty("User-Agent", "Mozilla/4.76");
+											con.setRequestProperty("connection", "keep-alive");
+
+											BufferedInputStream in = new BufferedInputStream(con.getInputStream());
+											File file = new File(tempPath);
+											if (!file.exists()) {
+												file.createNewFile();
+											}
+											BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream(file));
+
+											byte[] buffer = new byte[1024];
+											int bytesRead;
+											while ((bytesRead = in.read(buffer)) != -1) {
+												bos.write(buffer, 0, bytesRead);
+											}
+
+											in.close();
+											bos.close();
+											float fileSize = (float) file.length() / 1024;
+											DBAccess.RunSQL("UPDATE Sys_FrmAttachmentDB SET FileSize=" + fileSize + " Where MyPK='" + mypk + "'");
+											System.out.println("File downloaded to: " + tempPath);
+											//保存附件到服务器
+											// bp.wf.Dev2Interface.CCForm_AddAth(gwf.getNodeID(), gwf.getFlowNo(), workID, this.athMyPK, this.frmID, tempPath, fileName, null, gwf.getFID(), gwf.getPWorkID());
+											//file.delete();
+
+										} catch (Exception e) {
+											e.printStackTrace();
+											Log.DebugWriteError("err@下载附件出现错误");
+										}
+										return true;
+									}
+								});
+								//executorService.submit(new AthDownloadTask(fileUrl, tempPath,mypk));
+								File info = new File(tempPath);
+
+								FrmAttachmentDB athDB = new FrmAttachmentDB();
+								athDB.setMyPK(mypk);
+								athDB.setSort("");
+								athDB.setNodeID(0);
+								athDB.setRefPKVal(refPKVal);
+								athDB.setFrmID(ath.getFrmID());
+								athDB.setFKFrmAttachment(ath.getMyPK());
+								athDB.setFileName(fileName);
+								athDB.setFileExts(fileName.substring(fileName.lastIndexOf(".")));
+
+								athDB.setFileSize((float) info.length());
+								if (ath.getAthSaveWay() == AthSaveWay.SaveLink)
+									athDB.setFileFullName(fileUrl);
+								else
+									athDB.setFileFullName(tempPath);
+								athDB.setRDT(DataType.getCurrentDateTimess());
+								athDB.setRec(WebUser.getNo());
+								athDB.setRecName(WebUser.getName());
+								athDB.setDeptNo(WebUser.getDeptNo());
+								athDB.setDeptName(WebUser.getDeptName());
+								athDB.SetValByKey(FrmAttachmentDBAttr.NoOfObj, ath.getNoOfObj());
+								athDB.Insert();
+
+							} catch (Exception ex) {
+							}
+						}
+					}
+				}
+			}
+			//#endregion 保存附件.
+		} catch (Exception ex) {
+			throw new RuntimeException("err@保存错误:" + ex.getMessage() + ", 技术信息：" + ex.getStackTrace());
+		}
+		return "保存成功";
+    }
 	public static String Bill_Send(String frmID, long workID ){
 		return Bill_Send(frmID, workID,  null);
 	}
@@ -775,6 +986,186 @@ public class Dev2Interface
 
 		return rpt.getOID();
 	}
+
+	/// <summary>
+	/// 保存工作
+	/// </summary>
+	/// <param name="workID">单据ID</param>
+	/// <param name="bodyData">主表数据:@Key1=Field1@Key2=Field2</param>
+	/// <param name="dsDtls">从表:支持多个从表.</param>
+	/// <param name="dsAths">附件:支持多个附件.</param>
+	/// <returns>返回执行结果</returns>
+	public static String Bill_Save(long workID, String bodyData, DataSet dsDtls , DataSet dsAths) throws Exception {
+         // 1. 赋值+保存主表数据.
+		GenerBill gb = new GenerBill(workID);
+		GEEntityOID wk = new GEEntityOID(gb.getFrmID(), workID);
+		AtPara ap = new AtPara(bodyData);
+		//Attrs attrs = wk.EnMap.Attrs;
+		for (String str : ap.getHisHT().keySet())
+		{
+			switch (str)
+			{
+				case GERptAttr.OID:
+				case WorkAttr.MD5:
+				case WorkAttr.Emps:
+				case GERptAttr.FID:
+				case GERptAttr.FK_Dept:
+				case GERptAttr.Rec:
+				case GERptAttr.Title:
+					continue;
+				default:
+					break;
+			}
+			if (wk.getRow().containsKey(str))
+			{
+				wk.SetValByKey(str, ap.getHisHT().get(str));
+			}
+			else
+			{
+				wk.getRow().put(str, ap.getHisHT().get(str));
+			}
+		}
+		wk.setOID(workID);
+		//  en.Rec = WebUser.No;
+		// en.SetValByKey(GERptAttr.FK_Dept, WebUser.DeptNo);
+		//    ExecEvent.DoFrm(gb.FrmID EventListFrm.SaveBefore, en);
+		wk.Update();
+
+		if (dsDtls != null)
+		{
+			MapDtls dtls = new MapDtls(gb.getFrmID());
+
+			//保存从表
+			for (DataTable dt : dsDtls.Tables)
+			{
+				for (MapDtl dtl : dtls.ToJavaList())
+				{
+					if (dt.TableName.equals(dtl.getNo()) == false)
+					{
+						if (DataType.IsNullOrEmpty(dtl.getAlias()) == true)
+							continue;
+						if (DataType.IsNullOrEmpty(dtl.getAlias()) == false && dt.TableName.equals(dtl.getAlias()) == false)
+							continue;
+					}
+
+					//获取dtls
+					GEDtls daDtls = new GEDtls(dtl.getNo());
+					daDtls.Delete(GEDtlAttr.RefPK, workID); // 清除现有的数据.
+
+					// 为从表复制数据.
+					for (DataRow dr : dt.Rows)
+					{
+						GEDtl daDtl = (GEDtl) daDtls.getNewEntity();
+						daDtl.setRefPK(String.valueOf(workID));
+						//明细列.
+						for (DataColumn dc : dt.Columns)
+						{
+
+							//设置属性.
+							daDtl.SetValByKey(dc.ColumnName, dr.getValue(dc.ColumnName));
+						}
+
+						daDtl.ResetDefaultVal();
+
+						daDtl.setRefPK(String.valueOf(workID));
+						daDtl.setRDT(DataType.getCurrentDataTime());
+
+						//执行保存.
+						daDtl.InsertAsOID(DBAccess.GenerOID(dtl.getPTable())); //插入数据.
+					}
+				}
+			}
+		}
+
+
+		if (dsAths != null)
+		{
+			//定义对象.
+			FrmAttachmentDBs dbs = new FrmAttachmentDBs();
+			FrmAttachments aths = new FrmAttachments(gb.getFrmID());
+			//保存从表
+			for (DataTable dt : dsAths.Tables)
+			{
+				for (FrmAttachment ath : aths.ToJavaList())
+				{
+					if (dt.TableName.equals(ath.getNoOfObj()) == false)
+						continue;
+					if (ath.getFrmID().equals(gb.getFrmID()) == false)
+						continue;
+
+					dbs.Delete(FrmAttachmentDBAttr.RefPKVal, workID, FrmAttachmentDBAttr.FK_FrmAttachment, gb.getFrmID() + "_" + dt.TableName); // 清除现有的数据.
+					//临时路径
+					String rootTempPath = SystemConfig.getPathOfTemp() + workID;
+					Path path = Paths.get(rootTempPath);
+					if (!Files.exists(path))
+						Files.createDirectories(path); // 创建目录（包括所有不存在的父目录）
+					String pkval = String.valueOf(workID);
+
+					// 复制数据.
+					for (DataRow dr : dt.Rows)
+					{
+
+						String fileName = dr.getValue(0).toString(); //文件名称. 我的附件.
+						String fileUrl = dr.getValue(0).toString();  //文件路径. http://xxx.xxx.xxx/myfile.doc;
+						if (DataType.IsNullOrEmpty(fileUrl) == true || DataType.IsNullOrEmpty(fileName) == true)
+							return "err@附件的存储的URL或者附件名称不能为空";
+						//保存数据.
+						if (ath.getAthSaveWay() == AthSaveWay.SaveLink)
+						{
+							FrmAttachmentDB athDB = new FrmAttachmentDB();
+							athDB.setMyPK(DBAccess.GenerGUID());
+							athDB.setSort("");
+							//  athDB.NodeID = gwf.NodeID;
+							athDB.setRefPKVal(pkval);
+							athDB.setFrmID(ath.getFrmID());
+							athDB.setFKFrmAttachment(ath.getMyPK());
+							athDB.setFileName(fileName);
+							athDB.setFileExts(fileName.substring(fileName.lastIndexOf(".")));
+
+							URL url = new URL(fileUrl);
+							URLConnection connection = url.openConnection();
+
+							if (connection instanceof HttpURLConnection) {
+								((HttpURLConnection) connection).setRequestMethod("HEAD");
+							}
+
+							long contentLength = connection.getContentLengthLong();
+							float len = (float) (contentLength / 1024.0);
+
+							if (connection instanceof HttpURLConnection) {
+								((HttpURLConnection) connection).disconnect();
+							}
+							athDB.setFileSize(len);
+							athDB.setFileFullName(fileUrl);
+							athDB.setRDT(DataType.getCurrentDateTime());
+							athDB.setRec(WebUser.getNo());
+							athDB.setRecName(WebUser.getName());
+							athDB.setDeptNo(WebUser.getDeptNo());
+							athDB.setDeptName(WebUser.getDeptName());
+							athDB.Insert();
+							continue;
+						}
+						try
+						{
+							//1.下载文件到本机.
+							String tempPath = rootTempPath + "/" + fileName;
+							HttpClientUtil.HttpDownloadFile(fileUrl,tempPath);
+
+							//保存附件到服务器
+							bp.wf.Dev2Interface.CCForm_AddAth(0,gb.getFrmID(),workID,ath.getMyPK(),ath.getFrmID(),tempPath,fileName,"",0);
+
+						}
+						catch (Exception ex)
+						{
+						}
+					}
+				}
+			}
+		}
+
+		return "保存成功.";
+	}
+
 	/**
 	 保存实体数据
 
@@ -1796,6 +2187,13 @@ public class Dev2Interface
 		{
 			billEn.Delete();
 			DBAccess.RunSQL("DELETE From  Frm_GenerBill WHERE WorkID=" + billEn.getOID());
+			//需要删除相关的从表
+			MapDtls mapDtls = new MapDtls(fb.getNo());
+			for(MapDtl mapDtl : mapDtls.ToJavaList()){
+				DBAccess.RunSQL("DELETE FROM " + mapDtl.getPTable() + " WHERE RefPK='" + billEn.getOID()+"'");
+			}
+			//删除附件数据
+			DBAccess.RunSQL("DELETE FROM Sys_FrmAttachmentDB WHERE RefPKVal='" + billEn.getOID()+"' AND FK_MapData='"+fb.getNo()+"'");
 			return "单据:" + billEn.GetValStringByKey("BillNo") + ",标题:" + billEn.GetValStringByKey("Title") + ",删除成功.";
 		}
 
@@ -1876,6 +2274,14 @@ public class Dev2Interface
 			sqls += "@DELETE FROM Frm_GenerWorker WHERE WorkID=" + billEn.getOID();
 			sqls += "@DELETE FROM " + fb.getPTable() + " WHERE OID=" + billEn.getOID();
 			DBAccess.RunSQLs(sqls);
+
+			//需要删除相关的从表
+			MapDtls mapDtls = new MapDtls(fb.getNo());
+			for(MapDtl mapDtl : mapDtls.ToJavaList()){
+				DBAccess.RunSQL("DELETE FROM " + mapDtl.getPTable() + " WHERE RefPK='" + billEn.getOID()+"'");
+			}
+			//删除附件数据
+			DBAccess.RunSQL("DELETE FROM Sys_FrmAttachmentDB WHERE RefPKVal='" + billEn.getOID()+"' AND FK_MapData='"+fb.getNo()+"'");
 		}
 		else
 		{
@@ -2051,13 +2457,20 @@ public class Dev2Interface
 		if (dbRols.size() == 0)
 		{
 			billEn.Delete();
+			//需要删除相关的从表
+			MapDtls mapDtls = new MapDtls(fe.getNo());
+			for(MapDtl mapDtl : mapDtls.ToJavaList()){
+				DBAccess.RunSQL("DELETE FROM " + mapDtl.getPTable() + " WHERE RefPK='" + billEn.getNo()+"'");
+			}
+			//删除附件数据
+			DBAccess.RunSQL("DELETE FROM Sys_FrmAttachmentDB WHERE RefPKVal='" + billEn.getNo()+"' AND FK_MapData='"+fe.getNo()+"'");
 			return "实体:" + billEn.GetValStringByKey("No") + ",名称:" + billEn.GetValStringByKey("Name") + ",删除成功.";
 		}
 		String starter = billEn.GetValStringByKey("Starter"); //发起人.
 		String deptNo = billEn.GetValStringByKey("DeptNo");
 		String orgNo = billEn.GetValStringByKey("OrgNo");
-		String billNo = billEn.GetValStringByKey("BillNo");
-		String title = billEn.GetValStringByKey("Title");
+		String billNo = billEn.GetValStringByKey("No");
+		String title = billEn.GetValStringByKey("Name");
 
 		//是否可以删除?
 		boolean isDelete = CheckRoles(dbRols, "RecDelete", mydepts, mystas, starter, deptNo);
@@ -2065,10 +2478,19 @@ public class Dev2Interface
 			return "您没有权限删除单号[" + billNo + "]标题为[" + title + "]的数据.";
 
 		//检查是否是逻辑删除.
-		if (dbRols.GetEntityByKey("MarkID", "DeleteByFlag") == null)
-			DBAccess.RunSQLs("DELETE FROM " + fe.getPTable() + " WHERE No='" + billEn.getNo()+"'");
+		if (dbRols.GetEntityByKey("MarkID", "DeleteByFlag") == null){
+			DBAccess.RunSQL("DELETE FROM " + fe.getPTable() + " WHERE No='" + billEn.getNo()+"'");
+			//需要删除相关的从表
+            MapDtls mapDtls = new MapDtls(fe.getNo());
+			for(MapDtl mapDtl : mapDtls.ToJavaList()){
+				DBAccess.RunSQL("DELETE FROM " + mapDtl.getPTable() + " WHERE RefPK='" + billEn.getNo()+"'");
+			}
+			//删除附件数据
+			DBAccess.RunSQL("DELETE FROM Sys_FrmAttachmentDB WHERE RefPKVal='" + billEn.getNo()+"' AND FK_MapData='"+fe.getNo()+"'");
+		}
+
 		else
-			DBAccess.RunSQLs("UPDATE " + fe.getPTable() + " SET BillState=-1  WHERE No='" + billEn.getNo()+"'");
+			DBAccess.RunSQL("UPDATE " + fe.getPTable() + " SET EntityState=-1  WHERE No='" + billEn.getNo()+"'");
 
 		return "单号[" + billNo + "]删除成功.";
 	}
@@ -2119,9 +2541,10 @@ public class Dev2Interface
 		{
 			if (rol.GetValStringByKey("DBRole").equals(dbRole) == false)
 				continue;
-
-			num++;
 			String markID = rol.GetValStringByKey("MarkID");
+			if(markID.equals("DeleteByFlag"))
+				continue;
+			num++;
 			String docs = rol.GetValStringByKey("Docs");
 			if (markID.equals("None") == true)
 				return true;
@@ -2390,6 +2813,29 @@ public class Dev2Interface
 		qo.AddWhere(GenerBillAttr.BillState, " >= ",1);
 		qo.addOrderBy("RDT");
 		qo.Top = 200;
+		qo.DoQuery();
+		return gbs.ToDataTableField();
+	}
+
+	/**
+	 * 收藏
+	 * @param userNo
+	 * @return
+	 */
+	public static DataTable DB_Focus(String userNo) throws Exception {
+		GenerBills gbs = new GenerBills();
+		QueryObject qo = new QueryObject(gbs);
+
+		qo.addLeftBracket();
+		qo.AddWhere(GenerBillAttr.CurrCheckerNos, " NOT LIKE ", "%" + WebUser.getNo() + "%");
+		qo.addAnd();
+		qo.AddWhere(GenerBillAttr.Emps, " LIKE ", "%" + WebUser.getNo() + "%");
+		qo.addRightBracket();
+		qo.addAnd();
+		qo.AddWhere(GenerBillAttr.AtPara,"like", "'%F_" + userNo + "=1%'");
+		qo.addAnd();
+		qo.AddWhere(GenerBillAttr.BillState, " >= ",1);
+		qo.addOrderBy("RDT");
 		qo.DoQuery();
 		return gbs.ToDataTableField();
 	}

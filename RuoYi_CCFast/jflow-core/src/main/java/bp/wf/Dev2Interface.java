@@ -4373,12 +4373,14 @@ public class Dev2Interface {
             mytk.setOrgName(WebUser.getOrgName());
             mytk.Insert();
             WebUser.setToken(mytk.getMyPK());
+            //写入token
+            if (SystemConfig.getTokenModel() == 1)
+                return Port_GenerToken_2021(WebUser.getNo(), logDev, 0, true);
             return mytk.getMyPK();
         }
-
         //单点模式,严格模式.
         if (SystemConfig.getTokenModel() == 1) {
-            return Port_GenerToken_2021(WebUser.getNo(), logDev, 0, false);
+            return Port_GenerToken_2021(WebUser.getNo(), logDev, 0, true);
         }
         excuteFirstLogin();
         //记录token.
@@ -5082,7 +5084,7 @@ public class Dev2Interface {
 
 
         ps.clear();
-        ps.SQL = "DELETE FROM ND" + Integer.parseInt(flowNo) + "Track WHERE  NDFrom=" + dbStr + "NDFrom AND  NDTo=" + dbStr + "NDTo AND WorkID=" + dbStr + "WorkID AND FID=" + dbStr + "FID AND EmpFrom=" + dbStr + "EmpFrom";
+        ps.SQL = "DELETE FROM ND" + Integer.parseInt(flowNo) + "Track WHERE  NDFrom=" + dbStr + "NDFrom AND  NDTo=" + dbStr + "NDTo AND WorkID=" + dbStr + "WorkID AND FID=" + dbStr + "FID AND EmpFrom=" + dbStr + "EmpFrom AND ActionType="+ActionType.WorkCheck.getValue();
         ps.Add(TrackAttr.NDFrom, currNodeID);
         ps.Add(TrackAttr.NDTo, currNodeID);
         ps.Add(TrackAttr.WorkID, workid);
@@ -6411,11 +6413,6 @@ public class Dev2Interface {
      * @return 下一步骤的所要到达的节点, 如果获取不到就会抛出异常.
      */
     public static int Node_GetNextStepNode(String fk_flow, long workid) throws Exception {
-        ////检查当前人员是否可以执行当前工作.
-        //if (BP.WF.Dev2Interface.Flow_CheckIsCanDoCurrentWork( workid, WebUser.getNo()) == false)
-        //    throw new Exception("@当前人员不能执行此节点上的工作.");
-
-        //获取当前nodeID.
         int currNodeID = bp.wf.Dev2Interface.Node_GetCurrentNodeID(fk_flow, workid);
 
         //获取
@@ -13335,9 +13332,12 @@ public class Dev2Interface {
         }
 
         String empsOfHuiQian = "会签人:";
+        String nos = "";
+        String names="";
         for (GenerWorkerList item : gwfs.ToJavaList()) {
             empsOfHuiQian += item.getEmpNo() + "," + item.getEmpName() + ";";
-
+            nos+=item.getEmpNo()+",";
+            names+=item.getEmpName()+",";
             String title = "会签邀请通知：" + gwf.getTitle() + "， 来自:" + WebUser.getName();
             String doc = bp.web.WebUser.getName() + ",邀请您对工作｛" + gwf.getTitle() + "｝进行会签,请您在{" + item.getSDT() + "}前完成. 打开工作 {Url} .";
 
@@ -13345,8 +13345,6 @@ public class Dev2Interface {
             bp.wf.Dev2Interface.Port_SendMsg(item.getEmpNo(), title, doc, "HuiQian", "HuiQianType", gwf.getFlowNo(), gwf.getNodeID(), gwf.getWorkID(), gwf.getFID());
 
         }
-
-
         //改变了节点就把会签状态去掉.
         gwf.setHuiQianSendToNodeIDStr("");
         gwf.setTodoEmps(gwf.getTodoEmps() + empsOfHuiQian);
@@ -13370,7 +13368,7 @@ public class Dev2Interface {
 
         //执行会签,写入日志.
         try {
-            Dev2Interface.WriteTrack(gwf.getFlowNo(), gwf.getNodeID(), gwf.getNodeName(), gwf.getWorkID(), gwf.getFID(), empsOfHuiQian, ActionType.HuiQian, "执行会签", null, null);
+            Dev2Interface.WriteTrack(gwf.getFlowNo(), gwf.getNodeID(), gwf.getNodeName(), gwf.getWorkID(), gwf.getFID(), empsOfHuiQian, ActionType.HuiQian, "执行会签", null, null,"",nos,names);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

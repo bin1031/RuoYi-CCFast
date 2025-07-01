@@ -141,7 +141,7 @@ public class ShiftWork
 			pms1.Retrieve(PushMsgAttr.NodeID, nd.getNodeID(), PushMsgAttr.EventNo, EventListNode.ShitAfter, null);
 			for (PushMsg pm : pms1.ToJavaList())
 			{
-				pm.DoSendMessage(nd, nd.getHisWork(), null, null, null, emp.getUserID());
+				pm.DoSendMessage(nd, nd.getHisWork(), null, null, null, emp.getUserID(),gwf.getWorkID());
 			}
 
 			if(gwf.getWFState()!=WFState.Runing)
@@ -299,7 +299,7 @@ public class ShiftWork
 				pms1.Retrieve(PushMsgAttr.NodeID, nd.getNodeID(), PushMsgAttr.EventNo, EventListNode.ShitAfter, null);
 				for (PushMsg pm : pms1.ToJavaList())
 				{
-					pm.DoSendMessage(nd, nd.getHisWork(), null, null, null, emp.getUserID());
+					pm.DoSendMessage(nd, nd.getHisWork(), null, null, null, emp.getUserID(),gwf.getWorkID());
 				}
 
 				info += "info@成功移交给:" + emp.getUserID() + "," + emp.getName();

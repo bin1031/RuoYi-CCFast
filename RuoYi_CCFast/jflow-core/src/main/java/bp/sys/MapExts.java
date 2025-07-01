@@ -1,5 +1,6 @@
 package bp.sys;
 
+import bp.da.DBAccess;
 import bp.en.*;
 import java.util.*;
 
@@ -23,6 +24,21 @@ public class MapExts extends Entities
 	*/
 	public MapExts(String fk_mapdata) throws Exception {
 		this.Retrieve(MapExtAttr.FK_MapData, fk_mapdata, MapExtAttr.PRI);
+	}
+
+	/**
+	 * 列移动时按PRI排序
+	 * @return
+	 */
+	public String List_MovePRI(String targetList) throws Exception {
+		String[] ens = targetList.split("[,]", -1);
+		for (int i = 0; i < ens.length; i++)
+		{
+			String enNo = ens[i];
+			String sql = "UPDATE Sys_MapExt SET PRI=" + i + " WHERE MyPK='" + enNo + "'";
+			DBAccess.RunSQL(sql);
+		}
+		return "移动成功";
 	}
 	/** 
 	 得到它的 Entity

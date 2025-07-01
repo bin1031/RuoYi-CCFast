@@ -1249,9 +1249,6 @@ public class MapExt extends EntityMyPK
 				if (DataType.IsNullOrEmpty(val))
 					val = "";
 
-				if (DataType.IsNullOrEmpty(this.getDBSrcNo()) == false && this.getDBSrcNo().equals("local") == false){
-					val = URLEncoder.encode(val, StandardCharsets.UTF_8.toString());
-				}
 				sql = sql.replace("@" + key, val);
 			}
 		}

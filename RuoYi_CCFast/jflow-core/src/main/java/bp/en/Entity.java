@@ -6,6 +6,7 @@ import bp.sys.*;
 import bp.sys.xml.XmlEn;
 import bp.tools.StringHelper;
 import bp.web.WebUser;
+import com.alibaba.fastjson2.JSONObject;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -20,6 +21,14 @@ import java.util.*;
 public abstract class Entity extends EnObj implements Serializable
 {
 
+	public JSONObject toJsonObject() {
+		Row row = this.getRow();
+		JSONObject json = new JSONObject();
+		for(String key : row.keySet()) {
+			json.put(key, row.get(key));
+		}
+		return json;
+	}
 
 	private static final Logger logger = LoggerFactory.getLogger(Entity.class);
 	private static final long serialVersionUID = 1L;
@@ -706,6 +715,16 @@ public abstract class Entity extends EnObj implements Serializable
 				String[] strs = md.getFilterSQLExp().split("[=]", -1);
 				qo.addAnd();
 				qo.AddWhere(strs[0], strs[1]);
+			}
+			//排序.
+			if (DataType.IsNullOrEmpty(md.getOrderBySQLExp()) == false)
+			{
+				qo.addOrderByExp(md.getOrderBySQLExp());
+			}
+			else
+			{
+				//增加排序.
+				qo.addOrderBy(GEDtlAttr.OID);
 			}
 
 			qo.DoQuery();

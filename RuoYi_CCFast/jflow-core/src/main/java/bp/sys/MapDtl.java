@@ -844,6 +844,9 @@ public class MapDtl extends EntityNoName
 		map.AddTBString(MapDtlAttr.ShowCols, null, "显示的列", true, false, 0, 500, 20, true);
 		map.SetHelperAlert(MapDtlAttr.ShowCols, "默认为空,全部显示,如果配置了就按照配置的计算,格式为:field1,field2");
 
+		// 固定列
+    	String fixedColHelpDocs = "配置后将在从表左侧显示固定列(不随滚动条滚动)，格式为:field1,field2,field3";
+		map.AddTBString(MapDtlAttr.FixedCols, null, "固定列（左侧）", true, false, 0, 500, 20, true, fixedColHelpDocs);
 		map.AddTBString("Btns", null, "头部按钮", true, false, 0, 200, 20, true);
 
 			///#region 导入导出填充.
@@ -1225,9 +1228,13 @@ public class MapDtl extends EntityNoName
 		sql += "@DELETE FROM Sys_GroupField WHERE CtrlID='" + this.getNo() + "'";
 		DBAccess.RunSQLs(sql);
 
-		if (DBAccess.RunSQLReturnValInt("SELECT COUNT(*) FROM " + this.getPTable() + " WHERE 1=1 ") == 0)
-		{
-			DBAccess.RunSQL("DROP TABLE " + this.getPTable());
+		// 如果表存在且无数据，则删除该表。
+		if (DBAccess.IsExitsObject(this.getPTable())) {
+			// edit by zhoupeng 误删已经有数据的表.
+			if (DBAccess.RunSQLReturnValInt("SELECT COUNT(*) FROM " + this.getPTable() + " WHERE 1=1 ") == 0)
+			{
+				DBAccess.RunSQL("DROP TABLE " + this.getPTable());
+			}
 		}
 
 		//执行清空缓存到的AutoNum.

@@ -3370,7 +3370,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			if(DataType.IsNullOrEmpty(flowNo)){
 				return "err@执行 SearchFlow 需要FlowNo参数。";
 			}
-			return "url@WF/Rpt/SearchFlow.htm?FlowNo=" + flowNo + "&Token=" + token;
+			return "url@WF/Rpt/SearchFlow.htm?FlowNo=" + flowNo + "&NodeID=" + this.getNodeID() + "&Token=" + token;
 		}
 
 		//vue3-审核组件
@@ -3381,7 +3381,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			{
 				return "err@执行 WorkCheck 需要WorkID/NodeID参数.";
 			}
-			return "url@WF/WorkOpt/WorkCheck.htm?WorkID=" + workID + "&NodeID=" + this.getNodeID()  + "&Token=" + token;
+			return "url@WF/WorkOpt/WorkCheck.htm?WorkID=" + workID + "&NodeID=" + this.getNodeID()  + "&Token=" + token+ "&FlowNo=" + this.getFlowNo();
 		}
 		//vue3-Component
 		if (this.getDoWhat().equals(DoWhatList.Component) == true)

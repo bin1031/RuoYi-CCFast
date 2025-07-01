@@ -5,6 +5,8 @@ import bp.ccbill.template.DBRoleAttr;
 import bp.ccbill.template.DBRoles;
 import bp.da.*;
 import bp.difference.handler.CommonFileUtils;
+import bp.sys.SysEnum;
+import bp.sys.SysEnums;
 import bp.tools.AesEncodeUtil;
 import bp.tools.FileAccess;
 import bp.tools.StringUtils;
@@ -21,6 +23,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import java.util.Base64;
+import java.util.Hashtable;
 import java.util.stream.Collectors;
 
 import com.alibaba.fastjson.JSONObject;
@@ -1645,7 +1648,7 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 		if(en!=null)
 			return "";
 		//获取是否存在管理员，二级管理员
-		 en  = dbRoles.GetEntityByKey(DBRoleAttr.MarkID,"Adminer") ;
+		en  = dbRoles.GetEntityByKey(DBRoleAttr.MarkID,"Adminer") ;
 		if(en !=null && WebUser.getNo().equals("admin"))
 			return "";
 		String keyOfEns = ",";
@@ -1710,4 +1713,199 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 		}
 		return keyOfEns;
 	}
+	public final String Entity_UAC() throws Exception {
+		Entity en = ClassFactory.GetEn(this.getEnName());
+		if(en == null)
+			throw new RuntimeException("err@没有获取到实体["+this.getEnName()+"]的实体信息");
+		Hashtable ht = new Hashtable();
+		DBRoles dbRoles = new DBRoles();
+		dbRoles.Retrieve(DBRoleAttr.FrmID,this.getEnName(),DBRoleAttr.DBRole,"RecNew",DBRoleAttr.IsEnable,1);
+		if(dbRoles.size()>0)
+			ht.put("IsInsert",CheckDBRole(dbRoles)?1:0);
+		else
+			ht.put("IsInsert",2);
+		dbRoles.Retrieve(DBRoleAttr.FrmID,this.getEnName(),DBRoleAttr.DBRole,"RecDelete",DBRoleAttr.IsEnable,1);
+		if(dbRoles.size()>0)
+			ht.put("IsDelete",CheckDBRole(dbRoles)?1:0);
+		else
+			ht.put("IsDelete",2);
+		dbRoles.Retrieve(DBRoleAttr.FrmID,this.getEnName(),DBRoleAttr.DBRole,"RecSave",DBRoleAttr.IsEnable,1);
+		if(dbRoles.size()>0)
+			ht.put("IsUpdate",CheckDBRole(dbRoles)?1:0);
+		else
+			ht.put("IsUpdate",2);
+
+		dbRoles.Retrieve(DBRoleAttr.FrmID,this.getEnName(),DBRoleAttr.DBRole,"ImpExcel",DBRoleAttr.IsEnable,1);
+		if(dbRoles.size()>0)
+			ht.put("IsImp",CheckDBRole(dbRoles)?1:0);
+		else
+			ht.put("IsImp",2);
+
+		dbRoles.Retrieve(DBRoleAttr.FrmID,this.getEnName(),DBRoleAttr.DBRole,"ExpExcel",DBRoleAttr.IsEnable,1);
+		if(dbRoles.size()>0)
+			ht.put("IsExp",CheckDBRole(dbRoles)?1:0);
+		else
+			ht.put("IsExp",2);
+
+		return bp.tools.Json.ToJson(ht);
+
+
+	}
+	private boolean CheckDBRole(DBRoles dbRoles) throws Exception {
+		Entity en  = dbRoles.GetEntityByKey(DBRoleAttr.MarkID,"None") ;
+		if(en!=null)
+			return true;
+		//获取是否存在管理员，二级管理员
+		en  = dbRoles.GetEntityByKey(DBRoleAttr.MarkID,"Adminer") ;
+		if(en !=null && WebUser.getNo().equals("admin"))
+			return true;
+		for (DBRole dbRole : dbRoles.ToJavaList())
+		{
+			String strs = ","+dbRole.getDocs()+",";
+			String sql = "";
+			//二级管理员
+			if (dbRole.getMarkID().equals("Admin2") == true)
+			{
+				if (WebUser.getIsAdmin() == true)
+					return true;
+			}
+			//如果是部门.
+			if (dbRole.getMarkID().equals("ByDepts") == true)
+			{
+				sql = "SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Emp='" + WebUser.getNo() + "'";
+				sql += " UNION ";
+				sql += "SELECT FK_Dept FROM Port_DeptEmpStation WHERE FK_Emp='" + WebUser.getNo() + "'";
+
+				DataTable mydt = DBAccess.RunSQLReturnTable(sql);
+				for (DataRow mydr : mydt.Rows)
+				{
+					String myNo = mydr.getValue(0).toString();
+					if (strs.contains("," + myNo + ",") == true)
+						return true;
+				}
+			}
+
+			//如果标记是岗位.
+			if (dbRole.getMarkID().equals("ByStations") == true)
+			{
+				sql = "SELECT FK_Station FROM Port_DeptEmpStation WHERE FK_Emp='" + WebUser.getNo() + "'";
+				DataTable mydt = DBAccess.RunSQLReturnTable(sql);
+				for (DataRow mydr : mydt.Rows)
+				{
+					String myNo = mydr.getValue(0).toString();
+					if (strs.contains("," + myNo + ",") == true)
+						return true;
+				}
+			}
+
+			//指定的人是否可以查看全部数据?.
+			if (dbRole.getMarkID().equals("ByEmps") == true)
+			{
+				if (strs.contains("," + WebUser.getNo() + ",") == true)
+					return true;
+			}
+
+			//按照SQL
+			if (dbRole.getMarkID().equals("ByExp") == true)
+			{
+				String exp = dbRole.getDocs();
+				exp = exp.replace("~","'");
+				exp = exp.replace("@Key",this.GetRequestVal("PKVal"));
+				exp = bp.wf.Glo.DealExp(exp, null);
+				if(DBAccess.RunSQLReturnValInt(exp) > 0)
+					return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * 从表3D大小类
+	 * @return
+	 * @throws Exception
+	 */
+	public final String Sort1Sort2D3_Init() throws Exception {
+		Entity en =  ClassFactory.GetEn(this.getEnName());
+		if(en == null)
+			return "err@参数类名不正确.";
+		DataSet ds = new DataSet();
+		Attrs attrs = en.getEnMap().getAttrs();
+		//获取Sort1
+		Attr attr = attrs.GetAttrByKey(this.GetRequestVal("Sort1"));
+		if(attr.getItIsEnum())
+			return "err@一维字段不能是枚举类型";
+		DataTable dt = null;
+		//Sort1处理
+		String uiBindKey = attr.getUIBindKey();
+		if(uiBindKey.toUpperCase().contains("SELECT") == true){
+			uiBindKey = bp.wf.Glo.DealExp(uiBindKey,null);
+			dt = DBAccess.RunSQLReturnTable(uiBindKey);
+			dt.TableName = "Sort1";
+			ds.Tables.add(dt);
+		}else{
+			if(uiBindKey.startsWith("Ens,")){
+				String[] strs = uiBindKey.split(",");
+				uiBindKey = strs[strs.length-1];
+			}
+			dt = bp.pub.PubClass.GetDataTableByUIBineKey(uiBindKey, null);
+			dt.TableName = "Sort1";
+			ds.Tables.add(dt);
+		}
+		//Sort2处理
+		attr = attrs.GetAttrByKey(this.GetRequestVal("Sort2"));
+		uiBindKey = attr.getUIBindKey();
+		if(uiBindKey.toUpperCase().contains("SELECT") == true){
+			uiBindKey = bp.wf.Glo.DealExp(uiBindKey,null);
+			dt = DBAccess.RunSQLReturnTable(uiBindKey);
+			dt.TableName = "Sort2";
+			ds.Tables.add(dt);
+		}else{
+			if(uiBindKey.startsWith("Ens,")){
+				String[] strs = uiBindKey.split(",");
+				uiBindKey = strs[strs.length-1];
+			}
+			dt = bp.pub.PubClass.GetDataTableByUIBineKey(uiBindKey, null);
+			dt.TableName = "Sort2";
+			ds.Tables.add(dt);
+		}
+
+		//Sort3处理
+
+		attr = attrs.GetAttrByKey(this.GetRequestVal("Sort3"));
+		uiBindKey = attr.getUIBindKey();
+		if(attr.getItIsEnum()){
+			SysEnums sysEnums = new SysEnums(uiBindKey);
+			dt = new DataTable("Sort3");
+			dt.Columns.Add("No");
+			dt.Columns.Add("Name");
+			DataRow dr = null;
+			for(SysEnum sysEnum:sysEnums.ToJavaList()){
+				dr = dt.NewRow();
+				dr.setValue("No",sysEnum.getIntKey());
+				dr.setValue("Name",sysEnum.getLab());
+				dt.Rows.add(dr);
+			}
+			ds.Tables.add(dt);
+
+		}else{
+			if(uiBindKey.toUpperCase().contains("SELECT") == true){
+				uiBindKey = bp.wf.Glo.DealExp(uiBindKey,null);
+				dt = DBAccess.RunSQLReturnTable(uiBindKey);
+				dt.TableName = "Sort3";
+				ds.Tables.add(dt);
+			}else{
+				if(uiBindKey.startsWith("Ens,")){
+					String[] strs = uiBindKey.split(",");
+					uiBindKey = strs[strs.length-1];
+				}
+				dt = bp.pub.PubClass.GetDataTableByUIBineKey(uiBindKey, null);
+				dt.TableName = "Sort3";
+				ds.Tables.add(dt);
+			}
+		}
+
+
+		return bp.tools.Json.ToJson(ds);
+	}
+
 }

@@ -278,29 +278,132 @@ public class RTFEngine
 
 		return "";
 	}
+	private GenerWorkFlow GetGenerWorkFlow() throws Exception {
+		long workID = this.HisGEEntity.GetValInt64ByKey("OID");
+		// 获取人员信息
+		GenerWorkFlow gwf = new GenerWorkFlow();
+		gwf.setWorkID(workID);
+		int count = gwf.RetrieveFromDBSources();
+		if (count == 0) {
+			MapData mapdata = new MapData(this.getFrmID());
+			if(mapdata.getEntityType() != EntityType.FrmBill) {
+				throw new RuntimeException("err@工作 GenerWorkFlow [WorkID = " + workID + "]不存在，表单编号 [" + this.getFrmID() + "] ");
+			}
+			QueryObject qo = new QueryObject(gwf);
+			qo.AddWhere(GenerWorkFlowAttr.PWorkID, workID);
+			if (qo.DoQuery() == 0)
+			{
+				throw new RuntimeException("err@工作 GenerWorkFlow [PWorkID = " + workID + "]不存在，表单编号 [" + this.getFrmID() + "] ");
+			}
+		}
+		return gwf;
+	}
+
 	/**
-	 输入轨迹表.
-	 @return
-	*/
-	public StringBuilder GetFlowTrackTable(StringBuilder str) throws Exception {
-		DataTable dt = null;
-		GenerWorkerLists gwls = null;
+	 * 替换RTF中的特殊字符
+	 * @param input
+	 * @return
+	 */
+	private static String escapeRtf(String input) {
+		return input.replace("\\", "\\\\")
+				.replace("{", "\\{")
+				.replace("}", "\\}")
+				.replace("\n", "\\par\n");
+	}
+
+	/**
+	 * 获取流程轨迹时间表
+	 * @param str RTF原始字符串
+	 * @return 替换标记后的字符串
+     */
+	public StringBuilder GetFlowTrackTable(StringBuilder str) {
 		try {
-			long workID = this.HisGEEntity.GetValInt64ByKey("OID");
-			// 获取人员信息
-			GenerWorkFlow gwf = new GenerWorkFlow();
-			gwls = new GenerWorkerLists();
-			gwf.setWorkID(workID);
-			int count = gwf.RetrieveFromDBSources();
-			if(count == 0) return str;
+			GenerWorkFlow gwf = GetGenerWorkFlow();
+
 			//获取轨迹信息
-			dt=bp.wf.Dev2Interface.DB_GenerTrackTable(gwf.getFlowNo(),workID, gwf.getFID());
+			DataTable dt = bp.wf.Dev2Interface.DB_GenerTrackTable(gwf.getFlowNo(), gwf.getWorkID(), gwf.getFID());
 
+			if (dt.Rows.isEmpty()) return str;
 
+			StringBuilder table = new StringBuilder();
+			int colCount = 9;
+
+			// 定义列宽（每列1125缇）
+			StringBuilder colDefinitions = new StringBuilder();
+			for (int i = 1; i <= colCount; i++) {
+				colDefinitions.append("\\clbrdrl\\brdrs\\clbrdrt\\brdrs")
+						.append("\\clbrdrr\\brdrs\\clbrdrb\\brdrs")
+						.append("\\cellx").append(i * 1125).append("\n");
+			}
+
+			// 生成表头（灰色背景）
+			table.append("\\trowd\\trgaph0\\trqc\n")
+					.append(colDefinitions);
+
+			String[] thColumns = {"序号","流程节点","审核信息","操作类型","执行人","开始时间","结束时间","处理时长"};
+			for (String cell : thColumns) {
+				table.append("\\cellcolor\\gray200 ")
+						.append(escapeRtf(cell))
+						.append("\\cell\n");
+			}
+			table.append("\\row\n");
+
+			int idx = 0;
+			DataRow previousRow = null; // 用于存储上一行数据
+			// 时间表添加已审核人员
+			for(DataRow dr : dt.Rows) {
+				table.append("\\trowd\\trgaph0\\trqc\n")
+						.append(colDefinitions);
+
+				if (String.valueOf(ActionType.FlowBBS.getValue()).equals(dr.getValue("ActionType").toString()))
+					continue;
+				if (String.valueOf(ActionType.WorkCheck.getValue()).equals(dr.getValue("ActionType").toString()))
+					continue;
+
+				idx ++;
+
+				table.append(escapeRtf(String.valueOf(idx))).append("\\cell\n");
+				table.append(escapeRtf(dr.getValue("NDFromT").toString())).append("\\cell\n");
+				String checkMsg = dr.getValue("Msg") == null ? "" : dr.getValue("Msg").toString();
+				if(checkMsg.contains("WorkCheck@")){
+					checkMsg = checkMsg.split("WorkCheck@")[1];
+				}
+				table.append(escapeRtf(checkMsg)).append("\\cell\n");
+				table.append(escapeRtf(dr.getValue("ActionTypeText").toString())).append("\\cell\n");
+				table.append(escapeRtf(dr.getValue("EmpFromT").toString())).append("\\cell\n");
+
+				String startTime = "";
+				String endTime = "";
+				String passTime = "0秒";
+
+				if (previousRow == null) {
+					// 开始节点的时间一致
+					startTime = dr.getValue("RDT").toString();
+					endTime = dr.getValue("RDT").toString();
+				} else {
+					// 获取轨迹中上一个节点的时间(上一节点的到达时间就是本节点的开始时间)
+					startTime= previousRow.getValue("RDT").toString();
+					endTime = dr.getValue("RDT").toString();
+				}
+
+				if(!startTime.equals(endTime)){
+					// 求出处理时长
+					SimpleDateFormat sf = new SimpleDateFormat(DataType.getSysDateTimessFormat());
+					passTime = DataType.getDatePoor(sf.parse(endTime), sf.parse(startTime));
+				}
+
+				table.append(escapeRtf(startTime)).append("\\cell\n");
+				table.append(escapeRtf(endTime)).append("\\cell\n");
+				table.append(escapeRtf(passTime)).append("\\cell\n");
+
+				table.append("\\row\n");
+				previousRow = dr;
+			}
+
+			//查询待审核人员数据
+			GenerWorkerLists gwls = new GenerWorkerLists();
 			if (gwf.getWFState() != WFState.CompleteEnd && gwf.getWFState() != WFState.CompleteByNode) {
-
-				gwls.Retrieve(GenerWorkerListAttr.WorkID,workID, GenerWorkerListAttr.Idx);
-
+				gwls.Retrieve(GenerWorkerListAttr.WorkID, gwf.getWorkID(), GenerWorkerListAttr.Idx);
 				// warning 补偿式的更新. 做特殊的判断，当会签过了以后仍然能够看isPass=90的错误数据.
 				for (GenerWorkerList item : gwls.ToJavaList()) {
 					if (item.getPassInt() == 90 && gwf.getNodeID() != item.getNodeID()) {
@@ -310,95 +413,30 @@ public class RTFEngine
 				}
 			}
 
-			String shortName = "Track";
+			// 时间表添加待审核人员
+			for (GenerWorkerList gwl : gwls.ToJavaList()) {
+				if (gwl.GetValStringByKey("IsPass").equals("1"))
+					continue;
 
-			int pos_rowKey = str.indexOf(shortName);
-			int end_rowKey = str.lastIndexOf(shortName);
-			int row_start = -1, row_end = -1;
-			if (pos_rowKey != -1) {
-				row_start = str.substring(0, pos_rowKey).lastIndexOf("\\row");
-				// 获取从表表名出现的最后的位置
-				// int end_rowKey = str.lastIndexOf(shortName);
-				// 获取row的位置
-				row_end = str.substring(end_rowKey).indexOf("\\row");
+				idx ++;
+
+				table.append("\\trowd\\trgaph0\\trqc\n")
+						.append(colDefinitions);
+
+				table.append(escapeRtf(String.valueOf(idx))).append("\\cell\n");
+				table.append(escapeRtf(gwl.GetValStringByKey("FK_NodeText"))).append("\\cell\n");
+				table.append(escapeRtf("无")).append("\\cell\n");
+				table.append(escapeRtf("无")).append("\\cell\n");
+				table.append(escapeRtf(gwl.GetValStringByKey("FK_EmpText"))).append("\\cell\n");
+				table.append(escapeRtf(gwl.GetValStringByKey("RDT"))).append("\\cell\n");
+				table.append(escapeRtf("无")).append("\\cell\n");
+				table.append(escapeRtf("无")).append("\\cell\n");
 			}
-
-			if (row_start != -1 && row_end != -1) {
-				String row = str.substring(row_start, (end_rowKey) + row_end);
-				str = new StringBuilder(str.toString().replace(row, ""));
-
-				int i = dt.Rows.size();
-				//增加等待审核的人员, 在所有的人员循环以后.
-				Entity gwl = new GenerWorkerLists().getNewEntity();
-				for (int ii = 0; ii < gwls.size(); ii++) {
-
-					gwl = gwls.get(ii);
-					if (gwl.GetValStringByKey("IsPass").equals("1"))
-						continue;
-
-					Object tempVar = row;
-					String rowData = (String) ((tempVar instanceof String) ? tempVar : null);
-					//替换序号
-					rowData = rowData.replace("<" + shortName + "." +"Idx>", i+1+"");
-					rowData = rowData.replace("<" + shortName + "." +"NDFromT>", gwl.GetValStringByKey("FK_NodeText").toString());
-
-					if (gwl.GetValStringByKey("IsRead").equals("1")) {
-						rowData = rowData.replace("<" + shortName + "." +"Action>", "已阅读");
-					} else {
-						rowData = rowData.replace("<" + shortName + "." +"Action>", "尚未阅读");
-					}
-					rowData = rowData.replace("<" + shortName + "." +"ActionTypeText>", "等待审批");
-					rowData = rowData.replace("<" + shortName + "." +"EmpFromT>", gwl.GetValStringByKey("FK_EmpText").toString());
-					rowData = rowData.replace("<" + shortName + "." +"StartTime>", gwl.GetValStringByKey("RDT").toString());
-					rowData = rowData.replace("<" + shortName + "." +"EndTime>", "");
-					rowData = rowData.replace("<" + shortName + "." +"PassTime>", "");
-					str = str.insert(row_start, rowData);
-				}
-
-				//增加已审核人员
-				while (i > 0)
-				{
-					i--;
-					DataRow dr = dt.Rows.get(i);
-					if (String.valueOf(ActionType.FlowBBS.getValue()).equals(dr.getValue("actiontype").toString()))
-						continue;
-					if (String.valueOf(ActionType.WorkCheck.getValue()).equals(dr.getValue("actiontype").toString()))
-						continue;
-					Object tempVar = row;
-					String rowData = (String) ((tempVar instanceof String) ? tempVar : null);
-					//替换序号
-					rowData = rowData.replace("<" + shortName + "." +"Idx>", String.valueOf(i + 1));
-					rowData = rowData.replace("<" + shortName + "." +"NDFromT>", dr.getValue("ndfromt").toString());
-					rowData = rowData.replace("<" + shortName + "." +"Action>", "已处理");
-					rowData = rowData.replace("<" + shortName + "." +"ActionTypeText>", dr.getValue("actiontypetext").toString());
-					rowData = rowData.replace("<" + shortName + "." +"EmpFromT>", dr.getValue("empfromt").toString());
-					String startTime = "";
-					String endTime = "";
-					String passTime = "";
-					//获取轨迹中上一个节点的时间
-					if (i == 0) {
-						startTime = dr.getValue("rdt").toString();
-						endTime = dr.getValue("rdt").toString();
-					} else {
-						//上一节点的到达时间就是本节点的开始时间
-						startTime= dt.Rows.get(i - 1).getValue("rdt").toString();
-						endTime = dt.Rows.get(i).getValue("rdt").toString();
-					}
-					//求得历时时间差
-					SimpleDateFormat sf = new SimpleDateFormat(DataType.getSysDateTimessFormat());
-					passTime = DataType.getDatePoor(sf.parse(endTime), sf.parse(startTime));
-
-					rowData = rowData.replace("<" + shortName + "." +"StartTime>", startTime);
-					rowData = rowData.replace("<" + shortName + "." +"EndTime>", endTime);
-					rowData = rowData.replace("<" + shortName + "." +"PassTime>", passTime);
-
-					str = str.insert(row_start, rowData);
-				}
-
-			}
+			// 替换占位符
+			str = new StringBuilder(str.toString().replace("<FlowTrackTable>", table.toString()));
 		} catch (Exception e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			Log.DebugWriteError("err@生成流程轨迹时间表出现异常[GetFlowTrackTable]");
+			Log.DebugWriteError(e);
 		}
 		return  str;
 	}
@@ -1300,13 +1338,13 @@ public class RTFEngine
 					continue;
 				}
 
-				//如果包含,时间表.
-				if (para.contains("FlowTrackTable") == true && dtTrack != null)
+				// 流程轨迹时间表.
+				if (para.contains("FlowTrackTable"))
 				{
-					str = new StringBuilder(str.toString().replace("<FlowTrackTable>", this.GetFlowTrackTable(str)));
+					str = this.GetFlowTrackTable(str);
 					continue;
-
 				}
+
 				try
 				{
 					if (para.contains("Editor"))
@@ -1964,8 +2002,8 @@ public class RTFEngine
 			if(dtTrack!=null)
 				str = SingleWorkCheckByRec(str,dtTrack);
 
-				// 轨迹信息
-			str = GetFlowTrackTable(str);
+			// 轨迹信息
+			//str = GetFlowTrackTable(str);
 			// 多附件
 
 			for (Object athObjEnsName : this.getEnsDataAths().keySet()) {

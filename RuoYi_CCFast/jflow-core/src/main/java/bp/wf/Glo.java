@@ -895,6 +895,8 @@ public class Glo
 		exp = exp.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
 		exp = exp.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 		exp = exp.replace("@WebUser.OrgNo", WebUser.getOrgNo());
+		exp = exp.replace("@WebUser.Token", WebUser.getToken());
+		exp = exp.replace("@Token", WebUser.getToken());
 
 		exp = exp.replace("@RDT", DataType.getCurrentDateTime());
 

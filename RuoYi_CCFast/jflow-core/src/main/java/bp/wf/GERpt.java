@@ -125,6 +125,12 @@ public class GERpt extends bp.en.EntityOID
 	public final void setFlowEndNode(int value)  {
 		this.SetValByKey(GERptAttr.FlowEndNode, value);
 	}
+	public final String getFlowEndNodeName() {
+		return this.GetValStringByKey(GERptAttr.FlowEndNodeName);
+	}
+	public final void setFlowEndNodeName(String value)  {
+		this.SetValByKey(GERptAttr.FlowEndNodeName, value);
+	}
 	/**
 	 流程标题
 	*/

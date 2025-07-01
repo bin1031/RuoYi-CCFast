@@ -263,6 +263,7 @@ public class MapDtlAttr extends EntityNoNameAttr
 	 行数据初始化字段
 	*/
 	public static final String InitDBAttrs = "InitDBAttrs";
+	public static final String FixedCols = "FixedCols";
 
-		///#endregion
+	///#endregion
 }

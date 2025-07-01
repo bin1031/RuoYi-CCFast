@@ -84,7 +84,7 @@ public class SFSearch extends EntityNoName
 			ObjectMapper objectMapper = new ObjectMapper();
 
 			// 解析JSON数据
-			JsonNode jToken = objectMapper.readTree(postData.ToSpecString());
+			JsonNode jToken = objectMapper.readTree(bp.tools.Json.ToJson(postData));
 
 			//JToken jToken = JToken.Parse(postData);
 
@@ -104,7 +104,7 @@ public class SFSearch extends EntityNoName
 			// 如果是JSON对象
 			if (jToken.getNodeType() == JsonNodeType.OBJECT)
 			{
-				JSONObject jsonItem =JSONObject.fromObject(postData);
+				JSONObject jsonItem =JSONObject.fromObject(bp.tools.Json.ToJson(postData));
 				if (!DataType.IsNullOrEmpty(jsonNode) && jsonItem.containsKey(jsonNode))
 				{
 					JSONArray newJsonArr = new JSONArray();
@@ -333,6 +333,7 @@ public class SFSearch extends EntityNoName
 		String testParas = this.GetValStringByKey("TestParas");
 		if (src.getDBSrcType().equals("WebApi") == true) {
 			AtPara para = new AtPara(testParas);
+			GenerHisDataTable(para.getHisHT());
 			ResultObj objDB = OverrideFile.Data_WebApi(para.getHisHT(), this.getRequestMethod(), this.getFKSFDBSrc(),
 					this.getSelectStatement(), this.getParamAlia(), this.getPostDoc(), this.getHeaderDoc());
 

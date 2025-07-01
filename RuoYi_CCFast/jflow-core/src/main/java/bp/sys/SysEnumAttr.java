@@ -31,5 +31,5 @@ public class SysEnumAttr
 	public static final String StrKey = "StrKey";
 	public static final String RefPK = "RefPK";
 	public static final String ValColor = "ValColor";
-	public static final String IsEnableColor = "IsEnableColor";
+	public static final String EnableColor = "EnableColor";
 }

@@ -679,7 +679,7 @@ public class CCFormAPI extends Dev2Interface
 			qo.addOrderBy("Idx");
 			//排序.
 			if (DataType.IsNullOrEmpty(dtl.getOrderBySQLExp()) == false) {
-				qo.addOrderBy(dtl.getOrderBySQLExp());
+				qo.addOrderByExp(dtl.getOrderBySQLExp());
 			}
 
 
@@ -1407,6 +1407,8 @@ public class CCFormAPI extends Dev2Interface
 		}
 
 		FrmAttachmentDBs dbs = new FrmAttachmentDBs();
+		MapData mapData = null;
+
 		//查询使用的workId
 		String ctrlWayId = "";
 		if (FK_FrmAttachment.contains("AthMDtl") == true || athDesc.GetParaBoolen("IsDtlAth") == true || athDesc.getFrmID().startsWith("TS."))
@@ -1415,7 +1417,7 @@ public class CCFormAPI extends Dev2Interface
 		}
 		else
 		{
-			MapData mapData = new MapData(athDesc.getFrmID());
+			mapData = new MapData(athDesc.getFrmID());
 			if (fk_node == 0 && (mapData.getEntityType() == EntityType.FrmDict || mapData.getEntityType() == EntityType.FrmBill || mapData.getEntityType() == EntityType.FrmEntityNoName))
 			{
 				ctrlWayId = pkval;
@@ -1441,6 +1443,8 @@ public class CCFormAPI extends Dev2Interface
 			qo.AddWhere(FrmAttachmentDBAttr.RefPKVal, pkval);
 			qo.addAnd();
 			qo.AddWhere(FrmAttachmentDBAttr.NoOfObj, athDesc.getNoOfObj());
+			/*qo.addAnd();
+			qo.AddWhere(FrmAttachmentDBAttr.FK_MapData, athDesc.getFrmID());*/
 			qo.DoQuery();
 			return dbs;
 		}
@@ -1466,14 +1470,14 @@ public class CCFormAPI extends Dev2Interface
 
 		/* 继承模式 */
 		if (athDesc.getAthUploadWay() == AthUploadWay.Interwork)
-		{
 			qo.AddWhere(FrmAttachmentDBAttr.RefPKVal, ctrlWayId);
-		}
 		else
-		{
 			qo.AddWhereIn(FrmAttachmentDBAttr.RefPKVal, "('" + ctrlWayId + "','" + pkval + "')");
-		}
 
+		if (fk_node == 0 && mapData!=null  && (mapData.getEntityType() == EntityType.FrmDict || mapData.getEntityType() == EntityType.FrmBill || mapData.getEntityType() == EntityType.FrmEntityNoName)){
+			qo.addAnd();
+			qo.AddWhere(FrmAttachmentDBAttr.FK_MapData,mapData.getNo());
+		}
 		qo.addAnd();
 		qo.AddWhere(FrmAttachmentDBAttr.NoOfObj, athDesc.getNoOfObj());
 
@@ -1863,7 +1867,7 @@ public class CCFormAPI extends Dev2Interface
 				}
 				mapExtDtl.SetValByKey("Tag5", mapExtDtl.getDoWay());
 				mapExtDtl.SetValByKey("Tag1", dtl.getNo());
-				mapExtDtl.GetFullDataDtl(paras, en.GetValStringByKey("OID"));
+				mapExtDtl.GetFullDataDtl(paras, mapData.getEntityType() == EntityType.FrmEntityNoName? en.GetValStringByKey("No"):en.GetValStringByKey("OID"));
 			}
 
 			dtDtl = GetDtlInfo(dtl, en, pkval.toString());
@@ -1966,7 +1970,7 @@ public class CCFormAPI extends Dev2Interface
 			//排序.
 			if (DataType.IsNullOrEmpty(dtl.getOrderBySQLExp()) == false)
 			{
-				qo.addOrderBy(dtl.getOrderBySQLExp());
+				qo.addOrderByExp(dtl.getOrderBySQLExp());
 			}
 			else
 			{
@@ -2141,7 +2145,7 @@ public class CCFormAPI extends Dev2Interface
 			//排序.
 			if (DataType.IsNullOrEmpty(dtl.getOrderBySQLExp()) == false)
 			{
-				qo.addOrderBy(dtl.getOrderBySQLExp());
+				qo.addOrderByExp(dtl.getOrderBySQLExp());
 			}
 			else
 			{

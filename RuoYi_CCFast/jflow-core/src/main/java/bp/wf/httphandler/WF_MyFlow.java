@@ -657,6 +657,9 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
             }
         }
 
+        if(this.getFlowNo() == null){
+            this.setCurrFlow(new Flow(gwf.getFlowNo()));
+        }
         /// #region 处理表单类型.
         if (this.getCurrND().getHisFormType() == NodeFormType.SheetTree
                 || this.getCurrND().getHisFormType() == NodeFormType.SheetAutoTree
@@ -1352,6 +1355,16 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
                             + nd.getFormType().getValue() + "); ");
                     dt.Rows.add(dr);
                 }
+            }
+
+            //AI辅助审批
+            if (btnLab.GetValBooleanByKey("AiAssistant") == true)
+            {
+                dr = dt.NewRow();
+                dr.setValue("No","AiCheck");
+                dr.setValue("Name", btnLab.GetValStringByKey("AiLab"));
+                dr.setValue("Oper","");
+                dt.Rows.add(dr);/*发起会签子流程*/
             }
 
             // 发起会签子流程
@@ -3653,8 +3666,13 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
 
         /// #region 主题方法.
         try {
-            ds = CCFlowAPI.GenerWorkNode(this.getFlowNo(), this.getCurrND(), workID, this.getFID(), WebUser.getNo(),
-                    this.getWorkID(), "0", false, this.GetRequestVal("PageType"));
+            if(this.getFlowNo() == null){
+                ds = CCFlowAPI.GenerWorkNode(this.getCurrND().getFlowNo(), this.getCurrND(), workID, this.getFID(), WebUser.getNo(),
+                        this.getWorkID(), "0", false, this.GetRequestVal("PageType"));
+            }else {
+                ds = CCFlowAPI.GenerWorkNode(this.getFlowNo(), this.getCurrND(), workID, this.getFID(), WebUser.getNo(),
+                        this.getWorkID(), "0", false, this.GetRequestVal("PageType"));
+            }
 
             json = bp.tools.Json.ToJson(ds);
 

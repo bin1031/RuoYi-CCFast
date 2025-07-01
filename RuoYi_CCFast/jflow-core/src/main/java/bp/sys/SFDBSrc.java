@@ -793,7 +793,9 @@ public class SFDBSrc extends EntityNoName
 				try
 				{
 					String host = this.getConnString();
-					String json = bp.tools.PubGlo.HttpGet(host + runObj);
+					String url = host+runObj;
+					url = bp.wf.Glo.DealExp(url,null);
+					String json = bp.tools.PubGlo.HttpGet(url);
 					if (DataType.IsNullOrEmpty(json))
 						return new DataTable();
 					return bp.tools.Json.ToDataTable(json);
@@ -1511,7 +1513,7 @@ public class SFDBSrc extends EntityNoName
 				return bp.difference.SystemConfig.getAppCenterDSN();
 			default:
 				String str = this.GetValStringByKey(SFDBSrcAttr.ConnString);
-				if (this.getNo().equals("localWebApi") == true)
+				if (this.getNo().equals("localWebApi") == true && DataType.IsNullOrEmpty(str))
 					return SystemConfig.getHostURL();
 				return str;
 		}

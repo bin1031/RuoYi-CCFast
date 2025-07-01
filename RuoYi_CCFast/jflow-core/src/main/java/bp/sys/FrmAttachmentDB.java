@@ -8,7 +8,7 @@ import bp.tools.AesEncodeUtil;
 import bp.tools.FtpUtil;
 import bp.tools.OSSUploadFileUtils;
 import bp.tools.SftpUtil;
-import bp.wf.minio.MinioUtil;
+import bp.tools.MinioUtil;
 import com.aliyun.oss.OSS;
 import com.aliyun.oss.OSSClientBuilder;
 import com.aliyun.oss.OSSException;
@@ -19,6 +19,7 @@ import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
+import java.time.Instant;
 
 /**
  * 附件数据存储
@@ -483,7 +484,7 @@ public class FrmAttachmentDB extends EntityMyPK {
             }
 
             if (ath.getAthSaveWay() == AthSaveWay.Minio) {
-                String objectName = this.getFrmID() + "/" + this.getRefPKVal() + "/" + this.getFileName();
+                String objectName = this.getFileFullName();
                 MinioUtil.getInstance().deleteObject(objectName);
             }
         } catch (RuntimeException ex) {
@@ -649,10 +650,11 @@ public class FrmAttachmentDB extends EntityMyPK {
                     break;
                 case Minio:
                     MinioUtil minioUtil = MinioUtil.getInstance();
-                    String objectName = this.getFrmID() + "/" + this.getRefPKVal() + "/" + this.getFileName();
+                    Instant instant = Instant.now();
+                    long timestamp = instant.toEpochMilli();// 获取当前时间戳（毫秒）
+                    String objectName = this.getFrmID() + "/" + this.getRefPKVal() + "/" + timestamp + "_" + this.getFileName();
                     minioUtil.uploadObject(objectName, Files.readAllBytes(Paths.get(fileFullPath)), contentType);
-                    String previewUrl = minioUtil.getAccessPath(objectName);
-                    this.setFileFullName(previewUrl);
+                    this.setFileFullName(objectName);
                     break;
                 case SaveLink://只在数据库中保存链接
                     break;

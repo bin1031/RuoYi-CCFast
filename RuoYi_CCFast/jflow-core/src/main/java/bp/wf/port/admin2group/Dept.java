@@ -1,8 +1,10 @@
 package bp.wf.port.admin2group;
 
 import bp.da.*;
+import bp.difference.SystemConfig;
 import bp.en.*;
 import bp.en.Map;
+import bp.sys.CCBPMRunModel;
 import bp.web.*;
 import bp.port.*;
 
@@ -534,5 +536,55 @@ public class Dept extends EntityTree
 		return "设置成功.";
 	}
 
+	public final String ChangeDeptOrgNo(String orgNo) throws Exception {
+		if(SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc){
+			Org org = new Org();
+			org.setNo(this.getNo());
+			if(org.RetrieveFromDBSources() == 1){
+				//删除相关的组织信息
+				org.Delete();
+				OrgAdminers orgAdminers = new OrgAdminers();
+				orgAdminers.Delete(OrgAdminerAttr.OrgNo,org.getNo());
+			}
+			if (this.getOrgNo().equals(orgNo) == false) {
+				this.setOrgNo(orgNo);
+				this.Update();
+			}
+			//切换部门所属组织
+			SetOrgNo(this.getNo(),orgNo);
+			return "设置成功";
+		}
+		return "";
+	}
+
+	private void SetOrgNo(String deptNo,String orgNo) throws Exception {
+		DBAccess.RunSQL("UPDATE Port_Emp SET OrgNo='" + orgNo + "' WHERE FK_Dept='" + deptNo + "'");
+		DBAccess.RunSQL("UPDATE Port_DeptEmp SET OrgNo='" + orgNo+ "' WHERE FK_Dept='" + deptNo + "'");
+		DBAccess.RunSQL("UPDATE Port_DeptEmpStation SET OrgNo='" + orgNo + "' WHERE FK_Dept='" + deptNo + "'");
+
+		Depts depts = new Depts();
+		depts.Retrieve(DeptAttr.ParentNo, deptNo, null);
+		String sql = "";
+		for (Dept item : depts.ToJavaList()) {
+			//如果部门下组织不能检查更新
+			sql = "SELECT COUNT(*) From Port_Org Where No='" + item.getNo() + "'";
+			if (DBAccess.RunSQLReturnValInt(sql) == 1) {
+				continue;
+			}
+
+			DBAccess.RunSQL("UPDATE Port_Emp SET OrgNo='" + orgNo + "' WHERE FK_Dept='" + item.getNo() + "'");
+			DBAccess.RunSQL("UPDATE Port_DeptEmp SET OrgNo='" + orgNo + "' WHERE FK_Dept='" + item.getNo() + "'");
+			DBAccess.RunSQL("UPDATE Port_DeptEmpStation SET OrgNo='" + orgNo + "' WHERE FK_Dept='" + item.getNo() + "'");
+
+			if (item.getOrgNo().equals(orgNo) == false) {
+				item.setOrgNo(orgNo);
+				item.Update();
+			}
+			//递归调用.
+			SetOrgNo(item.getNo(),orgNo);
+		}
+	}
+
 }
+
 

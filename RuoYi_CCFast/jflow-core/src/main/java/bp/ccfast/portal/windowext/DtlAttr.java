@@ -18,7 +18,14 @@ public class DtlAttr extends EntityNoNameAttr
 	public static final String Exp0 = "Exp0";
 	public static final String Exp1 = "Exp1";
 
+
 	public static final String RefPK = "RefPK";
+	public static final String OpenModel = "OpenModel";
+	public static final String Url = "Url";
+	public static final String DtlOpenWay = "DtlOpenWay";
+	public static final String DtlW = "DtlW";
+	public static final String DtlH = "DtlH";
+
 
 	/** 
 	 显示类型

@@ -913,98 +913,31 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
 
                 //获取工作轨迹信息
                 String trackTable = "ND" + Integer.parseInt(fk_flow) + "Track";
-                switch (SystemConfig.getAppCenterDBType())
-                {   case PostgreSQL:
-                    case Oracle:
-                    case DM:
-                    case GBASE8CByOracle:
-                        sql = "SELECT FID ," +
-                                "NDFrom ," +
-                                "NDFromT ," +
-                                "NDTo , " +
-                                "NDToT , " +
-                                "ActionType ," +
-                                "ActionTypeText ," +
-                                "Msg ," +
-                                "RDT ," +
-                                "EmpFrom ," +
-                                "EmpFromT , " +
-                                "EmpToT ," +
-                                "EmpTo , " +
-                                "NodeData  " +
-                                "FROM " + trackTable + " " +
-                                "WHERE WorkID=" + workid + (fid == 0 ? (" " +
-                                "OR FID=" + workid) : (" " +
-                                "OR WorkID=" + fid + " OR FID=" + fid)) + " " +
-                                "ORDER BY RDT DESC";
-                        break;
-                    case KingBaseR3:
-                    case KingBaseR6:
-                    case HGDB:
-                        sql = "SELECT FID as \"FID\"," +
-                                "NDFrom as \"NDFrom\"," +
-                                "NDFromT as \"NDFromT\"," +
-                                "NDTo as \"NDTo\", " +
-                                "NDToT as \"NDToT\", " +
-                                "ActionType as \"ActionType\"," +
-                                "ActionTypeText as \"ActionTypeText\"," +
-                                "Msg as \"Msg\"," +
-                                "RDT as \"RDT\"," +
-                                "EmpFrom as \"EmpFrom\"," +
-                                "EmpFromT as \"EmpFromT\", " +
-                                "EmpToT as \"EmpToT\"," +
-                                "EmpTo as \"EmpTo\", " +
-                                "NodeData as \"NodeData\" " +
-                                "FROM " + trackTable + " " +
-                                "WHERE WorkID=" + workid + (fid == 0 ? (" " +
-                                "OR FID=" + workid) : (" " +
-                                "OR WorkID=" + fid + " OR FID=" + fid)) + " " +
-                                "ORDER BY RDT DESC";
-                        break;
-                    default:
-                        sql = "SELECT FID as 'FID'," +
-                                "NDFrom as 'NDFrom'," +
-                                "NDFromT as 'NDFromT'," +
-                                "NDTo as 'NDTo', " +
-                                "NDToT as 'NDToT', " +
-                                "ActionType as 'ActionType'," +
-                                "ActionTypeText as 'ActionTypeText'," +
-                                "Msg as 'Msg'," +
-                                "RDT as 'RDT'," +
-                                "EmpFrom as 'EmpFrom'," +
-                                "EmpFromT as 'EmpFromT', " +
-                                "EmpToT as 'EmpToT'," +
-                                "EmpTo as 'EmpTo', " +
-                                "NodeData as 'NodeData' " +
-                                "FROM " + trackTable + " " +
-                                "WHERE WorkID=" + workid + (fid == 0 ? (" " +
-                                "OR FID=" + workid) : (" " +
-                                "OR WorkID=" + fid + " OR FID=" + fid)) + " " +
-                                "ORDER BY RDT DESC";
-                        break;
-              }
-
+                sql = "SELECT FID,NDFrom,NDFromT,NDTo,NDToT,ActionType,ActionTypeText,Msg,RDT,EmpFrom,EmpFromT,EmpToT,EmpTo,NodeData,MyPK FROM " + trackTable +
+                        " WHERE WorkID=" + workid + (fid == 0 ? (" " + "OR FID=" + workid) : (" " + "OR WorkID=" + fid + " OR FID=" + fid)) +
+                        " ORDER BY RDT DESC";
 
                 dt = DBAccess.RunSQLReturnTable(sql);
                 //把列名转化成区分大小写.
-                if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase)
+                if (SystemConfig.getAppCenterDBFieldCaseModel() != FieldCaseModel.None )
                 {
-                    dt.Columns.get("ACTIONTYPE").ColumnName = "ActionType";
-                    dt.Columns.get("ACTIONTYPETEXT").ColumnName = "ActionTypeText";
-                    dt.Columns.get("FID").ColumnName = "FID";
-                    dt.Columns.get("NDFROM").ColumnName = "NDFrom";
-                    dt.Columns.get("NDFROMT").ColumnName = "NDFromT";
-                    dt.Columns.get("NDTO").ColumnName = "NDTo";
-                    dt.Columns.get("NDTOT").ColumnName = "NDToT";
-                    dt.Columns.get("EMPFROM").ColumnName = "EmpFrom";
-                    dt.Columns.get("EMPFROMT").ColumnName = "EmpFromT";
-                    dt.Columns.get("EMPTO").ColumnName = "EmpTo";
-                    dt.Columns.get("EMPTOT").ColumnName = "EmpToT";
-                    dt.Columns.get("RDT").ColumnName = "RDT";
-                    dt.Columns.get("WORKTIMESPAN").ColumnName = "WorkTimeSpan";
-                    dt.Columns.get("MSG").ColumnName = "Msg";
-                    dt.Columns.get("NODEDATA").ColumnName = "NodeData";
+                    dt.Columns.get(0).ColumnName = "FID";
+                    dt.Columns.get(1).ColumnName = "NDFrom";
+                    dt.Columns.get(2).ColumnName = "NDFromT";
+                    dt.Columns.get(3).ColumnName = "NDTo";
+                    dt.Columns.get(4).ColumnName = "NDToT";
+                    dt.Columns.get(5).ColumnName = "ActionType";
+                    dt.Columns.get(6).ColumnName = "ActionTypeText";
+                    dt.Columns.get(7).ColumnName = "Msg";
+                    dt.Columns.get(8).ColumnName = "RDT";
+                    dt.Columns.get(9).ColumnName = "EmpFrom";
+                    dt.Columns.get(10).ColumnName = "EmpFromT";
+                    dt.Columns.get(11).ColumnName = "EmpToT";
+                    dt.Columns.get(12).ColumnName = "EmpTo";
+                    dt.Columns.get(13).ColumnName = "NodeData";
+                    dt.Columns.get(14).ColumnName = "MyPK";
                 }
+                DataTable dtt = dt.copy();
                 DataTable newdt = new DataTable();
                 newdt = dt.clone();
 
@@ -1125,12 +1058,19 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
                     qo.AddWhere(GenerWorkerListAttr.FID, id);
                     qo.addOr();
                     qo.AddWhere(GenerWorkerListAttr.WorkID, id);
-                    qo.addOrderBy(GenerWorkerListAttr.Idx);
+                    qo.addOrderBy(GenerWorkerListAttr.RDT);
                     qo.DoQuery();
 
 
                     DataTable dtGwls = gwls.ToDataTableField("WF_GenerWorkerlist");
                     ds.Tables.add(dtGwls);
+                    dt = GetRunNodes(dtt,gwf,gwls);
+                    dt.TableName = "Nodes";
+                    ds.Tables.add(dt);
+                }else{
+                    dt = GetRunNodes(dtt,gwf,null);
+                    dt.TableName = "Nodes";
+                    ds.Tables.add(dt);
                 }
 
             } else {
@@ -1149,13 +1089,136 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
             gwfs.Retrieve(GenerWorkFlowAttr.PWorkID, this.getWorkID(), "WorkID");
             ds.Tables.add(gwfs.ToDataTableField("WF_GenerWorkFlow"));
             String str = bp.tools.Json.ToJson(ds);
-            //  DataType.WriteFile("c:\\GetFlowTrackJsonData_CCflow.txt", str);
             return str;
         } catch (Exception ex) {
             return "err@" + ex.getMessage();
         }
     }
 
+    /**
+     * 获取运行到的节点及未运行的节点
+     * @param dt
+     * @return
+     */
+    private DataTable GetRunNodes(DataTable dt,GenerWorkFlow gwf,GenerWorkerLists gwls) throws Exception {
+
+        DataTable dtt = new DataTable("Nodes");
+        dtt.Columns.Add("NodeID",Integer.class);
+        dtt.Columns.Add("NodeType",String.class);
+        dtt.Columns.Add("EmpNo",String.class);
+        dtt.Columns.Add("EmpName",String.class);
+        dtt.Columns.Add("StartTime",String.class);
+        dtt.Columns.Add("EndTime",String.class);
+        DataTable dttc = dtt.clone();
+        DataRow drr = null;
+        //流程结束的情况
+        if(gwf.getIsOver()==true){
+            //可以从下面计算
+            String nodeEmp="";
+            for (DataRow dr : dt.Rows) {
+                ActionType at = ActionType.forValue(Integer.parseInt(dr.getValue("ActionType").toString()));
+                if(at == ActionType.UnSend)
+                    nodeEmp = dr.getValue("NDTo")+"_"+dr.getValue("EmpFrom");
+                if(!(at == ActionType.Start || at == ActionType.Forward || at == ActionType.ForwardAskfor
+                    ||at == ActionType.SubThreadForward ||at == ActionType.TeampUp  ||at == ActionType.StartChildenFlow  ||at == ActionType.Skip
+                    ||at == ActionType.Order ||at == ActionType.Shift   ||at == ActionType.FlowOver || at ==ActionType.FlowOverByCoercion ))
+                    continue;
+                String nodeID = dr.getValue("NDFrom").toString();
+                if(DataType.IsNullOrEmpty(nodeEmp) == false && nodeEmp.contains(nodeID+"_")){
+                    String name = nodeEmp.replace(nodeID+"_","");
+                    if(dttc.select("NodeID="+Integer.parseInt(nodeID)+" and EmpNo='"+name+"'").size()>0)
+                        continue;
+                }
+                nodeEmp="";
+                drr = dttc.NewRow();
+                drr.setValue("NodeID",dr.getValue("NDFrom"));
+                drr.setValue("NodeType","已处理");
+                drr.setValue("EmpNo",dr.getValue("EmpFrom"));
+                drr.setValue("EmpName",dr.getValue("EmpFromT"));
+                drr.setValue("EndTime",dr.getValue("RDT"));
+                //开始节点，这个计算结束
+                if(dr.getValue("NDFrom").toString().endsWith("01")){
+                    drr.setValue("StartTime","无");
+                    dttc.Rows.add(drr);
+                    break;
+                }else{
+                    //获取到达这个节点的数据
+                    DataRow  prevdr = GetSendRow(dt,dr.getValue("NDFrom").toString(),dr.getValue("EmpFrom").toString(),at);
+                    if(prevdr!=null){
+                        drr.setValue("StartTime",prevdr.getValue("RDT"));
+                    }
+                }
+                dttc.Rows.add(drr);
+            }
+            for(int i = dttc.Rows.size()-1; i >= 0; i--){
+                DataRow dttr = dtt.NewRow();
+                dttr.setValue("NodeID",dttc.Rows.get(i).getValue("NodeID"));
+                dttr.setValue("NodeType","已处理");
+                dttr.setValue("EmpNo",dttc.Rows.get(i).getValue("EmpNo"));
+                dttr.setValue("EmpName",dttc.Rows.get(i).getValue("EmpName"));
+                dttr.setValue("StartTime",dttc.Rows.get(i).getValue("StartTime"));
+                dttr.setValue("EndTime",dttc.Rows.get(i).getValue("EndTime"));
+                dtt.Rows.add(dttr);
+            }
+            return dtt;
+        }
+        //运行的流程
+        for(GenerWorkerList gwl : gwls.ToJavaList()){
+            if(gwl.getPassInt() != 0 && gwl.getPassInt()!=1)
+                continue;
+            drr = dtt.NewRow();
+            drr.setValue("NodeID",gwl.getNodeID());
+            drr.setValue("NodeType",gwl.getItIsPass()==true?"已处理":"待处理");
+            drr.setValue("EmpNo",gwl.getEmpNo());
+            drr.setValue("EmpName",gwl.getEmpName());
+            if(String.valueOf(gwl.getNodeID()).endsWith("01")){
+                drr.setValue("StartTime","无");
+                drr.setValue("EndTime", gwf.getRDT());
+            }else{
+                drr.setValue("StartTime",gwf.getRDT());
+                if(gwl.getItIsPass() == false)
+                    drr.setValue("EndTime", "");
+                else{
+                    drr.setValue("EndTime", gwl.getCDT());
+                }
+            }
+            dtt.Rows.add(drr);
+
+        }
+        return dtt;
+    }
+    private DataRow GetSendRow(DataTable dt,String nodeTo,String EmpTo,ActionType actionType) throws Exception {
+        DataRow drr = null;
+        Node nd = new Node(nodeTo);
+        for (DataRow dr : dt.Rows){
+            if(dr.getValue("NDTo").toString().equals(nodeTo) && dr.getValue("EmpTo").toString().contains(EmpTo)){
+                ActionType at = ActionType.forValue(Integer.parseInt(dr.getValue("ActionType").toString()));
+                if(at == ActionType.TeampUp && actionType == ActionType.Forward && nd.getTodolistModel() == TodolistModel.TeamupGroupLeader)
+                    continue;
+                switch(at){
+                    case Forward:
+                    case ForwardAskfor:
+                    case Start:
+                    case ForwardFL:
+                    case SubThreadForward:
+                    case TeampUp:
+                    case ReturnAndBackWay:
+                    case StartChildenFlow:
+                    case Skip:
+                    case Order:
+                    case Shift:
+                    case HuiQian:
+                        drr = dt.NewRow();
+                        for(int k =0;k<14;k++)
+                            drr.setValue(k,dr.getValue(k));
+                        break;
+                }
+               if(drr!=null)
+                   break;
+            }
+        }
+        return drr;
+    }
     private WebUserCopy _webUserCopy = null;
     public final WebUserCopy getWebUser() throws Exception {
         if (_webUserCopy == null)

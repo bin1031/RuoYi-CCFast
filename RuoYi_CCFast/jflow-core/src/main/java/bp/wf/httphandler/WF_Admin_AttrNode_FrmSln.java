@@ -68,7 +68,61 @@ public class WF_Admin_AttrNode_FrmSln extends bp.difference.handler.DirectoryPag
 
 		return "执行成功.";
 	}
+	/**
+	 设置该流程的所有节点都是用该方案。
 
+	 @return
+	 */
+	public final String FoolTruck_SetAllNodeFrmUseThisSln() throws Exception {
+
+		Node currNode = new Node(this.getNodeID());
+		String flowNo = currNode.getFlowNo();
+		Nodes nds = new Nodes();
+		nds.Retrieve("FK_Flow", flowNo, null);
+		FrmNode frmNode = null;
+		for (Node jsNode : nds.ToJavaList())
+		{
+			if(jsNode.getHisNodeType() == NodeType.CCNode){
+				jsNode.setFormType(NodeFormType.FoolTruck);
+				jsNode.Update();
+				continue;
+			}
+			if(jsNode.getHisNodeType() != NodeType.UserNode)
+				continue;
+			//修改表单属性
+			jsNode.setFormType(NodeFormType.FoolTruck);
+
+			jsNode.setNodeFrmID("ND"+jsNode.getNodeID());
+			jsNode.SetValByKey(NodeAttr.NodeFrmIDT,jsNode.getName());
+			jsNode.Update();
+			for(Node item :nds.ToJavaList()){
+				if(jsNode.getNodeID()!=item.getNodeID() && item.getHisNodeType() == NodeType.UserNode){
+					frmNode = new FrmNode();
+					frmNode.setMyPK(item.getNodeFrmID() + "_" + jsNode.getNodeID() + "_" + jsNode.getFlowNo());
+					if(frmNode.RetrieveFromDBSources()==0){
+						frmNode.setFlowNo(jsNode.getFlowNo());
+						frmNode.setFrmID(item.getNodeFrmID());
+						frmNode.setNodeID(jsNode.getNodeID()); //节点ID.
+						frmNode.setFrmSln(FrmSln.Readonly); //只读方案.
+						//frmNode.SetPara("EnName","TS.AttrNode.FrmNodeCtrlSln");
+						frmNode.Insert();
+					}
+				}
+			}
+			//更新表单类型.
+			String frmID = "ND" + jsNode.getNodeID();
+			MapData mapData = new MapData(frmID);
+			mapData.setHisFrmType(FrmType.FoolForm); //FormSlnType.FoolTruck;
+			mapData.Update();
+		}
+
+		//更新模式.
+		Flow flow = new Flow(currNode.getFlowNo());
+		//flow.setFlowDevModel(FlowDevModel.RefOneFrmTree);
+		flow.DoCheck();
+
+		return "执行成功,建议您关闭浏览器重新打卡.";
+	}
 	/**
 	 设置该流程的所有节点都是用该方案。
 

@@ -320,8 +320,8 @@ public class NodeExt extends Entity
 
 			///#region 运行模式
 		map.AddGroupAttr("运行模式", "");
-		map.AddDDLSysEnum(NodeAttr.NodeType, 0, "节点类型", true, false, NodeAttr.NodeType, "@0=用户节点@1=路由节点");
-		map.AddDDLSysEnum(NodeAttr.RunModel, 0, "运行模式", true, false, NodeAttr.RunModel, "@0=普通@1=合流@2=分流@3=分合流@4=同表单子线程@5=异表单子线程");
+		map.AddDDLSysEnum(NodeAttr.NodeType, 0, "节点类型", true, false, NodeAttr.NodeType, "@0=用户节点@1=路由节点@2=抄送节点@3=子流程节点");
+		map.AddDDLSysEnum(NodeAttr.RunModel, 0, "运行模式", true, false, NodeAttr.RunModel, "@0=线形@1=合流@2=分流@3=分合流@4=同表单子线程@5=异表单子线程");
 		map.SetHelperUrl(NodeAttr.RunModel, "https://gitee.com/opencc/JFlow/wikis/pages/preview?sort_id=3661853&doc_id=31094"); //增加帮助.
 
 		map.AddTBFloat(NodeAttr.PassRate, 100, "完成通过率", true, false);

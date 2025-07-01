@@ -10,7 +10,7 @@ import bp.tools.*;
 import bp.web.*;
 import bp.wf.CCFormAPI;
 import bp.wf.Glo;
-import bp.wf.minio.MinioUtil;
+import bp.tools.MinioUtil;
 import bp.wf.template.*;
 import bp.en.*;
 import bp.difference.*;
@@ -619,11 +619,11 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             return "url@../Comm/En.htm?EnName=" + md.getPTable() + "&PKVal=" + this.getWorkID();
         }
 
-        if (md.getHisFrmType() == FrmType.VSTOForExcel && this.GetRequestVal("IsFreeFrm") == null) {
+       /* if (md.getHisFrmType() == FrmType.VSTOForExcel && this.GetRequestVal("IsFreeFrm") == null) {
             String url = "FrmVSTO.htm?1=1" + this.getRequestParasOfAll();
             url = url.replace("&&", "&");
             return "url@" + url;
-        }
+        }*/
 
 
         if (md.getHisFrmType() == FrmType.WordFrm || md.getHisFrmType() == FrmType.WPSFrm) {
@@ -728,13 +728,13 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                     }
                 }
 
-//                if (md.getHisFrmType() == FrmType.VSTOForExcel || md.getHisFrmType() == FrmType.ExcelFrm) {
-//                    if (this.GetRequestValBoolen("Readonly") == true || this.GetRequestValBoolen("IsEdit") == false) {
-//                        return "url@FrmVSTO.htm?1=2" + paras;
-//                    } else {
-//                        return "url@FrmVSTO.htm?1=2" + paras;
-//                    }
-//                }
+                if (md.getHisFrmType() == FrmType.VSTOForExcel || md.getHisFrmType() == FrmType.ExcelFrm) {
+                    if (this.GetRequestValBoolen("Readonly") == true || this.GetRequestValBoolen("IsEdit") == false) {
+                        return "url@FrmVSTO.htm?1=2" + paras;
+                    } else {
+                        return "url@FrmVSTO.htm?1=2" + paras;
+                    }
+                }
 
                 if (IsMobile == true) {
                     return "url@../FrmView.htm?1=2" + paras;
@@ -776,7 +776,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             }
         }
 
-        if (md.getHisFrmType() == FrmType.FoolForm ||md.getHisFrmType() == FrmType.VSTOForExcel ) {
+        if (md.getHisFrmType() == FrmType.FoolForm) {
             if (IsMobile == true) {
                 return "url@../FrmView.htm?1=2" + paras;
             }
@@ -796,13 +796,13 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             }
         }
 
-//        if (md.getHisFrmType() == FrmType.VSTOForExcel || md.getHisFrmType() == FrmType.ExcelFrm) {
-//            if ((fn != null && fn.getFrmSln() == FrmSln.Readonly) || this.GetRequestValBoolen("Readonly") == true) {
-//                return "url@FrmVSTO.htm?1=2" + paras;
-//            } else {
-//                return "url@FrmVSTO.htm?1=2" + paras;
-//            }
-//        }
+        if (md.getHisFrmType() == FrmType.VSTOForExcel || md.getHisFrmType() == FrmType.ExcelFrm) {
+            if ((fn != null && fn.getFrmSln() == FrmSln.Readonly) || this.GetRequestValBoolen("Readonly") == true) {
+                return "url@FrmVSTO.htm?1=2" + paras;
+            } else {
+                return "url@FrmVSTO.htm?1=2" + paras;
+            }
+        }
 
         if (IsMobile == true) {
             return "url@../FrmView.htm?1=2" + paras;
@@ -1620,7 +1620,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 
                 //   #region 处理下拉框数据范围. for 小杨.
                 me = (MapExt) mes.GetEntityByKey(MapExtAttr.ExtType, MapExtXmlList.AutoFullDLL, MapExtAttr.AttrOfOper, keyOfEn);
-                if (me != null)
+                if (me != null && me.getDoWay().equals("0")==false && me.getDoWay().toLowerCase().equals("none")==false)
                 {
                     String fullSQL = me.getDoc();
                     fullSQL = fullSQL.replace("~", ",");
@@ -1969,7 +1969,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 ///#region 处理下拉框数据范围. for 小杨.
                 Object tempVar5 = mes.GetEntityByKey(MapExtAttr.ExtType, MapExtXmlList.AutoFullDLL, MapExtAttr.AttrOfOper, keyOfEn);
                 me = tempVar5 instanceof MapExt ? (MapExt) tempVar5 : null;
-                if (me != null) {
+                if (me != null && me.getDoWay().equals("0") == false && me.getDoWay().equals("None")==false) {
                     Object tempVar6 = me.getDoc();
                     String fullSQL = tempVar6 instanceof String ? (String) tempVar6 : null;
                     fullSQL = fullSQL.replace("~", ",");
@@ -3823,7 +3823,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 
         //排序.
         if (DataType.IsNullOrEmpty(md.getOrderBySQLExp()) == false) {
-            qo.addOrderBy(md.getOrderBySQLExp());
+            qo.addOrderByExp(md.getOrderBySQLExp());
         } else {
             //增加排序.
             qo.addOrderBy(GEDtlAttr.OID);
@@ -5021,6 +5021,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 
                 dtlEn.SetValByKey("RDT", rdt);
                 dtlEn.SetValByKey("Rec", WebUser.getNo());
+                dtlEn.SetValByKey("Idx",i);
                 i++;
 
                 dtlEn.InsertAsOID(DBAccess.GenerOID(dtl.getPTable()));
@@ -5470,80 +5471,82 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
      * @return
      */
     public final String AttachmentUpload_Down() throws Exception {
-        //获取文件是否加密
-        boolean fileEncrypt = SystemConfig.isEnableAthEncrypt();
-        FrmAttachmentDB downDB = new FrmAttachmentDB();
+        try {
+            //获取文件是否加密
+            boolean fileEncrypt = SystemConfig.isEnableAthEncrypt();
+            FrmAttachmentDB downDB = new FrmAttachmentDB();
 
-        downDB.setMyPK(this.getMyPK());
-        downDB.Retrieve();
-        FrmAttachment dbAtt = new FrmAttachment();
-        dbAtt.setMyPK(downDB.getFKFrmAttachment());
-        dbAtt.Retrieve();
+            downDB.setMyPK(this.getMyPK());
+            downDB.Retrieve();
+            FrmAttachment dbAtt = new FrmAttachment();
+            dbAtt.setMyPK(downDB.getFKFrmAttachment());
+            dbAtt.Retrieve();
 
-        if (dbAtt.getReadRole() != 0 && this.getNodeID() != 0) {
-            //标记已经阅读了.
-            GenerWorkerList gwf = new GenerWorkerList();
-            int count = gwf.Retrieve(GenerWorkerListAttr.FK_Emp, WebUser.getNo(), GenerWorkerListAttr.FK_Node, this.getNodeID(), GenerWorkerListAttr.WorkID, this.getWorkID());
-            if (count != 0) {
-                String str = gwf.GetParaString(dbAtt.getNoOfObj());
-                str += "," + downDB.getMyPK();
-                gwf.SetPara(dbAtt.getNoOfObj(), str);
-                gwf.Update();
-            }
-        }
-
-        boolean isEncrypt = downDB.GetParaBoolen("IsEncrypt");
-        String filepath = downDB.getFileFullName();
-        if (dbAtt.getAthSaveWay() == AthSaveWay.IISServer) {
-
-            ///#region 解密下载
-            //1、先解密到本地
-            filepath = downDB.getFileFullName() + ".tmp";
-            if (fileEncrypt == true && isEncrypt == true) {
-                if ((new File(filepath)).isFile() == true) {
-                    (new File(filepath)).delete();
+            if (dbAtt.getReadRole() != 0 && this.getNodeID() != 0) {
+                //标记已经阅读了.
+                GenerWorkerList gwf = new GenerWorkerList();
+                int count = gwf.Retrieve(GenerWorkerListAttr.FK_Emp, WebUser.getNo(), GenerWorkerListAttr.FK_Node, this.getNodeID(), GenerWorkerListAttr.WorkID, this.getWorkID());
+                if (count != 0) {
+                    String str = gwf.GetParaString(dbAtt.getNoOfObj());
+                    str += "," + downDB.getMyPK();
+                    gwf.SetPara(dbAtt.getNoOfObj(), str);
+                    gwf.Update();
                 }
-                AesEncodeUtil.decryptFile(downDB.getFileFullName(), filepath);
-            } else {
-                filepath = downDB.getFileFullName();
             }
 
-            ///#endregion
-        }
+            boolean isEncrypt = downDB.GetParaBoolen("IsEncrypt");
+            String filepath = downDB.getFileFullName();
+            if (dbAtt.getAthSaveWay() == AthSaveWay.IISServer) {
+                // region 解密下载
+                //1、先解密到本地
+                filepath = downDB.getFileFullName() + ".tmp";
+                if (fileEncrypt == true && isEncrypt == true) {
+                    if ((new File(filepath)).isFile() == true) {
+                        (new File(filepath)).delete();
+                    }
+                    AesEncodeUtil.decryptFile(downDB.getFileFullName(), filepath);
+                } else {
+                    filepath = downDB.getFileFullName();
+                }
+                // endregion
+            }
 
-        if (dbAtt.getAthSaveWay() == AthSaveWay.FTPServer) {
-            //下载文件的临时位置
-            String tempFile = downDB.GenerTempFile(dbAtt.getAthSaveWay());
-            filepath = tempFile + ".temp";
-            if (fileEncrypt == true && isEncrypt == true) {
-                AesEncodeUtil.decryptFile(tempFile, filepath);
-            } else {
+            if (dbAtt.getAthSaveWay() == AthSaveWay.FTPServer) {
+                //下载文件的临时位置
+                String tempFile = downDB.GenerTempFile(dbAtt.getAthSaveWay());
+                filepath = tempFile + ".temp";
+                if (fileEncrypt == true && isEncrypt == true) {
+                    AesEncodeUtil.decryptFile(tempFile, filepath);
+                } else {
+                    filepath = tempFile;
+                }
+            }
+
+            if(dbAtt.getAthSaveWay() == AthSaveWay.Minio) {
+                String tempFile = downDB.GenerTempFile(dbAtt.getAthSaveWay());
+                MinioUtil minioUtil = MinioUtil.getInstance();
+                String objectName = downDB.getFileFullName();
+                minioUtil.downloadObject(objectName, tempFile);
                 filepath = tempFile;
             }
+
+            if (dbAtt.getAthSaveWay() == AthSaveWay.DB) {
+                String guid = bp.da.DBAccess.GenerGUID();
+                // 把文件临时保存到一个位置.
+                filepath = SystemConfig.getPathOfTemp() + "" + guid + ".tmp";
+                DBAccess.GetFileFromDB(filepath, "Sys_FrmAttachmentDB", "MyPK", downDB.getMyPK(), "FileDB");
+
+            }
+
+            if(!new File(filepath).exists()){
+                return "err@下载附件报错，信息：文件不存在，文件路径" + filepath;
+            }
+
+            HttpHandlerGlo.DownloadFile(filepath, downDB.getFileName());
+
+        }catch (Exception e){
+            Log.DebugWriteError(e);
         }
-
-        if(dbAtt.getAthSaveWay()==AthSaveWay.Minio){
-            String tempFile = downDB.GenerTempFile(dbAtt.getAthSaveWay());
-            MinioUtil minioUtil = MinioUtil.getInstance();
-            String objectName = downDB.getRefPKVal() + "/" + downDB.getFileName();
-            minioUtil.downloadObject(objectName, tempFile);
-            filepath=tempFile;
-        }
-
-        if (dbAtt.getAthSaveWay() == AthSaveWay.DB) {
-            String guid = bp.da.DBAccess.GenerGUID();
-            // 把文件临时保存到一个位置.
-            filepath = SystemConfig.getPathOfTemp() + "" + guid + ".tmp";
-            DBAccess.GetFileFromDB(filepath, "Sys_FrmAttachmentDB", "MyPK", downDB.getMyPK(), "FileDB");
-
-        }
-
-        if(!new File(filepath).exists()){
-            return "err@下载附件报错，信息：文件不存在，文件路径" + filepath;
-        }
-
-        HttpHandlerGlo.DownloadFile(filepath, downDB.getFileName());
-
         return "请求成功";
     }
 
@@ -5608,10 +5611,18 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
      * @return
      */
     public final FrmAttachment GenerAthDesc() throws Exception {
-
+        int formType = 0;
+        if(DataType.IsNullOrEmpty(this.GetRequestVal("FormType")) == false)
+            formType = this.GetRequestValInt("FormType");
+        else{
+            if(this.getNodeID()!=0){
+                Node nd = new Node(this.getNodeID());
+                formType = nd.getHisFormType().getValue();
+            }
+        }
         ///#region 为累加表单做的特殊判断.
-        if (this.GetRequestValInt("FormType") == 10) {
-            if (this.getFKFrmAttachment().contains(this.getFrmID()) == false) {
+        if (formType == 10) {
+            if (this.getFKFrmAttachment().contains("ND"+this.getNodeID()) == false) {
                 return GenerAthDescOfFoolTruck(); //如果当前表单的ID。
             }
         }

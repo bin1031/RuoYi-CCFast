@@ -13,7 +13,7 @@ import org.springframework.core.env.Environment;
 
 @Configuration
 @ConditionalOnProperty(name="spring.data.redis.repositories.enabled", havingValue="true", matchIfMissing=false)
-public class RedissonConfig
+public class RedisConfig
 {
     @Autowired
     Environment env;
@@ -71,9 +71,8 @@ public class RedissonConfig
 
         // 只有当密码不为空时才设置密码
         if (StringUtils.isNotBlank(password)) {
-            config.useSingleServer().setPassword(password);
+            config.useClusterServers().setPassword(password);
         }
-
         return Redisson.create(config);
     }
 
@@ -81,24 +80,26 @@ public class RedissonConfig
     /**
      * 哨兵模式
      */
-    private RedissonClient redissonSentinel(String sentinel,String masterName,String password ) {
+   private RedissonClient redissonSentinel(String sentinel,String masterName,String password ) {
+
         String[] nodes = sentinel.split(",");
+        //redisson版本是3.5，集群的ip前面要加上“redis://”，不然会报错，3.2版本可不加
         for(int i=0;i<nodes.length;i++){
             nodes[i] = ADDRESS_PREFIX+nodes[i];
         }
         Config config = new Config();
-
+        //设置
         config.useSentinelServers()
                 .setMasterName(masterName)
                 .setTimeout(timeout)
                 .addSentinelAddress(nodes)
+                // 在Redisson启动期间启用sentinels列表检查,默认为true,这里我们设置为false,不检查
                 .setCheckSentinelsList(false);
 
-        // 只有当密码不为空时才设置密码
-        if (StringUtils.isNotBlank(password)) {
-            config.useSentinelServers().setPassword(password);
-        }
-
+       // 只有当密码不为空时才设置密码
+       if (StringUtils.isNotBlank(password)) {
+           config.useClusterServers().setPassword(password);
+       }
         return Redisson.create(config);
     }
 
@@ -107,21 +108,21 @@ public class RedissonConfig
      */
     private RedissonClient redissonCluster(String cluster,String password) {
         String[] nodes = cluster.split(",");
+        //redisson版本是3.5，集群的ip前面要加上“redis://”，不然会报错，3.2版本可不加
         for(int i=0;i<nodes.length;i++){
             nodes[i] = ADDRESS_PREFIX+nodes[i];
         }
         Config config = new Config();
-
+        //设置
         config.useClusterServers()
+                //设置集群状态扫描时间
                 .setScanInterval(scanInterval)
                 .addNodeAddress(nodes)
                 .setReadMode(ReadMode.MASTER);
-
         // 只有当密码不为空时才设置密码
         if (StringUtils.isNotBlank(password)) {
             config.useClusterServers().setPassword(password);
         }
-
         return Redisson.create(config);
     }
 }

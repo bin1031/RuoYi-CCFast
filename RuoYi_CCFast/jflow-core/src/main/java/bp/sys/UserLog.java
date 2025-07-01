@@ -4,6 +4,9 @@ import bp.da.*;
 import bp.en.*;
 import bp.en.Map;
 import bp.difference.*;
+import bp.tools.SystemUtil;
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
 
 
 /** 
@@ -25,6 +28,30 @@ public class UserLog extends EntityMyPK
 	public final void setIP(String value){
 		this.SetValByKey(UserLogAttr.IP, value);
 	}
+
+	public final String getLocatinon()  {
+		return this.GetValStringByKey(UserLogAttr.Locatinon);
+	}
+	public final void setLocatinon(String value){
+		this.SetValByKey(UserLogAttr.Locatinon, value);
+	}
+
+	public final String getBrower()  {
+		return this.GetValStringByKey(UserLogAttr.Brower);
+	}
+	public final void setBrower(String value){
+		this.SetValByKey(UserLogAttr.Brower, value);
+	}
+
+
+	public final String getOS()  {
+		return this.GetValStringByKey(UserLogAttr.OS);
+	}
+	public final void setOS(String value){
+		this.SetValByKey(UserLogAttr.OS, value);
+	}
+
+
 	/** 
 	 日志标记键
 	*/
@@ -91,6 +118,9 @@ public class UserLog extends EntityMyPK
 		map.AddTBString(UserLogAttr.EmpName, null, "用户名", true, true, 0, 30, 20);
 		map.AddTBString(UserLogAttr.RDT, null, "记录日期", true, true, 0, 20, 20);
 		map.AddTBString(UserLogAttr.IP, null, "IP", true, true, 0, 200, 20);
+		map.AddTBString(UserLogAttr.Locatinon, null, "位置", true, true, 0, 200, 100);
+		map.AddTBString(UserLogAttr.Brower, null, "浏览器", true, true, 0, 100, 100);
+		map.AddTBString(UserLogAttr.OS, null, "操作系统", true, true, 0, 100, 100);
 		map.AddTBStringDoc(UserLogAttr.Docs, null, "说明", true, true, true);
 
 		//map.AddDDLEntities(UserLogAttr.LogFlag, null, "类型", new UserLogTypes(), false);
@@ -119,6 +149,28 @@ public class UserLog extends EntityMyPK
 		this.setRDT(DataType.getCurrentDateTime());
 		if (SystemConfig.isBSsystem()) {
 			this.setIP(bp.difference.Glo.getIP());
+		}
+		if (DataType.IsNullOrEmpty(bp.web.WebUser.getNo()) == true  || this.getLogFlag().equals("登录")
+				|| this.getLogFlag().equals("退出")  || this.getLogFlag().equals("访问") )
+		{
+			if (DataType.IsNullOrEmpty(bp.web.WebUser.getNo()) == true)
+			{
+				this.setEmpNo("访客");
+				this.setEmpName("访客");
+				this.setLogFlag("访问");
+			}
+			try {
+				String jsonString = SystemUtil.GetCityByIp("");
+				// 将 JSON 字符串转换为对象
+				JSONObject json= JSON.parseObject(jsonString);
+				this.setIP(json.getString("ip"));
+				this.setLocatinon(json.getString("pro")+" "+json.getString("city"));
+				this.setBrower(SystemUtil.GetBrowser());
+				this.setOS(SystemUtil.GetOperatingSystem());
+			}catch(Exception E)
+			{
+
+			}
 		}
 		if (DataType.IsNullOrEmpty(this.getEmpNo())) {
 			this.setEmpNo(bp.web.WebUser.getNo());

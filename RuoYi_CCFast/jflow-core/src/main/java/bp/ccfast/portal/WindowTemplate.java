@@ -298,7 +298,14 @@ public class WindowTemplate extends EntityNoName
 			///#endregion 多图形展示.
 
 		map.AddTBString(WindowTemplateAttr.DBSrc, null, "数据源", true, false, 0, 100, 20);
+		map.AddTBString("Tag1", null, "列名对应", true, false, 0, 100, 20, true);
 
+		map.AddTBStringDoc("DtlExp", null, "详情表达式", true, false, true);
+		map.AddTBStringDoc("DtlFMExp", null, "详情表达式", true, false, true);
+		map.AddTBStringDoc("DtlColNames", null, "列名对应", true, false, true);
+		map.AddTBInt("DtlOpenWay", 0, "打开方式", true, false);
+		map.AddTBInt("DtlW", 0, "宽度", true, false);
+		map.AddTBInt("DtlH", 0, "高度", true, false);
 
 		this.set_enMap(map);
 		return this.get_enMap();

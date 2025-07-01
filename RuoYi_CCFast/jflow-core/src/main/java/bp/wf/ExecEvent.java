@@ -335,7 +335,7 @@ public class ExecEvent
 			}
 
 			//执行发送消息.
-			msgAlert += item.DoSendMessage(wn.getHisNode(), wn.getHisWork(), atPara, objs);
+			msgAlert += item.DoSendMessage(wn.getHisNode(), wn.getHisWork(), atPara, objs,null,null,wn.getWorkID());
 		}
 		if (DataType.IsNullOrEmpty(msg) == true)
 		{
@@ -459,7 +459,7 @@ public class ExecEvent
 
 
 			//执行发送消息.
-			msgAlert += item.DoSendMessage(wn.getHisNode(), wn.getHisWork(), atPara, wn.HisMsgObjs);
+			msgAlert += item.DoSendMessage(wn.getHisNode(), wn.getHisWork(), atPara, wn.HisMsgObjs,null,null,wn.getWorkID());
 		}
 		if (msg == null)
 		{

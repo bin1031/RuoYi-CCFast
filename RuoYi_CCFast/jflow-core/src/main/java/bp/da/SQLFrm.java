@@ -2,14 +2,17 @@ package bp.da;
 
 import bp.sys.CCBPMRunModel;
 import bp.web.WebUser;
+import bp.wf.Node;
+import bp.wf.NodeFormType;
+import bp.wf.template.FrmNode;
+import bp.wf.template.FrmNodes;
 
 import java.util.Hashtable;
 
 public class SQLFrm {
     public SQLFrm() { }
 
-    public static String Gener_Frm(String mark, Hashtable ht )
-    {
+    public static String Gener_Frm(String mark, Hashtable ht ) throws Exception {
         String key = null;
         if (ht != null && ht.containsKey("Key") == true)
             key = ht.get("Key").toString();
@@ -131,6 +134,12 @@ public class SQLFrm {
         {
             return "SELECT KeyOfEn as No, Name, GroupID as GroupNo FROM Sys_MapAttr WHERE FK_MapData='" + key + "'  AND KeyOfEn NOT IN('OID','Title','StarterName','Starter','FK_Dept','OrgNo','RDT','BillState','BillNo','AtPara','FID')  AND UIVisible = 1 ORDER BY GroupID, Idx";
         }
+
+        if (mark.equals("Frm_BillOrEnFields") == true)
+        {
+            return "SELECT KeyOfEn as No, Name, GroupID as GroupNo FROM Sys_MapAttr WHERE FK_MapData='" + key + "'   AND UIVisible = 1 ORDER BY GroupID, Idx";
+        }
+
         //表单字段
         if (mark.equals("Frm_FrmFields_M") == true)
         {
@@ -280,6 +289,29 @@ public class SQLFrm {
         //审核组件 NodeWorkCheck 签批字段
         if (mark.equals("Frm_NodeWorkCheckField") == true)
         {
+            String nodeID = ht.get("NodeID")!=null?ht.get("NodeID").toString():"0";
+            String frmIDs="";
+            if(DataType.IsNullOrEmpty(nodeID)==false && nodeID.equals("0") == false ){
+                Node nd = new Node();
+                nd.setNodeID(Integer.parseInt(nodeID));
+                if(nd.RetrieveFromDBSources()==1){
+                    frmIDs = nd.getNodeFrmID();
+                    if(nd.getHisFormType() == NodeFormType.SheetTree){
+                        frmIDs = "";
+                        FrmNodes frmNodes = new FrmNodes(nd.getNodeID());
+                        for(FrmNode frmNode : frmNodes.ToJavaList()){
+                            if(frmNode.getItIsEnable())
+                                frmIDs+="'"+frmNode.getFrmID()+"',";
+                        }
+                        if(frmIDs.length()>0)
+                            frmIDs = frmIDs.substring(0,frmIDs.length()-1);
+                        return "SELECT KeyOfEn AS No,Name From Sys_MapAttr Where UIContralType=14 AND FK_MapData IN("+frmIDs+")";
+
+                    }
+                    return "SELECT KeyOfEn AS No,Name From Sys_MapAttr Where UIContralType=14 AND FK_MapData='"+ frmIDs+"'";
+                }
+
+            }
             return "SELECT KeyOfEn AS No,Name From Sys_MapAttr Where UIContralType=14 AND (FK_MapData='ND" + ht.get("NodeID") + "' OR FK_MapData='" + ht.get("NodeFrmID") + "' )";
         }
         //从表里的人员编号字段 AccepterRoleByEmpsFrmDtl  从表
@@ -551,6 +583,10 @@ public class SQLFrm {
         if (mark.equals("Frm_FrmNums") == true)
         {
             return "SELECT COUNT(*) AS a FROM Sys_MapData WHERE OrgNo='" + WebUser.getOrgNo() + "'";
+        }
+        if (mark.equals("Frm_GpnCollectiony") == true)
+        {
+            return "SELECT No,Name FROM Frm_Method  WHERE MethodModel='Func' AND FrmID='" + key + "'  ORDER BY Idx";
         }
         return null;
     }

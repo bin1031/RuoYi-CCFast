@@ -256,8 +256,9 @@ public class Menu extends EntityNoName
 		map.AddTBString(MenuAttr.UrlPath, null, "vue文件路径", false, false, 0, 50, 50);
 		map.AddDDLStringEnum(MenuAttr.IframeOpenType,"inner","iframe打开方式","@inner=内嵌@outer=外部",true,"iframe打开方式，可以为项目内打开或者新窗口打开,<p style='color:red'>仅当链接为url时有效<p>",false);
 		// --- end -----------
+		// 添加缓存配置
+		map.AddBoolean(MenuAttr.EnableCache, true, "是否启用页面缓存", true, false, true, "启用页面缓存可以保证tab页面数据不刷新，但是可能加重浏览器内存压力。");
 		map.AddTBString(MenuAttr.MobileUrlExt, null, "移动端连接", true, false, 0, 500, 200, true);
-
 		map.AddBoolean(MenuAttr.IsEnable, true, "是否启用?", true, true);
 
 		map.AddTBString(MenuAttr.Icon, null, "Icon", true, false, 0, 50, 50, true);

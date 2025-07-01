@@ -245,6 +245,7 @@ public class WorkNodePlus
 		qo.AddWhereIn("WorkID", "(" + workids + ")");
 		qo.addAnd();
 		qo.AddWhere("FK_Node", toNodeId);
+        qo.addOrderBy("Idx");
 		qo.DoQuery();
 
 		currWN.HisWorkerLists = gwls;

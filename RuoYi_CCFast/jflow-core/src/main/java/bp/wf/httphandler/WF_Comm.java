@@ -34,6 +34,7 @@ import java.util.*;
 import java.io.*;
 import java.math.*;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -1442,8 +1443,8 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		String html = "";
 
 		DataTable dt = new DataTable();
+		dt.Columns.Add("No", String.class);
 		dt.Columns.Add("Name", String.class);
-		dt.Columns.Add("Title", String.class);
 		dt.Columns.Add("GroupName", String.class);
 		dt.Columns.Add("Icon", String.class);
 		dt.Columns.Add("Note", String.class);
@@ -1457,8 +1458,8 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			}
 
 			dr = dt.NewRow();
-			dr.setValue("Name", en.toString());
-			dr.setValue("Title", en.Title);
+			dr.setValue("No", en.toString());
+			dr.setValue("Name", en.Title);
 			dr.setValue("GroupName", en.GroupName);
 			dr.setValue("Icon", en.Icon);
 			dr.setValue("Note", en.Help);
@@ -1855,12 +1856,16 @@ aaa	 @return
 
 
 		///#endregion 获得查询数据.
+		if(this.getPageSize() == 9999){
+			qo.DoQuery();
+		}else{
+			//获得行数.
+			ur.SetPara("RecCount", qo.GetCount());
+			ur.Save();
 
-		//获得行数.
-		ur.SetPara("RecCount", qo.GetCount());
-		ur.Save();
+			qo.DoQuery(en.getPK(), this.getPageSize(), this.getPageIdx());
+		}
 
-		qo.DoQuery(en.getPK(), this.getPageSize(), this.getPageIdx());
 
 		DataTable mydt = ens.ToDataTableField("dt");
 		mydt.TableName = "DT";
@@ -2510,18 +2515,18 @@ aaa	 @return
 			String dtFrom = ur.getDTFrom();
 			String dtTo = ur.getDTTo();
 
-			if (map.DTSearchWay == DTSearchWay.ByYearMonth || map.DTSearchWay == DTSearchWay.ByYear)
-			{
-				if (isFirst == false)
-				{
-					qo.addAnd();
-				}
-				else
-				{
-					isFirst = false;
-				}
-				qo.AddWhere(map.DTSearchKey, dtFrom);
-			}
+//			if (map.DTSearchWay == DTSearchWay.ByYearMonth || map.DTSearchWay == DTSearchWay.ByYear)
+//			{
+//				if (isFirst == false)
+//				{
+//					qo.addAnd();
+//				}
+//				else
+//				{
+//					isFirst = false;
+//				}
+//				qo.AddWhere(map.DTSearchKey, dtFrom);
+//			}
 
 
 			if (DataType.IsNullOrEmpty(dtTo) == true)
@@ -2531,7 +2536,7 @@ aaa	 @return
 
 
 			//按日期查询
-			if (map.DTSearchWay == DTSearchWay.ByDate)
+			if (map.DTSearchWay == DTSearchWay.ByDate || map.DTSearchWay == DTSearchWay.ByDateRange)
 			{
 				if (isFirst == false)
 				{
@@ -2541,67 +2546,62 @@ aaa	 @return
 				{
 					isFirst = false;
 				}
-				if (DataType.IsNullOrEmpty(dtFrom) == true)
-				{
+				if (map.DTSearchWay == DTSearchWay.ByDate )	{
 					qo.addLeftBracket();
 					qo.setSQL(map.getPhysicsTable() + "." + ur.getDTSearchKey() + " <= '" + dtTo + "'");
 					qo.addRightBracket();
-				}
-				else
-				{
-
+				} else if(map.DTSearchWay == DTSearchWay.ByDateRange) {
 					qo.addLeftBracket();
-					dtFrom += " 00:00";
-					dtTo += " 23:59:59";
+//					dtFrom += " 00:00";
+//					dtTo += " 23:59:59";
 					qo.setSQL(map.getPhysicsTable() + "." + ur.getDTSearchKey() + " >= '" + dtFrom + "'");
 					qo.addAnd();
 					qo.setSQL(map.getPhysicsTable() + "." + ur.getDTSearchKey() + " <= '" + dtTo + "'");
 					qo.addRightBracket();
-
 				}
 			}
 
-			if (map.DTSearchWay == DTSearchWay.ByDateTime)
-			{
-				//取前一天的24：00
-				if (dtFrom.trim().length() == 10) //2017-09-30
-				{
-					dtFrom += " 00:00:00";
-				}
-				if (dtFrom.trim().length() == 16) //2017-09-30 00:00
-				{
-					dtFrom += ":00";
-				}
-
-				dtFrom = DateUtils.addDay(DateUtils.parse(dtFrom, "yyyy-MM-dd"), -1) + " 24:00";
-				if (dtTo.trim().length() < 11 || dtTo.trim().indexOf(' ') == -1)
-				{
-					dtTo += " 24:00";
-				}
-				if (isFirst == false)
-				{
-					qo.addAnd();
-				}
-				else
-				{
-					isFirst = false;
-				}
-				if (DataType.IsNullOrEmpty(dtFrom) == true)
-				{
-					qo.addLeftBracket();
-					qo.setSQL(ur.getDTSearchKey() + " <= '" + dtTo + "'");
-					qo.addRightBracket();
-				}
-				else
-				{
-					qo.addLeftBracket();
-					qo.setSQL(ur.getDTSearchKey()+ " >= '" + dtFrom + "'");
-					qo.addAnd();
-					qo.setSQL(ur.getDTSearchKey() + " <= '" + dtTo + "'");
-					qo.addRightBracket();
-				}
-
-			}
+//			if (map.DTSearchWay == DTSearchWay.ByDateTime)
+//			{
+//				//取前一天的24：00
+//				if (dtFrom.trim().length() == 10) //2017-09-30
+//				{
+//					dtFrom += " 00:00:00";
+//				}
+//				if (dtFrom.trim().length() == 16) //2017-09-30 00:00
+//				{
+//					dtFrom += ":00";
+//				}
+//
+//				dtFrom = DateUtils.addDay(DateUtils.parse(dtFrom, "yyyy-MM-dd"), -1) + " 24:00";
+//				if (dtTo.trim().length() < 11 || dtTo.trim().indexOf(' ') == -1)
+//				{
+//					dtTo += " 24:00";
+//				}
+//				if (isFirst == false)
+//				{
+//					qo.addAnd();
+//				}
+//				else
+//				{
+//					isFirst = false;
+//				}
+//				if (DataType.IsNullOrEmpty(dtFrom) == true)
+//				{
+//					qo.addLeftBracket();
+//					qo.setSQL(ur.getDTSearchKey() + " <= '" + dtTo + "'");
+//					qo.addRightBracket();
+//				}
+//				else
+//				{
+//					qo.addLeftBracket();
+//					qo.setSQL(ur.getDTSearchKey()+ " >= '" + dtFrom + "'");
+//					qo.addAnd();
+//					qo.setSQL(ur.getDTSearchKey() + " <= '" + dtTo + "'");
+//					qo.addRightBracket();
+//				}
+//
+//			}
 		}
 
 		ArrayList<String> keys = new ArrayList<String>();
@@ -2625,7 +2625,6 @@ aaa	 @return
 					qo.addSQL(Glo.DealExp(attr.getRefAttrKey(), null));
 					qo.addRightBracket();
 					continue;
-
 				}
 				//如果传参上有这个值的查询
 				String val = this.GetRequestVal(attr.getRefAttrKey());
@@ -3081,8 +3080,6 @@ aaa	 @return
 			Files.copy(Paths.get(filePath), Paths.get(templateFile), StandardCopyOption.COPY_ATTRIBUTES, StandardCopyOption.REPLACE_EXISTING);
 			bp.tools.ExportExcelUtil.ExportDGToExcel(templateFile,ens);
 			return "DataUser/Temp/"+WebUser.getNo()+ensName.replace(".","")+"/"+en.getEnMap().getEnDesc()+".xlsx";
-
-
 		}
 		return "";
 	}
@@ -4307,6 +4304,127 @@ aaa	 @return
         String uriComponent = AesEncodeUtil.decryptAES(sql, aesKey);
         sql = URLDecoder.decode(uriComponent, StandardCharsets.UTF_8.name());
 
+		DataTable dt = null;
+		if (sql.trim().toLowerCase().startsWith("ens://") || sql.trim().toLowerCase().startsWith("en://"))
+		{
+			sql = bp.difference.Glo.DealExp(sql, ht);
+			String remark = sql.trim().toLowerCase().startsWith("ens://") ? "Ens" : "En";
+			String exp = org.apache.commons.lang3.StringUtils.replaceIgnoreCase(sql, "ens://", "");
+			exp = org.apache.commons.lang3.StringUtils.replaceIgnoreCase(exp, "en://", "");
+			String[] strs = exp.split("/");
+			String classID = strs[0]; //对应的classID
+			String colName = strs.length > 1? strs[1]:""; //获取的列
+			String param = strs.length == 3? strs[2]:""; //参数
+
+			Hashtable paraHt = null;
+			if (DataType.IsNullOrEmpty(param) == false)
+			{
+				paraHt = new Hashtable();
+				String[] items = param.split(",");
+				for(String item : items)
+				{
+					strs = item.split("=");
+					if (strs.length == 1)
+						continue;
+					if (DataType.IsNullOrEmpty(strs[0]) || DataType.IsNullOrEmpty(strs[1]))
+						continue;
+					paraHt.put(strs[0], strs[1]);
+				}
+			}
+
+			Hashtable colHt = null;
+			if(DataType.IsNullOrEmpty(colName) == false)
+			{
+				colHt = new Hashtable();
+				strs = colName.split(",");
+				dt = new DataTable();
+				for(String str : strs)
+				{
+					if (DataType.IsNullOrEmpty(str))
+						continue;
+					if (str.toLowerCase().contains(" as ") == false)
+					{
+						dt.Columns.Add(str.trim());
+						colHt.put(str.trim(), str.trim());
+						continue;
+					}
+					Pattern pattern = Pattern.compile("as", Pattern.CASE_INSENSITIVE);
+					String[] items = pattern.split(str);
+					if (items.length == 2)
+					{
+						colHt.put(items[0].trim(), items[1].trim());
+						dt.Columns.Add(items[1].trim());
+					}
+				}
+			}
+
+			Entities ens = ClassFactory.GetEns(classID);
+			Entity en = ens.getNewEntity();
+			if (remark.equals("Ens"))
+			{
+				if (DataType.IsNullOrEmpty(param))
+					ens.RetrieveAll();
+				else
+				{
+					boolean isFirst = true;
+					QueryObject qo = new QueryObject(ens);
+					for(Object key : paraHt.keySet())
+					{
+						if (isFirst == false)
+							qo.addAnd();
+						qo.AddWhere(key.toString(),paraHt.get(key));
+						isFirst = false;
+					}
+					qo.DoQuery();
+				}
+				if (DataType.IsNullOrEmpty(colName))
+					return ens.ToJson();
+
+				DataRow dr = null;
+				for(Entity entity : ens.ToJavaListEn())
+				{
+					dr = dt.NewRow();
+					for(Object key : colHt.keySet())
+					{
+						String val = colHt.get(key).toString();
+						dr.setValue(val,entity.GetValStringByKey(key.toString()));
+					}
+					dt.Rows.add(dr);
+				}
+				return bp.tools.Json.ToJson(dt);
+
+			}
+			if (remark.equals("En"))
+			{
+				if (DataType.IsNullOrEmpty(param))
+					throw new Exception("err@设置有问题,获取单个数据时没传参数:" + sql);
+
+				boolean isFirst = true;
+				QueryObject qo = new QueryObject(en);
+				for(Object key : paraHt.keySet())
+				{
+					if (isFirst == false)
+						qo.addAnd();
+					qo.AddWhere(key.toString(), paraHt.get(key));
+					isFirst = false;
+				}
+				qo.DoQuery();
+
+				if (DataType.IsNullOrEmpty(colName))
+					return en.ToJson();
+				DataRow dr = dt.NewRow();
+				for(Object key : colHt.keySet())
+				{
+					String val = colHt.get(key).toString();
+					dr.setValue(val,en.GetValStringByKey(key.toString()));
+				}
+				dt.Rows.add(dr);
+				return bp.tools.Json.ToJson(dt);
+			}
+
+			return "";
+		}
+
 		//判断是否是标记,没有空格.
 		String tag = sql.split("@")[0];
 		if (tag.contains(" ") == false && tag.contains(".")==false)
@@ -4341,7 +4459,6 @@ aaa	 @return
 		if (Objects.equals(null, sql) || Objects.equals("", sql)) {
 			return "err@查询sql为空";
 		}
-		DataTable dt = null;
 		if (DataType.IsNullOrEmpty(dbSrc) == false && dbSrc.equals("local") == false) {
 			SFDBSrc sfdb = new SFDBSrc(dbSrc);
 			dt = sfdb.RunSQLReturnTable(sql);
@@ -4424,6 +4541,15 @@ aaa	 @return
 			}
 
 		}
+		//更新大小写字段
+		if (dt.Columns.contains("NO"))
+			dt.Columns.get("NO").ColumnName = "No";
+		if (dt.Columns.contains("no"))
+			dt.Columns.get("no").ColumnName = "No";
+		if (dt.Columns.contains("NAME"))
+			dt.Columns.get("NAME").ColumnName = "Name";
+		if (dt.Columns.contains("name"))
+			dt.Columns.get("name").ColumnName = "Name";
 		if(sql.toUpperCase().contains("PORT_EMP")== true && DataType.IsNullOrEmpty(passField)==false)
 			return "";
 
