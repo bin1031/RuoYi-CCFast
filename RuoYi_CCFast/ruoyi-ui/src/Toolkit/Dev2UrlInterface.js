@@ -64,8 +64,8 @@ import {getJFlowToken} from "@/utils/auth";
    * @returns 设计的url.
    */
   export function Menu_Admin_RptBlue(rptID) {
-    const host = AppConfig.AppCenterHost
-    const url = `${host}/#/WF/Port?DoWhat=RptBlue&PageID=${rptID}&token=${getJFlowToken()}`;
+    let goviewhost = AppConfig.AppGoviewHost
+    const url = `${goviewhost}#/chart/home/${rptID}?token=${getJFlowToken()}`;
     return url;
   }
 
@@ -165,6 +165,12 @@ export function Menu_Admin_DBView(No,EnName) {
     const url =  `${host}/#/WF/Port?DoWhat=RptWhite&Edit=0&PageID=${No}&token=${getJFlowToken()}`
     return url;
   }
+//蓝色大屏
+export function RptBlueView(No){
+  let goviewhost = AppConfig.AppGoviewHost
+  const url = `${goviewhost}#/chart/preview/${No}`;
+  return url;
+}
   /*************************************  流程页面接口  ******************************/
 
   /**

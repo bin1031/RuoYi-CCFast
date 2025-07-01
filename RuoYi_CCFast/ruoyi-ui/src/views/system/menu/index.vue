@@ -64,7 +64,7 @@
           <!--          RptWhite: 'danger'-->
           <!--          };-->
           <template v-if="scope.row.ccfastMenuModel != null">
-            <el-tag v-if="scope.row.ccfastMenuModel == 'RefFlow' || scope.row.ccfastMenuModel == 'StandAloneFlow'"
+            <el-tag v-if="scope.row.ccfastMenuModel == 'RefFlow' || scope.row.ccfastMenuModel == 'StandAloneFlow' || scope.row.ccfastMenuModel == 'RptBlue'"
               type="success">{{ scope.row.ModelTip }}</el-tag>
             <el-tag v-if="scope.row.ccfastMenuModel == 'EntityNoName'" type="primary">{{ scope.row.ModelTip }}</el-tag>
             <el-tag v-if="scope.row.ccfastMenuModel == 'RptWhite'" type="danger">{{ scope.row.ModelTip }}</el-tag>
@@ -74,7 +74,7 @@
               type="faile">{{ scope.row.ModelTip }}</el-tag>
             <el-tag
               v-if="scope.row.ccfastMenuModel != 'Bill' && scope.row.ccfastMenuModel != 'SelfUrl'
-                && scope.row.ccfastMenuModel != 'Func' && scope.row.ccfastMenuModel != 'Tabs' && scope.row.ccfastMenuModel != 'RptWhite'
+                && scope.row.ccfastMenuModel != 'Func' && scope.row.ccfastMenuModel != 'Tabs' && scope.row.ccfastMenuModel != 'RptWhite' && scope.row.ccfastMenuModel != 'RptBlue'
                 && scope.row.ccfastMenuModel != 'EntityNoName' && scope.row.ccfastMenuModel != 'RefFlow' && scope.row.ccfastMenuModel != 'StandAloneFlow'"
               type="info">{{ scope.row.ModelTip }}</el-tag>
           </template>
@@ -394,6 +394,7 @@ export default {
         Tabs: '标签容器',
         EntityNoName: '实体',
         RptWhite: '白色大屏',
+        RptBlue: '蓝色大屏',
         FixedUrl: '高代码',
         LinkFlowFunc:'流程菜单',
         SearchBillView:'分页视图',
@@ -411,7 +412,9 @@ export default {
         StandAloneFlow: 'success',
         Tabs: 'warning',
         EntityNoName: 'info',
-        RptWhite: 'danger'
+        RptWhite: 'danger',
+        RptBlue: 'success'
+
       };
 
       // 递归处理函数
@@ -582,8 +585,8 @@ export default {
       const data = response.data;
       const myurl = await Menu_Designer_Url(data);
       console.info(myurl)
-      //流程单独打开
-      if (data.MenuModel == 'RefFlow') {
+      //流程,蓝色大屏单独打开
+      if (data.MenuModel == 'RefFlow' || data.MenuModel == 'RptBlue') {
         window.open(myurl)
         return;
       }

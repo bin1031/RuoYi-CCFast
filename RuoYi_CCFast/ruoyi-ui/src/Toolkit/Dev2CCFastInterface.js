@@ -120,7 +120,7 @@ import {
 
       // 大屏.
       if (menuType=='RptWhite') return Menu_Admin_RptWhite(No);
-      if (menuType=='RptBlue') return Menu_Admin_RptBlue(No);
+      if (menuType=='RptBlue') return Menu_Admin_RptBlue(row.Tag1);
 
 
     const EnName = row.AtPara.replace("@EnName=","");
@@ -156,6 +156,9 @@ import {
     let url = Menu_GenerPortURL(row);
     if (url.endsWith('=')){
       return '';
+    }
+    if(row.MenuModel=='RptBlue'){
+        return url;
     }
     return url + '&token=' + getJFlowToken();
   }
@@ -203,6 +206,10 @@ import {
         break;
       case 'SelfUrl':
         url += 'SelfUrl&No=' +  No+'&token='+getJFlowToken();
+        break;
+      case 'RptBlue':
+        let goviewhost = AppConfig.AppGoviewHost
+        url = `${goviewhost}#/chart/preview/${row.Tag1}`;
         break;
       default:
         console.log('没有解析的类型:' + row.MenuModel);
@@ -276,10 +283,13 @@ import {
         return `{"action":"LinkFlowFunc","EnName":"${EnName1}"}`;
       case 'TreeEnsDBView':
         return `{"action":"TreeEnsDBView","frmid":"${frmID}"}`;
-        case 'SearchBillView':
-            return `{"action":"SearchBillView","frmid":"${frmID}"}`;
-        case 'GLDBView':
-          return `{"action":"GLDBView","frmid":"${frmID}"}`;
+      case 'SearchBillView':
+        return `{"action":"SearchBillView","frmid":"${frmID}"}`;
+      case 'GLDBView':
+        return `{"action":"GLDBView","frmid":"${frmID}"}`;
+      case 'RptBlue':
+        const Tag1 = menuRow.Tag1;
+        return `{"action":"RptBlue","frmid":"${Tag1}"}`;
       default:
         return '';
     }

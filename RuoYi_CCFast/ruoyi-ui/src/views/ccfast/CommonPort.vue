@@ -25,7 +25,7 @@ import {
   FixedUrl_Search,
   DataVUrl_Search,
   LcUrl_Search,
-  LcUrl_SelfUrl, GLDBViewUrl_SelfUrl, TreeEnsDBViewUrl_SelfUrl, SearchBillViewUrl_SelfUrl
+  LcUrl_SelfUrl, GLDBViewUrl_SelfUrl, TreeEnsDBViewUrl_SelfUrl, SearchBillViewUrl_SelfUrl, RptBlueView
 } from '@/Toolkit/Dev2UrlInterface';
 import {getRequestParams} from "@/utils/index";
 export default {
@@ -135,6 +135,9 @@ export default {
           break;
         case 'treeensdbview':  //左树右表视图
           this.url = TreeEnsDBViewUrl_SelfUrl(frmid)
+          break;
+        case 'rptblue':  //蓝色大屏
+          this.url = RptBlueView(frmid)
           break;
         default:
           alert('暂不支持此菜单敬请期待!');

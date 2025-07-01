@@ -14,6 +14,8 @@
 export const AppConfig = {
   // 应用中心服务器地址  前台地址
  AppCenterHost:process.env.VUE_APP_VUE3_URL,
+  //大屏地址
+ AppGoviewHost:process.env.VUE_APP_GOVIEW_URL,
   //BPM服务器地址 后台地址
  AppHost:process.env.VUE_APP_BASE_API,
   client_secret:process.env.VUE_APP_VUE3_SECRET ,
