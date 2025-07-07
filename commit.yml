@@ -3,39 +3,27 @@ branches: {
   }
 fileChange:
   /RuoYi_CCFast:
-    newFile: !uuid '9a412d9e64439edea7950ae3dbc79334871d9c42'
-    oldFile: !uuid '4cf19c1dbd02485c80e097a6f82c4a949701f1f6'
-  /RuoYi_CCFast/ruoyi-framework:
-    newFile: !uuid 'ea1334defa0bd3688d1643ea5d9b32d6d3921d78'
-    oldFile: !uuid '86ef2d37e89384b95ecbe7ecafbfca459344c306'
-  /RuoYi_CCFast/ruoyi-framework/src:
-    newFile: !uuid 'e2318b043d705d7925a29de90494981242f3727b'
-    oldFile: !uuid '83e9577d404e11c24ebbbdb1d3603341ad80e6a7'
-  /RuoYi_CCFast/ruoyi-framework/src/main:
-    newFile: !uuid '146abc9618e092c757f837c886e904320fcad7a0'
-    oldFile: !uuid 'c4f9731d8ec585b66182f60c2d1b7cdaa50edef1'
-  /RuoYi_CCFast/ruoyi-framework/src/main/java:
-    newFile: !uuid '405ddead5210d7fcd2b5593414988e975243be65'
-    oldFile: !uuid '9b03c21b80ad84b44a26ce2a5cdbb5c7e2f5122f'
-  /RuoYi_CCFast/ruoyi-framework/src/main/java/com:
-    newFile: !uuid '7a983a7baebae5928fbd845da49bee02d040504a'
-    oldFile: !uuid 'aa1dbcd195bf532900a6ec23ac5e745d8ac7e4e2'
-  /RuoYi_CCFast/ruoyi-framework/src/main/java/com/ruoyi:
-    newFile: !uuid '067b091aec89f289a0b89f44195308d608b22ccd'
-    oldFile: !uuid '00eb53fb5236041746c3e0dbc624cc8f5e69dbd5'
-  /RuoYi_CCFast/ruoyi-framework/src/main/java/com/ruoyi/framework:
-    newFile: !uuid 'ff89c6361541698bcf876fe467cd3113fa8cb16f'
-    oldFile: !uuid '5fb3b2d677ea65758f986e083f2733b8d23aad2d'
-  /RuoYi_CCFast/ruoyi-framework/src/main/java/com/ruoyi/framework/config:
-    newFile: !uuid '2117f8e844f1ff2955beb99ca2b025f0ec522178'
-    oldFile: !uuid '40588ddec42a90cff4d566b36bbe0ababe9cd6fe'
-  /RuoYi_CCFast/ruoyi-framework/src/main/java/com/ruoyi/framework/config/RedisConfig.java:
-    newFile: null
-    oldFile: !uuid '3f4f485f041c7903aeb46b442e9eb59b7341b84c'
-  /RuoYi_CCFast/ruoyi-framework/src/main/java/com/ruoyi/framework/config/RedisConfigNy.java:
-    newFile: !uuid '54e713c393ba5be029ba7ae7e91d445454c36403'
-    oldFile: null
-gitCommitId: !uuid '2f104d4f7258f51adb6f25c7b0d6638a2c3d6826'
-renames:
-  /RuoYi_CCFast/ruoyi-framework/src/main/java/com/ruoyi/framework/config/RedisConfigNy.java: /RuoYi_CCFast/ruoyi-framework/src/main/java/com/ruoyi/framework/config/RedisConfig.java
-revisionId: 506
+    newFile: !uuid '898f3417a98450101ecc4bc3510ed2aed4f165ae'
+    oldFile: !uuid '9a412d9e64439edea7950ae3dbc79334871d9c42'
+  /RuoYi_CCFast/ruoyi-ui:
+    newFile: !uuid '138629cfb19f5dcc780ea9a4d8a1dbb6a5fe6e8c'
+    oldFile: !uuid 'b09c8d97d75829615337f1d2cb0e9b79c055d478'
+  /RuoYi_CCFast/ruoyi-ui/src:
+    newFile: !uuid '75d8da4872dc875ee48869ce1b5c12b40d57ca96'
+    oldFile: !uuid 'f04a9c1c02442583b73d9acb3bf07380a1bf2a00'
+  /RuoYi_CCFast/ruoyi-ui/src/Toolkit:
+    newFile: !uuid 'b826b4ddbd844520207fca9850b210bbc4425fd7'
+    oldFile: !uuid 'd663bfbed31f6beed07f5165e5966e1a83aa87ba'
+  /RuoYi_CCFast/ruoyi-ui/src/Toolkit/giteeStar.js:
+    newFile: !uuid '679274b42a58ad2982678424cadaf0faba503dc4'
+    oldFile: !uuid '5c8664116d80f537560d38349d9845d428d93c40'
+  /RuoYi_CCFast/ruoyi-ui/src/views:
+    newFile: !uuid 'd5543281e2f9846fd9510cc54df465ddd9e27761'
+    oldFile: !uuid '4520080dd265df80b3b7d1a48581595710ae713f'
+  /RuoYi_CCFast/ruoyi-ui/src/views/login.vue:
+    newFile: !uuid '934a69a738eecb596b89ccce60d576d37875e1c0'
+    oldFile: !uuid 'e39f1f81bc8893a4fa0dbb2e453efed56f704d1b'
+gitCommitId: !uuid '5f3c9cf4e8fdf66c6bade560f50e931f8d52f726'
+renames: {
+  }
+revisionId: 507
