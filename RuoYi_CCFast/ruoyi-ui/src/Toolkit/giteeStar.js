@@ -8,8 +8,8 @@ import request from "@/utils/request";
 const client_id = AppConfig.client_id ;
 const client_secret = AppConfig.client_secret ;
 const owner_name = 'opencc';
-const repo_names = ['JFlow', 'ccflow',  'CCFast'];
-// const repo_names = ['JFlow', 'ccflow', 'CCFast', 'Ruoyi-CCFast'];
+// const repo_names = ['JFlow', 'ccflow',  'CCFast'];
+const repo_names = ['JFlow', 'ccflow', 'CCFast', 'Ruoyi-CCFast'];
 const  VITE_GLOB_API_URL = AppConfig.AppHost;
 
 
@@ -63,7 +63,20 @@ export async function getAccess_token(gcode) {
    }).catch(() => {});
   return token;
 }
-
+export async function getGitees() {
+  const repo_url = 'https://gitee.com/opencc/';
+  const toStar = [];
+  for (let i = 0; i < repo_names.length; i++) {
+    const repo_name = repo_names[i];
+    const item = {
+      No: i,
+      MC: repo_name,
+      Url: repo_url + repo_name,
+    };
+    toStar.push(item);
+  }
+  return toStar;
+}
 export async function checkGiteeStarred(token) {
   console.info(token)
   const repo_url = 'https://gitee.com/opencc/';
