@@ -76,7 +76,7 @@
     </div>
 
     <!-- 驰骋新建菜单对话框 -->
-    <el-dialog title="请为我们Gitee开源项目点star____驰骋商务：18660153393(Tel,WX)" :direction="direction" :visible.sync="starVisible" size="40%" >
+    <el-dialog title="感谢您体验驰骋低代码BPM，请您为我们Gitee开源项目点个star，谢谢!" :direction="direction" :visible.sync="starVisible" size="40%" >
       <template v-if="starVisible">
         <el-table
           v-loading="loading"
@@ -91,7 +91,10 @@
           </el-table-column>
         </el-table>
         <div style="padding-left: 20px">
-          <div>以上项目全部点star后，请点击重新检测！</div>
+          <div>
+            1.点star后，请点击重新检测</br>
+            <font color="red">2.商务演示，请直接联系我们:18660153393(同wx)</font>
+          </div>
           <Button style="margin-top: 10px" type="primary" @click="reCheck">重新检测</Button>
         </div>
       </template>
