@@ -3,27 +3,21 @@ branches: {
   }
 fileChange:
   /RuoYi_CCFast:
-    newFile: !uuid '898f3417a98450101ecc4bc3510ed2aed4f165ae'
-    oldFile: !uuid '9a412d9e64439edea7950ae3dbc79334871d9c42'
+    newFile: !uuid '73116c4cfe2f9919778e463acc16b74650d93c1e'
+    oldFile: !uuid '898f3417a98450101ecc4bc3510ed2aed4f165ae'
   /RuoYi_CCFast/ruoyi-ui:
-    newFile: !uuid '138629cfb19f5dcc780ea9a4d8a1dbb6a5fe6e8c'
-    oldFile: !uuid 'b09c8d97d75829615337f1d2cb0e9b79c055d478'
+    newFile: !uuid '496fc24d53fc1968c35e8b21f5b4c24e93d94dd4'
+    oldFile: !uuid '138629cfb19f5dcc780ea9a4d8a1dbb6a5fe6e8c'
   /RuoYi_CCFast/ruoyi-ui/src:
-    newFile: !uuid '75d8da4872dc875ee48869ce1b5c12b40d57ca96'
-    oldFile: !uuid 'f04a9c1c02442583b73d9acb3bf07380a1bf2a00'
-  /RuoYi_CCFast/ruoyi-ui/src/Toolkit:
-    newFile: !uuid 'b826b4ddbd844520207fca9850b210bbc4425fd7'
-    oldFile: !uuid 'd663bfbed31f6beed07f5165e5966e1a83aa87ba'
-  /RuoYi_CCFast/ruoyi-ui/src/Toolkit/giteeStar.js:
-    newFile: !uuid '679274b42a58ad2982678424cadaf0faba503dc4'
-    oldFile: !uuid '5c8664116d80f537560d38349d9845d428d93c40'
+    newFile: !uuid '454350333d7c97894f7e144b4d4c4aa2e1ccf057'
+    oldFile: !uuid '75d8da4872dc875ee48869ce1b5c12b40d57ca96'
   /RuoYi_CCFast/ruoyi-ui/src/views:
-    newFile: !uuid 'd5543281e2f9846fd9510cc54df465ddd9e27761'
-    oldFile: !uuid '4520080dd265df80b3b7d1a48581595710ae713f'
+    newFile: !uuid 'bf4ec5a3793e9f95aacc3ab2894fa7381d1653da'
+    oldFile: !uuid 'd5543281e2f9846fd9510cc54df465ddd9e27761'
   /RuoYi_CCFast/ruoyi-ui/src/views/login.vue:
-    newFile: !uuid '934a69a738eecb596b89ccce60d576d37875e1c0'
-    oldFile: !uuid 'e39f1f81bc8893a4fa0dbb2e453efed56f704d1b'
-gitCommitId: !uuid '5f3c9cf4e8fdf66c6bade560f50e931f8d52f726'
+    newFile: !uuid '59296edbd66ab6a7acfb4e8333065dcda5981f40'
+    oldFile: !uuid '934a69a738eecb596b89ccce60d576d37875e1c0'
+gitCommitId: !uuid 'cc26a460c828e4aaf856decce82dcc1a447d1a3d'
 renames: {
   }
-revisionId: 507
+revisionId: 508
