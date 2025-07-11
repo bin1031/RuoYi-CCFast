@@ -216,7 +216,6 @@ export default {
       this.handleLogin();
     },
     async newStart() {
-        let toStar =  ['JFlow', 'ccflow', 'CCFast', 'Ruoyi-CCFast'];;
         this.dataSource = await getGitees();
         this.starVisible = true;
     },
