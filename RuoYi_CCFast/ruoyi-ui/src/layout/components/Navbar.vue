@@ -173,7 +173,7 @@ export default {
       if(!src.endsWith("/")){
         src+="/";
       }
-      e.target.src =src+"default.png"; // 使用默认图片
+      e.target.src =src+"DataUser/ImgAth/default.png"; // 使用默认图片
     },
     onlineKe(){
       window.open('https://ccflow.org/Ke.html','_blank')
