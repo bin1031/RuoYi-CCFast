@@ -1,5 +1,17 @@
 [
   {
+    "classId": "GL_InfoList",
+    "pageTitle": "通知公告",
+    "className": "GL_InfoList",
+    "filePath": "src/App/CCOA/CCInfo/GL_InfoList.ts"
+  },
+  {
+    "classId": "GL_Knowledge",
+    "pageTitle": "知识库",
+    "className": "GL_Knowledge",
+    "filePath": "src/App/CCOA/KnowledgeManagement/GL_Knowledge.ts"
+  },
+  {
     "classId": "GL_Kaohe",
     "pageTitle": "考核",
     "className": "GL_Kaohe",
@@ -10,6 +22,48 @@
     "pageTitle": "GL学生Demo",
     "className": "GL_StudentHome",
     "filePath": "src/App/Demo/GL_StudentHome.ts"
+  },
+  {
+    "classId": "GL_AskFlow",
+    "pageTitle": "流程活动",
+    "className": "GL_AskFlow",
+    "filePath": "src/CCFast/CCBill/AskFlow/GL_AskFlow.ts"
+  },
+  {
+    "classId": "GL_AskFrmDtl",
+    "pageTitle": "调查详情",
+    "className": "GL_AskFrmDtl",
+    "filePath": "src/CCFast/CCBill/AskFlow/GL_AskFlowDtl.ts"
+  },
+  {
+    "classId": "GL_AskFrm",
+    "pageTitle": "调查问卷",
+    "className": "GL_AskFrm",
+    "filePath": "src/CCFast/CCBill/AskFrm/GL_AskFrm.ts"
+  },
+  {
+    "classId": "GL_AskFrmDtl",
+    "pageTitle": "调查详情",
+    "className": "GL_AskFrmDtl",
+    "filePath": "src/CCFast/CCBill/AskFrm/GL_AskFrmDtl.ts"
+  },
+  {
+    "classId": "GL_AskFrmRecent",
+    "pageTitle": "",
+    "className": "GL_AskFrmRecent",
+    "filePath": "src/CCFast/CCBill/AskFrmSetting/GL_AskFrmRecent.ts"
+  },
+  {
+    "classId": "GL_AskFrmRuning",
+    "pageTitle": "进行中",
+    "className": "GL_AskFrmRuning",
+    "filePath": "src/CCFast/CCBill/AskFrmSetting/GL_AskFrmRuning.ts"
+  },
+  {
+    "classId": "GL_AskFrmStart",
+    "pageTitle": "发起单据",
+    "className": "GL_AskFrmStart",
+    "filePath": "src/CCFast/CCBill/AskFrmSetting/GL_AskFrmStart.ts"
   },
   {
     "classId": "GL_BillDraft",
@@ -352,6 +406,12 @@
     "pageTitle": "",
     "className": "GL_System",
     "filePath": "src/WF/GenerList/GL_System.ts"
+  },
+  {
+    "classId": "GL_Draft",
+    "pageTitle": "实体Demo",
+    "className": "GL_TSClassDemo",
+    "filePath": "src/WF/GenerList/GL_TSClassDemo.ts"
   },
   {
     "classId": "GL_TaskPoolApply",

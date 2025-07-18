@@ -10,7 +10,11 @@ public enum FlowRunWay
 	 手工启动
 	*/
 	HandWork(0),
-	/** 
+	//微信-单次发起
+	WeChatStartOne(10),
+	//微信-多次发起
+	WeChatStartMore(11),
+	/**
 	 指定人员按时启动
 	*/
 	SpecEmp(1),

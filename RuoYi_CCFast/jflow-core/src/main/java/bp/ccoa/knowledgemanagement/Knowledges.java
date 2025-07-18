@@ -6,6 +6,8 @@ import bp.en.*;
 import bp.port.*;
 import bp.sys.*;
 import bp.difference.*;
+import bp.wf.GenerWorkFlowAttr;
+
 import java.util.*;
 
 /**
@@ -15,6 +17,7 @@ public class Knowledges extends EntitiesNoName
 {
 
 		///#region 查询.
+
 	/**
 	 所有的知识管理
 
@@ -26,6 +29,8 @@ public class Knowledges extends EntitiesNoName
 		Knowledges ens = new Knowledges();
 
 		QueryObject qo = new QueryObject(ens);
+		//qo.AddWhere(KnowledgeAttr.KnowledgeNo, bp.difference.handler.DirectoryPageBase.GetRequestVal("KnowledgeNo"));
+
 		//  qo.addLeftBracket();
 		//qo.AddWhere(KnowledgeAttr.KnowledgeSta, 0);
 

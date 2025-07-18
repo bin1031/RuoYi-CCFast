@@ -50,9 +50,9 @@ public class SQLApp {
 
 		// 审核计划管理 级联赋值
 		case "App_ProductExaminePlan":
-			return "SELECT No,KHBM as 客户编码,KHMC as 客户名称,CPLX as 产品, LJH as 零件号,LJMC as 零件名称 FROM QMS_ProductCustomerGroup";
+			return "SELECT No,KHBM as 客户编码,KHMC as 客户名称,CPLX as 产品, LJH as 零件号,LJMC as 零件名称,ZDYLJMC AS 自定义零件名称 FROM QMS_ProductCustomerGroup";
 		case "App_ProductExaminePlanFull":
-			return "select KHBM, KHMC,CPLX, LJH, LJMC from QMS_ProductCustomerGroup where No = '" + key + "'";
+			return "select KHBM, KHMC,CPLX, LJH, LJMC, ZDYLJMC from QMS_ProductCustomerGroup where No = '" + key + "'";
 
 		// 获取人员
 		case "App_User_Info":

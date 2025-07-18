@@ -1,0 +1,1 @@
+import{ac as o,ad as r}from"./entry/index-Bji4p783-1752833097746.js";import"./vue-Csu46N3s.js";import"./antd-B3yMtpc6.js";class a extends o{constructor(t,s){super(t,s)}get PK(){return"NodeID"}get PKVal(){return this.NodeID}get NodeID(){return this.GetValIntByKey("NodeID")}set NodeID(t){this.SetValByKey("NodeID",t)}}class I extends r{}export{I as EntitiesNodeID,a as EntityNodeID};

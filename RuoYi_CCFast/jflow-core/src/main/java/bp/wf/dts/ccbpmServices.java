@@ -61,6 +61,10 @@ public class ccbpmServices extends Method
 		//扫描消息表,想外发送消息.
 		DoSendMsg();
 
+		//执行自定义自动任务
+		AutoTask_DTS aotu = new AutoTask_DTS();
+		aotu.Do();
+
 		//扫描逾期流程数据，处理逾期流程.
 		DTS_DealDeferredWork en = new DTS_DealDeferredWork();
 		en.Do();

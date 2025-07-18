@@ -1,5 +1,7 @@
 package bp.wf.httphandler;
 
+import bp.ccbill.FrmBill;
+import bp.ccbill.FrmEntityNoName;
 import bp.da.*;
 import bp.difference.handler.CommonFileUtils;
 import bp.sys.*;
@@ -149,8 +151,16 @@ public class WF_Admin_Template extends bp.difference.handler.DirectoryPageBase
 			}
 			md = CCFormAPI.Template_LoadXmlTemplateAsSpecFrmID(frmID, ds, frmSort); // MapData.ImpMapData(ds);
 		}
-
-		return "执行成功.";
+		if(md.getEntityType() == EntityType.FrmBill){
+			FrmBill frmBill = new FrmBill(md.getNo());
+			frmBill.CheckEnityTypeAttrsFor_Bill();
+		}
+		else if(md.getEntityType() == EntityType.FrmEntityNoName){
+			FrmEntityNoName frmEntityNoName = new FrmEntityNoName(md.getNo());
+			frmEntityNoName.CheckEnityTypeAttrsFor_EntityNoName();
+		}
+		else md.RepairMap();
+		return bp.tools.Json.ToJson(md.ToDataTableField());
 	}
 
 	/** 

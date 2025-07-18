@@ -40,9 +40,9 @@ public class Excel2PdfUtil {
 
 
     /**
-     * word 转 pdf 生成至指定路径，pdf为空则上传至word同级目录
+     * Excel转 pdf 生成至指定路径，pdf为空则上传至word同级目录
      *
-     * @param excelPath word文件路径
+     * @param excelPath excel文件路径
      * @param pdfPath  pdf文件路径
      */
     public static void excelConvertPdfFile(String excelPath, String pdfPath) {

@@ -14,6 +14,9 @@ public class MvcConfig implements WebMvcConfigurer {
      **/
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
+        registry.addResourceHandler("/**") // 你可以自定义路径
+                .addResourceLocations("classpath:/"); // 自定义静态资源目录
+
         if(SystemConfig.isJarRun()==false)
             return;
         String webPath = SystemConfig.getPhysicalPath();
@@ -58,7 +61,7 @@ public class MvcConfig implements WebMvcConfigurer {
         if (!file.exists()) {
             file.mkdirs();
         }
-        System.out.println("静态资源处理：" + webPath + "/DataUser/");
+
         registry.addResourceHandler("/DataUser/Siganture/**").addResourceLocations("file:" + webPath + "/DataUser/Siganture/");
         registry.addResourceHandler("/DataUser/UploadFile/**").addResourceLocations("file:" + webPath + "/DataUser/UploadFile/");
         registry.addResourceHandler("/DataUser/CyclostyleFile/**").addResourceLocations("file:" + webPath + "/DataUser/CyclostyleFile/");

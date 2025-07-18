@@ -1,0 +1,18 @@
+var p=Object.defineProperty;var h=(r,e,t)=>e in r?p(r,e,{enumerable:!0,configurable:!0,writable:!0,value:t}):r[e]=t;var d=(r,e,t)=>h(r,typeof e!="symbol"?e+"":e,t);var i=(r,e,t)=>new Promise((s,l)=>{var f=n=>{try{o(t.next(n))}catch(u){l(u)}},T=n=>{try{o(t.throw(n))}catch(u){l(u)}},o=n=>n.done?s(n.value):Promise.resolve(n.value).then(f,T);o((t=t.apply(r,e)).next())});import{n as S,U as g,h as B,i as D,j as G,H as M,m as _}from"./entry/index-Bji4p783-1752833097746.js";import{PageBaseGroupEdit as c}from"./PageBaseGroupEdit-D0kIewRS.js";class A extends c{constructor(){super("GPE_Welcome");d(this,"Desc0",`
+  #### 帮助
+  - 用户保存后，提示的信息.
+  - 比如: 欢迎您参与调查.
+  #### 效果图
+  - 
+ `);d(this,"Desc1",`
+  #### 帮助
+  - 需要接受协议才能进入.
+  #### 效果图
+  - 
+ `);this.PageTitle="欢迎词"}AfterSave(t,s){if(t==s)return null}BtnClick(t,s,l){}Init(){this.entity=new a,this.KeyOfEn="WelcomeModel",this.AddGroup("A","欢迎词"),this.Blank("0","无欢迎词,直接进入","直接进入askFrm."),this.SingleRichTxt("1","欢迎词信息","WelcomeDoc","请输入欢迎的信息",this.Desc0),this.SingleRichTxt("2","接受协议","WelcomeDoc","请输入协议内容",this.Desc1),this.SingleRichTxt("3","需要支付费用","WelcomeDoc","请输入欢迎的信息",this.HelpUn)}}const R=Object.freeze(Object.defineProperty({__proto__:null,GPE_Welcome:A},Symbol.toStringTag,{value:"Module"}));class m extends c{constructor(){super("GPE_SaveAfterTodo");d(this,"Desc0",`
+  #### 帮助
+  - 用户保存后，提示的信息.
+  - 比如: 感谢您的参与!!!
+  #### 效果图
+  - 
+ `);this.PageTitle="保存后做什么?"}AfterSave(t,s){if(t==s)return null}BtnClick(t,s,l){}Init(){this.entity=new a,this.KeyOfEn="SaveAfterTodo",this.AddGroup("A","处理方式"),this.SingleRichTxt("0","提示信息","SaveAfterDoc","请输入提示的信息",this.Desc0)}}const I=Object.freeze(Object.defineProperty({__proto__:null,GPE_SaveAfterTodo:m},Symbol.toStringTag,{value:"Module"}));class a extends S{constructor(e){super("TS.CCBill.GenerAskFrm"),this.setPKVal(e)}get HisUAC(){const e=new g;return e.IsDelete=!0,e.IsUpdate=!0,e.IsInsert=!0,e}get EnMap(){const e=new B("Frm_GenerAskFrm","调查问卷");e.AddGroupAttr("基本设置"),e.AddMyPK(),e.AddTBString("FrmID",null,"单据ID",!0,!0,0,100,10),e.AddTBString("FrmName",null,"单据名称",!0,!0,0,200,10),e.AddTBString("AskFrmModel",null,"类型",!0,!0,0,30,10),e.AddTBString("Title",null,"问卷标题",!0,!1,0,200,10),e.AddDDLSysEnum("AskFrmSta",0,"状态",!1,!1,"AskFrmSta","@0=设计中@1=运行中@2=已完成"),e.AddTBString("SaveAfterTodo",null,"保存之后的处理",!1,!1,0,100,100,!0),e.AddTBString("SaveAfterDoc",null,"处理内容",!1,!1,0,100,100,!0),e.AddTBInt("WelcomeModel",0,"欢迎词模式",!1,!1,!1),e.AddTBString("WelcomeDoc",null,"欢迎词",!1,!1,0,100,100,!0),e.AddTBDateTime("DTFrom",null,"日期从",!0,!1),e.AddTBDateTime("DTTo",null,"到",!0,!1),e.AddGroupAttr("运行数据"),e.AddTBInt("NumRelEmp",0,"下发人数",!0,!0),e.AddTBInt("NumVisite",0,"访问人数",!0,!0),e.AddTBInt("NumSubmit",0,"提交人数",!0,!0),e.AddTBFloat("AvgCent",0,"平均分值",!0,!0),e.AddGroupAttr("系统信息"),e.AddTBDateTime("RDT",null,"记录日期",!0,!0),e.AddTBString("RecNo",null,"记录人",!1,!1,0,200,150),e.AddTBString("RecName",null,"记录人名称",!0,!0,0,200,150),e.AddGroupMethod("问卷设置"),e.AddRM_GPE(new A,"icon-drop"),e.AddRM_GPE(new m,"icon-drop"),e.AddGroupMethod("分享方式");const t=new D;return t.Title="微信二维码",t.ClassMethod="WXQRCode",t.RefMethodType=G.Func,t.IsCanBatch=!1,t.IsForEns=!1,e.AddRefMethod(t),e.AddTBAtParas(500),this._enMap=e,this._enMap}WXQRCode(){return i(this,null,function*(){const e=new M("BP.CCBill.AskFrm.HttpHandlerFrmAsk");return e.AddPara("MyPK",this.MyPK),e.AddPara("WebUrl","http://127.0.0.1"),yield e.DoMethodReturnString("GenerAskFrm_WXQRCode_Gener")})}}class P extends _{get GetNewEntity(){return new a}constructor(){super()}}const k=Object.freeze(Object.defineProperty({__proto__:null,GenerAskFrm:a,GenerAskFrms:P},Symbol.toStringTag,{value:"Module"}));export{P as G,a,A as b,m as c,R as d,I as e,k as f};

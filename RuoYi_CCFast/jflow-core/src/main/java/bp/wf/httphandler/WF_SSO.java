@@ -5,7 +5,13 @@ import java.io.IOException;
 import java.util.*;
 
 import bp.da.*;
+import bp.difference.SystemConfig;
+import bp.port.Emp;
+import bp.port.EmpAttr;
+import bp.tools.MD5Utill;
 import bp.web.*;
+import bp.wf.Dev2Interface;
+import net.sf.json.JSONObject;
 import org.dom4j.Document;
 import org.dom4j.Element;
 import org.dom4j.io.SAXReader;
@@ -115,6 +121,81 @@ public class WF_SSO extends bp.difference.handler.DirectoryPageBase
         ht.put("code", 200);
         ht.put("LogoutUrl", logoutUrl);
         return bp.tools.Json.ToJson(ht);
+    }
+
+    /**
+     *  验签自动登录
+     *    1.User       登录账号
+     *    timestamp    时间戳 (毫秒时间戳)
+     *                   注意： 会有时效校验：不能超过1分钟
+     *    sign         加签值
+     *                   注意： 需双方约定好秘钥值
+     *                   组合： User_timestamp
+     *                   取值：MD5根据秘钥对组合进行加密
+     * @return
+     * @throws Exception
+     */
+    public String SSO_SignLogin()
+    {
+        String User = this.GetRequestVal("User");
+        String timestamp = this.GetRequestVal("timestamp");
+        String sign = this.GetRequestVal("sign");
+        try
+        {
+            Boolean ck=checkSign(User,Long.parseLong(timestamp),sign);
+            if(!ck){
+                return "err@验签错误";
+            }
+            Emp emp = new Emp();
+            //判断帐号
+            if (emp.IsExit(EmpAttr.No, User))
+            {
+                String userToken = "";
+                Dev2Interface.Port_Login(emp.getNo());
+                userToken = Dev2Interface.Port_GenerToken(emp.getNo());
+                return userToken;
+            }
+        }
+        catch (Exception ex)
+        {
+            return "err@获取用户出错" + ex.getMessage();
+        }
+        return "err@无此用户:" + User;
+    }
+    /**
+     * 签名认证
+     * @return
+     */
+    private  Boolean checkSign(String User,Long timestamp, String sign){
+        try {
+            //加密key,双方定义好
+            String localKey = SystemConfig.GetValByKey("PrivateKey", "DiGuaDiGua,IamCCBPM");
+            //签名
+            Long timesNow = System.currentTimeMillis();
+            //获取当前分钟数
+            Long mins = (timesNow - timestamp) / (1000 * 60);
+            if (mins > 1) {
+                return false;
+            }
+            String signStr = User + "_" + timestamp;
+            String signMD5 = MD5Utill.HmacMd5Encode(signStr, localKey);
+            //签名判断
+            if (!signMD5.equals(sign)) {
+                return false;
+            }
+        }catch (Exception e){
+            return false;
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        Long timesNow = System.currentTimeMillis();
+        System.out.println(timesNow);
+        String localKey = "DiGuaDiGua,IamCCBPM";
+        String signStr = "admin" + "_" + timesNow;
+        String signMD5 = MD5Utill.HmacMd5Encode(signStr, localKey);
+        System.out.println(signMD5);
     }
 }
 

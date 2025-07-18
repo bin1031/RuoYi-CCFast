@@ -317,6 +317,17 @@ public class DBLoad
 
 	}
 
+	public static boolean isRowEmpty(Row row) {
+		if (row == null) return true;
+		for (int c = row.getFirstCellNum();  c < row.getLastCellNum();  c++) {
+			Cell cell = row.getCell(c);
+			if (cell != null && cell.getCellType()  != CellType.BLANK) {
+				return false;
+			}
+		}
+		return true;
+	}
+
 	@SuppressWarnings("resource")
 	public static DataTable GetTableByExt(InputStream is) throws IOException {
 		DataTable Tb = new DataTable("Tb");
@@ -394,7 +405,7 @@ public class DBLoad
 		    for (int j = 0; j < row_size; j++)
 			{
 				Row row = sheet.getRow(j);
-				if (row == null)
+				if (row == null || isRowEmpty(row))
 				{
 					continue;
 				}

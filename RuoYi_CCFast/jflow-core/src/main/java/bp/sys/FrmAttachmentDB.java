@@ -652,7 +652,7 @@ public class FrmAttachmentDB extends EntityMyPK {
                     MinioUtil minioUtil = MinioUtil.getInstance();
                     Instant instant = Instant.now();
                     long timestamp = instant.toEpochMilli();// 获取当前时间戳（毫秒）
-                    String objectName = this.getFrmID() + "/" + this.getRefPKVal() + "/" + timestamp + "_" + this.getFileName();
+                    String objectName =  this.getFrmID() + "/" + this.getRefPKVal() + "/" + timestamp + "_" + this.getFileName();
                     minioUtil.uploadObject(objectName, Files.readAllBytes(Paths.get(fileFullPath)), contentType);
                     this.setFileFullName(objectName);
                     break;

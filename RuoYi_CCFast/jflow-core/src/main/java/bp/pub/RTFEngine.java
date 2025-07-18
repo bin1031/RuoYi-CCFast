@@ -279,9 +279,17 @@ public class RTFEngine
 		return "";
 	}
 	private GenerWorkFlow GetGenerWorkFlow() throws Exception {
-		long workID = this.HisGEEntity.GetValInt64ByKey("OID");
-		// 获取人员信息
+		long workID = this.HisGEEntity.GetValInt64ByKey("WorkIDOfFlow");
 		GenerWorkFlow gwf = new GenerWorkFlow();
+		if (workID != 0) {
+			gwf.setWorkID(workID);
+			int count = gwf.RetrieveFromDBSources();
+			if(count != 0)
+				return gwf;
+		}
+		workID = this.HisGEEntity.GetValInt64ByKey("OID");
+		// 获取人员信息
+
 		gwf.setWorkID(workID);
 		int count = gwf.RetrieveFromDBSources();
 		if (count == 0) {
@@ -366,7 +374,11 @@ public class RTFEngine
 				table.append(escapeRtf(dr.getValue("NDFromT").toString())).append("\\cell\n");
 				String checkMsg = dr.getValue("Msg") == null ? "" : dr.getValue("Msg").toString();
 				if(checkMsg.contains("WorkCheck@")){
-					checkMsg = checkMsg.split("WorkCheck@")[1];
+					checkMsg = "";
+					String [] checkMsgs = checkMsg.split("WorkCheck@");
+					if(checkMsgs.length > 1){
+						checkMsg = checkMsgs[1];
+					}
 				}
 				table.append(escapeRtf(checkMsg)).append("\\cell\n");
 				table.append(escapeRtf(dr.getValue("ActionTypeText").toString())).append("\\cell\n");

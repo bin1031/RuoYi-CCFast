@@ -3052,12 +3052,14 @@ public class Dev2Interface
 		billNo = billNo.replace("{YY}", DataType.getCurrentDateByFormart("yy"));
 
 		billNo = billNo.replace("{MM}", DataType.getCurrentDateByFormart("MM"));
-		billNo = billNo.replace("{mm}", DataType.getCurrentDateByFormart("MM"));
+		billNo = billNo.replace("{mm}", DataType.getCurrentDateByFormart("mm"));
 
 		billNo = billNo.replace("{DD}", DateUtils.format(new Date(), "DD"));
 		billNo = billNo.replace("{dd}", DateUtils.format(new Date(), "dd"));
 		billNo = billNo.replace("{HH}", DateUtils.format(new Date(), "HH"));
 		billNo = billNo.replace("{hh}", DateUtils.format(new Date(), "hh"));
+		billNo = billNo.replace("{ss}", DateUtils.format(new Date(), "ss"));
+		billNo = billNo.replace("{SSS}", DateUtils.format(new Date(), "SSS"));
 
 		billNo = billNo.replace("{LSH}", workid);
 		billNo = billNo.replace("{WorkID}", workid);

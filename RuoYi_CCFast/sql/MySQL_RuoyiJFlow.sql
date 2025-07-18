@@ -40255,7 +40255,7 @@ CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_deptstation` AS sel
 -- View structure for port_emp
 -- ----------------------------
 DROP VIEW IF EXISTS `port_emp`;
-CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_emp` AS select `u`.`user_name` AS `UserID`,`u`.`user_name` AS `No`,`u`.`nick_name` AS `Name`,`u`.`password` AS `Pass`,concat(`u`.`dept_id`,'') AS `FK_Dept`,'' AS `SID`,`u`.`phonenumber` AS `Tel`,`u`.`email` AS `Email`,'' AS `PinYin`,'' AS `SignType`,'' AS `Idx`,'' AS `UserType`,'' AS `OrgNo`,'' AS `Token`,`u`.`under_leader` AS `Leader`,`u`.`under_leaderName` AS `LeaderName`,'0' AS `EmpSta`,'' AS `OpenID` from `sys_user` `u` where ((`u`.`status` = 0) and (`u`.`del_flag` = 0));
+CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_emp` AS select `u`.`user_name` AS `UserID`,`u`.`user_name` AS `No`,`u`.`nick_name` AS `Name`,`u`.`password` AS `Pass`,concat(`u`.`dept_id`,'') AS `FK_Dept`,'' AS `AtPara`,'' AS `SID`,`u`.`phonenumber` AS `Tel`,`u`.`email` AS `Email`,'' AS `PinYin`,'' AS `SignType`,'' AS `Idx`,'' AS `UserType`,'' AS `OrgNo`,'' AS `Token`,`u`.`under_leader` AS `Leader`,`u`.`under_leaderName` AS `LeaderName`,'0' AS `EmpSta`,'' AS `OpenID` from `sys_user` `u` where ((`u`.`status` = 0) and (`u`.`del_flag` = 0));
 
 -- ----------------------------
 -- View structure for port_station

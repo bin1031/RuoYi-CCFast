@@ -48,6 +48,13 @@ public class Knowledge extends EntityNoName
 		this.SetValByKey(KnowledgeAttr.RDT, value);
 	}
 
+	public final String getKnowledgeNo()  {
+		return this.GetValStrByKey(KnowledgeAttr.KnowledgeNo);
+	}
+	public final void setKnowledgeNo(String value)  {
+		this.SetValByKey(KnowledgeAttr.KnowledgeNo, value);
+	}
+
 	/** 
 	 权限控制
 	*/
@@ -87,7 +94,7 @@ public class Knowledge extends EntityNoName
 
 		map.AddTBStringPK(KnowledgeAttr.No, null, "编号", false, false, 0, 50, 10);
 		map.AddTBString(KnowledgeAttr.Name, null, "名称", true, true, 0, 500, 10);
-
+		map.AddTBString(KnowledgeAttr.KnowledgeNo, null, "知识点", true, true, 0, 500, 10);
 		map.AddTBString(KnowledgeAttr.ImgUrl, null, "路径", true, true, 0, 500, 10);
 		map.AddTBString(KnowledgeAttr.Title, null, "标题", true, true, 0, 4000, 10);
 		map.AddTBString(KnowledgeAttr.Docs, null, "描述", true, true, 0, 4000, 10);
@@ -139,7 +146,7 @@ public class Knowledge extends EntityNoName
 		en.DirectInsert();
 
 		en = new KMTree();
-		en.setName("目录1");
+		en.setName("项目类");
 		en.setParentNo(this.getNo());
 		en.setKnowledgeNo(this.getNo());
 		en.Insert();
@@ -158,7 +165,7 @@ public class Knowledge extends EntityNoName
 
 
 		en = new KMTree();
-		en.setName("目录2");
+		en.setName("公文类");
 		en.setParentNo(this.getNo());
 		en.setKnowledgeNo(this.getNo());
 		en.Insert();

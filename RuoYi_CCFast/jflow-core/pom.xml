@@ -76,6 +76,12 @@
 				</exclusion>
 			</exclusions>
 		</dependency>
+		<!--   发送邮件 、outlook日历    -->
+		<dependency>
+			<groupId>com.microsoft.ews-java-api</groupId>
+			<artifactId>ews-java-api</artifactId>
+			<version>2.0</version>
+		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-jdbc</artifactId>

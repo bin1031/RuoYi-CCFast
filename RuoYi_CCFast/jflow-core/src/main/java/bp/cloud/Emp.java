@@ -205,6 +205,7 @@ public class Emp extends EntityNoName
 		//map.AddTBString(EmpAttr.OrgNo, null, "OrgNo", false, false, 0, 36, 36);
 		map.AddTBString(EmpAttr.OrgName, null, "OrgName", false, false, 0, 36, 36);
 		map.AddTBInt(EmpAttr.Idx, 0, "序号", true, false);
+		map.AddTBString(bp.port.EmpAttr.AtPara, null, "参数记录", false, true, 0, 50, 50);
 
 			///#endregion 字段
 

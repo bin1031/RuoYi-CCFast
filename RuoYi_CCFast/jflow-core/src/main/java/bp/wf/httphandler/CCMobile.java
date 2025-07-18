@@ -7,6 +7,7 @@ import bp.sys.*;
 import bp.sys.base.Glo;
 import bp.tools.AesEncodeUtil;
 import bp.tools.HttpClientUtil;
+import bp.tools.Json;
 import bp.web.*;
 import bp.port.*;
 import bp.en.*;
@@ -252,14 +253,25 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 			}
 			// 如果存在，校验是否有效
 			String accessToken = tokenJson.getString("access_token");
+			String token;
 			if(!this.VerifyACK(accessToken, openid)){
 				//刷新token
-				String rt = tokenJson.getString("refresh_token");
-				this.RefreshACK(rt, no);
+				token = tokenJson.getString("refresh_token");
+				JSONObject jsonObject = this.RefreshACK(token);
+				bp.wf.port.User user = new bp.wf.port.User();
+				user.setNo(no);
+				user.setToken(jsonObject.getString("access_token"));
+				user.setOpenID2(jsonObject.getString("openid"));
+				user.SetValByKey("RefreshToken", jsonObject.getString("refresh_token"));
+				if (user.RetrieveFromDBSources() != 0) {
+					user.Update();
+				} else {
+					user.Insert();
+				}
 			}
 			//执行登录
 			bp.wf.Dev2Interface.Port_Login(no);
-			String token = Dev2Interface.Port_GenerToken();
+			token = Dev2Interface.Port_GenerToken();
 			ht.put("code", 200);
 			ht.put("msg", "校验通过，进入首页");
 			ht.put("data", token);
@@ -396,9 +408,8 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 	 * 刷新access_token
 	 *
 	 * @param refreshToken
-	 * @param pkval
 	 */
-	private void RefreshACK(String refreshToken, String pkval) throws Exception {
+	private JSONObject RefreshACK(String refreshToken) throws Exception {
 		String appid = SystemConfig.getWXGZH_Appid();
 		String ackUrl = "https://api.weixin.qq.com/sns/oauth2/refresh_token?appid=" + appid + "&grant_type=refresh_token" +
 				"&refresh_token=" + refreshToken;
@@ -411,24 +422,8 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 			String queryerr = "https://developers.weixin.qq.com/doc/offiaccount/Getting_Started/Global_Return_Code.html";
 			throw  new RuntimeException("err@刷新access_token出现错误，错误码[" + errcode + "]，错误信息[" +
 					errmsg + "]，您可以在[" + queryerr + "]地址查询错误原因。");
-		}
-
-		String accessToken = tokenJson.getString("access_token");
-		//int expiresIn = tokenJson.getInt("expires_in");
-		String rt = tokenJson.getString("refresh_token");
-		String openid = tokenJson.getString("openid");
-		//String scope = tokenJson.getString("scope");
-
-		//保存至Port_User
-		bp.wf.port.User user = new bp.wf.port.User();
-		user.setNo(pkval);
-		user.setToken(accessToken);
-		user.setOpenID2(openid);
-		user.SetValByKey(UserAttr.RefreshToken, rt);
-		if (user.RetrieveFromDBSources() != 0){
-			user.Update();
-		}else {
-			user.Insert();
+		} else {
+			return tokenJson;
 		}
 	}
 
@@ -449,6 +444,224 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 			return false;
 		}
 		return true;
+	}
+
+	public final String WeChatStartFlow_GetFlowIntro() {
+		String flowNo = this.GetRequestVal("FlowNo");
+		Hashtable<String, Object> ht = new Hashtable();
+
+		try {
+			Flow flow = new Flow(flowNo);
+			FlowRunWay flowRunWay = flow.getHisFlowRunWay();
+			if (flowRunWay != FlowRunWay.WeChatStartOne && flowRunWay != FlowRunWay.WeChatStartMore) {
+				ht.put("code", 500);
+				ht.put("msg", "当前流程启动类型不属于[ 微信-单次发起 ]或[ 微信-多次发起 ]");
+			} else {
+				ht.put("code", 200);
+				ht.put("data", flow.getRunObj());
+			}
+
+			return Json.ToJson(ht);
+		} catch (Exception var5) {
+			Exception e = var5;
+			if (e.getMessage() != null) {
+				ht.put("msg", e.getMessage());
+			}
+
+			ht.put("code", 500);
+			return Json.ToJson(ht);
+		}
+	}
+
+	public final String WeChat_StartFlow() {
+		String flowNo = this.GetRequestVal("FlowNo");
+		Hashtable<String, Object> ht = new Hashtable();
+		try {
+			Flow flow = new Flow(flowNo);
+			FlowRunWay flowRunWay = flow.getHisFlowRunWay();
+			long workId;
+			switch (flowRunWay) {
+				case WeChatStartOne:
+					GenerWorkFlows generWorkFlows = new GenerWorkFlows();
+					generWorkFlows.Retrieve("FK_Flow", flowNo, "Starter", WebUser.getNo());
+					if (generWorkFlows.isEmpty()) {
+						workId = Dev2Interface.Node_CreateBlankWork(flowNo);
+						ht.put("msg", "/MyFlow?FlowNo=" + flowNo + "&WorkID=" + workId);
+					} else {
+						workId = generWorkFlows.get(0).GetValInt64ByKey("WorkID");
+						ht.put("msg", "/MyView?FlowNo=" + flowNo + "&WorkID=" + workId);
+					}
+					break;
+				case WeChatStartMore:
+					workId = Dev2Interface.Node_CreateBlankWork(flowNo);
+					ht.put("msg", "/MyFlow?FlowNo=" + flowNo + "&WorkID=" + workId);
+					break;
+				default:
+					throw new RuntimeException("未判断的流程启动类型:" + flowRunWay.getValue());
+			}
+			ht.put("code", 200);
+			return Json.ToJson(ht);
+		} catch (Exception e) {
+            if (e.getMessage() != null) {
+				ht.put("msg", e.getMessage());
+			}
+
+			ht.put("code", 500);
+			return Json.ToJson(ht);
+		}
+	}
+
+	private boolean VerifyOpenId(String openid) {
+		String dbVarStr = SystemConfig.getAppCenterDBVarStr();
+		Paras ps = new Paras();
+		ps.SQL = "SELECT COUNT(No) FROM Port_Emp WHERE OpenID = " + dbVarStr + "OpenID";
+		ps.Add("OpenID", openid);
+		int i = DBAccess.RunSQLReturnValInt(ps);
+		return i != 0;
+	}
+
+	public final String WeChatStartFlow_Login() {
+		String userNo = this.GetRequestVal("TB_No");
+		String pass = this.GetRequestVal("TB_Pass");
+		Hashtable<String, Object> ht = new Hashtable();
+		try {
+			pass = pass.trim();
+			Emp emp = new Emp();
+			emp.setUserID(userNo);
+			//是否存在用户
+			boolean isExist = emp.RetrieveFromDBSources() != 0;
+			if (!isExist && DBAccess.IsExitsTableCol("Port_Emp", "Tel"))
+			{
+				Paras ps = new Paras();
+				ps.SQL = "SELECT No FROM Port_Emp WHERE Tel=" + SystemConfig.getAppCenterDBVarStr() + "Tel";
+				ps.Add("Tel", userNo, false);
+				String no = DBAccess.RunSQLReturnStringIsNull(ps, null);
+				if (DataType.IsNullOrEmpty(no) == false)
+				{
+					emp.setNo(no);
+					if (emp.RetrieveFromDBSources() != 0)
+					{
+						isExist = true;
+					}
+				}
+			}
+
+			if (!isExist)
+			{
+				ht.put("code", 500);
+				ht.put("msg", "您输入的账号或密码不正确，请确认后重试.");
+				ht.put("data", "");
+				return Json.ToJson(ht);
+			}
+
+//			if (emp.EmpSta.equals("1")) {
+//				ht.put("code", 403);
+//				ht.put("msg", "用户[" + empNo + "," + empName + "]禁止登录.");
+//				ht.put("data", "");
+//				return Json.ToJson(ht);
+//			}
+
+			//校验密码
+			if (!emp.CheckPass(pass))
+			{
+				ht.put("code", 500);
+				ht.put("msg", "您输入的账号或密码不正确，请确认后重试.");
+				ht.put("data", "");
+				return Json.ToJson(ht);
+			}
+
+			Dev2Interface.Port_Login(emp.getNo());
+			String token = Dev2Interface.Port_GenerToken("Mobile");
+			ht.put("code", 200);
+			ht.put("data", token);
+			ht.put("msg", "用户[" + emp.getNo() + "," + emp.getName() + "]，欢迎登录");
+			return Json.ToJson(ht);
+		}catch (Exception e) {
+			Log.DebugWriteError(e);
+			ht.put("code", 500);
+			ht.put("msg", Log.getStackTraceInfo(e));
+			return Json.ToJson(ht);
+		}
+	}
+
+	public final String WeChatStartFlow_UserRegister() {
+		String no = this.GetRequestVal("TB_No"); // 账号
+		String name = this.GetRequestVal("TB_Name"); // 姓名
+		String phone = this.GetRequestVal("TB_Phone"); // 电话
+		Hashtable<String, Object> ht = new Hashtable();
+
+		try {
+			bp.wf.weixin.Emp emp = new bp.wf.weixin.Emp();
+			emp.setNo(no);
+			if(emp.RetrieveFromDBSources() != 0){
+				ht.put("code", 405);
+				ht.put("msg", "此账号已存在.");
+				return Json.ToJson(ht);
+			}
+			emp.setName(name);
+			emp.setTel(phone);
+			emp.setDeptNo(SystemConfig.getDefaultGustDept());
+			emp.Insert();
+			ht.put("code", 200);
+			ht.put("msg", "用户[" + no + "," + name + "]，注册成功");
+			return Json.ToJson(ht);
+		} catch (Exception e) {
+			if (e.getMessage() != null) {
+				ht.put("msg", e.getMessage());
+			}
+			ht.put("code", 500);
+			ht.put("data", e.toString());
+			return Json.ToJson(ht);
+		}
+	}
+
+	public final String WeChatStartFlow_CheckOpenId(){
+		String code = this.GetRequestVal("Code");
+		Hashtable<String, Object> ht = new Hashtable();
+
+		try {
+			JSONObject tokenJson = this.CodeChangeACK(code);
+			String openid = tokenJson.getString("openid");
+			if (!this.VerifyOpenId(openid)) {
+				ht.put("code", 404);
+				ht.put("msg", "未匹配到OpenId，请您注册用户");
+				ht.put("data", "");
+				return Json.ToJson(ht);
+			}
+
+			String dbVarStr = SystemConfig.getAppCenterDBVarStr();
+			Paras ps = new Paras();
+			ps.SQL = "SELECT No,Name,EmpSta FROM Port_Emp WHERE OpenID = " + dbVarStr + "OpenID";
+			ps.Add("OpenID", openid);
+			DataTable dt = DBAccess.RunSQLReturnTable(ps);
+			if (dt.Rows.isEmpty()) {
+				ht.put("code", 500);
+				ht.put("msg", "执行[" + ps.getSQLNoPara() + "]找不到人员");
+				ht.put("data", "");
+				return Json.ToJson(ht);
+			}
+
+			String empSta = dt.Rows.get(0).getValue("EmpSta").toString();
+			String empNo = dt.Rows.get(0).getValue("No").toString();
+			if (empSta.equals("1")) {
+				ht.put("code", 403);
+				ht.put("msg", "用户" + empNo + "禁止登录");
+				ht.put("data", "");
+				return Json.ToJson(ht);
+			}
+
+			Dev2Interface.Port_Login(empNo);
+			String token = Dev2Interface.Port_GenerToken();
+			ht.put("code", 200);
+			ht.put("data", token);
+			ht.put("msg", "用户" + empNo + "，欢迎登录");
+			return Json.ToJson(ht);
+		}catch (Exception e) {
+			Log.DebugWriteError(e);
+			ht.put("code", 500);
+			ht.put("msg", Log.getStackTraceInfo(e));
+			return Json.ToJson(ht);
+		}
 	}
 
 	public final String Login_SubmitSingle() throws Exception {
@@ -1298,6 +1511,7 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 			}
 			return ERROR_USER_VALIDATION_FAILED + "，用户[" + userIdValue + "] 不存在";
 		} catch (Exception ex) {
+			bp.da.Log.DebugWriteError(ex);
 			bp.da.Log.DebugWriteError(ex.getMessage());
 			return "err@" + ex.getMessage();
 		}

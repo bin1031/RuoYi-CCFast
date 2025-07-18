@@ -1240,20 +1240,22 @@ public class Cond extends EntityMyPK
 				throw new RuntimeException("err@到达【" + this.getToNodeID() + "】方向条件设置错误,原来做方向条件的字段:" + this.getAttrNo() + ",已经不存在了.");
 			}
 			GEEntity myen  = null;
-			try{
+			FrmNode frmNode = new FrmNode(this.getNodeID(),attr.getFrmID());
+			long workID = en.GetValInt64ByKey("WorkID")!=0?en.GetValInt64ByKey("WorkID"): en.getOID();
+			if(frmNode.getWhoIsPK() == WhoIsPK.OID)
+				myen = new GEEntity(attr.getFrmID(), workID);
+			if(frmNode.getWhoIsPK()!=WhoIsPK.OID){
+				GenerWorkFlow gwf= new GenerWorkFlow(workID);
+				if(frmNode.getWhoIsPK() == WhoIsPK.FID)
+					myen = new GEEntity(attr.getFrmID(), gwf.getFID());
+				if(frmNode.getWhoIsPK() == WhoIsPK.PWorkID)
+					myen = new GEEntity(attr.getFrmID(), gwf.getPWorkID());
+			}
+			/*try{
 				myen = new GEEntity(attr.getFrmID(), en.getOID());
 			}catch(Exception ex){
-				FrmNode frmNode = new FrmNode(this.getNodeID(),attr.getFrmID());
-				if(frmNode.getWhoIsPK()!=WhoIsPK.OID){
-					GenerWorkFlow gwf= new GenerWorkFlow(en.getOID());
-					if(frmNode.getWhoIsPK() == WhoIsPK.FID)
-						myen = new GEEntity(attr.getFrmID(), gwf.getFID());
-					if(frmNode.getWhoIsPK() == WhoIsPK.PWorkID)
-						myen = new GEEntity(attr.getFrmID(), gwf.getPWorkID());
-				}else{
-					throw new RuntimeException("根据独立表单中的字段判断方向条件错误,错误原因:"+ex.getMessage());
-				}
-			}
+
+			}*/
 
 			return CheckIsPass(myen);
 		}

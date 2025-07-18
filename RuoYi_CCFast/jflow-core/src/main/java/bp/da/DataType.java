@@ -2343,6 +2343,21 @@ public class DataType {
         }
         return ht;
     }
+    public static Hashtable<String, String> stringToHashtable(String input) {
+        Hashtable<String, String> hashtable = new Hashtable<>();
+
+        // 按照分号分割字符串
+        String[] pairs = input.split(";");
+        for (String pair : pairs) {
+            // 按照等号分割键和值
+            String[] keyValue = pair.split("=");
+            if (keyValue.length == 2) {
+                hashtable.put(keyValue[0], keyValue[1]);
+            }
+        }
+
+        return hashtable;
+    }
     public static String HttpDownloadFile(String url, String path) throws Exception {
         URL httpUrl = new URL(url);
         HttpURLConnection conn = (HttpURLConnection) httpUrl.openConnection();

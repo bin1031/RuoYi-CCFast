@@ -64,6 +64,7 @@ public class EmpSetting extends EntityNoName
 		map.AddTBString(EmpAttr.Email, null, "邮箱", true, false, 0, 100, 132, true);
 		map.AddTBString(EmpAttr.PinYin, null, "拼音", false, false, 0, 1000, 132, false);
 		map.AddTBString(EmpAttr.OrgNo, null, "OrgNo", true, true, 0, 500, 132, false);
+		map.AddTBString(EmpAttr.AtPara, null, "参数记录", false, true, 0, 50, 50);
 
 			///#endregion 字段
 

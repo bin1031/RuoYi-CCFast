@@ -4698,6 +4698,7 @@ aaa	 @return
 		ht.put("OrgNo", WebUser.getOrgNo());
 		ht.put("OrgName", WebUser.getOrgName());
 		ht.put("IsFirstLogin", WebUser.getIsFirstLogin());
+		ht.put("IsPassWordChange", WebUser.getIsPassWordChange());
 		ht.put("Roles", WebUser.getRoles());
 		ht.put("RootNo", WebUser.getRootNo());
 		//检查是否是授权状态.

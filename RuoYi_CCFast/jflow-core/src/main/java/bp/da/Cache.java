@@ -554,7 +554,7 @@ public class Cache  implements Serializable {
             String perKey = en.toString();
 
             Attrs enAttrs = en.getEnMap().getAttrs();
-            for (Attr attr : enAttrs.convertAttrs(enAttrs)) {
+            for (Attr attr : enAttrs) {
                 Attr attrN = new Attr();
                 attrN.setKey(perKey + "." + attr.getKey());
                 if (attr.getItIsRefAttr()) {

@@ -553,7 +553,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 				log.put("userID", emp.getUserID());
 				log.put("deptText", emp.getDeptText());
 				bp.sys.base.Glo.WriteUserLog(log.toString(), "用户登录[单组织]");
-				saveLogin();
+
 				// end
 				if (gotoSystem.equals("CCFlow") == true)
 				{
@@ -579,7 +579,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 			log.put("userID", emp.getUserID());
 			log.put("deptText", emp.getDeptText());
 			bp.sys.base.Glo.WriteUserLog(log.toString(), "用户登录[单组织]");
-			saveLogin();
+
 			// end
 			return "url@Default.htm?Token=" + token + "&UserNo=" + emp.getUserID() + "&OrgNo=" + emp.getOrgNo();
 			//return "url@SelectOneOrg.htm?Token=" + token + "&UserNo=" + emp.getUserID() + "&OrgNo=" + emp.getOrgNo();
@@ -589,13 +589,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 			return "err@" + ex.getMessage();
 		}
 	}
-	private void saveLogin() throws Exception {
-//       获取登录信息.
-		UserLog en = new UserLog();
-		en.setLogFlag("登录");
-		en.Save();
-//       获取登录信息.
-	}
+
 	/**
 	 登录.
 

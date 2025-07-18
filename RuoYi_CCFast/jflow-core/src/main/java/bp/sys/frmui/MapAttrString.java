@@ -942,11 +942,14 @@ public class MapAttrString extends EntityMyPK
 				defVal="";
 			}
 
+		}else if (DataType.IsNullOrEmpty(extdefVal)==false && extdefVal.equals("DefVal"))
+		{
+
 		}else{
 			this.SetValByKey("DefVal", this.GetValByKey("ExtDefVal"));
 			defVal = extdefVal;
 		}
-		if (mymd.RetrieveFromDBSources() == 1 && attr.getDefVal().equals(defVal) == false && extdefVal.equals("SQL")==false )
+		if (mymd.RetrieveFromDBSources() == 1 && attr.getDefVal().equals(defVal) == false && extdefVal.equals("SQL")==false  && attr.getTextModel()!=2 && attr.getTextModel()!=3 )
 		{
 			DBAccess.UpdateTableColumnDefaultVal(mymd.getPTable(), attr.getField(), defVal);
 		}

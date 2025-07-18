@@ -22,7 +22,6 @@ import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
-import java.util.Base64;
 import java.util.Hashtable;
 import java.util.stream.Collectors;
 
@@ -1395,6 +1394,10 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 	*/
 	public final String Entity_Delete() throws Exception {
 		bp.sys.base.Glo.WriteEntityLog("实体数据删除");
+		DBRoles dbRoles = new DBRoles();
+		dbRoles.Retrieve(DBRoleAttr.FrmID, this.getClassID(), DBRoleAttr.DBRole, "RecDelete", DBRoleAttr.IsEnable, 1);
+		if (dbRoles.size()>0 && CheckDBRole(dbRoles) == false)
+			return "err@您没有删除的权限";
 		if (this.getPK().equals("No"))
 		{
 			TSEntityNoName en = new TSEntityNoName(this.getClassID());
@@ -1769,6 +1772,38 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 				if (WebUser.getIsAdmin() == true)
 					return true;
 			}
+			if (dbRole.getMarkID().equals("SelfOnly") == true || dbRole.getMarkID().equals("DeptLeader") == true )
+			{
+				//查询列表页不能确保删除功能
+				if(DataType.IsNullOrEmpty(this.GetRequestVal("PKVal")))
+					return true;
+				String enName = this.getEnName();
+				if(enName == null) enName = this.getClassID();
+				Entity entity = ClassFactory.GetEn(enName);
+				entity.SetValByKey(entity.getPK(),this.GetRequestVal("PKVal"));
+				entity.RetrieveFromDBSources();
+				if(dbRole.getMarkID().equals("SelfOnly")){
+					String starter = entity.GetValStringByKey("RecNo","");
+					if(DataType.IsNullOrEmpty(starter))
+						starter = entity.GetValStringByKey("Starter","");
+					if(DataType.IsNullOrEmpty(starter))
+						starter = entity.GetValStringByKey("FlowStarter","");
+					if(DataType.IsNullOrEmpty(starter)==false && starter.equals(WebUser.getNo()))
+						return true;
+					continue;
+                }
+				if (dbRole.getMarkID().equals("DeptLeader") == true)
+				{
+					String deptNo = entity.GetValStringByKey("DeptNo","");
+					String deptLeader = DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Dept WHERE No='" + deptNo + "'");
+					if (deptLeader != null && deptLeader.equals(WebUser.getNo()) == true)
+					{
+						return true;
+					}
+				}
+
+			}
+
 			//如果是部门.
 			if (dbRole.getMarkID().equals("ByDepts") == true)
 			{

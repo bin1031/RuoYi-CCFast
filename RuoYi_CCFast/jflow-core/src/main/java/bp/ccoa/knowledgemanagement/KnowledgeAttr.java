@@ -49,4 +49,11 @@ public class KnowledgeAttr extends EntityNoNameAttr
 	 记录日期
 	*/
 	public static final String RDT = "RDT";
+
+	/**
+	 * 关联关系
+	 * 知识点
+	 */
+
+	public static final String KnowledgeNo = "KnowledgeNo";
 }

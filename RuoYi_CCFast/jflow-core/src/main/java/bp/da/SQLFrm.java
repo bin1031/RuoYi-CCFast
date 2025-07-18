@@ -588,6 +588,10 @@ public class SQLFrm {
         {
             return "SELECT No,Name FROM Frm_Method  WHERE MethodModel='Func' AND FrmID='" + key + "'  ORDER BY Idx";
         }
+        // 获取从表的所有枚举、外键字段
+        if(mark.equals("Frm_FrmMapDtlFKEnumColumn")){
+            return "SELECT KeyOfEn AS No, Name FROM Sys_MapAttr WHERE FK_MapData='" + key + "' AND (LGType IN (1,2) OR (UIContralType = 1 AND MyDataType = 1))";
+        }
         return null;
     }
 }

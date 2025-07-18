@@ -252,6 +252,12 @@ public abstract class EnObj implements Serializable {
                 }
                 continue;
             }
+            if (DataType.IsNullOrEmpty(myval) == true && attr.getDefValType() == 4)
+            {
+                this.SetValByKey(attr.getKey(), attr.getDefaultVal());
+                continue;
+            }
+
             if(DataType.IsNullOrEmpty(myval)==false && myval.contains("@") == false) continue;
 
             // 设置默认值.

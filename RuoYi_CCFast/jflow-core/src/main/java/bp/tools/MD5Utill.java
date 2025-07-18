@@ -1,7 +1,11 @@
 package bp.tools;
 
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+import java.security.InvalidKeyException;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.Base64;
 
 public class MD5Utill {
 
@@ -59,9 +63,35 @@ public class MD5Utill {
     private static final String hexDigits[] = { "0", "1", "2", "3", "4", "5",
             "6", "7", "8", "9", "a", "b", "c", "d", "e", "f" };
 
+    /**
+     * md5加密
+     * @param secretKey  秘钥
+     * @param data       要加密的数据
+     * @return
+     */
+    public static String HmacMd5Encode(String data,String secretKey) {
+//            String secretKey = "your_secret_key"; // 秘钥
+//            String data = "data_to_encrypt"; // 要加密的数据
+            try {
+                // 创建 HMAC-MD5 的 Mac 实例
+                Mac mac = Mac.getInstance("HmacMD5");
+                SecretKeySpec secretKeySpec = new SecretKeySpec(secretKey.getBytes(), "HmacMD5");
+                mac.init(secretKeySpec);
+                // 进行加密
+                byte[] hmacBytes = mac.doFinal(data.getBytes());
+                // 将结果转换为 Base64 编码的字符串
+                String hmacBase64 = Base64.getEncoder().encodeToString(hmacBytes);
+                System.out.println("HMAC-MD5: " + hmacBase64);
+                return hmacBase64;
+            } catch (NoSuchAlgorithmException | InvalidKeyException e) {
+                e.printStackTrace();
+            }
+            return "";
+    }
     public static void main(String[] args) {
-        String pwd="123";
-        String pwd1=MD52X_Encrypt(pwd);
-        System.out.println(pwd1);
+        String data="123";
+        String secretKey="aaaa";
+        String pwd1=HmacMd5Encode(data,secretKey);
+//        System.out.println(pwd1); GAbQWfjkMfTEwyL6O0nj+w==
     }
 }

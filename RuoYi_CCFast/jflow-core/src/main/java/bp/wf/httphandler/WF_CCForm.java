@@ -1,6 +1,7 @@
 package bp.wf.httphandler;
 
 import bp.ccbill.DBList;
+import bp.ccbill.WF_CCBill;
 import bp.da.*;
 import bp.difference.handler.CommonFileUtils;
 import bp.pub.PubClass;
@@ -921,6 +922,12 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         imgAthDB.setRec(WebUser.getNo());
         imgAthDB.setRecName(WebUser.getName());
         imgAthDB.Save();
+
+        // 文件路径更新到表单字段，用于列表显示缩略图
+        GEEntity en = new GEEntity(this.getFrmID(), this.getRefPKVal());
+        en.SetValByKey(CtrlID, "/DataUser/ImgAth/Data/" + myName + ".png");
+        en.Save();
+
         return "{\"SourceImage\":\"" + webPath + "\"}";
     }
 
@@ -6242,14 +6249,27 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
     public final String ChapterFrm_Init() throws Exception {
         MapData md = new MapData(this.getFrmID());
         DataSet ds = bp.sys.CCFormAPI.GenerHisDataSet(this.getFrmID(), null, null);
-        GEEntityOID en = new GEEntityOID(this.getFrmID());
-        en.setOID(this.getOID());
-        if (en.getOID() == 0) {
-            en.ResetDefaultVal(null, null, 0);
+        Entity en = null;
+        if(md.getEntityType() == EntityType.FrmEntityNoName){
+            en = new GEEntityNoName(this.getFrmID());
+            en.SetValByKey("No", this.getPKVal());
+            if (DataType.IsNullOrEmpty(this.getPKVal())) {
+                en.ResetDefaultVal(null, null, 0);
+            }
+            if (en.RetrieveFromDBSources() == 0) {
+                en.Insert();
+            }
+        }else{
+            en = new GEEntityOID(this.getFrmID());
+            en.SetValByKey("OID",Long.parseLong(this.getPKVal()));
+            if (Long.parseLong(this.getPKVal()) == 0) {
+                en.ResetDefaultVal(null, null, 0);
+            }
+            if (en.RetrieveFromDBSources() == 0) {
+                ((GEEntityOID)en).InsertAsOID(Long.parseLong(this.getPKVal()));
+            }
         }
-        if (en.RetrieveFromDBSources() == 0) {
-            en.InsertAsOID(this.getOID());
-        }
+
 
         GroupFields gfs = md.getGroupFields();
 
@@ -6345,7 +6365,13 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         ///#region 获得数据，是否打勾？
         //获得已经有数据的字段.
         String ptable = en.getEnMap().getPhysicsTable();
-        String atparas = DBAccess.RunSQLReturnString("SELECT AtPara FROM " + ptable + " WHERE OID=" + String.valueOf(this.getOID()));
+        String atparas = "";
+        String pkVal = this.getPKVal();
+        if(md.getEntityType() == EntityType.FrmEntityNoName){
+            atparas = DBAccess.RunSQLReturnString("SELECT AtPara FROM " + ptable + " WHERE No='" + this.getNo()+"'");
+        } else{
+            atparas = DBAccess.RunSQLReturnString("SELECT AtPara FROM " + ptable + " WHERE OID=" + String.valueOf(this.getOID()));
+        }
         AtPara ap = new AtPara(atparas);
         String fileds = ap.GetValStrByKey("ChapterFrmSaveFields");
         if (DataType.IsNullOrEmpty(fileds) == false) {
@@ -6384,7 +6410,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 if (gf.getCtrlType().equals("Dtl") == true) {
                     GEEntity geen = new GEEntity(gf.getCtrlID());
                     try {
-                        String sql = "SELECT count(*) as num FROM " + geen.getEnMap().getPhysicsTable() + " WHERE refpk='" + this.getWorkID() + "'";
+                        String sql = "SELECT count(*) as num FROM " + geen.getEnMap().getPhysicsTable() + " WHERE refpk='" + pkVal + "'";
                         if (DBAccess.RunSQLReturnValInt(sql) > 0) {
                             gf.SetPara("IsStar", "1");
                             continue;
@@ -6398,7 +6424,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 
                 //是否是附件？
                 if (gf.getCtrlType().equals("Ath") == true) {
-                    String sql = "SELECT COUNT(*) AS NUM FROM Sys_FrmattachmentDB WHERE RefPKVal=" + this.getWorkID() + " ";
+                    String sql = "SELECT COUNT(*) AS NUM FROM Sys_FrmattachmentDB WHERE RefPKVal=" + pkVal + " ";
                     if (DBAccess.RunSQLReturnValInt(sql) > 0) {
                         gf.SetPara("IsStar", "1");
                         continue;
@@ -6465,17 +6491,34 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         ds.Tables.remove("Sys_MapAttr");
         ds.Tables.add(attrs.ToDataTableField("Sys_MapAttr"));
         ds.Tables.add(gfs.ToDataTableField("GroupFields"));
-        GenerWorkFlow gwf = new GenerWorkFlow(this.getOID());
-        ds.Tables.add(gwf.ToDataTableField("WF_GenerWorkFlow"));
+
+        if(md.getEntityType()!=EntityType.FrmEntityNoName){
+            GenerWorkFlow gwf = new GenerWorkFlow();
+            gwf.setWorkID(this.getOID());
+            gwf.RetrieveFromDBSources();
+            ds.Tables.add(gwf.ToDataTableField("WF_GenerWorkFlow"));
+        }
+
         // ds.WriteXml("d:\\xxx.xml");
 
         return Json.ToJson(ds);
     }
 
     public final String ChapterFrm_AttrInit() throws Exception {
+        int entityType = this.GetRequestValInt("EntityType");
+        if(entityType == 5){
+            GEEntityNoName en = new GEEntityNoName(this.getFrmID());
+            en.setNo(this.getPKVal());
+            int i = en.RetrieveFromDBSources();
+            if(i == 0 )
+                en.ResetDefaultVal();
+            return en.ToJson(true);
+        }
         GEEntityOID en = new GEEntityOID(this.getFrmID());
-        en.setOID(this.getOID());
-        en.Retrieve();
+        en.setOID(Long.parseLong(this.getPKVal()));
+        int i = en.RetrieveFromDBSources();
+        if(i == 0 )
+            en.ResetDefaultVal();
         return en.ToJson(true);
     }
 
@@ -6557,13 +6600,19 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         if (DataType.IsNullOrEmpty(this.getKeyOfEn()) == true) {
             return "err@没有传来字段KeyOfEn的值.";
         }
+        int entityType = this.GetRequestValInt("EntityType");
+        String pk = entityType == 5?"No":"OID";
+        String pkVal = this.getPKVal();
 
         String ptable = DBAccess.RunSQLReturnString("SELECT PTable FROM Sys_MapData WHERE No='" + this.getFrmID() + "'", null);
         if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle) {
-            return DBAccess.RunSQLReturnStringIsNull("SELECT " + this.getKeyOfEn() + " From " + ptable + " WHERE OID=" + this.getOID(), "");
+            if(entityType == 5)
+                return DBAccess.RunSQLReturnStringIsNull("SELECT " + this.getKeyOfEn() + " From " + ptable + " WHERE No='" + pkVal+"'", "");
+            else
+                return DBAccess.RunSQLReturnStringIsNull("SELECT " + this.getKeyOfEn() + " From " + ptable + " WHERE OID=" + Long.parseLong(pkVal), "");
         }
 
-        return DBAccess.GetBigTextFromDB(ptable, "OID", String.valueOf(this.getOID()), this.getKeyOfEn());
+        return DBAccess.GetBigTextFromDB(ptable, pk, pkVal, this.getKeyOfEn());
     }
 
     public final String ChapterFrm_SaveOneField() throws Exception {
@@ -6572,12 +6621,16 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         if (vals == null) {
             vals = "";
         }
-
+        String pkval = this.getPKVal();
+        int entityType = this.GetRequestValInt("EntityType");
+        if(entityType == 5){
+            return ChapterFrm_SaveOneFieldByEntityNoName(ptable,vals, pkval);
+        }
         try {
             if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle) {
                 try {
                     Paras ps = new Paras();
-                    ps.SQL = "UPDATE " + ptable + " SET " + this.getKeyOfEn() + "=" + SystemConfig.getAppCenterDBVarStr() + "KeyOfEn WHERE OID=" + this.getOID();
+                    ps.SQL = "UPDATE " + ptable + " SET " + this.getKeyOfEn() + "=" + SystemConfig.getAppCenterDBVarStr() + "KeyOfEn WHERE OID=" + Long.parseLong(pkval);
                     ps.Add("KeyOfEn", vals, false);
                     DBAccess.RunSQL(ps);
                 } catch (RuntimeException ex) {
@@ -6585,16 +6638,16 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                         //更改当前字段的长度
                         DBAccess.RunSQL("ALTER table " + ptable + " modify " + this.getKeyOfEn() + " VARCHAR2(4000)");
                         Paras ps = new Paras();
-                        ps.SQL = "UPDATE " + ptable + " SET " + this.getKeyOfEn() + "=" + SystemConfig.getAppCenterDBVarStr() + "KeyOfEn WHERE OID=" + this.getOID();
+                        ps.SQL = "UPDATE " + ptable + " SET " + this.getKeyOfEn() + "=" + SystemConfig.getAppCenterDBVarStr() + "KeyOfEn WHERE OID=" + Long.parseLong(pkval);
                         ps.Add("KeyOfEn", vals, false);
                         DBAccess.RunSQL(ps);
                     }
                 }
 
             } else {
-                DBAccess.SaveBigTextToDB(vals, ptable, "OID", String.valueOf(this.getOID()), this.getKeyOfEn());
+                DBAccess.SaveBigTextToDB(vals, ptable, "OID", pkval, this.getKeyOfEn());
             }
-            String atparas = DBAccess.RunSQLReturnStringIsNull("SELECT AtPara FROM " + ptable + " WHERE OID=" + String.valueOf(this.getOID()), "");
+            String atparas = DBAccess.RunSQLReturnStringIsNull("SELECT AtPara FROM " + ptable + " WHERE OID=" + Long.parseLong(pkval), "");
 
             //标记该字段已经完成.
             if (atparas.contains("," + this.getKeyOfEn() + ",") == false) {
@@ -6610,9 +6663,9 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 ap.SetVal("ChapterFrmSaveFields", val);
 
                 String strs = ap.GenerAtParaStrs();
-                int i = DBAccess.RunSQL("UPDATE " + ptable + " SET AtPara='" + strs + "' WHERE OID=" + this.getOID());
+                int i = DBAccess.RunSQL("UPDATE " + ptable + " SET AtPara='" + strs + "' WHERE OID=" + Long.parseLong(pkval));
                 if (i == 0) {
-                    return "err@保存章节字段出现错误，行数据OID=" + this.getOID() + ",不存在.";
+                    return "err@保存章节字段出现错误，行数据OID=" + Long.parseLong(pkval) + ",不存在.";
                 }
 
                 if (vals.length() == 0) {
@@ -6623,9 +6676,9 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 //如果存在，并且值为null. qudiao.
                 if (Objects.equals(vals, "")) {
                     atparas = atparas.replace("," + this.getKeyOfEn() + ",", "");
-                    int i = DBAccess.RunSQL("UPDATE " + ptable + " SET AtPara='" + atparas + "' WHERE OID=" + this.getOID());
+                    int i = DBAccess.RunSQL("UPDATE " + ptable + " SET AtPara='" + atparas + "' WHERE OID=" + Long.parseLong(pkval));
                     if (i == 0) {
-                        return "err@保存章节字段出现错误，行数据OID=" + this.getOID() + ",不存在.";
+                        return "err@保存章节字段出现错误，行数据OID=" + Long.parseLong(pkval) + ",不存在.";
                     }
                     return "0";
                 }
@@ -6634,7 +6687,76 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         } catch (RuntimeException ex) {
             if (ex.getMessage().contains("ta too long for column") == true || ex.getMessage().contains("太长") == true) {
                 DBAccess.DropTableColumn(this.getFrmID(), this.getKeyOfEn());
-                DBAccess.SaveBigTextToDB(this.getVals(), this.getFrmID(), "OID", String.valueOf(this.getOID()), this.getKeyOfEn());
+                DBAccess.SaveBigTextToDB(this.getVals(), this.getFrmID(), "OID",pkval, this.getKeyOfEn());
+                return "保存成功.";
+            }
+            return ex.getMessage();
+        }
+    }
+
+    private final String ChapterFrm_SaveOneFieldByEntityNoName(String ptable, String vals, String pkval) throws Exception {
+        try {
+            if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle) {
+                try {
+                    Paras ps = new Paras();
+                    ps.SQL = "UPDATE " + ptable + " SET " + this.getKeyOfEn() + "=" + SystemConfig.getAppCenterDBVarStr() + "KeyOfEn WHERE No='" + pkval+"'";
+                    ps.Add("KeyOfEn", vals, false);
+                    DBAccess.RunSQL(ps);
+                } catch (RuntimeException ex) {
+                    if (ex.getMessage().contains("的值太大") == true) {
+                        //更改当前字段的长度
+                        DBAccess.RunSQL("ALTER table " + ptable + " modify " + this.getKeyOfEn() + " VARCHAR2(4000)");
+                        Paras ps = new Paras();
+                        ps.SQL = "UPDATE " + ptable + " SET " + this.getKeyOfEn() + "=" + SystemConfig.getAppCenterDBVarStr() + "KeyOfEn WHERE No='" + pkval+"'";
+                        ps.Add("KeyOfEn", vals, false);
+                        DBAccess.RunSQL(ps);
+                    }
+                }
+
+            } else {
+                DBAccess.SaveBigTextToDB(vals, ptable, "No", pkval, this.getKeyOfEn());
+            }
+            String atparas = DBAccess.RunSQLReturnStringIsNull("SELECT AtPara FROM " + ptable + " WHERE No='" + pkval+"'", "");
+
+            //标记该字段已经完成.
+            if (atparas.contains("," + this.getKeyOfEn() + ",") == false) {
+                AtPara ap = new AtPara(atparas);
+                String val = ap.GetValStrByKey("ChapterFrmSaveFields");
+
+                if (vals.length() == 0) {
+                    val = val.replace("," + this.getKeyOfEn() + ",", "");
+                } else {
+                    val += "," + this.getKeyOfEn() + ",";
+                }
+
+                ap.SetVal("ChapterFrmSaveFields", val);
+
+                String strs = ap.GenerAtParaStrs();
+                int i = DBAccess.RunSQL("UPDATE " + ptable + " SET AtPara='" + strs + "' WHERE No='" + pkval+"'");
+                if (i == 0) {
+                    return "err@保存章节字段出现错误，行数据No=" + pkval + ",不存在.";
+                }
+
+                if (vals.length() == 0) {
+                    return "0"; //去掉star.
+                }
+                return "1";
+            } else {
+                //如果存在，并且值为null. qudiao.
+                if (Objects.equals(vals, "")) {
+                    atparas = atparas.replace("," + this.getKeyOfEn() + ",", "");
+                    int i = DBAccess.RunSQL("UPDATE " + ptable + " SET AtPara='" + atparas + "' WHERE No='" + pkval+"'");
+                    if (i == 0) {
+                        return "err@保存章节字段出现错误，行数据No=" + pkval + ",不存在.";
+                    }
+                    return "0";
+                }
+            }
+            return "1"; // 增加star.
+        } catch (RuntimeException ex) {
+            if (ex.getMessage().contains("ta too long for column") == true || ex.getMessage().contains("太长") == true) {
+                DBAccess.DropTableColumn(this.getFrmID(), this.getKeyOfEn());
+                DBAccess.SaveBigTextToDB(this.getVals(), this.getFrmID(), "No",pkval, this.getKeyOfEn());
                 return "保存成功.";
             }
             return ex.getMessage();
@@ -6642,6 +6764,19 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
     }
 
     public final String ChapterFrm_SaveAttr() throws Exception {
+        int entityType = this.GetRequestValInt("EntityType");
+        if(entityType == 1 && this.getNodeID()==0){
+            //单纯的单据
+            WF_CCBill ccbill = new WF_CCBill();
+            ccbill.MyBill_SaveIt();
+            return "保存成功";
+        }
+        //实体
+        if(entityType == 5){
+            WF_CCBill ccbill = new WF_CCBill();
+            ccbill.MyEntityNoName_SaveIt();
+            return "保存成功";
+        }
         //获取表单数据
         Hashtable ht = bp.pub.PubClass.GetMainTableHT();
         MapAttrs attrs = new MapAttrs();
@@ -6653,6 +6788,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             ge.SetValByKey(attr.getKeyOfEn(), val);
         }
         ge.Update();
+
         return "保存成功";
     }
 

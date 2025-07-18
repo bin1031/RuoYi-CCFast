@@ -334,7 +334,6 @@ public class MapData extends EntityNoName
 			en.setSQLCache(_SQLCache);
 			Cache.SetSQL(en.toString(), _SQLCache);
 		}
-		Check();
 		return "执行成功.";
 	}
 	public final void Check() throws Exception {
@@ -961,11 +960,6 @@ public class MapData extends EntityNoName
 		///#region 常用方法.
 	private FormEventBase _HisFEB = null;
 	public final FormEventBase getHisFEB() throws Exception {
-		if (Objects.equals(this.getFormEventEntity(), ""))
-		{
-			return null;
-		}
-
 		if (_HisFEB == null)
 		{
 			_HisFEB = bp.sys.base.Glo.GetFormEventBaseByEnName(this.getNo());

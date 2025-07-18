@@ -69,6 +69,10 @@ public class SQLFlow {
         {
             return "SELECT COUNT(*) AS a FROM WF_GenerWorkFlow WHERE OrgNo='" + WebUser.getOrgNo()  + "' AND WFState=3";
         }
+        if (mark.equals("Flow_CondTemplate") == true)
+        {
+            return "SELECT No as No,Name as Name FROM WF_SQLTemplate WHERE SQLType=0 ";
+        }
         return null;
     }
     //单流程管理员大屏类的sql.

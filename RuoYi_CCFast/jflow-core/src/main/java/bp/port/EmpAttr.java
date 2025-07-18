@@ -54,7 +54,8 @@ public class EmpAttr extends EntityNoNameAttr
 	public static final String PinYin = "PinYin";
 
 	public static final String EmpSta = "EmpSta";
-	/** 
+	public static final String AtPara = "AtPara";
+	/**
 	 是否是联络员
 	*/
 	//public const String IsOfficer = "IsOfficer";

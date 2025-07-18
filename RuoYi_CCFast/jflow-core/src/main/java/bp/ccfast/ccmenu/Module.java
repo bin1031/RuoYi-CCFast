@@ -113,7 +113,7 @@ public class Module extends EntityNoName
 		map.AddTBInt(ModuleAttr.Idx, 0, "顺序", true, false);
 		map.AddTBInt(ModuleAttr.IsEnable, 1, "IsEnable", true, false);
 		map.AddTBString(ModuleAttr.OrgNo, null, "组织编号", true, false, 0, 50, 20);
-
+		map.AddTBString(ModuleAttr.ParentNo, null, "上级模块", true, false, 0, 300, 20);
 		map.AddTBInt("ChildDisplayModel", 0, "ChildDisplayModel", true, false);
 		//@0=不共享@1=按照系统权限设置
 		map.AddTBInt("ShareOrgSln", 0, "组织共享方案", true, false);

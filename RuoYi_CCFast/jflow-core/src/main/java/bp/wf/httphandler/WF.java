@@ -221,7 +221,6 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		Paras ps = new Paras();
 		ps.SQL = "SELECT WorkID,FlowName,NodeName,StarterName,RDT,SendDT,WFState,Title,SDTOfNode FROM WF_GenerWorkFlow ";
 		String dbstr = SystemConfig.getAppCenterDBVarStr();
-
 		ps.SQL += "  WHERE (Starter=" + dbstr + "Starter OR ";
 		if (Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?"))
 		{

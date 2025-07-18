@@ -1426,4 +1426,13 @@ public class SystemConfig {
     public static Boolean getMinioEnabledSSL() {
         return SystemConfig.GetValByKeyBoolen("MinioEnabledSSL", false);
     }
+
+    /**
+     * 用于微信外部用户注册时绑定的部门
+     * 1099=外部用户部门
+     * @return
+     */
+    public static String getDefaultGustDept() {
+        return SystemConfig.GetValByKey("DefaultGustDept", "1099");
+    }
 }

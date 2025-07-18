@@ -5,6 +5,7 @@ import javax.servlet.http.HttpServletResponse;
 
 import bp.da.DataType;
 import bp.difference.SystemConfig;
+import bp.port.Emp;
 import bp.web.WebUser;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -14,6 +15,9 @@ import org.springframework.web.multipart.support.DefaultMultipartHttpServletRequ
 import bp.wf.httphandler.WF_Comm;
 
 import java.io.PrintWriter;
+
+import static bp.web.WebUser.*;
+import static bp.web.WebUser.setDeptName;
 
 @Controller
 @RequestMapping("/WF/Comm")
@@ -132,6 +136,7 @@ public class WF_Comm_Controller extends HttpHandlerBase {
                 || doType.contains("sso_selectuctoken")
                 || doType.contains("sso_jumpLogin")
                 || doType.contains("sso_logout")
+                || doType.contains("sso_signlogin")
                 || doType.contains("sso_loginbyst"))
             return;
         String token = this.GetRequestVal("Token");
@@ -139,6 +144,15 @@ public class WF_Comm_Controller extends HttpHandlerBase {
             token = "";
         if (DataType.IsNullOrEmpty(token) == false) {
             bp.wf.Dev2Interface.Port_LoginByToken(token);
+
+//            setCurrentUser(userNo);
+//            Emp emp = new Emp();
+//            emp.setNo(userNo);
+//            emp.RetrieveFromDBSources();
+//            //设置他的组织，信息.
+//            setNo(emp.getUserID()); //登录帐号.
+//            setDeptNo(emp.getDeptNo());
+//            setDeptName(emp.getDeptText());
             return;
         }
         if (DataType.IsNullOrEmpty(WebUser.getNo()) == true) {

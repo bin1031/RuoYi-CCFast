@@ -1294,6 +1294,7 @@ public class MapExt extends EntityMyPK
 		String sql = this.getTag2(); //查询的条件
 		int pageIdx = 0;
 		int pageSize = this.GetParaInt("PageSize", 10);//默认一页显示十行
+		String searchKey = "";
 		//如果数据源不包含PageIdx
 		boolean isHavePageIdx = sql.contains("PageIdx");
 
@@ -1321,7 +1322,8 @@ public class MapExt extends EntityMyPK
 				}
 				if (key.equals("Key"))
 				{
-					sql = sql.replace("@Key", val);
+					searchKey = val;
+					sql = sql.replace("@Key", searchKey).replace("#Key", searchKey);
 					continue;
 				}
 				if (key.startsWith("DTFrom_"))
@@ -1476,7 +1478,8 @@ public class MapExt extends EntityMyPK
 				}
 				if (key.equals("Key"))
 				{
-					sql = sql.replace("@Key", val);
+					searchKey = val;
+					sql = sql.replace("@Key", searchKey).replace("#Key", searchKey);
 					continue;
 				}
 				if (key.startsWith("DTFrom_"))
@@ -1548,7 +1551,7 @@ public class MapExt extends EntityMyPK
 			count = sfdb.RunSQLReturnInt(sql,0);
 		}
 		else
-			count = DBAccess.RunSQLReturnValInt(sql);
+			count = DBAccess.RunSQLReturnValInt(sql, null, 0);
 		DataTable dtCount = new DataTable("DTCout");
 		dtCount.TableName = "DTCout";
 		dtCount.Columns.Add("Count", Integer.class);
@@ -1616,7 +1619,7 @@ public class MapExt extends EntityMyPK
 					String attrKeyOfEn = key.split("[=]", -1)[0];
 					String val = key.split("[=]", -1).length == 1 ? "" : key.split("[=]", -1)[1];
 					if(DataType.IsNullOrEmpty(val)==false)
-						val = val.replace("~", "@");
+						val = val.replace("[~]", "@");
 
 					exp = exp.replace("@" + attrKeyOfEn, val);
 					if (attrKeyOfEn.toLowerCase().equals("key"))

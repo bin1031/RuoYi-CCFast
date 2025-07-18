@@ -224,7 +224,7 @@ public class WebUser {
             if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
                 ContextHolderUtils.addCookie("OrgNo", em.getOrgNo());
 
-            ContextHolderUtils.addCookie("Tel", em.getTel());
+//            ContextHolderUtils.addCookie("Tel", em.getTel());
             ContextHolderUtils.addCookie("Lang", lang);
             if (authNo == null) {
                 authNo = "";
@@ -938,6 +938,10 @@ public class WebUser {
     public static String getIsFirstLogin() {
         return getItemValue("IsFirstLogin");
     }
+    //需要强制改密码 0:否  1：是
+    public static String getIsPassWordChange()  {
+        return  getItemValue("IsPassWordChange");
+    }
     public static String getRoles() {
         List<String>list=new ArrayList<>();
         String sql="select FK_Station from Port_DeptEmpStation where FK_Emp='"+getNo()+"'";
@@ -952,6 +956,10 @@ public class WebUser {
     //第一次登录
     public static void setIsFirstLogin(String is)  {
         setItemValue("IsFirstLogin", is);
+    }
+    //需要强制改密码 0:否  1：是
+    public static void setIsPassWordChange(String is)  {
+        setItemValue("IsPassWordChange", is);
     }
 
     /**

@@ -1,14 +1,20 @@
 package bp.ccoa.httphandler;
 
 import bp.ccoa.knowledgemanagement.Knowledge;
+import bp.ccoa.knowledgemanagement.KnowledgeAttr;
+import bp.ccoa.knowledgemanagement.Knowledges;
 import bp.da.DBAccess;
 import bp.da.DataType;
 import bp.difference.ContextHolderUtils;
 import bp.difference.SystemConfig;
 import bp.difference.handler.CommonFileUtils;
+import bp.en.QueryObject;
+import bp.sys.CCBPMRunModel;
 import bp.sys.FrmAttachmentDB;
+import bp.sys.MapData;
 import bp.tools.Json;
 import bp.web.WebUser;
+import net.sf.json.JSONObject;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.multipart.MultipartHttpServletRequest;
 
@@ -18,8 +24,8 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.util.Collection;
-import java.util.Hashtable;
+import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * 知识库页面功能实体
@@ -93,6 +99,9 @@ public class CCOA_Knowledge extends bp.difference.handler.DirectoryPageBase{
         //Java翻译时需要加isJarRun判断
         if (SystemConfig.isJarRun() == true)
             basePath = SystemConfig.getPhysicalPath() + "DataUser" + File.separator;
+
+        String uploadFileM = ""; //上传附件数据的MyPK,用逗号分开
+        List<String> UFPaths = new ArrayList<>();
         //上传附件
         if (contentType != null && contentType.indexOf("multipart/form-data") != -1) {
             Collection<Part> parts = request.getParts();
@@ -152,15 +161,30 @@ public class CCOA_Knowledge extends bp.difference.handler.DirectoryPageBase{
                     dbUpload.setDeptName(WebUser.getDeptName());
                     dbUpload.setUploadGUID(guid);
 
+                    uploadFileM += guid + ",";
+                    UFPaths.add(dbUpload.getFileFullName());
                     //执行插入
                     dbUpload.Insert();
                 }
             }
         }
-
-        return Return_Info(200, "附件上传成功", "");
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("msg", "上传成功");
+        jsonObject.put("MyPKs", uploadFileM);
+        jsonObject.put("FileFullName", UFPaths.stream().filter(Objects::nonNull).collect(Collectors.joining(",")));
+        return jsonObject.toString();
     }
 
+    public final String Knowledge_IsExits() throws Exception {
+
+        Knowledges ens = new Knowledges();
+        ens.Retrieve("KnowledgeNo",GetRequestVal("KnowledgeNo"));
+        if (ens.size() > 0) {
+            return "err@知识库编号:" + GetRequestVal("KnowledgeNo") + "已经存在,请重新填写";
+        }
+
+        return "不存在";
+    }
     private String Return_Info(int code, String msg, String data)
     {
         Hashtable ht = new Hashtable();

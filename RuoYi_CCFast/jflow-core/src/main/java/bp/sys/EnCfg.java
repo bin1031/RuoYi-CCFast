@@ -310,6 +310,8 @@ public class EnCfg extends EntityNoName
 		msg += "\t\n 该函数里 OpenIt(传入一个已经计算好的url);";
 		msg += "\t\n 比如您写一个方法: OpenItMyUrl(url);";
 		map.SetHelperAlert("OpenModelFunc", msg);
+		String selectRowType = "@0=多选@1=单选@2=不显示";
+		map.AddDDLSysEnum("TableSelectRowType", 0, "选择行", true, true, "TableSelectRowType", selectRowType);
 
 		// map.AddTBInt("WinCardW", 1000, "窗体宽度", false, false);
 		//  map.AddTBInt("WinCardH", 600, "高度", false, false);

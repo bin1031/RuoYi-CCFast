@@ -3,11 +3,15 @@ package bp.wf;
 import bp.da.*;
 import bp.difference.SystemConfig;
 import bp.en.*; import bp.en.Map;
+import bp.tools.EmailToOutLookCalendarUtils;
+import bp.tools.MessageInfo;
 import bp.web.*;
 import bp.sys.*;
 import bp.wf.template.PushMsg;
 import bp.wf.template.PushMsgAttr;
 import bp.wf.template.PushMsgs;
+
+import java.util.ArrayList;
 
 /**
  消息
@@ -327,6 +331,31 @@ public class SMS extends EntityMyPK
 	}
 
 		///#endregion
+
+	/***
+	 * OutLook发送邮箱
+	 * @param subject 主题
+	 * @param bodyMessage 内容
+	 * @param startTime 开始时间
+	 * @param endTime 结束时间
+	 * @param location 地点
+	 * @param emailTo 收件人邮箱
+	 * @return
+	 */
+	public static void SendOutLook(String subject, String bodyMessage, String startTime,
+								   String endTime, String location, String emailTo)
+	{
+		ArrayList list=new ArrayList();
+		list.add(emailTo);
+		MessageInfo messageInfo=new MessageInfo();
+		messageInfo.setBodyMessage(bodyMessage);
+		messageInfo.setSubject(subject);
+		messageInfo.setStartTime(startTime);
+		messageInfo.setEndTime(endTime);
+		messageInfo.setLocation(location);
+
+		EmailToOutLookCalendarUtils.sendEmailToOutLook(messageInfo);
+	}
 
 	/**
 	 发送邮件

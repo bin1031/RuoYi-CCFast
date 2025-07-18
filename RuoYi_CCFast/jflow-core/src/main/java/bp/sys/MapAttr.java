@@ -274,7 +274,11 @@ public class MapAttr extends EntityMyPK
 								attr.setDefValType(this.GetValIntByKey("ExtDefVal"));
 							if(DataType.IsNullOrEmpty(extDefVal) ==false && extDefVal.equals("SQL"))
 								attr.setDefValType(3);
-
+							if (DataType.IsNullOrEmpty(extDefVal) == false && extDefVal.equals("DefVal"))
+							{
+								attr.setDefaultVal(this.getDefVal());
+								attr.setDefValType(4);
+							}
 						}
 						attr.setUIContralType(this.getUIContralType());
 						break;
@@ -1416,14 +1420,14 @@ public class MapAttr extends EntityMyPK
 		if (this.getLGType() == FieldTypeS.Enum)
 		{
 			//获取枚举
-			SysEnumMain sysEnumMain = new SysEnumMain(this.getUIBindKey());
-			int enumType = sysEnumMain.GetValIntByKey(SysEnumMainAttr.EnumType);
+			//SysEnumMain sysEnumMain = new SysEnumMain(this.getUIBindKey());
+			//int enumType = sysEnumMain.GetValIntByKey(SysEnumMainAttr.EnumType);
 
 			if (this.getUIContralType() == UIContralType.DDL || this.getUIContralType() == UIContralType.RadioBtn)
 			{
-				if(enumType==1)
-					this.setMyDataType(DataType.AppString);
-				else
+				//if(enumType==1)
+				//	this.setMyDataType(DataType.AppString);
+				//else
 					this.setMyDataType(DataType.AppInt);
 			}
 			else

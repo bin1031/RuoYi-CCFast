@@ -12,6 +12,7 @@ import bp.wf.template.*;
 import bp.difference.*;
 import bp.wf.template.sflow.*;
 import bp.wf.port.*;
+import com.aspose.cells.DateTime;
 import com.aspose.words.net.System.Data.DataView;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.web.context.request.RequestAttributes;
@@ -28,6 +29,9 @@ import java.io.*;
 import java.nio.file.*;
 import java.time.*;
 import java.util.concurrent.*;
+
+import static bp.web.WebUser.*;
+import static bp.web.WebUser.setDeptName;
 
 /**
  * 此接口为程序员二次开发使用,在阅读代码前请注意如下事项.
@@ -4354,35 +4358,15 @@ public class Dev2Interface {
     }
 
     public static String Port_GenerToken(String logDev, String token) throws Exception {
-
         if (DataType.IsNullOrEmpty(token) == true) {
             token = DBAccess.GenerGUID(0, null, null);
         }
-
-        if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS) {
-            excuteFirstLogin();
-            Token mytk = new Token();
-            mytk.setMyPK(token);
-            mytk.setEmpNo(WebUser.getNo());
-            mytk.setEmpName(WebUser.getName());
-
-            mytk.setDeptNo(WebUser.getDeptNo());
-            mytk.setDeptName(WebUser.getDeptName());
-
-            mytk.setOrgNo(WebUser.getOrgNo());
-            mytk.setOrgName(WebUser.getOrgName());
-            mytk.Insert();
-            WebUser.setToken(mytk.getMyPK());
-            //写入token
-            if (SystemConfig.getTokenModel() == 1)
-                return Port_GenerToken_2021(WebUser.getNo(), logDev, 0, true);
-            return mytk.getMyPK();
-        }
-        //单点模式,严格模式.
-        if (SystemConfig.getTokenModel() == 1) {
+        exeLogin();
+        //saas版只有宽泛模式
+        if (SystemConfig.getTokenModel() == 1 && SystemConfig.getCCBPMRunModel() != CCBPMRunModel.SAAS) {
             return Port_GenerToken_2021(WebUser.getNo(), logDev, 0, true);
         }
-        excuteFirstLogin();
+        //宽泛模式
         //记录token.
         Token tk = new Token();
         tk.setMyPK(token);
@@ -4407,25 +4391,70 @@ public class Dev2Interface {
         WebUser.setToken(tk.getMyPK());
         return tk.getMyPK();
     }
+    //处理登录时的相关事情
+   private static void exeLogin() throws Exception {
+       saveLogin();
+       excuteFirstLogin();
+       excuteCycleChangePwd();
+   }
 
+   //记录登录
+    private static void saveLogin() throws Exception {
+        UserLog en = new UserLog();
+        en.setLogFlag("登录");
+        en.Save();
+    }
     /**
      * 判断是否第一次登录
+     * 从2个表进行判断
+     *   wf_emp  严谨模式时 会存储信息
+     *   Port_Token  宽泛模式时 会存储信息
+     *   saas版只有宽泛模式
      */
-    private static void excuteFirstLogin() {
-        String no = WebUser.getNo();
-        Token tk = new Token();
-        tk.setEmpNo(no);
-        boolean isExist = false;
-        try {
-            isExist = tk.IsExit("EmpNo", no);
-        } catch (Exception e) {
-        }
+    private static void excuteFirstLogin() throws Exception {
         WebUser.setIsFirstLogin("0");
-        if (!isExist && SystemConfig.getIsPassWordChangeBYFirstLogin().equals("1")) {
+        String isFirst= SystemConfig.getIsPassWordChangeBYFirstLogin();
+        //未开启第一次登录强制改密码
+        if(isFirst.equals("0")){
+            return;
+        }
+        boolean isExist = false;
+        String no = WebUser.getNo();
+        //严格模式.
+        if (SystemConfig.getTokenModel() == 1 && SystemConfig.getCCBPMRunModel() != CCBPMRunModel.SAAS) {
+            WFEmp emp = new WFEmp();
+            emp.setNo(no);
+            isExist=emp.IsExits();
+        }else{
+            Token tk = new Token();
+            tk.setEmpNo(no);
+            isExist = tk.IsExit("EmpNo", no);
+        }
+        if (!isExist ) {
             WebUser.setIsFirstLogin("1");
         }
     }
-
+    /**
+     * 判断是否需要强制改密码
+     */
+    private static void excuteCycleChangePwd() throws Exception {
+        WebUser.setIsPassWordChange("0");
+        int cycle = Integer.parseInt(SystemConfig.GetValByKey("PassWordChangeCycle", "0"));
+        if (cycle <=0) {
+            return;
+        }
+        Emp emp = new Emp(WebUser.getNo());
+        String pwdChangDate= emp.GetParaString("pwdChangeDate"); // 最后一次修改密码时间
+        if(DataType.IsNullOrEmpty(pwdChangDate)){
+            emp.SetPara("pwdChangeDate", DataType.getCurrentDate());
+            emp.Update();
+            return;
+        }
+        int days=DataType.GetSpanDays(pwdChangDate,DataType.getCurrentDate());
+        if (days >cycle) {
+            WebUser.setIsPassWordChange("1");
+        }
+    }
     /**
      * 外部写入token
      *
@@ -4534,9 +4563,7 @@ public class Dev2Interface {
 
         String myGuid = emp.GetParaString(key); //获得token.
         String guidOID_Dt = emp.GetParaString(key + "_DT"); // token 的过期日期.
-
         WebUser.setCurrentUser(userNo);
-        WebUser.setIsFirstLogin("0");
         ///#region 如果是第1次登录，就生成新的token.
         if (isGenerNewToken == true || DataType.IsNullOrEmpty(myGuid) == true || DataType.IsNullOrEmpty(guidOID_Dt) == true) {
             String guid = DBAccess.GenerGUID(0, null, null);
@@ -4548,9 +4575,6 @@ public class Dev2Interface {
             emp.SetPara(key + "_DT", dt.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
             emp.Update();
             WebUser.setToken(guid);
-            if (SystemConfig.getIsPassWordChangeBYFirstLogin().equals("1")) {
-                WebUser.setIsFirstLogin("1");
-            }
             return guid;
         }
 
@@ -4673,6 +4697,31 @@ public class Dev2Interface {
 
     public static void Port_SendEmail(String mailAddr, String title, String docs) {
         SMS.SendEmailNowAsync(mailAddr, title, docs);
+    }
+
+    /***
+     * OutLook发送邮箱
+     * @param subject 主题
+     * @param bodyMessage 内容
+     * @param startTime 开始时间
+     * @param endTime 结束时间
+     * @param location 地点
+     * @param emailTo 收件人邮箱
+     * @return
+     */
+    public static void Port_SendOutLook(String subject, String bodyMessage, String startTime,
+                                          String endTime, String location, String emailTo,String mypk) throws Exception {
+            SMS sms = new SMS();
+            sms.setMyPK(mypk);
+            if (sms.RetrieveFromDBSources() == 1)
+                return;
+            sms.setEmail(emailTo);
+            sms.setTitle(subject);
+            sms.setDocOfEmail(bodyMessage);
+            sms.Insert();
+
+            sms.SendOutLook(subject,bodyMessage,startTime,endTime,location,emailTo);
+
     }
 
     /**
@@ -14807,23 +14856,35 @@ public class Dev2Interface {
         return ht;
     }
 
+    /**
+     * 第三方登录
+     * @param userNo
+     * @param logDev
+     * @return
+     * @throws Exception
+     */
     public static String GenerateTokenToThird(String userNo, String logDev) throws Exception {
+
         //单点模式,严格模式.
         if (SystemConfig.getTokenModel() == 1)
             return Port_GenerToken_2021(userNo, logDev, 0, false);
+
+        Emp emp = new Emp();
+        emp.setNo(userNo);
+        emp.RetrieveFromDBSources();
 
         //记录token.
         bp.port.Token tk = new Token();
         tk.setMyPK(DBAccess.GenerGUID());
 
-        tk.setEmpName(bp.web.WebUser.getNo());
-        tk.setEmpName(bp.web.WebUser.getName());
+        tk.setEmpNo(emp.getNo());
+        tk.setEmpName(emp.getName());
 
-        tk.setDeptNo(WebUser.getDeptNo());
-        tk.setDeptName(WebUser.getDeptName());
+        tk.setDeptNo(emp.getDeptNo());
+        tk.setDeptName(emp.getDeptText());
 
-        tk.setOrgNo(bp.web.WebUser.getOrgNo());
-        tk.setOrgName(bp.web.WebUser.getOrgName());
+        tk.setOrgNo(emp.getOrgNo());
+
         tk.setRDT(DataType.getCurrentDateTime()); //记录日期.
 
         if (logDev.equals("PC")) {

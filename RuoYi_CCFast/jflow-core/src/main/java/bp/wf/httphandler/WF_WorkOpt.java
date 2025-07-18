@@ -1221,7 +1221,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				//把数据赋值给wk. 有可能用户还没有执行流程检查，字段没有同步到 NDxxxRpt.
 				//if (ndxxRpt.Row.size()> wk.Row.size())
 				//   wk.Row = ndxxRpt.Row;
-
+				ndxxRpt.SetValByKey("WorkIDOfFlow",workID);
 				rtf.HisGEEntity = ndxxRpt;
 
 				//加入他的明细表.
@@ -1285,7 +1285,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 						dt.Columns.get(6).ColumnName = "Msg";
 						if (isHaveWriteDB == true)
 						{
-							dt.Columns.get(8).ColumnName = "WriteDB";
+							dt.Columns.get(7).ColumnName = "WriteDB";
 						}
 					}
 
@@ -7873,13 +7873,30 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 	public String PrintDoc_FrmBillDoneIt(long workID, long fid, String frmID, FrmPrintTemplate template) throws Exception {
 		this.AddPara("PWorkID", String.valueOf(workID));
-        GenerWorkFlow gwf = new GenerWorkFlow();
-		QueryObject qo = new QueryObject(gwf);
+        GenerWorkFlows gwfs = new GenerWorkFlows();
+		QueryObject qo = new QueryObject(gwfs);
 		qo.AddWhere(GenerWorkFlowAttr.PWorkID, workID);
 		if (qo.DoQuery() == 0)
 		{
-			throw new RuntimeException("err@工作 GenerWorkFlow [PWorkID = " + workID + "]不存在。");
+			//如果是单据直接打开
+			return PrintDoc_FormDoneIt(null, workID, fid, frmID, template);
 		}
+		if(gwfs.size() == 1){
+			GenerWorkFlow  gwf = (GenerWorkFlow)gwfs.get(0);
+			int nodeID = gwf.getNodeID();
+			Node nd = new Node(nodeID);
+			return PrintDoc_FormDoneIt(nd, gwf.getWorkID(), fid, frmID, template);
+		}
+		for(GenerWorkFlow gwf : gwfs.ToJavaList()){
+			if(gwf.getWFState()!=WFState.Blank && gwf.getWFState()!=WFState.Draft){
+				int nodeID = gwf.getNodeID();
+				Node nd = new Node(nodeID);
+				return PrintDoc_FormDoneIt(nd, gwf.getWorkID(), fid, frmID, template);
+			}
+		}
+
+		//如果都是空白、草稿就选择一个可以
+		GenerWorkFlow  gwf = (GenerWorkFlow)gwfs.get(0);
 		int nodeID = gwf.getNodeID();
 		Node nd = new Node(nodeID);
 		return PrintDoc_FormDoneIt(nd, gwf.getWorkID(), fid, frmID, template);

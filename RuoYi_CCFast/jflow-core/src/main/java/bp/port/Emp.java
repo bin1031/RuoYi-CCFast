@@ -290,6 +290,8 @@ public class Emp extends EntityNoName {
         map.AddTBInt(EmpAttr.EmpSta, 0, "状态(0=启用，1=禁用)", false, false);
         //if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
         //   map.AddBoolean(EmpAttr.IsOfficer, false, "是否是联络员", true, true);
+        map.AddTBString(EmpAttr.AtPara, null, "参数记录", false, true, 0, 50, 50);
+
         map.AddTBInt(EmpAttr.Idx, 0, "Idx", false, false);
 
         ///#endregion 字段
