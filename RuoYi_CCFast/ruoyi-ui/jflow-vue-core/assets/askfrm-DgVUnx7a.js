@@ -1,0 +1,1 @@
+const e={button:{Assigntome:"Assigntome",Createdbzme:"Createdbzme",ActivityHistory:"ActivityHistory",PublicEvents:"PublicEvents"},listtitle:{Title:"Title",Issuer:"Issuer",IssuanceDate:"IssuanceDate",DueDate:"DueDate"}},t=Object.freeze(Object.defineProperty({__proto__:null,default:e},Symbol.toStringTag,{value:"Module"}));export{t as _};

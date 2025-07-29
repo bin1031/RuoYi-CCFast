@@ -1,0 +1,7 @@
+var y=Object.defineProperty;var D=(r,e,t)=>e in r?y(r,e,{enumerable:!0,configurable:!0,writable:!0,value:t}):r[e]=t;var l=(r,e,t)=>D(r,typeof e!="symbol"?e+"":e,t);var u=(r,e,t)=>new Promise((p,i)=>{var n=a=>{try{o(t.next(a))}catch(m){i(m)}},s=a=>{try{o(t.throw(a))}catch(m){i(m)}},o=a=>a.done?p(a.value):Promise.resolve(a.value).then(n,s);o((t=t.apply(r,e)).next())});import{PageBaseGroupEdit as d}from"./PageBaseGroupEdit-B5v7Y2zM.js";import{M as G,a as I}from"./MapExt-BduPeYKG.js";import{p as E,G as c,k as h}from"./entry/index-UGeOqSxJ-1753747838344.js";import{EnumHidItem as f}from"./EnumHidItem-DHA3cQFg.js";import"./Help-D0bDMZWg.js";import"./vue-Csu46N3s.js";import"./antd-BDYKjsnJ.js";class T extends d{constructor(){super("GPE_EnumHidItems");l(this,"Desc0",`
+  #### 帮助
+  - 禁用：不启用.
+  `);l(this,"Desc1",`
+  #### 帮助
+  - 启用
+  `);this.PageTitle="点击事件隐藏选项"}AfterSave(t,p){}BtnClick(t,p,i){var n;if(i=="字典维护"){const s=E.UrlSearch("TS.FrmUI.SFTable");return new c(h.OpenUrlByDrawer75,s)}if(i==="落值填充"||i==="填充"){const s=E.UrlEn("TS.MapExt.FullData",(n=this.entity)==null?void 0:n.MyPK);return new c(h.OpenUrlByDrawer75,s)}}Init(){return u(this,null,function*(){this.entity=new G,this.KeyOfEn=I.DoWay,yield this.entity.InitDataForMapAttr("EnumHidItems",this.GetRequestVal("PKVal")),this.AddGroup("A","点击事件隐藏选项"),this.Blank("0","禁用",this.Desc0),this.AddEntity("1","启用",new f,this.Desc1)})}}export{T as GPE_EnumHidItems};

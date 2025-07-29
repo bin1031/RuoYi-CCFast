@@ -1,0 +1,8 @@
+var E=Object.defineProperty;var h=(i,r,t)=>r in i?E(i,r,{enumerable:!0,configurable:!0,writable:!0,value:t}):i[r]=t;var a=(i,r,t)=>h(i,typeof r!="symbol"?r+"":r,t);var p=(i,r,t)=>new Promise((o,e)=>{var l=s=>{try{n(t.next(s))}catch(m){e(m)}},c=s=>{try{n(t.throw(s))}catch(m){e(m)}},n=s=>s.done?o(s.value):Promise.resolve(s.value).then(l,c);n((t=t.apply(i,r)).next())});import{aZ as u}from"./entry/index-UGeOqSxJ-1753747838344.js";import{E as d}from"./EnCfg-B74QUuoh.js";import{PageBaseGroupEdit as f}from"./PageBaseGroupEdit-B5v7Y2zM.js";import"./vue-Csu46N3s.js";import"./antd-BDYKjsnJ.js";import"./GL_UIContralSetting-La-JX38_.js";import"./PageBaseGenerList-tgjlRf2L.js";import"./FrmAttachment-B9OTeL6L.js";import"./AttrString-DPFHur8D.js";import"./AttrNum-_DdrA_Qk.js";import"./EnSearchCol-C-nK8kRM.js";import"./MapExt-BduPeYKG.js";import"./DBRole-DYqbUQtw.js";import"./Help-D0bDMZWg.js";class _ extends f{constructor(){super("GPE_EnumColorField");a(this,"Desc0",`
+  #### 帮助
+   - 对于枚举字段用不同的颜色显示出来.
+`);a(this,"Desc1",`
+  #### 帮助
+  - 对于枚举字段用不同的颜色显示出来.
+  - 选择的枚举字段就会标记颜色.
+  `);this.PageTitle="枚举字段颜色"}Init(){return p(this,null,function*(){this.entity=new d,this.KeyOfEn="IsEnableEnumColor",this.AddGroup("A","不启用"),this.Blank("0","启用",this.Desc0),this.SelectItemsByList("1","选择颜色枚举字段",this.Desc1,!0,yield this.GenerAttrs(),"EnumColorField")})}GenerAttrs(){return p(this,null,function*(){const o=(yield u.GetEn(this.PKVal))._enMap.attrs.filter(e=>e.IsEnum==!0).map(e=>({Name:e.Desc,No:e.Key}));return JSON.stringify(o)})}AfterSave(t,o){if(t==o)throw new Error("Method not implemented.")}BtnClick(t,o,e){if(t==o||t===e)throw new Error("Method not implemented.")}}export{_ as GPE_EnumColorField};

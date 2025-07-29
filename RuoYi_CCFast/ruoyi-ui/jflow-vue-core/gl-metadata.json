@@ -12,6 +12,12 @@
     "filePath": "src/App/CCOA/KnowledgeManagement/GL_Knowledge.ts"
   },
   {
+    "classId": "GL_NearOK",
+    "pageTitle": "近期成交",
+    "className": "GL_NearOK",
+    "filePath": "src/App/CRM/GL_NearOK.ts"
+  },
+  {
     "classId": "GL_Kaohe",
     "pageTitle": "考核",
     "className": "GL_Kaohe",
@@ -24,20 +30,140 @@
     "filePath": "src/App/Demo/GL_StudentHome.ts"
   },
   {
+    "classId": "GL_StartNBPort",
+    "pageTitle": "发起流程",
+    "className": "GL_StartNBPort",
+    "filePath": "src/App/NBPort/GL_StartNBPort.ts"
+  },
+  {
+    "classId": "GL_TAMyPrjs",
+    "pageTitle": "我的项目",
+    "className": "GL_TAMyPrjs",
+    "filePath": "src/App/TA/GenerList/GL_TAMyPrjs.ts"
+  },
+  {
+    "classId": "GL_TAMyTracks",
+    "pageTitle": "我的日志",
+    "className": "GL_TAMyTracks",
+    "filePath": "src/App/TA/GenerList/GL_TAMyTracks.ts"
+  },
+  {
+    "classId": "GL_TAStart",
+    "pageTitle": "创建项目",
+    "className": "GL_TAStart",
+    "filePath": "src/App/TA/GenerList/GL_TAStart.ts"
+  },
+  {
+    "classId": "GL_TATodolist",
+    "pageTitle": "任务待办",
+    "className": "GL_TATodolist",
+    "filePath": "src/App/TA/GenerList/GL_TATodolist.ts"
+  },
+  {
+    "classId": "GL_TATracks",
+    "pageTitle": "任务日志",
+    "className": "GL_TATracks",
+    "filePath": "src/App/TA/GenerList/GL_TATracks.ts"
+  },
+  {
+    "classId": "GL_TACC",
+    "pageTitle": "抄送",
+    "className": "GL_TACC",
+    "filePath": "src/App/TA/db/GL_TACC.ts"
+  },
+  {
+    "classId": "GL_TAChecking",
+    "pageTitle": "任务待确认",
+    "className": "GL_TAChecking",
+    "filePath": "src/App/TA/db/GL_TAChecking.ts"
+  },
+  {
+    "classId": "GL_TAComplete",
+    "pageTitle": "已完成",
+    "className": "GL_TAComplete",
+    "filePath": "src/App/TA/db/GL_TAComplete.ts"
+  },
+  {
+    "classId": "GL_TADraft",
+    "pageTitle": "草稿",
+    "className": "GL_TADraft",
+    "filePath": "src/App/TA/db/GL_TADraft.ts"
+  },
+  {
+    "classId": "GL_TAFocus",
+    "pageTitle": "我的关注(收藏)",
+    "className": "GL_TAFocus",
+    "filePath": "src/App/TA/db/GL_TAFocus.ts"
+  },
+  {
+    "classId": "GL_TARecentStart",
+    "pageTitle": "我发起的",
+    "className": "GL_TARecentStart",
+    "filePath": "src/App/TA/db/GL_TARecentStart.ts"
+  },
+  {
+    "classId": "GL_TARecentWork",
+    "pageTitle": "近期工作",
+    "className": "GL_TARecentWork",
+    "filePath": "src/App/TA/db/GL_TARecentWork.ts"
+  },
+  {
+    "classId": "GL_TARuning",
+    "pageTitle": "在途",
+    "className": "GL_TARuning",
+    "filePath": "src/App/TA/db/GL_TARuning.ts"
+  },
+  {
+    "classId": "GL_TARunning",
+    "pageTitle": "在途",
+    "className": "GL_TARunning",
+    "filePath": "src/App/TA/db/GL_TARunning.ts"
+  },
+  {
+    "classId": "GL_TATimeout",
+    "pageTitle": "超时工作",
+    "className": "GL_TATimeout",
+    "filePath": "src/App/TA/db/GL_TATimeout.ts"
+  },
+  {
+    "classId": "GL_AskBill",
+    "pageTitle": "信息采集",
+    "className": "GL_AskBill",
+    "filePath": "src/CCFast/CCBill/AskBill/GL_AskBill.ts"
+  },
+  {
+    "classId": "GL_AskBillDtl",
+    "pageTitle": "调查详情",
+    "className": "GL_AskBillDtl",
+    "filePath": "src/CCFast/CCBill/AskBill/GL_AskBillDtl.ts"
+  },
+  {
+    "classId": "GL_AskExam",
+    "pageTitle": "考卷测评",
+    "className": "GL_AskExam",
+    "filePath": "src/CCFast/CCBill/AskExam/GL_AskExam.ts"
+  },
+  {
+    "classId": "GL_AskExamDtl",
+    "pageTitle": "调查详情",
+    "className": "GL_AskExamDtl",
+    "filePath": "src/CCFast/CCBill/AskExam/GL_AskExamDtl.ts"
+  },
+  {
     "classId": "GL_AskFlow",
-    "pageTitle": "流程活动",
+    "pageTitle": "流程",
     "className": "GL_AskFlow",
     "filePath": "src/CCFast/CCBill/AskFlow/GL_AskFlow.ts"
   },
   {
-    "classId": "GL_AskFrmDtl",
+    "classId": "GL_AskFlowDtl",
     "pageTitle": "调查详情",
-    "className": "GL_AskFrmDtl",
+    "className": "GL_AskFlowDtl",
     "filePath": "src/CCFast/CCBill/AskFlow/GL_AskFlowDtl.ts"
   },
   {
     "classId": "GL_AskFrm",
-    "pageTitle": "调查问卷",
+    "pageTitle": "信息采集",
     "className": "GL_AskFrm",
     "filePath": "src/CCFast/CCBill/AskFrm/GL_AskFrm.ts"
   },
@@ -48,20 +174,32 @@
     "filePath": "src/CCFast/CCBill/AskFrm/GL_AskFrmDtl.ts"
   },
   {
-    "classId": "GL_AskFrmRecent",
-    "pageTitle": "",
-    "className": "GL_AskFrmRecent",
-    "filePath": "src/CCFast/CCBill/AskFrmSetting/GL_AskFrmRecent.ts"
+    "classId": "GL_AskFrmHistory",
+    "pageTitle": "历史活动",
+    "className": "GL_AskFrmHistory",
+    "filePath": "src/CCFast/CCBill/AskFrmSetting/GL_AskFrmHistory.ts"
+  },
+  {
+    "classId": "GL_AskFrmMyCreate",
+    "pageTitle": "我创建的",
+    "className": "GL_AskFrmMyCreate",
+    "filePath": "src/CCFast/CCBill/AskFrmSetting/GL_AskFrmMyCreate.ts"
+  },
+  {
+    "classId": "GL_AskFrmPublic",
+    "pageTitle": "公共活动",
+    "className": "GL_AskFrmPublic",
+    "filePath": "src/CCFast/CCBill/AskFrmSetting/GL_AskFrmPublic.ts"
   },
   {
     "classId": "GL_AskFrmRuning",
-    "pageTitle": "进行中",
+    "pageTitle": "派发工作",
     "className": "GL_AskFrmRuning",
     "filePath": "src/CCFast/CCBill/AskFrmSetting/GL_AskFrmRuning.ts"
   },
   {
     "classId": "GL_AskFrmStart",
-    "pageTitle": "发起单据",
+    "pageTitle": "创建活动",
     "className": "GL_AskFrmStart",
     "filePath": "src/CCFast/CCBill/AskFrmSetting/GL_AskFrmStart.ts"
   },
