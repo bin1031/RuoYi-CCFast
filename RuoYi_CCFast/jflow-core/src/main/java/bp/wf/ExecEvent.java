@@ -86,7 +86,7 @@ public class ExecEvent
 			mystrs = md.getHisFEB().DoIt(eventType, en, atParas);
 		}
 
-		if (str == null)
+		if (str == null || str.equals("null"))
 		{
 			return mystrs;
 		}

@@ -719,8 +719,6 @@ public class Flow extends bp.en.EntityNoName
 
 			//检查报表.
 			this.CheckRpt();
-			//int i = wk.DirectInsert();
-			//if (i == 0)
 			throw new RuntimeException("@创建工作失败：请您刷新一次，如果问题仍然存在请反馈给管理员，技术信息：" + ex.getStackTrace() + " @ 技术信息:" + ex.getMessage());
 		}
 
@@ -2440,10 +2438,10 @@ public class Flow extends bp.en.EntityNoName
 	 事件:
 	 */
 	public final FrmEvents getFrmEvents() throws Exception {
-		FrmEvents ens = (FrmEvents) this.GetEntitiesAttrFromAutoNumCache(new FrmEvents(), FrmEventAttr.FlowNo, this.getNo(), null, null, null);
+		FrmEvents ens = (FrmEvents) this.GetEntitiesAttrFromAutoNumCache(new FrmEvents(), FrmEventAttr.RefPKVal, this.getNo());
 		if(ens.size() == 0){
 			ens = (FrmEvents)this.GetEntitiesAttrFromAutoNumCache(new FrmEvents(),
-					FrmEventAttr.RefPKVal, this.getNo());
+					FrmEventAttr.FlowNo, this.getNo());
 		}
 		return ens instanceof FrmEvents ? (FrmEvents)ens : null;
 	}

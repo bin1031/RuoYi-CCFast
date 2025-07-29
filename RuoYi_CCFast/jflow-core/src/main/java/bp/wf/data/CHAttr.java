@@ -53,11 +53,11 @@ public class CHAttr
 	/** 
 	 当事人
 	*/
-	public static final String FK_Emp = "FK_Emp";
+	public static final String EmpNo = "EmpNo";
 	/** 
 	 当事人名称
 	*/
-	public static final String FK_EmpT = "FK_EmpT";
+	public static final String EmpNoT = "EmpNoT";
 	/** 
 	 相关当事人
 	*/

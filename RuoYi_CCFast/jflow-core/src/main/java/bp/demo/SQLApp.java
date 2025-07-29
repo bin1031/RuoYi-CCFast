@@ -7,6 +7,9 @@ public class SQLApp {
 	}
 
 	public static String Gener_App(String mark, Hashtable ht) throws Exception {
+		String key = null;
+		if (ht != null && ht.containsKey("Key") == true)
+			key = ht.get("Key").toString();
 		// 产品规范管理
 		if (mark.startsWith("App_Product_Plan") == true) {
 			return productPlan(mark, ht);
@@ -25,7 +28,56 @@ public class SQLApp {
 		if (mark.startsWith("App_User_Info") == true) {
 			return productPlan(mark, ht);
 		}
+		String sql = "";
+		if (mark.startsWith("App_QmsAuditOfficer") == true) {
+			//过程审核
+			if (ht.get("leixing") .equals("0")) {
+				sql = "SELECT empno as No,empname as Name FROM qms_qiatypeemp WHERE QIATypeNo='02' ";
+			}
+			//体系审核
+			else {
+				sql = "SELECT empno as No,empname as Name FROM qms_qiatypeemp WHERE QIATypeNo='01' ";
+			}
+			return sql;
+		}
+		//绑定未开始的计划
+		if (mark.startsWith("App_QmsAuditPlanId") == true) {
+			//过程审核
+			if (ht.get("leixing").equals("0")) {
+				sql = "SELECT MyPK AS No,JiHuaDanHao AS Name,ND as 年度,YF as 月份,SQL_KeHuT as 客户名称,ChanPinLeiXingT as 产品类型,ChanPinJiXing as 产品机型,ShenHeBiaoZhunT as 审核标准,SQL_ShenHeYuanT as 审核员  FROM qms_plan WHERE plansta='0'";
+			}
+			//体系审核
+			else {
+				sql = "SELECT MyPK AS No,JiHuaDanHao AS Name,YF as 月份, case NeiWaiBuShenHe when 0 then '内部' else '外部' end  as 内外部审核,ShenHeTiXiT as 审核体系,SQL_TiXiShenHeYuanT as 审核员 FROM QMS_SystemPlan WHERE plansta='0'";
+			}
+			return sql;
+		}
+		if (mark.startsWith("App_QmsAuditDeptManagerId") == true) {
+			//获取部门经理
+			sql = "SELECT a.No,a.Name FROM port_emp a, port_deptempstation c WHERE a.No = c.FK_Emp AND c.FK_Dept = '1005' AND c.FK_Station = '0'";
+			return sql;
+		}
+		if (mark.startsWith("App_QmsWTSortId") == true) {
+			//获取2级
+			sql = "SELECT No,Name FROM qms_wtsort2 WHERE Sort1='"+key+"'";
+			return sql;
+		}
+		if (mark.startsWith("App_QmsAuditSystemId") == true) {
+			//获取体系管理员和代理体系管理员
+			sql = "SELECT a.No,a.Name FROM port_emp a, port_deptempstation c WHERE a.No = c.FK_Emp AND c.FK_Dept = '1005'";
+			return sql;
+		}
+		if (mark.startsWith("App_QmsPlanIdFull") == true) {
+			//过程审核
+			if (ht.get("ShenHeLeiXing").equals("0")) {
+				sql = "select SQL_KeHu,SQL_KeHuT as Customer,ChanPinLeiXing,ChanPinLeiXingT as ProType,ChanPinJiXing as Product FROM qms_plan where mypk='"+key+"'";
+				return sql;
+			}else {
+				//体系审核
 
+			}
+			return sql;
+		}
 		throw new Exception("err@没有判断的SQL标记:" + mark);
 	}
 

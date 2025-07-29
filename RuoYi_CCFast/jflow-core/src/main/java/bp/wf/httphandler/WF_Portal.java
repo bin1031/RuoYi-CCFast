@@ -1537,10 +1537,10 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 					continue;
 				}
 
-				if (menu.getModuleNo().equals(item.getNo()) == false)
-				{
-					continue;
-				}
+//				if (menu.getModuleNo().equals(item.getNo()) == false)
+//				{
+//					continue;
+//				}
 
 				//找到关于系统的控制权限集合.
 				bp.en.Entities tempVar3 = pcs.GetEntitiesByKey(PowerCenterAttr.CtrlPKVal, menu.getNo());
@@ -2230,10 +2230,11 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 				{
 					continue;
 				}
-				if (menu.getModuleNo().equals(item.getNo()) == false)
-				{
-					continue;
-				}
+				// 存在系统级别菜单
+//				if (menu.getModuleNo().equals(item.getNo()) == false)
+//				{
+//					continue;
+//				}
 
 				//找到关于系统的控制权限集合.
 				Object tempVar = pcs.GetEntitiesByKey(PowerCenterAttr.CtrlPKVal, menu.getNo());
@@ -2557,10 +2558,10 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 				{
 					continue;
 				}
-				if (module.getSystemNo().equals(item.getNo()) == false)
-				{
-					continue;
-				}
+//				if (module.getSystemNo().equals(item.getNo()) == false)
+//				{
+//					continue;
+//				}
 
 				//找到关于系统的控制权限集合.
 				Object tempVar2 = pcs.GetEntitiesByKey(PowerCenterAttr.CtrlPKVal, module.getNo());
@@ -2726,7 +2727,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 							break;
 						}
 						sql = Glo.DealExp(sql, null);
-						if (DBAccess.RunSQLReturnValInt(sql, 0) > 0)
+						if (DBAccess.RunSQLReturnValLong(sql, 0) > 0)
 						{
 							menusCopy.AddEntity(menu);
 							break;

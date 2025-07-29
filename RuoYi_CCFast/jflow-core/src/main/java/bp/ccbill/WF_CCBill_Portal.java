@@ -84,31 +84,36 @@ public class WF_CCBill_Portal extends bp.difference.handler.DirectoryPageBase
 	public static String Default_TodoNums() throws Exception {
 		Hashtable ht = new Hashtable();
 
-		//我发起的草稿
+		// 我发起的草稿
 		ht.put("Todolist_Draft", bp.wf.Dev2Interface.getTodolistDraft());
 
-		////我发起在处理的流程
+		// 我发起在处理的流程
 		ht.put("MyStart_Runing", bp.wf.Dev2Interface.getMyStartRuning());
 
-		////我发起已完成的流程
+		// 我发起已完成的流程
 		ht.put("MyStart_Complete", bp.wf.Dev2Interface.getMyStartComplete());
 
-		//我处理的待办数量
+		// 我处理的待办数量
 		ht.put("Todolist_EmpWorks", bp.wf.Dev2Interface.getTodolistEmpWorks());
 
-		//抄送待阅数量
+		// 抄送待阅数量
 		ht.put("CCList_UnRead", bp.wf.Dev2Interface.getCCListUnRead());
 
-		//抄送已阅数量
+		// 抄送已阅数量
 		ht.put("CCList_Read", bp.wf.Dev2Interface.getCCListRead());
 
-		//待办待阅数量
+		// 待办待阅数量
 		ht.put("Todolist_UnRead", bp.wf.Dev2Interface.getTodolistUnRead());
 
-		//待办已阅数量
+		// 待办已阅数量
 		ht.put("Todolist_Read", bp.wf.Dev2Interface.getTodolistRead());
-		//消息数量
+
+		// 消息数量
 		ht.put("Todolist_Msg", bp.wf.Dev2Interface.getTodolistMsg());
+
+		// 我的正在运行中的调查问卷
+		ht.put("AskFrm_Running", bp.wf.Dev2Interface.getAskFrmRunning());
+
 		return bp.tools.Json.ToJson(ht);
 	}
 	/**

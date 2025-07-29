@@ -6989,7 +6989,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				chNode.setStartDT(gwl.getRDT());
 				chNode.setEndDT(gwl.getCDT());
 				chNode.setEmpNo(gwl.getEmpNo());
-				chNode.setEmpT(gwl.getEmpName());
+				chNode.setEmpNoT(gwl.getEmpName());
 				continue;
 
 			}
@@ -7000,7 +7000,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			chNode.setStartDT(gwl.getRDT());
 			chNode.setEndDT(gwl.getCDT());
 			chNode.setEmpNo(gwl.getEmpNo());
-			chNode.setEmpT(gwl.getEmpName());
+			chNode.setEmpNoT(gwl.getEmpName());
 			chNode.SetPara("RDT", gwl.getRDT());
 			chNode.SetPara("CDT", gwl.getCDT());
 			chNode.SetPara("IsPass", gwl.getItIsPass());

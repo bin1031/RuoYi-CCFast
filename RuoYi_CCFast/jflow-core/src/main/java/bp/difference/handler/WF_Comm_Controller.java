@@ -104,7 +104,6 @@ public class WF_Comm_Controller extends HttpHandlerBase {
             doType = doMethod;
         if (DataType.IsNullOrEmpty(doType) == true)
             throw new RuntimeException("err@没有获取到执行的方法");
-
         doType = doType.toLowerCase();
         if (doType.contains("login") == true
                 || doType.contains("index")
@@ -130,6 +129,7 @@ public class WF_Comm_Controller extends HttpHandlerBase {
                 || doType.contains("port_init")
                 || doType.contains("portsaas_init")
                 || doType.contains("getuserinfo")
+                || doType.contains("getgzuserinfo")
                 || doType.contains("user_orgnos")
                 || doType.contains("sso_init")
                 || doType.contains("sso_callback")

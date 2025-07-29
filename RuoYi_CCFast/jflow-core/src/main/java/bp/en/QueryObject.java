@@ -589,9 +589,12 @@ public class QueryObject
         if (this._orderBy.indexOf("ORDER BY") != -1)
 		{
 			if(attr.contains(",")){
+				boolean isAsc = attr.toLowerCase().contains("desc") ? false:true;
+				attr = replaceIgnoreCase(attr,"desc","");
+				attr = replaceIgnoreCase(attr,"asc","");
 				String[] orderBys = attr.trim().split(",");
 				for(String orderBy : orderBys){
-					this._orderBy += " , " + attr2Field(orderBy);
+					this._orderBy += " , " + attr2Field(orderBy.trim()) + (isAsc ? " ASC" : " DESC");
 				}
 			}
 			else{
@@ -613,13 +616,16 @@ public class QueryObject
 		else
 		{
 			if(attr.contains(",")){
+				boolean isAsc = attr.toLowerCase().contains("desc") ? false:true;
+				attr = replaceIgnoreCase(attr,"desc","");
+				attr = replaceIgnoreCase(attr,"asc","");
 				String[] orderBys = attr.trim().split(",");
 				int i =0;
 				for(String orderBy : orderBys){
 					if(i == 0)
-						this._orderBy = " ORDER BY " + attr2Field(orderBy);
+						this._orderBy = " ORDER BY " + attr2Field(orderBy.trim()) + (isAsc ? " ASC" : " DESC");
 					else
-						this._orderBy += " , " + attr2Field(orderBy);
+						this._orderBy += " , " + attr2Field(orderBy.trim()) + (isAsc ? " ASC" : " DESC");
 					i++;
 				}
 			}
@@ -752,7 +758,6 @@ public class QueryObject
 		}
 
 		return this.getHisMap().getPhysicsTable() + "." + attr.getField();
-		// return this.HisMap.getPhysicsTable() + "."+attr;
 	}
 	public final DataTable DoGroupReturnTable(Entity en, Attrs attrsOfGroupKey, Attr attrGroup, GroupWay gw, OrderWay ow) throws Exception
 	{

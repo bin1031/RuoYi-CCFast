@@ -2691,7 +2691,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         }
         String orderField = this.GetRequestVal("OrderField");
         String orderBy = this.GetRequestVal("OrderBy");
-        return bp.wf.CCFormAPI.GetDtlInfoByPage(mapDtl,en,dtlRefPKVal,this.getPageIdx(),this.GetRequestVal("paras"),orderField,orderBy);
+        return bp.wf.CCFormAPI.GetDtlInfoByPage(mapDtl,en,dtlRefPKVal,this.GetRequestValInt("PageIdx"),this.GetRequestVal("paras"),orderField,orderBy);
        // return bp.tools.Json.ToJson(dt);
     }
 

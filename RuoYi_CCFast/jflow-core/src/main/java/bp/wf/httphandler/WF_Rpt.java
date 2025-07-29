@@ -207,7 +207,6 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
             md.RetrieveFromDBSources();
         }
 
-
         String dtFrom = this.GetRequestVal("DTFrom");
         String dtTo = this.GetRequestVal("DTTo");
         String keyWord = this.GetRequestVal("KeyWords");
@@ -220,10 +219,8 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
         if(attrs.contains("FlowEndNode")==false)
             SearchFlow_InitFields();
 
-
         //设置查询条件.
         QueryObject qo = new QueryObject(ges);
-
 
         ///#region 控制状态.
         //已经完成的.
@@ -251,6 +248,13 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
             qo.AddWhere(NDXRptBaseAttr.WFState, ">=", 1); //必须的条件.
         }
         ///#endregion 控制状态.
+
+        //#region 根据流程停留节点查询
+        if(this.getNodeID() != 0){
+            qo.addAnd();
+            qo.AddWhere(NDXRptBaseAttr.FlowEndNode, "=", this.getNodeID());
+        }
+        //#endregion 根据流程停留节点查询
 
         ///#region 时间范围.
         if (DataType.IsNullOrEmpty(dtTo) == false) {

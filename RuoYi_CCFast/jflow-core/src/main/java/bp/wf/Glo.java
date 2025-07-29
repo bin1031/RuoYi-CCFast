@@ -254,7 +254,7 @@ public class Glo
 		String s = SystemConfig.GetValByKey("PrintBackgroundWord","");
 		if (DataType.IsNullOrEmpty(s))
 		{
-			s = "驰骋工作流引擎@开源驰骋 - ccflow@openc";
+			s = "驰骋工作流引擎@开源驰骋 - ccflow@opencc";
 		}
 		return s;
 	}
@@ -1724,8 +1724,8 @@ public class Glo
 		ch.setFK_Dept(WebUser.getDeptNo()); //部门.
 		ch.setFK_DeptT(WebUser.getDeptName());
 
-		ch.setFK_Emp(WebUser.getNo()); //当事人.
-		ch.setFK_EmpT(WebUser.getName());
+		ch.setEmpNo(WebUser.getNo()); //当事人.
+		ch.setEmpNoT(WebUser.getName());
 
 		// 处理相关联的当事人.
 		ch.setGroupEmpsNames(todoEmps);

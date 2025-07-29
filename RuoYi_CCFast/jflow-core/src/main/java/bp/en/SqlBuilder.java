@@ -1047,6 +1047,10 @@ public class SqlBuilder  implements Serializable {
     public static String GenerFormWhereOfMS(Entity en) throws Exception {
         String from = " FROM " + en.getEnMap().getPhysicsTable();
 
+        if(SystemConfig.getAppCenterDBType( ) == DBType.MSSQL){
+            from += " WITH (NOLOCK) ";
+        }
+
         //去除原因有时获取外键不正确
         //if (en.getEnMap().HisFKAttrs.size() == 0)
         //    return from + " WHERE (1=1)";
@@ -1102,6 +1106,9 @@ public class SqlBuilder  implements Serializable {
      */
     public static String GenerFormWhereOfMS(Entity en, Map map) throws Exception {
         String from = " FROM " + map.getPhysicsTable();
+        if(SystemConfig.getAppCenterDBType( ) == DBType.MSSQL){
+            from += " WITH (NOLOCK) ";
+        }
         //	String where="  ";
         String table = "";
         String tableAttr = "";

@@ -6,6 +6,7 @@ import bp.en.*;
 import bp.sys.*;
 import bp.wf.*;
 import bp.wf.Glo;
+import bp.wf.port.WFEmp;
 
 /**
  消息推送
@@ -754,6 +755,7 @@ public class PushMsg extends EntityMyPK
 				//处理短消息.
 				toEmpIDs += empName + ",";
 			}
+			return "@已向:{" + toEmpIDs + "}发送了短消息提醒.";
 		}
 		///#endregion 按照SQL计算
 
@@ -784,6 +786,7 @@ public class PushMsg extends EntityMyPK
 				//处理短消息.
 				toEmpIDs += emp.getName() + ",";
 			}
+			return "@已向:{" + toEmpIDs + "}发送了短消息提醒.";
 		}
 
 		///#endregion 发送给指定的接收人
@@ -807,6 +810,7 @@ public class PushMsg extends EntityMyPK
 			Dev2Interface.Port_SendMessage(starter, smsDocReal, mailTitle, this.getEventNo(), "WKAlt" + currNode.getNodeID() + "_" + workid, WebUser.getNo(), openUrl, this.getSMSPushModel(), workid, null, atParas);
 			//处理短消息.
 			toEmpIDs += starterName + ",";
+			return "@已向:{" + toEmpIDs + "}发送了短消息提醒.";
 		}
 		///#endregion 发送给流程发起人
 		///#region 不同的消息事件，接收人不同的处理
@@ -816,6 +820,7 @@ public class PushMsg extends EntityMyPK
 		{
 			/*当前节点的处理人.*/
 			toEmpIDs = jumpToEmps;
+			String toEmpNames = "";
 			String[] myEmpStrs = toEmpIDs.split("[,]", -1);
 			for (String empNo : myEmpStrs)
 			{
@@ -823,16 +828,16 @@ public class PushMsg extends EntityMyPK
 				{
 					continue;
 				}
-
+				WFEmp emp = new WFEmp(empNo);
 				// 因为要发给不同的人，所有需要clone 一下，然后替换发送.
 				Object tempVar5 = smsDoc;
 				String smsDocReal = tempVar5 instanceof String ? (String)tempVar5 : null;
 				smsDocReal = smsDocReal.replace("{EmpStr}", empNo);
 				openUrl = openUrl.replace("{EmpStr}", empNo);
-
+				toEmpNames+=emp.getName()+",";
 				Dev2Interface.Port_SendMessage(empNo, smsDocReal, mailTitle, this.getEventNo(), "WKAlt" + currNode.getNodeID() + "_" + workid, WebUser.getNo(), openUrl, this.getSMSPushModel(), workid, null, atParas);
 			}
-			return "@已向:{" + toEmpIDs + "}发送提醒信息.";
+			return "@已向:{" + toEmpNames + "}发送提醒信息.";
 		}
 
 		///#endregion 工作到达、退回、移交、撤销
@@ -876,6 +881,7 @@ public class PushMsg extends EntityMyPK
 				return "";
 			}
 			String empsStrs = "";
+			String toEmpNames = "";
 			for (DataRow dr : dt.Rows)
 			{
 				empsStrs += dr.getValue("Emps");
@@ -891,6 +897,7 @@ public class PushMsg extends EntityMyPK
 							continue;
 						}
 						empsStrs += str.split("[,]", -1)[0] + "@";
+						toEmpNames += str.split("[,]", -1)[1] + ",";
 					}
 				}
 			}
@@ -929,6 +936,7 @@ public class PushMsg extends EntityMyPK
 			//获取当前节点的接收人
 			GenerWorkFlow gwf = new GenerWorkFlow(workid);
 			String[] myEmpStrs = gwf.getTodoEmps().split("[;]", -1);
+			toEmpIDs="";
 			for (String emp : myEmpStrs)
 			{
 				if (DataType.IsNullOrEmpty(emp))
@@ -940,6 +948,8 @@ public class PushMsg extends EntityMyPK
 				{
 					continue;
 				}
+				if(empA.length == 2)
+					toEmpIDs+=empA[1]+",";
 				// 因为要发给不同的人，所有需要clone 一下，然后替换发送.
 				Object tempVar8 = smsDoc;
 				String smsDocReal = tempVar8 instanceof String ? (String)tempVar8 : null;
@@ -947,6 +957,7 @@ public class PushMsg extends EntityMyPK
 				openUrl = openUrl.replace("{EmpStr}", empA[0]);
 				Dev2Interface.Port_SendMessage(empA[0], smsDocReal, mailTitle, this.getEventNo(), "WKAlt" + currNode.getNodeID() + "_" + workid, WebUser.getNo(), openUrl, this.getSMSPushModel(), workid, null, atParas);
 			}
+			return "@已向:{" + toEmpIDs + "}发送了短消息提醒.";
 		}
 		///#endregion 节点预警、逾期
 

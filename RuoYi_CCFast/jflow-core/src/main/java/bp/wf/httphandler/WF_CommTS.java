@@ -1942,5 +1942,51 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 
 		return bp.tools.Json.ToJson(ds);
 	}
+	public final String Dtl2DFixRow_Init() throws Exception {
+		Entity en =  ClassFactory.GetEn(this.getEnName());
+		if(en == null)
+			return "err@参数类名不正确.";
+		DataSet ds = new DataSet();
+		Attrs attrs = en.getEnMap().getAttrs();
+		//获取Sort1
+		Attr attr = attrs.GetAttrByKey(this.GetRequestVal("Sort1"));
+		if(attr.getItIsEnum())
+			return "err@一维字段不能是枚举类型";
+		DataTable dt = null;
+		//Sort1处理
+		String uiBindKey = attr.getUIBindKey();
+		if(uiBindKey.toUpperCase().contains("SELECT") == true){
+			uiBindKey = bp.wf.Glo.DealExp(uiBindKey,null);
+			dt = DBAccess.RunSQLReturnTable(uiBindKey);
+			dt.TableName = "Sort1";
+			ds.Tables.add(dt);
+		}else{
+			if(uiBindKey.startsWith("Ens,")){
+				String[] strs = uiBindKey.split(",");
+				uiBindKey = strs[strs.length-1];
+			}
+			dt = bp.pub.PubClass.GetDataTableByUIBineKey(uiBindKey, null);
+			dt.TableName = "Sort1";
+			ds.Tables.add(dt);
+		}
+		//Sort2处理
+		attr = attrs.GetAttrByKey(this.GetRequestVal("Sort2"));
+		uiBindKey = attr.getUIBindKey();
+		if(uiBindKey.toUpperCase().contains("SELECT") == true){
+			uiBindKey = bp.wf.Glo.DealExp(uiBindKey,null);
+			dt = DBAccess.RunSQLReturnTable(uiBindKey);
+			dt.TableName = "Sort2";
+			ds.Tables.add(dt);
+		}else{
+			if(uiBindKey.startsWith("Ens,")){
+				String[] strs = uiBindKey.split(",");
+				uiBindKey = strs[strs.length-1];
+			}
+			dt = bp.pub.PubClass.GetDataTableByUIBineKey(uiBindKey, null);
+			dt.TableName = "Sort2";
+			ds.Tables.add(dt);
+		}
+		return bp.tools.Json.ToJson(ds);
+	}
 
 }

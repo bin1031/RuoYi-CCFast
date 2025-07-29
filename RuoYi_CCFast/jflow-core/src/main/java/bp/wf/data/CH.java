@@ -139,20 +139,22 @@ public class CH extends EntityMyPK
 	/** 
 	 操作人员
 	*/
-	public final String getFK_Emp()  {
-		return this.GetValStringByKey(CHAttr.FK_Emp);
+	public final String getEmpNo()  {
+		return this.GetValStringByKey(CHAttr.EmpNo);
 	}
-	public final void setFK_Emp(String value){
-		this.SetValByKey(CHAttr.FK_Emp, value);
+	public final void setEmpNo(String value)  throws Exception
+	{
+		this.SetValByKey(CHAttr.EmpNo, value);
 	}
-	/** 
+	/**
 	 人员
-	*/
-	public final String getFK_EmpT()  {
-		return this.GetValStringByKey(CHAttr.FK_EmpT);
+	 */
+	public final String getEmpNoT()  {
+		return this.GetValStringByKey(CHAttr.EmpNoT);
 	}
-	public final void setFK_EmpT(String value){
-		this.SetValByKey(CHAttr.FK_EmpT, value);
+	public final void setEmpNoT(String value)  throws Exception
+	{
+		this.SetValByKey(CHAttr.EmpNoT, value);
 	}
 	/** 
 	 相关当事人
@@ -325,7 +327,7 @@ public class CH extends EntityMyPK
 		map.AddMyPK(true);
 
 
-			///#region 基本属性.
+		//#region 基本属性.
 		map.AddTBInt(CHAttr.WorkID, 0, "工作ID", false, true);
 		map.AddTBInt(CHAttr.FID, 0, "FID", false, true);
 		map.AddTBString(CHAttr.Title, null, "标题", false, false, 0, 900, 5);
@@ -341,10 +343,10 @@ public class CH extends EntityMyPK
 		map.AddTBString(CHAttr.SenderT, null, "发送人名称", true, true, 0, 200, 5);
 
 
-		map.AddTBString(CHAttr.FK_Emp, null, "当事人", true, true, 0, 100, 3);
-		map.AddTBString(CHAttr.FK_EmpT, null, "当事人名称", true, true, 0, 200, 5);
+		map.AddTBString(CHAttr.EmpNo, null, "当事人", true, true, 0, 100, 3);
+		map.AddTBString(CHAttr.EmpNoT, null, "当事人名称", true, true, 0, 200, 5);
 
-			//为邓州增加的属性. 解决多人处理一个节点的工作的问题.
+		//为邓州增加的属性. 解决多人处理一个节点的工作的问题.
 		map.AddTBString(CHAttr.GroupEmps, null, "相关当事人", true, true, 0, 400, 3);
 		map.AddTBString(CHAttr.GroupEmpsNames, null, "相关当事人名称", true, true, 0, 900, 3);
 		map.AddTBInt(CHAttr.GroupEmpsNum, 1, "相关当事人数量", false, false);
@@ -359,10 +361,10 @@ public class CH extends EntityMyPK
 		map.AddTBString(CHAttr.FK_NY, null, "隶属月份", true, true, 0, 10, 10);
 		map.AddDDLSysEnum(CHAttr.DTSWay, 0, "考核方式", true, true, CHAttr.DTSWay, "@0=不考核@1=按照时效考核@2=按照工作量考核");
 
-			///#endregion 基本属性.
+		//#endregion 基本属性.
 
 
-			///#region 计算属性.
+		//#region 计算属性.
 		map.AddTBString(CHAttr.TimeLimit, null, "规定限期", true, true, 0, 50, 5);
 		map.AddTBFloat(CHAttr.OverMinutes, 0, "逾期分钟", false, true);
 		map.AddTBFloat(CHAttr.UseDays, 0, "实际使用天", false, true);
@@ -370,8 +372,9 @@ public class CH extends EntityMyPK
 		map.AddTBInt(CHAttr.CHSta, 0, "状态", true, true);
 		map.AddTBInt(CHAttr.WeekNum, 0, "第几周", false, true);
 		map.AddTBFloat(CHAttr.Points, 0, "总扣分", true, true);
+		//#endregion 计算属性.
 
-			///#endregion 计算属性.
+		map.AddTBString(CHAttr.OrgNo, null, "组织", false, false, 0, 100, 3);
 
 		this.set_enMap(map);
 		return this.get_enMap();

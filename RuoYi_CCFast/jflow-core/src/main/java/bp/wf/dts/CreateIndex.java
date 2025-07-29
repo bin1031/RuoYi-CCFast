@@ -46,7 +46,6 @@ public class CreateIndex extends Method
 	*/
 	@Override
 	public Object Do() throws Exception {
-		String info = "开始为Track表创建索引.";
 
 		// #region 组织表索引.
 		DBAccess.CreatIndex("Port_Emp", "FK_Dept");
@@ -81,12 +80,10 @@ public class CreateIndex extends Method
 		DBAccess.CreatIndex("WF_GenerWorkerList", "WorkID","FK_Node","FK_Emp");
 
 		DBAccess.CreatIndex("WF_CCList", "WorkID");
-//  DBAccess.CreatIndex("WF_CCList", "WorkID","NodeID");
 
 		DBAccess.CreatIndex("WF_CCRole", "NodeID");
 
 		DBAccess.CreatIndex("WF_CH", "WorkID");
-		DBAccess.CreatIndex("WF_CH", "WorkID","EmpNo");
 
 		DBAccess.CreatIndex("WF_CHEval", "FK_Node");
 		DBAccess.CreatIndex("WF_CHNode", "FK_Node");
@@ -186,7 +183,7 @@ public class CreateIndex extends Method
 			DBAccess.CreatIndex(table, "WorkID");
 		}
  		// #endregion 轨迹表创建索引.
-		return info;
+		return "优化成功，已创建索引";
 
 	}
 }

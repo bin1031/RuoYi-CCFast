@@ -8,6 +8,8 @@ import bp.sys.*;
 import bp.sys.printer.PTDBSrc;
 import bp.sys.printer.PTDBSrcs;
 
+import java.util.Hashtable;
+
 public class DB {
     /// <summary>
     /// 数据
@@ -46,7 +48,7 @@ public class DB {
                 }
                 for (DataColumn dc : dt.Columns)
                 {
-                    this.HisDBEles.Add(dc.ColumnName, dc.ColumnName, dt.Rows.get(0).get(dc.ColumnName).toString(), 1, src.getRefFrmID());
+                    this.HisDBEles.Add(dc.ColumnName, dc.ColumnName, String.valueOf(dt.Rows.get(0).get(dc.ColumnName)), 1, src.getRefFrmID());
                 }
                 continue;
             }
@@ -154,6 +156,67 @@ public class DB {
                 mydtl.HisDB = gEDtls.ToDataTableField(); // sFSearch.GenerHisDataTable(en.Row);
                 this.HisDBDtls.Add(mydtl);
                 // this.HisDBEles.Add(key, key, myen.GetValByKey(key), 1, attr.getRefFrmID());
+            }
+        }
+        ///#endregion 生成主表数据源.
+    }
+
+    public DB(String frmID, String frmName, String templateID ,String no) throws Exception {
+        //所有数据源.
+        PTDBSrcs srcs = new PTDBSrcs(templateID); //数据源集合,包含宿主数据源.
+        Hashtable ht=new Hashtable();
+        ht.put("No",no);
+        ///#region 1.生成主表数据源.
+        this.HisDBEles = new DBEles();
+        for (PTDBSrc src : srcs.ToJavaList())
+        {
+            //如果是查询.
+            if (src.getDBTypeID().equals("Search") == true)
+            {
+                SFSearch sFSearch = new SFSearch(src.getRefFrmID());
+                if (sFSearch.getResultNum() == 0)
+                {
+                    continue; //如果是返回多行数据的.
+                }
+
+                //加入到集合里.
+
+                DataTable dt = sFSearch.GenerHisDataTable(ht);
+                if (dt.Rows.size() != 1)
+                {
+                    throw new RuntimeException("err@查询[" + sFSearch.getName() + "，没有获得一行数据，请检查该配置项，为查询提供的参数:");
+                }
+                for (DataColumn dc : dt.Columns)
+                {
+                    this.HisDBEles.Add(dc.ColumnName, dc.ColumnName, String.valueOf(dt.Rows.get(0).get(dc.ColumnName)), 1, src.getRefFrmID());
+                }
+                continue;
+            }
+
+
+
+        }
+        ///#endregion 生成主表数据源.
+        ///#region 2.生成从表数据源.
+        this.HisDBDtls = new DBDtls();
+        for (PTDBSrc src : srcs.ToJavaList())
+        {
+            //如果是查询.
+            if (src.getDBTypeID().equals("Search") == true)
+            {
+                SFSearch sFSearch = new SFSearch(src.getRefFrmID());
+                if (sFSearch.getResultNum() == 1)
+                {
+                    continue; //如果是返回单行数据的.
+                }
+
+                //加入到集合里.
+                DBDtl dtl = new DBDtl();
+                dtl.No = src.getRefFrmID();
+                dtl.Name = src.getRefFrmName();
+                dtl.HisDB = sFSearch.GenerHisDataTable(ht);
+                this.HisDBDtls.Add(dtl);
+                continue;
             }
         }
         ///#endregion 生成主表数据源.

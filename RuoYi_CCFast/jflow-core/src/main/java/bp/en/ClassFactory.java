@@ -169,7 +169,7 @@ public class ClassFactory {
 	 */
 	public static Method GetMethod(String className) {
 		className = bp.sys.base.Glo.DealClassEntityName(className);
-		if (Htable_Method == null) {
+		if (Htable_Method.size() == 0) {
 //			Htable_Method = new Hashtable();
 			String cl = "bp.en.Method";
 			ArrayList<Method> al = ClassFactory.GetObjects(cl);

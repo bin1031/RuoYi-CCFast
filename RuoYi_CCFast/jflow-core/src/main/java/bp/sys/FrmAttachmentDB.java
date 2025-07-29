@@ -655,6 +655,7 @@ public class FrmAttachmentDB extends EntityMyPK {
                     String objectName =  this.getFrmID() + "/" + this.getRefPKVal() + "/" + timestamp + "_" + this.getFileName();
                     minioUtil.uploadObject(objectName, Files.readAllBytes(Paths.get(fileFullPath)), contentType);
                     this.setFileFullName(objectName);
+                    //this.SetPara("MinIOBucket", minioUtil.getMinioBucket());
                     break;
                 case SaveLink://只在数据库中保存链接
                     break;

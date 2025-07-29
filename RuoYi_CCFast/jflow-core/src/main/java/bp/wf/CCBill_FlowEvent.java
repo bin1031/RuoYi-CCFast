@@ -1,5 +1,6 @@
 package bp.wf;
 
+import bp.da.DBAccess;
 import bp.sys.*;
 import bp.en.*;
 /**
@@ -25,14 +26,14 @@ public class CCBill_FlowEvent
 
 			String flowFrmID = "ND" + Integer.parseInt(wn.getHisFlow().getNo() + "01");
 
-			// MapData md = new MapData(flowFrmID);
-
 			//同步主表数据.
 			Row row = wn.rptGe.getRow();
 			MapData md = new MapData(dictFrmID);
 			String enJson = "";
+			String refPKVal = dictWorkID;
 			if(md.getEntityType()== EntityType.FrmEntityNoName){
 				String no = wn.getHisGenerWorkFlow().GetParaString("EntityNoName");
+				refPKVal = no;
 				GEEntityNoName rpt = new GEEntityNoName(dictFrmID);
 				rpt.setNo(no);
 				rpt.Retrieve();
@@ -77,8 +78,8 @@ public class CCBill_FlowEvent
 				geEn.Update(); //更新.
 				enJson = geEn.ToJson();
 			}
-
-
+			//复制从表附件
+			bp.ccbill.Dev2Interface.CopyDtlOrFrmAthData(flowFrmID,String.valueOf(wn.getHisGenerWorkFlow().getWorkID()),dictFrmID,String.valueOf(refPKVal));
 			//修改实体信息.
 			bp.ccbill.Dev2Interface.WriteTrack(dictFrmID,md.getName(), dictWorkID, bp.ccbill.FrmActionType.FlowBaseData, "流程修改实体数据",enJson, wn.getHisFlow().getNo(), wn.getHisFlow().getName(), wn.getHisNode().getNodeID(), wn.getWorkID());
 

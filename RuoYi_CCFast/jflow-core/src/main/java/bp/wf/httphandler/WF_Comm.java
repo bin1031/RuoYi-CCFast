@@ -1458,7 +1458,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			}
 
 			dr = dt.NewRow();
-			dr.setValue("No", en.toString());
+			dr.setValue("No", en.getClass().getName());
 			dr.setValue("Name", en.Title);
 			dr.setValue("GroupName", en.GroupName);
 			dr.setValue("Icon", en.Icon);
@@ -4930,19 +4930,25 @@ aaa	 @return
 		{
 			return "err@类名错误:" + this.getEnsName();
 		}
-
+		DataSet ds = new DataSet();
 		Entity en = ens.getNewEntity();
 		Map map = null;
 		if (this.getEnsName().indexOf("TS.") == 0)
 			map = en.getEnMap();
 		else
 			map = en.getEnMapInTime();
-
-		//Map map = ens.getNewEntity().getEnMapInTime();
 		Attrs attrs = map.getAttrs();
+		MapAttrs mapAttrs = new MapAttrs();
+		if(this.getEnsName().contains(".") == false){
+			mapAttrs.Retrieve(MapAttrAttr.FK_MapData,this.getEnsName(),MapAttrAttr.UIVisible,1);
+		}
 		DataTable dt = new DataTable();
 		dt.Columns.Add("Field");
 		dt.Columns.Add("Name");
+		dt.Columns.Add("NameEN");
+		dt.Columns.Add("NameFT");
+		dt.Columns.Add("NameJA");
+		dt.Columns.Add("NameVI");
 		dt.Columns.Add("Checked");
 		dt.TableName = "Attrs";
 
@@ -4951,14 +4957,27 @@ aaa	 @return
 
 		//判断是否已经选择分组
 		boolean contentFlag = false;
+		String enumKeys = "";
+		MapAttr mapAttr = null;
 		for (Attr attr : attrs)
 		{
 			if (attr.getItIsEnum() == true || attr.getMyDataType() == DataType.AppBoolean ||attr.getUIContralType() == UIContralType.DDL || attr.getUIContralType() == UIContralType.RadioBtn)
 			{
+
 				DataRow dr = dt.NewRow();
 				dr.setValue("Field", attr.getKey());
 				dr.setValue("Name", attr.getDesc());
+				if(this.getEnsName().contains(".") == false){
+					Entity entity  = mapAttrs.GetEntityByKey(this.getEnsName()+"_"+attr.getField());
+					if(entity!=null){
+						mapAttr = (MapAttr)entity;
+						dr.setValue("NameEN", mapAttr.GetValStringByKey("NameEN"));
+						dr.setValue("NameFT", mapAttr.GetValStringByKey("NameFT"));
+						dr.setValue("NameJA", mapAttr.GetValStringByKey("NameJA"));
+						dr.setValue("NameVI", mapAttr.GetValStringByKey("NameVI"));
+					}
 
+				}
 				// 根据状态 设置信息.
 				if (ur.getVals().indexOf(attr.getKey()) != -1)
 				{
@@ -4966,6 +4985,8 @@ aaa	 @return
 					contentFlag = true;
 				}
 				dt.Rows.add(dr);
+				if (attr.getItIsEnum() == true)
+					enumKeys += "'" + attr.getUIBindKey() + "',";
 			}
 
 		}
@@ -4974,8 +4995,37 @@ aaa	 @return
 		{
 			dt.Rows.get(0).setValue("Checked","true");
 		}
+		ds.Tables.add(dt);
+		if (enumKeys.length() > 2)
+		{
+			enumKeys = enumKeys.substring(0, enumKeys.length() - 1);
+			SysEnumMains enumMains = new SysEnumMains();
+			enumMains.RetrieveIn("EnumKey", enumKeys);
+			DataTable mainDt = enumMains.ToDataTableField("EnumMain");
+			ds.Tables.add(mainDt);
+			SysEnums enums = new SysEnums();
+			if(SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+			{
+				enums.RetrieveIn("EnumKey", enumKeys);
 
-		return bp.tools.Json.ToJson(dt);
+			}
+			else
+			{
+				String enumKeyNos = "";
+				for(SysEnumMain enumMain : enumMains.ToJavaList())
+				{
+					enumKeyNos += "'" + enumMain.getNo() + "',";
+				}
+				enumKeyNos = enumKeyNos.substring(0, enumKeyNos.length() - 1);
+				QueryObject qo = new QueryObject(enums);
+				qo.AddWhereIn("EnumKey", enumKeys);
+				qo.addOr();
+				qo.AddWhereIn("RefPK", enumKeyNos);
+				qo.DoQuery();
+			}
+			ds.Tables.add(enums.ToDataTableField("Enums"));
+		}
+		return bp.tools.Json.ToJson(ds);
 	}
 
 	public final String Group_Analysis() throws Exception {
@@ -4992,9 +5042,11 @@ aaa	 @return
 			map = en.getEnMap();
 		else
 			map = en.getEnMapInTime();
-		//Map map = ens.getNewEntity().getEnMapInTime();
 		DataSet ds = new DataSet();
-
+		MapAttrs mapAttrs = new MapAttrs();
+		if(this.getEnsName().contains(".") == false){
+			mapAttrs.Retrieve(MapAttrAttr.FK_MapData,this.getEnsName(),MapAttrAttr.UIVisible,1);
+		}
 
 		//获取注册信息表
 		UserRegedit ur = new UserRegedit(WebUser.getNo(), this.getEnsName() + "_Group");
@@ -5002,6 +5054,10 @@ aaa	 @return
 		DataTable dt = new DataTable();
 		dt.Columns.Add("Field");
 		dt.Columns.Add("Name");
+		dt.Columns.Add("NameEN");
+		dt.Columns.Add("NameFT");
+		dt.Columns.Add("NameJA");
+		dt.Columns.Add("NameVI");
 		dt.Columns.Add("Checked");
 
 		dt.TableName = "Attrs";
@@ -5010,6 +5066,10 @@ aaa	 @return
 		DataRow dtr = dt.NewRow();
 		dtr.setValue("Field", "Group_Number");
 		dtr.setValue("Name", "数量");
+		dtr.setValue("NameEN", "Quantity");
+		dtr.setValue("NameFT", "數量");
+		dtr.setValue("NameJA", "数です");
+		dtr.setValue("NameVI", "Sốlượng");
 		dtr.setValue("Checked", "true");
 		dt.Rows.add(dtr);
 
@@ -5017,15 +5077,27 @@ aaa	 @return
 		ddlDt.TableName = "Group_Number";
 		ddlDt.Columns.Add("No");
 		ddlDt.Columns.Add("Name");
+		ddlDt.Columns.Add("NameEN");
+		ddlDt.Columns.Add("NameFT");
+		ddlDt.Columns.Add("NameJA");
+		ddlDt.Columns.Add("NameVI");
 		ddlDt.Columns.Add("Selected");
 		DataRow ddlDr = ddlDt.NewRow();
 		ddlDr.setValue("No", "SUM");
 		ddlDr.setValue("Name", "求和");
+		ddlDr.setValue("NameEN", "Summation");
+		ddlDr.setValue("NameFT", "求和");
+		ddlDr.setValue("NameJA", "和をとります");
+		ddlDr.setValue("NameVI", "con");
 		ddlDr.setValue("Selected", "true");
 		ddlDt.Rows.add(ddlDr);
 		ddlDr = ddlDt.NewRow();
 		ddlDr.setValue("No", "AVG");
 		ddlDr.setValue("Name", "求平均");
+		ddlDr.setValue("NameEN", "Find the average");
+		ddlDr.setValue("NameFT", "求平均");
+		ddlDr.setValue("NameJA", "平均を求めます");
+		ddlDr.setValue("NameVI", "Tìm kiếm trung bình");
 		if (ur.getVals().indexOf("@Group_Number=AVG") != -1)
 		{
 			ddlDr.setValue("Selected", "true");
@@ -5033,6 +5105,7 @@ aaa	 @return
 		ddlDt.Rows.add(ddlDr);
 		ds.Tables.add(ddlDt);
 		Attrs attrs = map.getAttrs();
+		MapAttr mapAttr = null;
 		for (Attr attr : attrs)
 		{
 			if (attr.getItIsPK() || attr.getItIsNum() == false)
@@ -5067,7 +5140,17 @@ aaa	 @return
 			dtr = dt.NewRow();
 			dtr.setValue("Field", attr.getKey());
 			dtr.setValue("Name", attr.getDesc());
+			if(this.getEnsName().contains(".") == false){
+				Entity entity  = mapAttrs.GetEntityByKey(this.getEnsName()+"_"+attr.getField());
+				if(entity!=null){
+					mapAttr = (MapAttr)entity;
+					dtr.setValue("NameEN", mapAttr.GetValStringByKey("NameEN"));
+					dtr.setValue("NameFT", mapAttr.GetValStringByKey("NameFT"));
+					dtr.setValue("NameJA", mapAttr.GetValStringByKey("NameJA"));
+					dtr.setValue("NameVI", mapAttr.GetValStringByKey("NameVI"));
+				}
 
+			}
 
 			// 根据状态 设置信息.
 			if (ur.getVals().indexOf(attr.getKey()) != -1)
@@ -5080,12 +5163,20 @@ aaa	 @return
 			ddlDt = new DataTable();
 			ddlDt.Columns.Add("No");
 			ddlDt.Columns.Add("Name");
+			ddlDt.Columns.Add("NameEN");
+			ddlDt.Columns.Add("NameFT");
+			ddlDt.Columns.Add("NameJA");
+			ddlDt.Columns.Add("NameVI");
 			ddlDt.Columns.Add("Selected");
 			ddlDt.TableName = attr.getKey();
 
 			ddlDr = ddlDt.NewRow();
 			ddlDr.setValue("No", "SUM");
 			ddlDr.setValue("Name", "求和");
+			ddlDr.setValue("NameEN", "Summation");
+			ddlDr.setValue("NameFT", "求和");
+			ddlDr.setValue("NameJA", "和をとります");
+			ddlDr.setValue("NameVI", "con");
 			if (ur.getVals().indexOf("@" + attr.getKey() + "=SUM") != -1)
 			{
 				ddlDr.setValue("Selected", "true");
@@ -5095,6 +5186,10 @@ aaa	 @return
 			ddlDr = ddlDt.NewRow();
 			ddlDr.setValue("No", "AVG");
 			ddlDr.setValue("Name", "求平均");
+			ddlDr.setValue("NameEN", "Find the average");
+			ddlDr.setValue("NameFT", "求平均");
+			ddlDr.setValue("NameJA", "平均を求めます");
+			ddlDr.setValue("NameVI", "Tìm kiếm trung bình");
 			if (ur.getVals().indexOf("@" + attr.getKey() + "=AVG") != -1)
 			{
 				ddlDr.setValue("Selected", "true");
@@ -5106,6 +5201,10 @@ aaa	 @return
 				ddlDr = ddlDt.NewRow();
 				ddlDr.setValue("No", "AMOUNT");
 				ddlDr.setValue("Name", "求累计");
+				ddlDr.setValue("NameEN", "Seek accumulation");
+				ddlDr.setValue("NameFT", "求累計");
+				ddlDr.setValue("NameJA", "累積を求めます");
+				ddlDr.setValue("NameVI", "Tìm kiếm tổng hợp");
 				if (ur.getVals().indexOf("@" + attr.getKey() + "=AMOUNT") != -1)
 				{
 					ddlDr.setValue("Selected", "true");

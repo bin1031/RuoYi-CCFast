@@ -6,6 +6,8 @@ import bp.ccbill.template.Method;
 import bp.ccbill.template.*;
 import bp.ccfast.ccmenu.Menu;
 import bp.ccfast.ccmenu.MenuAttr;
+import bp.ccfast.ccmenu.PowerCenter;
+import bp.ccfast.ccmenu.PowerCenters;
 import bp.da.*;
 import bp.difference.ContextHolderUtils;
 import bp.difference.StringHelper;
@@ -22,6 +24,7 @@ import bp.tools.HttpClientUtil;
 import bp.tools.Json;
 import bp.web.WebUser;
 import bp.wf.*;
+import bp.wf.Glo;
 import bp.wf.httphandler.WF_WorkOpt;
 import bp.wf.template.FrmNode;
 import bp.wf.template.FrmTracks;
@@ -38,6 +41,9 @@ import javax.servlet.http.HttpServletRequest;
 import java.io.File;
 import java.net.URLDecoder;
 import java.util.*;
+
+import static bp.web.WebUser.getIsAdmin;
+import static bp.web.WebUser.getUserID;
 
 /**
  * 页面功能实体
@@ -278,6 +284,12 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
 
         Attrs attrs = en.getEnMap().getAttrs();
         for (Attr item : attrs) {
+            if(item.getKey().equals("BillNo")){
+                String val = en.GetValStrByKey(item.getKey());
+                ht.put(item.getKey(), val);
+                ht.put("bak"+item.getKey(), val);
+                continue;
+            }
             if (bp.wf.Glo.getFlowFields().contains("," + item.getKey() + ",") == true) {
                 continue;
             }
@@ -324,75 +336,14 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                 return "../MyFlow.htm?FK_Flow=" + md.getFlowNo() + "&WorkID=" + workid+"&PWorkID="+this.getWorkID();
             }
         }
-        //复制明细,从表
-        //复制从表数据.
-        MapDtls dtls = new MapDtls(md.getFrmID());
         //获取当前流程开始节点的表单
         String frmID =nd.getNodeFrmID();
-        MapData mapData = new MapData(frmID);
-        MapDtls dtls1 = mapData.getMapDtls();
-        for (MapDtl dtl : dtls.ToJavaList())
-        {
-            //判断从表是否存在，根据别名计算
-            Entity enn = dtls1.GetEntityByKey(MapDtlAttr.Alias,dtl.getAlias());
-            if(enn == null) continue;
-            MapDtl dtl1 = (MapDtl)enn;
-            //删除旧的数据.
-            DBAccess.RunSQL("DELETE FROM " + dtl1.getPTable() + " WHERE RefPK='" + workid + "'");
+        //复制明细,附件
+        bp.ccbill.Dev2Interface.CopyDtlOrFrmAthData(md.getFrmID(),String.valueOf(this.getWorkID()),frmID,String.valueOf(workid));
 
-            GEDtls ensDtl = new GEDtls(dtl.getNo());
-            ensDtl.Retrieve(GEDtlAttr.RefPK, String.valueOf(this.getWorkID()));
-
-            for (GEDtl enDtl : ensDtl.ToJavaList())
-            {
-                enDtl.setRefPK(String.valueOf(workid));
-                enDtl.setOID(0);
-                enDtl.InsertAsOID(DBAccess.GenerOID(enDtl.getEnMap().getPhysicsTable()));
-                //enDtl.InsertAsNew();
-            }
-        }
-
-        //复制附件数据.
-        FrmAttachments aths = new FrmAttachments(md.getFrmID());
-        FrmAttachments aths1 = new FrmAttachments(mapData.getNo());
-        for (FrmAttachment ath : aths.ToJavaList())
-        {
-            Entity enn = aths1.GetEntityByKey(FrmAttachmentAttr.NoOfObj,ath.getNoOfObj());
-            if(enn==null) continue;
-            //删除可能存在的新oid数据。
-            DBAccess.RunSQL("DELETE FROM Sys_FrmAttachmentDB WHERE NoOfObj='" + ath.getNoOfObj() + "' AND RefPKVal='" + workid + "'");
-
-            //找出旧数据.
-            FrmAttachmentDBs athDBs = new FrmAttachmentDBs(md.getFrmID(), String.valueOf(this.getWorkID()));
-            for (FrmAttachmentDB athDB : athDBs.ToJavaList())
-            {
-                FrmAttachmentDB athDB_N = new FrmAttachmentDB();
-                athDB_N.Copy(athDB);
-
-                athDB_N.setFrmID(mapData.getNo());
-                athDB_N.setRefPKVal(String.valueOf(workid));
-
-                if (athDB_N.getHisAttachmentUploadType() == AttachmentUploadType.Single)
-                {
-                    /*如果是单附件.*/
-                    athDB_N.setMyPK(athDB_N.getFKFrmAttachment() + "_" + workid);
-                    if (athDB_N.getIsExits() == true)
-                    {
-                        continue; //说明上一个节点或者子线程已经copy过了, 但是还有子线程向合流点传递数据的可能，所以不能用break.
-                    }
-
-                    athDB_N.Insert();
-                }
-                else
-                {
-                    athDB_N.setMyPK(DBAccess.GenerGUID());
-                    athDB_N.Insert();
-                }
-            }
-        }
 
         //写日志.
-        bp.ccbill.Dev2Interface.WriteTrack(md.getFrmID(), mapData.getName(),String.valueOf(this.getWorkID()), FrmActionType.StartFlow, "启动:" + gwf.getFlowName() + ",标题:" + gwf.getTitle(), null, md.getFlowNo(), md.getName(), Integer.parseInt(md.getFlowNo() + "01"), workid);
+        bp.ccbill.Dev2Interface.WriteTrack(md.getFrmID(), md.getName(),String.valueOf(this.getWorkID()), FrmActionType.StartFlow, "启动:" + gwf.getFlowName() + ",标题:" + gwf.getTitle(), null, md.getFlowNo(), md.getName(), Integer.parseInt(md.getFlowNo() + "01"), workid);
         return "../MyFlow.htm?FK_Flow=" + md.getFlowNo() + "&WorkID=" + workid+"&PWorkID="+this.getWorkID();
     }
 
@@ -1340,6 +1291,97 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
     /// <returns></returns>
     public final String MyBill_RebackFlow() throws Exception {
         return Dev2Interface.MyBill_RebackFlow(this.getWorkID(), this.getMsg());
+    }
+    public final String MyBill_Methods() throws Exception {
+        Methods methods  = new Methods();
+        boolean isMyBillToolBar = this.GetRequestValBoolen("IsMyBillToolBar");
+        QueryObject qo = new QueryObject(methods);
+        qo.AddWhere(MethodAttr.FrmID, this.getFrmID());
+        if(isMyBillToolBar){
+            qo.addAnd();
+            qo.AddWhere("IsMyBillToolBar",1);
+            qo.addAnd();
+            qo.AddWhereIn(MethodAttr.MethodModel,"('FlowBaseData','FlowEtc','FlowHostBill','FlowSingleCopyData')");
+            qo.DoQuery();
+        }else{
+            qo.addAnd();
+            qo.addLeftBracket();
+            qo.AddWhere("IsMyBillToolBar",0);
+            qo.addOr();
+            qo.addLeftBracket();
+            qo.AddWhere("IsMyBillToolBar","=",1,"IsMyBillToolBar1");
+            qo.addAnd();
+            qo.AddWhereNotIn(MethodAttr.MethodModel,"'FlowBaseData','FlowEtc','FlowHostBill','FlowSingleCopyData'");
+            qo.addRightBracket();
+            qo.addRightBracket();
+            qo.DoQuery();
+        }
+
+        //求出来当前登录人员的身份信息.
+        String mydepts = "" + WebUser.getDeptNo() + ","; //我的部门.
+        String mystas = ""; //我的角色.
+        DataTable mydeptsDT = DBAccess.RunSQLReturnTable("SELECT FK_Dept,FK_Station FROM Port_DeptEmpStation WHERE FK_Emp='" + getUserID() + "'");
+        for (DataRow dr : mydeptsDT.Rows)
+        {
+            mydepts += dr.getValue(0).toString() + ",";
+            mystas += dr.getValue(1).toString() + ",";
+        }
+        Methods methods1 = new Methods();
+
+        for(Method method :methods.ToJavaList()){
+            if(PowerCenter("Method",method.getNo(),mydepts,mystas)){
+                methods1.AddEntity(method);
+                continue;
+            }
+        }
+        return bp.tools.Json.ToJson(methods1.ToDataTableField());
+
+    }
+
+    /**
+     * 方法权限控制
+     * @param type
+     * @param ctrlPKVal
+     * @param mydepts
+     * @param mystas
+     * @return
+     * @throws Exception
+     */
+    private  boolean PowerCenter(String type,String ctrlPKVal, String mydepts, String mystas) throws Exception {
+        PowerCenters powerCenters = new PowerCenters();
+        powerCenters.Retrieve("CtrlObj",type,"CtrlPKVal",ctrlPKVal);
+        if(powerCenters.size() == 0){
+           return true;
+        }
+        String ids ="";
+        //控制遍历权限.
+        for (PowerCenter pc : powerCenters.ToJavaList())
+        {
+            if (pc.getCtrlModel().equals("Anyone") == true)
+                return true;
+            if (pc.getCtrlModel().equals("Adminer") == true && WebUser.getNo().equals("admin") == true)
+                return true;
+
+            if (pc.getCtrlModel().equals("AdminerAndAdmin2") == true && getIsAdmin() == true)
+                return true;
+            ids = "," + pc.getIDs() + ",";
+            if (pc.getCtrlModel().equals("Emps") == true && ids.contains("," + WebUser.getNo() + ",") == true)
+                return true;
+            //是否包含部门？
+            if (pc.getCtrlModel().equals("Depts") == true && DataType.IsHaveIt(pc.getIDs(), mydepts) == true)
+                return true;
+            //是否包含角色？
+            if (pc.getCtrlModel().equals("Stations") == true && DataType.IsHaveIt(pc.getIDs(), mystas) == true)
+                return true;
+            //SQL？
+            if (pc.getCtrlModel().equals("SQL") == true)
+            {
+                String sql = Glo.DealExp(pc.getIDs(), null, "");
+                if (DBAccess.RunSQLReturnValFloat(sql) > 0)
+                    return true;
+            }
+        }
+        return false;
     }
     /**
      删除按钮是否可用?
@@ -2563,11 +2605,29 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             methods.Retrieve(MethodAttr.FrmID, this.getFrmID(), MethodAttr.IsSearchBar, 1, MethodAttr.IsEnable, 1, MethodAttr.Idx);
 
         }
-        ds.Tables.add(methods.ToDataTableField("Frm_Method"));
+
+        //判断权限
+        //求出来当前登录人员的身份信息.
+        String mydepts = "" + WebUser.getDeptNo() + ","; //我的部门.
+        String mystas = ""; //我的角色.
+        DataTable mydeptsDT = DBAccess.RunSQLReturnTable("SELECT FK_Dept,FK_Station FROM Port_DeptEmpStation WHERE FK_Emp='" + getUserID() + "'");
+        for (DataRow drr : mydeptsDT.Rows)
+        {
+            mydepts += drr.getValue(0).toString() + ",";
+            mystas += drr.getValue(1).toString() + ",";
+        }
+        Methods methods1 = new Methods();
+
+        for(Method method :methods.ToJavaList()){
+            if(PowerCenter("Method",method.getNo(),mydepts,mystas)){
+                methods1.AddEntity(method);
+                continue;
+            }
+        }
+        ds.Tables.add(methods1.ToDataTableField("Frm_Method"));
 
 
         Collections colls = Search_BtnPower();
-        ds.Tables.add(methods.ToDataTableField("ToolBtns"));
         ds.Tables.add(colls.ToDataTableField("Frm_Collection"));
 
         return bp.tools.Json.ToJson(ds);

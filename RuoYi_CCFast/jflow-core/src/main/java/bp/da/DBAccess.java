@@ -1210,6 +1210,8 @@ public class DBAccess {
 		DBAccess.RunSQL(sql);
 	}
 	public static void CreatIndex(String table, String fields) throws Exception {
+		if(DBAccess.IsView(table))
+			return;
 		String myFields = fields.replace(",", "_");
 		String idxName = table + "_" + myFields;
 		if (DBAccess.IsExitsTableIndex(table, idxName) == true)

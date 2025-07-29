@@ -174,10 +174,13 @@ public class WF_Admin_TestingContainer extends bp.difference.handler.DirectoryPa
 	public final String SelectOneUser_ChangUser()
 	{
 
+		String adminerToken = this.GetRequestVal("AdminerToken");
+		//判断当前的账号是adminer吗
+		Dev2Interface.Port_LoginByToken(adminerToken);
+		if(WebUser.getNo().equals(this.getEmpNo()))
+			return adminerToken;
 		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
 		{
-			String adminer = this.GetRequestVal("Adminer");
-			String SID = this.GetRequestVal("Token");
 			try
 			{
 				Dev2Interface.Port_Login(this.getEmpNo());
@@ -219,8 +222,12 @@ public class WF_Admin_TestingContainer extends bp.difference.handler.DirectoryPa
 		fl.setTester(testerNo);
 		fl.Update();
 		//选择的人员登录
-		Dev2Interface.Port_Login(testerNo, orgNo);
-		String token = Dev2Interface.Port_GenerToken(testerNo);
+		String token = WebUser.getToken();
+		if (testerNo.equals(WebUser.getNo())==false){
+			Dev2Interface.Port_Login(testerNo, orgNo);
+			token = Dev2Interface.Port_GenerToken(testerNo);
+		}
+
 
 		int model = SystemConfig.getCCBPMRunModel().getValue();
 

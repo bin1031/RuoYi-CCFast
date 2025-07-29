@@ -353,6 +353,10 @@ public class SMS extends EntityMyPK
 		messageInfo.setStartTime(startTime);
 		messageInfo.setEndTime(endTime);
 		messageInfo.setLocation(location);
+		String sendEmailAddress=SystemConfig.GetValByKey("SendEmailAddress", "");
+		String sendEmailPass=SystemConfig.GetValByKey("SendEmailPass", "");
+		messageInfo.setEmailAccount(sendEmailAddress);
+		messageInfo.setEmailPassword(sendEmailPass);
 
 		EmailToOutLookCalendarUtils.sendEmailToOutLook(messageInfo);
 	}

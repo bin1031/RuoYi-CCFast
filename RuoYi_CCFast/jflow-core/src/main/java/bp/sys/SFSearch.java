@@ -80,58 +80,10 @@ public class SFSearch extends EntityNoName
 		{
 			//执行POST
 			ResultObj postData = bp.en.OverrideFile.Data_WebApi(ht,this.getRequestMethod(), this.getFKSFDBSrc(), this.getSelectStatement(), this.getPostDoc(), this.getParamAlia());
-			String jsonNode = this.GetValStringByKey("JsonNode"); //json的节点.
-			ObjectMapper objectMapper = new ObjectMapper();
-
-			// 解析JSON数据
-			JsonNode jToken = objectMapper.readTree(bp.tools.Json.ToJson(postData));
-
-			//JToken jToken = JToken.Parse(postData);
-
-			// 如果是JSON数组
-			if (jToken.getNodeType() == JsonNodeType.ARRAY)
-			{
-				JSONArray arr = JSONArray.fromObject(postData);
-				if (arr.isEmpty())
-				{
-					dt = new DataTable();
-				}
-				else
-				{
-					dt = bp.tools.Json.ConvertToDataTable(arr);
-				}
+			if(postData.code != 200){
+				throw new RuntimeException("err@执行WebApi接口[" + this.getSelectStatement() + "]返回异常:" + postData.code + " - " + postData.message);
 			}
-			// 如果是JSON对象
-			if (jToken.getNodeType() == JsonNodeType.OBJECT)
-			{
-				JSONObject jsonItem =JSONObject.fromObject(bp.tools.Json.ToJson(postData));
-				if (!DataType.IsNullOrEmpty(jsonNode) && jsonItem.containsKey(jsonNode))
-				{
-					JSONArray newJsonArr = new JSONArray();
-					ObjectMapper objectMapper1= new ObjectMapper();
-					JsonNode jToken1 = objectMapper.readTree(jsonItem.getString(jsonNode));
-					// 判断当前是不是数组或者
-					if (jToken1.getNodeType() == JsonNodeType.ARRAY)
-					{
-						newJsonArr = JSONArray.fromObject(jsonItem.getString(jsonNode));
-						return bp.tools.Json.ToDataTable(newJsonArr.toString());
-					}
-					if (jToken1.getNodeType() == JsonNodeType.OBJECT)
-					{
-						JSONObject targetObj =JSONObject.fromObject(jsonItem.getString(jsonNode));
-						return bp.tools.Json.ToDataTable(targetObj.toString());
-					}
-					throw new RuntimeException("指定的RootNode下不是JSON数组 或 JSON对象");
-				}
-
-				dt = bp.tools.Json.ToDataTable(jsonItem.toString());
-			}
-
-			if (dt == null)
-			{
-				throw new RuntimeException("Web_API 没有正确返回JSON字符串");
-			}
-			return dt;
+			return bp.tools.Json.ToDataTable(postData.data);
 		}
 
 			///#endregion WebApi接口

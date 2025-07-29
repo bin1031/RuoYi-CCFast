@@ -828,15 +828,15 @@ public class WF_Admin_FoolFormDesigner_ImpExp extends bp.difference.handler.Dire
 			///#endregion
 
 			///#region 尾部处理.
-			FrmAttachments aths = new FrmAttachments();
-			aths.Retrieve("FK_MapData", toFrmID);
-			for (FrmAttachment item : aths.ToJavaList())
-			{
-				if (item.getUploadType() == AttachmentUploadType.Multi){
-					continue;
-				}
-				DBAccess.RunSQL("DELETE FROM Sys_GroupField WHERE CtrlID='" + item.getMyPK() + "'");
-			}
+//			FrmAttachments aths = new FrmAttachments();
+//			aths.Retrieve("FK_MapData", toFrmID);
+//			for (FrmAttachment item : aths.ToJavaList())
+//			{
+//				if (item.getUploadType() == AttachmentUploadType.Multi){
+//					continue;
+//				}
+//				DBAccess.RunSQL("DELETE FROM Sys_GroupField WHERE CtrlID='" + item.getMyPK() + "'");
+//			}
             ///#endregion 尾部处理.
 
 			SystemConfig.DoClearCache();

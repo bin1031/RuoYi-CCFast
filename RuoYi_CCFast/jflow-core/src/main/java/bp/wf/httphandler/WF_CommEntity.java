@@ -1397,10 +1397,9 @@ public class WF_CommEntity extends bp.difference.handler.DirectoryPageBase {
 
     ///#region 部门人员模式.
     public final String BranchesAndLeaf_SearchByNodeID() throws Exception {
-        String dot2DotEnsName = this.GetRequestVal("Dot2DotEnsName");
-        String defaultGroupAttrKey = this.GetRequestVal("DefaultGroupAttrKey");
+        String defaultGroupAttrKey = this.GetRequestVal("SubDictRefKey");
         String key = this.GetRequestVal("Key"); //查询关键字.
-        String ensOfM = this.GetRequestVal("EnsOfM"); //多的实体.
+        String ensOfM = this.GetRequestVal("SubDicts"); //多的实体.
 
         //如果是部门人员信息，关联的有兼职部门.
         String emp1s = bp.sys.base.Glo.DealClassEntityName("bp.port.Emps");

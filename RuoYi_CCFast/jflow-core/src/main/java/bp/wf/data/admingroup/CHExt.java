@@ -93,22 +93,22 @@ public class CHExt extends EntityMyPK
 	/** 
 	 操作人员
 	*/
-	public final String getFK_Emp()  {
-		return this.GetValStringByKey(CHAttr.FK_Emp);
+	public final String getEmpNo()  {
+		return this.GetValStringByKey(CHAttr.EmpNo);
 	}
-	public final void setFK_Emp(String value)  throws Exception
-	 {
-		this.SetValByKey(CHAttr.FK_Emp, value);
+	public final void setEmpNo(String value)  throws Exception
+	{
+		this.SetValByKey(CHAttr.EmpNo, value);
 	}
-	/** 
+	/**
 	 人员
-	*/
-	public final String getFK_EmpT()  {
-		return this.GetValStringByKey(CHAttr.FK_EmpT);
+	 */
+	public final String getEmpNoT()  {
+		return this.GetValStringByKey(CHAttr.EmpNoT);
 	}
-	public final void setFK_EmpT(String value)  throws Exception
-	 {
-		this.SetValByKey(CHAttr.FK_EmpT, value);
+	public final void setEmpNoT(String value)  throws Exception
+	{
+		this.SetValByKey(CHAttr.EmpNoT, value);
 	}
 	/** 
 	 部门
@@ -232,7 +232,7 @@ public class CHExt extends EntityMyPK
 			//map.AddDDLEntities(CHAttr.FK_Dept, null, "隶属部门", new bp.port.Depts(), false);
 		   // map.AddDDLEntities(CHAttr.FK_Emp, null, "当事人", new bp.port.Emps(), false);
 		   // map.AddTBString(CHAttr.Title, null, "标题", true, true, 0, 900, 5, true);
-		map.AddTBString(CHAttr.FK_EmpT, null, "当事人", true, true, 0, 900, 5, true);
+		map.AddTBString(CHAttr.EmpNoT, null, "当事人", true, true, 0, 900, 5, true);
 
 		map.AddTBString(CHAttr.Title, null, "标题", true, true, 0, 900, 5, true);
 		map.AddTBString(CHAttr.FK_Flow, null, "流程编号", true, true, 0, 900, 5, false);

@@ -44,20 +44,22 @@ public class CHNode extends EntityMyPK
 	/**
 	 操作人员
 	 */
-	public final String getEmpNo() {
-		return this.GetValStringByKey(CHAttr.FK_Emp);
+	public final String getEmpNo()  {
+		return this.GetValStringByKey(CHAttr.EmpNo);
 	}
-	public final void setEmpNo(String value)  {
-		this.SetValByKey(CHAttr.FK_Emp, value);
+	public final void setEmpNo(String value)  throws Exception
+	{
+		this.SetValByKey(CHAttr.EmpNo, value);
 	}
 	/**
 	 人员
 	 */
-	public final String getEmpT() {
-		return this.GetValStringByKey(CHAttr.FK_EmpT);
+	public final String getEmpNoT()  {
+		return this.GetValStringByKey(CHAttr.EmpNoT);
 	}
-	public final void setEmpT(String value)  {
-		this.SetValByKey(CHAttr.FK_EmpT, value);
+	public final void setEmpNoT(String value)  throws Exception
+	{
+		this.SetValByKey(CHAttr.EmpNoT, value);
 	}
 
 	/**
@@ -162,8 +164,8 @@ public class CHNode extends EntityMyPK
 		map.AddTBInt(CHNodeAttr.FK_Node, 0, "节点", true, true);
 		map.AddTBString(CHNodeAttr.NodeName, null, "节点名称", true, true, 0, 50, 5);
 
-		map.AddTBString(CHAttr.FK_Emp, null, "处理人", true, true, 0, 100, 3);
-		map.AddTBString(CHAttr.FK_EmpT, null, "处理人名称", true, true, 0, 200, 5);
+		map.AddTBString(CHAttr.EmpNo, null, "处理人", true, true, 0, 100, 3);
+		map.AddTBString(CHAttr.EmpNoT, null, "处理人名称", true, true, 0, 200, 5);
 
 		map.AddTBString(CHNodeAttr.StartDT, null, "计划开始时间", true, true, 0, 50, 5);
 		map.AddTBString(CHNodeAttr.EndDT, null, "计划结束时间", true, true, 0, 50, 5);

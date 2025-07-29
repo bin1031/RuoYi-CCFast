@@ -2749,6 +2749,94 @@ public class Dev2Interface
 		return "复制成功.";
 	}
 
+	public static String CopyDtlOrFrmAthData(String fromFrmID,String fromPKVal,String toFrmID,String toPKVal) throws Exception {
+		//复制从表数据.
+		MapDtls dtls = new MapDtls(fromFrmID);
+		MapData mapData = new MapData(toFrmID);
+		MapDtls dtls1 = mapData.getMapDtls();
+		for (MapDtl dtl : dtls.ToJavaList())
+		{
+			//判断从表是否存在，根据别名计算
+			Entity enn = dtls1.GetEntityByKey(MapDtlAttr.Alias,dtl.getAlias());
+			if(enn == null) continue;
+			MapDtl dtl1 = (MapDtl)enn;
+			//删除旧的数据.
+			DBAccess.RunSQL("DELETE FROM " + dtl1.getPTable() + " WHERE RefPK='" + toPKVal + "'");
+
+			GEDtls ensDtl = new GEDtls(dtl.getNo());
+			ensDtl.Retrieve(GEDtlAttr.RefPK, String.valueOf(fromPKVal));
+
+			for (GEDtl enDtl : ensDtl.ToJavaList())
+			{
+				//从表引用的附件
+				FrmAttachmentDBs dbs = new FrmAttachmentDBs();
+				dbs.Retrieve(FrmAttachmentDBAttr.RefPKVal, enDtl.getOID());
+
+				enDtl.setRefPK(String.valueOf(toPKVal));
+				enDtl.setOID(0);
+				enDtl.InsertAsOID(DBAccess.GenerOID(enDtl.getEnMap().getPhysicsTable()));
+				//enDtl.InsertAsNew();
+				//拷贝从表附件
+				if (dbs != null && !dbs.isEmpty())
+				{
+					//复制附件信息
+					FrmAttachmentDB newDB = new FrmAttachmentDB();
+					for (FrmAttachmentDB db : dbs.ToJavaList())
+					{
+						newDB.Copy(db);
+						newDB.setRefPKVal( String.valueOf(enDtl.getOID()));
+						newDB.setFID( enDtl.getOID());
+						newDB.setFrmID(dtl1.getNo());
+						newDB.setFKFrmAttachment(newDB.getFKFrmAttachment().replace(dtl.getNo(),dtl1.getNo()));
+						newDB.setMyPK(DBAccess.GenerGUID(0, null, null));
+						newDB.Insert();
+					}
+				}
+
+			}
+		}
+
+		//复制附件数据.
+		FrmAttachments aths = new FrmAttachments(fromFrmID);
+		FrmAttachments aths1 = new FrmAttachments(mapData.getNo());
+		for (FrmAttachment ath : aths.ToJavaList())
+		{
+			Entity enn = aths1.GetEntityByKey(FrmAttachmentAttr.NoOfObj,ath.getNoOfObj());
+			if(enn==null) continue;
+			FrmAttachment ath1 = (FrmAttachment)enn;
+			//删除可能存在的新oid数据。
+			DBAccess.RunSQL("DELETE FROM Sys_FrmAttachmentDB WHERE NoOfObj='" + ath.getNoOfObj() + "' AND RefPKVal='" + toPKVal + "'");
+
+			//找出旧数据.
+			FrmAttachmentDBs athDBs = new FrmAttachmentDBs(fromFrmID, fromPKVal);
+			for (FrmAttachmentDB athDB : athDBs.ToJavaList())
+			{
+				FrmAttachmentDB athDB_N = new FrmAttachmentDB();
+				athDB_N.Copy(athDB);
+
+				athDB_N.setFrmID(mapData.getNo());
+				athDB_N.setRefPKVal(String.valueOf(toPKVal));
+				athDB_N.setFKFrmAttachment(ath1.getMyPK());
+				if (athDB_N.getHisAttachmentUploadType() == AttachmentUploadType.Single)
+				{
+					/*如果是单附件.*/
+					athDB_N.setMyPK(athDB_N.getFKFrmAttachment() + "_" + toPKVal);
+					if (athDB_N.getIsExits() == true)
+					{
+						continue; //说明上一个节点或者子线程已经copy过了, 但是还有子线程向合流点传递数据的可能，所以不能用break.
+					}
+
+					athDB_N.Insert();
+				}
+				else
+				{
+					athDB_N.setMyPK(DBAccess.GenerGUID());
+					athDB_N.Insert();
+				}
+			}
+		}
+		return "赋值成功";
+	}
 	public static DataTable DB_StartDicts()
 	{
 		String sql = "SELECT A.No,A.Name,B.Name AS SortName,A.Icon FROM Sys_MapData A, Sys_FormTree B ";

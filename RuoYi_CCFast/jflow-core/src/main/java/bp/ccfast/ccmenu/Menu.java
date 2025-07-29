@@ -290,20 +290,20 @@ public class Menu extends EntityNoName
 	@Override
 	protected boolean beforeUpdateInsertAction() throws Exception
 	{
-		if (DataType.IsNullOrEmpty(this.getModuleNo()) == true)
-		{
-			throw new RuntimeException("err@模块编号不能为空.");
-		}
+//		if (DataType.IsNullOrEmpty(this.getModuleNo()) == true)
+//		{
+//			throw new RuntimeException("err@模块编号不能为空.");
+//		}
 
 		//获取他的系统编号.
-		Module md = new Module(this.getModuleNo());
-		this.setSystemNo(md.getSystemNo());
-
-		if (this.getMenuModel().equals("Dict") || this.getMenuModel().equals("DBList") || this.getMenuModel().equals("Bill") == true)
-		{
-			this.setMark(DataType.ParseStringForNo(this.getMark(), 100));
-			this.setUrlExt(DataType.ParseStringForNo(this.getUrlExt(), 100));
-		}
+//		Module md = new Module(this.getModuleNo());
+//		this.setSystemNo(md.getSystemNo());
+//
+//		if (this.getMenuModel().equals("Dict") || this.getMenuModel().equals("DBList") || this.getMenuModel().equals("Bill") == true)
+//		{
+//			this.setMark(DataType.ParseStringForNo(this.getMark(), 100));
+//			this.setUrlExt(DataType.ParseStringForNo(this.getUrlExt(), 100));
+//		}
 		return super.beforeUpdateInsertAction();
 	}
 

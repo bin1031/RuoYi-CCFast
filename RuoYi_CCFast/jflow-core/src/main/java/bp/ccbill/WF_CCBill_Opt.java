@@ -320,12 +320,16 @@ public class WF_CCBill_Opt extends bp.difference.handler.DirectoryPageBase
 			String fileTemplagePath = DBAccess.GenerGUID() + ".xlsx";
 			String fileFullName = bp.difference.SystemConfig.getPathOfTemp() + "//" + fileTemplagePath;
 			DBAccess.GetFileFromDB(bp.difference.SystemConfig.getPathOfTemp() + "//" + fileTemplagePath, "Sys_FrmPrintTemplate", "MyPK", templateID, "DBFile");
-			//@zsy. 根据模版数据生成文件.
 
-			// 生成打印文件.
 			bp.sys.printer.OfficerHelper help = new bp.sys.printer.OfficerHelper();
 
-			help.MakeExcelFile(this.getFrmID(), fileFullName, template, this.getWorkID());
+			boolean istrue=this.GetRequestValBoolen("ExcelForEntity");
+			if(istrue){
+				help.MakeExcelFileForEntity(this.getFrmID(), fileFullName, template, this.getNo());
+			}else{
+				help.MakeExcelFile(this.getFrmID(), fileFullName, template, this.getWorkID());
+			}
+
 			//保存文件到数据库.
 			db.SetValByKey("FileExt", "xlsx");
 			if(DataType.IsNullOrEmpty(dbMyPK) == false)

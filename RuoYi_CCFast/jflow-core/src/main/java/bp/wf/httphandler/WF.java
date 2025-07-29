@@ -221,6 +221,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		Paras ps = new Paras();
 		ps.SQL = "SELECT WorkID,FlowName,NodeName,StarterName,RDT,SendDT,WFState,Title,SDTOfNode FROM WF_GenerWorkFlow ";
 		String dbstr = SystemConfig.getAppCenterDBVarStr();
+
 		ps.SQL += "  WHERE (Starter=" + dbstr + "Starter OR ";
 		if (Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?"))
 		{
@@ -3356,6 +3357,14 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 				return "err@执行 EntityNoName 需要FrmID参数。";
 			}
 			return "url@CCFast/CCBill/SearchEntityNoName.htm?displayMode=table&FrmID=" + this.getFrmID() +"&Token=" + token;
+		}
+
+		//vue3-低代码 NoName类型实体列表新增
+		if(this.getDoWhat().equals(DoWhatList.NewEntityNoName) == true){
+			if(DataType.IsNullOrEmpty(this.getNo())){
+				return "err@执行 EntityNoName 需要No参数。";
+			}
+			return "url@CCFast/CCBill/NewEntityNoName.htm?displayMode=table&No="+ this.getNo() +"&RefNo="+ this.getNo() + "&FrmID=" + this.getFrmID()+"&enableCache=true&Token=" + token;
 		}
 		//vue3-低代码 Bill类型单据
 		if(this.getDoWhat().equals(DoWhatList.EntityBill) == true){

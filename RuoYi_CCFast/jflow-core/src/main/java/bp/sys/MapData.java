@@ -1432,8 +1432,7 @@ public class MapData extends EntityNoName
 
 							en.SetValByKey(dc.ColumnName, val.toString().replace(oldMapID, specFrmID));
 						}
-						en.setMyPK(specFrmID + "_" + en.GetValByKey("NoOfObj"));
-
+						en.setMyPK(en.getFrmID() + "_" + en.GetValByKey("NoOfObj"));
 
 						try
 						{

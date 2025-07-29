@@ -19,6 +19,10 @@ public class DoWhatList
 	public static final String FlowSearchSmallSingle = "FlowSearchSmallSingle";
 	public static final String EntitySearch = "EntitySearch";
 	public static final String EntityNoName = "EntityNoName";
+	/**
+	 * 低代码列表新增
+	 */
+	public static final String NewEntityNoName = "NewEntityNoName";
 	public static final String EntityBill = "EntityBill";
 	public static final String SearchFlow = "SearchFlow";
 	public static final String WorkCheck = "WorkCheck";

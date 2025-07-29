@@ -271,6 +271,21 @@ public class Dev2Interface {
         return DBAccess.RunSQLReturnValInt(ps);
     }
 
+    public static int getAskFrmRunning() throws Exception {
+
+        if(!DBAccess.IsExitsObject("Frm_GenerAskFrmDtl")){
+            return 0;
+        }
+
+        String userNo = WebUser.getNo();
+
+        Paras ps = new Paras();
+        String dbstr = SystemConfig.getAppCenterDBVarStr();
+
+        ps.SQL = "SELECT Count(a.MyPK) AS NUM FROM Frm_GenerAskFrmDtl A, Frm_GenerAskFrm B WHERE A.UserID=" + dbstr + "UserID AND A.RefMyPK = B.MyPK AND A.FrmState<=1 AND B.AskFrmSta=1";
+        ps.Add("UserID", userNo);
+        return DBAccess.RunSQLReturnValInt(ps);
+    }
     /**
      * 抄送数量
      */
@@ -11247,7 +11262,7 @@ public class Dev2Interface {
 
             ///#endregion 更新发送参数.
 
-            if (nd.getSaveModel() == SaveModel.NDAndRpt) {
+            if (nd.getSaveModel() == SaveModel.NDAndRpt  || wk.getEnMap().getPhysicsTable().equals(nd.getHisFlow().getPTable())==false && nd.getItIsSubThread() ==false) {
                 /* 如果保存模式是节点表与Node与Rpt表. */
                 WorkNode wn = new WorkNode(wk, nd);
                 GERpt rptGe = nd.getHisFlow().getHisGERpt();
@@ -11326,6 +11341,7 @@ public class Dev2Interface {
                     //更新标题.
                     gwf.setTitle(title); //标题.
                     gwf.Update();
+                    DBAccess.RunSQL("UPDATE "+fl.getPTable()+" SET Title='"+title+"' WHERE OID="+gwf.getWorkID());
                 }
             }
             //#region 草稿规则.
