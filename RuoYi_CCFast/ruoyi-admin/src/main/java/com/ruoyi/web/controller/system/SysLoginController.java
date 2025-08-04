@@ -63,6 +63,10 @@ public class SysLoginController
             ajax.put(Constants.JFLOW_TOKEN, jflowToken);
             return ajax;
         } catch (Exception e) {
+            String rmsg=e.getMessage();
+            if(rmsg.contains("doesn't exist")){
+                return AjaxResult.error("请关闭数据库大小写区分");
+            }
             return AjaxResult.error(e.getMessage());
         }
     }
