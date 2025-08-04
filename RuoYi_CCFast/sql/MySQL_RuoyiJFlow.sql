@@ -11,7 +11,11 @@
  Target Server Version : 50744 (5.7.44)
  File Encoding         : 65001
 
+<<<<<<< HEAD
+ Date: 04/08/2025 17:17:54
+=======
  Date: 04/08/2025 17:10:18
+>>>>>>> a7507bec3f555410608078832a342b78bcfdf298
 */
 
 SET NAMES utf8mb4;
@@ -45670,6 +45674,8 @@ DROP VIEW IF EXISTS `port_station`;
 CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_station` AS select concat(`p`.`post_id`,'') AS `No`,`p`.`post_name` AS `Name`,`p`.`station_type` AS `FK_StationType`,'' AS `OrgNo`,`p`.`post_sort` AS `idx` from `sys_post` `p`;
 
 -- ----------------------------
+<<<<<<< HEAD
+=======
 -- View structure for search_fenyeshitu
 -- ----------------------------
 DROP VIEW IF EXISTS `search_fenyeshitu`;
@@ -45694,6 +45700,7 @@ DROP VIEW IF EXISTS `viewfrmdtl_shangpinchandi`;
 CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `viewfrmdtl_shangpinchandi` AS select `b`.`OID` AS `OID`,`a`.`Title` AS `Title`,`a`.`StarterName` AS `StarterName`,`a`.`Starter` AS `Starter`,`a`.`FK_Dept` AS `FK_Dept`,`a`.`OrgNo` AS `OrgNo`,`a`.`RDT` AS `RDT`,`a`.`BillState` AS `BillState`,`a`.`BillNo` AS `BillNo`,`a`.`AtPara` AS `AtPara`,`a`.`FID` AS `FID`,`a`.`GuiGe` AS `GuiGe`,`a`.`ShuoMing` AS `ShuoMing`,`a`.`CaiGouJiaGe` AS `CaiGouJiaGe`,`a`.`BaoZhiQi` AS `BaoZhiQi`,`b`.`ChanDiTel` AS `ChanDiTel`,`b`.`ChanDiEmp` AS `ChanDiEmp`,`b`.`ChanDiName` AS `ChanDiName`,`b`.`ChanDiEmail` AS `ChanDiEmail` from (`dict_shangpintaizhang` `a` join `dict_shangpintaizhangdtl1` `b`) where ((`a`.`OID` = `b`.`RefPK`) and (`a`.`BillState` >= 1));
 
 -- ----------------------------
+>>>>>>> a7507bec3f555410608078832a342b78bcfdf298
 -- View structure for wf_empworks
 -- ----------------------------
 DROP VIEW IF EXISTS `wf_empworks`;
