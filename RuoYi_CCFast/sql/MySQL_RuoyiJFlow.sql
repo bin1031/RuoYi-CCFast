@@ -1,17 +1,17 @@
 /*
  Navicat Premium Dump SQL
 
- Source Server         : 175
+ Source Server         : mysql
  Source Server Type    : MySQL
  Source Server Version : 50744 (5.7.44)
- Source Host           : 146.56.231.175:4316
+ Source Host           : localhost:3306
  Source Schema         : ruoyijflowvue3rel
 
  Target Server Type    : MySQL
  Target Server Version : 50744 (5.7.44)
  File Encoding         : 65001
 
- Date: 18/07/2025 19:09:01
+ Date: 04/08/2025 09:46:44
 */
 
 SET NAMES utf8mb4;
@@ -45632,12 +45632,6 @@ INSERT INTO `wf_workopt` VALUES ('zhoutianjiao_8001_8002_867', 867, 8001, 8002, 
 INSERT INTO `wf_workopt` VALUES ('zhoutianjiao_8001_8002_870', 870, 8001, 8002, 'zhoutianjiao', '', 'liping,liyan', '李萍,李言', '', '', '', '', '存储', '', '', '', '', '', '', '', '外来单位 - 周天娇 在 2025-04-17 11:44 发起', '任务下达', '区县填写', '周天娇', '2025-04-17 11:44:36', '', '', '无', '无', NULL, NULL, '周天娇', '00天 00时00分00秒', '-00天 00时00分00秒', '', '', 0, '', '', '', NULL, '', '', '', '');
 INSERT INTO `wf_workopt` VALUES ('zhoutianjiao_8001_8002_873', 873, 8001, 8002, 'zhoutianjiao', '', 'liping,liyan', '李萍,李言', '', '', '', '', '存储', '', '', '', '', '', '', '', '外来单位 - 周天娇 在 2025-04-18 09:59 发起', '任务下达', '区县填写', '周天娇', '2025-04-18 09:59:32', '', '', '无', '无', NULL, NULL, '周天娇', '00天 00时00分00秒', '-00天 00时00分00秒', '', '', 0, '', '', '', NULL, '', '', '', '');
 INSERT INTO `wf_workopt` VALUES ('zhoutianjiao_8002_8003_724', 724, 8002, 8003, 'zhoutianjiao', '', 'admin', 'admin', '', '', '', '', '', '', '', '', '', '', '', '', '集团市场部 - 张一帆 在 2025-03-18 14:13 发起(周天娇)', '区县填写', '市局汇总任务', '张一帆', '2025-03-18 14:40:10', '', 'zhangyifan,张一帆;', '2025-03-18 14:13', '2025-03-18 12:04', NULL, NULL, '周天娇', '00天 00时00分01秒', '00天 00时00分01秒', '', '', 0, '', '', '', NULL, '', '', '', '');
-
--- ----------------------------
--- View structure for db_ceshi
--- ----------------------------
-DROP VIEW IF EXISTS `db_ceshi`;
-CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `db_ceshi` AS select `a`.`No` AS `OID`,`a`.`No` AS `BillNo`,`a`.`Name` AS `Title`,`a`.`Tel` AS `Tel`,`a`.`Email` AS `Email`,`a`.`FK_Dept` AS `DeptNo`,`b`.`Name` AS `DeptT`,`a`.`EmpSta` AS `EmpSta` from (`port_emp` `a` join `port_dept` `b`) where (`a`.`FK_Dept` = `b`.`No`);
 
 -- ----------------------------
 -- View structure for port_dept
