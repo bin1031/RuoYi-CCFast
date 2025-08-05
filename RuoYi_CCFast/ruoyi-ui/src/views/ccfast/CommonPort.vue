@@ -1,5 +1,5 @@
 <template>
-  <iframe v-if="url" :src="url" scrolling="auto" frameborder="no" style="width: 100%; height: calc(100vh - 100px)" ></iframe>
+  <iframe v-if="url" :src="url" scrolling="auto" frameborder="no" style="width: 100%; height: calc(100vh - 70px)" ></iframe>
 </template>
 <script>
 import {
