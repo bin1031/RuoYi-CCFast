@@ -9,6 +9,7 @@ import bp.difference.SystemConfig;
 import bp.difference.handler.HttpHandlerBase;
 import bp.en.Entities;
 import bp.en.QueryObject;
+import bp.port.Token;
 import bp.sys.*;
 import bp.tools.HttpClientUtil;
 import bp.tools.Json;
@@ -554,6 +555,36 @@ public class DevelopAPI extends HttpHandlerBase {
     public final Object Portal_LoginOut() throws Exception {
         try{
             Dev2Interface.Port_SigOut();
+            return Return_Info(200,"退出成功","退出成功");
+        }catch(Exception e){
+            return Return_Info(500,"退出成功失败",e.getMessage());
+        }
+    }
+    /**
+     * 退出登录
+     */
+    @RequestMapping(value = "/LoginOut")
+    @ApiOperation("退出登录:根据token强制退出")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name="token",value="Token",paramType = "query",required = true)
+    })
+    public final Object LoginOut(String token) throws Exception {
+        try{
+            Dev2Interface.Port_LoginByToken(token);
+            bp.port.Token mytk = new Token();
+            mytk.setMyPK(token);
+            if (mytk.RetrieveFromDBSources() > 0) {
+                mytk.Delete();
+            }
+            Paras paras = new Paras();
+            String sql = "delete FROM WF_Emp WHERE AtPara LIKE ";
+            if (SystemConfig.getAppCenterDBVarStr().equals("@") || SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.MSSQL)
+                sql += SystemConfig.getAppCenterDBType() == DBType.MySQL ? (" CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + "Token,'%')") : (" '%'+" + SystemConfig.getAppCenterDBVarStr() + "Token+'%'");
+            else
+                sql += " '%'||" + SystemConfig.getAppCenterDBVarStr() + "Token||'%'";
+            paras.SQL = sql;
+            paras.Add("Token", token);
+            DBAccess.RunSQL(paras);
             return Return_Info(200,"退出成功","退出成功");
         }catch(Exception e){
             return Return_Info(500,"退出成功失败",e.getMessage());

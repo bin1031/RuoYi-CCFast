@@ -60,7 +60,7 @@ export function Number_cclist() {
   // ======================================================== 门户接口. =======================================================
 
   /**
-   * 用户退出
+   * 正常用户退出
    * @param userNo
    * @returns
    */
@@ -79,6 +79,16 @@ export function Number_cclist() {
     })
 
   }
+//强制退出
+export function logout() {
+  return
+  request({
+    url: '/WF/API/LoginOut',
+    method: 'get',
+    params: {}
+  })
+
+}
   /**
    * 切换登录部门
    * @param deptNo 要切换的部门编号
@@ -722,4 +732,5 @@ export function Number_cclist() {
     })
 
   }
+
 

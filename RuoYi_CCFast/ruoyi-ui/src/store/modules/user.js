@@ -105,13 +105,14 @@ const user = {
           resolve()
         }).catch(error => {
           reject(error)
-        })
+        });
+        Dev2ApiInterface.logout();
       })
     },
     // 退出系统
     JFlowLogOut({ commit, state }) {
       return new Promise((resolve, reject) => {
-        const data = Dev2ApiInterface.Port_Logout(state.id)
+        const data = Dev2ApiInterface.logout()
       })
     },
     // 前端 登出
