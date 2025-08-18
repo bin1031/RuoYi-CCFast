@@ -2,10 +2,16 @@
 branches: {
   }
 fileChange:
-  /README.md:
-    newFile: !uuid 'f2e5a33fc47a0639abc4ea0d5da1070f7ae69dbd'
-    oldFile: !uuid '2d51118a5658d8e07fb479d31b679c1848bff749'
-gitCommitId: !uuid '537ae27166ef94b7fd608ac2cea8e6e6c76b5f62'
+  /RuoYi_CCFast:
+    newFile: !uuid 'd3677c707e4c17af63a9d2b443d156d3a7ba41c8'
+    oldFile: !uuid '997bb21b5dca6d3f353ad4070b91fe7bdd4888ab'
+  /RuoYi_CCFast/sql:
+    newFile: !uuid '497f3abca13ab4131882ff5b8ddc29492cc2cbc3'
+    oldFile: !uuid 'a06286ccc57f3b130834c047400b72aabf7241ff'
+  /RuoYi_CCFast/sql/MySQL_RuoyiJFlow.sql:
+    newFile: !uuid 'd17a171d6c41d67721fdfe49ef0f8e5c03bcc55a'
+    oldFile: !uuid '54595351e01b9de2d6e7364e0f339dce2334b6c9'
+gitCommitId: !uuid 'b90636d3a0583d949a7e7dd12f84f1497008d727'
 renames: {
   }
-revisionId: 524
+revisionId: 525
