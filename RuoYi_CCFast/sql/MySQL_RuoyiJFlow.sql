@@ -11,11 +11,7 @@
  Target Server Version : 50744 (5.7.44)
  File Encoding         : 65001
 
-<<<<<<< HEAD
  Date: 04/08/2025 17:17:54
-=======
- Date: 04/08/2025 17:10:18
->>>>>>> a7507bec3f555410608078832a342b78bcfdf298
 */
 
 SET NAMES utf8mb4;
@@ -45674,33 +45670,6 @@ DROP VIEW IF EXISTS `port_station`;
 CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_station` AS select concat(`p`.`post_id`,'') AS `No`,`p`.`post_name` AS `Name`,`p`.`station_type` AS `FK_StationType`,'' AS `OrgNo`,`p`.`post_sort` AS `idx` from `sys_post` `p`;
 
 -- ----------------------------
-<<<<<<< HEAD
-=======
--- View structure for search_fenyeshitu
--- ----------------------------
-DROP VIEW IF EXISTS `search_fenyeshitu`;
-CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `search_fenyeshitu` AS select `a`.`No` AS `OID`,`a`.`No` AS `BillNo`,`a`.`Name` AS `Title`,`a`.`Tel` AS `Tel`,`a`.`Email` AS `Email`,`a`.`FK_Dept` AS `DeptNo`,`b`.`Name` AS `DeptT` from (`port_emp` `a` join `port_dept` `b`) where ((`a`.`FK_Dept` = `b`.`No`) and (`a`.`No` = '@Key'));
-
--- ----------------------------
--- View structure for viewfrmdtl_beijian
--- ----------------------------
-DROP VIEW IF EXISTS `viewfrmdtl_beijian`;
-CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `viewfrmdtl_beijian` AS select `b`.`OID` AS `OID`,`a`.`Title` AS `Title`,`a`.`StarterName` AS `StarterName`,`a`.`Starter` AS `Starter`,`a`.`DeptNo` AS `FK_Dept`,`a`.`OrgNo` AS `OrgNo`,`a`.`RDT` AS `RDT`,`a`.`BillState` AS `BillState`,`a`.`BillNo` AS `BillNo`,`a`.`AtPara` AS `AtPara`,`a`.`FID` AS `FID`,`a`.`CheLiangLeiXing` AS `CheLiangLeiXing`,`a`.`StrBaoGuanRen` AS `StrBaoGuanRen`,`b`.`DanJia` AS `DanJia`,`b`.`XiaoJi` AS `XiaoJi`,`b`.`BianHao` AS `BianHao`,`b`.`MingChen` AS `MingChen`,`b`.`ShuLiang` AS `ShuLiang` from (`dict_cheliangguanli` `a` join `dict_cheliangguanlipeijian` `b`) where ((`a`.`OID` = `b`.`RefPK`) and (`a`.`BillState` >= 1));
-
--- ----------------------------
--- View structure for viewfrmdtl_peijianguanli
--- ----------------------------
-DROP VIEW IF EXISTS `viewfrmdtl_peijianguanli`;
-CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `viewfrmdtl_peijianguanli` AS select `b`.`OID` AS `OID`,`a`.`Title` AS `Title`,`a`.`StarterName` AS `StarterName`,`a`.`Starter` AS `Starter`,`a`.`FK_Dept` AS `FK_Dept`,`a`.`OrgNo` AS `OrgNo`,`a`.`RDT` AS `RDT`,`a`.`BillState` AS `BillState`,`a`.`BillNo` AS `BillNo`,`a`.`AtPara` AS `AtPara`,`a`.`FID` AS `FID`,`a`.`FaPiaoRiQi` AS `FaPiaoRiQi`,`a`.`LiCheng` AS `LiCheng`,`a`.`BaoGuanRen` AS `BaoGuanRen`,`b`.`ShuLiang` AS `ShuLiang`,`b`.`MingChen` AS `MingChen`,`b`.`DanJia` AS `DanJia`,`b`.`XiaoJi` AS `XiaoJi` from (`dict_cheliangtaizhang1` `a` join `dict_cheliangtaizhang1peijian` `b`) where ((`a`.`OID` = `b`.`RefPK`) and (`a`.`BillState` >= 1));
-
--- ----------------------------
--- View structure for viewfrmdtl_shangpinchandi
--- ----------------------------
-DROP VIEW IF EXISTS `viewfrmdtl_shangpinchandi`;
-CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `viewfrmdtl_shangpinchandi` AS select `b`.`OID` AS `OID`,`a`.`Title` AS `Title`,`a`.`StarterName` AS `StarterName`,`a`.`Starter` AS `Starter`,`a`.`FK_Dept` AS `FK_Dept`,`a`.`OrgNo` AS `OrgNo`,`a`.`RDT` AS `RDT`,`a`.`BillState` AS `BillState`,`a`.`BillNo` AS `BillNo`,`a`.`AtPara` AS `AtPara`,`a`.`FID` AS `FID`,`a`.`GuiGe` AS `GuiGe`,`a`.`ShuoMing` AS `ShuoMing`,`a`.`CaiGouJiaGe` AS `CaiGouJiaGe`,`a`.`BaoZhiQi` AS `BaoZhiQi`,`b`.`ChanDiTel` AS `ChanDiTel`,`b`.`ChanDiEmp` AS `ChanDiEmp`,`b`.`ChanDiName` AS `ChanDiName`,`b`.`ChanDiEmail` AS `ChanDiEmail` from (`dict_shangpintaizhang` `a` join `dict_shangpintaizhangdtl1` `b`) where ((`a`.`OID` = `b`.`RefPK`) and (`a`.`BillState` >= 1));
-
--- ----------------------------
->>>>>>> a7507bec3f555410608078832a342b78bcfdf298
 -- View structure for wf_empworks
 -- ----------------------------
 DROP VIEW IF EXISTS `wf_empworks`;
