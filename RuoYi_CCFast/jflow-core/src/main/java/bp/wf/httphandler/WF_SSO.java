@@ -4,6 +4,7 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.util.*;
 
+import bp.App.Qms.SignUtill;
 import bp.da.*;
 import bp.difference.SystemConfig;
 import bp.port.Emp;
@@ -11,7 +12,6 @@ import bp.port.EmpAttr;
 import bp.tools.MD5Utill;
 import bp.web.*;
 import bp.wf.Dev2Interface;
-import net.sf.json.JSONObject;
 import org.dom4j.Document;
 import org.dom4j.Element;
 import org.dom4j.io.SAXReader;
@@ -139,7 +139,7 @@ public class WF_SSO extends bp.difference.handler.DirectoryPageBase
     {
         String User = this.GetRequestVal("User");
         String timestamp = this.GetRequestVal("timestamp");
-        String sign = this.GetRequestVal("sign");
+        String sign = this.GetRequestVal("sign").toString().replace(" ","+");
         try
         {
             Boolean ck=checkSign(User,Long.parseLong(timestamp),sign);
@@ -174,9 +174,10 @@ public class WF_SSO extends bp.difference.handler.DirectoryPageBase
             Long timesNow = System.currentTimeMillis();
             //获取当前分钟数
             Long mins = (timesNow - timestamp) / (1000 * 60);
-            if (mins > 1) {
-                return false;
-            }
+            //设置永久有效
+//            if (mins > 100) {
+//                return false;
+//            }
             String signStr = User + "_" + timestamp;
             String signMD5 = MD5Utill.HmacMd5Encode(signStr, localKey);
             //签名判断
@@ -195,6 +196,7 @@ public class WF_SSO extends bp.difference.handler.DirectoryPageBase
         String localKey = "DiGuaDiGua,IamCCBPM";
         String signStr = "admin" + "_" + timesNow;
         String signMD5 = MD5Utill.HmacMd5Encode(signStr, localKey);
+        String ssoUlr= SignUtill.getSSOUrl("http://localhost:3000","todoList","","admin");
         System.out.println(signMD5);
     }
 }

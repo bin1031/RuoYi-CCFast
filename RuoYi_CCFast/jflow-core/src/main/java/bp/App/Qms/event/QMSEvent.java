@@ -1,5 +1,6 @@
 package bp.App.Qms.event;
 
+import bp.App.Qms.SignUtill;
 import bp.App.Qms.email.EmailTemplate;
 import bp.da.*;
 import bp.port.Emp;
@@ -9,7 +10,6 @@ import bp.wf.GenerWorkFlow;
 import bp.wf.template.FrmNode;
 import bp.wf.template.FrmNodeAttr;
 
-import java.util.ArrayList;
 import java.util.stream.Collectors;
 
 public class QMSEvent extends BuessUnitBase {
@@ -24,7 +24,7 @@ public class QMSEvent extends BuessUnitBase {
         try {
 
             switch (this.EventID) {
-                case EventListFrm.SaveAfter://发送成功后
+                case EventListFrm.SaveAfter://保存成功后
                     sendEmail();
                     break;
             }
@@ -62,11 +62,13 @@ public class QMSEvent extends BuessUnitBase {
                 .map(dr -> dr.getValue("BMFZRBH").toString()) // 提取每一行的第0列值
                 .collect(Collectors.joining(","));
         //执行会签代办
-        Dev2Interface.Node_HuiQian_AddEmps(Long.parseLong(workid), "HuiQian", finalString);
+        //Dev2Interface.Node_HuiQian_AddEmps(Long.parseLong(workid), "HuiQian", finalString);
         for (DataRow dr : dt.Rows) {
 
             //部门负责人
             String BMFZRBH = (String) dr.getValue("BMFZRBH");
+
+            String ssoUlr= SignUtill.getSSOUrl("http://localhost:3000","todoList","",BMFZRBH);
 
             //是否已发送初次提醒邮件
             Integer SFYFSCCYJ = (Integer) dr.getValue("SFYFSCCYJ");
@@ -77,7 +79,7 @@ public class QMSEvent extends BuessUnitBase {
             if (SFYFSCCYJ == 0) {
                 Emp emp = new Emp(BMFZRBH);
                 String subject = String.format(EmailTemplate.subject, "措施处理");
-                String bodyMessage = String.format(EmailTemplate.D3Body, JiHuaWanChengShiJian);
+                String bodyMessage = String.format(EmailTemplate.D3Body, JiHuaWanChengShiJian,ssoUlr);
 
                 Dev2Interface.Port_SendOutLook(subject,bodyMessage,"","","",emp.getEmail(),DBAccess.GenerGUID());
 

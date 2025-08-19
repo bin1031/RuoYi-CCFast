@@ -1221,13 +1221,37 @@ public class Cond extends EntityMyPK
 		//从节点表单里判断.
 		if (this.getHisDataFrom() == ConnDataFrom.NodeForm)
 		{
-			if (en.getEnMap().getAttrs().contains(this.getAttrKey()) == false)
+			MapAttr attr = new MapAttr(this.getAttrNo());
+			attr.setMyPK(this.getAttrNo());
+			if (attr.RetrieveFromDBSources() == 0)
+				throw new RuntimeException("err@到达【" + this.getToNodeID() + "】方向条件设置错误,原来做方向条件的字段:" + this.getAttrNo() + ",已经不存在了.");
+			this.MsgOfCond = "@以表单值判断方向，值 " + en.getEnDesc() + "." + this.getAttrKey() + " (" + en.GetValStringByKey(this.getAttrKey()) + ") 操作符:(" + this.getOperatorNo() + ") 判断值:(" + this.getOperatorValue().toString() + ")";
+			GEEntity myen = null;
+			String frmID = this.GetValStringByKey("FrmID",this.getNode().getNodeFrmID());
+			long realWorkID = en.GetParaInt("ThreadOID");
+			if (realWorkID == 0) realWorkID = en.getOID();
+			try
 			{
-				throw new RuntimeException("err@判断条件方向出现错误：实体：" + nd.getEnDesc() + " 属性" + this.getAttrKey() + "已经被删除方向条件判断失败.");
+				myen = new GEEntity(frmID, realWorkID);
+			}
+			catch (Exception ex)
+			{
+				FrmNode frmNode = new FrmNode(this.getNodeID(), frmID);
+				if (frmNode.getWhoIsPK() != WhoIsPK.OID)
+				{
+					GenerWorkFlow gwf = new GenerWorkFlow(realWorkID);
+					if (frmNode.getWhoIsPK() == WhoIsPK.FID)
+						myen = new GEEntity(frmID, gwf.getFID());
+					if (frmNode.getWhoIsPK() == WhoIsPK.PWorkID)
+						myen = new GEEntity(frmID, gwf.getPWorkID());
+				}
+				else
+				{
+					throw new RuntimeException("根据独立表单中的字段判断方向条件错误,错误原因:" + ex.getMessage());
+				}
 			}
 
-			this.MsgOfCond = "@以表单值判断方向，值 " + en.getEnDesc() + "." + this.getAttrKey() + " (" + en.GetValStringByKey(this.getAttrKey()) + ") 操作符:(" + this.getOperatorNo() + ") 判断值:(" + this.getOperatorValue().toString() + ")";
-			return CheckIsPass(en);
+			return CheckIsPass(myen);
 		}
 
 		//从独立表单里判断.

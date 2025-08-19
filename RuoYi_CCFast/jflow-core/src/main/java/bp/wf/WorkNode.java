@@ -10,6 +10,8 @@ import bp.web.WebUser;
 import bp.wf.template.*;
 import bp.wf.data.*;
 import bp.wf.template.sflow.*;
+import com.aspose.words.Run;
+import net.sf.json.JSONObject;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -2099,8 +2101,8 @@ public class WorkNode
 						continue;
 					this.rptGe.SetValByKey(key, atPara.GetValStrByKey(key));
 				}
-
 			}
+			this.rptGe.SetPara("ThreadOID", this.getWorkID());
 		}
 		for (Direction dir : dirs.ToJavaList())
 		{
@@ -2785,14 +2787,22 @@ public class WorkNode
 						continue;
 					}
 
-					GEEntityOID ge = new GEEntityOID(fn.getFrmID(),workIDSubThread);
+					GEEntityOID ge = new GEEntityOID(fn.getFrmID());
+
+					int count=ge.Retrieve(ge.getPK(),this.getWorkID());
+
+					//查询不到数据不进行拷贝
+                    if(count==0){
+						continue;
+					}
+
 					if (fn.getWhoIsPK() != WhoIsPK.FID)
 					{
 						//ge.setOID(this.getHisWork().getOID());
 						ge.Copy(this.getHisWork());
 						ge.setOID(workIDSubThread);
 						ge.SetValByKey("FID",this.getWorkID());
-						if (ge.getIsExits()==false)
+						if (ge.getIsExits() == false)
 							ge.InsertAsOID(ge.getOID());
 						else
 							ge.Update();
@@ -5015,22 +5025,7 @@ public class WorkNode
 	 */
 	private boolean CheckFrmIsFullCheckNote() throws Exception {
 		return true;
-		//检查是否写入了审核意见.
-		// if (this.getHisNode().getFrmWorkCheckSta() == FrmWorkCheckSta.Enable)
-		// {
-		// 	/*检查审核意见 */
-		// 	String sql = "SELECT Msg \"Msg\",EmpToT \"EmpToT\" FROM ND" + Integer.parseInt(this.getHisNode().getFlowNo()) + "Track WHERE  EmpFrom='" + getWebUser().getNo() + "' AND NDFrom=" + this.getHisNode().getNodeID() + " AND WorkID=" + this.getWorkID() + " AND ActionType=" + ActionType.WorkCheck.getValue();
-		// 	DataTable dt = DBAccess.RunSQLReturnTable(sql);
-		// 	if (dt.Rows.size() <= 0)
-		// 	{
-		// 		//throw new RuntimeException("err@请为[" + this.getHisNode().getName() + "]填写审核意见.");
-		// 	}
 
-		// 	if (DataType.IsNullOrEmpty(dt.Rows.get(0).getValue(0).toString()) == true)
-		// 	{
-		// 		//throw new RuntimeException("err@节点[" + this.getHisNode().getName() + "]审核意见不能为空.");
-		// 	}
-		// }
 	}
 	/**
 	 检查独立表单上必须填写的项目.
@@ -5038,8 +5033,6 @@ public class WorkNode
 	 @return
 	 */
 	public final boolean CheckFrmIsNotNull() throws Exception {
-		//if (this.getHisNode().HisFormType != NodeFormType.SheetTree)
-		//    return true;
 		//判断绑定的树形表单
 		//增加节点表单的必填项判断.
 		String err = "";
@@ -5067,42 +5060,30 @@ public class WorkNode
 			{
 				nds = new FrmNodes(this.getHisNode().getFlowNo(), this.getHisNode().getNodeID());
 			}
-
+			FrmAttachments aths = null;
 			for (FrmNode item : nds.ToJavaList())
 			{
 				if (item.getFrmEnableRole() == FrmEnableRole.Disable)
-				{
 					continue;
-				}
 
 				if (item.getHisFrmType() != FrmType.FoolForm && item.getHisFrmType() != FrmType.Develop)
-				{
 					continue;
-				}
 
 				if (item.getFrmSln() == FrmSln.Readonly)
-				{
 					continue;
-				}
 
 				MapData md = new MapData();
 				md.setNo(item.getFrmID());
 				md.Retrieve();
 				if (md.getHisFrmType() != FrmType.FoolForm && md.getHisFrmType() != FrmType.Develop)
-				{
 					continue;
-				}
 
 				//判断WhoIsPK
 				long pkVal = this.getWorkID();
 				if (item.getWhoIsPK() == WhoIsPK.FID)
-				{
 					pkVal = this.getHisGenerWorkFlow().getFID();
-				}
 				if (item.getWhoIsPK() == WhoIsPK.PWorkID)
-				{
 					pkVal = this.getHisGenerWorkFlow().getPWorkID();
-				}
 				if (item.getWhoIsPK() == WhoIsPK.P2WorkID)
 				{
 					GenerWorkFlow gwf = new GenerWorkFlow(this.getHisGenerWorkFlow().getPWorkID());
@@ -5117,18 +5098,17 @@ public class WorkNode
 					pkVal = DBAccess.RunSQLReturnValInt(sql, 0);
 				}
 
-
 				MapAttrs mapAttrs = md.getMapAttrs();
 				//主表实体.
 				GEEntityOID en = new GEEntityOID(item.getFrmID());
 				en.setOID(pkVal);
 				int i = en.RetrieveFromDBSources();
 				if (i == 0)
-				{
 					continue;
-				}
 
 				Row row = en.getRow();
+				aths = md.getFrmAttachments();
+
 				if (item.getFrmSln() == FrmSln.Self)
 				{
 					// 查询出来自定义的数据.
@@ -5146,9 +5126,21 @@ public class WorkNode
 							}
 						}
 					}
+					FrmAttachments attchments = new FrmAttachments();
+					attchments.Retrieve(FrmAttachmentAttr.FK_MapData, md.getNo(), FrmAttachmentAttr.FK_Node, this.getHisNode().getNodeID());
+					if(attchments.size()>0){
+						for(FrmAttachment  ath : aths.ToJavaList()){
+							Entity enn = attchments.GetEntityByKey(FrmAttachmentAttr.NoOfObj,ath.getNoOfObj());
+							if(enn!=null){
+								FrmAttachment attchment = (FrmAttachment) enn;
+								ath.setHisCtrlWay(attchment.getHisCtrlWay());
+								ath.setUploadFileNumCheck(attchment.getUploadFileNumCheck());
+								ath.setNumOfUpload(attchment.getNumOfUpload());
+							}
+						}
+					}
 				}
-
-				//String frmErr = "";
+				//检查主表的必填
 				for (MapAttr mapAttr : mapAttrs.ToJavaList())
 				{
 					if (mapAttr.getUIIsInput()== false)
@@ -5161,6 +5153,77 @@ public class WorkNode
 					if (str == null || DataType.IsNullOrEmpty(str) == true || Objects.equals(str.trim(), ""))
 					{
 						err += bp.wf.Glo.multilingual("@表单【{0}】字段{1},【{2}】不能为空.", "WorkNode", "form_field_must_not_be_null_1", md.getName(), mapAttr.getKeyOfEn(), mapAttr.getName());
+					}
+				}
+				//校验附件必填
+				for (FrmAttachment ath : aths.ToJavaList())
+				{
+					if (ath.getUploadFileNumCheck() == UploadFileNumCheck.None)
+						continue;
+
+					long refPK = pkVal;
+					if (ath.getHisCtrlWay()== AthCtrlWay.FID)
+						refPK = this.getHisGenerWorkFlow().getFID();
+					if (ath.getHisCtrlWay()== AthCtrlWay.PWorkID)
+						refPK = this.getHisGenerWorkFlow().getPWorkID();
+					if (ath.getHisCtrlWay()== AthCtrlWay.PWorkID)
+						refPK = DBAccess.RunSQLReturnValInt("SELECT PWorkID FROM WF_GenerWorkFlow WHERE WorkID=" + this.getHisGenerWorkFlow().getPWorkID(), 0);
+					if (ath.getHisCtrlWay()== AthCtrlWay.P3WorkID)
+						refPK = DBAccess.RunSQLReturnValInt("Select PWorkID From WF_GenerWorkFlow Where WorkID=(Select PWorkID From WF_GenerWorkFlow Where WorkID=" + this.getHisGenerWorkFlow().getPWorkID() + ")", 0);
+
+
+					if (ath.getUploadFileNumCheck() == UploadFileNumCheck.NotEmpty)
+					{
+						Paras ps = new Paras();
+						ps.SQL = "SELECT COUNT(MyPK) as Num FROM Sys_FrmAttachmentDB WHERE NoOfObj=" + SystemConfig.getAppCenterDBVarStr() + "NoOfObj AND RefPKVal=" + SystemConfig.getAppCenterDBVarStr() + "RefPKVal";
+						ps.Add("NoOfObj", ath.getNoOfObj(), false);
+						ps.Add("RefPKVal", refPK);
+						int count = DBAccess.RunSQLReturnValInt(ps);
+						if (count == 0)
+						{
+							err += bp.wf.Glo.multilingual("@您没有上传附件:{0}.", "WorkNode", "not_upload_attachment", ath.getName());
+						}
+
+						if (ath.getNumOfUpload() > count)
+						{
+							err += bp.wf.Glo.multilingual("@您上传的附件数量小于最低上传数量要求.", "WorkNode", "attachment_less_than_required");
+						}
+					}
+
+					if (ath.getUploadFileNumCheck() == UploadFileNumCheck.EverySortNoteEmpty)
+					{
+
+
+						Paras ps = new Paras();
+						ps.SQL = "SELECT COUNT(MyPK) as Num, Sort FROM Sys_FrmAttachmentDB WHERE  NoOfObj=" + SystemConfig.getAppCenterDBVarStr() + "NoOfObj AND RefPKVal=" + SystemConfig.getAppCenterDBVarStr() + "RefPKVal Group BY Sort";
+						ps.Add("NoOfObj", ath.getNoOfObj(), false);
+						ps.Add("RefPKVal", refPK);
+
+						DataTable dt = DBAccess.RunSQLReturnTable(ps);
+						if (dt.Rows.size() == 0)
+						{
+							err += bp.wf.Glo.multilingual("@您没有上传附件:{0}.", "WorkNode", "not_upload_attachment", ath.getName());
+						}
+
+
+						String sort = ath.getSort().replace(";", ",");
+						String[] strs = sort.split("[,]", -1);
+						for (String str : strs)
+						{
+							boolean isHave = false;
+							for (DataRow dr : dt.Rows)
+							{
+								if (Objects.equals(dr.getValue(1).toString(), str))
+								{
+									isHave = true;
+									break;
+								}
+							}
+							if (isHave == false)
+							{
+								err += bp.wf.Glo.multilingual("@您没有上传附件:{0}.", "WorkNode", "not_upload_attachment", str);
+							}
+						}
 					}
 				}
 
@@ -5181,26 +5244,16 @@ public class WorkNode
 			for (MapAttr attr : attrs.ToJavaList())
 			{
 				if (attr.getUIIsInput()== false)
-				{
 					continue;
-				}
 
 				String val = row.GetValStrByKey(attr.getKeyOfEn());
 				String str = null;
 				if (val != null)
-				{
 					str = val.toString();
-				}
-
-
-				/*如果是检查不能为空 */
+				//*如果是检查不能为空 *//*
 				if (DataType.IsNullOrEmpty(str) == true)
-				{
 					err += bp.wf.Glo.multilingual("@字段{0},{1}不能为空.", "WorkNode", "form_field_must_not_be_null_2", attr.getKeyOfEn(), attr.getName());
-				}
 			}
-
-
 			///#region 检查附件个数的完整性. - 该部分代码稳定后，移动到独立表单的检查上去。
 			for (FrmAttachment ath : this.getHisWork().getHisFrmAttachments().ToJavaList())
 			{
@@ -5218,9 +5271,6 @@ public class WorkNode
 					{
 						//获得当前节点的上传附件.
 						FrmAttachmentDBs dbs = bp.wf.CCFormAPI.GenerFrmAttachmentDBs(ath, String.valueOf(this.getWorkID()), ath.getMyPK(), this.getWorkID(), 0, 0, false);
-
-						//String sql = "SELECT MyPK,FileName FROM Sys_FrmAttachmentDB WHERE RefPKVal=" + this.getWorkID() + " AND FK_FrmAttachment='" + ath.getMyPK() + "' AND Rec!='" + bp.web.WebUser.getNo() + "'";
-						//DataTable dt = DBAccess.RunSQLReturnTable(sql);
 						String errFileUnRead = "";
 						for (FrmAttachmentDB db : dbs.ToJavaList())
 						{
@@ -5244,22 +5294,6 @@ public class WorkNode
 							//未阅读记录日志并让其发送.
 							if (ath.getReadRole() == 2)
 							{
-								//AthUnReadLog log = new AthUnReadLog();
-								//log.setMyPK(this.getWorkID() + "_" + this.Hisnode.getNodeID() + "_" + WebUser.getNo());
-								//log.Delete();
-
-								//log.FK_Emp = WebUser.getNo();
-								//log.FK_EmpDept = WebUser.getDeptNo();
-								//log.FK_EmpDeptName = WebUser.getDeptName();
-								//log.getFlowNo() = this.getHisNode().getFlowNo();
-								//log.getFlowName() = this.HisFlow.Name;
-
-								//log.NodeID = this.Hisnode.getNodeID();
-								//log.getFlowName() = this.HisFlow.Name;
-								//log.SendDT = DataType.getCurrentDateTime();
-								//log.setWorkID(this.getWorkID();
-
-								//log.Insert(); //插入到数据库.
 
 							}
 						}
@@ -5347,9 +5381,6 @@ public class WorkNode
 			}
 
 			///#endregion 检查附件个数的完整性.
-
-
-
 			///#region 检查图片附件的必填，added by liuxc,2016-11-1
 			for (FrmImgAth imgAth : this.getHisNode().getMapData().getFrmImgAths().ToJavaList())
 			{
@@ -5485,7 +5516,7 @@ public class WorkNode
 
 				if (ff.getItIsNotNull() == true)
 				{
-					/*如果是检查不能为空 */
+					//*如果是检查不能为空 *//*
 					if (DataType.IsNullOrEmpty(val) == true || Objects.equals(val.trim(), ""))
 					{
 						err += bp.wf.Glo.multilingual("@表单{0}字段{1},{2}不能为空.", "WorkNode", "form_field_must_not_be_null_1", md.getName(), ff.getKeyOfEn(), ff.getName());
@@ -6582,6 +6613,32 @@ public class WorkNode
 				return;
 			}
 
+			if (this.getHisNode().getBlockModel() == BlockModel.ByUrl)
+			{
+
+				String url = this.getHisNode().getBlockExp();
+				url = bp.wf.Glo.DealExp(url, this.rptGe);
+
+				url = url.replace("@WorkID", String.valueOf(this.getWorkID()));
+				url = url.replace("@OID", String.valueOf(this.getWorkID()));
+				String result = "";
+				try{
+					result = bp.tools.PubGlo.HttpGet(url);
+				}catch(Exception e){
+					throw new RuntimeException("err@发送阻塞执行出现错误，请求的URL:"+url+",错误："+e.getMessage());
+				}
+				JSONObject jsonObject = JSONObject.fromObject(result);
+				ResultObj obj = new ResultObj();
+				obj.code = jsonObject.getInt("code");
+				obj.message = jsonObject.getString("message");
+				obj.data =jsonObject.getString("data");
+				if(obj.code!=200)
+					throw new RuntimeException(obj.message+"-"+obj.data);
+				if(obj.data.equals("1"))
+					throw new RuntimeException("@阻塞信息：" + Glo.DealExp(blockMsg, this.rptGe));
+				return;
+			}
+
 			if (this.getHisNode().getBlockModel() == BlockModel.ByExp)
 			{
 				/*按表达式阻塞. 格式为: @ABC=123 */
@@ -6946,6 +7003,10 @@ public class WorkNode
 				throw new RuntimeException("阻塞原因：" + this.getHisNode().getBlockAlert());
 			}
 
+			if (this.getHisNode().getBlockModel() == BlockModel.ByUrl)
+			{
+				throw new RuntimeException(ex.getMessage());
+			}
 
 			//正确的提示: 宜昌的需要这样的明确的提示信息.
 			throw new RuntimeException("设置的阻塞规则错误:" + this.getHisNode().getBlockModel() + ",exp:" + this.getHisNode().getBlockExp() + "异常信息" + ex.getMessage());

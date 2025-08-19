@@ -1050,9 +1050,20 @@ public class CCFormAPI
 		//求出 frmIDs
 		String frmIDs = "'" + fk_mapdata + "'";
 		MapDtls mdtls = new MapDtls(md.getNo());
+
+		String dtlNos = "";
 		for (MapDtl item : mdtls.ToJavaList())
 		{
 			frmIDs += ",'" + item.getNo() + "'";
+			dtlNos+="'"+item.getNo()+"',";
+		}
+		//从表的从表
+		MapDtls dtlOfDtls = new MapDtls();
+		if(DataType.IsNullOrEmpty(dtlNos)==false){
+			dtlNos = dtlNos.substring(0, dtlNos.length()-1);
+			dtlOfDtls.RetrieveIn("FK_MapData",dtlNos );
+			for(MapDtl item:dtlOfDtls.ToJavaList())
+				frmIDs+=",'"+item.getNo()+"'";
 		}
 
 		DataSet ds = new DataSet();
@@ -1078,7 +1089,10 @@ public class CCFormAPI
 		ds.Tables.add(Sys_GroupField);
 
 		//加入明细表.
-		DataTable Sys_MapDtl = md.getOrigMapDtls().ToDataTableField("Sys_MapDtl");
+		MapDtls mapDtls = md.getOrigMapDtls();
+		if(dtlOfDtls.size()!=0)
+			mapDtls.AddEntities(dtlOfDtls);
+		DataTable Sys_MapDtl = mapDtls.ToDataTableField("Sys_MapDtl");
 		ds.Tables.add(Sys_MapDtl);
 
 		//加入枚举表.

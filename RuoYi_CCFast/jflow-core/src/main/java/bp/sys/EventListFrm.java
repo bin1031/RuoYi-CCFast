@@ -20,6 +20,14 @@ public class EventListFrm
 	 表单保存后
 	*/
 	public static final String SaveAfter = "SaveAfter";
+	/**
+	 * 表单删除前
+	 */
+	public static final String DeleteBefore="DeleteBefore";
+	/**
+	 * 表单删除后
+	 */
+	public static final String DeleteAfter="DeleteAfter";
 	/// <summary>
 	/// 单据审核回滚
 	/// </summary>

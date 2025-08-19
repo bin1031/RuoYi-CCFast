@@ -44,6 +44,17 @@ public class SQLPort {
             else
                 return "SELECT No,Name,ParentNo FROM Port_Dept WHERE OrgNo='" + WebUser.getOrgNo() + "' Order by Idx ";
         }
+
+        //组
+        if (mark.equals("Port_Teams") == true)
+        {
+            if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+                return "SELECT No,Name,ParentNo FROM Port_Team Order by Idx ";
+            else
+                return "SELECT No,Name,ParentNo FROM Port_Team WHERE OrgNo='" + WebUser.getOrgNo() + "' Order by Idx ";
+        }
+
+
         //人员信息
         if (mark.equals("Port_Emps") == true)
         {

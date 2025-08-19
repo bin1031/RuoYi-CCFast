@@ -123,7 +123,7 @@ public class PubGlo {
         exp = exp.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
         exp = exp.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
         exp = exp.replace("@WebUser.DeptNo", WebUser.getDeptNo());
-
+        exp = exp.replace("@WebUser.Token", WebUser.getToken());
         if (exp.contains("@") == false) {
             return exp;
         }
@@ -175,6 +175,7 @@ public class PubGlo {
                 if (DataType.IsNullOrEmpty(key)) {
                     continue;
                 }
+
                 exp = exp.replace("@" + key, ContextHolderUtils.getRequest().getParameter(key.toString()));
             }
         }

@@ -419,14 +419,14 @@ public class Dev2Interface
 		rpt.Insert();
 		if(dsDtls!=null || dsAths!=null){
 			MapData md = new MapData(frmID);
-			MyEntityNoNa_SaveExt(rpt.GetValStrByKey("No"),md,dsDtls,dsAths);
+			MyEntityNoName_SaveExt(rpt.GetValStrByKey("No"),md,dsDtls,dsAths);
 		}
 
 		Dev2Interface.WriteTrack(frmID,fb.getName(), rpt.getNo(), FrmActionType.Create, "创建记录");
 		return rpt.getNo();
 	}
 
-	public static String MyEnityNoName_Save(String frmID, String no,Hashtable ht,DataSet dsDtls, DataSet dsAths) throws Exception {
+	public static String MyEntityNoName_Save(String frmID, String no,Hashtable ht,DataSet dsDtls, DataSet dsAths) throws Exception {
 		//执行保存.
 		MapData md = new MapData(frmID);
 		GEEntityNoName rpt = new GEEntityNoName(frmID, no);
@@ -446,13 +446,15 @@ public class Dev2Interface
 		rpt.setNo(no);
 		rpt.SetValByKey("EntityState", 2); //设置编辑中.
 		rpt.Update();
-		MyEntityNoNa_SaveExt(no,md,dsDtls,dsAths);
+		MyEntityNoName_SaveExt(no,md,dsDtls,dsAths);
 		//执行保存后事件
-		ExecEvent.DoFrm(md, EventListFrm.SaveAfter, rpt, null);
+		String result = ExecEvent.DoFrm(md, EventListFrm.SaveAfter, rpt, null);
+		if(DataType.IsNullOrEmpty(result) == false)
+			return "数据保存成功,执行事件获取信息："+result;
 		return "保存成功.";
 	}
 
-	public static String MyEntityNoNa_SaveExt(String refPKVal,MapData mapData,DataSet dsDtls, DataSet dsAths){
+	public static String MyEntityNoName_SaveExt(String refPKVal,MapData mapData,DataSet dsDtls, DataSet dsAths){
 		try{
 			///#region 保存从表
 			if (dsDtls != null) {
@@ -2150,7 +2152,7 @@ public class Dev2Interface
 	/// <param name="workID"></param>
 	/// <returns>执行结果</returns>
 	public static String MyBill_Delete(String frmID, long workID) throws Exception {
-
+		MapData md = new MapData(frmID);
 		//整理参数.
 		DBRoles rols = new DBRoles();
 		rols.Retrieve("FrmID", frmID, "DBRole", "RecDelete"); //获得删除规则.
@@ -2167,7 +2169,7 @@ public class Dev2Interface
 
 		GEEntityOID billEn = new GEEntityOID(frmID, workID);
 		//执行删除.
-		return MyBill_DeleteExt(fb, rols, billEn, mydepts, mystas);
+		return MyBill_DeleteExt(fb, rols, billEn, mydepts, mystas,md);
 	}
 	/**
 	 删除单据
@@ -2180,9 +2182,14 @@ public class Dev2Interface
 	 @param mystas 岗位编号
 	 @return
 	 */
-	private static String MyBill_DeleteExt(FrmBill fb, DBRoles dbRols, GEEntityOID billEn, String mydepts, String mystas) throws Exception {
+	private static String MyBill_DeleteExt(FrmBill fb, DBRoles dbRols, GEEntityOID billEn, String mydepts, String mystas,MapData md) throws Exception {
 		BillState billState = BillState.forValue(billEn.GetValIntByKey("BillState"));
-
+		//执行保存后事件
+		try{
+			ExecEvent.DoFrm(md, EventListFrm.DeleteBefore, billEn, null);
+		}catch(Exception e){
+			return "err@"+e.getMessage();
+		}
 		if (dbRols.size() == 0)
 		{
 			billEn.Delete();
@@ -2205,7 +2212,19 @@ public class Dev2Interface
 
 		//是否可以删除?
 		boolean isDelete = false;
-		for (DBRole item : dbRols.ToJavaList())
+		boolean isHaveDeleteByFlag = false;
+		//排除逻辑删除
+		DBRoles roles = new DBRoles();
+		for (DBRole item : dbRols.ToJavaList()){
+			if(item.getMarkID().equals("DeleteByFlag")){
+				isHaveDeleteByFlag = true;
+				continue;
+			}
+			roles.AddEntity(item);
+		}
+		if(roles.size() == 0)
+			isDelete = true;
+		for (DBRole item : roles.ToJavaList())
 		{
 			if (item.getMarkID().equals("None") == true)
 			{
@@ -2268,7 +2287,7 @@ public class Dev2Interface
 		}
 
 		//检查是否是逻辑删除.
-		if (dbRols.GetEntityByKey("MarkID", "DeleteByFlag") == null)
+		if (isHaveDeleteByFlag == false)
 		{
 			String sqls = "DELETE FROM Frm_GenerBill WHERE WorkID=" + billEn.getOID();
 			sqls += "@DELETE FROM Frm_GenerWorker WHERE WorkID=" + billEn.getOID();
@@ -2289,10 +2308,17 @@ public class Dev2Interface
 			sqls += "@UPDATE " + fb.getPTable() + " SET BillState=-1  WHERE OID=" + billEn.getOID();
 			DBAccess.RunSQLs(sqls);
 		}
-		return "单号[" + billNo + "]删除成功.";
+		try{
+			String result = ExecEvent.DoFrm(md, EventListFrm.DeleteAfter, billEn, null);
+			if(DataType.IsNullOrEmpty(result) || result.equals("null")) result="";
+			return "单号[" + billNo + "]删除成功."+ result;
+		}catch(Exception e){
+			return "err@"+"单号[" + billNo + "]删除成功后执行事件."+e.getMessage();
+		}
 	}
 
 	public static String MyBill_DeleteBills(String frmID, String workIds) throws Exception {
+		MapData md = new MapData(frmID);
 		//1. 整理参数.
 		DBRoles rols = new DBRoles();
 		rols.Retrieve("FrmID", frmID, "DBRole", "RecDelete");
@@ -2321,7 +2347,7 @@ public class Dev2Interface
 
 			//执行删除消息
 			idx++;
-			msg += "第"+idx+"条,删除消息:" + MyBill_DeleteExt(fb, rols, billEn, mydepts, mystas);
+			msg += "第"+idx+"条,删除消息:" + MyBill_DeleteExt(fb, rols, billEn, mydepts, mystas,md);
 		}
 		return msg;
 	}
@@ -2391,7 +2417,7 @@ public class Dev2Interface
 	/// <param name="nos"></param>
 	/// <returns></returns>
 	public static String MyEntityNoName_Deletes(String frmID, String nos) throws Exception {
-
+		MapData mapData = new MapData(frmID);
 		//1. 整理参数.
 		DBRoles rols = new DBRoles();
 		rols.Retrieve("FrmID", frmID, "DBRole", "RecDelete");
@@ -2417,7 +2443,11 @@ public class Dev2Interface
 
 			//执行删除消息
 			idx++;
-			msg += "第" + idx + "条,删除消息:" + MyEntityNoName_DeleteExt(fe, rols, billEn, mydepts, mystas);
+			String result = MyEntityNoName_DeleteExt(fe, rols, billEn, mydepts, mystas,mapData);
+			if(result.startsWith("err@"))
+				msg += "第" + idx + "条,删除出错提示:" +  result.replace("err@","");
+			else
+				msg += "第" + idx + "条,删除信息:" +  result;
 		}
 		return msg;
 	}
@@ -2429,6 +2459,7 @@ public class Dev2Interface
 	/// <returns></returns>
 	public static String MyEntityNoName_Delete(String frmID, String no) throws Exception {
 		//整理参数.
+		MapData mapData = new MapData(frmID);
 		DBRoles rols = new DBRoles();
 		rols.Retrieve("FrmID", frmID, "DBRole", "RecDelete"); //获得删除规则.
 		String mydepts = "" + WebUser.getDeptNo() + ","; //我的部门.
@@ -2442,7 +2473,7 @@ public class Dev2Interface
 		FrmEntityNoName fe = new FrmEntityNoName(frmID);
 		GEEntityNoName en = new GEEntityNoName(frmID,no);
 		//执行删除.
-		return MyEntityNoName_DeleteExt(fe, rols, en, mydepts, mystas);
+		return MyEntityNoName_DeleteExt(fe, rols, en, mydepts, mystas,mapData);
 	}
 	/// <summary>
 	/// 实体删除的逻辑处理
@@ -2453,7 +2484,14 @@ public class Dev2Interface
 	/// <param name="mydepts">部门</param>
 	/// <param name="mystas">岗位</param>
 	/// <returns></returns>
-	private static String MyEntityNoName_DeleteExt(FrmEntityNoName fe, DBRoles dbRols, GEEntityNoName billEn, String mydepts, String mystas) throws Exception {
+	private static String MyEntityNoName_DeleteExt(FrmEntityNoName fe, DBRoles dbRols, GEEntityNoName billEn, String mydepts, String mystas,MapData mapData) throws Exception {
+		//执行保存后事件
+        try{
+			ExecEvent.DoFrm(mapData, EventListFrm.DeleteBefore, billEn, null);
+		}catch(Exception e){
+			return "err@"+e.getMessage();
+		}
+
 		if (dbRols.size() == 0)
 		{
 			billEn.Delete();
@@ -2492,7 +2530,14 @@ public class Dev2Interface
 		else
 			DBAccess.RunSQL("UPDATE " + fe.getPTable() + " SET EntityState=-1  WHERE No='" + billEn.getNo()+"'");
 
-		return "单号[" + billNo + "]删除成功.";
+		try{
+			String result = ExecEvent.DoFrm(mapData, EventListFrm.DeleteAfter, billEn, null);
+			if(DataType.IsNullOrEmpty(result) || result.equals("null")) result="";
+			return "单号[" + billNo + "]删除成功."+ result;
+		}catch(Exception e){
+			return "err@"+"单号[" + billNo + "]删除成功后执行事件."+e.getMessage();
+		}
+
 	}
 	/**
 	 删除实体单据
@@ -2535,7 +2580,10 @@ public class Dev2Interface
 		//RecJuggle： 数据篡改除外,默认不显示.
 		if (rols.GetCountByKey("DBRole", dbRole) == 0 && dbRole.equals("RecJuggle") == false)
 			return true;
-
+		if(dbRole.equals("RecDelete") && rols.size() == 1){
+			if(rols.get(0).GetValStringByKey("MarkID").equals("DeleteByFlag"))
+				return true;
+		}
 		int num = 0;
 		for (DBRole rol : rols.ToJavaList())
 		{
@@ -2749,7 +2797,7 @@ public class Dev2Interface
 		return "复制成功.";
 	}
 
-	public static String CopyDtlOrFrmAthData(String fromFrmID,String fromPKVal,String toFrmID,String toPKVal) throws Exception {
+	public static String CopyDtlOrFrmAthData(String fromFrmID,String fromPKVal,String toFrmID,String toPKVal,boolean isDirectDelete) throws Exception {
 		//复制从表数据.
 		MapDtls dtls = new MapDtls(fromFrmID);
 		MapData mapData = new MapData(toFrmID);
@@ -2760,39 +2808,108 @@ public class Dev2Interface
 			Entity enn = dtls1.GetEntityByKey(MapDtlAttr.Alias,dtl.getAlias());
 			if(enn == null) continue;
 			MapDtl dtl1 = (MapDtl)enn;
-			//删除旧的数据.
-			DBAccess.RunSQL("DELETE FROM " + dtl1.getPTable() + " WHERE RefPK='" + toPKVal + "'");
-
 			GEDtls ensDtl = new GEDtls(dtl.getNo());
 			ensDtl.Retrieve(GEDtlAttr.RefPK, String.valueOf(fromPKVal));
-
-			for (GEDtl enDtl : ensDtl.ToJavaList())
-			{
-				//从表引用的附件
-				FrmAttachmentDBs dbs = new FrmAttachmentDBs();
-				dbs.Retrieve(FrmAttachmentDBAttr.RefPKVal, enDtl.getOID());
-
-				enDtl.setRefPK(String.valueOf(toPKVal));
-				enDtl.setOID(0);
-				enDtl.InsertAsOID(DBAccess.GenerOID(enDtl.getEnMap().getPhysicsTable()));
-				//enDtl.InsertAsNew();
-				//拷贝从表附件
-				if (dbs != null && !dbs.isEmpty())
+			GEDtl toDtl = null;
+			if(isDirectDelete){
+				//删除旧的数据.
+				DBAccess.RunSQL("DELETE FROM " + dtl1.getPTable() + " WHERE RefPK='" + toPKVal + "'");
+				for (GEDtl enDtl : ensDtl.ToJavaList())
 				{
-					//复制附件信息
-					FrmAttachmentDB newDB = new FrmAttachmentDB();
-					for (FrmAttachmentDB db : dbs.ToJavaList())
-					{
-						newDB.Copy(db);
-						newDB.setRefPKVal( String.valueOf(enDtl.getOID()));
-						newDB.setFID( enDtl.getOID());
-						newDB.setFrmID(dtl1.getNo());
-						newDB.setFKFrmAttachment(newDB.getFKFrmAttachment().replace(dtl.getNo(),dtl1.getNo()));
-						newDB.setMyPK(DBAccess.GenerGUID(0, null, null));
-						newDB.Insert();
-					}
-				}
+					toDtl = new GEDtl(dtl1.getNo());
+					toDtl.Copy(enDtl);
 
+					//从表引用的附件 bv
+					FrmAttachmentDBs dbs = new FrmAttachmentDBs();
+					dbs.Retrieve(FrmAttachmentDBAttr.RefPKVal, enDtl.getOID());
+
+					toDtl.setRefPK(String.valueOf(toPKVal));
+					toDtl.SetPara("RefOID",String.valueOf(enDtl.getOID()));
+					toDtl.setOID(0);
+					toDtl.InsertAsOID(DBAccess.GenerOID(toDtl.getEnMap().getPhysicsTable()));
+					//enDtl.InsertAsNew();
+					//拷贝从表附件
+					if (dbs != null && !dbs.isEmpty())
+					{
+						//复制附件信息
+						FrmAttachmentDB newDB = new FrmAttachmentDB();
+						for (FrmAttachmentDB db : dbs.ToJavaList())
+						{
+							newDB.Copy(db);
+							newDB.setRefPKVal( String.valueOf(toDtl.getOID()));
+							newDB.setFID( toDtl.getOID());
+							newDB.setFrmID(dtl1.getNo());
+							newDB.setFKFrmAttachment(newDB.getFKFrmAttachment().replace(dtl.getNo(),dtl1.getNo()));
+							newDB.SetPara("RefMyPK",db.getMyPK());
+							newDB.setMyPK(DBAccess.GenerGUID(0, null, null));
+							newDB.Insert();
+						}
+					}
+
+				}
+			}else{
+				//匹配数据
+				//GEDtls toDtls = new GEDtls(dtl1.getNo());
+				//toDtls.Retrieve(GEDtlAttr.RefPK, toPKVal);
+				Entity en = null;
+				String oids="";
+				for (GEDtl enDtl : ensDtl.ToJavaList())
+				{
+					String refOID = enDtl.GetParaString("RefOID");
+					//判断是否存在。
+//					en = toDtls.GetEntityByKey(GEDtlAttr.OID,refOID);
+//					if(en == null || refOID.equals("0"))
+//						refOID = "0";
+					//从表引用的附件 bv
+					FrmAttachmentDBs dbs = new FrmAttachmentDBs();
+					dbs.Retrieve(FrmAttachmentDBAttr.RefPKVal, enDtl.getOID());
+
+					enDtl.setRefPK(String.valueOf(toPKVal));
+					enDtl.setFID(Long.valueOf(toPKVal));
+					enDtl.SetPara("RefOID","0");
+					if(DataType.IsNullOrEmpty(refOID)==false && refOID.equals("0")==false){
+						enDtl.setOID(Long.valueOf(refOID));
+						enDtl.Update();
+						oids+= refOID+",";
+					}else{
+						enDtl.setOID(0);
+						enDtl.InsertAsOID(DBAccess.GenerOID(enDtl.getEnMap().getPhysicsTable()));
+						oids+= enDtl.getOID()+",";
+					}
+
+					//enDtl.InsertAsNew();
+					//拷贝从表附件
+					if (dbs != null && !dbs.isEmpty())
+					{
+						//删除可能存在的新oid数据。
+						DBAccess.RunSQL("DELETE FROM Sys_FrmAttachmentDB WHERE FK_MapData='"+dtl1.getNo()+"' AND RefPKVal='" + enDtl.getOID() + "'");
+
+						//复制附件信息
+						FrmAttachmentDB newDB = new FrmAttachmentDB();
+						for (FrmAttachmentDB db : dbs.ToJavaList())
+						{
+							newDB.Copy(db);
+							newDB.setRefPKVal( String.valueOf(enDtl.getOID()));
+							newDB.setFID( enDtl.getOID());
+							newDB.setFrmID(dtl1.getNo());
+							newDB.setFKFrmAttachment(newDB.getFKFrmAttachment().replace(dtl.getNo(),dtl1.getNo()));
+							String refMyPK = db.GetParaString("RefMyPK");
+							newDB.SetPara("RefMyPK","");
+							if(DataType.IsNullOrEmpty(refMyPK)==false){
+								newDB.setMyPK(refMyPK);
+								newDB.Insert();
+							}else{
+								newDB.setMyPK(DBAccess.GenerGUID(0, null, null));
+								newDB.Insert();
+							}
+						}
+					}
+
+				}
+				if(oids.endsWith(",")){
+					oids = oids.substring(0,oids.length()-1);
+					DBAccess.RunSQL("DELETE FROM " + dtl1.getPTable() + " WHERE OID  NOT IN(" + oids + ") AND RefPK='"+toPKVal+"'");
+				}
 			}
 		}
 
@@ -2804,36 +2921,78 @@ public class Dev2Interface
 			Entity enn = aths1.GetEntityByKey(FrmAttachmentAttr.NoOfObj,ath.getNoOfObj());
 			if(enn==null) continue;
 			FrmAttachment ath1 = (FrmAttachment)enn;
-			//删除可能存在的新oid数据。
-			DBAccess.RunSQL("DELETE FROM Sys_FrmAttachmentDB WHERE NoOfObj='" + ath.getNoOfObj() + "' AND RefPKVal='" + toPKVal + "'");
+			if(isDirectDelete){
+				//删除可能存在的新oid数据。
+				DBAccess.RunSQL("DELETE FROM Sys_FrmAttachmentDB WHERE NoOfObj='" + ath.getNoOfObj() + "' AND RefPKVal='" + toPKVal + "'");
 
-			//找出旧数据.
-			FrmAttachmentDBs athDBs = new FrmAttachmentDBs(fromFrmID, fromPKVal);
-			for (FrmAttachmentDB athDB : athDBs.ToJavaList())
-			{
-				FrmAttachmentDB athDB_N = new FrmAttachmentDB();
-				athDB_N.Copy(athDB);
-
-				athDB_N.setFrmID(mapData.getNo());
-				athDB_N.setRefPKVal(String.valueOf(toPKVal));
-				athDB_N.setFKFrmAttachment(ath1.getMyPK());
-				if (athDB_N.getHisAttachmentUploadType() == AttachmentUploadType.Single)
+				//找出旧数据.
+				FrmAttachmentDBs athDBs = new FrmAttachmentDBs(fromFrmID, fromPKVal);
+				for (FrmAttachmentDB athDB : athDBs.ToJavaList())
 				{
-					/*如果是单附件.*/
-					athDB_N.setMyPK(athDB_N.getFKFrmAttachment() + "_" + toPKVal);
-					if (athDB_N.getIsExits() == true)
+					FrmAttachmentDB athDB_N = new FrmAttachmentDB();
+					athDB_N.Copy(athDB);
+
+					athDB_N.setFrmID(mapData.getNo());
+					athDB_N.setRefPKVal(String.valueOf(toPKVal));
+					athDB_N.setFKFrmAttachment(ath1.getMyPK());
+					athDB_N.SetPara("RefMyPK",athDB.getMyPK());
+					if (athDB_N.getHisAttachmentUploadType() == AttachmentUploadType.Single)
 					{
-						continue; //说明上一个节点或者子线程已经copy过了, 但是还有子线程向合流点传递数据的可能，所以不能用break.
-					}
+						/*如果是单附件.*/
+						athDB_N.setMyPK(athDB_N.getFKFrmAttachment() + "_" + toPKVal);
+						if (athDB_N.getIsExits() == true)
+						{
+							continue; //说明上一个节点或者子线程已经copy过了, 但是还有子线程向合流点传递数据的可能，所以不能用break.
+						}
 
-					athDB_N.Insert();
+						athDB_N.Insert();
+					}
+					else
+					{
+						athDB_N.setMyPK(DBAccess.GenerGUID());
+						athDB_N.Insert();
+					}
 				}
-				else
+			}else{
+				//删除可能存在的新oid数据。
+				DBAccess.RunSQL("DELETE FROM Sys_FrmAttachmentDB WHERE NoOfObj='" + ath.getNoOfObj() + "' AND RefPKVal='" + toPKVal + "'");
+
+				//找出旧数据.
+				FrmAttachmentDBs athDBs = new FrmAttachmentDBs(fromFrmID, fromPKVal);
+				for (FrmAttachmentDB athDB : athDBs.ToJavaList())
 				{
-					athDB_N.setMyPK(DBAccess.GenerGUID());
-					athDB_N.Insert();
+					FrmAttachmentDB athDB_N = new FrmAttachmentDB();
+					athDB_N.Copy(athDB);
+
+					athDB_N.setFrmID(mapData.getNo());
+					athDB_N.setRefPKVal(String.valueOf(toPKVal));
+					athDB_N.setFKFrmAttachment(ath1.getMyPK());
+					String refMyPK = athDB.GetParaString("RefMyPK");
+					athDB_N.SetPara("RefMyPK","");
+					if (athDB_N.getHisAttachmentUploadType() == AttachmentUploadType.Single)
+					{
+						/*如果是单附件.*/
+						athDB_N.setMyPK(athDB_N.getFKFrmAttachment() + "_" + toPKVal);
+						if (athDB_N.getIsExits() == true)
+						{
+							continue; //说明上一个节点或者子线程已经copy过了, 但是还有子线程向合流点传递数据的可能，所以不能用break.
+						}
+
+						athDB_N.Insert();
+					}
+					else
+					{
+						if(DataType.IsNullOrEmpty(refMyPK)==false){
+							athDB_N.setMyPK(refMyPK);
+							athDB_N.Insert();
+						}else{
+							athDB_N.setMyPK(DBAccess.GenerGUID());
+							athDB_N.Insert();
+						}
+					}
 				}
 			}
+
 		}
 		return "赋值成功";
 	}

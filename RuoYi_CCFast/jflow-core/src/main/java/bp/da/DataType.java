@@ -2394,4 +2394,5 @@ public class DataType {
         // 使用正则表达式检查是否包含基本汉字
         return str.matches(".*[\\u4E00-\\u9FFF].*");
     }
+
 }

@@ -43,7 +43,10 @@ public final boolean isHG()
 	{
 		return this.GetValStringByKey("EmpName");
 	}
-
+	public final int getSHYLeiBie()
+	{
+		return this.GetValIntByKey("SHYLeiBie");
+	}
 	public final String getLicenseNo()
 	{
 		return this.GetValStringByKey("LicenseNo");
@@ -103,7 +106,7 @@ public final boolean isHG()
 
 		map.AddBoolean("IsHG", false, "证书合格?", true, true);
 		map.AddBoolean("IsSG", false, "上岗?", true, true);
-
+		map.AddDDLSysEnum("SHYLeiBie", 0, "审核员类别", true, true, "SHYLeiBie", "@0=见习审核员@1=实习审核员@2=合格审核员");
 		map.AddTBDate("DTFrom", null, "日期从", true, true);
 		map.AddTBDate("DTTo", null, "日期到", true, true);
 

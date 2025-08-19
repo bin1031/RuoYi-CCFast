@@ -2,13 +2,12 @@ package bp.App.Qms;
 
 import bp.da.DBAccess;
 import bp.da.DataType;
+import bp.da.Log;
 import bp.port.Emp;
 import bp.sys.GEDtl;
 import bp.sys.GEDtls;
 import bp.sys.GEEntity;
-import bp.sys.MapData;
-import bp.tools.MessageInfo;
-import bp.wf.Dev2Interface;
+import bp.web.WebUser;
 import bp.wf.FlowEventBase;
 import bp.wf.GenerWorkFlow;
 
@@ -18,7 +17,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static bp.tools.EmailToOutLookCalendarUtils.*;
-
+/*
+过程、过程变更
+ */
 public class F001 extends FlowEventBase
 {
 	public F001() throws Exception {
@@ -38,21 +39,68 @@ public class F001 extends FlowEventBase
 		return "";
 	}
 
-
 	@Override
 	public String SendSuccess() throws Exception {
+		String subject;
+		String bodyMessage="";
+		String startTime="";
+		String endTime="";
+		String location="";
+		List<String> emailTolist = new ArrayList<>();
 		try
 		{
-			String subject="计划流程";
-			String bodyMessage="通知：您有待办信息需要处理";
-			String startTime="";
-			String endTime="";
-			String location="";
-			String emailTo="";
-			String mypk="";
-			//发送OutLOOK邮件
-			//sendMailTest();
+			//发送成功后发送邮件
+			if("001".equals(this.getHisNode().getFlowNo())){
 
+				GEEntity en101 = new GEEntity("ND101", this.getWorkID());
+
+				subject="您有一条待办信息：过程审核计划需要您审批";
+				bodyMessage ="业务单号："+en101.GetValStringByKey("JiHuaDanHao");
+
+				startTime=DataType.getCurrentDateTimess();
+				endTime=DataType.getCurrentDateTimess();
+				location="";
+
+				String toempstr = DataType.IsNullOrEmpty(this.getJumpToEmps())? this.HisGenerWorkFlow.getTodoEmps() :this.getJumpToEmps();
+
+				String[] todoemps =toempstr.split(";");
+
+				for(String empNoName : todoemps){
+					String[] emps = empNoName.split(",");
+					Emp emp = new Emp(emps[0]);
+					emp.Retrieve();
+					emailTolist.add(emp.getEmail());//FS-QMS@fulscience.com
+				}
+
+				//发送OutLOOK邮件
+				sendMail(subject,bodyMessage,location,startTime,endTime,emailTolist);
+			}
+			//发送成功后发送邮件
+			if("022".equals(this.getHisNode().getFlowNo())){
+
+				GEEntity en2201 = new GEEntity("ND2201", this.getWorkID());
+
+				subject="您有一条待办信息：过程变更审核计划需要您审批";
+				bodyMessage ="业务单号："+en2201.GetValStringByKey("JiHuaDanHao");
+
+				startTime=DataType.getCurrentDateTimess();
+				endTime=DataType.getCurrentDateTimess();
+				location="";
+
+				//预置的处理人,存储在this.HisGenerWorkFlow.getTodoEmps()
+				String toempstr = DataType.IsNullOrEmpty(this.getJumpToEmps())? this.HisGenerWorkFlow.getTodoEmps() :this.getJumpToEmps();
+
+				String[] todoemps =toempstr.split(";");
+				for(String empNoName : todoemps){
+					String[] emps = empNoName.split(",");
+					Emp emp = new Emp(emps[0]);
+					emp.Retrieve();
+					emailTolist.add(emp.getEmail());//FS-QMS@fulscience.com
+				}
+
+				//发送OutLOOK邮件
+				sendMail(subject,bodyMessage,location,startTime,endTime,emailTolist);
+			}
 
 			if (this.getHisNode().getNodeID() == 101){
 				DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMddHHmmssSSS");
@@ -171,6 +219,10 @@ public class F001 extends FlowEventBase
 //					en.SetValByKey("CheckerNoT", dtl.GetValStringByKey("SQL_ShenHeYuanT")); //审核人
 //					en.SetValByKey("BeiZhu", dtl.GetValStringByKey("BeiZhu")); //备注
 					en.SetValByKey("RDT", DataType.getCurrentDateTime());
+					en.SetValByKey("RecNo", WebUser.getNo());
+					en.SetValByKey("RecName", WebUser.getName());
+					en.SetValByKey("RecDeptNo", WebUser.getDeptNo());
+					en.SetValByKey("RecDeptName", WebUser.getDeptName());
 
 					en.Insert();
 			}
@@ -180,7 +232,8 @@ public class F001 extends FlowEventBase
 		}
 		catch (Exception ex)
 		{
-			return super.SendSuccess();
+			Log.DebugWriteError("F001:"+ex.getMessage());
+			return super.SendError();
 			// throw new Exception("向其他系统写入待办失败，详细信息："+ex.Message);
 		}
 	}
@@ -213,8 +266,62 @@ public class F001 extends FlowEventBase
 	 */
 	@Override
 	public String FlowOverAfter() throws Exception {
+		//过程计划、体系计划：流程结束后，需要发邮件提醒给审核员，提醒具体几月份月份有个计划执行；
+		String subject;
+		String bodyMessage="";
+		String startTime="";
+		String endTime="";
+		String location="";
+		List<String> emailTolist = new ArrayList<>();
+		//发送成功后发送邮件
+		if("001".equals(this.getHisNode().getFlowNo())){
+			GEEntity en101 = new GEEntity("ND101", this.getWorkID());
+			GEDtls dtls = new GEDtls("ND101JiHua", this.getWorkID());
 
+			for (GEDtl dtl : dtls.ToJavaList()) {
+				//获取月份、审核员
+				String yf = dtl.GetValStringByKey("YueFen");
+				String shenHeYuan = dtl.GetValStringByKey("SQL_ShenHeYuan");
 
+				subject="来自QMS：您有一条过程计划提醒信息";
+				bodyMessage ="您有计划任务，需要在"+yf+"月份执行,业务单号："+en101.GetValStringByKey("JiHuaDanHao");
+
+				startTime=DataType.getCurrentDateTimess();
+				endTime=DataType.getCurrentDateTimess();
+				location="";
+
+				Emp emp = new Emp(shenHeYuan);
+				emp.Retrieve();
+				emailTolist.add(emp.getEmail());//FS-QMS@fulscience.com
+
+				//发送OutLOOK邮件
+				sendMail(subject,bodyMessage,location,startTime,endTime,emailTolist);
+			}
+		}
+		if("022".equals(this.getHisNode().getFlowNo())){
+			GEEntity en2201 = new GEEntity("ND2201", this.getWorkID());
+			GEDtls dtls = new GEDtls("ND2201JiHua", this.getWorkID());
+
+			for (GEDtl dtl : dtls.ToJavaList()) {
+				//获取月份、审核员
+				String yf = dtl.GetValStringByKey("YueFen");
+				String shenHeYuan = dtl.GetValStringByKey("SQL_ShenHeYuan");
+
+				subject="来自QMS：您有一条过程计划变更提醒信息";
+				bodyMessage ="您有计划任务，需要在"+yf+"月份执行,业务单号："+en2201.GetValStringByKey("JiHuaDanHao");
+
+				startTime=DataType.getCurrentDateTimess();
+				endTime=DataType.getCurrentDateTimess();
+				location="";
+
+				Emp emp = new Emp(shenHeYuan);
+				emp.Retrieve();
+				emailTolist.add(emp.getEmail());//FS-QMS@fulscience.com
+
+				//发送OutLOOK邮件
+				sendMail(subject,bodyMessage,location,startTime,endTime,emailTolist);
+			}
+		}
 		return "";
 	}
 

@@ -533,9 +533,12 @@ public class FlowCheckError
 		count+=nds.GetCountByKey("DeliveryWay",711);
 		if(count!=0 && isHavePreplaceWokerBtn == false){
 			Node nd = (Node)nds.GetEntityByKey(Integer.parseInt(Integer.parseInt(this.flow.getNo())+"01"));
-			nd.SetValByKey("PreplaceWokerEnable",1);
-			nd.Update();
-			this.AddMsgInfo("节点预置处理","流程中的节点接收人选择了[人员选择器-预先选择],启用预置处理人",nd);
+			if(nd.GetValIntByKey("PreplaceWokerEnable")==0){
+				nd.SetValByKey("PreplaceWokerEnable",1);
+				nd.Update();
+				this.AddMsgInfo("节点预置处理","流程中的节点接收人选择了[人员选择器-预先选择],启用预置处理人",nd);
+			}
+
 		}
 	}
 

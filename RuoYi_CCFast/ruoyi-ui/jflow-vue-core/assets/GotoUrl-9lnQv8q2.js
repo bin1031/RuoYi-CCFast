@@ -1,1 +1,0 @@
-import{d as t,_ as o,$ as s,a1 as n}from"./vue-Csu46N3s.js";const a={style:{display:"flex","justify-content":"center","align-items":"center","margin-top":"10px"}},c=t({__name:"GotoUrl",setup(r){return(i,e)=>(s(),o("div",a,e[0]||(e[0]=[n("div",{class:"xxx"}," 说明: 1. 该文件表达了如何调用通用Url的页面功能方法？ DoWhat=Port. ",-1)])))}});export{c as default};

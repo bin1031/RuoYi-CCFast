@@ -38,6 +38,15 @@ public class Plan extends EntityMyPK
 	{
 		SetValByKey("ND", value);
 	}
+	public final String getYF()
+	{
+
+		return GetValStringByKey("YF");
+	}
+	public final void setYF(String value)
+	{
+		SetValByKey("YF", value);
+	}
 	/**
 	 客户名称
 	 */

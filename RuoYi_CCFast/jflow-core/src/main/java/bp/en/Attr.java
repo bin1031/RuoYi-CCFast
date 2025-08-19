@@ -351,7 +351,7 @@ public class Attr  implements Serializable {
             case DataType.AppString:
             case DataType.AppDate:
             case DataType.AppDateTime:
-                if (this._defaultVal == null) {
+                if (this._defaultVal == null || this.getDefValType() == 3) {
                     return "";
                 }
                 break;

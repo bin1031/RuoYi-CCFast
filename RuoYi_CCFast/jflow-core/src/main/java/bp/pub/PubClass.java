@@ -882,6 +882,8 @@ public class PubClass
 			if(DataType.IsNullOrEmpty(val)==false)
 				val = URLDecoder.decode(val, "UTF-8");
 
+			val = val.trim();
+
 			if (htMain.containsKey(myKey) == true)
 			{
 				htMain.put(myKey, val);

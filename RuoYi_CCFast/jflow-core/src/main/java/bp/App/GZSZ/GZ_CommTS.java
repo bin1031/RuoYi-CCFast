@@ -15,12 +15,51 @@ import bp.wf.Dev2Interface;
 
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
+import java.text.DecimalFormat;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
 public class GZ_CommTS extends DirectoryPageBase{
 
+    /**
+     *  客户id，及客户编号的赋值
+     *
+     * @return
+     * @throws Exception
+     */
+    public String exeCustomerNoCode()
+    {
+        String No="CR";
+        String code="KH";
+        try
+        {
+          String date=DataType.getCurrentDateByFormart("YYMMdd");
+          DataTable dt = new DBAccess().RunSQLReturnTable("select count(1) ct from lzmispm.dbo.pm_Customer where CR_ID like '%"+date+"%' union select count(1) from lzmispm.dbo.pm_Customer");
+          if(dt.Rows.size()>0){
+            int rct=Integer.parseInt(dt.Rows.get(0).getValue("ct").toString())+1;
+            int cct=Integer.parseInt(dt.Rows.get(1).getValue("ct").toString())+1;
+              No+=date+buqi(rct);
+              code+=buqi(cct);
+          }else{
+              No+=date+"00001";
+              code="KH000001";
+          }
+        }
+        catch (Exception ex)
+        {
+            return "err@获取编号出错" + ex.getMessage();
+        }
+        return No+","+code;
+    }
+    private  String buqi( int number ) {
+        DecimalFormat df = new DecimalFormat("00000");
+        String formatted = df.format(number);
+        System.out.println(formatted); // 输出: 00042
+        return formatted;
+    }
     /**
      *  自动登录
      *
@@ -85,6 +124,11 @@ public class GZ_CommTS extends DirectoryPageBase{
 
             //必用字段
             String CR_ID=this.GetRequestVal("CR_ID");  //客户id
+            //判断是否有社会统一码一样的情况
+            DataTable checkTable = new DBAccess().RunSQLReturnTable("SELECT COUNT(*) AS cnt FROM lzmispm.dbo.pm_Customer WHERE CR_CreditCode = '" + this.GetRequestVal("CR_CreditCode") + "' AND CR_ID <> '" + CR_ID + "'");
+            if (checkTable.Rows.size() > 0 && Integer.parseInt(checkTable.Rows.get(0).getValue("cnt").toString()) > 0) {
+                return "sameCode";
+            }
 
             //修改前数据
             StringBuffer oldSql=new StringBuffer("select ");
@@ -166,5 +210,16 @@ public class GZ_CommTS extends DirectoryPageBase{
             }
         }
         return newvals;
+    }
+
+    public static void main(String[] args) {
+      String a=  getCurrentDateByFormart("YYMMdd");
+        System.out.println(a);
+    }
+    public static String getCurrentDateByFormart(String formart) {
+        Date dt = new Date();
+        SimpleDateFormat matter = new SimpleDateFormat(formart);
+        String date = matter.format(dt);
+        return date;
     }
 }

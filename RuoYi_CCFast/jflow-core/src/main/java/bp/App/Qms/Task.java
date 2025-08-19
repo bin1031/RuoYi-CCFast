@@ -91,6 +91,9 @@ public class Task extends EntityMyPK
 		map.AddTBString("StandardItem", "", "条款", true, true, 0, 200, 100);
 		map.AddTBString("CheckerNo", "", "审核人", true, true, 0, 200, 100);
 		map.AddDDLSysEnum("IsFinish", 0, "是否完成", true, true,  "IsFinish","@0=否@1=是");
+
+		map.AddTBString("AuditSystem", null, "审核标准", true, false, 0, 200, 200);
+		map.AddTBString("AuditSystemT", null, "审核标准", false, false, 0, 200, 200);
 		map.AddGroupAttr("系统信息");
 		map.AddTBDateTime("RDT", "", "创建日期", true, true);
 		map.AddTBString("RecNo", "@WebUser.No", "记录人编号", true, true, 0, 200, 100);

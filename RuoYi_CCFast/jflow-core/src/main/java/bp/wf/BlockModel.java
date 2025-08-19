@@ -33,7 +33,8 @@ public enum BlockModel
 	/** 
 	 为平级子流程时，指定的子流程未运行到指定节点，则阻塞
 	*/
-	SameLevelSubFlow(6);
+	SameLevelSubFlow(6),
+	ByUrl(7);
 
 	public static final int SIZE = java.lang.Integer.SIZE;
 

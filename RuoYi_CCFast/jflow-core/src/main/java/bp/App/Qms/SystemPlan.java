@@ -34,7 +34,15 @@ public class SystemPlan extends EntityMyPK
 	{
 		SetValByKey("ND", value);
 	}
+	public final String getYF()
+	{
 
+		return GetValStringByKey("YF");
+	}
+	public final void setYF(String value)
+	{
+		SetValByKey("YF", value);
+	}
 
 	/**
 	 权限控制
@@ -73,6 +81,7 @@ public class SystemPlan extends EntityMyPK
 
 		map.AddGroupAttr("基础信息");
 		map.AddMyPK();
+		map.AddTBString("ND", "", "年度", true, true, 0, 200, 100);
 
 		map.AddTBString("YF", null, "月份", true, true, 0, 200, 100);
 		map.AddDDLSysEnum("PlanSta", 0, "计划任务状态", true, false, "PlanSta", "@0=未开始@1=进行中@2=已完成@3=变更中@4=已作废");

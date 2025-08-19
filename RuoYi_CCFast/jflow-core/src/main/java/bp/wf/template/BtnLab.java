@@ -351,8 +351,8 @@ public class BtnLab extends Entity
 	/**
 	 是否启用预置处理人
 	 */
-	public final boolean getPreplaceWokerEnable()  {
-		return this.GetValBooleanByKey(BtnAttr.PreplaceWokerEnable);
+	public final int getPreplaceWokerEnable()  {
+		return this.GetValIntByKey(BtnAttr.PreplaceWokerEnable);
 	}
 	public final void setPreplaceWokerEnable(boolean value){
 		this.SetValByKey(BtnAttr.PreplaceWokerEnable, value);
@@ -1008,7 +1008,7 @@ public class BtnLab extends Entity
 		map.AddDDLSysEnum("TZWorkerRole", 0, "调整规则", true, true, BtnAttr.NextRole, "@0=禁用@1=可移除计算的处理人@2=不可移除计算的处理人", false);
 
 		map.AddTBString(BtnAttr.PreplaceWokerLab, "预置处理人", "预置处理人", true, false, 0, 20, 10);
-		map.AddDDLSysEnum(BtnAttr.PreplaceWokerEnable, 0, "规则", true, true, "PreplaceWokerEnable", "@0=不启用@1=单独启用@2=发送前打开@3=发送于单独启用");
+		map.AddDDLSysEnum(BtnAttr.PreplaceWokerEnable, 2, "规则", true, true, "PreplaceWokerEnable", "@0=不启用@1=单独启用@2=发送前打开@3=发送于单独启用");
 
 
 		map.AddGroupAttr("查看器按钮权限", "");

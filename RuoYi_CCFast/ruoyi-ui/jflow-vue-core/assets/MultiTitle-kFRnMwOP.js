@@ -1,0 +1,1 @@
+import{aN as e}from"./entry/index-CEUR48pE-1755333736758.js";import{_ as c,$ as r,a2 as o}from"./vue-BCFGkJ-A.js";import"./antd-0zMMSKla.js";const a={};function l(t,i){return r(),c("p",null,o(t.$tt("ccfast.ccbill.multititle._key1")),1)}const f=e(a,[["render",l]]);export{f as default};

@@ -54,16 +54,16 @@ public class Repetition extends EntityMyPK
 
 		map.AddDDLSysEnum("ShenHeLeiXing", 0, "审核类型", true, false, "ShenHeLeiXing", "@0=过程审核@1=体系审核@2=外部审核");
 		map.AddDDLSysEnum("WenTiYanZhongDus", 0, "问题严重度", true, false, "WenTiYanZhongDus", "@0=严重不符合项@2=一般SHEN不符合项@3=建议改进项@4=0分项@5=4分项@6=6分项@7=8分项");
-		map.AddDDLSysEnum("WenTiYanZhongDu", 0, "级别", true, true, "WenTiYanZhongDu", "@0=A@1=B@2=C");
+		map.AddTBString("WenTiYanZhongDu", null, "级别", true, true, 0, 200, 200);
 		map.AddTBString("GuanLianRenWu", null, "关联任务", true, true, 3, 100, 150);
 		map.AddTBString("StrZeRenBuMenT", null, "责任部门", true, true, 0, 100, 200);
 		map.AddTBString("StrZeRenBuMen", null, "责任部门", true, true, 0, 100, 200);
 		map.AddTBString("SQL_WTSort1", null, "1级分类", true, true, 3, 100, 150);
-		map.AddTBString("SQL_WTSort1T", null, "1级分类", true, true, 3, 100, 150);
+//		map.AddTBString("SQL_WTSort1T", null, "1级分类", true, true, 3, 100, 150);
 		map.AddTBString("SQL_WTSort2", null, "2级分类", true, true, 3, 100, 150);
-		map.AddTBString("SQL_WTSort2T", null, "2级分类", true, true, 3, 100, 150);
+//		map.AddTBString("SQL_WTSort2T", null, "2级分类", true, true, 3, 100, 150);
 		map.AddTBString("SQL_WTSort3", null, "3级分类", true, true, 3, 100, 150);
-		map.AddTBString("SQL_WTSort3T", null, "3级分类", true, true, 3, 100, 150);
+//		map.AddTBString("SQL_WTSort3T", null, "3级分类", true, true, 3, 100, 150);
 
 		map.AddDDLSysEnum("RepeateSta", 0, "重复状态", true, false, "RepeateSta", "@0=否@1=是@2=重复已绑定");
 		map.AddTBString("StrZeRenBuMenT", null, "责任部门", true, true, 0, 200, 200);

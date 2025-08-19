@@ -514,6 +514,8 @@ public class WorkFlowBuessRole
 		billNo = billNo.replace("{HH}", DateUtils.format(new Date(), "HH"));
 		billNo = billNo.replace("{hh}", DateUtils.format(new Date(), "HH"));
 
+		billNo = billNo.replace("{ss}", DateUtils.format(new Date(), "ss"));
+
 		billNo = billNo.replace("{LSH}", (new Long(workid)).toString());
 		billNo = billNo.replace("{WorkID}", (new Long(workid)).toString());
 		billNo = billNo.replace("{OID}", (new Long(workid)).toString());

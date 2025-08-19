@@ -273,18 +273,12 @@ public class Dev2Interface {
 
     public static int getAskFrmRunning() throws Exception {
 
-        if(!DBAccess.IsExitsObject("Frm_GenerAskFrmDtl")){
+        if(!DBAccess.IsExitsObject("Frm_GenerAskFrmDtl") || !DBAccess.IsExitsObject("Frm_GenerAskFrm")){
             return 0;
         }
 
-        String userNo = WebUser.getNo();
+        return DBAccess.RunSQLReturnValInt("SELECT Count(a.MyPK) AS NUM FROM Frm_GenerAskFrm A, Frm_GenerAskFrmDtl B  WHERE  A.MyPK=B.RefMyPK AND B.AskFrmStateDtl<=1 AND B.UserID='" + WebUser.getNo() + "'");
 
-        Paras ps = new Paras();
-        String dbstr = SystemConfig.getAppCenterDBVarStr();
-
-        ps.SQL = "SELECT Count(a.MyPK) AS NUM FROM Frm_GenerAskFrmDtl A, Frm_GenerAskFrm B WHERE A.UserID=" + dbstr + "UserID AND A.RefMyPK = B.MyPK AND A.FrmState<=1 AND B.AskFrmSta=1";
-        ps.Add("UserID", userNo);
-        return DBAccess.RunSQLReturnValInt(ps);
     }
     /**
      * 抄送数量

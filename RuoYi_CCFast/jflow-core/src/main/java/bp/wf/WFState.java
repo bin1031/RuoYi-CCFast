@@ -54,7 +54,7 @@ public enum WFState
 	*/
 	AskForReplay(10),
 	/**
-	 非常完成(中间节点完成)
+	 非正常完成(中间节点完成)
 	 */
 	CompleteByNode(11);
 	public static final int SIZE = java.lang.Integer.SIZE;

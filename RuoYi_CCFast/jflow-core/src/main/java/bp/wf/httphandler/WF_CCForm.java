@@ -718,7 +718,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                     paras = paras.replace("&WorkID=" + this.getWorkID(), "&WorkID=" + this.getFID());
                     paras = paras.replace("&PKVal=" + this.getWorkID(), "&PKVal=" + this.getFID());
                 }
-
+                paras += "&RealWorkID="+this.getWorkID();
                 if ((this.GetRequestVal("ShowFrmType") != null && this.GetRequestVal("ShowFrmType").equals("FrmFool") == true) || md.getHisFrmType() == FrmType.Develop || md.getHisFrmType() == FrmType.FoolForm) {
                     if (IsMobile == true) {
                         return "url@../FrmView.htm?1=2" + paras;
@@ -3009,9 +3009,9 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         if (!fes.isEmpty()) {
             mainEn = mdtl.GenerGEMainEntity(this.getRefPKVal());
             String msg = fes.DoEventNode(EventListFrm.DtlRowSaveBefore, mainEn);
-            if (msg != null) {
-                throw new RuntimeException(msg);
-            }
+            //if (DataType.IsNullOrEmpty(msg) == false) {
+            //    throw new RuntimeException(msg);
+           // }
         }
 
         ///#region 处理权限方案。
@@ -3120,10 +3120,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             idx++;
         }
         if (!fes.isEmpty()) {
-            String msg = fes.DoEventNode(EventListFrm.DtlRowSaveAfter, mainEn);
-            if (msg != null) {
-                throw new RuntimeException(msg);
-            }
+            fes.DoEventNode(EventListFrm.DtlRowSaveAfter, mainEn);
         }
 
         ///#endregion 保存的业务逻辑.
@@ -3333,11 +3330,11 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         FrmEvents fes = new FrmEvents(fk_mapDtl); //获得事件.
         GEEntity mainEn = null;
         if (!fes.isEmpty()) {
-            mainEn = mdtl.GenerGEMainEntity(this.getRefPKVal());
+            mainEn = mdtl.GenerGEMainEntity(dtl.getRefPK());
             String msg = fes.DoEventNode(EventListFrm.DtlRowSaveBefore, mainEn);
-            if (DataType.IsNullOrEmpty(msg) == false) {
-                return "err@" + msg;
-            }
+            //if (DataType.IsNullOrEmpty(msg) == false) {
+            //    return "err@" + msg;
+            //}
         }
 
         if (mdtl.getFEBD().length() != 0) {
@@ -3401,12 +3398,15 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 
 
         ///#region 从表保存后处理事件。
+        String msg = "";
         //页面定义的事件.
         if (!fes.isEmpty()) {
-            String msg = fes.DoEventNode(EventListFrm.DtlRowSaveAfter, mainEn);
-            if (DataType.IsNullOrEmpty(msg) == false) {
-                return "err@" + msg;
+            try{
+                msg = fes.DoEventNode(EventListFrm.DtlRowSaveAfter, mainEn);
+            }catch(Exception e){
+                return "err@"+e.getMessage();
             }
+
         }
         //事件实体类.
         if (mdtl.getFEBD().length() != 0) {
@@ -3415,13 +3415,15 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 
             febd.HisEn = mdtl.GenerGEMainEntity(this.getRefPKVal());
             febd.HisEnDtl = dtl;
-            febd.DoIt(EventListFrm.DtlRowSaveAfter, febd.HisEn, dtl, null);
+            String result = febd.DoIt(EventListFrm.DtlRowSaveAfter, febd.HisEn, dtl, null);
+            if(DataType.IsNullOrEmpty(result) == false && result.equals("null")==false)
+                msg+=result;
         }
 
         ///#endregion 处理事件.
 
         //返回当前数据存储信息.
-        return dtl.ToJson(true);
+        return msg;
     }
 
     public final String Dtl_ChangePopAndAthIdx() {
@@ -3466,9 +3468,9 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         GEEntity mainEn = null;
         if (!fes.isEmpty()) {
             String msg = fes.DoEventNode(EventListFrm.DtlRowDelBefore, dtl);
-            if (DataType.IsNullOrEmpty(msg) == false) {
-                return "err@" + msg;
-            }
+            //if (DataType.IsNullOrEmpty(msg) == false) {
+             //   return "err@" + msg;
+            //}
         }
 
         MapDtl mdtl = new MapDtl(this.getMapDtlNo());
@@ -3493,9 +3495,9 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         fes = new FrmEvents(this.getMapDtlNo()); //获得事件.
         if (!fes.isEmpty()) {
             String msg = fes.DoEventNode(EventListFrm.DtlRowDelAfter, dtl);
-            if (DataType.IsNullOrEmpty(msg) == false) {
-                return "err@" + msg;
-            }
+            //if (DataType.IsNullOrEmpty(msg) == false) {
+             //   return "err@" + msg;
+            //}
         }
 
         if (mdtl.getFEBD().length() != 0) {
@@ -5241,7 +5243,16 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         if (DataType.IsNullOrEmpty(str) == true) {
             return "不需要保存";
         }
-
+        ObjectMapper mapper = new ObjectMapper();
+        mapper.enable(DeserializationFeature.USE_BIG_DECIMAL_FOR_FLOATS); // 反序列化用BigDecimal
+        mapper.configure(JsonGenerator.Feature.WRITE_BIGDECIMAL_AS_PLAIN, true); //
+        String mainData = this.GetRequestVal("MainData");
+        JsonNode mainDataNode;
+        if(DataType.IsNullOrEmpty(mainData) == false){
+            mainDataNode = mapper.readTree(mainData);
+        } else {
+            mainDataNode = null;
+        }
         ///#region 处理权限方案。
         if (this.getNodeID() != 0 && this.getNodeID() != 999999) {
             Node nd = new Node(this.getNodeID());
@@ -5265,14 +5276,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         }
         //扩展属性
         String sql="SELECT B.KeyOfEn,A.Tag,B.MyDataType,B.AtPara From Sys_MapExt A,Sys_MapAttr B Where A.AttrOfOper=B.KeyOfEn AND A.FK_MapData=B.FK_MapData AND A.FK_MapData='"+mdtl.getNo()+"' AND ExtModel='AutoFull' AND DoWay='1' ";
-        //MapExts exts = new MapExts();
-        //exts.Retrieve(MapExtAttr.FK_MapData,mdtl.getNo(),MapExtAttr.ExtModel,"AutoFull",MapExtAttr.DoWay,"1");
         DataTable dt = DBAccess.RunSQLReturnTable(sql);
         MapAttrs attrs = mdtl.getMapAttrs();
         ///#endregion 处理权限方案。
-        ObjectMapper mapper = new ObjectMapper();
-        mapper.enable(DeserializationFeature.USE_BIG_DECIMAL_FOR_FLOATS); // 反序列化用BigDecimal
-        mapper.configure(JsonGenerator.Feature.WRITE_BIGDECIMAL_AS_PLAIN, true); //
+
         JsonNode json = mapper.readTree(str);
         int batchSize = 30;
         RequestAttributes requestAttributes = RequestContextHolder.getRequestAttributes();
@@ -5305,7 +5312,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 
                 insertTasks.add(() -> {
                     try {
-                        dtlImp_OneRow_Insert(dtls,drrs,refPK,startOID,fid,userNo,dt);
+                        dtlImp_OneRow_Insert(dtls,drrs,refPK,startOID,fid,userNo,dt,mainDataNode);
                     } catch (Exception e) {
                         throw new RuntimeException(e);
                     }
@@ -5350,7 +5357,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         return "导入成功";
     }
 
-    private final String dtlImp_OneRow_Insert(GEEntityOIDs dtls, List<JsonNode> drrs,String dtlRefPKVal,long oid,long fid,String userNo,DataTable dt) throws Exception {
+    private final String dtlImp_OneRow_Insert(GEEntityOIDs dtls, List<JsonNode> drrs,String dtlRefPKVal,long oid,long fid,String userNo,DataTable dt,JsonNode mainDataNode) throws Exception {
         for (JsonNode item : drrs) {
             oid = oid+1;
             bp.en.Entity tempVar = dtls.getNewEntity();
@@ -5389,20 +5396,38 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                             if (tag.contains("@") == false)
                                 break;
                         }
-                        Object num = Calculate(tag);
-                        //获取字段的长度
-                        int type = Integer.parseInt(dr.getValue(2).toString());
-                        if(type == 2){
-                            dtl.SetValByKey(dr.getValue(0).toString(),Long.parseLong(num.toString()));
-                        }else{
-                            int numScale = 0;
-                            Object para = dr.getValue(3);
-                            if(para!=null && DataType.IsNullOrEmpty(para.toString())==false){
-                                AtPara atPara = new AtPara(para.toString());
-                                numScale = atPara.GetValIntByKey("NumScale",2);
-                            }
-                            dtl.SetValByKey(dr.getValue(0).toString(),String.format("%."+numScale+"f", Double.parseDouble(num.toString())));
+                        if(tag.contains("@") && mainDataNode!=null){
+                            String[] tags = {tag};
+                            //替换主表中的字段
+                            mainDataNode.fields().forEachRemaining(entry -> {
+                                String result = entry.getValue().asText();
+                                if(DataType.IsNullOrEmpty(result))
+                                    result="0";
+                                if (tags[0].contains("@" + entry.getKey())){
+                                    if(result.startsWith("-"))
+                                        result="("+result+")";
+                                    tags[0] = tags[0].replace("@" + entry.getKey(), result);
+                                }
+                            });
+                            tag = tags[0];
                         }
+                        if(tag.contains("@")==false){
+                            Object num = Calculate(tag);
+                            //获取字段的长度
+                            int type = Integer.parseInt(dr.getValue(2).toString());
+                            if(type == 2){
+                                dtl.SetValByKey(dr.getValue(0).toString(),Long.parseLong(num.toString()));
+                            }else{
+                                int numScale = 0;
+                                Object para = dr.getValue(3);
+                                if(para!=null && DataType.IsNullOrEmpty(para.toString())==false){
+                                    AtPara atPara = new AtPara(para.toString());
+                                    numScale = atPara.GetValIntByKey("NumScale",2);
+                                }
+                                dtl.SetValByKey(dr.getValue(0).toString(),String.format("%."+numScale+"f", Double.parseDouble(num.toString())));
+                            }
+                        }
+
                     }
                 }
             }

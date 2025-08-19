@@ -45,16 +45,21 @@ public class SQLApp {
 			//过程审核
 			if (ht.get("leixing").equals("0")) {
 				sql = "SELECT MyPK AS No,JiHuaDanHao AS Name,ND as 年度,YF as 月份,SQL_KeHuT as 客户名称,ChanPinLeiXingT as 产品类型,ChanPinJiXing as 产品机型,ShenHeBiaoZhunT as 审核标准,SQL_ShenHeYuanT as 审核员  FROM qms_plan WHERE plansta='0'";
-			}
-			//体系审核
-			else {
-				sql = "SELECT MyPK AS No,JiHuaDanHao AS Name,YF as 月份, case NeiWaiBuShenHe when 0 then '内部' else '外部' end  as 内外部审核,ShenHeTiXiT as 审核体系,SQL_TiXiShenHeYuanT as 审核员 FROM QMS_SystemPlan WHERE plansta='0'";
+			} else if(ht.get("leixing").equals("1")) {
+				//体系审核且为内部
+				sql = "SELECT MyPK AS No,JiHuaDanHao AS Name,YF as 月份, case NeiWaiBuShenHe when 0 then '内部' else '外部' end  as 内外部审核,ShenHeTiXiT as 审核体系,SQL_TiXiShenHeYuanT as 审核员 FROM QMS_SystemPlan WHERE plansta='0' and NeiWaiBuShenHe = '0'";
+			}else if(ht.get("leixing").equals("2")) {
+				//体系审核且为外部
+				sql = "SELECT MyPK AS No,JiHuaDanHao AS Name,YF as 月份, case NeiWaiBuShenHe when 0 then '内部' else '外部' end  as 内外部审核,ShenHeTiXiT as 审核体系,SQL_TiXiShenHeYuanT as 审核员 FROM QMS_SystemPlan WHERE plansta='0' and NeiWaiBuShenHe = '1'";
+			}else {
+				//外部审核的类型
+				sql = "SELECT MyPK AS No,JiHuaDanHao AS Name,SQR as 创建人,NianDu as 年度,KeHu as 客户,WaiShenShenHeLeiXing as 审核类型,ChanPinLeiXing as 产品类型 FROM QMS_ExtAuditPlan WHERE plansta='0'";
 			}
 			return sql;
 		}
 		if (mark.startsWith("App_QmsAuditDeptManagerId") == true) {
 			//获取部门经理
-			sql = "SELECT a.No,a.Name FROM port_emp a, port_deptempstation c WHERE a.No = c.FK_Emp AND c.FK_Dept = '1005' AND c.FK_Station = '0'";
+			sql = "SELECT DISTINCT a.No,a.Name FROM port_emp a, port_deptempstation c WHERE a.No = c.FK_Emp AND c.FK_Dept = '"+key+"'";
 			return sql;
 		}
 		if (mark.startsWith("App_QmsWTSortId") == true) {
@@ -62,20 +67,16 @@ public class SQLApp {
 			sql = "SELECT No,Name FROM qms_wtsort2 WHERE Sort1='"+key+"'";
 			return sql;
 		}
-		if (mark.startsWith("App_QmsAuditSystemId") == true) {
-			//获取体系管理员和代理体系管理员
-			sql = "SELECT a.No,a.Name FROM port_emp a, port_deptempstation c WHERE a.No = c.FK_Emp AND c.FK_Dept = '1005'";
-			return sql;
-		}
+//		if (mark.startsWith("App_QmsAuditSystemId") == true) {
+//			//获取体系管理员和代理体系管理员
+//			sql = "SELECT a.No,a.Name FROM port_emp a, port_deptempstation c WHERE a.No = c.FK_Emp AND c.FK_Dept = '1005'";
+//			return sql;
+//		}
 		if (mark.startsWith("App_QmsPlanIdFull") == true) {
 			//过程审核
-			if (ht.get("ShenHeLeiXing").equals("0")) {
-				sql = "select SQL_KeHu,SQL_KeHuT as Customer,ChanPinLeiXing,ChanPinLeiXingT as ProType,ChanPinJiXing as Product FROM qms_plan where mypk='"+key+"'";
-				return sql;
-			}else {
-				//体系审核
-
-			}
+			if (ht.get("LeiXing").equals("0"))
+				sql = "select SQL_KeHu as Customer,SQL_KeHuT as CustomerT,ChanPinLeiXing as ProType,ChanPinLeiXingT as ProTypeT,ChanPinJiXing as Product FROM qms_plan where mypk='"+key+"'";
+			else sql =   "select '' as Customer,'' as CustomerT,'' as ProType,'' as ProTypeT,'' as Product FROM qms_plan where mypk='"+key+"'";
 			return sql;
 		}
 		throw new Exception("err@没有判断的SQL标记:" + mark);
@@ -90,15 +91,15 @@ public class SQLApp {
 		switch (mark) {
 		// 产品规范管理 级联赋值
 		case "App_Product_Plan":
-			return "SELECT No,LJH as 零件号,LJMC as 零件名称 FROM QMS_Part";
+			return "SELECT No,LJH as 零件号,LJMC as 零件名称,KHBM AS 客户号,KHMC AS 客户描述,KHLJH AS 客户物料编码 FROM QMS_Part";
 		case "App_Product_PlanFull":
-			return "select LJH, LJMC from QMS_Part where No = '" + key + "'";
+			return "select LJH, LJMC,KHBM,KHMC,KHLJH from QMS_Part where No = '" + key + "'";
 
 		// 需求清单管理 级联赋值
 		case "App_ProductRequirementList":
-			return "SELECT No,KHBM as 客户编码,KHMC as 客户名称, LJH as 零件号,LJMC as 零件名称 FROM QMS_Part";
+			return "SELECT No,KHBM as 客户编码,KHMC as 客户名称, LJH as 零件号,LJMC as 零件名称,KHLJH AS 客户物料编码 FROM QMS_Part";
 		case "App_ProductRequirementListFull":
-			return "select KHBM, KHMC, LJH, LJMC from QMS_Part where No = '" + key + "'";
+			return "select KHBM, KHMC, LJH, LJMC, KHLJH from QMS_Part where No = '" + key + "'";
 
 		// 审核计划管理 级联赋值
 		case "App_ProductExaminePlan":

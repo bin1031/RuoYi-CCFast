@@ -13,6 +13,7 @@ import java.util.regex.Pattern;
 
 import javax.servlet.http.HttpServletRequest;
 
+import bp.App.Qms.QIA.EmpLicense;
 import bp.App.Qms.QIA.EmpLicenses;
 import bp.App.Qms.QIA.QIATypeEmp;
 import bp.App.Qms.QIA.QIATypeEmps;
@@ -23,15 +24,17 @@ import bp.App.Qms.QIA.Dict.QIATypes;
 import bp.da.*;
 import bp.difference.SystemConfig;
 import bp.difference.handler.CommonFileUtils;
+import bp.difference.handler.DirectoryPageBase;
 import bp.port.Emp;
 import bp.sys.*;
 import bp.tools.DateUtils;
 import bp.tools.Json;
 import bp.web.WebUser;
 import bp.wf.Dev2Interface;
-import bp.wf.Flow;
 
-public class Handler_QMS extends bp.difference.handler.DirectoryPageBase {
+import static bp.tools.EmailToOutLookCalendarUtils.*;
+
+public class Handler_QMS extends DirectoryPageBase {
 
 	public Handler_QMS() {
 	}
@@ -43,7 +46,7 @@ public class Handler_QMS extends bp.difference.handler.DirectoryPageBase {
 		dt.TableName = "Item";
 		dt.Columns.Add("xxxx");
 
-		return bp.tools.Json.ToJson(ds);
+		return Json.ToJson(ds);
 
 	}
 
@@ -69,8 +72,9 @@ public class Handler_QMS extends bp.difference.handler.DirectoryPageBase {
 		for (License en : licenses.ToJavaList()) {
 			dt.Columns.Add("Is" + en.getNo(), String.class);
 		}
-		dt.Columns.Add("IsSG"); // 按钮.
-		dt.Columns.Add("IsHG"); // 按钮.
+//		dt.Columns.Add("IsSG"); // 按钮.
+//		dt.Columns.Add("IsHG"); // 按钮.
+		dt.Columns.Add("SHYLeiBie"); // 按钮.
 		dt.Columns.Add("Btns"); // 按钮.
 		/// #endregion 组织表结构.
 
@@ -108,45 +112,63 @@ public class Handler_QMS extends bp.difference.handler.DirectoryPageBase {
 
 				for (License lices : licenses.ToJavaList()) {
 					if (emplices.contains("LicenseNo", lices.getNo(), "EmpNo", item.getEmpNo()) == true) {
-						dr.setValue("Is" + lices.getNo(), "有");
+
+						EmpLicense empLicense = new EmpLicense();
+						empLicense.Retrieve("EmpNo",item.getEmpNo(),"LicenseNo",lices.getNo());
+
+						//查詢人員是否已經上傳了證書
+						FrmAttachmentDBs frmAttachmentDBs = new FrmAttachmentDBs();
+						frmAttachmentDBs.Retrieve("NoOfObj","Ath","RefPKVal",empLicense.getPKVal());
+						if(frmAttachmentDBs.size()>0)
+							dr.setValue("Is" + lices.getNo(), "有");
+						else
+						dr.setValue("Is" + lices.getNo(), "-");
+
 					} else {
 						dr.setValue("Is" + lices.getNo(), "-");
 					}
 				}
 
-				if (item.isHG() == true) {
-					dr.setValue("IsHG", "合格");
-				} else {
-					dr.setValue("IsHG", "-");
-				}
+//				if (item.isHG() == true) {
+//					dr.setValue("IsHG", "合格");
+//				} else {
+//					dr.setValue("IsHG", "-");
+//				}
+//
+//				if (item.isSG() == true) {
+//					dr.setValue("IsSG", "上岗");
+//				} else {
+//					dr.setValue("IsSG", "-");
+//				}
+				if(item.getSHYLeiBie()==2 )
+					dr.setValue("SHYLeiBie", "合格审核员");
+				else if(item.getSHYLeiBie()==1 )
+					dr.setValue("SHYLeiBie", "实习审核员");
+				else
+					dr.setValue("SHYLeiBie", "见习审核员");
 
-				if (item.isSG() == true) {
-					dr.setValue("IsSG", "上岗");
-				} else {
-					dr.setValue("IsSG", "-");
-				}
-
+				//dr.setValue("SHYLeiBie",item.getSHYLeiBie());
 				dr.setValue("Btns", "证书,修改,删除,");
 				dt.Rows.add(dr);
 			}
 			/// #endregion 增加上人员信息.
 		}
-		String str = bp.tools.Json.ToJson(dt);
+		String str = Json.ToJson(dt);
 		return str;
 	}
 
 	/**
 	 * 发起外部审核计划变更流程
-	 * 
+	 *
 	 * @return
 	 */
 	public final String Plan_StartUpdate027() throws Exception {
 		String ids = this.GetRequestVal("IDs");
-		long workID = bp.wf.Dev2Interface.Node_CreateBlankWork("027");
+		long workID = Dev2Interface.Node_CreateBlankWork("027");
 
 		// 获取nd25rpt中相关OID的表单数据，赋值给27流程的主表
-		GEEntity en1Rpt = new GEEntity("ND25Rpt", ids);
-		String nd = en1Rpt.GetValStringByKey("NianDu");
+		GEEntity en25Rpt = new GEEntity("ND25Rpt", ids);
+		String nd = en25Rpt.GetValStringByKey("NianDu");
 
 		GEEntity en27Rpt = new GEEntity("ND27Rpt");
 		en27Rpt.SetValByKey("OID", workID);
@@ -154,15 +176,15 @@ public class Handler_QMS extends bp.difference.handler.DirectoryPageBase {
 			en27Rpt.Delete();
 		}
 
-		en27Rpt.Copy(en1Rpt);
+		en27Rpt.Copy(en25Rpt);
+		en27Rpt.SetValByKey("JiHuaDanHao", "JH" + getCurrentYMD() +  randomThree());
+
 		en27Rpt.SetValByKey("OID", workID);
 		en27Rpt.SetValByKey("YuanWORKID", ids);
-		en27Rpt.SetValByKey("YuanYeWuDanHao", en1Rpt.GetValByKey("BillNo"));
+		en27Rpt.SetValByKey("YuanYeWuDanHao", en25Rpt.GetValByKey("JiHuaDanHao"));
 		en27Rpt.SetValByKey("NianDu", nd);
 
-		Flow fl = new Flow("027");
-
-		en27Rpt.SetValByKey("BillNo", bp.ccbill.Dev2Interface.GenerBillNo(fl.getBillNoFormat(), String.valueOf(workID), null, "ND27Rpt"));
+		//en27Rpt.SetValByKey("BillNo", bp.ccbill.Dev2Interface.GenerBillNo(fl.getBillNoFormat(), String.valueOf(workID), null, "ND27Rpt"));
 		en27Rpt.Insert();
 
 		// 附件也要复制与ExtAuditPlan关联
@@ -183,12 +205,12 @@ public class Handler_QMS extends bp.difference.handler.DirectoryPageBase {
 
 	/**
 	 * 发起计划变更流程
-	 * 
+	 *
 	 * @return
 	 */
 	public final String Plan_StartUpdate022() throws Exception {
 		String ids = this.GetRequestVal("IDs");
-		long workID = bp.wf.Dev2Interface.Node_CreateBlankWork("022");
+		long workID = Dev2Interface.Node_CreateBlankWork("022");
 
 		// 获取nd1rpt中相关OID的表单数据，以及关联plan表中计划状态是0的任务计划，赋值给22流程的主表以及从表
 		GEEntity en1Rpt = new GEEntity("ND1Rpt", ids);
@@ -200,9 +222,7 @@ public class Handler_QMS extends bp.difference.handler.DirectoryPageBase {
 			en22Rpt.Delete();
 		}
 
-		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMddHHmmssSSS");
-		String formattedDateTime = LocalDateTime.now().format(formatter);
-		en22Rpt.SetValByKey("JiHuaDanHao", "JH" + formattedDateTime + DBAccess.GenerGUID().substring(0, 4));
+		en22Rpt.SetValByKey("JiHuaDanHao", "JH" + getCurrentYMD() +  randomThree());
 
 		en22Rpt.SetValByKey("YuanWORKID", ids);
 		en22Rpt.SetValByKey("YuanYeWuDanHao", en1Rpt.GetValByKey("JiHuaDanHao"));
@@ -246,12 +266,12 @@ public class Handler_QMS extends bp.difference.handler.DirectoryPageBase {
 
 	/**
 	 * 发起体系审核计划变更流程
-	 * 
+	 *
 	 * @return
 	 */
 	public final String Plan_StartUpdate023() throws Exception {
 		String ids = this.GetRequestVal("IDs");
-		long workID = bp.wf.Dev2Interface.Node_CreateBlankWork("023");
+		long workID = Dev2Interface.Node_CreateBlankWork("023");
 
 		// 获取nd1rpt中相关OID的表单数据，以及关联plan表中计划状态是0的任务计划，赋值给22流程的主表以及从表
 		GEEntity en1Rpt = new GEEntity("ND6Rpt", ids);
@@ -263,9 +283,7 @@ public class Handler_QMS extends bp.difference.handler.DirectoryPageBase {
 			en23Rpt.Delete();
 		}
 
-		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMddHHmmssSSS");
-		String formattedDateTime = LocalDateTime.now().format(formatter);
-		en23Rpt.SetValByKey("JiHuaDanHao", "JH" + formattedDateTime + DBAccess.GenerGUID().substring(0, 4));
+		en23Rpt.SetValByKey("JiHuaDanHao", "JH" + getCurrentYMD() +  randomThree());
 
 		en23Rpt.SetValByKey("YuanWORKID", ids);
 		en23Rpt.SetValByKey("YuanYeWuDanHao", en1Rpt.GetValByKey("JiHuaDanHao"));
@@ -303,12 +321,12 @@ public class Handler_QMS extends bp.difference.handler.DirectoryPageBase {
 
 	/**
 	 * 发起计划流程
-	 * 
+	 *
 	 * @return
 	 */
 	public final String Plan_Start001() throws Exception {
 		String ids = this.GetRequestVal("IDs");
-		long workID = bp.wf.Dev2Interface.Node_CreateBlankWork("001");
+		long workID = Dev2Interface.Node_CreateBlankWork("001");
 		DBAccess.RunSQL("DELETE FROM ND101JiHua WHERE RefPK=" + workID); // 删除从表数据.
 
 		// 插入从表数据.
@@ -328,6 +346,140 @@ public class Handler_QMS extends bp.difference.handler.DirectoryPageBase {
 			dtl.Insert();
 		}
 		return String.valueOf(workID);
+	}
+	/**
+	 *
+	 * 导入行动项时，先选择管理评审编号
+	 *
+	 * @return
+	 * @throws Exception
+	 */
+	public String getImpGLPSList() {
+
+		try {
+			String sql = "SELECT OID as No ,YeWuDanHao as Name,SQDept as 部门名称 ,SQR as 申请人,PingShenMuDe as 评审目的,PingShenFanWei as 评审范围,PingShenHuiYiDiDian as 评审会议地点,PingShenHuiYiShiJian as 评审会议时间 FROM nd16rpt  where WFState = 3 ORDER BY RDT DESC";
+			DataTable prj = DBAccess.RunSQLReturnTable(sql);
+			return Json.ToJson(prj.Rows.get(0).table);
+		} catch (Exception ex) {
+			return "err@获取数据出错" + ex.getMessage();
+		}
+	}
+	/*
+	 * 导入行动项
+	 */
+	public final String ImpActionItem_Done() throws Exception {
+
+		HttpServletRequest request = getRequest();
+		long fileSize = 0;
+		try {
+			fileSize = CommonFileUtils.getFilesSize(request, "File_Upload");
+		} catch (Exception e) {
+			fileSize = CommonFileUtils.getFilesSize(request, "file");
+		}
+		if (fileSize == 0) {
+			return "err@请选择要导入的数据信息。";
+		}
+		String fileName = "";
+		try {
+			fileName = CommonFileUtils.getOriginalFilename(request, "File_Upload");
+		} catch (Exception e) {
+			fileName = CommonFileUtils.getOriginalFilename(request, "file");
+		}
+
+		String prefix = fileName.substring(fileName.lastIndexOf(".") + 1);
+		if (!prefix.equals("xls") && !prefix.equals("xlsx")) {
+
+			return "err@上传的文件必须是Excel文件.";
+		}
+
+		StringBuilder errInfo = new StringBuilder();
+		String ext = ".xls";
+		if (fileName.contains(".xlsx")) {
+			ext = ".xlsx";
+		}
+
+		// 设置文件名
+		String fileNewName = DateUtils.format(new Date(), "yyyyMMddHHmmss");
+
+		// 文件存放路径
+		String filePath = SystemConfig.getPathOfTemp() + "/" + fileNewName + ext;
+		try {
+			CommonFileUtils.upload(request, "File_Upload", new File(filePath));
+		} catch (Exception e) {
+			try {
+				CommonFileUtils.upload(request, "file", new File(filePath));
+			} catch (Exception e1) {
+				e1.printStackTrace();
+				return "err@执行失败";
+			}
+		}
+
+		// 从excel里面获得数据表.
+		DataTable dt = DBLoad.ReadExcelFileToDataTable(filePath, 0);
+		// 选择的评审ID.
+		String psID = this.getRefNo();
+		// 开始导入.
+		for (DataRow dr : dt.Rows) {
+			if (isRowEmpty(dr)) {
+				continue;
+			}
+			//导入行动项
+			ActionItem en = new ActionItem();
+			
+			en.SetValByKey("XDXDanHao", "XDX" + getCurrentYMD() + randomThree());
+
+			//选择的评审单号
+			en.SetValByKey("XuanZeGuanLiPingShen",psID);
+			en.SetValByKey("XuanZeGuanLiPingShenT",DBAccess.RunSQLReturnStringIsNull("select YeWuDanHao from nd16rpt where oid =" + psID,"" ));
+
+			String StrZeRenBuMenT = dr.get("部门").toString();
+			en.SetValByKey("Dept", DBAccess.RunSQLReturnStringIsNull("SELECT No FROM Port_Dept WHERE Name='" + StrZeRenBuMenT + "'", ""));
+			en.SetValByKey("DeptT", StrZeRenBuMenT);
+
+			String actionItemDes = dr.get("行动项描述").toString();
+			en.SetValByKey("ActionItemDes", actionItemDes);
+
+			String tiChuName = dr.get("提出者").toString();
+			String empname = tiChuName.split("-")[0];
+			String empno = tiChuName.split("-")[1];
+			// 验证账号与名字是否一致，不一致正常插入，前台列表变红提示
+			Emp emp = new Emp();
+			emp.Retrieve("No", empno);
+			// 姓名不符 或者 没有这个账号
+			if ((DataType.IsNullOrEmpty(emp.getNo()) || !emp.getName().equals(empname)) || emp == null)
+				en.SetValByKey("ImpCheckSta", 1);
+			else
+				en.SetValByKey("ImpCheckSta", 0);
+			en.SetValByKey("TiChuName", empno);
+			en.SetValByKey("TiChuNameT", empname);
+
+			String zeRenRen = dr.get("责任人").toString();
+			String zeempname = zeRenRen.split("-")[0];
+			String zeempno = zeRenRen.split("-")[1];
+			// 验证账号与名字是否一致，不一致正常插入，前台列表变红提示
+			emp = new Emp();
+			emp.Retrieve("No", zeempno);
+			// 姓名不符 或者 没有这个账号
+			if ((DataType.IsNullOrEmpty(emp.getNo()) || !emp.getName().equals(zeempname)) || emp == null)
+				en.SetValByKey("ImpCheckSta", 1);
+			else
+				en.SetValByKey("ImpCheckSta", 0);
+			en.SetValByKey("ZeRenRen", zeempno);
+			en.SetValByKey("ZeRenRenT", zeempname);
+
+			String tiChuRiQi = dr.get("提出日期").toString();
+			en.SetValByKey("TiChuRiQi", resultTime(tiChuRiQi));
+
+			String planCloseRiQi = dr.get("预计关闭日期").toString();
+			en.SetValByKey("PlanCloseRiQi", resultTime(planCloseRiQi));
+			String beiZhu = dr.get("备注").toString();
+			en.SetValByKey("BeiZhu", beiZhu);
+
+			en.Insert();
+		}
+
+
+		return "导入成功";
 	}
 
 	/*
@@ -394,7 +546,7 @@ public class Handler_QMS extends bp.difference.handler.DirectoryPageBase {
 			en.SetValByKey("TaskID", this.GetRequestVal("RefNo"));
 
 			String ScheDT = dr.get("日期") instanceof String ? (String) dr.get("日期") : null;
-			en.SetValByKey("ScheDT", ScheDT);
+			en.SetValByKey("ScheDT", resultTime(ScheDT));
 
 			String ScheDTFrom = dr.get("时间从") instanceof String ? (String) dr.get("时间从") : null;
 			en.SetValByKey("ScheDTFrom", ScheDTFrom);
@@ -633,6 +785,7 @@ public class Handler_QMS extends bp.difference.handler.DirectoryPageBase {
 			en.SetValByKey("RecDeptNo", WebUser.getDeptNo());
 			en.SetValByKey("RecDeptName", WebUser.getDeptName());
 			en.SetValByKey("RDT", DataType.getCurrentDateTime());
+			en.SetValByKey("ShiFouHengZhan", -1);
 			en.Insert();
 		}
 
@@ -720,27 +873,36 @@ public class Handler_QMS extends bp.difference.handler.DirectoryPageBase {
 			}
 			ProblemTZ en = new ProblemTZ();
 
-			DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMddHHmmssSSS");
-			String formattedDateTime = LocalDateTime.now().format(formatter);
-			en.SetValByKey("ProblemID", "WT" + formattedDateTime + DBAccess.GenerGUID().substring(0, 4));
+//			DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd");
+//			String formattedDateTime = LocalDateTime.now().format(formatter);
+		    en.SetValByKey("ProblemID", "WT" + getCurrentYMD() + randomThree());
+
+//			en.SetValByKey("ProblemID", "WT" + formattedDateTime + DBAccess.GenerGUID().substring(0, 4));
 			// 任务编号
 			en.SetValByKey("GuanLianRenWu", taskID);
+			en.SetValByKey("GuanLianRenWuT", DBAccess.RunSQLReturnStringIsNull("SELECT TaskID FROM qms_task WHERE MyPK ='"+taskID+"'"," "));
 			String[] sf = new String[] { "否", "是" };
-			String[] shlx = new String[] { "过程审核", "体系审核", "外部审核" };
 			String[] wtyzd = new String[] { "严重不符合", "一般不符合项", "建议改进项", "0分项", "4分项", "6分项", "8分项" };
-			String[] jb = new String[] { "A", "B", "C" };
 
-			String ShenHeLeiXing = dr.get("审核类型").toString();
-			int shlxIndex = queryIndex(ShenHeLeiXing, shlx);
-			en.SetValByKey("ShenHeLeiXing", shlxIndex);
+            //审核类型
+			en.SetValByKey("ShenHeLeiXing",
+					DBAccess.RunSQLReturnValInt("SELECT ShenHeLeiXing FROM qms_task WHERE MyPK = '" + taskID + "'")
+			);
+//			en.SetValByKey("ShenHeLeiXing", DBAccess.RunSQLReturnStringIsNull("SELECT CASE WHEN ShenHeLeiXing = 0 THEN '过程审核' WHEN ShenHeLeiXing = 1 THEN '体系审核' WHEN ShenHeLeiXing= 2 THEN '三方审核' WHEN ShenHeLeiXing = 3 THEN '潜在供方审核' WHEN ShenHeLeiXing = 4 THEN '年度供方审核' END ShenHeLeiXing FROM qms_task WHERE MyPK ='"+taskID+"'","1"));
+
+			en.SetValByKey("CustomerT", DBAccess.RunSQLReturnStringIsNull("SELECT CustomerT FROM qms_task WHERE MyPK ='"+taskID+"'"," "));
+			en.SetValByKey("ProTypeT", DBAccess.RunSQLReturnStringIsNull("SELECT ProTypeT FROM qms_task WHERE MyPK ='"+taskID+"'"," "));
 
 			String WenTiYanZhongDus = dr.get("问题严重度").toString();
 			int wtyzdIndex = queryIndex(WenTiYanZhongDus, wtyzd);
 			en.SetValByKey("WenTiYanZhongDus", wtyzdIndex);
-
-			String WenTiYanZhongDu = dr.get("级别").toString();
-			int jbIndex = queryIndex(WenTiYanZhongDu, jb);
-			en.SetValByKey("WenTiYanZhongDu", jbIndex);
+			//级别
+            if(wtyzdIndex == 0|| wtyzdIndex == 3 || wtyzdIndex == 4)
+				en.SetValByKey("WenTiYanZhongDu", "A");
+			else if (wtyzdIndex == 1 || wtyzdIndex == 5)
+				en.SetValByKey("WenTiYanZhongDu", "B");
+			else if (wtyzdIndex == 2 || wtyzdIndex ==6)
+				en.SetValByKey("WenTiYanZhongDu", "C");
 
 			String sort1T = dr.get("1级分类").toString();
 			String sort2T = dr.get("2级分类").toString();
@@ -749,7 +911,7 @@ public class Handler_QMS extends bp.difference.handler.DirectoryPageBase {
 			en.SetValByKey("SQL_WTSort1", DBAccess.RunSQLReturnStringIsNull("SELECT No FROM QMS_WTSort1 WHERE Name='" + sort1T + "'", "001"));
 			en.SetValByKey("SQL_WTSort1T", sort1T);
 
-			en.SetValByKey("SQL_WTSort2", DBAccess.RunSQLReturnStringIsNull("SELECT No FROM QMS_WTSort2 WHERE Name='" + sort2T + "'", "001"));
+			en.SetValByKey("SQL_WTSort2", DBAccess.RunSQLReturnStringIsNull("SELECT No FROM QMS_WTSort2 WHERE Name='" + sort2T + "' AND Sort1='"+en.GetValByKey("SQL_WTSort1")+"'", ""));
 			en.SetValByKey("SQL_WTSort2T", sort2T);
 
 			en.SetValByKey("SQL_WTSort3", DBAccess.RunSQLReturnStringIsNull("SELECT No FROM QMS_WTSort3 WHERE Name='" + sort3T + "'", "001"));
@@ -779,9 +941,9 @@ public class Handler_QMS extends bp.difference.handler.DirectoryPageBase {
 			emp.Retrieve("No", empno);
 			// 姓名不符 或者 没有这个账号
 			if ((DataType.IsNullOrEmpty(emp.getNo()) || !emp.getName().equals(empname)) || emp == null)
-				en.SetValByKey("ImpCheckSta", 1);
+				en.SetValByKey("DataCheckSta", 1);
 			else
-				en.SetValByKey("ImpCheckSta", 0);
+				en.SetValByKey("DataCheckSta", 0);
 			en.SetValByKey("WenTiGenJinFuZeRen", empno);
 			en.SetValByKey("WenTiGenJinFuZeRenT", empname);
 
@@ -800,7 +962,9 @@ public class Handler_QMS extends bp.difference.handler.DirectoryPageBase {
 
 			en.SetValByKey("RecNo", empno);
 			en.SetValByKey("RecName", empname);
-			en.SetValByKey("SQRQ", DataType.getCurrentDateTime());
+			en.SetValByKey("NodeName", "创建问题");
+			en.SetValByKey("NodeWho", empname);
+			en.SetValByKey("RDT", DataType.getCurrentDateTime());
 			en.setFaQiLeiBie(1);
 			en.setYanZhengSta(0);
 			en.setRepeateSta(0);
@@ -967,13 +1131,13 @@ public class Handler_QMS extends bp.difference.handler.DirectoryPageBase {
 		try {
 			String sql = "";
 			if (Atype.equals("GPN_ImpProblem")) {
-				sql = "SELECT MyPK as No, MyPK 任务编号 FROM QMS_Task ORDER BY MyPk DESC";
+				sql = "SELECT MyPK as No, TaskID 任务编号, CASE WHEN ShenHeLeiXing = 0 THEN '过程审核' WHEN ShenHeLeiXing = 1 THEN '体系审核'WHEN ShenHeLeiXing = 2 THEN '三方审核' WHEN ShenHeLeiXing = 3 THEN '潜在供方审核' WHEN ShenHeLeiXing = 4 THEN '年度供方审核' END 审核类型,CustomerT 客户,ProTypeT 产品类型,AuditOfficerT 审核负责人,DTFrom 开始时间 FROM QMS_Task ORDER BY RDT DESC";
 			}
 			if (sql.equals("")) {
 				return "err@沒有数据";
 			} else {
 				DataTable prj = DBAccess.RunSQLReturnTable(sql);
-				return bp.tools.Json.ToJson(prj.Rows.get(0).table);
+				return Json.ToJson(prj.Rows.get(0).table);
 			}
 		} catch (Exception ex) {
 			return "err@获取数据出错" + ex.getMessage();
@@ -1140,13 +1304,6 @@ public class Handler_QMS extends bp.difference.handler.DirectoryPageBase {
 	 */
 	public final String Issue_batch() throws Exception {
 
-		// 获取当前时间（含时、分、秒、毫秒）
-		LocalDateTime now = LocalDateTime.now();
-		// 格式化输出（自定义格式）
-		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm:ss.SSS");
-		String formattedTime = now.format(formatter);
-		System.out.println("进入方法: " + formattedTime);
-
 		String ids = this.GetRequestVal("IDs");
 		String[] idsArr = ids.split(",");
 		// 声明一个字符串了类型的数组
@@ -1161,60 +1318,105 @@ public class Handler_QMS extends bp.difference.handler.DirectoryPageBase {
 			ProblemTZ en = new ProblemTZ();
 			try {
 				// 获取台账的数据
-				// ProblemTZ en = new ProblemTZ();
 				en.setMyPK(zhujian);
 				en.Retrieve();
 				problemID = en.GetValStrByKey("ProblemID") != null ? en.GetValStrByKey("ProblemID") : "未知单号";
-				System.out.println("验证开始时间: " + formattedTime);
+				//判定该流程是否校验过
+				if (en.GetValIntByKey("YanZhengSta") == 0) {
+					throw new IllegalStateException("业务单号: " + problemID + ": 未校验，不能发起批量发起");
+				}
+
 				// 1. 校验是否已启动流程
 				if (en.GetValIntByKey("WTSta") != 0) {
-					prompt.add("业务单号: " + problemID + ": 该记录已启动流程,不能重复发起");
-					continue;
+					throw new IllegalStateException("业务单号: " + problemID + ": 该记录已启动流程,不能重复发起");
 				}
+
 				// 申请人是谁，只能发起自己的
 				if (!en.GetValStrByKey("RecNo").equals(WebUser.getNo())) {
-					prompt.add("业务单号: " + problemID + ": 该记录不是您创建的,您没有发起权限！");
-					continue;
+					throw new IllegalStateException("业务单号: " + problemID + ": 该记录不是您创建的,您没有发起权限！");
 				}
+
 				// 2. 校验必填字段
-				if (DataType.IsNullOrEmpty(en.GetValStrByKey("SQL_WTSort1")) || DataType.IsNullOrEmpty(en.GetValStrByKey("SQL_WTSort1")) || DataType.IsNullOrEmpty(en.GetValStrByKey("SQL_WTSort2")) || DataType.IsNullOrEmpty(en.GetValStrByKey("SQL_WTSort3")) || DataType.IsNullOrEmpty(en.GetValStrByKey("ShenHeLeiXing")) || DataType.IsNullOrEmpty(en.GetValStrByKey("WenTiYanZhongDus")) || DataType.IsNullOrEmpty(en.GetValStrByKey("WenTiYanZhongDu")) || DataType.IsNullOrEmpty(en.GetValStrByKey("ShiFouZhiXingWenTi")) || DataType.IsNullOrEmpty(en.GetValStrByKey("WenTiGenJinFuZeRen")) || DataType.IsNullOrEmpty(en.GetValStrByKey("StrZeRenBuMen")) || DataType.IsNullOrEmpty(en.GetValStrByKey("ShiFouXieTongPingShe")) || DataType.IsNullOrEmpty(en.GetValStrByKey("WenTiFenXiJieZhiRiQi")) || DataType.IsNullOrEmpty(en.GetValStrByKey("ZhengJuShangChuanJie")) || DataType.IsNullOrEmpty(en.GetValStrByKey("WenTiMiaoShu"))) {
-					errId.add("业务单号" + problemID + ": 缺少必填字段");
+				if (DataType.IsNullOrEmpty(en.GetValStrByKey("SQL_WTSort1")) ||
+						DataType.IsNullOrEmpty(en.GetValStrByKey("SQL_WTSort1")) ||
+						DataType.IsNullOrEmpty(en.GetValStrByKey("SQL_WTSort2")) ||
+						DataType.IsNullOrEmpty(en.GetValStrByKey("SQL_WTSort3")) ||
+						DataType.IsNullOrEmpty(en.GetValStrByKey("ShenHeLeiXing")) ||
+						DataType.IsNullOrEmpty(en.GetValStrByKey("WenTiYanZhongDus")) ||
+						DataType.IsNullOrEmpty(en.GetValStrByKey("WenTiYanZhongDu")) ||
+						DataType.IsNullOrEmpty(en.GetValStrByKey("ShiFouZhiXingWenTi")) ||
+						DataType.IsNullOrEmpty(en.GetValStrByKey("WenTiGenJinFuZeRen")) ||
+						DataType.IsNullOrEmpty(en.GetValStrByKey("StrZeRenBuMen")) ||
+						DataType.IsNullOrEmpty(en.GetValStrByKey("ShiFouXieTongPingShe")) ||
+						DataType.IsNullOrEmpty(en.GetValStrByKey("WenTiFenXiJieZhiRiQi")) ||
+						DataType.IsNullOrEmpty(en.GetValStrByKey("ZhengJuShangChuanJie")) ||
+						DataType.IsNullOrEmpty(en.GetValStrByKey("WenTiMiaoShu"))) {
 					// 数据失败，需要修改验证数据是否有错状态，改成1
 					en.SetValByKey("DataCheckSta", 1);
 					en.Update();
-					continue;
+					throw new IllegalArgumentException("业务单号" + problemID + ": 缺少必填字段");
 				}
 
-				System.out.println("验证完成时间: " + formattedTime);
-				System.out.println("流程发起开始时间: " + formattedTime);
 				// 发起流程
+				String keyVals = "@FaQiLeiBie=1@GuanLianWenTiID=" + en.getMyPK() +
+						"@ProblemID=" + en.GetValStrByKey("ProblemID") +
+						"@ShenHeLeiXing=" + en.GetValIntByKey("ShenHeLeiXing") +
+						"@WenTiYanZhongDus=" + en.GetValIntByKey("WenTiYanZhongDus") +
+						"@WenTiYanZhongDu=" + en.GetValStrByKey("WenTiYanZhongDu") +
+						"@GuanLianRenWu=" + en.GetValStrByKey("GuanLianRenWu") +
+						"@GuanLianRenWuT=" + en.GetValStrByKey("GuanLianRenWuT") +
+						"@SQL_WTSort2=" + en.GetValStrByKey("SQL_WTSort2") +
+						"@SQL_WTSort1=" + en.GetValStrByKey("SQL_WTSort1") +
+						"@SQL_WTSort3=" + en.GetValStrByKey("SQL_WTSort3") +
+						"@SQL_WTSort1T=" + en.GetValStrByKey("SQL_WTSort1T") +
+						"@SQL_WTSort2T=" + en.GetValStrByKey("SQL_WTSort2T") +
+						"@SQL_WTSort3T=" + en.GetValStrByKey("SQL_WTSort3T") +
+						"@ShiFouZhiXingWenTi=" + en.GetValStrByKey("ShiFouZhiXingWenTi") +
+						"@WenTiMiaoShu=" + en.GetValStrByKey("WenTiMiaoShu") +
+						"@WenTiGenJinFuZeRenT=" + en.GetValStrByKey("WenTiGenJinFuZeRenT") +
+						"@WenTiGenJinFuZeRen=" + en.GetValStrByKey("WenTiGenJinFuZeRen") +
+						"@StrZeRenBuMenT=" + en.GetValStrByKey("StrZeRenBuMenT") +
+						"@StrZeRenBuMen=" + en.GetValStrByKey("StrZeRenBuMen") +
+						"@ShiFouXieTongPingShe=" + en.GetValStrByKey("ShiFouXieTongPingShe") +
+						"@WenTiFenXiJieZhiRiQi=" + en.GetValStrByKey("WenTiFenXiJieZhiRiQi") +
+						"@ZhengJuShangChuanJie=" + en.GetValStrByKey("ZhengJuShangChuanJie");
 
-				String keyVals = "@FaQiLeiBie=1@MYPK=" + en.getMyPK()+"@ProblemID="+en.GetValStrByKey("ProblemID") + "@ShenHeLeiXing=" + en.GetValIntByKey("ShenHeLeiXing") + "@WenTiYanZhongDus=" + en.GetValIntByKey("WenTiYanZhongDus") + "@WenTiYanZhongDu=" + en.GetValIntByKey("WenTiYanZhongDu") + "@GuanLianRenWu=" + en.GetValStrByKey("GuanLianRenWu") + "@SQL_WTSort2=" + en.GetValStrByKey("SQL_WTSort2") + "@SQL_WTSort1=" + en.GetValStrByKey("SQL_WTSort1") + "@SQL_WTSort3=" + en.GetValStrByKey("SQL_WTSort3") + "@SQL_WTSort1T=" + en.GetValStrByKey("SQL_WTSort1T") + "@SQL_WTSort2T=" + en.GetValStrByKey("SQL_WTSort2T") + "@SQL_WTSort3T=" + en.GetValStrByKey("SQL_WTSort3T") + "@ShiFouZhiXingWenTi=" + en.GetValStrByKey("ShiFouZhiXingWenTi") + "@WenTiMiaoShu=" + en.GetValStrByKey("WenTiMiaoShu") + "@WenTiGenJinFuZeRenT=" + en.GetValStrByKey("WenTiGenJinFuZeRenT") + "@WenTiGenJinFuZeRen=" + en.GetValStrByKey("WenTiGenJinFuZeRen") + "@StrZeRenBuMenT=" + en.GetValStrByKey("StrZeRenBuMenT") + "@StrZeRenBuMen="
-						+ en.GetValStrByKey("StrZeRenBuMen") + "+@ShiFouXieTongPingShe=" + en.GetValStrByKey("ShiFouXieTongPingShe") + "@WenTiFenXiJieZhiRiQi=" + en.GetValStrByKey("WenTiFenXiJieZhiRiQi") + "@ZhengJuShangChuanJie=" + en.GetValStrByKey("ZhengJuShangChuanJie");
 				long workId = Dev2Interface.Node_CreateBlankWork("019");
 				if (workId == 0) {
-					throw new Error("创建流程失败，返回的 WorkID 无效");
+					throw new RuntimeException("创建流程失败，返回的 WorkID 无效");
 				}
 
 				en.SetValByKey("WorkIDOf019", workId);
 				AtPara at = new AtPara(keyVals);
+
 				// 4. 保存表单数据
 				Dev2Interface.Node_SaveWork(workId, at.getHisHT());
+
 				// 5. 发送流程
-				Dev2Interface.Node_SendWork("019", workId);
+				try {
+					Dev2Interface.Node_SendWork("019", workId);
+				} catch (Exception e) {
+					throw new RuntimeException("没有找到可接收的工作人员，请检查责任部门字段", e);
+				}
+
 				en.SetValByKey("WTSta", 1);
 				en.Update();
 				successIDs.add(problemID);
-				System.out.println("流程发起介绍时间: " + formattedTime);
 
+			} catch (IllegalStateException e) {
+				prompt.add(e.getMessage());
+			} catch (IllegalArgumentException e) {
+				errId.add(e.getMessage());
+			} catch (RuntimeException e) {
+				errId.add("业务单号" + problemID + ": " + e.getMessage());
 			} catch (Exception e) {
-				errId.add("业务单号" + problemID + ": 缺少必填字段");
+				errId.add("业务单号" + problemID + ": 数据有问题 - " + e.getMessage());
 			}
 		}
 
-		ht.put("errIDs", errId);
-		ht.put("successIDs", successIDs);
-		ht.put("prompt", prompt);
+		ht.put("errIDs", errId);//错误编号
+		ht.put("successIDs", successIDs);//成功编号
+		ht.put("prompt", prompt);//提醒编号
 		return Json.ToJson(ht);
 	}
 
@@ -1254,7 +1456,7 @@ public class Handler_QMS extends bp.difference.handler.DirectoryPageBase {
 		//
 		if (dataBoolean1) {
 			// yyyy-MM-dd 不需要转换
-			resultTime = checkData(data, "yyyy-MM-Dd");
+			resultTime = checkData(data, "yyyy-MM-dd");
 		}
 
 		if (dataBoolean2) {
@@ -1371,7 +1573,18 @@ public class Handler_QMS extends bp.difference.handler.DirectoryPageBase {
 			return true;
 		}
 	}
-
+	//业务单号日期编码
+	public String getCurrentYMD(){
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd");
+		String formattedDateTime = LocalDateTime.now().format(formatter);
+		return formattedDateTime;
+	}
+	//三位随机码
+    public String randomThree(){
+		Random random = new Random();
+		String randomNum = String.format("%03d", random.nextInt(1000));
+		return randomNum;
+	}
 	/**
 	 *
 	 * 选择变更KPI
@@ -1390,7 +1603,7 @@ public class Handler_QMS extends bp.difference.handler.DirectoryPageBase {
 				return "err@沒有数据";
 			} else {
 				DataTable prj = DBAccess.RunSQLReturnTable(sql);
-				return bp.tools.Json.ToJson(prj.Rows.get(0).table);
+				return Json.ToJson(prj.Rows.get(0).table);
 			}
 		} catch (Exception ex) {
 			return "err@获取数据出错" + ex.getMessage();
@@ -1435,4 +1648,86 @@ public class Handler_QMS extends bp.difference.handler.DirectoryPageBase {
 	//// return missingFields.length > 0 ? missingFields : "";
 	// }
 
+	/*外审日程与内审日程通知操作一样；
+	 *日程页面中的发送通知按钮操作：新增以及导入后，选择的行发送邮件给  日程中的  迎审人员以及审核员（组织内）。协同迎审  作为抄送人员。
+     *日程如果有变更，再执行一下上面发送邮件的操作。
+	 */
+    public String richengSendMessage() throws Exception {
+		String subject;
+		String bodyMessage="";
+		String startTime="";
+		String endTime="";
+		String location="";
+		List<String> emailTolist = new ArrayList<>();
+		List<String> ccemailTolist = new ArrayList<>();
+		String ids = this.GetRequestVal("IDs");
+
+		String[] selectIds = ids.split(",");
+
+		for (String selectid : selectIds) {
+			TaskRiCheng riCheng = new TaskRiCheng(selectid);
+			riCheng.Retrieve();
+
+			//日期、时间从、时间至
+			String scheDT = riCheng.GetValStringByKey("ScheDT");
+			String scheDTFrom = riCheng.GetValStringByKey("ScheDTFrom");
+			String scheDTTo = riCheng.GetValStringByKey("ScheDTTo");
+
+			String scheAddr = riCheng.GetValStringByKey("ScheAddr");
+			String stanTiaokuan = riCheng.GetValStringByKey("StanTiaokuan");
+			String checkNoteComm = riCheng.GetValStringByKey("CheckNoteComm");
+			//迎审人员
+			String auditEmp = riCheng.GetValStringByKey("AuditEmp");
+			//审核员（组织内）
+			String checkEmp = riCheng.GetValStringByKey("CheckEmp");
+			//协同迎审
+			String jointAuditEmp = riCheng.GetValStringByKey("JointAuditEmp");
+
+			// 发送邮件给  日程中的  迎审人员以及审核员（组织内）。协同迎审  作为抄送人员
+			subject="来自QMS：您有一条日程执行提醒信息";
+			bodyMessage ="您有计划任务，需要在"+scheDT+"日"+scheDTFrom +"分至" +scheDTTo+"分执行,任务单号："+riCheng.GetValStringByKey("TaskID");
+
+			startTime=scheDT+" "+scheDTFrom+":00";
+			endTime=scheDT+" "+ scheDTTo+":00";
+			location="";
+
+			Emp emp = new Emp(auditEmp);
+			emp.Retrieve();
+			emailTolist.add(emp.getEmail());//FS-QMS@fulscience.com
+
+			emp = new Emp(checkEmp);
+			emp.Retrieve();
+			emailTolist.add(emp.getEmail());//FS-QMS@fulscience.com
+
+			//送邮件且同时发送日历
+			sendMailCan(subject,bodyMessage,location,startTime,endTime,emailTolist);
+
+			//协同迎审  作为抄送人员
+			emp = new Emp(jointAuditEmp);
+			emp.Retrieve();
+			ccemailTolist.add(emp.getEmail());//FS-QMS@fulscience.com
+			sendCCMail(subject,bodyMessage,location,startTime,endTime,ccemailTolist);
+		}
+
+		return "发送成功";
+	}
+
+	/*
+	*16管理评审流程判断是否到达子线程，如果到达返回子线程信息
+	 */
+	public String isSubFlowGlps(){
+		DataTable dt = null;
+		try {
+			//主干流程WorkID
+			String workid = this.GetRequestVal("IDs");
+
+			//根据主干流程WorkID，根据FID=主流程ID  而且   人员 =当前人员  加 节点ID=1607   获取1607中的WorkID ，如果存在则已经到了子线程节点
+			String sql  = "SELECT OID ,FID  FROM nd1607 WHERE FID ="+workid+" AND Rec = '"+WebUser.getNo()+"'";
+			dt = DBAccess.RunSQLReturnTable(sql);
+		}catch(Exception e){
+			Log.DebugWriteError("Handler_QMS中isSubFlowGlps方法："+e.getMessage());
+
+		}
+		return Json.ToJson(dt);
+	}
 }

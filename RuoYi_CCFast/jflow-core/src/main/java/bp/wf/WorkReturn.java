@@ -1347,10 +1347,11 @@ public class WorkReturn
 
 		//更新流程报表数据.
 		ps = new Paras();
-		ps.SQL = "UPDATE " + this.HisNode.getHisFlow().getPTable() + " SET  WFState=" + dbStr + "WFState, FlowEnder=" + dbStr + "FlowEnder, FlowEndNode=" + dbStr + "FlowEndNode WHERE OID=" + dbStr + "OID";
+		ps.SQL = "UPDATE " + this.HisNode.getHisFlow().getPTable() + " SET  WFState=" + dbStr + "WFState, FlowEnder=" + dbStr + "FlowEnder, FlowEndNode=" + dbStr + "FlowEndNode, FlowEndNodeName=" + dbStr + "FlowEndNodeName WHERE OID=" + dbStr + "OID";
 		ps.Add("WFState", WFState.ReturnSta.getValue());
 		ps.Add("FlowEnder", WebUser.getNo(), false);
 		ps.Add("FlowEndNode", ReturnToNode.getNodeID());
+		ps.Add("FlowEndNodeName", ReturnToNode.getName());
 		ps.Add("OID", this.WorkID);
 		DBAccess.RunSQL(ps);
 

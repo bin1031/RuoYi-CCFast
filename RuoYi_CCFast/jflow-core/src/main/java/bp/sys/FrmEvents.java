@@ -127,16 +127,23 @@ public class FrmEvents extends EntitiesMyPK
 		doc = doc.replace("@WebUser.Name", WebUser.getName());
 		doc = doc.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
 		doc = doc.replace("@WebUser.DeptNo", WebUser.getDeptNo());
+		doc = doc.replace("@WebUser.Token", WebUser.getToken());
 		doc = doc.replace("@FK_Node", nev.getFrmID().replace("ND", ""));
 		doc = doc.replace("@FrmID", nev.getFrmID());
 		doc = doc.replace("@FK_MapData", nev.getFrmID());
 		doc = doc.replace("@RDT", DataType.getCurrentDateTime());
+		if(en.getPK().equals("No")){
+			doc = doc.replace("@WorkID", en.GetValStrByKey("No"));
+			doc = doc.replace("@No", en.GetValStrByKey("No"));
+		}else{
+			doc = doc.replace("@WorkID", en.GetValStrByKey("OID", "@WorkID"));
+			doc = doc.replace("@OID", en.GetValStrByKey("OID", "@WorkID"));
+			GenerWorkFlow gwf=new GenerWorkFlow();
+			gwf.setWorkID(Integer.parseInt(en.GetValStrByKey("OID")));
+			if(gwf.RetrieveFromDBSources() == 1)
+				doc = doc.replace("@PWorkID", String.valueOf(gwf.getPWorkID()));
+		}
 
-		doc = doc.replace("@WorkID", en.GetValStrByKey("OID", "@WorkID"));
-		GenerWorkFlow gwf=new GenerWorkFlow();
-		gwf.setWorkID(Integer.parseInt(en.GetValStrByKey("OID")));
-		if(gwf.RetrieveFromDBSources() == 1)
-			doc = doc.replace("@PWorkID", String.valueOf(gwf.getPWorkID()));
 		doc = doc.replace("@WebUser.OrgNo", WebUser.getOrgNo());
 
 		if (doc.contains("@") == true)
@@ -320,7 +327,14 @@ public class FrmEvents extends EntitiesMyPK
 				}
 				catch (RuntimeException ex)
 				{
-					throw new RuntimeException(nev.MsgError(en) + ",执行的SQL:"+doc+",异常信息:" + ex.getMessage());
+					String msg = nev.MsgError(en);
+					if(DataType.IsNullOrEmpty(msg)) msg="";
+
+					String message = ex.getMessage();
+					if(message.contains("异常信息"))
+						message = message.substring(message.indexOf("异常信息:")+"异常信息:".length());
+					Log.DefaultLogWriteLineError(ex.getMessage());
+					throw new RuntimeException(msg + " 异常信息:" + message);
 				}
 			case URLOfSelf:
 				Object tempVar2 = doc;
@@ -598,6 +612,8 @@ public class FrmEvents extends EntitiesMyPK
 					if (DataType.IsNullOrEmpty(postDoc) == true)
 						postDoc = en.ToJson();
 
+					if(urlExt.contains("?") ==false)
+						urlExt = urlExt+"?1=1";
 					//保障数据的安全问题.
 					if (urlExt.contains("Token=") == false)
 						urlExt += "&Token=" + WebUser.getToken() + "&UserNo=" + WebUser.getNo();

@@ -16,6 +16,7 @@ import bp.difference.handler.CommonFileUtils;
 import bp.en.*;
 import bp.en.Map;
 import bp.port.Emp;
+import bp.pub.PubClass;
 import bp.sys.*;
 import bp.sys.frmui.MapAttrDT;
 import bp.tools.DateUtils;
@@ -339,7 +340,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         //获取当前流程开始节点的表单
         String frmID =nd.getNodeFrmID();
         //复制明细,附件
-        bp.ccbill.Dev2Interface.CopyDtlOrFrmAthData(md.getFrmID(),String.valueOf(this.getWorkID()),frmID,String.valueOf(workid));
+        bp.ccbill.Dev2Interface.CopyDtlOrFrmAthData(md.getFrmID(),String.valueOf(this.getWorkID()),frmID,String.valueOf(workid),true);
 
 
         //写日志.
@@ -1197,7 +1198,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         Attrs attrs = rpt.getEnMap().getAttrs();
 
         try {
-            Hashtable ht = this.GetMainTableHT();
+            Hashtable ht = PubClass.GetMainTableHT();
             for (Object item : ht.keySet()) {
                 if (item == null)
                     continue;
@@ -1230,7 +1231,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
     public final String MyBill_Submit() throws Exception {
         //执行保存.
         GEEntityOID rpt = new GEEntityOID(this.getFrmID(), this.getWorkID());
-        Hashtable ht = GetMainTableHT();
+        Hashtable ht = PubClass.GetMainTableHT();
         for (Object item : ht.keySet()) {
             if (item == null)
                 continue;
@@ -1272,7 +1273,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
     public String MyBill_UnSend() throws Exception {
         //执行保存.
         GEEntityOID rpt = new GEEntityOID(this.getFrmID(), this.getWorkID());
-        Hashtable ht = GetMainTableHT();
+        Hashtable ht = PubClass.GetMainTableHT();
         for (Object item : ht.keySet())
         {
             rpt.SetValByKey((String) item, ht.get(item));
@@ -1602,7 +1603,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
     public String MyBill_UnSubmit() throws Exception {
         //执行保存.
         GEEntityOID rpt = new GEEntityOID(this.getFrmID(), this.getWorkID());
-        Hashtable ht = GetMainTableHT();
+        Hashtable ht = PubClass.GetMainTableHT();
         for (Object item : ht.keySet())
         {
             rpt.SetValByKey(item.toString(), ht.get(item));
@@ -1930,7 +1931,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
     public String MyBill_CheckSubmit() throws Exception {
         //执行保存.
         GEEntityOID rpt = new GEEntityOID(this.getFrmID(), this.getWorkID());
-        Hashtable ht = GetMainTableHT();
+        Hashtable ht = PubClass.GetMainTableHT();
         for (Object item : ht.keySet())
         {
             rpt.SetValByKey(item.toString(), ht.get(item));
@@ -1947,8 +1948,8 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
     {
         try
         {
-            Hashtable ht = GetMainTableHT();
-            return bp.ccbill.Dev2Interface.MyEnityNoName_Save(this.getFrmID(),this.getNo(),ht,null,null);
+            Hashtable ht = PubClass.GetMainTableHT();
+            return bp.ccbill.Dev2Interface.MyEntityNoName_Save(this.getFrmID(),this.getNo(),ht,null,null);
         }
         catch (Exception ex)
         {
@@ -1966,7 +1967,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         MapData md = new MapData(this.getFrmID());
         GEEntityOID rpt = new GEEntityOID(this.getFrmID(), this.getWorkID());
         //rpt = BP.Pub.PubClass.CopyFromRequest(rpt) as GEEntity;
-        Hashtable ht = GetMainTableHT();
+        Hashtable ht = PubClass.GetMainTableHT();
         for (Object item : ht.keySet()) {
             if (item == null)
                 continue;
@@ -2160,7 +2161,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         GEEntityOID rpt = new GEEntityOID(this.getFrmID(), this.getWorkID());
         //rpt = BP.Pub.PubClass.CopyFromRequest(rpt) as GEEntity;
 
-        Hashtable ht = GetMainTableHT();
+        Hashtable ht = PubClass.GetMainTableHT();
         for (Object item : ht.keySet())
         {
             rpt.SetValByKey(item.toString(), ht.get(item));
@@ -2184,7 +2185,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         GEEntityOID rpt = new GEEntityOID(this.getFrmID(), this.getWorkID());
         //rpt = BP.Pub.PubClass.CopyFromRequest(rpt) as GEEntity;
 
-        Hashtable ht = GetMainTableHT();
+        Hashtable ht = PubClass.GetMainTableHT();
         for (Object item : ht.keySet())
         {
             rpt.SetValByKey(item.toString(), ht.get(item));
@@ -2217,34 +2218,6 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         qo.AddWhere("BillState", " != ", 0);
         qo.DoQuery();
         return bp.tools.Json.ToJson(rpts.ToDataTableField("dt"));
-    }
-
-    private Hashtable GetMainTableHT() throws Exception {
-        Hashtable htMain = new Hashtable();
-        for (String key : ContextHolderUtils.getRequest().getParameterMap().keySet()) {
-            if (key == null) {
-                continue;
-            }
-
-            String myKey = key;
-            String val = ContextHolderUtils.getRequest().getParameter(key);
-            myKey = myKey.replace("TB_", "");
-            myKey = myKey.replace("DDL_", "");
-            myKey = myKey.replace("CB_", "");
-            myKey = myKey.replace("RB_", "");
-            try {
-                val = URLDecoder.decode(val, "UTF-8");
-            }catch (RuntimeException e) {
-            }
-
-            if (htMain.containsKey(myKey) == true) {
-                htMain.put(myKey, val);
-            } else {
-                htMain.put(myKey, val);
-            }
-        }
-
-        return htMain;
     }
 
     public final String MyBill_SaveAsDraft() throws Exception {
@@ -3039,8 +3012,12 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         //RecJuggle： 数据篡改除外,默认不显示.
         if (rols.GetCountByKey("DBRole", dbRole) == 0 && dbRole.equals("RecJuggle") == false)
             return true;
-
+        if(dbRole.equals("RecDelete") && rols.size() == 1){
+            if(rols.get(0).GetValStringByKey("MarkID").equals("DeleteByFlag"))
+                return true;
+        }
         int num = 0;
+
         for (DBRole rol : rols.ToJavaList())
         {
             if (rol.GetValStringByKey("DBRole").equals(dbRole) == false)

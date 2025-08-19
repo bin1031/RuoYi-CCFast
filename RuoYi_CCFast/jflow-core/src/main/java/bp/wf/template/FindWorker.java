@@ -198,12 +198,18 @@ public class FindWorker
 			}
 
 			this.currWn.getHisNode().WorkID = this.WorkID; //为获取表单ID ( NodeFrmID )提供参数.
+			//如果子线程到子线程
+			Node node = this.currWn.getHisNode();
 			MapDtls dtls = new MapDtls(this.currWn.getHisNode().getNodeFrmID());
 			String msg = null;
+			GenerWorkFlow gwf = this.currWn.getHisGenerWorkFlow();
 			for (MapDtl dtl : dtls.ToJavaList())
 			{
 				try
 				{
+					String dtlRefPKVal = Dev2Interface.GetDtlRefPKVal(gwf.getWorkID(), gwf.getPWorkID(), gwf.getFID(), node.getNodeID(), node.getNodeFrmID(), dtl);
+					if (dtlRefPKVal.equals("0") == true || DataType.IsNullOrEmpty(dtlRefPKVal))
+						dtlRefPKVal = String.valueOf(this.WorkID);
 					String empFild = town.getHisNode().getDeliveryParas();
 					if (DataType.IsNullOrEmpty(empFild))
 					{
@@ -216,7 +222,7 @@ public class FindWorker
 					{
 						ps.SQL = "SELECT " + empFild + ", A.* FROM " + dtl.getPTable() + " A WHERE RefPK=" + dbStr + "OID ORDER BY OID";
 					}
-					ps.Add("OID", this.WorkID);
+					ps.Add("OID", dtlRefPKVal);
 					dt = DBAccess.RunSQLReturnTable(ps);
 					if (dt.Rows.size() == 0)
 					{

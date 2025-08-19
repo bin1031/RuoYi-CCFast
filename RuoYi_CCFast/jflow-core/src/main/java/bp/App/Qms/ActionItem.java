@@ -9,31 +9,6 @@ import bp.en.UAC;
 */
 public class ActionItem extends EntityMyPK
 {
-	///#region 基本属性
-	public final long getWorkIDOf025()
-	{
-		return GetValInt64ByKey("WorkIDOf025");
-	}
-	public final void setWorkIDOf025(long value)
-	{
-		SetValByKey("WorkIDOf025", value);
-	}
-	public final int getPlanSta()
-	{
-		return GetValIntByKey("PlanSta");
-	}
-	public final void setPlanSta(int value)
-	{
-		SetValByKey("PlanSta", value);
-	}
-	public final String getND()
-	{
-		return GetValStringByKey("ND");
-	}
-	public final void setND(String value)
-	{
-		SetValByKey("ND", value);
-	}
 
 	/**
 	 权限控制
@@ -67,35 +42,40 @@ public class ActionItem extends EntityMyPK
 		{
 			return this.get_enMap();
 		}
-		Map map = new Map("QMS_Plan", "计划");
+		Map map = new Map("QMS_ActionItem", "行动项");
 
 		map.AddGroupAttr("基础信息");
 		map.AddMyPK();
+		map.AddTBString("XDXDanHao", null, "业务单号", true, true, 0, 200, 150);
+		map.AddTBString("Dept", null, "部门", true, false, 0, 200, 150);
+		//map.SetPopTree("Dept", GloWF.srcDeptLazily, "0", true, "600px", "800px", "选择部门", "icon-people", false, true);
+		map.AddTBString("DeptT", null, "部门", false, false, 0, 200, 100);
 
-		map.AddTBString("NY", "", "年月", true, true, 0, 200, 100);
+		map.AddTBString("ActionItemDes", null, "行动项描述", true, false, 0, 200, 400, true);
 
-		map.AddTBString("ND", "", "年度", true, true, 0, 200, 100);
-		map.AddTBString("YF", "", "月份", true, true, 0, 200, 100);
+		map.AddTBString("TiChuName", null, "提出者", true, false, 0, 200, 100);
+		//map.SetPopTreeEns("TiChuName", GloWF.srcDeptLazily, "@WebUser.DeptNo", GloWF.srcEmpLazily, GloWF.srcEmpSearchKey, true, "800px", "600px", "负责人", "icon-people", "1", true, true);
+		map.AddTBString("TiChuNameT", null, "提出者", false, false, 0, 200, 100);
 
-		map.AddDDLSysEnum("PlanSta", 0, "状态", true, false, "PlanSta", "@0=未开始@1=执行中@2=已完成");
-		map.AddTBString("Customer", "", "客户编号", true, true, 0, 200, 100);
-		map.AddTBString("CustomerText", "", "名称", true, true, 0, 200, 100);
-		map.AddDDLEntities("ProType", null, "产品类别", new ProTypes(), false);
-		map.AddTBString("ProTypeT", "", "产品类别名称", false, true, 0, 200, 100);
-		map.AddDDLEntities("Product", null, "产品", new Products(), false);
-		map.AddTBString("ProductT", "", "产品名称", false, true, 0, 200, 100);
-		map.AddDDLEntities("Standard", null, "标准", new Standards(), false);
-		map.AddDDLEntities("StandardItem", null, "条款", new StandardItems(), false);
-		map.AddTBString("CheckerNo", "", "审核人", true, true, 0, 200, 100);
+		map.AddTBString("ZeRenRen", null, "责任人", true, false, 0, 200, 100);
+		//map.SetPopTreeEns("ZeRenRen", GloWF.srcDeptLazily, "@WebUser.DeptNo", GloWF.srcEmpLazily, GloWF.srcEmpSearchKey, true, "800px", "600px", "负责人", "icon-people", "1", true, true);
+		map.AddTBString("ZeRenRenT", null, "责任人", false, false, 0, 200, 100);
 
-		map.AddGroupAttr("系统信息");
-		map.AddTBDateTime("RDT", "", "创建日期", true, true);
-		map.AddTBString("RecNo", "@WebUser.No", "记录人编号", true, true, 0, 200, 100);
-		map.AddTBString("RecName", "@WebUser.Name", "记录人名称", true, true, 0, 200, 100);
-		map.AddTBString("RecDeptNo", "@WebUser.DeptNo", "部门编号", true, true, 0, 200, 100);
-		map.AddTBString("RecDeptName", "@WebUser.DeptName", "部门名称", true, true, 0, 200, 100);
+		map.AddTBDate("TiChuRiQi", "@RDT", "提出日期", true, true);
+		map.AddTBDate("PlanCloseRiQi", "", "预计关闭日期", true, true);
+		map.AddTBDate("CloseRiQi", "", "关闭日期", true, true);
+		map.AddDDLSysEnum("ActionItemSta", 0, "状态", true, true, "ActionItemSta", "@0=进行中@1=完成@2=超期");
+		map.AddTBString("BeiZhu", null, "备注", true, false, 0, 200, 100, true);
+		map.AddTBInt("WorkIDOf030", 0, "审批的WorkID", false, false);
+		map.AddDDLSysEnum("IsFlowSta", 0, "流程是否已发起状态", false, true, "ActionItemSta", "@0=未发起@1=已发起");
 
-		map.AddTBInt("WorkIDOf001", 0, "审批的WorkID", false, false);
+		map.AddDDLSysEnum("ImpCheckSta", 0, "验证状态", true, true, "ImpCheckSta", "@0=验证成功@1=验证失败");
+
+		map.AddTBString("RecNo", "@WebUser.No", "记录人编号", false, false, 0, 200, 100);
+		map.AddTBString("RecName", "@WebUser.Name", "申请人", false, true, 0, 200, 100);
+		map.AddTBString("RecDeptNo", "@WebUser.DeptNo", "申请部门编号", false, true, 0, 200, 100);
+		map.AddTBString("RecDeptName", "@WebUser.DeptName", "部门名称", false, true, 0, 200, 100);
+
 		this.set_enMap(map);
 		return this.get_enMap();
 	}

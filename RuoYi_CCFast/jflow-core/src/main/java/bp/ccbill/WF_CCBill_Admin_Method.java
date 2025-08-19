@@ -223,15 +223,12 @@ public class WF_CCBill_Admin_Method extends bp.difference.handler.DirectoryPageB
 			///#endregion 创建一个流程.
 
 
-			///#region 第2步 把表单导入到流程上去.
+		///#region 第2步 把表单导入到流程上去.
 		//如果是发起流程的方法，就要表单的字段复制到，流程的表单上去.
 		WF_Admin_FoolFormDesigner_ImpExp handlerFrm = new WF_Admin_FoolFormDesigner_ImpExp();
 
 		handlerFrm.Imp_CopyFrm("ND" + Integer.parseInt(flowNo + "01"), this.getFrmID());
-
-
-
-			///#endregion 把表单导入到流程上去.
+		///#endregion 把表单导入到流程上去.
 
 
 			///#region 第3步： 处理流程的业务表单 - 字段增加一个影子字段.
@@ -242,6 +239,31 @@ public class WF_CCBill_Admin_Method extends bp.difference.handler.DirectoryPageB
 		{
 			md.setTableCol( 0); //设置为4列.
 			md.Update();
+		}
+		//给从表增加一个AtPara字段
+		MapDtls mapDtls = md.getMapDtls();
+		MapAttrs attrs = null;
+		for(MapDtl mapDtl : mapDtls.ToJavaList()){
+			attrs = mapDtl.getMapAttrs();
+			if (attrs.contains(mapDtl.getNo() + "_" + GERptAttr.AtPara) == false)
+			{
+				// 父流程 流程编号
+				MapAttr attr = new MapAttr();
+				attr.setFrmID( mapDtl.getNo());
+				attr.setHisEditType(EditType.UnDel);
+				attr.setKeyOfEn(GERptAttr.AtPara);
+				attr.setName("参数"); // 单据编号
+				attr.setMyDataType(DataType.AppString);
+				attr.setUIContralType(UIContralType.TB);
+				attr.setLGType(FieldTypeS.Normal);
+				attr.setUIVisible(false);
+				attr.setUIIsEnable(false);
+				attr.setUIIsLine(false);
+				attr.setMinLen(0);
+				attr.setMaxLen(4000);
+				attr.setIdx(-100);
+				attr.Insert();
+			}
 		}
 
 		//查询出来数据.

@@ -12,6 +12,6 @@ public class EmailTemplate {
     public final static String subject="您有8D业务流程{%s}节点待处理的问题";
 
     public final static String D4Body="您有D3节点待处理的问题请转移至平台处理预计完成时间{%s}";
-    public final static String D3Body="您有D3节点待处理的问题请转移至平台处理预计完成时间{%s}";
+    public final static String D3Body="您有D3节点待处理的问题请转移至平台处理预计完成时间{%s},请点击处理{%s}";
 
 }

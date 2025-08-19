@@ -1045,7 +1045,12 @@ public class MapExt extends EntityMyPK
 				}
 				else
 				{
-					en = new GEEntity(this.getFrmID(), Long.parseLong(oid));
+					try{
+						en = new GEEntity(this.getFrmID(), Long.parseLong(oid));
+					}catch(Exception e){
+						en = new GEEntity(this.getFrmID(), oid);
+					}
+
 				}
 			}
 		}
@@ -1202,7 +1207,12 @@ public class MapExt extends EntityMyPK
 		if (sql.contains("@") == true){
 			if (DataType.IsNullOrEmpty(oid) == false && DataType.IsNumStr(oid))
 			{
-				en = new GEEntity(this.getFrmID(), Long.parseLong(oid));
+				try{
+					en = new GEEntity(this.getFrmID(), Long.parseLong(oid));
+				}catch(Exception e){
+					en = new GEEntity(this.getFrmID(), oid);
+				}
+
 			}
 			sql = DealExp(sql, paras, en);
 		}
@@ -1297,7 +1307,7 @@ public class MapExt extends EntityMyPK
 		String searchKey = "";
 		//如果数据源不包含PageIdx
 		boolean isHavePageIdx = sql.contains("PageIdx");
-
+		sql = DealExp(sql, "", null);
 		if (sql.toLowerCase().indexOf("where") == -1)
 			sql += " WHERE 1=1";
 		if (DataType.IsNullOrEmpty(paras) == false)
@@ -1387,7 +1397,7 @@ public class MapExt extends EntityMyPK
 				}
 			}
 		}
-		sql = DealExp(sql, "", null);
+
 
 		DataTable dt = null;
 		if (DataType.IsNullOrEmpty(this.getDBSrcNo()) == false && this.getDBSrcNo().equals("local") == false)
@@ -1456,8 +1466,10 @@ public class MapExt extends EntityMyPK
 		ds.Tables.add(dt);
 
 		sql = this.getTag3(); //查询的条件
+
 		if(DataType.IsNullOrEmpty(sql)== true)
 			return bp.tools.Json.ToJson(ds);
+		sql = DealExp(sql, "", null);
 		if (sql.toLowerCase().indexOf("where") == -1)
 			sql += " WHERE 1=1";
 		if (DataType.IsNullOrEmpty(paras) == false)
@@ -1543,7 +1555,7 @@ public class MapExt extends EntityMyPK
 				}
 			}
 		}
-		sql = DealExp(sql, "", null);
+
 		int count = 0;
 		if (DataType.IsNullOrEmpty(this.getDBSrcNo()) == false && this.getDBSrcNo().equals("local") == false)
 		{

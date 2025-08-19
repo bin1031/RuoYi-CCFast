@@ -79,7 +79,7 @@ public class CCBill_FlowEvent
 				enJson = geEn.ToJson();
 			}
 			//复制从表附件
-			bp.ccbill.Dev2Interface.CopyDtlOrFrmAthData(flowFrmID,String.valueOf(wn.getHisGenerWorkFlow().getWorkID()),dictFrmID,String.valueOf(refPKVal));
+			bp.ccbill.Dev2Interface.CopyDtlOrFrmAthData(flowFrmID,String.valueOf(wn.getHisGenerWorkFlow().getWorkID()),dictFrmID,String.valueOf(refPKVal),false);
 			//修改实体信息.
 			bp.ccbill.Dev2Interface.WriteTrack(dictFrmID,md.getName(), dictWorkID, bp.ccbill.FrmActionType.FlowBaseData, "流程修改实体数据",enJson, wn.getHisFlow().getNo(), wn.getHisFlow().getName(), wn.getHisNode().getNodeID(), wn.getWorkID());
 
@@ -100,7 +100,19 @@ public class CCBill_FlowEvent
 
 			//创建工作，并copy数据过去.
 			Row row = wn.rptGe.getRow();
-			bp.ccbill.Dev2Interface.SaveBillWork(menu.getFrmID(), wn.getWorkID(), row);
+			MapData md = new MapData(menu.getFrmID());
+			if(md.getEntityType() != EntityType.FrmEntityNoName)
+				bp.ccbill.Dev2Interface.SaveBillWork(menu.getFrmID(), wn.getWorkID(), row);
+			else{
+				GEEntityNoName rpt = new GEEntityNoName(menu.getFrmID());
+				rpt.setNo(String.valueOf(wn.getWorkID()));
+				if(rpt.RetrieveFromDBSources() == 0){
+					rpt.setName(wn.getHisGenerWorkFlow().getTitle());
+					rpt.Insert();
+				}
+				bp.ccbill.Dev2Interface.MyEntityNoName_Save(menu.getFrmID(), String.valueOf(wn.getWorkID()), row,null,null);
+			}
+
 
 			//替换实体名字.
 			if (row.containsKey("DictName") == true)

@@ -1594,6 +1594,11 @@ public class CCFormAPI extends Dev2Interface
 					attachments.Retrieve(FrmAttachmentAttr.FK_MapData, dtl.getNo());
 					return attachments.ToDataTableField("Sys_FrmAttachment");
 				}, "Sys_FrmAttachment"));
+		tasks.add(AsyncTaskHelper.createTrackedTask(() -> {
+			FrmRBs frmRBs = new FrmRBs();
+			frmRBs.Retrieve(FrmAttachmentAttr.FK_MapData, dtl.getNo());
+			return frmRBs.ToDataTableField("Sys_FrmRB");
+		}, "Sys_FrmRB"));
 		long totalStart = System.currentTimeMillis();
 		List<Future<DataTable>> futures = null;
 		boolean hasTimeoutOrCancellation = false;
@@ -1777,6 +1782,9 @@ public class CCFormAPI extends Dev2Interface
 		myds.Tables.add(mainTable);
 
 			///#endregion 把主表数据放入.
+
+
+
 
 
 			///#region  把从表的数据放入.

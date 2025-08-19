@@ -1,6 +1,7 @@
 package bp.wf.httphandler;
 
 import bp.da.*;
+import bp.pub.PubClass;
 import bp.sys.*;
 import bp.tools.AesEncodeUtil;
 import bp.tools.JflowThreadPoolTaskExecutor;
@@ -366,8 +367,11 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
                 return "url@" + hostRun + "WorkOpt/StartGuide_Frms.htm?FK_Flow=" + this.getCurrFlow().getNo()
                         + "&WorkID=" + workid;
             case BySelfUrl: // 按照定义的url.
-                return "url@" + this.getCurrFlow().getStartGuidePara1() + this.getRequestParasOfAll() + "&WorkID="
-                        + workid;
+                String url = this.getCurrFlow().getStartGuidePara1();
+                if(url.contains("?") == false)
+                    url+="?1=1";
+                return "url@" + url + this.getRequestParasOfAll() + "&WorkID="
+                            + workid;
             case BySystemUrlOneEntity:
                 return "url@" + hostRun
                         + "WorkOpt/StartGuide_GuideEntities.htm?StartGuideWay=BySystemUrlOneEntity&WorkID=" + workid
@@ -989,7 +993,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
      */
     public final String MyFlow_StopFlow() {
         try {
-            String str = Dev2Interface.Flow_DoFlowOver(this.getWorkID(), "流程成功结束");
+            String str = Dev2Interface.Flow_DoFlowOver(this.getWorkID(), "流程成功结束",WFState.CompleteByNode);
             if (DataType.IsNullOrEmpty(str) == true) {
                 return "流程成功结束";
             }
@@ -1422,12 +1426,12 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
                 dt.Rows.add(dr);
 
             }
-            if (btnLab.getPreplaceWokerEnable() == true) {
+            if (btnLab.getPreplaceWokerEnable()>0) {
                 /* 预置处理人.. */
                 dr = dt.NewRow();
                 dr.setValue("No", "PreplaceWoker");
                 dr.setValue("Name", btnLab.getPreplaceWokerLab());
-                dr.setValue("Oper", "");
+                dr.setValue("Oper", btnLab.getPreplaceWokerEnable());
                 dt.Rows.add(dr);
 
             }
@@ -2116,32 +2120,6 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
     }
 
     /**
-     * 获取主表的方法.
-     *
-     * @return
-     */
-    private Hashtable<String, String> GetMainTableHT() {
-        Hashtable<String, String> htMain = new Hashtable<>();
-        for (String key : ContextHolderUtils.getRequest().getParameterMap().keySet()) {
-            if (key == null) {
-                continue;
-            }
-            String myKey = key;
-            String val = ContextHolderUtils.getRequest().getParameter(key);
-            myKey = myKey.replace("TB_", "");
-            myKey = myKey.replace("DDL_", "");
-            myKey = myKey.replace("CB_", "");
-            myKey = myKey.replace("RB_", "");
-            try {
-                htMain.put(myKey, URLDecoder.decode(val, "UTF-8"));
-            } catch (UnsupportedEncodingException e) {
-//                throw new RuntimeException(e);
-            }
-        }
-        return htMain;
-    }
-
-    /**
      * 删除流程
      *
      * @return
@@ -2240,7 +2218,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
      */
     public final String Send() throws Exception {
         try {
-            Hashtable ht = this.GetMainTableHT();
+            Hashtable ht = PubClass.GetMainTableHT();
             SendReturnObjs objs = null;
             String msg = "";
 
@@ -2624,7 +2602,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
      */
     public final String Save() {
         try {
-            String str = Dev2Interface.Node_SaveWork(this.getWorkID(), this.GetMainTableHT(), null);
+            String str = Dev2Interface.Node_SaveWork(this.getWorkID(), PubClass.GetMainTableHT(), null);
 
             if (this.getPWorkID() != 0) {
                 // 有可能是，实体调用.
@@ -3035,18 +3013,6 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
             }
 
         }
-        // for (int i = 0; i < forms.size(); i++)
-        // {
-        // if (DataType.IsNullOrEmpty(forms.get(i).ICON) == true)
-        // {
-        // formdt.Rows.get(i).setValue("ICON","icon-doc");
-        // }
-        // else
-        // {
-        // formdt.Rows.get(i).setValue("ICON",forms.get(i).ICON);
-        // }
-        // }
-
         ds.Tables.add(formdt);
         ds.Tables.add(gwf.ToDataTableField("WF_GenerWorkFlow"));
 
@@ -3056,182 +3022,10 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
             return bp.tools.Json.ToJson(ds);
         }
 
-        DataTable dtAlert = new DataTable();
-        dtAlert.TableName = "AlertMsg";
-        dtAlert.Columns.Add("Title", String.class);
-        dtAlert.Columns.Add("Msg", String.class);
-        dtAlert.Columns.Add("URL", String.class);
-        DataRow drMsg = null;
-        String sql = "";
-        int sta = gwf.GetParaInt("HungupSta", 0);
-        switch (gwf.getWFState()) {
-            case Runing:
-                drMsg = dtAlert.NewRow();
-                drMsg.setValue("Title", "挂起信息");
-                if (sta == 2 && gwf.getNodeID() == gwf.GetParaInt("HungupNodeID", 0)) {
-                    drMsg.setValue("Msg", "您的工单在挂起被拒绝，拒绝原因:" + gwf.GetParaString("HungupCheckMsg"));
-                    dtAlert.Rows.add(drMsg);
-                }
-                break;
-            case Hungup:
-                if (sta == -1) {
-                    break;
-                }
-                drMsg = dtAlert.NewRow();
-                drMsg.setValue("Title", "挂起信息");
-                if (sta == 0) {
-                    drMsg.setValue("Msg", "您的工单在挂起状态，等待审批，挂起原因：" + gwf.GetParaString("HungupNote"));
-                }
-
-                if (sta == 1) {
-                    drMsg.setValue("Msg", "您的工单在挂起获得同意.");
-                }
-
-                if (sta == 2) {
-                    drMsg.setValue("Msg", "您的工单在挂起被拒绝，拒绝原因:" + gwf.GetParaString("HungupCheckMsg"));
-                }
-
-                dtAlert.Rows.add(drMsg);
-                break;
-            case AskForReplay: // 返回加签的信息.
-                String mysql = "SELECT Msg,EmpFrom,EmpFromT,RDT FROM ND" + Integer.parseInt(this.getFK_Flow())
-                        + "Track WHERE WorkID=" + this.getWorkID() + " AND " + TrackAttr.ActionType + "="
-                        + ActionType.ForwardAskfor.getValue();
-                DataTable mydt = DBAccess.RunSQLReturnTable(mysql);
-
-                for (DataRow dr : mydt.Rows) {
-                    String msgAskFor = dr.getValue(0).toString();
-                    String worker = dr.getValue(1).toString();
-                    String workerName = dr.getValue(2).toString();
-                    String rdt = dr.getValue(3).toString();
-
-                    drMsg = dtAlert.NewRow();
-                    drMsg.setValue("Title", worker + "," + workerName + "回复信息:");
-                    drMsg.setValue("Msg", DataType.ParseText2Html(msgAskFor) + "<br>" + rdt);
-                    dtAlert.Rows.add(drMsg);
-                }
-                break;
-            case Askfor: // 加签.
-
-                sql = "SELECT * FROM ND" + Integer.parseInt(this.getFK_Flow()) + "Track WHERE WorkID="
-                        + this.getWorkID() + " AND " + TrackAttr.ActionType + "=" + ActionType.AskforHelp.getValue();
-                DataTable dt = DBAccess.RunSQLReturnTable(sql);
-                for (DataRow dr : dt.Rows) {
-                    String msgAskFor = dr.getValue(TrackAttr.Msg).toString();
-                    String worker = dr.getValue(TrackAttr.EmpFrom).toString();
-                    String workerName = dr.getValue(TrackAttr.EmpFromT).toString();
-                    String rdt = dr.getValue(TrackAttr.RDT).toString();
-
-                    drMsg = dtAlert.NewRow();
-                    drMsg.setValue("Title", worker + "," + workerName + "请求加签:");
-                    drMsg.setValue("Msg",
-                            DataType.ParseText2Html(msgAskFor) + "<br>" + rdt
-                                    + "<a href='./WorkOpt/AskForRe.htm?FK_Flow=" + this.getFK_Flow() + "&FK_Node="
-                                    + gwf.getNodeID() + "&WorkID=" + this.getWorkID() + "&FID=" + gwf.getFID()
-                                    + "' >回复加签意见</a> --");
-                    dtAlert.Rows.add(drMsg);
-
-                }
-                break;
-            case ReturnSta:
-                /* 如果工作节点退回了 */
-                Node nd = new Node(this.getFK_Node());
-                ReturnWorks ens = new ReturnWorks();
-                if (nd.getHisRunModel() == RunModel.FL || nd.getHisRunModel() == RunModel.FHL) {
-                    QueryObject qo = new QueryObject(ens);
-                    qo.addLeftBracket();
-                    qo.AddWhere(ReturnWorkAttr.WorkID, this.getWorkID());
-                    qo.addOr();
-                    qo.AddWhere(ReturnWorkAttr.FID, this.getWorkID());
-                    qo.addRightBracket();
-                    qo.addAnd();
-                    qo.AddWhere(ReturnWorkAttr.ReturnToNode, nd.getNodeID());
-                    qo.addOrderBy("RDT");
-                    qo.DoQuery();
-                } else {
-                    ens.Retrieve(ReturnWorkAttr.WorkID, this.getWorkID(), ReturnWorkAttr.ReturnToNode, nd.getNodeID(),
-                            "RDT");
-                }
-
-                String msgInfo = "";
-                for (ReturnWork rw : ens.ToJavaList()) {
-                    if (rw.getReturnToEmp().contains(WebUser.getNo()) == true) {
-                        msgInfo += "来自节点：" + rw.getReturnNodeName() + "@退回人：" + rw.getReturnerName() + "@退回日期："
-                                + rw.getRDT();
-                        msgInfo += "@退回原因：" + rw.getBeiZhu();
-                        msgInfo += "<hr/>";
-                    }
-                }
-
-                msgInfo = msgInfo.replace("@", "<br>");
-                if (DataType.IsNullOrEmpty(msgInfo) == false) {
-                    String str = nd.getReturnAlert();
-                    if (!str.equals("")) {
-                        str = str.replace("~", "'");
-                        str = str.replace("@PWorkID", String.valueOf(this.getWorkID()));
-                        str = str.replace("@PNodeID", String.valueOf(nd.getNodeID()));
-                        str = str.replace("@FK_Node", String.valueOf(nd.getNodeID()));
-
-                        str = str.replace("@PFlowNo", gwf.getFlowNo());
-                        str = str.replace("@FK_Flow", gwf.getFlowNo());
-                        str = str.replace("@PWorkID", String.valueOf(this.getWorkID()));
-
-                        str = str.replace("@WorkID", String.valueOf(this.getWorkID()));
-                        str = str.replace("@OID", String.valueOf(this.getWorkID()));
-
-                        drMsg = dtAlert.NewRow();
-                        drMsg.setValue("Title", "退回信息");
-                        drMsg.setValue("Msg", msgInfo + "\t\n" + str);
-                        dtAlert.Rows.add(drMsg);
-                    } else {
-                        drMsg = dtAlert.NewRow();
-                        drMsg.setValue("Title", "退回信息");
-                        drMsg.setValue("Msg", msgInfo + "\t\n" + str);
-                        dtAlert.Rows.add(drMsg);
-                    }
-                }
-                break;
-            case Shift:
-                /* 判断移交过来的。 */
-                String sqlshift = "SELECT * FROM ND" + Integer.parseInt(this.getFK_Flow())
-                        + "Track WHERE ACTIONTYPE=3 AND WorkID=" + this.getWorkID() + " AND NDFrom='" + gwf.getNodeID()
-                        + "' ORDER BY RDT DESC ";
-                DataTable dtshift = DBAccess.RunSQLReturnTable(sqlshift);
-                String msg = "";
-                if (dtshift.Rows.size() >= 1) {
-                    msg = "";
-                    drMsg = dtAlert.NewRow();
-                    drMsg.setValue("Title", "移交信息");
-                    // msg = "<h3>移交信息 </h3><hr/>";
-                    for (DataRow dr : dtshift.Rows) {
-                        if (dr.getValue(TrackAttr.EmpTo).toString().equals(WebUser.getNo())) {
-                            String empFromT = dr.getValue(TrackAttr.EmpFromT).toString();
-                            String empToT = dr.getValue(TrackAttr.EmpToT).toString();
-                            String msgShift = dr.getValue(TrackAttr.Msg).toString();
-                            String rdt = dr.getValue(TrackAttr.RDT).toString();
-                            if (msgShift.equals("undefined")) {
-                                msgShift = "无";
-                            }
-
-                            msg += "移交人：" + empFromT + "@接受人：" + empToT + "@移交日期：" + rdt;
-                            msg += "@移交原因：" + msgShift;
-                            msg += "<hr/>";
-                        }
-                    }
-
-                    msg = msg.replace("@", "<br>");
-
-                    drMsg.setValue("Msg", msg);
-                    if (!DataType.IsNullOrEmpty(msg)) {
-                        dtAlert.Rows.add(drMsg);
-                    }
-                }
-                break;
-            default:
-                break;
-        }
-        ds.Tables.add(dtAlert);
-
+        //退回消息提示
+        ds.Tables.add(bp.wf.CCFlowAPI.GetFlowAlertMsg(gwf, this.getCurrND(), gwf.getFlowNo(), gwf.getWorkID(), gwf.getFID()));
+        //催办消息提示
+        ds.Tables.add(bp.wf.CCFlowAPI.GetFlowPressMsg(gwf));
         /// #endregion 处理流程-消息提示.
 
         return bp.tools.Json.ToJson(ds);

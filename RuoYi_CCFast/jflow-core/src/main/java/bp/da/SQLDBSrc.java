@@ -27,8 +27,8 @@ public class SQLDBSrc {
         if (mark.equals("DBSrc_SQLSFTable") == true)
         {
             if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
-                return "SELECT No, Name, FK_SFDBSrc as GroupNo FROM Sys_SFTable";
-            return "SELECT No,Name, FK_SFDBSrc as GroupNo FROM Sys_SFTable WHERE OrgNo='" + WebUser.getOrgNo() + "' ";
+                return "SELECT No, Name, FK_SFDBSrc as GroupNo FROM Sys_SFTable WHERE IsPara=0" ;
+            return "SELECT No,Name, FK_SFDBSrc as GroupNo FROM Sys_SFTable WHERE OrgNo='" + WebUser.getOrgNo() + "'  AND IsPara=0 ";
         }
 
         //字典
@@ -122,7 +122,7 @@ public class SQLDBSrc {
         //单实体平铺 PopList 字典表(有参1)
         if (mark.equals("DBSrc_PopList") == true)
         {
-            return "SELECT No,Name FROM Sys_SFTable WHERE No!='Blank' AND CodeStruct=0 ";
+            return "SELECT No,Name FROM Sys_SFTable WHERE No!='Blank' AND CodeStruct=0  AND IsPara=0";
         }
         throw new Exception("err@没有判断的标记:" + mark);
     }

@@ -304,27 +304,19 @@ public class ExecEvent
 
 		//执行消息的发送.
 		PushMsgs pms = wn.getHisNode().getHisPushMsgs();
-		if (pms.size() == 0)
-		{
-			return msg; //如果没有设置消息.
-		}
-
 		//撤销之后.
 		if (doType.equals(EventListNode.UndoneAfter) == true)
 		{
 			AtPara ap = new AtPara(atPara);
 			if (toNodeID == 0)
-			{
 				toNodeID = ap.GetValIntByKey("ToNode", 0);
-			}
 			if (toNodeID == 0)
-			{
 				return msg;
-			}
-
 			Node toNode = new Node(toNodeID);
 			pms = toNode.getHisPushMsgs();
 		}
+		if (pms.size() == 0)
+			return msg; //如果没有设置消息.
 
 		String msgAlert = ""; //生成的提示信息.
 		for (PushMsg item : pms.ToJavaList())

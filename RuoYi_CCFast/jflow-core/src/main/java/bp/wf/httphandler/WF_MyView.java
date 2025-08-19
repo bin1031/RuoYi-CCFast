@@ -236,7 +236,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 
 			GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
 
-			Node nd = new Node(gwf.getNodeID());
+			Node nd = new Node(this.getNodeID());
 
 
 				///#region 根据流程权限控制规则获取可以操作的按钮功能
@@ -378,7 +378,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 			/* 判断是否是分合流？ 从而增加子线程按钮.*/
 			if (gwf.getWFState() == WFState.Runing)
 			{
-				if (nd.getItIsFLHL() == true)
+				if (nd.getItIsFLHL() == true && this.getFID() == 0)
 				{
 					dr = dt.NewRow();
 					dr.setValue("No", "Thread");
@@ -859,10 +859,6 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 			return "err@当前流程已经删除无法查看.";
 		}
 		Node nd = new Node(gwf.getNodeID());
-		/*if (gwf.getWFState() == WFState.Delete)
-		{
-			return "err@当前流程已经删除无法查看.";
-		}*/
 
 		if (gwf.getWFState() == WFState.Blank) {
 			if(gwf.getStarter().equals(WebUser.getNo())){
@@ -873,26 +869,20 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 			return "err@当前流程还没有启动.";
 		}
 
-		/*if (gwf.getWFState() == WFState.Draft)
-		{
-			return "err@当前流程还是草稿.";
-		}*/
-//		if (gwf.getWFState() == WFState.Draft)
-//		{
-//			WF_MyFlow handler = new WF_MyFlow();
-//			handler.isMyView = true;
-//			return handler.MyFlow_Init();
-//		}
 		//是否可以处理当前工作？
 		boolean isCanDoCurrWorker = false;
 
 		if (gwf.getWFState() == WFState.Runing && nd.getItIsStartNode())
 		{
-			//如果开始节点不是当前人员发起的只能查看
+			//如果开始节点不是当前人员发起的只能查看, 但是如果是分六点，子线程已运行了
 			if(gwf.getStarter().equals(WebUser.getNo())){
-				WF_MyFlow handler = new WF_MyFlow();
-				handler.isMyView = true;
-				return handler.MyFlow_Init();
+				if(nd.getHisRunModel() == RunModel.FL && gwf.getTodoEmps().contains(WebUser.getNo()+",")== false){
+
+				}else{
+					WF_MyFlow handler = new WF_MyFlow();
+					handler.isMyView = true;
+					return handler.MyFlow_Init();
+				}
 			}
 
 		}
@@ -910,7 +900,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 			}
 		}
 
-		if (gwf.getFID() == 0 && gwf.getIsOver()==false && gwf.getWFState()!=WFState.Delete && (toDoEmps.contains(";" + WebUser.getNo() + ",") ||(this.getCurrND().getItIsStartNode()&& gwf.getStarter().equals(WebUser.getNo()))) && isReadonly == false)
+		if (gwf.getFID() == 0 && gwf.getIsOver()==false && gwf.getWFState()!=WFState.Delete && toDoEmps.contains(";" + WebUser.getNo() + ",") && isReadonly == false)
 		{
 			WF_MyFlow handler = new WF_MyFlow();
 			handler.isMyView=true;
@@ -1687,6 +1677,13 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 			DataSet ds = new DataSet();
 
 			long workID = this.getWorkID();
+			long fid = this.getFID();
+			//在途，判断当前节点是否为子线程
+			if(this.getCurrND().getItIsSubThread() == false && this.getFID()!=0){
+				workID = this.getFID();
+				fid = 0;
+
+			}
 			if (this.getCurrND().getHisFormType() == NodeFormType.RefOneFrmTree)
 			{
 				MapData md = new MapData(this.getCurrND().getNodeFrmID());
@@ -1724,7 +1721,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 
 			}
 
-			ds = CCFlowAPI.GenerWorkNode(this.getFlowNo(), this.getCurrND(), workID, this.getFID(), WebUser.getNo(), this.getWorkID(), "1", true,"H5");
+			ds = CCFlowAPI.GenerWorkNode(this.getFlowNo(), this.getCurrND(), workID, fid, WebUser.getNo(), this.getWorkID(), "1", true,"H5");
 
 
 				///#region 如果是移动应用就考虑多表单的问题.

@@ -72,7 +72,7 @@ public class ExtAuditPlan extends EntityMyPK
 		map.AddGroupAttr("基础信息");
 		map.AddMyPK();
 
-		map.AddTBString("BillNo", null, "单号", true, true, 0, 200, 100);
+		map.AddTBString("JiHuaDanHao", null, "计划单号", true, true, 0, 200, 100);
 		map.AddTBString("NianDu", "", "年度", true, true, 0, 200, 100);
 		map.AddTBString("SQR", "", "申请人", true, true, 0, 200, 100);
 		map.AddTBString("SQDept", "", "申请人部门", true, true, 0, 200, 100);
@@ -81,6 +81,7 @@ public class ExtAuditPlan extends EntityMyPK
 		map.AddTBString("ShenHeBiaoZhun", "", "审核标准", true, true, 0, 200, 100);
 		map.AddTBString("ChanPinLeiXing", "", "产品类型", true, true, 0, 200, 100);
 		map.AddTBString("TuiJianXiangMu", "", "推荐项目", true, true, 0, 200, 100);
+		map.AddTBDateTime("YuJiShenHeShiJian", "", "预计审核时间", false, true);
 		map.AddDDLSysEnum("WaiShenShenHeDiDian", 0, "审核地点", true, true, "WFState", "@0=富赛@1=西威");
 		map.AddDDLSysEnum("WFState", 0, "流程状态", true, false, "WFState", "@1=草稿@2=运行中@3=已审批");
 		map.AddDDLSysEnum("PlanSta", 0, "计划任务状态", true, false, "PlanSta", "@0=未开始@1=进行中@2=已完成@3=变更中@4=已作废");

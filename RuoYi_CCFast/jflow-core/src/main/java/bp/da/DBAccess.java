@@ -3837,6 +3837,15 @@ public class DBAccess {
 		switch (SystemConfig.getAppCenterDBType()) {
 			case Oracle:
 			case DM:
+				//判断是否有索引
+				sql="SELECT index_name FROM user_indexes WHERE table_name = '"+table+"';";
+				DataTable dt = DBAccess.RunSQLReturnTable(sql);
+				if(dt.Rows.size()!=0){
+					String indexName = dt.Rows.get(0).getValue(0).toString();
+					DBAccess.RunSQL("DROP INDEX "+indexName);
+				}
+				sql = "ALTER TABLE " + table + " MODIFY (" + fieldName + "  BIGINT)";
+				break;
 			case MSSQL:
 			case GBASE8CByOracle:
 				//判断是否有索引
@@ -3845,7 +3854,7 @@ public class DBAccess {
 						" INNER JOIN  sys.columns c ON ic.object_id = c.object_id AND ic.column_id = c.column_id " +
 						" WHERE  i.object_id = OBJECT_ID('"+table+"')   AND c.name = '"+fieldName+"'" +
 						" ORDER BY  i.name, ic.key_ordinal";
-				DataTable dt = DBAccess.RunSQLReturnTable(sql);
+				dt = DBAccess.RunSQLReturnTable(sql);
 				if(dt.Rows.size()!=0){
 					String indexName = dt.Rows.get(0).getValue(0).toString();
 					DBAccess.RunSQL("DROP INDEX "+indexName+" ON "+table);

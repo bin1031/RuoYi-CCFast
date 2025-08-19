@@ -2168,7 +2168,10 @@ aaa	 @return
 			return "请先填写表单";
 		}
 		String fileName = DBAccess.GenerGUID() + ".xlsx";
-
+		FrmType ft = md.getHisFrmType();
+		if(ft==FrmType.VSTOForWord){
+			fileName = DBAccess.GenerGUID() + ".docx";
+		}
 		String frmVSTOTemplateFilePath = SystemConfig.getPathOfTemp() + "" + fileName;
 		DataType.getFileByBytes(bytes.argvalue,frmVSTOTemplateFilePath);
 		return frmVSTOTemplateFilePath;
@@ -4471,12 +4474,12 @@ aaa	 @return
 		if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase) {
 			//获取SQL的字段
 			//获取 from 的位置
-			sql = sql.replace(" ", "");
 			if(sql.startsWith("\n"))
 				sql = sql.replace("\n","");
-			int index = sql.toUpperCase().indexOf("FROM");
+			int index = sql.toUpperCase().indexOf(" FROM ");
 			int indexAs = 0;
 			sql = sql.substring(6, index);
+			sql = sql.replace(" ", "");
 			String[] keys = sql.split("[,]", -1);
 			for (String key : keys) {
 				String realkey = key.replace("Case", "").replace("case", "").replace("CASE", "");
@@ -4507,12 +4510,13 @@ aaa	 @return
 		if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase) {
 			//获取SQL的字段
 			//获取 from 的位置
-			sql = sql.replace(" ", "");
+
 			if(sql.startsWith("\n"))
 				sql = sql.replace("\n","");
-			int index = sql.toUpperCase().indexOf("FROM");
+			int index = sql.toUpperCase().indexOf(" FROM ");
 			int indexAs = 0;
 			sql = sql.substring(6, index);
+			sql = sql.replace(" ", ""); //2025-08-01 yln 修改原因字段中含有From时，截取有问题，空格需要替换From后再修改
 			String[] keys = sql.split("[,]", -1);
 			for (String key : keys) {
 				String realkey = key.replace("Case", "").replace("case", "").replace("CASE", "");
