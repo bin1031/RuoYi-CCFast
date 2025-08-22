@@ -84,6 +84,397 @@ public abstract class Entities extends ArrayList<Entity> implements Serializable
         return qo.DoQuery();
     }
 
+    /**
+     * 分页查询 - 支持多种数据库类型（返回完整分页信息）
+     * 
+     * @param pageIndex 页码，从1开始
+     * @param pageSize 每页记录数
+     * @param orderBy 排序字段
+     * @return 分页查询结果，包含数据和分页信息
+     * @throws Exception
+     */
+    public PageResult RetrieveByPageWithInfo(int pageIndex, int pageSize, String orderBy) throws Exception {
+        return RetrieveByPageWithInfo(null, null, pageIndex, pageSize, orderBy);
+    }
+
+    /**
+     * 分页查询 - 支持多种数据库类型（兼容老方法，只返回记录数）
+     * 
+     * @param pageIndex 页码，从1开始
+     * @param pageSize 每页记录数
+     * @param orderBy 排序字段
+     * @return 查询到的记录数
+     * @throws Exception
+     */
+    public int RetrieveByPage(int pageIndex, int pageSize, String orderBy) throws Exception {
+        return RetrieveByPage(null, null, pageIndex, pageSize, orderBy);
+    }
+
+    /**
+     * 分页查询 - 支持多种数据库类型，带条件（返回完整分页信息）
+     * 
+     * @param whereAttr 条件字段
+     * @param whereVal 条件值
+     * @param pageIndex 页码，从1开始
+     * @param pageSize 每页记录数
+     * @param orderBy 排序字段
+     * @return 分页查询结果，包含数据和分页信息
+     * @throws Exception
+     */
+    public PageResult RetrieveByPageWithInfo(String whereAttr, Object whereVal, int pageIndex, int pageSize, String orderBy) throws Exception {
+        // 先获取总记录数
+        int totalCount;
+        if (whereAttr != null && whereVal != null) {
+            totalCount = GetTotalCount(whereAttr, whereVal);
+        } else {
+            totalCount = GetTotalCount();
+        }
+
+        // 执行分页查询
+        int currentPageCount = RetrieveByPage(whereAttr, whereVal, pageIndex, pageSize, orderBy);
+        
+        // 创建一个当前数据的副本
+        Entities currentPageData = this.CreateInstance();
+        currentPageData.AddEntities(this);
+        
+        return new PageResult(currentPageData, pageIndex, pageSize, totalCount);
+    }
+
+    /**
+     * 分页查询 - 支持多种数据库类型，带条件（兼容老方法，只返回记录数）
+     * 
+     * @param whereAttr 条件字段
+     * @param whereVal 条件值
+     * @param pageIndex 页码，从1开始
+     * @param pageSize 每页记录数
+     * @param orderBy 排序字段
+     * @return 查询到的记录数
+     * @throws Exception
+     */
+    public int RetrieveByPage(String whereAttr, Object whereVal, int pageIndex, int pageSize, String orderBy) throws Exception {
+        Entity en = this.getNewEntity();
+        String tableName = en.getEnMap().getPhysicsTable();
+        String primaryKey = en.getPK();
+        
+        // 计算偏移量
+        int offset = (pageIndex - 1) * pageSize;
+        
+        // 构建基础SQL
+        String selectFields = "*";
+        String whereClause = "";
+        Paras paras = new Paras();
+        
+        // 添加条件
+        if (whereAttr != null && whereVal != null) {
+            whereClause = " WHERE " + whereAttr + " = " + en.getHisDBVarStr() + "p1";
+            paras.Add("p1", whereVal);
+        }
+        
+        // 根据数据库类型构建分页SQL
+        String sql = buildPageSQL(tableName, selectFields, whereClause, orderBy, offset, pageSize, primaryKey);
+        
+        DataTable dt;
+        if (paras.size() > 0) {
+            paras.SQL = sql;
+            dt = DBAccess.RunSQLReturnTable(paras);
+        } else {
+            dt = DBAccess.RunSQLReturnTable(sql);
+        }
+        
+        // 清空当前集合并填充数据
+        this.clear();
+        this.InitCollectionByTable(dt);
+        
+        return this.size();
+    }
+
+    /**
+     * 分页模糊查询 - 支持多字段模糊搜索（返回完整分页信息）
+     * 
+     * @param keyword 搜索关键词
+     * @param searchAttrs 搜索字段数组，为null时搜索所有可搜索字段
+     * @param pageIndex 页码，从1开始
+     * @param pageSize 每页记录数
+     * @param orderBy 排序字段
+     * @return 分页查询结果，包含数据和分页信息
+     * @throws Exception
+     */
+    public PageResult RetrieveLikeByPageWithInfo(String keyword, String[] searchAttrs, int pageIndex, int pageSize, String orderBy) throws Exception {
+        // 先获取总记录数
+        int totalCount = GetLikeTotalCount(keyword, searchAttrs);
+
+        // 执行分页查询
+        int currentPageCount = RetrieveLikeByPage(keyword, searchAttrs, pageIndex, pageSize, orderBy);
+        
+        // 创建一个当前数据的副本
+        Entities currentPageData = this.CreateInstance();
+        currentPageData.AddEntities(this);
+        
+        return new PageResult(currentPageData, pageIndex, pageSize, totalCount);
+    }
+
+    /**
+     * 分页模糊查询 - 支持多字段模糊搜索（兼容老方法，只返回记录数）
+     * 
+     * @param keyword 搜索关键词
+     * @param searchAttrs 搜索字段数组，为null时搜索所有可搜索字段
+     * @param pageIndex 页码，从1开始
+     * @param pageSize 每页记录数
+     * @param orderBy 排序字段
+     * @return 查询到的记录数
+     * @throws Exception
+     */
+    public int RetrieveLikeByPage(String keyword, String[] searchAttrs, int pageIndex, int pageSize, String orderBy) throws Exception {
+        Entity en = this.getNewEntity();
+        String tableName = en.getEnMap().getPhysicsTable();
+        String primaryKey = en.getPK();
+        
+        // 计算偏移量
+        int offset = (pageIndex - 1) * pageSize;
+        
+        // 构建搜索条件
+        String whereClause = buildLikeWhere(keyword, searchAttrs, en);
+        
+        // 根据数据库类型构建分页SQL
+        String sql = buildPageSQL(tableName, "*", whereClause, orderBy, offset, pageSize, primaryKey);
+        
+        DataTable dt = DBAccess.RunSQLReturnTable(sql);
+        
+        // 清空当前集合并填充数据
+        this.clear();
+        this.InitCollectionByTable(dt);
+        
+        return this.size();
+    }
+
+    /**
+     * 构建模糊查询WHERE子句
+     */
+    private String buildLikeWhere(String keyword, String[] searchAttrs, Entity en) throws Exception {
+        if (keyword == null || keyword.trim().isEmpty()) {
+            return "";
+        }
+        
+        keyword = "%" + keyword.trim() + "%";
+        StringBuilder whereBuilder = new StringBuilder();
+        whereBuilder.append(" WHERE (");
+        
+        boolean hasCondition = false;
+        
+        // 如果指定了搜索字段，则只搜索这些字段
+        if (searchAttrs != null && searchAttrs.length > 0) {
+            for (String attr : searchAttrs) {
+                if (hasCondition) {
+                    whereBuilder.append(" OR ");
+                }
+                whereBuilder.append(attr).append(" LIKE '").append(keyword).append("'");
+                hasCondition = true;
+            }
+        } else {
+            // 否则搜索所有适合的字段
+            Attrs attrs = en.getEnMap().getAttrs();
+            String pk = en.getPK();
+            
+            // 添加主键搜索（如果不是OID）
+            if (!pk.equals("OID")) {
+                whereBuilder.append(pk).append(" LIKE '").append(keyword).append("'");
+                hasCondition = true;
+            }
+            
+            for (Attr attr : attrs.ToJavaList()) {
+                // 跳过不适合搜索的字段类型
+                if (attr.getUIContralType() == UIContralType.DDL || 
+                    attr.getUIContralType() == UIContralType.CheckBok ||
+                    attr.getKey().equals(pk) ||
+                    attr.getMyDataType() != DataType.AppString ||
+                    attr.getMyFieldType() == FieldType.FK ||
+                    attr.getMyFieldType() == FieldType.RefText) {
+                    continue;
+                }
+                
+                if (hasCondition) {
+                    whereBuilder.append(" OR ");
+                }
+                whereBuilder.append(attr.getKey()).append(" LIKE '").append(keyword).append("'");
+                hasCondition = true;
+            }
+        }
+        
+        whereBuilder.append(")");
+        return hasCondition ? whereBuilder.toString() : "";
+    }
+
+    /**
+     * 根据数据库类型构建分页SQL
+     */
+    private String buildPageSQL(String tableName, String selectFields, String whereClause, String orderBy, int offset, int pageSize, String primaryKey) throws Exception {
+        DBType dbType = SystemConfig.getAppCenterDBType();
+        StringBuilder sql = new StringBuilder();
+        
+        // 确保有排序字段
+        String orderClause = "";
+        if (orderBy != null && !orderBy.trim().isEmpty()) {
+            orderClause = " ORDER BY " + orderBy;
+        } else {
+            orderClause = " ORDER BY " + primaryKey;
+        }
+        
+        switch (dbType) {
+            case MySQL:
+            case GBASE8CByMySQL:
+                // MySQL LIMIT语法
+                sql.append("SELECT ").append(selectFields)
+                   .append(" FROM ").append(tableName)
+                   .append(whereClause)
+                   .append(orderClause)
+                   .append(" LIMIT ").append(offset).append(", ").append(pageSize);
+                break;
+                
+            case PostgreSQL:
+            case HGDB:
+            case KingBaseR3:
+            case KingBaseR6:
+            case KingBaseR8:
+                // PostgreSQL LIMIT OFFSET语法
+                sql.append("SELECT ").append(selectFields)
+                   .append(" FROM ").append(tableName)
+                   .append(whereClause)
+                   .append(orderClause)
+                   .append(" LIMIT ").append(pageSize)
+                   .append(" OFFSET ").append(offset);
+                break;
+                
+            case Oracle:
+            case GBASE8CByOracle:
+            case GBASE8A:
+                // Oracle ROWNUM分页（12c之前）或OFFSET FETCH（12c+）
+                if (offset == 0) {
+                    // 第一页，使用简单ROWNUM
+                    sql.append("SELECT * FROM (")
+                       .append("SELECT ").append(selectFields)
+                       .append(" FROM ").append(tableName)
+                       .append(whereClause)
+                       .append(orderClause)
+                       .append(") WHERE ROWNUM <= ").append(pageSize);
+                } else {
+                    // 其他页，使用嵌套查询
+                    sql.append("SELECT * FROM (")
+                       .append("SELECT A.*, ROWNUM RN FROM (")
+                       .append("SELECT ").append(selectFields)
+                       .append(" FROM ").append(tableName)
+                       .append(whereClause)
+                       .append(orderClause)
+                       .append(") A WHERE ROWNUM <= ").append(offset + pageSize)
+                       .append(") WHERE RN > ").append(offset);
+                }
+                break;
+                
+            case MSSQL:
+                // SQL Server OFFSET FETCH语法（2012+）
+                sql.append("SELECT ").append(selectFields)
+                   .append(" FROM ").append(tableName)
+                   .append(whereClause)
+                   .append(orderClause)
+                   .append(" OFFSET ").append(offset).append(" ROWS")
+                   .append(" FETCH NEXT ").append(pageSize).append(" ROWS ONLY");
+                break;
+                
+            case DM:
+            case UX:
+                // 达梦和优炫支持LIMIT语法
+                sql.append("SELECT ").append(selectFields)
+                   .append(" FROM ").append(tableName)
+                   .append(whereClause)
+                   .append(orderClause)
+                   .append(" LIMIT ").append(pageSize)
+                   .append(" OFFSET ").append(offset);
+                break;
+                
+            case DB2:
+                // DB2 LIMIT语法
+                sql.append("SELECT ").append(selectFields)
+                   .append(" FROM ").append(tableName)
+                   .append(whereClause)
+                   .append(orderClause)
+                   .append(" LIMIT ").append(pageSize)
+                   .append(" OFFSET ").append(offset);
+                break;
+                
+            default:
+                // 默认使用标准SQL（可能不被所有数据库支持）
+                sql.append("SELECT ").append(selectFields)
+                   .append(" FROM ").append(tableName)
+                   .append(whereClause)
+                   .append(orderClause)
+                   .append(" LIMIT ").append(pageSize)
+                   .append(" OFFSET ").append(offset);
+                break;
+        }
+        
+        return sql.toString();
+    }
+
+    /**
+     * 获取查询总记录数 - 用于分页
+     * 
+     * @return 总记录数
+     * @throws Exception
+     */
+    public int GetTotalCount() throws Exception {
+        Entity en = this.getNewEntity();
+        String sql = "SELECT COUNT(*) FROM " + en.getEnMap().getPhysicsTable();
+        DataTable dt = DBAccess.RunSQLReturnTable(sql);
+        if (dt.Rows.size() > 0) {
+            return Integer.parseInt(dt.Rows.get(0).getValue(0).toString());
+        }
+        return 0;
+    }
+
+    /**
+     * 获取带条件的查询总记录数 - 用于分页
+     * 
+     * @param whereAttr 条件字段
+     * @param whereVal 条件值
+     * @return 总记录数
+     * @throws Exception
+     */
+    public int GetTotalCount(String whereAttr, Object whereVal) throws Exception {
+        Entity en = this.getNewEntity();
+        String sql = "SELECT COUNT(*) FROM " + en.getEnMap().getPhysicsTable() + 
+                    " WHERE " + whereAttr + " = " + en.getHisDBVarStr() + "p1";
+        
+        Paras paras = new Paras();
+        paras.SQL = sql;
+        paras.Add("p1", whereVal);
+        
+        DataTable dt = DBAccess.RunSQLReturnTable(paras);
+        if (dt.Rows.size() > 0) {
+            return Integer.parseInt(dt.Rows.get(0).getValue(0).toString());
+        }
+        return 0;
+    }
+
+    /**
+     * 获取模糊查询的总记录数 - 用于分页
+     * 
+     * @param keyword 搜索关键词
+     * @param searchAttrs 搜索字段数组，为null时搜索所有可搜索字段
+     * @return 总记录数
+     * @throws Exception
+     */
+    public int GetLikeTotalCount(String keyword, String[] searchAttrs) throws Exception {
+        Entity en = this.getNewEntity();
+        String whereClause = buildLikeWhere(keyword, searchAttrs, en);
+        
+        String sql = "SELECT COUNT(*) FROM " + en.getEnMap().getPhysicsTable() + whereClause;
+        
+        DataTable dt = DBAccess.RunSQLReturnTable(sql);
+        if (dt.Rows.size() > 0) {
+            return Integer.parseInt(dt.Rows.get(0).getValue(0).toString());
+        }
+        return 0;
+    }
+
     ///扩展属性
     /**
      * 是不是分级的字典。
@@ -1150,7 +1541,7 @@ public abstract class Entities extends ArrayList<Entity> implements Serializable
     }
 
 
-    public int Retrieve(String key, Object val, String key2, Object val2, String ordery) throws Exception {
+    public int Retrieve(String key, Object val, String key2, Object val2, String orderBy) throws Exception {
         QueryObject qo = new QueryObject(this);
 
         if (SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB) {
@@ -1162,8 +1553,8 @@ public abstract class Entities extends ArrayList<Entity> implements Serializable
             qo.addAnd();
             qo.AddWhere(key2, val2);
         }
-        if (ordery != null) {
-            qo.addOrderBy(ordery);
+        if (orderBy != null) {
+            qo.addOrderBy(orderBy);
         }
         return qo.DoQuery();
     }

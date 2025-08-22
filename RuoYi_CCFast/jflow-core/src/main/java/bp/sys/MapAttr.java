@@ -4,6 +4,7 @@ import bp.da.*;
 import bp.en.*;
 import bp.en.Map;
 import bp.pub.*;
+import bp.sys.frmui.MapAttrDT;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -258,13 +259,17 @@ public class MapAttr extends EntityMyPK
 					case DataType.AppDate:
 						if (Objects.equals(this.getTag(), "1"))
 						{
-							attr.setDefaultVal(DataType.getCurrentDate());
+							MapAttrDT mattrDT = new MapAttrDT();
+							mattrDT.Copy(this.getRow());
+							attr.setDefaultVal(DataType.getCurrentDateByFormart(mattrDT.getFormatText()));
 						}
 						break;
 					case DataType.AppDateTime:
 						if (Objects.equals(this.getTag(), "1"))
 						{
-							attr.setDefaultVal(DataType.getCurrentDate());
+							MapAttrDT mattrDT = new MapAttrDT();
+							mattrDT.Copy(this.getRow());
+							attr.setDefaultVal(DataType.getCurrentDateByFormart(mattrDT.getFormatText()));
 						}
 						break;
 					default:

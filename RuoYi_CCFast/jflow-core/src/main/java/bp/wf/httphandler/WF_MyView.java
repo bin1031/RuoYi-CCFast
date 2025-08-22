@@ -645,40 +645,44 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 			}
 			return "撤销成功";
 		}
-		//获取用户当前所在的节点
-		String currNode = "";
-		switch (DBAccess.getAppCenterDBType())
-		{
-			case Oracle:
-			case DM:
-			case KingBaseR3:
-			case KingBaseR6:
-			case GBASE8CByOracle:
-				currNode = "SELECT FK_Node FROM (SELECT  FK_Node FROM WF_GenerWorkerlist WHERE FK_Emp='" + WebUser.getNo() + "' Order by RDT DESC ) WHERE rownum=1";
-				break;
-			case MySQL:
-			case PostgreSQL:
-			case UX:
-			case HGDB:
-			case GBASE8CByMySQL:
-			case GBASE8A:
-				currNode = "SELECT  FK_Node FROM WF_GenerWorkerlist WHERE FK_Emp='" + WebUser.getNo() + "' Order by RDT DESC LIMIT 1";
-				break;
-			case MSSQL:
-				currNode = "SELECT TOP 1 FK_Node FROM WF_GenerWorkerlist WHERE FK_Emp='" + WebUser.getNo() + "' Order by RDT DESC";
-				break;
-			default:
-				currNode = "SELECT  FK_Node FROM WF_GenerWorkerlist WHERE FK_Emp='" + WebUser.getNo() + "' Order by RDT DESC";
-				break;
+		int unSendToNode = this.GetRequestValInt("UnSendToNode");
+		if(unSendToNode == 0){
+			//获取用户当前所在的节点
+			String currNode = "";
+			switch (DBAccess.getAppCenterDBType())
+			{
+				case Oracle:
+				case DM:
+				case KingBaseR3:
+				case KingBaseR6:
+				case GBASE8CByOracle:
+					currNode = "SELECT FK_Node FROM (SELECT  FK_Node FROM WF_GenerWorkerlist WHERE FK_Emp='" + WebUser.getNo() + "' AND WorkID="+this.getWorkID()+" AND IsPass=1 Order by RDT DESC ) WHERE rownum=1";
+					break;
+				case MySQL:
+				case PostgreSQL:
+				case UX:
+				case HGDB:
+				case GBASE8CByMySQL:
+				case GBASE8A:
+					currNode = "SELECT  FK_Node FROM WF_GenerWorkerlist WHERE FK_Emp='" + WebUser.getNo() + "' AND WorkID="+this.getWorkID()+" AND IsPass=1 Order by RDT DESC LIMIT 1";
+					break;
+				case MSSQL:
+					currNode = "SELECT TOP 1 FK_Node FROM WF_GenerWorkerlist WHERE FK_Emp='" + WebUser.getNo() + "' AND WorkID="+this.getWorkID()+" AND IsPass=1 Order by RDT DESC";
+					break;
+				default:
+					currNode = "SELECT  FK_Node FROM WF_GenerWorkerlist WHERE FK_Emp='" + WebUser.getNo() + "' AND WorkID="+this.getWorkID()+" AND IsPass=1 Order by RDT DESC";
+					break;
+			}
+			unSendToNode = DBAccess.RunSQLReturnValInt(currNode);
 		}
-		String unSendToNode = DBAccess.RunSQLReturnString(currNode);
-		if (DataType.IsNullOrEmpty(unSendToNode) == true)
+
+		if (unSendToNode == 0)
 		{
 			return "err@你没有撤销当前流程的权限";
 		}
 		try
 		{
-			String msg = Dev2Interface.Flow_DoUnSend(this.getFlowNo(), this.getWorkID(), Integer.parseInt(unSendToNode), this.getFID());
+			String msg = Dev2Interface.Flow_DoUnSend(this.getFlowNo(), this.getWorkID(), unSendToNode, this.getFID());
 			//执行撤销催办消息
 			DBAccess.RunSQL("UPDATE Sys_SMS SET IsAlert=1  WHERE MsgType='DoPress' AND WorkID=" + this.getWorkID() + "  AND IsAlert=0");
 			return msg;

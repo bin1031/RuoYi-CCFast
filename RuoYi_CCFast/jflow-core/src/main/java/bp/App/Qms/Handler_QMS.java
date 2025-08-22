@@ -31,6 +31,7 @@ import bp.tools.DateUtils;
 import bp.tools.Json;
 import bp.web.WebUser;
 import bp.wf.Dev2Interface;
+import bp.wf.GenerWorkFlow;
 
 import static bp.tools.EmailToOutLookCalendarUtils.*;
 
@@ -1729,5 +1730,20 @@ public class Handler_QMS extends DirectoryPageBase {
 
 		}
 		return Json.ToJson(dt);
+	}
+	/*
+	*根据WorkID获取流程的所有参与人
+	 */
+	public String getEmps() throws Exception {
+
+		DataTable dt = null;
+		try {
+			String workid = this.GetRequestVal("WorkID");
+			GenerWorkFlow generWorkFlow = new GenerWorkFlow(workid);
+			return generWorkFlow.getEmps();
+		}catch (Exception ex){
+			Log.DebugWriteError("Handler_QMS中getEmps方法："+ex.getMessage());
+			throw ex;
+		}
 	}
 }

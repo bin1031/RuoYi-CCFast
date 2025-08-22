@@ -455,7 +455,7 @@ public class GenerWorkFlowExt extends Entity
 		map.AddTBInt(GenerWorkFlowViewAttr.FID, 0, "FID", false, false);
 		map.AddTBInt(GenerWorkFlowViewAttr.FK_Node, 0, "FK_Node", false, false);
 		map.AddTBString(GenerWorkFlowViewAttr.FK_NY, null, "发起月份", true, true, 0, 100, 10);
-
+		map.AddTBString(GenerWorkFlowViewAttr.Emps, "", "参与人", true, true, 0, 100, 10);
 		//map.AddSearchAttr(GenerWorkFlowViewAttr.FK_Flow);
 		map.AddSearchAttr(GenerWorkFlowViewAttr.WFSta);
 

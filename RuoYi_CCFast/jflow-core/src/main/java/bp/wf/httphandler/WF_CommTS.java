@@ -1287,6 +1287,220 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 	}
 
 	/**
+	 * 分页模糊查询 - 返回完整分页信息
+	 * 前端参数:
+	 * - Keyword: 搜索关键词
+	 * - SearchAttrs: 搜索字段，逗号分隔的字符串
+	 * - PageIndex: 页码(从1开始)
+	 * - PageSize: 每页记录数
+	 * - OrderBy: 排序字段
+	 * @return JSON格式的分页结果
+	 * @throws Exception
+	 */
+	public final String RetrieveLikeByPageWithInfo() throws Exception {
+		String keyword = this.GetRequestVal("Keyword");
+		String searchAttrsStr = this.GetRequestVal("SearchAttrs");
+		String pageIndexStr = this.GetRequestVal("PageIndex");
+		String pageSizeStr = this.GetRequestVal("PageSize");
+		String orderBy = this.GetRequestVal("OrderBy");
+
+		// 参数验证
+		if (DataType.IsNullOrEmpty(pageIndexStr)) {
+			return "err@缺少参数PageIndex";
+		}
+		if (DataType.IsNullOrEmpty(pageSizeStr)) {
+			return "err@缺少参数PageSize";
+		}
+
+		int pageIndex;
+		int pageSize;
+		try {
+			pageIndex = Integer.parseInt(pageIndexStr);
+			pageSize = Integer.parseInt(pageSizeStr);
+		} catch (NumberFormatException e) {
+			return "err@页码或页面大小参数格式错误";
+		}
+
+		if (pageIndex < 1) {
+			pageIndex = 1;
+		}
+		if (pageSize < 1) {
+			pageSize = 10;
+		}
+
+		// 处理搜索字段 - 将逗号分隔的字符串转换为数组
+		String[] searchAttrs = null;
+		if (!DataType.IsNullOrEmpty(searchAttrsStr)) {
+			searchAttrs = searchAttrsStr.split(",");
+			// 去除空白字符
+			for (int i = 0; i < searchAttrs.length; i++) {
+				searchAttrs[i] = searchAttrs[i].trim();
+			}
+		}
+
+		// 根据不同的主键类型处理
+		PageResult pageResult = null;
+		
+		if (this.getPK().equals("No")) {
+			TSEntitiesNoName ens = new TSEntitiesNoName(this.getClassID());
+			pageResult = ens.RetrieveLikeByPageWithInfo(keyword, searchAttrs, pageIndex, pageSize, orderBy);
+		}
+		else if (this.getPK().equals("MyPK")) {
+			TSEntitiesMyPK ens = new TSEntitiesMyPK(this.getClassID());
+			pageResult = ens.RetrieveLikeByPageWithInfo(keyword, searchAttrs, pageIndex, pageSize, orderBy);
+		}
+		else if (this.getPK().equals("OID")) {
+			TSEntitiesOID ens = new TSEntitiesOID(this.getClassID());
+			pageResult = ens.RetrieveLikeByPageWithInfo(keyword, searchAttrs, pageIndex, pageSize, orderBy);
+		}
+		else if (this.getPK().equals("NodeID")) {
+			TSEntitiesNodeID ens = new TSEntitiesNodeID(this.getClassID());
+			pageResult = ens.RetrieveLikeByPageWithInfo(keyword, searchAttrs, pageIndex, pageSize, orderBy);
+		}
+		else if (this.getPK().equals("WorkID")) {
+			TSEntitiesWorkID ens = new TSEntitiesWorkID(this.getClassID());
+			pageResult = ens.RetrieveLikeByPageWithInfo(keyword, searchAttrs, pageIndex, pageSize, orderBy);
+		}
+		else {
+			return "err@没有判断的主键类型 RetrieveLikeByPageWithInfo:" + this.getPK();
+		}
+
+		if (pageResult == null) {
+			return "err@查询失败";
+		}
+
+		// 构建返回的JSON结果
+		JSONObject result = new JSONObject();
+		result.put("PageIndex", pageResult.getPageIndex());
+		result.put("PageSize", pageResult.getPageSize());
+		result.put("TotalCount", pageResult.getTotalCount());
+		result.put("TotalPages", pageResult.getTotalPages());
+		result.put("CurrentPageCount", pageResult.getCurrentPageCount());
+		result.put("HasPrevious", pageResult.isHasPrevious());
+		result.put("HasNext", pageResult.isHasNext());
+		result.put("IsFirstPage", pageResult.isFirstPage());
+		result.put("IsLastPage", pageResult.isLastPage());
+		result.put("StartIndex", pageResult.getStartIndex());
+		result.put("EndIndex", pageResult.getEndIndex());
+		result.put("IsEmpty", pageResult.isEmpty());
+		
+		// 添加数据 - 修复：直接解析JSON字符串为对象
+		Entities data = pageResult.getData();
+		String dataJsonStr = data.ToJson("dt");
+		try {
+			JSONObject dataJson = JSONObject.parseObject(dataJsonStr);
+			result.put("Data", dataJson);
+		} catch (Exception e) {
+			// 如果解析失败，作为字符串返回（向后兼容）
+			result.put("Data", dataJsonStr);
+		}
+
+		return result.toJSONString();
+	}
+
+	/**
+	 * 基本分页查询 - 返回完整分页信息
+	 * 前端参数:
+	 * - WhereAttr: 条件字段(可选)
+	 * - WhereVal: 条件值(可选)
+	 * - PageIndex: 页码(从1开始)
+	 * - PageSize: 每页记录数
+	 * - OrderBy: 排序字段
+	 * @return JSON格式的分页结果
+	 * @throws Exception
+	 */
+	public final String RetrieveByPageWithInfo() throws Exception {
+		String whereAttr = this.GetRequestVal("WhereAttr");
+		String whereVal = this.GetRequestVal("WhereVal");
+		String pageIndexStr = this.GetRequestVal("PageIndex");
+		String pageSizeStr = this.GetRequestVal("PageSize");
+		String orderBy = this.GetRequestVal("OrderBy");
+
+		// 参数验证
+		if (DataType.IsNullOrEmpty(pageIndexStr)) {
+			return "err@缺少参数PageIndex";
+		}
+		if (DataType.IsNullOrEmpty(pageSizeStr)) {
+			return "err@缺少参数PageSize";
+		}
+
+		int pageIndex;
+		int pageSize;
+		try {
+			pageIndex = Integer.parseInt(pageIndexStr);
+			pageSize = Integer.parseInt(pageSizeStr);
+		} catch (NumberFormatException e) {
+			return "err@页码或页面大小参数格式错误";
+		}
+
+		if (pageIndex < 1) {
+			pageIndex = 1;
+		}
+		if (pageSize < 1) {
+			pageSize = 10;
+		}
+
+		// 根据不同的主键类型处理
+		PageResult pageResult = null;
+		
+		if (this.getPK().equals("No")) {
+			TSEntitiesNoName ens = new TSEntitiesNoName(this.getClassID());
+			pageResult = ens.RetrieveByPageWithInfo(whereAttr, whereVal, pageIndex, pageSize, orderBy);
+		}
+		else if (this.getPK().equals("MyPK")) {
+			TSEntitiesMyPK ens = new TSEntitiesMyPK(this.getClassID());
+			pageResult = ens.RetrieveByPageWithInfo(whereAttr, whereVal, pageIndex, pageSize, orderBy);
+		}
+		else if (this.getPK().equals("OID")) {
+			TSEntitiesOID ens = new TSEntitiesOID(this.getClassID());
+			pageResult = ens.RetrieveByPageWithInfo(whereAttr, whereVal, pageIndex, pageSize, orderBy);
+		}
+		else if (this.getPK().equals("NodeID")) {
+			TSEntitiesNodeID ens = new TSEntitiesNodeID(this.getClassID());
+			pageResult = ens.RetrieveByPageWithInfo(whereAttr, whereVal, pageIndex, pageSize, orderBy);
+		}
+		else if (this.getPK().equals("WorkID")) {
+			TSEntitiesWorkID ens = new TSEntitiesWorkID(this.getClassID());
+			pageResult = ens.RetrieveByPageWithInfo(whereAttr, whereVal, pageIndex, pageSize, orderBy);
+		}
+		else {
+			return "err@没有判断的主键类型 RetrieveByPageWithInfo:" + this.getPK();
+		}
+
+		if (pageResult == null) {
+			return "err@查询失败";
+		}
+
+		// 构建返回的JSON结果
+		JSONObject result = new JSONObject();
+		result.put("PageIndex", pageResult.getPageIndex());
+		result.put("PageSize", pageResult.getPageSize());
+		result.put("TotalCount", pageResult.getTotalCount());
+		result.put("TotalPages", pageResult.getTotalPages());
+		result.put("CurrentPageCount", pageResult.getCurrentPageCount());
+		result.put("HasPrevious", pageResult.isHasPrevious());
+		result.put("HasNext", pageResult.isHasNext());
+		result.put("IsFirstPage", pageResult.isFirstPage());
+		result.put("IsLastPage", pageResult.isLastPage());
+		result.put("StartIndex", pageResult.getStartIndex());
+		result.put("EndIndex", pageResult.getEndIndex());
+		result.put("IsEmpty", pageResult.isEmpty());
+		
+		// 添加数据 - 修复：直接解析JSON字符串为对象
+		Entities data = pageResult.getData();
+		String dataJsonStr = data.ToJson("dt");
+		try {
+			JSONObject dataJson = JSONObject.parseObject(dataJsonStr);
+			result.put("Data", dataJson);
+		} catch (Exception e) {
+			// 如果解析失败，作为字符串返回（向后兼容）
+			result.put("Data", dataJsonStr);
+		}
+
+		return result.toJSONString();
+	}
+
+	/**
 	 * 批量更新
 	 * @return
 	 * @throws Exception

@@ -1,5 +1,11 @@
 [
   {
+    "classId": "GPN_ADImp",
+    "pageTitle": "导入广告",
+    "className": "GPN_ADImp",
+    "filePath": "src/App/AD/GPN_ADImp.ts"
+  },
+  {
     "classId": "GPN_Topic",
     "pageTitle": "新建专题",
     "relateEntity": "TS.CCOA.CCInfo.Topic",
@@ -33,6 +39,13 @@
     "filePath": "src/App/CCOA/Notepad/GPN_Notepad.ts"
   },
   {
+    "classId": "GPN_SelectDtls",
+    "pageTitle": "选择子项",
+    "relateEntity": "TS.CG.CGDtl",
+    "className": "GPN_SelectDtls",
+    "filePath": "src/App/CaiGou/GPN_SelectDtls.ts"
+  },
+  {
     "classId": "GPN_Student",
     "pageTitle": "新建学生",
     "relateEntity": "TS.Demo.Student",
@@ -47,22 +60,91 @@
     "filePath": "src/App/Demo/Stock/GPN_Judge.ts"
   },
   {
+    "classId": "GPN_HREmp",
+    "pageTitle": "新建人员",
+    "className": "GPN_HREmp",
+    "filePath": "src/App/HR/Employee/GPN_HREmp.ts"
+  },
+  {
+    "classId": "GPN_HROrg",
+    "pageTitle": "新建组织",
+    "className": "GPN_HROrg",
+    "filePath": "src/App/HR/Organization/GPN_HROrg.ts"
+  },
+  {
+    "classId": "GPN_Daily",
+    "pageTitle": "新建项目",
+    "className": "GPN_Daily",
+    "filePath": "src/App/TA/TSClass/Template/GPN_Daily.ts"
+  },
+  {
+    "classId": "GPN_Section",
+    "pageTitle": "新建固定项目",
+    "className": "GPN_Section",
+    "filePath": "src/App/TA/TSClass/Template/GPN_Section.ts"
+  },
+  {
+    "classId": "GPN_TaskTemplate",
+    "pageTitle": "新建项目模板",
+    "className": "GPN_TaskTemplate",
+    "filePath": "src/App/TA/TSClass/Template/GPN_TaskTemplate.ts"
+  },
+  {
+    "classId": "GPN_TaskTree",
+    "pageTitle": "新建任务树",
+    "className": "GPN_TaskTree",
+    "filePath": "src/App/TA/TSClass/Template/GPN_TaskTree.ts"
+  },
+  {
+    "classId": "GPN_DtlImpContract",
+    "pageTitle": "导入合同",
+    "className": "GPN_DtlImpContract",
+    "filePath": "src/App/YNJT/GPN_DtlImpContract.ts"
+  },
+  {
+    "classId": "GPN_DeptFrms",
+    "pageTitle": "新建部门表单",
+    "relateEntity": "TS.YS.DeptFrm",
+    "className": "GPN_DeptFrms",
+    "filePath": "src/App/YNJT/YS/GPN_DeptFrms.ts"
+  },
+  {
+    "classId": "GPN_NewBatch",
+    "pageTitle": "新建批次号",
+    "relateEntity": "TS.YS.YSBatch",
+    "className": "GPN_NewBatch",
+    "filePath": "src/App/YNJT/YS/GPN_NewBatch.ts"
+  },
+  {
+    "classId": "GPN_NewBatchFrm",
+    "pageTitle": "依据批次创建任务",
+    "relateEntity": "TS.YS.YSBatchFrm",
+    "className": "GPN_NewBatchFrm",
+    "filePath": "src/App/YNJT/YS/GPN_NewBatchFrm.ts"
+  },
+  {
+    "classId": "GPN_NewBatchFrmOneOrg",
+    "pageTitle": "补增组织填报",
+    "className": "GPN_NewBatchFrmOneOrg",
+    "filePath": "src/App/YNJT/YS/GPN_NewBatchFrmOneOrg.ts"
+  },
+  {
     "classId": "GPN_SearchFKEnum",
-    "pageTitle": "",
+    "pageTitle": "新建查询条件",
     "relateEntity": "TS.CCBill.SearchFKEnum",
     "className": "GPN_SearchFKEnum",
     "filePath": "src/CCFast/CCBill/Admin/SearchCond/GPN_SearchFKEnum.ts"
   },
   {
     "classId": "GPN_MapExtMobileSearchCol",
-    "pageTitle": "",
+    "pageTitle": "PC端显示的列",
     "relateEntity": "TS.CCBill.Admin.MapExtMobileSearchCol",
     "className": "GPN_MapExtMobileSearchCol",
     "filePath": "src/CCFast/CCBill/Admin/ShowCol/GPN_MapExtMobileSearchCol.ts"
   },
   {
     "classId": "GPN_MapExtSearchCol",
-    "pageTitle": "",
+    "pageTitle": "PC端显示的列",
     "relateEntity": "TS.CCBill.Admin.MapExtSearchCol",
     "className": "GPN_MapExtSearchCol",
     "filePath": "src/CCFast/CCBill/Admin/ShowCol/GPN_MapExtSearchCol.ts"
@@ -81,58 +163,58 @@
   },
   {
     "classId": "GPN_BillCheckEditFlow",
-    "pageTitle": "",
+    "pageTitle": "编辑流程",
     "className": "GPN_BillCheckEditFlow",
     "filePath": "src/CCFast/CCBill/BillCheck/GPN_BillCheckEditFlow.ts"
   },
   {
     "classId": "GPN_BillCheckSelectedOneFlowStart",
-    "pageTitle": "",
+    "pageTitle": "启动流程",
     "className": "GPN_BillCheckSelectedOneFlowStart",
     "filePath": "src/CCFast/CCBill/BillCheck/GPN_BillCheckSelectedOneFlowStart.ts"
   },
   {
     "classId": "GPN_Collection",
-    "pageTitle": "",
+    "pageTitle": "新建列表组件",
     "relateEntity": "TS.CCBill.Collection",
     "className": "GPN_Collection",
     "filePath": "src/CCFast/CCBill/Collection/GPN_Collection.ts"
   },
   {
     "classId": "GPN_DBList",
-    "pageTitle": "",
+    "pageTitle": "数据源实体",
     "className": "GPN_DBList",
     "filePath": "src/CCFast/CCBill/DBList/GPN_DBList.ts"
   },
   {
     "classId": "GPN_ColRole",
-    "pageTitle": "",
+    "pageTitle": "数据权限规则",
     "className": "GPN_ColRole",
     "filePath": "src/CCFast/CCBill/DBRole/GPN_ColRole.ts"
   },
   {
     "classId": "GPN_DBRole",
-    "pageTitle": "",
+    "pageTitle": "数据权限规则",
     "relateEntity": "TS.CCBill.DBRole",
     "className": "GPN_DBRole",
     "filePath": "src/CCFast/CCBill/DBRole/GPN_DBRole.ts"
   },
   {
     "classId": "GPN_RecReadonly",
-    "pageTitle": "",
+    "pageTitle": "单记录只读规则",
     "relateEntity": "TS.CCBill.RecReadonly",
     "className": "GPN_RecReadonly",
     "filePath": "src/CCFast/CCBill/DBRole/RecReadonly/GPN_RecReadonly.ts"
   },
   {
     "classId": "GPN_BillExportExcel",
-    "pageTitle": "",
+    "pageTitle": "导出",
     "className": "GPN_BillExportExcel",
     "filePath": "src/CCFast/CCBill/GPN_BillExportExcel.ts"
   },
   {
     "classId": "GPN_Method",
-    "pageTitle": "",
+    "pageTitle": "新建实体方法",
     "relateEntity": "TS.CCBill.Method",
     "className": "GPN_Method",
     "filePath": "src/CCFast/CCBill/Method/GPN_Method.ts"
@@ -146,81 +228,81 @@
   },
   {
     "classId": "GPN_BillRecJuggle",
-    "pageTitle": "",
+    "pageTitle": "数据篡改",
     "className": "GPN_BillRecJuggle",
     "filePath": "src/CCFast/CCBill/WorkOpt/GPN_BillRecJuggle.ts"
   },
   {
     "classId": "GPN_BillReturn",
-    "pageTitle": "",
+    "pageTitle": "退回",
     "className": "GPN_BillReturn",
     "filePath": "src/CCFast/CCBill/WorkOpt/GPN_BillReturn.ts"
   },
   {
     "classId": "GPN_GenerNo",
-    "pageTitle": "",
+    "pageTitle": "导出",
     "className": "GPN_GenerNo",
     "filePath": "src/CCFast/CCBill/hooks/GPN_GenerNo.ts"
   },
   {
     "classId": "GPN_Menu",
-    "pageTitle": "",
+    "pageTitle": "新建菜单",
     "relateEntity": "TS.GPM.Menu",
     "className": "GPN_Menu",
     "filePath": "src/CCFast/GPM/CCMenu/GPN_Menu.ts"
   },
   {
     "classId": "GPN_MenuToSystem",
-    "pageTitle": "",
+    "pageTitle": "菜单迁移到其他系统",
     "className": "GPN_MenuToSystem",
     "filePath": "src/CCFast/GPM/GPN_MenuToSystem.ts"
   },
   {
     "classId": "GPN_System",
-    "pageTitle": "",
+    "pageTitle": "新建应用",
     "className": "GPN_System",
     "filePath": "src/CCFast/GPM/GPN_System.ts"
   },
   {
     "classId": "GPN_PCenter",
-    "pageTitle": "",
+    "pageTitle": "新建权限",
     "relateEntity": "TS.GPM.PCenter",
     "className": "GPN_PCenter",
     "filePath": "src/CCFast/GPM/PCenter/GPN_PCenter.ts"
   },
   {
     "classId": "GPN_SelectFlowNo",
-    "pageTitle": "",
+    "pageTitle": "选择流程",
     "className": "GPN_SelectFlowNo",
     "filePath": "src/CCFast/Windows/Admin/GPN_SelectFlowNo.ts"
   },
   {
     "classId": "GPN_SelectFrmID",
-    "pageTitle": "",
+    "pageTitle": "选择表单",
     "className": "GPN_SelectFrmID",
     "filePath": "src/CCFast/Windows/Admin/GPN_SelectFrmID.ts"
   },
   {
     "classId": "GPN_WindowDBSrc",
-    "pageTitle": "",
+    "pageTitle": "数据源向导",
     "className": "GPN_WindowDBSrc",
     "filePath": "src/CCFast/Windows/Admin/GPN_WindowDBSrc.ts"
   },
   {
     "classId": "GPN_WindowFlow",
-    "pageTitle": "",
+    "pageTitle": "流程向导",
     "className": "GPN_WindowFlow",
     "filePath": "src/CCFast/Windows/Admin/GPN_WindowFlow.ts"
   },
   {
     "classId": "GPN_WindowFrm",
-    "pageTitle": "",
+    "pageTitle": "表单(实体&单据)向导",
     "className": "GPN_WindowFrm",
     "filePath": "src/CCFast/Windows/Admin/GPN_WindowFrm.ts"
   },
   {
     "classId": "GPN_Windows",
-    "pageTitle": "",
+    "pageTitle": "新建窗体常规向导",
     "className": "GPN_Windows",
     "filePath": "src/CCFast/Windows/Admin/GPN_Windows.ts"
   },
@@ -232,13 +314,13 @@
   },
   {
     "classId": "GPN_ImpOrg",
-    "pageTitle": "导入组织数据",
+    "pageTitle": "",
     "className": "GPN_ImpOrg",
     "filePath": "src/Portal/GPN_ImpOrg.ts"
   },
   {
     "classId": "GPN_ImpStation",
-    "pageTitle": "导入角色数据",
+    "pageTitle": "",
     "className": "GPN_ImpStation",
     "filePath": "src/Portal/GPN_ImpStation.ts"
   },
@@ -735,13 +817,13 @@
   },
   {
     "classId": "GPN_ChangeDept",
-    "pageTitle": "",
+    "pageTitle": "切换主部门",
     "className": "GPN_ChangeDept",
     "filePath": "src/WF/Admin/Organization/GPN_ChangeDept.ts"
   },
   {
     "classId": "GPN_ChangeParentNo",
-    "pageTitle": "",
+    "pageTitle": "修改上级部门",
     "className": "GPN_ChangeParentNo",
     "filePath": "src/WF/Admin/Organization/GPN_ChangeParentNo.ts"
   },
@@ -762,6 +844,13 @@
     "pageTitle": "新建人员组关联关系",
     "className": "GPN_TeamEmp",
     "filePath": "src/WF/Admin/Organization/GPN_TeamEmp.ts"
+  },
+  {
+    "classId": "GPN_TeamStation",
+    "pageTitle": "创建人员组和角色",
+    "relateEntity": "TS.Port.TeamEmp",
+    "className": "GPN_TeamStation",
+    "filePath": "src/WF/Admin/Organization/GPN_TeamStation.ts"
   },
   {
     "classId": "GPN_DtlImpExcel",

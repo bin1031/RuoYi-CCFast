@@ -98,7 +98,7 @@ public class ProblemTZ extends EntityMyPK
 		map.AddTBString("RepetitionID", null, "关联重复", true, true, 3, 200, 200);
 		map.AddTBString("RepetitionIDT", null, "关联重复T", true, true, 3, 200, 200);
 
-		map.AddTBString("DataCheckSta", null, "验证数据是否有错", true, true, 3, 200, 200);
+		map.AddDDLSysEnum("DataCheckSta", 0, "验证数据是否有错", true, false, "DataCheckSta", "@0=没有问题@1=验证失败");
 
 		map.AddTBString("SQL_WTSort1", null, "1级分类", true, true, 3, 100, 150);
 		map.AddTBString("SQL_WTSort1T", null, "1级分类", true, true, 3, 100, 150);

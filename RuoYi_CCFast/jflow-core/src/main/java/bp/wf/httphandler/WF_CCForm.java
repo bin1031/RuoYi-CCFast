@@ -1096,7 +1096,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         }
         en.SetValByKey("RefPK", this.getRefPKVal());
 
-        en.Insert();
+        en.InsertAsOID(DBAccess.GenerOID(dtl.getPTable()));
         String paras = "";
         String systemPara = "DoType,DoType1,DoMethod,HttpHandlerName,OID,FID,WorkID,PWorkID,RefPKVal,FK_Flow,FK_Node,IsReadonly,EnsName,FK_MapData,";
         for (String str : ContextHolderUtils.getRequest().getParameterMap().keySet()) {

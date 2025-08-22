@@ -1263,7 +1263,11 @@ public class WorkReturn
 				this.ReturnToNode.getTimeLimitHH(), this.ReturnToNode.getTimeLimitMM(), this.ReturnToNode.getTWay());
 
 		// 应完成日期.
-		String sdt =  DataType.SysDateTimeFormat(dtOfShould);
+		String sdt = "";
+		if (this.ReturnToNode.getHisCHWay() == CHWay.None)
+			sdt = "无";
+		else
+			sdt = DataType.SysDateTimeFormat(dtOfShould);
 		// 改变当前待办工作节点
 		gwf.setWFState(WFState.ReturnSta);
 		gwf.setNodeID(this.ReturnToNode.getNodeID());

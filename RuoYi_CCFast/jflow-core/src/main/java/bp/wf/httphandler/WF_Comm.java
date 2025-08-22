@@ -4345,18 +4345,17 @@ aaa	 @return
 				{
 					if (DataType.IsNullOrEmpty(str))
 						continue;
-					if (str.toLowerCase().contains(" as ") == false)
-					{
-						dt.Columns.Add(str.trim());
-						colHt.put(str.trim(), str.trim());
-						continue;
-					}
-					Pattern pattern = Pattern.compile("as", Pattern.CASE_INSENSITIVE);
-					String[] items = pattern.split(str);
+					Pattern asPattern = Pattern.compile("\\s+(?i)as\\s+");
+					String[] items = asPattern.split(str.trim());
 					if (items.length == 2)
 					{
 						colHt.put(items[0].trim(), items[1].trim());
 						dt.Columns.Add(items[1].trim());
+					}
+					else
+					{
+						dt.Columns.Add(str.trim());
+						colHt.put(str.trim(), str.trim());
 					}
 				}
 			}

@@ -13369,6 +13369,10 @@ public class Dev2Interface {
             throw new RuntimeException(e);
         }
 
+        Work work = nd.getHisWork();
+        work.setOID(workid);
+        work.RetrieveFromDBSources();
+
         //设置当前接单是会签的状态.
         gwf.setHuiQianTaskSta(HuiQianTaskSta.HuiQianing); //设置为会签状态.
         if (nd.getHuiQianLeaderRole() == HuiQianLeaderRole.OnlyOne && nd.getTodolistModel() == TodolistModel.TeamupGroupLeader) {
@@ -13431,6 +13435,9 @@ public class Dev2Interface {
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
+
+        //执行会签完成事件
+        String info = "@" + ExecEvent.DoNode(EventListNode.NodeHuiQian, nd, work, null, "");
 
         String str = "";
         if (nd.getTodolistModel() == TodolistModel.TeamupGroupLeader) {
@@ -13524,6 +13531,14 @@ public class Dev2Interface {
         //删除该人员的审核信息
         String sql = "DELETE FROM ND" + Integer.parseInt(gwf.getFlowNo()) + "Track WHERE WorkID = " + gwf.getWorkID() + " AND ActionType = " + ActionType.WorkCheck.getValue() + " AND NDFrom = " + gwf.getNodeID() + " AND NDTo = " + gwf.getNodeID() + " AND EmpFrom = '" + emp + "'";
         DBAccess.RunSQL(sql);
+        //
+        Node nd=new Node(gwf.getNodeID());
+        Work work = nd.getHisWork();
+        work.setOID(workID);
+        work.RetrieveFromDBSources();
+
+         //执行会签删除后的事件
+        String info = "@" + ExecEvent.DoNode(EventListNode.NodeHuiQianDelte, nd, work, null, "");
         return "执行成功.";
     }
 

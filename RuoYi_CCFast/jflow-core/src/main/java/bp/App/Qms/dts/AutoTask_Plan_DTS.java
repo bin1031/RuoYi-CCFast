@@ -48,7 +48,7 @@ public class AutoTask_Plan_DTS {
             bodyMessage ="您本月有过程审核计划需要执行.详细如下：";
             //判断计划中月份是否与当前月份相同，如果相同而且当前是计划中月份1日的情况，发送提醒信息
             if(currentYf.equals(jhNY) && currentDate.equals(jhNY+"-01")){
-                bodyMessage += "\n\n客户名称："+plan.GetValStrByKey("SQL_KeHuT");
+                bodyMessage += "\n\n客户名称：" + plan.GetValStrByKey("SQL_KeHuT");
                 bodyMessage += "\n\n产品类型："+plan.GetValStrByKey("ChanPinLeiXingT");
                 bodyMessage += "\n\n产品机型："+plan.GetValStrByKey("ChanPinJiXing");
                 bodyMessage += "\n\n审核标准："+plan.GetValStrByKey("ShenHeBiaoZhunT");

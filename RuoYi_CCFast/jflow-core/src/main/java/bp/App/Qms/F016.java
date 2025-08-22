@@ -1,8 +1,6 @@
 package bp.App.Qms;
 
-import bp.da.DBAccess;
-import bp.da.DataType;
-import bp.da.Log;
+import bp.da.*;
 import bp.port.Emp;
 import bp.sys.GEDtl;
 import bp.sys.GEDtls;
@@ -179,6 +177,34 @@ public class F016 extends FlowEventBase
 		return "";
 	}
 
+
+	public String ReturnBefore()
+	{
+		try
+		{
+			//退回时判断是否是子线程的退回，如果是判断从表中的是否合格，如果选择了是就不让退回，返回信息提示您已选择了合格，请重新选择。如果否，则正常退回。
+			if (this.getHisNode().getNodeID() == 1605)
+			{
+				//获取子线程主表数据
+				GEEntity en2201 = new GEEntity("ND1607", this.getWorkID());
+				//获取主线程从表数据
+				String sql = "SELECT ShiFouHeGe FROM nd1601pingshenguanlicongbi WHERE FID = "+en2201.GetValStringByKey("FID")+" AND CanJiaRen ='"+en2201.GetValStringByKey("Rec")+"'";
+				DataTable dt = DBAccess.RunSQLReturnTable(sql);
+				for (DataRow dr : dt.Rows) {
+					if (Integer.parseInt(dr.getValue("ShiFouHeGe").toString()) == 0)//0  合格  1 不合格
+					{
+						return "err@该参会人的信息您已选择了合格，请重新选择是否合格后再执行退回操作。";
+					}
+				}
+			}
+		}catch (Exception e){
+			Log.DebugWriteError("F016中ReturnBefore方法:"+e.getMessage());
+			e.printStackTrace();
+			return "@err:F016中ReturnBefore方法报错:"+e.getMessage();
+		}
+
+		return null;
+	}
 	public String ReturnAfter() throws Exception {
 		if (this.getHisNode().getNodeID() == 2202)
 		{

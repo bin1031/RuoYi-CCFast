@@ -211,7 +211,26 @@ public class GZ_CommTS extends DirectoryPageBase{
         }
         return newvals;
     }
-
+    /**
+     * 客户等级处理
+     *
+     * @return
+     * @throws Exception
+     */
+    public String exeCR_Level()
+    {
+        String CR_ID=this.GetRequestVal("CR_ID");  //客户id
+        //获取天眼查有数据的客户，包含合同数量
+        String sql="select ISNULL(sum(CT_Money),0) from lzmispm.dbo.PM_Contract where  CHARINDEX('"+CR_ID+"',CT_FirstSide) >0  ";
+        DataTable table = DBAccess.RunSQLReturnTable(sql);
+        double money=0;
+        if(table.Rows.size()>0){
+            money=Double.parseDouble(table.Rows.get(0).getValue(0).toString());
+            if(money>0)
+            return  "success";
+        }
+        return  "faile";
+    }
     public static void main(String[] args) {
       String a=  getCurrentDateByFormart("YYMMdd");
         System.out.println(a);

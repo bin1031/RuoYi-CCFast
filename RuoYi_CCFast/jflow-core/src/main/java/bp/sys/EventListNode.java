@@ -104,6 +104,11 @@ public class EventListNode
 
 	public static final String NodeHuiQian="NodeHuiQian";
 
+	/***
+	 * 会签移除操作
+	 */
+	public static final String NodeHuiQianDelte="NodeHuiQianDelte";
+
 	public static final String RebackOverFlow="RebackOverFlow";
 
 		///#endregion 节点事件

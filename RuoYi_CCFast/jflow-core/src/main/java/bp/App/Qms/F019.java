@@ -35,6 +35,59 @@ public class F019 extends FlowEventBase
 	// 重写节点运动事件.
 	@Override
 	public String SendWhen()  {
+//		try {
+//			if (this.getHisNode().getNodeID() == 1903) {
+//				//获取19号流程问题流程数据
+//				GEEntity en1903 = new GEEntity("ND1903", this.getWorkID());//问题流程数据
+//				en1903.Retrieve();
+//				String da1 = en1903.GetValStringByKey("Da1");
+//				String da2 = en1903.GetValStringByKey("Da2");
+//				String da3 = en1903.GetValStringByKey("Da3");
+//				String da4 = en1903.GetValStringByKey("Da4");
+//				String da5 = en1903.GetValStringByKey("Da5");
+//				String wen2 = en1903.GetValStringByKey("Wen2");
+//				String wen3 = en1903.GetValStringByKey("Wen3");
+//				String wen4 = en1903.GetValStringByKey("Wen4");
+//				String wen5 = en1903.GetValStringByKey("Wen5");
+//				// 第一优先级：检查问题是否包含答案
+//				if (!DataType.IsNullOrEmpty(wen2) && !wen2.contains(da1)) {
+////					this.SucessInfo = "err@问2必须包含答1的全部内容（\\\"\" + da1 + \"\\\");如果不包含,请点击引用\\\"答1\\\"";
+////					return;
+//
+//					throw new Exception( "err@问2必须包含答1的全部内容（\"" + da1 + "\");如果不包含,请点击引用\"答1\"");
+////							"err@问2必须包含答1的全部内容（\"" + da1 + "\");如果不包含,请点击引用\"答1\"";
+//				} else if (!DataType.IsNullOrEmpty(wen3) && !wen3.contains(da2)) {
+//					return "err@问3必须包含答2的全部内容(\"" + da2 + "\");如果不包含,请点击引用\"答2\"";
+//				} else if (!DataType.IsNullOrEmpty(wen4) && !wen4.contains(da3)) {
+//					return "err@问4必须包含答3的全部内容(\"" + da3 + "\");如果不包含,请点击引用\"答3\"";
+//				} else if (!DataType.IsNullOrEmpty(wen5) && !wen5.contains(da4)) {
+//					return "err@问5必须包含答4的全部内容(\"" + da4 + "\");如果不包含,请点击引用\"答4\"";
+//				}
+//               // 第二优先级：检查必填项是否为空
+//				else if (!DataType.IsNullOrEmpty(da2) && DataType.IsNullOrEmpty(wen2)) {
+//					return "err@答2已填写，问2不能为空，请点击引用\"答1\"";
+//				} else if (!DataType.IsNullOrEmpty(da3) && DataType.IsNullOrEmpty(wen3)) {
+//					return "err@答3已填写，问3不能为空，请点击引用\"答2\"";
+//				} else if (!DataType.IsNullOrEmpty(da4) && DataType.IsNullOrEmpty(wen4)) {
+//					return "err@答4已填写，问4不能为空，请点击引用\"答3\"";
+//				} else if (!DataType.IsNullOrEmpty(da5) && DataType.IsNullOrEmpty(wen5)) {
+//					return "err@答5已填写，问5不能为空，请点击引用\"答4\"";
+//				}
+//               // 第三优先级：检查问题填写后答案是否必填
+//				else if (!DataType.IsNullOrEmpty(wen2) && DataType.IsNullOrEmpty(da2)) {
+//					return "err@问2已填写，答2必填！";
+//				} else if (!DataType.IsNullOrEmpty(wen3) && DataType.IsNullOrEmpty(da3)) {
+//					return "err@问3已填写，答3必填！";
+//				} else if (!DataType.IsNullOrEmpty(wen4) && DataType.IsNullOrEmpty(da4)) {
+//					return "err@问4已填写，答4必填！";
+//				} else if (!DataType.IsNullOrEmpty(wen5) && DataType.IsNullOrEmpty(da5)) {
+//					return "err@问5已填写，答5必填！";
+//				}
+//			}
+//		}catch (Exception e){
+//			Log.DebugWriteError("F019:"+e.getMessage());
+//			return "@err:F019中SendWhen方法报错:"+e.getMessage();
+//		}
 
 		return "";
 	}
@@ -98,45 +151,36 @@ public class F019 extends FlowEventBase
 	public String SaveAfter()  {
 		try
 		{
+			//获取19号流程问题流程数据
 			GEEntity en1901 = new GEEntity("ND1901", this.getWorkID());//问题流程数据
 			en1901.Retrieve();
 			//整个流程都需要更新当前节点处理人，当前节点名称
 			ProblemTZ problemTZ = new ProblemTZ();
 			problemTZ.Retrieve("WorkIDOf019",en1901.GetValStringByKey("OID"));
 			if (this.getHisNode().getNodeID() == 1901){
-				// 获取D1主表数据
-//				GEEntity frm_D1BiaoDan = new GEEntity("Frm_D1BiaoDan", this.getWorkID()); // 主表名
-//				String billNo = frm_D1BiaoDan.GetValStringByKey("BillNo");
-
+                //获取问题台账全部数据
 				ProblemTZs problemTZs = new ProblemTZs();
 				problemTZs.Retrieve("ProblemID", en1901.GetValStringByKey("ProblemID"));
 				//保存后，新建问题台账,先查一下问题台账是否已经存在这个业务单号，如果不存在则新建
-				if(en1901.GetParaInt("FaQiLeiBie")==0){
-
 					if (problemTZs.size() == 0) {
-
 						problemTZ.setMyPK(DBAccess.GenerGUID());
 						problemTZ.Copy(en1901);
 						problemTZ.SetValByKey("WorkIDOf019", this.getWorkID());//是否重复
 						problemTZ.SetValByKey("WTSta", 0); //审批状态
-						problemTZ.SetValByKey("YanZhengSta", 0); //验证状态.
-						problemTZ.SetValByKey("DataCheckSta", 0);//是否有问题
-						problemTZ.SetValByKey("RepeateSta", 0);//是否重复
 						problemTZ.SetValByKey("CaoZuoYuan2", "");//措施责任人
 						problemTZ.SetValByKey("RDT", en1901.GetValStringByKey("SQRQ"));//创建日期
-
+						problemTZ.SetValByKey("NodeName", "创建问题");//当前节点
 						problemTZ.Insert();
 					}else {
+						//更新台账中已有的台账
 						problemTZ.Copy(en1901);
 						problemTZ.SetValByKey("WTSta", 0); //审批状态
-						problemTZ.SetValByKey("YanZhengSta", 0); //验证状态.
-						problemTZ.SetValByKey("DataCheckSta", 0);//是否有问题
-						problemTZ.SetValByKey("RepeateSta", 0);//是否重复
+						problemTZ.SetValByKey("WorkIDOf019", this.getWorkID());//是否重复
 						problemTZ.SetValByKey("CaoZuoYuan2", "");//措施责任人
 						problemTZ.SetValByKey("RDT", en1901.GetValStringByKey("SQRQ"));//创建日期
+						problemTZ.SetValByKey("NodeName", "创建问题");//当前节点
 						problemTZ.Update();
 					}
-				}
 			} else if (this.getHisNode().getNodeID() == 1902){
 				try {
 					GEEntity en1902 = new GEEntity("ND19Rpt", this.getWorkID());

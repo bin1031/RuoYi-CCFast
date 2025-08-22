@@ -74,6 +74,8 @@ public class Task extends EntityMyPK
 
 		map.AddGroupAttr("基础信息");
 		map.AddMyPK();
+		map.AddTBString("TaskID", "", "任务", true, true, 0, 200, 100);
+
 		map.AddTBString("ND", "", "年度", true, true, 0, 200, 100);
 		map.AddTBString("YF", "", "月份", true, true, 0, 200, 100);
 
