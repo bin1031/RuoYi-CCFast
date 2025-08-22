@@ -1,0 +1,7 @@
+var u=(n,e,r)=>new Promise((i,a)=>{var p=t=>{try{o(r.next(t))}catch(s){a(s)}},d=t=>{try{o(r.throw(t))}catch(s){a(s)}},o=t=>t.done?i(t.value):Promise.resolve(t.value).then(p,d);o((r=r.apply(n,e)).next())});import{E as f,U as c,h as m,D as A}from"./entry/index-DvfQ_1dU-1755742809327.js";import{WindowTemplateAttr as l}from"./WindowTemplate-DNxcG6yC.js";import{TabDtls as M}from"./TabDtl-CTzDP9aC.js";import{DtlAttr as T}from"./Dtl-CDpvXC-y.js";import"./vue-DIUZ-5Ar.js";import"./antd-DgRu8-Aq.js";class U extends f{constructor(e){super("TS.CCFast.Windows.Tab"),e&&(this.No=e)}get HisUAC(){const e=new c;return e.IsDelete=!1,e.IsUpdate=!0,e.IsInsert=!1,e}get EnMap(){const e=new m("GPM_WindowTemplate","Tab标签页");return e.AddTBStringPK("No",null,"编号",!0,!0,1,40,200),e.AddTBInt("ColSpan",2,"占的列数",!0,!1),e.SetHelperAlert("ColSpan","画布按照4列划分布局，输入的输在在1=4之间."),e.AddTBString("Name",null,"标题",!0,!1,0,300,20,!0),e.AddTBString("Icon",null,"Icon",!0,!1,0,100,20,!0),e.AddTBString(l.MoreUrl,null,"更多链接",!0,!1,0,300,20,!0),e.SetHelperAlert(l.MoreUrl,`
+    #### 帮助
+    - url链接可以配置外链，以http:// 或者 https:// 开头
+      外链可以为任意互联网地址 - 例如ccflow官网: http://ccflow.org
+    - url链接也可以配置系统内部的链接， 以self://开头
+      系统内部链接可以配置系统工作地址 - 例如打开编号001的流程: self://WF/MyFlow?FK_Flow=001 
+    `),e.AddDDLSysEnum(l.MoreLinkModel,0,"打开方式",!0,!0,l.MoreLinkModel,"@0=新窗口@1=本窗口@2=覆盖新窗口"),e.AddTBString(l.MoreLab,null,"更多标签",!0,!1,0,300,20),e.AddRM_DtlBatch("从表",new M,T.RefPK),this._enMap=e,this._enMap}beforeInsert(){return u(this,null,function*(){return this.No=A.GenerGUID(),Promise.resolve(!0)})}}export{U as Tab};

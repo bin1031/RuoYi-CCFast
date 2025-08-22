@@ -1,0 +1,1 @@
+import{aN as e}from"./entry/index-DvfQ_1dU-1755742809327.js";import{_ as o,$ as t}from"./vue-DIUZ-5Ar.js";const r={};function _(n,a){return t(),o("div")}const c=e(r,[["render",_]]),f=Object.freeze(Object.defineProperty({__proto__:null,default:c},Symbol.toStringTag,{value:"Module"}));export{f as _};
