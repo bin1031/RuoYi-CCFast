@@ -3,7 +3,7 @@
 1. 纯净版: https://vue3.ccbpm.cn 
 1. RuoYi集成版: http://ry.ccbpm.cn QQ群:1047802873
 #### 如何安装？
-- 启动文档:  https://gitee.com/opencc/RuoYi-JFlow/wikis/pages/preview?sort_id=9324287&doc_id=1983176
+- 启动文档:  https://gitee.com/opencc/RuoYi-CCFast/wikis/pages/preview?sort_id=9324287&doc_id=1983176
 - 集成文档： https://docs.qq.com/doc/DT0JZRGFHUk5qc21q
 - 技术文档:  http://doc.ccbpm.cn
 - 视频教程1：https://pan.baidu.com/s/1J2lJSU-IK6KTgpdblKQnSw?pwd=m2x8
