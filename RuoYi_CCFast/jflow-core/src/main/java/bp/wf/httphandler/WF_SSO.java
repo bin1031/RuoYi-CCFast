@@ -3,8 +3,6 @@ package bp.wf.httphandler;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.util.*;
-
-import bp.App.Qms.SignUtill;
 import bp.da.*;
 import bp.difference.SystemConfig;
 import bp.port.Emp;
@@ -196,7 +194,6 @@ public class WF_SSO extends bp.difference.handler.DirectoryPageBase
         String localKey = "DiGuaDiGua,IamCCBPM";
         String signStr = "admin" + "_" + timesNow;
         String signMD5 = MD5Utill.HmacMd5Encode(signStr, localKey);
-        String ssoUlr= SignUtill.getSSOUrl("http://localhost:3000","todoList","","admin");
         System.out.println(signMD5);
     }
 }
