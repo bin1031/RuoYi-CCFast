@@ -2,34 +2,40 @@
 branches: {
   }
 fileChange:
-  /RuoYi_CCFast:
-    newFile: !uuid '2efe2b6167328d47049cc0eaaa4de40fdc2e2d16'
-    oldFile: !uuid '591fd805a6aea698c141c29812cce69f6e750716'
-  /RuoYi_CCFast/jflow-core:
-    newFile: !uuid '733276f80038b5f813bfdf5a83e45c878098264f'
-    oldFile: !uuid '4c8d611d6d2d4b3f36dd1a00803e751eea268bc3'
-  /RuoYi_CCFast/jflow-core/src:
-    newFile: !uuid '42e7f0cd3d26748ebd94f30fc6a1ba3d6cf79ea6'
-    oldFile: !uuid 'bf23c6ff471b319d36095d2d293281502e1f5f54'
-  /RuoYi_CCFast/jflow-core/src/main:
-    newFile: !uuid 'a140d44f23cab029ee0d31b1661fb5dd93d34c3f'
-    oldFile: !uuid 'af59178db94097ec156c21735058f3a31d14fbd3'
-  /RuoYi_CCFast/jflow-core/src/main/java:
-    newFile: !uuid '8559916a6f7f5392c31c6f9609481435cadd60d3'
-    oldFile: !uuid 'ab69297250dfb296704c26192afda2872fbd5c37'
-  /RuoYi_CCFast/jflow-core/src/main/java/bp:
-    newFile: !uuid '4c5195b4536d749ded06fd8bbc0c4725ecb918f3'
-    oldFile: !uuid '574a849c4c05c9f1737d0bdfa421cadd6e2e26eb'
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/wf:
-    newFile: !uuid 'b9c775e8bd7f2277e7d04eafc33ada749f1b8481'
-    oldFile: !uuid '807c4f2b43b7099ebe286f6c1a084418625075cf'
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/wf/httphandler:
-    newFile: !uuid '4aa1a6e7faa261974d4469581a817b194924cafb'
-    oldFile: !uuid '6e53de168097f1eed1ac6cdbc8bce2d323cb14e6'
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/wf/httphandler/WF_SSO.java:
-    newFile: !uuid '76b6caeae3152c413bdb97dd2733f32b18b0edc5'
-    oldFile: !uuid 'b076a9d444a5a38fef55d94f29497856d0faddb0'
-gitCommitId: !uuid '7ac2de16e5ee4ff1256dfee2717dde9222a41f15'
+  /README.md:
+    newFile: !uuid 'd12fd36633df12c70194b057edaee9a29220da6c'
+    oldFile: !uuid '4d80a7a0e4d4ac4a37c0a0f3d711e1704eb2d1bb'
+  /doc:
+    newFile: !uuid '3801a02eef845a7d1ff3066a3e47baf58129b1fa'
+    oldFile: !uuid '8197d05b7e16d903e73ea3799493538ca06d4f1f'
+  /doc/wechat_2025-08-29_175121_779.png:
+    newFile: !uuid '70802db7b59f79ff25d7ec4a14260320cd9936fe'
+    oldFile: null
+  /doc/wechat_2025-08-29_175414_934.png:
+    newFile: !uuid '1febde1a6bd4f29e698d542bd0f662890909a855'
+    oldFile: null
+  /doc/wechat_2025-08-29_175436_143.png:
+    newFile: !uuid '367eeeb62fde660ed3c8ce4cf24e0d1333d4e3e5'
+    oldFile: null
+  /doc/wechat_2025-08-29_175502_443.png:
+    newFile: !uuid '4dce1fff4488e959831f7ab129f3520594e0a703'
+    oldFile: null
+  /doc/wechat_2025-08-29_175516_595.png:
+    newFile: !uuid '87f1dd8faafe41bd7cc0eb3699582be42f650ad5'
+    oldFile: null
+  /doc/wechat_2025-08-29_175745_924.png:
+    newFile: !uuid 'd5fd55c2999245cca4d1850812afc4ec82ea23b4'
+    oldFile: null
+  /doc/wechat_2025-08-29_175937_612.png:
+    newFile: !uuid 'e89f1eea4ef26ddb763aa8662b81593f62717c4f'
+    oldFile: null
+  /doc/wechat_2025-08-29_175943_913.png:
+    newFile: !uuid '43b782cf19ac003c6d42bba0c274384c205cdacb'
+    oldFile: null
+  /doc/wechat_2025-08-29_175950_709.png:
+    newFile: !uuid 'c233e9dcbf1aee648cfef4230ffb299641904e83'
+    oldFile: null
+gitCommitId: !uuid 'e076763dcf9b840654b1053e07cffe143ceeb9aa'
 renames: {
   }
-revisionId: 534
+revisionId: 535
