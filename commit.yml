@@ -3,96 +3,102 @@ branches: {
   }
 fileChange:
   /RuoYi_CCFast:
-    newFile: !uuid 'c3fac586a3d6ff51e3f5966575aa4cd020afe1af'
-    oldFile: !uuid 'f54c3971a120ef7ff5c9b1668aed935d44d24871'
+    newFile: !uuid '3db7479119b526f78c97801c311b33f1dbcd0a5e'
+    oldFile: !uuid 'c3fac586a3d6ff51e3f5966575aa4cd020afe1af'
   /RuoYi_CCFast/ruoyi-admin:
-    newFile: !uuid '293956e19e6b1c0f81400cfbfac657a514a80206'
-    oldFile: !uuid 'd33ec7609f1c0e01306e74e3d95cd6857286de52'
+    newFile: !uuid '6381716b0d169df82de145a3c4f0d5a86701aecb'
+    oldFile: !uuid '293956e19e6b1c0f81400cfbfac657a514a80206'
   /RuoYi_CCFast/ruoyi-admin/src:
-    newFile: !uuid '81acead09f23e932d238b05b57853ab02122d6d1'
-    oldFile: !uuid '9f391f16b305c20a601df80d9fbc3671064eefe9'
+    newFile: !uuid '3d760337712ac4e1427a523a2e00a4eb1fb2f88d'
+    oldFile: !uuid '81acead09f23e932d238b05b57853ab02122d6d1'
   /RuoYi_CCFast/ruoyi-admin/src/main:
-    newFile: !uuid '6740ab6a07d88f6a642e854b5c265f2f54895ad8'
-    oldFile: !uuid 'c0c4551ba00b5a265c0f702b3ed923bb657f6f85'
+    newFile: !uuid '6f5bf90e0409c858650fe79634a824b042b5fd91'
+    oldFile: !uuid '6740ab6a07d88f6a642e854b5c265f2f54895ad8'
   /RuoYi_CCFast/ruoyi-admin/src/main/webapp:
-    newFile: !uuid 'b64ec171f213fdb4013ce752f144d39baec88d10'
-    oldFile: !uuid '754355ba8577c46a44172633b3367e600666ecae'
+    newFile: !uuid '1c96bf74b2b720095e4da56c428177e06783c2b3'
+    oldFile: !uuid 'b64ec171f213fdb4013ce752f144d39baec88d10'
   /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser:
-    newFile: !uuid '37888a218109e1a2120809e019c3f88b8875986d'
-    oldFile: !uuid '404404f7409bf21d71ff4fce6cefb0ead8ab9414'
-  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/UploadFile:
-    newFile: !uuid '7737016481fd9dbdf0ec0d9145d56358fd71feb2'
-    oldFile: !uuid '064b063651caa0d87a4883ecc9397272acc9cf34'
-  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/UploadFile/ND101:
+    newFile: !uuid '7cc8da4cad55114b47a70dea188906a3b69207df'
+    oldFile: !uuid '37888a218109e1a2120809e019c3f88b8875986d'
+  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib:
     newFile: null
-    oldFile: !uuid '5f998f757417948b0e335bb4bf7e65729105e324'
-  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/UploadFile/ND101/1548078352:
+    oldFile: !uuid 'b5c1a91bbee30caa5bad1e86458cd9ce035a1115'
+  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onblur:
     newFile: null
-    oldFile: !uuid 'd4f0f0bd541e647a04fd24802e30d4719b5e7d90'
-  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/UploadFile/ND101/1548078352/f7871c02984b4d9298a5e9c307ffadfb.png:
+    oldFile: !uuid 'd8e61cd4fbe4b9562c276984b9ae7e6c5bed58c0'
+  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onblur/01.校验手机号码：必须以数字开头，除数字外，可含有“-” .js:
     newFile: null
-    oldFile: !uuid '20e3620db23783e1f7671d728d7f8d9ef6194800'
-  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/UploadFile/goview:
+    oldFile: !uuid 'a784347994920a5be97c3ace5cb26a1ca72cb0d1'
+  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onblur/02.校验用户姓名：只能输入1-30个以字母开头的字串.js:
     newFile: null
-    oldFile: !uuid '18d2beb8708ba4135ab4ef8644cf5cfe026425d3'
-  ? /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/UploadFile/goview/0671a14520e147ee9ab6f6cd2a4b1c8534jut3czvc0000_index_preview.png
-  : newFile: null
-    oldFile: !uuid '0756f207712a1cc0c04d33dd75c8150898bfe355'
-  ? /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/UploadFile/goview/07f49f04c40e430ca52c853617f18d1734jut3czvc0000_index_preview.png
-  : newFile: null
-    oldFile: !uuid '6ff053428c1362b8768d3bc1b847a18d01c13f4f'
-  ? /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/UploadFile/goview/087e76e77d2d40acad5df1d6ac67564e34jut3czvc0000_index_preview.png
-  : newFile: null
-    oldFile: !uuid 'a69684b2d07847da94ad10c361e3cd882ebfbb47'
-  ? /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/UploadFile/goview/0e5b11edcffd4c7c9f9eb36c8845632d34jut3czvc0000_index_preview.png
-  : newFile: null
-    oldFile: !uuid '9c37bf3aa4f625a9920eb700a59ad9606b1b82bc'
-  ? /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/UploadFile/goview/1410dc36ece646ff858af188827dbb6834jut3czvc0000_index_preview.png
-  : newFile: null
-    oldFile: !uuid '56bef02a5637b6168e5977b6eb520aab5e1063d9'
-  ? /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/UploadFile/goview/21ffdaf19cdc467abc7d6ec12f4dfc0e34jut3czvc0000_index_preview.png
-  : newFile: null
-    oldFile: !uuid '8d952e48b4e3d9ddca33e996d159777242fe083a'
-  ? /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/UploadFile/goview/291a2571247e4c279b15a4d20ca1616734jut3czvc0000_index_preview.png
-  : newFile: null
-    oldFile: !uuid '8d952e48b4e3d9ddca33e996d159777242fe083a'
-  ? /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/UploadFile/goview/298bcbe392e146ca90a00fce74e967fa34jut3czvc0000_index_preview.png
-  : newFile: null
-    oldFile: !uuid '8d952e48b4e3d9ddca33e996d159777242fe083a'
-  ? /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/UploadFile/goview/388f14e610b243cf85d0b85da434e14934jut3czvc0000_index_preview.png
-  : newFile: null
-    oldFile: !uuid 'f0dd5224ae79dbb4f1f3209e4180613210d20512'
-  ? /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/UploadFile/goview/51760d48e8764ad7b0bd74614ce8a5bd34jut3czvc0000_index_preview.png
-  : newFile: null
-    oldFile: !uuid 'f3e262870dcd94c7f006f5a54f0b3342dff91fc0'
-  ? /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/UploadFile/goview/5e1503b5d7584355a388f6d90db8416434jut3czvc0000_index_preview.png
-  : newFile: null
-    oldFile: !uuid '8d952e48b4e3d9ddca33e996d159777242fe083a'
-  ? /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/UploadFile/goview/5f34bbc5231747f39a44a4cdb4bc43af34jut3czvc0000_index_preview.png
-  : newFile: null
-    oldFile: !uuid 'e0cb4d2764d7a5699d5c23703484ade3c3bc46a3'
-  ? /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/UploadFile/goview/69508a7834db4e3188e91b25518d375234jut3czvc0000_index_preview.png
-  : newFile: null
-    oldFile: !uuid '9c37bf3aa4f625a9920eb700a59ad9606b1b82bc'
-  ? /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/UploadFile/goview/9e393e04cb9543739e9a3ac52a233ec234jut3czvc0000_index_preview.png
-  : newFile: null
-    oldFile: !uuid '4220d8559a791b05ba241896076378f1fa8b7e22'
-  ? /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/UploadFile/goview/b1e6801cabd6475e83a841db86cda9eb34jut3czvc0000_index_preview.png
-  : newFile: null
-    oldFile: !uuid '6c443b82d1af6bc1fa9677f64e68bf1a94ff4a92'
-  ? /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/UploadFile/goview/c803909a2fbe4ff8a73941203aab8ae934jut3czvc0000_index_preview.png
-  : newFile: null
-    oldFile: !uuid '56bef02a5637b6168e5977b6eb520aab5e1063d9'
-  ? /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/UploadFile/goview/c891894a0b9d471fb940ce862172aa2934jut3czvc0000_index_preview.png
-  : newFile: null
-    oldFile: !uuid '8d952e48b4e3d9ddca33e996d159777242fe083a'
-  ? /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/UploadFile/goview/e7994d7cffd64d96a638a7e0944a012234jut3czvc0000_index_preview.png
-  : newFile: null
-    oldFile: !uuid 'd9d8c556cae02b3c93520662552026f58ff55e94'
-  ? /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/UploadFile/goview/fa1a1347248140f8890f7063ac5dc36c34jut3czvc0000_index_preview.png
-  : newFile: null
-    oldFile: !uuid '4220d8559a791b05ba241896076378f1fa8b7e22'
-gitCommitId: !uuid 'c757e42fb8a59496d31c48b3e5627d445321a035'
+    oldFile: !uuid '418fa2fd1cfec3962a692658c22d3b28e2665da2'
+  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onblur/04.校验普通电话、传真号码：可以“+”开头，除数字外，可含有“-” .js:
+    newFile: null
+    oldFile: !uuid 'ad1f065eb571ea3097b0a5ba295a7d1a67f289a1'
+  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onblur/05.校验密码：只能输入6-20个字母、数字、下划线.js:
+    newFile: null
+    oldFile: !uuid '9117253ee82f7b25d3bd842764b5715958bde97d'
+  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onblur/06.校验登录名：只能输入5-20个以字母开头、可带数字、“_”、“.”的字串.js:
+    newFile: null
+    oldFile: !uuid 'fd07bceed5259ec42f07ea64de6a803c0a6e0cf5'
+  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onblur/07.校验邮政编码.js:
+    newFile: null
+    oldFile: !uuid '03edf0c3f0299509dd9ae5123f345bca15f01e55'
+  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onblur/08.动态改变下拉框.js:
+    newFile: null
+    oldFile: !uuid '29505fc3de27a925c468d353127e71a08d478833'
+  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onchange:
+    newFile: null
+    oldFile: !uuid '7c0fa053467a76a12a3a1a5a718d275437af7b21'
+  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onchange/08.动态改变下拉框.js:
+    newFile: null
+    oldFile: !uuid '29505fc3de27a925c468d353127e71a08d478833'
+  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onchange/10.计算两个时间的差值.js:
+    newFile: null
+    oldFile: !uuid 'd0074155ba0d284fc1888ebba335127c4e401156'
+  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onchange/11.校验明细表中时间段字段处于主表时间段字段内.js:
+    newFile: null
+    oldFile: !uuid '01908f144f8952644fe20d69bd17e7ba2ffbbfe6'
+  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/ondblclick:
+    newFile: null
+    oldFile: !uuid '7737016481fd9dbdf0ec0d9145d56358fd71feb2'
+  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/ondblclick/readme.txt:
+    newFile: null
+    oldFile: !uuid 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391'
+  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onkeypress:
+    newFile: null
+    oldFile: !uuid '4e440cbe6ccbe49bea4ba47904d5df6f2ab42320'
+  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onkeypress/01.校验手机号码：必须以数字开头，除数字外，可含有“-” .js:
+    newFile: null
+    oldFile: !uuid 'a784347994920a5be97c3ace5cb26a1ca72cb0d1'
+  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onkeypress/02.校验用户姓名：只能输入1-30个以字母开头的字串.js:
+    newFile: null
+    oldFile: !uuid '418fa2fd1cfec3962a692658c22d3b28e2665da2'
+  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onkeypress/04.校验普通电话、传真号码：可以“+”开头，除数字外，可含有“-” .js:
+    newFile: null
+    oldFile: !uuid 'ad1f065eb571ea3097b0a5ba295a7d1a67f289a1'
+  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onkeypress/05.校验密码：只能输入6-20个字母、数字、下划线.js:
+    newFile: null
+    oldFile: !uuid '9117253ee82f7b25d3bd842764b5715958bde97d'
+  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onkeypress/06.校验登录名：只能输入5-20个以字母开头、可带数字、“_”、“.”的字串.js:
+    newFile: null
+    oldFile: !uuid 'fd07bceed5259ec42f07ea64de6a803c0a6e0cf5'
+  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onkeypress/07.校验邮政编码.js:
+    newFile: null
+    oldFile: !uuid '03edf0c3f0299509dd9ae5123f345bca15f01e55'
+  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onkeyup:
+    newFile: null
+    oldFile: !uuid '29145e1febb37c334e67f5b4815421137deb6aba'
+  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onkeyup/01.RMB转大写形式.js:
+    newFile: null
+    oldFile: !uuid '7f6746e46bc41a86934f452a054b027e21d21366'
+  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onkeyup/03.主表单金额自动同步明细表金额列合计（特殊应用）.js:
+    newFile: null
+    oldFile: !uuid '0f8bad3c7362edcc1f67241316ddea6361aba230'
+  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/readme.txt:
+    newFile: null
+    oldFile: !uuid 'f596da2efa8de1caf7582958f97602f3d0504c85'
+gitCommitId: !uuid '8f00faafebe0797338a1ee933f6b2bf01e6472bc'
 renames: {
   }
-revisionId: 537
+revisionId: 538
