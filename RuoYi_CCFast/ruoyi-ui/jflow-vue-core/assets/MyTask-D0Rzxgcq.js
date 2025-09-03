@@ -1,0 +1,1 @@
+import{aM as e}from"./entry/index-CrOumEr0-1756890935465.js";import{_ as r,$ as o}from"./vue-DIUZ-5Ar.js";import"./antd-MhMRpmW_.js";const t={};function c(n,a){return o(),r("p",null,"开发中")}const m=e(t,[["render",c]]);export{m as default};
